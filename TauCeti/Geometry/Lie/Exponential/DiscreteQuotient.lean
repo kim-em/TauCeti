@@ -8,21 +8,25 @@ module
 public import TauCeti.Geometry.Lie.Exponential.Basic
 public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential of a quotient of a vector space by a discrete subgroup
 
-Let `L` be a discrete subgroup of a real normed space `E`. The quotient `E / L` is an additive Lie
-group modelled on `E` (`AddSubgroup.instLieAddGroupDiscreteQuotient`), and the projection
-`E → E / L` has the identity as derivative (`AddSubgroup.hasMFDerivAt_quotientMk`). Written
-multiplicatively, `Multiplicative (E / L)` is a Lie group whose Lie algebra, its tangent space at
-the identity, is `E`. For a full lattice `L` this is a torus, for instance the torus `V / 2π i(N)`
-acting on a symplectic toric manifold.
+Let $`L` be a discrete subgroup of a real normed space $`E`. The quotient $`E / L` is an additive
+Lie group modelled on $`E` ({name}`AddSubgroup.instLieAddGroupDiscreteQuotient`), and the projection
+$`E \to E / L` has the identity as derivative ({name}`AddSubgroup.hasMFDerivAt_quotientMk`). Written
+multiplicatively, $`\operatorname{Multiplicative}(E / L)` is a Lie group whose Lie algebra, its
+tangent space at the identity, is $`E`. For a full lattice $`L` this is a torus, for instance the
+torus $`V / 2\pi i(N)` acting on a symplectic toric manifold.
 
-This file computes its exponential: `exp ξ = [ξ]` (`AddSubgroup.mulInvariantExp_quotient`). Every
-left translation has the identity as derivative (`AddSubgroup.mfderiv_mul_left_quotient_apply`),
-so the left-invariant vector field of `ξ` is the constant field `ξ`, and `t ↦ [t ξ]` is its integral
-curve through the identity. In particular the kernel of the exponential is `L` itself.
+This file computes its exponential: $`\exp \xi = [\xi]`
+({forward}`AddSubgroup.mulInvariantExp_quotient`). Every left translation has the identity as
+derivative ({forward}`AddSubgroup.mfderiv_mul_left_quotient_apply`), so the left-invariant vector
+field of $`\xi` is the constant field $`\xi`, and $`t \mapsto [t \xi]` is its integral curve through
+the identity. In particular the kernel of the exponential is $`L` itself.
 -/
 
 public section
@@ -36,8 +40,8 @@ namespace AddSubgroup
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (L : AddSubgroup E)
   [DiscreteTopology L]
 
-/-- **Left translations of `E / L` have the identity as derivative.** The derivative at the
-identity of left translation by any `g ∈ E / L` is the identity of `E`. -/
+/-- *Left translations of $`E / L` have the identity as derivative.* The derivative at the
+identity of left translation by any $`g \in E / L` is the identity of {lean}`E`. -/
 theorem mfderiv_mul_left_quotient_apply (g : Multiplicative (E ⧸ L)) (v : E) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (g * ·) 1 v = v := by
   -- On the cover `E`, left translation by `[a]` is the translation `v ↦ a + v`, and the
@@ -59,8 +63,9 @@ theorem mfderiv_mul_left_quotient_apply (g : Multiplicative (E ⧸ L)) (v : E) :
 
 variable [CompleteSpace E]
 
-/-- **The exponential of `E / L` is the projection.** The exponential of the Lie group
-`Multiplicative (E / L)`, whose Lie algebra is `E`, sends `ξ` to its class `[ξ]`. -/
+/-- *The exponential of $`E / L` is the projection.* The exponential of the Lie group
+$`\operatorname{Multiplicative}(E / L)`, whose Lie algebra is {lean}`E`, sends {lean}`ξ` to its
+class $`[\xi]`. -/
 @[simp]
 theorem mulInvariantExp_quotient (ξ : E) :
     mulInvariantExp (I := 𝓘(ℝ, E)) (G := Multiplicative (E ⧸ L)) ξ =

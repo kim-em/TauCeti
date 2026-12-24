@@ -11,61 +11,67 @@ public import TauCeti.Geometry.Lie.Functor
 public import TauCeti.Geometry.Manifold.DeRham.Integration.Homotopy
 import TauCeti.Geometry.Lie.Adjoint.Compact
 import TauCeti.Geometry.Lie.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms detected by the Cartan three-form
 
-Let `φ : K → G` be a smooth homomorphism of finite-dimensional real Lie groups, with `K` compact
-of dimension `n + 1`, and let `α` be an alternating `(n + 1)`-form on the Lie algebra `𝔤` of `G`
-that is a Chevalley–Eilenberg cocycle with trivial coefficients. Its left-invariant extension
-`α^L` is a closed form on `G` (`TauCeti.isClosed_leftInvariantSmoothForm_iff`), and `φ` pulls it
-back to the left-invariant top form `(α ∘ dφ)^L` on `K`
-(`TauCeti.mpullback_leftInvariantSmoothForm`). If `α ∘ dφ ≠ 0`, this top form vanishes nowhere,
-so it orients `K` and has positive integral for that orientation
-(`TauCeti.integralTopForm_leftInvariantForm_pos`). Integrals of pullbacks of closed forms only
-depend on the homotopy class of the map, and vanish along constant maps, so `φ` is not
+Let $`\varphi : K \to G` be a smooth homomorphism of finite-dimensional real Lie groups, with $`K`
+compact of dimension $`n + 1`, and let $`\alpha` be an alternating $`(n + 1)`-form on the Lie
+algebra $`\mathfrak{g}` of $`G` that is a Chevalley–Eilenberg cocycle with trivial coefficients. Its
+left-invariant extension $`\alpha^L` is a closed form on $`G`
+({name}`TauCeti.isClosed_leftInvariantSmoothForm_iff`), and $`\varphi` pulls it back to the
+left-invariant top form $`(\alpha \circ d\varphi)^L` on $`K`
+({name}`TauCeti.mpullback_leftInvariantSmoothForm`). If $`\alpha \circ d\varphi \ne 0`, this top
+form vanishes nowhere, so it orients $`K` and has positive integral for that orientation
+({name}`TauCeti.integralTopForm_leftInvariantForm_pos`). Integrals of pullbacks of closed forms only
+depend on the homotopy class of the map, and vanish along constant maps, so $`\varphi` is not
 null-homotopic
-(`ContMDiffMonoidMorphism.not_nullhomotopic_of_compContinuousLinearMap_ne_zero`).
+({forward}`ContMDiffMonoidMorphism.not_nullhomotopic_of_compContinuousLinearMap_ne_zero`).
 
-The cocycle used to detect the third homotopy group of compact Lie groups is the Cartan
-three-form `ω(X, Y, Z) = B(X, ⁅Y, Z⁆)` of a bilinear form `B` on `𝔤` invariant under the adjoint
-action, such as the Killing form (`LinearMap.BilinMap.cartanThreeForm`). For a three-dimensional
-compact `K` with `⁅y, z⁆ = x` in its Lie algebra, the pulled-back form takes the value
-`B(dφ x, dφ x)` on `(x, y, z)`, since `dφ` preserves brackets. So `φ` is not null-homotopic as
-soon as `B(dφ x, dφ x) ≠ 0`
-(`ContMDiffMonoidMorphism.not_nullhomotopic_of_lie_eq_of_apply_ne_zero`). This is how a
-homomorphism `SU(2) → G` attached to a root of a compact semisimple group `G` is shown to be a
-map out of the three-sphere `SU(2)` that is not null-homotopic: on the basis `e₁, e₂, e₃` of
-`𝔰𝔲(2)` with `⁅e₂, e₃⁆ = e₁`, the negative-definite Killing form of `G` takes a negative value at
-`dφ e₁`.
+The cocycle used to detect the third homotopy group of compact Lie groups is the Cartan three-form
+$`\omega(X, Y, Z) = B(X, [Y, Z])` of a bilinear form $`B` on $`\mathfrak{g}` invariant under the
+adjoint action, such as the Killing form ({name}`LinearMap.BilinMap.cartanThreeForm`). For a
+three-dimensional compact $`K` with $`[y, z] = x` in its Lie algebra, the pulled-back form takes the
+value $`B(d\varphi(x), d\varphi(x))` on $`(x, y, z)`, since $`d\varphi` preserves brackets. So
+$`\varphi` is not null-homotopic as soon as $`B(d\varphi(x), d\varphi(x)) \ne 0`
+({forward}`ContMDiffMonoidMorphism.not_nullhomotopic_of_lie_eq_of_apply_ne_zero`). This is how a
+homomorphism $`\operatorname{SU}(2) \to G` attached to a root of a compact semisimple group $`G` is
+shown to be a map out of the three-sphere $`\operatorname{SU}(2)` that is not null-homotopic: on the
+basis $`e_1, e_2, e_3` of $`\mathfrak{su}(2)` with $`[e_2, e_3] = e_1`, the negative-definite
+Killing form of $`G` takes a negative value at $`d\varphi(e_1)`.
 
-When `G` is compact, its Lie algebra carries a positive-definite invariant form `B`
-(`TauCeti.Lie.exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace`), and
-`B(dφ x, dφ x) > 0` as soon as `dφ x ≠ 0`. So a smooth homomorphism out of a compact
-three-dimensional Lie group whose Lie algebra is not abelian is not null-homotopic once its
-differential is injective (`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`): take
-`x = ⁅y, z⁆ ≠ 0`. This applies to every homomorphism `SU(2) → G` with injective differential, for
-instance to the inclusions of the two factors of `SU(2) × SU(2)`.
+When $`G` is compact, its Lie algebra carries a positive-definite invariant form $`B`
+({name}`TauCeti.Lie.exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace`), and
+$`B(d\varphi(x), d\varphi(x)) > 0` as soon as $`d\varphi(x) \ne 0`. So a smooth homomorphism out of
+a compact three-dimensional Lie group whose Lie algebra is not abelian is not null-homotopic once
+its differential is injective
+({forward}`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`): take
+$`x = [y, z] \ne 0`. This applies to every homomorphism $`\operatorname{SU}(2) \to G` with injective
+differential, for instance to the inclusions of the two factors of
+$`\operatorname{SU}(2) \times \operatorname{SU}(2)`.
 
 ## Main results
 
-* `ContMDiffMonoidMorphism.not_nullhomotopic_of_compContinuousLinearMap_ne_zero`: a smooth
+* {forward}`ContMDiffMonoidMorphism.not_nullhomotopic_of_compContinuousLinearMap_ne_zero`: a smooth
   homomorphism out of a compact Lie group of positive dimension that pulls some Lie algebra
   cocycle of top degree back to a nonzero form is not null-homotopic.
-* `ContMDiffMonoidMorphism.not_nullhomotopic_of_lie_eq_of_apply_ne_zero`: a smooth homomorphism
-  out of a compact three-dimensional Lie group along which the Cartan three-form of an invariant
-  form pulls back nonzero is not null-homotopic.
-* `ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`: a smooth homomorphism with
-  injective differential from a compact three-dimensional Lie group with non-abelian Lie algebra
-  to a compact Lie group is not null-homotopic.
+* {forward}`ContMDiffMonoidMorphism.not_nullhomotopic_of_lie_eq_of_apply_ne_zero`: a smooth
+  homomorphism out of a compact three-dimensional Lie group along which the Cartan three-form of an
+  invariant form pulls back nonzero is not null-homotopic.
+* {forward}`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`: a smooth homomorphism
+  with injective differential from a compact three-dimensional Lie group with non-abelian Lie
+  algebra to a compact Lie group is not null-homotopic.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4, proof of Proposition 6.31.
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, §1.
-* E. Meinrenken, *Lie groups and Lie algebras*, lecture notes, §§8 and 12.
+* E. Meinrenken, _Lie groups and Lie algebras_, lecture notes, §§8 and 12.
 -/
 
 public section
@@ -88,11 +94,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {K : Type*} [TopologicalSpace K] [ChartedSpace HK K] [Group K] [LieGroup J ∞ K]
   [CompactSpace K] {n : ℕ}
 
-/-- **Lie algebra cocycles detect homotopically nontrivial homomorphisms.** Let `φ : K → G` be a
-smooth homomorphism of finite-dimensional real Lie groups, with `K` compact of dimension
-`n + 1`. If a Chevalley–Eilenberg `(n + 1)`-cocycle `α` on the Lie algebra of `G`, with trivial
-real coefficients, pulls back along the differential `dφ` at the identity to a nonzero form, then
-`φ` is not null-homotopic. -/
+/-- *Lie algebra cocycles detect homotopically nontrivial homomorphisms.* Let $`\varphi : K \to G`
+be a smooth homomorphism of finite-dimensional real Lie groups, with {lean}`K` compact of dimension
+$`n + 1`. If a Chevalley–Eilenberg $`(n + 1)`-cocycle {lean}`α` on the Lie algebra of {lean}`G`,
+with trivial real coefficients, pulls back along the differential $`d\varphi` at the identity to a
+nonzero form, then {lean}`φ` is not null-homotopic. -/
 theorem not_nullhomotopic_of_compContinuousLinearMap_ne_zero
     (φ : ContMDiffMonoidMorphism J I ∞ K G) (hk : Module.finrank ℝ F = n + 1)
     {α : GroupLieAlgebra I G [⋀^Fin (n + 1)]→L[ℝ] ℝ}
@@ -113,12 +119,13 @@ theorem not_nullhomotopic_of_compContinuousLinearMap_ne_zero
       mpullback_leftInvariantForm φ (by simp)]
     exact (integralTopForm_leftInvariantForm_pos hk hne).ne'
 
-/-- **The Cartan three-form detects homotopically nontrivial homomorphisms.** Let `φ : K → G` be a
-smooth homomorphism of finite-dimensional real Lie groups, with `K` compact of dimension
-`3`, and `B` a bilinear form on the Lie algebra of `G` invariant under the adjoint action. If
-`⁅y, z⁆ = x` in the Lie algebra of `K` and `B(dφ x, dφ x) ≠ 0`, then `φ` is not null-homotopic: the
-Cartan three-form `B(·, ⁅·, ·⁆)` pulls back along `dφ` to a form taking the value `B(dφ x, dφ x)`
-on `(x, y, z)`. -/
+/-- *The Cartan three-form detects homotopically nontrivial homomorphisms.* Let $`\varphi : K \to G`
+be a smooth homomorphism of finite-dimensional real Lie groups, with {lean}`K` compact of dimension
+$`3`, and {lean}`B` a bilinear form on the Lie algebra of {lean}`G` invariant under the adjoint
+action. If {lean}`⁅y, z⁆ = x` in the Lie algebra of {lean}`K` and
+$`B(d\varphi(x), d\varphi(x)) \ne 0`, then {lean}`φ` is not null-homotopic: the Cartan three-form
+$`B(\cdot, [\cdot, \cdot])` pulls back along $`d\varphi` to a form taking the value
+$`B(d\varphi(x), d\varphi(x))` on $`(x, y, z)`. -/
 theorem not_nullhomotopic_of_lie_eq_of_apply_ne_zero (φ : ContMDiffMonoidMorphism J I ∞ K G)
     (hk : Module.finrank ℝ F = 3) (B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G))
     (hB : ∀ x y z : GroupLieAlgebra I G, B ⁅x, y⁆ z = -B y ⁅x, z⁆)
@@ -135,13 +142,13 @@ theorem not_nullhomotopic_of_lie_eq_of_apply_ne_zero (φ : ContMDiffMonoidMorphi
   have hv := congrArg (fun f ↦ f ![x, y, z]) h
   simpa [Matrix.cons_val_zero, Matrix.cons_val_one, ← φ.groupLieAlgebraMap_lie, hxyz] using hv
 
-/-- **Homomorphisms with injective differential out of a non-abelian three-dimensional compact Lie
-group are detected by the Cartan three-form.** Let `φ : K → G` be a smooth homomorphism of compact
-finite-dimensional real Lie groups, with `K` of dimension `3` and non-abelian Lie algebra. If the
-differential `lieMap φ` is injective, then `φ` is not null-homotopic: for a positive-definite
-invariant form `B` on the Lie algebra of `G` and `⁅y, z⁆ = x ≠ 0` in the Lie algebra of `K`, the
-Cartan three-form of `B` pulls back to a form taking the value `B(dφ x, dφ x) > 0` on
-`(x, y, z)`. -/
+/-- *Homomorphisms with injective differential out of a non-abelian three-dimensional compact Lie
+group are detected by the Cartan three-form.* Let $`\varphi : K \to G` be a smooth homomorphism of
+compact finite-dimensional real Lie groups, with {lean}`K` of dimension $`3` and non-abelian Lie
+algebra. If the differential {lean}`lieMap φ` is injective, then {lean}`φ` is not null-homotopic:
+for a positive-definite invariant form $`B` on the Lie algebra of {lean}`G` and $`[y, z] = x \ne 0`
+in the Lie algebra of {lean}`K`, the Cartan three-form of $`B` pulls back to a form taking the value
+$`B(d\varphi(x), d\varphi(x)) > 0` on $`(x, y, z)`. -/
 theorem not_nullhomotopic_of_injective_lieMap [FiniteDimensional ℝ F] [CompactSpace G]
     (φ : ContMDiffMonoidMorphism J I ∞ K G) (hk : Module.finrank ℝ F = 3)
     (hK : ¬IsLieAbelian (LeftInvariantDerivation J K)) (hφ : Function.Injective (lieMap φ)) :

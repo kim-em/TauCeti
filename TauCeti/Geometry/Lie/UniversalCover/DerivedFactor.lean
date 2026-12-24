@@ -14,58 +14,64 @@ public import TauCeti.Geometry.Lie.UniversalCover.Compact
 public import TauCeti.Geometry.Lie.UniversalCover.Splitting
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
 public import TauCeti.Topology.Algebra.Group.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semisimple factor of a simply connected cover of a compact group is compact
 
-Let `G` be a simply connected Lie group whose Lie algebra `𝔤` is the direct sum of its centre `𝔷`
-and its derived algebra `[𝔤, 𝔤]`. Then `G` is the product `A × K` of the commutative subgroup `A`
-integrating `𝔷` and the subgroup `K` integrating `[𝔤, 𝔤]`
-(`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`). If `G` covers a compact group `C`, through a
-surjective homomorphism `π : G →* C` that is a local homeomorphism, then `K` is compact
-(`TauCeti.Lie.compactSpace_integralLeafSubgroupData_derivedSeries`). This applies to the
-projection of the universal covering group of a compact connected Lie group, and is the
-compactness of the factor `K` in the finite cover `T × K → G` of a compact connected Lie group by
-a torus times a simply connected compact semisimple group.
+Let $`G` be a simply connected Lie group whose Lie algebra $`\mathfrak{g}` is the direct sum of its
+centre $`\mathfrak{z}` and its derived algebra $`[\mathfrak{g}, \mathfrak{g}]`. Then $`G` is the
+product $`A \times K` of the commutative subgroup $`A` integrating $`\mathfrak{z}` and the subgroup
+$`K` integrating $`[\mathfrak{g}, \mathfrak{g}]`
+({name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`). If $`G` covers a compact group $`C`,
+through a surjective homomorphism $`\pi : G \to C` that is a local homeomorphism, then $`K` is
+compact ({forward}`TauCeti.Lie.compactSpace_integralLeafSubgroupData_derivedSeries`). This applies
+to the projection of the universal covering group of a compact connected Lie group, and is the
+compactness of the factor $`K` in the finite cover $`T \times K \to G` of a compact connected Lie
+group by a torus times a simply connected compact semisimple group.
 
 The proof is Weyl's theorem, in the form
-`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top` (a connected Lie group with
+{name}`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top` (a connected Lie group with
 perfect, centreless Lie algebra and a cocompact central subgroup is compact), applied to the
 kernel of the composite
 
-`f : K → G → C → C ⧸ π(A)`.
+$`f : K \to G \to C \to C / \pi(A)`.
 
-* The subgroup `A` is central in `G`: it is commutative, and it commutes with `K`
-  (`TauCeti.Lie.integralLeafSubgroupData_center_toHom_mem_center`). So `π(A)` is central in `C`,
-  and `C ⧸ π(A)` is a compact topological group.
-* Since `π ∘ (A × K ≃ G)` sends `(a, k)` to `π(a) π(k)`, the map `f` is open, so `K ⧸ ker f` is
-  compact.
-* The kernel of `π` is discrete, hence central in the connected group `G`. An element of the
-  kernel of `f` is therefore `a⁻¹` times a central element of `G`, so it is central in `K`.
-* The Lie algebra `[𝔤, 𝔤]` of `K` has zero centre
-  (`TauCeti.Lie.center_eq_bot_integralLeafSubgroupData_derivedSeries`) and is perfect
-  (`TauCeti.Lie.derivedSeries_one_eq_top_integralLeafSubgroupData_derivedSeries`).
+* The subgroup $`A` is central in $`G`: it is commutative, and it commutes with $`K`
+  ({name}`TauCeti.Lie.integralLeafSubgroupData_center_toHom_mem_center`). So $`\pi(A)` is central in
+  $`C`, and $`C / \pi(A)` is a compact topological group.
+* Since $`\pi \circ (A \times K \simeq G)` sends $`(a, k)` to $`\pi(a) \pi(k)`, the map $`f` is
+  open, so $`K / \ker f` is compact.
+* The kernel of $`\pi` is discrete, hence central in the connected group $`G`. An element of the
+  kernel of $`f` is therefore $`a^{-1}` times a central element of $`G`, so it is central in $`K`.
+* The Lie algebra $`[\mathfrak{g}, \mathfrak{g}]` of $`K` has zero centre
+  ({name}`TauCeti.Lie.center_eq_bot_integralLeafSubgroupData_derivedSeries`) and is perfect
+  ({name}`TauCeti.Lie.derivedSeries_one_eq_top_integralLeafSubgroupData_derivedSeries`).
 
 For the universal covering group of a compact Lie group the centre and the derived algebra are
 complementary, since its Lie algebra is that of the compact group
-(`TauCeti.UniversalCover.isCompl_center_derivedSeries_one`). So the universal cover of a compact
-connected Lie group is the product of the subgroup integrating `𝔷` and a compact subgroup `K`
-(`TauCeti.UniversalCover.compactSpace_integralLeafSubgroupData_derivedSeries`).
+({forward}`TauCeti.UniversalCover.isCompl_center_derivedSeries_one`). So the universal cover of a
+compact connected Lie group is the product of the subgroup integrating $`\mathfrak{z}` and a compact
+subgroup $`K`
+({forward}`TauCeti.UniversalCover.compactSpace_integralLeafSubgroupData_derivedSeries`).
 
 ## Main results
 
-* `TauCeti.Lie.compactSpace_integralLeafSubgroupData_derivedSeries`: the subgroup integrating
-  `[𝔤, 𝔤]` is compact when `G` covers a compact group.
-* `TauCeti.UniversalCover.isCompl_center_derivedSeries_one`: the Lie algebra of the universal
-  covering group of a compact Lie group is the direct sum of its centre and derived algebra.
-* `TauCeti.UniversalCover.compactSpace_integralLeafSubgroupData_derivedSeries`: the factor `K` of
-  the universal covering group of a compact connected Lie group is compact.
+* {forward}`TauCeti.Lie.compactSpace_integralLeafSubgroupData_derivedSeries`: the subgroup
+  integrating $`[\mathfrak{g}, \mathfrak{g}]` is compact when $`G` covers a compact group.
+* {forward}`TauCeti.UniversalCover.isCompl_center_derivedSeries_one`: the Lie algebra of the
+  universal covering group of a compact Lie group is the direct sum of its centre and derived
+  algebra.
+* {forward}`TauCeti.UniversalCover.compactSpace_integralLeafSubgroupData_derivedSeries`: the factor
+  $`K` of the universal covering group of a compact connected Lie group is compact.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter V, Theorem 8.1 and its proof.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012),
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012),
   Theorem 12.1.17.
 -/
 
@@ -103,9 +109,9 @@ private theorem range_comp_toHom_center_le_center
   exact Subgroup.map_center_le_center hsurj
     ⟨_, integralLeafSubgroupData_center_toHom_mem_center hc a, rfl⟩
 
-/-- An element `k` of the subgroup integrating `[𝔤, 𝔤]` whose image under a local homeomorphism
-`π` lies in the image of the subgroup `A` integrating the centre is central: `k = a * z` with
-`a ∈ A` and `z ∈ ker π`, both central in `G`. -/
+/-- An element {lean}`k` of the subgroup integrating $`[\mathfrak{g}, \mathfrak{g}]` whose image
+under a local homeomorphism {lean}`π` lies in the image of the subgroup $`A` integrating the centre
+is central: $`k = a \cdot z` with $`a \in A` and $`z \in \ker \pi`, both central in {lean}`G`. -/
 private theorem mem_center_of_map_mem_range
     (hc : IsCompl (center ℝ (LeftInvariantDerivation I G))
       (derivedSeries ℝ (LeftInvariantDerivation I G) 1))
@@ -129,12 +135,13 @@ private theorem mem_center_of_map_mem_range
       LieSubalgebra ℝ (LeftInvariantDerivation I G)).integralLeafSubgroupData
         (I := I)).injective this
 
-/-- **The semisimple factor of a simply connected cover of a compact group is compact.** Let `G`
-be a simply connected Lie group whose Lie algebra is the direct sum of its centre `𝔷` and its
-derived algebra `[𝔤, 𝔤]`, and `π : G →* C` a surjective homomorphism onto a compact group that is
-a local homeomorphism, for instance the projection of the universal covering group of a compact
-connected Lie group. Then the subgroup `K` integrating `[𝔤, 𝔤]`, the second factor of
-`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`, is compact. -/
+/-- *The semisimple factor of a simply connected cover of a compact group is compact.* Let {lean}`G`
+be a simply connected Lie group whose Lie algebra is the direct sum of its centre $`\mathfrak{z}`
+and its derived algebra $`[\mathfrak{g}, \mathfrak{g}]`, and {lean}`π : G →* C` a surjective
+homomorphism onto a compact group that is a local homeomorphism, for instance the projection of the
+universal covering group of a compact connected Lie group. Then the subgroup $`K` integrating
+$`[\mathfrak{g}, \mathfrak{g}]`, the second factor of
+{name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`, is compact. -/
 theorem compactSpace_integralLeafSubgroupData_derivedSeries
     (hc : IsCompl (center ℝ (LeftInvariantDerivation I G))
       (derivedSeries ℝ (LeftInvariantDerivation I G) 1))
@@ -194,7 +201,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- The centre and the derived algebra of the Lie algebra of the universal covering group of a
 compact Lie group are complementary: the Lie algebra is that of the compact group
-(`TauCeti.UniversalCover.lieEquivProjHom`). -/
+({name}`TauCeti.UniversalCover.lieEquivProjHom`). -/
 theorem isCompl_center_derivedSeries_one :
     IsCompl (center ℝ (LeftInvariantDerivation I (UniversalCover (1 : G))))
       (derivedSeries ℝ (LeftInvariantDerivation I (UniversalCover (1 : G))) 1) :=
@@ -209,10 +216,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [IsTopologicalGroup G] [LocallyPathConnectedSpace G] [SemilocallySimplyConnectedSpace G]
   [CompactSpace G]
 
-/-- **The semisimple factor of the universal cover of a compact connected Lie group is compact.**
-The universal covering group of a compact connected Lie group `G` is the product of the subgroup
-integrating the centre of its Lie algebra and the subgroup `K` integrating the derived algebra
-(`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`), and `K` is compact. -/
+/-- *The semisimple factor of the universal cover of a compact connected Lie group is compact.* The
+universal covering group of a compact connected Lie group {lean}`G` is the product of the subgroup
+integrating the centre of its Lie algebra and the subgroup $`K` integrating the derived algebra
+({name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`), and $`K` is compact. -/
 theorem compactSpace_integralLeafSubgroupData_derivedSeries [SecondCountableTopology G]
     [ConnectedSpace G] :
     CompactSpace ((derivedSeries ℝ (LeftInvariantDerivation I (UniversalCover (1 : G))) 1 :

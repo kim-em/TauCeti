@@ -7,85 +7,101 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Complex.Circle.ContinuousMonoidHom
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocharacters and the period lattice
 
-A **cocharacter** of a Lie group `G` is a continuous homomorphism `ψ : Circle → G`. With the
-circle period `2π` of `Circle.exp t = e^{it}`, its **coweight** is the Lie-algebra vector
+A *cocharacter* of a Lie group $`G` is a continuous homomorphism
+$`\psi : \operatorname{Circle} \to G`. With the circle period $`2\pi` of {name}`Circle.exp`
+$`t = e^{it}`, its *coweight* is the Lie-algebra vector
 
-`X_ψ = dψ(∂_θ)`
+$`X_{\psi} = d\psi(\partial_{\theta})`
 
-(`ContinuousMonoidHom.lieCoweight`), the image under the Lie map of `ψ` of the generator
-`circleExpGenerator` of `Circle.exp`. It is characterized by
+({forward}`ContinuousMonoidHom.lieCoweight`), the image under the Lie map of $`\psi` of the
+generator {name}`circleExpGenerator` of {name}`Circle.exp`. It is characterized by
 
-`ψ (Circle.exp t) = exp (t X_ψ)`
+$`\psi(\operatorname{Circle.exp}(t)) = \exp(t X_{\psi})`
 
-(`ContinuousMonoidHom.apply_circleExp_eq_lieExp_lieCoweight`,
-`ContinuousMonoidHom.eq_lieCoweight`), so a cocharacter is determined by its coweight
-(`ContinuousMonoidHom.lieCoweight_injective`). Coweights are natural: the coweight of `f ∘ ψ` is
-`df(X_ψ)`.
+({forward}`ContinuousMonoidHom.apply_circleExp_eq_lieExp_lieCoweight`,
+{forward}`ContinuousMonoidHom.eq_lieCoweight`), so a cocharacter is determined by its coweight
+({forward}`ContinuousMonoidHom.lieCoweight_injective`). Coweights are natural: the coweight of
+$`f \circ \psi` is $`df(X_{\psi})`.
 
-**Characters pair integrally with cocharacters.** For a character `χ : G → Circle` with real
-weight `α_χ = (1/i) dχ` (`ContinuousMonoidHom.lieWeight`), the composite `χ ∘ ψ` is a continuous
-endomorphism of the circle, and the number `α_χ(X_ψ)` is the integer `n` with
-`χ (ψ z) = z ^ n` (`ContinuousMonoidHom.lieWeight_lieCoweight_eq_intCast_iff`,
-`ContinuousMonoidHom.exists_lieWeight_lieCoweight_eq_intCast`). For `G` the circle and `χ` the
-identity this says that the continuous endomorphisms of the circle are the powers `z ↦ z ^ n`, with
-weight `n` (`ContinuousMonoidHom.lieWeight_circleExpGenerator_eq_intCast_iff`). By naturality of
-weights and coweights, restriction of characters along a homomorphism `f` is dual to pushforward of
-cocharacters: `α_(χ ∘ f)(X_ψ) = α_χ(X_(f ∘ ψ))`
-(`ContinuousMonoidHom.lieWeight_comp_apply_lieCoweight`). None of this needs `G` to be
+*Characters pair integrally with cocharacters.* For a character
+$`\chi : G \to \operatorname{Circle}` with real weight $`\alpha_{\chi} = (1/i)\, d\chi`
+({name}`ContinuousMonoidHom.lieWeight`), the composite $`\chi \circ \psi` is a continuous
+endomorphism of the circle, and the number $`\alpha_{\chi}(X_{\psi})` is the integer $`n` with
+$`\chi(\psi(z)) = z^n` ({forward}`ContinuousMonoidHom.lieWeight_lieCoweight_eq_intCast_iff`,
+{forward}`ContinuousMonoidHom.exists_lieWeight_lieCoweight_eq_intCast`). For $`G` the circle and
+$`\chi` the identity this says that the continuous endomorphisms of the circle are the powers
+$`z \mapsto z^n`, with weight $`n`
+({name}`ContinuousMonoidHom.lieWeight_circleExpGenerator_eq_intCast_iff`). By naturality of weights
+and coweights, restriction of characters along a homomorphism $`f` is dual to pushforward of
+cocharacters: $`\alpha_{\chi \circ f}(X_{\psi}) = \alpha_{\chi}(X_{f \circ \psi})`
+({forward}`ContinuousMonoidHom.lieWeight_comp_apply_lieCoweight`). None of this needs $`G` to be
 commutative.
 
-**The cocharacters of a commutative Lie group are its period lattice.** For commutative `G`,
-coweights lie in the period lattice `Λ_ℤ = (2π)⁻¹ ker(exp)` (`TauCeti.periodLattice`), since
-`exp(2π X_ψ) = ψ(Circle.exp 2π) = 1`, and conversely every `X ∈ Λ_ℤ` is the coweight of the
-cocharacter `Circle.exp t ↦ exp(t X)`, which is well defined because `t ↦ exp(t X)` has period
-`2π` (`ContinuousMonoidHom.circleLift`). This gives the isomorphism of groups
-`Λ_ℤ ≃+ Additive (Circle →ₜ* G)` (`TauCeti.periodLatticeEquivCocharacter`): addition in `Λ_ℤ` is
-the pointwise product of cocharacters, so zero, negation and integer multiples are the trivial
-cocharacter and pointwise inverses and powers.
-Correspondingly, the coweight of the trivial cocharacter is zero, and the coweight of a pointwise
-product, inverse or power of cocharacters is the sum, negative or integer multiple of coweights
-(`ContinuousMonoidHom.lieCoweight_one`, `ContinuousMonoidHom.lieCoweight_eq_add_of_apply_eq_mul`,
-`ContinuousMonoidHom.lieCoweight_eq_neg_of_apply_eq_inv`,
-`ContinuousMonoidHom.lieCoweight_eq_zsmul_of_apply_eq_zpow`). On a connected commutative
-Lie group the weights of characters are exactly the functionals integral on `Λ_ℤ`
-(`ContinuousMonoidHom.range_lieWeight`), so under the pairing above the characters are identified
-with the integral functionals on the cocharacters.
+*The cocharacters of a commutative Lie group are its period lattice.* For commutative $`G`,
+coweights lie in the period lattice $`\Lambda_{\mathbb{Z}} = (2\pi)^{-1} \ker(\exp)`
+({name}`TauCeti.periodLattice`), since
+$`\exp(2\pi X_{\psi}) = \psi(\operatorname{Circle.exp}(2\pi)) = 1`, and conversely every
+$`X \in \Lambda_{\mathbb{Z}}` is the coweight of the cocharacter
+$`\operatorname{Circle.exp}(t) \mapsto \exp(t X)`, which is well defined because
+$`t \mapsto \exp(t X)` has period $`2\pi`
+({name}`ContinuousMonoidHom.circleLift`). This gives the isomorphism of groups
+$`\Lambda_{\mathbb{Z}} \simeq_{+} \operatorname{Additive}(\operatorname{Circle} \to_{t*} G)`
+({forward}`TauCeti.periodLatticeEquivCocharacter`): addition in $`\Lambda_{\mathbb{Z}}` is the
+pointwise product of cocharacters, so zero, negation and integer multiples are the trivial
+cocharacter and pointwise inverses and powers. Correspondingly, the coweight of the trivial
+cocharacter is zero, and the coweight of a pointwise product, inverse or power of cocharacters is
+the sum, negative or integer multiple of coweights ({forward}`ContinuousMonoidHom.lieCoweight_one`,
+{forward}`ContinuousMonoidHom.lieCoweight_eq_add_of_apply_eq_mul`,
+{forward}`ContinuousMonoidHom.lieCoweight_eq_neg_of_apply_eq_inv`,
+{forward}`ContinuousMonoidHom.lieCoweight_eq_zsmul_of_apply_eq_zpow`). On a connected commutative
+Lie group the weights of characters are exactly the functionals integral on $`\Lambda_{\mathbb{Z}}`
+({name}`ContinuousMonoidHom.range_lieWeight`), so under the pairing above the characters are
+identified with the integral functionals on the cocharacters.
 
 ## Main definitions
 
-* `ContinuousMonoidHom.lieCoweight`: the coweight `X_ψ = dψ(∂_θ)` of a cocharacter.
-* `TauCeti.periodLatticeEquivCocharacter`: the period lattice of a commutative Lie group is
+* {forward}`ContinuousMonoidHom.lieCoweight`: the coweight $`X_{\psi} = d\psi(\partial_{\theta})` of
+  a cocharacter.
+* {forward}`TauCeti.periodLatticeEquivCocharacter`: the period lattice of a commutative Lie group is
   isomorphic, as a group, to the group of its cocharacters.
 
 ## Main results
 
-* `ContinuousMonoidHom.apply_circleExp_eq_lieExp_lieCoweight`, `ContinuousMonoidHom.eq_lieCoweight`:
-  the identity `ψ (Circle.exp t) = exp (t X_ψ)`, and uniqueness of a vector satisfying it.
-* `ContinuousMonoidHom.lieCoweight_comp`: naturality of coweights.
-* `ContinuousMonoidHom.lieCoweight_one`, `ContinuousMonoidHom.lieCoweight_eq_add_of_apply_eq_mul`,
-  `ContinuousMonoidHom.lieCoweight_eq_neg_of_apply_eq_inv`,
-  `ContinuousMonoidHom.lieCoweight_eq_zsmul_of_apply_eq_zpow`: coweights of the trivial cocharacter
-  and of pointwise products, inverses and powers of cocharacters.
-* `ContinuousMonoidHom.lieWeight_lieCoweight_eq_intCast_iff`,
-  `ContinuousMonoidHom.exists_lieWeight_lieCoweight_eq_intCast`: the pairing of a character with a
-  cocharacter is the integer degree of their composite.
-* `ContinuousMonoidHom.lieWeight_comp_apply_lieCoweight`: restriction of characters is dual to
-  pushforward of cocharacters.
-* `ContinuousMonoidHom.lieCoweight_mem_periodLattice`, `ContinuousMonoidHom.range_lieCoweight`:
-  for commutative `G`, the coweights are exactly the elements of the period lattice.
-* `TauCeti.periodLatticeEquivCocharacter_apply_circleExp`,
-  `TauCeti.lieCoweight_periodLatticeEquivCocharacter`: the cocharacter of `X ∈ Λ_ℤ` sends
-  `Circle.exp t` to `exp (t X)`, and its coweight is `X`.
+* {forward}`ContinuousMonoidHom.apply_circleExp_eq_lieExp_lieCoweight`,
+  {forward}`ContinuousMonoidHom.eq_lieCoweight`: the identity
+  $`\psi(\operatorname{Circle.exp}(t)) = \exp(t X_{\psi})`, and uniqueness of a vector
+  satisfying it.
+* {forward}`ContinuousMonoidHom.lieCoweight_comp`: naturality of coweights.
+* {forward}`ContinuousMonoidHom.lieCoweight_one`,
+  {forward}`ContinuousMonoidHom.lieCoweight_eq_add_of_apply_eq_mul`,
+  {forward}`ContinuousMonoidHom.lieCoweight_eq_neg_of_apply_eq_inv`,
+  {forward}`ContinuousMonoidHom.lieCoweight_eq_zsmul_of_apply_eq_zpow`: coweights of the trivial
+  cocharacter and of pointwise products, inverses and powers of cocharacters.
+* {forward}`ContinuousMonoidHom.lieWeight_lieCoweight_eq_intCast_iff`,
+  {forward}`ContinuousMonoidHom.exists_lieWeight_lieCoweight_eq_intCast`: the pairing of a character
+  with a cocharacter is the integer degree of their composite.
+* {forward}`ContinuousMonoidHom.lieWeight_comp_apply_lieCoweight`: restriction of characters is dual
+  to pushforward of cocharacters.
+* {forward}`ContinuousMonoidHom.lieCoweight_mem_periodLattice`,
+  {forward}`ContinuousMonoidHom.range_lieCoweight`: for commutative $`G`, the coweights are exactly
+  the elements of the period lattice.
+* {forward}`TauCeti.periodLatticeEquivCocharacter_apply_circleExp`,
+  {forward}`TauCeti.lieCoweight_periodLatticeEquivCocharacter`: the cocharacter of
+  $`X \in \Lambda_{\mathbb{Z}}` sends {forward_lean}`Circle.exp t` to $`\exp(t(X))`, and its
+  coweight is $`X`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map).
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
 -/
 
 public section
@@ -112,9 +128,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The coweight of a cocharacter -/
 
-/-- The **coweight** `X_ψ = dψ(∂_θ)` of a cocharacter `ψ : Circle → G`: the image under the Lie map
-of `ψ` of the generator of `Circle.exp`. It is characterized by
-`ψ (Circle.exp t) = exp (t X_ψ)` (`ContinuousMonoidHom.apply_circleExp_eq_lieExp_lieCoweight`). -/
+/-- The *coweight* $`X_{\psi} = d\psi(\partial_{\theta})` of a cocharacter {lean}`ψ : Circle → G`:
+the image under the Lie map of {lean}`ψ` of the generator of {name}`Circle.exp`. It is characterized
+by $`\psi(\operatorname{Circle.exp}(t)) = \exp(t X_{\psi})`
+({forward}`ContinuousMonoidHom.apply_circleExp_eq_lieExp_lieCoweight`). -/
 def lieCoweight (ψ : Circle →ₜ* G) : LeftInvariantDerivation I G :=
   lieMap (I := 𝓡 1) (I' := I) ψ circleExpGenerator
 
@@ -122,29 +139,29 @@ theorem lieCoweight_def (ψ : Circle →ₜ* G) :
     lieCoweight (I := I) ψ = lieMap (I := 𝓡 1) (I' := I) ψ circleExpGenerator :=
   (rfl)
 
-/-- **Naturality of coweights.** The coweight of `f ∘ ψ` is the image of the coweight of `ψ` under
-the Lie map of `f`. -/
+/-- *Naturality of coweights.* The coweight of $`f \circ \psi` is the image of the coweight of
+{lean}`ψ` under the Lie map of {lean}`f`. -/
 theorem lieCoweight_comp (f : G →ₜ* G') (ψ : Circle →ₜ* G) :
     lieCoweight (I := I') (f.comp ψ) = lieMap (I := I) (I' := I') f (lieCoweight ψ) := by
   rw [lieCoweight_def, lieMap_comp (I := 𝓡 1) (I' := I) (I'' := I'), LieHom.comp_apply,
     lieCoweight_def]
 
-/-- The identity cocharacter of the circle has the generator of `Circle.exp` as coweight. -/
+/-- The identity cocharacter of the circle has the generator of {name}`Circle.exp` as coweight. -/
 @[simp]
 theorem lieCoweight_id_circle :
     lieCoweight (I := 𝓡 1) (ContinuousMonoidHom.id Circle) = circleExpGenerator := by
   rw [lieCoweight_def, lieMap_id, one_apply_eq_self]
 
 /-- The pairing of a character with the coweight of a cocharacter is the weight of their composite,
-an endomorphism of the circle, at the generator of `Circle.exp`. -/
+an endomorphism of the circle, at the generator of {name}`Circle.exp`. -/
 theorem lieWeight_lieCoweight (χ : G →ₜ* Circle) (ψ : Circle →ₜ* G) :
     lieWeight (I := I) χ (lieCoweight ψ) =
       lieWeight (I := 𝓡 1) (χ.comp ψ) circleExpGenerator := by
   rw [lieWeight_comp (I := 𝓡 1) (I' := I), LinearMap.comp_apply, LieHom.coe_toLinearMap,
     lieCoweight_def]
 
-/-- **Restriction of characters is dual to pushforward of cocharacters**:
-`α_(χ ∘ f)(X_ψ) = α_χ(X_(f ∘ ψ))`. -/
+/-- *Restriction of characters is dual to pushforward of cocharacters*:
+$`\alpha_{\chi \circ f}(X_{\psi}) = \alpha_{\chi}(X_{f \circ \psi})`. -/
 theorem lieWeight_comp_apply_lieCoweight (χ : G' →ₜ* Circle) (f : G →ₜ* G')
     (ψ : Circle →ₜ* G) :
     lieWeight (I := I) (χ.comp f) (lieCoweight ψ) =
@@ -154,15 +171,15 @@ theorem lieWeight_comp_apply_lieCoweight (χ : G' →ₜ* Circle) (f : G →ₜ*
 
 /-! ### The integral pairing of characters and cocharacters -/
 
-/-- **Characters pair integrally with cocharacters**: `α_χ(X_ψ)` is an integer. -/
+/-- *Characters pair integrally with cocharacters*: $`\alpha_{\chi}(X_{\psi})` is an integer. -/
 theorem exists_lieWeight_lieCoweight_eq_intCast (χ : G →ₜ* Circle) (ψ : Circle →ₜ* G) :
     ∃ n : ℤ, lieWeight (I := I) χ (lieCoweight ψ) = n := by
   rw [lieWeight_lieCoweight]
   exact exists_lieWeight_apply_eq_intCast_of_mem_periodLattice _
     circleExpGenerator_mem_periodLattice
 
-/-- **The pairing of a character with a cocharacter is the degree of their composite**:
-`α_χ(X_ψ) = n` exactly when `χ (ψ z) = z ^ n` for every `z` on the circle. -/
+/-- *The pairing of a character with a cocharacter is the degree of their composite*:
+$`\alpha_{\chi}(X_{\psi}) = n` exactly when $`\chi(\psi(z)) = z^n` for every $`z` on the circle. -/
 theorem lieWeight_lieCoweight_eq_intCast_iff (χ : G →ₜ* Circle) (ψ : Circle →ₜ* G) (n : ℤ) :
     lieWeight (I := I) χ (lieCoweight ψ) = n ↔ ∀ z, χ (ψ z) = z ^ n := by
   rw [lieWeight_lieCoweight, lieWeight_circleExpGenerator_eq_intCast_iff, coe_comp]
@@ -170,13 +187,14 @@ theorem lieWeight_lieCoweight_eq_intCast_iff (χ : G →ₜ* Circle) (ψ : Circl
 
 variable [T2Space G] [BoundarylessManifold I G]
 
-/-- **The defining identity of the coweight**: `ψ (Circle.exp t) = exp (t X_ψ)`. -/
+/-- *The defining identity of the coweight*:
+$`\psi(\operatorname{Circle.exp}(t)) = \exp(t X_{\psi})`. -/
 theorem apply_circleExp_eq_lieExp_lieCoweight (ψ : Circle →ₜ* G) (t : ℝ) :
     ψ (Circle.exp t) = lieExp (I := I) (t • lieCoweight ψ) := by
   rw [← lieExp_circleExpGenerator, map_lieExp (I := 𝓡 1) (I' := I), map_smul, lieCoweight_def]
 
-/-- **Uniqueness of the coweight.** A vector `X` with `ψ (Circle.exp t) = exp (t X)` for every `t`
-is the coweight of `ψ`. -/
+/-- *Uniqueness of the coweight.* A vector {lean}`X` with
+$`\psi(\operatorname{Circle.exp}(t)) = \exp(t X)` for every $`t` is the coweight of {lean}`ψ`. -/
 theorem eq_lieCoweight {ψ : Circle →ₜ* G} {X : LeftInvariantDerivation I G}
     (h : ∀ t : ℝ, ψ (Circle.exp t) = lieExp (t • X)) : X = lieCoweight ψ := by
   apply oneParameterSubgroup_injective (I := I) (G := G)
@@ -184,7 +202,7 @@ theorem eq_lieCoweight {ψ : Circle →ₜ* G} {X : LeftInvariantDerivation I G}
   rw [← ofAdd_toAdd t, oneParameterSubgroup_apply, oneParameterSubgroup_apply, ← h,
     apply_circleExp_eq_lieExp_lieCoweight (I := I)]
 
-/-- **Cocharacters are determined by their coweights.** -/
+/-- *Cocharacters are determined by their coweights.* -/
 theorem lieCoweight_injective :
     Function.Injective (lieCoweight (I := I) : (Circle →ₜ* G) → LeftInvariantDerivation I G) := by
   intro ψ φ h
@@ -203,7 +221,8 @@ theorem lieCoweight_eq_neg_of_apply_eq_inv {ψ φ : Circle →ₜ* G} (h : ∀ z
   (eq_lieCoweight fun t ↦ by
     rw [h, apply_circleExp_eq_lieExp_lieCoweight (I := I), smul_neg, lieExp_neg]).symm
 
-/-- The coweight of the pointwise `n`-th power of a cocharacter is `n` times its coweight. -/
+/-- The coweight of the pointwise {lean}`n`-th power of a cocharacter is {lean}`n` times its
+coweight. -/
 theorem lieCoweight_eq_zsmul_of_apply_eq_zpow {ψ φ : Circle →ₜ* G} {n : ℤ}
     (h : ∀ z, φ z = ψ z ^ n) :
     lieCoweight (I := I) φ = n • lieCoweight ψ :=
@@ -235,8 +254,9 @@ section Commutative
 
 variable [IsMulCommutative G]
 
-/-- **Coweights lie in the period lattice**: `exp(2π X_ψ) = ψ (Circle.exp 2π) = 1`. This is the
-preservation of period lattices by `ψ`, applied to the generator of `Circle.exp`. -/
+/-- *Coweights lie in the period lattice*:
+$`\exp(2\pi X_{\psi}) = \psi(\operatorname{Circle.exp}(2\pi)) = 1`. This is the preservation of
+period lattices by {lean}`ψ`, applied to the generator of {name}`Circle.exp`. -/
 theorem lieCoweight_mem_periodLattice (ψ : Circle →ₜ* G) :
     lieCoweight (I := I) ψ ∈ periodLattice I G :=
   lieMap_mem_periodLattice (I := 𝓡 1) (I' := I) ψ circleExpGenerator_mem_periodLattice
@@ -256,7 +276,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G]
   [IsMulCommutative G]
 
-/-- The cocharacter `Circle.exp t ↦ exp (t X)` of an element `X` of the period lattice. -/
+/-- The cocharacter $`\operatorname{Circle.exp}(t) \mapsto \exp(t X)` of an element {lean}`X` of the
+period lattice. -/
 private def periodLatticeCocharacter (X : periodLattice I G) : Circle →ₜ* G :=
   circleLift (oneParameterSubgroup (X : LeftInvariantDerivation I G))
     (by rw [oneParameterSubgroup_apply]; exact mem_periodLattice.1 X.property)
@@ -268,11 +289,11 @@ private theorem periodLatticeCocharacter_circleExp (X : periodLattice I G) (t : 
 variable [IsTopologicalGroup G]
 
 variable (I G) in
-/-- **The cocharacters of a commutative Lie group are its period lattice**, as groups. An element
-`X` of the period lattice `Λ_ℤ = (2π)⁻¹ ker(exp)` corresponds to the cocharacter
-`Circle.exp t ↦ exp (t X)`, and a cocharacter to its coweight. Addition in `Λ_ℤ` is the pointwise
-product of cocharacters, so zero, negation and integer multiples are the trivial cocharacter and
-pointwise inverses and powers. -/
+/-- *The cocharacters of a commutative Lie group are its period lattice*, as groups. An element $`X`
+of the period lattice $`\Lambda_{\mathbb{Z}} = (2\pi)^{-1} \ker(\exp)` corresponds to the
+cocharacter $`\operatorname{Circle.exp}(t) \mapsto \exp(t X)`, and a cocharacter to its coweight.
+Addition in $`\Lambda_{\mathbb{Z}}` is the pointwise product of cocharacters, so zero,
+negation and integer multiples are the trivial cocharacter and pointwise inverses and powers. -/
 def periodLatticeEquivCocharacter : periodLattice I G ≃+ Additive (Circle →ₜ* G) where
   toFun X := .ofMul (periodLatticeCocharacter X)
   invFun ψ := ⟨lieCoweight ψ.toMul, lieCoweight_mem_periodLattice ψ.toMul⟩
@@ -283,14 +304,15 @@ def periodLatticeEquivCocharacter : periodLattice I G ≃+ Additive (Circle →�
     simp only [toMul_add, toMul_ofMul, mul_apply,
       periodLatticeCocharacter_circleExp, AddSubgroup.coe_add, smul_add, lieExp_add]
 
-/-- The cocharacter of an element `X` of the period lattice sends `Circle.exp t` to `exp (t X)`. -/
+/-- The cocharacter of an element {lean}`X` of the period lattice sends {lean}`Circle.exp t` to
+$`\exp(t(X))`. -/
 @[simp]
 theorem periodLatticeEquivCocharacter_apply_circleExp (X : periodLattice I G) (t : ℝ) :
     (periodLatticeEquivCocharacter I G X).toMul (Circle.exp t) =
       lieExp (t • (X : LeftInvariantDerivation I G)) :=
   periodLatticeCocharacter_circleExp X t
 
-/-- The inverse of `periodLatticeEquivCocharacter` sends a cocharacter to its coweight. -/
+/-- The inverse of {name}`periodLatticeEquivCocharacter` sends a cocharacter to its coweight. -/
 @[simp]
 theorem coe_periodLatticeEquivCocharacter_symm_apply (ψ : Additive (Circle →ₜ* G)) :
     ((periodLatticeEquivCocharacter I G).symm ψ : LeftInvariantDerivation I G) =
@@ -316,7 +338,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G]
   [IsMulCommutative G]
 
-/-- **The coweights of a commutative Lie group are exactly the elements of its period lattice.** -/
+/-- *The coweights of a commutative Lie group are exactly the elements of its period lattice.* -/
 theorem range_lieCoweight :
     Set.range (lieCoweight (I := I) : (Circle →ₜ* G) → LeftInvariantDerivation I G) =
       periodLattice I G := by

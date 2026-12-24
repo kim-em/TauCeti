@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Subgroup.TranslatedChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charted spaces on subgroup slices
 
-An ambient chart that identifies a subgroup with the coordinate slice `F × {0}` can first be
+An ambient chart that identifies a subgroup with the coordinate slice $`F \times \{0\}` can first be
 translated from the identity to any subgroup point and then restricted to the subgroup subtype with
-values in `F`. These preferred charts equip the subgroup with a charted-space structure.
+values in $`F`. These preferred charts equip the subgroup with a charted-space structure.
 
 The construction is topological.  Its atlas contains exactly the preferred charts obtained by
 translating the supplied identity chart; it does not by itself assert smooth compatibility, a
@@ -20,14 +23,15 @@ manifold structure, or smoothness of the group operations.
 
 ## Main definitions
 
-* `Subgroup.preferredSliceChart` restricts the translated identity chart at a subgroup point.
-* `Subgroup.chartedSpaceOfIsSliceChart` equips a subgroup with the resulting charted-space
+* {forward}`Subgroup.preferredSliceChart` restricts the translated identity chart at a subgroup
+  point.
+* {forward}`Subgroup.chartedSpaceOfIsSliceChart` equips a subgroup with the resulting charted-space
   structure.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* H. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* H. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section
@@ -43,8 +47,8 @@ section Translation
 
 variable [ContinuousConstSMul G G]
 
-/-- The preferred subgroup chart at `g`: the slice chart of the subgroup induced by the given
-ambient chart translated by `g`, as a linear slice chart of the family of all translates. -/
+/-- The preferred subgroup chart at {lean}`g`: the slice chart of the subgroup induced by the given
+ambient chart translated by {lean}`g`, as a linear slice chart of the family of all translates. -/
 noncomputable def preferredSliceChart (K : Subgroup G)
     (e : OpenPartialHomeomorph G (F × F'))
     (he : TauCeti.IsSliceChart e ((univ : Set F) ×ˢ ({0} : Set F')) (K : Set G))
@@ -53,7 +57,7 @@ noncomputable def preferredSliceChart (K : Subgroup G)
     (fun g : K ↦ (Homeomorph.smul (g : G)).symm.transOpenPartialHomeomorph e)
     (K.isSliceChart_smul_symm_transOpenPartialHomeomorph e he) g
 
-/-- The preferred subgroup chart at `g` sees exactly the subgroup points in the source of its
+/-- The preferred subgroup chart at {lean}`g` sees exactly the subgroup points in the source of its
 translated ambient chart. -/
 @[simp]
 theorem preferredSliceChart_source (K : Subgroup G)
@@ -128,7 +132,7 @@ noncomputable def chartedSpaceOfIsSliceChart (K : Subgroup G)
       rw [Homeomorph.transOpenPartialHomeomorph_source]
       simpa [Homeomorph.smul_symm_apply, smul_eq_mul] using h1
 
-/-- The atlas of `chartedSpaceOfIsSliceChart` is exactly the range of its preferred translated
+/-- The atlas of {name}`chartedSpaceOfIsSliceChart` is exactly the range of its preferred translated
 slice charts. -/
 @[simp]
 theorem chartedSpaceOfIsSliceChart_atlas (K : Subgroup G)
@@ -139,8 +143,8 @@ theorem chartedSpaceOfIsSliceChart_atlas (K : Subgroup G)
       Set.range (preferredSliceChart K e he) :=
   TauCeti.linearSliceChartedSpace_atlas _ _ _
 
-/-- The preferred chart installed by `chartedSpaceOfIsSliceChart` is the translated slice chart at
-the given subgroup point. -/
+/-- The preferred chart installed by {name}`chartedSpaceOfIsSliceChart` is the translated slice
+chart at the given subgroup point. -/
 @[simp]
 theorem chartedSpaceOfIsSliceChart_chartAt (K : Subgroup G)
     (e : OpenPartialHomeomorph G (F × F'))

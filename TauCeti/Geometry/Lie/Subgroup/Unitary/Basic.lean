@@ -15,57 +15,68 @@ public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Topology.Algebra.Star.RealModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary group as an embedded Lie subgroup, and its Lie algebra
 
-For a finite-dimensional real normed star algebra `R`, the unitary elements of `Rˣ` form a closed
-subgroup `unitarySubgroup Rˣ` of the Lie group `Rˣ`.  This file computes the Lie algebra that
-`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to it: in the canonical algebra coordinates of
-`TauCeti.Lie.unitsLieAlgebraLieEquiv` it is `skewAdjoint R`, the elements with `star x = -x`.  The
-same closedness makes the unitary group an embedded Lie subgroup of `Rˣ` by the closed-subgroup
-theorem, so it is a Lie group in its own right; that is recorded here too.
+For a finite-dimensional real normed star algebra $`R`, the unitary elements of $`R^x` form a closed
+subgroup $`\operatorname{unitarySubgroup}(R^x)` of the Lie group $`R^x`. This file computes the Lie
+algebra that {name}`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to it: in the canonical algebra
+coordinates of {name}`TauCeti.Lie.unitsLieAlgebraLieEquiv` it is $`\operatorname{skewAdjoint}(R)`,
+the elements with {forward_lean}`star x = -x`. The same closedness makes the unitary group an
+embedded Lie subgroup of $`R^x` by the closed-subgroup theorem, so it is a Lie group in its own
+right; that is recorded here too.
 
 Two inputs meet here: the characterization of the exponential lines that stay unitary,
-`TauCeti.forall_exp_smul_mem_unitary_iff_mem_skewAdjoint`, and the algebra-coordinate form of the
-Lie algebra of a closed subgroup of units,
-`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`, whose closedness
-hypothesis is supplied by `TauCeti.isClosed_unitarySubgroup_units`.
+{name}`TauCeti.forall_exp_smul_mem_unitary_iff_mem_skewAdjoint`, and the algebra-coordinate form of
+the Lie algebra of a closed subgroup of units,
+{name}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`, whose closedness
+hypothesis is supplied by {name}`TauCeti.isClosed_unitarySubgroup_units`.
 
-Specialized to `R = Matrix n n 𝕜` with `𝕜 = ℝ` or `ℂ` this is the classical statement that the
-Lie algebra of the unitary matrix group is the skew-Hermitian matrices, `Aᴴ = -A`: over `ℂ` the
-unitary Lie algebra `𝔲 n`, and over `ℝ`, where the conjugate transpose is the transpose, the
-orthogonal Lie algebra `LieAlgebra.Orthogonal.so n ℝ`.  The subgroup appearing there,
-`unitarySubgroup (Matrix n n 𝕜)ˣ`, is the preimage of Mathlib's `Matrix.unitaryGroup n 𝕜`, which
-is `unitary (Matrix n n 𝕜)`, under the coercion `Units.val`; that is Mathlib's
-`Units.unitary_eq`.  Unlike the symplectic and special orthogonal computations, which are
-matrix-level from the start, nothing here is special to matrices, so the general algebra is the
-natural altitude and the matrix groups are read off from it.
+Specialized to {forward_lean}`R = Matrix n n 𝕜` with $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`
+this is the classical statement that the Lie algebra of the unitary matrix group is the
+skew-Hermitian matrices, $`A^{\mathsf{H}} = -A`: over $`\mathbb{C}` the unitary Lie algebra
+$`\mathfrak{u} n`, and over $`\mathbb{R}`, where the conjugate transpose is the transpose, the
+orthogonal Lie algebra $`\mathfrak{so}(n, \mathbb{R})`. The subgroup appearing there,
+$`\operatorname{unitarySubgroup}(\operatorname{Matrix}(n, n, \mathbb{k})^\times)`, is the preimage
+of Mathlib's {name}`Matrix.unitaryGroup` (for index type $`n` and scalars $`\mathbb{k}`), which is
+$`\operatorname{unitary}(\operatorname{Matrix}(n, n, \mathbb{k}))`, under the coercion
+{name}`Units.val`; that is Mathlib's {name}`Units.unitary_eq`. Unlike the symplectic and special
+orthogonal computations, which are matrix-level from the start, nothing here is special to matrices,
+so the general algebra is the natural altitude and the matrix groups are read off from it.
 
-Over `ℝ` this meets `TauCeti/Geometry/Lie/Subgroup/SpecialOrthogonal.lean` without overlapping
-it: that file computes the Lie algebra of the *special* orthogonal carrier cut out by a quadratic
-form, this one the Lie algebra of the full orthogonal group `unitarySubgroup (Matrix n n ℝ)ˣ`.
-The two subgroups differ, and their Lie algebras agree because the special orthogonal group is
-open in the orthogonal one, so the two have the same exponential lines through `1`.
+Over $`\mathbb{R}` this meets {module -checked}`TauCeti.Geometry.Lie.Subgroup.SpecialOrthogonal`
+without overlapping it: that file computes the Lie algebra of the _special_ orthogonal carrier cut
+out by a quadratic form, this one the Lie algebra of the full orthogonal group
+$`\operatorname{unitarySubgroup}(\operatorname{Matrix}(n, n, \mathbb{R})^\times)`. The two subgroups
+differ, and their Lie algebras agree because the special orthogonal group is open in the orthogonal
+one, so the two have the same exponential lines through $`1`.
 
-The *special* unitary group needs `det (exp A) = exp (Matrix.trace A)` to cut it out of the
-unitary group, and is not treated here.
+The _special_ unitary group needs $`\det(\exp(A)) = \exp(\operatorname{trace}(A))` to cut it out of
+the unitary group, and is not treated here.
 
 ## Main results
 
-* `TauCeti.Lie.matrixUnitaryEmbeddedLieSubgroupData`: the native matrix unitary subgroup data.
-* `TauCeti.Lie.matrixUnitaryChartedSpace`, `TauCeti.Lie.matrixUnitaryLieGroup`: its native
-  closed-subgroup charts and real Lie-group structure for arbitrary finite matrix indices.
+* {forward}`TauCeti.Lie.matrixUnitaryEmbeddedLieSubgroupData`: the native matrix unitary subgroup
+  data.
+* {forward}`TauCeti.Lie.matrixUnitaryChartedSpace`, {forward}`TauCeti.Lie.matrixUnitaryLieGroup`:
+  its native closed-subgroup charts and real Lie-group structure for arbitrary finite matrix
+  indices.
 
-* `TauCeti.Lie.forall_lieExp_mem_unitarySubgroup_iff_mem_skewAdjoint`: in algebra coordinates, the
-  abstract exponential line of `x` stays unitary exactly when `x` is skew-adjoint.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdjoint`:
-  **the Lie algebra of the unitary group is the skew-adjoint elements.**
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspose_eq_neg`:
-  the matrix form, with the skew-adjointness spelled out as `Aᴴ = -A`.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_so`: over `ℝ` the
-  unitary matrix group is the orthogonal group, and its Lie algebra is Mathlib's `so`.
-* `TauCeti.Lie.isEmbeddedLieSubgroup_unitarySubgroup`: the unitary group is an embedded Lie
+* {forward}`TauCeti.Lie.forall_lieExp_mem_unitarySubgroup_iff_mem_skewAdjoint`: in algebra
+  coordinates, the abstract exponential line of $`x` stays unitary exactly when $`x` is
+  skew-adjoint.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdjoint`:
+  *the Lie algebra of the unitary group is the skew-adjoint elements.*
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspose_eq_neg`:
+  the matrix form, with the skew-adjointness spelled out as $`A^{\mathsf{H}} = -A`.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_so`: over
+  $`\mathbb{R}` the unitary matrix group is the orthogonal group, and its Lie algebra is Mathlib's
+  {name (full := LieAlgebra.Orthogonal.so)}`so`.
+* {forward}`TauCeti.Lie.isEmbeddedLieSubgroup_unitarySubgroup`: the unitary group is an embedded Lie
   subgroup of the units, so a Lie group in its own right.
 -/
 
@@ -85,7 +96,7 @@ section Algebra
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R] [StarRing R]
   [ContinuousStar R]
 
-/-- In the canonical algebra coordinates of the Lie algebra of `Rˣ`, an element generates a
+/-- In the canonical algebra coordinates of the Lie algebra of $`R^x`, an element generates a
 one-parameter subgroup of unitaries exactly when it is skew-adjoint. -/
 -- Normalize the whole exponential-line predicate before subgroup membership expands.
 @[simp↓]
@@ -99,9 +110,9 @@ theorem forall_lieExp_mem_unitarySubgroup_iff_mem_skewAdjoint (x : R) :
   simp only [mem_unitarySubgroup_iff, Units.unitary_eq, Submonoid.mem_comap,
     Units.coeHom_apply, TauCeti.expUnit_coe]
 
-/-- **The Lie algebra of the unitary group is the skew-adjoint elements.**  An element of a
+/-- *The Lie algebra of the unitary group is the skew-adjoint elements.*  An element of a
 finite-dimensional real normed star algebra belongs to the Lie algebra of the closed subgroup of
-unitary units exactly when `star x = -x`. -/
+unitary units exactly when {lean}`star x = -x`. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdjoint (x : R) :
@@ -114,9 +125,10 @@ theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdj
     ((forall_lieExp_unitsLieAlgebraLieEquiv_symm_smul_mem_iff _ x).symm.trans
       (forall_lieExp_mem_unitarySubgroup_iff_mem_skewAdjoint x))
 
-/-- **The unitary group is an embedded Lie subgroup of the units.**  Being a closed subgroup of
-the Lie group `Rˣ`, it is a Lie group for its subspace topology.  Specialized to
-`R = Matrix n n 𝕜` this is the unitary matrix group, and over `ℝ` the orthogonal matrix group. -/
+/-- *The unitary group is an embedded Lie subgroup of the units.* Being a closed subgroup of the Lie
+group $`R^x`, it is a Lie group for its subspace topology. Specialized to
+{forward_lean}`R = Matrix n n 𝕜` this is the unitary matrix group, and over $`\mathbb{R}` the
+orthogonal matrix group. -/
 theorem isEmbeddedLieSubgroup_unitarySubgroup :
     IsEmbeddedLieSubgroup (I := 𝓘(ℝ, R)) (unitarySubgroup Rˣ) :=
   isEmbeddedLieSubgroup_of_isClosed (isClosed_unitarySubgroup_units R)
@@ -134,9 +146,9 @@ attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContin
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- **The Lie algebra of the unitary matrix group is the skew-Hermitian matrices.**  Over `ℂ`
-this is `𝔲 n`; over `ℝ`, where the conjugate transpose is the transpose, it is the orthogonal Lie
-algebra. -/
+/-- *The Lie algebra of the unitary matrix group is the skew-Hermitian matrices.* Over $`\mathbb{C}`
+this is $`\mathfrak{u} n`; over $`\mathbb{R}`, where the conjugate transpose is the transpose, it is
+the orthogonal Lie algebra. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspose_eq_neg
@@ -146,7 +158,7 @@ theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspo
   rw [unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdjoint,
     skewAdjoint.mem_iff, Matrix.star_eq_conjTranspose]
 
-/-- The real unitary matrix Lie algebra is Mathlib's orthogonal Lie algebra: over `ℝ` the
+/-- The real unitary matrix Lie algebra is Mathlib's orthogonal Lie algebra: over $`\mathbb{R}` the
 conjugate transpose is the transpose, so skew-Hermitian is skew-symmetric. -/
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_so (A : Matrix n n ℝ) :
     (unitsLieAlgebraLieEquiv (R := Matrix n n ℝ)).symm A ∈
@@ -164,7 +176,7 @@ def matrixUnitaryEmbeddedLieSubgroupData :
     (TauCeti.isClosed_unitarySubgroup_units (Matrix n n 𝕜))
 
 variable (n 𝕜) in
-/-- The closed-subgroup charts on the unitary subgroup of `GL n 𝕜`, over `ℝ`. -/
+/-- The closed-subgroup charts on the unitary subgroup of {lean}`GL n 𝕜`, over $`\mathbb{R}`. -/
 instance matrixUnitaryChartedSpace :
     ChartedSpace (lieSubalgebraOfSubgroup
       (I := 𝓘(ℝ, Matrix n n 𝕜)) (unitarySubgroup (GL n 𝕜))).toSubmodule
@@ -172,7 +184,7 @@ instance matrixUnitaryChartedSpace :
   (matrixUnitaryEmbeddedLieSubgroupData (n := n) (𝕜 := 𝕜)).chartedSpace
 
 variable (n 𝕜) in
-/-- The real Lie-group structure on the unitary subgroup of `GL n 𝕜`. -/
+/-- The real Lie-group structure on the unitary subgroup of {lean}`GL n 𝕜`. -/
 instance matrixUnitaryLieGroup :
     LieGroup 𝓘(ℝ, (lieSubalgebraOfSubgroup
       (I := 𝓘(ℝ, Matrix n n 𝕜)) (unitarySubgroup (GL n 𝕜))).toSubmodule) ∞

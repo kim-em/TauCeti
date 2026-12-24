@@ -8,12 +8,15 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import TauCeti.Algebra.GroupAction.Prod
 
+set_option doc.verso true
+
 /-!
 # Smooth independent product actions
 
-The independent product of actions by `C^n` maps acts by `C^n` maps on the product manifold.
-Use `open scoped TauCeti.IndependentProd` for the coordinatewise action and its smoothness
-instance. The action uses the original manifold structures and the product model with corners.
+The independent product of actions by $`C^n` maps acts by $`C^n` maps on the product manifold.
+Use {syntax command}`open scoped TauCeti.IndependentProd` for the coordinatewise action and its
+smoothness instance. The action uses the original manifold structures and the product model with
+corners.
 -/
 
 public section
@@ -30,8 +33,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M N G K : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N] [SMul G M] [SMul K N] {n : ℕ∞ω}
 
-/-- Independent products of `C^n` action maps are `C^n`. -/
-@[to_additive /-- Independent products of `C^n` additive action maps are `C^n`. -/]
+/-- Independent products of $`C^n` action maps are $`C^n`. -/
+@[to_additive /-- Independent products of $`C^n` additive action maps are $`C^n`. -/]
 scoped instance contMDiffConstSMul [ContMDiffConstSMul I n G M] [ContMDiffConstSMul J n K N] :
     ContMDiffConstSMul (I.prod J) n (G × K) (M × N) where
   contMDiff_const_smul g := (contMDiff_const_smul g.1).prodMap (contMDiff_const_smul g.2)

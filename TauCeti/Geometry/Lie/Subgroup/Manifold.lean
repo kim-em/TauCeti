@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.ChartedSpace
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth subgroup slice charts
 
-An ambient smooth chart that identifies a subgroup with a linear slice induces a smooth atlas on
-the subgroup. The transition between the preferred charts at `g` and `h` is obtained by inserting
-the zero transverse coordinate, applying the ambient inverse chart, translating by `h⁻¹ * g`, and
-then reading the tangential coordinate of the ambient chart.
+An ambient smooth chart that identifies a subgroup with a linear slice induces a smooth atlas on the
+subgroup. The transition between the preferred charts at $`g` and $`h` is obtained by inserting the
+zero transverse coordinate, applying the ambient inverse chart, translating by $`h^{-1} \cdot g`,
+and then reading the tangential coordinate of the ambient chart.
 
 ## Main results
 
-* `Subgroup.contDiffOn_preferredSliceChart_transition` proves that transitions between preferred
-  subgroup slice charts are smooth.
-* `Subgroup.isManifold_chartedSpaceOfIsSliceChart` equips the charted subgroup with a smooth
-  manifold structure.
+* {forward}`Subgroup.contDiffOn_preferredSliceChart_transition` proves that transitions between
+  preferred subgroup slice charts are smooth.
+* {forward}`Subgroup.isManifold_chartedSpaceOfIsSliceChart` equips the charted subgroup with a
+  smooth manifold structure.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* H. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* H. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section
@@ -41,8 +44,8 @@ section TransitionFormula
 variable {G F F' : Type*} [Group G] [TopologicalSpace G]
   [TopologicalSpace F] [TopologicalSpace F'] [Zero F'] [ContinuousConstSMul G G]
 
-/-- The transition from the preferred chart at `g` to the preferred chart at `h` is the
-tangential coordinate of ambient translation by `h⁻¹ * g`, restricted to the zero transverse
+/-- The transition from the preferred chart at {lean}`g` to the preferred chart at {lean}`h` is the
+tangential coordinate of ambient translation by $`h^{-1} \cdot g`, restricted to the zero transverse
 slice. -/
 theorem preferredSliceChart_transition_apply (K : Subgroup G)
     (e : OpenPartialHomeomorph G (F × F'))

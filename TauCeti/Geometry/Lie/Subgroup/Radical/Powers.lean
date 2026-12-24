@@ -11,12 +11,14 @@ public import TauCeti.Topology.Algebra.Group.Units.Conjugation
 import TauCeti.LinearAlgebra.Eigenspace.Separation
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 
+set_option doc.verso true
+
 /-!
 # Unipotent action modulo the radical
 
-Let `H` normalize `N`. The subgroup `centralizerModRadical H N` acts trivially
-on the Lie algebra of `N` modulo the solvable radical of the Lie algebra
-of `H`. Thus the action of a product `u * c` agrees there with that of `u`.
+Let $`H` normalize $`N`. The subgroup $`\operatorname{centralizerModRadical}(H, N)` acts trivially
+on the Lie algebra of $`N` modulo the solvable radical of the Lie algebra
+of $`H`. Thus the action of a product $`u \cdot c` agrees there with that of $`u`.
 A common dimension bound extends unipotence to the closure of the product.
 
 ## References
@@ -71,8 +73,8 @@ private theorem pow_conjLinear_mul_sub_mem_linearLieSubalgebraRadical
     rw [he]
     exact (linearLieSubalgebraRadical H).sub_mem ((linearLieSubalgebraRadical H).add_mem h1 h2) ih
 
-/-- The closure of the product of `U` with `centralizerModRadical H N`
-acts unipotently on the Lie algebra of `N` modulo the radical of the Lie algebra of `H`. -/
+/-- The closure of the product of {lean}`U` with {lean}`centralizerModRadical H N` acts unipotently
+on the Lie algebra of {lean}`N` modulo the radical of the Lie algebra of {lean}`H`. -/
 theorem pow_conjLinear_sub_one_mem_linearLieSubalgebraRadical_of_mem_topologicalClosure_sup
     (hn : H ≤ Subgroup.normalizer (N : Set Aˣ)) (hu : U ≤ H)
     (hp : ∀ u ∈ U, IsNilpotent (Units.conjLinear ℝ u - 1))
@@ -94,8 +96,8 @@ theorem pow_conjLinear_sub_one_mem_linearLieSubalgebraRadical_of_mem_topological
   rwa [he, LinearMap.zero_apply, sub_zero] at hr
 
 /-- For an element of the product closure in the identity component,
-every eigenvector in the Lie algebra of `N` with eigenvalue different
-from one belongs to `[𝔥, rad 𝔥]`. -/
+every eigenvector in the Lie algebra of {lean}`N` with eigenvalue different
+from one belongs to $`[\mathfrak{h}, \operatorname{rad} \mathfrak{h}]`. -/
 theorem mem_linearLieSubalgebraBracketRadical_of_conjLinear_eq_smul_of_mem_topologicalClosure_sup
     (hH : IsClosed (H : Set Aˣ)) (hn : H ≤ Subgroup.normalizer (N : Set Aˣ)) (hu : U ≤ H)
     (hp : ∀ u ∈ U, IsNilpotent (Units.conjLinear ℝ u - 1))

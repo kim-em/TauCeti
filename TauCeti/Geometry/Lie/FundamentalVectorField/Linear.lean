@@ -9,82 +9,94 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField
 import TauCeti.Analysis.InnerProductSpace.IsometricSMul
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental vector fields of linear actions
 
-Let a group `G` modelled on a manifold act `C¹` and linearly on a normed space `V`, that is, by a
-`DistribMulAction` commuting with the scalars. The fundamental vector field
-`ξ_V(v) = d_1(g ↦ g • v)(ξ)` (`TauCeti.fundamentalVectorField`) of every `ξ` in the Lie algebra is
-then a linear vector field: `ξ_V(u + v) = ξ_V(u) + ξ_V(v)` and `ξ_V(c • v) = c • ξ_V(v)`, because
-the orbit maps of `u + v` and `c • v` are the sum and the scalar multiple of the orbit maps of `u`
-and `v`. The resulting endomorphism `ξ_V` of `V` is the derivative at the identity of the
-representation `g ↦ (v ↦ g • v)`.
+Let a group $`G` modelled on a manifold act $`C^1` and linearly on a normed space $`V`, that is, by
+a {name}`DistribMulAction` commuting with the scalars. The fundamental vector field
+$`\xi_V(v) = d_1(g \mapsto g \cdot v)(\xi)` ({name}`TauCeti.fundamentalVectorField`) of every $`\xi`
+in the Lie algebra is then a linear vector field: $`\xi_V(u + v) = \xi_V(u) + \xi_V(v)` and
+$`\xi_V(c \cdot v) = c \cdot \xi_V(v)`, because the orbit maps of $`u + v` and $`c \cdot v` are the
+sum and the scalar multiple of the orbit maps of $`u` and $`v`. The resulting endomorphism $`\xi_V`
+of $`V` is the derivative at the identity of the representation $`g \mapsto (v \mapsto g \cdot v)`.
 
-This file bundles these endomorphisms as a linear map from the Lie algebra to `V →ₗ V`
-(`TauCeti.fundamentalLinearMap`). If the action preserves a continuous bilinear map `B`, then
-every `ξ_V` is skew for `B`, `B (ξ_V u) w = -B u (ξ_V w)`
-(`ContinuousLinearMap.apply_fundamentalLinearMap_left`): this is the derivative at the identity
-of `B (g • u) (g • w) = B u w`. For a symplectic form it places `ξ_V` in the symplectic Lie algebra,
-which is the input for the quadratic moment map of a linear symplectic representation. For an
-action by isometries of a real or complex inner product space, every `ξ_V` is skew-adjoint for the
-inner product (`TauCeti.inner_fundamentalLinearMap_left`). If instead
-`B : V × W → U` is equivariant, `B (g • u) (g • w) = g • B u w`, then `ξ` acts on its values by
-the Leibniz rule `ξ_U (B u w) = B (ξ_V u) w + B u (ξ_W w)`
-(`ContinuousLinearMap.fundamentalLinearMap_apply_apply_eq_add`). If `G` acts linearly over a
-second field of scalars, such as `ℂ` for a complex representation of a real Lie group, every `ξ_V`
-is linear over it (`TauCeti.fundamentalLinearMap_apply_smul`).
+This file bundles these endomorphisms as a linear map from the Lie algebra to the linear
+endomorphisms of $`V` ({forward}`TauCeti.fundamentalLinearMap`). If the action preserves a
+continuous bilinear map $`B`, then every $`\xi_V` is skew for $`B`,
+$`B(\xi_V u)(w) = -B(u)(\xi_V w)` ({forward}`ContinuousLinearMap.apply_fundamentalLinearMap_left`):
+this is the derivative at the identity of $`B (g \cdot u) (g \cdot w) = B u w`. For a symplectic
+form it places $`\xi_V` in the symplectic Lie algebra, which is the input for the quadratic moment
+map of a linear symplectic representation. For an action by isometries of a real or complex inner
+product space, every $`\xi_V` is skew-adjoint for the inner product
+({forward}`TauCeti.inner_fundamentalLinearMap_left`). If instead $`B : V \times W \to U` is
+equivariant, $`B (g \cdot u) (g \cdot w) = g \cdot B u w`, then $`\xi` acts on its values by the
+Leibniz rule $`\xi_U(B(u)(w)) = B(\xi_V u)(w) + B(u)(\xi_W w)`
+({forward}`ContinuousLinearMap.fundamentalLinearMap_apply_apply_eq_add`). If $`G` acts linearly over
+a second field of scalars, such as $`\mathbb{C}` for a complex representation of a real Lie group,
+every $`\xi_V` is linear over it ({forward}`TauCeti.fundamentalLinearMap_apply_smul`).
 
-The infinitesimal action computes the derivative of `y ↦ g y • u y` for maps `g` into `G` and `u`
-into `V`: `d(g • u) = g • (du + θ(dg)_V u)`, where `θ(dg) = g⁻¹ dg` is the left Maurer–Cartan form
-evaluated on `dg` (`TauCeti.mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap`). For a real Lie
-group, it is moreover equivariant, `g • ξ_V(v) = (Ad_g ξ)_V(g • v)`
-(`TauCeti.smul_fundamentalLinearMap`). These are the two identities behind the local expression
-`d + ρ_*(A)` of a connection induced on an associated vector bundle. For a `C²` linear action of a
-real Lie group, `ξ ↦ ξ_V` is moreover a Lie algebra homomorphism,
-`⁅ξ, η⁆_V = ξ_V ∘ η_V - η_V ∘ ξ_V` (`TauCeti.fundamentalLinearMap_lie`), which turns the curvature
-of a principal connection into the curvature of the induced connection.
+The infinitesimal action computes the derivative of $`y \mapsto g y \cdot u y` for maps $`g` into
+$`G` and $`u` into $`V`: $`d(g \cdot u) = g \cdot (du + \theta(dg)_V u)`, where
+$`\theta(dg) = g^{-1} dg` is the left Maurer–Cartan form evaluated on $`dg`
+({forward}`TauCeti.mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap`). For a real Lie group, it
+is moreover equivariant, $`g \cdot \xi_V(v) = (\operatorname{Ad}_g \xi)_V(g \cdot v)`
+({forward}`TauCeti.smul_fundamentalLinearMap`). These are the two identities behind the local
+expression $`d + \rho_*(A)` of a connection induced on an associated vector bundle. For a $`C^2`
+linear action of a real Lie group, $`\xi \mapsto \xi_V` is moreover a Lie algebra homomorphism,
+$`[\xi, \eta]_V = \xi_V \circ \eta_V - \eta_V \circ \xi_V`
+({forward}`TauCeti.fundamentalLinearMap_lie`), which turns the curvature of a principal connection
+into the curvature of the induced connection.
 
 ## Main definitions
 
-* `TauCeti.fundamentalLinearMap I G V`: the linear map `ξ ↦ ξ_V` from the Lie algebra of `G` to
-  the endomorphisms of `V`, for a linear action of `G` on `V`.
+* {forward}`TauCeti.fundamentalLinearMap` applied to $`I`, $`G` and $`V`: the linear map
+  $`\xi \mapsto \xi_V` from the Lie algebra of $`G` to the endomorphisms of $`V`, for a linear
+  action of $`G` on $`V`.
 
 ## Main results
 
-* `TauCeti.fundamentalLinearMap_apply_eq_fundamentalVectorField`: `fundamentalLinearMap I G V ξ`
-  is the fundamental vector field `ξ_V`, read in `V`.
-* `TauCeti.fundamentalLinearMap_apply_eq_zero_of_mem_fixedPoints`: `ξ_V` kills the vectors fixed by
-  `G`.
-* `ContinuousLinearMap.apply_fundamentalLinearMap_left`: an action preserving a continuous
+* {forward}`TauCeti.fundamentalLinearMap_apply_eq_fundamentalVectorField`:
+  {forward}`TauCeti.fundamentalLinearMap` applied to $`I`, $`G`, $`V` and $`\xi` is the
+  fundamental vector field $`\xi_V`, read in $`V`.
+* {forward}`TauCeti.fundamentalLinearMap_apply_eq_zero_of_mem_fixedPoints`: $`\xi_V` kills the
+  vectors fixed by $`G`.
+* {forward}`ContinuousLinearMap.apply_fundamentalLinearMap_left`: an action preserving a continuous
   bilinear map acts infinitesimally by skew maps.
-* `TauCeti.inner_fundamentalLinearMap_left`: an isometric linear action acts infinitesimally by
-  skew-adjoint maps.
-* `ContinuousLinearMap.map_fundamentalLinearMap`: an equivariant linear map intertwines the
+* {forward}`TauCeti.inner_fundamentalLinearMap_left`: an isometric linear action acts
+  infinitesimally by skew-adjoint maps.
+* {forward}`ContinuousLinearMap.map_fundamentalLinearMap`: an equivariant linear map intertwines the
   infinitesimal actions.
-* `ContinuousLinearMap.fundamentalLinearMap_apply_apply_eq_add`: the Leibniz rule of the
+* {forward}`ContinuousLinearMap.fundamentalLinearMap_apply_apply_eq_add`: the Leibniz rule of the
   infinitesimal action on the values of an equivariant bilinear map.
-* `TauCeti.fundamentalLinearMap_apply_smul`: the infinitesimal action is linear over every field of
-  scalars commuting with the action.
-* `TauCeti.smul_fundamentalLinearMap`: equivariance of the infinitesimal action under `Ad`.
-* `TauCeti.apply_adjointContinuousLinearMap_eq_of_fundamentalLinearMap_eq_smul`: a linear form `L`
-  with `ξ_V = L(ξ) J₀`, for a complex structure `J₀` commuting with the action, is `Ad`-invariant.
-* `TauCeti.mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap`: the Leibniz rule for
-  `y ↦ g y • u y`.
-* `TauCeti.fundamentalLinearMap_mfderiv_apply`: along a map `φ` through the identity, `dφ v` acts
-  on `u` by the derivative of `y ↦ φ y • u`.
-* `MonoidHom.fundamentalLinearMap_groupLieAlgebraMap`: for an action through a homomorphism
-  `φ : K →* G`, `ξ ∈ Lie(K)` acts as `dφ ξ ∈ Lie(G)` does.
-* `ContMDiffOn.fundamentalLinearMap_apply`: on a finite-dimensional `V`, the infinitesimal action
-  `(ξ y)_V (u y)` is `C^n` in `y` when `ξ` and `u` are.
-* `MDifferentiableAt.fundamentalLinearMap_apply`, `TauCeti.mvfderiv_fundamentalLinearMap_apply`: it
-  is differentiable at a point when `ξ` and `u` are, with the product rule.
-* `TauCeti.fundamentalLinearMap_lie`: the infinitesimal action is a Lie algebra homomorphism into
-  the endomorphisms of `V`.
+* {forward}`TauCeti.fundamentalLinearMap_apply_smul`: the infinitesimal action is linear over every
+  field of scalars commuting with the action.
+* {forward}`TauCeti.smul_fundamentalLinearMap`: equivariance of the infinitesimal action under
+  $`\operatorname{Ad}`.
+* {forward}`TauCeti.apply_adjointContinuousLinearMap_eq_of_fundamentalLinearMap_eq_smul`: a linear
+  form $`L` with $`\xi_V = L(\xi) J_0`, for a complex structure $`J_0` commuting with the action, is
+  $`\operatorname{Ad}`-invariant.
+* {forward}`TauCeti.mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap`: the Leibniz rule for
+  $`y \mapsto g y \cdot u y`.
+* {forward}`TauCeti.fundamentalLinearMap_mfderiv_apply`: along a map $`\varphi` through the
+  identity, $`d\varphi(v)` acts on $`u` by the derivative of $`y \mapsto \varphi y \cdot u`.
+* {forward}`MonoidHom.fundamentalLinearMap_groupLieAlgebraMap`: for an action through a monoid
+  homomorphism $`\varphi : K \to G`, $`\xi \in \operatorname{Lie}(K)` acts as
+  $`d\varphi(\xi) \in \operatorname{Lie}(G)` does.
+* {forward}`ContMDiffOn.fundamentalLinearMap_apply`: on a finite-dimensional $`V`, the infinitesimal
+  action $`(\xi y)_V (u y)` is $`C^n` in $`y` when $`\xi` and $`u` are.
+* {forward}`MDifferentiableAt.fundamentalLinearMap_apply`,
+  {forward}`TauCeti.mvfderiv_fundamentalLinearMap_apply`: it is differentiable at a point when
+  $`\xi` and $`u` are, with the product rule.
+* {forward}`TauCeti.fundamentalLinearMap_lie`: the infinitesimal action is a Lie algebra
+  homomorphism into the endomorphisms of $`V`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 20 (the induced Lie algebra action and the differential of a
   representation).
 -/
@@ -105,11 +117,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 namespace TauCeti
 
 variable (I G V) in
-/-- For a linear action of `G` on `V`, the linear map sending `ξ` in the Lie algebra to the
-endomorphism `v ↦ d_1(g ↦ g • v)(ξ)` of `V`, the fundamental vector field `ξ_V` read in `V`
-(`TauCeti.fundamentalLinearMap_apply_eq_fundamentalVectorField`). Each `ξ_V` is linear because the
-orbit maps of `u + v` and `c • v` are the sum and the scalar multiple of those of `u` and `v`. This
-is the derivative at the identity of the representation `g ↦ (v ↦ g • v)`. -/
+/-- For a linear action of {lean}`G` on {lean}`V`, the linear map sending $`\xi` in the Lie algebra
+to the endomorphism $`v \mapsto d_1(g \mapsto g \cdot v)(\xi)` of {lean}`V`, the fundamental vector
+field $`\xi_V` read in {lean}`V`
+({forward}`TauCeti.fundamentalLinearMap_apply_eq_fundamentalVectorField`). Each $`\xi_V` is linear
+because the orbit maps of $`u + v` and $`c \cdot v` are the sum and the scalar multiple of those of
+$`u` and $`v`. This is the derivative at the identity of the representation
+$`g \mapsto (v \mapsto g \cdot v)`. -/
 def fundamentalLinearMap : GroupLieAlgebra I G →ₗ[𝕜] V →ₗ[𝕜] V where
   toFun ξ :=
     { toFun v := mvfderiv I (fun g : G ↦ g • v) 1 ξ
@@ -137,9 +151,10 @@ theorem fundamentalLinearMap_apply (ξ : GroupLieAlgebra I G) (v : V) :
     fundamentalLinearMap I G V ξ v = mvfderiv I (fun g : G ↦ g • v) 1 ξ :=
   (rfl)
 
-/-- **The infinitesimal action is linear over the scalars of the representation.** If `G` also
-acts linearly for a second division ring of scalars `R`, such as `ℂ` for a complex representation
-of a real Lie group, then each `ξ_V` is `R`-linear: `ξ_V (c • v) = c • ξ_V v`. -/
+/-- *The infinitesimal action is linear over the scalars of the representation.* If {lean}`G` also
+acts linearly for a second division ring of scalars {lean}`R`, such as $`\mathbb{C}` for a complex
+representation of a real Lie group, then each $`\xi_V` is {lean}`R`-linear:
+$`\xi_V (c \cdot v) = c \cdot \xi_V v`. -/
 theorem fundamentalLinearMap_apply_smul {R : Type*} [DivisionSemiring R] [Module R V]
     [SMulCommClass 𝕜 R V] [ContinuousConstSMul R V] [SMulCommClass G R V]
     (ξ : GroupLieAlgebra I G) (c : R) (v : V) :
@@ -149,8 +164,8 @@ theorem fundamentalLinearMap_apply_smul {R : Type*} [DivisionSemiring R] [Module
   rw [fundamentalLinearMap_apply, fundamentalLinearMap_apply, horbit, mvfderiv_const_smul_field,
     smul_apply]
 
-/-- The fundamental linear map evaluates to the fundamental vector field, read in `V` through the
-canonical identification of the tangent spaces of `V` with `V`. -/
+/-- The fundamental linear map evaluates to the fundamental vector field, read in {lean}`V` through
+the canonical identification of the tangent spaces of {lean}`V` with {lean}`V`. -/
 theorem fundamentalLinearMap_apply_eq_fundamentalVectorField (ξ : GroupLieAlgebra I G) (v : V) :
     fundamentalLinearMap I G V ξ v =
       NormedSpace.fromTangentSpace v (fundamentalVectorField 𝓘(𝕜, V) ξ v) := by
@@ -158,7 +173,8 @@ theorem fundamentalLinearMap_apply_eq_fundamentalVectorField (ξ : GroupLieAlgeb
     fundamentalVectorField_apply]
   exact (NormedSpace.fromTangentSpace_apply (𝕜 := 𝕜) v _).symm
 
-/-- The infinitesimal action kills the vectors fixed by `G`: `ξ_V u = 0` for `u ∈ V^G`. -/
+/-- The infinitesimal action kills the vectors fixed by {lean}`G`: $`\xi_V u = 0` for $`u \in V^G`.
+-/
 theorem fundamentalLinearMap_apply_eq_zero_of_mem_fixedPoints {u : V}
     (hu : u ∈ MulAction.fixedPoints G V) (ξ : GroupLieAlgebra I G) :
     fundamentalLinearMap I G V ξ u = 0 := by
@@ -170,13 +186,13 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
   {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners 𝕜 EM HM}
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **The Leibniz rule for a linear action.** If `g : M → G` and `u : M → V` are differentiable at
-`x`, the derivative of `y ↦ g y • u y` is
+/-- *The Leibniz rule for a linear action.* If $`g : M \to G` and $`u : M \to V` are differentiable
+at {lean}`x`, the derivative of $`y \mapsto g y \cdot u y` is
 
-`d(g • u) v = g x • (du v + ξ_V (u x))`,  `ξ = θ (dg v)`,
+$`d(g \cdot u)(v) = g(x) \cdot (du(v) + \xi_V(u(x)))`,  $`\xi = \theta(dg(v))`,
 
-where `θ (dg v) = d(L_{(g x)⁻¹}) (dg v)` is the left Maurer–Cartan form of `G` evaluated on
-`dg v`, the left logarithmic derivative `g⁻¹ dg` of `g`. -/
+where $`\theta(dg(v)) = d(L_{g(x)^{-1}})(dg(v))` is the left Maurer–Cartan form of {lean}`G`
+evaluated on $`\operatorname{dg}(v)`, the left logarithmic derivative $`g^{-1} dg` of {lean}`g`. -/
 theorem mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap [ContMDiffMul I 1 G] {g : M → G}
     {u : M → V} {x : M} (hg : MDifferentiableAt IM I g x)
     (hu : MDifferentiableAt IM 𝓘(𝕜, V) u x) (v : TangentSpace IM x) :
@@ -205,9 +221,10 @@ theorem mvfderiv_smul_apply_eq_smul_add_fundamentalLinearMap [ContMDiffMul I 1 G
     mfderiv_apply_eq_fromTangentSpace_symm_mvfderiv_apply, NormedSpace.fromTangentSpace_symm_apply,
     smul_add, add_comm]
 
-/-- **The infinitesimal action along a map through the identity.** If `φ : M → G` is
-differentiable at `x` with `φ x = 1`, the image `dφ_x v` acts on `u` by the derivative at `x` of
-`y ↦ φ y • u`, by the chain rule for the orbit map of `u`. -/
+/-- *The infinitesimal action along a map through the identity.* If $`\varphi : M \to G` is
+differentiable at {lean}`x` with {lean}`φ x = 1`, the image $`d\varphi_x(v)` acts on {lean}`u` by
+the derivative at {lean}`x` of $`y \mapsto \varphi y \cdot u`, by the chain rule for the orbit map
+of {lean}`u`. -/
 theorem fundamentalLinearMap_mfderiv_apply {φ : M → G} {x : M}
     (hφ : MDifferentiableAt IM I φ x) (hx : φ x = 1) (v : TangentSpace IM x) (u : V) :
     fundamentalLinearMap I G V (mfderiv IM I φ x v) u = mvfderiv IM (fun y ↦ φ y • u) x v :=
@@ -215,9 +232,10 @@ theorem fundamentalLinearMap_mfderiv_apply {φ : M → G} {x : M}
     ((ContMDiffSMul.contMDiff_smul_const (I := I) (I' := 𝓘(𝕜, V)) (n := 1) u).mdifferentiableAt
       one_ne_zero) hφ hx v).symm
 
-/-- **The infinitesimal action through a homomorphism.** Let `K` act linearly on `V` through a
-homomorphism `φ : K →* G` differentiable at the identity, `k • v = φ k • v`. Then `ξ ∈ Lie(K)`
-acts on `V` as its image `dφ ξ ∈ Lie(G)` does: `(dφ ξ)_V = ξ_V`. -/
+/-- *The infinitesimal action through a homomorphism.* Let {lean}`K` act linearly on {lean}`V`
+through a homomorphism {lean}`φ : K →* G` differentiable at the identity,
+$`k \cdot v = \varphi k \cdot v`. Then $`\xi \in \operatorname{Lie}(K)` acts on {lean}`V` as its
+image $`d\varphi(\xi) \in \operatorname{Lie}(G)` does: $`(d\varphi(\xi))_V = \xi_V`. -/
 theorem _root_.MonoidHom.fundamentalLinearMap_groupLieAlgebraMap {EK HK : Type*}
     [NormedAddCommGroup EK] [NormedSpace 𝕜 EK] [TopologicalSpace HK]
     {IK : ModelWithCorners 𝕜 EK HK} {K : Type*} [TopologicalSpace K] [ChartedSpace HK K]
@@ -231,9 +249,9 @@ theorem _root_.MonoidHom.fundamentalLinearMap_groupLieAlgebraMap {EK HK : Type*}
   simp only [← hsmul]
 
 variable (I G V) in
-/-- The derivatives `d_1(g ↦ g • v)` of the orbit maps, which depend linearly on `v`, hence
-continuously when `V` is finite-dimensional: the infinitesimal action as the continuous bilinear
-map `v ↦ (ξ ↦ ξ_V v)`. -/
+/-- The derivatives $`d_1(g \mapsto g \cdot v)` of the orbit maps, which depend linearly on $`v`,
+hence continuously when {lean}`V` is finite-dimensional: the infinitesimal action as the continuous
+bilinear map $`v \mapsto (\xi \mapsto \xi_V v)`. -/
 private def fundamentalBilinearMap [CompleteSpace 𝕜] [FiniteDimensional 𝕜 V] : V →L[𝕜] E →L[𝕜] V :=
   LinearMap.toContinuousLinearMap
     { toFun v := mvfderiv I (fun g : G ↦ g • v) 1
@@ -245,9 +263,9 @@ private theorem fundamentalBilinearMap_apply_apply [CompleteSpace 𝕜] [FiniteD
     (v : V) (ξ : E) : fundamentalBilinearMap I G V v ξ = fundamentalLinearMap I G V ξ v :=
   (rfl)
 
-/-- **The infinitesimal action is jointly smooth.** For a linear action of `G` on a
-finite-dimensional space `V`, if `ξ : M → 𝔤` and `u : M → V` are `C^n` on `s`, then so is
-`y ↦ (ξ y)_V (u y)`. -/
+/-- *The infinitesimal action is jointly smooth.* For a linear action of {lean}`G` on a
+finite-dimensional space {lean}`V`, if $`\xi : M \to \mathfrak{g}` and $`u : M \to V` are $`C^n` on
+{lean}`s`, then so is $`y \mapsto (\xi(y))_V(u(y))`. -/
 theorem _root_.ContMDiffOn.fundamentalLinearMap_apply [CompleteSpace 𝕜] [FiniteDimensional 𝕜 V]
     {n : WithTop ℕ∞} {ξ : M → E} {u : M → V} {s : Set M}
     (hξ : ContMDiffOn IM 𝓘(𝕜, E) n ξ s) (hu : ContMDiffOn IM 𝓘(𝕜, V) n u s) :
@@ -255,9 +273,9 @@ theorem _root_.ContMDiffOn.fundamentalLinearMap_apply [CompleteSpace 𝕜] [Fini
   ((fundamentalBilinearMap I G V).contMDiff.comp_contMDiffOn hu).clm_apply hξ
     |>.congr fun _ _ ↦ (fundamentalBilinearMap_apply_apply _ _).symm
 
-/-- **The infinitesimal action is jointly differentiable.** For a linear action of `G` on a
-finite-dimensional space `V`, if `ξ : M → 𝔤` and `u : M → V` are differentiable at `x`, then so is
-`y ↦ (ξ y)_V (u y)`. -/
+/-- *The infinitesimal action is jointly differentiable.* For a linear action of {lean}`G` on a
+finite-dimensional space {lean}`V`, if $`\xi : M \to \mathfrak{g}` and $`u : M \to V` are
+differentiable at {lean}`x`, then so is $`y \mapsto (\xi(y))_V(u(y))`. -/
 theorem _root_.MDifferentiableAt.fundamentalLinearMap_apply [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 V] {ξ : M → E} {u : M → V} {x : M}
     (hξ : MDifferentiableAt IM 𝓘(𝕜, E) ξ x) (hu : MDifferentiableAt IM 𝓘(𝕜, V) u x) :
@@ -265,10 +283,11 @@ theorem _root_.MDifferentiableAt.fundamentalLinearMap_apply [CompleteSpace 𝕜]
   ((fundamentalBilinearMap I G V).mdifferentiableAt.comp x hu).clm_apply hξ
     |>.congr_of_eventuallyEq (.of_forall fun _ ↦ (fundamentalBilinearMap_apply_apply _ _).symm)
 
-/-- **The product rule for the infinitesimal action.** For a linear action of `G` on a
-finite-dimensional space `V`, if `ξ : M → 𝔤` and `u : M → V` are differentiable at `x`, then
+/-- *The product rule for the infinitesimal action.* For a linear action of {lean}`G` on a
+finite-dimensional space {lean}`V`, if $`\xi : M \to \mathfrak{g}` and $`u : M \to V` are
+differentiable at {lean}`x`, then
 
-`d((ξ y)_V (u y)) v = (dξ v)_V (u x) + (ξ x)_V (du v)`. -/
+$`d((\xi(y))_V(u(y)))(v) = (d\xi(v))_V(u(x)) + (\xi(x))_V(du(v))`. -/
 theorem mvfderiv_fundamentalLinearMap_apply [CompleteSpace 𝕜] [FiniteDimensional 𝕜 V]
     {ξ : M → E} {u : M → V} {x : M} (hξ : MDifferentiableAt IM 𝓘(𝕜, E) ξ x)
     (hu : MDifferentiableAt IM 𝓘(𝕜, V) u x) (v : TangentSpace IM x) :
@@ -292,8 +311,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [DistribMulAction G V] [SMulCommClass G ℝ V] [ContMDiffSMul I 𝓘(ℝ, V) 1 G V]
 
-/-- **Equivariance of the infinitesimal action.** For a linear action of a Lie group,
-`g • ξ_V(v) = (Ad_g ξ)_V(g • v)`: the action of `g` intertwines `ξ_V` with `(Ad_g ξ)_V`. -/
+/-- *Equivariance of the infinitesimal action.* For a linear action of a Lie group,
+$`g \cdot \xi_V(v) = (\operatorname{Ad}_g \xi)_V(g \cdot v)`: the action of {lean}`g` intertwines
+$`\xi_V` with $`(\operatorname{Ad}_g \xi)_V`. -/
 theorem smul_fundamentalLinearMap [LieGroup I 1 G] (g : G) (ξ : GroupLieAlgebra I G) (v : V) :
     g • fundamentalLinearMap I G V ξ v =
       fundamentalLinearMap I G V (Lie.adjointContinuousLinearMap g ξ) (g • v) := by
@@ -305,10 +325,11 @@ theorem smul_fundamentalLinearMap [LieGroup I 1 G] (g : G) (ξ : GroupLieAlgebra
     ← fundamentalLinearMap_apply_eq_fundamentalVectorField]
   rw [h, fundamentalLinearMap_apply_eq_fundamentalVectorField, NormedSpace.fromTangentSpace_apply]
 
-/-- **A scalar infinitesimal action is invariant under the adjoint action.** Let `G` act linearly
-on `V`, commuting with a complex structure `J₀`, and suppose that the infinitesimal action is
-`ξ_V = L(ξ) J₀` for a linear form `L` on the Lie algebra. Then `L ∘ Ad_g = L` for every `g ∈ G`:
-the action of `g` intertwines `ξ_V` with `(Ad_g ξ)_V` and commutes with `J₀`, which is injective. -/
+/-- *A scalar infinitesimal action is invariant under the adjoint action.* Let {lean}`G` act
+linearly on {lean}`V`, commuting with a complex structure {lean}`J₀`, and suppose that the
+infinitesimal action is $`\xi_V = L(\xi) J_0` for a linear form {lean}`L` on the Lie algebra. Then
+$`L \circ \operatorname{Ad}_g = L` for every $`g \in G`: the action of {lean}`g` intertwines
+$`\xi_V` with $`(\operatorname{Ad}_g \xi)_V` and commutes with {lean}`J₀`, which is injective. -/
 theorem apply_adjointContinuousLinearMap_eq_of_fundamentalLinearMap_eq_smul [LieGroup I 1 G]
     [Nontrivial V] {J₀ : V →L[ℝ] V} {L : E →L[ℝ] ℝ}
     (hJ₀ : ∀ (g : G) v, J₀ (g • v) = g • J₀ v) (hsq : ∀ a : V, J₀ (J₀ a) = -a)
@@ -335,11 +356,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [DistribMulAction G V] [SMulCommClass G ℝ V] [ContMDiffSMul I 𝓘(ℝ, V) 1 G V]
   [ContMDiffSMul I 𝓘(ℝ, V) (minSmoothness ℝ 2) G V]
 
-/-- **The infinitesimal action of a linear representation is a Lie algebra homomorphism**:
-`⁅ξ, η⁆_V = ξ_V ∘ η_V - η_V ∘ ξ_V`, the commutator of the endomorphisms `ξ_V` and `η_V`. The
-fundamental vector fields satisfy `[ξ_V, η_V] = -⁅ξ, η⁆_V`
-(`TauCeti.mlieBracket_fundamentalVectorField`), and the linear vector fields `v ↦ A v` form the
-infinitesimal action `TauCeti.InfinitesimalAction.linear` of `Module.End ℝ V`. -/
+/-- *The infinitesimal action of a linear representation is a Lie algebra homomorphism*:
+$`[\xi, \eta]_V = \xi_V \circ \eta_V - \eta_V \circ \xi_V`, the commutator of the endomorphisms
+$`\xi_V` and $`\eta_V`. The fundamental vector fields satisfy $`[\xi_V, \eta_V] = -[\xi, \eta]_V`
+({name}`TauCeti.mlieBracket_fundamentalVectorField`), and the linear vector fields $`v \mapsto A v`
+form the infinitesimal action {name}`TauCeti.InfinitesimalAction.linear` of {lean}`Module.End ℝ V`.
+-/
 theorem fundamentalLinearMap_lie (ξ η : GroupLieAlgebra I G) :
     fundamentalLinearMap I G V ⁅ξ, η⁆ =
       ⁅fundamentalLinearMap I G V ξ, fundamentalLinearMap I G V η⁆ := by
@@ -370,10 +392,11 @@ namespace ContinuousLinearMap
 
 open TauCeti
 
-/-- **Linear actions preserving a bilinear map act infinitesimally by skew maps.** If every element
-of `G` preserves a continuous bilinear map `B`, that is `B (g • u) (g • w) = B u w`, then each
-`ξ_V` is skew for `B`: `B (ξ_V u) w = -B u (ξ_V w)`. This is the derivative at the identity of the
-invariance identity. -/
+/-- *Linear actions preserving a bilinear map act infinitesimally by skew maps.* If every element of
+{lean}`G` preserves a continuous bilinear map {lean}`B`, that is
+$`B (g \cdot u) (g \cdot w) = B u w`, then each $`\xi_V` is skew for {lean}`B`:
+$`B(\xi_V u)(w) = -B(u)(\xi_V w)`. This is the derivative at the identity of the invariance
+identity. -/
 theorem apply_fundamentalLinearMap_left {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (B : V →L[𝕜] V →L[𝕜] F) (hB : ∀ (g : G) (u w : V), B (g • u) (g • w) = B u w)
     (ξ : GroupLieAlgebra I G) (u w : V) :
@@ -401,10 +424,10 @@ theorem apply_fundamentalLinearMap_left {F : Type*} [NormedAddCommGroup F] [Norm
   rw [zero_apply, add_comm] at hzero
   exact eq_neg_of_add_eq_zero_left hzero.symm
 
-/-- **Equivariant linear maps intertwine the infinitesimal actions.** If a continuous linear map
-`L : V → W` between linear representations of `G` is equivariant, `L (g • v) = g • L v`, then
-`L (ξ_V v) = ξ_W (L v)` for every `ξ` in the Lie algebra. This is the derivative at the identity
-of the equivariance identity. -/
+/-- *Equivariant linear maps intertwine the infinitesimal actions.* If a continuous linear map
+$`L : V \to W` between linear representations of {lean}`G` is equivariant,
+$`L (g \cdot v) = g \cdot L v`, then $`L(\xi_V v) = \xi_W(L(v))` for every {lean}`ξ` in the Lie
+algebra. This is the derivative at the identity of the equivariance identity. -/
 theorem map_fundamentalLinearMap {W : Type*} [NormedAddCommGroup W] [NormedSpace 𝕜 W]
     [DistribMulAction G W] [SMulCommClass G 𝕜 W] [ContMDiffSMul I 𝓘(𝕜, W) 1 G W]
     (L : V →L[𝕜] W) (hL : ∀ (g : G) v, L (g • v) = g • L v) (ξ : GroupLieAlgebra I G) (v : V) :
@@ -416,11 +439,11 @@ theorem map_fundamentalLinearMap {W : Type*} [NormedAddCommGroup W] [NormedSpace
     funext fun g ↦ (hL g v).symm
   rw [fundamentalLinearMap_apply, fundamentalLinearMap_apply, horbit, L.mvfderiv_comp_apply hv]
 
-/-- **The Leibniz rule of the infinitesimal action for an equivariant bilinear map.** If a
-continuous bilinear map `B : V × W → U` between linear representations of `G` is equivariant,
-`B (g • u) (g • w) = g • B u w`, then each `ξ` acts on its values by the Leibniz rule
-`ξ_U (B u w) = B (ξ_V u) w + B u (ξ_W w)`. This is the derivative at the identity of the
-equivariance identity. -/
+/-- *The Leibniz rule of the infinitesimal action for an equivariant bilinear map.* If a continuous
+bilinear map $`B : V \times W \to U` between linear representations of {lean}`G` is equivariant,
+$`B (g \cdot u) (g \cdot w) = g \cdot B u w`, then each {lean}`ξ` acts on its values by the Leibniz
+rule $`\xi_U(B(u)(w)) = B(\xi_V u)(w) + B(u)(\xi_W w)`. This is the derivative at the identity of
+the equivariance identity. -/
 theorem fundamentalLinearMap_apply_apply_eq_add {W U : Type*} [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] [DistribMulAction G W] [SMulCommClass G 𝕜 W]
     [ContMDiffSMul I 𝓘(𝕜, W) 1 G W] [NormedAddCommGroup U] [NormedSpace 𝕜 U]
@@ -457,9 +480,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [DistribMulAction G V] [SMulCommClass G ℝ V] [SMulCommClass G 𝕜 V] [IsIsometricSMul G V]
   [ContMDiffSMul I 𝓘(ℝ, V) 1 G V]
 
-/-- **Isometric linear actions act infinitesimally by skew-adjoint maps.** If `G` acts on a real or
-complex inner product space by isometries commuting with the scalars, then each `ξ_V` is
-skew-adjoint: `⟪ξ_V u, w⟫ = -⟪u, ξ_V w⟫`. -/
+/-- *Isometric linear actions act infinitesimally by skew-adjoint maps.* If {lean}`G` acts on a real
+or complex inner product space by isometries commuting with the scalars, then each $`\xi_V` is
+skew-adjoint: $`\langle \xi_V u, w \rangle = -\langle u, \xi_V w \rangle`. -/
 theorem inner_fundamentalLinearMap_left (ξ : GroupLieAlgebra I G) (u w : V) :
     inner 𝕜 (fundamentalLinearMap I G V ξ u) w = -inner 𝕜 u (fundamentalLinearMap I G V ξ w) := by
   simpa using (isBoundedBilinearMap_inner (𝕜 := 𝕜) (E := V)).toContinuousLinearMap

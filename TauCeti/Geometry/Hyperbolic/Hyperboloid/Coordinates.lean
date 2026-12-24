@@ -26,7 +26,8 @@ Lorentz form, with index $`0` the time coordinate (Wawrzyńczyk, _Group Represen
 Functions_, §11.2 (11.2.2)–(11.2.5), pp. 394–395). The group $`\operatorname{SO}_0(n, 1)` is the
 subgroup of $`\operatorname{SL}(n + 1, \mathbb{R})` of the matrices that preserve the Lorentz form
 and map $`\mathbb{H}^n` onto itself; its rotation subgroup $`K` is the stabilizer of the base point
-$`o = e_0`; and `d(x, y) = arcosh [x, y]` is the hyperbolic distance for $`x, y \in \mathbb{H}^n`.
+$`o = e_0`; and $`d(x, y) = \operatorname{arcosh} [x, y]` is the hyperbolic distance for
+$`x, y \in \mathbb{H}^n`.
 
 The form and hyperboloid are transported from the coordinate-free objects on
 {forward_lean}`ℝ × EuclideanSpace ℝ (Fin n)` along the coordinates
@@ -58,12 +59,12 @@ group are constructed from this transported form and hyperboloid.
   transitively on $`\mathbb{H}^n`, registered as a {name}`MulAction.IsPretransitive` instance.
 * {forward}`TauCeti.RealHyperbolic.hyperbolicDist_mulVec`,
   {forward (full := TauCeti.RealHyperbolic.hyperbolicDist_smul)}`hyperbolicDist_smul`:
-  `d(gx, gy) = d(x, y)`.
+  $`d(gx, gy) = d(x, y)`.
 * {forward}`TauCeti.RealHyperbolic.one_le_lorentz`,
   {forward (full := TauCeti.RealHyperbolic.lorentz_eq_one_iff)}`lorentz_eq_one_iff`: $`[x, y] \ge 1`
   on $`\mathbb{H}^n`, with equality only at $`x = y`.
-* {forward}`TauCeti.RealHyperbolic.hyperboloidEquiv`:
-  `ℍⁿ ≃ TauCeti.hyperboloid (EuclideanSpace ℝ (Fin n))`.
+* {forward}`TauCeti.RealHyperbolic.hyperboloidEquiv`: an equivalence between $`\mathbb{H}^n` and
+  {forward_lean}`TauCeti.hyperboloid (EuclideanSpace ℝ (Fin n))`.
 
 ## Implementation notes
 
@@ -76,8 +77,8 @@ Tau Ceti's {name}`QuadraticMap.reflectionPairSpecialOrthogonal` for the quadrati
 $`v \mapsto [v, v]`, which maps $`o` to $`x` and has determinant one.
 
 The definitions and the proofs of transitivity and invariance are adapted from lean-SFVK
-({url}`https://github.com/bjbraams/lean-SFVK`): `SFVK/RankOne/Basic/Hyperbolic.lean` (the
-definitions) and `SFVK/RankOne/Hyperbolic.lean`
+({url}`https://github.com/bjbraams/lean-SFVK`): SFVK/RankOne/Basic/Hyperbolic.lean (the
+definitions) and SFVK/RankOne/Hyperbolic.lean
 ({forward (full := TauCeti.RealHyperbolic.exists_orbitMap_eq)}`exists_orbitMap_eq`,
 {forward (full := TauCeti.RealHyperbolic.hyperbolicDist_mulVec)}`hyperbolicDist_mulVec`).
 -/
@@ -124,7 +125,8 @@ noncomputable def lorentzBilin (n : ℕ) : LinearMap.BilinForm ℝ (Fin (n + 1) 
 theorem lorentzBilin_apply {n : ℕ} (x y : Fin (n + 1) → ℝ) : lorentzBilin n x y = lorentz x y :=
   (rfl)
 
-/-- The Lorentz form in coordinates: `[x, y] = t s - ⟪p, q⟫` for $`x = (t, p)`, $`y = (s, q)`. -/
+/-- The Lorentz form in coordinates: $`[x, y] = t s - \langle p, q \rangle` for $`x = (t, p)`,
+$`y = (s, q)`. -/
 theorem lorentz_eq_fst_mul_fst_sub_inner {n : ℕ} (x y : Fin (n + 1) → ℝ) :
     lorentz x y = (coordEquiv n x).1 * (coordEquiv n y).1 -
       ⟪(coordEquiv n x).2, (coordEquiv n y).2⟫ := by
@@ -193,7 +195,7 @@ theorem lorentz_self_eq_minkowskiNormSq {n : ℕ} (x : Fin (n + 1) → ℝ) :
 
 /-! ### The hyperboloid and the base point -/
 
-/-- The hyperboloid model `ℍⁿ = {x | [x, x] = 1, x₀ > 0}`: the preimage of
+/-- The hyperboloid model $`\mathbb{H}^n = \{x \mid [x, x] = 1,\ x_0 > 0\}`: the preimage of
 {name}`TauCeti.hyperboloid` under the coordinates {lean}`coordEquiv n`. -/
 noncomputable def hyperboloid (n : ℕ) : Set (Fin (n + 1) → ℝ) :=
   coordEquiv n ⁻¹' TauCeti.hyperboloid (EuclideanSpace ℝ (Fin n))
@@ -273,8 +275,8 @@ theorem mem_hyperboloid_iff_lorentz_pos {n : ℕ} {x y : Fin (n + 1) → ℝ}
     (hyperboloid_subset_futureCone (mem_hyperboloid_iff_coordEquiv_mem.mp hx)),
     lorentz_self_eq_minkowskiNormSq, lorentz]
 
-/-- The ambient formula `d(x, y) = arcosh [x, y]`, interpreted as hyperbolic distance when
-$`x, y \in \mathbb{H}^n`. -/
+/-- The ambient formula $`d(x, y) = \operatorname{arcosh} [x, y]`, interpreted as hyperbolic
+distance when $`x, y \in \mathbb{H}^n`. -/
 noncomputable def hyperbolicDist {n : ℕ} (x y : Fin (n + 1) → ℝ) : ℝ := Real.arcosh (lorentz x y)
 
 /-- The defining formula of {name}`hyperbolicDist`. -/
@@ -459,7 +461,7 @@ theorem orbitMap_one (n : ℕ) : orbitMap n 1 = basePoint n := by
 theorem orbitMap_mem_hyperboloid (n : ℕ) (g : lorentzGroup n) : orbitMap n g ∈ hyperboloid n :=
   mulVec_mem_hyperboloid g (basePoint_mem_hyperboloid n)
 
-/-- The orbit map is equivariant: `(g h) o = g (h o)`. -/
+/-- The orbit map is equivariant: $`(g h) o = g (h o)`. -/
 theorem orbitMap_mul (n : ℕ) (g h : lorentzGroup n) :
     orbitMap n (g * h) = (g : Matrix.SpecialLinearGroup (Fin (n + 1)) ℝ).val *ᵥ orbitMap n h := by
   rw [orbitMap_eq_smul, orbitMap_eq_smul, mul_smul, lorentzGroup_smul_eq_mulVec]
@@ -472,7 +474,7 @@ theorem orbitMap_eq_orbitMap_iff {n : ℕ} {g h : lorentzGroup n} :
 
 /-! ### Transitivity -/
 
-/-- *Transitivity*: every point of $`\mathbb{H}^n` is `g o` for some
+/-- *Transitivity*: every point of $`\mathbb{H}^n` is $`g o` for some
 $`g \in \operatorname{SO}_0(n, 1)`. -/
 theorem exists_orbitMap_eq (n : ℕ) {x : Fin (n + 1) → ℝ} (hx : x ∈ hyperboloid n) :
     ∃ g : lorentzGroup n, orbitMap n g = x := by
@@ -521,7 +523,7 @@ instance (n : ℕ) : MulAction.IsPretransitive (lorentzGroup n) (hyperboloid n) 
     obtain ⟨g, hg⟩ := exists_orbitMap_eq n x.property
     exact ⟨g, Subtype.ext (by rw [coe_smul_hyperboloid, ← orbitMap_def, hg])⟩
 
-/-- *Invariance of the ambient distance formula*: `d(g x, g y) = d(x, y)` for
+/-- *Invariance of the ambient distance formula*: $`d(g x, g y) = d(x, y)` for
 $`g \in \operatorname{SO}_0(n, 1)`. -/
 @[simp]
 theorem hyperbolicDist_mulVec (n : ℕ) (g : lorentzGroup n) (x y : Fin (n + 1) → ℝ) :
@@ -538,9 +540,10 @@ theorem hyperbolicDist_smul (n : ℕ) (g : lorentzGroup n) (x y : Fin (n + 1) �
 
 /-! ### Comparison with {name}`TauCeti.hyperboloid` -/
 
-/-- The identification of `ℍⁿ ⊆ Fin (n + 1) → ℝ` with
-`TauCeti.hyperboloid (EuclideanSpace ℝ (Fin n)) ⊆ ℝ × EuclideanSpace ℝ (Fin n)` by
-$`x \mapsto (x_0, (x_1, \ldots, x_n))`, the restriction of {lean}`coordEquiv n`. -/
+/-- The identification of $`\mathbb{H}^n \subseteq \operatorname{Fin}(n + 1) \to \mathbb{R}` with
+{lean}`TauCeti.hyperboloid (EuclideanSpace ℝ (Fin n))`, a subset of
+{lean}`ℝ × EuclideanSpace ℝ (Fin n)`, by $`x \mapsto (x_0, (x_1, \ldots, x_n))`, the restriction of
+{lean}`coordEquiv n`. -/
 noncomputable def hyperboloidEquiv (n : ℕ) :
     hyperboloid n ≃ TauCeti.hyperboloid (EuclideanSpace ℝ (Fin n)) :=
   (coordEquiv n).toEquiv.subtypeEquiv fun _ ↦ mem_hyperboloid_iff_coordEquiv_mem

@@ -14,38 +14,46 @@ import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.NumberTheory.Real.Irrational
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.LocallyConstant.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The irrational line as an immersed Lie subgroup
 
-For an irrational real slope `θ`, the map `t ↦ (t mod ℤ, θt mod ℤ)` is an injective smooth
-immersion of the real line into the two-dimensional torus. Its image is a connected immersed
-Lie subgroup, dense and not closed. The source retains its ordinary real topology. In contrast,
-the image with the inherited subspace topology is neither locally compact nor locally connected.
+For an irrational real slope $`\theta`, the map
+$`t \mapsto (t \bmod \mathbb{Z}, \theta t \bmod \mathbb{Z})` is an injective smooth immersion of the
+real line into the two-dimensional torus. Its image is a connected immersed Lie subgroup, dense and
+not closed. The source retains its ordinary real topology. In contrast, the image with the inherited
+subspace topology is neither locally compact nor locally connected.
 
 All torus and real-line manifolds use their existing native charts. Multiplicative type tags
 express the additive groups in the multiplicative immersed-subgroup interface.
 
 ## Main declarations
 
-* `TauCeti.Lie.IrrationalLine.hom`: the line of real slope `θ` in the torus.
-* `TauCeti.Lie.IrrationalLine.hom_apply`: its two circle coordinates.
-* `TauCeti.Lie.IrrationalLine.hom_injective`: injectivity for irrational slope.
-* `TauCeti.Lie.IrrationalLine.isImmersion_hom`: smooth immersion for every real slope.
-* `TauCeti.Lie.IrrationalLine.subgroup`: the image as a subgroup of the multiplicative torus.
-* `TauCeti.Lie.IrrationalLine.mem_subgroup_iff`: membership in the image in real coordinates.
-* `TauCeti.Lie.IrrationalLine.immersedData`: the native connected immersed presentation.
-* `TauCeti.Lie.IrrationalLine.isImmersedLieSubgroup`: the native immersed-subgroup predicate.
-* `TauCeti.Lie.IrrationalLine.denseRange_hom`: density for irrational slope.
-* `TauCeti.Lie.IrrationalLine.half_notMem_range`: a point outside the image.
-* `TauCeti.Lie.IrrationalLine.not_isClosed_range_hom`: nonclosedness of the image.
-* `TauCeti.Lie.IrrationalLine.not_locallyCompactSpace_subgroup`: the subtype is not locally compact.
-* `TauCeti.Lie.IrrationalLine.not_locallyConnectedSpace_subgroup`: the subtype is not locally
-  connected.
+* {forward}`TauCeti.Lie.IrrationalLine.hom`: the line of real slope $`\theta` in the torus.
+* {forward}`TauCeti.Lie.IrrationalLine.hom_apply`: its two circle coordinates.
+* {forward}`TauCeti.Lie.IrrationalLine.hom_injective`: injectivity for irrational slope.
+* {forward}`TauCeti.Lie.IrrationalLine.isImmersion_hom`: smooth immersion for every real slope.
+* {forward}`TauCeti.Lie.IrrationalLine.subgroup`: the image as a subgroup of the multiplicative
+  torus.
+* {forward}`TauCeti.Lie.IrrationalLine.mem_subgroup_iff`: membership in the image in real
+  coordinates.
+* {forward}`TauCeti.Lie.IrrationalLine.immersedData`: the native connected immersed presentation.
+* {forward}`TauCeti.Lie.IrrationalLine.isImmersedLieSubgroup`: the native immersed-subgroup
+  predicate.
+* {forward}`TauCeti.Lie.IrrationalLine.denseRange_hom`: density for irrational slope.
+* {forward}`TauCeti.Lie.IrrationalLine.half_notMem_range`: a point outside the image.
+* {forward}`TauCeti.Lie.IrrationalLine.not_isClosed_range_hom`: nonclosedness of the image.
+* {forward}`TauCeti.Lie.IrrationalLine.not_locallyCompactSpace_subgroup`: the subtype is not locally
+  compact.
+* {forward}`TauCeti.Lie.IrrationalLine.not_locallyConnectedSpace_subgroup`: the subtype is not
+  locally connected.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Example 4.20 (the irrational line in the torus).
 -/
 
@@ -61,7 +69,7 @@ namespace TauCeti.Lie.IrrationalLine
 local notation "C" => AddCircle (1 : ℝ)
 local notation "P" => C × C
 
-/-- The line of slope `θ` in the torus, parametrized by its first real coordinate. -/
+/-- The line of slope {lean}`θ` in the torus, parametrized by its first real coordinate. -/
 def hom (θ : ℝ) : ℝ →+ P where
   toFun t := (((t : ℝ) : C), ((θ * t : ℝ) : C))
   map_zero' := by ext <;> simp

@@ -8,38 +8,46 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.BalancedProduct
 public import TauCeti.Geometry.Lie.Adjoint.Basic
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tangent space of `G ×_K Z` over a point fixed by `K`
+# The tangent space of $`G \times_K Z` over a point fixed by $`K`
 
-Let `K` be a closed subgroup of a finite-dimensional real Lie group `G`, acting smoothly on a
-manifold `Z`, and let `z₀ ∈ Z` be fixed by `K`. This file describes the tangent space of the
-balanced product `G ×_K Z = (G × Z) / K`, `k • (g, z) = (g k⁻¹, k • z)`
-(`TauCeti.BalancedProduct.rightTranslationChartedSpace`), at the base point `[1, z₀]`, together
-with the action of `K` on it. In the Marle–Guillemin–Sternberg local model `G ×_K (𝔪* × V)` of a
-Hamiltonian action near an orbit, `z₀` is the origin, and this is the tangent representation of
-the stabilizer at the base point of the zero orbit, which a comparison with an actual orbit must
-match.
+Let $`K` be a closed subgroup of a finite-dimensional real Lie group $`G`, acting smoothly on a
+manifold $`Z`, and let $`z_0 \in Z` be fixed by $`K`. This file describes the tangent space of the
+balanced product $`G \times_K Z = (G \times Z) / K`, $`k \cdot (g, z) = (g k^{-1}, k \cdot z)`
+({name}`TauCeti.BalancedProduct.rightTranslationChartedSpace`), at the base point $`[1, z_0]`,
+together with the action of $`K` on it. In the Marle–Guillemin–Sternberg local model
+$`G \times_K (\mathfrak{m}^* \times V)` of a Hamiltonian action near an orbit, $`z_0` is the origin,
+and this is the tangent representation of the stabilizer at the base point of the zero orbit, which
+a comparison with an actual orbit must match.
 
-* **The kernel of the projection.** At `(1, z₀)` the orbit direction of `κ ∈ 𝔨` is `(-ι κ, 0)`
-  (`TauCeti.BalancedProduct.fundamental_rightTranslation_one`), so the differential `dq` of the
-  projection `q : G × Z → G ×_K Z` kills `(ξ, u)` exactly when `u = 0` and `ξ ∈ 𝔨`
-  (`TauCeti.BalancedProduct.mfderiv_quotientMk_rightTranslation_one_eq_zero_iff`).
-* **Coordinates.** Since `q` is a submersion, for every injective linear map `φ : W → 𝔤` whose
-  image is a complement of `𝔨`, `(w, u) ↦ dq(φ w, u)` is a linear isomorphism
-  `W × T_{z₀} Z ≃ T_{[1, z₀]} (G ×_K Z)` (`TauCeti.BalancedProduct.tangentEquivOfIsCompl`).
-* **The isotropy action.** Each `k ∈ K` fixes `[1, z₀]`, and `q` intertwines the conjugation
-  `(g, z) ↦ (k g k⁻¹, k • z)` of `G × Z` with the action of `k` on `G ×_K Z`
-  (`TauCeti.BalancedProduct.val_smul_mk_toRightTranslation`). So the differential of
-  `k` at `[1, z₀]` sends `dq(ξ, u)` to `dq(Ad_k ξ, dk_{z₀} u)`
-  (`TauCeti.BalancedProduct.mfderiv_smul_mfderiv_quotientMk_rightTranslation_one`), and in the
-  coordinates of `φ` it acts by any lift of `Ad_k` along `φ` and by `dk_{z₀}`
-  (`TauCeti.BalancedProduct.mfderiv_smul_tangentEquivOfIsCompl`).
+* *The kernel of the projection.* At $`(1, z_0)` the orbit direction of $`\kappa \in \mathfrak{k}`
+  is $`(-\iota \kappa, 0)` ({forward}`TauCeti.BalancedProduct.fundamental_rightTranslation_one`), so
+  the differential $`dq` of the projection $`q : G \times Z \to G \times_K Z` kills $`(\xi, u)`
+  exactly when $`u = 0` and $`\xi \in \mathfrak{k}`
+  ({forward}`TauCeti.BalancedProduct.mfderiv_quotientMk_rightTranslation_one_eq_zero_iff`).
+* *Coordinates.* Since $`q` is a submersion, for every injective linear map
+  $`\varphi : W \to \mathfrak{g}` whose image is a complement of $`\mathfrak{k}`,
+  $`(w, u) \mapsto dq(\varphi w, u)` is a linear isomorphism
+  $`W \times T_{z_0} Z \simeq T_{[1, z_0]} (G \times_K Z)`
+  ({forward}`TauCeti.BalancedProduct.tangentEquivOfIsCompl`).
+* *The isotropy action.* Each $`k \in K` fixes $`[1, z_0]`, and $`q` intertwines the conjugation
+  $`(g, z) \mapsto (k g k^{-1}, k \cdot z)` of $`G \times Z` with the action of $`k` on
+  $`G \times_K Z` ({name}`TauCeti.BalancedProduct.val_smul_mk_toRightTranslation`). So the
+  differential of $`k` at $`[1, z_0]` sends $`dq(\xi, u)` to
+  $`dq(\operatorname{Ad}_k \xi, dk_{z_0} u)`
+  ({forward}`TauCeti.BalancedProduct.mfderiv_smul_mfderiv_quotientMk_rightTranslation_one`), and in
+  the coordinates of $`\varphi` it acts by any lift of $`\operatorname{Ad}_k` along $`\varphi` and
+  by $`dk_{z_0}` ({forward}`TauCeti.BalancedProduct.mfderiv_smul_tangentEquivOfIsCompl`).
 
 ## References
 
-* L. Bates, E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
-  181 (1997), 201–229, §2 (the local model `G ×_H (𝔪* × V)` and its tangent space at `[1, 0, 0]`).
+* L. Bates, E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math. 181
+  (1997), 201–229, §2 (the local model $`G \times_H (\mathfrak{m}^* \times V)` and its tangent space
+  at $`[1, 0, 0]`).
 -/
 
 public section
@@ -65,8 +73,9 @@ variable {G : Type*} [Group G] {K : Subgroup G} {Z : Type*} [MulAction K Z]
   [ContMDiffSMul 𝓘(ℝ, F) IZ ∞ K Z]
 
 omit [I.Boundaryless] [IsClosed (K : Set G)] [IZ.Boundaryless] [T2Space Z] in
-/-- The orbit direction of `κ ∈ 𝔨` at `(1, z)`, for the action `k • (g, z) = (g k⁻¹, k • z)` of
-`K` on `G × Z`, is `(-ι κ, κ_Z(z))`. -/
+/-- The orbit direction of $`\kappa \in \mathfrak{k}` at $`(1, z)`, for the action
+$`k \cdot (g, z) = (g k^{-1}, k \cdot z)` of {lean}`K` on $`G \times Z`, is
+$`(-\iota \kappa, \kappa_Z(z))`. -/
 theorem fundamental_rightTranslation_one (κ : GroupLieAlgebra 𝓘(ℝ, F) K) (z : Z) :
     (InfinitesimalAction.fundamental 𝓘(ℝ, F) K (I.prod IZ) (K.RightTranslation × Z) κ
       (K.toRightTranslation 1, z) : GroupLieAlgebra I G × TangentSpace IZ z) =
@@ -75,8 +84,10 @@ theorem fundamental_rightTranslation_one (κ : GroupLieAlgebra 𝓘(ℝ, F) K) (
     Subgroup.RightTranslation.fundamentalVectorField_prod_apply, Equiv.symm_apply_apply,
     mulInvariantVectorField_one]
 
-/-- At `(1, z₀)` for a point `z₀` fixed by `K`, the differential of the projection
-`G × Z → G ×_K Z` vanishes on `(ξ, u)` exactly when `u = 0` and `ξ` lies in `𝔨`. -/
+/-- At $`(1, z_0)` for a point {lean}`z₀` fixed by {lean}`K`, the differential of the projection
+$`G \times Z \to G \times_K Z` vanishes on $`(\xi, u)` exactly when $`u = 0` and $`\xi` lies in
+$`\mathfrak{k}`.
+-/
 theorem mfderiv_quotientMk_rightTranslation_one_eq_zero_iff {z₀ : Z} (hz₀ : ∀ k : K, k • z₀ = z₀)
     (v : TangentSpace (I.prod IZ) (K.toRightTranslation 1, z₀)) :
     letI := rightTranslationChartedSpace K Z I IZ F
@@ -99,10 +110,11 @@ theorem mfderiv_quotientMk_rightTranslation_one_eq_zero_iff {z₀ : Z} (hz₀ : 
     exact Prod.ext rfl hv.symm
 
 variable (F) in
-/-- **The tangent space of `G ×_K Z` at `[1, z₀]`**, for a point `z₀` fixed by `K`. Let
-`φ : W → 𝔤` be an injective linear map whose image is a complement of `𝔨`. Then
-`(w, u) ↦ dq(φ w, u)`, for the differential `dq` of the projection `G × Z → G ×_K Z` at `(1, z₀)`,
-is a linear isomorphism `W × T_{z₀} Z ≃ T_{[1, z₀]} (G ×_K Z)`. -/
+/-- *The tangent space of $`G \times_K Z` at $`[1, z_0]`*, for a point {lean}`z₀` fixed by
+{lean}`K`. Let $`\varphi : W \to \mathfrak{g}` be an injective linear map whose image is a
+complement of $`\mathfrak{k}`. Then $`(w, u) \mapsto dq(\varphi w, u)`, for the differential $`dq`
+of the projection $`G \times Z \to G \times_K Z` at $`(1, z_0)`, is a linear isomorphism
+$`W \times T_{z_0} Z \simeq T_{[1, z_0]} (G \times_K Z)`. -/
 def tangentEquivOfIsCompl {z₀ : Z} (hz₀ : ∀ k : K, k • z₀ = z₀) {W : Type*} [AddCommGroup W]
     [Module ℝ W] {φ : W →ₗ[ℝ] GroupLieAlgebra I G} (hφ : Injective φ)
     (hC : IsCompl (LinearMap.range (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap)
@@ -159,10 +171,11 @@ theorem tangentEquivOfIsCompl_apply {z₀ : Z} (hz₀ : ∀ k : K, k • z₀ = 
         ((φ v.1, v.2) : TangentSpace (I.prod IZ) (K.toRightTranslation 1, z₀)) :=
   (rfl)
 
-/-- **The isotropy action on the tangent space at `[1, z₀]`.** An element `k ∈ K` fixing `z₀`
-fixes `[1, z₀]`, and its differential there sends the image `dq(ξ, u)` of a tangent vector of
-`G × Z` at `(1, z₀)` to `dq(Ad_k ξ, dk_{z₀} u)`: the projection intertwines the conjugation
-`(g, z) ↦ (k g k⁻¹, k • z)` of `G × Z` with the action of `k` on `G ×_K Z`. -/
+/-- *The isotropy action on the tangent space at $`[1, z_0]`.* An element $`k \in K` fixing
+{lean}`z₀` fixes $`[1, z_0]`, and its differential there sends the image $`dq(\xi, u)` of a tangent
+vector of $`G \times Z` at $`(1, z_0)` to $`dq(\operatorname{Ad}_k \xi, dk_{z_0} u)`: the projection
+intertwines the conjugation $`(g, z) \mapsto (k g k^{-1}, k \cdot z)` of $`G \times Z` with the
+action of {lean}`k` on $`G \times_K Z`. -/
 theorem mfderiv_smul_mfderiv_quotientMk_rightTranslation_one {z₀ : Z} (k : K)
     (hk : k • z₀ = z₀)
     (v : TangentSpace (I.prod IZ) (K.toRightTranslation 1, z₀)) :
@@ -227,9 +240,10 @@ theorem mfderiv_smul_mfderiv_quotientMk_rightTranslation_one {z₀ : Z} (k : K)
   rw [hconj]
   exact (Lie.adjointContinuousLinearMap_apply (k : G) v.1).symm
 
-/-- **The isotropy action in the coordinates of `TauCeti.BalancedProduct.tangentEquivOfIsCompl`.**
-If a linear map `A` of `W` lifts `Ad_k` along `φ`, then the differential of `k ∈ K` at `[1, z₀]`
-acts on `W × T_{z₀} Z` by `A` and by the differential of `k` at `z₀`. -/
+/-- *The isotropy action in the coordinates of
+{name}`TauCeti.BalancedProduct.tangentEquivOfIsCompl`.* If a linear map {lean}`A` of {lean}`W` lifts
+$`\operatorname{Ad}_k` along {lean}`φ`, then the differential of $`k \in K` at $`[1, z_0]` acts on
+$`W \times T_{z_0} Z` by {lean}`A` and by the differential of {lean}`k` at {lean}`z₀`. -/
 theorem mfderiv_smul_tangentEquivOfIsCompl {z₀ : Z} (hz₀ : ∀ k : K, k • z₀ = z₀) {W : Type*}
     [AddCommGroup W] [Module ℝ W] {φ : W →ₗ[ℝ] GroupLieAlgebra I G} (hφ : Injective φ)
     (hC : IsCompl (LinearMap.range (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).toLinearMap)

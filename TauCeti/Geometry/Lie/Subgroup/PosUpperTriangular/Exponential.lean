@@ -16,6 +16,9 @@ import TauCeti.Geometry.Lie.Exponential.OneParameter
 import TauCeti.Analysis.RCLike.Basic
 import Mathlib.LinearAlgebra.Projection
 import Mathlib.Analysis.Convex.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global exponential coordinates for the positive triangular group
@@ -30,32 +33,47 @@ The inclusion Lie map has precisely the upper-triangular matrices with real diag
 range. No separate matrix Lie-algebra carrier is introduced.
 
 The inclusion formulas allow arbitrary finite linearly ordered indices; the recursive global
-coordinates use `Fin n`.
+coordinates use {forward_lean}`Fin n`.
 
 ## Main results
 
-* `posUpperTriangularLieAlgebraMap`, `posUpperTriangularLieAlgebraMap_apply` and
-  `posUpperTriangularLieAlgebraMap_injective`: the native inclusion differential in matrices.
-* `mem_range_posUpperTriangularLieAlgebraMap_iff`: its exact range.
-* `unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_posUpperTriangular_iff`:
+* {forward (full := TauCeti.Lie.posUpperTriangularLieAlgebraMap)}`posUpperTriangularLieAlgebraMap`,
+  {forward (full := TauCeti.Lie.posUpperTriangularLieAlgebraMap_apply)}`posUpperTriangularLieAlgebraMap_apply`
+  and
+  {forward (full := TauCeti.Lie.posUpperTriangularLieAlgebraMap_injective)}`posUpperTriangularLieAlgebraMap_injective`:
+  the native inclusion differential in matrices.
+* {forward (full := TauCeti.Lie.mem_range_posUpperTriangularLieAlgebraMap_iff)}`mem_range_posUpperTriangularLieAlgebraMap_iff`:
+  its exact range.
+* {forward (full := TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_posUpperTriangular_iff)}`unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_posUpperTriangular_iff`:
   membership in the native model space in unit matrix coordinates.
-* `coe_lieExp_posUpperTriangular`: comparison of native and matrix exponentials.
-* `posUpperTriangularLog` and `posUpperTriangularLieAlgebraMap_posUpperTriangularLog`:
+* {forward (full := TauCeti.Lie.coe_lieExp_posUpperTriangular)}`coe_lieExp_posUpperTriangular`:
+  comparison of native and matrix exponentials.
+* {forward (full := TauCeti.Lie.posUpperTriangularLog)}`posUpperTriangularLog` and
+  {forward (full := TauCeti.Lie.posUpperTriangularLieAlgebraMap_posUpperTriangularLog)}`posUpperTriangularLieAlgebraMap_posUpperTriangularLog`:
   the native logarithm and its matrix coordinates.
-* `lieExp_posUpperTriangularLog`, `posUpperTriangularLog_lieExp` and
-  `posUpperTriangularLog_one`: the global inverse and identity laws.
-* `contMDiff_posUpperTriangularLog` and `posUpperTriangularExpDiffeomorph`: smooth global
-  exponential coordinates, with characteristic forward and inverse application lemmas, and
-  `coe_posUpperTriangularExpDiffeomorph`, its coercion to the native exponential.
-* `lieExp_posUpperTriangular_injective` and `lieExp_posUpperTriangular_bijective`:
+* {forward (full := TauCeti.Lie.lieExp_posUpperTriangularLog)}`lieExp_posUpperTriangularLog`,
+  {forward (full := TauCeti.Lie.posUpperTriangularLog_lieExp)}`posUpperTriangularLog_lieExp` and
+  {forward (full := TauCeti.Lie.posUpperTriangularLog_one)}`posUpperTriangularLog_one`: the global
+  inverse and identity laws.
+* {forward (full := TauCeti.Lie.contMDiff_posUpperTriangularLog)}`contMDiff_posUpperTriangularLog`
+  and
+  {forward (full := TauCeti.Lie.posUpperTriangularExpDiffeomorph)}`posUpperTriangularExpDiffeomorph`:
+  smooth global exponential coordinates, with characteristic forward and inverse application lemmas,
+  and
+  {forward (full := TauCeti.Lie.coe_posUpperTriangularExpDiffeomorph)}`coe_posUpperTriangularExpDiffeomorph`,
+  its coercion to the native exponential.
+* {forward (full := TauCeti.Lie.lieExp_posUpperTriangular_injective)}`lieExp_posUpperTriangular_injective`
+  and
+  {forward (full := TauCeti.Lie.lieExp_posUpperTriangular_bijective)}`lieExp_posUpperTriangular_bijective`:
   global injectivity and bijectivity.
-* `posUpperTriangularContractibleSpace`: contractibility in the existing subgroup topology.
+* {forward (full := TauCeti.Lie.posUpperTriangularContractibleSpace)}`posUpperTriangularContractibleSpace`:
+  contractibility in the existing subgroup topology.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Chapter VI,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Chapter VI,
   Section 4, Example, pp.311–312, for the positive triangular factor.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012),
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012),
   Section 14.4, Theorem 14.4.8, for the general exponential-diffeomorphism context.
 -/
 

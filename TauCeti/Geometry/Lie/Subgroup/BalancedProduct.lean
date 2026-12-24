@@ -15,115 +15,131 @@ import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The balanced product `G ×_K Z` of a Lie group with a manifold acted on by a closed subgroup
+# The balanced product $`G \times_K Z` of a Lie group with a manifold acted on by a closed subgroup
 
-Let `G` be a finite-dimensional real Lie group with boundaryless model and `K` a closed subgroup,
-with a Lie group structure for which it acts smoothly on `G` by left multiplication, such as its
-closed-subgroup structure (`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`). Let `K` act smoothly
-on a Hausdorff boundaryless manifold `Z`. The balanced product `G ×_K Z`, the quotient of `G × Z`
-by `h • (g, z) = (g h⁻¹, h • z)`, is `TauCeti.BalancedProduct K (Subgroup.RightTranslation K) Z`;
-its algebra and topology are in `TauCeti.Topology.Covering.BalancedProduct.RightTranslation`.
+Let $`G` be a finite-dimensional real Lie group with boundaryless model and $`K` a closed subgroup,
+with a Lie group structure for which it acts smoothly on $`G` by left multiplication, such as its
+closed-subgroup structure ({name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`). Let $`K` act
+smoothly on a Hausdorff boundaryless manifold $`Z`. The balanced product $`G \times_K Z`, the
+quotient of $`G \times Z` by $`h \cdot (g, z) = (g h^{-1}, h \cdot z)`, is
+{name}`TauCeti.BalancedProduct` applied to $`K`, {name}`Subgroup.RightTranslation` of $`K` and $`Z`;
+its algebra and topology are in
+{module}`TauCeti.Topology.Covering.BalancedProduct.RightTranslation`.
 
-Right translation by `K` on `G` is smooth, free, and proper because `K` is closed. So `G ×_K Z`
-is a case of the smooth balanced product `P ×_K Z` of
-`TauCeti.Geometry.Manifold.GroupAction.BalancedProduct`: a smooth manifold of dimension
-`dim G + dim Z - dim K`
-(`TauCeti.BalancedProduct.rightTranslationChartedSpace`), for which `(g, z) ↦ [g, z]` is a smooth
-submersion, and whose projection `[g, z] ↦ [z]` onto `Z ⧸ K` is smooth when `K` acts freely and
-properly on `Z` (`TauCeti.BalancedProduct.contMDiff_orbitProj_rightTranslation`). That projection
-is a submersion for every manifold structure on `Z ⧸ K` for which the orbit projection of `Z` is
-one (`TauCeti.BalancedProduct.isSubmersion_orbitProj_rightTranslation`). The action
-`k • [g, z] = [k g, z]` of `G` and the two maps `[g, z] ↦ g K` and `[g, z] ↦ g • ι z` are smooth.
-For a point `z₀` of `Z` fixed by `K`, the zero section `g K ↦ [g, z₀]` is a smooth embedding of
-the homogeneous space `G ⧸ K` onto the `G`-orbit of `[1, z₀]`.
+Right translation by $`K` on $`G` is smooth, free, and proper because $`K` is closed. So
+$`G \times_K Z` is a case of the smooth balanced product $`P \times_K Z` of
+{module}`TauCeti.Geometry.Manifold.GroupAction.BalancedProduct`: a smooth manifold of dimension
+$`\dim G + \dim Z - \dim K` ({forward}`TauCeti.BalancedProduct.rightTranslationChartedSpace`), for
+which $`(g, z) \mapsto [g, z]` is a smooth submersion, and whose projection $`[g, z] \mapsto [z]`
+onto $`Z / K` is smooth when $`K` acts freely and properly on $`Z`
+({forward}`TauCeti.BalancedProduct.contMDiff_orbitProj_rightTranslation`). That projection is a
+submersion for every manifold structure on $`Z / K` for which the orbit projection of $`Z` is one
+({forward}`TauCeti.BalancedProduct.isSubmersion_orbitProj_rightTranslation`). The action
+$`k \cdot [g, z] = [k g, z]` of $`G` and the two maps $`[g, z] \mapsto g K` and
+$`[g, z] \mapsto g \cdot \iota z` are smooth. For a point $`z_0` of $`Z` fixed by $`K`, the zero
+section $`g K \mapsto [g, z_0]` is a smooth embedding of the homogeneous space $`G / K` onto the
+$`G`-orbit of $`[1, z_0]`.
 
-When `K` acts freely and properly on `Z`, so does `G` on `G ×_K Z`
-(`TauCeti.BalancedProduct.instProperSMulRightTranslation` and the freeness instance of
-`TauCeti.Topology.Covering.BalancedProduct.RightTranslation`). The quotient manifold theorem then
-makes the orbit space `(G ×_K Z) ⧸ G` a smooth manifold, and the bijection
-`G • [g, z] ↦ [z]` onto `Z ⧸ K` is a diffeomorphism for the charts of the quotient manifold
-theorem on both sides (`TauCeti.BalancedProduct.orbitRelQuotientDiffeomorphRightTranslation`).
-So `Z ⧸ K` is recovered from `G ×_K Z` as a manifold, not only as a set.
+When $`K` acts freely and properly on $`Z`, so does $`G` on $`G \times_K Z`
+({name}`TauCeti.BalancedProduct.instProperSMulRightTranslation` and the freeness instance of
+{module}`TauCeti.Topology.Covering.BalancedProduct.RightTranslation`). The quotient manifold theorem
+then makes the orbit space $`(G \times_K Z) / G` a smooth manifold, and the bijection
+$`G \cdot [g, z] \mapsto [z]` onto $`Z / K` is a diffeomorphism for the charts of the quotient
+manifold theorem on both sides
+({forward}`TauCeti.BalancedProduct.orbitRelQuotientDiffeomorphRightTranslation`). So $`Z / K` is
+recovered from $`G \times_K Z` as a manifold, not only as a set.
 
-For a `K`-equivariant smooth embedding `ι : Z → M` into a smooth `G`-manifold, `G ×_K Z` is
-recovered inside `M × G ⧸ K` as the set of pairs `(m, g K)` with `g⁻¹ • m ∈ ι(Z)`: the map
-`[g, z] ↦ (g • ι z, g K)` is smooth and injective, and it lifts to a diffeomorphism onto every
-manifold `W` smoothly embedded in `M × G ⧸ K` with that image
-(`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation`). The inverse is smooth because
-over an open set of `G ⧸ K` with a smooth local section `s` of `G → G ⧸ K`, the preimage of
-`(m, o)` is `[s o, ι⁻¹ ((s o)⁻¹ • m)]`.
+For a $`K`-equivariant smooth embedding $`\iota : Z \to M` into a smooth $`G`-manifold,
+$`G \times_K Z` is recovered inside $`M \times G / K` as the set of pairs $`(m, g K)` with
+$`g^{-1} \cdot m \in \iota(Z)`: the map $`[g, z] \mapsto (g \cdot \iota z, g K)` is smooth and
+injective, and it lifts to a diffeomorphism onto every manifold $`W` smoothly embedded in
+$`M \times G / K` with that image
+({forward}`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation`). The inverse is smooth
+because over an open set of $`G / K` with a smooth local section $`s` of $`G \to G / K`, the
+preimage of $`(m, o)` is $`[s o, \iota^{-1} ((s o)^{-1} \cdot m)]`.
 
-For a Hamiltonian action with coadjoint-equivariant moment map `μ` and a regular value `c` of
-`μ`, this is the space `G ×_{G_c} μ⁻¹(c)`, with its maps to the coadjoint orbit `G ⧸ G_c`, to the
-symplectic manifold and to the reduced space `μ⁻¹(c) ⧸ G_c`, through which reduction at `c` is
-compared with reduction at zero of the shifted moment map on the product with the orbit.
+For a Hamiltonian action with coadjoint-equivariant moment map $`\mu` and a regular value $`c` of
+$`\mu`, this is the space $`G \times_{G_c} \mu^{-1}(c)`, with its maps to the coadjoint orbit
+$`G / G_c`, to the symplectic manifold and to the reduced space $`\mu^{-1}(c) / G_c`, through which
+reduction at $`c` is compared with reduction at zero of the shifted moment map on the product with
+the orbit.
 
 ## Main definitions
 
-* `TauCeti.BalancedProduct.rightTranslationChartedSpace`: the charts of the quotient manifold
-  theorem on `G ×_K Z`.
-* `TauCeti.BalancedProduct.orbitRelQuotientChartedSpaceRightTranslation`: the charts of the
-  quotient manifold theorem on the orbit space `(G ×_K Z) ⧸ G`.
-* `TauCeti.BalancedProduct.orbitRelQuotientDiffeomorphRightTranslation`: the diffeomorphism
-  `(G ×_K Z) ⧸ G ≃ₘ Z ⧸ K`, `G • [g, z] ↦ [z]`.
-* `TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation`: the diffeomorphism from `G ×_K Z`
-  onto a submanifold of `M × G ⧸ K` with the image of `[g, z] ↦ (g • ι z, g K)`.
+* {forward}`TauCeti.BalancedProduct.rightTranslationChartedSpace`: the charts of the quotient
+  manifold theorem on $`G \times_K Z`.
+* {forward}`TauCeti.BalancedProduct.orbitRelQuotientChartedSpaceRightTranslation`: the charts of the
+  quotient manifold theorem on the orbit space $`(G \times_K Z) / G`.
+* {forward}`TauCeti.BalancedProduct.orbitRelQuotientDiffeomorphRightTranslation`: the diffeomorphism
+  $`(G \times_K Z) / G \to Z / K`, $`G \cdot [g, z] \mapsto [z]`.
+* {forward}`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation`: the diffeomorphism from
+  $`G \times_K Z` onto a submanifold of $`M \times G / K` with the image of
+  $`[g, z] \mapsto (g \cdot \iota z, g K)`.
 
 ## Main results
 
-* `TauCeti.BalancedProduct.isManifold_rightTranslation`,
-  `TauCeti.BalancedProduct.isSubmersion_quotientMk_rightTranslation`: `G ×_K Z` is a smooth
-  manifold and the projection from `G × Z` is a smooth submersion.
-* `TauCeti.BalancedProduct.ker_mfderiv_quotientMk_rightTranslation`: the kernel of the
-  differential of that projection is the orbit tangent space of `K`.
-* `Subgroup.RightTranslation.mfderiv_toRightTranslation`,
-  `Subgroup.RightTranslation.mfderiv_toRightTranslation_symm`: the identification of `G` with
-  `K.RightTranslation` has identity differential.
-* `Subgroup.RightTranslation.contMDiff_prodMap_toRightTranslation_symm`,
-  `Subgroup.RightTranslation.mfderiv_prodMap_toRightTranslation_symm_apply`: the identification of
-  `K.RightTranslation × Z` with `G × Z` is smooth with identity differential.
-* `Subgroup.RightTranslation.fundamentalVectorField_eq_mulInvariantVectorField_neg`: the
-  fundamental vector field of `ξ ∈ 𝔨` for right translation `h • g = g h⁻¹` is the left-invariant
-  vector field of `-ξ`; `Subgroup.RightTranslation.fundamentalVectorField_prod_apply` is the same
-  for the action `h • (g, z) = (g h⁻¹, h • z)` on `K.RightTranslation × Z`.
-* `TauCeti.BalancedProduct.contMDiff_iff_rightTranslation`: a map out of `G ×_K Z` is smooth
-  exactly when its composite with the projection is.
-* `TauCeti.BalancedProduct.contMDiff_orbitProj_rightTranslation`: the projection onto `Z ⧸ K` is
-  smooth; `TauCeti.BalancedProduct.contMDiff_orbitProj_rightTranslation_of_contMDiff` is the same
-  for any charts on `Z ⧸ K` for which `Z → Z ⧸ K` is smooth.
-* `TauCeti.BalancedProduct.isSubmersion_orbitProj_rightTranslation`: the projection onto `Z ⧸ K`
-  is a submersion.
-* `TauCeti.BalancedProduct.contMDiffSMul_rightTranslation`: `G` acts smoothly on `G ×_K Z`.
-* `TauCeti.BalancedProduct.mfderiv_quotientMk_fundamentalVectorField_rightTranslation`: the
-  projection from `G × Z` sends the generators of left multiplication on `G` to the generators of
-  the action of `G` on `G ×_K Z`.
-* `TauCeti.BalancedProduct.contMDiff_proj_rightTranslation`,
-  `TauCeti.BalancedProduct.contMDiff_liftRightTranslation`: the maps to `G ⧸ K` and to a
-  `G`-manifold are smooth; `TauCeti.BalancedProduct.contMDiffOn_liftRightTranslation`: the latter
-  is smooth on `G ×_K W` when `ι` is smooth on the open set `W`.
-* `TauCeti.BalancedProduct.contMDiff_zeroSectionRightTranslation`,
-  `TauCeti.BalancedProduct.isSmoothEmbedding_zeroSectionRightTranslation`: the zero section
-  `G ⧸ K → G ×_K Z` at a `K`-fixed point is a smooth embedding.
-* `TauCeti.BalancedProduct.contMDiff_mk_rightTranslation`: the inclusion `z ↦ [g, z]` of a fibre
-  is smooth.
-* `TauCeti.BalancedProduct.liftDiffeomorphRightTranslationOfForallMem`: when `K` is all of `G`,
-  `[g, z] ↦ g • e z` is a diffeomorphism `G ×_K Z ≃ M` for a `K`-equivariant diffeomorphism
-  `e : Z ≃ M` onto a `G`-manifold, with inverse `m ↦ [1, e⁻¹ m]`.
-* `TauCeti.BalancedProduct.contMDiff_liftProjRightTranslation`: the map
-  `[g, z] ↦ (g • ι z, g K)` is smooth.
-* `TauCeti.BalancedProduct.contMDiff_iff_liftProjRightTranslation_comp`: a map into `G ×_K Z` is
-  smooth exactly when its composite with `[g, z] ↦ (g • ι z, g K)` is, for a smooth embedding `ι`.
-* `TauCeti.BalancedProduct.isManifold_orbitRelQuotient_rightTranslation`,
-  `TauCeti.BalancedProduct.isSubmersion_quotientMk_orbitRelQuotient_rightTranslation`: the orbit
-  space of `G` is a smooth manifold and the orbit projection is a smooth submersion.
-* `TauCeti.BalancedProduct.mem_fixedPoints_of_stabilizer_mk_eq_map_conj`: for compact `K`, a class
-  `[g, z]` whose stabilizer is conjugate to `K` has `z` fixed by `K`.
+* {forward}`TauCeti.BalancedProduct.isManifold_rightTranslation`,
+  {forward}`TauCeti.BalancedProduct.isSubmersion_quotientMk_rightTranslation`: $`G \times_K Z` is a
+  smooth manifold and the projection from $`G \times Z` is a smooth submersion.
+* {forward}`TauCeti.BalancedProduct.ker_mfderiv_quotientMk_rightTranslation`: the kernel of the
+  differential of that projection is the orbit tangent space of $`K`.
+* {forward}`Subgroup.RightTranslation.mfderiv_toRightTranslation`,
+  {forward}`Subgroup.RightTranslation.mfderiv_toRightTranslation_symm`: the identification of $`G`
+  with {name}`Subgroup.RightTranslation` of $`K` has identity differential.
+* {forward}`Subgroup.RightTranslation.contMDiff_prodMap_toRightTranslation_symm`,
+  {forward}`Subgroup.RightTranslation.mfderiv_prodMap_toRightTranslation_symm_apply`: the
+  identification of $`\operatorname{RightTranslation}(K) \times Z` with $`G \times Z` is smooth with
+  identity differential.
+* {forward}`Subgroup.RightTranslation.fundamentalVectorField_eq_mulInvariantVectorField_neg`: the
+  fundamental vector field of $`\xi \in \mathfrak{k}` for right translation $`h \cdot g = g h^{-1}`
+  is the left-invariant vector field of $`-\xi`;
+  {forward}`Subgroup.RightTranslation.fundamentalVectorField_prod_apply` is the same for the action
+  $`h \cdot (g, z) = (g h^{-1}, h \cdot z)` on $`\operatorname{RightTranslation}(K) \times Z`.
+* {forward}`TauCeti.BalancedProduct.contMDiff_iff_rightTranslation`: a map out of $`G \times_K Z` is
+  smooth exactly when its composite with the projection is.
+* {forward}`TauCeti.BalancedProduct.contMDiff_orbitProj_rightTranslation`: the projection onto
+  $`Z / K` is smooth;
+  {forward}`TauCeti.BalancedProduct.contMDiff_orbitProj_rightTranslation_of_contMDiff` is the same
+  for any charts on $`Z / K` for which $`Z \to Z / K` is smooth.
+* {forward}`TauCeti.BalancedProduct.isSubmersion_orbitProj_rightTranslation`: the projection onto
+  $`Z / K` is a submersion.
+* {forward}`TauCeti.BalancedProduct.contMDiffSMul_rightTranslation`: $`G` acts smoothly on
+  $`G \times_K Z`.
+* {forward}`TauCeti.BalancedProduct.mfderiv_quotientMk_fundamentalVectorField_rightTranslation`: the
+  projection from $`G \times Z` sends the generators of left multiplication on $`G` to the
+  generators of the action of $`G` on $`G \times_K Z`.
+* {forward}`TauCeti.BalancedProduct.contMDiff_proj_rightTranslation`,
+  {forward}`TauCeti.BalancedProduct.contMDiff_liftRightTranslation`: the maps to $`G / K` and to a
+  $`G`-manifold are smooth; {forward}`TauCeti.BalancedProduct.contMDiffOn_liftRightTranslation`: the
+  latter is smooth on $`G \times_K W` when $`\iota` is smooth on the open set $`W`.
+* {forward}`TauCeti.BalancedProduct.contMDiff_zeroSectionRightTranslation`,
+  {forward}`TauCeti.BalancedProduct.isSmoothEmbedding_zeroSectionRightTranslation`: the zero section
+  $`G / K \to G \times_K Z` at a $`K`-fixed point is a smooth embedding.
+* {forward}`TauCeti.BalancedProduct.contMDiff_mk_rightTranslation`: the inclusion
+  $`z \mapsto [g, z]` of a fibre is smooth.
+* {forward}`TauCeti.BalancedProduct.liftDiffeomorphRightTranslationOfForallMem`: when $`K` is all of
+  $`G`, $`[g, z] \mapsto g \cdot e z` is a diffeomorphism $`G \times_K Z \simeq M` for a
+  $`K`-equivariant diffeomorphism $`e : Z \simeq M` onto a $`G`-manifold, with inverse
+  $`m \mapsto [1, e^{-1} m]`.
+* {forward}`TauCeti.BalancedProduct.contMDiff_liftProjRightTranslation`: the map
+  $`[g, z] \mapsto (g \cdot \iota z, g K)` is smooth.
+* {forward}`TauCeti.BalancedProduct.contMDiff_iff_liftProjRightTranslation_comp`: a map into
+  $`G \times_K Z` is smooth exactly when its composite with $`[g, z] \mapsto (g \cdot \iota z, g K)`
+  is, for a smooth embedding $`\iota`.
+* {forward}`TauCeti.BalancedProduct.isManifold_orbitRelQuotient_rightTranslation`,
+  {forward}`TauCeti.BalancedProduct.isSubmersion_quotientMk_orbitRelQuotient_rightTranslation`: the
+  orbit space of $`G` is a smooth manifold and the orbit projection is a smooth submersion.
+* {forward}`TauCeti.BalancedProduct.mem_fixedPoints_of_stabilizer_mk_eq_map_conj`: for compact $`K`,
+  a class $`[g, z]` whose stabilizer is conjugate to $`K` has $`z` fixed by $`K`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 21.10 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 21.10 (the
   quotient manifold theorem).
 -/
 
@@ -156,26 +172,28 @@ theorem contMDiff_toRightTranslation_symm (n : ℕ∞ω) :
     ContMDiff I I n K.toRightTranslation.symm :=
   contMDiff_id
 
-/-- The identification `K.toRightTranslation` of `G` with its type synonym `K.RightTranslation`
-has identity differential, since both carry the charts of `G`. -/
+/-- The identification {lean}`K.toRightTranslation` of {lean}`G` with its type synonym
+{lean}`K.RightTranslation` has identity differential, since both carry the charts of {lean}`G`. -/
 theorem mfderiv_toRightTranslation (x : G) (v : TangentSpace I x) :
     mfderiv I I K.toRightTranslation x v = v :=
   congrArg (· v) (mfderiv_id (I := I) (M := G) (x := x))
 
-/-- The identification `K.toRightTranslation.symm` of the type synonym `K.RightTranslation` with
-`G` has identity differential, since both carry the charts of `G`. -/
+/-- The identification {lean}`K.toRightTranslation.symm` of the type synonym
+{lean}`K.RightTranslation` with {lean}`G` has identity differential, since both carry the charts of
+{lean}`G`. -/
 theorem mfderiv_toRightTranslation_symm (x : K.RightTranslation) (v : TangentSpace I x) :
     mfderiv I I K.toRightTranslation.symm x v = v :=
   congrArg (· v) (mfderiv_id (I := I) (M := G) (x := x))
 
-/-- The identification `K.RightTranslation × Z = G × Z` is smooth. -/
+/-- The identification $`\operatorname{RightTranslation}(K) \times Z = G \times Z` is smooth. -/
 theorem contMDiff_prodMap_toRightTranslation_symm {EZ HZ : Type*} [NormedAddCommGroup EZ]
     [NormedSpace 𝕜 EZ] [TopologicalSpace HZ] {IZ : ModelWithCorners 𝕜 EZ HZ} {Z : Type*}
     [TopologicalSpace Z] [ChartedSpace HZ Z] (n : ℕ∞ω) :
     ContMDiff (I.prod IZ) (I.prod IZ) n (Prod.map K.toRightTranslation.symm (id : Z → Z)) :=
   (contMDiff_toRightTranslation_symm n).prodMap contMDiff_id
 
-/-- The identification `K.RightTranslation × Z = G × Z` has the identity as differential. -/
+/-- The identification $`\operatorname{RightTranslation}(K) \times Z = G \times Z` has the identity
+as differential. -/
 @[simp]
 theorem mfderiv_prodMap_toRightTranslation_symm_apply {EZ HZ : Type*} [NormedAddCommGroup EZ]
     [NormedSpace 𝕜 EZ] [TopologicalSpace HZ] {IZ : ModelWithCorners 𝕜 EZ HZ} {Z : Type*}
@@ -198,9 +216,10 @@ instance [LieGroup I n G] [ContMDiffSMul IK I n K G] :
     (((contMDiff_toRightTranslation_symm n).comp contMDiff_snd).mul
       ((SetLike.contMDiff_subtypeVal_of_contMDiffSMul (I' := IK) K).comp contMDiff_fst).inv)
 
-/-- **The fundamental vector field of right translation.** For the action `h • g = g h⁻¹` of a
-subgroup `K` on `G`, the fundamental vector field of `ξ ∈ 𝔨` at `g` is the value at `g` of the
-left-invariant vector field of `-ι ξ`, where `ι ξ` is the image of `ξ` in `𝔤`. -/
+/-- *The fundamental vector field of right translation.* For the action $`h \cdot g = g h^{-1}` of a
+subgroup {lean}`K` on {lean}`G`, the fundamental vector field of $`\xi \in \mathfrak{k}` at $`g` is
+the value at $`g` of the left-invariant vector field of $`-\iota \xi`, where $`\iota \xi` is the
+image of {lean}`ξ` in $`\mathfrak{g}`. -/
 theorem fundamentalVectorField_eq_mulInvariantVectorField_neg [LieGroup I 1 G]
     [ContMDiffSMul IK I 1 K G] (ξ : GroupLieAlgebra IK K) (x : K.RightTranslation) :
     fundamentalVectorField I ξ x =
@@ -231,9 +250,11 @@ theorem fundamentalVectorField_eq_mulInvariantVectorField_neg [LieGroup I 1 G]
   rw [GroupLieAlgebra.mulInvariantVectorField_apply]
   exact h
 
-/-- **The fundamental vector field of the balanced action.** For the action
-`h • (g, z) = (g h⁻¹, h • z)` of a subgroup `K` on `K.RightTranslation × Z`, the fundamental vector
-field of `ξ ∈ 𝔨` at `(g, z)` is `((-ι ξ)^L(g), ξ_Z(z))`, where `ι ξ` is the image of `ξ` in `𝔤`. -/
+/-- *The fundamental vector field of the balanced action.* For the action
+$`h \cdot (g, z) = (g h^{-1}, h \cdot z)` of a subgroup {lean}`K` on {lean}`K.RightTranslation × Z`,
+the fundamental vector field of $`\xi \in \mathfrak{k}` at $`(g, z)` is
+$`((-\iota \xi)^L(g), \xi_Z(z))`, where $`\iota \xi` is the image of {lean}`ξ` in $`\mathfrak{g}`.
+-/
 theorem fundamentalVectorField_prod_apply [LieGroup I 1 G] [ContMDiffSMul IK I 1 K G]
     {EZ HZ Z : Type*} [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ] [TopologicalSpace HZ]
     {IZ : ModelWithCorners 𝕜 EZ HZ} [TopologicalSpace Z] [ChartedSpace HZ Z] [MulAction K Z]
@@ -268,12 +289,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ContMDiffSMul 𝓘(ℝ, F) IZ ∞ K Z]
 
 variable (K Z I IZ F) in
-/-- **The charts of the balanced product** `G ×_K Z`: the charts
-`TauCeti.BalancedProduct.chartedSpace` of the quotient manifold theorem, for right translation by
-`K` on `G`, which is proper since `K` is closed. They are modelled on
-`ℝ^(dim G + dim Z - dim K)`, and they make `G ×_K Z` a smooth manifold
-(`TauCeti.BalancedProduct.isManifold_rightTranslation`) for which the projection from `G × Z` is
-a smooth submersion (`TauCeti.BalancedProduct.isSubmersion_quotientMk_rightTranslation`). -/
+/-- *The charts of the balanced product* $`G \times_K Z`: the charts
+{name}`TauCeti.BalancedProduct.chartedSpace` of the quotient manifold theorem, for right translation
+by {lean}`K` on {lean}`G`, which is proper since {lean}`K` is closed. They are modelled on
+$`\mathbb{R}^{\dim G + \dim Z - \dim K}`, and they make $`G \times_K Z` a smooth manifold
+({forward}`TauCeti.BalancedProduct.isManifold_rightTranslation`) for which the projection from
+$`G \times Z` is a smooth submersion
+({forward}`TauCeti.BalancedProduct.isSubmersion_quotientMk_rightTranslation`). -/
 @[instance_reducible]
 def rightTranslationChartedSpace :
     ChartedSpace (ProperSMul.QuotientModelSpace F (E × EZ))
@@ -281,8 +303,8 @@ def rightTranslationChartedSpace :
   haveI := topologicalGroup_of_lieGroup I ∞ (G := G)
   chartedSpace 𝓘(ℝ, F) K I K.RightTranslation IZ Z
 
-/-- **The balanced product `G ×_K Z` is a smooth manifold**, for the charts
-`TauCeti.BalancedProduct.rightTranslationChartedSpace`. -/
+/-- *The balanced product $`G \times_K Z` is a smooth manifold*, for the charts
+{name}`TauCeti.BalancedProduct.rightTranslationChartedSpace`. -/
 theorem isManifold_rightTranslation :
     letI := rightTranslationChartedSpace K Z I IZ F
     IsManifold 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ)) ∞
@@ -290,7 +312,7 @@ theorem isManifold_rightTranslation :
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact isManifold (IK := 𝓘(ℝ, F)) (IP := I) (IZ := IZ)
 
-/-- The projection `G × Z → G ×_K Z` is a smooth submersion. -/
+/-- The projection $`G \times Z \to G \times_K Z` is a smooth submersion. -/
 theorem isSubmersion_quotientMk_rightTranslation :
     letI := rightTranslationChartedSpace K Z I IZ F
     IsSubmersion (I.prod IZ) 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ)) ∞
@@ -298,8 +320,9 @@ theorem isSubmersion_quotientMk_rightTranslation :
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact isSubmersion_quotientMk (IK := 𝓘(ℝ, F)) (IP := I) (IZ := IZ)
 
-/-- The kernel of the differential of the projection `G × Z → G ×_K Z` at `x` is the orbit
-tangent space `𝔨 · x` of the action `h • (g, z) = (g h⁻¹, h • z)`. -/
+/-- The kernel of the differential of the projection $`G \times Z \to G \times_K Z` at {lean}`x` is
+the orbit tangent space $`\mathfrak{k} \cdot x` of the action
+$`h \cdot (g, z) = (g h^{-1}, h \cdot z)`. -/
 theorem ker_mfderiv_quotientMk_rightTranslation (x : K.RightTranslation × Z) :
     letI := rightTranslationChartedSpace K Z I IZ F
     (mfderiv (I.prod IZ) 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ))
@@ -309,8 +332,8 @@ theorem ker_mfderiv_quotientMk_rightTranslation (x : K.RightTranslation × Z) :
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact ker_mfderiv_quotientMk (IK := 𝓘(ℝ, F)) (IP := I) (IZ := IZ) x
 
-/-- Smoothness descends from `G × Z` to `G ×_K Z`: a map out of the balanced product is `C^m`,
-for `m ≤ ∞`, exactly when its composite with the projection is. -/
+/-- Smoothness descends from $`G \times Z` to $`G \times_K Z`: a map out of the balanced product is
+$`C^m`, for $`m \le \infty`, exactly when its composite with the projection is. -/
 theorem contMDiff_iff_rightTranslation {EN HN : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} {N : Type*}
     [TopologicalSpace N] [ChartedSpace HN N] {m : ℕ∞ω} (hm : m ≤ ∞)
@@ -322,8 +345,8 @@ theorem contMDiff_iff_rightTranslation {EN HN : Type*} [NormedAddCommGroup EN]
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact contMDiff_iff (IK := 𝓘(ℝ, F)) (IP := I) (IZ := IZ) hm
 
-/-- The projection `[g, z] ↦ [z]` onto `Z ⧸ K` is smooth for any charts on `Z ⧸ K` for which the
-orbit projection `Z → Z ⧸ K` is smooth. -/
+/-- The projection $`[g, z] \mapsto [z]` onto $`Z / K` is smooth for any charts on $`Z / K` for
+which the orbit projection $`Z \to Z / K` is smooth. -/
 theorem contMDiff_orbitProj_rightTranslation_of_contMDiff {EQ HQ : Type*}
     [NormedAddCommGroup EQ] [NormedSpace ℝ EQ] [TopologicalSpace HQ]
     {IQ : ModelWithCorners ℝ EQ HQ} [ChartedSpace HQ (MulAction.orbitRel.Quotient K Z)]
@@ -334,9 +357,9 @@ theorem contMDiff_orbitProj_rightTranslation_of_contMDiff {EQ HQ : Type*}
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact contMDiff_orbitProj_of_contMDiff (IK := 𝓘(ℝ, F)) (IP := I) (IZ := IZ) hπ
 
-/-- **The projection `[g, z] ↦ [z]` onto `Z ⧸ K` is smooth** when `K` acts freely and properly
-on `Z`, for the charts `ProperSMul.orbitRelQuotientChartedSpace` of the quotient manifold theorem
-on `Z ⧸ K`. -/
+/-- *The projection $`[g, z] \mapsto [z]` onto $`Z / K` is smooth* when {lean}`K` acts freely and
+properly on {lean}`Z`, for the charts {name}`ProperSMul.orbitRelQuotientChartedSpace` of the
+quotient manifold theorem on $`Z / K`. -/
 theorem contMDiff_orbitProj_rightTranslation [ProperSMul K Z] [IsCancelSMul K Z] :
     letI := rightTranslationChartedSpace K Z I IZ F
     letI := ProperSMul.orbitRelQuotientChartedSpace 𝓘(ℝ, F) K IZ Z
@@ -346,10 +369,10 @@ theorem contMDiff_orbitProj_rightTranslation [ProperSMul K Z] [IsCancelSMul K Z]
   letI := ProperSMul.orbitRelQuotientChartedSpace 𝓘(ℝ, F) K IZ Z
   contMDiff_orbitProj_rightTranslation_of_contMDiff (ProperSMul.contMDiff_quotientMk (I := 𝓘(ℝ, F)))
 
-/-- **The projection `[g, z] ↦ [z]` onto `Z ⧸ K` is a smooth submersion** for every manifold
-structure on `Z ⧸ K` for which the orbit projection `Z → Z ⧸ K` is a submersion, such as the
-charts of the quotient manifold theorem when `K` acts freely and properly on `Z`. Its fibres are
-the orbits of `G` (`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`). -/
+/-- *The projection $`[g, z] \mapsto [z]` onto $`Z / K` is a smooth submersion* for every manifold
+structure on $`Z / K` for which the orbit projection $`Z \to Z / K` is a submersion, such as the
+charts of the quotient manifold theorem when {lean}`K` acts freely and properly on {lean}`Z`. Its
+fibres are the orbits of {lean}`G` ({name}`TauCeti.BalancedProduct.orbitProj_eq_orbitProj_iff`). -/
 theorem isSubmersion_orbitProj_rightTranslation {EQ HQ : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [FiniteDimensional ℝ EQ] [TopologicalSpace HQ]
     {JQ : ModelWithCorners ℝ EQ HQ} [ChartedSpace HQ (MulAction.orbitRel.Quotient K Z)]
@@ -361,8 +384,9 @@ theorem isSubmersion_orbitProj_rightTranslation {EQ HQ : Type*} [NormedAddCommGr
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   exact isSubmersion_orbitProj (IK := 𝓘(ℝ, F)) (IP := I) (IZ := IZ) hq
 
-/-- **`G` acts smoothly on the balanced product.** The action lifts along the submersion
-`(k, (g, z)) ↦ (k, [g, z])` to `(k, (g, z)) ↦ (k g, z)`, followed by the projection. -/
+/-- *{lean}`G` acts smoothly on the balanced product.* The action lifts along the submersion
+$`(k, (g, z)) \mapsto (k, [g, z])` to $`(k, (g, z)) \mapsto (k g, z)`, followed by the projection.
+-/
 theorem contMDiffSMul_rightTranslation :
     letI := rightTranslationChartedSpace K Z I IZ F
     ContMDiffSMul I 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ)) ∞ G
@@ -389,10 +413,10 @@ theorem contMDiffSMul_rightTranslation :
       ((Subgroup.RightTranslation.contMDiff_toRightTranslation_symm (I := I) ∞).comp
         contMDiff_snd.fst))).prodMk contMDiff_snd.snd)
 
-/-- **The generators of `G` on `G ×_K Z` lift to `G × Z`.** The differential of the projection
-`G × Z → G ×_K Z` at `(g, z)` sends the generator `(ξ_G(g), 0)` of left multiplication on the
-first factor to the generator `ξ` of the action of `G` on `G ×_K Z`, since the projection
-intertwines the two actions. -/
+/-- *The generators of {lean}`G` on $`G \times_K Z` lift to $`G \times Z`.* The differential of the
+projection $`G \times Z \to G \times_K Z` at $`(g, z)` sends the generator $`(\xi_G(g), 0)` of left
+multiplication on the first factor to the generator {lean}`ξ` of the action of {lean}`G` on
+$`G \times_K Z`, since the projection intertwines the two actions. -/
 theorem mfderiv_quotientMk_fundamentalVectorField_rightTranslation (ξ : GroupLieAlgebra I G)
     (x : K.RightTranslation × Z) :
     letI := rightTranslationChartedSpace K Z I IZ F
@@ -434,8 +458,8 @@ theorem mfderiv_quotientMk_fundamentalVectorField_rightTranslation (ξ : GroupLi
   rw [← hcomp, hvel] at h
   exact h.symm.trans (fundamentalVectorField_apply _ _).symm
 
-/-- **The projection onto `G ⧸ K` is smooth**, for the charts of the homogeneous space
-`Subgroup.quotientChartedSpaceOfIsClosed`. -/
+/-- *The projection onto $`G / K` is smooth*, for the charts of the homogeneous space
+{name}`Subgroup.quotientChartedSpaceOfIsClosed`. -/
 theorem contMDiff_proj_rightTranslation :
     letI := rightTranslationChartedSpace K Z I IZ F
     letI := Subgroup.quotientChartedSpaceOfIsClosed I ‹IsClosed (K : Set G)›
@@ -457,7 +481,8 @@ theorem contMDiff_proj_rightTranslation :
     ((Subgroup.RightTranslation.contMDiff_toRightTranslation_symm (I := I) ∞).comp
       (contMDiff_fst (J := IZ) (N := Z)))
 
-/-- **The action map to a `G`-manifold is smooth** when the `K`-equivariant map `ι` is. -/
+/-- *The action map to a {lean}`G`-manifold is smooth* when the {lean}`K`-equivariant map {lean}`ι`
+is. -/
 theorem contMDiff_liftRightTranslation {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
     [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
     [ChartedSpace HM M] [MulAction G M] [ContMDiffSMul I IM ∞ G M]
@@ -471,9 +496,10 @@ theorem contMDiff_liftRightTranslation {EM HM : Type*} [NormedAddCommGroup EM] [
   exact ((Subgroup.RightTranslation.contMDiff_toRightTranslation_symm (I := I) ∞).comp
     (contMDiff_fst (J := IZ) (N := Z))).smul (hι.comp contMDiff_snd)
 
-/-- **The action map to a `G`-manifold is smooth on `G ×_K W`**, the open set of the classes
-`[g, z]` with `z ∈ W`, when the `K`-equivariant map `ι` is smooth on the open set `W`: the map
-`(g, z) ↦ g • ι z` is smooth on `G × W`, and `G × Z → G ×_K Z` is a submersion. -/
+/-- *The action map to a {lean}`G`-manifold is smooth on $`G \times_K W`*, the open set of the
+classes $`[g, z]` with $`z \in W`, when the {lean}`K`-equivariant map {lean}`ι` is smooth on the
+open set {lean}`W`: the map $`(g, z) \mapsto g \cdot \iota z` is smooth on $`G \times W`, and
+$`G \times Z \to G \times_K Z` is a submersion. -/
 theorem contMDiffOn_liftRightTranslation {EM HM : Type*} [NormedAddCommGroup EM]
     [NormedSpace ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} {M : Type*}
     [TopologicalSpace M] [ChartedSpace HM M] [MulAction G M] [ContMDiffSMul I IM ∞ G M]
@@ -491,10 +517,11 @@ theorem contMDiffOn_liftRightTranslation {EM HM : Type*} [NormedAddCommGroup EM]
     (contMDiff_fst (J := IZ) (N := Z))).contMDiffAt.smul
     ((hι.contMDiffAt (hW.mem_nhds hz)).comp _ contMDiffAt_snd)
 
-/-- **The zero section is smooth**: for a point `z₀` of `Z` fixed by `K`, the map
-`g K ↦ [g, z₀]` from the homogeneous space `G ⧸ K`, with the charts
-`Subgroup.quotientChartedSpaceOfIsClosed`, is smooth. It descends along the submersion
-`G → G ⧸ K` from the orbit map `g ↦ g • [1, z₀]`, which is smooth because `G` acts smoothly. -/
+/-- *The zero section is smooth*: for a point {lean}`z₀` of {lean}`Z` fixed by {lean}`K`, the map
+$`g K \mapsto [g, z_0]` from the homogeneous space $`G / K`, with the charts
+{name}`Subgroup.quotientChartedSpaceOfIsClosed`, is smooth. It descends along the submersion
+$`G \to G / K` from the orbit map $`g \mapsto g \cdot [1, z_0]`, which is smooth because {lean}`G`
+acts smoothly. -/
 theorem contMDiff_zeroSectionRightTranslation {z₀ : Z} (hz₀ : z₀ ∈ MulAction.fixedPoints K Z) :
     letI := rightTranslationChartedSpace K Z I IZ F
     letI := Subgroup.quotientChartedSpaceOfIsClosed I ‹IsClosed (K : Set G)›
@@ -511,10 +538,11 @@ theorem contMDiff_zeroSectionRightTranslation {z₀ : Z} (hz₀ : z₀ ∈ MulAc
   rw [hcomp]
   exact ContMDiffSMul.contMDiff_smul_const _
 
-/-- **The zero section is a smooth embedding.** For a point `z₀` of `Z` fixed by `K`, the map
-`G ⧸ K → G ×_K Z`, `g K ↦ [g, z₀]`, is a smooth embedding onto the `G`-orbit of `[1, z₀]`
-(`TauCeti.BalancedProduct.range_zeroSectionRightTranslation`): the projection onto `G ⧸ K` is a
-smooth left inverse. -/
+/-- *The zero section is a smooth embedding.* For a point {lean}`z₀` of {lean}`Z` fixed by
+{lean}`K`, the map $`G / K \to G \times_K Z`, $`g K \mapsto [g, z_0]`, is a smooth embedding onto
+the {lean}`G`-orbit of $`[1, z_0]`
+({name}`TauCeti.BalancedProduct.range_zeroSectionRightTranslation`): the projection onto $`G / K` is
+a smooth left inverse. -/
 theorem isSmoothEmbedding_zeroSectionRightTranslation {z₀ : Z}
     (hz₀ : z₀ ∈ MulAction.fixedPoints K Z) :
     letI := rightTranslationChartedSpace K Z I IZ F
@@ -532,8 +560,9 @@ theorem isSmoothEmbedding_zeroSectionRightTranslation {z₀ : Z}
 
 /-! ### The fibres -/
 
-/-- **The inclusion of a fibre is smooth**: for `g ∈ G`, the map `z ↦ [g, z]` from `Z` to
-`G ×_K Z` is the composite of `z ↦ (g, z)` with the projection from `G × Z`. -/
+/-- *The inclusion of a fibre is smooth*: for $`g \in G`, the map $`z \mapsto [g, z]` from {lean}`Z`
+to $`G \times_K Z` is the composite of $`z \mapsto (g, z)` with the projection from $`G \times Z`.
+-/
 theorem contMDiff_mk_rightTranslation (g : G) :
     letI := rightTranslationChartedSpace K Z I IZ F
     ContMDiff IZ 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ)) ∞
@@ -548,8 +577,9 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   [MulAction G M] [ContMDiffSMul I IM ∞ G M]
 
-/-- The bijection `G ×_K Z ≃ M`, `[g, z] ↦ g • e z`, for `K` all of `G` and a `K`-equivariant
-bijection `e : Z ≃ M`. Its inverse is `m ↦ [1, e⁻¹ m]`. -/
+/-- The bijection $`G \times_K Z \simeq M`, $`[g, z] \mapsto g \cdot e z`, for {lean}`K` all of
+{lean}`G` and a {lean}`K`-equivariant bijection $`e : Z \simeq M`. Its inverse is
+$`m \mapsto [1, e^{-1} m]`. -/
 private def liftEquivOfForallMem (hK : ∀ g : G, g ∈ K) (e : Z ≃ M)
     (he : ∀ (k : K) (z : Z), e (k • z) = (k : G) • e z) :
     BalancedProduct K K.RightTranslation Z ≃ M where
@@ -570,10 +600,11 @@ private def liftEquivOfForallMem (hK : ∀ g : G, g ∈ K) (e : Z ≃ M)
     exact e.apply_symm_apply m
 
 variable (K Z I IZ F) in
-/-- **Over the whole group, the balanced product is its fibre.** If `K` is all of `G`, a
-`K`-equivariant diffeomorphism `e : Z ≃ M` onto a smooth `G`-manifold makes `[g, z] ↦ g • e z` a
-diffeomorphism `G ×_K Z ≃ M`, with inverse `m ↦ [1, e⁻¹ m]`. For `e` the identity of a
-`G`-manifold `Z`, on which `K` acts by restriction, this is `G ×_G Z ≃ Z`. -/
+/-- *Over the whole group, the balanced product is its fibre.* If {lean}`K` is all of {lean}`G`, a
+{lean}`K`-equivariant diffeomorphism $`e : Z \simeq M` onto a smooth {lean}`G`-manifold makes
+$`[g, z] \mapsto g \cdot e z` a diffeomorphism $`G \times_K Z \simeq M`, with inverse
+$`m \mapsto [1, e^{-1} m]`. For {lean}`e` the identity of a {lean}`G`-manifold {lean}`Z`, on which
+{lean}`K` acts by restriction, this is $`G \times_G Z \simeq Z`. -/
 def liftDiffeomorphRightTranslationOfForallMem (hK : ∀ g : G, g ∈ K)
     (e : Z ≃ₘ⟮IZ, IM⟯ M) (he : ∀ (k : K) (z : Z), e (k • z) = (k : G) • e z) :
     letI := rightTranslationChartedSpace K Z I IZ F
@@ -586,8 +617,8 @@ def liftDiffeomorphRightTranslationOfForallMem (hK : ∀ g : G, g ∈ K)
     contMDiff_invFun := (contMDiff_mk_rightTranslation (I := I) (F := F) 1).comp
       e.symm.contMDiff }
 
-/-- The diffeomorphism `TauCeti.BalancedProduct.liftDiffeomorphRightTranslationOfForallMem` sends
-`[g, z]` to `g • e z`. -/
+/-- The diffeomorphism {name}`TauCeti.BalancedProduct.liftDiffeomorphRightTranslationOfForallMem`
+sends $`[g, z]` to {lean}`g • e z`. -/
 @[simp]
 theorem liftDiffeomorphRightTranslationOfForallMem_mk (hK : ∀ g : G, g ∈ K)
     (e : Z ≃ₘ⟮IZ, IM⟯ M) (he : ∀ (k : K) (z : Z), e (k • z) = (k : G) • e z) (g : G) (z : Z) :
@@ -596,8 +627,8 @@ theorem liftDiffeomorphRightTranslationOfForallMem_mk (hK : ∀ g : G, g ∈ K)
         (mk K (K.toRightTranslation g) z) = g • e z :=
   liftRightTranslation_mk (ι := ⟨e, he⟩) g z
 
-/-- The inverse of `TauCeti.BalancedProduct.liftDiffeomorphRightTranslationOfForallMem` sends `m`
-to `[1, e⁻¹ m]`. -/
+/-- The inverse of {name}`TauCeti.BalancedProduct.liftDiffeomorphRightTranslationOfForallMem` sends
+{lean}`m` to $`[1, e^{-1} m]`. -/
 @[simp]
 theorem liftDiffeomorphRightTranslationOfForallMem_symm_apply (hK : ∀ g : G, g ∈ K)
     (e : Z ≃ₘ⟮IZ, IM⟯ M) (he : ∀ (k : K) (z : Z), e (k • z) = (k : G) • e z) (m : M) :
@@ -608,7 +639,7 @@ theorem liftDiffeomorphRightTranslationOfForallMem_symm_apply (hK : ∀ g : G, g
 
 end Top
 
-/-! ### `G ×_K Z` as a submanifold of `M × G ⧸ K` -/
+/-! ### $`G \times_K Z` as a submanifold of $`M \times G / K` -/
 
 section Embedding
 
@@ -619,8 +650,8 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {EW HW : Type*} [NormedAddCommGroup EW] [NormedSpace ℝ EW] [TopologicalSpace HW]
   {IW : ModelWithCorners ℝ EW HW} {W : Type*} [TopologicalSpace W] [ChartedSpace HW W]
 
-/-- **The map `[g, z] ↦ (g • ι z, g K)` is smooth** when `ι` is, for the charts of the
-homogeneous space `Subgroup.quotientChartedSpaceOfIsClosed` on `G ⧸ K`. -/
+/-- *The map $`[g, z] \mapsto (g \cdot \iota z, g K)` is smooth* when {lean}`ι` is, for the charts
+of the homogeneous space {name}`Subgroup.quotientChartedSpaceOfIsClosed` on $`G / K`. -/
 theorem contMDiff_liftProjRightTranslation (hι : ContMDiff IZ IM ∞ ι) :
     letI := rightTranslationChartedSpace K Z I IZ F
     letI := Subgroup.quotientChartedSpaceOfIsClosed I ‹IsClosed (K : Set G)›
@@ -632,11 +663,12 @@ theorem contMDiff_liftProjRightTranslation (hι : ContMDiff IZ IM ∞ ι) :
     (contMDiff_proj_rightTranslation (I := I) (IZ := IZ) (F := F))).congr fun y ↦ ?_
   exact Prod.ext (fst_liftProjRightTranslation ι y) (snd_liftProjRightTranslation ι y)
 
-/-- **Smoothness of maps into `G ×_K Z`.** For a `K`-equivariant smooth embedding `ι`, a map
-`ψ : W → G ×_K Z` is smooth exactly when its composite with `[g, z] ↦ (g • ι z, g K)` is. Near a
-point `w`, the preimage of `e w' = (g • ι z, g K)` is `[s (e w').2, z']`, for a smooth local section
-`s` of `G → G ⧸ K` and the point `z'` with `ι z' = (s (e w').2)⁻¹ • (e w').1`, which depends
-smoothly on `w'` since `ι` is a smooth embedding. -/
+/-- *Smoothness of maps into $`G \times_K Z`.* For a {lean}`K`-equivariant smooth embedding
+{lean}`ι`, a map $`\psi : W \to G \times_K Z` is smooth exactly when its composite with
+$`[g, z] \mapsto (g \cdot \iota z, g K)` is. Near a point $`w`, the preimage of
+$`e w' = (g \cdot \iota z, g K)` is $`[s(e(w')_2), z']`, for a smooth local section $`s` of
+$`G \to G / K` and the point $`z'` with $`\iota(z') = s(e(w')_2)^{-1} \cdot e(w')_1`, which depends
+smoothly on $`w'` since {lean}`ι` is a smooth embedding. -/
 theorem contMDiff_iff_liftProjRightTranslation_comp (hι : IsSmoothEmbedding IZ IM ∞ ι)
     {ψ : W → BalancedProduct K K.RightTranslation Z} :
     letI := rightTranslationChartedSpace K Z I IZ F
@@ -680,8 +712,9 @@ theorem contMDiff_iff_liftProjRightTranslation_comp (hι : IsSmoothEmbedding IZ 
   rw [Function.invFun_eq (hmem w' hw'), smul_inv_smul, hsU _ hw']
   exact congrFun hψ w'
 
-/-- The bijection from `G ×_K Z` onto `W` through `[g, z] ↦ (g • ι z, g K)` and an injective
-map `e : W → M × G ⧸ K` with the same image. -/
+/-- The bijection from $`G \times_K Z` onto {lean}`W` through
+$`[g, z] \mapsto (g \cdot \iota z, g K)` and an injective map $`e : W \to M \times G / K` with the
+same image. -/
 private def liftProjEquiv (hι : Function.Injective ι) {e : W → M × G ⧸ K}
     (he : Function.Injective e) (hrange : Set.range e = Set.range (liftProjRightTranslation ι)) :
     BalancedProduct K K.RightTranslation Z ≃ W :=
@@ -698,15 +731,16 @@ private theorem apply_liftProjEquiv (hι : Function.Injective ι) {e : W → M �
   exact Equiv.apply_ofInjective_symm he _
 
 variable (ι) in
-/-- **`G ×_K Z` is the submanifold `{(m, g K) | g⁻¹ • m ∈ ι(Z)}` of `M × G ⧸ K`.** Let `ι` be a
-`K`-equivariant smooth embedding of `Z` into a smooth `G`-manifold `M`, and let `e : W → M × G ⧸ K`
-be a smooth embedding with the same image as `[g, z] ↦ (g • ι z, g K)`, that is, onto the pairs
-`(m, g K)` with `g⁻¹ • m` in the image of `ι`
-(`TauCeti.BalancedProduct.mem_range_liftProjRightTranslation_iff`). Then `[g, z] ↦ (g • ι z, g K)`
-lifts to a diffeomorphism `G ×_K Z ≃ W`
-(`TauCeti.BalancedProduct.apply_liftProjDiffeomorphRightTranslation`). The inverse is smooth since
-the preimage of `(m, o)` is `[s o, ι⁻¹ ((s o)⁻¹ • m)]` for a smooth local section `s` of
-`G → G ⧸ K`. -/
+/-- *$`G \times_K Z` is the submanifold $`\{(m, g K) \mid g^{-1} \cdot m \in \iota(Z)\}` of
+$`M \times G / K`.* Let {lean}`ι` be a {lean}`K`-equivariant smooth embedding of {lean}`Z` into a
+smooth {lean}`G`-manifold {lean}`M`, and let $`e : W \to M \times G / K` be a smooth embedding with
+the same image as $`[g, z] \mapsto (g \cdot \iota z, g K)`, that is, onto the pairs $`(m, g K)` with
+$`g^{-1} \cdot m` in the image of {lean}`ι`
+({name}`TauCeti.BalancedProduct.mem_range_liftProjRightTranslation_iff`). Then
+$`[g, z] \mapsto (g \cdot \iota z, g K)` lifts to a diffeomorphism $`G \times_K Z \simeq W`
+({forward}`TauCeti.BalancedProduct.apply_liftProjDiffeomorphRightTranslation`). The inverse is
+smooth since the preimage of $`(m, o)` is $`[s o, \iota^{-1} ((s o)^{-1} \cdot m)]` for a smooth
+local section $`s` of $`G \to G / K`. -/
 def liftProjDiffeomorphRightTranslation (hι : IsSmoothEmbedding IZ IM ∞ ι) {e : W → M × G ⧸ K}
     (he : letI := Subgroup.quotientChartedSpaceOfIsClosed I ‹IsClosed (K : Set G)›
       IsSmoothEmbedding IW (IM.prod 𝓘(ℝ, Subgroup.QuotientModelSpace I K)) ∞ e)
@@ -725,8 +759,8 @@ def liftProjDiffeomorphRightTranslation (hι : IsSmoothEmbedding IZ IM ∞ ι) {
         rw [Function.comp_apply, ← apply_liftProjEquiv hι.isEmbedding.injective
           he.isEmbedding.injective hrange, Equiv.apply_symm_apply] }
 
-/-- The diffeomorphism `TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation` followed by
-`e` is `[g, z] ↦ (g • ι z, g K)`. -/
+/-- The diffeomorphism {name}`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation` followed
+by {lean}`e` is $`[g, z] \mapsto (g \cdot \iota z, g K)`. -/
 theorem apply_liftProjDiffeomorphRightTranslation (hι : IsSmoothEmbedding IZ IM ∞ ι)
     {e : W → M × G ⧸ K}
     (he : letI := Subgroup.quotientChartedSpaceOfIsClosed I ‹IsClosed (K : Set G)›
@@ -739,8 +773,9 @@ theorem apply_liftProjDiffeomorphRightTranslation (hι : IsSmoothEmbedding IZ IM
   let _ := Subgroup.quotientChartedSpaceOfIsClosed I ‹IsClosed (K : Set G)›
   exact apply_liftProjEquiv hι.isEmbedding.injective he.isEmbedding.injective hrange y
 
-/-- The inverse of `TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation` sends `w` to the
-point of `G ×_K Z` whose image under `[g, z] ↦ (g • ι z, g K)` is `e w`. -/
+/-- The inverse of {name}`TauCeti.BalancedProduct.liftProjDiffeomorphRightTranslation` sends
+{lean}`w` to the point of $`G \times_K Z` whose image under $`[g, z] \mapsto (g \cdot \iota z, g K)`
+is {lean}`e w`. -/
 @[simp]
 theorem liftProjRightTranslation_liftProjDiffeomorphRightTranslation_symm
     (hι : IsSmoothEmbedding IZ IM ∞ ι) {e : W → M × G ⧸ K}
@@ -757,14 +792,14 @@ theorem liftProjRightTranslation_liftProjDiffeomorphRightTranslation_symm
 
 end Embedding
 
-/-! ### The orbit space of `G` -/
+/-! ### The orbit space of $`G` -/
 
 section OrbitSpace
 
 variable [ProperSMul K Z]
 
-/-- The hypotheses of the quotient manifold theorem for the action of `G` on `G ×_K Z`, other
-than freeness: `G ×_K Z` is a manifold on which `G` acts smoothly and properly. -/
+/-- The hypotheses of the quotient manifold theorem for the action of {lean}`G` on $`G \times_K Z`,
+other than freeness: $`G \times_K Z` is a manifold on which {lean}`G` acts smoothly and properly. -/
 private theorem orbitRelQuotient_hypotheses :
     letI := rightTranslationChartedSpace K Z I IZ F
     IsManifold 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ)) ∞
@@ -779,11 +814,11 @@ private theorem orbitRelQuotient_hypotheses :
 variable [IsCancelSMul K Z]
 
 variable (K Z I IZ F) in
-/-- **The charts of the orbit space of `G` on `G ×_K Z`**: the slice charts
-`ProperSMul.orbitRelQuotientChartedSpace` of the quotient manifold theorem for the action
-`k • [g, z] = [k g, z]`, which is free and proper when `K` acts freely and properly on `Z`. The
-orbit space is diffeomorphic to `Z ⧸ K`
-(`TauCeti.BalancedProduct.orbitRelQuotientDiffeomorphRightTranslation`). -/
+/-- *The charts of the orbit space of {lean}`G` on $`G \times_K Z`*: the slice charts
+{name}`ProperSMul.orbitRelQuotientChartedSpace` of the quotient manifold theorem for the action
+$`k \cdot [g, z] = [k g, z]`, which is free and proper when {lean}`K` acts freely and properly on
+{lean}`Z`. The orbit space is diffeomorphic to $`Z / K`
+({forward}`TauCeti.BalancedProduct.orbitRelQuotientDiffeomorphRightTranslation`). -/
 @[instance_reducible]
 def orbitRelQuotientChartedSpaceRightTranslation :
     ChartedSpace (ProperSMul.QuotientModelSpace E (ProperSMul.QuotientModelSpace F (E × EZ)))
@@ -795,8 +830,8 @@ def orbitRelQuotientChartedSpaceRightTranslation :
   ProperSMul.orbitRelQuotientChartedSpace I G 𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × EZ))
     (BalancedProduct K K.RightTranslation Z)
 
-/-- **The orbit space of `G` on `G ×_K Z` is a smooth manifold**, for the charts
-`TauCeti.BalancedProduct.orbitRelQuotientChartedSpaceRightTranslation`. -/
+/-- *The orbit space of {lean}`G` on $`G \times_K Z` is a smooth manifold*, for the charts
+{name}`TauCeti.BalancedProduct.orbitRelQuotientChartedSpaceRightTranslation`. -/
 theorem isManifold_orbitRelQuotient_rightTranslation :
     letI := orbitRelQuotientChartedSpaceRightTranslation K Z I IZ F
     IsManifold 𝓘(ℝ, ProperSMul.QuotientModelSpace E (ProperSMul.QuotientModelSpace F (E × EZ))) ∞
@@ -805,7 +840,7 @@ theorem isManifold_orbitRelQuotient_rightTranslation :
   obtain ⟨_, _, _⟩ := orbitRelQuotient_hypotheses (K := K) (Z := Z) (I := I) (IZ := IZ) (F := F)
   exact ProperSMul.instIsManifoldOrbitRelQuotient
 
-/-- The orbit projection `G ×_K Z → (G ×_K Z) ⧸ G` is a smooth submersion. -/
+/-- The orbit projection $`G \times_K Z \to (G \times_K Z) / G` is a smooth submersion. -/
 theorem isSubmersion_quotientMk_orbitRelQuotient_rightTranslation :
     letI := rightTranslationChartedSpace K Z I IZ F
     letI := orbitRelQuotientChartedSpaceRightTranslation K Z I IZ F
@@ -817,9 +852,10 @@ theorem isSubmersion_quotientMk_orbitRelQuotient_rightTranslation :
   exact ProperSMul.isSubmersion_quotientMk (I := I) (G := G)
 
 variable (K Z I IZ F) in
-/-- **The orbit space of `G` on `G ×_K Z` is diffeomorphic to `Z ⧸ K`**, by `G • [g, z] ↦ [z]`
-with inverse `[z] ↦ G • [1, z]` (`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`),
-for the charts of the quotient manifold theorem on both sides. -/
+/-- *The orbit space of {lean}`G` on $`G \times_K Z` is diffeomorphic to $`Z / K`*, by
+$`G \cdot [g, z] \mapsto [z]` with inverse $`[z] \mapsto G \cdot [1, z]`
+({name}`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`), for the charts of the
+quotient manifold theorem on both sides. -/
 def orbitRelQuotientDiffeomorphRightTranslation :
     letI := orbitRelQuotientChartedSpaceRightTranslation K Z I IZ F
     letI := ProperSMul.orbitRelQuotientChartedSpace 𝓘(ℝ, F) K IZ Z
@@ -847,7 +883,7 @@ def orbitRelQuotientDiffeomorphRightTranslation :
           fun z ↦ orbitRelQuotientEquivRightTranslation_symm_mk z }
 
 /-- The underlying equivalence of the diffeomorphism is
-`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`. -/
+{name}`TauCeti.BalancedProduct.orbitRelQuotientEquivRightTranslation`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphRightTranslation_toEquiv :
     letI := orbitRelQuotientChartedSpaceRightTranslation K Z I IZ F
@@ -856,7 +892,8 @@ theorem orbitRelQuotientDiffeomorphRightTranslation_toEquiv :
       orbitRelQuotientEquivRightTranslation K Z :=
   (rfl)
 
-/-- The diffeomorphism sends the `G`-orbit of `y` to the projection `[z]` of `y = [g, z]`. -/
+/-- The diffeomorphism sends the {lean}`G`-orbit of {lean}`y` to the projection $`[z]` of
+$`y = [g, z]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphRightTranslation_mk
     (y : BalancedProduct K K.RightTranslation Z) :
@@ -865,7 +902,7 @@ theorem orbitRelQuotientDiffeomorphRightTranslation_mk
     orbitRelQuotientDiffeomorphRightTranslation K Z I IZ F (Quotient.mk _ y) = orbitProj y :=
   orbitRelQuotientEquivRightTranslation_mk y
 
-/-- The inverse diffeomorphism sends `[z]` to the `G`-orbit of `[1, z]`. -/
+/-- The inverse diffeomorphism sends $`[z]` to the {lean}`G`-orbit of $`[1, z]`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphRightTranslation_symm_mk (z : Z) :
     letI := orbitRelQuotientChartedSpaceRightTranslation K Z I IZ F
@@ -874,8 +911,8 @@ theorem orbitRelQuotientDiffeomorphRightTranslation_symm_mk (z : Z) :
       Quotient.mk _ (mk K (K.toRightTranslation 1) z) :=
   orbitRelQuotientEquivRightTranslation_symm_mk z
 
-/-- Composed with the orbit projection of `G`, the diffeomorphism is the projection
-`[g, z] ↦ [z]` onto `Z ⧸ K`. -/
+/-- Composed with the orbit projection of {lean}`G`, the diffeomorphism is the projection
+$`[g, z] \mapsto [z]` onto $`Z / K`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorphRightTranslation_comp_quotientMk :
     letI := orbitRelQuotientChartedSpaceRightTranslation K Z I IZ F
@@ -888,7 +925,7 @@ end OrbitSpace
 
 end Manifold
 
-/-! ### Points of `G ×_K Z` of the orbit type of `K` -/
+/-! ### Points of $`G \times_K Z` of the orbit type of $`K` -/
 
 section OrbitType
 
@@ -900,9 +937,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 open _root_.MulAction in
 include I in
-/-- **Points of `G ×_K Z` of the orbit type of `K`.** Let `K` be a compact subgroup of a Lie group
-`G`. If the stabilizer of `[g, z]` in `G` is conjugate to `K`, then `z` is fixed by `K`: the
-stabilizer `K_z` is a subgroup of `K` conjugate to `K`, hence equal to `K`. -/
+/-- *Points of $`G \times_K Z` of the orbit type of {lean}`K`.* Let {lean}`K` be a compact subgroup
+of a Lie group {lean}`G`. If the stabilizer of $`[g, z]` in {lean}`G` is conjugate to {lean}`K`,
+then {lean}`z` is fixed by {lean}`K`: the stabilizer $`K_z` is a subgroup of {lean}`K` conjugate to
+{lean}`K`, hence equal to {lean}`K`. -/
 theorem mem_fixedPoints_of_stabilizer_mk_eq_map_conj (hK : IsCompact (K : Set G)) {g h : G}
     {z : Z} (hz : stabilizer G (mk K (K.toRightTranslation g) z) =
       K.map (MulAut.conj h).toMonoidHom) :

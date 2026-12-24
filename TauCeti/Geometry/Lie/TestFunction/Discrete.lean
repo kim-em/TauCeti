@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Lie.TestFunction.Basic
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 
+set_option doc.verso true
+
 /-!
 # Test functions on a discrete manifold
 
 On a discrete manifold every function is smooth and compact sets are finite. Thus
-`LieTestFunction` identifies linearly with finitely supported functions, so in particular
-one can use point masses as convolution kernels on a discrete Lie group.
+{name}`TauCeti.LieTestFunction` identifies linearly with finitely supported functions, so in
+particular one can use point masses as convolution kernels on a discrete Lie group.
 -/
 
 public section

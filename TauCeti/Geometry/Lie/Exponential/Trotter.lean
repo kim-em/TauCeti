@@ -7,6 +7,9 @@ module
 public import TauCeti.Analysis.Calculus.Deriv.Slope
 public import TauCeti.Geometry.Lie.Exponential.Derivative.Log
 public import TauCeti.Geometry.Lie.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Trotter product formula
@@ -17,19 +20,20 @@ addition-closure input for the Lie subalgebra of a closed subgroup.
 
 ## Main results
 
-* `tendsto_pow_div_of_hasDerivAt_mulInvariantLog`: a curve whose local logarithm has initial
-  derivative `X` has rescaled powers converging to `exp (t X)`.
-* `tendsto_mulInvariantExp_smul_mul_mulInvariantExp_smul_pow`: the Trotter product formula in the
-  tangent model.
-* `tendsto_lieExp_smul_mul_lieExp_smul_pow`: the Trotter product formula for left-invariant
+* {forward}`tendsto_pow_div_of_hasDerivAt_mulInvariantLog`: a curve whose local logarithm has
+  initial derivative $`X` has rescaled powers converging to $`\exp(t(X))`.
+* {forward}`tendsto_mulInvariantExp_smul_mul_mulInvariantExp_smul_pow`: the Trotter product formula
+  in the tangent model.
+* {forward}`tendsto_lieExp_smul_mul_lieExp_smul_pow`: the Trotter product formula for left-invariant
   derivations.
-* `lieExp_add_of_commute`: the exponential of a sum of derivations with commuting one-parameter
-  subgroups is the product of the exponentials.
+* {forward}`lieExp_add_of_commute`: the exponential of a sum of derivations with commuting
+  one-parameter subgroups is the product of the exponentials.
 
 ## References
 
-* [H. Liu, *Notes for Lie Groups & Representations*](https://member.ipmu.jp/henry.liu/notes/f16-lie-groups.pdf),
-  notes from Andrei Okounkov's Fall 2016 course, Proposition 2.4.3.
+* [H. Liu, _Notes for Lie Groups &
+  Representations_](https://member.ipmu.jp/henry.liu/notes/f16-lie-groups.pdf), notes from Andrei
+  Okounkov's Fall 2016 course, Proposition 2.4.3.
 -/
 
 public section
@@ -136,8 +140,8 @@ theorem tendsto_lieExp_smul_mul_lieExp_smul_pow [FiniteDimensional ℝ E]
     tendsto_mulInvariantExp_smul_mul_mulInvariantExp_smul_pow
       (I := I) (G := G) (L X) (L Y) t
 
-/-- **The exponential of a sum of derivations with commuting one-parameter subgroups is the product
-of the exponentials.** -/
+/-- *The exponential of a sum of derivations with commuting one-parameter subgroups is the product
+of the exponentials.* -/
 theorem lieExp_add_of_commute [FiniteDimensional ℝ E] [LieGroup I ∞ G] :
     let _ : BoundarylessManifold I G := ContMDiffMul.boundarylessManifold
     let _ : T2Space G := I.t2Space_of_lieGroup ∞

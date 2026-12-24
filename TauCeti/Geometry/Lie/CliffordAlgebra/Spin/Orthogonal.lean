@@ -10,61 +10,68 @@ public import TauCeti.Geometry.Lie.Tangent.Differential
 public import TauCeti.Geometry.Manifold.Instances.Unitary
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Euclidean
 import TauCeti.Geometry.Lie.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special orthogonal carrier as an open Lie subgroup of `O(n)`
+# The special orthogonal carrier as an open Lie subgroup of $`O(n)`
 
-The Lie-group carrier of `SO(n)` used for the compact Spin and `Spinᶜ` projections is the closed
-subgroup of special orthogonal matrices in the matrix units, with the Lie-group structure of the
-closed-subgroup theorem. The orthogonal group of Euclidean space, on the other hand, is the unitary
-group `O(n) = unitary (ℝⁿ →L[ℝ] ℝⁿ)` of its operator algebra, with its own Lie-group structure
-(`TauCeti.Geometry.Manifold.Instances.Unitary`); it is the structure group of the smooth
-orthonormal frame bundle of a Riemannian vector bundle.
+The Lie-group carrier of $`\operatorname{SO}(n)` used for the compact Spin and
+$`\operatorname{Spin}^c` projections is the closed subgroup of special orthogonal matrices in the
+matrix units, with the Lie-group structure of the closed-subgroup theorem. The orthogonal group of
+Euclidean space, on the other hand, is the unitary group $`O(n)` =
+{forward_lean}`unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))` of its operator
+algebra, with its own Lie-group structure ({module}`TauCeti.Geometry.Manifold.Instances.Unitary`);
+it is the structure group of the smooth orthonormal frame bundle of a Riemannian vector bundle.
 
-This file relates the two. Sending the matrix of an isometry `g` of the standard form to the
-special orthogonal operator of `ℝⁿ` acting on coordinates by `g` gives a continuous homomorphism
-from the carrier of `SO(n)` to `O(n)`
-(`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonal`); a matrix acts by
-`Matrix.toEuclideanCLM`
-(`TauCeti.CliffordAlgebra.coe_realCliffordSpecialOrthogonalToOrthogonal_apply`). It is injective,
-and its image is the special orthogonal group
-`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))` of the transformations of determinant
-`1` (`TauCeti.CliffordAlgebra.range_realCliffordSpecialOrthogonalToOrthogonal`). That group is open
-in `O(n)`, and the carrier is compact, so the homomorphism is an open embedding
-(`TauCeti.CliffordAlgebra.isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal`). A locally
-homeomorphic homomorphism of Lie groups is a local diffeomorphism, so `SO(n)` is an open Lie
-subgroup of `O(n)`
-(`TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth`),
-and the differential at the identity is a continuous linear isomorphism `so(n) ≃L[ℝ] o(n)` between
-the tangent Lie algebras
-(`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv`).
+This file relates the two. Sending the matrix of an isometry $`g` of the standard form to the
+special orthogonal operator of $`\mathbb{R}^n` acting on coordinates by $`g` gives a continuous
+homomorphism from the carrier of $`\operatorname{SO}(n)` to $`O(n)`
+({forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonal`); a matrix acts by
+{name}`Matrix.toEuclideanCLM`
+({forward}`TauCeti.CliffordAlgebra.coe_realCliffordSpecialOrthogonalToOrthogonal_apply`). It is
+injective, and its image is the special orthogonal group
+{forward_lean}`TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))` of the transformations of
+determinant $`1`
+({forward}`TauCeti.CliffordAlgebra.range_realCliffordSpecialOrthogonalToOrthogonal`). That group is
+open in $`O(n)`, and the carrier is compact, so the homomorphism is an open embedding
+({forward}`TauCeti.CliffordAlgebra.isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal`). A
+locally homeomorphic homomorphism of Lie groups is a local diffeomorphism, so
+$`\operatorname{SO}(n)` is an open Lie subgroup of $`O(n)`
+({forward}`TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth`),
+and the differential at the identity is a continuous linear isomorphism
+$`\mathfrak{so}(n) \simeq_{L[\mathbb{R}]} \mathfrak{o}(n)` between the tangent Lie algebras
+({forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv`).
 
-Through this isomorphism a connection form on a principal `O(n)`-bundle, such as the orthonormal
+Through this isomorphism a connection form on a principal $`O(n)`-bundle, such as the orthonormal
 frame bundle, pulls back to a connection form on a principal bundle mapping equivariantly to it
-along `SO(n) → O(n)` (`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`).
+along $`\operatorname{SO}(n) \to O(n)`
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Pullback")}`TauCeti.PrincipalBundle.IsConnectionForm.mapCoeff_symm_mpullback`).
 
 ## Main definitions
 
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonal`: the inclusion of the
-  carrier of `SO(n)` into `O(n)`, as a continuous homomorphism.
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonalSmooth`: the same inclusion as
-  a smooth homomorphism of Lie groups.
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv`: its
-  differential at the identity, a continuous linear isomorphism between the tangent Lie algebras.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonal`: the inclusion of the
+  carrier of $`\operatorname{SO}(n)` into $`O(n)`, as a continuous homomorphism.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonalSmooth`: the same
+  inclusion as a smooth homomorphism of Lie groups.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv`:
+  its differential at the identity, a continuous linear isomorphism between the tangent Lie
+  algebras.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonal_injective` and
-  `TauCeti.CliffordAlgebra.range_realCliffordSpecialOrthogonalToOrthogonal`: the inclusion is
-  injective with image the special orthogonal group.
-* `TauCeti.CliffordAlgebra.isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal`: it is an
-  open embedding.
-* `TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth`: it
-  is a local diffeomorphism.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalToOrthogonal_injective` and
+  {forward}`TauCeti.CliffordAlgebra.range_realCliffordSpecialOrthogonalToOrthogonal`: the inclusion
+  is injective with image the special orthogonal group.
+* {forward}`TauCeti.CliffordAlgebra.isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal`: it
+  is an open embedding.
+* {forward}`TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth`:
+  it is a local diffeomorphism.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 7
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 7
   (Lie subgroups) and Problem 20-11.
 -/
 
@@ -94,11 +101,13 @@ local notation "EuclideanOrthogonal(" n ")" =>
 
 variable (n : ℕ)
 
-/-- The inclusion of the Lie-group carrier of `SO(n)`, the special orthogonal matrices in the matrix
-units, into the orthogonal group `O(n) = unitary (ℝⁿ →L[ℝ] ℝⁿ)` of Euclidean space: the matrix of
-an isometry `g` of the standard form is sent to the operator of `ℝⁿ` acting on coordinates by `g`,
-which is also the action of the matrix by `Matrix.toEuclideanCLM`
-(`TauCeti.CliffordAlgebra.coe_realCliffordSpecialOrthogonalToOrthogonal_apply`). -/
+/-- The inclusion of the Lie-group carrier of $`\operatorname{SO}(n)`, the special orthogonal
+matrices in the matrix units, into the orthogonal group $`O(n)` =
+{forward_lean}`unitary (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))` of Euclidean
+space: the matrix of an isometry $`g` of the standard form is sent to the operator of
+$`\mathbb{R}^n` acting on coordinates by $`g`, which is also the action of the matrix by
+{name}`Matrix.toEuclideanCLM`
+({forward}`TauCeti.CliffordAlgebra.coe_realCliffordSpecialOrthogonalToOrthogonal_apply`). -/
 def realCliffordSpecialOrthogonalToOrthogonal :
     SpecialOrthogonalUnitsRange(n) →ₜ* EuclideanOrthogonal(n) where
   toMonoidHom := (specialOrthogonalGroup (EuclideanSpace ℝ (Fin n))).subtype.comp
@@ -108,9 +117,9 @@ def realCliffordSpecialOrthogonalToOrthogonal :
     ((realCliffordSpecialOrthogonalContinuousMulEquivEuclidean n).continuous.comp
       (realCliffordSpecialOrthogonalContinuousMulEquivRange n).symm.continuous)
 
-/-- The defining equation of the inclusion `SO(n) → O(n)`: pass from the Lie-group carrier back to
-the special orthogonal group of the standard form, identify it with the special orthogonal operators
-of Euclidean space, and include those in `O(n)`. -/
+/-- The defining equation of the inclusion $`\operatorname{SO}(n) \to O(n)`: pass from the Lie-group
+carrier back to the special orthogonal group of the standard form, identify it with the special
+orthogonal operators of Euclidean space, and include those in $`O(n)`. -/
 theorem coe_realCliffordSpecialOrthogonalToOrthogonal :
     ⇑(realCliffordSpecialOrthogonalToOrthogonal n) =
       Subtype.val ∘ realCliffordSpecialOrthogonalContinuousMulEquivEuclidean n ∘
@@ -118,8 +127,9 @@ theorem coe_realCliffordSpecialOrthogonalToOrthogonal :
   rw [realCliffordSpecialOrthogonalToOrthogonal]
   rfl
 
-/-- On the matrix of an isometry `g` of the standard form `realCliffordForm n 0`, the inclusion
-`SO(n) → O(n)` is the special orthogonal operator of `g`, acting on coordinates by `g`. -/
+/-- On the matrix of an isometry {lean}`g` of the standard form {lean}`realCliffordForm n 0`, the
+inclusion $`\operatorname{SO}(n) \to O(n)` is the special orthogonal operator of {lean}`g`, acting
+on coordinates by {lean}`g`. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalToOrthogonal_mk
     (g : QuadraticMap.specialOrthogonalGroup (realCliffordForm n 0)) :
@@ -131,7 +141,7 @@ theorem realCliffordSpecialOrthogonalToOrthogonal_mk
     coe_realCliffordSpecialOrthogonalToOrthogonal, Function.comp_apply, Function.comp_apply,
     ContinuousMulEquiv.symm_apply_apply]
 
-/-- A special orthogonal matrix acts on Euclidean space by `Matrix.toEuclideanCLM`. -/
+/-- A special orthogonal matrix acts on Euclidean space by {name}`Matrix.toEuclideanCLM`. -/
 theorem coe_realCliffordSpecialOrthogonalToOrthogonal_apply (A : SpecialOrthogonalUnitsRange(n)) :
     (realCliffordSpecialOrthogonalToOrthogonal n A :
         EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) =
@@ -141,7 +151,7 @@ theorem coe_realCliffordSpecialOrthogonalToOrthogonal_apply (A : SpecialOrthogon
   ext v : 1
   simp [realCliffordSpecialOrthogonalContinuousMulEquivEuclidean_apply_apply, Matrix.toLpLin_apply]
 
-/-- **`SO(n) → O(n)` is injective.** -/
+/-- *$`\operatorname{SO}(n) \to O(n)` is injective.* -/
 theorem realCliffordSpecialOrthogonalToOrthogonal_injective :
     Function.Injective (realCliffordSpecialOrthogonalToOrthogonal n) := by
   rw [coe_realCliffordSpecialOrthogonalToOrthogonal]
@@ -149,8 +159,8 @@ theorem realCliffordSpecialOrthogonalToOrthogonal_injective :
     (realCliffordSpecialOrthogonalContinuousMulEquivEuclidean n).injective.comp
       (realCliffordSpecialOrthogonalContinuousMulEquivRange n).symm.injective
 
-/-- **The image of `SO(n) → O(n)` is the special orthogonal group**, the orthogonal
-transformations of determinant `1`. -/
+/-- *The image of $`\operatorname{SO}(n) \to O(n)` is the special orthogonal group*, the orthogonal
+transformations of determinant $`1`. -/
 theorem range_realCliffordSpecialOrthogonalToOrthogonal :
     Set.range (realCliffordSpecialOrthogonalToOrthogonal n) =
       specialOrthogonalGroup (EuclideanSpace ℝ (Fin n)) := by
@@ -164,8 +174,8 @@ theorem range_realCliffordSpecialOrthogonalToOrthogonal :
     exact ⟨_, (realCliffordSpecialOrthogonalToOrthogonal_mk n g).trans
       (congrArg Subtype.val hg)⟩
 
-/-- **`SO(n) → O(n)` is an open embedding.** It is a continuous injection of a compact group, onto
-the special orthogonal group, which is open in `O(n)`. -/
+/-- *$`\operatorname{SO}(n) \to O(n)` is an open embedding.* It is a continuous injection of a
+compact group, onto the special orthogonal group, which is open in $`O(n)`. -/
 theorem isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal :
     IsOpenEmbedding (realCliffordSpecialOrthogonalToOrthogonal n) := by
   have : CompactSpace (SpecialOrthogonalUnitsRange(n)) :=
@@ -175,15 +185,16 @@ theorem isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal :
   rw [range_realCliffordSpecialOrthogonalToOrthogonal]
   exact isOpen_specialOrthogonalGroup
 
-/-- The inclusion `SO(n) → O(n)` as a smooth homomorphism from the Lie-group carrier of `SO(n)` to
-the orthogonal group with its unitary Lie-group structure. -/
+/-- The inclusion $`\operatorname{SO}(n) \to O(n)` as a smooth homomorphism from the Lie-group
+carrier of $`\operatorname{SO}(n)` to the orthogonal group with its unitary Lie-group structure. -/
 def realCliffordSpecialOrthogonalToOrthogonalSmooth :
     ContMDiffMonoidMorphism 𝓘(ℝ, SpecialOrthogonalLieModel(n))
       (Unitary.model (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))) ∞
       (SpecialOrthogonalUnitsRange(n)) EuclideanOrthogonal(n) :=
   (realCliffordSpecialOrthogonalToOrthogonal n).toContMDiffMonoidMorphism _ _
 
-/-- The smooth inclusion `SO(n) → O(n)` has the continuous inclusion as its underlying map. -/
+/-- The smooth inclusion $`\operatorname{SO}(n) \to O(n)` has the continuous inclusion as its
+underlying map. -/
 @[simp]
 theorem realCliffordSpecialOrthogonalToOrthogonalSmooth_apply (A : SpecialOrthogonalUnitsRange(n)) :
     realCliffordSpecialOrthogonalToOrthogonalSmooth n A =
@@ -191,8 +202,8 @@ theorem realCliffordSpecialOrthogonalToOrthogonalSmooth_apply (A : SpecialOrthog
   rw [realCliffordSpecialOrthogonalToOrthogonalSmooth,
     ContinuousMonoidHom.coe_toContMDiffMonoidMorphism]
 
-/-- **`SO(n)` is an open Lie subgroup of `O(n)`**: the inclusion of the Lie-group carrier of
-`SO(n)` into the orthogonal group is a smooth local diffeomorphism. -/
+/-- *$`\operatorname{SO}(n)` is an open Lie subgroup of $`O(n)`*: the inclusion of the Lie-group
+carrier of $`\operatorname{SO}(n)` into the orthogonal group is a smooth local diffeomorphism. -/
 theorem isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth :
     IsLocalDiffeomorph 𝓘(ℝ, SpecialOrthogonalLieModel(n))
       (Unitary.model (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))) ∞
@@ -204,8 +215,9 @@ theorem isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth :
     (realCliffordSpecialOrthogonalToOrthogonalSmooth n).toMonoidHom
     (hf ▸ (isOpenEmbedding_realCliffordSpecialOrthogonalToOrthogonal n).isLocalHomeomorph)
 
-/-- The differential at the identity of the inclusion `SO(n) → O(n)`, a continuous linear
-isomorphism `so(n) ≃L[ℝ] o(n)` between the tangent Lie algebras. -/
+/-- The differential at the identity of the inclusion $`\operatorname{SO}(n) \to O(n)`, a continuous
+linear isomorphism $`\mathfrak{so}(n) \simeq_{L[\mathbb{R}]} \mathfrak{o}(n)`
+between the tangent Lie algebras. -/
 def realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv :
     GroupLieAlgebra 𝓘(ℝ, SpecialOrthogonalLieModel(n)) (SpecialOrthogonalUnitsRange(n)) ≃L[ℝ]
       GroupLieAlgebra (Unitary.model (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)))
@@ -214,8 +226,8 @@ def realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv :
     |>.groupLieAlgebraEquivOfIsLocalDiffeomorphAt
       (isLocalDiffeomorph_realCliffordSpecialOrthogonalToOrthogonalSmooth n 1) (by simp)
 
-/-- The linear isomorphism `so(n) ≃L[ℝ] o(n)` is the differential at the identity of the inclusion
-`SO(n) → O(n)`. -/
+/-- The linear isomorphism $`\mathfrak{so}(n) \simeq_{L[\mathbb{R}]} \mathfrak{o}(n)`
+is the differential at the identity of the inclusion $`\operatorname{SO}(n) \to O(n)`. -/
 theorem coe_realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv :
     (realCliffordSpecialOrthogonalToOrthogonalGroupLieAlgebraEquiv n :
         GroupLieAlgebra 𝓘(ℝ, SpecialOrthogonalLieModel(n)) (SpecialOrthogonalUnitsRange(n)) →L[ℝ]

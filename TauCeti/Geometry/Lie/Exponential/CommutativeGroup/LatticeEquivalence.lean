@@ -15,50 +15,59 @@ public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.KernelMap
 public import TauCeti.Geometry.Manifold.Algebra.Pi
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 import TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tori are equivalent to their exponential lattices
 
-A torus here is a compact connected commutative finite-dimensional real Lie group, an object of
-the full subcategory `TauCeti.LieGroupCat.isTorus` of `TauCeti.LieGroupCat`. Sending a torus `T` to
-the kernel of its exponential `exp : 𝔱 → T`, a full lattice in `𝔱`, and a smooth homomorphism to
-the restriction of its Lie map, gives the functor `TauCeti.lieExpKerFunctor` to the finitely
-generated free `ℤ`-modules (`TauCeti.isFreeFiniteModule ℤ`, from
-`TauCeti.Algebra.Category.ModuleCat.FreeFinite`). It is fully faithful
-(`TauCeti.lieExpKerFunctorFullyFaithful`): every additive map of exponential kernels is the
+A torus here is a compact connected commutative finite-dimensional real Lie group, an object of the
+full subcategory {forward}`TauCeti.LieGroupCat.isTorus` of {name}`TauCeti.LieGroupCat`. Sending a
+torus $`T` to the kernel of its exponential $`\exp : \mathfrak{t} \to T`, a full lattice in
+$`\mathfrak{t}`, and a smooth homomorphism to the restriction of its Lie map, gives the functor
+{forward}`TauCeti.lieExpKerFunctor` to the finitely generated free $`\mathbb{Z}`-modules
+({lean}`TauCeti.isFreeFiniteModule ℤ`, from
+{module}`TauCeti.Algebra.Category.ModuleCat.FreeFinite`). It is fully faithful
+({forward}`TauCeti.lieExpKerFunctorFullyFaithful`): every additive map of exponential kernels is the
 restriction of the Lie map of exactly one continuous homomorphism
-(`TauCeti.existsUnique_continuousMonoidHom_lieMap_ker`), which is smooth by automatic smoothness
-(`ContinuousMonoidHom.toContMDiffMonoidMorphism`). It is essentially surjective: `ℤⁿ` is the
-exponential lattice of the product `(S¹)ⁿ` of circles (`TauCeti.standardTorus`), whose lattice has
-rank `n`, the dimension (`TauCeti.finrank_lieExpKerFunctor_obj_standardTorus`). So it is an
-equivalence of categories (`TauCeti.lieExpKerEquivalence`). The circle goes to `2πℤ ≅ ℤ`, and
-`z ↦ z²` to multiplication by `2`.
+({name}`TauCeti.existsUnique_continuousMonoidHom_lieMap_ker`), which is smooth by automatic
+smoothness ({name}`ContinuousMonoidHom.toContMDiffMonoidMorphism`). It is essentially surjective:
+$`\mathbb{Z}^n` is the exponential lattice of the product $`(S^1)^n` of circles
+({forward}`TauCeti.standardTorus`), whose lattice has rank $`n`, the dimension
+({forward}`TauCeti.finrank_lieExpKerFunctor_obj_standardTorus`). So it is an equivalence of
+categories ({forward}`TauCeti.lieExpKerEquivalence`). The circle goes to
+$`2\pi\mathbb{Z} \cong \mathbb{Z}`, and $`z \mapsto z^2` to multiplication by $`2`.
 
-Connectedness is needed: `ℤ/2` and the trivial group both have kernel `0`. Compactness is needed:
-`ℝ` has kernel `0`, and every `t ↦ ct` restricts to the zero map. Essential surjectivity uses the
-tori `(S¹)ⁿ`, whose models live in the lowest universe, so the equivalence is stated there.
+Connectedness is needed: $`\mathbb{Z}/2` and the trivial group both have kernel $`0`. Compactness is
+needed: $`\mathbb{R}` has kernel $`0`, and every $`t \mapsto ct` restricts to the zero map.
+Essential surjectivity uses the tori $`(S^1)^n`, whose models live in the lowest universe, so the
+equivalence is stated there.
 
 ## Main definitions
 
-* `TauCeti.LieGroupCat.isTorus`: the compact connected commutative Lie groups.
-* `TauCeti.lieExpKerFunctor`: the exponential lattice functor.
-* `TauCeti.lieExpKerFunctorFullyFaithful`: its full faithfulness.
-* `TauCeti.standardTorus`: the torus `(S¹)ⁿ`.
-* `TauCeti.lieExpKerEquivalence`: the equivalence of tori with finitely generated free
-  `ℤ`-modules.
+* {forward}`TauCeti.LieGroupCat.isTorus`: the compact connected commutative Lie groups.
+* {forward}`TauCeti.lieExpKerFunctor`: the exponential lattice functor.
+* {forward}`TauCeti.lieExpKerFunctorFullyFaithful`: its full faithfulness.
+* {forward}`TauCeti.standardTorus`: the torus $`(S^1)^n`.
+* {forward}`TauCeti.lieExpKerEquivalence`: the equivalence of tori with finitely generated free
+  $`\mathbb{Z}`-modules.
 
 ## Main results
 
-* `TauCeti.LieGroupCat.isTorus_iff`, `TauCeti.LieGroupCat.isTorus_of`: membership in the torus
-  subcategory.
-* `TauCeti.lieExpKerFunctor_obj_obj`, `TauCeti.standardTorus_obj`: the objects.
-* `TauCeti.coe_lieExpKerFunctor_map_hom_hom_apply`: the functor acts on morphisms by the Lie map.
-* `TauCeti.finrank_lieExpKerFunctor_obj_standardTorus`: the lattice of `(S¹)ⁿ` has rank `n`.
-* `TauCeti.lieExpKerEquivalence_functor`: the functor of the equivalence is `lieExpKerFunctor`.
+* {forward}`TauCeti.LieGroupCat.isTorus_iff`, {forward}`TauCeti.LieGroupCat.isTorus_of`: membership
+  in the torus subcategory.
+* {forward}`TauCeti.lieExpKerFunctor_obj_obj`, {forward}`TauCeti.standardTorus_obj`: the objects.
+* {forward}`TauCeti.coe_lieExpKerFunctor_map_hom_hom_apply`: the functor acts on morphisms by the
+  Lie map.
+* {forward}`TauCeti.finrank_lieExpKerFunctor_obj_standardTorus`: the lattice of $`(S^1)^n` has rank
+  $`n`.
+* {forward}`TauCeti.lieExpKerEquivalence_functor`: the functor of the equivalence is
+  {forward (full := TauCeti.lieExpKerFunctor)}`lieExpKerFunctor`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser (2002), Cor. 1.103(c)
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser (2002), Cor. 1.103(c)
   and Prop. 4.58.
 -/
 
@@ -106,9 +115,9 @@ theorem isFreeFiniteModule_ker_lieExpAddMonoidHom (G : isTorus.{u, v, w}.FullSub
       (ModuleCat.of ℤ (lieExpAddMonoidHom (I := G.obj.modelWithCorners) (G := G.obj)).ker) :=
   isFreeFiniteModule_iff.2 ⟨inferInstance, inferInstance⟩
 
-/-- **The exponential lattice functor.** It sends a torus `T` to the kernel of its exponential,
-a finitely generated free `ℤ`-module, and a smooth homomorphism to the restriction of its Lie
-map. -/
+/-- *The exponential lattice functor.* It sends a torus $`T` to the kernel of its exponential, a
+finitely generated free $`\mathbb{Z}`-module, and a smooth homomorphism to the restriction of its
+Lie map. -/
 -- Exposed: `coe_lieExpKerFunctor_map_hom_hom_apply` types its argument through
 -- `lieExpKerFunctor_obj_obj`, which holds by unfolding.
 @[expose] def lieExpKerFunctor :
@@ -149,7 +158,7 @@ theorem coe_lieExpKerFunctor_map_hom_hom_apply {G K : isTorus.{u, v, w}.FullSubc
   exact coe_lieMapKer_apply _ X
 
 /-- The continuous homomorphism whose Lie map restricts to a given map of exponential kernels
-(`existsUnique_continuousMonoidHom_lieMap_ker`). -/
+({name}`existsUnique_continuousMonoidHom_lieMap_ker`). -/
 private def lieExpKerPreimage {G K : isTorus.{u, v, w}.FullSubcategory}
     (g : lieExpKerFunctor.obj G ⟶ lieExpKerFunctor.obj K) : G.obj →ₜ* K.obj :=
   (existsUnique_continuousMonoidHom_lieMap_ker (I := G.obj.modelWithCorners)
@@ -163,7 +172,7 @@ private theorem lieMap_lieExpKerPreimage {G K : isTorus.{u, v, w}.FullSubcategor
   (existsUnique_continuousMonoidHom_lieMap_ker (I := G.obj.modelWithCorners)
     (I' := K.obj.modelWithCorners) g.hom.hom.toAddMonoidHom).exists.choose_spec X
 
-/-- **The exponential lattice functor is fully faithful**: a smooth homomorphism of tori is
+/-- *The exponential lattice functor is fully faithful*: a smooth homomorphism of tori is
 determined by its restriction to the exponential lattices, and every additive map of the lattices
 is such a restriction. -/
 def lieExpKerFunctorFullyFaithful : lieExpKerFunctor.{u, v, w}.FullyFaithful where
@@ -192,7 +201,7 @@ instance : lieExpKerFunctor.{u, v, w}.Full := lieExpKerFunctorFullyFaithful.full
 
 instance : lieExpKerFunctor.{u, v, w}.Faithful := lieExpKerFunctorFullyFaithful.faithful
 
-/-- The `n`-dimensional torus `(S¹)ⁿ`, as a compact connected commutative Lie group. -/
+/-- The {lean}`n`-dimensional torus $`(S^1)^n`, as a compact connected commutative Lie group. -/
 def standardTorus (n : ℕ) : isTorus.{0, 0, 0}.FullSubcategory :=
   ⟨LieGroupCat.of (ModelWithCorners.pi fun _ : Fin n ↦ 𝓡 1) (Fin n → Circle), isTorus_of⟩
 
@@ -201,7 +210,7 @@ theorem standardTorus_obj (n : ℕ) :
       LieGroupCat.of (ModelWithCorners.pi fun _ : Fin n ↦ 𝓡 1) (Fin n → Circle) :=
   (rfl)
 
-/-- The exponential lattice of `(S¹)ⁿ` has rank `n`. -/
+/-- The exponential lattice of $`(S^1)^n` has rank {lean}`n`. -/
 theorem finrank_lieExpKerFunctor_obj_standardTorus (n : ℕ) :
     Module.finrank ℤ (lieExpKerFunctor.obj (standardTorus n)).obj = n := by
   -- The carrier of `lieExpKerFunctor.obj (standardTorus n)` is `ker(exp)`
@@ -219,18 +228,18 @@ instance : lieExpKerFunctor.{0, 0, 0}.EssSurj where
       (finrank_lieExpKerFunctor_obj_standardTorus n)
     exact ⟨standardTorus n, ⟨(isFreeFiniteModule ℤ).fullyFaithfulι.preimageIso e.toModuleIso⟩⟩
 
-/-- **Tori are equivalent to their exponential lattices** (Knapp, Cor. 1.103(c)): `T ↦ ker(exp_T)`
-is an equivalence from compact connected commutative Lie groups to finitely generated free
-`ℤ`-modules. -/
+/-- *Tori are equivalent to their exponential lattices* (Knapp, Cor. 1.103(c)):
+$`T \mapsto \ker(\exp_T)` is an equivalence from compact connected commutative Lie groups to
+finitely generated free $`\mathbb{Z}`-modules. -/
 instance : lieExpKerFunctor.{0, 0, 0}.IsEquivalence where
 
-/-- **Tori are equivalent to their exponential lattices**, as an equivalence of categories from
-compact connected commutative Lie groups to finitely generated free `ℤ`-modules. -/
+/-- *Tori are equivalent to their exponential lattices*, as an equivalence of categories from
+compact connected commutative Lie groups to finitely generated free $`\mathbb{Z}`-modules. -/
 def lieExpKerEquivalence :
     isTorus.{0, 0, 0}.FullSubcategory ≌ (isFreeFiniteModule.{0} ℤ).FullSubcategory :=
   lieExpKerFunctor.asEquivalence
 
-/-- The functor of `lieExpKerEquivalence` is the exponential lattice functor. -/
+/-- The functor of {name}`lieExpKerEquivalence` is the exponential lattice functor. -/
 @[simp]
 theorem lieExpKerEquivalence_functor : lieExpKerEquivalence.functor = lieExpKerFunctor :=
   (rfl)

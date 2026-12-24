@@ -7,35 +7,43 @@ module
 
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.Geometry.Symplectic.Coadjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint invariance of the Kirillov–Kostant–Souriau form
 
-Let `G` be a Lie group over a nontrivially normed field `𝕜`, with Lie algebra
-`𝔤 = GroupLieAlgebra I G`, acting on `𝔤*` by the coadjoint representation `Ad*_g ν = ν ∘ Ad_{g⁻¹}`.
-Each adjoint map `Ad_g` is a Lie algebra automorphism of `𝔤` (`TauCeti.Lie.tangentAd`), and the
-translate `Ad*_g ν` pulls back along it to `ν`
-(`TauCeti.Lie.coadjointRepresentation_apply_comp_tangentAd`). The naturality of the
+Let $`G` be a Lie group over a nontrivially normed field $`\mathbb{k}`, with Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, acting on $`\mathfrak{g}^*` by the coadjoint
+representation $`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}`. Each adjoint map
+$`\operatorname{Ad}_g` is a Lie algebra automorphism of $`\mathfrak{g}`
+({name}`TauCeti.Lie.tangentAd`), and the translate $`\operatorname{Ad}^*_g \nu` pulls back along it
+to $`\nu` ({name}`TauCeti.Lie.coadjointRepresentation_apply_comp_tangentAd`). The naturality of the
 Kirillov–Kostant–Souriau form under surjective Lie algebra maps
-(`Module.Dual.quotientLieAnnihilatorEquiv`) therefore gives, at the level of the algebraic tangent
-models of the coadjoint orbit:
+({name}`Module.Dual.quotientLieAnnihilatorEquiv`) therefore gives, at the level of the algebraic
+tangent models of the coadjoint orbit:
 
 * the infinitesimal stabilizer of the translate is the translate of the infinitesimal stabilizer,
-  `𝔤_{Ad*_g ν} = Ad_g 𝔤_ν` (`TauCeti.Lie.lieAnnihilator_coadjointRepresentation_apply`), the
-  infinitesimal form of `G_{Ad*_g ν} = g G_ν g⁻¹` (`Representation.stabilizer_conj`);
-* for a real Lie group, `[ξ] ↦ [Ad_g ξ]` is a symplectomorphism from `(𝔤 ⧸ 𝔤_ν, ω_ν)` to
-  `(𝔤 ⧸ 𝔤_{Ad*_g ν}, ω_{Ad*_g ν})`
-  (`TauCeti.Lie.isSymplectomorphism_quotientLieAnnihilatorEquiv_tangentAd`).
+  $`\mathfrak{g}_{\operatorname{Ad}^*_g \nu} = \operatorname{Ad}_g \mathfrak{g}_{\nu}`
+  ({forward}`TauCeti.Lie.lieAnnihilator_coadjointRepresentation_apply`), the infinitesimal form of
+  $`G_{\operatorname{Ad}^*_g \nu} = g G_{\nu} g^{-1}`
+  ({name (scope := "Mathlib.RepresentationTheory.Stabilizer")}`Representation.stabilizer_conj`);
+* for a real Lie group, $`[\xi] \mapsto [\operatorname{Ad}_g \xi]` is a symplectomorphism from
+  $`(\mathfrak{g} / \mathfrak{g}_{\nu}, \omega_{\nu})` to
+  $`(\mathfrak{g} / \mathfrak{g}_{\operatorname{Ad}^*_g \nu}, \omega_{\operatorname{Ad}^*_g \nu})`
+  ({forward}`TauCeti.Lie.isSymplectomorphism_quotientLieAnnihilatorEquiv_tangentAd`).
 
-On the homogeneous coadjoint orbit `G / G_ν`, the map `[ξ] ↦ [Ad_g ξ]` is the differential at `ν`
-of the action of `g`, read in the orbit derivatives at `ν` and at `Ad*_g ν`. So the second item is
-the pointwise statement that `G` acts on its coadjoint orbits by symplectomorphisms of the KKS form.
+On the homogeneous coadjoint orbit $`G / G_{\nu}`, the map
+$`[\xi] \mapsto [\operatorname{Ad}_g \xi]` is the differential at $`\nu` of the action of $`g`, read
+in the orbit derivatives at $`\nu` and at $`\operatorname{Ad}^*_g \nu`. So the second item is the
+pointwise statement that $`G` acts on its coadjoint orbits by symplectomorphisms of the KKS form.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §14.3 (the coadjoint orbit symplectic structure).
 -/
 
@@ -60,8 +68,9 @@ local instance : LieGroup I 1 G :=
   LieGroup.of_le (I := I) (G := G) (m := 1) (n := minSmoothness 𝕜 3)
     ((by norm_num : (1 : ℕ∞ω) ≤ 3).trans le_minSmoothness)
 
-/-- **The infinitesimal stabilizer of a translate.** `ξ` stabilizes `Ad*_g ν` exactly when
-`Ad_{g⁻¹} ξ` stabilizes `ν`, that is, `𝔤_{Ad*_g ν} = Ad_g 𝔤_ν`. -/
+/-- *The infinitesimal stabilizer of a translate.* $`\xi` stabilizes $`\operatorname{Ad}^*_g \nu`
+exactly when $`\operatorname{Ad}_{g^{-1}} \xi` stabilizes {lean}`ν`, that is,
+$`\mathfrak{g}_{\operatorname{Ad}^*_g \nu} = \operatorname{Ad}_g \mathfrak{g}_{\nu}`. -/
 theorem lieAnnihilator_coadjointRepresentation_apply (g : G)
     (ν : Dual 𝕜 (GroupLieAlgebra I G)) :
     lieAnnihilator 𝕜 (GroupLieAlgebra I G) (coadjointRepresentation 𝕜 I G g ν) =
@@ -85,9 +94,11 @@ local instance : LieGroup I 1 G :=
   LieGroup.of_le (I := I) (G := G) (m := 1) (n := minSmoothness ℝ 3)
     ((by norm_num : (1 : ℕ∞ω) ≤ 3).trans le_minSmoothness)
 
-/-- **The Kirillov–Kostant–Souriau form is invariant under the adjoint action.** The equivalence
-`[ξ] ↦ [Ad_g ξ]` from the algebraic tangent model `𝔤 ⧸ 𝔤_ν` of the coadjoint orbit through `ν` to
-that through `Ad*_g ν` is a symplectomorphism from `ω_ν` to `ω_{Ad*_g ν}`. -/
+/-- *The Kirillov–Kostant–Souriau form is invariant under the adjoint action.* The equivalence
+$`[\xi] \mapsto [\operatorname{Ad}_g \xi]` from the algebraic tangent model
+$`\mathfrak{g} / \mathfrak{g}_{\nu}` of the coadjoint orbit through {lean}`ν` to that through
+$`\operatorname{Ad}^*_g \nu` is a symplectomorphism from $`\omega_{\nu}` to
+$`\omega_{\operatorname{Ad}^*_g \nu}`. -/
 theorem isSymplectomorphism_quotientLieAnnihilatorEquiv_tangentAd (g : G)
     (ν : Dual ℝ (GroupLieAlgebra I G)) :
     SymplecticForm.IsSymplectomorphism ν.kksSymplecticForm

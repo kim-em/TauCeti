@@ -9,33 +9,38 @@ public import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 public import TauCeti.LinearAlgebra.Determinant.Quotient
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl density of a subgroup
 
-For a subgroup `K` of a finite-dimensional real Lie group `G`, the adjoint action of `K`
-preserves the Lie algebra `𝔨 = Lie(K)`, so for `t ∈ K` the endomorphism `Ad t⁻¹ - 1` of `𝔤`
-descends to the quotient `𝔤 ⧸ 𝔨`. The **Weyl density** of `K` at `t` is the absolute value of
-the determinant of that quotient endomorphism,
-`weylDensity K t = |det ((Ad t⁻¹ - 1) on 𝔤 ⧸ 𝔨)|`.
-For a maximal torus `T` of a compact connected group it is the density `∏_{α > 0} |1 - α(t)⁻¹|²`
-of the Weyl integration formula; this file defines it for every subgroup and proves that it is
-continuous, which is what the integral against it needs.
+For a subgroup $`K` of a finite-dimensional real Lie group $`G`, the adjoint action of $`K`
+preserves the Lie algebra $`\mathfrak{k} = \operatorname{Lie}(K)`, so for $`t \in K` the
+endomorphism $`\operatorname{Ad}(t^{-1}) - 1` of $`\mathfrak{g}` descends to the quotient
+$`\mathfrak{g} / \mathfrak{k}`. The *Weyl density* of $`K` at $`t` is the absolute value of the
+determinant of that quotient endomorphism,
+$`\operatorname{weylDensity}(K, t) = \lvert \det((\operatorname{Ad}(t^{-1}) - 1) \text{ on } \mathfrak{g} / \mathfrak{k}) \rvert`.
+For a maximal torus $`T` of a compact connected group it is the density
+$`\prod_{\alpha > 0} \lvert 1 - \alpha(t)^{-1} \rvert^2` of the Weyl integration formula; this file
+defines it for every subgroup and proves that it is continuous, which is what the integral against
+it needs.
 
 ## Main definitions
 
-* `TauCeti.Lie.weylDensity`: the Weyl density of a subgroup.
+* {forward}`TauCeti.Lie.weylDensity`: the Weyl density of a subgroup.
 
 ## Main results
 
-* `TauCeti.Lie.weylDensity_eq_abs_det_compression`: the Weyl density is the absolute determinant
-  of the compression of `Ad t⁻¹ - 1` to any complement of `Lie(K)`
-  (`LinearMap.det_mapQ_of_isCompl`).
-* `TauCeti.Lie.continuous_weylDensity`: the Weyl density is continuous.
+* {forward}`TauCeti.Lie.weylDensity_eq_abs_det_compression`: the Weyl density is the absolute
+  determinant of the compression of $`\operatorname{Ad}(t^{-1}) - 1` to any complement of
+  $`\operatorname{Lie}(K)` ({name}`LinearMap.det_mapQ_of_isCompl`).
+* {forward}`TauCeti.Lie.continuous_weylDensity`: the Weyl density is continuous.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, "The Maximal Torus of a Compact Lie Group".
 -/
 
@@ -59,8 +64,9 @@ noncomputable local instance : FiniteDimensional ℝ (LeftInvariantDerivation I 
   finiteDimensional_leftInvariantDerivation
     (ContMDiffMul.isInteriorPoint (I := I) (n := ∞) (by simp) (1 : G))
 
-/-- **The Weyl density** of a subgroup `K` at `t ∈ K`: the absolute determinant of the
-endomorphism of `𝔤 ⧸ Lie(K)` induced by `Ad t⁻¹ - 1`. -/
+/-- *The Weyl density* of a subgroup {lean}`K` at $`t \in K`: the absolute determinant of the
+endomorphism of $`\mathfrak{g} / \operatorname{Lie}(K)` induced by $`\operatorname{Ad}(t^{-1}) - 1`.
+-/
 def weylDensity (K : Subgroup G) (t : K) : ℝ :=
   |LinearMap.det
     (Submodule.mapQ _ _ ((Ad (I := I) ((t : G)⁻¹)).toLinearEquiv.toLinearMap - LinearMap.id)
@@ -80,8 +86,9 @@ theorem weylDensity_nonneg (K : Subgroup G) (t : K) : 0 ≤ weylDensity (I := I)
   rw [weylDensity]
   exact abs_nonneg _
 
-/-- **The Weyl density as a determinant on a complement**: for any complement `q` of `Lie(K)`,
-`weylDensity K t` is the absolute determinant of the compression of `Ad t⁻¹ - 1` to `q`. -/
+/-- *The Weyl density as a determinant on a complement*: for any complement {lean}`q` of
+$`\operatorname{Lie}(K)`, {lean}`weylDensity (I := I) K t` is the absolute determinant of the
+compression of $`\operatorname{Ad}(t^{-1}) - 1` to {lean}`q`. -/
 theorem weylDensity_eq_abs_det_compression (K : Subgroup G)
     {q : Submodule ℝ (LeftInvariantDerivation I G)}
     (hq : IsCompl (lieSubalgebraOfSubgroup (I := I) K).toSubmodule q) (t : K) :
@@ -90,7 +97,7 @@ theorem weylDensity_eq_abs_det_compression (K : Subgroup G)
         ((Ad (I := I) ((t : G)⁻¹)).toLinearEquiv.toLinearMap - LinearMap.id) ∘ₗ q.subtype)| := by
   rw [weylDensity, LinearMap.det_mapQ_of_isCompl hq]
 
-/-- **The Weyl density of `K` is a continuous function on `K`.** -/
+/-- *The Weyl density of {lean}`K` is a continuous function on {lean}`K`.* -/
 @[fun_prop]
 theorem continuous_weylDensity (K : Subgroup G) : Continuous (weylDensity (I := I) K) := by
   -- On a complement `q` of `Lie(K)` the density is the absolute determinant of the compression of

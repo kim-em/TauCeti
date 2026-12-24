@@ -14,30 +14,36 @@ import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.Geometry.Lie.Exponential.OneParameter
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate functions along the exponential curve of `GLₙ(ℝ)`
+# Coordinate functions along the exponential curve of $`\operatorname{GL}_n(\mathbb{R})`
 
-For a real matrix `X`, the exponential curve `t ↦ exp (t • X)` is a curve of real points of the
-algebraic group `GLₙ`, so each element `f` of the coordinate Hopf algebra `O(GLₙ)` gives the
-scalar coordinate function `t ↦ f (exp (t • X))`. This file shows:
+For a real matrix $`X`, the exponential curve $`t \mapsto \exp (t \cdot X)` is a curve of real
+points of the algebraic group $`\operatorname{GL}_n`, so each element $`f` of the coordinate Hopf
+algebra $`O(\operatorname{GL}_n)` gives the scalar coordinate function
+$`t \mapsto f (\exp (t \cdot X))`. This file shows:
 
 * these coordinate functions are real-analytic
-  (`TauCeti.GeneralLinear.analyticAt_generalLinearToPoint_expUnit_apply`): they are rational
-  functions on `GLₙ(ℝ)` composed with the analytic curve `t ↦ exp (t • X)`;
-* when `X` is the matrix of a tangent vector `d` at the identity, the exponential curve is an
-  integral curve of the left-invariant vector field `D` of `d`: the derivative of
-  `t ↦ f (exp (t • X))` is `t ↦ (D f) (exp (t • X))`
-  (`TauCeti.GeneralLinear.hasDerivAt_generalLinearToPoint_expUnit_apply`). The generic entries and
-  the inverse determinant generate `O(GLₙ)`, so this is checked on the entries, where `D` is right
-  multiplication by `X` and the derivative of `exp (t • X)` is `exp (t • X) * X`.
+  ({forward}`TauCeti.GeneralLinear.analyticAt_generalLinearToPoint_expUnit_apply`): they are
+  rational functions on $`\operatorname{GL}_n(\mathbb{R})` composed with the analytic curve
+  $`t \mapsto \exp (t \cdot X)`;
+* when $`X` is the matrix of a tangent vector $`d` at the identity, the exponential curve is an
+  integral curve of the left-invariant vector field $`D` of $`d`: the derivative of
+  $`t \mapsto f (\exp (t \cdot X))` is $`t \mapsto (D f) (\exp (t \cdot X))`
+  ({forward}`TauCeti.GeneralLinear.hasDerivAt_generalLinearToPoint_expUnit_apply`). The generic
+  entries and the inverse determinant generate $`O(\operatorname{GL}_n)`, so this is checked on the
+  entries, where $`D` is right multiplication by $`X` and the derivative of $`\exp (t \cdot X)` is
+  $`\exp (t \cdot X) \cdot X`.
 
 ## Main results
 
-* `TauCeti.GeneralLinear.analyticAt_generalLinearToPoint_expUnit_apply`: the coordinate functions
-  of the exponential curve are analytic.
-* `TauCeti.GeneralLinear.hasDerivAt_generalLinearToPoint_expUnit_apply`: the derivatives of the
-  coordinate functions of the exponential curve of a tangent vector are the coordinate functions
+* {forward}`TauCeti.GeneralLinear.analyticAt_generalLinearToPoint_expUnit_apply`: the coordinate
+  functions of the exponential curve are analytic.
+* {forward}`TauCeti.GeneralLinear.hasDerivAt_generalLinearToPoint_expUnit_apply`: the derivatives of
+  the coordinate functions of the exponential curve of a tangent vector are the coordinate functions
   of its left-invariant vector field.
 -/
 
@@ -55,10 +61,11 @@ open WithConv
 
 variable {n : ℕ}
 
-/-- **The coordinate functions of the exponential curve are analytic.** For every element `f` of
-the coordinate Hopf algebra of `GLₙ` over `ℝ` and every real matrix `X`, the function
-`u ↦ f (exp (u • X))` is real-analytic: it is a rational function on `GLₙ(ℝ)` composed with the
-analytic curve `u ↦ exp (u • X)`. -/
+/-- *The coordinate functions of the exponential curve are analytic.* For every element {lean}`f` of
+the coordinate Hopf algebra of $`\operatorname{GL}_n` over $`\mathbb{R}` and every real matrix
+{lean}`X`, the function $`u \mapsto f (\exp (u \cdot X))` is real-analytic: it is a rational
+function on $`\operatorname{GL}_n(\mathbb{R})` composed with the analytic curve
+$`u \mapsto \exp (u \cdot X)`. -/
 theorem analyticAt_generalLinearToPoint_expUnit_apply (X : Matrix (Fin n) (Fin n) ℝ)
     (f : coordinateHopfAlgebra ℝ n) (t : ℝ) :
     AnalyticAt ℝ (fun u ↦ (generalLinearToPoint (R := ℝ) n (expUnit (u • X))).ofConv f) t := by
@@ -66,10 +73,11 @@ theorem analyticAt_generalLinearToPoint_expUnit_apply (X : Matrix (Fin n) (Fin n
     ((mem_rationalFunctions_iff_exists_generalLinearToPoint_apply_eq (k := ℝ)).2 ⟨f, fun _ ↦ rfl⟩)
   exact (contMDiff_iff_contDiff.1 (hf.comp (contMDiff_expUnit_smul X))).contDiffAt.analyticAt
 
-/-- **The exponential curve of a tangent vector is an integral curve of its left-invariant vector
-field.** Let `d` be a tangent vector at the identity of `GLₙ` over `ℝ`, with matrix `X` and
-left-invariant vector field `D`. For every element `f` of the coordinate Hopf algebra, the function
-`u ↦ f (exp (u • X))` has derivative `(D f) (exp (t • X))` at every `t`. -/
+/-- *The exponential curve of a tangent vector is an integral curve of its left-invariant vector
+field.* Let {lean}`d` be a tangent vector at the identity of $`\operatorname{GL}_n` over
+$`\mathbb{R}`, with matrix $`X` and left-invariant vector field $`D`. For every element {lean}`f` of
+the coordinate Hopf algebra, the function $`u \mapsto f (\exp (u \cdot X))` has derivative
+$`(D f) (\exp (t \cdot X))` at every {lean}`t`. -/
 theorem hasDerivAt_generalLinearToPoint_expUnit_apply
     (d : Derivation ℝ (coordinateHopfAlgebra ℝ n)
       (Bialgebra.CounitAlgebra ℝ (coordinateHopfAlgebra ℝ n) ℝ))

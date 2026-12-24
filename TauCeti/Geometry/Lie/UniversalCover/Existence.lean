@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Lie.UniversalCover
 public import TauCeti.Geometry.Manifold.Topology
 
+set_option doc.verso true
+
 /-!
 # Existence of universal covering Lie groups
 
@@ -35,8 +37,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 
 /-- A connected finite-dimensional real Lie group admits a simply connected Lie-group cover.
 
-There exist a simply connected Lie group `Gt` and a smooth homomorphism `p : Gt →* G` that is a
-covering map and whose induced Lie-algebra map is bijective.
+There exist a simply connected Lie group $`\mathit{Gt}` and a smooth homomorphism
+$`p : \mathit{Gt} \to G` that is a covering map and whose induced Lie-algebra map is bijective.
 -/
 theorem exists_universalCover [ConnectedSpace G] :
     ∃ (Gt : Type w) (_ : TopologicalSpace Gt) (_ : ChartedSpace H Gt)

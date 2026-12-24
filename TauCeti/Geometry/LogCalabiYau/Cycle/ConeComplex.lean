@@ -16,39 +16,62 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Topology.Order
 import TauCeti.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cone complex of a cycle and its integral affine charts
 
-Let `D = D_1 + ⋯ + D_n` be a cycle of rational curves with self-intersection numbers
-`d_i = D_i^2 ∈ ℤ`. Its cone complex `Σ(D)` (`CycleConePoint n R`) consists of the origin,
-rays `ρ_i = R_{>0} v_i`, and two-dimensional cones `σ_{i, i+1}` spanned by `v_i` and `v_{i+1}`,
-indexed cyclically by `i ∈ ℤ/nℤ`, equipped with the quotient topology glued from one closed
-quadrant `R_{≥ 0}^2` for each `i` (`coneMkPair i`), whose image is `σ_{i, i+1}` (`cone i`). For
-`n = 1` the two boundary rays of the single quadrant are identified in its image.
+Let $`D = D_1 + \cdots + D_n` be a cycle of rational curves with self-intersection numbers
+$`d_i = D_i^2 \in \mathbb{Z}`. Its cone complex $`\Sigma(D)`
+({forward}`TauCeti.LogCalabiYau.CycleConePoint` $`n` $`R`) consists of the origin, rays
+$`\rho_i = R_{>0} v_i`, and two-dimensional cones $`\sigma_{i, i+1}` spanned by $`v_i` and
+$`v_{i+1}`, indexed cyclically by $`i \in \mathbb{Z}/n\mathbb{Z}`, equipped with the quotient
+topology glued from one closed quadrant $`R_{\ge 0}^2` for each $`i`
+({name (full := TauCeti.LogCalabiYau.CycleConePoint.coneMkPair)}`coneMkPair` $`i`), whose image is
+$`\sigma_{i, i+1}` ({name (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone` $`i`). For
+$`n = 1` the two boundary rays of the single quadrant are identified in its image.
 
-For `n ≥ 3`, Gross, Hacking and Keel define an integral affine structure on `Σ(D) ∖ {0}` by
-charts `ψ_i` on the closed star `σ_{i-1,i} ∪ σ_{i,i+1}` of `ρ_i` (`chartDomain i`), linear on each
-cone, with `ψ_i(v_{i-1}) = (1, 0)`, `ψ_i(v_i) = (0, 1)` and `ψ_i(v_{i+1}) = (-1, -d_i)`
-(`chart d i`). On the open star `openStar i` of `ρ_i`, which is open, `chart d i` restricts to a
-homeomorphism `chartHomeomorph` onto the open set `chartImage d i ⊆ R^2`; adjacent open stars
-meet in `openCone i`, where the two charts differ by the `SL(2, ℤ)` matrix `[[-d_i, 1], [-1, 0]]`
-(`transitionMatrix`), and any two charts differ on the overlap of their open stars by a single
-matrix of `SL(2, ℤ)` (`exists_chart_eq_mulVec_chart`).
+For $`n \ge 3`, Gross, Hacking and Keel define an integral affine structure on
+$`\Sigma(D) \setminus \{0\}` by charts $`\psi_i` on the closed star
+$`\sigma_{i-1,i} \cup \sigma_{i,i+1}` of $`\rho_i`
+({name (full := TauCeti.LogCalabiYau.CycleConePoint.chartDomain)}`chartDomain` $`i`), linear on each
+cone, with $`\psi_i(v_{i-1}) = (1, 0)`, $`\psi_i(v_i) = (0, 1)` and $`\psi_i(v_{i+1}) = (-1, -d_i)`
+({name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i`). On the open star
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i` of $`\rho_i`, which is
+open, {name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` restricts to a
+homeomorphism
+{forward (full := TauCeti.LogCalabiYau.CycleConePoint.chartHomeomorph)}`chartHomeomorph` onto the
+open set {name (full := TauCeti.LogCalabiYau.CycleConePoint.chartImage)}`chartImage` $`d` $`i`
+$`\subseteq R^2`; adjacent open stars meet in
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openCone)}`openCone` $`i`, where the two charts
+differ by the $`\operatorname{SL}(2, \mathbb{Z})` matrix $`[[-d_i, 1], [-1, 0]]`
+({forward (full := TauCeti.LogCalabiYau.CycleConePoint.transitionMatrix)}`transitionMatrix`), and
+any two charts differ on the overlap of their open stars by a single matrix of
+$`\operatorname{SL}(2, \mathbb{Z})`
+({forward (full := TauCeti.LogCalabiYau.CycleConePoint.exists_chart_eq_mulVec_chart)}`exists_chart_eq_mulVec_chart`).
 
 ## Main declarations
 
-* `TauCeti.LogCalabiYau.CycleConePoint`: points of the cyclic cone complex with its glued
-  topology, together with `coneMk`, `coneMkPair`, `cone`, `openCone`, `chartDomain` (the closed
-  star) and `openStar`.
-* `CycleConePoint.chart`, `CycleConePoint.chartImage`, `CycleConePoint.chartHomeomorph`: the
-  integral affine chart of a ray, its image, and its restriction to the open star.
-* `CycleConePoint.transitionMatrix_mulVec_chart_of_mem_inter`,
-  `CycleConePoint.exists_chart_eq_mulVec_chart`: the chart transitions lie in `SL(2, ℤ)`.
+* {forward}`TauCeti.LogCalabiYau.CycleConePoint`: points of the cyclic cone complex with its glued
+  topology, together with {forward (full := TauCeti.LogCalabiYau.CycleConePoint.coneMk)}`coneMk`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.coneMkPair)}`coneMkPair`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.openCone)}`openCone`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.chartDomain)}`chartDomain` (the closed star)
+  and {forward (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar`.
+* {forward (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`CycleConePoint.chart`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.chartImage)}`CycleConePoint.chartImage`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.chartHomeomorph)}`CycleConePoint.chartHomeomorph`:
+  the integral affine chart of a ray, its image, and its restriction to the open star.
+* {forward (full := TauCeti.LogCalabiYau.CycleConePoint.transitionMatrix_mulVec_chart_of_mem_inter)}`CycleConePoint.transitionMatrix_mulVec_chart_of_mem_inter`,
+  {forward (full := TauCeti.LogCalabiYau.CycleConePoint.exists_chart_eq_mulVec_chart)}`CycleConePoint.exists_chart_eq_mulVec_chart`:
+  the chart transitions lie in $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## References
 
-* M. Gross, P. Hacking, and S. Keel, *Mirror symmetry for log Calabi–Yau surfaces I*,
+* M. Gross, P. Hacking, and S. Keel, _Mirror symmetry for log Calabi–Yau surfaces I_,
   Publ. Math. IHÉS 122 (2015), §1.2, (1.1).
 -/
 
@@ -61,14 +84,14 @@ namespace TauCeti.LogCalabiYau
 
 section ConeComplex
 
-/-- Points of the cone complex of a cycle of `n` rational curves over `R` (`0 < x` coordinates on
-rays and two-dimensional cones). -/
+/-- Points of the cone complex of a cycle of {lean}`n` rational curves over {lean}`R` ($`0 < x`
+coordinates on rays and two-dimensional cones). -/
 inductive CycleConePoint (n : ℕ) (R : Type*) [Zero R] [LT R] where
   /-- The common vertex of all the cones. -/
   | origin : CycleConePoint n R
-  /-- The point `r · v_i` on ray `ρ_i`, with `r > 0`. -/
+  /-- The point $`r \cdot v_i` on ray $`\rho_i`, with $`r > 0`. -/
   | ray : ZMod n → {x : R // 0 < x} → CycleConePoint n R
-  /-- The point `a · v_i + b · v_{i+1}` in the open cone, with `a, b > 0`. -/
+  /-- The point $`a \cdot v_i + b \cdot v_{i+1}` in the open cone, with $`a, b > 0`. -/
   | interior : ZMod n → {x : R // 0 < x} → {x : R // 0 < x} → CycleConePoint n R
 
 namespace CycleConePoint
@@ -77,12 +100,12 @@ section Basic
 
 variable {n : ℕ} {R : Type*} [Zero R] [LT R]
 
-/-- The open interior of the `i`-th two-dimensional cone `σ_{i, i+1}`. -/
+/-- The open interior of the {lean}`i`-th two-dimensional cone $`\sigma_{i, i+1}`. -/
 def openCone (i : ZMod n) : Set (CycleConePoint n R) := {p | ∃ a b, p = .interior i a b}
 @[simp] theorem mem_openCone_iff {i : ZMod n} {p : CycleConePoint n R} :
     p ∈ openCone i ↔ ∃ a b, p = .interior i a b := Iff.rfl
 
-/-- The open star of ray `ρ_i` in the punctured cone complex `Σ(D) \ {0}`. -/
+/-- The open star of ray $`\rho_i` in the punctured cone complex $`\Sigma(D) \setminus \{0\}`. -/
 def openStar (i : ZMod n) : Set (CycleConePoint n R) :=
   {p | (∃ r, p = .ray i r) ∨ (∃ a b, p = .interior (i - 1) a b) ∨
     (∃ a b, p = .interior i a b)}
@@ -105,11 +128,13 @@ theorem openCone_subset_openStar_succ (i : ZMod n) : openCone (R := R) i ⊆ ope
   rw [mem_openStar_iff, add_sub_cancel_right]
   exact Or.inr (Or.inl hp)
 
-/-- The origin never lies in `openStar i`. -/
+/-- The origin never lies in {name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar`
+$`i`. -/
 theorem origin_notMem_openStar (i : ZMod n) : (.origin : CycleConePoint n R) ∉ openStar i := by
   rintro (⟨_, h⟩ | ⟨_, _, h⟩ | ⟨_, _, h⟩) <;> cases h
 
-/-- Every nonzero point of `CycleConePoint n R` belongs to some `openStar i`. -/
+/-- Every nonzero point of {lean}`CycleConePoint n R` belongs to some
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i`. -/
 theorem mem_openStar_of_ne_origin {p : CycleConePoint n R} (hp : p ≠ .origin) :
     ∃ i : ZMod n, p ∈ openStar i := by
   cases p with
@@ -117,8 +142,10 @@ theorem mem_openStar_of_ne_origin {p : CycleConePoint n R} (hp : p ≠ .origin) 
   | ray i r => exact ⟨i, ray_mem_openStar i r⟩
   | interior i a b => exact ⟨i, openCone_subset_openStar i ⟨a, b, rfl⟩⟩
 
-/-- For `n ≥ 3`, adjacent open stars `openStar i` and `openStar (i + 1)` intersect in
-`openCone i`. -/
+/-- For $`n \ge 3`, adjacent open stars
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i` and
+{lean}`openStar (R := R) (i + 1)` intersect in
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openCone)}`openCone` $`i`. -/
 theorem openStar_inter_succ (hn : 3 ≤ n) (i : ZMod n) :
     (openStar (R := R) i) ∩ openStar (i + 1) = openCone i := by
   have : Fact (1 < n) := ⟨by omega⟩
@@ -156,14 +183,16 @@ section Order
 
 variable {n : ℕ} {R : Type*} [Zero R] [LinearOrder R]
 
-/-- Construct a point of the `i`-th two-dimensional cone from nonnegative coordinates `(a, b)`. -/
+/-- Construct a point of the {lean}`i`-th two-dimensional cone from nonnegative coordinates
+$`(a, b)`. -/
 def coneMk (i : ZMod n) (a b : R) (_ha : 0 ≤ a) (_hb : 0 ≤ b) : CycleConePoint n R :=
   if ha0 : 0 < a then
     if hb0 : 0 < b then .interior i ⟨a, ha0⟩ ⟨b, hb0⟩ else .ray i ⟨a, ha0⟩
   else
     if hb0 : 0 < b then .ray (i + 1) ⟨b, hb0⟩ else .origin
 
-/-- Construct a point of the `i`-th cone from a pair of nonnegative coordinates in `R`. -/
+/-- Construct a point of the {lean}`i`-th cone from a pair of nonnegative coordinates in {lean}`R`.
+-/
 def coneMkPair (i : ZMod n) (x : {a : R // 0 ≤ a} × {b : R // 0 ≤ b}) : CycleConePoint n R :=
   coneMk i x.1.val x.2.val x.1.property x.2.property
 
@@ -187,9 +216,9 @@ theorem coneMk_zero_pos (i : ZMod n) {b : R} (hb : 0 < b) :
 theorem coneMk_pos_pos (i : ZMod n) {a b : R} (ha : 0 < a) (hb : 0 < b) :
     coneMk i a b ha.le hb.le = .interior i ⟨a, ha⟩ ⟨b, hb⟩ := by simp [coneMk, ha, hb]
 
-/-- Elimination principle for `coneMk`: a property of the coordinates `(a, b)` together with the
-point `coneMk i a b` holds once it holds at the origin, on the rays `ρ_i` and `ρ_{i+1}`, and on the
-open cone of index `i`, each with its coordinates recorded. -/
+/-- Elimination principle for {name}`coneMk`: a property of the coordinates $`(a, b)` together with
+the point {lean}`coneMk i a b` holds once it holds at the origin, on the rays $`\rho_i` and
+$`\rho_{i+1}`, and on the open cone of index {lean}`i`, each with its coordinates recorded. -/
 theorem coneMk_cases (i : ZMod n) {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b)
     {P : R → R → CycleConePoint n R → Prop}
     (origin : P 0 0 .origin)
@@ -203,13 +232,15 @@ theorem coneMk_cases (i : ZMod n) {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b)
   · rw [coneMk_zero_pos _ hb0]; exact ray_right ⟨b, hb0⟩
   · rw [coneMk_zero_zero]; exact origin
 
-/-- A point with vanishing first coordinate in `σ_{i, i+1}` is the same point of `σ_{i+1, i+2}`
-with vanishing second coordinate: both lie on the ray `ρ_{i+1}` or at the origin. -/
+/-- A point with vanishing first coordinate in $`\sigma_{i, i+1}` is the same point of
+$`\sigma_{i+1, i+2}` with vanishing second coordinate: both lie on the ray $`\rho_{i+1}` or at the
+origin. -/
 theorem coneMk_zero_left (i : ZMod n) {b : R} (hb : 0 ≤ b) :
     coneMk i 0 b le_rfl hb = coneMk (i + 1) b 0 hb le_rfl := by
   rcases lt_or_eq_of_le hb with hb0 | rfl <;> simp [*]
 
-/-- The `i`-th closed two-dimensional cone `σ_{i, i+1}` in `CycleConePoint n R`. -/
+/-- The {lean}`i`-th closed two-dimensional cone $`\sigma_{i, i+1}` in {lean}`CycleConePoint n R`.
+-/
 def cone (i : ZMod n) : Set (CycleConePoint n R) := {p | ∃ a b ha hb, p = coneMk i a b ha hb}
 
 /-- A point built from nonnegative coordinates belongs to its closed cone. -/
@@ -217,12 +248,13 @@ def cone (i : ZMod n) : Set (CycleConePoint n R) := {p | ∃ a b ha hb, p = cone
     coneMk i a b ha hb ∈ cone i :=
   ⟨a, b, ha, hb, rfl⟩
 
-/-- Membership in `cone i` unfolded to its definition. -/
+/-- Membership in {name (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone` $`i` unfolded to
+its definition. -/
 theorem mem_cone_iff_exists_coneMk {i : ZMod n} {p : CycleConePoint n R} :
     p ∈ cone i ↔ ∃ a b ha hb, p = coneMk i a b ha hb := (Iff.rfl)
 
-/-- The cone `σ_{i, i+1}` consists of the origin, the rays `ρ_i` and `ρ_{i+1}`, and the open cone
-of index `i`. -/
+/-- The cone $`\sigma_{i, i+1}` consists of the origin, the rays $`\rho_i` and $`\rho_{i+1}`, and
+the open cone of index {lean}`i`. -/
 theorem mem_cone_iff {i : ZMod n} {p : CycleConePoint n R} :
     p ∈ cone i ↔ p = .origin ∨ (∃ r, p = .ray i r) ∨
       (∃ r, p = .ray (i + 1) r) ∨ (∃ a b, p = .interior i a b) := by
@@ -246,13 +278,15 @@ theorem openCone_subset_cone (i : ZMod n) : (openCone (R := R) i) ⊆ cone i := 
   rw [← coneMk_pos_pos i a.property b.property]
   exact coneMk_mem_cone i _ _
 
-/-- The closed star `σ_{i-1, i} ∪ σ_{i, i+1}` of ray `ρ_i`. -/
+/-- The closed star $`\sigma_{i-1, i} \cup \sigma_{i, i+1}` of ray $`\rho_i`. -/
 def chartDomain (i : ZMod n) : Set (CycleConePoint n R) := cone (i - 1) ∪ cone i
 @[simp] theorem mem_chartDomain_iff {i : ZMod n} {p : CycleConePoint n R} :
     p ∈ chartDomain i ↔ p ∈ cone (i - 1) ∨ p ∈ cone i := Iff.rfl
 
 
-/-- Every point of `openStar i` lies in the closed star `chartDomain i`. -/
+/-- Every point of {name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i` lies
+in the closed star {name (full := TauCeti.LogCalabiYau.CycleConePoint.chartDomain)}`chartDomain`
+$`i`. -/
 theorem openStar_subset_chartDomain (i : ZMod n) :
     (openStar (R := R) i) ⊆ chartDomain i := by
   rintro p (⟨r, rfl⟩ | hp | hp)
@@ -267,30 +301,34 @@ section Topology
 
 variable [TopologicalSpace R]
 
-/-- Quotient topology on `CycleConePoint n R` glued from the closed cones `coneMkPair i`. -/
+/-- Quotient topology on {lean}`CycleConePoint n R` glued from the closed cones
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.coneMkPair)}`coneMkPair` $`i`. -/
 instance instTopologicalSpace : TopologicalSpace (CycleConePoint n R) :=
   ⨆ i : ZMod n, TopologicalSpace.coinduced (coneMkPair i) inferInstance
 
-/-- A set of `CycleConePoint n R` is open iff its preimage in every closed cone is open. -/
+/-- A set of {lean}`CycleConePoint n R` is open iff its preimage in every closed cone is open. -/
 theorem isOpen_iff_coneMkPair {U : Set (CycleConePoint n R)} :
     IsOpen U ↔ ∀ i : ZMod n, IsOpen (coneMkPair i ⁻¹' U) := by
   simp only [isOpen_iSup_iff, isOpen_coinduced]
 
-/-- Each closed cone `coneMkPair i : R_{≥ 0}^2 → CycleConePoint n R` is continuous. -/
+/-- Each closed cone {lean}`coneMkPair (n := n) (R := R) i` from $`R_{\ge 0}^2` to
+{lean}`CycleConePoint n R` is continuous. -/
 theorem continuous_coneMkPair (i : ZMod n) :
     Continuous (coneMkPair (n := n) (R := R) i) :=
   continuous_iff_coinduced_le.mpr
     (le_iSup (fun j : ZMod n => TopologicalSpace.coinduced (coneMkPair (R := R) j) inferInstance) i)
 
-/-- A map out of `CycleConePoint n R` is continuous iff its restriction to every closed cone is. -/
+/-- A map out of {lean}`CycleConePoint n R` is continuous iff its restriction to every closed cone
+is. -/
 theorem continuous_iff_coneMkPair {Y : Type*} [TopologicalSpace Y]
     {f : CycleConePoint n R → Y} : Continuous f ↔ ∀ i : ZMod n, Continuous (f ∘ coneMkPair i) := by
   simp only [continuous_iSup_dom, continuous_coinduced_dom]
 
 omit [TopologicalSpace R] in
-/-- The points of the closed cone `coneMkPair j` lying in `openStar i`: those of the cone
-`σ_{i-1, i}` with positive second coordinate and those of `σ_{i, i+1}` with positive first
-coordinate. -/
+/-- The points of the closed cone {lean}`coneMkPair (n := n) (R := R) j` lying in
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i`: those of the cone
+$`\sigma_{i-1, i}` with positive second coordinate and those of $`\sigma_{i, i+1}` with positive
+first coordinate. -/
 theorem preimage_coneMkPair_openStar (i j : ZMod n) :
     coneMkPair j ⁻¹' (openStar (R := R) i) =
       {x | (j = i - 1 ∧ 0 < x.2.val) ∨ (j = i ∧ 0 < x.1.val)} := by
@@ -304,7 +342,8 @@ theorem preimage_coneMkPair_openStar (i j : ZMod n) :
   · intro b; simp [b.property, ← eq_sub_iff_add_eq]
   · intro a b; simp [a.property, b.property]
 
-/-- Each open star `openStar i` is open in the glued cone complex topology. -/
+/-- Each open star {name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i` is
+open in the glued cone complex topology. -/
 theorem isOpen_openStar [OrderClosedTopology R] (i : ZMod n) :
     IsOpen (openStar (R := R) i) := by
   rw [isOpen_iff_coneMkPair]
@@ -326,9 +365,10 @@ namespace CycleConePoint
 
 section Matrices
 
-/-- The chart transition matrix `[[-k, 1], [-1, 0]] ∈ SL(2, ℤ)`: for `n ≥ 3`, on the overlap of the
-open stars of `ρ_i` and `ρ_{i+1}`, the chart of `ρ_{i+1}` is this matrix, with `k = d_i`, times the
-chart of `ρ_i` (`transitionMatrix_mulVec_chart_of_mem_inter`). -/
+/-- The chart transition matrix $`[[-k, 1], [-1, 0]] \in \operatorname{SL}(2, \mathbb{Z})`: for
+$`n \ge 3`, on the overlap of the open stars of $`\rho_i` and $`\rho_{i+1}`, the chart of
+$`\rho_{i+1}` is this matrix, with $`k = d_i`, times the chart of $`\rho_i`
+({forward}`transitionMatrix_mulVec_chart_of_mem_inter`). -/
 def transitionMatrix (k : ℤ) : SL(2, ℤ) := .mk !![-k, 1; -1, 0] (by simp [det_fin_two_of])
 
 @[simp] theorem coe_transitionMatrix (k : ℤ) :
@@ -347,12 +387,15 @@ end Matrices
 
 section Charts
 
-/-- The integral affine chart `ψ_i` of the ray `ρ_i` attached to the self-intersection numbers
-`d`, as a total function on `Σ(D)`: it is linear on each of the two cones `σ_{i-1,i}` and
-`σ_{i,i+1}` of the closed star `chartDomain i`, with `v_{i-1} ↦ (1, 0)`, `v_i ↦ (0, 1)` and
-`v_{i+1} ↦ (-1, -d_i)`, and it is `0` off that star. These prescriptions are compatible only when
-the rays `ρ_{i-1}`, `ρ_i`, `ρ_{i+1}` are distinct. Evaluation on `ρ_i` and the open cone of index
-`i` uses `n ≠ 1`, while evaluation on `ρ_{i+1}` and the closed cone `σ_{i,i+1}` uses `n ≥ 3`. -/
+/-- The integral affine chart $`\psi_i` of the ray $`\rho_i` attached to the self-intersection
+numbers {lean}`d`, as a total function on $`\Sigma(D)`: it is linear on each of the two cones
+$`\sigma_{i-1,i}` and $`\sigma_{i,i+1}` of the closed star
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.chartDomain)}`chartDomain` $`i`, with
+$`v_{i-1} \mapsto (1, 0)`, $`v_i \mapsto (0, 1)` and $`v_{i+1} \mapsto (-1, -d_i)`, and it is $`0`
+off that star. These prescriptions are compatible only when the rays $`\rho_{i-1}`, $`\rho_i`,
+$`\rho_{i+1}` are distinct. Evaluation on $`\rho_i` and the open cone of index {lean}`i` uses
+$`n \ne 1`, while evaluation on $`\rho_{i+1}` and the closed cone $`\sigma_{i,i+1}` uses $`n \ge 3`.
+-/
 noncomputable def chart {n : ℕ} {R : Type*} [CommRing R] [LT R]
     (d : ZMod n → ℤ) (i : ZMod n) : CycleConePoint n R → (Fin 2 → R)
   | .origin => 0
@@ -366,14 +409,16 @@ noncomputable def chart {n : ℕ} {R : Type*} [CommRing R] [LT R]
     else if j = i then ![-b.val, a.val - (d i : R) * b.val]
     else 0
 
-/-- The region `{v | d_i · min(0, v_0) < v_1}` of `R^2`. It is open (`isOpen_chartImage`), and
-for `n ≥ 3` over a strictly ordered ring it is the image of the open star `openStar i` under
-`chart d i` (`chartHomeomorph`). -/
+/-- The region $`\{v \mid d_i \cdot \min(0, v_0) < v_1\}` of $`R^2`. It is open
+({forward}`isOpen_chartImage`), and for $`n \ge 3` over a strictly ordered ring it is the image of
+the open star {name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i` under
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i`
+({forward}`chartHomeomorph`). -/
 def chartImage {n : ℕ} {R : Type*} [CommRing R] [LinearOrder R]
     (d : ZMod n → ℤ) (i : ZMod n) : Set (Fin 2 → R) :=
   {v | (d i : R) * min 0 (v 0) < v 1}
 
-/-- Membership in the chart image `chartImage d i`. -/
+/-- Membership in the chart image {lean}`chartImage (R := R) d i`. -/
 @[simp] theorem mem_chartImage_iff {n : ℕ} {R : Type*} [CommRing R] [LinearOrder R]
     {d : ZMod n → ℤ} {i : ZMod n} {v : Fin 2 → R} :
     v ∈ chartImage d i ↔ (d i : R) * min 0 (v 0) < v 1 :=
@@ -414,7 +459,9 @@ section ChartProps
 variable {n : ℕ} {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 omit [IsStrictOrderedRing R] in
-/-- The chart `chart d i` vanishes off the closed star `chartDomain i`. -/
+/-- The chart {name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` vanishes
+off the closed star {name (full := TauCeti.LogCalabiYau.CycleConePoint.chartDomain)}`chartDomain`
+$`i`. -/
 theorem chart_eq_zero_of_notMem_chartDomain (d : ZMod n → ℤ) (i : ZMod n)
     {p : CycleConePoint n R} (hp : p ∉ chartDomain i) : chart d i p = 0 := by
   simp only [mem_chartDomain_iff, mem_cone_iff, sub_add_cancel, not_or] at hp
@@ -424,7 +471,8 @@ theorem chart_eq_zero_of_notMem_chartDomain (d : ZMod n → ℤ) (i : ZMod n)
   | interior j a b => simp_all [chart]
 
 omit [IsStrictOrderedRing R] in
-/-- Value of `chart d i` on the preceding cone `cone (i - 1)`. -/
+/-- Value of {name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` on the
+preceding cone {lean}`cone (R := R) (i - 1)`. -/
 theorem chart_coneMk_pred (hn : n ≠ 1) (d : ZMod n → ℤ) (i : ZMod n) {a b : R}
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
     chart d i (coneMk (i - 1) a b ha hb) = ![a, b] := by
@@ -435,14 +483,16 @@ theorem chart_coneMk_pred (hn : n ≠ 1) (d : ZMod n → ℤ) (i : ZMod n) {a b 
   · intro a b; simp
 
 omit [IsStrictOrderedRing R] in
-/-- Value of `chart d (i + 1)` on `cone i`. -/
+/-- Value of {lean}`chart (R := R) d (i + 1)` on
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone` $`i`. -/
 theorem chart_succ_coneMk (hn : n ≠ 1) (d : ZMod n → ℤ) (i : ZMod n) {a b : R}
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
     chart d (i + 1) (coneMk i a b ha hb) = ![a, b] := by
   simpa only [add_sub_cancel_right] using chart_coneMk_pred hn d (i + 1) ha hb
 
 omit [IsStrictOrderedRing R] in
-/-- Value of `chart d i` on the cone `cone i`. -/
+/-- Value of {name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` on the cone
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone` $`i`. -/
 theorem chart_coneMk_self (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n) {a b : R}
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
     chart d i (coneMk i a b ha hb) = ![-b, a - (d i : R) * b] := by
@@ -453,7 +503,8 @@ theorem chart_coneMk_self (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n) {a b 
   · intro b; simp [chart_ray_succ hn]
   · intro a b; simp [chart_interior_self (n := n) (by omega)]
 
-/-- The wall relation `v_{i-1} + v_{i+1} = -d_i v_i` in the chart `chart d i`. -/
+/-- The wall relation $`v_{i-1} + v_{i+1} = -d_i v_i` in the chart
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i`. -/
 theorem chart_ray_add_chart_ray (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n) :
     chart d i (ray (i - 1) ⟨1, one_pos⟩ : CycleConePoint n R) +
         chart d i (ray (i + 1) ⟨1, one_pos⟩ : CycleConePoint n R) =
@@ -462,7 +513,8 @@ theorem chart_ray_add_chart_ray (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n)
   ext t; fin_cases t <;> simp
 
 omit [IsStrictOrderedRing R] in
-/-- On overlaps `cone i`, adjacent charts differ by `transitionMatrix (d i) ∈ SL(2, ℤ)`. -/
+/-- On overlaps {name (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone` $`i`, adjacent
+charts differ by {lean}`transitionMatrix (d i)`, an element of $`\mathrm{SL}(2, \mathbb{Z})`. -/
 theorem transitionMatrix_mulVec_chart (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n)
     {p : CycleConePoint n R} (hp : p ∈ cone i) :
     ((transitionMatrix (d i) : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) *ᵥ chart d i p =
@@ -472,8 +524,8 @@ theorem transitionMatrix_mulVec_chart (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : Z
   ext t; fin_cases t <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 omit [IsStrictOrderedRing R] in
-/-- On the open-star overlap `openStar i ∩ openStar (i + 1)`, adjacent charts differ by
-`transitionMatrix (d i)`. -/
+/-- On the open-star overlap {lean}`openStar (R := R) i ∩ openStar (i + 1)`, adjacent charts differ
+by {lean}`transitionMatrix (d i)`. -/
 theorem transitionMatrix_mulVec_chart_of_mem_inter (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n)
     {p : CycleConePoint n R}
     (hp : p ∈ openStar i ∩ openStar (i + 1)) :
@@ -483,9 +535,9 @@ theorem transitionMatrix_mulVec_chart_of_mem_inter (hn : 3 ≤ n) (d : ZMod n �
   exact transitionMatrix_mulVec_chart hn d i (openCone_subset_cone i hp)
 
 omit [IsStrictOrderedRing R] in
-/-- Any two charts differ by a single matrix of `SL(2, ℤ)` on the overlap of the open stars of
-their rays: the identity for equal rays, `transitionMatrix` or its inverse for adjacent rays,
-and the overlap is empty otherwise. -/
+/-- Any two charts differ by a single matrix of $`\operatorname{SL}(2, \mathbb{Z})` on the overlap
+of the open stars of their rays: the identity for equal rays, {name}`transitionMatrix` or its
+inverse for adjacent rays, and the overlap is empty otherwise. -/
 theorem exists_chart_eq_mulVec_chart (hn : 3 ≤ n) (d : ZMod n → ℤ) (i₁ i₂ : ZMod n) :
     ∃ g : SL(2, ℤ), ∀ q ∈ openStar (R := R) i₁ ∩ openStar i₂,
       chart d i₂ q = ((g : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) *ᵥ chart d i₁ q := by
@@ -507,7 +559,9 @@ theorem exists_chart_eq_mulVec_chart (hn : 3 ≤ n) (d : ZMod n → ℤ) (i₁ i
     rw [openStar_inter_eq_empty h0 h1 h2]
     exact Set.notMem_empty q
 
-/-- Each chart `chart d i` is injective on the closed star `chartDomain i`. -/
+/-- Each chart {name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` is
+injective on the closed star
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.chartDomain)}`chartDomain` $`i`. -/
 theorem injOn_chart (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n) :
     Set.InjOn (chart (R := R) d i) (chartDomain i) := by
   have hcross {a₁ b₁ a₂ b₂ : R} (ha₁ : 0 ≤ a₁) (hb₁ : 0 ≤ b₁) (ha₂ : 0 ≤ a₂) (hb₂ : 0 ≤ b₂)
@@ -538,7 +592,9 @@ theorem injOn_chart (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n) :
       linarith
     subst ha; rfl
 
-/-- `chart d i` maps `openStar i` into `chartImage d i`. -/
+/-- {name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` maps
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i` into
+{lean}`chartImage (R := R) d i`. -/
 theorem chart_mem_chartImage (hn : n ≠ 1) (d : ZMod n → ℤ) (i : ZMod n)
     {p : CycleConePoint n R} (hp : p ∈ openStar i) :
     chart d i p ∈ chartImage d i := by
@@ -553,7 +609,7 @@ theorem chart_mem_chartImage (hn : n ≠ 1) (d : ZMod n → ℤ) (i : ZMod n)
 section Topology
 
 omit [IsStrictOrderedRing R] in
-/-- The chart image `chartImage d i` is open in `R^2`. -/
+/-- The chart image {lean}`chartImage (R := R) d i` is open in $`R^2`. -/
 theorem isOpen_chartImage [TopologicalSpace R] [OrderClosedTopology R] [IsTopologicalRing R]
     (d : ZMod n → ℤ) (i : ZMod n) :
     IsOpen (chartImage (R := R) d i) := by
@@ -561,12 +617,14 @@ theorem isOpen_chartImage [TopologicalSpace R] [OrderClosedTopology R] [IsTopolo
     (continuous_apply 1)
 
 omit [IsStrictOrderedRing R] in
-/-- On `chartImage d i`, a nonnegative first coordinate forces a positive second coordinate. -/
+/-- On {lean}`chartImage (R := R) d i`, a nonnegative first coordinate forces a positive second
+coordinate. -/
 private lemma pos_one_of_mem_chartImage {d : ZMod n → ℤ} {i : ZMod n} {v : Fin 2 → R}
     (hv : v ∈ chartImage d i) (h0 : 0 ≤ v 0) : 0 < v 1 := by
   simpa [min_eq_left h0] using hv
 
-/-- On `chartImage d i`, a nonpositive first coordinate forces `0 < v_1 - d_i v_0`. -/
+/-- On {lean}`chartImage (R := R) d i`, a nonpositive first coordinate forces $`0 < v_1 - d_i v_0`.
+-/
 private lemma sub_pos_of_mem_chartImage {d : ZMod n → ℤ} {i : ZMod n} {v : Fin 2 → R}
     (hv : v ∈ chartImage d i) (h0 : v 0 ≤ 0) : 0 < v 1 - (d i : R) * v 0 := by
   rw [mem_chartImage_iff, min_eq_right h0] at hv
@@ -682,8 +740,11 @@ theorem isOpen_openStar_inter_chart_preimage [TopologicalSpace R] [OrderClosedTo
         fin_cases t <;> [exact hsnd.neg; exact hfst.sub (continuous_const.mul hsnd)]))
   · exact isOpen_empty
 
-/-- On the open star `openStar i`, `chart d i` restricts to a homeomorphism onto the open subset
-`chartImage d i ⊆ R^2`. -/
+/-- On the open star {name (full := TauCeti.LogCalabiYau.CycleConePoint.openStar)}`openStar` $`i`,
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.chart)}`chart` $`d` $`i` restricts to a
+homeomorphism onto the open subset
+{name (full := TauCeti.LogCalabiYau.CycleConePoint.chartImage)}`chartImage` $`d` $`i`
+$`\subseteq R^2`. -/
 noncomputable def chartHomeomorph [TopologicalSpace R] [OrderClosedTopology R] [IsTopologicalRing R]
     (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n) :
     openStar (R := R) i ≃ₜ chartImage (R := R) d i where
@@ -703,8 +764,9 @@ noncomputable def chartHomeomorph [TopologicalSpace R] [OrderClosedTopology R] [
     (p : openStar (R := R) i) : (chartHomeomorph hn d i p).val = chart d i p.val :=
   (rfl)
 
-/-- The inverse chart uses coordinates in `cone (i - 1)` when the first chart coordinate is
-nonnegative, and in `cone i` otherwise. -/
+/-- The inverse chart uses coordinates in {lean}`cone (R := R) (i - 1)` when the first chart
+coordinate is nonnegative, and in {name (full := TauCeti.LogCalabiYau.CycleConePoint.cone)}`cone`
+$`i` otherwise. -/
 @[simp] theorem chartHomeomorph_symm_apply [TopologicalSpace R] [OrderClosedTopology R]
     [IsTopologicalRing R] (hn : 3 ≤ n) (d : ZMod n → ℤ) (i : ZMod n)
     (v : chartImage (R := R) d i) :

@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Boundary.BoundaryFlow.Basic
 import TauCeti.Geometry.Manifold.Boundary.BoundaryFlow.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Boundary.OutwardExistence
 
+set_option doc.verso true
+
 /-!
 # The smooth collar theorem
 
@@ -22,14 +24,14 @@ field. The flow-out is injective on its forward domain and is a local diffeomorp
 zero section. Choose a positive smooth time bound on each boundary fibre so that the flow-out
 remains a local diffeomorphism throughout the collar.
 
-The construction uses `TauCeti.exists_isOutwardPointingField`,
-`TauCeti.injOn_flowOut_boundary`, `TauCeti.isLocalDiffeomorphAt_flowOut_boundary` and
-`TauCeti.exists_contMDiffMap_depth_boundary`.
+The construction uses {name}`TauCeti.exists_isOutwardPointingField`,
+{name}`TauCeti.injOn_flowOut_boundary`, {name}`TauCeti.isLocalDiffeomorphAt_flowOut_boundary` and
+{name}`TauCeti.exists_contMDiffMap_depth_boundary`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 9.25.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, Springer GTM 218, 2nd ed. (2013), Theorem 9.25.
 -/
 
 public noncomputable section
@@ -79,7 +81,7 @@ private theorem exists_flowOut_depth {W : Set (M × ℝ)}
   have hmem := hδU x (t.val 0) ⟨t.property, ht⟩
   exact ⟨hmem.1, by simpa only [normalRay_normalCoord] using hmem.2⟩
 
-/-- **The smooth collar theorem.** A Hausdorff sigma-compact smooth manifold modeled on the
+/-- *The smooth collar theorem.* A Hausdorff sigma-compact smooth manifold modeled on the
 Euclidean half-space has a smooth collar of its whole boundary. This includes compact manifolds
 and second-countable manifolds by local compactness. -/
 theorem nonempty_smoothCollar : Nonempty (SmoothCollar n ∞ M) := by

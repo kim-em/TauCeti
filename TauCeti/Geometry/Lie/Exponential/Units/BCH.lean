@@ -8,14 +8,17 @@ module
 public import TauCeti.Analysis.Normed.Algebra.BCH.Local
 public import TauCeti.Geometry.Lie.Exponential.BCH.Basic
 public import TauCeti.Geometry.Lie.Exponential.Units.Compatibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Baker--Campbell--Hausdorff map for algebra units
 
-For a finite-dimensional real normed algebra `R`, its units `Rˣ` form a Lie group whose Lie
-algebra is canonically linearly equivalent to `R`. This file transports
-`NormedSpace.localBCH R` through that equivalence to obtain a local
-Baker--Campbell--Hausdorff map on the actual Lie algebra of `Rˣ`.
+For a finite-dimensional real normed algebra $`R`, its units $`R^x` form a Lie group whose Lie
+algebra is canonically linearly equivalent to $`R`. This file transports
+{name}`NormedSpace.localBCH` applied to $`R` through that equivalence to obtain a local
+Baker--Campbell--Hausdorff map on the actual Lie algebra of $`R^x`.
 
 The transported germ retains the identity laws and analyticity of the algebra-valued germ. Its
 image under the abstract Lie-group exponential is the product of the two exponentials, giving a
@@ -23,13 +26,13 @@ local group law directly in the derivation model of the Lie algebra.
 
 ## Main declarations
 
-* `TauCeti.unitsLocalBCH`: the transported local BCH germ on the Lie algebra of `Rˣ`.
-* `TauCeti.unitsLocalBCH_map_unitsLieAlgebraEquiv`: its canonical-coordinate equation.
-* `TauCeti.analyticAt_unitsLocalBCH_representative`: analyticity of its representative.
-* `TauCeti.unitsLocalBCH_map_lieExp`: the local exponential product equation.
-* `TauCeti.eq_unitsLocalBCH_of_tendsto_of_map_lieExp_eq`: uniqueness among small germs with the
-  same exponential image.
-* `TauCeti.lieLocalBCH_eq_unitsLocalBCH`: the local BCH germ of the Lie group `Rˣ` is the
+* {forward}`TauCeti.unitsLocalBCH`: the transported local BCH germ on the Lie algebra of $`R^x`.
+* {forward}`TauCeti.unitsLocalBCH_map_unitsLieAlgebraEquiv`: its canonical-coordinate equation.
+* {forward}`TauCeti.analyticAt_unitsLocalBCH_representative`: analyticity of its representative.
+* {forward}`TauCeti.unitsLocalBCH_map_lieExp`: the local exponential product equation.
+* {forward}`TauCeti.eq_unitsLocalBCH_of_tendsto_of_map_lieExp_eq`: uniqueness among small germs with
+  the same exponential image.
+* {forward}`TauCeti.lieLocalBCH_eq_unitsLocalBCH`: the local BCH germ of the Lie group $`R^x` is the
   transported algebra-valued germ.
 -/
 
@@ -49,7 +52,7 @@ local instance : FiniteDimensional ℝ
     (LeftInvariantDerivation (modelWithCornersSelf ℝ R) Rˣ) :=
   finiteDimensional_leftInvariantDerivation BoundarylessManifold.isInteriorPoint
 
-/-- Applying `unitsLieAlgebraEquiv` in both coordinates tends to the origin at the origin. -/
+/-- Applying {name}`unitsLieAlgebraEquiv` in both coordinates tends to the origin at the origin. -/
 theorem tendsto_unitsLieAlgebraCoordinates :
     Tendsto
       (fun p : LeftInvariantDerivation (modelWithCornersSelf ℝ R) Rˣ ×
@@ -70,8 +73,8 @@ theorem tendsto_unitsLieAlgebraCoordinates :
     (e.toContinuousLinearEquiv.continuous.tendsto 0).prodMap_nhds
       (e.toContinuousLinearEquiv.continuous.tendsto 0)
 
-/-- The local Baker--Campbell--Hausdorff germ on the Lie algebra of `Rˣ`, obtained by
-transporting the canonical algebra-valued germ through `unitsLieAlgebraEquiv`. -/
+/-- The local Baker--Campbell--Hausdorff germ on the Lie algebra of $`R^x`, obtained by
+transporting the canonical algebra-valued germ through {name}`unitsLieAlgebraEquiv`. -/
 def unitsLocalBCH :
     Germ (nhds ((0, 0) :
       LeftInvariantDerivation (modelWithCornersSelf ℝ R) Rˣ ×
@@ -84,8 +87,8 @@ def unitsLocalBCH :
       (tendsto_unitsLieAlgebraCoordinates R)).map
     (unitsLieAlgebraEquiv (R := R)).symm
 
-/-- `unitsLocalBCH` is represented by the algebra-valued BCH expression transported back to the
-Lie algebra of `Rˣ`. -/
+/-- {name}`unitsLocalBCH` is represented by the algebra-valued BCH expression transported back to
+the Lie algebra of $`R^x`. -/
 theorem unitsLocalBCH_def :
     unitsLocalBCH R =
       (↑(fun p : LeftInvariantDerivation (modelWithCornersSelf ℝ R) Rˣ ×
@@ -102,8 +105,8 @@ theorem unitsLocalBCH_def :
   -- The named germ equations above leave only the coercion/composition normal form.
   rfl
 
-/-- In the canonical coordinates on the Lie algebra of `Rˣ`, `unitsLocalBCH` is exactly
-`NormedSpace.localBCH R`. -/
+/-- In the canonical coordinates on the Lie algebra of $`R^x`, {name}`unitsLocalBCH` is exactly
+{lean}`NormedSpace.localBCH R`. -/
 @[simp]
 theorem unitsLocalBCH_map_unitsLieAlgebraEquiv :
     (unitsLocalBCH R).map (unitsLieAlgebraEquiv (R := R)) =
@@ -121,14 +124,14 @@ theorem unitsLocalBCH_map_unitsLieAlgebraEquiv :
   rw [hcomp, Germ.map_id]
   rfl
 
-/-- The local Baker--Campbell--Hausdorff germ on the Lie algebra of `Rˣ` takes the value zero at
+/-- The local Baker--Campbell--Hausdorff germ on the Lie algebra of $`R^x` takes the value zero at
 the origin. -/
 @[simp]
 theorem unitsLocalBCH_value : (unitsLocalBCH R).value = 0 := by
   rw [unitsLocalBCH_def, Germ.value_ofFun]
   simp only [map_zero, NormedSpace.exp_zero, mul_one, NormedSpace.log_one, map_zero]
 
-/-- Restricting `unitsLocalBCH` to the first coordinate axis gives the identity germ. -/
+/-- Restricting {name}`unitsLocalBCH` to the first coordinate axis gives the identity germ. -/
 @[simp]
 theorem unitsLocalBCH_sliceLeft :
     (unitsLocalBCH R).sliceLeft =
@@ -145,7 +148,7 @@ theorem unitsLocalBCH_sliceLeft :
   filter_upwards [he.eventually (NormedSpace.eventually_log_exp R)] with X hX
   rw [map_zero, NormedSpace.exp_zero, mul_one, hX, e.symm_apply_apply]
 
-/-- Restricting `unitsLocalBCH` to the second coordinate axis gives the identity germ. -/
+/-- Restricting {name}`unitsLocalBCH` to the second coordinate axis gives the identity germ. -/
 @[simp]
 theorem unitsLocalBCH_sliceRight :
     (unitsLocalBCH R).sliceRight =
@@ -162,7 +165,7 @@ theorem unitsLocalBCH_sliceRight :
   filter_upwards [he.eventually (NormedSpace.eventually_log_exp R)] with Y hY
   rw [map_zero, NormedSpace.exp_zero, one_mul, hY, e.symm_apply_apply]
 
-/-- The representative defining `unitsLocalBCH` is analytic at the origin. -/
+/-- The representative defining {name}`unitsLocalBCH` is analytic at the origin. -/
 theorem analyticAt_unitsLocalBCH_representative :
     AnalyticAt ℝ
       (fun p : LeftInvariantDerivation (modelWithCornersSelf ℝ R) Rˣ ×
@@ -191,15 +194,15 @@ theorem analyticAt_unitsLocalBCH_representative :
   simpa only [Function.comp_def, e, map_zero, NormedSpace.exp_zero, mul_one,
     NormedSpace.log_one] using hs.comp_of_eq hb (by simp)
 
-/-- The local Baker--Campbell--Hausdorff germ on the Lie algebra of `Rˣ` tends to zero at the
+/-- The local Baker--Campbell--Hausdorff germ on the Lie algebra of $`R^x` tends to zero at the
 origin. -/
 theorem unitsLocalBCH_tendsto : (unitsLocalBCH R).Tendsto (nhds 0) := by
   rw [unitsLocalBCH_def, Germ.coe_tendsto]
   simpa only [map_zero, NormedSpace.exp_zero, mul_one, NormedSpace.log_one] using
       (analyticAt_unitsLocalBCH_representative R).continuousAt.tendsto
 
-/-- Applying the abstract Lie-group exponential to `unitsLocalBCH` gives the germ of the product
-of the two exponentials. -/
+/-- Applying the abstract Lie-group exponential to {name}`unitsLocalBCH` gives the germ of the
+product of the two exponentials. -/
 @[simp]
 theorem unitsLocalBCH_map_lieExp :
     (unitsLocalBCH R).map (lieExp (I := modelWithCornersSelf ℝ R) (G := Rˣ)) =
@@ -233,8 +236,8 @@ theorem unitsLocalBCH_map_lieExp :
     LinearEquiv.apply_symm_apply, expUnit_coe, Units.val_mul] using
       congrArg Units.val hp
 
-/-- A germ tending to zero with the same abstract Lie exponential image as `unitsLocalBCH` equals
-`unitsLocalBCH`. -/
+/-- A germ tending to zero with the same abstract Lie exponential image as {name}`unitsLocalBCH`
+equals {name}`unitsLocalBCH`. -/
 theorem eq_unitsLocalBCH_of_tendsto_of_map_lieExp_eq
     (f : Germ (nhds ((0, 0) :
       LeftInvariantDerivation (modelWithCornersSelf ℝ R) Rˣ ×
@@ -286,7 +289,7 @@ theorem eq_unitsLocalBCH_of_tendsto_of_map_lieExp_eq
       filter_upwards [(tendsto_unitsLieAlgebraCoordinates R).eventually hg] with p hp
       simpa only [gR, e, e.symm_apply_apply, e.apply_symm_apply] using congrArg e.symm hp
 
-/-- The local Baker--Campbell--Hausdorff germ of the Lie group `Rˣ` is the Banach-algebra germ
+/-- The local Baker--Campbell--Hausdorff germ of the Lie group $`R^x` is the Banach-algebra germ
 transported to its Lie algebra. -/
 theorem lieLocalBCH_eq_unitsLocalBCH :
     lieLocalBCH (modelWithCornersSelf ℝ R) Rˣ = unitsLocalBCH R :=

@@ -8,22 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Basic
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Smooth
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth collar of the half-space
 
-The half-space `ℍⁿ⁺¹ = {x ∈ ℝⁿ⁺¹ | 0 ≤ x₀}` (`EuclideanHalfSpace (n + 1)`), charted by itself, has
-boundary the hyperplane `{x₀ = 0}`, identified with `ℝⁿ` by deleting the zeroth coordinate
-(`TauCeti.EuclideanHalfSpace.boundaryDiffeomorph`). Through this identification the half-space has
-the smooth collar `(x, t) ↦ x + t e₀`, `t ∈ [0, 1)` (`TauCeti.SmoothCollar.euclideanHalfSpace`,
-`TauCeti.SmoothCollar.coe_euclideanHalfSpace_apply`), read through the product diffeomorphism
-`ℝⁿ × [0, ∞) ≃ ℍⁿ⁺¹` (`TauCeti.EuclideanHalfSpace.collarDiffeomorph`); its image is the open slab
-`{x₀ < 1}` (`TauCeti.SmoothCollar.range_euclideanHalfSpace`).
+The half-space $`\mathbb{H}^{n+1} = \{x \in \mathbb{R}^{n+1} \mid 0 \le x_0\}`
+({forward_lean}`EuclideanHalfSpace (n + 1)`), charted by itself, has boundary the hyperplane
+$`\{x_0 = 0\}`, identified with $`\mathbb{R}^n` by deleting the zeroth coordinate
+({name}`TauCeti.EuclideanHalfSpace.boundaryDiffeomorph`). Through this identification the half-space
+has the smooth collar $`(x, t) \mapsto x + t e_0`, $`t \in [0, 1)`
+({forward}`TauCeti.SmoothCollar.euclideanHalfSpace`,
+{forward}`TauCeti.SmoothCollar.coe_euclideanHalfSpace_apply`), read through the product
+diffeomorphism $`\mathbb{R}^n \times [0, \infty) \simeq \mathbb{H}^{n+1}`
+({name}`TauCeti.EuclideanHalfSpace.collarDiffeomorph`); its image is the open slab $`\{x_0 < 1\}`
+({forward}`TauCeti.SmoothCollar.range_euclideanHalfSpace`).
 
-For `n = 0`, the half-line `[0, ∞)` is its own collar `(0, t) ↦ t`
-(`TauCeti.SmoothCollar.euclideanHalfSpace_zero_apply`); for `n = 1`, the half-plane `[0, ∞) × ℝ`,
-whose boundary `{0} × ℝ` is not compact, has the collar `((0, y), t) ↦ (t, y)`
-(`TauCeti.SmoothCollar.euclideanHalfSpace_one_apply`).
+For $`n = 0`, the half-line $`[0, \infty)` is its own collar $`(0, t) \mapsto t`
+({forward}`TauCeti.SmoothCollar.euclideanHalfSpace_zero_apply`); for $`n = 1`, the half-plane
+$`[0, \infty) \times \mathbb{R}`, whose boundary $`\{0\} \times \mathbb{R}` is not compact, has the
+collar $`((0, y), t) \mapsto (t, y)` ({forward}`TauCeti.SmoothCollar.euclideanHalfSpace_one_apply`).
 -/
 
 public section
@@ -42,9 +48,10 @@ namespace SmoothCollar
 
 variable (n : ℕ) (k : WithTop ℕ∞)
 
-/-- **The smooth collar of the half-space** `(x, t) ↦ x + t e₀`, `t ∈ [0, 1)`
-(`TauCeti.SmoothCollar.coe_euclideanHalfSpace_apply`): the product diffeomorphism
-`ℝⁿ × [0, ∞) ≃ ℍⁿ⁺¹` after the identification `∂ℍⁿ⁺¹ ≃ ℝⁿ`. -/
+/-- *The smooth collar of the half-space* $`(x, t) \mapsto x + t e_0`, $`t \in [0, 1)`
+({forward}`TauCeti.SmoothCollar.coe_euclideanHalfSpace_apply`): the product diffeomorphism
+$`\mathbb{R}^n \times [0, \infty) \simeq \mathbb{H}^{n+1}` after the identification
+$`\partial\mathbb{H}^{n+1} \simeq \mathbb{R}^n`. -/
 def euclideanHalfSpace : SmoothCollar n k (EuclideanHalfSpace (n + 1)) where
   toFun p := collarDiffeomorph n (boundaryDiffeomorph k p.1, (p.2 : EuclideanHalfSpace 1))
   isLocalDiffeomorph' p :=
@@ -61,15 +68,16 @@ def euclideanHalfSpace : SmoothCollar n k (EuclideanHalfSpace (n + 1)) where
 
 variable {n k}
 
-/-- The collar of the half-space is the product diffeomorphism `ℝⁿ × [0, ∞) ≃ ℍⁿ⁺¹` read through
-the identification `∂ℍⁿ⁺¹ ≃ ℝⁿ`. -/
+/-- The collar of the half-space is the product diffeomorphism
+$`\mathbb{R}^n \times [0, \infty) \simeq \mathbb{H}^{n+1}` read through the identification
+$`\partial\mathbb{H}^{n+1} \simeq \mathbb{R}^n`. -/
 theorem euclideanHalfSpace_apply
     (p : (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1)) × normalIioOpens 1) :
     euclideanHalfSpace n k p =
       collarDiffeomorph (k := k) n (boundaryDiffeomorph k p.1, (p.2 : EuclideanHalfSpace 1)) :=
   (rfl)
 
-/-- The collar of the half-space is `(x, t) ↦ x + t e₀`. -/
+/-- The collar of the half-space is $`(x, t) \mapsto x + t e_0`. -/
 @[simp]
 theorem coe_euclideanHalfSpace_apply
     (p : (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1)) × normalIioOpens 1) :
@@ -79,7 +87,7 @@ theorem coe_euclideanHalfSpace_apply
   ext i
   refine Fin.cases ?_ (fun i ↦ ?_) i <;> simp [euclideanHalfSpace_apply]
 
-/-- The image of the collar of the half-space is the open slab `{x₀ < 1}`. -/
+/-- The image of the collar of the half-space is the open slab $`\{x_0 < 1\}`. -/
 @[simp]
 theorem range_euclideanHalfSpace :
     range (euclideanHalfSpace n k) = {x : EuclideanHalfSpace (n + 1) | x.val 0 < 1} := by
@@ -98,8 +106,8 @@ theorem range_euclideanHalfSpace :
       Prod.mk.eta]
     exact (collarDiffeomorph n).apply_symm_apply x
 
-/-- **The half-line is its own collar.** For `n = 0`, the collar of `[0, ∞) = ℍ¹` is
-`(0, t) ↦ t`. -/
+/-- *The half-line is its own collar.* For $`n = 0`, the collar of $`[0, \infty) = \mathbb{H}^1` is
+$`(0, t) \mapsto t`. -/
 theorem euclideanHalfSpace_zero_apply
     (p : (𝓡∂ (0 + 1)).boundary (EuclideanHalfSpace (0 + 1)) × normalIioOpens 1) :
     euclideanHalfSpace 0 k p = (p.2 : EuclideanHalfSpace 1) := by
@@ -109,9 +117,10 @@ theorem euclideanHalfSpace_zero_apply
   fin_cases i
   simp
 
-/-- **The collar of the half-plane.** For `n = 1`, the collar of the half-plane
-`[0, ∞) × ℝ = ℍ²` is `((0, y), t) ↦ (t, y)`: the zeroth coordinate of `c((0, y), t)` is `t` and its
-first is `y`. The boundary `{0} × ℝ` of the half-plane is not compact. -/
+/-- *The collar of the half-plane.* For $`n = 1`, the collar of the half-plane
+$`[0, \infty) \times \mathbb{R} = \mathbb{H}^2` is $`((0, y), t) \mapsto (t, y)`: the zeroth
+coordinate of $`c((0, y), t)` is $`t` and its first is $`y`. The boundary $`\{0\} \times \mathbb{R}`
+of the half-plane is not compact. -/
 theorem euclideanHalfSpace_one_apply
     (p : (𝓡∂ (1 + 1)).boundary (EuclideanHalfSpace (1 + 1)) × normalIioOpens 1) :
     (euclideanHalfSpace 1 k p).val 0 = (p.2 : EuclideanHalfSpace 1).val 0 ∧

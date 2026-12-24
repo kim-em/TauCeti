@@ -15,53 +15,61 @@ import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.Geometry.Manifold.TubularNeighborhood.NearestPoint
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nearest-point retraction onto a closed subgroup of the unitary group
 
-Let `G` be a closed subgroup of `U(n) = Matrix.unitaryGroup n 𝕜` (over `ℝ` or `ℂ`), viewed as a
-compact subset of the real inner product space of `n × n` matrices with the Frobenius inner
-product. This file constructs the nearest-point retraction `π_G` onto `G`
-(`ClosedSubgroup.matrixNearestPoint`): a chosen point of `G` nearest to a matrix `M`. By the
-closed-subgroup theorem `G` is a compact embedded submanifold of the matrices, so the tubular
-neighbourhood theorem `TauCeti.exists_isOpenEmbedding_normalTube` and the smoothness of the
-nearest-point map `TauCeti.exists_contMDiffOn_nearestPoint_retraction` apply. They give `ε > 0`
-such that on the neighbourhood `𝒰 = {M : dist(M, G) < ε}`
-(`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`)
+Let $`G` be a closed subgroup of $`U(n)` =
+{forward_lean (ns := ClosedSubgroup)}`Matrix.unitaryGroup n 𝕜` (over $`\mathbb{R}` or
+$`\mathbb{C}`), viewed as a compact subset of the real inner product space of $`n \times n` matrices
+with the Frobenius inner product. This file constructs the nearest-point retraction $`\pi_G` onto
+$`G` ({forward}`ClosedSubgroup.matrixNearestPoint`): a chosen point of $`G` nearest to a matrix
+$`M`. By the closed-subgroup theorem $`G` is a compact embedded submanifold of the matrices, so the
+tubular neighbourhood theorem {name}`TauCeti.exists_isOpenEmbedding_normalTube` and the smoothness
+of the nearest-point map {name}`TauCeti.exists_contMDiffOn_nearestPoint_retraction` apply. They give
+$`\varepsilon > 0` such that on the neighbourhood
+$`\mathcal{U} = \{M : \operatorname{dist}(M, G) < \varepsilon\}`
+({forward}`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`)
 
-* the nearest point of `G` to `M` is unique,
-* `π_G` is smooth, and
-* `π_G (g + v) = g` for every `g ∈ G` and every `v` orthogonal to the tangent space `g 𝔤` of `G`
-  at `g` with `‖v‖ < ε`.
+* the nearest point of $`G` to $`M` is unique,
+* $`\pi_G` is smooth, and
+* $`\pi_G (g + v) = g` for every $`g \in G` and every $`v` orthogonal to the tangent space
+  $`g \mathfrak{g}` of $`G` at $`g` with $`\|v\| < \varepsilon`.
 
-The last property uses that the image of the differential of the inclusion of `G` lies in the
-tangent cone of `G`, which is `g 𝔤` (`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`), so a
-vector orthogonal to `g 𝔤` is normal in the sense of the tubular neighbourhood theorem.
+The last property uses that the image of the differential of the inclusion of $`G` lies in the
+tangent cone of $`G`, which is $`g \mathfrak{g}`
+({name}`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`), so a vector orthogonal to
+$`g \mathfrak{g}` is normal in the sense of the tubular neighbourhood theorem.
 
-It follows (`ClosedSubgroup.fderiv_matrixNearestPoint`) that the derivative of `π_G` at `g ∈ G` is
-the orthogonal projection onto `g 𝔤`: `π_G` is the identity on `G`, and constant along short
-segments normal to `g 𝔤`, which is what `ClosedSubgroup.fderiv_eq_starProjection_matrixTangentSpace`
-needs. For every matrix `M`, the residual `M - π_G M` is orthogonal to the tangent space of `G` at
-`π_G M` (`ClosedSubgroup.inner_sub_matrixNearestPoint_eq_zero`). For `G = U(n)` the derivative at
-`1` is the skew-Hermitian part `H ↦ (H - Hᴴ) / 2`
-(`ClosedSubgroup.fderiv_matrixNearestPoint_one_of_forall_mem`), and for a countable `G`, such as
-the finite group `{±1}`, it vanishes
-(`ClosedSubgroup.fderiv_matrixNearestPoint_eq_zero_of_countable`).
+It follows ({forward}`ClosedSubgroup.fderiv_matrixNearestPoint`) that the derivative of $`\pi_G` at
+$`g \in G` is the orthogonal projection onto $`g \mathfrak{g}`: $`\pi_G` is the identity on $`G`,
+and constant along short segments normal to $`g \mathfrak{g}`, which is what
+{name}`ClosedSubgroup.fderiv_eq_starProjection_matrixTangentSpace` needs. For every matrix $`M`, the
+residual $`M - \pi_G M` is orthogonal to the tangent space of $`G` at $`\pi_G M`
+({forward}`ClosedSubgroup.inner_sub_matrixNearestPoint_eq_zero`). For $`G = U(n)` the derivative at
+$`1` is the skew-Hermitian part $`H \mapsto (H - H^{\mathsf{H}}) / 2`
+({forward}`ClosedSubgroup.fderiv_matrixNearestPoint_one_of_forall_mem`), and for a countable $`G`,
+such as the finite group $`\{\pm 1\}`, it vanishes
+({forward}`ClosedSubgroup.fderiv_matrixNearestPoint_eq_zero_of_countable`).
 
-Every point of `G` has Frobenius norm `√(card n)`, so every point of `G` is a nearest point of `G`
-to `0`. Hence, as soon as `G` is not the trivial group, `0` has no unique nearest point and lies
-outside `𝒰` (`ClosedSubgroup.zero_notMem_thickening_image_coe_matrix`).
+Every point of $`G` has Frobenius norm $`\sqrt{\operatorname{card} n}`, so every point of $`G` is a
+nearest point of $`G` to $`0`. Hence, as soon as $`G` is not the trivial group, $`0` has no unique
+nearest point and lies outside $`\mathcal{U}`
+({forward}`ClosedSubgroup.zero_notMem_thickening_image_coe_matrix`).
 
-The manifold structure on `G` comes from the closed-subgroup theorem applied to `G` as a closed
+The manifold structure on $`G` comes from the closed-subgroup theorem applied to $`G` as a closed
 subgroup of the units of the matrices, normed by the Frobenius norm. The Frobenius norm is a scoped
-instance; this file opens `Matrix.Norms.Frobenius`.
+instance; this file runs {lit}`open scoped Matrix.Norms.Frobenius`.
 
 ## References
 
 * S.-J. Oh and D. Tataru, *The hyperbolic Yang–Mills equation for connections in an arbitrary
   topological class*, Comm. Math. Phys. 365 (2019), arXiv:1709.08604 (the nearest-point
-  projection onto `G`).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+  projection onto $`G`).
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), Theorem 6.24.
 -/
 
@@ -81,31 +89,32 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
 open scoped Matrix.Norms.Frobenius
 
-/-- Some point of the compact set `G` is nearest to `M`. -/
+/-- Some point of the compact set {lean}`G` is nearest to {lean}`M`. -/
 private theorem exists_isMinOn_dist (M : Matrix n n 𝕜) :
     ∃ A ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G,
       IsMinOn (dist M) (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) A :=
   G.isCompact_image_coe_matrix.exists_isMinOn ⟨1, 1, G.one_mem, rfl⟩
     (continuous_const.dist continuous_id (f := fun _ ↦ M)).continuousOn
 
-/-- The **nearest-point retraction** `π_G` onto a closed subgroup `G` of `U(n)`: a chosen point of
-`G` nearest to `M` for the Frobenius distance. On a neighbourhood of `G` this nearest point is
-unique and depends smoothly on `M` (`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`). -/
+/-- The *nearest-point retraction* $`\pi_G` onto a closed subgroup {lean}`G` of $`U(n)`: a chosen
+point of {lean}`G` nearest to {lean}`M` for the Frobenius distance. On a neighbourhood of {lean}`G`
+this nearest point is unique and depends smoothly on {lean}`M`
+({forward}`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`). -/
 def matrixNearestPoint (M : Matrix n n 𝕜) : Matrix n n 𝕜 :=
   (G.exists_isMinOn_dist M).choose
 
-/-- `π_G M` lies in `G`. -/
+/-- $`\pi_G M` lies in {lean}`G`. -/
 theorem matrixNearestPoint_mem (M : Matrix n n 𝕜) :
     G.matrixNearestPoint M ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G :=
   (G.exists_isMinOn_dist M).choose_spec.1
 
-/-- `π_G M` is a point of `G` nearest to `M`. -/
+/-- $`\pi_G M` is a point of {lean}`G` nearest to {lean}`M`. -/
 theorem isMinOn_matrixNearestPoint (M : Matrix n n 𝕜) :
     IsMinOn (dist M) (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
       (G.matrixNearestPoint M) :=
   (G.exists_isMinOn_dist M).choose_spec.2
 
-/-- `π_G` is the identity on `G`. -/
+/-- $`\pi_G` is the identity on {lean}`G`. -/
 @[simp]
 theorem matrixNearestPoint_coe {g : Matrix.unitaryGroup n 𝕜} (hg : g ∈ G) :
     G.matrixNearestPoint g = g := by
@@ -116,11 +125,11 @@ theorem matrixNearestPoint_coe {g : Matrix.unitaryGroup n 𝕜} (hg : g ∈ G) :
 
 section Manifold
 
-/-- The topology of the Frobenius norm on matrices (`Matrix.frobeniusTopologicalSpace`), selected
-so that the units of the Frobenius normed algebra receive their charts. It is private so that, under
-the module system, only the private declarations of this section see it: the statement of
-`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`, including the type of `G`, keeps the
-entrywise topology on matrices. -/
+/-- The topology of the Frobenius norm on matrices ({name}`Matrix.frobeniusTopologicalSpace`),
+selected so that the units of the Frobenius normed algebra receive their charts. It is private so
+that, under the module system, only the private declarations of this section see it: the statement
+of {forward}`ClosedSubgroup.exists_pos_contDiffOn_matrixNearestPoint`, including the type of $`G`,
+keeps the entrywise topology on matrices. -/
 private abbrev frobeniusTopologicalSpace : TopologicalSpace (Matrix n n 𝕜) :=
   Matrix.frobeniusTopologicalSpace n n 𝕜
 
@@ -131,11 +140,11 @@ private theorem isCompact_toGL : IsCompact (G.toGL : Set (Matrix n n 𝕜)ˣ) :=
     rw [show frobeniusTopologicalSpace = _ from Matrix.frobeniusTopologicalSpace_eq n n 𝕜]
     exact Unitary.continuous_toUnits
 
-/-- The inclusion of the units of `G` into the matrices. -/
+/-- The inclusion of the units of {lean}`G` into the matrices. -/
 private def coeUnits (k : G.toGL) : Matrix n n 𝕜 :=
   ((k : (Matrix n n 𝕜)ˣ) : Matrix n n 𝕜)
 
-/-- A point of `G`, as a point of the units of `G`. -/
+/-- A point of {lean}`G`, as a point of the units of {lean}`G`. -/
 private def toGLPoint (g : G) : G.toGL :=
   ⟨Unitary.toUnits g, toUnits_mem_toGL g.property⟩
 
@@ -155,7 +164,7 @@ private theorem range_coeUnits :
 private theorem injective_coeUnits : Injective G.coeUnits :=
   fun _ _ h ↦ Subtype.ext (Units.ext h)
 
-/-- The closed-subgroup charts on `G`, as a subgroup of the units of the matrices. -/
+/-- The closed-subgroup charts on {lean}`G`, as a subgroup of the units of the matrices. -/
 private def chartData : TauCeti.Lie.EmbeddedLieSubgroupData 𝓘(ℝ, Matrix n n 𝕜) G.toGL
     (TauCeti.Lie.lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) G.toGL).toSubmodule :=
   TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed G.isCompact_toGL.isClosed
@@ -178,8 +187,9 @@ private theorem contMDiff_coeUnits :
       G.toGL).toSubmodule) 𝓘(ℝ, Matrix n n 𝕜) ∞ G.coeUnits :=
   (Units.contMDiff_val (𝕜 := ℝ)).comp G.chartData.contMDiff_subtypeVal
 
-/-- A vector orthogonal to the tangent space `g 𝔤` of `G` is normal to the inclusion of `G` at
-`g`: the differential of the inclusion takes values in the tangent cone of `G`, which is `g 𝔤`. -/
+/-- A vector orthogonal to the tangent space $`g \mathfrak{g}` of {lean}`G` is normal to the
+inclusion of {lean}`G` at {lean}`g`: the differential of the inclusion takes values in the tangent
+cone of {lean}`G`, which is $`g \mathfrak{g}`. -/
 private theorem mem_normalSubspace_of_mem_orthogonal (g : G) {v : Matrix n n 𝕜}
     (hv : v ∈ (G.matrixTangentSpace g)ᗮ) :
     v ∈ TauCeti.normalSubspace 𝓘(ℝ, (TauCeti.Lie.lieSubalgebraOfSubgroup
@@ -203,10 +213,11 @@ private theorem mem_normalSubspace_of_mem_orthogonal (g : G) {v : Matrix n n �
   exact TauCeti.mem_normalSubspace_iff.mpr fun u ↦
     Submodule.inner_left_of_mem_orthogonal (htan u) hv
 
-/-- **The nearest-point retraction onto `G`.** There is `ε > 0` such that, on the neighbourhood
-`𝒰 = {M : dist(M, G) < ε}` of `G`, the retraction `π_G` is smooth, `π_G M` is the unique point of
-`G` nearest to `M`, and `π_G (g + v) = g` for every `g ∈ G` and every `v` orthogonal to the tangent
-space `g 𝔤` of `G` at `g` with `‖v‖ < ε`. -/
+/-- *The nearest-point retraction onto {lean}`G`.* There is $`\varepsilon > 0` such that, on the
+neighbourhood $`\mathcal{U} = \{M : \operatorname{dist}(M, G) < \varepsilon\}` of {lean}`G`, the
+retraction $`\pi_G` is smooth, $`\pi_G M` is the unique point of {lean}`G` nearest to $`M`, and
+$`\pi_G (g + v) = g` for every $`g \in G` and every $`v` orthogonal to the tangent space
+$`g \mathfrak{g}` of {lean}`G` at $`g` with $`\|v\| < \varepsilon`. -/
 theorem exists_pos_contDiffOn_matrixNearestPoint :
     ∃ ε > 0, ContDiffOn ℝ ∞ G.matrixNearestPoint
         (thickening ε (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)) ∧
@@ -253,8 +264,8 @@ theorem exists_pos_contDiffOn_matrixNearestPoint :
 
 end Manifold
 
-/-- **The derivative of `π_G` on `G`.** At `g ∈ G`, the derivative of the nearest-point
-retraction is the orthogonal projection onto the tangent space `g 𝔤`. -/
+/-- *The derivative of $`\pi_G` on {lean}`G`.* At $`g \in G`, the derivative of the nearest-point
+retraction is the orthogonal projection onto the tangent space $`g \mathfrak{g}`. -/
 theorem fderiv_matrixNearestPoint (g : G) :
     fderiv ℝ G.matrixNearestPoint g = (G.matrixTangentSpace g).starProjection := by
   obtain ⟨ε, hε, hsmooth, -, hnormal⟩ := G.exists_pos_contDiffOn_matrixNearestPoint
@@ -270,8 +281,8 @@ theorem fderiv_matrixNearestPoint (g : G) :
   filter_upwards [hlim.eventually (gt_mem_nhds hε)] with t ht
   exact hnormal g _ (Submodule.smul_mem _ t hv) ((norm_smul t v).trans_lt ht)
 
-/-- **The residual of `π_G` is normal to `G`.** For every matrix `M`, `M - π_G M` is orthogonal to
-the tangent space `g 𝔤` of `G` at `g = π_G M`. -/
+/-- *The residual of $`\pi_G` is normal to {lean}`G`.* For every matrix {lean}`M`, $`M - \pi_G M` is
+orthogonal to the tangent space $`g \mathfrak{g}` of {lean}`G` at $`g = \pi_G M`. -/
 theorem inner_sub_matrixNearestPoint_eq_zero (M : Matrix n n 𝕜) {g : G}
     (hg : G.matrixNearestPoint M = g) {V : Matrix n n 𝕜} (hV : V ∈ G.matrixTangentSpace g) :
     ⟪M - G.matrixNearestPoint M, V⟫_ℝ = 0 := by
@@ -280,9 +291,10 @@ theorem inner_sub_matrixNearestPoint_eq_zero (M : Matrix n n 𝕜) {g : G}
 
 variable {G}
 
-/-- **The derivative of `π_{U(n)}` at `1`.** For `G = U(n)`, the derivative of the nearest-point
-retraction at `1` is the skew-Hermitian part `H ↦ (H - Hᴴ) / 2`, the orthogonal projection onto the
-Lie algebra of skew-Hermitian matrices. For `n = 1` and `𝕜 = ℂ` this is `a + i b ↦ i b`. -/
+/-- *The derivative of $`\pi_{U(n)}` at $`1`.* For $`G = U(n)`, the derivative of the nearest-point
+retraction at $`1` is the skew-Hermitian part $`H \mapsto (H - H^{\mathsf{H}}) / 2`, the orthogonal
+projection onto the Lie algebra of skew-Hermitian matrices. For $`n = 1` and
+$`\mathbb{k} = \mathbb{C}` this is $`a + i b \mapsto i b`. -/
 theorem fderiv_matrixNearestPoint_one_of_forall_mem (hG : ∀ g, g ∈ G) (H : Matrix n n 𝕜) :
     fderiv ℝ G.matrixNearestPoint 1 H = (2⁻¹ : ℝ) • (H - Hᴴ) := by
   have h1 : (((1 : G) : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜) = 1 := by simp
@@ -299,9 +311,9 @@ theorem fderiv_matrixNearestPoint_one_of_forall_mem (hG : ∀ g, g ∈ G) (H : M
     Matrix.conjTranspose_conjTranspose, star_trivial]
   module
 
-/-- **The derivative of `π_G` for a countable `G`.** If `G` is countable, for instance finite such
-as `{±1}`, its Lie algebra is `0`, so the derivative of the nearest-point retraction at every
-`g ∈ G` is `0`, the projection onto the zero space. -/
+/-- *The derivative of $`\pi_G` for a countable {lean}`G`.* If {lean}`G` is countable, for instance
+finite such as $`\{\pm 1\}`, its Lie algebra is $`0`, so the derivative of the nearest-point
+retraction at every $`g \in G` is $`0`, the projection onto the zero space. -/
 theorem fderiv_matrixNearestPoint_eq_zero_of_countable
     (hG : (G : Set (Matrix.unitaryGroup n 𝕜)).Countable) (g : G) :
     fderiv ℝ G.matrixNearestPoint g = 0 := by
@@ -319,10 +331,10 @@ theorem fderiv_matrixNearestPoint_eq_zero_of_countable
     DFunLike.congr_fun (G.fderiv_matrixNearestPoint g) H
   rw [h, hbot, Submodule.starProjection_bot, zero_apply, zero_apply]
 
-/-- **`0` lies outside `𝒰` for a nontrivial `G`.** Every point of `G` has Frobenius norm
-`√(card n)`, so every point of `G` is a nearest point to `0`. If nearest points are unique on the
-`ε`-neighbourhood of `G` and `G` has a point other than `1`, then `0` is not in that
-neighbourhood. -/
+/-- *$`0` lies outside $`\mathcal{U}` for a nontrivial {lean}`G`.* Every point of {lean}`G` has
+Frobenius norm $`\sqrt{\operatorname{card} n}`, so every point of {lean}`G` is a nearest point to
+$`0`. If nearest points are unique on the {lean}`ε`-neighbourhood of {lean}`G` and {lean}`G` has a
+point other than $`1`, then $`0` is not in that neighbourhood. -/
 theorem zero_notMem_thickening_image_coe_matrix {ε : ℝ}
     (huniq : ∀ M ∈ thickening ε (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G),
       ∀ A ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G,

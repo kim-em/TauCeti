@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Algebra.Lie.BCHGroup
 public import TauCeti.Geometry.Lie.Exponential.BCH.Commutator.ProductFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent bracket of a two-step BCH group
 
-Let `L` be a real Lie algebra of nilpotency class at most two. Suppose its algebraic
+Let $`L` be a real Lie algebra of nilpotency class at most two. Suppose its algebraic
 BCH group carries a finite-dimensional real Lie group structure. If a linear map identifies
-the two exponentials near zero on each line in `L`, it preserves brackets
-(`TauCeti.BCHGroup.map_lie_of_lieExp_eq_exp`).
+the two exponentials near zero on each line in $`L`, it preserves brackets
+({forward}`TauCeti.BCHGroup.map_lie_of_lieExp_eq_exp`).
 
-The group structure comes from the rational Lie algebra obtained by restricting scalars.
-The identity `TauCeti.BCHGroup.commutatorElement_exp_exp` gives an exact
-commutator at time `s * t`, so `LeftInvariantDerivation.lie_eq_of_commutatorElement_lieExp_smul`
-identifies its generator. The Lie group structure and the exponential comparison are inputs.
+The group structure comes from the rational Lie algebra obtained by restricting scalars. The
+identity {name}`TauCeti.BCHGroup.commutatorElement_exp_exp` gives an exact commutator at time
+$`s \cdot t`, so {name}`LeftInvariantDerivation.lie_eq_of_commutatorElement_lieExp_smul` identifies
+its generator. The Lie group structure and the exponential comparison are inputs.
 -/
 
 public section

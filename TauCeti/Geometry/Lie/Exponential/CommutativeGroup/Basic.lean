@@ -14,56 +14,62 @@ public import TauCeti.Algebra.Group.AddSubgroup.ToIntSubmodule
 import TauCeti.Topology.Algebra.Module.CompactQuotient
 import Mathlib.Topology.Algebra.Group.Neighborhood
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential map of a commutative Lie group
 
-For a commutative finite-dimensional real Lie group `G` the exponential map `lieExp : 𝔤 → G` is a
-homomorphism from the additive group of the Lie algebra. Its image is the identity component of
-`G`; when `G` is preconnected, `lieExp` is surjective. Its kernel is a discrete subgroup of `𝔤`.
+For a commutative finite-dimensional real Lie group $`G` the exponential map
+$`\operatorname{lieExp} : \mathfrak{g} \to G` is a homomorphism from the additive group of the Lie
+algebra. Its image is the identity component of $`G`; when $`G` is preconnected, {name}`lieExp` is
+surjective. Its kernel is a discrete subgroup of $`\mathfrak{g}`.
 
-The exponential of a commutative `G` is moreover an open map, so for a preconnected `G` it
-identifies `G` with the quotient of `𝔤` by the kernel as topological groups. When `G` is compact
-the quotient of `𝔤` by the kernel is the identity component, hence compact, so the kernel spans
-`𝔤` and is a lattice of full rank: a compact connected commutative Lie group is the quotient of
-its Lie algebra by a lattice.
+The exponential of a commutative $`G` is moreover an open map, so for a preconnected $`G` it
+identifies $`G` with the quotient of $`\mathfrak{g}` by the kernel as topological groups. When $`G`
+is compact the quotient of $`\mathfrak{g}` by the kernel is the identity component, hence compact,
+so the kernel spans $`\mathfrak{g}` and is a lattice of full rank: a compact connected commutative
+Lie group is the quotient of its Lie algebra by a lattice.
 
 ## Main results
 
-* `TauCeti.lieExp_add`: the exponential of a commutative Lie group is a homomorphism.
-* `GroupLieAlgebra.mulInvariantExp_add`: so is its tangent-space exponential.
-* `TauCeti.lieExpAddMonoidHom`: that homomorphism, bundled.
-* `TauCeti.range_lieExp`: the exponential image is the identity component.
-* `TauCeti.lieExp_surjective_of_preconnectedSpace`: the exponential of a preconnected
+* {forward}`TauCeti.lieExp_add`: the exponential of a commutative Lie group is a homomorphism.
+* {forward}`GroupLieAlgebra.mulInvariantExp_add`: so is its tangent-space exponential.
+* {forward}`TauCeti.lieExpAddMonoidHom`: that homomorphism, bundled.
+* {forward}`TauCeti.range_lieExp`: the exponential image is the identity component.
+* {forward}`TauCeti.lieExp_surjective_of_preconnectedSpace`: the exponential of a preconnected
   commutative Lie group is surjective.
-* `TauCeti.lieExpLattice`: the kernel `Λ` of the exponential, as a `ℤ`-submodule of the Lie
-  algebra.
-* `TauCeti.discreteTopology_ker_lieExpAddMonoidHom`: the kernel of the exponential is discrete.
-* `TauCeti.finite_lieExpLattice`: the exponential lattice is a finitely generated `ℤ`-module.
-* `TauCeti.finite_ker_lieExpAddMonoidHom`, `TauCeti.free_ker_lieExpAddMonoidHom`: so is the kernel
-  of the exponential, and it is free.
-* `TauCeti.isOpenMap_lieExpAddMonoidHom` and `TauCeti.isOpenMap_lieExp`: the exponential of a
-  commutative Lie group is an open map.
-* `TauCeti.lieExpAddMonoidHom_surjective_of_preconnectedSpace`: the exponential homomorphism of
-  a preconnected commutative Lie group is surjective.
-* `TauCeti.lieExpQuotientKerContinuousAddEquiv`: a preconnected commutative Lie group is the
-  quotient of its Lie algebra by the kernel of the exponential, as topological groups.
-* `TauCeti.lieExpLift`: a continuous homomorphism out of the Lie algebra of a preconnected
+* {forward}`TauCeti.lieExpLattice`: the kernel $`\Lambda` of the exponential, as a
+  $`\mathbb{Z}`-submodule of the Lie algebra.
+* {forward}`TauCeti.discreteTopology_ker_lieExpAddMonoidHom`: the kernel of the exponential is
+  discrete.
+* {forward}`TauCeti.finite_lieExpLattice`: the exponential lattice is a finitely generated
+  $`\mathbb{Z}`-module.
+* {forward}`TauCeti.finite_ker_lieExpAddMonoidHom`, {forward}`TauCeti.free_ker_lieExpAddMonoidHom`:
+  so is the kernel of the exponential, and it is free.
+* {forward}`TauCeti.isOpenMap_lieExpAddMonoidHom` and {forward}`TauCeti.isOpenMap_lieExp`: the
+  exponential of a commutative Lie group is an open map.
+* {forward}`TauCeti.lieExpAddMonoidHom_surjective_of_preconnectedSpace`: the exponential
+  homomorphism of a preconnected commutative Lie group is surjective.
+* {forward}`TauCeti.lieExpQuotientKerContinuousAddEquiv`: a preconnected commutative Lie group is
+  the quotient of its Lie algebra by the kernel of the exponential, as topological groups.
+* {forward}`TauCeti.lieExpLift`: a continuous homomorphism out of the Lie algebra of a preconnected
   commutative Lie group that vanishes on the kernel of the exponential descends to the group.
-* `TauCeti.compactSpace_quotient_ker_lieExpAddMonoidHom`: for a compact commutative Lie group
-  the quotient of the Lie algebra by the kernel of the exponential is compact.
-* `TauCeti.span_ker_lieExpAddMonoidHom_eq_top`, `TauCeti.isZLattice_lieExpLattice` and
-  `TauCeti.finrank_lieExpLattice`: for a compact commutative Lie group the kernel of the
-  exponential is a lattice of full rank in the Lie algebra; `TauCeti.finrank_ker_lieExpAddMonoidHom`
-  is the rank of the kernel itself.
+* {forward}`TauCeti.compactSpace_quotient_ker_lieExpAddMonoidHom`: for a compact commutative Lie
+  group the quotient of the Lie algebra by the kernel of the exponential is compact.
+* {forward}`TauCeti.span_ker_lieExpAddMonoidHom_eq_top`, {forward}`TauCeti.isZLattice_lieExpLattice`
+  and {forward}`TauCeti.finrank_lieExpLattice`: for a compact commutative Lie group the kernel of
+  the exponential is a lattice of full rank in the Lie algebra;
+  {forward}`TauCeti.finrank_ker_lieExpAddMonoidHom` is the rank of the kernel itself.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 20
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 20
   (The Exponential Map), § One-Parameter Subgroups and the Exponential Map.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map), Theorem (3.6) and Lemma (3.8).
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori), Proposition 15.3.
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori), Proposition 15.3.
 -/
 
 public section
@@ -84,14 +90,14 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable [IsMulCommutative G]
 
-/-- **The exponential of a commutative Lie group is a homomorphism** from the additive group of
+/-- *The exponential of a commutative Lie group is a homomorphism* from the additive group of
 the Lie algebra. -/
 @[simp]
 theorem lieExp_add (X Y : LeftInvariantDerivation I G) :
     lieExp (X + Y) = lieExp X * lieExp Y :=
   lieExp_add_of_commute (I := I) (G := G) fun _ => mul_comm' _ _
 
-/-- **The tangent-space exponential of a commutative Lie group is a homomorphism** from the
+/-- *The tangent-space exponential of a commutative Lie group is a homomorphism* from the
 additive group of the tangent space at the identity. -/
 @[simp]
 theorem _root_.GroupLieAlgebra.mulInvariantExp_add (v w : GroupLieAlgebra I G) :
@@ -115,7 +121,7 @@ theorem lieExpAddMonoidHom_apply (X : LeftInvariantDerivation I G) :
   rw [lieExpAddMonoidHom]
   rfl
 
-/-- The exponential homomorphism is the exponential, viewed as a map into `Additive G`. -/
+/-- The exponential homomorphism is the exponential, viewed as a map into {lean}`Additive G`. -/
 theorem coe_lieExpAddMonoidHom :
     ⇑(lieExpAddMonoidHom (I := I) (G := G)) = Additive.ofMul ∘ lieExp (I := I) :=
   funext fun X => lieExpAddMonoidHom_apply X
@@ -127,8 +133,8 @@ theorem mem_ker_lieExpAddMonoidHom {X : LeftInvariantDerivation I G} :
   -- `lieExpAddMonoidHom_apply` and `ofMul_eq_zero`, so the simpNF linter rejects the attribute.
   rw [AddMonoidHom.mem_ker, lieExpAddMonoidHom_apply, ofMul_eq_zero]
 
-/-- The exponential lattice `Λ = ker exp` of a commutative Lie group, as a `ℤ`-submodule of the
-Lie algebra. -/
+/-- The exponential lattice $`\Lambda = \ker \exp` of a commutative Lie group, as a
+$`\mathbb{Z}`-submodule of the Lie algebra. -/
 abbrev lieExpLattice : Submodule ℤ (LeftInvariantDerivation I G) :=
   (lieExpAddMonoidHom (I := I) (G := G)).ker.toIntSubmodule
 
@@ -137,7 +143,7 @@ theorem mem_lieExpLattice {X : LeftInvariantDerivation I G} :
     X ∈ lieExpLattice (I := I) (G := G) ↔ lieExp X = 1 :=
   mem_ker_lieExpAddMonoidHom
 
-/-- **The kernel of the exponential of a commutative Lie group is a discrete subgroup** of the
+/-- *The kernel of the exponential of a commutative Lie group is a discrete subgroup* of the
 Lie algebra. -/
 instance discreteTopology_ker_lieExpAddMonoidHom :
     DiscreteTopology (lieExpAddMonoidHom (I := I) (G := G)).ker := by
@@ -161,7 +167,7 @@ theorem continuous_lieExpAddMonoidHom : Continuous (lieExpAddMonoidHom (I := I) 
 
 variable [IsTopologicalGroup G]
 
-/-- **The exponential homomorphism of a commutative Lie group is an open map.** -/
+/-- *The exponential homomorphism of a commutative Lie group is an open map.* -/
 theorem isOpenMap_lieExpAddMonoidHom : IsOpenMap (lieExpAddMonoidHom (I := I) (G := G)) := by
   -- A homomorphism of topological groups is open as soon as it is open at the identity, and near
   -- the identity the logarithm is a continuous right inverse of the exponential.
@@ -180,14 +186,14 @@ theorem isOpenMap_lieExpAddMonoidHom : IsOpenMap (lieExpAddMonoidHom (I := I) (G
   exact hg
 
 omit [IsTopologicalGroup G] in
-/-- **The exponential of a commutative Lie group is an open map.** -/
+/-- *The exponential of a commutative Lie group is an open map.* -/
 theorem isOpenMap_lieExp : IsOpenMap (lieExp (I := I) (G := G)) := by
   have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   have hopen := isOpenMap_lieExpAddMonoidHom (I := I) (G := G)
   rw [coe_lieExpAddMonoidHom] at hopen
   exact isOpenMap_toMul.comp hopen
 
-/-- **The exponential image of a commutative Lie group is the identity component.** -/
+/-- *The exponential image of a commutative Lie group is the identity component.* -/
 theorem range_lieExp :
     range (lieExp (I := I) (G := G)) = (Subgroup.connectedComponentOfOne G : Set G) := by
   -- The image is the range of the homomorphism `lieExp`, hence a subgroup; it contains a
@@ -205,7 +211,7 @@ theorem range_lieExp :
     Subgroup.closure_eq]
 
 omit [IsTopologicalGroup G] in
-/-- **The exponential of a preconnected commutative Lie group is surjective.** -/
+/-- *The exponential of a preconnected commutative Lie group is surjective.* -/
 theorem lieExp_surjective_of_preconnectedSpace [PreconnectedSpace G] :
     Function.Surjective (lieExp (I := I) (G := G)) := by
   have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -215,20 +221,21 @@ theorem lieExp_surjective_of_preconnectedSpace [PreconnectedSpace G] :
 /-! ### The exponential as a quotient map, and the lattice of a compact group -/
 
 omit [IsTopologicalGroup G] in
-/-- **The exponential lattice of a commutative Lie group is finitely generated**, being discrete
+/-- *The exponential lattice of a commutative Lie group is finitely generated*, being discrete
 in the finite-dimensional Lie algebra. -/
 instance finite_lieExpLattice : Module.Finite ℤ (lieExpLattice (I := I) (G := G)) :=
   instModuleFinite_of_discrete_submodule _
 
 omit [IsTopologicalGroup G] in
-/-- The kernel of the exponential of a commutative Lie group is a finitely generated `ℤ`-module.
+/-- The kernel of the exponential of a commutative Lie group is a finitely generated
+$`\mathbb{Z}`-module.
 -/
 instance finite_ker_lieExpAddMonoidHom :
     Module.Finite ℤ (lieExpAddMonoidHom (I := I) (G := G)).ker :=
   Module.Finite.equiv (lieExpAddMonoidHom (I := I) (G := G)).ker.toIntSubmoduleEquiv
 
 omit [IsTopologicalGroup G] in
-/-- The kernel of the exponential of a commutative Lie group is a free `ℤ`-module. -/
+/-- The kernel of the exponential of a commutative Lie group is a free $`\mathbb{Z}`-module. -/
 instance free_ker_lieExpAddMonoidHom :
     Module.Free ℤ (lieExpAddMonoidHom (I := I) (G := G)).ker :=
   Module.Free.of_equiv (lieExpAddMonoidHom (I := I) (G := G)).ker.toIntSubmoduleEquiv
@@ -238,15 +245,15 @@ section Preconnected
 variable [PreconnectedSpace G]
 
 omit [IsTopologicalGroup G] in
-/-- **The exponential homomorphism of a preconnected commutative Lie group is surjective.** -/
+/-- *The exponential homomorphism of a preconnected commutative Lie group is surjective.* -/
 theorem lieExpAddMonoidHom_surjective_of_preconnectedSpace :
     Function.Surjective (lieExpAddMonoidHom (I := I) (G := G)) := fun g =>
   (lieExp_surjective_of_preconnectedSpace (I := I) (G := G) (Additive.toMul g)).imp
     fun X hX => by rw [lieExpAddMonoidHom_apply, hX, ofMul_toMul]
 
-/-- **A preconnected commutative Lie group is the quotient of its Lie algebra by the kernel of the
-exponential**, as topological groups: the first isomorphism theorem for the open surjective
-homomorphism `lieExpAddMonoidHom`. -/
+/-- *A preconnected commutative Lie group is the quotient of its Lie algebra by the kernel of the
+exponential*, as topological groups: the first isomorphism theorem for the open surjective
+homomorphism {name}`lieExpAddMonoidHom`. -/
 def lieExpQuotientKerContinuousAddEquiv :
     (LeftInvariantDerivation I G ⧸ (lieExpAddMonoidHom (I := I) (G := G)).ker) ≃ₜ+ Additive G :=
   ContinuousAddEquiv.quotientKerEquivOfSurjective _
@@ -267,10 +274,10 @@ theorem lieExpQuotientKerContinuousAddEquiv_symm_apply (X : LeftInvariantDerivat
       (Additive.ofMul (lieExp (I := I) X)) = QuotientAddGroup.mk X := by
   rw [← lieExpQuotientKerContinuousAddEquiv_apply, ContinuousAddEquiv.symm_apply_apply]
 
-/-- The continuous homomorphism `G → K` out of a preconnected commutative Lie group induced by a
-continuous homomorphism `ψ : 𝔤 →+ Additive K` vanishing on the kernel of the exponential: `ψ`
-descends to `𝔤 / ker(exp)`, which is identified with `G`. It sends `exp X` to `ψ X`
-(`TauCeti.lieExpLift_lieExp`). -/
+/-- The continuous homomorphism $`G \to K` out of a preconnected commutative Lie group induced by a
+continuous homomorphism $`\psi : \mathfrak{g} \to_{+} \operatorname{Additive}(K)` vanishing on the
+kernel of the exponential: {lean}`ψ` descends to $`\mathfrak{g} / \ker(\exp)`, which is identified
+with {lean}`G`. It sends $`\exp X` to $`\psi X` ({forward}`TauCeti.lieExpLift_lieExp`). -/
 def lieExpLift {K : Type*} [Monoid K] [TopologicalSpace K]
     (ψ : LeftInvariantDerivation I G →+ Additive K) (hψc : Continuous ψ)
     (hψ : (lieExpAddMonoidHom (I := I) (G := G)).ker ≤ ψ.ker) : G →ₜ* K where
@@ -288,8 +295,8 @@ def lieExpLift {K : Type*} [Monoid K] [TopologicalSpace K]
       ((lieExpQuotientKerContinuousAddEquiv (I := I) (G := G)).symm.continuous.comp
         continuous_ofMul))
 
-/-- Unfolding lemma for `lieExpLift`: it lifts `ψ` through the identification of `G` with
-`𝔤 / ker(exp)`. -/
+/-- Unfolding lemma for {name}`lieExpLift`: it lifts {lean}`ψ` through the identification of
+{lean}`G` with $`\mathfrak{g} / \ker(\exp)`. -/
 theorem lieExpLift_apply {K : Type*} [Monoid K] [TopologicalSpace K]
     (ψ : LeftInvariantDerivation I G →+ Additive K) (hψc : Continuous ψ)
     (hψ : (lieExpAddMonoidHom (I := I) (G := G)).ker ≤ ψ.ker) (g : G) :
@@ -297,7 +304,7 @@ theorem lieExpLift_apply {K : Type*} [Monoid K] [TopologicalSpace K]
       ((lieExpQuotientKerContinuousAddEquiv (I := I) (G := G)).symm (Additive.ofMul g))) :=
   (rfl)
 
-/-- The homomorphism `lieExpLift ψ hψc hψ` sends `exp X` to `ψ X`. -/
+/-- The homomorphism {lean}`lieExpLift ψ hψc hψ` sends $`\exp X` to {lean}`ψ X`. -/
 @[simp]
 theorem lieExpLift_lieExp {K : Type*} [Monoid K] [TopologicalSpace K]
     (ψ : LeftInvariantDerivation I G →+ Additive K) (hψc : Continuous ψ)
@@ -311,21 +318,21 @@ section Compact
 
 variable [CompactSpace G]
 
-/-- **The Lie algebra modulo the kernel of the exponential is compact** when the group is: it is
+/-- *The Lie algebra modulo the kernel of the exponential is compact* when the group is: it is
 the identity component, which is closed. -/
 instance compactSpace_quotient_ker_lieExpAddMonoidHom :
     CompactSpace (LeftInvariantDerivation I G ⧸ (lieExpAddMonoidHom (I := I) (G := G)).ker) :=
   AddMonoidHom.compactSpace_quotient_ker_of_isOpenMap _ continuous_lieExpAddMonoidHom
     isOpenMap_lieExpAddMonoidHom
 
-/-- **The kernel of the exponential of a compact commutative Lie group spans the Lie
-algebra.** -/
+/-- *The kernel of the exponential of a compact commutative Lie group spans the Lie
+algebra.* -/
 theorem span_ker_lieExpAddMonoidHom_eq_top :
     Submodule.span ℝ
       ((lieExpAddMonoidHom (I := I) (G := G)).ker : Set (LeftInvariantDerivation I G)) = ⊤ :=
   AddSubgroup.span_eq_top_of_compactSpace_quotient _
 
-/-- **The exponential lattice of a compact commutative Lie group is a lattice** in the Lie
+/-- *The exponential lattice of a compact commutative Lie group is a lattice* in the Lie
 algebra. -/
 instance isZLattice_lieExpLattice : IsZLattice ℝ (lieExpLattice (I := I) (G := G)) where
   span_top := by

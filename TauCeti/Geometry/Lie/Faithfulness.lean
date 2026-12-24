@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Lie.Functor
 import TauCeti.Topology.Algebra.Group.Preconnected
 import TauCeti.Geometry.Lie.Exponential.LocalInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness of the Lie functor on preconnected groups
@@ -19,8 +22,8 @@ identity, and the equality locus is then an open and closed subgroup of the prec
 
 ## Main results
 
-* `lieMap_injective`: a smooth homomorphism out of a preconnected Lie group is determined by its Lie
-  map.
+* {forward}`lieMap_injective`: a smooth homomorphism out of a preconnected Lie group is determined
+  by its Lie map.
 -/
 
 public section

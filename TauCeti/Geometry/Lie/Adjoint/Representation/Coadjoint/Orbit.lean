@@ -12,56 +12,61 @@ public import TauCeti.RepresentationTheory.Stabilizer
 
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The homogeneous coadjoint orbit `G ⧸ G_ν`
+# The homogeneous coadjoint orbit $`G / G_{\nu}`
 
-Let `G` be a real Lie group with finite-dimensional boundaryless model and Lie algebra
-`𝔤 = GroupLieAlgebra I G`, and fix `ν ∈ 𝔤*`. Its coadjoint stabilizer
-`G_ν = {g | Ad*_g ν = ν}` is a closed subgroup
-(`TauCeti.Lie.isClosed_stabilizer_coadjointRepresentation`), so the coset space `G ⧸ G_ν` is a
-Hausdorff smooth manifold, the homogeneous space of `Subgroup.quotientChartedSpaceOfIsClosed`, on
-which `G` acts smoothly by left multiplication. This file installs that structure as instances:
-the coadjoint orbit of `ν` with its intrinsic homogeneous smooth structure, whose points are cosets
-rather than covectors.
+Let $`G` be a real Lie group with finite-dimensional boundaryless model and Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, and fix $`\nu \in \mathfrak{g}^*`. Its
+coadjoint stabilizer $`G_{\nu} = \{g \mid \operatorname{Ad}^*_g \nu = \nu\}` is a closed subgroup
+({name}`TauCeti.Lie.isClosed_stabilizer_coadjointRepresentation`), so the coset space $`G / G_{\nu}`
+is a Hausdorff smooth manifold, the homogeneous space of
+{name}`Subgroup.quotientChartedSpaceOfIsClosed`, on which $`G` acts smoothly by left multiplication.
+This file installs that structure as instances: the coadjoint orbit of $`\nu` with its intrinsic
+homogeneous smooth structure, whose points are cosets rather than covectors.
 
-The vertical directions of the projection `π : G → G ⧸ G_ν` at `g` are the left translate
-`d(L_g)(𝔤_ν)` of the infinitesimal stabilizer `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`, the Lie algebra of `G_ν`.
-The orbit map `[g] ↦ Ad*_g ν` of the coadjoint representation
-(`Representation.orbitMap`, applied to `coadjointRepresentation ℝ I G` and `ν`) is well defined on
-cosets of `G_ν`, injective, `G`-equivariant for the coadjoint action, and its image is the orbit of
-`ν` in `𝔤*` (`TauCeti.RepresentationTheory.Stabilizer`); it is smooth in each component
-(`Module.Dual.contMDiff_orbitMap_coadjointRepresentation_apply`).
+The vertical directions of the projection $`\pi : G \to G / G_{\nu}` at $`g` are the left translate
+$`d(L_g)(\mathfrak{g}_{\nu})` of the infinitesimal stabilizer
+$`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`, the Lie algebra of $`G_{\nu}`. The orbit map
+$`[g] \mapsto \operatorname{Ad}^*_g \nu` of the coadjoint representation
+({name}`Representation.orbitMap`, applied to
+$`\operatorname{coadjointRepresentation}(\mathbb{R}, I, G)` and $`\nu`) is well defined on cosets of
+$`G_{\nu}`, injective, $`G`-equivariant for the coadjoint action, and its image is the orbit of
+$`\nu` in $`\mathfrak{g}^*` ({module}`TauCeti.RepresentationTheory.Stabilizer`); it is smooth in
+each component ({forward}`Module.Dual.contMDiff_orbitMap_coadjointRepresentation_apply`).
 
-The Kirillov–Kostant–Souriau form on `G ⧸ G_ν` and the moment-map property of the orbit map are in
-`TauCeti.Geometry.Symplectic.Coadjoint.Orbit`.
+The Kirillov–Kostant–Souriau form on $`G / G_{\nu}` and the moment-map property of the orbit map are
+in {module -checked}`TauCeti.Geometry.Symplectic.Coadjoint.Orbit`.
 
 ## Main results
 
-* `Module.Dual.isSubmersion_quotientMk_stabilizer_coadjointRepresentation`: the projection
-  `G → G ⧸ G_ν` is a smooth submersion.
-* `Module.Dual.finrank_quotientModelSpace_add_finrank_lieAnnihilator`: the orbit has dimension
-  `dim 𝔤 - dim 𝔤_ν`.
-* `Module.Dual.finrank_quotientModelSpace_eq_finrank_quotient_lieAnnihilator`: the orbit has the
-  dimension of its algebraic tangent model `𝔤 ⧸ 𝔤_ν`.
-* `Module.Dual.subsingleton_quotientModelSpace_iff_lieAnnihilator_eq_top`: the orbit is
-  zero-dimensional exactly when `𝔤_ν = 𝔤`.
-* `Module.Dual.ker_mfderiv_quotientMk_stabilizer_coadjointRepresentation`: the vertical
-  directions of `G → G ⧸ G_ν` at `g` are `d(L_g)(𝔤_ν)`.
-* `Module.Dual.subsingleton_quotient_stabilizer_coadjointRepresentation_of_mem_invariants`: the
-  orbit of a label fixed by the coadjoint action is a point;
-  `Module.Dual.subsingleton_quotient_stabilizer_coadjointRepresentation_of_isMulCommutative`: so
-  are all coadjoint orbits of a commutative Lie group.
-* `Module.Dual.contMDiff_orbitMap_coadjointRepresentation_apply`: each component of the orbit map
-  `[g] ↦ Ad*_g ν` is smooth.
-* `Module.Dual.contMDiff_orbitMap_coadjointRepresentation_components`: the components of the
-  orbit map in a basis of `𝔤` form a smooth map to `κ → ℝ`.
+* {forward}`Module.Dual.isSubmersion_quotientMk_stabilizer_coadjointRepresentation`: the projection
+  $`G \to G / G_{\nu}` is a smooth submersion.
+* {forward}`Module.Dual.finrank_quotientModelSpace_add_finrank_lieAnnihilator`: the orbit has
+  dimension $`\dim \mathfrak{g} - \dim \mathfrak{g}_{\nu}`.
+* {forward}`Module.Dual.finrank_quotientModelSpace_eq_finrank_quotient_lieAnnihilator`: the orbit
+  has the dimension of its algebraic tangent model $`\mathfrak{g} / \mathfrak{g}_{\nu}`.
+* {forward}`Module.Dual.subsingleton_quotientModelSpace_iff_lieAnnihilator_eq_top`: the orbit is
+  zero-dimensional exactly when $`\mathfrak{g}_{\nu} = \mathfrak{g}`.
+* {forward}`Module.Dual.ker_mfderiv_quotientMk_stabilizer_coadjointRepresentation`: the vertical
+  directions of $`G \to G / G_{\nu}` at $`g` are $`d(L_g)(\mathfrak{g}_{\nu})`.
+* {forward}`Module.Dual.subsingleton_quotient_stabilizer_coadjointRepresentation_of_mem_invariants`:
+  the orbit of a label fixed by the coadjoint action is a point;
+  {forward}`Module.Dual.subsingleton_quotient_stabilizer_coadjointRepresentation_of_isMulCommutative`:
+  so are all coadjoint orbits of a commutative Lie group.
+* {forward}`Module.Dual.contMDiff_orbitMap_coadjointRepresentation_apply`: each component of the
+  orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu` is smooth.
+* {forward}`Module.Dual.contMDiff_orbitMap_coadjointRepresentation_components`: the components of
+  the orbit map in a basis of $`\mathfrak{g}` form a smooth map to $`\kappa \to \mathbb{R}`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 21.17 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 21.17 (the
   homogeneous space construction theorem).
 -/
 
@@ -83,21 +88,21 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### The homogeneous orbit manifold -/
 
-/-- **The charts of a coadjoint orbit.** The coadjoint stabilizer `G_ν` is closed, so `G ⧸ G_ν`
-carries the charts of the homogeneous space of a closed subgroup, modelled on
-`ℝ^(dim G - dim G_ν)`. -/
+/-- *The charts of a coadjoint orbit.* The coadjoint stabilizer $`G_{\nu}` is closed, so
+$`G / G_{\nu}` carries the charts of the homogeneous space of a closed subgroup, modelled on
+$`\mathbb{R}^{\dim G - \dim G_{\nu}}`. -/
 instance instChartedSpaceQuotientStabilizer :
     ChartedSpace (Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :=
   Subgroup.quotientChartedSpaceOfIsClosed I (isClosed_stabilizer_coadjointRepresentation I ν)
 
-/-- A coadjoint orbit `G ⧸ G_ν` is a smooth manifold. -/
+/-- A coadjoint orbit $`G / G_{\nu}` is a smooth manifold. -/
 instance instIsManifoldQuotientStabilizer :
     IsManifold 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       ∞ (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :=
   Subgroup.isManifold_quotientOfIsClosed (isClosed_stabilizer_coadjointRepresentation I ν)
 
-/-- `G` acts smoothly on its coadjoint orbit `G ⧸ G_ν` by left multiplication. -/
+/-- {lean}`G` acts smoothly on its coadjoint orbit $`G / G_{\nu}` by left multiplication. -/
 instance instContMDiffSMulQuotientStabilizer :
     ContMDiffSMul I
       𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν)) ∞ G
@@ -105,8 +110,8 @@ instance instContMDiffSMulQuotientStabilizer :
   Subgroup.contMDiffSMul_quotientOfIsClosed (isClosed_stabilizer_coadjointRepresentation I ν)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- A coadjoint orbit `G ⧸ G_ν` is Hausdorff, as the quotient of a topological group by the closed
-subgroup `G_ν`. -/
+/-- A coadjoint orbit $`G / G_{\nu}` is Hausdorff, as the quotient of a topological group by the
+closed subgroup $`G_{\nu}`. -/
 instance instT2SpaceQuotientStabilizer :
     T2Space (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :=
   have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -115,15 +120,15 @@ instance instT2SpaceQuotientStabilizer :
 
 variable (ν)
 
-/-- The projection `G → G ⧸ G_ν` onto a coadjoint orbit is a smooth submersion. -/
+/-- The projection $`G \to G / G_{\nu}` onto a coadjoint orbit is a smooth submersion. -/
 theorem isSubmersion_quotientMk_stabilizer_coadjointRepresentation :
     IsSubmersion I
       𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν)) ∞
       (QuotientGroup.mk : G → G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :=
   Subgroup.isSubmersion_quotientMk (isClosed_stabilizer_coadjointRepresentation I ν)
 
-/-- **The dimension of a coadjoint orbit.** The model space of `G ⧸ G_ν` and the infinitesimal
-stabilizer `𝔤_ν` have dimensions adding up to `dim 𝔤`. -/
+/-- *The dimension of a coadjoint orbit.* The model space of $`G / G_{\nu}` and the infinitesimal
+stabilizer $`\mathfrak{g}_{\nu}` have dimensions adding up to $`\dim \mathfrak{g}`. -/
 theorem finrank_quotientModelSpace_add_finrank_lieAnnihilator :
     finrank ℝ (Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν)) +
       finrank ℝ (lieAnnihilator ℝ (GroupLieAlgebra I G) ν) = finrank ℝ E := by
@@ -138,8 +143,8 @@ theorem finrank_quotientModelSpace_add_finrank_lieAnnihilator :
       BoundarylessManifold.isInteriorPoint
   omega
 
-/-- **The tangent model of a coadjoint orbit.** The model space of `G ⧸ G_ν` has the dimension of
-the algebraic tangent model `𝔤 ⧸ 𝔤_ν`. -/
+/-- *The tangent model of a coadjoint orbit.* The model space of $`G / G_{\nu}` has the dimension of
+the algebraic tangent model $`\mathfrak{g} / \mathfrak{g}_{\nu}`. -/
 theorem finrank_quotientModelSpace_eq_finrank_quotient_lieAnnihilator :
     finrank ℝ (Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν)) =
       finrank ℝ (GroupLieAlgebra I G ⧸ (lieAnnihilator ℝ (GroupLieAlgebra I G) ν).toSubmodule) := by
@@ -152,9 +157,9 @@ theorem finrank_quotientModelSpace_eq_finrank_quotient_lieAnnihilator :
       finrank ℝ (lieAnnihilator ℝ (GroupLieAlgebra I G) ν) := rfl
   omega
 
-/-- **The coadjoint orbit is zero-dimensional exactly when the label is infinitesimally
-central**: its model space is trivial exactly when every `ξ ∈ 𝔤` satisfies `⁅ξ, ν⁆ = 0`, that is
-when the infinitesimal stabilizer `𝔤_ν` is all of `𝔤`. -/
+/-- *The coadjoint orbit is zero-dimensional exactly when the label is infinitesimally central*: its
+model space is trivial exactly when every $`\xi \in \mathfrak{g}` satisfies $`[\xi, \nu] = 0`, that
+is when the infinitesimal stabilizer $`\mathfrak{g}_{\nu}` is all of $`\mathfrak{g}`. -/
 theorem subsingleton_quotientModelSpace_iff_lieAnnihilator_eq_top :
     Subsingleton (Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν)) ↔
       lieAnnihilator ℝ (GroupLieAlgebra I G) ν = ⊤ := by
@@ -164,9 +169,9 @@ theorem subsingleton_quotientModelSpace_iff_lieAnnihilator_eq_top :
 
 variable {ν}
 
-/-- **The vertical directions of a coadjoint orbit.** The kernel of the differential at `g` of the
-projection `G → G ⧸ G_ν` is the left translate `d(L_g)(𝔤_ν)` of the infinitesimal stabilizer
-`𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`. -/
+/-- *The vertical directions of a coadjoint orbit.* The kernel of the differential at {lean}`g` of
+the projection $`G \to G / G_{\nu}` is the left translate $`d(L_g)(\mathfrak{g}_{\nu})` of the
+infinitesimal stabilizer $`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`. -/
 theorem ker_mfderiv_quotientMk_stabilizer_coadjointRepresentation (g : G) :
     (mfderiv I 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       (QuotientGroup.mk : G → G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) g).ker =
@@ -181,8 +186,8 @@ theorem ker_mfderiv_quotientMk_stabilizer_coadjointRepresentation (g : G) :
 /-! ### Fixed labels -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- **The coadjoint orbit of a fixed label is a point.** If `ν` is fixed by the coadjoint action of
-`G`, for instance `ν = 0`, its coadjoint orbit has at most one point. -/
+/-- *The coadjoint orbit of a fixed label is a point.* If {lean}`ν` is fixed by the coadjoint action
+of {lean}`G`, for instance $`\nu = 0`, its coadjoint orbit has at most one point. -/
 theorem subsingleton_quotient_stabilizer_coadjointRepresentation_of_mem_invariants
     (hν : ν ∈ (coadjointRepresentation ℝ I G).invariants) :
     Subsingleton (G ⧸ (coadjointRepresentation ℝ I G).stabilizer ν) :=
@@ -191,7 +196,7 @@ theorem subsingleton_quotient_stabilizer_coadjointRepresentation_of_mem_invarian
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 variable (ν) in
-/-- **The coadjoint orbits of a commutative Lie group are points**, for instance those of a torus:
+/-- *The coadjoint orbits of a commutative Lie group are points*, for instance those of a torus:
 its coadjoint action is trivial. -/
 theorem subsingleton_quotient_stabilizer_coadjointRepresentation_of_isMulCommutative
     [IsMulCommutative G] :
@@ -204,8 +209,8 @@ theorem subsingleton_quotient_stabilizer_coadjointRepresentation_of_isMulCommuta
 
 variable (ν)
 
-/-- Each component `[g] ↦ (Ad*_g ν) ξ` of the orbit map of the coadjoint representation is
-smooth. -/
+/-- Each component $`[g] \mapsto (\operatorname{Ad}^*_g \nu)(\xi)` of the orbit map of the coadjoint
+representation is smooth. -/
 theorem contMDiff_orbitMap_coadjointRepresentation_apply (ξ : GroupLieAlgebra I G) :
     ContMDiff 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))
       𝓘(ℝ) ∞ fun x ↦ (coadjointRepresentation ℝ I G).orbitMap ν x ξ :=
@@ -214,8 +219,9 @@ theorem contMDiff_orbitMap_coadjointRepresentation_apply (ξ : GroupLieAlgebra I
       simpa only [comp_def, Representation.orbitMap_mk] using
         contMDiff_coadjointRepresentation_apply ν ξ)
 
-/-- The components `[g] ↦ ((Ad*_g ν) (b i))ᵢ` of the orbit map of the coadjoint representation in a
-basis `b` of `𝔤` form a smooth map to `κ → ℝ`. -/
+/-- The components $`[g] \mapsto ((\operatorname{Ad}^*_g \nu)(b_i))_i` of the orbit map of the
+coadjoint representation in a basis {lean}`b` of $`\mathfrak{g}` form a smooth map to
+$`\kappa \to \mathbb{R}`. -/
 theorem contMDiff_orbitMap_coadjointRepresentation_components {κ : Type*} [Fintype κ]
     (b : Basis κ ℝ (GroupLieAlgebra I G)) :
     ContMDiff 𝓘(ℝ, Subgroup.QuotientModelSpace I ((coadjointRepresentation ℝ I G).stabilizer ν))

@@ -9,67 +9,82 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.OrbitMap
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.SpecialOrthogonal
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Instances.Unitary.Sphere.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fundamental vector fields and orbit maps of the rotations of `ℝⁿ` and of the sphere
+# Fundamental vector fields and orbit maps of the rotations of $`\mathbb{R}^n` and of the sphere
 
-The special orthogonal group `SO(n) = Matrix.specialOrthogonalGroup n ℝ`, with its native Lie
-group structure, acts smoothly on column vectors `n → ℝ` by `g • v = g *ᵥ v`, and on the unit
-sphere of `EuclideanSpace ℝ n` (`Matrix.specialUnitaryGroup.instContMDiffSMulUnitSphere`). Its Lie
-algebra is identified with the skew-symmetric matrices `so(n)` by the differential of the inclusion
-into the matrices (`TauCeti.specialOrthogonalLieAlgebraEquiv`), and the fundamental vector field of
-`ξ` on `n → ℝ` is the linear vector field `ξ_V(v) = X_ξ *ᵥ v`, where `X_ξ ∈ so(n)` is the matrix of
-`ξ` (`TauCeti.fundamentalVectorField_specialOrthogonalGroup`). The origin is fixed by every
-rotation, so its orbit map has rank `0`
-(`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_zero`). The coordinates of the sphere
-are an equivariant immersion into `n → ℝ`, so the isotropy algebra of a point of the sphere is its
-isotropy algebra in `n → ℝ` (`TauCeti.isotropy_fundamental_specialOrthogonalGroup_unitSphere`).
+The special orthogonal group $`\operatorname{SO}(n)`, that is
+{forward_lean}`Matrix.specialOrthogonalGroup n ℝ`, with its native Lie group structure, acts
+smoothly on column vectors $`n \to \mathbb{R}` by $`g \cdot v = g \ast_v v`, and on the unit sphere
+of {forward_lean}`EuclideanSpace ℝ n`
+({name}`Matrix.specialUnitaryGroup.instContMDiffSMulUnitSphere`). Its Lie algebra is identified with
+the skew-symmetric matrices $`\operatorname{so}(n)` by the differential of the inclusion into the
+matrices ({name}`TauCeti.specialOrthogonalLieAlgebraEquiv`), and the fundamental vector field of
+$`\xi` on $`n \to \mathbb{R}` is the linear vector field $`\xi_V(v) = X_{\xi} \ast_v v`, where
+$`X_{\xi} \in so(n)` is the matrix of $`\xi`
+({forward}`TauCeti.fundamentalVectorField_specialOrthogonalGroup`). The origin is fixed by every
+rotation, so its orbit map has rank $`0`
+({forward}`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_zero`). The coordinates of the
+sphere are an equivariant immersion into $`n \to \mathbb{R}`, so the isotropy algebra of a point of
+the sphere is its isotropy algebra in $`n \to \mathbb{R}`
+({forward}`TauCeti.isotropy_fundamental_specialOrthogonalGroup_unitSphere`).
 
-For `n = 3`, write `X_ξ = û_ξ` for the hat map `u ↦ (v ↦ u ⨯₃ v)` (`TauCeti.soThreeEquiv`). Then
-`ξ_V(v) = u_ξ ⨯₃ v` is the infinitesimal rotation about the axis `u_ξ`
-(`TauCeti.fundamentalVectorField_specialOrthogonalGroup_fin_three`), and it vanishes at `m`
-exactly when `u_ξ` is parallel to `m`. So the isotropy algebra of `m`, the kernel of
-`ξ ↦ ξ_V(m)`, is the coadjoint stabilizer of the functional `ν_m : ξ ↦ m ⬝ᵥ u_ξ`
-(`TauCeti.isotropy_fundamental_specialOrthogonalGroup_fin_three`): under the identification
-`ℝ³ ≅ so(3)*` of `TauCeti.specialOrthogonalThreeDualEquiv`, which intertwines the rotation of
-`ℝ³` with the coadjoint action, the two infinitesimal stabilizers agree. It is the line of
-infinitesimal rotations about `m` for `m ≠ 0`, and all of the Lie algebra for `m = 0`.
+For $`n = 3`, write $`X_{\xi} = \hat{u}_{\xi}` for the hat map $`u \mapsto (v \mapsto u \times_3 v)`
+({name}`TauCeti.soThreeEquiv`). Then $`\xi_V(v) = u_{\xi} \times_3 v` is the infinitesimal rotation
+about the axis $`u_{\xi}`
+({forward}`TauCeti.fundamentalVectorField_specialOrthogonalGroup_fin_three`), and it vanishes at
+$`m` exactly when $`u_{\xi}` is parallel to $`m`. So the isotropy algebra of $`m`, the kernel of
+$`\xi \mapsto \xi_V(m)`, is the coadjoint stabilizer of the functional
+$`\nu_m : \xi \mapsto m \cdot_v u_{\xi}`
+({forward}`TauCeti.isotropy_fundamental_specialOrthogonalGroup_fin_three`): under the identification
+$`\mathbb{R}^3 \cong so(3)^*` of {name}`TauCeti.specialOrthogonalThreeDualEquiv`, which intertwines
+the rotation of $`\mathbb{R}^3` with the coadjoint action, the two infinitesimal stabilizers agree.
+It is the line of infinitesimal rotations about $`m` for $`m \ne 0`, and all of the Lie algebra for
+$`m = 0`.
 
-By the rank formula `rank d(h ↦ h • x)_g + dim 𝔤_x = dim 𝔤`
-(`TauCeti.finrank_range_mfderiv_smul_const_add_finrank_isotropy`), the orbit map `h ↦ h • m` of
-`SO(3)` on `ℝ³` has rank `2` at every point of `SO(3)` when `m ≠ 0`
-(`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_fin_three`) and rank `0` when `m = 0`:
-the rank of the orbit maps is constant along each orbit, as it must be, but not on `ℝ³`. On the unit
-sphere `S² ⊂ ℝ³` every orbit map has rank `2` at every point of `SO(3)`
-(`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_unitSphere`), the dimension of `S²`, so
-every orbit map of `SO(3)` on `S²` is a submersion
-(`TauCeti.surjective_mfderiv_smul_specialOrthogonalGroup_unitSphere`).
+By the rank formula
+$`\operatorname{rank} d(h \mapsto h \cdot x)_g + \dim \mathfrak{g}_x = \dim \mathfrak{g}`
+({name}`TauCeti.finrank_range_mfderiv_smul_const_add_finrank_isotropy`), the orbit map
+$`h \mapsto h \cdot m` of $`\operatorname{SO}(3)` on $`\mathbb{R}^3` has rank $`2` at every point of
+$`\operatorname{SO}(3)` when $`m \ne 0`
+({forward}`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_fin_three`) and rank $`0` when
+$`m = 0`: the rank of the orbit maps is constant along each orbit, as it must be, but not on
+$`\mathbb{R}^3`. On the unit sphere $`S^2 \subset \mathbb{R}^3` every orbit map has rank $`2` at
+every point of $`\operatorname{SO}(3)`
+({forward}`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_unitSphere`), the dimension of
+$`S^2`, so every orbit map of $`\operatorname{SO}(3)` on $`S^2` is a submersion
+({forward}`TauCeti.surjective_mfderiv_smul_specialOrthogonalGroup_unitSphere`).
 
 ## Main results
 
-* `TauCeti.fundamentalVectorField_specialOrthogonalGroup`: `ξ_V(v) = X_ξ *ᵥ v`.
-* `TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_zero`: the orbit map of the origin
-  has rank `0`.
-* `TauCeti.isotropy_fundamental_specialOrthogonalGroup_unitSphere`: the isotropy algebra of a point
-  of the sphere is its isotropy algebra in `n → ℝ`.
-* `TauCeti.fundamentalVectorField_specialOrthogonalGroup_fin_three`: `ξ_V(v) = u_ξ ⨯₃ v` on `ℝ³`.
-* `TauCeti.isotropy_fundamental_specialOrthogonalGroup_fin_three`: the isotropy algebra of `m` is
-  the coadjoint stabilizer of `ν_m`; it is a line for `m ≠ 0`
-  (`TauCeti.finrank_isotropy_fundamental_specialOrthogonalGroup_fin_three`) and everything only at
-  the origin (`TauCeti.isotropy_fundamental_specialOrthogonalGroup_fin_three_eq_top_iff`).
-* `TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_fin_three`: the orbit maps of
-  nonzero vectors of `ℝ³` have rank `2`.
-* `TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_unitSphere`,
-  `TauCeti.surjective_mfderiv_smul_specialOrthogonalGroup_unitSphere`: the orbit maps of `SO(3)` on
-  `S²` have rank `2` and are submersions.
+* {forward}`TauCeti.fundamentalVectorField_specialOrthogonalGroup`: $`\xi_V(v) = X_{\xi} \ast_v v`.
+* {forward}`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_zero`: the orbit map of the
+  origin has rank $`0`.
+* {forward}`TauCeti.isotropy_fundamental_specialOrthogonalGroup_unitSphere`: the isotropy algebra of
+  a point of the sphere is its isotropy algebra in $`n \to \mathbb{R}`.
+* {forward}`TauCeti.fundamentalVectorField_specialOrthogonalGroup_fin_three`:
+  $`\xi_V(v) = u_{\xi} \times_3 v` on $`\mathbb{R}^3`.
+* {forward}`TauCeti.isotropy_fundamental_specialOrthogonalGroup_fin_three`: the isotropy algebra of
+  $`m` is the coadjoint stabilizer of $`\nu_m`; it is a line for $`m \ne 0`
+  ({forward}`TauCeti.finrank_isotropy_fundamental_specialOrthogonalGroup_fin_three`) and everything
+  only at the origin
+  ({forward}`TauCeti.isotropy_fundamental_specialOrthogonalGroup_fin_three_eq_top_iff`).
+* {forward}`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_fin_three`: the orbit maps of
+  nonzero vectors of $`\mathbb{R}^3` have rank $`2`.
+* {forward}`TauCeti.finrank_range_mfderiv_smul_specialOrthogonalGroup_unitSphere`,
+  {forward}`TauCeti.surjective_mfderiv_smul_specialOrthogonalGroup_unitSphere`: the orbit maps of
+  $`\operatorname{SO}(3)` on $`S^2` have rank $`2` and are submersions.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §23.2 (stabilizers, orbits and the orbit map).
-* J. E. Marsden, T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Texts in Applied
+* J. E. Marsden, T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Texts in Applied
   Mathematics 17, Springer, 1999, Section 9.3 (the infinitesimal generators of the rotations of
-  `ℝ³`).
+  $`\mathbb{R}^3`).
 -/
 
 public section
@@ -88,10 +103,12 @@ section SpecialOrthogonal
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The infinitesimal rotations of `ℝⁿ`.** The fundamental vector field of an element `ξ` of the
-Lie algebra of `SO(n)`, acting on column vectors by `g • v = g *ᵥ v`, is the linear vector field
-`v ↦ X_ξ *ᵥ v`, where `X_ξ ∈ so(n)` is the image of `ξ` under the differential of the inclusion
-`SO(n) → Matrix n n ℝ` (`TauCeti.specialOrthogonalLieAlgebraEquiv`). -/
+/-- *The infinitesimal rotations of $`\mathbb{R}^n`.* The fundamental vector field of an element
+{lean}`ξ` of the Lie algebra of $`\operatorname{SO}(n)`, acting on column vectors by
+$`g \cdot v = g \ast_v v`, is the linear vector field $`v \mapsto X_{\xi} \ast_v v`, where
+$`X_{\xi} \in so(n)` is the image of {lean}`ξ` under the differential of the inclusion of
+$`\operatorname{SO}(n)` into {lean}`Matrix n n ℝ`
+({name}`TauCeti.specialOrthogonalLieAlgebraEquiv`). -/
 theorem fundamentalVectorField_specialOrthogonalGroup
     (ξ : GroupLieAlgebra (Matrix.specialUnitaryGroup.model n ℝ)
       (Matrix.specialOrthogonalGroup n ℝ)) (v : n → ℝ) :
@@ -112,9 +129,9 @@ theorem fundamentalVectorField_specialOrthogonalGroup
   -- tangent-space casts are identities.
   rfl
 
-/-- **The orbit map of the origin has rank zero.** Every rotation fixes the origin, so the orbit
-map `h ↦ h • 0` is constant and its differential vanishes at every point
-(`TauCeti.finrank_range_mfderiv_smul_const_eq_zero_of_forall_smul_eq`). -/
+/-- *The orbit map of the origin has rank zero.* Every rotation fixes the origin, so the orbit
+map $`h \mapsto h \cdot 0` is constant and its differential vanishes at every point
+({name}`TauCeti.finrank_range_mfderiv_smul_const_eq_zero_of_forall_smul_eq`). -/
 theorem finrank_range_mfderiv_smul_specialOrthogonalGroup_zero
     (g : Matrix.specialOrthogonalGroup n ℝ) :
     finrank ℝ (LinearMap.range (mfderiv (Matrix.specialUnitaryGroup.model n ℝ) 𝓘(ℝ, n → ℝ)
@@ -126,9 +143,10 @@ section Sphere
 
 variable {m : ℕ} [Fact (finrank ℝ (EuclideanSpace ℝ n) = m + 1)]
 
-/-- **The isotropy algebra of a point of the unit sphere is its isotropy algebra in `ℝⁿ`.** The
-coordinates `x ↦ ofLp x` of the sphere are an `SO(n)`-equivariant immersion into the column vectors
-`n → ℝ`, so they identify the infinitesimal stabilizers. -/
+/-- *The isotropy algebra of a point of the unit sphere is its isotropy algebra in $`\mathbb{R}^n`.*
+The coordinates {lean}`fun x : EuclideanSpace ℝ n ↦ ofLp x` of the sphere are an
+$`\operatorname{SO}(n)`-equivariant immersion into the column vectors $`n \to \mathbb{R}`, so they
+identify the infinitesimal stabilizers. -/
 theorem isotropy_fundamental_specialOrthogonalGroup_unitSphere
     (x : sphere (0 : EuclideanSpace ℝ n) 1) :
     (InfinitesimalAction.fundamental (Matrix.specialUnitaryGroup.model n ℝ)
@@ -171,20 +189,22 @@ section Three
 local notation "𝔰𝔬₃" => GroupLieAlgebra (Matrix.specialUnitaryGroup.model (Fin 3) ℝ)
   (Matrix.specialOrthogonalGroup (Fin 3) ℝ)
 
-/-- **The infinitesimal rotations of `ℝ³` are cross products.** If `ξ` in the Lie algebra of
-`SO(3)` corresponds to the infinitesimal rotation `û` about the axis `u` under
-`TauCeti.specialOrthogonalLieAlgebraEquiv` and the hat map `TauCeti.soThreeEquiv`, its fundamental
-vector field on `ℝ³` is `v ↦ u ⨯₃ v`. -/
+/-- *The infinitesimal rotations of $`\mathbb{R}^3` are cross products.* If {lean}`ξ` in the Lie
+algebra of $`\operatorname{SO}(3)` corresponds to the infinitesimal rotation {forward_lean}`û` about
+the axis $`u` under {name}`TauCeti.specialOrthogonalLieAlgebraEquiv` and the hat map
+{name}`TauCeti.soThreeEquiv`, its fundamental vector field on $`\mathbb{R}^3` is
+$`v \mapsto u \times_3 v`. -/
 theorem fundamentalVectorField_specialOrthogonalGroup_fin_three (ξ : 𝔰𝔬₃) (v : Fin 3 → ℝ) :
     fundamentalVectorField 𝓘(ℝ, Fin 3 → ℝ) ξ v =
       (soThreeEquiv ℝ).symm (specialOrthogonalLieAlgebraEquiv (Fin 3) ξ) ⨯₃ v := by
   rw [fundamentalVectorField_specialOrthogonalGroup, ← crossProductMatrix_mulVec,
     ← coe_soThreeEquiv, LinearEquiv.apply_symm_apply]
 
-/-- **The isotropy algebra of a vector under the rotations of `ℝ³` is a coadjoint stabilizer.**
-The elements `ξ` of the Lie algebra of `SO(3)` whose fundamental vector field vanishes at `m` are
-those fixing the functional `ν_m` (`TauCeti.specialOrthogonalThreeDualEquiv`) under the coadjoint
-action: both conditions say that the axis `u_ξ` of `ξ` satisfies `u_ξ ⨯₃ m = 0`. -/
+/-- *The isotropy algebra of a vector under the rotations of $`\mathbb{R}^3` is a coadjoint
+stabilizer.* The elements $`\xi` of the Lie algebra of $`\operatorname{SO}(3)` whose fundamental
+vector field vanishes at {lean}`m` are those fixing the functional $`\nu_m`
+({name}`TauCeti.specialOrthogonalThreeDualEquiv`) under the coadjoint action: both conditions say
+that the axis $`u_{\xi}` of $`\xi` satisfies $`u_{\xi} \times_3 m = 0`. -/
 theorem isotropy_fundamental_specialOrthogonalGroup_fin_three (m : Fin 3 → ℝ) :
     (InfinitesimalAction.fundamental (Matrix.specialUnitaryGroup.model (Fin 3) ℝ)
         (Matrix.specialOrthogonalGroup (Fin 3) ℝ) 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ)).isotropy m =
@@ -200,8 +220,8 @@ theorem isotropy_fundamental_specialOrthogonalGroup_fin_three (m : Fin 3 → ℝ
   -- The vanishing of `ξ_V(m)` is read in the tangent space at `m`, which is `ℝ³`.
   exact h.symm
 
-/-- **The isotropy algebra of a nonzero vector of `ℝ³` is a line**, the infinitesimal rotations
-about it. -/
+/-- *The isotropy algebra of a nonzero vector of $`\mathbb{R}^3` is a line*, the infinitesimal
+rotations about it. -/
 theorem finrank_isotropy_fundamental_specialOrthogonalGroup_fin_three {m : Fin 3 → ℝ}
     (hm : m ≠ 0) :
     finrank ℝ ((InfinitesimalAction.fundamental (Matrix.specialUnitaryGroup.model (Fin 3) ℝ)
@@ -209,7 +229,7 @@ theorem finrank_isotropy_fundamental_specialOrthogonalGroup_fin_three {m : Fin 3
   rw [isotropy_fundamental_specialOrthogonalGroup_fin_three,
     finrank_lieAnnihilator_specialOrthogonalThreeDualEquiv hm]
 
-/-- **Only the origin is fixed by every infinitesimal rotation of `ℝ³`.** -/
+/-- *Only the origin is fixed by every infinitesimal rotation of $`\mathbb{R}^3`.* -/
 theorem isotropy_fundamental_specialOrthogonalGroup_fin_three_eq_top_iff {m : Fin 3 → ℝ} :
     (InfinitesimalAction.fundamental (Matrix.specialUnitaryGroup.model (Fin 3) ℝ)
         (Matrix.specialOrthogonalGroup (Fin 3) ℝ) 𝓘(ℝ, Fin 3 → ℝ) (Fin 3 → ℝ)).isotropy m = ⊤ ↔
@@ -217,9 +237,10 @@ theorem isotropy_fundamental_specialOrthogonalGroup_fin_three_eq_top_iff {m : Fi
   rw [isotropy_fundamental_specialOrthogonalGroup_fin_three,
     lieAnnihilator_specialOrthogonalThreeDualEquiv_eq_top_iff]
 
-/-- **The orbit maps of the rotations of `ℝ³` through nonzero vectors have rank two.** For
-`m ≠ 0` the differential of `h ↦ h • m` has rank `dim 𝔰𝔬(3) - dim 𝔰𝔬(3)_m = 3 - 1 = 2` at every
-point of `SO(3)`. -/
+/-- *The orbit maps of the rotations of $`\mathbb{R}^3` through nonzero vectors have rank two.* For
+$`m \ne 0` the differential of $`h \mapsto h \cdot m` has rank
+$`\dim \mathfrak{so}(3) - \dim \mathfrak{so}(3)_m = 3 - 1 = 2` at every point of
+$`\operatorname{SO}(3)`. -/
 theorem finrank_range_mfderiv_smul_specialOrthogonalGroup_fin_three {m : Fin 3 → ℝ} (hm : m ≠ 0)
     (g : Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     finrank ℝ (LinearMap.range (mfderiv (Matrix.specialUnitaryGroup.model (Fin 3) ℝ)
@@ -231,13 +252,14 @@ theorem finrank_range_mfderiv_smul_specialOrthogonalGroup_fin_three {m : Fin 3 �
     finrank_groupLieAlgebra_specialOrthogonalGroup_fin_three] at h
   omega
 
-/-! ### The rotations of the unit sphere `S² ⊂ ℝ³` -/
+/-! ### The rotations of the unit sphere $`S^2 \subset \mathbb{R}^3` -/
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- **The orbit maps of the rotations of the sphere have rank two.** For every point `x` of the
-unit sphere `S²` of `ℝ³`, the differential of `h ↦ h • x` has rank
-`dim 𝔰𝔬(3) - dim 𝔰𝔬(3)_x = 3 - 1 = 2` at every point of `SO(3)`. -/
+/-- *The orbit maps of the rotations of the sphere have rank two.* For every point {lean}`x` of the
+unit sphere $`S^2` of $`\mathbb{R}^3`, the differential of $`h \mapsto h \cdot x` has rank
+$`\dim \mathfrak{so}(3) - \dim \mathfrak{so}(3)_x = 3 - 1 = 2` at every point of
+$`\operatorname{SO}(3)`. -/
 theorem finrank_range_mfderiv_smul_specialOrthogonalGroup_unitSphere
     (x : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (g : Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     finrank ℝ (LinearMap.range (mfderiv (Matrix.specialUnitaryGroup.model (Fin 3) ℝ) (𝓡 2)
@@ -251,9 +273,9 @@ theorem finrank_range_mfderiv_smul_specialOrthogonalGroup_unitSphere
     finrank_groupLieAlgebra_specialOrthogonalGroup_fin_three] at h
   omega
 
-/-- **The orbit maps of the rotations of the sphere are submersions**: for every point `x` of
-`S²`, the differential of `h ↦ h • x` at every point of `SO(3)` is onto the two-dimensional tangent
-space of `S²`. -/
+/-- *The orbit maps of the rotations of the sphere are submersions*: for every point {lean}`x` of
+$`S^2`, the differential of $`h \mapsto h \cdot x` at every point of $`\operatorname{SO}(3)` is onto
+the two-dimensional tangent space of $`S^2`. -/
 theorem surjective_mfderiv_smul_specialOrthogonalGroup_unitSphere
     (x : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (g : Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     Function.Surjective (mfderiv (Matrix.specialUnitaryGroup.model (Fin 3) ℝ) (𝓡 2)

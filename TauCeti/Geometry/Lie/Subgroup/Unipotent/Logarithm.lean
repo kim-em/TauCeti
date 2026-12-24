@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Lie.Subgroup.Units
 public import TauCeti.Analysis.Normed.Algebra.NilpotentExponential
 import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
 
+set_option doc.verso true
+
 /-!
 # Exponential coordinates for a unipotent subgroup
 

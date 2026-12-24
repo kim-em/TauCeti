@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary defining function of a regular sublevel
 
-Let `f : M → ℝ` be a smooth function on a boundaryless smooth manifold modelled on a real space `E`
-of dimension `n + 1`, and let `a` be a regular value of `f`. The sublevel `{f ≤ a}` is a smooth
-manifold with boundary for the atlas `TauCeti.scalarRegularSublevelChartedSpace`, with interior
-`{f < a}` and boundary the level `f⁻¹(a)`. This file shows that `a - f` is a global boundary
-defining function of it (`TauCeti.isBoundaryDefiningFunctionOn_scalarRegularSublevel`): its
-differential at a boundary point is `-df ∘ dj`, where the differential `dj` of the inclusion is
-invertible and `df ≠ 0` by regularity.
+Let $`f : M \to \mathbb{R}` be a smooth function on a boundaryless smooth manifold modelled on a
+real space $`E` of dimension $`n + 1`, and let $`a` be a regular value of $`f`. The sublevel
+$`\{f \le a\}` is a smooth manifold with boundary for the atlas
+{name}`TauCeti.scalarRegularSublevelChartedSpace`, with interior $`\{f < a\}` and boundary the level
+$`f^{-1}(a)`. This file shows that $`a - f` is a global boundary defining function of it
+({forward}`TauCeti.isBoundaryDefiningFunctionOn_scalarRegularSublevel`): its differential at a
+boundary point is $`-df \circ dj`, where the differential $`dj` of the inclusion is invertible and
+$`df \ne 0` by regularity.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 5.47 (regular sublevel sets are regular domains) and the subsequent
   discussion of boundary defining functions.
 -/
@@ -37,9 +41,9 @@ variable {n : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [F
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] {f : M → ℝ} {a : ℝ}
 
-/-- **The function of a regular sublevel is a global boundary defining function.** On the regular
-sublevel `{f ≤ a}`, the function `a - f` is smooth, positive on the interior `{f < a}`, zero on the
-boundary `f⁻¹(a)` and has nonzero differential there. -/
+/-- *The function of a regular sublevel is a global boundary defining function.* On the regular
+sublevel $`\{f \le a\}`, the function $`a - f` is smooth, positive on the interior $`\{f < a\}`,
+zero on the boundary $`f^{-1}(a)` and has nonzero differential there. -/
 theorem isBoundaryDefiningFunctionOn_scalarRegularSublevel (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hreg : IsRegularValue I 𝓘(ℝ) f a) (hn : finrank ℝ E = n + 1) :
     letI := scalarRegularSublevelChartedSpace (hf.of_le ENat.LEInfty.out) hreg hn

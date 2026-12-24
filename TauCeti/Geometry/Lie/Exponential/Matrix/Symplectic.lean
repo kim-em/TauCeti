@@ -10,35 +10,41 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import TauCeti.Algebra.Lie.Symplectic.Basic
 public import TauCeti.Analysis.Matrix.Exponential.Log
 public import TauCeti.Geometry.Lie.Exponential.OneParameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix exponential lines in the symplectic group
 
-This file identifies the matrices over `𝕜 = ℝ` or `ℂ` whose whole real exponential line lies in
-the symplectic matrix group: they are exactly the elements of the symplectic Lie algebra
-`LieAlgebra.Symplectic.sp l 𝕜`. It is the symplectic companion of the orthogonal characterization
-in `TauCeti/Geometry/Lie/Exponential/Matrix/SpecialOrthogonal.lean`. Over `ℝ` this is the Lie
-algebra of the real symplectic group `Sp(2n, ℝ)`; over `ℂ` it is the real Lie algebra underlying
-`Sp(2n, ℂ)`, whose intersection with the skew-Hermitian matrices is the Lie algebra of the compact
-symplectic group.
+This file identifies the matrices over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` whose whole real
+exponential line lies in the symplectic matrix group: they are exactly the elements of the
+symplectic Lie algebra {name}`LieAlgebra.Symplectic.sp` over $`\mathbb{k}`.
+It is the symplectic companion of the orthogonal characterization in
+{module -checked}`TauCeti.Geometry.Lie.Exponential.Matrix.SpecialOrthogonal`. Over $`\mathbb{R}`
+this is the Lie algebra of the real symplectic group $`\operatorname{Sp}(2n, \mathbb{R})`; over
+$`\mathbb{C}` it is the real Lie algebra underlying $`\operatorname{Sp}(2n, \mathbb{C})`, whose
+intersection with the skew-Hermitian matrices is the Lie algebra of the compact symplectic group.
 
-Both directions run through the conjugated form `Aᵀ = J * (-A) * J⁻¹` of skew-adjointness, since
-that is the shape the exponential transports: it becomes `(exp A)ᵀ = J * (exp A)⁻¹ * J⁻¹`, which is
-the symplectic condition. Conversely the symplectic condition holds along the whole line, so the
-exponential lines of `Aᵀ` and of `J * (-A) * J⁻¹` coincide and their generators agree.
+Both directions run through the conjugated form $`A^T = J \cdot (-A) \cdot J^{-1}` of
+skew-adjointness, since that is the shape the exponential transports: it becomes
+$`(\exp A)^T = J \cdot (\exp A)^{-1} \cdot J^{-1}`, which is the symplectic condition. Conversely
+the symplectic condition holds along the whole line, so the exponential lines of $`A^T` and of
+$`J \cdot (-A) \cdot J^{-1}` coincide and their generators agree.
 
-Because a symplectic matrix has determinant one (Mathlib's `SymplecticGroup.det_eq_one`), the
-exponential of an element of `sp` lands in the special linear group as well.
+Because a symplectic matrix has determinant one (Mathlib's {name}`SymplecticGroup.det_eq_one`), the
+exponential of an element of {name}`LieAlgebra.Symplectic.sp` lands in the special linear group as
+well.
 
 ## Main results
 
-* `Matrix.exp_mem_symplecticGroup_of_mem_sp`: the exponential of an element of the symplectic Lie
-  algebra is symplectic.
-* `Matrix.det_exp_eq_one_of_mem_sp`: that exponential has determinant one.
-* `Matrix.forall_exp_smul_mem_symplecticGroup_iff_mem_sp`: a matrix generates a one-parameter
-  subgroup of the symplectic group exactly when it lies in the symplectic Lie algebra.
-* `Matrix.IsHermitian.exp_mem_symplecticGroup_iff`: a Hermitian matrix has symplectic exponential
-  exactly when it lies in the symplectic Lie algebra.
+* {forward}`Matrix.exp_mem_symplecticGroup_of_mem_sp`: the exponential of an element of the
+  symplectic Lie algebra is symplectic.
+* {forward}`Matrix.det_exp_eq_one_of_mem_sp`: that exponential has determinant one.
+* {forward}`Matrix.forall_exp_smul_mem_symplecticGroup_iff_mem_sp`: a matrix generates a
+  one-parameter subgroup of the symplectic group exactly when it lies in the symplectic Lie algebra.
+* {forward}`Matrix.IsHermitian.exp_mem_symplecticGroup_iff`: a Hermitian matrix has symplectic
+  exponential exactly when it lies in the symplectic Lie algebra.
 -/
 
 public section
@@ -74,8 +80,8 @@ theorem det_exp_eq_one_of_mem_sp (A : Matrix (l ⊕ l) (l ⊕ l) 𝕜)
 
 /-- A matrix generates a one-parameter subgroup of the symplectic group exactly when it is
 skew-adjoint for the canonical skew-symmetric matrix, that is, exactly when it lies in the
-symplectic Lie algebra. The one-parameter subgroup is real, `t ↦ exp (t • A)` with `t : ℝ`, also
-when `𝕜 = ℂ`. -/
+symplectic Lie algebra. The one-parameter subgroup is real, $`t \mapsto \exp (t \cdot A)` with
+$`t : \mathbb{R}`, also when $`\mathbb{k} = \mathbb{C}`. -/
 @[simp]
 theorem forall_exp_smul_mem_symplecticGroup_iff_mem_sp (A : Matrix (l ⊕ l) (l ⊕ l) 𝕜) :
     (∀ t : ℝ, exp (t • A) ∈ symplecticGroup l 𝕜) ↔ A ∈ LieAlgebra.Symplectic.sp l 𝕜 := by
@@ -96,10 +102,11 @@ theorem forall_exp_smul_mem_symplecticGroup_iff_mem_sp (A : Matrix (l ⊕ l) (l 
     exact exp_mem_symplecticGroup_of_mem_sp (t • A)
       (((LieAlgebra.Symplectic.sp l 𝕜).toSubmodule.restrictScalars ℝ).smul_mem t hA)
 
-/-- **A Hermitian matrix has symplectic exponential exactly when it lies in the symplectic Lie
-algebra**: by injectivity of the exponential on Hermitian matrices, the symplectic condition
-`exp Xᵀ = (exp X)ᵀ = J (exp X)⁻¹ J⁻¹ = exp (J (-X) J⁻¹)` forces `Xᵀ = J (-X) J⁻¹`. Over `ℝ` this
-says a symmetric matrix has exponential in `Sp(2n, ℝ)` exactly when it lies in `𝔰𝔭(2n, ℝ)`. -/
+/-- *A Hermitian matrix has symplectic exponential exactly when it lies in the symplectic Lie
+algebra*: by injectivity of the exponential on Hermitian matrices, the symplectic condition
+$`\exp X^T = (\exp X)^T = J (\exp X)^{-1} J^{-1} = \exp (J (-X) J^{-1})` forces
+$`X^T = J (-X) J^{-1}`. Over $`\mathbb{R}` this says a symmetric matrix has exponential in
+$`\operatorname{Sp}(2n, \mathbb{R})` exactly when it lies in $`\mathfrak{sp}(2n, \mathbb{R})`. -/
 theorem IsHermitian.exp_mem_symplecticGroup_iff {X : Matrix (l ⊕ l) (l ⊕ l) 𝕜}
     (hX : X.IsHermitian) :
     NormedSpace.exp X ∈ symplecticGroup l 𝕜 ↔ X ∈ LieAlgebra.Symplectic.sp l 𝕜 := by

@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Embedded
 import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion in compact commutative Lie groups
 
-In a compact commutative Lie group `G`, the elements `g` with `g ^ n = 1`, for `n ≠ 0`, form a
-closed subgroup, the kernel of the `n`-th power homomorphism. Its Lie algebra is trivial, since
-`exp (t ξ / n) ^ n = exp (t ξ)`, so it is discrete; being compact, it is finite
-(`TauCeti.Lie.finite_setOf_pow_eq_one`). Hence `G` has countably many elements of finite order
-(`TauCeti.Lie.countable_setOf_isOfFinOrder`).
+In a compact commutative Lie group $`G`, the elements $`g` with $`g^n = 1`, for $`n \ne 0`, form a
+closed subgroup, the kernel of the $`n`-th power homomorphism. Its Lie algebra is trivial, since
+$`\exp (t \xi / n)^n = \exp (t \xi)`, so it is discrete; being compact, it is finite
+({forward}`TauCeti.Lie.finite_setOf_pow_eq_one`). Hence $`G` has countably many elements of finite
+order ({forward}`TauCeti.Lie.countable_setOf_isOfFinOrder`).
 
 ## Main results
 
-* `TauCeti.Lie.finite_setOf_pow_eq_one`: a compact commutative Lie group has finitely many
-  elements `g` with `g ^ n = 1`, for `n ≠ 0`.
-* `TauCeti.Lie.countable_setOf_isOfFinOrder`: a compact commutative Lie group has countably many
-  elements of finite order.
+* {forward}`TauCeti.Lie.finite_setOf_pow_eq_one`: a compact commutative Lie group has finitely many
+  elements $`g` with $`g^n = 1`, for $`n \ne 0`.
+* {forward}`TauCeti.Lie.countable_setOf_isOfFinOrder`: a compact commutative Lie group has countably
+  many elements of finite order.
 -/
 
 public section
@@ -43,9 +46,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable (I) in
 include I in
-/-- **A compact commutative Lie group has finitely many elements of order dividing `n`**, for
-`n ≠ 0`. They form a closed subgroup with trivial Lie algebra, since
-`exp (t ξ / n) ^ n = exp (t ξ)`, so it is discrete and compact, hence finite. -/
+/-- *A compact commutative Lie group has finitely many elements of order dividing {lean}`n`*, for
+$`n \ne 0`. They form a closed subgroup with trivial Lie algebra, since
+$`\exp (t \xi / n)^n = \exp (t \xi)`, so it is discrete and compact, hence finite. -/
 theorem finite_setOf_pow_eq_one [CompactSpace G] {n : ℕ} (hn : n ≠ 0) :
     {g : G | g ^ n = 1}.Finite := by
   have : T2Space G := I.t2Space_of_lieGroup ∞
@@ -75,7 +78,7 @@ theorem finite_setOf_pow_eq_one [CompactSpace G] {n : ℕ} (hn : n ≠ 0) :
 
 variable (I) in
 include I in
-/-- **A compact commutative Lie group has countably many elements of finite order**, finitely many
+/-- *A compact commutative Lie group has countably many elements of finite order*, finitely many
 of each order. -/
 theorem countable_setOf_isOfFinOrder [CompactSpace G] : {g : G | IsOfFinOrder g}.Countable := by
   refine (Set.countable_iUnion fun n : ℕ ↦

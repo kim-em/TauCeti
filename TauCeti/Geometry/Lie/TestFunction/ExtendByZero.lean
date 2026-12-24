@@ -9,29 +9,34 @@ public import TauCeti.Geometry.Lie.TestFunction.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Topology.Sets.Opens
 public import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero of test functions from an open subset
 
-An open subset `U` of a manifold `G` is a manifold with the induced charts, so it has its own
-test functions `LieTestFunction I U`. Extending such a test function by zero outside `U` gives a
-test function on `G` when `G` is Hausdorff: the support closure is a compact subset of `U`, so the
-extension vanishes near every point outside `U`. Conversely, a test function on `G` whose support
-closure lies in `U` restricts to a test function on `U`, and the two operations are inverse.
+An open subset $`U` of a manifold $`G` is a manifold with the induced charts, so it has its own test
+functions $`\operatorname{LieTestFunction}(I, U)`. Extending such a test function by zero outside
+$`U` gives a test function on $`G` when $`G` is Hausdorff: the support closure is a compact subset
+of $`U`, so the extension vanishes near every point outside $`U`. Conversely, a test function on
+$`G` whose support closure lies in $`U` restricts to a test function on $`U`, and the two operations
+are inverse.
 
 ## Main definitions
 
-* `TauCeti.LieTestFunction.extendByZero U`: the `ℂ`-linear extension by zero
-  `LieTestFunction I U → LieTestFunction I G`.
-* `TauCeti.LieTestFunction.restrict a h`: the restriction to `U` of a test function `a` with
-  `tsupport a ⊆ U`.
+* {forward}`TauCeti.LieTestFunction.extendByZero` $`U`: the $`\mathbb{C}`-linear extension by zero
+  $`\operatorname{LieTestFunction}(I, U) \to \operatorname{LieTestFunction}(I, G)`.
+* {forward}`TauCeti.LieTestFunction.restrict` $`a` $`h`: the restriction to $`U` of a test function
+  $`a` with $`\operatorname{tsupport}(a) \subseteq U`.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.tsupport_extendByZero`: the support closure of `extendByZero U a` is
-  the image of that of `a`.
-* `TauCeti.LieTestFunction.extendByZero_restrict`, `restrict_extendByZero`: extension by zero and
-  restriction are inverse to each other.
+* {forward}`TauCeti.LieTestFunction.tsupport_extendByZero`: the support closure of
+  {forward}`TauCeti.LieTestFunction.extendByZero` $`U` $`a` is the image of that of $`a`.
+* {forward}`TauCeti.LieTestFunction.extendByZero_restrict`,
+  {forward (full := TauCeti.LieTestFunction.restrict_extendByZero)}`restrict_extendByZero`:
+  extension by zero and restriction are inverse to each other.
 -/
 
 public section
@@ -51,8 +56,9 @@ section ExtendByZero
 
 variable [T2Space G]
 
-/-- Extension by zero of test functions on an open subset `U` of `G`:
-`extendByZero U a x = a x` for `x ∈ U`, and `0` otherwise. -/
+/-- Extension by zero of test functions on an open subset {lean}`U` of {lean}`G`:
+{lean}`∀ (a : LieTestFunction I U) (x : U), extendByZero U a x = a x` for $`x \in U`, and $`0`
+otherwise. -/
 noncomputable def extendByZero : LieTestFunction I U →ₗ[ℂ] LieTestFunction I G where
   toFun a := ⟨Subtype.val.extend a 0, a.contMDiff.extend_zero a.hasCompactSupport,
     a.hasCompactSupport.extend_zero continuous_subtypeVal⟩
@@ -98,7 +104,8 @@ section Restrict
 
 variable {U}
 
-/-- The restriction to an open subset `U` of a test function `a` with `tsupport a ⊆ U`. -/
+/-- The restriction to an open subset {lean}`U` of a test function {lean}`a` with
+{lean}`tsupport a ⊆ U`. -/
 def restrict (a : LieTestFunction I G) (h : tsupport a ⊆ U) : LieTestFunction I U :=
   ⟨fun x ↦ a x, a.contMDiff.comp contMDiff_subtypeVal, a.hasCompactSupport.comp_subtypeVal h⟩
 

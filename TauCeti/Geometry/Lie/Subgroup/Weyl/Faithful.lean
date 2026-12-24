@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.Torus
 public import TauCeti.Geometry.Lie.Subgroup.Weyl.Group
 import TauCeti.Geometry.Lie.Subgroup.Torus.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful Weyl group actions
@@ -18,13 +21,14 @@ adjoint actions of the normalizer quotient. The statements apply to arbitrary mo
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.normalizerQuotientMulAut_injective`: faithful action on the torus.
-* `TauCeti.Lie.IsMaximalTorus.weylAdjointRepresentation_injective`: faithful adjoint action
+* {forward}`TauCeti.Lie.IsMaximalTorus.normalizerQuotientMulAut_injective`: faithful action on the
+  torus.
+* {forward}`TauCeti.Lie.IsMaximalTorus.weylAdjointRepresentation_injective`: faithful adjoint action
   on the Lie algebra of the torus.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Corollary 4.52,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Corollary 4.52,
   p.206, and Section 6 (Analytic Weyl Group), p.207.
 -/
 

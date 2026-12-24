@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Functor
 public import Mathlib.Algebra.Lie.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of a product Lie group
@@ -17,18 +20,21 @@ arbitrary models with corners and independent model and carrier universes.
 
 ## Main results
 
-* `TauCeti.Lie.prodLieEquiv`: the Lie-algebra equivalence induced by the two projections.
-* `TauCeti.Lie.prodLieEquiv_apply`: its two components are the native Lie maps of the projections.
-* `TauCeti.Lie.lieMap_fst_prodLieEquiv_symm` and
-  `TauCeti.Lie.lieMap_snd_prodLieEquiv_symm`: the projections recover the two input derivations.
-* `TauCeti.Lie.lieMap_inl_add_lieMap_inr`: a derivation of the product is the sum of the images of
-  its components under the inclusions of the factors.
-* `TauCeti.Lie.lieMap_noncommCoprod`: the Lie map of `(g, g') ↦ φ g * ψ g'` for commuting smooth
-  homomorphisms `φ` and `ψ` is the sum of their Lie maps on the two components.
+* {forward}`TauCeti.Lie.prodLieEquiv`: the Lie-algebra equivalence induced by the two projections.
+* {forward}`TauCeti.Lie.prodLieEquiv_apply`: its two components are the native Lie maps of the
+  projections.
+* {forward}`TauCeti.Lie.lieMap_fst_prodLieEquiv_symm` and
+  {forward}`TauCeti.Lie.lieMap_snd_prodLieEquiv_symm`: the projections recover the two input
+  derivations.
+* {forward}`TauCeti.Lie.lieMap_inl_add_lieMap_inr`: a derivation of the product is the sum of the
+  images of its components under the inclusions of the factors.
+* {forward}`TauCeti.Lie.lieMap_noncommCoprod`: the Lie map of
+  $`(g, g') \mapsto \varphi(g) \cdot \psi(g')` for commuting smooth homomorphisms $`\varphi` and
+  $`\psi` is the sum of their Lie maps on the two components.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113, Cambridge University Press (2008), Chapter 3, §3.8, proof of
   Theorem 3.41, p.42, for the product Lie-algebra identification.
 -/
@@ -172,8 +178,8 @@ theorem lieMap_inl_add_lieMap_inr (D : LeftInvariantDerivation (I.prod I') (G ×
   refine EquivLike.injective (prodLieEquiv (I := I) (I' := I') (G := G) (G' := G')) ?_
   simp
 
-/-- The Lie map of the product `(g, g') ↦ φ g * ψ g'` of two smooth homomorphisms with commuting
-images is the sum of their Lie maps on the two components. -/
+/-- The Lie map of the product $`(g, g') \mapsto \varphi(g) \cdot \psi(g')` of two smooth
+homomorphisms with commuting images is the sum of their Lie maps on the two components. -/
 @[simp]
 theorem lieMap_noncommCoprod
     {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [FiniteDimensional ℝ E'']

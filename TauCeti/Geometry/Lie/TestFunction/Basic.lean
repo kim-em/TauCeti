@@ -12,43 +12,56 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import Mathlib.Topology.Algebra.Group.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Test functions on a Lie group
 
-A *test function* on a manifold `G` modelled on `I` is a smooth complex-valued function with
-compact support. For a real Lie group `G` these are the functions `C_c^∞(G)` that act on smooth
-representations by integration and serve as the archimedean factor of adelic test functions.
+A _test function_ on a manifold $`G` modelled on $`I` is a smooth complex-valued function with
+compact support. For a real Lie group $`G` these are the functions $`C_c^{\infty}(G)` that act on
+smooth representations by integration and serve as the archimedean factor of adelic test functions.
 
-This file sets up the type `LieTestFunction I G` of these functions with its complex vector-space
-structure, and the operations that use the group law: left and right translation, inversion
-`a ↦ a (g⁻¹)`, complex conjugation and the involution `a ↦ a^*`, `a^* g = conj (a g⁻¹)`.
+This file sets up the type {forward}`TauCeti.LieTestFunction` with parameters $`I` and $`G` of these
+functions with its complex vector-space structure, and the operations that use the group law: left
+and right translation, inversion $`a \mapsto a (g^{-1})`, complex conjugation and the involution
+$`a \mapsto a^*`, $`a^*(g) = \operatorname{conj}(a(g^{-1}))`.
 
-It is modelled on Mathlib's `TestFunction`, which treats test functions on an open subset of a
-normed space; `LieTestFunction I G` uses `ContMDiff` in its place, since a Lie group is in general
-not an open subset of a normed space.
+It is modelled on Mathlib's
+{name (scope := "Mathlib.Analysis.Distribution.TestFunction")}`TestFunction`, which treats test
+functions on an open subset of a normed space; {forward}`TauCeti.LieTestFunction` with parameters
+$`I` and $`G` uses {name}`ContMDiff` in its place, since a Lie group is in general not an open
+subset of a normed space.
 
 ## Main definitions
 
-* `TauCeti.LieTestFunction I G`: the smooth complex functions on `G` with compact support.
-* `TauCeti.LieTestFunction.toContMDiffMap`: a test function as a bundled smooth map.
-* `TauCeti.LieTestFunction.leftTranslate g`: the left translation `a ↦ (x ↦ a (g⁻¹ * x))`.
-* `TauCeti.LieTestFunction.rightTranslate g`: the right translation `a ↦ (x ↦ a (x * g))`.
-* `TauCeti.LieTestFunction.inversion`: `a ↦ (x ↦ a x⁻¹)`.
-* `TauCeti.LieTestFunction.conj`: pointwise complex conjugation, a conjugate-linear map.
-* `TauCeti.LieTestFunction.involution`: `a ↦ (x ↦ conj (a x⁻¹))`, a conjugate-linear involution.
+* {forward}`TauCeti.LieTestFunction` with parameters $`I` and $`G`: the smooth complex functions on
+  $`G` with compact support.
+* {forward}`TauCeti.LieTestFunction.toContMDiffMap`: a test function as a bundled smooth map.
+* {forward}`TauCeti.LieTestFunction.leftTranslate` $`g`: the left translation
+  $`a \mapsto (x \mapsto a(g^{-1} x))`.
+* {forward}`TauCeti.LieTestFunction.rightTranslate` $`g`: the right translation
+  $`a \mapsto (x \mapsto a(x g))`.
+* {forward}`TauCeti.LieTestFunction.inversion`: $`a \mapsto (x \mapsto a x^{-1})`.
+* {forward}`TauCeti.LieTestFunction.conj`: pointwise complex conjugation, a conjugate-linear map.
+* {forward}`TauCeti.LieTestFunction.involution`:
+  $`a \mapsto (x \mapsto \operatorname{conj}(a(x^{-1})))`, a conjugate-linear involution.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.tsupport_leftTranslate`, `tsupport_rightTranslate`,
-  `tsupport_inversion`, `tsupport_conj`, `tsupport_involution`: the support closures of the
-  transformed functions, in pointwise form (`g • K`, `MulOpposite.op g⁻¹ • K`, `K⁻¹`); the same
-  formulas hold for the supports.
+* {forward}`TauCeti.LieTestFunction.tsupport_leftTranslate`,
+  {forward (full := TauCeti.LieTestFunction.tsupport_rightTranslate)}`tsupport_rightTranslate`,
+  {forward (full := TauCeti.LieTestFunction.tsupport_inversion)}`tsupport_inversion`,
+  {forward (full := TauCeti.LieTestFunction.tsupport_conj)}`tsupport_conj`,
+  {forward (full := TauCeti.LieTestFunction.tsupport_involution)}`tsupport_involution`: the support
+  closures of the transformed functions, in pointwise form ($`g \cdot K`, $`K \cdot g^{-1}`,
+  $`K^{-1}`); the same formulas hold for the supports.
 
 ## Conventions
 
-Right translation is `R(y) a (x) = a (x * y)` and left translation is `L(y) a (x) = a (y⁻¹ * x)`,
-so that `L(x) ∘ L(y) = L(x * y)` and `R(x) ∘ R(y) = R(x * y)`.
+Right translation is $`R(y) a (x) = a(x y)` and left translation is $`L(y) a (x) = a(y^{-1} x)`,
+so that $`L(x) \circ L(y) = L(x \cdot y)` and $`R(x) \circ R(y) = R(x \cdot y)`.
 -/
 
 public section
@@ -62,8 +75,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   (G : Type*) [TopologicalSpace G] [ChartedSpace H G]
 
-/-- The test functions on a manifold `G` modelled on `I`: smooth complex-valued functions on `G`
-with compact support. For a real Lie group `G` this is the space `C_c^∞(G)`. -/
+/-- The test functions on a manifold {lean}`G` modelled on {lean}`I`: smooth complex-valued
+functions on {lean}`G` with compact support. For a real Lie group {lean}`G` this is the space
+$`C_c^{\infty}(G)`. -/
 structure LieTestFunction where
   /-- The underlying function. Use the coercion instead. -/
   protected toFun : G → ℂ
@@ -82,7 +96,7 @@ instance : FunLike (LieTestFunction I G) G ℂ where
 protected theorem contMDiff (a : LieTestFunction I G) : ContMDiff I 𝓘(ℝ, ℂ) ∞ a :=
   a.contMDiff'
 
-/-- A test function is `Cⁿ` for every natural number `n`. -/
+/-- A test function is $`C^n` for every natural number {lean}`n`. -/
 theorem contMDiff_natCast (a : LieTestFunction I G) (n : ℕ) : ContMDiff I 𝓘(ℝ, ℂ) n a :=
   contMDiff_infty.1 a.contMDiff n
 
@@ -99,7 +113,7 @@ protected theorem continuous (a : LieTestFunction I G) : Continuous a :=
 theorem toFun_eq_coe (a : LieTestFunction I G) : a.toFun = (a : G → ℂ) :=
   (rfl)
 
-/-- See note [custom simps projection]. -/
+/-- See note \[custom simps projection\]. -/
 def Simps.coe (a : LieTestFunction I G) : G → ℂ := a
 
 initialize_simps_projections LieTestFunction (toFun → coe, as_prefix coe)
@@ -172,7 +186,7 @@ instance {R : Type*} [Semiring R] [Module R ℂ] [SMulCommClass ℝ R ℂ] [Cont
     Module R (LieTestFunction I G) := fast_instance% FunLike.module
 
 variable (I G) in
-/-- The coercion of test functions to functions, as a `ℂ`-linear map. -/
+/-- The coercion of test functions to functions, as a $`\mathbb{C}`-linear map. -/
 def toFunction : LieTestFunction I G →ₗ[ℂ] G → ℂ where
   toFun a := a
   map_add' _ _ := rfl
@@ -219,7 +233,8 @@ section LieGroup
 
 variable [Group G] [LieGroup I ∞ G]
 
-/-- Left translation of test functions by `g`: `leftTranslate g a x = a (g⁻¹ * x)`. -/
+/-- Left translation of test functions by {lean}`g`:
+$`\operatorname{leftTranslate}(g, a, x) = a(g^{-1} x)`. -/
 def leftTranslate (g : G) : LieTestFunction I G →ₗ[ℂ] LieTestFunction I G :=
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   { toFun a := ⟨fun x ↦ a (g⁻¹ * x), a.contMDiff.comp (contMDiff_mul_left (I := I) (n := ∞)),
@@ -252,7 +267,8 @@ theorem tsupport_leftTranslate (g : G) (a : LieTestFunction I G) :
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   rw [tsupport, support_leftTranslate, closure_smul, tsupport]
 
-/-- Right translation of test functions by `g`: `rightTranslate g a x = a (x * g)`. -/
+/-- Right translation of test functions by {lean}`g`:
+$`\operatorname{rightTranslate}(g, a, x) = a(x g)`. -/
 def rightTranslate (g : G) : LieTestFunction I G →ₗ[ℂ] LieTestFunction I G :=
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   { toFun a := ⟨fun x ↦ a (x * g), a.contMDiff.comp (contMDiff_mul_right (I := I) (n := ∞)),
@@ -285,7 +301,7 @@ theorem tsupport_rightTranslate (g : G) (a : LieTestFunction I G) :
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   rw [tsupport, support_rightTranslate, closure_smul, tsupport]
 
-/-- The inversion of test functions: `inversion a x = a x⁻¹`. -/
+/-- The inversion of test functions: $`\operatorname{inversion}(a, x) = a(x^{-1})`. -/
 def inversion : LieTestFunction I G →ₗ[ℂ] LieTestFunction I G :=
   have := topologicalGroup_of_lieGroup I ∞ (G := G)
   { toFun a := ⟨fun x ↦ a x⁻¹, a.contMDiff.comp (contMDiff_inv I ∞),
@@ -323,9 +339,10 @@ theorem inversion_rightTranslate (g : G) (a : LieTestFunction I G) :
 theorem conj_inversion (a : LieTestFunction I G) : conj (inversion a) = inversion (conj a) :=
   (rfl)
 
-/-- The involution of test functions, `involution a x = conj (a x⁻¹)`. For a unimodular group
-this is the involution for which the integrated action of `involution a` in a unitary
-representation is the adjoint of that of `a`. -/
+/-- The involution of test functions,
+$`\operatorname{involution}(a, x) = \operatorname{conj}(a(x^{-1}))`. For a unimodular group this is
+the involution for which the integrated action of {forward}`TauCeti.LieTestFunction.involution`
+applied to $`a` in a unitary representation is the adjoint of that of $`a`. -/
 def involution : LieTestFunction I G →ₗ⋆[ℂ] LieTestFunction I G :=
   conj.comp inversion
 

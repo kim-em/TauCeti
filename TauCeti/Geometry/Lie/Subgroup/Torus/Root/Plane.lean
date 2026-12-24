@@ -12,38 +12,46 @@ public import TauCeti.Geometry.Lie.Tangent.LieEquiv
 import TauCeti.Algebra.Lie.InvariantForm.RootPlane
 -- Proof-only: root-plane decompositions of maximal abelian subspaces.
 import TauCeti.Algebra.Lie.InvariantForm.RootPlane.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real root planes of a maximal torus
 
-Let `T` be a maximal torus of a compact Lie group `G`, with Lie algebra `𝔱` inside the Lie algebra
-`𝔤` of left-invariant derivations, and let `B` be an invariant inner product on `𝔤`, for instance
-the one obtained by averaging over `G` (`TauCeti.Lie.exists_isSymm_bilinForm_Ad_invariant` with
-`TauCeti.Lie.lieInvariant_of_isInvariantForm`). This file proves the **real root decomposition**
+Let $`T` be a maximal torus of a compact Lie group $`G`, with Lie algebra $`\mathfrak{t}` inside the
+Lie algebra $`\mathfrak{g}` of left-invariant derivations, and let $`B` be an invariant inner
+product on $`\mathfrak{g}`, for instance the one obtained by averaging over $`G`
+({name (scope := "TauCeti.Geometry.Lie.Adjoint.InvariantForm")}`TauCeti.Lie.exists_isSymm_bilinForm_Ad_invariant`
+with
+{name (scope := "TauCeti.Geometry.Lie.Adjoint.InvariantForm")}`TauCeti.Lie.lieInvariant_of_isInvariantForm`).
+This file proves the *real root decomposition*
 
-`𝔤 = 𝔱 ⊕ E₁ ⊕ ⋯ ⊕ E_r`
+$`\mathfrak{g} = \mathfrak{t} \oplus E_1 \oplus \cdots \oplus E_r`
 
-into `𝔱` and pairwise `B`-orthogonal two-dimensional real root planes `E_k`, on each of which
-every `H ∈ 𝔱` acts by `ad H = α_k(H) J_k` for a nonzero real root `α_k ∈ 𝔱*` and a `B`-skew
-complex structure `J_k` (`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`).
+into $`\mathfrak{t}` and pairwise $`B`-orthogonal two-dimensional real root planes $`E_k`, on each
+of which every $`H \in \mathfrak{t}` acts by $`ad H = \alpha_k(H) J_k` for a nonzero real root
+$`\alpha_k \in \mathfrak{t}^*` and a $`B`-skew complex structure $`J_k`
+({forward}`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`).
 
 This is the root-plane decomposition of a commutative subspace
-(`TauCeti.exists_isInternal_isRootPlane`) for `t = 𝔱`: the centralizer of `𝔱` in `𝔤` is `𝔱` itself,
-because the Lie algebra of a maximal torus is a maximal abelian subalgebra
-(`TauCeti.Lie.IsMaximalTorus.iInf_ker_ad_eq`).
+({name}`TauCeti.exists_isInternal_isRootPlane`) for $`t = \mathfrak{t}`: the centralizer of
+$`\mathfrak{t}` in $`\mathfrak{g}` is $`\mathfrak{t}` itself, because the Lie algebra of a maximal
+torus is a maximal abelian subalgebra ({name}`TauCeti.Lie.IsMaximalTorus.iInf_ker_ad_eq`).
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`: the real root decomposition of the
-  Lie algebra of a compact Lie group with respect to a maximal torus.
-* `TauCeti.Lie.IsMaximalTorus.exists_isRootPlaneDecomposition`: the image of the Lie algebra of a
-  maximal torus in `GroupLieAlgebra I G` carries a root-plane decomposition with a regular element.
-* `TauCeti.Lie.IsMaximalTorus.lie_mem_of_isRootPlane`: for `v` in a root plane of a maximal
-  torus with rotation `J`, the bracket `⁅v, J v⁆` lies in `𝔱`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`: the real root decomposition
+  of the Lie algebra of a compact Lie group with respect to a maximal torus.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_isRootPlaneDecomposition`: the image of the Lie
+  algebra of a maximal torus in $`\operatorname{GroupLieAlgebra}(I, G)` carries a root-plane
+  decomposition with a regular element.
+* {forward}`TauCeti.Lie.IsMaximalTorus.lie_mem_of_isRootPlane`: for $`v` in a root plane of a
+  maximal torus with rotation $`J`, the bracket $`[v, J(v)]` lies in $`\mathfrak{t}`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 1 and Chapter V, § 1.
 -/
 
@@ -64,11 +72,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **Real root decomposition of a compact Lie algebra.** For a maximal torus `T` of a compact Lie
-group `G` and a symmetric positive definite invariant form `B` on its Lie algebra `𝔤`, the Lie
-algebra is the internal direct sum of the Lie algebra `𝔱` of `T` and finitely many pairwise
-`B`-orthogonal two-dimensional root planes `E_k`, orthogonal to `𝔱`, on which every `H ∈ 𝔱` acts by
-`ad H = α_k(H) J_k` for a nonzero root `α_k`. -/
+/-- *Real root decomposition of a compact Lie algebra.* For a maximal torus {lean}`T` of a compact
+Lie group {lean}`G` and a symmetric positive definite invariant form {lean}`B` on its Lie algebra
+$`\mathfrak{g}`, the Lie algebra is the internal direct sum of the Lie algebra $`\mathfrak{t}` of
+{lean}`T` and finitely many pairwise {lean}`B`-orthogonal two-dimensional root planes $`E_k`,
+orthogonal to $`\mathfrak{t}`, on which every $`H \in \mathfrak{t}` acts by
+$`ad H = \alpha_k(H) J_k` for a nonzero root $`\alpha_k`. -/
 theorem IsMaximalTorus.exists_isInternal_isRootPlane {T : Subgroup G} (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)} (hB : B.IsSymm)
     (hpos : ∀ X, X ≠ 0 → 0 < B X X) (hinv : B.lieInvariant (LeftInvariantDerivation I G)) :
@@ -90,11 +99,12 @@ theorem IsMaximalTorus.exists_isInternal_isRootPlane {T : Subgroup G} (hT : IsMa
   rw [hT.iInf_ker_ad_eq] at hint hC
   exact ⟨r, α, V, J, hint, hroot, hne, hrank, hC, hV⟩
 
-/-- **Root-plane decompositions over a maximal torus.** Let `T` be a maximal torus of a compact Lie
-group, `B` a symmetric positive definite invariant form on `𝔤`, and `t` the image of the Lie
-algebra `𝔱` of `T` under the evaluation `e` at the identity. Then `t` is a maximal abelian subspace
-of `𝔤`, so its root planes form a root-plane decomposition `𝔤 = t + Σ F_k` with two-dimensional
-planes, and some `X ∈ t` is regular: no root vanishes at it. -/
+/-- *Root-plane decompositions over a maximal torus.* Let {lean}`T` be a maximal torus of a compact
+Lie group, {lean}`B` a symmetric positive definite invariant form on $`\mathfrak{g}`, and {lean}`t`
+the image of the Lie algebra $`\mathfrak{t}` of {lean}`T` under the evaluation $`e` at the identity.
+Then {lean}`t` is a maximal abelian subspace of $`\mathfrak{g}`, so its root planes form a
+root-plane decomposition $`\mathfrak{g} = t + \Sigma F_k` with two-dimensional planes, and some
+$`X \in t` is regular: no root vanishes at it. -/
 theorem IsMaximalTorus.exists_isRootPlaneDecomposition {T : Subgroup G} (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)} {t : Submodule ℝ (GroupLieAlgebra I G)}
     (hBs : B.IsSymm) (hpos : ∀ a, a ≠ 0 → 0 < B a a) (hB : B.lieInvariant (GroupLieAlgebra I G))
@@ -128,9 +138,10 @@ theorem IsMaximalTorus.exists_isRootPlaneDecomposition {T : Subgroup G} (hT : Is
   have h := hs Y hYs (e D) (hts.le (he D hD))
   rwa [← e.apply_symm_apply Y, ← LieEquiv.map_lie, EmbeddingLike.map_eq_zero_iff] at h
 
-/-- **The bracket of a root vector with its rotation lies in the Lie algebra of a maximal torus.**
-For a root plane `V` of the Lie algebra `𝔱` of a maximal torus, with rotation `J`, and `v ∈ V`, the
-bracket `⁅v, J v⁆` commutes with `𝔱`, so it lies in `𝔱` by maximality. -/
+/-- *The bracket of a root vector with its rotation lies in the Lie algebra of a maximal torus.* For
+a root plane {lean}`V` of the Lie algebra $`\mathfrak{t}` of a maximal torus, with rotation
+{lean}`J`, and $`v \in V`, the bracket $`[v, J(v)]` commutes with $`\mathfrak{t}`, so it lies in
+$`\mathfrak{t}` by maximality. -/
 theorem IsMaximalTorus.lie_mem_of_isRootPlane {T : Subgroup G} (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)}
     {α : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}

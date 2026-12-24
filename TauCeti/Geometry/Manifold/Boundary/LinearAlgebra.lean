@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Model
 public import TauCeti.LinearAlgebra.Orientation.Basis
 
+set_option doc.verso true
+
 /-!
 # Determinants at the boundary hyperplane
 
@@ -70,7 +72,7 @@ namespace EuclideanSpace
 
 open TauCeti
 
-/-- The standard-basis determinant of the prepended family equals `v 0` times the
+/-- The standard-basis determinant of the prepended family equals {lean}`v 0` times the
 boundary family's standard-basis determinant. -/
 theorem det_cons_boundary {n : ℕ} (v : EuclideanSpace ℝ (Fin (n + 1)))
     (w : Fin n → EuclideanSpace ℝ (Fin n)) :

@@ -9,18 +9,20 @@ public import TauCeti.Geometry.Lie.Subgroup.Conjugation
 public import TauCeti.Algebra.Lie.Solvable.Basic
 public import TauCeti.Algebra.Lie.Solvable.NilpotentAction
 
+set_option doc.verso true
+
 /-!
 # Solvable radicals in the ambient algebra
 
-The radical and its bracket with the Lie algebra are subspaces of `A`. They are invariant
+The radical and its bracket with the Lie algebra are subspaces of $`A`. They are invariant
 under conjugation, including conjugation by elements outside the identity
-component. The bracket consists of nilpotent elements of `A`.
+component. The bracket consists of nilpotent elements of $`A`.
 
 ## References
 
-* Dave Witte Morris, *Ratner’s Theorems on Unipotent Flows*,
-  [§4.9](https://arxiv.org/pdf/math/0310402#page=159), Definition 4.9.13 and Theorem 4.9.17, for the radical
-  and the triangular form of solvable groups.
+* Dave Witte Morris, _Ratner’s Theorems on Unipotent Flows_,
+  [§4.9](https://arxiv.org/pdf/math/0310402#page=159), Definition 4.9.13 and Theorem 4.9.17, for the
+  radical and the triangular form of solvable groups.
 -/
 
 public section

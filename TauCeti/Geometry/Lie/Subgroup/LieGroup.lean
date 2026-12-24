@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Manifold
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie-group structures from subgroup slice charts
@@ -18,18 +21,18 @@ from an ambient Lie group are smooth for the slice-chart manifold structure.
 
 ## Main results
 
-* `Subgroup.contMDiff_subtypeVal_chartedSpaceOfIsSliceChart` proves that the subgroup inclusion is
-  smooth.
-* `Subgroup.contMDiff_iff_comp_subtypeVal_chartedSpaceOfIsSliceChart` characterizes smooth maps
-  into the subgroup by their composites with the inclusion.
-* `Subgroup.contMDiffMul_chartedSpaceOfIsSliceChart` makes inherited multiplication smooth.
-* `Subgroup.lieGroup_chartedSpaceOfIsSliceChart` equips the charted subgroup with the inherited
-  Lie-group operations.
+* {forward}`Subgroup.contMDiff_subtypeVal_chartedSpaceOfIsSliceChart` proves that the subgroup
+  inclusion is smooth.
+* {forward}`Subgroup.contMDiff_iff_comp_subtypeVal_chartedSpaceOfIsSliceChart` characterizes smooth
+  maps into the subgroup by their composites with the inclusion.
+* {forward}`Subgroup.contMDiffMul_chartedSpaceOfIsSliceChart` makes inherited multiplication smooth.
+* {forward}`Subgroup.lieGroup_chartedSpaceOfIsSliceChart` equips the charted subgroup with the
+  inherited Lie-group operations.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section

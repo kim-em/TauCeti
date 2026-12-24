@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Geometry.Lie.Adjoint.Basic
 public import TauCeti.Geometry.Lie.Tangent.LieEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action on left-invariant derivations
 
 The tangent adjoint action is transported across the canonical Lie equivalence between the tangent
-space at the identity and left-invariant derivations. The result is the group adjoint `Ad` on
-Mathlib's Lie algebra `LeftInvariantDerivation I G`.
+space at the identity and left-invariant derivations. The result is the group adjoint
+{forward (full := TauCeti.Lie.Ad)}`Ad` on Mathlib's Lie algebra {name}`LeftInvariantDerivation` of
+$`I` and $`G`.
 
 The canonical derivation–tangent equivalence uses Hausdorffness to identify point derivations with
-tangent vectors through global smooth functions. This imposes no extra public hypothesis on `Ad`
-or its group laws: a charted space over the normed model is `T1`, and a `T1` topological group is
-Hausdorff. No boundaryless manifold assumption is needed, because a Lie group's identity is
-automatically an interior point.
+tangent vectors through global smooth functions. This imposes no extra public hypothesis on
+{forward (full := TauCeti.Lie.Ad)}`Ad` or its group laws: a charted space over the normed model is
+$`T_1`, and a $`T_1` topological group is Hausdorff. No boundaryless manifold assumption is needed,
+because a Lie group's identity is automatically an interior point.
 
 ## Main definitions
 
-* `TauCeti.Lie.Ad`: the group adjoint, as a monoid homomorphism into the automorphisms of
+* {forward}`TauCeti.Lie.Ad`: the group adjoint, as a monoid homomorphism into the automorphisms of
   left-invariant derivations.
 
 ## Main results
 
-* `TauCeti.Lie.leftInvariantDerivationLinearIsometryEquivModelVectorSpace_Ad`: the canonical
-  derivation–model equivalence intertwines `Ad` and `tangentAd`.
+* {forward}`TauCeti.Lie.leftInvariantDerivationLinearIsometryEquivModelVectorSpace_Ad`: the
+  canonical derivation–model equivalence intertwines {forward (full := TauCeti.Lie.Ad)}`Ad` and
+  {name}`TauCeti.Lie.tangentAd`.
 
-* `TauCeti.Lie.leftInvariantDerivationLieEquivGroupLieAlgebra_symm_mfderiv_conjDiffeomorph`:
+* {forward}`TauCeti.Lie.leftInvariantDerivationLieEquivGroupLieAlgebra_symm_mfderiv_conjDiffeomorph`:
   the inverse tangent identification intertwines the adjoint actions.
 -/
 

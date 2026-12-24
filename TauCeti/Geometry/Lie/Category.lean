@@ -13,61 +13,79 @@ public import TauCeti.Geometry.Lie.Functor
 public import TauCeti.Geometry.Lie.Integration
 import TauCeti.Geometry.Lie.Faithfulness
 import TauCeti.Geometry.Lie.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie functor as a categorical functor
 
-`TauCeti.LieGroupCat` is the category of finite-dimensional smooth real Lie groups and smooth
-homomorphisms. Each object carries its own vector-space model and a model with corners without
-boundary, so the category includes morphisms between groups of different dimensions. A Lie group
-is a manifold without boundary in any case (`ContMDiffMul.boundarylessManifold`); asking the model
-itself to have no boundary is what the integration of Lie-algebra homomorphisms
-(`LieHom.integrate`) uses.
+{forward}`TauCeti.LieGroupCat` is the category of finite-dimensional smooth real Lie groups and
+smooth homomorphisms. Each object carries its own vector-space model and a model with corners
+without boundary, so the category includes morphisms between groups of different dimensions. A Lie
+group is a manifold without boundary in any case ({name}`ContMDiffMul.boundarylessManifold`); asking
+the model itself to have no boundary is what the integration of Lie-algebra homomorphisms
+({name}`LieHom.integrate`) uses.
 
-Differentiation gives `TauCeti.LieGroupCat.lieFunctor` into the category of finite-dimensional
-real Lie algebras. Its map on morphisms is `lieMap`, the differential at the identity.
-It is injective on morphisms
-out of preconnected objects. Its restrictions to preconnected and simply connected groups are
-faithful, and by Lie's second theorem (`TauCeti.Lie.lieMap_bijective`) its restriction to simply
-connected groups is fully faithful, for models in the lowest universe. A preconnected Lie group is
-second countable (`LieGroup.secondCountableTopology_of_preconnectedSpace`), so integration applies
-to every simply connected object.
+Differentiation gives {forward}`TauCeti.LieGroupCat.lieFunctor` into the category of
+finite-dimensional real Lie algebras. Its map on morphisms is {name}`lieMap`, the differential at
+the identity. It is injective on morphisms out of preconnected objects. Its restrictions to
+preconnected and simply connected groups are faithful, and by Lie's second theorem
+({name}`TauCeti.Lie.lieMap_bijective`) its restriction to simply connected groups is fully faithful,
+for models in the lowest universe. A preconnected Lie group is second countable
+({name}`LieGroup.secondCountableTopology_of_preconnectedSpace`), so integration applies to every
+simply connected object.
 
 ## Main definitions and results
 
-* `TauCeti.LieGroupCat` and `TauCeti.LieGroupCat.of`: bundled groups and their constructor.
-* `TauCeti.LieGroupCat.Hom.hom`, `TauCeti.LieGroupCat.ofHom`: conversions between categorical
-  morphisms and smooth homomorphisms, with `hom_id`, `hom_comp`, `hom_ofHom`, `ofHom_hom` and
-  `hom_ext`, and `ofHom_id` and `ofHom_comp` for conversion of identities and composites.
-* `TauCeti.LieGroupCat.toContinuousMonoidHom_hom_injective`,
-  `TauCeti.LieGroupCat.toContinuousMonoidHom_hom_inj`: a morphism is determined by its underlying
-  continuous homomorphism `(f.hom : G →ₜ* K)`, through Mathlib's coercion
-  `ContinuousMonoidHom.ofClass`.
-* `TauCeti.LieGroupCat.lieAlgebra`: the finite-dimensional Lie algebra of a bundled group.
-* `TauCeti.LieGroupCat.isoMk`: construct an isomorphism from inverse smooth homomorphisms,
-  with `isoMk_hom_hom` and `isoMk_inv_hom`.
-* `TauCeti.LieGroupCat.lieFunctor`: differentiation as a categorical functor.
-* `TauCeti.LieGroupCat.lieFunctor_obj`: its finite-dimensional Lie algebra object.
-* `TauCeti.LieGroupCat.lieFunctor_map_hom_hom`: its underlying Lie homomorphism.
-* `TauCeti.LieGroupCat.lieFunctor_map_injective`: faithfulness on preconnected sources.
-* `TauCeti.LieGroupCat.isPreconnected` and `TauCeti.LieGroupCat.preconnectedLieFunctor`: the
-  preconnected object property and the faithful restriction of differentiation to it.
-* `TauCeti.LieGroupCat.isSimplyConnected`: the simply connected object property, whose full
-  subcategory is the source of `simplyConnectedLieFunctor`.
-* `TauCeti.LieGroupCat.isSimplyConnected_le_isPreconnected`: the inclusion of object properties.
-* `TauCeti.LieGroupCat.simplyConnectedLieFunctor`: the faithful restriction of `lieFunctor` to
-  simply connected groups.
-* `TauCeti.LieGroupCat.simplyConnectedLieFunctorFullyFaithful`: the restriction of `lieFunctor`
-  to simply connected groups is fully faithful, with the corresponding `Full` instance.
-* `TauCeti.LieGroupCat.simplyConnectedLieFunctorFullyFaithful_preimage_hom_hom`,
-  `TauCeti.LieGroupCat.simplyConnectedLieFunctor_preimage_hom_hom`: the preimage of a Lie-algebra
-  homomorphism is its integral `LieHom.integrate`.
+* {forward}`TauCeti.LieGroupCat` and {forward}`TauCeti.LieGroupCat.of`: bundled groups and their
+  constructor.
+* {forward}`TauCeti.LieGroupCat.Hom.hom`, {forward}`TauCeti.LieGroupCat.ofHom`: conversions between
+  categorical morphisms and smooth homomorphisms, with
+  {forward (full := TauCeti.LieGroupCat.hom_id)}`hom_id`,
+  {forward (full := TauCeti.LieGroupCat.hom_comp)}`hom_comp`,
+  {forward (full := TauCeti.LieGroupCat.hom_ofHom)}`hom_ofHom`,
+  {forward (full := TauCeti.LieGroupCat.ofHom_hom)}`ofHom_hom` and
+  {forward (full := TauCeti.LieGroupCat.hom_ext)}`hom_ext`, and
+  {forward (full := TauCeti.LieGroupCat.ofHom_id)}`ofHom_id` and
+  {forward (full := TauCeti.LieGroupCat.ofHom_comp)}`ofHom_comp` for conversion of identities and
+  composites.
+* {forward}`TauCeti.LieGroupCat.toContinuousMonoidHom_hom_injective`,
+  {forward}`TauCeti.LieGroupCat.toContinuousMonoidHom_hom_inj`: a morphism is determined by its
+  underlying continuous homomorphism (a {name}`ContinuousMonoidHom` between the underlying groups),
+  through Mathlib's coercion {name}`ContinuousMonoidHom.ofClass`.
+* {forward}`TauCeti.LieGroupCat.lieAlgebra`: the finite-dimensional Lie algebra of a bundled group.
+* {forward}`TauCeti.LieGroupCat.isoMk`: construct an isomorphism from inverse smooth homomorphisms,
+  with {forward (full := TauCeti.LieGroupCat.isoMk_hom_hom)}`isoMk_hom_hom` and
+  {forward (full := TauCeti.LieGroupCat.isoMk_inv_hom)}`isoMk_inv_hom`.
+* {forward}`TauCeti.LieGroupCat.lieFunctor`: differentiation as a categorical functor.
+* {forward}`TauCeti.LieGroupCat.lieFunctor_obj`: its finite-dimensional Lie algebra object.
+* {forward}`TauCeti.LieGroupCat.lieFunctor_map_hom_hom`: its underlying Lie homomorphism.
+* {forward}`TauCeti.LieGroupCat.lieFunctor_map_injective`: faithfulness on preconnected sources.
+* {forward}`TauCeti.LieGroupCat.isPreconnected` and
+  {forward}`TauCeti.LieGroupCat.preconnectedLieFunctor`: the preconnected object property and the
+  faithful restriction of differentiation to it.
+* {forward}`TauCeti.LieGroupCat.isSimplyConnected`: the simply connected object property, whose full
+  subcategory is the source of
+  {forward (full := TauCeti.LieGroupCat.simplyConnectedLieFunctor)}`simplyConnectedLieFunctor`.
+* {forward}`TauCeti.LieGroupCat.isSimplyConnected_le_isPreconnected`: the inclusion of object
+  properties.
+* {forward}`TauCeti.LieGroupCat.simplyConnectedLieFunctor`: the faithful restriction of
+  {forward (full := TauCeti.LieGroupCat.lieFunctor)}`lieFunctor` to simply connected groups.
+* {forward}`TauCeti.LieGroupCat.simplyConnectedLieFunctorFullyFaithful`: the restriction of
+  {forward (full := TauCeti.LieGroupCat.lieFunctor)}`lieFunctor` to simply connected groups is fully
+  faithful, with the corresponding {name (full := CategoryTheory.Functor.Full)}`Full` instance.
+* {forward}`TauCeti.LieGroupCat.simplyConnectedLieFunctorFullyFaithful_preimage_hom_hom`,
+  {forward}`TauCeti.LieGroupCat.simplyConnectedLieFunctor_preimage_hom_hom`: the preimage of a
+  Lie-algebra homomorphism is its integral {name}`LieHom.integrate`.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Theorem 3.41 and Corollary 3.44.
-* Mathlib's `ModelWithCorners.MfldCat`, for the concrete-category setup.
+* Mathlib's
+  {name (scope := "Mathlib.Geometry.Manifold.Category.MfldCat.OfModel")}`ModelWithCorners.MfldCat`,
+  for the concrete-category setup.
 -/
 
 public section
@@ -142,7 +160,7 @@ abbrev of {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 /-- A smooth homomorphism between bundled Lie groups. -/
 @[ext]
 structure Hom (G K : LieGroupCat.{u, v, w}) where
-  /-- The underlying smooth homomorphism. Use `Hom.hom` to access it. -/
+  /-- The underlying smooth homomorphism. Use {forward}`Hom.hom` to access it. -/
   hom' : ContMDiffMonoidMorphism G.modelWithCorners K.modelWithCorners ∞ G K
 
 instance : Category (LieGroupCat.{u, v, w}) where
@@ -240,7 +258,7 @@ def isoMk (f : ContMDiffMonoidMorphism G.modelWithCorners K.modelWithCorners ∞
   hom_inv_id := ofHom_comp_eq_id_of_leftInverse f g hgf
   inv_hom_id := ofHom_comp_eq_id_of_leftInverse g f hfg
 
-/-- The forward smooth homomorphism of `isoMk` is the specified forward map. -/
+/-- The forward smooth homomorphism of {name}`isoMk` is the specified forward map. -/
 @[simp]
 theorem isoMk_hom_hom
     (f : ContMDiffMonoidMorphism G.modelWithCorners K.modelWithCorners ∞ G K)
@@ -248,7 +266,7 @@ theorem isoMk_hom_hom
     (hgf : Function.LeftInverse g f) (hfg : Function.RightInverse g f) :
     (isoMk f g hgf hfg).hom.hom = f := by simp only [isoMk, hom_ofHom]
 
-/-- The inverse smooth homomorphism of `isoMk` is the specified inverse map. -/
+/-- The inverse smooth homomorphism of {name}`isoMk` is the specified inverse map. -/
 @[simp]
 theorem isoMk_inv_hom
     (f : ContMDiffMonoidMorphism G.modelWithCorners K.modelWithCorners ∞ G K)
@@ -263,8 +281,9 @@ noncomputable abbrev lieAlgebra (G : LieGroupCat.{u, v, w}) : FGLieAlgCat ℝ :=
     (I := G.modelWithCorners) (G := G) BoundarylessManifold.isInteriorPoint
   exact FGLieAlgCat.of ℝ (LeftInvariantDerivation G.modelWithCorners G)
 
-/-- Send a finite-dimensional Lie group to its Lie algebra of left-invariant derivations,
-and a smooth homomorphism `f` to its differential `lieMap f.hom`. -/
+/-- Send a finite-dimensional Lie group to its Lie algebra of left-invariant derivations, and a
+smooth homomorphism $`f` to its differential {name}`lieMap` applied to
+{name}`TauCeti.LieGroupCat.Hom.hom` of $`f`. -/
 -- Expose the object component so imported statements identify its underlying carrier without
 -- transporting Lie homomorphisms along an equality of types.
 @[expose]
@@ -347,12 +366,12 @@ instance (G : isSimplyConnected.{u, v, w}.FullSubcategory) : SimplyConnectedSpac
 instance (G : isSimplyConnected.{u, v, w}.FullSubcategory) : SecondCountableTopology G.obj :=
   LieGroup.secondCountableTopology_of_preconnectedSpace G.obj.modelWithCorners ∞
 
-/-- **Lie's second theorem, categorically: the Lie functor is fully faithful on simply connected
-Lie groups.** Differentiation is a bijection from smooth homomorphisms between simply connected
-Lie groups onto homomorphisms of their Lie algebras, with inverse `LieHom.integrate`
-(`simplyConnectedLieFunctorFullyFaithful_preimage_hom_hom`). In particular a Lie-algebra
-isomorphism between the Lie algebras of two simply connected Lie groups integrates to an
-isomorphism of the groups (`Functor.FullyFaithful.preimageIso`). The integral leaf subgroups behind
+/-- *Lie's second theorem, categorically: the Lie functor is fully faithful on simply connected Lie
+groups.* Differentiation is a bijection from smooth homomorphisms between simply connected Lie
+groups onto homomorphisms of their Lie algebras, with inverse {name}`LieHom.integrate`
+({forward}`simplyConnectedLieFunctorFullyFaithful_preimage_hom_hom`). In particular a Lie-algebra
+isomorphism between the Lie algebras of two simply connected Lie groups integrates to an isomorphism
+of the groups ({name}`Functor.FullyFaithful.preimageIso`). The integral leaf subgroups behind
 integration are built for models in the lowest universe, hence the universe levels. -/
 noncomputable def simplyConnectedLieFunctorFullyFaithful :
     simplyConnectedLieFunctor.{u, 0, 0}.FullyFaithful where
@@ -369,8 +388,8 @@ noncomputable def simplyConnectedLieFunctorFullyFaithful :
     exact ContMDiffMonoidMorphism.integrate_lieMap (I := G.obj.modelWithCorners) (G := G.obj)
       (I' := K.obj.modelWithCorners) (G' := K.obj) g.hom.hom
 
-/-- The preimage of a Lie-algebra homomorphism under `simplyConnectedLieFunctorFullyFaithful` is
-its integral. -/
+/-- The preimage of a Lie-algebra homomorphism under {name}`simplyConnectedLieFunctorFullyFaithful`
+is its integral. -/
 @[simp]
 theorem simplyConnectedLieFunctorFullyFaithful_preimage_hom_hom
     {G K : isSimplyConnected.{u, 0, 0}.FullSubcategory}
@@ -383,8 +402,8 @@ theorem simplyConnectedLieFunctorFullyFaithful_preimage_hom_hom
 instance : simplyConnectedLieFunctor.{u, 0, 0}.Full :=
   simplyConnectedLieFunctorFullyFaithful.full
 
-/-- The preimage of a Lie-algebra homomorphism under the full functor `simplyConnectedLieFunctor`
-is its integral. -/
+/-- The preimage of a Lie-algebra homomorphism under the full functor
+{name}`simplyConnectedLieFunctor` is its integral. -/
 @[simp]
 theorem simplyConnectedLieFunctor_preimage_hom_hom
     {G K : isSimplyConnected.{u, 0, 0}.FullSubcategory}

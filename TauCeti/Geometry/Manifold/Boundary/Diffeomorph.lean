@@ -6,30 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Boundary.SmoothMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a diffeomorphism to the boundary
 
-A `C^k` diffeomorphism `Φ : M ≃ M'` of manifolds modelled on the half-space `𝓡∂ (n + 1)` maps the
-boundary `∂M` onto `∂M'`, by topological invariance of the boundary
-(`Homeomorph.isInteriorPoint_iff`), so it restricts to a bijection `∂M ≃ ∂M'`. With the induced
-manifold structures on the boundaries, modelled on `ℝⁿ`, this bijection is a `C^k` diffeomorphism
-`Diffeomorph.restrictBoundary Φ`, because both it and its inverse are smooth after the boundary
-inclusions (`TauCeti.contMDiff_iff_comp_subtypeVal_boundary`). No condition on `k` is needed.
+A $`C^k` diffeomorphism $`\Phi : M \simeq M'` of manifolds modelled on the half-space
+$`\mathcal{R}\partial (n + 1)` maps the boundary $`\partial M` onto $`\partial M'`, by topological
+invariance of the boundary ({name}`Homeomorph.isInteriorPoint_iff`), so it restricts to a bijection
+$`\partial M \simeq \partial M'`. With the induced manifold structures on the boundaries, modelled
+on $`\mathbb{R}^n`, this bijection is a $`C^k` diffeomorphism
+{forward}`Diffeomorph.restrictBoundary` of Φ, because both it and its inverse are smooth after the
+boundary inclusions ({name}`TauCeti.contMDiff_iff_comp_subtypeVal_boundary`). No condition on $`k`
+is needed.
 
 Constructions that are natural in a manifold with boundary, such as gluing two manifolds along
 their boundaries, are transported along a diffeomorphism through this restriction.
 
 ## Main definitions
 
-* `Diffeomorph.restrictBoundary`: the restriction `∂M ≃ ∂M'` of a diffeomorphism `M ≃ M'`.
+* {forward}`Diffeomorph.restrictBoundary`: the restriction $`\partial M \simeq \partial M'` of a
+  diffeomorphism $`M \simeq M'`.
 
 ## Main results
 
-* `Diffeomorph.coe_restrictBoundary_apply`: the restriction has the values of the diffeomorphism.
-* `Diffeomorph.restrictBoundary_refl`, `Diffeomorph.restrictBoundary_symm` and
-  `Diffeomorph.restrictBoundary_trans`: the restriction is compatible with identities, inverses
-  and composites.
+* {forward}`Diffeomorph.coe_restrictBoundary_apply`: the restriction has the values of the
+  diffeomorphism.
+* {forward}`Diffeomorph.restrictBoundary_refl`, {forward}`Diffeomorph.restrictBoundary_symm` and
+  {forward}`Diffeomorph.restrictBoundary_trans`: the restriction is compatible with identities,
+  inverses and composites.
 -/
 
 public section
@@ -43,9 +50,9 @@ variable {n : ℕ} {k : ℕ∞ω} {M M' M'' : Type*} [TopologicalSpace M] [Topol
   [TopologicalSpace M''] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M'] [ChartedSpace (EuclideanHalfSpace (n + 1)) M'']
 
-/-- **The restriction of a diffeomorphism to the boundary.** A `C^k` diffeomorphism `M ≃ M'` of
-manifolds modelled on the half-space restricts to a `C^k` diffeomorphism `∂M ≃ ∂M'` of their
-boundaries. -/
+/-- *The restriction of a diffeomorphism to the boundary.* A $`C^k` diffeomorphism $`M \simeq M'` of
+manifolds modelled on the half-space restricts to a $`C^k` diffeomorphism
+$`\partial M \simeq \partial M'` of their boundaries. -/
 def restrictBoundary (Φ : M ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M') :
     (𝓡∂ (n + 1)).boundary M ≃ₘ^k⟮𝓡 n, 𝓡 n⟯ (𝓡∂ (n + 1)).boundary M' where
   toEquiv := Φ.toEquiv.subtypeEquiv fun x ↦ by

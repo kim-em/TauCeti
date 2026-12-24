@@ -8,27 +8,32 @@ module
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.Geometry.Lie.FundamentalVectorField
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental vector fields and coadjoint-equivariant maps
 
-Let a real Lie group `G` with Lie algebra `𝔤` and finite-dimensional model have its coadjoint
-action `Ad*_g ν = ν ∘ Ad_{g⁻¹}` on `𝔤*`, and let a Lie group `K` act on a manifold `N` and map to
-`G` by a homomorphism `φ : K →* G`, differentiable at the identity. This file differentiates the
-equivariance `f (k • n) = Ad*_{φ k} (f n)` of a map `f : N → 𝔤*` at `k = 1`: along the
-fundamental vector field of `ξ ∈ Lie(K)`,
+Let a real Lie group $`G` with Lie algebra $`\mathfrak{g}` and finite-dimensional model have its
+coadjoint action $`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}` on
+$`\mathfrak{g}^*`, and let a Lie group $`K` act on a manifold $`N` and map to $`G` by a homomorphism
+$`\varphi` from $`K` to $`G`, differentiable at the identity. This file differentiates the
+equivariance $`f(k \cdot n) = \operatorname{Ad}^*_{\varphi(k)}(f(n))` of a map
+$`f : N \to \mathfrak{g}^*` at $`k = 1`: along the fundamental vector field of
+$`\xi \in \operatorname{Lie}(K)`,
 
-`df_n (ξ_N n) ζ = f n ⁅ζ, dφ ξ⁆`
+$`df_n(\xi_N(n))(\zeta) = f(n)[\zeta, d\varphi(\xi)]`
 
-(`TauCeti.mvfderiv_apply_fundamentalVectorField`). This is the equivariant counterpart of
-`TauCeti.mvfderiv_fundamentalVectorField_eq_zero_of_smul_invariant`. The case `φ = id` is a
-`G`-equivariant map, and the inclusion of a subgroup `K` of `G` gives a map which is equivariant
-for the restriction of the coadjoint action to `K`.
+({forward}`TauCeti.mvfderiv_apply_fundamentalVectorField`). This is the equivariant counterpart of
+{name}`TauCeti.mvfderiv_fundamentalVectorField_eq_zero_of_smul_invariant`. The case $`\varphi = id`
+is a $`G`-equivariant map, and the inclusion of a subgroup $`K` of $`G` gives a map which is
+equivariant for the restriction of the coadjoint action to $`K`.
 
 ## Main results
 
-* `TauCeti.mvfderiv_apply_fundamentalVectorField`: the derivative of a coadjoint-equivariant map
-  along fundamental vector fields.
+* {forward}`TauCeti.mvfderiv_apply_fundamentalVectorField`: the derivative of a
+  coadjoint-equivariant map along fundamental vector fields.
 -/
 
 public section
@@ -51,10 +56,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {IN : ModelWithCorners ℝ EN HN} {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
   [MulAction K N] [ContMDiffSMul J IN 1 K N]
 
-/-- **The derivative of coadjoint equivariance.** Let `K` act on `N` and map to `G` by
-`φ : K →* G`, differentiable at the identity. If `f : N → 𝔤*` is differentiable at `n` and
-`f (k • n) = Ad*_{φ k} (f n)` for every `k`, then along the fundamental vector field of
-`ξ ∈ Lie(K)`, `df_n (ξ_N n) ζ = f n ⁅ζ, dφ ξ⁆`. -/
+/-- *The derivative of coadjoint equivariance.* Let {lean}`K` act on {lean}`N` and map to {lean}`G`
+by {lean}`φ : K →* G`, differentiable at the identity. If $`f : N \to \mathfrak{g}^*` is
+differentiable at {lean}`n` and $`f(k \cdot n) = \operatorname{Ad}^*_{\varphi(k)}(f(n))` for every
+$`k`, then along the fundamental vector field of $`\xi \in \operatorname{Lie}(K)`,
+$`df_n(\xi_N(n))(\zeta) = f(n)[\zeta, d\varphi(\xi)]`. -/
 theorem mvfderiv_apply_fundamentalVectorField {f : N → E →L[ℝ] ℝ} {n : N}
     (hf : MDifferentiableAt IN 𝓘(ℝ, E →L[ℝ] ℝ) f n) (φ : K →* G)
     (hφ : MDifferentiableAt J I φ 1)

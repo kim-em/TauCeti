@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period lattice in the tangent space of a compact commutative Lie group
 
-For a commutative Lie group `G` modelled on a finite-dimensional real space `E`, the
-tangent-space exponential `mulInvariantExp : E → G` is a homomorphism
-(`TauCeti.mulInvariantExpAddMonoidHom`). It is the exponential `lieExpAddMonoidHom` of
-left-invariant derivations, read through the identification of left-invariant derivations with the
-tangent space at the identity. So its kernel `Λ` is discrete, and when `G` is compact `Λ` is a full
-`ℤ`-lattice in `E` (`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`). When `G` is connected
-(compact or not), `E ⧸ Λ ≃ G` as topological groups
-(`TauCeti.mulInvariantExpQuotientKerContinuousAddEquiv`).
+For a commutative Lie group $`G` modelled on a finite-dimensional real space $`E`, the tangent-space
+exponential {name}`mulInvariantExp` $`: E \to G` is a homomorphism
+({forward}`TauCeti.mulInvariantExpAddMonoidHom`). It is the exponential
+{name (full := TauCeti.lieExpAddMonoidHom)}`lieExpAddMonoidHom` of left-invariant derivations, read
+through the identification of left-invariant derivations with the tangent space at the identity. So
+its kernel $`\Lambda` is discrete, and when $`G` is compact $`\Lambda` is a full
+$`\mathbb{Z}`-lattice in $`E` ({forward}`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`). When
+$`G` is connected (compact or not), $`E / \Lambda \simeq G` as topological groups
+({forward}`TauCeti.mulInvariantExpQuotientKerContinuousAddEquiv`).
 
-Stated on `E` rather than on left-invariant derivations, this is the form in which the lattice of
-a complex torus `E ⧸ Λ` is attached to a compact connected commutative complex Lie group.
+Stated on $`E` rather than on left-invariant derivations, this is the form in which the lattice of
+a complex torus $`E / \Lambda` is attached to a compact connected commutative complex Lie group.
 
 ## Main results
 
-* `TauCeti.mulInvariantExpAddMonoidHom`: `mulInvariantExp` as a homomorphism `E →+ Additive G`.
-* `TauCeti.mulInvariantExp_sum_zsmul_eq_one`: `mulInvariantExp` kills integer combinations of
-  vectors in its kernel.
-* `TauCeti.compactSpace_of_span_eq_top_of_mulInvariantExp_eq_one`: a commutative Lie group whose
-  elements are exponentials, with a spanning family of periods, is compact.
-* `TauCeti.discreteTopology_ker_mulInvariantExpAddMonoidHom`: its kernel is discrete.
-* `TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`: for compact `G` its kernel is a full
-  lattice.
-* `TauCeti.mulInvariantExpQuotientKerContinuousAddEquiv`: for preconnected `G`,
-  `E ⧸ ker ≃ₜ+ Additive G`.
+* {forward}`TauCeti.mulInvariantExpAddMonoidHom`: {name}`mulInvariantExp` as an additive monoid
+  homomorphism $`E \to \operatorname{Additive}(G)`.
+* {forward}`TauCeti.mulInvariantExp_sum_zsmul_eq_one`: {name}`mulInvariantExp` kills integer
+  combinations of vectors in its kernel.
+* {forward}`TauCeti.compactSpace_of_span_eq_top_of_mulInvariantExp_eq_one`: a commutative Lie group
+  whose elements are exponentials, with a spanning family of periods, is compact.
+* {forward}`TauCeti.discreteTopology_ker_mulInvariantExpAddMonoidHom`: its kernel is discrete.
+* {forward}`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`: for compact $`G` its kernel is a
+  full lattice.
+* {forward}`TauCeti.mulInvariantExpQuotientKerContinuousAddEquiv`: for preconnected $`G`,
+  an isomorphism of additive topological groups from $`E / \ker` to $`\operatorname{Additive}(G)`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map), Theorem (3.6).
 -/
 
@@ -59,9 +64,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable (I G) in
-/-- The tangent-space exponential `mulInvariantExp : E → G` of a commutative Lie group, as a
-homomorphism to `G` written additively: the exponential `lieExpAddMonoidHom` of left-invariant
-derivations, read through `leftInvariantDerivationLinearIsometryEquivModelVectorSpace`. -/
+/-- The tangent-space exponential {name}`mulInvariantExp` $`: E \to G` of a commutative Lie group,
+as a homomorphism to {lean}`G` written additively: the exponential {name}`lieExpAddMonoidHom` of
+left-invariant derivations, read through
+{name}`leftInvariantDerivationLinearIsometryEquivModelVectorSpace`. -/
 def mulInvariantExpAddMonoidHom : E →+ Additive G :=
   (lieExpAddMonoidHom (I := I) (G := G)).comp
     (leftInvariantDerivationLinearIsometryEquivModelVectorSpace
@@ -77,13 +83,14 @@ theorem mulInvariantExpAddMonoidHom_apply (v : E) :
     LeftInvariantDerivation.evalAt_one_tangentToLeftInvariantDerivation (I := I) (G := G) v,
     pointDerivationEquivTangentSpace_tangentToPointDerivation (I := I) (1 : G) _ v]
 
-/-- `mulInvariantExpAddMonoidHom` is `mulInvariantExp`, viewed as a map into `Additive G`. -/
+/-- {name}`mulInvariantExpAddMonoidHom` is {name}`mulInvariantExp`, viewed as a map into
+{lean}`Additive G`. -/
 theorem coe_mulInvariantExpAddMonoidHom :
     ⇑(mulInvariantExpAddMonoidHom I G) =
       Additive.ofMul ∘ fun v : E ↦ mulInvariantExp (I := I) (G := G) (v : GroupLieAlgebra I G) :=
   funext mulInvariantExpAddMonoidHom_apply
 
-/-- Membership in the kernel `Λ` of `mulInvariantExp`. -/
+/-- Membership in the kernel $`\Lambda` of {name}`mulInvariantExp`. -/
 theorem mem_ker_mulInvariantExpAddMonoidHom {v : E} :
     v ∈ (mulInvariantExpAddMonoidHom I G).ker ↔
       mulInvariantExp (I := I) (G := G) (v : GroupLieAlgebra I G) = 1 := by
@@ -91,7 +98,7 @@ theorem mem_ker_mulInvariantExpAddMonoidHom {v : E} :
   -- `mulInvariantExpAddMonoidHom_apply` and `ofMul_eq_zero`.
   rw [AddMonoidHom.mem_ker, mulInvariantExpAddMonoidHom_apply, ofMul_eq_zero]
 
-/-- `mulInvariantExp` kills integer combinations of vectors that it sends to `1`, such as
+/-- {name}`mulInvariantExp` kills integer combinations of vectors that it sends to $`1`, such as
 periods. -/
 theorem mulInvariantExp_sum_zsmul_eq_one {ι : Type*} (s : Finset ι) {v : ι → E}
     (hv : ∀ i ∈ s, mulInvariantExp (I := I) (G := G) (v i : GroupLieAlgebra I G) = 1)
@@ -100,16 +107,17 @@ theorem mulInvariantExp_sum_zsmul_eq_one {ι : Type*} (s : Finset ι) {v : ι �
   mem_ker_mulInvariantExpAddMonoidHom.1 <| AddSubgroup.sum_mem _ fun i hi ↦
     AddSubgroup.zsmul_mem _ (mem_ker_mulInvariantExpAddMonoidHom.2 (hv i hi)) _
 
-/-- `mulInvariantExp` is continuous. -/
+/-- {name}`mulInvariantExp` is continuous. -/
 @[fun_prop]
 theorem continuous_mulInvariantExpAddMonoidHom :
     Continuous (mulInvariantExpAddMonoidHom I G) :=
   continuous_lieExpAddMonoidHom.comp
     (leftInvariantDerivationLinearIsometryEquivModelVectorSpace (I := I) (G := G)).symm.continuous
 
-/-- **A commutative Lie group swept out by the exponentials of a spanning family of periods is
-compact.** If every element of `G` is an exponential and vectors `v i` spanning `E` satisfy
-`exp (v i) = 1`, then `G` is the image of the box `[0, 1]ⁿ` under `θ ↦ exp (∑ᵢ θᵢ vᵢ)`. -/
+/-- *A commutative Lie group swept out by the exponentials of a spanning family of periods is
+compact.* If every element of {lean}`G` is an exponential and vectors $`v(i)` spanning {lean}`E`
+satisfy $`\exp(v(i)) = 1`, then {lean}`G` is the image of the box $`[0, 1]^n` under
+$`\theta \mapsto \exp(\sum_i \theta_i v_i)`. -/
 theorem compactSpace_of_span_eq_top_of_mulInvariantExp_eq_one {ι : Type*} [Finite ι] {v : ι → E}
     (hexp : ∀ g : G, ∃ ξ : E, mulInvariantExp (I := I) (G := G) (ξ : GroupLieAlgebra I G) = g)
     (hspan : Submodule.span ℝ (Set.range v) = ⊤)
@@ -135,8 +143,8 @@ theorem compactSpace_of_span_eq_top_of_mulInvariantExp_eq_one {ι : Type*} [Fini
   rw [← toMul_ofMul (mulInvariantExp (I := I) (G := G) (ξ : GroupLieAlgebra I G)),
     ← mulInvariantExpAddMonoidHom_apply, hξ, map_add, AddMonoidHom.mem_ker.1 hk, add_zero]
 
-/-- The kernel of `mulInvariantExp` is the pullback of the kernel of `lieExpAddMonoidHom` along
-the identification of `E` with left-invariant derivations. -/
+/-- The kernel of {name}`mulInvariantExp` is the pullback of the kernel of
+{name}`lieExpAddMonoidHom` along the identification of {lean}`E` with left-invariant derivations. -/
 private theorem toIntSubmodule_ker_mulInvariantExpAddMonoidHom :
     (mulInvariantExpAddMonoidHom I G).ker.toIntSubmodule =
       ZLattice.comap ℝ (lieExpLattice (I := I) (G := G))
@@ -146,7 +154,7 @@ private theorem toIntSubmodule_ker_mulInvariantExpAddMonoidHom :
   ext v
   simp [mulInvariantExpAddMonoidHom]
 
-/-- **The kernel of `mulInvariantExp` is discrete.** -/
+/-- *The kernel of {name}`mulInvariantExp` is discrete.* -/
 instance discreteTopology_ker_mulInvariantExpAddMonoidHom :
     DiscreteTopology (mulInvariantExpAddMonoidHom I G).ker := by
   have : DiscreteTopology (mulInvariantExpAddMonoidHom I G).ker.toIntSubmodule := by
@@ -157,7 +165,7 @@ instance discreteTopology_ker_mulInvariantExpAddMonoidHom :
 
 variable [IsTopologicalGroup G]
 
-/-- `mulInvariantExp` is an open map. -/
+/-- {name}`mulInvariantExp` is an open map. -/
 theorem isOpenMap_mulInvariantExpAddMonoidHom : IsOpenMap (mulInvariantExpAddMonoidHom I G) := by
   exact isOpenMap_lieExpAddMonoidHom.comp
     (leftInvariantDerivationLinearIsometryEquivModelVectorSpace (I := I)
@@ -167,8 +175,8 @@ section Compact
 
 variable [CompactSpace G]
 
-/-- **The kernel of the exponential of a compact commutative Lie group is a full lattice in the
-tangent space at the identity.** -/
+/-- *The kernel of the exponential of a compact commutative Lie group is a full lattice in the
+tangent space at the identity.* -/
 instance isZLattice_ker_mulInvariantExpAddMonoidHom :
     IsZLattice ℝ (mulInvariantExpAddMonoidHom I G).ker.toIntSubmodule where
   span_top := by
@@ -182,14 +190,14 @@ section Connected
 variable [PreconnectedSpace G]
 
 omit [IsTopologicalGroup G] in
-/-- `mulInvariantExp` of a preconnected commutative Lie group is surjective. -/
+/-- {name}`mulInvariantExp` of a preconnected commutative Lie group is surjective. -/
 theorem mulInvariantExpAddMonoidHom_surjective :
     Function.Surjective (mulInvariantExpAddMonoidHom I G) := by
   exact (lieExpAddMonoidHom_surjective_of_preconnectedSpace (I := I) (G := G)).comp
     (leftInvariantDerivationLinearIsometryEquivModelVectorSpace (I := I) (G := G)).symm.surjective
 
-/-- **A preconnected commutative Lie group is the quotient of its tangent space at the identity by
-the kernel of the exponential**, as topological groups. -/
+/-- *A preconnected commutative Lie group is the quotient of its tangent space at the identity by
+the kernel of the exponential*, as topological groups. -/
 def mulInvariantExpQuotientKerContinuousAddEquiv :
     (E ⧸ (mulInvariantExpAddMonoidHom I G).ker) ≃ₜ+ Additive G :=
   ContinuousAddEquiv.quotientKerEquivOfSurjective _

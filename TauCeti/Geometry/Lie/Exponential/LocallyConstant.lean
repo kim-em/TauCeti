@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Exponential.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy through exponential lines
 
-A function `f` from a locally connected space into the Lie algebra of a finite-dimensional Lie
-group is locally constant exactly when all the functions `x ↦ exp (t f(x))`, for `t : ℝ`, are
-(`forall_isLocallyConstant_mulInvariantExp_smul_iff`). On a connected component each of these
-functions is constant, so the one-parameter subgroups `t ↦ exp (t f(x))` of the points `x` of the
-component coincide, and a one-parameter subgroup determines its generator
-(`mulInvariantOneParameterSubgroup_injective`). This is how one-parameter subgroups `exp (t ξ)` of a
-group of maps into a Lie group, such as a gauge group, detect the local constancy of their
-generator `ξ`.
+A function $`f` from a locally connected space into the Lie algebra of a finite-dimensional Lie
+group is locally constant exactly when all the functions $`x \mapsto \exp (t f(x))`, for
+$`t : \mathbb{R}`, are ({forward}`forall_isLocallyConstant_mulInvariantExp_smul_iff`). On a
+connected component each of these functions is constant, so the one-parameter subgroups
+$`t \mapsto \exp (t f(x))` of the points $`x` of the component coincide, and a one-parameter
+subgroup determines its generator ({name}`mulInvariantOneParameterSubgroup_injective`). This is how
+one-parameter subgroups $`\exp(t(\xi))` of a group of maps into a Lie group, such as a gauge group,
+detect the local constancy of their generator $`\xi`.
 -/
 
 public section
@@ -32,9 +35,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Local constancy through exponentials.** A function `f` from a locally connected space into
-the Lie algebra is locally constant exactly when, for every `t`, the function `x ↦ exp (t f(x))` is
-locally constant. -/
+/-- *Local constancy through exponentials.* A function {lean}`f` from a locally connected space into
+the Lie algebra is locally constant exactly when, for every $`t`, the function
+$`x \mapsto \exp (t f(x))` is locally constant. -/
 theorem forall_isLocallyConstant_mulInvariantExp_smul_iff {X : Type*} [TopologicalSpace X]
     [LocallyConnectedSpace X] {f : X → GroupLieAlgebra I G} :
     (∀ t : ℝ, IsLocallyConstant fun x ↦ mulInvariantExp (I := I) (G := G) (t • f x)) ↔

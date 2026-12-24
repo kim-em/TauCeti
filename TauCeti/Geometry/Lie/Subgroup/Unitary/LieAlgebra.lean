@@ -10,48 +10,57 @@ public import TauCeti.Geometry.Lie.Subgroup.Unitary.Basic
 public import TauCeti.Geometry.Manifold.Instances.Unitary
 public import TauCeti.Geometry.Lie.Tangent.Commutator
 import TauCeti.Algebra.Star.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the unitary group of a star algebra
 
-Let `R` be a finite-dimensional real normed star algebra. Its unitary elements form a Lie group
-`unitary R` (`TauCeti.Geometry.Manifold.Instances.Unitary`). This file identifies its Lie algebra
-with the skew-adjoint elements `star X = -X` of `R`, with the commutator bracket
-(`TauCeti.skewAdjoint.lieSubalgebra ℝ R`): the differential at the identity of the inclusion
-`unitary R → R` is an isomorphism of Lie algebras onto them (`Unitary.lieAlgebraEquiv`).
+Let $`R` be a finite-dimensional real normed star algebra. Its unitary elements form a Lie group
+$`\operatorname{unitary}(R)` ({module}`TauCeti.Geometry.Manifold.Instances.Unitary`). This file
+identifies its Lie algebra with the skew-adjoint elements {forward_lean}`star X = -X` of $`R`, with
+the commutator bracket ({name}`TauCeti.skewAdjoint.lieSubalgebra` over $`\mathbb{R}`): the
+differential at the identity of the inclusion $`\operatorname{unitary}(R) \to R` is an isomorphism
+of Lie algebras onto them ({forward}`Unitary.lieAlgebraEquiv`).
 
-* It takes values in the skew-adjoint elements: differentiating `star u * u = 1` at `u = 1` gives
-  `star X + X = 0` (`Unitary.tangentSpaceCastModel_mfderiv_val_mem_skewAdjoint`).
-* It is injective, because the inclusion is an immersion (`Unitary.isImmersion_val`).
-* Both spaces have the same dimension: the model space of `unitary R` is the Lie algebra of the
-  closed unitary subgroup of the units `Rˣ`, which the algebra coordinates
-  `TauCeti.Lie.unitsLieAlgebraLieEquiv` carry onto the skew-adjoint elements
-  (`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdjoint`).
+* It takes values in the skew-adjoint elements: differentiating {forward_lean}`star u * u = 1` at
+  $`u = 1` gives {forward_lean}`star X + X = 0`
+  ({name}`Unitary.tangentSpaceCastModel_mfderiv_val_mem_skewAdjoint`).
+* It is injective, because the inclusion is an immersion ({name}`Unitary.isImmersion_val`).
+* Both spaces have the same dimension: the model space of $`\operatorname{unitary}(R)` is the Lie
+  algebra of the closed unitary subgroup of the units $`R^x`, which the algebra coordinates
+  {name}`TauCeti.Lie.unitsLieAlgebraLieEquiv` carry onto the skew-adjoint elements
+  ({name}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_skewAdjoint`).
 * It preserves brackets, because the inclusion is a smooth multiplicative map into the algebra
-  `R`, and the differential at the identity of such a map carries the Lie bracket to the
-  commutator (`MonoidHom.mvfderiv_lie`).
+  $`R`, and the differential at the identity of such a map carries the Lie bracket to the
+  commutator ({name}`MonoidHom.mvfderiv_lie`).
 
-Under this isomorphism the adjoint action of `g ∈ unitary R` becomes conjugation,
-`Ad_g X = g X g⋆` (`Unitary.coe_lieAlgebraEquiv_adjointRepresentation`, in
-`TauCeti.Geometry.Lie.Subgroup.Unitary.Adjoint`).
+Under this isomorphism the adjoint action of $`g \in \operatorname{unitary}(R)` becomes conjugation,
+$`\operatorname{Ad}_g X = g X g^\star`
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Adjoint")}`Unitary.coe_lieAlgebraEquiv_adjointRepresentation`,
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Unitary.Adjoint`).
 
-For the orthogonal group `O(V) = unitary (V →L[ℝ] V)` of a real inner product space this is the
-identification of its Lie algebra with `so(V)` (`TauCeti.orthogonalLieAlgebraEquiv`), and for the
-unitary group `U(n) = Matrix.unitaryGroup ι ℂ` the identification with `𝔲(n)`
-(`TauCeti.unitaryLieAlgebraEquiv`).
+For the orthogonal group $`O(V) = \operatorname{unitary}(V \to_{L[\mathbb{R}]} V)` of a real
+inner product space this is the identification of its Lie algebra with $`\operatorname{so}(V)`
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.Orthogonal")}`TauCeti.orthogonalLieAlgebraEquiv`),
+and for the unitary group $`U(n)`, which is {name}`Matrix.unitaryGroup` for $`\iota` and
+$`\mathbb{C}`, the identification with $`\mathfrak{u}(n)`
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Unitary.UnitaryGroup")}`TauCeti.unitaryLieAlgebraEquiv`).
 
 ## Main declarations
 
-* `Unitary.lieAlgebraEquiv R`: the Lie algebra of `unitary R` is isomorphic to the skew-adjoint
-  elements of `R`, by the differential of the inclusion at the identity.
-* `Unitary.skewAdjointPartLieAlgebra R`: the projection of `R` onto the Lie algebra of
-  `unitary R` by the skew-adjoint part, a left inverse of `Unitary.lieAlgebraEquiv R` on the
-  skew-adjoint elements.
+* {forward}`Unitary.lieAlgebraEquiv` of $`R`: the Lie algebra of $`\operatorname{unitary}(R)` is
+  isomorphic to the skew-adjoint elements of $`R`, by the differential of the inclusion at the
+  identity.
+* {forward}`Unitary.skewAdjointPartLieAlgebra` of $`R`: the projection of $`R` onto the Lie algebra
+  of $`\operatorname{unitary}(R)` by the skew-adjoint part, a left inverse of
+  {forward}`Unitary.lieAlgebraEquiv` of $`R` on the skew-adjoint elements.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
-  Sections 3.3 and 3.4 (the Lie algebras of the matrix Lie groups `O(n)` and `U(n)`).
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
+  Sections 3.3 and 3.4 (the Lie algebras of the matrix Lie groups $`O(n)` and $`U(n)`).
 -/
 
 public section
@@ -69,7 +78,7 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ
   [StarRing R] [ContinuousStar R] [StarModule ℝ R]
 
 variable (R) in
-/-- The differential at the identity of the inclusion `unitary R → R`, with values in the
+/-- The differential at the identity of the inclusion {lean}`unitary R → R`, with values in the
 skew-adjoint elements. -/
 private def lieAlgebraMap :
     GroupLieAlgebra (model R) (unitary R) →ₗ[ℝ] TauCeti.skewAdjoint.lieSubalgebra ℝ R :=
@@ -114,8 +123,8 @@ private theorem bijective_lieAlgebraMap : Function.Bijective (lieAlgebraMap R) :
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank finrank_lieAlgebra).1
       injective_lieAlgebraMap⟩
 
-/-- The differential at the identity of the inclusion `unitary R → R` carries the Lie bracket of
-the Lie algebra of `unitary R` to the commutator. -/
+/-- The differential at the identity of the inclusion {lean}`unitary R → R` carries the Lie bracket
+of the Lie algebra of {lean}`unitary R` to the commutator. -/
 private theorem lieAlgebraMap_lie (ξ η : GroupLieAlgebra (model R) (unitary R)) :
     lieAlgebraMap R ⁅ξ, η⁆ = ⁅lieAlgebraMap R ξ, lieAlgebraMap R η⁆ := by
   have h := (unitary R).subtype.mvfderiv_lie (contMDiff_val.of_le (by simp)) ξ η
@@ -128,17 +137,17 @@ private theorem lieAlgebraMap_lie (ξ η : GroupLieAlgebra (model R) (unitary R)
   exact h
 
 variable (R) in
-/-- **The Lie algebra of the unitary group is the skew-adjoint elements.** For a
-finite-dimensional real normed star algebra `R`, the differential at the identity of the
-inclusion `unitary R → R` is an isomorphism of Lie algebras from the Lie algebra of the Lie group
-`unitary R` onto the skew-adjoint elements of `R`, with the commutator bracket. -/
+/-- *The Lie algebra of the unitary group is the skew-adjoint elements.* For a finite-dimensional
+real normed star algebra {lean}`R`, the differential at the identity of the inclusion
+{lean}`unitary R → R` is an isomorphism of Lie algebras from the Lie algebra of the Lie group
+{lean}`unitary R` onto the skew-adjoint elements of {lean}`R`, with the commutator bracket. -/
 def lieAlgebraEquiv :
     GroupLieAlgebra (model R) (unitary R) ≃ₗ⁅ℝ⁆ TauCeti.skewAdjoint.lieSubalgebra ℝ R :=
   LieEquiv.ofBijective { lieAlgebraMap R with map_lie' := lieAlgebraMap_lie _ _ }
     bijective_lieAlgebraMap
 
-/-- The skew-adjoint element attached to `ξ` is the differential of the inclusion
-`unitary R → R` at the identity, applied to `ξ`. -/
+/-- The skew-adjoint element attached to {lean}`ξ` is the differential of the inclusion
+{lean}`unitary R → R` at the identity, applied to {lean}`ξ`. -/
 @[simp]
 theorem coe_lieAlgebraEquiv_apply (ξ : GroupLieAlgebra (model R) (unitary R)) :
     (lieAlgebraEquiv R ξ : R) =
@@ -146,8 +155,9 @@ theorem coe_lieAlgebraEquiv_apply (ξ : GroupLieAlgebra (model R) (unitary R)) :
   simp [lieAlgebraEquiv, ← LieEquiv.coe_toLinearEquiv, coe_lieAlgebraMap_apply]
 
 variable (R) in
-/-- The projection of `R` onto the Lie algebra of `unitary R`: the element of the Lie algebra that
-`Unitary.lieAlgebraEquiv` carries to the skew-adjoint part `(A - star A) / 2` of `A`. -/
+/-- The projection of {lean}`R` onto the Lie algebra of {lean}`unitary R`: the element of the Lie
+algebra that {name}`Unitary.lieAlgebraEquiv` carries to the skew-adjoint part
+{forward_lean}`(A - star A) / 2` of $`A`. -/
 def skewAdjointPartLieAlgebra : R →L[ℝ] GroupLieAlgebra (model R) (unitary R) :=
   LinearMap.toContinuousLinearMap
     ((lieAlgebraEquiv R).symm.toLinearEquiv.toLinearMap ∘ₗ
@@ -156,8 +166,8 @@ def skewAdjointPartLieAlgebra : R →L[ℝ] GroupLieAlgebra (model R) (unitary R
         fun A ↦ (LieSubalgebra.mem_toSubmodule _).2 <|
           TauCeti.skewAdjoint.mem_lieSubalgebra.2 (skewAdjointPart ℝ A).property)
 
-/-- `Unitary.skewAdjointPartLieAlgebra` corresponds to the skew-adjoint part under
-`Unitary.lieAlgebraEquiv`. -/
+/-- {name}`Unitary.skewAdjointPartLieAlgebra` corresponds to the skew-adjoint part under
+{name}`Unitary.lieAlgebraEquiv`. -/
 theorem coe_lieAlgebraEquiv_skewAdjointPartLieAlgebra (A : R) :
     (lieAlgebraEquiv R (skewAdjointPartLieAlgebra R A) : R) = skewAdjointPart ℝ A := by
   -- By definition `skewAdjointPartLieAlgebra R A` is the preimage under `lieAlgebraEquiv R` of
@@ -167,8 +177,8 @@ theorem coe_lieAlgebraEquiv_skewAdjointPartLieAlgebra (A : R) :
     TauCeti.skewAdjoint.mem_lieSubalgebra.2 (skewAdjointPart ℝ A).property⟩) : R) = _
   rw [LieEquiv.apply_symm_apply]
 
-/-- On a skew-adjoint element, `Unitary.skewAdjointPartLieAlgebra` is the inverse of
-`Unitary.lieAlgebraEquiv`. -/
+/-- On a skew-adjoint element, {name}`Unitary.skewAdjointPartLieAlgebra` is the inverse of
+{name}`Unitary.lieAlgebraEquiv`. -/
 theorem coe_lieAlgebraEquiv_skewAdjointPartLieAlgebra_of_mem {A : R} (hA : A ∈ skewAdjoint R) :
     (lieAlgebraEquiv R (skewAdjointPartLieAlgebra R A) : R) = A := by
   rw [coe_lieAlgebraEquiv_skewAdjointPartLieAlgebra, skewAdjoint.coe_skewAdjointPart_apply ℝ hA]

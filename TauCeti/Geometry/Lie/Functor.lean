@@ -13,60 +13,66 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Monoid
 import TauCeti.Geometry.Manifold.VectorField.Related
 import TauCeti.Algebra.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie functor on smooth homomorphisms
 
 The differential at the identity of a smooth Lie-group homomorphism induces a Lie-algebra
 homomorphism between left-invariant derivations. Smooth homomorphisms carry their differentiability
-proof in `ContMDiffMonoidMorphism`; identity and composition complete that bundled morphism API.
-The resulting Lie map preserves identities and composition and is natural with respect to the
+proof in {name}`ContMDiffMonoidMorphism`; identity and composition complete that bundled morphism
+API. The resulting Lie map preserves identities and composition and is natural with respect to the
 Lie-group exponential.
 
 ## References
 
 * The exponential-naturality proof generalizes the integral-curve argument in
-  `TauCeti.Lie.conj_mulInvariantIntegralCurve` and `TauCeti.Lie.conj_mulInvariantExp`.
+  {name (scope := "TauCeti.Geometry.Lie.Adjoint.Exponential.Basic")}`TauCeti.Lie.conj_mulInvariantIntegralCurve`
+  and
+  {name (scope := "TauCeti.Geometry.Lie.Adjoint.Exponential.Basic")}`TauCeti.Lie.conj_mulInvariantExp`.
 
 ## Main results
 
-* `ContMDiffMonoidMorphism.mfderiv_mulInvariantVectorField`: a smooth homomorphism carries the
-  left-invariant vector field of `X` to that of its differential at the identity applied to `X`.
-* `ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_groupLieAlgebraMap`: a surjective
-  differential at the identity is surjective at every point.
-* `ContMDiffMonoidMorphism.groupLieAlgebraLieHom`: the differential at the identity of a smooth
-  homomorphism, as a homomorphism of the tangent Lie algebras.
-* `lieMap`: the Lie-algebra homomorphism induced by a smooth monoid morphism.
-* `ContMDiffMonoidMorphism.groupLieAlgebraMap_lie`: the differential at the identity of a smooth
-  homomorphism preserves the Lie bracket.
-* `ContMDiffMonoidMorphism.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_lie`: so does the
+* {forward}`ContMDiffMonoidMorphism.mfderiv_mulInvariantVectorField`: a smooth homomorphism carries
+  the left-invariant vector field of $`X` to that of its differential at the identity applied to
+  $`X`.
+* {forward}`ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_groupLieAlgebraMap`: a
+  surjective differential at the identity is surjective at every point.
+* {forward}`ContMDiffMonoidMorphism.groupLieAlgebraLieHom`: the differential at the identity of a
+  smooth homomorphism, as a homomorphism of the tangent Lie algebras.
+* {forward}`lieMap`: the Lie-algebra homomorphism induced by a smooth monoid morphism.
+* {forward}`ContMDiffMonoidMorphism.groupLieAlgebraMap_lie`: the differential at the identity of a
+  smooth homomorphism preserves the Lie bracket.
+* {forward}`ContMDiffMonoidMorphism.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_lie`: so does the
   equivalence of tangent Lie algebras induced by a local diffeomorphism at the identity.
-* `GroupLieAlgebra.fst_lie`, `GroupLieAlgebra.snd_lie`: the bracket of the tangent Lie algebra of
-  `G × G'` is componentwise.
-* `leftInvariantDerivationLieEquivGroupLieAlgebra_symm_groupLieAlgebraMap`: `lieMap` is the
-  differential at the identity, read through the canonical equivalences.
-* `ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap`: a homomorphism with surjective
-  Lie map has surjective differential at every point.
-* `leftInvariantDerivationLinearIsometryEquivModelVectorSpace_lieMap`: the differential formula
-  in the model vector space.
-* `lieMap_id`, `lieMap_comp`: the identity and composition laws.
-* `lieMap_one`: the Lie map of the trivial homomorphism is zero.
-* `ContMDiffMonoidMorphism.map_mulInvariantExp`, `map_lieExp`: naturality with respect to the
-  Lie-group exponential.
-* `continuous_lieMap`: the Lie map is continuous.
-* `ContMDiffMonoidMorphism.isLocalDiffeomorph_iff_lieMap_bijective` and
-  `ContMDiffMonoidMorphism.isLocalDiffeomorph_of_lieMap_bijective`: the local-diffeomorphism
-  criterion at every point.
-* `ContMDiffMonoidMorphism.lieMap_injective_of_mfderiv_injective`: injectivity of the identity
-  differential implies injectivity of the Lie map.
-* `ContMDiffMonoidMorphism.leftInverse_lieMap`: inverse composition laws pass to Lie maps.
-* `TauCeti.Lie.lieEquivOfIsLocalDiffeomorphAt`: the Lie-algebra equivalence induced by a smooth
-  homomorphism that is a local diffeomorphism at the identity.
-* `ContMDiffMonoidMorphism.lieMap_bijective_of_isLocalDiffeomorphAt`: the Lie map of a
+* {forward}`GroupLieAlgebra.fst_lie`, {forward}`GroupLieAlgebra.snd_lie`: the bracket of the tangent
+  Lie algebra of $`G \times G'` is componentwise.
+* {forward}`leftInvariantDerivationLieEquivGroupLieAlgebra_symm_groupLieAlgebraMap`:
+  {forward}`lieMap` is the differential at the identity, read through the canonical equivalences.
+* {forward}`ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap`: a homomorphism with
+  surjective Lie map has surjective differential at every point.
+* {forward}`leftInvariantDerivationLinearIsometryEquivModelVectorSpace_lieMap`: the differential
+  formula in the model vector space.
+* {forward}`lieMap_id`, {forward}`lieMap_comp`: the identity and composition laws.
+* {forward}`lieMap_one`: the Lie map of the trivial homomorphism is zero.
+* {forward}`ContMDiffMonoidMorphism.map_mulInvariantExp`, {forward}`map_lieExp`: naturality with
+  respect to the Lie-group exponential.
+* {forward}`continuous_lieMap`: the Lie map is continuous.
+* {forward}`ContMDiffMonoidMorphism.isLocalDiffeomorph_iff_lieMap_bijective` and
+  {forward}`ContMDiffMonoidMorphism.isLocalDiffeomorph_of_lieMap_bijective`: the
+  local-diffeomorphism criterion at every point.
+* {forward}`ContMDiffMonoidMorphism.lieMap_injective_of_mfderiv_injective`: injectivity of the
+  identity differential implies injectivity of the Lie map.
+* {forward}`ContMDiffMonoidMorphism.leftInverse_lieMap`: inverse composition laws pass to Lie maps.
+* {forward}`TauCeti.Lie.lieEquivOfIsLocalDiffeomorphAt`: the Lie-algebra equivalence induced by a
+  smooth homomorphism that is a local diffeomorphism at the identity.
+* {forward}`ContMDiffMonoidMorphism.lieMap_bijective_of_isLocalDiffeomorphAt`: the Lie map of a
   homomorphism that is a local diffeomorphism at the identity is bijective.
-* `ContMDiffMonoidMorphism.isLocalDiffeomorphAt_of_lieMap_bijective`: a smooth homomorphism with
-  bijective Lie map is a local diffeomorphism at the identity.
-* `ContMDiffMonoidMorphism.isLocalDiffeomorphAt_iff_lieMap_bijective`: the corresponding
+* {forward}`ContMDiffMonoidMorphism.isLocalDiffeomorphAt_of_lieMap_bijective`: a smooth homomorphism
+  with bijective Lie map is a local diffeomorphism at the identity.
+* {forward}`ContMDiffMonoidMorphism.isLocalDiffeomorphAt_iff_lieMap_bijective`: the corresponding
   characterization.
 -/
 
@@ -89,8 +95,9 @@ attribute [local instance] ContMDiffMul.boundarylessManifold
 
 variable [LieGroup I ∞ G] [LieGroup I' ∞ G']
 
-/-- A smooth homomorphism `φ` carries the left-invariant vector field of `X` to that of its
-differential `dφ X` at the identity: `dφ_g (X^L g) = (dφ X)^L (φ g)`. -/
+/-- A smooth homomorphism {lean}`φ` carries the left-invariant vector field of {lean}`X` to that of
+its differential $`d\varphi(X)` at the identity:
+$`d\varphi_g(X^L(g)) = (d\varphi(X))^L(\varphi(g))`. -/
 theorem ContMDiffMonoidMorphism.mfderiv_mulInvariantVectorField
     (φ : ContMDiffMonoidMorphism I I' ∞ G G') (g : G)
     (X : GroupLieAlgebra I G) :
@@ -117,8 +124,8 @@ theorem ContMDiffMonoidMorphism.mfderiv_mulInvariantVectorField
   exact h
 
 /-- A smooth homomorphism whose differential at the identity is surjective has surjective
-differential at every point: `dφ_g` carries `X^L g` to `(dφ X)^L (φ g)`, and every tangent vector
-is the value of a left-invariant vector field. -/
+differential at every point: $`d\varphi_g` carries $`X^L g` to $`(d\varphi(X))^L(\varphi(g))`, and
+every tangent vector is the value of a left-invariant vector field. -/
 theorem ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_groupLieAlgebraMap
     (φ : ContMDiffMonoidMorphism I I' ∞ G G')
     (hφ : Surjective (φ.toMonoidHom.groupLieAlgebraMap I I')) (g : G) :
@@ -168,8 +175,9 @@ theorem ContMDiffMonoidMorphism.toLinearMap_groupLieAlgebraLieHom [CompleteSpace
       (φ.toMonoidHom.groupLieAlgebraMap I I' : GroupLieAlgebra I G →ₗ[ℝ] GroupLieAlgebra I' G') :=
   (rfl)
 
-/-- The equivalence `Lie(G) ≃ Lie(G')` induced by a smooth homomorphism that is a local
-diffeomorphism at the identity preserves the Lie bracket: it is the differential at the identity. -/
+/-- The equivalence $`\operatorname{Lie}(G) \simeq \operatorname{Lie}(G')` induced by a smooth
+homomorphism that is a local diffeomorphism at the identity preserves the Lie bracket: it is the
+differential at the identity. -/
 theorem ContMDiffMonoidMorphism.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_lie
     [CompleteSpace E] [CompleteSpace E'] (φ : ContMDiffMonoidMorphism I I' ∞ G G')
     {m : WithTop ℕ∞} (hφ : IsLocalDiffeomorphAt I I' m φ 1) (hm : m ≠ 0)
@@ -181,9 +189,9 @@ theorem ContMDiffMonoidMorphism.groupLieAlgebraEquivOfIsLocalDiffeomorphAt_lie
     MonoidHom.coe_groupLieAlgebraEquivOfIsLocalDiffeomorphAt]
   exact φ.groupLieAlgebraMap_lie X Y
 
-/-- **The bracket of `Lie(G × G')` is componentwise**: its first component is the bracket of
-`Lie(G)`, since the projection `G × G' → G` is a smooth homomorphism whose differential at the
-identity is the linear projection. -/
+/-- *The bracket of $`\operatorname{Lie}(G \times G')` is componentwise*: its first component is the
+bracket of $`\operatorname{Lie}(G)`, since the projection $`G \times G' \to G` is a smooth
+homomorphism whose differential at the identity is the linear projection. -/
 theorem GroupLieAlgebra.fst_lie [CompleteSpace E] [CompleteSpace E']
     (X Y : GroupLieAlgebra (I.prod I') (G × G')) :
     (⁅X, Y⁆ : GroupLieAlgebra (I.prod I') (G × G')).1 =
@@ -194,8 +202,8 @@ theorem GroupLieAlgebra.fst_lie [CompleteSpace E] [CompleteSpace E']
   rw [ContMDiffMonoidMorphism.toMonoidHom_fst, MonoidHom.groupLieAlgebraMap_fst] at h
   exact h
 
-/-- **The bracket of `Lie(G × G')` is componentwise**: its second component is the bracket of
-`Lie(G')`. -/
+/-- *The bracket of $`\operatorname{Lie}(G \times G')` is componentwise*: its second component is
+the bracket of $`\operatorname{Lie}(G')`. -/
 theorem GroupLieAlgebra.snd_lie [CompleteSpace E] [CompleteSpace E']
     (X Y : GroupLieAlgebra (I.prod I') (G × G')) :
     (⁅X, Y⁆ : GroupLieAlgebra (I.prod I') (G × G')).2 =
@@ -216,7 +224,8 @@ noncomputable def lieMap [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
       (leftInvariantDerivationLieEquivGroupLieAlgebra
         (I := I) (G := G) (ContMDiffMul.isInteriorPoint (n := ∞) (by simp) 1)).toLieHom)
 
-/-- Under evaluation at the identity, `lieMap` is the manifold differential of the homomorphism. -/
+/-- Under evaluation at the identity, {name}`lieMap` is the manifold differential of the
+homomorphism. -/
 @[simp]
 theorem leftInvariantDerivationLieEquivGroupLieAlgebra_lieMap
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
@@ -238,7 +247,7 @@ theorem leftInvariantDerivationLieEquivGroupLieAlgebra_lieMap
   rw [e'.apply_symm_apply]
   exact φ.toMonoidHom.groupLieAlgebraMap_apply I (e D)
 
-/-- **A smooth homomorphism with surjective Lie map has surjective differential at every point.**
+/-- *A smooth homomorphism with surjective Lie map has surjective differential at every point.*
 The Lie map is the differential at the identity, read on left-invariant derivations. -/
 theorem ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
@@ -254,8 +263,8 @@ theorem ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap
     rw [MonoidHom.groupLieAlgebraMap_apply]
     exact h.symm) g
 
-/-- `lieMap` is the differential at the identity of the homomorphism, read through the canonical
-equivalences between left-invariant derivations and tangent spaces at the identity. -/
+/-- {name}`lieMap` is the differential at the identity of the homomorphism, read through the
+canonical equivalences between left-invariant derivations and tangent spaces at the identity. -/
 theorem leftInvariantDerivationLieEquivGroupLieAlgebra_symm_groupLieAlgebraMap
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     (φ : ContMDiffMonoidMorphism I I' ∞ G G') (D : LeftInvariantDerivation I G) :
@@ -353,8 +362,8 @@ theorem lieMap_comp
   rw [LieHom.comp_apply]
   exact hleft.trans (hchain'.trans hright)
 
-/-- A smooth group homomorphism intertwines the exponentials `mulInvariantExp` through its
-differential at the identity: `φ (exp X) = exp (dφ X)`. -/
+/-- A smooth group homomorphism intertwines the exponentials {name}`mulInvariantExp` through its
+differential at the identity: $`\varphi(\exp(X)) = \exp(d\varphi(X))`. -/
 theorem ContMDiffMonoidMorphism.map_mulInvariantExp
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     (φ : ContMDiffMonoidMorphism I I' ∞ G G') (X : GroupLieAlgebra I G) :

@@ -9,25 +9,30 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth algebraic structures on additive and multiplicative type tags
 
-The type tags retain the topology, atlas and smooth structure of their original carrier.
-Smooth addition, negation and additive actions become smooth multiplication, inversion and
-multiplicative actions on `Multiplicative`, and the reverse transfer equips `Additive` with its
+The type tags retain the topology, atlas and smooth structure of their original carrier. Smooth
+addition, negation and additive actions become smooth multiplication, inversion and multiplicative
+actions on {name}`Multiplicative`, and the reverse transfer equips {name}`Additive` with its
 additive Lie-group and smooth-action structures. Smooth addition also makes the translation action
-`g • x = toAdd g + x` of `Multiplicative M` on `M` smooth. The transfers preserve the field, models
-with corners, universes and regularity. On `Multiplicative E` for a normed space `E`, manifold
-derivatives are ordinary derivatives read through `ofAdd`
-(`Multiplicative.mfderiv_apply_eq_fderiv_apply`, `Multiplicative.mvfderiv_apply_eq_smul_deriv`).
+$`g \cdot x = \operatorname{toAdd}(g) + x` of {forward_lean}`Multiplicative M` on $`M` smooth. The
+transfers preserve the field, models with corners, universes and regularity. On
+{forward_lean}`Multiplicative E` for a normed space $`E`, manifold derivatives are ordinary
+derivatives read through {forward_lean (ns := Multiplicative)}`ofAdd`
+({forward}`Multiplicative.mfderiv_apply_eq_fderiv_apply`,
+{forward}`Multiplicative.mvfderiv_apply_eq_smul_deriv`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 7,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 7,
   Example 7.3(f), pp.151–152, for vector spaces viewed as additive Lie groups.
-* Mathlib, `Geometry/Manifold/Algebra/LieGroup.lean` and `Geometry/Manifold/Algebra/SMul.lean`,
-  for the smooth algebraic structures.
+* Mathlib, {module}`Mathlib.Geometry.Manifold.Algebra.LieGroup` and
+  {module}`Mathlib.Geometry.Manifold.Algebra.SMul`, for the smooth algebraic structures.
 -/
 
 public section
@@ -64,21 +69,21 @@ instance lieGroup [AddGroup M] [LieAddGroup I n M] : LieGroup I n (Multiplicativ
 theorem contMDiff_toAdd : ContMDiff I I n (toAdd : Multiplicative M → M) :=
   contMDiff_id
 
-/-- A `C^n` additive action becomes a `C^n` multiplicative action of `Multiplicative M`. -/
+/-- A $`C^n` additive action becomes a $`C^n` multiplicative action of {lean}`Multiplicative M`. -/
 instance contMDiffSMul {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type v'} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
     {P : Type w'} [TopologicalSpace P] [ChartedSpace H' P] [VAdd M P]
     [ContMDiffVAdd I I' n M P] : ContMDiffSMul I I' n (Multiplicative M) P where
   contMDiff_smul := contMDiff_vadd (I := I) (I' := I') (n := n) (G := M) (M := P)
 
-/-- An additive action by `C^n` maps becomes a multiplicative action of `Multiplicative Γ` by `C^n`
-maps. -/
+/-- An additive action by $`C^n` maps becomes a multiplicative action of {lean}`Multiplicative Γ` by
+$`C^n` maps. -/
 instance contMDiffConstSMul {Γ : Type*} [VAdd Γ M] [ContMDiffConstVAdd I n Γ M] :
     ContMDiffConstSMul I n (Multiplicative Γ) M where
   contMDiff_const_smul γ := contMDiff_const_vadd (I := I) (n := n) γ.toAdd
 
-/-- Smooth addition makes the action of `Multiplicative M` on `M` by translations,
-`g • x = toAdd g + x`, smooth. -/
+/-- Smooth addition makes the action of {lean}`Multiplicative M` on {lean}`M` by translations,
+$`g \cdot x = \operatorname{toAdd}(g) + x`, smooth. -/
 instance contMDiffSMulSelf [Add M] [ContMDiffAdd I n M] :
     ContMDiffSMul I I n (Multiplicative M) M where
   contMDiff_smul := contMDiff_add (I := I) (n := n) (G := M)
@@ -87,8 +92,9 @@ section Deriv
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- On `Multiplicative E`, which keeps the charts of `E` (`Multiplicative.chartedSpace`), the
-manifold derivative of `f` at `g` is the ordinary derivative of `f ∘ ofAdd` at `g.toAdd`. -/
+/-- On {lean}`Multiplicative E`, which keeps the charts of {lean}`E`
+({name}`Multiplicative.chartedSpace`), the manifold derivative of {lean}`f` at {lean}`g` is the
+ordinary derivative of {lean}`f ∘ ofAdd` at {lean}`g.toAdd`. -/
 theorem mfderiv_apply_eq_fderiv_apply (f : Multiplicative E → F) (g : Multiplicative E)
     (v : TangentSpace 𝓘(𝕜, E) g) :
     mfderiv 𝓘(𝕜, E) 𝓘(𝕜, F) f g v = fderiv 𝕜 (fun x : E ↦ f (ofAdd x)) g.toAdd (@id E v) :=
@@ -97,9 +103,9 @@ theorem mfderiv_apply_eq_fderiv_apply (f : Multiplicative E → F) (g : Multipli
   congrArg (fun L : E →L[𝕜] F ↦ L v)
     (_root_.mfderiv_eq_fderiv (𝕜 := 𝕜) (f := fun x : E ↦ f (ofAdd x)) (x := g.toAdd))
 
-/-- The version of `mfderiv_apply_eq_fderiv_apply` with a multiplicative target: for
-`f : Multiplicative E → Multiplicative F`, the manifold derivative of `f` at `g` is the ordinary
-derivative of `toAdd ∘ f ∘ ofAdd` at `g.toAdd`. -/
+/-- The version of {name}`mfderiv_apply_eq_fderiv_apply` with a multiplicative target: for
+{lean}`f : Multiplicative E → Multiplicative F`, the manifold derivative of {lean}`f` at {lean}`g`
+is the ordinary derivative of {lean}`toAdd ∘ f ∘ ofAdd` at {lean}`g.toAdd`. -/
 theorem mfderiv_apply_eq_fderiv_apply_multiplicative (f : Multiplicative E → Multiplicative F)
     (g : Multiplicative E) (v : TangentSpace 𝓘(𝕜, E) g) :
     (mfderiv 𝓘(𝕜, E) 𝓘(𝕜, F) f g v : F) =
@@ -107,8 +113,8 @@ theorem mfderiv_apply_eq_fderiv_apply_multiplicative (f : Multiplicative E → M
   -- As in `mfderiv_apply_eq_fderiv_apply`, both charts are those of `E`.
   mfderiv_apply_eq_fderiv_apply (fun x ↦ (f x).toAdd) g v
 
-/-- On `Multiplicative 𝕜`, the manifold derivative of `f` at `g` along `v` is `v` times the
-ordinary derivative of `f ∘ ofAdd` at `g.toAdd`. -/
+/-- On {lean}`Multiplicative 𝕜`, the manifold derivative of {lean}`f` at {lean}`g` along {lean}`v`
+is {lean}`v` times the ordinary derivative of {lean}`f ∘ ofAdd` at {lean}`g.toAdd`. -/
 theorem mvfderiv_apply_eq_smul_deriv (f : Multiplicative 𝕜 → F) (g : Multiplicative 𝕜)
     (v : TangentSpace 𝓘(𝕜) g) :
     mvfderiv 𝓘(𝕜) f g v = @id 𝕜 v • deriv (fun x : 𝕜 ↦ f (ofAdd x)) g.toAdd := by
@@ -144,15 +150,15 @@ instance contMDiffAdd [Mul M] [ContMDiffMul I n M] : ContMDiffAdd I n (Additive 
 instance lieAddGroup [Group M] [LieGroup I n M] : LieAddGroup I n (Additive M) where
   contMDiff_neg := contMDiff_inv (I := I) (n := n) (G := M)
 
-/-- A `C^n` multiplicative action becomes a `C^n` additive action of `Additive M`. -/
+/-- A $`C^n` multiplicative action becomes a $`C^n` additive action of {lean}`Additive M`. -/
 instance contMDiffVAdd {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type v'} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
     {P : Type w'} [TopologicalSpace P] [ChartedSpace H' P] [SMul M P]
     [ContMDiffSMul I I' n M P] : ContMDiffVAdd I I' n (Additive M) P where
   contMDiff_vadd := contMDiff_smul (I := I) (I' := I') (n := n) (G := M) (M := P)
 
-/-- A multiplicative action by `C^n` maps becomes an additive action of `Additive Γ` by `C^n`
-maps. -/
+/-- A multiplicative action by $`C^n` maps becomes an additive action of {lean}`Additive Γ` by
+$`C^n` maps. -/
 instance contMDiffConstVAdd {Γ : Type*} [SMul Γ M] [ContMDiffConstSMul I n Γ M] :
     ContMDiffConstVAdd I n (Additive Γ) M where
   contMDiff_const_vadd γ := contMDiff_const_smul (I := I) (n := n) γ.toMul

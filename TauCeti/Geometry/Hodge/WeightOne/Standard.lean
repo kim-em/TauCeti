@@ -27,10 +27,10 @@ Both of its data are given by Mathlib's standard symplectic matrix
 $`J = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`:
 
 * the complex structure on the realification
-  $`\mathbb{R} \otimes_{\mathbb{Z}} \mathbb{Z}^{l \oplus l}` acts in coordinates by `Matrix.J l ℝ`,
-  that is, $`(x, y) \mapsto (-y, x)`;
-* the Riemann form is the standard symplectic form `Matrix.toBilin' (Matrix.J l ℤ)`, the form
-  behind Mathlib's `Matrix.symplecticGroup l ℤ`.
+  $`\mathbb{R} \otimes_{\mathbb{Z}} \mathbb{Z}^{l \oplus l}` acts in coordinates by
+  {forward_lean}`Matrix.J l ℝ`, that is, $`(x, y) \mapsto (-y, x)`;
+* the Riemann form is the standard symplectic form {forward_lean}`Matrix.toBilin' (Matrix.J l ℤ)`,
+  the form behind Mathlib's {forward_lean}`Matrix.symplecticGroup l ℤ`.
 
 The Riemann bilinear relations reduce to the matrix identities $`J^T J J = J` and $`J^T J = 1`, so
 the symplectic form is a Riemann form ({name}`TauCeti.AlmostComplexStructure.IsRiemannForm`). The

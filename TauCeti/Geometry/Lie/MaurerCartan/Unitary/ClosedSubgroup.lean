@@ -8,30 +8,35 @@ module
 public import TauCeti.Geometry.Lie.MaurerCartan.Unitary
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.GroupLieAlgebra
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The left Maurer–Cartan form of a closed subgroup of `U(n)`
+# The left Maurer–Cartan form of a closed subgroup of $`U(n)`
 
-For a closed subgroup `G` of the unitary matrix group `U(n) = Matrix.unitaryGroup n 𝕜` (over `ℝ`
-or `ℂ`), the inclusion `G → Matrix.unitaryGroup n 𝕜` is a smooth Lie-group homomorphism. Naturality
-and the Maurer–Cartan formula for the full unitary group give the following formulas in matrix
-coordinates:
+For a closed subgroup $`G` of the unitary matrix group $`U(n)` (over
+$`\mathbb{R}` or $`\mathbb{C}`), the inclusion $`G \to U(n)` is a smooth Lie-group
+homomorphism. Naturality and the Maurer–Cartan formula for the full unitary group give the following
+formulas in matrix coordinates:
 
-* `ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_leftMaurerCartanForm`: under
-  `ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra`, `θ_g(v) = g⋆ (dι_g v)`.
-* `ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_leftMaurerCartanForm`:
-  pulling back along a differentiable map `O : M → G` gives `(O^* θ)_x v = O(x)⋆ (dO_x v)`.
-* `ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_inv_leftMaurerCartanForm`:
-  pulling back along `O⁻¹` gives `((O⁻¹)^* θ)_x v = -(dO_x v) O(x)⋆`.
+* {forward}`ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_leftMaurerCartanForm`: under
+  {name}`ClosedSubgroup.groupLieAlgebraEquivMatrixLieAlgebra`,
+  $`\theta_g(v) = g^\star (d\iota_g(v))`.
+* {forward}`ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_leftMaurerCartanForm`:
+  pulling back along a differentiable map $`O : M \to G` gives
+  $`(O^* \theta)_x(v) = O(x)^\star (dO_x(v))`.
+* {forward}`ClosedSubgroup.coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_inv_leftMaurerCartanForm`:
+  pulling back along $`O^{-1}` gives $`((O^{-1})^* \theta)_x(v) = -(dO_x(v))\, O(x)^\star`.
 
-All manifold statements are stated with `Matrix.linftyOpTopologicalSpace` (the operator-norm
-topology on matrices, matching `ClosedSubgroup.instLieGroup`).
+All manifold statements are stated with {name}`Matrix.linftyOpTopologicalSpace` (the operator-norm
+topology on matrices, matching {name}`ClosedSubgroup.instLieGroup`).
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Sections 3.3–3.4 and 3.7.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §4.
 -/
 
@@ -51,7 +56,7 @@ namespace ClosedSubgroup
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
   (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
 
-/-- **The left Maurer–Cartan form in matrix coordinates**: `θ_g(v) = g⋆ (dι_g v)`. -/
+/-- *The left Maurer–Cartan form in matrix coordinates*: $`\theta_g(v) = g^\star (d\iota_g(v))`. -/
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_leftMaurerCartanForm (g : G)
     (v : TangentSpace
       𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule) g) :
@@ -90,8 +95,8 @@ variable {EM HM M : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
   [ChartedSpace HM M]
 
-/-- **Pullback of the left Maurer–Cartan form along `O : M → G`**: in matrix coordinates,
-`(O^* θ)_x v = O(x)⋆ (dO_x v)`. -/
+/-- *Pullback of the left Maurer–Cartan form along $`O : M \to G`*: in matrix coordinates,
+$`(O^* \theta)_x(v) = O(x)^\star (dO_x(v))`. -/
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_leftMaurerCartanForm {O : M → G}
     {x : M}
     (hO : MDifferentiableAt IM
@@ -112,8 +117,9 @@ theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_leftMaurerCartanForm 
     (contMDiff_subtypeVal_subtypeVal G).mdifferentiableAt (by simp)
   exact congrArg (star (O x : Matrix n n 𝕜) * ·) (mvfderiv_comp_apply x hval hO v).symm
 
-/-- **Pullback of the left Maurer–Cartan form along `O⁻¹`**: in matrix coordinates,
-`((O⁻¹)^* θ)_x v = -(dO_x v) O(x)⋆`, minus the right Maurer–Cartan form of `O`. -/
+/-- *Pullback of the left Maurer–Cartan form along $`O^{-1}`*: in matrix coordinates,
+$`((O^{-1})^* \theta)_x(v) = -(dO_x(v))\, O(x)^\star`, minus the right Maurer–Cartan form of
+{lean}`O`. -/
 theorem coe_groupLieAlgebraEquivMatrixLieAlgebra_mpullback_inv_leftMaurerCartanForm {O : M → G}
     {x : M}
     (hO : MDifferentiableAt IM

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Calculus.Deriv.ContinuousLinearMap
 public import TauCeti.Geometry.Lie.Exponential.Basic
 import Mathlib.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter dependence of invariant integral curves
@@ -20,30 +23,32 @@ tangent vectors.
 
 ## Main results
 
-* `mulInvariantCoordinateVectorField`: the invariant vector field in the identity chart, with its
-  generating tangent vector included as a parameter.
-* `contDiffAt_mulInvariantCoordinateVectorField`: this coordinate vector field is `C^n` at every
-  generating vector over the identity coordinate when multiplication is `C^(n + 1)`.
-* `mulInvariantCoordinateLinearMap`: the coordinate field as an operator on its generating vector.
-* `contDiffAt_mulInvariantCoordinateLinearMap_one`: this operator is `C^n` at the identity
+* {forward}`mulInvariantCoordinateVectorField`: the invariant vector field in the identity chart,
+  with its generating tangent vector included as a parameter.
+* {forward}`contDiffAt_mulInvariantCoordinateVectorField`: this coordinate vector field is $`C^n` at
+  every generating vector over the identity coordinate when multiplication is $`C^{n + 1}`.
+* {forward}`mulInvariantCoordinateLinearMap`: the coordinate field as an operator on its generating
+  vector.
+* {forward}`contDiffAt_mulInvariantCoordinateLinearMap_one`: this operator is $`C^n` at the identity
   coordinate.
-* `hasStrictFDerivAt_mulInvariantCoordinateVectorField_zero_one`: the linearization of the
+* {forward}`hasStrictFDerivAt_mulInvariantCoordinateVectorField_zero_one`: the linearization of the
   parameterized coordinate field at zero and the identity is projection onto the parameter.
-* `exists_lipschitzOn_local_mulInvariantCoordinateFlow`: a local solution family on a uniform
-  closed neighborhood of the zero vector and the identity coordinate, jointly continuous and
+* {forward}`exists_lipschitzOn_local_mulInvariantCoordinateFlow`: a local solution family on a
+  uniform closed neighborhood of the zero vector and the identity coordinate, jointly continuous and
   uniformly Lipschitz in its initial state.
-* `exists_eventually_hasDerivAt_mulInvariantCoordinateFlow`: a neighborhood form of the local
-  solution family whose values remain inside the identity chart.
-* `exists_local_coordinate_representation_mulInvariantIntegralCurve`: the local solution family
-  solves the coordinate ODE and represents the canonical integral curves uniformly for all small
-  generators.
-* `continuousAt_mulInvariantExp_modelSpace_zero`: the tangent-space exponential is continuous at
-  zero in model-space coordinates.
+* {forward}`exists_eventually_hasDerivAt_mulInvariantCoordinateFlow`: a neighborhood form of the
+  local solution family whose values remain inside the identity chart.
+* {forward}`exists_local_coordinate_representation_mulInvariantIntegralCurve`: the local solution
+  family solves the coordinate ODE and represents the canonical integral curves uniformly for all
+  small generators.
+* {forward}`continuousAt_mulInvariantExp_modelSpace_zero`: the tangent-space exponential is
+  continuous at zero in model-space coordinates.
 
 ## References
 
-* Winston Yin's Mathlib proof of `exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless`, whose
-  chart calculation is exposed by `IsMIntegralCurveAt.of_extChartAt_symm` and invoked below.
+* Winston Yin's Mathlib proof of {name}`exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless`,
+  whose chart calculation is exposed by {name}`IsMIntegralCurveAt.of_extChartAt_symm` and invoked
+  below.
 -/
 
 public section
@@ -57,8 +62,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
-/-- A tangent vector is represented by the model vector type `E`. This private helper isolates the
-definitional identification used when a tangent-bundle value enters coordinate calculus. -/
+/-- A tangent vector is represented by the model vector type {lean}`E`. This private helper isolates
+the definitional identification used when a tangent-bundle value enters coordinate calculus. -/
 private abbrev tangentVectorModelSpace {g : G} (v : TangentSpace I g) : E := v
 
 /-- The left-invariant vector field, expressed in the identity chart and parameterized by its
@@ -162,8 +167,8 @@ theorem mulInvariantCoordinateVectorField_zero [IsManifold I 1 G] (y : E) :
   simpa using mulInvariantCoordinateVectorField_smul
     (I := I) (G := G) (0 : ℝ) (0 : E) y
 
-/-- The coordinate expression of the parameterized left-invariant vector field is `C^n` at every
-generating vector over the identity coordinate when multiplication is `C^(n + 1)`. -/
+/-- The coordinate expression of the parameterized left-invariant vector field is $`C^n` at every
+generating vector over the identity coordinate when multiplication is $`C^{n + 1}`. -/
 theorem contDiffAt_mulInvariantCoordinateVectorField (v : E) {n : ℕ∞ω}
     [ContMDiffMul I (n + 1) G] (h1 : I.IsInteriorPoint (1 : G)) :
     let _ : IsManifold I 1 G := IsManifold.of_le (n := n + 1) le_add_self
@@ -235,7 +240,7 @@ theorem mulInvariantCoordinateLinearMap_one [IsManifold I 1 G] :
   rw [mulInvariantCoordinateLinearMap_apply, ContinuousLinearMap.id_apply]
   exact mulInvariantCoordinateVectorField_one (I := I) (G := G) v
 
-/-- In finite dimensions, the coordinate-field linear map is `C^n` at the identity coordinate. -/
+/-- In finite dimensions, the coordinate-field linear map is $`C^n` at the identity coordinate. -/
 theorem contDiffAt_mulInvariantCoordinateLinearMap_one {n : ℕ∞ω}
     [FiniteDimensional ℝ E] [ContMDiffMul I (n + 1) G] (h1 : I.IsInteriorPoint (1 : G)) :
     let _ : IsManifold I 1 G := IsManifold.of_le (n := n + 1) le_add_self
@@ -429,9 +434,9 @@ theorem exists_eventually_hasDerivAt_mulInvariantCoordinateFlow
     (hα xt.1 hx).1, (hα xt.1 hx).2.2 xt.2 ht, ?_⟩
   exact (Set.mem_preimage.mp hxtTarget).2
 
-/-- A coordinate solution of the invariant ODE with first component `v`, taking values in the
+/-- A coordinate solution of the invariant ODE with first component {lean}`v`, taking values in the
 interior of the target of the identity chart, is an integral curve of the invariant vector field
-generated by `v` after being pulled back along the identity chart. -/
+generated by {lean}`v` after being pulled back along the identity chart. -/
 private theorem isMIntegralCurveOn_extChartAt_symm_of_coordinate_solution
     [LieGroup I (minSmoothness ℝ 3) G] (α : (E × E) × ℝ → E × E) (v : E) (δ : ℝ)
     (hlocal : ∀ t ∈ Set.Ioo (-δ) δ,
@@ -472,9 +477,10 @@ private theorem isMIntegralCurveOn_extChartAt_symm_of_coordinate_solution
       simpa only [mulInvariantCoordinateVectorField_apply, f] using hsnd
   exact IsMIntegralCurveAt.isMIntegralCurveOn hγAt
 
-/-- A coordinate solution of the invariant ODE with first component `v`, starting at the identity
-chart value of `1` and taking values in the interior of the target of the identity chart, represents
-the canonical invariant integral curve generated by `v` on a symmetric open interval. -/
+/-- A coordinate solution of the invariant ODE with first component {lean}`v`, starting at the
+identity chart value of $`1` and taking values in the interior of the target of the identity chart,
+represents the canonical invariant integral curve generated by {lean}`v` on a symmetric open
+interval. -/
 private theorem eqOn_mulInvariantIntegralCurve_of_coordinate_solution
     [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G] [T2Space G] [BoundarylessManifold I G]
     (α : (E × E) × ℝ → E × E) (v : E) {δ : ℝ} (hδ : 0 < δ)
@@ -520,7 +526,7 @@ private theorem eqOn_mulInvariantIntegralCurve_of_coordinate_solution
 /-- A single coordinate solution family solves the invariant coordinate ODE and represents the
 canonical invariant integral curves for every sufficiently small generating vector and every
 sufficiently small time. This bridges Picard--Lindelöf's parameterized model-space solutions to the
-canonical manifold-valued curves used to define `lieExp`. -/
+canonical manifold-valued curves used to define {name}`lieExp`. -/
 theorem exists_local_coordinate_representation_mulInvariantIntegralCurve
     [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G]
     [T2Space G] [BoundarylessManifold I G] :
@@ -576,7 +582,7 @@ theorem exists_local_coordinate_representation_mulInvariantIntegralCurve
     fun t ht => ⟨(hsub (hmem t ht)).2.1, (hsub (hmem t ht)).2.2.2⟩
 
 /-- The tangent-space exponential is continuous at zero when its domain uses the canonical
-model-space identification and its codomain remains the Lie group `G`. -/
+model-space identification and its codomain remains the Lie group {lean}`G`. -/
 theorem continuousAt_mulInvariantExp_modelSpace_zero
     [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G]
     [T2Space G] [BoundarylessManifold I G] :

@@ -9,44 +9,47 @@ public import TauCeti.Geometry.Lie.TestFunction.ApproximateIdentity
 public import TauCeti.Geometry.Lie.TestFunction.Convolution.Deriv
 public import TauCeti.Geometry.Lie.TestFunction.RightDeriv.Continuity
 import TauCeti.Topology.Algebra.Group.UCB.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution with a smooth approximate identity
 
-Let `G` be a finite-dimensional real Lie group and `μ` a measure on `G` that is positive on
+Let $`G` be a finite-dimensional real Lie group and $`\mu` a measure on $`G` that is positive on
 nonempty open sets and finite on compact sets, for instance a Haar measure. Let
-`u_U = smoothApproximateIdentity I μ U` be the smooth approximate identities, indexed by the open
-identity neighbourhoods `U`. For every test function `a`, the convolutions
-`(u_U * a) g = ∫ x, u_U x * a (x⁻¹ g) ∂μ` tend to `a` as `U` shrinks, in every fixed-support
-seminorm and hence in the LF topology of test functions. There is no convolution unit when `G` has
-positive dimension, so this approximation is what replaces one.
+$`u_U = \operatorname{smoothApproximateIdentity}(I, \mu, U)` be the smooth approximate identities,
+indexed by the open identity neighbourhoods $`U`. For every test function $`a`, the convolutions
+$`(u_U * a)(g) = \int u_U(x) \, a(x^{-1} g) \, d\mu(x)` tend to $`a` as $`U` shrinks, in every
+fixed-support seminorm and hence in the LF topology of test functions. There is no convolution unit
+when $`G` has positive dimension, so this approximation is what replaces one.
 
-The fixed-support seminorms are built from left differentiations `L_X`, which do not pass to the
-second factor of a convolution: for a left-invariant `μ` they move onto the first factor,
-`L_X (u * a) = L_X u * a` (`TauCeti.LieTestFunction.leftDeriv_convolution`), whose derivatives
-blow up as `U` shrinks. Right
-differentiations instead act on the second factor, `R(X) (u * a) = u * R(X) a`
-(`TauCeti.LieTestFunction.rightDeriv_convolution`). On a compact set, the seminorm along `Y :: w`
-is bounded by the seminorms along `w` of the right derivatives `R(Yᵢ) f` in a basis `Yᵢ`
-(`TauCeti.LieTestFunction.exists_fixedSupportSeminorm_cons_le_rightDeriv`), and
-`R(Yᵢ) (u_U * a - a) = u_U * R(Yᵢ) a - R(Yᵢ) a`. Induction on the word reduces the claim to
-the uniform convergence `u_U * a → a`. That holds because a continuous function of compact
-support is uniformly continuous for the right uniformity of `G`: `a (x⁻¹ g)` is uniformly close
-to `a g` for `x` near the identity.
+The fixed-support seminorms are built from left differentiations $`L_X`, which do not pass to the
+second factor of a convolution: for a left-invariant $`\mu` they move onto the first factor,
+$`L_X(u \cdot a) = L_X(u) \cdot a` ({name}`TauCeti.LieTestFunction.leftDeriv_convolution`), whose
+derivatives blow up as $`U` shrinks. Right differentiations instead act on the second factor,
+$`R(X)(u * a) = u * R(X)(a)` ({name}`TauCeti.LieTestFunction.rightDeriv_convolution`). On a compact
+set, the seminorm along $`Y :: w` is bounded by the seminorms along $`w` of the right derivatives
+$`R(Y_i) f` in a basis $`Y_i`
+({name}`TauCeti.LieTestFunction.exists_fixedSupportSeminorm_cons_le_rightDeriv`), and
+$`R(Y_i)(u_U * a - a) = u_U * R(Y_i)(a) - R(Y_i)(a)`. Induction on the word reduces the claim to the
+uniform convergence $`u_U \cdot a \to a`. That holds because a continuous function of compact
+support is uniformly continuous for the right uniformity of $`G`: $`a(x^{-1} g)` is uniformly close
+to $`a(g)` for $`x` near the identity.
 
-No invariance of `μ` is needed.
+No invariance of $`\mu` is needed.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.tendsto_fixedSupportSeminorm_convolution_smoothApproximateIdentity_sub`:
-  `u_U * a → a` in every fixed-support seminorm.
-* `TauCeti.LieTestFunction.tendsto_convolution_smoothApproximateIdentity`: `u_U * a → a` in the LF
-  topology.
+* {forward}`TauCeti.LieTestFunction.tendsto_fixedSupportSeminorm_convolution_smoothApproximateIdentity_sub`:
+  $`u_U \cdot a \to a` in every fixed-support seminorm.
+* {forward}`TauCeti.LieTestFunction.tendsto_convolution_smoothApproximateIdentity`:
+  $`u_U \cdot a \to a` in the LF topology.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.5.
-* J. R. Getz, *An introduction to automorphic representations*, §3.3.
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.5.
+* J. R. Getz, _An introduction to automorphic representations_, §3.3.
 -/
 
 public section
@@ -66,8 +69,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace G] [OpensMeasurableSpace G] (μ : Measure G) [μ.IsOpenPosMeasure]
   [IsFiniteMeasureOnCompacts μ]
 
-/-- The convolutions `u_U * a` tend to `a` uniformly: eventually they are within `ε` of `a` at
-every point. -/
+/-- The convolutions $`u_U \cdot a` tend to {lean}`a` uniformly: eventually they are within
+{lean}`ε` of {lean}`a` at every point. -/
 private theorem eventually_norm_convolution_smoothApproximateIdentity_sub_le
     (a : LieTestFunction I G) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ U in atBot, ∀ g, ‖convolution μ (smoothApproximateIdentity I μ U) a g - a g‖ ≤ ε := by
@@ -87,8 +90,8 @@ private theorem eventually_norm_convolution_smoothApproximateIdentity_sub_le
       rw [← dist_eq_norm]
       exact (hU hx g).le
 
-/-- Eventually the convolutions `u_U * a` are all supported in one compact set, which also
-contains the support of `a`. -/
+/-- Eventually the convolutions $`u_U \cdot a` are all supported in one compact set, which also
+contains the support of {lean}`a`. -/
 theorem exists_compacts_eventually_tsupport_convolution_smoothApproximateIdentity_subset
     (a : LieTestFunction I G) :
     ∃ C : Compacts G, tsupport a ⊆ C ∧ ∀ᶠ U in atBot,
@@ -107,9 +110,9 @@ theorem exists_compacts_eventually_tsupport_convolution_smoothApproximateIdentit
 
 variable [I.Boundaryless]
 
-/-- **Smooth approximate identities converge in every fixed-support seminorm.** For every test
-function `a` and every word `w` in the Lie algebra, the fixed-support seminorm of `u_U * a - a`
-along `w` tends to zero as the identity neighbourhood `U` shrinks. -/
+/-- *Smooth approximate identities converge in every fixed-support seminorm.* For every test
+function {lean}`a` and every word {lean}`w` in the Lie algebra, the fixed-support seminorm of
+$`u_U \cdot a - a` along {lean}`w` tends to zero as the identity neighbourhood {lean}`U` shrinks. -/
 theorem tendsto_fixedSupportSeminorm_convolution_smoothApproximateIdentity_sub
     (w : List (GroupLieAlgebra I G)) (a : LieTestFunction I G) :
     Tendsto (fun U ↦
@@ -141,8 +144,9 @@ theorem tendsto_fixedSupportSeminorm_convolution_smoothApproximateIdentity_sub
     filter_upwards [hev] with U hU
     exact hK w _ ((tsupport_sub _ _).trans (union_subset hU ha))
 
-/-- **Smooth approximate identities converge in the LF topology.** For every test function `a`,
-`u_U * a → a` in the topology of test functions as the identity neighbourhood `U` shrinks. -/
+/-- *Smooth approximate identities converge in the LF topology.* For every test function {lean}`a`,
+$`u_U \cdot a \to a` in the topology of test functions as the identity neighbourhood {lean}`U`
+shrinks. -/
 theorem tendsto_convolution_smoothApproximateIdentity (a : LieTestFunction I G) :
     Tendsto (fun U ↦ convolution μ (smoothApproximateIdentity I μ U) a) atBot (𝓝 a) := by
   classical

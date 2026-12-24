@@ -11,59 +11,68 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Symmetric
 import TauCeti.Analysis.Calculus.Jet.Realization
 import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top jet quotient of the vanishing ideal
 
-Let `I_x` be the ideal of smooth real functions on a manifold `M` vanishing at an interior point
-`x`. The quotient `C^∞(M) / I_x ^ (m + 1)` is the space of `m`-jets at `x`
-(`TauCeti.quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff`), and truncation of jets
-`C^∞(M) / I_x ^ (m + 1) → C^∞(M) / I_x ^ m` has kernel `I_x ^ m / I_x ^ (m + 1)`, the top-order
-part of an `m`-jet. This file identifies that kernel with the symmetric cotangent tensors of
-degree `m`, the symmetric `m`-linear forms on the tangent space `T_xM`.
+Let $`I_x` be the ideal of smooth real functions on a manifold $`M` vanishing at an interior point
+$`x`. The quotient $`C^{\infty}(M) / I_x^{m + 1}` is the space of $`m`-jets at $`x`
+({name}`TauCeti.quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff`), and truncation of jets
+$`C^{\infty}(M) / I_x^{m + 1} \to C^{\infty}(M) / I_x^m` has kernel $`I_x^m / I_x^{m + 1}`, the
+top-order part of an $`m`-jet. This file identifies that kernel with the symmetric cotangent tensors
+of degree $`m`, the symmetric $`m`-linear forms on the tangent space $`T_xM`.
 
-A function `f ∈ I_x ^ m` has a chart expression whose derivatives of order `< m` vanish at the
-image of `x`, and its top jet is the `m`-th derivative there,
+A function $`f \in I_x^m` has a chart expression whose derivatives of order $`< m` vanish at the
+image of $`x`, and its top jet is the $`m`-th derivative there,
 
-`TauCeti.smoothTopJet hx m f = D^m (f ∘ φ⁻¹) (φ x)`, `φ = extChartAt I x`,
+$`\operatorname{smoothTopJet}(hx, m, f) = D^m(f \circ \varphi^{-1})(\varphi(x))`,
+$`\varphi = \operatorname{extChartAt}(I, x)`,
 
-a symmetric `m`-linear form on `T_xM`. It vanishes exactly on `I_x ^ (m + 1)`
-(`TauCeti.smoothTopJet_eq_zero_iff`, Hadamard's lemma of order `m`), and every symmetric form is
-the top jet of a function in `I_x ^ m`, realized by a cut-off homogeneous polynomial of degree `m`
-in the chart (`TauCeti.smoothTopJet_surjective`). Hence
+a symmetric $`m`-linear form on $`T_xM`. It vanishes exactly on $`I_x^{m + 1}`
+({forward}`TauCeti.smoothTopJet_eq_zero_iff`, Hadamard's lemma of order $`m`), and every symmetric
+form is the top jet of a function in $`I_x^m`, realized by a cut-off homogeneous polynomial of
+degree $`m` in the chart ({forward}`TauCeti.smoothTopJet_surjective`). Hence
 
-`TauCeti.smoothTopJetEquiv hx m : I_x ^ m / I_x ^ (m + 1) ≃ Sym^m T_x*M`.
+{forward}`TauCeti.smoothTopJetEquiv` applied to the interiority hypothesis hx and the degree $`m`, a
+linear equivalence $`I_x^m / I_x^{m + 1} \simeq \operatorname{Sym}^m T_x^*M`.
 
-In degree one the top jet is the differential at `x` (`TauCeti.smoothTopJet_one_apply`), as in
-the cotangent identification `I_x / I_x² ≃ T_x*M` of `TauCeti.smoothCotangentEquiv`; in degree
-zero it is evaluation at `x` (`TauCeti.smoothTopJet_zero_apply`). For `m = 2` the top jet of a
-function with a critical zero at `x` is its Hessian there. The forms are those on Mathlib's model
-of `T_xM`, the model space of `M` read through the preferred chart at `x`, the same model in which
-`mfderiv` takes its values.
+In degree one the top jet is the differential at $`x` ({forward}`TauCeti.smoothTopJet_one_apply`),
+as in the cotangent identification $`I_x / I_x^2 \simeq T_x\cdot M` of
+{name}`TauCeti.smoothCotangentEquiv`; in degree zero it is evaluation at $`x`
+({forward}`TauCeti.smoothTopJet_zero_apply`). For $`m = 2` the top jet of a function with a critical
+zero at $`x` is its Hessian there. The forms are those on Mathlib's model of $`T_xM`, the model
+space of $`M` read through the preferred chart at $`x`, the same model in which {name}`mfderiv`
+takes its values.
 
-The top jet quotient carries the principal part of a jet. A differential operator `D` of order at
-most `m` on `C^∞(M)` maps `I_x ^ (m + 1)` into `I_x`, so on `I_x ^ m` the value `(D f)(x)` only
-depends on the top jet of `f` (`TauCeti.differentialOperators_apply_eq_of_smoothTopJet_eq`).
+The top jet quotient carries the principal part of a jet. A differential operator $`D` of order at
+most $`m` on $`C^{\infty}(M)` maps $`I_x^{m + 1}` into $`I_x`, so on $`I_x^m` the value $`(D f)(x)`
+only depends on the top jet of $`f`
+({forward}`TauCeti.differentialOperators_apply_eq_of_smoothTopJet_eq`).
 
 ## Main definitions
 
-* `TauCeti.smoothTopJet hx m`: the top jet `I_x ^ m → Sym^m T_x*M`, as a real-linear map.
-* `TauCeti.smoothTopJetEquiv hx m`: the induced linear equivalence
-  `I_x ^ m / I_x ^ (m + 1) ≃ Sym^m T_x*M`.
+* $`\operatorname{smoothTopJet}(hx, m)`: the top jet $`I_x^m \to \operatorname{Sym}^m T_x\cdot M`,
+  as a real-linear map.
+* $`\operatorname{smoothTopJetEquiv}(hx, m)`: the induced linear equivalence
+  $`I_x^m / I_x^{m + 1} \simeq \operatorname{Sym}^m T_x\cdot M`.
 
 ## Main results
 
-* `TauCeti.smoothTopJet_eq_zero_iff`, `TauCeti.ker_smoothTopJet`: the top jet of `f ∈ I_x ^ m`
-  vanishes if and only if `f ∈ I_x ^ (m + 1)`.
-* `TauCeti.smoothTopJet_surjective`: every symmetric `m`-linear form on `T_xM` is a top jet.
-* `TauCeti.smoothTopJet_zero_apply`, `TauCeti.smoothTopJet_one_apply`: in degrees zero and one
-  the top jet is the value and the differential at `x`.
-* `TauCeti.differentialOperators_apply_eq_of_smoothTopJet_eq`: on `I_x ^ m`, a differential
-  operator of order at most `m` sees only the top jet at `x`.
+* {forward}`TauCeti.smoothTopJet_eq_zero_iff`, {forward}`TauCeti.ker_smoothTopJet`: the top jet of
+  $`f \in I_x^m` vanishes if and only if $`f \in I_x^{m + 1}`.
+* {forward}`TauCeti.smoothTopJet_surjective`: every symmetric $`m`-linear form on $`T_xM` is a top
+  jet.
+* {forward}`TauCeti.smoothTopJet_zero_apply`, {forward}`TauCeti.smoothTopJet_one_apply`: in degrees
+  zero and one the top jet is the value and the differential at $`x`.
+* {forward}`TauCeti.differentialOperators_apply_eq_of_smoothTopJet_eq`: on $`I_x^m`, a differential
+  operator of order at most $`m` sees only the top jet at $`x`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer,
   1993, §12 (jets and the symmetric tensors in the kernel of jet truncation).
 -/
 
@@ -86,9 +95,10 @@ private theorem contDiffAt_comp_extChartAt_symm (hx : I.IsInteriorPoint x)
     ContDiffAt ℝ ∞ ((f : M → ℝ) ∘ (extChartAt I x).symm) (extChartAt I x x) :=
   f.contMDiff.contMDiffAt.contDiffAt_comp_extChartAt_symm_of_isInteriorPoint hx
 
-/-- **The top jet.** At an interior point `x`, the top jet of a function `f ∈ I_x ^ m` is the
-symmetric `m`-linear form on `T_xM`, modelled by `E`, given by the `m`-th derivative of its chart
-expression at the image of `x`; the derivatives of lower order vanish there. -/
+/-- *The top jet.* At an interior point {lean}`x`, the top jet of a function $`f \in I_x^m` is the
+symmetric {lean}`m`-linear form on $`T_xM`, modelled by {lean}`E`, given by the {lean}`m`-th
+derivative of its chart expression at the image of {lean}`x`; the derivatives of lower order vanish
+there. -/
 def smoothTopJet (hx : I.IsInteriorPoint x) (m : ℕ) :
     (smoothVanishingIdeal I x ^ m).restrictScalars ℝ →ₗ[ℝ]
       ContinuousMultilinearMap.symmetric ℝ E ℝ (Fin m) where
@@ -109,7 +119,8 @@ def smoothTopJet (hx : I.IsInteriorPoint x) (m : ℕ) :
     exact iteratedFDeriv_const_smul_apply
       ((contDiffAt_comp_extChartAt_symm hx _).of_le (by simp))
 
-/-- The top jet of `f` is the `m`-th derivative of its chart expression at the image of `x`. -/
+/-- The top jet of {lean}`f` is the {lean}`m`-th derivative of its chart expression at the image of
+{lean}`x`. -/
 @[simp]
 theorem coe_smoothTopJet (hx : I.IsInteriorPoint x) (m : ℕ)
     (f : (smoothVanishingIdeal I x ^ m).restrictScalars ℝ) :
@@ -118,14 +129,14 @@ theorem coe_smoothTopJet (hx : I.IsInteriorPoint x) (m : ℕ)
         (extChartAt I x x) :=
   (rfl)
 
-/-- In degree zero the top jet is the value at `x`. -/
+/-- In degree zero the top jet is the value at {lean}`x`. -/
 theorem smoothTopJet_zero_apply (hx : I.IsInteriorPoint x)
     (f : (smoothVanishingIdeal I x ^ 0).restrictScalars ℝ) (v : Fin 0 → E) :
     (smoothTopJet hx 0 f : E [×0]→L[ℝ] ℝ) v =
       (f : C^∞⟮I, M; ℝ⟯) x := by
   simp
 
-/-- In degree one the top jet is the differential at `x`. -/
+/-- In degree one the top jet is the differential at {lean}`x`. -/
 theorem smoothTopJet_one_apply (hx : I.IsInteriorPoint x)
     (f : (smoothVanishingIdeal I x ^ 1).restrictScalars ℝ) (v : Fin 1 → E) :
     (smoothTopJet hx 1 f : E [×1]→L[ℝ] ℝ) v =
@@ -143,8 +154,8 @@ theorem smoothTopJet_one_apply (hx : I.IsInteriorPoint x)
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
 
-/-- A function in `I_x ^ m` has a chart expression whose derivatives of order `< m` vanish at the
-image of `x`. -/
+/-- A function in $`I_x^m` has a chart expression whose derivatives of order $`< m` vanish at the
+image of {lean}`x`. -/
 private theorem iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_lt (hx : I.IsInteriorPoint x)
     {m : ℕ} (f : (smoothVanishingIdeal I x ^ m).restrictScalars ℝ) {k : ℕ} (hk : k < m) :
     iteratedFDeriv ℝ k (((f : C^∞⟮I, M; ℝ⟯) : M → ℝ) ∘ (extChartAt I x).symm)
@@ -152,8 +163,8 @@ private theorem iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_lt (hx : I.IsInte
   (mem_smoothVanishingIdeal_pow_iff_of_isInteriorPoint hx m _).mp
     ((Submodule.restrictScalars_mem ℝ _ _).mp f.property) k hk
 
-/-- **The kernel of the top jet.** The top jet of `f ∈ I_x ^ m` vanishes if and only if
-`f ∈ I_x ^ (m + 1)`. -/
+/-- *The kernel of the top jet.* The top jet of $`f \in I_x^m` vanishes if and only if
+$`f \in I_x^{m + 1}`. -/
 theorem smoothTopJet_eq_zero_iff (hx : I.IsInteriorPoint x) {m : ℕ}
     (f : (smoothVanishingIdeal I x ^ m).restrictScalars ℝ) :
     smoothTopJet hx m f = 0 ↔ (f : C^∞⟮I, M; ℝ⟯) ∈ smoothVanishingIdeal I x ^ (m + 1) := by
@@ -164,7 +175,7 @@ theorem smoothTopJet_eq_zero_iff (hx : I.IsInteriorPoint x) {m : ℕ}
   · exact iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_lt hx f hk
   · exact h
 
-/-- The kernel of the top jet on `I_x ^ m` is `I_x ^ (m + 1)`. -/
+/-- The kernel of the top jet on $`I_x^m` is $`I_x^{m + 1}`. -/
 theorem ker_smoothTopJet (hx : I.IsInteriorPoint x) (m : ℕ) :
     LinearMap.ker (smoothTopJet hx m) =
       ((smoothVanishingIdeal I x ^ (m + 1)).restrictScalars ℝ).comap
@@ -173,9 +184,9 @@ theorem ker_smoothTopJet (hx : I.IsInteriorPoint x) (m : ℕ) :
   rw [LinearMap.mem_ker, smoothTopJet_eq_zero_iff, Submodule.mem_comap,
     Submodule.restrictScalars_mem, Submodule.subtype_apply]
 
-/-- **Every symmetric form is a top jet.** Every symmetric `m`-linear form on `T_xM` is the top
-jet of a function in `I_x ^ m`: a homogeneous polynomial of degree `m` in the chart, cut off away
-from `x`. -/
+/-- *Every symmetric form is a top jet.* Every symmetric {lean}`m`-linear form on $`T_xM` is the top
+jet of a function in $`I_x^m`: a homogeneous polynomial of degree {lean}`m` in the chart, cut off
+away from {lean}`x`. -/
 theorem smoothTopJet_surjective (hx : I.IsInteriorPoint x) (m : ℕ) :
     Function.Surjective (smoothTopJet hx m) := by
   intro L
@@ -204,9 +215,9 @@ theorem smoothTopJet_surjective (hx : I.IsInteriorPoint x) (m : ℕ) :
   refine ⟨⟨f, (Submodule.restrictScalars_mem ℝ _ _).mpr hfm⟩, Subtype.ext ?_⟩
   simpa [A] using hderiv (Fin.last m)
 
-/-- **Differential operators see only top jets.** At an interior point `x`, a differential operator
-of order at most `m` on `C^∞(M)` takes the same value at `x` on two functions of `I_x ^ m` with
-the same top jet. -/
+/-- *Differential operators see only top jets.* At an interior point {lean}`x`, a differential
+operator of order at most {lean}`m` on $`C^{\infty}(M)` takes the same value at {lean}`x` on two
+functions of $`I_x^m` with the same top jet. -/
 theorem differentialOperators_apply_eq_of_smoothTopJet_eq {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -223,7 +234,8 @@ theorem differentialOperators_apply_eq_of_smoothTopJet_eq {m : ℕ}
 -- forms, `codRestrict` and `LinearEquiv.ofBijective` rather than from
 -- `LinearMap.quotKerEquivOfSurjective`: with the submodule of symmetric forms as codomain, the
 -- latter times out on an instance defeq check in the module system.
-/-- The top jet on the quotient `I_x ^ m / I_x ^ (m + 1)`, with values in all `m`-linear forms. -/
+/-- The top jet on the quotient $`I_x^m / I_x^{m + 1}`, with values in all {lean}`m`-linear forms.
+-/
 private def smoothTopJetQuot (hx : I.IsInteriorPoint x) (m : ℕ) :
     ((smoothVanishingIdeal I x ^ m).restrictScalars ℝ ⧸
         ((smoothVanishingIdeal I x ^ (m + 1)).restrictScalars ℝ).comap
@@ -238,9 +250,10 @@ private theorem smoothTopJetQuot_mk (hx : I.IsInteriorPoint x) (m : ℕ)
     smoothTopJetQuot hx m (Submodule.Quotient.mk f) = smoothTopJet hx m f :=
   (rfl)
 
-/-- **The top jet quotient is the space of symmetric cotangent tensors.** At an interior point `x`
-of a finite-dimensional Hausdorff real manifold, the top jet induces a real-linear equivalence
-`I_x ^ m / I_x ^ (m + 1) ≃ Sym^m T_x*M` onto the symmetric `m`-linear forms on `T_xM`. -/
+/-- *The top jet quotient is the space of symmetric cotangent tensors.* At an interior point
+{lean}`x` of a finite-dimensional Hausdorff real manifold, the top jet induces a real-linear
+equivalence $`I_x^m / I_x^{m + 1} \simeq \operatorname{Sym}^m T_x\cdot M` onto the symmetric
+{lean}`m`-linear forms on $`T_xM`. -/
 def smoothTopJetEquiv (hx : I.IsInteriorPoint x) (m : ℕ) :
     ((smoothVanishingIdeal I x ^ m).restrictScalars ℝ ⧸
         ((smoothVanishingIdeal I x ^ (m + 1)).restrictScalars ℝ).comap
@@ -259,8 +272,8 @@ def smoothTopJetEquiv (hx : I.IsInteriorPoint x) (m : ℕ) :
       obtain ⟨f, rfl⟩ := smoothTopJet_surjective hx m L
       exact ⟨Submodule.Quotient.mk f, Subtype.ext (smoothTopJetQuot_mk hx m f)⟩⟩
 
-/-- The equivalence `I_x ^ m / I_x ^ (m + 1) ≃ Sym^m T_x*M` sends the class of `f` to its top
-jet. -/
+/-- The equivalence $`I_x^m / I_x^{m + 1} \simeq \operatorname{Sym}^m T_x\cdot M` sends the class of
+{lean}`f` to its top jet. -/
 @[simp]
 theorem smoothTopJetEquiv_mk (hx : I.IsInteriorPoint x) (m : ℕ)
     (f : (smoothVanishingIdeal I x ^ m).restrictScalars ℝ) :

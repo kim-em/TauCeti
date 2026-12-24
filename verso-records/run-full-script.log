@@ -43677,3 +43677,317 @@ TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Flow.lean: {'math': 
 TauCeti/Geometry/Symplectic/Floer/PairOfPants/AlmostComplex/MovingEnds.lean: {'math': 117, 'todo': 46, 'forward': 13, 'name': 4, 'lean': 49} tables=0 remaining=37 todo=46 long=0
 TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Fredholm.lean: {'math': 80, 'todo': 26, 'name': 15, 'forward': 4, 'module-unchecked': 1, 'lean': 43} tables=0 remaining=20 todo=26 long=0
 TauCeti/Geometry/Symplectic/Floer/PairOfPants/AlmostComplex/Manifold/LeftCapping.lean: {'math': 137, 'todo': 24, 'forward_lean': 2, 'name': 7, 'forward': 7, 'lean': 32} tables=0 remaining=18 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/AlmostComplex/Manifold/MovingEnds.lean: {'math': 96, 'todo': 44, 'name': 10, 'forward': 10, 'forward_lean': 2, 'lean': 40} tables=0 remaining=34 todo=44 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Orientation.lean: {'todo': 27, 'math': 122, 'name': 23, 'forward': 6, 'lean': 47} tables=0 remaining=21 todo=27 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/DetLine.lean: {'todo': 11, 'math': 57, 'name': 14, 'forward': 1, 'lean': 2} tables=0 remaining=6 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing.lean: {'todo': 29, 'math': 142, 'name': 6, 'module': 3, 'forward': 4, 'lean': 38} tables=0 remaining=11 todo=29 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Cokernel.lean: {'todo': 18, 'math': 88, 'name': 12, 'forward': 2, 'lean': 26} tables=0 remaining=6 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity.lean: {'math': 175, 'todo': 66, 'name': 7, 'forward': 30, 'module-unchecked': 2, 'lean': 68, 'forward_lean': 1} tables=0 remaining=48 todo=66 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Adjoint.lean: {'todo': 43, 'math': 132, 'name': 11, 'forward_lean': 3, 'forward': 2, 'lean': 38} tables=0 remaining=10 todo=43 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/ClosedRange.lean: {'todo': 16, 'math': 151, 'name': 7, 'forward': 6, 'module-unchecked': 1, 'lean': 48} tables=0 remaining=5 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/GluedSolution.lean: {'todo': 7, 'math': 127, 'forward_lean': 2, 'name': 23, 'forward': 6, 'module-unchecked': 2, 'lean': 13} tables=0 remaining=5 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/InputEnd/Kernel.lean: {'todo': 6, 'math': 125, 'forward_lean': 1, 'name': 12, 'forward': 4, 'module': 1, 'module-unchecked': 1, 'lean': 33} tables=0 remaining=3 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Kernel.lean: {'todo': 11, 'math': 120, 'name': 17, 'forward': 4, 'module-unchecked': 1, 'lean': 22} tables=0 remaining=5 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Sobolev.lean: {'math': 47, 'todo': 25, 'name': 9, 'forward': 6, 'module-unchecked': 1, 'lean': 18} tables=0 remaining=19 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Transversality.lean: {'math': 63, 'todo': 31, 'name': 10, 'forward': 2, 'lean': 34} tables=0 remaining=19 todo=31 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Surjective.lean: {'todo': 18, 'math': 99, 'name': 9, 'forward': 2, 'lean': 23} tables=0 remaining=7 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Gluing.lean: {'todo': 17, 'math': 166, 'name': 22, 'module': 1, 'forward': 11, 'lean': 40} tables=0 remaining=9 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/SemiFredholm.lean: {'math': 98, 'todo': 50, 'name': 13, 'forward': 2, 'lean': 26, 'forward_lean': 2} tables=0 remaining=23 todo=50 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Basic.lean: {'math': 134, 'todo': 13, 'forward': 15, 'forward_lean': 1, 'name': 1, 'lean': 31} tables=0 remaining=10 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capped/Fredholm.lean: {'math': 58, 'name': 10, 'forward': 4, 'lean': 14} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Linearization.lean: {'todo': 14, 'math': 154, 'name': 15, 'forward': 4, 'lean': 43} tables=0 remaining=9 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/InputEnd.lean: {'todo': 25, 'math': 193, 'forward_lean': 1, 'name': 16, 'module': 1, 'forward': 9, 'lean': 60} tables=0 remaining=20 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Associativity/Pregluing/Surjectivity.lean: {'todo': 16, 'math': 105, 'module': 2, 'module-unchecked': 2, 'name': 10, 'forward': 1, 'lean': 13} tables=0 remaining=11 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capped/Transversality.lean: {'math': 50, 'name': 11, 'forward': 2, 'module': 1, 'todo': 5, 'lean': 20} tables=0 remaining=0 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capped/SemiFredholm.lean: {'math': 71, 'name': 13, 'forward': 6, 'todo': 4, 'module': 1, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capped/Orientation.lean: {'math': 138, 'name': 18, 'forward': 6, 'lean': 51} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/DetLine.lean: {'math': 73, 'todo': 4, 'module': 1, 'name': 8, 'forward': 2, 'lean': 12} tables=0 remaining=3 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capped.lean: {'math': 193, 'todo': 13, 'forward_lean': 3, 'forward': 25, 'name': 5, 'module-unchecked': 1, 'lean': 34} tables=0 remaining=7 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder.lean: {'math': 87, 'todo': 21, 'module': 1, 'name': 1, 'forward_lean': 1, 'forward': 9, 'module-unchecked': 2, 'lean': 10} tables=0 remaining=10 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capped/Pregluing.lean: {'todo': 16, 'math': 169, 'forward_lean': 2, 'name': 9, 'forward': 12, 'lean': 40} tables=0 remaining=11 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Fredholm.lean: {'math': 69, 'todo': 27, 'module': 1, 'module-unchecked': 1, 'forward': 4, 'name': 6, 'lean': 24} tables=0 remaining=14 todo=27 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Action.lean: {'math': 110, 'todo': 35, 'forward_lean': 1, 'module': 2, 'forward': 12, 'name': 5, 'lean': 47} tables=0 remaining=16 todo=35 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Pregluing.lean: {'math': 74, 'todo': 3, 'module': 1, 'name': 6, 'forward': 2, 'lean': 8} tables=0 remaining=2 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Gluing.lean: {'math': 144, 'todo': 6, 'module': 2, 'module-unchecked': 2, 'name': 7, 'forward': 3, 'lean': 24} tables=0 remaining=5 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/SemiFredholm.lean: {'math': 65, 'todo': 21, 'module': 1, 'forward': 2, 'name': 2, 'forward_lean': 1, 'lean': 13} tables=0 remaining=13 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Kernel.lean: {'math': 115, 'todo': 7, 'module': 1, 'name': 12, 'forward': 4, 'lean': 18} tables=0 remaining=4 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Surjectivity.lean: {'math': 110, 'todo': 7, 'module': 1, 'name': 5, 'module-unchecked': 1, 'forward': 1, 'lean': 14} tables=0 remaining=3 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Energy.lean: {'math': 159, 'todo': 51, 'forward_lean': 1, 'module': 1, 'module-unchecked': 1, 'forward': 15, 'name': 7, 'lean': 89} tables=0 remaining=21 todo=51 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/InputEnd.lean: {'math': 270, 'todo': 9, 'module': 1, 'name': 14, 'module-unchecked': 1, 'forward': 6, 'lean': 46} tables=0 remaining=5 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Orientation.lean: {'math': 171, 'todo': 26, 'module': 1, 'name': 31, 'forward': 6, 'lean': 69} tables=0 remaining=14 todo=26 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capping/End.lean: {'math': 25, 'name': 5, 'forward': 4, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=0 todo=0 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CappedCylinder/Transversality.lean: {'math': 44, 'todo': 15, 'module': 1, 'module-unchecked': 1, 'name': 5, 'forward': 1, 'lean': 14} tables=0 remaining=8 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capping/CompactCore.lean: {'math': 69, 'todo': 8, 'name': 4, 'module-unchecked': 1, 'forward': 3, 'lean': 13} tables=0 remaining=4 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CompactCore.lean: {'math': 71, 'name': 3, 'forward': 7, 'todo': 7, 'forward_lean': 1, 'lean': 24} tables=0 remaining=7 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Closed.lean: {'math': 78, 'todo': 25, 'forward_lean': 1, 'name': 8, 'module': 2, 'lean': 18} tables=0 remaining=17 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Global.lean: {'math': 83, 'todo': 15, 'module-unchecked': 2, 'name': 12, 'forward': 1, 'lean': 18} tables=0 remaining=10 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Bubble.lean: {'math': 104, 'todo': 21, 'name': 8, 'forward': 4, 'lean': 19} tables=0 remaining=15 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Basic.lean: {'math': 51, 'name': 3, 'todo': 7, 'lean': 2} tables=0 remaining=3 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capping/Perturbation.lean: {'math': 176, 'todo': 35, 'name': 1, 'forward_lean': 6, 'forward': 22, 'module-unchecked': 1, 'lean': 45} tables=0 remaining=13 todo=35 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/LimitOrbit.lean: {'math': 103, 'todo': 23, 'name': 11, 'module': 1, 'module-unchecked': 2, 'forward': 4, 'lean': 39} tables=0 remaining=20 todo=23 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/WeaklyExact.lean: {'math': 61, 'todo': 10, 'name': 6, 'forward': 1, 'lean': 18} tables=0 remaining=7 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Capping.lean: {'module': 1, 'forward': 13, 'forward_lean': 6, 'math': 165, 'todo': 43, 'name': 5, 'lean': 100} tables=0 remaining=14 todo=43 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Levels.lean: {'math': 202, 'todo': 41, 'module': 1, 'name': 8, 'forward': 6, 'module-unchecked': 1, 'lean': 27} tables=0 remaining=20 todo=41 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/BrokenLimit.lean: {'math': 163, 'todo': 24, 'name': 6, 'forward': 1, 'module': 1, 'lean': 79} tables=0 remaining=12 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Breaking.lean: {'math': 219, 'todo': 22, 'module-unchecked': 2, 'name': 10, 'forward': 6, 'module': 2, 'lean': 50} tables=0 remaining=4 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Bubble/Tree.lean: {'math': 61, 'todo': 12, 'name': 5, 'forward': 1, 'module': 1, 'lean': 9} tables=0 remaining=7 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Matching.lean: {'math': 216, 'todo': 10, 'module': 2, 'name': 9, 'forward': 8, 'lean': 45} tables=0 remaining=2 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped/Pole.lean: {'math': 92, 'todo': 12, 'name': 5, 'forward': 1, 'lean': 11} tables=0 remaining=9 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Associativity/Regularity.lean: {'math': 171, 'todo': 30, 'name': 15, 'forward': 8, 'module': 2, 'module-unchecked': 2, 'lean': 43} tables=0 remaining=24 todo=30 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped/Sphere.lean: {'todo': 15, 'math': 72, 'name': 11, 'lean': 35, 'forward': 5} tables=0 remaining=5 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped/Global.lean: {'todo': 12, 'math': 108, 'name': 19, 'forward': 5, 'forward_lean': 1, 'lean': 17} tables=0 remaining=5 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CappedCylinder.lean: {'math': 71, 'forward_lean': 1, 'module': 1, 'todo': 10, 'module-unchecked': 2, 'name': 6, 'forward': 1, 'lean': 4} tables=0 remaining=5 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped/Bubble.lean: {'todo': 18, 'math': 118, 'name': 14, 'forward': 2, 'module-unchecked': 2, 'lean': 13} tables=0 remaining=9 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Bubble.lean: {'math': 159, 'todo': 23, 'name': 13, 'forward': 4, 'module': 2, 'lean': 23} tables=0 remaining=11 todo=23 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/BrokenLimit.lean: {'math': 231, 'todo': 22, 'name': 16, 'forward': 3, 'lean': 37} tables=0 remaining=13 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped/Regularity.lean: {'todo': 15, 'math': 138, 'name': 17, 'module': 1, 'forward': 4, 'module-unchecked': 1, 'lean': 11} tables=0 remaining=4 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped/WeaklyExact.lean: {'todo': 13, 'math': 167, 'name': 7, 'forward': 3, 'lean': 26} tables=0 remaining=5 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/BrokenLimit.lean: {'math': 91, 'todo': 14, 'forward': 1, 'name': 9, 'lean': 12} tables=0 remaining=9 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Closed.lean: {'math': 92, 'todo': 20, 'module-unchecked': 1, 'name': 18, 'module': 2, 'forward': 2, 'lean': 24} tables=0 remaining=7 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Breaking.lean: {'math': 149, 'todo': 16, 'name': 8, 'module-unchecked': 3, 'module': 1, 'forward': 2, 'lean': 33} tables=0 remaining=2 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Bubble.lean: {'math': 108, 'todo': 25, 'name': 7, 'forward': 2, 'lean': 18} tables=0 remaining=13 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Global.lean: {'math': 98, 'todo': 22, 'name': 13, 'module-unchecked': 1, 'forward': 2, 'lean': 16} tables=0 remaining=8 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Levels.lean: {'math': 138, 'todo': 23, 'name': 7, 'module-unchecked': 1, 'forward': 2, 'lean': 26} tables=0 remaining=14 todo=23 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LimitOrbit.lean: {'math': 118, 'todo': 21, 'name': 8, 'forward': 3, 'lean': 26} tables=0 remaining=12 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/BrokenLimit.lean: {'math': 101, 'todo': 14, 'forward': 1, 'name': 9, 'lean': 29} tables=0 remaining=8 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Bubble.lean: {'math': 115, 'todo': 16, 'name': 13, 'forward': 2, 'lean': 9} tables=0 remaining=8 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping.lean: {'math': 221, 'todo': 49, 'name': 13, 'forward': 3, 'lean': 38} tables=0 remaining=26 todo=49 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Finite.lean: {'math': 53, 'todo': 13, 'name': 8, 'module': 1, 'forward': 1, 'module-unchecked': 1, 'lean': 14} tables=0 remaining=6 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck.lean: {'math': 136, 'todo': 31, 'module-unchecked': 1, 'name': 9, 'module': 2, 'forward': 7, 'lean': 72} tables=0 remaining=9 todo=31 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/WeaklyExact.lean: {'math': 37, 'todo': 3, 'name': 6, 'forward': 1, 'lean': 18} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Pole.lean: {'math': 83, 'todo': 17, 'name': 5, 'forward': 2, 'lean': 14} tables=0 remaining=8 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Energy.lean: {'math': 137, 'todo': 29, 'name': 21, 'module': 2, 'forward': 5, 'module-unchecked': 1, 'lean': 61} tables=0 remaining=18 todo=29 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Regularity.lean: {'math': 84, 'todo': 21, 'name': 11, 'module': 2, 'forward_lean': 1, 'forward': 3, 'lean': 29} tables=0 remaining=10 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/LimitOrbit.lean: {'math': 115, 'todo': 21, 'name': 12, 'module': 4, 'forward': 6, 'lean': 33} tables=0 remaining=14 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capped.lean: {'todo': 72, 'math': 424, 'name': 28, 'module': 1, 'forward': 10, 'module-unchecked': 2, 'lean': 105} tables=0 remaining=33 todo=72 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Matching.lean: {'math': 139, 'todo': 5, 'name': 7, 'forward': 4, 'module': 1, 'lean': 20} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Plane.lean: {'math': 193, 'todo': 17, 'module-unchecked': 1, 'name': 24, 'module': 1, 'forward': 6, 'lean': 42} tables=0 remaining=6 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/LongNeck/Global.lean: {'math': 206, 'todo': 17, 'module': 1, 'name': 24, 'module-unchecked': 4, 'forward': 8, 'lean': 74} tables=0 remaining=12 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/WeaklyExact.lean: {'math': 54, 'todo': 13, 'name': 6, 'forward': 1, 'lean': 12} tables=0 remaining=4 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/WeaklyExact.lean: {'math': 63, 'name': 6, 'forward_lean': 1, 'todo': 6, 'forward': 1, 'lean': 10} tables=0 remaining=1 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/Matching.lean: {'math': 135, 'todo': 2, 'forward_lean': 1, 'module-unchecked': 2, 'name': 7, 'forward': 4, 'module': 1, 'lean': 20} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore.lean: {'forward_lean': 1, 'todo': 21, 'math': 147, 'name': 11, 'module': 1, 'forward': 1, 'lean': 28} tables=0 remaining=10 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/Breaking.lean: {'math': 144, 'todo': 8, 'forward_lean': 1, 'module-unchecked': 2, 'name': 8, 'module': 1, 'forward': 2, 'lean': 21} tables=0 remaining=0 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/Bubble.lean: {'forward_lean': 1, 'todo': 19, 'math': 118, 'name': 7, 'forward': 2, 'lean': 22} tables=0 remaining=10 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/BrokenLimit.lean: {'math': 125, 'todo': 12, 'forward_lean': 1, 'name': 11, 'forward': 2, 'module': 1, 'module-unchecked': 1, 'lean': 19} tables=0 remaining=6 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/Regularity.lean: {'forward_lean': 1, 'todo': 33, 'math': 130, 'name': 11, 'module': 1, 'forward': 4, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=19 todo=33 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Capping/Regularity.lean: {'math': 135, 'todo': 38, 'name': 11, 'module': 3, 'forward': 4, 'module-unchecked': 1, 'lean': 16} tables=0 remaining=23 todo=38 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/Closed.lean: {'forward_lean': 2, 'todo': 22, 'math': 165, 'module': 3, 'name': 13, 'forward': 5, 'module-unchecked': 2, 'lean': 39} tables=0 remaining=8 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/CompactCore/LimitOrbit.lean: {'forward_lean': 1, 'todo': 17, 'math': 162, 'name': 13, 'forward': 8, 'lean': 40} tables=0 remaining=10 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Closed.lean: {'math': 190, 'name': 14, 'todo': 22, 'module': 3, 'forward': 10, 'lean': 67, 'forward_lean': 2} tables=0 remaining=6 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/Breaking.lean: {'math': 150, 'todo': 9, 'module-unchecked': 3, 'name': 8, 'module': 1, 'forward': 2, 'lean': 17} tables=0 remaining=1 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation.lean: {'todo': 29, 'math': 162, 'name': 13, 'lean': 25} tables=0 remaining=13 todo=29 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/Bubble.lean: {'todo': 21, 'math': 114, 'name': 7, 'forward': 2, 'lean': 17} tables=0 remaining=11 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LimitOrbit.lean: {'todo': 8, 'math': 106, 'name': 12, 'forward': 5, 'module': 1, 'lean': 32} tables=0 remaining=4 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/BrokenLimit.lean: {'math': 130, 'todo': 16, 'name': 9, 'forward': 2, 'module': 1, 'module-unchecked': 1, 'lean': 15, 'forward_lean': 2} tables=0 remaining=10 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Finite.lean: {'todo': 13, 'math': 64, 'name': 8, 'module': 1, 'forward': 1, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=8 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/BrokenLimit.lean: {'todo': 10, 'math': 132, 'forward': 1, 'name': 10, 'lean': 22} tables=0 remaining=6 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Energy.lean: {'todo': 19, 'math': 95, 'name': 8, 'module': 1, 'forward': 4, 'lean': 19} tables=0 remaining=14 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Bubble.lean: {'todo': 11, 'math': 126, 'name': 9, 'module': 1, 'forward': 4, 'lean': 25} tables=0 remaining=5 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck.lean: {'todo': 26, 'math': 157, 'module': 3, 'name': 17, 'forward': 9, 'module-unchecked': 3, 'lean': 103} tables=0 remaining=16 todo=26 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Breaking.lean: {'todo': 30, 'math': 201, 'module-unchecked': 1, 'module': 1, 'name': 11, 'forward': 8, 'lean': 62} tables=0 remaining=18 todo=30 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/Closed.lean: {'todo': 35, 'math': 224, 'module-unchecked': 1, 'name': 24, 'module': 3, 'forward': 6, 'lean': 58} tables=0 remaining=16 todo=35 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Global.lean: {'todo': 19, 'math': 115, 'name': 14, 'module': 1, 'forward_lean': 1, 'forward': 2, 'module-unchecked': 2, 'lean': 22} tables=0 remaining=16 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/WeaklyExact.lean: {'todo': 6, 'math': 48, 'name': 6, 'forward': 1, 'lean': 13} tables=0 remaining=4 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/LimitOrbit.lean: {'todo': 17, 'math': 106, 'name': 10, 'module': 4, 'forward': 3, 'lean': 24} tables=0 remaining=13 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Neck.lean: {'todo': 18, 'math': 137, 'module-unchecked': 2, 'module': 1, 'name': 8, 'forward': 5, 'lean': 40} tables=0 remaining=11 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/Matching.lean: {'math': 132, 'todo': 3, 'module-unchecked': 2, 'name': 7, 'forward': 4, 'module': 1, 'lean': 21} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Matching.lean: {'todo': 9, 'math': 182, 'name': 9, 'forward': 5, 'module': 1, 'lean': 38} tables=0 remaining=4 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Regularity.lean: {'todo': 24, 'math': 115, 'name': 10, 'module': 1, 'forward_lean': 1, 'forward': 3, 'module-unchecked': 1, 'lean': 39} tables=0 remaining=14 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/WeaklyExact.lean: {'todo': 6, 'math': 66, 'name': 6, 'forward': 1, 'lean': 13} tables=0 remaining=1 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End/Heights.lean: {'math': 83, 'todo': 3, 'name': 6, 'forward': 1, 'module-unchecked': 1, 'lean': 7} tables=0 remaining=0 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End/Recentered.lean: {'math': 50, 'lean': 20, 'todo': 3, 'forward_lean': 2} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/LongNeck/Levels.lean: {'todo': 42, 'math': 236, 'name': 14, 'module': 1, 'forward': 3, 'lean': 58} tables=0 remaining=35 todo=42 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End.lean: {'math': 131, 'todo': 15, 'name': 11, 'module': 1, 'forward': 2, 'lean': 17} tables=0 remaining=10 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Continuation/Regularity.lean: {'todo': 35, 'math': 123, 'module': 2, 'name': 11, 'forward': 5, 'lean': 16} tables=0 remaining=20 todo=35 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Breaking.lean: {'todo': 6, 'math': 35, 'name': 5, 'module-unchecked': 1, 'module': 1, 'forward': 2, 'lean': 4} tables=0 remaining=2 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End/WeaklyExact.lean: {'math': 73, 'name': 9, 'todo': 5, 'forward': 2, 'module-unchecked': 1, 'lean': 15} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange.lean: {'todo': 24, 'math': 150, 'name': 10, 'forward': 2, 'module-unchecked': 1, 'lean': 19} tables=0 remaining=10 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Global.lean: {'todo': 12, 'math': 76, 'name': 10, 'module-unchecked': 1, 'forward': 2, 'lean': 12} tables=0 remaining=5 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End/Levels.lean: {'math': 198, 'todo': 24, 'name': 10, 'forward': 4, 'lean': 33} tables=0 remaining=17 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Closed.lean: {'todo': 15, 'math': 88, 'module-unchecked': 1, 'name': 19, 'module': 2, 'forward': 4, 'lean': 20} tables=0 remaining=5 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End/Matching.lean: {'math': 220, 'todo': 2, 'name': 16, 'forward': 8, 'module': 2, 'lean': 30} tables=0 remaining=0 todo=2 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Bubble.lean: {'todo': 18, 'math': 113, 'name': 8, 'forward': 4, 'lean': 16} tables=0 remaining=10 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/InputMatching.lean: {'todo': 5, 'math': 126, 'name': 8, 'forward': 4, 'module': 1, 'lean': 17} tables=0 remaining=3 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/BrokenLimit.lean: {'todo': 18, 'math': 174, 'name': 9, 'forward': 1, 'module-unchecked': 1, 'lean': 50} tables=0 remaining=13 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/End/Breaking.lean: {'math': 389, 'name': 14, 'module': 2, 'todo': 18, 'module-unchecked': 1, 'forward': 6, 'lean': 84} tables=0 remaining=0 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/WeaklyExact.lean: {'todo': 6, 'math': 60, 'name': 6, 'forward': 1, 'lean': 12} tables=0 remaining=2 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Matching.lean: {'todo': 4, 'math': 115, 'name': 8, 'forward': 4, 'lean': 12} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping.lean: {'math': 97, 'todo': 18, 'name': 5, 'forward': 2, 'lean': 19} tables=0 remaining=6 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/OutputBreaking.lean: {'todo': 10, 'math': 134, 'module-unchecked': 1, 'name': 12, 'forward': 2, 'lean': 20} tables=0 remaining=2 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Bubble.lean: {'math': 114, 'todo': 19, 'name': 7, 'forward': 2, 'lean': 16} tables=0 remaining=10 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Regularity.lean: {'todo': 32, 'math': 126, 'name': 13, 'module': 1, 'forward': 4, 'lean': 14} tables=0 remaining=20 todo=32 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/LimitOrbit.lean: {'todo': 22, 'math': 126, 'name': 8, 'module-unchecked': 1, 'module': 4, 'forward': 4, 'lean': 38} tables=0 remaining=13 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/BrokenLimit.lean: {'math': 143, 'todo': 18, 'forward': 1, 'name': 12, 'lean': 19} tables=0 remaining=11 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exhaustion.lean: {'math': 146, 'todo': 10, 'name': 10, 'forward_lean': 1, 'forward': 3, 'module-unchecked': 1, 'lean': 39} tables=0 remaining=4 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Exchange/Levels.lean: {'todo': 24, 'math': 195, 'module-unchecked': 1, 'module': 1, 'name': 10, 'forward': 6, 'lean': 20} tables=0 remaining=15 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Closed.lean: {'math': 88, 'todo': 22, 'module-unchecked': 1, 'name': 19, 'module': 2, 'lean': 22} tables=0 remaining=7 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Global.lean: {'math': 109, 'todo': 19, 'name': 10, 'forward': 1, 'lean': 11} tables=0 remaining=6 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/WeaklyExact.lean: {'math': 63, 'todo': 7, 'name': 6, 'forward': 1, 'lean': 10} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Breaking.lean: {'math': 304, 'todo': 19, 'name': 17, 'module-unchecked': 1, 'module': 2, 'forward': 4, 'lean': 43} tables=0 remaining=0 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/OutputMatching.lean: {'math': 138, 'todo': 3, 'name': 7, 'forward': 4, 'module': 1, 'lean': 12} tables=0 remaining=0 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Matching.lean: {'math': 139, 'todo': 7, 'name': 8, 'forward': 4, 'module': 1, 'lean': 13} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LimitOrbit.lean: {'math': 99, 'todo': 11, 'module': 3, 'name': 11, 'forward': 4, 'lean': 8} tables=0 remaining=4 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Regularity.lean: {'math': 123, 'todo': 36, 'name': 12, 'module': 1, 'forward': 4, 'module-unchecked': 2, 'lean': 12} tables=0 remaining=20 todo=36 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/Levels.lean: {'math': 229, 'todo': 31, 'module': 1, 'name': 9, 'forward': 6, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=19 todo=31 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/BrokenLimit.lean: {'todo': 8, 'math': 98, 'forward': 1, 'name': 10, 'lean': 22} tables=0 remaining=4 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Energy.lean: {'todo': 14, 'math': 92, 'name': 9, 'module': 1, 'forward': 2, 'module-unchecked': 1, 'lean': 13} tables=0 remaining=7 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Global.lean: {'math': 339, 'name': 17, 'todo': 43, 'forward': 7, 'module': 2, 'module-unchecked': 1, 'lean': 89} tables=0 remaining=23 todo=43 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LeftCapping/LimitOrbit.lean: {'math': 231, 'todo': 24, 'name': 9, 'forward': 7, 'module': 2, 'lean': 48} tables=0 remaining=11 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Bubble.lean: {'todo': 11, 'math': 97, 'name': 8, 'module': 1, 'forward': 4, 'lean': 14} tables=0 remaining=4 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Levels.lean: {'todo': 20, 'math': 143, 'name': 8, 'module': 1, 'forward': 2, 'lean': 28} tables=0 remaining=14 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/LimitOrbit.lean: {'todo': 15, 'math': 97, 'forward_lean': 1, 'name': 11, 'module': 2, 'forward': 6, 'lean': 21} tables=0 remaining=11 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck.lean: {'todo': 26, 'math': 242, 'module-unchecked': 2, 'forward_lean': 6, 'name': 13, 'forward': 16, 'lean': 56} tables=0 remaining=16 todo=26 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Global.lean: {'todo': 24, 'math': 139, 'name': 17, 'module': 2, 'forward_lean': 1, 'forward': 4, 'lean': 33} tables=0 remaining=14 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Neck.lean: {'todo': 12, 'math': 122, 'module': 2, 'module-unchecked': 2, 'name': 6, 'forward': 3, 'lean': 44} tables=0 remaining=5 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Matching.lean: {'todo': 4, 'math': 156, 'name': 9, 'module-unchecked': 1, 'module': 3, 'forward': 4, 'lean': 23} tables=0 remaining=3 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeckWindow.lean: {'math': 46, 'todo': 2, 'forward_lean': 2, 'forward': 8, 'lean': 12} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/WeaklyExact.lean: {'todo': 5, 'math': 38, 'name': 6, 'forward': 1, 'lean': 10} tables=0 remaining=2 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Closed.lean: {'todo': 20, 'math': 177, 'module': 4, 'name': 14, 'forward_lean': 4, 'forward': 11, 'module-unchecked': 2, 'lean': 76} tables=0 remaining=6 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/MovingEnds.lean: {'todo': 18, 'math': 73, 'module': 1, 'name': 6, 'forward': 2, 'lean': 5} tables=0 remaining=14 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Regularity.lean: {'todo': 24, 'math': 109, 'name': 12, 'module': 1, 'forward_lean': 3, 'forward': 3, 'lean': 20} tables=0 remaining=12 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/MovingEnds/Manifold.lean: {'todo': 22, 'math': 88, 'name': 8, 'module-unchecked': 2, 'forward': 2, 'lean': 21} tables=0 remaining=13 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/MovingEnds/Closed.lean: {'todo': 25, 'math': 92, 'name': 17, 'module-unchecked': 1, 'module': 2, 'forward': 1, 'lean': 26} tables=0 remaining=15 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/WeaklyExact.lean: {'math': 69, 'name': 9, 'todo': 6, 'module': 2, 'forward': 3, 'lean': 18} tables=0 remaining=1 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Pole.lean: {'math': 183, 'todo': 36, 'module-unchecked': 5, 'name': 9, 'forward': 3, 'lean': 31} tables=0 remaining=13 todo=36 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/CompactCore.lean: {'todo': 9, 'math': 60, 'name': 5, 'forward': 5, 'module-unchecked': 1, 'lean': 10} tables=0 remaining=7 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/ConleyZehnder.lean: {'math': 26, 'todo': 5, 'name': 7, 'forward': 1, 'lean': 8} tables=0 remaining=0 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/ConleyZehnder/EndStructure.lean: {'math': 112, 'todo': 10, 'name': 11, 'forward': 2, 'lean': 42} tables=0 remaining=4 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Manifold.lean: {'math': 234, 'name': 16, 'todo': 31, 'forward': 9, 'module-unchecked': 2, 'lean': 83} tables=0 remaining=15 todo=31 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/MovingEnds/Global.lean: {'math': 211, 'todo': 20, 'module-unchecked': 1, 'forward': 2, 'name': 12, 'module': 1, 'lean': 52, 'forward_lean': 2} tables=0 remaining=11 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/Regularity.lean: {'math': 195, 'name': 16, 'todo': 49, 'module': 2, 'forward': 7, 'module-unchecked': 1, 'lean': 32} tables=0 remaining=29 todo=49 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Compactness/LongNeck/Plane.lean: {'todo': 47, 'math': 381, 'module': 2, 'name': 24, 'forward': 12, 'module-unchecked': 1, 'lean': 101} tables=0 remaining=30 todo=47 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation.lean: {'todo': 23, 'math': 235, 'forward_lean': 2, 'name': 3, 'forward': 32, 'lean': 88} tables=0 remaining=13 todo=23 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/ConleyZehnder.lean: {'math': 264, 'todo': 24, 'name': 32, 'forward': 10, 'module': 1, 'module-unchecked': 1, 'lean': 110} tables=0 remaining=3 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Pregluing/Kernel.lean: {'todo': 3, 'math': 47, 'name': 12, 'forward': 1, 'lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Fredholm.lean: {'todo': 6, 'forward_lean': 1, 'math': 61, 'name': 11, 'forward': 3, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=1 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Pregluing/DetLine.lean: {'name': 12, 'math': 54, 'forward': 1, 'lean': 8, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Transversality.lean: {'todo': 11, 'forward_lean': 2, 'math': 60, 'name': 9, 'forward': 1, 'lean': 25} tables=0 remaining=1 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/SemiFredholm.lean: {'todo': 14, 'forward_lean': 1, 'math': 89, 'forward': 4, 'name': 9, 'module': 1, 'lean': 10} tables=0 remaining=0 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Pregluing/GluedSolution.lean: {'math': 88, 'todo': 1, 'module': 2, 'name': 10, 'forward': 2, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Pregluing/Surjectivity.lean: {'math': 86, 'todo': 13, 'module': 1, 'forward': 2, 'name': 5, 'lean': 4} tables=0 remaining=9 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Orientation.lean: {'todo': 17, 'forward_lean': 1, 'math': 100, 'name': 10, 'forward': 5, 'lean': 36} tables=0 remaining=8 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Index.lean: {'math': 139, 'todo': 6, 'name': 15, 'forward': 6, 'lean': 39} tables=0 remaining=3 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Pregluing.lean: {'todo': 4, 'math': 154, 'forward_lean': 1, 'name': 15, 'forward': 5, 'module-unchecked': 2, 'lean': 25} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CoreChart/OutputLoop.lean: {'name': 4, 'todo': 4, 'math': 84, 'forward': 12, 'lean': 18} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CoreChart/GluedDisc.lean: {'name': 4, 'module': 1, 'math': 100, 'todo': 12, 'forward': 11, 'lean': 45} tables=0 remaining=1 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Disc.lean: {'math': 12, 'todo': 1, 'forward': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/End.lean: {'forward_lean': 1, 'math': 194, 'todo': 40, 'name': 11, 'forward': 9, 'module': 2, 'lean': 42} tables=0 remaining=21 todo=40 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Continuation/Pregluing/Gluing.lean: {'todo': 13, 'math': 205, 'name': 30, 'forward_lean': 1, 'forward': 5, 'lean': 50} tables=0 remaining=3 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Integral.lean: {'todo': 3, 'forward_lean': 2, 'name': 1, 'math': 33, 'forward': 10, 'lean': 11} tables=0 remaining=2 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Shift.lean: {'forward_lean': 1, 'math': 9, 'todo': 1, 'name': 1, 'forward': 1, 'lean': 2} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/FloerOperator.lean: {'math': 76, 'name': 3, 'todo': 15, 'forward': 8, 'lean': 19} tables=0 remaining=7 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Affine.lean: {'math': 185, 'todo': 25, 'forward_lean': 1, 'forward': 22, 'name': 1, 'lean': 70} tables=0 remaining=7 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Cutoff.lean: {'todo': 9, 'module-unchecked': 2, 'math': 107, 'forward': 38, 'name': 1, 'forward_lean': 2, 'lean': 37} tables=0 remaining=5 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Center.lean: {'math': 195, 'forward_lean': 2, 'todo': 22, 'forward': 18, 'name': 1, 'lean': 40} tables=0 remaining=6 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Truncation.lean: {'todo': 2, 'math': 10, 'name': 1, 'forward': 2, 'lean': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/CoreChart.lean: {'forward_lean': 3, 'todo': 17, 'math': 251, 'forward': 16, 'name': 9, 'module-unchecked': 2, 'lean': 47} tables=0 remaining=4 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Output.lean: {'math': 130, 'todo': 20, 'forward': 21, 'forward_lean': 1, 'lean': 25, 'name': 1} tables=0 remaining=7 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart.lean: {'todo': 20, 'math': 207, 'module': 2, 'forward': 40, 'forward_lean': 5, 'module-unchecked': 2, 'name': 5, 'lean': 59} tables=0 remaining=8 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Curvature.lean: {'todo': 5, 'math': 54, 'name': 3, 'module': 1, 'forward': 8, 'lean': 26} tables=0 remaining=0 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Linearization.lean: {'math': 81, 'name': 5, 'todo': 14, 'module-unchecked': 1, 'forward': 4, 'lean': 12} tables=0 remaining=6 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Chart/Positive.lean: {'math': 160, 'forward_lean': 3, 'forward': 42, 'todo': 13, 'lean': 60, 'name': 2} tables=0 remaining=2 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Annulus.lean: {'todo': 37, 'math': 235, 'forward_lean': 4, 'forward': 18, 'name': 6, 'module': 1, 'module-unchecked': 1, 'lean': 131} tables=0 remaining=3 todo=37 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Manifold/Translation.lean: {'todo': 4, 'math': 46, 'name': 3, 'forward': 3, 'lean': 31} tables=0 remaining=3 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Curvature.lean: {'todo': 38, 'math': 285, 'name': 15, 'forward': 25, 'module-unchecked': 2, 'lean': 66, 'forward_lean': 3} tables=0 remaining=19 todo=38 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Convergence.lean: {'math': 157, 'todo': 4, 'module': 1, 'name': 4, 'forward': 5, 'lean': 38} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Manifold/Energy.lean: {'math': 58, 'todo': 4, 'module': 1, 'name': 19, 'forward': 9, 'lean': 25, 'forward_lean': 2} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Closed.lean: {'math': 166, 'todo': 11, 'forward': 5, 'name': 12, 'module': 1, 'lean': 56} tables=0 remaining=5 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/MovingEnds/Closed.lean: {'math': 83, 'module': 3, 'todo': 7, 'name': 4, 'forward': 3, 'lean': 55} tables=0 remaining=6 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/ExponentialDecay/Manifold.lean: {'math': 169, 'todo': 10, 'module-unchecked': 1, 'module': 1, 'forward': 5, 'name': 11, 'lean': 42} tables=0 remaining=7 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/ExponentialDecay.lean: {'math': 244, 'todo': 4, 'module': 1, 'name': 8, 'forward': 7, 'lean': 52} tables=0 remaining=0 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/PairOfPantsDatum.lean: {'math': 72, 'todo': 8, 'forward_lean': 1, 'name': 9, 'module': 3, 'forward': 3, 'lean': 28} tables=0 remaining=6 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/OffFinset.lean: {'math': 125, 'todo': 21, 'forward': 13, 'name': 3, 'lean': 82, 'module-unchecked': 1} tables=0 remaining=12 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/MovingEnds.lean: {'math': 197, 'todo': 13, 'name': 7, 'module': 1, 'module-unchecked': 3, 'forward': 9, 'lean': 106} tables=0 remaining=4 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Pregluing/Adjoint.lean: {'math': 135, 'todo': 19, 'name': 11, 'module': 2, 'forward': 2, 'lean': 37} tables=0 remaining=1 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/MovingEnds/ExponentialDecay.lean: {'todo': 21, 'math': 158, 'module-unchecked': 1, 'module': 1, 'name': 11, 'forward': 4, 'lean': 66} tables=0 remaining=15 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Manifold.lean: {'math': 277, 'todo': 10, 'module-unchecked': 3, 'name': 12, 'module': 2, 'forward': 16, 'lean': 117, 'forward_lean': 2} tables=0 remaining=2 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Pregluing/Affine.lean: {'todo': 19, 'math': 178, 'name': 5, 'forward': 20, 'module': 1, 'lean': 93} tables=0 remaining=6 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Pullback.lean: {'math': 196, 'todo': 7, 'name': 3, 'forward': 15, 'module-unchecked': 2, 'lean': 138} tables=0 remaining=0 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Pregluing/Error.lean: {'math': 178, 'todo': 25, 'name': 17, 'forward': 4, 'lean': 75} tables=0 remaining=5 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Orbit.lean: {'math': 269, 'todo': 15, 'name': 19, 'forward': 17, 'module': 2, 'module-unchecked': 2, 'lean': 90} tables=0 remaining=1 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Pregluing.lean: {'math': 313, 'todo': 11, 'forward_lean': 1, 'name': 10, 'module': 2, 'forward': 23, 'module-unchecked': 2, 'lean': 146} tables=0 remaining=6 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/SmoothTransitionIntegral.lean: {'math': 31, 'name': 1, 'todo': 7, 'forward': 2} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Basic.lean: {'math': 43, 'todo': 6, 'name': 3, 'forward_lean': 2, 'forward': 5, 'lean': 10} tables=0 remaining=0 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/Reading.lean: {'math': 68, 'todo': 4, 'name': 4, 'forward': 6, 'lean': 8} tables=0 remaining=2 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Associativity/CompactCore.lean: {'math': 55, 'todo': 19, 'name': 9, 'forward': 6, 'module-unchecked': 1, 'lean': 15} tables=0 remaining=13 todo=19 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Associativity.lean: {'math': 60, 'todo': 23, 'name': 15, 'forward': 9, 'lean': 26} tables=0 remaining=19 todo=23 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/End/SemiFredholm.lean: {'math': 92, 'name': 13, 'todo': 17, 'forward': 2, 'module-unchecked': 2, 'lean': 35} tables=0 remaining=1 todo=17 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Associativity/Flow.lean: {'math': 78, 'todo': 15, 'name': 11, 'module': 2, 'forward': 10, 'lean': 26} tables=0 remaining=12 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CapClass/Nondegenerate.lean: {'math': 69, 'todo': 10, 'name': 17, 'module': 1, 'forward': 3, 'lean': 32} tables=0 remaining=5 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CapClass.lean: {'math': 74, 'todo': 20, 'name': 17, 'forward': 6, 'lean': 44} tables=0 remaining=7 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Associativity/CappedOrbit.lean: {'math': 110, 'todo': 30, 'name': 17, 'module': 1, 'forward': 5, 'module-unchecked': 1, 'lean': 40} tables=0 remaining=23 todo=30 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Capped/CapClass.lean: {'todo': 13, 'math': 70, 'name': 17, 'forward': 5, 'lean': 33} tables=0 remaining=1 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Capped.lean: {'todo': 22, 'math': 100, 'forward_lean': 3, 'name': 4, 'forward': 24, 'module-unchecked': 4, 'lean': 33} tables=0 remaining=7 todo=22 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Asymptotic.lean: {'math': 138, 'name': 20, 'todo': 30, 'forward': 18, 'lean': 34} tables=0 remaining=11 todo=30 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CappedAction.lean: {'math': 88, 'name': 9, 'todo': 11, 'forward_lean': 1, 'forward': 4, 'lean': 36} tables=0 remaining=3 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Associativity/CompactCore/CappedOrbit.lean: {'math': 128, 'todo': 39, 'name': 15, 'module': 2, 'module-unchecked': 1, 'forward': 6, 'lean': 28} tables=0 remaining=35 todo=39 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Capping.lean: {'math': 115, 'todo': 9, 'module': 2, 'name': 8, 'forward_lean': 1, 'forward': 6, 'lean': 35} tables=0 remaining=4 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Capping/CompactCore.lean: {'math': 73, 'todo': 11, 'module-unchecked': 1, 'module': 1, 'name': 6, 'forward': 3, 'lean': 25} tables=0 remaining=4 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Capping/CapClass.lean: {'math': 75, 'todo': 16, 'name': 12, 'forward': 3, 'lean': 33} tables=0 remaining=9 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CompactCore/CapClass.lean: {'forward_lean': 1, 'todo': 8, 'math': 63, 'name': 11, 'module': 1, 'forward': 2, 'lean': 9} tables=0 remaining=2 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Continuation/CapClass/Nondegenerate.lean: {'todo': 15, 'math': 38, 'name': 7, 'module-unchecked': 1, 'module': 1, 'forward': 3, 'lean': 17} tables=0 remaining=10 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Continuation/CapClass.lean: {'todo': 14, 'math': 44, 'name': 6, 'forward': 3, 'lean': 15} tables=0 remaining=10 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Continuation/CompactCore.lean: {'todo': 10, 'math': 56, 'module-unchecked': 1, 'name': 8, 'forward': 2, 'lean': 13} tables=0 remaining=4 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CompactCore.lean: {'forward_lean': 1, 'todo': 8, 'math': 120, 'name': 5, 'module': 1, 'forward': 6, 'lean': 18, 'module-unchecked': 1} tables=0 remaining=5 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CompactCore/CappedOrbit.lean: {'forward_lean': 2, 'todo': 1, 'math': 113, 'module': 2, 'name': 6, 'forward': 3, 'lean': 18} tables=0 remaining=0 todo=1 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Capping/CapClass/Nondegenerate.lean: {'math': 114, 'todo': 18, 'name': 15, 'forward': 1, 'lean': 46} tables=0 remaining=16 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/CappedOrbit.lean: {'math': 180, 'todo': 28, 'name': 12, 'forward': 11, 'forward_lean': 1, 'module-unchecked': 1, 'lean': 86} tables=0 remaining=4 todo=28 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Exchange/CapClass.lean: {'todo': 10, 'math': 69, 'module-unchecked': 1, 'module': 1, 'name': 9, 'forward': 3, 'lean': 35} tables=0 remaining=5 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Finite.lean: {'math': 74, 'name': 6, 'todo': 9, 'module': 1, 'forward': 5, 'lean': 19} tables=0 remaining=2 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Exchange/Limit.lean: {'todo': 16, 'math': 79, 'module': 1, 'forward': 6, 'name': 11, 'lean': 10} tables=0 remaining=5 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Exchange/CappedOrbit.lean: {'todo': 6, 'math': 97, 'module': 1, 'forward_lean': 1, 'name': 11, 'forward': 5, 'lean': 27} tables=0 remaining=4 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Exchange/CapClass/Nondegenerate.lean: {'todo': 14, 'math': 79, 'module': 1, 'module-unchecked': 1, 'name': 13, 'forward': 1, 'lean': 25} tables=0 remaining=8 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Identity.lean: {'math': 83, 'todo': 27, 'name': 6, 'module-unchecked': 1, 'module': 1, 'forward': 4, 'lean': 17} tables=0 remaining=8 todo=27 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Identity/Manifold.lean: {'math': 83, 'todo': 25, 'name': 6, 'module-unchecked': 1, 'module': 1, 'forward': 5, 'lean': 23} tables=0 remaining=2 todo=25 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Exchange/CompactCore.lean: {'todo': 10, 'math': 113, 'module-unchecked': 2, 'module': 2, 'name': 13, 'forward': 5, 'lean': 31} tables=0 remaining=6 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/LeftCapping/Limit.lean: {'math': 56, 'todo': 16, 'module': 1, 'name': 6, 'forward': 3, 'lean': 5} tables=0 remaining=2 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/MovingEnds/Action.lean: {'math': 73, 'todo': 31, 'name': 10, 'module': 1, 'forward': 6, 'lean': 21} tables=0 remaining=17 todo=31 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Exchange.lean: {'todo': 39, 'math': 224, 'forward_lean': 2, 'forward': 15, 'name': 14, 'module-unchecked': 1, 'module': 1, 'lean': 44} tables=0 remaining=15 todo=39 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/LeftCapping/CappedOrbit.lean: {'math': 104, 'todo': 9, 'name': 9, 'module-unchecked': 1, 'forward_lean': 3, 'forward': 5, 'lean': 37} tables=0 remaining=2 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/LeftCapping/CapClass.lean: {'math': 108, 'todo': 11, 'module-unchecked': 2, 'name': 11, 'forward': 3, 'module': 1, 'lean': 38} tables=0 remaining=5 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/MovingEnds/Truncation.lean: {'math': 118, 'name': 8, 'todo': 16, 'forward': 3, 'lean': 25, 'forward_lean': 1} tables=0 remaining=14 todo=16 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/MovingEnds.lean: {'math': 80, 'module': 1, 'todo': 36, 'name': 12, 'forward': 9, 'lean': 29} tables=0 remaining=32 todo=36 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Continuation.lean: {'forward_lean': 3, 'todo': 63, 'math': 251, 'name': 20, 'forward': 26, 'module': 2, 'lean': 39} tables=0 remaining=37 todo=63 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/CompactCore.lean: {'todo': 1, 'math': 45, 'module-unchecked': 1, 'module': 1, 'name': 2, 'forward': 2, 'lean': 8} tables=0 remaining=1 todo=1 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/LeftCapping/CompactCore.lean: {'math': 121, 'todo': 18, 'module': 2, 'name': 8, 'forward': 4, 'lean': 41} tables=0 remaining=8 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/LeftCapping.lean: {'math': 257, 'todo': 27, 'forward': 11, 'name': 19, 'module': 1, 'forward_lean': 2, 'lean': 43} tables=0 remaining=5 todo=27 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/ConleyZehnder.lean: {'todo': 10, 'math': 89, 'name': 9, 'forward': 4, 'lean': 31} tables=0 remaining=4 todo=10 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange.lean: {'math': 251, 'todo': 21, 'forward_lean': 3, 'name': 8, 'forward': 30, 'module-unchecked': 2, 'lean': 56} tables=0 remaining=4 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Energy/Recentring.lean: {'todo': 15, 'math': 277, 'forward': 50, 'module': 1, 'lean': 79, 'name': 2} tables=0 remaining=4 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Index.lean: {'todo': 4, 'math': 54, 'name': 10, 'forward': 6, 'lean': 28} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Cokernel.lean: {'todo': 9, 'math': 73, 'name': 7, 'forward': 1, 'lean': 8} tables=0 remaining=1 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/DetLine.lean: {'todo': 7, 'math': 65, 'name': 16, 'forward': 2, 'lean': 7} tables=0 remaining=4 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/APriori.lean: {'todo': 11, 'math': 139, 'name': 6, 'forward': 2, 'module': 1, 'module-unchecked': 1, 'lean': 21} tables=0 remaining=2 todo=11 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/GluedSolution.lean: {'todo': 6, 'math': 97, 'module': 1, 'name': 13, 'forward': 4, 'module-unchecked': 1, 'lean': 6} tables=0 remaining=5 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing.lean: {'forward_lean': 1, 'math': 117, 'name': 5, 'module': 2, 'todo': 13, 'forward': 9, 'lean': 52} tables=0 remaining=6 todo=13 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Convergence.lean: {'todo': 7, 'math': 137, 'name': 7, 'forward': 5, 'lean': 10} tables=0 remaining=5 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Orientation.lean: {'todo': 4, 'math': 111, 'name': 22, 'forward': 8, 'module-unchecked': 2, 'lean': 43} tables=0 remaining=1 todo=4 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Gluing.lean: {'todo': 5, 'math': 157, 'name': 23, 'module': 2, 'forward': 10, 'lean': 46} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Adjoint.lean: {'todo': 32, 'math': 166, 'name': 17, 'module': 3, 'forward_lean': 1, 'forward': 2, 'lean': 23} tables=0 remaining=1 todo=32 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Kernel.lean: {'todo': 5, 'math': 67, 'name': 17, 'module': 1, 'forward': 2, 'lean': 5} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Reflection.lean: {'todo': 3, 'math': 55, 'name': 5, 'forward': 5, 'lean': 14, 'forward_lean': 3} tables=0 remaining=1 todo=3 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Invariance.lean: {'todo': 7, 'math': 179, 'name': 24, 'forward': 11, 'forward_lean': 2, 'lean': 76} tables=0 remaining=1 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/ThinNeck.lean: {'todo': 7, 'math': 91, 'name': 7, 'forward': 1, 'lean': 15} tables=0 remaining=2 todo=7 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Surjectivity.lean: {'todo': 8, 'math': 82, 'module': 1, 'name': 14, 'forward': 2, 'lean': 6} tables=0 remaining=5 todo=8 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Surjective.lean: {'todo': 6, 'math': 105, 'name': 14, 'forward': 3, 'lean': 24} tables=0 remaining=1 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Fredholm.lean: {'todo': 32, 'math': 207, 'name': 15, 'forward': 6, 'lean': 88} tables=0 remaining=9 todo=32 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/W1p.lean: {'math': 142, 'todo': 6, 'name': 18, 'forward': 4, 'lean': 8} tables=0 remaining=4 todo=6 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Sobolev.lean: {'math': 120, 'todo': 5, 'name': 11, 'forward_lean': 1, 'module': 2, 'forward': 8, 'lean': 30} tables=0 remaining=2 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Translation.lean: {'todo': 9, 'math': 96, 'module': 1, 'forward': 3, 'name': 15, 'module-unchecked': 1, 'lean': 39} tables=0 remaining=2 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/CompactCore.lean: {'math': 72, 'todo': 2, 'module-unchecked': 2, 'forward': 4, 'name': 2, 'lean': 9} tables=0 remaining=1 todo=2 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Transversality.lean: {'todo': 20, 'math': 117, 'name': 7, 'forward': 4, 'module': 1, 'lean': 48} tables=0 remaining=5 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Index/Slopes.lean: {'math': 69, 'todo': 36, 'name': 13, 'forward': 6, 'lean': 22} tables=0 remaining=8 todo=36 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Index.lean: {'math': 95, 'todo': 15, 'name': 14, 'forward': 8, 'lean': 29} tables=0 remaining=2 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Adjoint.lean: {'math': 74, 'todo': 24, 'module': 2, 'name': 7, 'forward': 1, 'lean': 7} tables=0 remaining=1 todo=24 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/Linearization.lean: {'todo': 5, 'math': 222, 'name': 28, 'forward': 7, 'module-unchecked': 1, 'lean': 35} tables=0 remaining=1 todo=5 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/Pregluing/InputEnd.lean: {'todo': 27, 'math': 224, 'name': 21, 'forward': 9, 'lean': 78} tables=0 remaining=12 todo=27 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Cylinder.lean: {'math': 103, 'todo': 20, 'name': 11, 'forward': 12, 'lean': 15} tables=0 remaining=1 todo=20 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Cylinder/Correction.lean: {'math': 66, 'todo': 12, 'name': 11, 'forward': 4, 'lean': 19} tables=0 remaining=1 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Exhaustion.lean: {'math': 90, 'todo': 21, 'name': 7, 'forward_lean': 2, 'module': 1, 'forward': 11, 'lean': 6} tables=0 remaining=5 todo=21 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Gluing/W1p.lean: {'math': 113, 'todo': 9, 'name': 9, 'forward': 7, 'lean': 8} tables=0 remaining=0 todo=9 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Domain.lean: {'math': 126, 'todo': 15, 'forward': 32, 'forward_lean': 8, 'name': 5, 'module-unchecked': 2, 'lean': 30} tables=0 remaining=3 todo=15 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/MapInvariance.lean: {'math': 52, 'todo': 14, 'name': 9, 'forward': 4, 'lean': 35} tables=0 remaining=1 todo=14 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Gluing.lean: {'math': 108, 'todo': 12, 'lean': 24, 'name': 6} tables=0 remaining=3 todo=12 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/LeftCapping/Index.lean: {'math': 99, 'todo': 18, 'name': 17, 'forward': 4, 'lean': 23} tables=0 remaining=5 todo=18 long=0
+TauCeti/Geometry/Symplectic/Floer/PairOfPants/Exchange/SemiFredholm.lean: {'todo': 36, 'math': 292, 'name': 18, 'forward': 9, 'module': 2, 'lean': 69} tables=0 remaining=2 todo=36 long=0

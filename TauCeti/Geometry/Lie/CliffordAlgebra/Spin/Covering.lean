@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Covering
 
+set_option doc.verso true
+
 /-!
 # Smooth evenly covered neighborhoods for the compact Spin projection
 
@@ -18,9 +20,9 @@ the chosen rotation, and each section passes through its labeling point. These a
 lifts used for smooth transitions of spin bundles.
 
 The topological covering is
-`TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToSpecialOrthogonalRange`;
+{name}`TauCeti.CliffordAlgebra.isCoveringMap_realCliffordSpinToSpecialOrthogonalRange`;
 local smooth invertibility is
-`TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpinToSpecialOrthogonalSmoothRange`.
+{name}`TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpinToSpecialOrthogonalSmoothRange`.
 We keep their native units-range carriers and select the matrix operator topology explicitly.
 The operator-induced matrix topology agrees with the entrywise topology, including on
 units and the special orthogonal range, so the topological covering applies to these carriers.
@@ -31,7 +33,7 @@ construction.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section

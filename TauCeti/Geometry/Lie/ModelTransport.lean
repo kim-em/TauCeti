@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.ModelTransport.Interior
 public import TauCeti.Geometry.Lie.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native Lie algebra under interior model transport
@@ -19,15 +22,17 @@ for integration through the native Frobenius constructions.
 
 ## Main results
 
-* `TauCeti.BoundarylessModel.lieMap_fromInteriorModelHom_toInteriorModelHom` and
-  `lieMap_toInteriorModelHom_fromInteriorModelHom`: the two Lie maps are inverse.
-* `TauCeti.BoundarylessModel.interiorLieEquiv`: the native Lie-algebra equivalence.
-* `TauCeti.BoundarylessModel.interiorLieEquiv_apply` and `interiorLieEquiv_symm_apply`:
+* {forward}`TauCeti.BoundarylessModel.lieMap_fromInteriorModelHom_toInteriorModelHom` and
+  {forward (full := TauCeti.BoundarylessModel.lieMap_toInteriorModelHom_fromInteriorModelHom)}`lieMap_toInteriorModelHom_fromInteriorModelHom`:
+  the two Lie maps are inverse.
+* {forward}`TauCeti.BoundarylessModel.interiorLieEquiv`: the native Lie-algebra equivalence.
+* {forward}`TauCeti.BoundarylessModel.interiorLieEquiv_apply` and
+  {forward (full := TauCeti.BoundarylessModel.interiorLieEquiv_symm_apply)}`interiorLieEquiv_symm_apply`:
   its forward and inverse Lie maps.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Chapter 3, §3.2, Proposition 3.12(1), for differentiation
   of group homomorphisms preserving the Lie bracket.
 -/

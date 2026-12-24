@@ -17,12 +17,12 @@ set_option doc.verso true
 /-!
 # The Lie algebra of a compact Lie group
 
-The Lie algebra of a compact finite-dimensional real smooth Lie group is the direct sum
-of its centre and derived ideal. The derived algebra is centreless and semisimple, and
-its Killing form is negative definite. On the whole Lie algebra the Killing form is
-nonpositive, with diagonal zero exactly on the centre. Unless it is abelian, the Lie algebra
-contains a copy of $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`. The Lie algebra also has a root-plane decomposition, for a
-separating invariant form, over an abelian subspace containing a regular element, and the subspace
+The Lie algebra of a compact finite-dimensional real smooth Lie group is the direct sum of its
+centre and derived ideal. The derived algebra is centreless and semisimple, and its Killing form is
+negative definite. On the whole Lie algebra the Killing form is nonpositive, with diagonal zero
+exactly on the centre. Unless it is abelian, the Lie algebra contains a copy of
+$`\mathfrak{so}(3) \cong \mathfrak{su}(2)`. The Lie algebra also has a root-plane decomposition, for
+a separating invariant form, over an abelian subspace containing a regular element, and the subspace
 of any root-plane decomposition with nonzero roots is the direct sum of the centre and its part in
 the derived algebra. Connectedness is not required.
 
@@ -45,7 +45,8 @@ the derived algebra. Connectedness is not required.
 * {forward}`TauCeti.Lie.killingForm_derivedSeries_one_self_neg_of_compactSpace_of_ne_zero`:
   the derived algebra has negative-definite Killing form.
 * {forward}`TauCeti.Lie.exists_injective_lieHom_soThree_of_compactSpace`: a non-abelian Lie algebra
-  of a compact Lie group receives an injective homomorphism from $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`.
+  of a compact Lie group receives an injective homomorphism from
+  $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`.
 * {forward}`TauCeti.exists_isRootPlaneDecomposition_groupLieAlgebra`: the Lie algebra carries a
   separating invariant form and a root-plane decomposition, with two-dimensional planes, over an
   abelian subspace containing a regular element.
@@ -169,9 +170,10 @@ theorem killingForm_derivedSeries_one_self_neg_of_compactSpace_of_ne_zero
     exists_posDef_orthogonal_derivedSeries_one_eq_center_of_compactSpace (I := I) (G := G)
   exact B.killingForm_derivedSeries_one_self_neg_of_posDef_of_ne_zero hsymm hpos hinv X hX
 
-/-- *A non-abelian Lie algebra of a compact Lie group contains $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`.* If the Lie
-algebra of a compact finite-dimensional real smooth Lie group is not abelian, it receives an
-injective Lie algebra homomorphism from $`\operatorname{so}(3)`. -/
+/-- *A non-abelian Lie algebra of a compact Lie group contains
+$`\mathfrak{so}(3) \cong \mathfrak{su}(2)`.* If the Lie algebra of a compact finite-dimensional real
+smooth Lie group is not abelian, it receives an injective Lie algebra homomorphism from
+$`\operatorname{so}(3)`. -/
 theorem exists_injective_lieHom_soThree_of_compactSpace
     (hG : ¬IsLieAbelian (LeftInvariantDerivation I G)) :
     ∃ f : Orthogonal.so (Fin 3) ℝ →ₗ⁅ℝ⁆ LeftInvariantDerivation I G, Function.Injective f := by

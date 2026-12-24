@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Radical.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugation on the solvable radical
 
 For a closed subgroup of the units of a finite-dimensional real normed algebra,
 the identity component acts trivially on the solvable radical of its Lie
-algebra `𝔥` modulo `[𝔥, rad 𝔥]`. The proof applies
-`Subgroup.conj_sub_mem_of_commutator_mem`.
+algebra $`\mathfrak{h}` modulo $`[\mathfrak{h}, \operatorname{rad} \mathfrak{h}]`. The proof applies
+{name}`Subgroup.conj_sub_mem_of_commutator_mem`.
 
 ## References
 
-* Dave Witte Morris, *Ratner’s Theorems on Unipotent Flows*,
+* Dave Witte Morris, _Ratner’s Theorems on Unipotent Flows_,
   [§4.9](https://arxiv.org/pdf/math/0310402#page=159), Corollary 4.9.21, on the adjoint action of
   an exponential. The action on the quotient is trivial because the bracket vanishes there.
 -/
@@ -30,7 +32,7 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ
   {H : Subgroup Aˣ} {x : A} {g : Aˣ}
 
 /-- The identity component acts trivially on the radical modulo its
-bracket with the Lie algebra of `H`. -/
+bracket with the Lie algebra of {lean}`H`. -/
 theorem conj_sub_mem_linearLieSubalgebraBracketRadical (hH : IsClosed (H : Set Aˣ))
     (hg : g ∈ H.ambientConnectedComponentOfOne) (hx : x ∈ linearLieSubalgebraRadical H) :
     g.val * x * ↑(g⁻¹) - x ∈ linearLieSubalgebraBracketRadical H := by

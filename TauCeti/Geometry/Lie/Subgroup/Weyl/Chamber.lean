@@ -11,109 +11,128 @@ public import TauCeti.Geometry.Lie.Subgroup.Torus.Root.Reflection
 public import TauCeti.Geometry.Lie.Subgroup.Weyl.OrbitSpace
 import TauCeti.Geometry.Lie.Subgroup.Weyl.Finite
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed Weyl chambers parametrize the adjoint and coadjoint orbits
 
-Let `T` be a maximal torus of a compact Lie group `G`, with Lie algebra `𝔱 ⊆ 𝔤`, Weyl group
-`W = N(T) / T` acting on `𝔱` (`Subgroup.weylAdjointRepresentation`), and let `B` be an invariant
-inner product on `𝔤`. Decompose `𝔤 = 𝔱 ⊕ E₁ ⊕ ⋯ ⊕ E_r` into nonzero real root planes with nonzero
-roots `α₁, …, α_r ∈ 𝔱*` (`TauCeti.IsRootPlaneDecomposition`). The **closed Weyl chamber** of an
-element `X₀ ∈ 𝔱` (`TauCeti.closedChamber`) is
+Let $`T` be a maximal torus of a compact Lie group $`G`, with Lie algebra
+$`\mathfrak{t} \subseteq \mathfrak{g}`, Weyl group $`W = N(T) / T` acting on $`\mathfrak{t}`
+({name}`Subgroup.weylAdjointRepresentation`), and let $`B` be an invariant inner product on
+$`\mathfrak{g}`. Decompose $`\mathfrak{g} = \mathfrak{t} \oplus E_1 \oplus \cdots \oplus E_r` into
+nonzero real root planes with nonzero roots $`\alpha_1, \ldots, \alpha_r \in \mathfrak{t}^*`
+({name}`TauCeti.IsRootPlaneDecomposition`). The *closed Weyl chamber* of an element
+$`X_0 \in \mathfrak{t}` ({name}`TauCeti.closedChamber`) is
 
-`C = {X ∈ 𝔱 | 0 ≤ α_i(X₀) α_i(X) for every i}`,
+$`C = \{X \in \mathfrak{t} \mid 0 \le \alpha_i(X_0) \alpha_i(X) \text{ for every } i\}`,
 
-the elements lying, for every root, on the same closed side of its kernel as `X₀`. When `X₀` is
-regular, no root vanishing at it, `C` is the closure of the open Weyl chamber containing `X₀`.
-This file proves that for a compact connected group and a regular `X₀`, every Weyl orbit in `𝔱`,
-hence every adjoint orbit in `𝔤` and every coadjoint orbit in `𝔤*`, meets `C` in exactly one
-point, and that `C` is homeomorphic to the adjoint and coadjoint orbit spaces. Existence holds for
-every `X₀`; uniqueness fails without regularity, since `X₀ = 0` gives `C = 𝔱`.
+the elements lying, for every root, on the same closed side of its kernel as $`X_0`. When $`X_0` is
+regular, no root vanishing at it, $`C` is the closure of the open Weyl chamber containing $`X_0`.
+This file proves that for a compact connected group and a regular $`X_0`, every Weyl orbit in
+$`\mathfrak{t}`, hence every adjoint orbit in $`\mathfrak{g}` and every coadjoint orbit in
+$`\mathfrak{g}^*`, meets $`C` in exactly one point, and that $`C` is homeomorphic to the adjoint and
+coadjoint orbit spaces. Existence holds for every $`X_0`; uniqueness fails without regularity, since
+$`X_0 = 0` gives $`C = \mathfrak{t}`.
 
-* **Existence**
-  (`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_mem_closedChamber`).
-  Among the finitely many points `w X`, `w ∈ W`, take one maximizing `B(w X, X₀)`. Each root
-  reflection `s_α`, which lies in `W`
-  (`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`),
-  changes this pairing by `-α(w X) α(X₀) B(α^∨, α^∨) / 2`, so at the maximum no root separates
-  `w X` from `X₀`. This needs neither connectedness nor regularity of `X₀`.
-* **The open chambers.** For a compact connected group the stabilizer of a regular element is `T`
-  (`TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_iff`), so `W`
-  preserves the regular elements
-  (`TauCeti.Lie.IsMaximalTorus.apply_weylAdjointRepresentation_ne_zero`). An element of `W`
-  carrying one point of the open chamber of a regular `X₀` into it therefore carries the whole
-  convex open chamber into itself, and so fixes the barycentre of an orbit of the cyclic group it
-  generates. That barycentre is regular, and `W` acts freely on regular elements
-  (`TauCeti.Lie.IsMaximalTorus.eq_one_of_weylAdjointRepresentation_apply_eq_self`), so the element
-  is the identity
-  (`TauCeti.Lie.IsMaximalTorus.eq_one_of_forall_pos_mul_apply_weylAdjointRepresentation`).
-* **Uniqueness on the closed chamber**
-  (`TauCeti.Lie.IsMaximalTorus.eq_of_weylAdjointRepresentation_apply_eq`). Let `G` be compact
-  connected and `X₀` regular. If `w X = Y` with `X, Y ∈ C`, choose `v ∈ W` fixing `Y` and
-  maximizing `B(v w X₀, X₀)`. The reflections in the roots vanishing at `Y` fix `Y`, so at the
-  maximum these roots are positive at `v w X₀`. Then for small `s > 0` the element `v w` carries
-  `X + s X₀` to `Y + s v w X₀`, both in the open chamber, so `v w = 1` and `X = v w X = v Y = Y`.
-  This is a direct argument for the closed chamber, with walls, not only for the open one.
+* *Existence*
+  ({forward}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_mem_closedChamber`). Among
+  the finitely many points $`w X`, $`w \in W`, take one maximizing $`B(w X, X_0)`. Each root
+  reflection $`s_{\alpha}`, which lies in $`W`
+  ({name}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`), changes this
+  pairing by $`-\alpha(w X) \alpha(X_0) B(\alpha^\vee, \alpha^\vee) / 2`, so at the maximum no root
+  separates $`w X` from $`X_0`. This needs neither connectedness nor regularity of $`X_0`.
+* *The open chambers.* For a compact connected group the stabilizer of a regular element is $`T`
+  ({name}`TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_iff`), so
+  $`W` preserves the regular elements
+  ({forward}`TauCeti.Lie.IsMaximalTorus.apply_weylAdjointRepresentation_ne_zero`). An element of
+  $`W` carrying one point of the open chamber of a regular $`X_0` into it therefore carries the
+  whole convex open chamber into itself, and so fixes the barycentre of an orbit of the cyclic group
+  it generates. That barycentre is regular, and $`W` acts freely on regular elements
+  ({forward}`TauCeti.Lie.IsMaximalTorus.eq_one_of_weylAdjointRepresentation_apply_eq_self`), so the
+  element is the identity
+  ({forward}`TauCeti.Lie.IsMaximalTorus.eq_one_of_forall_pos_mul_apply_weylAdjointRepresentation`).
+* *Uniqueness on the closed chamber*
+  ({forward}`TauCeti.Lie.IsMaximalTorus.eq_of_weylAdjointRepresentation_apply_eq`). Let $`G` be
+  compact connected and $`X_0` regular. If $`w X = Y` with $`X, Y \in C`, choose $`v \in W` fixing
+  $`Y` and maximizing $`B(v w X_0, X_0)`. The reflections in the roots vanishing at $`Y` fix $`Y`,
+  so at the maximum these roots are positive at $`v w X_0`. Then for small $`s > 0` the element
+  $`v w` carries $`X + s X_0` to $`Y + s v w X_0`, both in the open chamber, so $`v w = 1` and
+  $`X = v w X = v Y = Y`. This is a direct argument for the closed chamber, with walls, not only for
+  the open one.
 
 The same three steps, for any finite group acting linearly with reflections in a family of
 hyperplanes and freely on the regular points, give the generic strict fundamental domain theorem
-`Representation.existsUnique_mem_closedChamber_orbitRel` of
-`TauCeti.RepresentationTheory.ReflectingHyperplane.FundamentalDomain`.
+{name (scope := "TauCeti.RepresentationTheory.ReflectingHyperplane.FundamentalDomain")}`Representation.existsUnique_mem_closedChamber_orbitRel`
+of {module}`TauCeti.RepresentationTheory.ReflectingHyperplane.FundamentalDomain`.
 
-The chamber is cut out by the roots, not by the reflecting hyperplanes of the finite group `W`
-acting on `𝔱` as in `Representation.chamber`, and not through a root pairing as in
-`TauCeti.weylChamber`: identifying either of those with the root data of `T` requires knowing that
-every reflection in `W` is a root reflection, which the argument here does not use. Only the root
-reflections, the finiteness of `W` and the stabilizers of regular elements enter.
+The chamber is cut out by the roots, not by the reflecting hyperplanes of the finite group $`W`
+acting on $`\mathfrak{t}` as in
+{name (scope := "TauCeti.RepresentationTheory.ReflectingHyperplane.Chamber")}`Representation.chamber`,
+and not through a root pairing as in
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.Chamber")}`TauCeti.weylChamber`: identifying
+either of those with the root data of $`T` requires knowing that every reflection in $`W` is a root
+reflection, which the argument here does not use. Only the root reflections, the finiteness of $`W`
+and the stabilizers of regular elements enter.
 
-Connectedness is needed for uniqueness: for `G = O(2)` and `T = SO(2)` there are no roots, so
-`C = 𝔱`, while `W` has order two and acts on `𝔱 ≅ ℝ` by `-1`.
+Connectedness is needed for uniqueness: for $`G = O(2)` and $`T = \operatorname{SO}(2)` there are no
+roots, so $`C = \mathfrak{t}`, while $`W` has order two and acts on $`\mathfrak{t} \cong \mathbb{R}`
+by $`-1`.
 
-Every open chamber `{X ∈ 𝔱 | 0 < α_i(X₀) α_i(X) for every i}` of a regular `X₀` is a nonempty
-open subset of `𝔱`, so it contains an `X` whose one-parameter subgroup is dense in `T`
-(`TauCeti.Lie.IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq`), since such `X`
-are dense in `𝔱`. The points fixed by the flow `exp (t X)` of such an `X` in a continuous action
-on a T1 space are exactly the points fixed by `T`, because stabilizers are then closed
-(`TauCeti.Lie.closedOneParameterSubgroup_le`). This needs neither roots nor compactness of `G`.
+Every open chamber $`\{X \in \mathfrak{t} \mid 0 < \alpha_i(X_0) \alpha_i(X) \text{ for every } i\}`
+of a regular $`X_0` is a nonempty open subset of $`\mathfrak{t}`, so it contains an $`X` whose
+one-parameter subgroup is dense in $`T`
+({forward}`TauCeti.Lie.IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq`), since such
+$`X` are dense in $`\mathfrak{t}`. The points fixed by the flow $`\exp(t(X))` of such an $`X` in a
+continuous action on a T1 space are exactly the points fixed by $`T`, because stabilizers are then
+closed ({name}`TauCeti.Lie.closedOneParameterSubgroup_le`). This needs neither roots nor compactness
+of $`G`.
 
-For a compact connected group and a regular `X₀`, restricting the proper map `𝔱 → 𝔤 / Ad G`
-(`TauCeti.Lie.IsMaximalTorus.isProperMap_orbitRel_mk_coe`) to the closed set `C` gives a continuous
-proper bijection, so a homeomorphism `C ≃ₜ 𝔤 / Ad G`
-(`TauCeti.Lie.IsMaximalTorus.closedChamberOrbitHomeomorph`). Through the homeomorphisms of
-`TauCeti.Geometry.Lie.Subgroup.Weyl.OrbitSpace`, `C` is also homeomorphic to the coadjoint orbit
-space `𝔤* / Ad* G`, placing `X ∈ C` at the coadjoint orbit of its covector for an invariant form
-(`TauCeti.Lie.IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph`).
+For a compact connected group and a regular $`X_0`, restricting the proper map
+$`\mathfrak{t} \to \mathfrak{g} / \operatorname{Ad} G`
+({name}`TauCeti.Lie.IsMaximalTorus.isProperMap_orbitRel_mk_coe`) to the closed set $`C` gives a
+continuous proper bijection, so a homeomorphism $`C \simeq_{t} \mathfrak{g} / \operatorname{Ad} G`
+({forward}`TauCeti.Lie.IsMaximalTorus.closedChamberOrbitHomeomorph`). Through the homeomorphisms of
+{module}`TauCeti.Geometry.Lie.Subgroup.Weyl.OrbitSpace`, $`C` is also homeomorphic to the coadjoint
+orbit space $`\mathfrak{g}^* / \operatorname{Ad}^* G`, placing $`X \in C` at the coadjoint orbit of
+its covector for an invariant form
+({forward}`TauCeti.Lie.IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph`).
 
 ## Main definitions
 
-* `TauCeti.Lie.IsMaximalTorus.weylClosedChamberHomeomorph`: `C ≃ₜ 𝔱 / W`.
-* `TauCeti.Lie.IsMaximalTorus.closedChamberOrbitHomeomorph`: `C ≃ₜ 𝔤 / Ad G`.
-* `TauCeti.Lie.IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph`: `C ≃ₜ 𝔤* / Ad* G`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.weylClosedChamberHomeomorph`:
+  $`C \simeq_{t} \mathfrak{t} / W`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.closedChamberOrbitHomeomorph`:
+  $`C \simeq_{t} \mathfrak{g} / \operatorname{Ad} G`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph`:
+  $`C \simeq_{t} \mathfrak{g}^* / \operatorname{Ad}^* G`.
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_mem_closedChamber`: every Weyl
-  orbit meets the closed chamber.
-* `TauCeti.Lie.IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq`: every open
-  chamber of `𝔱` contains an `X` whose one-parameter subgroup is dense in `T`.
-* `TauCeti.Lie.IsMaximalTorus.apply_weylAdjointRepresentation_ne_zero`: for a compact connected
-  group, the Weyl group preserves the regular elements.
-* `TauCeti.Lie.IsMaximalTorus.eq_one_of_weylAdjointRepresentation_apply_eq_self`: for a compact
-  connected group, the Weyl group acts freely on the regular elements.
-* `TauCeti.Lie.IsMaximalTorus.eq_one_of_forall_pos_mul_apply_weylAdjointRepresentation`: the Weyl
-  group acts freely on the open chambers.
-* `TauCeti.Lie.IsMaximalTorus.eq_of_weylAdjointRepresentation_apply_eq`: for a compact connected
-  group and a regular `X₀`, two Weyl-related points of the closed chamber are equal.
-* `TauCeti.Lie.IsMaximalTorus.existsUnique_mem_closedChamber_Ad`: for a compact connected group
-  and a regular `X₀`, every adjoint orbit meets the closed chamber in exactly one point.
-* `TauCeti.Lie.IsMaximalTorus.existsUnique_mem_closedChamber_orbitRel_coadjointRepresentation`:
-  every coadjoint orbit contains exactly one covector `B'(X, ·)` with `X` in the closed chamber.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_mem_closedChamber`: every
+  Weyl orbit meets the closed chamber.
+* {forward}`TauCeti.Lie.IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq`: every open
+  chamber of $`\mathfrak{t}` contains an $`X` whose one-parameter subgroup is dense in $`T`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.apply_weylAdjointRepresentation_ne_zero`: for a compact
+  connected group, the Weyl group preserves the regular elements.
+* {forward}`TauCeti.Lie.IsMaximalTorus.eq_one_of_weylAdjointRepresentation_apply_eq_self`: for a
+  compact connected group, the Weyl group acts freely on the regular elements.
+* {forward}`TauCeti.Lie.IsMaximalTorus.eq_one_of_forall_pos_mul_apply_weylAdjointRepresentation`:
+  the Weyl group acts freely on the open chambers.
+* {forward}`TauCeti.Lie.IsMaximalTorus.eq_of_weylAdjointRepresentation_apply_eq`: for a compact
+  connected group and a regular $`X_0`, two Weyl-related points of the closed chamber are equal.
+* {forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_mem_closedChamber_Ad`: for a compact connected
+  group and a regular $`X_0`, every adjoint orbit meets the closed chamber in exactly one point.
+* {forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_mem_closedChamber_orbitRel_coadjointRepresentation`:
+  every coadjoint orbit contains exactly one covector $`B'(X, \cdot)` with $`X` in the closed
+  chamber.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, § 2 (Weyl chambers and the Weyl group).
-* M. M. Alexandrino and R. G. Bettiol, *Lie Groups and Geometric Aspects of Isometric Actions*,
+* M. M. Alexandrino and R. G. Bettiol, _Lie Groups and Geometric Aspects of Isometric Actions_,
   Springer, 2015, Theorem 4.31.
 -/
 
@@ -144,10 +163,11 @@ variable {T : Subgroup G} [IsMulCommutative T]
 
 /-! ### Root reflections and the pairing with a fixed element -/
 
-/-- **A root reflection moves the pairing with `X₀` by the product of the root values.** For a
-nonzero root plane with nonzero root `a` of a maximal torus, some element `r` of the Weyl group
-fixes the kernel of `a`, and changes `B(Z, X₀)` to `B(r Z, X₀) = B(Z, X₀) - k a(Z) a(X₀)` for a
-constant `k > 0`: it is the reflection along the coroot `a^∨`, and `k = B(a^∨, a^∨) / 2`. -/
+/-- *A root reflection moves the pairing with $`X_0` by the product of the root values.* For a
+nonzero root plane with nonzero root {lean}`a` of a maximal torus, some element $`r` of the Weyl
+group fixes the kernel of {lean}`a`, and changes $`B(Z, X_0)` to
+$`B(r Z, X_0) = B(Z, X_0) - k a(Z) a(X_0)` for a constant $`k > 0`: it is the reflection along the
+coroot $`a^\vee`, and $`k = B(a^\vee, a^\vee) / 2`. -/
 private theorem IsMaximalTorus.exists_weylAdjointRepresentation_apply_sub (hT : IsMaximalTorus T)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
     (hB : B.lieInvariant (LeftInvariantDerivation I G))
@@ -189,10 +209,11 @@ private theorem IsMaximalTorus.exists_weylAdjointRepresentation_apply_sub (hT : 
 
 /-! ### Existence of a representative in the closed chamber -/
 
-/-- **Every Weyl orbit meets the closed Weyl chamber.** Let `T` be a maximal torus of a compact
-Lie group, `B` a symmetric positive definite invariant form on `𝔤`, and `α_i` the roots of nonzero
-root planes of `𝔱`. Then for every `X₀, X ∈ 𝔱` some element `w` of the Weyl group carries `X` into
-the closed chamber of `X₀`: no root separates `w X` from `X₀`. -/
+/-- *Every Weyl orbit meets the closed Weyl chamber.* Let {lean}`T` be a maximal torus of a compact
+Lie group, {lean}`B` a symmetric positive definite invariant form on $`\mathfrak{g}`, and
+$`\alpha_i` the roots of nonzero root planes of $`\mathfrak{t}`. Then for every
+$`X_0, X \in \mathfrak{t}` some element $`w` of the Weyl group carries {lean}`X` into the closed
+chamber of {lean}`X₀`: no root separates $`w X` from {lean}`X₀`. -/
 theorem IsMaximalTorus.exists_weylAdjointRepresentation_mem_closedChamber
     (hT : IsMaximalTorus T) (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
     (hB : B.lieInvariant (LeftInvariantDerivation I G))
@@ -216,11 +237,12 @@ theorem IsMaximalTorus.exists_weylAdjointRepresentation_mem_closedChamber
 /-! ### Generators of the torus in the open chambers -/
 
 omit [CompactSpace G] [IsMulCommutative T] in
-/-- **Every open chamber contains a generator of the torus.** Let `T` be a torus with Lie algebra
-`𝔱`, let `α_i` be finitely many linear forms on `𝔱`, such as the roots, and let `X₀ ∈ 𝔱` be an
-element at which no `α_i` vanishes. Then the open chamber `{X | 0 < α_i(X₀) α_i(X) for every i}`
-of `X₀` contains an `X` whose closed one-parameter subgroup `T_X`, the closure of
-`{exp (t X) | t ∈ ℝ}`, is all of `T`. -/
+/-- *Every open chamber contains a generator of the torus.* Let {lean}`T` be a torus with Lie
+algebra $`\mathfrak{t}`, let $`\alpha_i` be finitely many linear forms on $`\mathfrak{t}`, such as
+the roots, and let $`X_0 \in \mathfrak{t}` be an element at which no $`\alpha_i` vanishes. Then the
+open chamber $`\{X \mid 0 < \alpha_i(X_0) \alpha_i(X) \text{ for every } i\}` of {lean}`X₀` contains
+an $`X` whose closed one-parameter subgroup $`T_X`, the closure of
+$`\{\exp(t X) \mid t \in \mathbb{R}\}`, is all of {lean}`T`. -/
 theorem IsTorus.exists_forall_pos_mul_and_closedOneParameterSubgroup_eq [IsTopologicalGroup G]
     [Finite ι] (hT : IsTorus T) {X₀ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
     (hX₀ : ∀ i, α i X₀ ≠ 0) :
@@ -245,8 +267,8 @@ section Connected
 
 variable [ConnectedSpace G] [Finite ι]
 
-/-- **The Weyl group preserves regular elements.** For a compact connected group, an element of
-`𝔱` at which no root vanishes is carried by the Weyl group to another such element. -/
+/-- *The Weyl group preserves regular elements.* For a compact connected group, an element of
+$`\mathfrak{t}` at which no root vanishes is carried by the Weyl group to another such element. -/
 theorem IsMaximalTorus.apply_weylAdjointRepresentation_ne_zero (hT : IsMaximalTorus T)
     (hB : B.lieInvariant (LeftInvariantDerivation I G)) (hsep : B.SeparatingLeft)
     (hD : IsRootPlaneDecomposition B (lieSubalgebraOfSubgroup (I := I) T).toSubmodule α V J)
@@ -262,9 +284,9 @@ theorem IsMaximalTorus.apply_weylAdjointRepresentation_ne_zero (hT : IsMaximalTo
     stabilizer_continuousAdjointRepresentation_Ad, hX]
   exact Subgroup.mem_normalizer_iff_map_conj_eq.1 n.property
 
-/-- **The Weyl group acts freely on the regular elements.** For a compact connected group, an
-element of the Weyl group fixing an element of `𝔱` at which no root vanishes is the identity: a
-representative fixes that element, so lies in its stabilizer `T`. -/
+/-- *The Weyl group acts freely on the regular elements.* For a compact connected group, an element
+of the Weyl group fixing an element of $`\mathfrak{t}` at which no root vanishes is the identity: a
+representative fixes that element, so lies in its stabilizer {lean}`T`. -/
 theorem IsMaximalTorus.eq_one_of_weylAdjointRepresentation_apply_eq_self (hT : IsMaximalTorus T)
     (hB : B.lieInvariant (LeftInvariantDerivation I G)) (hsep : B.SeparatingLeft)
     (hD : IsRootPlaneDecomposition B (lieSubalgebraOfSubgroup (I := I) T).toSubmodule α V J)
@@ -291,10 +313,11 @@ variable (hT : IsMaximalTorus T) (hB : B.lieInvariant (LeftInvariantDerivation I
 
 include hT hB hsep hD hV
 
-/-- **An element of the Weyl group meeting the open chamber preserves it.** If `w X₁` lies in the
-open chamber `{X | 0 < α_i(X₀) α_i(X) for all i}` together with `X₁`, so does `w Y` for every `Y`
-in it. Otherwise some root takes values of opposite signs at `w X₁` and `w Y`, hence vanishes at the
-image of a positive combination of `X₁` and `Y`, which is regular. -/
+/-- *An element of the Weyl group meeting the open chamber preserves it.* If $`w X_1` lies in the
+open chamber $`\{X \mid 0 < \alpha_i(X_0) \alpha_i(X) \text{ for all } i\}` together with
+{lean}`X₁`, so does $`w Y` for every {lean}`Y` in it. Otherwise some root takes values of opposite
+signs at $`w X_1` and $`w Y`, hence vanishes at the image of a positive combination of {lean}`X₁`
+and {lean}`Y`, which is regular. -/
 private theorem forall_pos_mul_apply_weylAdjointRepresentation (w : T.normalizerQuotient)
     {X₁ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule} (hX₁ : ∀ i, 0 < α i X₀ * α i X₁)
     (hw : ∀ i, 0 < α i X₀ * α i (T.weylAdjointRepresentation (I := I) w X₁))
@@ -318,8 +341,8 @@ private theorem forall_pos_mul_apply_weylAdjointRepresentation (w : T.normalizer
     ring
   exact hreg ((mul_eq_zero.1 h0).resolve_left fun h ↦ by simpa [h] using hX₁ i)
 
-/-- **The Weyl group acts freely on the open chambers.** For a compact connected group and a
-regular `X₀`, an element of the Weyl group carrying some point of the open chamber of `X₀` into
+/-- *The Weyl group acts freely on the open chambers.* For a compact connected group and a regular
+{lean}`X₀`, an element of the Weyl group carrying some point of the open chamber of {lean}`X₀` into
 that chamber is the identity. -/
 theorem IsMaximalTorus.eq_one_of_forall_pos_mul_apply_weylAdjointRepresentation
     (w : T.normalizerQuotient) {X₁ : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
@@ -369,11 +392,12 @@ variable [ConnectedSpace G] [Finite ι]
 
 include hT hBs hBp hB hD hV hX₀
 
-/-- **Two Weyl-related points of a closed Weyl chamber are equal.** Let `T` be a maximal torus of a
-compact connected Lie group, `B` a symmetric positive definite invariant form on `𝔤`, and
-`𝔤 = 𝔱 ⊕ E₁ ⊕ ⋯ ⊕ E_r` a decomposition into nonzero root planes with roots `α_i`. For a
-regular `X₀ ∈ 𝔱`, if an element of the Weyl group carries a point `X` of the closed chamber of `X₀`
-to a point `Y` of that chamber, then `X = Y`. -/
+/-- *Two Weyl-related points of a closed Weyl chamber are equal.* Let {lean}`T` be a maximal torus
+of a compact connected Lie group, {lean}`B` a symmetric positive definite invariant form on
+$`\mathfrak{g}`, and $`\mathfrak{g} = \mathfrak{t} \oplus E_1 \oplus \cdots \oplus E_r` a
+decomposition into nonzero root planes with roots $`\alpha_i`. For a regular
+$`X_0 \in \mathfrak{t}`, if an element of the Weyl group carries a point {lean}`X` of the closed
+chamber of {lean}`X₀` to a point {lean}`Y` of that chamber, then $`X = Y`. -/
 theorem IsMaximalTorus.eq_of_weylAdjointRepresentation_apply_eq
     {X Y : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule} (hX : X ∈ closedChamber α X₀)
     (hY : Y ∈ closedChamber α X₀) {w : T.normalizerQuotient}
@@ -428,10 +452,10 @@ theorem IsMaximalTorus.eq_of_weylAdjointRepresentation_apply_eq
   calc X = ρ (v * w) X := by rw [h1, map_one, one_apply_eq_self]
     _ = Y := by rw [map_mul, mul_apply_eq_comp, hw, hvY]
 
-/-- **Every Weyl orbit meets a closed Weyl chamber in exactly one point.** For a maximal torus of a
-compact connected Lie group, a root-plane decomposition with nonzero planes for a
-symmetric positive definite invariant form, and a regular `X₀`, each `X ∈ 𝔱` is Weyl-related to
-exactly one point of the closed chamber of `X₀`. -/
+/-- *Every Weyl orbit meets a closed Weyl chamber in exactly one point.* For a maximal torus of a
+compact connected Lie group, a root-plane decomposition with nonzero planes for a symmetric positive
+definite invariant form, and a regular {lean}`X₀`, each $`X \in \mathfrak{t}` is Weyl-related to
+exactly one point of the closed chamber of {lean}`X₀`. -/
 theorem IsMaximalTorus.existsUnique_mem_closedChamber_orbitRel
     (X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
     ∃! Y, Y ∈ closedChamber α X₀ ∧ (T.weylAdjointRepresentation (I := I)).orbitRel Y X := by
@@ -443,10 +467,11 @@ theorem IsMaximalTorus.existsUnique_mem_closedChamber_orbitRel
     (w := u * w⁻¹) ?_).symm
   simp [← hu, ← mul_apply_eq_comp, ← map_mul]
 
-/-- **Every adjoint orbit meets a closed Weyl chamber in exactly one point.** For a maximal torus
-`T` of a compact connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero
-planes for a symmetric positive definite invariant form, and a regular `X₀ ∈ 𝔱`, each `Z ∈ 𝔤`
-is carried by the adjoint action to exactly one point of the closed chamber of `X₀`. -/
+/-- *Every adjoint orbit meets a closed Weyl chamber in exactly one point.* For a maximal torus
+{lean}`T` of a compact connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over
+$`\mathfrak{t}` with nonzero planes for a symmetric positive definite invariant form, and a regular
+$`X_0 \in \mathfrak{t}`, each $`Z \in \mathfrak{g}` is carried by the adjoint action to exactly one
+point of the closed chamber of {lean}`X₀`. -/
 theorem IsMaximalTorus.existsUnique_mem_closedChamber_Ad (Z : LeftInvariantDerivation I G) :
     ∃! Y : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule,
       Y ∈ closedChamber α X₀ ∧ ∃ g : G, Ad (I := I) g Z = Y := by
@@ -484,10 +509,11 @@ private theorem bijective_closedChamber_orbitRel_mk :
     refine ⟨⟨Y, hY⟩, (Representation.orbitRel_mk_eq_mk_iff _).2 ⟨g, ?_⟩⟩
     simp only [ContRepresentation.toRepresentation_apply, continuousAdjointRepresentation_apply, hg]
 
-/-- **A closed Weyl chamber is the adjoint orbit space.** For a maximal torus `T` of a compact
-connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes for
-a symmetric positive definite invariant form, and a regular `X₀ ∈ 𝔱`, sending a point of the closed
-chamber of `X₀` to its adjoint orbit is a homeomorphism onto `𝔤 / Ad G`. -/
+/-- *A closed Weyl chamber is the adjoint orbit space.* For a maximal torus {lean}`T` of a compact
+connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over $`\mathfrak{t}` with nonzero
+planes for a symmetric positive definite invariant form, and a regular $`X_0 \in \mathfrak{t}`,
+sending a point of the closed chamber of {lean}`X₀` to its adjoint orbit is a homeomorphism onto
+$`\mathfrak{g} / \operatorname{Ad} G`. -/
 def IsMaximalTorus.closedChamberOrbitHomeomorph :
     closedChamber α X₀ ≃ₜ
       Quotient (continuousAdjointRepresentation (I := I) (G := G)).toRepresentation.orbitRel :=
@@ -499,7 +525,7 @@ def IsMaximalTorus.closedChamberOrbitHomeomorph :
   (Equiv.ofBijective _ (bijective_closedChamber_orbitRel_mk hT hBs hBp hB hD hV hX₀))
     |>.toHomeomorphOfContinuousClosed hp.continuous hp.isClosedMap
 
-/-- The homeomorphism `IsMaximalTorus.closedChamberOrbitHomeomorph` sends a point of the
+/-- The homeomorphism {name}`IsMaximalTorus.closedChamberOrbitHomeomorph` sends a point of the
 chamber to its adjoint orbit. -/
 @[simp]
 theorem IsMaximalTorus.closedChamberOrbitHomeomorph_apply (X : closedChamber α X₀) :
@@ -508,16 +534,17 @@ theorem IsMaximalTorus.closedChamberOrbitHomeomorph_apply (X : closedChamber α 
         ((X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) : LeftInvariantDerivation I G) :=
   (rfl)
 
-/-- **A closed Weyl chamber is the Weyl orbit space of `𝔱`.** For a maximal torus `T` of a
-compact connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes for a
-symmetric positive definite invariant form, and a regular `X₀ ∈ 𝔱`, sending a point of the closed
-chamber of `X₀` to its Weyl orbit is a homeomorphism onto `𝔱 / W`. -/
+/-- *A closed Weyl chamber is the Weyl orbit space of $`\mathfrak{t}`.* For a maximal torus
+{lean}`T` of a compact connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over
+$`\mathfrak{t}` with nonzero planes for a symmetric positive definite invariant form, and a regular
+$`X_0 \in \mathfrak{t}`, sending a point of the closed chamber of {lean}`X₀` to its Weyl orbit is a
+homeomorphism onto $`\mathfrak{t} / W`. -/
 def IsMaximalTorus.weylClosedChamberHomeomorph :
     closedChamber α X₀ ≃ₜ Quotient (T.weylAdjointRepresentation (I := I)).orbitRel :=
   (hT.closedChamberOrbitHomeomorph hBs hBp hB hD hV hX₀).trans hT.weylOrbitHomeomorph.symm
 
-/-- The homeomorphism `IsMaximalTorus.weylClosedChamberHomeomorph` sends a point of the chamber
-to its Weyl orbit. -/
+/-- The homeomorphism {name}`IsMaximalTorus.weylClosedChamberHomeomorph` sends a point of the
+chamber to its Weyl orbit. -/
 @[simp]
 theorem IsMaximalTorus.weylClosedChamberHomeomorph_apply (X : closedChamber α X₀) :
     hT.weylClosedChamberHomeomorph hBs hBp hB hD hV hX₀ X =
@@ -531,11 +558,12 @@ tangent Lie algebra `𝔤` on which the coadjoint representation is defined. -/
 local notation "evalOne" => leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
   (BoundarylessManifold.isInteriorPoint (x := (1 : G)))
 
-/-- **Every coadjoint orbit contains exactly one covector of a closed Weyl chamber.** For a maximal
-torus `T` of a compact connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero
-planes for a symmetric positive definite invariant form, a regular `X₀ ∈ 𝔱`, and an invariant form
-`B'` with trivial left radical on the tangent Lie algebra `𝔤`, every covector `ν ∈ 𝔤*` lies in the
-coadjoint orbit of `B'(X, ·)` for exactly one `X` in the closed chamber of `X₀`. -/
+/-- *Every coadjoint orbit contains exactly one covector of a closed Weyl chamber.* For a maximal
+torus {lean}`T` of a compact connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over
+$`\mathfrak{t}` with nonzero planes for a symmetric positive definite invariant form, a regular
+$`X_0 \in \mathfrak{t}`, and an invariant form {lean}`B'` with trivial left radical on the tangent
+Lie algebra $`\mathfrak{g}`, every covector $`\nu \in \mathfrak{g}^*` lies in the coadjoint orbit of
+$`B'(X, \cdot)` for exactly one $`X` in the closed chamber of {lean}`X₀`. -/
 theorem IsMaximalTorus.existsUnique_mem_closedChamber_orbitRel_coadjointRepresentation
     {B' : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     (hB' : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B')
@@ -560,19 +588,20 @@ variable {B' : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
   [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
   [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))]
 
-/-- **A closed Weyl chamber is the coadjoint orbit space.** For a maximal torus `T` of a compact
-connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes for
-a symmetric positive definite invariant form, a regular `X₀ ∈ 𝔱`, and an invariant form `B'` with
-trivial left radical on the tangent Lie algebra, sending a point `X` of the closed chamber of `X₀`
-to the coadjoint orbit of its covector `B' (X, ·)` is a homeomorphism onto `𝔤* / Ad* G`, for the
-module topology on `𝔤*`. -/
+/-- *A closed Weyl chamber is the coadjoint orbit space.* For a maximal torus {lean}`T` of a compact
+connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over $`\mathfrak{t}` with nonzero
+planes for a symmetric positive definite invariant form, a regular $`X_0 \in \mathfrak{t}`, and an
+invariant form {lean}`B'` with trivial left radical on the tangent Lie algebra, sending a point $`X`
+of the closed chamber of {lean}`X₀` to the coadjoint orbit of its covector $`B' (X, \cdot)` is a
+homeomorphism onto $`\mathfrak{g}^* / \operatorname{Ad}^* G`, for the module topology on
+$`\mathfrak{g}^*`. -/
 def IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph :
     closedChamber α X₀ ≃ₜ Quotient (coadjointRepresentation ℝ I G).orbitRel :=
   ((hT.closedChamberOrbitHomeomorph hBs hBp hB hD hV hX₀).trans
     hT.weylOrbitHomeomorph.symm).trans (hT.weylCoadjointOrbitHomeomorph hB' hB's)
 
-/-- The homeomorphism `IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph` sends a point `X`
-of the chamber to the coadjoint orbit of `B' (X, ·)`. -/
+/-- The homeomorphism {name}`IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph` sends a point
+{lean}`X` of the chamber to the coadjoint orbit of $`B' (X, \cdot)`. -/
 @[simp]
 theorem IsMaximalTorus.closedChamberCoadjointOrbitHomeomorph_apply
     (X : closedChamber α X₀) :

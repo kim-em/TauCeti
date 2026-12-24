@@ -8,10 +8,12 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Extension.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth ambient extensions of boundary data
 
-A vector-valued function of class `C^k` on the intrinsic boundary of a smooth manifold
+A vector-valued function of class $`C^k` on the intrinsic boundary of a smooth manifold
 extends with the same regularity to the ambient manifold, by the extension theorem for
 closed smooth embeddings.
 -/
@@ -27,8 +29,8 @@ variable {n : ℕ} {k : ℕ∞} {V M : Type*} [NormedAddCommGroup V] [NormedSpac
   [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- Every vector-valued `C^k` function on the boundary of a smooth manifold is the
-restriction of a global `C^k` function. -/
+/-- Every vector-valued $`C^k` function on the boundary of a smooth manifold is the
+restriction of a global $`C^k` function. -/
 theorem exists_extension_boundary {f : (𝓡∂ (n + 1)).boundary M → V}
     (hf : ContMDiff (𝓡 n) 𝓘(ℝ, V) k f) :
     ∃ F : M → V, ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, V) k F ∧ F ∘ Subtype.val = f := by

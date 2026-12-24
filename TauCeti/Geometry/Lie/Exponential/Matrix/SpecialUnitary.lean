@@ -9,38 +9,44 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.Analysis.Matrix.Normed
 public import TauCeti.Geometry.Lie.Exponential.Matrix.SpecialLinear
 public import TauCeti.Geometry.Lie.Exponential.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix exponential lines in the special unitary group
 
-This file identifies the matrices over `ℝ` or `ℂ` (any `RCLike` field) whose whole exponential
-line lies in the special unitary matrix group: they are exactly the skew-Hermitian matrices of
-trace zero. It is the special-unitary companion of the orthogonal, symplectic and special linear
-characterizations in `TauCeti/Geometry/Lie/Exponential/Matrix/SpecialOrthogonal.lean`,
-`TauCeti/Geometry/Lie/Exponential/Matrix/Symplectic.lean` and
-`TauCeti/Geometry/Lie/Exponential/Matrix/SpecialLinear.lean`.
+This file identifies the matrices over $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field)
+whose whole exponential line lies in the special unitary matrix group: they are exactly the
+skew-Hermitian matrices of trace zero. It is the special-unitary companion of the orthogonal,
+symplectic and special linear characterizations in
+{module -checked}`TauCeti.Geometry.Lie.Exponential.Matrix.SpecialOrthogonal`,
+{module -checked}`TauCeti.Geometry.Lie.Exponential.Matrix.Symplectic` and
+{module}`TauCeti.Geometry.Lie.Exponential.Matrix.SpecialLinear`.
 
-The special unitary group is cut out of the matrix algebra by two independent conditions, and
-each of them already has its own exponential-line characterization. Unitarity is available at
-the altitude of a Banach star algebra, `TauCeti.forall_exp_smul_mem_unitary_iff_mem_skewAdjoint`,
-and gives `Aᴴ = -A`; determinant one is `Matrix.forall_det_exp_smul_eq_one_iff_mem_sl`, and gives
-`trace A = 0`. So the proof is the conjunction of the two, read through
-`Matrix.mem_specialUnitaryGroup_iff`; nothing analytic is new here. The two spellings of
-skew-Hermitian-ness are interchanged by `skewAdjoint.mem_iff` and `Matrix.star_eq_conjTranspose`.
+The special unitary group is cut out of the matrix algebra by two independent conditions, and each
+of them already has its own exponential-line characterization. Unitarity is available at the
+altitude of a Banach star algebra, {name}`TauCeti.forall_exp_smul_mem_unitary_iff_mem_skewAdjoint`,
+and gives $`A^H = -A`; determinant one is {name}`Matrix.forall_det_exp_smul_eq_one_iff_mem_sl`, and
+gives {tactic}`trace A = 0`. So the proof is the conjunction of the two, read through
+{name}`Matrix.mem_specialUnitaryGroup_iff`; nothing analytic is new here. The two spellings of
+skew-Hermitian-ness are interchanged by {name}`skewAdjoint.mem_iff` and
+{name}`Matrix.star_eq_conjTranspose`.
 
-Over `ℂ` the trace condition is not implied by skew-Hermitian-ness, unlike the real
+Over $`\mathbb{C}` the trace condition is not implied by skew-Hermitian-ness, unlike the real
 skew-symmetric case where the diagonal entries vanish outright: the diagonal entries of a
 skew-Hermitian complex matrix are purely imaginary, and their sum need not be zero. It is also
-genuinely the whole line that is needed, not a single time: `exp` is `1` on all of `2πiℤ`, so a
-matrix of trace `2πi` has `det (exp A) = 1` without having trace zero.
+genuinely the whole line that is needed, not a single time: $`\exp` is $`1` on all of
+$`2\pi i\mathbb{Z}`, so a matrix of trace $`2\pi i` has $`\det(\exp A) = 1` without having trace
+zero.
 
 ## Main results
 
-* `Matrix.exp_mem_specialUnitaryGroup_of_conjTranspose_eq_neg_of_trace_eq_zero`: the exponential
-  of a skew-Hermitian matrix of trace zero is special unitary.
-* `Matrix.forall_exp_smul_mem_specialUnitaryGroup_iff_conjTranspose_eq_neg_and_trace_eq_zero`:
-  **a matrix generates a one-parameter subgroup of the special unitary group exactly when it is
-  skew-Hermitian with vanishing trace.**
+* {forward}`Matrix.exp_mem_specialUnitaryGroup_of_conjTranspose_eq_neg_of_trace_eq_zero`: the
+  exponential of a skew-Hermitian matrix of trace zero is special unitary.
+* {forward}`Matrix.forall_exp_smul_mem_specialUnitaryGroup_iff_conjTranspose_eq_neg_and_trace_eq_zero`:
+  *a matrix generates a one-parameter subgroup of the special unitary group exactly when it is
+  skew-Hermitian with vanishing trace.*
 -/
 
 public section
@@ -60,7 +66,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 -- conjugate transpose for it.
 attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContinuousStar
 
-/-- **The exponential of a skew-Hermitian matrix of trace zero is special unitary.** -/
+/-- *The exponential of a skew-Hermitian matrix of trace zero is special unitary.* -/
 theorem exp_mem_specialUnitaryGroup_of_conjTranspose_eq_neg_of_trace_eq_zero
     {A : Matrix n n 𝕜} (hA : Aᴴ = -A) (htrace : A.trace = 0) :
     exp A ∈ specialUnitaryGroup n 𝕜 :=
@@ -69,10 +75,10 @@ theorem exp_mem_specialUnitaryGroup_of_conjTranspose_eq_neg_of_trace_eq_zero
         (skewAdjoint.mem_iff.mpr ((star_eq_conjTranspose A).trans hA)),
       det_exp_eq_one_of_mem_sl A (LieAlgebra.SpecialLinear.mem_sl_iff.mpr htrace)⟩
 
-/-- **A matrix generates a one-parameter subgroup of the special unitary group exactly when it is
-skew-Hermitian with vanishing trace.** The left-hand side is the condition defining the Lie
+/-- *A matrix generates a one-parameter subgroup of the special unitary group exactly when it is
+skew-Hermitian with vanishing trace.* The left-hand side is the condition defining the Lie
 algebra of a subgroup through the exponential, so this is the matrix form of "the Lie algebra of
-`SU(n)` is the traceless skew-Hermitian matrices". -/
+$`\operatorname{SU}(n)` is the traceless skew-Hermitian matrices". -/
 @[simp]
 theorem forall_exp_smul_mem_specialUnitaryGroup_iff_conjTranspose_eq_neg_and_trace_eq_zero
     (A : Matrix n n 𝕜) :

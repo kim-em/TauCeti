@@ -8,38 +8,42 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.BalancedProduct
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Topology.Instances.RealVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fibre scaling on the associated bundle `G ×_K V`
+# Fibre scaling on the associated bundle $`G \times_K V`
 
-Let `K` be a closed subgroup of a finite-dimensional real Lie group `G`, acting smoothly and
-linearly on a finite-dimensional real vector space `V`. The balanced product `G ×_K V`
-(`TauCeti.BalancedProduct.rightTranslationChartedSpace`) is the vector bundle over `G ⧸ K`
-associated to `V`, and its fibres can be scaled: for a real `t`, the map
+Let $`K` be a closed subgroup of a finite-dimensional real Lie group $`G`, acting smoothly and
+linearly on a finite-dimensional real vector space $`V`. The balanced product $`G \times_K V`
+({name}`TauCeti.BalancedProduct.rightTranslationChartedSpace`) is the vector bundle over $`G / K`
+associated to $`V`, and its fibres can be scaled: for a real $`t`, the map
 
-`[g, v] ↦ [g, t • v]` (`TauCeti.BalancedProduct.fiberScaling`)
+$`[g, v] \mapsto [g, t \cdot v]` ({forward}`TauCeti.BalancedProduct.fiberScaling`)
 
-is well defined because `K` acts linearly. It commutes with the action of `G`
-(`TauCeti.BalancedProduct.fiberScaling_smul`), it is the identity for `t = 1`
-(`TauCeti.BalancedProduct.fiberScaling_one`), scaling by `s` after `t` is scaling by `s * t`
-(`TauCeti.BalancedProduct.fiberScaling_fiberScaling`), it fixes the zero section `[g, 0]`
-(`TauCeti.BalancedProduct.fiberScaling_mk_zero`), and for `t = 0` it retracts `G ×_K V` onto the
-zero section, the orbit of `[1, 0]` (`TauCeti.BalancedProduct.exists_fiberScaling_zero_eq_smul`).
-It is jointly smooth in the point and in `t`
-(`TauCeti.BalancedProduct.contMDiff_fiberScaling_prod`), since it lifts along local sections of
-the submersion `G × V → G ×_K V` to `(g, v) ↦ (g, t • v)`.
+is well defined because $`K` acts linearly. It commutes with the action of $`G`
+({forward}`TauCeti.BalancedProduct.fiberScaling_smul`), it is the identity for $`t = 1`
+({forward}`TauCeti.BalancedProduct.fiberScaling_one`), scaling by $`s` after $`t` is scaling by
+$`s \cdot t` ({forward}`TauCeti.BalancedProduct.fiberScaling_fiberScaling`), it fixes the zero
+section $`[g, 0]` ({forward}`TauCeti.BalancedProduct.fiberScaling_mk_zero`), and for $`t = 0` it
+retracts $`G \times_K V` onto the zero section, the orbit of $`[1, 0]`
+({forward}`TauCeti.BalancedProduct.exists_fiberScaling_zero_eq_smul`). It is jointly smooth in the
+point and in $`t` ({forward}`TauCeti.BalancedProduct.contMDiff_fiberScaling_prod`), since it lifts
+along local sections of the submersion $`G \times V \to G \times_K V` to
+$`(g, v) \mapsto (g, t \cdot v)`.
 
-So `t ↦ fiberScaling t`, `t ∈ [0, 1]`, is a smooth `G`-equivariant homotopy from the retraction onto
-the zero section to the identity, which fixes the zero section at all times. Its homotopy operator
-turns closed forms vanishing along the zero section into primitives, as in the relative Poincaré
-lemma, and since the homotopy is equivariant these primitives are invariant under `G`, even when
-`G` is not compact and no averaging is available.
+So $`t \mapsto` {forward}`TauCeti.BalancedProduct.fiberScaling` $`t`, $`t \in [0, 1]`, is a smooth
+$`G`-equivariant homotopy from the retraction onto the zero section to the identity, which fixes the
+zero section at all times. Its homotopy operator turns closed forms vanishing along the zero section
+into primitives, as in the relative Poincaré lemma, and since the homotopy is equivariant these
+primitives are invariant under $`G`, even when $`G` is not compact and no averaging is available.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, §6.2 (the relative Poincaré lemma by fibre scaling).
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, §2.
 -/
 
@@ -56,51 +60,51 @@ variable {G : Type*} [Group G] {K : Subgroup G} {V : Type*} [NormedAddCommGroup 
   [NormedSpace ℝ V] [DistribMulAction K V] [ContinuousConstSMul K V]
 
 variable (K) in
-/-- **Fibre scaling** of the associated bundle `G ×_K V`: the map `[g, v] ↦ [g, t • v]`, well
-defined because `K` acts linearly on `V`. -/
+/-- *Fibre scaling* of the associated bundle $`G \times_K V`: the map
+$`[g, v] \mapsto [g, t \cdot v]`, well defined because {lean}`K` acts linearly on {lean}`V`. -/
 def fiberScaling (t : ℝ) : BalancedProduct K K.RightTranslation V →
     BalancedProduct K K.RightTranslation V :=
   mapRight (fun v : V ↦ t • v) fun k v ↦
     ((ContinuousConstSMul.smulCommClass_real K V).smul_comm k t v).symm
 
-/-- Fibre scaling sends `[g, v]` to `[g, t • v]`. -/
+/-- Fibre scaling sends $`[g, v]` to $`[g, t \cdot v]`. -/
 @[simp]
 theorem fiberScaling_mk (t : ℝ) (g : K.RightTranslation) (v : V) :
     fiberScaling K t (mk K g v) = mk K g (t • v) :=
   mapRight_mk _ _ g v
 
-/-- Fibre scaling by `1` is the identity. -/
+/-- Fibre scaling by $`1` is the identity. -/
 @[simp]
 theorem fiberScaling_one : fiberScaling K 1 = (id : BalancedProduct K K.RightTranslation V → _) :=
   funext fun y ↦ y.induction_on_toRightTranslation fun g v ↦ by simp
 
-/-- Fibre scaling commutes with the action of `G` by left multiplication. -/
+/-- Fibre scaling commutes with the action of {lean}`G` by left multiplication. -/
 @[simp]
 theorem fiberScaling_smul (t : ℝ) (k : G) (y : BalancedProduct K K.RightTranslation V) :
     fiberScaling K t (k • y) = k • fiberScaling K t y :=
   y.induction_on_toRightTranslation fun g v ↦ by simp
 
-/-- Fibre scaling by `s` after fibre scaling by `t` is fibre scaling by `s * t`. -/
+/-- Fibre scaling by {lean}`s` after fibre scaling by {lean}`t` is fibre scaling by $`s \cdot t`. -/
 @[simp]
 theorem fiberScaling_fiberScaling (s t : ℝ) (y : BalancedProduct K K.RightTranslation V) :
     fiberScaling K s (fiberScaling K t y) = fiberScaling K (s * t) y :=
   y.induction_on_toRightTranslation fun g v ↦ by simp [mul_smul]
 
-/-- Fibre scaling fixes the zero section: `[g, 0]` is sent to itself. -/
+/-- Fibre scaling fixes the zero section: $`[g, 0]` is sent to itself. -/
 theorem fiberScaling_mk_zero (t : ℝ) (g : K.RightTranslation) :
     fiberScaling K t (mk K g (0 : V)) = mk K g 0 := by
   simp
 
-/-- **Fibre scaling by `0` is a retraction onto the zero section**: it sends every point of
-`G ×_K V` into the orbit of `[1, 0]` under `G`. -/
+/-- *Fibre scaling by $`0` is a retraction onto the zero section*: it sends every point of
+$`G \times_K V` into the orbit of $`[1, 0]` under {lean}`G`. -/
 theorem exists_fiberScaling_zero_eq_smul (y : BalancedProduct K K.RightTranslation V) :
     ∃ g : G, fiberScaling K 0 y = g • mk K (K.toRightTranslation 1) (0 : V) :=
   y.induction_on_toRightTranslation fun g v ↦ ⟨g, by simp⟩
 
-/-- **Neighbourhoods of `[1, 0]` stable under fibre scaling.** Every neighbourhood `U` of
-`[1, 0]` in `G ×_K V` contains an open neighbourhood of `[1, 0]` that is mapped into itself by
-fibre scaling by every `t ∈ [0, 1]`: the image of `O × B` for a neighbourhood `O` of `1` in `G`
-and a ball `B` about `0` in `V`. -/
+/-- *Neighbourhoods of $`[1, 0]` stable under fibre scaling.* Every neighbourhood {lean}`U` of
+$`[1, 0]` in $`G \times_K V` contains an open neighbourhood of $`[1, 0]` that is mapped into itself
+by fibre scaling by every $`t \in [0, 1]`: the image of $`O \times B` for a neighbourhood $`O` of
+$`1` in {lean}`G` and a ball $`B` about $`0` in {lean}`V`. -/
 theorem exists_isOpen_subset_fiberScaling_mem [TopologicalSpace G] [IsTopologicalGroup G]
     {U : Set (BalancedProduct K K.RightTranslation V)}
     (hU : U ∈ nhds (mk K (K.toRightTranslation 1) (0 : V))) :
@@ -133,8 +137,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [ChartedSpace F K] [LieGroup 𝓘(ℝ, F) ∞ K] [ContMDiffSMul 𝓘(ℝ, F) I ∞ K G]
   [ContMDiffSMul 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ K V]
 
-/-- **Fibre scaling is jointly smooth** in the point of `G ×_K V` and the scale `t`. Through a
-local section `s` of the submersion `G × V → G ×_K V` it reads `y ↦ [(s y).1, t • (s y).2]`. -/
+/-- *Fibre scaling is jointly smooth* in the point of $`G \times_K V` and the scale $`t`. Through a
+local section $`s` of the submersion $`G \times V \to G \times_K V` it reads
+$`y \mapsto [(s(y))_1, t \cdot (s(y))_2]`. -/
 theorem contMDiff_fiberScaling_prod :
     letI := rightTranslationChartedSpace K V I 𝓘(ℝ, V) F
     ContMDiff (𝓘(ℝ, ProperSMul.QuotientModelSpace F (E × V)).prod 𝓘(ℝ, ℝ))

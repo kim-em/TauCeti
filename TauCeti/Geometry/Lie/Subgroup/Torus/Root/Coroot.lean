@@ -13,63 +13,78 @@ import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.RankOne
 import TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of coroots and the Cartan integers of torus characters
 
-Let `T` be a maximal torus of a compact Lie group `G`, with Lie algebra `𝔱 ⊆ 𝔤`, and let `B` be a
-symmetric positive definite invariant form on `𝔤`. For a nonzero real root plane of `𝔱` with
-nonzero root `α`, the **coroot** `α^∨ ∈ 𝔱` is the element with `α(α^∨) = 2` that is `B`-orthogonal
-to `ker α`, so `α^∨ = 2 a / B(a, a)` for the `B`-dual `a ∈ 𝔱` of `α`. This file proves the
-integral normalization of these data, with the circle period `2π` of `Circle.exp t = e^{it}`. Call
-`ℓ ∈ 𝔱*` *integral* when `ℓ(X) ∈ 2πℤ` whenever `exp X = 1`, and call `X ∈ 𝔱` an *integral
-cocharacter* when `exp(2π X) = 1`, that is, when `X` lies in the period lattice
-`Λ_ℤ = (2π)⁻¹ ker(exp)`.
+Let $`T` be a maximal torus of a compact Lie group $`G`, with Lie algebra
+$`\mathfrak{t} \subseteq \mathfrak{g}`, and let $`B` be a symmetric positive definite invariant form
+on $`\mathfrak{g}`. For a nonzero real root plane of $`\mathfrak{t}` with nonzero root $`\alpha`,
+the *coroot* $`\alpha^\vee \in \mathfrak{t}` is the element with $`\alpha(\alpha^\vee) = 2` that is
+$`B`-orthogonal to $`\ker \alpha`, so $`\alpha^\vee = 2 a / B(a, a)` for the $`B`-dual
+$`a \in \mathfrak{t}` of $`\alpha`. This file proves the integral normalization of these data, with
+the circle period $`2\pi` of {name}`Circle.exp`, $`t \mapsto e^{it}`. Call
+$`\mathcal{l} \in \mathfrak{t}^*` _integral_ when $`\ell(X) \in 2\pi\mathbb{Z}` whenever
+$`\exp X = 1`, and call $`X \in \mathfrak{t}` an *integral cocharacter* when $`\exp(2\pi X) = 1`,
+that is, when $`X` lies in the period lattice $`\Lambda_{\mathbb{Z}} = (2\pi)^{-1} \ker(\exp)`.
 
-* **The coroot is an integral cocharacter**: `exp_G(2π α^∨) = 1`
-  (`TauCeti.Lie.IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`). The rank-one
-  homomorphism `φ_α : SU(2) → G` of the root has differential sending `diag(i, -i)` to `α^∨`
-  (`TauCeti.IsRootPlane.exists_contMDiffMonoidMorphism`), so it sends `diag(e^{is}, e^{-is})` to
-  `exp_G(s α^∨)` (`ContMDiffMonoidMorphism.map_torusExp`), and `diag(e^{2πi}, e^{-2πi}) = 1`
-  (`ContMDiffMonoidMorphism.lieExp_two_pi_smul_lieMap_torusGenerator`).
-* **The differential of a character is integral.** If `χ : T → S¹` satisfies
-  `χ (exp X) = e^{i ℓ(X)}` for `X ∈ 𝔱`, that is `dχ = i ℓ`, then `ℓ` is integral
-  (`TauCeti.Lie.exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp`). The roots are
-  integral in this sense (`TauCeti.IsRootPlane.exists_apply_eq_intCast_mul_of_lieExp_eq_one`).
-* **Integral functionals pair integrally with integral cocharacters**
-  (`TauCeti.Lie.exists_apply_eq_intCast_of_lieExp_two_pi_smul_eq_one`). So the pairing `ℓ(α^∨)`
-  of the real differential of every character of `T` with every coroot is an integer. In terms of
-  `B` this is the integrality of the Cartan integer `2 B(a, l) / B(a, a)`, where `l` is the
-  `B`-dual of `ℓ` (`TauCeti.Lie.IsMaximalTorus.exists_int_two_mul_apply_eq_mul_of_isRootPlane`).
-  For the root `β` of another root plane, `β(α^∨)` is the usual Cartan integer.
-* **The root reflection preserves both lattices.** The reflection `s_α X = X - α(X) α^∨` of `𝔱`,
-  by which the Weyl group element of the root acts
-  (`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`), maps the period
-  lattice to itself (`TauCeti.Lie.lieExp_two_pi_smul_reflection_eq_one`), and its transpose
-  `ℓ ↦ ℓ ∘ s_α = ℓ - ℓ(α^∨) α` maps integral functionals to integral functionals
-  (`TauCeti.Lie.exists_apply_reflection_eq_intCast_mul_of_lieExp_eq_one`). Both statements are
-  proved for any integral `α` and integral cocharacter `c` with `α(c) = 2`, which the root and its
-  coroot are.
+* *The coroot is an integral cocharacter*: $`\exp_G(2\pi \alpha^\vee) = 1`
+  ({forward}`TauCeti.Lie.IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`). The rank-one
+  homomorphism $`\varphi_{\alpha} : \operatorname{SU}(2) \to G` of the root has differential sending
+  $`\operatorname{diag}(i, -i)` to $`\alpha^\vee`
+  ({name}`TauCeti.IsRootPlane.exists_contMDiffMonoidMorphism`), so it sends
+  $`\operatorname{diag}(e^{is}, e^{-is})` to $`\exp_G(s \alpha^\vee)`
+  ({name}`ContMDiffMonoidMorphism.map_torusExp`), and
+  $`\operatorname{diag}(e^{2\pi i}, e^{-2\pi i}) = 1`
+  ({name}`ContMDiffMonoidMorphism.lieExp_two_pi_smul_lieMap_torusGenerator`).
+* *The differential of a character is integral.* If $`\chi : T \to S^1` satisfies
+  $`\chi(\exp X) = e^{i \ell(X)}` for $`X \in \mathfrak{t}`, that is $`d\chi = i \ell`, then
+  $`\mathcal{l}` is integral
+  ({forward}`TauCeti.Lie.exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp`). The roots are
+  integral in this sense
+  ({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Character")}`TauCeti.IsRootPlane.exists_apply_eq_intCast_mul_of_lieExp_eq_one`).
+* *Integral functionals pair integrally with integral cocharacters*
+  ({forward}`TauCeti.Lie.exists_apply_eq_intCast_of_lieExp_two_pi_smul_eq_one`). So the pairing
+  $`\ell(\alpha^\vee)` of the real differential of every character of $`T` with every coroot is an
+  integer. In terms of $`B` this is the integrality of the Cartan integer $`2 B(a, l) / B(a, a)`,
+  where $`l` is the $`B`-dual of $`\mathcal{l}`
+  ({forward}`TauCeti.Lie.IsMaximalTorus.exists_int_two_mul_apply_eq_mul_of_isRootPlane`). For the
+  root $`\beta` of another root plane, $`\beta(\alpha^\vee)` is the usual Cartan integer.
+* *The root reflection preserves both lattices.* The reflection
+  $`s_{\alpha} X = X - \alpha(X) \alpha^\vee` of $`\mathfrak{t}`, by which the Weyl group element of
+  the root acts
+  ({name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Reflection")}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`),
+  maps the period lattice to itself ({forward}`TauCeti.Lie.lieExp_two_pi_smul_reflection_eq_one`),
+  and its transpose $`\ell \mapsto \ell \circ s_{\alpha} = \ell - \ell(\alpha^\vee) \alpha` maps
+  integral functionals to integral functionals
+  ({forward}`TauCeti.Lie.exists_apply_reflection_eq_intCast_mul_of_lieExp_eq_one`). Both statements
+  are proved for any integral $`\alpha` and integral cocharacter $`c` with $`\alpha(c) = 2`, which
+  the root and its coroot are.
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`: `exp_G(2π α^∨) = 1`.
-* `TauCeti.Lie.exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp`: the differential of a
-  character is integral.
-* `TauCeti.Lie.exists_apply_eq_intCast_of_lieExp_two_pi_smul_eq_one`: an integral functional
-  takes integer values on integral cocharacters.
-* `TauCeti.Lie.IsMaximalTorus.exists_int_two_mul_apply_eq_mul_of_isRootPlane`: the Cartan integer
-  `2 B(a, l) / B(a, a)` of an integral functional is an integer.
-* `TauCeti.Lie.lieExp_two_pi_smul_reflection_eq_one`,
-  `TauCeti.Lie.exists_apply_reflection_eq_intCast_mul_of_lieExp_eq_one`: the reflection along an
-  integral cocharacter preserves the period lattice and the integral functionals.
+* {forward}`TauCeti.Lie.IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`:
+  $`\exp_G(2\pi \alpha^\vee) = 1`.
+* {forward}`TauCeti.Lie.exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp`: the differential
+  of a character is integral.
+* {forward}`TauCeti.Lie.exists_apply_eq_intCast_of_lieExp_two_pi_smul_eq_one`: an integral
+  functional takes integer values on integral cocharacters.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_int_two_mul_apply_eq_mul_of_isRootPlane`: the Cartan
+  integer $`2 B(a, l) / B(a, a)` of an integral functional is an integer.
+* {forward}`TauCeti.Lie.lieExp_two_pi_smul_reflection_eq_one`,
+  {forward}`TauCeti.Lie.exists_apply_reflection_eq_intCast_mul_of_lieExp_eq_one`: the reflection
+  along an integral cocharacter preserves the period lattice and the integral functionals.
 
 ## References
 
-* B. Conrad and C. Landesman, *Compact Lie Groups*, Appendix R, Proposition R.2.1 and its proof
+* B. Conrad and C. Landesman, _Compact Lie Groups_, Appendix R, Proposition R.2.1 and its proof
   (integrality of coroots and of the pairing of characters with coroots).
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
-  Mathematics 98, Springer, 1985, Chapter V, § 2 (the subgroups `SU(2)` attached to the roots).
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
+  Mathematics 98, Springer, 1985, Chapter V, § 2 (the subgroups $`\operatorname{SU}(2)` attached to
+  the roots).
 -/
 
 public section
@@ -94,10 +109,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **The differential of a character is integral on the kernel of the exponential.** Let `T` be a
-closed subgroup of `G` and `χ : T → S¹` a map with `χ 1 = 1` whose real differential is `ℓ`, that
-is `χ (exp X) = e^{i ℓ(X)}` for every `X` in the Lie algebra of `T`. Then `ℓ(X) ∈ 2πℤ` whenever
-`exp X = 1`. -/
+/-- *The differential of a character is integral on the kernel of the exponential.* Let {lean}`T` be
+a closed subgroup of {lean}`G` and $`\chi : T \to S^1` a map with {lean}`χ 1 = 1` whose real
+differential is {lean}`ℓ`, that is $`\chi(\exp X) = e^{i \ell(X)}` for every {lean}`X` in the Lie
+algebra of {lean}`T`. Then $`\ell(X) \in 2\pi\mathbb{Z}` whenever $`\exp X = 1`. -/
 theorem exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp {T : Subgroup G}
     (hT : IsClosed (T : Set G)) {F : Type*} [FunLike F T Circle] [OneHomClass F T Circle] (χ : F)
     {ℓ : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
@@ -114,10 +129,10 @@ theorem exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp {T : Subgroup G
 
 variable {t : Submodule ℝ (LeftInvariantDerivation I G)} {α ℓ : Dual ℝ t} {c : t}
 
-/-- **Integral functionals pair integrally with integral cocharacters.** Let `ℓ ∈ t*` take values
-in `2πℤ` on the kernel of the exponential, as the real differential of a character does
-(`exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp`), and let `c ∈ t` satisfy
-`exp(2π c) = 1`. Then `ℓ(c)` is an integer. -/
+/-- *Integral functionals pair integrally with integral cocharacters.* Let $`\mathcal{l} \in t^*`
+take values in $`2\pi\mathbb{Z}` on the kernel of the exponential, as the real differential of a
+character does ({name}`exists_apply_eq_intCast_mul_of_apply_lieExp_eq_circleExp`), and let
+$`c \in t` satisfy $`\exp(2\pi c) = 1`. Then $`\mathcal{l}(c)` is an integer. -/
 theorem exists_apply_eq_intCast_of_lieExp_two_pi_smul_eq_one
     (hℓ : ∀ X : t, lieExp (I := I) (X : LeftInvariantDerivation I G) = 1 →
       ∃ n : ℤ, ℓ X = n * (2 * π))
@@ -128,12 +143,14 @@ theorem exists_apply_eq_intCast_of_lieExp_two_pi_smul_eq_one
   rw [map_smul, smul_eq_mul] at hn
   linear_combination hn
 
-/-- **A reflection along an integral cocharacter preserves the integral functionals.** Let
-`α, ℓ ∈ t*` take values in `2πℤ` on the kernel of the exponential, and let `c ∈ t` satisfy
-`α(c) = 2` and `exp(2π c) = 1`. Then `ℓ ∘ s = ℓ - ℓ(c) α`, the transform of `ℓ` under the
-reflection `s X = X - α(X) c`, also takes values in `2πℤ` on the kernel of the exponential. For a
-root `α` of a maximal torus and its coroot `c = α^∨`
-(`IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`), `s` is the root reflection. -/
+/-- *A reflection along an integral cocharacter preserves the integral functionals.* Let
+$`\alpha, \mathcal{l} \in t^*` take values in $`2\pi\mathbb{Z}` on the kernel of the exponential,
+and let $`c \in t` satisfy $`\alpha(c) = 2` and $`\exp(2\pi c) = 1`. Then
+$`\mathcal{l} \circ s = \mathcal{l} - \mathcal{l}(c) \alpha`, the transform of {lean}`ℓ` under the
+reflection $`s X = X - \alpha(X) c`, also takes values in $`2\pi\mathbb{Z}` on the kernel of the
+exponential. For a root {lean}`α` of a maximal torus and its coroot $`c = \alpha^\vee`
+({forward}`IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`), $`s` is the root reflection.
+-/
 theorem exists_apply_reflection_eq_intCast_mul_of_lieExp_eq_one
     (hα : ∀ X : t, lieExp (I := I) (X : LeftInvariantDerivation I G) = 1 →
       ∃ n : ℤ, α X = n * (2 * π))
@@ -150,12 +167,13 @@ theorem exists_apply_reflection_eq_intCast_mul_of_lieExp_eq_one
   push_cast
   ring
 
-/-- **A reflection along an integral cocharacter preserves the period lattice.** Let `T` be a
-commutative subgroup with Lie algebra `𝔱`, let `α ∈ 𝔱*` take values in `2πℤ` on the kernel of the
-exponential, and let `c ∈ 𝔱` satisfy `α(c) = 2` and `exp(2π c) = 1`. If `X ∈ 𝔱` satisfies
-`exp(2π X) = 1`, then so does its reflection `s X = X - α(X) c`. For a root `α` of a maximal torus
-and its coroot `c = α^∨` (`IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`), `s` is the
-root reflection. -/
+/-- *A reflection along an integral cocharacter preserves the period lattice.* Let {lean}`T` be a
+commutative subgroup with Lie algebra $`\mathfrak{t}`, let $`\alpha \in \mathfrak{t}^*` take values
+in $`2\pi\mathbb{Z}` on the kernel of the exponential, and let $`c \in \mathfrak{t}` satisfy
+$`\alpha(c) = 2` and $`\exp(2\pi c) = 1`. If $`X \in \mathfrak{t}` satisfies $`\exp(2\pi X) = 1`,
+then so does its reflection $`s X = X - \alpha(X) c`. For a root {lean}`α` of a maximal torus and
+its coroot $`c = \alpha^\vee` ({forward}`IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`),
+$`s` is the root reflection. -/
 theorem lieExp_two_pi_smul_reflection_eq_one {T : Subgroup G} [IsMulCommutative T]
     {α : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
     {c : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
@@ -200,10 +218,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **The coroot is an integral cocharacter.** Let `T` be a maximal torus of a compact Lie group
-with Lie algebra `𝔱`, let `B` be a symmetric positive definite invariant form on `𝔤`, and let `V` be
-a nonzero real root plane of `𝔱` with nonzero root `α`. The coroot `α^∨ ∈ 𝔱`, the element with
-`α(α^∨) = 2` that is `B`-orthogonal to `ker α`, satisfies `exp_G(2π α^∨) = 1`. -/
+/-- *The coroot is an integral cocharacter.* Let {lean}`T` be a maximal torus of a compact Lie group
+with Lie algebra $`\mathfrak{t}`, let {lean}`B` be a symmetric positive definite invariant form on
+$`\mathfrak{g}`, and let {lean}`V` be a nonzero real root plane of $`\mathfrak{t}` with nonzero root
+{lean}`α`. The coroot $`\alpha^\vee \in \mathfrak{t}`, the element with $`\alpha(\alpha^\vee) = 2`
+that is {lean}`B`-orthogonal to $`\ker \alpha`, satisfies $`\exp_G(2\pi \alpha^\vee) = 1`. -/
 theorem IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane (hT : IsMaximalTorus T)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
     (hB : B.lieInvariant (LeftInvariantDerivation I G))
@@ -223,11 +242,12 @@ theorem IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane (hT : IsMaximalT
       (hφα.trans hc.symm) hφB hcB
   exact φ.lieExp_two_pi_smul_lieMap_torusGenerator
 
-/-- **The Cartan integer of an integral functional.** In the setting of
-`IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`, let `a, l ∈ 𝔱` be the `B`-duals of the
-root `α` and of a functional `ℓ ∈ 𝔱*` taking values in `2πℤ` on the kernel of the exponential, for
-instance the real differential of a character of `T`. Then `2 B(a, l) / B(a, a)`, the pairing
-`ℓ(α^∨)`, is an integer. -/
+/-- *The Cartan integer of an integral functional.* In the setting of
+{name}`IsMaximalTorus.lieExp_two_pi_smul_eq_one_of_isRootPlane`, let $`a, l \in \mathfrak{t}` be the
+{lean}`B`-duals of the root {lean}`α` and of a functional $`\mathcal{l} \in \mathfrak{t}^*` taking
+values in $`2\pi\mathbb{Z}` on the kernel of the exponential, for instance the real differential of
+a character of {lean}`T`. Then $`2 B(a, l) / B(a, a)`, the pairing $`\ell(\alpha^\vee)`, is an
+integer. -/
 theorem IsMaximalTorus.exists_int_two_mul_apply_eq_mul_of_isRootPlane (hT : IsMaximalTorus T)
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
     (hB : B.lieInvariant (LeftInvariantDerivation I G))

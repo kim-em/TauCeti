@@ -10,23 +10,28 @@ public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Boundary
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Collar
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar collar of the closed unit ball
 
-The closed unit ball of a real inner product space `E` of dimension `n + 1` is a manifold with
-boundary whose boundary is the unit sphere (`TauCeti.boundary_closedBall`). This file builds its
-*polar collar* `TauCeti.SmoothCollar.closedBall`, the smooth collar
+The closed unit ball of a real inner product space $`E` of dimension $`n + 1` is a manifold with
+boundary whose boundary is the unit sphere ({name}`TauCeti.boundary_closedBall`). This file builds
+its _polar collar_ {forward}`TauCeti.SmoothCollar.closedBall`, the smooth collar
 
-`(x, t) ↦ (1 - t) x`, for `x` in the boundary sphere and `t ∈ [0, 1)`.
+$`(x, t) \mapsto (1 - t) x`, for $`x` in the boundary sphere and $`t \in [0, 1)`.
 
-Its image is the punctured closed ball `0 < ‖z‖ ≤ 1`, open in the ball
-(`TauCeti.SmoothCollar.range_closedBall`, `TauCeti.SmoothCollar.opensRange_closedBall`), and its
-inverse there is `z ↦ (z / ‖z‖, 1 - ‖z‖)`
-(`TauCeti.SmoothCollar.coe_diffeomorphOpensRange_closedBall_symm_apply_fst`,
-`TauCeti.SmoothCollar.diffeomorphOpensRange_closedBall_symm_apply_snd_coe_apply`).
-For the closed unit disc of `ℂ` this is the polar collar `(θ, t) ↦ (1 - t) e^{iθ}`
-(`TauCeti.SmoothCollar.exists_closedBall_complex_apply_eq_mul_exp`).
+Its image is the punctured closed ball $`0 < \|z\| \le 1`, open in the ball
+({forward}`TauCeti.SmoothCollar.range_closedBall`,
+{forward}`TauCeti.SmoothCollar.opensRange_closedBall`), and its inverse there is
+$`z \mapsto (z / \|z\|, 1 - \|z\|)`
+({forward}`TauCeti.SmoothCollar.coe_diffeomorphOpensRange_closedBall_symm_apply_fst`,
+{forward}`TauCeti.SmoothCollar.diffeomorphOpensRange_closedBall_symm_apply_snd_coe_apply`). For the
+closed unit disc of $`\mathbb{C}` this is the polar collar
+$`(\theta, t) \mapsto (1 - t) e^{i\theta}`
+({forward}`TauCeti.SmoothCollar.exists_closedBall_complex_apply_eq_mul_exp`).
 -/
 
 public section
@@ -46,15 +51,15 @@ variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 local notation "B" => ModelWithCorners.boundary (I := 𝓡∂ (n + 1)) (closedBall (0 : E) 1)
 local notation "D" => normalIioOpens 1
 
-/-- The normal coordinate `t ∈ [0, 1)` of a point of `normalIioOpens 1`. -/
+/-- The normal coordinate $`t \in [0, 1)` of a point of {lean}`normalIioOpens 1`. -/
 private theorem normal_mem_Ico (t : D) : (t : EuclideanHalfSpace 1).val 0 ∈ Ico (0 : ℝ) 1 :=
   ⟨(t : EuclideanHalfSpace 1).property, mem_normalIioOpens.1 t.property⟩
 
-/-- The radial factor `1 - t` of a point of `normalIioOpens 1` is positive. -/
+/-- The radial factor $`1 - t` of a point of {lean}`normalIioOpens 1` is positive. -/
 private theorem one_sub_normal_pos (t : D) : 0 < 1 - (t : EuclideanHalfSpace 1).val 0 :=
   sub_pos.2 (normal_mem_Ico t).2
 
-/-- The point `(1 - t) x` has norm `1 - t`. -/
+/-- The point $`(1 - t) x` has norm $`1 - t`. -/
 private theorem norm_sub_smul_boundary (x : B) (t : D) :
     ‖(1 - (t : EuclideanHalfSpace 1).val 0) • ((x : closedBall (0 : E) 1) : E)‖ =
       1 - (t : EuclideanHalfSpace 1).val 0 := by
@@ -67,18 +72,18 @@ private theorem polar_mem_closedBall (x : B) (t : D) :
   rw [mem_closedBall_zero_iff, norm_sub_smul_boundary]
   linarith [(normal_mem_Ico t).1]
 
-/-- The underlying map of the polar collar of the closed unit ball: `(x, t) ↦ (1 - t) x`. -/
+/-- The underlying map of the polar collar of the closed unit ball: $`(x, t) \mapsto (1 - t) x`. -/
 private def closedBallCollarFun (p : B × D) : closedBall (0 : E) 1 :=
   ⟨(1 - (p.2 : EuclideanHalfSpace 1).val 0) • ((p.1 : closedBall (0 : E) 1) : E),
     polar_mem_closedBall p.1 p.2⟩
 
-/-- The polar collar reads as `(1 - t) x` in `E`. -/
+/-- The polar collar reads as $`(1 - t) x` in {lean}`E`. -/
 private theorem coe_closedBallCollarFun (p : B × D) :
     (closedBallCollarFun p : E) =
       (1 - (p.2 : EuclideanHalfSpace 1).val 0) • ((p.1 : closedBall (0 : E) 1) : E) :=
   (rfl)
 
-/-- The polar collar has norm `1 - t`. -/
+/-- The polar collar has norm $`1 - t`. -/
 private theorem norm_closedBallCollarFun (p : B × D) :
     ‖(closedBallCollarFun p : E)‖ = 1 - (p.2 : EuclideanHalfSpace 1).val 0 :=
   norm_sub_smul_boundary p.1 p.2
@@ -110,35 +115,36 @@ private theorem contMDiff_closedBallCollarFun {k : ℕ∞ω} :
       (fun p : B × D ↦ (p.2 : EuclideanHalfSpace 1).val 0) := ht.comp contMDiff_snd
   exact contMDiff_iff_comp_subtypeVal_closedBall.2 ((contMDiff_const.sub htp).smul hxp)
 
-/-! ### The inverse on the punctured ball -/
+/-! ## The inverse on the punctured ball -/
 
 omit [InnerProductSpace ℝ E] [Fact (finrank ℝ E = n + 1)] in
-/-- The radial coordinate `1 - ‖z‖` of a nonzero point of the closed ball lies in `[0, 1)`. -/
+/-- The radial coordinate $`1 - \|z\|` of a nonzero point of the closed ball lies in $`[0, 1)`. -/
 private theorem normalRay_mem {z : closedBall (0 : E) 1} (hz : (z : E) ≠ 0) :
     normalRay (1 - ‖(z : E)‖) ∈ D := by
   rw [mem_normalIioOpens, normalRay_coe_apply]
   exact max_lt (by linarith [norm_pos_iff.2 hz]) one_pos
 
 open Classical in
-/-- The inverse of the polar collar on the punctured closed ball: `z ↦ (z / ‖z‖, 1 - ‖z‖)`. -/
+/-- The inverse of the polar collar on the punctured closed ball:
+$`z \mapsto (z / \|z\|, 1 - \|z\|)`. -/
 private def closedBallCollarInv (z : closedBall (0 : E) 1) : B × D :=
   if hz : (z : E) = 0 then (Classical.arbitrary B, normalIioOpensZero one_pos)
   else (sphereDiffeomorphBoundaryClosedBall (ballCollarInv z hz).1, ⟨_, normalRay_mem hz⟩)
 
-/-- Off the centre, the inverse is the sphere point of `TauCeti.ballCollarInv` and the normal
-ray at `1 - ‖z‖`. -/
+/-- Off the centre, the inverse is the sphere point of {name}`TauCeti.ballCollarInv` and the normal
+ray at $`1 - \|z\|`. -/
 private theorem closedBallCollarInv_of_ne_zero {z : closedBall (0 : E) 1} (hz : (z : E) ≠ 0) :
     closedBallCollarInv (n := n) z =
       (sphereDiffeomorphBoundaryClosedBall (ballCollarInv z hz).1, ⟨_, normalRay_mem hz⟩) :=
   dite_eq_right hz
 
-/-- The angular part of the inverse is `z / ‖z‖`. -/
+/-- The angular part of the inverse is $`z / \|z\|`. -/
 private theorem coe_closedBallCollarInv_fst {z : closedBall (0 : E) 1} (hz : (z : E) ≠ 0) :
     (((closedBallCollarInv (n := n) z).1 : closedBall (0 : E) 1) : E) = ‖(z : E)‖⁻¹ • (z : E) := by
   rw [closedBallCollarInv_of_ne_zero hz, sphereDiffeomorphBoundaryClosedBall_apply_coe,
     coe_ballCollarInv_fst]
 
-/-- The normal coordinate of the inverse is `1 - ‖z‖`. -/
+/-- The normal coordinate of the inverse is $`1 - \|z\|`. -/
 private theorem closedBallCollarInv_snd_apply_zero {z : closedBall (0 : E) 1} (hz : (z : E) ≠ 0) :
     ((closedBallCollarInv (n := n) z).2 : EuclideanHalfSpace 1).val 0 = 1 - ‖(z : E)‖ := by
   rw [closedBallCollarInv_of_ne_zero hz, normalRay_coe_apply]
@@ -220,15 +226,15 @@ private theorem closedBallCollarFun_zero (x : B) :
   simp [coe_closedBallCollarFun]
 
 variable (n E) in
-/-- The **polar collar** of the closed unit ball: the smooth collar `(x, t) ↦ (1 - t) x`, for `x`
-in the boundary sphere and `t ∈ [0, 1)`. -/
+/-- The *polar collar* of the closed unit ball: the smooth collar $`(x, t) \mapsto (1 - t) x`, for
+$`x` in the boundary sphere and $`t \in [0, 1)`. -/
 def SmoothCollar.closedBall (k : ℕ∞ω) : SmoothCollar n k (Metric.closedBall (0 : E) 1) where
   toFun := closedBallCollarFun
   isLocalDiffeomorph' := isLocalDiffeomorph_closedBallCollarFun
   injective' := injective_closedBallCollarFun
   apply_zero' := closedBallCollarFun_zero
 
-/-- The polar collar of the closed unit ball is `(x, t) ↦ (1 - t) x`. -/
+/-- The polar collar of the closed unit ball is $`(x, t) \mapsto (1 - t) x`. -/
 @[simp]
 theorem SmoothCollar.coe_closedBall_apply {k : ℕ∞ω} (p : B × D) :
     (SmoothCollar.closedBall n E k p : E) =
@@ -236,7 +242,7 @@ theorem SmoothCollar.coe_closedBall_apply {k : ℕ∞ω} (p : B × D) :
   (rfl)
 
 /-- The image of the polar collar of the closed unit ball is the punctured closed ball
-`0 < ‖z‖ ≤ 1`, an open subset of the ball. -/
+$`0 < \|z\| \le 1`, an open subset of the ball. -/
 @[simp]
 theorem SmoothCollar.range_closedBall {k : ℕ∞ω} :
     range (SmoothCollar.closedBall n E k) = puncturedClosedBall E := by
@@ -253,12 +259,12 @@ theorem SmoothCollar.opensRange_closedBall {k : ℕ∞ω} :
     (SmoothCollar.closedBall n E k).opensRange = puncturedClosedBall E :=
   SetLike.coe_injective ((coe_opensRange _).trans range_closedBall)
 
-/-- The polar collar of the closed unit ball sends depth `t` to norm `1 - t`. -/
+/-- The polar collar of the closed unit ball sends depth $`t` to norm $`1 - t`. -/
 theorem SmoothCollar.norm_closedBall_apply {k : ℕ∞ω} (p : B × D) :
     ‖(SmoothCollar.closedBall n E k p : E)‖ = 1 - (p.2 : EuclideanHalfSpace 1).val 0 := by
   rw [SmoothCollar.coe_closedBall_apply, norm_sub_smul_boundary]
 
-/-- The inverse of the polar collar of the closed unit ball is `closedBallCollarInv`. -/
+/-- The inverse of the polar collar of the closed unit ball is {name}`closedBallCollarInv`. -/
 private theorem diffeomorphOpensRange_closedBall_symm {k : ℕ∞ω}
     (z : (SmoothCollar.closedBall n E k).opensRange) :
     (SmoothCollar.closedBall n E k).diffeomorphOpensRange.symm z = closedBallCollarInv z := by
@@ -277,8 +283,8 @@ private theorem coe_opensRange_closedBall_ne_zero {k : ℕ∞ω}
   rw [← mem_puncturedClosedBall, ← SmoothCollar.opensRange_closedBall (n := n) (k := k)]
   exact z.property
 
-/-- The inverse of the polar collar of the closed unit ball sends `z` to the boundary point
-`z / ‖z‖`. -/
+/-- The inverse of the polar collar of the closed unit ball sends {lean}`z` to the boundary point
+$`z / \|z\|`. -/
 @[simp]
 theorem SmoothCollar.coe_diffeomorphOpensRange_closedBall_symm_apply_fst {k : ℕ∞ω}
     (z : (SmoothCollar.closedBall n E k).opensRange) :
@@ -288,7 +294,8 @@ theorem SmoothCollar.coe_diffeomorphOpensRange_closedBall_symm_apply_fst {k : �
   rw [diffeomorphOpensRange_closedBall_symm,
     coe_closedBallCollarInv_fst (coe_opensRange_closedBall_ne_zero z)]
 
-/-- The inverse of the polar collar of the closed unit ball sends `z` to depth `1 - ‖z‖`. -/
+/-- The inverse of the polar collar of the closed unit ball sends {lean}`z` to depth $`1 - \|z\|`.
+-/
 @[simp]
 theorem SmoothCollar.diffeomorphOpensRange_closedBall_symm_apply_snd_coe_apply {k : ℕ∞ω}
     (z : (SmoothCollar.closedBall n E k).opensRange) :
@@ -303,9 +310,9 @@ section Disc
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- **The polar collar of the closed unit disc** is `(θ, t) ↦ (1 - t) e^{iθ}`: for every angle
-`θ` and depth `t ∈ [0, 1)`, the boundary point `e^{iθ}` at depth `t` is sent to
-`(1 - t) e^{iθ}`. -/
+/-- *The polar collar of the closed unit disc* is $`(\theta, t) \mapsto (1 - t) e^{i\theta}`: for
+every angle {lean}`θ` and depth $`t \in [0, 1)`, the boundary point $`e^{i\theta}` at depth
+{lean}`t` is sent to $`(1 - t) e^{i\theta}`. -/
 theorem SmoothCollar.exists_closedBall_complex_apply_eq_mul_exp {k : ℕ∞ω} (θ : ℝ) (t : D) :
     ∃ x : ModelWithCorners.boundary (I := 𝓡∂ (1 + 1)) (Metric.closedBall (0 : ℂ) 1),
       ((x : Metric.closedBall (0 : ℂ) 1) : ℂ) = Complex.exp (θ * Complex.I) ∧

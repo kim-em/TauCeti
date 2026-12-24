@@ -9,27 +9,32 @@ public import TauCeti.Geometry.Lie.Adjoint.Derivation
 public import TauCeti.Geometry.Lie.Adjoint.Smooth
 public import TauCeti.RepresentationTheory.Continuous.Transport
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group adjoint representation
 
-This file bundles the group adjoint `Ad` as a continuous representation on
+This file bundles the group adjoint {name}`TauCeti.Lie.Ad` as a continuous representation on
 left-invariant derivations. It transports operator-valued smoothness across the canonical
 isometric identification between left-invariant derivations and the tangent space at the identity,
 then derives joint smoothness of the action by evaluation.
 
 ## Main definitions
 
-* `TauCeti.Lie.continuousAdjointRepresentation`: the group adjoint as a continuous representation.
+* {forward}`TauCeti.Lie.continuousAdjointRepresentation`: the group adjoint as a continuous
+  representation.
 
 ## Main results
 
-* `TauCeti.Lie.contMDiff_Ad_apply`: the joint action `(g, X) ↦ Ad g X` is smooth.
-* `TauCeti.Lie.continuous_repr_Ad`: the coordinates of `Ad g Y` in a real basis of the Lie algebra
-  are continuous in `g`.
-* `TauCeti.Lie.continuous_continuousAdjointRepresentation_apply`: the joint action, read through
-  the adjoint representation, is continuous.
-* `TauCeti.Lie.contMDiff_continuousAdjointRepresentation`: the bounded-operator-valued
+* {forward}`TauCeti.Lie.contMDiff_Ad_apply`: the joint action
+  $`(g, X) \mapsto \operatorname{Ad}(g)(X)` is smooth.
+* {forward}`TauCeti.Lie.continuous_repr_Ad`: the coordinates of $`\operatorname{Ad}(g)(Y)` in a real
+  basis of the Lie algebra are continuous in $`g`.
+* {forward}`TauCeti.Lie.continuous_continuousAdjointRepresentation_apply`: the joint action, read
+  through the adjoint representation, is continuous.
+* {forward}`TauCeti.Lie.contMDiff_continuousAdjointRepresentation`: the bounded-operator-valued
   representation is smooth.
 
 -/
@@ -133,15 +138,16 @@ theorem contMDiff_Ad_apply :
   exact ((contMDiff_continuousAdjointRepresentation (I := I) (G := G)).comp
     contMDiff_fst).clm_apply contMDiff_snd
 
-/-- The coordinates of `Ad g Y` in a real basis of the Lie algebra are continuous in `g`. -/
+/-- The coordinates of $`\operatorname{Ad}(g)(Y)` in a real basis of the Lie algebra are continuous
+in $`g`. -/
 theorem continuous_repr_Ad {ι : Type*} (b : Module.Basis ι ℝ (LeftInvariantDerivation I G))
     (Y : LeftInvariantDerivation I G) (i : ι) :
     Continuous fun g : G ↦ b.repr (Ad (I := I) g Y) i :=
   (b.coord i).continuous_of_finiteDimensional.comp
     ((contMDiff_Ad_apply (I := I) (G := G)).continuous.comp (continuous_id.prodMk continuous_const))
 
-/-- The adjoint action `(g, X) ↦ Ad_g X`, read through the adjoint representation, is jointly
-continuous. -/
+/-- The adjoint action $`(g, X) \mapsto \operatorname{Ad}_g(X)`, read through the adjoint
+representation, is jointly continuous. -/
 theorem continuous_continuousAdjointRepresentation_apply :
     Continuous fun p : G × LeftInvariantDerivation I G ↦
       ContRepresentation.toRepresentation ℝ G _ (continuousAdjointRepresentation (I := I) (G := G))

@@ -10,44 +10,50 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import TauCeti.Geometry.Lie.Adjoint.Representation.Stabilizer
 import TauCeti.Geometry.Lie.Subgroup.OneParameter
 import TauCeti.Geometry.Lie.Subgroup.Torus.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected adjoint and coadjoint stabilizers of compact connected Lie groups
 
-Let `G` be a compact connected finite-dimensional real Lie group with Lie algebra `𝔤`. This file
-proves that the stabilizer `Z_G(ξ) = {g | Ad_g ξ = ξ}` of every `ξ ∈ 𝔤` under the adjoint
-representation is connected, and so is the stabilizer `G_ν = {g | Ad*_g ν = ν}` of every `ν ∈ 𝔤*`
-under the coadjoint representation. These are the isotropy groups of the adjoint and coadjoint
-orbits, which are therefore homogeneous spaces `G / Z_G(ξ)` and `G / G_ν` with connected isotropy.
+Let $`G` be a compact connected finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}`.
+This file proves that the stabilizer $`Z_G(\xi) = \{g \mid \operatorname{Ad}_g \xi = \xi\}` of every
+$`\xi \in \mathfrak{g}` under the adjoint representation is connected, and so is the stabilizer
+$`G_{\nu} = \{g \mid \operatorname{Ad}^*_g \nu = \nu\}` of every $`\nu \in \mathfrak{g}^*` under the
+coadjoint representation. These are the isotropy groups of the adjoint and coadjoint orbits, which
+are therefore homogeneous spaces $`G / Z_G(\xi)` and $`G / G_{\nu}` with connected isotropy.
 
-For any Lie group, `Z_G(ξ)` is the centralizer of the closure `T_ξ` of the one-parameter subgroup
-`t ↦ exp (t ξ)` (`TauCeti.Lie.closedOneParameterSubgroup`): an element commuting with every
-`exp (t ξ)` commutes with their closure, since centralizers are closed
-(`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer_closedOneParameterSubgroup`, in
-`TauCeti.Geometry.Lie.Adjoint.Representation.Stabilizer`). In a compact group `T_ξ` is a torus,
-and the centralizer of a torus in a compact connected Lie group is connected
-(`TauCeti.Lie.IsTorus.isConnected_centralizer`).
+For any Lie group, $`Z_G(\xi)` is the centralizer of the closure $`T_{\xi}` of the one-parameter
+subgroup $`t \mapsto \exp(t \xi)` ({name}`TauCeti.Lie.closedOneParameterSubgroup`): an element
+commuting with every $`\exp(t(\xi))` commutes with their closure, since centralizers are closed
+({name}`TauCeti.Lie.stabilizer_adjointRepresentation_eq_centralizer_closedOneParameterSubgroup`, in
+{module}`TauCeti.Geometry.Lie.Adjoint.Representation.Stabilizer`). In a compact group $`T_{\xi}` is
+a torus, and the centralizer of a torus in a compact connected Lie group is connected
+({name}`TauCeti.Lie.IsTorus.isConnected_centralizer`).
 
-For the coadjoint stabilizer, an `Ad`-invariant inner product `b` on `𝔤` identifies `𝔤` with `𝔤*`
-equivariantly, so that `G_ν` is the adjoint stabilizer of the element `X` with `ν = b(X, ·)`
-(`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`,
-`TauCeti.Lie.exists_stabilizer_coadjointRepresentation_eq`, both in
-`TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer`).
+For the coadjoint stabilizer, an {name}`TauCeti.Lie.Ad`-invariant inner product $`b` on
+$`\mathfrak{g}` identifies $`\mathfrak{g}` with $`\mathfrak{g}^*` equivariantly, so that $`G_{\nu}`
+is the adjoint stabilizer of the element $`X` with $`\nu = b(X, \cdot)`
+({name}`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`,
+{name}`TauCeti.Lie.exists_stabilizer_coadjointRepresentation_eq`, both in
+{module}`TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer`).
 
-Connectedness of `G` is needed: in `O(2)` the stabilizer of `0 ∈ 𝔰𝔬(2)` is all of `O(2)`. The
-statement is special to elements of the Lie algebra: in `SO(3)` the centralizer of the group
-element `diag(1, -1, -1)` is a copy of `O(2)`, which is disconnected.
+Connectedness of $`G` is needed: in $`O(2)` the stabilizer of $`0 \in \mathfrak{so}(2)` is all of
+$`O(2)`. The statement is special to elements of the Lie algebra: in $`\operatorname{SO}(3)` the
+centralizer of the group element $`\operatorname{diag}(1, -1, -1)` is a copy of $`O(2)`, which is
+disconnected.
 
 ## Main results
 
-* `TauCeti.Lie.isConnected_stabilizer_adjointRepresentation`: `Z_G(ξ)` is connected.
-* `TauCeti.Lie.isConnected_stabilizer_continuousAdjointRepresentation`: the same for the adjoint
-  stabilizer of a left-invariant derivation.
-* `TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`: `G_ν` is connected.
+* {forward}`TauCeti.Lie.isConnected_stabilizer_adjointRepresentation`: $`Z_G(\xi)` is connected.
+* {forward}`TauCeti.Lie.isConnected_stabilizer_continuousAdjointRepresentation`: the same for the
+  adjoint stabilizer of a left-invariant derivation.
+* {forward}`TauCeti.Lie.isConnected_stabilizer_coadjointRepresentation`: $`G_{\nu}` is connected.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 2.
 -/
 
@@ -69,8 +75,9 @@ attribute [local instance] ContMDiffMul.boundarylessManifold
 variable [CompactSpace G]
 
 omit [T2Space G] in
-/-- **Adjoint stabilizers are connected.** In a compact connected finite-dimensional real Lie
-group, the stabilizer `{g | Ad_g ξ = ξ}` of each `ξ` in the Lie algebra is connected. -/
+/-- *Adjoint stabilizers are connected.* In a compact connected finite-dimensional real Lie group,
+the stabilizer $`\{g \mid \operatorname{Ad}_g \xi = \xi\}` of each {lean}`ξ` in the Lie algebra is
+connected. -/
 theorem isConnected_stabilizer_adjointRepresentation [ConnectedSpace G]
     (ξ : GroupLieAlgebra I G) :
     IsConnected ((adjointRepresentation ℝ I G).stabilizer ξ : Set G) := by
@@ -79,9 +86,9 @@ theorem isConnected_stabilizer_adjointRepresentation [ConnectedSpace G]
   rw [stabilizer_adjointRepresentation_eq_centralizer_closedOneParameterSubgroup]
   exact (isTorus_closedOneParameterSubgroup ξ).isConnected_centralizer I
 
-/-- **Adjoint stabilizers of left-invariant derivations are connected.** In a compact connected
-finite-dimensional real Lie group, the stabilizer `{g | Ad_g Y = Y}` of each left-invariant
-derivation `Y` is connected. -/
+/-- *Adjoint stabilizers of left-invariant derivations are connected.* In a compact connected
+finite-dimensional real Lie group, the stabilizer $`\{g \mid \operatorname{Ad}_g Y = Y\}` of each
+left-invariant derivation {lean}`Y` is connected. -/
 theorem isConnected_stabilizer_continuousAdjointRepresentation [ConnectedSpace G]
     (Y : LeftInvariantDerivation I G) :
     IsConnected
@@ -91,9 +98,9 @@ theorem isConnected_stabilizer_continuousAdjointRepresentation [ConnectedSpace G
   exact isConnected_stabilizer_adjointRepresentation _
 
 omit [T2Space G] in
-/-- **Coadjoint stabilizers are connected.** In a compact connected finite-dimensional real Lie
-group, the coadjoint stabilizer `G_ν = {g | Ad*_g ν = ν}` of each `ν` in the dual of the Lie
-algebra is connected. -/
+/-- *Coadjoint stabilizers are connected.* In a compact connected finite-dimensional real Lie group,
+the coadjoint stabilizer $`G_{\nu} = \{g \mid \operatorname{Ad}^*_g \nu = \nu\}` of each {lean}`ν`
+in the dual of the Lie algebra is connected. -/
 theorem isConnected_stabilizer_coadjointRepresentation [ConnectedSpace G]
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     IsConnected ((coadjointRepresentation ℝ I G).stabilizer ν : Set G) := by

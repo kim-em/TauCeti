@@ -10,57 +10,69 @@ public import TauCeti.Analysis.Analytic.Submanifold.Transport
 public import TauCeti.Analysis.Analytic.Submanifold.ZeroDimensional
 public import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic submanifolds of analytic manifolds
 
-A nonempty subset `s` of a manifold `M` modelled on `(E, H)` via `I : ModelWithCorners 𝕜 E H` is a
-`d`-dimensional *analytic submanifold* (`TauCeti.IsMAnalyticSubmanifold I e d s`), relative to a
-continuous linear coordinate equivalence `e : E ≃L[𝕜] Fin n → 𝕜`, if around every `x ∈ s` the image
-of `s ∩ (extChartAt I x).source` in `Fin n → 𝕜` under `e ∘ extChartAt I x` is a `d`-dimensional
-analytic submanifold in the sense of `TauCeti.IsAnalyticSubmanifold`.
+A nonempty subset $`s` of a manifold $`M` modelled on $`(E, H)` via $`I`, a {name}`ModelWithCorners`
+for $`\Bbbk`, $`E` and $`H` is a $`d`-dimensional _analytic submanifold_
+({forward}`TauCeti.IsMAnalyticSubmanifold` for $`I`, $`e`, $`d`, $`s`), relative to a continuous
+linear coordinate equivalence $`e \colon E \simeq_{L[\Bbbk]} \Bbbk^{n}`, if around every $`x \in s`
+the image of $`s \cap \operatorname{extChartAt}(I, x).\mathrm{source}` in {forward_lean}`Fin n → 𝕜`
+under $`e \circ \operatorname{extChartAt}(I, x)` is a $`d`-dimensional analytic submanifold in the
+sense of {name}`TauCeti.IsAnalyticSubmanifold`.
 
 On any charted space:
 
-* `IsMAnalyticSubmanifold I e d s` is independent of the choice of continuous linear equivalence
-  `e : E ≃L[𝕜] Fin n → 𝕜` and invariant under `ModelWithCorners.transContinuousLinearEquiv`;
-* the `0`-dimensional analytic submanifolds are exactly the nonempty discrete subsets (for
+* {forward}`TauCeti.IsMAnalyticSubmanifold` for $`I`, $`e`, $`d`, $`s` is independent of the choice
+  of continuous linear equivalence $`e \colon E \simeq_{L[\Bbbk]} \Bbbk^{n}` and invariant under
+  {name}`ModelWithCorners.transContinuousLinearEquiv`;
+* the $`0`-dimensional analytic submanifolds are exactly the nonempty discrete subsets (for
   instance singletons), and nonempty relatively open subsets of analytic submanifolds are analytic
   submanifolds.
 
-When `I` is boundaryless, nonempty open subsets of `M` are analytic submanifolds. When moreover
-`M` is an analytic manifold (`IsManifold I ω M`), transition maps between extended charts of the
-maximal `C^ω` atlas are analytic open partial homeomorphisms on their open domains. Consequently
-`IsMAnalyticSubmanifold I e d s` is independent of the choice of charts in `maximalAtlas I ω M` or
-`atlas H M`, is equivalent to local straightening on an open neighborhood of the image of each
-`x ∈ s` in *some* maximal-atlas chart, and is local in the ambient topology of `M`.
+When $`I` is boundaryless, nonempty open subsets of $`M` are analytic submanifolds. When moreover
+$`M` is an analytic manifold ($`\operatorname{IsManifold}(I, \omega, M)`), transition maps between
+extended charts of the maximal $`C^{\omega}` atlas are analytic open partial homeomorphisms on their
+open domains. Consequently {forward}`TauCeti.IsMAnalyticSubmanifold` for $`I`, $`e`, $`d`, $`s` is
+independent of the choice of charts in $`\operatorname{maximalAtlas}(I, \omega, M)` or
+$`\operatorname{atlas}(H, M)`, is equivalent to local straightening on an open neighborhood of the
+image of each $`x \in s` in _some_ maximal-atlas chart, and is local in the ambient topology of
+$`M`.
 
 ## Main declarations
 
-* `TauCeti.IsMAnalyticSubmanifold I e d s`: `s ⊆ M` is a `d`-dimensional analytic submanifold.
-* `TauCeti.isMAnalyticSubmanifold_iff_of_continuousLinearEquiv`,
-  `TauCeti.isMAnalyticSubmanifold_transContinuousLinearEquiv_iff`: independence of `e` and
+* {forward}`TauCeti.IsMAnalyticSubmanifold` for $`I`, $`e`, $`d`, $`s`: $`s \subseteq M` is a
+  $`d`-dimensional analytic submanifold.
+* {forward}`TauCeti.isMAnalyticSubmanifold_iff_of_continuousLinearEquiv`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_transContinuousLinearEquiv_iff`: independence of $`e` and
   invariance under linear model reparametrizations.
-* `TauCeti.isMAnalyticSubmanifold_model_iff`, `TauCeti.isMAnalyticSubmanifold_model_refl_iff`:
-  agreement with `TauCeti.IsAnalyticSubmanifold` on normed model spaces.
-* `TauCeti.IsMAnalyticSubmanifold.image_extend_of_mem_maximalAtlas`,
-  `TauCeti.isMAnalyticSubmanifold_iff_forall_mem_maximalAtlas`,
-  `TauCeti.isMAnalyticSubmanifold_iff_forall_mem_atlas`,
-  `TauCeti.isMAnalyticSubmanifold_iff_exists_mem_maximalAtlas`,
-  `TauCeti.isMAnalyticSubmanifold_iff_exists_isOpen_extChartAt`: chart-independence and local
-  open-neighborhood characterizations.
-* `TauCeti.IsMAnalyticSubmanifold.inter`, `TauCeti.IsMAnalyticSubmanifold.of_isOpen_preimage_val`,
-  `TauCeti.isMAnalyticSubmanifold_iff_exists_isOpen`: restriction to relatively open subsets and
-  ambient locality.
-* `IsOpen.isMAnalyticSubmanifold`, `TauCeti.isMAnalyticSubmanifold_univ`,
-  `TauCeti.isMAnalyticSubmanifold_singleton`, `TauCeti.isMAnalyticSubmanifold_zero_iff`: open
-  subsets, the whole manifold, points, and `0`-dimensional submanifolds.
+* {forward}`TauCeti.isMAnalyticSubmanifold_model_iff`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_model_refl_iff`: agreement with
+  {name}`TauCeti.IsAnalyticSubmanifold` on normed model spaces.
+* {forward}`TauCeti.IsMAnalyticSubmanifold.image_extend_of_mem_maximalAtlas`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_iff_forall_mem_maximalAtlas`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_iff_forall_mem_atlas`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_iff_exists_mem_maximalAtlas`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_iff_exists_isOpen_extChartAt`: chart-independence and
+  local open-neighborhood characterizations.
+* {forward}`TauCeti.IsMAnalyticSubmanifold.inter`,
+  {forward}`TauCeti.IsMAnalyticSubmanifold.of_isOpen_preimage_val`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_iff_exists_isOpen`: restriction to relatively open
+  subsets and ambient locality.
+* {forward}`IsOpen.isMAnalyticSubmanifold`, {forward}`TauCeti.isMAnalyticSubmanifold_univ`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_singleton`,
+  {forward}`TauCeti.isMAnalyticSubmanifold_zero_iff`: open subsets, the whole manifold, points, and
+  $`0`-dimensional submanifolds.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2 and §6.4.
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
   di Pisa (3) 18 (1964), 449–474, §1.
 -/
 
@@ -77,15 +89,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n n' d : ℕ} {s t u : Set M}
 
-/-! ### Analytic charts as `C^k` maps -/
+/-! ### Analytic charts as $`C^k` maps -/
 
-/-- An analytic chart is `C^k` on its source as a map between model vector spaces. -/
+/-- An analytic chart is $`C^k` on its source as a map between model vector spaces. -/
 theorem IsAnalyticChart.contMDiffOn {S : Set (Fin n → 𝕜)} {k : WithTop ℕ∞}
     {φ : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)} (h : IsAnalyticChart d S φ) :
     ContMDiffOn 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin n → 𝕜) k φ φ.source :=
   (h.analyticOnNhd.contDiffOn φ.open_source.uniqueDiffOn).contMDiffOn
 
-/-- The inverse of an analytic chart is `C^k` on its target as a map between model vector
+/-- The inverse of an analytic chart is $`C^k` on its target as a map between model vector
 spaces. -/
 theorem IsAnalyticChart.contMDiffOn_symm {S : Set (Fin n → 𝕜)} {k : WithTop ℕ∞}
     {φ : OpenPartialHomeomorph (Fin n → 𝕜) (Fin n → 𝕜)} (h : IsAnalyticChart d S φ) :
@@ -94,16 +106,18 @@ theorem IsAnalyticChart.contMDiffOn_symm {S : Set (Fin n → 𝕜)} {k : WithTop
 
 /-! ### Definition and coordinate-equivalence independence -/
 
-/-- A subset `s` of a charted space `M` is a `d`-dimensional *analytic submanifold* with respect to
-`I : ModelWithCorners 𝕜 E H` and `e : E ≃L[𝕜] Fin n → 𝕜` if `s` is nonempty and, around every
-`x ∈ s`, the image of `s ∩ (extChartAt I x).source` under `e ∘ extChartAt I x` is a `d`-dimensional
-analytic submanifold of `Fin n → 𝕜`. -/
+/-- A subset {lean}`s` of a charted space {lean}`M` is a {lean}`d`-dimensional _analytic
+submanifold_ with respect to {lean}`I : ModelWithCorners 𝕜 E H` and {lean}`e : E ≃L[𝕜] Fin n → 𝕜` if
+{lean}`s` is nonempty and, around every $`x \in s`, the image of
+{forward_lean}`s ∩ (extChartAt I x).source` under
+$`e \circ \operatorname{extChartAt}(I, x)` is a {lean}`d`-dimensional analytic submanifold of
+{lean}`Fin n → 𝕜`. -/
 def IsMAnalyticSubmanifold (I : ModelWithCorners 𝕜 E H) (e : E ≃L[𝕜] Fin n → 𝕜)
     (d : ℕ) (s : Set M) : Prop :=
   s.Nonempty ∧ ∀ x ∈ s,
     IsAnalyticSubmanifold d ((e ∘ extChartAt I x) '' (s ∩ (extChartAt I x).source))
 
-/-- Definitional characterization of `TauCeti.IsMAnalyticSubmanifold` in preferred extended
+/-- Definitional characterization of {name}`TauCeti.IsMAnalyticSubmanifold` in preferred extended
 charts. -/
 theorem isMAnalyticSubmanifold_iff {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔ s.Nonempty ∧ ∀ x ∈ s,
@@ -121,15 +135,16 @@ theorem le {e : E ≃L[𝕜] Fin n → 𝕜} (hs : IsMAnalyticSubmanifold I e d 
   obtain ⟨x, hx⟩ := hs.1
   exact (hs.2 x hx).le
 
-/-- The image of `s ∩ (extChartAt I x).source` in `Fin n → 𝕜` around any `x ∈ s` is an analytic
-submanifold of dimension `d`. -/
+/-- The image of {lean}`s ∩ (extChartAt I x).source` in {lean}`Fin n → 𝕜` around any $`x \in s` is
+an analytic submanifold of dimension {lean}`d`. -/
 theorem image_extChartAt {e : E ≃L[𝕜] Fin n → 𝕜} (hs : IsMAnalyticSubmanifold I e d s)
     {x : M} (hx : x ∈ s) :
     IsAnalyticSubmanifold d ((e ∘ extChartAt I x) '' (s ∩ (extChartAt I x).source)) :=
   hs.2 x hx
 
-/-- **Coordinate-equivalence independence.** Replacing `e : E ≃L[𝕜] Fin n → 𝕜` by another
-continuous linear equivalence `e' : E ≃L[𝕜] Fin n' → 𝕜` preserves `IsMAnalyticSubmanifold`. -/
+/-- *Coordinate-equivalence independence.* Replacing {lean}`e : E ≃L[𝕜] Fin n → 𝕜` by another
+continuous linear equivalence {lean}`e' : E ≃L[𝕜] Fin n' → 𝕜` preserves
+{name}`IsMAnalyticSubmanifold`. -/
 theorem of_continuousLinearEquiv {e : E ≃L[𝕜] Fin n → 𝕜} (hs : IsMAnalyticSubmanifold I e d s)
     (e' : E ≃L[𝕜] Fin n' → 𝕜) :
     IsMAnalyticSubmanifold I e' d s := by
@@ -145,15 +160,16 @@ theorem of_continuousLinearEquiv {e : E ≃L[𝕜] Fin n → 𝕜} (hs : IsMAnal
 
 end IsMAnalyticSubmanifold
 
-/-- **Coordinate-equivalence independence.** `IsMAnalyticSubmanifold` does not depend on the choice
-of continuous linear equivalence identifying the model space `E` with `Fin n → 𝕜`. -/
+/-- *Coordinate-equivalence independence.* {name}`IsMAnalyticSubmanifold` does not depend on the
+choice of continuous linear equivalence identifying the model space {lean}`E` with
+{lean}`Fin n → 𝕜`. -/
 theorem isMAnalyticSubmanifold_iff_of_continuousLinearEquiv (e : E ≃L[𝕜] Fin n → 𝕜)
     (e' : E ≃L[𝕜] Fin n' → 𝕜) :
     IsMAnalyticSubmanifold I e d s ↔ IsMAnalyticSubmanifold I e' d s :=
   ⟨fun h ↦ h.of_continuousLinearEquiv e', fun h ↦ h.of_continuousLinearEquiv e⟩
 
-/-- Transporting the model vector space along a continuous linear equivalence `L : E ≃L[𝕜] E'`
-composes the coordinate equivalence with `L`. -/
+/-- Transporting the model vector space along a continuous linear equivalence {lean}`L : E ≃L[𝕜] E'`
+composes the coordinate equivalence with {lean}`L`. -/
 @[simp]
 theorem isMAnalyticSubmanifold_transContinuousLinearEquiv_iff
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
@@ -163,8 +179,8 @@ theorem isMAnalyticSubmanifold_transContinuousLinearEquiv_iff
   simp only [isMAnalyticSubmanifold_iff, I.coe_extChartAt_transContinuousLinearEquiv,
     extChartAt_source, Function.comp_def, ContinuousLinearEquiv.trans_apply]
 
-/-- On a normed space modelled on itself, `IsMAnalyticSubmanifold` is `IsAnalyticSubmanifold` of
-the coordinate image `e '' s`. -/
+/-- On a normed space modelled on itself, {name}`IsMAnalyticSubmanifold` is
+{name}`IsAnalyticSubmanifold` of the coordinate image $`e '' s`. -/
 @[simp]
 theorem isMAnalyticSubmanifold_model_iff (e : E ≃L[𝕜] Fin n → 𝕜) {s : Set E} :
     IsMAnalyticSubmanifold 𝓘(𝕜, E) e d s ↔ IsAnalyticSubmanifold d (e '' s) := by
@@ -172,14 +188,14 @@ theorem isMAnalyticSubmanifold_model_iff (e : E ≃L[𝕜] Fin n → 𝕜) {s : 
   rcases hs.nonempty with ⟨_, x, hx, rfl⟩
   exact ⟨x, hx⟩
 
-/-- On `Fin n → 𝕜` with the identity coordinate equivalence, `IsMAnalyticSubmanifold` agrees with
-`TauCeti.IsAnalyticSubmanifold`. -/
+/-- On {lean}`Fin n → 𝕜` with the identity coordinate equivalence, {name}`IsMAnalyticSubmanifold`
+agrees with {name}`TauCeti.IsAnalyticSubmanifold`. -/
 theorem isMAnalyticSubmanifold_model_refl_iff {s : Set (Fin n → 𝕜)} :
     IsMAnalyticSubmanifold 𝓘(𝕜, Fin n → 𝕜) (ContinuousLinearEquiv.refl 𝕜 (Fin n → 𝕜)) d s ↔
       IsAnalyticSubmanifold d s := by
   simp
 
-/-- Any singleton in a charted space is a `0`-dimensional analytic submanifold. -/
+/-- Any singleton in a charted space is a $`0`-dimensional analytic submanifold. -/
 theorem isMAnalyticSubmanifold_singleton {e : E ≃L[𝕜] Fin n → 𝕜} (a : M) :
     IsMAnalyticSubmanifold I e 0 {a} := by
   refine ⟨singleton_nonempty a, ?_⟩
@@ -191,7 +207,7 @@ theorem isMAnalyticSubmanifold_singleton {e : E ≃L[𝕜] Fin n → 𝕜} (a : 
 
 /-! ### Zero-dimensional submanifolds and restrictions -/
 
-/-- A `0`-dimensional analytic submanifold of a charted space is discrete in its subspace
+/-- A $`0`-dimensional analytic submanifold of a charted space is discrete in its subspace
 topology. -/
 theorem IsMAnalyticSubmanifold.isDiscrete {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e 0 s) : IsDiscrete s := by
@@ -203,7 +219,7 @@ theorem IsMAnalyticSubmanifold.isDiscrete {e : E ≃L[𝕜] Fin n → 𝕜}
     h.nhdsWithin _ (mem_image_of_mem _ ⟨mem_extChartAt_source x, hxs⟩), map_pure,
     extChartAt_to_inv]
 
-/-- Every nonempty discrete subset of a charted space is a `0`-dimensional analytic
+/-- Every nonempty discrete subset of a charted space is a $`0`-dimensional analytic
 submanifold. -/
 theorem _root_.IsDiscrete.isMAnalyticSubmanifold_zero {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsDiscrete s) (hne : s.Nonempty) : IsMAnalyticSubmanifold I e 0 s := by
@@ -214,7 +230,7 @@ theorem _root_.IsDiscrete.isMAnalyticSubmanifold_zero {e : E ≃L[𝕜] Fin n �
   rintro _ ⟨y, ⟨hyext, hys⟩, rfl⟩
   rw [← map_extChartAt_nhdsWithin_eq_image' hyext, hs.nhdsWithin y hys, map_pure]
 
-/-- On a charted space, `0`-dimensional analytic submanifolds are precisely the nonempty discrete
+/-- On a charted space, $`0`-dimensional analytic submanifolds are precisely the nonempty discrete
 subsets. -/
 @[simp]
 theorem isMAnalyticSubmanifold_zero_iff {e : E ≃L[𝕜] Fin n → 𝕜} :
@@ -222,8 +238,8 @@ theorem isMAnalyticSubmanifold_zero_iff {e : E ≃L[𝕜] Fin n → 𝕜} :
   ⟨fun hs ↦ ⟨hs.nonempty, hs.isDiscrete⟩,
     fun ⟨hne, hs⟩ ↦ hs.isMAnalyticSubmanifold_zero hne⟩
 
-/-- Intersecting a `d`-dimensional analytic submanifold with an open set of `M` that meets it gives
-a `d`-dimensional analytic submanifold. -/
+/-- Intersecting a {lean}`d`-dimensional analytic submanifold with an open set of {lean}`M` that
+meets it gives a {lean}`d`-dimensional analytic submanifold. -/
 theorem IsMAnalyticSubmanifold.inter {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e d s) (hu : IsOpen u) (hne : (s ∩ u).Nonempty) :
     IsMAnalyticSubmanifold I e d (s ∩ u) := by
@@ -242,8 +258,8 @@ theorem IsMAnalyticSubmanifold.inter {e : E ≃L[𝕜] Fin n → 𝕜}
   exact (hs.image_extChartAt hxs).inter hV
     ⟨e (extChartAt I x x), ⟨x, ⟨hxs, mem_extChartAt_source x⟩, rfl⟩, by simp [V, hxu]⟩
 
-/-- A nonempty relatively open subset of a `d`-dimensional analytic submanifold is a
-`d`-dimensional analytic submanifold. -/
+/-- A nonempty relatively open subset of a {lean}`d`-dimensional analytic submanifold is a
+{lean}`d`-dimensional analytic submanifold. -/
 theorem IsMAnalyticSubmanifold.of_isOpen_preimage_val {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e d s) (hts : t ⊆ s)
     (ht : IsOpen (Subtype.val ⁻¹' t : Set s)) (hne : t.Nonempty) :
@@ -261,8 +277,8 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- Any nonempty open subset of a boundaryless charted space with `n`-dimensional model is an
-`n`-dimensional analytic submanifold. -/
+/-- Any nonempty open subset of a boundaryless charted space with {lean}`n`-dimensional model is an
+{lean}`n`-dimensional analytic submanifold. -/
 theorem _root_.IsOpen.isMAnalyticSubmanifold {e : E ≃L[𝕜] Fin n → 𝕜}
     (hu : IsOpen u) (hne : u.Nonempty) :
     IsMAnalyticSubmanifold I e n u := by
@@ -279,16 +295,17 @@ theorem _root_.IsOpen.isMAnalyticSubmanifold {e : E ≃L[𝕜] Fin n → 𝕜}
   exact (C.continuousOn_symm.isOpen_inter_preimage C.open_target hu).isAnalyticSubmanifold
     ⟨C x, C.map_source hxC, by simpa [C.left_inv hxC] using hxu⟩
 
-/-- A nonempty boundaryless charted space with `n`-dimensional model is an `n`-dimensional
-analytic submanifold of itself. -/
+/-- A nonempty boundaryless charted space with {lean}`n`-dimensional model is an
+{lean}`n`-dimensional analytic submanifold of itself. -/
 theorem isMAnalyticSubmanifold_univ [Nonempty M] (e : E ≃L[𝕜] Fin n → 𝕜) :
     IsMAnalyticSubmanifold I e n (univ : Set M) :=
   isOpen_univ.isMAnalyticSubmanifold univ_nonempty
 
-/-- Core chart-gluing lemma: if around each `x ∈ s ∩ c.source` there is a maximal-atlas chart `φ`
-and an open neighborhood `U` of `e (φ.extend I x)` in which `s` is a `d`-dimensional analytic
-submanifold, then `(e ∘ c.extend I) '' (s ∩ c.source)` is a `d`-dimensional analytic submanifold
-whenever `s ∩ c.source` is nonempty. -/
+/-- Core chart-gluing lemma: if around each $`x` in {lean}`s ∩ c.source` there is a maximal-atlas
+chart $`\varphi` and an open neighborhood $`U` of $`e(\operatorname{extend}(\varphi, I)(x))` in
+which {lean}`s` is a {lean}`d`-dimensional analytic submanifold, then
+{lean}`(e ∘ c.extend I) '' (s ∩ c.source)` is a {lean}`d`-dimensional analytic submanifold whenever
+{lean}`s ∩ c.source` is nonempty. -/
 private theorem isAnalyticSubmanifold_image_extend_of_local {e : E ≃L[𝕜] Fin n → 𝕜}
     {c : OpenPartialHomeomorph M H} (hc : c ∈ maximalAtlas I ω M)
     (hne : (s ∩ c.source).Nonempty)
@@ -347,9 +364,9 @@ private theorem isAnalyticSubmanifold_image_extend_of_local {e : E ≃L[𝕜] Fi
 
 variable [IsManifold I ω M]
 
-/-- **Maximal-atlas chart independence.** On a boundaryless `C^ω` manifold, the image of a
-`d`-dimensional analytic submanifold in *every* chart `φ ∈ maximalAtlas I ω M` meeting `s` is a
-`d`-dimensional analytic submanifold of `Fin n → 𝕜`. -/
+/-- *Maximal-atlas chart independence.* On a boundaryless $`C^{\omega}` manifold, the image of a
+{lean}`d`-dimensional analytic submanifold in _every_ chart {lean}`φ ∈ maximalAtlas I ω M` meeting
+{lean}`s` is a {lean}`d`-dimensional analytic submanifold of {lean}`Fin n → 𝕜`. -/
 theorem IsMAnalyticSubmanifold.image_extend_of_mem_maximalAtlas {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e d s) {φ : OpenPartialHomeomorph M H}
     (hφ : φ ∈ maximalAtlas I ω M) (hne : (s ∩ φ.source).Nonempty) :
@@ -358,9 +375,10 @@ theorem IsMAnalyticSubmanifold.image_extend_of_mem_maximalAtlas {e : E ≃L[𝕜
     ⟨chartAt H x, chart_mem_maximalAtlas x, mem_chart_source H x, univ, isOpen_univ, mem_univ _, ?_⟩
   simpa [extChartAt] using hs.image_extChartAt hxs
 
-/-- **Maximal-atlas characterization.** On a boundaryless `C^ω` manifold, `s` is a `d`-dimensional
-analytic submanifold if and only if it is nonempty and its image in every chart of
-`maximalAtlas I ω M` meeting `s` is a `d`-dimensional analytic submanifold. -/
+/-- *Maximal-atlas characterization.* On a boundaryless $`C^{\omega}` manifold, {lean}`s` is a
+{lean}`d`-dimensional analytic submanifold if and only if it is nonempty and its image in every
+chart of {lean}`maximalAtlas I ω M` meeting {lean}`s` is a {lean}`d`-dimensional analytic
+submanifold. -/
 theorem isMAnalyticSubmanifold_iff_forall_mem_maximalAtlas {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔
       s.Nonempty ∧ ∀ φ ∈ maximalAtlas I ω M, (s ∩ φ.source).Nonempty →
@@ -370,9 +388,9 @@ theorem isMAnalyticSubmanifold_iff_forall_mem_maximalAtlas {e : E ≃L[𝕜] Fin
   simpa [extChartAt] using
     h (chartAt H x) (chart_mem_maximalAtlas x) ⟨x, hxs, mem_chart_source H x⟩
 
-/-- **Atlas characterization.** On a boundaryless `C^ω` manifold, `s` is a `d`-dimensional analytic
-submanifold if and only if it is nonempty and its image in every chart of `atlas H M` meeting `s`
-is a `d`-dimensional analytic submanifold. -/
+/-- *Atlas characterization.* On a boundaryless $`C^{\omega}` manifold, {lean}`s` is a
+{lean}`d`-dimensional analytic submanifold if and only if it is nonempty and its image in every
+chart of {lean}`atlas H M` meeting {lean}`s` is a {lean}`d`-dimensional analytic submanifold. -/
 theorem isMAnalyticSubmanifold_iff_forall_mem_atlas {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔
       s.Nonempty ∧ ∀ φ ∈ atlas H M, (s ∩ φ.source).Nonempty →
@@ -382,11 +400,11 @@ theorem isMAnalyticSubmanifold_iff_forall_mem_atlas {e : E ≃L[𝕜] Fin n → 
     fun ⟨hne, h⟩ ↦ ⟨hne, fun x hxs ↦ ?_⟩⟩
   simpa [extChartAt] using h (chartAt H x) (chart_mem_atlas H x) ⟨x, hxs, mem_chart_source H x⟩
 
-/-- **Local maximal-atlas characterization.** On a boundaryless `C^ω` manifold, `s` is a
-`d`-dimensional analytic submanifold if and only if it is nonempty and around each `x ∈ s` there
-exist a chart `φ ∈ maximalAtlas I ω M` containing `x` and an open neighborhood `U` of
-`e (φ.extend I x)` in `Fin n → 𝕜` on which the coordinate image of `s` is a `d`-dimensional
-analytic submanifold. -/
+/-- *Local maximal-atlas characterization.* On a boundaryless $`C^{\omega}` manifold, {lean}`s` is a
+{lean}`d`-dimensional analytic submanifold if and only if it is nonempty and around each $`x \in s`
+there exist a chart $`\varphi \in \operatorname{maximalAtlas}(I, \omega, M)` containing $`x` and an
+open neighborhood $`U` of $`e(\operatorname{extend}(\varphi, I)(x))` in {lean}`Fin n → 𝕜` on which
+the coordinate image of {lean}`s` is a {lean}`d`-dimensional analytic submanifold. -/
 theorem isMAnalyticSubmanifold_iff_exists_mem_maximalAtlas {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔
       s.Nonempty ∧ ∀ x ∈ s, ∃ φ ∈ maximalAtlas I ω M, x ∈ φ.source ∧
@@ -400,12 +418,12 @@ theorem isMAnalyticSubmanifold_iff_exists_mem_maximalAtlas {e : E ≃L[𝕜] Fin
     isAnalyticSubmanifold_image_extend_of_local (chart_mem_maximalAtlas x)
       ⟨x, hxs, mem_chart_source H x⟩ fun y ⟨hys, _⟩ ↦ h y hys
 
-/-- **Local open-neighborhood characterization in preferred charts.** On a boundaryless `C^ω`
-manifold, `s` is a `d`-dimensional analytic submanifold if and only if it is nonempty and around
-each `x ∈ s` there is an open neighborhood `U ⊆ e '' (extChartAt I x).target` of
-`e (extChartAt I x x)` whose intersection with
-`(e ∘ extChartAt I x) '' (s ∩ (extChartAt I x).source)` is a `d`-dimensional analytic
-submanifold. -/
+/-- *Local open-neighborhood characterization in preferred charts.* On a boundaryless $`C^{\omega}`
+manifold, {lean}`s` is a {lean}`d`-dimensional analytic submanifold if and only if it is nonempty
+and around each $`x \in s` there is an open neighborhood
+{forward_lean}`U ⊆ e '' (extChartAt I x).target` of $`e(\operatorname{extChartAt}(I, x, x))` whose
+intersection with {forward_lean}`(e ∘ extChartAt I x) '' (s ∩ (extChartAt I x).source)` is a
+{lean}`d`-dimensional analytic submanifold. -/
 theorem isMAnalyticSubmanifold_iff_exists_isOpen_extChartAt {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔
       s.Nonempty ∧ ∀ x ∈ s, ∃ U : Set (Fin n → 𝕜), IsOpen U ∧ e (extChartAt I x x) ∈ U ∧
@@ -427,9 +445,9 @@ theorem isMAnalyticSubmanifold_iff_exists_isOpen_extChartAt {e : E ≃L[𝕜] Fi
     exact ⟨chartAt H x, chart_mem_maximalAtlas x, mem_chart_source H x, U, hU,
       by simpa [extChartAt] using hxU, by simpa [extChartAt] using hSU⟩
 
-/-- **Ambient locality.** A nonempty subset of a boundaryless `C^ω` manifold that is locally a
-`d`-dimensional analytic submanifold around each of its points is a `d`-dimensional analytic
-submanifold. -/
+/-- *Ambient locality.* A nonempty subset of a boundaryless $`C^{\omega}` manifold that is locally a
+{lean}`d`-dimensional analytic submanifold around each of its points is a {lean}`d`-dimensional
+analytic submanifold. -/
 theorem isMAnalyticSubmanifold_of_locally_isMAnalyticSubmanifold {e : E ≃L[𝕜] Fin n → 𝕜}
     (hne : s.Nonempty)
     (h : ∀ x ∈ s, ∃ u : Set M, IsOpen u ∧ x ∈ u ∧ IsMAnalyticSubmanifold I e d (s ∩ u)) :
@@ -460,8 +478,9 @@ theorem isMAnalyticSubmanifold_of_locally_isMAnalyticSubmanifold {e : E ≃L[�
       ← inter_inter_distrib_left]
   exact ⟨U, hU, hxU, hUsub, hinter.symm ▸ hsu.image_extChartAt ⟨hxs, hxu⟩⟩
 
-/-- A subset of a boundaryless `C^ω` manifold is a `d`-dimensional analytic submanifold if and only
-if it is nonempty and locally a `d`-dimensional analytic submanifold around each of its points. -/
+/-- A subset of a boundaryless $`C^{\omega}` manifold is a {lean}`d`-dimensional analytic
+submanifold if and only if it is nonempty and locally a {lean}`d`-dimensional analytic submanifold
+around each of its points. -/
 theorem isMAnalyticSubmanifold_iff_exists_isOpen {e : E ≃L[𝕜] Fin n → 𝕜} :
     IsMAnalyticSubmanifold I e d s ↔
       s.Nonempty ∧ ∀ x ∈ s, ∃ u : Set M, IsOpen u ∧ x ∈ u ∧ IsMAnalyticSubmanifold I e d (s ∩ u) :=

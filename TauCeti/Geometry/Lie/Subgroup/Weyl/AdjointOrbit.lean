@@ -10,51 +10,61 @@ public import TauCeti.Geometry.Lie.Subgroup.Torus.Conjugacy
 public import TauCeti.Geometry.Lie.Subgroup.Weyl.Group
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint orbits meet the Lie algebra of a maximal torus in Weyl orbits
 
-Let `T` be a maximal torus of a compact Lie group `G`, with Lie algebra `𝔱 ⊆ 𝔤`. Every adjoint
-orbit of `G` meets `𝔱` (`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`). This
-file proves that it meets `𝔱` in exactly one orbit of the Weyl group `W = N(T) / T`: two elements
-`X, Y ∈ 𝔱` with `Ad_g X = Y` are related by the adjoint action of an element of the normalizer
-`N(T)`.
+Let $`T` be a maximal torus of a compact Lie group $`G`, with Lie algebra
+$`\mathfrak{t} \subseteq \mathfrak{g}`. Every adjoint orbit of $`G` meets $`\mathfrak{t}`
+({name}`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`). This file proves that it
+meets $`\mathfrak{t}` in exactly one orbit of the Weyl group $`W = N(T) / T`: two elements
+$`X, Y \in \mathfrak{t}` with $`\operatorname{Ad}_g X = Y` are related by the adjoint action of an
+element of the normalizer $`N(T)`.
 
 The argument is the Lie algebra form of the one for conjugacy classes in
-`TauCeti.Geometry.Lie.Subgroup.Weyl.ConjugacyClasses`. Let `Z_G(Y) = {h ∈ G | Ad_h Y = Y}` be the
-stabilizer of `Y` in the adjoint representation; it is the centralizer of the one-parameter
-subgroup `t ↦ exp (t Y)`, hence a closed subgroup
-(`TauCeti.Lie.isClosed_stabilizer_continuousAdjointRepresentation`). Both `T` and `g T g⁻¹` lie
-in the identity component `Z_G(Y)⁰`: they are connected, and they fix `Y = Ad_g X` because `T`
-is commutative and `X, Y ∈ 𝔱`. Both are maximal tori of `G`, so they are conjugate by some
-`c ∈ Z_G(Y)⁰`, and then `c g ∈ N(T)` with `Ad_(c g) X = Ad_c Y = Y`. Neither `G` nor the full
-centralizer `Z_G(Y)` needs to be connected, and the conjugating element `c` is found in the
-identity component of `Z_G(Y)`.
+{module -checked}`TauCeti.Geometry.Lie.Subgroup.Weyl.ConjugacyClasses`. Let
+$`Z_G(Y) = \{h \in G \mid \operatorname{Ad}_h Y = Y\}` be the stabilizer of $`Y` in the adjoint
+representation; it is the centralizer of the one-parameter subgroup $`t \mapsto \exp(t Y)`, hence a
+closed subgroup ({name}`TauCeti.Lie.isClosed_stabilizer_continuousAdjointRepresentation`). Both $`T`
+and $`g T g^{-1}` lie in the identity component $`Z_G(Y)^0`: they are connected, and they fix
+$`Y = \operatorname{Ad}_g X` because $`T` is commutative and $`X, Y \in \mathfrak{t}`. Both are
+maximal tori of $`G`, so they are conjugate by some $`c \in Z_G(Y)^0`, and then $`c g \in N(T)` with
+$`\operatorname{Ad}_{c g} X = \operatorname{Ad}_c Y = Y`. Neither $`G` nor the full centralizer
+$`Z_G(Y)` needs to be connected, and the conjugating element $`c` is found in the identity component
+of $`Z_G(Y)`.
 
-The same arguments run inside the adjoint stabilizer `Z_G(X)` of an element `X ∈ 𝔱`, a closed
-subgroup containing `T`. An element `Y` with `⁅X, Y⁆ = 0` generates a torus fixing `X`; a maximal
-torus of `Z_G(X)` containing it is conjugate in `Z_G(X)` to `T`, so `Ad_c Y ∈ 𝔱` for some
-`c ∈ Z_G(X)`. And a conjugacy in `𝔱` by an element of `Z_G(X)` is realized in `N(T) ∩ Z_G(X)`.
-These describe the critical points of the heights `⟨·, X⟩` on coadjoint orbits.
+The same arguments run inside the adjoint stabilizer $`Z_G(X)` of an element $`X \in \mathfrak{t}`,
+a closed subgroup containing $`T`. An element $`Y` with $`[X, Y] = 0` generates a torus fixing $`X`;
+a maximal torus of $`Z_G(X)` containing it is conjugate in $`Z_G(X)` to $`T`, so
+$`\operatorname{Ad}_c Y \in \mathfrak{t}` for some $`c \in Z_G(X)`. And a conjugacy in
+$`\mathfrak{t}` by an element of $`Z_G(X)` is realized in $`N(T) \cap Z_G(X)`. These describe the
+critical points of the heights $`\langle\cdot, X\rangle` on coadjoint orbits.
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_connectedComponentIn_stabilizer_mul_mem_normalizer`: if
-  `Ad_g X = Y` with `X, Y ∈ 𝔱`, then `c g ∈ N(T)` for some `c ∈ Z_G(Y)⁰`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_Ad_eq`: elements of `𝔱` in one adjoint orbit
-  are in one orbit of `N(T)`.
-* `TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_iff`: two elements of `𝔱` lie in
-  one adjoint orbit of `G` exactly when they lie in one orbit of the Weyl group.
-* `TauCeti.Lie.IsMaximalTorus.range_Ad_inter_lieSubalgebraOfSubgroup`: the adjoint orbit of
-  `X ∈ 𝔱` meets `𝔱` exactly in the `N(T)`-orbit of `X`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_Ad_mem_lieSubalgebraOfSubgroup`: if
-  `⁅X, Y⁆ = 0` with `X ∈ 𝔱`, then `Ad_c Y ∈ 𝔱` for some `c ∈ Z_G(X)`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_mem_normalizer_Ad_eq`: if `Ad_k Y = Y'` with
-  `X, Y, Y' ∈ 𝔱` and `k ∈ Z_G(X)`, then `Ad_n Y = Y'` for some `n ∈ Z_G(X) ∩ N(T)`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_connectedComponentIn_stabilizer_mul_mem_normalizer`:
+  if $`\operatorname{Ad}_g X = Y` with $`X, Y \in \mathfrak{t}`, then $`c g \in N(T)` for some
+  $`c \in Z_G(Y)^0`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_Ad_eq`: elements of $`\mathfrak{t}` in
+  one adjoint orbit are in one orbit of $`N(T)`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_iff`: two elements of
+  $`\mathfrak{t}` lie in one adjoint orbit of $`G` exactly when they lie in one orbit of the Weyl
+  group.
+* {forward}`TauCeti.Lie.IsMaximalTorus.range_Ad_inter_lieSubalgebraOfSubgroup`: the adjoint orbit of
+  $`X \in \mathfrak{t}` meets $`\mathfrak{t}` exactly in the $`N(T)`-orbit of $`X`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_Ad_mem_lieSubalgebraOfSubgroup`: if
+  $`[X, Y] = 0` with $`X \in \mathfrak{t}`, then $`\operatorname{Ad}_c Y \in \mathfrak{t}` for some
+  $`c \in Z_G(X)`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_stabilizer_mem_normalizer_Ad_eq`: if
+  $`\operatorname{Ad}_k Y = Y'` with $`X, Y, Y' \in \mathfrak{t}` and $`k \in Z_G(X)`, then
+  $`\operatorname{Ad}_n Y = Y'` for some $`n \in Z_G(X) \cap N(T)`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV.
 -/
 
@@ -80,10 +90,10 @@ section Compact
 
 variable [CompactSpace G]
 
-/-- **Adjoint conjugacy in a torus Lie algebra is realized in the normalizer.** If `Ad_g X = Y`
-for `X, Y` in the Lie algebra of a maximal torus `T` of a compact Lie group, then `c g` normalizes
-`T` for some `c` in the identity component of the adjoint stabilizer `Z_G(Y)`; in particular
-`Ad_(c g) X = Y`. -/
+/-- *Adjoint conjugacy in a torus Lie algebra is realized in the normalizer.* If
+$`\operatorname{Ad}_g X = Y` for $`X, Y` in the Lie algebra of a maximal torus {lean}`T` of a
+compact Lie group, then $`c g` normalizes {lean}`T` for some $`c` in the identity component of the
+adjoint stabilizer $`Z_G(Y)`; in particular $`\operatorname{Ad}_{c g} X = Y`. -/
 theorem IsMaximalTorus.exists_mem_connectedComponentIn_stabilizer_mul_mem_normalizer
     {T : Subgroup G} (hT : IsMaximalTorus T) {X Y : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) T) (hY : Y ∈ lieSubalgebraOfSubgroup (I := I) T)
@@ -102,9 +112,9 @@ theorem IsMaximalTorus.exists_mem_connectedComponentIn_stabilizer_mul_mem_normal
     (isClosed_stabilizer_continuousAdjointRepresentation Y)
     (le_stabilizer_continuousAdjointRepresentation hY) hSK
 
-/-- **Elements of a torus Lie algebra in one adjoint orbit are in one orbit of the normalizer.**
-If `Ad_g X = Y` for `X, Y` in the Lie algebra of a maximal torus `T` of a compact Lie group, then
-`Ad_n X = Y` for some `n` normalizing `T`. -/
+/-- *Elements of a torus Lie algebra in one adjoint orbit are in one orbit of the normalizer.* If
+$`\operatorname{Ad}_g X = Y` for $`X, Y` in the Lie algebra of a maximal torus {lean}`T` of a
+compact Lie group, then $`\operatorname{Ad}_n X = Y` for some $`n` normalizing {lean}`T`. -/
 theorem IsMaximalTorus.exists_mem_normalizer_Ad_eq {T : Subgroup G} (hT : IsMaximalTorus T)
     {X Y : LeftInvariantDerivation I G} (hX : X ∈ lieSubalgebraOfSubgroup (I := I) T)
     (hY : Y ∈ lieSubalgebraOfSubgroup (I := I) T) {g : G} (hg : Ad (I := I) g X = Y) :
@@ -115,9 +125,10 @@ theorem IsMaximalTorus.exists_mem_normalizer_Ad_eq {T : Subgroup G} (hT : IsMaxi
   rw [map_mul, mul_apply_eq_comp, hg]
   exact mem_stabilizer_continuousAdjointRepresentation_iff.mp (connectedComponentIn_subset _ _ hc)
 
-/-- **The adjoint orbit of an element of `𝔱` meets `𝔱` in its normalizer orbit.** For a maximal
-torus `T` of a compact Lie group and `X` in its Lie algebra `𝔱`, the elements of `𝔱` of the form
-`Ad_g X` are exactly the `Ad_n X` with `n` in the normalizer of `T`. -/
+/-- *The adjoint orbit of an element of $`\mathfrak{t}` meets $`\mathfrak{t}` in its normalizer
+orbit.* For a maximal torus {lean}`T` of a compact Lie group and {lean}`X` in its Lie algebra
+$`\mathfrak{t}`, the elements of $`\mathfrak{t}` of the form $`\operatorname{Ad}_g X` are exactly
+the $`\operatorname{Ad}_n X` with $`n` in the normalizer of {lean}`T`. -/
 theorem IsMaximalTorus.range_Ad_inter_lieSubalgebraOfSubgroup {T : Subgroup G}
     (hT : IsMaximalTorus T) {X : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) T) :
@@ -131,10 +142,10 @@ theorem IsMaximalTorus.range_Ad_inter_lieSubalgebraOfSubgroup {T : Subgroup G}
   · rintro ⟨n, rfl⟩
     exact ⟨⟨n, rfl⟩, Ad_mem_lieSubalgebraOfSubgroup n.property hX⟩
 
-/-- **An adjoint orbit meets the Lie algebra of a maximal torus in one Weyl orbit.** Two elements
-of the Lie algebra of a maximal torus `T` of a compact Lie group lie in one adjoint orbit exactly
-when they are related by the Weyl group `N(T) / T`, acting through
-`Subgroup.weylAdjointRepresentation`. -/
+/-- *An adjoint orbit meets the Lie algebra of a maximal torus in one Weyl orbit.* Two elements of
+the Lie algebra of a maximal torus {lean}`T` of a compact Lie group lie in one adjoint orbit exactly
+when they are related by the Weyl group $`N(T) / T`, acting through
+{name}`Subgroup.weylAdjointRepresentation`. -/
 theorem IsMaximalTorus.exists_weylAdjointRepresentation_eq_iff {T : Subgroup G}
     [IsMulCommutative T] (hT : IsMaximalTorus T)
     (X Y : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
@@ -149,12 +160,13 @@ theorem IsMaximalTorus.exists_weylAdjointRepresentation_eq_iff {T : Subgroup G}
     refine ⟨((⟨n, hn⟩ : Subgroup.normalizer (T : Set G)) : T.normalizerQuotient), ?_⟩
     exact Subtype.ext ((T.coe_weylAdjointRepresentation_mk_apply ⟨n, hn⟩ X).trans hnX)
 
-/-! ### Conjugacy under the stabilizer of an element of `𝔱` -/
+/-! ### Conjugacy under the stabilizer of an element of $`\mathfrak{t}` -/
 
-/-- **Elements commuting with `X ∈ 𝔱` are conjugate into `𝔱` under the stabilizer of `X`.** Let
-`T` be a maximal torus of a compact Lie group and `X` in its Lie algebra `𝔱`. If `⁅X, Y⁆ = 0`,
-then `Ad_c Y ∈ 𝔱` for some `c` in the adjoint stabilizer `Z_G(X)`. For `X = 0` this is the
-statement that every adjoint orbit meets `𝔱`. -/
+/-- *Elements commuting with $`X \in \mathfrak{t}` are conjugate into $`\mathfrak{t}` under the
+stabilizer of {lean}`X`.* Let {lean}`T` be a maximal torus of a compact Lie group and {lean}`X` in
+its Lie algebra $`\mathfrak{t}`. If {lean}`⁅X, Y⁆ = 0`, then
+$`\operatorname{Ad}_c Y \in \mathfrak{t}` for some $`c` in the adjoint stabilizer $`Z_G(X)`. For
+$`X = 0` this is the statement that every adjoint orbit meets $`\mathfrak{t}`. -/
 theorem IsMaximalTorus.exists_mem_stabilizer_Ad_mem_lieSubalgebraOfSubgroup {T : Subgroup G}
     (hT : IsMaximalTorus T) {X Y : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) T) (hXY : ⁅X, Y⁆ = 0) :
@@ -185,11 +197,12 @@ theorem IsMaximalTorus.exists_mem_stabilizer_Ad_mem_lieSubalgebraOfSubgroup {T :
   rw [lieSubalgebraOfSubgroup_map_conj]
   exact ⟨Y, mem_lieSubalgebraOfSubgroup_of_forall hexp, rfl⟩
 
-/-- **Conjugacy in `𝔱` under the stabilizer of `X ∈ 𝔱` is realized in the normalizer.** Let `T` be
-a maximal torus of a compact Lie group and `X`, `Y`, `Y'` elements of its Lie algebra `𝔱`. If
-`Ad_k Y = Y'` for some `k` in the adjoint stabilizer `Z_G(X)`, then `Ad_n Y = Y'` for some `n` in
-`Z_G(X)` normalizing `T`. For `X = 0` this is
-`TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_Ad_eq`. -/
+/-- *Conjugacy in $`\mathfrak{t}` under the stabilizer of $`X \in \mathfrak{t}` is realized in the
+normalizer.* Let {lean}`T` be a maximal torus of a compact Lie group and {lean}`X`, {lean}`Y`,
+{lean}`Y'` elements of its Lie algebra $`\mathfrak{t}`. If $`\operatorname{Ad}_k Y = Y'` for some
+{lean}`k` in the adjoint stabilizer $`Z_G(X)`, then $`\operatorname{Ad}_n Y = Y'` for some $`n` in
+$`Z_G(X)` normalizing {lean}`T`. For $`X = 0` this is
+{name}`TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_Ad_eq`. -/
 theorem IsMaximalTorus.exists_mem_stabilizer_mem_normalizer_Ad_eq {T : Subgroup G}
     (hT : IsMaximalTorus T) {X Y Y' : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) T) (hY : Y ∈ lieSubalgebraOfSubgroup (I := I) T)

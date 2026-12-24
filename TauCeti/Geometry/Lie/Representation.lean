@@ -11,23 +11,28 @@ public import Mathlib.RepresentationTheory.Continuous.Basic
 import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 import TauCeti.RepresentationTheory.Continuous.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic smoothness of continuous representations of Lie groups
 
-Every continuous finite-dimensional representation `π : ContRepresentation 𝕜 G V` of a
-finite-dimensional real Lie group `G` over a finite-dimensional normed field extension `𝕜` of `ℝ` is
-smooth: viewing `π` as a continuous group homomorphism into the general linear Lie group
-`(V →L[𝕜] V)ˣ` via `ContRepresentation.toUnitsContinuousMonoidHom`, automatic smoothness for
-Lie-group homomorphisms (`TauCeti.Lie.contMDiff_of_continuous_monoidHom`) yields smoothness of
-`π : G → (V →L[𝕜] V)` and hence joint smoothness of the action `(g, v) ↦ π g v` on `G × V`.
+Every continuous finite-dimensional representation $`\pi` (a {name}`ContRepresentation` on $`V`)
+of a finite-dimensional real Lie group $`G` over a finite-dimensional normed field extension
+$`\mathbb{k}` of $`\mathbb{R}` is smooth: viewing $`\pi` as a continuous group homomorphism into the
+general linear Lie group of units of the continuous $`\mathbb{k}`-linear maps from $`V` to $`V` via
+{name}`ContRepresentation.toUnitsContinuousMonoidHom`, automatic smoothness for Lie-group
+homomorphisms ({name}`TauCeti.Lie.contMDiff_of_continuous_monoidHom`) yields smoothness of $`\pi` as
+a map from $`G` to the continuous $`\mathbb{k}`-linear maps from $`V` to $`V` and hence joint
+smoothness of the action $`(g, v) \mapsto \pi g v` on $`G \times V`.
 
 ## Main results
 
-* `ContRepresentation.contMDiff`: every continuous finite-dimensional representation of a
+* {forward}`ContRepresentation.contMDiff`: every continuous finite-dimensional representation of a
   finite-dimensional real Lie group is smooth as an operator-valued map.
-* `ContRepresentation.contMDiff_apply`: the joint action `(g, v) ↦ π g v` of a continuous
-  finite-dimensional representation of a finite-dimensional real Lie group is smooth.
+* {forward}`ContRepresentation.contMDiff_apply`: the joint action $`(g, v) \mapsto \pi g v` of a
+  continuous finite-dimensional representation of a finite-dimensional real Lie group is smooth.
 -/
 
 public section
@@ -49,8 +54,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedSpace ℝ V] [SMulCommClass 𝕜 ℝ V]
   [IsScalarTower ℝ 𝕜 V] [FiniteDimensional 𝕜 V]
 
-/-- **Every continuous finite-dimensional representation of a finite-dimensional real Lie group is
-smooth.** -/
+/-- *Every continuous finite-dimensional representation of a finite-dimensional real Lie group is
+smooth.* -/
 theorem contMDiff (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     ContMDiff I 𝓘(ℝ, V →L[𝕜] V) ∞ π := by
   let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -65,8 +70,8 @@ theorem contMDiff (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
   simpa [Function.comp_def, toMonoidHom_apply] using
     (Units.contMDiff_val (𝕜 := ℝ) (R := V →L[𝕜] V) (n := ∞)).comp hhom
 
-/-- The joint action `(g, v) ↦ π g v` of a continuous finite-dimensional representation of a
-finite-dimensional real Lie group is smooth. -/
+/-- The joint action $`(g, v) \mapsto \pi g v` of a continuous finite-dimensional representation of
+a finite-dimensional real Lie group is smooth. -/
 theorem contMDiff_apply (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     ContMDiff (I.prod 𝓘(ℝ, V)) 𝓘(ℝ, V) ∞ (fun p : G × V ↦ π p.1 p.2) := by
   let R : (V →L[𝕜] V) →L[ℝ] (V →L[ℝ] V) := ContinuousLinearMap.restrictScalarsL 𝕜 V V ℝ ℝ

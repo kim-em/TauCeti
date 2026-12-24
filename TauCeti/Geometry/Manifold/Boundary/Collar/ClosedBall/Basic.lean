@@ -8,20 +8,24 @@ module
 public import TauCeti.Analysis.Normed.Module.Ball.Radial.Equiv
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A radial collar of the closed unit ball
 
-`TauCeti.ballCollar` identifies the unit sphere times the half-line `EuclideanHalfSpace 1`
-with the punctured closed unit ball of a real normed space. Its inward normal coordinate `s`
-is sent to the radius `exp (-s)`, so the zero slice is the boundary sphere. The map is an
-open embedding, giving product coordinates near the boundary without requiring a manifold
-structure on the ball.
+{forward}`TauCeti.ballCollar` identifies the unit sphere times the half-line
+{lean}`EuclideanHalfSpace 1` with the punctured closed unit ball of a real normed space. Its inward
+normal coordinate $`s` is sent to the radius $`\exp (-s)`, so the zero slice is the boundary sphere.
+The map is an open embedding, giving product coordinates near the boundary without requiring a
+manifold structure on the ball.
 
-Its inverse on the punctured ball is `TauCeti.ballCollarInv`, `y ↦ (y / ‖y‖, -log ‖y‖)`.
+Its inverse on the punctured ball is {forward}`TauCeti.ballCollarInv`,
+$`y \mapsto (y / \|y\|, -\log \|y\|)`.
 
-The construction uses `Topology.IsOpenEmbedding.smul_coe_sphere` for radial coordinates and
-`TauCeti.EuclideanHalfSpace.normalRay` for the half-line model.
+The construction uses {name}`Topology.IsOpenEmbedding.smul_coe_sphere` for radial coordinates and
+{name}`TauCeti.EuclideanHalfSpace.normalRay` for the half-line model.
 -/
 
 public section
@@ -33,9 +37,9 @@ open scoped Manifold
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The radial collar of the boundary sphere of the closed unit ball, parametrized by the
-half-line model `EuclideanHalfSpace 1`: the point at normal coordinate `s ≥ 0` above `u` is
-`exp (-s) • u`. -/
+/-- The radial collar of the boundary sphere of the closed unit ball, parametrized by the half-line
+model {lean}`EuclideanHalfSpace 1`: the point at normal coordinate $`s \ge 0` above $`u` is
+$`\exp (-s) \cdot u`. -/
 noncomputable def ballCollar (q : sphere (0 : V) 1 × EuclideanHalfSpace 1) : closedBall (0 : V) 1 :=
   ⟨Real.exp (-q.2.val 0) • (q.1 : V), by
     rw [mem_closedBall_zero_iff, norm_smul_of_mem_sphere (Real.exp_pos _).le q.1]
@@ -47,8 +51,8 @@ theorem coe_ballCollar (q : sphere (0 : V) 1 × EuclideanHalfSpace 1) :
     (ballCollar q : V) = Real.exp (-q.2.val 0) • (q.1 : V) :=
   (rfl)
 
-/-- The inverse of the radial collar at a nonzero point `y` of the closed unit ball: the direction
-`y / ‖y‖` and the normal coordinate `-log ‖y‖`. -/
+/-- The inverse of the radial collar at a nonzero point {lean}`y` of the closed unit ball: the
+direction $`y / \|y\|` and the normal coordinate $`-\log \|y\|`. -/
 noncomputable def ballCollarInv (y : closedBall (0 : V) 1) (hy : (y : V) ≠ 0) :
     sphere (0 : V) 1 × EuclideanHalfSpace 1 :=
   (⟨‖(y : V)‖⁻¹ • (y : V), by simp [norm_smul, norm_ne_zero_iff.2 hy]⟩,
@@ -66,7 +70,7 @@ theorem ballCollarInv_snd (y : closedBall (0 : V) 1) (hy : (y : V) ≠ 0) :
     (ballCollarInv y hy).2 = EuclideanHalfSpace.normalRay (-Real.log ‖(y : V)‖) :=
   (rfl)
 
-/-- The radial collar of `ballCollarInv y` is `y`. -/
+/-- The radial collar of {lean}`ballCollarInv y` is {lean}`y`. -/
 @[simp]
 theorem ballCollar_ballCollarInv (y : closedBall (0 : V) 1) (hy : (y : V) ≠ 0) :
     ballCollar (ballCollarInv y hy) = y := by
@@ -101,7 +105,7 @@ theorem isOpenEmbedding_ballCollar : IsOpenEmbedding (ballCollar (V := V)) := by
   rw [range_ballCollar]
   exact isOpen_ne_fun continuous_subtypeVal continuous_const
 
-/-- `ballCollarInv` inverts the radial collar. -/
+/-- {name}`ballCollarInv` inverts the radial collar. -/
 @[simp]
 theorem ballCollarInv_ballCollar (q : sphere (0 : V) 1 × EuclideanHalfSpace 1)
     (hq : (ballCollar q : V) ≠ 0) : ballCollarInv (ballCollar q) hq = q :=

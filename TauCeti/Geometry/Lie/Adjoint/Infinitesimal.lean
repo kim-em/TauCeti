@@ -13,6 +13,9 @@ import TauCeti.Geometry.Lie.InvariantVectorField.Commutation
 import TauCeti.Geometry.Lie.Tangent.LieEquiv
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinitesimal adjoint action
@@ -23,17 +26,17 @@ to the derivation-valued group adjoint representation.
 
 ## Main results
 
-* `TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero`: at `t = 0`, the derivative
-  of the tangent adjoint action along the exponential line of `X` is the Lie bracket.
-* `TauCeti.Lie.mvfderiv_tangentAd_apply_one`: the differential of the tangent adjoint action at the
-  identity is the Lie-algebra adjoint action.
+* {forward}`TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero`: at $`t = 0`, the
+  derivative of the tangent adjoint action along the exponential line of $`X` is the Lie bracket.
+* {forward}`TauCeti.Lie.mvfderiv_tangentAd_apply_one`: the differential of the tangent adjoint
+  action at the identity is the Lie-algebra adjoint action.
 
 ## References
 
 * The two-parameter Clairaut argument adapts
-  `TauCeti.Lie.mvfderiv_mulRightInvariantVectorField_mulInvariantVectorField_commute`; its
-  mixed-partial step uses `TauCeti.Analysis.Calculus.ParametricFDeriv`, which in turn adapts
-  Sébastien Gouëzel's `ContDiffAt.isSymmSndFDerivAt`.
+  {name}`TauCeti.Lie.mvfderiv_mulRightInvariantVectorField_mulInvariantVectorField_commute`; its
+  mixed-partial step uses {module}`TauCeti.Analysis.Calculus.ParametricFDeriv`, which in turn adapts
+  Sébastien Gouëzel's {name}`ContDiffAt.isSymmSndFDerivAt`.
 -/
 
 public section
@@ -108,7 +111,8 @@ private theorem ContMDiffMap.hasDerivAt_comp_conj_mulInvariantExp_smul
     rw [sub_eq_add_neg, map_add, map_neg]
   simpa only [F] using hdiag.congr_deriv hder
 
-/-- The smooth scalar infinitesimal generator of conjugation by the exponential line of `X`. -/
+/-- The smooth scalar infinitesimal generator of conjugation by the exponential line of {lean}`X`.
+-/
 private noncomputable def ContMDiffMap.conjugationGenerator
     (f : C^∞⟮I, G; ℝ⟯) (X : GroupLieAlgebra I G) : C^∞⟮I, G; ℝ⟯ :=
   rightInvariantDerivative (I := I) X f - tangentToLeftInvariantDerivation X f
@@ -191,8 +195,9 @@ private theorem ContMDiffMap.contDiff_comp_conj_mulInvariantExp_mulInvariantExp
   have hM := (contMDiff_prod_modelWithCornersSelf_iff (I' := I)).mp hMprod
   exact (f.contMDiff.comp hM).contDiff
 
-/-- Varying the second parameter conjugates the `Y`-line by `exp (t • X)`, so the spatial partial of
-the conjugation function evaluates the tangent adjoint orbit against the test function. -/
+/-- Varying the second parameter conjugates the {lean}`Y`-line by $`\exp (t \cdot X)`, so the
+spatial partial of the conjugation function evaluates the tangent adjoint orbit against the test
+function. -/
 private theorem _root_.ContMDiffMap.spatialFDeriv_conj_mulInvariantExp_apply_one
     (f : C^∞⟮I, G; ℝ⟯) (X Y : GroupLieAlgebra I G) (t : ℝ) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -242,8 +247,8 @@ private theorem _root_.ContMDiffMap.spatialFDeriv_conj_mulInvariantExp_apply_one
     exact NormedSpace.fromTangentSpace_symm_apply _ _
   exact hpartial.unique hdirection'
 
-/-- Varying the first parameter is the infinitesimal conjugation generator `R_X - L_X` along the
-`Y`-line. -/
+/-- Varying the first parameter is the infinitesimal conjugation generator $`R_X - L_X` along the
+{lean}`Y`-line. -/
 private theorem _root_.ContMDiffMap.timeFDeriv_conj_mulInvariantExp
     (f : C^∞⟮I, G; ℝ⟯) (X Y : GroupLieAlgebra I G) (s : ℝ) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -275,8 +280,8 @@ private theorem _root_.ContMDiffMap.timeFDeriv_conj_mulInvariantExp
     convert hdirection using 1
   exact hpartial.unique hdirection'
 
-/-- The derivative at `0` of the scalar conjugation generator `R_X - L_X` along the exponential
-line of `Y` is `df ⁅X, Y⁆` at `1`. -/
+/-- The derivative at $`0` of the scalar conjugation generator $`R_X - L_X` along the exponential
+line of {lean}`Y` is $`df(\lbrack X, Y\rbrack)` at $`1`. -/
 private theorem _root_.ContMDiffMap.deriv_mvfderiv_conjugationGenerator_mulInvariantExp
     (f : C^∞⟮I, G; ℝ⟯) (X Y : GroupLieAlgebra I G) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -305,11 +310,12 @@ private theorem _root_.ContMDiffMap.deriv_mvfderiv_conjugationGenerator_mulInvar
   have hbracket := mvfderiv_conjugationGenerator_eq_bracket f X Y
   exact hbracket
 
-/-- At `t = 0`, the derivative of `t ↦ tangentAd (mulInvariantExp (t • X)) Y` along the
-exponential line of `X` is `⁅X, Y⁆`.
+/-- At $`t = 0`, the derivative of
+$`t \mapsto \operatorname{tangentAd}(\operatorname{mulInvariantExp}(t \cdot X))(Y)` along the
+exponential line of {lean}`X` is {lean}`⁅X, Y⁆`.
 
-`GroupLieAlgebra I G` reduces definitionally to the model `E`; the `show E from` ascriptions expose
-that model to the normed-space derivative API. -/
+{lean}`GroupLieAlgebra I G` reduces definitionally to the model {lean}`E`; the {lit}`show E from`
+ascriptions expose that model to the normed-space derivative API. -/
 theorem hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero
     (X Y : GroupLieAlgebra I G) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -369,11 +375,11 @@ theorem hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero
   rw [hleftDeriv] at hmixed
   exact hmixed.trans (f.deriv_mvfderiv_conjugationGenerator_mulInvariantExp X Y)
 
-/-- The derivative at `1` of `g ↦ tangentAd g Y`, in the direction `X`, is the Lie-algebra
-adjoint `LieAlgebra.ad ℝ _ X Y`.
+/-- The derivative at $`1` of {lean}`fun g : G => tangentAd (I := I) g Y`, in the direction
+{lean}`X`, is the Lie-algebra adjoint {lean}`LieAlgebra.ad ℝ _ X Y`.
 
-`GroupLieAlgebra I G` reduces definitionally to the model `E`; the `show E from` ascriptions expose
-that model to the manifold derivative API. -/
+{lean}`GroupLieAlgebra I G` reduces definitionally to the model {lean}`E`; the {lit}`show E from`
+ascriptions expose that model to the manifold derivative API. -/
 theorem mvfderiv_tangentAd_apply_one (X Y : GroupLieAlgebra I G) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞
     mvfderiv I

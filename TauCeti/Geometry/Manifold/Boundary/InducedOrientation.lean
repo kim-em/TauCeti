@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.Orientation.Basic
 public import TauCeti.Geometry.Manifold.Orientation.Preserving
 public import TauCeti.LinearAlgebra.Orientation.Basis
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced boundary orientation
@@ -20,17 +23,17 @@ chart signs therefore constructs the actual boundary orientation. The model orie
 the outward-first convention, so the standard ambient orientation induces the negative standard
 orientation on the coordinate-zero boundary, including a zero-dimensional boundary.
 
-The outward-first rule can be read in another manifold of the same dimension: if a map `φ`
-preserves orientations at a boundary point `x`, then an oriented boundary basis at `x`, carried by
-`dφ` and preceded by the image of an outward vector, is oriented in the target
-(`TauCeti.boundaryOrientation_spec_of_isOrientationPreservingAt`). This applies to the inclusion of
-a regular domain into an oriented manifold, with the pulled-back orientation.
+The outward-first rule can be read in another manifold of the same dimension: if a map $`\varphi`
+preserves orientations at a boundary point $`x`, then an oriented boundary basis at $`x`, carried by
+$`d\varphi` and preceded by the image of an outward vector, is oriented in the target
+({forward}`TauCeti.boundaryOrientation_spec_of_isOrientationPreservingAt`). This applies to the
+inclusion of a regular domain into an oriented manifold, with the pulled-back orientation.
 
 On the zero-dimensional boundary of a one-manifold, the induced orientation at a point is a sign
-`Orientation.signBasis` against a basis indexed by `Fin 0`. That sign is `1` exactly when an
-outward tangent vector is positively oriented, and `-1` exactly when it is negatively oriented
-(`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_one_iff`,
-`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_neg_one_iff`).
+{name}`Orientation.signBasis` against a basis indexed by {lean}`Fin 0`. That sign is $`1` exactly
+when an outward tangent vector is positively oriented, and $`-1` exactly when it is negatively
+oriented ({forward}`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_one_iff`,
+{forward}`TauCeti.signBasis_orientationAt_boundaryOrientation_eq_neg_one_iff`).
 -/
 
 public section
@@ -209,9 +212,9 @@ theorem orientationAt_boundaryOrientation_model (n : ℕ)
   rw [orientationAt_boundaryOrientation, Manifold.Orientation.orientationAt_model]
   exact Orientation.halfSpaceBoundaryOrientation_basisFun n
 
-/-- Since the zeroth ambient chart vector points inward (`x₀ ≥ 0`), the standard boundary chart
-basis has the opposite orientation to `Orientation.halfSpaceBoundaryOrientation` of the ambient
-basis. -/
+/-- Since the zeroth ambient chart vector points inward ($`x_0 \ge 0`), the standard boundary chart
+basis has the opposite orientation to {name}`Orientation.halfSpaceBoundaryOrientation` of the
+ambient basis. -/
 theorem orientation_boundary_basisAt_stdBasis_eq_neg
     (α q : (𝓡∂ (n + 1)).boundary M)
     (hq : q ∈ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) α).source)
@@ -258,11 +261,11 @@ variable {E H M' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topologica
   {I : ModelWithCorners ℝ E H} [FiniteDimensional ℝ E] [TopologicalSpace M'] [ChartedSpace H M']
   [IsManifold I 1 M']
 
-/-- **Outward-first in an ambient manifold.** Let `φ` map a manifold with boundary `M` to a
-manifold `M'` of the same dimension, preserving orientations at a boundary point `x`, for instance
-the inclusion of a regular domain with the pulled-back orientation. Then an oriented basis of the
-boundary at `x`, carried into `M'` and preceded by the image under `dφ` of an outward vector, is
-oriented for `M'`. -/
+/-- *Outward-first in an ambient manifold.* Let {lean}`φ` map a manifold with boundary {lean}`M` to
+a manifold {lean}`M'` of the same dimension, preserving orientations at a boundary point {lean}`x`,
+for instance the inclusion of a regular domain with the pulled-back orientation. Then an oriented
+basis of the boundary at {lean}`x`, carried into {lean}`M'` and preceded by the image under
+$`d\varphi` of an outward vector, is oriented for {lean}`M'`. -/
 theorem boundaryOrientation_spec_of_isOrientationPreservingAt
     {o : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1))}
     {o' : Manifold.Orientation I M' (Fin (n + 1))} {φ : M → M'} (x : (𝓡∂ (n + 1)).boundary M)
@@ -317,9 +320,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (0 +
 local instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 0)) 1 ((𝓡∂ (0 + 1)).boundary M) :=
   isManifold_boundary M
 
-/-- The boundary sign at `x`, read against any basis `e` of the zero-dimensional tangent space,
-is `1` exactly when an outward tangent vector at `x`, taken as a basis of the tangent line, is
-positively oriented. -/
+/-- The boundary sign at {lean}`x`, read against any basis {lean}`e` of the zero-dimensional tangent
+space, is $`1` exactly when an outward tangent vector at {lean}`x`, taken as a basis of the tangent
+line, is positively oriented. -/
 theorem signBasis_orientationAt_boundaryOrientation_eq_one_iff
     (o : Manifold.Orientation (𝓡∂ (0 + 1)) M (Fin 1)) (x : (𝓡∂ (0 + 1)).boundary M)
     {v : TangentSpace (𝓡∂ (0 + 1)) (x : M)} (hv : IsOutwardPointing (x : M) v)
@@ -334,9 +337,9 @@ theorem signBasis_orientationAt_boundaryOrientation_eq_one_iff
   · rw [Orientation.signBasis_neg, Orientation.signBasis_orientation]
     exact ⟨fun h' ↦ absurd h' (by decide), fun h' ↦ absurd h' (Module.Ray.ne_neg_self _)⟩
 
-/-- The boundary sign at `x`, read against any basis `e` of the zero-dimensional tangent space,
-is `-1` exactly when an outward tangent vector at `x`, taken as a basis of the tangent line, is
-negatively oriented. -/
+/-- The boundary sign at {lean}`x`, read against any basis {lean}`e` of the zero-dimensional tangent
+space, is $`-1` exactly when an outward tangent vector at {lean}`x`, taken as a basis of the tangent
+line, is negatively oriented. -/
 theorem signBasis_orientationAt_boundaryOrientation_eq_neg_one_iff
     (o : Manifold.Orientation (𝓡∂ (0 + 1)) M (Fin 1)) (x : (𝓡∂ (0 + 1)).boundary M)
     {v : TangentSpace (𝓡∂ (0 + 1)) (x : M)} (hv : IsOutwardPointing (x : M) v)

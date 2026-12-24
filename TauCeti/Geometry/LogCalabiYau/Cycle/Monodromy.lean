@@ -14,35 +14,50 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monodromy of a cycle of self-intersection numbers
 
-Let `D = D_1 + ⋯ + D_n` be a cycle of rational curves with self-intersection numbers
-`d_i = D_i^2`, indexed by `ZMod n`. Developing the integral affine structure of the cone complex
-`Σ(D)` once around the origin multiplies, at each ray, by the `SL(2, ℤ)` matrix
-`stepMatrix d_i = [[0, -1], [1, -d_i]]` (Gross–Hacking–Keel, Mirror symmetry I, (1.1)), with the
-effective weight `d_0 - 2` for a single nodal curve (`affineWeight`). The product of the first
-`r` steps is `devMatrix d r`, and the product once around the cycle is the monodromy
-`monodromy d`. This file studies these products as functions of the sequence `d` alone:
+Let $`D = D_1 + \cdots + D_n` be a cycle of rational curves with self-intersection numbers
+$`d_i = D_i^2`, indexed by {forward_lean}`ZMod n`. Developing the integral affine structure of the
+cone complex $`\Sigma(D)` once around the origin multiplies, at each ray, by the
+$`\operatorname{SL}(2, \mathbb{Z})` matrix
+{forward (full := TauCeti.LogCalabiYau.stepMatrix)}`stepMatrix`
+$`d_i = \begin{pmatrix} 0 & -1 \\ 1 & -d_i \end{pmatrix}` (Gross–Hacking–Keel, Mirror symmetry I,
+(1.1)), with the effective weight $`d_0 - 2` for a single nodal curve
+({forward (full := TauCeti.LogCalabiYau.affineWeight)}`affineWeight`). The product of the first $`r`
+steps is {forward_lean (ns := TauCeti.LogCalabiYau.CornerBlowupChain)}`devMatrix d r`, and the
+product once around the cycle is the monodromy
+{forward_lean (ns := TauCeti.LogCalabiYau.CornerBlowupChain)}`monodromy d`. This file studies these
+products as functions of the sequence $`d` alone:
 
-* rotating the cycle conjugates the monodromy (`monodromy_rotate`, `isConj_monodromy_rotate`);
-* an interior blow-up, which lowers one `d_k` by `1`, multiplies the monodromy by a conjugate of
-  the shear `[[1, 0], [-1, 1]]` (`monodromy_update_sub_one`);
-* the cycle of a toric surface, whose rays satisfy `u_{i-1} + u_{i+1} = -d_i u_i`, has trivial
-  monodromy (`monodromy_eq_one_of_toric`, Gross–Hacking–Keel, Example 1.7);
-* a corner blow-up, which inserts a `(-1)`-curve between `D_k` and `D_{k+1}` and lowers `d_k`
-  and `d_{k+1}` by `1` (`cornerBlowup`), preserves the monodromy up to conjugacy
-  (`isConj_monodromy_cornerBlowup`), and so does a chain of corner blow-ups
-  (`CornerBlowupChain.isConj_monodromy`).
+* rotating the cycle conjugates the monodromy
+  ({forward (full := TauCeti.LogCalabiYau.monodromy_rotate)}`monodromy_rotate`,
+  {forward (full := TauCeti.LogCalabiYau.isConj_monodromy_rotate)}`isConj_monodromy_rotate`);
+* an interior blow-up, which lowers one $`d_k` by $`1`, multiplies the monodromy by a conjugate of
+  the shear $`[[1, 0], [-1, 1]]`
+  ({forward (full := TauCeti.LogCalabiYau.monodromy_update_sub_one)}`monodromy_update_sub_one`);
+* the cycle of a toric surface, whose rays satisfy $`u_{i-1} + u_{i+1} = -d_i u_i`, has trivial
+  monodromy
+  ({forward (full := TauCeti.LogCalabiYau.monodromy_eq_one_of_toric)}`monodromy_eq_one_of_toric`,
+  Gross–Hacking–Keel, Example 1.7);
+* a corner blow-up, which inserts a $`(-1)`-curve between $`D_k` and $`D_{k+1}` and lowers $`d_k`
+  and $`d_{k+1}` by $`1` ({forward (full := TauCeti.LogCalabiYau.cornerBlowup)}`cornerBlowup`),
+  preserves the monodromy up to conjugacy
+  ({forward (full := TauCeti.LogCalabiYau.isConj_monodromy_cornerBlowup)}`isConj_monodromy_cornerBlowup`),
+  and so does a chain of corner blow-ups
+  ({forward (full := TauCeti.LogCalabiYau.CornerBlowupChain.isConj_monodromy)}`CornerBlowupChain.isConj_monodromy`).
 
-It ends with the checks `ℙ²` and the Hirzebruch surfaces `F_N` (trivial monodromy), `ℙ²` blown up
-at an interior point of a boundary line (a nontrivial shear), and the corner blow-ups of `ℙ²`
-and of `(ℙ², nodal cubic)`.
+It ends with the checks $`\mathbb{P}^2` and the Hirzebruch surfaces $`F_N` (trivial monodromy),
+$`\mathbb{P}^2` blown up at an interior point of a boundary line (a nontrivial shear), and the
+corner blow-ups of $`\mathbb{P}^2` and of $`(\mathbb{P}^2, \text{nodal cubic})`.
 
 ## References
 
-* M. Gross, P. Hacking, and S. Keel, *Mirror symmetry for log Calabi–Yau surfaces I*,
+* M. Gross, P. Hacking, and S. Keel, _Mirror symmetry for log Calabi–Yau surfaces I_,
   Publ. Math. IHÉS 122 (2015), §1.2, (1.1), Lemma 1.6, and Example 1.7.
 -/
 
@@ -57,12 +72,12 @@ open TauCeti.ModularGroup (tPrime symplecticTransvection mul_symplecticTransvect
 
 section Matrices
 
-/-- The developing step `[[0, -1], [1, -k]] ∈ SL(2, ℤ)` across a ray of self-intersection `k`:
-the inverse of the chart transition matrix `[[-k, 1], [-1, 0]]`. -/
+/-- The developing step $`[[0, -1], [1, -k]] \in \operatorname{SL}(2, \mathbb{Z})` across a ray of
+self-intersection {lean}`k`: the inverse of the chart transition matrix $`[[-k, 1], [-1, 0]]`. -/
 def stepMatrix (k : ℤ) : SL(2, ℤ) := .mk !![0, -1; 1, -k] (by simp [det_fin_two_of])
 
-/-- Effective affine weight at index `i`: `d i` for `n ≠ 1`, and `d i - 2` for a one-component
-nodal rational curve (`n = 1`). -/
+/-- Effective affine weight at index {lean}`i`: {lean}`d i` for $`n \ne 1`, and {lean}`d i - 2` for
+a one-component nodal rational curve ($`n = 1`). -/
 def affineWeight {n : ℕ} (d : ZMod n → ℤ) (i : ZMod n) : ℤ :=
   if n = 1 then d i - 2 else d i
 
@@ -82,20 +97,21 @@ def affineWeight {n : ℕ} (d : ZMod n → ℤ) (i : ZMod n) : ℤ :=
     (stepMatrix k : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ ![1, 0] = ![0, 1] := by
   ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
-/-- Corner blow-up factorisation for `stepMatrix`: splitting `(a, b)` into `(a - 1, -1, b - 1)`
-preserves the developing product. -/
+/-- Corner blow-up factorisation for {name}`stepMatrix`: splitting $`(a, b)` into
+$`(a - 1, -1, b - 1)` preserves the developing product. -/
 theorem stepMatrix_sub_one_mul_stepMatrix_neg_one_mul_stepMatrix_sub_one (a b : ℤ) :
     stepMatrix (a - 1) * stepMatrix (-1) * stepMatrix (b - 1) = stepMatrix a * stepMatrix b := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- Lowering `k` by `1` multiplies `stepMatrix k` on the left by the transvection along `(0, 1)`. -/
+/-- Lowering {lean}`k` by $`1` multiplies {lean}`stepMatrix k` on the left by the transvection along
+$`(0, 1)`. -/
 theorem stepMatrix_sub_one (k : ℤ) :
     stepMatrix (k - 1) = symplecticTransvection ![0, 1] * stepMatrix k := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg, add_comm]
 
-/-- Corner blow-up of a self-nodal curve (`n = 1`): blowing up the node replaces `a - 2` by
-`(a - 4, -1)`, whose developing product is conjugate to `stepMatrix (a - 2)`. -/
+/-- Corner blow-up of a self-nodal curve ($`n = 1`): blowing up the node replaces $`a - 2` by
+$`(a - 4, -1)`, whose developing product is conjugate to {lean}`stepMatrix (a - 2)`. -/
 theorem tPrime_mul_stepMatrix_sub_four_mul_stepMatrix_neg_one_mul_inv (a : ℤ) :
     tPrime * (stepMatrix (a - 4) * stepMatrix (-1)) * tPrime⁻¹ = stepMatrix (a - 2) := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -105,7 +121,8 @@ end Matrices
 
 section Developing
 
-/-- The developing matrix at step `r : ℕ`, equal to `∏_{m < r} stepMatrix (affineWeight d m)`. -/
+/-- The developing matrix at step $`r : \mathbb{N}`, equal to
+$`\prod_{m < r} \operatorname{stepMatrix}(\operatorname{affineWeight}(d, m))`. -/
 def devMatrix {n : ℕ} (d : ZMod n → ℤ) : ℕ → SL(2, ℤ)
   | 0 => 1
   | r + 1 => devMatrix d r * stepMatrix (affineWeight d r)
@@ -114,17 +131,17 @@ def devMatrix {n : ℕ} (d : ZMod n → ℤ) : ℕ → SL(2, ℤ)
 @[simp] theorem devMatrix_succ {n : ℕ} (d : ZMod n → ℤ) (r : ℕ) :
     devMatrix d (r + 1) = devMatrix d r * stepMatrix (affineWeight d r) := (rfl)
 
-/-- The monodromy around the cycle of length `n`. -/
+/-- The monodromy around the cycle of length {lean}`n`. -/
 def monodromy {n : ℕ} (d : ZMod n → ℤ) : SL(2, ℤ) := devMatrix d n
-/-- Unfolding lemma for `monodromy`. -/
+/-- Unfolding lemma for {name}`monodromy`. -/
 theorem monodromy_def {n : ℕ} (d : ZMod n → ℤ) : monodromy d = devMatrix d n := (rfl)
 
-/-- Reindexing the cycle by `i ↦ i + a` shifts the effective weights. -/
+/-- Reindexing the cycle by $`i \mapsto i + a` shifts the effective weights. -/
 theorem affineWeight_shift {n : ℕ} (d : ZMod n → ℤ) (a m : ZMod n) :
     affineWeight (fun i ↦ d (i + a)) m = affineWeight d (a + m) := by
   simp only [affineWeight, add_comm m a]
 
-/-- Multiplicativity of `devMatrix` under addition of step counts. -/
+/-- Multiplicativity of {name}`devMatrix` under addition of step counts. -/
 theorem devMatrix_add {n : ℕ} (d : ZMod n → ℤ) (a b : ℕ) :
     devMatrix d (a + b) = devMatrix d a * devMatrix (fun i => d (i + (a : ZMod n))) b := by
   induction b with
@@ -133,7 +150,7 @@ theorem devMatrix_add {n : ℕ} (d : ZMod n → ℤ) (a b : ℕ) :
     rw [← Nat.add_assoc, devMatrix_succ, ih, devMatrix_succ, affineWeight_shift, Nat.cast_add,
       mul_assoc]
 
-/-- Congruence of `devMatrix` on initial segments where `affineWeight` agrees. -/
+/-- Congruence of {name}`devMatrix` on initial segments where {name}`affineWeight` agrees. -/
 theorem devMatrix_congr {n₁ n₂ : ℕ} {d₁ : ZMod n₁ → ℤ} {d₂ : ZMod n₂ → ℤ} (r : ℕ)
     (h : ∀ m < r, affineWeight d₁ m = affineWeight d₂ m) : devMatrix d₁ r = devMatrix d₂ r := by
   induction r with
@@ -141,7 +158,8 @@ theorem devMatrix_congr {n₁ n₂ : ℕ} {d₁ : ZMod n₁ → ℤ} {d₂ : ZMo
   | succ r ih =>
     simp [devMatrix, ih (fun m hm => h m (Nat.lt_succ_of_lt hm)), h r (Nat.lt_succ_self r)]
 
-/-- Rotating the cycle by one step conjugates the monodromy by `stepMatrix (affineWeight d 0)`. -/
+/-- Rotating the cycle by one step conjugates the monodromy by
+{lean}`stepMatrix (affineWeight d 0)`. -/
 theorem monodromy_rotate {n : ℕ} (d : ZMod n → ℤ) :
     monodromy (fun i => d (i + 1)) =
       (stepMatrix (affineWeight d 0))⁻¹ * monodromy d * stepMatrix (affineWeight d 0) := by
@@ -161,13 +179,14 @@ theorem monodromy_rotate {n : ℕ} (d : ZMod n → ℤ) :
       · simp [affineWeight_of_ne_one hn1, ZMod.natCast_sub_one_add_one hn]
     rw [h1, h2]; simp only [inv_mul_cancel_left]
 
-/-- Rotating a cycle preserves `monodromy` up to conjugacy in `SL(2, ℤ)`. -/
+/-- Rotating a cycle preserves {name}`monodromy` up to conjugacy in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem isConj_monodromy_rotate {n : ℕ} (d : ZMod n → ℤ) :
     IsConj (monodromy d) (monodromy (fun i => d (i + 1))) :=
   isConj_iff.mpr ⟨(stepMatrix (affineWeight d 0))⁻¹, by rw [monodromy_rotate, inv_inv]⟩
 
-/-- Lowering `d k` by `1` (an interior blow-up) multiplies `monodromy d` on the left by a
-transvection along the image of `(0, 1)` under the developing matrix at `k`. -/
+/-- Lowering {lean}`d k` by $`1` (an interior blow-up) multiplies {lean}`monodromy d` on the left by
+a transvection along the image of $`(0, 1)` under the developing matrix at {lean}`k`. -/
 theorem monodromy_update_sub_one {n : ℕ} (d : ZMod n → ℤ) (k : Fin n) :
     monodromy (Function.update d (k : ZMod n) (d k - 1)) =
       symplecticTransvection ((devMatrix d k.val : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ ![0, 1]) *
@@ -203,8 +222,9 @@ end Developing
 
 section ToricMonodromy
 
-/-- For a cyclic family of integral vectors `u` in which consecutive vectors form a basis of
-determinant `1`, the matrix of `SL(2, ℤ)` with columns `u (i - 1)` and `u i`. -/
+/-- For a cyclic family of integral vectors {lean}`u` in which consecutive vectors form a basis of
+determinant $`1`, the matrix of $`\operatorname{SL}(2, \mathbb{Z})` with columns {lean}`u (i - 1)`
+and {lean}`u i`. -/
 def toricFrameMatrix {n : ℕ} (u : ZMod n → Fin 2 → ℤ)
     (hdet : ∀ i, u i 0 * u (i + 1) 1 - u i 1 * u (i + 1) 0 = 1) (i : ZMod n) : SL(2, ℤ) :=
   .mk !![u (i - 1) 0, u i 0; u (i - 1) 1, u i 1] (by
@@ -215,8 +235,8 @@ def toricFrameMatrix {n : ℕ} (u : ZMod n → Fin 2 → ℤ)
     (toricFrameMatrix u hdet i : Matrix (Fin 2) (Fin 2) ℤ) =
       !![u (i - 1) 0, u i 0; u (i - 1) 1, u i 1] := (rfl)
 
-/-- If `u (i - 1) + u (i + 1) = -d_i u i`, one developing step `stepMatrix d_i` moves the frame
-`(u (i - 1), u i)` to the frame `(u i, u (i + 1))`. -/
+/-- If $`u (i - 1) + u (i + 1) = -d_i u i`, one developing step $`\operatorname{stepMatrix}(d_i)`
+moves the frame {lean}`(u (i - 1), u i)` to the frame {lean}`(u i, u (i + 1))`. -/
 theorem toricFrameMatrix_mul_stepMatrix {n : ℕ} (d : ZMod n → ℤ) (u : ZMod n → Fin 2 → ℤ)
     (hdet : ∀ i, u i 0 * u (i + 1) 1 - u i 1 * u (i + 1) 0 = 1) {i : ZMod n}
     (hwall : u (i - 1) + u (i + 1) = (-d i) • u i) :
@@ -229,9 +249,9 @@ theorem toricFrameMatrix_mul_stepMatrix {n : ℕ} (d : ZMod n → ℤ) (u : ZMod
     simp [toricFrameMatrix, Matrix.mul_apply, Fin.sum_univ_two, add_sub_cancel_right, hw] <;>
     ring
 
-/-- A cycle of self-intersection numbers `d` coming from a cyclic family of integral vectors `u`
-with consecutive determinants `1` and `u (i - 1) + u (i + 1) = -d_i u i`, as the rays of a
-smooth complete toric surface do, has trivial monodromy (Gross–Hacking–Keel, Example 1.7). -/
+/-- A cycle of self-intersection numbers {lean}`d` coming from a cyclic family of integral vectors
+{lean}`u` with consecutive determinants $`1` and $`u (i - 1) + u (i + 1) = -d_i u i`, as the rays of
+a smooth complete toric surface do, has trivial monodromy (Gross–Hacking–Keel, Example 1.7). -/
 theorem monodromy_eq_one_of_toric {n : ℕ} (d : ZMod n → ℤ)
     (u : ZMod n → Fin 2 → ℤ)
     (hdet : ∀ i, u i 0 * u (i + 1) 1 - u i 1 * u (i + 1) 0 = 1)
@@ -258,12 +278,12 @@ end ToricMonodromy
 
 section CornerBlowup
 
-/-- Index map from the subdivided cycle `ZMod (n + 1)` to `ZMod n`, collapsing the new ray
-`k + 1` onto `k`. -/
+/-- Index map from the subdivided cycle {lean}`ZMod (n + 1)` to {lean}`ZMod n`, collapsing the new
+ray $`k + 1` onto {lean}`k`. -/
 def cornerShiftDown {n : ℕ} (k : Fin n) (j : ZMod (n + 1)) : ZMod n :=
   if j.val ≤ k.val then (j.val : ZMod n) else ((j.val - 1 : ℕ) : ZMod n)
 
-/-- The representative of `cornerShiftDown k j`. -/
+/-- The representative of {lean}`cornerShiftDown k j`. -/
 theorem cornerShiftDown_val {n : ℕ} (k : Fin n) (j : ZMod (n + 1)) :
     (cornerShiftDown k j).val = if j.val ≤ k.val then j.val else j.val - 1 := by
   have : NeZero n := ⟨Nat.ne_of_gt k.pos⟩
@@ -271,17 +291,17 @@ theorem cornerShiftDown_val {n : ℕ} (k : Fin n) (j : ZMod (n + 1)) :
   dsimp only [cornerShiftDown]
   split_ifs <;> exact ZMod.val_natCast_of_lt (by omega)
 
-/-- `cornerShiftDown k` is the identity on the indices up to `k`. -/
+/-- {lean}`cornerShiftDown k` is the identity on the indices up to {lean}`k`. -/
 theorem cornerShiftDown_of_le {n : ℕ} (k : Fin n) {j : ZMod (n + 1)} (hj : j.val ≤ k.val) :
     cornerShiftDown k j = (j.val : ZMod n) := ite_eq_left hj
 
-/-- `cornerShiftDown k` lowers the indices beyond `k` by one. -/
+/-- {lean}`cornerShiftDown k` lowers the indices beyond {lean}`k` by one. -/
 theorem cornerShiftDown_of_gt {n : ℕ} (k : Fin n) {j : ZMod (n + 1)} (hj : k.val < j.val) :
     cornerShiftDown k j = ((j.val - 1 : ℕ) : ZMod n) := ite_eq_right (by omega)
 
-/-- The self-intersection sequence obtained by blowing up the node between components `k` and
-`k + 1` in a cycle of length `n ≥ 1`. For an irreducible nodal curve (`n = 1`), the strict
-transform has self-intersection `d 0 - 4` and the exceptional curve has `-1`. -/
+/-- The self-intersection sequence obtained by blowing up the node between components {lean}`k` and
+$`k + 1` in a cycle of length $`n \ge 1`. For an irreducible nodal curve ($`n = 1`), the strict
+transform has self-intersection {lean}`d 0 - 4` and the exceptional curve has $`-1`. -/
 def cornerBlowup {n : ℕ} (d : ZMod n → ℤ) (k : Fin n) (j : ZMod (n + 1)) : ℤ :=
   if n = 1 then
     if j.val = 1 then -1 else d 0 - 4
@@ -295,8 +315,8 @@ def cornerBlowup {n : ℕ} (d : ZMod n → ℤ) (k : Fin n) (j : ZMod (n + 1)) :
 @[simp] theorem cornerBlowup_one_one (d : ZMod 1 → ℤ) (k : Fin 1) :
     cornerBlowup d k 1 = -1 := by simp [cornerBlowup, ZMod.val_one]
 
-/-- Away from the exceptional curve `k + 1` and its two neighbours, `cornerBlowup d k` is `d`
-read through `cornerShiftDown k`. -/
+/-- Away from the exceptional curve $`k + 1` and its two neighbours, {lean}`cornerBlowup d k` is
+{lean}`d` read through {lean}`cornerShiftDown k`. -/
 theorem cornerBlowup_of_ne {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) (k : Fin n) {j : ZMod (n + 1)}
     (hj : j.val ≠ k.val + 1) (h1 : j ≠ (k.val : ZMod (n + 1)))
     (h2 : j ≠ (k.val : ZMod (n + 1)) + 2) :
@@ -309,19 +329,19 @@ private lemma cornerBlowup_of_mem {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) 
     cornerBlowup d k j = d (cornerShiftDown k j) - 1 := by
   simp [cornerBlowup, show n ≠ 1 by omega, hj, h]
 
-/-- The strict transform of `D_k` has self-intersection `d_k - 1`. -/
+/-- The strict transform of $`D_k` has self-intersection $`d_k - 1`. -/
 @[simp]
 theorem cornerBlowup_apply_self {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) (k : Fin n) :
     cornerBlowup d k (k.val : ZMod (n + 1)) = d (k.val : ZMod n) - 1 := by
   have h0 : (k.val : ZMod (n + 1)).val = k.val := ZMod.val_natCast_of_lt (by omega)
   rw [cornerBlowup_of_mem hn d k (by omega) (Or.inl rfl), cornerShiftDown_of_le k h0.le, h0]
 
-/-- The exceptional curve `k + 1` of a corner blow-up has self-intersection `-1`. -/
+/-- The exceptional curve $`k + 1` of a corner blow-up has self-intersection $`-1`. -/
 theorem cornerBlowup_of_val_eq_add_one {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) (k : Fin n)
     {j : ZMod (n + 1)} (hj : j.val = k.val + 1) : cornerBlowup d k j = -1 := by
   simp [cornerBlowup, show n ≠ 1 by omega, hj]
 
-/-- The exceptional curve of a corner blow-up has self-intersection `-1`. -/
+/-- The exceptional curve of a corner blow-up has self-intersection $`-1`. -/
 @[simp]
 theorem cornerBlowup_apply_add_one {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) (k : Fin n) :
     cornerBlowup d k ((k.val : ZMod (n + 1)) + 1) = -1 :=
@@ -336,7 +356,7 @@ private lemma cornerBlowup_last_add_two_eq_zero {n : ℕ} {k : Fin n} (hk : k.va
   push_cast at hz
   exact hz
 
-/-- The strict transform of `D_{k+1}` has self-intersection `d_{k+1} - 1`. -/
+/-- The strict transform of $`D_{k+1}` has self-intersection $`d_{k+1} - 1`. -/
 @[simp]
 theorem cornerBlowup_apply_add_two {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) (k : Fin n) :
     cornerBlowup d k ((k.val : ZMod (n + 1)) + 2) = d ((k.val : ZMod n) + 1) - 1 := by
@@ -352,9 +372,9 @@ theorem cornerBlowup_apply_add_two {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ)
     rw [cornerBlowup_of_mem hn d k (by rw [heq, ZMod.val_zero]; omega) (Or.inr rfl), heq, hk0,
       cornerShiftDown_of_le k (by rw [ZMod.val_zero]; omega), ZMod.val_zero, Nat.cast_zero]
 
-/-- `cornerBlowup_of_ne` at a cast index `m < n + 1`, with the side conditions on `m` stated in
-`ℕ`. The strict transform of `D_{k+1}` sits at `(k + 2) % (n + 1)`, which is `0` at the last
-corner. -/
+/-- {name}`cornerBlowup_of_ne` at a cast index $`m < n + 1`, with the side conditions on {lean}`m`
+stated in $`\mathbb{N}`. The strict transform of $`D_{k+1}` sits at {lean}`(k + 2) % (n + 1)`, which
+is $`0` at the last corner. -/
 private lemma cornerBlowup_natCast_of_ne {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ) (k : Fin n)
     {m : ℕ} (hm : m < n + 1) (h₀ : m ≠ k.val) (h₁ : m ≠ k.val + 1)
     (h₂ : m ≠ (k.val + 2) % (n + 1)) :
@@ -365,7 +385,7 @@ private lemma cornerBlowup_natCast_of_ne {n : ℕ} (hn : 2 ≤ n) (d : ZMod n �
   exact cornerBlowup_of_ne hn d k (by rwa [ZMod.val_natCast_of_lt hm])
     (hinj.ne hm (show k.val < n + 1 by omega) h₀) h
 
-/-- Before the blown-up corner, `cornerBlowup d k` agrees with `d`. -/
+/-- Before the blown-up corner, {lean}`cornerBlowup d k` agrees with {lean}`d`. -/
 theorem cornerBlowup_natCast_of_lt {n : ℕ} (d : ZMod n → ℤ) {k : Fin n} (hk : k.val + 1 < n)
     {m : ℕ} (hm : m < k.val) : cornerBlowup d k m = d m := by
   have hval : (m : ZMod (n + 1)).val = m := ZMod.val_natCast_of_lt (by omega)
@@ -373,7 +393,7 @@ theorem cornerBlowup_natCast_of_lt {n : ℕ} (d : ZMod n → ℤ) {k : Fin n} (h
     (by rw [Nat.mod_eq_of_lt (show k.val + 2 < n + 1 by omega)]; omega),
     cornerShiftDown_of_le k (by omega), hval]
 
-/-- After the blown-up corner, `cornerBlowup d k` is `d` shifted by one index. -/
+/-- After the blown-up corner, {lean}`cornerBlowup d k` is {lean}`d` shifted by one index. -/
 theorem cornerBlowup_natCast_of_gt {n : ℕ} (d : ZMod n → ℤ) {k : Fin n}
     {m : ℕ} (hm₁ : k.val + 2 < m) (hm₂ : m < n + 1) :
     cornerBlowup d k m = d ((m - 1 : ℕ) : ZMod n) := by
@@ -382,7 +402,7 @@ theorem cornerBlowup_natCast_of_gt {n : ℕ} (d : ZMod n → ℤ) {k : Fin n}
     (by rw [Nat.mod_eq_of_lt (show k.val + 2 < n + 1 by omega)]; omega),
     cornerShiftDown_of_gt k (by omega), hval]
 
-/-- Corner blow-up at a non-final index `k` preserves `monodromy` literally. -/
+/-- Corner blow-up at a non-final index {lean}`k` preserves {name}`monodromy` literally. -/
 theorem monodromy_cornerBlowup_of_lt {n : ℕ} (d : ZMod n → ℤ) {k : Fin n}
     (hk : k.val + 1 < n) : monodromy (cornerBlowup d k) = monodromy d := by
   have hn : 2 ≤ n := by omega
@@ -477,8 +497,8 @@ theorem cornerBlowup_rotate_of_last {n : ℕ} (hn : 2 ≤ n) (d : ZMod n → ℤ
     simp only [hj1, hjm2, hcast, show n - 2 + 1 = n - 1 by omega]
   exact cornerBlowup_add_one_last_lt hn d k hk (by omega)
 
-/-- Corner blow-up of a self-nodal curve (`n = 1`) conjugates the monodromy by
-`TauCeti.ModularGroup.tPrime`, the shear `[[1, 0], [1, 1]]`. -/
+/-- Corner blow-up of a self-nodal curve ($`n = 1`) conjugates the monodromy by
+{name}`TauCeti.ModularGroup.tPrime`, the shear $`[[1, 0], [1, 1]]`. -/
 theorem tPrime_mul_monodromy_cornerBlowup_mul_inv_of_zmodOne (d : ZMod 1 → ℤ) (k : Fin 1) :
     tPrime * monodromy (cornerBlowup d k) * tPrime⁻¹ = monodromy d := by
   simp only [monodromy_def, devMatrix_succ, devMatrix_zero, one_mul, affineWeight_of_ne_one
@@ -486,7 +506,8 @@ theorem tPrime_mul_monodromy_cornerBlowup_mul_inv_of_zmodOne (d : ZMod 1 → ℤ
     Nat.cast_zero, Nat.cast_one]
   exact tPrime_mul_stepMatrix_sub_four_mul_stepMatrix_neg_one_mul_inv (d 0)
 
-/-- Corner blow-up preserves the monodromy up to conjugacy in `SL(2, ℤ)` for every `n ≥ 1`. -/
+/-- Corner blow-up preserves the monodromy up to conjugacy in $`\operatorname{SL}(2, \mathbb{Z})`
+for every $`n \ge 1`. -/
 theorem isConj_monodromy_cornerBlowup {n : ℕ} (d : ZMod n → ℤ) (k : Fin n) :
     IsConj (monodromy (cornerBlowup d k)) (monodromy d) := by
   rcases Nat.lt_trichotomy n 1 with hn0 | rfl | hn2
@@ -502,8 +523,8 @@ theorem isConj_monodromy_cornerBlowup {n : ℕ} (d : ZMod n → ℤ) (k : Fin n)
       rw [hrot, monodromy_cornerBlowup_of_lt dRot (by dsimp [k']; omega)] at hc1
       exact hc1.trans (isConj_monodromy_rotate d).symm
 
-/-- A finite sequence of corner blow-ups starting from the cycle `(n, d)` and ending at the cycle
-`(n', d')`. -/
+/-- A finite sequence of corner blow-ups starting from the cycle $`(n, d)` and ending at the cycle
+$`(n', d')`. -/
 inductive CornerBlowupChain : ∀ {n : ℕ}, (ZMod n → ℤ) → ∀ {n' : ℕ}, (ZMod n' → ℤ) → Type
   | refl {n : ℕ} (d : ZMod n → ℤ) : CornerBlowupChain d d
   | step {n : ℕ} {d : ZMod n → ℤ} {n' : ℕ} {d' : ZMod n' → ℤ} :
@@ -532,7 +553,8 @@ def trans {n₁ : ℕ} {d₁ : ZMod n₁ → ℤ} {n₂ : ℕ} {d₂ : ZMod n₂
     {d₃ : ZMod n₃ → ℤ} (c₁ : CornerBlowupChain d₁ d₂) (c₂ : CornerBlowupChain d₂ d₃)
     (k : Fin n₃) : c₁.trans (c₂.step k) = (c₁.trans c₂).step k := (rfl)
 
-/-- A chain of corner blow-ups preserves the monodromy up to conjugacy in `SL(2, ℤ)`. -/
+/-- A chain of corner blow-ups preserves the monodromy up to conjugacy in
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem isConj_monodromy {n : ℕ} {d : ZMod n → ℤ} {n' : ℕ} {d' : ZMod n' → ℤ}
     (c : CornerBlowupChain d d') : IsConj (monodromy d') (monodromy d) := by
   induction c with
@@ -554,35 +576,35 @@ end CornerBlowup
 
 section Checks
 
-/-- Primitive ray generators of the fan of `ℙ²`, in counterclockwise order, indexed through
-`ZMod.finEquiv`. -/
+/-- Primitive ray generators of the fan of $`\mathbb{P}^2`, in counterclockwise order, indexed
+through {name}`ZMod.finEquiv`. -/
 def projectivePlaneRays : ZMod 3 → Fin 2 → ℤ :=
   ![![1, 0], ![0, 1], ![-1, -1]] ∘ (ZMod.finEquiv 3).symm
 
-/-- Consecutive rays of the fan of `ℙ²` form a basis of determinant `1`. -/
+/-- Consecutive rays of the fan of $`\mathbb{P}^2` form a basis of determinant $`1`. -/
 theorem projectivePlaneRays_det (i : ZMod 3) :
     projectivePlaneRays i 0 * projectivePlaneRays (i + 1) 1 -
       projectivePlaneRays i 1 * projectivePlaneRays (i + 1) 0 = 1 := by
   fin_cases i <;> decide
 
-/-- The rays of the fan of `ℙ²` satisfy `u_{i-1} + u_{i+1} = -u_i`: every boundary line of `ℙ²`
-has self-intersection `1`. -/
+/-- The rays of the fan of $`\mathbb{P}^2` satisfy $`u_{i-1} + u_{i+1} = -u_i`: every boundary line
+of $`\mathbb{P}^2` has self-intersection $`1`. -/
 theorem projectivePlaneRays_wall (i : ZMod 3) :
     projectivePlaneRays (i - 1) + projectivePlaneRays (i + 1) =
       (-1 : ℤ) • projectivePlaneRays i := by
   fin_cases i <;> decide
 
-/-- The triangle of lines in `ℙ²` has trivial monodromy, by `monodromy_eq_one_of_toric` applied to
-the fan of `ℙ²`. -/
+/-- The triangle of lines in $`\mathbb{P}^2` has trivial monodromy, by
+{name}`monodromy_eq_one_of_toric` applied to the fan of $`\mathbb{P}^2`. -/
 theorem monodromy_projectivePlane : monodromy (fun _ : ZMod 3 => (1 : ℤ)) = 1 :=
   monodromy_eq_one_of_toric _ projectivePlaneRays projectivePlaneRays_det projectivePlaneRays_wall
 
-/-- Primitive ray generators of the fan of the Hirzebruch surface `F_N`, in counterclockwise
-order, indexed through `ZMod.finEquiv`. -/
+/-- Primitive ray generators of the fan of the Hirzebruch surface $`F_N`, in counterclockwise
+order, indexed through {name}`ZMod.finEquiv`. -/
 def hirzebruchRays (N : ℤ) : ZMod 4 → Fin 2 → ℤ :=
   ![![0, 1], ![-1, N], ![0, -1], ![1, 0]] ∘ (ZMod.finEquiv 4).symm
 
-/-- Consecutive rays of the fan of `F_N` form a basis of determinant `1`. -/
+/-- Consecutive rays of the fan of $`F_N` form a basis of determinant $`1`. -/
 theorem hirzebruchRays_det (N : ℤ) (i : ZMod 4) :
     hirzebruchRays N i 0 * hirzebruchRays N (i + 1) 1 -
       hirzebruchRays N i 1 * hirzebruchRays N (i + 1) 0 = 1 := by
@@ -591,8 +613,8 @@ theorem hirzebruchRays_det (N : ℤ) (i : ZMod 4) :
     RingEquiv.symm_apply_apply]
   fin_cases i <;> simp
 
-/-- The rays of the fan of `F_N` satisfy `u_{i-1} + u_{i+1} = -d_i u_i` for the self-intersection
-numbers `d = (-N, 0, N, 0)` of the boundary of `F_N`. -/
+/-- The rays of the fan of $`F_N` satisfy $`u_{i-1} + u_{i+1} = -d_i u_i` for the self-intersection
+numbers $`d = (-N, 0, N, 0)` of the boundary of $`F_N`. -/
 theorem hirzebruchRays_wall (N : ℤ) (i : ZMod 4) :
     hirzebruchRays N (i - 1) + hirzebruchRays N (i + 1) =
       -(![-N, 0, N, 0] ∘ (ZMod.finEquiv 4).symm) i • hirzebruchRays N i := by
@@ -601,14 +623,14 @@ theorem hirzebruchRays_wall (N : ℤ) (i : ZMod 4) :
     ← map_sub, RingEquiv.symm_apply_apply]
   fin_cases i <;> simp
 
-/-- The Hirzebruch surface `F_N` has trivial monodromy for every `N`, by
-`monodromy_eq_one_of_toric` applied to its fan. -/
+/-- The Hirzebruch surface $`F_N` has trivial monodromy for every {lean}`N`, by
+{name}`monodromy_eq_one_of_toric` applied to its fan. -/
 theorem monodromy_hirzebruch (N : ℤ) :
     monodromy (![-N, 0, N, 0] ∘ (ZMod.finEquiv 4).symm) = 1 :=
   monodromy_eq_one_of_toric _ (hirzebruchRays N) (hirzebruchRays_det N) (hirzebruchRays_wall N)
 
-/-- Blowing up `ℙ²` at an interior point of a boundary line gives the self-intersection numbers
-`(0, 1, 1)`, whose monodromy is the shear `[[1, 0], [-1, 1]]`. -/
+/-- Blowing up $`\mathbb{P}^2` at an interior point of a boundary line gives the self-intersection
+numbers $`(0, 1, 1)`, whose monodromy is the shear $`[[1, 0], [-1, 1]]`. -/
 theorem monodromy_projectivePlane_interiorBlowup :
     monodromy (![0, 1, 1] ∘ (ZMod.finEquiv 3).symm) = symplecticTransvection ![0, 1] := by
   let k : Fin 3 := 0
@@ -619,21 +641,22 @@ theorem monodromy_projectivePlane_interiorBlowup :
   rw [h, monodromy_update_sub_one (fun _ => 1) k, monodromy_projectivePlane]
   simp [k]
 
-/-- Blowing up `ℙ²` at an interior point of a boundary line gives nontrivial monodromy. -/
+/-- Blowing up $`\mathbb{P}^2` at an interior point of a boundary line gives nontrivial monodromy.
+-/
 theorem monodromy_projectivePlane_interiorBlowup_ne_one :
     monodromy (![0, 1, 1] ∘ (ZMod.finEquiv 3).symm) ≠ 1 := by
   rw [monodromy_projectivePlane_interiorBlowup]
   intro h
   simpa using congrArg (fun M : SL(2, ℤ) => M 1 0) h
 
-/-- A corner blow-up of the triangle of lines in `ℙ²` still has trivial monodromy. -/
+/-- A corner blow-up of the triangle of lines in $`\mathbb{P}^2` still has trivial monodromy. -/
 theorem monodromy_cornerBlowup_projectivePlane :
     monodromy (cornerBlowup (fun _ : ZMod 3 => (1 : ℤ)) 0) = 1 := by
   rw [monodromy_cornerBlowup_of_lt _ (by decide), monodromy_projectivePlane]
 
-/-- For `(ℙ², nodal cubic)` (`n = 1`, `d = (9)`), the monodromy is `stepMatrix 7`, and three
-corner blow-ups give the cycles `(5, -1)`, `(4, -1, -2)` and `(3, -1, -3, -1)`, whose monodromy is
-conjugate to `stepMatrix 7`. -/
+/-- For $`(\mathbb{P}^2, \text{nodal cubic})` ($`n = 1`, $`d = (9)`), the monodromy is
+{lean}`stepMatrix 7`, and three corner blow-ups give the cycles $`(5, -1)`, $`(4, -1, -2)` and
+$`(3, -1, -3, -1)`, whose monodromy is conjugate to {lean}`stepMatrix 7`. -/
 theorem monodromy_nodalCubic :
     let d₀ : ZMod 1 → ℤ := fun _ => 9
     let d₁ := cornerBlowup d₀ 0

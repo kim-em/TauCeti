@@ -7,53 +7,58 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Character
 public import Mathlib.GroupTheory.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period lattices under isogenies and quotient maps
 
-Let `f : G → G'` be a continuous homomorphism of commutative finite-dimensional real Lie groups,
-with `G` connected. Its Lie map `df : 𝔤 → 𝔤'` carries the period lattice
-`Λ_ℤ(G) = (2π)⁻¹ ker(exp)` into `Λ_ℤ(G')` (`ContinuousMonoidHom.lieMap_mem_periodLattice`), but in
-general not onto it. When `df` is surjective, for instance when `f` is a quotient map, the image
-has index
+Let $`f : G \to G'` be a continuous homomorphism of commutative finite-dimensional real Lie groups,
+with $`G` connected. Its Lie map $`df : \mathfrak{g} \to \mathfrak{g}'` carries the period lattice
+$`\Lambda_{\mathbb{Z}}(G) = (2\pi)^{-1} \ker(\exp)` into $`\Lambda_{\mathbb{Z}}(G')`
+({name}`ContinuousMonoidHom.lieMap_mem_periodLattice`), but in general not onto it. When $`df` is
+surjective, for instance when $`f` is a quotient map, the image has index
 
-`[Λ_ℤ(G') : df(Λ_ℤ(G))] = [ker f : exp(ker df)]`
+$`[\Lambda_{\mathbb{Z}}(G') : df(\Lambda_{\mathbb{Z}}(G))] = [\ker f : \exp(\ker df)]`
 
-(`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_of_surjective`), where `exp(ker df)` is
-the subgroup of exponentials of the kernel of `df`. Indeed, for a linear right inverse `s` of
-`df`, the map `Y ↦ exp(s(2π Y))` sends `Λ_ℤ(G')` into `ker f`, every element of `ker f` is reached
-up to `exp(ker df)`, since every element of the connected group `G` is an exponential, and modulo
-`exp(ker df)` its kernel on `Λ_ℤ(G')` is exactly `df(Λ_ℤ(G))`. The subgroup `exp(ker df)` is the
-identity component of `ker f`
-(`ContinuousMonoidHom.image_lieExp_ker_lieMap` in
-`TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Quotient`), which gives the quotient form of the
-index.
+({forward}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_of_surjective`), where
+$`\exp(\ker df)` is the subgroup of exponentials of the kernel of $`df`. Indeed, for a linear right
+inverse $`s` of $`df`, the map $`Y \mapsto \exp(s(2\pi Y))` sends $`\Lambda_{\mathbb{Z}}(G')` into
+$`\ker f`, every element of $`\ker f` is reached up to $`\exp(\ker df)`, since every element of the
+connected group $`G` is an exponential, and modulo $`\exp(\ker df)` its kernel on
+$`\Lambda_{\mathbb{Z}}(G')` is exactly $`df(\Lambda_{\mathbb{Z}}(G))`. The subgroup $`\exp(\ker df)`
+is the identity component of $`\ker f`
+({name (scope := "TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Quotient")}`ContinuousMonoidHom.image_lieExp_ker_lieMap`
+in {module -checked}`TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Quotient`), which gives the
+quotient form of the index.
 
-When `df` is a linear isomorphism, for instance for a surjective homomorphism with finite kernel
-between groups of the same dimension (an *isogeny*), `exp(ker df)` is trivial and the index is the
-order of the kernel of `f`,
+When $`df` is a linear isomorphism, for instance for a surjective homomorphism with finite kernel
+between groups of the same dimension (an _isogeny_), $`\exp(\ker df)` is trivial and the index is
+the order of the kernel of $`f`,
 
-`[Λ_ℤ(G') : df(Λ_ℤ(G))] = |ker f|`
+$`[\Lambda_{\mathbb{Z}}(G') : df(\Lambda_{\mathbb{Z}}(G))] = |\ker f|`
 
-(`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`).
+({forward}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`).
 
-The hypothesis on `df` is met by isogenies: if `ker f` is discrete then `df` is injective
-(`ContinuousMonoidHom.lieMap_injective_of_discreteTopology_ker` in
-`TauCeti.Geometry.Lie.Subgroup.Kernel`). The central isogeny of the torus
-of `U(2)` is worked out in `TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Isogeny.UnitaryTorus`.
+The hypothesis on $`df` is met by isogenies: if $`\ker f` is discrete then $`df` is injective
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Kernel")}`ContinuousMonoidHom.lieMap_injective_of_discreteTopology_ker`
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Kernel`). The central isogeny of the torus of
+$`U(2)` is worked out in
+{module -checked}`TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Isogeny.UnitaryTorus`.
 
 ## Main results
 
-* `ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_of_surjective`: for commutative groups
-  with connected source and surjective Lie map, the image of the period lattice of the source has
-  index `[ker f : exp(ker df)]` in the period lattice of the target.
-* `ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`: for commutative groups with connected
-  source and bijective Lie map, the image of the period lattice of the source has index the order
-  of the kernel in the period lattice of the target.
+* {forward}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_of_surjective`: for commutative
+  groups with connected source and surjective Lie map, the image of the period lattice of the source
+  has index $`[\ker f : \exp(\ker df)]` in the period lattice of the target.
+* {forward}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`: for commutative groups with
+  connected source and bijective Lie map, the image of the period lattice of the source has index
+  the order of the kernel in the period lattice of the target.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map).
 -/
 
@@ -86,9 +91,9 @@ private theorem mem_periodLattice_iff_lieExpAddMonoidHom {X : LeftInvariantDeriv
   rw [mem_periodLattice, ← mem_ker_lieExpAddMonoidHom, AddMonoidHom.mem_ker]
 
 omit [T2Space G'] [BoundarylessManifold I' G'] [IsMulCommutative G'] in
-/-- The kernel step of the index formula: for a right inverse `s` of the Lie map `df` and `Y` in
-the period lattice of `G'`, `exp(s(2π Y))` lies in `exp(ker df)` exactly when `Y` lies in
-`df(Λ_ℤ(G))`. -/
+/-- The kernel step of the index formula: for a right inverse {lean}`s` of the Lie map $`df` and
+{lean}`Y` in the period lattice of {lean}`G'`, $`\exp(s(2\pi Y))` lies in $`\exp(\ker df)` exactly
+when {lean}`Y` lies in $`df(\Lambda_{\mathbb{Z}}(G))`. -/
 private theorem lieExpAddMonoidHom_mem_map_ker_iff (f : G →ₜ* G')
     (s : LeftInvariantDerivation I' G' →ₗ[ℝ] LeftInvariantDerivation I G)
     (hs : ∀ Y, lieMap (I := I) (I' := I') f (s Y) = Y) {Y : LeftInvariantDerivation I' G'} :
@@ -111,9 +116,9 @@ private theorem lieExpAddMonoidHom_mem_map_ker_iff (f : G →ₜ* G')
 
 variable [PreconnectedSpace G]
 
-/-- The image step of the index formula: for a right inverse `s` of the Lie map `df`, the map
-`Y ↦ exp(s(2π Y))` modulo `exp(ker df)` sends the period lattice of `G'` onto the image of
-`ker f`. -/
+/-- The image step of the index formula: for a right inverse {lean}`s` of the Lie map $`df`, the map
+$`Y \mapsto \exp(s(2\pi Y))` modulo $`\exp(\ker df)` sends the period lattice of {lean}`G'` onto the
+image of $`\ker f`. -/
 private theorem map_periodLattice_eq_map_ker (f : G →ₜ* G')
     (s : LeftInvariantDerivation I' G' →ₗ[ℝ] LeftInvariantDerivation I G)
     (hs : ∀ Y, lieMap (I := I) (I' := I') f (s Y) = Y) :
@@ -153,11 +158,12 @@ private theorem map_periodLattice_eq_map_ker (f : G →ₜ* G')
         smul_inv_smul₀ two_pi_pos.ne', ← map_neg, ← map_add]
       exact ⟨-s (lieMap (I := I) (I' := I') f X) + X, by simp [hs], rfl⟩
 
-/-- **The index of the period lattice under a homomorphism with surjective Lie map.** Let
-`f : G → G'` be a continuous homomorphism of commutative Lie groups, with `G` connected, whose Lie
-map `df` is surjective. Then the image `df(Λ_ℤ(G))` of the period lattice of `G` has index
-`[ker f : exp(ker df)]` in the period lattice of `G'`, where `exp(ker df)` is the image of the
-kernel of `df` under the exponential, a subgroup of `ker f`. -/
+/-- *The index of the period lattice under a homomorphism with surjective Lie map.* Let
+$`f : G \to G'` be a continuous homomorphism of commutative Lie groups, with {lean}`G` connected,
+whose Lie map $`df` is surjective. Then the image $`df(\Lambda_{\mathbb{Z}}(G))` of the period
+lattice of {lean}`G` has index $`[\ker f : \exp(\ker df)]` in the period lattice of {lean}`G'`,
+where $`\exp(\ker df)` is the image of the kernel of $`df` under the exponential, a subgroup of
+$`\ker f`. -/
 theorem relIndex_map_lieMap_periodLattice_of_surjective (f : G →ₜ* G')
     (hf : Function.Surjective (lieMap (I := I) (I' := I') f)) :
     ((periodLattice I G).map (lieMap (I := I) (I' := I') f).toLinearMap.toAddMonoidHom).relIndex
@@ -186,10 +192,11 @@ theorem relIndex_map_lieMap_periodLattice_of_surjective (f : G →ₜ* G')
     AddSubgroup.relIndex_ker, hφ, map_periodLattice_eq_map_ker f s hs',
     ← AddSubgroup.relIndex_ker, QuotientAddGroup.ker_mk']
 
-/-- **The index of the period lattice under an isogeny.** Let `f : G → G'` be a continuous
-homomorphism of commutative Lie groups, with `G` connected, whose Lie map `df` is bijective. Then
-the image `df(Λ_ℤ(G))` of the period lattice of `G` has index `|ker f|` in the period lattice of
-`G'`. In particular it has finite index exactly when `ker f` is finite. -/
+/-- *The index of the period lattice under an isogeny.* Let $`f : G \to G'` be a continuous
+homomorphism of commutative Lie groups, with {lean}`G` connected, whose Lie map $`df` is bijective.
+Then the image $`df(\Lambda_{\mathbb{Z}}(G))` of the period lattice of {lean}`G` has index
+$`|\ker f|` in the period lattice of {lean}`G'`. In particular it has finite index exactly when
+$`\ker f` is finite. -/
 theorem relIndex_map_lieMap_periodLattice (f : G →ₜ* G')
     (hf : Function.Bijective (lieMap (I := I) (I' := I') f)) :
     ((periodLattice I G).map (lieMap (I := I) (I' := I') f).toLinearMap.toAddMonoidHom).relIndex

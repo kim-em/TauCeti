@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.NoncommCoprod
 public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth monoid morphisms
@@ -15,23 +18,26 @@ Identity, composition, product projections, and their laws for bundled smooth mu
 additive monoid morphisms. It also propagates the regularity of multiplicative and additive maps
 from a group at any one point to the whole group.
 
-The projections `ContMDiffMonoidMorphism.fst` and `ContMDiffMonoidMorphism.snd` have coercion
-formulas `ContMDiffMonoidMorphism.coe_fst` and `ContMDiffMonoidMorphism.coe_snd`, and underlying
-monoid homomorphisms `MonoidHom.fst` and `MonoidHom.snd`
-(`ContMDiffMonoidMorphism.toMonoidHom_fst`, `ContMDiffMonoidMorphism.toMonoidHom_snd`). The
-corresponding additive declarations are `ContMDiffAddMonoidMorphism.fst`,
-`ContMDiffAddMonoidMorphism.snd`, `ContMDiffAddMonoidMorphism.coe_fst`,
-`ContMDiffAddMonoidMorphism.coe_snd`, `ContMDiffAddMonoidMorphism.toAddMonoidHom_fst`, and
-`ContMDiffAddMonoidMorphism.toAddMonoidHom_snd`.
+The projections {forward}`ContMDiffMonoidMorphism.fst` and {forward}`ContMDiffMonoidMorphism.snd`
+have coercion formulas {forward}`ContMDiffMonoidMorphism.coe_fst` and
+{forward}`ContMDiffMonoidMorphism.coe_snd`, and underlying monoid homomorphisms
+{name}`MonoidHom.fst` and {name}`MonoidHom.snd` ({forward}`ContMDiffMonoidMorphism.toMonoidHom_fst`,
+{forward}`ContMDiffMonoidMorphism.toMonoidHom_snd`). The corresponding additive declarations are
+{forward}`ContMDiffAddMonoidMorphism.fst`, {forward}`ContMDiffAddMonoidMorphism.snd`,
+{forward}`ContMDiffAddMonoidMorphism.coe_fst`, {forward}`ContMDiffAddMonoidMorphism.coe_snd`,
+{forward}`ContMDiffAddMonoidMorphism.toAddMonoidHom_fst`, and
+{forward}`ContMDiffAddMonoidMorphism.toAddMonoidHom_snd`.
 
-The inclusions `ContMDiffMonoidMorphism.inl` and `ContMDiffMonoidMorphism.inr` of the two factors
-are smooth monoid morphisms into the product. Two smooth monoid morphisms with commuting images
-multiply to a smooth monoid morphism out of the product, `ContMDiffMonoidMorphism.noncommCoprod`,
-which restricts to them along the inclusions. A smooth monoid morphism into a group with smooth
-multiplication can be conjugated by an element of the target, `ContMDiffMonoidMorphism.conj`.
+The inclusions {forward}`ContMDiffMonoidMorphism.inl` and {forward}`ContMDiffMonoidMorphism.inr` of
+the two factors are smooth monoid morphisms into the product. Two smooth monoid morphisms with
+commuting images multiply to a smooth monoid morphism out of the product,
+{forward}`ContMDiffMonoidMorphism.noncommCoprod`, which restricts to them along the inclusions. A
+smooth monoid morphism into a group with smooth multiplication can be conjugated by an element of
+the target, {forward}`ContMDiffMonoidMorphism.conj`.
 
-A pointwise product of `C^n` maps, in the order of a list, is `C^n` (`TauCeti.contMDiff_list_prod`,
-with additive form `TauCeti.contMDiff_list_sum`), in a monoid that need not be commutative.
+A pointwise product of $`C^n` maps, in the order of a list, is $`C^n`
+({forward}`TauCeti.contMDiff_list_prod`, with additive form {forward}`TauCeti.contMDiff_list_sum`),
+in a monoid that need not be commutative.
 -/
 
 public section
@@ -95,8 +101,8 @@ theorem toMonoidHom_snd :
     (snd (I := I) (I' := I') (n := n) (G := G) (G' := G')).toMonoidHom = MonoidHom.snd G G' := by
   rfl
 
-/-- The first inclusion `g ↦ (g, 1)` as a smooth monoid morphism. -/
-@[to_additive /-- The first inclusion `g ↦ (g, 0)` as a smooth additive monoid morphism. -/]
+/-- The first inclusion $`g \mapsto (g, 1)` as a smooth monoid morphism. -/
+@[to_additive /-- The first inclusion $`g \mapsto (g, 0)` as a smooth additive monoid morphism. -/]
 def inl : ContMDiffMonoidMorphism I (I.prod I') n G (G × G') where
   toMonoidHom := MonoidHom.inl G G'
   contMDiff_toFun := contMDiff_id.prodMk contMDiff_const
@@ -110,8 +116,9 @@ theorem toMonoidHom_inl :
     (inl (I := I) (I' := I') (n := n) (G := G) (G' := G')).toMonoidHom = MonoidHom.inl G G' :=
   (rfl)
 
-/-- The second inclusion `g' ↦ (1, g')` as a smooth monoid morphism. -/
-@[to_additive /-- The second inclusion `g' ↦ (0, g')` as a smooth additive monoid morphism. -/]
+/-- The second inclusion $`g' \mapsto (1, g')` as a smooth monoid morphism. -/
+@[to_additive /-- The second inclusion $`g' \mapsto (0, g')` as a smooth additive monoid morphism.
+-/]
 def inr : ContMDiffMonoidMorphism I' (I.prod I') n G' (G × G') where
   toMonoidHom := MonoidHom.inr G G'
   contMDiff_toFun := contMDiff_const.prodMk contMDiff_id
@@ -225,11 +232,12 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
   {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''}
   {G'' : Type*} [TopologicalSpace G''] [ChartedSpace H'' G''] [Monoid G''] [ContMDiffMul I'' n G'']
 
-/-- The product `(g, g') ↦ φ g * ψ g'` of two smooth monoid morphisms with commuting images, as a
-smooth monoid morphism out of the product: the smooth form of `MonoidHom.noncommCoprod`. -/
-@[to_additive /-- The sum `(g, g') ↦ φ g + ψ g'` of two smooth additive monoid morphisms with
-commuting images, as a smooth additive monoid morphism out of the product: the smooth form of
-`AddMonoidHom.noncommCoprod`. -/]
+/-- The product {lean}`fun (g, g') => φ g * ψ g'` of two smooth monoid morphisms with commuting
+images, as a smooth monoid morphism out of the product: the smooth form of
+{name}`MonoidHom.noncommCoprod`. -/
+@[to_additive /-- The sum $`(g, g') \mapsto \varphi g + \psi g'` of two smooth additive monoid
+morphisms with commuting images, as a smooth additive monoid morphism out of the product: the smooth
+form of {name}`AddMonoidHom.noncommCoprod`. -/]
 def noncommCoprod (φ : ContMDiffMonoidMorphism I I'' n G G'')
     (ψ : ContMDiffMonoidMorphism I' I'' n G' G'') (h : ∀ g g', Commute (φ g) (ψ g')) :
     ContMDiffMonoidMorphism (I.prod I') I'' n (G × G') G'' where
@@ -269,8 +277,8 @@ section Conj
 
 variable {K : Type*} [TopologicalSpace K] [ChartedSpace H' K] [Group K] [ContMDiffMul I' n K]
 
-/-- The conjugate `x ↦ g * φ x * g⁻¹` of a smooth monoid morphism `φ` by an element `g` of its
-target. -/
+/-- The conjugate {lean}`fun x => g * φ x * g⁻¹` of a smooth monoid morphism {lean}`φ` by an element
+{lean}`g` of its target. -/
 def conj (φ : ContMDiffMonoidMorphism I I' n G K) (g : K) : ContMDiffMonoidMorphism I I' n G K where
   toMonoidHom := (MulAut.conj g).toMonoidHom.comp φ.toMonoidHom
   contMDiff_toFun := (contMDiff_const.mul φ.contMDiff_toFun).mul contMDiff_const
@@ -296,13 +304,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F : Type*} [FunLike F G G'] [MulHomClass F G G']
   {n : ℕ∞ω} [ContMDiffConstSMul I n G G] [ContMDiffConstSMul I' n G' G']
 
-/-- A multiplicative map from a group that is `C^n` at one point is `C^n` everywhere.
+/-- A multiplicative map from a group that is $`C^n` at one point is $`C^n` everywhere.
 
-This is a smooth generalization of Mathlib's `continuous_of_continuousAt_one`, with regularity
+This is a smooth generalization of Mathlib's {name}`continuous_of_continuousAt_one`, with regularity
 assumed at an arbitrary basepoint.
 
 The map need not preserve an identity. Only the individual left translations on the source
-and target must be `C^n`, as expressed by `ContMDiffConstSMul` for multiplication acting on
+and target must be $`C^n`, as expressed by {name}`ContMDiffConstSMul` for multiplication acting on
 itself. In particular, smooth multiplication suffices; smooth inversion is not required. -/
 @[to_additive
   /-- An additive map from an additive group that is `C^n` at one point is `C^n` everywhere.
@@ -333,11 +341,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
 
-/-- A pointwise product of `C^n` maps into a monoid with `C^n` multiplication, taken in the order
-of a list, is `C^n`. This is the smooth counterpart of `continuous_list_prod`, and needs no
+/-- A pointwise product of $`C^n` maps into a monoid with $`C^n` multiplication, taken in the order
+of a list, is $`C^n`. This is the smooth counterpart of {name}`continuous_list_prod`, and needs no
 commutativity. -/
-@[to_additive /-- A pointwise sum of `C^n` maps into an additive monoid with `C^n` addition,
-taken in the order of a list, is `C^n`. -/]
+@[to_additive /-- A pointwise sum of $`C^n` maps into an additive monoid with $`C^n` addition,
+taken in the order of a list, is $`C^n`. -/]
 theorem contMDiff_list_prod {ι : Type*} {f : ι → M → G} (l : List ι)
     (h : ∀ i ∈ l, ContMDiff J I n (f i)) :
     ContMDiff J I n fun x ↦ (l.map fun i ↦ f i x).prod := by

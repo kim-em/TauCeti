@@ -9,51 +9,69 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Topology.Algebra.MulAction.LeftToRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Manifold structure and smooth actions on left-to-right group action conversions
 
-When `M` is a charted space (or a `C^n` manifold), the type copy `TauCeti.LeftToRightAction G M`
-inherits the charted-space and `C^n` manifold structures of `M` and is canonically `C^n`
-diffeomorphic to `M` via `TauCeti.LeftToRightAction.diffeomorph`.
+When $`M` is a charted space (or a $`C^n` manifold), the type copy
+{forward_lean}`TauCeti.LeftToRightAction G M` inherits the charted-space and $`C^n` manifold
+structures of $`M` and is canonically $`C^n` diffeomorphic to $`M` via
+{forward}`TauCeti.LeftToRightAction.diffeomorph`.
 
-When a group `G` acts on `M` by `C^n` maps (`ContMDiffConstSMul`), the converted right action
-`MulOpposite.op g • y = g⁻¹ • y` on `LeftToRightAction G M` is also pointwise `C^n`. When `G` is a
-`C^n` Lie group acting jointly `C^n`-smoothly on `M` (`ContMDiffSMul`), the converted right action
-`(y, g) ↦ MulOpposite.op g • y` and its orbit maps `g ↦ MulOpposite.op g • y` are `C^n`.
+When a group $`G` acts on $`M` by $`C^n` maps ({name}`ContMDiffConstSMul`), the converted right
+action $`\operatorname{op}(g) \cdot y = g^{-1} \cdot y` on
+{forward_lean (ns := TauCeti.LeftToRightAction)}`LeftToRightAction G M` is also pointwise $`C^n`.
+When $`G` is a $`C^n` Lie group acting jointly $`C^n`-smoothly on $`M` ({name}`ContMDiffSMul`), the
+converted right action $`(y, g) \mapsto \operatorname{op}(g) \cdot y` and its orbit maps
+$`g \mapsto \operatorname{op}(g) \cdot y` are $`C^n`.
 
 ## Main definitions
 
-* `TauCeti.LeftToRightAction.diffeomorph I' n G M`: the canonical `C^n` diffeomorphism
-  `M ≃ₘ^n⟮I', I'⟯ LeftToRightAction G M`.
+* {forward}`TauCeti.LeftToRightAction.diffeomorph` applied to $`I'`, $`n`, $`G` and $`M`: the
+  canonical $`C^n` diffeomorphism from $`M` to
+  {forward_lean (ns := TauCeti.LeftToRightAction)}`LeftToRightAction G M`, with model $`I'` on both
+  sides.
 
 ## Main results
 
-* `TauCeti.LeftToRightAction.instChartedSpace`, `TauCeti.LeftToRightAction.instIsManifold`:
-  `LeftToRightAction G M` inherits the charted-space and `C^n` manifold structures of `M`.
-* `TauCeti.LeftToRightAction.inverse_mfderiv_equiv`: the inverse of `mfderiv I' I' (equiv G M) x`
-  is `mfderiv I' I' (equiv G M).symm (equiv G M x)`.
-* `TauCeti.LeftToRightAction.mfderiv_equiv_apply`,
-  `TauCeti.LeftToRightAction.mfderiv_equiv_symm_apply`: both differentials are the identity.
-* `TauCeti.LeftToRightAction.mvfderiv_comp_equiv_symm`: composing a vector-valued function with
-  `(equiv G M).symm` does not change its derivative.
-* `TauCeti.LeftToRightAction.instContMDiffConstSMul`: converting a pointwise `C^n` left action
-  yields a pointwise `C^n` right action on `LeftToRightAction G M`.
-* `TauCeti.LeftToRightAction.contMDiff_op_smul`, `TauCeti.LeftToRightAction.contMDiff_orbit`:
-  converting a jointly `C^n` left action of a `C^n` Lie group yields a jointly `C^n` right action
-  and `C^n` orbit maps on `LeftToRightAction G M`.
+* {forward}`TauCeti.LeftToRightAction.instChartedSpace`,
+  {forward}`TauCeti.LeftToRightAction.instIsManifold`:
+  {forward_lean (ns := TauCeti.LeftToRightAction)}`LeftToRightAction G M` inherits the charted-space
+  and $`C^n` manifold structures of $`M`.
+* {forward}`TauCeti.LeftToRightAction.inverse_mfderiv_equiv`: the inverse of
+  $`\operatorname{mfderiv}(I', I', \operatorname{equiv}(G, M), x)` is
+  $`\operatorname{mfderiv}(I', I', \operatorname{equiv}(G, M)^{-1}, \operatorname{equiv}(G, M, x))`.
+* {forward}`TauCeti.LeftToRightAction.mfderiv_equiv_apply`,
+  {forward}`TauCeti.LeftToRightAction.mfderiv_equiv_symm_apply`: both differentials are the
+  identity.
+* {forward}`TauCeti.LeftToRightAction.mvfderiv_comp_equiv_symm`: composing a vector-valued function
+  with {forward_lean (ns := TauCeti.LeftToRightAction)}`(equiv G M).symm` does not change its
+  derivative.
+* {forward}`TauCeti.LeftToRightAction.instContMDiffConstSMul`: converting a pointwise $`C^n` left
+  action yields a pointwise $`C^n` right action on
+  {forward_lean (ns := TauCeti.LeftToRightAction)}`LeftToRightAction G M`.
+* {forward}`TauCeti.LeftToRightAction.contMDiff_op_smul`,
+  {forward}`TauCeti.LeftToRightAction.contMDiff_orbit`: converting a jointly $`C^n` left action of a
+  $`C^n` Lie group yields a jointly $`C^n` right action and $`C^n` orbit maps on
+  {forward_lean (ns := TauCeti.LeftToRightAction)}`LeftToRightAction G M`.
 
 ## Implementation notes
 
-We do not register a `ChartedSpace H Gᵐᵒᵖ` instance on `Gᵐᵒᵖ` (which would conflict with
-`chartedSpaceSelf : ChartedSpace Eᵐᵒᵖ Eᵐᵒᵖ` on normed opposite algebras), so joint smoothness of the
-converted right action is stated directly on `(p : LeftToRightAction G M × G) ↦ op p.2 • p.1` rather
-than via `ContMDiffSMul` on `Gᵐᵒᵖ`. Pointwise smoothness uses `ContMDiffConstSMul`, which requires
-no manifold structure on `Gᵐᵒᵖ`.
+We do not register a $`\operatorname{ChartedSpace}(H, G^{mop})` instance on $`G^{mop}` (which would
+conflict with the instance {name}`chartedSpaceSelf` of
+$`\operatorname{ChartedSpace}(E^{mop}, E^{mop})` on normed opposite algebras), so joint
+smoothness of the converted right action is stated directly on
+$`p \mapsto \operatorname{op}(p_2) \cdot p_1` for
+$`p \in \operatorname{LeftToRightAction}(G, M) \times G` rather than via {name}`ContMDiffSMul` on
+$`G^{mop}`. Pointwise smoothness uses {name}`ContMDiffConstSMul`, which requires no manifold
+structure on $`G^{mop}`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer, 1993,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer, 1993,
   §10.2 and §10.6 (conversion between left and right principal actions via inversion).
 -/
 
@@ -72,15 +90,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {M : Type*} [TopologicalSpace M] [chartsM : ChartedSpace H' M]
 
-/-- `LeftToRightAction G M` inherits the charted-space structure of `M`. -/
+/-- {lean}`LeftToRightAction G M` inherits the charted-space structure of {lean}`M`. -/
 instance instChartedSpace : ChartedSpace H' (LeftToRightAction G M) := chartsM
 
-/-- `LeftToRightAction G M` inherits the `C^n` manifold structure of `M`. -/
+/-- {lean}`LeftToRightAction G M` inherits the $`C^n` manifold structure of {lean}`M`. -/
 instance instIsManifold {n : ℕ∞ω} [IsManifold I' n M] :
     IsManifold I' n (LeftToRightAction G M) := ‹_›
 
 variable (I') in
-/-- The canonical `C^n` diffeomorphism between `M` and `LeftToRightAction G M`. -/
+/-- The canonical $`C^n` diffeomorphism between {lean}`M` and {lean}`LeftToRightAction G M`. -/
 def diffeomorph (n : ℕ∞ω) (G M : Type*) [TopologicalSpace M] [ChartedSpace H' M] :
     M ≃ₘ^n⟮I', I'⟯ LeftToRightAction G M where
   toEquiv := equiv G M
@@ -102,18 +120,18 @@ theorem coe_diffeomorph_symm (n : ℕ∞ω) :
     ⇑(diffeomorph I' n G M).symm = (equiv G M).symm :=
   (rfl)
 
-/-- `equiv G M` is `C^n` for every `n`. -/
+/-- {lean}`equiv G M` is $`C^n` for every {lean}`n`. -/
 theorem contMDiff_equiv {n : ℕ∞ω} :
     ContMDiff I' I' n (equiv G M) :=
   (diffeomorph I' n G M).contMDiff
 
-/-- `(equiv G M).symm` is `C^n` for every `n`. -/
+/-- {lean}`(equiv G M).symm` is $`C^n` for every {lean}`n`. -/
 theorem contMDiff_equiv_symm {n : ℕ∞ω} :
     ContMDiff I' I' n (equiv G M).symm :=
   (diffeomorph I' n G M).symm.contMDiff
 
-/-- The inverse of `mfderiv I' I' (equiv G M) x` is
-`mfderiv I' I' (equiv G M).symm (equiv G M x)`. -/
+/-- The inverse of {lean}`mfderiv I' I' (equiv G M) x` is
+{lean}`mfderiv I' I' (equiv G M).symm (equiv G M x)`. -/
 @[simp]
 theorem inverse_mfderiv_equiv (x : M) :
     (mfderiv I' I' (equiv G M) x).inverse =
@@ -130,24 +148,24 @@ theorem inverse_mfderiv_equiv (x : M) :
     Equiv.symm_apply_apply] at h2
   exact ContinuousLinearMap.inverse_eq h2 h1
 
-/-- The differential of `equiv G M` is the identity, since `LeftToRightAction G M` carries the
-charts of `M`. -/
+/-- The differential of {lean}`equiv G M` is the identity, since {lean}`LeftToRightAction G M`
+carries the charts of {lean}`M`. -/
 @[simp]
 theorem mfderiv_equiv_apply (x : M) (v : TangentSpace I' x) :
     mfderiv I' I' (equiv G M) x v = v :=
   -- `equiv G M` is the identity map, and both sides carry the charts of `M`.
   DFunLike.congr_fun (hasMFDerivAt_id (I := I') x).mfderiv v
 
-/-- The differential of `(equiv G M).symm` is the identity, since `LeftToRightAction G M` carries
-the charts of `M`. -/
+/-- The differential of {lean}`(equiv G M).symm` is the identity, since
+{lean}`LeftToRightAction G M` carries the charts of {lean}`M`. -/
 theorem mfderiv_equiv_symm_apply (y : LeftToRightAction G M) (v : TangentSpace I' y) :
     mfderiv I' I' (equiv G M).symm y v = v :=
   -- `(equiv G M).symm` is the identity map, and both sides carry the charts of `M`.
   DFunLike.congr_fun (hasMFDerivAt_id (I := I') ((equiv G M).symm y)).mfderiv v
 
-/-- Composing with `(equiv G M).symm` does not change the derivative of a vector-valued function:
-the derivative of `f ∘ (equiv G M).symm` at `y` is that of `f` at `(equiv G M).symm y`. No
-differentiability is needed. -/
+/-- Composing with {lean}`(equiv G M).symm` does not change the derivative of a vector-valued
+function: the derivative of {lean}`f ∘ (equiv G M).symm` at {lean}`y` is that of {lean}`f` at
+{lean}`(equiv G M).symm y`. No differentiability is needed. -/
 theorem mvfderiv_comp_equiv_symm {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : M → F)
     (y : LeftToRightAction G M) :
     mvfderiv I' (fun y' ↦ f ((equiv G M).symm y')) y = mvfderiv I' f ((equiv G M).symm y) :=
@@ -156,8 +174,8 @@ theorem mvfderiv_comp_equiv_symm {F : Type*} [NormedAddCommGroup F] [NormedSpace
 
 variable [Group G]
 
-/-- If `G` acts on `M` by `C^n` maps (`ContMDiffConstSMul`), then `Gᵐᵒᵖ` acts on
-`LeftToRightAction G M` by `C^n` maps via `op g • p = g⁻¹ • p`. -/
+/-- If {lean}`G` acts on {lean}`M` by $`C^n` maps ({name}`ContMDiffConstSMul`), then $`G^{mop}` acts
+on {lean}`LeftToRightAction G M` by $`C^n` maps via $`op g \cdot p = g^{-1} \cdot p`. -/
 instance instContMDiffConstSMul {n : ℕ∞ω} [MulAction G M] [ContMDiffConstSMul I' n G M] :
     ContMDiffConstSMul I' n Gᵐᵒᵖ (LeftToRightAction G M) where
   contMDiff_const_smul γ := by
@@ -174,8 +192,9 @@ section LieGroup
 
 variable [TopologicalSpace G] [ChartedSpace H G]
 
-/-- Converting a jointly `C^n` left action of a `C^n` Lie group `G` on `M` produces a jointly `C^n`
-right action `(p, g) ↦ op g • p = g⁻¹ • p` on `LeftToRightAction G M`. -/
+/-- Converting a jointly $`C^n` left action of a $`C^n` Lie group {lean}`G` on {lean}`M` produces a
+jointly $`C^n` right action $`(p, g) \mapsto op g \cdot p = g^{-1} \cdot p` on
+{lean}`LeftToRightAction G M`. -/
 theorem contMDiff_op_smul {n : ℕ∞ω} [LieGroup I n G] [MulAction G M]
     [ContMDiffSMul I I' n G M] :
     ContMDiff (I'.prod I) I' n (fun p : LeftToRightAction G M × G => op p.2 • p.1) := by
@@ -189,8 +208,8 @@ theorem contMDiff_op_smul {n : ℕ∞ω} [LieGroup I n G] [MulAction G M]
   exact contMDiff_equiv.comp
     (contMDiff_snd.inv.smul (contMDiff_equiv_symm.comp contMDiff_fst))
 
-/-- Each right orbit map `g ↦ op g • y` on `LeftToRightAction G M` is `C^n` when `G` is a `C^n`
-Lie group acting `C^n`-smoothly on `M`. -/
+/-- Each right orbit map $`g \mapsto op g \cdot y` on {lean}`LeftToRightAction G M` is $`C^n` when
+{lean}`G` is a $`C^n` Lie group acting $`C^n`-smoothly on {lean}`M`. -/
 theorem contMDiff_orbit {n : ℕ∞ω} [LieGroup I n G] [MulAction G M]
     [ContMDiffSMul I I' n G M] (y : LeftToRightAction G M) :
     ContMDiff I I' n (fun g : G => op g • y) :=

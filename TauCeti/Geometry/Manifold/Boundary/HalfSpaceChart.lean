@@ -14,54 +14,60 @@ public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-space charts cut out by a sign condition
 
-Let `e` be a chart of a space `M` with values in `ℝⁿ⁺¹`, and let `s` be a subset of `M` such that,
-on the source of `e`, a point lies in `s` exactly when its zeroth coordinate is nonnegative. Then
-`e` restricts to a chart `OpenPartialHomeomorph.halfSpaceChart` of `s`, modelled on the half-space
-`EuclideanHalfSpace (n + 1)`: the half-space is the range of the model `𝓡∂ (n + 1)`, and
-`halfSpaceChart` is the range chart `OpenPartialHomeomorph.rangeChart` of this model. The
-transition maps between such charts are the transition maps of the ambient charts, restricted to
-the half-space
-(`OpenPartialHomeomorph.contDiffOn_halfSpaceChart_symm_trans`), so smooth ambient transitions give
-a smooth atlas on `s`. This is how regular domains, such as the sublevels of a function at a
-regular value, become manifolds with boundary.
+Let $`e` be a chart of a space $`M` with values in $`\mathbb{R}^{n+1}`, and let $`s` be a subset of
+$`M` such that, on the source of $`e`, a point lies in $`s` exactly when its zeroth coordinate is
+nonnegative. Then $`e` restricts to a chart {forward}`OpenPartialHomeomorph.halfSpaceChart` of $`s`,
+modelled on the half-space {forward_lean}`EuclideanHalfSpace (n + 1)`: the half-space is the range
+of the model $`\mathcal{R}\partial (n + 1)`, and
+{forward (full := OpenPartialHomeomorph.halfSpaceChart)}`halfSpaceChart` is the range chart
+{name}`OpenPartialHomeomorph.rangeChart` of this model. The transition maps between such charts are
+the transition maps of the ambient charts, restricted to the half-space
+({forward}`OpenPartialHomeomorph.contDiffOn_halfSpaceChart_symm_trans`), so smooth ambient
+transitions give a smooth atlas on $`s`. This is how regular domains, such as the sublevels of a
+function at a regular value, become manifolds with boundary.
 
-The ambient `ℝⁿ⁺¹`-valued charts typically come from charts of a manifold with a boundaryless
-model, read in the model vector space and moved by a homeomorphism
-(`OpenPartialHomeomorph.extendTrans`, whose smooth transition maps are
-`OpenPartialHomeomorph.contDiffOn_extendTrans_comp_symm`). Such charts, taken from the maximal
-atlas and moved by `C^m` homeomorphisms with `C^m` inverses, are recorded by
-`OpenPartialHomeomorph.IsExtendTransChart`. A charted space on `s` all of whose charts are
-half-space restrictions of them is a `C^m` manifold with boundary
-(`TauCeti.isManifold_of_forall_mem_atlas_halfSpaceChart`).
+The ambient $`\mathbb{R}^{n+1}`-valued charts typically come from charts of a manifold with a
+boundaryless model, read in the model vector space and moved by a homeomorphism
+({name}`OpenPartialHomeomorph.extendTrans`, whose smooth transition maps are
+{name}`OpenPartialHomeomorph.contDiffOn_extendTrans_comp_symm`). Such charts, taken from the maximal
+atlas and moved by $`C^m` homeomorphisms with $`C^m` inverses, are recorded by
+{name}`OpenPartialHomeomorph.IsExtendTransChart`. A charted space on $`s` all of whose charts are
+half-space restrictions of them is a $`C^m` manifold with boundary
+({forward}`TauCeti.isManifold_of_forall_mem_atlas_halfSpaceChart`).
 
-A chart with values in `EuclideanHalfSpace (n + 1) × F` similarly restricts to a chart
-`OpenPartialHomeomorph.hyperplaneChart` with values in `ℝⁿ × F` of a set `s` that it reads as the
-hyperplane where the zeroth coordinate vanishes. With a trivial factor `F` these are the charts of
-the boundary of a manifold modelled on the half-space (`TauCeti.boundaryChartedSpace`); in general
-they chart the boundary of a thickening of an implicit atlas with boundary in its local product
-model.
+A chart with values in {forward_lean}`EuclideanHalfSpace (n + 1) × F` similarly restricts to a chart
+{forward}`OpenPartialHomeomorph.hyperplaneChart` with values in $`\mathbb{R}^n \times F` of a set
+$`s` that it reads as the hyperplane where the zeroth coordinate vanishes. With a trivial factor
+$`F` these are the charts of the boundary of a manifold modelled on the half-space
+({name (scope := "TauCeti.Geometry.Manifold.Boundary.Charts")}`TauCeti.boundaryChartedSpace`); in
+general they chart the boundary of a thickening of an implicit atlas with boundary in its local
+product model.
 
 ## Main declarations
 
-* `OpenPartialHomeomorph.halfSpaceChart`, with its source, target, apply and inverse laws, and
-  `OpenPartialHomeomorph.contDiffOn_halfSpaceChart_symm_trans`.
-* `OpenPartialHomeomorph.hyperplaneChart`, with its source, target, apply and inverse laws.
-* `TauCeti.isManifold_of_forall_mem_atlas_halfSpaceChart`: an atlas of half-space
-  restrictions of smoothly moved charts from the maximal atlas makes `s` a manifold with boundary.
-* `TauCeti.contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart` and
-  `TauCeti.isInvertible_mfderiv_subtypeVal_of_forall_mem_atlas_halfSpaceChart`: for such an atlas
-  the inclusion `s → M` is smooth, with invertible derivative also at the boundary points of `s`.
-  This is what transports orientations of `M` to `s`.
-* `TauCeti.contMDiffWithinAt_subtypeVal_comp_iff_of_forall_mem_atlas_halfSpaceChart`: for such an
-  atlas a map into `s` is smooth exactly when its composite with the inclusion `s → M` is.
+* {forward}`OpenPartialHomeomorph.halfSpaceChart`, with its source, target, apply and inverse laws,
+  and {forward}`OpenPartialHomeomorph.contDiffOn_halfSpaceChart_symm_trans`.
+* {forward}`OpenPartialHomeomorph.hyperplaneChart`, with its source, target, apply and inverse laws.
+* {forward}`TauCeti.isManifold_of_forall_mem_atlas_halfSpaceChart`: an atlas of half-space
+  restrictions of smoothly moved charts from the maximal atlas makes $`s` a manifold with boundary.
+* {forward}`TauCeti.contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart` and
+  {forward}`TauCeti.isInvertible_mfderiv_subtypeVal_of_forall_mem_atlas_halfSpaceChart`: for such an
+  atlas the inclusion $`s \to M` is smooth, with invertible derivative also at the boundary points
+  of $`s`. This is what transports orientations of $`M` to $`s`.
+* {forward}`TauCeti.contMDiffWithinAt_subtypeVal_comp_iff_of_forall_mem_atlas_halfSpaceChart`: for
+  such an atlas a map into $`s` is smooth exactly when its composite with the inclusion $`s \to M`
+  is.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, proof of Proposition 5.47 (charts of regular domains cut out by a defining
   function).
 -/
@@ -78,52 +84,53 @@ section HalfSpaceChart
 variable {M : Type*} [TopologicalSpace M] {n : ℕ}
   {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1)))} {s : Set M}
 
-/-- On the source of `e`, a point lies in `s` exactly when `e` reads it in the half-space, the range
-of `𝓡∂ (n + 1)`. -/
+/-- On the source of {lean}`e`, a point lies in {lean}`s` exactly when {lean}`e` reads it in the
+half-space, the range of $`\mathcal{R}\partial (n + 1)`. -/
 private theorem mem_iff_mem_range_of_halfSpace (he : ∀ w ∈ e.source, w ∈ s ↔ 0 ≤ e w 0) :
     ∀ w ∈ e.source, w ∈ s ↔ e w ∈ range (𝓡∂ (n + 1)) := by
   rw [range_modelWithCornersEuclideanHalfSpace]
   exact he
 
 variable (e) in
-/-- An `ℝⁿ⁺¹`-valued chart `e` restricts to a half-space chart of a set `s` when, on the source of
-`e`, a point lies in `s` exactly when its zeroth coordinate is nonnegative. This is the range chart
-`OpenPartialHomeomorph.rangeChart` of the half-space model `𝓡∂ (n + 1)`. The base point `x` only
-witnesses that `s` is nonempty. -/
+/-- An $`\mathbb{R}^{n+1}`-valued chart {lean}`e` restricts to a half-space chart of a set {lean}`s`
+when, on the source of {lean}`e`, a point lies in {lean}`s` exactly when its zeroth coordinate is
+nonnegative. This is the range chart {name}`OpenPartialHomeomorph.rangeChart` of the half-space
+model $`\mathcal{R}\partial (n + 1)`. The base point {lean}`x` only witnesses that {lean}`s` is
+nonempty. -/
 noncomputable def halfSpaceChart (he : ∀ w ∈ e.source, w ∈ s ↔ 0 ≤ e w 0) (x : s) :
     OpenPartialHomeomorph s (EuclideanHalfSpace (n + 1)) :=
   e.rangeChart (𝓡∂ (n + 1)) (mem_iff_mem_range_of_halfSpace he) ⟨x⟩
 
 variable (he : ∀ w ∈ e.source, w ∈ s ↔ 0 ≤ e w 0)
 
-/-- The half-space chart is the range chart of the half-space model `𝓡∂ (n + 1)`, for any proof
-`he'` that `e` reads the points of `s` in its range. -/
+/-- The half-space chart is the range chart of the half-space model $`\mathcal{R}\partial (n + 1)`,
+for any proof {lean}`he'` that {lean}`e` reads the points of {lean}`s` in its range. -/
 theorem halfSpaceChart_eq_rangeChart (x : s)
     (he' : ∀ w ∈ e.source, w ∈ s ↔ e w ∈ range (𝓡∂ (n + 1))) :
     e.halfSpaceChart he x = e.rangeChart (𝓡∂ (n + 1)) he' ⟨x⟩ := by
   unfold halfSpaceChart
   rfl
 
-/-- The source of the half-space chart is the part of `s` in the source of `e`. -/
+/-- The source of the half-space chart is the part of {lean}`s` in the source of {lean}`e`. -/
 @[simp]
 theorem halfSpaceChart_source (x : s) :
     (e.halfSpaceChart he x).source = Subtype.val ⁻¹' e.source := by
   rw [halfSpaceChart_eq_rangeChart he x (mem_iff_mem_range_of_halfSpace he), rangeChart_source]
 
-/-- The target of the half-space chart is the part of the half-space in the target of `e`. -/
+/-- The target of the half-space chart is the part of the half-space in the target of {lean}`e`. -/
 @[simp]
 theorem halfSpaceChart_target (x : s) :
     (e.halfSpaceChart he x).target = (𝓡∂ (n + 1)) ⁻¹' e.target := by
   rw [halfSpaceChart_eq_rangeChart he x (mem_iff_mem_range_of_halfSpace he), rangeChart_target]
 
-/-- On its source, the half-space chart reads a point through `e`. -/
+/-- On its source, the half-space chart reads a point through {lean}`e`. -/
 theorem coe_halfSpaceChart_apply (x : s) {w : s} (hw : (w : M) ∈ e.source) :
     (e.halfSpaceChart he x w).val = e w := by
   rw [halfSpaceChart_eq_rangeChart he x (mem_iff_mem_range_of_halfSpace he),
     ← modelWithCornersEuclideanHalfSpace_toFun]
   exact rangeChart_apply _ ⟨x⟩ hw
 
-/-- On its target, the inverse half-space chart is the inverse of `e`. -/
+/-- On its target, the inverse half-space chart is the inverse of {lean}`e`. -/
 theorem coe_halfSpaceChart_symm_apply (x : s) {z : EuclideanHalfSpace (n + 1)}
     (hz : z.val ∈ e.target) : ((e.halfSpaceChart he x).symm z : M) = e.symm z.val := by
   rw [← modelWithCornersEuclideanHalfSpace_toFun] at hz ⊢
@@ -131,7 +138,7 @@ theorem coe_halfSpaceChart_symm_apply (x : s) {z : EuclideanHalfSpace (n + 1)}
   exact coe_rangeChart_symm_apply _ ⟨x⟩ hz
 
 /-- The transition maps between half-space charts are those of the ambient charts, restricted to
-the half-space. In particular they are `C^m` when the ambient transition maps are. -/
+the half-space. In particular they are $`C^m` when the ambient transition maps are. -/
 theorem contDiffOn_halfSpaceChart_symm_trans {m : ℕ∞ω}
     {e₁ e₂ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1)))}
     (he₁ : ∀ w ∈ e₁.source, w ∈ s ↔ 0 ≤ e₁ w 0) (he₂ : ∀ w ∈ e₂.source, w ∈ s ↔ 0 ≤ e₂ w 0)
@@ -153,14 +160,14 @@ open TauCeti
 variable {M : Type*} [TopologicalSpace M] {n : ℕ} {F : Type*} [TopologicalSpace F]
   {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1) × F)} {s : Set M}
 
-/-- Points of the target of `e` on the hyperplane `x₀ = 0` come from `s`. -/
+/-- Points of the target of {lean}`e` on the hyperplane $`x_0 = 0` come from {lean}`s`. -/
 private theorem symm_boundaryParam_mem_of_hyperplane
     (he : ∀ w ∈ e.source, w ∈ s ↔ (e w).1.val 0 = 0) {z : EuclideanSpace ℝ (Fin n) × F}
     (hz : Prod.map (EuclideanHalfSpace.boundaryParam n) id z ∈ e.target) :
     e.symm (Prod.map (EuclideanHalfSpace.boundaryParam n) id z) ∈ s :=
   (he _ (e.map_target hz)).2 (by simp [e.right_inv hz])
 
-/-- Points of `s` are read by `e` on the hyperplane `x₀ = 0`. -/
+/-- Points of {lean}`s` are read by {lean}`e` on the hyperplane $`x_0 = 0`. -/
 private theorem boundaryParam_boundaryProj_of_hyperplane
     (he : ∀ w ∈ e.source, w ∈ s ↔ (e w).1.val 0 = 0) {w : M} (hw : w ∈ e.source) (hws : w ∈ s) :
     Prod.map (EuclideanHalfSpace.boundaryParam n) id
@@ -170,10 +177,11 @@ private theorem boundaryParam_boundaryProj_of_hyperplane
   exact EuclideanHalfSpace.boundaryParam_boundaryProj ((he _ hw).1 hws)
 
 variable (e) in
-/-- A chart `e` with values in `EuclideanHalfSpace (n + 1) × F` restricts to a chart of a set `s`
-with values in `ℝⁿ × F` when, on the source of `e`, a point lies in `s` exactly when its zeroth
-half-space coordinate vanishes: read a point of `s` through `e` and delete that coordinate. The base
-point `x` only witnesses that `s` is nonempty. -/
+/-- A chart {lean}`e` with values in {lean}`EuclideanHalfSpace (n + 1) × F` restricts to a chart of
+a set {lean}`s` with values in $`\mathbb{R}^n \times F` when, on the source of {lean}`e`, a point
+lies in {lean}`s` exactly when its zeroth half-space coordinate vanishes: read a point of {lean}`s`
+through {lean}`e` and delete that coordinate. The base point {lean}`x` only witnesses that {lean}`s`
+is nonempty. -/
 noncomputable def hyperplaneChart (he : ∀ w ∈ e.source, w ∈ s ↔ (e w).1.val 0 = 0) (x : s) :
     OpenPartialHomeomorph s (EuclideanSpace ℝ (Fin n) × F) :=
   e.subtypeCoord s ⟨x⟩ (Prod.map (EuclideanHalfSpace.boundaryParam n) id)
@@ -186,14 +194,14 @@ noncomputable def hyperplaneChart (he : ∀ w ∈ e.source, w ∈ s ↔ (e w).1.
 
 variable (he : ∀ w ∈ e.source, w ∈ s ↔ (e w).1.val 0 = 0)
 
-/-- The source of the hyperplane chart is the part of `s` in the source of `e`. -/
+/-- The source of the hyperplane chart is the part of {lean}`s` in the source of {lean}`e`. -/
 @[simp]
 theorem hyperplaneChart_source (x : s) :
     (e.hyperplaneChart he x).source = Subtype.val ⁻¹' e.source := by
   unfold hyperplaneChart
   exact OpenPartialHomeomorph.subtypeCoord_source ..
 
-/-- The target of the hyperplane chart is the part of the hyperplane in the target of `e`. -/
+/-- The target of the hyperplane chart is the part of the hyperplane in the target of {lean}`e`. -/
 @[simp]
 theorem hyperplaneChart_target (x : s) :
     (e.hyperplaneChart he x).target =
@@ -201,14 +209,15 @@ theorem hyperplaneChart_target (x : s) :
   unfold hyperplaneChart
   exact OpenPartialHomeomorph.subtypeCoord_target ..
 
-/-- The hyperplane chart reads a point through `e` and deletes the zeroth coordinate. -/
+/-- The hyperplane chart reads a point through {lean}`e` and deletes the zeroth coordinate. -/
 @[simp]
 theorem hyperplaneChart_apply (x w : s) :
     e.hyperplaneChart he x w = Prod.map (EuclideanHalfSpace.boundaryProj n) id (e w) := by
   unfold hyperplaneChart
   exact OpenPartialHomeomorph.subtypeCoord_apply ..
 
-/-- On its target, the inverse hyperplane chart is the inverse of `e` on the parametrized point. -/
+/-- On its target, the inverse hyperplane chart is the inverse of {lean}`e` on the parametrized
+point. -/
 theorem coe_hyperplaneChart_symm_apply (x : s) {z : EuclideanSpace ℝ (Fin n) × F}
     (hz : Prod.map (EuclideanHalfSpace.boundaryParam n) id z ∈ e.target) :
     ((e.hyperplaneChart he x).symm z : M) =
@@ -231,8 +240,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
 
 /-- An atlas of half-space restrictions of charts satisfying
-`OpenPartialHomeomorph.IsExtendTransChart` is an atlas of range restrictions of charts that are
-`C^m` with `C^m` inverses. -/
+{name}`OpenPartialHomeomorph.IsExtendTransChart` is an atlas of range restrictions of charts that
+are $`C^m` with $`C^m` inverses. -/
 private theorem forall_mem_atlas_rangeChart_of_halfSpaceChart {m : ℕ∞ω} {n : ℕ} {s : Set M}
     [ChartedSpace (EuclideanHalfSpace (n + 1)) s]
     (h : ∀ e ∈ atlas (EuclideanHalfSpace (n + 1)) s,
@@ -251,10 +260,10 @@ private theorem forall_mem_atlas_rangeChart_of_halfSpaceChart {m : ℕ∞ω} {n 
   exact ⟨_, mem_iff_mem_range_of_halfSpace he', ⟨x⟩, contMDiffOn_extendTrans c hc hΨ.contDiffOn,
     contMDiffOn_extendTrans_symm c hc hΨ'.contDiffOn, halfSpaceChart_eq_rangeChart he' x _⟩
 
-/-- **Regular domains from half-space charts.** A charted space on a subset `s` of `M`, modelled on
-the half-space `EuclideanHalfSpace (n + 1)`, all of whose charts are half-space restrictions
-`OpenPartialHomeomorph.halfSpaceChart` of charts satisfying
-`OpenPartialHomeomorph.IsExtendTransChart` for `C^m`, is a `C^m` manifold with boundary. -/
+/-- *Regular domains from half-space charts.* A charted space on a subset {lean}`s` of {lean}`M`,
+modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`, all of whose charts are half-space
+restrictions {name}`OpenPartialHomeomorph.halfSpaceChart` of charts satisfying
+{name}`OpenPartialHomeomorph.IsExtendTransChart` for $`C^m`, is a $`C^m` manifold with boundary. -/
 theorem isManifold_of_forall_mem_atlas_halfSpaceChart {m : ℕ∞ω} {n : ℕ} {s : Set M}
     [ChartedSpace (EuclideanHalfSpace (n + 1)) s]
     (h : ∀ e ∈ atlas (EuclideanHalfSpace (n + 1)) s,
@@ -266,10 +275,10 @@ theorem isManifold_of_forall_mem_atlas_halfSpaceChart {m : ℕ∞ω} {n : ℕ} {
 
 variable {m : ℕ∞ω} {n : ℕ} {s : Set M} [ChartedSpace (EuclideanHalfSpace (n + 1)) s]
 
-/-- **The inclusion of a regular domain is smooth.** If every chart of a charted space on a subset
-`s` of `M`, modelled on the half-space `EuclideanHalfSpace (n + 1)`, is a half-space restriction of
-a chart satisfying `OpenPartialHomeomorph.IsExtendTransChart` for `C^m`, then the inclusion
-`s → M` is `C^m`, also at the boundary points of `s`. -/
+/-- *The inclusion of a regular domain is smooth.* If every chart of a charted space on a subset
+{lean}`s` of {lean}`M`, modelled on the half-space {lean}`EuclideanHalfSpace (n + 1)`, is a
+half-space restriction of a chart satisfying {name}`OpenPartialHomeomorph.IsExtendTransChart` for
+$`C^m`, then the inclusion $`s \to M` is $`C^m`, also at the boundary points of {lean}`s`. -/
 theorem contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart
     (h : ∀ e ∈ atlas (EuclideanHalfSpace (n + 1)) s,
       ∃ (e' : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin (n + 1))))
@@ -279,10 +288,11 @@ theorem contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart
   contMDiff_subtypeVal_of_forall_mem_atlas_rangeChart
     (forall_mem_atlas_rangeChart_of_halfSpaceChart h)
 
-/-- **Maps into a regular domain.** Under the hypotheses of
-`TauCeti.contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart`, a map `g` into `s` is `C^k`,
-`k ≤ m`, within a set `t` at a point exactly when its composite with the inclusion `s → M` is, also
-at the points that `g` sends to the boundary of `s`. -/
+/-- *Maps into a regular domain.* Under the hypotheses of
+{name}`TauCeti.contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart`, a map {lean}`g` into
+{lean}`s` is $`C^k`, $`k \le m`, within a set {lean}`t` at a point exactly when its composite with
+the inclusion $`s \to M` is, also at the points that {lean}`g` sends to the boundary of {lean}`s`.
+-/
 theorem contMDiffWithinAt_subtypeVal_comp_iff_of_forall_mem_atlas_halfSpaceChart
     {E' H' X : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X] [ChartedSpace H' X] {k : ℕ∞ω}
@@ -309,11 +319,11 @@ theorem contMDiffWithinAt_subtypeVal_comp_iff_of_forall_mem_atlas_halfSpaceChart
   exact contMDiffWithinAt_iff_target.2 ⟨hcont,
     (he.comp_contMDiffWithinAt y hg).congr_of_eventuallyEq hev heq.eq_of_nhds.symm⟩
 
-/-- **The inclusion of a regular domain has invertible derivative.** Under the hypotheses of
-`TauCeti.contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart` with `m ≠ 0`, and when `M` is
-modelled on a space of dimension `n + 1`, the manifold derivative of the inclusion `s → M` is
-invertible at every point of `s`, including the boundary points, where the inclusion is not a
-local diffeomorphism. -/
+/-- *The inclusion of a regular domain has invertible derivative.* Under the hypotheses of
+{name}`TauCeti.contMDiff_subtypeVal_of_forall_mem_atlas_halfSpaceChart` with $`m \ne 0`, and when
+{lean}`M` is modelled on a space of dimension $`n + 1`, the manifold derivative of the inclusion
+$`s \to M` is invertible at every point of {lean}`s`, including the boundary points, where the
+inclusion is not a local diffeomorphism. -/
 theorem isInvertible_mfderiv_subtypeVal_of_forall_mem_atlas_halfSpaceChart
     [FiniteDimensional ℝ E] (hn : Module.finrank ℝ E = n + 1) (hm : m ≠ 0)
     (h : ∀ e ∈ atlas (EuclideanHalfSpace (n + 1)) s,

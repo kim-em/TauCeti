@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Torus.Conjugacy
 import TauCeti.Geometry.Lie.Exponential.Surjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhaustion by maximal tori
@@ -17,13 +20,13 @@ models with corners and require no chosen Riemannian metric or Hausdorff hypothe
 
 ## Main results
 
-* `TauCeti.Lie.exists_isMaximalTorus_mem`: every element belongs to a maximal torus.
-* `TauCeti.Lie.IsMaximalTorus.iUnion_map_conj_eq_univ`: the conjugates of a fixed maximal torus
-  cover the group.
+* {forward}`TauCeti.Lie.exists_isMaximalTorus_mem`: every element belongs to a maximal torus.
+* {forward}`TauCeti.Lie.IsMaximalTorus.iUnion_map_conj_eq_univ`: the conjugates of a fixed maximal
+  torus cover the group.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Theorem 4.36, p.202,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Theorem 4.36, p.202,
   and Corollaries 4.46 and 4.48, p.205. We use the invariant-metric exponential-surjectivity
   theorem, rather than the induction argument of Theorem 4.36.
 -/

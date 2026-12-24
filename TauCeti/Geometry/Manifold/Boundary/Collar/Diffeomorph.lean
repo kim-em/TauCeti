@@ -6,46 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth local collars of a manifold with boundary
 
-`Boundary.Collar.Local` shrinks collar coordinates around a boundary point to a product box and
-splits the source of the resulting chart as a product, `IsProductCollarChart.homeomorphProdOpens`,
+{module}`TauCeti.Geometry.Manifold.Boundary.Collar.Local` shrinks collar coordinates around a
+boundary point to a product box and splits the source of the resulting chart as a product,
+{name (full := TauCeti.IsProductCollarChart.homeomorphProdOpens)}`IsProductCollarChart.homeomorphProdOpens`,
 whose three factors — the source, its part of the boundary, and the normal interval — are read as
 open subspaces. That splitting is only a homeomorphism. This file constructs the corresponding
 smooth product decomposition for the canonical manifold structure on the boundary.
 
-For a product collar chart `φ`, the diffeomorphism
-`TauCeti.IsProductCollarChart.diffeomorphProd` sends a point to its boundary retraction and normal
-coordinate. Its underlying equivalence is the one of
-`TauCeti.IsProductCollarChart.homeomorphProdOpens`, so no topological content is reproved here;
-what is new is that both directions are `C^k`. Its inverse combines a boundary point and a normal
-coordinate and reads the resulting pair back through `φ`.
+For a product collar chart $`\varphi`, the diffeomorphism
+{forward}`TauCeti.IsProductCollarChart.diffeomorphProd` sends a point to its boundary retraction and
+normal coordinate. Its underlying equivalence is the one of
+{name}`TauCeti.IsProductCollarChart.homeomorphProdOpens`, so no topological content is reproved
+here; what is new is that both directions are $`C^k`. Its inverse combines a boundary point and a
+normal coordinate and reads the resulting pair back through $`\varphi`.
 
 This is the smooth local-product step towards the collar-neighbourhood theorem. The global collar
 theorem still requires patching these local diffeomorphisms along the whole boundary.
 
 ## Main definitions
 
-* `TauCeti.IsProductCollarChart.diffeomorphProd`: the canonical smooth local collar.
+* {forward}`TauCeti.IsProductCollarChart.diffeomorphProd`: the canonical smooth local collar.
 
 ## Main results
 
-* `TauCeti.IsProductCollarChart.contMDiff_boundaryRetract`: the boundary retraction of a product
-  collar chart is `C^k`.
-* `TauCeti.IsProductCollarChart.map_diffeomorphProd_fst` and
-  `TauCeti.IsProductCollarChart.coe_diffeomorphProd_snd`: the forward coordinate formulas.
-* `TauCeti.IsProductCollarChart.map_diffeomorphProd_symm`: the inverse coordinate formula.
-* `TauCeti.IsProductCollarChart.diffeomorphProd_apply_of_mem_boundary`: the local collar fixes the
-  boundary and gives it normal coordinate zero.
-* `TauCeti.IsProductCollarChart.coe_diffeomorphProd`: the smooth local collar has the same
+* {forward}`TauCeti.IsProductCollarChart.contMDiff_boundaryRetract`: the boundary retraction of a
+  product collar chart is $`C^k`.
+* {forward}`TauCeti.IsProductCollarChart.map_diffeomorphProd_fst` and
+  {forward}`TauCeti.IsProductCollarChart.coe_diffeomorphProd_snd`: the forward coordinate formulas.
+* {forward}`TauCeti.IsProductCollarChart.map_diffeomorphProd_symm`: the inverse coordinate formula.
+* {forward}`TauCeti.IsProductCollarChart.diffeomorphProd_apply_of_mem_boundary`: the local collar
+  fixes the boundary and gives it normal coordinate zero.
+* {forward}`TauCeti.IsProductCollarChart.coe_diffeomorphProd`: the smooth local collar has the same
   underlying map as the topological one, so all of the latter's coordinate formulas transfer.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Theorem 6.1.
-* J. Lee, *Introduction to Smooth Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 9.25.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Theorem 6.1.
+* J. Lee, _Introduction to Smooth Manifolds_, Springer GTM 218, 2nd ed. (2013), Theorem 9.25.
 -/
 
 public section
@@ -99,7 +103,7 @@ private theorem coe_homeomorphProdOpens_symm (h : IsProductCollarChart k φ V ε
     h.coe_homeomorphProdOpens_snd y]
   exact (φ.left_inv (h.mem_sourceOpens.1 y.property)).symm
 
-/-- The boundary retraction of a product collar chart is `C^k`: it sets the normal coordinate to
+/-- The boundary retraction of a product collar chart is $`C^k`: it sets the normal coordinate to
 zero and reads the result back through the chart. -/
 theorem contMDiff_boundaryRetract (h : IsProductCollarChart k φ V ε) :
     ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) k
@@ -168,9 +172,9 @@ private theorem contMDiff_homeomorphProdOpens_symm (h : IsProductCollarChart k �
         (EuclideanHalfSpace.mem_normalIioOpens.1 p.2.property)))).comp p hpair.contMDiffAt
   exact fun p ↦ (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff _ _ _).1 (hassembleVal p)
 
-/-- A product collar chart gives a `C^k` diffeomorphism from its open source to the product of its
+/-- A product collar chart gives a $`C^k` diffeomorphism from its open source to the product of its
 open boundary part and open normal interval. Its underlying equivalence is the one of the
-topological local collar `IsProductCollarChart.homeomorphProdOpens`. -/
+topological local collar {name}`IsProductCollarChart.homeomorphProdOpens`. -/
 def diffeomorphProd (h : IsProductCollarChart k φ V ε) :
     Diffeomorph (𝓡∂ (n + 1)) ((𝓡 n).prod (𝓡∂ 1))
       h.sourceOpens (h.sourceBoundaryOpens × EuclideanHalfSpace.normalIioOpens ε) k :=
@@ -180,8 +184,9 @@ def diffeomorphProd (h : IsProductCollarChart k φ V ε) :
 
 section Characteristic
 
-/-- **The smooth local collar is the topological one.** Its underlying map is that of
-`IsProductCollarChart.homeomorphProdOpens`, so every coordinate formula proved there transfers. -/
+/-- *The smooth local collar is the topological one.* Its underlying map is that of
+{name}`IsProductCollarChart.homeomorphProdOpens`, so every coordinate formula proved there
+transfers. -/
 theorem coe_diffeomorphProd (h : IsProductCollarChart k φ V ε) :
     ⇑h.diffeomorphProd = ⇑h.homeomorphProdOpens :=
   funext fun _ ↦ rfl

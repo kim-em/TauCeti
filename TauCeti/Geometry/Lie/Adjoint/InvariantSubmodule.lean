@@ -8,12 +8,15 @@ module
 public import TauCeti.Analysis.Normed.Operator.InvariantSubmodule
 public import TauCeti.Geometry.Lie.Adjoint.OperatorExponential
 public import TauCeti.Geometry.Lie.Exponential.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant submodules under exponential conjugation
 
 In a real Banach algebra, a closed linear subspace is preserved by conjugation with every element
-of the one-parameter family `exp (t x)` exactly when it is preserved by commutation with `x`.
+of the one-parameter family $`\exp(t(x))` exactly when it is preserved by commutation with $`x`.
 This is the closed-subspace form of differentiating the conjugation action.
 
 For a Clifford algebra, taking the subspace to be the range of the generating-vector inclusion
@@ -24,10 +27,10 @@ closed subalgebra whose conjugation preserves a closed subspace, the shape of a 
 
 ## Main results
 
-* `TauCeti.Lie.forall_exp_smul_mul_mem_iff_forall_commutator_mem`: exponential conjugation
+* {forward}`TauCeti.Lie.forall_exp_smul_mul_mem_iff_forall_commutator_mem`: exponential conjugation
   preserves a closed submodule if and only if the commutator does.
-* `TauCeti.Lie.forall_exp_smul_mem_unitary_and_mem_and_conj_mem_iff`: an exponential line of
-  unitaries lies in a closed subalgebra and its conjugation preserves a closed subspace exactly
+* {forward}`TauCeti.Lie.forall_exp_smul_mem_unitary_and_mem_and_conj_mem_iff`: an exponential line
+  of unitaries lies in a closed subalgebra and its conjugation preserves a closed subspace exactly
   when its generator lies in the subalgebra, is skew-adjoint, and brackets the subspace into itself.
 -/
 
@@ -41,8 +44,8 @@ open NormedSpace
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
-/-- A closed real submodule of a Banach algebra is preserved by conjugation with every
-`exp (t x)` if and only if it is preserved by the commutator `y ↦ x * y - y * x`. -/
+/-- A closed real submodule of a Banach algebra is preserved by conjugation with every $`\exp(t(x))`
+if and only if it is preserved by the commutator $`y \mapsto x \cdot y - y \cdot x`. -/
 theorem forall_exp_smul_mul_mem_iff_forall_commutator_mem (x : R)
     {S : Submodule ℝ R} (hS : IsClosed (S : Set R)) :
     (∀ (t : ℝ) (y : R), y ∈ S → exp (t • x) * y * exp (-(t • x)) ∈ S) ↔
@@ -65,9 +68,9 @@ theorem forall_exp_smul_mul_mem_iff_forall_commutator_mem (x : R)
     ContinuousLinearMap.mulLeftRight_apply, continuousCommutator_apply] using hflow
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal in
-/-- An exponential line consists of unitaries lying in a closed subalgebra `E` whose conjugation
-preserves a closed subspace `V` exactly when its generator lies in `E`, is skew-adjoint, and
-brackets `V` into itself. -/
+/-- An exponential line consists of unitaries lying in a closed subalgebra {lean}`E` whose
+conjugation preserves a closed subspace {lean}`V` exactly when its generator lies in {lean}`E`, is
+skew-adjoint, and brackets {lean}`V` into itself. -/
 theorem forall_exp_smul_mem_unitary_and_mem_and_conj_mem_iff [StarRing R] [ContinuousStar R]
     {E : Subalgebra ℝ R} (hE : IsClosed (E : Set R)) {V : Submodule ℝ R}
     (hV : IsClosed (V : Set R)) (x : R) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.AutomaticSmoothness
 public import TauCeti.Geometry.Lie.Faithfulness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie functor on continuous homomorphisms
@@ -18,11 +21,11 @@ the smooth Lie functor.
 
 ## Main results
 
-* `ContinuousMonoidHom.lieMap` is the Lie map of a continuous homomorphism.
-* `ContinuousMonoidHom.lieMap_comp` gives its composition law.
-* `ContinuousMonoidHom.lieMap_injective` gives faithfulness on preconnected sources.
-* `ContinuousMonoidHom.lieMap_apply_eq_of_lieExp`: a real-linear map `φ` with
-  `exp ∘ φ = f ∘ exp` is the Lie map of `f`.
+* {forward}`ContinuousMonoidHom.lieMap` is the Lie map of a continuous homomorphism.
+* {forward}`ContinuousMonoidHom.lieMap_comp` gives its composition law.
+* {forward}`ContinuousMonoidHom.lieMap_injective` gives faithfulness on preconnected sources.
+* {forward}`ContinuousMonoidHom.lieMap_apply_eq_of_lieExp`: a real-linear map $`\varphi` with
+  $`\exp \circ \varphi = f \circ \exp` is the Lie map of $`f`.
 -/
 
 public section
@@ -116,8 +119,9 @@ theorem lieMap_injective [PreconnectedSpace G] :
   simpa only [ContinuousMonoidHom.coe_toContMDiffMonoidMorphism] using
     congrArg (fun k : ContMDiffMonoidMorphism I I' ∞ G G' ↦ k x) hsmooth
 
-/-- **The Lie map is determined by the exponential.** A real-linear map `φ : 𝔤 → 𝔤'` with
-`exp(φ X) = f(exp X)` for every `X` is the Lie map of `f`. -/
+/-- *The Lie map is determined by the exponential.* A real-linear map
+$`\varphi : \mathfrak{g} \to \mathfrak{g}'` with $`\exp(\varphi X) = f(\exp X)` for every {lean}`X`
+is the Lie map of {lean}`f`. -/
 theorem lieMap_apply_eq_of_lieExp [T2Space G] [BoundarylessManifold I G] [T2Space G']
     [BoundarylessManifold I' G'] (f : G →ₜ* G')
     (φ : LeftInvariantDerivation I G →ₗ[ℝ] LeftInvariantDerivation I' G')

@@ -13,45 +13,55 @@ import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Weighted
 import TauCeti.MeasureTheory.Group.Convolution.Norm
 import TauCeti.MeasureTheory.Group.Convolution.Support
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of test functions on a Lie group
 
-Let `G` be a real Lie group and `μ` a measure on `G` that is finite on compact sets, for instance
-a left Haar measure. The convolution of two test functions `a b` is
+Let $`G` be a real Lie group and $`\mu` a measure on $`G` that is finite on compact sets, for
+instance a left Haar measure. The convolution of two test functions $`a` and $`b` is
 
-`(a * b) g = ∫ x, a x * b (x⁻¹ * g) ∂μ`.
+$`(a \ast b)(g) = \int a(x)\, b(x^{-1} g)\, d\mu(x)`.
 
 It is again a test function: it is smooth by differentiation under the integral sign
-(`ContinuousLinearMap.contMDiff_integral_inv_mul`) and supported in the product of the supports
-(`TauCeti.hasCompactSupport_integral_of_inv_mul_mem`). We bundle it as a `ℂ`-bilinear map.
+({name}`ContinuousLinearMap.contMDiff_integral_inv_mul`) and supported in the product of the
+supports ({name}`TauCeti.hasCompactSupport_integral_of_inv_mul_mem`). We bundle it as a
+$`\mathbb{C}`-bilinear map.
 
 For a left-invariant measure the convolution is associative, it commutes with left translation of
-the first factor, and the involution `a^* g = conj (a g⁻¹)` reverses convolution products,
-`(a * b)^* = b^* * a^*`. The last identity uses only left invariance, so it holds on every Lie
-group. On a unimodular group this is also the involution for which the integrated action of `a^*`
-in a unitary representation is the adjoint of that of `a`.
+the first factor, and the involution $`a^*(g) = \operatorname{conj}(a(g^{-1}))` reverses convolution
+products, $`(a \ast b)^* = b^* \ast a^*`. The last identity uses only left invariance, so it holds
+on every Lie group. On a unimodular group this is also the involution for which the integrated
+action of $`a^*` in a unitary representation is the adjoint of that of $`a`.
 
 ## Main definitions
 
-* `TauCeti.LieTestFunction.convolution μ`: the convolution of test functions, a `ℂ`-bilinear map.
+* {forward_lean}`TauCeti.LieTestFunction.convolution μ`: the convolution of test functions, a
+  $`\mathbb{C}`-bilinear map.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.support_convolution_subset`,
-  `TauCeti.LieTestFunction.tsupport_convolution_subset`: `supp (a * b) ⊆ supp a * supp b`.
-* `TauCeti.LieTestFunction.conj_convolution`: `conj (a * b) = conj a * conj b`.
-* `TauCeti.LieTestFunction.rightTranslate_convolution`: `R(y) (a * b) = a * R(y) b`.
-* `TauCeti.LieTestFunction.leftTranslate_convolution`: `L(y) (a * b) = L(y) a * b`.
-* `TauCeti.LieTestFunction.convolution_assoc`: convolution is associative.
-* `TauCeti.LieTestFunction.integral_convolution`: `∫ a * b = (∫ a) * ∫ b`.
-* `TauCeti.LieTestFunction.inversion_convolution`: `(a * b)^∨ = b^∨ * a^∨` for inversion.
-* `TauCeti.LieTestFunction.involution_convolution`: `(a * b)^* = b^* * a^*`.
+* {forward}`TauCeti.LieTestFunction.support_convolution_subset`,
+  {forward}`TauCeti.LieTestFunction.tsupport_convolution_subset`:
+  $`\operatorname{supp}(a \cdot b) \subseteq \operatorname{supp}(a) \cdot \operatorname{supp}(b)`.
+* {forward}`TauCeti.LieTestFunction.conj_convolution`:
+  $`\operatorname{conj}(a \cdot b) = \operatorname{conj}(a) \cdot \operatorname{conj}(b)`.
+* {forward}`TauCeti.LieTestFunction.rightTranslate_convolution`:
+  $`R(y)(a \ast b) = a \ast R(y)\, b`.
+* {forward}`TauCeti.LieTestFunction.leftTranslate_convolution`: $`L(y)(a \ast b) = L(y)\, a \ast b`.
+* {forward}`TauCeti.LieTestFunction.convolution_assoc`: convolution is associative.
+* {forward}`TauCeti.LieTestFunction.integral_convolution`:
+  $`\int a \ast b = \left(\int a\right) \cdot \int b`.
+* {forward}`TauCeti.LieTestFunction.inversion_convolution`: $`(a \ast b)^\vee = b^\vee \ast a^\vee`
+  for inversion.
+* {forward}`TauCeti.LieTestFunction.involution_convolution`: $`(a \ast b)^* = b^* \ast a^*`.
 
 ## References
 
-* J. R. Getz, *An introduction to automorphic representations*, §3.3.
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.5.
+* J. R. Getz, _An introduction to automorphic representations_, §3.3.
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.5.
 -/
 
 public section
@@ -77,15 +87,15 @@ section Integrand
 variable (a b : LieTestFunction I G)
 
 omit [LieGroup I ∞ G] [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- The convolution integrand `x ↦ a x * b (x⁻¹ * g)` vanishes unless `x ∈ support a` and
-`x⁻¹ * g ∈ support b`. -/
+/-- The convolution integrand {lean}`fun x ↦ a x * b (x⁻¹ * g)` vanishes unless
+{lean}`x ∈ support a` and {lean}`x⁻¹ * g ∈ support b`. -/
 private theorem mem_support_of_mul_ne_zero {x g : G} (h : a x * b (x⁻¹ * g) ≠ 0) :
     x ∈ support a ∧ x⁻¹ * g ∈ support b :=
   mem_support_and_inv_mul_mem_support h (fun h ↦ by simp [h]) (fun h ↦ by simp [h])
 
 omit [LieGroup I ∞ G] [MeasurableSpace G] [OpensMeasurableSpace G] in
-/-- The convolution integrand `x ↦ a x * b (x⁻¹ * g)` vanishes unless `x ∈ tsupport a` and
-`x⁻¹ * g ∈ tsupport b`. -/
+/-- The convolution integrand {lean}`fun x ↦ a x * b (x⁻¹ * g)` vanishes unless
+{lean}`x ∈ tsupport a` and {lean}`x⁻¹ * g ∈ tsupport b`. -/
 private theorem mem_tsupport_of_mul_ne_zero {x g : G} (h : a x * b (x⁻¹ * g) ≠ 0) :
     x ∈ tsupport a ∧ x⁻¹ * g ∈ tsupport b :=
   mem_tsupport_and_inv_mul_mem_tsupport h (fun h ↦ by simp [h]) (fun h ↦ by simp [h])
@@ -122,8 +132,8 @@ private theorem convolutionAux_apply (a b : LieTestFunction I G) (g : G) :
     convolutionAux μ a b g = ∫ x, a x * b (x⁻¹ * g) ∂μ :=
   rfl
 
-/-- The convolution `(a * b) g = ∫ x, a x * b (x⁻¹ * g) ∂μ` of test functions on a Lie group, as a
-`ℂ`-bilinear map. -/
+/-- The convolution $`(a \ast b)(g) = \int a(x)\, b(x^{-1} g)\, d\mu(x)` of test functions on a Lie
+group, as a $`\mathbb{C}`-bilinear map. -/
 def convolution : LieTestFunction I G →ₗ[ℂ] LieTestFunction I G →ₗ[ℂ] LieTestFunction I G :=
   LinearMap.mk₂ ℂ (convolutionAux μ)
     (fun a₁ a₂ b ↦ ext fun g ↦ by
@@ -159,12 +169,14 @@ theorem tsupport_convolution_subset (a b : LieTestFunction I G) :
     (mul_subset_mul (subset_tsupport a) (subset_tsupport b)))
     (a.hasCompactSupport.isCompact.mul b.hasCompactSupport.isCompact).isClosed
 
-/-- Right translation acts on the second factor of a convolution: `R(y) (a * b) = a * R(y) b`. -/
+/-- Right translation acts on the second factor of a convolution:
+$`R(y)(a \ast b) = a \ast R(y)\, b`. -/
 theorem rightTranslate_convolution (y : G) (a b : LieTestFunction I G) :
     rightTranslate y (convolution μ a b) = convolution μ a (rightTranslate y b) :=
   ext fun g ↦ by simp [convolution_apply, mul_assoc]
 
-/-- Complex conjugation distributes over convolution: `conj (a * b) = conj a * conj b`. -/
+/-- Complex conjugation distributes over convolution:
+$`\operatorname{conj}(a \cdot b) = \operatorname{conj}(a) \cdot \operatorname{conj}(b)`. -/
 theorem conj_convolution (a b : LieTestFunction I G) :
     conj (convolution μ a b) = convolution μ (conj a) (conj b) := by
   ext g
@@ -177,7 +189,7 @@ section LeftInvariant
 variable [MeasurableMul G] [μ.IsMulLeftInvariant]
 
 /-- For a left-invariant measure, left translation acts on the first factor of a convolution:
-`L(y) (a * b) = L(y) a * b`. -/
+$`L(y)(a \ast b) = L(y)\, a \ast b`. -/
 theorem leftTranslate_convolution (y : G) (a b : LieTestFunction I G) :
     leftTranslate y (convolution μ a b) = convolution μ (leftTranslate y a) b := by
   ext g
@@ -217,8 +229,8 @@ theorem integral_convolution (a b : LieTestFunction I G) :
   exact integral_integral_mul_inv_mul μ a.continuous b.continuous a.hasCompactSupport
     b.hasCompactSupport
 
-/-- Inversion `a g ↦ a g⁻¹` reverses convolution products with respect to a left-invariant measure:
-`(a * b)^∨ = b^∨ * a^∨`. -/
+/-- Inversion $`a g \mapsto a g^{-1}` reverses convolution products with respect to a left-invariant
+measure: $`(a \ast b)^\vee = b^\vee \ast a^\vee`. -/
 theorem inversion_convolution (a b : LieTestFunction I G) :
     inversion (convolution μ a b) = convolution μ (inversion b) (inversion a) := by
   ext g
@@ -227,8 +239,8 @@ theorem inversion_convolution (a b : LieTestFunction I G) :
   congr 1 with x
   simp [mul_comm]
 
-/-- The involution `a^* g = conj (a g⁻¹)` reverses convolution products with respect to a
-left-invariant measure: `(a * b)^* = b^* * a^*`. -/
+/-- The involution $`a^*(g) = \operatorname{conj}(a(g^{-1}))` reverses convolution products with
+respect to a left-invariant measure: $`(a \ast b)^* = b^* \ast a^*`. -/
 theorem involution_convolution (a b : LieTestFunction I G) :
     involution (convolution μ a b) = convolution μ (involution b) (involution a) := by
   simp only [involution_eq_conj_inversion, inversion_convolution, conj_convolution]

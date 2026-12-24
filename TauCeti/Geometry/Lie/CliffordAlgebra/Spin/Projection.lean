@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Lie.Subgroup.Differential
 public import TauCeti.Geometry.Lie.Subgroup.SpecialOrthogonal
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.LieAlgebra
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie map of the real Spin projection
@@ -28,23 +31,26 @@ Lie homomorphism from quadratic Clifford elements to skew-symmetric matrices.
 
 ## Main definitions
 
-* `TauCeti.CliffordAlgebra.realCliffordSpinEmbeddedLieSubgroupData` and
-  `realCliffordSpecialOrthogonalEmbeddedLieSubgroupData` select the closed-subgroup Lie structures.
-* `TauCeti.CliffordAlgebra.realCliffordSpinLieEquivQuadratic` identifies the source Lie algebra
-  with the quadratic Lie subalgebra.
-* `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalLieEquivSo` identifies the target Lie
-  algebra with real skew-symmetric matrices.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalSmoothRange` is the smooth carrier
-  projection, and `realCliffordSpinToSpecialOrthogonalRangeLieMap` is its differential.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom` is that
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinEmbeddedLieSubgroupData` and
+  {forward (full := TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalEmbeddedLieSubgroupData)}`realCliffordSpecialOrthogonalEmbeddedLieSubgroupData`
+  select the closed-subgroup Lie structures.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinLieEquivQuadratic` identifies the source Lie
+  algebra with the quadratic Lie subalgebra.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalLieEquivSo` identifies the target
+  Lie algebra with real skew-symmetric matrices.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalSmoothRange` is the smooth
+  carrier projection, and
+  {forward (full := TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalRangeLieMap)}`realCliffordSpinToSpecialOrthogonalRangeLieMap`
+  is its differential.
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom` is that
   differential in quadratic-Clifford and skew-matrix coordinates.
-* `TauCeti.CliffordAlgebra.isQuotientMap_realCliffordSpinToSpecialOrthogonalRange` records the
-  quotient property of the continuous carrier projection.
+* {forward}`TauCeti.CliffordAlgebra.isQuotientMap_realCliffordSpinToSpecialOrthogonalRange` records
+  the quotient property of the continuous carrier projection.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras* (2008), Chapter 3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_ (2008), Chapter 3.
 -/
 
 public section

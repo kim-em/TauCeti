@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Representation
 public import TauCeti.RepresentationTheory.Spin.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating even Clifford actions of compact real Spin
 
-The compact real Spin group lies in the even Clifford subalgebra. Consequently an action of the
-even Clifford algebra, including either half-spin action after scalar extension to `ℂ` and passage
-to finite-dimensional matrix coordinates, restricts to a smooth action of compact Spin. Its
+The compact real Spin group lies in the even Clifford subalgebra. Consequently an action of the even
+Clifford algebra, including either half-spin action after scalar extension to $`\mathbb{C}` and
+passage to finite-dimensional matrix coordinates, restricts to a smooth action of compact Spin. Its
 differential is the original even action evaluated on the quadratic Clifford coordinate of the Spin
 Lie algebra.
 
-This complements `AlgHom.realCliffordSpinSmoothHom`, which applies to actions of the full real
+This complements {name}`AlgHom.realCliffordSpinSmoothHom`, which applies to actions of the full real
 Clifford algebra. A half-spin summand is preserved only by the even subalgebra, so it does not in
 general extend to such a full action. The construction here first maps the closed Spin carrier into
-the units of the real even subalgebra and then reuses `AlgHom.unitsSmoothHom`.
+the units of the real even subalgebra and then reuses {name}`AlgHom.unitsSmoothHom`.
 
 ## Main results
 
-* `AlgHom.realCliffordSpinEvenSmoothHom`: the smooth compact-Spin action induced by an algebra
-  homomorphism out of the even Clifford algebra.
-* `AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinEvenSmoothHom`: the differential is the
-  action of the corresponding quadratic Clifford element.
-* `AlgHom.lieMap_realCliffordSpinEvenSmoothHom_eq`: the corresponding equality of Lie-algebra
-  homomorphisms.
+* {forward}`AlgHom.realCliffordSpinEvenSmoothHom`: the smooth compact-Spin action induced by an
+  algebra homomorphism out of the even Clifford algebra.
+* {forward}`AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinEvenSmoothHom`: the differential
+  is the action of the corresponding quadratic Clifford element.
+* {forward}`AlgHom.lieMap_realCliffordSpinEvenSmoothHom_eq`: the corresponding equality of
+  Lie-algebra homomorphisms.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Sections 2 and 5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Sections 2 and 5.
 -/
 
 public section

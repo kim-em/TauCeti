@@ -11,37 +11,43 @@ public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.TangentSpace
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Calculus.TangentCone.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest points and retractions onto a closed subgroup of the unitary group
 
-Let `G` be a closed subgroup of `U(n) = Matrix.unitaryGroup n 𝕜`, a compact submanifold of the
-real inner product space of `n × n` matrices over `𝕜` (`ℝ` or `ℂ`) with the Frobenius inner
-product `⟪A, B⟫ = Re tr (Aᴴ B)`, with tangent space `g 𝔤` at `g ∈ G`
-(`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`). This file specialises the first-order
-facts about nearest points of a set and retractions onto it, from
-`TauCeti.Analysis.Calculus.TangentCone.InnerProductSpace`, to `G`. They identify the derivative of
-the nearest-point retraction `π_G` at points of `G`:
+Let $`G` be a closed subgroup of $`U(n)`, which is {name}`Matrix.unitaryGroup` applied to $`n` and
+$`\mathbb{k}`, a compact submanifold of the real inner product space of $`n \times n` matrices over
+$`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`) with the Frobenius inner product
+$`\langle A, B \rangle = \operatorname{Re} \operatorname{tr}(A^H B)`, with tangent space
+$`g \mathfrak{g}` at $`g \in G` ({name}`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`). This
+file specialises the first-order facts about nearest points of a set and retractions onto it, from
+{module}`TauCeti.Analysis.Calculus.TangentCone.InnerProductSpace`, to $`G`. They identify the
+derivative of the nearest-point retraction $`\pi_G` at points of $`G`:
 
-* if `g ∈ G` is, locally, a nearest point of `G` to a matrix `M`, the residual `M - g` is
-  orthogonal to `g 𝔤` (`ClosedSubgroup.inner_sub_eq_zero_of_isLocalMinOn`);
-* a map `r` from matrices to matrices that is the identity on `G` has derivative the identity on
-  `g 𝔤` (`ClosedSubgroup.fderiv_apply_eq_self_of_mem_matrixTangentSpace`);
-* if moreover `r (g + t v) = g` for every normal vector `v` and small `t`, as for the nearest-point
-  retraction along short normal segments, its derivative at `g` is the orthogonal projection onto
-  `g 𝔤` (`ClosedSubgroup.fderiv_eq_starProjection_matrixTangentSpace`).
+* if $`g \in G` is, locally, a nearest point of $`G` to a matrix $`M`, the residual $`M - g` is
+  orthogonal to $`g \mathfrak{g}` ({forward}`ClosedSubgroup.inner_sub_eq_zero_of_isLocalMinOn`);
+* a map $`r` from matrices to matrices that is the identity on $`G` has derivative the identity on
+  $`g \mathfrak{g}` ({forward}`ClosedSubgroup.fderiv_apply_eq_self_of_mem_matrixTangentSpace`);
+* if moreover $`r(g + t v) = g` for every normal vector $`v` and small $`t`, as for the
+  nearest-point retraction along short normal segments, its derivative at $`g` is the orthogonal
+  projection onto $`g \mathfrak{g}`
+  ({forward}`ClosedSubgroup.fderiv_eq_starProjection_matrixTangentSpace`).
 
-These statements are about maps of matrices and the subset `G`, so they apply to any differentiable
-retraction onto `G`, in particular to the smooth nearest-point retraction that the tubular
-neighbourhood theorem provides on a neighbourhood of `G`.
+These statements are about maps of matrices and the subset $`G`, so they apply to any differentiable
+retraction onto $`G`, in particular to the smooth nearest-point retraction that the tubular
+neighbourhood theorem provides on a neighbourhood of $`G`.
 
-The Frobenius inner product is a scoped instance; this file opens `Matrix.Norms.Frobenius`.
+The Frobenius inner product {name}`Matrix.frobeniusInnerProductSpace` is a scoped instance; this
+file opens the scope Matrix.Norms.Frobenius.
 
 ## References
 
 * S.-J. Oh and D. Tataru, *The hyperbolic Yang–Mills equation for connections in an arbitrary
   topological class*, Comm. Math. Phys. 365 (2019), arXiv:1709.08604, Section 3 (the derivative
-  of the nearest-point projection onto `G`).
+  of the nearest-point projection onto $`G`).
 -/
 
 public section
@@ -58,9 +64,9 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
 open scoped Matrix.Norms.Frobenius
 
-/-- **First variation of the distance to `G`.** If `g ∈ G` is, locally in `G`, a nearest point of
-`G` to `M`, the residual `M - g` is orthogonal (for the Frobenius inner product) to the tangent
-space `g 𝔤` of `G` at `g`. -/
+/-- *First variation of the distance to {lean}`G`.* If $`g \in G` is, locally in {lean}`G`, a
+nearest point of {lean}`G` to {lean}`M`, the residual $`M - g` is orthogonal (for the Frobenius
+inner product) to the tangent space $`g \mathfrak{g}` of {lean}`G` at {lean}`g`. -/
 theorem inner_sub_eq_zero_of_isLocalMinOn {M : Matrix n n 𝕜} {g : G}
     (hmin : IsLocalMinOn (dist M) (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
       (g : Matrix n n 𝕜))
@@ -70,8 +76,9 @@ theorem inner_sub_eq_zero_of_isLocalMinOn {M : Matrix n n 𝕜} {g : G}
     (mem_posTangentConeAt_of_mem_matrixTangentSpace hV)
     (mem_posTangentConeAt_of_mem_matrixTangentSpace (neg_mem hV))
 
-/-- **A retraction onto `G` is the identity on tangent vectors.** If `r` is differentiable at
-`g ∈ G` and fixes every point of `G`, its derivative at `g` is the identity on `g 𝔤`. -/
+/-- *A retraction onto {lean}`G` is the identity on tangent vectors.* If {lean}`r` is differentiable
+at $`g \in G` and fixes every point of {lean}`G`, its derivative at {lean}`g` is the identity on
+$`g \mathfrak{g}`. -/
 theorem fderiv_apply_eq_self_of_mem_matrixTangentSpace {r : Matrix n n 𝕜 → Matrix n n 𝕜} {g : G}
     (hr : DifferentiableAt ℝ r g) (hrG : ∀ h ∈ G, r h = h) {V : Matrix n n 𝕜}
     (hV : V ∈ G.matrixTangentSpace g) :
@@ -81,10 +88,11 @@ theorem fderiv_apply_eq_self_of_mem_matrixTangentSpace {r : Matrix n n 𝕜 → 
     (fun _ ⟨h, hh, hA⟩ ↦ hA ▸ hrG h hh) ⟨g, g.property, rfl⟩
     ((tangentConeAt_eq_matrixTangentSpace g).ge hV)
 
-/-- **The derivative of a retraction onto `G` that is constant along normal segments.** If `r` is
-differentiable at `g ∈ G`, fixes every point of `G`, and satisfies `r (g + t v) = g` for every
-vector `v` orthogonal to `g 𝔤` and every small `t`, then its derivative at `g` is the orthogonal
-projection onto `g 𝔤`. The nearest-point retraction onto `G` has these properties. -/
+/-- *The derivative of a retraction onto {lean}`G` that is constant along normal segments.* If
+{lean}`r` is differentiable at $`g \in G`, fixes every point of {lean}`G`, and satisfies
+$`r(g + t v) = g` for every vector $`v` orthogonal to $`g \mathfrak{g}` and every small $`t`, then
+its derivative at {lean}`g` is the orthogonal projection onto $`g \mathfrak{g}`. The nearest-point
+retraction onto {lean}`G` has these properties. -/
 theorem fderiv_eq_starProjection_matrixTangentSpace {r : Matrix n n 𝕜 → Matrix n n 𝕜} {g : G}
     (hr : DifferentiableAt ℝ r g) (hrG : ∀ h ∈ G, r h = h)
     (hnormal : ∀ v ∈ (G.matrixTangentSpace g)ᗮ,

@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.GroupTheory.Commutator.Product
 import TauCeti.Geometry.Manifold.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the ordered commutator product
 
-For a Lie group `G`, the ordered commutator product
-`TauCeti.commutatorProduct g : (Fin g → G × G) → G`,
-`(a₁, b₁, …, a_g, b_g) ↦ ⁅a₁, b₁⁆ ⋯ ⁅a_g, b_g⁆`, is smooth on the finite product manifold
-`(G × G)^g`. This is the smooth counterpart of `TauCeti.continuous_commutatorProduct`. For a
-closed surface of genus `g`, the fibres of this map over central elements are the spaces of
+For a Lie group $`G`, the ordered commutator product {name}`TauCeti.commutatorProduct`
+$`g : (\operatorname{Fin}(g) \to G \times G) \to G`,
+$`(a_1, b_1, \ldots, a_g, b_g) \mapsto [a_1, b_1] \cdots [a_g, b_g]`, is smooth on the finite
+product manifold $`(G \times G)^g`. This is the smooth counterpart of
+{name (scope := "TauCeti.Topology.Algebra.Group.CommutatorProduct")}`TauCeti.continuous_commutatorProduct`.
+For a closed surface of genus $`g`, the fibres of this map over central elements are the spaces of
 twisted holonomy representations of the punctured surface group.
 
 ## Main results
 
-* `TauCeti.contMDiff_commutatorProduct`: the ordered commutator product is `C^n` on a `C^n` Lie
-  group.
+* {forward}`TauCeti.contMDiff_commutatorProduct`: the ordered commutator product is $`C^n` on a
+  $`C^n` Lie group.
 -/
 
 public section
@@ -36,8 +40,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I n G]
 
-/-- The ordered commutator product `commutatorProduct g` on a `C^n` Lie group is `C^n` on the
-product manifold `(G × G)^g`. -/
+/-- The ordered commutator product $`\operatorname{commutatorProduct}(g)` on a $`C^n` Lie group is
+$`C^n` on the product manifold $`(G \times G)^g`. -/
 theorem contMDiff_commutatorProduct (g : ℕ) :
     ContMDiff (ModelWithCorners.pi fun _ : Fin g ↦ I.prod I) I n
       (commutatorProduct (G := G) g) := by

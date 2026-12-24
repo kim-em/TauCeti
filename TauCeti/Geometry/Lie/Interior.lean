@@ -8,20 +8,23 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior points of group manifolds
 
-Every point of a group manifold whose multiplication is `C^n`, for `n ≠ 0`, is an interior point;
-smooth inversion is not required. It suffices to find one interior point in a chart and transport
-it to the desired point by `C^n` left multiplication.
+Every point of a group manifold whose multiplication is $`C^n`, for $`n \ne 0`, is an interior
+point; smooth inversion is not required. It suffices to find one interior point in a chart and
+transport it to the desired point by $`C^n` left multiplication.
 
 ## Main results
 
-* `ContMDiffMul.isInteriorPoint`: every point of a group manifold with `C^n` multiplication, for
-  `n ≠ 0`, is an interior point.
-* `ContMDiffMul.boundarylessManifold`: a group manifold with `C^1` multiplication is boundaryless
-  (opt-in, not an instance).
+* {forward}`ContMDiffMul.isInteriorPoint`: every point of a group manifold with $`C^n`
+  multiplication, for $`n \ne 0`, is an interior point.
+* {forward}`ContMDiffMul.boundarylessManifold`: a group manifold with $`C^1` multiplication is
+  boundaryless (opt-in, not an instance).
 -/
 
 public section
@@ -33,7 +36,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
-/-- Every point of a group manifold with `C^n` multiplication, for `n ≠ 0`, is an interior point. -/
+/-- Every point of a group manifold with $`C^n` multiplication, for $`n \ne 0`, is an interior
+point. -/
 theorem ContMDiffMul.isInteriorPoint {n : WithTop ℕ∞} [ContMDiffMul I n G] (hn : n ≠ 0)
     (g : G) : I.IsInteriorPoint g := by
   obtain ⟨y, hy⟩ := interior_extChartAt_target_nonempty I (1 : G)
@@ -46,9 +50,9 @@ theorem ContMDiffMul.isInteriorPoint {n : WithTop ℕ∞} [ContMDiffMul I n G] (
   simpa using
     (((Diffeomorph.smul I I n (g * x⁻¹)).isLocalDiffeomorph x).isInteriorPoint_iff hn).1 hx
 
-/-- A group manifold with `C^1` multiplication is boundaryless.
+/-- A group manifold with $`C^1` multiplication is boundaryless.
 
 This theorem is deliberately not an instance: consumers can opt in with
-`attribute [local instance] ContMDiffMul.boundarylessManifold`. -/
+{lit}`attribute [local instance] ContMDiffMul.boundarylessManifold`. -/
 theorem ContMDiffMul.boundarylessManifold [ContMDiffMul I 1 G] : BoundarylessManifold I G :=
   ⟨ContMDiffMul.isInteriorPoint (n := 1) one_ne_zero⟩

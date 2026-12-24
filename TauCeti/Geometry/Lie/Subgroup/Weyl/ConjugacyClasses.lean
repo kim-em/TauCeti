@@ -9,32 +9,35 @@ public import TauCeti.Geometry.Lie.Subgroup.Torus
 public import TauCeti.GroupTheory.Subgroup.NormalizerOrbit
 import TauCeti.Geometry.Lie.Subgroup.Torus.Exhaustion
 import TauCeti.Topology.Algebra.Group.Conjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy classes and the normalizer of a maximal torus
 
-Two elements of a maximal torus `T` of a compact Lie group `G` that are conjugate in `G` are
-conjugate by an element of the normalizer `N(T)`: if `g t g⁻¹ = u`, then `T` and `g T g⁻¹` are
-maximal tori of the closed subgroup `C(u)`, so some `c` in `C(u)` conjugates `g T g⁻¹` to `T`, and
-`c g` normalizes `T` and still conjugates `t` to `u`. Maximal tori are conjugate in any compact Lie
-group, so neither `G` nor `C(u)` needs to be connected.
+Two elements of a maximal torus $`T` of a compact Lie group $`G` that are conjugate in $`G` are
+conjugate by an element of the normalizer $`N(T)`: if $`g t g^{-1} = u`, then $`T` and $`g T g^{-1}`
+are maximal tori of the closed subgroup $`C(u)`, so some $`c` in $`C(u)` conjugates $`g T g^{-1}` to
+$`T`, and $`c g` normalizes $`T` and still conjugates $`t` to $`u`. Maximal tori are conjugate in
+any compact Lie group, so neither $`G` nor $`C(u)` needs to be connected.
 
-If `G` is also connected, then the conjugates of `T` cover `G`, so the orbit space of `N(T)` on `T`
-is the space of conjugacy classes of `G`, as a topological space. This reduces class functions on
-`G` to functions on `T` invariant under the Weyl group `N(T) / T`.
+If $`G` is also connected, then the conjugates of $`T` cover $`G`, so the orbit space of $`N(T)` on
+$`T` is the space of conjugacy classes of $`G`, as a topological space. This reduces class functions
+on $`G` to functions on $`T` invariant under the Weyl group $`N(T) / T`.
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_conj`: elements of a maximal torus conjugate
-  in `G` are conjugate in the normalizer.
-* `TauCeti.Lie.IsMaximalTorus.bijective_normalizerOrbitMap`: for connected `G`, every conjugacy
-  class meets `T` in exactly one `N(T)`-orbit.
-* `TauCeti.Lie.IsMaximalTorus.normalizerOrbitHomeomorph`: for connected `G`, the orbit space of
-  `N(T)` on `T` is homeomorphic to the conjugation orbit space of `G`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_conj`: elements of a maximal torus
+  conjugate in $`G` are conjugate in the normalizer.
+* {forward}`TauCeti.Lie.IsMaximalTorus.bijective_normalizerOrbitMap`: for connected $`G`, every
+  conjugacy class meets $`T` in exactly one $`N(T)`-orbit.
+* {forward}`TauCeti.Lie.IsMaximalTorus.normalizerOrbitHomeomorph`: for connected $`G`, the orbit
+  space of $`N(T)` on $`T` is homeomorphic to the conjugation orbit space of $`G`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, §§ 1–2.
 -/
 
@@ -57,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include I
 
-/-- **Conjugacy in a maximal torus is controlled by its normalizer.** Two elements of a maximal
+/-- *Conjugacy in a maximal torus is controlled by its normalizer.* Two elements of a maximal
 torus of a compact Lie group that are conjugate in the group are conjugate by an element of the
 normalizer of the torus. -/
 theorem IsMaximalTorus.exists_mem_normalizer_conj {T : Subgroup G} (hT : IsMaximalTorus T)
@@ -87,8 +90,9 @@ theorem IsMaximalTorus.bijective_normalizerOrbitMap [ConnectedSpace G] {T : Subg
   ⟨T.normalizerOrbitMap_injective_iff.mpr fun _ ht _ hu ↦ hT.exists_mem_normalizer_conj I ht hu,
     T.normalizerOrbitMap_surjective_iff.mpr (hT.iUnion_map_conj_eq_univ I)⟩
 
-/-- For a maximal torus `T` of a compact connected Lie group `G`, the orbit space of the normalizer
-on `T` is homeomorphic to the space of conjugacy classes of `G`, through the inclusion of `T`. -/
+/-- For a maximal torus {lean}`T` of a compact connected Lie group {lean}`G`, the orbit space of the
+normalizer on {lean}`T` is homeomorphic to the space of conjugacy classes of {lean}`G`, through the
+inclusion of {lean}`T`. -/
 def IsMaximalTorus.normalizerOrbitHomeomorph [ConnectedSpace G] {T : Subgroup G}
     (hT : IsMaximalTorus T) :
     orbitRel.Quotient (Subgroup.normalizer (T : Set G)) T ≃ₜ orbitRel.Quotient (ConjAct G) G :=
@@ -99,8 +103,8 @@ def IsMaximalTorus.normalizerOrbitHomeomorph [ConnectedSpace G] {T : Subgroup G}
     (f := Equiv.ofBijective _ (hT.bijective_normalizerOrbitMap I))
     T.continuous_normalizerOrbitMap
 
-/-- The homeomorphism of `IsMaximalTorus.normalizerOrbitHomeomorph` sends the orbit of `t` to the
-conjugacy class of `t`. -/
+/-- The homeomorphism of {name}`IsMaximalTorus.normalizerOrbitHomeomorph` sends the orbit of
+{lean}`t` to the conjugacy class of {lean}`t`. -/
 @[simp]
 theorem IsMaximalTorus.normalizerOrbitHomeomorph_mk [ConnectedSpace G] {T : Subgroup G}
     (hT : IsMaximalTorus T) (t : T) :

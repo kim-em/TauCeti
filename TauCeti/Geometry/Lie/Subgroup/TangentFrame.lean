@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.LinearTangent
 
+set_option doc.verso true
+
 /-!
 # Exponential coordinates for a tangent frame
 
@@ -37,8 +39,8 @@ variable {k : ℕ} {G R : Type*} [Group G] [NormedRing R] [NormedAlgebra ℝ R]
   [FiniteDimensional ℝ R] [TopologicalSpace G] {ρ : G →* Rˣ} {H : Subgroup G}
   {v : R} (hρ : IsClosedEmbedding ρ)
 
-/-- A tangent frame for a closed subgroup `H` consists of an injective map `B`
-with range `linearTangent ρ H` and a left inverse `P`. -/
+/-- A tangent frame for a closed subgroup {lean}`H` consists of an injective map {lean}`B`
+with range {lean}`linearTangent ρ H` and a left inverse {lean}`P`. -/
 structure IsTangentFrame (ρ : G →* Rˣ) (H : Subgroup G)
     (B : (Fin k → ℝ) →L[ℝ] R) (P : R →L[ℝ] (Fin k → ℝ)) : Prop where
   closed : IsClosed (H : Set G)

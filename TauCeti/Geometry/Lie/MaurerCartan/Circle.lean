@@ -10,34 +10,41 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Circle
 public import TauCeti.Geometry.Lie.MaurerCartan
 public import TauCeti.Geometry.Manifold.DifferentialForm.LogDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maurer–Cartan form of the circle
 
-For a smooth map `w : M → U(1)` into Mathlib's unit circle `Circle ⊆ ℂ`, the pullback `w^* θ` of
-the left Maurer–Cartan form of the circle (`TauCeti.leftMaurerCartanForm`) is the logarithmic
-derivative `w⁻¹ dw` read in the Lie algebra of the circle. The Lie algebra is the line spanned by
-the generator of the rotations `t ↦ exp (t i)`, whose image in `ℂ` is `i`, and the logarithmic
-derivative `w⁻¹ dw = i λ_w` of a circle-valued map is `i` times the real one-form
-`λ_w = ContMDiffMap.circleLogDeriv w`. So
+For a smooth map $`w : M \to U(1)` into Mathlib's unit circle
+$`\operatorname{Circle} \subseteq \mathbb{C}`, the pullback $`w^* \theta` of the left Maurer–Cartan
+form of the circle ({name}`TauCeti.leftMaurerCartanForm`) is the logarithmic derivative $`w^{-1} dw`
+read in the Lie algebra of the circle. The Lie algebra is the line spanned by the generator of the
+rotations $`t \mapsto \exp(t i)`, whose image in $`\mathbb{C}` is $`i`, and the logarithmic
+derivative $`w^{-1} dw = i \lambda_w` of a circle-valued map is $`i` times the real one-form
+$`\lambda_w` $`=` {name}`ContMDiffMap.circleLogDeriv` $`w`. So
 
-`θ (dw (v)) = d(exp)_0 (λ_w (v))`
+$`\theta(dw(v)) = d(\exp)_0(\lambda_w(v))`
 
-(`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`), where `d(exp)_0 : ℝ → T₁ U(1)` is the
-derivative at `0` of `Circle.exp`. This is how the Lie-algebra-valued gauge transformation law
-`Φ_u^* A = Ad(u⁻¹) A + u^* θ` of connection forms is read as the familiar `A + u⁻¹ du` for
-gauge transformations with values in the circle, or in a central circle of a larger group.
+({forward}`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`), where
+$`d(\exp)_0 : \mathbb{R} \to T_1 U(1)` is the derivative at $`0` of {name}`Circle.exp`. This is how
+the Lie-algebra-valued gauge transformation law
+$`\Phi_u^* A = \operatorname{Ad}(u^{-1}) A + u^* \theta` of connection forms is read as the familiar
+$`A + u^{-1} du` for gauge transformations with values in the circle, or in a central circle of a
+larger group.
 
 ## Main results
 
-* `ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`: `θ (dw (v)) = d(exp)_0 (λ_w (v))`.
-* `ContMDiffMap.mpullback_leftMaurerCartanForm_circle`: as forms, `w^* θ = λ_w ξ` for the
-  generator `ξ = d(exp)_0 (1)`, that is `λ_w` read in the Lie algebra through
-  `TauCeti.circleGroupLieAlgebraEquiv`.
+* {forward}`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`:
+  $`\theta(dw(v)) = d(\exp)_0(\lambda_w(v))`.
+* {forward}`ContMDiffMap.mpullback_leftMaurerCartanForm_circle`: as forms,
+  $`w^* \theta = \lambda_w \xi` for the generator $`\xi = d(\exp)_0 (1)`, that is $`\lambda_w` read
+  in the Lie algebra through {name}`TauCeti.circleGroupLieAlgebraEquiv`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §4 (the canonical one-form of a Lie group).
 -/
 
@@ -56,10 +63,10 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM 2 M]
 
-/-- **The Maurer–Cartan form of the circle along a circle-valued map.** For a smooth map
-`w : M → U(1)`, the left Maurer–Cartan form of the circle on the velocity `dw (v)` is the derivative
-at `0` of `Circle.exp` applied to the real logarithmic derivative `λ_w (v)`, where
-`w⁻¹ dw = i λ_w`. -/
+/-- *The Maurer–Cartan form of the circle along a circle-valued map.* For a smooth map
+$`w : M \to U(1)`, the left Maurer–Cartan form of the circle on the velocity $`\operatorname{dw}(v)`
+is the derivative at $`0` of {name}`Circle.exp` applied to the real logarithmic derivative
+$`\lambda_w(v)`, where $`w^{-1} dw = i \lambda_w`. -/
 theorem leftMaurerCartanForm_apply_mfderiv_circle (w : C^∞⟮IM, M; 𝓡 1, Circle⟯) (y : M)
     (v : TangentSpace IM y) :
     (leftMaurerCartanForm (𝓡 1) Circle).val (w y) ![mfderiv IM (𝓡 1) w y v] =
@@ -94,9 +101,10 @@ theorem leftMaurerCartanForm_apply_mfderiv_circle (w : C^∞⟮IM, M; 𝓡 1, Ci
   refine ((congrArg L h₃.symm).trans h₄).trans ?_
   exact (mvfderiv_coe_mfderiv_circleExp_apply _).symm
 
-/-- **The pullback of the Maurer–Cartan form of the circle along a circle-valued map** is
-`w^* θ = λ_w ξ`: the real logarithmic derivative `λ_w` of the smooth map `w : M → U(1)`, where
-`w⁻¹ dw = i λ_w`, times the generator `ξ` of `t ↦ exp (i t)`. -/
+/-- *The pullback of the Maurer–Cartan form of the circle along a circle-valued map* is
+$`w^* \theta = \lambda_w \xi`: the real logarithmic derivative $`\lambda_w` of the smooth map
+$`w : M \to U(1)`, where $`w^{-1} dw = i \lambda_w`, times the generator $`\xi` of
+$`t \mapsto \exp(i t)`. -/
 theorem mpullback_leftMaurerCartanForm_circle (w : C^∞⟮IM, M; 𝓡 1, Circle⟯) :
     SmoothForm.mpullback w w.contMDiff (leftMaurerCartanForm (𝓡 1) Circle) =
       SmoothForm.mapCoeff
@@ -111,11 +119,12 @@ end ContMDiffMap
 
 namespace TauCeti
 
-/-- **The Maurer–Cartan form of the circle along a curve `t ↦ z exp (i φ t)`.** For `φ : ℝ → ℝ`
-differentiable at `u`, the left Maurer–Cartan form of the circle on the velocity `v` at `u` of the
-curve `t ↦ z exp (i φ t)` is the derivative at `0` of `Circle.exp` applied to `dφ_u (v)`. Unlike
-`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`, this needs `φ` to be differentiable at
-`u` only. -/
+/-- *The Maurer–Cartan form of the circle along a curve $`t \mapsto z \exp(i \varphi(t))`.* For
+$`\varphi : \mathbb{R} \to \mathbb{R}` differentiable at {lean}`u`, the left Maurer–Cartan form of
+the circle on the velocity {lean}`v` at {lean}`u` of the curve $`t \mapsto z \exp(i \varphi(t))` is
+the derivative at $`0` of {name}`Circle.exp` applied to $`d\varphi_u(v)`. Unlike
+{name}`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`, this needs {lean}`φ` to be
+differentiable at {lean}`u` only. -/
 theorem leftMaurerCartanForm_apply_mfderiv_mul_circleExp {φ : ℝ → ℝ} {u : ℝ}
     (hφ : DifferentiableAt ℝ φ u) (z : Circle) (v : TangentSpace 𝓘(ℝ) u) :
     (leftMaurerCartanForm (𝓡 1) Circle).val (z * Circle.exp (φ u))

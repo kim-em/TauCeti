@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.Product.Chart
 public import TauCeti.Geometry.Lie.Subgroup.LocalSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Cartan chart of a closed subgroup
 
-For a closed subgroup `K` of a finite-dimensional Lie group, this file gives a neighborhood of
-the identity on which membership in `K` is equivalent to being the exponential of an element of
-`lieSubalgebraOfSubgroup K`.  This local characterization is the membership criterion used by
-the embedded Lie-subgroup chart.
+For a closed subgroup $`K` of a finite-dimensional Lie group, this file gives a neighborhood of the
+identity on which membership in $`K` is equivalent to being the exponential of an element of
+$`\operatorname{lieSubalgebraOfSubgroup}(K)`. This local characterization is the membership
+criterion used by the embedded Lie-subgroup chart.
 
 ## Main result
 
 * The local characterization theorem below: a closed subgroup is locally the
   exponential image of its Lie algebra.
-* `TauCeti.Lie.exists_tendsto_lieExp_mul_mem_of_isClosed`: near the identity, every element is
-  `exp (-X) * k` with `k` in the closed subgroup and `X` small in a complement of its Lie algebra.
-* `TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`: a closed subgroup of a closed
-  subgroup `K` whose Lie algebra contains that of `K` is open in `K`.
+* {forward}`TauCeti.Lie.exists_tendsto_lieExp_mul_mem_of_isClosed`: near the identity, every element
+  is $`\exp (-X) \cdot k` with $`k` in the closed subgroup and $`X` small in a complement of its Lie
+  algebra.
+* {forward}`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`: a closed subgroup of a
+  closed subgroup $`K` whose Lie algebra contains that of $`K` is open in $`K`.
 
-* `TauCeti.Lie.le_of_lieSubalgebraOfSubgroup_le`: a closed connected subgroup lies in any
+* {forward}`TauCeti.Lie.le_of_lieSubalgebraOfSubgroup_le`: a closed connected subgroup lies in any
   closed subgroup whose Lie algebra contains its own.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* H. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* H. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section
@@ -74,10 +78,11 @@ theorem exists_complement_data_of_isClosed_subgroup {K : Subgroup G}
     (I := I) (G := G) p q hpq
   exact ⟨q, ε, hpq, hε, hsep, hf⟩
 
-/-- **A local cross-section of a closed subgroup.** For a closed subgroup `K`, there are a
-complement `𝔠` of the Lie algebra of `K` and a coordinate `X : G → 𝔠`, tending to `0` at `1`, such
-that every `g` near `1` is `exp (-X g) * k` with `k ∈ K`: this is the exponential-product chart
-`(X₁, X₂) ↦ exp X₁ * exp X₂` of `K`, applied to `g⁻¹`. -/
+/-- *A local cross-section of a closed subgroup.* For a closed subgroup {lean}`K`, there are a
+complement $`\mathfrak{c}` of the Lie algebra of {lean}`K` and a coordinate
+$`X : G \to \mathfrak{c}`, tending to $`0` at $`1`, such that every $`g` near $`1` is
+$`\exp(-X(g)) \cdot k` with $`k \in K`: this is the exponential-product chart
+$`(X_1, X_2) \mapsto \exp X_1 \cdot \exp X_2` of {lean}`K`, applied to $`g^{-1}`. -/
 theorem exists_tendsto_lieExp_mul_mem_of_isClosed [T2Space G] {K : Subgroup G}
     (hK : IsClosed (K : Set G)) :
     ∃ 𝔠 : Submodule ℝ (LeftInvariantDerivation I G),
@@ -107,9 +112,9 @@ theorem exists_tendsto_lieExp_mul_mem_of_isClosed [T2Space G] {K : Subgroup G}
   rw [eq_inv_mul_iff_mul_eq.2 hz, mul_assoc, inv_mul_cancel, mul_one]
   exact inv_mem (lieExp_mem_of_mem_lieSubalgebraOfSubgroup hK (ψ g⁻¹).1.property)
 
-/-- If a product `exp X₁ * exp X₂` of a Lie-subalgebra exponential and a small transverse
-exponential lies in the closed subgroup `K`, then `exp X₂` is trivial, so the product equals
-`exp X₁`. -/
+/-- If a product $`\exp X_1 \cdot \exp X_2` of a Lie-subalgebra exponential and a small transverse
+exponential lies in the closed subgroup {lean}`K`, then $`\exp X_2` is trivial, so the product
+equals $`\exp X_1`. -/
 private theorem lieExp_eq_of_mul_mem [T2Space G] {K : Subgroup G} (hK : IsClosed (K : Set G))
     {q : Submodule ℝ (LeftInvariantDerivation I G)} {ε : ℝ}
     (hsep : ∀ X ∈ q, ‖X‖ < ε → (lieExp (I := I) X ∈ K ↔ X = 0))
@@ -183,8 +188,8 @@ theorem exists_mem_nhds_one_iff_exists_mem_lieSubalgebraOfSubgroup_and_lieExp_eq
   · rintro ⟨X, hX, rfl⟩
     exact lieExp_mem_of_mem_lieSubalgebraOfSubgroup hK hX
 
-/-- **A closed subgroup `T` whose Lie algebra contains that of a closed subgroup `K` is open in
-`K`**: `T ∩ K` is an open subgroup of `K`. -/
+/-- *A closed subgroup {lean}`T` whose Lie algebra contains that of a closed subgroup {lean}`K` is
+open in {lean}`K`*: $`T \cap K` is an open subgroup of {lean}`K`. -/
 theorem isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le [T2Space G] {T K : Subgroup G}
     (hT : IsClosed (T : Set G)) (hK : IsClosed (K : Set G))
     (h : lieSubalgebraOfSubgroup (I := I) K ≤ lieSubalgebraOfSubgroup (I := I) T) :

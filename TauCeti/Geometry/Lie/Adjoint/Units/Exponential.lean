@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Adjoint.Units.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential compatibility of the adjoint action on algebra units
 
 For the Lie group of units of a complete real normed algebra, the tangent adjoint of an exponential
 is the exponential of the continuous commutator operator. This is the concrete Banach-algebra form,
-valid without any finite-dimensionality, of the general identity `Ad (lieExp X) = exp (ad X)`
-(`LeftInvariantDerivation.Ad_lieExp`).
+valid without any finite-dimensionality, of the general identity
+$`\operatorname{Ad}(\operatorname{lieExp}(X)) = \exp(\operatorname{ad}(X))`
+({name (scope := "TauCeti.Geometry.Lie.Adjoint.Exponential.Formula")}`LeftInvariantDerivation.Ad_lieExp`).
 
 ## Main result
 
-* `tangentAd_expUnit`: the tangent adjoint of an algebra-unit exponential is the exponential of the
-  continuous commutator.
+* {forward (full := TauCeti.Lie.tangentAd_expUnit)}`tangentAd_expUnit`: the tangent adjoint of an
+  algebra-unit exponential is the exponential of the continuous commutator.
 -/
 
 public section

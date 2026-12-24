@@ -10,51 +10,59 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic operations on smooth maps
 
 This file complements Mathlib's algebraic structures on spaces of smooth maps with the pointwise
-evaluation of finite sums, with the iterated derivatives of a difference of `C^n` maps between
+evaluation of finite sums, with the iterated derivatives of a difference of $`C^n` maps between
 normed spaces, with the pullback of smooth functions along a smooth map, and with the transport of
 pointwise identities between scalar-valued smooth functions to identities in the algebra of smooth
 functions. It also bundles the coordinate functions of a basis of a finite-dimensional space as
-smooth functions, and defines the subgroup of `C^n` maps into a Lie group which are equal to `1`
+smooth functions, and defines the subgroup of $`C^n` maps into a Lie group which are equal to $`1`
 on a neighbourhood of a given set.
 
 ## Main definitions
 
-* `Module.Basis.smoothCoord`: the `i`-th coordinate function of a basis, as a smooth function.
-* `ContMDiffMap.nhdsOneSubgroup`, `ContMDiffMap.nhdsZeroAddSubgroup`: the `C^n` maps into a Lie
-  group equal to `1` (or, additively, vanishing) on a neighbourhood of a set, as a subgroup.
+* {forward}`Module.Basis.smoothCoord`: the $`i`-th coordinate function of a basis, as a smooth
+  function.
+* {forward}`ContMDiffMap.nhdsOneSubgroup`, {forward}`ContMDiffMap.nhdsZeroAddSubgroup`: the $`C^n`
+  maps into a Lie group equal to $`1` (or, additively, vanishing) on a neighbourhood of a set, as a
+  subgroup.
 
 ## Main results
 
-* `ContMDiffMap.coe_sum`, `ContMDiffMap.coe_prod`, `ContMDiffMap.coe_zpow`: the coercion of a
-  finite sum or product, or of an integer power, of smooth maps is computed pointwise.
-* `ContMDiffMap.coe_smul'`: the coercion of a scalar-valued smooth map multiplying a vector-valued
-  one is the pointwise scalar product of their coercions.
-* `ContMDiffMap.restrictMonoidHom_apply` and `ContMDiffMap.restrictAddMonoidHom_apply`: pointwise
-  evaluation of restriction of smooth maps between open subsets.
-* `ContMDiffMap.algebraMap_apply`: the scalars of the algebra of `C^n` functions are the constant
-  functions.
-* `ContMDiffMap.iteratedFDeriv_sub_apply`: the iterated derivatives of order at most `n` of a
-  difference of `C^n` maps are the differences of their iterated derivatives.
-* `ContMDiffMap.compRightAlgHom`: precomposition with a smooth map `φ : N → M`, as an algebra
-  homomorphism `C^n⟮I, M; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] C^n⟮J, N; 𝓘(𝕜, A), A⟯`.
-* `ContMDiffMap.evalAlgHom`: evaluation at a point, as an algebra homomorphism
-  `C^n⟮I, M; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] A`.
-* `ContMDiffMap.evalUnitsHom`: evaluation at a point of the units of `C^n⟮I, M; 𝓘(𝕜, A), A⟯`,
-  as a group homomorphism to `Aˣ`.
-* `ContMDiffMap.eq_zero_of_forall_mem_ker_evalAlgHom_smul_top`: the points of `M` separate the
-  scalar `C^n` functions.
-* `ContMDiffMap.instIsReduced`, `ContMDiffMap.instHasUniqueDiv`: the `C^n` maps into a reduced
-  monoid with zero are reduced, and those into an additive monoid with unique division by
-  positive integers inherit this property.
-* `Diffeomorph.compRightAlgEquiv`: precomposition with a diffeomorphism, as an algebra
+* {forward}`ContMDiffMap.coe_sum`, {forward}`ContMDiffMap.coe_prod`,
+  {forward}`ContMDiffMap.coe_zpow`: the coercion of a finite sum or product, or of an integer power,
+  of smooth maps is computed pointwise.
+* {forward}`ContMDiffMap.coe_smul'`: the coercion of a scalar-valued smooth map multiplying a
+  vector-valued one is the pointwise scalar product of their coercions.
+* {forward}`ContMDiffMap.restrictMonoidHom_apply` and
+  {forward}`ContMDiffMap.restrictAddMonoidHom_apply`: pointwise evaluation of restriction of smooth
+  maps between open subsets.
+* {forward}`ContMDiffMap.algebraMap_apply`: the scalars of the algebra of $`C^n` functions are the
+  constant functions.
+* {forward}`ContMDiffMap.iteratedFDeriv_sub_apply`: the iterated derivatives of order at most $`n`
+  of a difference of $`C^n` maps are the differences of their iterated derivatives.
+* {forward}`ContMDiffMap.compRightAlgHom`: precomposition with a smooth map $`\varphi : N \to M`, as
+  an algebra homomorphism over $`\Bbbk` from the $`C^n` maps $`M \to A` to the $`C^n` maps
+  $`N \to A`.
+* {forward}`ContMDiffMap.evalAlgHom`: evaluation at a point, as an algebra homomorphism
+  over $`\Bbbk` from the $`C^n` maps $`M \to A` to $`A`.
+* {forward}`ContMDiffMap.evalUnitsHom`: evaluation at a point of the units of
+  the $`C^n` maps $`M \to A`, as a group homomorphism to $`A^x`.
+* {forward}`ContMDiffMap.eq_zero_of_forall_mem_ker_evalAlgHom_smul_top`: the points of $`M` separate
+  the scalar $`C^n` functions.
+* {forward}`ContMDiffMap.instIsReduced`, {forward}`ContMDiffMap.instHasUniqueDiv`: the $`C^n` maps
+  into a reduced monoid with zero are reduced, and those into an additive monoid with unique
+  division by positive integers inherit this property.
+* {forward}`Diffeomorph.compRightAlgEquiv`: precomposition with a diffeomorphism, as an algebra
   isomorphism.
-* `TauCeti.sub_algebraMap_eq_sum_mul_sub_algebraMap`: the bundled form of a pointwise
-  factorization of `g - g x` in the algebra of smooth functions.
+* {forward}`TauCeti.sub_algebraMap_eq_sum_mul_sub_algebraMap`: the bundled form of a pointwise
+  factorization of $`g - g(x)` in the algebra of smooth functions.
 -/
 
 public section
@@ -104,8 +112,8 @@ theorem coe_zpow {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     ⇑(f ^ k) = ⇑f ^ k :=
   map_zpow coeFnMonoidHom f k
 
-/-- Coercion to a function for a scalar-valued `C^n` map multiplying a vector-valued one (as
-opposed to `ContMDiffMap.coe_smul`, which is multiplication by a constant scalar). -/
+/-- Coercion to a function for a scalar-valued $`C^n` map multiplying a vector-valued one (as
+opposed to {name}`ContMDiffMap.coe_smul`, which is multiplication by a constant scalar). -/
 @[simp]
 theorem coe_smul' {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -116,10 +124,10 @@ theorem coe_smul' {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     ⇑(f • g) = ⇑f • ⇑g :=
   rfl
 
-/-- Pointwise evaluation of `ContMDiffMap.restrictMonoidHom`: restricting a `C^n` map from `V` to
-`U ≤ V` evaluates it via `Set.inclusion h`. -/
-@[to_additive (attr := simp) /-- Pointwise evaluation of `ContMDiffMap.restrictAddMonoidHom`:
-restricting a `C^n` map from `V` to `U ≤ V` evaluates it via `Set.inclusion h`. -/]
+/-- Pointwise evaluation of {name}`ContMDiffMap.restrictMonoidHom`: restricting a $`C^n` map from
+{lean}`V` to $`U \le V` evaluates it via {lean}`Set.inclusion h`. -/
+@[to_additive (attr := simp) /-- Pointwise evaluation of {name}`ContMDiffMap.restrictAddMonoidHom`:
+restricting a $`C^n` map from {lean}`V` to $`U \le V` evaluates it via {lean}`Set.inclusion h`. -/]
 theorem restrictMonoidHom_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -131,8 +139,8 @@ theorem restrictMonoidHom_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     restrictMonoidHom I I' G h f x = f (Set.inclusion h x) :=
   rfl
 
-/-- The image of a scalar `c` in the algebra of `C^n` functions is the constant function with
-value `algebraMap 𝕜 A c`. -/
+/-- The image of a scalar {lean}`c` in the algebra of $`C^n` functions is the constant function with
+value {lean}`algebraMap 𝕜 A c`. -/
 @[simp]
 theorem algebraMap_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -142,8 +150,8 @@ theorem algebraMap_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     algebraMap 𝕜 C^n⟮I, N; 𝓘(𝕜, A), A⟯ c x = algebraMap 𝕜 A c :=
   (rfl)
 
-/-- The iterated derivatives of order at most `n` of a difference of `C^n` maps between normed
-spaces are the differences of their iterated derivatives. -/
+/-- The iterated derivatives of order at most {lean}`n` of a difference of $`C^n` maps between
+normed spaces are the differences of their iterated derivatives. -/
 theorem iteratedFDeriv_sub_apply {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω}
@@ -167,9 +175,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (A : Type*) [NormedRing A] [NormedAlgebra 𝕜 A] [ContMDiffRing 𝓘(𝕜, A) n A]
 
 variable (𝕜) in
-/-- Precomposition with a `C^n` map `φ : N → M`, as an algebra homomorphism from the `C^n`
-functions on `M` to the `C^n` functions on `N`: the pullback `f ↦ f ∘ φ` of functions along `φ`.
-This is the smooth analogue of `ContinuousMap.compRightAlgHom`. -/
+/-- Precomposition with a $`C^n` map $`\varphi : N \to M`, as an algebra homomorphism from the
+$`C^n` functions on {lean}`M` to the $`C^n` functions on {lean}`N`: the pullback
+$`f \mapsto f \circ \varphi` of functions along {lean}`φ`. This is the smooth analogue of
+{name (scope := "Mathlib.Topology.ContinuousMap.Algebra")}`ContinuousMap.compRightAlgHom`. -/
 def compRightAlgHom (φ : C^n⟮J, N; I, M⟯) :
     C^n⟮I, M; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] C^n⟮J, N; 𝓘(𝕜, A), A⟯ where
   toFun f := f.comp φ
@@ -194,8 +203,8 @@ theorem compRightAlgHom_comp (φ : C^n⟮J, N; I, M⟯) (ψ : C^n⟮K, P; J, N�
   (rfl)
 
 variable {A} in
-/-- Evaluation at a point `x : M`, as an algebra homomorphism from the `C^n` functions on `M`
-to their values. This is the algebra version of `ContMDiffMap.evalRingHom`. -/
+/-- Evaluation at a point $`x : M`, as an algebra homomorphism from the $`C^n` functions on
+{lean}`M` to their values. This is the algebra version of {name}`ContMDiffMap.evalRingHom`. -/
 def evalAlgHom (x : M) : C^n⟮I, M; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] A where
   toFun f := f x
   map_one' := rfl
@@ -209,22 +218,22 @@ theorem evalAlgHom_apply (x : M) (f : C^n⟮I, M; 𝓘(𝕜, A), A⟯) : evalAlg
   (rfl)
 
 variable {A} in
-/-- Evaluation at a point `x : M` of the units of the `C^n` functions, as a group homomorphism to
-the units of their values: the value at `x` of an invertible function is invertible, with inverse
-the value at `x` of the inverse function. -/
+/-- Evaluation at a point $`x : M` of the units of the $`C^n` functions, as a group homomorphism to
+the units of their values: the value at {lean}`x` of an invertible function is invertible, with
+inverse the value at {lean}`x` of the inverse function. -/
 def evalUnitsHom (x : M) : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ →* Aˣ :=
   Units.map (evalAlgHom x : C^n⟮I, M; 𝓘(𝕜, A), A⟯ →ₐ[𝕜] A).toMonoidHom
 
 variable {A} in
-/-- The value of `evalUnitsHom x g` is the value of `g` at `x`. -/
+/-- The value of {lean}`evalUnitsHom x g` is the value of {lean}`g` at {lean}`x`. -/
 @[simp]
 theorem coe_evalUnitsHom_apply (x : M) (g : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ) :
     (evalUnitsHom x g : A) = (g : C^n⟮I, M; 𝓘(𝕜, A), A⟯) x :=
   (rfl)
 
 variable {A} in
-/-- The value at `x` of the inverse of an invertible `C^n` function is a left inverse of the value
-of the function: `g⁻¹ x * g x = 1`. -/
+/-- The value at {lean}`x` of the inverse of an invertible $`C^n` function is a left inverse of the
+value of the function: $`g^{-1}(x) \cdot g(x) = 1`. -/
 @[simp]
 theorem coe_inv_mul_coe_apply (x : M) (g : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ) :
     ((g⁻¹ : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ) : C^n⟮I, M; 𝓘(𝕜, A), A⟯) x *
@@ -232,8 +241,8 @@ theorem coe_inv_mul_coe_apply (x : M) (g : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ) 
   rw [← coe_evalUnitsHom_apply, ← coe_evalUnitsHom_apply, map_inv, Units.inv_mul]
 
 variable {A} in
-/-- The value at `x` of the inverse of an invertible `C^n` function is a right inverse of the value
-of the function: `g x * g⁻¹ x = 1`. -/
+/-- The value at {lean}`x` of the inverse of an invertible $`C^n` function is a right inverse of the
+value of the function: $`g(x) \cdot g^{-1}(x) = 1`. -/
 @[simp]
 theorem coe_mul_coe_inv_apply (x : M) (g : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ) :
     (g : C^n⟮I, M; 𝓘(𝕜, A), A⟯) x *
@@ -242,8 +251,8 @@ theorem coe_mul_coe_inv_apply (x : M) (g : (C^n⟮I, M; 𝓘(𝕜, A), A⟯)ˣ) 
 
 end AlgHom
 
-/-- The points of `M` separate the scalar `C^n` functions: a function lying in
-`ker (ev x) • C^n(M, 𝕜)` for every point `x` is zero. -/
+/-- The points of {lean}`M` separate the scalar $`C^n` functions: a function lying in
+$`\ker(ev(x)) \cdot C^n(M, \mathbb{k})` for every point $`x` is zero. -/
 theorem eq_zero_of_forall_mem_ker_evalAlgHom_smul_top {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -257,7 +266,7 @@ theorem eq_zero_of_forall_mem_ker_evalAlgHom_smul_top {𝕜 : Type*} [Nontrivial
   rw [Ideal.smul_eq_mul, Ideal.mul_top] at this
   simpa using this
 
-/-- The `C^n` maps with values in a reduced monoid with zero form a reduced monoid with zero: a
+/-- The $`C^n` maps with values in a reduced monoid with zero form a reduced monoid with zero: a
 nilpotent map is pointwise nilpotent. -/
 instance instIsReduced {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -269,8 +278,8 @@ instance instIsReduced {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [IsReduced R] : IsReduced C^n⟮I, M; I', R⟯ where
   eq_zero f := fun ⟨k, hk⟩ ↦ ext fun x ↦ IsNilpotent.eq_zero ⟨k, by simpa using congr($hk x)⟩
 
-/-- If division by positive integers is unique in the target, it is unique for `C^n` maps, since an
-equation `k • f = k • g` holds pointwise. -/
+/-- If division by positive integers is unique in the target, it is unique for $`C^n` maps, since an
+equation $`k \cdot f = k \cdot g` holds pointwise. -/
 instance instHasUniqueDiv {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -294,9 +303,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {G : Type*} [Group G] [TopologicalSpace G] [ChartedSpace H' G] {n : ℕ∞ω} [LieGroup I' n G]
 
-/-- The `C^n` maps into a Lie group `G` which are equal to `1` on a neighbourhood of `s`. -/
-@[to_additive /-- The `C^n` maps into an additive Lie group `G` which vanish on a neighbourhood
-of `s`. -/]
+/-- The $`C^n` maps into a Lie group {lean}`G` which are equal to $`1` on a neighbourhood of
+{lean}`s`. -/
+@[to_additive /-- The $`C^n` maps into an additive Lie group {lean}`G` which vanish on a
+neighbourhood of {lean}`s`. -/]
 def nhdsOneSubgroup (s : Set M) : Subgroup C^n⟮I, M; I', G⟯ where
   carrier := {f | ∀ᶠ x in 𝓝ˢ s, f x = 1}
   one_mem' := by
@@ -311,7 +321,8 @@ def nhdsOneSubgroup (s : Set M) : Subgroup C^n⟮I, M; I', G⟯ where
     filter_upwards [hf] with x hfx
     simp [hfx]
 
-/-- A map lies in `nhdsOneSubgroup s` when it is equal to `1` on a neighbourhood of `s`. -/
+/-- A map lies in $`\operatorname{nhdsOneSubgroup}(s)` when it is equal to $`1` on a neighbourhood
+of {lean}`s`. -/
 @[to_additive (attr := simp)
   /-- A map lies in `nhdsZeroAddSubgroup s` when it vanishes on a neighbourhood of `s`. -/]
 theorem mem_nhdsOneSubgroup_iff {s : Set M} {f : C^n⟮I, M; I', G⟯} :
@@ -319,34 +330,36 @@ theorem mem_nhdsOneSubgroup_iff {s : Set M} {f : C^n⟮I, M; I', G⟯} :
   simp only [nhdsOneSubgroup]
   rfl
 
-/-- A map in `nhdsOneSubgroup s` is equal to `1` at every point of `s`. -/
-@[to_additive /-- A map in `nhdsZeroAddSubgroup s` vanishes at every point of `s`. -/]
+/-- A map in $`\operatorname{nhdsOneSubgroup}(s)` is equal to $`1` at every point of {lean}`s`. -/
+@[to_additive /-- A map in $`\operatorname{nhdsZeroAddSubgroup}(s)` vanishes at every point of
+{lean}`s`. -/]
 theorem apply_eq_one_of_mem_nhdsOneSubgroup {s : Set M} {f : C^n⟮I, M; I', G⟯}
     (hf : f ∈ nhdsOneSubgroup s) {x : M} (hx : x ∈ s) : f x = 1 :=
   (mem_nhdsOneSubgroup_iff.1 hf).self_of_nhdsSet x hx
 
-/-- Being equal to `1` near a larger set gives a smaller subgroup. -/
+/-- Being equal to $`1` near a larger set gives a smaller subgroup. -/
 @[to_additive /-- Vanishing near a larger set gives a smaller subgroup. -/]
 theorem nhdsOneSubgroup_antitone {s t : Set M} (hst : s ⊆ t) :
     nhdsOneSubgroup (I := I) (I' := I') (G := G) (n := n) t ≤ nhdsOneSubgroup s :=
   fun _ hf ↦ mem_nhdsOneSubgroup_iff.2
     ((mem_nhdsOneSubgroup_iff.1 hf).filter_mono (nhdsSet_mono hst))
 
-/-- Every map is equal to `1` near the empty set. -/
+/-- Every map is equal to $`1` near the empty set. -/
 @[to_additive (attr := simp) /-- Every map vanishes near the empty set. -/]
 theorem nhdsOneSubgroup_empty :
     nhdsOneSubgroup (I := I) (I' := I') (G := G) (n := n) (∅ : Set M) = ⊤ :=
   eq_top_iff.2 fun _ _ ↦ by simp
 
-/-- Only the constant map `1` is equal to `1` near the whole manifold. -/
+/-- Only the constant map $`1` is equal to $`1` near the whole manifold. -/
 @[to_additive (attr := simp) /-- Only the zero map vanishes near the whole manifold. -/]
 theorem nhdsOneSubgroup_univ :
     nhdsOneSubgroup (I := I) (I' := I') (G := G) (n := n) (Set.univ : Set M) = ⊥ :=
   eq_bot_iff.2 fun _ hf ↦ Subgroup.mem_bot.2 <| ext fun x ↦
     apply_eq_one_of_mem_nhdsOneSubgroup hf (Set.mem_univ x)
 
-/-- Being equal to `1` near `s ∪ t` means being equal to `1` near `s` and near `t`. -/
-@[to_additive /-- Vanishing near `s ∪ t` means vanishing near `s` and near `t`. -/]
+/-- Being equal to $`1` near $`s \cup t` means being equal to $`1` near {lean}`s` and near
+{lean}`t`. -/
+@[to_additive /-- Vanishing near $`s \cup t` means vanishing near {lean}`s` and near {lean}`t`. -/]
 theorem nhdsOneSubgroup_union (s t : Set M) :
     nhdsOneSubgroup (I := I) (I' := I') (G := G) (n := n) (s ∪ t) =
       nhdsOneSubgroup s ⊓ nhdsOneSubgroup t := by
@@ -371,9 +384,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (A : Type*) [NormedRing A] [NormedAlgebra 𝕜 A] [ContMDiffRing 𝓘(𝕜, A) n A]
 
 variable (𝕜) in
-/-- Precomposition with a `C^n` diffeomorphism `φ : N → M`, as an algebra isomorphism from the
-`C^n` functions on `M` to the `C^n` functions on `N`, with inverse the precomposition with
-`φ⁻¹`. -/
+/-- Precomposition with a $`C^n` diffeomorphism $`\varphi : N \to M`, as an algebra isomorphism from
+the $`C^n` functions on {lean}`M` to the $`C^n` functions on {lean}`N`, with inverse the
+precomposition with $`\varphi^{-1}`. -/
 def compRightAlgEquiv (φ : N ≃ₘ^n⟮J, I⟯ M) : C^n⟮I, M; 𝓘(𝕜, A), A⟯ ≃ₐ[𝕜] C^n⟮J, N; 𝓘(𝕜, A), A⟯ :=
   AlgEquiv.ofAlgHom (compRightAlgHom 𝕜 A φ.toContMDiffMap)
     (compRightAlgHom 𝕜 A φ.symm.toContMDiffMap)
@@ -398,12 +411,14 @@ end Diffeomorph
 
 namespace TauCeti
 
-/-- **Hadamard's identity in the algebra of smooth functions.** A pointwise factorization of
-`g - g x` through the functions `c i`, with coefficients `a i`, is an identity between the bundled
-smooth maps themselves, the constants appearing as the images of `algebraMap`.
+/-- *Hadamard's identity in the algebra of smooth functions.* A pointwise factorization of
+$`g - g(x)` through the functions {lean}`fun i => c i`, with coefficients {lean}`fun i => a i`, is
+an identity between the bundled smooth maps themselves, the constants appearing as the images of
+{name}`algebraMap`.
 
 This is the pointwise-to-bundled transport: the hypothesis speaks of values, the conclusion of
-elements of `C^n⟮I, M; 𝕜⟯`, and the two are related by evaluation being a ring homomorphism. -/
+elements of {lean}`C^n⟮I, M; 𝕜⟯`, and the two are related by evaluation being a ring homomorphism.
+-/
 theorem sub_algebraMap_eq_sum_mul_sub_algebraMap {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -426,8 +441,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {E :
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] {ι : Type*}
   (b : Module.Basis ι 𝕜 E)
 
-/-- The `i`-th coordinate function of a basis `b` of a finite-dimensional space, as a smooth
-function. -/
+/-- The {lean}`i`-th coordinate function of a basis {lean}`b` of a finite-dimensional space, as a
+smooth function. -/
 noncomputable def smoothCoord (i : ι) : C^∞⟮𝓘(𝕜, E), E; 𝕜⟯ :=
   ⟨b.coord i, (LinearMap.toContinuousLinearMap (b.coord i)).contDiff.contMDiff⟩
 

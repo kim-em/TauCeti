@@ -8,22 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 import TauCeti.Geometry.Manifold.ContMDiffMap.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth depth inside a neighbourhood of the boundary zero section
 
-A neighbourhood `U` of every `(x, 0)` in `∂M × ℝ` contains `[0, δ x]` in each fibre for a
-positive smooth depth `δ`, chosen below `1`. In the collar construction, `U` simultaneously
-encodes the flow domain and local invertibility of the flow-out. Taking `U` as input preserves
-the caller's chosen flow and allows any additional open condition along the zero section.
+A neighbourhood $`U` of every $`(x, 0)` in $`\partial M \times \mathbb{R}` contains $`[0, \delta x]`
+in each fibre for a positive smooth depth $`\delta`, chosen below $`1`. In the collar construction,
+$`U` simultaneously encodes the flow domain and local invertibility of the flow-out. Taking $`U` as
+input preserves the caller's chosen flow and allows any additional open condition along the zero
+section.
 
-The construction restricts `TauCeti.exists_contMDiffMap_closedBall_subset` to nonnegative times;
-the boundary is sigma-compact as a closed subset of the ambient manifold.
+The construction restricts {name}`TauCeti.exists_contMDiffMap_closedBall_subset` to nonnegative
+times; the boundary is sigma-compact as a closed subset of the ambient manifold.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffMap_depth_boundary`: a positive smooth depth whose closed forward
-  intervals lie in a prescribed neighbourhood of the boundary zero section.
+* {forward}`TauCeti.exists_contMDiffMap_depth_boundary`: a positive smooth depth whose closed
+  forward intervals lie in a prescribed neighbourhood of the boundary zero section.
 -/
 
 public section
@@ -37,7 +41,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
   [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 /-- A neighbourhood of the boundary zero section contains the fibrewise closed intervals of a
-positive smooth depth, bounded above by `1`. -/
+positive smooth depth, bounded above by $`1`. -/
 theorem exists_contMDiffMap_depth_boundary
     {U : Set (ModelWithCorners.boundary (I := 𝓡∂ (n + 1)) M × ℝ)}
     (hU : ∀ x, U ∈ 𝓝 (x, (0 : ℝ))) :

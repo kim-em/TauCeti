@@ -8,34 +8,41 @@ module
 public import TauCeti.Geometry.Lie.MaurerCartan
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.LieAlgebra
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maurer–Cartan form of a unitary group
 
-Let `R` be a finite-dimensional real normed star algebra, so that its unitary elements form a Lie
-group `unitary R` whose Lie algebra is identified with the skew-adjoint elements of `R` by the
-differential of the inclusion at the identity (`Unitary.lieAlgebraEquiv`). Under this
-identification the left Maurer–Cartan form `θ_g (w) = d(L_{g⁻¹})_g w`
-(`TauCeti.leftMaurerCartanForm`) is the familiar `g⁻¹ dg = g⋆ dg` of a matrix group:
+Let $`R` be a finite-dimensional real normed star algebra, so that its unitary elements form a Lie
+group $`\operatorname{unitary}(R)` whose Lie algebra is identified with the skew-adjoint elements of
+$`R` by the differential of the inclusion at the identity ({name}`Unitary.lieAlgebraEquiv`). Under
+this identification the left Maurer–Cartan form $`\theta_g (w) = d(L_{g^{-1}})_g w`
+({name}`TauCeti.leftMaurerCartanForm`) is the familiar $`g^{-1}\, dg = g^\star\, dg` of a matrix
+group:
 
-`θ_g (w) = g⋆ · w`,
+$`\theta_g (w) = g^\star \cdot w`,
 
-with the tangent vector `w` at `g` read in `R` through the differential of the inclusion
-(`Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply`). Along a map `u : M → unitary R` this
-reads `θ (du (v)) = u⋆ · d(u)(v)`, with `u` read in `R`
-(`Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply_mfderiv`). This is the form in which the
-transformation law `A' = Ad(g⁻¹) A + g^* θ` of local potentials of connection forms becomes
-`A' = g⁻¹ A g + g⁻¹ dg` for the orthogonal and unitary groups.
+with the tangent vector $`w` at $`g` read in $`R` through the differential of the inclusion
+({forward}`Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply`). Along a map
+$`u : M \to \operatorname{unitary}(R)` this reads $`\theta(du(v)) = u^\star \cdot d(u)(v)`, with
+$`u` read in $`R` ({forward}`Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply_mfderiv`). This
+is the form in which the transformation law $`A' = \operatorname{Ad}(g^{-1}) A + g^* \theta` of
+local potentials of connection forms becomes $`A' = g^{-1} A g + g^{-1} dg` for the orthogonal and
+unitary groups.
 
 ## Main results
 
-* `Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply`: `θ_g (w) = g⋆ w` in `R`.
-* `Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply_mfderiv`: `θ (du (v)) = u⋆ du (v)`.
+* {forward}`Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply`: $`\theta_g (w) = g^\star w` in
+  $`R`.
+* {forward}`Unitary.coe_lieAlgebraEquiv_leftMaurerCartanForm_apply_mfderiv`:
+  $`\theta(du(v)) = u^\star\, du(v)`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
-  Chapter I, §4 (the canonical one-form of a Lie group, and `g⁻¹ dg` for linear groups).
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
+  Chapter I, §4 (the canonical one-form of a Lie group, and $`g^{-1} dg` for linear groups).
 -/
 
 public section
@@ -52,10 +59,11 @@ namespace Unitary
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R]
   [StarRing R] [ContinuousStar R] [StarModule ℝ R]
 
-/-- **The Maurer–Cartan form of a unitary group is `g⋆ dg`.** Under the identification
-`Unitary.lieAlgebraEquiv` of the Lie algebra of `unitary R` with the skew-adjoint elements of `R`,
-the left Maurer–Cartan form at `g` sends a tangent vector `w` to `g⋆ w`, where `w` is read in `R`
-through the differential of the inclusion `unitary R → R`. -/
+/-- *The Maurer–Cartan form of a unitary group is $`g^\star\, dg`.* Under the identification
+{name}`Unitary.lieAlgebraEquiv` of the Lie algebra of {lean}`unitary R` with the skew-adjoint
+elements of {lean}`R`, the left Maurer–Cartan form at {lean}`g` sends a tangent vector {lean}`w` to
+$`g^\star w`, where {lean}`w` is read in {lean}`R` through the differential of the inclusion
+{lean}`unitary R → R`. -/
 theorem coe_lieAlgebraEquiv_leftMaurerCartanForm_apply (g : unitary R)
     (w : TangentSpace (model R) g) :
     (lieAlgebraEquiv R ((leftMaurerCartanForm (model R) (unitary R)).val g ![w]) : R) =
@@ -87,9 +95,10 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- **The Maurer–Cartan form of a unitary group along a map is `u⋆ du`.** For a map
-`u : M → unitary R` differentiable at `y`, the left Maurer–Cartan form on the velocity `du (v)`
-is `u(y)⋆ · d(u)(v)` in `R`, with `u` read in `R`. -/
+/-- *The Maurer–Cartan form of a unitary group along a map is $`u^\star\, du`.* For a map
+{lean}`u : M → unitary R` differentiable at {lean}`y`, the left Maurer–Cartan form on the velocity
+$`\operatorname{du}(v)` is $`u(y)^\star \cdot d(u)(v)` in {lean}`R`, with {lean}`u` read in
+{lean}`R`. -/
 theorem coe_lieAlgebraEquiv_leftMaurerCartanForm_apply_mfderiv {u : M → unitary R} {y : M}
     (hu : MDifferentiableAt IM (model R) u y) (v : TangentSpace IM y) :
     (lieAlgebraEquiv R ((leftMaurerCartanForm (model R) (unitary R)).val (u y)

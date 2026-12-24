@@ -15,44 +15,52 @@ public import TauCeti.Geometry.Manifold.Instances.Unitary
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 public import TauCeti.LinearAlgebra.Projectivization.Signs
 import TauCeti.Algebra.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal torus of `U(n)` in angle coordinates
+# The diagonal torus of $`U(n)` in angle coordinates
 
-The torus `(ℝ / 2πℤ)^ι` of angles, as the multiplicative Lie group
-`Multiplicative (ι → AddCircle (2π))`, parametrizes the diagonal torus of the unitary group
-`U(ι)` by
+The torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` of angles, as the multiplicative Lie group
+$`\operatorname{Multiplicative}(\iota \to \operatorname{AddCircle}(2\pi))`, parametrizes the
+diagonal torus of the unitary group $`U(\iota)` by
 
-`θ ↦ diag(e^{iθ₁}, …, e^{iθₙ})` (`TauCeti.unitaryAngleTorusHom`),
+$`\theta \mapsto \operatorname{diag}(e^{i\theta_1}, \ldots, e^{i\theta_n})`
+({forward}`TauCeti.unitaryAngleTorusHom`),
 
-the composite of the angle maps `AddCircle.toCircle` with the parametrization
-`TauCeti.unitaryTorusHom` of the diagonal torus by circles. This file shows that it is a smooth
-homomorphism (`TauCeti.contMDiff_unitaryAngleTorusHom`), and that its differential at the identity
-sends `θ ∈ ℝ^ι`, the Lie algebra of the angle torus, to the diagonal skew-Hermitian matrix
-`i diag(θ)` (`TauCeti.unitaryLieAlgebraEquiv_groupLieAlgebraMap_unitaryAngleTorusHom`), the matrix
-`TauCeti.unitaryTorusLieMap ι θ`.
+the composite of the angle maps {name}`AddCircle.toCircle` with the parametrization
+{name}`TauCeti.unitaryTorusHom` of the diagonal torus by circles. This file shows that it is a
+smooth homomorphism ({forward}`TauCeti.contMDiff_unitaryAngleTorusHom`), and that its differential
+at the identity sends $`\theta \in \mathbb{R}^{\iota}`, the Lie algebra of the angle torus, to the
+diagonal skew-Hermitian matrix $`i \operatorname{diag}(\theta)`
+({forward}`TauCeti.unitaryLieAlgebraEquiv_groupLieAlgebraMap_unitaryAngleTorusHom`), the matrix
+{name}`TauCeti.unitaryTorusLieMap` ι θ.
 
-Acting on the projective space `ℙ(ℂ^ι)` through `Matrix.UnitaryGroup.toGL`, the diagonal torus
-fixes exactly the coordinate points `[eᵢ]`
-(`TauCeti.toGL_unitaryAngleTorusHom_smul_mk_single`,
-`TauCeti.forall_toGL_unitaryAngleTorusHom_smul_eq_iff`): the class of `π eₖ` acts as the
-reflection negating the `k`-th coordinate, whose only fixed point off the hyperplane `vₖ = 0` is
-`[eₖ]` (`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`).
+Acting on the projective space $`\mathbb{P}(\mathbb{C}^{\iota})` through
+{name}`Matrix.UnitaryGroup.toGL`, the diagonal torus fixes exactly the coordinate points $`[e_i]`
+({forward}`TauCeti.toGL_unitaryAngleTorusHom_smul_mk_single`,
+{forward}`TauCeti.forall_toGL_unitaryAngleTorusHom_smul_eq_iff`): the class of $`\pi e_k` acts as
+the reflection negating the $`k`-th coordinate, whose only fixed point off the hyperplane $`v_k = 0`
+is $`[e_k]` ({name}`TauCeti.eq_mk_single_of_mulSingle_neg_one_smul_eq`).
 
-So an action of `U(ι)` with moment map `μ : M → 𝔲(ι)*`, restricted to the angle torus along this
-homomorphism (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`), has the moment map
-`x ↦ (θ ↦ μ(x)(i diag(θ)))`, whose coordinates are the diagonal of the Hermitian matrix of `μ(x)`
-(`TauCeti.apply_unitaryTorusLieMap`).
+So an action of $`U(\iota)` with moment map $`\mu : M \to \mathfrak{u}(\iota)^*`, restricted to the
+angle torus along this homomorphism
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restrict")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.comp_monoidHom`),
+has the moment map $`x \mapsto (\theta \mapsto \mu(x)(i \operatorname{diag}(\theta)))`, whose
+coordinates are the diagonal of the Hermitian matrix of $`\mu(x)`
+({name}`TauCeti.apply_unitaryTorusLieMap`).
 
 ## Main declarations
 
-* `TauCeti.unitaryAngleTorusHom ι`: the homomorphism `θ ↦ diag(e^{iθₖ})` from the angle torus
-  onto the diagonal torus of `U(ι)`.
-* `TauCeti.contMDiff_unitaryAngleTorusHom`: it is smooth.
-* `TauCeti.unitaryLieAlgebraEquiv_groupLieAlgebraMap_unitaryAngleTorusHom`: its differential at
-  the identity is `θ ↦ i diag(θ)`.
-* `TauCeti.forall_toGL_unitaryAngleTorusHom_smul_eq_iff`: the points of `ℙ(ℂ^ι)` fixed by the
-  diagonal torus are the coordinate points.
+* {forward}`TauCeti.unitaryAngleTorusHom` ι: the homomorphism
+  $`\theta \mapsto \operatorname{diag}(e^{i\theta_k})` from the angle torus onto the diagonal torus
+  of $`U(\iota)`.
+* {forward}`TauCeti.contMDiff_unitaryAngleTorusHom`: it is smooth.
+* {forward}`TauCeti.unitaryLieAlgebraEquiv_groupLieAlgebraMap_unitaryAngleTorusHom`: its
+  differential at the identity is $`\theta \mapsto i \operatorname{diag}(\theta)`.
+* {forward}`TauCeti.forall_toGL_unitaryAngleTorusHom_smul_eq_iff`: the points of
+  $`\mathbb{P}(\mathbb{C}^{\iota})` fixed by the diagonal torus are the coordinate points.
 -/
 
 public section
@@ -70,8 +78,9 @@ namespace TauCeti
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The **diagonal torus of `U(ι)` in angle coordinates**: the homomorphism
-`θ ↦ diag(e^{iθₖ})` from the angle torus `(ℝ / 2πℤ)^ι` to the unitary group. -/
+/-- The *diagonal torus of $`U(\iota)` in angle coordinates*: the homomorphism
+$`\theta \mapsto \operatorname{diag}(e^{i\theta_k})` from the angle torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` to the unitary group. -/
 def unitaryAngleTorusHom : Multiplicative (ι → AddCircle (2 * π)) →* unitaryGroup ι ℂ where
   toFun θ := unitaryTorusHom ι fun k ↦ (θ.toAdd k).toCircle
   map_one' := by
@@ -91,14 +100,15 @@ theorem unitaryAngleTorusHom_apply (θ : Multiplicative (ι → AddCircle (2 * �
     unitaryAngleTorusHom ι θ = unitaryTorusHom ι fun k ↦ (θ.toAdd k).toCircle :=
   (rfl)
 
-/-- As a matrix, `TauCeti.unitaryAngleTorusHom ι θ` is the diagonal matrix with entries the points
-`e^{iθₖ}` of the unit circle. -/
+/-- As a matrix, {lean}`TauCeti.unitaryAngleTorusHom ι θ` is the diagonal matrix with entries the
+points $`e^{i\theta_k}` of the unit circle. -/
 @[simp]
 theorem coe_unitaryAngleTorusHom (θ : Multiplicative (ι → AddCircle (2 * π))) :
     (unitaryAngleTorusHom ι θ : Matrix ι ι ℂ) = diagonal fun k ↦ ((θ.toAdd k).toCircle : ℂ) := by
   rw [unitaryAngleTorusHom_apply, coe_unitaryTorusHom]
 
-/-- The diagonal unitary matrix of `θ⁻¹` is the entrywise conjugate of that of `θ`. -/
+/-- The diagonal unitary matrix of $`\theta^{-1}` is the entrywise conjugate of that of {lean}`θ`.
+-/
 theorem coe_unitaryAngleTorusHom_inv (θ : Multiplicative (ι → AddCircle (2 * π))) :
     (unitaryAngleTorusHom ι θ⁻¹ : Matrix ι ι ℂ) =
       diagonal fun k ↦ (starRingEnd ℂ) ((θ.toAdd k).toCircle : ℂ) := by
@@ -107,8 +117,8 @@ theorem coe_unitaryAngleTorusHom_inv (θ : Multiplicative (ι → AddCircle (2 *
   funext k
   rw [toAdd_inv, Pi.neg_apply, AddCircle.toCircle_neg, Circle.coe_inv_eq_conj]
 
-/-- At the class of `t ∈ ℝ^ι`, the angle torus homomorphism is the diagonal matrix
-`diag(e^{i tₖ})`. -/
+/-- At the class of $`t \in \mathbb{R}^{\iota}`, the angle torus homomorphism is the diagonal matrix
+$`\operatorname{diag}(e^{i t_k})`. -/
 theorem coe_unitaryAngleTorusHom_ofAdd_coe (t : ι → ℝ) :
     (unitaryAngleTorusHom ι (Multiplicative.ofAdd fun k ↦ (t k : AddCircle (2 * π))) :
         Matrix ι ι ℂ) = diagonal fun k ↦ exp (t k * I) := by
@@ -117,7 +127,7 @@ theorem coe_unitaryAngleTorusHom_ofAdd_coe (t : ι → ℝ) :
   funext k
   rw [toAdd_ofAdd, AddCircle.toCircle_apply_mk, div_self (by positivity), one_mul, Circle.coe_exp]
 
-/-- **The angle torus homomorphism is smooth.** -/
+/-- *The angle torus homomorphism is smooth.* -/
 theorem contMDiff_unitaryAngleTorusHom :
     ContMDiff (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (Unitary.model (Matrix ι ι ℂ)) ∞
       (unitaryAngleTorusHom ι) := by
@@ -132,8 +142,8 @@ theorem contMDiff_unitaryAngleTorusHom :
           (contDiff_const (c := I))).cexp)
   exact h.contMDiff.congr fun t ↦ coe_unitaryAngleTorusHom_ofAdd_coe t
 
-/-- Into the matrices, the angle torus homomorphism has derivative `θ ↦ i diag(θ)` at the
-identity. -/
+/-- Into the matrices, the angle torus homomorphism has derivative
+$`\theta \mapsto i \operatorname{diag}(\theta)` at the identity. -/
 private theorem hasMFDerivAt_val_comp_unitaryAngleTorusHom :
     HasMFDerivAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) 𝓘(ℝ, Matrix ι ι ℂ)
       (Subtype.val ∘ unitaryAngleTorusHom ι) 1
@@ -164,10 +174,11 @@ private theorem hasMFDerivAt_val_comp_unitaryAngleTorusHom :
   exact hdiff.hasMFDerivAt.congr_mfderiv
     ((ContinuousLinearMap.comp_id _).symm.trans (h₁.mfderiv.symm.trans h₂.mfderiv))
 
-/-- **The differential of the angle torus homomorphism.** At the identity, the homomorphism
-`θ ↦ diag(e^{iθₖ})` has differential `θ ↦ i diag(θ)`: under the identification of the Lie algebra
-of `U(ι)` with the skew-Hermitian matrices, it sends `θ ∈ ℝ^ι` to
-`TauCeti.unitaryTorusLieMap ι θ`. -/
+/-- *The differential of the angle torus homomorphism.* At the identity, the homomorphism
+$`\theta \mapsto \operatorname{diag}(e^{i\theta_k})` has differential
+$`\theta \mapsto i \operatorname{diag}(\theta)`: under the identification of the Lie algebra of
+$`U(\iota)` with the skew-Hermitian matrices, it sends $`\theta \in \mathbb{R}^{\iota}` to
+{lean}`TauCeti.unitaryTorusLieMap ι θ`. -/
 theorem unitaryLieAlgebraEquiv_groupLieAlgebraMap_unitaryAngleTorusHom (θ : ι → ℝ) :
     unitaryLieAlgebraEquiv ι ((unitaryAngleTorusHom ι).groupLieAlgebraMap
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (Unitary.model (Matrix ι ι ℂ)) θ) =
@@ -202,8 +213,9 @@ theorem unitaryLieAlgebraEquiv_groupLieAlgebraMap_unitaryAngleTorusHom (θ : ι 
 
 /-! ### Fixed points on projective space -/
 
-/-- **The diagonal torus fixes the coordinate points.** Every diagonal unitary matrix
-`diag(e^{iθₖ})` fixes the coordinate point `[eᵢ]` of `ℙ(ℂ^ι)`. -/
+/-- *The diagonal torus fixes the coordinate points.* Every diagonal unitary matrix
+$`\operatorname{diag}(e^{i\theta_k})` fixes the coordinate point $`[e_i]` of
+$`\mathbb{P}(\mathbb{C}^{\iota})`. -/
 theorem toGL_unitaryAngleTorusHom_smul_mk_single (θ : Multiplicative (ι → AddCircle (2 * π)))
     (i : ι) :
     UnitaryGroup.toGL (unitaryAngleTorusHom ι θ) •
@@ -214,9 +226,9 @@ theorem toGL_unitaryAngleTorusHom_smul_mk_single (θ : Multiplicative (ι → Ad
   rw [UnitaryGroup.toGL_smul, coe_unitaryAngleTorusHom, mulVec_diagonal]
   rcases eq_or_ne j i with rfl | hj <;> simp [*]
 
-/-- **The fixed points of the diagonal torus on `ℙ(ℂ^ι)` are the coordinate points.** A point of
-`ℙ(ℂ^ι)` is fixed by every diagonal unitary matrix `diag(e^{iθₖ})` exactly when it is a coordinate
-point `[eᵢ]`. -/
+/-- *The fixed points of the diagonal torus on $`\mathbb{P}(\mathbb{C}^{\iota})` are the coordinate
+points.* A point of $`\mathbb{P}(\mathbb{C}^{\iota})` is fixed by every diagonal unitary matrix
+$`\operatorname{diag}(e^{i\theta_k})` exactly when it is a coordinate point $`[e_i]`. -/
 theorem forall_toGL_unitaryAngleTorusHom_smul_eq_iff {p : ℙ ℂ (ι → ℂ)} :
     (∀ θ, UnitaryGroup.toGL (unitaryAngleTorusHom ι θ) • p = p) ↔
       ∃ i, p = Projectivization.mk ℂ (Pi.single i 1 : ι → ℂ) (by simp) := by

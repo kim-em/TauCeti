@@ -10,36 +10,41 @@ public import TauCeti.Geometry.Lie.AutomaticSmoothness
 public import TauCeti.Geometry.Lie.Exponential.OneParameter
 public import TauCeti.Geometry.Lie.Subgroup.Differential
 public import TauCeti.Geometry.Lie.Subgroup.SpecialUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block inclusion of special unitary Lie groups and its differential
 
-For finite index types `n` and `m`, the block inclusion `g ↦ diag(g, 1)` of the special unitary
-group of `n × n` matrices into that of `(n ⊕ m) × (n ⊕ m)` matrices
-(`TauCeti.GLSpecialUnitary.fromBlocksInl`) is a continuous homomorphism of Lie groups, hence
-smooth by automatic smoothness (`TauCeti.GLSpecialUnitary.fromBlocksInlSmoothHom`). Its
-differential is the block inclusion of Lie algebras: in the matrix coordinates of the two general
-linear Lie algebras it sends `X` to `diag(X, 0)`
-(`TauCeti.GLSpecialUnitary.unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom`).
-Both sides are read off the one-parameter subgroups: `diag(exp(t X), 1) = exp(t diag(X, 0))`. In
-particular the differential is injective
-(`TauCeti.GLSpecialUnitary.injective_lieMap_fromBlocksInlSmoothHom`).
+For finite index types $`n` and $`m`, the block inclusion $`g \mapsto \operatorname{diag}(g, 1)` of
+the special unitary group of $`n \times n` matrices into that of $`(n \oplus m) \times (n \oplus m)`
+matrices ({name}`TauCeti.GLSpecialUnitary.fromBlocksInl`) is a continuous homomorphism of Lie
+groups, hence smooth by automatic smoothness
+({forward}`TauCeti.GLSpecialUnitary.fromBlocksInlSmoothHom`). Its differential is the block
+inclusion of Lie algebras: in the matrix coordinates of the two general linear Lie algebras it sends
+$`X` to $`\operatorname{diag}(X, 0)`
+({forward}`TauCeti.GLSpecialUnitary.unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom`).
+Both sides are read off the one-parameter subgroups:
+$`\operatorname{diag}(\exp(t X), 1) = \exp(t \operatorname{diag}(X, 0))`. In particular the
+differential is injective
+({forward}`TauCeti.GLSpecialUnitary.injective_lieMap_fromBlocksInlSmoothHom`).
 
-The Lie groups are the closed subgroups `TauCeti.GLSpecialUnitary` of the general linear groups,
-with the operator-norm topology on matrices
-(`TauCeti.GLSpecialUnitary.embeddedLieSubgroupData`), where the exponential is the matrix
-exponential (`TauCeti.Lie.EmbeddedLieSubgroupData.coe_lieExp_smul`).
+The Lie groups are the closed subgroups {name}`TauCeti.GLSpecialUnitary` of the general linear
+groups, with the operator-norm topology on matrices
+({name}`TauCeti.GLSpecialUnitary.embeddedLieSubgroupData`), where the exponential is the matrix
+exponential ({name}`TauCeti.Lie.EmbeddedLieSubgroupData.coe_lieExp_smul`).
 
 ## Main definitions
 
-* `TauCeti.GLSpecialUnitary.fromBlocksInlSmoothHom`: the block inclusion `g ↦ diag(g, 1)`, as a
-  smooth homomorphism of Lie groups.
+* {forward}`TauCeti.GLSpecialUnitary.fromBlocksInlSmoothHom`: the block inclusion
+  $`g \mapsto \operatorname{diag}(g, 1)`, as a smooth homomorphism of Lie groups.
 
 ## Main results
 
-* `TauCeti.GLSpecialUnitary.unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom`:
-  its differential is `X ↦ diag(X, 0)` in matrix coordinates.
-* `TauCeti.GLSpecialUnitary.injective_lieMap_fromBlocksInlSmoothHom`: its differential is
+* {forward}`TauCeti.GLSpecialUnitary.unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom`:
+  its differential is $`X \mapsto \operatorname{diag}(X, 0)` in matrix coordinates.
+* {forward}`TauCeti.GLSpecialUnitary.injective_lieMap_fromBlocksInlSmoothHom`: its differential is
   injective.
 -/
 
@@ -61,9 +66,9 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable (n 𝕜 m : Type*) [Fintype n] [DecidableEq n] [RCLike 𝕜] [Fintype m] [DecidableEq m]
 
-/-- **The block inclusion `g ↦ diag(g, 1)` of special unitary groups is smooth**, by automatic
-smoothness of the continuous homomorphism `TauCeti.GLSpecialUnitary.fromBlocksInl` of Lie
-groups. -/
+/-- *The block inclusion $`g \mapsto \operatorname{diag}(g, 1)` of special unitary groups is
+smooth*, by automatic smoothness of the continuous homomorphism
+{name}`TauCeti.GLSpecialUnitary.fromBlocksInl` of Lie groups. -/
 def fromBlocksInlSmoothHom :
     ContMDiffMonoidMorphism 𝓘(ℝ, (lieAlgebra n 𝕜).toSubmodule)
       𝓘(ℝ, (lieAlgebra (n ⊕ m) 𝕜).toSubmodule) ∞ (GLSpecialUnitary n 𝕜)
@@ -81,10 +86,10 @@ variable {n 𝕜 m}
 theorem coe_fromBlocksInlSmoothHom : ⇑(fromBlocksInlSmoothHom n 𝕜 m) = fromBlocksInl n 𝕜 m :=
   ContinuousMonoidHom.coe_toContMDiffMonoidMorphism _
 
-/-- **The differential of the block inclusion `g ↦ diag(g, 1)` is the block inclusion of Lie
-algebras**: in the matrix coordinates of the Lie algebras of the general linear groups, it sends
-`X` to `diag(X, 0)`. Both sides generate the one-parameter subgroup
-`t ↦ diag(exp(t X), 1) = exp(t diag(X, 0))`. -/
+/-- *The differential of the block inclusion $`g \mapsto \operatorname{diag}(g, 1)` is the block
+inclusion of Lie algebras*: in the matrix coordinates of the Lie algebras of the general linear
+groups, it sends {lean}`X` to $`\operatorname{diag}(X, 0)`. Both sides generate the one-parameter
+subgroup $`t \mapsto \operatorname{diag}(\exp(t X), 1) = \exp(t \operatorname{diag}(X, 0))`. -/
 theorem unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom
     (X : LeftInvariantDerivation 𝓘(ℝ, (lieAlgebra n 𝕜).toSubmodule) (GLSpecialUnitary n 𝕜)) :
     unitsLieAlgebraEquiv ((embeddedLieSubgroupData (n ⊕ m) 𝕜).lieMapSubtypeVal
@@ -110,8 +115,8 @@ theorem unitsLieAlgebraEquiv_lieMapSubtypeVal_lieMap_fromBlocksInlSmoothHom
   rw [NormedSpace.exp_zero] at hexp
   exact hexp.symm
 
-/-- **The differential of the block inclusion `g ↦ diag(g, 1)` is injective**, since
-`X ↦ diag(X, 0)` is. -/
+/-- *The differential of the block inclusion $`g \mapsto \operatorname{diag}(g, 1)` is injective*,
+since $`X \mapsto \operatorname{diag}(X, 0)` is. -/
 theorem injective_lieMap_fromBlocksInlSmoothHom :
     Function.Injective (lieMap (fromBlocksInlSmoothHom n 𝕜 m)) := by
   intro X Y h

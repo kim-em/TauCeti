@@ -8,66 +8,75 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.BoundaryFlow.Basic
 public import TauCeti.Geometry.Manifold.IntegralCurve.Extension
 public import TauCeti.Geometry.Manifold.IntegralCurve.Forward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inward flow of a compact manifold with boundary for all positive times
 
-Let `M` be a compact smooth Hausdorff manifold modeled on the Euclidean half-space `𝓡∂ (n + 1)`
-and `v` a smooth vector field on `M` pointing inward at every boundary point, in the sense that
-`-v a` points outward (`TauCeti.IsOutwardPointing`). Then the integral curve of `v` through every
-point of `M` exists for all positive time and stays in the interior of `M` at every positive time
-(`TauCeti.exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg`). So the forward integral curve
-`TauCeti.forwardIntegralCurve v x` is an integral curve on `[0, ∞)`
-(`TauCeti.isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg`), in the interior at
-positive times (`TauCeti.forwardIntegralCurve_mem_interior_of_isOutwardPointing_neg`), satisfies
-the flow law (`TauCeti.forwardIntegralCurve_add_of_isOutwardPointing_neg`), and the
-flow-out `(x, t) ↦ forwardIntegralCurve v x t` of the boundary is injective on `∂M × [0, ∞)`
-(`TauCeti.injOn_forwardIntegralCurve_of_isOutwardPointing_neg`).
+Let $`M` be a compact smooth Hausdorff manifold modeled on the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)` and $`v` a smooth vector field on $`M` pointing inward at every
+boundary point, in the sense that $`-v(a)` points outward ({name}`TauCeti.IsOutwardPointing`). Then
+the integral curve of $`v` through every point of $`M` exists for all positive time and stays in the
+interior of $`M` at every positive time
+({forward}`TauCeti.exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg`). So the forward integral
+curve {name}`TauCeti.forwardIntegralCurve` applied to $`v` and $`x` is an integral curve on
+$`[0, \infty)`
+({forward}`TauCeti.isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg`), in the
+interior at positive times
+({forward}`TauCeti.forwardIntegralCurve_mem_interior_of_isOutwardPointing_neg`), satisfies the flow
+law ({forward}`TauCeti.forwardIntegralCurve_add_of_isOutwardPointing_neg`), and the flow-out
+$`(x, t) \mapsto \operatorname{forwardIntegralCurve}(v, x, t)` of the boundary is injective on
+$`\partial M \times [0, \infty)`
+({forward}`TauCeti.injOn_forwardIntegralCurve_of_isOutwardPointing_neg`).
 
-The proof is the uniform time argument. Near a boundary point, the integral curves of `v` exist
+The proof is the uniform time argument. Near a boundary point, the integral curves of $`v` exist
 forward for a uniform time and enter the interior at once
-(`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`); near an interior point they
+({name}`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`); near an interior point they
 exist for a uniform time in both directions and stay in the interior
-(`exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo_of_isInteriorPoint`). By compactness one
-time `ε > 0` serves every point
-(`TauCeti.exists_pos_forall_exists_isMIntegralCurveOn_Ico_of_isOutwardPointing_neg`), and the
-short curves glue by uniqueness to curves on `[0, ∞)`
-(`TauCeti.exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico`).
+({name}`exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo_of_isInteriorPoint`). By compactness
+one time $`\varepsilon > 0` serves every point
+({forward}`TauCeti.exists_pos_forall_exists_isMIntegralCurveOn_Ico_of_isOutwardPointing_neg`), and
+the short curves glue by uniqueness to curves on $`[0, \infty)`
+({name}`TauCeti.exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico`).
 
-For a field `V` pointing outward along the whole boundary (`TauCeti.IsOutwardPointingField`) this
-is a statement about its backward flow, applied to `v = -V`: the curve
-`t ↦ forwardIntegralCurve (-V) x (-t)` is an integral curve of `V` on `(-∞, 0]` ending at `x`
-(`TauCeti.IsOutwardPointingField.isMIntegralCurveOn_Iic_forwardIntegralCurve_neg`), and the
-backward flow-out of the boundary is injective on `∂M × (-∞, 0]`
-(`TauCeti.IsOutwardPointingField.injOn_forwardIntegralCurve_neg`). For the Liouville field of a
-compact Liouville domain `W`, which points outward along `∂W`, the backward flow-out
-`(s, t) ↦ φₜ(s)`, `t < 0`, is the collar of the boundary along which the cylindrical end
-`[0, ∞) × ∂W` is attached in the completion `W ∪ [0, ∞) × ∂W`. This file shows that this
-collar is defined on all of `∂W × (-∞, 0)`, lies in the interior of `W` and is injective.
+For a field $`V` pointing outward along the whole boundary ({name}`TauCeti.IsOutwardPointingField`)
+this is a statement about its backward flow, applied to $`v = -V`: the curve
+$`t \mapsto \operatorname{forwardIntegralCurve}(-V, x, -t)` is an integral curve of $`V` on
+$`(-\infty, 0]` ending at $`x`
+({forward}`TauCeti.IsOutwardPointingField.isMIntegralCurveOn_Iic_forwardIntegralCurve_neg`), and the
+backward flow-out of the boundary is injective on $`\partial M \times (-\infty, 0]`
+({forward}`TauCeti.IsOutwardPointingField.injOn_forwardIntegralCurve_neg`). For the Liouville field
+of a compact Liouville domain $`W`, which points outward along $`\partial W`, the backward flow-out
+$`(s, t) \mapsto \varphi_t(s)`, $`t < 0`, is the collar of the boundary along which the cylindrical
+end $`[0, \infty) \times \partial W` is attached in the completion
+$`W \cup [0, \infty) \times \partial W`. This file shows that this collar is defined on all of
+$`\partial W \times (-\infty, 0)`, lies in the interior of $`W` and is injective.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_exists_isMIntegralCurveOn_Ico_of_isOutwardPointing_neg`: a uniform
-  time of forward existence for an inward field on a compact manifold with boundary.
-* `TauCeti.exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg`: forward completeness of an
-  inward field on a compact manifold with boundary, with the curves in the interior at positive
+* {forward}`TauCeti.exists_pos_forall_exists_isMIntegralCurveOn_Ico_of_isOutwardPointing_neg`: a
+  uniform time of forward existence for an inward field on a compact manifold with boundary.
+* {forward}`TauCeti.exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg`: forward completeness of
+  an inward field on a compact manifold with boundary, with the curves in the interior at positive
   times.
-* `TauCeti.isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg`,
-  `TauCeti.forwardIntegralCurve_mem_interior_of_isOutwardPointing_neg`,
-  `TauCeti.forwardIntegralCurve_add_of_isOutwardPointing_neg` and
-  `TauCeti.injOn_forwardIntegralCurve_of_isOutwardPointing_neg`: the forward integral curves of an
-  inward field, their flow law, and the injectivity of the flow-out of the boundary.
-* `TauCeti.IsOutwardPointingField.isMIntegralCurveOn_Iic_forwardIntegralCurve_neg`,
-  `TauCeti.IsOutwardPointingField.forwardIntegralCurve_neg_mem_interior` and
-  `TauCeti.IsOutwardPointingField.injOn_forwardIntegralCurve_neg`: the backward flow of an outward
-  field.
+* {forward}`TauCeti.isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg`,
+  {forward}`TauCeti.forwardIntegralCurve_mem_interior_of_isOutwardPointing_neg`,
+  {forward}`TauCeti.forwardIntegralCurve_add_of_isOutwardPointing_neg` and
+  {forward}`TauCeti.injOn_forwardIntegralCurve_of_isOutwardPointing_neg`: the forward integral
+  curves of an inward field, their flow law, and the injectivity of the flow-out of the boundary.
+* {forward}`TauCeti.IsOutwardPointingField.isMIntegralCurveOn_Iic_forwardIntegralCurve_neg`,
+  {forward}`TauCeti.IsOutwardPointingField.forwardIntegralCurve_neg_mem_interior` and
+  {forward}`TauCeti.IsOutwardPointingField.injOn_forwardIntegralCurve_neg`: the backward flow of an
+  outward field.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Lemma 9.15 and Theorem 9.16 (uniform time and completeness on compact
   manifolds) and Theorem 9.25 (flowing the boundary inward).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 2(a) (the collar of a Liouville domain and its completion).
 -/
 
@@ -107,9 +116,9 @@ private theorem exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ico
       (V := univ) hv.contMDiffOn univ_mem (hin x₀ hx₀)
     exact ⟨U, hU, ε, hε, fun x hx ↦ ⟨Φ x, (hΦ x hx).1, (hΦ x hx).2.1, (hΦ x hx).2.2⟩⟩
 
-/-- **A uniform time of forward existence.** On a compact manifold with boundary, the
+/-- *A uniform time of forward existence.* On a compact manifold with boundary, the
 integral curves of a smooth vector field pointing inward along the boundary exist forward for a
-uniform time `ε > 0` from every point, and lie in the interior at positive times. -/
+uniform time $`\varepsilon > 0` from every point, and lie in the interior at positive times. -/
 theorem exists_pos_forall_exists_isMIntegralCurveOn_Ico_of_isOutwardPointing_neg [CompactSpace M]
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -130,7 +139,7 @@ theorem exists_pos_forall_exists_isMIntegralCurveOn_Ico_of_isOutwardPointing_neg
 
 variable [T2Space M] [CompactSpace M]
 
-/-- **Forward completeness of an inward field.** On a compact Hausdorff manifold with boundary, the
+/-- *Forward completeness of an inward field.* On a compact Hausdorff manifold with boundary, the
 integral curve of a smooth vector field pointing inward along the boundary through any point exists
 for all positive time, and lies in the interior at every positive time. -/
 theorem exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg
@@ -145,7 +154,7 @@ theorem exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg
     (hv.of_le (by simp)) hε h x
 
 /-- On a compact Hausdorff manifold with boundary, the forward integral curve of a smooth vector
-field pointing inward along the boundary is an integral curve on `[0, ∞)`. -/
+field pointing inward along the boundary is an integral curve on $`[0, \infty)`. -/
 theorem isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -154,9 +163,9 @@ theorem isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg
   isMIntegralCurveOn_forwardIntegralCurve
     ((exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg hv hin x).imp fun _ h ↦ ⟨h.1, h.2.1⟩)
 
-/-- **The flow law of an inward field.** On a compact Hausdorff manifold with boundary, for a
+/-- *The flow law of an inward field.* On a compact Hausdorff manifold with boundary, for a
 smooth vector field pointing inward along the boundary, following its forward integral curve for
-time `s ≥ 0` and then for time `t ≥ 0` is following it for time `s + t`. -/
+time $`s \ge 0` and then for time $`t \ge 0` is following it for time $`s + t`. -/
 theorem forwardIntegralCurve_add_of_isOutwardPointing_neg
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -178,9 +187,10 @@ theorem forwardIntegralCurve_mem_interior_of_isOutwardPointing_neg
   rw [← hγ.eqOn_forwardIntegralCurve (hv.of_le (by simp)) (mem_Ici.2 ht.le)]
   exact hγS ht
 
-/-- **The flow-out of the boundary is injective for all positive times.** On a compact Hausdorff
+/-- *The flow-out of the boundary is injective for all positive times.* On a compact Hausdorff
 manifold with boundary, for a smooth vector field pointing inward along the boundary, the map
-`(x, t) ↦ forwardIntegralCurve v x t` is injective on `∂M × [0, ∞)`. -/
+$`(x, t) \mapsto \operatorname{forwardIntegralCurve}(v, x, t)` is injective on
+$`\partial M \times [0, \infty)`. -/
 theorem injOn_forwardIntegralCurve_of_isOutwardPointing_neg
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -202,9 +212,10 @@ variable [T2Space M] [CompactSpace M]
   {V : (x : M) → TangentSpace (𝓡∂ (n + 1)) x} (hV : IsOutwardPointingField V)
 include hV
 
-/-- **The backward flow of an outward field.** On a compact Hausdorff manifold with boundary, for
-a smooth vector field `V` pointing outward along the boundary, the forward integral curve of `-V`
-from `x`, run backwards, is an integral curve of `V` on `(-∞, 0]` ending at `x`. -/
+/-- *The backward flow of an outward field.* On a compact Hausdorff manifold with boundary, for a
+smooth vector field {lean}`V` pointing outward along the boundary, the forward integral curve of
+$`-V` from {lean}`x`, run backwards, is an integral curve of {lean}`V` on $`(-\infty, 0]` ending at
+{lean}`x`. -/
 theorem isMIntegralCurveOn_Iic_forwardIntegralCurve_neg (x : M) :
     IsMIntegralCurveOn (fun t ↦ forwardIntegralCurve (-V) x (-t)) V (Iic 0) := by
   have h := (isMIntegralCurveOn_forwardIntegralCurve_of_isOutwardPointing_neg hV.contMDiff_neg
@@ -221,10 +232,10 @@ theorem forwardIntegralCurve_neg_mem_interior (x : M) {t : ℝ} (ht : t < 0) :
   forwardIntegralCurve_mem_interior_of_isOutwardPointing_neg hV.contMDiff_neg
     hV.isOutwardPointing_neg_neg x (neg_pos.2 ht)
 
-/-- **The backward flow-out of the boundary is injective.** On a compact Hausdorff manifold with
-boundary, for a smooth vector field `V` pointing outward along the boundary, the map
-`(x, t) ↦ forwardIntegralCurve (-V) x (-t)`, the backward flow of `V`, is injective on
-`∂M × (-∞, 0]`. -/
+/-- *The backward flow-out of the boundary is injective.* On a compact Hausdorff manifold with
+boundary, for a smooth vector field {lean}`V` pointing outward along the boundary, the map
+{lean}`fun (x, t) ↦ forwardIntegralCurve (-V) x (-t)`, the backward flow of {lean}`V`, is injective
+on $`\partial M \times (-\infty, 0]`. -/
 theorem injOn_forwardIntegralCurve_neg :
     InjOn (fun p : M × ℝ ↦ forwardIntegralCurve (-V) p.1 (-p.2))
       ((𝓡∂ (n + 1)).boundary M ×ˢ Iic 0) := by

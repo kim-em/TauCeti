@@ -10,12 +10,14 @@ public import TauCeti.Geometry.Lie.TestFunction.Convolution.Basic
 public import TauCeti.Geometry.Lie.TestFunction.Discrete
 import TauCeti.Geometry.Manifold.ModelWithCorners.Perfect
 
+set_option doc.verso true
+
 /-!
 # When does convolution of Lie test functions have a unit?
 
 For a left Haar measure, a one-sided convolution unit must be supported at the identity
-and have integral one. Indeed, if `e` is a right unit then `u_U * e = u_U` for the smooth
-approximate identities. The left side tends pointwise to `e` while the right side eventually
+and have integral one. Indeed, if $`e` is a right unit then $`u_U \cdot e = u_U` for the smooth
+approximate identities. The left side tends pointwise to $`e` while the right side eventually
 vanishes at each point away from the identity. Inversion exchanges the two sides.
 
 Consequently a unit exists precisely for discrete groups, where it is the point mass at

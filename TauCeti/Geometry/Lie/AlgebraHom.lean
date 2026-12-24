@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Lie.Adjoint.Units.Basic
 public import TauCeti.Geometry.Lie.AutomaticSmoothness
 public import TauCeti.Geometry.Lie.Functor
 
+set_option doc.verso true
+
 /-!
 # The Lie map of an algebra homomorphism on units
 
@@ -18,7 +20,7 @@ its differential is the original algebra homomorphism. This lets actions of asso
 be compared with the differentiated actions of their unit groups and embedded Lie subgroups.
 
 The coordinate calculation uses naturality of the exponential and uniqueness of its generator,
-as developed in `TauCeti.eq_of_forall_exp_smul_eq`.
+as developed in {name}`TauCeti.eq_of_forall_exp_smul_eq`.
 -/
 
 public section

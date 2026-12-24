@@ -7,35 +7,45 @@ module
 
 public import TauCeti.Algebra.Module.Torsion.TateModule.Snake
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Torsion.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate module of a commutative Lie group
 
-For a preconnected commutative Lie group `G` the exponential gives a short exact sequence
-`0 → Λ → 𝔤 → G → 0` of abelian groups, with `Λ` the exponential lattice. Multiplication by a
-nonzero integer is bijective on the real vector space `𝔤`, so the Tate module of a cokernel
-(`TauCeti.tateModuleδEquiv`) identifies the `p`-adic Tate module of `G` with the `p`-adic
-completion `lim Λ ⧸ pⁿΛ` of `Λ`. A compatible family of points `exp(λₙ / pⁿ)` goes to the family
-of classes of the `λₙ`. The lattice `Λ` is finitely generated (`TauCeti.finite_lieExpLattice`), so
-for prime `p` the Tate module is `ℤ_[p] ⊗ Λ` as a `ℤ_[p]`-module (`TauCeti.tateModuleδPadicEquiv`).
+For a preconnected commutative Lie group $`G` the exponential gives a short exact sequence
+$`0 \to \Lambda \to \mathfrak{g} \to G \to 0` of abelian groups, with $`\Lambda` the exponential
+lattice. Multiplication by a nonzero integer is bijective on the real vector space $`\mathfrak{g}`,
+so the Tate module of a cokernel ({name}`TauCeti.tateModuleδEquiv`) identifies the $`p`-adic Tate
+module of $`G` with the $`p`-adic completion $`\lim \Lambda / p^n\Lambda` of $`\Lambda`. A
+compatible family of points $`\exp(\lambda_n / p^n)` goes to the family of classes of the
+$`\lambda_n`. The lattice $`\Lambda` is finitely generated ({name}`TauCeti.finite_lieExpLattice`),
+so for prime $`p` the Tate module is $`\mathbb{Z}_p \otimes \Lambda` as a $`\mathbb{Z}_p`-module
+({name}`TauCeti.tateModuleδPadicEquiv`).
 
-These are the inverse limits of the level-`n` torsion isomorphisms `TauCeti.lieExpTorsionEquiv`.
+These are the inverse limits of the level-$`n` torsion isomorphisms
+{name}`TauCeti.lieExpTorsionEquiv`.
 
 ## Main definitions
 
-* `TauCeti.lieExpTateModuleEquiv`: `T_p G ≃ lim Λ ⧸ pⁿΛ` for `p ≠ 0`.
-* `TauCeti.lieExpTateModulePadicEquiv`: `T_p G ≃ₗ[ℤ_[p]] ℤ_[p] ⊗ Λ` for prime `p`.
+* {forward}`TauCeti.lieExpTateModuleEquiv`: $`T_p G \simeq \lim \Lambda / p^n\Lambda` for
+  $`p \ne 0`.
+* {forward}`TauCeti.lieExpTateModulePadicEquiv`: $`T_p G \simeq \mathbb{Z}_p \otimes \Lambda`, a
+  $`\mathbb{Z}_p`-linear isomorphism, for prime $`p`.
 
 ## Main statements
 
-* `TauCeti.lieExpTateModuleEquiv_apply_val`: if `exp X` is the `n`-th level of `x` and
-  `pⁿ X = λ ∈ Λ`, the `n`-th component of the image of `x` is the class of `λ`.
-* `TauCeti.proj_lieExpTateModuleEquiv_symm`: the `n`-th level of the point with `n`-th component
-  `[λ]` is `exp(λ / pⁿ)`.
-* `TauCeti.lieExpTateModulePadicEquiv_symm_apply`: the inverse of the `ℤ_[p]`-linear form passes
-  through the `p`-adic completion of `Λ`.
+* {forward}`TauCeti.lieExpTateModuleEquiv_apply_val`: if $`\exp X` is the $`n`-th level of $`x` and
+  $`p^n X = \lambda \in \Lambda`, the $`n`-th component of the image of $`x` is the class of
+  $`\lambda`.
+* {forward}`TauCeti.proj_lieExpTateModuleEquiv_symm`: the $`n`-th level of the point with $`n`-th
+  component $`[\lambda]` is $`\exp(\lambda / p^n)`.
+* {forward}`TauCeti.lieExpTateModulePadicEquiv_symm_apply`: the inverse of the
+  $`\mathbb{Z}_p`-linear form passes through the $`p`-adic completion of $`\Lambda`.
 
-The Check for the circle is in `TauCeti.Examples.Geometry.Lie.Exponential.CircleTorsion`.
+The Check for the circle is in
+{module -checked}`TauCeti.Examples.Geometry.Lie.Exponential.CircleTorsion`.
 -/
 
 public section
@@ -57,8 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsMulCommutative G] [PreconnectedSpace G] (p : ℕ)
 
 variable (I G) in
-/-- **The Tate module of a preconnected commutative Lie group is the `p`-adic completion of its
-exponential lattice**, for `p ≠ 0`: `TauCeti.tateModuleδEquiv` for `0 → Λ → 𝔤 → G → 0`. -/
+/-- *The Tate module of a preconnected commutative Lie group is the {lean}`p`-adic completion of its
+exponential lattice*, for $`p \ne 0`: {name}`TauCeti.tateModuleδEquiv` for
+$`0 \to \Lambda \to \mathfrak{g} \to G \to 0`. -/
 def lieExpTateModuleEquiv (hp : p ≠ 0) :
     TateModule p (Additive G) ≃+
       AdicCompletion (Ideal.span {(p : ℤ)}) (lieExpLattice (I := I) (G := G)) :=
@@ -66,8 +77,9 @@ def lieExpTateModuleEquiv (hp : p ≠ 0) :
     surjective_toIntLinearMap_lieExpAddMonoidHom
     (bijective_zsmul_of_ne_zero ℝ (Int.natCast_ne_zero.mpr hp))
 
-/-- **The components of the Tate-module isomorphism**: if `exp X` is the `n`-th level of `x` and
-`pⁿ X = λ ∈ Λ`, then the `n`-th component of the image of `x` is the class of `λ`. -/
+/-- *The components of the Tate-module isomorphism*: if $`\exp X` is the {lean}`n`-th level of
+{lean}`x` and $`p^n X = \lambda \in \Lambda`, then the {lean}`n`-th component of the image of
+{lean}`x` is the class of $`\lambda`. -/
 theorem lieExpTateModuleEquiv_apply_val (hp : p ≠ 0) (x : TateModule p (Additive G)) {n : ℕ}
     {X : LeftInvariantDerivation I G}
     (hX : Additive.ofMul (lieExp X) = (TateModule.proj n x : Additive G))
@@ -78,8 +90,8 @@ theorem lieExpTateModuleEquiv_apply_val (hp : p ≠ 0) (x : TateModule p (Additi
   exact tateModuleLevelδ_eq p _ _ _ _
     (by rw [AddMonoidHom.coe_toIntLinearMap, lieExpAddMonoidHom_apply, hX]) hl
 
-/-- **The inverse of the Tate-module isomorphism**: the `n`-th level of the point whose `n`-th
-component is the class of `λ ∈ Λ` is `exp(λ / pⁿ)`. -/
+/-- *The inverse of the Tate-module isomorphism*: the {lean}`n`-th level of the point whose
+{lean}`n`-th component is the class of $`\lambda \in \Lambda` is $`\exp(\lambda / p^n)`. -/
 theorem proj_lieExpTateModuleEquiv_symm (hp : p ≠ 0)
     (c : AdicCompletion (Ideal.span {(p : ℤ)}) (lieExpLattice (I := I) (G := G))) {n : ℕ}
     {l : lieExpLattice (I := I) (G := G)} (hc : c.val n = Submodule.Quotient.mk l) :
@@ -106,8 +118,9 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsMulCommutative G] [PreconnectedSpace G] (p : ℕ) [Fact p.Prime]
 
 variable (I G) in
-/-- **The Tate module of a preconnected commutative Lie group is `ℤ_[p] ⊗ Λ`**, as a
-`ℤ_[p]`-module, for prime `p`: `TauCeti.tateModuleδPadicEquiv` for `0 → Λ → 𝔤 → G → 0`. -/
+/-- *The Tate module of a preconnected commutative Lie group is $`\mathbb{Z}_p \otimes \Lambda`*, as
+a $`\mathbb{Z}_p`-module, for prime {lean}`p`: {name}`TauCeti.tateModuleδPadicEquiv` for
+$`0 \to \Lambda \to \mathfrak{g} \to G \to 0`. -/
 def lieExpTateModulePadicEquiv :
     TateModule p (Additive G) ≃ₗ[ℤ_[p]] ℤ_[p] ⊗[ℤ] lieExpLattice (I := I) (G := G) :=
   tateModuleδPadicEquiv p exact_subtype_lieExpLattice
@@ -115,16 +128,16 @@ def lieExpTateModulePadicEquiv :
     surjective_toIntLinearMap_lieExpAddMonoidHom
     (bijective_zsmul_of_ne_zero ℝ (Int.natCast_ne_zero.mpr (Fact.out : p.Prime).ne_zero))
 
-/-- `PadicInt.tensorAdicCompletionEquiv` turns the `ℤ_[p] ⊗ Λ` form into the `p`-adic completion
-form `TauCeti.lieExpTateModuleEquiv`. -/
+/-- {name}`PadicInt.tensorAdicCompletionEquiv` turns the $`\mathbb{Z}_p \otimes \Lambda` form into
+the {lean}`p`-adic completion form {name}`TauCeti.lieExpTateModuleEquiv`. -/
 @[simp]
 theorem tensorAdicCompletionEquiv_lieExpTateModulePadicEquiv (x : TateModule p (Additive G)) :
     PadicInt.tensorAdicCompletionEquiv p _ (lieExpTateModulePadicEquiv I G p x) =
       lieExpTateModuleEquiv I G p (Fact.out : p.Prime).ne_zero x :=
   tensorAdicCompletionEquiv_tateModuleδPadicEquiv p _ _ _ _ x
 
-/-- The inverse equivalence is `PadicInt.tensorAdicCompletionEquiv` followed by the inverse of
-`TauCeti.lieExpTateModuleEquiv`. -/
+/-- The inverse equivalence is {name}`PadicInt.tensorAdicCompletionEquiv` followed by the inverse of
+{name}`TauCeti.lieExpTateModuleEquiv`. -/
 theorem lieExpTateModulePadicEquiv_symm_apply (t : ℤ_[p] ⊗[ℤ] lieExpLattice (I := I) (G := G)) :
     (lieExpTateModulePadicEquiv I G p).symm t =
       (lieExpTateModuleEquiv I G p (Fact.out : p.Prime).ne_zero).symm

@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.Determinant
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.HalfSpin
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth half-spin representations of the Spinᶜ quotient
@@ -19,23 +22,24 @@ Here it descends smoothly through the actual diagonal central quotient, acting o
 chirality eigenspaces rather than on separately chosen matrix spaces.
 
 The descended actions preserve the Hermitian inner product when Clifford generators are
-skew-adjoint. In complex rank two their determinant is the weight-two character `[s,z] ↦ z²`.
-The central determinant half-parameter path has operator-norm derivative `(ia/2) Id` at the
-identity. No choice of orientation of the frame is needed to descend the action on a fixed
-eigenspace; identifying the two coordinate SU(2) factors with positive and negative chirality
-requires a positively oriented frame separately.
+skew-adjoint. In complex rank two their determinant is the weight-two character
+$`[s,z] \mapsto z^2`. The central determinant half-parameter path has operator-norm derivative
+$`(ia/2)\operatorname{Id}` at the identity. No choice of orientation of the frame is needed to
+descend the action on a fixed eigenspace; identifying the two coordinate SU(2) factors with positive
+and negative chirality requires a positively oriented frame separately.
 
-The type synonym `Orientation.SpinCHalfSpinor` of a chirality eigenspace carries the descended
-action as a smooth `Spinᶜ(4)`-action. In complex rank two every alternating two-form on it, with
-values in the determinant representation `CliffordAlgebra.spinCGroup.DetFiber`, is equivariant
-(`Orientation.SpinCHalfSpinor.alternatingMap_apply_smul`). When the Clifford generators act
-skew-adjointly the action is isometric (`Orientation.SpinCHalfSpinor.isIsometricSMul`). The
-derivative `ζ_t` of the central circle at the identity acts on it by `t i`
-(`Orientation.SpinCHalfSpinor.fundamentalLinearMap_realCentralLift`).
+The type synonym {forward}`Orientation.SpinCHalfSpinor` of a chirality eigenspace carries the
+descended action as a smooth $`\operatorname{Spin}^c(4)`-action. In complex rank two every
+alternating two-form on it, with values in the determinant representation
+{name}`CliffordAlgebra.spinCGroup.DetFiber`, is equivariant
+({forward}`Orientation.SpinCHalfSpinor.alternatingMap_apply_smul`). When the Clifford generators act
+skew-adjointly the action is isometric ({forward}`Orientation.SpinCHalfSpinor.isIsometricSMul`). The
+derivative $`\zeta_t` of the central circle at the identity acts on it by $`t i`
+({forward}`Orientation.SpinCHalfSpinor.fundamentalLinearMap_realCentralLift`).
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5 and Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5 and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds* (1996), §3.1.
 -/
@@ -67,7 +71,7 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
 local notation "S" => eigenspace (ρ (chirality Q o)) ε
 
 /-- The smooth weight-one half-spin representation of compact Spinᶜ(4), after comparison
-with the negative-metric Clifford model in the frame `b`. -/
+with the negative-metric Clifford model in the frame {lean}`b`. -/
 def realSpinCHalfSpinSmoothHom : ContMDiffMonoidMorphism I 𝓘(ℝ, S →L[ℂ] S) ∞
     SpinC (S →L[ℂ] S) where
   toMonoidHom := (Module.End.toContinuousLinearMap S).toMonoidHom.comp
@@ -95,7 +99,8 @@ theorem realSpinCHalfSpinSmoothHom_apply (hQ₀' : Q ≠ 0) (x : SpinC) :
         (b.realSpinCGroupHom hQ hpos hQ₀' x)).toContinuousLinearMap :=
   (rfl)
 
-/-- On representatives the descended representation is `z ρ_spin(s)` in the selected frame. -/
+/-- On representatives the descended representation is $`z \rho_{\operatorname{spin}}(s)` in the
+selected frame. -/
 @[simp]
 theorem realSpinCHalfSpinSmoothHom_mk (s : spinGroup (realCliffordForm 4 0)) (z : Circle) :
     realSpinCHalfSpinSmoothHom o hQ b ρ ε (spinCGroup.mk _ hpos (s, z)) =
@@ -125,8 +130,9 @@ local instance : NormedAlgebra ℝ (S →L[ℂ] S) := NormedAlgebra.complexToRea
 local instance : NormedSpace ℝ (S →L[ℂ] S) :=
   NormedAlgebra.toNormedSpace (𝕜 := ℝ) (S →L[ℂ] S)
 
-/-- Along a determinant parameter with velocity `a`, the half-spin action has operator-norm
-derivative `(ia/2) Id` times the phase at time `t`. Differentiation is over `ℝ`. -/
+/-- Along a determinant parameter with velocity {lean}`a`, the half-spin action has operator-norm
+derivative $`(ia/2)\operatorname{Id}` times the phase at time {lean}`t`. Differentiation is over
+$`\mathbb{R}`. -/
 theorem hasDerivAt_realSpinCHalfSpinSmoothHom_lieExp_smul_realDetLieLift (a t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ realSpinCHalfSpinSmoothHom o hQ b ρ ε
       (lieExp (s • spinCGroup.realDetLieLift 4 hpos a)))
@@ -144,7 +150,7 @@ theorem hasDerivAt_realSpinCHalfSpinSmoothHom_lieExp_smul_realDetLieLift (a t : 
     push_cast
     ring
 
-/-- At the identity the determinant ray acts infinitesimally by `(ia/2) Id`. -/
+/-- At the identity the determinant ray acts infinitesimally by $`(ia/2)\operatorname{Id}`. -/
 theorem hasDerivAt_realSpinCHalfSpinSmoothHom_lieExp_smul_realDetLieLift_zero (a : ℝ) :
     HasDerivAt (fun s : ℝ ↦ realSpinCHalfSpinSmoothHom o hQ b ρ ε
       (lieExp (s • spinCGroup.realDetLieLift 4 hpos a)))
@@ -171,7 +177,7 @@ theorem contMDiff_realSpinCHalfSpinSmoothHom_apply :
       contMDiff_fst).clm_apply contMDiff_snd
 
 /-- Odd Clifford multiplication intertwines the two descended half-spin actions, with
-vectors rotated by the actual Spinᶜ frame projection and then compared through `b`. -/
+vectors rotated by the actual Spinᶜ frame projection and then compared through {lean}`b`. -/
 theorem realSpinCHalfSpinSmoothHom_comp_halfSpinCliffordMul
     (x : SpinC) (v : Fin (4 + 0) → ℝ) :
     (realSpinCHalfSpinSmoothHom o hQ b ρ (-ε) x).toLinearMap ∘ₗ
@@ -197,10 +203,11 @@ theorem det_realSpinCHalfSpinSmoothHom (h₂ : finrank ℂ S = 2) (x : SpinC) :
 
 /-! ### The half-spinor representation spaces -/
 
-/-- The `ε`-eigenspace of the chirality element on the Clifford module `W`, on which `Spinᶜ(4)`
-acts by the weight-one half-spin representation `[s, z] ↦ z ρ(s)`
-(`Orientation.realSpinCHalfSpinSmoothHom`), compared with the geometric Clifford model through
-the orthonormal frame `b`. It is the model fiber of the spinor bundle `W^ε`. -/
+/-- The {lean}`ε`-eigenspace of the chirality element on the Clifford module {lean}`W`, on which
+$`\operatorname{Spin}^c(4)` acts by the weight-one half-spin representation
+$`[s, z] \mapsto z \rho(s)` ({name}`Orientation.realSpinCHalfSpinSmoothHom`), compared with the
+geometric Clifford model through the orthonormal frame $`b`. It is the model fiber of the spinor
+bundle $`W^{\varepsilon}`. -/
 def SpinCHalfSpinor (_o : Orientation ℝ V (Fin 4)) (_hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (_b : OrthonormalBasis (Fin 4) ℝ V) (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W) (ε : ℂ) :
     Type _ :=
@@ -217,12 +224,12 @@ instance : NormedSpace ℂ (SpinCHalfSpinor o hQ b ρ ε) :=
 instance : FiniteDimensional ℂ (SpinCHalfSpinor o hQ b ρ ε) :=
   inferInstanceAs (FiniteDimensional ℂ S)
 
-/-- The half-spinor model is the `ε`-eigenspace of the chirality element. -/
+/-- The half-spinor model is the {lean}`ε`-eigenspace of the chirality element. -/
 def linearEquiv : SpinCHalfSpinor o hQ b ρ ε ≃ₗ[ℂ] S :=
   LinearEquiv.refl ℂ _
 
 omit [FiniteDimensional ℂ W] in
-/-- The identification of the half-spinor model with the chirality eigenspace of `W` preserves
+/-- The identification of the half-spinor model with the chirality eigenspace of {lean}`W` preserves
 norms. -/
 @[simp]
 theorem norm_linearEquiv (ψ : SpinCHalfSpinor o hQ b ρ ε) :
@@ -234,27 +241,27 @@ omit [FiniteDimensional ℂ W] in
 theorem finrank_eq : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = finrank ℂ S :=
   (linearEquiv o hQ b ρ ε).finrank_eq
 
-/-- `Spinᶜ(4)` acts on the half-spinor model by the half-spin representation. -/
+/-- $`\operatorname{Spin}^c(4)` acts on the half-spinor model by the half-spin representation. -/
 instance : DistribMulAction SpinC (SpinCHalfSpinor o hQ b ρ ε) :=
   letI : DistribMulAction SpinC S :=
     DistribMulAction.compHom S (realSpinCHalfSpinSmoothHom o hQ b ρ ε).toMonoidHom
   inferInstanceAs (DistribMulAction SpinC S)
 
-/-- Under the identification with the chirality eigenspace, `Spinᶜ(4)` acts on the half-spinor
-model by the half-spin representation. -/
+/-- Under the identification with the chirality eigenspace, $`\operatorname{Spin}^c(4)` acts on the
+half-spinor model by the half-spin representation. -/
 @[simp]
 theorem linearEquiv_smul (x : SpinC) (ψ : SpinCHalfSpinor o hQ b ρ ε) :
     linearEquiv o hQ b ρ ε (x • ψ) =
       realSpinCHalfSpinSmoothHom o hQ b ρ ε x (linearEquiv o hQ b ρ ε ψ) := (rfl)
 
-/-- The action of `Spinᶜ(4)` on the half-spinor model, transported from the chirality
-eigenspace. -/
+/-- The action of $`\operatorname{Spin}^c(4)` on the half-spinor model, transported from the
+chirality eigenspace. -/
 theorem smul_def (x : SpinC) (ψ : SpinCHalfSpinor o hQ b ρ ε) :
     x • ψ = (linearEquiv o hQ b ρ ε).symm
       (realSpinCHalfSpinSmoothHom o hQ b ρ ε x (linearEquiv o hQ b ρ ε ψ)) := by
   rw [LinearEquiv.eq_symm_apply, linearEquiv_smul]
 
-/-- The central circle acts on half-spinors with weight one, `[1, z] • ψ = z ψ`. -/
+/-- The central circle acts on half-spinors with weight one, $`[1, z] \cdot \psi = z \psi`. -/
 @[simp]
 theorem ofCircle_smul (z : Circle) (ψ : SpinCHalfSpinor o hQ b ρ ε) :
     spinCGroup.ofCircle _ hpos z • ψ = (z : ℂ) • ψ :=
@@ -285,8 +292,8 @@ instance : ContMDiffSMul I 𝓘(ℝ, SpinCHalfSpinor o hQ b ρ ε) ∞ SpinC
 instance : ContinuousSMul SpinC (SpinCHalfSpinor o hQ b ρ ε) :=
   ContMDiffSMul.continuousSMul («I» := I) (I' := 𝓘(ℝ, SpinCHalfSpinor o hQ b ρ ε)) ∞
 
-/-- **The central lift acts on half-spinors by `t i`**: the central circle acts with weight one,
-`[1, z] • ψ = z ψ`. -/
+/-- *The central lift acts on half-spinors by $`t i`*: the central circle acts with weight one,
+$`[1, z] \cdot \psi = z \psi`. -/
 @[simp]
 theorem fundamentalLinearMap_realCentralLift (t : ℝ) (ψ : SpinCHalfSpinor o hQ b ρ ε) :
     TauCeti.fundamentalLinearMap I SpinC (SpinCHalfSpinor o hQ b ρ ε)
@@ -294,17 +301,17 @@ theorem fundamentalLinearMap_realCentralLift (t : ℝ) (ψ : SpinCHalfSpinor o h
   rw [spinCGroup.fundamentalLinearMap_realCentralLift 4 hpos 1
       (fun z ψ ↦ by rw [ofCircle_smul, zpow_one]) t ψ, Int.cast_one, one_mul]
 
-/-- The action of `g` on the half-spinor model, as a linear map, has the determinant of the
-half-spin representation at `g`. -/
+/-- The action of {lean}`g` on the half-spinor model, as a linear map, has the determinant of the
+half-spin representation at {lean}`g`. -/
 theorem det_toLinearMap (g : SpinC) :
     LinearMap.det (DistribSMul.toLinearMap ℂ (SpinCHalfSpinor o hQ b ρ ε) g) =
       LinearMap.det (realSpinCHalfSpinSmoothHom o hQ b ρ ε g).toLinearMap :=
   LinearMap.det_eq_of_comp_eq (linearEquiv o hQ b ρ ε)
     (LinearMap.ext fun ψ ↦ linearEquiv_smul o hQ b ρ ε g ψ)
 
-/-- If the half-spinor model is two-dimensional, every alternating two-form on it with values
-in the model determinant fiber is `Spinᶜ(4)`-equivariant: the half-spin action has determinant
-`[s, z] ↦ z²`, the determinant character. -/
+/-- If the half-spinor model is two-dimensional, every alternating two-form on it with values in the
+model determinant fiber is $`\operatorname{Spin}^c(4)`-equivariant: the half-spin action has
+determinant $`[s, z] \mapsto z^2`, the determinant character. -/
 theorem alternatingMap_apply_smul (h₂ : finrank ℂ (SpinCHalfSpinor o hQ b ρ ε) = 2)
     (η : SpinCHalfSpinor o hQ b ρ ε [⋀^Fin 2]→ₗ[ℂ] spinCGroup.DetFiber 4 hpos) (g : SpinC)
     (v : Fin 2 → SpinCHalfSpinor o hQ b ρ ε) :
@@ -341,7 +348,7 @@ instance : InnerProductSpace ℂ (SpinCHalfSpinor o hQ b ρ ε) :=
   inferInstanceAs (InnerProductSpace ℂ S)
 
 omit [FiniteDimensional ℂ W] in
-/-- The identification of the half-spinor model with the chirality eigenspace of `W` preserves
+/-- The identification of the half-spinor model with the chirality eigenspace of {lean}`W` preserves
 inner products. -/
 @[simp]
 theorem SpinCHalfSpinor.inner_linearEquiv_linearEquiv (ψ χ : SpinCHalfSpinor o hQ b ρ ε) :
@@ -349,8 +356,8 @@ theorem SpinCHalfSpinor.inner_linearEquiv_linearEquiv (ψ χ : SpinCHalfSpinor o
       (SpinCHalfSpinor.linearEquiv o hQ b ρ ε χ : W)⟫_ℂ = ⟪ψ, χ⟫_ℂ :=
   (rfl)
 
-/-- If the Clifford generators act skew-adjointly on `W`, `Spinᶜ(4)` acts unitarily on the
-half-spinor model. -/
+/-- If the Clifford generators act skew-adjointly on {lean}`W`, $`\operatorname{Spin}^c(4)` acts
+unitarily on the half-spinor model. -/
 theorem SpinCHalfSpinor.inner_smul_smul (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
     (g : SpinC) (ψ χ : SpinCHalfSpinor o hQ b ρ ε) : ⟪g • ψ, g • χ⟫_ℂ = ⟪ψ, χ⟫_ℂ := by
   rw [← SpinCHalfSpinor.inner_linearEquiv_linearEquiv, SpinCHalfSpinor.linearEquiv_smul,
@@ -358,8 +365,8 @@ theorem SpinCHalfSpinor.inner_smul_smul (hρ : ∀ v, LinearMap.adjoint (ρ (ι 
     inner_realSpinCHalfSpinSmoothHom_apply o hQ b ρ ε hρ, Submodule.coe_inner,
     SpinCHalfSpinor.inner_linearEquiv_linearEquiv]
 
-/-- If the Clifford generators act skew-adjointly on `W`, `Spinᶜ(4)` acts isometrically on the
-half-spinor model. -/
+/-- If the Clifford generators act skew-adjointly on {lean}`W`, $`\operatorname{Spin}^c(4)` acts
+isometrically on the half-spinor model. -/
 theorem SpinCHalfSpinor.isIsometricSMul (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) :
     IsIsometricSMul SpinC (SpinCHalfSpinor o hQ b ρ ε) :=
   ⟨fun g ↦ AddMonoidHomClass.isometry_of_norm (DistribSMul.toAddMonoidHom _ g) fun ψ ↦ by

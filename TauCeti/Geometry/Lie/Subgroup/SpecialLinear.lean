@@ -10,45 +10,50 @@ public import TauCeti.Analysis.Matrix.Normed
 public import TauCeti.Geometry.Lie.Exponential.Matrix.SpecialLinear
 public import TauCeti.Geometry.Lie.Subgroup.Units
 public import TauCeti.Algebra.Lie.Subalgebra.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the special linear group
 
-Over `ℝ` or `ℂ` (any `RCLike` field `𝕂`) the special linear group sits inside the general linear
-group as the image of `Matrix.SpecialLinearGroup.toGL`, a subgroup of `GL n 𝕂 = (Matrix n n 𝕂)ˣ`,
-which is a Lie group over `ℝ`.  This file computes the Lie algebra that
-`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to it: in the canonical matrix coordinates of the
-general linear Lie algebra it is Mathlib's special linear Lie algebra
-`LieAlgebra.SpecialLinear.sl n 𝕂`, the matrices of trace zero.
+Over $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field $`\mathbb{K}`) the special linear
+group sits inside the general linear group as the image of {name}`Matrix.SpecialLinearGroup.toGL`, a
+subgroup of $`\operatorname{GL}(n, \mathbb{K}) = \operatorname{Matrix}(n, n, \mathbb{K})^\times`,
+which is a Lie group over $`\mathbb{R}`. This file computes the Lie algebra that
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to it: in the canonical matrix coordinates of
+the general linear Lie algebra it is Mathlib's special linear Lie algebra
+{name}`LieAlgebra.SpecialLinear.sl` n 𝕂, the matrices of trace zero.
 
 Two inputs meet here: the matrix-level characterization of the exponential lines that stay inside
-the special linear group, `Matrix.forall_det_exp_smul_eq_one_iff_mem_sl`, which rests on
-`det (exp A) = exp (trace A)`, and the algebra-coordinate form of the Lie algebra of a closed
-subgroup of units, `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`,
-whose closedness hypothesis is supplied by Mathlib's
-`Matrix.SpecialLinearGroup.isClosedEmbedding_toGL`.
+the special linear group, {name}`Matrix.forall_det_exp_smul_eq_one_iff_mem_sl`, which rests on
+$`\det(\exp A) = \exp(\operatorname{trace}(A))`, and the algebra-coordinate form of the Lie algebra
+of a closed subgroup of units,
+{name}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`, whose closedness
+hypothesis is supplied by Mathlib's {name}`Matrix.SpecialLinearGroup.isClosedEmbedding_toGL`.
 
-Over `ℂ` the Lie algebra is taken over `ℝ`, as it must be: `GL n ℂ` is here a *real* Lie group of
-twice the complex dimension, and `sl n ℂ` is its real Lie subalgebra of trace-zero matrices,
-which happens to be a complex subspace.  The determinant condition still cuts out trace zero
-rather than only `trace A ∈ 2πiℤ`, because the whole exponential line is required to have
-determinant one.
+Over $`\mathbb{C}` the Lie algebra is taken over $`\mathbb{R}`, as it must be:
+$`\operatorname{GL} n \mathbb{C}` is here a _real_ Lie group of twice the complex dimension, and
+$`sl n \mathbb{C}` is its real Lie subalgebra of trace-zero matrices, which happens to be a complex
+subspace. The determinant condition still cuts out trace zero rather than only
+$`\operatorname{trace}(A) \in 2\pi i\mathbb{Z}`, because the whole exponential line is required to
+have determinant one.
 
 ## Main results
 
-* `TauCeti.Lie.forall_lieExp_mem_range_toGL_iff_mem_sl`: in canonical matrix coordinates, the
-  abstract exponential line of `A` stays inside the special linear subgroup exactly when `A` has
-  trace zero.
-* `TauCeti.Lie.isClosed_range_toGL`: the special linear subgroup of the units is closed, the
-  hypothesis every closed-subgroup statement about it needs.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sl`: **the Lie
-  algebra of the special linear group is `sl`.**
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_map_lieSubalgebraOfSubgroup_range_toGL`: the
+* {forward}`TauCeti.Lie.forall_lieExp_mem_range_toGL_iff_mem_sl`: in canonical matrix coordinates,
+  the abstract exponential line of $`A` stays inside the special linear subgroup exactly when $`A`
+  has trace zero.
+* {forward}`TauCeti.Lie.isClosed_range_toGL`: the special linear subgroup of the units is closed,
+  the hypothesis every closed-subgroup statement about it needs.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sl`: *the
+  Lie algebra of the special linear group is {name (full := LieAlgebra.SpecialLinear.sl)}`sl`.*
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_map_lieSubalgebraOfSubgroup_range_toGL`: the
   algebra-coordinate image is the range of the real inclusion of the trace-zero algebra.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222
   (2015), Proposition 3.23 (the special linear Lie algebra).
 -/
 
@@ -68,8 +73,8 @@ attribute [local instance] Matrix.linftyOpTopologicalSpace
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕂 : Type*} [RCLike 𝕂]
 
-/-- **The special linear subgroup of the units is closed.**  Its carrier is the range of the
-closed embedding `Matrix.SpecialLinearGroup.toGL`.  This is the form in which the closed-subgroup
+/-- *The special linear subgroup of the units is closed.* Its carrier is the range of the closed
+embedding {name}`Matrix.SpecialLinearGroup.toGL`. This is the form in which the closed-subgroup
 theorem, and every statement resting on it, consumes the special linear group. -/
 theorem isClosed_range_toGL :
     IsClosed (((Matrix.SpecialLinearGroup.toGL :
@@ -95,9 +100,10 @@ theorem forall_lieExp_mem_range_toGL_iff_mem_sl (A : Matrix n n 𝕂) :
   -- ring and the entrywise topology on the right, which agree definitionally.
   exact Iff.rfl
 
-/-- **The Lie algebra of the special linear group is `sl`.** A matrix has trace zero exactly
-when its inverse image under the canonical units Lie equivalence belongs to the Lie subalgebra of
-the special linear subgroup of the general linear group. -/
+/-- *The Lie algebra of the special linear group is
+{name (full := LieAlgebra.SpecialLinear.sl)}`sl`.* A matrix has trace zero exactly when its inverse
+image under the canonical units Lie equivalence belongs to the Lie subalgebra of the special linear
+subgroup of the general linear group. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sl

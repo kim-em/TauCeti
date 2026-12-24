@@ -8,26 +8,30 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.LimitCriterion
 
 import Mathlib.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local separation from a closed subgroup
 
-Let `K` be a closed subgroup of a finite-dimensional Lie group, and let `M` be a linear subspace
-of its Lie algebra which is disjoint from `lieSubalgebraOfSubgroup K`. Then the only sufficiently
-small `X ∈ M` whose exponential lies in `K` is `0`.
+Let $`K` be a closed subgroup of a finite-dimensional Lie group, and let $`M` be a linear subspace
+of its Lie algebra which is disjoint from $`\operatorname{lieSubalgebraOfSubgroup}(K)`. Then the
+only sufficiently small $`X \in M` whose exponential lies in $`K` is $`0`.
 
-This is the local-separation input for the subgroup chart: when `M` is a complement of
-`lieSubalgebraOfSubgroup K`, it forces the transverse coordinate of nearby points of `K` to vanish.
+This is the local-separation input for the subgroup chart: when $`M` is a complement of
+$`\operatorname{lieSubalgebraOfSubgroup}(K)`, it forces the transverse coordinate of nearby points
+of $`K` to vanish.
 
 ## Main result
 
-* `TauCeti.Lie.exists_pos_forall_norm_lt_lieExp_mem_iff_eq_zero_of_disjoint`: exponential
+* {forward}`TauCeti.Lie.exists_pos_forall_norm_lt_lieExp_mem_iff_eq_zero_of_disjoint`: exponential
   membership near zero characterizes the zero vector on any subspace disjoint from the subgroup
   Lie algebra.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
 -/
 
 public section
@@ -47,11 +51,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- Let `K` be a closed subgroup and `M` a linear subspace disjoint from its Lie algebra. In some
-positive-radius ball about zero, an element of `M` has exponential in `K` exactly when it is zero.
+/-- Let {lean}`K` be a closed subgroup and {lean}`M` a linear subspace disjoint from its Lie
+algebra. In some positive-radius ball about zero, an element of {lean}`M` has exponential in
+{lean}`K` exactly when it is zero.
 
 This needs only disjointness; in the closed-subgroup chart construction it applies in particular
-when `M` is chosen as a linear complement of `lieSubalgebraOfSubgroup K`. -/
+when {lean}`M` is chosen as a linear complement of $`\operatorname{lieSubalgebraOfSubgroup}(K)`. -/
 theorem exists_pos_forall_norm_lt_lieExp_mem_iff_eq_zero_of_disjoint {K : Subgroup G}
     (hK : IsClosed (K : Set G)) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞

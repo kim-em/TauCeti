@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.CartanChart
 public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity slice chart of a closed subgroup
@@ -15,24 +18,24 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 For a closed subgroup of a finite-dimensional Lie group, the complementary exponential-product
 map is a local chart at the identity.  The local Cartan membership criterion and the transverse
 separation lemma identify the subgroup in this chart with the zero-complement slice, whose
-tangential factor is the Lie algebra that `TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to the
+tangential factor is the Lie algebra that {name}`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to the
 subgroup.  Translating this identity chart gives the corresponding local models at other subgroup
 points.
 
 The complement, transverse separation radius, and local product chart are supplied by
-`TauCeti.Lie.exists_complement_data_of_isClosed_subgroup`.
+{name}`TauCeti.Lie.exists_complement_data_of_isClosed_subgroup`.
 
 ## Main results
 
-* `TauCeti.Lie.exists_isSliceChart_of_isClosed_subgroup` packages the identity slice chart.
+* {forward}`TauCeti.Lie.exists_isSliceChart_of_isClosed_subgroup` packages the identity slice chart.
 
 The resulting chart retains the smoothness of both directions of the local diffeomorphism. A
 separate construction installs the induced manifold structure on the subgroup subtype.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* H. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* H. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section
@@ -52,10 +55,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- A chart sending each `x` in its source to coordinates `(z₁, z₂)` with
-`exp z₁ * exp z₂ = x` is a slice chart
-for a subgroup `K` on any open subset of its source where the transverse coordinate `z₂` lies in
-a ball on which `exp z₂ ∈ K` forces `z₂ = 0`, once `exp z₁ ∈ K` for all tangential `z₁`. -/
+/-- A chart sending each $`x` in its source to coordinates $`(z_1, z_2)` with
+$`\exp z_1 \cdot \exp z_2 = x` is a slice chart for a subgroup {lean}`K` on any open subset of its
+source where the transverse coordinate $`z_2` lies in a ball on which $`\exp z_2 \in K` forces
+$`z_2 = 0`, once $`\exp z_1 \in K` for all tangential $`z_1`. -/
 private theorem isSliceChart_restrOpen_of_lieExp_mul_lieExp [T2Space G] {K : Subgroup G}
     {p q : _root_.Submodule ℝ (LeftInvariantDerivation I G)}
     (hpK : ∀ z ∈ p, lieExp (I := I) z ∈ K) {ε : ℝ}
@@ -83,7 +86,7 @@ private theorem isSliceChart_restrOpen_of_lieExp_mul_lieExp [T2Space G] {K : Sub
     exact h ▸ hz1K
 
 /-- A closed subgroup is the zero-complement slice in a smooth complementary exponential chart
-at `1`, the tangential factor of the chart being its Lie algebra. -/
+at $`1`, the tangential factor of the chart being its Lie algebra. -/
 theorem exists_isSliceChart_of_isClosed_subgroup {K : Subgroup G}
     (hK : IsClosed (K : Set G)) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞

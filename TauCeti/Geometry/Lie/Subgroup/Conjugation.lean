@@ -14,6 +14,9 @@ import TauCeti.Geometry.Lie.Exponential.Units.Basic
 import Mathlib.Algebra.Ring.Action.ConjAct
 import TauCeti.Algebra.Lie.Subalgebra.Automorphism
 import TauCeti.Geometry.Lie.Adjoint.InvariantSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation and the linear Lie algebra of a subgroup
@@ -23,14 +26,14 @@ of one submodule modulo another, its Lie algebra acts trivially on the same vect
 modulo that submodule. For a closed subgroup this condition characterizes the Lie
 algebra of the kernel.
 
-For a closed subgroup, `Subgroup.conj_sub_mem_of_commutator_mem` gives the converse
+For a closed subgroup, {forward}`Subgroup.conj_sub_mem_of_commutator_mem` gives the converse
 on the identity component. If the Lie algebra commutes with an element modulo an
 invariant submodule, conjugation by the identity component fixes that element
 modulo the submodule.
 
 ## References
 
-* Dave Witte Morris, *Ratner’s Theorems on Unipotent Flows*,
+* Dave Witte Morris, _Ratner’s Theorems on Unipotent Flows_,
   [§4.9](https://arxiv.org/pdf/math/0310402#page=159), Proposition 4.9.12, Definition 4.9.18 and
   Corollary 4.9.21, on one-parameter subgroups and the adjoint action.
 -/
@@ -129,8 +132,8 @@ theorem conj_expUnit_sub_mem_of_commutator_mem
   simp only [f, zero_smul, neg_zero, exp_zero, one_mul, mul_one] at he
   exact he
 
-/-- For closed `H`, the Lie algebra of the conjugation kernel consists of elements
-of the Lie algebra of `H` whose commutators with `V` belong to `W`. -/
+/-- For closed {lean}`H`, the Lie algebra of the conjugation kernel consists of elements
+of the Lie algebra of {lean}`H` whose commutators with {lean}`V` belong to {lean}`W`. -/
 theorem mem_linearLieSubalgebra_conjugationKernel_iff (hH : IsClosed (H : Set Aˣ))
     {hW : ∀ g ∈ H, ∀ z ∈ W, g.val * z * ↑(g⁻¹) ∈ W} :
     x ∈ (conjugationKernel H V W hW).linearLieSubalgebra ↔

@@ -9,46 +9,54 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Linear
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental vector fields of the circle acting on complex vector spaces
 
-Mathlib's unit circle `Circle ⊆ ℂ` is a Lie group, and it acts smoothly on every complex normed
-space `V` by scalar multiplication, `z • v = (z : ℂ) • v` (`Circle.smul_def`,
-`Circle.instContMDiffSMul`). This file computes the fundamental vector fields of this action: an
-element `ξ` of the Lie algebra of the circle acts on `V` by multiplication by the complex number
-`ι_* ξ`, its image under the derivative at `1` of the inclusion `ι : Circle → ℂ`
-(`TauCeti.fundamentalLinearMap_circle_apply`). Since the generator of the rotations
-`t ↦ exp (t i)` has image `i` (`TauCeti.mvfderiv_coe_mfderiv_circleExp`), this generator acts by
-`v ↦ i • v`. The same holds on the unit sphere of `V`, when its norm comes from a real inner
-product (`TauCeti.mvfderiv_coe_fundamentalVectorField_sphere`). The functional `ξ ↦ Im (ι_* ξ)` on
-the Lie algebra of the circle (`TauCeti.imCircleLieAlgebra`) takes the value `1` on this
-generator, so it is nonzero; the moment maps of circle actions on complex vector spaces are its
-multiples.
+Mathlib's unit circle $`\operatorname{Circle} \subseteq \mathbb{C}` is a Lie group, and it acts
+smoothly on every complex normed space $`V` by scalar multiplication,
+$`z \cdot v = (z : \mathbb{C}) \cdot v` ({name}`Circle.smul_def`, {name}`Circle.instContMDiffSMul`).
+This file computes the fundamental vector fields of this action: an element $`\xi` of the Lie
+algebra of the circle acts on $`V` by multiplication by the complex number $`\iota_* \xi`, its image
+under the derivative at $`1` of the inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`
+({forward}`TauCeti.fundamentalLinearMap_circle_apply`). Since the generator of the rotations
+$`t \mapsto \exp(t i)` has image $`i` ({name}`TauCeti.mvfderiv_coe_mfderiv_circleExp`), this
+generator acts by $`v \mapsto i \cdot v`. The same holds on the unit sphere of $`V`, when its norm
+comes from a real inner product ({forward}`TauCeti.mvfderiv_coe_fundamentalVectorField_sphere`). The
+functional $`\xi \mapsto \operatorname{Im}(\iota_* \xi)` on the Lie algebra of the circle
+({forward}`TauCeti.imCircleLieAlgebra`) takes the value $`1` on this generator, so it is nonzero;
+the moment maps of circle actions on complex vector spaces are its multiples.
 
 These are the inputs for the moment maps of circle actions on complex vector spaces, such as the
 rotations of the phase space of a planar mechanical system.
 
 ## Main results
 
-* `TauCeti.re_mvfderiv_coe_circle`: the image `ι_* ξ` of an element of the Lie algebra of the
-  circle is purely imaginary.
-* `TauCeti.fundamentalLinearMap_circle_apply`: the fundamental vector field of `ξ` is
-  `v ↦ (ι_* ξ) • v`.
-* `TauCeti.mvfderiv_coe_fundamentalVectorField_sphere`: on the unit sphere, read in the ambient
-  space, it is again `z ↦ (ι_* ξ) • z`.
-* `TauCeti.mvfderiv_coe_mfderiv_circleExp_apply`: read in `ℂ`, the velocity of `Circle.exp` at `0`
-  sends `t` to `t i`.
-* `TauCeti.realToCircleLieAlgebra`, `TauCeti.mvfderiv_coe_realToCircleLieAlgebra`: the real line
-  `t ↦ t ξ` in the Lie algebra of the circle, read in `ℂ` as `t ↦ t i`.
-* `TauCeti.imCircleLieAlgebra`, `TauCeti.imCircleLieAlgebra_mfderiv_circleExp`,
-  `TauCeti.imCircleLieAlgebra_ne_zero`: the functional `ξ ↦ Im (ι_* ξ)`, which is `1` on the
-  generator of `t ↦ exp (t i)`.
-* `TauCeti.mvfderiv_coe_circle_eq_smul_I`, `TauCeti.InfinitesimalAction.fundamental_circle_apply`:
-  `ι_* ξ = Im (ι_* ξ) i`, so `ξ` generates the vector field `v ↦ Im (ι_* ξ) • i v`.
-* `TauCeti.InfinitesimalAction.orbitTangent_fundamental_circle`,
-  `TauCeti.InfinitesimalAction.finrank_orbitTangent_fundamental_circle`: the orbit tangent space
-  at `v` is the real span of `i v`, a line when `v ≠ 0`.
+* {forward}`TauCeti.re_mvfderiv_coe_circle`: the image $`\iota_* \xi` of an element of the Lie
+  algebra of the circle is purely imaginary.
+* {forward}`TauCeti.fundamentalLinearMap_circle_apply`: the fundamental vector field of $`\xi` is
+  $`v \mapsto (\iota_* \xi) \cdot v`.
+* {forward}`TauCeti.mvfderiv_coe_fundamentalVectorField_sphere`: on the unit sphere, read in the
+  ambient space, it is again $`z \mapsto (\iota_* \xi) \cdot z`.
+* {forward}`TauCeti.mvfderiv_coe_mfderiv_circleExp_apply`: read in $`\mathbb{C}`, the velocity of
+  {name}`Circle.exp` at $`0` sends $`t` to $`t i`.
+* {forward}`TauCeti.realToCircleLieAlgebra`, {forward}`TauCeti.mvfderiv_coe_realToCircleLieAlgebra`:
+  the real line $`t \mapsto t \xi` in the Lie algebra of the circle, read in $`\mathbb{C}` as
+  $`t \mapsto t i`.
+* {forward}`TauCeti.imCircleLieAlgebra`, {forward}`TauCeti.imCircleLieAlgebra_mfderiv_circleExp`,
+  {forward}`TauCeti.imCircleLieAlgebra_ne_zero`: the functional
+  $`\xi \mapsto \operatorname{Im}(\iota_* \xi)`, which is $`1` on the generator of
+  $`t \mapsto \exp(t i)`.
+* {forward}`TauCeti.mvfderiv_coe_circle_eq_smul_I`,
+  {forward}`TauCeti.InfinitesimalAction.fundamental_circle_apply`:
+  $`\iota_* \xi = \operatorname{Im}(\iota_* \xi) i`, so $`\xi` generates the vector field
+  $`v \mapsto \operatorname{Im}(\iota_* \xi) \cdot i v`.
+* {forward}`TauCeti.InfinitesimalAction.orbitTangent_fundamental_circle`,
+  {forward}`TauCeti.InfinitesimalAction.finrank_orbitTangent_fundamental_circle`: the orbit tangent
+  space at $`v` is the real span of $`i v`, a line when $`v \ne 0`.
 -/
 
 public section
@@ -64,9 +72,10 @@ attribute [local instance] finrank_real_complex_fact'
 
 namespace TauCeti
 
-/-- **The Lie algebra of the circle is imaginary.** Read in `ℂ` by the derivative at `1` of the
-inclusion `ι : Circle → ℂ`, every element `ξ` of the Lie algebra of the circle is purely imaginary:
-`ι_* ξ` is a real multiple of the generator `i` of the rotations `t ↦ exp (t i)`. -/
+/-- *The Lie algebra of the circle is imaginary.* Read in $`\mathbb{C}` by the derivative at $`1` of
+the inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`, every element {lean}`ξ` of the Lie
+algebra of the circle is purely imaginary: $`\iota_* \xi` is a real multiple of the generator $`i`
+of the rotations $`t \mapsto \exp(t i)`. -/
 theorem re_mvfderiv_coe_circle (ξ : GroupLieAlgebra (𝓡 1) Circle) :
     (mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 ξ).re = 0 := by
   -- Tangent vectors to the unit sphere at `1` are orthogonal to `1`, and `⟪1, z⟫_ℝ = Re z`. The
@@ -74,9 +83,10 @@ theorem re_mvfderiv_coe_circle (ξ : GroupLieAlgebra (𝓡 1) Circle) :
   have h := inner_coe_mvfderiv_subtypeVal_sphere (E := ℂ) (n := 1) (1 : Circle) ξ
   rwa [Complex.inner, Circle.coe_one, map_one, mul_one] at h
 
-/-- **The fundamental vector fields of the circle action.** An element `ξ` of the Lie algebra of
-the circle acts on a complex normed space by multiplication by its image `ι_* ξ ∈ ℂ` under the
-derivative at `1` of the inclusion `ι : Circle → ℂ`. -/
+/-- *The fundamental vector fields of the circle action.* An element {lean}`ξ` of the Lie algebra of
+the circle acts on a complex normed space by multiplication by its image
+$`\iota_* \xi \in \mathbb{C}` under the derivative at $`1` of the inclusion
+$`\iota : \operatorname{Circle} \to \mathbb{C}`. -/
 theorem fundamentalLinearMap_circle_apply (ξ : GroupLieAlgebra (𝓡 1) Circle) (v : V) :
     fundamentalLinearMap (𝓡 1) Circle V ξ v =
       mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 ξ • v := by
@@ -91,10 +101,11 @@ theorem fundamentalLinearMap_circle_apply (ξ : GroupLieAlgebra (𝓡 1) Circle)
     mvfderiv_comp_apply_of_differentiableAt L.differentiableAt hcoe, L.fderiv,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply]
 
-/-- **The fundamental vector fields of the circle action on a sphere.** Read in the ambient space,
-the fundamental vector field of `ξ` for the circle acting by scalar multiplication on the unit
-sphere of a complex normed space whose norm comes from a real inner product is `z ↦ (ι_* ξ) • z`,
-where `ι_* ξ` is the image of `ξ` under the derivative at `1` of the inclusion `ι : Circle → ℂ`. -/
+/-- *The fundamental vector fields of the circle action on a sphere.* Read in the ambient space, the
+fundamental vector field of {lean}`ξ` for the circle acting by scalar multiplication on the unit
+sphere of a complex normed space whose norm comes from a real inner product is
+$`z \mapsto (\iota_* \xi) \cdot z`, where $`\iota_* \xi` is the image of {lean}`ξ` under the
+derivative at $`1` of the inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`. -/
 theorem mvfderiv_coe_fundamentalVectorField_sphere {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [NormedSpace ℂ W] [IsScalarTower ℝ ℂ W] {d : ℕ}
     [Fact (Module.finrank ℝ W = d + 1)] (ξ : GroupLieAlgebra (𝓡 1) Circle)
@@ -114,8 +125,8 @@ theorem mvfderiv_coe_fundamentalVectorField_sphere {W : Type*} [NormedAddCommGro
   rw [mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply,
     NormedSpace.fromTangentSpace_apply]
 
-/-- Read in `ℂ`, the velocity of `Circle.exp` at `0` sends `t` to `t i`: the scaled form of the
-generator lemma `TauCeti.mvfderiv_coe_mfderiv_circleExp`. -/
+/-- Read in $`\mathbb{C}`, the velocity of {name}`Circle.exp` at $`0` sends {lean}`t` to $`t i`: the
+scaled form of the generator lemma {name}`TauCeti.mvfderiv_coe_mfderiv_circleExp`. -/
 theorem mvfderiv_coe_mfderiv_circleExp_apply (t : ℝ) :
     mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 t) =
       (t : ℂ) * Complex.I := by
@@ -127,37 +138,40 @@ theorem mvfderiv_coe_mfderiv_circleExp_apply (t : ℝ) :
   exact (congrArg (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0) (mul_one t).symm).trans
     ((mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0).map_smul t (1 : ℝ))
 
-/-- The real line read in the Lie algebra `u(1)` of the circle, modelled on `ℝ¹`: `t ↦ t ξ` for
-the generator `ξ` of `t ↦ exp (t i)`. It is the velocity of `Circle.exp` at `0`, typed as a map
-`ℝ →L[ℝ] ℝ¹` rather than between tangent spaces. -/
+/-- The real line read in the Lie algebra $`u(1)` of the circle, modelled on $`\mathbb{R}^1`:
+$`t \mapsto t \xi` for the generator $`\xi` of $`t \mapsto \exp(t i)`. It is the velocity of
+{name}`Circle.exp` at $`0`, typed as a map $`\mathbb{R} \to \mathbb{R}^1`, continuous and
+$`\mathbb{R}`-linear, rather than between tangent spaces. -/
 def realToCircleLieAlgebra : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1) :=
   mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0
 
-/-- `TauCeti.realToCircleLieAlgebra` sends `t` to the velocity of `Circle.exp` at `0` applied to
-`t`. -/
+/-- {name}`TauCeti.realToCircleLieAlgebra` sends {lean}`t` to the velocity of {name}`Circle.exp` at
+$`0` applied to {lean}`t`. -/
 theorem realToCircleLieAlgebra_apply (t : ℝ) :
     realToCircleLieAlgebra t = mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 t :=
   (rfl)
 
-/-- Read in `ℂ`, the element `t ξ` of the Lie algebra of the circle is `t i`. -/
+/-- Read in $`\mathbb{C}`, the element $`t \xi` of the Lie algebra of the circle is $`t i`. -/
 theorem mvfderiv_coe_realToCircleLieAlgebra (t : ℝ) :
     mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 (realToCircleLieAlgebra t) =
       (t : ℂ) * Complex.I :=
   mvfderiv_coe_mfderiv_circleExp_apply t
 
-/-- The functional `ξ ↦ Im (ι_* ξ)` on the Lie algebra of the circle, where `ι_* ξ ∈ ℂ` is the
-image of `ξ` under the derivative at `1` of the inclusion `ι : Circle → ℂ`. It is the dual of the
-generator of `t ↦ exp (t i)` (`TauCeti.imCircleLieAlgebra_mfderiv_circleExp`). -/
+/-- The functional $`\xi \mapsto \operatorname{Im}(\iota_* \xi)` on the Lie algebra of the circle,
+where $`\iota_* \xi \in \mathbb{C}` is the image of $`\xi` under the derivative at $`1` of the
+inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`. It is the dual of the generator of
+$`t \mapsto \exp(t i)` ({forward}`TauCeti.imCircleLieAlgebra_mfderiv_circleExp`). -/
 def imCircleLieAlgebra : Module.Dual ℝ (GroupLieAlgebra (𝓡 1) Circle) :=
   (Complex.imCLM ∘L mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1).toLinearMap
 
-/-- The functional `TauCeti.imCircleLieAlgebra` sends `ξ` to the imaginary part of `ι_* ξ`. -/
+/-- The functional {name}`TauCeti.imCircleLieAlgebra` sends {lean}`ξ` to the imaginary part of
+$`\iota_* \xi`. -/
 theorem imCircleLieAlgebra_apply (ξ : GroupLieAlgebra (𝓡 1) Circle) :
     imCircleLieAlgebra ξ = (mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 ξ).im :=
   (rfl)
 
-/-- The functional `ξ ↦ Im (ι_* ξ)` takes the value `1` on the generator of `t ↦ exp (t i)`, whose
-image under `ι_*` is `i`. -/
+/-- The functional $`\xi \mapsto \operatorname{Im}(\iota_* \xi)` takes the value $`1` on the
+generator of $`t \mapsto \exp(t i)`, whose image under $`\iota_*` is $`i`. -/
 theorem imCircleLieAlgebra_mfderiv_circleExp :
     imCircleLieAlgebra (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 (1 : ℝ)) = 1 :=
   -- `rw [imCircleLieAlgebra_apply]` fails here: the generator is typed as a tangent vector of
@@ -166,23 +180,25 @@ theorem imCircleLieAlgebra_mfderiv_circleExp :
   (imCircleLieAlgebra_apply _).trans <|
     (congrArg Complex.im mvfderiv_coe_mfderiv_circleExp).trans Complex.I_im
 
-/-- The functional `ξ ↦ Im (ι_* ξ)` on the Lie algebra of the circle is nonzero. -/
+/-- The functional $`\xi \mapsto \operatorname{Im}(\iota_* \xi)` on the Lie algebra of the circle is
+nonzero. -/
 theorem imCircleLieAlgebra_ne_zero : imCircleLieAlgebra ≠ 0 := fun h ↦ by
   have h1 := imCircleLieAlgebra_mfderiv_circleExp
   rw [h] at h1
   -- `rw [LinearMap.zero_apply]` fails here: the generator is typed as a tangent vector of `ℝ`.
   exact zero_ne_one ((LinearMap.zero_apply _).symm.trans h1)
 
-/-- **The Lie algebra of the circle is the line `ℝ i`.** Read in `ℂ`, every element `ξ` of the Lie
-algebra of the circle is `ι_* ξ = Im (ι_* ξ) i`. -/
+/-- *The Lie algebra of the circle is the line $`\mathbb{R} i`.* Read in $`\mathbb{C}`, every
+element {lean}`ξ` of the Lie algebra of the circle is
+$`\iota_* \xi = \operatorname{Im}(\iota_* \xi) i`. -/
 theorem mvfderiv_coe_circle_eq_smul_I (ξ : GroupLieAlgebra (𝓡 1) Circle) :
     mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 ξ = imCircleLieAlgebra ξ • Complex.I := by
   rw [← Complex.re_add_im (mvfderiv _ _ _ ξ), re_mvfderiv_coe_circle, imCircleLieAlgebra_apply]
   simp
 
-/-- **The fundamental vector fields of the circle are rotations.** The element `ξ` of the Lie
-algebra of the circle generates the vector field `v ↦ Im (ι_* ξ) • i v` on a complex normed
-space. -/
+/-- *The fundamental vector fields of the circle are rotations.* The element {lean}`ξ` of the Lie
+algebra of the circle generates the vector field
+$`v \mapsto \operatorname{Im}(\iota_* \xi) \cdot i v` on a complex normed space. -/
 theorem InfinitesimalAction.fundamental_circle_apply [CompleteSpace V]
     (ξ : GroupLieAlgebra (𝓡 1) Circle) (v : V) :
     (InfinitesimalAction.fundamental (𝓡 1) Circle 𝓘(ℝ, V) V ξ v : V) =
@@ -192,7 +208,7 @@ theorem InfinitesimalAction.fundamental_circle_apply [CompleteSpace V]
   rw [InfinitesimalAction.fundamental_apply]
   exact (NormedSpace.fromTangentSpace_apply v _).symm.trans h.symm
 
-/-- The generator of the rotations `t ↦ exp (t i)` moves `v` with velocity `i v`. -/
+/-- The generator of the rotations $`t \mapsto \exp(t i)` moves {lean}`v` with velocity $`i v`. -/
 theorem InfinitesimalAction.fundamental_circle_mfderiv_circleExp_apply [CompleteSpace V] (v : V) :
     (InfinitesimalAction.fundamental (𝓡 1) Circle 𝓘(ℝ, V) V
       (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 (1 : ℝ)) v : V) = Complex.I • v :=
@@ -201,8 +217,8 @@ theorem InfinitesimalAction.fundamental_circle_mfderiv_circleExp_apply [Complete
   (fundamental_circle_apply _ v).trans <|
     (congrArg (· • Complex.I • v) imCircleLieAlgebra_mfderiv_circleExp).trans (one_smul ℝ _)
 
-/-- **The orbit tangent space of the circle action** at `v` is the real span of the velocity `i v`
-of the generator of the rotations `t ↦ exp (t i)`. -/
+/-- *The orbit tangent space of the circle action* at {lean}`v` is the real span of the velocity
+$`i v` of the generator of the rotations $`t \mapsto \exp(t i)`. -/
 theorem InfinitesimalAction.orbitTangent_fundamental_circle [CompleteSpace V] (v : V) :
     (InfinitesimalAction.fundamental (𝓡 1) Circle 𝓘(ℝ, V) V).orbitTangent v =
       ℝ ∙ InfinitesimalAction.fundamental (𝓡 1) Circle 𝓘(ℝ, V) V

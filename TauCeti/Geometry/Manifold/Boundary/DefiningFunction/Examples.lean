@@ -10,26 +10,32 @@ public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Inclusion
 public import TauCeti.Geometry.Manifold.Instances.Icc.Boundary
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary defining functions of the closed ball and of closed intervals
 
-This file computes boundary defining functions (`TauCeti.IsBoundaryDefiningFunctionOn`) on the
+This file computes boundary defining functions ({name}`TauCeti.IsBoundaryDefiningFunctionOn`) on the
 two model manifolds with boundary.
 
-* On the closed unit ball of a real inner product space `E` of dimension `n + 1`,
-  `ρ = 1 - ‖x‖²` is a global boundary defining function
-  (`TauCeti.isBoundaryDefiningFunctionOn_closedBall`), whose differential sends the tangent vector
-  `v` to `-2 ⟪x, v⟫` (`TauCeti.mvfderiv_closedBallDefiningFunction_symm_apply`); in particular it
-  sends the radial vector `x` to `-2` on the sphere. For every `a` with `‖a‖ ≤ 1`,
-  `(2 + ⟪a, x⟫) ρ` is another one (`TauCeti.isBoundaryDefiningFunctionOn_closedBall_mul`), with
-  ratio `2 + ⟪a, x⟫ ∈ [1, 3]` (`TauCeti.two_add_inner_mem_Icc`); `ρ²` is not one, since its
-  differential vanishes on the sphere, and `-ρ` is not one, since it is negative inside.
-* On `[a, b]` with `a < b`, `ρ(x) = (x - a) (b - x)` is a global boundary defining function
-  (`TauCeti.isBoundaryDefiningFunctionOn_interval`), whose differential sends the unit tangent
-  vector `1` to `a + b - 2 x` (`TauCeti.mvfderiv_intervalDefiningFunction_one`), so to `b - a` at
-  `a` and to `a - b` at `b`. On `[0, 1]` this is `ρ(x) = x (1 - x)`, with differential `±1` at
-  the ends.
+* On the closed unit ball of a real inner product space $`E` of dimension $`n + 1`,
+  $`\rho = 1 - \|x\|^2` is a global boundary defining function
+  ({forward}`TauCeti.isBoundaryDefiningFunctionOn_closedBall`), whose differential sends the tangent
+  vector $`v` to $`-2 \langle x, v \rangle`
+  ({forward}`TauCeti.mvfderiv_closedBallDefiningFunction_symm_apply`); in particular it sends the
+  radial vector $`x` to $`-2` on the sphere. For every $`a` with $`\|a\| \le 1`,
+  $`(2 + \langle a, x \rangle) \rho` is another one
+  ({forward}`TauCeti.isBoundaryDefiningFunctionOn_closedBall_mul`), with ratio
+  $`2 + \langle a, x \rangle \in [1, 3]` ({forward}`TauCeti.two_add_inner_mem_Icc`); $`\rho^2` is
+  not one, since its differential vanishes on the sphere, and $`-\rho` is not one, since it is
+  negative inside.
+* On $`[a, b]` with $`a < b`, $`\rho(x) = (x - a) (b - x)` is a global boundary defining function
+  ({forward}`TauCeti.isBoundaryDefiningFunctionOn_interval`), whose differential sends the unit
+  tangent vector $`1` to $`a + b - 2 x` ({forward}`TauCeti.mvfderiv_intervalDefiningFunction_one`),
+  so to $`b - a` at $`a` and to $`a - b` at $`b`. On $`[0, 1]` this is $`\rho(x) = x (1 - x)`, with
+  differential $`\pm1` at the ends.
 -/
 
 public section
@@ -41,14 +47,14 @@ open scoped Manifold ContDiff RealInnerProductSpace
 
 namespace TauCeti
 
-/-! ### The closed unit ball -/
+/-! ## The closed unit ball -/
 
 section ClosedBall
 
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The boundary defining function `1 - ‖x‖²` of the closed unit ball. -/
+/-- The boundary defining function $`1 - \|x\|^2` of the closed unit ball. -/
 def closedBallDefiningFunction (x : closedBall (0 : E) 1) : ℝ := 1 - ‖(x : E)‖ ^ 2
 
 omit [InnerProductSpace ℝ E] in
@@ -61,8 +67,8 @@ private theorem contDiff_one_sub_norm_sq {k : ℕ∞ω} :
     ContDiff ℝ k (fun y : E ↦ 1 - ‖y‖ ^ 2) :=
   contDiff_const.sub (contDiff_norm_sq ℝ)
 
-/-- The differential of `1 - ‖x‖²` on the closed ball sends a vector `v`, read as a tangent
-vector through the inclusion, to `-2 ⟪x, v⟫`. -/
+/-- The differential of $`1 - \|x\|^2` on the closed ball sends a vector {lean}`v`, read as a
+tangent vector through the inclusion, to $`-2 \langle x, v \rangle`. -/
 theorem mvfderiv_closedBallDefiningFunction_symm_apply (x : closedBall (0 : E) 1) (v : E) :
     mvfderiv (𝓡∂ (n + 1)) closedBallDefiningFunction x
         ((subtypeValClosedBallTangentEquiv (n := n + 1) x).symm v) =
@@ -80,7 +86,7 @@ theorem mvfderiv_closedBallDefiningFunction_symm_apply (x : closedBall (0 : E) 1
   change (-(2 • innerSL ℝ (x : E)) : E →L[ℝ] ℝ) v = -2 * ⟪(x : E), v⟫
   simp
 
-/-- **`1 - ‖x‖²` is a global boundary defining function of the closed unit ball.** -/
+/-- *$`1 - \|x\|^2` is a global boundary defining function of the closed unit ball.* -/
 theorem isBoundaryDefiningFunctionOn_closedBall :
     IsBoundaryDefiningFunctionOn n (closedBallDefiningFunction (E := E)) univ where
   isOpen := isOpen_univ
@@ -98,7 +104,7 @@ theorem isBoundaryDefiningFunctionOn_closedBall :
     rw [h0, real_inner_self_eq_norm_sq, (isBoundaryPoint_closedBall_iff (n := n + 1)).1 hx] at h
     simp at h
 
-/-- The ratio `2 + ⟪a, x⟫` lies in `[1, 3]` on the closed unit ball when `‖a‖ ≤ 1`. -/
+/-- The ratio {lean}`2 + ⟪a, x⟫` lies in $`[1, 3]` on the closed unit ball when $`\|a\| \le 1`. -/
 theorem two_add_inner_mem_Icc {a : E} (ha : ‖a‖ ≤ 1) (x : closedBall (0 : E) 1) :
     2 + ⟪a, (x : E)⟫ ∈ Icc (1 : ℝ) 3 := by
   have h := abs_real_inner_le_norm a (x : E)
@@ -107,9 +113,9 @@ theorem two_add_inner_mem_Icc {a : E} (ha : ‖a‖ ≤ 1) (x : closedBall (0 : 
   rw [abs_le] at h
   constructor <;> linarith
 
-/-- For every `a` with `‖a‖ ≤ 1`, the product `(2 + ⟪a, x⟫)(1 - ‖x‖²)` is another global boundary
-defining function of the closed unit ball; its ratio to `1 - ‖x‖²` lies in `[1, 3]` by
-`two_add_inner_mem_Icc`. -/
+/-- For every {lean}`a` with $`\|a\| \le 1`, the product $`(2 + \langle a, x \rangle)(1 - \|x\|^2)`
+is another global boundary defining function of the closed unit ball; its ratio to $`1 - \|x\|^2`
+lies in $`[1, 3]` by {name}`two_add_inner_mem_Icc`. -/
 theorem isBoundaryDefiningFunctionOn_closedBall_mul {a : E} (ha : ‖a‖ ≤ 1) :
     IsBoundaryDefiningFunctionOn n
       (fun x : closedBall (0 : E) 1 ↦ (2 + ⟪a, (x : E)⟫) * closedBallDefiningFunction x) univ := by
@@ -118,7 +124,7 @@ theorem isBoundaryDefiningFunctionOn_closedBall_mul {a : E} (ha : ‖a‖ ≤ 1)
       (contMDiff_subtypeVal_closedBall (n := n + 1))).contMDiffOn
   · exact one_pos.trans_le (two_add_inner_mem_Icc ha x).1
 
-/-- The square `(1 - ‖x‖²)²` is not a boundary defining function of the closed unit ball: its
+/-- The square $`(1 - \|x\|^2)^2` is not a boundary defining function of the closed unit ball: its
 differential vanishes on the boundary sphere. -/
 theorem not_isBoundaryDefiningFunctionOn_closedBall_mul_self :
     ¬IsBoundaryDefiningFunctionOn n
@@ -131,8 +137,8 @@ theorem not_isBoundaryDefiningFunctionOn_closedBall_mul_self :
   exact (isBoundaryDefiningFunctionOn_closedBall (n := n)).not_mul_self (mem_univ ⟨y, by simp [hy]⟩)
     ((isBoundaryPoint_closedBall_iff (n := n + 1)).2 hy)
 
-/-- The negative `-(1 - ‖x‖²)` is not a boundary defining function of the closed unit ball: it is
-negative inside. -/
+/-- The negative $`-(1 - \|x\|^2)` is not a boundary defining function of the closed unit ball: it
+is negative inside. -/
 theorem not_isBoundaryDefiningFunctionOn_closedBall_neg :
     ¬IsBoundaryDefiningFunctionOn n
       (fun x : closedBall (0 : E) 1 ↦ -closedBallDefiningFunction x) univ :=
@@ -145,7 +151,7 @@ end ClosedBall
 
 section Interval
 
-/-- The boundary defining function `(x - a) (b - x)` of `[a, b]`. -/
+/-- The boundary defining function $`(x - a) (b - x)` of $`[a, b]`. -/
 def intervalDefiningFunction (a b : ℝ) (x : Icc a b) : ℝ := ((x : ℝ) - a) * (b - x)
 
 @[simp]
@@ -161,8 +167,8 @@ private theorem contDiff_sub_mul_sub {k : ℕ∞ω} :
 
 variable [Fact (a < b)]
 
-/-- The differential of `(x - a) (b - x)` sends the unit tangent vector `1` of `[a, b]`, the image
-of `1 ∈ ℝ`, to `a + b - 2 x`. -/
+/-- The differential of $`(x - a) (b - x)` sends the unit tangent vector $`1` of $`[a, b]`, the
+image of $`1 \in \mathbb{R}`, to $`a + b - 2 x`. -/
 theorem mvfderiv_intervalDefiningFunction_one (x : Icc a b) :
     -- Mathlib's unit tangent vector of `[a, b]` is only provided at the model `𝓡∂ 1`, which is
     -- `𝓡∂ (0 + 1)` by definition.
@@ -179,8 +185,8 @@ theorem mvfderiv_intervalDefiningFunction_one (x : Icc a b) :
   refine hd.mvfderiv_comp_subtypeVal_Icc_one.trans ?_
   ring
 
-/-- **`(x - a) (b - x)` is a global boundary defining function of `[a, b]`.** For `a = 0` and
-`b = 1` this is `x (1 - x)` on `[0, 1]`. -/
+/-- *$`(x - a) (b - x)` is a global boundary defining function of $`[a, b]`.* For $`a = 0` and
+$`b = 1` this is $`x(1 - x)` on $`[0, 1]`. -/
 theorem isBoundaryDefiningFunctionOn_interval :
     IsBoundaryDefiningFunctionOn 0 (intervalDefiningFunction a b) univ where
   -- The boundary and interior facts `hx` below are at the model `𝓡∂ (0 + 1)` with the charts

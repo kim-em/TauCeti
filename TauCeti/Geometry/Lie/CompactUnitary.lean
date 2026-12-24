@@ -14,6 +14,9 @@ public import TauCeti.RepresentationTheory.Compact.Faithful
 
 import Mathlib.Topology.Homeomorph.Lemmas
 import TauCeti.Geometry.Lie.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful unitary representations of compact Lie groups and the NSS characterization
@@ -21,46 +24,52 @@ import TauCeti.Geometry.Lie.Representation
 This file connects the representation theory of compact Hausdorff groups with the smooth theory of
 finite-dimensional real Lie groups in both directions:
 
-1. **Smooth faithful unitary representations of compact Lie groups**
-   (`TauCeti.Lie.exists_faithful_isUnitary_contMDiff`,
-   `TauCeti.Lie.exists_injective_contMDiffMonoidMorphism_matrixUnitarySubgroup`): every compact
-   finite-dimensional real Lie group has no small subgroups
-   (`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`), hence by Peter–Weyl admits a faithful unitary
-   representation on `EuclideanSpace 𝕜 (Fin n)` (over `ℂ` or `ℝ`), which is automatically smooth
-   (`ContRepresentation.contMDiff`), and embeds smoothly and closedly into the matrix unitary Lie
-   group `unitarySubgroup (GL (Fin n) 𝕜)`.
-2. **The Gleason–Montgomery–Zippin / Peter–Weyl characterization of compact Lie groups**
-   (`TauCeti.Lie.HasNoSmallSubgroups.exists_lieGroup`,
-   `TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`,
-   `TauCeti.Lie.tfae_hasNoSmallSubgroups_compact`): a compact Hausdorff topological group `G`
-   carries a smooth finite-dimensional Lie-group structure compatible with its topology if and only
-   if `G` has no small subgroups. Indeed, a faithful continuous orthogonal representation embeds `G`
-   as a closed subgroup `K` of `(EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))ˣ`;
-   Cartan's closed-subgroup theorem makes `K` a smooth Lie group modelled on its Lie algebra, a
-   linear equivalence transports the model to `EuclideanSpace ℝ (Fin d)` via
-   `Diffeomorph.lieGroup_chartedSpaceComp`, and `ContinuousMulEquiv.lieGroup_pullbackChartedSpace`
-   pulls the smooth Lie-group structure back to `G`.
+1. *Smooth faithful unitary representations of compact Lie groups*
+   ({forward}`TauCeti.Lie.exists_faithful_isUnitary_contMDiff`,
+   {forward}`TauCeti.Lie.exists_injective_contMDiffMonoidMorphism_matrixUnitarySubgroup`): every
+   compact finite-dimensional real Lie group has no small subgroups
+   ({name}`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`), hence by Peter–Weyl admits a faithful
+   unitary representation on {forward_lean}`EuclideanSpace 𝕜 (Fin n)` (over $`\mathbb{C}` or
+   $`\mathbb{R}`), which is automatically smooth ({name}`ContRepresentation.contMDiff`), and embeds
+   smoothly and closedly into the matrix unitary Lie group
+   $`\operatorname{unitarySubgroup}(\operatorname{GL}(\operatorname{Fin}(n), \Bbbk))`.
+2. *The Gleason–Montgomery–Zippin / Peter–Weyl characterization of compact Lie groups*
+   ({forward}`TauCeti.Lie.HasNoSmallSubgroups.exists_lieGroup`,
+   {forward}`TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`,
+   {forward}`TauCeti.Lie.tfae_hasNoSmallSubgroups_compact`): a compact Hausdorff topological group
+   $`G` carries a smooth finite-dimensional Lie-group structure compatible with its topology if and
+   only if $`G` has no small subgroups. Indeed, a faithful continuous orthogonal representation
+   embeds $`G` as a closed subgroup $`K` of
+   {forward_lean}`(EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))ˣ`; Cartan's
+   closed-subgroup theorem makes $`K` a smooth Lie group modelled on its Lie algebra, a linear
+   equivalence transports the model to {forward_lean}`EuclideanSpace ℝ (Fin d)` via
+   {name}`Diffeomorph.lieGroup_chartedSpaceComp`, and
+   {name}`ContinuousMulEquiv.lieGroup_pullbackChartedSpace` pulls the smooth Lie-group structure
+   back to $`G`.
 
 ## Main results
 
-* `TauCeti.Lie.exists_faithful_isUnitary_contMDiff`: every compact finite-dimensional real Lie
-  group admits a smooth faithful unitary representation on `EuclideanSpace 𝕜 (Fin n)`.
-* `TauCeti.Lie.exists_injective_contMDiffMonoidMorphism_matrixUnitarySubgroup`: smooth closed
-  embedding of a compact Lie group into `unitarySubgroup (GL (Fin n) 𝕜)`.
-* `TauCeti.Lie.HasNoSmallSubgroups.exists_lieGroup`: every compact Hausdorff group with no small
-  subgroups carries a smooth `LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ G` structure.
-* `TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`,
-  `TauCeti.Lie.tfae_hasNoSmallSubgroups_compact`: equivalence of no small subgroups, faithful
-  complex unitary representation, faithful real orthogonal representation, and smooth Lie-group
-  structure on a compact Hausdorff group.
+* {forward}`TauCeti.Lie.exists_faithful_isUnitary_contMDiff`: every compact finite-dimensional real
+  Lie group admits a smooth faithful unitary representation on
+  {forward_lean}`EuclideanSpace 𝕜 (Fin n)`.
+* {forward}`TauCeti.Lie.exists_injective_contMDiffMonoidMorphism_matrixUnitarySubgroup`: smooth
+  closed embedding of a compact Lie group into
+  $`\operatorname{unitarySubgroup}(\operatorname{GL}(\operatorname{Fin}(n), \Bbbk))`.
+* {forward}`TauCeti.Lie.HasNoSmallSubgroups.exists_lieGroup`: every compact Hausdorff group with no
+  small subgroups carries a smooth {name}`LieGroup` structure modelled on
+  $`\mathbb{R}^d` ({name}`EuclideanSpace`).
+* {forward}`TauCeti.Lie.hasNoSmallSubgroups_iff_exists_lieGroup`,
+  {forward}`TauCeti.Lie.tfae_hasNoSmallSubgroups_compact`: equivalence of no small subgroups,
+  faithful complex unitary representation, faithful real orthogonal representation, and smooth
+  Lie-group structure on a compact Hausdorff group.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §4 (Theorem 4.4).
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience (1963),
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience (1963),
   Note 2 (Myers–Steenrod and compact groups with no small subgroups).
-* T. Tao, *Hilbert's Fifth Problem and Related Topics*, AMS GSM 153 (2014), Theorem 1.2.5.
+* T. Tao, _Hilbert's Fifth Problem and Related Topics_, AMS GSM 153 (2014), Theorem 1.2.5.
 -/
 
 public section
@@ -83,8 +92,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G] [CompactSpace G]
 
 variable (𝕜 : Type*) [RCLike 𝕜] in
-/-- **Every compact finite-dimensional real Lie group admits a smooth faithful finite-dimensional
-unitary representation** (over `ℂ` or `ℝ`). -/
+/-- *Every compact finite-dimensional real Lie group admits a smooth faithful finite-dimensional
+unitary representation* (over $`\mathbb{C}` or $`\mathbb{R}`). -/
 theorem exists_faithful_isUnitary_contMDiff :
     ∃ (n : ℕ) (π : ContRepresentation 𝕜 G (EuclideanSpace 𝕜 (Fin n))),
       ContMDiff I 𝓘(ℝ, EuclideanSpace 𝕜 (Fin n) →L[𝕜] EuclideanSpace 𝕜 (Fin n)) ∞ π ∧
@@ -101,9 +110,10 @@ attribute [local instance] NormedAddCommGroup.toSeminormedAddCommGroup
 attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContinuousStar
 
 variable (𝕜 : Type*) [RCLike 𝕜] in
-/-- **Smooth faithful embedding of a compact Lie group into a matrix unitary group.** Every compact
+/-- *Smooth faithful embedding of a compact Lie group into a matrix unitary group.* Every compact
 finite-dimensional real Lie group embeds via a smooth injective monoid morphism (which is also a
-closed topological embedding) into `unitarySubgroup (GL (Fin n) 𝕜)`. -/
+closed topological embedding) into
+$`\operatorname{unitarySubgroup}(\operatorname{GL}(\operatorname{Fin}(n), \Bbbk))`. -/
 theorem exists_injective_contMDiffMonoidMorphism_matrixUnitarySubgroup :
     ∃ (n : ℕ) (f : ContMDiffMonoidMorphism I
         𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix (Fin n) (Fin n) 𝕜))
@@ -141,8 +151,8 @@ section Characterization
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [T1Space G]
 
-/-- **Every compact Hausdorff group with no small subgroups carries a smooth finite-dimensional
-real Lie-group structure.** -/
+/-- *Every compact Hausdorff group with no small subgroups carries a smooth finite-dimensional
+real Lie-group structure.* -/
 theorem HasNoSmallSubgroups.exists_lieGroup (hG : HasNoSmallSubgroups G) :
     ∃ (d : ℕ) (atlas : ChartedSpace (EuclideanSpace ℝ (Fin d)) G),
       letI := atlas
@@ -186,8 +196,8 @@ theorem HasNoSmallSubgroups.exists_lieGroup (hG : HasNoSmallSubgroups G) :
     e.toHomeomorph.pullbackChartedSpace (H := EuclideanSpace ℝ (Fin (Module.finrank ℝ L))),
     e.lieGroup_pullbackChartedSpace⟩
 
-/-- **A compact Hausdorff group has no small subgroups if and only if it carries a smooth
-finite-dimensional real Lie-group structure.** -/
+/-- *A compact Hausdorff group has no small subgroups if and only if it carries a smooth
+finite-dimensional real Lie-group structure.* -/
 theorem hasNoSmallSubgroups_iff_exists_lieGroup :
     HasNoSmallSubgroups G ↔
       ∃ (d : ℕ) (atlas : ChartedSpace (EuclideanSpace ℝ (Fin d)) G),
@@ -198,11 +208,14 @@ theorem hasNoSmallSubgroups_iff_exists_lieGroup :
     let _ := hlie
     exact hasNoSmallSubgroups_of_lieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin d))⟩
 
-/-- **Equivalent characterizations of compact Lie groups among compact Hausdorff groups:**
-1. `G` has no small subgroups (`TauCeti.HasNoSmallSubgroups G`);
-2. `G` admits a faithful continuous complex unitary representation on `EuclideanSpace ℂ (Fin n)`;
-3. `G` admits a faithful continuous real orthogonal representation on `EuclideanSpace ℝ (Fin n)`;
-4. `G` carries a smooth `LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ G` structure. -/
+/-- *Equivalent characterizations of compact Lie groups among compact Hausdorff groups:*
+1. {lean}`G` has no small subgroups ({lean}`TauCeti.HasNoSmallSubgroups G`);
+2. {lean}`G` admits a faithful continuous complex unitary representation on
+   {forward_lean}`EuclideanSpace ℂ (Fin n)`;
+3. {lean}`G` admits a faithful continuous real orthogonal representation on
+   {forward_lean}`EuclideanSpace ℝ (Fin n)`;
+4. {lean}`G` carries a smooth {name}`LieGroup` structure modelled on
+   $`\mathbb{R}^d` ({name}`EuclideanSpace`). -/
 theorem tfae_hasNoSmallSubgroups_compact :
     List.TFAE
       [HasNoSmallSubgroups G,

@@ -9,50 +9,54 @@ public import TauCeti.Geometry.Lie.Functor
 public import TauCeti.Geometry.Lie.Exponential.Units.Compatibility
 public import TauCeti.Geometry.Lie.Subgroup.Embedded
 import TauCeti.Geometry.Lie.Exponential.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of an embedded subgroup
 
 The differential of the inclusion of a finite-dimensional embedded Lie subgroup is an injective
-Lie-algebra homomorphism whose range is `TauCeti.Lie.lieSubalgebraOfSubgroup K`. It identifies
-the subgroup's native Lie algebra, formed from its own left-invariant derivations, with the
-one-parameter-subgroup description inside the ambient Lie algebra. This identification is
+Lie-algebra homomorphism whose range is {name}`TauCeti.Lie.lieSubalgebraOfSubgroup` $`K`. It
+identifies the subgroup's native Lie algebra, formed from its own left-invariant derivations, with
+the one-parameter-subgroup description inside the ambient Lie algebra. This identification is
 independent of the choice of finite-dimensional model for the subgroup.
 
 ## Main results
 
-* `TauCeti.Lie.range_lieMap_le_lieSubalgebraOfSubgroup`: a smooth homomorphism whose image lies in
-  a subgroup has Lie-map range in that subgroup's ambient Lie algebra.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.lieMapSubtypeVal`: the Lie map induced by inclusion.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.coe_lieExp_smul`: the subgroup exponential, coerced to an
-  ambient algebra, is its Banach-algebra exponential.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.injective_lieMapSubtypeVal`: this Lie map is injective.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.range_lieMapSubtypeVal_le`: its range lies in
-  `lieSubalgebraOfSubgroup K`.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.range_lieMapSubtypeVal_eq`: its range equals the
+* {forward}`TauCeti.Lie.range_lieMap_le_lieSubalgebraOfSubgroup`: a smooth homomorphism whose image
+  lies in a subgroup has Lie-map range in that subgroup's ambient Lie algebra.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.lieMapSubtypeVal`: the Lie map induced by inclusion.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.coe_lieExp_smul`: the subgroup exponential, coerced
+  to an ambient algebra, is its Banach-algebra exponential.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.injective_lieMapSubtypeVal`: this Lie map is
+  injective.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.range_lieMapSubtypeVal_le`: its range lies in
+  $`\operatorname{lieSubalgebraOfSubgroup}(K)`.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.range_lieMapSubtypeVal_eq`: its range equals the
   ambient subgroup Lie algebra for every finite-dimensional subgroup model.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.range_groupLieAlgebraMap_subtype`: equivalently, the
-  differential at `1` of the inclusion, on tangent Lie algebras, has range the image of that
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.range_groupLieAlgebraMap_subtype`: equivalently, the
+  differential at $`1` of the inclusion, on tangent Lie algebras, has range the image of that
   subalgebra under evaluation at the identity.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.range_groupLieAlgebraMap_subtype_eq_map`: the same range
-  as the image of a submodule under a linear equivalence.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.mem_range_groupLieAlgebraMap_subtype_iff`: that range
-  consists of the `ξ` whose one-parameter subgroup `t ↦ exp (t ξ)` lies in `K`.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.lieEquivLieSubalgebraOfSubgroup`: the inclusion differential
-  is a Lie equivalence onto that subalgebra.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.lieEquivLieSubalgebraOfSubgroup_apply`: the equivalence is
-  the inclusion differential on underlying elements.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.finrank_eq_finrank_lieSubalgebraOfSubgroup`: the model
-  space of the subgroup has the dimension of that subalgebra.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.exists_continuousLinearEquiv_comp_groupLieAlgebraMap`:
-  a bilinear form separating on the subgroup Lie algebra identifies it with the continuous
-  dual of the subgroup model.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.range_groupLieAlgebraMap_subtype_eq_map`: the same
+  range as the image of a submodule under a linear equivalence.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.mem_range_groupLieAlgebraMap_subtype_iff`: that
+  range consists of the $`\xi` whose one-parameter subgroup $`t \mapsto \exp(t \xi)` lies in $`K`.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.lieEquivLieSubalgebraOfSubgroup`: the inclusion
+  differential is a Lie equivalence onto that subalgebra.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.lieEquivLieSubalgebraOfSubgroup_apply`: the
+  equivalence is the inclusion differential on underlying elements.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.finrank_eq_finrank_lieSubalgebraOfSubgroup`: the
+  model space of the subgroup has the dimension of that subalgebra.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.exists_continuousLinearEquiv_comp_groupLieAlgebraMap`:
+  a bilinear form separating on the subgroup Lie algebra identifies it with the continuous dual of
+  the subgroup model.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 8.46, Proposition 20.3, and Theorem 20.12.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section
@@ -124,7 +128,7 @@ theorem subtypeVal_apply (d : EmbeddedLieSubgroupData I K E') (k : K) :
   rfl
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [LieGroup I ∞ G] [T2Space G] in
-/-- The smooth inclusion of an embedded Lie subgroup is the subgroup inclusion `K.subtype`. -/
+/-- The smooth inclusion of an embedded Lie subgroup is the subgroup inclusion {lean}`K.subtype`. -/
 @[simp]
 theorem toMonoidHom_subtypeVal (d : EmbeddedLieSubgroupData I K E') :
     let _ : ChartedSpace E' K := d.chartedSpace
@@ -154,7 +158,7 @@ theorem lieMapSubtypeVal_apply (d : EmbeddedLieSubgroupData I K E') :
   rfl
 
 /-- The inclusion of an embedded Lie subgroup intertwines the exponentials: the ambient exponential
-of `dι Z` is the subgroup exponential of `Z`. -/
+of $`d\iota(Z)` is the subgroup exponential of {lean}`Z`. -/
 theorem lieExp_lieMapSubtypeVal (d : EmbeddedLieSubgroupData I K E') :
     let _ : ChartedSpace E' K := d.chartedSpace
     let _ : LieGroup 𝓘(ℝ, E') ∞ K := d.lieGroup
@@ -284,10 +288,11 @@ theorem range_lieMapSubtypeVal_eq :
     _ = d.subtypeVal (χ t) := congrArg d.subtypeVal (DFunLike.congr_fun hY t)
     _ = oneParameterSubgroup X t := (d.subtypeVal_apply (χ t)).trans (hχcoe t)
 
-/-- **The image of the differential of an embedded subgroup inclusion.** The differential at `1`
-of the inclusion `K → G`, as a map of tangent Lie algebras, has as its range the Lie algebra
-`TauCeti.Lie.lieSubalgebraOfSubgroup K`, transported from left-invariant derivations to `𝔤` by
-evaluation at the identity. This holds for every finite-dimensional model of `K`. -/
+/-- *The image of the differential of an embedded subgroup inclusion.* The differential at $`1` of
+the inclusion $`K \to G`, as a map of tangent Lie algebras, has as its range the Lie algebra
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup` $`K`, transported from left-invariant derivations to
+$`\mathfrak{g}` by evaluation at the identity. This holds for every finite-dimensional model of
+{lean}`K`. -/
 theorem range_groupLieAlgebraMap_subtype :
     let _ : ChartedSpace E' K := d.chartedSpace
     (K.subtype.groupLieAlgebraMap 𝓘(ℝ, E') I).range =
@@ -317,12 +322,12 @@ theorem range_groupLieAlgebraMap_subtype :
     exact ⟨eK Y, by
       rw [LieEquiv.coe_toLieHom, ← hι, e.apply_symm_apply, ContinuousLinearMap.coe_coe]⟩
 
-/-- **The image of the differential of an embedded subgroup inclusion, as a submodule.** The
-linear map underlying the differential at `1` of the inclusion `K → G` has as its range the image
-of `TauCeti.Lie.lieSubalgebraOfSubgroup K`, as a submodule, under the linear equivalence given by
-evaluation at the identity. This is
-`TauCeti.Lie.EmbeddedLieSubgroupData.range_groupLieAlgebraMap_subtype` stated with
-`Submodule.map` instead of `LieSubalgebra.map`. -/
+/-- *The image of the differential of an embedded subgroup inclusion, as a submodule.* The linear
+map underlying the differential at $`1` of the inclusion $`K \to G` has as its range the image of
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup` $`K`, as a submodule, under the linear equivalence given
+by evaluation at the identity. This is
+{name}`TauCeti.Lie.EmbeddedLieSubgroupData.range_groupLieAlgebraMap_subtype` stated with
+{name}`Submodule.map` instead of {name}`LieSubalgebra.map`. -/
 theorem range_groupLieAlgebraMap_subtype_eq_map :
     let _ : ChartedSpace E' K := d.chartedSpace
     LinearMap.range (K.subtype.groupLieAlgebraMap 𝓘(ℝ, E') I).toLinearMap =
@@ -339,9 +344,10 @@ theorem range_groupLieAlgebraMap_subtype_eq_map :
     LieEquiv.coe_toLieHom, LinearEquiv.coe_toLinearMap, LieEquiv.coe_toLinearEquiv] using hξ
 
 omit [FiniteDimensional ℝ E'] [T2Space G] in
-/-- **The Lie algebra of an embedded Lie subgroup is its exponential Lie algebra.** For any
-embedded Lie subgroup structure `d` on `K`, the differential at `1` of the inclusion `K → G` has
-as its range the `ξ ∈ 𝔤` whose one-parameter subgroup `t ↦ exp (t ξ)` lies in `K`. -/
+/-- *The Lie algebra of an embedded Lie subgroup is its exponential Lie algebra.* For any embedded
+Lie subgroup structure {lean}`d` on {lean}`K`, the differential at $`1` of the inclusion $`K \to G`
+has as its range the $`\xi \in \mathfrak{g}` whose one-parameter subgroup $`t \mapsto \exp(t \xi)`
+lies in {lean}`K`. -/
 theorem mem_range_groupLieAlgebraMap_subtype_iff {ξ : GroupLieAlgebra I G} :
     letI := d.chartedSpace
     haveI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -396,9 +402,9 @@ theorem lieEquivLieSubalgebraOfSubgroup_apply :
     LieHom.equivRangeOfInjective_apply, LieEquiv.ofEq_apply]
 
 include d in
-/-- **The dimension of an embedded Lie subgroup is that of its Lie algebra.** The model vector
-space of any finite-dimensional embedded-Lie-subgroup structure on `K` has the dimension of the
-ambient Lie subalgebra `TauCeti.Lie.lieSubalgebraOfSubgroup K`. -/
+/-- *The dimension of an embedded Lie subgroup is that of its Lie algebra.* The model vector space
+of any finite-dimensional embedded-Lie-subgroup structure on {lean}`K` has the dimension of the
+ambient Lie subalgebra {name}`TauCeti.Lie.lieSubalgebraOfSubgroup` $`K`. -/
 theorem finrank_eq_finrank_lieSubalgebraOfSubgroup :
     Module.finrank ℝ E' = Module.finrank ℝ (lieSubalgebraOfSubgroup (I := I) K) := by
   let _ : ChartedSpace E' K := d.chartedSpace
@@ -408,10 +414,10 @@ theorem finrank_eq_finrank_lieSubalgebraOfSubgroup :
   exact d.lieEquivLieSubalgebraOfSubgroup.toLinearEquiv.finrank_eq
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Duality via the inclusion differential.** Let `t` be the Lie algebra of an embedded
-subgroup `K` and let `B` be a bilinear form separating on `t`. Then `p ↦ (B p) ∘ dι`, with
-`dι` the differential of the inclusion, identifies `t` with the continuous dual of the
-model space of `K`. -/
+/-- *Duality via the inclusion differential.* Let {lean}`t` be the Lie algebra of an embedded
+subgroup {lean}`K` and let {lean}`B` be a bilinear form separating on {lean}`t`. Then
+$`p \mapsto B(p) \circ d\iota`, with $`d\iota` the differential of the inclusion, identifies
+{lean}`t` with the continuous dual of the model space of {lean}`K`. -/
 theorem exists_continuousLinearEquiv_comp_groupLieAlgebraMap
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)} {t : Submodule ℝ (GroupLieAlgebra I G)}
     (ht : t = (lieSubalgebraOfSubgroup (I := I) K).toSubmodule.map

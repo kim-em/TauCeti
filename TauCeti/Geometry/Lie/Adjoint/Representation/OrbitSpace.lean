@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 public import TauCeti.RepresentationTheory.OrbitSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint orbit space
 
-The adjoint orbit space `𝔤 / Ad G` of a Lie group `G` is the quotient of its Lie algebra by
-`Representation.orbitRel` of the adjoint representation, with the quotient topology. This file
-records that it is Hausdorff when `G` is compact, as the orbit space of a jointly continuous action
-of a compact group on a Hausdorff space (`Representation.t2Space_quotient_orbitRel`).
+The adjoint orbit space $`\mathfrak{g} / \operatorname{Ad} G` of a Lie group $`G` is the quotient of
+its Lie algebra by {name}`Representation.orbitRel` of the adjoint representation, with the quotient
+topology. This file records that it is Hausdorff when $`G` is compact, as the orbit space of a
+jointly continuous action of a compact group on a Hausdorff space
+({name}`Representation.t2Space_quotient_orbitRel`).
 
 ## Main results
 
-* `TauCeti.Lie.t2Space_quotient_orbitRel_continuousAdjointRepresentation`: the adjoint orbit
-  space of a compact Lie group is Hausdorff.
+* {forward}`TauCeti.Lie.t2Space_quotient_orbitRel_continuousAdjointRepresentation`: the adjoint
+  orbit space of a compact Lie group is Hausdorff.
 -/
 
 public section
@@ -36,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **The adjoint orbit space of a compact Lie group is Hausdorff.** -/
+/-- *The adjoint orbit space of a compact Lie group is Hausdorff.* -/
 instance t2Space_quotient_orbitRel_continuousAdjointRepresentation :
     T2Space
       (Quotient (continuousAdjointRepresentation (I := I) (G := G)).toRepresentation.orbitRel) :=

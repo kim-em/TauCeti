@@ -10,21 +10,26 @@ public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Quotient
 public import TauCeti.Geometry.Lie.Subgroup.Stabilizer
 
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropy algebras of actions of compact commutative Lie groups are rational
 
-Let a compact commutative Lie group `G` act smoothly on a manifold `M`, and let `i : N →+ 𝔤` be an
-integral lattice with `exp (2π ξ) = 1` for `ξ ∈ i(N)`. The stabilizer `G_x` of a point `x` is a
-compact commutative Lie group with Lie algebra the isotropy algebra `𝔤_x`
-(`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer`), so `𝔤_x` is spanned by the period vectors of
-`G` it contains (`TauCeti.Lie.EmbeddedLieSubgroupData.span_periodLattice_inf`). As `i(N)` has finite
-index in the period lattice, `𝔤_x` is spanned by the lattice vectors `i n` it contains.
+Let a compact commutative Lie group $`G` act smoothly on a manifold $`M`, and let an additive group
+homomorphism $`i` from $`N` to $`\mathfrak{g}` be an integral lattice with $`\exp(2\pi \xi) = 1` for
+$`\xi \in i(N)`. The stabilizer $`G_x` of a point $`x` is a compact commutative Lie group with Lie
+algebra the isotropy algebra $`\mathfrak{g}_x`
+({name}`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer`), so $`\mathfrak{g}_x` is spanned by the
+period vectors of $`G` it contains
+({name}`TauCeti.Lie.EmbeddedLieSubgroupData.span_periodLattice_inf`). As $`i(N)` has finite index in
+the period lattice, $`\mathfrak{g}_x` is spanned by the lattice vectors $`i(n)` it contains.
 
 ## Main results
 
-* `TauCeti.Lie.isotropy_fundamental_le_span_image`: the isotropy algebras of a smooth action of a
-  compact commutative Lie group are spanned by the lattice vectors they contain.
+* {forward}`TauCeti.Lie.isotropy_fundamental_le_span_image`: the isotropy algebras of a smooth
+  action of a compact commutative Lie group are spanned by the lattice vectors they contain.
 -/
 
 public section
@@ -46,10 +51,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MulAction G M] [ContMDiffSMul I I' ∞ G M]
   {N : Type*} [AddCommGroup N] {i : N →+ E}
 
-/-- **The isotropy algebras of a torus action are rational.** Let a compact commutative Lie group
-`G` act smoothly on a manifold `M`, and let `i : N →+ 𝔤` be an integral lattice with
-`exp (2π ξ) = 1` for `ξ ∈ i(N)`. Then the isotropy algebra `𝔤_x` of every point `x` is spanned
-by the lattice vectors `i n` that it contains. -/
+/-- *The isotropy algebras of a torus action are rational.* Let a compact commutative Lie group
+{lean}`G` act smoothly on a manifold {lean}`M`, and let an additive group homomorphism $`i` from
+$`N` to $`\mathfrak{g}` be an integral lattice with $`\exp(2\pi \xi) = 1` for $`\xi \in i(N)`. Then
+the isotropy algebra $`\mathfrak{g}_x` of every point {lean}`x` is spanned by the lattice vectors
+$`i(n)` that it contains. -/
 theorem isotropy_fundamental_le_span_image [T2Space G] (hi : Toric.IsIntegralLattice i)
     (hint : ∀ n, mulInvariantExp (I := I) (G := G) ((2 * π) • i n) = 1) (x : M) :
     ((InfinitesimalAction.fundamental I G I' M).isotropy x).toSubmodule ≤

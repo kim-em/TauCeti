@@ -10,6 +10,8 @@ import TauCeti.Analysis.Normed.Algebra.BCH.Local
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Normed.Group.Quotient
 
+set_option doc.verso true
+
 /-!
 # A common domain for logarithms of products
 
@@ -129,7 +131,7 @@ variable {R E : Type*} [NormedRing R] [NormedAlgebra ℝ R]
 
 /-- If the local logarithm of the product of exponentials is Lipschitz on a ball,
 bounded linear changes of coordinates give a norm bound and a Lipschitz bound
-for the first coordinate. The common constant is `N * (L * N)`. -/
+for the first coordinate. The common constant is $`N \cdot (L \cdot N)`. -/
 theorem log_exp_mul_exp_projection_bounds
     {B : E →L[ℝ] R} {P : R →L[ℝ] E}
     {N L : ℝ≥0} {r d : ℝ} (hr : 0 ≤ r) (hb : ‖B‖ ≤ N) (hp : ‖P‖ ≤ N)

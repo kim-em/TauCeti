@@ -8,30 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stone–Weierstrass approximation by smooth functions
 
-Let `M` and `N` be Hausdorff σ-compact manifolds without boundary, modelled on finite-dimensional
+Let $`M` and $`N` be Hausdorff σ-compact manifolds without boundary, modelled on finite-dimensional
 real normed spaces. This file shows:
 
-* **Smooth functions separate points**: for `x ≠ y` in `M` there is a smooth complex-valued
-  function `f` with `f x ≠ f y` (`TauCeti.exists_contMDiffMap_apply_ne`), by the smooth Urysohn
-  lemma `exists_contMDiffMap_zero_one_of_isClosed`.
-* **Smooth separable functions are uniformly dense** on `M × N` when `M` and `N` are compact:
-  every continuous `k : M × N → ℂ` is, within any `ε > 0` at every point, a finite sum
-  `∑ᵢ fᵢ(x) gᵢ(y)` of products of smooth functions `fᵢ` on `M` and `gᵢ` on `N`
-  (`TauCeti.exists_forall_norm_sub_sum_mul_lt`). The linear span of these products is a star
-  subalgebra of `C(M × N, ℂ)` separating points, so the Stone–Weierstrass theorem
-  (`ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`) makes it dense.
+* *Smooth functions separate points*: for $`x \ne y` in $`M` there is a smooth complex-valued
+  function $`f` with $`f x \ne f y` ({forward}`TauCeti.exists_contMDiffMap_apply_ne`), by the smooth
+  Urysohn lemma {name}`exists_contMDiffMap_zero_one_of_isClosed`.
+* *Smooth separable functions are uniformly dense* on $`M \times N` when $`M` and $`N` are compact:
+  every continuous $`k : M \times N \to \mathbb{C}` is, within any $`\varepsilon > 0` at every
+  point, a finite sum $`\sum_i f_i(x) g_i(y)` of products of smooth functions $`f_i` on $`M` and
+  $`g_i` on $`N` ({forward}`TauCeti.exists_forall_norm_sub_sum_mul_lt`). The linear span of these
+  products is a star subalgebra of $`C(M \times N, \mathbb{C})` separating points, so the
+  Stone–Weierstrass theorem
+  ({name}`ContinuousMap.starSubalgebra_topologicalClosure_eq_top_of_separatesPoints`) makes it
+  dense.
 
-For integral kernels `k` on `M × M`, the second statement splits the integral operator of `k`
-into an operator of finite rank, with smooth range and smooth coefficient functionals, and the
+For integral kernels $`k` on $`M \times M`, the second statement splits the integral operator of
+$`k` into an operator of finite rank, with smooth range and smooth coefficient functionals, and the
 integral operator of a uniformly small kernel.
 
 ## References
 
-* M. H. Stone, *The generalized Weierstrass approximation theorem*, Math. Mag. 21 (1948),
+* M. H. Stone, _The generalized Weierstrass approximation theorem_, Math. Mag. 21 (1948),
   167–184, 237–254.
 -/
 
@@ -51,8 +56,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- **Smooth functions separate points.** On a Hausdorff σ-compact manifold modelled on a
-finite-dimensional space, two distinct points `x` and `y` are separated by a smooth
+/-- *Smooth functions separate points.* On a Hausdorff σ-compact manifold modelled on a
+finite-dimensional space, two distinct points {lean}`x` and {lean}`y` are separated by a smooth
 complex-valued function. -/
 theorem exists_contMDiffMap_apply_ne [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
     [SigmaCompactSpace M] {x y : M} (h : x ≠ y) :
@@ -63,8 +68,8 @@ theorem exists_contMDiffMap_apply_ne [FiniteDimensional ℝ E] [IsManifold I ∞
   simp [hfx (mem_singleton x), hfy (mem_singleton y)]
 
 variable (I J M N) in
-/-- The continuous functions `(x, y) ↦ f x * g y` on `M × N`, for smooth complex-valued `f` on
-`M` and `g` on `N`. -/
+/-- The continuous functions $`(x, y) \mapsto f(x) g(y)` on $`M \times N`, for smooth complex-valued
+$`f` on {lean}`M` and $`g` on {lean}`N`. -/
 private def smoothProducts : Set C(M × N, ℂ) :=
   {k | ∃ (f : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (g : C^∞⟮J, N; 𝓘(ℝ, ℂ), ℂ⟯), ∀ p, k p = f p.1 * g p.2}
 
@@ -84,8 +89,8 @@ private theorem star_mem_smoothProducts {k : C(M × N, ℂ)} (hk : k ∈ smoothP
   simp [hfg]
 
 variable (I J M N) in
-/-- The linear span of the smooth products `(x, y) ↦ f x * g y`, as a star subalgebra of
-`C(M × N, ℂ)`. -/
+/-- The linear span of the smooth products $`(x, y) \mapsto f(x) g(y)`, as a star subalgebra of
+$`C(M \times N, \mathbb{C})`. -/
 private def smoothProductsSpan : StarSubalgebra ℂ C(M × N, ℂ) where
   carrier := Submodule.span ℂ (smoothProducts I M J N)
   add_mem' := add_mem
@@ -125,11 +130,11 @@ private theorem smoothProductsSpan_separatesPoints [FiniteDimensional ℝ E] [Is
     let k : C(M × N, ℂ) := ⟨fun p ↦ f p.1, f.contMDiff.continuous.comp continuous_fst⟩
     exact ⟨k, hmem k ⟨f, 1, fun p ↦ by simp [k]⟩, hf⟩
 
-/-- **Stone–Weierstrass for smooth separable functions.** On the product of two compact Hausdorff
-manifolds modelled on finite-dimensional spaces, every continuous function `k : M × N → ℂ` is
-uniformly approximated by finite sums `∑ᵢ fᵢ(x) gᵢ(y)` of products of smooth complex-valued
-functions: for every `ε > 0` there are such `fᵢ` and `gᵢ` with
-`‖k (x, y) - ∑ᵢ fᵢ(x) gᵢ(y)‖ < ε` at every point. -/
+/-- *Stone–Weierstrass for smooth separable functions.* On the product of two compact Hausdorff
+manifolds modelled on finite-dimensional spaces, every continuous function
+$`k : M \times N \to \mathbb{C}` is uniformly approximated by finite sums $`\sum_i f_i(x) g_i(y)` of
+products of smooth complex-valued functions: for every $`\varepsilon > 0` there are such $`f_i` and
+$`g_i` with $`\|k(x, y) - \sum_i f_i(x) g_i(y)\| < \varepsilon` at every point. -/
 theorem exists_forall_norm_sub_sum_mul_lt [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
     [CompactSpace M] [FiniteDimensional ℝ E'] [IsManifold J ∞ N] [T2Space N] [CompactSpace N]
     {k : M × N → ℂ} (hk : Continuous k) {ε : ℝ} (hε : 0 < ε) :

@@ -10,20 +10,24 @@ public import TauCeti.Geometry.Lie.Exponential.OneParameter
 import Mathlib.Analysis.Complex.CoveringMap
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous one-parameter subgroups of the complex units
 
-Every continuous homomorphism from the additive real line to `ℂˣ` is an exponential
-`t ↦ exp (t * s)` for a unique `s : ℂ`, without any differentiability hypothesis. This is the
-automatic-smoothness statement for the one-parameter subgroups of `ℂˣ`: the restriction of a
-continuous character of `ℝˣ` or `ℂˣ` to a one-parameter subgroup, such as the positive reals or
-the unit circle, is recorded by a single complex parameter.
+Every continuous homomorphism from the additive real line to $`\mathbb{C}^x` is an exponential
+$`t \mapsto \exp (t \cdot s)` for a unique $`s : \mathbb{C}`, without any differentiability
+hypothesis. This is the automatic-smoothness statement for the one-parameter subgroups of
+$`\mathbb{C}^x`: the restriction of a continuous character of $`\mathbb{R}^x` or $`\mathbb{C}^x` to
+a one-parameter subgroup, such as the positive reals or the unit circle, is recorded by a single
+complex parameter.
 
 ## Main results
 
-* `TauCeti.existsUnique_eq_expUnitHom_complex`: continuous homomorphisms `ℝ → ℂˣ` are
-  exponentials.
+* {forward}`TauCeti.existsUnique_eq_expUnitHom_complex`: continuous homomorphisms
+  $`\mathbb{R} \to \mathbb{C}^x` are exponentials.
 -/
 
 public section
@@ -33,9 +37,10 @@ namespace TauCeti
 
 open Complex
 
-/-- **Continuous homomorphisms `ℝ → ℂˣ` are exponentials.** Every continuous homomorphism from
-the additive real line to `ℂˣ` is `t ↦ exp (t * s)` for a unique `s : ℂ`. Unlike
-`existsUnique_eq_expUnitHom`, no differentiability is assumed. -/
+/-- *Continuous homomorphisms $`\mathbb{R} \to \mathbb{C}^x` are exponentials.* Every continuous
+homomorphism from the additive real line to $`\mathbb{C}^x` is $`t \mapsto \exp (t \cdot s)` for a
+unique $`s : \mathbb{C}`. Unlike {name}`existsUnique_eq_expUnitHom`, no differentiability is
+assumed. -/
 theorem existsUnique_eq_expUnitHom_complex (φ : Multiplicative ℝ →ₜ* ℂˣ) :
     ∃! s : ℂ, φ = expUnitHom s := by
   refine existsUnique_of_exists_of_unique ?_ fun s t hs ht ↦ expUnitHom_injective (hs ▸ ht)

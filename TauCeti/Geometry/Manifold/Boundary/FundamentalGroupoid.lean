@@ -8,58 +8,62 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.Geometry.Manifold.Boundary.Invariance
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental groupoid of the interior of a manifold with corners
 
-Let `M` be a Hausdorff charted space modelled with corners, through `I`, on a finite-dimensional
+Let $`M` be a Hausdorff charted space modelled with corners, through $`I`, on a finite-dimensional
 real normed space: for instance a topological manifold with boundary (the half-space model
-`𝓡∂ n`) or with corners. This file proves that the inclusion of the interior `I.interior M` induces
-an equivalence of fundamental groupoids
-(`ModelWithCorners.isEquivalence_fundamentalGroupoidMap_subtypeVal_interior`). Neither compactness
-of `M` nor of its boundary, nor a collar, nor any smoothness is assumed. So every local system on
-the interior, a functor out of its fundamental groupoid, extends to `M`, uniquely up to
-isomorphism, by composing with an inverse equivalence; for instance the orientation local system of
-the interior of a manifold with boundary extends to the whole manifold.
+$`\mathcal{R}\partial n`) or with corners. This file proves that the inclusion of the interior
+{name}`ModelWithCorners.interior` of $`M` with respect to $`I` induces an equivalence of fundamental
+groupoids ({forward}`ModelWithCorners.isEquivalence_fundamentalGroupoidMap_subtypeVal_interior`).
+Neither compactness of $`M` nor of its boundary, nor a collar, nor any smoothness is assumed. So
+every local system on the interior, a functor out of its fundamental groupoid, extends to $`M`,
+uniquely up to isomorphism, by composing with an inverse equivalence; for instance the orientation
+local system of the interior of a manifold with boundary extends to the whole manifold.
 
-For the half-space model `𝓡∂ (n + 1)` with compact boundary, the stronger statement that the
-inclusion of the interior is a homotopy equivalence is `TauCeti.interiorHomotopyEquiv`, proved with
-a collar.
+For the half-space model $`\mathcal{R}\partial (n + 1)` with compact boundary, the stronger
+statement that the inclusion of the interior is a homotopy equivalence is
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.Collar.Interior")}`TauCeti.interiorHomotopyEquiv`,
+proved with a collar.
 
 ## Main results
 
-* `ModelWithCorners.exists_homotopyRel_id_mapsTo_interior`: for a compact set `K` and a closed set
-  `A` of interior points, a homotopy from the identity of `M`, fixed on `A` and through maps
-  preserving the interior, to a map sending `K` into the interior.
-* `ModelWithCorners.exists_mem_interior_joined`: every point is joined by a path to an interior
-  point.
-* `ModelWithCorners.exists_homotopic_map_subtypeVal_interior`: every path of `M` between interior
-  points is homotopic, with fixed endpoints, to a path in the interior.
-* `ModelWithCorners.homotopic_map_subtypeVal_interior_iff`: two paths in the interior are
-  homotopic in the interior if and only if they are homotopic in `M`.
-* `ModelWithCorners.isEquivalence_fundamentalGroupoidMap_subtypeVal_interior`: the inclusion of the
-  interior is an equivalence of fundamental groupoids.
+* {forward}`ModelWithCorners.exists_homotopyRel_id_mapsTo_interior`: for a compact set $`K` and a
+  closed set $`A` of interior points, a homotopy from the identity of $`M`, fixed on $`A` and
+  through maps preserving the interior, to a map sending $`K` into the interior.
+* {forward}`ModelWithCorners.exists_mem_interior_joined`: every point is joined by a path to an
+  interior point.
+* {forward}`ModelWithCorners.exists_homotopic_map_subtypeVal_interior`: every path of $`M` between
+  interior points is homotopic, with fixed endpoints, to a path in the interior.
+* {forward}`ModelWithCorners.homotopic_map_subtypeVal_interior_iff`: two paths in the interior are
+  homotopic in the interior if and only if they are homotopic in $`M`.
+* {forward}`ModelWithCorners.isEquivalence_fundamentalGroupoidMap_subtypeVal_interior`: the
+  inclusion of the interior is an equivalence of fundamental groupoids.
 
 ## Main definitions
 
-* `ModelWithCorners.interiorFundamentalGroupoidEquivalence`: this equivalence, bundled.
+* {forward}`ModelWithCorners.interiorFundamentalGroupoidEquivalence`: this equivalence, bundled.
 
 ## Proof
 
-In the extended chart `e` at a point `x`, a point `z` of the range of `I` close to `e x` is moved
-along the segment towards a point `c` of the interior of the range near `e x`, by the fraction
-`t * max 0 (1 - dist z (e x) / r)` of the way at time `t`. Since the range of `I` is convex, every
-point moved by a positive fraction lands in the interior of the range
-(`Convex.add_smul_sub_mem_interior`), and since the closed ball is convex the moved points stay in
-a closed ball inside the chart target. By the topological invariance of the boundary
-(`ModelWithCorners.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional`) this
-moves every point near `x` into the interior of `M` and keeps interior points in the interior.
-Extended by the identity outside the compact image of the closed ball, it is a homotopy of `M`
-from the identity, fixed off a prescribed neighbourhood of `x`. Composing finitely many of these
-pushes, at boundary points whose neighbourhoods cover the boundary part of a compact set, pushes
-that set into the interior. Applied to the image of a point, of a path between interior points,
-and of a path homotopy between paths in the interior, this gives essential surjectivity, fullness
-and faithfulness.
+In the extended chart $`e` at a point $`x`, a point $`z` of the range of $`I` close to $`e(x)` is
+moved along the segment towards a point $`c` of the interior of the range near $`e(x)`, by the
+fraction $`t \cdot \max(0, 1 - \operatorname{dist}(z, e(x)) / r)` of the way at time $`t`. Since the
+range of $`I` is convex, every point moved by a positive fraction lands in the interior of the range
+({name}`Convex.add_smul_sub_mem_interior`), and since the closed ball is convex the moved points
+stay in a closed ball inside the chart target. By the topological invariance of the boundary
+({name}`ModelWithCorners.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional`) this
+moves every point near $`x` into the interior of $`M` and keeps interior points in the interior.
+Extended by the identity outside the compact image of the closed ball, it is a homotopy of $`M` from
+the identity, fixed off a prescribed neighbourhood of $`x`. Composing finitely many of these pushes,
+at boundary points whose neighbourhoods cover the boundary part of a compact set, pushes that set
+into the interior. Applied to the image of a point, of a path between interior points, and of a path
+homotopy between paths in the interior, this gives essential surjectivity, fullness and
+faithfulness.
 -/
 
 public section
@@ -74,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 /-! ### Pushing a neighbourhood of a point into the interior, in one chart -/
 
-/-- The fraction of the way towards the target point by which `z` is pushed: `1` at `p`, decaying
-linearly to `0` at distance `r` from `p`. -/
+/-- The fraction of the way towards the target point by which {lean}`z` is pushed: $`1` at
+{lean}`p`, decaying linearly to $`0` at distance {lean}`r` from {lean}`p`. -/
 private noncomputable def pushWeight (p : E) (r : ℝ) (z : E) : ℝ :=
   max 0 (1 - dist z p / r)
 
@@ -105,8 +109,8 @@ private theorem mul_pushWeight_mem_Icc {r : ℝ} (hr : 0 < r) (p z : E) {t : ℝ
 
 variable [NormedSpace ℝ E]
 
-/-- The point `z` pushed at time `t` towards `c`, by the fraction `t * pushWeight p r z` of the
-way. -/
+/-- The point {lean}`z` pushed at time {lean}`t` towards {lean}`c`, by the fraction
+{lean}`t * pushWeight p r z` of the way. -/
 private noncomputable def pushModel (p c : E) (r t : ℝ) (z : E) : E :=
   z + (t * pushWeight p r z) • (c - z)
 
@@ -130,8 +134,8 @@ private theorem pushModel_mem_of_convex {r : ℝ} (hr : 0 < r) {p c z : E} {s : 
 
 variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 
-/-- A point of the range of `I` pushed towards an interior point of the range stays where it is or
-lands in the interior of the range. -/
+/-- A point of the range of {lean}`I` pushed towards an interior point of the range stays where it
+is or lands in the interior of the range. -/
 private theorem pushModel_eq_or_mem_interior {r : ℝ} (hr : 0 < r) {p c z : E}
     (hz : z ∈ range I) (hc : c ∈ interior (range I)) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     pushModel p c r t z = z ∨ pushModel p c r t z ∈ interior (range I) := by
@@ -141,8 +145,8 @@ private theorem pushModel_eq_or_mem_interior {r : ℝ} (hr : 0 < r) {p c z : E}
   · exact Or.inr (I.convex_range.add_smul_sub_mem_interior hz hc
       ⟨h, (mul_pushWeight_mem_Icc hr p z ht).2⟩)
 
-/-- At time `1`, a point of the range of `I` at distance less than `r` from `p` is pushed into the
-interior of the range. -/
+/-- At time $`1`, a point of the range of {lean}`I` at distance less than {lean}`r` from {lean}`p`
+is pushed into the interior of the range. -/
 private theorem pushModel_one_mem_interior {r : ℝ} (hr : 0 < r) {p c z : E} (hz : z ∈ range I)
     (hc : c ∈ interior (range I)) (hzp : dist z p < r) :
     pushModel p c r 1 z ∈ interior (range I) := by
@@ -153,9 +157,9 @@ private theorem pushModel_one_mem_interior {r : ℝ} (hr : 0 < r) {p c z : E} (h
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 open Classical in
-/-- The push of `M` in the extended chart at `x`: a point `y` of the chart source is moved to the
-point of `M` read as `pushModel (e x) c r t (e y)` in the chart `e`, and every other point is
-fixed. -/
+/-- The push of {lean}`M` in the extended chart at {lean}`x`: a point $`y` of the chart source is
+moved to the point of {lean}`M` read as {name}`ModelWithCorners.pushModel` applied to $`e(x)`, $`c`,
+$`r`, $`t` and $`e(y)` in the chart $`e`, and every other point is fixed. -/
 private noncomputable def chartPush (x : M) (c : E) (r : ℝ) (q : unitInterval × M) : M :=
   if q.2 ∈ (extChartAt I x).source then
     (extChartAt I x).symm (pushModel (extChartAt I x x) c r q.1 (extChartAt I x q.2))
@@ -173,9 +177,10 @@ private theorem chartPush_of_notMem {x : M} {c : E} {r : ℝ} {t : unitInterval}
     (hy : y ∉ (extChartAt I x).source) : chartPush I x c r (t, y) = y := by
   simp only [chartPush, hy, ↓reduceIte]
 
-/-- The hypotheses on the data `(c, r)` of a push in the extended chart at `x`, away from a set
-`A`: the closed ball of radius `r` about `e x`, cut down to the range of `I`, lies in the chart
-target and is read outside `A`, and `c` is a point of this ball in the interior of the range. -/
+/-- The hypotheses on the data $`(c, r)` of a push in the extended chart at {lean}`x`, away from a
+set {lean}`A`: the closed ball of radius {lean}`r` about $`e(x)`, cut down to the range of
+{lean}`I`, lies in the chart target and is read outside {lean}`A`, and {lean}`c` is a point of this
+ball in the interior of the range. -/
 private structure IsPushDatum (x : M) (A : Set M) (c : E) (r : ℝ) : Prop where
   radius_pos : 0 < r
   subset_target : closedBall (extChartAt I x x) r ∩ range I ⊆
@@ -200,7 +205,7 @@ private theorem IsPushDatum.pushModel_mem_target {x : M} {A : Set M} {c : E} {r 
     exact (h.subset_target ⟨hball, hrange⟩).1
   · rwa [pushModel_of_le h.radius_pos c t (not_lt.1 hzr)]
 
-/-- The push fixes every point outside the image in `M` of the ball of the push datum. -/
+/-- The push fixes every point outside the image in {lean}`M` of the ball of the push datum. -/
 private theorem IsPushDatum.chartPush_eq_of_notMem {x : M} {A : Set M} {c : E} {r : ℝ}
     (h : IsPushDatum I x A c r) {t : unitInterval} {y : M}
     (hy : y ∉ (extChartAt I x).symm '' (closedBall (extChartAt I x x) r ∩ range I)) :
@@ -276,8 +281,8 @@ private theorem IsPushDatum.chartPush_eq_or_mem_interior [FiniteDimensional ℝ 
       exact hint
   · exact Or.inl (chartPush_of_notMem hys)
 
-/-- At time `1`, the push moves the points read at distance less than `r` from `e x` into the
-interior. -/
+/-- At time $`1`, the push moves the points read at distance less than {lean}`r` from $`e(x)` into
+the interior. -/
 private theorem IsPushDatum.chartPush_one_mem_interior [FiniteDimensional ℝ E] {x : M}
     {A : Set M} {c : E} {r : ℝ} (h : IsPushDatum I x A c r) {y : M}
     (hys : y ∈ (extChartAt I x).source) (hyr : dist (extChartAt I x y) (extChartAt I x x) < r) :
@@ -292,7 +297,7 @@ private theorem IsPushDatum.chartPush_one_mem_interior [FiniteDimensional ℝ E]
     h.target_mem_interior hyr
 
 variable (I) in
-/-- Every point `x` outside a closed set `A` admits a push datum. -/
+/-- Every point {lean}`x` outside a closed set {lean}`A` admits a push datum. -/
 private theorem exists_isPushDatum {A : Set M} (hA : IsClosed A) {x : M} (hx : x ∉ A) :
     ∃ c r, IsPushDatum I x A c r := by
   set e := extChartAt I x
@@ -312,9 +317,10 @@ private theorem exists_isPushDatum {A : Set M} (hA : IsClosed A) {x : M} (hx : x
     exact hcx.le
 
 variable (I) in
-/-- **A push at a point.** Every point `x` outside a closed set `A` has an open neighbourhood `V`
-and a homotopy from the identity of `M`, fixed on `A`, through maps preserving the interior, to a
-map that fixes or moves into the interior each point and moves `V` into the interior. -/
+/-- *A push at a point.* Every point {lean}`x` outside a closed set {lean}`A` has an open
+neighbourhood $`V` and a homotopy from the identity of {lean}`M`, fixed on {lean}`A`, through maps
+preserving the interior, to a map that fixes or moves into the interior each point and moves $`V`
+into the interior. -/
 private theorem exists_homotopyRel_id_of_notMem [FiniteDimensional ℝ E] [T2Space M] {A : Set M}
     (hA : IsClosed A) {x : M} (hx : x ∉ A) :
     ∃ (φ : C(M, M)) (Φ : (ContinuousMap.id M).HomotopyRel φ A) (V : Set M), IsOpen V ∧ x ∈ V ∧
@@ -344,8 +350,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Composing the pushes at finitely many points `x ∈ s` gives a homotopy from the identity, fixed
-on `A` and through maps preserving the interior, to a map sending every `V x` into the interior. -/
+/-- Composing the pushes at finitely many points $`x \in s` gives a homotopy from the identity,
+fixed on {lean}`A` and through maps preserving the interior, to a map sending every $`V(x)` into the
+interior. -/
 private theorem exists_homotopyRel_id_mapsTo_interior_aux {A : Set M} {S : Set M}
     (V : ∀ x ∈ S, Set M)
     (hV : ∀ x (hx : x ∈ S), ∃ (φ : C(M, M)) (Φ : (ContinuousMap.id M).HomotopyRel φ A),
@@ -387,10 +394,11 @@ private theorem exists_homotopyRel_id_mapsTo_interior_aux {A : Set M} {S : Set M
         · simpa [h] using hfs hy
         · exact hfI h
 
-/-- **Pushing a compact set into the interior.** Let `M` be a Hausdorff charted space modelled
-with corners on a finite-dimensional real space, `K` a compact subset of `M` and `A` a closed set
-of interior points. There is a homotopy from the identity of `M`, fixed on `A`, through maps
-sending the interior into the interior, to a map sending `K` into the interior. -/
+/-- *Pushing a compact set into the interior.* Let {lean}`M` be a Hausdorff charted space modelled
+with corners on a finite-dimensional real space, {lean}`K` a compact subset of {lean}`M` and
+{lean}`A` a closed set of interior points. There is a homotopy from the identity of {lean}`M`, fixed
+on {lean}`A`, through maps sending the interior into the interior, to a map sending {lean}`K` into
+the interior. -/
 theorem exists_homotopyRel_id_mapsTo_interior {K A : Set M} (hK : IsCompact K) (hA : IsClosed A)
     (hAI : A ⊆ I.interior M) :
     ∃ (f : C(M, M)) (F : (ContinuousMap.id M).HomotopyRel f A),
@@ -414,16 +422,16 @@ theorem exists_homotopyRel_id_mapsTo_interior {K A : Set M} (hK : IsCompact K) (
     rw [← I.compl_interior]
     exact hyI
 
-/-- **Every point is joined to the interior.** In a Hausdorff charted space modelled with corners
+/-- *Every point is joined to the interior.* In a Hausdorff charted space modelled with corners
 on a finite-dimensional real space, every point is joined by a path to an interior point. -/
 theorem exists_mem_interior_joined (x : M) : ∃ y ∈ I.interior M, Joined x y := by
   obtain ⟨f, F, -, hf⟩ := I.exists_homotopyRel_id_mapsTo_interior (isCompact_singleton (x := x))
     isClosed_empty (empty_subset _)
   exact ⟨f x, hf rfl, ⟨F.toHomotopy.evalAt x⟩⟩
 
-/-- **Paths between interior points are homotopic to paths in the interior.** In a Hausdorff
-charted space modelled with corners on a finite-dimensional real space, every path of `M` between
-two interior points is homotopic, with fixed endpoints, to the image of a path in the interior. -/
+/-- *Paths between interior points are homotopic to paths in the interior.* In a Hausdorff charted
+space modelled with corners on a finite-dimensional real space, every path of {lean}`M` between two
+interior points is homotopic, with fixed endpoints, to the image of a path in the interior. -/
 theorem exists_homotopic_map_subtypeVal_interior {x y : I.interior M} (γ : Path (x : M) y) :
     ∃ δ : Path x y, (δ.map continuous_subtypeVal).Homotopic γ := by
   have hA : ({(x : M), (y : M)} : Set M) ⊆ I.interior M := by
@@ -441,9 +449,10 @@ theorem exists_homotopic_map_subtypeVal_interior {x y : I.interior M} (γ : Path
   · simpa using F.eq_fst t (x := (x : M)) (by simp)
   · simpa using F.eq_fst t (x := (y : M)) (by simp)
 
-/-- **Paths in the interior are homotopic in the interior exactly when they are homotopic in `M`.**
-In a Hausdorff charted space modelled with corners on a finite-dimensional real space, two paths
-in the interior are homotopic, with fixed endpoints, if and only if their images in `M` are. -/
+/-- *Paths in the interior are homotopic in the interior exactly when they are homotopic in
+{lean}`M`.* In a Hausdorff charted space modelled with corners on a finite-dimensional real space,
+two paths in the interior are homotopic, with fixed endpoints, if and only if their images in
+{lean}`M` are. -/
 theorem homotopic_map_subtypeVal_interior_iff {x y : I.interior M} {γ₀ γ₁ : Path x y} :
     (γ₀.map continuous_subtypeVal).Homotopic (γ₁.map continuous_subtypeVal) ↔
       γ₀.Homotopic γ₁ := by
@@ -469,7 +478,7 @@ theorem homotopic_map_subtypeVal_interior_iff {x y : I.interior M} {γ₀ γ₁ 
   · simpa using hx
   · simpa using hy
 
-/-- **The interior inclusion is an equivalence of fundamental groupoids.** In a Hausdorff
+/-- *The interior inclusion is an equivalence of fundamental groupoids.* In a Hausdorff
 charted space modelled with corners on a finite-dimensional real space, for instance a topological
 manifold with boundary, the inclusion of the interior induces an equivalence of fundamental
 groupoids. -/
@@ -489,11 +498,11 @@ instance isEquivalence_fundamentalGroupoidMap_subtypeVal_interior :
     exact ⟨⟨⟨y, hy⟩⟩, ⟨(Groupoid.isoEquivHom _ _).symm (Path.Homotopic.Quotient.mk γ.symm)⟩⟩⟩
 
 variable (M) in
-/-- **The interior equivalence of fundamental groupoids.** For a Hausdorff charted space `M`
-modelled with corners on a finite-dimensional real space, the equivalence
-`Π₁(I.interior M) ≌ Π₁(M)` whose functor is induced by the inclusion of the interior
-(`ModelWithCorners.isEquivalence_fundamentalGroupoidMap_subtypeVal_interior`). Its inverse extends
-local systems on the interior to `M`. -/
+/-- *The interior equivalence of fundamental groupoids.* For a Hausdorff charted space {lean}`M`
+modelled with corners on a finite-dimensional real space, the equivalence of categories
+$`\Pi_1(\operatorname{interior}_I(M)) \simeq \Pi_1(M)` whose functor is induced by the inclusion of
+the interior ({name}`ModelWithCorners.isEquivalence_fundamentalGroupoidMap_subtypeVal_interior`).
+Its inverse extends local systems on the interior to {lean}`M`. -/
 noncomputable def interiorFundamentalGroupoidEquivalence :
     FundamentalGroupoid (I.interior M) ≌ FundamentalGroupoid M :=
   (FundamentalGroupoid.map (ContinuousMap.subtypeVal (I.interior M))).asEquivalence
@@ -507,7 +516,7 @@ theorem interiorFundamentalGroupoidEquivalence_functor :
   (rfl)
 
 /-- The functor of the interior equivalence sends an interior point to itself, as a point of
-`M`. -/
+{lean}`M`. -/
 theorem interiorFundamentalGroupoidEquivalence_functor_obj_mk (x : I.interior M) :
     (I.interiorFundamentalGroupoidEquivalence M).functor.obj (FundamentalGroupoid.mk x) =
       FundamentalGroupoid.mk (x : M) :=

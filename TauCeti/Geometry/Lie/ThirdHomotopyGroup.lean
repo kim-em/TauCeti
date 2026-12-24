@@ -18,55 +18,61 @@ import TauCeti.Geometry.Lie.Integration
 import TauCeti.Geometry.Lie.ModelTransport
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SimplyConnected
 import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The third homotopy group of a compact Lie group
 
-A compact Lie group `G` whose Lie algebra is not abelian has nontrivial third homotopy group
-(`TauCeti.Lie.nontrivial_homotopyGroup_three`). Consequently a compact connected Lie group with
-trivial third homotopy group is a torus
-(`TauCeti.Lie.nonempty_continuousMulEquiv_pi_circle_of_subsingleton_homotopyGroup_three`).
+A compact Lie group $`G` whose Lie algebra is not abelian has nontrivial third homotopy group
+({forward}`TauCeti.Lie.nontrivial_homotopyGroup_three`). Consequently a compact connected Lie group
+with trivial third homotopy group is a torus
+({forward}`TauCeti.Lie.nonempty_continuousMulEquiv_pi_circle_of_subsingleton_homotopyGroup_three`).
 
-The nontrivial class is represented by a homomorphism out of `Spin(3) ≅ S³`.
+The nontrivial class is represented by a homomorphism out of $`\operatorname{Spin}(3) \cong S^3`.
 
-* The Lie algebra of `G` contains a copy of `so(3)` as soon as it is not abelian
-  (`TauCeti.Lie.exists_injective_lieHom_soThree_of_compactSpace`), and `so(3)` is the Lie algebra
-  of `Spin(3)` (`TauCeti.CliffordAlgebra.realSpinLieEquivSo`). Since `Spin(3)` is simply
-  connected, the inclusion integrates to a smooth homomorphism `φ : Spin(3) → G` with injective
-  differential (`LieHom.integrate`).
-* The Lie algebra of `Spin(3)` is not abelian, so a homomorphism out of `Spin(3)` with injective
-  differential is detected by the Cartan three-form `B(·, ⁅·, ·⁆)` of a positive-definite
-  invariant form `B` of `G`: it pulls back along `φ` to a nonzero top form, and `φ` is not
-  null-homotopic (`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`).
-* `Spin(3)` is homeomorphic to the unit sphere `S³` of `ℝ⁴`, so `φ` gives a map `S³ → G`, based
-  at any chosen `g ∈ G` after a left translation, which is not null-homotopic. Its class in
-  `π₃(G, g)` is therefore nontrivial (`HomotopyGroup.nontrivial_of_not_nullhomotopic`).
+* The Lie algebra of $`G` contains a copy of $`\operatorname{so}(3)` as soon as it is not abelian
+  ({name}`TauCeti.Lie.exists_injective_lieHom_soThree_of_compactSpace`), and $`\operatorname{so}(3)`
+  is the Lie algebra of $`\operatorname{Spin}(3)`
+  ({name}`TauCeti.CliffordAlgebra.realSpinLieEquivSo`). Since $`\operatorname{Spin}(3)` is simply
+  connected, the inclusion integrates to a smooth homomorphism
+  $`\varphi : \operatorname{Spin}(3) \to G` with injective differential ({name}`LieHom.integrate`).
+* The Lie algebra of $`\operatorname{Spin}(3)` is not abelian, so a homomorphism out of
+  $`\operatorname{Spin}(3)` with injective differential is detected by the Cartan three-form
+  $`B(\cdot, [\cdot, \cdot])` of a positive-definite invariant form $`B` of $`G`: it pulls back
+  along $`\varphi` to a nonzero top form, and $`\varphi` is not null-homotopic
+  ({name}`ContMDiffMonoidMorphism.not_nullhomotopic_of_injective_lieMap`).
+* $`\operatorname{Spin}(3)` is homeomorphic to the unit sphere $`S^3` of $`\mathbb{R}^4`, so
+  $`\varphi` gives a map $`S^3 \to G`, based at any chosen $`g \in G` after a left translation,
+  which is not null-homotopic. Its class in $`\pi_3(G, g)` is therefore nontrivial
+  ({name}`HomotopyGroup.nontrivial_of_not_nullhomotopic`).
 
-The integration step asks the model of `G` to be boundaryless and to live in the lowest universe,
-as `LieHom.integrate` does.
+The integration step asks the model of $`G` to be boundaryless and to live in the lowest universe,
+as {name}`LieHom.integrate` does.
 
-Conversely, if `π₃(G, g)` is trivial, the Lie algebra of `G` is abelian, so for connected `G`
-the group itself is commutative (`ContMDiffMonoidMorphism.commute_of_lie_lieMap_eq_zero`), hence
-a product of circles (`TauCeti.nonempty_continuousMulEquiv_pi_circle`).
+Conversely, if $`\pi_3(G, g)` is trivial, the Lie algebra of $`G` is abelian, so for connected $`G`
+the group itself is commutative ({name}`ContMDiffMonoidMorphism.commute_of_lie_lieMap_eq_zero`),
+hence a product of circles ({name}`TauCeti.nonempty_continuousMulEquiv_pi_circle`).
 
 ## Main results
 
-* `TauCeti.Lie.exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic`: a compact Lie
-  group with non-abelian Lie algebra receives a smooth homomorphism from `Spin(3)` with injective
-  differential which is not null-homotopic.
-* `TauCeti.Lie.nontrivial_homotopyGroup_three`: such a group has nontrivial `π₃`.
-* `TauCeti.Lie.nontrivial_homotopyGroup_three_of_not_isMulCommutative`: so has a noncommutative
-  compact connected Lie group, for any model with corners.
-* `TauCeti.Lie.nonempty_continuousMulEquiv_pi_circle_of_subsingleton_homotopyGroup_three`: a
-  compact connected Lie group with trivial `π₃` is a torus.
+* {forward}`TauCeti.Lie.exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic`: a compact
+  Lie group with non-abelian Lie algebra receives a smooth homomorphism from
+  $`\operatorname{Spin}(3)` with injective differential which is not null-homotopic.
+* {forward}`TauCeti.Lie.nontrivial_homotopyGroup_three`: such a group has nontrivial $`\pi_3`.
+* {forward}`TauCeti.Lie.nontrivial_homotopyGroup_three_of_not_isMulCommutative`: so has a
+  noncommutative compact connected Lie group, for any model with corners.
+* {forward}`TauCeti.Lie.nonempty_continuousMulEquiv_pi_circle_of_subsingleton_homotopyGroup_three`:
+  a compact connected Lie group with trivial $`\pi_3` is a torus.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4, proof of Proposition 6.31.
-* R. Bott, *An application of the Morse theory to the topology of Lie-groups*, Bull. Soc. Math.
+* R. Bott, _An application of the Morse theory to the topology of Lie-groups_, Bull. Soc. Math.
   France 84 (1956), 251–281, §1.
-* E. Meinrenken, *Lie groups and Lie algebras*, lecture notes, §§8 and 12.
+* E. Meinrenken, _Lie groups and Lie algebras_, lecture notes, §§8 and 12.
 -/
 
 public section
@@ -84,8 +90,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [CompactSpace G]
 
-/-- **A compact Lie group with non-abelian Lie algebra receives an essential homomorphism from
-`Spin(3)`.** It is a smooth homomorphism with injective differential which is not
+/-- *A compact Lie group with non-abelian Lie algebra receives an essential homomorphism from
+$`\operatorname{Spin}(3)`.* It is a smooth homomorphism with injective differential which is not
 null-homotopic. -/
 theorem exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic
     (hG : ¬IsLieAbelian (LeftInvariantDerivation I G)) :
@@ -112,10 +118,11 @@ theorem exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic
       (1 : spinGroup (realCliffordForm 3 0))),
     (realSpinLieEquivSo 3).toLinearEquiv.finrank_eq, finrank_so_three]
 
-/-- **A compact Lie group with non-abelian Lie algebra has nontrivial third homotopy group**, at
-every base point. The nontrivial class is that of an essential homomorphism `Spin(3) → G`
-(`TauCeti.Lie.exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic`), read on the
-sphere `S³ ≅ Spin(3)` and translated to the base point. -/
+/-- *A compact Lie group with non-abelian Lie algebra has nontrivial third homotopy group*, at every
+base point. The nontrivial class is that of an essential homomorphism
+$`\operatorname{Spin}(3) \to G`
+({name}`TauCeti.Lie.exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic`), read on the
+sphere $`S^3 \cong \operatorname{Spin}(3)` and translated to the base point. -/
 theorem nontrivial_homotopyGroup_three (hG : ¬IsLieAbelian (LeftInvariantDerivation I G))
     (g : G) : Nontrivial (HomotopyGroup (Fin 3) G g) := by
   obtain ⟨φ, -, hφ⟩ := exists_contMDiffMonoidMorphism_realSpinThree_not_nullhomotopic hG
@@ -141,7 +148,7 @@ section Transport
 attribute [local instance] BoundarylessModel.interiorChartedSpace
 
 omit [I.Boundaryless] [ChartedSpace H G] [LieGroup I ∞ G] in
-/-- **A noncommutative compact connected Lie group has nontrivial third homotopy group**, at every
+/-- *A noncommutative compact connected Lie group has nontrivial third homotopy group*, at every
 base point, for a Lie group modelled with corners on any finite-dimensional real normed space in
 the lowest universe. -/
 theorem nontrivial_homotopyGroup_three_of_not_isMulCommutative {H' : Type*} [TopologicalSpace H']
@@ -159,7 +166,7 @@ theorem nontrivial_homotopyGroup_three_of_not_isMulCommutative {H' : Type*} [Top
 end Transport
 
 include I in
-/-- **A compact connected Lie group with trivial third homotopy group is a torus**: it is
+/-- *A compact connected Lie group with trivial third homotopy group is a torus*: it is
 isomorphic, as a topological group, to a product of circles, one for each dimension. -/
 theorem nonempty_continuousMulEquiv_pi_circle_of_subsingleton_homotopyGroup_three
     [ConnectedSpace G] (g : G) [Subsingleton (HomotopyGroup (Fin 3) G g)] :

@@ -8,23 +8,27 @@ module
 public import TauCeti.Geometry.Lie.TestFunction.Basic
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Analysis.Complex.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite partitions of test functions
 
-On a finite-dimensional Hausdorff σ-compact manifold `G`, Mathlib's smooth partitions of unity
-give, for a compact set `K` covered by finitely many open sets `U i`, nonnegative test functions
-`χ i` supported in `U i` that sum to one on `K`. Multiplying by them splits a test function
-whose support closure is covered by the `U i` into a finite sum of test functions supported in
-the `U i`; with charts as the `U i`, this reduces statements about test functions on `G` to
+On a finite-dimensional Hausdorff σ-compact manifold $`G`, Mathlib's smooth partitions of unity
+give, for a compact set $`K` covered by finitely many open sets $`U(i)`, nonnegative test functions
+$`\chi i` supported in $`U(i)` that sum to one on $`K`. Multiplying by them splits a test function
+whose support closure is covered by the $`U(i)` into a finite sum of test functions supported in
+the $`U(i)`; with charts as the $`U(i)`, this reduces statements about test functions on $`G` to
 test functions supported in chart domains.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.exists_sum_eq_one_of_isCompact`: a finite smooth partition of a
+* {forward}`TauCeti.LieTestFunction.exists_sum_eq_one_of_isCompact`: a finite smooth partition of a
   compact set by nonnegative test functions subordinate to an open cover.
-* `TauCeti.LieTestFunction.exists_sum_eq_of_tsupport_subset_iUnion`: a test function is a finite
-  sum of test functions supported in the members of a finite open cover of its support closure.
+* {forward}`TauCeti.LieTestFunction.exists_sum_eq_of_tsupport_subset_iUnion`: a test function is a
+  finite sum of test functions supported in the members of a finite open cover of its support
+  closure.
 -/
 
 public section
@@ -41,8 +45,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [IsManifold I ∞ G] [T2Space G]
   [SigmaCompactSpace G] {ι : Type*} [Fintype ι]
 
-/-- A compact set `K` covered by finitely many open sets `U i` has a smooth partition of unity by
-nonnegative test functions `χ i` with `tsupport (χ i) ⊆ U i` and `∑ i, χ i = 1` on `K`. -/
+/-- A compact set {lean}`K` covered by finitely many open sets $`U(i)` has a smooth partition of
+unity by nonnegative test functions $`\chi i` with
+$`\operatorname{tsupport}(\chi(i)) \subseteq U(i)` and $`\sum_i \chi(i) = 1` on {lean}`K`. -/
 theorem exists_sum_eq_one_of_isCompact {K : Set G} (hK : IsCompact K) (U : ι → Set G)
     (hU : ∀ i, IsOpen (U i)) (hKU : K ⊆ ⋃ i, U i) :
     ∃ χ : ι → LieTestFunction I G, (∀ i x, 0 ≤ χ i x) ∧ (∀ i, tsupport (χ i) ⊆ U i) ∧
@@ -67,8 +72,8 @@ theorem exists_sum_eq_one_of_isCompact {K : Set G} (hK : IsCompact K) (U : ι �
     rw [← Complex.ofReal_sum, ← finsum_eq_sum_of_fintype, f.sum_eq_one hx, Complex.ofReal_one]
   exact hsum
 
-/-- A test function `a` whose support closure is covered by finitely many open sets `U i` is a sum
-of test functions `b i` with `tsupport (b i) ⊆ U i`. -/
+/-- A test function {lean}`a` whose support closure is covered by finitely many open sets $`U(i)` is
+a sum of test functions $`b(i)` with $`\operatorname{tsupport}(b(i)) \subseteq U(i)`. -/
 theorem exists_sum_eq_of_tsupport_subset_iUnion (a : LieTestFunction I G) (U : ι → Set G)
     (hU : ∀ i, IsOpen (U i)) (ha : tsupport a ⊆ ⋃ i, U i) :
     ∃ b : ι → LieTestFunction I G, (∀ i, tsupport (b i) ⊆ U i) ∧ ∑ i, b i = a := by

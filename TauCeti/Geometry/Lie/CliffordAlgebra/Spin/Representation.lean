@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.AlgebraHom
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiating Clifford actions of compact real Spin
@@ -16,29 +19,30 @@ compact real Spin. Its differential is the same Clifford action restricted to qu
 elements, which are the Lie algebra of Spin. This is the compatibility needed to compare a
 Spin-group representation with its algebraically constructed orthogonal Lie-algebra action.
 
-We work with an algebra homomorphism into an arbitrary finite-dimensional normed real algebra,
-so the result applies to matrix actions as well as endomorphism actions. The group is represented
-by its closed range in Clifford units, with the established embedded Lie-group structure.
-Transport along `realCliffordSpinContinuousMulEquivUnitsRange` recovers the original Spin group.
-The final comparison uses the actual differential of the Spin-to-SO projection to identify
-the quadratic source coordinate of a prescribed skew-symmetric matrix.
+We work with an algebra homomorphism into an arbitrary finite-dimensional normed real algebra, so
+the result applies to matrix actions as well as endomorphism actions. The group is represented by
+its closed range in Clifford units, with the established embedded Lie-group structure. Transport
+along {name}`TauCeti.CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange` recovers the
+original Spin group. The final comparison uses the actual differential of the Spin-to-SO projection
+to identify the quadratic source coordinate of a prescribed skew-symmetric matrix.
 
 ## Main results
 
-* `AlgHom.realCliffordSpinSmoothHom`: the smooth restriction of a Clifford-algebra action.
-* `AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinSmoothHom`: its differential in Clifford
-  coordinates is the action of the quadratic element.
-* `AlgHom.lieMap_realCliffordSpinSmoothHom_eq`: equality with the quadratic Lie-algebra action.
-* `AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinSmoothHom_eq_bivectorExterior`:
+* {forward}`AlgHom.realCliffordSpinSmoothHom`: the smooth restriction of a Clifford-algebra action.
+* {forward}`AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinSmoothHom`: its differential in
+  Clifford coordinates is the action of the quadratic element.
+* {forward}`AlgHom.lieMap_realCliffordSpinSmoothHom_eq`: equality with the quadratic Lie-algebra
+  action.
+* {forward}`AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinSmoothHom_eq_bivectorExterior`:
   the differential in orthogonal coordinates,
   using the normalized exterior bivector associated with a skew-symmetric matrix.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Sections 2 and 5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Sections 2 and 5.
 * The source coordinates and projection differential follow
-  `TauCeti.CliffordAlgebra.realCliffordSpinLieEquivQuadratic` and
-  `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom_eq_bivectorEquivSo`.
+  {name}`TauCeti.CliffordAlgebra.realCliffordSpinLieEquivQuadratic` and
+  {name}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom_eq_bivectorEquivSo`.
 -/
 
 public section

@@ -8,44 +8,49 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Smooth
 public import TauCeti.Geometry.Manifold.Boundary.DefiningFunction.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depth of a smooth collar and its global cut-off
 
-Let `c : ∂M × [0, 1) → M` be a smooth collar (`TauCeti.SmoothCollar`), with depth
-`TauCeti.SmoothCollar.depth` on its image, sending `c (y, t)` to `t`.
+Let $`c : \partial M \times [0, 1) \to M` be a smooth collar ({name}`TauCeti.SmoothCollar`), with
+depth {name}`TauCeti.SmoothCollar.depth` on its image, sending $`c(y, t)` to $`t`.
 
-The depth is only defined on the image of the collar. Cutting it off gives a global
-function `TauCeti.SmoothCollar.globalDepth : M → ℝ`, the global depth: it equals the depth on the
-part of the collar of depth at most `1 / 4`, it is the constant `1 / 2` outside the part of the
-collar of depth less than `1 / 2`, and in between it is `TauCeti.SmoothCollar.depthProfile`
-applied to the depth, a smooth function of the depth that is positive away from depth `0`.
-Regularity of the cut-off needs the part of the collar of depth at most `1 / 2` to be closed,
-which holds when the boundary is compact and `M` is Hausdorff; the global depth of a `C^k` collar
-is then `C^k` for `k ≤ ∞`. The global depth vanishes exactly on the boundary, and for a smooth
-collar it is a global boundary defining function
-(`TauCeti.SmoothCollar.isBoundaryDefiningFunctionOn_globalDepth`).
+The depth is only defined on the image of the collar. Cutting it off gives a global function
+{forward}`TauCeti.SmoothCollar.globalDepth` from $`M` to $`\mathbb{R}`, the global depth: it equals
+the depth on the part of the collar of depth at most $`1 / 4`, it is the constant $`1 / 2` outside
+the part of the collar of depth less than $`1 / 2`, and in between it is
+{forward}`TauCeti.SmoothCollar.depthProfile` applied to the depth, a smooth function of the depth
+that is positive away from depth $`0`. Regularity of
+the cut-off needs the part of the collar of depth at most $`1 / 2` to be closed, which holds when
+the boundary is compact and $`M` is Hausdorff; the global depth of a $`C^k` collar is then $`C^k`
+for $`k \le \infty`. The global depth vanishes exactly on the boundary, and for a smooth collar it
+is a global boundary defining function
+({forward}`TauCeti.SmoothCollar.isBoundaryDefiningFunctionOn_globalDepth`).
 
 Neat embeddings of a compact collared manifold use the global depth as their last coordinate.
 
 ## Main definitions
 
-* `TauCeti.SmoothCollar.depthProfile`: the smooth cut-off profile `ℝ → ℝ`, the identity on
-  `(-∞, 1 / 4]` and constant `1 / 2` on `[1 / 2, ∞)`; it maps `[0, ∞)` into `[0, 1 / 2]`.
-* `TauCeti.SmoothCollar.globalDepth`: the global depth, a function on `M`.
+* {forward}`TauCeti.SmoothCollar.depthProfile`: the smooth cut-off profile
+  $`\mathbb{R} \to \mathbb{R}`, the identity on $`(-\infty, 1 / 4]` and constant $`1 / 2` on
+  $`[1 / 2, \infty)`; it maps $`[0, \infty)` into $`[0, 1 / 2]`.
+* {forward}`TauCeti.SmoothCollar.globalDepth`: the global depth, a function on $`M`.
 
 ## Main results
 
-* `TauCeti.SmoothCollar.globalDepth_apply_of_le`: the global depth of `c (y, t)` is `t` for
-  `t ≤ 1 / 4`.
-* `TauCeti.SmoothCollar.contMDiff_globalDepth`: for `k ≤ ∞`, the global depth of a `C^k` collar
-  is `C^k` when the boundary is compact and `M` is Hausdorff.
-* `TauCeti.SmoothCollar.isBoundaryDefiningFunctionOn_globalDepth`: the global depth of a smooth
-  collar is a global boundary defining function.
+* {forward}`TauCeti.SmoothCollar.globalDepth_apply_of_le`: the global depth of $`c(y, t)` is $`t`
+  for $`t \le 1 / 4`.
+* {forward}`TauCeti.SmoothCollar.contMDiff_globalDepth`: for $`k \le \infty`, the global depth of a
+  $`C^k` collar is $`C^k` when the boundary is compact and $`M` is Hausdorff.
+* {forward}`TauCeti.SmoothCollar.isBoundaryDefiningFunctionOn_globalDepth`: the global depth of a
+  smooth collar is a global boundary defining function.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, §6.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, §6.
 -/
 
 public section
@@ -69,9 +74,9 @@ namespace SmoothCollar
 
 /-! ### The global depth -/
 
-/-- The cut-off profile of the global depth: `t ↦ t + σ(4 t - 1) (1 / 2 - t)` for the smooth
-transition function `σ`. It is the identity on `(-∞, 1 / 4]`, constant `1 / 2` on `[1 / 2, ∞)`,
-and a convex combination of `t` and `1 / 2` in between. -/
+/-- The cut-off profile of the global depth: $`t \mapsto t + \sigma(4 t - 1) (1 / 2 - t)` for the
+smooth transition function $`\sigma`. It is the identity on $`(-\infty, 1 / 4]`, constant $`1 / 2`
+on $`[1 / 2, \infty)`, and a convex combination of {lean}`t` and $`1 / 2` in between. -/
 def depthProfile (t : ℝ) : ℝ :=
   t + Real.smoothTransition (4 * t - 1) * (1 / 2 - t)
 
@@ -80,24 +85,24 @@ theorem depthProfile_def (t : ℝ) :
     depthProfile t = t + Real.smoothTransition (4 * t - 1) * (1 / 2 - t) :=
   (rfl)
 
-/-- The cut-off profile is the identity on `(-∞, 1 / 4]`. -/
+/-- The cut-off profile is the identity on $`(-\infty, 1 / 4]`. -/
 theorem depthProfile_eq_self_of_le {t : ℝ} (ht : t ≤ 1 / 4) : depthProfile t = t := by
   have h : 4 * t - 1 ≤ 0 := by linarith
   simp [depthProfile, Real.smoothTransition.zero_of_nonpos h]
 
-/-- The cut-off profile is constant `1 / 2` on `[1 / 2, ∞)`. -/
+/-- The cut-off profile is constant $`1 / 2` on $`[1 / 2, \infty)`. -/
 theorem depthProfile_eq_half_of_ge {t : ℝ} (ht : 1 / 2 ≤ t) : depthProfile t = 1 / 2 := by
   rw [depthProfile, Real.smoothTransition.one_of_one_le (by linarith)]
   ring
 
-/-- The cut-off profile is positive on `(0, ∞)`: there it is a convex combination of `t` and
-`1 / 2`. -/
+/-- The cut-off profile is positive on $`(0, \infty)`: there it is a convex combination of {lean}`t`
+and $`1 / 2`. -/
 theorem depthProfile_pos {t : ℝ} (ht : 0 < t) : 0 < depthProfile t := by
   simpa only [depthProfile, mem_Ioi, smul_eq_mul] using (convex_Ioi (0 : ℝ)).add_smul_sub_mem ht
     (show (0 : ℝ) < 1 / 2 by norm_num)
     ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
-/-- The cut-off profile is at most `1 / 2`. -/
+/-- The cut-off profile is at most $`1 / 2`. -/
 theorem depthProfile_le_half (t : ℝ) : depthProfile t ≤ 1 / 2 := by
   rcases le_or_gt (1 / 2) t with ht | ht
   · exact (depthProfile_eq_half_of_ge ht).le
@@ -105,12 +110,12 @@ theorem depthProfile_le_half (t : ℝ) : depthProfile t ≤ 1 / 2 := by
       (mem_Iic.2 ht.le) (mem_Iic.2 le_rfl)
       ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
-/-- The cut-off profile stays above any `a ≤ 1 / 2` from `a` on. -/
+/-- The cut-off profile stays above any $`a \le 1 / 2` from {lean}`a` on. -/
 theorem le_depthProfile {a t : ℝ} (ha : a ≤ 1 / 2) (ht : a ≤ t) : a ≤ depthProfile t := by
   simpa only [depthProfile, mem_Ici, smul_eq_mul] using (convex_Ici a).add_smul_sub_mem
     (mem_Ici.2 ht) (mem_Ici.2 ha) ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
-/-- The cut-off profile vanishes at `0`. -/
+/-- The cut-off profile vanishes at $`0`. -/
 @[simp]
 theorem depthProfile_zero : depthProfile 0 = 0 := depthProfile_eq_self_of_le (by norm_num)
 
@@ -122,8 +127,8 @@ theorem contDiff_depthProfile : ContDiff ℝ ∞ depthProfile := by
 variable (c : SmoothCollar n k M)
 
 open Classical in
-/-- The **global depth** of a smooth collar `c`: `depthProfile t` at the point `c (y, t)`
-of the image of the collar and `1 / 2` outside it. -/
+/-- The *global depth* of a smooth collar {lean}`c`: {forward_lean}`depthProfile t` at the point
+$`c(y, t)` of the image of the collar and $`1 / 2` outside it. -/
 def globalDepth (x : M) : ℝ :=
   if h : x ∈ c.opensRange then depthProfile (c.depth ⟨x, h⟩) else 1 / 2
 
@@ -132,24 +137,24 @@ theorem globalDepth_eq_depthProfile_of_mem {x : M} (h : x ∈ c.opensRange) :
     c.globalDepth x = depthProfile (c.depth ⟨x, h⟩) :=
   by simp [globalDepth, h]
 
-/-- Outside the image of the collar, the global depth is `1 / 2`. -/
+/-- Outside the image of the collar, the global depth is $`1 / 2`. -/
 theorem globalDepth_eq_half_of_notMem {x : M} (h : x ∉ c.opensRange) : c.globalDepth x = 1 / 2 :=
   by simp [globalDepth, h]
 
-/-- The global depth of `c (y, t)` is `depthProfile t`. -/
+/-- The global depth of $`c(y, t)` is {forward_lean}`depthProfile t`. -/
 @[simp]
 theorem globalDepth_apply (p : ↥B × normalIioOpens 1) :
     c.globalDepth (c p) = depthProfile ((p.2 : EuclideanHalfSpace 1).val 0) := by
   rw [c.globalDepth_eq_depthProfile_of_mem (c.apply_mem_opensRange p), depth_apply]
 
-/-- **The global depth is the depth near the boundary**: the global depth of `c (y, t)`
-is `t` for `t ≤ 1 / 4`. -/
+/-- *The global depth is the depth near the boundary*: the global depth of $`c(y, t)`
+is $`t` for $`t \le 1 / 4`. -/
 theorem globalDepth_apply_of_le (p : ↥B × normalIioOpens 1)
     (hp : (p.2 : EuclideanHalfSpace 1).val 0 ≤ 1 / 4) :
     c.globalDepth (c p) = (p.2 : EuclideanHalfSpace 1).val 0 := by
   rw [globalDepth_apply, depthProfile_eq_self_of_le hp]
 
-/-- Outside the part of the collar of depth less than `1 / 2`, the global depth is `1 / 2`. -/
+/-- Outside the part of the collar of depth less than $`1 / 2`, the global depth is $`1 / 2`. -/
 theorem globalDepth_eq_half {x : M}
     (hx : x ∉ c '' {p | (p.2 : EuclideanHalfSpace 1).val 0 < 1 / 2}) : c.globalDepth x = 1 / 2 := by
   by_cases h : x ∈ c.opensRange
@@ -179,7 +184,7 @@ theorem globalDepth_nonneg (x : M) : 0 ≤ c.globalDepth x := by
   · rw [c.globalDepth_eq_half_of_notMem h]
     norm_num
 
-/-- The global depth is at most `1 / 2`. -/
+/-- The global depth is at most $`1 / 2`. -/
 theorem globalDepth_le_half (x : M) : c.globalDepth x ≤ 1 / 2 := by
   by_cases h : x ∈ c.opensRange
   · exact c.globalDepth_eq_depthProfile_of_mem h ▸ depthProfile_le_half _
@@ -194,8 +199,8 @@ section Smooth
 
 variable [T2Space M] [CompactSpace ↥((𝓡∂ (n + 1)).boundary M)]
 
-/-- **The global depth of a `C^k` collar is `C^k`**, for `k ≤ ∞`, when the boundary is compact
-and `M` is Hausdorff. -/
+/-- *The global depth of a $`C^k` collar is $`C^k`*, for $`k \le \infty`, when the boundary is
+compact and {lean}`M` is Hausdorff. -/
 theorem contMDiff_globalDepth (hk : k ≤ ∞) : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k c.globalDepth :=
   ContMDiff.of_comp_subtypeVal_of_eqOn_compl (U := c.opensRange)
     (c.isClosed_image_depth_le (t := 1 / 2) (by norm_num))
@@ -205,8 +210,8 @@ theorem contMDiff_globalDepth (hk : k ≤ ∞) : ContMDiff (𝓡∂ (n + 1)) �
         (Eventually.of_forall fun y ↦ c.globalDepth_eq_depthProfile_of_mem y.property))
     fun _ hx ↦ c.globalDepth_eq_half fun ⟨p, hp, hpx⟩ ↦ hx ⟨p, le_of_lt (α := ℝ) hp, hpx⟩
 
-/-- **The global depth of a smooth collar is a global boundary defining function**, when the
-boundary is compact and `M` is Hausdorff: it is smooth, vanishes exactly on the boundary, and its
+/-- *The global depth of a smooth collar is a global boundary defining function*, when the boundary
+is compact and {lean}`M` is Hausdorff: it is smooth, vanishes exactly on the boundary, and its
 differential does not vanish at any boundary point. -/
 theorem isBoundaryDefiningFunctionOn_globalDepth (c : SmoothCollar n ∞ M) :
     IsBoundaryDefiningFunctionOn n c.globalDepth univ where

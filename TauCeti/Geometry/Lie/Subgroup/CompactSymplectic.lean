@@ -9,62 +9,76 @@ public import TauCeti.Algebra.Lie.BaseChange.Hom
 public import TauCeti.Geometry.Lie.Subgroup.Symplectic
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.Basic
 import TauCeti.LinearAlgebra.Complex.RealForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact symplectic group and its complexified Lie algebra
 
-The **compact symplectic group** `Sp(n)` is the group of unitary matrices in the complex
-symplectic group `Sp(2n, ℂ)`.  Inside the general linear Lie group
-`GL (l ⊕ l) ℂ = (Matrix (l ⊕ l) (l ⊕ l) ℂ)ˣ` it is the intersection
-`TauCeti.GLSymplectic l ℂ ⊓ unitarySubgroup (GL (l ⊕ l) ℂ)` of two closed subgroups, so a closed
-subgroup of the compact unitary group.  This file computes its Lie algebra `𝔰𝔭(n)` and identifies
-the complexification of `𝔰𝔭(n)` with the complex symplectic Lie algebra:
+The *compact symplectic group* $`\operatorname{Sp}(n)` is the group of unitary matrices in the
+complex symplectic group $`\operatorname{Sp}(2n, \mathbb{C})`. Inside the general linear Lie group
+$`\operatorname{GL}(l \oplus l, \mathbb{C}) = \operatorname{Matrix}(l \oplus l, l \oplus l, \mathbb{C})^\times`
+it is the intersection
+{forward_lean (ns := TauCeti.Lie)}`fun (l : Type) [Fintype l] [DecidableEq l] => TauCeti.GLSymplectic l ℂ ⊓ unitarySubgroup (GL (l ⊕ l) ℂ)`
+of two closed subgroups, so a closed subgroup of the compact unitary group. This file computes its
+Lie algebra $`\mathfrak{sp}(n)` and identifies the complexification of $`\mathfrak{sp}(n)` with the
+complex symplectic Lie algebra:
 
-`𝔰𝔭(n) ⊗_ℝ ℂ ≅ 𝔰𝔭(2n, ℂ)`,
+$`\mathfrak{sp}(n) \otimes_{\mathbb{R}} \mathbb{C} \cong \mathfrak{sp}(2n, \mathbb{C})`,
 
-as complex Lie algebras, by `c ⊗ X ↦ c • X`.  This is the Lie algebra half of the identification
-of `Sp(2n, ℂ)` as the complexification of `Sp(n)`, alongside the unitary and special unitary cases
-`𝔲(n) ⊗_ℝ ℂ ≅ 𝔤𝔩(n, ℂ)` and `𝔰𝔲(n) ⊗_ℝ ℂ ≅ 𝔰𝔩(n, ℂ)` of
-`TauCeti/Geometry/Lie/Subgroup/Complexification.lean`.
+as complex Lie algebras, by $`c \otimes X \mapsto c \cdot X`. This is the Lie algebra half of the
+identification of $`\operatorname{Sp}(2n, \mathbb{C})` as the complexification of
+$`\operatorname{Sp}(n)`, alongside the unitary and special unitary cases
+$`\mathfrak{u}(n) \otimes_{\mathbb{R}} \mathbb{C} \cong \mathfrak{gl}(n, \mathbb{C})` and
+$`\mathfrak{su}(n) \otimes_{\mathbb{R}} \mathbb{C} \cong \mathfrak{sl}(n, \mathbb{C})` of
+{module -checked}`TauCeti.Geometry.Lie.Subgroup.Complexification`.
 
 The Lie algebra of an intersection of closed subgroups is the intersection of their Lie algebras
-(`TauCeti.Lie.lieSubalgebraOfSubgroup_inf`).  Read in the canonical matrix coordinates of the
-general linear Lie algebra, the symplectic factor contributes membership in Mathlib's symplectic
-Lie algebra `LieAlgebra.Symplectic.sp l 𝕜`, and the unitary factor contributes `Aᴴ = -A`.  This
-computation is made over any `RCLike` field `𝕜`; over `ℝ` the same intersection is the group of
-orthogonal symplectic matrices, the realified unitary group `U(n)`.
+({name}`TauCeti.Lie.lieSubalgebraOfSubgroup_inf`). Read in the canonical matrix coordinates of the
+general linear Lie algebra, the symplectic factor contributes membership in Mathlib's symplectic Lie
+algebra
+{lean}`fun (l 𝕜 : Type) [Fintype l] [DecidableEq l] [CommRing 𝕜] => LieAlgebra.Symplectic.sp l 𝕜`,
+and the unitary factor contributes $`A^{\mathsf{H}} = -A`. This computation is made over any
+{name}`RCLike` field $`\mathbb{k}`; over $`\mathbb{R}` the same intersection is the group of
+orthogonal symplectic matrices, the realified unitary group $`U(n)`.
 
-Over `ℂ` the symplectic Lie algebra is closed under the conjugate transpose
-(`LieAlgebra.Symplectic.conjTranspose_mem_sp`), so its skew-Hermitian elements are a real form of
-it (`LinearMap.isBaseChange_complex_codRestrict_of_star_eq_neg`): every element of `𝔰𝔭(2n, ℂ)` is
-uniquely `X + i Y` with `X` and `Y` in `𝔰𝔭(n)`.
+Over $`\mathbb{C}` the symplectic Lie algebra is closed under the conjugate transpose
+({name}`LieAlgebra.Symplectic.conjTranspose_mem_sp`), so its skew-Hermitian elements are a real form
+of it ({name}`LinearMap.isBaseChange_complex_codRestrict_of_star_eq_neg`): every element of
+$`\mathfrak{sp}(2n, \mathbb{C})` is uniquely $`X + iY` with $`X` and $`Y` in $`\mathfrak{sp}(n)`.
 
 ## Main results
 
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_GLSymplectic_inf_unitarySubgroup`: the Lie algebra of the
-  compact symplectic group is the intersection of the Lie algebras of the symplectic and unitary
-  groups.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSymplectic_inf_unitarySubgroup_lieSubalgebra_iff`:
-  **the Lie algebra of the compact symplectic group is the skew-Hermitian matrices in `sp`.**
-* `TauCeti.Lie.isEmbeddedLieSubgroup_GLSymplectic_inf_unitarySubgroup`: the compact symplectic
-  group is an embedded Lie subgroup of the general linear group, hence a Lie group.
-* `TauCeti.Lie.compactSymplecticEmbeddedData`, `TauCeti.Lie.compactSymplecticChartedSpace`,
-  `TauCeti.Lie.compactSymplecticLieGroup`: its closed-subgroup data, charts and Lie group
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_GLSymplectic_inf_unitarySubgroup`: the Lie algebra
+  of the compact symplectic group is the intersection of the Lie algebras of the symplectic and
+  unitary groups.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSymplectic_inf_unitarySubgroup_lieSubalgebra_iff`:
+  *the Lie algebra of the compact symplectic group is the skew-Hermitian matrices in
+  {name (full := LieAlgebra.Symplectic.sp)}`sp`.*
+* {forward}`TauCeti.Lie.isEmbeddedLieSubgroup_GLSymplectic_inf_unitarySubgroup`: the compact
+  symplectic group is an embedded Lie subgroup of the general linear group, hence a Lie group.
+* {forward}`TauCeti.Lie.compactSymplecticEmbeddedData`,
+  {forward}`TauCeti.Lie.compactSymplecticChartedSpace`,
+  {forward}`TauCeti.Lie.compactSymplecticLieGroup`: its closed-subgroup data, charts and Lie group
   structure.
-* `TauCeti.Lie.isBaseChange_complex_GLSymplectic_inf_unitarySubgroup`: the matrix coordinates
-  exhibit `𝔰𝔭(2n, ℂ)` as the complexification of the Lie algebra of `Sp(n)`.
-* `TauCeti.Lie.compactSymplecticComplexificationLieEquiv`: **the complex Lie algebra isomorphism
-  `𝔰𝔭(n) ⊗_ℝ ℂ ≃ 𝔰𝔭(2n, ℂ)`**, with
-  `TauCeti.Lie.coe_compactSymplecticComplexificationLieEquiv_tmul` and
-  `TauCeti.Lie.compactSymplecticComplexificationLieEquiv_symm_apply`.
+* {forward}`TauCeti.Lie.isBaseChange_complex_GLSymplectic_inf_unitarySubgroup`: the matrix
+  coordinates exhibit $`\mathfrak{sp}(2n, \mathbb{C})` as the complexification of the Lie algebra of
+  $`\operatorname{Sp}(n)`.
+* {forward}`TauCeti.Lie.compactSymplecticComplexificationLieEquiv`: *the complex Lie algebra
+  isomorphism
+  $`\mathfrak{sp}(n) \otimes_{\mathbb{R}} \mathbb{C} \simeq \mathfrak{sp}(2n, \mathbb{C})`*, with
+  {forward}`TauCeti.Lie.coe_compactSymplecticComplexificationLieEquiv_tmul` and
+  {forward}`TauCeti.Lie.compactSymplecticComplexificationLieEquiv_symm_apply`.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts in
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
   Mathematics 222, Springer, 2015, Section 1.2 (the compact symplectic group as
-  `Sp(n; ℂ) ∩ U(2n)`) and Section 3.6 (complexifications of real Lie algebras).
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Birkhäuser, 2002,
-  Section I.8 (the real form `𝔰𝔭(n)` of `𝔰𝔭(n, ℂ)`).
+  $`\operatorname{Sp}(n; \mathbb{C}) \cap U(2n)`) and Section 3.6 (complexifications of real Lie
+  algebras).
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Birkhäuser, 2002,
+  Section I.8 (the real form $`\mathfrak{sp}(n)` of $`\mathfrak{sp}(n, \mathbb{C})`).
 -/
 
 public section
@@ -86,7 +100,7 @@ section RCLike
 
 variable {l 𝕜 : Type*} [Fintype l] [DecidableEq l] [RCLike 𝕜]
 
-/-- **The Lie algebra of the compact symplectic group splits.**  It is the intersection of the Lie
+/-- *The Lie algebra of the compact symplectic group splits.*  It is the intersection of the Lie
 algebras of the symplectic and unitary groups, because both subgroups are closed. -/
 theorem lieSubalgebraOfSubgroup_GLSymplectic_inf_unitarySubgroup :
     lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix (l ⊕ l) (l ⊕ l) 𝕜))
@@ -99,9 +113,10 @@ theorem lieSubalgebraOfSubgroup_GLSymplectic_inf_unitarySubgroup :
   lieSubalgebraOfSubgroup_inf (isClosed_GLSymplectic l 𝕜)
     (isClosed_unitarySubgroup_units (Matrix (l ⊕ l) (l ⊕ l) 𝕜))
 
-/-- **The Lie algebra of the compact symplectic group is `𝔰𝔭(n)`**, the skew-Hermitian matrices in
-the symplectic Lie algebra: a matrix has both properties exactly when its inverse image under the
-canonical units Lie equivalence belongs to the Lie subalgebra of the unitary symplectic matrices. -/
+/-- *The Lie algebra of the compact symplectic group is $`\mathfrak{sp}(n)`*, the skew-Hermitian
+matrices in the symplectic Lie algebra: a matrix has both properties exactly when its inverse image
+under the canonical units Lie equivalence belongs to the Lie subalgebra of the unitary symplectic
+matrices. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_GLSymplectic_inf_unitarySubgroup_lieSubalgebra_iff
@@ -114,7 +129,7 @@ theorem unitsLieAlgebraLieEquiv_symm_mem_GLSymplectic_inf_unitarySubgroup_lieSub
     unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sp,
     unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_conjTranspose_eq_neg]
 
-/-- **The compact symplectic group is an embedded Lie subgroup of the general linear group.**
+/-- *The compact symplectic group is an embedded Lie subgroup of the general linear group.*
 Being a closed subgroup of the Lie group of units, the closed-subgroup theorem makes it a Lie
 group for its subspace topology, with smooth inclusion of everywhere split differential. -/
 theorem isEmbeddedLieSubgroup_GLSymplectic_inf_unitarySubgroup :
@@ -158,11 +173,11 @@ end RCLike
 
 variable (l : Type*) [Fintype l] [DecidableEq l]
 
-/-- **`𝔰𝔭(2n, ℂ)` is the complexification of the Lie algebra of `Sp(n)`.**  The matrix
-coordinates of the Lie algebra of the compact symplectic group, with values in the symplectic Lie
-algebra, exhibit `𝔰𝔭(2n, ℂ)` as its base change from `ℝ` to `ℂ`: the symplectic Lie algebra is
-closed under the conjugate transpose, and its skew-Hermitian elements are the Lie algebra of
-`Sp(n)`. -/
+/-- *$`\mathfrak{sp}(2n, \mathbb{C})` is the complexification of the Lie algebra of
+$`\operatorname{Sp}(n)`.* The matrix coordinates of the Lie algebra of the compact symplectic group,
+with values in the symplectic Lie algebra, exhibit $`\mathfrak{sp}(2n, \mathbb{C})` as its base
+change from $`\mathbb{R}` to $`\mathbb{C}`: the symplectic Lie algebra is closed under the conjugate
+transpose, and its skew-Hermitian elements are the Lie algebra of $`\operatorname{Sp}(n)`. -/
 theorem isBaseChange_complex_GLSymplectic_inf_unitarySubgroup :
     IsBaseChange ℂ (LinearMap.codRestrict
       ((LieAlgebra.Symplectic.sp l ℂ).toSubmodule.restrictScalars ℝ)
@@ -190,10 +205,10 @@ theorem isBaseChange_complex_GLSymplectic_inf_unitarySubgroup :
     exact (unitsLieAlgebraLieEquiv_symm_mem_GLSymplectic_inf_unitarySubgroup_lieSubalgebra_iff
       A).2 ⟨hA, hskew⟩
 
-/-- **The complexification of the Lie algebra of `Sp(n)` is `𝔰𝔭(2n, ℂ)`**: the isomorphism of
-complex Lie algebras from the Lie algebra of the compact symplectic group with scalars extended to
-`ℂ` onto the complex symplectic Lie algebra, sending `c ⊗ X` to `c` times the matrix coordinates
-of `X`. -/
+/-- *The complexification of the Lie algebra of $`\operatorname{Sp}(n)` is
+$`\mathfrak{sp}(2n, \mathbb{C})`*: the isomorphism of complex Lie algebras from the Lie algebra of
+the compact symplectic group with scalars extended to $`\mathbb{C}` onto the complex symplectic Lie
+algebra, sending $`c \otimes X` to $`c` times the matrix coordinates of $`X`. -/
 def compactSymplecticComplexificationLieEquiv :
     ℂ ⊗[ℝ] lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix (l ⊕ l) (l ⊕ l) ℂ))
         (GLSymplectic l ℂ ⊓ unitarySubgroup (GL (l ⊕ l) ℂ) :
@@ -211,7 +226,7 @@ theorem coe_compactSymplecticComplexificationLieEquiv_tmul (c : ℂ)
         (X : LeftInvariantDerivation _ _) :=
   (isBaseChange_complex_GLSymplectic_inf_unitarySubgroup l).coe_lieEquivOfCodRestrict_tmul c X
 
-/-- The inverse isomorphism sends the matrix coordinates of `X` back to `1 ⊗ X`. -/
+/-- The inverse isomorphism sends the matrix coordinates of {lean}`X` back to $`1 \otimes X`. -/
 theorem compactSymplecticComplexificationLieEquiv_symm_apply
     (X : lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix (l ⊕ l) (l ⊕ l) ℂ))
       (GLSymplectic l ℂ ⊓ unitarySubgroup (GL (l ⊕ l) ℂ) :

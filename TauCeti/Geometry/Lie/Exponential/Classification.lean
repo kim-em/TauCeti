@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.LocalInverse
 public import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of continuous one-parameter subgroups
@@ -18,10 +21,12 @@ zero, eventually scale exactly under time halving, and therefore determine one g
 
 ## Main results
 
-* `existsUnique_eq_mulInvariantOneParameterSubgroup`: tangent-vector existence and uniqueness.
-* `oneParameterSubgroupEquiv`: the classification equivalence between left-invariant derivations and
-  continuous one-parameter subgroups.
-* `existsUnique_eq_oneParameterSubgroup`: the derivation-based existence-and-uniqueness statement.
+* {forward}`existsUnique_eq_mulInvariantOneParameterSubgroup`: tangent-vector existence and
+  uniqueness.
+* {forward}`oneParameterSubgroupEquiv`: the classification equivalence between left-invariant
+  derivations and continuous one-parameter subgroups.
+* {forward}`existsUnique_eq_oneParameterSubgroup`: the derivation-based existence-and-uniqueness
+  statement.
 -/
 
 public section
@@ -31,7 +36,7 @@ open scoped ContDiff Manifold Topology
 
 noncomputable section
 
-/-- The dyadic time step `2⁻ⁿ`. -/
+/-- The dyadic time step $`2^{-n}`. -/
 private def dyadicStep (n : ℕ) : ℝ := (2 : ℝ)⁻¹ ^ n
 
 /-- Every dyadic time step is positive. -/
@@ -66,7 +71,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The local logarithm of a continuous one-parameter subgroup at time `2⁻ⁿ`. -/
+/-- The local logarithm of a continuous one-parameter subgroup at time $`2^{-n}`. -/
 private noncomputable def continuousOneParameterLog [FiniteDimensional ℝ E] [LieGroup I ∞ G]
     [T2Space G] [BoundarylessManifold I G]
     (φ : ContinuousMonoidHom (Multiplicative ℝ) G) (n : ℕ) : E :=

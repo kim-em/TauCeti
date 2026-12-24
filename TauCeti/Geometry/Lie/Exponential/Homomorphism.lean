@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.LocalInverse
 import TauCeti.Geometry.Manifold.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing smooth homomorphisms through the exponential
@@ -18,11 +21,11 @@ subgroup presentations from the linear maps between their Lie algebras.
 
 ## Main results
 
-* `TauCeti.Lie.contMDiff_of_map_lieExp`: exponential intertwining implies smoothness.
+* {forward}`TauCeti.Lie.contMDiff_of_map_lieExp`: exponential intertwining implies smoothness.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Proposition 20.8(a, f),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Proposition 20.8(a, f),
   pp.519–521, for smoothness of the exponential and its local smooth inverse.
 -/
 

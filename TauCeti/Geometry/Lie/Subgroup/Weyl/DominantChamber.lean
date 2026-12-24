@@ -9,88 +9,101 @@ public import TauCeti.Algebra.Lie.InvariantForm.RootPlane.Reduced
 public import TauCeti.Geometry.Lie.Subgroup.Weyl.StabilizerType
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Face
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominant chamber of a compact Lie group
 
-Let `T` be a maximal torus of a compact connected Lie group `G`, with Lie algebra `𝔱 ⊆ 𝔤`, let `B`
-be a symmetric positive definite invariant form on `𝔤`, and let `𝔤 = 𝔱 ⊕ E₁ ⊕ ⋯ ⊕ E_r` be a
-decomposition into nonzero real root planes with nonzero roots `α_i`
-(`TauCeti.IsRootPlaneDecomposition`). The real roots `±α_i` form a root pairing `P` on `(𝔱*, 𝔱)`
-(`TauCeti.IsRootPlaneDecomposition.rootPairing`), and a base `b` of `P` has a closed dominant
-chamber in `𝔱`, the weight space of the coroot pairing `P^∨`:
+Let $`T` be a maximal torus of a compact connected Lie group $`G`, with Lie algebra
+$`\mathfrak{t} \subseteq \mathfrak{g}`, let $`B` be a symmetric positive definite invariant form on
+$`\mathfrak{g}`, and let $`\mathfrak{g} = \mathfrak{t} \oplus E_1 \oplus \cdots \oplus E_r` be a
+decomposition into nonzero real root planes with nonzero roots $`\alpha_i`
+({name}`TauCeti.IsRootPlaneDecomposition`). The real roots $`\pm\alpha_i` form a root pairing $`P`
+on $`(\mathfrak{t}^*, \mathfrak{t})` ({name}`TauCeti.IsRootPlaneDecomposition.rootPairing`), and a
+base $`b` of $`P` has a closed dominant chamber in $`\mathfrak{t}`, the weight space of the coroot
+pairing $`P^\vee`:
 
-`C_b = {X ∈ 𝔱 | γ(X) ≥ 0 for every simple root γ of b}`
+$`C_b = \{X \in \mathfrak{t} \mid \gamma(X) \ge 0 \text{ for every simple root } \gamma \text{ of } b\}`
 
-(`RootPairing.dominantChamber P.flip b.flip`). The roots vanish on the central elements of `𝔱`,
-so `C_b` contains them, walls included. This file identifies `C_b` with the closed Weyl chamber
-`{X ∈ 𝔱 | 0 ≤ α_i(X₀) α_i(X) for every i}` of any `X₀` in its interior (`TauCeti.closedChamber`)
-and transports the results proved for that chamber.
+({name}`RootPairing.dominantChamber` of $`P.flip` and $`b.flip`). The roots vanish on the central
+elements of $`\mathfrak{t}`, so $`C_b` contains them, walls included. This file identifies $`C_b`
+with the closed Weyl chamber
+$`\{X \in \mathfrak{t} \mid 0 \le \alpha_i(X_0)\, \alpha_i(X) \text{ for every } i\}` of any $`X_0`
+in its interior ({name}`TauCeti.closedChamber`) and transports the results proved for that chamber.
 
-* **The two chambers agree**
-  (`TauCeti.IsRootPlaneDecomposition.closedChamber_eq_dominantChamber`). For `X₀` in the open
-  chamber of `b`, every positive root is positive and every negative root negative at `X₀`, so
-  `X ∈ 𝔱` lies on the same closed side of each root hyperplane as `X₀` exactly when it is
-  nonnegative on the positive roots, that is, dominant. In particular such an `X₀` is regular
-  (`TauCeti.IsRootPlaneDecomposition.apply_ne_zero_of_mem_openDominantChamber`).
-* **The chamber is the orbit space.** Every adjoint orbit of `G` meets `C_b` in exactly one point
-  (`TauCeti.Lie.IsMaximalTorus.existsUnique_mem_dominantChamber_Ad`), and `C_b` is homeomorphic
-  to the adjoint orbit space `𝔤 / Ad G` and to the coadjoint orbit space `𝔤* / Ad* G`
-  (`TauCeti.Lie.IsMaximalTorus.dominantChamberOrbitHomeomorph`,
-  `TauCeti.Lie.IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph`), the latter placing
-  `X ∈ C_b` at the coadjoint orbit of its covector `B'(X, ·)` for an invariant form `B'`. Every
-  stabilizer type of the adjoint action occurs on `C_b`
-  (`TauCeti.Lie.IsMaximalTorus.exists_mem_dominantChamber_map_conj_stabilizer_eq`).
-* **Stabilizers and the faces of the chamber.** The open faces of `C_b` are the sets of dominant
-  points lying on the same simple walls (`RootPairing.wallIndices`). For dominant `X` the adjoint
-  stabilizer `Z_G(X)` is contained in `Z_G(Y)` exactly when every simple wall through `X` passes
-  through `Y` (`stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset`), so two
-  dominant points have the same stabilizer exactly when they lie in the same open face
-  (`stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq`). The root planes
-  entering the Lie algebra of `Z_G(X)` are those whose roots lie in the span of the simple roots
-  of the walls through `X`
-  (`le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span`).
-  These three are in the namespace `TauCeti.IsRootPlaneDecomposition`.
-  Every set of simple roots is the set of walls through some dominant point
-  (`TauCeti.exists_mem_dominantChamber_wallIndices_eq`), so the stabilizers of dominant points
-  correspond to the open faces of `C_b`, a larger set of walls giving a larger stabilizer.
-* **The centre splits off.** The roots vanish exactly on the centre `𝔷` of `𝔤`, which lies in `𝔱`,
-  and `𝔱 = 𝔷 ⊕ 𝔱_ss` with `𝔱_ss = 𝔱 ∩ [𝔤, 𝔤]`. Writing a dominant point as `Z + S` with `Z ∈ 𝔷`
-  and `S ∈ 𝔱_ss` identifies `C_b` with `𝔷 × (C_b ∩ 𝔱_ss)`
-  (`TauCeti.IsRootPlaneDecomposition.dominantChamberProdHomeomorph`). So the coadjoint orbit
-  space is homeomorphic to the product of the centre with the semisimple chamber `C_b ∩ 𝔱_ss`
-  (`TauCeti.Lie.IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph`), sending
-  `(Z, S)` to the coadjoint orbit of `B'(Z + S, ·)`.
+* *The two chambers agree*
+  ({forward}`TauCeti.IsRootPlaneDecomposition.closedChamber_eq_dominantChamber`). For $`X_0` in the
+  open chamber of $`b`, every positive root is positive and every negative root negative at $`X_0`,
+  so $`X \in \mathfrak{t}` lies on the same closed side of each root hyperplane as $`X_0` exactly
+  when it is nonnegative on the positive roots, that is, dominant. In particular such an $`X_0` is
+  regular ({forward}`TauCeti.IsRootPlaneDecomposition.apply_ne_zero_of_mem_openDominantChamber`).
+* *The chamber is the orbit space.* Every adjoint orbit of $`G` meets $`C_b` in exactly one point
+  ({forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_mem_dominantChamber_Ad`), and $`C_b` is
+  homeomorphic to the adjoint orbit space $`\mathfrak{g} / \operatorname{Ad} G` and to the coadjoint
+  orbit space $`\mathfrak{g}^* / \operatorname{Ad}^* G`
+  ({forward}`TauCeti.Lie.IsMaximalTorus.dominantChamberOrbitHomeomorph`,
+  {forward}`TauCeti.Lie.IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph`), the latter placing
+  $`X \in C_b` at the coadjoint orbit of its covector $`B'(X, \cdot)` for an invariant form $`B'`.
+  Every stabilizer type of the adjoint action occurs on $`C_b`
+  ({forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_dominantChamber_map_conj_stabilizer_eq`).
+* *Stabilizers and the faces of the chamber.* The open faces of $`C_b` are the sets of dominant
+  points lying on the same simple walls ({name}`RootPairing.wallIndices`). For dominant $`X` the
+  adjoint stabilizer $`Z_G(X)` is contained in $`Z_G(Y)` exactly when every simple wall through $`X`
+  passes through $`Y`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset)}`stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset`),
+  so two dominant points have the same stabilizer exactly when they lie in the same open face
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq)}`stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq`).
+  The root planes entering the Lie algebra of $`Z_G(X)` are those whose roots lie in the span of the
+  simple roots of the walls through $`X`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span)}`le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span`).
+  These three are in the namespace {name}`TauCeti.IsRootPlaneDecomposition`. Every set of simple
+  roots is the set of walls through some dominant point
+  ({name}`TauCeti.exists_mem_dominantChamber_wallIndices_eq`), so the stabilizers of dominant points
+  correspond to the open faces of $`C_b`, a larger set of walls giving a larger stabilizer.
+* *The centre splits off.* The roots vanish exactly on the centre $`\mathfrak{z}` of
+  $`\mathfrak{g}`, which lies in $`\mathfrak{t}`, and
+  $`\mathfrak{t} = \mathfrak{z} \oplus \mathfrak{t}_{ss}` with
+  $`\mathfrak{t}_{ss} = \mathfrak{t} \cap [\mathfrak{g}, \mathfrak{g}]`. Writing a dominant point as
+  $`Z + S` with $`Z \in \mathfrak{z}` and $`S \in \mathfrak{t}_{ss}` identifies $`C_b` with
+  $`\mathfrak{z} \times (C_b \cap \mathfrak{t}_{ss})`
+  ({forward}`TauCeti.IsRootPlaneDecomposition.dominantChamberProdHomeomorph`). So the coadjoint
+  orbit space is homeomorphic to the product of the centre with the semisimple chamber
+  $`C_b \cap \mathfrak{t}_{ss}`
+  ({forward}`TauCeti.Lie.IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph`), sending
+  $`(Z, S)` to the coadjoint orbit of $`B'(Z + S, \cdot)`.
 
 ## Main results
 
-* `TauCeti.IsRootPlaneDecomposition.closedChamber_eq_dominantChamber`: the closed Weyl chamber
-  of a strictly dominant element is the closed dominant chamber.
-* `TauCeti.Lie.IsMaximalTorus.existsUnique_mem_dominantChamber_Ad`,
-  `TauCeti.Lie.IsMaximalTorus.existsUnique_mem_dominantChamber_orbitRel_coadjointRepresentation`:
+* {forward}`TauCeti.IsRootPlaneDecomposition.closedChamber_eq_dominantChamber`: the closed Weyl
+  chamber of a strictly dominant element is the closed dominant chamber.
+* {forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_mem_dominantChamber_Ad`,
+  {forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_mem_dominantChamber_orbitRel_coadjointRepresentation`:
   every adjoint orbit, and every coadjoint orbit, meets the dominant chamber exactly once.
-* `TauCeti.Lie.IsMaximalTorus.dominantChamberOrbitHomeomorph`,
-  `TauCeti.Lie.IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph`: the dominant chamber is
-  homeomorphic to the adjoint and to the coadjoint orbit space.
-* `stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset`,
-  `stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq`, in the namespace
-  `TauCeti.IsRootPlaneDecomposition`: adjoint stabilizers of dominant points are ordered like the
-  faces of the chamber.
-* `le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span`, in the
-  namespace `TauCeti.IsRootPlaneDecomposition`: the root planes in the Lie algebra of the
-  stabilizer of a dominant point.
-* `TauCeti.IsRootPlaneDecomposition.dominantChamberProdHomeomorph`: the dominant chamber is the
-  product of the centre and the dominant part of `𝔱 ∩ [𝔤, 𝔤]`.
-* `TauCeti.Lie.IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph`: the coadjoint
-  orbit space is the product of the centre and that semisimple chamber.
+* {forward}`TauCeti.Lie.IsMaximalTorus.dominantChamberOrbitHomeomorph`,
+  {forward}`TauCeti.Lie.IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph`: the dominant
+  chamber is homeomorphic to the adjoint and to the coadjoint orbit space.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset)}`stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq)}`stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`: adjoint stabilizers of dominant points
+  are ordered like the faces of the chamber.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span)}`le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span`,
+  in the namespace {name}`TauCeti.IsRootPlaneDecomposition`: the root planes in the Lie algebra of
+  the stabilizer of a dominant point.
+* {forward}`TauCeti.IsRootPlaneDecomposition.dominantChamberProdHomeomorph`: the dominant chamber is
+  the product of the centre and the dominant part of
+  $`\mathfrak{t} \cap [\mathfrak{g}, \mathfrak{g}]`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph`: the
+  coadjoint orbit space is the product of the centre and that semisimple chamber.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, § 2 (Weyl chambers and the Weyl group).
-* M. M. Alexandrino and R. G. Bettiol, *Lie Groups and Geometric Aspects of Isometric Actions*,
+* M. M. Alexandrino and R. G. Bettiol, _Lie Groups and Geometric Aspects of Isometric Actions_,
   Springer, 2015, Theorem 4.31 and Lemma 4.26.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter V, §1 (facets of a chamber).
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter V, §1 (facets of a chamber).
 -/
 
 public section
@@ -115,8 +128,8 @@ variable {L ι : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥)
   (hα : ∀ i, α i ≠ 0) (b : (hD.rootPairing hBs hBp hB hE hα).Base)
 
-/-- **A strictly dominant element is regular.** If every simple root of a base of the real roots is
-positive at `X₀ ∈ 𝔱`, then no root `α_i` vanishes at `X₀`. -/
+/-- *A strictly dominant element is regular.* If every simple root of a base of the real roots is
+positive at $`X_0 \in \mathfrak{t}`, then no root $`\alpha_i` vanishes at {lean}`X₀`. -/
 theorem apply_ne_zero_of_mem_openDominantChamber {X₀ : t}
     (hX₀ : X₀ ∈ openDominantChamber (hD.rootPairing hBs hBp hB hE hα).flip b.flip) (i : ι) :
     α i X₀ ≠ 0 := by
@@ -124,10 +137,10 @@ theorem apply_ne_zero_of_mem_openDominantChamber {X₀ : t}
     (rootIndex i)
   rwa [rootPairing_flip_coroot'_apply, coe_rootIndex] at this
 
-/-- **The closed Weyl chamber of a strictly dominant element is the dominant chamber.** For a base
-`b` of the real roots `±α_i` and `X₀ ∈ 𝔱` at which every simple root is positive, an element of `𝔱`
-lies, for every `i`, on the same closed side of `ker α_i` as `X₀` exactly when every simple root is
-nonnegative on it. -/
+/-- *The closed Weyl chamber of a strictly dominant element is the dominant chamber.* For a base
+{lean}`b` of the real roots $`\pm\alpha_i` and $`X_0 \in \mathfrak{t}` at which every simple root is
+positive, an element of $`\mathfrak{t}` lies, for every $`i`, on the same closed side of
+$`\ker \alpha_i` as {lean}`X₀` exactly when every simple root is nonnegative on it. -/
 theorem closedChamber_eq_dominantChamber {X₀ : t}
     (hX₀ : X₀ ∈ openDominantChamber (hD.rootPairing hBs hBp hB hE hα).flip b.flip) :
     (closedChamber α X₀ : Set t) =
@@ -169,14 +182,15 @@ variable {L ι : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
   (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef) (hB : B.lieInvariant L) (hE : ∀ i, E i ≠ ⊥)
   (hα : ∀ i, α i ≠ 0) (b : (hD.rootPairing hBs hBp hB hE hα).Base)
 
-/-- **The dominant chamber is the product of the centre and its semisimple part.** For a symmetric
-positive definite invariant form on a finite-dimensional real Lie algebra `L` with a topology
-making it a Hausdorff topological vector space, a root-plane decomposition of `L` over `t` with
-nonzero planes and nonzero roots, and a base `b` of the real roots, `t` splits as `𝔷 ⊕ t_ss`
-into its central elements and its part `t_ss = t ∩ [L, L]` in the derived algebra. Writing a
-dominant `X ∈ t` as `Z + S` with `Z ∈ 𝔷` and `S ∈ t_ss` is a homeomorphism from the closed
-dominant chamber `C_b` onto `𝔷 × (C_b ∩ t_ss)`. It is the splitting
-`TauCeti.closedChamberProdHomeomorph` of the closed chamber of a strictly dominant element. -/
+/-- *The dominant chamber is the product of the centre and its semisimple part.* For a symmetric
+positive definite invariant form on a finite-dimensional real Lie algebra {lean}`L` with a topology
+making it a Hausdorff topological vector space, a root-plane decomposition of {lean}`L` over
+{lean}`t` with nonzero planes and nonzero roots, and a base {lean}`b` of the real roots, {lean}`t`
+splits as $`\mathfrak{z} \oplus t_{ss}` into its central elements and its part
+$`t_{ss} = t \cap [L, L]` in the derived algebra. Writing a dominant $`X \in t` as $`Z + S` with
+$`Z \in \mathfrak{z}` and $`S \in t_{ss}` is a homeomorphism from the closed dominant chamber $`C_b`
+onto $`\mathfrak{z} \times (C_b \cap t_{ss})`. It is the splitting
+{name}`TauCeti.closedChamberProdHomeomorph` of the closed chamber of a strictly dominant element. -/
 noncomputable def dominantChamberProdHomeomorph :
     dominantChamber (hD.rootPairing hBs hBp hB hE hα).flip b.flip ≃ₜ
       (LieAlgebra.center ℝ L).toSubmodule.comap t.subtype ×
@@ -199,8 +213,8 @@ noncomputable def dominantChamberProdHomeomorph :
       rw [Homeomorph.refl_apply, id, hC, ← add_mem_closedChamber_iff hZ hc 0, ZeroMemClass.coe_zero,
         zero_add]
 
-/-- The first component of `IsRootPlaneDecomposition.dominantChamberProdHomeomorph` is the
-projection onto the central elements of `t` along `t ∩ [L, L]`. -/
+/-- The first component of {name}`IsRootPlaneDecomposition.dominantChamberProdHomeomorph` is the
+projection onto the central elements of {lean}`t` along $`t \cap [L, L]`. -/
 @[simp]
 theorem dominantChamberProdHomeomorph_apply_fst
     (X : dominantChamber (hD.rootPairing hBs hBp hB hE hα).flip b.flip) :
@@ -212,8 +226,8 @@ theorem dominantChamberProdHomeomorph_apply_fst
     Prod.map_fst, Homeomorph.refl_apply, id, closedChamberProdHomeomorph_apply_fst,
     Homeomorph.subtype_apply_coe]
 
-/-- The second component of `IsRootPlaneDecomposition.dominantChamberProdHomeomorph` is the
-projection onto `t ∩ [L, L]` along the central elements of `t`. -/
+/-- The second component of {name}`IsRootPlaneDecomposition.dominantChamberProdHomeomorph` is the
+projection onto $`t \cap [L, L]` along the central elements of {lean}`t`. -/
 @[simp]
 theorem coe_dominantChamberProdHomeomorph_apply_snd
     (X : dominantChamber (hD.rootPairing hBs hBp hB hE hα).flip b.flip) :
@@ -226,8 +240,8 @@ theorem coe_dominantChamberProdHomeomorph_apply_snd
     Prod.map_snd, Homeomorph.subtype_apply_coe, Homeomorph.refl_apply, id,
     coe_closedChamberProdHomeomorph_apply_snd]
 
-/-- The inverse of `IsRootPlaneDecomposition.dominantChamberProdHomeomorph` adds the central and
-the semisimple component. -/
+/-- The inverse of {name}`IsRootPlaneDecomposition.dominantChamberProdHomeomorph` adds the central
+and the semisimple component. -/
 @[simp]
 theorem coe_dominantChamberProdHomeomorph_symm_apply
     (ZS : (LieAlgebra.center ℝ L).toSubmodule.comap t.subtype ×
@@ -283,10 +297,11 @@ private theorem exists_closedChamber_eq_dominantChamber :
   ⟨X₀, hD.apply_ne_zero_of_mem_openDominantChamber hBs hBp hB hV hα b hX₀,
     hD.closedChamber_eq_dominantChamber hBs hBp hB hV hα b hX₀⟩
 
-/-- **Every adjoint orbit meets the dominant chamber in exactly one point.** For a maximal torus
-`T` of a compact connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero
-planes for a symmetric positive definite invariant form, and a base `b` of the real roots, each
-`Z ∈ 𝔤` is carried by the adjoint action to exactly one dominant point of `𝔱`. -/
+/-- *Every adjoint orbit meets the dominant chamber in exactly one point.* For a maximal torus
+{lean}`T` of a compact connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over
+$`\mathfrak{t}` with nonzero planes for a symmetric positive definite invariant form, and a base
+{lean}`b` of the real roots, each $`Z \in \mathfrak{g}` is carried by the adjoint action to exactly
+one dominant point of $`\mathfrak{t}`. -/
 theorem IsMaximalTorus.existsUnique_mem_dominantChamber_Ad (Z : LeftInvariantDerivation I G) :
     ∃! Y : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule,
       Y ∈ dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip ∧
@@ -295,10 +310,12 @@ theorem IsMaximalTorus.existsUnique_mem_dominantChamber_Ad (Z : LeftInvariantDer
   rw [← hC]
   exact hT.existsUnique_mem_closedChamber_Ad hBs hBp hB hD hV hX₀ Z
 
-/-- **The dominant chamber is the adjoint orbit space.** For a maximal torus `T` of a compact
-connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes for a
-symmetric positive definite invariant form, and a base `b` of the real roots, sending a dominant
-point of `𝔱` to its adjoint orbit is a homeomorphism onto `𝔤 / Ad G`. -/
+/-- *The dominant chamber is the adjoint orbit space.* For a maximal torus {lean}`T` of a compact
+connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over $`\mathfrak{t}` with nonzero
+planes for a symmetric positive definite invariant form, and a base {lean}`b` of the real roots,
+sending a dominant point of $`\mathfrak{t}` to its adjoint orbit is a homeomorphism onto
+$`\mathfrak{g} / \operatorname{Ad} G`.
+-/
 def IsMaximalTorus.dominantChamberOrbitHomeomorph :
     dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip ≃ₜ
       Quotient (continuousAdjointRepresentation (I := I) (G := G)).toRepresentation.orbitRel :=
@@ -306,8 +323,8 @@ def IsMaximalTorus.dominantChamberOrbitHomeomorph :
   (Homeomorph.setCongr hX₀.2).symm.trans
     (hT.closedChamberOrbitHomeomorph hBs hBp hB hD hV hX₀.1)
 
-/-- The homeomorphism `IsMaximalTorus.dominantChamberOrbitHomeomorph` sends a dominant point to
-its adjoint orbit. -/
+/-- The homeomorphism {name}`IsMaximalTorus.dominantChamberOrbitHomeomorph` sends a dominant point
+to its adjoint orbit. -/
 @[simp]
 theorem IsMaximalTorus.dominantChamberOrbitHomeomorph_apply
     (X : dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip) :
@@ -324,11 +341,12 @@ tangent Lie algebra `𝔤` on which the coadjoint representation is defined. -/
 local notation "evalOne" => leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
   (BoundarylessManifold.isInteriorPoint (x := (1 : G)))
 
-/-- **Every coadjoint orbit contains exactly one dominant covector.** For a maximal torus `T` of a
-compact connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes for a
-symmetric positive definite invariant form, a base `b` of the real roots, and an invariant form
-`B'` with trivial left radical on the tangent Lie algebra `𝔤`, every covector `ν ∈ 𝔤*` lies in the
-coadjoint orbit of `B'(X, ·)` for exactly one dominant `X ∈ 𝔱`. -/
+/-- *Every coadjoint orbit contains exactly one dominant covector.* For a maximal torus {lean}`T` of
+a compact connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over $`\mathfrak{t}`
+with nonzero planes for a symmetric positive definite invariant form, a base {lean}`b` of the real
+roots, and an invariant form {lean}`B'` with trivial left radical on the tangent Lie algebra
+$`\mathfrak{g}`, every covector $`\nu \in \mathfrak{g}^*` lies in the coadjoint orbit of
+$`B'(X, \cdot)` for exactly one dominant $`X \in \mathfrak{t}`. -/
 theorem IsMaximalTorus.existsUnique_mem_dominantChamber_orbitRel_coadjointRepresentation
     {B' : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     (hB' : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B')
@@ -342,10 +360,11 @@ theorem IsMaximalTorus.existsUnique_mem_dominantChamber_orbitRel_coadjointRepres
     hB' hB's ν
 
 omit [ConnectedSpace G] in
-/-- **Every adjoint stabilizer is conjugate to the stabilizer of a dominant point.** For a maximal
-torus `T` of a compact Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes
-for a symmetric positive definite invariant form, and a base `b` of the real roots, the adjoint
-stabilizer `Z_G(Z)` of every `Z ∈ 𝔤` is conjugate to `Z_G(Y)` for some dominant `Y ∈ 𝔱`. -/
+/-- *Every adjoint stabilizer is conjugate to the stabilizer of a dominant point.* For a maximal
+torus {lean}`T` of a compact Lie group, a root-plane decomposition of $`\mathfrak{g}` over
+$`\mathfrak{t}` with nonzero planes for a symmetric positive definite invariant form, and a base
+{lean}`b` of the real roots, the adjoint stabilizer $`Z_G(Z)` of every $`Z \in \mathfrak{g}` is
+conjugate to $`Z_G(Y)` for some dominant $`Y \in \mathfrak{t}`. -/
 theorem IsMaximalTorus.exists_mem_dominantChamber_map_conj_stabilizer_eq
     (Z : LeftInvariantDerivation I G) :
     ∃ Y ∈ dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip, ∃ g : G,
@@ -363,12 +382,13 @@ variable {B' : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
   [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
   [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))]
 
-/-- **The dominant chamber is the coadjoint orbit space.** For a maximal torus `T` of a compact
-connected Lie group, a root-plane decomposition of `𝔤` over `𝔱` with nonzero planes for a
-symmetric positive definite invariant form, a base `b` of the real roots, and an invariant form
-`B'` with trivial left radical on the tangent Lie algebra, sending a dominant point `X` of `𝔱` to
-the coadjoint orbit of its covector `B' (X, ·)` is a homeomorphism onto `𝔤* / Ad* G`, for the
-module topology on `𝔤*`. -/
+/-- *The dominant chamber is the coadjoint orbit space.* For a maximal torus {lean}`T` of a compact
+connected Lie group, a root-plane decomposition of $`\mathfrak{g}` over $`\mathfrak{t}` with nonzero
+planes for a symmetric positive definite invariant form, a base {lean}`b` of the real roots, and an
+invariant form {lean}`B'` with trivial left radical on the tangent Lie algebra, sending a dominant
+point $`X` of $`\mathfrak{t}` to the coadjoint orbit of its covector $`B' (X, \cdot)` is a
+homeomorphism onto $`\mathfrak{g}^* / \operatorname{Ad}^* G`, for the module topology on
+$`\mathfrak{g}^*`. -/
 def IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph :
     dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip ≃ₜ
       Quotient (coadjointRepresentation ℝ I G).orbitRel :=
@@ -376,8 +396,8 @@ def IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph :
   (Homeomorph.setCongr hX₀.2).symm.trans
     (hT.closedChamberCoadjointOrbitHomeomorph hBs hBp hB hD hV hX₀.1 hB' hB's)
 
-/-- The homeomorphism `IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph` sends a dominant
-point `X` to the coadjoint orbit of `B' (X, ·)`. -/
+/-- The homeomorphism {name}`IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph` sends a
+dominant point {lean}`X` to the coadjoint orbit of $`B' (X, \cdot)`. -/
 @[simp]
 theorem IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph_apply
     (X : dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip) :
@@ -390,13 +410,15 @@ theorem IsMaximalTorus.dominantChamberCoadjointOrbitHomeomorph_apply
   -- `(Homeomorph.setCongr h).symm X` is `X`, seen as a point of the other set.
   rfl
 
-/-- **The coadjoint orbit space is the product of the centre and the semisimple chamber.** For a
-maximal torus `T` of a compact connected Lie group, a root-plane decomposition of `𝔤` over `𝔱`
-with nonzero planes for a symmetric positive definite invariant form, a base `b` of the real roots,
-and an invariant form `B'` with trivial left radical on the tangent Lie algebra, let `𝔷` be the
-centre of `𝔤`, which lies in `𝔱`, and `𝔱_ss = 𝔱 ∩ [𝔤, 𝔤]`. Sending `(Z, S)`, with `Z ∈ 𝔷` and `S` a
-dominant point of `𝔱_ss`, to the coadjoint orbit of the covector `B' (Z + S, ·)` is a homeomorphism
-onto `𝔤* / Ad* G`, for the module topology on `𝔤*`. -/
+/-- *The coadjoint orbit space is the product of the centre and the semisimple chamber.* For a
+maximal torus {lean}`T` of a compact connected Lie group, a root-plane decomposition of
+$`\mathfrak{g}` over $`\mathfrak{t}` with nonzero planes for a symmetric positive definite invariant
+form, a base {lean}`b` of the real roots, and an invariant form {lean}`B'` with trivial left radical
+on the tangent Lie algebra, let $`\mathfrak{z}` be the centre of $`\mathfrak{g}`, which lies in
+$`\mathfrak{t}`, and $`\mathfrak{t}_{ss} = \mathfrak{t} \cap [\mathfrak{g}, \mathfrak{g}]`. Sending
+$`(Z, S)`, with $`Z \in \mathfrak{z}` and $`S` a dominant point of $`\mathfrak{t}_{ss}`, to the
+coadjoint orbit of the covector $`B' (Z + S, \cdot)` is a homeomorphism onto
+$`\mathfrak{g}^* / \operatorname{Ad}^* G`, for the module topology on $`\mathfrak{g}^*`. -/
 noncomputable def IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph :
     ((LieAlgebra.center ℝ (LeftInvariantDerivation I G)).toSubmodule.comap
           (lieSubalgebraOfSubgroup (I := I) T).toSubmodule.subtype ×
@@ -408,8 +430,8 @@ noncomputable def IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomor
   (hD.dominantChamberProdHomeomorph hBs hBp hB hV hα b).symm.trans
     (hT.dominantChamberCoadjointOrbitHomeomorph hBs hBp hB hD hV hα b hB' hB's)
 
-/-- The homeomorphism `IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph` sends
-`(Z, S)` to the coadjoint orbit of `B' (Z + S, ·)`. -/
+/-- The homeomorphism {name}`IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph` sends
+$`(Z, S)` to the coadjoint orbit of $`B' (Z + S, \cdot)`. -/
 @[simp]
 theorem IsMaximalTorus.centerProdDominantChamberCoadjointOrbitHomeomorph_apply
     (ZS : (LieAlgebra.center ℝ (LeftInvariantDerivation I G)).toSubmodule.comap
@@ -441,11 +463,12 @@ variable {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)}
   (hB : B.lieInvariant (LeftInvariantDerivation I G)) (hV : ∀ i, V i ≠ ⊥) (hα : ∀ i, α i ≠ 0)
   {b : (hD.rootPairing hBs hBp hB hV hα).Base}
 
-/-- **Adjoint stabilizers of dominant points are ordered like faces.** For a compact connected Lie
-group, a decomposition `𝔤 = 𝔱 ⊕ E₁ ⊕ ⋯ ⊕ E_r` into nonzero root planes with nonzero roots for a
-symmetric positive definite invariant form, a base `b` of the real roots, a dominant `X ∈ 𝔱` and any
-`Y ∈ 𝔱`, the adjoint stabilizer `Z_G(X)` lies in `Z_G(Y)` exactly when every simple wall through
-`X` passes through `Y`. -/
+/-- *Adjoint stabilizers of dominant points are ordered like faces.* For a compact connected Lie
+group, a decomposition $`\mathfrak{g} = \mathfrak{t} \oplus E_1 \oplus \cdots \oplus E_r` into
+nonzero root planes with nonzero roots for a symmetric positive definite invariant form, a base
+{lean}`b` of the real roots, a dominant $`X \in \mathfrak{t}` and any $`Y \in \mathfrak{t}`, the
+adjoint stabilizer $`Z_G(X)` lies in $`Z_G(Y)` exactly when every simple wall through {lean}`X`
+passes through {lean}`Y`. -/
 theorem stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset {X : t}
     (hX : X ∈ dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip) (Y : t) :
     (continuousAdjointRepresentation (I := I) (G := G)).toRepresentation.stabilizer
@@ -465,8 +488,8 @@ theorem stabilizer_continuousAdjointRepresentation_le_iff_wallIndices_subset {X 
   · rw [hi] at hγ ⊢
     simpa using h i (by simpa using hγ)
 
-/-- **Two dominant points have the same adjoint stabilizer exactly when they lie in the same open
-face** of the dominant chamber, that is, on the same simple walls. -/
+/-- *Two dominant points have the same adjoint stabilizer exactly when they lie in the same open
+face* of the dominant chamber, that is, on the same simple walls. -/
 theorem stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices_eq {X Y : t}
     (hX : X ∈ dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip)
     (hY : Y ∈ dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip) :
@@ -481,9 +504,10 @@ theorem stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff_wallIndices
     hBs hBp hB hV hα hY, Set.Subset.antisymm_iff]
 
 omit [CompactSpace G] [ConnectedSpace G] in
-/-- **The root planes in the Lie algebra of the stabilizer of a dominant point.** For a dominant
-`X ∈ 𝔱`, the root plane `E_i` lies in the Lie algebra of the adjoint stabilizer `Z_G(X)` exactly
-when its root `α_i` lies in the span of the simple roots of the walls through `X`. -/
+/-- *The root planes in the Lie algebra of the stabilizer of a dominant point.* For a dominant
+$`X \in \mathfrak{t}`, the root plane $`E_i` lies in the Lie algebra of the adjoint stabilizer
+$`Z_G(X)` exactly when its root $`\alpha_i` lies in the span of the simple roots of the walls
+through {lean}`X`. -/
 theorem le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff_mem_span
     {X : t} (hX : X ∈ dominantChamber (hD.rootPairing hBs hBp hB hV hα).flip b.flip) (i : ι) :
     V i ≤ (lieSubalgebraOfSubgroup (I := I)

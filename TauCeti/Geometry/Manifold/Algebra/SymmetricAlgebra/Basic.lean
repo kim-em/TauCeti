@@ -8,45 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Evaluation
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth polynomial evaluations of a symmetric algebra on the continuous dual
 
-Let `E` be a normed vector space over a nontrivially normed field `𝕜`. Every vector `x : E`
-defines the continuous linear functional `ContinuousLinearMap.apply 𝕜 𝕜 x : StrongDual 𝕜 E →L[𝕜] 𝕜`,
-which is smooth of every order `n : ℕ∞ω`. By the universal property of `SymmetricAlgebra 𝕜 E`,
-this linear assignment extends to a `𝕜`-algebra homomorphism
+Let $`E` be a normed vector space over a nontrivially normed field $`\mathbb{k}`. Every vector
+$`x : E` defines the continuous linear functional of evaluation at $`x` (given by
+{name}`ContinuousLinearMap.apply`),
+$`\operatorname{apply}_{\mathbb{k}}(x) : \operatorname{StrongDual}(\mathbb{k}, E) \to_{L[\mathbb{k}]} \mathbb{k}`,
+which is smooth of every order $`n \in \mathbb{N}_\infty \cup \{\omega\}`. By the universal
+property of $`\operatorname{SymmetricAlgebra}(\mathbb{k}, E)`, this linear assignment extends to a
+$`\mathbb{k}`-algebra homomorphism
 
-`SymmetricAlgebra.contMDiffEval 𝕜 E n :`
-`  SymmetricAlgebra 𝕜 E →ₐ[𝕜] C^n⟮𝓘(𝕜, StrongDual 𝕜 E), StrongDual 𝕜 E; 𝕜⟯`
+{forward_lean (ns := SymmetricAlgebra)}`SymmetricAlgebra.contMDiffEval 𝕜 E n`: a
+$`\mathbb{k}`-algebra homomorphism from $`\operatorname{SymmetricAlgebra}(\mathbb{k}, E)` to the
+algebra of $`C^n` functions from $`\operatorname{StrongDual}(\mathbb{k}, E)` (with model
+$`\mathcal{I}(\mathbb{k}, \operatorname{StrongDual}(\mathbb{k}, E))`) to $`\mathbb{k}`
 
-evaluating each symmetric tensor `p` at a continuous linear form `ξ` by
-`SymmetricAlgebra.lift ξ.toLinearMap p`.
+evaluating each symmetric tensor $`p` at a continuous linear form $`\xi` by
+$`\operatorname{lift}(\xi)(p)`, using {name}`SymmetricAlgebra.lift` on $`\xi` as a linear map.
 
-When `E` is finite-dimensional over a complete nontrivially normed field `𝕜`, every linear form on
-`E` is continuous and `𝕜` is infinite, so `SymmetricAlgebra.contMDiffEval` is injective.
+When $`E` is finite-dimensional over a complete nontrivially normed field $`\mathbb{k}`, every
+linear form on $`E` is continuous and $`\mathbb{k}` is infinite, so
+{forward}`SymmetricAlgebra.contMDiffEval` is injective.
 
 ## Main definitions
 
-* `SymmetricAlgebra.contMDiffLinearEval`: the `𝕜`-linear map sending `x : E` to `ξ ↦ ξ x` in
-  `C^n⟮𝓘(𝕜, StrongDual 𝕜 E), StrongDual 𝕜 E; 𝕜⟯`.
-* `SymmetricAlgebra.contMDiffEval`: the `𝕜`-algebra homomorphism sending `p : SymmetricAlgebra 𝕜 E`
-  to the `C^n` polynomial function `ξ ↦ SymmetricAlgebra.lift ξ.toLinearMap p` on `StrongDual 𝕜 E`.
+* {forward}`SymmetricAlgebra.contMDiffLinearEval`: the $`\mathbb{k}`-linear map sending $`x : E` to
+  $`\xi \mapsto \xi x` in the $`C^n` functions from $`\operatorname{StrongDual}(\mathbb{k}, E)`
+  (with model $`\mathcal{I}(\mathbb{k}, \operatorname{StrongDual}(\mathbb{k}, E))`) to
+  $`\mathbb{k}`.
+* {forward}`SymmetricAlgebra.contMDiffEval`: the $`\mathbb{k}`-algebra homomorphism sending
+  $`p \in \operatorname{SymmetricAlgebra}(\mathbb{k}, E)` to the $`C^n` polynomial function
+  $`\xi \mapsto \operatorname{lift}(\xi)(p)` (with {name}`SymmetricAlgebra.lift`) on
+  $`\operatorname{StrongDual}(\mathbb{k}, E)`.
 
 ## Main results
 
-* `SymmetricAlgebra.contMDiffEval_apply`, `SymmetricAlgebra.coe_contMDiffEval`,
-  `SymmetricAlgebra.coe_contMDiffEval_ι`, `SymmetricAlgebra.evalAlgHom_comp_contMDiffEval`:
-  pointwise, function-level, and generator evaluation formulas.
-* `SymmetricAlgebra.compRightAlgHom_precomp_comp_contMDiffEval`,
-  `SymmetricAlgebra.contMDiffEval_map`: contravariant naturality along a continuous linear map
-  `u : E →L[𝕜] F` and its transpose `u.precomp 𝕜 : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E`.
-* `SymmetricAlgebra.contMDiffEval_injective`: injectivity for finite-dimensional `E` over a
-  complete nontrivially normed field.
+* {forward}`SymmetricAlgebra.contMDiffEval_apply`, {forward}`SymmetricAlgebra.coe_contMDiffEval`,
+  {forward}`SymmetricAlgebra.coe_contMDiffEval_ι`,
+  {forward}`SymmetricAlgebra.evalAlgHom_comp_contMDiffEval`: pointwise, function-level, and
+  generator evaluation formulas.
+* {forward}`SymmetricAlgebra.compRightAlgHom_precomp_comp_contMDiffEval`,
+  {forward}`SymmetricAlgebra.contMDiffEval_map`: contravariant naturality along a continuous linear
+  map $`u` from $`E` to $`F` (over $`\mathbb{k}`) and its transpose
+  $`\operatorname{precomp}_{\mathbb{k}}(u) : \operatorname{StrongDual}(\mathbb{k}, F) \to_{L[\mathbb{k}]} \operatorname{StrongDual}(\mathbb{k}, E)`
+  (given by {name}`ContinuousLinearMap.precomp`).
+* {forward}`SymmetricAlgebra.contMDiffEval_injective`: injectivity for finite-dimensional $`E` over
+  a complete nontrivially normed field.
 
 ## References
 
-* J. E. Marsden and T. S. Ratiu, *Introduction to Mechanics and Symmetry*, 2nd ed., Springer
+* J. E. Marsden and T. S. Ratiu, _Introduction to Mechanics and Symmetry_, 2nd ed., Springer
   (1999), §10.1 (smooth polynomial functions on the dual of a Lie algebra).
 -/
 
@@ -61,8 +77,8 @@ section Eval
 variable (𝕜 E : Type*) [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   (n : ℕ∞ω)
 
-/-- Each vector `x : E` defines a `C^n` linear function `ξ ↦ ξ x` on `StrongDual 𝕜 E`, depending
-`𝕜`-linearly on `x`. -/
+/-- Each vector $`x : E` defines a $`C^n` linear function $`\xi \mapsto \xi x` on
+{lean}`StrongDual 𝕜 E`, depending {lean}`𝕜`-linearly on $`x`. -/
 noncomputable def contMDiffLinearEval :
     E →ₗ[𝕜] C^n⟮𝓘(𝕜, StrongDual 𝕜 E), StrongDual 𝕜 E; 𝕜⟯ where
   toFun x := (ContinuousLinearMap.apply 𝕜 𝕜 x : StrongDual 𝕜 E →L[𝕜] 𝕜)
@@ -79,9 +95,9 @@ theorem contMDiffLinearEval_apply (x : E) (ξ : StrongDual 𝕜 E) :
     contMDiffLinearEval 𝕜 E n x ξ = ξ x :=
   (rfl)
 
-/-- **Smooth polynomial evaluation on the continuous dual.** Extending `ξ ↦ ξ x` from generators
-produces a `𝕜`-algebra homomorphism from `SymmetricAlgebra 𝕜 E` to the `C^n` scalar functions on
-`StrongDual 𝕜 E`. -/
+/-- *Smooth polynomial evaluation on the continuous dual.* Extending $`\xi \mapsto \xi x` from
+generators produces a {lean}`𝕜`-algebra homomorphism from {lean}`SymmetricAlgebra 𝕜 E` to the $`C^n`
+scalar functions on {lean}`StrongDual 𝕜 E`. -/
 noncomputable def contMDiffEval :
     SymmetricAlgebra 𝕜 E →ₐ[𝕜] C^n⟮𝓘(𝕜, StrongDual 𝕜 E), StrongDual 𝕜 E; 𝕜⟯ :=
   lift (contMDiffLinearEval 𝕜 E n)
@@ -93,8 +109,8 @@ theorem coe_contMDiffEval_ι (x : E) :
     ⇑(contMDiffEval 𝕜 E n (ι 𝕜 E x)) = ContinuousLinearMap.apply 𝕜 𝕜 x := by
   simp [contMDiffEval]
 
-/-- Composing `SymmetricAlgebra.contMDiffEval` with evaluation at `ξ : StrongDual 𝕜 E` recovers the
-algebraic evaluation `SymmetricAlgebra.lift ξ.toLinearMap`. -/
+/-- Composing {name}`SymmetricAlgebra.contMDiffEval` with evaluation at {lean}`ξ : StrongDual 𝕜 E`
+recovers the algebraic evaluation {lean}`SymmetricAlgebra.lift ξ.toLinearMap`. -/
 @[simp]
 theorem evalAlgHom_comp_contMDiffEval (ξ : StrongDual 𝕜 E) :
     (ContMDiffMap.evalAlgHom ξ).comp (contMDiffEval 𝕜 E n) = lift ξ.toLinearMap := by
@@ -103,29 +119,30 @@ theorem evalAlgHom_comp_contMDiffEval (ξ : StrongDual 𝕜 E) :
 
 variable {n}
 
-/-- Evaluating `contMDiffEval 𝕜 E n p` at `ξ : StrongDual 𝕜 E` computes the algebraic evaluation
-`SymmetricAlgebra.lift ξ.toLinearMap p`. -/
+/-- Evaluating {lean}`contMDiffEval 𝕜 E n p` at {lean}`ξ : StrongDual 𝕜 E` computes the algebraic
+evaluation {lean}`SymmetricAlgebra.lift ξ.toLinearMap p`. -/
 @[simp]
 theorem contMDiffEval_apply (p : SymmetricAlgebra 𝕜 E) (ξ : StrongDual 𝕜 E) :
     contMDiffEval 𝕜 E n p ξ = lift ξ.toLinearMap p := by
   have h := AlgHom.congr_fun (evalAlgHom_comp_contMDiffEval n ξ) p
   rwa [AlgHom.comp_apply, ContMDiffMap.evalAlgHom_apply] at h
 
-/-- Coercing `contMDiffEval 𝕜 E n p` to a function recovers
-`fun ξ : StrongDual 𝕜 E ↦ lift ξ.toLinearMap p`. -/
+/-- Coercing {lean}`contMDiffEval 𝕜 E n p` to a function recovers
+{lean}`fun ξ : StrongDual 𝕜 E ↦ lift ξ.toLinearMap p`. -/
 theorem coe_contMDiffEval (p : SymmetricAlgebra 𝕜 E) :
     ⇑(contMDiffEval 𝕜 E n p) = fun ξ : StrongDual 𝕜 E ↦ lift ξ.toLinearMap p :=
   funext (contMDiffEval_apply p)
 
-/-- **Pointwise contravariant naturality of `contMDiffEval`.** Mapping symmetric tensors along a
-continuous linear map `u : E →L[𝕜] F` corresponds to pulling smooth functions back along
-`u.precomp 𝕜 : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E`. -/
+/-- *Pointwise contravariant naturality of {name}`contMDiffEval`.* Mapping symmetric tensors along a
+continuous linear map {lean}`u : E →L[𝕜] F` corresponds to pulling smooth functions back along
+{lean}`u.precomp 𝕜 : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E`. -/
 theorem contMDiffEval_map {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     (u : E →L[𝕜] F) (p : SymmetricAlgebra 𝕜 E) (ξ : StrongDual 𝕜 F) :
     contMDiffEval 𝕜 F n (map 𝕜 u.toLinearMap p) ξ = contMDiffEval 𝕜 E n p (ξ.comp u) := by
   simp
 
-/-- Bundled form of `SymmetricAlgebra.contMDiffEval_map` using `ContMDiffMap.compRightAlgHom`. -/
+/-- Bundled form of {name}`SymmetricAlgebra.contMDiffEval_map` using
+{name}`ContMDiffMap.compRightAlgHom`. -/
 theorem compRightAlgHom_precomp_comp_contMDiffEval {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] (n : ℕ∞ω) (u : E →L[𝕜] F) :
     (ContMDiffMap.compRightAlgHom 𝕜 𝕜
@@ -138,8 +155,9 @@ theorem compRightAlgHom_precomp_comp_contMDiffEval {F : Type*} [NormedAddCommGro
   refine (ContMDiffMap.compRightAlgHom_apply 𝕜 _ (contMDiffEval 𝕜 E n p)).trans ?_
   exact ContMDiffMap.ext fun ξ ↦ (contMDiffEval_map u p ξ).symm
 
-/-- **Injectivity of smooth polynomial evaluation.** When `E` is finite-dimensional over a complete
-nontrivially normed field `𝕜`, `SymmetricAlgebra.contMDiffEval 𝕜 E n` is injective. -/
+/-- *Injectivity of smooth polynomial evaluation.* When {lean}`E` is finite-dimensional over a
+complete nontrivially normed field {lean}`𝕜`, {lean}`SymmetricAlgebra.contMDiffEval 𝕜 E n` is
+injective. -/
 theorem contMDiffEval_injective [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] :
     Function.Injective (contMDiffEval 𝕜 E n) := by
   intro p q hpq

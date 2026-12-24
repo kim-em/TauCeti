@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Lie.InvariantVectorField.Distribution
 public import TauCeti.Geometry.Lie.Tangent.LieEquiv
 public import TauCeti.Geometry.Manifold.Foliation.Leaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral leaf of a Lie subalgebra
@@ -18,29 +21,30 @@ tangent curves of this foliation and therefore preserves its leaves. It follows 
 through the identity is a subgroup. This file packages that subgroup and records its
 path-connectedness.
 
-The topology on the subgroup subtype is the subspace topology. The generally finer manifold
-topology which makes this leaf an immersed Lie subgroup with Lie algebra `S` is the intrinsic
-topology of the Frobenius leaf, and the resulting presentation is
-`LieSubalgebra.integralLeafSubgroupData` in `TauCeti.Geometry.Lie.Subgroup.Immersed.Existence`.
+The topology on the subgroup subtype is the subspace topology. The generally finer manifold topology
+which makes this leaf an immersed Lie subgroup with Lie algebra $`S` is the intrinsic topology of
+the Frobenius leaf, and the resulting presentation is
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Immersed.Existence")}`LieSubalgebra.integralLeafSubgroupData`
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Immersed.Existence`.
 
 ## Main definitions
 
-* `LieSubalgebra.mulInvariantFoliation`: the foliation tangent to the left translates of a Lie
-  subalgebra.
-* `LieSubalgebra.integralLeafSubgroup`: the leaf through the identity, as a subgroup.
+* {forward}`LieSubalgebra.mulInvariantFoliation`: the foliation tangent to the left translates of a
+  Lie subalgebra.
+* {forward}`LieSubalgebra.integralLeafSubgroup`: the leaf through the identity, as a subgroup.
 
 ## Main results
 
-* `LieSubalgebra.isContMDiffDistribution_mulInvariantFoliation`: the tangent distribution of the
-  foliation is smooth.
-* `LieSubalgebra.sameLeaf_mul_left_iff`: left multiplication preserves and reflects membership in
-  the same leaf.
-* `LieSubalgebra.isPathConnected_integralLeafSubgroup`: the integral leaf subgroup is
+* {forward}`LieSubalgebra.isContMDiffDistribution_mulInvariantFoliation`: the tangent distribution
+  of the foliation is smooth.
+* {forward}`LieSubalgebra.sameLeaf_mul_left_iff`: left multiplication preserves and reflects
+  membership in the same leaf.
+* {forward}`LieSubalgebra.isPathConnected_integralLeafSubgroup`: the integral leaf subgroup is
   path-connected as a subset of the ambient group.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19.
 -/
 
 public section
@@ -95,8 +99,8 @@ private theorem mulInvariantFoliation_distribution_eq
           BoundarylessManifold.isInteriorPoint).toLieHom).toSubmodule :=
   rfl
 
-/-- The tangent distribution of `S.mulInvariantFoliation` is the left-invariant distribution
-defined by `S`. -/
+/-- The tangent distribution of {lean}`S.mulInvariantFoliation` is the left-invariant distribution
+defined by {lean}`S`. -/
 @[simp]
 theorem mulInvariantFoliation_distribution
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) (g : G) :
@@ -106,8 +110,8 @@ theorem mulInvariantFoliation_distribution
           BoundarylessManifold.isInteriorPoint).toLieHom).toSubmodule g :=
   congrFun (mulInvariantFoliation_distribution_eq S) g
 
-/-- The tangent distribution of `S.mulInvariantFoliation` is `C^m` for every `m` with
-`m + 1 ≤ ∞`, although the foliation only records that it is `C¹`. -/
+/-- The tangent distribution of {lean}`S.mulInvariantFoliation` is $`C^m` for every {lean}`m` with
+$`m + 1 \le \infty`, although the foliation only records that it is $`C^1`. -/
 theorem isContMDiffDistribution_mulInvariantFoliation
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) {m : ℕ∞ω} (hm : m + 1 ≤ ∞) :
     IsContMDiffDistribution I m (Module.finrank ℝ S)
@@ -115,8 +119,8 @@ theorem isContMDiffDistribution_mulInvariantFoliation
   rw [mulInvariantFoliation_distribution_eq, ← finrank_tangentLieSubalgebra (I := I) S]
   exact isContMDiffDistribution_mulInvariantDistribution (n := ∞) hm
 
-/-- Left multiplication carries a tangent curve of `S.mulInvariantFoliation` to another tangent
-curve of the same foliation. -/
+/-- Left multiplication carries a tangent curve of {lean}`S.mulInvariantFoliation` to another
+tangent curve of the same foliation. -/
 theorem joinedByTangentCurve_mul_left (S : LieSubalgebra ℝ (LeftInvariantDerivation I G))
     (h : G) {x y : G}
     (hxy : (S.mulInvariantFoliation (I := I)).JoinedByTangentCurve x y) :
@@ -138,7 +142,7 @@ theorem joinedByTangentCurve_mul_left (S : LieSubalgebra ℝ (LeftInvariantDeriv
   · rfl
 
 /-- Left multiplication preserves the equivalence relation of lying on the same leaf of
-`S.mulInvariantFoliation`. -/
+{lean}`S.mulInvariantFoliation`. -/
 theorem sameLeaf_mul_left (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) (h : G) {x y : G}
     (hxy : (S.mulInvariantFoliation (I := I)).SameLeaf x y) :
     (S.mulInvariantFoliation (I := I)).SameLeaf (h * x) (h * y) := by
@@ -149,7 +153,7 @@ theorem sameLeaf_mul_left (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) 
     (fun _ _ _ ih ↦ ih.symm)
     (fun _ _ _ _ _ ih₁ ih₂ ↦ ih₁.trans ih₂)
 
-/-- Two points lie on the same leaf of `S.mulInvariantFoliation` if and only if their left
+/-- Two points lie on the same leaf of {lean}`S.mulInvariantFoliation` if and only if their left
 translates do. -/
 @[simp]
 theorem sameLeaf_mul_left_iff (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) (h : G)
@@ -161,7 +165,8 @@ theorem sameLeaf_mul_left_iff (S : LieSubalgebra ℝ (LeftInvariantDerivation I 
     simpa only [inv_mul_cancel_left] using S.sameLeaf_mul_left h⁻¹ hxy
   · exact S.sameLeaf_mul_left h
 
-/-- The leaf through the identity tangent to the left translates of `S`, as a subgroup of `G`.
+/-- The leaf through the identity tangent to the left translates of {lean}`S`, as a subgroup of
+{lean}`G`.
 
 Its subtype initially has the subspace topology; this definition does not assert that the leaf is
 an immersed Lie subgroup with that topology. -/

@@ -10,6 +10,9 @@ import TauCeti.Analysis.SpecialFunctions.Exponential
 import TauCeti.Geometry.Lie.Adjoint.Infinitesimal
 public import TauCeti.Geometry.Lie.Adjoint.OperatorExponential
 public import TauCeti.Geometry.Lie.Exponential.Units.Compatibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action on units of a normed algebra
@@ -23,15 +26,17 @@ exponential.
 
 ## Main result
 
-* `tangentAd_units`: on the tangent Lie algebra of the unit group, `tangentAd g x` is
-  `g * x * g⁻¹`.
-* `unitsLieAlgebraEquiv_Ad`: under the canonical identification with the ambient algebra,
-  `Ad g X` is `g * X * g⁻¹`.
-* `groupLieAlgebra_units_ad_apply`: the tangent Lie bracket on algebra units is the associative
-  commutator.
-* `unitsLieAlgebraLieEquiv`: the canonical units identification as a Lie equivalence.
-* `unitsLieAlgebraEquiv_ad`: the units identification transports the abstract adjoint operator to
-  the bounded commutator operator.
+* {forward (full := TauCeti.Lie.tangentAd_units)}`tangentAd_units`: on the tangent Lie algebra of
+  the unit group, $`\operatorname{tangentAd}(g, x)` is $`g \cdot x \cdot g^{-1}`.
+* {forward (full := TauCeti.Lie.unitsLieAlgebraEquiv_Ad)}`unitsLieAlgebraEquiv_Ad`: under the
+  canonical identification with the ambient algebra, $`\operatorname{Ad}(g, X)` is
+  $`g \cdot X \cdot g^{-1}`.
+* {forward (full := TauCeti.Lie.groupLieAlgebra_units_ad_apply)}`groupLieAlgebra_units_ad_apply`:
+  the tangent Lie bracket on algebra units is the associative commutator.
+* {forward (full := TauCeti.Lie.unitsLieAlgebraLieEquiv)}`unitsLieAlgebraLieEquiv`: the canonical
+  units identification as a Lie equivalence.
+* {forward (full := TauCeti.Lie.unitsLieAlgebraEquiv_ad)}`unitsLieAlgebraEquiv_ad`: the units
+  identification transports the abstract adjoint operator to the bounded commutator operator.
 -/
 
 public section
@@ -169,8 +174,8 @@ theorem unitsLieAlgebraEquiv_Ad (g : Rˣ)
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- The canonical identification of the Lie algebra of `Rˣ` with `R`, equipped with its associative
-commutator bracket. -/
+/-- The canonical identification of the Lie algebra of $`R^x` with {lean}`R`, equipped with its
+associative commutator bracket. -/
 noncomputable def unitsLieAlgebraLieEquiv :
     LeftInvariantDerivation 𝓘(ℝ, R) Rˣ ≃ₗ⁅ℝ⁆ R :=
   { unitsLieAlgebraEquiv (R := R) with

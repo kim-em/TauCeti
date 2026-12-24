@@ -12,66 +12,77 @@ import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 import TauCeti.Geometry.Symplectic.AlmostComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root characters of a torus
 
-Let `G` be a finite-dimensional real Lie group with Lie algebra `𝔤` of left-invariant derivations,
-and let `V ⊆ 𝔤` be a real root plane of a subspace `t ⊆ 𝔤` (`TauCeti.IsRootPlane`): a plane with a
-complex structure `J` on which every `H ∈ t` acts by `ad H = α(H) J`. Since
-`Ad (exp H) = exp (ad H)`, the exponential of `H` acts on the plane by the rotation through the
-angle `α(H)`:
+Let $`G` be a finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}` of left-invariant
+derivations, and let $`V \subseteq \mathfrak{g}` be a real root plane of a subspace
+$`t \subseteq \mathfrak{g}` ({name}`TauCeti.IsRootPlane`): a plane with a complex structure $`J` on
+which every $`H \in t` acts by $`ad H = \alpha(H) J`. Since
+$`\operatorname{Ad}(\exp H) = \exp(\operatorname{ad} H)`, the exponential of $`H` acts on the plane
+by the rotation through the angle $`\alpha(H)`:
 
-`Ad (exp H) v = cos (α H) • v + sin (α H) • J v`
+$`\operatorname{Ad}(\exp H)(v) = \cos(\alpha(H)) \cdot v + \sin(\alpha(H)) \cdot J(v)`
 
-(`TauCeti.IsRootPlane.Ad_lieExp_apply`).
+({forward}`TauCeti.IsRootPlane.Ad_lieExp_apply`).
 
-Now let `T` be a closed connected commutative subgroup of `G`, for instance a torus, with Lie
-algebra `t = Lie(T)`, and let `V ≠ 0`. Every element of `T` is an exponential of an element of `t`,
-so `T` acts on `V` by rotations, and these rotations define a continuous character
-`χ_α : T → S¹`, the **root character** of the plane
-(`TauCeti.IsRootPlane.rootCharacter`), with
+Now let $`T` be a closed connected commutative subgroup of $`G`, for instance a torus, with Lie
+algebra $`t = \operatorname{Lie}(T)`, and let $`V \ne 0`. Every element of $`T` is an exponential of
+an element of $`t`, so $`T` acts on $`V` by rotations, and these rotations define a continuous
+character $`\chi_{\alpha} : T \to S^1`, the *root character* of the plane
+({forward}`TauCeti.IsRootPlane.rootCharacter`), with
 
-`Ad g v = Re (χ_α g) • v + Im (χ_α g) • J v`  and  `χ_α (exp H) = e^{i α(H)}`
+$`\operatorname{Ad}(g)(v) = \operatorname{Re}(\chi_{\alpha}(g)) \cdot v + \operatorname{Im}(\chi_{\alpha}(g)) \cdot J(v)`
+and $`\chi_{\alpha}(\exp H) = e^{i \alpha(H)}`
 
-(`TauCeti.IsRootPlane.Ad_apply`, `TauCeti.IsRootPlane.rootCharacter_lieExp`). The second identity
-is the normalization `dχ_α = i α` of the root character against its root. It
-characterizes `χ_α` among all maps `T → S¹` (`TauCeti.IsRootPlane.eq_rootCharacter_iff`). Its
-kernel is the subgroup of `T` acting trivially on the plane
-(`TauCeti.IsRootPlane.rootCharacter_eq_one_iff`).
+({forward}`TauCeti.IsRootPlane.Ad_apply`, {forward}`TauCeti.IsRootPlane.rootCharacter_lieExp`). The
+second identity is the normalization $`d\chi_{\alpha} = i \alpha` of the root character against its
+root. It characterizes $`\chi_{\alpha}` among all maps $`T \to S^1`
+({forward}`TauCeti.IsRootPlane.eq_rootCharacter_iff`). Its kernel is the subgroup of $`T` acting
+trivially on the plane ({forward}`TauCeti.IsRootPlane.rootCharacter_eq_one_iff`).
 
-Well-definedness of `χ_α` is the integrality of the root on the kernel of the exponential: if
-`exp H = 1` for `H ∈ t`, then `α(H) ∈ 2πℤ`, since the rotation through `α(H)` is the identity on
-the nonzero plane `V` (`TauCeti.IsRootPlane.exists_apply_eq_intCast_mul_of_lieExp_eq_one`). The
-plane must be nonzero: on the zero plane every functional `α` satisfies the root-plane equations.
+Well-definedness of $`\chi_{\alpha}` is the integrality of the root on the kernel of the
+exponential: if $`\exp H = 1` for $`H \in t`, then $`\alpha(H) \in 2\pi\mathbb{Z}`, since the
+rotation through $`\alpha(H)` is the identity on the nonzero plane $`V`
+({forward}`TauCeti.IsRootPlane.exists_apply_eq_intCast_mul_of_lieExp_eq_one`). The plane must be
+nonzero: on the zero plane every functional $`\alpha` satisfies the root-plane equations.
 
 For a maximal torus of a compact Lie group, this applies to each plane of the real root
-decomposition `TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`.
+decomposition
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane")}`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`.
 
 ## Main definitions
 
-* `TauCeti.IsRootPlane.rootCharacter`: the root character `χ_α : T → S¹` of a nonzero root plane.
+* {forward}`TauCeti.IsRootPlane.rootCharacter`: the root character $`\chi_{\alpha} : T \to S^1` of a
+  nonzero root plane.
 
 ## Main results
 
-* `TauCeti.IsRootPlane.Ad_lieExp_apply`: `exp H` rotates a root plane through the angle `α(H)`.
-* `TauCeti.IsRootPlane.circleExp_eq_of_lieExp_eq`,
-  `TauCeti.IsRootPlane.exists_apply_eq_intCast_mul_of_lieExp_eq_one`: on a nonzero root plane,
-  `e^{i α(H)}` depends only on `exp H`, and `α` takes values in `2πℤ` on the kernel of `exp`.
-* `TauCeti.IsRootPlane.rootCharacter_apply_of_lieExp_eq`,
-  `TauCeti.IsRootPlane.rootCharacter_lieExp`: `χ_α (exp H) = e^{i α(H)}`.
-* `TauCeti.IsRootPlane.Ad_apply`, `TauCeti.IsRootPlane.Ad_apply_mem`: `T` acts on the root plane
-  by the rotations `χ_α`, and in particular preserves it.
-* `TauCeti.IsRootPlane.eq_rootCharacter_iff`: `χ_α` is the only map with `χ_α (exp H) = e^{i α(H)}`.
-* `TauCeti.IsRootPlane.rootCharacter_eq_one_iff`: the kernel of `χ_α` is the subgroup acting
-  trivially on the plane.
-* `TauCeti.IsRootPlane.rootCharacter_map_apply`: a map `T → T'` intertwining the exponentials
-  with a linear isomorphism `Lie(T) ≃ Lie(T')` carries `χ_α` to the root character of a root plane
-  of `T'` with the transported root.
+* {forward}`TauCeti.IsRootPlane.Ad_lieExp_apply`: $`\exp H` rotates a root plane through the angle
+  $`\alpha(H)`.
+* {forward}`TauCeti.IsRootPlane.circleExp_eq_of_lieExp_eq`,
+  {forward}`TauCeti.IsRootPlane.exists_apply_eq_intCast_mul_of_lieExp_eq_one`: on a nonzero root
+  plane, $`e^{i \alpha(H)}` depends only on $`\exp H`, and $`\alpha` takes values in
+  $`2\pi\mathbb{Z}` on the kernel of $`\exp`.
+* {forward}`TauCeti.IsRootPlane.rootCharacter_apply_of_lieExp_eq`,
+  {forward}`TauCeti.IsRootPlane.rootCharacter_lieExp`: $`\chi_{\alpha}(\exp H) = e^{i \alpha(H)}`.
+* {forward}`TauCeti.IsRootPlane.Ad_apply`, {forward}`TauCeti.IsRootPlane.Ad_apply_mem`: $`T` acts on
+  the root plane by the rotations $`\chi_{\alpha}`, and in particular preserves it.
+* {forward}`TauCeti.IsRootPlane.eq_rootCharacter_iff`: $`\chi_{\alpha}` is the only map with
+  $`\chi_{\alpha}(\exp H) = e^{i \alpha(H)}`.
+* {forward}`TauCeti.IsRootPlane.rootCharacter_eq_one_iff`: the kernel of $`\chi_{\alpha}` is the
+  subgroup acting trivially on the plane.
+* {forward}`TauCeti.IsRootPlane.rootCharacter_map_apply`: a map $`T \to T'` intertwining the
+  exponentials with a linear isomorphism $`\operatorname{Lie}(T) \simeq \operatorname{Lie}(T')`
+  carries $`\chi_{\alpha}` to the root character of a root plane of $`T'` with the transported root.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 1 and Chapter V, § 1.
 -/
 
@@ -103,8 +114,9 @@ section Exponential
 
 variable {t : Submodule ℝ (LeftInvariantDerivation I G)} {α : Dual ℝ t}
 
-/-- **The exponential rotates a root plane.** If every `H ∈ t` acts on the plane `V` by
-`ad H = α(H) J`, then `Ad (exp H) v = cos (α H) • v + sin (α H) • J v`. -/
+/-- *The exponential rotates a root plane.* If every $`H \in t` acts on the plane {lean}`V` by
+$`ad H = \alpha(H) J`, then
+$`\operatorname{Ad}(\exp H)(v) = \cos(\alpha(H)) \cdot v + \sin(\alpha(H)) \cdot J(v)`. -/
 theorem Ad_lieExp_apply (h : IsRootPlane B t α V J) (X : t) (v : V) :
     Ad (I := I) (lieExp (I := I) (X : LeftInvariantDerivation I G)) v =
       cos (α X) • (v : LeftInvariantDerivation I G) +
@@ -120,8 +132,8 @@ theorem Ad_lieExp_apply (h : IsRootPlane B t α V J) (X : t) (v : V) :
   · simp [h.lie_apply, h.apply_apply]
 
 omit [FiniteDimensional ℝ E] [T2Space G] in
-/-- The real-linear map `z ↦ re z • v + im z • J v` from `ℂ` to the Lie algebra, which reads a
-rotation of a root plane in the basis `v, J v`. -/
+/-- The real-linear map $`z \mapsto re z \cdot v + im z \cdot J v` from $`\mathbb{C}` to the Lie
+algebra, which reads a rotation of a root plane in the basis $`v, J(v)`. -/
 private def reImMap (J : Module.End ℝ V) (v : V) : ℂ →ₗ[ℝ] LeftInvariantDerivation I G :=
   Complex.reLm.smulRight (v : LeftInvariantDerivation I G) +
     Complex.imLm.smulRight (J v : LeftInvariantDerivation I G)
@@ -133,8 +145,8 @@ private theorem reImMap_apply (J : Module.End ℝ V) (v : V) (z : ℂ) :
   rfl
 
 omit [FiniteDimensional ℝ E] [T2Space G] in
-/-- For a nonzero `v` in a root plane, `z ↦ re z • v + im z • J v` is injective, since `v` and
-`J v` are linearly independent. -/
+/-- For a nonzero {lean}`v` in a root plane, $`z \mapsto re z \cdot v + im z \cdot J v` is
+injective, since {lean}`v` and {lean}`J v` are linearly independent. -/
 private theorem injective_reImMap (h : IsRootPlane B t α V J) {v : V} (hv : v ≠ 0) :
     Function.Injective (reImMap J v) := by
   refine (injective_iff_map_eq_zero _).2 fun z hz ↦ ?_
@@ -144,14 +156,15 @@ private theorem injective_reImMap (h : IsRootPlane B t α V J) {v : V} (hv : v �
     (Subtype.ext (by simpa [reImMap_apply] using hz))
   exact Complex.ext this.1 this.2
 
-/-- The exponential of `X` acts on a root plane by `e^{i α(X)}`, read in the basis `v, J v`. -/
+/-- The exponential of {lean}`X` acts on a root plane by $`e^{i \alpha(X)}`, read in the basis
+$`v, J(v)`. -/
 private theorem Ad_lieExp_apply_eq_circleExp (h : IsRootPlane B t α V J) (X : t) (v : V) :
     Ad (I := I) (lieExp (I := I) (X : LeftInvariantDerivation I G)) v =
       reImMap J v (Circle.exp (α X)) := by
   rw [reImMap_apply, h.Ad_lieExp_apply, Circle.coe_exp, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im]
 
-/-- **On a nonzero root plane, `e^{i α(X)}` depends only on `exp X`.** -/
+/-- *On a nonzero root plane, $`e^{i \alpha(X)}` depends only on $`\exp X`.* -/
 theorem circleExp_eq_of_lieExp_eq (h : IsRootPlane B t α V J) (hV : V ≠ ⊥) {X Y : t}
     (hXY : lieExp (I := I) (X : LeftInvariantDerivation I G) = lieExp (I := I) (Y : _)) :
     Circle.exp (α X) = Circle.exp (α Y) := by
@@ -161,8 +174,8 @@ theorem circleExp_eq_of_lieExp_eq (h : IsRootPlane B t α V J) (hV : V ≠ ⊥) 
   rw [hXY, h.Ad_lieExp_apply_eq_circleExp] at hX
   exact Circle.ext (h.injective_reImMap hv hX.symm)
 
-/-- **Roots are integral on the kernel of the exponential.** On a nonzero root plane, if
-`exp X = 1` then `α(X) / (2π)` is an integer. -/
+/-- *Roots are integral on the kernel of the exponential.* On a nonzero root plane, if
+$`\exp X = 1` then $`\alpha(X) / (2\pi)` is an integer. -/
 theorem exists_apply_eq_intCast_mul_of_lieExp_eq_one (h : IsRootPlane B t α V J) (hV : V ≠ ⊥)
     {X : t} (hX : lieExp (I := I) (X : LeftInvariantDerivation I G) = 1) :
     ∃ n : ℤ, α X = n * (2 * π) := by
@@ -193,7 +206,7 @@ private theorem exists_lieExp_eq [IsMulCommutative T] (hT : IsClosed (T : Set G)
   obtain ⟨X, hX, hXg⟩ := hg
   exact ⟨⟨X, hX⟩, hXg⟩
 
-/-- The value `e^{i α(X)}` of the root character at `g = exp X`, for a chosen `X`. -/
+/-- The value $`e^{i \alpha(X)}` of the root character at $`g = \exp X`, for a chosen $`X`. -/
 private def rootCharacterFun (α : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
     (hT : IsClosed (T : Set G)) (hconn : IsPreconnected (T : Set G)) (g : T) : Circle :=
   Circle.exp (α (exists_lieExp_eq (I := I) hT hconn g).choose)
@@ -209,8 +222,9 @@ private theorem rootCharacterFun_eq (g : T) (X : (lieSubalgebraOfSubgroup (I := 
     (((exists_lieExp_eq (I := I) hT hconn g).choose_spec).trans hX.symm)
 
 include h hV in
-/-- The value of the root character depends continuously on `g`: it is read off from `Ad g v`
-through the injective linear map `reImMap J v`, a closed embedding of `ℂ` into the Lie algebra. -/
+/-- The value of the root character depends continuously on $`g`: it is read off from
+$`\operatorname{Ad}(g)(v)` through the injective linear map {name}`reImMap` of $`J` and $`v`, a
+closed embedding of $`\mathbb{C}` into the Lie algebra. -/
 private theorem continuous_rootCharacterFun : Continuous (rootCharacterFun α hT hconn) := by
   have := Submodule.nontrivial_iff_ne_bot.2 hV
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
@@ -226,10 +240,12 @@ private theorem continuous_rootCharacterFun : Continuous (rootCharacterFun α hT
     exact h.Ad_lieExp_apply_eq_circleExp X v
   exact continuous_induced_rng.2 (hΦ.continuous_iff.2 (hAd.congr hval))
 
-/-- **The root character** `χ_α : T → S¹` of a nonzero root plane `V` of the Lie algebra of a closed
-connected commutative subgroup `T`, for instance a torus: the continuous character by which `T`
-rotates `V`, characterized by `χ_α (exp H) = e^{i α(H)}` (`rootCharacter_lieExp`) and
-`Ad g v = Re (χ_α g) • v + Im (χ_α g) • J v` (`Ad_apply`). -/
+/-- *The root character* $`\chi_{\alpha} : T \to S^1` of a nonzero root plane {lean}`V` of the Lie
+algebra of a closed connected commutative subgroup {lean}`T`, for instance a torus: the continuous
+character by which {lean}`T` rotates {lean}`V`, characterized by
+$`\chi_{\alpha}(\exp H) = e^{i \alpha(H)}` ({forward}`rootCharacter_lieExp`) and
+$`\operatorname{Ad}(g)(v) = \operatorname{Re}(\chi_{\alpha}(g)) \cdot v + \operatorname{Im}(\chi_{\alpha}(g)) \cdot J(v)`
+({forward}`Ad_apply`). -/
 def rootCharacter : T →ₜ* Circle where
   toFun := rootCharacterFun α hT hconn
   map_one' := by
@@ -247,15 +263,16 @@ def rootCharacter : T →ₜ* Circle where
       h.rootCharacterFun_eq hT hconn hV _ _ hY, map_add, Circle.exp_add]
   continuous_toFun := h.continuous_rootCharacterFun hT hconn hV
 
-/-- **The root character at an exponential**: `χ_α g = e^{i α(X)}` for any `X` with
-`exp X = g`. -/
+/-- *The root character at an exponential*: $`\chi_{\alpha} g = e^{i \alpha(X)}` for any {lean}`X`
+with $`\exp X = g`. -/
 theorem rootCharacter_apply_of_lieExp_eq (g : T)
     (X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
     (hX : lieExp (I := I) (X : LeftInvariantDerivation I G) = g) :
     h.rootCharacter hT hconn hV g = Circle.exp (α X) :=
   h.rootCharacterFun_eq hT hconn hV g X hX
 
-/-- **The root character on exponentials**: `χ_α (exp H) = e^{i α(H)}`, that is, `dχ_α = i α`. -/
+/-- *The root character on exponentials*: $`\chi_{\alpha}(\exp H) = e^{i \alpha(H)}`, that is,
+$`d\chi_{\alpha} = i \alpha`. -/
 @[simp]
 theorem rootCharacter_lieExp (X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
     h.rootCharacter hT hconn hV
@@ -265,8 +282,9 @@ theorem rootCharacter_lieExp (X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodu
       Circle.exp (α X) :=
   h.rootCharacter_apply_of_lieExp_eq hT hconn hV _ X rfl
 
-/-- **`T` rotates the root plane by its root character**:
-`Ad g v = Re (χ_α g) • v + Im (χ_α g) • J v`. -/
+/-- *{lean}`T` rotates the root plane by its root character*:
+$`\operatorname{Ad}(g)(v) = \operatorname{Re}(\chi_{\alpha}(g)) \cdot v + \operatorname{Im}(\chi_{\alpha}(g)) \cdot J(v)`.
+-/
 theorem Ad_apply (g : T) (v : V) :
     Ad (I := I) (g : G) v =
       (h.rootCharacter hT hconn hV g : ℂ).re • (v : LeftInvariantDerivation I G) +
@@ -276,13 +294,15 @@ theorem Ad_apply (g : T) (v : V) :
   exact (h.Ad_lieExp_apply_eq_circleExp X v).trans (reImMap_apply J v _)
 
 include h hT hconn hV in
-/-- The adjoint action of `T` preserves each of its nonzero root planes. -/
+/-- The adjoint action of {lean}`T` preserves each of its nonzero root planes. -/
 theorem Ad_apply_mem (g : T) (v : V) : Ad (I := I) (g : G) v ∈ V := by
   rw [h.Ad_apply hT hconn hV]
   exact add_mem (V.smul_mem _ v.property) (V.smul_mem _ (J v).property)
 
-/-- **The root character is determined by its values on exponentials**: a map `ψ : T → S¹` is the
-root character exactly when `ψ (exp H) = e^{i α(H)}` for every `H ∈ Lie(T)`. -/
+/-- *The root character is determined by its values on exponentials*: a map $`\psi : T \to S^1` is
+the root character exactly when $`\psi(\exp H) = e^{i \alpha(H)}` for every
+$`H \in \operatorname{Lie}(T)`.
+-/
 theorem eq_rootCharacter_iff {ψ : T → Circle} :
     ψ = h.rootCharacter hT hconn hV ↔
       ∀ X : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule,
@@ -295,7 +315,7 @@ theorem eq_rootCharacter_iff {ψ : T → Circle} :
   rw [h.rootCharacter_apply_of_lieExp_eq hT hconn hV g X hX, ← hψ X]
   exact congrArg ψ (Subtype.ext hX.symm)
 
-/-- **The kernel of the root character** is the subgroup of `T` acting trivially on the root
+/-- *The kernel of the root character* is the subgroup of {lean}`T` acting trivially on the root
 plane. -/
 theorem rootCharacter_eq_one_iff (g : T) :
     h.rootCharacter hT hconn hV g = 1 ↔ ∀ v : V, Ad (I := I) (g : G) v = v := by
@@ -307,11 +327,12 @@ theorem rootCharacter_eq_one_iff (g : T) :
   refine Circle.ext (h.injective_reImMap hv ?_)
   simpa [reImMap_apply] using h₁.symm
 
-/-- **Transport of a root character.** Let `e : Lie(T) ≃ Lie(T')` be a linear isomorphism onto the
-Lie algebra of a closed connected commutative subgroup `T'` of another Lie group, let `V'` be a
-nonzero root plane of `Lie(T')` with root `α ∘ e⁻¹`, and let `ψ : T → T'` satisfy
-`ψ (exp X) = exp (e X)`. Then the root character `χ'` of `V'` satisfies `χ' (ψ x) = χ x`, where `χ`
-is the root character of `V`. -/
+/-- *Transport of a root character.* Let $`e : \operatorname{Lie}(T) \simeq \operatorname{Lie}(T')`
+be a linear isomorphism onto the Lie algebra of a closed connected commutative subgroup {lean}`T'`
+of another Lie group, let {lean}`V'` be a nonzero root plane of $`\operatorname{Lie}(T')` with root
+$`\alpha \circ e^{-1}`, and let $`\psi : T \to T'` satisfy $`\psi(\exp X) = \exp(e(X))`. Then the
+root character $`\chi'` of {lean}`V'` satisfies $`\chi'(\psi(x)) = \chi(x)`, where $`\chi` is the
+root character of {lean}`V`. -/
 theorem rootCharacter_map_apply {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
     {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G']

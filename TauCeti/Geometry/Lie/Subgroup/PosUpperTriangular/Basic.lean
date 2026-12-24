@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Matrix.Normed
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.UpperTriangular.Positive
 import TauCeti.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive upper-triangular matrices as a real Lie group
@@ -22,15 +25,16 @@ subgroup in the ambient general linear Lie algebra.
 
 ## Main definitions and instances
 
-* `TauCeti.Lie.posUpperTriangularEmbeddedLieSubgroupData`: native closed-subgroup data.
-* `TauCeti.Lie.posUpperTriangularChartedSpace`: the closed-subgroup charts.
-* `TauCeti.Lie.posUpperTriangularLieGroup`: the smooth real Lie-group structure.
-* `TauCeti.Lie.secondCountableTopology_posUpperTriangularGroup`: the group is second countable.
+* {forward}`TauCeti.Lie.posUpperTriangularEmbeddedLieSubgroupData`: native closed-subgroup data.
+* {forward}`TauCeti.Lie.posUpperTriangularChartedSpace`: the closed-subgroup charts.
+* {forward}`TauCeti.Lie.posUpperTriangularLieGroup`: the smooth real Lie-group structure.
+* {forward}`TauCeti.Lie.secondCountableTopology_posUpperTriangularGroup`: the group is second
+  countable.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition (2013), Theorem 20.12, p.523.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition (2013), Theorem 20.12, p.523.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for the positive upper-triangular factor in matrix Iwasawa decomposition.
 -/
 

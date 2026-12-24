@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Adjoint.Basic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the tangent adjoint action
@@ -18,22 +21,24 @@ recover the unframed tangent adjoint operator and its jointly smooth evaluation 
 
 ## Main results
 
-* `TauCeti.Lie.contMDiff_adjointContinuousLinearMap`: the adjoint operator depends smoothly on the
-  group element.
-* `TauCeti.Lie.continuous_adjointContinuousLinearMap_apply`: the adjoint action on a fixed Lie
-  algebra element is continuous in the group element.
-* `TauCeti.Lie.continuous_repr_adjoint`: for a finite-dimensional Lie algebra, the coordinates of
-  `Ad_g X` in a basis are continuous in `g`.
-* `TauCeti.Lie.contMDiff_tangentAd_apply`: the bundled tangent adjoint action is jointly smooth.
-* `TauCeti.Lie.contMDiff_tangentAd_apply_const`: the bundled tangent adjoint action on a fixed model
-  vector is smooth in the group element.
+* {forward}`TauCeti.Lie.contMDiff_adjointContinuousLinearMap`: the adjoint operator depends smoothly
+  on the group element.
+* {forward}`TauCeti.Lie.continuous_adjointContinuousLinearMap_apply`: the adjoint action on a fixed
+  Lie algebra element is continuous in the group element.
+* {forward}`TauCeti.Lie.continuous_repr_adjoint`: for a finite-dimensional Lie algebra, the
+  coordinates of $`\operatorname{Ad}_g X` in a basis are continuous in $`g`.
+* {forward}`TauCeti.Lie.contMDiff_tangentAd_apply`: the bundled tangent adjoint action is jointly
+  smooth.
+* {forward}`TauCeti.Lie.contMDiff_tangentAd_apply_const`: the bundled tangent adjoint action on a
+  fixed model vector is smooth in the group element.
 
 ## References
 
-* Sébastien Gouëzel and Floris van Doorn's
-  `Mathlib.Geometry.Manifold.ContMDiffMFDeriv`, especially `ContMDiffAt.mfderiv`, supplies
-  smoothness of the conjugation differential in a fixed frame. The frame cancellation follows the
-  argument for `Pretrivialization.continuousLinearMap` in `Mathlib.Topology.VectorBundle.Hom`.
+* Sébastien Gouëzel and Floris van Doorn's {module}`Mathlib.Geometry.Manifold.ContMDiffMFDeriv`,
+  especially {name}`ContMDiffAt.mfderiv`, supplies smoothness of the conjugation differential in a
+  fixed frame. The frame cancellation follows the argument for
+  {name (full := Bundle.Pretrivialization.continuousLinearMap)}`Pretrivialization.continuousLinearMap`
+  in {module}`Mathlib.Topology.VectorBundle.Hom`.
 -/
 
 public section
@@ -127,8 +132,8 @@ theorem continuous_adjointContinuousLinearMap_apply (X : GroupLieAlgebra I G) :
   (contMDiff_adjointContinuousLinearMap (I := I) (G := G)).continuous.clm_apply continuous_const
 
 omit [CompleteSpace E] in
-/-- For a finite-dimensional Lie algebra, the coordinates of `Ad_g X` in a basis are continuous in
-`g`. -/
+/-- For a finite-dimensional Lie algebra, the coordinates of $`\operatorname{Ad}_g X` in a basis are
+continuous in $`g`. -/
 theorem continuous_repr_adjoint [FiniteDimensional ℝ E] {ι : Type*}
     (b : Module.Basis ι ℝ (GroupLieAlgebra I G)) (X : GroupLieAlgebra I G) (i : ι) :
     Continuous fun g : G ↦ b.repr (adjointContinuousLinearMap (I := I) g X) i :=

@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
 public import TauCeti.Geometry.Lie.RightInvariantVectorField
 public import TauCeti.Geometry.Manifold.VectorField.LieBracket
 public import TauCeti.Geometry.Lie.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutation of left- and right-invariant vector fields
@@ -20,17 +23,19 @@ the tangent-vector/point-derivation equivalence to identify the vector-field bra
 
 ## Main results
 
-* `contDiff_comp_mulInvariantExp_mul_mulInvariantExp`: a vector-valued function on two exponential
-  lines multiplied around a fixed group element is smooth in both parameters.
-* `spatialFDeriv_mulInvariantExp_mul_mulInvariantExp` and
-  `timeFDeriv_mulInvariantExp_mul_mulInvariantExp`: identify its two partial derivatives with
-  left- and right-invariant differentiation.
-* `mvfderiv_mulRightInvariantVectorField_mulInvariantVectorField_commute`: left- and
-  right-invariant scalar differentiation commute at every group point.
-* `mlieBracket_mulRightInvariantVectorField_mulInvariantVectorField`: the corresponding
-  vector-field bracket vanishes everywhere.
-* `mlieBracket_mulInvariantVectorField_mulRightInvariantVectorField`: the same vanishing result
-  with the bracket arguments reversed.
+* {forward (full := TauCeti.Lie.contDiff_comp_mulInvariantExp_mul_mulInvariantExp)}`contDiff_comp_mulInvariantExp_mul_mulInvariantExp`:
+  a vector-valued function on two exponential lines multiplied around a fixed group element is
+  smooth in both parameters.
+* {forward (full := TauCeti.Lie.spatialFDeriv_mulInvariantExp_mul_mulInvariantExp)}`spatialFDeriv_mulInvariantExp_mul_mulInvariantExp`
+  and
+  {forward (full := TauCeti.Lie.timeFDeriv_mulInvariantExp_mul_mulInvariantExp)}`timeFDeriv_mulInvariantExp_mul_mulInvariantExp`:
+  identify its two partial derivatives with left- and right-invariant differentiation.
+* {forward (full := TauCeti.Lie.mvfderiv_mulRightInvariantVectorField_mulInvariantVectorField_commute)}`mvfderiv_mulRightInvariantVectorField_mulInvariantVectorField_commute`:
+  left- and right-invariant scalar differentiation commute at every group point.
+* {forward (full := TauCeti.Lie.mlieBracket_mulRightInvariantVectorField_mulInvariantVectorField)}`mlieBracket_mulRightInvariantVectorField_mulInvariantVectorField`:
+  the corresponding vector-field bracket vanishes everywhere.
+* {forward (full := TauCeti.Lie.mlieBracket_mulInvariantVectorField_mulRightInvariantVectorField)}`mlieBracket_mulInvariantVectorField_mulRightInvariantVectorField`:
+  the same vanishing result with the bracket arguments reversed.
 -/
 
 public section
@@ -69,7 +74,7 @@ theorem contDiff_comp_mulInvariantExp_mul_mulInvariantExp
   exact (hf.comp (contMDiff_mulInvariantExp_smul_mul_mul_mulInvariantExp_smul g X Y)).contDiff
 
 /-- Differentiating the second exponential parameter gives left-invariant differentiation by
-`Y`. -/
+{lean}`Y`. -/
 theorem spatialFDeriv_mulInvariantExp_mul_mulInvariantExp
     (f : C^∞⟮I, G; 𝓘(ℝ, F'), F'⟯) (g : G)
     (X Y : GroupLieAlgebra I G) (s : ℝ) :
@@ -103,7 +108,7 @@ theorem spatialFDeriv_mulInvariantExp_mul_mulInvariantExp
   exact hpartial.unique hdirection'
 
 /-- Differentiating the first exponential parameter gives right-invariant differentiation by
-`X`. -/
+{lean}`X`. -/
 theorem timeFDeriv_mulInvariantExp_mul_mulInvariantExp
     (f : C^∞⟮I, G; 𝓘(ℝ, F'), F'⟯) (g : G)
     (X Y : GroupLieAlgebra I G) (t : ℝ) :

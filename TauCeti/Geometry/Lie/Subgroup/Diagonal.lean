@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Lie.Subgroup.Embedded
 public import TauCeti.Analysis.Matrix.Normed
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive diagonal group as a real Lie group
@@ -20,13 +23,14 @@ These structures are available independently of the Iwasawa decomposition.
 
 ## Main declarations
 
-* `TauCeti.Lie.posDiagonalEmbeddedLieSubgroupData`: the native closed-subgroup data.
-* `TauCeti.Lie.posDiagonalChartedSpace`, `posDiagonalLieGroup`: the native closed-subgroup
-  charts and real Lie-group structure.
+* {forward}`TauCeti.Lie.posDiagonalEmbeddedLieSubgroupData`: the native closed-subgroup data.
+* {forward}`TauCeti.Lie.posDiagonalChartedSpace`,
+  {forward (full := TauCeti.Lie.posDiagonalLieGroup)}`posDiagonalLieGroup`: the native
+  closed-subgroup charts and real Lie-group structure.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for this subgroup's role in the matrix Iwasawa decomposition.
 -/
 

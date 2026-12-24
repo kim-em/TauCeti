@@ -8,50 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.OrientingCoordinates
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Building orienting coordinates
 
-Orientations of one-dimensional spaces by local coordinates (`TauCeti.IsOrientingCoordinates`) are
-assembled here from pieces: coordinates on an open part `P'` of the space, and a coordinate at each
-remaining point. This is how a compactified space of trajectories, whose interior is oriented by
-coordinates and whose endpoints are given by half-open charts, is oriented as a whole before its
+Orientations of one-dimensional spaces by local coordinates ({name}`TauCeti.IsOrientingCoordinates`)
+are assembled here from pieces: coordinates on an open part $`P'` of the space, and a coordinate at
+each remaining point. This is how a compactified space of trajectories, whose interior is oriented
+by coordinates and whose endpoints are given by half-open charts, is oriented as a whole before its
 oriented endpoints are counted
-(`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`).
+({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`).
 
-* **Assembly.** Coordinates `ref z` on neighbourhoods of the points `z` of `P'` which pairwise order
-  the space alike, together with coordinates at the points outside `P'` ordering the space like
-  `ref z` near every other point `z`, orient the space
-  (`TauCeti.exists_isOrientingCoordinates_of_forall_notMem`).
-* **Pullback.** Orienting coordinates of a set `S` pull back along a continuous map which is
-  injective on the open preimage of `S` (`TauCeti.exists_pullback_orientingCoordinates`), giving
-  coordinates `TauCeti.IsPullbackCoordinates`; coordinates indexed by the points of `S` are first
-  extended by `0` off `S` (`TauCeti.exists_extend_pullback_orientingCoordinates`). In the closure
-  of the records of the points of `S`, when its other points are finitely many, the records of
-  points of `S` form such an open preimage
-  (`TauCeti.isOpen_setOf_mem_and_eventually_mem_of_closure_image_subset`, in
-  `TauCeti.Topology.Closure`).
-* **Coordinates at endpoints.** A half-open chart `[0, δ) ≃ₜ N` at a point `q` gives an injective
-  path from `q` filling a neighbourhood of `q` (`TauCeti.exists_injOn_path_of_homeomorph_Ico`).
-  Along it, a continuous function ordering the space like the coordinates near each point is
-  injective (`TauCeti.injOn_comp_of_forall_eventually`, which reads injectivity off the pointwise
-  monotonicity, `Set.OrdConnected.injOn_of_forall_lt_or_lt`). If moreover `s κ → -∞` at `q` for
-  a sign `s`, and `ε κ` orders the space near every other point like the coordinates there, for a
-  sign `ε`, then `ε s exp (s κ)`, set to `0` at `q`, is a coordinate at `q` with a local minimum
-  there when `ε s = 1` and a local maximum when `ε s = -1`
-  (`TauCeti.exists_orientingCoordinate_of_tendsto_atBot`): the orientation points into the space
-  at `q` in the first case and out of it in the second.
+* *Assembly.* Coordinates $`\operatorname{ref}(z)` on neighbourhoods of the points $`z` of $`P'`
+  which pairwise order the space alike, together with coordinates at the points outside $`P'`
+  ordering the space like $`\operatorname{ref}(z)` near every other point $`z`, orient the space
+  ({forward}`TauCeti.exists_isOrientingCoordinates_of_forall_notMem`).
+* *Pullback.* Orienting coordinates of a set $`S` pull back along a continuous map which is
+  injective on the open preimage of $`S` ({forward}`TauCeti.exists_pullback_orientingCoordinates`),
+  giving coordinates {forward}`TauCeti.IsPullbackCoordinates`; coordinates indexed by the points of
+  $`S` are first extended by $`0` off $`S`
+  ({forward}`TauCeti.exists_extend_pullback_orientingCoordinates`). In the closure of the records of
+  the points of $`S`, when its other points are finitely many, the records of points of $`S` form
+  such an open preimage
+  ({name (scope := "TauCeti.Topology.Closure")}`TauCeti.isOpen_setOf_mem_and_eventually_mem_of_closure_image_subset`,
+  in {module -checked}`TauCeti.Topology.Closure`).
+* *Coordinates at endpoints.* A half-open chart $`[0, \delta) \simeq_t N` at a point $`q` gives an
+  injective path from $`q` filling a neighbourhood of $`q`
+  ({forward}`TauCeti.exists_injOn_path_of_homeomorph_Ico`). Along it, a continuous function ordering
+  the space like the coordinates near each point is injective
+  ({forward}`TauCeti.injOn_comp_of_forall_eventually`, which reads injectivity off the pointwise
+  monotonicity, {name}`Set.OrdConnected.injOn_of_forall_lt_or_lt`). If moreover
+  $`s \kappa \to -\infty` at $`q` for a sign $`s`, and $`\varepsilon \kappa` orders the space near
+  every other point like the coordinates there, for a sign $`\varepsilon`, then
+  $`\varepsilon s \exp(s \kappa)`, set to $`0` at $`q`, is a coordinate at $`q` with a local minimum
+  there when $`\varepsilon s = 1` and a local maximum when $`\varepsilon s = -1`
+  ({forward}`TauCeti.exists_orientingCoordinate_of_tendsto_atBot`): the orientation points into the
+  space at $`q` in the first case and out of it in the second.
 
 ## Main results
 
-* `TauCeti.exists_isOrientingCoordinates_of_forall_notMem`: assembling orienting coordinates.
-* `TauCeti.exists_pullback_orientingCoordinates`: pulling orienting coordinates back.
-* `TauCeti.exists_extend_pullback_orientingCoordinates`: extending orienting coordinates of a set
-  by `0` and pulling them back.
-* `TauCeti.exists_orientingCoordinate_of_tendsto_atBot`: a coordinate at an endpoint from a
-  function tending to `∓∞` there.
-* `TauCeti.exists_orientingCoordinate_of_tendsto_comp_atBot`: the same, for a function read
-  through maps to other spaces and tending to `∓∞` along a set of an ambient space.
+* {forward}`TauCeti.exists_isOrientingCoordinates_of_forall_notMem`: assembling orienting
+  coordinates.
+* {forward}`TauCeti.exists_pullback_orientingCoordinates`: pulling orienting coordinates back.
+* {forward}`TauCeti.exists_extend_pullback_orientingCoordinates`: extending orienting coordinates of
+  a set by $`0` and pulling them back.
+* {forward}`TauCeti.exists_orientingCoordinate_of_tendsto_atBot`: a coordinate at an endpoint from a
+  function tending to $`\mp\infty` there.
+* {forward}`TauCeti.exists_orientingCoordinate_of_tendsto_comp_atBot`: the same, for a function read
+  through maps to other spaces and tending to $`\mp\infty` along a set of an ambient space.
 -/
 
 public section
@@ -62,13 +69,14 @@ namespace TauCeti
 
 /-! ### Assembling and pulling back orienting coordinates -/
 
-/-- **Assembling orienting coordinates.** Let `P'` be a set of points of a space `Y` carrying
-coordinates `ref z`, continuous and injective on open neighbourhoods `Uref z ⊆ P'` of `z`, any two
-of which order `Y` alike near each common point. If every point `x ∉ P'` has a coordinate `ψ`,
-continuous and injective on an open neighbourhood `V` of `x`, ordering `Y` like `ref z` near each
-point `z ≠ x` of `V`, which lies in `P'`, and satisfying a property `Q x ψ`, then `Y` is oriented by
-coordinates (`TauCeti.IsOrientingCoordinates`) whose coordinate at each `x ∉ P'` satisfies
-`Q x`. -/
+/-- *Assembling orienting coordinates.* Let {lean}`P'` be a set of points of a space {lean}`Y`
+carrying coordinates $`\operatorname{ref}(z)`, continuous and injective on open neighbourhoods
+$`\operatorname{Uref}(z) \subseteq P'` of $`z`, any two of which order {lean}`Y` alike near each
+common point. If every point $`x \notin P'` has a coordinate $`\psi`, continuous and injective on an
+open neighbourhood $`V` of $`x`, ordering {lean}`Y` like $`\operatorname{ref}(z)` near each point
+$`z \ne x` of $`V`, which lies in {lean}`P'`, and satisfying a property $`Q x \psi`, then {lean}`Y`
+is oriented by coordinates ({name}`TauCeti.IsOrientingCoordinates`) whose coordinate at each
+$`x \notin P'` satisfies $`Q(x)`. -/
 theorem exists_isOrientingCoordinates_of_forall_notMem {Y : Type*} [TopologicalSpace Y]
     {P' : Set Y} {ref : Y → Y → ℝ} {Uref : Y → Set Y}
     (hUref : ∀ z ∈ P', IsOpen (Uref z) ∧ z ∈ Uref z ∧ Uref z ⊆ P' ∧ ContinuousOn (ref z) (Uref z) ∧
@@ -103,20 +111,24 @@ theorem exists_isOrientingCoordinates_of_forall_notMem {Y : Type*} [TopologicalS
     obtain rfl := hψq y _ hz.2 hzP
     exact .of_forall fun _ ↦ Iff.rfl
 
-/-- Coordinates of a space `Y` near the points that a map `π : Y → Z` sends into a set `S`, read
-through functions `g x` on `Z`: for each point `z` of `π ⁻¹' S`, the function `w ↦ g (π z) (π w)`
-is continuous and injective on an open neighbourhood `Uref z ⊆ π ⁻¹' S` of `z`. These are the
-coordinates given by `TauCeti.exists_pullback_orientingCoordinates`. -/
+/-- Coordinates of a space {lean}`Y` near the points that a map $`\pi : Y \to Z` sends into a set
+{lean}`S`, read through functions $`g(x)` on {lean}`Z`: for each point $`z` of {lean}`π ⁻¹' S`, the
+function $`w \mapsto g(\pi(z), \pi(w))` is continuous and injective on an open neighbourhood
+$`\operatorname{Uref}(z) \subseteq \pi^{-1}(S)` of $`z`. These are the coordinates given by
+{forward}`TauCeti.exists_pullback_orientingCoordinates`.
+-/
 abbrev IsPullbackCoordinates {Y Z : Type*} [TopologicalSpace Y] (π : Y → Z) (S : Set Z)
     (g : Z → Z → ℝ) (Uref : Y → Set Y) : Prop :=
   ∀ z ∈ π ⁻¹' S, IsOpen (Uref z) ∧ z ∈ Uref z ∧ Uref z ⊆ π ⁻¹' S ∧
     ContinuousOn (fun w ↦ g (π z) (π w)) (Uref z) ∧ InjOn (fun w ↦ g (π z) (π w)) (Uref z)
 
-/-- **Pulling orienting coordinates back along a map injective on an open set.** Let `S` be a set
-of a space `Z` oriented by coordinates `g x` (functions on `Z`, continuous at the points of their
-domains `US x`), and `π : Y → Z` continuous, with `π ⁻¹' S` open and `π` injective on it. Then the
-functions `w ↦ g (π z) (π w)` are continuous and injective on open neighbourhoods `Uref z ⊆ π ⁻¹' S`
-of the points `z` of `π ⁻¹' S`, and any two of them order `Y` alike near each common point. -/
+/-- *Pulling orienting coordinates back along a map injective on an open set.* Let {lean}`S` be a
+set of a space {lean}`Z` oriented by coordinates $`g(x)` (functions on {lean}`Z`, continuous at the
+points of their domains $`\operatorname{US}(x)`), and $`\pi : Y \to Z` continuous, with
+{lean}`π ⁻¹' S` open and {lean}`π` injective on it. Then the functions
+$`w \mapsto g(\pi(z), \pi(w))` are continuous and injective on open neighbourhoods
+$`\operatorname{Uref}(z) \subseteq \pi^{-1}(S)` of the points $`z` of {lean}`π ⁻¹' S`, and any two
+of them order {lean}`Y` alike near each common point. -/
 theorem exists_pullback_orientingCoordinates {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {S : Set Z} {US : S → Set S} {g : Z → Z → ℝ}
     (hg : IsOrientingCoordinates US fun x z ↦ g x z)
@@ -154,12 +166,14 @@ theorem exists_pullback_orientingCoordinates {Y Z : Type*} [TopologicalSpace Y]
       (fun m ↦ g (π x) (π z) < g (π x) m ↔ g (π z) (π z) < g (π z) m)] at hcoh
     exact (tendsto_nhdsWithin_iff.2 ⟨hπc.continuousAt, hP'.mem_nhds hzS⟩).eventually hcoh
 
-/-- **Pulling back orienting coordinates given on a set.** Let `S` be a set of a space `Z`
-oriented by coordinates `g x` (functions on `Z` indexed by the points `x` of `S`, continuous at the
-points of their domains `US x`), and `π : Y → Z` continuous, with `π ⁻¹' S` open and `π` injective
-on it. Then `g`, extended by `0` off `S`, is a family `G` of functions on `Z` whose pullbacks
-`w ↦ G (π z) (π w)` are coordinates of `Y` near the points of `π ⁻¹' S`
-(`TauCeti.IsPullbackCoordinates`), any two of which order `Y` alike near each common point. -/
+/-- *Pulling back orienting coordinates given on a set.* Let {lean}`S` be a set of a space {lean}`Z`
+oriented by coordinates $`g(x)` (functions on {lean}`Z` indexed by the points $`x` of {lean}`S`,
+continuous at the points of their domains $`\operatorname{US}(x)`), and $`\pi : Y \to Z` continuous,
+with {lean}`π ⁻¹' S` open and {lean}`π` injective on it. Then {lean}`g`, extended by $`0` off
+{lean}`S`, is a family $`G` of functions on {lean}`Z` whose pullbacks $`w \mapsto G(\pi(z), \pi(w))`
+are coordinates of {lean}`Y` near the points of {lean}`π ⁻¹' S`
+({name}`TauCeti.IsPullbackCoordinates`), any two of which order {lean}`Y` alike near each common
+point. -/
 theorem exists_extend_pullback_orientingCoordinates {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {S : Set Z} {US : S → Set S} {g : S → Z → ℝ}
     (hg : IsOrientingCoordinates US fun x z ↦ g x z)
@@ -180,10 +194,10 @@ theorem exists_extend_pullback_orientingCoordinates {Y Z : Type*} [TopologicalSp
 
 /-! ### Coordinates at endpoints -/
 
-/-- **A path from an endpoint.** A half-open chart `e : [0, δ) ≃ₜ N` at a point `q`, with `N` a
-neighbourhood of `q`, gives, for any neighbourhood `G` of `q`, a path `γ` on some `[0, δ')`,
-continuous and injective, starting at `q` and staying in `G`, whose image contains an open
-neighbourhood of `q`. -/
+/-- *A path from an endpoint.* A half-open chart {lean}`(e : Ico (0 : ℝ) δ ≃ₜ N)` at a point
+{lean}`q`, with {lean}`N` a neighbourhood of {lean}`q`, gives, for any neighbourhood {lean}`G` of
+{lean}`q`, a path $`\gamma` on some $`[0, \delta')`, continuous and injective, starting at {lean}`q`
+and staying in {lean}`G`, whose image contains an open neighbourhood of {lean}`q`. -/
 theorem exists_injOn_path_of_homeomorph_Ico {X : Type*} [TopologicalSpace X] {q : X}
     {N : Set X} (hN : N ∈ 𝓝 q) {δ : ℝ} (hδ : 0 < δ) (e : Ico (0 : ℝ) δ ≃ₜ N)
     (he : (e ⟨0, left_mem_Ico.2 hδ⟩ : X) = q) {G : Set X} (hG : G ∈ 𝓝 q) :
@@ -234,11 +248,11 @@ theorem exists_injOn_path_of_homeomorph_Ico {X : Type*} [TopologicalSpace X] {q 
     simp only [hγ, (e.symm ⟨w, hwN⟩).property, ↓reduceDIte, Subtype.coe_eta,
       Homeomorph.apply_symm_apply]
 
-/-- **A function ordering a path like local coordinates is injective along it.** Let `γ` be a path,
-continuous and injective on `[0, δ')`, through points of a set `P'` carrying functions `ref z`,
-continuous and injective near `z`. If near each `γ u`, `u > 0`, the function `k` orders the space
-as `ref (γ u)` does, on both sides, and `k` is continuous there, then `k ∘ γ` is injective on
-`(0, δ')`. -/
+/-- *A function ordering a path like local coordinates is injective along it.* Let {lean}`γ` be a
+path, continuous and injective on $`[0, \delta')`, through points of a set {lean}`P'` carrying
+functions $`\operatorname{ref}(z)`, continuous and injective near $`z`. If near each $`\gamma u`,
+$`u > 0`, the function {lean}`k` orders the space as $`\operatorname{ref}(\gamma(u))` does, on both
+sides, and {lean}`k` is continuous there, then $`k \circ \gamma` is injective on $`(0, \delta')`. -/
 theorem injOn_comp_of_forall_eventually {X : Type*} [TopologicalSpace X] {P' : Set X}
     {ref : X → X → ℝ} {Uref : X → Set X}
     (hUref : ∀ z ∈ P', IsOpen (Uref z) ∧ z ∈ Uref z ∧ ContinuousOn (ref z) (Uref z) ∧
@@ -286,14 +300,17 @@ theorem injOn_comp_of_forall_eventually {X : Type*} [TopologicalSpace X] {P' : S
     · exact .inr ⟨hl.mono fun s hs ↦ hs.2.2.1.2 (hr hs.1 huJ hs.2.1),
         hg.mono fun s hs ↦ hs.2.2.2.2 (hr huJ hs.1 hs.2.1)⟩
 
-/-- **A coordinate at an endpoint from a function tending to infinity.** Let `q` be a point of a
-space `X` with a half-open chart `e : [0, δ) ≃ₜ N` at it, and `P'` an open set not containing `q`
-on whose points `z` functions `ref z`, continuous and injective near `z`, are given. Let `κ` be a
-function, continuous at the points other than `q` near `q`, with `s κ → -∞` at `q` for a sign `s`,
-and such that, for a sign `ε`, near every point `w ≠ q` close to `q` the function `ε κ` orders `X`
-as `ref w` does. Then `ψ = ε s exp (s κ)`, set to `0` at `q`, is continuous and injective on a
-neighbourhood `V` of `q`, orders `X` near every point `z ≠ q` of `V` as `ref z` does, and has a
-local minimum at `q` if `ε s = 1` and a local maximum if `ε s = -1`. -/
+/-- *A coordinate at an endpoint from a function tending to infinity.* Let {lean}`q` be a point of a
+space {lean}`X` with a half-open chart {lean}`(e : Ico (0 : ℝ) δ ≃ₜ N)` at it, and {lean}`P'` an
+open set not containing {lean}`q` on whose points $`z` functions $`\operatorname{ref}(z)`,
+continuous and injective near $`z`, are given. Let {lean}`κ` be a function, continuous at the points
+other than {lean}`q` near {lean}`q`, with $`s \kappa \to -\infty` at {lean}`q` for a sign {lean}`s`,
+and such that, for a sign {lean}`ε`, near every point $`w \ne q` close to {lean}`q` the function
+$`\varepsilon \kappa` orders {lean}`X` as $`\operatorname{ref}(w)` does. Then
+$`\psi = \varepsilon s \exp(s \kappa)`, set to $`0` at {lean}`q`, is continuous and injective on a
+neighbourhood $`V` of {lean}`q`, orders {lean}`X` near every point $`z \ne q` of $`V` as
+$`\operatorname{ref}(z)` does, and has a local minimum at {lean}`q` if $`\varepsilon s = 1` and a
+local maximum if $`\varepsilon s = -1`. -/
 theorem exists_orientingCoordinate_of_tendsto_atBot {X : Type*} [TopologicalSpace X] {P' : Set X}
     (hP' : IsOpen P') {q : X} (hqP : q ∉ P') {ref : X → X → ℝ} {Uref : X → Set X}
     (hUref : ∀ z ∈ P', IsOpen (Uref z) ∧ z ∈ Uref z ∧ ContinuousOn (ref z) (Uref z) ∧
@@ -380,11 +397,13 @@ theorem exists_orientingCoordinate_of_tendsto_atBot {X : Type*} [TopologicalSpac
     · rw [hψq, hψw hwq, h1, neg_one_mul, Left.neg_nonpos_iff]
       exact (Real.exp_pos _).le
 
-/-- **A coordinate at an endpoint from a function tending to infinity in an ambient space.** This
-is `TauCeti.exists_orientingCoordinate_of_tendsto_atBot` for a space `X` mapped continuously by `ι`
-into an ambient space `Y`, the open set `P'` going into a set `R` and the coordinates and `κ` being
-read through a continuous map `π : Y → Z`, `P'` going into a set `S`. The limit `s κ → -∞` and the
-ordering of `S` by `ε κ` like `G` are required only along `R` near `ι q`, and on `S`. -/
+/-- *A coordinate at an endpoint from a function tending to infinity in an ambient space.* This is
+{name}`TauCeti.exists_orientingCoordinate_of_tendsto_atBot` for a space {lean}`X` mapped
+continuously by {lean}`ι` into an ambient space {lean}`Y`, the open set {lean}`P'` going into a set
+{lean}`R` and the coordinates and {lean}`κ` being read through a continuous map $`\pi : Y \to Z`,
+{lean}`P'` going into a set {lean}`S`. The limit $`s \kappa \to -\infty` and the ordering of
+{lean}`S` by $`\varepsilon \kappa` like {lean}`G` are required only along {lean}`R` near
+{lean}`ι q`, and on {lean}`S`. -/
 theorem exists_orientingCoordinate_of_tendsto_comp_atBot {X Y Z : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace Z] {P' : Set X} (hP' : IsOpen P') {q : X} (hqP : q ∉ P')
     (hqP' : ∀ᶠ w in 𝓝[≠] q, w ∈ P') {ι : X → Y} (hι : Continuous ι) {π : Y → Z}

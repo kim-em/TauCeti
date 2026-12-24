@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complementary exponential-product charts
 
-For linear subspaces `p` and `q` of the Lie algebra of a finite-dimensional real Lie group, define
+For linear subspaces $`p` and $`q` of the Lie algebra of a finite-dimensional real Lie group, define
 the ordered product
 
-`(X, Y) ↦ lieExp X * lieExp Y`
+$`(X, Y) \mapsto \operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y)`
 
-The definition, its smoothness, and its derivative formula hold for arbitrary `p` and `q`. When
-they are complementary, the map is a local diffeomorphism at `(0, 0)`, with derivative the addition
-equivalence `p × q ≃ Lie(G)` transported through the canonical tangent-space coordinates.
+The definition, its smoothness, and its derivative formula hold for arbitrary $`p` and $`q`. When
+they are complementary, the map is a local diffeomorphism at $`(0, 0)`, with derivative the addition
+equivalence $`p \times q \simeq \operatorname{Lie}(G)` transported through the canonical
+tangent-space coordinates.
 
 This is the local product chart used to compare a subgroup with a linear complement of its
 infinitesimal directions. The result is stated for arbitrary complementary subspaces, independently
@@ -26,22 +30,23 @@ of any subgroup.
 
 ## Main definitions
 
-* `Submodule.lieExpMulLieExp`: the ordered product of the exponentials of two linear coordinates.
+* {forward}`Submodule.lieExpMulLieExp`: the ordered product of the exponentials of two linear
+  coordinates.
 
 ## Main results
 
-* `Submodule.contMDiff_lieExpMulLieExp`: the exponential-product map is globally smooth.
-* `Submodule.groupLieAlgebraEquivModelVectorSpace_mfderiv_lieExpMulLieExp_zero_apply`:
+* {forward}`Submodule.contMDiff_lieExpMulLieExp`: the exponential-product map is globally smooth.
+* {forward}`Submodule.groupLieAlgebraEquivModelVectorSpace_mfderiv_lieExpMulLieExp_zero_apply`:
   for arbitrary subspaces, the derivative at zero sends a tangent vector to the coordinate of
   the sum of its two source components.
-* `Submodule.hasMFDerivAt_lieExpMulLieExp_zero_of_isCompl`: for complementary subspaces, the
-  derivative is the canonical addition equivalence in tangent-space coordinates.
-* `Submodule.isLocalDiffeomorphAt_lieExpMulLieExp_zero_of_isCompl`: complementary subspaces give a
-  local exponential-product chart at the identity.
+* {forward}`Submodule.hasMFDerivAt_lieExpMulLieExp_zero_of_isCompl`: for complementary subspaces,
+  the derivative is the canonical addition equivalence in tangent-space coordinates.
+* {forward}`Submodule.isLocalDiffeomorphAt_lieExpMulLieExp_zero_of_isCompl`: complementary subspaces
+  give a local exponential-product chart at the identity.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
 -/
 
 public section
@@ -60,8 +65,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The ordered product `(X, Y) ↦ lieExp X * lieExp Y` for two Lie-algebra subspaces, with the
-`p`-coordinate exponential as the left factor. -/
+/-- The ordered product $`(X, Y) \mapsto \operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y)`
+for two Lie-algebra subspaces, with the {lean}`p`-coordinate exponential as the left factor. -/
 def lieExpMulLieExp (p q : Submodule ℝ (LeftInvariantDerivation I G)) (z : p × q) : G :=
   let _ : T2Space G := I.t2Space_of_lieGroup ∞
   let _ : ContMDiffMul I 1 G := ContMDiffMul.of_le (m := 1) (n := ∞) (by norm_num)
@@ -186,7 +191,7 @@ private theorem fderiv_extChartAt_lieExpMulLieExp_zero_apply
   exact hderiv
 
 /-- After the canonical source and target coordinate equivalences, the derivative of the
-exponential-product map at the zero pair sends `(X, Y)` to the coordinate of `X + Y`. -/
+exponential-product map at the zero pair sends $`(X, Y)` to the coordinate of $`X + Y`. -/
 theorem groupLieAlgebraEquivModelVectorSpace_mfderiv_lieExpMulLieExp_zero_apply
     (p q : Submodule ℝ (LeftInvariantDerivation I G)) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞

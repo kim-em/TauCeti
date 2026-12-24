@@ -10,32 +10,37 @@ import TauCeti.Topology.Homeomorph.Extend
 import Mathlib.Topology.PartitionOfUnity
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's collaring theorem
 
-A map `f : N → M` is *locally collared* (`TauCeti.IsLocallyCollared`, defined in
-`TauCeti.Geometry.Manifold.Boundary.Collar.Global`) when every point of `N` has an open
-neighbourhood `U` such that `f` restricted to `U` has a collar, an open embedding
-`c : U × [0, 1) → M` with zero slice `f`, which meets the image of `f` only along that zero slice.
-This is M. Brown's notion: `f(U)` is collared in `(M \ f(N)) ∪ f(U)`. The condition on the image
-keeps the positive-depth part of a local collar away from the rest of `f(N)`.
+A map $`f : N \to M` is _locally collared_ ({name}`TauCeti.IsLocallyCollared`, defined in
+{module}`TauCeti.Geometry.Manifold.Boundary.Collar.Global`) when every point of $`N` has an open
+neighbourhood $`U` such that $`f` restricted to $`U` has a collar, an open embedding
+$`c : U \times [0, 1) \to M` with zero slice $`f`, which meets the image of $`f` only along that
+zero slice. This is M. Brown's notion: $`f(U)` is collared in $`(M \setminus f(N)) \cup f(U)`. The
+condition on the image keeps the positive-depth part of a local collar away from the rest of
+$`f(N)`.
 
-**Brown's collaring theorem** says that local collars can be assembled into a global collar. This
-file proves it for a compact domain and a Hausdorff ambient space
-(`TauCeti.IsLocallyCollared.isCollared`): an injective, locally collared map from a compact space
-into a Hausdorff space is collared. Together with the easy converse this characterizes collared
-maps out of compact spaces (`TauCeti.isCollared_iff_injective_and_isLocallyCollared`).
+*Brown's collaring theorem* says that local collars can be assembled into a global collar. This file
+proves it for a compact domain and a Hausdorff ambient space
+({forward}`TauCeti.IsLocallyCollared.isCollared`): an injective, locally collared map from a compact
+space into a Hausdorff space is collared. Together with the easy converse this characterizes
+collared maps out of compact spaces
+({forward}`TauCeti.isCollared_iff_injective_and_isLocallyCollared`).
 
-The proof is R. Connelly's. Attach an external collar `f(N) × (-∞, 0]` to `M` along `f(N)`;
-inside `M × ℝ` this is the set of points `(m, 0)` and `(f x, t)` with `t ≤ 0`. Choose
-finitely many local collars covering `N` and a partition of unity `φᵢ` subordinate to them. In the
-chart of the `i`-th local collar, which runs from the external collar into `M`, push everything
-inward by `φᵢ / 4`, damping the push to zero at depth `1 / 2` of the local collar so that it extends
-by the identity to a homeomorphism of the whole space. The composite of these pushes moves every
-point `(f x, t)` with `t ≤ -1/4` to `(f x, t + 1/4)`. Being a homeomorphism, it carries the strip
-`f(N) × [-1/4, 0)` of the external collar onto an open neighbourhood of `f(N)` in `M`, and that is
-the global collar.
+The proof is R. Connelly's. Attach an external collar $`f(N) \times (-\infty, 0]` to $`M` along
+$`f(N)`; inside $`M \times \mathbb{R}` this is the set of points $`(m, 0)` and $`(f(x), t)` with
+$`t \le 0`. Choose finitely many local collars covering $`N` and a partition of unity $`\varphi_i`
+subordinate to them. In the chart of the $`i`-th local collar, which runs from the external collar
+into $`M`, push everything inward by $`\varphi_i / 4`, damping the push to zero at depth $`1 / 2` of
+the local collar so that it extends by the identity to a homeomorphism of the whole space. The
+composite of these pushes moves every point $`(f(x), t)` with $`t \le -1/4` to $`(f(x), t + 1/4)`.
+Being a homeomorphism, it carries the strip $`f(N) \times [-1/4, 0)` of the external collar onto an
+open neighbourhood of $`f(N)` in $`M`, and that is the global collar.
 
 The compactness of the domain makes the cover finite, so that only finitely many pushes are
 composed. This is the case of compact boundaries, and of the codimension-one spheres to which the
@@ -44,15 +49,16 @@ cover is only locally finite, and the pushes must instead be composed locally.
 
 ## Main results
 
-* `TauCeti.IsLocallyCollared.isCollared`: **Brown's collaring theorem**, for a compact domain.
-* `TauCeti.isCollared_iff_injective_and_isLocallyCollared`: a map from a compact space to a
+* {forward}`TauCeti.IsLocallyCollared.isCollared`: *Brown's collaring theorem*, for a compact
+  domain.
+* {forward}`TauCeti.isCollared_iff_injective_and_isLocallyCollared`: a map from a compact space to a
   Hausdorff space is collared exactly when it is injective and locally collared.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
-* R. Connelly, *A new proof of Brown's collaring theorem*, Proceedings of the American Mathematical
+* R. Connelly, _A new proof of Brown's collaring theorem_, Proceedings of the American Mathematical
   Society 27 (1971), 180–182.
 -/
 
@@ -70,14 +76,16 @@ section Brown
 
 /-! #### The depth pushes
 
-`push a` is the piecewise-linear homeomorphism of `ℝ` that translates `(-∞, 0]` by `a`, is the
-identity on `[1/2, ∞)`, and is linear in between; `unpush a` is its inverse. They are the
-one-dimensional pushes, for `0 ≤ a ≤ 1/4`. -/
+{tactic}`push a` is the piecewise-linear homeomorphism of $`\mathbb{R}` that translates
+$`(-\infty, 0]` by $`a`, is the identity on $`[1/2, \infty)`, and is linear in between;
+$`\operatorname{unpush}(a)` is its inverse. They are the one-dimensional pushes, for
+$`0 \le a \le 1/4`. -/
 
-/-- Translate by `a` up to `0`, interpolate linearly on `[0, 1/2]`, and fix `[1/2, ∞)`. -/
+/-- Translate by {lean}`a` up to $`0`, interpolate linearly on $`[0, 1/2]`, and fix
+$`[1/2, \infty)`. -/
 private def push (a s : ℝ) : ℝ := max (min (s + a) (a + (1 - 2 * a) * s)) s
 
-/-- The inverse of `push a`. -/
+/-- The inverse of {lean}`push a`. -/
 private noncomputable def unpush (a y : ℝ) : ℝ := min (max (y - a) ((y - a) / (1 - 2 * a))) y
 
 variable {a s y : ℝ}
@@ -136,8 +144,8 @@ private theorem continuous_push : Continuous fun p : ℝ × ℝ => push p.1 p.2 
 /-! #### The space with an external collar -/
 
 variable (f) in
-/-- The space `M` with the external collar `f(N) × (-∞, 0]` attached along `f(N)`, realised as the
-points `(m, 0)` and `(f x, t)`, `t ≤ 0`, of `M × ℝ`. -/
+/-- The space {lean}`M` with the external collar $`f(N) \times (-\infty, 0]` attached along $`f(N)`,
+realised as the points $`(m, 0)` and $`(f(x), t)`, $`t \le 0`, of $`M \times \mathbb{R}`. -/
 private def extended : Set (M × ℝ) := {p | p.2 ≤ 0 ∧ (p.2 = 0 ∨ p.1 ∈ range f)}
 
 omit [TopologicalSpace M] [TopologicalSpace N] in
@@ -145,8 +153,8 @@ private theorem mk_mem_extended {x : N} {t : ℝ} (ht : t ≤ 0) : (f x, t) ∈ 
   ⟨ht, Or.inr ⟨x, rfl⟩⟩
 
 variable (f) in
-/-- `G` pushes the external collar inward by the depth function `b`: it moves `(f x, t)` to
-`(f x, t + b x)` as long as the latter stays in the external collar. -/
+/-- {lean}`G` pushes the external collar inward by the depth function {lean}`b`: it moves
+$`(f(x), t)` to $`(f(x), t + b(x))` as long as the latter stays in the external collar. -/
 private def PushesBy (G : extended f ≃ₜ extended f) (b : N → ℝ) : Prop :=
   ∀ x t (h : (f x, t) ∈ extended f), t + b x ≤ 0 →
     ((G ⟨(f x, t), h⟩ : extended f) : M × ℝ) = (f x, t + b x)
@@ -164,13 +172,13 @@ private theorem PushesBy.trans {G H : extended f ≃ₜ extended f} {b a : N →
 
 /-! #### The chart of a local collar
 
-A local collar `c` of `f` over `U` extends across the external collar to a chart
-`U × (-∞, 1) → extended f`, equal to `(u, s) ↦ (f u, s)` for `s ≤ 0` and to `(u, s) ↦ (c (u, s), 0)`
-for `s ≥ 0`. -/
+A local collar $`c` of $`f` over $`U` extends across the external collar to a chart
+$`U \times (-\infty, 1) \to \operatorname{extended}(f)`, equal to $`(u, s) \mapsto (f u, s)` for
+$`s \le 0` and to $`(u, s) \mapsto (c (u, s), 0)` for $`s \ge 0`. -/
 
 variable {U : Set N} {c : U × Ico (0 : ℝ) 1 → M}
 
-/-- The depth `max s 0 ∈ [0, 1)` read by the local collar at chart depth `s < 1`. -/
+/-- The depth $`\max s 0 \in [0, 1)` read by the local collar at chart depth $`s < 1`. -/
 private def depth (s : Iio (1 : ℝ)) : Ico (0 : ℝ) 1 :=
   ⟨max (s : ℝ) 0, le_max_right _ _, max_lt s.property one_pos⟩
 
@@ -181,7 +189,7 @@ private theorem depth_eq_zero {s : Iio (1 : ℝ)} (hs : (s : ℝ) ≤ 0) :
 private theorem continuous_depth : Continuous depth :=
   (continuous_subtypeVal.max continuous_const).subtype_mk _
 
-/-- The chart of `extended f` built from the local collar `c`. -/
+/-- The chart of {lean}`extended f` built from the local collar {lean}`c`. -/
 private def chart (hc : IsCollar (f ∘ ((↑) : U → N)) c) (z : U × Iio (1 : ℝ)) : extended f :=
   ⟨(c (z.1, depth z.2), min (z.2 : ℝ) 0), min_le_right _ _, by
     rcases le_total (z.2 : ℝ) 0 with h | h
@@ -205,8 +213,9 @@ private theorem continuous_chart (hc : IsCollar (f ∘ ((↑) : U → N)) c) :
     (continuous_depth.comp continuous_snd))).prodMk
     ((continuous_subtypeVal.comp continuous_snd).min continuous_const)).subtype_mk _
 
-/-- Read in the chart, a point of the local collar `c` at height `t ≤ 0` is the point `(c q, t)`,
-provided it lies in the external collar (`q` at depth zero) or in `M` (`t = 0`). -/
+/-- Read in the chart, a point of the local collar {lean}`c` at height $`t \le 0` is the point
+{lean}`(c q, t)`, provided it lies in the external collar ({lean}`q` at depth zero) or in {lean}`M`
+($`t = 0`). -/
 private theorem coe_chart_add (hc : IsCollar (f ∘ ((↑) : U → N)) c) (q : U × Ico (0 : ℝ) 1)
     {t : ℝ} (ht : t ≤ 0) (hqt : t = 0 ∨ (q.2 : ℝ) = 0) (h : (q.2 : ℝ) + t ∈ Iio 1) :
     (chart hc (q.1, ⟨(q.2 : ℝ) + t, h⟩) : M × ℝ) = (c q, t) := by
@@ -220,12 +229,12 @@ private theorem coe_chart_add (hc : IsCollar (f ∘ ((↑) : U → N)) c) (q : U
     rw [coe_chart_of_nonpos hc _ (by simpa [hq0] using ht), hcq]
     simp [hq0]
 
-/-- The part of `extended f` lying over the image of the local collar. -/
+/-- The part of {lean}`extended f` lying over the image of the local collar. -/
 private def chartRange (c : U × Ico (0 : ℝ) 1 → M) : Set (extended f) :=
   {y | (y : M × ℝ).1 ∈ range c}
 
-/-- The inverse of `chart hc` on `chartRange c`: the point `(c q, t)` has chart coordinates
-`(q.1, q.2 + t)`. -/
+/-- The inverse of {lean}`chart hc` on {lean}`chartRange c`: the point $`(c(q), t)` has chart
+coordinates $`(q_1, q_2 + t)`. -/
 private noncomputable def chartInv (hc : IsCollar (f ∘ ((↑) : U → N)) c)
     (y : chartRange (f := f) c) : U × Iio (1 : ℝ) :=
   let q := hc.isOpenEmbedding.isEmbedding.toHomeomorph.symm ⟨(y : M × ℝ).1, y.property⟩
@@ -273,7 +282,7 @@ private theorem isOpenEmbedding_chart (hc : IsCollar (f ∘ ((↑) : U → N)) c
 
 /-! #### One push -/
 
-/-- The push by the depth function `a`, as a homeomorphism of the chart domain. -/
+/-- The push by the depth function {lean}`a`, as a homeomorphism of the chart domain. -/
 private noncomputable def pushHomeomorph (a : N → ℝ) (ha : Continuous a) (ha0 : ∀ x, 0 ≤ a x)
     (ha1 : ∀ x, a x ≤ 1 / 4) : (U × Iio (1 : ℝ)) ≃ₜ (U × Iio (1 : ℝ)) where
   toFun z := (z.1, ⟨push (a z.1) z.2, push_lt_one (ha0 _) (ha1 _) z.2.property⟩)
@@ -292,7 +301,7 @@ private noncomputable def pushHomeomorph (a : N → ℝ) (ha : Continuous a) (ha
     exact ((hs.sub ha').max ((hs.sub ha').div (continuous_const.sub (continuous_const.mul ha'))
       fun z => by dsimp only [Pi.sub_apply, Pi.mul_apply]; linarith [ha1 z.1])).min hs
 
-/-- The slab `T × [0, 1/2]` of the chart domain over a compact `T ⊆ U` is compact. -/
+/-- The slab $`T \times [0, 1/2]` of the chart domain over a compact $`T \subseteq U` is compact. -/
 private theorem isCompact_slab {T : Set N} (hT : IsCompact T) (hTU : T ⊆ U) :
     IsCompact {z : U × Iio (1 : ℝ) | (z.1 : N) ∈ T ∧ (z.2 : ℝ) ∈ Icc 0 (1 / 2)} := by
   refine IsCompact.prod (s := (Subtype.val ⁻¹' T : Set U))
@@ -304,8 +313,8 @@ private theorem isCompact_slab {T : Set N} (hT : IsCompact T) (hTU : T ⊆ U) :
         mem_Iio.2 (hr.2.trans_lt (by norm_num))]
     exact isCompact_Icc
 
-/-- A point of the external collar or of `f(N)` seen by the chart of a local collar over `U` lies
-over `U`. -/
+/-- A point of the external collar or of $`f(N)` seen by the chart of a local collar over {lean}`U`
+lies over {lean}`U`. -/
 private theorem mem_of_coe_chart_eq (hf : Injective f) (hc : IsCollar (f ∘ ((↑) : U → N)) c)
     (hcf : ∀ p, c p ∈ range f → (p.2 : ℝ) = 0) {z : U × Iio (1 : ℝ)} {x : N} {t : ℝ}
     (h : (chart hc z : M × ℝ) = (f x, t)) : x ∈ U := by
@@ -314,8 +323,8 @@ private theorem mem_of_coe_chart_eq (hf : Injective f) (hc : IsCollar (f ∘ ((�
   rw [hd, hc.apply_zero] at hcz
   exact hf hcz ▸ z.1.property
 
-/-- A local collar and a depth function `a ≤ 1/4` supported in its domain give a homeomorphism of
-`extended f` pushing the external collar inward by `a`. -/
+/-- A local collar and a depth function $`a \le 1/4` supported in its domain give a homeomorphism of
+{lean}`extended f` pushing the external collar inward by {lean}`a`. -/
 private theorem exists_pushesBy [T2Space M] [CompactSpace N] (hf : Injective f)
     (hfc : Continuous f) (hc : IsCollar (f ∘ ((↑) : U → N)) c)
     (hcf : ∀ p, c p ∈ range f → (p.2 : ℝ) = 0) {a : N → ℝ} (ha : Continuous a)
@@ -371,7 +380,8 @@ private theorem exists_pushesBy [T2Space M] [CompactSpace N] (hf : Injective f)
 /-! #### Assembling the collar -/
 
 omit [TopologicalSpace N] in
-/-- A push by `1/4` carries the strip `f(N) × [-1/4, 0]` of the external collar into `M`. -/
+/-- A push by $`1/4` carries the strip $`f(N) \times [-1/4, 0]` of the external collar into
+{lean}`M`. -/
 private theorem PushesBy.coe_snd_eq_zero {G : extended f ≃ₜ extended f}
     (hG : PushesBy f G fun _ => 1 / 4) {x : N} {t : ℝ} (h : (f x, t) ∈ extended f)
     (ht : -(1 / 4) ≤ t) : (G ⟨(f x, t), h⟩ : M × ℝ).2 = 0 := by
@@ -388,8 +398,8 @@ private theorem PushesBy.coe_snd_eq_zero {G : extended f ≃ₜ extended f}
   linarith
 
 omit [TopologicalSpace N] in
-/-- A push by `1/4` moves every point of the external collar below the strip
-`f(N) × [-1/4, 0]` off `M`. -/
+/-- A push by $`1/4` moves every point of the external collar below the strip
+$`f(N) \times [-1/4, 0]` off {lean}`M`. -/
 private theorem PushesBy.le_coe_snd {G : extended f ≃ₜ extended f}
     (hG : PushesBy f G fun _ => 1 / 4) {y : extended f} (hy : (G y : M × ℝ).2 = 0) :
     -(1 / 4) ≤ (y : M × ℝ).2 := by
@@ -402,8 +412,8 @@ private theorem PushesBy.le_coe_snd {G : extended f ≃ₜ extended f}
   dsimp only at hy
   linarith
 
-/-- A homeomorphism of `extended f` pushing the external collar inward by `1/4` gives a collar of
-`f`: the image of the strip `f(N) × [-1/4, 0)`. -/
+/-- A homeomorphism of {lean}`extended f` pushing the external collar inward by $`1/4` gives a
+collar of {lean}`f`: the image of the strip $`f(N) \times [-1/4, 0)`. -/
 private theorem isCollared_of_pushesBy (hfe : IsEmbedding f) {G : extended f ≃ₜ extended f}
     (hG : PushesBy f G fun _ => 1 / 4) : IsCollared f := by
   -- `M` sits in `extended f` as the slice at height `0`.
@@ -453,7 +463,7 @@ private theorem isCollared_of_pushesBy (hfe : IsEmbedding f) {G : extended f ≃
 
 end Brown
 
-/-- **Brown's collaring theorem**, for a compact domain: an injective, locally collared map from a
+/-- *Brown's collaring theorem*, for a compact domain: an injective, locally collared map from a
 compact space into a Hausdorff space is collared. The local collars are assembled into one by
 pushing an external collar inward along each of them in turn (Connelly's proof). -/
 theorem IsLocallyCollared.isCollared [CompactSpace N] [T2Space M] (h : IsLocallyCollared f)

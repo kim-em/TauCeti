@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Adjoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action of a product of Lie groups
 
-The tangent Lie algebra of a product `G × K` at the identity is the product `𝔤 × 𝔨` of those of
-`G` and `K`, with the differentials of the projections as the linear projections
-(`MonoidHom.groupLieAlgebraMap_fst`, `MonoidHom.groupLieAlgebraMap_snd`). The adjoint action of
-`(g, k)` on it is componentwise, `Ad_{(g, k)} (ξ, η) = (Ad_g ξ, Ad_k η)`
-(`TauCeti.Lie.adjointContinuousLinearMap_prod`): the projections are homomorphisms, so they
-intertwine the adjoint actions (`MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap`).
+The tangent Lie algebra of a product $`G \times K` at the identity is the product
+$`\mathfrak{g} \times \mathfrak{k}` of those of $`G` and $`K`, with the differentials of the
+projections as the linear projections ({name}`MonoidHom.groupLieAlgebraMap_fst`,
+{name}`MonoidHom.groupLieAlgebraMap_snd`). The adjoint action of $`(g, k)` on it is componentwise,
+$`\operatorname{Ad}_{(g, k)}(\xi, \eta) = (\operatorname{Ad}_g(\xi), \operatorname{Ad}_k(\eta))`
+({forward}`TauCeti.Lie.adjointContinuousLinearMap_prod`): the projections are homomorphisms, so they
+intertwine the adjoint actions ({name}`MonoidHom.groupLieAlgebraMap_adjointContinuousLinearMap`).
 
 ## Main results
 
-* `TauCeti.Lie.adjointContinuousLinearMap_prod`: the adjoint action of a product of Lie groups is
-  the product of the adjoint actions.
+* {forward}`TauCeti.Lie.adjointContinuousLinearMap_prod`: the adjoint action of a product of Lie
+  groups is the product of the adjoint actions.
 -/
 
 public section
@@ -39,8 +43,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {HK : Type*} [TopologicalSpace HK] {J : ModelWithCorners 𝕜 F HK}
   {K : Type*} [TopologicalSpace K] [ChartedSpace HK K] [Group K] [LieGroup J 1 K]
 
-/-- **The adjoint action of a product is componentwise**: on the Lie algebra `𝔤 × 𝔨` of `G × K`,
-`Ad_{(g, k)} = Ad_g × Ad_k`. -/
+/-- *The adjoint action of a product is componentwise*: on the Lie algebra
+$`\mathfrak{g} \times \mathfrak{k}` of $`G \times K`,
+$`\operatorname{Ad}_{(g, k)} = \operatorname{Ad}_g \times \operatorname{Ad}_k`. -/
 @[simp]
 theorem adjointContinuousLinearMap_prod (g : G × K) :
     adjointContinuousLinearMap (I := I.prod J) g =

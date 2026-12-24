@@ -9,26 +9,29 @@ public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Manifold
 public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.SpinC.Basic
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth compact Spinᶜ quotient
 
-Equip the actual quotient `(Spin(n) × U(1)) / {1, (-1, -1)}` with the smooth quotient charts.
-The diagonal kernel is discrete, so the quotient inherits the Lie-group structure and the
-quotient map is a local diffeomorphism. The central circle `z ↦ [1, z]`, the determinant character
-`[s,z] ↦ z²` and charge conjugation `[s, z] ↦ [s, z⁻¹]` are smooth.
-These are the native quotient group and topology, not a replacement matrix carrier.
+Equip the actual quotient $`(\operatorname{Spin}(n) \times U(1)) / \{1, (-1, -1)\}` with the smooth
+quotient charts. The diagonal kernel is discrete, so the quotient inherits the Lie-group structure
+and the quotient map is a local diffeomorphism. The central circle $`z \mapsto [1, z]`, the
+determinant character $`[s,z] \mapsto z^2` and charge conjugation $`[s, z] \mapsto [s, z^{-1}]` are
+smooth. These are the native quotient group and topology, not a replacement matrix carrier.
 
-The line `ℂ` with `Spinᶜ(n)` acting smoothly through the determinant character is
-`CliffordAlgebra.spinCGroup.DetFiber`, the model fiber of the determinant line of a principal
-`Spinᶜ(n)`-bundle.
+The line $`\mathbb{C}` with $`\operatorname{Spin}^c(n)` acting smoothly through the determinant
+character is {forward}`CliffordAlgebra.spinCGroup.DetFiber`, the model fiber of the determinant line
+of a principal $`\operatorname{Spin}^c(n)`-bundle.
 
 The construction uses the native Spin charts pulled back from the embedded Clifford units
-and `Subgroup.instLieGroupDiscreteQuotient` for the central finite quotient.
+and {name}`Subgroup.instLieGroupDiscreteQuotient` for the central finite quotient.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds* (1996), §3.1.
 -/
@@ -70,7 +73,7 @@ theorem contMDiff_realDet :
   apply (contMDiff_iff_contMDiff_comp_mk n hQ _).mpr
   simpa only [Function.comp_def, det_mk] using contMDiff_snd.pow 2
 
-/-- The weight-one central circle `z ↦ [1, z]` is smooth into the actual Spinᶜ quotient. -/
+/-- The weight-one central circle $`z \mapsto [1, z]` is smooth into the actual Spinᶜ quotient. -/
 theorem contMDiff_realOfCircle :
     ContMDiff (𝓡 1) (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)) ∞
       (ofCircle (realCliffordForm n 0) hQ) :=
@@ -85,7 +88,7 @@ theorem contMDiff_detContinuousMonoidHom :
     funext (detContinuousMonoidHom_apply _ hQ)]
   exact contMDiff_realDet n hQ
 
-/-- Charge conjugation `[s, z] ↦ [s, z⁻¹]` is a smooth automorphism of the actual Spinᶜ
+/-- Charge conjugation $`[s, z] \mapsto [s, z^{-1}]` is a smooth automorphism of the actual Spinᶜ
 quotient. -/
 theorem contMDiff_realChargeConj :
     ContMDiff (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)) (𝓘(ℝ, realSpinLieModel n).prod (𝓡 1)) ∞
@@ -96,8 +99,9 @@ theorem contMDiff_realChargeConj :
 
 /-! ### The determinant representation -/
 
-/-- The model fiber `ℂ` of the determinant line of a `Spinᶜ(n)`-bundle, on which `Spinᶜ(n)`
-acts through its determinant character `[s, z] ↦ z²` (`CliffordAlgebra.spinCGroup.det`). -/
+/-- The model fiber $`\mathbb{C}` of the determinant line of a $`\operatorname{Spin}^c(n)`-bundle,
+on which $`\operatorname{Spin}^c(n)` acts through its determinant character $`[s, z] \mapsto z^2`
+({name}`CliffordAlgebra.spinCGroup.det`). -/
 def DetFiber (_n : ℕ) (_hQ : realCliffordForm _n 0 ≠ 0) : Type := ℂ
 
 namespace DetFiber
@@ -106,10 +110,10 @@ instance : NormedAddCommGroup (DetFiber n hQ) := inferInstanceAs (NormedAddCommG
 
 instance : NormedSpace ℂ (DetFiber n hQ) := inferInstanceAs (NormedSpace ℂ ℂ)
 
-/-- The model determinant fiber is the line `ℂ`. -/
+/-- The model determinant fiber is the line $`\mathbb{C}`. -/
 def linearEquiv : DetFiber n hQ ≃ₗ[ℂ] ℂ := LinearEquiv.refl ℂ ℂ
 
-/-- The identification of the model determinant fiber with `ℂ` preserves norms. -/
+/-- The identification of the model determinant fiber with $`\mathbb{C}` preserves norms. -/
 @[simp]
 theorem norm_linearEquiv (w : DetFiber n hQ) : ‖linearEquiv n hQ w‖ = ‖w‖ :=
   (rfl)
@@ -121,23 +125,24 @@ theorem finrank_eq : Module.finrank ℂ (DetFiber n hQ) = 1 :=
 
 instance : FiniteDimensional ℂ (DetFiber n hQ) := inferInstanceAs (FiniteDimensional ℂ ℂ)
 
-/-- `Spinᶜ(n)` acts on the model determinant fiber through its determinant character. -/
+/-- $`\operatorname{Spin}^c(n)` acts on the model determinant fiber through its determinant
+character. -/
 instance : DistribMulAction (spinCGroup (realCliffordForm n 0) hQ) (DetFiber n hQ) :=
   DistribMulAction.compHom (DetFiber n hQ) (Circle.coeHom.comp (det (realCliffordForm n 0) hQ))
 
-/-- `Spinᶜ(n)` acts on the model determinant fiber by its determinant character. -/
+/-- $`\operatorname{Spin}^c(n)` acts on the model determinant fiber by its determinant character. -/
 theorem smul_def (x : spinCGroup (realCliffordForm n 0) hQ) (w : DetFiber n hQ) :
     x • w = (det (realCliffordForm n 0) hQ x : ℂ) • w := (rfl)
 
 /-- The central circle acts on the model determinant fiber with weight two,
-`[1, z] • w = z² w`. -/
+$`[1, z] \cdot w = z^2 w`. -/
 @[simp]
 theorem ofCircle_smul (z : Circle) (w : DetFiber n hQ) :
     ofCircle (realCliffordForm n 0) hQ z • w = ((z : ℂ) ^ 2) • w := by
   rw [smul_def, ofCircle_apply, det_mk, Circle.coe_pow]
 
-/-- Under the identification with `ℂ`, `Spinᶜ(n)` acts by multiplication by its determinant
-character. -/
+/-- Under the identification with $`\mathbb{C}`, $`\operatorname{Spin}^c(n)` acts by multiplication
+by its determinant character. -/
 @[simp]
 theorem linearEquiv_smul (x : spinCGroup (realCliffordForm n 0) hQ) (w : DetFiber n hQ) :
     linearEquiv n hQ (x • w) = (det (realCliffordForm n 0) hQ x : ℂ) • linearEquiv n hQ w := by

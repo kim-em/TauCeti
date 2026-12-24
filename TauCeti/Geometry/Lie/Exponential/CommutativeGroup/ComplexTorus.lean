@@ -12,37 +12,40 @@ import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
 import TauCeti.Geometry.Manifold.Complex.InverseFunction
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A compact connected commutative complex Lie group is a complex torus
 
-Let `G` be a compact connected commutative complex Lie group modelled on a finite-dimensional
-complex space `E`. Its exponential `exp : E → G` (the tangent-space exponential of the underlying
-real Lie group) is a holomorphic surjective homomorphism, and its kernel `Λ` is a discrete full
-`ℤ`-lattice in `E` (`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`). This file shows that
-the derivative of `exp` is invertible everywhere
-(`TauCeti.isInvertible_mfderiv_mulInvariantExp_complex`), so that for connected `G` it induces a
-`C^n` diffeomorphism `E ⧸ Λ ≃ G` for every `n` (`TauCeti.mulInvariantExpQuotientKerDiffeomorph`),
-which is a biholomorphism for `n ≥ 1` (for example `n = ω`): `G` is the complex torus of the
-lattice `Λ`.
+Let $`G` be a compact connected commutative complex Lie group modelled on a finite-dimensional
+complex space $`E`. Its exponential $`\exp : E \to G` (the tangent-space exponential of the
+underlying real Lie group) is a holomorphic surjective homomorphism, and its kernel $`\Lambda` is a
+discrete full $`\mathbb{Z}`-lattice in $`E`
+({name}`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`). This file shows that the derivative of
+$`\exp` is invertible everywhere ({forward}`TauCeti.isInvertible_mfderiv_mulInvariantExp_complex`),
+so that for connected $`G` it induces a $`C^n` diffeomorphism $`E / \Lambda \simeq G` for every $`n`
+({forward}`TauCeti.mulInvariantExpQuotientKerDiffeomorph`), which is a biholomorphism for $`n \ge 1`
+(for example $`n = \omega`): $`G` is the complex torus of the lattice $`\Lambda`.
 
-The derivative of `exp` at `v` is invertible: near `v`, `exp` followed by translation by
-`(exp v)⁻¹` is `w ↦ exp (w - v)`, whose derivative at `v`, read in the chart at the identity, is the
-identity (`TauCeti.hasFDerivAt_extChartAt_mulInvariantExp_zero_complex`). The holomorphic inverse
-function theorem then applies to the map `E ⧸ Λ → G` through the covering projection
-`E → E ⧸ Λ`.
+The derivative of $`\exp` at $`v` is invertible: near $`v`, $`\exp` followed by translation by
+$`(\exp v)^{-1}` is $`w \mapsto \exp (w - v)`, whose derivative at $`v`, read in the chart at the
+identity, is the identity ({name}`TauCeti.hasFDerivAt_extChartAt_mulInvariantExp_zero_complex`). The
+holomorphic inverse function theorem then applies to the map $`E / \Lambda \to G` through the
+covering projection $`E \to E / \Lambda`.
 
 ## Main results
 
-* `TauCeti.isInvertible_mfderiv_mulInvariantExp_complex`: the derivative of the exponential of a
-  commutative complex Lie group is invertible everywhere.
-* `TauCeti.mulInvariantExpQuotientKerDiffeomorph`: for connected `G`, the `C^n` diffeomorphism
-  `E ⧸ ker exp ≃ G`, which is a biholomorphism for `n ≥ 1`; for compact `G` this exhibits `G` as
-  a complex torus.
+* {forward}`TauCeti.isInvertible_mfderiv_mulInvariantExp_complex`: the derivative of the exponential
+  of a commutative complex Lie group is invertible everywhere.
+* {forward}`TauCeti.mulInvariantExpQuotientKerDiffeomorph`: for connected $`G`, the $`C^n`
+  diffeomorphism $`E / \ker \exp \simeq G`, which is a biholomorphism for $`n \ge 1`; for compact
+  $`G` this exhibits $`G` as a complex torus.
 
 ## References
 
-* C. Birkenhake and H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer
+* C. Birkenhake and H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer
   (2004), §1.1, for compact connected complex Lie groups as complex tori.
 -/
 
@@ -64,15 +67,15 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 /-- The underlying real Lie group; a local instance for this file. -/
 local instance : LieGroup 𝓘(ℝ, E) ∞ G := LieGroup.restrictScalars_self ℝ (𝕜 := ℂ)
 
-/-- The space `E` is finite-dimensional over `ℂ`; a local instance for this file. -/
+/-- The space {lean}`E` is finite-dimensional over $`\mathbb{C}`; a local instance for this file. -/
 local instance : FiniteDimensional ℂ E := .of_restrictScalars_finite ℝ ℂ E
 
 /-- The exponential of the commutative complex Lie group `G`, as a function `E → G`. -/
 local notation "expG" => fun v : E ↦
   mulInvariantExp (I := 𝓘(ℝ, E)) (G := G) (v : GroupLieAlgebra 𝓘(ℝ, E) G)
 
-/-- **The derivative of the exponential of a commutative complex Lie group is invertible** at
-every point: translated back to the identity, it is the identity of `E` in the chart at `1`. -/
+/-- *The derivative of the exponential of a commutative complex Lie group is invertible* at every
+point: translated back to the identity, it is the identity of {lean}`E` in the chart at $`1`. -/
 theorem isInvertible_mfderiv_mulInvariantExp_complex (v : E) :
     (mfderiv 𝓘(ℂ, E) 𝓘(ℂ, E) expG v).IsInvertible := by
   refine (isInvertible_mfderiv_iff_injective rfl).2 ?_
@@ -125,17 +128,18 @@ private theorem psi_comp_mk :
   funext v
   simp
 
-/-- The map `E ⧸ ker exp → G` is holomorphic. -/
+/-- The map $`E / \ker \exp \to G` is holomorphic. -/
 theorem contMDiff_mulInvariantExpQuotientKerContinuousAddEquiv (n : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) n (ψ) := by
   rw [(mulInvariantExpAddMonoidHom 𝓘(ℝ, E) G).ker.contMDiff_quotient_iff (n := ω) le_top]
   rw [psi_comp_mk]
   exact contMDiff_mulInvariantExp_complex n
 
-/-- **A connected commutative complex Lie group is the quotient of its tangent space by the kernel
-of the exponential**: the exponential induces a `C^n` diffeomorphism `E ⧸ ker exp ≃ G`, which is a
-biholomorphism for `n ≥ 1` (for example `n = ω`). When `G` is compact, `ker exp` is a full lattice
-(`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`), so `G` is a complex torus. -/
+/-- *A connected commutative complex Lie group is the quotient of its tangent space by the kernel of
+the exponential*: the exponential induces a $`C^n` diffeomorphism $`E / \ker \exp \simeq G`, which
+is a biholomorphism for $`n \ge 1` (for example $`n = \omega`). When {lean}`G` is compact,
+$`\ker \exp` is a full lattice ({name}`TauCeti.isZLattice_ker_mulInvariantExpAddMonoidHom`), so
+{lean}`G` is a complex torus. -/
 def mulInvariantExpQuotientKerDiffeomorph (n : ℕ∞ω) :
     (E ⧸ (mulInvariantExpAddMonoidHom 𝓘(ℝ, E) G).ker) ≃ₘ^n⟮𝓘(ℂ, E), 𝓘(ℂ, E)⟯ G :=
   IsLocalDiffeomorph.diffeomorphOfBijective (f := ψ)
@@ -150,7 +154,7 @@ def mulInvariantExpQuotientKerDiffeomorph (n : ℕ∞ω) :
     (Additive.toMul.bijective.comp
       (mulInvariantExpQuotientKerContinuousAddEquiv (I := 𝓘(ℝ, E)) (G := G)).bijective)
 
-/-- The diffeomorphism `E ⧸ ker exp ≃ G` sends the class of `v` to `exp v`. -/
+/-- The diffeomorphism $`E / \ker \exp \simeq G` sends the class of {lean}`v` to $`\exp v`. -/
 @[simp]
 theorem mulInvariantExpQuotientKerDiffeomorph_mk (n : ℕ∞ω) (v : E) :
     mulInvariantExpQuotientKerDiffeomorph (G := G) n (QuotientAddGroup.mk v) =
@@ -159,7 +163,8 @@ theorem mulInvariantExpQuotientKerDiffeomorph_mk (n : ℕ∞ω) (v : E) :
     rw [mulInvariantExpQuotientKerDiffeomorph, IsLocalDiffeomorph.coe_diffeomorphOfBijective]
     exact congrFun psi_comp_mk v
 
-/-- The inverse of the diffeomorphism `E ⧸ ker exp ≃ G` sends `exp v` to the class of `v`. -/
+/-- The inverse of the diffeomorphism $`E / \ker \exp \simeq G` sends $`\exp v` to the class of
+{lean}`v`. -/
 @[simp]
 theorem mulInvariantExpQuotientKerDiffeomorph_symm_apply (n : ℕ∞ω) (v : E) :
     (mulInvariantExpQuotientKerDiffeomorph (G := G) n).symm

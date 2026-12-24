@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.InwardFlow
 public import TauCeti.Geometry.Manifold.IntegralCurve.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inward flow of the whole boundary
 
-Let `M` be a smooth Hausdorff manifold modeled on the Euclidean half-space `𝓡∂ (n + 1)` and `v` a
-smooth vector field on `M` pointing inward at every boundary point, in the sense that `-v a` points
-outward (`TauCeti.IsOutwardPointing`); for instance the negative of a field given by
-`TauCeti.exists_isOutwardPointingField`. The local forward flows of `v` near the boundary points
-(`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`) agree where they overlap, because
-integral curves are unique through boundary points
-(`IsMIntegralCurveOn.eqOn_of_isPreconnected`). They glue to one forward flow `Φ x t`, defined and
-jointly smooth for `t ≥ 0` on an open set `W ⊆ M × ℝ` containing `∂M × {0}`, whose curves start at
-their initial point, are integral curves of `v`, and lie in the interior of `M` at every positive
-time (`TauCeti.exists_contMDiffOn_boundaryFlow`). The time slices of `W` in `[0, ∞)` are intervals
-starting at `0`.
+Let $`M` be a smooth Hausdorff manifold modeled on the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)` and $`v` a smooth vector field on $`M` pointing inward at every
+boundary point, in the sense that $`-v(a)` points outward ({name}`TauCeti.IsOutwardPointing`); for
+instance the negative of a field given by
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.OutwardExistence")}`TauCeti.exists_isOutwardPointingField`.
+The local forward flows of $`v` near the boundary points
+({name}`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`) agree where they overlap,
+because integral curves are unique through boundary points
+({name}`IsMIntegralCurveOn.eqOn_of_isPreconnected`). They glue to one forward flow $`\Phi x t`,
+defined and jointly smooth for $`t \ge 0` on an open set $`W \subseteq M \times \mathbb{R}`
+containing $`\partial M \times \{0\}`, whose curves start at their initial point, are integral
+curves of $`v`, and lie in the interior of $`M` at every positive time
+({forward}`TauCeti.exists_contMDiffOn_boundaryFlow`). The time slices of $`W` in $`[0, \infty)` are
+intervals starting at $`0`.
 
-This is the first step of the flow construction of a smooth collar (Hirsch, *Differential
-Topology*, Chapter 4, Theorem 6.1; Lee, *Introduction to Smooth Manifolds*, Theorem 9.25). The
-next step is that the flow-out `(x, t) ↦ Φ x t` of the boundary is injective at nonnegative times
-(`TauCeti.injOn_flowOut_boundary`): forward integral curves that start on the boundary and lie in
-the interior at positive times meet only at equal times and from the same starting point
-(`IsMIntegralCurveOn.eq_and_apply_zero_eq_of_apply_eq`). This holds for any model with corners
+This is the first step of the flow construction of a smooth collar (Hirsch, *Differential Topology*,
+Chapter 4, Theorem 6.1; Lee, _Introduction to Smooth Manifolds_, Theorem 9.25). The next step is
+that the flow-out $`(x, t) \mapsto \Phi x t` of the boundary is injective at nonnegative times
+({forward}`TauCeti.injOn_flowOut_boundary`): forward integral curves that start on the boundary and
+lie in the interior at positive times meet only at equal times and from the same starting point
+({name}`IsMIntegralCurveOn.eq_and_apply_zero_eq_of_apply_eq`). This holds for any model with corners
 and a C¹ field.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffOn_boundaryFlow`: the forward flow of an inward-pointing smooth vector
-  field along the whole boundary.
-* `TauCeti.IsOutwardPointingField.exists_contMDiffOn_boundaryFlow`: the same for the negative of a
-  smooth outward-pointing field.
-* `TauCeti.injOn_flowOut_boundary`: the flow-out of the boundary along such a flow is injective.
+* {forward}`TauCeti.exists_contMDiffOn_boundaryFlow`: the forward flow of an inward-pointing smooth
+  vector field along the whole boundary.
+* {forward}`TauCeti.IsOutwardPointingField.exists_contMDiffOn_boundaryFlow`: the same for the
+  negative of a smooth outward-pointing field.
+* {forward}`TauCeti.injOn_flowOut_boundary`: the flow-out of the boundary along such a flow is
+  injective.
 -/
 
 public section
@@ -53,7 +60,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
   [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M]
 
 /-- Two forward integral curves of a smooth vector field from the same point agree on the common
-interval `[0, ε)`. -/
+interval $`[0, \varepsilon)`. -/
 private theorem eqOn_Ico_of_isMIntegralCurveOn {v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -63,12 +70,13 @@ private theorem eqOn_Ico_of_isMIntegralCurveOn {v : (x : M) → TangentSpace (�
   hγ.eqOn_of_isPreconnected hδ isPreconnected_Ico (left_mem_Ico.2 hε)
     (fun t _ ↦ (hv (γ t)).of_le (by simp)) h0
 
-/-- **The inward flow of the boundary.** Let `v` be a smooth vector field on a Hausdorff manifold
-modeled on `𝓡∂ (n + 1)`, pointing inward at every boundary point. There are an open set
-`W ⊆ M × ℝ` containing `(a, 0)` for every boundary point `a`, and a family `Φ x t`, jointly smooth
-on the part of `W` with `t ≥ 0`, such that for every `(x, t) ∈ W` with `t ≥ 0`: the segment
-`{x} × [0, t]` lies in `W`, the curve `s ↦ Φ x s` starts at `x` and is an integral curve of `v`
-on `[0, t]`, and `Φ x t` is in the interior of `M` if `t > 0`. -/
+/-- *The inward flow of the boundary.* Let {lean}`v` be a smooth vector field on a Hausdorff
+manifold modeled on $`\mathcal{R}\partial (n + 1)`, pointing inward at every boundary point. There
+are an open set $`W \subseteq M \times \mathbb{R}` containing $`(a, 0)` for every boundary point
+$`a`, and a family $`\Phi x t`, jointly smooth on the part of $`W` with $`t \ge 0`, such that for
+every $`(x, t) \in W` with $`t \ge 0`: the segment $`\{x\} \times [0, t]` lies in $`W`, the curve
+$`s \mapsto \Phi x s` starts at $`x` and is an integral curve of {lean}`v` on $`[0, t]`, and
+$`\Phi x t` is in the interior of {lean}`M` if $`t > 0`. -/
 theorem exists_contMDiffOn_boundaryFlow (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x)
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -133,10 +141,11 @@ theorem exists_contMDiffOn_boundaryFlow (v : (x : M) → TangentSpace (𝓡∂ (
     · rw [hΦeq hxU htI]
       exact (hφx a x hxU).2.2 t ⟨htpos, htI.2⟩
 
-/-- **The inward flow of the boundary along an outward field.** For a smooth field `V` pointing
-outward at every boundary point, the conclusion of `TauCeti.exists_contMDiffOn_boundaryFlow` holds
-for the inward field `-V`. On a Hausdorff sigma-compact manifold such a `V` exists by
-`TauCeti.exists_isOutwardPointingField`. -/
+/-- *The inward flow of the boundary along an outward field.* For a smooth field {lean}`V` pointing
+outward at every boundary point, the conclusion of {name}`TauCeti.exists_contMDiffOn_boundaryFlow`
+holds for the inward field $`-V`. On a Hausdorff sigma-compact manifold such a {lean}`V` exists by
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.OutwardExistence")}`TauCeti.exists_isOutwardPointingField`.
+-/
 theorem IsOutwardPointingField.exists_contMDiffOn_boundaryFlow
     {V : (x : M) → TangentSpace (𝓡∂ (n + 1)) x} (hV : IsOutwardPointingField V) :
     ∃ W : Set (M × ℝ), IsOpen W ∧ (∀ a ∈ (𝓡∂ (n + 1)).boundary M, (a, (0 : ℝ)) ∈ W) ∧
@@ -158,12 +167,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] [T2Space M]
   {v : (x : M) → TangentSpace I x}
 
-/-- **The flow-out of the boundary is injective.** Let `Φ x t` be a forward flow of a C¹ vector
-field `v`, given on a set `W ⊆ M × ℝ` as by `TauCeti.exists_contMDiffOn_boundaryFlow`: for a
-boundary point `x` and `(x, t) ∈ W` with `t ≥ 0`, the segment `{x} × [0, t]` lies in `W`, the
-curve `s ↦ Φ x s` starts at `x` and is an integral curve of `v` on `[0, t]`, and `Φ x t` lies in
-the interior of `M` if `t > 0`. Then `(x, t) ↦ Φ x t` is injective on the points of `W` over the
-boundary of `M` at nonnegative times. -/
+/-- *The flow-out of the boundary is injective.* Let $`\Phi x t` be a forward flow of a C¹ vector
+field {lean}`v`, given on a set $`W \subseteq M \times \mathbb{R}` as by
+{name}`TauCeti.exists_contMDiffOn_boundaryFlow`: for a boundary point $`x` and $`(x, t) \in W` with
+$`t \ge 0`, the segment $`\{x\} \times [0, t]` lies in {lean}`W`, the curve $`s \mapsto \Phi x s`
+starts at $`x` and is an integral curve of {lean}`v` on $`[0, t]`, and $`\Phi x t` lies in the
+interior of {lean}`M` if $`t > 0`. Then $`(x, t) \mapsto \Phi x t` is injective on the points of
+{lean}`W` over the boundary of {lean}`M` at nonnegative times. -/
 theorem injOn_flowOut_boundary {W : Set (M × ℝ)} {Φ : M → ℝ → M}
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hΦ : ∀ x ∈ I.boundary M, ∀ t, (x, t) ∈ W → 0 ≤ t →

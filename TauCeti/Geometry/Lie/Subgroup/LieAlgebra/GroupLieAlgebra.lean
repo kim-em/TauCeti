@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 public import TauCeti.Geometry.Lie.Tangent.LieEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of a subgroup, read in the tangent Lie algebra
 
-Let `K` be a subgroup of a Lie group `G`, with Lie algebra
-`𝔨 = TauCeti.Lie.lieSubalgebraOfSubgroup K` inside the left-invariant derivations, and let
-`e : LeftInvariantDerivation I G ≃ GroupLieAlgebra I G` be evaluation at the identity
-(`TauCeti.Lie.leftInvariantDerivationLieEquivGroupLieAlgebra`). A tangent vector `X` lies in
-`e 𝔨` exactly when `e⁻¹ X ∈ 𝔨` (`TauCeti.Lie.mem_map_lieSubalgebraOfSubgroup_iff`).
-If `t` is the image `e 𝔨`, it is identified with `𝔨` by the restriction of `e⁻¹`
-(`TauCeti.Lie.equivLieSubalgebraOfSubgroup`), with coercion lemmas
-`TauCeti.Lie.coe_equivLieSubalgebraOfSubgroup` and
-`TauCeti.Lie.coe_equivLieSubalgebraOfSubgroup_symm`.
+Let $`K` be a subgroup of a Lie group $`G`, with Lie algebra $`\mathfrak{k} =`
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup` $`K` inside the left-invariant derivations, and let
+$`e`, an equivalence from {name}`LeftInvariantDerivation` $`I` $`G` to {name}`GroupLieAlgebra` $`I`
+$`G`, be evaluation at the identity
+({name (scope := "TauCeti.Geometry.Lie.Tangent.LieEquiv")}`TauCeti.Lie.leftInvariantDerivationLieEquivGroupLieAlgebra`).
+A tangent vector $`X` lies in $`e \mathfrak{k}` exactly when $`e^{-1} X \in \mathfrak{k}`
+({forward}`TauCeti.Lie.mem_map_lieSubalgebraOfSubgroup_iff`). If $`t` is the image
+$`e \mathfrak{k}`, it is identified with $`\mathfrak{k}` by the restriction of $`e^{-1}`
+({forward}`TauCeti.Lie.equivLieSubalgebraOfSubgroup`), with coercion lemmas
+{forward}`TauCeti.Lie.coe_equivLieSubalgebraOfSubgroup` and
+{forward}`TauCeti.Lie.coe_equivLieSubalgebraOfSubgroup_symm`.
 -/
 
 public section
@@ -39,8 +44,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G] [T2Space G]
   {K : Subgroup G} {t : Submodule ℝ (GroupLieAlgebra I G)}
 
-/-- A tangent vector is in the image of the Lie algebra of `K` under evaluation at the identity
-exactly when the corresponding left-invariant derivation belongs to the Lie algebra of `K`. -/
+/-- A tangent vector is in the image of the Lie algebra of {lean}`K` under evaluation at the
+identity exactly when the corresponding left-invariant derivation belongs to the Lie algebra of
+{lean}`K`. -/
 theorem mem_map_lieSubalgebraOfSubgroup_iff {X : GroupLieAlgebra I G} :
     X ∈ (lieSubalgebraOfSubgroup (I := I) K).toSubmodule.map
         (leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
@@ -51,8 +57,9 @@ theorem mem_map_lieSubalgebraOfSubgroup_iff {X : GroupLieAlgebra I G} :
   simp only [Submodule.mem_map, LieSubalgebra.mem_toSubmodule, LinearEquiv.coe_toLinearMap,
     LieEquiv.coe_toLinearEquiv, ← LieEquiv.eq_symm_apply, exists_eq_right]
 
-/-- **The image `t` of `𝔨`, identified with `𝔨`.** When `t` is the image of the Lie algebra `𝔨`
-of `K` under `e`, the inverse `e⁻¹` restricts to a linear equivalence `t ≃ 𝔨`. -/
+/-- *The image {lean}`t` of $`\mathfrak{k}`, identified with $`\mathfrak{k}`.* When {lean}`t` is the
+image of the Lie algebra $`\mathfrak{k}` of {lean}`K` under $`e`, the inverse $`e^{-1}` restricts to
+a linear equivalence $`t \simeq \mathfrak{k}`. -/
 def equivLieSubalgebraOfSubgroup
     (ht : t = (lieSubalgebraOfSubgroup (I := I) K).toSubmodule.map
       (leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
@@ -62,7 +69,7 @@ def equivLieSubalgebraOfSubgroup
     BoundarylessManifold.isInteriorPoint).toLinearEquiv.submoduleMap _).trans
       (LinearEquiv.ofEq _ _ ht.symm)).symm
 
-/-- The inverse of the identification `t ≃ 𝔨` is `e`. -/
+/-- The inverse of the identification $`t \simeq \mathfrak{k}` is $`e`. -/
 @[simp]
 theorem coe_equivLieSubalgebraOfSubgroup_symm
     (ht : t = (lieSubalgebraOfSubgroup (I := I) K).toSubmodule.map
@@ -75,7 +82,7 @@ theorem coe_equivLieSubalgebraOfSubgroup_symm
   -- The submodule map and the cast along ht preserve the underlying value.
   (rfl)
 
-/-- The identification `t ≃ 𝔨` is `e⁻¹`. -/
+/-- The identification $`t \simeq \mathfrak{k}` is $`e^{-1}`. -/
 @[simp]
 theorem coe_equivLieSubalgebraOfSubgroup
     (ht : t = (lieSubalgebraOfSubgroup (I := I) K).toSubmodule.map

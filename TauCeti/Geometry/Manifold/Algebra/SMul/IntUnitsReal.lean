@@ -11,10 +11,12 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Algebra.Ring.Int.Units
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Integer units acting on the real line
 
-The integer units act by smooth maps, and the derivative of multiplication by `1` or `-1`
+The integer units act by smooth maps, and the derivative of multiplication by $`1` or $`-1`
 preserves the product of tangent coordinates.
 
 ## References

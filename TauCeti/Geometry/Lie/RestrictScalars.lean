@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for Lie groups
@@ -19,12 +22,13 @@ The self-model specialization uses the usual smaller-field self-model directly.
 
 ## Main results
 
-* `LieGroup.restrictScalars`: restriction of scalars for a boundaryless model and any regularity.
-* `LieGroup.restrictScalars_self`: restriction of scalars for self-modelled Lie groups.
+* {forward}`LieGroup.restrictScalars`: restriction of scalars for a boundaryless model and any
+  regularity.
+* {forward}`LieGroup.restrictScalars_self`: restriction of scalars for self-modelled Lie groups.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), §15.1, Definition 15.1.1, for complex Lie groups as real Lie groups.
 -/
 
@@ -40,8 +44,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable (𝕜₀ : Type*) [NontriviallyNormedField 𝕜₀] [NormedAlgebra 𝕜₀ 𝕜]
   [NormedSpace 𝕜₀ E] [IsScalarTower 𝕜₀ 𝕜 E] [I.Boundaryless] {n : ℕ∞ω}
 
-/-- A Lie group remains a Lie group after restricting scalars along a normed field extension.
-The topology, carrier and charted space stay fixed; the model becomes `I.restrictScalars 𝕜₀`. -/
+/-- A Lie group remains a Lie group after restricting scalars along a normed field extension. The
+topology, carrier and charted space stay fixed; the model becomes {lean}`I.restrictScalars 𝕜₀`. -/
 theorem LieGroup.restrictScalars [LieGroup I n G] : LieGroup (I.restrictScalars 𝕜₀) n G where
   toIsManifold := I.isManifold_restrictScalars 𝕜₀ inferInstance
   contMDiff_mul := by

@@ -10,21 +10,24 @@ public import TauCeti.Geometry.Lie.Adjoint.Units.Basic
 public import TauCeti.Geometry.Lie.Exponential.Matrix.SpecialOrthogonal
 public import TauCeti.Geometry.Lie.Subgroup.Units
 public import TauCeti.Topology.Algebra.QuadraticForm.RealSpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie algebra of the real special orthogonal group
 
 This file transports the matrix-exponential characterization of the real orthogonal Lie algebra to
-the positive-definite `realCliffordForm n 0` special-orthogonal carrier. The result supplies the
-carrier-side coordinates needed to compare its one-parameter subgroups with skew-adjoint
-infinitesimal actions.
+the positive-definite {forward_lean (ns := TauCeti.Lie)}`realCliffordForm n 0` special-orthogonal
+carrier. The result supplies the carrier-side coordinates needed to compare its one-parameter
+subgroups with skew-adjoint infinitesimal actions.
 
 ## Main results
 
-* `unitsLieAlgebraLieEquiv_symm_mem_realCliffordForm_lieSubalgebra_iff_mem_so` identifies the Lie
-  subalgebra of the positive-definite carrier with the real orthogonal Lie algebra in canonical
-  matrix coordinates.
-* `TauCeti.Lie.forall_lieExp_mem_range_specialOrthogonalToGeneralLinear_realCliffordForm_iff_mem_so`
+* {forward (full := TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_realCliffordForm_lieSubalgebra_iff_mem_so)}`unitsLieAlgebraLieEquiv_symm_mem_realCliffordForm_lieSubalgebra_iff_mem_so`
+  identifies the Lie subalgebra of the positive-definite carrier with the real orthogonal Lie
+  algebra in canonical matrix coordinates.
+* {forward}`TauCeti.Lie.forall_lieExp_mem_range_specialOrthogonalToGeneralLinear_realCliffordForm_iff_mem_so`
   gives the underlying exponential-line characterization.
 -/
 
@@ -42,7 +45,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 attribute [local instance] Matrix.linftyOpTopologicalSpace
 
 /-- In the canonical matrix coordinates of the general linear Lie algebra, an element generates a
-one-parameter subgroup in the range of the positive-definite `realCliffordForm n 0`
+one-parameter subgroup in the range of the positive-definite {lean}`realCliffordForm n 0`
 special-orthogonal carrier exactly when it is skew-symmetric. -/
 -- Normalize the whole exponential-line predicate before range membership expands.
 @[simp↓]
@@ -60,7 +63,7 @@ theorem forall_lieExp_mem_range_specialOrthogonalToGeneralLinear_realCliffordFor
 
 /-- A matrix belongs to the real orthogonal Lie algebra exactly when its inverse image under the
 canonical units Lie equivalence belongs to the Lie subalgebra of the positive-definite
-`realCliffordForm n 0` special-orthogonal carrier. -/
+{lean}`realCliffordForm n 0` special-orthogonal carrier. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_realCliffordForm_lieSubalgebra_iff_mem_so

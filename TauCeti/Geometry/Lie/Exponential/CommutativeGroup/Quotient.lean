@@ -11,66 +11,75 @@ public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Geometry.Lie.Exponential.Classification
 import TauCeti.Geometry.Lie.Subgroup.Kernel
 import TauCeti.Topology.Algebra.Group.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period lattices of kernels and quotients of commutative Lie groups
 
-Let `G` be a connected commutative finite-dimensional real Lie group, with Lie algebra `𝔤` and
-period lattice `Λ_ℤ(G) = (2π)⁻¹ ker(exp)` (`TauCeti.periodLattice`), and let `N` be a closed
-subgroup, with Lie algebra `𝔫`. This file relates the period lattices of `N`, `G` and the
-quotient Lie group `G ⧸ N` through the Lie map `dι` of the inclusion and the Lie map `dπ` of the
-projection. Informally, the sequence
+Let $`G` be a connected commutative finite-dimensional real Lie group, with Lie algebra
+$`\mathfrak{g}` and period lattice $`\Lambda_{\mathbb{Z}}(G) = (2\pi)^{-1} \ker(\exp)`
+({name}`TauCeti.periodLattice`), and let $`N` be a closed subgroup, with Lie algebra
+$`\mathfrak{n}`. This file relates the period lattices of $`N`, $`G` and the quotient Lie group
+$`G / N` through the Lie map $`d\iota` of the inclusion and the Lie map $`d\pi` of the projection.
+Informally, the sequence
 
-`0 → Λ_ℤ(N) → Λ_ℤ(G) → Λ_ℤ(G ⧸ N) → π₀(N) → 0`
+$`0 \to \Lambda_{\mathbb{Z}}(N) \to \Lambda_{\mathbb{Z}}(G) \to \Lambda_{\mathbb{Z}}(G / N) \to \pi_0(N) \to 0`
 
-is exact; the results below give its exactness at `Λ_ℤ(G)` and the order of the cokernel of `dπ`:
+is exact; the results below give its exactness at $`\Lambda_{\mathbb{Z}}(G)` and the order of the
+cokernel of $`d\pi`:
 
-* the period lattice of `N` is the part of `Λ_ℤ(G)` lying in `𝔫`
-  (`TauCeti.Lie.EmbeddedLieSubgroupData.periodLattice_inf_eq_map_lieMapSubtypeVal`), so its image
-  under `dι` is the kernel of `dπ` on `Λ_ℤ(G)`
-  (`Subgroup.periodLattice_inf_ker_lieMap_quotientMkSmoothHom`);
-* `dπ(Λ_ℤ(G))` has index in `Λ_ℤ(G ⧸ N)` the number of connected components of `N`, the index of
-  its identity component `N₀` (`Subgroup.relIndex_map_lieMap_quotientMkSmoothHom_periodLattice`).
+* the period lattice of $`N` is the part of $`\Lambda_{\mathbb{Z}}(G)` lying in $`\mathfrak{n}`
+  ({forward}`TauCeti.Lie.EmbeddedLieSubgroupData.periodLattice_inf_eq_map_lieMapSubtypeVal`), so its
+  image under $`d\iota` is the kernel of $`d\pi` on $`\Lambda_{\mathbb{Z}}(G)`
+  ({forward}`Subgroup.periodLattice_inf_ker_lieMap_quotientMkSmoothHom`);
+* $`d\pi(\Lambda_{\mathbb{Z}}(G))` has index in $`\Lambda_{\mathbb{Z}}(G / N)` the number of
+  connected components of $`N`, the index of its identity component $`N_0`
+  ({forward}`Subgroup.relIndex_map_lieMap_quotientMkSmoothHom_periodLattice`).
 
-In particular, when `N` is connected, `dπ` maps `Λ_ℤ(G)` onto `Λ_ℤ(G ⧸ N)`
-(`Subgroup.map_lieMap_quotientMkSmoothHom_periodLattice`): a quotient of a torus by a subtorus has
-the quotient lattice `Λ_ℤ(G) / Λ_ℤ(N)` as its period lattice. For a disconnected `N` the lattice
-of the quotient is strictly larger. For instance the quotient of the circle by `{±1}` is again a
-circle, and `dπ` is multiplication by `2` on lattices `ℤ → ℤ`, of index `2 = |π₀({±1})|`.
+In particular, when $`N` is connected, $`d\pi` maps $`\Lambda_{\mathbb{Z}}(G)` onto
+$`\Lambda_{\mathbb{Z}}(G / N)` ({forward}`Subgroup.map_lieMap_quotientMkSmoothHom_periodLattice`): a
+quotient of a torus by a subtorus has the quotient lattice
+$`\Lambda_{\mathbb{Z}}(G) / \Lambda_{\mathbb{Z}}(N)` as its period lattice. For a disconnected $`N`
+the lattice of the quotient is strictly larger. For instance the quotient of the circle by
+$`\{\pm 1\}` is again a circle, and $`d\pi` is multiplication by $`2` on lattices
+$`\mathbb{Z} \to \mathbb{Z}`, of index $`2 = |\pi_0(\{\pm 1\})|`.
 
-These statements are proved for any continuous homomorphism `f : G → G'` of commutative Lie groups
-with surjective Lie map `df`. Its kernel is a closed subgroup, and the exponential maps the kernel
-of `df` onto the identity component of `ker f` (`ContinuousMonoidHom.image_lieExp_ker_lieMap`).
-Indeed, `exp(ker df)` is connected and contained in `ker f`. Conversely, `ker f` is a commutative
-Lie group by the closed-subgroup theorem, so its identity component is the image of its own
-exponential, which is carried into `exp(ker df)` by the Lie map of the inclusion. With the index
-formula `[Λ_ℤ(G') : df(Λ_ℤ(G))] = [ker f : exp(ker df)]`
-(`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_of_surjective`) this gives
-`[Λ_ℤ(G') : df(Λ_ℤ(G))] = [ker f : (ker f)₀]`
-(`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne`), and
-`df(Λ_ℤ(G)) = Λ_ℤ(G')` when `ker f` is connected
-(`ContinuousMonoidHom.map_lieMap_periodLattice_of_surjective`).
+These statements are proved for any continuous homomorphism $`f : G \to G'` of commutative Lie
+groups with surjective Lie map $`df`. Its kernel is a closed subgroup, and the exponential maps the
+kernel of $`df` onto the identity component of $`\ker f`
+({forward}`ContinuousMonoidHom.image_lieExp_ker_lieMap`). Indeed, $`\exp(\ker df)` is connected and
+contained in $`\ker f`. Conversely, $`\ker f` is a commutative Lie group by the closed-subgroup
+theorem, so its identity component is the image of its own exponential, which is carried into
+$`\exp(\ker df)` by the Lie map of the inclusion. With the index formula
+$`[\Lambda_{\mathbb{Z}}(G') : df(\Lambda_{\mathbb{Z}}(G))] = [\ker f : \exp(\ker df)]`
+({name}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_of_surjective`) this gives
+$`[\Lambda_{\mathbb{Z}}(G') : df(\Lambda_{\mathbb{Z}}(G))] = [\ker f : (\ker f)_0]`
+({forward}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne`),
+and $`df(\Lambda_{\mathbb{Z}}(G)) = \Lambda_{\mathbb{Z}}(G')` when $`\ker f` is connected
+({forward}`ContinuousMonoidHom.map_lieMap_periodLattice_of_surjective`).
 
 ## Main results
 
-* `ContinuousMonoidHom.image_lieExp_ker_lieMap`: `exp(ker df)` is the identity component of
-  `ker f`.
-* `ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne`,
-  `ContinuousMonoidHom.map_lieMap_periodLattice_of_surjective`: for surjective `df`, the image of
-  the period lattice has index the number of components of `ker f`, and is the whole period
-  lattice of the target when `ker f` is connected.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.periodLattice_inf_eq_map_lieMapSubtypeVal`: the period
-  lattice of a closed subgroup is the part of the ambient period lattice in its Lie algebra.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.span_periodLattice_inf`: the Lie algebra of a compact
-  subgroup is spanned by the part of the ambient period lattice that it contains.
-* `Subgroup.relIndex_map_lieMap_quotientMkSmoothHom_periodLattice`,
-  `Subgroup.map_lieMap_quotientMkSmoothHom_periodLattice`,
-  `Subgroup.periodLattice_inf_ker_lieMap_quotientMkSmoothHom`: the same statements for the
-  quotient `G ⧸ N` by a closed subgroup.
+* {forward}`ContinuousMonoidHom.image_lieExp_ker_lieMap`: $`\exp(\ker df)` is the identity component
+  of $`\ker f`.
+* {forward}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne`,
+  {forward}`ContinuousMonoidHom.map_lieMap_periodLattice_of_surjective`: for surjective $`df`, the
+  image of the period lattice has index the number of components of $`\ker f`, and is the whole
+  period lattice of the target when $`\ker f` is connected.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.periodLattice_inf_eq_map_lieMapSubtypeVal`: the
+  period lattice of a closed subgroup is the part of the ambient period lattice in its Lie algebra.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.span_periodLattice_inf`: the Lie algebra of a
+  compact subgroup is spanned by the part of the ambient period lattice that it contains.
+* {forward}`Subgroup.relIndex_map_lieMap_quotientMkSmoothHom_periodLattice`,
+  {forward}`Subgroup.map_lieMap_quotientMkSmoothHom_periodLattice`,
+  {forward}`Subgroup.periodLattice_inf_ker_lieMap_quotientMkSmoothHom`: the same statements for the
+  quotient $`G / N` by a closed subgroup.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map).
 -/
 
@@ -95,9 +104,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space G] [BoundarylessManifold I G] [T2Space G'] [BoundarylessManifold I' G']
   [IsMulCommutative G]
 
-/-- **The exponential image of the kernel of the Lie map is the identity component of the
-kernel.** For a continuous homomorphism `f : G → G'` out of a commutative Lie group, the
-exponential maps the kernel of the Lie map `df` onto the identity component of `ker f`. -/
+/-- *The exponential image of the kernel of the Lie map is the identity component of the
+kernel.* For a continuous homomorphism $`f : G \to G'` out of a commutative Lie group, the
+exponential maps the kernel of the Lie map $`df` onto the identity component of $`\ker f`. -/
 theorem image_lieExp_ker_lieMap (f : G →ₜ* G') :
     let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
     lieExp '' (LinearMap.ker (lieMap (I := I) (I' := I') f).toLinearMap :
@@ -137,10 +146,11 @@ theorem image_lieExp_ker_lieMap (f : G →ₜ* G') :
 
 variable [IsMulCommutative G'] [PreconnectedSpace G]
 
-/-- **The index of the period lattice under a homomorphism with surjective Lie map is the number of
-components of the kernel.** Let `f : G → G'` be a continuous homomorphism of commutative Lie
-groups, with `G` connected, whose Lie map `df` is surjective. Then the image `df(Λ_ℤ(G))` of the
-period lattice of `G` has index `[ker f : (ker f)₀]` in the period lattice of `G'`. -/
+/-- *The index of the period lattice under a homomorphism with surjective Lie map is the number of
+components of the kernel.* Let $`f : G \to G'` be a continuous homomorphism of commutative Lie
+groups, with {lean}`G` connected, whose Lie map $`df` is surjective. Then the image
+$`df(\Lambda_{\mathbb{Z}}(G))` of the period lattice of {lean}`G` has index $`[\ker f : (\ker f)_0]`
+in the period lattice of {lean}`G'`. -/
 theorem relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne (f : G →ₜ* G')
     (hf : Function.Surjective (lieMap (I := I) (I' := I') f)) :
     let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -162,10 +172,10 @@ theorem relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne (f : 
     ← Subgroup.relIndex_top_right, ← Subgroup.relIndex_map_map_of_injective _ _
       f.ker.subtype_injective, ← MonoidHom.range_eq_map, Subgroup.range_subtype]
 
-/-- **Homomorphisms with surjective Lie map and connected kernel map period lattices onto period
-lattices.** Let `f : G → G'` be a continuous homomorphism of commutative Lie groups, with `G`
-connected, whose Lie map `df` is surjective and whose kernel is connected. Then `df` maps the
-period lattice of `G` onto the period lattice of `G'`. -/
+/-- *Homomorphisms with surjective Lie map and connected kernel map period lattices onto period
+lattices.* Let $`f : G \to G'` be a continuous homomorphism of commutative Lie groups, with
+{lean}`G` connected, whose Lie map $`df` is surjective and whose kernel is connected. Then $`df`
+maps the period lattice of {lean}`G` onto the period lattice of {lean}`G'`. -/
 theorem map_lieMap_periodLattice_of_surjective (f : G →ₜ* G')
     (hf : Function.Surjective (lieMap (I := I) (I' := I') f)) [PreconnectedSpace f.ker] :
     (periodLattice I G).map (lieMap (I := I) (I' := I') f).toLinearMap.toAddMonoidHom =
@@ -187,10 +197,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space G] [BoundarylessManifold I G] [IsMulCommutative G] {N : Subgroup G}
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
 
-/-- **The period lattice of an embedded Lie subgroup.** For an embedded Lie subgroup `N` of a
-commutative Lie group `G`, the Lie map of the inclusion identifies the period lattice of `N` with
-the elements of the period lattice of `G` lying in the Lie algebra `𝔫` of `N`:
-`dι(Λ_ℤ(N)) = Λ_ℤ(G) ∩ 𝔫`. -/
+/-- *The period lattice of an embedded Lie subgroup.* For an embedded Lie subgroup {lean}`N` of a
+commutative Lie group {lean}`G`, the Lie map of the inclusion identifies the period lattice of
+{lean}`N` with the elements of the period lattice of {lean}`G` lying in the Lie algebra
+$`\mathfrak{n}` of {lean}`N`:
+$`d\iota(\Lambda_{\mathbb{Z}}(N)) = \Lambda_{\mathbb{Z}}(G) \cap \mathfrak{n}`. -/
 theorem periodLattice_inf_eq_map_lieMapSubtypeVal (d : EmbeddedLieSubgroupData I N E') :
     let _ := d.chartedSpace
     let _ := d.lieGroup
@@ -213,11 +224,12 @@ theorem periodLattice_inf_eq_map_lieMapSubtypeVal (d : EmbeddedLieSubgroupData I
     rw [mem_periodLattice] at hY ⊢
     rw [← map_smul, d.lieExp_lieMapSubtypeVal, hY, OneMemClass.coe_one]
 
-/-- **The Lie algebra of a compact subgroup is rational.** For a compact embedded Lie subgroup `N`
-of a commutative Lie group `G`, the Lie algebra `𝔫` of `N` is spanned by the elements of the period
-lattice `Λ_ℤ(G)` that it contains: `𝔫 = span_ℝ (Λ_ℤ(G) ∩ 𝔫)`. Indeed `Λ_ℤ(G) ∩ 𝔫` is the image
-under `dι` of the period lattice of the compact commutative Lie group `N`, which spans the Lie
-algebra of `N`. -/
+/-- *The Lie algebra of a compact subgroup is rational.* For a compact embedded Lie subgroup
+{lean}`N` of a commutative Lie group {lean}`G`, the Lie algebra $`\mathfrak{n}` of {lean}`N` is
+spanned by the elements of the period lattice $`\Lambda_{\mathbb{Z}}(G)` that it contains:
+$`\mathfrak{n} = \operatorname{span}_{\mathbb{R}}(\Lambda_{\mathbb{Z}}(G) \cap \mathfrak{n})`.
+Indeed $`\Lambda_{\mathbb{Z}}(G) \cap \mathfrak{n}` is the image under $`d\iota` of the period
+lattice of the compact commutative Lie group {lean}`N`, which spans the Lie algebra of {lean}`N`. -/
 theorem span_periodLattice_inf (d : EmbeddedLieSubgroupData I N E') [CompactSpace N] :
     Submodule.span ℝ ((periodLattice I G ⊓
         (lieSubalgebraOfSubgroup (I := I) N).toSubmodule.toAddSubgroup : AddSubgroup _) :
@@ -242,10 +254,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [IsMulCommutative G] {N : Subgroup G}
 
-/-- **The kernel of the quotient lattice map.** For a closed subgroup `N` of a commutative Lie
-group `G`, the elements of the period lattice of `G` killed by the Lie map of the projection
-`G → G ⧸ N` are the image of the period lattice of `N` under the Lie map of the inclusion, for the
-Lie group structure of `N` given by the closed-subgroup theorem. -/
+/-- *The kernel of the quotient lattice map.* For a closed subgroup {lean}`N` of a commutative Lie
+group {lean}`G`, the elements of the period lattice of {lean}`G` killed by the Lie map of the
+projection $`G \to G / N` are the image of the period lattice of {lean}`N` under the Lie map of the
+inclusion, for the Lie group structure of {lean}`N` given by the closed-subgroup theorem. -/
 theorem periodLattice_inf_ker_lieMap_quotientMkSmoothHom (hN : IsClosed (N : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hN
     haveI := lieGroup_quotientOfIsClosed (I := I) hN
@@ -268,8 +280,8 @@ theorem periodLattice_inf_ker_lieMap_quotientMkSmoothHom (hN : IsClosed (N : Set
     LieSubalgebra.mem_toSubmodule]
 
 omit [IsMulCommutative G] in
-/-- The Lie map of the projection `G → G ⧸ N`, viewed as a continuous homomorphism, is the Lie map
-of the smooth projection. -/
+/-- The Lie map of the projection $`G \to G / N`, viewed as a continuous homomorphism, is the Lie
+map of the smooth projection. -/
 theorem lieMap_quotientMkContinuousMonoidHom [N.Normal] (hN : IsClosed (N : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hN
     haveI := lieGroup_quotientOfIsClosed (I := I) hN
@@ -290,10 +302,10 @@ theorem lieMap_quotientMkContinuousMonoidHom [N.Normal] (hN : IsClosed (N : Set 
 
 variable [PreconnectedSpace G]
 
-/-- **The quotient lattice has index the number of components.** For a closed subgroup `N` of a
-connected commutative Lie group `G`, the Lie map of the projection `π : G → G ⧸ N` maps the period
-lattice of `G` onto a subgroup of index `[N : N₀]` of the period lattice of `G ⧸ N`, where `N₀` is
-the identity component of `N`. -/
+/-- *The quotient lattice has index the number of components.* For a closed subgroup {lean}`N` of a
+connected commutative Lie group {lean}`G`, the Lie map of the projection $`\pi : G \to G / N` maps
+the period lattice of {lean}`G` onto a subgroup of index $`[N : N_0]` of the period lattice of
+$`G / N`, where $`N_0` is the identity component of {lean}`N`. -/
 theorem relIndex_map_lieMap_quotientMkSmoothHom_periodLattice (hN : IsClosed (N : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hN
     haveI := lieGroup_quotientOfIsClosed (I := I) hN
@@ -313,9 +325,9 @@ theorem relIndex_map_lieMap_quotientMkSmoothHom_periodLattice (hN : IsClosed (N 
   rw [← hq, ContinuousMonoidHom.relIndex_map_lieMap_periodLattice_eq_index_connectedComponentOfOne
     _ (hq ▸ surjective_lieMap_quotientMkSmoothHom hN), ker_quotientMkContinuousMonoidHom N]
 
-/-- **Quotients by connected subgroups use the quotient lattice.** For a closed connected
-subgroup `N` of a connected commutative Lie group `G`, the Lie map of the projection
-`π : G → G ⧸ N` maps the period lattice of `G` onto the period lattice of `G ⧸ N`. -/
+/-- *Quotients by connected subgroups use the quotient lattice.* For a closed connected
+subgroup {lean}`N` of a connected commutative Lie group {lean}`G`, the Lie map of the projection
+$`\pi : G \to G / N` maps the period lattice of {lean}`G` onto the period lattice of $`G / N`. -/
 theorem map_lieMap_quotientMkSmoothHom_periodLattice (hN : IsClosed (N : Set G))
     [PreconnectedSpace N] :
     letI := quotientChartedSpaceOfIsClosed I hN

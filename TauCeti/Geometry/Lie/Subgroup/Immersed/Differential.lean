@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Immersed.Basic
 public import TauCeti.Geometry.Lie.Subgroup.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of an immersed Lie subgroup presentation
 
-An immersed Lie subgroup is presented by a connected Lie group `X` and an injective smooth
-immersion `X → G` whose image is the specified subgroup `K`. The Lie functor sends this
+An immersed Lie subgroup is presented by a connected Lie group $`X` and an injective smooth
+immersion $`X \to G` whose image is the specified subgroup $`K`. The Lie functor sends this
 presentation to an injective Lie-algebra homomorphism. Naturality of the exponential shows that
-its range lies in the ambient Lie algebra associated to `K`: every one-parameter subgroup in the
-image comes from a one-parameter subgroup of `X`, hence remains in `K`.
+its range lies in the ambient Lie algebra associated to $`K`: every one-parameter subgroup in the
+image comes from a one-parameter subgroup of $`X`, hence remains in $`K`.
 
 The source has its intrinsic manifold topology, which need not be the subspace topology inherited
-from `G`. None of the arguments below identify those topologies. The source Lie-group structure
+from $`G`. None of the arguments below identify those topologies. The source Lie-group structure
 supplies the Hausdorff instance needed by the exponential API.
 
 ## Main results
 
-* `TauCeti.Lie.ImmersedLieSubgroupData.toContMDiffMonoidMorphism`: the presenting homomorphism as
-  a smooth monoid morphism.
-* `TauCeti.Lie.ImmersedLieSubgroupData.lieMapToHom`: its differential at the identity.
-* `TauCeti.Lie.ImmersedLieSubgroupData.injective_lieMapToHom`: the differential is injective, as is
-  the Lie map of the presenting homomorphism
-  (`TauCeti.Lie.ImmersedLieSubgroupData.injective_lieMap_toContMDiffMonoidMorphism`).
-* `TauCeti.Lie.ImmersedLieSubgroupData.range_lieMapToHom_le`: its range lies in
-  `TauCeti.Lie.lieSubalgebraOfSubgroup K`.
-* `TauCeti.Lie.ImmersedLieSubgroupData.range_mfderiv_toHom_one`: in the tangent space at the
-  identity, the range of the differential of the presenting homomorphism is the range of
-  `lieMapToHom`.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.toContMDiffMonoidMorphism`: the presenting
+  homomorphism as a smooth monoid morphism.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.lieMapToHom`: its differential at the identity.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.injective_lieMapToHom`: the differential is
+  injective, as is the Lie map of the presenting homomorphism
+  ({forward}`TauCeti.Lie.ImmersedLieSubgroupData.injective_lieMap_toContMDiffMonoidMorphism`).
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.range_lieMapToHom_le`: its range lies in
+  {name}`TauCeti.Lie.lieSubalgebraOfSubgroup` of $`K`.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.range_mfderiv_toHom_one`: in the tangent space at
+  the identity, the range of the differential of the presenting homomorphism is the range of
+  {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.lieMapToHom)}`lieMapToHom`.
 
-* `TauCeti.Lie.ImmersedLieSubgroupData.toHom_lieExp`: exponential naturality.
-* `TauCeti.Lie.ImmersedLieSubgroupData.lieHomOfRangeLe`: the canonical Lie-algebra
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.toHom_lieExp`: exponential naturality.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.lieHomOfRangeLe`: the canonical Lie-algebra
   factorization, with ambient apply, uniqueness, identity and composition formulas, including
-  the applied `TauCeti.Lie.ImmersedLieSubgroupData.lieHomOfRangeLe_lieHomOfRangeLe`.
+  the applied {forward}`TauCeti.Lie.ImmersedLieSubgroupData.lieHomOfRangeLe_lieHomOfRangeLe`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Chapters 8 and 20.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Chapters 8 and 20.
 -/
 
 public section
@@ -109,7 +112,7 @@ theorem lieMapToHom_apply (d : ImmersedLieSubgroupData I K) (X : LeftInvariantDe
   (rfl)
 
 /-- The Lie functor applied to the smooth homomorphism of an immersed presentation is its
-differential `lieMapToHom`. -/
+differential {name}`lieMapToHom`. -/
 theorem lieMap_toContMDiffMonoidMorphism (d : ImmersedLieSubgroupData I K) :
     lieMap d.toContMDiffMonoidMorphism = d.lieMapToHom :=
   (rfl)
@@ -126,7 +129,7 @@ theorem injective_lieMap_toContMDiffMonoidMorphism (d : ImmersedLieSubgroupData 
   d.injective_lieMapToHom
 
 /-- In the tangent space at the identity, the range of the differential of the presenting
-homomorphism is the image of the range of `lieMapToHom`. -/
+homomorphism is the image of the range of {name}`lieMapToHom`. -/
 theorem range_mfderiv_toHom_one (d : ImmersedLieSubgroupData I K) :
     LinearMap.range (mfderiv d.I' I d.toHom 1).toLinearMap =
       (d.lieMapToHom.range.map (leftInvariantDerivationLieEquivGroupLieAlgebra (I := I)

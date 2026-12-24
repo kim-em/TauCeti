@@ -12,34 +12,39 @@ import TauCeti.Geometry.Manifold.Boundary.TangentSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.LinearAlgebra.Basis.Fin
 import TauCeti.LinearAlgebra.Orientation.MoveLast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collars and orientations
 
-Let `M` be an oriented `(n + 1)`-manifold with boundary, and let `c : ∂M × [0, 1) → M` be a
-smooth collar. Give `∂M` the induced (outward normal first) orientation and `[0, 1)` its
-standard orientation, in which the depth direction pointing into `M` is positive. The collar
-then carries the product orientation of `∂M × [0, 1)` to the orientation of `M` up to the sign
-`(-1) ^ (n + 1)`: at a point of the zero slice, the product basis lists the `n` boundary
-directions before the inward depth vector, while the outward-first convention lists the
-negated depth vector first.
+Let $`M` be an oriented $`(n + 1)`-manifold with boundary, and let
+$`c : \partial M \times [0, 1) \to M` be a smooth collar. Give $`\partial M` the induced (outward
+normal first) orientation and $`[0, 1)` its standard orientation, in which the depth direction
+pointing into $`M` is positive. The collar then carries the product orientation of
+$`\partial M \times [0, 1)` to the orientation of $`M` up to the sign $`(-1)^{n + 1}`: at a point of
+the zero slice, the product basis lists the $`n` boundary directions before the inward depth vector,
+while the outward-first convention lists the negated depth vector first.
 
 ## Main definitions
 
-* `TauCeti.normalIioOrientation`: the standard orientation of the depth parameter `[0, 1)`.
+* {forward}`TauCeti.normalIioOrientation`: the standard orientation of the depth parameter
+  $`[0, 1)`.
 
 ## Main results
 
-* `TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod_ite`: a collar
-  preserves orientations from `∂M × [0, 1)` to `(-1) ^ (n + 1)` times the orientation of `M`.
-* `TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod`: for `n` odd, a
-  collar preserves orientations from `∂M × [0, 1)` to `M`.
-* `TauCeti.SmoothCollar.isOrientationReversingAt_boundaryOrientation_prod`: for `n` even, a
-  collar reverses them.
+* {forward}`TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod_ite`: a collar
+  preserves orientations from $`\partial M \times [0, 1)` to $`(-1)^{n + 1}` times the orientation
+  of $`M`.
+* {forward}`TauCeti.SmoothCollar.isOrientationPreservingAt_boundaryOrientation_prod`: for $`n` odd,
+  a collar preserves orientations from $`\partial M \times [0, 1)` to $`M`.
+* {forward}`TauCeti.SmoothCollar.isOrientationReversingAt_boundaryOrientation_prod`: for $`n` even,
+  a collar reverses them.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218, Proposition 15.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218, Proposition 15.24.
 -/
 
 public section
@@ -54,19 +59,19 @@ namespace TauCeti
 
 open _root_.TauCeti.EuclideanHalfSpace Manifold.Orientation _root_.Orientation
 
-/-- The standard orientation of the depth parameter `[0, 1)` of a collar, in which the unit
-vector of `EuclideanSpace ℝ (Fin 1)`, pointing into the half-space, is positive. -/
+/-- The standard orientation of the depth parameter $`[0, 1)` of a collar, in which the unit
+vector of {lean}`EuclideanSpace ℝ (Fin 1)`, pointing into the half-space, is positive. -/
 def normalIioOrientation : Manifold.Orientation (𝓡∂ 1) (normalIioOpens 1) (Fin 1) :=
   (Manifold.Orientation.model (I := 𝓡∂ 1)
     (EuclideanSpace.basisFun (Fin 1) ℝ).toBasis.orientation (by simp)).restrict (normalIioOpens 1)
 
-/-- The standard orientation of `[0, 1)` is the constant model orientation of the unit vector,
-restricted to `[0, 1)`. -/
+/-- The standard orientation of $`[0, 1)` is the constant model orientation of the unit vector,
+restricted to $`[0, 1)`. -/
 theorem normalIioOrientation_def : normalIioOrientation =
     (Manifold.Orientation.model (I := 𝓡∂ 1) (EuclideanSpace.basisFun (Fin 1) ℝ).toBasis.orientation
       (by simp)).restrict (normalIioOpens 1) := (rfl)
 
-/-- At every depth, the standard orientation of `[0, 1)` is the one of the unit vector. -/
+/-- At every depth, the standard orientation of $`[0, 1)` is the one of the unit vector. -/
 @[simp]
 theorem orientationAt_normalIioOrientation (t : normalIioOpens 1) :
     normalIioOrientation.orientationAt t =
@@ -87,7 +92,7 @@ variable (c : SmoothCollar n k M) (hk : 1 ≤ k)
 
 include hk in
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- The derivative of a collar at a point `(x, 0)` of its zero slice restricts on the boundary
+/-- The derivative of a collar at a point $`(x, 0)` of its zero slice restricts on the boundary
 directions to the derivative of the boundary inclusion. -/
 theorem mfderiv_apply_inl (x : ↥((𝓡∂ (n + 1)).boundary M))
     (v : TangentSpace (𝓡 n) x) :
@@ -98,9 +103,10 @@ theorem mfderiv_apply_inl (x : ↥((𝓡∂ (n + 1)).boundary M))
       (.of_forall c.apply_zero) v
 
 omit [IsManifold (𝓡∂ (n + 1)) 1 M] in
-/-- **Fermat's theorem along the depth direction.** If `f : M → ℝ` attains its minimum at a
-boundary point `x`, then the derivative of `f ∘ c` at `(x, 0)` is nonnegative on the unit depth
-vector: this is `mvfderiv_nonneg_of_isLocalMin` for the depth slice `t ↦ f (c (x, t))`. -/
+/-- *Fermat's theorem along the depth direction.* If $`f : M \to \mathbb{R}` attains its minimum at
+a boundary point {lean}`x`, then the derivative of $`f \circ c` at $`(x, 0)` is nonnegative on the
+unit depth vector: this is {name}`mvfderiv_nonneg_of_isLocalMin` for the depth slice
+$`t \mapsto f (c (x, t))`. -/
 private theorem mvfderiv_comp_apply_inr_nonneg (x : ↥((𝓡∂ (n + 1)).boundary M)) {f : M → ℝ}
     (hle : ∀ y, f x ≤ f y) :
     0 ≤ mvfderiv ((𝓡 n).prod (𝓡∂ 1)) (f ∘ c) (x, normalIioOpensZero one_pos)
@@ -124,7 +130,7 @@ private theorem mvfderiv_comp_apply_inr_nonneg (x : ↥((𝓡∂ (n + 1)).bounda
   · exact (isOutwardPointing_iff_proj hb).not.2 (by simp)
 
 include hk in
-/-- The derivative of a collar at a point `(x, 0)` of its zero slice carries the unit depth
+/-- The derivative of a collar at a point $`(x, 0)` of its zero slice carries the unit depth
 vector to an inward vector: its negative points outward. -/
 theorem isOutwardPointing_neg_mfderiv_apply_inr (x : ↥((𝓡∂ (n + 1)).boundary M)) :
     IsOutwardPointing (x : M) (-mfderiv ((𝓡 n).prod (𝓡∂ 1)) (𝓡∂ (n + 1)) c
@@ -171,9 +177,9 @@ theorem isOutwardPointing_neg_mfderiv_apply_inr (x : ↥((𝓡∂ (n + 1)).bound
   exact DFunLike.congr_fun hL u
 
 include hk in
-/-- At a point `(x, 0)` of the zero slice, the collar preserves orientations from the product of
-the induced boundary orientation and the standard orientation of `[0, 1)` to `(-1) ^ (n + 1) o`,
-that is, to `o` for `n` odd and to `-o` for `n` even. -/
+/-- At a point $`(x, 0)` of the zero slice, the collar preserves orientations from the product of
+the induced boundary orientation and the standard orientation of $`[0, 1)` to $`(-1)^{n + 1} o`,
+that is, to {lean}`o` for {lean}`n` odd and to $`-o` for {lean}`n` even. -/
 private theorem isOrientationPreservingAt_zero (x : ↥((𝓡∂ (n + 1)).boundary M)) :
     IsOrientationPreservingAt ((boundaryOrientation o).prod normalIioOrientation)
       (if Even n then -o else o) c (x, normalIioOpensZero one_pos) := by
@@ -229,7 +235,8 @@ private theorem isOrientationPreservingAt_zero (x : ↥((𝓡∂ (n + 1)).bounda
   split_ifs with hn <;> simp only [orientationAt_neg, hO, hn, ↓reduceIte] <;> exact Iff.rfl
 
 include hk in
-/-- Orientation preservation by a collar is constant along each depth segment `{x} × [0, 1)`. -/
+/-- Orientation preservation by a collar is constant along each depth segment
+$`\{x\} \times [0, 1)`. -/
 private theorem isOrientationPreservingAt_iff_zero
     (o' : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1)))
     (p : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
@@ -244,10 +251,10 @@ private theorem isOrientationPreservingAt_iff_zero
     ⟨rfl, trivial⟩ ⟨rfl, trivial⟩
 
 include hk in
-/-- **A collar carries the product orientation to `(-1) ^ (n + 1) o`.** For an orientation `o` of
-`M`, a collar `c : ∂M × [0, 1) → M` preserves orientations from the product of the induced
-boundary orientation and the standard orientation of `[0, 1)` to `o` if `n` is odd and to `-o`
-if `n` is even. -/
+/-- *A collar carries the product orientation to $`(-1)^{n + 1} o`.* For an orientation {lean}`o` of
+{lean}`M`, a collar $`c : \partial M \times [0, 1) \to M` preserves orientations from the product of
+the induced boundary orientation and the standard orientation of $`[0, 1)` to {lean}`o` if {lean}`n`
+is odd and to $`-o` if {lean}`n` is even. -/
 theorem isOrientationPreservingAt_boundaryOrientation_prod_ite
     (p : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
     IsOrientationPreservingAt ((boundaryOrientation o).prod normalIioOrientation)
@@ -255,9 +262,10 @@ theorem isOrientationPreservingAt_boundaryOrientation_prod_ite
   (c.isOrientationPreservingAt_iff_zero hk o _ p).2 (c.isOrientationPreservingAt_zero hk o p.1)
 
 include hk in
-/-- **A collar preserves orientations in odd boundary dimension.** For an orientation `o` of `M`
-and `n` odd, a collar `c : ∂M × [0, 1) → M` preserves orientations from the product of the
-induced boundary orientation and the standard orientation of `[0, 1)` to `o`. -/
+/-- *A collar preserves orientations in odd boundary dimension.* For an orientation {lean}`o` of
+{lean}`M` and {lean}`n` odd, a collar $`c : \partial M \times [0, 1) \to M` preserves orientations
+from the product of the induced boundary orientation and the standard orientation of $`[0, 1)` to
+{lean}`o`. -/
 theorem isOrientationPreservingAt_boundaryOrientation_prod (hn : Odd n)
     (p : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
     IsOrientationPreservingAt ((boundaryOrientation o).prod normalIioOrientation) o c p := by
@@ -265,9 +273,10 @@ theorem isOrientationPreservingAt_boundaryOrientation_prod (hn : Odd n)
     c.isOrientationPreservingAt_boundaryOrientation_prod_ite hk o p
 
 include hk in
-/-- **A collar reverses orientations in even boundary dimension.** For an orientation `o` of `M`
-and `n` even, a collar `c : ∂M × [0, 1) → M` reverses orientations from the product of the
-induced boundary orientation and the standard orientation of `[0, 1)` to `o`. -/
+/-- *A collar reverses orientations in even boundary dimension.* For an orientation {lean}`o` of
+{lean}`M` and {lean}`n` even, a collar $`c : \partial M \times [0, 1) \to M` reverses orientations
+from the product of the induced boundary orientation and the standard orientation of $`[0, 1)` to
+{lean}`o`. -/
 theorem isOrientationReversingAt_boundaryOrientation_prod (hn : Even n)
     (p : ↥((𝓡∂ (n + 1)).boundary M) × normalIioOpens 1) :
     IsOrientationReversingAt ((boundaryOrientation o).prod normalIioOrientation) o c p := by

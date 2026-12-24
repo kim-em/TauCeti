@@ -7,39 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Neat.Embedding
 public import TauCeti.Geometry.Manifold.Immersion.Stabilization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neat embeddings are isotopic after stabilization
 
-Let `M` be a manifold with boundary, `c` a `C^k` collar of `M`, and `Φ₀, Φ₁ : M → V × ℝ`
-two neat embeddings along `c` (`TauCeti.SmoothCollar.IsNeatEmbedding`). Rotating only the
-tangential coordinates by the stabilization track (`TauCeti.stabilizationTrack`) while holding the
-depth coordinate fixed gives the family
+Let $`M` be a manifold with boundary, $`c` a $`C^k` collar of $`M`, and
+$`\Phi_0, \Phi_1 : M \to V \times \mathbb{R}` two neat embeddings along $`c`
+({name}`TauCeti.SmoothCollar.IsNeatEmbedding`). Rotating only the tangential coordinates by the
+stabilization track ({name}`TauCeti.stabilizationTrack`) while holding the depth coordinate fixed
+gives the family
 
-`TauCeti.SmoothCollar.neatIsotopy Φ₀ Φ₁ t x = (stabilizationTrack Φ₀₁ Φ₁₁ (π / 2 * σ t) x, ρ x)`
+$`\operatorname{neatIsotopy}(\Phi_0, \Phi_1, t, x) = (\operatorname{stabilizationTrack}(\Phi_{01}, \Phi_{11}, \pi / 2 \cdot \sigma(t), x), \rho(x))`
 
-of maps `M → (V × V) × ℝ`, where `Φᵢ₁ x = (Φᵢ x).1`, `ρ` is the global depth of `c` and `σ` is
-the smooth transition function. Every member is a neat embedding along `c`; the family starts at
-`x ↦ (((Φ₀ x).1, 0), ρ x)` for `t ≤ 0`, which is the stabilization of `Φ₀` since `Φ₀` is neat,
-and ends at the stabilization of `Φ₁` for `1 ≤ t`, so that it is collared in time; it is constant
-at every point where the tangential coordinates of `Φ₀` and `Φ₁` agree; and for `k ≤ ∞` it is
-jointly `C^k` in `(t, x)`.
+of maps $`M \to (V \times V) \times \mathbb{R}`, where
+$`\Phi_{i1}(x) = \operatorname{pr}_1(\Phi_i(x))`, $`\rho` is the global depth of $`c` and $`\sigma`
+is the smooth transition function. Every member is a neat embedding along $`c`; the family starts at
+$`x \mapsto ((\operatorname{pr}_1(\Phi_0(x)), 0), \rho(x))` for $`t \le 0`, which is the
+stabilization of $`\Phi_0` since $`\Phi_0` is neat, and ends at the stabilization of $`\Phi_1` for
+$`1 \le t`, so that it is collared in time; it is constant at every point where the tangential
+coordinates of $`\Phi_0` and $`\Phi_1` agree; and for $`k \le \infty` it is jointly $`C^k` in
+$`(t, x)`.
 
 ## Main definitions
 
-* `TauCeti.SmoothCollar.neatIsotopy Φ₀ Φ₁ t`: the stabilized isotopy from `Φ₀` to `Φ₁`.
+* $`\operatorname{neatIsotopy}(\Phi_0, \Phi_1, t)`: the stabilized isotopy from $`\Phi_0` to
+  $`\Phi_1`.
 
 ## Main results
 
-* `TauCeti.SmoothCollar.IsNeatEmbedding.neatIsotopy`: every member is a neat embedding.
-* `TauCeti.SmoothCollar.neatIsotopy_of_nonpos`, `TauCeti.SmoothCollar.neatIsotopy_of_one_le`:
-  the endpoints, the stabilized tangential coordinates of `Φ₀` and `Φ₁` paired with the global
-  depth, which are the stabilizations of `Φ₀` and `Φ₁` when these are neat.
-* `TauCeti.SmoothCollar.neatIsotopy_of_fst_eq`: the isotopy is constant where the tangential
-  coordinates of `Φ₀` and `Φ₁` agree.
-* `TauCeti.SmoothCollar.contMDiff_neatIsotopy`, for `C^k` maps, and
-  `TauCeti.SmoothCollar.IsNeatEmbedding.contMDiff_neatIsotopy`: joint smoothness in time and the
-  source point.
+* {forward}`TauCeti.SmoothCollar.IsNeatEmbedding.neatIsotopy`: every member is a neat embedding.
+* {forward}`TauCeti.SmoothCollar.neatIsotopy_of_nonpos`,
+  {forward}`TauCeti.SmoothCollar.neatIsotopy_of_one_le`: the endpoints, the stabilized tangential
+  coordinates of $`\Phi_0` and $`\Phi_1` paired with the global depth, which are the stabilizations
+  of $`\Phi_0` and $`\Phi_1` when these are neat.
+* {forward}`TauCeti.SmoothCollar.neatIsotopy_of_fst_eq`: the isotopy is constant where the
+  tangential coordinates of $`\Phi_0` and $`\Phi_1` agree.
+* {forward}`TauCeti.SmoothCollar.contMDiff_neatIsotopy`, for $`C^k` maps, and
+  {forward}`TauCeti.SmoothCollar.IsNeatEmbedding.contMDiff_neatIsotopy`: joint smoothness in time
+  and the source point.
 -/
 
 public section
@@ -62,14 +70,15 @@ namespace SmoothCollar
 
 variable {k : WithTop ℕ∞} (c : SmoothCollar n k M)
 
-/-- The stabilized isotopy between two maps `Φ₀, Φ₁ : M → V × ℝ`: at time `t`, the stabilization
-track of their tangential coordinates at angle `π / 2 * σ t`, for the smooth transition function
-`σ`, together with the global depth of `c`. -/
+/-- The stabilized isotopy between two maps $`\Phi_0, \Phi_1 : M \to V \times \mathbb{R}`: at time
+{lean}`t`, the stabilization track of their tangential coordinates at angle
+$`\pi / 2 \cdot \sigma(t)`, for the smooth transition function $`\sigma`, together with the global
+depth of {lean}`c`. -/
 def neatIsotopy (Φ₀ Φ₁ : M → V × ℝ) (t : ℝ) (x : M) : (V × V) × ℝ :=
   (stabilizationTrack (fun x ↦ (Φ₀ x).1) (fun x ↦ (Φ₁ x).1) (π / 2 * smoothTransition t) x,
     c.globalDepth x)
 
-/-- The defining formula of `neatIsotopy`. -/
+/-- The defining formula of {name}`neatIsotopy`. -/
 theorem neatIsotopy_def (Φ₀ Φ₁ : M → V × ℝ) (t : ℝ) (x : M) :
     c.neatIsotopy Φ₀ Φ₁ t x =
       (stabilizationTrack (fun x ↦ (Φ₀ x).1) (fun x ↦ (Φ₁ x).1) (π / 2 * smoothTransition t) x,
@@ -82,21 +91,24 @@ theorem neatIsotopy_snd (Φ₀ Φ₁ : M → V × ℝ) (t : ℝ) (x : M) :
     (c.neatIsotopy Φ₀ Φ₁ t x).2 = c.globalDepth x :=
   (rfl)
 
-/-- Up to time `0`, the isotopy is the stabilized tangential coordinate of `Φ₀` paired with the
-global depth: the stabilization of `Φ₀` when `Φ₀` is a neat embedding along `c`. -/
+/-- Up to time $`0`, the isotopy is the stabilized tangential coordinate of {lean}`Φ₀` paired with
+the global depth: the stabilization of {lean}`Φ₀` when {lean}`Φ₀` is a neat embedding along
+{lean}`c`. -/
 @[simp]
 theorem neatIsotopy_of_nonpos (Φ₀ Φ₁ : M → V × ℝ) {t : ℝ} (ht : t ≤ 0) (x : M) :
     c.neatIsotopy Φ₀ Φ₁ t x = (((Φ₀ x).1, 0), c.globalDepth x) := by
   rw [neatIsotopy_def, smoothTransition.zero_of_nonpos ht, mul_zero, stabilizationTrack_zero]
 
-/-- From time `1` on, the isotopy is the stabilized tangential coordinate of `Φ₁` paired with the
-global depth: the stabilization of `Φ₁` when `Φ₁` is a neat embedding along `c`. -/
+/-- From time $`1` on, the isotopy is the stabilized tangential coordinate of {lean}`Φ₁` paired with
+the global depth: the stabilization of {lean}`Φ₁` when {lean}`Φ₁` is a neat embedding along
+{lean}`c`. -/
 @[simp]
 theorem neatIsotopy_of_one_le (Φ₀ Φ₁ : M → V × ℝ) {t : ℝ} (ht : 1 ≤ t) (x : M) :
     c.neatIsotopy Φ₀ Φ₁ t x = (((Φ₁ x).1, 0), c.globalDepth x) := by
   rw [neatIsotopy_def, smoothTransition.one_of_one_le ht, mul_one, stabilizationTrack_pi_div_two]
 
-/-- At a point where the tangential coordinates of `Φ₀` and `Φ₁` agree, the isotopy is constant. -/
+/-- At a point where the tangential coordinates of {lean}`Φ₀` and {lean}`Φ₁` agree, the isotopy is
+constant. -/
 @[simp]
 theorem neatIsotopy_of_fst_eq {Φ₀ Φ₁ : M → V × ℝ} {x : M} (h : (Φ₀ x).1 = (Φ₁ x).1) (t : ℝ) :
     c.neatIsotopy Φ₀ Φ₁ t x = (((Φ₀ x).1, 0), c.globalDepth x) := by
@@ -104,11 +116,11 @@ theorem neatIsotopy_of_fst_eq {Φ₀ Φ₁ : M → V × ℝ} {x : M} (h : (Φ₀
 
 variable {c} {Φ₀ Φ₁ : M → V × ℝ}
 
-/-- A continuous injective member of the stabilized isotopy between two neat embeddings is a
-closed embedding. At angle `θ`, the member recovers `Φ₀` when `cos θ ≠ 0`, through
-`((u, v), d) ↦ (u - (sin θ / cos θ) • v, d)`, and `Φ₁` when `sin θ ≠ 0`, through
-`((u, v), d) ↦ (u + (cos θ / sin θ) • v, d)`. The recovered endpoint is a closed embedding, hence
-proper, so the member is proper. -/
+/-- A continuous injective member of the stabilized isotopy between two neat embeddings is a closed
+embedding. At angle $`\theta`, the member recovers {lean}`Φ₀` when $`\cos \theta \ne 0`, through
+$`((u, v), d) \mapsto (u - (\sin \theta / \cos \theta) \cdot v, d)`, and {lean}`Φ₁` when
+$`\sin \theta \ne 0`, through $`((u, v), d) \mapsto (u + (\cos \theta / \sin \theta) \cdot v, d)`.
+The recovered endpoint is a closed embedding, hence proper, so the member is proper. -/
 private theorem IsNeatEmbedding.isClosedEmbedding_neatIsotopy (h₀ : c.IsNeatEmbedding Φ₀)
     (h₁ : c.IsNeatEmbedding Φ₁) {t : ℝ} (hcont : Continuous (c.neatIsotopy Φ₀ Φ₁ t))
     (hinj : Injective (c.neatIsotopy Φ₀ Φ₁ t)) :
@@ -134,7 +146,7 @@ private theorem IsNeatEmbedding.isClosedEmbedding_neatIsotopy (h₀ : c.IsNeatEm
   exact .of_continuous_injective_isClosedMap hcont hinj
     (isProperMap_of_comp_of_t2 hcont hR (hRΦ ▸ hΦ.isProperMap)).isClosedMap
 
-/-- **Members of the stabilized isotopy are neat embeddings.** Every member of the stabilized
+/-- *Members of the stabilized isotopy are neat embeddings.* Every member of the stabilized
 isotopy between two neat embeddings is a neat embedding. -/
 theorem IsNeatEmbedding.neatIsotopy (h₀ : c.IsNeatEmbedding Φ₀)
     (h₁ : c.IsNeatEmbedding Φ₁) (t : ℝ) : c.IsNeatEmbedding (c.neatIsotopy Φ₀ Φ₁ t) := by
@@ -160,8 +172,9 @@ theorem IsNeatEmbedding.neatIsotopy (h₀ : c.IsNeatEmbedding Φ₀)
       rw [← h₀.snd_apply, e₀]
     simp only [neatIsotopy_def, stabilizationTrack_def, e₀, e₁, hρp]
 
-/-- **Joint smoothness of the stabilized isotopy.** For `k ≤ ∞`, the stabilized isotopy between
-two `C^k` maps is jointly `C^k` in time and the source point, when the global depth is `C^k`. -/
+/-- *Joint smoothness of the stabilized isotopy.* For $`k \le \infty`, the stabilized isotopy
+between two $`C^k` maps is jointly $`C^k` in time and the source point, when the global depth is
+$`C^k`. -/
 theorem contMDiff_neatIsotopy (hk : k ≤ ∞)
     (h₀ : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, V × ℝ) k Φ₀) (h₁ : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, V × ℝ) k Φ₁)
     (hd : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k c.globalDepth) :
@@ -175,8 +188,8 @@ theorem contMDiff_neatIsotopy (hk : k ≤ ∞)
     (contDiff_fst.contMDiff.comp h₁)).comp (hσ.prodMk contMDiff_snd)).prodMk_space
     (hd.comp contMDiff_snd)
 
-/-- The stabilized isotopy between two neat embeddings is jointly `C^k` in time and the source
-point, for `k ≤ ∞`. -/
+/-- The stabilized isotopy between two neat embeddings is jointly $`C^k` in time and the source
+point, for $`k \le \infty`. -/
 theorem IsNeatEmbedding.contMDiff_neatIsotopy (hk : k ≤ ∞) (h₀ : c.IsNeatEmbedding Φ₀)
     (h₁ : c.IsNeatEmbedding Φ₁) :
     ContMDiff (𝓘(ℝ).prod (𝓡∂ (n + 1))) 𝓘(ℝ, (V × V) × ℝ) k

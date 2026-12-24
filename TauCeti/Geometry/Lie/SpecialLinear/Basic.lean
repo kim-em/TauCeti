@@ -11,42 +11,48 @@ public import TauCeti.Geometry.Lie.Functor
 public import TauCeti.Geometry.Lie.Adjoint.Basic
 import TauCeti.Geometry.Lie.Subgroup.Differential
 import TauCeti.Geometry.Lie.AutomaticSmoothness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the native special linear group
 
-The real Lie algebra of `Matrix.SpecialLinearGroup n 𝕜`, for an `RCLike` field `𝕜`, is
-Mathlib's trace-zero algebra `LieAlgebra.SpecialLinear.sl n 𝕜` with scalars restricted to `ℝ`.
-The group retains its native analytic charts and subspace topology. Its coordinate equivalence
-is characterized by the real Lie differential of the original inclusion into the general linear
-group.
+The real Lie algebra of $`\operatorname{SL}(n, \mathbb{k})`, for an {name}`RCLike` field
+$`\mathbb{k}`, is Mathlib's trace-zero algebra $`\mathfrak{sl}(n, \mathbb{k})` with scalars
+restricted to $`\mathbb{R}`. The group retains its native analytic charts and subspace topology. Its
+coordinate equivalence is characterized by the real Lie differential of the original inclusion into
+the general linear group.
 
-The target uses the canonical `RestrictScalars` type synonym. For `𝕜 = ℂ`, this is the
-underlying real Lie algebra of the complex trace-zero algebra. The empty and singleton
+The target uses the canonical {name}`RestrictScalars` type synonym. For $`\mathbb{k} = \mathbb{C}`,
+this is the underlying real Lie algebra of the complex trace-zero algebra. The empty and singleton
 index types give trivial groups.
 
 In matrix coordinates the adjoint action is conjugation: the differential at the identity of the
-matrix inclusion carries `Ad_g X` to `g X g⁻¹`.
+matrix inclusion carries $`\operatorname{Ad}_g X` to $`g X g^{-1}`.
 
-Matrix statements use the `L∞` operator norm. Enable `open scoped Matrix.Norms.Operator` and
-`attribute [local instance] Matrix.linftyOpTopologicalSpace` when using them.
+Matrix statements use the $`L^\infty` operator norm. Enable
+{lit}`open scoped Matrix.Norms.Operator` and
+{lit}`attribute [local instance] Matrix.linftyOpTopologicalSpace` when using them.
 
 ## Main declarations
 
-* `Matrix.SpecialLinearGroup.toGLRealSmoothHom`: the real smooth inclusion into the general
+* {forward}`Matrix.SpecialLinearGroup.toGLRealSmoothHom`: the real smooth inclusion into the general
   linear group.
-* `Matrix.SpecialLinearGroup.toGLRealSmoothHom_apply`: the inclusion on group elements.
-* `Matrix.SpecialLinearGroup.lieAlgebraLieEquiv`: the real Lie algebra is the trace-zero algebra.
-* `Matrix.SpecialLinearGroup.coe_lieAlgebraLieEquiv_apply`: the inclusion differential formula.
-* `Matrix.SpecialLinearGroup.mvfderiv_subtypeVal_adjointContinuousLinearMap`: the adjoint action
-  in matrix coordinates is conjugation.
+* {forward}`Matrix.SpecialLinearGroup.toGLRealSmoothHom_apply`: the inclusion on group elements.
+* {forward}`Matrix.SpecialLinearGroup.lieAlgebraLieEquiv`: the real Lie algebra is the trace-zero
+  algebra.
+* {forward}`Matrix.SpecialLinearGroup.coe_lieAlgebraLieEquiv_apply`: the inclusion differential
+  formula.
+* {forward}`Matrix.SpecialLinearGroup.mvfderiv_subtypeVal_adjointContinuousLinearMap`: the adjoint
+  action in matrix coordinates is conjugation.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222
   (2015), Proposition 3.23 (the special linear Lie algebra) and Theorem 3.28
   (the Lie differential of a homomorphism).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 20.12 (closed subgroups).
 -/
 
@@ -75,7 +81,7 @@ def toGLRealSmoothHom :
   ContinuousMonoidHom.toContMDiffMonoidMorphism 𝓘(ℝ, E) 𝓘(ℝ, Matrix n n 𝕜)
     ⟨(toGL : S →* GL n 𝕜), continuous_toGL⟩
 
-/-- The real smooth inclusion is the original `SpecialLinearGroup.toGL`. -/
+/-- The real smooth inclusion is the original {name}`SpecialLinearGroup.toGL`. -/
 @[simp]
 theorem toGLRealSmoothHom_apply (A : S) : toGLRealSmoothHom n 𝕜 A = toGL A := by
   rw [toGLRealSmoothHom, ContinuousMonoidHom.coe_toContMDiffMonoidMorphism]
@@ -187,8 +193,8 @@ theorem coe_lieAlgebraLieEquiv_apply (D : LeftInvariantDerivation 𝓘(ℝ, E) S
   exact congrArg (unitsLieAlgebraLieEquiv (R := Matrix n n 𝕜)) hcomp.symm
 
 variable {n 𝕜} in
-/-- **The adjoint action of the special linear group is conjugation.** The differential at the
-identity of the matrix inclusion carries `Ad_g X` to `g X g⁻¹`. -/
+/-- *The adjoint action of the special linear group is conjugation.* The differential at the
+identity of the matrix inclusion carries $`\operatorname{Ad}_g X` to $`g X g^{-1}`. -/
 theorem mvfderiv_subtypeVal_adjointContinuousLinearMap (g : S)
     (X : GroupLieAlgebra 𝓘(𝕜, E) S) :
     mvfderiv 𝓘(𝕜, E) (fun A : S ↦ (A : Matrix n n 𝕜)) 1

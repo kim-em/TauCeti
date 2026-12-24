@@ -10,52 +10,57 @@ public import TauCeti.Geometry.Manifold.Boundary.OneDimensional
 import TauCeti.Geometry.Manifold.Boundary.Collar.Topological
 import TauCeti.Topology.Instances.Real.IcoScale
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact spaces locally modelled on the half-line
 
 Compactified spaces of trajectories in Morse theory are not given with an atlas but with local
-models: each broken trajectory has a neighbourhood homeomorphic to `[0, ε)`, and each unbroken
-trajectory a neighbourhood homeomorphic to an open subset of a line. This file assembles such local
-models into an atlas modelled on the half-line `EuclideanHalfSpace 1`
-(`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq`), and transfers to these spaces
-the counts of boundary points of compact one-dimensional manifolds from
-`TauCeti.Geometry.Manifold.Boundary.OneDimensional`:
+models: each broken trajectory has a neighbourhood homeomorphic to $`[0, \varepsilon)`, and each
+unbroken trajectory a neighbourhood homeomorphic to an open subset of a line. This file assembles
+such local models into an atlas modelled on the half-line {lean}`EuclideanHalfSpace 1`
+({forward}`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq`), and transfers to these
+spaces the counts of boundary points of compact one-dimensional manifolds from
+{module}`TauCeti.Geometry.Manifold.Boundary.OneDimensional`:
 
 * the points with a half-open model are finitely many
-  (`TauCeti.finite_of_forall_exists_homeomorph_Ico`) and, in a Hausdorff space, even in number
-  (`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`) and collared
-  (`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`);
-* if the remaining points are oriented by charts to `ℝ` with increasing transition maps, the
-  points with a half-open model along which the orientation points outward are as many as those
-  along which it points inward (`TauCeti.ncard_eq_ncard_of_forall_exists_homeomorph_Ico`).
+  ({forward}`TauCeti.finite_of_forall_exists_homeomorph_Ico`) and, in a Hausdorff space, even in
+  number ({forward}`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`) and collared
+  ({forward}`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`);
+* if the remaining points are oriented by charts to $`\mathbb{R}` with increasing transition maps,
+  the points with a half-open model along which the orientation points outward are as many as those
+  along which it points inward ({forward}`TauCeti.ncard_eq_ncard_of_forall_exists_homeomorph_Ico`).
 
 The second statement is the signed count of the endpoints of a compact oriented one-manifold,
 which makes the signed counts of broken trajectories cancel in the proof that the integral Morse
 boundary squares to zero, as the first makes them cancel modulo two.
 
-A half-open local model also transports between two ways of recording the points of a
-compactified space: along maps `ι` and `π` identifying a set `R` near a point `a` with the closure
-of a set `P` near `ι a`, a half-open model of `R` at `a` gives one of the closure of `P` at `ι a`
-(`TauCeti.exists_homeomorph_Ico_closure_of_homeomorph_Ico`), through the lemmas on continuous maps
-on `[0, δ)` of `TauCeti.Topology.Instances.Real.IcoScale`. Likewise a half-open model of `R` at `a`
-gives one of a set `S` at `π a`, when `π` sends `R` into `S` and a map continuous on `S` inverts it
-near `π a` (`TauCeti.exists_homeomorph_Ico_image_of_homeomorph_Ico`), as when a component of the
+A half-open local model also transports between two ways of recording the points of a compactified
+space: along maps $`\iota` and $`\pi` identifying a set $`R` near a point $`a` with the closure of a
+set $`P` near $`\iota a`, a half-open model of $`R` at $`a` gives one of the closure of $`P` at
+$`\iota a` ({forward}`TauCeti.exists_homeomorph_Ico_closure_of_homeomorph_Ico`), through the lemmas
+on continuous maps on $`[0, \delta)` of {module}`TauCeti.Topology.Instances.Real.IcoScale`. Likewise
+a half-open model of $`R` at $`a` gives one of a set $`S` at $`\pi a`, when $`\pi` sends $`R` into
+$`S` and a map continuous on $`S` inverts it near $`\pi a`
+({forward}`TauCeti.exists_homeomorph_Ico_image_of_homeomorph_Ico`), as when a component of the
 records which the others determine is forgotten.
 
-When a set `P` is open in a larger set `B`, for instance its closure, and is a copy of a
-one-dimensional manifold, `B` is locally homeomorphic to open subsets of `ℝ` at the points of `P`
-(`TauCeti.exists_nhds_homeomorph_of_isOpen_preimage_val`), in particular when `P` records the
-points of such a manifold along a map with a left inverse continuous on the records
-(`TauCeti.exists_nhds_homeomorph_of_leftInvOn`).
+When a set $`P` is open in a larger set $`B`, for instance its closure, and is a copy of a
+one-dimensional manifold, $`B` is locally homeomorphic to open subsets of $`\mathbb{R}` at the
+points of $`P` ({forward}`TauCeti.exists_nhds_homeomorph_of_isOpen_preimage_val`), in particular
+when $`P` records the points of such a manifold along a map with a left inverse continuous on the
+records ({forward}`TauCeti.exists_nhds_homeomorph_of_leftInvOn`).
 
-A half-open local model can also be read off a chart `q : Y → F` into a normed space: if near `z`
-the points of `P` are read by `q` on a line `q z + t • w`, exactly for `t ≥ 0`, then `z` has a
-neighbourhood in `P` homeomorphic to `[0, ε)` (`TauCeti.exists_homeomorph_Ico_of_line`).
+A half-open local model can also be read off a chart $`q : Y \to F` into a normed space: if near
+$`z` the points of $`P` are read by $`q` on a line $`q z + t \cdot w`, exactly for $`t \ge 0`, then
+$`z` has a neighbourhood in $`P` homeomorphic to $`[0, \varepsilon)`
+({forward}`TauCeti.exists_homeomorph_Ico_of_line`).
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   Appendix (the classification of one-manifolds).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (compactified trajectory spaces as compact oriented
@@ -79,8 +84,8 @@ section LocalModels
 variable {X : Type*} [TopologicalSpace X] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {B : Set X}
 
-/-- A point with a neighbourhood homeomorphic to `[0, ε)`, by a homeomorphism sending `0` to it,
-lies in a chart of the half-line model reading it with coordinate `0`. -/
+/-- A point with a neighbourhood homeomorphic to $`[0, \varepsilon)`, by a homeomorphism sending
+$`0` to it, lies in a chart of the half-line model reading it with coordinate $`0`. -/
 private theorem exists_openPartialHomeomorph_coord_eq_zero {x : X} {N : Set X} (hN : N ∈ 𝓝 x)
     {ε : ℝ} (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N) (hex : (e ⟨0, left_mem_Ico.2 hε⟩ : X) = x) :
     ∃ c : OpenPartialHomeomorph X (EuclideanHalfSpace 1), x ∈ c.source ∧ (c x).val 0 = 0 := by
@@ -126,11 +131,12 @@ private theorem exists_openPartialHomeomorph_coord_pos (hF : Module.finrank ℝ 
   rw [hcx]
   exact (range_interiorEmbedding 0).subset (mem_range_self _)
 
-/-- **Local models assemble into a one-dimensional manifold with boundary.** If each point of `B`
-has a neighbourhood `N` with a homeomorphism `[0, ε) ≃ₜ N` sending `0` to it, and each other point
-has a neighbourhood homeomorphic to an open subset of a one-dimensional real normed space `F`, then
-`X` carries an atlas modelled on the half-line `EuclideanHalfSpace 1` whose boundary is exactly
-`B`. The atlas is topological: no compatibility of its charts is claimed. -/
+/-- *Local models assemble into a one-dimensional manifold with boundary.* If each point of
+{lean}`B` has a neighbourhood $`N` with a homeomorphism `[0, ε) ≃ₜ N` sending $`0` to it, and each
+other point has a neighbourhood homeomorphic to an open subset of a one-dimensional real normed
+space {lean}`F`, then {lean}`X` carries an atlas modelled on the half-line
+{lean}`EuclideanHalfSpace 1` whose boundary is exactly {lean}`B`. The atlas is topological: no
+compatibility of its charts is claimed. -/
 theorem exists_chartedSpace_euclideanHalfSpace_one_boundary_eq (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
       (e ⟨0, left_mem_Ico.2 hε⟩ : X) = x)
@@ -155,9 +161,10 @@ theorem exists_chartedSpace_euclideanHalfSpace_one_boundary_eq (hF : Module.finr
   rw [ModelWithCorners.mem_boundary_euclideanHalfSpace_one_iff (hxc x)]
   exact hcB x
 
-/-- A homeomorphism `[0, ε) ≃ₜ N` sending `0` to `x` gives an injective path from `x` on
-`[0, ε / 2]`. At each positive time `s` it is the homeomorphism, so a function strictly monotone
-along the homeomorphism near the parameter `s` is strictly monotone along the path near `s`. -/
+/-- A homeomorphism `[0, ε) ≃ₜ N` sending $`0` to {lean}`x` gives an injective path from {lean}`x`
+on $`[0, \varepsilon / 2]`. At each positive time $`s` it is the homeomorphism, so a function
+strictly monotone along the homeomorphism near the parameter $`s` is strictly monotone along the
+path near $`s`. -/
 private theorem exists_path_of_homeomorph_Ico {x : X} {N : Set X} {ε : ℝ} (hε : 0 < ε)
     (e : Ico (0 : ℝ) ε ≃ₜ N) (hex : (e ⟨0, left_mem_Ico.2 hε⟩ : X) = x) :
     ∃ γ : ℝ → X, γ 0 = x ∧ ContinuousOn γ (Icc 0 (ε / 2)) ∧ InjOn γ (Icc 0 (ε / 2)) ∧
@@ -189,9 +196,10 @@ private theorem exists_path_of_homeomorph_Ico {x : X} {N : Set X} {ε : ℝ} (h�
     simp only [comp_apply, hγ r hrI, hγ r' hr'I]
     exact hmono (hVU (mem_preimage.2 hr.1)) (hVU (mem_preimage.2 hr'.1)) (Subtype.mk_lt_mk.2 hrr')
 
-/-- **A one-dimensional set open in a larger set.** If `P` is open in a set `B ⊇ P`, for instance
-its closure, and homeomorphic to a space charted on a one-dimensional space `F`, every point of `P`
-has a neighbourhood in `B` homeomorphic to an open subset of `ℝ`. -/
+/-- *A one-dimensional set open in a larger set.* If {lean}`P` is open in a set $`B \supseteq P`,
+for instance its closure, and homeomorphic to a space charted on a one-dimensional space {lean}`F`,
+every point of {lean}`P` has a neighbourhood in {lean}`B` homeomorphic to an open subset of
+$`\mathbb{R}`. -/
 theorem exists_nhds_homeomorph_of_isOpen_preimage_val {P B : Set X} (hPB : P ⊆ B)
     (hP : IsOpen ((↑) ⁻¹' P : Set B)) (hF : Module.finrank ℝ F = 1) {S : Type*}
     [TopologicalSpace S] [ChartedSpace F S] (Φ : P ≃ₜ S) {w : X} (hw : w ∈ B)
@@ -214,12 +222,13 @@ theorem exists_nhds_homeomorph_of_isOpen_preimage_val {P B : Set X} (hPB : P ⊆
   have hιw : ι ⟨w, hwP⟩ = ⟨w, hw⟩ := rfl
   simp [G, ← hιw, hι.toOpenPartialHomeomorph_left_inv]
 
-/-- **A one-dimensional set recorded in another space.** Let `S` be a set in a space `Y`, charted
-on a one-dimensional space `F`, and record its points by a map `ρ : Y → X` continuous on `S`, with a
-left inverse `π` on `S` that is continuous on the records `ρ '' S`. If the records are open in a set
-`B` containing them, for instance their closure, every record has a neighbourhood in `B`
-homeomorphic to an open subset of `ℝ`. This is
-`TauCeti.exists_nhds_homeomorph_of_isOpen_preimage_val` for the copy `ρ '' S` of `S`. -/
+/-- *A one-dimensional set recorded in another space.* Let {lean}`S` be a set in a space {lean}`Y`,
+charted on a one-dimensional space {lean}`F`, and record its points by a map $`\rho : Y \to X`
+continuous on {lean}`S`, with a left inverse {lean}`π` on {lean}`S` that is continuous on the
+records $`\rho '' S`. If the records are open in a set {lean}`B` containing them, for instance their
+closure, every record has a neighbourhood in {lean}`B` homeomorphic to an open subset of
+$`\mathbb{R}`. This is {name}`TauCeti.exists_nhds_homeomorph_of_isOpen_preimage_val` for the copy
+$`\rho '' S` of {lean}`S`. -/
 theorem exists_nhds_homeomorph_of_leftInvOn {Y : Type*} [TopologicalSpace Y] {S : Set Y}
     [ChartedSpace F S] (hF : Module.finrank ℝ F = 1) {ρ : Y → X} {π : X → Y}
     (hρ : ContinuousOn ρ S) (hπ : ContinuousOn π (ρ '' S)) (hπρ : LeftInvOn π ρ S) {B : Set X}
@@ -241,14 +250,15 @@ theorem exists_nhds_homeomorph_of_leftInvOn {Y : Type*} [TopologicalSpace Y] {S 
 
 variable [CompactSpace X]
 
-/-- **A compact space locally modelled on the half-line has finitely many endpoints.** Let `X` be
-compact, and let `B` be a set of points of `X` such that
+/-- *A compact space locally modelled on the half-line has finitely many endpoints.* Let {lean}`X`
+be compact, and let {lean}`B` be a set of points of {lean}`X` such that
 
-* each `x ∈ B` has a neighbourhood `N` with a homeomorphism `[0, ε) ≃ₜ N` sending `0` to `x`, and
-* each `x ∉ B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
-  normed space `F`.
+* each $`x \in B` has a neighbourhood $`N` with a homeomorphism `[0, ε) ≃ₜ N` sending $`0` to $`x`,
+  and
+* each $`x \notin B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
+  normed space {lean}`F`.
 
-Then `B` is finite. -/
+Then {lean}`B` is finite. -/
 theorem finite_of_forall_exists_homeomorph_Ico (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
       (e ⟨0, left_mem_Ico.2 hε⟩ : X) = x)
@@ -257,19 +267,20 @@ theorem finite_of_forall_exists_homeomorph_Ico (hF : Module.finrank ℝ F = 1)
   obtain ⟨C, hC⟩ := exists_chartedSpace_euclideanHalfSpace_one_boundary_eq hF hB hX
   exact hC ▸ ModelWithCorners.finite_boundary_euclideanHalfSpace_one
 
-/-- **A compact Hausdorff space locally modelled on the half-line has an even number of
-endpoints.** Let `X` be compact and Hausdorff, and let `B` be a set of points of `X` such that
+/-- *A compact Hausdorff space locally modelled on the half-line has an even number of endpoints.*
+Let {lean}`X` be compact and Hausdorff, and let {lean}`B` be a set of points of {lean}`X` such that
 
-* each `x ∈ B` has a neighbourhood `N` with a homeomorphism `[0, ε) ≃ₜ N` sending `0` to `x`, and
-* each `x ∉ B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
-  normed space `F`.
+* each $`x \in B` has a neighbourhood $`N` with a homeomorphism `[0, ε) ≃ₜ N` sending $`0` to $`x`,
+  and
+* each $`x \notin B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
+  normed space {lean}`F`.
 
-Then `B` has an even number of elements; it is finite by
-`TauCeti.finite_of_forall_exists_homeomorph_Ico`. This is
-`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one` for a space described by
+Then {lean}`B` has an even number of elements; it is finite by
+{name}`TauCeti.finite_of_forall_exists_homeomorph_Ico`. This is
+{name}`TauCeti.ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one` for a space described by
 local homeomorphisms rather than by an atlas. Local gluing describes a neighbourhood of a broken
 trajectory in this way (compare `TauCeti.exists_homeomorph_closure_splitGluingPairs`), so for a
-compactified space of index-two trajectories `B` is the set of broken trajectories. -/
+compactified space of index-two trajectories {lean}`B` is the set of broken trajectories. -/
 theorem even_ncard_of_forall_exists_homeomorph_Ico [T2Space X] (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
       (e ⟨0, left_mem_Ico.2 hε⟩ : X) = x)
@@ -278,17 +289,19 @@ theorem even_ncard_of_forall_exists_homeomorph_Ico [T2Space X] (hF : Module.finr
   obtain ⟨C, hC⟩ := exists_chartedSpace_euclideanHalfSpace_one_boundary_eq hF hB hX
   exact hC ▸ ModelWithCorners.even_ncard_boundary_euclideanHalfSpace_one
 
-/-- **The endpoints of a compact Hausdorff space locally modelled on the half-line are collared.**
-Let `X` be compact and Hausdorff, and let `B` be a set of points of `X` such that
+/-- *The endpoints of a compact Hausdorff space locally modelled on the half-line are collared.*
+Let {lean}`X` be compact and Hausdorff, and let {lean}`B` be a set of points of {lean}`X` such that
 
-* each `x ∈ B` has a neighbourhood `N` with a homeomorphism `[0, ε) ≃ₜ N` sending `0` to `x`, and
-* each `x ∉ B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
-  normed space `F`.
+* each $`x \in B` has a neighbourhood $`N` with a homeomorphism `[0, ε) ≃ₜ N` sending $`0` to $`x`,
+  and
+* each $`x \notin B` has a neighbourhood homeomorphic to an open subset of a one-dimensional real
+  normed space {lean}`F`.
 
-Then the inclusion of `B` has a collar: an open embedding `B × [0, 1) → X` which is the inclusion
-at depth `0`. The local models make `X` a compact space modelled on the half-line whose boundary is
-`B` (`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq`), and the boundary of a
-compact manifold is collared (`TauCeti.isCollared_subtypeVal_boundary_of_compactSpace`). -/
+Then the inclusion of {lean}`B` has a collar: an open embedding $`B \times [0, 1) \to X` which is
+the inclusion at depth $`0`. The local models make {lean}`X` a compact space modelled on the
+half-line whose boundary is {lean}`B`
+({name}`TauCeti.exists_chartedSpace_euclideanHalfSpace_one_boundary_eq`), and the boundary of a
+compact manifold is collared ({name}`TauCeti.isCollared_subtypeVal_boundary_of_compactSpace`). -/
 theorem isCollared_of_forall_exists_homeomorph_Ico [T2Space X] (hF : Module.finrank ℝ F = 1)
     (hB : ∀ x ∈ B, ∃ N ∈ 𝓝 x, ∃ (ε : ℝ) (hε : 0 < ε) (e : Ico (0 : ℝ) ε ≃ₜ N),
       (e ⟨0, left_mem_Ico.2 hε⟩ : X) = x)
@@ -301,22 +314,23 @@ theorem isCollared_of_forall_exists_homeomorph_Ico [T2Space X] (hF : Module.finr
     isCollared_subtypeVal_boundary_of_compactSpace (n := 0)
   exact hC ▸ hcol
 
-/-- **A compact oriented space locally modelled on the half-line has as many outward as inward
-endpoints.** Let `X` be compact and Hausdorff, oriented away from two sets `Bₒ` and `Bᵢ` by a set
-`𝒪` of charts to `ℝ`: they cover the points outside `Bₒ ∪ Bᵢ`, and any two of them have a
-transition map increasing near every common point. Suppose that
+/-- *A compact oriented space locally modelled on the half-line has as many outward as inward
+endpoints.* Let {lean}`X` be compact and Hausdorff, oriented away from two sets {lean}`Bₒ` and
+{lean}`Bᵢ` by a set {lean}`𝒪` of charts to $`\mathbb{R}`: they cover the points outside
+$`B_o \cup B_i`, and any two of them have a transition map increasing near every common point.
+Suppose that
 
-* each `x ∈ Bₒ` has a neighbourhood `N` with a homeomorphism `e : [0, ε) ≃ₜ N` sending `0` to
-  `x`, along which the charts of `𝒪` decrease: the orientation points outward at `x`;
-* each `x ∈ Bᵢ` has such a neighbourhood and homeomorphism, along which the charts of `𝒪`
-  increase: the orientation points inward at `x`.
+* each $`x \in B_o` has a neighbourhood $`N` with a homeomorphism `e : [0, ε) ≃ₜ N` sending $`0` to
+  $`x`, along which the charts of {lean}`𝒪` decrease: the orientation points outward at $`x`;
+* each $`x \in B_i` has such a neighbourhood and homeomorphism, along which the charts of {lean}`𝒪`
+  increase: the orientation points inward at $`x`.
 
-Then `Bₒ` and `Bᵢ` have the same number of elements; they are finite by
-`TauCeti.finite_of_forall_exists_homeomorph_Ico`. With the outward-first convention this says
+Then {lean}`Bₒ` and {lean}`Bᵢ` have the same number of elements; they are finite by
+{name}`TauCeti.finite_of_forall_exists_homeomorph_Ico`. With the outward-first convention this says
 that the signed count of the endpoints vanishes. It is
-`TauCeti.ModelWithCorners.ncard_eq_ncard_boundary_euclideanHalfSpace_one` for a space described
-by local homeomorphisms rather than by an atlas, and refines
-`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`. -/
+{name}`TauCeti.ModelWithCorners.ncard_eq_ncard_boundary_euclideanHalfSpace_one` for a space
+described by local homeomorphisms rather than by an atlas, and refines
+{name}`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`. -/
 theorem ncard_eq_ncard_of_forall_exists_homeomorph_Ico [T2Space X]
     {𝒪 : Set (OpenPartialHomeomorph X ℝ)} {Bₒ Bᵢ : Set X}
     (hcover : ∀ x, x ∉ Bₒ → x ∉ Bᵢ → ∃ c ∈ 𝒪, x ∈ c.source)
@@ -356,19 +370,20 @@ theorem ncard_eq_ncard_of_forall_exists_homeomorph_Ico [T2Space X]
     obtain ⟨t, ht0, hγt, hcomp⟩ := hγe s hs
     exact hcomp c (he t ht0 c hc (hγt ▸ hsc))
 
-/-- **Transporting a half-open local model into a closure.** Let `P` be a set in a space `Z`, and
-`a` a point of a set `R` in a space `Y` with a neighbourhood `N` in `R` homeomorphic to `[0, δ)`,
-by a homeomorphism sending `0` to `a`. Suppose that maps `ι : Y → Z` and `π : Z → Y`, with `ι`
-continuous on `R` and `π` continuous, identify `R` near `a` with the closure of `P` near
-`b = ι a`:
+/-- *Transporting a half-open local model into a closure.* Let {lean}`P` be a set in a space
+{lean}`Z`, and {lean}`a` a point of a set {lean}`R` in a space {lean}`Y` with a neighbourhood
+{lean}`N` in {lean}`R` homeomorphic to $`[0, \delta)`, by a homeomorphism sending $`0` to {lean}`a`.
+Suppose that maps $`\iota : Y \to Z` and $`\pi : Z \to Y`, with {lean}`ι` continuous on {lean}`R`
+and {lean}`π` continuous, identify {lean}`R` near {lean}`a` with the closure of {lean}`P` near
+{lean}`b = ι a`:
 
-* `π ∘ ι` is the identity on `R`;
-* `ι` sends the points of `R` near `a`, other than `a`, into `P`;
-* near `b`, every point `q` of the closure of `P` is `ι (π q)` with `π q ∈ R`.
+* $`\pi \circ \iota` is the identity on {lean}`R`;
+* {lean}`ι` sends the points of {lean}`R` near {lean}`a`, other than {lean}`a`, into {lean}`P`;
+* near {lean}`b`, every point $`q` of the closure of {lean}`P` is `ι (π q)` with $`\pi q \in R`.
 
-Then `b` lies in the closure of `P`, and has a neighbourhood there homeomorphic to `[0, δ')`, by a
-homeomorphism sending `0` to `b`. This transports the half-open charts of compactified moduli
-spaces between two ways of recording their points. -/
+Then {lean}`b` lies in the closure of {lean}`P`, and has a neighbourhood there homeomorphic to
+$`[0, \delta')`, by a homeomorphism sending $`0` to {lean}`b`. This transports the half-open charts
+of compactified moduli spaces between two ways of recording their points. -/
 theorem exists_homeomorph_Ico_closure_of_homeomorph_Ico {Y Z : Type*} [TopologicalSpace Y]
     [TopologicalSpace Z] {P : Set Z} {R N : Set Y} {a : Y} {b : Z} (π : Z → Y) (ι : Y → Z)
     (hπ : Continuous π) (hι : ContinuousOn ι R) (hπι : ∀ v ∈ R, π (ι v) = v) (hιa : ι a = b)
@@ -429,13 +444,15 @@ theorem exists_homeomorph_Ico_closure_of_homeomorph_Ico {Y Z : Type*} [Topologic
   -- The homeomorphism onto the range is `G` itself, which sends `0` to `ι a = b`.
   exact ⟨hb, range G, hrange, δ', hδ', hG.toHomeomorph, Subtype.ext h0⟩
 
-/-- **Transporting a half-open local model along a projection.** Let `a` be a point of a set `R`
-in a space `Y` with a neighbourhood `N` in `R` homeomorphic to `[0, δ)`, by a homeomorphism sending
-`0` to `a`. Suppose that a map `π : Y → W`, continuous on `R`, sends `R` into a set `S`, that a map
-`ι : W → Y`, continuous on `S`, undoes `π` on `R` and is undone by `π` on `S`, and that `ι` sends
-the points of `S` near `π a` into `R`. Then `π a` has a neighbourhood in `S` homeomorphic to
-`[0, δ)`, by a homeomorphism sending `0` to `π a`. This forgets a component of the records of a
-compactified space which the other components determine. -/
+/-- *Transporting a half-open local model along a projection.* Let {lean}`a` be a point of a set
+{lean}`R` in a space {lean}`Y` with a neighbourhood {lean}`N` in {lean}`R` homeomorphic to
+$`[0, \delta)`, by a homeomorphism sending $`0` to {lean}`a`. Suppose that a map $`\pi : Y \to W`,
+continuous on {lean}`R`, sends {lean}`R` into a set {lean}`S`, that a map $`\iota : W \to Y`,
+continuous on {lean}`S`, undoes {lean}`π` on {lean}`R` and is undone by {lean}`π` on {lean}`S`, and
+that {lean}`ι` sends the points of {lean}`S` near {lean}`π a` into {lean}`R`. Then {lean}`π a` has a
+neighbourhood in {lean}`S` homeomorphic to $`[0, \delta)`, by a homeomorphism sending $`0` to
+{lean}`π a`. This forgets a component of the records of a compactified space which the other
+components determine. -/
 theorem exists_homeomorph_Ico_image_of_homeomorph_Ico {Y W : Type*} [TopologicalSpace Y]
     [TopologicalSpace W] {R N : Set Y} {S : Set W} {a : Y} (π : Y → W) (ι : W → Y)
     (hπ : ContinuousOn π R) (hι : ContinuousOn ι S) (hR : ∀ w ∈ R, π w ∈ S ∧ ι (π w) = w)
@@ -470,10 +487,12 @@ theorem exists_homeomorph_Ico_image_of_homeomorph_Ico {Y W : Type*} [Topological
   filter_upwards [hS, hιU, self_mem_nhdsWithin] with v hvR hvU hvS
   exact ⟨ι v, hUN ⟨hvU, hvR⟩, hπι v hvS⟩
 
-/-- **A half-open chart from a line in a chart.** Let `q` be a chart around `z` and `φ` a linear
-form with `φ w = 1`. If for `|t| < ε` the line `q z + t • w` stays in the target of `q`, with its
-preimage in `P` exactly for `t ≥ 0`, and `q` reads the points of `P` in its source on this line,
-then `z` has a neighbourhood in `P` homeomorphic to `[0, ε)`, with `z` corresponding to `0`. -/
+/-- *A half-open chart from a line in a chart.* Let {lean}`q` be a chart around {lean}`z` and
+{lean}`φ` a linear form with {lean}`φ w = 1`. If for $`|t| < \varepsilon` the line
+$`q z + t \cdot w` stays in the target of {lean}`q`, with its preimage in {lean}`P` exactly for
+$`t \ge 0`, and {lean}`q` reads the points of {lean}`P` in its source on this line, then {lean}`z`
+has a neighbourhood in {lean}`P` homeomorphic to $`[0, \varepsilon)`, with {lean}`z` corresponding
+to $`0`. -/
 theorem exists_homeomorph_Ico_of_line {Y : Type*} [TopologicalSpace Y] {P : Set Y} {z : Y}
     {q : OpenPartialHomeomorph Y F} (hzq : z ∈ q.source) {w : F} {φ : F →L[ℝ] ℝ} (hφ : φ w = 1)
     {ε : ℝ} (hε : 0 < ε)

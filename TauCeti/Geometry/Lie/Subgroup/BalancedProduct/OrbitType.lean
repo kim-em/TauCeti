@@ -9,35 +9,39 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Topology.Covering.BalancedProduct.RightTranslation
 
 import TauCeti.Geometry.Lie.Subgroup.Conjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The points of `G ×_K Z` of orbit type `(K)`
+# The points of $`G \times_K Z` of orbit type $`(K)`
 
-Let `K` be a compact subgroup of a finite-dimensional real Lie group `G`, acting on a set `Z`. The
-stabilizer of a class `[g, z]` of the balanced product `G ×_K Z` is `g K_z g⁻¹`
-(`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation`), a conjugate of a subgroup of `K`.
-This file shows that it is conjugate to `K` itself exactly when `z` is fixed by `K`
-(`TauCeti.BalancedProduct.exists_stabilizer_smul_eq_iff`): the points of `G ×_K Z` of orbit type
-`(K)` are the classes `[g, z]` with `z ∈ Z^K`, the subbundle `G ×_K Z^K`. If `g K_z g⁻¹` is
-conjugate to `K`, then `K` contains a conjugate of itself, namely `K_z`, and a compact subgroup of
-a Lie group equals each of its conjugates that it contains
-(`TauCeti.Lie.map_conj_eq_of_le_map_conj`).
+Let $`K` be a compact subgroup of a finite-dimensional real Lie group $`G`, acting on a set $`Z`.
+The stabilizer of a class $`[g, z]` of the balanced product $`G \times_K Z` is $`g K_z g^{-1}`
+({name}`TauCeti.BalancedProduct.stabilizer_mk_toRightTranslation`), a conjugate of a subgroup of
+$`K`. This file shows that it is conjugate to $`K` itself exactly when $`z` is fixed by $`K`
+({forward}`TauCeti.BalancedProduct.exists_stabilizer_smul_eq_iff`): the points of $`G \times_K Z` of
+orbit type $`(K)` are the classes $`[g, z]` with $`z \in Z^K`, the subbundle $`G \times_K Z^K`. If
+$`g K_z g^{-1}` is conjugate to $`K`, then $`K` contains a conjugate of itself, namely $`K_z`, and a
+compact subgroup of a Lie group equals each of its conjugates that it contains
+({name}`TauCeti.Lie.map_conj_eq_of_le_map_conj`).
 
-Compactness is needed. In the group of affine maps `x ↦ a x + b` of the line, let `K` be the
-translations by integers, acting on `Z = ℤ ⧸ 2ℤ` through the parity of the translation. Then
-`K_z` is the group of translations by even integers for every `z`, and conjugating it by the
-dilation `x ↦ x / 2` gives `K`, so every class `[g, z]` is of orbit type `(K)`, although `K` fixes
-no point of `Z`.
+Compactness is needed. In the group of affine maps $`x \mapsto a x + b` of the line, let $`K` be the
+translations by integers, acting on $`Z = \mathbb{Z} / 2\mathbb{Z}` through the parity of the
+translation. Then $`K_z` is the group of translations by even integers for every $`z`, and
+conjugating it by the dilation $`x \mapsto x / 2` gives $`K`, so every class $`[g, z]` is of orbit
+type $`(K)`, although $`K` fixes no point of $`Z`.
 
 ## Main results
 
-* `TauCeti.BalancedProduct.exists_stabilizer_smul_eq_iff`: for compact `K`, the points of
-  `G ×_K Z` whose stabilizer is conjugate to `K` are the classes `[g, z]` with `z` fixed by `K`.
+* {forward}`TauCeti.BalancedProduct.exists_stabilizer_smul_eq_iff`: for compact $`K`, the points of
+  $`G \times_K Z` whose stabilizer is conjugate to $`K` are the classes $`[g, z]` with $`z` fixed by
+  $`K`.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972,
-  Section II.2 (twisted products `G ×_K A` and their isotropy groups).
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972,
+  Section II.2 (twisted products $`G \times_K A` and their isotropy groups).
 -/
 
 public section
@@ -53,9 +57,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {K : Subgroup G} {Z : Type*} [MulAction K Z]
 
 include I in
-/-- **The points of orbit type `(K)` of `G ×_K Z`.** Let `K` be a compact subgroup of a
-finite-dimensional real Lie group `G`, acting on `Z`. A point of `G ×_K Z` has a stabilizer
-conjugate to `K` exactly when it is a class `[g, z]` with `z` fixed by `K`. -/
+/-- *The points of orbit type $`(K)` of $`G \times_K Z`.* Let {lean}`K` be a compact subgroup of a
+finite-dimensional real Lie group {lean}`G`, acting on {lean}`Z`. A point of $`G \times_K Z` has a
+stabilizer conjugate to {lean}`K` exactly when it is a class $`[g, z]` with $`z` fixed by {lean}`K`.
+-/
 theorem exists_stabilizer_smul_eq_iff (hK : IsCompact (K : Set G))
     (y : BalancedProduct K K.RightTranslation Z) :
     (∃ h : G, stabilizer G (h • y) = K) ↔

@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.Determinant
 public import TauCeti.Geometry.Lie.MaurerCartan.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Maurer–Cartan form of `Spinᶜ(n)` along the central circle
+# The Maurer–Cartan form of $`\operatorname{Spin}^c(n)` along the central circle
 
-For a smooth map `w : M → U(1)`, the pullback of the left Maurer–Cartan form of `Spinᶜ(n)` along
-`y ↦ [1, w y]` is the logarithmic derivative `w⁻¹ dw = i λ_w` carried into the central direction:
+For a smooth map $`w : M \to U(1)`, the pullback of the left Maurer–Cartan form of
+$`\operatorname{Spin}^c(n)` along $`y \mapsto [1, w y]` is the logarithmic derivative
+$`w^{-1}\, dw = i \lambda_w` carried into the central direction:
 
-`θ (d[1, w] (v)) = ζ_(λ_w (v))`
+$`\theta(d[1, w](v)) = \zeta_{\lambda_w(v)}`
 
-(`CliffordAlgebra.spinCGroup.leftMaurerCartanForm_apply_mfderiv_ofCircle`), where
-`λ_w = ContMDiffMap.circleLogDeriv w` and `ζ_t` is the central lift
-(`CliffordAlgebra.spinCGroup.realCentralLift`), the derivative at `0` of `t ↦ [1, exp (t i)]`.
-It follows from the naturality of the Maurer–Cartan form under the smooth homomorphism
-`z ↦ [1, z]` (`ContMDiffMonoidMorphism.leftMaurerCartanForm_apply_mfderiv`) and from the
-Maurer–Cartan form of the circle (`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`). This
-is the Maurer–Cartan term of the action of circle-valued gauge transformations on `Spinᶜ`
+({forward}`CliffordAlgebra.spinCGroup.leftMaurerCartanForm_apply_mfderiv_ofCircle`), where
+$`\lambda_w` is {name}`ContMDiffMap.circleLogDeriv` applied to $`w` and $`\zeta_t` is the central
+lift ({name}`CliffordAlgebra.spinCGroup.realCentralLift`), the derivative at $`0` of
+$`t \mapsto [1, \exp(t i)]`. It follows from the naturality of the Maurer–Cartan form under the
+smooth homomorphism $`z \mapsto [1, z]`
+({name}`ContMDiffMonoidMorphism.leftMaurerCartanForm_apply_mfderiv`) and from the Maurer–Cartan form
+of the circle ({name}`ContMDiffMap.leftMaurerCartanForm_apply_mfderiv_circle`). This is the
+Maurer–Cartan term of the action of circle-valued gauge transformations on $`\operatorname{Spin}^c`
 connection forms.
 
 ## Main results
 
-* `CliffordAlgebra.spinCGroup.leftMaurerCartanForm_apply_mfderiv_ofCircle`:
-  `θ (d[1, w] (v)) = ζ_(λ_w (v))`.
+* {forward}`CliffordAlgebra.spinCGroup.leftMaurerCartanForm_apply_mfderiv_ofCircle`:
+  $`\theta(d[1, w](v)) = \zeta_{\lambda_w(v)}`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §4 (the canonical one-form of a Lie group).
 -/
 
@@ -54,9 +59,10 @@ variable (n : ℕ) (hQ : realCliffordForm n 0 ≠ 0)
 
 local notation "IC" => ModelWithCorners.prod 𝓘(ℝ, realSpinLieModel n) (𝓡 1)
 
-/-- **The Maurer–Cartan form along the central circle.** For a smooth map `w : M → U(1)`, the left
-Maurer–Cartan form of `Spinᶜ(n)` on the velocity of `y ↦ [1, w y]` is the central lift
-`ζ_(λ_w (v))` of the real logarithmic derivative of `w`, where `w⁻¹ dw = i λ_w`. -/
+/-- *The Maurer–Cartan form along the central circle.* For a smooth map $`w : M \to U(1)`, the left
+Maurer–Cartan form of $`\operatorname{Spin}^c(n)` on the velocity of $`y \mapsto [1, w y]` is the
+central lift $`\zeta_{\lambda_w(v)}` of the real logarithmic derivative of {lean}`w`, where
+$`w^{-1}\, dw = i \lambda_w`. -/
 theorem leftMaurerCartanForm_apply_mfderiv_ofCircle (w : C^∞⟮IM, M; 𝓡 1, Circle⟯) (y : M)
     (v : TangentSpace IM y) :
     (leftMaurerCartanForm IC (spinCGroup (realCliffordForm n 0) hQ)).val (ofCircle _ hQ (w y))

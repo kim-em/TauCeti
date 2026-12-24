@@ -7,38 +7,47 @@ module
 
 public import TauCeti.Geometry.Lie.FundamentalVectorField
 public import TauCeti.Geometry.Lie.TestFunction.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of left translation of test functions on a Lie group
 
-Left translation `λ_g a (x) = a (g⁻¹ x)` does not commute with left differentiation
-`L_X a (y) = d/dt|₀ a (exp(tX) y)`: since `g⁻¹ exp(tX) y = exp(t Ad(g⁻¹) X) g⁻¹ y`,
+Left translation $`\lambda_g a(x) = a(g^{-1} x)` does not commute with left differentiation
+$`L_X a(y) = \frac{d}{dt}\Big|_0 a(\exp(tX) y)`: since
+$`g^{-1} \exp(tX) y = \exp(t \operatorname{Ad}(g^{-1}) X) g^{-1} y`,
 
-`L_X (λ_g a) = λ_g (L_{Ad(g⁻¹) X} a)` (`TauCeti.LieTestFunction.leftDeriv_leftTranslate`).
+$`L_X (\lambda_g a) = \lambda_g (L_{\operatorname{Ad}(g^{-1}) X} a)`
+({forward}`TauCeti.LieTestFunction.leftDeriv_leftTranslate`).
 
-On vector fields this is the statement that the derivative of left multiplication by `g` carries
-the right-invariant field of `X` to that of `Ad(g) X`: the right-invariant fields are the
-fundamental vector fields of `G` acting on itself by left multiplication
-(`TauCeti.fundamentalVectorField_eq_mulRightInvariantVectorField`), and these are equivariant
-(`TauCeti.mfderiv_smul_fundamentalVectorField`).
+On vector fields this is the statement that the derivative of left multiplication by $`g` carries
+the right-invariant field of $`X` to that of $`\operatorname{Ad}(g) X`: the right-invariant fields
+are the fundamental vector fields of $`G` acting on itself by left multiplication
+({name}`TauCeti.fundamentalVectorField_eq_mulRightInvariantVectorField`), and these are equivariant
+({name}`TauCeti.mfderiv_smul_fundamentalVectorField`).
 
-Consequently the fixed-support seminorm of `λ_g a` along a word `w` is that of `a` along the word
-`Ad(g⁻¹) w` (`TauCeti.LieTestFunction.fixedSupportSeminorm_leftTranslate`), and left translation
-is a continuous linear map from the test functions supported in `C` to those supported in `g C`
-(`TauCeti.LieTestFunction.FixedSupport.leftTranslate`), hence continuous for the LF topology
-(`TauCeti.LieTestFunction.continuous_leftTranslate`).
+Consequently the fixed-support seminorm of $`\lambda_g a` along a word $`w` is that of $`a` along
+the word $`\operatorname{Ad}(g^{-1}) w`
+({forward}`TauCeti.LieTestFunction.fixedSupportSeminorm_leftTranslate`), and left translation is a
+continuous linear map from the test functions supported in $`C` to those supported in $`g C`
+({forward}`TauCeti.LieTestFunction.FixedSupport.leftTranslate`), hence continuous for the LF
+topology ({forward}`TauCeti.LieTestFunction.continuous_leftTranslate`).
 
 ## Main results
 
-* `TauCeti.LieTestFunction.leftDeriv_leftTranslate`: `L_X (λ_g a) = λ_g (L_{Ad(g⁻¹) X} a)`.
-* `TauCeti.LieTestFunction.fixedSupportSeminorm_leftTranslate`: the seminorms of a left translate.
-* `TauCeti.LieTestFunction.FixedSupport.leftTranslate`: left translation on fixed-support spaces.
-* `TauCeti.LieTestFunction.continuous_leftTranslate`: left translation is continuous for the LF
-  topology.
+* {forward}`TauCeti.LieTestFunction.leftDeriv_leftTranslate`:
+  $`L_X (\lambda_g a) = \lambda_g (L_{\operatorname{Ad}(g^{-1}) X} a)`.
+* {forward}`TauCeti.LieTestFunction.fixedSupportSeminorm_leftTranslate`: the seminorms of a left
+  translate.
+* {forward}`TauCeti.LieTestFunction.FixedSupport.leftTranslate`: left translation on fixed-support
+  spaces.
+* {forward}`TauCeti.LieTestFunction.continuous_leftTranslate`: left translation is continuous for
+  the LF topology.
 
 ## References
 
-* J. Getz, *An introduction to automorphic representations*, course notes, §3.3, pp. 17–18.
+* J. Getz, _An introduction to automorphic representations_, course notes, §3.3, pp. 17–18.
 -/
 
 public section
@@ -55,7 +64,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace LieTestFunction
 
-/-- **Left differentiation of a left translate**: `L_X (λ_g a) = λ_g (L_{Ad(g⁻¹) X} a)`. -/
+/-- *Left differentiation of a left translate*:
+$`L_X (\lambda_g a) = \lambda_g (L_{\operatorname{Ad}(g^{-1}) X} a)`. -/
 theorem leftDeriv_leftTranslate (X : GroupLieAlgebra I G) (g : G) (a : LieTestFunction I G) :
     leftDeriv X (leftTranslate g a) =
       leftTranslate g (leftDeriv (adjointContinuousLinearMap (I := I) g⁻¹ X) a) := by
@@ -75,7 +85,7 @@ theorem leftDeriv_leftTranslate (X : GroupLieAlgebra I G) (g : G) (a : LieTestFu
   exact congrArg _ h
 
 /-- Iterated left differentiation of a left translate:
-`L_{X_w} (λ_g a) = λ_g (L_{Ad(g⁻¹) X_w} a)`. -/
+$`L_{X_w} (\lambda_g a) = \lambda_g (L_{\operatorname{Ad}(g^{-1}) X_w} a)`. -/
 theorem leftDerivWord_leftTranslate (w : List (GroupLieAlgebra I G)) (g : G)
     (a : LieTestFunction I G) :
     leftDerivWord w (leftTranslate g a) =
@@ -86,8 +96,8 @@ theorem leftDerivWord_leftTranslate (w : List (GroupLieAlgebra I G)) (g : G)
     rw [leftDerivWord_cons, LinearMap.comp_apply, ih, leftDeriv_leftTranslate, List.map_cons,
       leftDerivWord_cons, LinearMap.comp_apply]
 
-/-- **The seminorms of a left translate**: the fixed-support seminorm of `λ_g a` along `w` is
-that of `a` along `Ad(g⁻¹) w`. -/
+/-- *The seminorms of a left translate*: the fixed-support seminorm of $`\lambda_g a` along
+{lean}`w` is that of {lean}`a` along $`\operatorname{Ad}(g^{-1}) w`. -/
 @[simp]
 theorem fixedSupportSeminorm_leftTranslate (w : List (GroupLieAlgebra I G)) (g : G)
     (a : LieTestFunction I G) :
@@ -104,8 +114,9 @@ namespace FixedSupport
 
 variable {C : Set G}
 
-/-- **Left translation** by `g`, from the fixed-support space of `C` to that of `g C`, a
-continuous linear map: the seminorm along `w` of a translate is the seminorm along `Ad(g⁻¹) w`. -/
+/-- *Left translation* by {lean}`g`, from the fixed-support space of {lean}`C` to that of $`g C`, a
+continuous linear map: the seminorm along $`w` of a translate is the seminorm along
+$`\operatorname{Ad}(g^{-1}) w`. -/
 noncomputable def leftTranslate (g : G) : FixedSupport I G C →L[ℂ] FixedSupport I G (g • C) :=
   mkCLM (LieTestFunction.leftTranslate g)
     (fun a ha ↦ by
@@ -123,7 +134,7 @@ theorem inclusion_leftTranslate (g : G) (a : FixedSupport I G C) :
 
 end FixedSupport
 
-/-- **Left translation is continuous** for the LF topology. -/
+/-- *Left translation is continuous* for the LF topology. -/
 theorem continuous_leftTranslate (g : G) :
     Continuous (leftTranslate (I := I) (G := G) g) := by
   have := topologicalGroup_of_lieGroup I ∞ (G := G)

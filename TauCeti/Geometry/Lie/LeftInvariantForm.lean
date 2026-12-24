@@ -14,81 +14,99 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Positivity
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Topology.VectorBundle.ContinuousAlternatingMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-invariant differential forms on a Lie group
 
-Let `G` be a Lie group with Lie algebra `𝔤 = T₁G` (`GroupLieAlgebra I G`). A continuous
-alternating `k`-form `α` on `𝔤` with values in a normed space `F` extends to a differential
-`k`-form `α^L` on `G` (`TauCeti.leftInvariantForm`): at `g`, translate the tangent vectors back to
-the identity by the differential of `L_{g⁻¹} : x ↦ g⁻¹ * x` and evaluate `α` on them,
+Let $`G` be a Lie group with Lie algebra $`\mathfrak{g} = T_1G` ({name}`GroupLieAlgebra` of $`I` and
+$`G`). A continuous alternating $`k`-form $`\alpha` on $`\mathfrak{g}` with values in a normed space
+$`F` extends to a differential $`k`-form $`\alpha^L` on $`G` ({forward}`TauCeti.leftInvariantForm`):
+at $`g`, translate the tangent vectors back to the identity by the differential of
+$`L_{g^{-1}} : x \mapsto g^{-1} \cdot x` and evaluate $`\alpha` on them,
 
-`α^L_g (v₁, …, vₖ) = α (dL_{g⁻¹} v₁, …, dL_{g⁻¹} vₖ)`.
+$`\alpha^L_g(v_1, \ldots, v_k) = \alpha(dL_{g^{-1}} v_1, \ldots, dL_{g^{-1}} v_k)`.
 
-On the left-invariant vector fields `X^L` (`mulInvariantVectorField X`) the form is constant,
-`α^L (X₁^L, …, Xₖ^L) = α (X₁, …, Xₖ)`. Every left translation preserves `α^L`, and conversely a
-form preserved by every left translation is the extension of its value at the identity
-(`TauCeti.forall_mpullback_mul_left_eq_iff`). The extension is smooth
-(`TauCeti.isSmoothForm_leftInvariantForm`); on a smooth Lie group it is bundled as a smooth form,
-`TauCeti.leftInvariantSmoothForm`. It vanishes nowhere unless `α = 0`, and its pullback along a
-homomorphism of Lie groups `φ : G → G'` is again left-invariant: the extension of `α` precomposed
-with the differential of `φ` at the identity (`TauCeti.mpullback_leftInvariantForm`). In top degree,
-with real coefficients, a nonzero left-invariant form on a compact Lie group of positive dimension
-has positive integral for the orientation it defines
-(`TauCeti.integralTopForm_leftInvariantForm_pos`). Together, these let a top form on the Lie
-algebra of `G'` detect a homomorphism from a compact group `G` through a nonzero integral.
+On the left-invariant vector fields $`X^L` ($`\operatorname{mulInvariantVectorField}(X)`) the form
+is constant, $`\alpha^L (X_1^L, \ldots, X_k^L) = \alpha (X_1, \ldots, X_k)`. Every left translation
+preserves $`\alpha^L`, and conversely a form preserved by every left translation is the extension of
+its value at the identity ({forward}`TauCeti.forall_mpullback_mul_left_eq_iff`). The extension is
+smooth ({forward}`TauCeti.isSmoothForm_leftInvariantForm`); on a smooth Lie group it is bundled as a
+smooth form, {forward}`TauCeti.leftInvariantSmoothForm`. It vanishes nowhere unless $`\alpha = 0`,
+and its pullback along a homomorphism of Lie groups $`\varphi : G \to G'` is again left-invariant:
+the extension of $`\alpha` precomposed with the differential of $`\varphi` at the identity
+({forward}`TauCeti.mpullback_leftInvariantForm`). In top degree, with real coefficients, a nonzero
+left-invariant form on a compact Lie group of positive dimension has positive integral for the
+orientation it defines ({forward}`TauCeti.integralTopForm_leftInvariantForm_pos`). Together, these
+let a top form on the Lie algebra of $`G'` detect a homomorphism from a compact group $`G` through a
+nonzero integral.
 
-The exterior derivative of a left-invariant form is left-invariant, and on `𝔤` it is the
-Chevalley–Eilenberg differential `d` with trivial coefficients,
-`TauCeti.LieModule.Cohomology.trivialD` (`TauCeti.mextDeriv_leftInvariantForm`):
+The exterior derivative of a left-invariant form is left-invariant, and on $`\mathfrak{g}` it is the
+Chevalley–Eilenberg differential $`d` with trivial coefficients,
+{name}`TauCeti.LieModule.Cohomology.trivialD` ({forward}`TauCeti.mextDeriv_leftInvariantForm`):
 
-`d (α^L) = (d α)^L`, where
-`(d α)(X₀, …, Xₖ) = ∑_{i < j} (-1)^(i + j) α (⁅Xᵢ, Xⱼ⁆, X₀, …, X̂ᵢ, …, X̂ⱼ, …, Xₖ)`.
+$`d (\alpha^L) = (d \alpha)^L`, where
+$`(d \alpha)(X_0, \ldots, X_k) = \sum_{i < j} (-1)^{i + j} \alpha([X_i, X_j], X_0, \ldots, \hat{X}_i, \ldots, \hat{X}_j, \ldots, X_k)`.
 
-Indeed, evaluated on left-invariant vector fields the directional terms of the invariant formula
-for `d` differentiate constant functions, and the bracket of two left-invariant fields is the
-left-invariant field of the bracket in `𝔤`. So `α^L` is closed exactly when `α` is a
-Chevalley–Eilenberg cocycle (`TauCeti.isClosed_leftInvariantSmoothForm_iff`). This turns cocycles
-of the Lie algebra, such as the Cartan three-form `(X, Y, Z) ↦ B (X, ⁅Y, Z⁆)` of an invariant
-bilinear form `B`, into closed differential forms on the group. In degree one, with real
-coefficients, the left-invariant form of a covector is also constructed as a pullback of the
-Liouville form, `Module.Dual.leftInvariantForm`, which agrees with this extension
-(`Module.Dual.leftInvariantForm_eq_leftInvariantSmoothForm`).
+Indeed, evaluated on left-invariant vector fields the directional terms of the invariant formula for
+$`d` differentiate constant functions, and the bracket of two left-invariant fields is the
+left-invariant field of the bracket in $`\mathfrak{g}`. So $`\alpha^L` is closed exactly when
+$`\alpha` is a Chevalley–Eilenberg cocycle
+({forward}`TauCeti.isClosed_leftInvariantSmoothForm_iff`). This turns cocycles of the Lie algebra,
+such as the Cartan three-form $`(X, Y, Z) \mapsto B(X, [Y, Z])` of an invariant bilinear form $`B`,
+into closed differential forms on the group. In degree one, with real coefficients, the
+left-invariant form of a covector is also constructed as a pullback of the Liouville form,
+{name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.LieGroup")}`Module.Dual.leftInvariantForm`,
+which agrees with this extension
+({name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.LieGroup")}`Module.Dual.leftInvariantForm_eq_leftInvariantSmoothForm`).
 
-The coefficient space `F` is a normed space. The definition of `trivialD` regards it as a
-trivial module over `𝔤` through Mathlib's type synonym `TrivialLieModule ℝ 𝔤 F`, so no Lie module
-structure on `F` itself is needed. The trivial action is what makes `d` the de Rham differential,
-since the exterior derivative has no term in which `𝔤` acts on the values of the form.
+The coefficient space $`F` is a normed space. The definition of
+{name (full := TauCeti.LieModule.Cohomology.trivialD)}`trivialD` regards it as a trivial module over
+$`\mathfrak{g}` through Mathlib's type synonym {forward_lean}`TrivialLieModule ℝ 𝔤 F`, so no Lie
+module structure on $`F` itself is needed. The trivial action is what makes $`d` the de Rham
+differential, since the exterior derivative has no term in which $`\mathfrak{g}` acts on the values
+of the form.
 
 ## Main definitions
 
-* `TauCeti.leftInvariantForm I G F k`: the left-invariant extension `α ↦ α^L`, a linear map from
-  alternating `k`-forms on `𝔤` to differential `k`-forms on `G`.
-* `TauCeti.leftInvariantSmoothForm I G F k`: the same, as smooth forms on a smooth Lie group.
+* {forward}`TauCeti.leftInvariantForm` applied to $`I`, $`G`, $`F` and $`k`: the left-invariant
+  extension $`\alpha \mapsto \alpha^L`, a linear map from alternating $`k`-forms on $`\mathfrak{g}`
+  to differential $`k`-forms on $`G`.
+* {forward}`TauCeti.leftInvariantSmoothForm` applied to $`I`, $`G`, $`F` and $`k`: the same, as
+  smooth forms on a smooth Lie group.
 
 ## Main results
 
-* `TauCeti.leftInvariantForm_apply_mulInvariantVectorField`: `α^L (X₁^L, …, Xₖ^L) = α (X₁, …, Xₖ)`.
-* `TauCeti.mpullback_mul_left_leftInvariantForm`,
-  `TauCeti.mpullback_mul_left_leftInvariantSmoothForm`: left translations preserve `α^L`.
-* `TauCeti.forall_mpullback_mul_left_eq_iff`: the left-invariant forms are the forms `α^L`.
-* `TauCeti.leftInvariantForm_apply_eq_zero_iff`, `TauCeti.leftInvariantForm_apply_ne_zero`:
-  `α^L` vanishes at a point exactly when `α = 0`, so it vanishes nowhere unless `α = 0`.
-* `TauCeti.mpullback_leftInvariantForm`, `TauCeti.mpullback_leftInvariantSmoothForm`: the pullback
-  of `α^L` along a homomorphism `φ` is the extension of `α ∘ dφ₁`.
-* `TauCeti.isSmoothForm_leftInvariantForm`: on a `C^n` Lie group, `α^L` is `C^m` for `m + 1 ≤ n`.
-* `TauCeti.mextDeriv_leftInvariantForm`, `TauCeti.mextDerivₗ_leftInvariantSmoothForm`:
-  `d (α^L) = (d α)^L`.
-* `TauCeti.mextDeriv_leftInvariantForm_eq_zero_iff`,
-  `TauCeti.isClosed_leftInvariantSmoothForm_iff`: `α^L` is closed exactly when `d α = 0`.
-* `TauCeti.integralTopForm_leftInvariantForm_pos`: on a compact Lie group of positive dimension, a
-  nonzero left-invariant top form has positive integral for the orientation it defines.
+* {forward}`TauCeti.leftInvariantForm_apply_mulInvariantVectorField`:
+  $`\alpha^L (X_1^L, \ldots, X_k^L) = \alpha (X_1, \ldots, X_k)`.
+* {forward}`TauCeti.mpullback_mul_left_leftInvariantForm`,
+  {forward}`TauCeti.mpullback_mul_left_leftInvariantSmoothForm`: left translations preserve
+  $`\alpha^L`.
+* {forward}`TauCeti.forall_mpullback_mul_left_eq_iff`: the left-invariant forms are the forms
+  $`\alpha^L`.
+* {forward}`TauCeti.leftInvariantForm_apply_eq_zero_iff`,
+  {forward}`TauCeti.leftInvariantForm_apply_ne_zero`: $`\alpha^L` vanishes at a point exactly when
+  $`\alpha = 0`, so it vanishes nowhere unless $`\alpha = 0`.
+* {forward}`TauCeti.mpullback_leftInvariantForm`,
+  {forward}`TauCeti.mpullback_leftInvariantSmoothForm`: the pullback of $`\alpha^L` along a
+  homomorphism $`\varphi` is the extension of $`\alpha \circ d\varphi_1`.
+* {forward}`TauCeti.isSmoothForm_leftInvariantForm`: on a $`C^n` Lie group, $`\alpha^L` is $`C^m`
+  for $`m + 1 \le n`.
+* {forward}`TauCeti.mextDeriv_leftInvariantForm`,
+  {forward}`TauCeti.mextDerivₗ_leftInvariantSmoothForm`: $`d (\alpha^L) = (d \alpha)^L`.
+* {forward}`TauCeti.mextDeriv_leftInvariantForm_eq_zero_iff`,
+  {forward}`TauCeti.isClosed_leftInvariantSmoothForm_iff`: $`\alpha^L` is closed exactly when
+  $`d \alpha = 0`.
+* {forward}`TauCeti.integralTopForm_leftInvariantForm_pos`: on a compact Lie group of positive
+  dimension, a nonzero left-invariant top form has positive integral for the orientation it defines.
 
 ## References
 
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*,
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_,
   Trans. Amer. Math. Soc. 63 (1948), 85–124.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 14
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 14
   (the invariant formula for the exterior derivative) and Chapter 20.
 -/
 
@@ -109,29 +127,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-! ### The left-invariant extension -/
 
 variable (I G F k) in
-/-- The left-invariant extension `α^L` of a continuous alternating `k`-form `α` on the Lie algebra
-`T₁G`: at `g`, it evaluates `α` on the translates of the tangent vectors back to the identity by
-the differential of `x ↦ g⁻¹ * x`. -/
+/-- The left-invariant extension $`\alpha^L` of a continuous alternating {lean}`k`-form $`\alpha` on
+the Lie algebra $`T_1G`: at $`g`, it evaluates $`\alpha` on the translates of the tangent vectors
+back to the identity by the differential of $`x \mapsto g^{-1} \cdot x`. -/
 def leftInvariantForm :
     (GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) →ₗ[ℝ] RoughForm I G F k where
   toFun α g := α.compContinuousLinearMap (mfderiv I I (g⁻¹ * ·) g)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- At `g`, the left-invariant extension of `α` is `α` precomposed with the differential of
-`x ↦ g⁻¹ * x` at `g`. -/
+/-- At {lean}`g`, the left-invariant extension of {lean}`α` is {lean}`α` precomposed with the
+differential of $`x \mapsto g^{-1} \cdot x` at {lean}`g`. -/
 theorem leftInvariantForm_def (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) (g : G) :
     leftInvariantForm I G F k α g = α.compContinuousLinearMap (mfderiv I I (g⁻¹ * ·) g) :=
   (rfl)
 
-/-- The left-invariant extension of `α` evaluates `α` on the translates to the identity. -/
+/-- The left-invariant extension of {lean}`α` evaluates {lean}`α` on the translates to the identity.
+-/
 @[simp]
 theorem leftInvariantForm_apply (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) (g : G)
     (v : Fin k → TangentSpace I g) :
     leftInvariantForm I G F k α g v = α (fun i ↦ mfderiv I I (g⁻¹ * ·) g (v i)) :=
   (rfl)
 
-/-- At the identity, the left-invariant extension of `α` is `α`. -/
+/-- At the identity, the left-invariant extension of {lean}`α` is {lean}`α`. -/
 @[simp]
 theorem leftInvariantForm_one (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) :
     leftInvariantForm I G F k α 1 = α := by
@@ -147,9 +166,10 @@ section Invariance
 
 variable [ContMDiffMul I 1 G]
 
-/-- On left-invariant vector fields, the left-invariant extension of `α` is constant:
-`α^L (X₁^L, …, Xₖ^L) = α (X₁, …, Xₖ)`. Its priority is high so that it fires before the general
-`leftInvariantForm_apply`, which would leave `mulInvariantVectorField (X i) (g⁻¹ * g)`. -/
+/-- On left-invariant vector fields, the left-invariant extension of {lean}`α` is constant:
+$`\alpha^L (X_1^L, \ldots, X_k^L) = \alpha (X_1, \ldots, X_k)`. Its priority is high so that it
+fires before the general {name}`leftInvariantForm_apply`, which would leave
+$`\operatorname{mulInvariantVectorField}(X(i), g^{-1} \cdot g)`. -/
 @[simp high]
 theorem leftInvariantForm_apply_mulInvariantVectorField
     (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) (g : G) (X : Fin k → GroupLieAlgebra I G) :
@@ -171,7 +191,7 @@ theorem leftInvariantForm_apply_ne_zero {α : GroupLieAlgebra I G [⋀^Fin k]→
     (g : G) : leftInvariantForm I G F k α g ≠ 0 :=
   leftInvariantForm_apply_eq_zero_iff.not.mpr hα
 
-/-- Every left translation preserves the left-invariant extension of `α`. -/
+/-- Every left translation preserves the left-invariant extension of {lean}`α`. -/
 @[simp]
 theorem mpullback_mul_left_leftInvariantForm (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F)
     (g : G) :
@@ -186,7 +206,7 @@ theorem mpullback_mul_left_leftInvariantForm (α : GroupLieAlgebra I G [⋀^Fin 
   simp only [mpullback_apply, mfderiv_mul_left_mulInvariantVectorField,
     leftInvariantForm_apply_mulInvariantVectorField]
 
-/-- **The left-invariant forms are the left-invariant extensions.** A differential form is
+/-- *The left-invariant forms are the left-invariant extensions.* A differential form is
 preserved by every left translation exactly when it is the left-invariant extension of its value
 at the identity. -/
 theorem forall_mpullback_mul_left_eq_iff {φ : RoughForm I G F k} :
@@ -206,8 +226,8 @@ end Invariance
 
 /-! ### Smoothness -/
 
-/-- On a `C^n` Lie group, the left-invariant extension of a form on the Lie algebra is a `C^m`
-differential form when `m + 1 ≤ n`. -/
+/-- On a $`C^n` Lie group, the left-invariant extension of a form on the Lie algebra is a $`C^m`
+differential form when $`m + 1 \le n`. -/
 theorem isSmoothForm_leftInvariantForm [IsManifold I 1 G] {m n : WithTop ℕ∞} [LieGroup I n G]
     (hmn : m + 1 ≤ n) (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) :
     IsSmoothForm I m (leftInvariantForm I G F k α) := by
@@ -271,7 +291,7 @@ theorem leftInvariantSmoothForm_val (α : GroupLieAlgebra I G [⋀^Fin k]→L[�
     (leftInvariantSmoothForm I G F k α).val = leftInvariantForm I G F k α :=
   (rfl)
 
-/-- Every left translation preserves the smooth left-invariant extension of `α`. -/
+/-- Every left translation preserves the smooth left-invariant extension of {lean}`α`. -/
 @[simp]
 theorem mpullback_mul_left_leftInvariantSmoothForm (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F)
     (g : G) :
@@ -291,9 +311,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G']
 
-/-- **Naturality of the left-invariant extension**: the pullback of `α^L` along a differentiable
-homomorphism `φ` is the left-invariant extension of `α` precomposed with the differential of `φ`
-at the identity. -/
+/-- *Naturality of the left-invariant extension*: the pullback of $`\alpha^L` along a differentiable
+homomorphism {lean}`φ` is the left-invariant extension of {lean}`α` precomposed with the
+differential of {lean}`φ` at the identity. -/
 @[simp]
 theorem mpullback_leftInvariantForm [ContMDiffMul I 1 G] [ContMDiffMul I' 1 G'] {n : WithTop ℕ∞}
     (φ : ContMDiffMonoidMorphism I I' n G G') (hn : n ≠ 0)
@@ -320,9 +340,9 @@ theorem mpullback_leftInvariantForm [ContMDiffMul I 1 G] [ContMDiffMul I' 1 G'] 
   exact (congrArg α (funext fun i ↦ key (v i))).trans
     (α.compContinuousLinearMap_apply _ _).symm
 
-/-- The pullback of the smooth left-invariant extension of `α` along a smooth homomorphism `φ` is
-the smooth left-invariant extension of `α` precomposed with the differential of `φ` at the
-identity. -/
+/-- The pullback of the smooth left-invariant extension of {lean}`α` along a smooth homomorphism
+{lean}`φ` is the smooth left-invariant extension of {lean}`α` precomposed with the differential of
+{lean}`φ` at the identity. -/
 @[simp]
 theorem mpullback_leftInvariantSmoothForm [IsManifold I 1 G] [LieGroup I ∞ G]
     [IsManifold I' 1 G'] [LieGroup I' ∞ G'] (φ : ContMDiffMonoidMorphism I I' ∞ G G')
@@ -338,7 +358,7 @@ end Homomorphism
 
 /-! ### Integration of top forms -/
 
-/-- **A nonzero left-invariant top form has positive integral** over a compact Lie group of
+/-- *A nonzero left-invariant top form has positive integral* over a compact Lie group of
 positive dimension, for the orientation it defines. In particular its integral is not zero. -/
 theorem integralTopForm_leftInvariantForm_pos [FiniteDimensional ℝ E] [LieGroup I 1 G]
     [CompactSpace G] [NeZero k] (hk : Module.finrank ℝ E = k)
@@ -354,9 +374,9 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable [FiniteDimensional ℝ E] [LieGroup I 3 G]
 
-/-- **The exterior derivative of a left-invariant form** is the left-invariant extension of the
-Chevalley–Eilenberg differential of its value at the identity, with `F` regarded as a trivial
-module over the Lie algebra (`TrivialLieModule`): `d (α^L) = (d α)^L`. -/
+/-- *The exterior derivative of a left-invariant form* is the left-invariant extension of the
+Chevalley–Eilenberg differential of its value at the identity, with {lean}`F` regarded as a trivial
+module over the Lie algebra ({name}`TrivialLieModule`): $`d (\alpha^L) = (d \alpha)^L`. -/
 @[simp]
 theorem mextDeriv_leftInvariantForm (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) :
     mextDeriv (leftInvariantForm I G F k α) =
@@ -403,17 +423,17 @@ theorem mextDeriv_leftInvariantForm (α : GroupLieAlgebra I G [⋀^Fin k]→L[�
       hvec, leftInvariantForm_apply_mulInvariantVectorField]
     simp [pow_succ, ← Finset.sum_neg_distrib]
 
-/-- **A left-invariant form is closed exactly when its value at the identity is a
-Chevalley–Eilenberg cocycle**, with `F` regarded as a trivial module over the Lie algebra. -/
+/-- *A left-invariant form is closed exactly when its value at the identity is a
+Chevalley–Eilenberg cocycle*, with {lean}`F` regarded as a trivial module over the Lie algebra. -/
 theorem mextDeriv_leftInvariantForm_eq_zero_iff (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) :
     mextDeriv (leftInvariantForm I G F k α) = 0 ↔
       LieModule.Cohomology.trivialD ℝ (GroupLieAlgebra I G) F k α = 0 := by
   rw [mextDeriv_leftInvariantForm, ← map_zero (leftInvariantForm I G F (k + 1)),
     leftInvariantForm_injective.eq_iff]
 
-/-- **The exterior derivative of a smooth left-invariant form** is the smooth left-invariant
-extension of the Chevalley–Eilenberg differential of its value at the identity, with `F` regarded
-as a trivial module over the Lie algebra. -/
+/-- *The exterior derivative of a smooth left-invariant form* is the smooth left-invariant extension
+of the Chevalley–Eilenberg differential of its value at the identity, with {lean}`F` regarded as a
+trivial module over the Lie algebra. -/
 @[simp]
 theorem mextDerivₗ_leftInvariantSmoothForm [IsManifold I 1 G] [LieGroup I ∞ G]
     (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) :
@@ -424,8 +444,8 @@ theorem mextDerivₗ_leftInvariantSmoothForm [IsManifold I 1 G] [LieGroup I ∞ 
     rw [mextDerivₗ_apply, leftInvariantSmoothForm_val, leftInvariantSmoothForm_val,
       mextDeriv_leftInvariantForm]
 
-/-- **The smooth left-invariant extension of a form is closed exactly when the form is a
-Chevalley–Eilenberg cocycle**, with `F` regarded as a trivial module over the Lie algebra. -/
+/-- *The smooth left-invariant extension of a form is closed exactly when the form is a
+Chevalley–Eilenberg cocycle*, with {lean}`F` regarded as a trivial module over the Lie algebra. -/
 theorem isClosed_leftInvariantSmoothForm_iff [IsManifold I 1 G] [LieGroup I ∞ G]
     (α : GroupLieAlgebra I G [⋀^Fin k]→L[ℝ] F) :
     (leftInvariantSmoothForm I G F k α).IsClosed ↔

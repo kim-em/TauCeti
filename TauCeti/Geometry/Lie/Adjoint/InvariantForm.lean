@@ -18,65 +18,79 @@ import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.RepresentationTheory.Compact.Unitarizable
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant forms on the Lie algebra of a Lie group
 
 The Lie algebra of a compact Lie group carries an inner product invariant under the adjoint
 representation, obtained by averaging over the group. Differentiating the invariance along a
-one-parameter subgroup shows that each `ad X` is skew for such a form. This is the form that
-turns a critical point of an adjoint orbit into a vanishing bracket, the argument behind the
-conjugacy of maximal tori.
+one-parameter subgroup shows that each $`\operatorname{ad}(X)` is skew for such a form. This is the
+form that turns a critical point of an adjoint orbit into a vanishing bracket, the argument behind
+the conjugacy of maximal tori.
 
-The tangent-algebra API also characterizes Ad-invariance by infinitesimal invariance on
-connected groups, without symmetry or positivity assumptions. This connects the inner products
-defining bi-invariant metrics with their Levi-Civita connection and curvature calculations.
-It uses `TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero` for `d Ad = ad`.
+The tangent-algebra API also characterizes Ad-invariance by infinitesimal invariance on connected
+groups, without symmetry or positivity assumptions. This connects the inner products defining
+bi-invariant metrics with their Levi-Civita connection and curvature calculations. It uses
+{name}`TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero` for
+$`d\operatorname{Ad} = \operatorname{ad}`.
 
 ## Main results
 
-* `TauCeti.Lie.lieInvariant_of_isInvariantForm`: a bilinear form invariant under `Ad` is invariant
-  under `ad`, in the sense of Mathlib's `LinearMap.BilinForm.lieInvariant`.
-* `TauCeti.Lie.exists_isSymm_bilinForm_Ad_invariant`: the Lie algebra of a compact Lie group has
-  an `Ad`-invariant symmetric positive-definite bilinear form.
-* `TauCeti.Lie.averageAdjointBilinForm`: the normalized Haar average of a given real form.
-* `TauCeti.Lie.averageAdjointBilinForm_apply`: its inverse-adjoint integral formula.
-* `TauCeti.Lie.averageAdjointBilinForm_idempotent`: averaging is a linear projection on forms.
-* `TauCeti.Lie.isSymm_averageAdjointBilinForm` and `posDef_averageAdjointBilinForm`:
+* {forward}`TauCeti.Lie.lieInvariant_of_isInvariantForm`: a bilinear form invariant under
+  {name}`TauCeti.Lie.Ad` is invariant under {name}`LieAlgebra.ad`, in the sense of Mathlib's
+  {name}`LinearMap.BilinForm.lieInvariant`.
+* {forward}`TauCeti.Lie.exists_isSymm_bilinForm_Ad_invariant`: the Lie algebra of a compact Lie
+  group has an {name}`TauCeti.Lie.Ad`-invariant symmetric positive-definite bilinear form.
+* {forward}`TauCeti.Lie.averageAdjointBilinForm`: the normalized Haar average of a given real form.
+* {forward}`TauCeti.Lie.averageAdjointBilinForm_apply`: its inverse-adjoint integral formula.
+* {forward}`TauCeti.Lie.averageAdjointBilinForm_idempotent`: averaging is a linear projection on
+  forms.
+* {forward}`TauCeti.Lie.isSymm_averageAdjointBilinForm` and
+  {forward (full := TauCeti.Lie.posDef_averageAdjointBilinForm)}`posDef_averageAdjointBilinForm`:
   preservation of symmetry and positive definiteness.
-* `TauCeti.Lie.isInvariantForm_averageAdjointBilinForm` and
-  `lieInvariant_averageAdjointBilinForm`: group and infinitesimal invariance.
-* `TauCeti.Lie.averageAdjointBilinForm_eq_self` and `averageAdjointBilinForm_eq_self_iff`:
+* {forward}`TauCeti.Lie.isInvariantForm_averageAdjointBilinForm` and
+  {forward (full := TauCeti.Lie.lieInvariant_averageAdjointBilinForm)}`lieInvariant_averageAdjointBilinForm`:
+  group and infinitesimal invariance.
+* {forward}`TauCeti.Lie.averageAdjointBilinForm_eq_self` and
+  {forward (full := TauCeti.Lie.averageAdjointBilinForm_eq_self_iff)}`averageAdjointBilinForm_eq_self_iff`:
   fixed forms are exactly the adjoint-invariant forms.
-* `LeftInvariantDerivation.exists_Ad_lie_eq_zero`: **Hunt's lemma**, for `X Y : 𝔤` in the Lie
-  algebra of a compact Lie group, some adjoint translate of `X` brackets to zero with `Y`.
-* `TauCeti.Lie.lieInvariant_iff_adjoint_invariant`: on a connected group, tangent bilinear forms
-  are infinitesimally invariant exactly when they are Ad-invariant.
-* `TauCeti.Lie.lieInvariant_of_isInvariantForm_adjointRepresentation`: a bilinear form invariant
-  under `TauCeti.Lie.adjointRepresentation` is invariant under the tangent Lie algebra.
-* `TauCeti.Lie.apply_lie_apply_of_adjoint_invariant`: an Ad-invariant bilinear form satisfies
-  `b([X, Y], Z) = b(X, [Y, Z])`.
-* `TauCeti.Lie.coadjointRepresentation_apply_bilinForm`: through an invariant form `B`, the
-  coadjoint action is the adjoint action, `Ad*_g (B a) = B (Ad_g a)`.
-* `TauCeti.Lie.orbitMap_coadjointRepresentation_bilinForm_mk`: through an invariant form `B`, the
-  orbit map of the coadjoint orbit of `B (e μ)` sends `[g]` to `B (e (Ad_g μ))`.
+* {forward}`LeftInvariantDerivation.exists_Ad_lie_eq_zero`: *Hunt's lemma*, for
+  $`X Y : \mathfrak{g}` in the Lie algebra of a compact Lie group, some adjoint translate of $`X`
+  brackets to zero with $`Y`.
+* {forward}`TauCeti.Lie.lieInvariant_iff_adjoint_invariant`: on a connected group, tangent bilinear
+  forms are infinitesimally invariant exactly when they are Ad-invariant.
+* {forward}`TauCeti.Lie.lieInvariant_of_isInvariantForm_adjointRepresentation`: a bilinear form
+  invariant under {name}`TauCeti.Lie.adjointRepresentation` is invariant under the tangent Lie
+  algebra.
+* {forward}`TauCeti.Lie.apply_lie_apply_of_adjoint_invariant`: an Ad-invariant bilinear form
+  satisfies $`b([X, Y], Z) = b(X, [Y, Z])`.
+* {forward}`TauCeti.Lie.coadjointRepresentation_apply_bilinForm`: through an invariant form $`B`,
+  the coadjoint action is the adjoint action,
+  $`\operatorname{Ad}^*_g(B(a)) = B(\operatorname{Ad}_g(a))`.
+* {forward}`TauCeti.Lie.orbitMap_coadjointRepresentation_bilinForm_mk`: through an invariant form
+  $`B`, the orbit map of the coadjoint orbit of $`B(e(\mu))` sends $`[g]` to
+  $`B(e(\operatorname{Ad}_g(\mu)))`.
 
-* `TauCeti.Lie.exists_isSymm_posDef_continuousBilinearMap_adjoint_invariant`:
+* {forward}`TauCeti.Lie.exists_isSymm_posDef_continuousBilinearMap_adjoint_invariant`:
   a continuous symmetric positive adjoint-invariant form on the tangent Lie algebra of a compact
   Lie group.
-* `TauCeti.Lie.exists_bilinForm_isInvariantForm_adjointRepresentation`: the same form as a
-  symmetric, positive, left-separating form invariant under `TauCeti.Lie.adjointRepresentation`.
+* {forward}`TauCeti.Lie.exists_bilinForm_isInvariantForm_adjointRepresentation`: the same form as a
+  symmetric, positive, left-separating form invariant under
+  {name}`TauCeti.Lie.adjointRepresentation`.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), Lemma 10.4.14, for averaging an arbitrary starting inner product.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 3.
-* J. Milnor, *Curvatures of left invariant metrics on Lie groups*, Advances in Math. 21
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 3.
+* J. Milnor, _Curvatures of left invariant metrics on Lie groups_, Advances in Math. 21
   (1976), 293–329.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter II, § 1.
-* G. A. Hunt, *A theorem of Élie Cartan*, Proc. Amer. Math. Soc. **7** (1956), 307–308.
+* G. A. Hunt, _A theorem of Élie Cartan_, Proc. Amer. Math. Soc. *7* (1956), 307–308.
 -/
 
 public section
@@ -95,8 +109,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **A form invariant under `Ad` is invariant under `ad`**: if
-`B (Ad g X) (Ad g Y) = B X Y` for all `g`, then `B ⁅Z, X⁆ Y = -B X ⁅Z, Y⁆`. -/
+/-- *A form invariant under {name}`Ad` is invariant under {name}`LieAlgebra.ad`*: if
+$`B(\operatorname{Ad}(g, X), \operatorname{Ad}(g, Y)) = B(X, Y)` for all $`g`, then
+$`B([Z, X], Y) = -B(X, [Z, Y])`. -/
 theorem lieInvariant_of_isInvariantForm
     {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)}
     (hB : Representation.IsInvariantForm
@@ -126,8 +141,8 @@ theorem lieInvariant_of_isInvariantForm
   rw [neg_lie, map_neg] at h
   simpa only [LinearMap.coe_toContinuousLinearMap', LinearMap.BilinForm.flip_apply] using h
 
-/-- **The Lie algebra of a compact Lie group has an `Ad`-invariant inner product**, presented as a
-symmetric positive-definite bilinear form. -/
+/-- *The Lie algebra of a compact Lie group has an {name}`Ad`-invariant inner product*, presented as
+a symmetric positive-definite bilinear form. -/
 theorem exists_isSymm_bilinForm_Ad_invariant [CompactSpace G] :
     ∃ B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G), B.IsSymm ∧
       (∀ X, X ≠ 0 → 0 < B X X) ∧ Representation.IsInvariantForm
@@ -287,10 +302,10 @@ theorem exists_isSymm_posDef_continuousBilinearMap_adjoint_invariant [CompactSpa
     rw [← continuousAdjointRepresentation_apply, ← continuousAdjointRepresentation_apply]
     exact hAd.apply g (e.symm a) (e.symm c)
 
-/-- **An invariant inner product on the Lie algebra of a compact Lie group.** The tangent Lie
+/-- *An invariant inner product on the Lie algebra of a compact Lie group.* The tangent Lie
 algebra of a compact Lie group has a symmetric, positive and hence left-separating bilinear form
-invariant under `TauCeti.Lie.adjointRepresentation`. This repackages
-`TauCeti.Lie.exists_isSymm_posDef_continuousBilinearMap_adjoint_invariant` for the
+invariant under {name}`TauCeti.Lie.adjointRepresentation`. This repackages
+{name}`TauCeti.Lie.exists_isSymm_posDef_continuousBilinearMap_adjoint_invariant` for the
 representation-theoretic API. -/
 theorem exists_bilinForm_isInvariantForm_adjointRepresentation [CompactSpace G] :
     ∃ B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G),
@@ -305,8 +320,8 @@ theorem exists_bilinForm_isInvariantForm_adjointRepresentation [CompactSpace G] 
   · by_contra h
     exact (hpos a h).ne' (ha a)
 
-/-- **Hunt's lemma.** For `X` and `Y` in the Lie algebra of a compact Lie group, some adjoint
-translate of `X` brackets to zero with `Y`. -/
+/-- *Hunt's lemma.* For {lean}`X` and {lean}`Y` in the Lie algebra of a compact Lie group, some
+adjoint translate of {lean}`X` brackets to zero with {lean}`Y`. -/
 theorem _root_.LeftInvariantDerivation.exists_Ad_lie_eq_zero [CompactSpace G]
     (X Y : LeftInvariantDerivation I G) :
     ∃ g : G, ⁅Ad (I := I) g X, Y⁆ = 0 := by
@@ -396,9 +411,9 @@ theorem lieInvariant_of_adjoint_invariant
   simp only [ContinuousLinearMap.toBilinForm_apply]
   linarith [h.unique (hasDerivAt_const 0 (b Y Z))]
 
-/-- **An Ad-invariant bilinear form is associative**: `b([X, Y], Z) = b(X, [Y, Z])`. This is the
-infinitesimal invariance of `TauCeti.Lie.lieInvariant_of_adjoint_invariant`, with the first bracket
-reversed by skew-symmetry. -/
+/-- *An Ad-invariant bilinear form is associative*: $`b([X, Y], Z) = b(X, [Y, Z])`. This is the
+infinitesimal invariance of {name}`TauCeti.Lie.lieInvariant_of_adjoint_invariant`, with the first
+bracket reversed by skew-symmetry. -/
 theorem apply_lie_apply_of_adjoint_invariant
     (hb : ∀ (g : G) (Y Z : GroupLieAlgebra I G),
       b (adjointContinuousLinearMap g Y) (adjointContinuousLinearMap g Z) = b Y Z)
@@ -407,9 +422,9 @@ theorem apply_lie_apply_of_adjoint_invariant
   rw [ContinuousLinearMap.toBilinForm_apply, ContinuousLinearMap.toBilinForm_apply] at h
   rw [← lie_skew, map_neg, neg_apply, h, neg_neg]
 
-/-- **A form invariant under `adjointRepresentation` is invariant under the tangent Lie algebra.**
-This is `TauCeti.Lie.lieInvariant_of_adjoint_invariant` for a bilinear form, read as a continuous
-bilinear map; the group may be disconnected. -/
+/-- *A form invariant under {name}`adjointRepresentation` is invariant under the tangent Lie
+algebra.* This is {name}`TauCeti.Lie.lieInvariant_of_adjoint_invariant` for a bilinear form, read as
+a continuous bilinear map; the group may be disconnected. -/
 theorem lieInvariant_of_isInvariantForm_adjointRepresentation
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B) :
@@ -474,10 +489,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The coadjoint action through an invariant form.** For an `Ad`-invariant form `B`, the
-coadjoint action on covectors `B a` is the adjoint action: `Ad*_g (B a) = B (Ad_g a)`. This is
-`TauCeti.Representation.IsInvariantForm.dual_apply` for the adjoint representation, whose dual is
-the coadjoint representation. -/
+/-- *The coadjoint action through an invariant form.* For an {name}`Ad`-invariant form {lean}`B`,
+the coadjoint action on covectors {lean}`B a` is the adjoint action:
+$`\operatorname{Ad}^*_g(B(a)) = B(\operatorname{Ad}_g(a))`. This is
+{name}`TauCeti.Representation.IsInvariantForm.dual_apply` for the adjoint representation, whose dual
+is the coadjoint representation. -/
 theorem coadjointRepresentation_apply_bilinForm
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B) (g : G)
     (a : GroupLieAlgebra I G) :
@@ -485,9 +501,9 @@ theorem coadjointRepresentation_apply_bilinForm
   rw [coadjointRepresentation_def, ← adjointRepresentation_apply]
   exact hB.dual_apply g a
 
-/-- **The coadjoint orbit map through an invariant form.** For an invariant form `B` and a
-left-invariant derivation `μ`, the orbit map of the coadjoint orbit of `B (e μ)` sends `[g]` to
-`B (e (Ad_g μ))`, where `e` is evaluation at the identity. -/
+/-- *The coadjoint orbit map through an invariant form.* For an invariant form {lean}`B` and a
+left-invariant derivation {lean}`μ`, the orbit map of the coadjoint orbit of $`B(e(\mu))` sends
+$`[g]` to $`B(e(\operatorname{Ad}_g(\mu)))`, where $`e` is evaluation at the identity. -/
 theorem orbitMap_coadjointRepresentation_bilinForm_mk [FiniteDimensional ℝ E]
     [BoundarylessManifold I G]
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)

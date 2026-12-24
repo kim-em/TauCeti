@@ -9,45 +9,56 @@ public import TauCeti.Geometry.Lie.RankOne
 public import TauCeti.Geometry.Lie.Subgroup.Torus.Root.Character
 public import TauCeti.Topology.Algebra.Group.Conjugacy
 import TauCeti.Geometry.Lie.Adjoint.LieMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root data under conjugation of a torus
 
-Let `T` be a subgroup of a Lie group `G`, for instance a maximal torus, with Lie algebra
-`𝔱 ⊆ 𝔤`, and let `g ∈ G`. The Lie algebra of the conjugate `T' = g T g⁻¹` is `Ad g 𝔱`
-(`TauCeti.Lie.lieSubalgebraOfSubgroup_map_conj`), through the linear isomorphism
-`e = Ad g : 𝔱 ≃ 𝔱'` (`TauCeti.Lie.lieSubalgebraOfSubgroupMapConjEquiv`). This file shows that
-conjugation by `g` carries all the root data of `T` attached to an `Ad g`-invariant form `B` on `𝔤`
-to the corresponding data of `T'`:
+Let $`T` be a subgroup of a Lie group $`G`, for instance a maximal torus, with Lie algebra
+$`\mathfrak{t} \subseteq \mathfrak{g}`, and let $`g \in G`. The Lie algebra of the conjugate
+$`T' = g T g^{-1}` is $`\operatorname{Ad}(g)\, \mathfrak{t}`
+({name}`TauCeti.Lie.lieSubalgebraOfSubgroup_map_conj`), through the linear isomorphism
+$`e = \operatorname{Ad}(g) : \mathfrak{t} \simeq \mathfrak{t}'`
+({name}`TauCeti.Lie.lieSubalgebraOfSubgroupMapConjEquiv`). This file shows that conjugation by $`g`
+carries all the root data of $`T` attached to an $`\operatorname{Ad}(g)`-invariant form $`B` on
+$`\mathfrak{g}` to the corresponding data of $`T'`:
 
-* **root planes**: a root plane `V` of `𝔱` with root `α` and rotation `J` gives the root plane
-  `Ad g V` of `𝔱'` with root `α ∘ e⁻¹` and rotation `Ad g ∘ J ∘ Ad g⁻¹`
-  (`TauCeti.IsRootPlane.map_conj`);
-* **root characters**: the root character of the conjugate plane is the root character of `V`
-  composed with the inverse conjugation, `χ'(g x g⁻¹) = χ(x)`
-  (`TauCeti.IsRootPlane.rootCharacter_map_conj_apply`);
-* **coroots**: `c ∈ 𝔱` satisfies `α(c) = 2` and is `B`-orthogonal to `ker α` exactly when
-  `e c ∈ 𝔱'` has these properties for `α ∘ e⁻¹` (`TauCeti.Lie.coroot_map_conj_iff`);
-* **period lattices and integral functionals**: `exp(e X) = 1` exactly when `exp X = 1`
-  (`TauCeti.Lie.lieExp_lieSubalgebraOfSubgroupMapConjEquiv_eq_one_iff`), so `e` carries the period
-  lattice `(2π)⁻¹ ker(exp)` of `T` onto that of `T'`, and
-  `ℓ ∈ 𝔱*` takes values in `2πℤ` on the kernel of the exponential exactly when `ℓ ∘ e⁻¹` does
-  (`TauCeti.Lie.exists_apply_eq_intCast_mul_map_conj_iff`);
-* **rank-one homomorphisms**: if `φ : SU(2) → G` is a rank-one homomorphism of the root `α` with
-  root vectors `u, w` (`TauCeti.IsRankOneMorphism`), then its conjugate `x ↦ g φ(x) g⁻¹` is a
-  rank-one homomorphism of the root `α ∘ e⁻¹` with root vectors `Ad g u, Ad g w`
-  (`TauCeti.IsRankOneMorphism.map_conj`). Its differential is `Ad g ∘ dφ`
-  (`ContMDiffMonoidMorphism.lieMap_conj`), so it sends `diag(i, -i)` to the conjugate coroot.
+* *root planes*: a root plane $`V` of $`\mathfrak{t}` with root $`\alpha` and rotation $`J` gives
+  the root plane $`\operatorname{Ad}(g)\, V` of $`\mathfrak{t}'` with root $`\alpha \circ e^{-1}`
+  and rotation $`\operatorname{Ad}(g) \circ J \circ \operatorname{Ad}(g^{-1})`
+  ({forward}`TauCeti.IsRootPlane.map_conj`);
+* *root characters*: the root character of the conjugate plane is the root character of $`V`
+  composed with the inverse conjugation, $`\chi'(g x g^{-1}) = \chi(x)`
+  ({forward}`TauCeti.IsRootPlane.rootCharacter_map_conj_apply`);
+* *coroots*: $`c \in \mathfrak{t}` satisfies $`\alpha(c) = 2` and is $`B`-orthogonal to
+  $`\ker \alpha` exactly when $`e c \in \mathfrak{t}'` has these properties for
+  $`\alpha \circ e^{-1}` ({forward}`TauCeti.Lie.coroot_map_conj_iff`);
+* *period lattices and integral functionals*: $`\exp(e X) = 1` exactly when $`\exp X = 1`
+  ({name}`TauCeti.Lie.lieExp_lieSubalgebraOfSubgroupMapConjEquiv_eq_one_iff`), so $`e` carries the
+  period lattice $`(2\pi)^{-1} \ker(\exp)` of $`T` onto that of $`T'`, and
+  $`\mathcal{l} \in \mathfrak{t}^*` takes values in $`2\pi\mathbb{Z}` on the kernel of the
+  exponential exactly when $`\mathcal{l} \circ e^{-1}` does
+  ({forward}`TauCeti.Lie.exists_apply_eq_intCast_mul_map_conj_iff`);
+* *rank-one homomorphisms*: if $`\varphi : \operatorname{SU}(2) \to G` is a rank-one homomorphism of
+  the root $`\alpha` with root vectors $`u, w` ({name}`TauCeti.IsRankOneMorphism`), then its
+  conjugate $`x \mapsto g \varphi(x) g^{-1}` is a rank-one homomorphism of the root
+  $`\alpha \circ e^{-1}` with root vectors $`\operatorname{Ad}(g)\, u, \operatorname{Ad}(g)\, w`
+  ({forward}`TauCeti.IsRankOneMorphism.map_conj`). Its differential is
+  $`\operatorname{Ad}(g) \circ d\varphi` ({name}`ContMDiffMonoidMorphism.lieMap_conj`), so it sends
+  $`\operatorname{diag}(i, -i)` to the conjugate coroot.
 
 An invariant form obtained by averaging over a compact group, as in
-`TauCeti.Lie.exists_isSymm_bilinForm_Ad_invariant`, is `Ad g`-invariant for every `g`. Nothing here
-uses compactness, maximality or connectedness of `T` beyond what the root character itself needs.
+{name (scope := "TauCeti.Geometry.Lie.Adjoint.InvariantForm")}`TauCeti.Lie.exists_isSymm_bilinForm_Ad_invariant`,
+is $`\operatorname{Ad}(g)`-invariant for every $`g`. Nothing here uses compactness, maximality or
+connectedness of $`T` beyond what the root character itself needs.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 1 and Chapter V, §§ 1–2.
-* B. Conrad and C. Landesman, *Compact Lie Groups*, Appendix R (roots, coroots and their
+* B. Conrad and C. Landesman, _Compact Lie Groups_, Appendix R (roots, coroots and their
   integrality).
 -/
 
@@ -79,9 +90,12 @@ open Lie
 variable {α : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
   {V : Submodule ℝ (LeftInvariantDerivation I G)} {J : Module.End ℝ V}
 
-/-- **Root planes of a conjugate subgroup.** Let `B` be invariant under `Ad g`. If `V` is a root
-plane of the Lie algebra `𝔱` of `T` with root `α` and rotation `J`, then `Ad g V` is a root plane of
-the Lie algebra `Ad g 𝔱` of `g T g⁻¹`, with root `α ∘ Ad g⁻¹` and rotation `Ad g ∘ J ∘ Ad g⁻¹`. -/
+/-- *Root planes of a conjugate subgroup.* Let {lean}`B` be invariant under $`\operatorname{Ad}(g)`.
+If {lean}`V` is a root plane of the Lie algebra $`\mathfrak{t}` of {lean}`T` with root {lean}`α` and
+rotation {lean}`J`, then $`\operatorname{Ad}(g)\, V` is a root plane of the Lie algebra
+$`\operatorname{Ad}(g)\, \mathfrak{t}` of $`g T g^{-1}`, with root
+$`\alpha \circ \operatorname{Ad}(g^{-1})` and rotation
+$`\operatorname{Ad}(g) \circ J \circ \operatorname{Ad}(g^{-1})`. -/
 theorem map_conj (h : IsRootPlane B (lieSubalgebraOfSubgroup (I := I) T).toSubmodule α V J)
     (hB : ∀ X Y, B (Ad (I := I) g X) (Ad (I := I) g Y) = B X Y) :
     IsRootPlane B
@@ -97,9 +111,10 @@ variable [IsMulCommutative T]
   (hB : ∀ X Y, B (Ad (I := I) g X) (Ad (I := I) g Y) = B X Y)
   (hT : IsClosed (T : Set G)) (hconn : IsPreconnected (T : Set G)) (hV : V ≠ ⊥)
 
-/-- **Root characters of a conjugate torus.** The root character of the conjugate root plane
-`Ad g V` of `g T g⁻¹` takes the value `χ(x)` at `g x g⁻¹`, where `χ` is the root character of `V`:
-conjugation by `g` carries `χ` to the root character of `Ad g V`. -/
+/-- *Root characters of a conjugate torus.* The root character of the conjugate root plane
+$`\operatorname{Ad}(g)\, V` of $`g T g^{-1}` takes the value $`\chi(x)` at $`g x g^{-1}`, where
+$`\chi` is the root character of {lean}`V`: conjugation by {lean}`g` carries $`\chi` to the root
+character of $`\operatorname{Ad}(g)\, V`. -/
 theorem rootCharacter_map_conj_apply (x : T) :
     haveI := topologicalGroup_of_lieGroup I ∞ (G := G)
     (h.map_conj hB).rootCharacter (Subgroup.isClosed_map_conj hT g)
@@ -115,10 +130,13 @@ end TauCeti.IsRootPlane
 
 namespace TauCeti.Lie
 
-/-- **Torus conjugation transports coroots.** Let `B` be invariant under `Ad g`, let `α` be a
-functional on the Lie algebra `𝔱` of `T`, and let `e = Ad g : 𝔱 ≃ Ad g 𝔱` be the isomorphism onto
-the Lie algebra of `g T g⁻¹`. Then `e c` satisfies the coroot conditions for `α ∘ e⁻¹`, value `2`
-and `B`-orthogonality to the kernel, exactly when `c` satisfies them for `α`. -/
+/-- *Torus conjugation transports coroots.* Let {lean}`B` be invariant under
+$`\operatorname{Ad}(g)`, let {lean}`α` be a functional on the Lie algebra $`\mathfrak{t}` of
+{lean}`T`, and let
+$`e = \operatorname{Ad}(g) : \mathfrak{t} \simeq \operatorname{Ad}(g)\, \mathfrak{t}` be the
+isomorphism onto the Lie algebra of $`g T g^{-1}`. Then $`e(c)` satisfies the coroot conditions for
+$`\alpha \circ e^{-1}`, value $`2` and {lean}`B`-orthogonality to the kernel, exactly when {lean}`c`
+satisfies them for {lean}`α`. -/
 theorem coroot_map_conj_iff (hB : ∀ X Y, B (Ad (I := I) g X) (Ad (I := I) g Y) = B X Y)
     (α : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule)
     (c : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
@@ -133,9 +151,9 @@ theorem coroot_map_conj_iff (hB : ∀ X Y, B (Ad (I := I) g X) (Ad (I := I) g Y)
     rw [coe_lieSubalgebraOfSubgroupMapConjEquiv_apply,
       coe_lieSubalgebraOfSubgroupMapConjEquiv_apply, hB]) α c
 
-/-- **Torus conjugation transports integral functionals.** A functional `ℓ` on the Lie algebra of
-`T` takes values in `2πℤ` on the kernel of the exponential exactly when `ℓ ∘ Ad g⁻¹` does on the
-Lie algebra of `g T g⁻¹`. -/
+/-- *Torus conjugation transports integral functionals.* A functional {lean}`ℓ` on the Lie algebra
+of {lean}`T` takes values in $`2\pi\mathbb{Z}` on the kernel of the exponential exactly when
+$`\ell \circ \operatorname{Ad}(g^{-1})` does on the Lie algebra of $`g T g^{-1}`. -/
 theorem exists_apply_eq_intCast_mul_map_conj_iff
     (ℓ : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule) :
     (∀ X : (lieSubalgebraOfSubgroup (I := I) (T.map (MulAut.conj g).toMonoidHom)).toSubmodule,
@@ -183,10 +201,12 @@ open scoped Matrix.Norms.Operator
 variable {φ : ContMDiffMonoidMorphism 𝓘(ℝ, SU2.lieAlgebra.toSubmodule) I ∞
   (GLSpecialUnitary (Fin 2) ℂ) G}
 
-/-- **Torus conjugation transports rank-one homomorphisms.** Let `B` be invariant under `Ad g`,
-and let `φ : SU(2) → G` be a rank-one homomorphism of the root `α` of the Lie algebra `𝔱` of `T`
-with root vectors `u, w`. Then its conjugate `x ↦ g φ(x) g⁻¹` is a rank-one homomorphism of the
-root `α ∘ Ad g⁻¹` of the Lie algebra of `g T g⁻¹` with root vectors `Ad g u, Ad g w`. -/
+/-- *Torus conjugation transports rank-one homomorphisms.* Let {lean}`B` be invariant under
+$`\operatorname{Ad}(g)`, and let $`\varphi : \operatorname{SU}(2) \to G` be a rank-one homomorphism
+of the root {lean}`α` of the Lie algebra $`\mathfrak{t}` of {lean}`T` with root vectors $`u, w`.
+Then its conjugate $`x \mapsto g \varphi(x) g^{-1}` is a rank-one homomorphism of the root
+$`\alpha \circ \operatorname{Ad}(g^{-1})` of the Lie algebra of $`g T g^{-1}` with root vectors
+$`\operatorname{Ad}(g)\, u, \operatorname{Ad}(g)\, w`. -/
 theorem map_conj (hφ : IsRankOneMorphism B (lieSubalgebraOfSubgroup (I := I) T).toSubmodule α u w φ)
     (hB : ∀ X Y, B (Ad (I := I) g X) (Ad (I := I) g Y) = B X Y) :
     IsRankOneMorphism B

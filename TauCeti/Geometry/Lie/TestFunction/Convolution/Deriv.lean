@@ -8,38 +8,43 @@ module
 public import TauCeti.Geometry.Lie.TestFunction.Convolution.Basic
 public import TauCeti.Geometry.Lie.TestFunction.RightDeriv.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of a convolution of test functions
 
-Let `G` be a real Lie group modelled on a complete space and `μ` a measure on `G` that is finite on
-compact sets. The left and right differentiations of test functions are the derivatives along the
-exponential lines through a point:
+Let $`G` be a real Lie group modelled on a complete space and $`\mu` a measure on $`G` that is
+finite on compact sets. The left and right differentiations of test functions are the derivatives
+along the exponential lines through a point:
 
-`R(X) a (g) = d/dt|₀ a (g exp(tX))`, `L_X a (g) = d/dt|₀ a (exp(tX) g)`
+$`R(X)(a)(g) = \frac{d}{dt}\Big|_{0} a(g \exp(tX))`,
+$`L_X(a)(g) = \frac{d}{dt}\Big|_{0} a(\exp(tX) g)`
 
-(`TauCeti.LieTestFunction.hasDerivAt_apply_mul_mulInvariantExp_smul_zero`,
-`TauCeti.LieTestFunction.hasDerivAt_apply_mulInvariantExp_smul_mul_zero`).
-Differentiating the convolution `(a * b) g = ∫ x, a x * b (x⁻¹ g) ∂μ` under the integral sign then
+({name}`TauCeti.LieTestFunction.hasDerivAt_apply_mul_mulInvariantExp_smul_zero`,
+{name}`TauCeti.LieTestFunction.hasDerivAt_apply_mulInvariantExp_smul_mul_zero`). Differentiating the
+convolution $`(a \cdot b)(g) = \int a(x) \, b(x^{-1} g) \, d\mu(x)` under the integral sign then
 moves each derivative onto one factor:
 
-* `R(X) (a * b) = a * R(X) b`, since `(a * b) (g exp(tX)) = ∫ x, a x * b (x⁻¹ g exp(tX)) ∂μ`;
-* `L_X (a * b) = L_X a * b` for a left-invariant measure, since then
-  `(a * b) (exp(tX) g) = ∫ x, a (exp(tX) x) * b (x⁻¹ g) ∂μ`.
+* $`R(X)(a \cdot b) = a \cdot R(X)(b)`, since
+  $`(a \cdot b)(g \exp(tX)) = \int a(x) \, b(x^{-1} g \exp(tX)) \, d\mu(x)`;
+* $`L_X(a \cdot b) = L_X(a) \cdot b` for a left-invariant measure, since then
+  $`(a \cdot b)(\exp(tX) g) = \int a(\exp(tX) x) \, b(x^{-1} g) \, d\mu(x)`.
 
-In both cases the integrand vanishes outside one compact set for every `t`: outside the support
-of `a` in the first, and outside `g (supp b)⁻¹` in the second.
+In both cases the integrand vanishes outside one compact set for every $`t`: outside the support
+of $`a` in the first, and outside $`g (\operatorname{supp} b)^{-1}` in the second.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.rightDeriv_convolution`: `R(X) (a * b) = a * R(X) b`.
-* `TauCeti.LieTestFunction.leftDeriv_convolution`: `L_X (a * b) = L_X a * b` for a left-invariant
-  measure.
+* {forward}`TauCeti.LieTestFunction.rightDeriv_convolution`: $`R(X)(a \cdot b) = a \cdot R(X)(b)`.
+* {forward}`TauCeti.LieTestFunction.leftDeriv_convolution`: $`L_X(a \cdot b) = L_X(a) \cdot b` for a
+  left-invariant measure.
 
 ## References
 
-* J. R. Getz, *An introduction to automorphic representations*, §3.3.
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.5.
+* J. R. Getz, _An introduction to automorphic representations_, §3.3.
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.5.
 -/
 
 public section
@@ -64,8 +69,8 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 variable [I.Boundaryless] [MeasurableSpace G] [OpensMeasurableSpace G] (μ : Measure G)
   [IsFiniteMeasureOnCompacts μ]
 
-/-- **Right differentiation acts on the second factor of a convolution**:
-`R(X) (a * b) = a * R(X) b`. -/
+/-- *Right differentiation acts on the second factor of a convolution*:
+$`R(X)(a \cdot b) = a \cdot R(X)(b)`. -/
 theorem rightDeriv_convolution (X : GroupLieAlgebra I G) (a b : LieTestFunction I G) :
     rightDeriv X (convolution μ a b) = convolution μ a (rightDeriv X b) := by
   let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -90,8 +95,8 @@ theorem rightDeriv_convolution (X : GroupLieAlgebra I G) (a b : LieTestFunction 
   refine (hasDerivAt_apply_mul_mulInvariantExp_smul_zero X (convolution μ a b) g).unique ?_
   simpa [f, e] using hderiv
 
-/-- **Left differentiation acts on the first factor of a convolution** for a left-invariant
-measure: `L_X (a * b) = L_X a * b`. -/
+/-- *Left differentiation acts on the first factor of a convolution* for a left-invariant
+measure: $`L_X(a \cdot b) = L_X(a) \cdot b`. -/
 theorem leftDeriv_convolution [MeasurableMul G] [μ.IsMulLeftInvariant] (X : GroupLieAlgebra I G)
     (a b : LieTestFunction I G) :
     leftDeriv X (convolution μ a b) = convolution μ (leftDeriv X a) b := by

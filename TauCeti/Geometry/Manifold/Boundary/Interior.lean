@@ -11,75 +11,89 @@ public import TauCeti.Geometry.Manifold.IsManifold.Interior.Connected
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Topology.LocalAtTarget
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior of a manifold with corners is a manifold without boundary
 
-Let `M` be a charted space modelled with corners, through `I : H → E`, on a finite-dimensional
-space `E`: for instance a topological manifold with boundary (the half-space model `𝓡∂ n`) or
-with corners (the quadrant model `𝓡c n`). Its interior `I.interior M` is open
-(`ModelWithCorners.isOpen_interior_of_finiteDimensional`), and this file makes it a charted space
-modelled on the vector space `E` itself, so a manifold without boundary
-(`ModelWithCorners.instChartedSpaceInterior`).
+Let $`M` be a charted space modelled with corners, through $`I : H \to E`, on a finite-dimensional
+space $`E`: for instance a topological manifold with boundary (the half-space model
+$`\mathcal{R}\partial n`) or with corners (the quadrant model $`\mathcal{R}c\, n`). Its interior
+{name}`ModelWithCorners.interior` of $`I` and $`M` is open
+({name}`ModelWithCorners.isOpen_interior_of_finiteDimensional`), and this file makes it a charted
+space modelled on the vector space $`E` itself, so a manifold without boundary
+({forward}`ModelWithCorners.instChartedSpaceInterior`).
 
-A chart `e` of `M` gives a chart `e.interiorExtend I` of the interior: the extended chart
-`x ↦ I (e x)` restricted to the interior points. It is defined on all the interior points of the
-source of `e` (`OpenPartialHomeomorph.interiorExtend_source`), because every chart, in the atlas or
-not, reads an interior point in the interior of the range of `I`. That is the topological
-invariance of the boundary, proved by invariance of domain, so no smoothness of the transition maps
-is needed. Its target is the open set `I.symm ⁻¹' e.target ∩ interior (range I)` of `E`
-(`OpenPartialHomeomorph.interiorExtend_target`). If `M` is a `C^n` manifold, so is its interior,
-now modelled on `𝓘(𝕜, E)` (`ModelWithCorners.instIsManifoldInterior`): its transition maps are
-those of `M` read on the interior of the range of `I`.
+A chart $`e` of $`M` gives a chart $`\operatorname{interiorExtend}(e, I)` of the interior: the
+extended chart $`x \mapsto I(e(x))` restricted to the interior points. It is defined on all the
+interior points of the source of $`e` ({forward}`OpenPartialHomeomorph.interiorExtend_source`),
+because every chart, in the atlas or not, reads an interior point in the interior of the range of
+$`I`. That is the topological invariance of the boundary, proved by invariance of domain, so no
+smoothness of the transition maps is needed. Its target is the open set
+$`(I^{-1})^{-1}(\operatorname{target}(e)) \cap \operatorname{interior}(\operatorname{range}(I))` of
+$`E` ({forward}`OpenPartialHomeomorph.interiorExtend_target`). If $`M` is a $`C^n` manifold, so is
+its interior, now modelled on $`\mathcal{I}(\mathbb{k}, E)`
+({forward}`ModelWithCorners.instIsManifoldInterior`): its transition maps are those of $`M` read on
+the interior of the range of $`I`.
 
-The point of the construction is that the interior of a compact topological manifold `X` with
-boundary or with corners is a boundaryless manifold, open in `X` with complement the boundary
-(`ModelWithCorners.range_subtypeVal_interior`). So an orientation of the interior, in the sense
-of `TauCeti.HomologicalOrientation`, together with a collar of the boundary, gives the fundamental
-class `[X, ∂X]` of `X` relative to its boundary
-(`TauCeti.HomologicalOrientation.fundamentalClassRel`).
+The point of the construction is that the interior of a compact topological manifold $`X` with
+boundary or with corners is a boundaryless manifold, open in $`X` with complement the boundary
+({forward}`ModelWithCorners.range_subtypeVal_interior`). So an orientation of the interior, in the
+sense of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Homological")}`TauCeti.HomologicalOrientation`,
+together with a collar of the boundary, gives the fundamental class $`[X, \partial X]` of $`X`
+relative to its boundary
+({name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.RelativeFundamentalClass")}`TauCeti.HomologicalOrientation.fundamentalClassRel`).
 
-For a manifold `M` that is already boundaryless as a `C¹` manifold,
-`TauCeti.BoundarylessModel.interiorChartedSpace` puts charts in `E` on a copy of all of `M`; here
-`M` may have boundary, only its interior carries charts in `E`, and no smoothness is assumed.
+For a manifold $`M` that is already boundaryless as a $`C^1` manifold,
+{name (scope := "TauCeti.Geometry.Manifold.ModelTransport.Interior")}`TauCeti.BoundarylessModel.interiorChartedSpace`
+puts charts in $`E` on a copy of all of $`M`; here $`M` may have boundary, only its interior carries
+charts in $`E`, and no smoothness is assumed.
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.interiorExtend`: the chart of the interior given by a chart of `M`.
-* `ModelWithCorners.interiorOpensInclusion`: the inclusion of the interior of an open subset of
-  `M` into the interior of `M`, an open embedding
-  (`ModelWithCorners.isOpenEmbedding_interiorOpensInclusion`).
-* `ModelWithCorners.instChartedSpaceInterior`: the interior of `M` as a charted space modelled
-  on `E`.
+* {forward}`OpenPartialHomeomorph.interiorExtend`: the chart of the interior given by a chart of
+  $`M`.
+* {forward}`ModelWithCorners.interiorOpensInclusion`: the inclusion of the interior of an open
+  subset of $`M` into the interior of $`M`, an open embedding
+  ({forward}`ModelWithCorners.isOpenEmbedding_interiorOpensInclusion`).
+* {forward}`ModelWithCorners.instChartedSpaceInterior`: the interior of $`M` as a charted space
+  modelled on $`E`.
 
 ## Main results
 
-* `OpenPartialHomeomorph.interiorExtend_source`, `OpenPartialHomeomorph.interiorExtend_target`,
-  `OpenPartialHomeomorph.coe_interiorExtend_symm_apply`: the source, target and inverse of the
-  chart of the interior given by a chart of `M`.
-* `ModelWithCorners.chartAt_interior`, `ModelWithCorners.coe_chartAt_interior_symm_apply`,
-  `ModelWithCorners.mem_atlas_interior_iff`: the preferred charts, their inverses and the atlas of
-  the interior.
-* `ModelWithCorners.instIsManifoldInterior`: the interior of a `C^n` manifold with corners is a
-  `C^n` manifold modelled on `E`.
-* `ModelWithCorners.contMDiff_subtypeVal_interior`: its inclusion into `M` is `C^n`.
-* `ModelWithCorners.range_subtypeVal_interior`, `ModelWithCorners.compl_range_subtypeVal_interior`:
-  the interior is the complement of the boundary.
-* `ModelWithCorners.isPreconnected_interior_of_finiteDimensional`: the interior of a preconnected
-  `M` is preconnected, with no smoothness assumption, by the topological invariance of the
+* {forward}`OpenPartialHomeomorph.interiorExtend_source`,
+  {forward}`OpenPartialHomeomorph.interiorExtend_target`,
+  {forward}`OpenPartialHomeomorph.coe_interiorExtend_symm_apply`: the source, target and inverse of
+  the chart of the interior given by a chart of $`M`.
+* {forward}`ModelWithCorners.chartAt_interior`,
+  {forward}`ModelWithCorners.coe_chartAt_interior_symm_apply`,
+  {forward}`ModelWithCorners.mem_atlas_interior_iff`: the preferred charts, their inverses and the
+  atlas of the interior.
+* {forward}`ModelWithCorners.instIsManifoldInterior`: the interior of a $`C^n` manifold with corners
+  is a $`C^n` manifold modelled on $`E`.
+* {forward}`ModelWithCorners.contMDiff_subtypeVal_interior`: its inclusion into $`M` is $`C^n`.
+* {forward}`ModelWithCorners.range_subtypeVal_interior`,
+  {forward}`ModelWithCorners.compl_range_subtypeVal_interior`: the interior is the complement of the
   boundary.
-* `ModelWithCorners.connectedSpace_interior`: the interior of a connected `M` is connected.
-* `ModelWithCorners.hasMFDerivWithinAt_subtypeVal_comp_iff`,
-  `ModelWithCorners.hasMFDerivAt_subtypeVal_comp_iff`: a map into the interior has the same
-  derivatives as a map into `M`, since the charts of the interior are those of `M`.
-* `ModelWithCorners.mfderiv_subtypeVal_interior`: the differential of the inclusion is the identity
-  of `E`.
-* `ModelWithCorners.isLocalDiffeomorph_subtypeVal_interior`: the inclusion of the interior is a
-  `C^n` local diffeomorphism.
+* {forward}`ModelWithCorners.isPreconnected_interior_of_finiteDimensional`: the interior of a
+  preconnected $`M` is preconnected, with no smoothness assumption, by the topological invariance of
+  the boundary.
+* {forward}`ModelWithCorners.connectedSpace_interior`: the interior of a connected $`M` is
+  connected.
+* {forward}`ModelWithCorners.hasMFDerivWithinAt_subtypeVal_comp_iff`,
+  {forward}`ModelWithCorners.hasMFDerivAt_subtypeVal_comp_iff`: a map into the interior has the same
+  derivatives as a map into $`M`, since the charts of the interior are those of $`M`.
+* {forward}`ModelWithCorners.mfderiv_subtypeVal_interior`: the differential of the inclusion is the
+  identity of $`E`.
+* {forward}`ModelWithCorners.isLocalDiffeomorph_subtypeVal_interior`: the inclusion of the interior
+  is a $`C^n` local diffeomorphism.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Chapter 1, manifolds with boundary: the interior of a manifold with boundary is an open
   submanifold without boundary.
 -/
@@ -100,24 +114,25 @@ namespace OpenPartialHomeomorph
 
 variable (e : OpenPartialHomeomorph M H) [Nonempty (I.interior M)]
 
-/-- **The chart of the interior given by a chart of `M`.** For a chart `e` of a charted space `M`
-modelled with corners on a finite-dimensional space `E`, the extended chart `x ↦ I (e x)`
-restricted to the interior of `M`, as an open partial homeomorphism to `E`. Its source is the set
-of all interior points of the source of `e` (`OpenPartialHomeomorph.interiorExtend_source`), and
-its target is the open set `I.symm ⁻¹' e.target ∩ interior (range I)`
-(`OpenPartialHomeomorph.interiorExtend_target`). -/
+/-- *The chart of the interior given by a chart of {lean}`M`.* For a chart {lean}`e` of a charted
+space {lean}`M` modelled with corners on a finite-dimensional space {lean}`E`, the extended chart
+$`x \mapsto I(e(x))` restricted to the interior of {lean}`M`, as an open partial homeomorphism to
+{lean}`E`. Its source is the set of all interior points of the source of {lean}`e`
+({forward}`OpenPartialHomeomorph.interiorExtend_source`), and its target is the open set
+{lean}`I.symm ⁻¹' e.target ∩ interior (range I)`
+({forward}`OpenPartialHomeomorph.interiorExtend_target`). -/
 def interiorExtend : OpenPartialHomeomorph (I.interior M) E :=
   ((I.isOpen_interior_of_finiteDimensional M).isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
     Subtype.val).trans (e.trans I.interiorChart)
 
-/-- The chart of the interior given by `e` is the extended chart of `e`. -/
+/-- The chart of the interior given by {lean}`e` is the extended chart of {lean}`e`. -/
 @[simp, mfld_simps]
 theorem interiorExtend_apply (x : I.interior M) : e.interiorExtend I x = I (e x) := by
   simp only [interiorExtend, coe_trans, Function.comp_apply, ModelWithCorners.interiorChart_coe,
     IsOpenEmbedding.toOpenPartialHomeomorph_apply]
 
-/-- The chart of the interior given by `e` is defined at every interior point of the source of
-`e`: every chart reads an interior point in the interior of the range of `I`. -/
+/-- The chart of the interior given by {lean}`e` is defined at every interior point of the source of
+{lean}`e`: every chart reads an interior point in the interior of the range of {lean}`I`. -/
 @[simp, mfld_simps]
 theorem interiorExtend_source : (e.interiorExtend I).source = Subtype.val ⁻¹' e.source := by
   ext x
@@ -126,8 +141,8 @@ theorem interiorExtend_source : (e.interiorExtend I).source = Subtype.val ⁻¹'
     mem_inter_iff, mem_univ, mem_preimage, true_and, and_iff_left_iff_imp]
   exact fun hx ↦ (I.isInteriorPoint_iff_mem_interior_range_of_finiteDimensional hx).1 x.property
 
-/-- The target of the chart of the interior given by `e` is the set of points of the interior of
-the range of `I` whose coordinates lie in the target of `e`. -/
+/-- The target of the chart of the interior given by {lean}`e` is the set of points of the interior
+of the range of {lean}`I` whose coordinates lie in the target of {lean}`e`. -/
 @[simp, mfld_simps]
 theorem interiorExtend_target :
     (e.interiorExtend I).target = I.symm ⁻¹' e.target ∩ interior (range I) := by
@@ -142,8 +157,8 @@ theorem interiorExtend_target :
   refine (I.isInteriorPoint_iff_mem_interior_range_of_finiteDimensional (e.map_target he)).2 ?_
   rwa [e.right_inv he, I.right_inv (interior_subset hv)]
 
-/-- The inverse of the chart of the interior given by `e` is the inverse of the extended chart of
-`e`. -/
+/-- The inverse of the chart of the interior given by {lean}`e` is the inverse of the extended chart
+of {lean}`e`. -/
 theorem coe_interiorExtend_symm_apply {v : E} (hv : v ∈ (e.interiorExtend I).target) :
     ((e.interiorExtend I).symm v : M) = e.symm (I.symm v) := by
   have h := (e.interiorExtend I).right_inv hv
@@ -157,10 +172,10 @@ end OpenPartialHomeomorph
 
 namespace ModelWithCorners
 
-/-- **The interior of a manifold with corners is a manifold without boundary.** The interior of a
-charted space modelled with corners on a finite-dimensional space `E` is a charted space modelled
-on `E`: its charts are the restrictions of the extended charts of `M` to the interior points
-(`OpenPartialHomeomorph.interiorExtend`). -/
+/-- *The interior of a manifold with corners is a manifold without boundary.* The interior of a
+charted space modelled with corners on a finite-dimensional space {lean}`E` is a charted space
+modelled on {lean}`E`: its charts are the restrictions of the extended charts of {lean}`M` to the
+interior points ({name}`OpenPartialHomeomorph.interiorExtend`). -/
 instance instChartedSpaceInterior : ChartedSpace E (I.interior M) where
   atlas := {f | ∃ (_ : Nonempty (I.interior M)) (e : OpenPartialHomeomorph M H),
     e ∈ atlas H M ∧ f = e.interiorExtend I}
@@ -172,37 +187,38 @@ instance instChartedSpaceInterior : ChartedSpace E (I.interior M) where
     simp only [OpenPartialHomeomorph.interiorExtend_source, mem_preimage, mem_chart_source]
   chart_mem_atlas x := ⟨⟨x⟩, _, chart_mem_atlas H _, rfl⟩
 
-/-- The preferred chart of the interior at `x` is the chart of the interior given by the preferred
-chart of `M` at `x`. -/
+/-- The preferred chart of the interior at {lean}`x` is the chart of the interior given by the
+preferred chart of {lean}`M` at {lean}`x`. -/
 theorem chartAt_interior (x : I.interior M) :
     have : Nonempty (I.interior M) := ⟨x⟩
     chartAt E x = (chartAt H (x : M)).interiorExtend I :=
   (rfl)
 
-/-- The preferred chart of the interior at `x` is the extended preferred chart of `M` at `x`. -/
+/-- The preferred chart of the interior at {lean}`x` is the extended preferred chart of {lean}`M` at
+{lean}`x`. -/
 @[simp, mfld_simps]
 theorem chartAt_interior_apply (x y : I.interior M) :
     chartAt E x y = I (chartAt H (x : M) y) := by
   have : Nonempty (I.interior M) := ⟨x⟩
   exact (chartAt H (x : M)).interiorExtend_apply I y
 
-/-- The preferred chart of the interior at `x` is defined at every interior point of the source
-of the preferred chart of `M` at `x`. -/
+/-- The preferred chart of the interior at {lean}`x` is defined at every interior point of the
+source of the preferred chart of {lean}`M` at {lean}`x`. -/
 @[simp, mfld_simps]
 theorem chartAt_interior_source (x : I.interior M) :
     (chartAt E x).source = Subtype.val ⁻¹' (chartAt H (x : M)).source := by
   have : Nonempty (I.interior M) := ⟨x⟩
   rw [chartAt_interior, OpenPartialHomeomorph.interiorExtend_source]
 
-/-- The target of the preferred chart of the interior at `x`. -/
+/-- The target of the preferred chart of the interior at {lean}`x`. -/
 @[simp, mfld_simps]
 theorem chartAt_interior_target (x : I.interior M) :
     (chartAt E x).target = I.symm ⁻¹' (chartAt H (x : M)).target ∩ interior (range I) := by
   have : Nonempty (I.interior M) := ⟨x⟩
   rw [chartAt_interior, OpenPartialHomeomorph.interiorExtend_target]
 
-/-- The inverse of the preferred chart of the interior at `x` is the inverse of the extended
-preferred chart of `M` at `x`. -/
+/-- The inverse of the preferred chart of the interior at {lean}`x` is the inverse of the extended
+preferred chart of {lean}`M` at {lean}`x`. -/
 theorem coe_chartAt_interior_symm_apply (x : I.interior M) {v : E}
     (hv : v ∈ (chartAt E x).target) :
     ((chartAt E x).symm v : M) = (chartAt H (x : M)).symm (I.symm v) := by
@@ -210,15 +226,15 @@ theorem coe_chartAt_interior_symm_apply (x : I.interior M) {v : E}
   exact (chartAt H (x : M)).coe_interiorExtend_symm_apply I hv
 
 /-- The charts of the atlas of the interior are the charts of the interior given by the charts of
-the atlas of `M`. -/
+the atlas of {lean}`M`. -/
 theorem mem_atlas_interior_iff [Nonempty (I.interior M)]
     {f : OpenPartialHomeomorph (I.interior M) E} :
     f ∈ atlas E (I.interior M) ↔ ∃ e ∈ atlas H M, f = e.interiorExtend I :=
   ⟨fun ⟨_, e, he, hf⟩ ↦ ⟨e, he, hf⟩, fun ⟨e, he, hf⟩ ↦ ⟨inferInstance, e, he, hf⟩⟩
 
-/-- **The interior of a `C^n` manifold with corners is a `C^n` manifold**, modelled on the vector
-space `E` with its trivial model with corners. A transition map of the interior is a transition
-map of `M` read on the interior of the range of `I`. -/
+/-- *The interior of a $`C^n` manifold with corners is a $`C^n` manifold*, modelled on the vector
+space {lean}`E` with its trivial model with corners. A transition map of the interior is a
+transition map of {lean}`M` read on the interior of the range of {lean}`I`. -/
 instance instIsManifoldInterior {n : WithTop ℕ∞} [IsManifold I n M] :
     IsManifold 𝓘(𝕜, E) n (I.interior M) := by
   refine isManifold_of_contDiffOn _ _ _ fun f f' hf hf' ↦ ?_
@@ -246,9 +262,9 @@ instance instIsManifoldInterior {n : WithTop ℕ∞} [IsManifold I n M] :
       OpenPartialHomeomorph.interiorExtend_apply]
     rw [OpenPartialHomeomorph.coe_interiorExtend_symm_apply I e (by simpa using And.intro h₁ h₂)]
 
-/-- **The inclusion of the interior is smooth.** For every `n`, the inclusion of the interior of
-`M`, with its charts in `E`, into `M` is `C^n`: read in the preferred charts it is the identity
-of `E` near each point. No smoothness of `M` is needed. -/
+/-- *The inclusion of the interior is smooth.* For every {lean}`n`, the inclusion of the interior of
+{lean}`M`, with its charts in {lean}`E`, into {lean}`M` is $`C^n`: read in the preferred charts it
+is the identity of {lean}`E` near each point. No smoothness of {lean}`M` is needed. -/
 theorem contMDiff_subtypeVal_interior {n : WithTop ℕ∞} :
     ContMDiff 𝓘(𝕜, E) I n (Subtype.val : I.interior M → M) := by
   intro x
@@ -269,18 +285,18 @@ theorem contMDiff_subtypeVal_interior {n : WithTop ℕ∞} :
     I.right_inv (interior_subset hv'.2)]
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The interior of `M` is the complement of its boundary. -/
+/-- The interior of {lean}`M` is the complement of its boundary. -/
 theorem range_subtypeVal_interior :
     range (Subtype.val : I.interior M → M) = (range (Subtype.val : I.boundary M → M))ᶜ := by
   rw [Subtype.range_coe, Subtype.range_coe, compl_boundary]
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The boundary of `M` is the complement of the range of the inclusion of its interior. -/
+/-- The boundary of {lean}`M` is the complement of the range of the inclusion of its interior. -/
 theorem compl_range_subtypeVal_interior :
     (range (Subtype.val : I.interior M → M))ᶜ = I.boundary M := by
   rw [Subtype.range_coe, compl_interior]
 
-/-- **The interior of a preconnected topological manifold with corners is preconnected.** On a
+/-- *The interior of a preconnected topological manifold with corners is preconnected.* On a
 charted space modelled with corners on a finite-dimensional space, no smoothness is needed: every
 chart detects interior points, by the topological invariance of the boundary. -/
 theorem isPreconnected_interior_of_finiteDimensional [PreconnectedSpace M] :
@@ -288,9 +304,9 @@ theorem isPreconnected_interior_of_finiteDimensional [PreconnectedSpace M] :
   isPreconnected_interior_of_chart fun _ _ ↦
     I.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional
 
-/-- **The interior of a connected topological manifold with corners is connected.** It is dense
-(`ModelWithCorners.dense_interior_of_finiteDimensional`), hence nonempty, and preconnected
-(`ModelWithCorners.isPreconnected_interior_of_finiteDimensional`). -/
+/-- *The interior of a connected topological manifold with corners is connected.* It is dense
+({name}`ModelWithCorners.dense_interior_of_finiteDimensional`), hence nonempty, and preconnected
+({name}`ModelWithCorners.isPreconnected_interior_of_finiteDimensional`). -/
 instance connectedSpace_interior [ConnectedSpace M] : ConnectedSpace (I.interior M) :=
   isConnected_iff_connectedSpace.1
     ⟨(I.dense_interior_of_finiteDimensional (M := M)).nonempty,
@@ -303,23 +319,24 @@ section Derivative
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The extended preferred chart of the interior at `x` is the extended preferred chart of `M` at
-`x`, read on the interior. -/
+/-- The extended preferred chart of the interior at {lean}`x` is the extended preferred chart of
+{lean}`M` at {lean}`x`, read on the interior. -/
 theorem extChartAt_interior_apply (x y : I.interior M) :
     extChartAt 𝓘(𝕜, E) x y = extChartAt I (x : M) y := by
   simp only [extChartAt_coe, modelWithCornersSelf_coe, Function.comp_apply, id_eq,
     chartAt_interior_apply]
 
-/-- A map into the interior and its composite with the inclusion into `M` are written alike in
+/-- A map into the interior and its composite with the inclusion into {lean}`M` are written alike in
 the extended preferred charts. -/
 theorem writtenInExtChartAt_subtypeVal_comp (f : N → I.interior M) (x : N) :
     writtenInExtChartAt J I x (Subtype.val ∘ f) = writtenInExtChartAt J 𝓘(𝕜, E) x f := by
   funext v
   simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_interior_apply]
 
-/-- **Derivatives of maps into the interior.** A map `f` into the interior of `M` has derivative
-`f'` within `s` at `x` if and only if its composite with the inclusion into `M` does: the charts of
-the interior are the extended charts of `M`, and both tangent spaces are `E`. -/
+/-- *Derivatives of maps into the interior.* A map {lean}`f` into the interior of {lean}`M` has
+derivative {lean}`f'` within {lean}`s` at {lean}`x` if and only if its composite with the inclusion
+into {lean}`M` does: the charts of the interior are the extended charts of {lean}`M`, and both
+tangent spaces are {lean}`E`. -/
 theorem hasMFDerivWithinAt_subtypeVal_comp_iff {f : N → I.interior M} {s : Set N} {x : N}
     {f' : TangentSpace J x →L[𝕜] E} :
     HasMFDerivWithinAt J I (Subtype.val ∘ f) s x f' ↔ HasMFDerivWithinAt J 𝓘(𝕜, E) f s x f' := by
@@ -329,28 +346,29 @@ theorem hasMFDerivWithinAt_subtypeVal_comp_iff {f : N → I.interior M} {s : Set
   -- `tangentSpaceCastModel 𝓘(𝕜, E)` of the tangent space at `f x` to `E`, both the identity.
   exact Iff.rfl
 
-/-- A map `f` into the interior of `M` has derivative `f'` at `x` if and only if its composite
-with the inclusion into `M` does. -/
+/-- A map {lean}`f` into the interior of {lean}`M` has derivative {lean}`f'` at {lean}`x` if and
+only if its composite with the inclusion into {lean}`M` does. -/
 theorem hasMFDerivAt_subtypeVal_comp_iff {f : N → I.interior M} {x : N}
     {f' : TangentSpace J x →L[𝕜] E} :
     HasMFDerivAt J I (Subtype.val ∘ f) x f' ↔ HasMFDerivAt J 𝓘(𝕜, E) f x f' :=
   hasMFDerivWithinAt_univ.symm.trans ((hasMFDerivWithinAt_subtypeVal_comp_iff I).trans
     hasMFDerivWithinAt_univ)
 
-/-- The inclusion of the interior has the identity of `E` as its derivative. -/
+/-- The inclusion of the interior has the identity of {lean}`E` as its derivative. -/
 theorem hasMFDerivAt_subtypeVal_interior (x : I.interior M) :
     HasMFDerivAt 𝓘(𝕜, E) I (Subtype.val : I.interior M → M) x (ContinuousLinearMap.id 𝕜 E) :=
   (hasMFDerivAt_subtypeVal_comp_iff (f := id)).2 (hasMFDerivAt_id x)
 
-/-- The differential of the inclusion of the interior is the identity of `E`. -/
+/-- The differential of the inclusion of the interior is the identity of {lean}`E`. -/
 @[simp]
 theorem mfderiv_subtypeVal_interior (x : I.interior M) :
     mfderiv 𝓘(𝕜, E) I (Subtype.val : I.interior M → M) x = ContinuousLinearMap.id 𝕜 E :=
   (I.hasMFDerivAt_subtypeVal_interior x).mfderiv
 
-/-- **The inclusion of the interior is a local diffeomorphism.** For a `C^n` manifold with
-corners `M`, the inclusion of its interior, with its charts in `E`, is a `C^n` local
-diffeomorphism: read in the extended preferred charts it is the identity of `E` near each point. -/
+/-- *The inclusion of the interior is a local diffeomorphism.* For a $`C^n` manifold with corners
+{lean}`M`, the inclusion of its interior, with its charts in {lean}`E`, is a $`C^n` local
+diffeomorphism: read in the extended preferred charts it is the identity of {lean}`E` near each
+point. -/
 theorem isLocalDiffeomorph_subtypeVal_interior {n : WithTop ℕ∞} [IsManifold I n M] :
     IsLocalDiffeomorph 𝓘(𝕜, E) I n (Subtype.val : I.interior M → M) := by
   intro x
@@ -369,9 +387,10 @@ end Derivative
 
 /-! ### Interiors of open subsets -/
 
-/-- The inclusion of the interior of an open subset `u` of `M` into the interior of `M`: by
-`ModelWithCorners.interior_open`, the interior of `u` is the preimage of the interior of `M`, and
-the map is `Set.restrictPreimage` of the inclusion `u → M`. -/
+/-- The inclusion of the interior of an open subset {lean}`u` of {lean}`M` into the interior of
+{lean}`M`: by {name}`ModelWithCorners.interior_open`, the interior of {lean}`u` is the preimage of
+the interior of {lean}`M`, and the map is {name}`Set.restrictPreimage` of the inclusion $`u \to M`.
+-/
 def interiorOpensInclusion (u : Opens M) : I.interior u → I.interior M :=
   (I.interior M).restrictPreimage ((↑) : u → M) ∘ Homeomorph.setCongr I.interior_open
 
@@ -382,8 +401,8 @@ theorem coe_interiorOpensInclusion (u : Opens M) (x : I.interior u) :
   (rfl)
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The image of the interior of the open subset `u` in the interior of `M` consists of the
-interior points of `M` that lie in `u`. -/
+/-- The image of the interior of the open subset {lean}`u` in the interior of {lean}`M` consists of
+the interior points of {lean}`M` that lie in {lean}`u`. -/
 @[simp]
 theorem range_interiorOpensInclusion (u : Opens M) :
     range (I.interiorOpensInclusion u) = (↑) ⁻¹' (u : Set M) := by

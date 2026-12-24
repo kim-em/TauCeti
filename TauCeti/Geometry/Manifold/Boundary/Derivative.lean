@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.Boundary.TransitionNormal
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent maps of boundary charts
@@ -18,10 +21,11 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 The boundary inclusion is the coordinate hyperplane parametrization in the preferred charts.
 Its manifold derivative is therefore the actual zero-insertion linear map.
 
-Consequently a vector field `σ` of the boundary manifold is `C^k` as soon as its image `dι ∘ σ`
-under the differential of the inclusion `ι : ∂M → M` is a `C^k` vector field of `M` along `ι`
-(`TauCeti.contMDiffAt_of_mfderiv_subtypeVal_boundary`): in the preferred charts the coordinates of
-`σ` are those of `dι ∘ σ` with the normal coordinate deleted.
+Consequently a vector field $`\sigma` of the boundary manifold is $`C^k` as soon as its image
+$`d\iota \circ \sigma` under the differential of the inclusion $`\iota : \partial M \to M` is a
+$`C^k` vector field of $`M` along $`\iota`
+({forward}`TauCeti.contMDiffAt_of_mfderiv_subtypeVal_boundary`): in the preferred charts the
+coordinates of $`\sigma` are those of $`d\iota \circ \sigma` with the normal coordinate deleted.
 -/
 
 public section
@@ -186,9 +190,9 @@ theorem tangentCoordChange_mfderiv_subtypeVal_apply_zero {α : M}
   rw [mfderiv_subtypeVal_boundary]
   exact (h _).trans (mul_eq_zero_of_right a (euclideanHalfSpaceBoundaryParam_apply_zero w))
 
-/-- **Vector fields of the boundary are as regular as their images in `M`.** A vector field `σ` of
-the boundary manifold is `C^k` at `q₀` if `q ↦ dι_q (σ q)` is `C^k` at `q₀` as a vector field of
-`M` along the boundary inclusion `ι`. -/
+/-- *Vector fields of the boundary are as regular as their images in {lean}`M`.* A vector field
+{lean}`σ` of the boundary manifold is $`C^k` at {lean}`q₀` if $`q \mapsto d\iota_q(\sigma(q))` is
+$`C^k` at {lean}`q₀` as a vector field of {lean}`M` along the boundary inclusion $`\iota`. -/
 theorem contMDiffAt_of_mfderiv_subtypeVal_boundary {k : ℕ∞ω}
     {σ : (q : (𝓡∂ (n + 1)).boundary M) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) q}
     {q₀ : (𝓡∂ (n + 1)).boundary M}
@@ -231,8 +235,8 @@ theorem exists_pos_det_tangentCoordChange_boundary {α β x : (𝓡∂ (n + 1)).
   rw [tangentCoordChange_boundary hα hβ]
   exact ContinuousLinearMap.det_eq_normal_mul_boundary _ hA
 
-/-- The boundary inclusion differential sends the standard boundary chart frame at `α` to the last
-`n` ambient standard frame vectors. -/
+/-- The boundary inclusion differential sends the standard boundary chart frame at {lean}`α` to the
+last {lean}`n` ambient standard frame vectors. -/
 theorem mfderiv_subtypeVal_boundary_basisAt_stdBasis
     (α q : (𝓡∂ (n + 1)).boundary M)
     (hq : q ∈ (extChartAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) α).source)

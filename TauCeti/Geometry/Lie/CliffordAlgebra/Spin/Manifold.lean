@@ -8,21 +8,25 @@ module
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Projection
 public import TauCeti.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Manifold.Instances.Comap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native compact Spin group as a Lie group
 
-The compact Spin group already has an embedded Lie-group realization in Clifford units.
-Here its charts are pulled back to the original Clifford subtype along
-`realCliffordSpinContinuousMulEquivUnitsRange`. This keeps the original topology and group
-operations and lets constructions on native Spin quotients use the embedded smooth structure.
+The compact Spin group already has an embedded Lie-group realization in Clifford units. Here its
+charts are pulled back to the original Clifford subtype along
+{forward_lean (ns := TauCeti.CliffordAlgebra)}`realCliffordSpinContinuousMulEquivUnitsRange`. This
+keeps the original topology and group operations and lets constructions on native Spin quotients use
+the embedded smooth structure.
 
 The comparison is a diffeomorphism, not just an abstract group isomorphism; multiplication
 and inversion on the native carrier are smooth.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section

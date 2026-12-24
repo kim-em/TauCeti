@@ -12,33 +12,36 @@ import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie-group atlases transported from closed subgroups
 
-By the closed-subgroup theorem, a closed subgroup `K` of a finite-dimensional real Lie group `G`
+By the closed-subgroup theorem, a closed subgroup $`K` of a finite-dimensional real Lie group $`G`
 is an embedded Lie subgroup modelled on its Lie algebra. Many concrete groups, such as the unitary
-elements of a normed star algebra or the special unitary matrices, are not literally subgroups of
-a Lie group but are identified with one by a topological group isomorphism `e : M ≃ₜ* K`. This
-file pulls the closed-subgroup structure of `K` back along `e`, so that `M` becomes a smooth real
-Lie group for its own topology, and the composite of `e` with the inclusion `K → G` is a smooth
-immersion.
+elements of a normed star algebra or the special unitary matrices, are not literally subgroups of a
+Lie group but are identified with one by a topological group isomorphism $`e : M \simeq_{t*} K`.
+This file pulls the closed-subgroup structure of $`K` back along $`e`, so that $`M` becomes a smooth
+real Lie group for its own topology, and the composite of $`e` with the inclusion $`K \to G` is a
+smooth immersion.
 
-When `G` is the group of units of a finite-dimensional real normed algebra `R`, composing further
-with the inclusion `Rˣ → R`, which is the chart of the units at `1`, keeps the immersion.
+When $`G` is the group of units of a finite-dimensional real normed algebra $`R`, composing further
+with the inclusion $`R^x \to R`, which is the chart of the units at $`1`, keeps the immersion.
 
 ## Main declarations
 
-* `TauCeti.Lie.IsLieGroupAtlas`: an atlas making a group a smooth real Lie group, together with a
-  smooth immersion into a manifold.
-* `TauCeti.Lie.exists_isLieGroupAtlas_of_isClosed`: the atlas transported from a closed subgroup
-  along a topological group isomorphism.
-* `TauCeti.Lie.exists_isLieGroupAtlas_units_of_isClosed`: the transported atlas for a closed
-  subgroup of the units of a normed algebra, with an immersion into the algebra.
+* {forward}`TauCeti.Lie.IsLieGroupAtlas`: an atlas making a group a smooth real Lie group, together
+  with a smooth immersion into a manifold.
+* {forward}`TauCeti.Lie.exists_isLieGroupAtlas_of_isClosed`: the atlas transported from a closed
+  subgroup along a topological group isomorphism.
+* {forward}`TauCeti.Lie.exists_isLieGroupAtlas_units_of_isClosed`: the transported atlas for a
+  closed subgroup of the units of a normed algebra, with an immersion into the algebra.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 20.12 (closed subgroups) and Proposition 7.11 (embedded Lie subgroups).
 -/
 
@@ -52,8 +55,8 @@ namespace TauCeti.Lie
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- An atlas `c` on a group `M`, modelled on the real normed space `E'`, making `M` a smooth real
-Lie group for which `ι : M → N` is smooth and an immersion. -/
+/-- An atlas {lean}`c` on a group {lean}`M`, modelled on the real normed space {lean}`E'`, making
+{lean}`M` a smooth real Lie group for which $`\iota : M \to N` is smooth and an immersion. -/
 structure IsLieGroupAtlas {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
@@ -61,9 +64,9 @@ structure IsLieGroupAtlas {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedSpace ℝ E'] (ι : M → N) (c : ChartedSpace E' M) : Prop where
   /-- The atlas is a smooth real manifold structure. -/
   isManifold : let _ := c; IsManifold 𝓘(ℝ, E') ∞ M
-  /-- The map `ι` is smooth. -/
+  /-- The map {lean}`ι` is smooth. -/
   contMDiff : let _ := c; ContMDiff 𝓘(ℝ, E') I ∞ ι
-  /-- The map `ι` is an immersion. -/
+  /-- The map {lean}`ι` is an immersion. -/
   isImmersion : let _ := c; Manifold.IsImmersion 𝓘(ℝ, E') I ∞ ι
   /-- Multiplication and inversion are smooth. -/
   lieGroup : let _ := c; LieGroup 𝓘(ℝ, E') ∞ M
@@ -73,10 +76,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] [T2Space G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   {M : Type*} [TopologicalSpace M] [Group M]
 
-/-- **Transport of the closed-subgroup structure.** If a topological group `M` is isomorphic to a
-closed subgroup `K` of a finite-dimensional real Lie group `G`, then `M` has a smooth real
-Lie-group atlas, modelled on the Lie algebra of `K`, for which the composite `ι` of the isomorphism
-with the inclusion `K → G` is a smooth immersion. -/
+/-- *Transport of the closed-subgroup structure.* If a topological group {lean}`M` is isomorphic to
+a closed subgroup {lean}`K` of a finite-dimensional real Lie group {lean}`G`, then {lean}`M` has a
+smooth real Lie-group atlas, modelled on the Lie algebra of {lean}`K`, for which the composite
+{lean}`ι` of the isomorphism with the inclusion $`K \to G` is a smooth immersion. -/
 theorem exists_isLieGroupAtlas_of_isClosed {K : Subgroup G} (hK : IsClosed (K : Set G))
     (e : M ≃ₜ* K) {ι : M → G} (hι : ∀ x, ((e x : K) : G) = ι x) :
     ∃ c : ChartedSpace (lieSubalgebraOfSubgroup (I := I) K).toSubmodule M,
@@ -105,11 +108,11 @@ theorem exists_isLieGroupAtlas_of_isClosed {K : Subgroup G} (hK : IsClosed (K : 
         d.isSmoothEmbedding_subtypeVal.isImmersion).congr hφ
       lieGroup := e.lieGroup_pullbackChartedSpace }⟩
 
-/-- **Transport of the closed-subgroup structure, for the units of a normed algebra.** If a
-topological group `M` is isomorphic to a closed subgroup `K` of the units of a finite-dimensional
-real normed algebra `R`, then `M` has a smooth real Lie-group atlas, modelled on the Lie algebra
-of `K`, for which the composite `ι : M → R` of the isomorphism with the inclusion `K → R` is a
-smooth immersion. -/
+/-- *Transport of the closed-subgroup structure, for the units of a normed algebra.* If a
+topological group {lean}`M` is isomorphic to a closed subgroup {lean}`K` of the units of a
+finite-dimensional real normed algebra {lean}`R`, then {lean}`M` has a smooth real Lie-group atlas,
+modelled on the Lie algebra of {lean}`K`, for which the composite $`\iota : M \to R` of the
+isomorphism with the inclusion $`K \to R` is a smooth immersion. -/
 theorem exists_isLieGroupAtlas_units_of_isClosed {R : Type*} [NormedRing R] [NormedAlgebra ℝ R]
     [FiniteDimensional ℝ R] {K : Subgroup Rˣ} (hK : IsClosed (K : Set Rˣ)) (e : M ≃ₜ* K)
     {ι : M → R} (hι : ∀ x, (((e x : K) : Rˣ) : R) = ι x) :

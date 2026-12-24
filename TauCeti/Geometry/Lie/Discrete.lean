@@ -8,25 +8,28 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.GroupLieAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete groups as zero-dimensional Lie groups
 
-A discrete space `G` is a manifold over a model space `E` with a single point, with the constant
-charts `ChartedSpace.ofDiscreteTopology` (`IsManifold.of_discreteTopology`). For a discrete group
-this makes `G` a Lie group of dimension zero
-(`TauCeti.lieGroup_of_discreteTopology`): every map out of a discrete space, in particular the
-multiplication `G × G → G` and the inversion, is smooth. The Lie algebra of such a group is the
-tangent space `E` at the identity, the zero space
-(`TauCeti.subsingleton_groupLieAlgebra_of_discreteTopology`).
+A discrete space $`G` is a manifold over a model space $`E` with a single point, with the constant
+charts {name}`ChartedSpace.ofDiscreteTopology` ({name}`IsManifold.of_discreteTopology`). For a
+discrete group this makes $`G` a Lie group of dimension zero
+({forward}`TauCeti.lieGroup_of_discreteTopology`): every map out of a discrete space, in particular
+the multiplication $`G \times G \to G` and the inversion, is smooth. The Lie algebra of such a group
+is the tangent space $`E` at the identity, the zero space
+({forward}`TauCeti.subsingleton_groupLieAlgebra_of_discreteTopology`).
 
-An action of a discrete group on a manifold `M` is smooth as soon as every element acts by a smooth
-map (`TauCeti.contMDiffSMul_of_discreteTopology`): near a pair `(g, x)` the action map agrees with
-`(h, y) ↦ g • y`, since `{g}` is open in `G`. So the finite groups acting by diffeomorphisms, such
-as a reflection of a vector space, are smooth actions of zero-dimensional Lie groups, to which the
-theory of Lie group actions and moment maps applies with zero Lie algebra.
+An action of a discrete group on a manifold $`M` is smooth as soon as every element acts by a smooth
+map ({forward}`TauCeti.contMDiffSMul_of_discreteTopology`): near a pair $`(g, x)` the action map
+agrees with $`(h, y) \mapsto g \cdot y`, since $`\{g\}` is open in $`G`. So the finite groups acting
+by diffeomorphisms, such as a reflection of a vector space, are smooth actions of zero-dimensional
+Lie groups, to which the theory of Lie group actions and moment maps applies with zero Lie algebra.
 
-The charted space structure `ChartedSpace.ofDiscreteTopology` is a definition rather than an
+The charted space structure {name}`ChartedSpace.ofDiscreteTopology` is a definition rather than an
 instance in Mathlib, so the statements of this file are made with it as a local instance.
 -/
 
@@ -43,15 +46,16 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {G : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
 
 variable (𝕜 E n G) in
-/-- **A discrete group is a Lie group of dimension zero**, modelled on a space `E` with a single
-point through the constant charts `ChartedSpace.ofDiscreteTopology`. -/
+/-- *A discrete group is a Lie group of dimension zero*, modelled on a space {lean}`E` with a single
+point through the constant charts {name}`ChartedSpace.ofDiscreteTopology`. -/
 theorem lieGroup_of_discreteTopology : LieGroup 𝓘(𝕜, E) n G where
   toIsManifold := IsManifold.of_discreteTopology n
   contMDiff_mul := contMDiff_of_discreteTopology
   contMDiff_inv := contMDiff_of_discreteTopology
 
-/-- **The Lie algebra of a discrete group is zero**: it is the tangent space at the identity for
-the constant charts `ChartedSpace.ofDiscreteTopology`, which is the one-point model space `E`. -/
+/-- *The Lie algebra of a discrete group is zero*: it is the tangent space at the identity for the
+constant charts {name}`ChartedSpace.ofDiscreteTopology`, which is the one-point model space
+{lean}`E`. -/
 theorem subsingleton_groupLieAlgebra_of_discreteTopology :
     Subsingleton (GroupLieAlgebra 𝓘(𝕜, E) G) :=
   inferInstanceAs (Subsingleton E)
@@ -60,9 +64,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [Topologi
   {I' : ModelWithCorners 𝕜 E' H'} {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
   [MulAction G M]
 
-/-- **Actions of discrete groups by smooth maps are smooth.** If every element of a discrete group
-`G` acts on `M` by a `C^n` map, then the action map `G × M → M` is `C^n`, for the constant charts
-of `G` over a space `E` with a single point. -/
+/-- *Actions of discrete groups by smooth maps are smooth.* If every element of a discrete group
+{lean}`G` acts on {lean}`M` by a $`C^n` map, then the action map $`G \times M \to M` is $`C^n`, for
+the constant charts of {lean}`G` over a space {lean}`E` with a single point. -/
 theorem contMDiffSMul_of_discreteTopology [ContMDiffConstSMul I' n G M] :
     ContMDiffSMul 𝓘(𝕜, E) I' n G M := by
   refine ⟨fun p ↦ ?_⟩

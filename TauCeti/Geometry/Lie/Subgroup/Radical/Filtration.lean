@@ -14,16 +14,18 @@ import Mathlib.Algebra.Lie.Engel
 import TauCeti.LinearAlgebra.FiniteDimensional.Stabilizer
 import Mathlib.Algebra.Ring.Action.ConjAct
 
+set_option doc.verso true
+
 /-!
 # Invariant filtration for the bracket with the solvable radical
 
-Let `I = [𝔥, rad 𝔥]`. We use the upper central series of the defining
-module for `I`. The whole subgroup preserves the filtration. Engel's
-theorem shows that it reaches the full space.
+Let $`I = [\mathfrak{h}, \operatorname{rad} \mathfrak{h}]`. We use the upper central series of the
+defining module for $`I`. The whole subgroup preserves the filtration. Engel's theorem shows that it
+reaches the full space.
 
 ## References
 
-* Dave Witte Morris, *Ratner’s Theorems on Unipotent Flows*,
+* Dave Witte Morris, _Ratner’s Theorems on Unipotent Flows_,
   [§4.9](https://arxiv.org/pdf/math/0310402#page=159), Theorem 4.9.17, on triangular form.
 -/
 
@@ -40,7 +42,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {H : Subgroup (GeneralLinear
   {g : GeneralLinearGroup ι ℝ} {v : ι → ℝ} {k : ℕ}
 
 /-- The upper central series of the defining module for the bracket
-of the Lie algebra of `H` with its solvable radical. -/
+of the Lie algebra of {lean}`H` with its solvable radical. -/
 noncomputable def ucsLinearLieSubalgebraBracketRadical
     (H : Subgroup (GeneralLinearGroup ι ℝ)) (k : ℕ) :
     Submodule ℝ (ι → ℝ) :=

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Smooth
 public import TauCeti.Geometry.Manifold.Boundary.Sigma
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Sigma
 
+set_option doc.verso true
+
 /-!
 # Collars of disjoint unions
 

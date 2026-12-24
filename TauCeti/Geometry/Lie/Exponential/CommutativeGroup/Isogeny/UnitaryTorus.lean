@@ -8,26 +8,33 @@ module
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Isogeny
 public import TauCeti.Geometry.Lie.Subgroup.Kernel
 public import TauCeti.Analysis.Matrix.UnitaryGroup.CentralIsogeny
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Period lattices under the central isogeny of the torus of `U(2)`
+# Period lattices under the central isogeny of the torus of $`U(2)`
 
-The diagonal torus `T ≅ S¹ × S¹` of `U(2)` receives the central isogeny `Z × T_ss → T`,
-`(a, b) ↦ (a b, a b⁻¹)` (`TauCeti.unitaryTorusCentralIsogeny`), from the product of the identity
-component `Z = {diag(a, a)}` of the centre and the torus `T_ss = {diag(b, b⁻¹)}` of `SU(2)`. Its
-kernel `{(1, 1), (-1, -1)}` has two elements, so by
-`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice` the real splitting `𝔱 = 𝔷 ⊕ 𝔱_ss` of the
-Lie algebra does not split the period lattice of `T` integrally: `Λ_ℤ(Z) ⊕ Λ_ℤ(T_ss)` has index
-two in `Λ_ℤ(T)`.
+The diagonal torus $`T \cong S^1 \times S^1` of $`U(2)` receives the central isogeny
+$`Z \times T_{ss} \to T`, $`(a, b) \mapsto (a b, a b^{-1})`
+({name}`TauCeti.unitaryTorusCentralIsogeny`), from the product of the identity component
+$`Z = \{\operatorname{diag}(a, a)\}` of the centre and the torus
+$`T_{ss} = \{\operatorname{diag}(b, b^{-1})\}` of $`\operatorname{SU}(2)`. Its kernel
+$`\{(1, 1), (-1, -1)\}` has two elements, so by
+{name}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice` the real splitting
+$`\mathfrak{t} = \mathfrak{z} \oplus \mathfrak{t}_{ss}` of the Lie algebra does not split the period
+lattice of $`T` integrally: $`\Lambda_{\mathbb{Z}}(Z) \oplus \Lambda_{\mathbb{Z}}(T_{ss})` has index
+two in $`\Lambda_{\mathbb{Z}}(T)`.
 
 ## Main results
 
-* `TauCeti.relIndex_map_lieMap_unitaryTorusCentralIsogeny_periodLattice`: the period lattice of
-  the source of the central isogeny of the torus of `U(2)` has index two in that of its target.
+* {forward}`TauCeti.relIndex_map_lieMap_unitaryTorusCentralIsogeny_periodLattice`: the period
+  lattice of the source of the central isogeny of the torus of $`U(2)` has index two in that of its
+  target.
 
 ## References
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
 -/
 
 public section
@@ -38,10 +45,10 @@ namespace TauCeti
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The period lattices of the central isogeny of the torus of `U(2)`.** The period lattice
-`Λ_ℤ(Z) ⊕ Λ_ℤ(T_ss)` of `Z × T_ss` has index two in the period lattice of the diagonal torus `T`
-of `U(2)`: the splitting of the Lie algebra into its central and semisimple parts does not split
-the period lattice integrally. -/
+/-- *The period lattices of the central isogeny of the torus of $`U(2)`.* The period lattice
+$`\Lambda_{\mathbb{Z}}(Z) \oplus \Lambda_{\mathbb{Z}}(T_{ss})` of $`Z \times T_{ss}` has index two
+in the period lattice of the diagonal torus $`T` of $`U(2)`: the splitting of the Lie algebra into
+its central and semisimple parts does not split the period lattice integrally. -/
 theorem relIndex_map_lieMap_unitaryTorusCentralIsogeny_periodLattice :
     ((periodLattice ((𝓡 1).prod (𝓡 1)) (Circle × Circle)).map
         (unitaryTorusCentralIsogeny.lieMap (I := (𝓡 1).prod (𝓡 1))

@@ -9,14 +9,16 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.VectorBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Collar
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Global sections with prescribed collar values
 
 A smooth section along a compact boundary is transported by the chosen
-`SmoothCollar.BundleComparison` and extended globally. The extension agrees with this
-transport at every depth below one positive number and preserves nonvanishing there.
-For a prescribed section along a seam in a boundaryless manifold, see
-`IsLocalDiffeomorph.exists_contMDiffSection_extension_from_seam`.
+{name (full := TauCeti.SmoothCollar.BundleComparison)}`SmoothCollar.BundleComparison` and extended
+globally. The extension agrees with this transport at every depth below one positive number and
+preserves nonvanishing there. For a prescribed section along a seam in a boundaryless manifold, see
+{name}`IsLocalDiffeomorph.exists_contMDiffSection_extension_from_seam`.
 -/
 
 public section

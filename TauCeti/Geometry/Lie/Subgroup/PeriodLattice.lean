@@ -10,72 +10,84 @@ public import TauCeti.Geometry.Lie.Subgroup.Comap
 public import Mathlib.GroupTheory.Index
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.Subgroup.Commutative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period lattices of commutative subgroups and their index under isogenies
 
-Let `K` be a commutative subgroup of a finite-dimensional real Lie group `G`, such as a maximal
-torus, with Lie algebra `𝔨 ⊆ 𝔤` (`TauCeti.Lie.lieSubalgebraOfSubgroup`). Elements of `𝔨` bracket to
-zero, so the exponential of `G` is additive on `𝔨`
-(`TauCeti.Lie.lieExpAddMonoidHomOfSubgroup`), and the **period lattice** of `K`,
+Let $`K` be a commutative subgroup of a finite-dimensional real Lie group $`G`, such as a maximal
+torus, with Lie algebra $`\mathfrak{k} \subseteq \mathfrak{g}`
+({name}`TauCeti.Lie.lieSubalgebraOfSubgroup`). Elements of $`\mathfrak{k}` bracket to zero, so the
+exponential of $`G` is additive on $`\mathfrak{k}`
+({forward}`TauCeti.Lie.lieExpAddMonoidHomOfSubgroup`), and the *period lattice* of $`K`,
 
-`Λ_ℤ(K) = {X ∈ 𝔨 | exp(2π X) = 1} = (2π)⁻¹ (ker(exp) ∩ 𝔨)`
+$`\Lambda_{\mathbb{Z}}(K) = \{X \in \mathfrak{k} \mid \exp(2\pi X) = 1\} = (2\pi)^{-1} (\ker(\exp) \cap \mathfrak{k})`
 
-(`TauCeti.Lie.periodLatticeOfSubgroup`), is an additive subgroup of `𝔨`. This is the lattice of
-integral cocharacters with which coroots and weights of a torus of a nonabelian group are
-compared, read inside the Lie algebra of the ambient group. When `G` itself is commutative it is
-the part of the period lattice `TauCeti.periodLattice` of `G` lying in `𝔨`
-(`TauCeti.Lie.map_subtype_periodLatticeOfSubgroup`).
+({forward}`TauCeti.Lie.periodLatticeOfSubgroup`), is an additive subgroup of $`\mathfrak{k}`. This
+is the lattice of integral cocharacters with which coroots and weights of a torus of a nonabelian
+group are compared, read inside the Lie algebra of the ambient group. When $`G` itself is
+commutative it is the part of the period lattice {name}`TauCeti.periodLattice` of $`G` lying in
+$`\mathfrak{k}` ({forward}`TauCeti.Lie.map_subtype_periodLatticeOfSubgroup`).
 
-Now let `f : G → G'` be a smooth homomorphism whose Lie map `df` is bijective, for instance the
-quotient map of a compact connected group by a finite central subgroup, such as `SU(2) → SO(3)`
-or `U(n) → U(n) / μ_k`. Let `T' ≤ G'` be a closed subgroup and `T = f⁻¹(T')` its preimage, both
-commutative. The Lie map restricts to a linear isomorphism `e : 𝔱 ≃ 𝔱'`
-(`TauCeti.Lie.lieSubalgebraOfSubgroupComapEquiv`), with `exp(e X) = f(exp X)`, so `e` carries
-`Λ_ℤ(T)` into `Λ_ℤ(T')`
-(`TauCeti.Lie.map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_le`).
-When `T` is connected the image has index the order of the kernel of `f`:
+Now let $`f : G \to G'` be a smooth homomorphism whose Lie map $`df` is bijective, for instance the
+quotient map of a compact connected group by a finite central subgroup, such as
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)` or $`U(n) \to U(n) / \mu_k`. Let $`T' \le G'` be a
+closed subgroup and $`T = f^{-1}(T')` its preimage, both commutative. The Lie map restricts to a
+linear isomorphism $`e : \mathfrak{t} \simeq \mathfrak{t}'`
+({name}`TauCeti.Lie.lieSubalgebraOfSubgroupComapEquiv`), with $`\exp(e(X)) = f(\exp(X))`, so $`e`
+carries $`\Lambda_{\mathbb{Z}}(T)` into $`\Lambda_{\mathbb{Z}}(T')`
+({forward}`TauCeti.Lie.map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_le`). When $`T`
+is connected the image has index the order of the kernel of $`f`:
 
-`[Λ_ℤ(T') : e(Λ_ℤ(T))] = |ker f|`
+$`[\Lambda_{\mathbb{Z}}(T') : e(\Lambda_{\mathbb{Z}}(T))] = |\ker f|`
 
-(`TauCeti.Lie.relIndex_map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup`). Indeed
-`Y ↦ exp(2π e⁻¹ Y)` is a homomorphism `Λ_ℤ(T') → ker f`, since `f(exp(2π e⁻¹ Y)) = exp(2π Y) = 1`;
-its kernel is `e(Λ_ℤ(T))` by definition; and it is onto, because `ker f ⊆ T` and every element of
-the closed connected commutative group `T` is `exp X` for some `X ∈ 𝔱`
-(`TauCeti.Lie.image_lieExp_lieSubalgebraOfSubgroup_of_isPreconnected`), so that `exp X ∈ ker f`
-is the image of `(2π)⁻¹ e X ∈ Λ_ℤ(T')`. In particular `e` maps `Λ_ℤ(T)` onto `Λ_ℤ(T')` exactly
-when `f` is injective
-(`TauCeti.Lie.map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_eq_iff`).
+({forward}`TauCeti.Lie.relIndex_map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup`).
+Indeed $`Y \mapsto \exp(2\pi e^{-1} Y)` is a homomorphism $`\Lambda_{\mathbb{Z}}(T') \to \ker f`,
+since $`f(\exp(2\pi e^{-1} Y)) = \exp(2\pi Y) = 1`; its kernel is $`e(\Lambda_{\mathbb{Z}}(T))` by
+definition; and it is onto, because $`\ker f \subseteq T` and every element of the closed connected
+commutative group $`T` is $`\exp X` for some $`X \in \mathfrak{t}`
+({name}`TauCeti.Lie.image_lieExp_lieSubalgebraOfSubgroup_of_isPreconnected`), so that
+$`\exp X \in \ker f` is the image of $`(2\pi)^{-1} e X \in \Lambda_{\mathbb{Z}}(T')`. In particular
+$`e` maps $`\Lambda_{\mathbb{Z}}(T)` onto $`\Lambda_{\mathbb{Z}}(T')` exactly when $`f` is injective
+({forward}`TauCeti.Lie.map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_eq_iff`).
 
-For `SU(2) → SO(3)`, the diagonal torus `T` of `SU(2)`, with Lie algebra spanned by
-`H = diag(i, -i)`, and its image `T'` in `SO(3)`, the lattice `Λ_ℤ(T)` is `ℤ H`, while
-`exp(2π · H / 2) = -1` maps to `1`, so `Λ_ℤ(T') = ℤ e(H / 2)`, of index `2 = |{±1}|`.
-Connectedness of `T` cannot be dropped: for the projection `ℝ × ℤ/2 → ℝ` and `T' = ℝ`, both period
-lattices are zero while the kernel has order two. This is the comparison of the integral
-cocharacter lattices of a torus and of its image under a central isogeny, the commutative-group
-form of which is `ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`.
+For $`\operatorname{SU}(2) \to \operatorname{SO}(3)`, the diagonal torus $`T` of
+$`\operatorname{SU}(2)`, with Lie algebra spanned by $`H = \operatorname{diag}(i, -i)`, and its
+image $`T'` in $`\operatorname{SO}(3)`, the lattice $`\Lambda_{\mathbb{Z}}(T)` is $`\mathbb{Z} H`,
+while $`\exp(2\pi \cdot H / 2) = -1` maps to $`1`, so
+$`\Lambda_{\mathbb{Z}}(T') = \mathbb{Z} e(H / 2)`, of index $`2 = |\{\pm 1\}|`. Connectedness of
+$`T` cannot be dropped: for the projection $`\mathbb{R} \times \mathbb{Z}/2 \to \mathbb{R}` and
+$`T' = \mathbb{R}`, both period lattices are zero while the kernel has order two. This is the
+comparison of the integral cocharacter lattices of a torus and of its image under a central isogeny,
+the commutative-group form of which is
+{name (scope := "TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Isogeny")}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`.
 
 ## Main definitions
 
-* `TauCeti.Lie.lieExpAddMonoidHomOfSubgroup K`: the exponential on the Lie algebra of a
-  commutative subgroup `K`, as a homomorphism to `G` written additively.
-* `TauCeti.Lie.periodLatticeOfSubgroup K`: the period lattice `(2π)⁻¹ (ker(exp) ∩ 𝔨)` of `K`.
+* {forward}`TauCeti.Lie.lieExpAddMonoidHomOfSubgroup` $`K`: the exponential on the Lie algebra of a
+  commutative subgroup $`K`, as a homomorphism to $`G` written additively.
+* {forward}`TauCeti.Lie.periodLatticeOfSubgroup` $`K`: the period lattice
+  $`(2\pi)^{-1} (\ker(\exp) \cap \mathfrak{k})` of $`K`.
 
 ## Main results
 
-* `TauCeti.Lie.mem_periodLatticeOfSubgroup`: `X ∈ Λ_ℤ(K) ↔ exp(2π X) = 1`.
-* `TauCeti.Lie.map_subtype_periodLatticeOfSubgroup`: for commutative `G`, `Λ_ℤ(K) = Λ_ℤ(G) ∩ 𝔨`.
-* `TauCeti.Lie.relIndex_map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup`: for a
-  homomorphism with bijective Lie map and a connected preimage `T = f⁻¹(T')`,
-  `[Λ_ℤ(T') : e(Λ_ℤ(T))] = |ker f|`.
-* `TauCeti.Lie.map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_eq_iff`:
-  `e(Λ_ℤ(T)) = Λ_ℤ(T')` exactly when `f` is injective.
+* {forward}`TauCeti.Lie.mem_periodLatticeOfSubgroup`:
+  $`X \in \Lambda_{\mathbb{Z}}(K) \leftrightarrow \exp(2\pi X) = 1`.
+* {forward}`TauCeti.Lie.map_subtype_periodLatticeOfSubgroup`: for commutative $`G`,
+  $`\Lambda_{\mathbb{Z}}(K) = \Lambda_{\mathbb{Z}}(G) \cap \mathfrak{k}`.
+* {forward}`TauCeti.Lie.relIndex_map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup`: for
+  a homomorphism with bijective Lie map and a connected preimage $`T = f^{-1}(T')`,
+  $`[\Lambda_{\mathbb{Z}}(T') : e(\Lambda_{\mathbb{Z}}(T))] = |\ker f|`.
+* {forward}`TauCeti.Lie.map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_eq_iff`:
+  $`e(\Lambda_{\mathbb{Z}}(T)) = \Lambda_{\mathbb{Z}}(T')` exactly when $`f` is injective.
 
 ## References
 
-* B. Conrad and C. Landesman, *Compact Lie Groups*, Appendix Q (central isogenies) and
+* B. Conrad and C. Landesman, _Compact Lie Groups_, Appendix Q (central isogenies) and
   Appendix R, §§ R.1–R.2 (integral lattices of tori, roots and coroots).
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter I, § 3, and Chapter V, § 7.
 -/
 
@@ -102,9 +114,9 @@ section Lattice
 
 variable (K : Subgroup G) [IsMulCommutative K]
 
-/-- The exponential of `G` on the Lie algebra `𝔨` of a commutative subgroup `K`, as a homomorphism
-from the additive group of `𝔨` to `G` written additively: elements of `𝔨` bracket to zero, so
-`exp(X + Y) = exp X * exp Y`. -/
+/-- The exponential of {lean}`G` on the Lie algebra $`\mathfrak{k}` of a commutative subgroup
+{lean}`K`, as a homomorphism from the additive group of $`\mathfrak{k}` to {lean}`G` written
+additively: elements of $`\mathfrak{k}` bracket to zero, so $`\exp(X + Y) = \exp X \cdot \exp Y`. -/
 def lieExpAddMonoidHomOfSubgroup :
     (lieSubalgebraOfSubgroup (I := I) K).toSubmodule →+ Additive G where
   toFun X := Additive.ofMul (lieExp (I := I) (X : LeftInvariantDerivation I G))
@@ -119,15 +131,16 @@ theorem lieExpAddMonoidHomOfSubgroup_apply (X : (lieSubalgebraOfSubgroup (I := I
       Additive.ofMul (lieExp (I := I) (X : LeftInvariantDerivation I G)) :=
   (rfl)
 
-/-- The **period lattice** `Λ_ℤ(K) = (2π)⁻¹ (ker(exp) ∩ 𝔨)` of a commutative subgroup `K`: the
-elements `X` of its Lie algebra `𝔨` with `exp(2π X) = 1`. -/
+/-- The *period lattice* $`\Lambda_{\mathbb{Z}}(K) = (2\pi)^{-1} (\ker(\exp) \cap \mathfrak{k})` of
+a commutative subgroup {lean}`K`: the elements $`X` of its Lie algebra $`\mathfrak{k}` with
+$`\exp(2\pi X) = 1`. -/
 def periodLatticeOfSubgroup : AddSubgroup (lieSubalgebraOfSubgroup (I := I) K).toSubmodule :=
   (lieExpAddMonoidHomOfSubgroup K).ker.comap
     (DistribSMul.toAddMonoidHom (lieSubalgebraOfSubgroup (I := I) K).toSubmodule (2 * π))
 
 variable {K} in
-/-- Membership in the period lattice of a commutative subgroup: `X ∈ Λ_ℤ(K)` exactly when
-`exp(2π X) = 1`. -/
+/-- Membership in the period lattice of a commutative subgroup: $`X \in \Lambda_{\mathbb{Z}}(K)`
+exactly when $`\exp(2\pi X) = 1`. -/
 @[simp]
 theorem mem_periodLatticeOfSubgroup {X : (lieSubalgebraOfSubgroup (I := I) K).toSubmodule} :
     X ∈ periodLatticeOfSubgroup K ↔
@@ -138,8 +151,9 @@ theorem mem_periodLatticeOfSubgroup {X : (lieSubalgebraOfSubgroup (I := I) K).to
 
 end Lattice
 
-/-- **The period lattice of a subgroup of a commutative Lie group** is the part of the period
-lattice of the group lying in the Lie algebra of the subgroup: `Λ_ℤ(K) = Λ_ℤ(G) ∩ 𝔨`. -/
+/-- *The period lattice of a subgroup of a commutative Lie group* is the part of the period lattice
+of the group lying in the Lie algebra of the subgroup:
+$`\Lambda_{\mathbb{Z}}(K) = \Lambda_{\mathbb{Z}}(G) \cap \mathfrak{k}`. -/
 theorem map_subtype_periodLatticeOfSubgroup [IsMulCommutative G] (K : Subgroup G) :
     (periodLatticeOfSubgroup (I := I) K).map
         (lieSubalgebraOfSubgroup (I := I) K).toSubmodule.subtype.toAddMonoidHom =
@@ -166,8 +180,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [IsMulCommutative T'] [IsMulCommutative (T'.comap f.toMonoidHom)]
 
 omit [IsMulCommutative (T'.comap f.toMonoidHom)] in
-/-- The restriction `e : 𝔱 ≃ 𝔱'` of the Lie map of `f` sends `X` into the period lattice of `T'`
-exactly when `f(exp(2π X)) = 1`. -/
+/-- The restriction $`e : \mathfrak{t} \simeq \mathfrak{t}'` of the Lie map of {lean}`f` sends
+{lean}`X` into the period lattice of {lean}`T'` exactly when $`f(\exp(2\pi X)) = 1`. -/
 theorem lieSubalgebraOfSubgroupComapEquiv_mem_periodLatticeOfSubgroup_iff
     (X : (lieSubalgebraOfSubgroup (I := I) (T'.comap f.toMonoidHom)).toSubmodule) :
     lieSubalgebraOfSubgroupComapEquiv f hf hT' X ∈ periodLatticeOfSubgroup T' ↔
@@ -175,8 +189,8 @@ theorem lieSubalgebraOfSubgroupComapEquiv_mem_periodLatticeOfSubgroup_iff
   rw [mem_periodLatticeOfSubgroup, ← Submodule.coe_smul, ← map_smul,
     lieExp_lieSubalgebraOfSubgroupComapEquiv, Submodule.coe_smul]
 
-/-- The restriction `e : 𝔱 ≃ 𝔱'` of the Lie map of `f` carries the period lattice of
-`T = f⁻¹(T')` into that of `T'`. -/
+/-- The restriction $`e : \mathfrak{t} \simeq \mathfrak{t}'` of the Lie map of {lean}`f` carries the
+period lattice of $`T = f^{-1}(T')` into that of {lean}`T'`. -/
 theorem map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_le :
     (periodLatticeOfSubgroup (I := I) (T'.comap f.toMonoidHom)).map
         (lieSubalgebraOfSubgroupComapEquiv f hf hT').toLinearMap.toAddMonoidHom ≤
@@ -186,9 +200,9 @@ theorem map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_le :
     lieSubalgebraOfSubgroupComapEquiv_mem_periodLatticeOfSubgroup_iff,
     mem_periodLatticeOfSubgroup.1 hX, map_one]
 
-/-- The homomorphism `Y ↦ exp(2π e⁻¹ Y)` from the Lie algebra of `T'` to `G`, written additively,
-whose kernel is the image of the period lattice of `T = f⁻¹(T')` and which maps the period lattice
-of `T'` onto the kernel of `f`. -/
+/-- The homomorphism $`Y \mapsto \exp(2\pi e^{-1} Y)` from the Lie algebra of {lean}`T'` to
+{lean}`G`, written additively, whose kernel is the image of the period lattice of $`T = f^{-1}(T')`
+and which maps the period lattice of {lean}`T'` onto the kernel of {lean}`f`. -/
 private def periodKernelMap :
     (lieSubalgebraOfSubgroup (I := I') T').toSubmodule →+ Additive G :=
   (lieExpAddMonoidHomOfSubgroup (T'.comap f.toMonoidHom)).comp
@@ -203,7 +217,8 @@ private theorem periodKernelMap_apply (Y : (lieSubalgebraOfSubgroup (I := I') T'
   simp [periodKernelMap]
 
 omit [IsMulCommutative T'] in
-/-- The kernel of `Y ↦ exp(2π e⁻¹ Y)` is the image `e(Λ_ℤ(T))` of the period lattice of `T`. -/
+/-- The kernel of $`Y \mapsto \exp(2\pi e^{-1} Y)` is the image $`e(\Lambda_{\mathbb{Z}}(T))` of the
+period lattice of $`T`. -/
 private theorem ker_periodKernelMap :
     (periodKernelMap f hf hT').ker =
       (periodLatticeOfSubgroup (I := I) (T'.comap f.toMonoidHom)).map
@@ -215,8 +230,8 @@ private theorem ker_periodKernelMap :
     LinearEquiv.coe_toLinearMap, EmbeddingLike.apply_eq_iff_eq, exists_eq_right,
     mem_periodLatticeOfSubgroup]
 
-/-- If `T = f⁻¹(T')` is connected, `Y ↦ exp(2π e⁻¹ Y)` maps the period lattice of `T'` onto the
-kernel of `f`. -/
+/-- If $`T = f^{-1}(T')` is connected, $`Y \mapsto \exp(2\pi e^{-1} Y)` maps the period lattice of
+{lean}`T'` onto the kernel of {lean}`f`. -/
 private theorem map_periodKernelMap_periodLatticeOfSubgroup
     (hconn : IsPreconnected ((T'.comap f.toMonoidHom : Subgroup G) : Set G)) :
     (periodLatticeOfSubgroup T').map (periodKernelMap f hf hT') =
@@ -244,11 +259,12 @@ private theorem map_periodKernelMap_periodLatticeOfSubgroup
     · rw [periodKernelMap_apply, map_smul, LinearEquiv.symm_apply_apply, Submodule.coe_smul,
         smul_inv_smul₀ two_pi_pos.ne', hXg, ofMul_toMul]
 
-/-- **The index of the period lattice under an isogeny.** Let `f : G → G'` be a smooth
-homomorphism with bijective Lie map, `T' ≤ G'` a closed subgroup, and `T = f⁻¹(T')`, with `T` and
-`T'` commutative and `T` connected. Then the restriction `e : 𝔱 ≃ 𝔱'` of the Lie map carries the
-period lattice of `T` onto a subgroup of index `|ker f|` of the period lattice of `T'`. In
-particular the index is finite exactly when the kernel of `f` is finite. -/
+/-- *The index of the period lattice under an isogeny.* Let $`f : G \to G'` be a smooth homomorphism
+with bijective Lie map, $`T' \le G'` a closed subgroup, and $`T = f^{-1}(T')`, with $`T` and
+{lean}`T'` commutative and $`T` connected. Then the restriction
+$`e : \mathfrak{t} \simeq \mathfrak{t}'` of the Lie map carries the period lattice of $`T` onto a
+subgroup of index $`|\ker f|` of the period lattice of {lean}`T'`. In particular the index is finite
+exactly when the kernel of {lean}`f` is finite. -/
 theorem relIndex_map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup
     (hconn : IsPreconnected ((T'.comap f.toMonoidHom : Subgroup G) : Set G)) :
     ((periodLatticeOfSubgroup (I := I) (T'.comap f.toMonoidHom)).map
@@ -259,8 +275,9 @@ theorem relIndex_map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup
     map_periodKernelMap_periodLatticeOfSubgroup f hf hT' hconn]
   exact Nat.card_congr (Additive.toMul.subtypeEquiv fun g ↦ Additive.mem_toAddSubgroup _ g)
 
-/-- The restriction `e : 𝔱 ≃ 𝔱'` of the Lie map of `f` maps the period lattice of the connected
-group `T = f⁻¹(T')` onto the period lattice of `T'` exactly when `f` is injective. -/
+/-- The restriction $`e : \mathfrak{t} \simeq \mathfrak{t}'` of the Lie map of {lean}`f` maps the
+period lattice of the connected group $`T = f^{-1}(T')` onto the period lattice of {lean}`T'`
+exactly when {lean}`f` is injective. -/
 theorem map_lieSubalgebraOfSubgroupComapEquiv_periodLatticeOfSubgroup_eq_iff
     (hconn : IsPreconnected ((T'.comap f.toMonoidHom : Subgroup G) : Set G)) :
     (periodLatticeOfSubgroup (I := I) (T'.comap f.toMonoidHom)).map

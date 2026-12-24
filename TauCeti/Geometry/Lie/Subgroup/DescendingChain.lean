@@ -10,35 +10,40 @@ public import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 
 import TauCeti.Geometry.Lie.Subgroup.IdentityComponent
 import TauCeti.Topology.Algebra.Group.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descending chain condition for compact subgroups of a Lie group
 
-In a finite-dimensional real Lie group `G`, every strictly decreasing sequence of compact subgroups
+In a finite-dimensional real Lie group $`G`, every strictly decreasing sequence of compact subgroups
 is finite: the compact subgroups, ordered by inclusion, are well-founded
-(`ModelWithCorners.wellFoundedLT_isCompact`). This is what makes induction on compact subgroups
-possible, for instance over the stabilizers of a compact group action, which are compact and
-shrink near a point.
+({forward}`ModelWithCorners.wellFoundedLT_isCompact`). This is what makes induction on compact
+subgroups possible, for instance over the stabilizers of a compact group action, which are compact
+and shrink near a point.
 
-**Proof.** Along a decreasing sequence `K₀ ≥ K₁ ≥ ⋯` the dimensions of the Lie algebras
-`Lie(Kₙ)` decrease, so from some index `N` on they are all equal, and then `Lie(Kₘ) = Lie(K_N)` for
-`m ≥ N`. A closed subgroup whose Lie algebra contains that of `K_N` is open in `K_N`
-(`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`), so it contains the identity
-component of `K_N` (`Subgroup.connectedComponentOfOne_le_of_isOpen`). The compact group `K_N` is
-locally connected, so its identity component is open and has finite index. The indices of the
-`Kₘ` in `K_N` are therefore bounded by that index, and they strictly increase along a strictly
-decreasing sequence (`Subgroup.index_strictAnti`), which is impossible.
+*Proof.* Along a decreasing sequence $`K_0 \ge K_1 \ge \cdots` the dimensions of the Lie algebras
+$`\operatorname{Lie}(K_n)` decrease, so from some index $`N` on they are all equal, and then
+$`\operatorname{Lie}(K_m) = \operatorname{Lie}(K_N)` for $`m \ge N`. A closed subgroup whose Lie
+algebra contains that of $`K_N` is open in $`K_N`
+({name}`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`), so it contains the identity
+component of $`K_N` ({name}`Subgroup.connectedComponentOfOne_le_of_isOpen`). The compact group
+$`K_N` is locally connected, so its identity component is open and has finite index. The indices of
+the $`K_m` in $`K_N` are therefore bounded by that index, and they strictly increase along a
+strictly decreasing sequence ({name}`Subgroup.index_strictAnti`), which is impossible.
 
-Compactness is needed: in the additive group `ℝ`, the closed subgroups `2ⁿ ℤ` decrease strictly.
+Compactness is needed: in the additive group $`\mathbb{R}`, the closed subgroups $`2^n \mathbb{Z}`
+decrease strictly.
 
 ## Main results
 
-* `ModelWithCorners.wellFoundedLT_isCompact`: the compact subgroups of a finite-dimensional real
-  Lie group satisfy the descending chain condition.
+* {forward}`ModelWithCorners.wellFoundedLT_isCompact`: the compact subgroups of a finite-dimensional
+  real Lie group satisfy the descending chain condition.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972, Chapter II,
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972, Chapter II,
   Corollary 5.6 (no infinite strictly decreasing sequence of compact subgroups of a Lie group).
 -/
 
@@ -55,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 include I in
-/-- **The descending chain condition for compact subgroups.** The compact subgroups of a
+/-- *The descending chain condition for compact subgroups.* The compact subgroups of a
 finite-dimensional real Lie group, ordered by inclusion, are well-founded: there is no infinite
 strictly decreasing sequence of them. -/
 theorem _root_.ModelWithCorners.wellFoundedLT_isCompact :

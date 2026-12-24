@@ -11,74 +11,84 @@ public import TauCeti.Geometry.Manifold.Boundary.Invariance
 public import TauCeti.Geometry.Manifold.Boundary.Model
 public import TauCeti.Geometry.Manifold.Boundary.OfHomeomorph
 import TauCeti.Topology.Homeomorph.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a manifold with boundary is a manifold
 
-Mathlib carries the boundary `I.boundary M` of a manifold with boundary only as a *set*: there is
-no manifold structure on it, so nothing can be glued along it. This file supplies that structure in
-the basic Euclidean half-space case. For any charted space `M` modeled on the `(n + 1)`-dimensional
-Euclidean half-space `𝓡∂ (n + 1)` the boundary carries a charted-space structure modeled on
-`EuclideanSpace ℝ (Fin n)`, one dimension lower. When `M` is a `C^k` manifold, its boundary is a
-boundaryless `C^k` manifold whose inclusion into `M` is a `C^k` smooth embedding.
+Mathlib carries the boundary $`I.\operatorname{boundary}(M)` of a manifold with boundary only as a
+_set_: there is no manifold structure on it, so nothing can be glued along it. This file supplies
+that structure in the basic Euclidean half-space case. For any charted space $`M` modeled on the
+$`(n + 1)`-dimensional Euclidean half-space $`\mathcal{R}\partial (n + 1)` the boundary carries a
+charted-space structure modeled on {forward_lean}`EuclideanSpace ℝ (Fin n)`, one dimension lower.
+When $`M` is a $`C^k` manifold, its boundary is a boundaryless $`C^k` manifold whose inclusion into
+$`M` is a $`C^k` smooth embedding.
 
 The boundary atlas consists of charts induced by the preferred ambient charts. Each preferred
 ambient chart carries a boundary point to a point of the half-space whose zeroth coordinate
 vanishes; deleting that coordinate turns it into a preferred chart of the boundary. Two facts make
 this work, and they are the content of the file.
 
-* **The boundary is visible in every chart.** Mathlib defines a boundary point through the chart
-  *at that point*. Detecting it in any other chart is the topological invariance of the boundary,
-  `ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`, which rests on
-  invariance of domain and needs no smoothness. This file specialises it to the Euclidean
-  half-space equation `x ∈ ∂M ↔ (e x) 0 = 0`.
-* **The transition maps stay `C^k`.** A boundary transition map is the ambient transition map
-  conjugated by the linear parametrization of the coordinate hyperplane, and `ContDiffOn` composes
-  with continuous linear maps, so no new analysis is needed.
+* *The boundary is visible in every chart.* Mathlib defines a boundary point through the chart _at
+  that point_. Detecting it in any other chart is the topological invariance of the boundary,
+  {name}`ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`, which rests
+  on invariance of domain and needs no smoothness. This file specialises it to the Euclidean
+  half-space equation $`x \in \partial M \leftrightarrow (e x) 0 = 0`.
+* *The transition maps stay $`C^k`.* A boundary transition map is the ambient transition map
+  conjugated by the linear parametrization of the coordinate hyperplane, and {name}`ContDiffOn`
+  composes with continuous linear maps, so no new analysis is needed.
 
 The charted-space structure is the general construction
-`ModelWithCorners.boundaryChartedSpaceOfHomeomorph` for the deletion of the zeroth coordinate. It
-depends only on the ambient charts and is registered as the canonical instance, so the same
+{name}`ModelWithCorners.boundaryChartedSpaceOfHomeomorph` for the deletion of the zeroth coordinate.
+It depends only on the ambient charts and is registered as the canonical instance, so the same
 structure serves smooth, PL and topological manifolds with boundary. The manifold and embedding
-results hold for every exponent `k`. Boundarylessness then follows directly from
-`ModelWithCorners.Boundaryless.boundary_eq_empty`.
+results hold for every exponent $`k`. Boundarylessness then follows directly from
+{name}`ModelWithCorners.Boundaryless.boundary_eq_empty`.
 
-Corners are deliberately out of scope: gluing along a *piece* of the boundary produces corners, and
-the quadrant model `modelWithCornersEuclideanQuadrant` needs its own boundary analysis. Only its
-chart test for boundary points, the analogue of the half-space one, is recorded here. Collar
+Corners are deliberately out of scope: gluing along a _piece_ of the boundary produces corners, and
+the quadrant model {name}`modelWithCornersEuclideanQuadrant` needs its own boundary analysis. Only
+its chart test for boundary points, the analogue of the half-space one, is recorded here. Collar
 neighbourhoods, which are what make a gluing smooth rather than merely topological, are the next
 step and are not proved here.
 
 ## Main definitions
 
-* `TauCeti.boundaryChartedSpace`: the charted-space structure on `I.boundary M`.
-* `TauCeti.EuclideanHalfSpace.boundaryDiffeomorph`: for the half-space charted by itself, deleting
-  the zeroth coordinate is a `C^k` diffeomorphism `∂ℍⁿ⁺¹ ≃ ℝⁿ`, the preferred boundary chart.
+* {forward}`TauCeti.boundaryChartedSpace`: the charted-space structure on
+  {name}`ModelWithCorners.boundary` $`M` of $`M` with respect to the model $`I`.
+* {forward}`TauCeti.EuclideanHalfSpace.boundaryDiffeomorph`: for the half-space charted by itself,
+  deleting the zeroth coordinate is a $`C^k` diffeomorphism
+  $`\partial\mathbb{H}^{n+1} \simeq \mathbb{R}^n`, the preferred boundary chart.
 
 ## Main results
 
-* `TauCeti.ModelWithCorners.mem_boundary_euclideanHalfSpace_iff`: boundary points are detected by
-  the vanishing zeroth coordinate in any ambient chart.
-* `TauCeti.ModelWithCorners.isInteriorPoint_euclideanHalfSpace_iff`: interior points are detected
-  by the positive zeroth coordinate in any ambient chart.
-* `TauCeti.mem_boundary_iff_transHomeomorph_prodUnique`: the same boundary criterion in an ambient
-  chart read with a trivial second factor, the form taken by the hyperplane and product charts.
-* `TauCeti.boundaryChartedSpace_atlas`: the boundary atlas is the range of its preferred charts.
-* `TauCeti.boundaryChartedSpace_chartAt_source` and its companions characterize the preferred
-  boundary charts induced by the ambient preferred charts.
-* `TauCeti.eqOn_boundaryChartedSpace_chartAt_symm_trans` and
-  `TauCeti.mapsTo_boundaryParam_boundaryChartedSpace_chartAt_symm_trans`: a boundary transition map
-  is the ambient transition map conjugated by the linear parametrization of the coordinate
-  hyperplane and the linear deletion of the zeroth coordinate.
-* `TauCeti.isManifold_boundary`: the boundary is a `C^k` manifold over `EuclideanSpace ℝ (Fin n)`.
-* `TauCeti.isImmersion_subtypeVal_boundary`, `TauCeti.isSmoothEmbedding_subtypeVal_boundary`: the
-  inclusion of the boundary is a `C^k` smooth embedding.
+* {forward}`TauCeti.ModelWithCorners.mem_boundary_euclideanHalfSpace_iff`: boundary points are
+  detected by the vanishing zeroth coordinate in any ambient chart.
+* {forward}`TauCeti.ModelWithCorners.isInteriorPoint_euclideanHalfSpace_iff`: interior points are
+  detected by the positive zeroth coordinate in any ambient chart.
+* {forward}`TauCeti.mem_boundary_iff_transHomeomorph_prodUnique`: the same boundary criterion in an
+  ambient chart read with a trivial second factor, the form taken by the hyperplane and product
+  charts.
+* {forward}`TauCeti.boundaryChartedSpace_atlas`: the boundary atlas is the range of its preferred
+  charts.
+* {forward}`TauCeti.boundaryChartedSpace_chartAt_source` and its companions characterize the
+  preferred boundary charts induced by the ambient preferred charts.
+* {forward}`TauCeti.eqOn_boundaryChartedSpace_chartAt_symm_trans` and
+  {forward}`TauCeti.mapsTo_boundaryParam_boundaryChartedSpace_chartAt_symm_trans`: a boundary
+  transition map is the ambient transition map conjugated by the linear parametrization of the
+  coordinate hyperplane and the linear deletion of the zeroth coordinate.
+* {forward}`TauCeti.isManifold_boundary`: the boundary is a $`C^k` manifold over
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`.
+* {forward}`TauCeti.isImmersion_subtypeVal_boundary`,
+  {forward}`TauCeti.isSmoothEmbedding_subtypeVal_boundary`: the inclusion of the boundary is a
+  $`C^k` smooth embedding.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1 (manifolds with boundary).
-* J. Lee, *Introduction to Smooth Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 1.46 (the
-  boundary of a smooth `n`-manifold with boundary is a smooth `(n - 1)`-manifold).
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1 (manifolds with boundary).
+* J. Lee, _Introduction to Smooth Manifolds_, Springer GTM 218, 2nd ed. (2013), Theorem 1.46 (the
+  boundary of a smooth $`n`-manifold with boundary is a smooth $`(n - 1)`-manifold).
 -/
 
 public section
@@ -94,8 +104,8 @@ section Interior
 variable {d : ℕ} [NeZero d] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace d) M]
 
-/-- A point of a charted space modeled on the `d`-dimensional Euclidean half-space is an interior
-point exactly when any chart around it reads it with positive zeroth coordinate. -/
+/-- A point of a charted space modeled on the {lean}`d`-dimensional Euclidean half-space is an
+interior point exactly when any chart around it reads it with positive zeroth coordinate. -/
 theorem ModelWithCorners.isInteriorPoint_euclideanHalfSpace_iff
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace d)} {x : M} (hx : x ∈ e.source) :
     (𝓡∂ d).IsInteriorPoint x ↔ 0 < (e x).val 0 := by
@@ -111,7 +121,7 @@ variable {n : ℕ} {k : WithTop ℕ∞} {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))} {x : M}
 
-/-- A point of a charted space modeled on the `(n + 1)`-dimensional Euclidean half-space lies on
+/-- A point of a charted space modeled on the $`(n + 1)`-dimensional Euclidean half-space lies on
 the boundary exactly when any chart around it reads it with vanishing zeroth coordinate. -/
 theorem ModelWithCorners.mem_boundary_euclideanHalfSpace_iff (hx : x ∈ e.source) :
     x ∈ (𝓡∂ (n + 1)).boundary M ↔ (e x).val 0 = 0 :=
@@ -120,7 +130,7 @@ theorem ModelWithCorners.mem_boundary_euclideanHalfSpace_iff (hx : x ∈ e.sourc
 
 variable (n) in
 /-- Deleting the zeroth coordinate identifies the points that the half-space model sends to the
-frontier of its range with `EuclideanSpace ℝ (Fin n)`. -/
+frontier of its range with {lean}`EuclideanSpace ℝ (Fin n)`. -/
 private noncomputable def euclideanHalfSpaceFrontierHomeomorph :
     {z : EuclideanHalfSpace (n + 1) // (𝓡∂ (n + 1)) z ∈ frontier (range (𝓡∂ (n + 1)))} ≃ₜ
       EuclideanSpace ℝ (Fin n) where
@@ -162,7 +172,7 @@ section BoundaryChartedSpace
 /-- The canonical charted-space structure on the boundary of a charted space modeled on a
 Euclidean half-space. Its charts are the ambient charts restricted to the boundary, with the
 vanishing zeroth coordinate deleted: the general construction
-`ModelWithCorners.boundaryChartedSpaceOfHomeomorph` for the deletion of that coordinate. The
+{name}`ModelWithCorners.boundaryChartedSpaceOfHomeomorph` for the deletion of that coordinate. The
 implementation is intentionally opaque; use the characteristic lemmas below to reason about its
 atlas and preferred charts. -/
 @[irreducible, instance] noncomputable def boundaryChartedSpace :
@@ -182,8 +192,8 @@ theorem boundaryChartedSpace_atlas :
     exact ModelWithCorners.boundaryChartedSpaceOfHomeomorph_atlas _ _ _ _ _
 
 variable (M) in
-/-- The source of the preferred boundary chart at `p` is the part of the boundary the ambient
-preferred chart at `p` sees. -/
+/-- The source of the preferred boundary chart at {lean}`p` is the part of the boundary the ambient
+preferred chart at {lean}`p` sees. -/
 theorem boundaryChartedSpace_chartAt_source (p : ↥((𝓡∂ (n + 1)).boundary M)) :
     (chartAt (EuclideanSpace ℝ (Fin n)) p).source =
       Subtype.val ⁻¹' (chartAt (EuclideanHalfSpace (n + 1)) (p : M)).source :=
@@ -192,8 +202,8 @@ theorem boundaryChartedSpace_chartAt_source (p : ↥((𝓡∂ (n + 1)).boundary 
     exact ModelWithCorners.boundaryChartedSpaceOfHomeomorph_chartAt_source p
 
 variable (M) in
-/-- The target of the preferred boundary chart at `p` is the ambient target, pulled back to the
-coordinate hyperplane. -/
+/-- The target of the preferred boundary chart at {lean}`p` is the ambient target, pulled back to
+the coordinate hyperplane. -/
 theorem boundaryChartedSpace_chartAt_target (p : ↥((𝓡∂ (n + 1)).boundary M)) :
     (chartAt (EuclideanSpace ℝ (Fin n)) p).target =
       EuclideanHalfSpace.boundaryParam n ⁻¹'
@@ -205,8 +215,8 @@ theorem boundaryChartedSpace_chartAt_target (p : ↥((𝓡∂ (n + 1)).boundary 
       coe_euclideanHalfSpaceFrontierHomeomorph_symm_apply, mem_preimage]
 
 variable (M) in
-/-- The preferred boundary chart at `p` reads a point through the ambient preferred chart at `p`
-and deletes the zeroth coordinate. -/
+/-- The preferred boundary chart at {lean}`p` reads a point through the ambient preferred chart at
+{lean}`p` and deletes the zeroth coordinate. -/
 theorem boundaryChartedSpace_chartAt_apply (p q : ↥((𝓡∂ (n + 1)).boundary M)) :
     chartAt (EuclideanSpace ℝ (Fin n)) p q =
       EuclideanHalfSpace.boundaryProj n
@@ -216,8 +226,8 @@ theorem boundaryChartedSpace_chartAt_apply (p q : ↥((𝓡∂ (n + 1)).boundary
     exact ModelWithCorners.boundaryChartedSpaceOfHomeomorph_chartAt_apply p q
 
 variable (M) in
-/-- On its target, the inverse of the preferred boundary chart at `p` is the inverse of the ambient
-preferred chart at `p`, applied to the parametrized point. -/
+/-- On its target, the inverse of the preferred boundary chart at {lean}`p` is the inverse of the
+ambient preferred chart at {lean}`p`, applied to the parametrized point. -/
 theorem boundaryChartedSpace_chartAt_symm_apply (p : ↥((𝓡∂ (n + 1)).boundary M))
     {z : EuclideanSpace ℝ (Fin n)}
     (hz : EuclideanHalfSpace.boundaryParam n z ∈
@@ -238,8 +248,9 @@ variable (p q : ↥((𝓡∂ (n + 1)).boundary M))
 
 variable (M) in
 /-- The parametrization of the coordinate hyperplane carries the source of the transition map
-between the preferred boundary charts at `p` and `q` into the domain of the ambient transition map
-between the preferred charts at `p` and `q`, read in the model vector space. -/
+between the preferred boundary charts at {lean}`p` and {lean}`q` into the domain of the ambient
+transition map between the preferred charts at {lean}`p` and {lean}`q`, read in the model vector
+space. -/
 theorem mapsTo_boundaryParam_boundaryChartedSpace_chartAt_symm_trans :
     MapsTo (euclideanHalfSpaceBoundaryParam n)
       ((chartAt (EuclideanSpace ℝ (Fin n)) p).symm ≫ₕ
@@ -259,11 +270,12 @@ theorem mapsTo_boundaryParam_boundaryChartedSpace_chartAt_symm_trans :
   exact ⟨h₁, h₂⟩
 
 variable (M) in
-/-- On its source, the transition map between the preferred boundary charts at `p` and `q` is the
-ambient transition map between the preferred charts at `p` and `q`, read in the model vector space
-and conjugated by the linear parametrization of the coordinate hyperplane and the linear deletion
-of the zeroth coordinate. Any regularity class stable under composition with linear maps therefore
-passes from the ambient transition maps to the boundary ones. -/
+/-- On its source, the transition map between the preferred boundary charts at {lean}`p` and
+{lean}`q` is the ambient transition map between the preferred charts at {lean}`p` and {lean}`q`,
+read in the model vector space and conjugated by the linear parametrization of the coordinate
+hyperplane and the linear deletion of the zeroth coordinate. Any regularity class stable under
+composition with linear maps therefore passes from the ambient transition maps to the boundary ones.
+-/
 theorem eqOn_boundaryChartedSpace_chartAt_symm_trans :
     EqOn ((chartAt (EuclideanSpace ℝ (Fin n)) p).symm ≫ₕ chartAt (EuclideanSpace ℝ (Fin n)) q)
       (euclideanHalfSpaceBoundaryProj n ∘
@@ -287,7 +299,7 @@ end Transition
 
 variable [IsManifold (𝓡∂ (n + 1)) k M]
 
-/-- The transition map between two preferred boundary charts is `C^k`: read through the
+/-- The transition map between two preferred boundary charts is $`C^k`: read through the
 parametrization of the coordinate hyperplane it is the ambient transition map, restricted to that
 hyperplane. -/
 private theorem contDiffOn_boundaryChartedSpace_chartAt_symm_trans
@@ -306,8 +318,8 @@ private theorem contDiffOn_boundaryChartedSpace_chartAt_symm_trans
     (eqOn_boundaryChartedSpace_chartAt_symm_trans M p q)
 
 variable (M) in
-/-- **The boundary of a `C^k` manifold with boundary is a `C^k` manifold** of dimension one less:
-the transition maps between the boundary charts are `C^k`. -/
+/-- *The boundary of a $`C^k` manifold with boundary is a $`C^k` manifold* of dimension one less:
+the transition maps between the boundary charts are $`C^k`. -/
 theorem isManifold_boundary :
     IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) k ↥((𝓡∂ (n + 1)).boundary M) := by
   refine isManifold_of_contDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) k
@@ -317,7 +329,7 @@ theorem isManifold_boundary :
   simpa using contDiffOn_boundaryChartedSpace_chartAt_symm_trans p q
 
 variable (M) in
-/-- The inclusion of the boundary into the manifold is a `C^k` immersion. In the preferred
+/-- The inclusion of the boundary into the manifold is a $`C^k` immersion. In the preferred
 boundary and ambient charts it is the coordinate inclusion with one-dimensional complement. -/
 theorem isImmersion_subtypeVal_boundary :
     Manifold.IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ (n + 1)) k
@@ -350,7 +362,7 @@ theorem isImmersion_subtypeVal_boundary :
   refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
 
 variable (M) in
-/-- The inclusion of the boundary into the manifold is a `C^k` smooth embedding. -/
+/-- The inclusion of the boundary into the manifold is a $`C^k` smooth embedding. -/
 theorem isSmoothEmbedding_subtypeVal_boundary :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ (n + 1)) k
       (Subtype.val : ↥((𝓡∂ (n + 1)).boundary M) → M) :=
@@ -376,7 +388,7 @@ theorem chartAt_boundary_source (p : (𝓡∂ (n + 1)).boundary (EuclideanHalfSp
   rw [boundaryChartedSpace_chartAt_source, chartAt_self_eq, OpenPartialHomeomorph.refl_source,
     preimage_univ]
 
-/-- The preferred boundary chart of the half-space is onto `ℝⁿ`. -/
+/-- The preferred boundary chart of the half-space is onto $`\mathbb{R}^n`. -/
 theorem chartAt_boundary_target (p : (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1))) :
     (chartAt (EuclideanSpace ℝ (Fin n)) p).target = univ := by
   rw [boundaryChartedSpace_chartAt_target, chartAt_self_eq, OpenPartialHomeomorph.refl_target,
@@ -393,17 +405,17 @@ theorem chartAt_boundary_symm_apply
       (by rw [chartAt_self_eq, OpenPartialHomeomorph.refl_target]; exact mem_univ _),
     chartAt_self_eq, OpenPartialHomeomorph.refl_symm, OpenPartialHomeomorph.refl_apply, id_eq]
 
-/-- The boundary point `(0, 0)` of the half-space, at which the global boundary chart is read. -/
+/-- The boundary point $`(0, 0)` of the half-space, at which the global boundary chart is read. -/
 private noncomputable def boundaryZero : (𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1)) :=
   ⟨boundaryParam n 0, boundaryParam_mem_boundary n 0⟩
 
 attribute [local instance] isManifold_boundary
 
 variable {n} in
-/-- **The boundary of the half-space is `ℝⁿ`.** Deleting the zeroth coordinate is a `C^k`
-diffeomorphism from the boundary of `ℍⁿ⁺¹`, with Tau Ceti's boundary manifold structure, to `ℝⁿ`;
-its inverse is the boundary parametrization `y ↦ (0, y)`. Both maps are the preferred boundary
-chart and its inverse, whose source and target are everything. -/
+/-- *The boundary of the half-space is $`\mathbb{R}^n`.* Deleting the zeroth coordinate is a $`C^k`
+diffeomorphism from the boundary of $`\mathbb{H}^{n+1}`, with Tau Ceti's boundary manifold
+structure, to $`\mathbb{R}^n`; its inverse is the boundary parametrization $`y \mapsto (0, y)`. Both
+maps are the preferred boundary chart and its inverse, whose source and target are everything. -/
 noncomputable def boundaryDiffeomorph (k : WithTop ℕ∞) :
     Diffeomorph (𝓡 n) (𝓡 n) ((𝓡∂ (n + 1)).boundary (EuclideanHalfSpace (n + 1)))
       (EuclideanSpace ℝ (Fin n)) k where

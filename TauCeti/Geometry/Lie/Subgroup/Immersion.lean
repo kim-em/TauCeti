@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.LieGroup
 public import Mathlib.Geometry.Manifold.ImmersionDiff
 public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of a slice-chart subgroup inclusion
@@ -17,28 +20,29 @@ inclusion smooth.  This file records that the inclusion is moreover an immersion
 differentials: at every point its differential admits a continuous left inverse, hence is
 injective.
 
-The reason is that the inclusion has a smooth left inverse in charts.  The preferred chart of the
-subgroup at `g` is the tangential coordinate `x ↦ (e (g⁻¹ * x)).1` of the translated ambient chart,
-and that same formula is a smooth function on a neighbourhood of `g` in the *ambient* group.
-Composing it with the inclusion returns the subgroup chart itself, whose differential at its own
-base point is the identity, so the differential of the ambient tangential coordinate splits the
-differential of the inclusion.
+The reason is that the inclusion has a smooth left inverse in charts. The preferred chart of the
+subgroup at $`g` is the tangential coordinate $`x \mapsto \operatorname{pr}_1(e(g^{-1} * x))` of the
+translated ambient chart, and that same formula is a smooth function on a neighbourhood of $`g` in
+the _ambient_ group. Composing it with the inclusion returns the subgroup chart itself, whose
+differential at its own base point is the identity, so the differential of the ambient tangential
+coordinate splits the differential of the inclusion.
 
 Since the subgroup carries its subspace topology, the inclusion is also a topological embedding, so
-together these say the inclusion is an embedding of smooth manifolds.  What is recorded here is the
-differential form of being an immersion, `IsDiffImmersionAt`; the chart form,
-`Manifold.IsImmersion`, which asks for charts of the subgroup and of the ambient group in which the
-inclusion reads as `u ↦ (u, 0)`, is not derived from it.
+together these say the inclusion is an embedding of smooth manifolds. What is recorded here is the
+differential form of being an immersion, {name}`IsDiffImmersionAt`; the chart form,
+{name (scope := "Mathlib.Geometry.Manifold.Immersion")}`Manifold.IsImmersion`, which asks for charts
+of the subgroup and of the ambient group in which the inclusion reads as $`u \mapsto (u, 0)`, is not
+derived from it.
 
 ## Main result
 
-* `Subgroup.isDiffImmersionAt_subtypeVal_chartedSpaceOfIsSliceChart`: the differential of the
-  subgroup inclusion has a continuous left inverse at every point.
+* {forward}`Subgroup.isDiffImmersionAt_subtypeVal_chartedSpaceOfIsSliceChart`: the differential of
+  the subgroup inclusion has a continuous left inverse at every point.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section

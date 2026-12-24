@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Lie.Functor
 public import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of Lie groups with surjective Lie map are submersions
 
-A smooth homomorphism `φ : G → G'` of finite-dimensional real Lie groups with boundaryless source
-model whose Lie map is surjective is a submersion
-(`ContMDiffMonoidMorphism.isSubmersion_of_surjective_lieMap`): its differential at every point is
-surjective (`ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap`), and a
+A smooth homomorphism $`\varphi : G \to G'` of finite-dimensional real Lie groups with boundaryless
+source model whose Lie map is surjective is a submersion
+({forward}`ContMDiffMonoidMorphism.isSubmersion_of_surjective_lieMap`): its differential at every
+point is surjective ({name}`ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap`), and a
 smooth map with surjective differentials is a submersion.
 -/
 
@@ -35,9 +38,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G'] [LieGroup I' ∞ G']
 
-/-- **A homomorphism of Lie groups with surjective Lie map is a submersion**: its differential at
+/-- *A homomorphism of Lie groups with surjective Lie map is a submersion*: its differential at
 every point is surjective
-(`ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap`). -/
+({name}`ContMDiffMonoidMorphism.surjective_mfderiv_of_surjective_lieMap`). -/
 theorem ContMDiffMonoidMorphism.isSubmersion_of_surjective_lieMap
     (φ : ContMDiffMonoidMorphism I I' ∞ G G') (hlie : Surjective (lieMap φ)) :
     IsSubmersion I I' ∞ φ :=

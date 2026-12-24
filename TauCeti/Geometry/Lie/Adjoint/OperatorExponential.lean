@@ -10,35 +10,41 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import TauCeti.Analysis.Normed.Operator.Mul
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentiating the commutator operator
 
 In a real Banach algebra, exponentiating the continuous commutator operator
-`y ↦ x * y - y * x` gives conjugation by `exp x`. This is the Banach-algebra shadow of the Lie-group
-identity `Ad (lieExp X) = exp (ad X)`. The underlying linear map of the bounded commutator is
-Mathlib's `LieAlgebra.ad` for the associative-ring Lie bracket. The commutator itself works in
-compatible nonunital seminormed algebras over any nontrivially normed field; the identification
-with `LieAlgebra.ad` uses a unital seminormed algebra. Neither requires completeness. The proof of
-the conjugation identity uses the exponentials of bounded left and right multiplication,
-`TauCeti.exp_mulLeft_apply` and `TauCeti.exp_mulRight_apply`, which are proved with the other
-multiplication-operator identities in `TauCeti/Analysis/Normed/Operator/Mul.lean`.
+$`y \mapsto x \cdot y - y \cdot x` gives conjugation by $`\exp x`. This is the Banach-algebra shadow
+of the Lie-group identity
+$`\operatorname{Ad}(\operatorname{lieExp}(X)) = \exp(\operatorname{ad}(X))`. The underlying linear
+map of the bounded commutator is Mathlib's {name}`LieAlgebra.ad` for the associative-ring Lie
+bracket. The commutator itself works in compatible nonunital seminormed algebras over any
+nontrivially normed field; the identification with {name}`LieAlgebra.ad` uses a unital seminormed
+algebra. Neither requires completeness. The proof of the conjugation identity uses the exponentials
+of bounded left and right multiplication, {name}`TauCeti.exp_mulLeft_apply` and
+{name}`TauCeti.exp_mulRight_apply`, which are proved with the other multiplication-operator
+identities in {module}`TauCeti.Analysis.Normed.Operator.Mul`.
 
 ## Main definitions
 
-* `TauCeti.Lie.continuousCommutator`: the continuous commutator operator associated to an algebra
-  element.
+* {forward}`TauCeti.Lie.continuousCommutator`: the continuous commutator operator associated to an
+  algebra element.
 
 ## Main results
 
-* `TauCeti.Lie.exp_continuousCommutator_apply`: its operator exponential acts by conjugation.
-* `TauCeti.Lie.exp_continuousCommutator`: the corresponding equality of bounded operators.
-* `TauCeti.Lie.hasSum_iterate_continuousCommutator`: the adjoint series
-  `∑ₙ (n!)⁻¹ • (ad x)ⁿ y` sums to `exp x * y * exp (-x)`.
-* `TauCeti.Lie.apply_exp_apply_eq_exp_mul_mul_exp_neg`: a bounded operator intertwining `A` with
-  the commutator by `x` carries `exp A` to conjugation by `exp x`.
-* `TauCeti.Lie.continuousCommutator_toLinearMap`: its underlying linear map is Mathlib's
-  `LieAlgebra.ad`.
+* {forward}`TauCeti.Lie.exp_continuousCommutator_apply`: its operator exponential acts by
+  conjugation.
+* {forward}`TauCeti.Lie.exp_continuousCommutator`: the corresponding equality of bounded operators.
+* {forward}`TauCeti.Lie.hasSum_iterate_continuousCommutator`: the adjoint series
+  $`\sum_n (n!)^{-1} \cdot (\operatorname{ad}(x))^n(y)` sums to $`\exp x \cdot y \cdot \exp (-x)`.
+* {forward}`TauCeti.Lie.apply_exp_apply_eq_exp_mul_mul_exp_neg`: a bounded operator intertwining
+  $`A` with the commutator by $`x` carries $`\exp A` to conjugation by $`\exp x`.
+* {forward}`TauCeti.Lie.continuousCommutator_toLinearMap`: its underlying linear map is Mathlib's
+  {name}`LieAlgebra.ad`.
 -/
 
 public section
@@ -56,7 +62,7 @@ variable (𝕜 : Type*) {R : Type*} [NontriviallyNormedField 𝕜]
   [NonUnitalSeminormedRing R] [NormedSpace 𝕜 R]
   [IsScalarTower 𝕜 R R] [SMulCommClass 𝕜 R R]
 
-/-- The continuous-linear family of endomorphisms `y ↦ x * y - y * x`. -/
+/-- The continuous-linear family of endomorphisms $`y \mapsto x \cdot y - y \cdot x`. -/
 def continuousCommutator : R →L[𝕜] R →L[𝕜] R :=
   ContinuousLinearMap.mul 𝕜 R - (ContinuousLinearMap.mul 𝕜 R).flip
 
@@ -75,7 +81,7 @@ variable (𝕜 : Type*) {R : Type*} [NontriviallyNormedField 𝕜]
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The continuous commutator is the bounded realization of Mathlib's algebraic adjoint map for
-the ring-commutator bracket supplied by `LieRing.ofAssociativeRing`. Callers who restate the
+the ring-commutator bracket supplied by {name}`LieRing.ofAssociativeRing`. Callers who restate the
 right-hand side should enable that instance locally. -/
 theorem continuousCommutator_toLinearMap (x : R) :
     (continuousCommutator 𝕜 x).toLinearMap = LieAlgebra.ad 𝕜 R x := by
@@ -117,8 +123,9 @@ theorem exp_continuousCommutator (x : R) :
   ext y
   simp
 
-/-- **The adjoint series**: `exp x * y * exp (-x)` is the sum of the series
-`∑ₙ (n!)⁻¹ • (ad x)ⁿ y`, where `ad x` is the commutator operator `z ↦ x * z - z * x`. -/
+/-- *The adjoint series*: {lean}`exp x * y * exp (-x)` is the sum of the series
+$`\sum_n (n!)^{-1} \cdot (\operatorname{ad}(x))^n(y)`, where $`\operatorname{ad}(x)` is the
+commutator operator $`z \mapsto x \cdot z - z \cdot x`. -/
 theorem hasSum_iterate_continuousCommutator (x y : R) :
     HasSum (fun n ↦ (n !⁻¹ : ℝ) • (continuousCommutator ℝ x)^[n] y) (exp x * y * exp (-x)) := by
   have h := (ContinuousLinearMap.apply ℝ R y).hasSum
@@ -127,10 +134,10 @@ theorem hasSum_iterate_continuousCommutator (x y : R) :
   convert h using 2 with n
   rw [ContinuousLinearMap.apply_apply, smul_apply, FunLike.coe_pow_eq_iterate]
 
-/-- **Intertwiners of the commutator carry exponentials to conjugations.** If a bounded operator
-`ι : E → R` intertwines `A` with the commutator `y ↦ x * y - y * x`, then
-`ι (exp A v) = exp x * ι v * exp (-x)`. For the inclusion of a subspace of `R` invariant under the
-commutator, this computes the exponential of the restricted commutator. -/
+/-- *Intertwiners of the commutator carry exponentials to conjugations.* If a bounded operator
+$`\iota : E \to R` intertwines {lean}`A` with the commutator $`y \mapsto x \cdot y - y \cdot x`,
+then {lean}`ι (exp A v) = exp x * ι v * exp (-x)`. For the inclusion of a subspace of {lean}`R`
+invariant under the commutator, this computes the exponential of the restricted commutator. -/
 theorem apply_exp_apply_eq_exp_mul_mul_exp_neg {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (ι : E →L[ℝ] R) {A : E →L[ℝ] E} {x : R}
     (h : ∀ v, ι (A v) = x * ι v - ι v * x) (v : E) :

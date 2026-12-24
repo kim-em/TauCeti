@@ -16,78 +16,90 @@ import TauCeti.Algebra.Lie.Basic
 import TauCeti.Algebra.Lie.Perfect
 import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 import TauCeti.Topology.Algebra.ContinuousMulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a simply connected Lie group along complementary ideals
 
-Let `G` be a simply connected Lie group whose Lie algebra `𝔤` is the direct sum of two ideals,
-`𝔤 = 𝔞 ⊕ 𝔨`. Then `G` is the direct product of the connected Lie subgroups integrating `𝔞` and
-`𝔨`, as a topological group (`TauCeti.Lie.idealProdContinuousMulEquiv`). In particular, if the
-centre `𝔷` and the derived algebra `[𝔤, 𝔤]` of `𝔤` are complementary, as they are for the Lie
-algebra of a compact Lie group, then `G` is the product of the commutative subgroup integrating `𝔷`
-and the subgroup `K` integrating `[𝔤, 𝔤]` (`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`).
+Let $`G` be a simply connected Lie group whose Lie algebra $`\mathfrak{g}` is the direct sum of two
+ideals, $`\mathfrak{g} = \mathfrak{a} \oplus \mathfrak{k}`. Then $`G` is the direct product of the
+connected Lie subgroups integrating $`\mathfrak{a}` and $`\mathfrak{k}`, as a topological group
+({forward}`TauCeti.Lie.idealProdContinuousMulEquiv`). In particular, if the centre $`\mathfrak{z}`
+and the derived algebra $`[\mathfrak{g}, \mathfrak{g}]` of $`\mathfrak{g}` are complementary, as
+they are for the Lie algebra of a compact Lie group, then $`G` is the product of the commutative
+subgroup integrating $`\mathfrak{z}` and the subgroup $`K` integrating
+$`[\mathfrak{g}, \mathfrak{g}]` ({forward}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`).
 Applied to the universal cover of a compact connected Lie group, this is a step towards the finite
-cover `T × K → G` by a torus times a simply connected semisimple group. The splitting takes the
-complementarity of the two ideals as a hypothesis.
+cover $`T \times K \to G` by a torus times a simply connected semisimple group. The splitting takes
+the complementarity of the two ideals as a hypothesis.
 
-The commutative factor is simply connected, as a factor of `G`, so its exponential identifies it
-with its Lie algebra (`TauCeti.lieExpContinuousAddEquiv`), which the inclusion carries onto `𝔷`.
-So `(z, k) ↦ exp z * k` is an isomorphism of topological groups `𝔷 × K ≃ₜ* G` from the product of
-the vector group `𝔷 ≅ ℝʳ` with `K` (`TauCeti.Lie.lieExpCenterProdDerivedContinuousMulEquiv`). That
-`K` is compact is not shown here.
+The commutative factor is simply connected, as a factor of $`G`, so its exponential identifies it
+with its Lie algebra ({name}`TauCeti.lieExpContinuousAddEquiv`), which the inclusion carries onto
+$`\mathfrak{z}`. So $`(z, k) \mapsto \exp z \cdot k` is an isomorphism of topological groups
+$`\mathfrak{z} \times K \simeq_{t*} G` from the product of the vector group
+$`\mathfrak{z} \cong \mathbb{R}^r` with $`K`
+({forward}`TauCeti.Lie.lieExpCenterProdDerivedContinuousMulEquiv`). That $`K` is compact is not
+shown here.
 
-The splitting rests on a general criterion. Let `φ : A → G` and `ψ : K → G` be smooth
+The splitting rests on a general criterion. Let $`\varphi : A \to G` and $`\psi : K \to G` be smooth
 homomorphisms out of connected Lie groups.
 
 * If the images of their Lie maps commute, so do their images
-  (`ContMDiffMonoidMorphism.commute_of_lie_lieMap_eq_zero`, in
-  `TauCeti/Geometry/Lie/Exponential/Commute.lean`).
-* In that case `(a, k) ↦ φ a * ψ k` is a smooth homomorphism `A × K → G`
-  (`ContMDiffMonoidMorphism.noncommCoprod`), whose Lie map is `(X, Y) ↦ dφ X + dψ Y`
-  (`TauCeti.Lie.lieMap_noncommCoprod`). It is bijective as soon as `dφ` and `dψ` are injective
-  with complementary ranges (`TauCeti.Lie.bijective_lieMap_noncommCoprod`).
+  ({name (scope := "TauCeti.Geometry.Lie.Exponential.Commute")}`ContMDiffMonoidMorphism.commute_of_lie_lieMap_eq_zero`,
+  in {module}`TauCeti.Geometry.Lie.Exponential.Commute`).
+* In that case $`(a, k) \mapsto \varphi(a) \cdot \psi(k)` is a smooth homomorphism
+  $`A \times K \to G` ({name}`ContMDiffMonoidMorphism.noncommCoprod`), whose Lie map is
+  $`(X, Y) \mapsto d\varphi(X) + d\psi(Y)` ({name}`TauCeti.Lie.lieMap_noncommCoprod`). It is
+  bijective as soon as $`d\varphi` and $`d\psi` are injective with complementary ranges
+  ({forward}`TauCeti.Lie.bijective_lieMap_noncommCoprod`).
 * A smooth homomorphism with bijective Lie map from a connected group to a simply connected one is
   a covering map onto a simply connected space, hence bijective, and it is a local
-  diffeomorphism, hence open. So `A × K → G` is an isomorphism of topological groups
-  (`ContMDiffMonoidMorphism.noncommCoprodContinuousMulEquiv`).
+  diffeomorphism, hence open. So $`A \times K \to G` is an isomorphism of topological groups
+  ({forward}`ContMDiffMonoidMorphism.noncommCoprodContinuousMulEquiv`).
 
-For the splitting along ideals, `A` and `K` are the integral leaf subgroups of `𝔞` and `𝔨` with
-their intrinsic Lie group structures (`LieSubalgebra.integralLeafSubgroupData`). The ideals bracket
-to zero against each other, since `⁅𝔞, 𝔨⁆ ⊆ 𝔞 ⊓ 𝔨 = 0`, so these subgroups commute
-(`LieIdeal.commute_integralLeafSubgroupData_of_disjoint`). The factors are only required to be
-connected, not simply connected: the covering argument needs simple connectivity of `G` alone.
+For the splitting along ideals, $`A` and $`K` are the integral leaf subgroups of $`\mathfrak{a}` and
+$`\mathfrak{k}` with their intrinsic Lie group structures
+({name}`LieSubalgebra.integralLeafSubgroupData`). The ideals bracket to zero against each other,
+since $`[\mathfrak{a}, \mathfrak{k}] \subseteq \mathfrak{a} \sqcap \mathfrak{k} = 0`, so these
+subgroups commute ({name}`LieIdeal.commute_integralLeafSubgroupData_of_disjoint`). The factors are
+only required to be connected, not simply connected: the covering argument needs simple connectivity
+of $`G` alone.
 
 ## Main definitions
 
-* `ContMDiffMonoidMorphism.noncommCoprodContinuousMulEquiv`: the product of two commuting smooth
-  homomorphisms with complementary Lie algebras, as an isomorphism of topological groups onto a
-  simply connected Lie group.
-* `TauCeti.Lie.idealProdContinuousMulEquiv`: a simply connected Lie group is the product of the
-  integral leaf subgroups of two complementary ideals.
-* `TauCeti.Lie.centerProdDerivedContinuousMulEquiv`: the case of the centre and the derived
+* {forward}`ContMDiffMonoidMorphism.noncommCoprodContinuousMulEquiv`: the product of two commuting
+  smooth homomorphisms with complementary Lie algebras, as an isomorphism of topological groups onto
+  a simply connected Lie group.
+* {forward}`TauCeti.Lie.idealProdContinuousMulEquiv`: a simply connected Lie group is the product of
+  the integral leaf subgroups of two complementary ideals.
+* {forward}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`: the case of the centre and the derived
   algebra.
-* `TauCeti.Lie.lieExpCenterProdDerivedContinuousMulEquiv`: the same splitting with the centre
-  factor replaced by the vector group `𝔷`, through the exponential.
+* {forward}`TauCeti.Lie.lieExpCenterProdDerivedContinuousMulEquiv`: the same splitting with the
+  centre factor replaced by the vector group $`\mathfrak{z}`, through the exponential.
 
 ## Main results
 
-* `TauCeti.Lie.bijective_lieMap_noncommCoprod`: the Lie map of the product is bijective for
+* {forward}`TauCeti.Lie.bijective_lieMap_noncommCoprod`: the Lie map of the product is bijective for
   complementary Lie algebras.
-* `TauCeti.Lie.commute_integralLeafSubgroupData_center`: the integral leaf subgroup of the centre
-  is commutative, by `LieSubalgebra.commute_integralLeafSubgroupData_of_isLieAbelian`.
-* `TauCeti.Lie.integralLeafSubgroupData_center_toHom_mem_center`: the subgroup integrating the
-  centre of `𝔤` is central in `G` when `𝔷 ⊕ [𝔤, 𝔤] = 𝔤`.
-* `TauCeti.Lie.center_eq_bot_integralLeafSubgroupData_derivedSeries` and
-  `TauCeti.Lie.derivedSeries_one_eq_top_integralLeafSubgroupData_derivedSeries`: the subgroup
-  integrating `[𝔤, 𝔤]` has centreless, perfect Lie algebra when `𝔷 ⊕ [𝔤, 𝔤] = 𝔤`.
-* `TauCeti.Lie.simplyConnectedSpace_integralLeafSubgroupData_derivedSeries`: it is simply
+* {forward}`TauCeti.Lie.commute_integralLeafSubgroupData_center`: the integral leaf subgroup of the
+  centre is commutative, by {name}`LieSubalgebra.commute_integralLeafSubgroupData_of_isLieAbelian`.
+* {forward}`TauCeti.Lie.integralLeafSubgroupData_center_toHom_mem_center`: the subgroup integrating
+  the centre of $`\mathfrak{g}` is central in $`G` when
+  $`\mathfrak{z} \oplus [\mathfrak{g}, \mathfrak{g}] = \mathfrak{g}`.
+* {forward}`TauCeti.Lie.center_eq_bot_integralLeafSubgroupData_derivedSeries` and
+  {forward}`TauCeti.Lie.derivedSeries_one_eq_top_integralLeafSubgroupData_derivedSeries`: the
+  subgroup integrating $`[\mathfrak{g}, \mathfrak{g}]` has centreless, perfect Lie algebra when
+  $`\mathfrak{z} \oplus [\mathfrak{g}, \mathfrak{g}] = \mathfrak{g}`.
+* {forward}`TauCeti.Lie.simplyConnectedSpace_integralLeafSubgroupData_derivedSeries`: it is simply
   connected.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
-  Chapter V, Theorem 8.1 and its proof (the finite cover `T × K → G`).
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
+  Chapter V, Theorem 8.1 and its proof (the finite cover $`T \times K \to G`).
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012),
   Proposition 11.1.3 and Theorem 12.1.17.
 -/
 
@@ -115,8 +127,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HF : Type*} [TopologicalSpace HF] {J : ModelWithCorners ℝ F HF}
   {G : Type*} [TopologicalSpace G] [ChartedSpace HF G] [Group G] [LieGroup J ∞ G]
 
-/-- The Lie map of the product `(a, k) ↦ φ a * ψ k` of two commuting smooth homomorphisms is
-bijective when the Lie maps of `φ` and `ψ` are injective with complementary ranges. -/
+/-- The Lie map of the product $`(a, k) \mapsto \varphi(a) \cdot \psi(k)` of two commuting smooth
+homomorphisms is bijective when the Lie maps of {lean}`φ` and {lean}`ψ` are injective with
+complementary ranges. -/
 theorem bijective_lieMap_noncommCoprod
     (φ : ContMDiffMonoidMorphism I J ∞ A G) (ψ : ContMDiffMonoidMorphism I' J ∞ K G)
     (h : ∀ a k, Commute (φ a) (ψ k)) (hφ : Injective (lieMap φ)) (hψ : Injective (lieMap ψ))
@@ -138,10 +151,11 @@ theorem bijective_lieMap_noncommCoprod
 
 variable [PreconnectedSpace A] [PreconnectedSpace K] [SimplyConnectedSpace G]
 
-/-- **Splitting a simply connected Lie group into two commuting subgroups.** Let `φ : A → G` and
-`ψ : K → G` be smooth homomorphisms out of connected Lie groups into a simply connected Lie group,
-with commuting images, whose Lie maps are injective with complementary ranges. Then
-`(a, k) ↦ φ a * ψ k` is an isomorphism of topological groups `A × K ≃ₜ* G`. -/
+/-- *Splitting a simply connected Lie group into two commuting subgroups.* Let $`\varphi : A \to G`
+and $`\psi : K \to G` be smooth homomorphisms out of connected Lie groups into a simply connected
+Lie group, with commuting images, whose Lie maps are injective with complementary ranges. Then
+$`(a, k) \mapsto \varphi(a) \cdot \psi(k)` is an isomorphism of topological groups
+{lean}`A × K ≃ₜ* G`. -/
 def _root_.ContMDiffMonoidMorphism.noncommCoprodContinuousMulEquiv
     (φ : ContMDiffMonoidMorphism I J ∞ A G) (ψ : ContMDiffMonoidMorphism I' J ∞ K G)
     (h : ∀ a k, Commute (φ a) (ψ k)) (hφ : Injective (lieMap φ)) (hψ : Injective (lieMap ψ))
@@ -182,10 +196,11 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 variable [SimplyConnectedSpace G]
 
-/-- **A simply connected Lie group is the product of the subgroups integrating two complementary
-ideals.** If the Lie algebra `𝔤` of a simply connected Lie group `G` is the direct sum of two ideals
-`𝔞` and `𝔨`, then `(a, k) ↦ a * k` identifies the product of their integral leaf subgroups, each
-with its intrinsic Lie group structure, with `G` as a topological group. -/
+/-- *A simply connected Lie group is the product of the subgroups integrating two complementary
+ideals.* If the Lie algebra $`\mathfrak{g}` of a simply connected Lie group {lean}`G` is the direct
+sum of two ideals {lean}`𝔞` and {lean}`𝔨`, then $`(a, k) \mapsto a \cdot k` identifies the product
+of their integral leaf subgroups, each with its intrinsic Lie group structure, with {lean}`G` as a
+topological group. -/
 def idealProdContinuousMulEquiv (𝔞 𝔨 : LieIdeal ℝ (LeftInvariantDerivation I G))
     (hc : IsCompl 𝔞 𝔨) :
     ((𝔞 : LieSubalgebra ℝ (LeftInvariantDerivation I G)).integralLeafSubgroupData (I := I)).X ×
@@ -223,13 +238,15 @@ theorem idealProdContinuousMulEquiv_apply (𝔞 𝔨 : LieIdeal ℝ (LeftInvaria
     ImmersedLieSubgroupData.toContMDiffMonoidMorphism_apply,
     ImmersedLieSubgroupData.toContMDiffMonoidMorphism_apply]
 
-/-- **A simply connected Lie group splits along its centre and derived algebra.** If the centre
-`𝔷` and the derived algebra `[𝔤, 𝔤]` of the Lie algebra of a simply connected Lie group `G` are
-complementary, as they are for the Lie algebra of a compact Lie group
-(`TauCeti.Lie.isCompl_center_derivedSeries_one_of_compactSpace`), then `G` is, as a topological
-group, the product of the commutative subgroup integrating the centre `𝔷` of the Lie algebra
-(`TauCeti.Lie.commute_integralLeafSubgroupData_center`) and the subgroup integrating
-`[𝔤, 𝔤]`. -/
+/-- *A simply connected Lie group splits along its centre and derived algebra.* If the centre
+$`\mathfrak{z}` and the derived algebra $`[\mathfrak{g}, \mathfrak{g}]` of the Lie algebra of a
+simply connected Lie group {lean}`G` are complementary, as they are for the Lie algebra of a compact
+Lie group
+({name (scope := "TauCeti.Geometry.Lie.Adjoint.Compact")}`TauCeti.Lie.isCompl_center_derivedSeries_one_of_compactSpace`),
+then {lean}`G` is, as a topological group, the product of the commutative subgroup integrating the
+centre $`\mathfrak{z}` of the Lie algebra
+({forward}`TauCeti.Lie.commute_integralLeafSubgroupData_center`) and the subgroup integrating
+$`[\mathfrak{g}, \mathfrak{g}]`. -/
 def centerProdDerivedContinuousMulEquiv
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :
@@ -258,8 +275,8 @@ theorem centerProdDerivedContinuousMulEquiv_apply
   idealProdContinuousMulEquiv_apply _ _ hc p
 
 omit [SimplyConnectedSpace G] in
-/-- The integral leaf subgroup of the centre `𝔷` of the Lie algebra, the first factor of
-`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`, is commutative. -/
+/-- The integral leaf subgroup of the centre $`\mathfrak{z}` of the Lie algebra, the first factor of
+{name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`, is commutative. -/
 theorem commute_integralLeafSubgroupData_center
     (x y : ((LieAlgebra.center ℝ (LeftInvariantDerivation I G) :
       LieSubalgebra ℝ (LeftInvariantDerivation I G)).integralLeafSubgroupData (I := I)).X) :
@@ -271,9 +288,9 @@ theorem commute_integralLeafSubgroupData_center
     inferInstanceAs (IsLieAbelian (LieAlgebra.center ℝ (LeftInvariantDerivation I G)))
   LieSubalgebra.commute_integralLeafSubgroupData_of_isLieAbelian _ x y
 
-/-- **The subgroup integrating the centre is central.** If the centre `𝔷` and the derived algebra
-`[𝔤, 𝔤]` of the Lie algebra of a simply connected Lie group `G` are complementary, the integral leaf
-subgroup of `𝔷` lies in the centre of `G`. -/
+/-- *The subgroup integrating the centre is central.* If the centre $`\mathfrak{z}` and the derived
+algebra $`[\mathfrak{g}, \mathfrak{g}]` of the Lie algebra of a simply connected Lie group {lean}`G`
+are complementary, the integral leaf subgroup of $`\mathfrak{z}` lies in the centre of {lean}`G`. -/
 theorem integralLeafSubgroupData_center_toHom_mem_center
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1))
@@ -289,7 +306,8 @@ theorem integralLeafSubgroupData_center_toHom_mem_center
     (LieIdeal.commute_integralLeafSubgroupData_of_disjoint _ _ hc.disjoint a p.2).symm).eq
 
 omit [SimplyConnectedSpace G] in
-/-- The Lie map of the subgroup integrating `[𝔤, 𝔤]` has range `[𝔤, 𝔤]`. -/
+/-- The Lie map of the subgroup integrating $`[\mathfrak{g}, \mathfrak{g}]` has range
+$`[\mathfrak{g}, \mathfrak{g}]`. -/
 private theorem range_lieMap_integralLeafSubgroupData_derivedSeries :
     LinearMap.range (lieMap ((LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1 :
       LieSubalgebra ℝ (LeftInvariantDerivation I G)).integralLeafSubgroupData
@@ -298,7 +316,8 @@ private theorem range_lieMap_integralLeafSubgroupData_derivedSeries :
   rw [LieSubalgebra.range_lieMap_integralLeafSubgroupData, LieIdeal.toLieSubalgebra_toSubmodule]
 
 omit [SimplyConnectedSpace G] in
-/-- **The subgroup integrating `[𝔤, 𝔤]` has centreless Lie algebra** when `𝔤 = 𝔷 ⊕ [𝔤, 𝔤]`. -/
+/-- *The subgroup integrating $`[\mathfrak{g}, \mathfrak{g}]` has centreless Lie algebra* when
+$`\mathfrak{g} = \mathfrak{z} \oplus [\mathfrak{g}, \mathfrak{g}]`. -/
 theorem center_eq_bot_integralLeafSubgroupData_derivedSeries
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :
@@ -313,7 +332,8 @@ theorem center_eq_bot_integralLeafSubgroupData_derivedSeries
     range_lieMap_integralLeafSubgroupData_derivedSeries hc
 
 omit [SimplyConnectedSpace G] in
-/-- **The subgroup integrating `[𝔤, 𝔤]` has perfect Lie algebra** when `𝔤 = 𝔷 ⊕ [𝔤, 𝔤]`. -/
+/-- *The subgroup integrating $`[\mathfrak{g}, \mathfrak{g}]` has perfect Lie algebra* when
+$`\mathfrak{g} = \mathfrak{z} \oplus [\mathfrak{g}, \mathfrak{g}]`. -/
 theorem derivedSeries_one_eq_top_integralLeafSubgroupData_derivedSeries
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :
@@ -327,8 +347,9 @@ theorem derivedSeries_one_eq_top_integralLeafSubgroupData_derivedSeries
     (ImmersedLieSubgroupData.injective_lieMap_toContMDiffMonoidMorphism _)
     range_lieMap_integralLeafSubgroupData_derivedSeries hc.sup_eq_top
 
-/-- **The subgroup integrating `[𝔤, 𝔤]` is simply connected** when `𝔤 = 𝔷 ⊕ [𝔤, 𝔤]`, as the second
-factor of `TauCeti.Lie.centerProdDerivedContinuousMulEquiv`. -/
+/-- *The subgroup integrating $`[\mathfrak{g}, \mathfrak{g}]` is simply connected* when
+$`\mathfrak{g} = \mathfrak{z} \oplus [\mathfrak{g}, \mathfrak{g}]`, as the second factor of
+{name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`. -/
 theorem simplyConnectedSpace_integralLeafSubgroupData_derivedSeries
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :
@@ -343,8 +364,8 @@ section Center
 
 variable [T2Space G]
 
-/-- The Lie map of the inclusion of the integral leaf subgroup of the centre `𝔷` is a linear
-isomorphism from its Lie algebra onto `𝔷`. -/
+/-- The Lie map of the inclusion of the integral leaf subgroup of the centre $`\mathfrak{z}` is a
+linear isomorphism from its Lie algebra onto $`\mathfrak{z}`. -/
 private def centerFactorLieEquiv :
     let A := (LieAlgebra.center ℝ (LeftInvariantDerivation I G) :
       LieSubalgebra ℝ (LeftInvariantDerivation I G)).integralLeafSubgroupData (I := I)
@@ -385,7 +406,7 @@ private theorem isMulCommutative_centerFactor :
 attribute [local instance] t2Space_centerFactor isMulCommutative_centerFactor
 
 omit [T2Space G] in
-/-- The integral leaf subgroup of the centre is simply connected, as a factor of `G`. -/
+/-- The integral leaf subgroup of the centre is simply connected, as a factor of {lean}`G`. -/
 private theorem simplyConnectedSpace_centerFactor
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :
@@ -394,10 +415,10 @@ private theorem simplyConnectedSpace_centerFactor
   (simplyConnectedSpace_prod_iff.mp
     (centerProdDerivedContinuousMulEquiv hc).toHomeomorph.toHomotopyEquiv.simplyConnectedSpace).1
 
-/-- The first factor of `TauCeti.Lie.centerProdDerivedContinuousMulEquiv`, the integral leaf
-subgroup of the centre `𝔷`, is the vector group `𝔷` through its exponential: it is a simply
-connected commutative Lie group (`TauCeti.lieExpContinuousAddEquiv`) whose Lie algebra is carried
-onto `𝔷` by the Lie map of its inclusion. -/
+/-- The first factor of {name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv`, the integral leaf
+subgroup of the centre $`\mathfrak{z}`, is the vector group $`\mathfrak{z}` through its exponential:
+it is a simply connected commutative Lie group ({name}`TauCeti.lieExpContinuousAddEquiv`) whose Lie
+algebra is carried onto $`\mathfrak{z}` by the Lie map of its inclusion. -/
 private def centerFactorContinuousMulEquiv
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :
@@ -414,7 +435,7 @@ private def centerFactorContinuousMulEquiv
     (lieExpContinuousAddEquiv (I := A.I') (G := A.X))).toMultiplicative.trans
     (ContinuousMulEquiv.multiplicativeAdditive A.X)
 
-/-- The centre factor carries `z ∈ 𝔷` to `exp z`. -/
+/-- The centre factor carries $`z \in \mathfrak{z}` to $`\exp z`. -/
 private theorem toHom_centerFactorContinuousMulEquiv
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1))
@@ -428,14 +449,15 @@ private theorem toHom_centerFactorContinuousMulEquiv
   -- map of the inclusion (`map_lieExp`), and that Lie map inverts the linear isomorphism onto `𝔷`.
   simp [centerFactorContinuousMulEquiv, lieMap_centerFactorLieEquiv_symm]
 
-/-- **The centre factor of a simply connected Lie group is the centre of its Lie algebra.** If the
-centre `𝔷` and the derived algebra `[𝔤, 𝔤]` of the Lie algebra of a simply connected Lie group `G`
-are complementary, then `(z, k) ↦ exp z * k` identifies the product of the vector group `𝔷` with
-the subgroup integrating `[𝔤, 𝔤]` with `G`, as a topological group
-(`TauCeti.Lie.lieExpCenterProdDerivedContinuousMulEquiv_apply`). The first factor of
-`TauCeti.Lie.centerProdDerivedContinuousMulEquiv` is a simply connected commutative Lie group
-with Lie algebra `𝔷`, so its exponential is an isomorphism from `𝔷`
-(`TauCeti.lieExpContinuousAddEquiv`). -/
+/-- *The centre factor of a simply connected Lie group is the centre of its Lie algebra.* If the
+centre $`\mathfrak{z}` and the derived algebra $`[\mathfrak{g}, \mathfrak{g}]` of the Lie algebra of
+a simply connected Lie group {lean}`G` are complementary, then $`(z, k) \mapsto \exp z \cdot k`
+identifies the product of the vector group $`\mathfrak{z}` with the subgroup integrating
+$`[\mathfrak{g}, \mathfrak{g}]` with {lean}`G`, as a topological group
+({forward}`TauCeti.Lie.lieExpCenterProdDerivedContinuousMulEquiv_apply`). The first factor of
+{name}`TauCeti.Lie.centerProdDerivedContinuousMulEquiv` is a simply connected commutative Lie group
+with Lie algebra $`\mathfrak{z}`, so its exponential is an isomorphism from $`\mathfrak{z}`
+({name}`TauCeti.lieExpContinuousAddEquiv`). -/
 def lieExpCenterProdDerivedContinuousMulEquiv
     (hc : IsCompl (LieAlgebra.center ℝ (LeftInvariantDerivation I G))
       (LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1)) :

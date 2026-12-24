@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Lie.ContinuousFunctor
 public import TauCeti.Geometry.Lie.UniversalCover
 
+set_option doc.verso true
+
 /-!
 # Lie-map descent through a universal covering
 

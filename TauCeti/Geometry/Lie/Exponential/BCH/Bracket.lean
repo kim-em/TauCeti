@@ -13,45 +13,50 @@ import TauCeti.Analysis.Calculus.Deriv.Second
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.SecondOrderExpansion
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bracket term of the local Baker--Campbell--Hausdorff germ
 
-For a finite-dimensional real Lie group `G` with Lie algebra `𝔤` of left-invariant derivations,
-the local Baker--Campbell--Hausdorff germ `TauCeti.lieLocalBCH I G` is the germ at the origin of
-`bch X Y = lieLog (lieExp X * lieExp Y)`. Its first-order law
-`TauCeti.hasFDerivAt_lieLocalBCH_representative` says that `bch X Y = X + Y + o(‖(X, Y)‖)`. This
-file proves the next term:
+For a finite-dimensional real Lie group $`G` with Lie algebra $`\mathfrak{g}` of left-invariant
+derivations, the local Baker--Campbell--Hausdorff germ {name}`TauCeti.lieLocalBCH` of $`I` and $`G`
+is the germ at the origin of
+$`\operatorname{bch}(X, Y) = \operatorname{lieLog}(\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y))`.
+Its first-order law {name}`TauCeti.hasFDerivAt_lieLocalBCH_representative` says that
+$`\operatorname{bch}(X, Y) = X + Y + o(\|(X, Y)\|)`. This file proves the next term:
 
-`bch X Y = X + Y + ½ ⁅X, Y⁆ + O(‖(X, Y)‖ ³)`,
+$`\operatorname{bch}(X, Y) = X + Y + \tfrac{1}{2}[X, Y] + O(\|(X, Y)\|^3)`,
 
-so the local group law of `G` is determined to second order by the Lie bracket of `𝔤`. For the
-units of a Banach algebra this is `NormedSpace.isBigO_log_exp_mul_exp_sub_firstOrder`, proved
-from the exponential and logarithm series; for an abstract Lie group there is no series, and the
-bracket enters through the adjoint representation instead.
+so the local group law of $`G` is determined to second order by the Lie bracket of $`\mathfrak{g}`.
+For the units of a Banach algebra this is
+{name (scope := "TauCeti.Analysis.Normed.Algebra.BCH.FirstOrder")}`NormedSpace.isBigO_log_exp_mul_exp_sub_firstOrder`,
+proved from the exponential and logarithm series; for an abstract Lie group there is no series, and
+the bracket enters through the adjoint representation instead.
 
 The second derivative of the germ at the origin is computed from four identities between curves
 through the origin, the last of which comes from conjugation and the adjoint-exponential formula
-`LeftInvariantDerivation.Ad_lieExp_apply`; the remainder estimate is then the second-order Taylor
-expansion `ContDiffAt.isBigO_sub_taylor_two`.
+{name}`LeftInvariantDerivation.Ad_lieExp_apply`; the remainder estimate is then the second-order
+Taylor expansion {name}`ContDiffAt.isBigO_sub_taylor_two`.
 
 ## Main results
 
-* `TauCeti.fderiv_fderiv_lieLocalBCH_representative_apply`: the second derivative of the local
-  BCH germ at the origin is `(p, q) ↦ ½ (⁅p.1, q.2⁆ + ⁅q.1, p.2⁆)`.
-* `TauCeti.isBigO_lieLocalBCH_representative_sub_bracket`: **the bracket term**,
-  `bch X Y = X + Y + ½ ⁅X, Y⁆ + O(‖(X, Y)‖ ³)`.
-* `TauCeti.isBigO_sub_bracket_of_coe_eq_lieLocalBCH`: the same for an arbitrary representative
-  of `TauCeti.lieLocalBCH I G`.
-* `TauCeti.isBigO_lieLocalBCH_representative_sub_swap_sub_bracket` gives
-  `bch X Y - bch Y X = ⁅X, Y⁆ + O(‖(X, Y)‖³)`.
+* {forward}`TauCeti.fderiv_fderiv_lieLocalBCH_representative_apply`: the second derivative of the
+  local BCH germ at the origin is $`(p, q) \mapsto \tfrac{1}{2}([p_1, q_2] + [q_1, p_2])`.
+* {forward}`TauCeti.isBigO_lieLocalBCH_representative_sub_bracket`: *the bracket term*,
+  $`\operatorname{bch}(X, Y) = X + Y + \tfrac{1}{2}[X, Y] + O(\|(X, Y)\|^3)`.
+* {forward}`TauCeti.isBigO_sub_bracket_of_coe_eq_lieLocalBCH`: the same for an arbitrary
+  representative of {name}`TauCeti.lieLocalBCH`.
+* {forward}`TauCeti.isBigO_lieLocalBCH_representative_sub_swap_sub_bracket` gives
+  $`\operatorname{bch}(X, Y) - \operatorname{bch}(Y, X) = [X, Y] + O(\|(X, Y)\|^3)`.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Chapter 3, where the commutator is introduced as the
   second-order term of the group law in exponential coordinates.
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Chapter 5.
 -/
 
@@ -78,10 +83,11 @@ private local instance : FiniteDimensional ℝ (LeftInvariantDerivation I G) :=
 private local instance : CompleteSpace (LeftInvariantDerivation I G) :=
   FiniteDimensional.completeSpace ℝ _
 
-/-- The linear algebra closing the computation of the second derivative of the local BCH germ:
-a symmetric bilinear map `S` on pairs of left-invariant derivations whose quadratic form vanishes
-on both coordinate axes and on the diagonal, and satisfies
-`S (X, Y) (X, Y) = S (Y, X) (Y, X) + 2 ⁅X, Y⁆`, is `(p, q) ↦ ½ (⁅p.1, q.2⁆ + ⁅q.1, p.2⁆)`. -/
+/-- The linear algebra closing the computation of the second derivative of the local BCH germ: a
+symmetric bilinear map {lean}`S` on pairs of left-invariant derivations whose quadratic form
+vanishes on both coordinate axes and on the diagonal, and satisfies
+$`S((X, Y), (X, Y)) = S((Y, X), (Y, X)) + 2[X, Y]`, is
+$`(p, q) \mapsto \tfrac{1}{2}([p_1, q_2] + [q_1, p_2])`. -/
 private theorem apply_eq_of_bch_identities
     (S : LeftInvariantDerivation I G × LeftInvariantDerivation I G →L[ℝ]
       LeftInvariantDerivation I G × LeftInvariantDerivation I G →L[ℝ] LeftInvariantDerivation I G)
@@ -130,9 +136,10 @@ private theorem apply_eq_of_bch_identities
     Prod.snd_add, zero_add, add_zero, smul_add]
   abel
 
-/-- Conjugation by `lieExp (t • X)` moves `lieExp (t • Y)` across `lieExp (t • X)`, which relates
-the quadratic form of the second derivative of the local BCH germ at `(X, Y)` and at `(Y, X)`:
-`S (X, Y) (X, Y) = S (Y, X) (Y, X) + 2 ⁅X, Y⁆`. -/
+/-- Conjugation by $`\operatorname{lieExp}(t \cdot X)` moves $`\operatorname{lieExp}(t \cdot Y)`
+across $`\operatorname{lieExp}(t \cdot X)`, which relates the quadratic form of the second
+derivative of the local BCH germ at $`(X, Y)` and at $`(Y, X)`:
+$`S((X, Y), (X, Y)) = S((Y, X), (Y, X)) + 2[X, Y]`. -/
 private theorem fderiv_fderiv_lieLocalBCH_representative_apply_swap
     (X Y : LeftInvariantDerivation I G) :
     fderiv ℝ (fderiv ℝ fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
@@ -187,9 +194,11 @@ private theorem fderiv_fderiv_lieLocalBCH_representative_apply_swap
   rw [hργ, iteratedDeriv_two_comp (by rwa [hγ0]) hγc, hρ0, hγ0, hρ', hρ'', hγ', hγ'', hDf] at h
   simpa [hB0, A] using h.symm
 
-/-- **The second derivative of the local BCH germ.** At the origin, the second derivative of the
-representative `(X, Y) ↦ lieLog (lieExp X * lieExp Y)` of `TauCeti.lieLocalBCH I G` is the
-symmetric bilinear map `(p, q) ↦ ½ (⁅p.1, q.2⁆ + ⁅q.1, p.2⁆)`. -/
+/-- *The second derivative of the local BCH germ.* At the origin, the second derivative of the
+representative
+$`(X, Y) \mapsto \operatorname{lieLog}(\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y))` of
+{lean}`TauCeti.lieLocalBCH I G` is the symmetric bilinear map
+$`(p, q) \mapsto \tfrac{1}{2}([p_1, q_2] + [q_1, p_2])`. -/
 theorem fderiv_fderiv_lieLocalBCH_representative_apply
     (p q : LeftInvariantDerivation I G × LeftInvariantDerivation I G) :
     fderiv ℝ (fderiv ℝ fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
@@ -231,9 +240,10 @@ theorem fderiv_fderiv_lieLocalBCH_representative_apply
   exact apply_eq_of_bch_identities _ hsymm hfst hsnd hdiag
     fderiv_fderiv_lieLocalBCH_representative_apply_swap p q
 
-/-- **The bracket term of the local Baker--Campbell--Hausdorff germ.** Near the origin,
-`bch X Y = X + Y + ½ ⁅X, Y⁆ + O(‖(X, Y)‖ ³)`: to second order, the local group law of `G` read
-in the exponential chart is determined by the Lie bracket of `𝔤`. -/
+/-- *The bracket term of the local Baker--Campbell--Hausdorff germ.* Near the origin,
+$`\operatorname{bch}(X, Y) = X + Y + \tfrac{1}{2}[X, Y] + O(\|(X, Y)\|^3)`: to second order, the
+local group law of {lean}`G` read in the exponential chart is determined by the Lie bracket of
+$`\mathfrak{g}`. -/
 theorem isBigO_lieLocalBCH_representative_sub_bracket :
     (fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
         lieLog (I := I) (lieExp p.1 * lieExp p.2) - (p.1 + p.2 + (2⁻¹ : ℝ) • ⁅p.1, p.2⁆))
@@ -247,8 +257,8 @@ theorem isBigO_lieLocalBCH_representative_sub_bracket :
     ContinuousLinearMap.coe_snd', Prod.fst_sub, Prod.snd_sub]
   module
 
-/-- **The bracket term for an arbitrary representative** of the local Baker--Campbell--Hausdorff
-germ: `f X Y = X + Y + ½ ⁅X, Y⁆ + O(‖(X, Y)‖ ³)`. -/
+/-- *The bracket term for an arbitrary representative* of the local Baker--Campbell--Hausdorff
+germ: $`f(X, Y) = X + Y + \tfrac{1}{2}[X, Y] + O(\|(X, Y)\|^3)`. -/
 theorem isBigO_sub_bracket_of_coe_eq_lieLocalBCH
     (f : LeftInvariantDerivation I G × LeftInvariantDerivation I G → LeftInvariantDerivation I G)
     (hf : (↑f : Germ (𝓝 ((0, 0) : LeftInvariantDerivation I G × LeftInvariantDerivation I G))

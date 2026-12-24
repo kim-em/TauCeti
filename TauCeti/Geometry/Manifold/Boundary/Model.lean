@@ -10,30 +10,34 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Topology.Perfect
 public import TauCeti.LinearAlgebra.Dual.Lemmas
 import TauCeti.Geometry.Manifold.ModelWithCorners.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary model of a Euclidean half-space
 
-This file identifies the frontier of Mathlib's `(n + 1)`-dimensional manifold-with-boundary
-model `𝓡∂ (n + 1)` with the boundaryless model `𝓡 n`.  Concretely, the frontier is the
-coordinate hyperplane where the zeroth coordinate vanishes; deleting that coordinate gives a
-continuous linear equivalence with `EuclideanSpace ℝ (Fin n)`.
+This file identifies the frontier of Mathlib's $`(n + 1)`-dimensional manifold-with-boundary model
+$`\mathcal{R}\partial (n + 1)` with the boundaryless model $`\mathcal{R} n`. Concretely, the
+frontier is the coordinate hyperplane where the zeroth coordinate vanishes; deleting that coordinate
+gives a continuous linear equivalence with {forward_lean}`EuclideanSpace ℝ (Fin n)`.
 
-The construction is the standard-model prerequisite for putting a manifold structure on the
-boundary of a manifold modeled on a Euclidean half-space.  The parametrization and projection API
-below is intended to let boundary charts use this identification without unfolding its coordinate
-construction.  The file also splits the ambient Euclidean space into boundary and normal
-coordinates; the boundary inclusion and the standard product collar both use this one coordinate
-equivalence, and `TauCeti.euclideanFinConsEquiv` is the same equivalence with the boundary
-coordinates given as a function on `Fin k`, reindexed along `k = n`.  Finally,
-`ContinuousLinearMap.exists_pos_eq_mul_apply_zero_of_eventually_pos` recognises a linear functional
-that is positive off the hyperplane near a boundary point within the half-space as a positive
-multiple of the boundary coordinate. Multiplication by a positive scalar is a diffeomorphism of the
-half-space model, `TauCeti.EuclideanHalfSpace.smulDiffeomorph`. The model is not boundaryless
-(`TauCeti.not_boundaryless_modelWithCornersEuclideanHalfSpace`), so results stated for boundaryless
-models, such as the transport `TauCeti.BoundarylessModel` to the model vector space, do not apply
-to it. The half-space is Hausdorff (`EuclideanHalfSpace.instT2Space`), and in positive dimension it
-has no isolated points (`EuclideanHalfSpace.instPerfectSpace`).
+The construction is the standard-model prerequisite for putting a manifold structure on the boundary
+of a manifold modeled on a Euclidean half-space. The parametrization and projection API below is
+intended to let boundary charts use this identification without unfolding its coordinate
+construction. The file also splits the ambient Euclidean space into boundary and normal coordinates;
+the boundary inclusion and the standard product collar both use this one coordinate equivalence, and
+{forward}`TauCeti.euclideanFinConsEquiv` is the same equivalence with the boundary coordinates given
+as a function on {forward_lean}`Fin k`, reindexed along $`k = n`. Finally,
+{forward}`ContinuousLinearMap.exists_pos_eq_mul_apply_zero_of_eventually_pos` recognises a linear
+functional that is positive off the hyperplane near a boundary point within the half-space as a
+positive multiple of the boundary coordinate. Multiplication by a positive scalar is a
+diffeomorphism of the half-space model, {forward}`TauCeti.EuclideanHalfSpace.smulDiffeomorph`. The
+model is not boundaryless ({forward}`TauCeti.not_boundaryless_modelWithCornersEuclideanHalfSpace`),
+so results stated for boundaryless models, such as the transport `TauCeti.BoundarylessModel` to the
+model vector space, do not apply to it. The half-space is Hausdorff
+({forward}`EuclideanHalfSpace.instT2Space`), and in positive dimension it has no isolated points
+({forward}`EuclideanHalfSpace.instPerfectSpace`).
 -/
 
 public section
@@ -44,7 +48,7 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- Identify `EuclideanSpace ℝ (Fin n) × ℝ` with `EuclideanSpace ℝ (Fin (n + 1))` by
+/-- Identify {lean}`EuclideanSpace ℝ (Fin n) × ℝ` with {lean}`EuclideanSpace ℝ (Fin (n + 1))` by
 placing the real factor in the zeroth coordinate.  The first factor parametrizes the boundary
 hyperplane and the second is its normal coordinate. -/
 noncomputable def euclideanHalfSpaceBoundaryNormalEquiv (n : ℕ) :
@@ -68,11 +72,11 @@ theorem euclideanHalfSpaceBoundaryNormalEquiv_apply_succ (n : ℕ)
     euclideanHalfSpaceBoundaryNormalEquiv n (x, r) i.succ = x i := by
   simp [euclideanHalfSpaceBoundaryNormalEquiv]
 
-/-- The continuous linear equivalence `(t, v) ↦ (t, v ∘ Fin.cast hk.symm)` of `ℝ × (Fin k → ℝ)`
-with `ℝⁿ⁺¹`, for `k = n`: the scalar `t` is the normal coordinate in slot `0`, and `v`, reindexed
-along `k = n` by `LinearEquiv.funCongrLeft`, gives the coordinates in slots `1, …, n`. It is the
-boundary-normal identification `TauCeti.euclideanHalfSpaceBoundaryNormalEquiv n` after this
-reindexing. -/
+/-- The continuous linear equivalence `(t, v) ↦ (t, v ∘ Fin.cast hk.symm)` of
+{lean}`ℝ × (Fin k → ℝ)` with $`\mathbb{R}^{n+1}`, for $`k = n`: the scalar $`t` is the normal
+coordinate in slot $`0`, and $`v`, reindexed along $`k = n` by {name}`LinearEquiv.funCongrLeft`,
+gives the coordinates in slots $`1, \ldots, n`. It is the boundary-normal identification
+{lean}`TauCeti.euclideanHalfSpaceBoundaryNormalEquiv n` after this reindexing. -/
 noncomputable def euclideanFinConsEquiv {k n : ℕ} (hk : k = n) :
     (ℝ × (Fin k → ℝ)) ≃L[ℝ] EuclideanSpace ℝ (Fin (n + 1)) :=
   (ContinuousLinearEquiv.prodComm ℝ ℝ (Fin k → ℝ)).trans <|
@@ -80,27 +84,28 @@ noncomputable def euclideanFinConsEquiv {k n : ℕ} (hk : k = n) :
       (EuclideanSpace.equiv (Fin n) ℝ).symm).prodCongr (ContinuousLinearEquiv.refl ℝ ℝ)).trans
     (euclideanHalfSpaceBoundaryNormalEquiv n)
 
-/-- The zeroth coordinate of `TauCeti.euclideanFinConsEquiv` is the normal coordinate. -/
+/-- The zeroth coordinate of {name}`TauCeti.euclideanFinConsEquiv` is the normal coordinate. -/
 @[simp]
 theorem euclideanFinConsEquiv_apply_zero {k n : ℕ} (hk : k = n) (p : ℝ × (Fin k → ℝ)) :
     euclideanFinConsEquiv hk p 0 = p.1 := by
   simp [euclideanFinConsEquiv]
 
-/-- The coordinates of `TauCeti.euclideanFinConsEquiv` in slots `1, …, n` are the tangential
-coordinates, reindexed along `k = n`. -/
+/-- The coordinates of {name}`TauCeti.euclideanFinConsEquiv` in slots $`1, \ldots, n` are the
+tangential coordinates, reindexed along $`k = n`. -/
 @[simp]
 theorem euclideanFinConsEquiv_apply_succ {k n : ℕ} (hk : k = n) (p : ℝ × (Fin k → ℝ))
     (i : Fin n) : euclideanFinConsEquiv hk p i.succ = p.2 (Fin.cast hk.symm i) := by
   simp [euclideanFinConsEquiv]
 
-/-- The inverse of `TauCeti.euclideanFinConsEquiv` reads the normal coordinate from slot `0`. -/
+/-- The inverse of {name}`TauCeti.euclideanFinConsEquiv` reads the normal coordinate from slot $`0`.
+-/
 @[simp]
 theorem euclideanFinConsEquiv_symm_apply_fst {k n : ℕ} (hk : k = n)
     (v : EuclideanSpace ℝ (Fin (n + 1))) : ((euclideanFinConsEquiv hk).symm v).1 = v 0 := by
   simpa using (euclideanFinConsEquiv_apply_zero hk ((euclideanFinConsEquiv hk).symm v)).symm
 
-/-- The inverse of `TauCeti.euclideanFinConsEquiv` reads the tangential coordinates from slots
-`1, …, n`, reindexed along `k = n`. -/
+/-- The inverse of {name}`TauCeti.euclideanFinConsEquiv` reads the tangential coordinates from slots
+$`1, \ldots, n`, reindexed along $`k = n`. -/
 @[simp]
 theorem euclideanFinConsEquiv_symm_apply_snd {k n : ℕ} (hk : k = n)
     (v : EuclideanSpace ℝ (Fin (n + 1))) (j : Fin k) :
@@ -108,7 +113,7 @@ theorem euclideanFinConsEquiv_symm_apply_snd {k n : ℕ} (hk : k = n)
   simpa using
     (euclideanFinConsEquiv_apply_succ hk ((euclideanFinConsEquiv hk).symm v) (Fin.cast hk j)).symm
 
-/-- The coordinate hyperplane which is the boundary of the `(n + 1)`-dimensional Euclidean
+/-- The coordinate hyperplane which is the boundary of the $`(n + 1)`-dimensional Euclidean
 half-space. -/
 def euclideanHalfSpaceBoundary (n : ℕ) :
     Submodule ℝ (EuclideanSpace ℝ (Fin (n + 1))) where
@@ -156,7 +161,7 @@ theorem euclideanHalfSpaceBoundaryNormalEquiv_apply_zero_eq_boundaryParam (n : �
   ext i
   refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
 
-/-- Delete the zeroth coordinate of a point in `(n + 1)`-dimensional Euclidean space. -/
+/-- Delete the zeroth coordinate of a point in $`(n + 1)`-dimensional Euclidean space. -/
 noncomputable def euclideanHalfSpaceBoundaryProj (n : ℕ) :
     EuclideanSpace ℝ (Fin (n + 1)) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
   (ContinuousLinearMap.fst ℝ (EuclideanSpace ℝ (Fin n)) ℝ).comp
@@ -257,8 +262,8 @@ theorem euclideanHalfSpaceBoundary_eq_frontier (n : ℕ) :
   ext x
   simp [eq_comm]
 
-/-- Inserting `0` at coordinate `0` of `Fin n → ℝ` corresponds under
-`(EuclideanSpace.equiv _ ℝ).symm` to `euclideanHalfSpaceBoundaryParam n`. -/
+/-- Inserting $`0` at coordinate $`0` of {lean}`Fin n → ℝ` corresponds under
+{lean}`(EuclideanSpace.equiv _ ℝ).symm` to {lean}`euclideanHalfSpaceBoundaryParam n`. -/
 theorem euclideanSpace_equiv_symm_finCons_zero (n : ℕ) (y : Fin n → ℝ) :
     (EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm (Fin.cons 0 y) =
       euclideanHalfSpaceBoundaryParam n ((EuclideanSpace.equiv (Fin n) ℝ).symm y) := by
@@ -266,25 +271,25 @@ theorem euclideanSpace_equiv_symm_finCons_zero (n : ℕ) (y : Fin n → ℝ) :
   refine Fin.cases ?_ (fun j ↦ ?_) k <;>
     simp [euclideanHalfSpaceBoundaryParam_apply_zero, euclideanHalfSpaceBoundaryParam_apply_succ]
 
-/-- The preimage of `range (𝓡∂ (n + 1))` under `(EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm` is
-the coordinate half-space `{x | 0 ≤ x 0}`. -/
+/-- The preimage of {lean}`range (𝓡∂ (n + 1))` under
+{lean}`(EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm` is the coordinate half-space `{x | 0 ≤ x 0}`. -/
 theorem preimage_euclideanSpace_equiv_symm_range_modelWithCornersEuclideanHalfSpace (n : ℕ) :
     (EuclideanSpace.equiv (Fin (n + 1)) ℝ).symm ⁻¹' range (𝓡∂ (n + 1)) =
       {x : Fin (n + 1) → ℝ | 0 ≤ x 0} := by
   ext x
   simp [range_modelWithCornersEuclideanHalfSpace]
 
-/-- The half-space model `𝓡∂ (n + 1)` sends a point to the frontier of its range exactly when the
-zeroth coordinate of the point vanishes. -/
+/-- The half-space model $`\mathcal{R}\partial (n + 1)` sends a point to the frontier of its range
+exactly when the zeroth coordinate of the point vanishes. -/
 theorem modelWithCornersEuclideanHalfSpace_mem_frontier_range_iff {n : ℕ}
     (z : EuclideanHalfSpace (n + 1)) :
     (𝓡∂ (n + 1)) z ∈ frontier (range (𝓡∂ (n + 1))) ↔ z.val 0 = 0 := by
   rw [frontier_range_modelWithCornersEuclideanHalfSpace, modelWithCornersEuclideanHalfSpace_toFun]
   exact eq_comm
 
-/-- **The half-space model is not boundaryless.** The range of `𝓡∂ n`, `n ≠ 0`, is the closed
-half-space `{y | 0 ≤ y 0}`, which misses the points with negative zeroth coordinate; for `n = 1` it
-is the half-line `[0, ∞)` of `ℝ¹`. -/
+/-- *The half-space model is not boundaryless.* The range of $`\mathcal{R}\partial n`, $`n \ne 0`,
+is the closed half-space `{y | 0 ≤ y 0}`, which misses the points with negative zeroth coordinate;
+for $`n = 1` it is the half-line $`[0, \infty)` of $`\mathbb{R}^1`. -/
 theorem not_boundaryless_modelWithCornersEuclideanHalfSpace (n : ℕ) [NeZero n] :
     ¬(𝓡∂ n).Boundaryless := by
   intro h
@@ -298,13 +303,13 @@ namespace EuclideanHalfSpace
 
 variable {n : ℕ}
 
-/-- Parametrize the boundary of the `(n + 1)`-dimensional Euclidean half-space by inserting a
+/-- Parametrize the boundary of the $`(n + 1)`-dimensional Euclidean half-space by inserting a
 zero as the zeroth coordinate. -/
 noncomputable def boundaryParam (n : ℕ) :
     EuclideanSpace ℝ (Fin n) → EuclideanHalfSpace (n + 1) :=
   fun x ↦ ⟨euclideanHalfSpaceBoundaryParam n x, by simp⟩
 
-/-- Delete the zeroth coordinate of a point of the `(n + 1)`-dimensional Euclidean half-space. -/
+/-- Delete the zeroth coordinate of a point of the $`(n + 1)`-dimensional Euclidean half-space. -/
 noncomputable def boundaryProj (n : ℕ) :
     EuclideanHalfSpace (n + 1) → EuclideanSpace ℝ (Fin n) :=
   fun y ↦ euclideanHalfSpaceBoundaryProj n y.val
@@ -344,8 +349,8 @@ theorem continuous_boundaryParam : Continuous (boundaryParam n) :=
 theorem continuous_boundaryProj : Continuous (boundaryProj n) :=
   (euclideanHalfSpaceBoundaryProj n).continuous.comp continuous_subtypeVal
 
-/-- The inverse of the model map `𝓡∂ (n + 1)` sends the parametrized coordinate hyperplane to the
-boundary parametrization. -/
+/-- The inverse of the model map $`\mathcal{R}\partial (n + 1)` sends the parametrized coordinate
+hyperplane to the boundary parametrization. -/
 @[simp]
 theorem modelWithCornersEuclideanHalfSpace_symm_boundaryParam
     (x : EuclideanSpace ℝ (Fin n)) :
@@ -376,7 +381,8 @@ private theorem smul_mem_range (hε : 0 < ε) (x : EuclideanHalfSpace m) :
     modelWithCornersEuclideanHalfSpace_apply]
   exact smul_val_zero_nonneg hε x
 
-/-- Multiplication by `ε` on the half-space model, the map underlying `smulDiffeomorph`. -/
+/-- Multiplication by {lean}`ε` on the half-space model, the map underlying
+{forward}`smulDiffeomorph`. -/
 private noncomputable def smulMap (hε : 0 < ε) (x : EuclideanHalfSpace m) :
     EuclideanHalfSpace m :=
   ⟨ε • x.val, smul_val_zero_nonneg hε x⟩
@@ -394,8 +400,8 @@ private theorem contMDiff_smulMap (hε : 0 < ε) :
     modelWithCornersEuclideanHalfSpace_symm_apply_of_le (smul_val_zero_nonneg hε x)]
 
 variable (m k) in
-/-- **Scaling the half-space model.** Multiplication by a positive scalar `ε` is a `C^k`
-diffeomorphism of the Euclidean half-space, with inverse multiplication by `ε⁻¹`. -/
+/-- *Scaling the half-space model.* Multiplication by a positive scalar {lean}`ε` is a $`C^k`
+diffeomorphism of the Euclidean half-space, with inverse multiplication by $`\varepsilon^{-1}`. -/
 noncomputable def smulDiffeomorph (hε : 0 < ε) :
     EuclideanHalfSpace m ≃ₘ^k⟮𝓡∂ m, 𝓡∂ m⟯ EuclideanHalfSpace m where
   toFun := smulMap hε
@@ -405,28 +411,29 @@ noncomputable def smulDiffeomorph (hε : 0 < ε) :
   contMDiff_toFun := contMDiff_smulMap hε
   contMDiff_invFun := contMDiff_smulMap (inv_pos.2 hε)
 
-/-- The scaling diffeomorphism multiplies the underlying vector by `ε`. -/
+/-- The scaling diffeomorphism multiplies the underlying vector by {lean}`ε`. -/
 @[simp]
 theorem coe_smulDiffeomorph_apply (hε : 0 < ε) (x : EuclideanHalfSpace m) :
     (smulDiffeomorph m k hε x).val = ε • x.val := (rfl)
 
-/-- The inverse of the scaling diffeomorphism multiplies the underlying vector by `ε⁻¹`. -/
+/-- The inverse of the scaling diffeomorphism multiplies the underlying vector by
+$`\varepsilon^{-1}`. -/
 theorem coe_smulDiffeomorph_symm_apply (hε : 0 < ε) (x : EuclideanHalfSpace m) :
     ((smulDiffeomorph m k hε).symm x).val = ε⁻¹ • x.val := (rfl)
 
-/-- The inverse of scaling by `ε` is scaling by `ε⁻¹`. -/
+/-- The inverse of scaling by {lean}`ε` is scaling by $`\varepsilon^{-1}`. -/
 @[simp]
 theorem smulDiffeomorph_symm (hε : 0 < ε) :
     (smulDiffeomorph m k hε).symm = smulDiffeomorph m k (inv_pos.2 hε) :=
   Diffeomorph.ext fun _ ↦ rfl
 
 variable (m k) in
-/-- Scaling by `1` is the identity. -/
+/-- Scaling by $`1` is the identity. -/
 @[simp]
 theorem smulDiffeomorph_one : smulDiffeomorph m k one_pos = Diffeomorph.refl (𝓡∂ m) _ k :=
   Diffeomorph.ext fun x ↦ Subtype.ext (one_smul ℝ x.val)
 
-/-- Scaling by `δ` and then by `ε` is scaling by `ε * δ`. -/
+/-- Scaling by {lean}`δ` and then by {lean}`ε` is scaling by $`\varepsilon \cdot \delta`. -/
 @[simp]
 theorem smulDiffeomorph_trans {δ : ℝ} (hε : 0 < ε) (hδ : 0 < δ) :
     (smulDiffeomorph m k hδ).trans (smulDiffeomorph m k hε) =
@@ -467,9 +474,10 @@ end TauCeti
 namespace ContinuousLinearMap
 
 open Filter Topology in
-/-- A continuous linear functional on `ℝᵏ` which vanishes at a point `p` of the boundary hyperplane
-of the half-space `{y | y 0 ≥ 0}`, and which near `p` within the half-space is positive off the
-hyperplane, is a positive multiple of the boundary coordinate `u ↦ u 0`. -/
+/-- A continuous linear functional on $`\mathbb{R}^k` which vanishes at a point {lean}`p` of the
+boundary hyperplane of the half-space `{y | y 0 ≥ 0}`, and which near {lean}`p` within the
+half-space is positive off the hyperplane, is a positive multiple of the boundary coordinate
+$`u \mapsto u 0`. -/
 theorem exists_pos_eq_mul_apply_zero_of_eventually_pos {k : ℕ} [NeZero k]
     (ν : EuclideanSpace ℝ (Fin k) →L[ℝ] ℝ) {p : EuclideanSpace ℝ (Fin k)} (hp : p 0 = 0)
     (hνp : ν p = 0) (hpos : ∀ᶠ u in 𝓝[{y | 0 ≤ y 0}] p, 0 < u 0 → 0 < ν u) :
@@ -517,12 +525,12 @@ theorem exists_pos_eq_mul_apply_zero_of_eventually_pos {k : ℕ} [NeZero k]
 
 end ContinuousLinearMap
 
-/-- The half-space is Hausdorff, as a subspace of `EuclideanSpace ℝ (Fin n)`. -/
+/-- The half-space is Hausdorff, as a subspace of {lean}`EuclideanSpace ℝ (Fin n)`. -/
 instance EuclideanHalfSpace.instT2Space {n : ℕ} [NeZero n] : T2Space (EuclideanHalfSpace n) :=
   inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin n) // 0 ≤ x 0})
 
 /-- A half-space of positive dimension has no isolated points, as a manifold modelled on itself
-(`ModelWithCorners.perfectSpace`). -/
+({name}`ModelWithCorners.perfectSpace`). -/
 instance EuclideanHalfSpace.instPerfectSpace {n : ℕ} [NeZero n] :
     PerfectSpace (EuclideanHalfSpace n) :=
   ModelWithCorners.perfectSpace (𝓡∂ n) (EuclideanHalfSpace n)

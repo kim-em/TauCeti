@@ -8,66 +8,74 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 public import TauCeti.Geometry.Manifold.IsManifold.Interior.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological invariance of the boundary of a manifold
 
 Mathlib defines the interior and boundary points of a manifold with corners through the preferred
-chart at each point, and proves that every other chart detects them only for `C¹` manifolds
-(`ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`), by a derivative argument. This file proves
-the same chart independence for topological manifolds modelled on a finite-dimensional space, by
-invariance of domain (`IsOpen.image_of_continuousOn_of_injOn`). So the boundary of a manifold
-whose transition maps are merely continuous, for instance PL, can be read off in any chart. Over a
-field other than `ℝ` or `ℂ` the range of a model with corners is the whole space, so there is no
-boundary; over `ℂ` the real invariance of domain applies after restricting scalars.
+chart at each point, and proves that every other chart detects them only for $`C^1` manifolds
+({name}`ModelWithCorners.isInteriorPoint_iff_of_mem_atlas`), by a derivative argument. This file
+proves the same chart independence for topological manifolds modelled on a finite-dimensional space,
+by invariance of domain ({name}`IsOpen.image_of_continuousOn_of_injOn`). So the boundary of a
+manifold whose transition maps are merely continuous, for instance PL, can be read off in any chart.
+Over a field other than $`\mathbb{R}` or $`\mathbb{C}` the range of a model with corners is the
+whole space, so there is no boundary; over $`\mathbb{C}` the real invariance of domain applies after
+restricting scalars.
 
-* `ContinuousOn.isInteriorPoint_of_injOn`: a continuous map injective on a neighbourhood of an
-  interior point, between manifolds modelled on spaces of the same finite dimension, sends it to
+* {forward}`ContinuousOn.isInteriorPoint_of_injOn`: a continuous map injective on a neighbourhood of
+  an interior point, between manifolds modelled on spaces of the same finite dimension, sends it to
   an interior point.
-* `ContinuousOn.image_mem_nhds_of_injOn`: over `ℝ` or `ℂ`, the image of such a neighbourhood is a
-  neighbourhood of the image point.
-* `OpenPartialHomeomorph.isInteriorPoint_iff` and `OpenPartialHomeomorph.isBoundaryPoint_iff`:
-  a partial homeomorphism between charted spaces modelled on spaces of the same finite dimension
-  preserves interior and boundary points. No groupoid or `IsManifold` assumption is needed, so
-  this applies to topological and PL manifolds with boundary.
-* `ModelWithCorners.isInteriorPoint_iff_mem_interior_range_of_finiteDimensional` and
-  `ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`: any chart
+* {forward}`ContinuousOn.image_mem_nhds_of_injOn`: over $`\mathbb{R}` or $`\mathbb{C}`, the image of
+  such a neighbourhood is a neighbourhood of the image point.
+* {forward}`OpenPartialHomeomorph.isInteriorPoint_iff` and
+  {forward}`OpenPartialHomeomorph.isBoundaryPoint_iff`: a partial homeomorphism between charted
+  spaces modelled on spaces of the same finite dimension preserves interior and boundary points. No
+  groupoid or {name}`IsManifold` assumption is needed, so this applies to topological and PL
+  manifolds with boundary.
+* {forward}`ModelWithCorners.isInteriorPoint_iff_mem_interior_range_of_finiteDimensional` and
+  {forward}`ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`: any chart
   around a point, in the atlas or not, detects whether it is an interior or a boundary point.
-* `ModelWithCorners.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional` and
-  `ModelWithCorners.mem_boundary_iff_mem_frontier_range_of_finiteDimensional`: the same for the
-  extended preferred chart and the interior set `I.interior M`, and for membership in the
-  boundary set `I.boundary M`.
-* `ModelWithCorners.isOpen_interior_of_finiteDimensional`,
-  `ModelWithCorners.isClosed_boundary_of_finiteDimensional`: the interior is open and the boundary
-  is closed.
-* `ModelWithCorners.dense_interior_of_finiteDimensional`: the interior is dense, with no smoothness
-  assumption.
-* `Homeomorph.isInteriorPoint_iff` and `Homeomorph.restrictInterior`: a homeomorphism between
-  charted spaces with the same model preserves interior points, so it restricts to a homeomorphism
-  of the interiors, compatibly with identities, inverses and composites
-  (`Homeomorph.restrictInterior_refl`, `Homeomorph.restrictInterior_symm`,
-  `Homeomorph.restrictInterior_trans`).
+* {forward}`ModelWithCorners.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional`
+  and {forward}`ModelWithCorners.mem_boundary_iff_mem_frontier_range_of_finiteDimensional`: the same
+  for the extended preferred chart and the interior set {name}`ModelWithCorners.interior` $`I` $`M`, and for membership in the
+  boundary set {name}`ModelWithCorners.boundary` $`I` $`M`.
+* {forward}`ModelWithCorners.isOpen_interior_of_finiteDimensional`,
+  {forward}`ModelWithCorners.isClosed_boundary_of_finiteDimensional`: the interior is open and the
+  boundary is closed.
+* {forward}`ModelWithCorners.dense_interior_of_finiteDimensional`: the interior is dense, with no
+  smoothness assumption.
+* {forward}`Homeomorph.isInteriorPoint_iff` and {forward}`Homeomorph.restrictInterior`: a
+  homeomorphism between charted spaces with the same model preserves interior points, so it
+  restricts to a homeomorphism of the interiors, compatibly with identities, inverses and composites
+  ({forward}`Homeomorph.restrictInterior_refl`, {forward}`Homeomorph.restrictInterior_symm`,
+  {forward}`Homeomorph.restrictInterior_trans`).
 
-As a consequence, let `A` be a subset of a finite-dimensional real normed space `E`, and let `φ` be
-a homeomorphism from an open subset of `A` onto an open subset of the half-space model
-`EuclideanHalfSpace m × V`, where `m + dim V = dim E`. A point `y` of the source of `φ` which is not
-an interior point of `A` in `E` is sent to the boundary hyperplane: the zeroth coordinate of `φ y`
-vanishes (`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`). This is the form
+As a consequence, let $`A` be a subset of a finite-dimensional real normed space $`E`, and let
+$`\varphi` be a homeomorphism from an open subset of $`A` onto an open subset of the half-space
+model {name}`EuclideanHalfSpace` $`m` times $`V`, where $`m + \dim V = \dim E`. A point $`y` of the source of
+$`\varphi` which is not an interior point of $`A` in $`E` is sent to the boundary hyperplane: the
+zeroth coordinate of $`\varphi y` vanishes
+({forward}`OpenPartialHomeomorph.coe_fst_apply_zero_eq_zero_of_notMem_interior`). This is the form
 needed when an arbitrary chart of a subset with nonempty frontier, such as a closed ball, takes
-values in a half-space model. Otherwise `φ y` would be an interior point of the half-space model,
-and `φ.symm`, a continuous injection into `E` with image in `A`, would carry a neighbourhood of
-`φ y` onto a neighbourhood of `y`, so `y` would be an interior point of `A`.
+values in a half-space model. Otherwise $`\varphi y` would be an interior point of the half-space
+model, and the inverse $`\varphi^{-1}`, a continuous injection into $`E` with image in $`A`, would carry a
+neighbourhood of $`\varphi y` onto a neighbourhood of $`y`, so $`y` would be an interior point of
+$`A`.
 
-The reduction from `𝕜` to `ℝ` in `ContinuousOn.isInteriorPoint_of_injOn` follows Mathlib's
-`MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv`, and the proofs of
-`ModelWithCorners.isOpen_interior_of_finiteDimensional` and
-`ModelWithCorners.isClosed_boundary_of_finiteDimensional` follow Mathlib's
-`ModelWithCorners.isOpen_interior` and `ModelWithCorners.isClosed_boundary`, all in
-`Mathlib/Geometry/Manifold/IsManifold/InteriorBoundary.lean` (Michael Rothgang, Ben Eltschig).
+The reduction from $`\mathbb{k}` to $`\mathbb{R}` in
+{forward}`ContinuousOn.isInteriorPoint_of_injOn` follows Mathlib's
+{name}`MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv`, and the proofs of
+{forward}`ModelWithCorners.isOpen_interior_of_finiteDimensional` and
+{forward}`ModelWithCorners.isClosed_boundary_of_finiteDimensional` follow Mathlib's
+{name}`ModelWithCorners.isOpen_interior` and {name}`ModelWithCorners.isClosed_boundary`, all in
+{module}`Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` (Michael Rothgang, Ben Eltschig).
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Theorem 2B.3 (invariance
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Theorem 2B.3 (invariance
   of domain).
 -/
 
@@ -84,9 +92,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H E' H' : Type*} [Norm
   [NormedSpace 𝕜 E'] [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Over `ℝ` or `ℂ`, a map continuous and injective on a neighbourhood `U` of an interior point
-`x`, between charted spaces modelled on spaces of the same finite dimension, sends `x` to an
-interior point and `U` onto a neighbourhood of `f x`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, a map continuous and injective on a neighbourhood {lean}`U`
+of an interior point {lean}`x`, between charted spaces modelled on spaces of the same finite
+dimension, sends {lean}`x` to an interior point and {lean}`U` onto a neighbourhood of {lean}`f x`.
+-/
 private theorem ContinuousOn.isInteriorPoint_and_image_mem_nhds_of_injOn [IsRCLikeNormedField 𝕜]
     [FiniteDimensional 𝕜 E'] (hEE' : finrank 𝕜 E = finrank 𝕜 E') {f : M → N} {U : Set M}
     {x : M} (hf : ContinuousOn f U) (hU : U ∈ 𝓝 x) (hinj : InjOn f U)
@@ -137,20 +146,22 @@ private theorem ContinuousOn.isInteriorPoint_and_image_mem_nhds_of_injOn [IsRCLi
     rw [← d.left_inv hw.2.2.2, ← I'.injective hwz]
     rfl
 
-/-- **Invariance of domain in charted spaces.** Over `ℝ` or `ℂ`, let `M` and `N` be charted spaces
-modelled with corners, `N` through `I'`, on normed spaces of the same finite dimension. A map
-`f : M → N` which is continuous and injective on a neighbourhood `U` of an interior point `x` of
-`M` sends `U` onto a neighbourhood of `f x`. The model `I'` only serves to read `N` in a normed
-space; the conclusion does not mention it. -/
+/-- *Invariance of domain in charted spaces.* Over $`\mathbb{R}` or $`\mathbb{C}`, let {lean}`M` and
+{lean}`N` be charted spaces modelled with corners, {lean}`N` through {lean}`I'`, on normed spaces of
+the same finite dimension. A map $`f : M \to N` which is continuous and injective on a neighbourhood
+{lean}`U` of an interior point {lean}`x` of {lean}`M` sends {lean}`U` onto a neighbourhood of
+{lean}`f x`. The model {lean}`I'` only serves to read {lean}`N` in a normed space; the conclusion
+does not mention it. -/
 theorem ContinuousOn.image_mem_nhds_of_injOn [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E']
     (I' : ModelWithCorners 𝕜 E' H') (hEE' : finrank 𝕜 E = finrank 𝕜 E') {f : M → N} {U : Set M}
     {x : M} (hf : ContinuousOn f U) (hU : U ∈ 𝓝 x) (hinj : InjOn f U)
     (hx : I.IsInteriorPoint x) : f '' U ∈ 𝓝 (f x) :=
   (hf.isInteriorPoint_and_image_mem_nhds_of_injOn (I' := I') hEE' hU hinj hx).2
 
-/-- **Invariance of interior points.** Let `M` and `N` be charted spaces modelled with corners on
-normed spaces of the same finite dimension. A map `f : M → N` which is continuous and injective on
-a neighbourhood of an interior point `x` of `M` sends `x` to an interior point of `N`. -/
+/-- *Invariance of interior points.* Let {lean}`M` and {lean}`N` be charted spaces modelled with
+corners on normed spaces of the same finite dimension. A map $`f : M \to N` which is continuous and
+injective on a neighbourhood of an interior point {lean}`x` of {lean}`M` sends {lean}`x` to an
+interior point of {lean}`N`. -/
 theorem ContinuousOn.isInteriorPoint_of_injOn [FiniteDimensional 𝕜 E']
     (hEE' : finrank 𝕜 E = finrank 𝕜 E') {f : M → N} {U : Set M} {x : M} (hf : ContinuousOn f U)
     (hU : U ∈ 𝓝 x) (hinj : InjOn f U) (hx : I.IsInteriorPoint x) :
@@ -164,7 +175,7 @@ namespace OpenPartialHomeomorph
 
 variable (I I')
 
-/-- **Topological invariance of the interior.** A partial homeomorphism between charted spaces
+/-- *Topological invariance of the interior.* A partial homeomorphism between charted spaces
 modelled with corners on spaces of the same finite dimension preserves interior points. -/
 theorem isInteriorPoint_iff [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E']
     (φ : OpenPartialHomeomorph M N) (hEE' : finrank 𝕜 E = finrank 𝕜 E') {x : M}
@@ -175,7 +186,7 @@ theorem isInteriorPoint_iff [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E
     φ.continuousOn_symm.isInteriorPoint_of_injOn (I' := I) hEE'.symm
       (φ.open_target.mem_nhds (φ.map_source hx)) φ.symm.injOn h
 
-/-- **Topological invariance of the boundary.** A partial homeomorphism between charted spaces
+/-- *Topological invariance of the boundary.* A partial homeomorphism between charted spaces
 modelled with corners on spaces of the same finite dimension preserves boundary points. -/
 theorem isBoundaryPoint_iff [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 E']
     (φ : OpenPartialHomeomorph M N) (hEE' : finrank 𝕜 E = finrank 𝕜 E') {x : M}
@@ -187,19 +198,20 @@ end OpenPartialHomeomorph
 
 namespace ModelWithCorners
 
-/-- **Chart independence of interior points.** On a charted space modelled with corners on a
-finite-dimensional space, every chart around `x`, in the atlas or not, detects whether `x` is an
-interior point: exactly when it reads `x` in the interior of the range of the model. -/
+/-- *Chart independence of interior points.* On a charted space modelled with corners on a
+finite-dimensional space, every chart around {lean}`x`, in the atlas or not, detects whether
+{lean}`x` is an interior point: exactly when it reads {lean}`x` in the interior of the range of the
+model. -/
 theorem isInteriorPoint_iff_mem_interior_range_of_finiteDimensional [FiniteDimensional 𝕜 E]
     {e : OpenPartialHomeomorph M H} {x : M} (hx : x ∈ e.source) :
     I.IsInteriorPoint x ↔ I (e x) ∈ interior (range I) := by
   rw [e.isInteriorPoint_iff I I rfl hx, isInteriorPoint_iff_mem_interior_range_self]
 
 /-- On a charted space modelled with corners on a finite-dimensional space, the extended preferred
-chart at `x` reads a point `y` of its source in the interior of the range of the model exactly
-when `y` is an interior point. This is
-`ModelWithCorners.isInteriorPoint_iff_mem_interior_range_of_finiteDimensional`, stated for the
-extended chart and the interior set `I.interior M`. -/
+chart at {lean}`x` reads a point {lean}`y` of its source in the interior of the range of the model
+exactly when {lean}`y` is an interior point. This is
+{name}`ModelWithCorners.isInteriorPoint_iff_mem_interior_range_of_finiteDimensional`, stated for the
+extended chart and the interior set {lean}`I.interior M`. -/
 theorem mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional
     [FiniteDimensional 𝕜 E] {x y : M} (hy : y ∈ (extChartAt I x).source) :
     y ∈ I.interior M ↔ extChartAt I x y ∈ interior (range I) := by
@@ -207,16 +219,17 @@ theorem mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional
   rw [extChartAt_coe, Function.comp_apply]
   exact isInteriorPoint_iff_mem_interior_range_of_finiteDimensional hy
 
-/-- **The interior of a topological manifold with corners is dense.** On a charted space modelled
+/-- *The interior of a topological manifold with corners is dense.* On a charted space modelled
 with corners on a finite-dimensional space, no smoothness is needed: every chart detects interior
 points, by the topological invariance of the boundary. -/
 theorem dense_interior_of_finiteDimensional [FiniteDimensional 𝕜 E] : Dense (I.interior M) :=
   dense_interior_of_chart fun _ _ ↦
     I.mem_interior_iff_extChartAt_mem_interior_range_of_finiteDimensional
 
-/-- **Chart independence of boundary points.** On a charted space modelled with corners on a
-finite-dimensional space, every chart around `x`, in the atlas or not, detects whether `x` is a
-boundary point: exactly when it reads `x` in the frontier of the range of the model. -/
+/-- *Chart independence of boundary points.* On a charted space modelled with corners on a
+finite-dimensional space, every chart around {lean}`x`, in the atlas or not, detects whether
+{lean}`x` is a boundary point: exactly when it reads {lean}`x` in the frontier of the range of the
+model. -/
 theorem isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional [FiniteDimensional 𝕜 E]
     {e : OpenPartialHomeomorph M H} {x : M} (hx : x ∈ e.source) :
     I.IsBoundaryPoint x ↔ I (e x) ∈ frontier (range I) := by
@@ -224,10 +237,10 @@ theorem isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional [FiniteDimen
     isInteriorPoint_iff_mem_interior_range_of_finiteDimensional hx, I.isClosed_range.frontier_eq]
   simp
 
-/-- A chart of `M`, in the atlas or not, reads a point of its source on the boundary exactly when
-`I` sends the reading to the frontier of its range. This is
-`ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`, stated for the
-boundary set `I.boundary M`. -/
+/-- A chart of {lean}`M`, in the atlas or not, reads a point of its source on the boundary exactly
+when {lean}`I` sends the reading to the frontier of its range. This is
+{name}`ModelWithCorners.isBoundaryPoint_iff_mem_frontier_range_of_finiteDimensional`, stated for the
+boundary set {lean}`I.boundary M`. -/
 theorem mem_boundary_iff_mem_frontier_range_of_finiteDimensional [FiniteDimensional 𝕜 E]
     {e : OpenPartialHomeomorph M H} {x : M} (hx : x ∈ e.source) :
     x ∈ I.boundary M ↔ I (e x) ∈ frontier (range I) := by
@@ -272,10 +285,10 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {m : ℕ} [NeZero m]
   {A : Set E}
 
-/-- **Invariance of the boundary of the half-space.** Let `φ` be a chart of a subset `A` of `E`
-with values in the half-space model `EuclideanHalfSpace m × V`, where `m + dim V = dim E`. Then
-`φ` sends every point of its source that is not an interior point of `A` to the boundary
-hyperplane, where the zeroth coordinate vanishes. -/
+/-- *Invariance of the boundary of the half-space.* Let {lean}`φ` be a chart of a subset {lean}`A`
+of {lean}`E` with values in the half-space model {lean}`EuclideanHalfSpace m × V`, where
+$`m + \dim V = \dim E`. Then {lean}`φ` sends every point of its source that is not an interior point
+of {lean}`A` to the boundary hyperplane, where the zeroth coordinate vanishes. -/
 theorem coe_fst_apply_zero_eq_zero_of_notMem_interior
     (φ : OpenPartialHomeomorph A (EuclideanHalfSpace m × V))
     (hdim : finrank ℝ E = m + finrank ℝ V) {y : A} (hy : y ∈ φ.source)
@@ -311,7 +324,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E H : Type*} [NormedAddC
   [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H N] (e : M ≃ₜ N)
   (I : ModelWithCorners 𝕜 E H)
 
-/-- **Topological invariance of the interior** for a homeomorphism between charted spaces modelled
+/-- *Topological invariance of the interior* for a homeomorphism between charted spaces modelled
 with corners on the same finite-dimensional space. -/
 @[simp]
 theorem isInteriorPoint_iff (x : M) : I.IsInteriorPoint (e x) ↔ I.IsInteriorPoint x :=

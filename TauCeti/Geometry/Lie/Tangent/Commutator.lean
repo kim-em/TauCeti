@@ -10,38 +10,44 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Related
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie bracket of a matrix group is the commutator
 
-Let `G` be a Lie group over a nontrivially normed field `𝕜` and `R` a complete normed
-`𝕜`-algebra, for instance a matrix algebra, and let `φ : G →* R` be a `C²` map (of smoothness
-`minSmoothness 𝕜 2`) with `φ (g * h) = φ g * φ h` and `φ 1 = 1`, such as the
-inclusion of a matrix Lie group into the matrices. This file proves that the differential of `φ`
-at the identity carries the Lie bracket of the Lie algebra `GroupLieAlgebra I G` to the
-commutator of `R`:
+Let $`G` be a Lie group over a nontrivially normed field $`\mathbb{k}` and $`R` a complete normed
+$`\mathbb{k}`-algebra, for instance a matrix algebra, and let $`\varphi` (a monoid homomorphism from
+$`G` to $`R`) be a $`C^2` map (of smoothness $`\operatorname{minSmoothness}(\mathbb{k}, 2)`) with
+$`\varphi(g \cdot h) = \varphi(g) \cdot \varphi(h)` and $`\varphi 1 = 1`, such as the inclusion of a
+matrix Lie group into the matrices. This file proves that the differential of $`\varphi` at the
+identity carries the Lie bracket of the Lie algebra {name}`GroupLieAlgebra` of $`I` and $`G` to the
+commutator of $`R`:
 
-`dφ_1 ⁅ξ, η⁆ = dφ_1 ξ * dφ_1 η - dφ_1 η * dφ_1 ξ`
+$`d\varphi_1 [\xi, \eta] = d\varphi_1(\xi) \cdot d\varphi_1(\eta) - d\varphi_1(\eta) \cdot d\varphi_1(\xi)`
 
-(`MonoidHom.mvfderiv_lie`). So every identification of the Lie algebra of a matrix group with a
-Lie algebra of matrices by the differential of the inclusion preserves brackets.
+({forward}`MonoidHom.mvfderiv_lie`). So every identification of the Lie algebra of a matrix group
+with a Lie algebra of matrices by the differential of the inclusion preserves brackets.
 
 The proof uses the naturality of the Lie bracket of vector fields under related vector fields
-(`TauCeti.mfderiv_mlieBracket_of_eventually_related`). Differentiating `φ (g * h) = φ g * φ h` in
-`h` at `h = 1` shows that `φ` relates the left-invariant vector field of `ξ` on `G` to the linear
-vector field `M ↦ M * A` on `R`, with `A = dφ_1 ξ`. The bracket of the linear vector fields
-`M ↦ M * A` and `M ↦ M * B` is `M ↦ M * (A * B - B * A)`, which is `A * B - B * A` at `M = 1`.
+({name}`TauCeti.mfderiv_mlieBracket_of_eventually_related`). Differentiating
+$`\varphi(g \cdot h) = \varphi(g) \cdot \varphi(h)` in $`h` at $`h = 1` shows that $`\varphi`
+relates the left-invariant vector field of $`\xi` on $`G` to the linear vector field
+$`M \mapsto M \cdot A` on $`R`, with $`A = d\varphi_1(\xi)`. The bracket of the linear vector fields
+$`M \mapsto M \cdot A` and $`M \mapsto M \cdot B` is $`M \mapsto M \cdot (A \cdot B - B \cdot A)`,
+which is $`A \cdot B - B \cdot A` at $`M = 1`.
 
 ## Main results
 
-* `MonoidHom.mfderiv_mulInvariantVectorField`: `φ` relates the left-invariant vector field of `ξ`
-  to the linear vector field `M ↦ M * dφ_1 ξ`.
-* `MonoidHom.mvfderiv_lie`: the differential of `φ` at the identity carries the Lie bracket to
-  the commutator.
+* {forward}`MonoidHom.mfderiv_mulInvariantVectorField`: $`\varphi` relates the left-invariant vector
+  field of $`\xi` to the linear vector field $`M \mapsto M \cdot d\varphi_1(\xi)`.
+* {forward}`MonoidHom.mvfderiv_lie`: the differential of $`\varphi` at the identity carries the Lie
+  bracket to the commutator.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Theorem 3.20 (the Lie algebra of a matrix Lie group is closed under the commutator, which is
   its bracket).
 -/
@@ -61,9 +67,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace MonoidHom
 
-/-- A differentiable multiplicative map `φ : G →* R` into a normed algebra relates the
-left-invariant vector field of `ξ` to the linear vector field `M ↦ M * dφ_1 ξ`: its differential at
-`g` sends `ξ^L g` to `φ g * dφ_1 ξ`. -/
+/-- A differentiable multiplicative map {lean}`φ : G →* R` into a normed algebra relates the
+left-invariant vector field of {lean}`ξ` to the linear vector field
+$`M \mapsto M \cdot d\varphi_1(\xi)`: its differential at {lean}`g` sends $`\xi^L g` to
+$`\varphi(g) \cdot d\varphi_1(\xi)`. -/
 theorem mfderiv_mulInvariantVectorField (φ : G →* R) (hφ : MDifferentiable I 𝓘(𝕜, R) φ)
     (ξ : GroupLieAlgebra I G) (g : G) :
     mfderiv I 𝓘(𝕜, R) φ g (mulInvariantVectorField ξ g) = φ g * mvfderiv I φ 1 ξ := by
@@ -89,12 +96,12 @@ theorem mfderiv_mulInvariantVectorField (φ : G →* R) (hφ : MDifferentiable I
     mulInvariantVectorField]
   exact DFunLike.congr_fun h ξ
 
-/-- **The bracket of a matrix Lie group is the commutator.** Let `φ : G →* R` be a `C²`
-multiplicative map (of smoothness `minSmoothness 𝕜 2`) from a Lie group over `𝕜` into a complete
-normed `𝕜`-algebra, such as the inclusion of a
-matrix Lie group into the matrices. Its differential at the identity carries the Lie bracket of the
-Lie algebra of `G` to the commutator of `R`: `dφ_1 ⁅ξ, η⁆ = ⁅dφ_1 ξ, dφ_1 η⁆`, where
-`⁅A, B⁆ = A * B - B * A` (`Ring.lie_def`). -/
+/-- *The bracket of a matrix Lie group is the commutator.* Let {lean}`φ : G →* R` be a $`C^2`
+multiplicative map (of smoothness {lean}`minSmoothness 𝕜 2`) from a Lie group over {lean}`𝕜` into a
+complete normed {lean}`𝕜`-algebra, such as the inclusion of a matrix Lie group into the matrices.
+Its differential at the identity carries the Lie bracket of the Lie algebra of {lean}`G` to the
+commutator of {lean}`R`: $`d\varphi_1 [\xi, \eta] = [d\varphi_1(\xi), d\varphi_1(\eta)]`, where
+$`[A, B] = A \cdot B - B \cdot A` ({name}`Ring.lie_def`). -/
 theorem mvfderiv_lie [CompleteSpace E] [CompleteSpace R] (φ : G →* R)
     (hφ : ContMDiff I 𝓘(𝕜, R) (minSmoothness 𝕜 2) φ) (ξ η : GroupLieAlgebra I G) :
     mvfderiv I φ 1 ⁅ξ, η⁆ = ⁅mvfderiv I φ 1 ξ, mvfderiv I φ 1 η⁆ := by

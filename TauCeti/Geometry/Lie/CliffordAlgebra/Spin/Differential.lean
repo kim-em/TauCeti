@@ -9,6 +9,9 @@ import TauCeti.Analysis.SpecialFunctions.Exponential
 import TauCeti.Geometry.Lie.Adjoint.Units.Basic
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Projection
 public import TauCeti.LinearAlgebra.CliffordAlgebra.StandardBivector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the real Spin projection
@@ -19,20 +22,20 @@ exterior bivectors, it is the standard bivector-to-skew-matrix Lie equivalence, 
 sign or scalar factor.
 
 The proof compares the source and target exponential curves of the concrete projection. In
-Clifford coordinates this is conjugation by `exp (t x)`, while in matrix coordinates it is the
-action of `exp (t A)`. Differentiating at zero gives `A v = [x, v]`.
+Clifford coordinates this is conjugation by $`\exp(t(x))`, while in matrix coordinates it is the
+action of $`\exp(t(A))`. Differentiating at zero gives $`A(v) = [x, v]`.
 
 ## Main results
 
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom_lie_ι`:
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom_lie_ι`:
   the coordinate differential acts by the Clifford commutator.
-* `TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom_eq_bivectorEquivSo`:
+* {forward}`TauCeti.CliffordAlgebra.realCliffordSpinToSpecialOrthogonalCoordinateLieHom_eq_bivectorEquivSo`:
   the coordinate differential is the normalized bivector/skew-matrix equivalence.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras* (2008), Chapter 3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_ (2008), Chapter 3.
 -/
 
 public section
@@ -65,9 +68,9 @@ local notation "SpecialOrthogonalLieModel(" n ")" =>
     (I := modelWithCornersSelf ℝ (Matrix (Fin n) (Fin n) ℝ))
     (SpecialOrthogonalUnitsRange(n)))
 
-/-- The special-orthogonal projection of the Lie exponential curve of `x` in the Spin group is the
-matrix exponential of the coordinate differential of `x`, given that the projection is computed by
-the differential `Y` of the smooth projection. -/
+/-- The special-orthogonal projection of the Lie exponential curve of {lean}`x` in the Spin group is
+the matrix exponential of the coordinate differential of {lean}`x`, given that the projection is
+computed by the differential $`Y` of the smooth projection. -/
 private theorem coe_smoothRange_lieExp_smul_eq_exp (n : ℕ)
     (x : quadraticLieSubalgebra (realCliffordForm n 0)) (t : ℝ) :
     let X := (realCliffordSpinLieEquivQuadratic n).symm x
@@ -114,7 +117,8 @@ private theorem coe_smoothRange_lieExp_smul_eq_exp (n : ℕ)
               (z : Matrix (Fin n) (Fin n) ℝ))
             (realCliffordSpinToSpecialOrthogonalCoordinateLieHom_apply n x).symm
 
-/-- The Lie exponential curve of `x` in the Spin group is the Clifford exponential `exp (t x)`. -/
+/-- The Lie exponential curve of {lean}`x` in the Spin group is the Clifford exponential
+$`\exp(t(x))`. -/
 private theorem coe_symm_lieExp_smul_eq_exp (n : ℕ)
     (x : quadraticLieSubalgebra (realCliffordForm n 0)) (t : ℝ) :
     let Q := realCliffordForm n 0
@@ -263,7 +267,7 @@ theorem realCliffordSpinToSpecialOrthogonalCoordinateLieHom_lie_ι (n : ℕ)
 
 /-- After the exterior-bivector identification, the differential of the real Spin projection is
 the standard bivector-to-skew-matrix Lie equivalence. Thus its convention has positive sign and
-the polar-form factor of two already built into `bivectorEquivSo`, with no further scalar. -/
+the polar-form factor of two already built into {name}`bivectorEquivSo`, with no further scalar. -/
 theorem realCliffordSpinToSpecialOrthogonalCoordinateLieHom_eq_bivectorEquivSo (n : ℕ)
     (z : ⋀[ℝ]^2 (Fin n → ℝ)) :
     realCliffordSpinToSpecialOrthogonalCoordinateLieHom n

@@ -8,6 +8,9 @@ module
 import TauCeti.Geometry.Lie.Adjoint.Infinitesimal
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the adjoint representation
@@ -18,9 +21,10 @@ left-invariant derivations.
 
 ## Main results
 
-* `TauCeti.Lie.mfderiv_Ad_apply_one`: the identity `d(Ad)_1(X)(Y) = ad X Y`.
-* `TauCeti.Lie.mfderiv_continuousAdjointRepresentation_one`: the operator identity
-  `d(Ad)_1(X) = ad X`.
+* {forward}`TauCeti.Lie.mfderiv_Ad_apply_one`: the identity
+  $`d(\operatorname{Ad})_1(X)(Y) = \operatorname{ad}(X)(Y)`.
+* {forward}`TauCeti.Lie.mfderiv_continuousAdjointRepresentation_one`: the operator identity
+  $`d(\operatorname{Ad})_1(X) = \operatorname{ad}(X)`.
 -/
 
 public section
@@ -39,8 +43,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- The differential at the identity of the group adjoint action, evaluated on `X` and `Y`, is
-the Lie-algebra adjoint `ad X Y`. -/
+/-- The differential at the identity of the group adjoint action, evaluated on {lean}`X` and
+{lean}`Y`, is the Lie-algebra adjoint $`\operatorname{ad}(X, Y)`. -/
 @[simp]
 theorem mfderiv_Ad_apply_one (X Y : LeftInvariantDerivation I G) :
     let _ : T2Space G := I.t2Space_of_lieGroup ∞

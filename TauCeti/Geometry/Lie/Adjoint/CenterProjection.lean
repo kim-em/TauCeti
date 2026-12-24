@@ -26,25 +26,28 @@ algebra to the continuous linear map
 $`p_{\mathfrak{z}} : \mathfrak{g} \to \mathfrak{g}`
 
 ({forward}`TauCeti.Lie.centerProjection`). It vanishes on brackets and its values are central, so
-`p_𝔷 ⁅X, Y⁆ = 0` and `⁅X, p_𝔷 Y⁆ = 0`.
+$`p_{\mathfrak{z}}([X, Y]) = 0` and $`[X, p_{\mathfrak{z}}(Y)] = 0`.
 
-The adjoint action `Ad(g)` of every $`g \in G` is a Lie algebra automorphism of $`\mathfrak{g}`, so
-it preserves both the centre and the derived algebra, and hence commutes with the projection:
+The adjoint action $`\operatorname{Ad}(g)` of every $`g \in G` is a Lie algebra automorphism of
+$`\mathfrak{g}`, so it preserves both the centre and the derived algebra, and hence commutes with
+the projection:
 
-`p_𝔷 (Ad(g) X) = Ad(g) (p_𝔷 X)`
+$`p_{\mathfrak{z}}(\operatorname{Ad}(g) X) = \operatorname{Ad}(g)(p_{\mathfrak{z}}(X))`
 
 ({forward}`TauCeti.Lie.centerProjection_adjointContinuousLinearMap`). This holds for every element
 of $`G`, not only for the identity component. The projection is in general _not_ invariant,
-`p_𝔷 ∘ Ad(g) ≠ p_𝔷`: on the centre, `Ad(g)` acts through the component group $`G / G^0`
+$`p_{\mathfrak{z}} \circ \operatorname{Ad}(g) \ne p_{\mathfrak{z}}`: on the centre,
+$`\operatorname{Ad}(g)` acts through the component group $`G / G^0`
 ({name}`TauCeti.Lie.componentGroupCenterRepresentation`), and in the orthogonal group $`O(2)` a
-reflection acts on the one-dimensional Lie algebra `𝔰𝔬(2) = 𝔷` by $`-1`. So $`p_{\mathfrak{z}}` is
-an equivariant map from the adjoint representation to the representation of $`G` on $`\mathfrak{z}`,
-which is what makes the central part $`p_{\mathfrak{z}} \circ F_A` of the curvature of a connection
-a form with values in the flat bundle `P ×_Ad 𝔷` associated with a principal bundle.
+reflection acts on the one-dimensional Lie algebra $`\mathfrak{so}(2) = \mathfrak{z}` by $`-1`. So
+$`p_{\mathfrak{z}}` is an equivariant map from the adjoint representation to the representation of
+$`G` on $`\mathfrak{z}`, which is what makes the central part $`p_{\mathfrak{z}} \circ F_A` of the
+curvature of a connection a form with values in the flat bundle
+$`P \times_{\operatorname{Ad}} \mathfrak{z}` associated with a principal bundle.
 
 Equivariance also splits fixed vectors. For a homomorphism $`\rho : \Gamma \to G` from a group
 $`\Gamma`, for instance the holonomy of a flat bundle, $`p_{\mathfrak{z}}` maps vectors fixed by
-`Ad ∘ ρ` to fixed vectors, so
+$`\operatorname{Ad} \circ \rho` to fixed vectors, so
 $`\mathfrak{g}^{\Gamma} = \mathfrak{z}^{\Gamma} \oplus [\mathfrak{g}, \mathfrak{g}]^{\Gamma}`. When
 $`G` is connected, $`\Gamma` fixes all of $`\mathfrak{z}`, and
 $`\dim \mathfrak{g}^{\Gamma} = \dim \mathfrak{z} + \dim [\mathfrak{g}, \mathfrak{g}]^{\Gamma}`.
@@ -66,8 +69,8 @@ $`\dim \mathfrak{g}^{\Gamma} = \dim \mathfrak{z} + \dim [\mathfrak{g}, \mathfrak
   with the adjoint action of every element of $`G`.
 * {forward}`TauCeti.Lie.invariants_adjointRepresentation_comp_eq_sup`,
   {forward}`TauCeti.Lie.finrank_invariants_adjointRepresentation_comp`: for a homomorphism
-  $`\rho : \Gamma \to G`, the vectors fixed by `Ad ∘ ρ` are the sum of the fixed vectors in
-  $`\mathfrak{z}` and in $`[\mathfrak{g}, \mathfrak{g}]`, so
+  $`\rho : \Gamma \to G`, the vectors fixed by $`\operatorname{Ad} \circ \rho` are the sum of the
+  fixed vectors in $`\mathfrak{z}` and in $`[\mathfrak{g}, \mathfrak{g}]`, so
   $`\dim \mathfrak{g}^{\Gamma} = \dim \mathfrak{z}^{\Gamma} + \dim [\mathfrak{g}, \mathfrak{g}]^{\Gamma}`.
 * {forward}`TauCeti.Lie.finrank_invariants_adjointRepresentation_comp_of_preconnectedSpace`: for
   connected $`G` all of $`\mathfrak{z}` is fixed, and
@@ -138,19 +141,20 @@ theorem centerProjection_centerProjection (X : GroupLieAlgebra I G) :
     centerProjection I G (centerProjection I G X) = centerProjection I G X :=
   LieAlgebra.centerProjection_centerProjection _ X
 
-/-- *The projection onto the centre kills brackets*: `p_𝔷 ⁅X, Y⁆ = 0`. -/
+/-- *The projection onto the centre kills brackets*: $`p_{\mathfrak{z}}([X, Y]) = 0`. -/
 @[simp]
 theorem centerProjection_lie (X Y : GroupLieAlgebra I G) : centerProjection I G ⁅X, Y⁆ = 0 :=
   LieAlgebra.centerProjection_lie _ X Y
 
-/-- *The values of the projection onto the centre are central*: `⁅X, p_𝔷 Y⁆ = 0`. -/
+/-- *The values of the projection onto the centre are central*: $`[X, p_{\mathfrak{z}}(Y)] = 0`. -/
 @[simp]
 theorem lie_centerProjection (X Y : GroupLieAlgebra I G) : ⁅X, centerProjection I G Y⁆ = 0 :=
   LieAlgebra.lie_centerProjection _ X Y
 
-/-- *The projection onto the centre commutes with the adjoint action* of every element of the
-group, `p_𝔷 (Ad(g) X) = Ad(g) (p_𝔷 X)`: `Ad(g)` is a Lie algebra automorphism, so it preserves
-both the centre and the derived algebra. No connectedness of {lean}`G` is needed. -/
+/-- *The projection onto the centre commutes with the adjoint action* of every element of the group,
+$`p_{\mathfrak{z}}(\operatorname{Ad}(g) X) = \operatorname{Ad}(g)(p_{\mathfrak{z}}(X))`:
+$`\operatorname{Ad}(g)` is a Lie algebra automorphism, so it preserves both the centre and the
+derived algebra. No connectedness of {lean}`G` is needed. -/
 theorem centerProjection_adjointContinuousLinearMap (g : G) (X : GroupLieAlgebra I G) :
     centerProjection I G (adjointContinuousLinearMap (I := I) g X) =
       adjointContinuousLinearMap (I := I) g (centerProjection I G X) := by
@@ -163,11 +167,12 @@ section Invariants
 
 variable {Γ : Type*} [Group Γ] (ρ : Γ →* G)
 
-/-- *The vectors fixed by `Ad ∘ ρ` split along
+/-- *The vectors fixed by $`\operatorname{Ad} \circ \rho` split along
 $`\mathfrak{g} = \mathfrak{z} \oplus [\mathfrak{g}, \mathfrak{g}]`.* For a homomorphism
-$`\rho : \Gamma \to G`, every vector of $`\mathfrak{g}` fixed by all `Ad(ρ γ)` is the sum of a fixed
-central vector and of a fixed vector of the derived algebra: $`p_{\mathfrak{z}}` commutes with the
-adjoint action, so it maps fixed vectors to fixed vectors. -/
+$`\rho : \Gamma \to G`, every vector of $`\mathfrak{g}` fixed by all
+$`\operatorname{Ad}(\rho(\gamma))` is the sum of a fixed central vector and of a fixed vector of the
+derived algebra: $`p_{\mathfrak{z}}` commutes with the adjoint action, so it maps fixed vectors to
+fixed vectors. -/
 theorem invariants_adjointRepresentation_comp_eq_sup :
     Representation.invariants ((adjointRepresentation ℝ I G).comp ρ) =
       Representation.invariants ((adjointRepresentation ℝ I G).comp ρ) ⊓
@@ -185,9 +190,10 @@ theorem invariants_adjointRepresentation_comp_eq_sup :
     add_sub_cancel _ _⟩
   rw [map_sub, centerProjection_centerProjection, sub_self]
 
-/-- *The dimension of the vectors fixed by `Ad ∘ ρ`* is the sum of the dimensions of its fixed
-central vectors and of its fixed vectors in the derived algebra:
-`dim 𝔤^Γ = dim 𝔷^Γ + dim \[𝔤, 𝔤\]^Γ`. -/
+/-- *The dimension of the vectors fixed by $`\operatorname{Ad} \circ \rho`* is the sum of the
+dimensions of its fixed central vectors and of its fixed vectors in the derived algebra:
+$`\dim \mathfrak{g}^{\Gamma} = \dim \mathfrak{z}^{\Gamma} + \dim [\mathfrak{g}, \mathfrak{g}]^{\Gamma}`.
+-/
 theorem finrank_invariants_adjointRepresentation_comp :
     finrank ℝ (Representation.invariants ((adjointRepresentation ℝ I G).comp ρ)) =
       finrank ℝ (Representation.invariants ((adjointRepresentation ℝ I G).comp ρ) ⊓
@@ -203,7 +209,7 @@ theorem finrank_invariants_adjointRepresentation_comp :
 
 variable [PreconnectedSpace G]
 
-/-- *The dimension of the vectors fixed by `Ad ∘ ρ` for a connected group*:
+/-- *The dimension of the vectors fixed by $`\operatorname{Ad} \circ \rho` for a connected group*:
 $`\dim \mathfrak{g}^{\Gamma} = \dim \mathfrak{z} + \dim [\mathfrak{g}, \mathfrak{g}]^{\Gamma}`. -/
 theorem finrank_invariants_adjointRepresentation_comp_of_preconnectedSpace :
     finrank ℝ (Representation.invariants ((adjointRepresentation ℝ I G).comp ρ)) =

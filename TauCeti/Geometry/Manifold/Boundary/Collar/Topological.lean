@@ -9,65 +9,70 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Brown
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 public import TauCeti.Geometry.Manifold.Boundary.Invariance
 public import TauCeti.Topology.Instances.Real.IcoScale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological collar of the boundary of a manifold
 
-Let `M` be a charted space modelled on the half-space `𝓡∂ (n + 1)`.
-Every boundary point has a product collar chart
-(`TauCeti.exists_isProductCollarChart_of_mem_boundary`), whose source is homeomorphic to its part
-of the boundary times a half-open interval
-(`TauCeti.IsProductCollarChart.homeomorphProdOpens`).
-Rescaling the interval to `[0, 1)` makes this a collar of the boundary points of the source, in
-the sense of `TauCeti.IsCollar`, whose points of positive depth are interior points of `M`
-(`TauCeti.IsProductCollarChart.exists_isCollar`). So the inclusion of the boundary `∂M → M` is
-locally collared in the sense of M. Brown (`TauCeti.isLocallyCollared_subtypeVal_boundary`).
+Let $`M` be a charted space modelled on the half-space $`\mathcal{R}\partial (n + 1)`. Every
+boundary point has a product collar chart
+({name}`TauCeti.exists_isProductCollarChart_of_mem_boundary`), whose source is homeomorphic to its
+part of the boundary times a half-open interval
+({name}`TauCeti.IsProductCollarChart.homeomorphProdOpens`). Rescaling the interval to $`[0, 1)`
+makes this a collar of the boundary points of the source, in the sense of {name}`TauCeti.IsCollar`,
+whose points of positive depth are interior points of $`M`
+({forward}`TauCeti.IsProductCollarChart.exists_isCollar`). So the inclusion of the boundary
+$`\partial M \to M` is locally collared in the sense of M. Brown
+({forward}`TauCeti.isLocallyCollared_subtypeVal_boundary`).
 
-When the boundary is compact and `M` is Hausdorff, Brown's collaring theorem
-(`TauCeti.IsLocallyCollared.isCollared`) assembles these local collars into a single collar: an
-open embedding `c : ∂M × [0, 1) → M` with `c (x, 0) = x`
-(`TauCeti.isCollared_subtypeVal_boundary`). This holds in particular for compact `M`, whose
-boundary is closed by invariance of domain
-(`ModelWithCorners.isClosed_boundary_of_finiteDimensional`,
-`TauCeti.isCollared_subtypeVal_boundary_of_compactSpace`).
+When the boundary is compact and $`M` is Hausdorff, Brown's collaring theorem
+({name}`TauCeti.IsLocallyCollared.isCollared`) assembles these local collars into a single collar:
+an open embedding $`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`
+({forward}`TauCeti.isCollared_subtypeVal_boundary`). This holds in particular for compact $`M`,
+whose boundary is closed by invariance of domain
+({name}`ModelWithCorners.isClosed_boundary_of_finiteDimensional`,
+{forward}`TauCeti.isCollared_subtypeVal_boundary_of_compactSpace`).
 
 Both steps work for any finite-dimensional model. If the boundary of the model space itself is
-collared, a chart carries a small collar of the model back to a local collar of `∂M`
-(`TauCeti.isLocallyCollared_subtypeVal_boundary_of_isCollared`); this is how the quadrant case,
-manifolds with corners, is treated in `TauCeti.Geometry.Manifold.Corners.Collar`. Brown's theorem
-then globalizes local collars of a compact boundary for every model
-(`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared`,
-`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace`), and the half-space
-results above are its instances.
+collared, a chart carries a small collar of the model back to a local collar of $`\partial M`
+({forward}`TauCeti.isLocallyCollared_subtypeVal_boundary_of_isCollared`); this is how the quadrant
+case, manifolds with corners, is treated in
+{module -checked}`TauCeti.Geometry.Manifold.Corners.Collar`. Brown's theorem then globalizes local
+collars of a compact boundary for every model
+({forward}`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared`,
+{forward}`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace`), and the
+half-space results above are its instances.
 
 The collar is only a topological one. It is what comparisons of the relative homology
-`H_*(M, ∂M)` with the homology of `M` relative to an open neighbourhood of the boundary use, for
-instance to construct the fundamental class of a compact manifold relative to its boundary. A
-smooth collar, a diffeomorphism onto its image, is a stronger statement not treated here.
+$`H_*(M, \partial M)` with the homology of $`M` relative to an open neighbourhood of the boundary
+use, for instance to construct the fundamental class of a compact manifold relative to its boundary.
+A smooth collar, a diffeomorphism onto its image, is a stronger statement not treated here.
 
 ## Main results
 
-* `TauCeti.isLocallyCollared_subtypeVal_boundary_of_isCollared`: if the boundary of the model is
-  collared, the boundary of every charted space over it is locally collared.
-* `TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared`,
-  `TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace`: a locally collared
-  compact boundary of a Hausdorff charted space is collared.
-* `TauCeti.IsProductCollarChart.exists_isCollar`: the boundary points of the source of a product
-  collar chart have a collar meeting the boundary only at depth zero.
-* `TauCeti.isLocallyCollared_subtypeVal_boundary`: the boundary of a charted space over the
+* {forward}`TauCeti.isLocallyCollared_subtypeVal_boundary_of_isCollared`: if the boundary of the
+  model is collared, the boundary of every charted space over it is locally collared.
+* {forward}`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared`,
+  {forward}`TauCeti.isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace`: a locally
+  collared compact boundary of a Hausdorff charted space is collared.
+* {forward}`TauCeti.IsProductCollarChart.exists_isCollar`: the boundary points of the source of a
+  product collar chart have a collar meeting the boundary only at depth zero.
+* {forward}`TauCeti.isLocallyCollared_subtypeVal_boundary`: the boundary of a charted space over the
   half-space is locally collared.
-* `TauCeti.isCollared_subtypeVal_boundary`: a compact boundary of a Hausdorff charted space over the
-  half-space is collared.
-* `TauCeti.isCollared_subtypeVal_boundary_of_compactSpace`: the boundary of a compact Hausdorff
-  charted space over the half-space is collared.
-* `TauCeti.IsCollar.apply_mem_interior_iff`: a collar of the boundary meets the interior exactly at
-  positive depth.
+* {forward}`TauCeti.isCollared_subtypeVal_boundary`: a compact boundary of a Hausdorff charted space
+  over the half-space is collared.
+* {forward}`TauCeti.isCollared_subtypeVal_boundary_of_compactSpace`: the boundary of a compact
+  Hausdorff charted space over the half-space is collared.
+* {forward}`TauCeti.IsCollar.apply_mem_interior_iff`: a collar of the boundary meets the interior
+  exactly at positive depth.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
-* R. Connelly, *A new proof of Brown's collaring theorem*, Proceedings of the American Mathematical
+* R. Connelly, _A new proof of Brown's collaring theorem_, Proceedings of the American Mathematical
   Society 27 (1971), 180–182.
 -/
 
@@ -78,8 +83,9 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- The depth coordinate of a local collar: `t ∈ [0, 1)` is sent to the point of normal coordinate
-`ε t` of the initial segment `[0, ε)` of the one-dimensional half-space model. -/
+/-- The depth coordinate of a local collar: $`t \in [0, 1)` is sent to the point of normal
+coordinate $`\varepsilon t` of the initial segment $`[0, \varepsilon)` of the one-dimensional
+half-space model. -/
 private noncomputable def depthHomeomorph {ε : ℝ} (hε : 0 < ε) :
     ↥(Ico (0 : ℝ) 1) ≃ₜ EuclideanHalfSpace.normalIioOpens ε :=
   ((icoScale hε).trans (EuclideanHalfSpace.homeomorphNormalIio ε).symm).trans
@@ -99,8 +105,8 @@ section Model
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A chart `e` identifies the boundary points of `M` in its source read in `O ⊆ e.target` with the
-boundary points of the model in `O`. -/
+/-- A chart {lean}`e` identifies the boundary points of {lean}`M` in its source read in
+{lean}`O ⊆ e.target` with the boundary points of the model in {lean}`O`. -/
 private noncomputable def chartBoundaryHomeomorph [FiniteDimensional ℝ E]
     (e : OpenPartialHomeomorph M H) {O : Set H} (hO : O ⊆ e.target) :
     (Subtype.val ⁻¹' (e.source ∩ e ⁻¹' O) : Set (I.boundary M)) ≃ₜ
@@ -122,10 +128,10 @@ private noncomputable def chartBoundaryHomeomorph [FiniteDimensional ℝ E]
     (continuous_subtypeVal.comp continuous_subtypeVal) fun z ↦ hO z.property).subtype_mk
       _).subtype_mk _
 
-/-- **Charts carry a collar of the model to local collars.** If the boundary of a
-finite-dimensional model `H` is collared in `H`, then the boundary of every charted space `M` over
-`H` is locally collared: every boundary point has an open neighbourhood in the boundary with a
-collar in `M` whose points of positive collar depth are interior points. -/
+/-- *Charts carry a collar of the model to local collars.* If the boundary of a finite-dimensional
+model {lean}`H` is collared in {lean}`H`, then the boundary of every charted space {lean}`M` over
+{lean}`H` is locally collared: every boundary point has an open neighbourhood in the boundary with a
+collar in {lean}`M` whose points of positive collar depth are interior points. -/
 theorem isLocallyCollared_subtypeVal_boundary_of_isCollared [FiniteDimensional ℝ E]
     (hH : IsCollared (Subtype.val : I.boundary H → H)) :
     IsLocallyCollared ((↑) : I.boundary M → M) := by
@@ -173,19 +179,19 @@ theorem isLocallyCollared_subtypeVal_boundary_of_isCollared [FiniteDimensional �
     have h0 := congrArg Subtype.val (hC.preimage_range.subset ⟨⟨_, hyB⟩, rfl⟩).2
     exact (mul_eq_zero.1 h0).resolve_left hε.1.ne'
 
-/-- **The collar of a compact, locally collared boundary.** If the boundary of a Hausdorff charted
-space is locally collared and compact, then it is collared: there
-is an open embedding `c : ∂M × [0, 1) → M` with `c (x, 0) = x`. This is Brown's collaring theorem
-applied to the local collars. -/
+/-- *The collar of a compact, locally collared boundary.* If the boundary of a Hausdorff charted
+space is locally collared and compact, then it is collared: there is an open embedding
+$`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`. This is Brown's collaring theorem applied
+to the local collars. -/
 theorem isCollared_subtypeVal_boundary_of_isLocallyCollared [T2Space M]
     (h : IsLocallyCollared ((↑) : I.boundary M → M)) (hK : IsCompact (I.boundary M)) :
     IsCollared ((↑) : I.boundary M → M) :=
   have := isCompact_iff_compactSpace.1 hK
   h.isCollared Subtype.val_injective
 
-/-- **The boundary of a compact manifold is collared once it is locally collared.** For a compact
+/-- *The boundary of a compact manifold is collared once it is locally collared.* For a compact
 Hausdorff charted space over a finite-dimensional model whose boundary is locally collared, there is
-an open embedding `c : ∂M × [0, 1) → M` with `c (x, 0) = x`. -/
+an open embedding $`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`. -/
 theorem isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace
     [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M]
     (h : IsLocallyCollared ((↑) : I.boundary M → M)) :
@@ -193,10 +199,10 @@ theorem isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace
   isCollared_subtypeVal_boundary_of_isLocallyCollared h
     (I.isClosed_boundary_of_finiteDimensional M).isCompact
 
-/-- **A collar of the boundary meets the interior exactly at positive depth.** For a collar
-`c : ∂M × [0, 1) → M` of the inclusion of the boundary, `c (y, t)` is an interior point of `M`
-exactly when `t ≠ 0`: at depth `0` it is the boundary point `y`, and by injectivity no point of
-positive depth is a boundary point. -/
+/-- *A collar of the boundary meets the interior exactly at positive depth.* For a collar
+$`c : \partial M \times [0, 1) \to M` of the inclusion of the boundary, $`c(y, t)` is an interior
+point of {lean}`M` exactly when $`t \ne 0`: at depth $`0` it is the boundary point $`y`, and by
+injectivity no point of positive depth is a boundary point. -/
 theorem IsCollar.apply_mem_interior_iff {c : I.boundary M × Ico (0 : ℝ) 1 → M}
     (hc : IsCollar (Subtype.val : I.boundary M → M) c) (p : I.boundary M × Ico (0 : ℝ) 1) :
     c p ∈ I.interior M ↔ (p.2 : ℝ) ≠ 0 := by
@@ -213,12 +219,13 @@ variable {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n) × EuclideanH
   {V : Set (EuclideanSpace ℝ (Fin n))} {ε : ℝ}
 
 /-- The local collar of a product collar chart, as a homeomorphism from the boundary points of
-its source times `[0, 1)` onto its source. -/
+its source times $`[0, 1)` onto its source. -/
 private noncomputable def collarHomeomorph (h : IsProductCollarChart k φ V ε) :
     h.sourceBoundaryOpens × ↥(Ico (0 : ℝ) 1) ≃ₜ h.sourceOpens :=
   ((Homeomorph.refl _).prodCongr (depthHomeomorph h.height_pos)).trans h.homeomorphProdOpens.symm
 
-/-- The chart value of a point of the local collar has normal coordinate `ε t` at depth `t`. -/
+/-- The chart value of a point of the local collar has normal coordinate $`\varepsilon t` at depth
+$`t`. -/
 private theorem snd_collarHomeomorph (h : IsProductCollarChart k φ V ε)
     (p : h.sourceBoundaryOpens × ↥(Ico (0 : ℝ) 1)) :
     (φ (h.collarHomeomorph p)).2.val 0 = ε * p.2 := by
@@ -242,9 +249,10 @@ private theorem collarHomeomorph_zero (h : IsProductCollarChart k φ V ε)
   exact φ.injOn (h.mem_sourceOpens.1 z.property) (h.mem_sourceBoundaryOpens.1 y.property)
     ((show φ z = ((φ z).1, 0) from Prod.ext rfl hz0).trans hy.symm)
 
-/-- **The local collar of a product collar chart.** The boundary points of the source of a product
-collar chart have a collar in `M`, an open embedding of their product with `[0, 1)` whose zero
-slice is the inclusion, and whose points of positive depth are not boundary points of `M`. -/
+/-- *The local collar of a product collar chart.* The boundary points of the source of a product
+collar chart have a collar in {lean}`M`, an open embedding of their product with $`[0, 1)` whose
+zero slice is the inclusion, and whose points of positive depth are not boundary points of
+{lean}`M`. -/
 theorem exists_isCollar (h : IsProductCollarChart k φ V ε) :
     ∃ c : h.sourceBoundaryOpens × ↥(Ico (0 : ℝ) 1) → M,
       IsCollar (((↑) : (𝓡∂ (n + 1)).boundary M → M) ∘ (↑)) c ∧
@@ -258,8 +266,8 @@ theorem exists_isCollar (h : IsProductCollarChart k φ V ε) :
 
 end IsProductCollarChart
 
-/-- **The boundary of a manifold is locally collared.** For a charted space over the half-space,
-every boundary point has an open neighbourhood in the boundary with a collar in `M` whose
+/-- *The boundary of a manifold is locally collared.* For a charted space over the half-space,
+every boundary point has an open neighbourhood in the boundary with a collar in {lean}`M` whose
 points of positive depth are interior points: the local collar of a product collar chart. -/
 theorem isLocallyCollared_subtypeVal_boundary :
     IsLocallyCollared ((↑) : (𝓡∂ (n + 1)).boundary M → M) := by
@@ -270,16 +278,17 @@ theorem isLocallyCollared_subtypeVal_boundary :
     c, hc,
     fun p ⟨y, hy⟩ ↦ hc0 p (hy ▸ y.property)⟩
 
-/-- **The collar of a compact boundary.** If the boundary of a Hausdorff charted space over the
-half-space is compact, then it is collared: there is an open embedding `c : ∂M × [0, 1) → M` with
-`c (x, 0) = x`. This is Brown's collaring theorem applied to the local collars. -/
+/-- *The collar of a compact boundary.* If the boundary of a Hausdorff charted space over the
+half-space is compact, then it is collared: there is an open embedding
+$`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`. This is Brown's collaring theorem applied
+to the local collars. -/
 theorem isCollared_subtypeVal_boundary [T2Space M]
     (hK : IsCompact ((𝓡∂ (n + 1)).boundary M)) :
     IsCollared ((↑) : (𝓡∂ (n + 1)).boundary M → M) :=
   isCollared_subtypeVal_boundary_of_isLocallyCollared isLocallyCollared_subtypeVal_boundary hK
 
-/-- **The boundary of a compact manifold is collared.** For a compact Hausdorff charted space over
-the half-space, there is an open embedding `c : ∂M × [0, 1) → M` with `c (x, 0) = x`. -/
+/-- *The boundary of a compact manifold is collared.* For a compact Hausdorff charted space over the
+half-space, there is an open embedding $`c : \partial M \times [0, 1) \to M` with $`c(x, 0) = x`. -/
 theorem isCollared_subtypeVal_boundary_of_compactSpace [CompactSpace M] [T2Space M] :
     IsCollared ((↑) : (𝓡∂ (n + 1)).boundary M → M) :=
   isCollared_subtypeVal_boundary_of_isLocallyCollared_of_compactSpace

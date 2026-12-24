@@ -15,121 +15,136 @@ public import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Analysis.Calculus.Deriv.Slope
 -- Non-public: the Lie span of a set whose brackets lie in its span is used only inside a proof.
 import TauCeti.Algebra.Lie.Subalgebra.LieSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie subalgebra of a subgroup
 
-For a subgroup `K` of a Lie group `G` the derivations whose one-parameter subgroup never leaves
-`K`,
+For a subgroup $`K` of a Lie group $`G` the derivations whose one-parameter subgroup never leaves
+$`K`,
 
-`𝔨 = {X : 𝔤 | ∀ t : ℝ, lieExp (t • X) ∈ K}`,
+$`\mathfrak{k} = \{X \in \mathfrak{g} \mid \forall t \in \mathbb{R},\ \operatorname{lieExp}(t \cdot X) \in K\}`,
 
-are the candidate Lie algebra of `K`. `TauCeti.Lie.lieSubalgebraOfSubgroup K` is the Lie
-subalgebra of `𝔤` they generate, defined for every subgroup, and this file proves that for a
-**closed** `K` the generating set is already a Lie subalgebra, so that the generation is inert and
-membership is exactly the defining condition
-(`TauCeti.Lie.mem_lieSubalgebraOfSubgroup`).
+are the candidate Lie algebra of $`K`. $`\operatorname{lieSubalgebraOfSubgroup}(K)` is the Lie
+subalgebra of $`\mathfrak{g}` they generate, defined for every subgroup, and this file proves that
+for a *closed* $`K` the generating set is already a Lie subalgebra, so that the generation is inert
+and membership is exactly the defining condition
+({forward}`TauCeti.Lie.mem_lieSubalgebraOfSubgroup`).
 
 For a totally disconnected subgroup, closed or not, the canonical Lie algebra is zero.
 Exponential curves in the subgroup are constant by connectedness, and their initial velocities
 vanish. The same criterion is used for countable subgroups and for the discrete direction of
 the closed-subgroup theorem.
 
-Addition and the bracket produce the new element as a *limit* of elements of `K`, each using a
+Addition and the bracket produce the new element as a _limit_ of elements of $`K`, each using a
 different piece of the exponential and adjoint machinery; scalars involve no limit at all:
 
-* scalars are free: `t • (c • X) = (t * c) • X` reparametrises the exponential line of `X`, so the
-  one-parameter subgroup of `c • X` is a reparametrisation of that of `X` and lands in `K` on the
-  nose;
-* addition is the **Trotter product formula** `TauCeti.Lie.tendsto_lieExp_smul_mul_lieExp_smul_pow`,
-  which exhibits `lieExp (t • (X + Y))` as a limit of products of elements of `K`;
-* the bracket is the **infinitesimal adjoint**. If `X` and `Y` both generate one-parameter
-  subgroups inside `K` then so does `Ad (lieExp (s • X)) Y`, by the conjugation formula
-  `TauCeti.Lie.conj_lieExp`; the curve `s ↦ Ad (lieExp (s • X)) Y` therefore runs inside `𝔨` and
-  starts at `Y`, and its derivative at `0` is `⁅X, Y⁆` by
-  `TauCeti.Lie.hasDerivAt_Ad_lieExp_smul_apply_zero`, the derivation-level form of
-  `TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero`. A difference quotient
-  of a curve in a linear subspace stays in that subspace, so `⁅X, Y⁆` lies in its closure. The
-  linear span of `𝔨` is finite-dimensional, hence closed, so for every subgroup `K` the bracket
-  of two directions lies in the span of `𝔨`
-  (`TauCeti.Lie.lie_mem_span_setOf_forall_lieExp_smul_mem`).
-  The span is therefore a Lie subalgebra, and `TauCeti.Lie.lieSubalgebraOfSubgroup K` is the
-  linear span of `𝔨` (`TauCeti.Lie.lieSubalgebraOfSubgroup_toSubmodule`), with no hypothesis on
-  `K`.
+* scalars are free: $`t \cdot (c \cdot X) = (t \cdot c) \cdot X` reparametrises the exponential line
+  of $`X`, so the one-parameter subgroup of $`c \cdot X` is a reparametrisation of that of $`X` and
+  lands in $`K` on the nose;
+* addition is the *Trotter product formula*
+  {name (scope := "TauCeti.Geometry.Lie.Exponential.Trotter")}`TauCeti.Lie.tendsto_lieExp_smul_mul_lieExp_smul_pow`,
+  which exhibits $`\operatorname{lieExp}(t \cdot (X + Y))` as a limit of products of elements of
+  $`K`;
+* the bracket is the *infinitesimal adjoint*. If $`X` and $`Y` both generate one-parameter subgroups
+  inside $`K` then so does $`\operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)`, by the
+  conjugation formula {name}`TauCeti.Lie.conj_lieExp`; the curve
+  $`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` therefore runs inside
+  $`\mathfrak{k}` and starts at $`Y`, and its derivative at $`0` is $`[X, Y]` by
+  {forward}`TauCeti.Lie.hasDerivAt_Ad_lieExp_smul_apply_zero`, the derivation-level form of
+  {name}`TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero`. A difference quotient of
+  a curve in a linear subspace stays in that subspace, so $`[X, Y]` lies in its closure. The linear
+  span of $`\mathfrak{k}` is finite-dimensional, hence closed, so for every subgroup $`K` the
+  bracket of two directions lies in the span of $`\mathfrak{k}`
+  ({forward}`TauCeti.Lie.lie_mem_span_setOf_forall_lieExp_smul_mem`). The span is therefore a Lie
+  subalgebra, and {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup` of $`K` is the linear span of
+  $`\mathfrak{k}` ({forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_toSubmodule`), with no hypothesis
+  on $`K`.
 
 ## Why the definition generates, and closedness
 
-The definition of `lieSubalgebraOfSubgroup` is total in `K` because it takes the Lie subalgebra
-*generated* by `𝔨` rather than asserting that `𝔨` is one. That the generating set is itself a
-subalgebra is true for an arbitrary subgroup — for `X, Y ∈ 𝔨` the subgroup generated by the two
-one-parameter subgroups is arcwise connected, hence, by Yamabe's theorem, an immersed Lie subgroup
-of `K` whose Lie algebra contains `X + Y` and `⁅X, Y⁆` — but Yamabe's theorem is not proved in this
-file, and neither is the subalgebra property for a non-closed `K`: this file only shows that the
-Lie algebra of `K` is the linear span of `𝔨`. The subalgebra property itself, for a
-second-countable `G`, is `TauCeti.Lie.mem_lieSubalgebraOfSubgroup_iff` in
-`TauCeti.Geometry.Lie.Subgroup.Immersed.LieAlgebra`, proved through integral leaf subgroups.
+The definition of {forward (full := TauCeti.Lie.lieSubalgebraOfSubgroup)}`lieSubalgebraOfSubgroup`
+is total in $`K` because it takes the Lie subalgebra _generated_ by $`\mathfrak{k}` rather than
+asserting that $`\mathfrak{k}` is one. That the generating set is itself a subalgebra is true for an
+arbitrary subgroup — for $`X, Y \in \mathfrak{k}` the subgroup generated by the two one-parameter
+subgroups is arcwise connected, hence, by Yamabe's theorem, an immersed Lie subgroup of $`K` whose
+Lie algebra contains $`X + Y` and $`[X, Y]` — but Yamabe's theorem is not proved in this file, and
+neither is the subalgebra property for a non-closed $`K`: this file only shows that the Lie algebra
+of $`K` is the linear span of $`\mathfrak{k}`. The subalgebra property itself, for a
+second-countable $`G`, is
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Immersed.LieAlgebra")}`TauCeti.Lie.mem_lieSubalgebraOfSubgroup_iff`
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Immersed.LieAlgebra`, proved through integral
+leaf subgroups.
 
-What this file does prove is the closed case: only the scalar closure survives with no
-topological hypothesis, since the Trotter formula produces `lieExp (t • (X + Y))` as a *limit* of
-elements of `K`, never as an element of `K` on the nose, and closedness of `K` turns that limit
-back into membership. Once `𝔨` is a linear subspace, the difference quotient needs no further
-hypothesis: a finite-dimensional subspace is closed, so it contains the limit `⁅X, Y⁆`. So for a
-closed `K` the generation collapses
-(`TauCeti.Lie.coe_lieSubalgebraOfSubgroup`), which is the hypothesis under which the
-closed-subgroup theorem, promoting `K` to an embedded Lie subgroup with `Lie(K) = 𝔨`, is stated.
+What this file does prove is the closed case: only the scalar closure survives with no topological
+hypothesis, since the Trotter formula produces $`\operatorname{lieExp}(t \cdot (X + Y))` as a
+_limit_ of elements of $`K`, never as an element of $`K` on the nose, and closedness of $`K` turns
+that limit back into membership. Once $`\mathfrak{k}` is a linear subspace, the difference quotient
+needs no further hypothesis: a finite-dimensional subspace is closed, so it contains the limit
+$`[X, Y]`. So for a closed $`K` the generation collapses
+({forward}`TauCeti.Lie.coe_lieSubalgebraOfSubgroup`), which is the hypothesis under which the
+closed-subgroup theorem, promoting $`K` to an embedded Lie subgroup with
+$`\operatorname{Lie}(K) = \mathfrak{k}`, is stated.
 
 ## Main definitions
 
-* `TauCeti.Lie.lieSubalgebraOfSubgroup`: the Lie algebra of a subgroup.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup`: the Lie algebra of a subgroup.
 
 ## Main results
 
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_eq_bot_of_isTotallyDisconnected`: a totally disconnected
-  subgroup, closed or not, has zero Lie algebra.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_eq_bot_of_isTotallyDisconnected`: a totally
+  disconnected subgroup, closed or not, has zero Lie algebra.
 
-* `TauCeti.Lie.lieExp_smul_add_mem`, `TauCeti.Lie.lieExp_smul_smul_mem` and
-  `TauCeti.Lie.lieExp_smul_lie_mem`: the three closure properties, stated on the defining
+* {forward}`TauCeti.Lie.lieExp_smul_add_mem`, {forward}`TauCeti.Lie.lieExp_smul_smul_mem` and
+  {forward}`TauCeti.Lie.lieExp_smul_lie_mem`: the three closure properties, stated on the defining
   condition itself so that they can be used without producing the bundled subalgebra.
-* `TauCeti.Lie.lie_mem_span_setOf_forall_lieExp_smul_mem`: for every subgroup, the bracket of two
-  directions lies in the linear span of `𝔨`.
-* `TauCeti.Lie.hasDerivAt_Ad_lieExp_smul_apply_zero`: the adjoint orbit `s ↦ Ad (lieExp (s • X)) Y`
-  has derivative `⁅X, Y⁆` at the origin. This is the derivation-level infinitesimal adjoint, the
-  analytic input to bracket closure.
-* `TauCeti.Lie.lie_mem_of_forall_Ad_lieExp_smul_mem`: a subspace containing the adjoint
-  orbit `s ↦ Ad (lieExp (s • X)) Y` contains `⁅X, Y⁆`.
-* `TauCeti.Lie.lie_mem_of_forall_Ad_mem`: a subspace of `𝔤` invariant under every `Ad g` is
-  invariant under every `ad X`.
-* `TauCeti.Lie.finiteDimensional_lieSubalgebraOfSubgroup`: finite-dimensional subgroup models.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_le_iff`: the universal property of the generated subalgebra,
+* {forward}`TauCeti.Lie.lie_mem_span_setOf_forall_lieExp_smul_mem`: for every subgroup, the bracket
+  of two directions lies in the linear span of $`\mathfrak{k}`.
+* {forward}`TauCeti.Lie.hasDerivAt_Ad_lieExp_smul_apply_zero`: the adjoint orbit
+  $`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` has derivative $`[X, Y]` at
+  the origin. This is the derivation-level infinitesimal adjoint, the analytic input to bracket
+  closure.
+* {forward}`TauCeti.Lie.lie_mem_of_forall_Ad_lieExp_smul_mem`: a subspace containing the adjoint
+  orbit $`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` contains $`[X, Y]`.
+* {forward}`TauCeti.Lie.lie_mem_of_forall_Ad_mem`: a subspace of $`\mathfrak{g}` invariant under
+  every $`\operatorname{Ad}(g)` is invariant under every $`\operatorname{ad}(X)`.
+* {forward}`TauCeti.Lie.finiteDimensional_lieSubalgebraOfSubgroup`: finite-dimensional subgroup
+  models.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_le_iff`: the universal property of the generated
+  subalgebra, for an arbitrary subgroup.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_toSubmodule`: for an arbitrary subgroup, the Lie
+  algebra is the linear span of $`\mathfrak{k}`.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_induction`: induction on the generated subalgebra,
   for an arbitrary subgroup.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_toSubmodule`: for an arbitrary subgroup, the Lie algebra is
-  the linear span of `𝔨`.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_induction`: induction on the generated subalgebra, for an
-  arbitrary subgroup.
-* `TauCeti.Lie.mem_lieSubalgebraOfSubgroup` and `TauCeti.Lie.coe_lieSubalgebraOfSubgroup`: for a
-  closed subgroup, the Lie algebra of `K` is exactly `𝔨`.
-* `TauCeti.Lie.isClosed_setOf_forall_lieExp_smul_mem`: the candidate Lie algebra is a closed
-  subset of `𝔤`.
-* `TauCeti.Lie.Ad_mem_lieSubalgebraOfSubgroup`: the Lie algebra of `K` is invariant under the
-  adjoint action of the normalizer of `K`.
-* `TauCeti.Lie.Ad_mem_lieSubalgebraOfSubgroup_of_normal`: the Lie algebra of a normal subgroup is
-  `Ad`-invariant.
-* `TauCeti.Lie.exists_lieIdeal_eq_lieSubalgebraOfSubgroup_of_normal`: the Lie algebra of a normal
-  subgroup is a Lie ideal.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_le_comap_Ad_sub_id`: for `g` in the normalizer of `K`,
-  `Ad g - 1` maps `Lie(K)` into itself, in the form that `Submodule.mapQ` consumes.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_inf`: for closed subgroups, the Lie algebra of an
+* {forward}`TauCeti.Lie.mem_lieSubalgebraOfSubgroup` and
+  {forward}`TauCeti.Lie.coe_lieSubalgebraOfSubgroup`: for a closed subgroup, the Lie algebra of $`K`
+  is exactly $`\mathfrak{k}`.
+* {forward}`TauCeti.Lie.isClosed_setOf_forall_lieExp_smul_mem`: the candidate Lie algebra is a
+  closed subset of $`\mathfrak{g}`.
+* {forward}`TauCeti.Lie.Ad_mem_lieSubalgebraOfSubgroup`: the Lie algebra of $`K` is invariant under
+  the adjoint action of the normalizer of $`K`.
+* {forward}`TauCeti.Lie.Ad_mem_lieSubalgebraOfSubgroup_of_normal`: the Lie algebra of a normal
+  subgroup is {name}`TauCeti.Lie.Ad`-invariant.
+* {forward}`TauCeti.Lie.exists_lieIdeal_eq_lieSubalgebraOfSubgroup_of_normal`: the Lie algebra of a
+  normal subgroup is a Lie ideal.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_le_comap_Ad_sub_id`: for $`g` in the normalizer of
+  $`K`, $`\operatorname{Ad}(g) - 1` maps $`\operatorname{Lie}(K)` into itself, in the form that
+  {name}`Submodule.mapQ` consumes.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_inf`: for closed subgroups, the Lie algebra of an
   intersection is the intersection of the Lie algebras.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_map_conj`: the Lie algebra of a conjugate of a subgroup is
-  the adjoint image of its Lie algebra; `TauCeti.Lie.lieSubalgebraOfSubgroupMapConjEquiv` is the
-  resulting linear isomorphism, which preserves the kernel of the exponential
-  (`TauCeti.Lie.lieExp_lieSubalgebraOfSubgroupMapConjEquiv_eq_one_iff`).
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_map_conj`: the Lie algebra of a conjugate of a
+  subgroup is the adjoint image of its Lie algebra;
+  {forward}`TauCeti.Lie.lieSubalgebraOfSubgroupMapConjEquiv` is the resulting linear isomorphism,
+  which preserves the kernel of the exponential
+  ({forward}`TauCeti.Lie.lieExp_lieSubalgebraOfSubgroupMapConjEquiv_eq_one_iff`).
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer (2012),
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer (2012),
   Section 9.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
 -/
 
 public section
@@ -157,7 +172,7 @@ theorem lieExp_smul_zero_mem (K : Subgroup G) (t : ℝ) :
     lieExp (I := I) (t • (0 : LeftInvariantDerivation I G)) ∈ K := by
   simp
 
-/-- **Scalar closure.** Rescaling a derivation reparametrises its one-parameter subgroup, so the
+/-- *Scalar closure.* Rescaling a derivation reparametrises its one-parameter subgroup, so the
 condition defining the Lie algebra of a subgroup is invariant under scalars. No hypothesis on the
 subgroup is needed. -/
 theorem lieExp_smul_smul_mem {K : Subgroup G} {X : LeftInvariantDerivation I G}
@@ -166,9 +181,10 @@ theorem lieExp_smul_smul_mem {K : Subgroup G} {X : LeftInvariantDerivation I G}
   rw [smul_smul]
   exact hX _
 
-/-- **Additive closure**, from the Trotter product formula: `lieExp (t • (X + Y))` is the limit of
-the powers `(lieExp ((t / n) • X) * lieExp ((t / n) • Y)) ^ n`, each of which lies in `K`, so a
-closed `K` contains the limit. -/
+/-- *Additive closure*, from the Trotter product formula: {lean}`lieExp (t • (X + Y))` is the limit
+of the powers
+$`(\operatorname{lieExp}((t / n) \cdot X) \cdot \operatorname{lieExp}((t / n) \cdot Y))^n`, each of
+which lies in {lean}`K`, so a closed {lean}`K` contains the limit. -/
 theorem lieExp_smul_add_mem {K : Subgroup G} (hK : IsClosed (K : Set G))
     {X Y : LeftInvariantDerivation I G} (hX : ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K)
     (hY : ∀ t : ℝ, lieExp (I := I) (t • Y) ∈ K) (t : ℝ) :
@@ -177,8 +193,9 @@ theorem lieExp_smul_add_mem {K : Subgroup G} (hK : IsClosed (K : Set G))
   filter_upwards with n
   exact K.pow_mem (K.mul_mem (hX _) (hY _)) n
 
-/-- **The candidate Lie algebra of a closed subgroup is closed.** It is an intersection over the
-time parameter of preimages of `K` under the continuous maps `X ↦ lieExp (t • X)`. -/
+/-- *The candidate Lie algebra of a closed subgroup is closed.* It is an intersection over the time
+parameter of preimages of {lean}`K` under the continuous maps
+$`X \mapsto \operatorname{lieExp}(t \cdot X)`. -/
 theorem isClosed_setOf_forall_lieExp_smul_mem {K : Subgroup G} (hK : IsClosed (K : Set G)) :
     IsClosed {X : LeftInvariantDerivation I G | ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K} := by
   have hset : {X : LeftInvariantDerivation I G | ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K} =
@@ -190,9 +207,9 @@ theorem isClosed_setOf_forall_lieExp_smul_mem {K : Subgroup G} (hK : IsClosed (K
   refine isClosed_iInter fun t => hK.preimage ?_
   exact (contMDiff_lieExp (I := I) (G := G)).continuous.comp (continuous_const_smul t)
 
-/-- The adjoint action of an element of the normalizer of `K` preserves the defining condition:
-conjugating the one-parameter subgroup of `Y` by `g ∈ N(K)` is the one-parameter subgroup of
-`Ad g Y`, and stays inside `K`. -/
+/-- The adjoint action of an element of the normalizer of {lean}`K` preserves the defining
+condition: conjugating the one-parameter subgroup of {lean}`Y` by $`g \in N(K)` is the one-parameter
+subgroup of {lean}`Ad g Y`, and stays inside {lean}`K`. -/
 theorem lieExp_smul_Ad_mem {K : Subgroup G} {g : G} (hg : g ∈ Subgroup.normalizer (K : Set G))
     {Y : LeftInvariantDerivation I G} (hY : ∀ t : ℝ, lieExp (I := I) (t • Y) ∈ K) (t : ℝ) :
     lieExp (I := I) (t • Ad (I := I) g Y) ∈ K := by
@@ -203,14 +220,16 @@ theorem lieExp_smul_Ad_mem {K : Subgroup G} {g : G} (hg : g ∈ Subgroup.normali
 
 /-! ### The derivative of the adjoint orbit -/
 
-/-- **The infinitesimal adjoint, on derivations.** The adjoint orbit `s ↦ Ad (lieExp (s • X)) Y`
-has derivative `⁅X, Y⁆` at `s = 0`.
+/-- *The infinitesimal adjoint, on derivations.* The adjoint orbit
+$`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` has derivative {lean}`⁅X, Y⁆` at
+$`s = 0`.
 
-This is `TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero`, the same statement for
-the tangent space at the identity, transported across the canonical isometric identification
-`TauCeti.Lie.leftInvariantDerivationLinearIsometryEquivModelVectorSpace` of
-`LeftInvariantDerivation I G` with the model space `E`. Bracket closure below is the only consumer
-so far: it is what makes `⁅X, Y⁆` a limit of difference quotients of a curve in `𝔨`. -/
+This is {name}`TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply_zero`, the same statement
+for the tangent space at the identity, transported across the canonical isometric identification
+{name (scope := "TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation")}`TauCeti.Lie.leftInvariantDerivationLinearIsometryEquivModelVectorSpace`
+of {lean}`LeftInvariantDerivation I G` with the model space {lean}`E`. Bracket closure below is the
+only consumer so far: it is what makes {lean}`⁅X, Y⁆` a limit of difference quotients of a curve in
+$`\mathfrak{k}`. -/
 theorem hasDerivAt_Ad_lieExp_smul_apply_zero (X Y : LeftInvariantDerivation I G) :
     HasDerivAt (fun s : ℝ => Ad (I := I) (lieExp (I := I) (s • X)) Y) ⁅X, Y⁆ 0 := by
   let e : LeftInvariantDerivation I G ≃ₗᵢ[ℝ] E :=
@@ -262,9 +281,10 @@ theorem hasDerivAt_Ad_lieExp_smul_apply_zero (X Y : LeftInvariantDerivation I G)
       0 key
   simpa [Function.comp_def] using hcomp
 
-/-- **A subspace containing the adjoint orbit of `Y` contains `⁅X, Y⁆`.** The curve
-`s ↦ Ad (lieExp (s • X)) Y` starts at `Y` and has derivative `⁅X, Y⁆` at `0`, so its difference
-quotients lie in `S`, and the bracket is their limit; `S` is closed, being finite-dimensional. -/
+/-- *A subspace containing the adjoint orbit of {lean}`Y` contains {lean}`⁅X, Y⁆`.* The curve
+$`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` starts at {lean}`Y` and has
+derivative {lean}`⁅X, Y⁆` at $`0`, so its difference quotients lie in {lean}`S`, and the bracket is
+their limit; {lean}`S` is closed, being finite-dimensional. -/
 theorem lie_mem_of_forall_Ad_lieExp_smul_mem {S : Submodule ℝ (LeftInvariantDerivation I G)}
     {X Y : LeftInvariantDerivation I G}
     (h : ∀ s : ℝ, Ad (I := I) (lieExp (I := I) (s • X)) Y ∈ S) : ⁅X, Y⁆ ∈ S := by
@@ -277,9 +297,11 @@ theorem lie_mem_of_forall_Ad_lieExp_smul_mem {S : Submodule ℝ (LeftInvariantDe
   exact S.smul_mem _ (S.sub_mem (h s) (h 0))
 
 omit [T2Space G] in
-/-- **An `Ad`-invariant subspace is `ad`-invariant.** If every `Ad g` preserves a subspace `S` of
-`𝔤`, then so does every `ad X`: `⁅X, Y⁆` is the derivative at `0` of the curve
-`s ↦ Ad (lieExp (s • X)) Y` in `S`, and `S` is closed, being finite-dimensional. -/
+/-- *An {name}`Ad`-invariant subspace is {name}`LieAlgebra.ad`-invariant.* If every
+$`\operatorname{Ad}(g)` preserves a subspace {lean}`S` of $`\mathfrak{g}`, then so does every
+$`\operatorname{ad}(X)`: {lean}`⁅X, Y⁆` is the derivative at $`0` of the curve
+$`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` in {lean}`S`, and {lean}`S` is
+closed, being finite-dimensional. -/
 theorem lie_mem_of_forall_Ad_mem {S : Submodule ℝ (LeftInvariantDerivation I G)}
     (hS : ∀ g : G, ∀ Y ∈ S, Ad (I := I) g Y ∈ S) (X : LeftInvariantDerivation I G)
     {Y : LeftInvariantDerivation I G} (hY : Y ∈ S) : ⁅X, Y⁆ ∈ S := by
@@ -288,9 +310,10 @@ theorem lie_mem_of_forall_Ad_mem {S : Submodule ℝ (LeftInvariantDerivation I G
 
 /-! ### Bracket closure -/
 
-/-- **The bracket of two directions of `K` lies in the linear span of the directions of
-`K`**, for every subgroup `K`, closed or not. The curve `s ↦ Ad (lieExp (s • X)) Y` takes its
-values in the directions of `K`, starts at `Y` and has derivative `⁅X, Y⁆` at `s = 0`; its
+/-- *The bracket of two directions of {lean}`K` lies in the linear span of the directions of
+{lean}`K`*, for every subgroup {lean}`K`, closed or not. The curve
+$`s \mapsto \operatorname{Ad}(\operatorname{lieExp}(s \cdot X))(Y)` takes its values in the
+directions of {lean}`K`, starts at {lean}`Y` and has derivative {lean}`⁅X, Y⁆` at $`s = 0`; its
 difference quotients therefore lie in the linear span, which is closed, being finite-dimensional,
 and the bracket is their limit. -/
 theorem lie_mem_span_setOf_forall_lieExp_smul_mem {K : Subgroup G}
@@ -301,9 +324,9 @@ theorem lie_mem_span_setOf_forall_lieExp_smul_mem {K : Subgroup G}
   lie_mem_of_forall_Ad_lieExp_smul_mem fun s ↦
     Submodule.subset_span (lieExp_smul_Ad_mem (Subgroup.le_normalizer (hX s)) hY)
 
-/-- **Bracket closure.** For a closed `K` the directions of `K` form a linear subspace, by the
-additive and scalar closure above, so the bracket of two directions, which lies in the span of the
-directions, is again a direction. -/
+/-- *Bracket closure.* For a closed {lean}`K` the directions of {lean}`K` form a linear subspace, by
+the additive and scalar closure above, so the bracket of two directions, which lies in the span of
+the directions, is again a direction. -/
 theorem lieExp_smul_lie_mem {K : Subgroup G} (hK : IsClosed (K : Set G))
     {X Y : LeftInvariantDerivation I G} (hX : ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K)
     (hY : ∀ t : ℝ, lieExp (I := I) (t • Y) ∈ K) (t : ℝ) :
@@ -319,14 +342,17 @@ theorem lieExp_smul_lie_mem {K : Subgroup G} (hK : IsClosed (K : Set G))
 
 /-! ### The Lie subalgebra -/
 
-/-- **The Lie algebra of a subgroup.** For a subgroup `K` of a Lie group `G`, the Lie subalgebra of
-`𝔤` generated by the derivations whose one-parameter subgroup lies entirely in `K`. It is the
-candidate `Lie K`, identified with the honest Lie algebra of `K` by the closed-subgroup theorem.
+/-- *The Lie algebra of a subgroup.* For a subgroup {lean}`K` of a Lie group {lean}`G`, the Lie
+subalgebra of $`\mathfrak{g}` generated by the derivations whose one-parameter subgroup lies
+entirely in {lean}`K`. It is the candidate $`\operatorname{Lie} K`, identified with the honest Lie
+algebra of {lean}`K` by the closed-subgroup theorem.
 
-The generating set is itself a Lie subalgebra — for a closed `K` this is
-`coe_lieSubalgebraOfSubgroup` below, while for a non-closed `K` and a second-countable `G` it is
-`TauCeti.Lie.mem_lieSubalgebraOfSubgroup_iff`, proved downstream of this file —
-so generating is inert; it is what makes the definition total in `K`. See the module docstring. -/
+The generating set is itself a Lie subalgebra — for a closed {lean}`K` this is
+{forward}`coe_lieSubalgebraOfSubgroup` below, while for a non-closed {lean}`K` and a
+second-countable {lean}`G` it is
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Immersed.LieAlgebra")}`TauCeti.Lie.mem_lieSubalgebraOfSubgroup_iff`,
+proved downstream of this file — so generating is inert; it is what makes the definition total in
+{lean}`K`. See the module docstring. -/
 def lieSubalgebraOfSubgroup (K : Subgroup G) : LieSubalgebra ℝ (LeftInvariantDerivation I G) :=
   LieSubalgebra.lieSpan ℝ (LeftInvariantDerivation I G)
     {X : LeftInvariantDerivation I G | ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K}
@@ -338,27 +364,28 @@ instance finiteDimensional_lieSubalgebraOfSubgroup (K : Subgroup G) :
     finiteDimensional_leftInvariantDerivation BoundarylessManifold.isInteriorPoint
   exact FiniteDimensional.finiteDimensional_submodule _
 
-/-- A derivation whose one-parameter subgroup lies in `K` lies in the Lie algebra of `K`. This
-direction needs no hypothesis on `K`. -/
+/-- A derivation whose one-parameter subgroup lies in {lean}`K` lies in the Lie algebra of
+{lean}`K`. This direction needs no hypothesis on {lean}`K`. -/
 theorem mem_lieSubalgebraOfSubgroup_of_forall {K : Subgroup G} {X : LeftInvariantDerivation I G}
     (hX : ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K) : X ∈ lieSubalgebraOfSubgroup (I := I) K :=
   LieSubalgebra.subset_lieSpan hX
 
-/-- **The universal property of the Lie algebra of a subgroup.** It is the least Lie subalgebra
-containing every derivation whose one-parameter subgroup lies in `K`, so a Lie subalgebra contains
-it as soon as it contains those derivations. No hypothesis on `K` is needed; together with
-`mem_lieSubalgebraOfSubgroup_of_forall` this is the elimination rule for an arbitrary subgroup. -/
+/-- *The universal property of the Lie algebra of a subgroup.* It is the least Lie subalgebra
+containing every derivation whose one-parameter subgroup lies in {lean}`K`, so a Lie subalgebra
+contains it as soon as it contains those derivations. No hypothesis on {lean}`K` is needed; together
+with {name}`mem_lieSubalgebraOfSubgroup_of_forall` this is the elimination rule for an arbitrary
+subgroup. -/
 theorem lieSubalgebraOfSubgroup_le_iff {K : Subgroup G}
     {L : LieSubalgebra ℝ (LeftInvariantDerivation I G)} :
     lieSubalgebraOfSubgroup (I := I) K ≤ L ↔
       ∀ X : LeftInvariantDerivation I G, (∀ t : ℝ, lieExp (I := I) (t • X) ∈ K) → X ∈ L :=
   LieSubalgebra.lieSpan_le
 
-/-- **The Lie algebra of an arbitrary subgroup is the span of its directions.** For every
-subgroup `K`, closed or not, the Lie subalgebra generated by the derivations whose one-parameter
-subgroup lies in `K` is their linear span: the span is already closed under the bracket
-(`lie_mem_span_setOf_forall_lieExp_smul_mem` and
-`LieSubalgebra.coe_lieSpan_eq_span_of_forall_lie_mem_span`). -/
+/-- *The Lie algebra of an arbitrary subgroup is the span of its directions.* For every subgroup
+{lean}`K`, closed or not, the Lie subalgebra generated by the derivations whose one-parameter
+subgroup lies in {lean}`K` is their linear span: the span is already closed under the bracket
+({name}`lie_mem_span_setOf_forall_lieExp_smul_mem` and
+{name}`LieSubalgebra.coe_lieSpan_eq_span_of_forall_lie_mem_span`). -/
 theorem lieSubalgebraOfSubgroup_toSubmodule (K : Subgroup G) :
     (lieSubalgebraOfSubgroup (I := I) K).toSubmodule =
       Submodule.span ℝ {Z : LeftInvariantDerivation I G | ∀ t : ℝ, lieExp (t • Z) ∈ K} :=
@@ -402,11 +429,11 @@ theorem lieSubalgebraOfSubgroup_eq_bot_of_isTotallyDisconnected {K : Subgroup G}
   exact eG.injective (hx0.trans eG.map_zero.symm)
 
 
-/-- **Induction on the Lie algebra of a subgroup.** A property that holds for every derivation
-whose one-parameter subgroup lies in `K` and for `0`, and is preserved by addition, scalar
-multiplication and the bracket, holds on all of `Lie(K)`. This is `LieSubalgebra.lieSpan_induction`
-for the generating set, exposed across the module boundary, where the definition does not
-unfold. -/
+/-- *Induction on the Lie algebra of a subgroup.* A property that holds for every derivation whose
+one-parameter subgroup lies in {lean}`K` and for $`0`, and is preserved by addition, scalar
+multiplication and the bracket, holds on all of $`\operatorname{Lie}(K)`. This is
+{name}`LieSubalgebra.lieSpan_induction` for the generating set, exposed across the module boundary,
+where the definition does not unfold. -/
 @[elab_as_elim]
 theorem lieSubalgebraOfSubgroup_induction {K : Subgroup G}
     {p : (X : LeftInvariantDerivation I G) → X ∈ lieSubalgebraOfSubgroup (I := I) K → Prop}
@@ -420,8 +447,8 @@ theorem lieSubalgebraOfSubgroup_induction {K : Subgroup G}
   LieSubalgebra.lieSpan_induction (R := ℝ) (L := LeftInvariantDerivation I G) (p := p) mem zero add
     smul lie hX
 
-/-- **The Lie algebra of a closed subgroup is exactly `𝔨`**: the three closure properties make the
-defining condition a Lie subalgebra, so generating it adds nothing. -/
+/-- *The Lie algebra of a closed subgroup is exactly $`\mathfrak{k}`*: the three closure properties
+make the defining condition a Lie subalgebra, so generating it adds nothing. -/
 @[simp]
 theorem mem_lieSubalgebraOfSubgroup {K : Subgroup G} (hK : IsClosed (K : Set G))
     {X : LeftInvariantDerivation I G} :
@@ -435,48 +462,51 @@ theorem mem_lieSubalgebraOfSubgroup {K : Subgroup G} (hK : IsClosed (K : Set G))
       lie_mem' := fun {_ _} hZ hW => lieExp_smul_lie_mem hK hZ hW }
   exact lieSubalgebraOfSubgroup_le_iff (L := S) |>.mpr (fun _ hZ => hZ) hX
 
-/-- **The Lie algebra of a closed subgroup is exactly `𝔨`**, as sets. -/
+/-- *The Lie algebra of a closed subgroup is exactly $`\mathfrak{k}`*, as sets. -/
 theorem coe_lieSubalgebraOfSubgroup {K : Subgroup G} (hK : IsClosed (K : Set G)) :
     (lieSubalgebraOfSubgroup (I := I) K : Set (LeftInvariantDerivation I G)) =
       {X : LeftInvariantDerivation I G | ∀ t : ℝ, lieExp (I := I) (t • X) ∈ K} :=
   Set.ext fun _ => mem_lieSubalgebraOfSubgroup hK
 
-/-- The one-parameter subgroup generated by an element of the Lie algebra of a closed subgroup `K`
-lies in `K`. -/
+/-- The one-parameter subgroup generated by an element of the Lie algebra of a closed subgroup
+{lean}`K` lies in {lean}`K`. -/
 theorem lieExp_smul_mem_of_mem_lieSubalgebraOfSubgroup {K : Subgroup G}
     (hK : IsClosed (K : Set G)) {X : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) K) (t : ℝ) :
     lieExp (I := I) (t • X) ∈ K :=
   (mem_lieSubalgebraOfSubgroup hK).mp hX t
 
-/-- The exponential of an element of the Lie algebra of a closed subgroup `K` lies in `K`. -/
+/-- The exponential of an element of the Lie algebra of a closed subgroup {lean}`K` lies in
+{lean}`K`. -/
 theorem lieExp_mem_of_mem_lieSubalgebraOfSubgroup {K : Subgroup G}
     (hK : IsClosed (K : Set G)) {X : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) K) : lieExp (I := I) X ∈ K := by
   simpa using lieExp_smul_mem_of_mem_lieSubalgebraOfSubgroup hK hX 1
 
-/-- The Lie algebra of a closed subgroup is a closed subset of `𝔤`. This is what makes the
-closed-subgroup theorem's complement argument available: `𝔨` is a closed linear subspace of a
-finite-dimensional space, hence has a linear complement on which the exponential is transverse. -/
+/-- The Lie algebra of a closed subgroup is a closed subset of $`\mathfrak{g}`. This is what makes
+the closed-subgroup theorem's complement argument available: $`\mathfrak{k}` is a closed linear
+subspace of a finite-dimensional space, hence has a linear complement on which the exponential is
+transverse. -/
 theorem isClosed_lieSubalgebraOfSubgroup {K : Subgroup G} (hK : IsClosed (K : Set G)) :
     IsClosed (lieSubalgebraOfSubgroup (I := I) K : Set (LeftInvariantDerivation I G)) := by
   rw [coe_lieSubalgebraOfSubgroup hK]
   exact isClosed_setOf_forall_lieExp_smul_mem hK
 
-/-- **Monotonicity.** A larger subgroup has a larger Lie algebra. -/
+/-- *Monotonicity.* A larger subgroup has a larger Lie algebra. -/
 theorem lieSubalgebraOfSubgroup_mono {K K' : Subgroup G} (h : K ≤ K') :
     lieSubalgebraOfSubgroup (I := I) K ≤ lieSubalgebraOfSubgroup (I := I) K' :=
   LieSubalgebra.lieSpan_mono fun _ hX t => h (hX t)
 
-/-- **The Lie algebra of an intersection is the intersection of the Lie algebras.** For closed
-subgroups both sides say that the one-parameter subgroup of `X` lies in each factor, so the
+/-- *The Lie algebra of an intersection is the intersection of the Lie algebras.* For closed
+subgroups both sides say that the one-parameter subgroup of $`X` lies in each factor, so the
 statement is an interchange of the two quantifiers. Closedness is what collapses each generated
 subalgebra to that defining condition. Without closedness, equality still holds for a
-second-countable `G` (`TauCeti.Lie.lieSubalgebraOfSubgroup_iInf`, proved downstream through
-integral leaf subgroups); this lemma is the version that needs no countability hypothesis. This
-is how a subgroup cut out by two independent conditions —
-such as the special unitary group, unitary and of determinant one — has its Lie algebra computed
-one condition at a time. -/
+second-countable {lean}`G`
+({name (scope := "TauCeti.Geometry.Lie.Subgroup.Immersed.Correspondence")}`TauCeti.Lie.lieSubalgebraOfSubgroup_iInf`,
+proved downstream through integral leaf subgroups); this lemma is the version that needs no
+countability hypothesis. This is how a subgroup cut out by two independent conditions — such as the
+special unitary group, unitary and of determinant one — has its Lie algebra computed one condition
+at a time. -/
 theorem lieSubalgebraOfSubgroup_inf {K K' : Subgroup G} (hK : IsClosed (K : Set G))
     (hK' : IsClosed (K' : Set G)) :
     lieSubalgebraOfSubgroup (I := I) (K ⊓ K') =
@@ -496,11 +526,12 @@ theorem lieSubalgebraOfSubgroup_top :
   eq_top_iff.mpr fun _ _ =>
     mem_lieSubalgebraOfSubgroup_of_forall fun _ => Subgroup.mem_top _
 
-/-- **The Lie algebra of `K` is invariant under the adjoint action of the normalizer of `K`.**
-Conjugating by `g ∈ N(K)` carries the one-parameter subgroup of `X` to the one of `Ad g X`, which
-therefore also stays in `K`. This is the bundled form of `lieExp_smul_Ad_mem`, the statement that
-makes the adjoint orbit of the bracket proof run inside `𝔨`. No hypothesis on `K` is needed:
-`Ad g` is an automorphism of `𝔤` preserving the generating set, hence preserves the subalgebra it
+/-- *The Lie algebra of {lean}`K` is invariant under the adjoint action of the normalizer of
+{lean}`K`.* Conjugating by $`g \in N(K)` carries the one-parameter subgroup of {lean}`X` to the one
+of {lean}`Ad g X`, which therefore also stays in {lean}`K`. This is the bundled form of
+{name}`lieExp_smul_Ad_mem`, the statement that makes the adjoint orbit of the bracket proof run
+inside $`\mathfrak{k}`. No hypothesis on {lean}`K` is needed: $`\operatorname{Ad}(g)` is an
+automorphism of $`\mathfrak{g}` preserving the generating set, hence preserves the subalgebra it
 generates. -/
 theorem Ad_mem_lieSubalgebraOfSubgroup {K : Subgroup G} {g : G}
     (hg : g ∈ Subgroup.normalizer (K : Set G)) {X : LeftInvariantDerivation I G}
@@ -510,8 +541,8 @@ theorem Ad_mem_lieSubalgebraOfSubgroup {K : Subgroup G} {g : G}
       (L := (lieSubalgebraOfSubgroup (I := I) K).comap (Ad (I := I) g).toLieHom)
       |>.mpr (fun _ hY => mem_lieSubalgebraOfSubgroup_of_forall (lieExp_smul_Ad_mem hg hY)) hX
 
-/-- **The Lie algebra of a normal subgroup is `Ad`-invariant**: the normalizer of a normal
-subgroup is all of `G`. -/
+/-- *The Lie algebra of a normal subgroup is {name}`Ad`-invariant*: the normalizer of a normal
+subgroup is all of {lean}`G`. -/
 theorem Ad_mem_lieSubalgebraOfSubgroup_of_normal {K : Subgroup G} [K.Normal] (g : G)
     {X : LeftInvariantDerivation I G} (hX : X ∈ lieSubalgebraOfSubgroup (I := I) K) :
     Ad (I := I) g X ∈ lieSubalgebraOfSubgroup (I := I) K := by
@@ -519,9 +550,10 @@ theorem Ad_mem_lieSubalgebraOfSubgroup_of_normal {K : Subgroup G} [K.Normal] (g 
   rw [Subgroup.normalizer_eq_top]
   exact Subgroup.mem_top g
 
-/-- **The Lie algebra of a normal subgroup is a Lie ideal.** No hypothesis on the subgroup or on
-`G` is needed: `Ad g` preserves the Lie algebra of `K` for every `g` in the normalizer of `K`, which
-is all of `G`, and an `Ad`-invariant subspace is `ad`-invariant. -/
+/-- *The Lie algebra of a normal subgroup is a Lie ideal.* No hypothesis on the subgroup or on
+{lean}`G` is needed: $`\operatorname{Ad}(g)` preserves the Lie algebra of {lean}`K` for every $`g`
+in the normalizer of {lean}`K`, which is all of {lean}`G`, and an {name}`Ad`-invariant subspace is
+{name}`LieAlgebra.ad`-invariant. -/
 theorem exists_lieIdeal_eq_lieSubalgebraOfSubgroup_of_normal (K : Subgroup G) [K.Normal] :
     ∃ 𝔞 : LieIdeal ℝ (LeftInvariantDerivation I G),
       (𝔞 : LieSubalgebra ℝ (LeftInvariantDerivation I G)) = lieSubalgebraOfSubgroup (I := I) K := by
@@ -530,8 +562,9 @@ theorem exists_lieIdeal_eq_lieSubalgebraOfSubgroup_of_normal (K : Subgroup G) [K
   exact lie_mem_of_forall_Ad_mem (S := (lieSubalgebraOfSubgroup (I := I) K).toSubmodule)
     (fun g _ hZ => Ad_mem_lieSubalgebraOfSubgroup_of_normal g hZ) X hY
 
-/-- **`Ad g - 1` preserves the Lie algebra of `K` for `g ∈ N(K)`**, in the form that lets it
-descend to the quotient `𝔤 ⧸ Lie(K)` through `Submodule.mapQ`. -/
+/-- *$`\operatorname{Ad}(g) - 1` preserves the Lie algebra of {lean}`K` for $`g \in N(K)`*, in the
+form that lets it descend to the quotient $`\mathfrak{g} / \operatorname{Lie}(K)` through
+{name}`Submodule.mapQ`. -/
 theorem lieSubalgebraOfSubgroup_le_comap_Ad_sub_id {K : Subgroup G} {g : G}
     (hg : g ∈ Subgroup.normalizer (K : Set G)) :
     (lieSubalgebraOfSubgroup (I := I) K).toSubmodule ≤
@@ -539,7 +572,7 @@ theorem lieSubalgebraOfSubgroup_le_comap_Ad_sub_id {K : Subgroup G} {g : G}
         (lieSubalgebraOfSubgroup (I := I) K).toSubmodule :=
   fun _ hX => sub_mem (Ad_mem_lieSubalgebraOfSubgroup hg hX) hX
 
-/-- **The Lie algebra of a conjugate of a subgroup** is the adjoint image of its Lie algebra. -/
+/-- *The Lie algebra of a conjugate of a subgroup* is the adjoint image of its Lie algebra. -/
 theorem lieSubalgebraOfSubgroup_map_conj {K : Subgroup G} (g : G) :
     lieSubalgebraOfSubgroup (I := I) (K.map (MulAut.conj g).toMonoidHom) =
       (lieSubalgebraOfSubgroup (I := I) K).map (Ad (I := I) g : _ →ₗ⁅ℝ⁆ _) := by
@@ -560,21 +593,22 @@ theorem lieSubalgebraOfSubgroup_map_conj {K : Subgroup G} (g : G) :
     rw [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, conj_lieExp, map_smul,
       LieEquiv.coe_toLieHom]
 
-/-- The adjoint action of `g` as a linear isomorphism from the Lie algebra of `K` onto the Lie
-algebra of its conjugate `g K g⁻¹` (`lieSubalgebraOfSubgroup_map_conj`). -/
+/-- The adjoint action of {lean}`g` as a linear isomorphism from the Lie algebra of {lean}`K` onto
+the Lie algebra of its conjugate $`g K g^{-1}` ({name}`lieSubalgebraOfSubgroup_map_conj`). -/
 def lieSubalgebraOfSubgroupMapConjEquiv (K : Subgroup G) (g : G) :
     (lieSubalgebraOfSubgroup (I := I) K).toSubmodule ≃ₗ[ℝ]
       (lieSubalgebraOfSubgroup (I := I) (K.map (MulAut.conj g).toMonoidHom)).toSubmodule :=
   ((Ad (I := I) g).ofSubalgebras _ _ (lieSubalgebraOfSubgroup_map_conj g).symm).toLinearEquiv
 
-/-- `lieSubalgebraOfSubgroupMapConjEquiv K g` acts as `Ad g`. -/
+/-- {lean}`lieSubalgebraOfSubgroupMapConjEquiv (I := I) K g` acts as $`\operatorname{Ad}(g)`. -/
 theorem coe_lieSubalgebraOfSubgroupMapConjEquiv_apply (K : Subgroup G) (g : G)
     (X : (lieSubalgebraOfSubgroup (I := I) K).toSubmodule) :
     (lieSubalgebraOfSubgroupMapConjEquiv K g X : LeftInvariantDerivation I G) =
       Ad (I := I) g X :=
   LieEquiv.ofSubalgebras_apply _ _ _ (lieSubalgebraOfSubgroup_map_conj g).symm X
 
-/-- The inverse of `lieSubalgebraOfSubgroupMapConjEquiv K g` acts as `Ad g⁻¹`. -/
+/-- The inverse of {lean}`lieSubalgebraOfSubgroupMapConjEquiv (I := I) K g` acts as
+{lean}`Ad (I := I) g⁻¹`. -/
 theorem coe_lieSubalgebraOfSubgroupMapConjEquiv_symm_apply (K : Subgroup G) (g : G)
     (X : (lieSubalgebraOfSubgroup (I := I) (K.map (MulAut.conj g).toMonoidHom)).toSubmodule) :
     ((lieSubalgebraOfSubgroupMapConjEquiv K g).symm X : LeftInvariantDerivation I G) =
@@ -582,9 +616,10 @@ theorem coe_lieSubalgebraOfSubgroupMapConjEquiv_symm_apply (K : Subgroup G) (g :
   (LieEquiv.ofSubalgebras_symm_apply _ _ _ (lieSubalgebraOfSubgroup_map_conj g).symm X).trans
     (by rw [map_inv, LieEquiv.coe_inv])
 
-/-- **Conjugation transports the kernel of the exponential.** For `X` in the Lie algebra of `K`,
-`exp(Ad g X) = 1` exactly when `exp X = 1`. So `Ad g` carries the period lattice
-`(2π)⁻¹ ker(exp)` of `K` onto that of `g K g⁻¹`. -/
+/-- *Conjugation transports the kernel of the exponential.* For {lean}`X` in the Lie algebra of
+{lean}`K`, $`\exp(\operatorname{Ad}(g)(X)) = 1` exactly when $`\exp X = 1`. So
+$`\operatorname{Ad}(g)` carries the period lattice $`(2\pi)^{-1} \ker(\exp)` of {lean}`K` onto that
+of $`g K g^{-1}`. -/
 theorem lieExp_lieSubalgebraOfSubgroupMapConjEquiv_eq_one_iff {K : Subgroup G} {g : G}
     (X : (lieSubalgebraOfSubgroup (I := I) K).toSubmodule) :
     lieExp (I := I) (lieSubalgebraOfSubgroupMapConjEquiv K g X : LeftInvariantDerivation I G) = 1 ↔

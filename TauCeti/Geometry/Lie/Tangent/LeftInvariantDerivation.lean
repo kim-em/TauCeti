@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.DerivationBundle
 public import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
 import TauCeti.Geometry.Manifold.VectorField.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of left-invariant derivations
@@ -21,20 +24,23 @@ The latter is the manifold model vector space, so this also determines the Lie a
 
 ## Main results
 
-* `LeftInvariantDerivation.map_algebraMap`: a left-invariant derivation kills the constants.
-* `LeftInvariantDerivation.evalAt_one_injective`: identity evaluation is injective for monoids.
-* `LeftInvariantDerivation.evalAt_injective`: evaluation at any point is injective.
-* `tangentToLeftInvariantDerivation`: the left-invariant derivation associated to a tangent vector
-  at the identity.
-* `leftInvariantDerivationEquivGroupLieAlgebra`: the canonical linear equivalence between
+* {forward}`LeftInvariantDerivation.map_algebraMap`: a left-invariant derivation kills the
+  constants.
+* {forward}`LeftInvariantDerivation.evalAt_one_injective`: identity evaluation is injective for
+  monoids.
+* {forward}`LeftInvariantDerivation.evalAt_injective`: evaluation at any point is injective.
+* {forward}`tangentToLeftInvariantDerivation`: the left-invariant derivation associated to a tangent
+  vector at the identity.
+* {forward}`leftInvariantDerivationEquivGroupLieAlgebra`: the canonical linear equivalence between
   left-invariant derivations and the tangent Lie algebra.
-* `leftInvariantDerivationLinearIsometryEquivModelVectorSpace`: the canonical isometric linear
-  equivalence with the manifold model vector space.
-* `finiteDimensional_leftInvariantDerivation`: the Lie algebra is finite-dimensional, also
-  available as the instance `LeftInvariantDerivation.instFiniteDimensional` without boundary.
-* `finrank_leftInvariantDerivation_eq_modelVectorSpace`: its dimension equals that of the manifold
-  model vector space.
-* `subsingleton_leftInvariantDerivation`: it is zero when the model vector space is zero.
+* {forward}`leftInvariantDerivationLinearIsometryEquivModelVectorSpace`: the canonical isometric
+  linear equivalence with the manifold model vector space.
+* {forward}`finiteDimensional_leftInvariantDerivation`: the Lie algebra is finite-dimensional, also
+  available as the instance {forward}`LeftInvariantDerivation.instFiniteDimensional` without
+  boundary.
+* {forward}`finrank_leftInvariantDerivation_eq_modelVectorSpace`: its dimension equals that of the
+  manifold model vector space.
+* {forward}`subsingleton_leftInvariantDerivation`: it is zero when the model vector space is zero.
 -/
 
 public section
@@ -105,19 +111,20 @@ theorem contMDiff_mvfderiv_mulInvariantVectorField
     (contMDiff_mulInvariantVectorField_infty v)
 
 /-- The derivation of smooth functions that differentiates along the left-invariant vector
-field of a tangent vector `v` at the identity. -/
+field of a tangent vector {lean}`v` at the identity. -/
 private noncomputable def mulInvariantDerivation [ContMDiffMul I ∞ G]
     (v : GroupLieAlgebra I G) : Derivation 𝕜 C^∞⟮I, G; 𝕜⟯ C^∞⟮I, G; 𝕜⟯ :=
   TauCeti.vectorFieldDerivation
     ⟨mulInvariantVectorField v, contMDiff_mulInvariantVectorField_infty v⟩
 
-/-- `mulInvariantDerivation v` differentiates along the left-invariant vector field of `v`. -/
+/-- {lean}`mulInvariantDerivation v` differentiates along the left-invariant vector field of
+{lean}`v`. -/
 private theorem mulInvariantDerivation_apply [ContMDiffMul I ∞ G]
     (v : GroupLieAlgebra I G) (f : C^∞⟮I, G; 𝕜⟯) (g : G) :
     mulInvariantDerivation v f g = mvfderiv I f g (mulInvariantVectorField v g) :=
   ContMDiffSection.vectorFieldDerivation_apply_apply _ f g
 
-/-- `mulInvariantDerivation v` is left invariant: differentiating along a left-invariant
+/-- {lean}`mulInvariantDerivation v` is left invariant: differentiating along a left-invariant
 vector field commutes with left translation. -/
 private theorem mulInvariantDerivation_left_invariant [ContMDiffMul I ∞ G]
     (v : GroupLieAlgebra I G) (g : G) :
@@ -182,8 +189,8 @@ theorem tangentToLeftInvariantDerivation_apply
       mvfderiv I f g (mulInvariantVectorField v g) :=
   mulInvariantDerivation_apply v f g
 
-/-- Evaluating the derivation associated to `v` at the identity gives directional differentiation
-along `v`. -/
+/-- Evaluating the derivation associated to {lean}`v` at the identity gives directional
+differentiation along {lean}`v`. -/
 @[simp]
 theorem LeftInvariantDerivation.evalAt_one_tangentToLeftInvariantDerivation
     [ContMDiffMul I ∞ G] (v : GroupLieAlgebra I G) :

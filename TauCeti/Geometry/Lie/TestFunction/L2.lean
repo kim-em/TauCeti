@@ -9,22 +9,27 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.Geometry.Lie.TestFunction.Chart
 public import TauCeti.MeasureTheory.Function.Lp.CompactlySupported
 import TauCeti.Geometry.Manifold.ContMDiffMap.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Test functions in `L²`
+# Test functions in $`L^2`
 
-A test function on a manifold `M` (a smooth compactly supported complex function,
-`TauCeti.LieTestFunction I M`) is continuous with compact support, hence square integrable for
-every measure that is finite on compact sets. This file forgets a test function to a compactly
-supported continuous function (`TauCeti.LieTestFunction.toCompactlySupportedContinuousMap`),
-defines its class in `L²(M, μ)` as a complex-linear map (`TauCeti.LieTestFunction.toL2`) through
-`CompactlySupportedContinuousMap.toLp`, computes the inner product of two classes
-(`TauCeti.LieTestFunction.inner_toL2`), identifies the classes of the conjugate `ū`
-(`TauCeti.LieTestFunction.toL2_conj`) and of the composite `u ∘ Φ` with a measure-preserving
-diffeomorphism (`TauCeti.LieTestFunction.toL2_compDiffeomorph`), and shows that the map is
-injective when `μ` charges every nonempty open set (`TauCeti.LieTestFunction.toL2_injective`)
-and, for a Borel measure, has dense range on a σ-compact Hausdorff manifold
-(`TauCeti.LieTestFunction.denseRange_toL2`), by the fundamental lemma of the calculus of
+A test function on a manifold $`M` (a smooth compactly supported complex function,
+{name}`TauCeti.LieTestFunction` applied to $`I` and $`M`) is continuous with compact support, hence
+square integrable for every measure that is finite on compact sets. This file forgets a test
+function to a compactly supported continuous function
+({forward}`TauCeti.LieTestFunction.toCompactlySupportedContinuousMap`), defines its class in
+$`L^2(M, \mu)` as a complex-linear map ({forward}`TauCeti.LieTestFunction.toL2`) through
+{name}`CompactlySupportedContinuousMap.toLp`, computes the inner product of two classes
+({forward}`TauCeti.LieTestFunction.inner_toL2`), identifies the classes of the conjugate
+{forward_lean}`ū` ({forward}`TauCeti.LieTestFunction.toL2_conj`) and of the composite
+$`u \circ \Phi` with a measure-preserving diffeomorphism
+({forward}`TauCeti.LieTestFunction.toL2_compDiffeomorph`), and shows that the map is injective when
+$`\mu` charges every nonempty open set ({forward}`TauCeti.LieTestFunction.toL2_injective`) and, for
+a Borel measure, has dense range on a σ-compact Hausdorff manifold
+({forward}`TauCeti.LieTestFunction.denseRange_toL2`), by the fundamental lemma of the calculus of
 variations on manifolds.
 -/
 
@@ -48,7 +53,7 @@ def toCompactlySupportedContinuousMap : LieTestFunction I M →ₗ[ℂ] C_c(M, �
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- `toCompactlySupportedContinuousMap` does not change the underlying function. -/
+/-- {name}`toCompactlySupportedContinuousMap` does not change the underlying function. -/
 @[simp]
 theorem coe_toCompactlySupportedContinuousMap (u : LieTestFunction I M) :
     ⇑(toCompactlySupportedContinuousMap I M u) = u :=
@@ -61,7 +66,7 @@ theorem toCompactlySupportedContinuousMap_injective :
 
 variable [MeasurableSpace M] [OpensMeasurableSpace M] (μ : Measure M) [IsFiniteMeasureOnCompacts μ]
 
-/-- The class in `L²(M, μ)` of a test function, as a complex-linear map. -/
+/-- The class in $`L^2(M, \mu)` of a test function, as a complex-linear map. -/
 def toL2 : LieTestFunction I M →ₗ[ℂ] Lp ℂ 2 μ :=
   CompactlySupportedContinuousMap.toLp 2 μ ℂ ∘ₗ toCompactlySupportedContinuousMap I M
 
@@ -75,7 +80,8 @@ theorem toL2_apply (u : LieTestFunction I M) :
 theorem coeFn_toL2 (u : LieTestFunction I M) : toL2 μ u =ᵐ[μ] (u : M → ℂ) :=
   CompactlySupportedContinuousMap.coeFn_toLp ℂ _
 
-/-- The class of the conjugate `ū` of a test function is the conjugate of the class of `u`. -/
+/-- The class of the conjugate {forward_lean}`ū` of a test function is the conjugate of the class of
+{lean}`u`. -/
 @[simp]
 theorem toL2_conj (u : LieTestFunction I M) :
     toL2 μ (LieTestFunction.conj u) = star (toL2 μ u) := by
@@ -84,7 +90,8 @@ theorem toL2_conj (u : LieTestFunction I M) :
     coeFn_toL2 μ u] with x h₁ h₂ h₃
   rw [h₁, h₂, Pi.star_apply, h₃, conj_apply, RCLike.star_def]
 
-/-- The `L²` inner product of the classes of two test functions is `∫ conj(u) v dμ`. -/
+/-- The $`L^2` inner product of the classes of two test functions is
+$`\int \operatorname{conj}(u)\, v \, d\mu`. -/
 theorem inner_toL2 (u v : LieTestFunction I M) :
     ⟪toL2 μ u, toL2 μ v⟫_ℂ = ∫ x, conj (u x) * v x ∂μ := by
   rw [L2.inner_def]
@@ -92,15 +99,15 @@ theorem inner_toL2 (u v : LieTestFunction I M) :
   filter_upwards [coeFn_toL2 μ u, coeFn_toL2 μ v] with x hu hv
   rw [hu, hv, RCLike.inner_apply, mul_comm]
 
-/-- A test function is determined by its class in `L²(M, μ)` when `μ` charges every nonempty open
-set. -/
+/-- A test function is determined by its class in $`L^2(M, \mu)` when {lean}`μ` charges every
+nonempty open set. -/
 theorem toL2_injective [μ.IsOpenPosMeasure] : Function.Injective (toL2 (I := I) μ) :=
   (CompactlySupportedContinuousMap.toLp_injective 2 μ ℂ).comp
     toCompactlySupportedContinuousMap_injective
 
-/-- **Test functions are dense in `L²`.** On a σ-compact Hausdorff manifold,
-the classes of the test functions are dense in `L²(M, μ)` for every Borel measure `μ` that is
-finite on compact sets. -/
+/-- *Test functions are dense in $`L^2`.* On a σ-compact Hausdorff manifold, the classes of the test
+functions are dense in $`L^2(M, \mu)` for every Borel measure {lean}`μ` that is finite on compact
+sets. -/
 theorem denseRange_toL2 [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
     [IsManifold I ∞ M] [BorelSpace M] :
     DenseRange (toL2 (I := I) μ) := by
@@ -117,8 +124,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
   [MeasurableSpace N] [OpensMeasurableSpace N] (ν : Measure N) [IsFiniteMeasureOnCompacts ν]
 
-/-- Composition with a measure-preserving diffeomorphism `Φ` carries the class of a test function
-`u` to the class of `u ∘ Φ`. -/
+/-- Composition with a measure-preserving diffeomorphism {lean}`Φ` carries the class of a test
+function {lean}`u` to the class of $`u \circ \Phi`. -/
 theorem toL2_compDiffeomorph (Φ : M ≃ₘ⟮I, J⟯ N) (hΦ : MeasurePreserving Φ μ ν)
     (u : LieTestFunction J N) :
     toL2 μ (compDiffeomorph Φ u) = Lp.compMeasurePreserving Φ hΦ (toL2 ν u) := by

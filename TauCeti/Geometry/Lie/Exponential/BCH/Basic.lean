@@ -9,45 +9,53 @@ public import Mathlib.Topology.Germ
 public import TauCeti.Geometry.Lie.Exponential.LocalInverse
 public import TauCeti.Geometry.Lie.Exponential.Smoothness
 public import TauCeti.Geometry.Lie.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Baker--Campbell--Hausdorff germ of a Lie group
 
-For a finite-dimensional real Lie group `G` with Lie algebra `𝔤` of left-invariant derivations,
-the exponential map is a local diffeomorphism at `0`, with local inverse `lieLog`. So near the
-origin of `𝔤 × 𝔤` the product `lieExp X * lieExp Y` has a logarithm, and the germ at `(0, 0)` of
+For a finite-dimensional real Lie group $`G` with Lie algebra $`\mathfrak{g}` of left-invariant
+derivations, the exponential map is a local diffeomorphism at $`0`, with local inverse
+{name}`lieLog`. So near the origin of $`\mathfrak{g} \times \mathfrak{g}` the product
+$`\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y)` has a logarithm, and the germ at
+$`(0, 0)` of
 
-`(X, Y) ↦ lieLog (lieExp X * lieExp Y)`
+$`(X, Y) \mapsto \operatorname{lieLog}(\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y))`
 
-is the **local Baker--Campbell--Hausdorff germ** `TauCeti.lieLocalBCH I G`: the local group law
-of `G` read in the exponential chart at the identity. Using a germ records that only its values
-near the origin carry meaning; those depend on no choice, since the germ is the unique one tending
-to zero whose exponential is the product of the two exponentials.
+is the *local Baker--Campbell--Hausdorff germ* {forward}`TauCeti.lieLocalBCH` applied to $`I` and
+$`G`: the local group law of $`G` read in the exponential chart at the identity. Using a germ
+records that only its values near the origin carry meaning; those depend on no choice, since the
+germ is the unique one tending to zero whose exponential is the product of the two exponentials.
 
 The germ is smooth at the origin, takes the value zero there, restricts to the identity on each
-coordinate axis, has derivative `(X, Y) ↦ X + Y` at the origin, and is natural under smooth
-homomorphisms: a smooth homomorphism `φ : G → G'` carries the local BCH germ of `G` to that of
-`G'` through its Lie map `lieMap φ`. For the units
-of a finite-dimensional real normed algebra it is the germ of the Banach-algebra series
-(`TauCeti.lieLocalBCH_eq_unitsLocalBCH` in `TauCeti/Geometry/Lie/Exponential/Units/BCH.lean`).
+coordinate axis, has derivative $`(X, Y) \mapsto X + Y` at the origin, and is natural under smooth
+homomorphisms: a smooth homomorphism $`\varphi : G \to G'` carries the local BCH germ of $`G` to
+that of $`G'` through its Lie map $`\operatorname{lieMap}(\varphi)`. For the units of a
+finite-dimensional real normed algebra it is the germ of the Banach-algebra series
+({name (scope := "TauCeti.Geometry.Lie.Exponential.Units.BCH")}`TauCeti.lieLocalBCH_eq_unitsLocalBCH`
+in {module -checked}`TauCeti.Geometry.Lie.Exponential.Units.BCH`).
 
 ## Main declarations
 
-* `TauCeti.lieLocalBCH`: the local Baker--Campbell--Hausdorff germ of a Lie group.
-* `TauCeti.lieLocalBCH_map_lieExp`: its exponential is the product of the two exponentials.
-* `TauCeti.eq_lieLocalBCH_of_tendsto_of_map_lieExp_eq`: uniqueness among germs tending to zero
-  with that exponential image.
-* `TauCeti.lieLocalBCH_sliceLeft`, `TauCeti.lieLocalBCH_sliceRight`: the endpoint laws.
-* `TauCeti.contDiffAt_lieLocalBCH_representative`: its representative is smooth at the origin.
-* `TauCeti.hasFDerivAt_lieLocalBCH_representative`: the first-order law
-  `bch X Y = X + Y + o(‖(X, Y)‖)`.
-* `TauCeti.map_lieLocalBCH`: naturality under smooth homomorphisms.
+* {forward}`TauCeti.lieLocalBCH`: the local Baker--Campbell--Hausdorff germ of a Lie group.
+* {forward}`TauCeti.lieLocalBCH_map_lieExp`: its exponential is the product of the two exponentials.
+* {forward}`TauCeti.eq_lieLocalBCH_of_tendsto_of_map_lieExp_eq`: uniqueness among germs tending to
+  zero with that exponential image.
+* {forward}`TauCeti.lieLocalBCH_sliceLeft`, {forward}`TauCeti.lieLocalBCH_sliceRight`: the endpoint
+  laws.
+* {forward}`TauCeti.contDiffAt_lieLocalBCH_representative`: its representative is smooth at the
+  origin.
+* {forward}`TauCeti.hasFDerivAt_lieLocalBCH_representative`: the first-order law
+  $`\operatorname{bch}(X, Y) = X + Y + o(\|(X, Y)\|)`.
+* {forward}`TauCeti.map_lieLocalBCH`: naturality under smooth homomorphisms.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Chapter 3.
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Chapter 5.
 -/
 
@@ -82,17 +90,18 @@ private theorem tendsto_lieExp_mul_lieExp :
   simpa using hmul.tendsto (0, 0)
 
 variable (I G) in
-/-- **The local Baker--Campbell--Hausdorff germ** of a Lie group: the germ at the origin of
-`(X, Y) ↦ lieLog (lieExp X * lieExp Y)` on pairs of left-invariant derivations. Only its values
-near the origin carry meaning, and those are characterized by
-`TauCeti.eq_lieLocalBCH_of_tendsto_of_map_lieExp_eq`. -/
+/-- *The local Baker--Campbell--Hausdorff germ* of a Lie group: the germ at the origin of
+$`(X, Y) \mapsto \operatorname{lieLog}(\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y))` on
+pairs of left-invariant derivations. Only its values near the origin carry meaning, and those are
+characterized by {forward}`TauCeti.eq_lieLocalBCH_of_tendsto_of_map_lieExp_eq`. -/
 def lieLocalBCH :
     Germ (𝓝 ((0, 0) : LeftInvariantDerivation I G × LeftInvariantDerivation I G))
       (LeftInvariantDerivation I G) :=
   ↑(fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
     lieLog (I := I) (lieExp p.1 * lieExp p.2))
 
-/-- `lieLocalBCH` is the germ of `(X, Y) ↦ lieLog (lieExp X * lieExp Y)`. -/
+/-- {name}`lieLocalBCH` is the germ of
+$`(X, Y) \mapsto \operatorname{lieLog}(\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y))`. -/
 theorem lieLocalBCH_def :
     lieLocalBCH I G =
       ↑(fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
@@ -111,7 +120,7 @@ theorem lieLocalBCH_tendsto : (lieLocalBCH I G).Tendsto (𝓝 0) := by
   have hlog := (contMDiffAt_lieLog_one (I := I) (G := G)).continuousAt
   simpa [Function.comp_def] using hlog.tendsto.comp tendsto_lieExp_mul_lieExp
 
-/-- **The local exponential law.** Applying the Lie-group exponential to the local
+/-- *The local exponential law.* Applying the Lie-group exponential to the local
 Baker--Campbell--Hausdorff germ gives the germ of the product of the two exponentials. -/
 @[simp]
 theorem lieLocalBCH_map_lieExp :
@@ -121,8 +130,8 @@ theorem lieLocalBCH_map_lieExp :
   rw [lieLocalBCH_def, Germ.map_coe, Germ.coe_eq]
   exact tendsto_lieExp_mul_lieExp.eventually (eventually_lieExp_lieLog (I := I) (G := G))
 
-/-- **Uniqueness of the local Baker--Campbell--Hausdorff germ.** A germ tending to zero whose
-exponential is that of `lieLocalBCH` is `lieLocalBCH`. -/
+/-- *Uniqueness of the local Baker--Campbell--Hausdorff germ.* A germ tending to zero whose
+exponential is that of {name}`lieLocalBCH` is {name}`lieLocalBCH`. -/
 theorem eq_lieLocalBCH_of_tendsto_of_map_lieExp_eq
     (f : Germ (𝓝 ((0, 0) : LeftInvariantDerivation I G × LeftInvariantDerivation I G))
       (LeftInvariantDerivation I G))
@@ -157,7 +166,7 @@ theorem lieLocalBCH_sliceRight :
   filter_upwards [eventually_lieLog_lieExp (I := I) (G := G)] with Y hY
   simpa using hY
 
-/-- The representative defining `lieLocalBCH` is smooth at the origin. -/
+/-- The representative defining {name}`lieLocalBCH` is smooth at the origin. -/
 theorem contDiffAt_lieLocalBCH_representative :
     ContDiffAt ℝ ∞
       (fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
@@ -172,9 +181,9 @@ theorem contDiffAt_lieLocalBCH_representative :
     simpa using contMDiffAt_lieLog_one (I := I) (G := G)
   exact (hlog.comp (0, 0) hprod.contMDiffAt).contDiffAt
 
-/-- **The first-order law.** The derivative at the origin of the representative defining
-`lieLocalBCH` is addition, so `bch X Y = X + Y + o(‖(X, Y)‖)`: to first order the local group law
-of `G` is the addition of `𝔤`. -/
+/-- *The first-order law.* The derivative at the origin of the representative defining
+{name}`lieLocalBCH` is addition, so $`\operatorname{bch}(X, Y) = X + Y + o(\|(X, Y)\|)`: to first
+order the local group law of {lean}`G` is the addition of $`\mathfrak{g}`. -/
 theorem hasFDerivAt_lieLocalBCH_representative :
     HasFDerivAt
       (fun p : LeftInvariantDerivation I G × LeftInvariantDerivation I G ↦
@@ -214,9 +223,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G']
   [FiniteDimensional ℝ E'] [LieGroup I' ∞ G'] [T2Space G'] [BoundarylessManifold I' G']
 
-/-- **Naturality of the local Baker--Campbell--Hausdorff germ.** A smooth homomorphism carries
-the local BCH germ of its source to that of its target through its Lie map:
-`lieMap φ (bch X Y) = bch (lieMap φ X) (lieMap φ Y)` near the origin. -/
+/-- *Naturality of the local Baker--Campbell--Hausdorff germ.* A smooth homomorphism carries the
+local BCH germ of its source to that of its target through its Lie map:
+$`\operatorname{lieMap}(\varphi, \operatorname{bch}(X, Y)) = \operatorname{bch}(\operatorname{lieMap}(\varphi, X), \operatorname{lieMap}(\varphi, Y))`
+near the origin. -/
 @[simp high]
 theorem map_lieLocalBCH (φ : ContMDiffMonoidMorphism I I' ∞ G G') :
     (lieLocalBCH I G).map (lieMap φ) =

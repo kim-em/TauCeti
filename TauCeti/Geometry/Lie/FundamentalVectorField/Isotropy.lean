@@ -12,84 +12,93 @@ public import TauCeti.Geometry.Lie.FundamentalVectorField.Linearization
 
 import TauCeti.Analysis.Calculus.Deriv.OperatorCurve
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized action of the isotropy algebra
 
-Let a Lie group `G` act smoothly on a boundaryless manifold `M`, and let `𝔥 = 𝔤_p` be the isotropy
-algebra of a point `p`, the elements `ξ` of the Lie algebra whose fundamental vector field `ξ_M`
-vanishes at `p` (`TauCeti.InfinitesimalAction.isotropy`). For `ξ ∈ 𝔥` every `exp (t ξ)` fixes `p`,
-and the differentials `d(exp (t ξ))_p` form a one-parameter group of operators on `T_p M`. Its
-generator `A_ξ`, the derivative at `t = 0`, is the linearization of `ξ_M` at its zero `p`
-(`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul`). This file packages these generators as
-one linear map
+Let a Lie group $`G` act smoothly on a boundaryless manifold $`M`, and let
+$`\mathfrak{h} = \mathfrak{g}_p` be the isotropy algebra of a point $`p`, the elements $`\xi` of the
+Lie algebra whose fundamental vector field $`\xi_M` vanishes at $`p`
+({name}`TauCeti.InfinitesimalAction.isotropy`). For $`\xi \in \mathfrak{h}` every $`\exp(t(\xi))`
+fixes $`p`, and the differentials $`d(\exp (t \xi))_p` form a one-parameter group of operators on
+$`T_p M`. Its generator $`A_{\xi}`, the derivative at $`t = 0`, is the linearization of $`\xi_M` at
+its zero $`p` ({name}`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul`). This file packages
+these generators as one linear map
 
-`A : 𝔥 → End (T_p M)`, `ξ ↦ A_ξ`
+$`A : \mathfrak{h} \to \operatorname{End}(T_p(M))`, $`\xi \mapsto A_{\xi}`
 
-(`TauCeti.isotropyLinearization`), the infinitesimal isotropy action of `𝔥` on `T_p M`. It is
-defined as the derivative at the chart image of `p` of the coordinate expression of `ξ_M` in the
-preferred chart at `p`. This expression is linear in `ξ` and differentiable, because `ξ_M` is a
-smooth vector field depending linearly on `ξ`; so `A` is linear. By the existing linearization
-theorem it is also the derivative of `t ↦ d(exp (t ξ))_p`
-(`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization`), which makes it
-intrinsic.
+({forward}`TauCeti.isotropyLinearization`), the infinitesimal isotropy action of $`\mathfrak{h}` on
+$`T_p M`. It is defined as the derivative at the chart image of $`p` of the coordinate expression of
+$`\xi_M` in the preferred chart at $`p`. This expression is linear in $`\xi` and differentiable,
+because $`\xi_M` is a smooth vector field depending linearly on $`\xi`; so $`A` is linear. By the
+existing linearization theorem it is also the derivative of $`t \mapsto d(\exp (t \xi))_p`
+({forward}`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization`), which makes
+it intrinsic.
 
-Two properties of `A` are inherited from the group `t ↦ d(exp (t ξ))_p`:
+Two properties of $`A` are inherited from the group $`t \mapsto d(\exp (t \xi))_p`:
 
-* **Invariant closed subspaces.** If every `d(exp (t ξ))_p` maps a vector `u` into a closed subspace
-  `S`, then `A_ξ u ∈ S`, since `A_ξ u` is a limit of difference quotients in `S`
-  (`TauCeti.isotropyLinearization_apply_mem_of_forall_mem`).
-* **Equivariance.** For `g` in the stabilizer of `p`, `g exp (t ξ) g⁻¹ = exp (t Ad_g ξ)`
-  (`TauCeti.Lie.conj_mulInvariantExp`). Differentiating the conjugated one-parameter group gives
-  `dg_p ∘ A_ξ = A_η ∘ dg_p` for every `η` in `𝔥` with `η = Ad_g ξ`
-  (`TauCeti.tangentRepresentation_comp_isotropyLinearization`). The element `η` is supplied by
-  the caller.
+* *Invariant closed subspaces.* If every $`d(\exp (t \xi))_p` maps a vector $`u` into a closed
+  subspace $`S`, then $`A_{\xi} u \in S`, since $`A_{\xi} u` is a limit of difference quotients in
+  $`S` ({forward}`TauCeti.isotropyLinearization_apply_mem_of_forall_mem`).
+* *Equivariance.* For $`g` in the stabilizer of $`p`,
+  $`g \exp (t \xi) g^{-1} = \exp (t \operatorname{Ad}_g \xi)`
+  ({name}`TauCeti.Lie.conj_mulInvariantExp`). Differentiating the conjugated one-parameter group
+  gives $`dg_p \circ A_{\xi} = A_{\eta} \circ dg_p` for every $`\eta` in $`\mathfrak{h}` with
+  $`\eta = \operatorname{Ad}_g \xi`
+  ({forward}`TauCeti.tangentRepresentation_comp_isotropyLinearization`). The element $`\eta` is
+  supplied by the caller.
 
 These are the infinitesimal data of the slice representation in the local normal form of a
-Hamiltonian action, where `𝔥` acts on the symplectic slice through `A`.
+Hamiltonian action, where $`\mathfrak{h}` acts on the symplectic slice through $`A`.
 
-The stabilizer `G_p` maps `𝔥` into itself under the adjoint action
-(`TauCeti.adjointContinuousLinearMap_mem_isotropy_of_mem_stabilizer`). The file also records `𝔥`
-as a subrepresentation of the adjoint representation of any subgroup `K` of `G_p`
-(`TauCeti.isotropySubrepresentation`), which is the form in which `Ad(K)`-invariant complements of
-`𝔥` are chosen.
+The stabilizer $`G_p` maps $`\mathfrak{h}` into itself under the adjoint action
+({name}`TauCeti.adjointContinuousLinearMap_mem_isotropy_of_mem_stabilizer`). The file also records
+$`\mathfrak{h}` as a subrepresentation of the adjoint representation of any subgroup $`K` of $`G_p`
+({forward}`TauCeti.isotropySubrepresentation`), which is the form in which
+$`\operatorname{Ad}(K)`-invariant complements of $`\mathfrak{h}` are chosen.
 
 ## Main definitions
 
-* `TauCeti.isotropyLinearization I' p`: the linear map `ξ ↦ A_ξ` from the isotropy algebra of `p`
-  to the operators on `T_p M`.
-* `TauCeti.isotropySubrepresentation`: the isotropy algebra `𝔤_p`, as a subrepresentation of the
-  adjoint representation of a subgroup of the stabilizer `G_p`.
+* {forward}`TauCeti.isotropyLinearization` applied to $`I'` and $`p`: the linear map
+  $`\xi \mapsto A_{\xi}` from the isotropy algebra of $`p` to the operators on $`T_p M`.
+* {forward}`TauCeti.isotropySubrepresentation`: the isotropy algebra $`\mathfrak{g}_p`, as a
+  subrepresentation of the adjoint representation of a subgroup of the stabilizer $`G_p`.
 
 ## Main results
 
-* `TauCeti.isotropy_fundamental_eq_top_of_forall_smul_eq`: at a point fixed by the whole group,
-  the isotropy algebra is the whole Lie algebra.
-* `TauCeti.mulInvariantExp_smul_mem_stabilizer`, `TauCeti.mulInvariantExp_mem_stabilizer`: every
-  `exp (t ξ)` fixes `p`.
-* `TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization`: `A_ξ` is the
-  derivative at `t = 0` of `t ↦ d(exp (t ξ))_p`.
-* `TauCeti.mfderiv_fundamentalVectorField_eq_isotropyLinearization`: a map into `T_p M` through
-  which `G` acts by its differentials at `p` sends `ξ_M` to the linear vector field `v ↦ A_ξ v`.
-* `TauCeti.isotropyLinearization_apply_mem_of_forall_mem`: `A_ξ` preserves every closed subspace
-  preserved by every `d(exp (t ξ))_p`.
-* `TauCeti.tangentRepresentation_comp_isotropyLinearization`: `dg_p ∘ A_ξ = A_η ∘ dg_p` for `g` in
-  the stabilizer of `p` and `η` in the isotropy algebra with `η = Ad_g ξ`.
-* `TauCeti.isotropyLinearization_apply_apply_eq_of_forall_mem_stabilizer`: `A_ξ` commutes with
-  every operator on `T_p M` that commutes with the differentials of the stabilizer.
-* `TauCeti.commute_isotropyLinearization`,
-  `TauCeti.isotropyLinearization_apply_fundamentalVectorField`: for a commutative group the
-  operators `A_ξ` pairwise commute and vanish on the orbit tangent space `𝔤 · p`.
-* `TauCeti.toSubmodule_isotropySubrepresentation` and
-  `TauCeti.mem_isotropySubrepresentation_iff`: the carrier of `TauCeti.isotropySubrepresentation`
-  is `𝔤_p`.
+* {forward}`TauCeti.isotropy_fundamental_eq_top_of_forall_smul_eq`: at a point fixed by the whole
+  group, the isotropy algebra is the whole Lie algebra.
+* {forward}`TauCeti.mulInvariantExp_smul_mem_stabilizer`,
+  {forward}`TauCeti.mulInvariantExp_mem_stabilizer`: every $`\exp(t(\xi))` fixes $`p`.
+* {forward}`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization`: $`A_{\xi}`
+  is the derivative at $`t = 0` of $`t \mapsto d(\exp (t \xi))_p`.
+* {forward}`TauCeti.mfderiv_fundamentalVectorField_eq_isotropyLinearization`: a map into $`T_p M`
+  through which $`G` acts by its differentials at $`p` sends $`\xi_M` to the linear vector field
+  $`v \mapsto A_{\xi} v`.
+* {forward}`TauCeti.isotropyLinearization_apply_mem_of_forall_mem`: $`A_{\xi}` preserves every
+  closed subspace preserved by every $`d(\exp (t \xi))_p`.
+* {forward}`TauCeti.tangentRepresentation_comp_isotropyLinearization`:
+  $`dg_p \circ A_{\xi} = A_{\eta} \circ dg_p` for $`g` in the stabilizer of $`p` and $`\eta` in the
+  isotropy algebra with $`\eta = \operatorname{Ad}_g \xi`.
+* {forward}`TauCeti.isotropyLinearization_apply_apply_eq_of_forall_mem_stabilizer`: $`A_{\xi}`
+  commutes with every operator on $`T_p M` that commutes with the differentials of the stabilizer.
+* {forward}`TauCeti.commute_isotropyLinearization`,
+  {forward}`TauCeti.isotropyLinearization_apply_fundamentalVectorField`: for a commutative group the
+  operators $`A_{\xi}` pairwise commute and vanish on the orbit tangent space
+  $`\mathfrak{g} \cdot p`.
+* {forward}`TauCeti.toSubmodule_isotropySubrepresentation` and
+  {forward}`TauCeti.mem_isotropySubrepresentation_iff`: the carrier of
+  {forward}`TauCeti.isotropySubrepresentation` is $`\mathfrak{g}_p`.
 
 ## References
 
-* V. Guillemin, S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin, S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics* (Jerusalem, 1982), Math. Phys. Stud. 6, Reidel, 1984,
   161–175.
-* J.-P. Ortega, T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in Mathematics
+* J.-P. Ortega, T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in Mathematics
   222, Birkhäuser, 2004, Section 7.1.
 -/
 
@@ -110,8 +119,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [MulAction G M] [ContMDiffSMul I I' ∞ G M] {p : M}
 
 omit [CompleteSpace E] in
-/-- The coordinate expression of a fundamental vector field in the preferred chart at `p` is
-differentiable at the chart image of `p`. -/
+/-- The coordinate expression of a fundamental vector field in the preferred chart at {lean}`p` is
+differentiable at the chart image of {lean}`p`. -/
 private theorem differentiableAt_mpullbackWithin_fundamentalVectorField
     (ξ : GroupLieAlgebra I G) :
     DifferentiableAt ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E') I' (extChartAt I' p).symm
@@ -130,18 +139,20 @@ private theorem differentiableAt_mpullbackWithin_fundamentalVectorField
     one_ne_zero
 
 omit [I'.Boundaryless] in
-/-- The fundamental vector field of an element of the isotropy algebra of `p` vanishes at `p`. -/
+/-- The fundamental vector field of an element of the isotropy algebra of {lean}`p` vanishes at
+{lean}`p`. -/
 private theorem fundamentalVectorField_isotropy_eq_zero
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) :
     fundamentalVectorField I' (ξ : GroupLieAlgebra I G) p = 0 := by
   simpa using (InfinitesimalAction.mem_isotropy_iff _ p).1 ξ.property
 
 variable (I') in
-/-- The **linearized isotropy action** of the isotropy algebra `𝔥 = 𝔤_p` on `T_p M`: an element
-`ξ ∈ 𝔥` acts by the linearization `A_ξ` of its fundamental vector field `ξ_M` at the zero `p`,
-the derivative at the chart image of `p` of the coordinate expression of `ξ_M` in the preferred
-chart at `p`. It is the derivative at `t = 0` of the differentials `d(exp (t ξ))_p`
-(`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization`). -/
+/-- The *linearized isotropy action* of the isotropy algebra $`\mathfrak{h} = \mathfrak{g}_p` on
+$`T_p M`: an element $`\xi \in \mathfrak{h}` acts by the linearization $`A_{\xi}` of its fundamental
+vector field $`\xi_M` at the zero {lean}`p`, the derivative at the chart image of {lean}`p` of the
+coordinate expression of $`\xi_M` in the preferred chart at {lean}`p`. It is the derivative at
+$`t = 0` of the differentials $`d(\exp (t \xi))_p`
+({forward}`TauCeti.hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization`). -/
 def isotropyLinearization (p : M) :
     (InfinitesimalAction.fundamental I G I' M).isotropy p →ₗ[ℝ] E' →L[ℝ] E' where
   toFun ξ := fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E') I' (extChartAt I' p).symm
@@ -172,7 +183,7 @@ theorem isotropy_fundamental_eq_top_of_forall_smul_eq (hp : ∀ g : G, g • p =
 
 variable [T2Space G] [BoundarylessManifold I G] [T2Space M]
 
-/-- For `ξ` in the isotropy algebra of `p`, every `exp (t ξ)` fixes `p`. -/
+/-- For {lean}`ξ` in the isotropy algebra of {lean}`p`, every $`\exp(t(\xi))` fixes {lean}`p`. -/
 theorem mulInvariantExp_smul_mem_stabilizer
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) (t : ℝ) :
     mulInvariantExp (t • (ξ : GroupLieAlgebra I G)) ∈ MulAction.stabilizer G p := by
@@ -181,16 +192,16 @@ theorem mulInvariantExp_smul_mem_stabilizer
   exact (mulInvariantExp_smul_smul_eq_iff (I' := I')).2
     (fundamentalVectorField_isotropy_eq_zero ξ) t
 
-/-- For `ξ` in the isotropy algebra of `p`, `exp ξ` fixes `p`. -/
+/-- For {lean}`ξ` in the isotropy algebra of {lean}`p`, $`\exp \xi` fixes {lean}`p`. -/
 theorem mulInvariantExp_mem_stabilizer
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) :
     mulInvariantExp (ξ : GroupLieAlgebra I G) ∈ MulAction.stabilizer G p := by
   have h := mulInvariantExp_smul_mem_stabilizer ξ 1
   rwa [one_smul] at h
 
-/-- **The linearized isotropy action generates the isotropy representation.** For `ξ` in the
-isotropy algebra of `p`, the differentials `d(exp (t ξ))_p`, operators on `T_p M`, have derivative
-`A_ξ` at `t = 0`. -/
+/-- *The linearized isotropy action generates the isotropy representation.* For {lean}`ξ` in the
+isotropy algebra of {lean}`p`, the differentials $`d(\exp (t \xi))_p`, operators on $`T_p M`, have
+derivative $`A_{\xi}` at $`t = 0`. -/
 theorem hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) :
     HasDerivAt (fun t : ℝ ↦ (mfderiv I' I'
@@ -199,7 +210,7 @@ theorem hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization
   rw [isotropyLinearization_apply]
   exact hasDerivAt_mfderiv_mulInvariantExp_smul_smul (fundamentalVectorField_isotropy_eq_zero ξ)
 
-/-- The curves `t ↦ d(exp (t ξ))_p u` have velocity `A_ξ u` at `t = 0`. -/
+/-- The curves $`t \mapsto d(\exp (t \xi))_p u` have velocity $`A_{\xi} u` at $`t = 0`. -/
 theorem hasDerivAt_mfderiv_mulInvariantExp_smul_smul_apply
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) (u : TangentSpace I' p) :
     HasDerivAt (F := E') (fun t : ℝ ↦ (mfderiv I' I'
@@ -208,11 +219,11 @@ theorem hasDerivAt_mfderiv_mulInvariantExp_smul_smul_apply
   (ContinuousLinearMap.apply ℝ (E' := E') E' u).hasFDerivAt.comp_hasDerivAt (0 : ℝ)
     (hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization ξ)
 
-/-- **Linearizing maps send fundamental vector fields to the linearized isotropy action.** Let `f`
-be a map from `M` to the model space `T_p M`, differentiable at `x`, such that
-`f (g • x) = d(g • ·)_p (f x)` for every `g`. Then for `ξ` in the isotropy algebra of a point `p`,
-the differential of `f` at `x` sends `ξ_M(x)` to `A_ξ (f x)`, where `A_ξ` is the generator of
-`t ↦ d(exp (t ξ))_p`. -/
+/-- *Linearizing maps send fundamental vector fields to the linearized isotropy action.* Let
+{lean}`f` be a map from {lean}`M` to the model space $`T_p M`, differentiable at {lean}`x`, such
+that $`f (g \cdot x) = d(g \cdot \cdot)_p (f x)` for every $`g`. Then for {lean}`ξ` in the isotropy
+algebra of a point {lean}`p`, the differential of {lean}`f` at {lean}`x` sends $`\xi_M(x)` to
+$`A_{\xi} (f(x))`, where $`A_{\xi}` is the generator of $`t \mapsto d(\exp (t \xi))_p`. -/
 theorem mfderiv_fundamentalVectorField_eq_isotropyLinearization {f : M → E'} {x : M}
     (hf : MDifferentiableAt I' 𝓘(ℝ, E') f x)
     (hequiv : ∀ g : G, f (g • x) = mfderiv I' I' (fun y : M ↦ g • y) p (f x))
@@ -224,10 +235,10 @@ theorem mfderiv_fundamentalVectorField_eq_isotropyLinearization {f : M → E'} {
     ((hasDerivAt_mfderiv_mulInvariantExp_smul_smul_apply ξ (f x)).congr_of_eventuallyEq
       (.of_forall fun _ ↦ hequiv _))
 
-/-- **The linearized isotropy action preserves invariant closed subspaces.** If every
-`d(exp (t ξ))_p` maps the tangent vector `u` into a closed subspace `S` of `T_p M`, then so does
-`A_ξ`: `A_ξ u` is the limit of the difference quotients `t⁻¹ (d(exp (t ξ))_p u - u)`, which lie
-in `S`. -/
+/-- *The linearized isotropy action preserves invariant closed subspaces.* If every
+$`d(\exp (t \xi))_p` maps the tangent vector {lean}`u` into a closed subspace {lean}`S` of $`T_p M`,
+then so does $`A_{\xi}`: $`A_{\xi} u` is the limit of the difference quotients
+$`t^{-1} (d(\exp (t \xi))_p u - u)`, which lie in {lean}`S`. -/
 theorem isotropyLinearization_apply_mem_of_forall_mem
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) {S : Submodule ℝ E'}
     (hS : IsClosed (S : Set E')) {u : TangentSpace I' p}
@@ -242,10 +253,11 @@ theorem isotropyLinearization_apply_mem_of_forall_mem
   rw [slope_def_module]
   exact S.smul_mem _ (S.sub_mem (hu t) (hu 0))
 
-/-- **Equivariance of the linearized isotropy action.** Let `g` fix `p`, and let `η = Ad_g ξ` for
-`ξ` in the isotropy algebra of `p`. Then `dg_p ∘ A_ξ = A_η ∘ dg_p`. Indeed
-`g exp (t ξ) g⁻¹ = exp (t η)`, so `d(exp (t η))_p = dg_p ∘ d(exp (t ξ))_p ∘ dg_p⁻¹`, and
-differentiating at `t = 0` gives `A_η = dg_p ∘ A_ξ ∘ dg_p⁻¹`. -/
+/-- *Equivariance of the linearized isotropy action.* Let {lean}`g` fix {lean}`p`, and let
+$`\eta = \operatorname{Ad}_g \xi` for {lean}`ξ` in the isotropy algebra of {lean}`p`. Then
+$`dg_p \circ A_{\xi} = A_{\eta} \circ dg_p`. Indeed $`g \exp (t \xi) g^{-1} = \exp (t \eta)`, so
+$`d(\exp (t \eta))_p = dg_p \circ d(\exp (t \xi))_p \circ dg_p^{-1}`, and differentiating at
+$`t = 0` gives $`A_{\eta} = dg_p \circ A_{\xi} \circ dg_p^{-1}`. -/
 theorem tangentRepresentation_comp_isotropyLinearization
     (hd : ∀ g ∈ MulAction.stabilizer G p, MDifferentiableAt I' I' (fun y : M ↦ g • y) p)
     (g : MulAction.stabilizer G p) (ξ η : (InfinitesimalAction.fundamental I G I' M).isotropy p)
@@ -279,9 +291,10 @@ theorem tangentRepresentation_comp_isotropyLinearization
     (hasDerivAt_mfderiv_mulInvariantExp_smul_smul_apply ξ u)
   exact (hη'.unique (hξ'.congr_of_eventuallyEq (Eventually.of_forall (hcurve u)))).symm
 
-/-- **The linearized isotropy action commutes with invariant operators.** If an operator `T` on
-`T_p M` commutes with the differential at `p` of every element of the stabilizer of `p`, then it
-commutes with every `A_ξ`, the derivative at `t = 0` of `t ↦ d(exp (t ξ))_p`. -/
+/-- *The linearized isotropy action commutes with invariant operators.* If an operator {lean}`T` on
+$`T_p M` commutes with the differential at {lean}`p` of every element of the stabilizer of
+{lean}`p`, then it commutes with every $`A_{\xi}`, the derivative at $`t = 0` of
+$`t \mapsto d(\exp (t \xi))_p`. -/
 theorem isotropyLinearization_apply_apply_eq_of_forall_mem_stabilizer
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) (T : E' →L[ℝ] E')
     (hT : ∀ g ∈ MulAction.stabilizer G p, ∀ v : E',
@@ -294,9 +307,9 @@ theorem isotropyLinearization_apply_apply_eq_of_forall_mem_stabilizer
     (hasDerivAt_mfderiv_mulInvariantExp_smul_smul_isotropyLinearization ξ) T
     (Eventually.of_forall fun t ↦ hT _ (mulInvariantExp_smul_mem_stabilizer ξ t)) v
 
-/-- **The linearized isotropy actions of a commutative group commute.** For a commutative Lie
-group, the operators `A_ξ` and `A_η` on `T_p M` of two elements of the isotropy algebra of `p`
-commute. -/
+/-- *The linearized isotropy actions of a commutative group commute.* For a commutative Lie group,
+the operators $`A_{\xi}` and $`A_{\eta}` on $`T_p M` of two elements of the isotropy algebra of
+{lean}`p` commute. -/
 theorem commute_isotropyLinearization [IsMulCommutative G]
     (ξ η : (InfinitesimalAction.fundamental I G I' M).isotropy p) :
     Commute (isotropyLinearization I' p ξ) (isotropyLinearization I' p η) := by
@@ -310,9 +323,10 @@ theorem commute_isotropyLinearization [IsMulCommutative G]
   simp only [tangentRepresentation_apply] at this
   exact this
 
-/-- **The linearized isotropy action of a commutative group kills the orbit directions.** For a
-commutative Lie group, every operator `A_ξ` vanishes on the orbit tangent space `𝔤 · p`: the
-stabilizer fixes every `ζ_M(p)`, since `Ad_g ζ = ζ`. -/
+/-- *The linearized isotropy action of a commutative group kills the orbit directions.* For a
+commutative Lie group, every operator $`A_{\xi}` vanishes on the orbit tangent space
+$`\mathfrak{g} \cdot p`: the stabilizer fixes every $`\zeta_M(p)`, since
+$`\operatorname{Ad}_g \zeta = \zeta`. -/
 theorem isotropyLinearization_apply_fundamentalVectorField [IsMulCommutative G]
     (ξ : (InfinitesimalAction.fundamental I G I' M).isotropy p) (ζ : GroupLieAlgebra I G) :
     isotropyLinearization I' p ξ (fundamentalVectorField I' ζ p) = 0 := by
@@ -349,8 +363,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 attribute [local instance] lieGroupOne
 
 variable (I I') in
-/-- The isotropy algebra `𝔤_x` of the fundamental infinitesimal action, as a subrepresentation of
-the adjoint representation of a subgroup `K` of the stabilizer `G_x`. -/
+/-- The isotropy algebra $`\mathfrak{g}_x` of the fundamental infinitesimal action, as a
+subrepresentation of the adjoint representation of a subgroup {lean}`K` of the stabilizer $`G_x`. -/
 def isotropySubrepresentation (x : M) {K : Subgroup G} (hK : K ≤ MulAction.stabilizer G x) :
     Subrepresentation ((Lie.adjointRepresentation ℝ I G).comp K.subtype) where
   toSubmodule := ((InfinitesimalAction.fundamental I G I' M).isotropy x).toSubmodule
@@ -359,7 +373,8 @@ def isotropySubrepresentation (x : M) {K : Subgroup G} (hK : K ≤ MulAction.sta
       Lie.adjointRepresentation_apply, LieSubalgebra.mem_toSubmodule] using
       adjointContinuousLinearMap_mem_isotropy_of_mem_stabilizer (hK g.property) hξ
 
-/-- The underlying submodule of `TauCeti.isotropySubrepresentation` is the isotropy algebra. -/
+/-- The underlying submodule of {name}`TauCeti.isotropySubrepresentation` is the isotropy algebra.
+-/
 @[simp]
 theorem toSubmodule_isotropySubrepresentation (x : M) {K : Subgroup G}
     (hK : K ≤ MulAction.stabilizer G x) :
@@ -369,7 +384,8 @@ theorem toSubmodule_isotropySubrepresentation (x : M) {K : Subgroup G}
   -- not be inferred `@[defeq]`.
   (rfl)
 
-/-- Membership in `TauCeti.isotropySubrepresentation` is membership in the isotropy algebra. -/
+/-- Membership in {name}`TauCeti.isotropySubrepresentation` is membership in the isotropy algebra.
+-/
 @[simp]
 theorem mem_isotropySubrepresentation_iff {x : M} {K : Subgroup G}
     {hK : K ≤ MulAction.stabilizer G x} {ξ : GroupLieAlgebra I G} :

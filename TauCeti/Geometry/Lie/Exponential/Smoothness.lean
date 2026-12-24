@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.ODE.SmoothParameter
 public import TauCeti.Geometry.Lie.Exponential.ParameterDependence
 import Mathlib.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the Lie-group exponential
@@ -18,10 +21,12 @@ one-parameter-subgroup law.
 
 ## Main results
 
-* `contMDiffAt_mulInvariantExp_modelSpace_zero`: the tangent-space exponential is smooth at zero.
-* `contMDiff_mulInvariantExp`: the tangent-space exponential is smooth everywhere.
-* `ContMDiff.mulInvariantExp`: for a `C^n` map `f : M → 𝔤`, the map `x ↦ exp(f(x))` is `C^n`.
-* `contMDiff_lieExp`: the derivation-based Lie-group exponential is smooth everywhere.
+* {forward}`contMDiffAt_mulInvariantExp_modelSpace_zero`: the tangent-space exponential is smooth at
+  zero.
+* {forward}`contMDiff_mulInvariantExp`: the tangent-space exponential is smooth everywhere.
+* {forward}`ContMDiff.mulInvariantExp`: for a $`C^n` map $`f : M \to \mathfrak{g}`, the map
+  $`x \mapsto \exp(f(x))` is $`C^n`.
+* {forward}`contMDiff_lieExp`: the derivation-based Lie-group exponential is smooth everywhere.
 -/
 
 public section
@@ -84,7 +89,7 @@ private theorem rescaledSecondCoordinate_data
     ((hα 0 ⟨le_rfl, zero_le_one⟩).2.2.1)
 
 /-- Two paths in one Lipschitz set with the same right-hand ODE and initial value agree at the
-terminal time. The first path is bundled on `Icc`; the second is an ordinary real path. -/
+terminal time. The first path is bundled on {name}`Set.Icc`; the second is an ordinary real path. -/
 private theorem continuousMap_terminal_eq_of_ode_unique
     {F : E × E → E} {p center : E} {S : Set E} {K : NNReal}
     (γ : C(Set.Icc (0 : ℝ) 1, E)) (a : ℝ → E)
@@ -136,8 +141,8 @@ private theorem eq_extChartAt_mulInvariantExp_smul
     _ = _ := congrArg (extChartAt I (1 : G))
       (mulInvariantExp_smul (I := I) (G := G) (v : GroupLieAlgebra I G) s).symm
 
-/-- The chart coordinates of `exp (t c p)`, for `t ∈ [0, 1]`, lie in any given neighbourhood of
-the coordinate of `1` once `p` is small. -/
+/-- The chart coordinates of $`\exp(t(c, p))`, for $`t \in [0, 1]`, lie in any given neighbourhood
+of the coordinate of $`1` once $`p` is small. -/
 private theorem eventually_extChartAt_mulInvariantExp_smul_mem
     [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G] [T2Space G] [BoundarylessManifold I G]
     {S : Set E} (hS : S ∈ 𝓝 (extChartAt I (1 : G) (1 : G))) {c : ℝ} (hc : 0 < c) :
@@ -172,8 +177,8 @@ private theorem eventually_extChartAt_mulInvariantExp_smul_mem
     _ = η := one_mul η
 
 /-- The second coordinate of the local coordinate representation of the invariant integral curve,
-rescaled by `c`, and a Picard path with the same field and initial value in a common Lipschitz set
-have the same terminal value. -/
+rescaled by {lean}`c`, and a Picard path with the same field and initial value in a common Lipschitz
+set have the same terminal value. -/
 private theorem terminal_eq_extChartAt_mulInvariantExp_smul
     [CompleteSpace E] [LieGroup I (minSmoothness ℝ 3) G] [T2Space G] [BoundarylessManifold I G]
     {α : (E × E) × ℝ → E × E} {δ c : ℝ} {p : E} {S : Set E} {K : NNReal}
@@ -228,7 +233,7 @@ private theorem terminal_eq_extChartAt_mulInvariantExp_smul
   exact hterminal.trans (by simpa only [mul_one] using haCoord 1 ⟨zero_le_one, le_rfl⟩)
 
 /-- In the identity chart, the tangent-space exponential of a finite-dimensional smooth Lie group
-is `C^n` at zero. -/
+is $`C^n` at zero. -/
 private theorem contDiffAt_extChartAt_mulInvariantExp_zero
     [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G] (n : ℕ) :
     ContDiffAt ℝ n
@@ -352,7 +357,8 @@ theorem contMDiff_mulInvariantExp
       congr 1
       rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ (by exact_mod_cast hm0), one_smul]
 
-/-- For a `C^n` map `f : M → 𝔤` into the Lie algebra, the map `x ↦ exp(f(x))` is `C^n`. -/
+/-- For a $`C^n` map $`f : M \to \mathfrak{g}` into the Lie algebra, the map $`x \mapsto \exp(f(x))`
+is $`C^n`. -/
 theorem _root_.ContMDiff.mulInvariantExp
     [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G]
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]

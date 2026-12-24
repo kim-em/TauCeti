@@ -15,99 +15,118 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.Translation
 import TauCeti.Geometry.Manifold.VectorField.Related
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental vector fields of right Lie group actions
 
-Let a Lie group `G` act on the right on a manifold `M`, represented in Mathlib as a left action
-`[MulAction Gᵐᵒᵖ M]` via `x · g = MulOpposite.op g • x`. Every element `ξ` of the tangent Lie
-algebra `GroupLieAlgebra I G` generates the **right fundamental vector field**
-`rightFundamentalVectorField I' ξ` (often denoted `ξ♯` in principal-bundle geometry), whose value at
-`x` is the derivative at the identity of the orbit map `g ↦ MulOpposite.op g • x` applied to `ξ`.
+Let a Lie group $`G` act on the right on a manifold $`M`, represented in Mathlib as a left action an
+instance {name}`MulAction` of $`G^{mop}` on $`M` via
+$`x \cdot g = \operatorname{MulOpposite.op}(g) \bullet x`. Every element $`\xi` of the tangent Lie
+algebra $`\operatorname{GroupLieAlgebra}(I, G)` generates the *right fundamental vector field*
+$`\operatorname{rightFundamentalVectorField}(I', \xi)` (often denoted $`\xi^\sharp` in
+principal-bundle geometry), whose value at $`x` is the derivative at the identity of the orbit map
+$`g \mapsto \operatorname{MulOpposite.op}(g) \bullet x` applied to $`\xi`.
 
-Whereas the orbit map `g ↦ g • x` of a left action intertwines right-invariant vector fields on `G`
-with `fundamentalVectorField I' ξ` and therefore produces a Lie algebra *antihomomorphism*
-`[ξ_M, η_M] = -⁅ξ, η⁆_M`, the orbit map `g ↦ MulOpposite.op g • x` of a right action intertwines
-*left*-invariant vector fields `mulInvariantVectorField ξ` on `G` with
-`rightFundamentalVectorField I' ξ`. Consequently:
-* `ξ ↦ rightFundamentalVectorField I' ξ` is a Lie algebra **homomorphism**:
-  `[ξ♯, η♯] = ⁅ξ, η⁆♯` (`TauCeti.mlieBracket_rightFundamentalVectorField`);
-* right translation by `g` transforms the generator by `Ad(g⁻¹)`:
-  `d(R_g)_x (ξ♯ x) = (Ad(g⁻¹) ξ)♯ (x · g)`
-  (`TauCeti.mfderiv_op_smul_rightFundamentalVectorField`);
-* over `ℝ`, the curve `t ↦ x · exp(t ξ)` is an integral curve of `ξ♯` with initial velocity
-  `ξ♯ x` at `0` (`TauCeti.isMIntegralCurve_op_mulInvariantExp_smul`,
-  `TauCeti.tangentMap_op_mulInvariantExp_smul_zero`).
+Whereas the orbit map $`g \mapsto g \cdot x` of a left action intertwines right-invariant vector
+fields on $`G` with $`\operatorname{fundamentalVectorField}(I', \xi)` and therefore produces a Lie
+algebra _antihomomorphism_ $`[\xi_M, \eta_M] = -[\xi, \eta]_M`, the orbit map
+$`g \mapsto \operatorname{MulOpposite.op}(g) \bullet x` of a right action intertwines
+_left_-invariant vector fields $`\operatorname{mulInvariantVectorField}(\xi)` on $`G` with
+$`\operatorname{rightFundamentalVectorField}(I', \xi)`. Consequently:
+* $`\xi \mapsto \operatorname{rightFundamentalVectorField}(I', \xi)` is a Lie algebra
+  *homomorphism*: $`[\xi^\sharp, \eta^\sharp] = [\xi, \eta]^\sharp`
+  ({forward}`TauCeti.mlieBracket_rightFundamentalVectorField`);
+* right translation by $`g` transforms the generator by $`\operatorname{Ad}(g^{-1})`:
+  $`d(R_g)_x(\xi^\sharp(x)) = (\operatorname{Ad}(g^{-1})\xi)^\sharp(x \cdot g)`
+  ({forward}`TauCeti.mfderiv_op_smul_rightFundamentalVectorField`);
+* over $`\mathbb{R}`, the curve $`t \mapsto x \cdot \exp(t \xi)` is an integral curve of
+  $`\xi^\sharp` with initial velocity $`\xi^\sharp(x)` at $`0`
+  ({forward}`TauCeti.isMIntegralCurve_op_mulInvariantExp_smul`,
+  {forward}`TauCeti.tangentMap_op_mulInvariantExp_smul_zero`).
 
-Converting a smooth left action of `G` on `M` into the right action `p · g = g⁻¹ • p` on
-`TauCeti.LeftToRightAction G M` (`TauCeti.Geometry.Manifold.Algebra.LeftToRight`) composes each
-orbit map with group inversion `g ↦ g⁻¹` at `1`,
-whose differential is negation (`GroupLieAlgebra.mfderiv_inv_one_apply`). Thus the converted right
-action **negates** the infinitesimal generator
-(`TauCeti.LeftToRightAction.mpullback_equiv_rightFundamentalVectorField`); in particular, for `G`
-acting on itself by left translation, the converted right action `p · g = g⁻¹ * p` has fundamental
-vector field `-mulRightInvariantVectorField ξ`, which preserves the Lie bracket.
+Converting a smooth left action of $`G` on $`M` into the right action $`p \cdot g = g^{-1} \cdot p`
+on {forward_lean}`TauCeti.LeftToRightAction G M`
+({module}`TauCeti.Geometry.Manifold.Algebra.LeftToRight`) composes each orbit map with group
+inversion $`g \mapsto g^{-1}` at $`1`, whose differential is negation
+({name}`GroupLieAlgebra.mfderiv_inv_one_apply`). Thus the converted right action *negates* the
+infinitesimal generator
+({forward}`TauCeti.LeftToRightAction.mpullback_equiv_rightFundamentalVectorField`); in particular,
+for $`G` acting on itself by left translation, the converted right action
+$`p \cdot g = g^{-1} \cdot p` has fundamental vector field
+$`-\operatorname{mulRightInvariantVectorField}(\xi)`, which preserves the Lie bracket.
 
 ## Main definitions
 
-* `TauCeti.rightFundamentalVectorField I' ξ`: the fundamental vector field on `M` generated by
-  `ξ : GroupLieAlgebra I G` for a right action `[MulAction Gᵐᵒᵖ M]`.
+* {forward}`TauCeti.rightFundamentalVectorField` (applied to $`I'` and $`\xi`): the fundamental
+  vector field on $`M` generated by $`\xi : \operatorname{GroupLieAlgebra}(I, G)` for a right action
+  an instance {name}`MulAction` of $`G^{mop}` on $`M`.
 
 ## Main results
 
-* `TauCeti.rightFundamentalVectorField_add`, `TauCeti.rightFundamentalVectorField_smul`:
-  linearity in `ξ`.
-* `TauCeti.contMDiff_rightFundamentalVectorField`: for a `C^n` right action, `ξ♯` is `C^m` whenever
-  `m + 1 ≤ n`.
-* `TauCeti.rightFundamentalVectorField_eq_mulInvariantVectorField`: for `G` acting on itself by
-  right multiplication, `ξ♯` is the left-invariant vector field `mulInvariantVectorField ξ`.
-* `TauCeti.mfderiv_op_smul_mulInvariantVectorField`,
-  `TauCeti.mfderiv_op_smul_const_apply`, `TauCeti.injective_mfderiv_op_smul_const_iff`: each orbit
-  map `g ↦ x · g` relates `mulInvariantVectorField ξ` on `G` to `ξ♯` on `M`, and its differential at
-  `g` reduces to the differential of `h ↦ (x · g) · h` at `1`, precomposed with the differential of
-  left multiplication by `g⁻¹`.
-* `TauCeti.mfderiv_op_smul_apply`: the Leibniz rule
-  `d(s · g) v = d(R_g) (ds v) + (d(L_{g⁻¹}) (dg v))♯` for the derivative of `y ↦ s y · g y`.
-* `TauCeti.mfderiv_op_smul_rightFundamentalVectorField`: right-translation equivariance
-  `d(R_g)_x (ξ♯ x) = (Ad(g⁻¹) ξ)♯ (x · g)`.
-* `MonoidHom.mfderiv_rightFundamentalVectorField_of_map_op_smul`: a map with
-  `f (x · g) = f x · φ g` for a homomorphism `φ` carries `ξ♯` to `(dφ ξ)♯`.
-* `TauCeti.mlieBracket_rightFundamentalVectorField`: Lie bracket homomorphism
-  `[ξ♯, η♯] = ⁅ξ, η⁆♯`.
-* `TauCeti.isMIntegralCurve_op_mulInvariantExp_smul`,
-  `TauCeti.tangentMap_op_mulInvariantExp_smul_zero`,
-  `MDifferentiableAt.op_mulInvariantExp_smul_eq_self_of_rightFundamentalVectorField_eq_zero`,
-  `TauCeti.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp`,
-  `ContMDiff.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp`: exponential flow, initial
-  velocity at `0`, constancy of exponential orbits of vanishing generators, and injectivity of the
-  orbit differential at free points without separation assumptions on `M`, together with `lieExp`
-  and `LeftInvariantDerivation` compatibility bridges.
-* `TauCeti.LeftToRightAction.mfderiv_equiv_symm_rightFundamentalVectorField`,
-  `TauCeti.LeftToRightAction.rightFundamentalVectorField_apply_eq_neg`,
-  `TauCeti.LeftToRightAction.mpullback_equiv_rightFundamentalVectorField`,
-  `TauCeti.LeftToRightAction.mpullback_equiv_rightFundamentalVectorField_self`: converting a left
-  action via `p · g = g⁻¹ • p` negates the fundamental vector field, giving
-  `-mulRightInvariantVectorField ξ` for left translation on `G`.
+* {forward}`TauCeti.rightFundamentalVectorField_add`,
+  {forward}`TauCeti.rightFundamentalVectorField_smul`: linearity in $`\xi`.
+* {forward}`TauCeti.contMDiff_rightFundamentalVectorField`: for a $`C^n` right action, $`\xi^\sharp`
+  is $`C^m` whenever $`m + 1 \le n`.
+* {forward}`TauCeti.rightFundamentalVectorField_eq_mulInvariantVectorField`: for $`G` acting on
+  itself by right multiplication, $`\xi^\sharp` is the left-invariant vector field
+  $`\operatorname{mulInvariantVectorField}(\xi)`.
+* {forward}`TauCeti.mfderiv_op_smul_mulInvariantVectorField`,
+  {forward}`TauCeti.mfderiv_op_smul_const_apply`,
+  {forward}`TauCeti.injective_mfderiv_op_smul_const_iff`: each orbit map $`g \mapsto x \cdot g`
+  relates $`\operatorname{mulInvariantVectorField}(\xi)` on $`G` to $`\xi^\sharp` on $`M`, and its
+  differential at $`g` reduces to the differential of $`h \mapsto (x \cdot g) \cdot h` at $`1`,
+  precomposed with the differential of left multiplication by $`g^{-1}`.
+* {forward}`TauCeti.mfderiv_op_smul_apply`: the Leibniz rule
+  $`d(s \cdot g)(v) = d(R_g)(ds(v)) + (d(L_{g^{-1}})(dg(v)))^\sharp` for the derivative of
+  $`y \mapsto s y \cdot g y`.
+* {forward}`TauCeti.mfderiv_op_smul_rightFundamentalVectorField`: right-translation equivariance
+  $`d(R_g)_x(\xi^\sharp(x)) = (\operatorname{Ad}(g^{-1})\xi)^\sharp(x \cdot g)`.
+* {forward}`MonoidHom.mfderiv_rightFundamentalVectorField_of_map_op_smul`: a map with
+  $`f (x \cdot g) = f x \cdot \varphi g` for a homomorphism $`\varphi` carries $`\xi^\sharp` to
+  $`(d\varphi(\xi))^\sharp`.
+* {forward}`TauCeti.mlieBracket_rightFundamentalVectorField`: Lie bracket homomorphism
+  $`[\xi^\sharp, \eta^\sharp] = [\xi, \eta]^\sharp`.
+* {forward}`TauCeti.isMIntegralCurve_op_mulInvariantExp_smul`,
+  {forward}`TauCeti.tangentMap_op_mulInvariantExp_smul_zero`,
+  {forward}`MDifferentiableAt.op_mulInvariantExp_smul_eq_self_of_rightFundamentalVectorField_eq_zero`,
+  {forward}`TauCeti.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp`,
+  {forward}`ContMDiff.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp`: exponential flow,
+  initial velocity at $`0`, constancy of exponential orbits of vanishing generators, and injectivity
+  of the orbit differential at free points without separation assumptions on $`M`, together with
+  {name}`lieExp` and {name}`LeftInvariantDerivation` compatibility bridges.
+* {forward}`TauCeti.LeftToRightAction.mfderiv_equiv_symm_rightFundamentalVectorField`,
+  {forward}`TauCeti.LeftToRightAction.rightFundamentalVectorField_apply_eq_neg`,
+  {forward}`TauCeti.LeftToRightAction.mpullback_equiv_rightFundamentalVectorField`,
+  {forward}`TauCeti.LeftToRightAction.mpullback_equiv_rightFundamentalVectorField_self`: converting
+  a left action via $`p \cdot g = g^{-1} \cdot p` negates the fundamental vector field, giving
+  $`-\operatorname{mulRightInvariantVectorField}(\xi)` for left translation on $`G`.
 
 ## Implementation notes
 
-We do not place a `ChartedSpace H Gᵐᵒᵖ` instance on `Gᵐᵒᵖ`: Mathlib equips `Eᵐᵒᵖ` with its own
-`NormedSpace 𝕜 Eᵐᵒᵖ`, hence `chartedSpaceSelf : ChartedSpace Eᵐᵒᵖ Eᵐᵒᵖ`, so registering
-`ChartedSpace H Mᵐᵒᵖ` would create competing `ChartedSpace` instances with distinct model spaces on
-normed opposite algebras. Instead, `rightFundamentalVectorField` takes `ξ : GroupLieAlgebra I G`
-directly and states joint smoothness directly on `(p : M × G) ↦ MulOpposite.op p.2 • p.1`, while
-pointwise smoothness uses Mathlib's `ContMDiffConstSMul I' n Gᵐᵒᵖ M` (which requires no manifold
-structure on `Gᵐᵒᵖ`).
+We do not place a $`\operatorname{ChartedSpace}(H, G^{mop})` instance on $`G^{mop}`: Mathlib equips
+$`E^{mop}` with its own $`\operatorname{NormedSpace}(\Bbbk, E^{mop})`, hence
+{name}`chartedSpaceSelf` gives $`\operatorname{ChartedSpace}(E^{mop}, E^{mop})`, so registering
+$`\operatorname{ChartedSpace}(H, M^{mop})` would create competing {name}`ChartedSpace` instances
+with distinct model spaces on normed opposite algebras. Instead,
+{forward (full := TauCeti.rightFundamentalVectorField)}`rightFundamentalVectorField` takes
+$`\xi : \operatorname{GroupLieAlgebra}(I, G)` directly and states joint smoothness directly on
+$`p \mapsto \operatorname{MulOpposite.op}(p_2) \bullet p_1` for $`p : M \times G`, while pointwise
+smoothness uses Mathlib's
+$`\operatorname{ContMDiffConstSMul}(I', n, G^{mop}, M)` (which requires no manifold structure on
+$`G^{mop}`).
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter I, §4–§5 (fundamental vector fields of right Lie group actions and principal bundles).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 20 (infinitesimal generators of Lie group actions).
 * The smoothness, equivariance, bracket, and flow proofs adapt those for left actions in
-  `TauCeti.Geometry.Lie.FundamentalVectorField`, which in turn adapt Sébastien Gouëzel's
-  `contMDiff_mulInvariantVectorField` in `Mathlib.Geometry.Manifold.GroupLieAlgebra`.
+  {module}`TauCeti.Geometry.Lie.FundamentalVectorField`, which in turn adapt Sébastien Gouëzel's
+  {name}`contMDiff_mulInvariantVectorField` in {module}`Mathlib.Geometry.Manifold.GroupLieAlgebra`.
 -/
 
 public section
@@ -130,14 +149,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [MulAction Gᵐᵒᵖ M]
 
 variable (I') in
-/-- The fundamental vector field generated by `ξ : GroupLieAlgebra I G` for a right action of `G`
-on `M` (`[MulAction Gᵐᵒᵖ M]`): its value at `x` is the derivative at `1` of the orbit map
-`g ↦ MulOpposite.op g • x`, applied to `ξ`. -/
+/-- The fundamental vector field generated by {lean}`ξ : GroupLieAlgebra I G` for a right action of
+{lean}`G` on {lean}`M` ({lean}`[MulAction Gᵐᵒᵖ M]`): its value at {lean}`x` is the derivative at
+$`1` of the orbit map {lean}`fun g : G => MulOpposite.op g • x`, applied to {lean}`ξ`. -/
 def rightFundamentalVectorField (ξ : GroupLieAlgebra I G) (x : M) : TangentSpace I' x :=
   mfderiv I I' (fun g : G => op g • x) 1 ξ
 
-/-- The value of `rightFundamentalVectorField I' ξ` at `x` is the derivative at `1` of the right
-orbit map `g ↦ MulOpposite.op g • x` applied to `ξ`. -/
+/-- The value of $`\operatorname{rightFundamentalVectorField}(I', \xi)` at {lean}`x` is the
+derivative at $`1` of the right orbit map {lean}`fun g : G => MulOpposite.op g • x` applied
+to {lean}`ξ`. -/
 theorem rightFundamentalVectorField_apply (ξ : GroupLieAlgebra I G) (x : M) :
     rightFundamentalVectorField I' ξ x = mfderiv I I' (fun g : G => op g • x) 1 ξ :=
   (rfl)
@@ -172,7 +192,7 @@ theorem rightFundamentalVectorField_smul (c : 𝕜) (ξ : GroupLieAlgebra I G) :
   -- `TangentSpace I' x` inherits its scalar multiplication from the model space `E'`.
   exact Eq.refl _
 
-/-- The right fundamental vector field of `-ξ` is the negative of that of `ξ`. -/
+/-- The right fundamental vector field of $`-\xi` is the negative of that of {lean}`ξ`. -/
 theorem rightFundamentalVectorField_neg (ξ : GroupLieAlgebra I G) :
     rightFundamentalVectorField I' (-ξ) =
       -(rightFundamentalVectorField I' ξ : (x : M) → TangentSpace I' x) := by
@@ -188,18 +208,19 @@ theorem rightFundamentalVectorField_eq_zero_of_forall_op_smul_eq {x : M}
   rw [rightFundamentalVectorField_apply, funext hx, mfderiv_const]
   rfl
 
-/-- For the right action of `G` on itself by right multiplication (`op g • h = h * g`), the right
-fundamental vector field of `ξ` is the left-invariant vector field `mulInvariantVectorField ξ`. -/
+/-- For the right action of {lean}`G` on itself by right multiplication
+($`op g \cdot h = h \cdot g`), the right fundamental vector field of {lean}`ξ` is the left-invariant
+vector field {lean}`mulInvariantVectorField ξ`. -/
 theorem rightFundamentalVectorField_eq_mulInvariantVectorField (ξ : GroupLieAlgebra I G) :
     rightFundamentalVectorField I ξ = mulInvariantVectorField (I := I) ξ := by
   funext g
   -- Right multiplication `op h • g` on `G` is definitionally `g * h`.
   rfl
 
-/-- **Right-equivariant maps relate right fundamental vector fields.** If `f : M → N` satisfies
-`f (op g • x) = op g • f x` for every `g`, and `f` at `x` and the orbit map of `x` at `1` are
-differentiable, then `df_x` sends `rightFundamentalVectorField I' ξ x` to
-`rightFundamentalVectorField I'' ξ (f x)`. -/
+/-- *Right-equivariant maps relate right fundamental vector fields.* If $`f : M \to N` satisfies
+{lean}`∀ g : G, f (op g • x) = op g • f x` for every $`g`, and {lean}`f` at {lean}`x` and the orbit
+map of {lean}`x` at $`1` are differentiable, then $`df_x` sends
+{lean}`rightFundamentalVectorField I' ξ x` to {lean}`rightFundamentalVectorField I'' ξ (f x)`. -/
 theorem mfderiv_rightFundamentalVectorField_of_map_op_smul {E'' : Type*} [NormedAddCommGroup E'']
     [NormedSpace 𝕜 E''] {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H'' N] [MulAction Gᵐᵒᵖ N] {f : M → N} {x : M}
@@ -212,10 +233,11 @@ theorem mfderiv_rightFundamentalVectorField_of_map_op_smul {E'' : Type*} [Normed
   rw [rightFundamentalVectorField_apply, rightFundamentalVectorField_apply, ← hcomp]
   exact (mfderiv_comp_apply_of_eq (1 : G) hf horbit (by simp) ξ).symm
 
-/-- **Naturality of fundamental vector fields along a homomorphism.** Let `f : M → N` intertwine
-right actions of `G` and `K` along a group homomorphism `φ : G →* K`, that is
-`f (x · g) = f x · φ g`. Then the differential of `f` carries the fundamental vector field of `ξ`
-at `x` to the fundamental vector field of `dφ ξ` at `f x`. -/
+/-- *Naturality of fundamental vector fields along a homomorphism.* Let $`f : M \to N` intertwine
+right actions of {lean}`G` and {lean}`K` along a group homomorphism {lean}`φ : G →* K`, that is
+$`f (x \cdot g) = f x \cdot \varphi g`. Then the differential of {lean}`f` carries the fundamental
+vector field of {lean}`ξ` at {lean}`x` to the fundamental vector field of $`d\varphi(\xi)` at
+{lean}`f x`. -/
 theorem _root_.MonoidHom.mfderiv_rightFundamentalVectorField_of_map_op_smul
     {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type*} [TopologicalSpace H'']
     {I'' : ModelWithCorners 𝕜 E'' H''} {N : Type*} [TopologicalSpace N] [ChartedSpace H'' N]
@@ -235,8 +257,8 @@ theorem _root_.MonoidHom.mfderiv_rightFundamentalVectorField_of_map_op_smul
     hcomp]
   exact mfderiv_comp_apply_of_eq (1 : G) horbit' hφ (map_one φ) ξ
 
-/-- For a jointly `C^n` right action `(x, g) ↦ op g • x`, the right fundamental vector field of `ξ`
-is a `C^m` vector field whenever `m + 1 ≤ n`. -/
+/-- For a jointly $`C^n` right action $`(x, g) \mapsto op g \cdot x`, the right fundamental vector
+field of {lean}`ξ` is a $`C^m` vector field whenever $`m + 1 \le n`. -/
 theorem contMDiff_rightFundamentalVectorField {m n : ℕ∞ω} [IsManifold I 1 G] [IsManifold I' 1 M]
     (hmn : m + 1 ≤ n) (hA : ContMDiff (I'.prod I) I' n (fun p : M × G => op p.2 • p.1))
     (ξ : GroupLieAlgebra I G) :
@@ -267,8 +289,10 @@ theorem contMDiff_rightFundamentalVectorField {m n : ℕ∞ω} [IsManifold I 1 G
     rfl
   exact hmk _ _ (by simp) key
 
-/-- Each orbit map `h ↦ op h • x` relates the left-invariant vector field
-`mulInvariantVectorField ξ` on `G` to `rightFundamentalVectorField I' ξ` on `M`. -/
+/-- Each orbit map $`h \mapsto op h \cdot x` relates the left-invariant vector field
+{lean}`mulInvariantVectorField ξ` on {lean}`G` to
+$`\operatorname{rightFundamentalVectorField}(I', \xi)` on {lean}`M`.
+-/
 theorem mfderiv_op_smul_mulInvariantVectorField [ContMDiffMul I 1 G] {x : M} {g : G}
     (horbit : MDifferentiableAt I I' (fun k : G => op k • x) g) (ξ : GroupLieAlgebra I G) :
     mfderiv I I' (fun h : G => op h • x) g (mulInvariantVectorField ξ g) =
@@ -306,15 +330,17 @@ private theorem mfderiv_op_smul_const [ContMDiffMul I 1 G] (x : M) (g : G) :
   -- `TangentSpace I y` is definitionally `E` for all `y`, so `comp` matches across `φ g = 1`.
   rfl
 
-/-- The derivative at `g` of the right orbit map `h ↦ op h • x` is that of the right orbit map of
-`op g • x` at `1`, precomposed with the derivative of left multiplication by `g⁻¹`. -/
+/-- The derivative at {lean}`g` of the right orbit map $`h \mapsto op h \cdot x` is that of the
+right orbit map of {lean}`op g • x` at $`1`, precomposed with the derivative of left multiplication
+by $`g^{-1}`. -/
 theorem mfderiv_op_smul_const_apply [ContMDiffMul I 1 G] {x : M} {g : G} (v : TangentSpace I g) :
     mfderiv I I' (fun h : G => op h • x) g v =
       mfderiv I I' (fun h : G => op h • (op g • x)) 1 (mfderiv I I (g⁻¹ * ·) g v) :=
   DFunLike.congr_fun (mfderiv_op_smul_const (I := I) x g) v
 
-/-- For a `C¹` group manifold `G`, the derivative at `g` of `h ↦ op h • x` is injective if and only
-if the derivative at `1` of `h ↦ op h • (op g • x)` is injective. -/
+/-- For a $`C^1` group manifold {lean}`G`, the derivative at {lean}`g` of $`h \mapsto op h \cdot x`
+is injective if and only if the derivative at $`1` of $`h \mapsto op h \cdot (op g \cdot x)` is
+injective. -/
 theorem injective_mfderiv_op_smul_const_iff [ContMDiffMul I 1 G] {x : M} {g : G} :
     Injective (mfderiv I I' (fun h : G => op h • x) g) ↔
       Injective (mfderiv I I' (fun h : G => op h • (op g • x)) 1) := by
@@ -323,13 +349,14 @@ theorem injective_mfderiv_op_smul_const_iff [ContMDiffMul I 1 G] {x : M} {g : G}
   rw [op_smul_comp_smul_inv (I := I) x g, Diffeomorph.smul_apply, smul_eq_mul, inv_mul_cancel] at h
   exact h
 
-/-- **The Leibniz rule for a right action.** For maps `s` into `M` and `g` into `G`, differentiable
-at `x`, where the action map is differentiable at `(s x, g x)`, the derivative of `y ↦ s y · g y`
-at `x` is the right translate of the derivative of `s`, plus the fundamental vector field generated
-by the left translate `d(L_{(g x)⁻¹}) (dg v)` of the derivative of `g` back to the identity, which
-is the value of the left Maurer–Cartan form `θ (dg v) = g⁻¹ dg (v)`:
+/-- *The Leibniz rule for a right action.* For maps {lean}`s` into {lean}`M` and {lean}`g` into
+{lean}`G`, differentiable at {lean}`x`, where the action map is differentiable at
+{lean}`(s x, g x)`, the derivative of $`y \mapsto s y \cdot g y` at {lean}`x` is the right translate
+of the derivative of {lean}`s`, plus the fundamental vector field generated by the left translate
+$`d(L_{(g x)^{-1}}) (dg v)` of the derivative of {lean}`g` back to the identity, which is the value
+of the left Maurer–Cartan form $`\theta(dg(v)) = g^{-1} \, dg(v)`:
 
-`d(s · g) v = d(R_{g x}) (ds v) + (d(L_{(g x)⁻¹}) (dg v))♯ (s x · g x)`. -/
+$`d(s \cdot g)(v) = d(R_{g(x)})(ds(v)) + (d(L_{g(x)^{-1}})(dg(v)))^\sharp(s(x) \cdot g(x))`. -/
 theorem mfderiv_op_smul_apply [ContMDiffMul I 1 G]
     {EN : Type*} [NormedAddCommGroup EN] [NormedSpace 𝕜 EN]
     {HN : Type*} [TopologicalSpace HN] {IN : ModelWithCorners 𝕜 EN HN}
@@ -357,9 +384,9 @@ theorem mfderiv_op_smul_apply [ContMDiffMul I 1 G]
     (mfderiv I I ((g x)⁻¹ * ·) (g x) (mfderiv IN I g x v))
   rwa [mulInvariantVectorField_mfderiv_inv_mul] at h
 
-/-- **Equivariance under right translation.** For a `C¹` Lie group `G`, the derivative of right
-translation `y ↦ op g • y` at `x` carries the right fundamental vector field of `ξ` at `x` to that
-of `Ad(g⁻¹) ξ` at `op g • x`. -/
+/-- *Equivariance under right translation.* For a $`C^1` Lie group {lean}`G`, the derivative of
+right translation $`y \mapsto op g \cdot y` at {lean}`x` carries the right fundamental vector field
+of {lean}`ξ` at {lean}`x` to that of $`\operatorname{Ad}(g^{-1})\xi` at {lean}`op g • x`. -/
 theorem mfderiv_op_smul_rightFundamentalVectorField [LieGroup I 1 G] {g : G} {x : M}
     (hsmul : MDifferentiableAt I' I' (fun y : M => op g • y) x)
     (horbit : MDifferentiableAt I I' (fun h : G => op h • x) 1)
@@ -412,9 +439,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' (minSmoothness 𝕜 2) M]
   [MulAction Gᵐᵒᵖ M]
 
-/-- **Right fundamental vector fields form a Lie algebra homomorphism.** For a `C²` right action of
-a Lie group `G` on `M`, the Lie bracket of right fundamental vector fields preserves the Lie
-bracket without a sign flip: `[ξ♯, η♯] = ⁅ξ, η⁆♯`. -/
+/-- *Right fundamental vector fields form a Lie algebra homomorphism.* For a $`C^2` right action of
+a Lie group {lean}`G` on {lean}`M`, the Lie bracket of right fundamental vector fields preserves the
+Lie bracket without a sign flip: $`[\xi^\sharp, \eta^\sharp] = [\xi, \eta]^\sharp`. -/
 theorem mlieBracket_rightFundamentalVectorField
     (hA : ContMDiff (I'.prod I) I' (minSmoothness 𝕜 2) (fun p : M × G => op p.2 • p.1))
     (ξ η : GroupLieAlgebra I G) :
@@ -469,8 +496,8 @@ section MulInvariantExp
 variable [LieGroup I (minSmoothness ℝ 3) G] [T2Space G]
   [BoundarylessManifold I G]
 
-/-- The right exponential orbit `t ↦ op (mulInvariantExp (t • ξ)) • x` has manifold derivative
-`(1 : ℝ →L[ℝ] ℝ).smulRight (rightFundamentalVectorField I' ξ x)` at `0`. -/
+/-- The right exponential orbit {lean}`fun t : ℝ => op (mulInvariantExp (t • ξ)) • x` has manifold
+derivative {lean}`(1 : ℝ →L[ℝ] ℝ).smulRight (rightFundamentalVectorField I' ξ x)` at $`0`. -/
 private theorem hasMFDerivAt_op_mulInvariantExp_smul_zero {x : M}
     (horbit : MDifferentiableAt I I' (fun k : G => op k • x) 1) (ξ : GroupLieAlgebra I G) :
     HasMFDerivAt 𝓘(ℝ, ℝ) I' (fun t : ℝ => op (mulInvariantExp (t • ξ)) • x) 0
@@ -488,9 +515,9 @@ private theorem hasMFDerivAt_op_mulInvariantExp_smul_zero {x : M}
   refine ContinuousLinearMap.ext_ring ?_
   exact (key (mulInvariantExp ((0 : ℝ) • ξ)) (by simp)).trans (one_smul ℝ _).symm
 
-/-- **Initial velocity of a right exponential orbit.** In the tangent bundle, the tangent map of
-`t ↦ op (exp(t ξ)) • x` sends the unit tangent vector `⟨0, 1⟩` at `0 : ℝ` to
-`⟨x, rightFundamentalVectorField I' ξ x⟩`. -/
+/-- *Initial velocity of a right exponential orbit.* In the tangent bundle, the tangent map of
+$`t \mapsto op (\exp(t \xi)) \cdot x` sends the unit tangent vector $`\langle0, 1\rangle` at
+$`0 : \mathbb{R}` to $`\langle x, \operatorname{rightFundamentalVectorField}(I', \xi, x)\rangle`. -/
 theorem tangentMap_op_mulInvariantExp_smul_zero {x : M}
     (horbit : MDifferentiableAt I I' (fun k : G => op k • x) 1) (ξ : GroupLieAlgebra I G) :
     tangentMap 𝓘(ℝ, ℝ) I' (fun t : ℝ => op (mulInvariantExp (t • ξ)) • x) ⟨0, 1⟩ =
@@ -505,8 +532,9 @@ theorem tangentMap_op_mulInvariantExp_smul_zero {x : M}
     rfl
   exact hmk _ _ (by simp) key
 
-/-- Differentiating a function `f : M → F` along a right exponential orbit `t ↦ op (exp(t ξ)) • x`
-at `t = 0` gives its derivative at `x` applied to `rightFundamentalVectorField I' ξ x`. -/
+/-- Differentiating a function $`f : M \to F` along a right exponential orbit
+$`t \mapsto op (\exp(t \xi)) \cdot x` at $`t = 0` gives its derivative at {lean}`x` applied to
+{lean}`rightFundamentalVectorField I' ξ x`. -/
 theorem _root_.HasMFDerivAt.hasDerivAt_comp_op_mulInvariantExp_smul_zero
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {x : M}
     {f' : TangentSpace I' x →L[ℝ] F}
@@ -521,8 +549,9 @@ theorem _root_.HasMFDerivAt.hasDerivAt_comp_op_mulInvariantExp_smul_zero
   exact (mfderiv_comp_apply_of_eq (1 : G) hf.mdifferentiableAt horbit (by simp) ξ).trans
     (by rw [hf.mfderiv, ← rightFundamentalVectorField_apply]; rfl)
 
-/-- **The right exponential flow.** If every right orbit map `g ↦ op g • y` is differentiable at
-`1`, then `t ↦ op (exp(t ξ)) • x` is an integral curve of `rightFundamentalVectorField I' ξ`. -/
+/-- *The right exponential flow.* If every right orbit map $`g \mapsto op g \cdot y` is
+differentiable at $`1`, then $`t \mapsto op (\exp(t \xi)) \cdot x` is an integral curve of
+$`\operatorname{rightFundamentalVectorField}(I', \xi)`. -/
 theorem isMIntegralCurve_op_mulInvariantExp_smul
     (horbit : ∀ y : M, MDifferentiableAt I I' (fun k : G => op k • y) 1)
     (ξ : GroupLieAlgebra I G) (x : M) :
@@ -540,10 +569,12 @@ theorem isMIntegralCurve_op_mulInvariantExp_smul
   simp only [y, ← mul_smul, ← op_mul, ← mulInvariantExp_add_smul, ← sub_eq_add_neg,
     add_sub_cancel]
 
-/-- **Constancy of a right exponential orbit with zero generator.** On a `C¹` manifold `M` (with no
-separation or completeness assumption on `M`), if `rightFundamentalVectorField I' ξ x = 0`, the
-orbit map `k ↦ op k • x` is differentiable at `1`, and right translation `y ↦ op g • y` is
-differentiable at `x` for every `g`, then the one-parameter subgroup `t ↦ exp(t ξ)` fixes `x`. -/
+/-- *Constancy of a right exponential orbit with zero generator.* On a $`C^1` manifold {lean}`M`
+(with no separation or completeness assumption on {lean}`M`), if
+{lean}`rightFundamentalVectorField I' ξ x = 0`, the orbit map $`k \mapsto op k \cdot x` is
+differentiable at $`1`, and right translation $`y \mapsto op g \cdot y` is differentiable at
+{lean}`x` for every $`g`, then the one-parameter subgroup $`t \mapsto \exp(t \xi)` fixes {lean}`x`.
+-/
 theorem
     _root_.MDifferentiableAt.op_mulInvariantExp_smul_eq_self_of_rightFundamentalVectorField_eq_zero
     [IsManifold I' 1 M] {x : M} (horbit : MDifferentiableAt I I' (fun k : G => op k • x) 1)
@@ -575,11 +606,13 @@ theorem
 
 end MulInvariantExp
 
-/-- **At a free point of a differentiable right action of a real `C^n` Banach Lie group (`3 ≤ n`),
-the orbit differential at `1` is injective.** On a `C¹` manifold `M` (requiring neither `T2Space M`
-nor completeness or boundarylessness of `M`), if the orbit map `k ↦ op k • x` is differentiable at
-`1`, right translation `y ↦ op g • y` is differentiable at `x` for every `g : G`, and
-`∀ g : G, op g • x = x → g = 1`, then `mfderiv I I' (fun k : G => op k • x) 1` is injective. -/
+/-- *At a free point of a differentiable right action of a real $`C^n` Banach Lie group
+($`3 \le n`), the orbit differential at $`1` is injective.* On a $`C^1` manifold {lean}`M`
+(requiring neither {lean}`T2Space M` nor completeness or boundarylessness of {lean}`M`), if the
+orbit map $`k \mapsto op k \cdot x` is differentiable at $`1`, right translation
+$`y \mapsto op g \cdot y` is differentiable at {lean}`x` for every $`g : G`, and
+{lean}`∀ g : G, op g • x = x → g = 1`, then {lean}`mfderiv I I' (fun k : G => op k • x) 1` is
+injective. -/
 theorem injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp {n : ℕ∞ω} [LieGroup I n G]
     (hn : 3 ≤ n) [IsManifold I' 1 M] {x : M}
     (horbit : MDifferentiableAt I I' (fun k : G => op k • x) 1)
@@ -598,10 +631,10 @@ theorem injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp {n : ℕ∞ω} [Lie
   exact forall_mulInvariantExp_smul_eq_one_iff.1 fun t => hfree _ <|
     horbit.op_mulInvariantExp_smul_eq_self_of_rightFundamentalVectorField_eq_zero hsmul hξ t
 
-/-- For a jointly `C^m` (`m ≠ 0`) right action of a real `C^n` Banach Lie group (`3 ≤ n`) on a
-`C¹` manifold `M`, the orbit differential `mfderiv I I' (fun g : G => op g • x) 1` is injective at
-any point `x : M` with trivial stabilizer (`∀ g : G, op g • x = x → g = 1`), without separation,
-completeness, or boundarylessness assumptions on `M`. -/
+/-- For a jointly $`C^m` ($`m \ne 0`) right action of a real $`C^n` Banach Lie group ($`3 \le n`) on
+a $`C^1` manifold {lean}`M`, the orbit differential {lean}`mfderiv I I' (fun g : G => op g • x) 1`
+is injective at any point $`x : M` with trivial stabilizer ({lean}`∀ g : G, op g • x = x → g = 1`),
+without separation, completeness, or boundarylessness assumptions on {lean}`M`. -/
 theorem _root_.ContMDiff.injective_mfderiv_op_smul_one_of_op_smul_eq_self_imp {m n : ℕ∞ω}
     [LieGroup I n G] [IsManifold I' 1 M] {x : M}
     (hsmul : ContMDiff (I'.prod I) I' m fun q : M × G => op q.2 • q.1)
@@ -618,9 +651,9 @@ variable [FiniteDimensional ℝ E] [LieGroup I ∞ G]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- Compatibility with `lieExp` and `LeftInvariantDerivation`: the tangent map of
-`t ↦ op (lieExp (t • X)) • x` sends `⟨0, 1⟩` to the right fundamental vector field of the tangent
-generator of `X` at `x`. -/
+/-- Compatibility with {name}`lieExp` and {name}`LeftInvariantDerivation`: the tangent map of
+{lean}`fun t : ℝ => op (lieExp (t • X)) • x` sends $`\langle0, 1\rangle` to the right fundamental
+vector field of the tangent generator of {lean}`X` at {lean}`x`. -/
 theorem tangentMap_op_lieExp_smul_zero [T2Space G] [BoundarylessManifold I G] {x : M}
     (horbit : MDifferentiableAt I I' (fun k : G => op k • x) 1)
     (X : LeftInvariantDerivation I G) :
@@ -639,9 +672,9 @@ theorem tangentMap_op_lieExp_smul_zero [T2Space G] [BoundarylessManifold I G] {x
   rw [hfun]
   exact tangentMap_op_mulInvariantExp_smul_zero horbit _
 
-/-- Compatibility with `lieExp` and `LeftInvariantDerivation`: if every right orbit map is
-differentiable at `1`, `t ↦ op (lieExp (t • X)) • x` is an integral curve of the right fundamental
-vector field generated by `X`. -/
+/-- Compatibility with {name}`lieExp` and {name}`LeftInvariantDerivation`: if every right orbit map
+is differentiable at $`1`, {lean}`fun t : ℝ => op (lieExp (t • X)) • x` is an integral curve of the
+right fundamental vector field generated by {lean}`X`. -/
 theorem isMIntegralCurve_op_lieExp_smul [T2Space G] [BoundarylessManifold I G]
     (horbit : ∀ y : M, MDifferentiableAt I I' (fun k : G => op k • y) 1)
     (X : LeftInvariantDerivation I G) (x : M) :
@@ -659,9 +692,10 @@ theorem isMIntegralCurve_op_lieExp_smul [T2Space G] [BoundarylessManifold I G]
   rw [hfun]
   exact isMIntegralCurve_op_mulInvariantExp_smul horbit _ x
 
-/-- Compatibility with `leftInvariantDerivationLieEquivGroupLieAlgebra`: on a finite-dimensional
-smooth real Lie group, transporting `LeftInvariantDerivation I G` along evaluation at `1` gives a
-Lie algebra homomorphism into vector fields via `rightFundamentalVectorField`. -/
+/-- Compatibility with {name}`leftInvariantDerivationLieEquivGroupLieAlgebra`: on a
+finite-dimensional smooth real Lie group, transporting {lean}`LeftInvariantDerivation I G` along
+evaluation at $`1` gives a Lie algebra homomorphism into vector fields via
+{name}`rightFundamentalVectorField`. -/
 theorem mlieBracket_rightFundamentalVectorField_leftInvariantDerivationLieEquiv
     [CompleteSpace E'] [IsManifold I' (minSmoothness ℝ 2) M]
     (h₁ : I.IsInteriorPoint (1 : G))
@@ -693,11 +727,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
   [Group G] [TopologicalSpace G] [ChartedSpace H G]
 
-/-- **Converting a left action to `p · g = g⁻¹ • p` negates the fundamental vector field**
-(pointwise minimal-regularity form). Because the right orbit map `g ↦ g⁻¹ • x` factors through
-group inversion at `1`, whose differential is `-id` (`GroupLieAlgebra.mfderiv_inv_one_apply`), the
-image of `rightFundamentalVectorField I' ξ (equiv G M x)` under `d(equiv G M).symm` is
-`-fundamentalVectorField I' ξ x`. -/
+/-- *Converting a left action to $`p \cdot g = g^{-1} \cdot p` negates the fundamental vector field*
+(pointwise minimal-regularity form). Because the right orbit map $`g \mapsto g^{-1} \cdot x` factors
+through group inversion at $`1`, whose differential is $`-\operatorname{id}`
+({name}`GroupLieAlgebra.mfderiv_inv_one_apply`), the image of
+{lean}`rightFundamentalVectorField I' ξ (equiv G M x)` under the differential of
+{lean}`(equiv G M).symm` is {lean}`-fundamentalVectorField I' ξ x`. -/
 theorem mfderiv_equiv_symm_rightFundamentalVectorField_of_mdifferentiableAt
     [LieGroup I 1 G] [MulAction G M] {x : M}
     (horbit : MDifferentiableAt I I' (fun g : G => g • x) 1) (ξ : GroupLieAlgebra I G) :
@@ -728,7 +763,8 @@ theorem mfderiv_equiv_symm_rightFundamentalVectorField_of_mdifferentiableAt
     GroupLieAlgebra.mfderiv_inv_one_apply, map_neg, fundamentalVectorField_apply]
   rfl
 
-/-- **Converting a `C¹` left action to `p · g = g⁻¹ • p` negates the fundamental vector field.** -/
+/-- *Converting a $`C^1` left action to $`p \cdot g = g^{-1} \cdot p` negates the fundamental vector
+field.* -/
 @[simp]
 theorem mfderiv_equiv_symm_rightFundamentalVectorField
     [LieGroup I 1 G] [MulAction G M] [ContMDiffSMul I I' 1 G M]
@@ -739,8 +775,9 @@ theorem mfderiv_equiv_symm_rightFundamentalVectorField
   mfderiv_equiv_symm_rightFundamentalVectorField_of_mdifferentiableAt
     ((ContMDiffSMul.contMDiff_smul_const (n := 1) x).mdifferentiableAt one_ne_zero) ξ
 
-/-- **The converted right action negates the generator**, read on the common tangent spaces of `M`
-and `LeftToRightAction G M`: `ξ♯ y = -ξ_M (equiv⁻¹ y)`. -/
+/-- *The converted right action negates the generator*, read on the common tangent spaces of
+{lean}`M` and {lean}`LeftToRightAction G M`:
+$`\xi^\sharp(y) = -\xi_M(\operatorname{equiv}^{-1}(y))`. -/
 theorem rightFundamentalVectorField_apply_eq_neg
     [LieGroup I 1 G] [MulAction G M] [ContMDiffSMul I I' 1 G M]
     (ξ : GroupLieAlgebra I G) (y : LeftToRightAction G M) :
@@ -749,8 +786,9 @@ theorem rightFundamentalVectorField_apply_eq_neg
   (mfderiv_equiv_symm_apply _ _).symm.trans
     (mfderiv_equiv_symm_rightFundamentalVectorField ξ ((equiv G M).symm y))
 
-/-- Pulling `rightFundamentalVectorField I' ξ` on `LeftToRightAction G M` back along `equiv G M`
-gives `-fundamentalVectorField I' ξ` on `M`. -/
+/-- Pulling $`\operatorname{rightFundamentalVectorField}(I', \xi)` on {lean}`LeftToRightAction G M`
+back along {lean}`equiv G M` gives $`-\operatorname{fundamentalVectorField}(I', \xi)` on {lean}`M`.
+-/
 @[simp]
 theorem mpullback_equiv_rightFundamentalVectorField
     [LieGroup I 1 G] [MulAction G M] [ContMDiffSMul I I' 1 G M]
@@ -761,10 +799,10 @@ theorem mpullback_equiv_rightFundamentalVectorField
   exact (DFunLike.congr_fun (inverse_mfderiv_equiv x) _).trans
     ((mfderiv_equiv_symm_rightFundamentalVectorField ξ x).trans (Pi.neg_apply _ x).symm)
 
-/-- For `G` acting on itself on the left by multiplication, the converted right action is
-`p · g = g⁻¹ * p`, and its fundamental vector field is `-mulRightInvariantVectorField ξ` (rather
-than a left-invariant field), thereby turning the antihomomorphism `ξ ↦ ξ^R` into a Lie algebra
-homomorphism. -/
+/-- For {lean}`G` acting on itself on the left by multiplication, the converted right action is
+$`p \cdot g = g^{-1} \cdot p`, and its fundamental vector field is
+{lean}`-mulRightInvariantVectorField ξ` (rather than a left-invariant field), thereby turning the
+antihomomorphism $`\xi \mapsto \xi^R` into a Lie algebra homomorphism. -/
 theorem mpullback_equiv_rightFundamentalVectorField_self [LieGroup I 1 G]
     (ξ : GroupLieAlgebra I G) :
     VectorField.mpullback I I (equiv G G) (rightFundamentalVectorField I ξ) =
@@ -773,9 +811,9 @@ theorem mpullback_equiv_rightFundamentalVectorField_self [LieGroup I 1 G]
   rw [mpullback_equiv_rightFundamentalVectorField,
     fundamentalVectorField_eq_mulRightInvariantVectorField]
 
-/-- Pointwise form of `mpullback_equiv_rightFundamentalVectorField_self`: for left multiplication on
-`G`, the converted right action `p · g = g⁻¹ * p` has generator `-mulRightInvariantVectorField ξ p`
-at `p : G`. -/
+/-- Pointwise form of {name}`mpullback_equiv_rightFundamentalVectorField_self`: for left
+multiplication on {lean}`G`, the converted right action $`p \cdot g = g^{-1} \cdot p` has generator
+{lean}`-mulRightInvariantVectorField ξ p` at $`p : G`. -/
 theorem mfderiv_equiv_symm_rightFundamentalVectorField_self [LieGroup I 1 G]
     (ξ : GroupLieAlgebra I G) (p : G) :
     mfderiv I I (equiv G G).symm (equiv G G p)

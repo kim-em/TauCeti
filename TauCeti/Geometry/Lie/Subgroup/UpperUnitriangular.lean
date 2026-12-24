@@ -9,25 +9,28 @@ public import TauCeti.Geometry.Lie.Subgroup.Embedded
 public import TauCeti.Analysis.Matrix.Normed
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.UpperUnitriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-unitriangular matrices as a real Lie group
 
-The upper-unitriangular matrices over a `RCLike` field carry the real closed-subgroup smooth
+The upper-unitriangular matrices over a {name}`RCLike` field carry the real closed-subgroup smooth
 structure for their subspace topology. Their model is the Lie subalgebra of the ambient
 general linear group, and their inclusion is smooth with injective differential.
 These structures are available independently of the Iwasawa decomposition.
 
 ## Main declarations
 
-* `TauCeti.Lie.upperUnitriangularEmbeddedLieSubgroupData`: the native closed-subgroup data.
-* `TauCeti.Lie.upperUnitriangularChartedSpace`, `upperUnitriangularLieGroup`: the native
-  closed-subgroup
-  charts and real Lie-group structure.
+* {forward}`TauCeti.Lie.upperUnitriangularEmbeddedLieSubgroupData`: the native closed-subgroup data.
+* {forward}`TauCeti.Lie.upperUnitriangularChartedSpace`,
+  {forward (full := TauCeti.Lie.upperUnitriangularLieGroup)}`upperUnitriangularLieGroup`: the native
+  closed-subgroup charts and real Lie-group structure.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for this subgroup's role in the matrix Iwasawa decomposition.
 -/
 

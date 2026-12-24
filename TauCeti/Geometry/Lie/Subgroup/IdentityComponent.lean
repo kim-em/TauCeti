@@ -11,32 +11,35 @@ public import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Geometry.Lie.Exponential.Generation
 import TauCeti.Geometry.Lie.Subgroup.Embedded
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity component of a closed subgroup of a Lie group
 
-By the closed-subgroup theorem, a closed subgroup `K` of a finite-dimensional real Lie group `G`
+By the closed-subgroup theorem, a closed subgroup $`K` of a finite-dimensional real Lie group $`G`
 is itself a Lie group for the subspace topology, modelled on its Lie algebra
-(`TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). So `K` is
-locally path connected, and its identity component is open by `isOpen_connectedComponent`. When
-`K` has finitely many components, its identity component is a characteristic subgroup of `K`,
+({name}`TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). So $`K`
+is locally path connected, and its identity component is open by {name}`isOpen_connectedComponent`.
+When $`K` has finitely many components, its identity component is a characteristic subgroup of $`K`,
 preserved even by automorphisms that are not continuous
-(`TauCeti.characteristic_connectedComponentOfOne`).
+({name}`TauCeti.characteristic_connectedComponentOfOne`).
 
 ## Main results
 
-* `Subgroup.locallyPathConnectedSpace_of_isClosed`: a closed subgroup of a finite-dimensional real
-  Lie group is locally path connected.
-* `Topology.IsClosedEmbedding.locallyPathConnectedSpace_of_lieGroup` gives local path
+* {forward}`Subgroup.locallyPathConnectedSpace_of_isClosed`: a closed subgroup of a
+  finite-dimensional real Lie group is locally path connected.
+* {forward}`Topology.IsClosedEmbedding.locallyPathConnectedSpace_of_lieGroup` gives local path
   connectedness for the source of a closed embedding into a finite-dimensional real Lie group.
-* `Topology.IsClosedEmbedding.countable_quotient_connectedComponentOfOne` gives countability
-  of the component group if the target is second countable.
-* `Subgroup.characteristic_connectedComponentOfOne_of_isClosed`: the identity component of a
-  closed subgroup with finitely many components is a characteristic subgroup.
+* {forward}`Topology.IsClosedEmbedding.countable_quotient_connectedComponentOfOne` gives
+  countability of the component group if the target is second countable.
+* {forward}`Subgroup.characteristic_connectedComponentOfOne_of_isClosed`: the identity component of
+  a closed subgroup with finitely many components is a characteristic subgroup.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12 (the
   closed-subgroup theorem).
 -/
 

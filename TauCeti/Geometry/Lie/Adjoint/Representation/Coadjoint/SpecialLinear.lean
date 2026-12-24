@@ -13,68 +13,81 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.NilpotentOrbitFinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import TauCeti.Topology.Algebra.Matrix.SpecialLinearGroup
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coadjoint orbits of the real special linear group
 
-Let `G = SL(n, ℝ)` with its native Lie group structure and tangent Lie algebra
-`𝔤 = GroupLieAlgebra 𝓘(ℝ, Model n ℝ) G`. The differential at the identity of the matrix inclusion
-identifies `𝔤` with the trace-zero matrices
-(`Matrix.SpecialLinearGroup.range_mvfderiv_subtypeVal_one`) and carries the adjoint action to
-conjugation (`Matrix.SpecialLinearGroup.mvfderiv_subtypeVal_adjointContinuousLinearMap`).
+Let $`G = \operatorname{SL}(n, \mathbb{R})` with its native Lie group structure and tangent Lie
+algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(\mathcal{I}(\mathbb{R}, \operatorname{Model}(n, \mathbb{R})), G)`.
+The differential at the identity of the matrix inclusion identifies $`\mathfrak{g}` with the
+trace-zero matrices ({name}`Matrix.SpecialLinearGroup.range_mvfderiv_subtypeVal_one`) and carries
+the adjoint action to conjugation
+({name}`Matrix.SpecialLinearGroup.mvfderiv_subtypeVal_adjointContinuousLinearMap`).
 
-Pairing through the trace form, a matrix `Y` gives the covector `ν_Y(ξ) = tr(Y X_ξ)` on `𝔤`,
-where `X_ξ` is the matrix of `ξ` (`Matrix.SpecialLinearGroup.tracePairing`). The trace form is
-invariant, so the coadjoint action becomes conjugation as well, `Ad*_g ν_Y = ν_(g Y g⁻¹)`
-(`Matrix.SpecialLinearGroup.coadjointRepresentation_tracePairing`), and the trace form is
-nondegenerate on trace-zero matrices, since `tr(Y Yᵀ)` is the sum of the squares of the entries of
-`Y`. So `Y ↦ ν_Y` identifies the trace-zero matrices with `𝔤*`
-(`Matrix.SpecialLinearGroup.tracePairingEquiv`), and every coadjoint orbit is the image of an orbit
-of conjugation (`Matrix.SpecialLinearGroup.range_orbitMap_coadjointRepresentation_tracePairing`).
+Pairing through the trace form, a matrix $`Y` gives the covector $`\nu_Y(\xi) = tr(Y X_{\xi})` on
+$`\mathfrak{g}`, where $`X_{\xi}` is the matrix of $`\xi`
+({forward}`Matrix.SpecialLinearGroup.tracePairing`). The trace form is invariant, so the coadjoint
+action becomes conjugation as well, $`\operatorname{Ad}^*_g \nu_Y = \nu_{g Y g^{-1}}`
+({forward}`Matrix.SpecialLinearGroup.coadjointRepresentation_tracePairing`), and the trace form is
+nondegenerate on trace-zero matrices, since $`tr(Y Y^T)` is the sum of the squares of the entries of
+$`Y`. So $`Y \mapsto \nu_Y` identifies the trace-zero matrices with $`\mathfrak{g}^*`
+({forward}`Matrix.SpecialLinearGroup.tracePairingEquiv`), and every coadjoint orbit is the image of
+an orbit of conjugation
+({forward}`Matrix.SpecialLinearGroup.range_orbitMap_coadjointRepresentation_tracePairing`).
 
-For `SL(2, ℝ)` and the nilpotent matrix `E = [[0, 1], [0, 0]]` (`Matrix.single 0 1 1`), the
-conjugation orbit of `E` is one half of the punctured nilpotent cone
-`{Y | tr Y = 0, det Y = 0, Y ≠ 0}`, the half with `Y₀₁ ≥ 0 ≥ Y₁₀`
-(`Matrix.SpecialLinearGroup.range_coe_mul_single_mul_coe_inv`), and the orbit of `-E` is the
-other half. Accordingly the coadjoint orbits of `ν_E` and of `-ν_E` are disjoint and
-their union is the image of the punctured nilpotent cone
-(`Matrix.SpecialLinearGroup.range_orbitMap_coadjointRepresentation_tracePairing_single_union`,
-`Matrix.SpecialLinearGroup.disjoint_range_orbitMap_coadjointRepresentation_tracePairing_single`).
+For $`\operatorname{SL}(2, \mathbb{R})` and the nilpotent matrix $`E = [[0, 1], [0, 0]]`
+({lean}`Matrix.single 0 1 1`), the conjugation orbit of $`E` is one half of the punctured nilpotent
+cone $`\{Y \mid \operatorname{tr} Y = 0, \det Y = 0, Y \ne 0\}`, the half with
+$`Y_{01} \ge 0 \ge Y_{10}` ({name}`Matrix.SpecialLinearGroup.range_coe_mul_single_mul_coe_inv`), and
+the orbit of $`-E` is the other half. Accordingly the coadjoint orbits of $`\nu_E` and of $`-\nu_E`
+are disjoint and their union is the image of the punctured nilpotent cone
+({forward}`Matrix.SpecialLinearGroup.range_orbitMap_coadjointRepresentation_tracePairing_single_union`,
+{forward}`Matrix.SpecialLinearGroup.disjoint_range_orbitMap_coadjointRepresentation_tracePairing_single`).
 
-The coadjoint orbit of `ν_E` is not closed. Conjugation by `diag(t, t⁻¹)` scales `E` by `t²`, so
-`t² ν_E` lies on the orbit for every `t ≠ 0` and tends to `0` as `t → 0`, while `0` does not lie on
-the orbit. Reading covectors in the continuous dual `StrongDual ℝ 𝔤`, the image of the orbit map
-`ι_ν : G ⧸ G_ν → 𝔤*` of `ν = ν_E` has `0` in its closure and is not closed. So, for a noncompact
-group, the injective orbit map `ι_ν` need not have closed image.
+The coadjoint orbit of $`\nu_E` is not closed. Conjugation by $`\operatorname{diag}(t, t^{-1})`
+scales $`E` by $`t^2`, so $`t^2 \nu_E` lies on the orbit for every $`t \ne 0` and tends to $`0` as
+$`t \to 0`, while $`0` does not lie on the orbit. Reading covectors in the continuous dual
+{name}`StrongDual` of $`\mathfrak{g}` over $`\mathbb{R}`, the image of the orbit map
+$`\iota_{\nu} : G / G_{\nu} \to \mathfrak{g}^*` of
+$`\nu = \nu_E` has $`0` in its closure and is not closed. So, for a noncompact group, the injective
+orbit map $`\iota_{\nu}` need not have closed image.
 
-The orbit is nevertheless locally closed: it is the set of nonzero covectors `ν_Y` with
-`det Y = 0`, `Y₀₁ ≥ 0` and `Y₁₀ ≤ 0`, the intersection of an open and a closed set. Since
-`SL(2, ℝ)` is σ-compact, the open mapping theorem for orbits
-(`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`) makes `ι_ν` a topological
-embedding.
+The orbit is nevertheless locally closed: it is the set of nonzero covectors $`\nu_Y` with
+$`\det Y = 0`, $`Y_{01} \ge 0` and $`Y_{10} \le 0`, the intersection of an open and a closed set.
+Since $`\operatorname{SL}(2, \mathbb{R})` is σ-compact, the open mapping theorem for orbits
+({name}`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`) makes $`\iota_{\nu}` a
+topological embedding.
 
 ## Main definitions
 
-All declarations are in the namespace `Matrix.SpecialLinearGroup`.
+All declarations are in the namespace {name}`Matrix.SpecialLinearGroup`.
 
-* `tracePairing`: the covector `ξ ↦ tr(Y X_ξ)` of a matrix `Y`.
-* `tracePairingEquiv`: the trace form identifies the trace-zero matrices with `𝔤*`.
+* {forward (full := Matrix.SpecialLinearGroup.tracePairing)}`tracePairing`: the covector
+  $`\xi \mapsto tr(Y X_{\xi})` of a matrix $`Y`.
+* {forward (full := Matrix.SpecialLinearGroup.tracePairingEquiv)}`tracePairingEquiv`: the trace form
+  identifies the trace-zero matrices with $`\mathfrak{g}^*`.
 
 ## Main results
 
-* `coadjointRepresentation_tracePairing`: `Ad*_g ν_Y = ν_(g Y g⁻¹)`.
-* `range_orbitMap_coadjointRepresentation_tracePairing_single`: the coadjoint orbit of `ν_E` in
-  `SL(2, ℝ)` is the image of one half of the punctured nilpotent cone.
-* `not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single`: the coadjoint orbit
-  of `ν_E` is not closed in `𝔤*`.
-* `isLocallyClosed_range_orbitMap_coadjointRepresentation_tracePairing_single`: it is locally
-  closed.
-* `isEmbedding_orbitMap_coadjointRepresentation_tracePairing_single`: its orbit map is a
-  topological embedding.
+* {forward (full := Matrix.SpecialLinearGroup.coadjointRepresentation_tracePairing)}`coadjointRepresentation_tracePairing`:
+  $`\operatorname{Ad}^*_g \nu_Y = \nu_{g Y g^{-1}}`.
+* {forward (full := Matrix.SpecialLinearGroup.range_orbitMap_coadjointRepresentation_tracePairing_single)}`range_orbitMap_coadjointRepresentation_tracePairing_single`:
+  the coadjoint orbit of $`\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` is the image of one half of
+  the punctured nilpotent cone.
+* {forward (full := Matrix.SpecialLinearGroup.not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single)}`not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single`:
+  the coadjoint orbit of $`\nu_E` is not closed in $`\mathfrak{g}^*`.
+* {forward (full := Matrix.SpecialLinearGroup.isLocallyClosed_range_orbitMap_coadjointRepresentation_tracePairing_single)}`isLocallyClosed_range_orbitMap_coadjointRepresentation_tracePairing_single`:
+  it is locally closed.
+* {forward (full := Matrix.SpecialLinearGroup.isEmbedding_orbitMap_coadjointRepresentation_tracePairing_single)}`isEmbedding_orbitMap_coadjointRepresentation_tracePairing_single`:
+  its orbit map is a topological embedding.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -98,8 +111,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 local notation "𝔤" n => GroupLieAlgebra 𝓘(ℝ, Model n ℝ) (SpecialLinearGroup n ℝ)
 
 variable (n) in
-/-- The covector `ξ ↦ tr(Y X_ξ)` on the Lie algebra of `SL(n, ℝ)` given by a matrix `Y`, where
-`X_ξ` is the matrix of `ξ` under the differential of the matrix inclusion at the identity. -/
+/-- The covector $`\xi \mapsto tr(Y X_{\xi})` on the Lie algebra of
+$`\operatorname{SL}(n, \mathbb{R})` given by a matrix $`Y`, where $`X_{\xi}` is the matrix of $`\xi`
+under the differential of the matrix inclusion at the identity. -/
 def tracePairing : Matrix n n ℝ →ₗ[ℝ] Module.Dual ℝ (𝔤 n) :=
   ((LinearMap.mul ℝ (Matrix n n ℝ)).compr₂ (traceLinearMap n ℝ ℝ)).compl₂
     (mvfderiv 𝓘(ℝ, Model n ℝ) (fun A : SpecialLinearGroup n ℝ ↦ (A : Matrix n n ℝ)) 1 :
@@ -111,8 +125,8 @@ theorem tracePairing_apply (Y : Matrix n n ℝ) (ξ : 𝔤 n) :
       (fun A : SpecialLinearGroup n ℝ ↦ (A : Matrix n n ℝ)) 1 ξ).trace :=
   (rfl)
 
-/-- **The trace form is invariant**: the coadjoint action on `ν_Y` is conjugation of `Y`,
-`Ad*_g ν_Y = ν_(g Y g⁻¹)`. -/
+/-- *The trace form is invariant*: the coadjoint action on $`\nu_Y` is conjugation of {lean}`Y`,
+$`\operatorname{Ad}^*_g \nu_Y = \nu_{g Y g^{-1}}`. -/
 @[simp]
 theorem coadjointRepresentation_tracePairing (g : SpecialLinearGroup n ℝ) (Y : Matrix n n ℝ) :
     coadjointRepresentation ℝ 𝓘(ℝ, Model n ℝ) (SpecialLinearGroup n ℝ) g (tracePairing n Y) =
@@ -126,8 +140,8 @@ theorem coadjointRepresentation_tracePairing (g : SpecialLinearGroup n ℝ) (Y :
   rw [trace_mul_comm (g : Matrix n n ℝ)]
   simp only [Matrix.mul_assoc]
 
-/-- The trace form is nondegenerate on trace-zero matrices: such a matrix `Y` gives the zero
-covector only when `Y = 0`. -/
+/-- The trace form is nondegenerate on trace-zero matrices: such a matrix {lean}`Y` gives the zero
+covector only when $`Y = 0`. -/
 theorem tracePairing_eq_zero_iff {Y : Matrix n n ℝ} (hY : Y.trace = 0) :
     tracePairing n Y = 0 ↔ Y = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, map_zero]⟩
@@ -149,7 +163,7 @@ theorem injOn_tracePairing : Set.InjOn (tracePairing n) {Y | Y.trace = 0} := by
 
 variable (n) in
 /-- The trace form identifies the trace-zero matrices with the dual of the Lie algebra of
-`SL(n, ℝ)`, by `Y ↦ (ξ ↦ tr(Y X_ξ))`. -/
+$`\operatorname{SL}(n, \mathbb{R})`, by $`Y \mapsto (\xi \mapsto tr(Y X_{\xi}))`. -/
 def tracePairingEquiv : LinearMap.ker (traceLinearMap n ℝ ℝ) ≃ₗ[ℝ] Module.Dual ℝ (𝔤 n) :=
   LinearEquiv.ofBijective ((tracePairing n).domRestrict _) <| by
     have hinj : Function.Injective
@@ -165,7 +179,7 @@ theorem tracePairingEquiv_apply (Y : LinearMap.ker (traceLinearMap n ℝ ℝ)) :
     tracePairingEquiv n Y = tracePairing n Y :=
   (rfl)
 
-/-- The coadjoint orbit of `ν_(Y₀)` is the image of the conjugation orbit of `Y₀`. -/
+/-- The coadjoint orbit of $`\nu_{Y_0}` is the image of the conjugation orbit of {lean}`Y₀`. -/
 theorem range_orbitMap_coadjointRepresentation_tracePairing (Y₀ : Matrix n n ℝ) :
     Set.range (Representation.orbitMap
         (coadjointRepresentation ℝ 𝓘(ℝ, Model n ℝ) (SpecialLinearGroup n ℝ)) (tracePairing n Y₀)) =
@@ -176,30 +190,31 @@ theorem range_orbitMap_coadjointRepresentation_tracePairing (Y₀ : Matrix n n �
 
 end TracePairing
 
-/-! ### The nilpotent orbits of `SL(2, ℝ)` -/
+/-! ### The nilpotent orbits of $`\operatorname{SL}(2, \mathbb{R})` -/
 
 section Nilpotent
 
 local notation "𝔰𝔩₂" => GroupLieAlgebra 𝓘(ℝ, Model (Fin 2) ℝ) SL(2, ℝ)
 local notation "Ad*" => coadjointRepresentation ℝ 𝓘(ℝ, Model (Fin 2) ℝ) SL(2, ℝ)
 
-/-- **The coadjoint orbit of `ν_E` in `SL(2, ℝ)`**, for `E = [[0, 1], [0, 0]]`, is the image of one
-half of the punctured nilpotent cone under the trace form. -/
+/-- *The coadjoint orbit of $`\nu_E` in $`\operatorname{SL}(2, \mathbb{R})`*, for
+$`E = [[0, 1], [0, 0]]`, is the image of one half of the punctured nilpotent cone under the trace
+form. -/
 theorem range_orbitMap_coadjointRepresentation_tracePairing_single :
     Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1))) =
       tracePairing (Fin 2) '' {Y | Y.trace = 0 ∧ Y.det = 0 ∧ Y ≠ 0 ∧ 0 ≤ Y 0 1 ∧ Y 1 0 ≤ 0} := by
   rw [range_orbitMap_coadjointRepresentation_tracePairing, range_coe_mul_single_mul_coe_inv]
 
-/-- The coadjoint orbit of `-ν_E` in `SL(2, ℝ)` is the image of the other half of the punctured
-nilpotent cone. -/
+/-- The coadjoint orbit of $`-\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` is the image of the
+other half of the punctured nilpotent cone. -/
 theorem range_orbitMap_coadjointRepresentation_neg_tracePairing_single :
     Set.range (Representation.orbitMap Ad* (-tracePairing (Fin 2) (single 0 1 1))) =
       tracePairing (Fin 2) '' {Y | Y.trace = 0 ∧ Y.det = 0 ∧ Y ≠ 0 ∧ Y 0 1 ≤ 0 ∧ 0 ≤ Y 1 0} := by
   rw [← map_neg, range_orbitMap_coadjointRepresentation_tracePairing,
     range_coe_mul_neg_single_mul_coe_inv]
 
-/-- The coadjoint orbits of `ν_E` and `-ν_E` in `SL(2, ℝ)` together make up the image of the
-punctured nilpotent cone under the trace form. -/
+/-- The coadjoint orbits of $`\nu_E` and $`-\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` together
+make up the image of the punctured nilpotent cone under the trace form. -/
 theorem range_orbitMap_coadjointRepresentation_tracePairing_single_union :
     Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1))) ∪
         Set.range (Representation.orbitMap Ad* (-tracePairing (Fin 2) (single 0 1 1))) =
@@ -208,8 +223,8 @@ theorem range_orbitMap_coadjointRepresentation_tracePairing_single_union :
     range_orbitMap_coadjointRepresentation_neg_tracePairing_single, ← Set.image_union,
     setOf_trace_eq_zero_det_eq_zero_ne_zero_eq_union]
 
-/-- The coadjoint orbits of `ν_E` and `-ν_E` in `SL(2, ℝ)` are disjoint: each is one half of the
-punctured nilpotent cone. -/
+/-- The coadjoint orbits of $`\nu_E` and $`-\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` are
+disjoint: each is one half of the punctured nilpotent cone. -/
 theorem disjoint_range_orbitMap_coadjointRepresentation_tracePairing_single :
     Disjoint (Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1))))
       (Set.range (Representation.orbitMap Ad* (-tracePairing (Fin 2) (single 0 1 1)))) := by
@@ -218,15 +233,17 @@ theorem disjoint_range_orbitMap_coadjointRepresentation_tracePairing_single :
   exact disjoint_setOf_trace_eq_zero_det_eq_zero_ne_zero.image injOn_tracePairing (fun Y hY ↦ hY.1)
     fun Y hY ↦ hY.1
 
-/-- The zero covector does not lie on the coadjoint orbit of `ν_E` in `SL(2, ℝ)`. -/
+/-- The zero covector does not lie on the coadjoint orbit of $`\nu_E` in
+$`\operatorname{SL}(2, \mathbb{R})`. -/
 theorem zero_notMem_range_orbitMap_coadjointRepresentation_tracePairing_single :
     0 ∉ Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1))) := by
   rw [range_orbitMap_coadjointRepresentation_tracePairing_single]
   rintro ⟨Y, hY, h0⟩
   exact hY.2.2.1 ((tracePairing_eq_zero_iff hY.1).mp h0)
 
-/-- The zero covector lies in the closure of the coadjoint orbit of `ν_E` in `SL(2, ℝ)`, read in
-the continuous dual: the orbit contains `t² ν_E` for every `t ≠ 0`. -/
+/-- The zero covector lies in the closure of the coadjoint orbit of $`\nu_E` in
+$`\operatorname{SL}(2, \mathbb{R})`, read in the continuous dual: the orbit contains $`t^2 \nu_E`
+for every $`t \ne 0`. -/
 theorem zero_mem_closure_range_orbitMap_coadjointRepresentation_tracePairing_single :
     (0 : StrongDual ℝ 𝔰𝔩₂) ∈ closure (LinearMap.toContinuousLinearMap ''
       Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1)))) := by
@@ -246,9 +263,9 @@ theorem zero_mem_closure_range_orbitMap_coadjointRepresentation_tracePairing_sin
   · filter_upwards [self_mem_nhdsWithin] with t ht
     exact ⟨_, hmem t ht, map_smul _ _ _⟩
 
-/-- **The coadjoint orbit of `ν_E` in `SL(2, ℝ)` is not closed**, for `E = [[0, 1], [0, 0]]`.
-The image of the orbit map `G ⧸ G_ν → 𝔤*` of `ν = ν_E`, read in the continuous dual, is not
-closed. -/
+/-- *The coadjoint orbit of $`\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` is not closed*, for
+$`E = [[0, 1], [0, 0]]`. The image of the orbit map $`G / G_{\nu} \to \mathfrak{g}^*` of
+$`\nu = \nu_E`, read in the continuous dual, is not closed. -/
 theorem not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single :
     ¬ IsClosed (LinearMap.toContinuousLinearMap ''
       Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1))) :
@@ -259,10 +276,11 @@ theorem not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single 
   rw [LinearEquiv.map_eq_zero_iff] at h0
   exact zero_notMem_range_orbitMap_coadjointRepresentation_tracePairing_single (h0 ▸ hν)
 
-/-- **The coadjoint orbit of `ν_E` in `SL(2, ℝ)` is locally closed**, for `E = [[0, 1], [0, 0]]`,
-read in the continuous dual. It is the set of nonzero covectors `ν_Y` with `det Y = 0`,
-`Y₀₁ ≥ 0` and `Y₁₀ ≤ 0`, the intersection of an open and a closed set, although it is not closed
-(`not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single`). -/
+/-- *The coadjoint orbit of $`\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` is locally closed*, for
+$`E = [[0, 1], [0, 0]]`, read in the continuous dual. It is the set of nonzero covectors $`\nu_Y`
+with $`\det Y = 0`, $`Y_{01} \ge 0` and $`Y_{10} \le 0`, the intersection of an open and a closed
+set, although it is not closed
+({name}`not_isClosed_range_orbitMap_coadjointRepresentation_tracePairing_single`). -/
 theorem isLocallyClosed_range_orbitMap_coadjointRepresentation_tracePairing_single :
     IsLocallyClosed (LinearMap.toContinuousLinearMap ''
       Set.range (Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1))) :
@@ -302,10 +320,11 @@ theorem isLocallyClosed_range_orbitMap_coadjointRepresentation_tracePairing_sing
     ((isClosed_le continuous_const (hY 0 1)).inter
       (isClosed_le (hY 1 0) continuous_const))).isLocallyClosed
 
-/-- **The coadjoint orbit of `ν_E` in `SL(2, ℝ)` is embedded**, for `E = [[0, 1], [0, 0]]`: the
-orbit map `[g] ↦ Ad*_g ν_E` of `G ⧸ G_ν`, read in the continuous dual, is a topological
-embedding, although its image is not closed. The orbit is locally closed, and `SL(2, ℝ)` is
-σ-compact (`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`). -/
+/-- *The coadjoint orbit of $`\nu_E` in $`\operatorname{SL}(2, \mathbb{R})` is embedded*, for
+$`E = [[0, 1], [0, 0]]`: the orbit map $`[g] \mapsto \operatorname{Ad}^*_g \nu_E` of $`G / G_{\nu}`,
+read in the continuous dual, is a topological embedding, although its image is not closed. The orbit
+is locally closed, and $`\operatorname{SL}(2, \mathbb{R})` is σ-compact
+({name}`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`). -/
 theorem isEmbedding_orbitMap_coadjointRepresentation_tracePairing_single :
     IsEmbedding (LinearMap.toContinuousLinearMap ∘
       Representation.orbitMap Ad* (tracePairing (Fin 2) (single 0 1 1)) :

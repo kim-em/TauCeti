@@ -12,32 +12,39 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.Sets.Opens
 import TauCeti.Geometry.Manifold.Measure.PeakFunction
 import TauCeti.MeasureTheory.Integral.PeakFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth approximate identities on a Lie group
 
-Let `G` be a finite-dimensional real Lie group and `μ` a measure on `G` that is positive on
+Let $`G` be a finite-dimensional real Lie group and $`\mu` a measure on $`G` that is positive on
 nonempty open sets and finite on compact sets, for instance a Haar measure. For every open
-neighbourhood `U` of the identity, `smoothApproximateIdentity I μ U` is a nonnegative test function
-supported in `U` with `∫ u_U dμ = 1`. It is a smooth bump function in a chart at the identity,
-normalized by its integral (`TauCeti.exists_contMDiff_nonneg_tsupport_subset_integral_eq_one`).
+neighbourhood $`U` of the identity, {forward}`TauCeti.LieTestFunction.smoothApproximateIdentity`
+applied to I, μ and U is a nonnegative test function supported in $`U` with $`\int u_U \, d\mu = 1`.
+It is a smooth bump function in a chart at the identity, normalized by its integral
+({name}`TauCeti.exists_contMDiff_nonneg_tsupport_subset_integral_eq_one`).
 
-As `U` shrinks to the identity, `∫ u_U(y) φ(y) dμ(y) → φ 1` for every continuous `φ`. The index
-type is Mathlib's `TopologicalSpace.OpenNhdsOf 1`, ordered by inclusion, and the net runs along
-`atBot`, as for the continuous kernels `MeasureTheory.Measure.approximateIdentity`.
+As $`U` shrinks to the identity, $`\int u_U(y) \varphi(y) \, d\mu(y) \to \varphi(1)` for every
+continuous $`\varphi`. The index type is Mathlib's {lean}`TopologicalSpace.OpenNhdsOf 1`, ordered by
+inclusion, and the net runs along {name}`Filter.atBot`, as for the continuous kernels
+{name (scope := "TauCeti.MeasureTheory.Group.Convolution.Kernel")}`TauCeti.MeasureTheory.Measure.approximateIdentity`.
 
 ## Main results
 
-* `TauCeti.LieTestFunction.smoothApproximateIdentity I μ U`: the test function `u_U`.
-* `TauCeti.LieTestFunction.norm_integral_smoothApproximateIdentity_smul_sub_le`: integration
-  against `u_U` moves a continuous function by at most its oscillation on the support of `u_U`.
-* `TauCeti.LieTestFunction.tendsto_integral_smoothApproximateIdentity_smul`: integration against
-  `u_U` tends to evaluation at the identity on continuous functions.
+* {forward}`TauCeti.LieTestFunction.smoothApproximateIdentity` applied to I, μ and U: the test
+  function $`u_U`.
+* {forward}`TauCeti.LieTestFunction.norm_integral_smoothApproximateIdentity_smul_sub_le`:
+  integration against $`u_U` moves a continuous function by at most its oscillation on the support
+  of $`u_U`.
+* {forward}`TauCeti.LieTestFunction.tendsto_integral_smoothApproximateIdentity_smul`: integration
+  against $`u_U` tends to evaluation at the identity on continuous functions.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, §2.5.
-* J. R. Getz, *An introduction to automorphic representations*, §3.3.
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, §2.5.
+* J. R. Getz, _An introduction to automorphic representations_, §3.3.
 -/
 
 public section
@@ -60,7 +67,7 @@ variable [FiniteDimensional ℝ E] {G : Type*} [TopologicalSpace G] [ChartedSpac
 
 variable (I)
 
-/-- The real smooth function underlying `smoothApproximateIdentity I μ U`. -/
+/-- The real smooth function underlying {lean}`smoothApproximateIdentity I μ U`. -/
 private theorem exists_smoothApproximateIdentity (U : OpenNhdsOf (1 : G)) :
     ∃ f : G → ℝ, ContMDiff I 𝓘(ℝ) ∞ f ∧ HasCompactSupport f ∧ 0 ≤ f ∧ tsupport f ⊆ U ∧
       ∫ x, f x ∂μ = 1 :=
@@ -68,7 +75,7 @@ private theorem exists_smoothApproximateIdentity (U : OpenNhdsOf (1 : G)) :
   exists_contMDiff_nonneg_tsupport_subset_integral_eq_one I μ (U.isOpen.mem_nhds U.mem)
 
 /-- A smooth approximate identity: a nonnegative test function of integral one supported in the
-open identity neighbourhood `U`. The choices for different neighbourhoods need not be
+open identity neighbourhood {lean}`U`. The choices for different neighbourhoods need not be
 compatible. -/
 def smoothApproximateIdentity (U : OpenNhdsOf (1 : G)) : LieTestFunction I G where
   toFun x := (exists_smoothApproximateIdentity I μ U).choose x
@@ -108,7 +115,7 @@ theorem integral_smoothApproximateIdentity (U : OpenNhdsOf (1 : G)) :
     (exists_smoothApproximateIdentity I μ U).choose_spec.2.2.2.2, Complex.ofReal_one]
 
 /-- The support closures of the smooth approximate identities shrink to the identity, in the
-`Filter.smallSets` sense. -/
+{name}`Filter.smallSets` sense. -/
 theorem tendsto_tsupport_smoothApproximateIdentity :
     Tendsto (fun U ↦ tsupport (smoothApproximateIdentity I μ U)) atBot (𝓝 (1 : G)).smallSets := by
   refine tendsto_smallSets_iff.2 fun S hS ↦ ?_
@@ -116,9 +123,9 @@ theorem tendsto_tsupport_smoothApproximateIdentity :
   filter_upwards [eventually_le_atBot V] with U hU
   exact (tsupport_smoothApproximateIdentity_subset I μ U).trans fun _ hx ↦ hV (hU hx)
 
-/-- **The approximate-identity estimate.** If a continuous function `φ` with values in a complex
-Banach space stays within `ε` of `y` on the support of `u_U`, then `∫ u_U(x) • φ(x) dμ(x)` is
-within `ε` of `y`. -/
+/-- *The approximate-identity estimate.* If a continuous function {lean}`φ` with values in a complex
+Banach space stays within {lean}`ε` of {lean}`y` on the support of $`u_U`, then
+$`\int u_U(x) \bullet \varphi(x) \, d\mu(x)` is within {lean}`ε` of {lean}`y`. -/
 theorem norm_integral_smoothApproximateIdentity_smul_sub_le {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] (U : OpenNhdsOf (1 : G)) {φ : G → F} (hφ : Continuous φ)
     {y : F} {ε : ℝ} (hφU : ∀ x ∈ tsupport (smoothApproximateIdentity I μ U), ‖φ x - y‖ ≤ ε) :
@@ -136,9 +143,9 @@ theorem norm_integral_smoothApproximateIdentity_smul_sub_le {F : Type*} [NormedA
   exact CompactlySupportedContinuousMap.norm_integral_smul_sub_le hf0 hf1 hφ fun x hx ↦
     hφU x (hsupp ▸ hx)
 
-/-- **Smooth approximate identities.** For a continuous function `φ` with values in a complex
-Banach space, `∫ u_U(y) • φ(y) dμ(y)` tends to `φ 1` as the identity neighbourhood `U`
-shrinks. -/
+/-- *Smooth approximate identities.* For a continuous function {lean}`φ` with values in a complex
+Banach space, $`\int u_U(y) \bullet \varphi(y) \, d\mu(y)` tends to {lean}`φ 1` as the identity
+neighbourhood {lean}`U` shrinks. -/
 theorem tendsto_integral_smoothApproximateIdentity_smul {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] {φ : G → F} (hφ : Continuous φ) :
     Tendsto (fun U ↦ ∫ x, smoothApproximateIdentity I μ U x • φ x ∂μ) atBot (𝓝 (φ 1)) := by

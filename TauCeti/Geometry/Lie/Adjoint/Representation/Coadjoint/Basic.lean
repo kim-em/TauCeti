@@ -14,47 +14,57 @@ import TauCeti.Geometry.Lie.Adjoint.Smooth
 import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.RepresentationTheory.Compact.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint and coadjoint representations on the tangent Lie algebra
 
-The tangent-space adjoint maps `Ad_g = d(conj_g)_1` of a Lie group `G` form a representation of
-`G` on its tangent Lie algebra `𝔤 = GroupLieAlgebra I G`
-(`TauCeti.Lie.adjointRepresentation`). Its dual is the **coadjoint representation** of `G` on
-`𝔤* = Module.Dual 𝕜 𝔤` (`TauCeti.Lie.coadjointRepresentation`),
+The tangent-space adjoint maps $`\operatorname{Ad}_g = d(\operatorname{conj}_g)_1` of a Lie group
+$`G` form a representation of $`G` on its tangent Lie algebra $`\mathfrak{g}`, the type
+{name}`GroupLieAlgebra` of $`I` and $`G` ({forward}`TauCeti.Lie.adjointRepresentation`). Its dual is
+the *coadjoint representation* of $`G` on $`\mathfrak{g}^*`, the dual {name}`Module.Dual` of
+$`\mathfrak{g}` over $`\Bbbk` ({forward}`TauCeti.Lie.coadjointRepresentation`),
 
-`Ad*_g ν = ν ∘ Ad_{g⁻¹}`,
+$`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}`,
 
-built with Mathlib's `Representation.dual`. The coadjoint action is the action against which
+built with Mathlib's {name}`Representation.dual`. The coadjoint action is the action against which
 moment maps of Hamiltonian group actions are equivariant.
 
 ## Main definitions
 
-* `TauCeti.Lie.adjointRepresentation`: the representation `g ↦ Ad_g` of `G` on `𝔤`.
-* `TauCeti.Lie.coadjointRepresentation`: the representation `g ↦ Ad*_g` of `G` on `𝔤*`.
+* {forward}`TauCeti.Lie.adjointRepresentation`: the representation $`g \mapsto \operatorname{Ad}_g`
+  of $`G` on $`\mathfrak{g}`.
+* {forward}`TauCeti.Lie.coadjointRepresentation`: the representation
+  $`g \mapsto \operatorname{Ad}^*_g` of $`G` on $`\mathfrak{g}^*`.
 
 ## Main results
 
-* `TauCeti.Lie.coadjointRepresentation_eq_one`, `TauCeti.Lie.isTrivial_coadjointRepresentation`:
-  the coadjoint action of a commutative Lie group is trivial.
-* `TauCeti.Lie.coadjointRepresentation_apply_comp_tangentAd`: the translate `Ad*_g ν` pulls back
-  along the adjoint automorphism `Ad_g` to `ν`.
-* `TauCeti.Lie.continuous_adjointRepresentation_apply`: for a smooth real Lie group, the adjoint
-  action `(g, X) ↦ Ad_g X` on `𝔤` is jointly continuous.
-* `TauCeti.Lie.contMDiff_coadjointRepresentation_apply`: for a smooth real Lie group with
-  finite-dimensional model, each component `g ↦ (Ad*_g ν) ξ` of the coadjoint action is smooth.
-* `TauCeti.Lie.mvfderiv_coadjointRepresentation_apply_one`: the derivative at the identity of
-  `g ↦ (Ad*_g ν) ξ` in the direction `η` is `ν ⁅ξ, η⁆`.
-* `TauCeti.Lie.isSemisimpleRepresentation_adjointRepresentation_comp_subtype`: the adjoint
+* {forward}`TauCeti.Lie.coadjointRepresentation_eq_one`,
+  {forward}`TauCeti.Lie.isTrivial_coadjointRepresentation`: the coadjoint action of a commutative
+  Lie group is trivial.
+* {forward}`TauCeti.Lie.coadjointRepresentation_apply_comp_tangentAd`: the translate
+  $`\operatorname{Ad}^*_g \nu` pulls back along the adjoint automorphism $`\operatorname{Ad}_g` to
+  $`\nu`.
+* {forward}`TauCeti.Lie.continuous_adjointRepresentation_apply`: for a smooth real Lie group, the
+  adjoint action $`(g, X) \mapsto \operatorname{Ad}_g X` on $`\mathfrak{g}` is jointly continuous.
+* {forward}`TauCeti.Lie.contMDiff_coadjointRepresentation_apply`: for a smooth real Lie group with
+  finite-dimensional model, each component $`g \mapsto (\operatorname{Ad}^*_g \nu)(\xi)` of the
+  coadjoint action is smooth.
+* {forward}`TauCeti.Lie.mvfderiv_coadjointRepresentation_apply_one`: the derivative at the identity
+  of $`g \mapsto (\operatorname{Ad}^*_g \nu)(\xi)` in the direction $`\eta` is $`\nu([\xi, \eta])`.
+* {forward}`TauCeti.Lie.isSemisimpleRepresentation_adjointRepresentation_comp_subtype`: the adjoint
   representation of a compact subgroup is semisimple.
-* `TauCeti.Lie.coadjointRepresentation_apply_mem_dualAnnihilator`,
-  `TauCeti.Lie.eq_zero_of_forall_coadjointRepresentation_apply_lie_eq_zero`: if `Ad_g` and
-  `Ad_{g⁻¹}` preserve a subspace `S`, then `Ad*_g` preserves the annihilator `S°` and the
-  nondegeneracy on `S` of Kirillov forms.
+* {forward}`TauCeti.Lie.coadjointRepresentation_apply_mem_dualAnnihilator`,
+  {forward}`TauCeti.Lie.eq_zero_of_forall_coadjointRepresentation_apply_lie_eq_zero`: if
+  $`\operatorname{Ad}_g` and $`\operatorname{Ad}_{g^{-1}}` preserve a subspace $`S`, then
+  $`\operatorname{Ad}^*_g` preserves the annihilator $`S^\circ` and the nondegeneracy on $`S` of
+  Kirillov forms.
 
 ## References
 
-* Jerrold Marsden and Tudor Ratiu, *Introduction to Mechanics and Symmetry*, second edition,
+* Jerrold Marsden and Tudor Ratiu, _Introduction to Mechanics and Symmetry_, second edition,
   §9.3 (the adjoint and coadjoint actions).
 -/
 
@@ -72,8 +82,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I 1 G]
 
 variable (𝕜 I G) in
-/-- The **adjoint representation** of a Lie group `G` on its tangent Lie algebra: `g` acts by the
-differential `Ad_g` of conjugation by `g` at the identity. -/
+/-- The *adjoint representation* of a Lie group {lean}`G` on its tangent Lie algebra: $`g` acts by
+the differential $`\operatorname{Ad}_g` of conjugation by $`g` at the identity. -/
 def adjointRepresentation : Representation 𝕜 G (GroupLieAlgebra I G) where
   toFun g := adjointContinuousLinearMap (I := I) g
   map_one' := by
@@ -89,8 +99,8 @@ theorem adjointRepresentation_apply (g : G) (X : GroupLieAlgebra I G) :
   (rfl)
 
 variable (𝕜 I G) in
-/-- The **coadjoint representation** of a Lie group `G` on the dual `𝔤*` of its tangent Lie
-algebra: `Ad*_g ν = ν ∘ Ad_{g⁻¹}`. -/
+/-- The *coadjoint representation* of a Lie group {lean}`G` on the dual $`\mathfrak{g}^*` of its
+tangent Lie algebra: $`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}`. -/
 def coadjointRepresentation : Representation 𝕜 G (Module.Dual 𝕜 (GroupLieAlgebra I G)) :=
   (adjointRepresentation 𝕜 I G).dual
 
@@ -105,8 +115,8 @@ theorem coadjointRepresentation_apply (g : G) (ν : Module.Dual 𝕜 (GroupLieAl
     coadjointRepresentation 𝕜 I G g ν X = ν (adjointContinuousLinearMap (I := I) g⁻¹ X) :=
   (rfl)
 
-/-- **The coadjoint action of a commutative Lie group is trivial**, since its adjoint action is
-(`TauCeti.Lie.adjointContinuousLinearMap_eq_id`). -/
+/-- *The coadjoint action of a commutative Lie group is trivial*, since its adjoint action is
+({name}`TauCeti.Lie.adjointContinuousLinearMap_eq_id`). -/
 @[simp]
 theorem coadjointRepresentation_eq_one [IsMulCommutative G] (g : G) :
     coadjointRepresentation 𝕜 I G g = 1 := by
@@ -120,9 +130,10 @@ instance isTrivial_coadjointRepresentation [IsMulCommutative G] :
   out g := coadjointRepresentation_eq_one g
 
 omit [LieGroup I 1 G] in
-/-- A linear form on the Lie algebra `𝔤`, read as a continuous linear form on the model space `E`,
-takes the same values. `LinearMap.coe_toContinuousLinearMap'` does not fire on this form, since
-`Module.Dual 𝕜 (GroupLieAlgebra I G)` is not syntactically `E →ₗ[𝕜] 𝕜`. -/
+/-- A linear form on the Lie algebra $`\mathfrak{g}`, read as a continuous linear form on the model
+space {lean}`E`, takes the same values. {name}`LinearMap.coe_toContinuousLinearMap'` does not fire
+on this form, since {lean}`Module.Dual 𝕜 (GroupLieAlgebra I G)` is not syntactically
+{lean}`E →ₗ[𝕜] 𝕜`. -/
 @[simp]
 theorem toContinuousLinearMap_dual_apply [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
     (φ : Module.Dual 𝕜 (GroupLieAlgebra I G)) (Z : GroupLieAlgebra I G) :
@@ -133,8 +144,8 @@ section TangentAd
 
 variable [CompleteSpace E] [LieGroup I (minSmoothness 𝕜 3) G]
 
-/-- The translate `Ad*_g ν = ν ∘ Ad_{g⁻¹}` pulls back along the adjoint automorphism `Ad_g` to
-`ν`. -/
+/-- The translate $`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}` pulls back
+along the adjoint automorphism $`\operatorname{Ad}_g` to {lean}`ν`. -/
 @[simp]
 theorem coadjointRepresentation_apply_comp_tangentAd (g : G)
     (ν : Module.Dual 𝕜 (GroupLieAlgebra I G)) :
@@ -157,16 +168,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
 
 omit [FiniteDimensional ℝ E] in
-/-- **The adjoint action on the tangent Lie algebra is jointly continuous.** For a smooth real Lie
-group, `(g, X) ↦ Ad_g X` is continuous on `G × 𝔤`. -/
+/-- *The adjoint action on the tangent Lie algebra is jointly continuous.* For a smooth real Lie
+group, $`(g, X) \mapsto \operatorname{Ad}_g X` is continuous on $`G \times \mathfrak{g}`. -/
 theorem continuous_adjointRepresentation_apply :
     Continuous fun p : G × GroupLieAlgebra I G ↦ adjointRepresentation ℝ I G p.1 p.2 := by
   simp only [adjointRepresentation_apply]
   exact ((contMDiff_adjointContinuousLinearMap (I := I) (G := G)).continuous.comp
     continuous_fst).clm_apply continuous_snd
 
-/-- Each component `g ↦ (Ad*_g ν) ξ = ν (Ad_{g⁻¹} ξ)` of the coadjoint action of a smooth real Lie
-group with finite-dimensional model is smooth. -/
+/-- Each component
+$`g \mapsto (\operatorname{Ad}^*_g \nu)(\xi) = \nu(\operatorname{Ad}_{g^{-1}} \xi)` of the coadjoint
+action of a smooth real Lie group with finite-dimensional model is smooth. -/
 theorem contMDiff_coadjointRepresentation_apply (ν : Module.Dual ℝ (GroupLieAlgebra I G))
     (ξ : GroupLieAlgebra I G) :
     ContMDiff I 𝓘(ℝ) ∞ fun g : G ↦ coadjointRepresentation ℝ I G g ν ξ := by
@@ -181,8 +193,9 @@ theorem contMDiff_coadjointRepresentation_apply (ν : Module.Dual ℝ (GroupLieA
   -- module structure of `GroupLieAlgebra I G` and once through that of `E`, which are the same.
   rfl
 
-/-- The derivative at the identity of the component `g ↦ (Ad*_g ν) ξ = ν (Ad_{g⁻¹} ξ)` of the
-coadjoint action, in the direction `η`, is `ν ⁅ξ, η⁆`. -/
+/-- The derivative at the identity of the component
+$`g \mapsto (\operatorname{Ad}^*_g \nu)(\xi) = \nu(\operatorname{Ad}_{g^{-1}} \xi)` of the coadjoint
+action, in the direction {lean}`η`, is {lean}`ν ⁅ξ, η⁆`. -/
 theorem mvfderiv_coadjointRepresentation_apply_one (ν : Module.Dual ℝ (GroupLieAlgebra I G))
     (ξ η : GroupLieAlgebra I G) :
     mvfderiv I (fun g : G ↦ coadjointRepresentation ℝ I G g ν ξ) 1 η = ν ⁅ξ, η⁆ := by
@@ -210,9 +223,9 @@ theorem mvfderiv_coadjointRepresentation_apply_one (ν : Module.Dual ℝ (GroupL
   rw [← lie_skew, ← neg_lie]
   exact hcomp
 
-/-- **The adjoint representation of a compact subgroup is semisimple.** The adjoint action of a
-compact subgroup `K` of a smooth real Lie group with finite-dimensional model is continuous, hence
-completely reducible (`Representation.isSemisimpleRepresentation_of_continuous`). -/
+/-- *The adjoint representation of a compact subgroup is semisimple.* The adjoint action of a
+compact subgroup {lean}`K` of a smooth real Lie group with finite-dimensional model is continuous,
+hence completely reducible ({name}`Representation.isSemisimpleRepresentation_of_continuous`). -/
 theorem isSemisimpleRepresentation_adjointRepresentation_comp_subtype {K : Subgroup G}
     (hK : IsCompact (K : Set G)) :
     Representation.IsSemisimpleRepresentation ((adjointRepresentation ℝ I G).comp K.subtype) := by
@@ -227,8 +240,9 @@ theorem isSemisimpleRepresentation_adjointRepresentation_comp_subtype {K : Subgr
 /-! ### Subspaces preserved by the adjoint action -/
 
 omit [FiniteDimensional ℝ E] in
-/-- If `Ad_{g⁻¹}` maps `S` into itself, then the coadjoint action `Ad*_g ν = ν ∘ Ad_{g⁻¹}` maps the
-annihilator `S°` into itself. -/
+/-- If $`\operatorname{Ad}_{g^{-1}}` maps {lean}`S` into itself, then the coadjoint action
+$`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}` maps the annihilator $`S^\circ`
+into itself. -/
 theorem coadjointRepresentation_apply_mem_dualAnnihilator {S : Submodule ℝ (GroupLieAlgebra I G)}
     {g : G} (hg : ∀ Z ∈ S, adjointContinuousLinearMap (I := I) g⁻¹ Z ∈ S)
     {ν : Module.Dual ℝ (GroupLieAlgebra I G)} (hν : ν ∈ S.dualAnnihilator) :
@@ -238,9 +252,11 @@ theorem coadjointRepresentation_apply_mem_dualAnnihilator {S : Submodule ℝ (Gr
   rw [coadjointRepresentation_apply]
   exact hν _ (hg Z hZ)
 
-/-- **The coadjoint action preserves nondegenerate Kirillov forms.** If `Ad_g` and `Ad_{g⁻¹}` map
-`S` into itself and the Kirillov form `(Z, Z') ↦ ν ⁅Z, Z'⁆` is nondegenerate on `S`, then so is
-the Kirillov form of `Ad*_g ν`: `Ad_{g⁻¹}` is a Lie algebra automorphism mapping `S` onto `S`. -/
+/-- *The coadjoint action preserves nondegenerate Kirillov forms.* If $`\operatorname{Ad}_g` and
+$`\operatorname{Ad}_{g^{-1}}` map {lean}`S` into itself and the Kirillov form
+$`(Z, Z') \mapsto \nu([Z, Z'])` is nondegenerate on {lean}`S`, then so is the Kirillov form of
+$`\operatorname{Ad}^*_g \nu`: $`\operatorname{Ad}_{g^{-1}}` is a Lie algebra automorphism mapping
+{lean}`S` onto {lean}`S`. -/
 theorem eq_zero_of_forall_coadjointRepresentation_apply_lie_eq_zero
     {S : Submodule ℝ (GroupLieAlgebra I G)} {g : G}
     (hg : ∀ Z ∈ S, adjointContinuousLinearMap (I := I) g Z ∈ S)

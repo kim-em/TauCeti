@@ -10,49 +10,54 @@ public import TauCeti.Geometry.Lie.Exponential.Matrix.Symplectic
 public import TauCeti.Geometry.Lie.Subgroup.Embedded
 public import TauCeti.Geometry.Lie.Subgroup.Units
 public import TauCeti.Topology.Algebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the symplectic group, and its exponential
 
-The symplectic group sits inside the general linear group as `TauCeti.GLSymplectic`, a subgroup of
-`GL (l ⊕ l) 𝕜 = (Matrix (l ⊕ l) (l ⊕ l) 𝕜)ˣ`, which over `𝕜 = ℝ` or `ℂ` (any `RCLike` field) is a
-real Lie group. This file computes the Lie algebra that `TauCeti.Lie.lieSubalgebraOfSubgroup`
-assigns to it: in the canonical matrix coordinates of the general linear Lie algebra it is
-Mathlib's symplectic Lie algebra `LieAlgebra.Symplectic.sp l 𝕜`, the matrices that are
-skew-adjoint for the canonical skew-symmetric matrix `J`. Over `ℝ` this is the Lie algebra of the
-real symplectic group `Sp(2n, ℝ)`; over `ℂ` it is the complex symplectic Lie algebra, viewed as a
-real Lie algebra.
+The symplectic group sits inside the general linear group as {name}`TauCeti.GLSymplectic`, a
+subgroup of
+$`\operatorname{GL}(l \oplus l, \mathbb{k}) = \operatorname{Matrix}(l \oplus l, l \oplus l, \mathbb{k})^\times`,
+which over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field) is a real Lie
+group. This file computes the Lie algebra that {name}`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns
+to it: in the canonical matrix coordinates of the general linear Lie algebra it is Mathlib's
+symplectic Lie algebra {name}`LieAlgebra.Symplectic.sp` for $`l` and 𝕜, the matrices that are
+skew-adjoint for the canonical skew-symmetric matrix $`J`. Over $`\mathbb{R}` this is the Lie
+algebra of the real symplectic group $`\operatorname{Sp}(2n, \mathbb{R})`; over $`\mathbb{C}` it is
+the complex symplectic Lie algebra, viewed as a real Lie algebra.
 
 Two inputs meet here: the matrix-level characterization of the exponential lines that stay inside
-the symplectic group, `Matrix.forall_exp_smul_mem_symplecticGroup_iff_mem_sp`, and the
+the symplectic group, {name}`Matrix.forall_exp_smul_mem_symplecticGroup_iff_mem_sp`, and the
 algebra-coordinate form of the Lie algebra of a closed subgroup of units,
-`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`, whose closedness
-hypothesis is supplied by `TauCeti.isClosed_GLSymplectic`.
+{name}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`, whose closedness
+hypothesis is supplied by {name}`TauCeti.isClosed_GLSymplectic`.
 
-The exponential of an element `X` of `sp l 𝕜` is symplectic, so it is an element
-`TauCeti.GLSymplectic.expOfMemSp X` of the symplectic subgroup, and its one-parameter subgroup
-`t ↦ exp (t X)` restricts to a path of symplectic matrices.
+The exponential of an element $`X` of $`sp l \mathbb{k}` is symplectic, so it is an element
+{forward_lean (ns := TauCeti.GLSymplectic)}`expOfMemSp X` of the symplectic subgroup, and its
+one-parameter subgroup $`t \mapsto \exp(t X)` restricts to a path of symplectic matrices.
 
 ## Main definitions
 
-* `TauCeti.GLSymplectic.expOfMemSp`: the exponential of an element of the symplectic Lie algebra,
-  as a symplectic matrix.
-* `TauCeti.GLSymplectic.expPath`: the path `t ↦ exp (t X)`, `t ∈ [0, 1]`, of symplectic matrices
-  from the identity to `exp X`.
+* {forward}`TauCeti.GLSymplectic.expOfMemSp`: the exponential of an element of the symplectic Lie
+  algebra, as a symplectic matrix.
+* {forward}`TauCeti.GLSymplectic.expPath`: the path $`t \mapsto \exp(t X)`, $`t \in [0, 1]`, of
+  symplectic matrices from the identity to $`\exp X`.
 
 ## Main results
 
-* `TauCeti.Lie.forall_lieExp_mem_GLSymplectic_iff_mem_sp`: in canonical matrix coordinates, the
-  abstract exponential line of `A` stays inside the symplectic subgroup exactly when `A` is
-  skew-adjoint for `J`.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sp`: **the Lie
-  algebra of the symplectic group is `sp`.**
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_mem_sp_of_mem_lieSubalgebraOfSubgroup`: the same statement
-  read from an element of the Lie algebra of the symplectic group.
-* `TauCeti.Lie.isEmbeddedLieSubgroup_GLSymplectic`: the symplectic group is an embedded Lie
+* {forward}`TauCeti.Lie.forall_lieExp_mem_GLSymplectic_iff_mem_sp`: in canonical matrix coordinates,
+  the abstract exponential line of $`A` stays inside the symplectic subgroup exactly when $`A` is
+  skew-adjoint for $`J`.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sp`: *the
+  Lie algebra of the symplectic group is {name (full := LieAlgebra.Symplectic.sp)}`sp`.*
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_mem_sp_of_mem_lieSubalgebraOfSubgroup`: the same
+  statement read from an element of the Lie algebra of the symplectic group.
+* {forward}`TauCeti.Lie.isEmbeddedLieSubgroup_GLSymplectic`: the symplectic group is an embedded Lie
   subgroup of the general linear group, so a Lie group in its own right.
-* `TauCeti.GLSymplectic.continuous_expOfMemSp`: the exponential of a continuous family of
-  elements of `sp` is continuous in the symplectic group.
+* {forward}`TauCeti.GLSymplectic.continuous_expOfMemSp`: the exponential of a continuous family of
+  elements of {name (full := LieAlgebra.Symplectic.sp)}`sp` is continuous in the symplectic group.
 -/
 
 public section
@@ -87,9 +92,10 @@ theorem forall_lieExp_mem_GLSymplectic_iff_mem_sp (A : Matrix (l ⊕ l) (l ⊕ l
   -- units still has to be unfolded.
   exact Iff.rfl
 
-/-- **The Lie algebra of the symplectic group is `sp`.** A matrix belongs to Mathlib's
-symplectic Lie algebra exactly when its inverse image under the canonical units Lie equivalence
-belongs to the Lie subalgebra of the symplectic subgroup of the general linear group. -/
+/-- *The Lie algebra of the symplectic group is {name (full := LieAlgebra.Symplectic.sp)}`sp`.* A
+matrix belongs to Mathlib's symplectic Lie algebra exactly when its inverse image under the
+canonical units Lie equivalence belongs to the Lie subalgebra of the symplectic subgroup of the
+general linear group. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sp
@@ -104,7 +110,8 @@ theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sp
   -- units still has to be unfolded.
   exact Iff.rfl
 
-/-- The matrix coordinates of an element of the Lie algebra of the symplectic group lie in `sp`. -/
+/-- The matrix coordinates of an element of the Lie algebra of the symplectic group lie in
+{name (full := LieAlgebra.Symplectic.sp)}`sp`. -/
 theorem unitsLieAlgebraLieEquiv_mem_sp_of_mem_lieSubalgebraOfSubgroup
     {X : LeftInvariantDerivation 𝓘(ℝ, Matrix (l ⊕ l) (l ⊕ l) 𝕜) (Matrix (l ⊕ l) (l ⊕ l) 𝕜)ˣ}
     (hX : X ∈ lieSubalgebraOfSubgroup (GLSymplectic l 𝕜 : Subgroup (Matrix (l ⊕ l) (l ⊕ l) 𝕜)ˣ)) :
@@ -112,9 +119,9 @@ theorem unitsLieAlgebraLieEquiv_mem_sp_of_mem_lieSubalgebraOfSubgroup
   rwa [← unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff_mem_sp,
     LieEquiv.symm_apply_apply]
 
-/-- **The symplectic group is an embedded Lie subgroup of the general linear group.** Being a
+/-- *The symplectic group is an embedded Lie subgroup of the general linear group.* Being a
 closed subgroup of the Lie group of units, the closed-subgroup theorem makes it a Lie group for its
-subspace topology. Over `𝕜 = ℝ` this is `Sp(2n, ℝ)`. -/
+subspace topology. Over $`\mathbb{k} = \mathbb{R}` this is $`\operatorname{Sp}(2n, \mathbb{R})`. -/
 theorem isEmbeddedLieSubgroup_GLSymplectic :
     IsEmbeddedLieSubgroup (I := 𝓘(ℝ, Matrix (l ⊕ l) (l ⊕ l) 𝕜))
       (GLSymplectic l 𝕜 : Subgroup (Matrix (l ⊕ l) (l ⊕ l) 𝕜)ˣ) :=
@@ -153,8 +160,10 @@ theorem continuous_expOfMemSp {α : Type*} [TopologicalSpace α] {f : α → Mat
     Continuous fun a ↦ expOfMemSp (f a) (hfX a) :=
   (continuous_expUnit.comp hf).subtype_mk _
 
-/-- The one-parameter subgroup `t ↦ exp (t X)`, `t ∈ [0, 1]`, generated by an element `X` of the
-symplectic Lie algebra, as a path of symplectic matrices from the identity to `exp X`. -/
+/-- The one-parameter subgroup $`t \mapsto \exp(t X)`, $`t \in [0, 1]`, generated by an element
+{lean}`X` of the symplectic Lie algebra, as a path of symplectic matrices from the identity to
+{lean}`exp X`.
+-/
 def expPath (X : Matrix (l ⊕ l) (l ⊕ l) 𝕜) (hX : X ∈ LieAlgebra.Symplectic.sp l 𝕜) :
     Path (1 : GLSymplectic l 𝕜) (expOfMemSp X hX) where
   toFun t := expOfMemSp ((t : ℝ) • X) ((LieAlgebra.Symplectic.sp l 𝕜).toSubmodule.smul_of_tower_mem

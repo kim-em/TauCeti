@@ -14,41 +14,47 @@ import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Topology.Algebra.Group.Subgroup
 import Mathlib.Topology.Algebra.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of a maximal torus is finite
 
-For a maximal torus `T` of a compact finite-dimensional real Lie group `G`, the Weyl group
-`N(T) / T` is finite. The proof has three steps.
+For a maximal torus $`T` of a compact finite-dimensional real Lie group $`G`, the Weyl group
+$`N(T) / T` is finite. The proof has three steps.
 
-* **The integral lattice spans.** The elements `X ∈ Lie(T)` with `lieExp X = 1` span `Lie(T)`:
-  through the closed-subgroup theorem `T` is itself a compact commutative Lie group with Lie
-  algebra `Lie(T)`, whose exponential kernel is a lattice of full rank.
-* **The normalizer has the Lie algebra of the centralizer.** For `X` in the Lie algebra of the
-  normalizer of a torus `T`, the operators `Ad (lieExp (s • X))` preserve the integral lattice of
-  `Lie(T)`, which is discrete, and depend continuously on `s`; so they fix the lattice pointwise,
-  hence fix `Lie(T)`, and the one-parameter subgroup of `X` centralizes `T`. For a maximal torus
-  of a compact group the centralizer has the Lie algebra of `T`.
-* **Openness.** A closed subgroup `T ≤ K` with `Lie(K) ≤ Lie(T)` is open in `K`, because near the
-  identity `K` is the exponential image of its Lie algebra. So `T` is open in its normalizer,
-  which is compact; the quotient of a compact group by an open subgroup is finite.
+* *The integral lattice spans.* The elements $`X \in \operatorname{Lie}(T)` with
+  $`\operatorname{lieExp}(X) = 1` span $`\operatorname{Lie}(T)`: through the closed-subgroup theorem
+  $`T` is itself a compact commutative Lie group with Lie algebra $`\operatorname{Lie}(T)`, whose
+  exponential kernel is a lattice of full rank.
+* *The normalizer has the Lie algebra of the centralizer.* For $`X` in the Lie algebra of the
+  normalizer of a torus $`T`, the operators $`\operatorname{Ad}(\operatorname{lieExp}(s \cdot X))`
+  preserve the integral lattice of $`\operatorname{Lie}(T)`, which is discrete, and depend
+  continuously on $`s`; so they fix the lattice pointwise, hence fix $`\operatorname{Lie}(T)`, and
+  the one-parameter subgroup of $`X` centralizes $`T`. For a maximal torus of a compact group the
+  centralizer has the Lie algebra of $`T`.
+* *Openness.* A closed subgroup $`T \le K` with $`\operatorname{Lie}(K) \le \operatorname{Lie}(T)`
+  is open in $`K`, because near the identity $`K` is the exponential image of its Lie algebra. So
+  $`T` is open in its normalizer, which is compact; the quotient of a compact group by an open
+  subgroup is finite.
 
 ## Main results
 
-* `TauCeti.Lie.IsTorus.span_setOf_lieExp_eq_one`: the integral lattice of a torus spans its Lie
-  algebra.
-* `TauCeti.Lie.IsTorus.lieSubalgebraOfSubgroup_normalizer`: the normalizer and the centralizer of
-  a torus have the same Lie algebra.
-* `TauCeti.Lie.IsMaximalTorus.lieSubalgebraOfSubgroup_normalizer`: the normalizer of a maximal
-  torus of a compact Lie group has the Lie algebra of the torus.
-* `TauCeti.Lie.IsMaximalTorus.finite_normalizerQuotient`: **the Weyl group of a maximal torus of a
-  compact Lie group is finite.**
+* {forward}`TauCeti.Lie.IsTorus.span_setOf_lieExp_eq_one`: the integral lattice of a torus spans its
+  Lie algebra.
+* {forward}`TauCeti.Lie.IsTorus.lieSubalgebraOfSubgroup_normalizer`: the normalizer and the
+  centralizer of a torus have the same Lie algebra.
+* {forward}`TauCeti.Lie.IsMaximalTorus.lieSubalgebraOfSubgroup_normalizer`: the normalizer of a
+  maximal torus of a compact Lie group has the Lie algebra of the torus.
+* {forward}`TauCeti.Lie.IsMaximalTorus.finite_normalizerQuotient`: *the Weyl group of a maximal
+  torus of a compact Lie group is finite.*
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, § 1 (Maximal Tori).
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
 -/
 
 public section
@@ -68,8 +74,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **The integral lattice of a torus spans its Lie algebra**: the elements `X ∈ Lie(T)` with
-`lieExp X = 1` span `Lie(T)`. -/
+/-- *The integral lattice of a torus spans its Lie algebra*: the elements
+$`X \in \operatorname{Lie}(T)` with $`\operatorname{lieExp}(X) = 1` span $`\operatorname{Lie}(T)`.
+-/
 theorem IsTorus.span_setOf_lieExp_eq_one {T : Subgroup G} (hT : IsTorus T) :
     Submodule.span ℝ {X | X ∈ lieSubalgebraOfSubgroup (I := I) T ∧ lieExp (I := I) X = 1} =
       (lieSubalgebraOfSubgroup (I := I) T).toSubmodule := by
@@ -94,8 +101,9 @@ theorem IsTorus.span_setOf_lieExp_eq_one {T : Subgroup G} (hT : IsTorus T) :
   rw [LieHom.coe_toLinearMap, d.lieMapSubtypeVal_apply]
   exact hexp.symm
 
-/-- For `X` in the Lie algebra of the normalizer of a torus `T`, each `Ad (lieExp (s • X))` fixes
-the integral lattice of `Lie(T)`. -/
+/-- For {lean}`X` in the Lie algebra of the normalizer of a torus {lean}`T`, each
+$`\operatorname{Ad}(\operatorname{lieExp}(s \cdot X))` fixes the integral lattice of
+$`\operatorname{Lie}(T)`. -/
 private theorem IsTorus.Ad_lieExp_smul_apply_eq_self_of_lieExp_eq_one {T : Subgroup G}
     (hT : IsTorus T) {X : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) (Subgroup.normalizer (T : Set G)))
@@ -133,8 +141,8 @@ private theorem IsTorus.Ad_lieExp_smul_apply_eq_self_of_lieExp_eq_one {T : Subgr
   have hs := hloc.apply_eq_of_preconnectedSpace s 0
   rwa [h0] at hs
 
-/-- For `X` in the Lie algebra of the normalizer of a torus `T`, each `Ad (lieExp (s • X))` fixes
-`Lie(T)` pointwise. -/
+/-- For {lean}`X` in the Lie algebra of the normalizer of a torus {lean}`T`, each
+$`\operatorname{Ad}(\operatorname{lieExp}(s \cdot X))` fixes $`\operatorname{Lie}(T)` pointwise. -/
 private theorem IsTorus.Ad_lieExp_smul_apply_eq_self {T : Subgroup G} (hT : IsTorus T)
     {X : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) (Subgroup.normalizer (T : Set G)))
@@ -149,7 +157,7 @@ private theorem IsTorus.Ad_lieExp_smul_apply_eq_self {T : Subgroup G} (hT : IsTo
   | add Z W _ _ hZ hW => rw [map_add, hZ, hW]
   | smul c Z _ hZ => rw [map_smul, hZ]
 
-/-- A one-parameter subgroup in the normalizer of a torus `T` centralizes `T`. -/
+/-- A one-parameter subgroup in the normalizer of a torus {lean}`T` centralizes {lean}`T`. -/
 private theorem IsTorus.lieExp_smul_mem_centralizer {T : Subgroup G} (hT : IsTorus T)
     {X : LeftInvariantDerivation I G}
     (hX : X ∈ lieSubalgebraOfSubgroup (I := I) (Subgroup.normalizer (T : Set G))) (s : ℝ) :
@@ -157,7 +165,7 @@ private theorem IsTorus.lieExp_smul_mem_centralizer {T : Subgroup G} (hT : IsTor
   exact (mem_centralizer_iff_forall_Ad_apply_eq_self hT.isClosed
     hT.isConnected.isPreconnected _).mpr fun _ hY => hT.Ad_lieExp_smul_apply_eq_self hX hY s
 
-/-- **The normalizer and the centralizer of a torus have the same Lie algebra.** -/
+/-- *The normalizer and the centralizer of a torus have the same Lie algebra.* -/
 theorem IsTorus.lieSubalgebraOfSubgroup_normalizer {T : Subgroup G} (hT : IsTorus T) :
     lieSubalgebraOfSubgroup (I := I) (Subgroup.normalizer (T : Set G)) =
       lieSubalgebraOfSubgroup (I := I) (Subgroup.centralizer (T : Set G)) :=
@@ -168,8 +176,8 @@ theorem IsTorus.lieSubalgebraOfSubgroup_normalizer {T : Subgroup G} (hT : IsToru
 
 variable [CompactSpace G]
 
-/-- **The normalizer of a maximal torus of a compact Lie group has the Lie algebra of the
-torus.** -/
+/-- *The normalizer of a maximal torus of a compact Lie group has the Lie algebra of the
+torus.* -/
 theorem IsMaximalTorus.lieSubalgebraOfSubgroup_normalizer {T : Subgroup G}
     (hT : IsMaximalTorus T) :
     lieSubalgebraOfSubgroup (I := I) (Subgroup.normalizer (T : Set G)) =
@@ -181,7 +189,7 @@ section Finite
 variable (I)
 include I
 
-/-- **A maximal torus of a compact Lie group is open in its normalizer.** -/
+/-- *A maximal torus of a compact Lie group is open in its normalizer.* -/
 theorem IsMaximalTorus.isOpen_subgroupOf_normalizer {T : Subgroup G} (hT : IsMaximalTorus T) :
     IsOpen (T.subgroupOf (Subgroup.normalizer (T : Set G)) :
       Set (Subgroup.normalizer (T : Set G))) :=
@@ -190,7 +198,7 @@ theorem IsMaximalTorus.isOpen_subgroupOf_normalizer {T : Subgroup G} (hT : IsMax
     (Subgroup.isClosed_normalizer hT.isTorus.isClosed)
     (hT.lieSubalgebraOfSubgroup_normalizer (I := I)).le
 
-/-- **The Weyl group of a maximal torus of a compact Lie group is finite.** -/
+/-- *The Weyl group of a maximal torus of a compact Lie group is finite.* -/
 theorem IsMaximalTorus.finite_normalizerQuotient {T : Subgroup G} (hT : IsMaximalTorus T) :
     Finite T.normalizerQuotient := by
   let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Complex.Basic
 public import TauCeti.RepresentationTheory.Spin.Representation
 public import TauCeti.Analysis.Matrix.Normed
 
+set_option doc.verso true
+
 /-!
 # Differentiating complex Clifford actions on Spin
 
@@ -19,19 +21,20 @@ closed Spin range. In quadratic Clifford coordinates, its real differential is t
 For a complex-linear action, this differential is complex linear in its quadratic coordinate,
 despite being computed using real manifolds.
 
-For a polarization and any finite basis of its exterior spinor module, we apply this construction
-to the matrix form of the native Fock action. The resulting smooth homomorphism is the native
-`spinRep` in that basis, and its differential is the matrix of the same quadratic Fock operator.
-Both even and odd ambient dimensions, including dimensions zero and one, are covered.
-The smooth structures require `[Fact Q.Nondegenerate]`. For a polarization `P`, obtain it with
-`letI : Fact Q.Nondegenerate := ⟨P.nondegenerate (.of_ne_zero two_ne_zero)⟩`.
+For a polarization and any finite basis of its exterior spinor module, we apply this construction to
+the matrix form of the native Fock action. The resulting smooth homomorphism is the native
+{name}`TauCeti.spinRep` in that basis, and its differential is the matrix of the same quadratic Fock
+operator. Both even and odd ambient dimensions, including dimensions zero and one, are covered. The
+smooth structures require a {name}`Fact` instance stating that the quadratic form $`Q` is
+nondegenerate ({name}`QuadraticMap.Nondegenerate`). For a polarization $`P`, obtain it with
+{tactic}`letI : Fact Q.Nondegenerate := ⟨P.nondegenerate (.of_ne_zero two_ne_zero)⟩`.
 
-The argument uses `AlgHom.unitsSmoothHom` and its differential formula, following the compact
-real comparison in `TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Representation`.
+The argument uses {name}`AlgHom.unitsSmoothHom` and its differential formula, following the compact
+real comparison in {module -checked}`TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Representation`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Sections 2 and 5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Sections 2 and 5.
 -/
 
 public section
@@ -130,7 +133,7 @@ theorem coe_complexSpinSmoothMatrixHom_apply (g : SpinUnitsRange) :
     LinearMap.toMatrix_apply]
 
 /-- On the canonical unit of a native Spin element, the smooth matrix action is precisely
-`spinRep` expressed in the chosen spinor basis. -/
+{name}`spinRep` expressed in the chosen spinor basis. -/
 theorem complexSpinSmoothMatrixHom_toUnits_eq_spinRep (g : spinGroup Q) :
     (P.complexSpinSmoothMatrixHom b ⟨spinGroup.toUnits g, ⟨g, rfl⟩⟩ : Matrix ι ι ℂ) =
       LinearMap.toMatrix b b (spinRep Q P g) := by

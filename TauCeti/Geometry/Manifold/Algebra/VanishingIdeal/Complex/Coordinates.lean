@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Complex
 
+set_option doc.verso true
+
 /-!
 # Coordinate differentials in the complex algebraic cotangent space
 
@@ -17,8 +19,8 @@ the class of a function are its complex-valued directional derivatives along the
 tangent basis. In these bases, pullback acts by the transpose of the real Jacobian matrix
 with entries included into the complex numbers.
 
-The comparison with the real coordinate classes uses the inclusion `TauCeti.smoothCotangentOfReal`
-and the real basis `TauCeti.smoothCotangentBasis`.
+The comparison with the real coordinate classes uses the inclusion
+{name}`TauCeti.smoothCotangentOfReal` and the real basis {name}`TauCeti.smoothCotangentBasis`.
 -/
 
 public noncomputable section
@@ -43,7 +45,7 @@ def complexSmoothCotangentBasis (hx : I.IsInteriorPoint x) (b : Module.Basis ι 
   exact .ofEquivFun (((complexSmoothCotangentEquiv hx).trans e).trans (b.constr ℂ).symm)
 
 /-- Each coordinate of a complex cotangent class is evaluation on the corresponding real
-tangent basis vector. In particular the coordinates of `[f]` are the derivatives of `f`. -/
+tangent basis vector. In particular the coordinates of $`[f]` are the derivatives of $`f`. -/
 @[simp]
 theorem complexSmoothCotangentBasis_repr (hx : I.IsInteriorPoint x) (b : Module.Basis ι ℝ E)
     (u : (complexSmoothVanishingIdeal I x).Cotangent) (i : ι) :

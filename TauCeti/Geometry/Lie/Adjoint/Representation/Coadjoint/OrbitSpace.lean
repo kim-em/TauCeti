@@ -9,26 +9,30 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.RepresentationTheory.OrbitSpace
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coadjoint orbit space
 
-The coadjoint orbit space `𝔤* / Ad* G` of a Lie group `G` is the quotient of the dual
-`𝔤* = Module.Dual ℝ 𝔤` of the tangent Lie algebra `𝔤 = GroupLieAlgebra I G` by
-`Representation.orbitRel` of the coadjoint representation `Ad*_g ν = ν ∘ Ad_{g⁻¹}`, with the
-quotient topology. The dual carries no topology of its own; the results below hold for any topology
-on `𝔤*` that is its module topology (`IsModuleTopology`), which for the finite-dimensional space
-`𝔤*` is its unique Hausdorff vector-space topology. For it the coadjoint action is jointly
-continuous, as the contragredient of the jointly continuous adjoint action (`ContinuousRep.dual`),
-so the coadjoint orbit space of a compact Lie group is Hausdorff
-(`Representation.t2Space_quotient_orbitRel`).
+The coadjoint orbit space $`\mathfrak{g}^* / \operatorname{Ad}^* G` of a Lie group $`G` is the
+quotient of the dual $`\mathfrak{g}^*` ({name}`Module.Dual` over $`\mathbb{R}`) of the tangent Lie
+algebra $`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)` by {name}`Representation.orbitRel` of
+the coadjoint representation $`\operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}`,
+with the quotient topology. The dual carries no topology of its own; the results below hold for any
+topology on $`\mathfrak{g}^*` that is its module topology ({name}`IsModuleTopology`), which for the
+finite-dimensional space $`\mathfrak{g}^*` is its unique Hausdorff vector-space topology. For it the
+coadjoint action is jointly continuous, as the contragredient of the jointly continuous adjoint
+action ({name (full := TauCeti.ContinuousRep.dual)}`ContinuousRep.dual`), so the coadjoint orbit
+space of a compact Lie group is Hausdorff ({name}`Representation.t2Space_quotient_orbitRel`).
 
 ## Main results
 
-* `TauCeti.Lie.continuous_coadjointRepresentation_apply`: the coadjoint action
-  `(g, ν) ↦ Ad*_g ν` is jointly continuous.
-* `TauCeti.Lie.t2Space_quotient_orbitRel_coadjointRepresentation`: the coadjoint orbit space of
-  a compact Lie group is Hausdorff.
+* {forward}`TauCeti.Lie.continuous_coadjointRepresentation_apply`: the coadjoint action
+  $`(g, \nu) \mapsto \operatorname{Ad}^*_g \nu` is jointly continuous.
+* {forward}`TauCeti.Lie.t2Space_quotient_orbitRel_coadjointRepresentation`: the coadjoint orbit
+  space of a compact Lie group is Hausdorff.
 -/
 
 public section
@@ -48,9 +52,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The coadjoint action is jointly continuous.** For the module topology on the dual `𝔤*` of
-the Lie algebra, the coadjoint action `(g, ν) ↦ Ad*_g ν = ν ∘ Ad_{g⁻¹}` of a finite-dimensional
-real Lie group is jointly continuous. -/
+/-- *The coadjoint action is jointly continuous.* For the module topology on the dual
+$`\mathfrak{g}^*` of the Lie algebra, the coadjoint action
+$`(g, \nu) \mapsto \operatorname{Ad}^*_g \nu = \nu \circ \operatorname{Ad}_{g^{-1}}` of a
+finite-dimensional real Lie group is jointly continuous. -/
 theorem continuous_coadjointRepresentation_apply :
     Continuous fun p : G × Module.Dual ℝ (GroupLieAlgebra I G) ↦
       coadjointRepresentation ℝ I G p.1 p.2 := by
@@ -62,7 +67,7 @@ theorem continuous_coadjointRepresentation_apply :
   rw [ContinuousRep.toRepresentation_dual] at h
   rwa [coadjointRepresentation_def]
 
-/-- **The coadjoint orbit space of a compact Lie group is Hausdorff**, for the module topology on
+/-- *The coadjoint orbit space of a compact Lie group is Hausdorff*, for the module topology on
 the dual of the Lie algebra. -/
 instance t2Space_quotient_orbitRel_coadjointRepresentation [CompactSpace G] :
     T2Space (Quotient (coadjointRepresentation ℝ I G).orbitRel) :=

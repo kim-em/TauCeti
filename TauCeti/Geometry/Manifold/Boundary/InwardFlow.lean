@@ -12,40 +12,44 @@ import TauCeti.Geometry.Manifold.Boundary.Basic
 import TauCeti.Geometry.Manifold.Boundary.Model
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flowing the boundary inward
 
-Let `M` be a smooth manifold modeled on the Euclidean half-space `𝓡∂ (n + 1)` and `v` a vector
-field on `M` which is smooth near a boundary point `a` and points inward there, in the sense that
-`-v a` points outward (`TauCeti.IsOutwardPointing`). Then the integral curves of `v` through the
-points near `a` exist forward in time for a uniform positive time `ε`, depend smoothly on the
-initial point and time on `U × [0, ε)`, and lie in the interior of `M` at every positive time
-(`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`).
+Let $`M` be a smooth manifold modeled on the Euclidean half-space $`\mathcal{R}\partial (n + 1)` and
+$`v` a vector field on $`M` which is smooth near a boundary point $`a` and points inward there, in
+the sense that $`-v(a)` points outward ({name}`TauCeti.IsOutwardPointing`). Then the integral curves
+of $`v` through the points near $`a` exist forward in time for a uniform positive time
+$`\varepsilon`, depend smoothly on the initial point and time on $`U \times [0, \varepsilon)`, and
+lie in the interior of $`M` at every positive time
+({forward}`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`).
 
 Mathlib's existence theorem for integral curves applies only at interior points, where the
 coordinate field is defined on an open set of the model vector space. At a boundary point the
-coordinate field lives only on the closed half-space. In the preferred chart at `a` the statement
-is `TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace`, which extends the field across the
-boundary hyperplane and shows that the forward flow of an inward field never leaves the
-half-space. The boundary-normal coordinates `TauCeti.euclideanFinConsEquiv` identify the model
-half-space of `𝓡∂ (n + 1)` with that of `ℝ × (Fin n → ℝ)`.
+coordinate field lives only on the closed half-space. In the preferred chart at $`a` the statement
+is {name}`TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace`, which extends the field across
+the boundary hyperplane and shows that the forward flow of an inward field never leaves the
+half-space. The boundary-normal coordinates {name}`TauCeti.euclideanFinConsEquiv` identify the model
+half-space of $`\mathcal{R}\partial (n + 1)` with that of {forward_lean}`ℝ × (Fin n → ℝ)`.
 
 Flowing the whole boundary along a global inward field, such as the negative of the outward field
-of `TauCeti.exists_isOutwardPointingField`, is the classical construction of a collar.
+of {name (scope := "TauCeti.Geometry.Manifold.Boundary.OutwardExistence")}`TauCeti.exists_isOutwardPointingField`, is the classical construction of a collar.
 
 ## Main results
 
-* `TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`: an inward-pointing smooth
-  vector field has smooth local forward integral curves through the points near a boundary point,
-  which enter the interior at once.
-* `TauCeti.exists_contDiffOn_chartFlow_of_isOutwardPointing_neg`: the same flow read in the
-  preferred chart at `a`, as the forward part of a smooth local flow defined at negative times too.
+* {forward}`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`: an inward-pointing
+  smooth vector field has smooth local forward integral curves through the points near a boundary
+  point, which enter the interior at once.
+* {forward}`TauCeti.exists_contDiffOn_chartFlow_of_isOutwardPointing_neg`: the same flow read in the
+  preferred chart at $`a`, as the forward part of a smooth local flow defined at negative times too.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 9.24.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 9.24.
 -/
 
 public section
@@ -56,13 +60,13 @@ open scoped ContDiff Manifold
 namespace TauCeti
 
 open HalfSpaceExtension in
-/-- **Local flows of inward-pointing fields on the Euclidean half-space.** The form of
-`TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace` for the model half-space
-`{x | 0 ≤ x 0}` of `𝓡∂ (n + 1)`: a field `C^(k+1)` on the part of a neighbourhood `s` of `a` in the
-half-space, pointing strictly inward at `a`, has a local flow jointly `C^(k+1)` on `U × (-ε, ε)`,
-with strictly increasing zeroth coordinate along each curve through `U`, whose forward curves
-through points of `U` in the half-space stay in `s` and in the half-space and are integral curves
-of the field there. -/
+/-- *Local flows of inward-pointing fields on the Euclidean half-space.* The form of
+{name}`TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace` for the model half-space
+{lean}`{x : EuclideanSpace ℝ (Fin (n + 1)) | 0 ≤ x 0}` of $`\mathcal{R}\partial (n + 1)`: a field $`C^{k+1}` on the part of a neighbourhood
+{lean}`s` of {lean}`a` in the half-space, pointing strictly inward at {lean}`a`, has a local flow
+jointly $`C^{k+1}` on $`U \times (-\varepsilon, \varepsilon)`, with strictly increasing zeroth
+coordinate along each curve through $`U`, whose forward curves through points of $`U` in the
+half-space stay in {lean}`s` and in the half-space and are integral curves of the field there. -/
 theorem exists_contDiffOn_localFlow_euclideanHalfSpace {n : ℕ} {k : ℕ∞}
     {v : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     {a : EuclideanSpace ℝ (Fin (n + 1))} {s : Set (EuclideanSpace ℝ (Fin (n + 1)))}
@@ -104,9 +108,9 @@ theorem exists_contDiffOn_localFlow_euclideanHalfSpace {n : ℕ} {k : ℕ∞}
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   [IsManifold (𝓡∂ (n + 1)) ∞ M]
 
-/-- The field `v` read in the preferred chart at `a` is smooth on the part in the model half-space
-of an open neighbourhood `O` of the chart point of `a`, which lies in the chart target over a
-neighbourhood `V` of `a` on which `v` is smooth. -/
+/-- The field {lean}`v` read in the preferred chart at {lean}`a` is smooth on the part in the model
+half-space of an open neighbourhood $`O` of the chart point of {lean}`a`, which lies in the chart
+target over a neighbourhood {lean}`V` of {lean}`a` on which {lean}`v` is smooth. -/
 private theorem exists_isOpen_contDiffOn_chartField
     (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) {a : M} {V : Set M}
     (hv : ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞ (fun x ↦ (⟨x, v x⟩ :
@@ -132,13 +136,15 @@ private theorem exists_isOpen_contDiffOn_chartField
     hv).mono hOdom').congr fun z _ ↦ ?_⟩
   exact (TangentBundle.trivializationAt_snd_eq_tangentCoordChange _).symm
 
-/-- **The chart flow of an inward field.** Let `v` be a vector field smooth on a neighbourhood `V`
-of a boundary point `a` of a manifold modeled on `𝓡∂ (n + 1)`, pointing inward at `a`, and let `φ`
-be the extended chart at `a`. Then there is a local flow `Ψ` of `v` read in `φ`, jointly smooth on
-`U × (-ε, ε)` for a neighbourhood `U` of `φ a`, which starts at the identity and whose zeroth
-coordinate increases strictly in time. For `z ∈ U` in the half-space, the forward curve
-`t ↦ Ψ z t` stays in the chart target over `V` and is an integral curve of `v` when read back on
-`M`. The velocity of `t ↦ Ψ (φ a) t` at time zero points strictly inward. -/
+/-- *The chart flow of an inward field.* Let {lean}`v` be a vector field smooth on a neighbourhood
+{lean}`V` of a boundary point {lean}`a` of a manifold modeled on $`\mathcal{R}\partial (n + 1)`,
+pointing inward at {lean}`a`, and let $`\varphi` be the extended chart at {lean}`a`. Then there is a
+local flow $`\Psi` of {lean}`v` read in $`\varphi`, jointly smooth on
+$`U \times (-\varepsilon, \varepsilon)` for a neighbourhood $`U` of $`\varphi a`, which starts at
+the identity and whose zeroth coordinate increases strictly in time. For $`z \in U` in the
+half-space, the forward curve $`t \mapsto \Psi z t` stays in the chart target over {lean}`V` and is
+an integral curve of {lean}`v` when read back on {lean}`M`. The velocity of $`t \mapsto \Psi(\varphi(a), t)` at time
+zero points strictly inward. -/
 theorem exists_contDiffOn_chartFlow_of_isOutwardPointing_neg
     (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) {a : M} {V : Set M}
     (hv : ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞ (fun x ↦ (⟨x, v x⟩ :
@@ -181,11 +187,12 @@ theorem exists_contDiffOn_chartFlow_of_isOutwardPointing_neg
     rw [hΨ0] at h
     exact h
 
-/-- **Flowing the boundary inward.** Let `v` be a vector field smooth on a neighbourhood of a
-boundary point `a` of a manifold modeled on `𝓡∂ (n + 1)`, and pointing inward at `a`. Then there
-are a neighbourhood `U` of `a`, a time `ε > 0` and a family `Φ x t`, jointly smooth on `U × [0, ε)`,
-such that for every `x ∈ U` the curve `t ↦ Φ x t` starts at `x`, is an integral curve of `v` on
-`[0, ε)`, and lies in the interior of `M` at every time `0 < t < ε`. -/
+/-- *Flowing the boundary inward.* Let {lean}`v` be a vector field smooth on a neighbourhood of a
+boundary point {lean}`a` of a manifold modeled on $`\mathcal{R}\partial (n + 1)`, and pointing
+inward at {lean}`a`. Then there are a neighbourhood $`U` of {lean}`a`, a time $`\varepsilon > 0` and
+a family $`\Phi x t`, jointly smooth on $`U \times [0, \varepsilon)`, such that for every $`x \in U`
+the curve $`t \mapsto \Phi x t` starts at $`x`, is an integral curve of {lean}`v` on
+$`[0, \varepsilon)`, and lies in the interior of {lean}`M` at every time $`0 < t < \varepsilon`. -/
 theorem exists_contMDiffOn_localFlow_of_isOutwardPointing_neg
     (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) {a : M} {V : Set M}
     (hv : ContMDiffOn (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞ (fun x ↦ (⟨x, v x⟩ :

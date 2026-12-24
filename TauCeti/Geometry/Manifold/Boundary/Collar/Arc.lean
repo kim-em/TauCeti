@@ -8,28 +8,33 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 import Mathlib.Tactic.NormNum
 import Mathlib.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The arc along a collar
 
-Let `B` be a discrete subset of a space `S` whose inclusion is collared
-(`TauCeti.IsCollared`), and `Φ : S → Y` a continuous injective map that is open on `Bᶜ`. Following
-the collar from a point `u ∈ B` to depth `1/2` and applying `Φ` gives an arc in `Y` from `Φ u`
-that is injective on `[0, 1/2]`, leaves `Φ '' B` at positive depth, has open image of `(0, 1/2)`,
-and whose image of `[0, 1/2)` contains the image of an open neighbourhood of `u`. These are the
-properties of an arc that `TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs` asks for,
-so two such arcs leaving a common point in different directions chart `Y` there by `ℝ`.
+Let $`B` be a discrete subset of a space $`S` whose inclusion is collared
+({name}`TauCeti.IsCollared`), and $`\Phi : S \to Y` a continuous injective map that is open on
+$`B^c`. Following the collar from a point $`u \in B` to depth $`1/2` and applying $`\Phi` gives an
+arc in $`Y` from $`\Phi u` that is injective on $`[0, 1/2]`, leaves $`\Phi '' B` at positive depth,
+has open image of $`(0, 1/2)`, and whose image of $`[0, 1/2)` contains the image of an open
+neighbourhood of $`u`. These are the properties of an arc that
+{name (scope := "TauCeti.Topology.OpenPartialHomeomorph.TwoArcs")}`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`
+asks for, so two such arcs leaving a common point in different directions chart $`Y` there by
+$`\mathbb{R}`.
 
-The arc is applied in particular to one factor of a product `P × Q` mapped injectively into `Y`,
-with the other factor fixed at an isolated point: this is how a corner of a compactified moduli
-space, a product of a rigid piece and a boundary point of a one-dimensional piece, is joined to the
-interior of a face through it.
+The arc is applied in particular to one factor of a product $`P \times Q` mapped injectively into
+$`Y`, with the other factor fixed at an isolated point: this is how a corner of a compactified
+moduli space, a product of a rigid piece and a boundary point of a one-dimensional piece, is joined
+to the interior of a face through it.
 
 ## Main results
 
-* `TauCeti.exists_arc_of_isCollared`: the arc along a collar.
-* `TauCeti.exists_arc_snd_of_isCollared`, `TauCeti.exists_arc_fst_of_isCollared`: the arc along a
-  collar in one factor of a product, the other factor fixed at an isolated point.
+* {forward}`TauCeti.exists_arc_of_isCollared`: the arc along a collar.
+* {forward}`TauCeti.exists_arc_snd_of_isCollared`, {forward}`TauCeti.exists_arc_fst_of_isCollared`:
+  the arc along a collar in one factor of a product, the other factor fixed at an isolated point.
 -/
 
 public section
@@ -38,7 +43,8 @@ open Function Set
 
 namespace TauCeti
 
-/-- The depth `projIcc 0 (1/2) t` in the collar parameter `[0, 1)`, which is `t` on `[0, 1/2]`. -/
+/-- The depth {forward_lean}`projIcc 0 (1/2) t` in the collar parameter $`[0, 1)`, which is
+{lean}`t` on $`[0, 1/2]`. -/
 private noncomputable def collarDepth (t : ℝ) : Ico (0 : ℝ) 1 :=
   ⟨projIcc 0 (1 / 2) (by norm_num) t, (projIcc 0 (1 / 2) _ t).property.1,
     (projIcc 0 (1 / 2) _ t).property.2.trans_lt (by norm_num)⟩
@@ -53,11 +59,11 @@ private theorem coe_collarDepth {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (1 / 2)) :
 private theorem collarDepth_zero : collarDepth 0 = ⟨0, by norm_num, by norm_num⟩ :=
   Subtype.ext (coe_collarDepth ⟨le_rfl, by norm_num⟩)
 
-/-- **The arc along a collar.** Let `B` be a discrete collared subset of `S`, `u ∈ B`, and
-`Φ : S → Y` a continuous injective map that is open on `Bᶜ`. Following the collar from `u` and
-applying `Φ` is an arc `α` from `Φ u`, injective on `[0, 1/2]`, landing in `Φ '' Bᶜ` at positive
-depth, with open image of `(0, 1/2)`, and whose image of `[0, 1/2)` contains `Φ '' O` for an open
-neighbourhood `O` of `u`. -/
+/-- *The arc along a collar.* Let {lean}`B` be a discrete collared subset of {lean}`S`, $`u \in B`,
+and $`\Phi : S \to Y` a continuous injective map that is open on $`B^c`. Following the collar from
+{lean}`u` and applying {lean}`Φ` is an arc $`\alpha` from {lean}`Φ u`, injective on $`[0, 1/2]`,
+landing in $`\Phi '' B^c` at positive depth, with open image of $`(0, 1/2)`, and whose image of
+$`[0, 1/2)` contains $`\Phi '' O` for an open neighbourhood $`O` of {lean}`u`. -/
 theorem exists_arc_of_isCollared {S Y : Type*} [TopologicalSpace S] [TopologicalSpace Y]
     {B : Set S} [DiscreteTopology B] (hB : IsCollared (Subtype.val : B → S)) {u : S} (hu : u ∈ B)
     {Φ : S → Y} (hΦc : Continuous Φ) (hΦi : Injective Φ)
@@ -102,12 +108,13 @@ theorem exists_arc_of_isCollared {S Y : Type*} [TopologicalSpace S] [Topological
     have hs' : collarDepth s = s := Subtype.ext (coe_collarDepth ⟨s.property.1, hs.le⟩)
     exact ⟨s, ⟨s.property.1, hs⟩, by simp only [hs']⟩
 
-/-- **The arc along a collar in the second factor of a product.** Let `K : P × Q → Y` be continuous
-and injective with values in `D`, and open from `Aᶜ × Bᶜ` to `D`; let `a ∉ A` be isolated in `Aᶜ`
-and `u` a point of a discrete collared subset `B` of `Q`. Fixing `a` and moving `u` along the collar
-is an arc `α` in `D` from `K (a, u)`, injective on `[0, 1/2]`, landing in `K '' (Aᶜ ×ˢ Bᶜ)` at
-positive depth, with open image of `(0, 1/2)`, and whose image of `[0, 1/2)` contains
-`K '' ({a} ×ˢ O)` for an open neighbourhood `O` of `u`. -/
+/-- *The arc along a collar in the second factor of a product.* Let $`K : P \times Q \to Y` be
+continuous and injective with values in {lean}`D`, and open from $`A^c \times B^c` to {lean}`D`; let
+$`a \notin A` be isolated in $`A^c` and {lean}`u` a point of a discrete collared subset {lean}`B` of
+{lean}`Q`. Fixing {lean}`a` and moving {lean}`u` along the collar is an arc $`\alpha` in {lean}`D`
+from {lean}`K (a, u)`, injective on $`[0, 1/2]`, landing in {lean}`K '' (Aᶜ ×ˢ Bᶜ)` at positive
+depth, with open image of $`(0, 1/2)`, and whose image of $`[0, 1/2)` contains
+{forward_lean}`K '' ({a} ×ˢ O)` for an open neighbourhood $`O` of {lean}`u`. -/
 theorem exists_arc_snd_of_isCollared {P Q Y : Type*} [TopologicalSpace P]
     [TopologicalSpace Q] [TopologicalSpace Y] {A : Set P} {B : Set Q} [DiscreteTopology B]
     (hB : IsCollared (Subtype.val : B → Q)) {D : Set Y} {K : P × Q → Y} (hK : Continuous K)
@@ -132,9 +139,9 @@ theorem exists_arc_snd_of_isCollared {P Q Y : Type*} [TopologicalSpace P]
     obtain ⟨t, ht, hts⟩ := hαO ⟨v, hv, rfl⟩
     exact ⟨α t, ⟨t, ht, rfl⟩, congrArg Subtype.val hts⟩
 
-/-- **The arc along a collar in the first factor of a product**: `exists_arc_snd_of_isCollared`
-with the factors exchanged, fixing an isolated `n ∉ B` and moving a point `u` of a discrete
-collared subset `A` of `P`. -/
+/-- *The arc along a collar in the first factor of a product*: {name}`exists_arc_snd_of_isCollared`
+with the factors exchanged, fixing an isolated $`n \notin B` and moving a point {lean}`u` of a
+discrete collared subset {lean}`A` of {lean}`P`. -/
 theorem exists_arc_fst_of_isCollared {P Q Y : Type*} [TopologicalSpace P]
     [TopologicalSpace Q] [TopologicalSpace Y] {A : Set P} {B : Set Q} [DiscreteTopology A]
     (hA : IsCollared (Subtype.val : A → P)) {D : Set Y} {K : P × Q → Y} (hK : Continuous K)

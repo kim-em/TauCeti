@@ -7,36 +7,41 @@ module
 
 public import Mathlib.Geometry.Manifold.GroupLieAlgebra
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential at the identity of a group homomorphism
 
-A group homomorphism `φ : K →* G` between groups modelled on manifolds has a differential at the
-identity `dφ : Lie(K) → Lie(G)`, a continuous linear map between the tangent Lie algebras. This
-file names that map and proves its functor laws: the identity homomorphism has identity
-differential, and the chain rule holds at the identity for homomorphisms differentiable there.
-It also computes the differentials of the projections and inclusions of a product `G × K`, which
-identify the tangent Lie algebra of `G × K` with the product of those of `G` and `K`.
+A group homomorphism $`\varphi : K \to G` between groups modelled on manifolds has a differential at
+the identity $`d\varphi : \operatorname{Lie}(K) \to \operatorname{Lie}(G)`, a continuous linear map
+between the tangent Lie algebras. This file names that map and proves its functor laws: the identity
+homomorphism has identity differential, and the chain rule holds at the identity for homomorphisms
+differentiable there. It also computes the differentials of the projections and inclusions of a
+product $`G \times K`, which identify the tangent Lie algebra of $`G \times K` with the product of
+those of $`G` and $`K`.
 
 ## Main definitions
 
-* `MonoidHom.groupLieAlgebraMap`: the differential at the identity of a group homomorphism, as a
-  continuous linear map between tangent Lie algebras.
-* `MonoidHom.groupLieAlgebraEquivOfIsLocalDiffeomorphAt`: the differential at the identity of a
-  homomorphism that is a local diffeomorphism there, as a continuous linear equivalence.
+* {forward}`MonoidHom.groupLieAlgebraMap`: the differential at the identity of a group homomorphism,
+  as a continuous linear map between tangent Lie algebras.
+* {forward}`MonoidHom.groupLieAlgebraEquivOfIsLocalDiffeomorphAt`: the differential at the identity
+  of a homomorphism that is a local diffeomorphism there, as a continuous linear equivalence.
 
 ## Main results
 
-* `MonoidHom.groupLieAlgebraMap_id`: the differential of the identity is the identity.
-* `MonoidHom.groupLieAlgebraMap_comp`: the chain rule at the identity.
-* `MonoidHom.groupLieAlgebraMap_comp_groupLieAlgebraMap_eq_zero`: if `ψ ∘ φ = 1`, then
-  `dψ ∘ dφ = 0`.
-* `MonoidHom.groupLieAlgebraMap_fst`, `MonoidHom.groupLieAlgebraMap_snd`,
-  `MonoidHom.groupLieAlgebraMap_inl`, `MonoidHom.groupLieAlgebraMap_inr`: the tangent Lie algebra
-  of `G × K` at the identity is the product of those of `G` and `K`, and the projections and
-  inclusions of the factors have the linear projections and inclusions as differentials.
-* `MonoidHom.prodMk_groupLieAlgebraMap_fst_groupLieAlgebraMap_snd`: an element of the tangent Lie
-  algebra of `G × K` is the pair of its two projections.
+* {forward}`MonoidHom.groupLieAlgebraMap_id`: the differential of the identity is the identity.
+* {forward}`MonoidHom.groupLieAlgebraMap_comp`: the chain rule at the identity.
+* {forward}`MonoidHom.groupLieAlgebraMap_comp_groupLieAlgebraMap_eq_zero`: if
+  $`\psi \circ \varphi = 1`, then $`d\psi \circ d\varphi = 0`.
+* {forward}`MonoidHom.groupLieAlgebraMap_fst`, {forward}`MonoidHom.groupLieAlgebraMap_snd`,
+  {forward}`MonoidHom.groupLieAlgebraMap_inl`, {forward}`MonoidHom.groupLieAlgebraMap_inr`: the
+  tangent Lie algebra of $`G \times K` at the identity is the product of those of $`G` and $`K`, and
+  the projections and inclusions of the factors have the linear projections and inclusions as
+  differentials.
+* {forward}`MonoidHom.prodMk_groupLieAlgebraMap_fst_groupLieAlgebraMap_snd`: an element of the
+  tangent Lie algebra of $`G \times K` is the pair of its two projections.
 -/
 
 public section
@@ -54,14 +59,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {F HK : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace HK]
   {K : Type*} [TopologicalSpace K] [ChartedSpace HK K] [Group K]
 
-/-- The differential `dφ : Lie(K) → Lie(G)` at the identity of a group homomorphism `φ : K →* G`,
-as a continuous linear map between the tangent Lie algebras. It is zero when `φ` is not
-differentiable at the identity. -/
+/-- The differential $`d\varphi : \operatorname{Lie}(K) \to \operatorname{Lie}(G)` at the identity
+of a group homomorphism {lean}`φ : K →* G`, as a continuous linear map between the tangent Lie
+algebras. It is zero when {lean}`φ` is not differentiable at the identity. -/
 def groupLieAlgebraMap (φ : K →* G) (J : ModelWithCorners 𝕜 F HK)
     (I : ModelWithCorners 𝕜 E H) : GroupLieAlgebra J K →L[𝕜] GroupLieAlgebra I G :=
   mfderiv J I φ 1
 
-/-- The differential at the identity of `φ`, applied to `ξ`. -/
+/-- The differential at the identity of {lean}`φ`, applied to {lean}`ξ`. -/
 theorem groupLieAlgebraMap_apply (φ : K →* G) (J : ModelWithCorners 𝕜 F HK)
     (ξ : GroupLieAlgebra J K) : φ.groupLieAlgebraMap J I ξ = mfderiv J I φ 1 ξ :=
   (rfl)
@@ -73,7 +78,7 @@ theorem groupLieAlgebraMap_id :
   ext ξ
   rw [groupLieAlgebraMap_apply, coe_id, mfderiv_id]
 
-/-- **The chain rule at the identity.** The differential of a composite of homomorphisms that are
+/-- *The chain rule at the identity.* The differential of a composite of homomorphisms that are
 differentiable at the identity is the composite of their differentials. -/
 theorem groupLieAlgebraMap_comp {F' HK' : Type*} [NormedAddCommGroup F']
     [NormedSpace 𝕜 F'] [TopologicalSpace HK'] {J' : ModelWithCorners 𝕜 F' HK'} {K' : Type*}
@@ -103,7 +108,7 @@ theorem groupLieAlgebraMap_one {J : ModelWithCorners 𝕜 F HK} :
   rw [groupLieAlgebraMap_apply, show ⇑(1 : K →* G) = fun _ ↦ 1 from funext one_apply,
     mfderiv_const]
 
-/-- If `ψ ∘ φ = 1`, then `dψ ∘ dφ = 0`. -/
+/-- If $`\psi \circ \varphi = 1`, then $`d\psi \circ d\varphi = 0`. -/
 theorem groupLieAlgebraMap_comp_groupLieAlgebraMap_eq_zero {F' HK' : Type*}
     [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] [TopologicalSpace HK']
     {J' : ModelWithCorners 𝕜 F' HK'} {K' : Type*} [TopologicalSpace K'] [ChartedSpace HK' K']
@@ -116,9 +121,10 @@ theorem groupLieAlgebraMap_comp_groupLieAlgebraMap_eq_zero {F' HK' : Type*}
         ContinuousLinearMap.zero_comp]
   · rw [groupLieAlgebraMap_eq_zero_of_not_mdifferentiableAt φ hφ, ContinuousLinearMap.comp_zero]
 
-/-- The differential `dφ : Lie(K) ≃ Lie(G)` at the identity of a group homomorphism `φ : K →* G`
-that is a `C^n` local diffeomorphism at the identity, for `n ≠ 0`, as a continuous linear
-equivalence between the tangent Lie algebras. It does not assert that `dφ` preserves brackets. -/
+/-- The differential $`d\varphi : \operatorname{Lie}(K) \simeq \operatorname{Lie}(G)` at the
+identity of a group homomorphism {lean}`φ : K →* G` that is a $`C^n` local diffeomorphism at the
+identity, for $`n \ne 0`, as a continuous linear equivalence between the tangent Lie algebras. It
+does not assert that $`d\varphi` preserves brackets. -/
 def groupLieAlgebraEquivOfIsLocalDiffeomorphAt {J : ModelWithCorners 𝕜 F HK} (φ : K →* G)
     {n : WithTop ℕ∞} (hφ : IsLocalDiffeomorphAt J I n φ 1) (hn : n ≠ 0) :
     GroupLieAlgebra J K ≃L[𝕜] GroupLieAlgebra I G :=
@@ -126,8 +132,8 @@ def groupLieAlgebraEquivOfIsLocalDiffeomorphAt {J : ModelWithCorners 𝕜 F HK} 
   -- `GroupLieAlgebra I G`.
   hφ.mfderivToContinuousLinearEquiv hn
 
-/-- The equivalence `Lie(K) ≃ Lie(G)` induced by a local diffeomorphism at the identity is the
-differential `φ.groupLieAlgebraMap J I`. -/
+/-- The equivalence $`\operatorname{Lie}(K) \simeq \operatorname{Lie}(G)` induced by a local
+diffeomorphism at the identity is the differential {lean}`φ.groupLieAlgebraMap J I`. -/
 @[simp]
 theorem coe_groupLieAlgebraEquivOfIsLocalDiffeomorphAt {J : ModelWithCorners 𝕜 F HK}
     (φ : K →* G) {n : WithTop ℕ∞} (hφ : IsLocalDiffeomorphAt J I n φ 1) (hn : n ≠ 0) :
@@ -137,26 +143,29 @@ theorem coe_groupLieAlgebraEquivOfIsLocalDiffeomorphAt {J : ModelWithCorners �
 
 /-! ### Products
 
-The tangent space of `G × K` at the identity is the product of the model spaces of `G` and `K`,
-so `GroupLieAlgebra (I.prod J) (G × K)` is `GroupLieAlgebra I G × GroupLieAlgebra J K`. -/
+The tangent space of $`G \times K` at the identity is the product of the model spaces of $`G` and
+$`K`, so {name}`GroupLieAlgebra` of $`G \times K` for the product model
+{name}`ModelWithCorners.prod` of $`I` and $`J` is the product of {name}`GroupLieAlgebra` of $`G` for
+$`I` and {name}`GroupLieAlgebra` of $`K` for $`J`. -/
 
 variable {J : ModelWithCorners 𝕜 F HK}
 
-/-- The differential of the first projection `G × K → G` is the first linear projection. -/
+/-- The differential of the first projection $`G \times K \to G` is the first linear projection. -/
 theorem groupLieAlgebraMap_fst :
     (fst G K).groupLieAlgebraMap (I.prod J) I =
       ContinuousLinearMap.fst 𝕜 (GroupLieAlgebra I G) (GroupLieAlgebra J K) := by
   rw [groupLieAlgebraMap, coe_fst, mfderiv_fst]
   rfl
 
-/-- The differential of the second projection `G × K → K` is the second linear projection. -/
+/-- The differential of the second projection $`G \times K \to K` is the second linear projection.
+-/
 theorem groupLieAlgebraMap_snd :
     (snd G K).groupLieAlgebraMap (I.prod J) J =
       ContinuousLinearMap.snd 𝕜 (GroupLieAlgebra I G) (GroupLieAlgebra J K) := by
   rw [groupLieAlgebraMap, coe_snd, mfderiv_snd]
   rfl
 
-/-- The differential of the inclusion `G → G × K` of the first factor is the first linear
+/-- The differential of the inclusion $`G \to G \times K` of the first factor is the first linear
 inclusion. -/
 theorem groupLieAlgebraMap_inl :
     (inl G K).groupLieAlgebraMap I (I.prod J) =
@@ -164,7 +173,7 @@ theorem groupLieAlgebraMap_inl :
   rw [groupLieAlgebraMap, show ⇑(inl G K) = fun x ↦ (x, 1) from funext inl_apply,
     mfderiv_prod_left]
 
-/-- The differential of the inclusion `K → G × K` of the second factor is the second linear
+/-- The differential of the inclusion $`K \to G \times K` of the second factor is the second linear
 inclusion. -/
 theorem groupLieAlgebraMap_inr :
     (inr G K).groupLieAlgebraMap J (I.prod J) =
@@ -204,7 +213,7 @@ theorem groupLieAlgebraMap_snd_groupLieAlgebraMap_inr (ξ : GroupLieAlgebra J K)
   rw [groupLieAlgebraMap_snd, groupLieAlgebraMap_inr]
   rfl
 
-/-- An element of the Lie algebra of `G × K` is the pair of its two projections. -/
+/-- An element of the Lie algebra of $`G \times K` is the pair of its two projections. -/
 @[simp]
 theorem prodMk_groupLieAlgebraMap_fst_groupLieAlgebraMap_snd
     (ξ : GroupLieAlgebra (I.prod J) (G × K)) :
@@ -213,7 +222,7 @@ theorem prodMk_groupLieAlgebraMap_fst_groupLieAlgebraMap_snd
   rw [groupLieAlgebraMap_fst, groupLieAlgebraMap_snd]
   rfl
 
-/-- An element of the Lie algebra of `G × K` is the sum of the inclusions of its two
+/-- An element of the Lie algebra of $`G \times K` is the sum of the inclusions of its two
 projections. -/
 @[simp]
 theorem

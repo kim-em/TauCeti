@@ -15,59 +15,66 @@ public import TauCeti.Geometry.Lie.Tangent.LieEquiv
 public import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 public import TauCeti.Geometry.Manifold.VectorField.RestrictScalars
 import TauCeti.Geometry.Symplectic.Complex.Module.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar restriction of tangent Lie algebras
 
-For compatible normed fields `R → A` and a shared atlas, scalar restriction identifies the
-native tangent Lie algebra over `A` with the tangent Lie algebra over `R`. The comparison is
+For compatible normed fields $`R \to A` and a shared atlas, scalar restriction identifies the
+native tangent Lie algebra over $`A` with the tangent Lie algebra over $`R`. The comparison is
 its public fibre equivalence at the identity. It preserves brackets, differentials of maps
-differentiable over `A` and tangent adjoint actions. The two Lie-group structures have the
-standard `minSmoothness` regularity for their respective fields, with a complete model.
+differentiable over $`A` and tangent adjoint actions. The two Lie-group structures have the
+standard {name}`minSmoothness` regularity for their respective fields, with a complete model.
 No finite-dimensionality hypothesis is needed for this tangent comparison.
 
-For a complex Lie group, use `LieGroup.restrictScalars_self ℝ` locally for the underlying real
-structure. For finite-dimensional complex Lie groups of class `C³` whose underlying real Lie group
-is smooth, the comparison also identifies real left-invariant derivations. The canonical bundled
-almost complex structure, transported through either comparison, squares to minus the identity and
-commutes with brackets, holomorphic differentials and adjoint actions.
+For a complex Lie group, use {name}`LieGroup.restrictScalars_self` at $`\mathbb{R}` locally for
+the underlying real structure. For finite-dimensional complex Lie groups of class $`C^3` whose
+underlying real Lie group is smooth, the comparison also identifies real left-invariant
+derivations. The canonical bundled almost complex structure, transported through either
+comparison, squares to minus the identity and commutes with brackets,
+holomorphic differentials and adjoint actions.
 
 ## Main definitions
 
-* `TauCeti.Lie.restrictScalarsLieEquiv`: the tangent Lie equivalence over compatible normed fields.
-* `TauCeti.Lie.realificationDerivationLieEquiv`: the corresponding equivalence with real
-  left-invariant derivations for finite-dimensional complex Lie groups of class `C³` whose
+* {forward}`TauCeti.Lie.restrictScalarsLieEquiv`: the tangent Lie equivalence over compatible normed
+  fields.
+* {forward}`TauCeti.Lie.realificationDerivationLieEquiv`: the corresponding equivalence with real
+  left-invariant derivations for finite-dimensional complex Lie groups of class $`C^3` whose
   underlying real Lie group is smooth.
 
-The canonical `TauCeti.AlmostComplexStructure.ofRestrictScalars` transports multiplication by
-`Complex.I` through the normalized underlying real-linear equivalences using the existing
-`AlmostComplexStructure.transport`. Its square and bracket laws apply directly.
+The canonical {name}`TauCeti.AlmostComplexStructure.ofRestrictScalars` transports multiplication by
+{name}`Complex.I` through the normalized underlying real-linear equivalences using the existing
+{name (full := TauCeti.AlmostComplexStructure.transport)}`AlmostComplexStructure.transport`. Its
+square and bracket laws apply directly.
 
 ## Main results
 
-* `TauCeti.Lie.restrictScalarsLieEquiv_apply` and
-  `TauCeti.Lie.restrictScalarsLieEquiv_symm_apply`: agreement with the public fibre equivalence.
-* `TauCeti.Lie.restrictScalarsLieEquiv_groupLieAlgebraMap` and
-  `TauCeti.Lie.restrictScalarsLieEquiv_tangentAd`: compatibility with holomorphic differentials
-  and tangent adjoint actions.
-* `TauCeti.Lie.realificationDerivationLieEquiv_apply` and its inverse formula:
+* {forward}`TauCeti.Lie.restrictScalarsLieEquiv_apply` and
+  {forward}`TauCeti.Lie.restrictScalarsLieEquiv_symm_apply`: agreement with the public fibre
+  equivalence.
+* {forward}`TauCeti.Lie.restrictScalarsLieEquiv_groupLieAlgebraMap` and
+  {forward}`TauCeti.Lie.restrictScalarsLieEquiv_tangentAd`: compatibility with holomorphic
+  differentials and tangent adjoint actions.
+* {forward}`TauCeti.Lie.realificationDerivationLieEquiv_apply` and its inverse formula:
   the derivation comparison and evaluation at the identity.
-* `TauCeti.Lie.leftInvariantDerivationLieEquivGroupLieAlgebra_transport_ofRestrictScalars`:
+* {forward}`TauCeti.Lie.leftInvariantDerivationLieEquivGroupLieAlgebra_transport_ofRestrictScalars`:
   evaluation intertwines the transported tangent and derivation complex structures.
-* `MonoidHom.groupLieAlgebraMap_transport_ofRestrictScalars` and
-  `TauCeti.Lie.tangentAd_transport_ofRestrictScalars`: holomorphic differentials
+* {forward}`MonoidHom.groupLieAlgebraMap_transport_ofRestrictScalars` and
+  {forward}`TauCeti.Lie.tangentAd_transport_ofRestrictScalars`: holomorphic differentials
   and tangent adjoint actions commute with the transported complex structures.
-* `TauCeti.Lie.lieMap_transport_ofRestrictScalars` and
-  `TauCeti.Lie.Ad_transport_ofRestrictScalars`: the corresponding
+* {forward}`TauCeti.Lie.lieMap_transport_ofRestrictScalars` and
+  {forward}`TauCeti.Lie.Ad_transport_ofRestrictScalars`: the corresponding
   naturality results on invariant derivations.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), §15.1, Definition 15.1.1 and §15.2, Exercise 15.2.3, for complex Lie
   groups as real Lie groups with compatible complex Lie algebras.
-* `Mathlib.Geometry.Manifold.GroupLieAlgebra`, for the bracket of invariant vector fields;
-  `TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars`, for the underlying real derivative.
+* {module}`Mathlib.Geometry.Manifold.GroupLieAlgebra`, for the bracket of invariant vector fields;
+  {module}`TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars`, for the underlying real derivative.
 -/
 
 public section
@@ -200,8 +207,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace A F] [NormedSpace R F]
   [LieGroup 𝓘(A, F) (minSmoothness A 3) K]
   [LieGroup 𝓘(R, F) (minSmoothness R 3) K]
 
-/-- Scalar restriction commutes with the differential of a homomorphism differentiable over `A`
-at the identity. The source and target groups and models may have different universes. -/
+/-- Scalar restriction commutes with the differential of a homomorphism differentiable over
+{lean}`A` at the identity. The source and target groups and models may have different universes. -/
 theorem restrictScalarsLieEquiv_groupLieAlgebraMap (φ : G →* K)
     (hφ : MDifferentiableAt 𝓘(A, E) 𝓘(A, F) φ 1)
     (x : GroupLieAlgebra 𝓘(A, E) G) :
@@ -279,8 +286,8 @@ variable [FiniteDimensional ℝ E] [Group G]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The complex tangent Lie algebra with scalars restricted to `ℝ` is the real
-left-invariant derivation algebra of a finite-dimensional complex Lie group of class `C³` whose
+/-- The complex tangent Lie algebra with scalars restricted to $`\mathbb{R}` is the real
+left-invariant derivation algebra of a finite-dimensional complex Lie group of class $`C^3` whose
 underlying real Lie group is smooth. -/
 def realificationDerivationLieEquiv :
     RestrictScalars ℝ ℂ (GroupLieAlgebra 𝓘(ℂ, E) G) ≃ₗ⁅ℝ⁆

@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Retraction
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Topological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior of a manifold with compact boundary is homotopy equivalent to the manifold
 
-If `c : N × [0, 1) → M` is a collar of `f : N → M` with `N` compact and `M` Hausdorff, the
-inclusion of the complement `M \ f(N)` into `M` is a homotopy equivalence
-(`TauCeti.IsCollar.complHomotopyEquiv`, whose homotopy inverse pushes the collar inward).
+If $`c : N \times [0, 1) \to M` is a collar of $`f : N \to M` with $`N` compact and $`M` Hausdorff,
+the inclusion of the complement $`M \setminus f(N)` into $`M` is a homotopy equivalence
+({name}`TauCeti.IsCollar.complHomotopyEquiv`, whose homotopy inverse pushes the collar inward).
 Applied to the topological collar of a compact boundary of a manifold
-(`TauCeti.isCollared_subtypeVal_boundary`), this shows that the inclusion of the interior of a
-Hausdorff charted space over the half-space `𝓡∂ (n + 1)` with compact boundary is a homotopy
-equivalence (`TauCeti.interiorHomotopyEquiv`). This is the compact-boundary case of the
-homotopy-equivalence part of J. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 9.26,
-there proved with a smooth collar; only a topological collar is needed.
+({name}`TauCeti.isCollared_subtypeVal_boundary`), this shows that the inclusion of the interior of a
+Hausdorff charted space over the half-space $`\mathcal{R}\partial (n + 1)` with compact boundary is
+a homotopy equivalence ({forward}`TauCeti.interiorHomotopyEquiv`). This is the compact-boundary case
+of the homotopy-equivalence part of J. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem
+9.26, there proved with a smooth collar; only a topological collar is needed.
 
 ## Main definitions
 
-* `TauCeti.interiorHomotopyEquiv`: the inclusion of the interior of a Hausdorff charted space over
-  the half-space with compact boundary, as a homotopy equivalence.
+* {forward}`TauCeti.interiorHomotopyEquiv`: the inclusion of the interior of a Hausdorff charted
+  space over the half-space with compact boundary, as a homotopy equivalence.
 
 ## Main results
 
-* `TauCeti.coe_interiorHomotopyEquiv`: the homotopy equivalence is the inclusion.
+* {forward}`TauCeti.coe_interiorHomotopyEquiv`: the homotopy equivalence is the inclusion.
 
 ## References
 
-* J. Lee, *Introduction to Smooth Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 9.26.
+* J. Lee, _Introduction to Smooth Manifolds_, Springer GTM 218, 2nd ed. (2013), Theorem 9.26.
 -/
 
 public section
@@ -47,10 +50,11 @@ namespace TauCeti
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
   [T2Space M]
 
-/-- **The interior of a manifold with compact boundary is homotopy equivalent to the manifold.**
-For a Hausdorff charted space `M` over the half-space `𝓡∂ (n + 1)` whose boundary is compact, the
-inclusion of the interior into `M` is a homotopy equivalence. The homotopy inverse pushes `M` off
-its boundary along a topological collar (`TauCeti.isCollared_subtypeVal_boundary`). -/
+/-- *The interior of a manifold with compact boundary is homotopy equivalent to the manifold.* For a
+Hausdorff charted space {lean}`M` over the half-space $`\mathcal{R}\partial (n + 1)` whose boundary
+is compact, the inclusion of the interior into {lean}`M` is a homotopy equivalence. The homotopy
+inverse pushes {lean}`M` off its boundary along a topological collar
+({name}`TauCeti.isCollared_subtypeVal_boundary`). -/
 def interiorHomotopyEquiv (hK : IsCompact ((𝓡∂ (n + 1)).boundary M)) :
     ContinuousMap.HomotopyEquiv ((𝓡∂ (n + 1)).interior M) M :=
   have := isCompact_iff_compactSpace.1 hK

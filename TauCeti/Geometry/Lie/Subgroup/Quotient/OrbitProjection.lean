@@ -9,54 +9,60 @@ public import TauCeti.Geometry.Lie.Subgroup.Quotient
 public import TauCeti.Geometry.Manifold.GroupAction.ExtDeriv
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient.Form
 public import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit spaces of a closed subgroup over those of the ambient group
 
-Let a finite-dimensional Lie group `G` act smoothly, freely and properly on a boundaryless
-manifold `M`, and let `K` be a closed subgroup of `G`. Then `K` acts freely and properly too, and
-the orbit spaces `M ⧸ K` and `M ⧸ G` are smooth manifolds
-(`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`, `ProperSMul.orbitRelQuotientChartedSpace`).
-This file relates them.
+Let a finite-dimensional Lie group $`G` act smoothly, freely and properly on a boundaryless manifold
+$`M`, and let $`K` be a closed subgroup of $`G`. Then $`K` acts freely and properly too, and the
+orbit spaces $`M / K` and $`M / G` are smooth manifolds
+({name}`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`,
+{name}`ProperSMul.orbitRelQuotientChartedSpace`). This file relates them.
 
-* **The projection.** The map `M ⧸ K → M ⧸ G`, `[x] ↦ [x]`, is the map of orbit spaces
-  `MulActionHom.orbitRelQuotientMap` induced by the identity of `M`, equivariant along `K → G`. It
-  is a submersion (`Subgroup.isSubmersion_orbitRelQuotientMap`), since composed with the
-  submersion `ρ_K : M → M ⧸ K` it is the orbit projection of `G`. Its fibres are the images of the
-  `G`-orbits, and its vertical tangent vectors at `ρ_K x` are the images under `dρ_K` of the orbit
-  directions `ξ_M(x)` of `G`
-  (`Subgroup.ker_mfderiv_orbitRelQuotientMap`).
-* **Descending exterior derivatives.** A one-form `α` on `M` that is invariant under `K` and pairs
-  every fundamental vector field of `G` with a constant, `α(ξ_M) = a(ξ)`, has `dα = ρ_K^* β` for a
-  unique two-form `β` on `M ⧸ K`
-  (`Subgroup.existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ`). This is
-  `ProperSMul.existsUnique_mpullback_quotientMk_eq_mextDerivₗ` for the action of `K`, whose
-  fundamental vector fields are those of `G` along `𝔨 → 𝔤`. Only the `K`-invariance is used: `dα`
-  vanishes on the orbit directions of `K`, while along the orbits of `G` it is
-  `dα(ξ_M, η_M) = a ⁅ξ, η⁆`
-  (`TauCeti.mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField`), so it need not
-  descend to `M ⧸ G`. Accordingly, on the images `dρ_K(ξ_M)` of the fundamental vector fields,
-  which span the tangent spaces of the fibres of `M ⧸ K → M ⧸ G`, the descended form is
-  `β(dρ_K(ξ_M), dρ_K(η_M)) = a ⁅ξ, η⁆`
-  (`Subgroup.eval₂_mfderiv_orbitRelQuotientMk_fundamentalVectorField`).
+* *The projection.* The map $`M / K \to M / G`, $`[x] \mapsto [x]`, is the map of orbit spaces
+  {name}`MulActionHom.orbitRelQuotientMap` induced by the identity of $`M`, equivariant along
+  $`K \to G`. It is a submersion ({forward}`Subgroup.isSubmersion_orbitRelQuotientMap`), since
+  composed with the submersion $`\rho_K : M \to M / K` it is the orbit projection of $`G`. Its
+  fibres are the images of the $`G`-orbits, and its vertical tangent vectors at $`\rho_K x` are the
+  images under $`d\rho_K` of the orbit directions $`\xi_M(x)` of $`G`
+  ({forward}`Subgroup.ker_mfderiv_orbitRelQuotientMap`).
+* *Descending exterior derivatives.* A one-form $`\alpha` on $`M` that is invariant under $`K` and
+  pairs every fundamental vector field of $`G` with a constant, $`\alpha(\xi_M) = a(\xi)`, has
+  $`d\alpha = \rho_K^* \beta` for a unique two-form $`\beta` on $`M / K`
+  ({forward}`Subgroup.existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ`). This is
+  {name}`ProperSMul.existsUnique_mpullback_quotientMk_eq_mextDerivₗ` for the action of $`K`, whose
+  fundamental vector fields are those of $`G` along $`\mathfrak{k} \to \mathfrak{g}`. Only the
+  $`K`-invariance is used: $`d\alpha` vanishes on the orbit directions of $`K`, while along the
+  orbits of $`G` it is $`d\alpha(\xi_M, \eta_M) = a([\xi, \eta])`
+  ({name}`TauCeti.mextDerivₗ_apply_fundamentalVectorField_fundamentalVectorField`), so it need not
+  descend to $`M / G`. Accordingly, on the images $`d\rho_K(\xi_M)` of the fundamental vector
+  fields, which span the tangent spaces of the fibres of $`M / K \to M / G`, the descended form is
+  $`\beta(d\rho_K(\xi_M), d\rho_K(\eta_M)) = a([\xi, \eta])`
+  ({forward}`Subgroup.eval₂_mfderiv_orbitRelQuotientMk_fundamentalVectorField`).
 
-For the cotangent moment map of a free proper action on `M = Q` and the coadjoint stabilizer
-`K = G_c` of a value `c`, the space `Q ⧸ G_c` is the orbit bundle of cotangent reduction, fibred
-over `Q ⧸ G` by copies of the coadjoint orbit of `c`.
+For the cotangent moment map of a free proper action on $`M = Q` and the coadjoint stabilizer
+$`K = G_c` of a value $`c`, the space $`Q / G_c` is the orbit bundle of cotangent reduction, fibred
+over $`Q / G` by copies of the coadjoint orbit of $`c`.
 
 ## Main results
 
-* `Subgroup.isSubmersion_orbitRelQuotientMap`, `Subgroup.ker_mfderiv_orbitRelQuotientMap`: the
-  projection `M ⧸ K → M ⧸ G` is a submersion whose vertical vectors are the images of the orbit
-  directions of `G`; `Subgroup.isSubmersion_orbitRelQuotientContinuousMap` is the same statement
-  for its bundled continuous form `Subgroup.orbitRelQuotientContinuousMap`.
-* `Subgroup.existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ`: descent of `dα` to `M ⧸ K`.
-* `Subgroup.eval₂_mfderiv_orbitRelQuotientMk_fundamentalVectorField`: along the fibres of
-  `M ⧸ K → M ⧸ G`, the descended form is `a ⁅ξ, η⁆` on the images of `ξ_M` and `η_M`.
+* {forward}`Subgroup.isSubmersion_orbitRelQuotientMap`,
+  {forward}`Subgroup.ker_mfderiv_orbitRelQuotientMap`: the projection $`M / K \to M / G` is a
+  submersion whose vertical vectors are the images of the orbit directions of $`G`;
+  {forward}`Subgroup.isSubmersion_orbitRelQuotientContinuousMap` is the same statement for its
+  bundled continuous form {name}`Subgroup.orbitRelQuotientContinuousMap`.
+* {forward}`Subgroup.existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ`: descent of $`d\alpha`
+  to $`M / K`.
+* {forward}`Subgroup.eval₂_mfderiv_orbitRelQuotientMk_fundamentalVectorField`: along the fibres of
+  $`M / K \to M / G`, the descended form is $`a([\xi, \eta])` on the images of $`\xi_M` and
+  $`\eta_M`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Theorem 21.10 (the quotient manifold theorem) and Theorem 4.29
   (smooth maps out of the target of a surjective submersion).
 -/
@@ -81,10 +87,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffSMul I I' ∞ G M] [ProperSMul G M] [IsCancelSMul G M]
   {K : Subgroup G} [hK : IsClosed (K : Set G)]
 
-/-! ### The projection `M ⧸ K → M ⧸ G` -/
+/-! ### The projection $`M / K \to M / G` -/
 
-/-- **The projection `M ⧸ K → M ⧸ G` is a submersion**: composed with the orbit projection of `K`
-it is the orbit projection of `G`, which is a submersion. -/
+/-- *The projection $`M / K \to M / G` is a submersion*: composed with the orbit projection of
+{lean}`K` it is the orbit projection of {lean}`G`, which is a submersion. -/
 theorem isSubmersion_orbitRelQuotientMap :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := ProperSMul.orbitRelQuotientChartedSpace I G I' M
@@ -108,9 +114,9 @@ theorem isSubmersion_orbitRelQuotientMap :
   exact IsSubmersion.of_comp hρ hρK.contMDiff Quotient.mk_surjective
     ((hρK.contMDiff_comp_iff Quotient.mk_surjective le_rfl).1 hρ.contMDiff) (by simp)
 
-/-- **The continuous projection `M ⧸ K → M ⧸ G` is a submersion**: as a function it is
-`MulActionHom.orbitRelQuotientMap` (`Subgroup.coe_orbitRelQuotientContinuousMap`), which is a
-submersion by `Subgroup.isSubmersion_orbitRelQuotientMap`. -/
+/-- *The continuous projection $`M / K \to M / G` is a submersion*: as a function it is
+{name}`MulActionHom.orbitRelQuotientMap` ({name}`Subgroup.coe_orbitRelQuotientContinuousMap`), which
+is a submersion by {name}`Subgroup.isSubmersion_orbitRelQuotientMap`. -/
 theorem isSubmersion_orbitRelQuotientContinuousMap :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := ProperSMul.orbitRelQuotientChartedSpace I G I' M
@@ -121,9 +127,9 @@ theorem isSubmersion_orbitRelQuotientContinuousMap :
   rw [coe_orbitRelQuotientContinuousMap]
   exact isSubmersion_orbitRelQuotientMap
 
-/-- **The vertical vectors of `M ⧸ K → M ⧸ G` are the images of the orbit directions.** At
-`ρ_K x`, the kernel of the differential of the projection is the image under `dρ_K` of the orbit
-tangent space `𝔤 · x` of `G`. -/
+/-- *The vertical vectors of $`M / K \to M / G` are the images of the orbit directions.* At
+$`\rho_K x`, the kernel of the differential of the projection is the image under $`d\rho_K` of the
+orbit tangent space $`\mathfrak{g} \cdot x` of {lean}`G`. -/
 theorem ker_mfderiv_orbitRelQuotientMap (x : M) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := ProperSMul.orbitRelQuotientChartedSpace I G I' M
@@ -170,14 +176,14 @@ theorem ker_mfderiv_orbitRelQuotientMap (x : M) :
   exact (Submodule.map_comap_eq_of_surjective (hρK.surjective_mfderiv (by simp) x) _).symm.trans
     (congrArg _ (LinearMap.ker_comp _ _).symm)
 
-/-! ### Descending exterior derivatives to `M ⧸ K` -/
+/-! ### Descending exterior derivatives to $`M / K` -/
 
-/-- **Descent of the exterior derivative to the orbit space of a closed subgroup.** Let `α` be a
-one-form on `M` invariant under the closed subgroup `K` and pairing every fundamental vector field
-of `G` with a constant, `α(ξ_M) = a(ξ)`. Then `dα` is the pullback along the orbit projection
-`ρ_K : M → M ⧸ K` of a unique two-form on `M ⧸ K`. This is
-`ProperSMul.existsUnique_mpullback_quotientMk_eq_mextDerivₗ` for the action of `K`, whose
-fundamental vector fields are those of `G` along `𝔨 → 𝔤`. -/
+/-- *Descent of the exterior derivative to the orbit space of a closed subgroup.* Let {lean}`α` be a
+one-form on {lean}`M` invariant under the closed subgroup {lean}`K` and pairing every fundamental
+vector field of {lean}`G` with a constant, $`\alpha(\xi_M) = a(\xi)`. Then $`d\alpha` is the
+pullback along the orbit projection $`\rho_K : M \to M / K` of a unique two-form on $`M / K`. This
+is {name}`ProperSMul.existsUnique_mpullback_quotientMk_eq_mextDerivₗ` for the action of {lean}`K`,
+whose fundamental vector fields are those of {lean}`G` along $`\mathfrak{k} \to \mathfrak{g}`. -/
 theorem existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ {α : SmoothForm I' M ℝ 1}
     {a : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hαinv : ∀ g ∈ K, SmoothForm.mpullback (fun x : M ↦ g • x)
@@ -221,11 +227,11 @@ theorem existsUnique_mpullback_orbitRelQuotientMk_eq_mextDerivₗ {α : SmoothFo
     (I := 𝓘(ℝ, (Lie.lieSubalgebraOfSubgroup (I := I) K).toSubmodule)) (G := K)
     (fun g ↦ hαinv g g.property) hαK
 
-/-- **The descended exterior derivative along the fibres of `M ⧸ K → M ⧸ G`.** Let `α` pair every
-fundamental vector field of `G` with a constant, `α(ζ_M) = a(ζ)`, and let `β` be a two-form on
-`M ⧸ K` with `ρ_K^* β = dα`. At `ρ_K x`, on the images of the fundamental vector fields, which span
-the tangent spaces of the fibres of `M ⧸ K → M ⧸ G`,
-`β(dρ_K(ξ_M), dρ_K(η_M)) = a ⁅ξ, η⁆`. -/
+/-- *The descended exterior derivative along the fibres of $`M / K \to M / G`.* Let {lean}`α` pair
+every fundamental vector field of {lean}`G` with a constant, $`\alpha(\zeta_M) = a(\zeta)`, and let
+{lean}`β` be a two-form on $`M / K` with $`\rho_K^* \beta = d\alpha`. At $`\rho_K x`, on the images
+of the fundamental vector fields, which span the tangent spaces of the fibres of $`M / K \to M / G`,
+$`\beta(d\rho_K(\xi_M), d\rho_K(\eta_M)) = a([\xi, \eta])`. -/
 theorem eval₂_mfderiv_orbitRelQuotientMk_fundamentalVectorField {α : SmoothForm I' M ℝ 1}
     {a : Module.Dual ℝ (GroupLieAlgebra I G)}
     (hα : ∀ x ξ, α.val x ![fundamentalVectorField I' ξ x] = a ξ) :

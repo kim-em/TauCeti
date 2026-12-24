@@ -8,27 +8,36 @@ module
 public import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.Algebra.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered exponential product coordinates
 
-The ordered product of the one-parameter subgroups of a finite family `v` in the Lie algebra,
-indexed by a finite linear order, at independent times. When `v` is a basis it gives coordinates
+The ordered product of the one-parameter subgroups of a finite family $`v` in the Lie algebra,
+indexed by a finite linear order, at independent times. When $`v` is a basis it gives coordinates
 of the second kind at the identity.
 
 ## Main results
 
-* `lieExpProd_def`: the product of the one-parameter subgroups at the given times.
-* `lieExpProd_mem`: a submonoid containing every factor contains the product.
-* `lieExpProd_zero` and `lieExpProd_single`: evaluation at zero and on a coordinate axis.
-* `contMDiff_lieExpProd`: the product is smooth for any ordered family.
-* `mfderiv_lieExpProd_zero_apply`: its differential at zero sends `t` to `∑ i, t i • v i`.
-* `Module.Basis.isLocalDiffeomorphAt_lieExpProd_zero`: for a basis the product is a local
+* {forward (full := TauCeti.lieExpProd_def)}`lieExpProd_def`: the product of the one-parameter
+  subgroups at the given times.
+* {forward (full := TauCeti.lieExpProd_mem)}`lieExpProd_mem`: a submonoid containing every factor
+  contains the product.
+* {forward (full := TauCeti.lieExpProd_zero)}`lieExpProd_zero` and
+  {forward (full := TauCeti.lieExpProd_single)}`lieExpProd_single`: evaluation at zero and on a
+  coordinate axis.
+* {forward (full := TauCeti.contMDiff_lieExpProd)}`contMDiff_lieExpProd`: the product is smooth for
+  any ordered family.
+* {forward (full := TauCeti.mfderiv_lieExpProd_zero_apply)}`mfderiv_lieExpProd_zero_apply`: its
+  differential at zero sends $`t` to $`\sum_i t(i) \cdot v(i)`.
+* {forward}`Module.Basis.isLocalDiffeomorphAt_lieExpProd_zero`: for a basis the product is a local
   diffeomorphism at zero.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Proposition 20.8 and Theorem 4.5.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Proposition 20.8 and Theorem 4.5.
 * J. Dixmier and P. Malliavin, *Factorisations de fonctions et de vecteurs indéfiniment
   différentiables*, Bull. Sci. Math. (2) 102 (1978), Theorem 3.1, step (1).
 -/
@@ -49,20 +58,23 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G]
   {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- The ordered exponential product `lieExp (t i₁ • v i₁) * ⋯ * lieExp (t iₙ • v iₙ)` of the
-one-parameter subgroups of `v`, with the indices `i₁ < ⋯ < iₙ` in increasing order, at independent
-times `t`. When `v` is a basis it gives local coordinates of the second kind at the identity
-(`Module.Basis.isLocalDiffeomorphAt_lieExpProd_zero`). -/
+/-- The ordered exponential product
+$`\operatorname{lieExp}(t(i_1) \cdot v(i_1)) \cdot \cdots \cdot \operatorname{lieExp}(t(i_n) \cdot v(i_n))`
+of the one-parameter subgroups of {lean}`v`, with the indices $`i_1 < \cdots < i_n` in increasing
+order, at independent times {lean}`t`. When {lean}`v` is a basis it gives local coordinates of the
+second kind at the identity ({forward}`Module.Basis.isLocalDiffeomorphAt_lieExpProd_zero`). -/
 noncomputable def lieExpProd (v : ι → LeftInvariantDerivation I G) (t : ι → ℝ) : G :=
   ((Finset.univ.sort (· ≤ ·)).map fun i ↦ lieExp (t i • v i)).prod
 
-/-- The ordered exponential product at `t` is the product of the factors `lieExp (t i • v i)` in
-increasing order of `i`; the body of `lieExpProd` is not exposed to importing modules. -/
+/-- The ordered exponential product at {lean}`t` is the product of the factors
+$`\operatorname{lieExp}(t(i) \cdot v(i))` in increasing order of $`i`; the body of
+{name}`lieExpProd` is not exposed to importing modules. -/
 theorem lieExpProd_def (v : ι → LeftInvariantDerivation I G) (t : ι → ℝ) :
     lieExpProd v t = ((Finset.univ.sort (· ≤ ·)).map fun i ↦ lieExp (t i • v i)).prod :=
   (rfl)
 
-/-- A submonoid containing each factor `lieExp (t i • v i)` contains their ordered product. -/
+/-- A submonoid containing each factor $`\operatorname{lieExp}(t(i) \cdot v(i))` contains their
+ordered product. -/
 theorem lieExpProd_mem {S : Type*} [SetLike S G] [SubmonoidClass S G] {s : S}
     {v : ι → LeftInvariantDerivation I G} {t : ι → ℝ}
     (h : ∀ i, lieExp (t i • v i) ∈ s) : lieExpProd v t ∈ s := by
@@ -84,7 +96,8 @@ theorem contMDiff_lieExpProd (v : ι → LeftInvariantDerivation I G) :
     (contDiff_apply ℝ (fun _ : ι ↦ ℝ) i).contMDiff
   simpa only [Function.comp_def, oneParameterSubgroup_apply] using hline
 
-/-- Along the `i`-th coordinate axis the product is the one-parameter subgroup of `v i`. -/
+/-- Along the {lean}`i`-th coordinate axis the product is the one-parameter subgroup of {lean}`v i`.
+-/
 @[simp]
 theorem lieExpProd_single (v : ι → LeftInvariantDerivation I G) (i : ι) (s : ℝ) :
     lieExpProd v (Pi.single i s) = lieExp (s • v i) := by
@@ -94,8 +107,8 @@ theorem lieExpProd_single (v : ι → LeftInvariantDerivation I G) (i : ι) (s :
   · intro j hj _
     simp [hj]
 
-/-- The differential at `0` of the product sends the `i`-th coordinate vector to `v i`, read in
-the tangent space at the identity. -/
+/-- The differential at $`0` of the product sends the {lean}`i`-th coordinate vector to {lean}`v i`,
+read in the tangent space at the identity. -/
 private theorem mfderiv_lieExpProd_single (v : ι → LeftInvariantDerivation I G) (i : ι) :
     mfderiv 𝓘(ℝ, ι → ℝ) I (lieExpProd v) 0 (Pi.single i 1) =
       leftInvariantDerivationEquivGroupLieAlgebra (I := I) (G := G)
@@ -117,8 +130,8 @@ private theorem mfderiv_lieExpProd_single (v : ι → LeftInvariantDerivation I 
   have hX : (1 : ℝ →L[ℝ] ℝ).smulRight X 1 = X := by simp
   exact hcomp.symm.trans hX
 
-/-- The differential at `0` of the product sends a tangent vector `t` to the combination
-`∑ i, t i • v i`, read in the tangent space at the identity. -/
+/-- The differential at $`0` of the product sends a tangent vector {lean}`t` to the combination
+{lean}`∑ i, t i • v i`, read in the tangent space at the identity. -/
 theorem mfderiv_lieExpProd_zero_apply (v : ι → LeftInvariantDerivation I G) (t : ι → ℝ) :
     mfderiv 𝓘(ℝ, ι → ℝ) I (lieExpProd v) 0 t =
       leftInvariantDerivationEquivGroupLieAlgebra (I := I) (G := G)

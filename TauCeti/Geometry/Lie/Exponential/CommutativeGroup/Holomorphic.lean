@@ -9,31 +9,34 @@ public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
 public import TauCeti.Geometry.Lie.RestrictScalars
 import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
 import TauCeti.Geometry.Manifold.Complex.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential map of a commutative complex Lie group is holomorphic
 
-A complex Lie group `G` modelled on a finite-dimensional complex space `E` is also a real Lie group,
-with the same charts. Its real exponential `exp : E → G` is the tangent-space exponential
-`mulInvariantExp` of that real Lie group: the time-one value of the flow of an invariant vector
-field. This file shows that for commutative `G` this map is holomorphic.
+A complex Lie group $`G` modelled on a finite-dimensional complex space $`E` is also a real Lie
+group, with the same charts. Its real exponential $`\exp : E \to G` is the tangent-space exponential
+{name}`mulInvariantExp` of that real Lie group: the time-one value of the flow of an invariant
+vector field. This file shows that for commutative $`G` this map is holomorphic.
 
-Read in the chart at the identity, the real derivative of `exp` at `0` is the identity of `E`,
-which is complex linear; so `exp` is complex differentiable at `0`, for every complex Lie group
-(`TauCeti.hasFDerivAt_extChartAt_mulInvariantExp_zero_complex`). When `G` is commutative, `exp`
-is a homomorphism (`GroupLieAlgebra.mulInvariantExp_add`), so near any `v` it is
-`w ↦ exp v * exp (w - v)`, a left translate of its germ at `0`, and left translations of `G` are
-holomorphic.
+Read in the chart at the identity, the real derivative of $`\exp` at $`0` is the identity of $`E`,
+which is complex linear; so $`\exp` is complex differentiable at $`0`, for every complex Lie group
+({name}`TauCeti.hasFDerivAt_extChartAt_mulInvariantExp_zero_complex`). When $`G` is commutative,
+$`\exp` is a homomorphism ({name}`GroupLieAlgebra.mulInvariantExp_add`), so near any $`v` it is
+$`w \mapsto \exp v \cdot \exp (w - v)`, a left translate of its germ at $`0`, and left translations
+of $`G` are holomorphic.
 
 ## Main results
 
-* `TauCeti.mdifferentiable_mulInvariantExp_complex` and
-  `TauCeti.contMDiff_mulInvariantExp_complex`: the real exponential of a commutative complex Lie
-  group is holomorphic.
+* {forward}`TauCeti.mdifferentiable_mulInvariantExp_complex` and
+  {forward}`TauCeti.contMDiff_mulInvariantExp_complex`: the real exponential of a commutative
+  complex Lie group is holomorphic.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), §15.1, for complex Lie groups as real Lie groups.
 -/
 
@@ -50,7 +53,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedSpace ℝ
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The exponential of a commutative complex Lie group is holomorphic.** -/
+/-- *The exponential of a commutative complex Lie group is holomorphic.* -/
 theorem mdifferentiable_mulInvariantExp_complex :
     haveI : LieGroup 𝓘(ℝ, E) ∞ G := LieGroup.restrictScalars_self ℝ (𝕜 := ℂ)
     MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, E) (fun v : E ↦
@@ -80,8 +83,8 @@ theorem mdifferentiable_mulInvariantExp_complex :
   rw [h]
   exact ((contMDiff_mul_left (I := 𝓘(ℂ, E)) (n := 1)).mdifferentiableAt one_ne_zero).comp v h₁
 
-/-- **The exponential of a commutative complex Lie group is an entire map**: it is `C^n` over `ℂ`
-for every `n`, including `n = ω`. -/
+/-- *The exponential of a commutative complex Lie group is an entire map*: it is $`C^n` over
+$`\mathbb{C}` for every {lean}`n`, including $`n = \omega`. -/
 theorem contMDiff_mulInvariantExp_complex (n : ℕ∞ω) :
     haveI : LieGroup 𝓘(ℝ, E) ∞ G := LieGroup.restrictScalars_self ℝ (𝕜 := ℂ)
     ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) n (fun v : E ↦

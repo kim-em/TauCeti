@@ -9,53 +9,62 @@ public import TauCeti.Geometry.Lie.Subgroup.Torus
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.Adjoint.InvariantForm
 import TauCeti.Topology.Algebra.Group.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of maximal tori
 
-In a compact finite-dimensional real Lie group `G`, all maximal tori are conjugate, and every torus
-is conjugate into any given maximal torus. So the dimension of a maximal torus, the rank of `G`,
-does not depend on the torus. No connectedness of `G` is needed.
+In a compact finite-dimensional real Lie group $`G`, all maximal tori are conjugate, and every torus
+is conjugate into any given maximal torus. So the dimension of a maximal torus, the rank of $`G`,
+does not depend on the torus. No connectedness of $`G` is needed.
 
 The proof is the classical maximization argument of Hunt, which needs no degree theory. Fix an
-`Ad`-invariant inner product `B` on the Lie algebra `𝔤`. Given `X Y : 𝔤`, the function
-`g ↦ B (Ad g X) Y` on the compact group `G` attains its maximum at some `g`, and differentiating
-along one-parameter subgroups at the maximum, using that each `ad Z` is skew for `B`, gives
-`⁅Ad g X, Y⁆ = 0` (`LeftInvariantDerivation.exists_Ad_lie_eq_zero`). Choose `Y` with `lieExp Y` a
-topological generator of a maximal torus `T`. Then the one-parameter subgroup of `Ad g X`
-centralizes `T`, so `Ad g X` lies in `Lie(T)`: every adjoint orbit in `𝔤` meets `Lie(T)`. Applying
-this to an `X` whose exponential topologically generates another torus `S` conjugates `S` into `T`.
+{name}`TauCeti.Lie.Ad`-invariant inner product $`B` on the Lie algebra $`\mathfrak{g}`. Given
+$`X Y : \mathfrak{g}`, the function $`g \mapsto B(\operatorname{Ad}(g)(X), Y)` on the compact group
+$`G` attains its maximum at some $`g`, and differentiating along one-parameter subgroups at the
+maximum, using that each $`\operatorname{ad}(Z)` is skew for $`B`, gives
+$`[\operatorname{Ad}(g)(X), Y] = 0` ({name}`LeftInvariantDerivation.exists_Ad_lie_eq_zero`). Choose
+$`Y` with $`\operatorname{lieExp}(Y)` a topological generator of a maximal torus $`T`. Then the
+one-parameter subgroup of $`\operatorname{Ad}(g)(X)` centralizes $`T`, so $`\operatorname{Ad}(g)(X)`
+lies in $`\operatorname{Lie}(T)`: every adjoint orbit in $`\mathfrak{g}` meets
+$`\operatorname{Lie}(T)`. Applying this to an $`X` whose exponential topologically generates another
+torus $`S` conjugates $`S` into $`T`.
 
-The conjugates of `T` therefore cover exactly the image of the exponential map
-(`TauCeti.Lie.IsMaximalTorus.iUnion_map_conj_eq_range_lieExp`). For a compact connected `G` they
-cover all of `G` as soon as `lieExp` is known to be surjective, which is a separate theorem.
+The conjugates of $`T` therefore cover exactly the image of the exponential map
+({forward}`TauCeti.Lie.IsMaximalTorus.iUnion_map_conj_eq_range_lieExp`). For a compact connected
+$`G` they cover all of $`G` as soon as {name}`lieExp` is known to be surjective, which is a separate
+theorem.
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`: every adjoint orbit meets the
-  Lie algebra of a maximal torus.
-* `TauCeti.Lie.IsMaximalTorus.iUnion_map_conj_eq_range_lieExp`: the conjugates of a maximal torus
-  cover exactly the image of the exponential map.
-* `TauCeti.Lie.IsMaximalTorus.exists_map_conj_le`: a torus is conjugate into any maximal torus.
-* `TauCeti.Lie.IsMaximalTorus.exists_map_conj_eq`: **any two maximal tori are conjugate**.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_map_conj_le_of_le`: a torus contained in a closed
-  subgroup `K` is conjugate into a maximal torus contained in `K` by an element of `K`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_map_conj_eq_of_le`: two maximal tori contained in a closed
-  subgroup `K` are conjugate by an element of `K`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_connectedComponentIn_map_conj_eq_of_le`: they are even
-  conjugate by an element of the identity component of `K`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_connectedComponentIn_mul_mem_normalizer_of_le`: if a
-  closed subgroup `K` contains `T` and `g T g⁻¹`, then `c g` normalizes `T` for some `c` in the
-  identity component of `K`.
-* `TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_map_conj_eq_of_map_conj_eq`: closed subgroups
-  that contain a maximal torus `T` and are conjugate are conjugate by the normalizer of `T`.
-* `TauCeti.Lie.IsMaximalTorus.finrank_lieSubalgebraOfSubgroup_eq`: any two maximal tori have the
-  same dimension.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup`: every adjoint orbit
+  meets the Lie algebra of a maximal torus.
+* {forward}`TauCeti.Lie.IsMaximalTorus.iUnion_map_conj_eq_range_lieExp`: the conjugates of a maximal
+  torus cover exactly the image of the exponential map.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_map_conj_le`: a torus is conjugate into any maximal
+  torus.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_map_conj_eq`: *any two maximal tori are conjugate*.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_map_conj_le_of_le`: a torus contained in a closed
+  subgroup $`K` is conjugate into a maximal torus contained in $`K` by an element of $`K`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_map_conj_eq_of_le`: two maximal tori contained in
+  a closed subgroup $`K` are conjugate by an element of $`K`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_connectedComponentIn_map_conj_eq_of_le`: they are
+  even conjugate by an element of the identity component of $`K`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_connectedComponentIn_mul_mem_normalizer_of_le`: if
+  a closed subgroup $`K` contains $`T` and $`g T g^{-1}`, then $`c g` normalizes $`T` for some $`c`
+  in the identity component of $`K`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_mem_normalizer_map_conj_eq_of_map_conj_eq`: closed
+  subgroups that contain a maximal torus $`T` and are conjugate are conjugate by the normalizer of
+  $`T`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.finrank_lieSubalgebraOfSubgroup_eq`: any two maximal tori
+  have the same dimension.
 
 ## References
 
-* G. A. Hunt, *A theorem of Élie Cartan*, Proc. Amer. Math. Soc. **7** (1956), 307–308.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* G. A. Hunt, _A theorem of Élie Cartan_, Proc. Amer. Math. Soc. *7* (1956), 307–308.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, § 1.
 -/
 
@@ -75,7 +84,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
-/-- **Every adjoint orbit meets the Lie algebra of a maximal torus.** -/
+/-- *Every adjoint orbit meets the Lie algebra of a maximal torus.* -/
 theorem IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup {T : Subgroup G}
     (hT : IsMaximalTorus T) (X : LeftInvariantDerivation I G) :
     ∃ g : G, Ad (I := I) g X ∈ lieSubalgebraOfSubgroup (I := I) T := by
@@ -98,7 +107,7 @@ theorem IsMaximalTorus.exists_Ad_mem_lieSubalgebraOfSubgroup {T : Subgroup G}
   rw [Subgroup.mem_centralizer_iff]
   exact fun t ht ↦ Subgroup.mem_centralizer_singleton_iff.mp (hle ht)
 
-/-- **The conjugates of a maximal torus cover exactly the image of the exponential map.** -/
+/-- *The conjugates of a maximal torus cover exactly the image of the exponential map.* -/
 theorem IsMaximalTorus.iUnion_map_conj_eq_range_lieExp {T : Subgroup G} (hT : IsMaximalTorus T) :
     ⋃ g : G, (T.map (MulAut.conj g).toMonoidHom : Set G) =
       Set.range (lieExp (I := I) (G := G)) := by
@@ -121,7 +130,7 @@ section Conjugacy
 variable (I)
 include I
 
-/-- **A torus is conjugate into any maximal torus.** -/
+/-- *A torus is conjugate into any maximal torus.* -/
 theorem IsMaximalTorus.exists_map_conj_le {S T : Subgroup G} (hT : IsMaximalTorus T)
     (hS : IsTorus S) : ∃ g : G, S.map (MulAut.conj g).toMonoidHom ≤ T := by
   let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -137,15 +146,15 @@ theorem IsMaximalTorus.exists_map_conj_le {S T : Subgroup G} (hT : IsMaximalToru
     MulEquiv.coe_toMonoidHom, MulAut.conj_apply, conj_lieExp]
   exact lieExp_mem_of_mem_lieSubalgebraOfSubgroup hT.isTorus.isClosed hg
 
-/-- **Conjugacy of maximal tori.** Any two maximal tori of a compact Lie group are conjugate. -/
+/-- *Conjugacy of maximal tori.* Any two maximal tori of a compact Lie group are conjugate. -/
 theorem IsMaximalTorus.exists_map_conj_eq {S T : Subgroup G} (hS : IsMaximalTorus S)
     (hT : IsMaximalTorus T) : ∃ g : G, S.map (MulAut.conj g).toMonoidHom = T := by
   let _ : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   obtain ⟨g, hg⟩ := hT.exists_map_conj_le I hS.isTorus
   exact ⟨g, (hS.map_conj g).eq_of_le hT.isTorus hg⟩
 
-/-- A torus contained in a closed subgroup `K` of a compact Lie group is conjugate into any maximal
-torus contained in `K`, by an element of `K`. -/
+/-- A torus contained in a closed subgroup {lean}`K` of a compact Lie group is conjugate into any
+maximal torus contained in {lean}`K`, by an element of {lean}`K`. -/
 theorem IsMaximalTorus.exists_mem_map_conj_le_of_le {K S T : Subgroup G}
     (hK : IsClosed (K : Set G)) (hT : IsMaximalTorus T) (hS : IsTorus S)
     (hSK : S ≤ K) (hTK : T ≤ K) : ∃ c ∈ K, S.map (MulAut.conj c).toMonoidHom ≤ T := by
@@ -171,8 +180,8 @@ theorem IsMaximalTorus.exists_mem_map_conj_le_of_le {K S T : Subgroup G}
   simpa only [Subgroup.mem_subgroupOf, MulAut.conj_apply, Subgroup.coe_mul,
     InvMemClass.coe_inv, MulEquiv.coe_toMonoidHom] using hmem
 
-/-- Two maximal tori of a compact Lie group that lie in a closed subgroup `K` are conjugate by an
-element of `K`. -/
+/-- Two maximal tori of a compact Lie group that lie in a closed subgroup {lean}`K` are conjugate by
+an element of {lean}`K`. -/
 theorem IsMaximalTorus.exists_mem_map_conj_eq_of_le {K S T : Subgroup G}
     (hK : IsClosed (K : Set G)) (hS : IsMaximalTorus S) (hT : IsMaximalTorus T)
     (hSK : S ≤ K) (hTK : T ≤ K) : ∃ c ∈ K, S.map (MulAut.conj c).toMonoidHom = T := by
@@ -180,8 +189,8 @@ theorem IsMaximalTorus.exists_mem_map_conj_eq_of_le {K S T : Subgroup G}
   obtain ⟨c, hc, hle⟩ := hT.exists_mem_map_conj_le_of_le I hK hS.isTorus hSK hTK
   exact ⟨c, hc, (hS.map_conj c).eq_of_le hT.isTorus hle⟩
 
-/-- Two maximal tori of a compact Lie group that lie in a closed subgroup `K` are conjugate by an
-element of the identity component of `K`. -/
+/-- Two maximal tori of a compact Lie group that lie in a closed subgroup {lean}`K` are conjugate by
+an element of the identity component of {lean}`K`. -/
 theorem IsMaximalTorus.exists_mem_connectedComponentIn_map_conj_eq_of_le {K S T : Subgroup G}
     (hK : IsClosed (K : Set G)) (hS : IsMaximalTorus S) (hT : IsMaximalTorus T)
     (hSK : S ≤ K) (hTK : T ≤ K) :
@@ -200,8 +209,9 @@ theorem IsMaximalTorus.exists_mem_connectedComponentIn_map_conj_eq_of_le {K S T 
     (hle hS.isTorus hSK) (hle hT.isTorus hTK)
   exact ⟨c, hK₀ ▸ hc, hmap⟩
 
-/-- If a closed subgroup `K` contains a maximal torus `T` of a compact Lie group and its conjugate
-`g T g⁻¹`, then `c g` normalizes `T` for some `c` in the identity component of `K`. -/
+/-- If a closed subgroup {lean}`K` contains a maximal torus {lean}`T` of a compact Lie group and its
+conjugate $`g T g^{-1}`, then $`c g` normalizes {lean}`T` for some $`c` in the identity component of
+{lean}`K`. -/
 theorem IsMaximalTorus.exists_mem_connectedComponentIn_mul_mem_normalizer_of_le
     {K T : Subgroup G} (hK : IsClosed (K : Set G)) (hT : IsMaximalTorus T) (hTK : T ≤ K) {g : G}
     (hgK : T.map (MulAut.conj g).toMonoidHom ≤ K) :
@@ -213,10 +223,10 @@ theorem IsMaximalTorus.exists_mem_connectedComponentIn_mul_mem_normalizer_of_le
   rw [Subgroup.mem_normalizer_iff_map_conj_eq, map_mul]
   exact (Subgroup.map_map _ _ _).symm.trans hmap
 
-/-- **Closed subgroups containing a maximal torus that are conjugate are conjugate by its
-normalizer.** If closed subgroups `K` and `K'` of a compact Lie group both contain a maximal torus
-`T` and `g K g⁻¹ = K'`, then `n K n⁻¹ = K'` for some `n` normalizing `T`. Only `K'` needs to be
-closed. -/
+/-- *Closed subgroups containing a maximal torus that are conjugate are conjugate by its
+normalizer.* If closed subgroups {lean}`K` and {lean}`K'` of a compact Lie group both contain a
+maximal torus {lean}`T` and $`g K g^{-1} = K'`, then $`n K n^{-1} = K'` for some $`n` normalizing
+{lean}`T`. Only {lean}`K'` needs to be closed. -/
 theorem IsMaximalTorus.exists_mem_normalizer_map_conj_eq_of_map_conj_eq {K K' T : Subgroup G}
     (hK' : IsClosed (K' : Set G)) (hT : IsMaximalTorus T) (hTK : T ≤ K) (hTK' : T ≤ K') {g : G}
     (hg : K.map (MulAut.conj g).toMonoidHom = K') :
@@ -234,7 +244,7 @@ theorem IsMaximalTorus.exists_mem_normalizer_map_conj_eq_of_map_conj_eq {K K' T 
 
 end Conjugacy
 
-/-- **Any two maximal tori of a compact Lie group have the same dimension**, so the rank of the
+/-- *Any two maximal tori of a compact Lie group have the same dimension*, so the rank of the
 group is well defined. -/
 theorem IsMaximalTorus.finrank_lieSubalgebraOfSubgroup_eq {S T : Subgroup G}
     (hS : IsMaximalTorus S) (hT : IsMaximalTorus T) :

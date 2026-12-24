@@ -8,53 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.BoundaryFlow.Global
 public import TauCeti.Topology.Category.TopCat.GlueData.PartialHomeomorph
 import TauCeti.Geometry.Manifold.IntegralCurve.SmoothFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the inward flow up to the boundary
 
-Let `M` be a compact smooth Hausdorff manifold modeled on the Euclidean half-space `𝓡∂ (n + 1)`
-and `v` a smooth vector field on `M` pointing inward along the boundary. Its forward integral
-curves exist for all positive time
-(`TauCeti.exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg`), and this file shows that they
-depend continuously on their initial point, up to and including the boundary: the flow
-`(x, t) ↦ forwardIntegralCurve v x t` is continuous on `M × [0, ∞)`
-(`TauCeti.continuousOn_forwardIntegralCurve_of_isOutwardPointing_neg`).
+Let $`M` be a compact smooth Hausdorff manifold modeled on the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)` and $`v` a smooth vector field on $`M` pointing inward along the
+boundary. Its forward integral curves exist for all positive time
+({name}`TauCeti.exists_isMIntegralCurveOn_Ici_of_isOutwardPointing_neg`), and this file shows that
+they depend continuously on their initial point, up to and including the boundary: the flow
+$`(x, t) \mapsto \operatorname{forwardIntegralCurve}(v, x, t)` is continuous on
+$`M \times [0, \infty)`
+({forward}`TauCeti.continuousOn_forwardIntegralCurve_of_isOutwardPointing_neg`).
 
-For a field `V` pointing outward along the boundary (`TauCeti.IsOutwardPointingField`), this is
-the continuity of its backward flow `(x, t) ↦ forwardIntegralCurve (-V) x (-t)` on `M × (-∞, 0]`
-(`TauCeti.IsOutwardPointingField.continuousOn_forwardIntegralCurve_neg`). Its restriction to
-`∂M × (-∞, 0)` is the collar of the boundary inside the interior of `M`, and its restriction to
-`∂M × {0}` is the inclusion of the boundary. So any open partial homeomorphism
-`e : ℝ × ∂M ⇀ int M` with source `(-∞, 0) × ∂M` given by the backward flow extends continuously to
-`(-∞, 0] × ∂M` in `M`, sending the slice `{0} × ∂M` outside the interior. Hence the space obtained
-by gluing the cylinder `ℝ × ∂M` to the interior of `M` along `e`, which is `M` with the end
-`[0, ∞) × ∂M` attached along the boundary, is Hausdorff
-(`TauCeti.IsOutwardPointingField.t2Space_glueData`). For the Liouville field of a compact
-Liouville domain `W` this is the underlying space of the completion of `W`.
+For a field $`V` pointing outward along the boundary ({name}`TauCeti.IsOutwardPointingField`), this
+is the continuity of its backward flow
+$`(x, t) \mapsto \operatorname{forwardIntegralCurve}(-V, x, -t)` on $`M \times (-\infty, 0]`
+({forward}`TauCeti.IsOutwardPointingField.continuousOn_forwardIntegralCurve_neg`). Its restriction
+to $`\partial M \times (-\infty, 0)` is the collar of the boundary inside the interior of $`M`, and
+its restriction to $`\partial M \times \{0\}` is the inclusion of the boundary. So any open partial
+homeomorphism $`e : \mathbb{R} \times \partial M \rightharpoonup \operatorname{int} M` with source
+$`(-\infty, 0) \times \partial M` given by the backward flow extends continuously to
+$`(-\infty, 0] \times \partial M` in $`M`, sending the slice $`\{0\} \times \partial M` outside the
+interior. Hence the space obtained by gluing the cylinder $`\mathbb{R} \times \partial M` to the
+interior of $`M` along $`e`, which is $`M` with the end $`[0, \infty) \times \partial M` attached
+along the boundary, is Hausdorff ({forward}`TauCeti.IsOutwardPointingField.t2Space_glueData`). For
+the Liouville field of a compact Liouville domain $`W` this is the underlying space of the
+completion of $`W`.
 
-The proof of continuity is local in time. Near an interior point, the integral curves are the
-curves of a local flow continuous near time `0` (`TauCeti.Manifold.exists_contMDiffAt_localFlow`);
+The proof of continuity is local in time. Near an interior point, the integral curves are the curves
+of a local flow continuous near time $`0` ({name}`TauCeti.Manifold.exists_contMDiffAt_localFlow`);
 near a boundary point, they are the curves of the local inward flow, continuous on a neighbourhood
-times `[0, ε)` (`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`). By compactness,
-the flow is continuous on `M × [0, ε)` for one `ε > 0`. The flow law
-`φ (x, t) = φ (φ (x, t - ε / 2), ε / 2)` then propagates continuity to `M × [0, k ε / 2)` for
-every `k` by induction.
+times $`[0, \varepsilon)` ({name}`TauCeti.exists_contMDiffOn_localFlow_of_isOutwardPointing_neg`).
+By compactness, the flow is continuous on $`M \times [0, \varepsilon)` for one $`\varepsilon > 0`.
+The flow law $`\varphi (x, t) = \varphi (\varphi (x, t - \varepsilon / 2), \varepsilon / 2)` then
+propagates continuity to $`M \times [0, k \varepsilon / 2)` for every $`k` by induction.
 
 ## Main results
 
-* `TauCeti.continuousOn_forwardIntegralCurve_of_isOutwardPointing_neg`: the forward flow of an
-  inward field on a compact manifold with boundary is continuous on `M × [0, ∞)`.
-* `TauCeti.IsOutwardPointingField.continuousOn_forwardIntegralCurve_neg`: the backward flow of an
-  outward field is continuous on `M × (-∞, 0]`.
-* `TauCeti.IsOutwardPointingField.t2Space_glueData`: the cylinder glued to the interior along the
-  backward flow collar gives a Hausdorff space.
+* {forward}`TauCeti.continuousOn_forwardIntegralCurve_of_isOutwardPointing_neg`: the forward flow of
+  an inward field on a compact manifold with boundary is continuous on $`M \times [0, \infty)`.
+* {forward}`TauCeti.IsOutwardPointingField.continuousOn_forwardIntegralCurve_neg`: the backward flow
+  of an outward field is continuous on $`M \times (-\infty, 0]`.
+* {forward}`TauCeti.IsOutwardPointingField.t2Space_glueData`: the cylinder glued to the interior
+  along the backward flow collar gives a Hausdorff space.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.12 (the fundamental theorem on flows, for the continuity of the flow
   domain and the flow) and Theorem 9.25 (flowing the boundary inward).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 2(a) (the completion of a Liouville domain).
 -/
 
@@ -103,8 +110,8 @@ private theorem exists_continuousOn_localFlow
 variable [T2Space M] [CompactSpace M]
 
 /-- Near every point of a compact manifold with boundary, the forward flow of an inward-pointing
-smooth field is continuous, within `M × [0, ∞)`, at every point of a neighbourhood times a short
-time interval `[0, ε)`. -/
+smooth field is continuous, within $`M \times [0, \infty)`, at every point of a neighbourhood times
+a short time interval $`[0, \varepsilon)`. -/
 private theorem exists_mem_nhds_forall_continuousWithinAt_forwardIntegralCurve
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -128,9 +135,9 @@ private theorem exists_mem_nhds_forall_continuousWithinAt_forwardIntegralCurve
   exact ((hΦ (x, t) ⟨interior_subset hx, ht⟩).congr heq
     (heq ⟨interior_subset hx, ht⟩)).mono_of_mem_nhdsWithin hmem
 
-/-- **A uniform time of continuity.** On a compact manifold with boundary, the forward flow of an
-inward-pointing smooth field is continuous, within `M × [0, ∞)`, at every point of `M × [0, ε)`,
-for some `ε > 0`. -/
+/-- *A uniform time of continuity.* On a compact manifold with boundary, the forward flow of an
+inward-pointing smooth field is continuous, within $`M \times [0, \infty)`, at every point of
+$`M \times [0, \varepsilon)`, for some $`\varepsilon > 0`. -/
 private theorem exists_pos_forall_continuousWithinAt_forwardIntegralCurve
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -150,9 +157,9 @@ private theorem exists_pos_forall_continuousWithinAt_forwardIntegralCurve
   rw [Real.dist_eq, sub_zero, abs_of_nonneg ht.1]
   exact ht.2
 
-/-- **Continuity of the inward flow.** On a compact Hausdorff manifold with boundary, the forward
-flow `(x, t) ↦ forwardIntegralCurve v x t` of a smooth vector field `v` pointing inward along the
-boundary is continuous on `M × [0, ∞)`. -/
+/-- *Continuity of the inward flow.* On a compact Hausdorff manifold with boundary, the forward flow
+{lean}`fun ((x, t) : M × ℝ) ↦ TauCeti.forwardIntegralCurve v x t` of a smooth vector field {lean}`v`
+pointing inward along the boundary is continuous on $`M \times [0, \infty)`. -/
 theorem continuousOn_forwardIntegralCurve_of_isOutwardPointing_neg
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -206,21 +213,24 @@ variable [T2Space M] [CompactSpace M]
   {V : (x : M) → TangentSpace (𝓡∂ (n + 1)) x} (hV : IsOutwardPointingField V)
 include hV
 
-/-- **Continuity of the backward flow of an outward field.** On a compact Hausdorff manifold with
-boundary, for a smooth vector field `V` pointing outward along the boundary, the backward flow
-`(x, t) ↦ forwardIntegralCurve (-V) x (-t)` is continuous on `M × (-∞, 0]`. -/
+/-- *Continuity of the backward flow of an outward field.* On a compact Hausdorff manifold with
+boundary, for a smooth vector field {lean}`V` pointing outward along the boundary, the backward flow
+{lean}`fun ((x, t) : M × ℝ) ↦ TauCeti.forwardIntegralCurve (-V) x (-t)` is continuous on
+$`M \times (-\infty, 0]`. -/
 theorem continuousOn_forwardIntegralCurve_neg :
     ContinuousOn (fun p : M × ℝ ↦ forwardIntegralCurve (-V) p.1 (-p.2)) (univ ×ˢ Iic 0) :=
   (continuousOn_forwardIntegralCurve_of_isOutwardPointing_neg hV.contMDiff_neg
     hV.isOutwardPointing_neg_neg).comp (continuous_fst.prodMk continuous_snd.neg).continuousOn
     fun _ hp ↦ ⟨mem_univ _, neg_nonneg.2 hp.2⟩
 
-/-- **The gluing along the backward flow collar is Hausdorff.** On a compact Hausdorff manifold
-`M` with boundary, let `V` be a smooth vector field pointing outward along the boundary and `e` an
-open partial homeomorphism from the cylinder `ℝ × ∂M` to the interior of `M`, with source
-`(-∞, 0) × ∂M`, given there by the backward flow `(t, s) ↦ forwardIntegralCurve (-V) s (-t)`.
-Then the space obtained by gluing `ℝ × ∂M` to the interior of `M` along `e`, which is `M` with
-the end `[0, ∞) × ∂M` attached along the boundary, is Hausdorff. -/
+/-- *The gluing along the backward flow collar is Hausdorff.* On a compact Hausdorff manifold
+{lean}`M` with boundary, let {lean}`V` be a smooth vector field pointing outward along the boundary
+and {lean}`e` an open partial homeomorphism from the cylinder $`\mathbb{R} \times \partial M` to the
+interior of {lean}`M`, with source $`(-\infty, 0) \times \partial M`, given there by the backward
+flow {lean}`fun ((t, s) : ℝ × (𝓡∂ (n + 1)).boundary M) ↦ forwardIntegralCurve (-V) s (-t)`. Then the
+space obtained by gluing $`\mathbb{R} \times \partial M` to the interior of {lean}`M` along
+{lean}`e`, which is {lean}`M` with the end $`[0, \infty) \times \partial M` attached along the
+boundary, is Hausdorff. -/
 theorem t2Space_glueData
     {e : OpenPartialHomeomorph (ℝ × (𝓡∂ (n + 1)).boundary M) ((𝓡∂ (n + 1)).interior M)}
     (hsource : e.source = Prod.fst ⁻¹' Iio 0)

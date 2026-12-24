@@ -10,64 +10,76 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Stabilizer
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.Subgroup.CartanChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine slices through a coadjoint orbit
 
-Let `G` be a real Lie group with Lie algebra `𝔤 = GroupLieAlgebra I G`, let `ν ∈ 𝔤*` have
-coadjoint stabilizer `G_ν` and infinitesimal stabilizer `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`, and let `𝔮 ⊆ 𝔤`
-be a subspace with `𝔤_ν + 𝔮 = 𝔤`, for instance a complement of `𝔤_ν`. The tangent space of the
-coadjoint orbit `O = G · ν` at `ν` is the annihilator `𝔤_ν⁰`, and `𝔤_ν⁰ ∩ 𝔮⁰ = (𝔤_ν + 𝔮)⁰ = 0`,
-so the tangent spaces at `ν` of `O` and of the affine subspace `ν + 𝔮⁰` of the covectors agreeing
-with `ν` on `𝔮` meet only in `0`. When `𝔮` is a complement of `𝔤_ν`, their dimensions add up to
-`dim 𝔤`, and the slice `ν + 𝔮⁰` is transverse to `O` at `ν`. This file proves the corresponding
-statements near `ν`.
+Let $`G` be a real Lie group with Lie algebra $`\mathfrak{g} = ` {name}`GroupLieAlgebra` $`I\ G`,
+let $`\nu \in \mathfrak{g}^*` have coadjoint stabilizer $`G_{\nu}` and infinitesimal stabilizer
+$`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`, and let $`\mathfrak{q} \subseteq \mathfrak{g}`
+be a subspace with $`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`, for instance a complement of
+$`\mathfrak{g}_{\nu}`. The tangent space of the coadjoint orbit $`O = G \cdot \nu` at $`\nu` is the
+annihilator $`\mathfrak{g}_{\nu}^0`, and
+$`\mathfrak{g}_{\nu}^0 \cap \mathfrak{q}^0 = (\mathfrak{g}_{\nu} + \mathfrak{q})^0 = 0`, so the
+tangent spaces at $`\nu` of $`O` and of the affine subspace $`\nu + \mathfrak{q}^0` of the covectors
+agreeing with $`\nu` on $`\mathfrak{q}` meet only in $`0`. When $`\mathfrak{q}` is a complement of
+$`\mathfrak{g}_{\nu}`, their dimensions add up to $`\dim \mathfrak{g}`, and the slice
+$`\nu + \mathfrak{q}^0` is transverse to $`O` at $`\nu`. This file proves the corresponding
+statements near $`\nu`.
 
-* **In the group.** Every `g ∈ G` near `1` with `Ad*_g ν = ν` on `𝔮` lies in `G_ν`
-  (`TauCeti.Lie.eventually_coadjointRepresentation_eq_of_forall_apply_eq`).
-* **On the orbit.** If `O` is locally closed in `𝔤*` and `G` is σ-compact, every covector of `O`
-  near `ν` which agrees with `ν` on `𝔮` is `ν`
-  (`Module.Dual.eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq`).
+* *In the group.* Every $`g \in G` near $`1` with $`\operatorname{Ad}^*_g \nu = \nu` on
+  $`\mathfrak{q}` lies in $`G_{\nu}`
+  ({forward}`TauCeti.Lie.eventually_coadjointRepresentation_eq_of_forall_apply_eq`).
+* *On the orbit.* If $`O` is locally closed in $`\mathfrak{g}^*` and $`G` is σ-compact, every
+  covector of $`O` near $`\nu` which agrees with $`\nu` on $`\mathfrak{q}` is $`\nu`
+  ({forward}`Module.Dual.eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq`).
 
 The proofs combine three facts.
 
-* Near `1`, every element of `G` is a product `(exp Y)⁻¹ · h` with `h ∈ G_ν` and `Y` small in a
-  complement `𝔠` of `𝔤_ν`, by the local cross-section of the closed subgroup `G_ν`
-  (`TauCeti.Lie.exists_tendsto_lieExp_mul_mem_of_isClosed`). Then
-  `Ad*_g ν = Ad*_(exp Y)⁻¹ ν`.
-* The adjoint-exponential formula `Ad (exp Y) = exp (ad Y)`
-  (`TauCeti.Lie.tangentAd_mulInvariantExp_apply`) writes `(Ad*_(exp Y)⁻¹ ν)(η) = ν (exp (ad Y) η)`,
-  whose derivative at `Y = 0` is `Y ↦ (η ↦ ν ⁅Y, η⁆)`. Read on `𝔮`, this derivative is injective
-  on `𝔠`: if `ν ⁅Y, 𝔮⁆ = 0`, then also `ν ⁅Y, 𝔤_ν⁆ = 0` by antisymmetry, so `Y ∈ 𝔤_ν ∩ 𝔠 = 0`
-  (`TauCeti.mem_lieAnnihilator_of_forall_apply_lie_eq_zero`). A map whose derivative at a point
-  is injective takes its value at that point nowhere else nearby
-  (`HasFDerivAt.eventually_ne`), so `Y = 0`.
-* If `O` is locally closed, its orbit map `G ⧸ G_ν → 𝔤*` is a topological embedding
-  (`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`), so the covectors of `O` near `ν`
-  are the `Ad*_g ν` with `g` near `1`.
+* Near $`1`, every element of $`G` is a product $`(\exp Y)^{-1} \cdot h` with $`h \in G_{\nu}` and
+  $`Y` small in a complement $`\mathfrak{c}` of $`\mathfrak{g}_{\nu}`, by the local cross-section of
+  the closed subgroup $`G_{\nu}` ({name}`TauCeti.Lie.exists_tendsto_lieExp_mul_mem_of_isClosed`).
+  Then $`\operatorname{Ad}^*_g \nu = \operatorname{Ad}^*_{(\exp Y)^{-1}} \nu`.
+* The adjoint-exponential formula $`\operatorname{Ad}(\exp Y) = \exp(\operatorname{ad} Y)`
+  ({name}`TauCeti.Lie.tangentAd_mulInvariantExp_apply`) writes
+  $`(\operatorname{Ad}^*_{(\exp Y)^{-1}} \nu)(\eta) = \nu(\exp(\operatorname{ad} Y)(\eta))`, whose
+  derivative at $`Y = 0` is $`Y \mapsto (\eta \mapsto \nu([Y, \eta]))`. Read on $`\mathfrak{q}`,
+  this derivative is injective on $`\mathfrak{c}`: if $`\nu([Y, \mathfrak{q}]) = 0`, then also
+  $`\nu([Y, \mathfrak{g}_{\nu}]) = 0` by antisymmetry, so
+  $`Y \in \mathfrak{g}_{\nu} \cap \mathfrak{c} = 0`
+  ({name}`TauCeti.mem_lieAnnihilator_of_forall_apply_lie_eq_zero`). A map whose derivative at a
+  point is injective takes its value at that point nowhere else nearby
+  ({name}`HasFDerivAt.eventually_ne`), so $`Y = 0`.
+* If $`O` is locally closed, its orbit map $`G / G_{\nu} \to \mathfrak{g}^*` is a topological
+  embedding ({name}`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`), so the covectors
+  of $`O` near $`\nu` are the $`\operatorname{Ad}^*_g \nu` with $`g` near $`1`.
 
-Local closedness is used only to know that the covectors of `O` near `ν` are the `Ad*_g ν` with
-`g` near `1`. A coadjoint orbit which is not locally closed also accumulates at `ν` through
-covectors `Ad*_g ν` with `g` far from `G_ν`, about which the statement in the group says
-nothing.
+Local closedness is used only to know that the covectors of $`O` near $`\nu` are the
+$`\operatorname{Ad}^*_g \nu` with $`g` near $`1`. A coadjoint orbit which is not locally closed also
+accumulates at $`\nu` through covectors $`\operatorname{Ad}^*_g \nu` with $`g` far from $`G_{\nu}`,
+about which the statement in the group says nothing.
 
-This is the input for the local model of a Hamiltonian action near a point whose moment value is
-not fixed by the coadjoint action: there the moment map of the Marle–Guillemin–Sternberg model
-takes the values `Ad*_g (ν + λ)` with `λ` small in `𝔮⁰`, and such a value lies on `O` exactly when
-`λ = 0` (see `TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.OrbitPreimage`).
+This is the input for the local model of a Hamiltonian action near a point whose moment value is not
+fixed by the coadjoint action: there the moment map of the Marle–Guillemin–Sternberg model takes the
+values $`\operatorname{Ad}^*_g (\nu + \lambda)` with $`\lambda` small in $`\mathfrak{q}^0`, and such
+a value lies on $`O` exactly when $`\lambda = 0` (see
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Induced.OrbitPreimage`).
 
 ## Main results
 
-* `TauCeti.Lie.eventually_coadjointRepresentation_eq_of_forall_apply_eq`: near `1`, an element
-  fixing `ν` on `𝔮` fixes `ν`.
-* `Module.Dual.eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq`: near `ν`, a locally closed
-  coadjoint orbit meets `ν + 𝔮⁰` only at `ν`.
+* {forward}`TauCeti.Lie.eventually_coadjointRepresentation_eq_of_forall_apply_eq`: near $`1`, an
+  element fixing $`\nu` on $`\mathfrak{q}` fixes $`\nu`.
+* {forward}`Module.Dual.eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq`: near $`\nu`, a
+  locally closed coadjoint orbit meets $`\nu + \mathfrak{q}^0` only at $`\nu`.
 
 ## References
 
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, p. 8 (reduction at a locally closed coadjoint orbit).
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser, 2004, Section 7.2 (the moment map of the local model).
 -/
 
@@ -89,8 +101,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {ν : Module.Dual ℝ (GroupLieAlgebra I G)} {𝔮 : Submodule ℝ (GroupLieAlgebra I G)}
 
 variable (I G) in
-/-- The adjoint representation `X ↦ ad X` of the Lie algebra, as a continuous linear map into the
-bounded operators on the model space. -/
+/-- The adjoint representation $`X \mapsto ad X` of the Lie algebra, as a continuous linear map into
+the bounded operators on the model space. -/
 private def adCLM : E →L[ℝ] E →L[ℝ] E :=
   LinearMap.toContinuousLinearMap
     (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ
@@ -100,9 +112,11 @@ private def adCLM : E →L[ℝ] E →L[ℝ] E :=
 private theorem adCLM_apply (X Y : GroupLieAlgebra I G) : adCLM I G X Y = ⁅X, Y⁆ :=
   rfl
 
-/-- **Local injectivity of `Y ↦ ν ∘ exp (ad Y)` on `𝔮`.** For a subspace `𝔠` meeting `𝔤_ν` only
-in `0` and `𝔤_ν + 𝔮 = 𝔤`, every small `Y ∈ 𝔠` with `ν (exp (ad Y) η) = ν η` for all `η ∈ 𝔮` is
-`0`. -/
+/-- *Local injectivity of $`Y \mapsto \nu \circ \exp(\operatorname{ad} Y)` on {lean}`𝔮`.* For a
+subspace {lean}`𝔠` meeting $`\mathfrak{g}_{\nu}` only in $`0` and
+$`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`, every small $`Y \in \mathfrak{c}` with
+$`\nu(\exp(\operatorname{ad} Y)(\eta)) = \nu(\eta)` for all $`\eta \in \mathfrak{q}` is $`0`.
+-/
 private theorem eventually_eq_zero_of_forall_apply_exp_adCLM_eq {𝔠 : Submodule ℝ E}
     (h𝔠 : ∀ Y ∈ 𝔠, (show GroupLieAlgebra I G from Y) ∈ lieAnnihilator ℝ (GroupLieAlgebra I G) ν →
       Y = 0)
@@ -158,8 +172,8 @@ private theorem eventually_eq_zero_of_forall_apply_exp_adCLM_eq {𝔠 : Submodul
   rw [hΛ, hΛ, map_zero, NormedSpace.exp_zero]
   exact hYη (π ξ) (hπ𝔮 ξ)
 
-/-- A left-invariant derivation in a complement of the Lie algebra of `G_ν` whose value at `1`
-lies in `𝔤_ν` is `0`. -/
+/-- A left-invariant derivation in a complement of the Lie algebra of $`G_{\nu}` whose value at $`1`
+lies in $`\mathfrak{g}_{\nu}` is $`0`. -/
 private theorem eq_zero_of_mem_of_mem_lieAnnihilator [T2Space G]
     {𝔠 : Submodule ℝ (LeftInvariantDerivation I G)} (h𝔠 : Disjoint (lieSubalgebraOfSubgroup (I := I)
       ((coadjointRepresentation ℝ I G).stabilizer ν)).toSubmodule 𝔠)
@@ -173,10 +187,11 @@ private theorem eq_zero_of_mem_of_mem_lieAnnihilator [T2Space G]
     LieEquiv.coe_toLieHom, leftInvariantDerivationLieEquivGroupLieAlgebra_apply]
   exact hXν
 
-/-- **A transverse coordinate to the coadjoint stabilizer near `1`.** Near `1`, every `g ∈ G` is
-`exp (-Y) · h` with `h ∈ G_ν`, for a coordinate `Y` tending to `0` in a subspace `𝔠` of `𝔤`
-meeting `𝔤_ν` only in `0`: this is the local cross-section of the closed subgroup `G_ν`
-(`TauCeti.Lie.exists_tendsto_lieExp_mul_mem_of_isClosed`), read in the model space. -/
+/-- *A transverse coordinate to the coadjoint stabilizer near $`1`.* Near $`1`, every $`g \in G` is
+$`\exp (-Y) \cdot h` with $`h \in G_{\nu}`, for a coordinate $`Y` tending to $`0` in a subspace
+$`\mathfrak{c}` of $`\mathfrak{g}` meeting $`\mathfrak{g}_{\nu}` only in $`0`: this is the local
+cross-section of the closed subgroup $`G_{\nu}`
+({name}`TauCeti.Lie.exists_tendsto_lieExp_mul_mem_of_isClosed`), read in the model space. -/
 private theorem exists_tendsto_mulInvariantExp_mul_mem_stabilizer [T2Space G] :
     ∃ 𝔠 : Submodule ℝ E,
       (∀ Y ∈ 𝔠, (show GroupLieAlgebra I G from Y) ∈ lieAnnihilator ℝ (GroupLieAlgebra I G) ν →
@@ -205,10 +220,13 @@ private theorem exists_tendsto_mulInvariantExp_mul_mem_stabilizer [T2Space G] :
       (lieExp_eq_mulInvariantExp _).symm
     rwa [hexp]
 
-/-- **Near `1`, the elements fixing `ν` on `𝔮` fix `ν`.** Let `𝔮 ⊆ 𝔤` be a subspace with
-`𝔤_ν + 𝔮 = 𝔤`, for instance a complement of the infinitesimal coadjoint stabilizer `𝔤_ν`. Then
-every `g ∈ G` near `1` with `(Ad*_g ν)(ξ) = ν(ξ)` for all `ξ ∈ 𝔮` lies in the coadjoint stabilizer
-`G_ν`. -/
+/-- *Near $`1`, the elements fixing {lean}`ν` on {lean}`𝔮` fix {lean}`ν`.* Let
+$`\mathfrak{q} \subseteq \mathfrak{g}` be a subspace with
+$`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`, for instance a complement of the infinitesimal
+coadjoint stabilizer $`\mathfrak{g}_{\nu}`. Then every $`g \in G` near $`1` with
+$`(\operatorname{Ad}^*_g \nu)(\xi) = \nu(\xi)` for all $`\xi \in \mathfrak{q}` lies in the coadjoint
+stabilizer $`G_{\nu}`.
+-/
 theorem eventually_coadjointRepresentation_eq_of_forall_apply_eq
     (h𝔮 : Codisjoint (lieAnnihilator ℝ (GroupLieAlgebra I G) ν).toSubmodule 𝔮) :
     ∀ᶠ g in 𝓝 (1 : G), (∀ ξ ∈ 𝔮, coadjointRepresentation ℝ I G g ν ξ = ν ξ) →
@@ -253,10 +271,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {ν : Module.Dual ℝ (GroupLieAlgebra I G)} {𝔮 : Submodule ℝ (GroupLieAlgebra I G)}
 
 variable (ν) in
-/-- **A locally closed coadjoint orbit meets the affine slice `ν + 𝔮⁰` only at `ν`, near `ν`.**
-Let `G` be σ-compact, let the coadjoint orbit `O` of `ν` be locally closed in `𝔤*`, and let
-`𝔮 ⊆ 𝔤` be a subspace with `𝔤_ν + 𝔮 = 𝔤`. Then every covector `λ ∈ O` near `ν` with
-`λ(ξ) = ν(ξ)` for all `ξ ∈ 𝔮` is `ν`. -/
+/-- *A locally closed coadjoint orbit meets the affine slice $`\nu + \mathfrak{q}^0` only at
+{lean}`ν`, near {lean}`ν`.* Let {lean}`G` be σ-compact, let the coadjoint orbit $`O` of {lean}`ν` be
+locally closed in $`\mathfrak{g}^*`, and let $`\mathfrak{q} \subseteq \mathfrak{g}` be a subspace
+with $`\mathfrak{g}_{\nu} + \mathfrak{q} = \mathfrak{g}`. Then every covector $`\lambda \in O` near
+{lean}`ν` with $`\lambda(\xi) = \nu(\xi)` for all $`\xi \in \mathfrak{q}` is {lean}`ν`. -/
 theorem eventually_eq_of_mem_range_orbitMap_of_forall_apply_eq [SigmaCompactSpace G]
     (hO : IsLocallyClosed (range ((coadjointRepresentation ℝ I G).orbitMap ν)))
     (h𝔮 : Codisjoint (lieAnnihilator ℝ (GroupLieAlgebra I G) ν).toSubmodule 𝔮) :

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic
 public import TauCeti.Geometry.Manifold.Algebra.ComplexSmoothFunctions
 import TauCeti.Geometry.Manifold.MFDeriv.Localized
 
+set_option doc.verso true
+
 /-!
 # Complex algebraic cotangent spaces of real manifolds
 
@@ -18,18 +20,17 @@ value and zero differential. Its algebraic cotangent space is therefore the spac
 complex-valued real-linear covectors, with its natural complex scalar action.
 These are real-smooth functions, not holomorphic functions.
 
-The square-ideal calculation reduces to real and imaginary parts and the real Hadamard
-factorization in `TauCeti.mem_smoothVanishingIdeal_sq_iff_of_isInteriorPoint`.
-The quotient and its descent use Mathlib's
-`Ideal.Cotangent` and `Ideal.Cotangent.lift`. Inclusion of real functions induces a real-linear
-map on cotangent spaces via `Ideal.mapCotangent`. Pullback of functions induces complex-linear
-maps on these quotients, corresponding to precomposition of covectors with the differential.
-In particular, open restriction is an isomorphism. These constructions parallel the real
-cotangent pullback in `TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic`.
+The square-ideal calculation reduces to real and imaginary parts and the real Hadamard factorization
+in {name}`TauCeti.mem_smoothVanishingIdeal_sq_iff_of_isInteriorPoint`. The quotient and its descent
+use Mathlib's {name}`Ideal.Cotangent` and {name}`Ideal.Cotangent.lift`. Inclusion of real functions
+induces a real-linear map on cotangent spaces via {name}`Ideal.mapCotangent`. Pullback of functions
+induces complex-linear maps on these quotients, corresponding to precomposition of covectors with
+the differential. In particular, open restriction is an isomorphism. These constructions parallel
+the real cotangent pullback in {module}`TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer,
   1993, §§1.3–1.6.
 -/
 

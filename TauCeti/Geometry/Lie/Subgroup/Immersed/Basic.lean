@@ -9,51 +9,60 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Topology.Connected.TotallyDisconnected
 import TauCeti.Geometry.Lie.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersed Lie subgroups
 
-An immersed Lie subgroup of a Lie group `G` need not use the topology inherited from `G`.  For
+An immersed Lie subgroup of a Lie group $`G` need not use the topology inherited from $`G`. For
 example, a dense one-parameter subgroup of a torus has its natural one-dimensional manifold
-topology, which is finer than its subspace topology.  Consequently, an immersed subgroup is
-represented here by a connected Lie group `X` together with an injective smooth immersion into
-`G`, rather than by putting manifold instances on the subtype of a `Subgroup G`.
+topology, which is finer than its subspace topology. Consequently, an immersed subgroup is
+represented here by a connected Lie group
+{forward (full := TauCeti.Lie.ImmersedLieSubgroupData.X)}`X` together with an injective smooth
+immersion into $`G`, rather than by putting manifold instances on the subtype of a
+{name}`Subgroup` of $`G`.
 
-`TauCeti.Lie.ImmersedLieSubgroupData I K` records such a presentation whose image is exactly `K`.
-The existential predicate `TauCeti.Lie.IsImmersedLieSubgroup I K` forgets the choice of source and
-its manifold structure.  Mathlib's `Manifold.IsImmersion` is used directly, so smoothness and
-injectivity of the differential are consequences rather than duplicated fields.
+{forward}`TauCeti.Lie.ImmersedLieSubgroupData` applied to $`I` and $`K` records such a presentation
+whose image is exactly $`K`. The existential predicate {forward}`TauCeti.Lie.IsImmersedLieSubgroup`
+applied to $`I` and $`K` forgets the choice of source and its manifold structure. Mathlib's
+{name}`Manifold.IsImmersion` is used directly, so smoothness and injectivity of the differential are
+consequences rather than duplicated fields.
 
 This is the carrier interface for constructing connected immersed subgroups from integral leaves
 of left-invariant distributions.
 
 ## Main definitions and results
 
-* `TauCeti.Lie.ImmersedLieSubgroupData`: a connected Lie group mapping injectively and immersively
-  onto a specified subgroup, with a finite-dimensional source model.
-* `TauCeti.Lie.IsImmersedLieSubgroup`: existence of immersed-Lie-subgroup data.
-* `TauCeti.Lie.ImmersedLieSubgroupData.t2Space`: the source of a presentation is Hausdorff.
-* `TauCeti.Lie.ImmersedLieSubgroupData.coe_range_toHom`: the presenting homomorphism has range
-  `K` as a set.
-* `TauCeti.Lie.ImmersedLieSubgroupData.contMDiff_toHom`: the presenting homomorphism is smooth.
-* `TauCeti.Lie.ImmersedLieSubgroupData.injective_mfderiv_toHom`: its differential is injective.
-* `TauCeti.Lie.ImmersedLieSubgroupData.eq_bot_of_isTotallyDisconnected` and
-  `TauCeti.Lie.IsImmersedLieSubgroup.eq_bot_of_isTotallyDisconnected`: a totally disconnected
-  image of a connected immersed presentation is trivial.
-* `TauCeti.Lie.isImmersedLieSubgroup_top`: a connected Lie group is an immersed subgroup of itself.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData`: a connected Lie group mapping injectively and
+  immersively onto a specified subgroup, with a finite-dimensional source model.
+* {forward}`TauCeti.Lie.IsImmersedLieSubgroup`: existence of immersed-Lie-subgroup data.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.t2Space`: the source of a presentation is Hausdorff.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.coe_range_toHom`: the presenting homomorphism has
+  range $`K` as a set.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.contMDiff_toHom`: the presenting homomorphism is
+  smooth.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.injective_mfderiv_toHom`: its differential is
+  injective.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.eq_bot_of_isTotallyDisconnected` and
+  {forward}`TauCeti.Lie.IsImmersedLieSubgroup.eq_bot_of_isTotallyDisconnected`: a totally
+  disconnected image of a connected immersed presentation is trivial.
+* {forward}`TauCeti.Lie.isImmersedLieSubgroup_top`: a connected Lie group is an immersed subgroup of
+  itself.
 
-* `TauCeti.Lie.ImmersedLieSubgroupData.homOfLe`: the canonical algebraic factorization,
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.homOfLe`: the canonical algebraic factorization,
   with ambient apply, uniqueness, identity and composition formulas, including the applied
-  `TauCeti.Lie.ImmersedLieSubgroupData.homOfLe_homOfLe`.
-* `TauCeti.Lie.ImmersedLieSubgroupData.existsUnique_monoidHom_of_le`: uniqueness among all
+  {forward}`TauCeti.Lie.ImmersedLieSubgroupData.homOfLe_homOfLe`.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.existsUnique_monoidHom_of_le`: uniqueness among all
   algebraic factorizations.
-* `TauCeti.Lie.ImmersedLieSubgroupData.mulEquivOfEq`: the canonical algebraic equivalence,
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.mulEquivOfEq`: the canonical algebraic equivalence,
   with ambient apply, inverse, coercion, uniqueness, identity and composition formulas, including
-  the applied `TauCeti.Lie.ImmersedLieSubgroupData.mulEquivOfEq_mulEquivOfEq`.
+  the applied {forward}`TauCeti.Lie.ImmersedLieSubgroupData.mulEquivOfEq_mulEquivOfEq`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Chapter 19.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Chapter 19.
 -/
 
 public section
@@ -66,16 +75,20 @@ universe u v w u' v' w'
 
 namespace TauCeti.Lie
 
-/-- Data presenting a subgroup `K` of a Lie group modeled on `I` as a connected immersed Lie
-subgroup.
+/-- Data presenting a subgroup {lean}`K` of a Lie group modeled on {lean}`I` as a connected immersed
+Lie subgroup.
 
-The source `X` carries its own topology and smooth structure.  The homomorphism `toHom` is
-injective, has range exactly `K`, and is an immersion.  Thus the topology of `X` is not required
-to agree with the subspace topology on `K`; this is the distinction between immersed and embedded
-Lie subgroups.
+The source {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.X)}`X` carries its own topology and
+smooth structure. The homomorphism
+{forward (full := TauCeti.Lie.ImmersedLieSubgroupData.toHom)}`toHom` is injective, has range exactly
+{lean}`K`, and is an immersion. Thus the topology of
+{forward (full := TauCeti.Lie.ImmersedLieSubgroupData.X)}`X` is not required to agree with the
+subspace topology on {lean}`K`; this is the distinction between immersed and embedded Lie subgroups.
 
-The universes of the source `X` and of its model spaces `E'` and `H'` are independent of those of
-the ambient group and its model. -/
+The universes of the source {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.X)}`X` and of its
+model spaces {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.E')}`E'` and
+{forward (full := TauCeti.Lie.ImmersedLieSubgroupData.H')}`H'` are independent of those of the
+ambient group and its model. -/
 structure ImmersedLieSubgroupData
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type v} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -135,7 +148,7 @@ attribute [local instance] ImmersedLieSubgroupData.group
 instance t2Space (d : ImmersedLieSubgroupData I K) : T2Space d.X :=
   d.I'.t2Space_of_lieGroup ∞
 
-/-- The homomorphism presenting an immersed Lie subgroup has range `K`, as a set. -/
+/-- The homomorphism presenting an immersed Lie subgroup has range {lean}`K`, as a set. -/
 @[simp]
 theorem coe_range_toHom (d : ImmersedLieSubgroupData I K) : Set.range d.toHom = K := by
   rw [← MonoidHom.coe_range, d.range_eq]
@@ -288,11 +301,11 @@ end ImmersedLieSubgroupData
 
 /-- A subgroup is an immersed Lie subgroup when it is the image of an injective smooth immersion
 from a connected Lie group carrying its own manifold topology. The source group and its model
-spaces are taken in the universes of `G`, `E` and `H`. -/
+spaces are taken in the universes of {lean}`G`, {lean}`E` and {lean}`H`. -/
 def IsImmersedLieSubgroup (K : Subgroup G) : Prop :=
   Nonempty (ImmersedLieSubgroupData.{u, v, w, u, v, w} I K)
 
-/-- Characterization of `TauCeti.Lie.IsImmersedLieSubgroup` by the data it forgets. -/
+/-- Characterization of {name}`TauCeti.Lie.IsImmersedLieSubgroup` by the data it forgets. -/
 @[simp]
 theorem isImmersedLieSubgroup_iff {K : Subgroup G} :
     IsImmersedLieSubgroup (I := I) K ↔ Nonempty (ImmersedLieSubgroupData.{u, v, w, u, v, w} I K) :=

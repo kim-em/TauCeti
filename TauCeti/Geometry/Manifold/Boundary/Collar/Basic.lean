@@ -8,14 +8,18 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.Boundary.Model
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product collar of a Euclidean half-space
 
-This file identifies the standard `(n + 1)`-dimensional Euclidean half-space with the product of
-its `n`-dimensional boundary model and the one-dimensional Euclidean half-space.  It is the model
+This file identifies the standard $`(n + 1)`-dimensional Euclidean half-space with the product of
+its $`n`-dimensional boundary model and the one-dimensional Euclidean half-space. It is the model
 calculation behind collar charts: the last factor is the inward normal coordinate, and its zero
-slice is exactly the boundary parametrization from `Boundary.Model`.
+slice is exactly the boundary parametrization from
+{module}`TauCeti.Geometry.Manifold.Boundary.Model`.
 
 The equivalence is constructed first in the ambient Euclidean spaces by splitting off the zeroth
 coordinate.  Restricting it to the half-spaces gives, with Mathlib's product model-with-corners
@@ -29,34 +33,43 @@ proved here.
 
 ## Main definitions
 
-* `EuclideanHalfSpace.collarAmbientEquiv`: the ambient linear equivalence `ℝⁿ × ℝ¹ ≃ ℝⁿ⁺¹` putting
+* {forward (full := TauCeti.EuclideanHalfSpace.collarAmbientEquiv)}`EuclideanHalfSpace.collarAmbientEquiv`:
+  the ambient linear equivalence $`\mathbb{R}^n \times \mathbb{R}^1 \simeq \mathbb{R}^{n+1}` putting
   the normal coordinate in coordinate zero.
-* `EuclideanHalfSpace.collarDiffeomorph`: the same identification as a diffeomorphism of manifolds
-  with corners.
-* `EuclideanHalfSpace.collarModelDiffeomorph`: the collar diffeomorphism out of the product model
-  charted over itself, at every regularity with the same underlying equivalence.
-* `TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`: the one-dimensional half-space as `ℝ≥0`.
-* `TauCeti.euclideanHalfSpaceHomeomorphProd`: the inverse collar identification as a homeomorphism
-  `EuclideanHalfSpace (n + 1) ≃ₜ ℝⁿ × ℝ≥0`, with the normal coordinate in `ℝ≥0`.
+* {forward (full := TauCeti.EuclideanHalfSpace.collarDiffeomorph)}`EuclideanHalfSpace.collarDiffeomorph`:
+  the same identification as a diffeomorphism of manifolds with corners.
+* {forward (full := TauCeti.EuclideanHalfSpace.collarModelDiffeomorph)}`EuclideanHalfSpace.collarModelDiffeomorph`:
+  the collar diffeomorphism out of the product model charted over itself, at every regularity with
+  the same underlying equivalence.
+* {forward}`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`: the one-dimensional half-space as
+  $`\mathbb{R}\ge0`.
+* {forward}`TauCeti.euclideanHalfSpaceHomeomorphProd`: the inverse collar identification as a
+  homeomorphism
+  $`\operatorname{EuclideanHalfSpace}(n + 1) \simeq_{t} \mathbb{R}^n \times \mathbb{R}_{\ge 0}`,
+  with the normal coordinate in $`\mathbb{R}\ge0`.
 
 ## Main results
 
-* `EuclideanHalfSpace.collarDiffeomorph_apply_zero_eq_boundaryParam`: the zero-normal slice is the
-  boundary parametrization.
-* `EuclideanHalfSpace.collarDiffeomorph_symm_apply_fst`: the inverse recovers the boundary
-  projection.
-* `EuclideanHalfSpace.collarDiffeomorph_apply_zero`: the inward normal is coordinate zero.
-* `EuclideanHalfSpace.model_collarDiffeomorph`: read in the models with corners, the collar
-  diffeomorphism is `collarAmbientEquiv`.
-* `EuclideanHalfSpace.exists_continuousLinearEquiv_image_range_prod`: the product model
-  `ℝⁿ × [0, ∞)` and the half-space model are linearly equivalent, with matching ranges.
-* `TauCeti.EuclideanHalfSpace.ext_of_boundaryProj`: a point of `EuclideanHalfSpace (n + 1)` is
-  determined by its boundary coordinates and its normal coordinate.
+* {forward (full := TauCeti.EuclideanHalfSpace.collarDiffeomorph_apply_zero_eq_boundaryParam)}`EuclideanHalfSpace.collarDiffeomorph_apply_zero_eq_boundaryParam`:
+  the zero-normal slice is the boundary parametrization.
+* {forward (full := TauCeti.EuclideanHalfSpace.collarDiffeomorph_symm_apply_fst)}`EuclideanHalfSpace.collarDiffeomorph_symm_apply_fst`:
+  the inverse recovers the boundary projection.
+* {forward (full := TauCeti.EuclideanHalfSpace.collarDiffeomorph_apply_zero)}`EuclideanHalfSpace.collarDiffeomorph_apply_zero`:
+  the inward normal is coordinate zero.
+* {forward (full := TauCeti.EuclideanHalfSpace.model_collarDiffeomorph)}`EuclideanHalfSpace.model_collarDiffeomorph`:
+  read in the models with corners, the collar diffeomorphism is
+  {forward (full := TauCeti.EuclideanHalfSpace.collarAmbientEquiv)}`collarAmbientEquiv`.
+* {forward (full := TauCeti.EuclideanHalfSpace.exists_continuousLinearEquiv_image_range_prod)}`EuclideanHalfSpace.exists_continuousLinearEquiv_image_range_prod`:
+  the product model $`\mathbb{R}^n \times [0, \infty)` and the half-space model are linearly
+  equivalent, with matching ranges.
+* {forward}`TauCeti.EuclideanHalfSpace.ext_of_boundaryProj`: a point of
+  {forward_lean}`EuclideanHalfSpace (n + 1)` is determined by its boundary coordinates and its
+  normal coordinate.
 
 ## Downstream target
 
 The collar-neighbourhood theorem that these coordinates feed into is proved in M. Hirsch,
-*Differential Topology*, Springer GTM 33 (1976), Theorem 6.1, and J. Lee, *Introduction to Smooth
+_Differential Topology_, Springer GTM 33 (1976), Theorem 6.1, and J. Lee, *Introduction to Smooth
 Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 9.25.  That theorem is not proved here.
 -/
 
@@ -70,9 +83,9 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.EuclideanHalfSpace
 
-/-- The ambient linear equivalence `ℝⁿ × ℝ¹ ≃ ℝⁿ⁺¹` underlying the collar identification: the
-boundary coordinates go to the positive-index coordinates and the normal coordinate to coordinate
-zero. -/
+/-- The ambient linear equivalence $`\mathbb{R}^n \times \mathbb{R}^1 \simeq \mathbb{R}^{n+1}`
+underlying the collar identification: the boundary coordinates go to the positive-index coordinates
+and the normal coordinate to coordinate zero. -/
 def collarAmbientEquiv (n : ℕ) :
     (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin (n + 1)) :=
@@ -200,30 +213,30 @@ def collarDiffeomorph (n : ℕ) {k : WithTop ℕ∞} :
     rfl
 
 /-- Read in the ambient Euclidean spaces, the collar diffeomorphism is the linear equivalence
-`collarAmbientEquiv`. -/
+{name}`collarAmbientEquiv`. -/
 theorem coe_collarDiffeomorph_apply (n : ℕ) {k : WithTop ℕ∞}
     (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1) :
     (collarDiffeomorph (k := k) n p).val = collarAmbientEquiv n (p.1, p.2.val) :=
   (rfl)
 
 /-- Read in the ambient Euclidean spaces, the inverse collar diffeomorphism is the inverse of the
-linear equivalence `collarAmbientEquiv`. -/
+linear equivalence {name}`collarAmbientEquiv`. -/
 theorem collarDiffeomorph_symm_apply_coe (n : ℕ) {k : WithTop ℕ∞}
     (y : EuclideanHalfSpace (n + 1)) :
     (((collarDiffeomorph (k := k) n).symm y).1, ((collarDiffeomorph (k := k) n).symm y).2.val) =
       (collarAmbientEquiv n).symm y.val :=
   (rfl)
 
-/-- The collar diffeomorphism out of the product model `ModelProd` charted over itself, the chart
-structure of charts of manifolds modelled on `(𝓡 n).prod (𝓡∂ 1)`. Its underlying equivalence does
-not depend on `k` (`toHomeomorph_collarModelDiffeomorph`), so charts transported along it serve
-every regularity at once. -/
+/-- The collar diffeomorphism out of the product model {name}`ModelProd` charted over itself, the
+chart structure of charts of manifolds modelled on {lean}`(𝓡 n).prod (𝓡∂ 1)`. Its underlying
+equivalence does not depend on {lean}`k` ({forward}`toHomeomorph_collarModelDiffeomorph`), so charts
+transported along it serve every regularity at once. -/
 def collarModelDiffeomorph (n : ℕ) (k : WithTop ℕ∞) :
     ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 1) ≃ₘ^k⟮(𝓡 n).prod (𝓡∂ 1),
       𝓡∂ (n + 1)⟯ EuclideanHalfSpace (n + 1) :=
   (collarDiffeomorph (k := ⊤) n).toModelProd le_top
 
-/-- The collar diffeomorphism out of the product model acts as `collarDiffeomorph`. -/
+/-- The collar diffeomorphism out of the product model acts as {name}`collarDiffeomorph`. -/
 @[simp]
 theorem collarModelDiffeomorph_apply (n : ℕ) (k : WithTop ℕ∞)
     (z : ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 1)) :
@@ -231,7 +244,7 @@ theorem collarModelDiffeomorph_apply (n : ℕ) (k : WithTop ℕ∞)
   (rfl)
 
 /-- The inverse of the collar diffeomorphism out of the product model acts as the inverse of
-`collarDiffeomorph`. -/
+{name}`collarDiffeomorph`. -/
 @[simp]
 theorem collarModelDiffeomorph_symm_apply (n : ℕ) (k : WithTop ℕ∞)
     (y : EuclideanHalfSpace (n + 1)) :
@@ -239,14 +252,14 @@ theorem collarModelDiffeomorph_symm_apply (n : ℕ) (k : WithTop ℕ∞)
   (rfl)
 
 /-- The homeomorphism underlying the collar diffeomorphism out of the product model is that of
-`collarDiffeomorph`, whatever the regularity `k`. -/
+{name}`collarDiffeomorph`, whatever the regularity {lean}`k`. -/
 theorem toHomeomorph_collarModelDiffeomorph (n : ℕ) (k : WithTop ℕ∞) :
     (collarModelDiffeomorph n k).toHomeomorph = (collarDiffeomorph (k := ⊤) n).toHomeomorph :=
   (rfl)
 
 /-- The collar diffeomorphism intertwines the models with corners: read through the model of the
-half-space and the product model of `ℝⁿ × [0, ∞)`, it is the linear equivalence
-`collarAmbientEquiv`. -/
+half-space and the product model of $`\mathbb{R}^n \times [0, \infty)`, it is the linear equivalence
+{name}`collarAmbientEquiv`. -/
 theorem model_collarDiffeomorph (n : ℕ) {k : WithTop ℕ∞}
     (p : EuclideanSpace ℝ (Fin n) × EuclideanHalfSpace 1) :
     (𝓡∂ (n + 1)) (collarDiffeomorph (k := k) n p) =
@@ -292,9 +305,10 @@ theorem collarDiffeomorph_apply_zero_eq_boundaryParam (n : ℕ) {k : WithTop ℕ
   rw [boundaryParam_coe]
   exact collarAmbientEquiv_apply_zero_eq_boundaryParam n x
 
-/-- The product model `ℝⁿ × [0, ∞)` is linearly the half-space model of dimension `n + 1`: a
-continuous linear equivalence of the ambient spaces carries the range of `(𝓡 n).prod (𝓡∂ 1)` onto
-the range `{y | 0 ≤ y 0}` of `𝓡∂ (n + 1)`. -/
+/-- The product model $`\mathbb{R}^n \times [0, \infty)` is linearly the half-space model of
+dimension $`n + 1`: a continuous linear equivalence of the ambient spaces carries the range of
+{lean}`(𝓡 n).prod (𝓡∂ 1)` onto the range {lean}`{y : EuclideanSpace ℝ (Fin (n + 1)) | 0 ≤ y 0}` of
+$`\mathcal{R}\partial (n + 1)`. -/
 theorem exists_continuousLinearEquiv_image_range_prod (n : ℕ) :
     ∃ A : (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ]
       EuclideanSpace ℝ (Fin (n + 1)), A '' range ((𝓡 n).prod (𝓡∂ 1)) = range (𝓡∂ (n + 1)) := by
@@ -306,14 +320,14 @@ theorem exists_continuousLinearEquiv_image_range_prod (n : ℕ) :
 
 end TauCeti.EuclideanHalfSpace
 
-/-! ### The normal coordinate in `ℝ≥0` -/
+/-! ### The normal coordinate in $`\mathbb{R}\ge0` -/
 
 namespace TauCeti
 
 open scoped NNReal
 
-/-- The one-dimensional Euclidean half-space is the closed half-line `ℝ≥0`, through its only
-coordinate. -/
+/-- The one-dimensional Euclidean half-space is the closed half-line $`\mathbb{R}\ge0`, through its
+only coordinate. -/
 def euclideanHalfSpaceOneHomeomorphNNReal : EuclideanHalfSpace 1 ≃ₜ ℝ≥0 where
   toFun x := ⟨x.val 0, x.property⟩
   invFun t := ⟨WithLp.toLp 2 fun _ ↦ (t : ℝ), t.val_nonneg⟩
@@ -324,59 +338,60 @@ def euclideanHalfSpaceOneHomeomorphNNReal : EuclideanHalfSpace 1 ≃ₜ ℝ≥0 
   continuous_invFun := Continuous.subtype_mk
     ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun _ ↦ NNReal.continuous_coe)) _
 
-/-- `TauCeti.euclideanHalfSpaceOneHomeomorphNNReal` reads off the only coordinate. -/
+/-- {name}`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal` reads off the only coordinate. -/
 @[simp]
 theorem coe_euclideanHalfSpaceOneHomeomorphNNReal_apply (x : EuclideanHalfSpace 1) :
     (euclideanHalfSpaceOneHomeomorphNNReal x : ℝ) = x.val 0 :=
   (rfl)
 
-/-- The only coordinate of the inverse of `TauCeti.euclideanHalfSpaceOneHomeomorphNNReal` is the
-given nonnegative real number. -/
+/-- The only coordinate of the inverse of {name}`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal` is
+the given nonnegative real number. -/
 @[simp]
 theorem euclideanHalfSpaceOneHomeomorphNNReal_symm_apply_zero (t : ℝ≥0) :
     (euclideanHalfSpaceOneHomeomorphNNReal.symm t).val 0 = t :=
   (rfl)
 
-/-- The Euclidean half-space `EuclideanHalfSpace (n + 1)` as the product of the boundary hyperplane
-`ℝⁿ` and the nonnegative normal coordinate: the inverse of the collar identification
-`TauCeti.EuclideanHalfSpace.collarDiffeomorph`, with its normal factor read in `ℝ≥0` through
-`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`. -/
+/-- The Euclidean half-space {lean}`EuclideanHalfSpace (n + 1)` as the product of the boundary
+hyperplane $`\mathbb{R}^n` and the nonnegative normal coordinate: the inverse of the collar
+identification {name}`TauCeti.EuclideanHalfSpace.collarDiffeomorph`, with its normal factor read in
+$`\mathbb{R}\ge0` through {name}`TauCeti.euclideanHalfSpaceOneHomeomorphNNReal`. -/
 def euclideanHalfSpaceHomeomorphProd (n : ℕ) :
     EuclideanHalfSpace (n + 1) ≃ₜ EuclideanSpace ℝ (Fin n) × ℝ≥0 :=
   (EuclideanHalfSpace.collarDiffeomorph (k := 0) n).toHomeomorph.symm.trans
     ((Homeomorph.refl _).prodCongr euclideanHalfSpaceOneHomeomorphNNReal)
 
-/-- The first factor of `TauCeti.euclideanHalfSpaceHomeomorphProd` deletes the normal
+/-- The first factor of {name}`TauCeti.euclideanHalfSpaceHomeomorphProd` deletes the normal
 coordinate. -/
 @[simp]
 theorem euclideanHalfSpaceHomeomorphProd_fst {n : ℕ} (x : EuclideanHalfSpace (n + 1)) :
     (euclideanHalfSpaceHomeomorphProd n x).1 = euclideanHalfSpaceBoundaryProj n x.val := by
   simp [euclideanHalfSpaceHomeomorphProd, EuclideanHalfSpace.boundaryProj_coe]
 
-/-- The `ℝ≥0` factor of `TauCeti.euclideanHalfSpaceHomeomorphProd` is the normal coordinate. -/
+/-- The $`\mathbb{R}\ge0` factor of {name}`TauCeti.euclideanHalfSpaceHomeomorphProd` is the normal
+coordinate. -/
 @[simp]
 theorem coe_euclideanHalfSpaceHomeomorphProd_snd {n : ℕ} (x : EuclideanHalfSpace (n + 1)) :
     ((euclideanHalfSpaceHomeomorphProd n x).2 : ℝ) = x.val 0 := by
   simp [euclideanHalfSpaceHomeomorphProd]
 
-/-- The normal coordinate of the inverse of `TauCeti.euclideanHalfSpaceHomeomorphProd` is the
-`ℝ≥0` factor. -/
+/-- The normal coordinate of the inverse of {name}`TauCeti.euclideanHalfSpaceHomeomorphProd` is the
+$`\mathbb{R}\ge0` factor. -/
 @[simp]
 theorem euclideanHalfSpaceHomeomorphProd_symm_apply_zero {n : ℕ}
     (p : EuclideanSpace ℝ (Fin n) × ℝ≥0) :
     ((euclideanHalfSpaceHomeomorphProd n).symm p).val 0 = p.2 := by
   simp [euclideanHalfSpaceHomeomorphProd]
 
-/-- The boundary coordinates of the inverse of `TauCeti.euclideanHalfSpaceHomeomorphProd` are the
-first factor. -/
+/-- The boundary coordinates of the inverse of {name}`TauCeti.euclideanHalfSpaceHomeomorphProd` are
+the first factor. -/
 @[simp]
 theorem euclideanHalfSpaceBoundaryProj_euclideanHalfSpaceHomeomorphProd_symm_apply {n : ℕ}
     (p : EuclideanSpace ℝ (Fin n) × ℝ≥0) :
     euclideanHalfSpaceBoundaryProj n ((euclideanHalfSpaceHomeomorphProd n).symm p).val = p.1 := by
   rw [← euclideanHalfSpaceHomeomorphProd_fst, Homeomorph.apply_symm_apply]
 
-/-- Two points of `EuclideanHalfSpace (n + 1)` are equal when their boundary coordinates
-(`TauCeti.euclideanHalfSpaceBoundaryProj`) and their normal coordinates agree. -/
+/-- Two points of {lean}`EuclideanHalfSpace (n + 1)` are equal when their boundary coordinates
+({name}`TauCeti.euclideanHalfSpaceBoundaryProj`) and their normal coordinates agree. -/
 theorem EuclideanHalfSpace.ext_of_boundaryProj {n : ℕ} {x y : EuclideanHalfSpace (n + 1)}
     (h : euclideanHalfSpaceBoundaryProj n x.val = euclideanHalfSpaceBoundaryProj n y.val)
     (h₀ : x.val 0 = y.val 0) : x = y :=

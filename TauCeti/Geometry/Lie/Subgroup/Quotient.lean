@@ -21,65 +21,74 @@ import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.Diffeomorph
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous spaces of Lie groups
 
-Let `K` be a closed subgroup of a finite-dimensional real Lie group `G` with boundaryless model.
-By the closed-subgroup theorem `K` is an embedded Lie subgroup, modelled on its Lie algebra `𝔨`
-(`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`). This file makes the coset space `G ⧸ K` a
-smooth manifold of dimension `dim G - dim K`, the **homogeneous space** of `G` by `K`:
+Let $`K` be a closed subgroup of a finite-dimensional real Lie group $`G` with boundaryless model.
+By the closed-subgroup theorem $`K` is an embedded Lie subgroup, modelled on its Lie algebra
+$`\mathfrak{k}` ({name}`TauCeti.Lie.EmbeddedLieSubgroupData.ofIsClosed`). This file makes the coset
+space $`G / K` a smooth manifold of dimension $`\dim G - \dim K`, the *homogeneous space* of $`G` by
+$`K`:
 
-* the charts (`Subgroup.quotientChartedSpaceOfIsClosed`) are modelled on
-  `ℝ^(dim G - dim K)` and form a smooth manifold (`Subgroup.isManifold_quotientOfIsClosed`);
-* the projection `G → G ⧸ K` is a smooth submersion (`Subgroup.isSubmersion_quotientMk`), so a
-  map out of `G ⧸ K` is smooth exactly when its composite with the projection is;
-* its vertical directions at `g` are the tangent space at `g` of the coset `g K`, the image of the
-  differential of `k ↦ g k` at the identity of `K` (`Subgroup.ker_mfderiv_quotientMk`), or
-  equivalently the left translate `d(L_g)(S)` of any subspace `S` of `𝔤` of dimension `dim K`
-  whose one-parameter subgroups lie in `K`
-  (`Subgroup.ker_mfderiv_quotientMk_eq_mulInvariantDistribution`);
-* the projection sends the generators of left multiplication on `G` to those of the action on
-  `G ⧸ K` (`Subgroup.mfderiv_quotientMk_fundamentalVectorField`), which therefore span every
-  tangent space of `G ⧸ K` (`Subgroup.surjective_fundamentalVectorField`);
-* `G` acts smoothly on `G ⧸ K` by left multiplication (`Subgroup.contMDiffSMul_quotientOfIsClosed`,
-  with its `C^n` and smooth-translation forms `Subgroup.contMDiffSMul_quotientOfIsClosed_of_le` and
-  `Subgroup.contMDiffConstSMul_quotientOfIsClosed`);
-  the differential of each translation is injective (`Subgroup.injective_mfderiv_smul_quotient`)
-  and satisfies the chain rule (`Subgroup.mfderiv_smul_quotient_comp`), both instances of the
-  general lemmas for smooth group actions in `TauCeti.Geometry.Manifold.Algebra.SMul.Basic`;
-  `dπ_1` is the fundamental vector field at the base point
-  (`Subgroup.mfderiv_quotientMk_one_eq_fundamentalVectorField`), so it intertwines
-  `Ad_k` for `k ∈ K` with the differential of the translation by `k`
-  (`Subgroup.mfderiv_smul_mfderiv_quotientMk_one`) and `dπ_g` on left-invariant vector fields with
-  `dπ_1` (`Subgroup.mfderiv_smul_inv_mfderiv_quotientMk_mulInvariantVectorField`);
-* for closed subgroups `K ≤ G` and `L ≤ G'`, the map `[(g, g')] ↦ ([g], [g'])` is a diffeomorphism
-  `(G × G') ⧸ (K × L) ≃ (G ⧸ K) × (G' ⧸ L)` (`Subgroup.quotientProdDiffeomorph`).
+* the charts ({forward}`Subgroup.quotientChartedSpaceOfIsClosed`) are modelled on
+  $`\mathbb{R}^{\dim G - \dim K}` and form a smooth manifold
+  ({forward}`Subgroup.isManifold_quotientOfIsClosed`);
+* the projection $`G \to G / K` is a smooth submersion
+  ({forward}`Subgroup.isSubmersion_quotientMk`), so a map out of $`G / K` is smooth exactly when its
+  composite with the projection is;
+* its vertical directions at $`g` are the tangent space at $`g` of the coset $`g K`, the image of
+  the differential of $`k \mapsto g k` at the identity of $`K`
+  ({forward}`Subgroup.ker_mfderiv_quotientMk`), or equivalently the left translate $`d(L_g)(S)` of
+  any subspace $`S` of $`\mathfrak{g}` of dimension $`\dim K` whose one-parameter subgroups lie in
+  $`K` ({forward}`Subgroup.ker_mfderiv_quotientMk_eq_mulInvariantDistribution`);
+* the projection sends the generators of left multiplication on $`G` to those of the action on
+  $`G / K` ({forward}`Subgroup.mfderiv_quotientMk_fundamentalVectorField`), which therefore span
+  every tangent space of $`G / K` ({forward}`Subgroup.surjective_fundamentalVectorField`);
+* $`G` acts smoothly on $`G / K` by left multiplication
+  ({forward}`Subgroup.contMDiffSMul_quotientOfIsClosed`, with its $`C^n` and smooth-translation
+  forms {forward}`Subgroup.contMDiffSMul_quotientOfIsClosed_of_le` and
+  {forward}`Subgroup.contMDiffConstSMul_quotientOfIsClosed`); the differential of each translation
+  is injective ({forward}`Subgroup.injective_mfderiv_smul_quotient`) and satisfies the chain rule
+  ({forward}`Subgroup.mfderiv_smul_quotient_comp`), both instances of the general lemmas for smooth
+  group actions in {module}`TauCeti.Geometry.Manifold.Algebra.SMul.Basic`; $`d\pi_1` is the
+  fundamental vector field at the base point
+  ({forward}`Subgroup.mfderiv_quotientMk_one_eq_fundamentalVectorField`), so it intertwines
+  $`\operatorname{Ad}_k` for $`k \in K` with the differential of the translation by $`k`
+  ({forward}`Subgroup.mfderiv_smul_mfderiv_quotientMk_one`) and $`d\pi_g` on left-invariant vector
+  fields with $`d\pi_1`
+  ({forward}`Subgroup.mfderiv_smul_inv_mfderiv_quotientMk_mulInvariantVectorField`);
+* for closed subgroups $`K \le G` and $`L \le G'`, the map $`[(g, g')] \mapsto ([g], [g'])` is a
+  diffeomorphism $`(G \times G') / (K \times L) \simeq (G / K) \times (G' / L)`
+  ({forward}`Subgroup.quotientProdDiffeomorph`).
 
-More generally, if `G` acts smoothly on a boundaryless manifold `M` and `K` acts freely and
-properly, the orbit space `M ⧸ K` is a smooth manifold for the charts
-`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`
-(`Subgroup.isManifold_orbitRelQuotientOfIsClosed`), and the orbit projection is a smooth
-submersion (`Subgroup.isSubmersion_orbitRelQuotientMkOfIsClosed`) whose vertical directions at `y`
-are the orbit directions `𝔨 · y` (`Subgroup.ker_mfderiv_orbitRelQuotientMkOfIsClosed`).
+More generally, if $`G` acts smoothly on a boundaryless manifold $`M` and $`K` acts freely and
+properly, the orbit space $`M / K` is a smooth manifold for the charts
+{forward}`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`
+({forward}`Subgroup.isManifold_orbitRelQuotientOfIsClosed`), and the orbit projection is a smooth
+submersion ({forward}`Subgroup.isSubmersion_orbitRelQuotientMkOfIsClosed`) whose vertical directions
+at $`y` are the orbit directions $`\mathfrak{k} \cdot y`
+({forward}`Subgroup.ker_mfderiv_orbitRelQuotientMkOfIsClosed`).
 
-The charts of `G ⧸ K` come from the case `M = G` of this quotient manifold theorem
-(`ProperSMul.instIsManifoldOrbitRelQuotient`), for the action of `K` on `G` by left
-multiplication, which is free, proper because `K` is closed, and smooth. Its orbits are the right
-cosets `K g`.
-Inversion carries them to the left cosets, and Mathlib's bijection between the two coset spaces is
-a homeomorphism (`QuotientGroup.quotientRightRelHomeomorphQuotientLeftRel`); the charts of `G ⧸ K`
-are pulled back along its inverse (`Homeomorph.pullbackChartedSpace`). The charts are a definition
-rather than an instance, since their model depends on the closedness of `K`, which instance search
-cannot supply.
+The charts of $`G / K` come from the case $`M = G` of this quotient manifold theorem
+({name}`ProperSMul.instIsManifoldOrbitRelQuotient`), for the action of $`K` on $`G` by left
+multiplication, which is free, proper because $`K` is closed, and smooth. Its orbits are the right
+cosets $`K g`. Inversion carries them to the left cosets, and Mathlib's bijection between the two
+coset spaces is a homeomorphism ({name}`QuotientGroup.quotientRightRelHomeomorphQuotientLeftRel`);
+the charts of $`G / K` are pulled back along its inverse ({name}`Homeomorph.pullbackChartedSpace`).
+The charts are a definition rather than an instance, since their model depends on the closedness of
+$`K`, which instance search cannot supply.
 
-Homogeneous spaces of this kind include the coadjoint orbits `G ⧸ G_ν` of a Lie group, whose
-Kirillov–Kostant–Souriau forms make them symplectic manifolds, and the flag manifolds `K ⧸ T` of a
+Homogeneous spaces of this kind include the coadjoint orbits $`G / G_{\nu}` of a Lie group, whose
+Kirillov–Kostant–Souriau forms make them symplectic manifolds, and the flag manifolds $`K / T` of a
 compact Lie group.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 21.17 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 21.17 (the
   homogeneous space construction theorem, proved from the quotient manifold theorem for the action
   of the closed subgroup by translations).
 -/
@@ -101,8 +110,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {K : Subgroup G}
 
 variable (I K) in
-/-- The model space `ℝ^(dim G - dim K)` of the homogeneous space `G ⧸ K`, where `dim K` is the
-dimension of the Lie algebra of `K`. -/
+/-- The model space $`\mathbb{R}^{\dim G - \dim K}` of the homogeneous space $`G / K`, where
+$`\dim K` is the dimension of the Lie algebra of {lean}`K`. -/
 abbrev QuotientModelSpace : Type :=
   letI : T2Space G := I.t2Space_of_lieGroup ∞
   ProperSMul.QuotientModelSpace (Lie.lieSubalgebraOfSubgroup (I := I) K).toSubmodule E
@@ -117,9 +126,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   [ContMDiffSMul I I' ∞ G M] [ProperSMul K M] [IsCancelSMul K M]
 
 variable (I I' M) in
-/-- **The charts of the orbit space `M ⧸ K`** of a free proper action of a closed subgroup `K`, the
-charts of the quotient manifold theorem `ProperSMul.orbitRelQuotientChartedSpace` for the
-closed-subgroup structure of `K`. They are modelled on `ℝ^(dim M - dim K)`. -/
+/-- *The charts of the orbit space $`M / K`* of a free proper action of a closed subgroup {lean}`K`,
+the charts of the quotient manifold theorem {name}`ProperSMul.orbitRelQuotientChartedSpace` for the
+closed-subgroup structure of {lean}`K`. They are modelled on $`\mathbb{R}^{\dim M - \dim K}`. -/
 @[instance_reducible]
 def orbitRelQuotientChartedSpaceOfIsClosed (hK : IsClosed (K : Set G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -134,9 +143,10 @@ def orbitRelQuotientChartedSpaceOfIsClosed (hK : IsClosed (K : Set G)) :
   ProperSMul.orbitRelQuotientChartedSpace
     𝓘(ℝ, (Lie.lieSubalgebraOfSubgroup (I := I) K).toSubmodule) K I' M
 
-/-- The charts `Subgroup.orbitRelQuotientChartedSpaceOfIsClosed` of `M ⧸ K` are those of the
-quotient manifold theorem `ProperSMul.orbitRelQuotientChartedSpace` for the closed-subgroup
-structure of `K`. This transfers results about the orbit space of a Lie group action to `K`. -/
+/-- The charts {name}`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed` of $`M / K` are those of the
+quotient manifold theorem {name}`ProperSMul.orbitRelQuotientChartedSpace` for the closed-subgroup
+structure of {lean}`K`. This transfers results about the orbit space of a Lie group action to
+{lean}`K`. -/
 theorem orbitRelQuotientChartedSpaceOfIsClosed_eq (hK : IsClosed (K : Set G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := (Lie.EmbeddedLieSubgroupData.ofIsClosed (I := I) hK).chartedSpace
@@ -148,9 +158,9 @@ theorem orbitRelQuotientChartedSpaceOfIsClosed_eq (hK : IsClosed (K : Set G)) :
         𝓘(ℝ, (Lie.lieSubalgebraOfSubgroup (I := I) K).toSubmodule) K I' M :=
   (rfl)
 
-/-- **The quotient manifold theorem for a closed subgroup.** The orbit space of a free proper
-action of a closed subgroup `K` is a smooth manifold for the charts
-`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`. -/
+/-- *The quotient manifold theorem for a closed subgroup.* The orbit space of a free proper
+action of a closed subgroup {lean}`K` is a smooth manifold for the charts
+{name}`Subgroup.orbitRelQuotientChartedSpaceOfIsClosed`. -/
 theorem isManifold_orbitRelQuotientOfIsClosed (hK : IsClosed (K : Set G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := orbitRelQuotientChartedSpaceOfIsClosed I I' M hK
@@ -164,7 +174,7 @@ theorem isManifold_orbitRelQuotientOfIsClosed (hK : IsClosed (K : Set G)) :
   have := d.contMDiffSMul (I'' := I') (M := M)
   exact ProperSMul.instIsManifoldOrbitRelQuotient
 
-/-- The orbit projection `M → M ⧸ K` of a free proper action of a closed subgroup is a smooth
+/-- The orbit projection $`M \to M / K` of a free proper action of a closed subgroup is a smooth
 submersion. -/
 theorem isSubmersion_orbitRelQuotientMkOfIsClosed (hK : IsClosed (K : Set G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -179,9 +189,9 @@ theorem isSubmersion_orbitRelQuotientMkOfIsClosed (hK : IsClosed (K : Set G)) :
   have := d.contMDiffSMul (I'' := I') (M := M)
   exact ProperSMul.isSubmersion_quotientMk
 
-/-- **The vertical directions of the orbit projection of a closed subgroup.** For a free proper
-action of a closed subgroup `K`, the kernel of the differential at `y` of the projection
-`M → M ⧸ K` is the orbit tangent space `𝔨 · y`. -/
+/-- *The vertical directions of the orbit projection of a closed subgroup.* For a free proper
+action of a closed subgroup {lean}`K`, the kernel of the differential at {lean}`y` of the projection
+$`M \to M / K` is the orbit tangent space $`\mathfrak{k} \cdot y`. -/
 theorem ker_mfderiv_orbitRelQuotientMkOfIsClosed (hK : IsClosed (K : Set G)) (y : M) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
     letI := orbitRelQuotientChartedSpaceOfIsClosed I I' M hK
@@ -206,8 +216,8 @@ end OrbitSpace
 /-! ### The right coset space -/
 
 variable (I) in
-/-- The charts of the quotient manifold theorem on the right coset space `K \ G`, the orbit space
-of the action of `K` on `G` by left multiplication. -/
+/-- The charts of the quotient manifold theorem on the right coset space $`K \backslash G`, the
+orbit space of the action of {lean}`K` on {lean}`G` by left multiplication. -/
 @[instance_reducible]
 private def rightChartedSpace (hK : IsClosed (K : Set G)) :
     ChartedSpace (QuotientModelSpace I K)
@@ -217,8 +227,8 @@ private def rightChartedSpace (hK : IsClosed (K : Set G)) :
   orbitRelQuotientChartedSpaceOfIsClosed I I G hK
 
 variable (I) in
-/-- By the quotient manifold theorem, the charts of the right coset space `K \ G` form a smooth
-manifold, and the projection `G → K \ G` is a smooth submersion. -/
+/-- By the quotient manifold theorem, the charts of the right coset space $`K \backslash G` form a
+smooth manifold, and the projection {forward_lean}`G → K \ G` is a smooth submersion. -/
 private theorem isManifold_and_isSubmersion_right (hK : IsClosed (K : Set G)) :
     letI := rightChartedSpace I hK
     IsManifold 𝓘(ℝ, QuotientModelSpace I K) ∞ (Quotient (QuotientGroup.rightRel K)) ∧
@@ -230,9 +240,10 @@ private theorem isManifold_and_isSubmersion_right (hK : IsClosed (K : Set G)) :
 /-! ### The homogeneous space -/
 
 variable (I) in
-/-- **The charts of the homogeneous space** `G ⧸ K` of a closed subgroup `K`, modelled on
-`ℝ^(dim G - dim K)`. They are the charts of the quotient manifold theorem on the right coset space
-`K \ G`, pulled back to `G ⧸ K` along the homeomorphism `[g] ↦ [g⁻¹]`. -/
+/-- *The charts of the homogeneous space* $`G / K` of a closed subgroup {lean}`K`, modelled on
+$`\mathbb{R}^{\dim G - \dim K}`. They are the charts of the quotient manifold theorem on the right
+coset space $`K \backslash G`, pulled back to $`G / K` along the homeomorphism
+$`[g] \mapsto [g^{-1}]`. -/
 @[instance_reducible]
 def quotientChartedSpaceOfIsClosed (hK : IsClosed (K : Set G)) :
     ChartedSpace (QuotientModelSpace I K)
@@ -241,8 +252,8 @@ def quotientChartedSpaceOfIsClosed (hK : IsClosed (K : Set G)) :
   haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   (QuotientGroup.quotientRightRelHomeomorphQuotientLeftRel K).symm.pullbackChartedSpace
 
-/-- **The homogeneous space of a closed subgroup is a smooth manifold**, for the charts
-`Subgroup.quotientChartedSpaceOfIsClosed`. -/
+/-- *The homogeneous space of a closed subgroup is a smooth manifold*, for the charts
+{name}`Subgroup.quotientChartedSpaceOfIsClosed`. -/
 theorem isManifold_quotientOfIsClosed (hK : IsClosed (K : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hK
     IsManifold 𝓘(ℝ, QuotientModelSpace I K) ∞ (G ⧸ K) :=
@@ -251,9 +262,9 @@ theorem isManifold_quotientOfIsClosed (hK : IsClosed (K : Set G)) :
   haveI : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   (QuotientGroup.quotientRightRelHomeomorphQuotientLeftRel K).symm.pullback_isManifold _ _
 
-/-- **The projection onto the homogeneous space is a smooth submersion.** It is the projection
-onto the right coset space, a submersion by the quotient manifold theorem, after inversion of `G`
-and the homeomorphism `K \ G ≃ₜ G ⧸ K`, both local diffeomorphisms. -/
+/-- *The projection onto the homogeneous space is a smooth submersion.* It is the projection onto
+the right coset space, a submersion by the quotient manifold theorem, after inversion of {lean}`G`
+and the homeomorphism $`K \backslash G \simeq_{t} G / K`, both local diffeomorphisms. -/
 theorem isSubmersion_quotientMk (hK : IsClosed (K : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hK
     IsSubmersion I 𝓘(ℝ, QuotientModelSpace I K) ∞
@@ -291,8 +302,8 @@ theorem contMDiff_quotientMk (hK : IsClosed (K : Set G)) :
   exact (isSubmersion_quotientMk hK).contMDiff
 
 variable (I K) in
-/-- **The dimension of a homogeneous space.** The model space `ℝ^(dim G - dim K)` of `G ⧸ K` and
-the Lie algebra `𝔨` of `K` have dimensions adding up to `dim G`. -/
+/-- *The dimension of a homogeneous space.* The model space $`\mathbb{R}^{\dim G - \dim K}` of
+$`G / K` and the Lie algebra $`\mathfrak{k}` of {lean}`K` have dimensions adding up to $`\dim G`. -/
 theorem finrank_quotientModelSpace_add_finrank_lieSubalgebraOfSubgroup
     (hK : IsClosed (K : Set G)) :
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -309,10 +320,10 @@ theorem finrank_quotientModelSpace_add_finrank_lieSubalgebraOfSubgroup
   rw [finrank_euclideanSpace_fin]
   omega
 
-/-- **The vertical directions of the projection onto a homogeneous space.** The kernel of the
-differential at `g` of the projection `G → G ⧸ K` is the tangent space at `g` of the coset `g K`,
-the image of the differential at the identity of `k ↦ g k`, for the closed-subgroup structure of
-`K`. -/
+/-- *The vertical directions of the projection onto a homogeneous space.* The kernel of the
+differential at {lean}`g` of the projection $`G \to G / K` is the tangent space at {lean}`g` of the
+coset $`g K`, the image of the differential at the identity of $`k \mapsto g k`, for the
+closed-subgroup structure of {lean}`K`. -/
 theorem ker_mfderiv_quotientMk (hK : IsClosed (K : Set G)) (g : G) :
     letI := quotientChartedSpaceOfIsClosed I hK
     letI : T2Space G := I.t2Space_of_lieGroup ∞
@@ -338,8 +349,10 @@ theorem ker_mfderiv_quotientMk (hK : IsClosed (K : Set G)) (g : G) :
   rw [OneMemClass.coe_one, mul_one] at h
   exact h.symm
 
-/-- **Left-invariant vertical directions.** If the one-parameter subgroup `t ↦ exp (t ξ)` lies in
-`K`, the left-invariant vector field `ξ^L` is vertical for the projection `G → G ⧸ K`. -/
+/-- *Left-invariant vertical directions.* If the one-parameter subgroup $`t \mapsto \exp(t \xi)`
+lies in {lean}`K`, the left-invariant vector field $`\xi^L` is vertical for the projection
+$`G \to G / K`.
+-/
 theorem mfderiv_quotientMk_mulInvariantVectorField [T2Space G] (hK : IsClosed (K : Set G))
     {ξ : GroupLieAlgebra I G} (hξ : ∀ t : ℝ, mulInvariantExp (I := I) (t • ξ) ∈ K) (g : G) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -359,10 +372,10 @@ theorem mfderiv_quotientMk_mulInvariantVectorField [T2Space G] (hK : IsClosed (K
       ((contMDiff_quotientMk hK).mdifferentiableAt (by simp)) (Filter.Eventually.of_forall hconst)
   rwa [mulInvariantIntegralCurve_zero] at h
 
-/-- **The vertical directions of a homogeneous space as a left-invariant distribution.** Let `S` be
-a subspace of `𝔤` whose one-parameter subgroups lie in `K` and whose dimension is that of the Lie
-algebra of `K`. Then the kernel of the differential at `g` of the projection `G → G ⧸ K` is the
-left translate `d(L_g)(S)`. -/
+/-- *The vertical directions of a homogeneous space as a left-invariant distribution.* Let {lean}`S`
+be a subspace of $`\mathfrak{g}` whose one-parameter subgroups lie in {lean}`K` and whose dimension
+is that of the Lie algebra of {lean}`K`. Then the kernel of the differential at {lean}`g` of the
+projection $`G \to G / K` is the left translate $`d(L_g)(S)`. -/
 theorem ker_mfderiv_quotientMk_eq_mulInvariantDistribution [T2Space G]
     (hK : IsClosed (K : Set G))
     {S : Submodule ℝ (GroupLieAlgebra I G)}
@@ -382,8 +395,9 @@ theorem ker_mfderiv_quotientMk_eq_mulInvariantDistribution [T2Space G]
   rw [finrank_mulInvariantDistribution, hdim, ker_mfderiv_quotientMk hK g]
   exact (LinearMap.finrank_range_of_inj (d.injective_mfderiv_mul_left_subtypeVal g 1)).symm
 
-/-- The projection `G → G ⧸ K` sends the generator `ξ_G(g)` of the action of `G` on itself by left
-multiplication to the generator `ξ_(G ⧸ K)([g])` of its action on the homogeneous space. -/
+/-- The projection $`G \to G / K` sends the generator $`\xi_G(g)` of the action of {lean}`G` on
+itself by left multiplication to the generator $`\xi_{G / K}([g])` of its action on the homogeneous
+space. -/
 theorem mfderiv_quotientMk_fundamentalVectorField (hK : IsClosed (K : Set G)) (g : G)
     (ξ : GroupLieAlgebra I G) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -396,10 +410,10 @@ theorem mfderiv_quotientMk_fundamentalVectorField (hK : IsClosed (K : Set G)) (g
     ((contMDiff_mul_right (I := I) (n := ∞)).mdifferentiableAt (by simp))
     (fun h ↦ (MulAction.Quotient.smul_coe K h g).symm) ξ
 
-/-- **The generators span the tangent spaces of a homogeneous space.** Every tangent vector of
-`G ⧸ K` at `x` is the value at `x` of the generator `ξ_(G ⧸ K)` of some `ξ` in the Lie algebra: the
-projection `G → G ⧸ K` is a submersion, and the generators `ξ_G(g)` of left multiplication, the
-right-invariant vector fields, exhaust `T_g G`. -/
+/-- *The generators span the tangent spaces of a homogeneous space.* Every tangent vector of
+$`G / K` at {lean}`x` is the value at {lean}`x` of the generator $`\xi_{G / K}` of some $`\xi` in
+the Lie algebra: the projection $`G \to G / K` is a submersion, and the generators $`\xi_G(g)` of
+left multiplication, the right-invariant vector fields, exhaust $`T_g G`. -/
 theorem surjective_fundamentalVectorField (hK : IsClosed (K : Set G)) (x : G ⧸ K) :
     letI := quotientChartedSpaceOfIsClosed I hK
     Surjective fun ξ : GroupLieAlgebra I G ↦
@@ -415,9 +429,9 @@ theorem surjective_fundamentalVectorField (hK : IsClosed (K : Set G)) (x : G ⧸
   rw [← mfderiv_quotientMk_fundamentalVectorField hK g ξ,
     fundamentalVectorField_eq_mulRightInvariantVectorField]
 
-/-- **`G` acts smoothly on its homogeneous space** `G ⧸ K` by left multiplication. The action
-lifts along the submersion `(g, h) ↦ (g, [h])` to the multiplication of `G`, followed by the
-projection. -/
+/-- *{lean}`G` acts smoothly on its homogeneous space* $`G / K` by left multiplication. The action
+lifts along the submersion $`(g, h) \mapsto (g, [h])` to the multiplication of {lean}`G`, followed
+by the projection. -/
 theorem contMDiffSMul_quotientOfIsClosed (hK : IsClosed (K : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hK
     ContMDiffSMul I 𝓘(ℝ, QuotientModelSpace I K) ∞ G (G ⧸ K) := by
@@ -433,7 +447,8 @@ theorem contMDiffSMul_quotientOfIsClosed (hK : IsClosed (K : Set G)) :
   rw [hcomp]
   exact hπ.contMDiff.comp (contMDiff_mul I ∞)
 
-/-- The action of `G` on its homogeneous space `G ⧸ K` is `C^n` for every `n ≤ ∞`. -/
+/-- The action of {lean}`G` on its homogeneous space $`G / K` is $`C^n` for every $`n \le \infty`.
+-/
 theorem contMDiffSMul_quotientOfIsClosed_of_le (hK : IsClosed (K : Set G)) {n : ℕ∞ω}
     (hn : n ≤ ∞) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -442,9 +457,9 @@ theorem contMDiffSMul_quotientOfIsClosed_of_le (hK : IsClosed (K : Set G)) {n : 
   haveI := contMDiffSMul_quotientOfIsClosed (I := I) hK
   ContMDiffSMul.of_le (M := G ⧸ K) hn
 
-/-- **`G` acts on its homogeneous space `G ⧸ K` by smooth translations**; this is
-`ContMDiffSMul.contMDiffConstSMul` for the smooth action
-`Subgroup.contMDiffSMul_quotientOfIsClosed`. -/
+/-- *{lean}`G` acts on its homogeneous space $`G / K` by smooth translations*; this is
+{name}`ContMDiffSMul.contMDiffConstSMul` for the smooth action
+{name}`Subgroup.contMDiffSMul_quotientOfIsClosed`. -/
 theorem contMDiffConstSMul_quotientOfIsClosed (hK : IsClosed (K : Set G)) :
     letI := quotientChartedSpaceOfIsClosed I hK
     ContMDiffConstSMul 𝓘(ℝ, QuotientModelSpace I K) ∞ G (G ⧸ K) :=
@@ -459,8 +474,8 @@ section Translation
 variable (hK : IsClosed (K : Set G))
 
 include hK in
-/-- The differential of a translation of `G ⧸ K` is injective; this is
-`ContMDiffConstSMul.injective_mfderiv_const_smul` for the action of `G` on `G ⧸ K`. -/
+/-- The differential of a translation of $`G / K` is injective; this is
+{name}`ContMDiffConstSMul.injective_mfderiv_const_smul` for the action of {lean}`G` on $`G / K`. -/
 theorem injective_mfderiv_smul_quotient (g : G) (x : G ⧸ K) :
     letI := quotientChartedSpaceOfIsClosed I hK
     Injective (mfderiv 𝓘(ℝ, QuotientModelSpace I K) 𝓘(ℝ, QuotientModelSpace I K)
@@ -470,8 +485,8 @@ theorem injective_mfderiv_smul_quotient (g : G) (x : G ⧸ K) :
   exact ContMDiffConstSMul.injective_mfderiv_const_smul (n := ∞) (by simp) g x
 
 include hK in
-/-- **Chain rule for translations of `G ⧸ K`**; this is
-`ContMDiffConstSMul.mfderiv_const_smul_comp` for the action of `G` on `G ⧸ K`. -/
+/-- *Chain rule for translations of $`G / K`*; this is
+{name}`ContMDiffConstSMul.mfderiv_const_smul_comp` for the action of {lean}`G` on $`G / K`. -/
 theorem mfderiv_smul_quotient_comp (g h : G) (x : G ⧸ K) {y : G ⧸ K} (hy : h • x = y) {c : G}
     (hc : g * h = c) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -486,9 +501,9 @@ theorem mfderiv_smul_quotient_comp (g h : G) (x : G ⧸ K) {y : G ⧸ K} (hy : h
   exact ContMDiffConstSMul.mfderiv_const_smul_comp (n := ∞) (by simp) g h x hy hc
 
 include hK in
-/-- The differential at the base point of the projection `π : G → G ⧸ K` is the fundamental
-vector field of the action of `G` on `G ⧸ K` at the base point, since `π` is the orbit map of the
-base point. -/
+/-- The differential at the base point of the projection $`\pi : G \to G / K` is the fundamental
+vector field of the action of {lean}`G` on $`G / K` at the base point, since $`\pi` is the orbit map
+of the base point. -/
 theorem mfderiv_quotientMk_one_eq_fundamentalVectorField (a : GroupLieAlgebra I G) :
     letI := quotientChartedSpaceOfIsClosed I hK
     mfderiv I 𝓘(ℝ, QuotientModelSpace I K) (QuotientGroup.mk : G → G ⧸ K) 1 a =
@@ -501,10 +516,10 @@ theorem mfderiv_quotientMk_one_eq_fundamentalVectorField (a : GroupLieAlgebra I 
   -- closes the goal.
   rfl
 
-/-- **The projection intertwines conjugation and translation.** For `k ∈ K`, the differential at
-the base point of the translation by `k` sends `dπ_1 a` to `dπ_1 (Ad_k a)`, where `π` is the
-projection `G → G ⧸ K`. This is `TauCeti.mfderiv_smul_fundamentalVectorField` at the base point,
-which `k` fixes. -/
+/-- *The projection intertwines conjugation and translation.* For $`k \in K`, the differential at
+the base point of the translation by {lean}`k` sends $`d\pi_1(a)` to
+$`d\pi_1(\operatorname{Ad}_k(a))`, where $`\pi` is the projection $`G \to G / K`. This is
+{name}`TauCeti.mfderiv_smul_fundamentalVectorField` at the base point, which {lean}`k` fixes. -/
 theorem mfderiv_smul_mfderiv_quotientMk_one {k : G} (hk : k ∈ K) (a : GroupLieAlgebra I G) :
     letI := quotientChartedSpaceOfIsClosed I hK
     mfderiv 𝓘(ℝ, QuotientModelSpace I K) 𝓘(ℝ, QuotientModelSpace I K) (fun y : G ⧸ K ↦ k • y)
@@ -521,10 +536,11 @@ theorem mfderiv_smul_mfderiv_quotientMk_one {k : G} (hk : k ∈ K) (a : GroupLie
     mfderiv_quotientMk_one_eq_fundamentalVectorField hK,
     mfderiv_smul_fundamentalVectorField (I := I) k a, hko]
 
-/-- **The projection is left-equivariant on left-invariant vector fields.** Translating
-`dπ_g (X_a g)` back to the base point by `g⁻¹` gives `dπ_1 a`, where `X_a` is the left-invariant
-vector field of `a` and `π` is the projection `G → G ⧸ K`. This is
-`TauCeti.mfderiv_smul_mulInvariantVectorField` at the base point, translated back by `g⁻¹`. -/
+/-- *The projection is left-equivariant on left-invariant vector fields.* Translating
+$`d\pi_g(X_a(g))` back to the base point by $`g^{-1}` gives $`d\pi_1(a)`, where $`X_a` is the
+left-invariant vector field of {lean}`a` and $`\pi` is the projection $`G \to G / K`. This is
+{name}`TauCeti.mfderiv_smul_mulInvariantVectorField` at the base point, translated back by
+$`g^{-1}`. -/
 theorem mfderiv_smul_inv_mfderiv_quotientMk_mulInvariantVectorField (g : G)
     (a : GroupLieAlgebra I G) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -557,12 +573,12 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
   {L : Subgroup G'} {S : Subgroup (G × G')}
 
 variable (I J) in
-/-- **The homogeneous space of a product.** For closed subgroups `K ≤ G` and `L ≤ G'`, the map
-`[(g, g')] ↦ ([g], [g'])` is a diffeomorphism from the homogeneous space `(G × G') ⧸ S` of
-`S = K × L` onto the product `(G ⧸ K) × (G' ⧸ L)`. It is smooth with smooth inverse because both
-sides are quotients of `G × G'` by surjective submersions. The subgroup `S` is only required to be
-equal to `K × L`, so that this applies to subgroups, such as stabilizers, that are not
-syntactically products. -/
+/-- *The homogeneous space of a product.* For closed subgroups $`K \le G` and $`L \le G'`, the map
+$`[(g, g')] \mapsto ([g], [g'])` is a diffeomorphism from the homogeneous space $`(G \times G') / S`
+of $`S = K \times L` onto the product $`(G / K) \times (G' / L)`. It is smooth with smooth inverse
+because both sides are quotients of $`G \times G'` by surjective submersions. The subgroup {lean}`S`
+is only required to be equal to $`K \times L`, so that this applies to subgroups, such as
+stabilizers, that are not syntactically products. -/
 def quotientProdDiffeomorph (hK : IsClosed (K : Set G)) (hL : IsClosed (L : Set G'))
     (hS : S = K.prod L) :
     letI := quotientChartedSpaceOfIsClosed I hK
@@ -582,8 +598,8 @@ def quotientProdDiffeomorph (hK : IsClosed (K : Set G)) (hL : IsClosed (L : Set 
     (isSubmersion_quotientMk _) QuotientGroup.mk_surjective
     ((isSubmersion_quotientMk hK).prodMap (isSubmersion_quotientMk hL)) (funext fun _ ↦ rfl)
 
-/-- The diffeomorphism `(G × G') ⧸ (K × L) ≃ (G ⧸ K) × (G' ⧸ L)` sends the coset of `(g, g')` to
-the pair of cosets of `g` and `g'`. -/
+/-- The diffeomorphism $`(G \times G') / (K \times L) \simeq (G / K) \times (G' / L)` sends the
+coset of $`(g, g')` to the pair of cosets of {lean}`g` and $`g'`. -/
 @[simp]
 theorem quotientProdDiffeomorph_mk (hK : IsClosed (K : Set G)) (hL : IsClosed (L : Set G'))
     (hS : S = K.prod L) (g : G × G') :
@@ -598,8 +614,8 @@ theorem quotientProdDiffeomorph_mk (hK : IsClosed (K : Set G)) (hL : IsClosed (L
     (hS ▸ hK.prod hL : IsClosed (S : Set (G × G')))
   exact Equiv.diffeomorphOfSubmersions_apply _ _ _ _ _ _
 
-/-- The inverse of `(G × G') ⧸ (K × L) ≃ (G ⧸ K) × (G' ⧸ L)` sends the pair of cosets of `g` and
-`g'` to the coset of `(g, g')`. -/
+/-- The inverse of $`(G \times G') / (K \times L) \simeq (G / K) \times (G' / L)` sends the pair of
+cosets of {lean}`g` and {lean}`g'` to the coset of $`(g, g')`. -/
 @[simp]
 theorem quotientProdDiffeomorph_symm_mk (hK : IsClosed (K : Set G)) (hL : IsClosed (L : Set G'))
     (hS : S = K.prod L) (g : G) (g' : G') :
@@ -615,8 +631,8 @@ theorem quotientProdDiffeomorph_symm_mk (hK : IsClosed (K : Set G)) (hL : IsClos
     (hS ▸ hK.prod hL : IsClosed (S : Set (G × G')))
   simpa using (quotientProdDiffeomorph I J hK hL hS).symm_apply_apply ((g, g') : (G × G') ⧸ S)
 
-/-- The diffeomorphism `(G × G') ⧸ (K × L) ≃ (G ⧸ K) × (G' ⧸ L)` composed with the projection of
-`G × G'` is the product of the projections of `G` and `G'`. -/
+/-- The diffeomorphism $`(G \times G') / (K \times L) \simeq (G / K) \times (G' / L)` composed with
+the projection of $`G \times G'` is the product of the projections of {lean}`G` and {lean}`G'`. -/
 theorem quotientProdDiffeomorph_comp_mk (hK : IsClosed (K : Set G)) (hL : IsClosed (L : Set G'))
     (hS : S = K.prod L) :
     letI := quotientChartedSpaceOfIsClosed I hK

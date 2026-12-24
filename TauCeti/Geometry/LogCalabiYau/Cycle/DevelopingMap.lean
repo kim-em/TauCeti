@@ -10,21 +10,26 @@ public import TauCeti.Geometry.LogCalabiYau.Cycle.Monodromy
 import Mathlib.Tactic.FinCases
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Developing a cycle of rational curves
 
-The integer-indexed developing matrices extend the products of step matrices to negative
-indices. The rays `devRayInt` satisfy the wall relation `devRayInt_add_devRayInt`.
-The combinatorial lift `LiftedConePoint` records rays and interiors without reducing indices
-modulo the length of the cycle. For `n ≠ 1`, the
+The integer-indexed developing matrices extend the products of step matrices to negative indices.
+The rays {forward (full := TauCeti.LogCalabiYau.devRayInt)}`devRayInt` satisfy the wall relation
+{forward (full := TauCeti.LogCalabiYau.devRayInt_add_devRayInt)}`devRayInt_add_devRayInt`. The
+combinatorial lift {forward (full := TauCeti.LogCalabiYau.LiftedConePoint)}`LiftedConePoint` records
+rays and interiors without reducing indices modulo the length of the cycle. For $`n \ne 1`, the
 developing map on each lifted open star is a chart followed by a linear map
-(`developingMap_eq_devMatrixInt_mulVec_chart`). Translation by a full period acts by
-the monodromy matrix (`developingMap_deck`).
+({forward (full := TauCeti.LogCalabiYau.developingMap_eq_devMatrixInt_mulVec_chart)}`developingMap_eq_devMatrixInt_mulVec_chart`).
+Translation by a full period acts by the monodromy matrix
+({forward (full := TauCeti.LogCalabiYau.developingMap_deck)}`developingMap_deck`).
 
 ## References
 
-* M. Gross, P. Hacking, and S. Keel, *Mirror symmetry for log Calabi–Yau surfaces I*,
+* M. Gross, P. Hacking, and S. Keel, _Mirror symmetry for log Calabi–Yau surfaces I_,
   Publ. Math. IHÉS 122 (2015), §1.2, (1.1).
 -/
 
@@ -59,7 +64,7 @@ private def devMatrixNeg {n : ℕ} (d : ZMod n → ℤ) : ℕ → SL(2, ℤ)
   | 0 => 1
   | r + 1 => devMatrixNeg d r * transitionMatrix (affineWeight d (Int.negSucc r : ℤ))
 
-/-- The developing matrix indexed by `ℤ` on the lifted cycle. -/
+/-- The developing matrix indexed by $`\mathbb{Z}` on the lifted cycle. -/
 def devMatrixInt {n : ℕ} (d : ZMod n → ℤ) : ℤ → SL(2, ℤ)
   | Int.ofNat r => devMatrix d r
   | Int.negSucc r => devMatrixNeg d (r + 1)
@@ -69,8 +74,8 @@ def devMatrixInt {n : ℕ} (d : ZMod n → ℤ) : ℤ → SL(2, ℤ)
 @[simp] theorem devMatrixInt_natCast {n : ℕ} (d : ZMod n → ℤ) (r : ℕ) :
     devMatrixInt d r = devMatrix d r := (rfl)
 
-/-- Advancing by `+1` on the lift multiplies `devMatrixInt` on the right by
-`stepMatrix (affineWeight d z)`. -/
+/-- Advancing by $`+1` on the lift multiplies {name}`devMatrixInt` on the right by
+{lean}`stepMatrix (affineWeight d z)`. -/
 theorem devMatrixInt_add_one {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
     devMatrixInt d (z + 1) = devMatrixInt d z * stepMatrix (affineWeight d (z : ZMod n)) := by
   cases z with
@@ -86,8 +91,8 @@ theorem devMatrixInt_add_one {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
       dsimp only [devMatrixInt, devMatrixNeg]
       rw [mul_assoc, transitionMatrix_mul_stepMatrix, mul_one]
 
-/-- Stepping back by `-1` on the lift multiplies `devMatrixInt` on the right by
-`transitionMatrix (affineWeight d (z - 1))`. -/
+/-- Stepping back by $`-1` on the lift multiplies {name}`devMatrixInt` on the right by
+{lean}`transitionMatrix (affineWeight d (z - 1))`. -/
 theorem devMatrixInt_sub_one {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
     devMatrixInt d (z - 1) =
       devMatrixInt d z * transitionMatrix (affineWeight d ((z - 1 : ℤ) : ZMod n)) := by
@@ -132,7 +137,7 @@ theorem devMatrixInt_add_mul_length {n : ℕ} (d : ZMod n → ℤ) (z k : ℤ) :
   rw [add_comm, devMatrixInt_add, devMatrixInt_mul_length]
   simp
 
-/-- Deck translation by `n` acts by the monodromy of the cycle. -/
+/-- Deck translation by {lean}`n` acts by the monodromy of the cycle. -/
 theorem devMatrixInt_add_length {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
     devMatrixInt d (z + n) = monodromy d * devMatrixInt d z := by
   simpa using devMatrixInt_add_mul_length d z 1
@@ -142,7 +147,9 @@ theorem devMatrixInt_sub_length {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
     devMatrixInt d (z - n) = (monodromy d)⁻¹ * devMatrixInt d z := by
   simpa [sub_eq_add_neg] using devMatrixInt_add_mul_length d z (-1)
 
-/-- The `z`-th developing ray `(devMatrixInt d z) *ᵥ ![0, 1]` in `ℤ^2` on the lift. -/
+/-- The {lean}`z`-th developing ray {lean}`(devMatrixInt d z : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ ![0, 1]`
+in $`\mathbb{Z}^2` on the lift.
+-/
 def devRayInt {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) : Fin 2 → ℤ :=
   (devMatrixInt d z : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ ![0, 1]
 
@@ -177,7 +184,7 @@ theorem devRayInt_add_mul_length {n : ℕ} (d : ZMod n → ℤ) (z k : ℤ) :
   simp only [devRayInt, devMatrixInt_add_mul_length, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.mulVec_mulVec]
 
-/-- Deck translation by `n` acts on `devRayInt` via `monodromy d`. -/
+/-- Deck translation by {lean}`n` acts on {name}`devRayInt` via {lean}`monodromy d`. -/
 theorem devRayInt_add_length {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
     devRayInt d (z + n) = (monodromy d : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ devRayInt d z := by
   simpa using devRayInt_add_mul_length d z 1
@@ -202,9 +209,9 @@ theorem devRayInt_add_devRayInt {n : ℕ} (d : ZMod n → ℤ) (z : ℤ) :
 
 /-- The integer-indexed rays and open cones of the lifted punctured complex. -/
 inductive LiftedConePoint (R : Type*) [Zero R] [LT R] where
-  /-- The point r • v_z on the ray with lifted index z. -/
+  /-- The point $`r \cdot v_z` on the ray with lifted index $`z`. -/
   | ray : ℤ → {x : R // 0 < x} → LiftedConePoint R
-  /-- The point a • v_z + b • v_{z+1} between consecutive rays. -/
+  /-- The point $`a \cdot v_z + b \cdot v_{z+1}` between consecutive rays. -/
   | interior : ℤ → {x : R // 0 < x} → {x : R // 0 < x} → LiftedConePoint R
 
 namespace LiftedConePoint
@@ -213,7 +220,7 @@ section Lifted
 
 variable {R : Type*} [Zero R] [LT R]
 
-/-- Project the lifted rays and cones by reducing their indices modulo `n`. -/
+/-- Project the lifted rays and cones by reducing their indices modulo {lean}`n`. -/
 def proj (n : ℕ) : LiftedConePoint R → CycleConePoint n R
   | .ray z r => .ray (z : ZMod n) r
   | .interior z a b => .interior (z : ZMod n) a b
@@ -224,7 +231,7 @@ def proj (n : ℕ) : LiftedConePoint R → CycleConePoint n R
 @[simp] theorem proj_interior (n : ℕ) (z : ℤ) (a b : {x : R // 0 < x}) :
     (interior z a b).proj n = .interior (z : ZMod n) a b := (rfl)
 
-/-- Deck translation by `n` (one full turn around the cycle). -/
+/-- Deck translation by {lean}`n` (one full turn around the cycle). -/
 def deck (n : ℕ) : Equiv.Perm (LiftedConePoint R) where
   toFun | .ray z r => .ray (z + n) r | .interior z a b => .interior (z + n) a b
   invFun | .ray z r => .ray (z - n) r | .interior z a b => .interior (z - n) a b
@@ -313,7 +320,7 @@ theorem proj_eq_proj_iff (n : ℕ) (p q : LiftedConePoint R) :
   · rintro ⟨k, rfl⟩
     exact (proj_deck_zpow n k p).symm
 
-/-- The lifted open star around ray `z : ℤ`. -/
+/-- The lifted open star around ray $`z : \mathbb{Z}`. -/
 def openStar (z : ℤ) : Set (LiftedConePoint R) :=
   {p | (∃ r, p = .ray z r) ∨ (∃ a b, p = .interior (z - 1) a b) ∨
     (∃ a b, p = .interior z a b)}
@@ -331,8 +338,8 @@ theorem proj_mem_openStar (n : ℕ) {z : ℤ} {p : LiftedConePoint R} (hp : p �
     p.proj n ∈ CycleConePoint.openStar (z : ZMod n) := by
   rcases hp with ⟨r, rfl⟩ | ⟨a, b, rfl⟩ | ⟨a, b, rfl⟩ <;> simp
 
-/-- For `n ≠ 1`, projection is a bijection from the lifted open star at `z` onto the open star
-at `z mod n`. -/
+/-- For $`n \ne 1`, projection is a bijection from the lifted open star at {lean}`z` onto the open
+star at $`z \bmod n`. -/
 theorem bijOn_proj_openStar {n : ℕ} (hn : n ≠ 1) (z : ℤ) :
     Set.BijOn (proj (R := R) n) (openStar z) (CycleConePoint.openStar (z : ZMod n)) := by
   have := ZMod.nontrivial_iff.mpr hn
@@ -366,7 +373,8 @@ end Lifted
 
 end LiftedConePoint
 
-/-- The developing map `LiftedConePoint R → R^2` on the lift of `Σ(D) \ {0}`. -/
+/-- The developing map {lean}`LiftedConePoint R → (Fin 2 → R)` on the lift of
+$`\Sigma(D) \setminus \{0\}`. -/
 noncomputable def developingMap {n : ℕ} {R : Type*} [CommRing R] [LT R]
     (d : ZMod n → ℤ) : LiftedConePoint R → (Fin 2 → R)
   | .ray z r => r.val • fun t => (devRayInt d z t : R)
@@ -409,8 +417,9 @@ theorem cast_devRayInt_add_one {R : Type*} [CommRing R] {n : ℕ}
   simpa [Function.comp_def] using
     Matrix.comp_vec2 (Int.cast : ℤ → R) (-1) (-affineWeight d z)
 
-/-- For `n ≠ 1` and `p ∈ openStar z`, the developing map applies `devMatrixInt d z` to the
-chart coordinates of the projected point `p.proj n` at the ray `(z : ZMod n)`. -/
+/-- For $`n \ne 1` and $`p \in \operatorname{openStar}(z)`, the developing map applies
+{lean}`devMatrixInt d z` to the chart coordinates of the projected point {lean}`p.proj n` at the ray
+{lean}`(z : ZMod n)`. -/
 theorem developingMap_eq_devMatrixInt_mulVec_chart {n : ℕ} {R : Type*} [CommRing R] [LT R]
     (hn : n ≠ 1) (d : ZMod n → ℤ) (z : ℤ) {p : LiftedConePoint R}
     (hp : p ∈ LiftedConePoint.openStar z) :
@@ -443,7 +452,9 @@ theorem developingMap_deck_zpow {n : ℕ} {R : Type*} [CommRing R] [LT R]
     simp [add_right_comm z (n * k) 1,
       hvec, Matrix.mulVec_add, Matrix.mulVec_smul]
 
-/-- Deck translation by `n` acts equivariantly on `developingMap d` via `monodromy d`. -/
+/-- Deck translation by {lean}`n` acts equivariantly on {lean}`developingMap (R := ℝ) d` via
+{lean}`monodromy d`.
+-/
 theorem developingMap_deck {n : ℕ} {R : Type*} [CommRing R] [LT R]
     (d : ZMod n → ℤ) (p : LiftedConePoint R) :
     developingMap d (LiftedConePoint.deck n p) =

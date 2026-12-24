@@ -11,57 +11,64 @@ public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 import TauCeti.Geometry.Manifold.Immersion.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neat embeddings of manifolds with boundary
 
-Let `S` and `W` be manifolds modelled on the half-spaces `𝓡∂ (k + 1)` and `𝓡∂ (n + 1)`. A map
-`f : S → W` is a *neat embedding* (`TauCeti.IsNeatEmbedding k n f`) when it is a smooth embedding of
-manifolds with boundary and meets the boundary of `W` exactly in the boundary of `S`:
-`f ⁻¹' ∂W = ∂S`. Hirsch calls the images of such embeddings neat submanifolds. Examples are a
-compact surface in a four-manifold meeting the boundary exactly along a link, or a tangle in a
-three-manifold ending on boundary points; the smooth slice discs `TauCeti.IsSmoothSliceDisc` of
-knot theory are defined by the same two conditions. The restriction of a linear isometry to the
-closed unit balls, a flat ball in a ball, is a neat embedding
-(`LinearIsometry.isNeatEmbedding_unitClosedBallMap`).
+Let $`S` and $`W` be manifolds modelled on the half-spaces $`\mathcal{R}\partial (k + 1)` and
+$`\mathcal{R}\partial (n + 1)`. A map $`f : S \to W` is a _neat embedding_
+(`TauCeti.IsNeatEmbedding k n f`) when it is a smooth embedding of manifolds with boundary and meets
+the boundary of $`W` exactly in the boundary of $`S`: `f ⁻¹' ∂W = ∂S`. Hirsch calls the images of
+such embeddings neat submanifolds. Examples are a compact surface in a four-manifold meeting the
+boundary exactly along a link, or a tangle in a three-manifold ending on boundary points; the smooth
+slice discs `TauCeti.IsSmoothSliceDisc` of knot theory are defined by the same two conditions. The
+restriction of a linear isometry to the closed unit balls, a flat ball in a ball, is a neat
+embedding ({forward}`LinearIsometry.isNeatEmbedding_unitClosedBallMap`).
 
-Mathlib's immersions are defined by the normal form `u ↦ (u, 0)` in charts of the maximal
+Mathlib's immersions are defined by the normal form $`u \mapsto (u, 0)` in charts of the maximal
 atlases, which at a boundary point is a strong condition: a neat embedding is transverse to the
-boundary. This is proved in `TauCeti/Geometry/Manifold/Boundary/Neat/Transversality.lean`; the
-present file develops the elementary theory.
+boundary. This is proved in
+{module -checked}`TauCeti.Geometry.Manifold.Boundary.Neat.Transversality`; the present file develops
+the elementary theory.
 
 * A neat embedding sends interior points to interior points and boundary points to boundary
   points, and `f '' ∂S = range f ∩ ∂W`.
-* For compact `S` and Hausdorff `W` its image is closed.
+* For compact $`S` and Hausdorff $`W` its image is closed.
 * Neat embeddings are stable under reparametrization by diffeomorphisms of the source and under
   transport by diffeomorphisms of the target; a diffeomorphism is a neat embedding.
-* A smooth embedding of a manifold without boundary points into the interior of `W` is neat.
-* A neat embedding restricts to a smooth embedding `∂S → ∂W` of the boundary manifolds, modelled
-  on `ℝᵏ` and `ℝⁿ` (`TauCeti.IsNeatEmbedding.isSmoothEmbedding_restrict_boundary`): the
-  restriction is a topological embedding because `f` is one, and its differential is injective
-  because the differentials of `f` and of the boundary inclusion are.
+* A smooth embedding of a manifold without boundary points into the interior of $`W` is neat.
+* A neat embedding restricts to a smooth embedding $`\partial S \to \partial W` of the boundary
+  manifolds, modelled on $`\mathbb{R}^k` and $`\mathbb{R}^n`
+  ({forward}`TauCeti.IsNeatEmbedding.isSmoothEmbedding_restrict_boundary`): the restriction is a
+  topological embedding because $`f` is one, and its differential is injective because the
+  differentials of $`f` and of the boundary inclusion are.
 
 ## Main definitions
 
-* `TauCeti.IsNeatEmbedding`: neat embeddings of manifolds modelled on half-spaces.
+* {forward}`TauCeti.IsNeatEmbedding`: neat embeddings of manifolds modelled on half-spaces.
 
 ## Main results
 
-* `TauCeti.IsNeatEmbedding.preimage_interior`, `TauCeti.IsNeatEmbedding.image_boundary`: a neat
-  embedding preserves interior and boundary points.
-* `TauCeti.IsNeatEmbedding.isClosedEmbedding`: a neat embedding of a compact manifold into a
-  Hausdorff one is a closed embedding.
-* `TauCeti.IsNeatEmbedding.comp_diffeomorph`, `TauCeti.IsNeatEmbedding.diffeomorph_comp`,
-  `Diffeomorph.isNeatEmbedding`: closure under diffeomorphisms.
-* `Manifold.IsSmoothEmbedding.isNeatEmbedding_of_range_subset_interior`: embeddings of manifolds
-  without boundary points into the interior are neat.
-* `TauCeti.IsNeatEmbedding.isSmoothEmbedding_restrict_boundary`: the restriction to the
+* {forward}`TauCeti.IsNeatEmbedding.preimage_interior`,
+  {forward}`TauCeti.IsNeatEmbedding.image_boundary`: a neat embedding preserves interior and
+  boundary points.
+* {forward}`TauCeti.IsNeatEmbedding.isClosedEmbedding`: a neat embedding of a compact manifold into
+  a Hausdorff one is a closed embedding.
+* {forward}`TauCeti.IsNeatEmbedding.comp_diffeomorph`,
+  {forward}`TauCeti.IsNeatEmbedding.diffeomorph_comp`, {forward}`Diffeomorph.isNeatEmbedding`:
+  closure under diffeomorphisms.
+* {forward}`Manifold.IsSmoothEmbedding.isNeatEmbedding_of_range_subset_interior`: embeddings of
+  manifolds without boundary points into the interior are neat.
+* {forward}`TauCeti.IsNeatEmbedding.isSmoothEmbedding_restrict_boundary`: the restriction to the
   boundaries is a smooth embedding.
-* `LinearIsometry.isNeatEmbedding_unitClosedBallMap`: flat balls are neat.
+* {forward}`LinearIsometry.isNeatEmbedding_unitClosedBallMap`: flat balls are neat.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 1, §4 (neat submanifolds).
 -/
 
@@ -79,9 +86,10 @@ variable {k n : ℕ} {S S' W W' : Type*}
   [TopologicalSpace W'] [ChartedSpace (EuclideanHalfSpace (n + 1)) W']
 
 variable (k n) in
-/-- A **neat embedding** of a manifold `S` modelled on the half-space `𝓡∂ (k + 1)` into a manifold
-`W` modelled on `𝓡∂ (n + 1)`: a smooth embedding of manifolds with boundary which meets the
-boundary of `W` exactly in the boundary of `S`. -/
+/-- A *neat embedding* of a manifold {lean}`S` modelled on the half-space
+$`\mathcal{R}\partial (k + 1)` into a manifold {lean}`W` modelled on $`\mathcal{R}\partial (n + 1)`:
+a smooth embedding of manifolds with boundary which meets the boundary of {lean}`W` exactly in the
+boundary of {lean}`S`. -/
 @[mk_iff]
 structure IsNeatEmbedding (f : S → W) : Prop where
   /-- A neat embedding is a smooth embedding of manifolds with boundary. -/
@@ -232,8 +240,8 @@ namespace IsNeatEmbedding
 
 variable {f : S → W}
 
-/-- **The boundary of a neat embedding.** A neat embedding restricts to a smooth embedding of the
-boundary manifolds `∂S → ∂W`, modelled on `ℝᵏ` and `ℝⁿ`. -/
+/-- *The boundary of a neat embedding.* A neat embedding restricts to a smooth embedding of the
+boundary manifolds $`\partial S \to \partial W`, modelled on $`\mathbb{R}^k` and $`\mathbb{R}^n`. -/
 theorem isSmoothEmbedding_restrict_boundary [IsManifold (𝓡∂ (k + 1)) ∞ S]
     [IsManifold (𝓡∂ (n + 1)) ∞ W] (hf : IsNeatEmbedding k n f) :
     IsSmoothEmbedding 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
@@ -267,10 +275,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = n + 1)] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [Fact (Module.finrank ℝ F = k + 1)]
 
-/-- **Flat balls are neat.** The restriction of a linear isometry `ι : F → E` to the closed unit
-balls is a neat embedding: a point of the smaller ball lies on its boundary sphere exactly when its
-image lies on the boundary sphere of the larger ball. For `k = 1` and `n = 3` this is a flat disc
-in `D⁴`, meeting `S³` along a great circle. -/
+/-- *Flat balls are neat.* The restriction of a linear isometry $`\iota : F \to E` to the closed
+unit balls is a neat embedding: a point of the smaller ball lies on its boundary sphere exactly when
+its image lies on the boundary sphere of the larger ball. For $`k = 1` and $`n = 3` this is a flat
+disc in $`D^4`, meeting $`S^3` along a great circle. -/
 theorem _root_.LinearIsometry.isNeatEmbedding_unitClosedBallMap (ι : F →ₗᵢ[ℝ] E) :
     IsNeatEmbedding k n ι.unitClosedBallMap where
   isSmoothEmbedding := ι.isSmoothEmbedding_unitClosedBallMap

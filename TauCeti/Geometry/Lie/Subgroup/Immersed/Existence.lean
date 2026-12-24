@@ -11,76 +11,81 @@ public import TauCeti.Geometry.Lie.Subgroup.Immersed.Uniqueness
 public import TauCeti.Geometry.Manifold.Foliation.IntegralManifold
 import Mathlib.Algebra.Lie.IdealOperations
 import TauCeti.Geometry.Lie.Exponential.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connected immersed subgroup of a Lie subalgebra
 
-Let `G` be a finite-dimensional real Lie group with Lie algebra `𝔤`, and let `S ≤ 𝔤` be a Lie
-subalgebra. Its left-invariant distribution `g ↦ d(L_g)₁ S` is the tangent distribution of a
-foliation of `G` (`LieSubalgebra.mulInvariantFoliation`), whose leaf through the identity is a
-subgroup, the integral leaf subgroup `LieSubalgebra.integralLeafSubgroup S`. This file proves that
-this subgroup is a connected immersed Lie subgroup of `G` with Lie algebra `S`
-(`LieSubalgebra.integralLeafSubgroupData`,
-`LieSubalgebra.range_lieMapToHom_integralLeafSubgroupData`).
-This is the existence half of the correspondence between Lie subalgebras and connected immersed
-Lie subgroups; the uniqueness half is
-`TauCeti.Lie.ImmersedLieSubgroupData.eq_of_range_lieMapToHom_eq`, and the correspondence as an order
-isomorphism is `TauCeti.Lie.integralLeafSubgroupOrderIso` in
-`TauCeti.Geometry.Lie.Subgroup.Immersed.Correspondence`.
+Let $`G` be a finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}`, and let
+$`S \le \mathfrak{g}` be a Lie subalgebra. Its left-invariant distribution $`g \mapsto d(L_g)_1 S`
+is the tangent distribution of a foliation of $`G` ({name}`LieSubalgebra.mulInvariantFoliation`),
+whose leaf through the identity is a subgroup, the integral leaf subgroup
+{name}`LieSubalgebra.integralLeafSubgroup` of $`S`. This file proves that this subgroup is a
+connected immersed Lie subgroup of $`G` with Lie algebra $`S`
+({forward}`LieSubalgebra.integralLeafSubgroupData`,
+{forward}`LieSubalgebra.range_lieMapToHom_integralLeafSubgroupData`). This is the existence half of
+the correspondence between Lie subalgebras and connected immersed Lie subgroups; the uniqueness half
+is {name}`TauCeti.Lie.ImmersedLieSubgroupData.eq_of_range_lieMapToHom_eq`, and the correspondence as
+an order isomorphism is
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Immersed.Correspondence")}`TauCeti.Lie.integralLeafSubgroupOrderIso`
+in {module -checked}`TauCeti.Geometry.Lie.Subgroup.Immersed.Correspondence`.
 
-The left-invariant distribution of `S` is smooth, so the global Frobenius theorem gives the leaf
-through the identity as a smooth integral manifold `L`, with its own intrinsic manifold topology,
-injectively immersed in `G` (`TauCeti.IsInvolutiveDistribution.leaf`); its image is the integral
-leaf subgroup (`TauCeti.Foliation.range_leaf_distribution`). The group structure of the subgroup
-is transported to `L` along its parametrization. Multiplication and inversion of `L` are smooth
-because, over a second-countable manifold, every smooth map with values in a leaf factors
+The left-invariant distribution of $`S` is smooth, so the global Frobenius theorem gives the leaf
+through the identity as a smooth integral manifold $`L`, with its own intrinsic manifold topology,
+injectively immersed in $`G` ({name}`TauCeti.IsInvolutiveDistribution.leaf`); its image is the
+integral leaf subgroup ({name}`TauCeti.Foliation.range_leaf_distribution`). The group structure of
+the subgroup is transported to $`L` along its parametrization. Multiplication and inversion of $`L`
+are smooth because, over a second-countable manifold, every smooth map with values in a leaf factors
 smoothly through the leaf's intrinsic manifold structure
-(`TauCeti.IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf`): the products and
-inverses of points of `L`, computed in `G`, are smooth maps into `G`. So `L` is a Lie group and
+({name}`TauCeti.IsInvolutiveDistribution.existsUnique_contMDiff_factor_leaf`): the products and
+inverses of points of $`L`, computed in $`G`, are smooth maps into $`G`. So $`L` is a Lie group and
 its parametrization an injective immersive homomorphism. The image of its differential at the
-identity is the fibre of the distribution there, which is `S`.
+identity is the fibre of the distribution there, which is $`S`.
 
-Second countability of `G` is part of the definition of a manifold in the reference below. The
-presentation is modelled on Euclidean space, the model of the Frobenius leaf, in `Type`. The data
-`TauCeti.Lie.ImmersedLieSubgroupData` allows a source model in any universe, but the predicate
-`TauCeti.Lie.IsImmersedLieSubgroup` pins it to the universes of the model of `G`, so the model of
-`G` is taken in `Type`.
+Second countability of $`G` is part of the definition of a manifold in the reference below. The
+presentation is modelled on Euclidean space, the model of the Frobenius leaf, in {lean}`Type`. The
+data {name}`TauCeti.Lie.ImmersedLieSubgroupData` allows a source model in any universe, but the
+predicate {name}`TauCeti.Lie.IsImmersedLieSubgroup` pins it to the universes of the model of $`G`,
+so the model of $`G` is taken in {lean}`Type`.
 
 ## Main definitions
 
-* `LieSubalgebra.integralLeafSubgroupData S`: the integral leaf subgroup of `S` as a connected
-  immersed Lie subgroup, presented by the leaf through the identity with its intrinsic manifold
-  structure.
+* {forward}`LieSubalgebra.integralLeafSubgroupData` of $`S`: the integral leaf subgroup of $`S` as a
+  connected immersed Lie subgroup, presented by the leaf through the identity with its intrinsic
+  manifold structure.
 
 ## Main results
 
-* `LieSubalgebra.range_lieMapToHom_integralLeafSubgroupData`: the differential of the
-  presentation has range `S`.
-* `LieSubalgebra.exists_immersedLieSubgroupData_range_lieMapToHom_eq`: every Lie subalgebra is the
-  differential range of a connected immersed Lie subgroup.
-* `LieSubalgebra.isImmersedLieSubgroup_integralLeafSubgroup`: the integral leaf subgroup is a
-  connected immersed Lie subgroup.
-* `TauCeti.Lie.ImmersedLieSubgroupData.eq_integralLeafSubgroup_of_range_lieMapToHom_eq`: every
-  connected immersed Lie subgroup with differential range `S` is the integral leaf subgroup of `S`.
-* `LieSubalgebra.lieSubalgebraOfSubgroup_integralLeafSubgroup`: the Lie algebra of the integral
-  leaf subgroup of `S` is `S`.
-* `LieSubalgebra.integralLeafSubgroup_eq_closure_lieExp_image`: the integral leaf subgroup of `S`
-  is generated by the exponentials of the elements of `S`.
-* `LieSubalgebra.le_lieSubalgebraOfSubgroup_integralLeafSubgroup`: `S` lies in the Lie algebra of
-  its integral leaf subgroup.
-* `LieSubalgebra.range_lieMap_integralLeafSubgroupData`: the Lie map of the integral leaf subgroup
-  of `S` has range `S`.
-* `LieSubalgebra.commute_integralLeafSubgroupData_of_isLieAbelian`: the integral leaf subgroup of an
-  abelian Lie subalgebra is commutative.
-* `LieIdeal.commute_integralLeafSubgroupData_of_disjoint`: the integral leaf subgroups of two Lie
-  ideals with trivial intersection commute with each other.
+* {forward}`LieSubalgebra.range_lieMapToHom_integralLeafSubgroupData`: the differential of the
+  presentation has range $`S`.
+* {forward}`LieSubalgebra.exists_immersedLieSubgroupData_range_lieMapToHom_eq`: every Lie subalgebra
+  is the differential range of a connected immersed Lie subgroup.
+* {forward}`LieSubalgebra.isImmersedLieSubgroup_integralLeafSubgroup`: the integral leaf subgroup is
+  a connected immersed Lie subgroup.
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.eq_integralLeafSubgroup_of_range_lieMapToHom_eq`:
+  every connected immersed Lie subgroup with differential range $`S` is the integral leaf subgroup
+  of $`S`.
+* {forward}`LieSubalgebra.lieSubalgebraOfSubgroup_integralLeafSubgroup`: the Lie algebra of the
+  integral leaf subgroup of $`S` is $`S`.
+* {forward}`LieSubalgebra.integralLeafSubgroup_eq_closure_lieExp_image`: the integral leaf subgroup
+  of $`S` is generated by the exponentials of the elements of $`S`.
+* {forward}`LieSubalgebra.le_lieSubalgebraOfSubgroup_integralLeafSubgroup`: $`S` lies in the Lie
+  algebra of its integral leaf subgroup.
+* {forward}`LieSubalgebra.range_lieMap_integralLeafSubgroupData`: the Lie map of the integral leaf
+  subgroup of $`S` has range $`S`.
+* {forward}`LieSubalgebra.commute_integralLeafSubgroupData_of_isLieAbelian`: the integral leaf
+  subgroup of an abelian Lie subalgebra is commutative.
+* {forward}`LieIdeal.commute_integralLeafSubgroupData_of_disjoint`: the integral leaf subgroups of
+  two Lie ideals with trivial intersection commute with each other.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Theorem 19.26,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Theorem 19.26,
   pp. 506–507: the connected Lie subgroup of a Lie subalgebra as the leaf through the identity of
   its left-invariant foliation.
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Theorem 3.40.
 -/
 
@@ -111,7 +116,7 @@ local instance : IsManifold I (1 + 1) G := inferInstanceAs (IsManifold I 2 G)
 
 variable [I.Boundaryless]
 
-/-- The smooth leaf through the identity of the left-invariant foliation of `S`, with its
+/-- The smooth leaf through the identity of the left-invariant foliation of {lean}`S`, with its
 intrinsic manifold structure. -/
 private abbrev integralLeaf (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     IntegralManifold (I := I) ((⊤ : ℕ∞) : ℕ∞ω) (S.mulInvariantFoliation (I := I)).distribution
@@ -166,7 +171,7 @@ private theorem contMDiff_leafHom (S : LieSubalgebra ℝ (LeftInvariantDerivatio
   (integralLeaf S).isImmersion.contMDiff
 
 /-- The differential at the identity of the smooth leaf through the identity has image the image
-of `S` in the tangent space at the identity. -/
+of {lean}`S` in the tangent space at the identity. -/
 private theorem range_mfderiv_leafHom_one (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     LinearMap.range (mfderiv (𝓡 (finrank ℝ S)) I (leafHom S) 1).toLinearMap =
       (S.map (leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
@@ -187,7 +192,7 @@ private theorem range_mfderiv_leafHom_one (S : LieSubalgebra ℝ (LeftInvariantD
 
 variable [SecondCountableTopology G]
 
-/-- A smooth map into `G` with values in the integral leaf subgroup lifts to a smooth map into
+/-- A smooth map into {lean}`G` with values in the integral leaf subgroup lifts to a smooth map into
 the smooth leaf through the identity. -/
 private theorem contMDiff_of_leafHom_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {A : Type*} [TopologicalSpace A] {J : ModelWithCorners ℝ F A}
@@ -212,9 +217,9 @@ private instance (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     simp only [comp_def, map_inv]
     exact (contMDiff_leafHom S).inv
 
-/-- A derivation whose one-parameter subgroup stays in the integral leaf subgroup of `S` lies in
-`S`: the curve lifts smoothly to the leaf, so its initial velocity is tangent to the leaf at the
-identity. -/
+/-- A derivation whose one-parameter subgroup stays in the integral leaf subgroup of {lean}`S` lies
+in {lean}`S`: the curve lifts smoothly to the leaf, so its initial velocity is tangent to the leaf
+at the identity. -/
 private theorem mem_of_forall_lieExp_smul_mem [T2Space G]
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) {X : LeftInvariantDerivation I G}
     (hX : ∀ t : ℝ, lieExp (t • X) ∈ S.integralLeafSubgroup (I := I)) : X ∈ S := by
@@ -279,8 +284,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {G : Type w} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [SecondCountableTopology G]
 
-/-- The integral leaf subgroup of `S` as a connected immersed Lie subgroup, presented by the leaf
-through the identity of the left-invariant foliation of `S` with its intrinsic manifold
+/-- The integral leaf subgroup of {lean}`S` as a connected immersed Lie subgroup, presented by the
+leaf through the identity of the left-invariant foliation of {lean}`S` with its intrinsic manifold
 structure. -/
 def integralLeafSubgroupData (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     ImmersedLieSubgroupData I (S.integralLeafSubgroup (I := I)) where
@@ -294,8 +299,8 @@ def integralLeafSubgroupData (S : LieSubalgebra ℝ (LeftInvariantDerivation I G
     rw [MonoidHom.coe_range, coe_leafHom, range_integralLeaf])
   isImmersion := (integralLeaf S).isImmersion
 
-/-- The differential at the identity of the presentation of the integral leaf subgroup of `S`
-has range `S`: the integral leaf subgroup has Lie algebra `S`. -/
+/-- The differential at the identity of the presentation of the integral leaf subgroup of {lean}`S`
+has range {lean}`S`: the integral leaf subgroup has Lie algebra {lean}`S`. -/
 @[simp]
 theorem range_lieMapToHom_integralLeafSubgroupData
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
@@ -310,9 +315,9 @@ theorem range_lieMapToHom_integralLeafSubgroupData
   simpa only [LieSubalgebra.mem_map, LieEquiv.coe_toLieHom, EmbeddingLike.apply_eq_iff_eq,
     exists_eq_right] using SetLike.ext_iff.mp h (eG D)
 
-/-- **Existence of connected immersed Lie subgroups.** Every Lie subalgebra `S` of the Lie algebra
-of a second-countable Lie group `G` is the range of the differential of a connected immersed Lie
-subgroup of `G`, its integral leaf subgroup. -/
+/-- *Existence of connected immersed Lie subgroups.* Every Lie subalgebra {lean}`S` of the Lie
+algebra of a second-countable Lie group {lean}`G` is the range of the differential of a connected
+immersed Lie subgroup of {lean}`G`, its integral leaf subgroup. -/
 theorem exists_immersedLieSubgroupData_range_lieMapToHom_eq
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     ∃ (K : Subgroup G) (d : ImmersedLieSubgroupData.{0, 0, w, 0, 0, w} I K),
@@ -332,8 +337,8 @@ theorem le_lieSubalgebraOfSubgroup_integralLeafSubgroup [T2Space G]
   S.range_lieMapToHom_integralLeafSubgroupData.ge.trans
     S.integralLeafSubgroupData.range_lieMapToHom_le
 
-/-- **The Lie algebra of the integral leaf subgroup.** The Lie algebra of the integral leaf
-subgroup of `S` is `S`, with no closedness assumption on the subgroup. -/
+/-- *The Lie algebra of the integral leaf subgroup.* The Lie algebra of the integral leaf
+subgroup of {lean}`S` is {lean}`S`, with no closedness assumption on the subgroup. -/
 @[simp]
 theorem lieSubalgebraOfSubgroup_integralLeafSubgroup [T2Space G]
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
@@ -341,8 +346,8 @@ theorem lieSubalgebraOfSubgroup_integralLeafSubgroup [T2Space G]
   le_antisymm (lieSubalgebraOfSubgroup_le_iff.mpr fun _ hX ↦ mem_of_forall_lieExp_smul_mem S hX)
     S.le_lieSubalgebraOfSubgroup_integralLeafSubgroup
 
-/-- The integral leaf subgroup of `S` is the subgroup generated by the exponentials of the
-elements of `S`. -/
+/-- The integral leaf subgroup of {lean}`S` is the subgroup generated by the exponentials of the
+elements of {lean}`S`. -/
 theorem integralLeafSubgroup_eq_closure_lieExp_image [T2Space G]
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     S.integralLeafSubgroup (I := I) =
@@ -350,14 +355,14 @@ theorem integralLeafSubgroup_eq_closure_lieExp_image [T2Space G]
   simpa only [range_lieMapToHom_integralLeafSubgroupData] using
     (S.integralLeafSubgroupData (I := I)).eq_closure_lieExp_image
 
-/-- The exponential of an element of `S` lies in the integral leaf subgroup of `S`. -/
+/-- The exponential of an element of {lean}`S` lies in the integral leaf subgroup of {lean}`S`. -/
 theorem lieExp_mem_integralLeafSubgroup [T2Space G]
     {S : LieSubalgebra ℝ (LeftInvariantDerivation I G)} {X : LeftInvariantDerivation I G}
     (hX : X ∈ S) : lieExp X ∈ S.integralLeafSubgroup (I := I) := by
   rw [integralLeafSubgroup_eq_closure_lieExp_image]
   exact Subgroup.subset_closure ⟨X, hX, rfl⟩
 
-/-- The Lie map of the integral leaf subgroup of `S` has range `S`, as a submodule. -/
+/-- The Lie map of the integral leaf subgroup of {lean}`S` has range {lean}`S`, as a submodule. -/
 theorem range_lieMap_integralLeafSubgroupData
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     LinearMap.range (lieMap (S.integralLeafSubgroupData (I := I)).toContMDiffMonoidMorphism
@@ -365,7 +370,7 @@ theorem range_lieMap_integralLeafSubgroupData
   rw [← LieHom.range_toSubmodule, ImmersedLieSubgroupData.lieMap_toContMDiffMonoidMorphism,
     range_lieMapToHom_integralLeafSubgroupData]
 
-/-- The Lie map of the integral leaf subgroup of `S` takes values in `S`. -/
+/-- The Lie map of the integral leaf subgroup of {lean}`S` takes values in {lean}`S`. -/
 theorem lieMap_integralLeafSubgroupData_mem
     (S : LieSubalgebra ℝ (LeftInvariantDerivation I G))
     (X : LeftInvariantDerivation (S.integralLeafSubgroupData (I := I)).I'
@@ -391,7 +396,8 @@ theorem commute_integralLeafSubgroupData_of_isLieAbelian
 
 attribute [local instance] ImmersedLieSubgroupData.connectedSpace in
 /-- The integral leaf subgroups of two Lie ideals with trivial intersection commute with each other
-in `G`: the ideals bracket to zero against each other, since `⁅𝔞, 𝔨⁆ ⊆ 𝔞 ⊓ 𝔨 = 0`. -/
+in {lean}`G`: the ideals bracket to zero against each other, since
+$`[\mathfrak{a}, \mathfrak{k}] \subseteq \mathfrak{a} \sqcap \mathfrak{k} = 0`. -/
 theorem _root_.LieIdeal.commute_integralLeafSubgroupData_of_disjoint
     (𝔞 𝔨 : LieIdeal ℝ (LeftInvariantDerivation I G)) (h : Disjoint 𝔞 𝔨)
     (x : ((𝔞 : LieSubalgebra ℝ (LeftInvariantDerivation I G)).integralLeafSubgroupData
@@ -425,8 +431,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {G : Type w} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [SecondCountableTopology G]
 
-/-- **Uniqueness of the integral leaf subgroup.** A connected immersed Lie subgroup whose
-differential has range `S` is the integral leaf subgroup of `S`. -/
+/-- *Uniqueness of the integral leaf subgroup.* A connected immersed Lie subgroup whose
+differential has range {lean}`S` is the integral leaf subgroup of {lean}`S`. -/
 theorem eq_integralLeafSubgroup_of_range_lieMapToHom_eq {K : Subgroup G}
     (d : ImmersedLieSubgroupData I K) {S : LieSubalgebra ℝ (LeftInvariantDerivation I G)}
     (h : d.lieMapToHom.range = S) : K = S.integralLeafSubgroup (I := I) := by

@@ -13,6 +13,9 @@ public import TauCeti.Topology.VectorBundle.RealForm
 public import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Geometry.Manifold.Boundary.Collar.Deformation
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vector-bundle comparison along a given collar
@@ -26,15 +29,15 @@ neither the collar nor a doubled bundle, and asserts no choice independence.
 
 ## Main results
 
-* `TauCeti.SmoothCollar.exists_bundleComparison`: a common complex-linear comparison with
+* {forward}`TauCeti.SmoothCollar.exists_bundleComparison`: a common complex-linear comparison with
   smooth native pullback maps in both directions and exact identity on the zero slice.
-* `TauCeti.SmoothCollar.BundleComparison.isSubbundleFrameOn_transport`: transport of given
+* {forward}`TauCeti.SmoothCollar.BundleComparison.isSubbundleFrameOn_transport`: transport of given
   smooth real boundary frames to the smaller collar cylinder over their domain.
-* `TauCeti.SmoothCollar.BundleComparison.hasLocalContMDiffSubbundleFrames_transport`: the
+* {forward}`TauCeti.SmoothCollar.BundleComparison.hasLocalContMDiffSubbundleFrames_transport`: the
   corresponding native local-frame criterion for the transported subbundle.
-* `TauCeti.SmoothCollar.BundleComparison.exists_adaptedTrivialization`: a smooth complex-linear
-  trivialization with exactly the original boundary-frame coordinates.
-* `TauCeti.SmoothCollar.BundleComparison.repr_map_equiv_apply_eq_ofReal_re`: coordinates
+* {forward}`TauCeti.SmoothCollar.BundleComparison.exists_adaptedTrivialization`: a smooth
+  complex-linear trivialization with exactly the original boundary-frame coordinates.
+* {forward}`TauCeti.SmoothCollar.BundleComparison.repr_map_equiv_apply_eq_ofReal_re`: coordinates
   equal to the original real boundary coefficients at every depth.
 
 Only the boundary is assumed compact and Hausdorff. Boundary dimension zero, rank zero and
@@ -513,8 +516,8 @@ omit [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space ↥((𝓡∂ (n + 1)).boundar
   [CompactSpace ↥((𝓡∂ (n + 1)).boundary M)] [NormedSpace ℂ F]
   [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] [VectorBundle ℂ F V]
   [ContMDiffVectorBundle ∞ F V (𝓡∂ (n + 1))] in
-/-- Transport extends every given smooth real boundary frame on `U` to a smooth real frame
-on the collar cylinder `Prod.fst ⁻¹' U` over `U`, at every depth below `ε`. -/
+/-- Transport extends every given smooth real boundary frame on {lean}`U` to a smooth real frame
+on the collar cylinder {lean}`Prod.fst ⁻¹' U` over {lean}`U`, at every depth below {lean}`ε`. -/
 theorem BundleComparison.isSubbundleFrameOn_transport
     (hX : IsSubbundleFrameOn F (E := (ContinuousMap.subtypeVal
       ((𝓡∂ (n + 1)).boundary M) : _ → M) *ᵖ V) L σ U)
@@ -548,7 +551,7 @@ theorem BundleComparison.isSubbundleFrameOn_transport
 omit [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space ↥((𝓡∂ (n + 1)).boundary M)]
   [CompactSpace ↥((𝓡∂ (n + 1)).boundary M)] [FiniteDimensional ℂ F] in
 /-- The transported boundary frame defines a native smooth complex-linear trivialization on
-the full collar cylinder over its domain `U`. Its coordinates are exactly the original
+the full collar cylinder over its domain {lean}`U`. Its coordinates are exactly the original
 boundary-frame coordinates,
 so the same comparison normalizes all frames simultaneously. -/
 theorem BundleComparison.exists_adaptedTrivialization [Finite ι]
@@ -619,9 +622,9 @@ omit [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space ↥((𝓡∂ (n + 1)).boundar
   [CompactSpace ↥((𝓡∂ (n + 1)).boundary M)] [NormedSpace ℂ F]
   [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F] [VectorBundle ℂ F V]
   [ContMDiffVectorBundle ∞ F V (𝓡∂ (n + 1))] in
-/-- Every vector in the real boundary subspace has the same real coordinates after transport.
-In particular, this gives the overlap coefficients of any second boundary frame. The right
-side contains no depth parameter; its inclusion into `ℂ` fixes both reality and exact depth
+/-- Every vector in the real boundary subspace has the same real coordinates after transport. In
+particular, this gives the overlap coefficients of any second boundary frame. The right side
+contains no depth parameter; its inclusion into $`\mathbb{C}` fixes both reality and exact depth
 independence, including empty frames. -/
 theorem BundleComparison.repr_map_equiv_apply_eq_ofReal_re
     (hX : IsSubbundleFrameOn F (E := (ContinuousMap.subtypeVal

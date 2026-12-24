@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Units
 public import Mathlib.Order.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal connected unipotent subgroups
 
-Let `ρ` represent a group `G` in the units of a real normed algebra. Unipotence
-means that each image under `ρ` is unipotent. For the existence theorem, `ρ`
+Let $`\rho` represent a group $`G` in the units of a real normed algebra. Unipotence
+means that each image under $`\rho` is unipotent. For the existence theorem, $`\rho`
 is a closed embedding and the algebra is finite-dimensional. Then strict inclusion
 of closed connected subgroups induces strict inclusion of the Lie algebras of
 their images. The dimension bounds the length of any such chain.
 
-`Subgroup.exists_maximalUnipotent` extends a closed connected unipotent subgroup
-to a maximal one inside `L`, even if `L` is not closed.
-`Subgroup.MaximalUnipotent.map` carries maximality to the image subgroup.
+{forward}`Subgroup.exists_maximalUnipotent` extends a closed connected unipotent subgroup
+to a maximal one inside $`L`, even if $`L` is not closed.
+{forward}`Subgroup.MaximalUnipotent.map` carries maximality to the image subgroup.
 -/
 
 public section
@@ -33,9 +36,9 @@ namespace Subgroup
 variable {R G : Type*} [Ring R] [Group G] [TopologicalSpace G]
   {ρ : G →* Rˣ} {L U V : Subgroup G}
 
-/-- A closed connected subgroup of `L` whose elements have unipotent image. -/
+/-- A closed connected subgroup of {lean}`L` whose elements have unipotent image. -/
 structure IsClosedConnectedUnipotent (V : Subgroup G) (ρ : G →* Rˣ) (L : Subgroup G) : Prop where
-  /-- The subgroup lies in `L`. -/
+  /-- The subgroup lies in {lean}`L`. -/
   le : V ≤ L
   /-- The subgroup is closed. -/
   closed : IsClosed (V : Set G)
@@ -44,12 +47,12 @@ structure IsClosedConnectedUnipotent (V : Subgroup G) (ρ : G →* Rˣ) (L : Sub
   /-- Every element has unipotent image. -/
   unipotent : ∀ u ∈ V, IsNilpotent ((ρ u).val - 1)
 
-/-- A maximal closed connected unipotent subgroup of `L`. -/
+/-- A maximal closed connected unipotent subgroup of {lean}`L`. -/
 abbrev MaximalUnipotent (V : Subgroup G) (ρ : G →* Rˣ) (L : Subgroup G) : Prop :=
   Maximal (fun W : Subgroup G ↦ W.IsClosedConnectedUnipotent ρ L) V
 
-/-- If `ρ` is a closed embedding into the units of a finite-dimensional real normed
-algebra, every closed connected `ρ`-unipotent subgroup of `L` lies in a maximal one. -/
+/-- If {lean}`ρ` is a closed embedding into the units of a finite-dimensional real normed
+algebra, every closed connected {lean}`ρ`-unipotent subgroup of {lean}`L` lies in a maximal one. -/
 theorem exists_maximalUnipotent {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
     [FiniteDimensional ℝ A] {ρ : G →* Aˣ} (U : Subgroup G) [ConnectedSpace U]
     (hρ : IsClosedEmbedding ρ) (hUL : U ≤ L)

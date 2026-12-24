@@ -11,39 +11,45 @@ import TauCeti.Analysis.Calculus.Deriv.Mul
 import TauCeti.Geometry.Lie.Exponential.Derivative.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maurer–Cartan form along exponentials of a Lie algebra-valued function
 
-Let `G` be a finite-dimensional Lie group with Lie algebra `𝔤` and left Maurer–Cartan form
-`θ_g (v) = d(L_{g⁻¹})_g v` (`TauCeti.leftMaurerCartanForm`), and let `f : M → 𝔤` be a smooth map
-on a manifold `M`. The maps `u_t = exp(t f) : M → G`, `x ↦ exp(t f(x))`, are smooth
-(`ContMDiff.mulInvariantExp`), and `u_0` is the constant map `1`. This file computes
-the first-order variation of the pulled back Maurer–Cartan forms `u_t^* θ = u_t⁻¹ du_t`: it is the
-differential of `f`,
+Let $`G` be a finite-dimensional Lie group with Lie algebra $`\mathfrak{g}` and left Maurer–Cartan
+form $`\theta_g (v) = d(L_{g^{-1}})_g v` ({name}`TauCeti.leftMaurerCartanForm`), and let
+$`f : M \to \mathfrak{g}` be a smooth map on a manifold $`M`. The maps $`u_t = \exp(t f) : M \to G`,
+$`x \mapsto \exp(t f(x))`, are smooth ({name}`ContMDiff.mulInvariantExp`), and $`u_0` is the
+constant map $`1`. This file computes the first-order variation of the pulled back Maurer–Cartan
+forms $`u_t^* \theta = u_t^{-1} du_t`: it is the differential of $`f`,
 
-`d/dt|_(t=0) (u_t^* θ)(v) = df(v)`
+$`\frac{d}{dt}\big|_{t=0} (u_t^* \theta)(v) = df(v)`
 
-(`TauCeti.hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm`).
+({forward}`TauCeti.hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm`).
 
-Write `Θ = exp^* θ` for the pullback of `θ` along the exponential map `𝔤 → G`, a smooth
-`𝔤`-valued one-form on the vector space `𝔤`. Since `u_t = exp ∘ (t f)`, the chain rule gives
-`(u_t^* θ)(v) = Θ_(t f(x))(t df(v)) = t Θ_(t f(x))(df(v))`. The coefficient
-`t ↦ Θ_(t f(x))(df(v))` is continuous, because `Θ` is a smooth function on `𝔤`, and at `t = 0` it
-is `θ_1(d exp_0(df(v))) = df(v)`, since the exponential has derivative the identity at `0` and
-`θ_1` is the identity of `𝔤`. So the derivative of `t ↦ t Θ_(t f(x))(df(v))` at `0` is `df(v)`.
-This avoids the closed formula `(1 - e^(-ad X)) / ad X` for the derivative of the exponential.
+Write $`\Theta = \exp^* \theta` for the pullback of $`\theta` along the exponential map
+$`\mathfrak{g} \to G`, a smooth $`\mathfrak{g}`-valued one-form on the vector space $`\mathfrak{g}`.
+Since $`u_t = \exp \circ (t f)`, the chain rule gives
+$`(u_t^* \theta)(v) = \Theta_{t f(x)}(t\, df(v)) = t\, \Theta_{t f(x)}(df(v))`. The coefficient
+$`t \mapsto \Theta_{t f(x)}(df(v))` is continuous, because $`\Theta` is a smooth function on
+$`\mathfrak{g}`, and at $`t = 0` it is $`\theta_1(d \exp_0(df(v))) = df(v)`, since the exponential
+has derivative the identity at $`0` and $`\theta_1` is the identity of $`\mathfrak{g}`. So the
+derivative of $`t \mapsto t \Theta_{t f(x)}(df(v))` at $`0` is $`\operatorname{df}(v)`. This avoids
+the closed formula $`(1 - e^{-ad X}) / ad X` for the derivative of the exponential.
 
-In gauge theory `f` is an infinitesimal gauge transformation and `u_t` the gauge transformations
-it generates; the Maurer–Cartan term `u_t^* θ` of the gauge action on connections then moves with
-velocity `df` (`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`).
+In gauge theory $`f` is an infinitesimal gauge transformation and $`u_t` the gauge transformations
+it generates; the Maurer–Cartan term $`u_t^* \theta` of the gauge action on connections then moves
+with velocity $`df`
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.CovariantDerivative")}`TauCeti.PrincipalBundle.hasDerivAt_mpullback_gaugeMap_mulInvariantExp_smul`).
 
 ## Main results
 
-* `TauCeti.mpullback_mulInvariantExp_smul_leftMaurerCartanForm_apply`:
-  `(u_t^* θ)(v) = t Θ_(t f(x))(df(v))`.
-* `TauCeti.hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm`:
-  `d/dt|_(t=0) (u_t^* θ)(v) = df(v)`.
+* {forward}`TauCeti.mpullback_mulInvariantExp_smul_leftMaurerCartanForm_apply`:
+  $`(u_t^* \theta)(v) = t\, \Theta_{t f(x)}(df(v))`.
+* {forward}`TauCeti.hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm`:
+  $`\frac{d}{dt}\big|_{t=0} (u_t^* \theta)(v) = df(v)`.
 -/
 
 public section
@@ -66,9 +72,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM 1 M]
   {f : M → E}
 
-/-- **The Maurer–Cartan form along `exp(t f)`.** Writing `Θ = exp^* θ` for the pullback of the left
-Maurer–Cartan form along the exponential map `𝔤 → G`, the pullback of `θ` along
-`u_t = exp(t f)` is `(u_t^* θ)(v) = t Θ_(t f(x))(df(v))`. -/
+/-- *The Maurer–Cartan form along $`\exp(t f)`.* Writing $`\Theta = \exp^* \theta` for the pullback
+of the left Maurer–Cartan form along the exponential map $`\mathfrak{g} \to G`, the pullback of
+$`\theta` along $`u_t = \exp(t f)` is $`(u_t^* \theta)(v) = t\, \Theta_{t f(x)}(df(v))`. -/
 theorem mpullback_mulInvariantExp_smul_leftMaurerCartanForm_apply
     (hf : ContMDiff IM 𝓘(ℝ, E) ∞ f) (t : ℝ) (x : M) (v : TangentSpace IM x) :
     (SmoothForm.mpullback _
@@ -102,9 +108,9 @@ theorem mpullback_mulInvariantExp_smul_leftMaurerCartanForm_apply
   exact (congrArg (mfderiv I I (fun y ↦ (e (t • f x))⁻¹ * y) (e (t • f x)))
     ((mfderiv 𝓘(ℝ, E) I e (t • f x)).map_smul t w)).trans (ContinuousLinearMap.map_smul _ t _)
 
-/-- The exponential map `𝔤 → G` pulls the left Maurer–Cartan form back to a form which is the
-identity of `𝔤` at the origin, since `exp` has derivative the identity there and `θ_1` is the
-identity. -/
+/-- The exponential map $`\mathfrak{g} \to G` pulls the left Maurer–Cartan form back to a form which
+is the identity of $`\mathfrak{g}` at the origin, since $`\exp` has derivative the identity there
+and $`\theta_1` is the identity. -/
 theorem mpullback_mulInvariantExp_leftMaurerCartanForm_apply_zero (w : E) :
     (SmoothForm.mpullback _ (contMDiff_mulInvariantExp (I := I) (G := G))
       (leftMaurerCartanForm I G)).val 0 ![(w : TangentSpace 𝓘(ℝ, E) (0 : E))] = w := by
@@ -118,9 +124,9 @@ theorem mpullback_mulInvariantExp_leftMaurerCartanForm_apply_zero (w : E) :
     exact leftMaurerCartanForm_apply_one z
   exact key _ mulInvariantExp_zero w
 
-/-- **The Maurer–Cartan form along exponentials varies by the differential of the generator.** For
-a smooth map `f : M → 𝔤`, the pullbacks of the left Maurer–Cartan form along `u_t = exp(t f)`
-satisfy `d/dt|_(t=0) (u_t^* θ)(v) = df(v)`. -/
+/-- *The Maurer–Cartan form along exponentials varies by the differential of the generator.* For a
+smooth map $`f : M \to \mathfrak{g}`, the pullbacks of the left Maurer–Cartan form along
+$`u_t = \exp(t f)` satisfy $`\frac{d}{dt}\big|_{t=0} (u_t^* \theta)(v) = df(v)`. -/
 theorem hasDerivAt_mpullback_mulInvariantExp_smul_leftMaurerCartanForm
     (hf : ContMDiff IM 𝓘(ℝ, E) ∞ f) (x : M) (v : TangentSpace IM x) :
     HasDerivAt (fun t : ℝ ↦ (SmoothForm.mpullback _

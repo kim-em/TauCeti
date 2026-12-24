@@ -16,56 +16,63 @@ import TauCeti.Geometry.Lie.Subgroup.CartanChart
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra and tangent spaces of a subgroup of the units of a normed algebra
 
-For the Lie group `Rˣ` of units of a finite-dimensional real normed algebra, the canonical
-identification `TauCeti.Lie.unitsLieAlgebraLieEquiv` of its Lie algebra with `R` turns the
-abstract exponential into the Banach-algebra exponential `TauCeti.expUnit`. This file reads
-`TauCeti.Lie.lieSubalgebraOfSubgroup` through that identification, so that a subgroup of `Rˣ` given
-by a condition on algebra elements can have its Lie algebra computed entirely inside `R`.
+For the Lie group $`R^x` of units of a finite-dimensional real normed algebra, the canonical
+identification {name}`TauCeti.Lie.unitsLieAlgebraLieEquiv` of its Lie algebra with $`R` turns the
+abstract exponential into the Banach-algebra exponential {name}`TauCeti.expUnit`. This file reads
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup` through that identification, so that a subgroup of
+$`R^x` given by a condition on algebra elements can have its Lie algebra computed entirely inside
+$`R`.
 
-The exponential-line set `Subgroup.linearLieAlgebra` is defined for any complete real normed
-algebra. Its elementary closure properties need no finite-dimensionality or closedness. In finite
-dimension, `Subgroup.linearLieSubalgebra` transports the intrinsic Lie subalgebra as a bundled
-Lie subalgebra; for a closed subgroup its carrier is the exponential-line set.
+The exponential-line set {forward}`Subgroup.linearLieAlgebra` is defined for any complete real
+normed algebra. Its elementary closure properties need no finite-dimensionality or closedness. In
+finite dimension, {forward}`Subgroup.linearLieSubalgebra` transports the intrinsic Lie subalgebra as
+a bundled Lie subalgebra; for a closed subgroup its carrier is the exponential-line set.
 
-For an embedded Lie subgroup `K ≤ Rˣ`, the differential of the inclusion `K → R` at the identity
-has range `K.linearLieSubalgebra`; left translation by `g ∈ K` carries this range onto
-`g · K.linearLieSubalgebra`, and adjoint invariance `Ad(g) 𝔤 = 𝔤` identifies the left and right
-translates `g · 𝔤 = 𝔤 · g`.
+For an embedded Lie subgroup $`K \le R^x`, the differential of the inclusion $`K \to R` at the
+identity has range {name}`Subgroup.linearLieSubalgebra` of $`K`; left translation by $`g \in K`
+carries this range onto the translate $`g \cdot {}` of {name}`Subgroup.linearLieSubalgebra` of $`K`,
+and adjoint invariance $`\operatorname{Ad}(g)\,\mathfrak{g} = \mathfrak{g}` identifies the left and
+right translates $`g \cdot \mathfrak{g} = \mathfrak{g} \cdot g`.
 
 ## Main results
 
-* `Subgroup.linearLieAlgebra`: the exponential-line set for a complete real normed algebra.
-* `Subgroup.linearLieSubalgebra`: the bundled transported Lie subalgebra.
-* `Subgroup.mem_linearLieSubalgebra_iff` and `Subgroup.coe_linearLieSubalgebra`: membership and
-  the carrier equation for closed subgroups.
-* `TauCeti.Lie.forall_lieExp_unitsLieAlgebraLieEquiv_symm_smul_mem_iff`: the abstract exponential
-  line of `x : R` is the Banach-algebra exponential line.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`: for a closed
+* {forward}`Subgroup.linearLieAlgebra`: the exponential-line set for a complete real normed algebra.
+* {forward}`Subgroup.linearLieSubalgebra`: the bundled transported Lie subalgebra.
+* {forward}`Subgroup.mem_linearLieSubalgebra_iff` and {forward}`Subgroup.coe_linearLieSubalgebra`:
+  membership and the carrier equation for closed subgroups.
+* {forward}`TauCeti.Lie.forall_lieExp_unitsLieAlgebraLieEquiv_symm_smul_mem_iff`: the abstract
+  exponential line of $`x : R` is the Banach-algebra exponential line.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`: for a closed
   subgroup, membership in its Lie algebra is that exponential line staying inside the subgroup.
-* `Subgroup.eventually_log_mem_linearLieAlgebra_of_isClosed` puts the local logarithm
+* {forward}`Subgroup.eventually_log_mem_linearLieAlgebra_of_isClosed` puts the local logarithm
   of an element of a closed subgroup in its linear Lie algebra near the identity.
-* `Subgroup.eventually_exists_expUnit_of_isClosed` shows that each element of a closed
+* {forward}`Subgroup.eventually_exists_expUnit_of_isClosed` shows that each element of a closed
   subgroup near one is the exponential of an element of its linear Lie algebra.
-* `Subgroup.star_mem_linearLieAlgebra`: the exponential-line set of a subgroup is invariant under
-  a star that preserves the subgroup.
-* `Subgroup.star_mem_linearLieSubalgebra`: the same for the Lie algebra of a closed subgroup.
-* `Subgroup.conj_mem_linearLieSubalgebra`,
-  `Subgroup.conj_mem_linearLieSubalgebra_of_mem_normalizer`,
-  and `Subgroup.map_mulLeft_linearLieSubalgebra_eq_map_mulRight`: adjoint invariance and equality
-  `g · 𝔤 = 𝔤 · g` for elements of the normalizer.
-* `Subgroup.le_of_linearLieSubalgebra_le`: a closed connected subgroup lies in every closed
+* {forward}`Subgroup.star_mem_linearLieAlgebra`: the exponential-line set of a subgroup is invariant
+  under a star that preserves the subgroup.
+* {forward}`Subgroup.star_mem_linearLieSubalgebra`: the same for the Lie algebra of a closed
+  subgroup.
+* {forward}`Subgroup.conj_mem_linearLieSubalgebra`,
+  {forward}`Subgroup.conj_mem_linearLieSubalgebra_of_mem_normalizer`, and
+  {forward}`Subgroup.map_mulLeft_linearLieSubalgebra_eq_map_mulRight`: adjoint invariance and
+  equality $`g \cdot \mathfrak{g} = \mathfrak{g} \cdot g` for elements of the normalizer.
+* {forward}`Subgroup.le_of_linearLieSubalgebra_le`: a closed connected subgroup lies in every closed
   subgroup whose Lie algebra contains its own.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.injective_mfderiv_unitsVal_subtypeVal` and
-  `TauCeti.Lie.EmbeddedLieSubgroupData.isSmoothEmbedding_unitsVal_subtypeVal`: the inclusion
-  `K → R` of an embedded Lie subgroup `K ≤ Rˣ` has injective differential (for any complete normed
-  algebra `R`) and is a smooth embedding (in finite dimension).
-* `TauCeti.Lie.EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal` and
-  `TauCeti.Lie.EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal_eq_mulRight`: the
-  tangent space in `R` at `g ∈ K` of an embedded Lie subgroup `K ≤ Rˣ` is `g · 𝔤 = 𝔤 · g`.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.injective_mfderiv_unitsVal_subtypeVal` and
+  {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.isSmoothEmbedding_unitsVal_subtypeVal`: the
+  inclusion $`K \to R` of an embedded Lie subgroup $`K \le R^x` has injective differential (for any
+  complete normed algebra $`R`) and is a smooth embedding (in finite dimension).
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal` and
+  {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal_eq_mulRight`: the
+  tangent space in $`R` at $`g \in K` of an embedded Lie subgroup $`K \le R^x` is
+  $`g \cdot \mathfrak{g} = \mathfrak{g} \cdot g`.
 -/
 
 public section
@@ -86,18 +93,18 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ
 local instance finiteDimensionalCompleteSpaceSubgroupUnits : CompleteSpace R :=
   FiniteDimensional.completeSpace ℝ R
 
-/-- Read through `TauCeti.Lie.unitsLieAlgebraLieEquiv`, the abstract one-parameter subgroup
-generated by `x : R` is the Banach-algebra exponential line `t ↦ expUnit (t • x)`. No hypothesis on
-the subgroup is needed. -/
+/-- Read through {name}`TauCeti.Lie.unitsLieAlgebraLieEquiv`, the abstract one-parameter subgroup
+generated by $`x : R` is the Banach-algebra exponential line
+{lean}`fun t : ℝ ↦ TauCeti.expUnit (t • x)`. No hypothesis on the subgroup is needed. -/
 theorem forall_lieExp_unitsLieAlgebraLieEquiv_symm_smul_mem_iff (K : Subgroup Rˣ) (x : R) :
     (∀ t : ℝ, lieExp ((unitsLieAlgebraLieEquiv (R := R)).symm (t • x)) ∈ K) ↔
       ∀ t : ℝ, TauCeti.expUnit (t • x) ∈ K := by
   simp only [unitsLieAlgebraLieEquiv_symm_apply, lieExp_eq_expUnit,
     LinearEquiv.apply_symm_apply]
 
-/-- **The Lie algebra of a closed subgroup of `Rˣ`, in algebra coordinates.** An element of `R`
-lies in the Lie algebra of a closed subgroup `K` exactly when the Banach-algebra exponential line
-it generates stays inside `K`. -/
+/-- *The Lie algebra of a closed subgroup of $`R^x`, in algebra coordinates.* An element of
+{lean}`R` lies in the Lie algebra of a closed subgroup {lean}`K` exactly when the Banach-algebra
+exponential line it generates stays inside {lean}`K`. -/
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff {K : Subgroup Rˣ}
     (hK : IsClosed (K : Set Rˣ)) (x : R) :
     (unitsLieAlgebraLieEquiv (R := R)).symm x ∈
@@ -184,7 +191,7 @@ local instance finiteDimensionalCompleteSpaceLinearLieAlgebra : CompleteSpace R 
   FiniteDimensional.completeSpace ℝ R
 
 /-- The intrinsic Lie subalgebra of a subgroup of units, transported to algebra coordinates.
-For a closed subgroup, its carrier is `Subgroup.linearLieAlgebra`. -/
+For a closed subgroup, its carrier is {name}`Subgroup.linearLieAlgebra`. -/
 def linearLieSubalgebra (G : Subgroup Rˣ) : LieSubalgebra ℝ R :=
   (TauCeti.Lie.lieSubalgebraOfSubgroup (I := 𝓘(ℝ, R)) G).map
     (TauCeti.Lie.unitsLieAlgebraLieEquiv (R := R)).toLieHom
@@ -237,7 +244,8 @@ theorem commutator_mem_linearLieAlgebra (hG : IsClosed (G : Set Rˣ))
   rw [← mem_linearLieSubalgebra_iff hG] at hx hy ⊢
   exact G.linearLieSubalgebra.lie_mem hx hy
 
-/-- Conjugation by an element of the normalizer of `K` preserves `K.linearLieSubalgebra`. -/
+/-- Conjugation by an element of the normalizer of {lean}`K` preserves
+{lean}`K.linearLieSubalgebra`. -/
 theorem conj_mem_linearLieSubalgebra_of_mem_normalizer {K : Subgroup Rˣ} {g : Rˣ}
     (hg : g ∈ Subgroup.normalizer (K : Set Rˣ)) {x : R} (hx : x ∈ K.linearLieSubalgebra) :
     (g : R) * x * ((g⁻¹ : Rˣ) : R) ∈ K.linearLieSubalgebra := by
@@ -247,9 +255,10 @@ theorem conj_mem_linearLieSubalgebra_of_mem_normalizer {K : Subgroup Rˣ} {g : R
     TauCeti.Lie.unitsLieAlgebraEquiv_Ad, ← TauCeti.Lie.unitsLieAlgebraLieEquiv_apply,
     LieEquiv.apply_symm_apply]
 
-/-- The Lie algebra of a subgroup `G` of `Rˣ` is invariant under conjugation by `G`: this is
-`TauCeti.Lie.Ad_mem_lieSubalgebraOfSubgroup`, read through `TauCeti.Lie.unitsLieAlgebraLieEquiv`,
-under which the adjoint action is conjugation in `R` (`TauCeti.Lie.unitsLieAlgebraEquiv_Ad`). -/
+/-- The Lie algebra of a subgroup {lean}`G` of $`R^x` is invariant under conjugation by {lean}`G`:
+this is {name}`TauCeti.Lie.Ad_mem_lieSubalgebraOfSubgroup`, read through
+{name}`TauCeti.Lie.unitsLieAlgebraLieEquiv`, under which the adjoint action is conjugation in
+{lean}`R` ({name}`TauCeti.Lie.unitsLieAlgebraEquiv_Ad`). -/
 theorem conj_mem_linearLieSubalgebra {y : Rˣ} (hy : y ∈ G) (hx : x ∈ G.linearLieSubalgebra) :
     (y : R) * x * ↑y⁻¹ ∈ G.linearLieSubalgebra :=
   conj_mem_linearLieSubalgebra_of_mem_normalizer (Subgroup.le_normalizer hy) hx
@@ -262,8 +271,8 @@ theorem star_mem_linearLieSubalgebra [StarRing R] [StarModule ℝ R] [Continuous
   (mem_linearLieSubalgebra_iff hG).2 <|
     star_mem_linearLieAlgebra hstar ((mem_linearLieSubalgebra_iff hG).1 hx)
 
-/-- A closed connected subgroup `G` of `Rˣ` lies in every closed subgroup `L` whose Lie algebra
-contains its own. -/
+/-- A closed connected subgroup {lean}`G` of $`R^x` lies in every closed subgroup {lean}`L` whose
+Lie algebra contains its own. -/
 theorem le_of_linearLieSubalgebra_le {L : Subgroup Rˣ} (hG : IsClosed (G : Set Rˣ))
     (hconn : IsPreconnected (G : Set Rˣ)) (hL : IsClosed (L : Set Rˣ))
     (h : G.linearLieSubalgebra ≤ L.linearLieSubalgebra) : G ≤ L := by
@@ -271,13 +280,13 @@ theorem le_of_linearLieSubalgebra_le {L : Subgroup Rˣ} (hG : IsClosed (G : Set 
   rw [← (TauCeti.Lie.unitsLieAlgebraLieEquiv (R := R)).symm_apply_apply x] at hx ⊢
   exact mem_linearLieSubalgebra.1 (h (mem_linearLieSubalgebra.2 hx))
 
-/-- A larger subgroup of `Rˣ` has a larger linear Lie subalgebra in `R`. -/
+/-- A larger subgroup of $`R^x` has a larger linear Lie subalgebra in {lean}`R`. -/
 theorem linearLieSubalgebra_mono {K K' : Subgroup Rˣ} (h : K ≤ K') :
     K.linearLieSubalgebra ≤ K'.linearLieSubalgebra := fun _ hx ↦
   mem_linearLieSubalgebra.2
     (TauCeti.Lie.lieSubalgebraOfSubgroup_mono h (mem_linearLieSubalgebra.1 hx))
 
-/-- For closed subgroups of `Rˣ`, the linear Lie subalgebra of an intersection is the intersection
+/-- For closed subgroups of $`R^x`, the linear Lie subalgebra of an intersection is the intersection
 of the linear Lie subalgebras. -/
 theorem linearLieSubalgebra_inf {K K' : Subgroup Rˣ}
     (hK : IsClosed (K : Set Rˣ)) (hK' : IsClosed (K' : Set Rˣ)) :
@@ -286,8 +295,9 @@ theorem linearLieSubalgebra_inf {K K' : Subgroup Rˣ}
   simp only [mem_linearLieSubalgebra, LieSubalgebra.mem_inf,
     TauCeti.Lie.lieSubalgebraOfSubgroup_inf hK hK']
 
-/-- For `g` in the normalizer of `K`, the left and right translates of `K.linearLieSubalgebra`
-by `g` coincide: `g · 𝔤 = 𝔤 · g`. -/
+/-- For {lean}`g` in the normalizer of {lean}`K`, the left and right translates of
+{lean}`K.linearLieSubalgebra` by {lean}`g` coincide: $`g \cdot \mathfrak{g} = \mathfrak{g} \cdot g`.
+-/
 theorem map_mulLeft_linearLieSubalgebra_eq_map_mulRight {K : Subgroup Rˣ} {g : Rˣ}
     (hg : g ∈ Subgroup.normalizer (K : Set Rˣ)) :
     K.linearLieSubalgebra.toSubmodule.map (LinearMap.mulLeft ℝ (g : R)) =
@@ -317,8 +327,8 @@ section CompleteEmbeddedTangent
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
   {K : Subgroup Rˣ} {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- At every `k ∈ K`, the differential of the inclusion `K → R` of an embedded Lie subgroup
-`K ≤ Rˣ` into a complete real normed algebra `R` is injective. -/
+/-- At every $`k \in K`, the differential of the inclusion $`K \to R` of an embedded Lie subgroup
+$`K \le R^x` into a complete real normed algebra {lean}`R` is injective. -/
 theorem EmbeddedLieSubgroupData.injective_mfderiv_unitsVal_subtypeVal
     (d : EmbeddedLieSubgroupData 𝓘(ℝ, R) K E') (k : K) :
     let _ : ChartedSpace E' K := d.chartedSpace
@@ -341,8 +351,8 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ
 local instance finiteDimensionalCompleteSpaceEmbeddedTangent : CompleteSpace R :=
   FiniteDimensional.completeSpace ℝ R
 
-/-- The inclusion of an embedded Lie subgroup `K ≤ Rˣ` into the ambient normed algebra `R` is
-smooth. -/
+/-- The inclusion of an embedded Lie subgroup $`K \le R^x` into the ambient normed algebra {lean}`R`
+is smooth. -/
 theorem EmbeddedLieSubgroupData.contMDiff_unitsVal_subtypeVal
     (d : EmbeddedLieSubgroupData 𝓘(ℝ, R) K E') :
     let _ : ChartedSpace E' K := d.chartedSpace
@@ -350,7 +360,7 @@ theorem EmbeddedLieSubgroupData.contMDiff_unitsVal_subtypeVal
   let _ : ChartedSpace E' K := d.chartedSpace
   exact (Units.contMDiff_val (𝕜 := ℝ) (n := ∞)).comp d.contMDiff_subtypeVal
 
-/-- The inclusion `K → R` of an embedded Lie subgroup `K ≤ Rˣ` into a finite-dimensional real
+/-- The inclusion $`K \to R` of an embedded Lie subgroup $`K \le R^x` into a finite-dimensional real
 normed algebra is a smooth embedding. -/
 theorem EmbeddedLieSubgroupData.isSmoothEmbedding_unitsVal_subtypeVal
     (d : EmbeddedLieSubgroupData 𝓘(ℝ, R) K E') :
@@ -362,8 +372,8 @@ theorem EmbeddedLieSubgroupData.isSmoothEmbedding_unitsVal_subtypeVal
 
 variable [FiniteDimensional ℝ E']
 
-/-- At the identity, the range of the differential of the inclusion `K → R` of an embedded Lie
-subgroup `K ≤ Rˣ` is `K.linearLieSubalgebra`. -/
+/-- At the identity, the range of the differential of the inclusion $`K \to R` of an embedded Lie
+subgroup $`K \le R^x` is {lean}`K.linearLieSubalgebra`. -/
 theorem EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal_one
     (d : EmbeddedLieSubgroupData 𝓘(ℝ, R) K E') :
     let _ : ChartedSpace E' K := d.chartedSpace
@@ -411,8 +421,8 @@ theorem EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal_one
   -- `S.toSubmodule.map f.toLinearMap`.
   rfl
 
-/-- At any `g ∈ K`, the tangent space in `R` of an embedded Lie subgroup `K ≤ Rˣ` is the left
-translate `g · 𝔤` of its Lie subalgebra. -/
+/-- At any $`g \in K`, the tangent space in {lean}`R` of an embedded Lie subgroup $`K \le R^x` is
+the left translate $`g \cdot \mathfrak{g}` of its Lie subalgebra. -/
 theorem EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal
     (d : EmbeddedLieSubgroupData 𝓘(ℝ, R) K E') (g : K) :
     let _ : ChartedSpace E' K := d.chartedSpace
@@ -442,8 +452,8 @@ theorem EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal
   -- `L_R.toLinearMap` is definitionally `LinearMap.mulLeft ℝ ((g : Rˣ) : R)`.
   rfl
 
-/-- At any `g ∈ K`, the tangent space in `R` of an embedded Lie subgroup `K ≤ Rˣ` is also the
-right translate `𝔤 · g` of its Lie subalgebra. -/
+/-- At any $`g \in K`, the tangent space in {lean}`R` of an embedded Lie subgroup $`K \le R^x` is
+also the right translate $`\mathfrak{g} \cdot g` of its Lie subalgebra. -/
 theorem EmbeddedLieSubgroupData.range_mvfderiv_unitsVal_subtypeVal_eq_mulRight
     (d : EmbeddedLieSubgroupData 𝓘(ℝ, R) K E') (g : K) :
     let _ : ChartedSpace E' K := d.chartedSpace

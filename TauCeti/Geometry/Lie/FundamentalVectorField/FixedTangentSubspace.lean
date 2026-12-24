@@ -16,52 +16,59 @@ import TauCeti.Geometry.Lie.Adjoint.Representation.Stabilizer
 import TauCeti.RepresentationTheory.Continuous.Basic
 import TauCeti.RepresentationTheory.Invariants.Semisimple
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fundamental vector fields in fixed tangent subspaces
 
-Let a Lie group `G` act smoothly on a manifold `M`, and let `x` be fixed by a subgroup `S` of `G`.
-The differentials at `x` of the elements `k` of `S` carry the fundamental vector field `ξ_M(x)` to
-`(Ad_k ξ)_M(x)` (`TauCeti.mfderiv_smul_fundamentalVectorField`). So when `ξ` is fixed by the
-adjoint action of `S` (for instance when `G` is commutative, where the adjoint action is trivial),
-`ξ_M(x)` is fixed by all these differentials: it lies in the fixed tangent subspace of `S` at `x`.
-The same holds when every `exp (t ξ)` merely normalizes `S`, since `k ∈ S` then fixes every point
-`exp (t ξ) • x` of the orbit curve of `ξ` through `x`.
+Let a Lie group $`G` act smoothly on a manifold $`M`, and let $`x` be fixed by a subgroup $`S` of
+$`G`. The differentials at $`x` of the elements $`k` of $`S` carry the fundamental vector field
+$`\xi_M(x)` to $`(\operatorname{Ad}_k \xi)_M(x)`
+({name}`TauCeti.mfderiv_smul_fundamentalVectorField`). So when $`\xi` is fixed by the adjoint action
+of $`S` (for instance when $`G` is commutative, where the adjoint action is trivial), $`\xi_M(x)` is
+fixed by all these differentials: it lies in the fixed tangent subspace of $`S` at $`x`. The same
+holds when every $`\exp(t(\xi))` merely normalizes $`S`, since $`k \in S` then fixes every point
+$`\exp(t(\xi)) \cdot x` of the orbit curve of $`\xi` through $`x`.
 
-For a *compact* subgroup `K` fixing `x` there is a converse. The adjoint representation of `K` is
-semisimple, and `ξ ↦ ξ_M(x)` intertwines it with the action of `K` on `T_x M` by differentials, so
-every fixed vector of its image is the image of a fixed vector. Hence, for every subspace `𝔞` of
-the Lie algebra invariant under the adjoint action of `K`,
+For a _compact_ subgroup $`K` fixing $`x` there is a converse. The adjoint representation of $`K` is
+semisimple, and $`\xi \mapsto \xi_M(x)` intertwines it with the action of $`K` on $`T_x M` by
+differentials, so every fixed vector of its image is the image of a fixed vector. Hence, for every
+subspace $`\mathfrak{a}` of the Lie algebra invariant under the adjoint action of $`K`,
 
-`𝔞 · x ∩ (T_x M)^K = (𝔞 ∩ 𝔤^K) · x`,
+$`\mathfrak{a} \cdot x \cap (T_x M)^K = (\mathfrak{a} \cap \mathfrak{g}^K) \cdot x`,
 
-and these are also the orbit directions `ξ_M(x)`, `ξ ∈ 𝔞`, of the one-parameter subgroups
-normalizing `K`. For an orbit-type piece of a moment level, with `𝔞` the coadjoint stabilizer
-algebra, this identifies the null directions of the symplectic form with the orbit directions of
-the group that preserves the piece.
+and these are also the orbit directions $`\xi_M(x)`, $`\xi \in \mathfrak{a}`, of the one-parameter
+subgroups normalizing $`K`. For an orbit-type piece of a moment level, with $`\mathfrak{a}` the
+coadjoint stabilizer algebra, this identifies the null directions of the symplectic form with the
+orbit directions of the group that preserves the piece.
 
 ## Main results
 
-* `TauCeti.fundamentalVectorField_mem_fixedTangentSubspace`: if `ξ` is fixed by the adjoint
-  action of a subgroup `S`, the fundamental vector field `ξ_M` at a point fixed by `S` is fixed by
-  the differentials of `S`.
-* `TauCeti.fundamentalVectorField_mem_fixedTangentSubspace_of_mulInvariantExp_mem_normalizer`:
-  the same when every `exp (t ξ)` normalizes `S`.
-* `TauCeti.fundamentalIntertwiningMap`: at a point `x` fixed by a subgroup `K`, the evaluation
-  `ξ ↦ ξ_M(x)` as an intertwining map from the adjoint action of `K` to its action on `T_x M`.
-* `TauCeti.map_eval_inf_fixedTangentSubspace_eq`: for a compact subgroup `K` fixing `x` and an
-  `Ad(K)`-invariant subspace `𝔞`, `𝔞 · x ∩ (T_x M)^K = (𝔞 ∩ 𝔤^K) · x`.
-* `TauCeti.orbitTangent_inf_fixedTangentSubspace_eq`: the case `𝔞 = 𝔤`,
-  `𝔤 · x ∩ (T_x M)^K = 𝔤^K · x`.
-* `TauCeti.mem_map_eval_inf_fixedTangentSubspace_iff`: the vectors of `𝔞 · x` fixed by `K` are the
-  `ξ_M(x)` with `ξ ∈ 𝔞` whose one-parameter subgroup normalizes `K`.
-* `TauCeti.mem_map_lieAnnihilator_inf_fixedTangentSubspace_iff`: for `K` inside the coadjoint
-  stabilizer `G_ν`, the vectors of `𝔤_ν · x` fixed by `K` are the orbit directions of the
-  one-parameter subgroups of `N_G(K) ∩ G_ν`.
+* {forward}`TauCeti.fundamentalVectorField_mem_fixedTangentSubspace`: if $`\xi` is fixed by the
+  adjoint action of a subgroup $`S`, the fundamental vector field $`\xi_M` at a point fixed by $`S`
+  is fixed by the differentials of $`S`.
+* {forward}`TauCeti.fundamentalVectorField_mem_fixedTangentSubspace_of_mulInvariantExp_mem_normalizer`:
+  the same when every $`\exp(t(\xi))` normalizes $`S`.
+* {forward}`TauCeti.fundamentalIntertwiningMap`: at a point $`x` fixed by a subgroup $`K`, the
+  evaluation $`\xi \mapsto \xi_M(x)` as an intertwining map from the adjoint action of $`K` to its
+  action on $`T_x M`.
+* {forward}`TauCeti.map_eval_inf_fixedTangentSubspace_eq`: for a compact subgroup $`K` fixing $`x`
+  and an $`\operatorname{Ad}(K)`-invariant subspace $`\mathfrak{a}`,
+  $`\mathfrak{a} \cdot x \cap (T_x M)^K = (\mathfrak{a} \cap \mathfrak{g}^K) \cdot x`.
+* {forward}`TauCeti.orbitTangent_inf_fixedTangentSubspace_eq`: the case
+  $`\mathfrak{a} = \mathfrak{g}`, $`\mathfrak{g} \cdot x \cap (T_x M)^K = \mathfrak{g}^K \cdot x`.
+* {forward}`TauCeti.mem_map_eval_inf_fixedTangentSubspace_iff`: the vectors of
+  $`\mathfrak{a} \cdot x` fixed by $`K` are the $`\xi_M(x)` with $`\xi \in \mathfrak{a}` whose
+  one-parameter subgroup normalizes $`K`.
+* {forward}`TauCeti.mem_map_lieAnnihilator_inf_fixedTangentSubspace_iff`: for $`K` inside the
+  coadjoint stabilizer $`G_{\nu}`, the vectors of $`\mathfrak{g}_{\nu} \cdot x` fixed by $`K` are
+  the orbit directions of the one-parameter subgroups of $`N_G(K) \cap G_{\nu}`.
 
 ## References
 
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2.
 -/
 
@@ -80,10 +87,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **Fundamental vector fields at fixed points of a subgroup.** For a smooth action of a Lie group
-`G`, a point `x` fixed by a subgroup `S` and an element `ξ` of the Lie algebra fixed by the adjoint
-action of `S`, the fundamental vector field `ξ_M` takes at `x` a value fixed by the differentials
-at `x` of the elements of `S`. -/
+/-- *Fundamental vector fields at fixed points of a subgroup.* For a smooth action of a Lie group
+{lean}`G`, a point {lean}`x` fixed by a subgroup {lean}`S` and an element {lean}`ξ` of the Lie
+algebra fixed by the adjoint action of {lean}`S`, the fundamental vector field $`\xi_M` takes at
+{lean}`x` a value fixed by the differentials at {lean}`x` of the elements of {lean}`S`. -/
 theorem fundamentalVectorField_mem_fixedTangentSubspace (S : Subgroup G) {x : M}
     (hx : x ∈ MulAction.fixedPoints S M) {ξ : GroupLieAlgebra I G}
     (hξ : ∀ k ∈ S, Lie.adjointContinuousLinearMap (I := I) k ξ = ξ) :
@@ -103,10 +110,11 @@ attribute [local instance] ContMDiffMul.boundarylessManifold
 variable [FiniteDimensional ℝ E] [CompleteSpace E'] [IsManifold I' ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E'] [IsManifold I' ∞ M] in
-/-- **Fundamental vector fields of one-parameter subgroups normalizing a subgroup.** Let `x` be a
-point fixed by a subgroup `K` of `G`. If every `exp (t ξ)` normalizes `K`, then `ξ_M(x)` is fixed by
-the differentials at `x` of the elements of `K`: each `k ∈ K` fixes every point `exp (t ξ) • x` of
-the orbit curve of `ξ` through `x`, since `exp (-t ξ) k exp (t ξ) ∈ K`. -/
+/-- *Fundamental vector fields of one-parameter subgroups normalizing a subgroup.* Let {lean}`x` be
+a point fixed by a subgroup {lean}`K` of {lean}`G`. If every $`\exp(t(\xi))` normalizes {lean}`K`,
+then $`\xi_M(x)` is fixed by the differentials at {lean}`x` of the elements of {lean}`K`: each
+$`k \in K` fixes every point $`\exp(t(\xi)) \cdot x` of the orbit curve of {lean}`ξ` through
+{lean}`x`, since $`\exp(-t(\xi))\, k \exp(t(\xi)) \in K`. -/
 theorem fundamentalVectorField_mem_fixedTangentSubspace_of_mulInvariantExp_mem_normalizer
     [CompleteSpace E] [T2Space G] (K : Subgroup G) {x : M}
     (hx : x ∈ MulAction.fixedPoints K M) {ξ : GroupLieAlgebra I G}
@@ -136,10 +144,10 @@ theorem fundamentalVectorField_mem_fixedTangentSubspace_of_mulInvariantExp_mem_n
 
 omit [FiniteDimensional ℝ E] in
 variable (I) in
-/-- **Evaluation of fundamental vector fields as an intertwining map.** At a point `x` fixed by a
-subgroup `K` of `G`, the evaluation `ξ ↦ ξ_M(x)` intertwines the adjoint action of `K` on the Lie
-algebra with the action of `K` on `T_x M` by the differentials at `x`
-(`TauCeti.tangentRepresentation_fundamentalVectorField`). -/
+/-- *Evaluation of fundamental vector fields as an intertwining map.* At a point {lean}`x` fixed by
+a subgroup {lean}`K` of {lean}`G`, the evaluation $`\xi \mapsto \xi_M(x)` intertwines the adjoint
+action of {lean}`K` on the Lie algebra with the action of {lean}`K` on $`T_x M` by the differentials
+at {lean}`x` ({name}`TauCeti.tangentRepresentation_fundamentalVectorField`). -/
 noncomputable def fundamentalIntertwiningMap [CompleteSpace E] {K : Subgroup G} {x : M}
     (hKx : K ≤ MulAction.stabilizer G x)
     (hd : ∀ g ∈ MulAction.stabilizer G x, MDifferentiableAt I' I' (fun y : M ↦ g • y) x) :
@@ -155,7 +163,8 @@ noncomputable def fundamentalIntertwiningMap [CompleteSpace E] {K : Subgroup G} 
       exact (tangentRepresentation_fundamentalVectorField hd ⟨k, hKx k.property⟩ ξ).symm }
 
 omit [FiniteDimensional ℝ E] in
-/-- The intertwining map `TauCeti.fundamentalIntertwiningMap` sends `ξ` to `ξ_M(x)`. -/
+/-- The intertwining map {name}`TauCeti.fundamentalIntertwiningMap` sends {lean}`ξ` to $`\xi_M(x)`.
+-/
 @[simp]
 theorem fundamentalIntertwiningMap_apply [CompleteSpace E] {K : Subgroup G} {x : M}
     (hKx : K ≤ MulAction.stabilizer G x)
@@ -164,15 +173,16 @@ theorem fundamentalIntertwiningMap_apply [CompleteSpace E] {K : Subgroup G} {x :
     fundamentalIntertwiningMap I hKx hd ξ = fundamentalVectorField I' ξ x := by
   simp [fundamentalIntertwiningMap]
 
-/-- **Fixed orbit directions of a compact subgroup.** Let `x` be a point fixed by a compact subgroup
-`K` of `G`, and let `𝔞` be a subspace of the Lie algebra invariant under the adjoint action of `K`.
-The orbit directions `𝔞 · x` fixed by the differentials of `K` at `x` are exactly the orbit
-directions of the `Ad(K)`-fixed part of `𝔞`:
+/-- *Fixed orbit directions of a compact subgroup.* Let {lean}`x` be a point fixed by a compact
+subgroup {lean}`K` of {lean}`G`, and let {lean}`𝔞` be a subspace of the Lie algebra invariant under
+the adjoint action of {lean}`K`. The orbit directions $`\mathfrak{a} \cdot x` fixed by the
+differentials of {lean}`K` at {lean}`x` are exactly the orbit directions of the
+$`\operatorname{Ad}(K)`-fixed part of {lean}`𝔞`:
 
-`𝔞 · x ∩ (T_x M)^K = (𝔞 ∩ 𝔤^K) · x`.
+$`\mathfrak{a} \cdot x \cap (T_x M)^K = (\mathfrak{a} \cap \mathfrak{g}^K) \cdot x`.
 
-The adjoint representation of the compact group `K` on `𝔞` is semisimple, and `ξ ↦ ξ_M(x)`
-intertwines it with the action of `K` on `T_x M` by differentials. -/
+The adjoint representation of the compact group {lean}`K` on {lean}`𝔞` is semisimple, and
+$`\xi \mapsto \xi_M(x)` intertwines it with the action of {lean}`K` on $`T_x M` by differentials. -/
 theorem map_eval_inf_fixedTangentSubspace_eq {K : Subgroup G} (hK : IsCompact (K : Set G))
     {x : M} (hx : x ∈ MulAction.fixedPoints K M)
     (𝔞 : Subrepresentation ((Lie.adjointRepresentation ℝ I G).comp K.subtype)) :
@@ -223,10 +233,10 @@ theorem map_eval_inf_fixedTangentSubspace_eq {K : Subgroup G} (hK : IsCompact (K
     exact fundamentalVectorField_mem_fixedTangentSubspace K hx fun k hk ↦ by
       simpa using hξK ⟨k, hk⟩
 
-/-- **Fixed orbit directions are orbit directions of the adjoint invariants.** At a point `x` fixed
-by a compact subgroup `K` of `G`, the tangent vectors to the orbit fixed by the differentials of
-`K` are the orbit directions of the elements of the Lie algebra fixed by `Ad(K)`:
-`𝔤 · x ∩ (T_x M)^K = 𝔤^K · x`. -/
+/-- *Fixed orbit directions are orbit directions of the adjoint invariants.* At a point {lean}`x`
+fixed by a compact subgroup {lean}`K` of {lean}`G`, the tangent vectors to the orbit fixed by the
+differentials of {lean}`K` are the orbit directions of the elements of the Lie algebra fixed by
+$`\operatorname{Ad}(K)`: $`\mathfrak{g} \cdot x \cap (T_x M)^K = \mathfrak{g}^K \cdot x`. -/
 theorem orbitTangent_inf_fixedTangentSubspace_eq {K : Subgroup G} (hK : IsCompact (K : Set G))
     {x : M} (hx : x ∈ MulAction.fixedPoints K M) :
     (InfinitesimalAction.fundamental I G I' M).orbitTangent x ⊓ fixedTangentSubspace I' K x =
@@ -235,10 +245,11 @@ theorem orbitTangent_inf_fixedTangentSubspace_eq {K : Subgroup G} (hK : IsCompac
   simpa [InfinitesimalAction.orbitTangent_eq_range, ← Submodule.map_top] using
     map_eval_inf_fixedTangentSubspace_eq hK hx ⊤
 
-/-- **Fixed orbit directions are orbit directions of the normalizer.** Let `x` be a point fixed by
-a compact subgroup `K` of `G`, and let `𝔞` be a subspace of the Lie algebra invariant under the
-adjoint action of `K`. A vector of `𝔞 · x` is fixed by the differentials of `K` at `x` exactly
-when it is `ξ_M(x)` for some `ξ ∈ 𝔞` whose one-parameter subgroup normalizes `K`. -/
+/-- *Fixed orbit directions are orbit directions of the normalizer.* Let {lean}`x` be a point fixed
+by a compact subgroup {lean}`K` of {lean}`G`, and let {lean}`𝔞` be a subspace of the Lie algebra
+invariant under the adjoint action of {lean}`K`. A vector of $`\mathfrak{a} \cdot x` is fixed by the
+differentials of {lean}`K` at {lean}`x` exactly when it is $`\xi_M(x)` for some
+$`\xi \in \mathfrak{a}` whose one-parameter subgroup normalizes {lean}`K`. -/
 theorem mem_map_eval_inf_fixedTangentSubspace_iff [T2Space G] {K : Subgroup G}
     (hK : IsCompact (K : Set G)) {x : M} (hx : x ∈ MulAction.fixedPoints K M)
     (𝔞 : Subrepresentation ((Lie.adjointRepresentation ℝ I G).comp K.subtype))
@@ -255,10 +266,11 @@ theorem mem_map_eval_inf_fixedTangentSubspace_iff [T2Space G] {K : Subgroup G}
   exact ⟨⟨ξ, hξ, by simp⟩,
     fundamentalVectorField_mem_fixedTangentSubspace_of_mulInvariantExp_mem_normalizer K hx hN⟩
 
-/-- **Fixed orbit directions of a coadjoint stabilizer algebra.** Let `x` be a point fixed by a
-compact subgroup `K` of the coadjoint stabilizer `G_ν` of `ν ∈ 𝔤*`. A vector of `𝔤_ν · x` is fixed
-by the differentials of `K` at `x` exactly when it is `ξ_M(x)` for some `ξ` whose one-parameter
-subgroup lies in `N_G(K) ∩ G_ν`. -/
+/-- *Fixed orbit directions of a coadjoint stabilizer algebra.* Let {lean}`x` be a point fixed by a
+compact subgroup {lean}`K` of the coadjoint stabilizer $`G_{\nu}` of $`\nu \in \mathfrak{g}^*`. A
+vector of $`\mathfrak{g}_{\nu} \cdot x` is fixed by the differentials of {lean}`K` at {lean}`x`
+exactly when it is $`\xi_M(x)` for some $`\xi` whose one-parameter subgroup lies in
+$`N_G(K) \cap G_{\nu}`. -/
 theorem mem_map_lieAnnihilator_inf_fixedTangentSubspace_iff [T2Space G] {K : Subgroup G}
     (hK : IsCompact (K : Set G)) {x : M} (hx : x ∈ MulAction.fixedPoints K M)
     {ν : Module.Dual ℝ (GroupLieAlgebra I G)}

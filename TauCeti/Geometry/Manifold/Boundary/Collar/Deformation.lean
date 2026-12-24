@@ -9,41 +9,47 @@ public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 public import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.MetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collar of a given depth and its deformation onto the boundary
 
-Let `c : N × [0, 1) → M` be a collar of `f : N → M` (`TauCeti.IsCollar`). For `t : ℝ`, the part
-`TauCeti.collarPart c t = c(N × [0, t))` of depth less than `t` is open, contains the boundary
-`f(N)` when `0 < t`, and increases with `t`. Every point outside `f(N)` lies outside the collar of
-some positive depth, and if `N` is compact and `M` is Hausdorff, every compact set missing `f(N)`
-misses the collar of some positive depth (`TauCeti.IsCollar.exists_disjoint_collarPart`).
+Let $`c : N \times [0, 1) \to M` be a collar of $`f : N \to M` ({name}`TauCeti.IsCollar`). For
+$`t : \mathbb{R}`, the part $`\operatorname{collarPart}(c, t) = c(N \times [0, t))`
+({name}`TauCeti.collarPart`) of depth less than $`t` is open, contains the boundary $`f(N)` when
+$`0 < t`, and increases with $`t`. Every point outside $`f(N)` lies outside the collar of some
+positive depth, and if $`N` is compact and $`M` is Hausdorff, every compact set missing $`f(N)`
+misses the collar of some positive depth ({forward}`TauCeti.IsCollar.exists_disjoint_collarPart`).
 
-The collar coordinates `TauCeti.IsCollar.collarCoord` of a point `x` of `c(N × [0, t))` are the
-unique `p` with `c p = x`. Scaling the depth coordinate from `1` down to `0` deforms
-`c(N × [0, t))` onto `f(N)` relative to `f(N)` (`TauCeti.IsCollar.collarDeformation`). This is the
-deformation used by Hatcher to show that the collar has no homology relative to the boundary.
+The collar coordinates {forward}`TauCeti.IsCollar.collarCoord` of a point $`x` of
+$`c(N \times [0, t))` are the unique $`p` with $`c(p) = x`. Scaling the depth coordinate from $`1`
+down to $`0` deforms $`c(N \times [0, t))` onto $`f(N)` relative to $`f(N)`
+({forward}`TauCeti.IsCollar.collarDeformation`). This is the deformation used by Hatcher to show
+that the collar has no homology relative to the boundary.
 
 ## Main definitions
 
-* `TauCeti.collarPart`: the part `c(N × [0, t))` of a collar of depth less than `t`.
-* `TauCeti.IsCollar.collarCoord`: the collar coordinates of a point of the collar.
-* `TauCeti.IsCollar.collarRetraction`: the retraction of the collar onto the boundary.
-* `TauCeti.IsCollar.collarDeformation`: the deformation of the collar onto the boundary, relative
-  to the boundary.
+* {forward}`TauCeti.collarPart`: the part $`c(N \times [0, t))` of a collar of depth less than $`t`.
+* {forward}`TauCeti.IsCollar.collarCoord`: the collar coordinates of a point of the collar.
+* {forward}`TauCeti.IsCollar.collarRetraction`: the retraction of the collar onto the boundary.
+* {forward}`TauCeti.IsCollar.collarDeformation`: the deformation of the collar onto the boundary,
+  relative to the boundary.
 
 ## Main results
 
-* `TauCeti.IsCollar.exists_collarPart_subset`: a collar of a compact base has a part of
+* {forward}`TauCeti.IsCollar.exists_collarPart_subset`: a collar of a compact base has a part of
   uniformly positive depth contained in any given open neighborhood of its zero section.
-* `TauCeti.IsCollar.isCompact_preimage_compl_collarPart`: if `M` is compact, the complement of the
-  collar of positive depth is compact, read in an embedded complement of the boundary.
-* `TauCeti.IsCollar.exists_disjoint_collarPart`: a compact set missing the boundary misses the
-  collar of some positive depth.
+* {forward}`TauCeti.IsCollar.isCompact_preimage_compl_collarPart`: if $`M` is compact, the
+  complement of the collar of positive depth is compact, read in an embedded complement of the
+  boundary.
+* {forward}`TauCeti.IsCollar.exists_disjoint_collarPart`: a compact set missing the boundary misses
+  the collar of some positive depth.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.3, proof of
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.3, proof of
   Theorem 3.43.
 -/
 
@@ -58,27 +64,28 @@ open Set Topology unitInterval
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {f : N → M}
   {c : N × Ico (0 : ℝ) 1 → M}
 
-/-- The part `c(N × [0, t))` of the collar `c` of depth less than `t`. -/
+/-- The part $`c(N \times [0, t))` of the collar {lean}`c` of depth less than {lean}`t`. -/
 def collarPart (c : N × Ico (0 : ℝ) 1 → M) (t : ℝ) : Set M :=
   c '' {p | (p.2 : ℝ) < t}
 
 omit [TopologicalSpace M] [TopologicalSpace N] in
-/-- A point lies in the collar of depth less than `t` exactly when it is `c p` for collar
-coordinates `p` of depth less than `t`. -/
+/-- A point lies in the collar of depth less than {lean}`t` exactly when it is $`c(p)` for collar
+coordinates $`p` of depth less than {lean}`t`. -/
 lemma mem_collarPart_iff {x : M} {t : ℝ} :
     x ∈ collarPart c t ↔ ∃ p : N × Ico (0 : ℝ) 1, (p.2 : ℝ) < t ∧ c p = x :=
   Iff.rfl
 
 omit [TopologicalSpace M] [TopologicalSpace N] in
-/-- For an injective collar `c` (such as one with `TauCeti.IsCollar f c`), the point `c p` lies in
-the collar of depth less than `t` exactly when `p` has depth less than `t`. -/
+/-- For an injective collar {lean}`c` (such as one with $`\operatorname{IsCollar}(f, c)`), the point
+{lean}`c p` lies in the collar of depth less than {lean}`t` exactly when {lean}`p` has depth less
+than {lean}`t`. -/
 @[simp]
 lemma apply_mem_collarPart_iff (hc : Function.Injective c) {p : N × Ico (0 : ℝ) 1} {t : ℝ} :
     c p ∈ collarPart c t ↔ (p.2 : ℝ) < t :=
   ⟨fun ⟨_, hq, hqp⟩ ↦ hc hqp ▸ hq, fun h ↦ ⟨p, h, rfl⟩⟩
 
 omit [TopologicalSpace M] [TopologicalSpace N] in
-/-- The collar of depth less than `t` increases with `t`. -/
+/-- The collar of depth less than {lean}`t` increases with {lean}`t`. -/
 lemma collarPart_mono {s t : ℝ} (h : s ≤ t) : collarPart c s ⊆ collarPart c t :=
   image_mono fun _ hp ↦ lt_of_lt_of_le hp h
 
@@ -87,7 +94,7 @@ namespace IsCollar
 variable (hc : IsCollar f c)
 include hc
 
-/-- The collar of depth less than `t` is open. -/
+/-- The collar of depth less than {lean}`t` is open. -/
 lemma isOpen_collarPart (t : ℝ) : IsOpen (collarPart c t) :=
   hc.isOpenEmbedding.isOpenMap _ (isOpen_lt (by fun_prop) continuous_const)
 
@@ -96,16 +103,17 @@ lemma range_subset_collarPart {t : ℝ} (ht : 0 < t) : range f ⊆ collarPart c 
   rintro _ ⟨y, rfl⟩
   exact ⟨(y, ⟨0, by norm_num⟩), ht, hc.apply_zero y⟩
 
-/-- If `ι` has range the complement of the boundary `f(N)`, then the complement of the collar of
-positive depth lies in the range of `ι`. -/
+/-- If {lean}`ι` has range the complement of the boundary $`f(N)`, then the complement of the collar
+of positive depth lies in the range of {lean}`ι`. -/
 lemma compl_collarPart_subset_range {M' : Type*} {ι : M' → M} (hιf : range ι = (range f)ᶜ)
     {t : ℝ} (ht : 0 < t) : (collarPart c t)ᶜ ⊆ range ι := by
   rw [hιf]
   exact compl_subset_compl.2 (hc.range_subset_collarPart ht)
 
-/-- For a compact space `M` and `0 < t`, the points of `M'` outside the collar of depth less
-than `t` form a compact set `ι⁻¹(M ∖ Cₜ)`, when `ι` is an inducing map (such as an embedding) onto
-the complement of the boundary `f(N)`, such as the interior of a manifold with boundary. -/
+/-- For a compact space {lean}`M` and $`0 < t`, the points of {lean}`M'` outside the collar of depth
+less than {lean}`t` form a compact set $`\iota^{-1}(M \setminus C_t)`, when {lean}`ι` is an inducing
+map (such as an embedding) onto the complement of the boundary $`f(N)`, such as the interior of a
+manifold with boundary. -/
 lemma isCompact_preimage_compl_collarPart [CompactSpace M] {M' : Type*} [TopologicalSpace M']
     {ι : M' → M} (hι : IsInducing ι) (hιf : range ι = (range f)ᶜ) {t : ℝ} (ht : 0 < t) :
     IsCompact (ι ⁻¹' (collarPart c t)ᶜ) :=
@@ -152,7 +160,7 @@ theorem exists_collarPart_subset [CompactSpace N]
       (ht.trans_le (min_le_left r 1))
   exact hVW ⟨hNV (mem_univ x), hball htball⟩
 
-/-- **A compact set missing the boundary misses the collar of some positive depth.** -/
+/-- *A compact set missing the boundary misses the collar of some positive depth.* -/
 lemma exists_disjoint_collarPart [CompactSpace N] [T2Space M] {S : Set M} (hS : IsCompact S)
     (hSf : Disjoint S (range f)) : ∃ t, 0 < t ∧ Disjoint S (collarPart c t) := by
   -- The complements of the collars of depth at most `s ∈ (0, 1)` form a directed open cover of
@@ -182,7 +190,7 @@ lemma exists_disjoint_collarPart [CompactSpace N] [T2Space M] {S : Set M} (hS : 
   obtain ⟨p, hp, rfl⟩ := mem_collarPart_iff.1 hxc
   exact hs hx ⟨p, hp.le, rfl⟩
 
-/-- The collar coordinates of a point of the collar of depth less than `t`. -/
+/-- The collar coordinates of a point of the collar of depth less than {lean}`t`. -/
 def collarCoord (t : ℝ) : C(collarPart c t, N × Ico (0 : ℝ) 1) :=
   ⟨fun x ↦ hc.isOpenEmbedding.isEmbedding.toHomeomorph.symm
       ⟨x, image_subset_range _ _ x.property⟩,
@@ -194,29 +202,29 @@ lemma apply_collarCoord {t : ℝ} (x : collarPart c t) : c (hc.collarCoord t x) 
   congrArg Subtype.val (hc.isOpenEmbedding.isEmbedding.toHomeomorph.apply_symm_apply
     ⟨x, image_subset_range _ _ x.property⟩)
 
-/-- The collar coordinates of `c p` are `p`. -/
+/-- The collar coordinates of {lean}`c p` are {lean}`p`. -/
 lemma collarCoord_apply {t : ℝ} (x : collarPart c t) (p : N × Ico (0 : ℝ) 1) (hp : c p = x) :
     hc.collarCoord t x = p :=
   hc.isOpenEmbedding.injective ((hc.apply_collarCoord x).trans hp.symm)
 
-/-- A point of the collar of depth less than `t` has depth less than `t`. -/
+/-- A point of the collar of depth less than {lean}`t` has depth less than {lean}`t`. -/
 lemma collarCoord_lt {t : ℝ} (x : collarPart c t) : ((hc.collarCoord t x).2 : ℝ) < t := by
   obtain ⟨p, hp, hpx⟩ := x.property
   rw [hc.collarCoord_apply x p hpx]
   exact hp
 
-/-- The retraction of the collar onto the boundary, sending `c (y, s)` to `f y`. -/
+/-- The retraction of the collar onto the boundary, sending $`c(y, s)` to $`f(y)`. -/
 def collarRetraction (t : ℝ) : C(collarPart c t, range f) :=
   ⟨fun x ↦ ⟨f (hc.collarCoord t x).1, mem_range_self _⟩,
     (hc.continuous.comp (map_continuous (hc.collarCoord t)).fst).subtype_mk _⟩
 
-/-- The retraction sends `c (y, s)` to `f y`. -/
+/-- The retraction sends $`c(y, s)` to $`f(y)`. -/
 @[simp]
 lemma coe_collarRetraction {t : ℝ} (x : collarPart c t) :
     (hc.collarRetraction t x : M) = f (hc.collarCoord t x).1 := by
   rfl
 
-/-- The point at the same base as `x` and at depth `τ` times the depth of `x`. -/
+/-- The point at the same base as {lean}`x` and at depth {lean}`τ` times the depth of {lean}`x`. -/
 private def collarScale {t : ℝ} (τ : I) (x : collarPart c t) : M :=
   c ((hc.collarCoord t x).1, ⟨τ * (hc.collarCoord t x).2,
     mul_nonneg τ.property.1 (hc.collarCoord t x).2.property.1,
@@ -236,8 +244,9 @@ private lemma continuous_collarScale {t : ℝ} :
   exact hc.isOpenEmbedding.continuous.comp (h.fst.prodMk (((continuous_subtypeVal.comp
     continuous_fst).mul (continuous_subtypeVal.comp h.snd)).subtype_mk _))
 
-/-- **The collar deforms onto the boundary.** For `0 < t`, scaling the depth coordinate deforms
-the collar `c(N × [0, t))` of depth less than `t` onto the boundary `f(N)`, relative to `f(N)`. -/
+/-- *The collar deforms onto the boundary.* For $`0 < t`, scaling the depth coordinate deforms the
+collar $`c(N \times [0, t))` of depth less than {lean}`t` onto the boundary $`f(N)`, relative to
+$`f(N)`. -/
 def collarDeformation {t : ℝ} (ht : 0 < t) :
     ((ContinuousMap.inclusion (hc.range_subset_collarPart ht)).comp
       (hc.collarRetraction t)).HomotopyRel (ContinuousMap.id (collarPart c t))
@@ -264,7 +273,7 @@ lemma collarCoord_collarDeformation_fst {t : ℝ} (ht : 0 < t) (τ : I) (x : col
     (hc.collarCoord t (hc.collarDeformation ht (τ, x))).1 = (hc.collarCoord t x).1 := by
   rw [hc.collarCoord_apply _ _ rfl]
 
-/-- The deformation of the collar at time `τ` scales the depth coordinate by `τ`. -/
+/-- The deformation of the collar at time {lean}`τ` scales the depth coordinate by {lean}`τ`. -/
 @[simp]
 lemma coe_collarCoord_collarDeformation_snd {t : ℝ} (ht : 0 < t) (τ : I) (x : collarPart c t) :
     ((hc.collarCoord t (hc.collarDeformation ht (τ, x))).2 : ℝ) =

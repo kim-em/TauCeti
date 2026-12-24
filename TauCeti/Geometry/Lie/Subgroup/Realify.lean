@@ -14,66 +14,75 @@ public import TauCeti.Geometry.Lie.Subgroup.Units
 public import TauCeti.Topology.Algebra.Matrix.Realify
 import TauCeti.Analysis.Matrix.Exponential.Realify
 import TauCeti.Geometry.Lie.Exponential.OneParameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realification as an embedding of Lie groups
 
-Realification `Matrix.GeneralLinearGroup.realify n 𝕜 : GL n 𝕜 →* GL (n ⊕ n) ℝ`, for `𝕜 = ℝ` or `ℂ`,
-is a closed embedding of topological groups, so its image `C = (realify n 𝕜).range` is a closed
-subgroup of the real Lie group `GL (n ⊕ n) ℝ`. By the closed-subgroup theorem it is an embedded
-Lie subgroup, a real Lie group modelled on its Lie algebra. This file computes that Lie algebra and
-identifies the resulting Lie group with `GL n 𝕜`, and likewise identifies `U(n)` with the compact
-group `Sp(2n, ℝ) ∩ O(2n)` of orthogonal symplectic matrices.
+Realification $`\operatorname{realify}(n, \mathbb{k})`, a monoid homomorphism from
+$`\operatorname{GL} n \mathbb{k}` to $`\operatorname{GL} (n \oplus n) \mathbb{R}`, for
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, is a closed embedding of topological groups, so its
+image $`C = \operatorname{range}(\operatorname{realify}(n, \mathbb{k}))` is a closed subgroup of the
+real Lie group $`\operatorname{GL} (n \oplus n) \mathbb{R}`. By the closed-subgroup theorem it is an
+embedded Lie subgroup, a real Lie group modelled on its Lie algebra. This file computes that Lie
+algebra and identifies the resulting Lie group with $`\operatorname{GL} n \mathbb{k}`, and likewise
+identifies $`U(n)` with the compact group $`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n)` of
+orthogonal symplectic matrices.
 
-* **The Lie algebra.** In the canonical matrix coordinates of the general linear Lie algebra, the
-  Lie algebra of `C` is the set of realified matrices `X.realify`, `X : Matrix n n 𝕜`
-  (`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff`).
-  Realification commutes with the exponential (`Matrix.exp_realify`), so the exponential line of
-  `X.realify` stays in `C`; conversely the velocity at `0` of an exponential line inside `C` lies in
-  the closed subspace of realified matrices. For `𝕜 = ℂ` the realified matrices are those
-  commuting with the canonical complex structure `J` (`Matrix.commute_J_iff_exists_realify_eq`),
-  so the Lie algebra of the realified `GL(n, ℂ)` is the commutant of `J` (`TauCeti.Lie.
-  unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff_commute`).
-* **The Lie groups.** `TauCeti.Lie.realifyRangeChartedSpace` and `TauCeti.Lie.realifyRangeLieGroup`
-  are the closed-subgroup charts and Lie group structure of `C`. Realification is then a
-  diffeomorphism of Lie groups from `GL n 𝕜` onto `C`, for this or any other Lie group structure
-  on `C` with its subspace topology (`Matrix.GeneralLinearGroup.realifyDiffeomorph`): it is the
-  topological group isomorphism
-  `Matrix.GeneralLinearGroup.realifyEquivRange`, which is smooth in both directions by automatic
-  smoothness of continuous homomorphisms of Lie groups (`ContinuousMulEquiv.toDiffeomorph`). In
-  the same way the topological group isomorphism
-  `Matrix.unitarySubgroupEquivSymplecticInfOrthogonal` gives a diffeomorphism of Lie groups from
-  the unitary subgroup of `GL n ℂ`, with its closed-subgroup structure, onto `Sp(2n, ℝ) ∩ O(2n)`
-  with any Lie group structure, such as its closed-subgroup one
-  (`Matrix.unitarySubgroupDiffeomorphSymplecticInfOrthogonal`).
+* *The Lie algebra.* In the canonical matrix coordinates of the general linear Lie algebra, the Lie
+  algebra of $`C` is the set of realified matrices {name}`Matrix.realify` of $`X`,
+  $`X \in \operatorname{Matrix}(n, n, \mathbb{k})`
+  ({forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff`).
+  Realification commutes with the exponential ({name}`Matrix.exp_realify`), so the exponential line
+  of $`\operatorname{realify}(X)` stays in $`C`; conversely the velocity at $`0` of an exponential
+  line inside $`C` lies in the closed subspace of realified matrices. For $`\mathbb{k} = \mathbb{C}`
+  the realified matrices are those commuting with the canonical complex structure $`J`
+  ({name}`Matrix.commute_J_iff_exists_realify_eq`), so the Lie algebra of the realified
+  $`\operatorname{GL}(n, \mathbb{C})` is the commutant of $`J`
+  ({forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff_commute`).
+* *The Lie groups.* {forward}`TauCeti.Lie.realifyRangeChartedSpace` and
+  {forward}`TauCeti.Lie.realifyRangeLieGroup` are the closed-subgroup charts and Lie group structure
+  of $`C`. Realification is then a diffeomorphism of Lie groups from
+  $`\operatorname{GL} n \mathbb{k}` onto $`C`, for this or any other Lie group structure on $`C`
+  with its subspace topology ({forward}`Matrix.GeneralLinearGroup.realifyDiffeomorph`): it is the
+  topological group isomorphism {name}`Matrix.GeneralLinearGroup.realifyEquivRange`, which is smooth
+  in both directions by automatic smoothness of continuous homomorphisms of Lie groups
+  ({name}`ContinuousMulEquiv.toDiffeomorph`). In the same way the topological group isomorphism
+  {name}`Matrix.unitarySubgroupEquivSymplecticInfOrthogonal` gives a diffeomorphism of Lie groups
+  from the unitary subgroup of $`\operatorname{GL} n \mathbb{C}`, with its closed-subgroup
+  structure, onto $`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n)` with any Lie group structure, such
+  as its closed-subgroup one ({forward}`Matrix.unitarySubgroupDiffeomorphSymplecticInfOrthogonal`).
 
-The general linear Lie groups carry the topology of the `L∞` operator norm. To state or use these
-results, `open scoped Matrix.Norms.Operator` and enable
-`attribute [local instance] Matrix.linftyOpTopologicalSpace`; that topology is the entrywise one
-(`Matrix.linftyOpTopologicalSpace_eq`).
+The general linear Lie groups carry the topology of the $`L^\infty` operator norm. To state or use
+these results, {lit}`open scoped Matrix.Norms.Operator` and enable
+{lit}`attribute [local instance] Matrix.linftyOpTopologicalSpace`; that topology is the entrywise
+one ({name}`Matrix.linftyOpTopologicalSpace_eq`).
 
 ## Main declarations
 
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff`: the
-  Lie algebra of the realified `GL n 𝕜` is the realified matrices.
-* `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff_commute`:
-  the Lie algebra of the realified `GL(n, ℂ)` is the commutant of `J`.
-* `TauCeti.Lie.realifyRangeEmbeddedData`: the closed-subgroup data of the realified `GL n 𝕜`, with
-  `TauCeti.Lie.isEmbeddedLieSubgroup_range_realify`.
-* `TauCeti.Lie.realifyRangeChartedSpace`, `TauCeti.Lie.realifyRangeLieGroup`: its charts and real
-  Lie group structure.
-* `Matrix.GeneralLinearGroup.realifyDiffeomorph`: realification as a diffeomorphism of Lie groups
-  from `GL n 𝕜` onto its image.
-* `Matrix.unitarySubgroupDiffeomorphSymplecticInfOrthogonal`: realification as a diffeomorphism of
-  Lie groups from `U(n)` onto `Sp(2n, ℝ) ∩ O(2n)`.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff`:
+  the Lie algebra of the realified $`\operatorname{GL} n \mathbb{k}` is the realified matrices.
+* {forward}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff_commute`:
+  the Lie algebra of the realified $`\operatorname{GL}(n, \mathbb{C})` is the commutant of $`J`.
+* {forward}`TauCeti.Lie.realifyRangeEmbeddedData`: the closed-subgroup data of the realified
+  $`\operatorname{GL} n \mathbb{k}`, with
+  {forward}`TauCeti.Lie.isEmbeddedLieSubgroup_range_realify`.
+* {forward}`TauCeti.Lie.realifyRangeChartedSpace`, {forward}`TauCeti.Lie.realifyRangeLieGroup`: its
+  charts and real Lie group structure.
+* {forward}`Matrix.GeneralLinearGroup.realifyDiffeomorph`: realification as a diffeomorphism of Lie
+  groups from $`\operatorname{GL} n \mathbb{k}` onto its image.
+* {forward}`Matrix.unitarySubgroupDiffeomorphSymplecticInfOrthogonal`: realification as a
+  diffeomorphism of Lie groups from $`U(n)` onto $`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n)`.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts in
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
   Mathematics 222, Springer, 2015, Section 3.3 (the Lie algebra of a matrix Lie group).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford University
-  Press, 2017, Section 2.2 (complex linear maps as the real maps commuting with `J`, and
-  `U(n) = Sp(2n) ∩ O(2n)`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford University
+  Press, 2017, Section 2.2 (complex linear maps as the real maps commuting with $`J`, and
+  $`U(n) = \operatorname{Sp}(2n) \cap O(2n)`).
 -/
 
 public section
@@ -92,9 +101,9 @@ attribute [local instance] Matrix.linftyOpTopologicalSpace
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- **The Lie algebra of the realified `GL n 𝕜` is the realified matrices.** In the canonical
-matrix coordinates of the general linear Lie algebra of `GL (n ⊕ n) ℝ`, a matrix belongs to the
-Lie algebra of the image of realification exactly when it is the realification of a matrix. -/
+/-- *The Lie algebra of the realified {lean}`GL n 𝕜` is the realified matrices.* In the canonical
+matrix coordinates of the general linear Lie algebra of {lean}`GL (n ⊕ n) ℝ`, a matrix belongs to
+the Lie algebra of the image of realification exactly when it is the realification of a matrix. -/
 -- Normalize membership before the Lie equivalence simplifies to its linear equivalence.
 @[simp↓]
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff
@@ -118,10 +127,11 @@ theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_i
     rw [GeneralLinearGroup.coe_realify, IsUnit.unit_spec, TauCeti.expUnit_coe, ← realify_smul]
     exact (exp_realify (t • B)).symm
 
-/-- **The Lie algebra of the realified `GL(n, ℂ)` is the commutant of `J`.** In the canonical
-matrix coordinates of the general linear Lie algebra of `GL (n ⊕ n) ℝ`, a matrix belongs to the
-Lie algebra of the realified `GL(n, ℂ)` exactly when it commutes with the canonical complex
-structure `J`. -/
+/-- *The Lie algebra of the realified $`\operatorname{GL}(n, \mathbb{C})` is the commutant of
+{name}`J`.* In the canonical matrix coordinates of the general linear Lie algebra of
+{lean}`GL (n ⊕ n) ℝ`, a matrix belongs to the Lie algebra of the realified
+$`\operatorname{GL}(n, \mathbb{C})` exactly when it commutes with the canonical complex structure
+{name}`J`. -/
 theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_iff_commute
     (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (unitsLieAlgebraLieEquiv (R := Matrix (n ⊕ n) (n ⊕ n) ℝ)).symm A ∈
@@ -132,29 +142,30 @@ theorem unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_range_realify_i
 
 variable (n 𝕜)
 
-/-- The model of the realified `GL n 𝕜`: its Lie algebra as a closed subgroup of `GL (n ⊕ n) ℝ`. -/
+/-- The model of the realified {lean}`GL n 𝕜`: its Lie algebra as a closed subgroup of
+{lean}`GL (n ⊕ n) ℝ`. -/
 abbrev RealifyRangeModel :=
   (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix (n ⊕ n) (n ⊕ n) ℝ))
     (GeneralLinearGroup.realify n 𝕜).range).toSubmodule
 
-/-- The closed-subgroup data of the realified `GL n 𝕜` inside `GL (n ⊕ n) ℝ`. -/
+/-- The closed-subgroup data of the realified {lean}`GL n 𝕜` inside {lean}`GL (n ⊕ n) ℝ`. -/
 def realifyRangeEmbeddedData :
     EmbeddedLieSubgroupData 𝓘(ℝ, Matrix (n ⊕ n) (n ⊕ n) ℝ)
       (GeneralLinearGroup.realify n 𝕜).range (RealifyRangeModel n 𝕜) :=
   EmbeddedLieSubgroupData.ofIsClosed (GeneralLinearGroup.isClosed_range_realify n 𝕜)
 
-/-- **The realified `GL n 𝕜` is an embedded Lie subgroup of `GL (n ⊕ n) ℝ`.** -/
+/-- *The realified {lean}`GL n 𝕜` is an embedded Lie subgroup of {lean}`GL (n ⊕ n) ℝ`.* -/
 theorem isEmbeddedLieSubgroup_range_realify :
     IsEmbeddedLieSubgroup (I := 𝓘(ℝ, Matrix (n ⊕ n) (n ⊕ n) ℝ))
       (GeneralLinearGroup.realify n 𝕜).range :=
   isEmbeddedLieSubgroup_of_isClosed (GeneralLinearGroup.isClosed_range_realify n 𝕜)
 
-/-- The closed-subgroup charts of the realified `GL n 𝕜`. -/
+/-- The closed-subgroup charts of the realified {lean}`GL n 𝕜`. -/
 instance realifyRangeChartedSpace :
     ChartedSpace (RealifyRangeModel n 𝕜) (GeneralLinearGroup.realify n 𝕜).range :=
   (realifyRangeEmbeddedData n 𝕜).chartedSpace
 
-/-- The real Lie group structure of the realified `GL n 𝕜` in its closed-subgroup charts. -/
+/-- The real Lie group structure of the realified {lean}`GL n 𝕜` in its closed-subgroup charts. -/
 instance realifyRangeLieGroup :
     LieGroup 𝓘(ℝ, RealifyRangeModel n 𝕜) ∞ (GeneralLinearGroup.realify n 𝕜).range :=
   (realifyRangeEmbeddedData n 𝕜).lieGroup
@@ -176,11 +187,11 @@ variable (n 𝕜 : Type*) [Fintype n] [DecidableEq n] [RCLike 𝕜]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   [ChartedSpace H (realify n 𝕜).range] [LieGroup I ∞ (realify n 𝕜).range]
 
-/-- **Realification is a diffeomorphism of Lie groups** from `GL n 𝕜` onto its image in
-`GL (n ⊕ n) ℝ`, for every Lie group structure on the image with its subspace topology, such as
-the closed-subgroup structure `TauCeti.Lie.realifyRangeLieGroup`. It is the topological group
-isomorphism `Matrix.GeneralLinearGroup.realifyEquivRange`, smooth in both directions because
-continuous homomorphisms of Lie groups are smooth (`ContinuousMulEquiv.toDiffeomorph`). -/
+/-- *Realification is a diffeomorphism of Lie groups* from {lean}`GL n 𝕜` onto its image in
+{lean}`GL (n ⊕ n) ℝ`, for every Lie group structure on the image with its subspace topology, such as
+the closed-subgroup structure {name}`TauCeti.Lie.realifyRangeLieGroup`. It is the topological group
+isomorphism {name}`Matrix.GeneralLinearGroup.realifyEquivRange`, smooth in both directions because
+continuous homomorphisms of Lie groups are smooth ({name}`ContinuousMulEquiv.toDiffeomorph`). -/
 def realifyDiffeomorph : GL n 𝕜 ≃ₘ⟮𝓘(ℝ, Matrix n n 𝕜), I⟯ (realify n 𝕜).range :=
   -- The topologies of `realifyEquivRange` are the entrywise ones, which are definitionally the
   -- operator-norm topologies selected above (`Matrix.linftyOpTopologicalSpace_eq`).
@@ -205,12 +216,13 @@ variable (n : Type*) [Fintype n] [DecidableEq n]
   [ChartedSpace H ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ))]
   [LieGroup I ∞ ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ))]
 
-/-- **Realification is a diffeomorphism of Lie groups from `U(n)` onto `Sp(2n, ℝ) ∩ O(2n)`**, the
-unitary subgroup of `GL n ℂ` carrying its closed-subgroup structure and the orthogonal symplectic
-matrices any Lie group structure with their subspace topology, such as the closed-subgroup
-structure `TauCeti.Lie.compactSymplecticLieGroup`. It is the topological group isomorphism
-`Matrix.unitarySubgroupEquivSymplecticInfOrthogonal`, smooth in both directions because continuous
-homomorphisms of Lie groups are smooth. -/
+/-- *Realification is a diffeomorphism of Lie groups from $`U(n)` onto
+$`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n)`*, the unitary subgroup of {lean}`GL n ℂ` carrying
+its closed-subgroup structure and the orthogonal symplectic matrices any Lie group structure with
+their subspace topology, such as the closed-subgroup structure
+{name}`TauCeti.Lie.compactSymplecticLieGroup`. It is the topological group isomorphism
+{name}`Matrix.unitarySubgroupEquivSymplecticInfOrthogonal`, smooth in both directions because
+continuous homomorphisms of Lie groups are smooth. -/
 def unitarySubgroupDiffeomorphSymplecticInfOrthogonal :
     unitarySubgroup (GL n ℂ) ≃ₘ⟮𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n ℂ))
         (unitarySubgroup (GL n ℂ))).toSubmodule), I⟯
@@ -220,7 +232,8 @@ def unitarySubgroupDiffeomorphSymplecticInfOrthogonal :
     unitarySubgroupEquivSymplecticInfOrthogonal
   e.toDiffeomorph _ _
 
-/-- The diffeomorphism `U(n) ≃ Sp(2n, ℝ) ∩ O(2n)` realifies the unitary matrix. -/
+/-- The diffeomorphism from $`U(n)` onto $`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n)` realifies
+the unitary matrix. -/
 @[simp]
 theorem coe_unitarySubgroupDiffeomorphSymplecticInfOrthogonal_apply
     (U : unitarySubgroup (GL n ℂ)) :
@@ -231,8 +244,8 @@ theorem coe_unitarySubgroupDiffeomorphSymplecticInfOrthogonal_apply
     congrFun (ContinuousMulEquiv.coe_toDiffeomorph _) U
   rw [h, unitarySubgroupEquivSymplecticInfOrthogonal_apply, GeneralLinearGroup.coe_realify]
 
-/-- The inverse diffeomorphism `Sp(2n, ℝ) ∩ O(2n) ≃ U(n)` returns the unitary matrix whose
-realification is the given orthogonal symplectic matrix. -/
+/-- The inverse diffeomorphism from $`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n)` onto $`U(n)`
+returns the unitary matrix whose realification is the given orthogonal symplectic matrix. -/
 @[simp]
 theorem realify_coe_unitarySubgroupDiffeomorphSymplecticInfOrthogonal_symm_apply
     (M : ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ))) :

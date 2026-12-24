@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Module.ZLattice.Quotient
 public import TauCeti.Topology.Circle.AddCircle
 
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact connected commutative Lie groups are products of circles
@@ -22,16 +25,18 @@ groups, with one factor for each dimension of the manifold model.
 The basis-dependent equivalences include their values on exponentials, so that circle
 coordinates and their inverses can be computed without choosing a logarithm.
 
-The Lie hypothesis cannot be dropped: an infinite power `ι → S¹` of the circle is a compact
+The Lie hypothesis cannot be dropped: an infinite power $`\iota \to S^1` of the circle is a compact
 connected commutative topological group that is not a finite power of the circle, so it carries no
-Lie group structure modelled on a finite-dimensional space (`TauCeti.not_lieGroup_pi_circle`).
-It is nevertheless aspherical, like every power of the circle (`Circle.isAspherical_pi`).
+Lie group structure modelled on a finite-dimensional space
+({forward}`TauCeti.not_lieGroup_pi_circle`). It is nevertheless aspherical, like every power of the
+circle
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane")}`Circle.isAspherical_pi`).
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map).
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 15 (Tori).
 -/
 
 public section
@@ -140,9 +145,11 @@ theorem nonempty_continuousMulEquiv_pi_circle :
         (ContMDiffMul.isInteriorPoint (I := I) (n := ∞) (by simp) (1 : G)))
   exact ⟨Module.Basis.lieGroupPiCircleEquiv (Module.finBasisOfFinrankEq ℤ L hdim)⟩
 
-/-- **An infinite power of the circle is not a finite-dimensional Lie group.** For `ι` infinite,
-`ι → S¹` has no `LieGroup` structure modelled on a finite-dimensional real space compatible with
-its topology and group law. It is nevertheless aspherical (`Circle.isAspherical_pi`). -/
+/-- *An infinite power of the circle is not a finite-dimensional Lie group.* For {lean}`ι` infinite,
+$`\iota \to S^1` has no {name}`LieGroup` structure modelled on a finite-dimensional real space
+compatible with its topology and group law. It is nevertheless aspherical
+({name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane")}`Circle.isAspherical_pi`).
+-/
 theorem not_lieGroup_pi_circle {ι : Type*} [Infinite ι] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {H' : Type*} [TopologicalSpace H']
     {I' : ModelWithCorners ℝ E' H'} [ChartedSpace H' (ι → Circle)] :

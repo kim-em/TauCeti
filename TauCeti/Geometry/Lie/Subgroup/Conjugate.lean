@@ -11,41 +11,44 @@ public import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 import TauCeti.Geometry.Lie.Subgroup.IdentityComponent
 import TauCeti.Topology.Algebra.Group.Conjugacy
 import TauCeti.Topology.Algebra.Group.Compact.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact subgroups are not conjugate to proper subgroups of themselves
 
-Let `K` be a compact subgroup of a finite-dimensional real Lie group `G` and let `g ∈ G`. If the
-conjugate `g K g⁻¹` is contained in `K`, then it equals `K`
-(`TauCeti.Lie.map_conj_eq_of_map_conj_le`), and likewise if it contains `K`
-(`TauCeti.Lie.map_conj_eq_of_le_map_conj`). So a compact subgroup is never conjugate to a proper
-subgroup of itself. Compactness is needed: in the group of affine maps `x ↦ a x + b` of the line,
-conjugating the translations by integers by the dilation `x ↦ 2 x` gives the translations by even
-integers.
+Let $`K` be a compact subgroup of a finite-dimensional real Lie group $`G` and let $`g \in G`. If
+the conjugate $`g K g^{-1}` is contained in $`K`, then it equals $`K`
+({forward}`TauCeti.Lie.map_conj_eq_of_map_conj_le`), and likewise if it contains $`K`
+({forward}`TauCeti.Lie.map_conj_eq_of_le_map_conj`). So a compact subgroup is never conjugate to a
+proper subgroup of itself. Compactness is needed: in the group of affine maps $`x \mapsto a x + b`
+of the line, conjugating the translations by integers by the dilation $`x \mapsto 2 x` gives the
+translations by even integers.
 
 This is the group-theoretic input of the orbit-type theory of proper actions: there the stabilizers
-of nearby points are conjugate to subgroups of a given compact stabilizer `K`, and this lemma shows
-that a nearby point fixed by all of `K` has stabilizer exactly `K`.
+of nearby points are conjugate to subgroups of a given compact stabilizer $`K`, and this lemma shows
+that a nearby point fixed by all of $`K` has stabilizer exactly $`K`.
 
-**Proof.** Write `K' = g K g⁻¹ ≤ K`. Its Lie algebra is the image of that of `K` under `Ad g`
-(`TauCeti.Lie.lieSubalgebraOfSubgroup_map_conj`), so it has the same dimension, and being contained
-in the Lie algebra of `K` it equals it. Hence `K'` is open in `K`
-(`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`). Conjugation by `g` is then an
-injective continuous endomorphism of the compact, locally connected group `K` with open range
-`K'`, and such an endomorphism is onto (`MonoidHom.surjective_of_injective_of_isOpen_range`).
+*Proof.* Write $`K' = g K g^{-1} \le K`. Its Lie algebra is the image of that of $`K` under
+$`\operatorname{Ad}(g)` ({name}`TauCeti.Lie.lieSubalgebraOfSubgroup_map_conj`), so it has the same
+dimension, and being contained in the Lie algebra of $`K` it equals it. Hence $`K'` is open in $`K`
+({name}`TauCeti.Lie.isOpen_subgroupOf_of_lieSubalgebraOfSubgroup_le`). Conjugation by $`g` is then
+an injective continuous endomorphism of the compact, locally connected group $`K` with open range
+$`K'`, and such an endomorphism is onto ({name}`MonoidHom.surjective_of_injective_of_isOpen_range`).
 
 ## Main results
 
-* `TauCeti.Lie.isOpen_subgroupOf_map_conj_of_map_conj_le`: a conjugate of a closed subgroup `K`
-  contained in `K` is open in `K`.
-* `TauCeti.Lie.map_conj_eq_of_map_conj_le`: a compact subgroup containing its conjugate by `g`
-  equals it.
-* `TauCeti.Lie.map_conj_eq_of_le_map_conj`: a compact subgroup contained in its conjugate by `g`
-  equals it.
+* {forward}`TauCeti.Lie.isOpen_subgroupOf_map_conj_of_map_conj_le`: a conjugate of a closed subgroup
+  $`K` contained in $`K` is open in $`K`.
+* {forward}`TauCeti.Lie.map_conj_eq_of_map_conj_le`: a compact subgroup containing its conjugate by
+  $`g` equals it.
+* {forward}`TauCeti.Lie.map_conj_eq_of_le_map_conj`: a compact subgroup contained in its conjugate
+  by $`g` equals it.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press, 1972, Chapter II
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press, 1972, Chapter II
   (a compact Lie group is not conjugate to a proper subgroup of itself, as used for isotropy
   groups near an orbit).
 -/
@@ -63,8 +66,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 include I in
-/-- **A conjugate contained in a closed subgroup is open in it.** If `K` is a closed subgroup of a
-finite-dimensional real Lie group and `g K g⁻¹ ≤ K`, then `g K g⁻¹` is an open subgroup of `K`. -/
+/-- *A conjugate contained in a closed subgroup is open in it.* If {lean}`K` is a closed subgroup of
+a finite-dimensional real Lie group and $`g K g^{-1} \le K`, then $`g K g^{-1}` is an open subgroup
+of {lean}`K`. -/
 theorem isOpen_subgroupOf_map_conj_of_map_conj_le {K : Subgroup G} (hK : IsClosed (K : Set G))
     (g : G) (hle : K.map (MulAut.conj g).toMonoidHom ≤ K) :
     IsOpen ((K.map (MulAut.conj g).toMonoidHom).subgroupOf K : Set K) := by
@@ -84,8 +88,9 @@ theorem isOpen_subgroupOf_map_conj_of_map_conj_le {K : Subgroup G} (hK : IsClose
     (lieSubalgebraOfSubgroup_mono (I := I) hle) hfin).ge
 
 include I in
-/-- **A compact subgroup containing a conjugate of itself equals that conjugate.** If `K` is a
-compact subgroup of a finite-dimensional real Lie group and `g K g⁻¹ ≤ K`, then `g K g⁻¹ = K`. -/
+/-- *A compact subgroup containing a conjugate of itself equals that conjugate.* If {lean}`K` is a
+compact subgroup of a finite-dimensional real Lie group and $`g K g^{-1} \le K`, then
+$`g K g^{-1} = K`. -/
 theorem map_conj_eq_of_map_conj_le {K : Subgroup G} (hK : IsCompact (K : Set G)) (g : G)
     (hle : K.map (MulAut.conj g).toMonoidHom ≤ K) : K.map (MulAut.conj g).toMonoidHom = K := by
   have : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
@@ -115,8 +120,9 @@ theorem map_conj_eq_of_map_conj_le {K : Subgroup G} (hK : IsCompact (K : Set G))
   exact ⟨a, a.property, congrArg Subtype.val ha⟩
 
 include I in
-/-- **A compact subgroup contained in a conjugate of itself equals that conjugate.** If `K` is a
-compact subgroup of a finite-dimensional real Lie group and `K ≤ g K g⁻¹`, then `g K g⁻¹ = K`. -/
+/-- *A compact subgroup contained in a conjugate of itself equals that conjugate.* If {lean}`K` is a
+compact subgroup of a finite-dimensional real Lie group and $`K \le g K g^{-1}`, then
+$`g K g^{-1} = K`. -/
 theorem map_conj_eq_of_le_map_conj {K : Subgroup G} (hK : IsCompact (K : Set G)) (g : G)
     (hle : K ≤ K.map (MulAut.conj g).toMonoidHom) : K.map (MulAut.conj g).toMonoidHom = K := by
   -- Conjugating back by `g⁻¹` gives `g⁻¹ K g ≤ K`, hence `g⁻¹ K g = K`.

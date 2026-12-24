@@ -15,43 +15,48 @@ import TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv
 import TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane
 import TauCeti.Geometry.Lie.UniversalCover.Compact
 import TauCeti.Topology.Algebra.Group.Quotient.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aspherical compact Lie groups
 
 A compact Lie group is a compact manifold without boundary
-(`ContMDiffMul.boundarylessManifold`), so it cannot be weakly contractible unless it is a single
-point (`TauCeti.IsAspherical.subsingleton_of_boundarylessManifold`). Hence a compact Lie group that
-is simply connected and aspherical is trivial
-(`TauCeti.IsAspherical.subsingleton_of_contMDiffMul`).
+({name}`ContMDiffMul.boundarylessManifold`), so it cannot be weakly contractible unless it is a
+single point ({name}`TauCeti.IsAspherical.subsingleton_of_boundarylessManifold`). Hence a compact
+Lie group that is simply connected and aspherical is trivial
+({forward}`TauCeti.IsAspherical.subsingleton_of_contMDiffMul`).
 
-This decides which compact Lie groups are aspherical. Let `G` be a compact Lie group presented as
-a quotient `(A × K) ⧸ Γ`, where `A` is a contractible commutative group, such as a real vector
-space, `K` is a simply connected Lie group whose Lie algebra is perfect and has trivial centre, and
-`Γ` is a discrete normal subgroup with central image in `K`. A compact connected Lie group has such
-a presentation through its universal cover, with `A` the centre of its Lie algebra and `K`
-integrating the derived algebra (Bröcker–tom Dieck, Chapter V, Theorem 8.1). The quotient of `K`
-by the image of `Γ` is compact (`Subgroup.compactSpace_quotient_map_snd`), so `K` is compact
-(`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`), and the higher homotopy groups
-of `G` are those of `K` (`Subgroup.isAspherical_quotient_iff`). So if `G` is aspherical, then so is
-`K`, and `K` is trivial; then `G` is a quotient of the commutative group `A`, hence a compact
-connected commutative Lie group, which is a torus (`TauCeti.nonempty_continuousMulEquiv_pi_circle`).
-Conversely a torus is aspherical. Hence `G` is aspherical exactly when it is isomorphic to a torus
-`(S¹)ʳ` (`Subgroup.isAspherical_iff_exists_continuousMulEquiv_torus`).
+This decides which compact Lie groups are aspherical. Let $`G` be a compact Lie group presented as a
+quotient $`(A \times K) / \Gamma`, where $`A` is a contractible commutative group, such as a real
+vector space, $`K` is a simply connected Lie group whose Lie algebra is perfect and has trivial
+centre, and $`\Gamma` is a discrete normal subgroup with central image in $`K`. A compact connected
+Lie group has such a presentation through its universal cover, with $`A` the centre of its Lie
+algebra and $`K` integrating the derived algebra (Bröcker–tom Dieck, Chapter V, Theorem 8.1). The
+quotient of $`K` by the image of $`\Gamma` is compact
+({name}`Subgroup.compactSpace_quotient_map_snd`), so $`K` is compact
+({name}`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`), and the higher homotopy
+groups of $`G` are those of $`K` ({name}`Subgroup.isAspherical_quotient_iff`). So if $`G` is
+aspherical, then so is $`K`, and $`K` is trivial; then $`G` is a quotient of the commutative group
+$`A`, hence a compact connected commutative Lie group, which is a torus
+({name}`TauCeti.nonempty_continuousMulEquiv_pi_circle`). Conversely a torus is aspherical. Hence
+$`G` is aspherical exactly when it is isomorphic to a torus $`(S^1)^r`
+({forward}`Subgroup.isAspherical_iff_exists_continuousMulEquiv_torus`).
 
 ## Main results
 
-* `TauCeti.IsAspherical.subsingleton_of_contMDiffMul`: a simply connected aspherical compact Lie
-  group is trivial.
-* `Subgroup.isAspherical_iff_exists_continuousMulEquiv_torus`: a compact Lie group presented as
-  `(A × K) ⧸ Γ` as above is aspherical exactly when it is a torus.
+* {forward}`TauCeti.IsAspherical.subsingleton_of_contMDiffMul`: a simply connected aspherical
+  compact Lie group is trivial.
+* {forward}`Subgroup.isAspherical_iff_exists_continuousMulEquiv_torus`: a compact Lie group
+  presented as $`(A \times K) / \Gamma` as above is aspherical exactly when it is a torus.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4 (Example 6.30 and
   Proposition 6.31).
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, Theorem 8.1.
 -/
 
@@ -66,8 +71,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-/-- **A simply connected aspherical compact Lie group is trivial.** A compact Hausdorff group with
-`Cⁿ` multiplication, `n ≥ 1`, modelled with corners on a finite-dimensional real normed space,
+/-- *A simply connected aspherical compact Lie group is trivial.* A compact Hausdorff group with
+$`C^n` multiplication, $`n \ge 1`, modelled with corners on a finite-dimensional real normed space,
 which is simply connected and aspherical has a single element. -/
 theorem IsAspherical.subsingleton_of_contMDiffMul {G : Type w} [TopologicalSpace G] [T2Space G]
     [ChartedSpace H G] [Group G] {n : WithTop ℕ∞} [ContMDiffMul I n G] (hn : 1 ≤ n)
@@ -93,11 +98,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {A : Type*} [CommGroup A] [TopologicalSpace A] [IsTopologicalGroup A] [ContractibleSpace A]
 
 include I in
-/-- **The torus criterion.** Let `G` be a compact Lie group isomorphic to a quotient `(A × K) ⧸ Γ`,
-where `A` is a contractible commutative topological group, `K` is a simply connected Lie group
-whose Lie algebra is perfect and has trivial centre, and `Γ` is a discrete normal subgroup whose
-image in `K` is central. Then `G` is aspherical exactly when it is isomorphic, as a topological
-group, to a torus `(S¹)ʳ`. -/
+/-- *The torus criterion.* Let {lean}`G` be a compact Lie group isomorphic to a quotient
+$`(A \times K) / \Gamma`, where {lean}`A` is a contractible commutative topological group, {lean}`K`
+is a simply connected Lie group whose Lie algebra is perfect and has trivial centre, and {lean}`Γ`
+is a discrete normal subgroup whose image in {lean}`K` is central. Then {lean}`G` is aspherical
+exactly when it is isomorphic, as a topological group, to a torus $`(S^1)^r`. -/
 theorem isAspherical_iff_exists_continuousMulEquiv_torus (Γ : Subgroup (A × K)) [Γ.Normal]
     [DiscreteTopology Γ] (h : LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I' K) 1 = ⊤)
     (hz : LieAlgebra.center ℝ (LeftInvariantDerivation I' K) = ⊥)

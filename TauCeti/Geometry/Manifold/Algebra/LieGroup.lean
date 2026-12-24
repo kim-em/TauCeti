@@ -14,54 +14,62 @@ public import TauCeti.Geometry.Manifold.PullbackGroupoid
 
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie groups covered by local diffeomorphisms
 
-Let `π : G →* G'` be a surjective group homomorphism out of a `C^n` Lie group `G` which is a `C^n`
-local diffeomorphism onto a `C^n` manifold `G'`. Then `G'` is a `C^n` Lie group. Near a pair of
-points of `G'`, multiplication is the image under `π` of the product of two local inverses of `π`,
-which are `C^n`; inversion on `G'` is the descent of inversion on `G`. This covers quotients of Lie
-groups by discrete normal subgroups, such as tori `E ⧸ L` and circles `AddCircle p`. The same holds
-when `π` is only a `C^n` submersion and `G` has a boundaryless model: multiplication and inversion
-of `G'` then descend along the surjective submersions `π × π` and `π`. This covers quotients of Lie
-groups by closed normal subgroups.
+Let $`\pi \colon G \to G'` be a surjective group homomorphism out of a $`C^n` Lie group $`G` which
+is a $`C^n` local diffeomorphism onto a $`C^n` manifold $`G'`. Then $`G'` is a $`C^n` Lie group.
+Near a pair of points of $`G'`, multiplication is the image under $`\pi` of the product of two local
+inverses of $`\pi`, which are $`C^n`; inversion on $`G'` is the descent of inversion on $`G`. This
+covers quotients of Lie groups by discrete normal subgroups, such as tori $`E / L` and circles
+{name}`AddCircle` $`p`. The same holds when $`\pi` is only a $`C^n` submersion and $`G` has a
+boundaryless model: multiplication and inversion of $`G'` then descend along the surjective
+submersions $`\pi \times \pi` and $`\pi`. This covers quotients of Lie groups by closed normal
+subgroups.
 
-The charts of a Lie group can also be pulled back along a locally homeomorphic homomorphism
-from a topological group, giving the source a Lie-group structure over the same model, or
-transported along a `C^n` diffeomorphism of model spaces via `Homeomorph.chartedSpaceComp` (in
-particular, re-modelling any finite-dimensional Lie group over `ℝ` or `ℂ` on
-`EuclideanSpace 𝕜 (Fin d)`).
+The charts of a Lie group can also be pulled back along a locally homeomorphic homomorphism from a
+topological group, giving the source a Lie-group structure over the same model, or transported along
+a $`C^n` diffeomorphism of model spaces via {name}`Homeomorph.chartedSpaceComp` (in particular,
+re-modelling any finite-dimensional Lie group over $`\mathbb{R}` or $`\mathbb{C}` on
+{forward_lean}`EuclideanSpace 𝕜 (Fin d)`).
 
-This file also proves that the integer power maps of a `C^n` Lie group are `C^n`, and packages
-inversion, and its composites `g ↦ a * g ^ (±1)` with left translations, as `C^n`
+This file also proves that the integer power maps of a $`C^n` Lie group are $`C^n`, and packages
+inversion, and its composites $`g \mapsto a \cdot g^{\pm1}` with left translations, as $`C^n`
 diffeomorphisms.
 
 ## Main results
 
-* `IsLocalDiffeomorph.lieGroup`, `IsLocalDiffeomorph.lieAddGroup`: the image of a Lie group under
-  a surjective homomorphism which is a local diffeomorphism is a Lie group.
-* `Manifold.IsSubmersion.lieGroup`, `Manifold.IsSubmersion.lieAddGroup`: the same for a surjective
-  homomorphism which is a submersion, out of a Lie group with boundaryless model.
-* `IsLocalHomeomorph.lieGroup_chartedSpaceComap`,
-  `IsLocalHomeomorph.lieAddGroup_chartedSpaceComap`: Lie-group structures for pulled-back charts.
-* `ContinuousMulEquiv.lieGroup_pullbackChartedSpace` transfers the Lie-group structure
+* {forward}`IsLocalDiffeomorph.lieGroup`, {forward}`IsLocalDiffeomorph.lieAddGroup`: the image of a
+  Lie group under a surjective homomorphism which is a local diffeomorphism is a Lie group.
+* {forward}`Manifold.IsSubmersion.lieGroup`, {forward}`Manifold.IsSubmersion.lieAddGroup`: the same
+  for a surjective homomorphism which is a submersion, out of a Lie group with boundaryless model.
+* {forward}`IsLocalHomeomorph.lieGroup_chartedSpaceComap`,
+  {forward}`IsLocalHomeomorph.lieAddGroup_chartedSpaceComap`: Lie-group structures for pulled-back
+  charts.
+* {forward}`ContinuousMulEquiv.lieGroup_pullbackChartedSpace` transfers the Lie-group structure
   to the charts pulled back along a continuous group isomorphism.
-* `Diffeomorph.lieGroup_chartedSpaceComp`, `Diffeomorph.lieAddGroup_chartedSpaceComp`:
-  transporting a Lie-group structure along a `C^n` diffeomorphism of models.
-* `TauCeti.exists_chartedSpace_euclideanSpace_lieGroup`,
-  `TauCeti.exists_chartedSpace_euclideanSpace_lieAddGroup`: re-modelling a finite-dimensional
-  `C^n` Lie group over `ℝ` or `ℂ` on `EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E))`.
-* `TauCeti.contMDiff_zpow`, `TauCeti.contMDiff_zsmul`: integer powers, and integer multiples, in
-  a Lie group are `C^n`.
-* `TauCeti.Lie.invDiffeomorph`, `TauCeti.Lie.negDiffeomorph`: inversion, and negation, in a Lie
-  group as a `C^n` diffeomorphism.
-* `TauCeti.Lie.mulZPowDiffeomorph`, `TauCeti.Lie.addZSMulDiffeomorph`: the maps `g ↦ a * g ^ e`,
-  and `g ↦ a + e • g`, for `e = ±1`, as `C^n` diffeomorphisms.
+* {forward}`Diffeomorph.lieGroup_chartedSpaceComp`,
+  {forward}`Diffeomorph.lieAddGroup_chartedSpaceComp`: transporting a Lie-group structure along a
+  $`C^n` diffeomorphism of models.
+* {forward}`TauCeti.exists_chartedSpace_euclideanSpace_lieGroup`,
+  {forward}`TauCeti.exists_chartedSpace_euclideanSpace_lieAddGroup`: re-modelling a
+  finite-dimensional $`C^n` Lie group over $`\mathbb{R}` or $`\mathbb{C}` on
+  $`\operatorname{EuclideanSpace}(\Bbbk, \operatorname{Fin}(\operatorname{finrank}_{\Bbbk}(E)))`.
+* {forward}`TauCeti.contMDiff_zpow`, {forward}`TauCeti.contMDiff_zsmul`: integer powers, and integer
+  multiples, in a Lie group are $`C^n`.
+* {forward}`TauCeti.Lie.invDiffeomorph`, {forward}`TauCeti.Lie.negDiffeomorph`: inversion, and
+  negation, in a Lie group as a $`C^n` diffeomorphism.
+* {forward}`TauCeti.Lie.mulZPowDiffeomorph`, {forward}`TauCeti.Lie.addZSMulDiffeomorph`: the maps
+  $`g \mapsto a \cdot g^e`, and $`g \mapsto a + e \cdot g`, for $`e = \pm1`, as $`C^n`
+  diffeomorphisms.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Proposition 4.40 and Theorem 7.7.
 -/
 
@@ -77,10 +85,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [IsManifold I' n G'] [Group G']
 
-/-- If a surjective group homomorphism `π : G →* G'` out of a `C^n` Lie group is a `C^n` local
-diffeomorphism, then `G'` is a `C^n` Lie group. -/
-@[to_additive /-- If a surjective additive group homomorphism `π : G →+ G'` out of a `C^n` additive
-Lie group is a `C^n` local diffeomorphism, then `G'` is a `C^n` additive Lie group. -/]
+/-- If a surjective group homomorphism {lean}`π : G →* G'` out of a $`C^n` Lie group is a $`C^n`
+local diffeomorphism, then {lean}`G'` is a $`C^n` Lie group. -/
+@[to_additive /-- If a surjective additive group homomorphism {lean}`π : G →+ G'` out of a $`C^n`
+additive Lie group is a $`C^n` local diffeomorphism, then {lean}`G'` is a $`C^n` additive Lie group.
+-/]
 theorem IsLocalDiffeomorph.lieGroup (π : G →* G') (hπ : IsLocalDiffeomorph I I' n π)
     (hsurj : Function.Surjective π) : LieGroup I' n G' where
   contMDiff_mul := by
@@ -106,12 +115,12 @@ theorem IsLocalDiffeomorph.lieGroup (π : G →* G') (hπ : IsLocalDiffeomorph I
     rw [← hπ.contMDiff_comp_iff hsurj le_rfl, h]
     exact hπ.contMDiff.comp (contMDiff_inv I n)
 
-/-- If a surjective group homomorphism `π : G →* G'` out of a `C^n` Lie group with boundaryless
-model is a `C^n` submersion, then `G'` is a `C^n` Lie group. Multiplication and inversion of `G'`
-descend along the surjective submersions `π × π` and `π`. -/
-@[to_additive /-- If a surjective additive group homomorphism `π : G →+ G'` out of a `C^n` additive
-Lie group with boundaryless model is a `C^n` submersion, then `G'` is a `C^n` additive Lie
-group. -/]
+/-- If a surjective group homomorphism {lean}`π : G →* G'` out of a $`C^n` Lie group with
+boundaryless model is a $`C^n` submersion, then {lean}`G'` is a $`C^n` Lie group. Multiplication and
+inversion of {lean}`G'` descend along the surjective submersions $`\pi \times \pi` and {lean}`π`. -/
+@[to_additive /-- If a surjective additive group homomorphism {lean}`π : G →+ G'` out of a $`C^n`
+additive Lie group with boundaryless model is a $`C^n` submersion, then {lean}`G'` is a $`C^n`
+additive Lie group. -/]
 theorem Manifold.IsSubmersion.lieGroup [I.Boundaryless] (π : G →* G')
     (hπ : IsSubmersion I I' n π) (hsurj : Function.Surjective π) : LieGroup I' n G' where
   contMDiff_mul := by
@@ -183,12 +192,12 @@ end Pullback
 
 section ModelTransport
 
-/-- Changing the model space of a `C^n` Lie group along a `C^n` diffeomorphism of models
-`Φ : H ≃ₘ^n⟮I, I'⟯ H'` makes `G` a `C^n` Lie group over `I'` for the charts
-`Φ.toHomeomorph.chartedSpaceComp G`. -/
-@[to_additive /-- Changing the model space of a `C^n` additive Lie group along a `C^n`
-diffeomorphism of models `Φ : H ≃ₘ^n⟮I, I'⟯ H'` makes `G` a `C^n` additive Lie group over `I'`
-for the charts `Φ.toHomeomorph.chartedSpaceComp G`. -/]
+/-- Changing the model space of a $`C^n` Lie group along a $`C^n` diffeomorphism of models
+{lean}`Φ : H ≃ₘ^n⟮I, I'⟯ H'` makes {lean}`G` a $`C^n` Lie group over {lean}`I'` for the charts
+{lean}`Φ.toHomeomorph.chartedSpaceComp G`. -/
+@[to_additive /-- Changing the model space of a $`C^n` additive Lie group along a $`C^n`
+diffeomorphism of models {lean}`Φ : H ≃ₘ^n⟮I, I'⟯ H'` makes {lean}`G` a $`C^n` additive Lie group
+over {lean}`I'` for the charts {lean}`Φ.toHomeomorph.chartedSpaceComp G`. -/]
 theorem Diffeomorph.lieGroup_chartedSpaceComp (Φ : H ≃ₘ^n⟮I, I'⟯ H') (G : Type*)
     [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I n G] :
     letI := Φ.toHomeomorph.chartedSpaceComp G
@@ -206,12 +215,13 @@ theorem Diffeomorph.lieGroup_chartedSpaceComp (Φ : H ≃ₘ^n⟮I, I'⟯ H') (G
         (Φ.contMDiff_chartedSpaceComp_iff (I'' := I') (f := fun g : G ↦ g⁻¹)).mpr
           ((contMDiff_inv I n).comp hid) }
 
-/-- Every `C^n` Lie group modelled on a finite-dimensional normed space `E` over `𝕜` (`ℝ` or `ℂ`)
-carries a `C^n` Lie-group structure (for the same topology) modelled on
-`EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E))`. -/
-@[to_additive /-- Every `C^n` additive Lie group modelled on a finite-dimensional normed space `E`
-over `𝕜` (`ℝ` or `ℂ`) carries a `C^n` additive Lie-group structure (for the same topology)
-modelled on `EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E))`. -/]
+/-- Every $`C^n` Lie group modelled on a finite-dimensional normed space {lean}`E` over {lean}`𝕜`
+($`\mathbb{R}` or $`\mathbb{C}`) carries a $`C^n` Lie-group structure (for the same topology)
+modelled on {lean}`EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E))`. -/
+@[to_additive /-- Every $`C^n` additive Lie group modelled on a finite-dimensional normed space
+{lean}`E` over {lean}`𝕜` ($`\mathbb{R}` or $`\mathbb{C}`) carries a $`C^n` additive Lie-group
+structure (for the same topology) modelled on {lean}`EuclideanSpace 𝕜 (Fin (Module.finrank 𝕜 E))`.
+-/]
 theorem TauCeti.exists_chartedSpace_euclideanSpace_lieGroup
     {𝕜 : Type*} [RCLike 𝕜] {n : ℕ∞ω}
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
@@ -233,8 +243,8 @@ end ModelTransport
 
 namespace TauCeti
 
-/-- In a `C^n` Lie group, every integer power map is `C^n`. -/
-@[to_additive /-- In a `C^n` additive Lie group, multiplication by every integer is `C^n`. -/]
+/-- In a $`C^n` Lie group, every integer power map is $`C^n`. -/
+@[to_additive /-- In a $`C^n` additive Lie group, multiplication by every integer is $`C^n`. -/]
 theorem contMDiff_zpow : ∀ k : ℤ, ContMDiff I I n fun a : G ↦ a ^ k
   | (k : ℕ) => by simpa using contMDiff_pow k
   | .negSucc k => by simpa using (contMDiff_pow (k + 1)).inv
@@ -243,7 +253,7 @@ end TauCeti
 
 namespace TauCeti.Lie
 
-/-- Inversion in a `C^n` Lie group as a `C^n` diffeomorphism; it is its own inverse. -/
+/-- Inversion in a $`C^n` Lie group as a $`C^n` diffeomorphism; it is its own inverse. -/
 @[to_additive
   /-- Negation in a `C^n` additive Lie group as a `C^n` diffeomorphism; it is its own inverse. -/]
 def invDiffeomorph (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (G : Type*)
@@ -260,8 +270,8 @@ theorem invDiffeomorph_apply (g : G) : invDiffeomorph I n G g = g⁻¹ :=
 theorem invDiffeomorph_symm : (invDiffeomorph I n G).symm = invDiffeomorph I n G :=
   (rfl)
 
-/-- For `e = ±1`, the map `g ↦ a * g ^ e` of a `C^n` Lie group as a `C^n` diffeomorphism: the
-identity or inversion, followed by left translation by `a`. -/
+/-- For $`e = \pm1`, the map $`g \mapsto a \cdot g^e` of a $`C^n` Lie group as a $`C^n`
+diffeomorphism: the identity or inversion, followed by left translation by {lean}`a`. -/
 @[to_additive
   /-- For `e = ±1`, the map `g ↦ a + e • g` of a `C^n` additive Lie group as a `C^n`
   diffeomorphism: the identity or negation, followed by translation by `a`. -/]

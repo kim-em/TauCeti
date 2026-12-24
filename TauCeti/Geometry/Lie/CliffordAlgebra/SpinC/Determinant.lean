@@ -10,35 +10,39 @@ public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Character
 public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.Geometry.Lie.Adjoint.Conjugation
 public import TauCeti.Geometry.Lie.FundamentalVectorField.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinitesimal determinant of Spinᶜ
 
 The determinant character has weight two on the central circle, whereas half-spinors have
-weight one. Consequently a determinant infinitesimal parameter `a` lifts centrally as `a / 2`.
+weight one. Consequently a determinant infinitesimal parameter $`a` lifts centrally as $`a / 2`.
 We construct this right inverse of the actual determinant differential and the resulting
 splitting into its kernel and the determinant parameter. The exponential of the right inverse
-is the central path `[1, exp(ia/2)]`; it is not a group-theoretic square-root character.
+is the central path $`[1, \exp(ia/2)]`; it is not a group-theoretic square-root character.
 
 The operator-norm derivative of this path in the framed half-spin representation is proved
-in `TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.HalfSpin`.
+in {module -checked}`TauCeti.Geometry.Lie.CliffordAlgebra.SpinC.HalfSpin`.
 
-In the tangent space at the identity, the model space of the group, the derivative at `0` of the
-central circle `t ↦ [1, exp (t i)]` is the linear map `t ↦ ζ_t`
-(`CliffordAlgebra.spinCGroup.realCentralLift`). Read in the model space, the determinant lift of `a`
-is `ζ_(a / 2)`
-(`spinCGroup.leftInvariantDerivationLinearIsometryEquivModelVectorSpace_realDetLieLift`).
+In the tangent space at the identity, the model space of the group, the derivative at $`0` of the
+central circle $`t \mapsto [1, \exp(t i)]` is the linear map $`t \mapsto \zeta_t`
+({forward}`CliffordAlgebra.spinCGroup.realCentralLift`). Read in the model space, the determinant
+lift of $`a` is $`\zeta_{a / 2}`
+({forward (full := CliffordAlgebra.spinCGroup.leftInvariantDerivationLinearIsometryEquivModelVectorSpace_realDetLieLift)}`spinCGroup.leftInvariantDerivationLinearIsometryEquivModelVectorSpace_realDetLieLift`).
 Its values are fixed by the adjoint action
-(`CliffordAlgebra.spinCGroup.adjointContinuousLinearMap_realCentralLift`). On a representation
-on which the central circle acts with weight `k`, the image `ι_* ξ` of a tangent vector `ξ` of the
-circle under the central inclusion `ι z = [1, z]` acts by `k` times `ξ` read as a complex number
-(`CliffordAlgebra.spinCGroup.fundamentalLinearMap_mfderiv_ofCircle`), so the vector `ζ_t` acts
-infinitesimally by `k t i`
-(`CliffordAlgebra.spinCGroup.fundamentalLinearMap_realCentralLift`); on the determinant fiber this
-is `2 t i` (`CliffordAlgebra.spinCGroup.fundamentalLinearMap_realCentralLift_detFiber`). These are
-the vectors in which connection forms on principal `Spinᶜ` bundles are translated when the
-connection on the determinant line changes. No global principal connection is
-constructed here.
+({forward}`CliffordAlgebra.spinCGroup.adjointContinuousLinearMap_realCentralLift`). On a
+representation on which the central circle acts with weight $`k`, the image $`\iota_* \xi` of a
+tangent vector $`\xi` of the circle under the central inclusion $`\iota z = [1, z]` acts by $`k`
+times $`\xi` read as a complex number
+({forward}`CliffordAlgebra.spinCGroup.fundamentalLinearMap_mfderiv_ofCircle`), so the vector
+$`\zeta_t` acts infinitesimally by $`k t i`
+({forward}`CliffordAlgebra.spinCGroup.fundamentalLinearMap_realCentralLift`); on the determinant
+fiber this is $`2 t i`
+({forward}`CliffordAlgebra.spinCGroup.fundamentalLinearMap_realCentralLift_detFiber`). These are the
+vectors in which connection forms on principal $`\operatorname{Spin}^c` bundles are translated when
+the connection on the determinant line changes. No global principal connection is constructed here.
 
 ## References
 
@@ -61,7 +65,7 @@ local notation "IC" => ModelWithCorners.prod 𝓘(ℝ, realSpinLieModel n) (𝓡
 local notation "G" => spinCGroup (realCliffordForm n 0) hQ
 local notation "𝔤" => LeftInvariantDerivation IC G
 
-/-- The actual determinant differential, normalized using `exp(it)` on the target circle,
+/-- The actual determinant differential, normalized using $`\exp(it)` on the target circle,
 is twice the central infinitesimal parameter. -/
 @[simp]
 theorem lieWeight_detContinuousMonoidHom_lieMap_ofCircleContinuousMonoidHom
@@ -75,7 +79,7 @@ theorem lieWeight_detContinuousMonoidHom_lieMap_ofCircleContinuousMonoidHom
       (detContinuousMonoidHom _ hQ) (ofCircleContinuousMonoidHom _ hQ)) X
   simpa using h.symm
 
-/-- The canonical central lift of an infinitesimal determinant parameter. The factor `1/2`
+/-- The canonical central lift of an infinitesimal determinant parameter. The factor $`1/2`
 is forced by the differential of the square character. -/
 def realDetLieLift : ℝ →ₗ[ℝ] 𝔤 :=
   (ContinuousMonoidHom.lieMap (I := 𝓡 1) (I' := IC)
@@ -207,25 +211,26 @@ section CentralLift
 
 attribute [local instance] finrank_real_complex_fact' LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The **central lift** `t ↦ ζ_t` of `Spinᶜ(n)`, the derivative at `0` of the central circle
-`t ↦ [1, exp (t i)]`: the derivative at `0` of `Circle.exp` followed by that at `1` of the central
-inclusion `z ↦ [1, z]`. Its values lie in the Lie algebra read as the tangent space at the identity,
-the model space of `Spinᶜ(n)`, on which the infinitesimal actions of representations
-(`TauCeti.fundamentalLinearMap`) and the local potentials of connection forms are defined. -/
+/-- The *central lift* $`t \mapsto \zeta_t` of $`\operatorname{Spin}^c(n)`, the derivative at $`0`
+of the central circle $`t \mapsto [1, \exp(t i)]`: the derivative at $`0` of {name}`Circle.exp`
+followed by that at $`1` of the central inclusion $`z \mapsto [1, z]`. Its values lie in the Lie
+algebra read as the tangent space at the identity, the model space of $`\operatorname{Spin}^c(n)`,
+on which the infinitesimal actions of representations ({name}`TauCeti.fundamentalLinearMap`) and the
+local potentials of connection forms are defined. -/
 def realCentralLift : ℝ →L[ℝ] realSpinLieModel n × EuclideanSpace ℝ (Fin 1) :=
   (mfderiv (𝓡 1) IC (ofCircle _ hQ) 1).comp (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0)
 
-/-- The central lift `ζ_t` is the derivative at `1` of the central inclusion `z ↦ [1, z]` applied
-to the velocity of `Circle.exp` at `0` at `t`. -/
+/-- The central lift $`\zeta_t` is the derivative at $`1` of the central inclusion
+$`z \mapsto [1, z]` applied to the velocity of {name}`Circle.exp` at $`0` at {lean}`t`. -/
 theorem realCentralLift_apply (t : ℝ) :
     realCentralLift n hQ t =
       mfderiv (𝓡 1) IC (ofCircle _ hQ) 1 (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 t) :=
   (rfl)
 
-/-- **The central lift is the determinant lift read in the model space.** The left-invariant
-derivation `CliffordAlgebra.spinCGroup.realDetLieLift n hQ a`, evaluated at the identity, is the
-central lift `ζ_(a / 2)`. The results about the determinant lift, such as its exponential and its
-`Ad`-invariance, thus apply to the central lift. -/
+/-- *The central lift is the determinant lift read in the model space.* The left-invariant
+derivation {lean}`CliffordAlgebra.spinCGroup.realDetLieLift n hQ a`, evaluated at the identity, is
+the central lift $`\zeta_{a / 2}`. The results about the determinant lift, such as its exponential
+and its {name}`TauCeti.Lie.Ad`-invariance, thus apply to the central lift. -/
 @[simp high]
 theorem leftInvariantDerivationLinearIsometryEquivModelVectorSpace_realDetLieLift (a : ℝ) :
     leftInvariantDerivationLinearIsometryEquivModelVectorSpace (I := IC)
@@ -236,8 +241,8 @@ theorem leftInvariantDerivationLinearIsometryEquivModelVectorSpace_realDetLieLif
     ContinuousMonoidHom.coe_toContMDiffMonoidMorphism,
     coe_ofCircleContinuousMonoidHom, realCentralLift_apply]
 
-/-- **The central lift is fixed by the adjoint action**, since the central circle commutes with
-every element of `Spinᶜ(n)`. -/
+/-- *The central lift is fixed by the adjoint action*, since the central circle commutes with
+every element of $`\operatorname{Spin}^c(n)`. -/
 @[simp]
 theorem adjointContinuousLinearMap_realCentralLift (g : G) (t : ℝ) :
     Lie.adjointContinuousLinearMap (I := IC) g (realCentralLift n hQ t) =
@@ -254,11 +259,12 @@ theorem adjointContinuousLinearMap_realCentralLift (g : G) (t : ℝ) :
   exact (congrArg (Lie.adjointContinuousLinearMap (I := IC) g) hX.symm).trans
     (((Lie.tangentAd_apply (I := IC) g _).symm.trans h.symm).trans hX)
 
-/-- **The central circle acts with the weight of a representation.** If the central circle acts
-on a complex representation `V` of `Spinᶜ(n)` with weight `k`, `[1, z] • v = z ^ k • v`, then the
-image `ι_* ξ` of a tangent vector `ξ` of the circle under the differential of the central
-inclusion `ι z = [1, z]` acts infinitesimally by multiplication by `k` times the complex number
-`ξ` represents, its image under the differential of `Circle → ℂ` at `1`. -/
+/-- *The central circle acts with the weight of a representation.* If the central circle acts on a
+complex representation {lean}`V` of $`\operatorname{Spin}^c(n)` with weight {lean}`k`,
+$`[1, z] \cdot v = z^k \cdot v`, then the image $`\iota_* \xi` of a tangent vector {lean}`ξ` of the
+circle under the differential of the central inclusion $`\iota z = [1, z]` acts infinitesimally by
+multiplication by {lean}`k` times the complex number {lean}`ξ` represents, its image under the
+differential of {lean}`Circle → ℂ` at $`1`. -/
 theorem fundamentalLinearMap_mfderiv_ofCircle {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] [DistribMulAction G V]
     [SMulCommClass G ℝ V] [ContMDiffSMul IC 𝓘(ℝ, V) 1 G V] (k : ℤ)
@@ -295,10 +301,10 @@ theorem fundamentalLinearMap_mfderiv_ofCircle {V : Type*} [NormedAddCommGroup V]
     _root_.smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul,
     ContinuousLinearMap.smulRight_apply]
 
-/-- **The central lift acts with the weight of a representation.** If the central circle acts on
-a complex representation `V` of `Spinᶜ(n)` with weight `k`, `[1, z] • v = z ^ k • v`, then `ζ_t`
-acts infinitesimally by multiplication by `k t i`. Half-spinors have weight one and the
-determinant line has weight two. -/
+/-- *The central lift acts with the weight of a representation.* If the central circle acts on a
+complex representation {lean}`V` of $`\operatorname{Spin}^c(n)` with weight {lean}`k`,
+$`[1, z] \cdot v = z^k \cdot v`, then $`\zeta_t` acts infinitesimally by multiplication by $`k t i`.
+Half-spinors have weight one and the determinant line has weight two. -/
 theorem fundamentalLinearMap_realCentralLift {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [NormedSpace ℂ V] [IsScalarTower ℝ ℂ V] [DistribMulAction G V]
     [SMulCommClass G ℝ V] [ContMDiffSMul IC 𝓘(ℝ, V) 1 G V] (k : ℤ)
@@ -310,8 +316,8 @@ theorem fundamentalLinearMap_realCentralLift {V : Type*} [NormedAddCommGroup V]
   refine (fundamentalLinearMap_mfderiv_ofCircle n hQ k hk _ v).trans ?_
   rw [mvfderiv_coe_mfderiv_circleExp_apply, mul_assoc]
 
-/-- **The central lift acts on the determinant line by `2 t i`**: the determinant character has
-weight two on the central circle, `det [1, z] = z²`. -/
+/-- *The central lift acts on the determinant line by $`2 t i`*: the determinant character has
+weight two on the central circle, $`\det [1, z] = z^2`. -/
 @[simp]
 theorem fundamentalLinearMap_realCentralLift_detFiber (t : ℝ) (w : DetFiber n hQ) :
     fundamentalLinearMap IC G (DetFiber n hQ) (realCentralLift n hQ t) w =

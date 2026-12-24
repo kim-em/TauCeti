@@ -15,76 +15,88 @@ import TauCeti.Geometry.Lie.Perfect
 import TauCeti.Geometry.Lie.Subgroup.Center
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.MeasureTheory.Group.RealCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl's theorem on compact semisimple Lie groups
 
-**Weyl's theorem**: the universal covering group of a compact Lie group `G` whose Lie algebra has
-trivial centre, which for compact `G` means that its Lie algebra is semisimple, is compact, and
-the fundamental group of `G` is finite.
+*Weyl's theorem*: the universal covering group of a compact Lie group $`G` whose Lie algebra has
+trivial centre, which for compact $`G` means that its Lie algebra is semisimple, is compact, and
+the fundamental group of $`G` is finite.
 
-The theorem is proved in a local form. Let `G` be a connected finite-dimensional real Lie group
-with perfect Lie algebra, `⁅𝔤, 𝔤⁆ = 𝔤`, and `f : G →* K` a homomorphism to a compact group which
-is a local homeomorphism, such as a covering homomorphism. Then `G` is compact and the kernel of
-`f` is finite. Indeed the kernel is a discrete central subgroup of `G` with compact quotient, and
-`G` has no nonzero continuous homomorphism to `ℝ` because its Lie algebra is perfect
-(`MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top_real`); a connected locally compact
-group without nonzero real characters that is a central extension of a compact group by a discrete
-group is compact, with finite kernel
-(`MonoidHom.compactSpace_of_isLocalHomeomorph_of_forall_continuous_eq_one`).
+The theorem is proved in a local form. Let $`G` be a connected finite-dimensional real Lie group
+with perfect Lie algebra, $`[\mathfrak{g}, \mathfrak{g}] = \mathfrak{g}`, and $`f \colon G \to K` a
+homomorphism to a compact group which is a local homeomorphism, such as a covering homomorphism.
+Then $`G` is compact and the kernel of $`f` is finite. Indeed the kernel is a discrete central
+subgroup of $`G` with compact quotient, and $`G` has no nonzero continuous homomorphism to
+$`\mathbb{R}` because its Lie algebra is perfect
+({name}`MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top_real`); a connected locally
+compact group without nonzero real characters that is a central extension of a compact group by a
+discrete group is compact, with finite kernel
+({name}`MonoidHom.compactSpace_of_isLocalHomeomorph_of_forall_continuous_eq_one`).
 
-For the universal covering group `UniversalCover (1 : G)` of a compact Lie group `G`, the
-covering projection is such a homomorphism, and the Lie algebra of the cover is that of `G`
-(`TauCeti.UniversalCover.lieEquivProjHom`). The Lie algebra of a compact Lie group is perfect
-exactly when its centre is trivial (`TauCeti.Lie.derivedSeries_one_eq_top_iff_center_eq_bot`). A
-compact universal cover has finite fundamental group
-(`TauCeti.UniversalCover.finite_fundamentalGroup_of_compactSpace`).
+For the universal covering group $`\operatorname{UniversalCover}(1 : G)` of a compact Lie group
+$`G`, the covering projection is such a homomorphism, and the Lie algebra of the cover is that of
+$`G` ({name}`TauCeti.UniversalCover.lieEquivProjHom`). The Lie algebra of a compact Lie group is
+perfect exactly when its centre is trivial
+({name}`TauCeti.Lie.derivedSeries_one_eq_top_iff_center_eq_bot`). A compact universal cover has
+finite fundamental group ({name}`TauCeti.UniversalCover.finite_fundamentalGroup_of_compactSpace`).
 
 The circle shows that the hypothesis on the centre is needed: its Lie algebra is abelian, its
-universal cover `ℝ` is not compact, and its fundamental group `ℤ` is infinite.
+universal cover $`\mathbb{R}` is not compact, and its fundamental group $`\mathbb{Z}` is infinite.
 
-The same argument shows that a central subgroup with compact quotient forces compactness. Let `K`
-be a connected Lie group whose Lie algebra is perfect and has trivial centre, and `Δ` a central
-subgroup of `K` with `K ⧸ Δ` compact. The centre of `K` is discrete because its Lie algebra has
-trivial centre (`TauCeti.Lie.discreteTopology_center_of_center_eq_bot`), so `Δ` is a discrete
-central subgroup with compact quotient, and `K` is compact
-(`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`). Its centre is then finite, and
-so is `Δ` (`Subgroup.finite_of_le_center_of_derivedSeries_one_eq_top`). `K = ℝ`, whose Lie algebra
-is abelian, with `Δ = ℤ` shows that the hypothesis on the Lie algebra is needed, and
-`K = SL₂(ℝ)`, whose Lie algebra is simple, with `Δ` a cocompact lattice, which is not central,
-shows that the centrality of `Δ` is needed.
+The same argument shows that a central subgroup with compact quotient forces compactness. Let $`K`
+be a connected Lie group whose Lie algebra is perfect and has trivial centre, and $`\Delta` a
+central subgroup of $`K` with $`K / \Delta` compact. The centre of $`K` is discrete because its Lie
+algebra has trivial centre ({name}`TauCeti.Lie.discreteTopology_center_of_center_eq_bot`), so
+$`\Delta` is a discrete central subgroup with compact quotient, and $`K` is compact
+({forward}`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`). Its centre is then
+finite, and so is $`\Delta` ({forward}`Subgroup.finite_of_le_center_of_derivedSeries_one_eq_top`).
+$`K = \mathbb{R}`, whose Lie algebra is abelian, with $`\Delta = \mathbb{Z}` shows that the
+hypothesis on the Lie algebra is needed, and $`K = \operatorname{SL}_2(\mathbb{R})`, whose Lie
+algebra is simple, with $`\Delta` a cocompact lattice, which is not central, shows that the
+centrality of $`\Delta` is needed.
 
-This applies to the semisimple factor of a compact quotient of a product. Let `A` be a group and
-`Γ` a subgroup of `A × K` whose image `Δ` in `K` is central. If `(A × K) ⧸ Γ` is compact, then so is
-`K ⧸ Δ`, as its image under the second projection (`Subgroup.compactSpace_quotient_map_snd`), so
-`K` is compact and `Δ` is finite. If moreover `Γ` is discrete, the part `Λ = {a | (a, 1) ∈ Γ}` of
-`Γ` in `A` is a full lattice when `A` is a real vector space
-(`Subgroup.isZLattice_toAddSubgroup'_comap_inl`), and the covering `(A ⧸ Λ) × K → (A × K) ⧸ Γ`
-(`Subgroup.isCoveringMap_prodQuotientMap`) has finite fibres
-(`Subgroup.finite_prodQuotientMap_preimage`). For a compact connected Lie group
-`G = (ℝʳ × K) ⧸ Γ`, presented through its universal cover with `K` integrating the derived algebra
-`[𝔤, 𝔤]`, this is the compactness of `K`.
+This applies to the semisimple factor of a compact quotient of a product. Let $`A` be a group and
+$`\Gamma` a subgroup of $`A \times K` whose image $`\Delta` in $`K` is central. If
+$`(A \times K) / \Gamma` is compact, then so is $`K / \Delta`, as its image under the second
+projection
+({name (scope := "TauCeti.Topology.Algebra.Group.Quotient.Prod")}`Subgroup.compactSpace_quotient_map_snd`),
+so $`K` is compact and $`\Delta` is finite. If moreover $`\Gamma` is discrete, the part
+$`\Lambda = \{a \mid (a, 1) \in \Gamma\}` of $`\Gamma` in $`A` is a full lattice when $`A` is a real
+vector space
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Prod.Quotient")}`Subgroup.isZLattice_toAddSubgroup'_comap_inl`),
+and the covering $`(A / \Lambda) \times K \to (A \times K) / \Gamma`
+({name (scope := "TauCeti.Topology.Algebra.Group.Quotient.Prod")}`Subgroup.isCoveringMap_prodQuotientMap`)
+has finite fibres
+({name (scope := "TauCeti.GroupTheory.QuotientGroup.Prod")}`Subgroup.finite_prodQuotientMap_preimage`).
+For a compact connected Lie group $`G = (\mathbb{R}^r \times K) / \Gamma`, presented through its
+universal cover with $`K` integrating the derived algebra $`[\mathfrak{g}, \mathfrak{g}]`, this is
+the compactness of $`K`.
 
 ## Main results
 
-* `MonoidHom.compactSpace_of_isLocalHomeomorph_of_derivedSeries_one_eq_top`,
-  `MonoidHom.finite_ker_of_isLocalHomeomorph_of_derivedSeries_one_eq_top`: a connected Lie group
-  with perfect Lie algebra that is locally homeomorphic to a compact group by a homomorphism is
-  compact, and the homomorphism has finite kernel.
-* `TauCeti.UniversalCover.compactSpace_of_center_eq_bot`: **Weyl's theorem**, the universal
+* {forward}`MonoidHom.compactSpace_of_isLocalHomeomorph_of_derivedSeries_one_eq_top`,
+  {forward}`MonoidHom.finite_ker_of_isLocalHomeomorph_of_derivedSeries_one_eq_top`: a connected Lie
+  group with perfect Lie algebra that is locally homeomorphic to a compact group by a homomorphism
+  is compact, and the homomorphism has finite kernel.
+* {forward}`TauCeti.UniversalCover.compactSpace_of_center_eq_bot`: *Weyl's theorem*, the universal
   covering group of a compact Lie group whose Lie algebra has trivial centre is compact.
-* `TauCeti.Lie.finite_fundamentalGroup_of_center_eq_bot`: such a group has finite fundamental
-  group.
-* `Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`: a connected Lie group `K` with
-  perfect and centreless Lie algebra is compact when it has a central subgroup `Δ` with compact
-  quotient `K ⧸ Δ`.
-* `Subgroup.finite_of_le_center_of_derivedSeries_one_eq_top`: such a subgroup `Δ` is finite.
+* {forward}`TauCeti.Lie.finite_fundamentalGroup_of_center_eq_bot`: such a group has finite
+  fundamental group.
+* {forward}`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`: a connected Lie group
+  $`K` with perfect and centreless Lie algebra is compact when it has a central subgroup $`\Delta`
+  with compact quotient $`K / \Delta`.
+* {forward}`Subgroup.finite_of_le_center_of_derivedSeries_one_eq_top`: such a subgroup $`\Delta` is
+  finite.
 
 ## References
 
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V.
-* J. Hilgert, K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer, 2012, Chapter 12.
+* J. Hilgert, K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer, 2012, Chapter 12.
 -/
 
 public section
@@ -100,9 +112,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ConnectedSpace G]
   {K : Type*} [Group K] [TopologicalSpace K] [SeparatelyContinuousMul K] [CompactSpace K]
 
-/-- **A connected Lie group with perfect Lie algebra, locally isomorphic to a compact group, maps
-to it with finite kernel.** If `f : G →* K` is a local homeomorphism, `K` is compact, and the Lie
-algebra of `G` is perfect, then the kernel of `f` is finite. -/
+/-- *A connected Lie group with perfect Lie algebra, locally isomorphic to a compact group, maps to
+it with finite kernel.* If {lean}`f : G →* K` is a local homeomorphism, {lean}`K` is compact, and
+the Lie algebra of {lean}`G` is perfect, then the kernel of {lean}`f` is finite. -/
 theorem finite_ker_of_isLocalHomeomorph_of_derivedSeries_one_eq_top (f : G →* K)
     (hf : IsLocalHomeomorph f) (h : derivedSeries ℝ (LeftInvariantDerivation I G) 1 = ⊤) :
     Finite f.ker :=
@@ -112,9 +124,9 @@ theorem finite_ker_of_isLocalHomeomorph_of_derivedSeries_one_eq_top (f : G →* 
   f.finite_ker_of_isLocalHomeomorph_of_forall_continuous_eq_one hf fun F hF ↦
     F.eq_one_of_continuous_of_derivedSeries_one_eq_top_real hF h
 
-/-- **A connected Lie group with perfect Lie algebra that is locally isomorphic to a compact group
-is compact.** If `f : G →* K` is a local homeomorphism, `K` is compact, and the Lie algebra of `G`
-is perfect, then `G` is compact. -/
+/-- *A connected Lie group with perfect Lie algebra that is locally isomorphic to a compact group is
+compact.* If {lean}`f : G →* K` is a local homeomorphism, {lean}`K` is compact, and the Lie algebra
+of {lean}`G` is perfect, then {lean}`G` is compact. -/
 theorem compactSpace_of_isLocalHomeomorph_of_derivedSeries_one_eq_top (f : G →* K)
     (hf : IsLocalHomeomorph f) (h : derivedSeries ℝ (LeftInvariantDerivation I G) 1 = ⊤) :
     CompactSpace G :=
@@ -134,7 +146,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace G]
 
 /-- The Lie algebra of the universal covering group of a compact Lie group whose Lie algebra has
-trivial centre is perfect: it is the Lie algebra of `G`. -/
+trivial centre is perfect: it is the Lie algebra of {lean}`G`. -/
 private theorem derivedSeries_one_eq_top_of_center_eq_bot [IsTopologicalGroup G]
     [LocallyPathConnectedSpace G] [SemilocallySimplyConnectedSpace G]
     (h : center ℝ (LeftInvariantDerivation I G) = ⊥) :
@@ -142,8 +154,8 @@ private theorem derivedSeries_one_eq_top_of_center_eq_bot [IsTopologicalGroup G]
   (lieEquivProjHom I G).symm.toLieHom.derivedSeries_eq_top_of_surjective
     (lieEquivProjHom I G).symm.surjective (Lie.derivedSeries_one_eq_top_iff_center_eq_bot.mpr h)
 
-/-- **Weyl's theorem.** The universal covering group of a compact Lie group whose Lie algebra has
-trivial centre, for instance one with semisimple Lie algebra (`LieAlgebra.center_eq_bot`), is
+/-- *Weyl's theorem.* The universal covering group of a compact Lie group whose Lie algebra has
+trivial centre, for instance one with semisimple Lie algebra ({name}`LieAlgebra.center_eq_bot`), is
 compact. -/
 theorem compactSpace_of_center_eq_bot (h : center ℝ (LeftInvariantDerivation I G) = ⊥) :
     CompactSpace (UniversalCover (1 : G)) :=
@@ -163,8 +175,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [CompactSpace G]
 
-/-- **A compact Lie group whose Lie algebra has trivial centre has finite fundamental group**, for
-instance one with semisimple Lie algebra (`LieAlgebra.center_eq_bot`). -/
+/-- *A compact Lie group whose Lie algebra has trivial centre has finite fundamental group*, for
+instance one with semisimple Lie algebra ({name}`LieAlgebra.center_eq_bot`). -/
 theorem finite_fundamentalGroup_of_center_eq_bot
     (h : center ℝ (LeftInvariantDerivation I G) = ⊥) : Finite (FundamentalGroup G 1) :=
   have : T2Space G := I.t2Space_of_lieGroup ∞
@@ -182,9 +194,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {K : Type*} [TopologicalSpace K] [ChartedSpace H K] [Group K] [LieGroup I ∞ K] [ConnectedSpace K]
 
-/-- **A Lie group with a cocompact central subgroup is compact.** Let `K` be a connected Lie group
-whose Lie algebra is perfect and has trivial centre, for instance one with semisimple Lie algebra,
-and let `Δ` be a central subgroup of `K`. If `K ⧸ Δ` is compact, then `K` is compact. -/
+/-- *A Lie group with a cocompact central subgroup is compact.* Let {lean}`K` be a connected Lie
+group whose Lie algebra is perfect and has trivial centre, for instance one with semisimple Lie
+algebra, and let {lean}`Δ` be a central subgroup of {lean}`K`. If $`K / \Delta` is compact, then
+{lean}`K` is compact. -/
 theorem compactSpace_of_le_center_of_derivedSeries_one_eq_top (Δ : Subgroup K)
     [CompactSpace (K ⧸ Δ)]
     (h : LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I K) 1 = ⊤)
@@ -200,9 +213,10 @@ theorem compactSpace_of_le_center_of_derivedSeries_one_eq_top (Δ : Subgroup K)
   exact Δ.compactSpace_of_forall_continuous_eq_one hΔ fun F hF ↦
     F.eq_one_of_continuous_of_derivedSeries_one_eq_top_real hF h
 
-/-- **A cocompact central subgroup of such a Lie group is finite.** Under the hypotheses of
-`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`, the central subgroup `Δ` is
-finite: `K` is compact and its Lie algebra has trivial centre, so its centre is finite. -/
+/-- *A cocompact central subgroup of such a Lie group is finite.* Under the hypotheses of
+{name}`Subgroup.compactSpace_of_le_center_of_derivedSeries_one_eq_top`, the central subgroup
+{lean}`Δ` is finite: {lean}`K` is compact and its Lie algebra has trivial centre, so its centre is
+finite. -/
 theorem finite_of_le_center_of_derivedSeries_one_eq_top (Δ : Subgroup K) [CompactSpace (K ⧸ Δ)]
     (h : LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I K) 1 = ⊤)
     (hz : LieAlgebra.center ℝ (LeftInvariantDerivation I K) = ⊥)

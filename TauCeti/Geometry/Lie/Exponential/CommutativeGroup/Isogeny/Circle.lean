@@ -10,34 +10,39 @@ public import TauCeti.Geometry.Lie.Subgroup.Kernel
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power maps of the circle: period lattices
 
-For a natural number `n`, the power map `z ↦ zⁿ` of the circle is the continuous homomorphism
-`ContinuousMonoidHom.id Circle ^ n`. For `n ≠ 0` it is an isogeny of the circle onto itself, and
-this file computes how it acts on the period lattice of the circle as a compact connected
-commutative Lie group.
+For a natural number $`n`, the power map $`z \mapsto z^n` of the circle is the continuous
+homomorphism {forward_lean}`ContinuousMonoidHom.id Circle ^ n`. For $`n \ne 0` it is an isogeny of
+the circle onto itself, and this file computes how it acts on the period lattice of the circle as a
+compact connected commutative Lie group.
 
-The kernel of the power map is the group of `n`-th roots of unity, of order `n`
-(`TauCeti.natCard_powMonoidHom_ker`), so by the general index formula for isogenies
-(`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`) the Lie map of `z ↦ zⁿ` carries the
-period lattice `Λ_ℤ = (2π)⁻¹ ker(exp)` of the source onto a sublattice of index `n` in that of the
-target (`TauCeti.relIndex_map_lieMap_id_circle_pow_periodLattice`). On the dual side, a character
-of the circle factors through `z ↦ zⁿ` exactly when its exponent is divisible by `n`
-(`ContinuousMonoidHom.exists_eq_comp_id_pow_iff`).
+The kernel of the power map is the group of $`n`-th roots of unity, of order $`n`
+({name}`TauCeti.natCard_powMonoidHom_ker`), so by the general index formula for isogenies
+({name}`ContinuousMonoidHom.relIndex_map_lieMap_periodLattice`) the Lie map of $`z \mapsto z^n`
+carries the period lattice $`\Lambda_{\mathbb{Z}} = (2\pi)^{-1} \ker(\exp)` of the source onto a
+sublattice of index $`n` in that of the target
+({forward}`TauCeti.relIndex_map_lieMap_id_circle_pow_periodLattice`). On the dual side, a character
+of the circle factors through $`z \mapsto z^n` exactly when its exponent is divisible by $`n`
+({name (scope := "TauCeti.Analysis.Fourier.AddCircle")}`ContinuousMonoidHom.exists_eq_comp_id_pow_iff`).
 
-The case `n = 2` is the restriction of the double cover `SU(2) → SO(3)` to the maximal tori, read
-in circle coordinates in `TauCeti.RepresentationTheory.SU2.RotationTorus`.
+The case $`n = 2` is the restriction of the double cover
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)` to the maximal tori, read in circle coordinates in
+{module -checked}`TauCeti.RepresentationTheory.SU2.RotationTorus`.
 
 ## Main results
 
-* `TauCeti.relIndex_map_lieMap_id_circle_pow_periodLattice`: the image of the period lattice under
-  the Lie map of `z ↦ zⁿ` has index `n`.
+* {forward}`TauCeti.relIndex_map_lieMap_id_circle_pow_periodLattice`: the image of the period
+  lattice under the Lie map of $`z \mapsto z^n` has index $`n`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map) and Chapter II, § 8 (Characters of tori).
 -/
 
@@ -49,9 +54,9 @@ namespace TauCeti
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- **The period lattices of a power map of the circle.** For `n > 0`, the Lie map of the power
-map `z ↦ zⁿ` carries the period lattice `Λ_ℤ = (2π)⁻¹ ker(exp)` of the circle onto a sublattice of
-index `n` in the period lattice of the circle. -/
+/-- *The period lattices of a power map of the circle.* For $`n > 0`, the Lie map of the power map
+$`z \mapsto z^n` carries the period lattice $`\Lambda_{\mathbb{Z}} = (2\pi)^{-1} \ker(\exp)` of the
+circle onto a sublattice of index {lean}`n` in the period lattice of the circle. -/
 theorem relIndex_map_lieMap_id_circle_pow_periodLattice (n : ℕ) [NeZero n] :
     ((periodLattice (𝓡 1) Circle).map
         ((ContinuousMonoidHom.id Circle ^ n).lieMap (I := 𝓡 1)

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 public import TauCeti.Geometry.Lie.Subgroup.TranslatedChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally flat subgroup inclusions
 
 For a topological group, an identity-neighbourhood slice chart for a subgroup gives a locally flat
-subtype inclusion.  The result records the standard `univ × {0}` slice for the subgroup carrier,
-providing the local-flatness interface for geometric subgroup constructions.
+subtype inclusion. The result records the standard $`\operatorname{univ} \times \{0\}` slice for the
+subgroup carrier, providing the local-flatness interface for geometric subgroup constructions.
 
 ## Main result
 
-* `Subgroup.isLocallyFlat_subtypeVal_of_isSliceChart`: an identity slice chart implies local
-  flatness of the subgroup subtype inclusion.
+* {forward}`Subgroup.isLocallyFlat_subtypeVal_of_isSliceChart`: an identity slice chart implies
+  local flatness of the subgroup subtype inclusion.
 -/
 
 public section
@@ -33,7 +36,7 @@ variable {G F F' : Type*} [Group G] [TopologicalSpace G] [ContinuousConstSMul G 
 /-- An identity slice chart for a subgroup makes its subtype inclusion locally flat.
 
 The hypothesis is an ambient chart around the identity that identifies the subgroup carrier with
-the standard slice `univ × {0}`. -/
+the standard slice $`\operatorname{univ} \times \{0\}`. -/
 theorem isLocallyFlat_subtypeVal_of_isSliceChart (K : Subgroup G)
     (φ : OpenPartialHomeomorph G (F × F'))
     (hφ : TauCeti.IsSliceChart φ ((univ : Set F) ×ˢ ({0} : Set F')) (K : Set G))

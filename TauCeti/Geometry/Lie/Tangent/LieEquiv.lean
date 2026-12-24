@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.VectorField.LieBracket
 public import TauCeti.Geometry.Lie.Interior
 public import TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie equivalence between derivations and the identity tangent space
@@ -15,19 +18,22 @@ public import TauCeti.Geometry.Lie.Tangent.LeftInvariantDerivation
 For a finite-dimensional smooth real Lie group whose identity is an interior point, the canonical
 linear equivalence between left-invariant derivations and the tangent space at the identity is an
 equivalence of Lie algebras. This supplies the bracket-compatible dictionary needed to transport the
-tangent adjoint action to Mathlib's Lie algebra `LeftInvariantDerivation I G`.
+tangent adjoint action to Mathlib's Lie algebra {name}`LeftInvariantDerivation` for the model with
+corners $`I` and the Lie group $`G`.
 
 ## Main results
 
-* `tangentToLeftInvariantDerivation_lie`: the invariant derivation construction preserves brackets.
-* `leftInvariantDerivationLieEquivGroupLieAlgebra`: the canonical derivation–tangent Lie
+* {forward}`tangentToLeftInvariantDerivation_lie`: the invariant derivation construction preserves
+  brackets.
+* {forward}`leftInvariantDerivationLieEquivGroupLieAlgebra`: the canonical derivation–tangent Lie
   equivalence.
-* `leftInvariantDerivationLinearIsometryEquivModelVectorSpace_apply_eq_lieEquiv_apply`: the
+* {forward}`leftInvariantDerivationLinearIsometryEquivModelVectorSpace_apply_eq_lieEquiv_apply`: the
   isometric and Lie equivalences agree after viewing the tangent Lie algebra as the model space.
 
 ## References
 
-* `Mathlib/Geometry/Manifold/GroupLieAlgebra.lean`, whose compatibility TODO this file discharges.
+* {module}`Mathlib.Geometry.Manifold.GroupLieAlgebra`, whose compatibility TODO this file
+  discharges.
 -/
 
 public section

@@ -7,24 +7,26 @@ module
 
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Differential
 
+set_option doc.verso true
+
 /-!
 # The compact real Spin projection is a local diffeomorphism
 
-The smooth projection between the native Spin and special-orthogonal units ranges has an
-invertible Lie differential. In quadratic-Clifford and skew-matrix coordinates this is precisely
-the bivector equivalence, including its factor of two. Consequently the projection is a smooth
-local diffeomorphism at every point. Mathlib's `IsLocalDiffeomorphAt.localInverse` then supplies
+The smooth projection between the native Spin and special-orthogonal units ranges has an invertible
+Lie differential. In quadratic-Clifford and skew-matrix coordinates this is precisely the bivector
+equivalence, including its factor of two. Consequently the projection is a smooth local
+diffeomorphism at every point. Mathlib's {name}`IsLocalDiffeomorphAt.localInverse` then supplies
 smooth local sections through each chosen point of the Spin range.
 
 The Lie-algebra equivalence and its inverse use the same closed-subgroup smooth structures as
 the smooth projection. On the matrix side the topology is the operator-induced topology,
-selected explicitly by `Matrix.linftyOpTopologicalSpace`, not the default Pi topology.
+selected explicitly by {name}`Matrix.linftyOpTopologicalSpace`, not the default Pi topology.
 These statements also hold in dimensions zero and one; dimension zero concerns the native
 trivial Spin group, not the separate geometric two-element group.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Section 2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Section 2.
 -/
 
 public section

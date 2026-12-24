@@ -9,28 +9,33 @@ public import TauCeti.Geometry.Lie.AutomaticSmoothness
 public import TauCeti.Geometry.Lie.Functor
 public import TauCeti.Geometry.Manifold.Instances.UniversalCover
 public import TauCeti.AlgebraicTopology.UniversalCover.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lie algebra of the universal covering group
 
-Let `G` be a finite-dimensional real Lie group that is locally path-connected and semilocally simply
-connected. Its universal cover `UniversalCover (1 : G)` is a Lie group, and the covering
-homomorphism `UniversalCover.projHom` is a smooth local diffeomorphism. Its differential at the
-identity is therefore a linear isomorphism, so the Lie functor sends the covering homomorphism to a
-Lie-algebra isomorphism: the universal covering group and `G` have the same Lie algebra.
+Let $`G` be a finite-dimensional real Lie group that is locally path-connected and semilocally
+simply connected. Its universal cover {name (full := TauCeti.UniversalCover)}`UniversalCover` based
+at $`1 \in G` is a Lie group, and the covering homomorphism
+{name (full := TauCeti.UniversalCover.projHom)}`UniversalCover.projHom` is a smooth local
+diffeomorphism. Its differential at the identity is therefore a linear isomorphism, so the Lie
+functor sends the covering homomorphism to a Lie-algebra isomorphism: the universal covering group
+and $`G` have the same Lie algebra.
 
 ## Main results
 
-* `TauCeti.UniversalCover.isLocalDiffeomorphAt_projHom_one`: the universal covering projection is a
-  local diffeomorphism at the identity.
-* `TauCeti.UniversalCover.lieEquivProjHom`: the Lie-algebra equivalence induced by the universal
-  covering projection.
-* `TauCeti.UniversalCover.lieMap_projHom_bijective`: the Lie map of the covering homomorphism is
-  bijective.
+* {forward}`TauCeti.UniversalCover.isLocalDiffeomorphAt_projHom_one`: the universal covering
+  projection is a local diffeomorphism at the identity.
+* {forward}`TauCeti.UniversalCover.lieEquivProjHom`: the Lie-algebra equivalence induced by the
+  universal covering projection.
+* {forward}`TauCeti.UniversalCover.lieMap_projHom_bijective`: the Lie map of the covering
+  homomorphism is bijective.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 7, "Covering Groups", and Chapter 8, "Induced Lie
   Algebra Homomorphisms".
 -/

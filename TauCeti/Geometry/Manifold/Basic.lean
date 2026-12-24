@@ -7,17 +7,21 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 
+set_option doc.verso true
+
 /-!
 # Compact and closed manifold predicates
 
 This file packages the dimension-independent topological hypotheses used by manifold constructions.
-The chart structure is supplied by a `ChartedSpace` instance over the Euclidean half-space
-(boundary allowed) or the Euclidean space (boundaryless) model. Every charted space is a
-topological manifold (Mathlib's instance `IsManifold I 0 M`). The predicates retain this condition
-to record the chosen model and atlas, while their `iff` lemmas characterize them by the remaining
-conditions: `T2Space`, `SecondCountableTopology`, `CompactSpace`, and `ConnectedSpace`. The file
-also provides the standard surface and three-manifold specializations used by geometric-topology
-APIs.
+The chart structure is supplied by a {name}`ChartedSpace` instance over the Euclidean half-space
+(boundary allowed) or the Euclidean space (boundaryless) model. Every charted space is a topological
+manifold (Mathlib's instance {name}`IsManifold` with model $`I`, smoothness $`0` and space $`M`).
+The predicates retain this condition to record the chosen model and atlas, while the lemmas
+{forward}`TauCeti.isCompactConnectedManifold_iff`, {forward}`TauCeti.isClosedConnectedManifold_iff`
+and their specializations characterize them by the remaining conditions:
+{name}`T2Space`, {name}`SecondCountableTopology`, {name}`CompactSpace`, and {name}`ConnectedSpace`.
+The file also provides the standard surface and
+three-manifold specializations used by geometric-topology APIs.
 -/
 
 public section
@@ -26,7 +30,7 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- A compact, connected `n`-manifold, allowing a nonempty boundary, in the standard Euclidean
+/-- A compact, connected {lean}`n`-manifold, allowing a nonempty boundary, in the standard Euclidean
 half-space model. -/
 def IsCompactConnectedManifold (n : ℕ) [NeZero n] (X : Type*) [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace n) X] : Prop :=
@@ -34,7 +38,7 @@ def IsCompactConnectedManifold (n : ℕ) [NeZero n] (X : Type*) [TopologicalSpac
     CompactSpace X ∧ ConnectedSpace X
 
 /-- The defining separation, countability, compactness, and connectedness conditions for
-`IsCompactConnectedManifold`. -/
+{name}`IsCompactConnectedManifold`. -/
 @[simp]
 theorem isCompactConnectedManifold_iff (n : ℕ) [NeZero n] (X : Type*) [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace n) X] :
@@ -44,21 +48,22 @@ theorem isCompactConnectedManifold_iff (n : ℕ) [NeZero n] (X : Type*) [Topolog
     fun ⟨hT, hS, hC, hN⟩ ↦ ⟨hT, hS, inferInstance, hC, hN⟩⟩
 
 /-- The usual compactness, connectedness, separation, and countability typeclasses supply
-`IsCompactConnectedManifold n X`. -/
+{lean}`IsCompactConnectedManifold n X`. -/
 theorem isCompactConnectedManifold (n : ℕ) [NeZero n] (X : Type*) [TopologicalSpace X]
     [ChartedSpace (EuclideanHalfSpace n) X]
     [T2Space X] [SecondCountableTopology X] [CompactSpace X] [ConnectedSpace X] :
     IsCompactConnectedManifold n X :=
   ⟨‹_›, ‹_›, inferInstance, ‹_›, ‹_›⟩
 
-/-- A compact, connected, Hausdorff, second-countable, boundaryless topological `n`-manifold. -/
+/-- A compact, connected, Hausdorff, second-countable, boundaryless topological {lean}`n`-manifold.
+-/
 def IsClosedConnectedManifold (n : ℕ) (X : Type*) [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X] : Prop :=
   T2Space X ∧ SecondCountableTopology X ∧ IsManifold (𝓡 n) 0 X ∧
     CompactSpace X ∧ ConnectedSpace X
 
 /-- The defining separation, countability, compactness, and connectedness conditions for
-`IsClosedConnectedManifold`. -/
+{name}`IsClosedConnectedManifold`. -/
 @[simp]
 theorem isClosedConnectedManifold_iff (n : ℕ) (X : Type*) [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X] :
@@ -68,7 +73,7 @@ theorem isClosedConnectedManifold_iff (n : ℕ) (X : Type*) [TopologicalSpace X]
     fun ⟨hT, hS, hC, hN⟩ ↦ ⟨hT, hS, inferInstance, hC, hN⟩⟩
 
 /-- The usual compactness, connectedness, separation, and countability typeclasses supply
-`IsClosedConnectedManifold n X`. -/
+{lean}`IsClosedConnectedManifold n X`. -/
 theorem isClosedConnectedManifold (n : ℕ) (X : Type*) [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]
     [T2Space X] [SecondCountableTopology X] [CompactSpace X] [ConnectedSpace X] :
@@ -119,13 +124,13 @@ theorem isCompactConnectedThreeManifold (M : Type*) [TopologicalSpace M]
     IsCompactConnectedThreeManifold M :=
   isCompactConnectedManifold 3 M
 
-/-- A **closed connected surface** is a compact, connected, Hausdorff, second-countable,
+/-- A *closed connected surface* is a compact, connected, Hausdorff, second-countable,
 boundaryless topological 2-manifold. The dimension is pinned by the Euclidean 2-space model. -/
 def IsClosedConnectedSurface (S : Type*) [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] : Prop :=
   IsClosedConnectedManifold 2 S
 
-/-- A **closed connected 3-manifold** is a compact, connected, Hausdorff, second-countable,
+/-- A *closed connected 3-manifold* is a compact, connected, Hausdorff, second-countable,
 boundaryless topological 3-manifold. -/
 def IsClosedConnectedThreeManifold (M : Type*) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] : Prop :=

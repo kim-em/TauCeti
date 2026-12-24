@@ -9,32 +9,39 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Basic
 public import TauCeti.Geometry.Lie.Adjoint.Smooth
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of the Lie algebra as a module for the coadjoint action
 
-A real Lie group `G` modelled on `E` acts on the continuous dual `𝔤* = E →L[ℝ] ℝ` of its Lie
-algebra by the coadjoint action `Ad*_g a = a ∘ Ad_{g⁻¹}`, where `Ad_g` is the adjoint action
-(`TauCeti.Lie.adjointContinuousLinearMap`). This file packages that action as an instance on the
-type synonym `TauCeti.Lie.CoadjointModule I G` of `E →L[ℝ] ℝ`, so that `𝔤*` can be used as a
-smooth `G`-manifold, for instance as the base of the action groupoid `G ⋉ 𝔤*`. The synonym keeps
-the action off `E →L[ℝ] ℝ`, which is also the cotangent fibre of the model space, on which other
-groups act in other ways. It is the dual counterpart of `TauCeti.Lie.AdjointModule`.
+A real Lie group $`G` modelled on $`E` acts on the continuous dual $`\mathfrak{g}^* = `
+{forward_lean}`E →L[ℝ] ℝ` of its Lie algebra by the coadjoint action
+$`\operatorname{Ad}^*_g a = a \circ \operatorname{Ad}_{g^{-1}}`, where $`\operatorname{Ad}_g` is the
+adjoint action ({name}`TauCeti.Lie.adjointContinuousLinearMap`). This file packages that action as
+an instance on the type synonym {forward}`TauCeti.Lie.CoadjointModule` applied to $`I` and $`G`
+of $`\mathfrak{g}^*`, so that $`\mathfrak{g}^*` can be used as a smooth $`G`-manifold, for
+instance as the base of the action groupoid $`G \ltimes \mathfrak{g}^*`. The synonym keeps the
+action off the space of continuous $`\mathbb{R}`-linear maps from $`E` to $`\mathbb{R}`, which is
+also the cotangent fibre of the model space, on which other groups act in other ways. It is the dual
+counterpart of {name (scope := "TauCeti.Geometry.Lie.Adjoint.Module")}`TauCeti.Lie.AdjointModule`.
 
-The synonym carries the normed space structure of `E →L[ℝ] ℝ`, and the continuous linear
-equivalence `TauCeti.Lie.CoadjointModule.of` identifies the two. The action is a smooth linear
-action:
+The synonym carries the normed space structure of the underlying space $`\mathfrak{g}^*`, and the
+continuous linear equivalence {forward}`TauCeti.Lie.CoadjointModule.of` identifies the two. The
+action is a smooth linear action:
 
-* `(g • a) X = a (Ad_{g⁻¹} X)` (`TauCeti.Lie.CoadjointModule.of_symm_smul_apply`);
-* it is the coadjoint representation `TauCeti.Lie.coadjointRepresentation` on the algebraic dual
-  (`TauCeti.Lie.CoadjointModule.coe_of_symm_smul`);
+* $`(g \cdot a)(X) = a(\operatorname{Ad}_{g^{-1}} X)`
+  ({forward}`TauCeti.Lie.CoadjointModule.of_symm_smul_apply`);
+* it is the coadjoint representation {name}`TauCeti.Lie.coadjointRepresentation` on the algebraic
+  dual ({forward}`TauCeti.Lie.CoadjointModule.coe_of_symm_smul`);
 * it has the stabilizers of the coadjoint representation
-  (`TauCeti.Lie.CoadjointModule.stabilizer_eq_stabilizer_coadjointRepresentation`);
-* the action is jointly smooth (`TauCeti.Lie.CoadjointModule.instContMDiffSMul`).
+  ({forward}`TauCeti.Lie.CoadjointModule.stabilizer_eq_stabilizer_coadjointRepresentation`);
+* the action is jointly smooth ({forward}`TauCeti.Lie.CoadjointModule.instContMDiffSMul`).
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, American
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, American
   Mathematical Society, 2004, Section 1.2.
 -/
 
@@ -53,10 +60,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
 variable (I G) in
-/-- The continuous dual `E →L[ℝ] ℝ` of the Lie algebra of `G`, regarded as a `G`-module through
-the coadjoint action `g • a = a ∘ Ad_{g⁻¹}` (`TauCeti.Lie.CoadjointModule.of_symm_smul_apply`).
-This is a type synonym of the continuous dual of `GroupLieAlgebra I G`, which is `E →L[ℝ] ℝ` by
-definition; the identification is `TauCeti.Lie.CoadjointModule.of`. -/
+/-- The continuous dual {lean}`E →L[ℝ] ℝ` of the Lie algebra of {lean}`G`, regarded as a
+{lean}`G`-module through the coadjoint action $`g \cdot a = a \circ \operatorname{Ad}_{g^{-1}}`
+({forward}`TauCeti.Lie.CoadjointModule.of_symm_smul_apply`). This is a type synonym of the
+continuous dual of {lean}`GroupLieAlgebra I G`, which is {lean}`E →L[ℝ] ℝ` by definition; the
+identification is {forward}`TauCeti.Lie.CoadjointModule.of`. -/
 @[expose]
 def CoadjointModule : Type _ :=
   -- The body is exposed so that importing modules can transport smooth structures through the
@@ -67,7 +75,7 @@ namespace CoadjointModule
 
 /-! ### The normed space structure -/
 
-/-- The norm of the coadjoint module is the operator norm of `E →L[ℝ] ℝ`. -/
+/-- The norm of the coadjoint module is the operator norm of {lean}`E →L[ℝ] ℝ`. -/
 instance instNormedAddCommGroup : NormedAddCommGroup (CoadjointModule I G) :=
   inferInstanceAs (NormedAddCommGroup (E →L[ℝ] ℝ))
 
@@ -78,7 +86,7 @@ instance instFiniteDimensional [FiniteDimensional ℝ E] :
     FiniteDimensional ℝ (CoadjointModule I G) :=
   inferInstanceAs (FiniteDimensional ℝ (E →L[ℝ] ℝ))
 
-/-- The identification of the continuous dual of the Lie algebra of `G` with its coadjoint
+/-- The identification of the continuous dual of the Lie algebra of {lean}`G` with its coadjoint
 module. -/
 def of : (E →L[ℝ] ℝ) ≃L[ℝ] CoadjointModule I G :=
   -- The coadjoint module is a type synonym of the dual, with the same linear structure.
@@ -88,13 +96,14 @@ variable [LieGroup I ∞ G]
 
 /-! ### The coadjoint action -/
 
-/-- The adjoint action `Ad_g`, as an operator on the model space `E`, which is the Lie algebra
-`GroupLieAlgebra I G` by definition. Composing with it keeps every map between normed spaces,
-which `GroupLieAlgebra I G` is not as a type. -/
+/-- The adjoint action $`\operatorname{Ad}_g`, as an operator on the model space {lean}`E`, which is
+the Lie algebra {lean}`GroupLieAlgebra I G` by definition. Composing with it keeps every map between
+normed spaces, which {lean}`GroupLieAlgebra I G` is not as a type. -/
 private def adjointModel (g : G) : E →L[ℝ] E :=
   adjointContinuousLinearMap (I := I) g
 
-/-- The coadjoint action of `G` on the dual of its Lie algebra, `g • a = a ∘ Ad_{g⁻¹}`. -/
+/-- The coadjoint action of {lean}`G` on the dual of its Lie algebra,
+$`g \cdot a = a \circ \operatorname{Ad}_{g^{-1}}`. -/
 instance instSMul : SMul G (CoadjointModule I G) where
   smul g a := of (of.symm a ∘L adjointContinuousLinearMap (I := I) g⁻¹)
 
@@ -104,13 +113,14 @@ private theorem smul_of (g : G) (a : E →L[ℝ] ℝ) :
   change of (of.symm (of a) ∘L adjointModel (I := I) g⁻¹) = _
   rw [ContinuousLinearEquiv.symm_apply_apply]
 
-/-- **The coadjoint action.** The translate `g • a` takes the value `a (Ad_{g⁻¹} X)` at `X`. -/
+/-- *The coadjoint action.* The translate $`g \cdot a` takes the value
+$`a(\operatorname{Ad}_{g^{-1}} X)` at {lean}`X`. -/
 @[simp]
 theorem of_symm_smul_apply (g : G) (a : CoadjointModule I G) (X : E) :
     of.symm (g • a) X = of.symm a (adjointContinuousLinearMap (I := I) g⁻¹ X) :=
   (rfl)
 
-/-- The action on the coadjoint module is the coadjoint representation of `G` on the algebraic
+/-- The action on the coadjoint module is the coadjoint representation of {lean}`G` on the algebraic
 dual of its Lie algebra. -/
 theorem coe_of_symm_smul (g : G) (a : CoadjointModule I G) :
     ((of.symm (g • a) : E →L[ℝ] ℝ) : E →ₗ[ℝ] ℝ) =
@@ -118,7 +128,7 @@ theorem coe_of_symm_smul (g : G) (a : CoadjointModule I G) :
   ext X
   exact (of_symm_smul_apply g a X).trans (coadjointRepresentation_apply g _ X).symm
 
-/-- The coadjoint action is a linear action of `G` on the dual of its Lie algebra. -/
+/-- The coadjoint action is a linear action of {lean}`G` on the dual of its Lie algebra. -/
 instance instDistribMulAction : DistribMulAction G (CoadjointModule I G) where
   one_smul a := by
     obtain ⟨a, rfl⟩ := of.surjective a
@@ -161,7 +171,7 @@ instance instContMDiffSMul :
 instance instContinuousSMul : ContinuousSMul G (CoadjointModule I G) :=
   ContMDiffSMul.continuousSMul (I := I) (I' := 𝓘(ℝ, CoadjointModule I G)) ∞
 
-/-- **The stabilizers of the two coadjoint actions agree.** The stabilizer of `a` for the action
+/-- *The stabilizers of the two coadjoint actions agree.* The stabilizer of {lean}`a` for the action
 on the coadjoint module is the stabilizer of the corresponding functional for the coadjoint
 representation on the algebraic dual. -/
 theorem stabilizer_eq_stabilizer_coadjointRepresentation (a : CoadjointModule I G) :

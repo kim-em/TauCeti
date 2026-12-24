@@ -12,6 +12,9 @@ import TauCeti.Geometry.Lie.Functor
 import TauCeti.Geometry.Lie.Subgroup.Embedded
 import TauCeti.Geometry.Manifold.Riemannian.LieGroup.AdjointInvariant
 import TauCeti.Geometry.Manifold.Riemannian.LieGroup.Surjectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the exponential for compact connected Lie groups
@@ -27,14 +30,14 @@ naturality along its smooth inclusion transfers the metric conclusion to the ori
 
 ## Main results
 
-* `TauCeti.Lie.lieExp_surjective_of_compact_connected`:
+* {forward}`TauCeti.Lie.lieExp_surjective_of_compact_connected`:
   every element is the exponential of a derivation.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Corollary 4.48.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Corollary 4.48.
   The proof here uses the invariant-metric route, rather than Knapp's maximal-torus argument.
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Theorem 3.7(4) and Remark 3.8.
 -/
 

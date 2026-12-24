@@ -23,99 +23,114 @@ import TauCeti.Geometry.Lie.Subgroup.Differential
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.RepresentationTheory.Stabilizer
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coadjoint stabilizer and its Lie algebra
 
-For `ν ∈ 𝔤*` in the dual of the Lie algebra `𝔤 = GroupLieAlgebra I G` of a Lie group `G`, the
-**coadjoint stabilizer** is the stabilizer of `ν` for the coadjoint representation,
+For $`\nu \in \mathfrak{g}^*` in the dual of the Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)` of a Lie group $`G`, the *coadjoint
+stabilizer* is the stabilizer of $`\nu` for the coadjoint representation,
 
-`G_ν = {g ∈ G | Ad*_g ν = ν} = {g ∈ G | ν ∘ Ad_g = ν}`,
+$`G_{\nu} = \{g \in G \mid \operatorname{Ad}^*_g \nu = \nu\} = \{g \in G \mid \nu \circ \operatorname{Ad}_g = \nu\}`,
 
-which is Mathlib's `Representation.stabilizer` of `TauCeti.Lie.coadjointRepresentation`. It is the
-isotropy group of the coadjoint action at `ν`, so the coadjoint orbit through `ν` is the homogeneous
-space `G / G_ν`; the stabilizer of a translate `Ad*_g ν` is the conjugate `g G_ν g⁻¹`
-(`Representation.stabilizer_conj`).
+which is Mathlib's {name}`Representation.stabilizer` of {name}`TauCeti.Lie.coadjointRepresentation`.
+It is the isotropy group of the coadjoint action at $`\nu`, so the coadjoint orbit through $`\nu` is
+the homogeneous space $`G / G_{\nu}`; the stabilizer of a translate $`\operatorname{Ad}^*_g \nu` is
+the conjugate $`g G_{\nu} g^{-1}` ({name}`Representation.stabilizer_conj`).
 
-This file proves that `G_ν` is a closed subgroup, hence an embedded Lie subgroup by the
+This file proves that $`G_{\nu}` is a closed subgroup, hence an embedded Lie subgroup by the
 closed-subgroup theorem, and computes its Lie algebra: it is the infinitesimal stabilizer
 
-`𝔤_ν = {ξ ∈ 𝔤 | ⁅ξ, ν⁆ = 0} = {ξ ∈ 𝔤 | ν ⁅ξ, η⁆ = 0 for all η}`,
+$`\mathfrak{g}_{\nu} = \{\xi \in \mathfrak{g} \mid [\xi, \nu] = 0\} = \{\xi \in \mathfrak{g} \mid \nu([\xi, \eta]) = 0 \text{ for all } \eta\}`,
 
-the kernel of the Kirillov form `ν ⁅·, ·⁆` (`TauCeti.lieAnnihilator`, see
-`Module.Dual.ker_kirillovForm`). Consequently the algebraic tangent model `𝔤 ⧸ 𝔤_ν` of the orbit, on
-which `Module.Dual.kksSymplecticForm` is the Kirillov–Kostant–Souriau form, is the quotient of `𝔤`
-by the Lie algebra of the isotropy group.
+the kernel of the Kirillov form $`\nu([\cdot, \cdot])` ({name}`TauCeti.lieAnnihilator`, see
+{name}`Module.Dual.ker_kirillovForm`). Consequently the algebraic tangent model
+$`\mathfrak{g} / \mathfrak{g}_{\nu}` of the orbit, on which {name}`Module.Dual.kksSymplecticForm` is
+the Kirillov–Kostant–Souriau form, is the quotient of $`\mathfrak{g}` by the Lie algebra of the
+isotropy group.
 
 The computation of the Lie algebra rests on the derivative of the curve
-`t ↦ ν (Ad_{exp (t ξ)} η)`: it is `ν ⁅ξ, Ad_{exp (t ξ)} η⁆` at every time
-(`TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply`). If the one-parameter subgroup of
-`ξ` fixes `ν` the curve is constant, and its derivative at `0` is `ν ⁅ξ, η⁆`; conversely, if
-`ν ⁅ξ, ·⁆ = 0` the derivative vanishes identically and the curve is constant.
+$`t \mapsto \nu(\operatorname{Ad}_{\exp(t \xi)} \eta)`: it is
+$`\nu([\xi, \operatorname{Ad}_{\exp(t \xi)} \eta])` at every time
+({name}`TauCeti.Lie.hasDerivAt_tangentAd_mulInvariantExp_smul_apply`). If the one-parameter subgroup
+of $`\xi` fixes $`\nu` the curve is constant, and its derivative at $`0` is $`\nu([\xi, \eta])`;
+conversely, if $`\nu([\xi, \cdot]) = 0` the derivative vanishes identically and the curve is
+constant.
 
-Covectors given by an invariant form have centralizers as stabilizers. Let `B` be a bilinear form
-on `𝔤` invariant under the adjoint action (`TauCeti.Representation.IsInvariantForm`), with trivial
-left radical, for instance an invariant inner product on the Lie algebra of a compact group. Then
-`μ ↦ B μ = B(μ, ·)` intertwines the adjoint and coadjoint representations, so
+Covectors given by an invariant form have centralizers as stabilizers. Let $`B` be a bilinear form
+on $`\mathfrak{g}` invariant under the adjoint action
+({name}`TauCeti.Representation.IsInvariantForm`), with trivial left radical, for instance an
+invariant inner product on the Lie algebra of a compact group. Then
+$`\mu \mapsto B \mu = B(\mu, \cdot)` intertwines the adjoint and coadjoint representations, so
 
-`G_(B μ) = Z_G(μ) = Z_G(T_μ)`,
+$`G_{B \mu} = Z_G(\mu) = Z_G(T_{\mu})`,
 
-the centralizer of the closed one-parameter subgroup `T_μ` of `μ`. The Lie algebra of `G_(B μ)` is
-the centralizer `{ξ | ⁅ξ, μ⁆ = 0}` of `μ`; for this, invariance of `B` under the tangent Lie
-algebra suffices. If `T_μ` is a torus `T`, which happens
-for some `μ` in the Lie algebra of every torus
-(`TauCeti.Lie.IsTorus.exists_closedOneParameterSubgroup_eq`), then `G_(B μ)` is the centralizer
-of `T`.
+the centralizer of the closed one-parameter subgroup $`T_{\mu}` of $`\mu`. The Lie algebra of
+$`G_{B \mu}` is the centralizer $`\{\xi \mid [\xi, \mu] = 0\}` of $`\mu`; for this, invariance of
+$`B` under the tangent Lie algebra suffices. If $`T_{\mu}` is a torus $`T`, which happens for some
+$`\mu` in the Lie algebra of every torus
+({name}`TauCeti.Lie.IsTorus.exists_closedOneParameterSubgroup_eq`), then $`G_{B \mu}` is the
+centralizer of $`T`.
 
 ## Main results
 
-* `TauCeti.Lie.mem_stabilizer_coadjointRepresentation_iff`: `g ∈ G_ν` exactly when
-  `ν (Ad_g ξ) = ν ξ` for every `ξ`.
-* `TauCeti.Lie.toContinuousLinearMap_apply_adjointContinuousLinearMap`: a covector `ν` fixed by
-  `g`, read on the model space, is invariant under `Ad(g)`, `ν ∘ Ad(g) = ν`.
-* `TauCeti.Lie.exists_stabilizer_coadjointRepresentation_eq`: for compact `G`, every coadjoint
-  stabilizer is an adjoint stabilizer.
-* `TauCeti.Lie.isClosed_stabilizer_coadjointRepresentation`: `G_ν` is closed.
-* `TauCeti.Lie.isEmbeddedLieSubgroup_stabilizer_coadjointRepresentation`: `G_ν` is an embedded Lie
-  subgroup.
-* `TauCeti.Lie.mulInvariantExp_smul_mem_stabilizer_coadjointRepresentation_iff`: the
-  one-parameter subgroup generated by `ξ ∈ 𝔤` lies in `G_ν` exactly when `ξ ∈ 𝔤_ν`.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation`: **the Lie algebra of
-  `G_ν` is `𝔤_ν`**, transported to left-invariant derivations by evaluation at the identity.
-* `TauCeti.Lie.finrank_lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation`: in particular
-  the Lie algebra of `G_ν` has the dimension of `𝔤_ν`.
-* `TauCeti.Lie.range_groupLieAlgebraMap_subtype_stabilizer_coadjointRepresentation`: the
-  differential at `1` of the inclusion `G_ν → G` maps the Lie algebra of `G_ν` onto `𝔤_ν`.
-* `TauCeti.Lie.groupLieAlgebraMap_mem_lieAnnihilator`: the differential at `1` of any group
-  homomorphism into `G_ν` takes values in `𝔤_ν`.
-* `Module.Dual.lieAnnihilator_eq_top_of_mem_invariants`: a label fixed by the coadjoint action has
-  `𝔤_ν = 𝔤`.
-* `TauCeti.Lie.apply_lie_eq_zero_of_apply_adjointContinuousLinearMap_eq`: a linear map `L` with
-  `L ∘ Ad(g) = L` for every `g` vanishes on brackets.
-* `TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`: for an
-  invariant form `B` with trivial left radical, `G_(B μ)` is the adjoint stabilizer of `μ`.
-* `TauCeti.Lie.stabilizer_coadjointRepresentation_eq_centralizer_closedOneParameterSubgroup`:
-  `G_(B μ) = Z_G(T_μ)`.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation_eq_comap_lieAnnihilator`:
-  the Lie algebra of `G_(B μ)` is the centralizer of `μ`.
-* `TauCeti.Lie.adjointContinuousLinearMap_mem_lieAnnihilator_of_mem_stabilizer`: `G_ν` maps `𝔤_ν`
-  into itself under the adjoint action; `TauCeti.Lie.lieAnnihilatorSubrepresentation` records `𝔤_ν`
-  as a subrepresentation of the adjoint representation of any subgroup of `G_ν`.
-* `TauCeti.Lie.le_stabilizer_coadjointRepresentation_of_mem_lieSubalgebraOfSubgroup`: a
-  commutative subgroup `T` lies in `G_(B (e μ))` for every `μ` in its Lie algebra;
-  `TauCeti.Lie.le_stabilizer_coadjointRepresentation_apply` states this for the points of the
-  image `t` of that Lie algebra.
-* `TauCeti.Lie.forall_adjointContinuousLinearMap_mem_range_ad`,
-  `TauCeti.Lie.finrank_add_finrank_range_ad`: for an invariant form `B` with trivial left radical,
-  `G_(B p)` preserves the image `⁅p, 𝔤⁆` of `ad p`, and `dim G_(B p) + dim ⁅p, 𝔤⁆ = dim G`.
+* {forward}`TauCeti.Lie.mem_stabilizer_coadjointRepresentation_iff`: $`g \in G_{\nu}` exactly when
+  $`\nu(\operatorname{Ad}_g \xi) = \nu(\xi)` for every $`\xi`.
+* {forward}`TauCeti.Lie.toContinuousLinearMap_apply_adjointContinuousLinearMap`: a covector $`\nu`
+  fixed by $`g`, read on the model space, is invariant under $`\operatorname{Ad}(g)`,
+  $`\nu \circ \operatorname{Ad}(g) = \nu`.
+* {forward}`TauCeti.Lie.exists_stabilizer_coadjointRepresentation_eq`: for compact $`G`, every
+  coadjoint stabilizer is an adjoint stabilizer.
+* {forward}`TauCeti.Lie.isClosed_stabilizer_coadjointRepresentation`: $`G_{\nu}` is closed.
+* {forward}`TauCeti.Lie.isEmbeddedLieSubgroup_stabilizer_coadjointRepresentation`: $`G_{\nu}` is an
+  embedded Lie subgroup.
+* {forward}`TauCeti.Lie.mulInvariantExp_smul_mem_stabilizer_coadjointRepresentation_iff`: the
+  one-parameter subgroup generated by $`\xi \in \mathfrak{g}` lies in $`G_{\nu}` exactly when
+  $`\xi \in \mathfrak{g}_{\nu}`.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation`: *the Lie
+  algebra of $`G_{\nu}` is $`\mathfrak{g}_{\nu}`*, transported to left-invariant derivations by
+  evaluation at the identity.
+* {forward}`TauCeti.Lie.finrank_lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation`: in
+  particular the Lie algebra of $`G_{\nu}` has the dimension of $`\mathfrak{g}_{\nu}`.
+* {forward}`TauCeti.Lie.range_groupLieAlgebraMap_subtype_stabilizer_coadjointRepresentation`: the
+  differential at $`1` of the inclusion $`G_{\nu} \to G` maps the Lie algebra of $`G_{\nu}` onto
+  $`\mathfrak{g}_{\nu}`.
+* {forward}`TauCeti.Lie.groupLieAlgebraMap_mem_lieAnnihilator`: the differential at $`1` of any
+  group homomorphism into $`G_{\nu}` takes values in $`\mathfrak{g}_{\nu}`.
+* {forward}`Module.Dual.lieAnnihilator_eq_top_of_mem_invariants`: a label fixed by the coadjoint
+  action has $`\mathfrak{g}_{\nu} = \mathfrak{g}`.
+* {forward}`TauCeti.Lie.apply_lie_eq_zero_of_apply_adjointContinuousLinearMap_eq`: a linear map $`L`
+  with $`L \circ \operatorname{Ad}(g) = L` for every $`g` vanishes on brackets.
+* {forward}`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`: for
+  an invariant form $`B` with trivial left radical, $`G_{B \mu}` is the adjoint stabilizer of
+  $`\mu`.
+* {forward}`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_centralizer_closedOneParameterSubgroup`:
+  $`G_{B \mu} = Z_G(T_{\mu})`.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation_eq_comap_lieAnnihilator`:
+  the Lie algebra of $`G_{B \mu}` is the centralizer of $`\mu`.
+* {forward}`TauCeti.Lie.adjointContinuousLinearMap_mem_lieAnnihilator_of_mem_stabilizer`: $`G_{\nu}`
+  maps $`\mathfrak{g}_{\nu}` into itself under the adjoint action;
+  {forward}`TauCeti.Lie.lieAnnihilatorSubrepresentation` records $`\mathfrak{g}_{\nu}` as a
+  subrepresentation of the adjoint representation of any subgroup of $`G_{\nu}`.
+* {forward}`TauCeti.Lie.le_stabilizer_coadjointRepresentation_of_mem_lieSubalgebraOfSubgroup`: a
+  commutative subgroup $`T` lies in $`G_{B(e(\mu))}` for every $`\mu` in its Lie algebra;
+  {forward}`TauCeti.Lie.le_stabilizer_coadjointRepresentation_apply` states this for the points of
+  the image $`t` of that Lie algebra.
+* {forward}`TauCeti.Lie.forall_adjointContinuousLinearMap_mem_range_ad`,
+  {forward}`TauCeti.Lie.finrank_add_finrank_range_ad`: for an invariant form $`B` with trivial left
+  radical, $`G_{B p}` preserves the image $`[p, \mathfrak{g}]` of $`\operatorname{ad}(p)`, and
+  $`\dim G_{B p} + \dim [p, \mathfrak{g}] = \dim G`.
 
 ## References
 
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 22.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, § 1.
 -/
 
@@ -135,15 +150,17 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I 1 G]
   {ν : Module.Dual 𝕜 (GroupLieAlgebra I G)}
 
-/-- An element `g` stabilizes `ν` under the coadjoint action exactly when `ν ∘ Ad_g = ν`. -/
+/-- An element {lean}`g` stabilizes {lean}`ν` under the coadjoint action exactly when
+$`\nu \circ \operatorname{Ad}_g = \nu`. -/
 theorem mem_stabilizer_coadjointRepresentation_iff {g : G} :
     g ∈ (coadjointRepresentation 𝕜 I G).stabilizer ν ↔
       ∀ ξ : GroupLieAlgebra I G, ν (adjointContinuousLinearMap (I := I) g ξ) = ν ξ := by
   rw [← Subgroup.inv_mem_iff, Representation.mem_stabilizer, LinearMap.ext_iff]
   simp only [coadjointRepresentation_apply, inv_inv]
 
-/-- A covector `ν` fixed by the coadjoint action of `g`, read as a continuous functional on the
-model space, is invariant under the adjoint action of `g`: `ν ∘ Ad(g) = ν`. -/
+/-- A covector {lean}`ν` fixed by the coadjoint action of {lean}`g`, read as a continuous functional
+on the model space, is invariant under the adjoint action of {lean}`g`:
+$`\nu \circ \operatorname{Ad}(g) = \nu`. -/
 theorem toContinuousLinearMap_apply_adjointContinuousLinearMap [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 E] {g : G} (hν : coadjointRepresentation 𝕜 I G g ν = ν) (X : E) :
     (LinearMap.toContinuousLinearMap ν : E →L[𝕜] 𝕜) (adjointContinuousLinearMap (I := I) g X) =
@@ -157,9 +174,9 @@ theorem toContinuousLinearMap_apply_adjointContinuousLinearMap [CompleteSpace �
 
 variable {B : LinearMap.BilinForm 𝕜 (GroupLieAlgebra I G)}
 
-/-- **The coadjoint stabilizer of an invariant-form covector is an adjoint stabilizer.** If `B`
-is invariant under the adjoint action and has trivial left radical, then `g` fixes the covector
-`B μ` under the coadjoint action exactly when `Ad_g μ = μ`. -/
+/-- *The coadjoint stabilizer of an invariant-form covector is an adjoint stabilizer.* If {lean}`B`
+is invariant under the adjoint action and has trivial left radical, then $`g` fixes the covector
+{lean}`B μ` under the coadjoint action exactly when $`\operatorname{Ad}_g \mu = \mu`. -/
 theorem stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation
     (hB : Representation.IsInvariantForm (adjointRepresentation 𝕜 I G) B)
     (hB' : LinearMap.SeparatingLeft B) (μ : GroupLieAlgebra I G) :
@@ -180,10 +197,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
 
-/-- **Coadjoint stabilizers of compact Lie groups are adjoint stabilizers.** For a compact
-finite-dimensional real Lie group, every coadjoint stabilizer `G_ν` is the adjoint stabilizer of
-some element of the Lie algebra: the one corresponding to `ν` under an `Ad`-invariant inner
-product. -/
+/-- *Coadjoint stabilizers of compact Lie groups are adjoint stabilizers.* For a compact
+finite-dimensional real Lie group, every coadjoint stabilizer $`G_{\nu}` is the adjoint stabilizer
+of some element of the Lie algebra: the one corresponding to {lean}`ν` under an {name}`Ad`-invariant
+inner product. -/
 theorem exists_stabilizer_coadjointRepresentation_eq [CompactSpace G]
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     ∃ X : GroupLieAlgebra I G, (coadjointRepresentation ℝ I G).stabilizer ν =
@@ -198,8 +215,9 @@ theorem exists_stabilizer_coadjointRepresentation_eq [CompactSpace G]
   rw [← stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation hBinv hsep, hν]
 
 variable (I) in
-/-- **The coadjoint stabilizer is closed.** For a smooth real Lie group with finite-dimensional
-model, `G_ν` is cut out by the continuous equations `(Ad*_g ν) ξ = ν ξ`, one for each `ξ`. -/
+/-- *The coadjoint stabilizer is closed.* For a smooth real Lie group with finite-dimensional model,
+$`G_{\nu}` is cut out by the continuous equations $`(\operatorname{Ad}^*_g \nu)(\xi) = \nu(\xi)`,
+one for each $`\xi`. -/
 theorem isClosed_stabilizer_coadjointRepresentation (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     IsClosed ((coadjointRepresentation ℝ I G).stabilizer ν : Set G) := by
   have hset : ((coadjointRepresentation ℝ I G).stabilizer ν : Set G) =
@@ -212,8 +230,8 @@ theorem isClosed_stabilizer_coadjointRepresentation (ν : Module.Dual ℝ (Group
     (contMDiff_coadjointRepresentation_apply ν ξ).continuous continuous_const
 
 variable (I) in
-/-- **The coadjoint stabilizer is a Lie group.** By the closed-subgroup theorem, `G_ν` is an
-embedded Lie subgroup of `G`. -/
+/-- *The coadjoint stabilizer is a Lie group.* By the closed-subgroup theorem, $`G_{\nu}` is an
+embedded Lie subgroup of {lean}`G`. -/
 theorem isEmbeddedLieSubgroup_stabilizer_coadjointRepresentation
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     IsEmbeddedLieSubgroup (I := I) ((coadjointRepresentation ℝ I G).stabilizer ν) :=
@@ -221,9 +239,10 @@ theorem isEmbeddedLieSubgroup_stabilizer_coadjointRepresentation
 
 variable [T2Space G] {ν : Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **The one-parameter subgroups of the coadjoint stabilizer.** The one-parameter subgroup
-`t ↦ exp (t ξ)` generated by `ξ ∈ 𝔤` stabilizes `ν` exactly when `ξ` lies in the infinitesimal
-stabilizer `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`, that is, when `ν ⁅ξ, η⁆ = 0` for every `η`. -/
+/-- *The one-parameter subgroups of the coadjoint stabilizer.* The one-parameter subgroup
+$`t \mapsto \exp(t \xi)` generated by $`\xi \in \mathfrak{g}` stabilizes {lean}`ν` exactly when
+{lean}`ξ` lies in the infinitesimal stabilizer $`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`,
+that is, when $`\nu([\xi, \eta]) = 0` for every $`\eta`. -/
 theorem mulInvariantExp_smul_mem_stabilizer_coadjointRepresentation_iff
     {ξ : GroupLieAlgebra I G} :
     (∀ t : ℝ, mulInvariantExp (I := I) (t • ξ) ∈ (coadjointRepresentation ℝ I G).stabilizer ν) ↔
@@ -262,9 +281,10 @@ theorem mulInvariantExp_smul_mem_stabilizer_coadjointRepresentation_iff
     rw [hconst, hf, zero_smul, mulInvariantExp_zero, adjointContinuousLinearMap_one,
       ContinuousLinearMap.id_apply]
 
-/-- **The Lie algebra of the coadjoint stabilizer is the infinitesimal stabilizer.** Under the
-identification of left-invariant derivations with `𝔤` by evaluation at the identity, the Lie
-algebra `TauCeti.Lie.lieSubalgebraOfSubgroup G_ν` of `G_ν` is `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`. -/
+/-- *The Lie algebra of the coadjoint stabilizer is the infinitesimal stabilizer.* Under the
+identification of left-invariant derivations with $`\mathfrak{g}` by evaluation at the identity, the
+Lie algebra $`\operatorname{lieSubalgebraOfSubgroup}(G_{\nu})` of $`G_{\nu}` is
+$`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`. -/
 theorem lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation (h₁ : I.IsInteriorPoint 1) :
     lieSubalgebraOfSubgroup (I := I) ((coadjointRepresentation ℝ I G).stabilizer ν) =
       (lieAnnihilator ℝ (GroupLieAlgebra I G) ν).comap
@@ -276,8 +296,8 @@ theorem lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation (h₁ : I.IsI
     ← mulInvariantExp_smul_mem_stabilizer_coadjointRepresentation_iff]
   simp only [lieExp_eq_mulInvariantExp, map_smul]
 
-/-- **The dimension of the coadjoint stabilizer.** The Lie algebra of `G_ν` has the dimension of
-the infinitesimal stabilizer `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`. -/
+/-- *The dimension of the coadjoint stabilizer.* The Lie algebra of $`G_{\nu}` has the dimension of
+the infinitesimal stabilizer $`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`. -/
 theorem finrank_lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation
     (h₁ : I.IsInteriorPoint (1 : G)) :
     Module.finrank ℝ
@@ -288,9 +308,10 @@ theorem finrank_lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation
   exact (e.toLinearEquiv.ofSubmodules _ _
     (Submodule.map_comap_eq_of_surjective e.surjective _)).finrank_eq
 
-/-- **The Lie algebra of the coadjoint stabilizer maps onto the infinitesimal stabilizer.** For
-any embedded Lie subgroup structure on `G_ν`, the differential at `1` of the inclusion `G_ν → G`
-maps the Lie algebra of `G_ν` onto `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`. -/
+/-- *The Lie algebra of the coadjoint stabilizer maps onto the infinitesimal stabilizer.* For any
+embedded Lie subgroup structure on $`G_{\nu}`, the differential at $`1` of the inclusion
+$`G_{\nu} \to G` maps the Lie algebra of $`G_{\nu}` onto
+$`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`. -/
 theorem range_groupLieAlgebraMap_subtype_stabilizer_coadjointRepresentation {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (d : EmbeddedLieSubgroupData I ((coadjointRepresentation ℝ I G).stabilizer ν) F) :
@@ -307,11 +328,12 @@ theorem range_groupLieAlgebraMap_subtype_stabilizer_coadjointRepresentation {F :
   exact Submodule.map_comap_eq_of_surjective e.surjective _
 
 omit [T2Space G] in
-/-- **A homomorphism into the coadjoint stabilizer has its differential in the infinitesimal
-stabilizer.** If a group homomorphism `φ : K → G` takes values in `G_ν`, then its differential at
-`1` takes values in `𝔤_ν = {ξ | ⁅ξ, ν⁆ = 0}`: each component `g ↦ (Ad*_g ν) η` is constant along
-`φ`, and its derivative at `1` in the direction `ζ` is `ν ⁅η, ζ⁆`. (Where `φ` is not
-differentiable at `1`, its differential is `0` by convention.) -/
+/-- *A homomorphism into the coadjoint stabilizer has its differential in the infinitesimal
+stabilizer.* If a group homomorphism $`\varphi : K \to G` takes values in $`G_{\nu}`, then its
+differential at $`1` takes values in $`\mathfrak{g}_{\nu} = \{\xi \mid [\xi, \nu] = 0\}`: each
+component $`g \mapsto (\operatorname{Ad}^*_g \nu)(\eta)` is constant along {lean}`φ`, and its
+derivative at $`1` in the direction $`\zeta` is $`\nu([\eta, \zeta])`. (Where {lean}`φ` is not
+differentiable at $`1`, its differential is $`0` by convention.) -/
 theorem groupLieAlgebraMap_mem_lieAnnihilator {F HK : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace HK] {J : ModelWithCorners ℝ F HK} {K : Type*}
     [TopologicalSpace K] [ChartedSpace HK K] [Group K] {φ : K →* G}
@@ -337,9 +359,10 @@ section InvariantForm
 
 variable {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
 
-/-- **The coadjoint stabilizer of an invariant-form covector is a centralizer.** For an invariant
-form `B` with trivial left radical, the coadjoint stabilizer of `B μ = B(μ, ·)` is the centralizer
-of the closed one-parameter subgroup `T_μ`: `G_(B μ) = Z_G(μ) = Z_G(T_μ)`. -/
+/-- *The coadjoint stabilizer of an invariant-form covector is a centralizer.* For an invariant form
+{lean}`B` with trivial left radical, the coadjoint stabilizer of $`B \mu = B(\mu, \cdot)` is the
+centralizer of the closed one-parameter subgroup $`T_{\mu}`: $`G_{B \mu} = Z_G(\mu) = Z_G(T_{\mu})`.
+-/
 theorem stabilizer_coadjointRepresentation_eq_centralizer_closedOneParameterSubgroup
     [IsTopologicalGroup G] (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hB' : LinearMap.SeparatingLeft B) (μ : GroupLieAlgebra I G) :
@@ -348,12 +371,12 @@ theorem stabilizer_coadjointRepresentation_eq_centralizer_closedOneParameterSubg
   rw [stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation hB hB',
     stabilizer_adjointRepresentation_eq_centralizer_closedOneParameterSubgroup]
 
-/-- **The Lie algebra of the coadjoint stabilizer of an invariant-form covector is the centralizer
-of `μ`.** For a form `B` invariant under the tangent Lie algebra, with trivial left radical, and
-under the identification of left-invariant derivations with `𝔤` by evaluation at the identity, the
-Lie algebra of `G_(B μ)` is `{ξ | ⁅ξ, μ⁆ = 0}`. A form invariant under
-`TauCeti.Lie.adjointRepresentation` is such a form
-(`TauCeti.Lie.lieInvariant_of_isInvariantForm_adjointRepresentation`). -/
+/-- *The Lie algebra of the coadjoint stabilizer of an invariant-form covector is the centralizer of
+{lean}`μ`.* For a form {lean}`B` invariant under the tangent Lie algebra, with trivial left radical,
+and under the identification of left-invariant derivations with $`\mathfrak{g}` by evaluation at the
+identity, the Lie algebra of $`G_{B \mu}` is $`\{\xi \mid [\xi, \mu] = 0\}`. A form invariant under
+{name}`TauCeti.Lie.adjointRepresentation` is such a form
+({name}`TauCeti.Lie.lieInvariant_of_isInvariantForm_adjointRepresentation`). -/
 theorem lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation_eq_comap_lieAnnihilator
     (hB : B.lieInvariant (GroupLieAlgebra I G)) (hB' : LinearMap.SeparatingLeft B)
     (μ : GroupLieAlgebra I G) :
@@ -364,9 +387,9 @@ theorem lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation_eq_comap_lieA
   rw [lieSubalgebraOfSubgroup_stabilizer_coadjointRepresentation,
     lieAnnihilator_bilinForm_apply_eq_of_lieInvariant hB hB']
 
-/-- **A commutative subgroup fixes the covectors of its Lie algebra.** For an invariant form `B`
-and `μ` in the Lie algebra of a commutative subgroup `T`, the subgroup `T` lies in the coadjoint
-stabilizer of `B (e μ)`. -/
+/-- *A commutative subgroup fixes the covectors of its Lie algebra.* For an invariant form {lean}`B`
+and {lean}`μ` in the Lie algebra of a commutative subgroup {lean}`T`, the subgroup {lean}`T` lies in
+the coadjoint stabilizer of $`B(e(\mu))`. -/
 theorem le_stabilizer_coadjointRepresentation_of_mem_lieSubalgebraOfSubgroup
     {T : Subgroup G} [IsMulCommutative T]
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -378,9 +401,10 @@ theorem le_stabilizer_coadjointRepresentation_of_mem_lieSubalgebraOfSubgroup
     ← tangentAd_apply, ← leftInvariantDerivationLieEquivGroupLieAlgebra_Ad,
     Ad_apply_eq_self_of_mem_lieSubalgebraOfSubgroup hg hμ]
 
-/-- **A commutative subgroup fixes the covectors of its tangent Lie algebra.** For an invariant
-form `B`, if `t ⊆ GroupLieAlgebra I G` is the image of the Lie algebra of a commutative subgroup
-`T`, then `T` fixes the covector `B p` of every point `p ∈ t` under the coadjoint action. -/
+/-- *A commutative subgroup fixes the covectors of its tangent Lie algebra.* For an invariant form
+{lean}`B`, if {lean}`(t : Submodule ℝ (GroupLieAlgebra I G))` is the image of the Lie algebra of a
+commutative subgroup {lean}`T`, then {lean}`T` fixes the covector {lean}`B p` of every point
+$`p \in t` under the coadjoint action. -/
 theorem le_stabilizer_coadjointRepresentation_apply {T : Subgroup G} [IsMulCommutative T]
     {t : Submodule ℝ (GroupLieAlgebra I G)}
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
@@ -394,10 +418,11 @@ theorem le_stabilizer_coadjointRepresentation_apply {T : Subgroup G} [IsMulCommu
   exact le_stabilizer_coadjointRepresentation_of_mem_lieSubalgebraOfSubgroup hB hZ
 
 omit [T2Space G] in
-/-- **The stabilizer of `B p` preserves `⁅p, 𝔤⁆`.** For an `Ad`-invariant form `B` with trivial
-left radical, the coadjoint stabilizer of `B p` is the adjoint stabilizer of `p`
-(`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`), so its
-adjoint action maps the image `⁅p, 𝔤⁆` of `ad p` into itself. -/
+/-- *The stabilizer of {lean}`B p` preserves $`[p, \mathfrak{g}]`.* For an {name}`Ad`-invariant form
+{lean}`B` with trivial left radical, the coadjoint stabilizer of {lean}`B p` is the adjoint
+stabilizer of {lean}`p`
+({name}`TauCeti.Lie.stabilizer_coadjointRepresentation_eq_stabilizer_adjointRepresentation`), so its
+adjoint action maps the image $`[p, \mathfrak{g}]` of $`\operatorname{ad}(p)` into itself. -/
 theorem forall_adjointContinuousLinearMap_mem_range_ad
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (p : GroupLieAlgebra I G) :
@@ -409,10 +434,12 @@ theorem forall_adjointContinuousLinearMap_mem_range_ad
   exact fun _ hg _ hZ ↦ adjointContinuousLinearMap_mem_range_ad hg hZ
 
 omit [T2Space G] in
-/-- **The dimension of the stabilizer of `B p`.** For an `Ad`-invariant form `B` with trivial left
-radical and `p ∈ 𝔤`, the Lie algebra of the coadjoint stabilizer `G_p` of `B p` is the centralizer
-`ker (ad p)` of `p`, so for every embedded Lie subgroup structure on `G_p`, with model space `F`,
-`dim F + dim ⁅p, 𝔤⁆ = dim G`. -/
+/-- *The dimension of the stabilizer of {lean}`B p`.* For an {name}`Ad`-invariant form {lean}`B`
+with trivial left radical and $`p \in \mathfrak{g}`, the Lie algebra of the coadjoint stabilizer
+$`G_p` of {lean}`B p` is the centralizer $`\ker(\operatorname{ad}(p))` of {lean}`p`, so for every
+embedded Lie subgroup structure on $`G_p`, with model space {lean}`F`,
+$`\dim F + \dim [p, \mathfrak{g}] = \dim G`.
+-/
 theorem finrank_add_finrank_range_ad
     (hB : Representation.IsInvariantForm (adjointRepresentation ℝ I G) B)
     (hsep : B.SeparatingLeft) (p : GroupLieAlgebra I G) {F : Type*} [NormedAddCommGroup F]
@@ -454,8 +481,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 attribute [local instance] lieGroupOne
 
-/-- **The infinitesimal stabilizer is invariant under the stabilizer**: for `g` in the coadjoint
-stabilizer `G_ν`, `Ad_g` maps the infinitesimal stabilizer `𝔤_ν` into itself. -/
+/-- *The infinitesimal stabilizer is invariant under the stabilizer*: for {lean}`g` in the coadjoint
+stabilizer $`G_{\nu}`, $`\operatorname{Ad}_g` maps the infinitesimal stabilizer
+$`\mathfrak{g}_{\nu}` into itself.
+-/
 theorem adjointContinuousLinearMap_mem_lieAnnihilator_of_mem_stabilizer
     {ν : Module.Dual 𝕜 (GroupLieAlgebra I G)} {g : G}
     (hg : g ∈ (coadjointRepresentation 𝕜 I G).stabilizer ν) {ξ : GroupLieAlgebra I G}
@@ -466,8 +495,8 @@ theorem adjointContinuousLinearMap_mem_lieAnnihilator_of_mem_stabilizer
   rw [h] at hξ
   rwa [LieSubalgebra.mem_comap, LieEquiv.coe_toLieHom, tangentAd_apply] at hξ
 
-/-- The infinitesimal coadjoint stabilizer `𝔤_ν`, as a subrepresentation of the adjoint
-representation of a subgroup `K` of the coadjoint stabilizer `G_ν`. -/
+/-- The infinitesimal coadjoint stabilizer $`\mathfrak{g}_{\nu}`, as a subrepresentation of the
+adjoint representation of a subgroup {lean}`K` of the coadjoint stabilizer $`G_{\nu}`. -/
 def lieAnnihilatorSubrepresentation (ν : Module.Dual 𝕜 (GroupLieAlgebra I G)) {K : Subgroup G}
     (hK : K ≤ (coadjointRepresentation 𝕜 I G).stabilizer ν) :
     Subrepresentation ((adjointRepresentation 𝕜 I G).comp K.subtype) where
@@ -477,7 +506,8 @@ def lieAnnihilatorSubrepresentation (ν : Module.Dual 𝕜 (GroupLieAlgebra I G)
       adjointRepresentation_apply, LieSubalgebra.mem_toSubmodule] using
       adjointContinuousLinearMap_mem_lieAnnihilator_of_mem_stabilizer (hK g.property) hξ
 
-/-- The underlying submodule of `TauCeti.Lie.lieAnnihilatorSubrepresentation` is `𝔤_ν`. -/
+/-- The underlying submodule of {name}`TauCeti.Lie.lieAnnihilatorSubrepresentation` is
+$`\mathfrak{g}_{\nu}`. -/
 @[simp]
 theorem toSubmodule_lieAnnihilatorSubrepresentation (ν : Module.Dual 𝕜 (GroupLieAlgebra I G))
     {K : Subgroup G} (hK : K ≤ (coadjointRepresentation 𝕜 I G).stabilizer ν) :
@@ -487,7 +517,8 @@ theorem toSubmodule_lieAnnihilatorSubrepresentation (ν : Module.Dual 𝕜 (Grou
   -- must not be inferred `@[defeq]`.
   (rfl)
 
-/-- Membership in `TauCeti.Lie.lieAnnihilatorSubrepresentation` is membership in `𝔤_ν`. -/
+/-- Membership in {name}`TauCeti.Lie.lieAnnihilatorSubrepresentation` is membership in
+$`\mathfrak{g}_{\nu}`. -/
 @[simp]
 theorem mem_lieAnnihilatorSubrepresentation_iff {ν : Module.Dual 𝕜 (GroupLieAlgebra I G)}
     {K : Subgroup G} {hK : K ≤ (coadjointRepresentation 𝕜 I G).stabilizer ν}
@@ -514,8 +545,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   {ν : Module.Dual ℝ (GroupLieAlgebra I G)}
 
-/-- **A label fixed by the coadjoint action is infinitesimally central**: if `Ad*_g ν = ν` for
-every `g ∈ G`, the infinitesimal stabilizer `𝔤_ν` is all of `𝔤`. -/
+/-- *A label fixed by the coadjoint action is infinitesimally central*: if
+$`\operatorname{Ad}^*_g \nu = \nu` for every $`g \in G`, the infinitesimal stabilizer
+$`\mathfrak{g}_{\nu}` is all of $`\mathfrak{g}`. -/
 theorem lieAnnihilator_eq_top_of_mem_invariants
     (hν : ν ∈ (coadjointRepresentation ℝ I G).invariants) :
     lieAnnihilator ℝ (GroupLieAlgebra I G) ν = ⊤ := by
@@ -537,9 +569,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
 
-/-- **An `Ad`-invariant linear map kills brackets.** If a continuous linear map `L` on the Lie
-algebra satisfies `L (Ad_g X) = L X` for every `g ∈ G`, then `L ⁅a, b⁆ = 0`: every covector
-`φ ∘ L` is fixed by the coadjoint action, hence vanishes on brackets. -/
+/-- *An {name}`Ad`-invariant linear map kills brackets.* If a continuous linear map {lean}`L` on the
+Lie algebra satisfies $`L(\operatorname{Ad}_g X) = L(X)` for every $`g \in G`, then
+{lean}`L (⁅a, b⁆ : GroupLieAlgebra I G) = 0`: every covector $`\varphi \circ L` is fixed by the
+coadjoint action, hence vanishes on brackets. -/
 theorem apply_lie_eq_zero_of_apply_adjointContinuousLinearMap_eq {F : Type*} [AddCommGroup F]
     [Module ℝ F] [TopologicalSpace F] {L : E →L[ℝ] F}
     (hL : ∀ (g : G) (X : E), L (adjointContinuousLinearMap (I := I) g X) = L X)

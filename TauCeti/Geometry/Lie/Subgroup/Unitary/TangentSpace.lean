@@ -21,60 +21,70 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent spaces of a closed subgroup of the unitary group
 
-By the closed-subgroup theorem, a closed subgroup `G` of the unitary group
-`U(n) = Matrix.unitaryGroup n 𝕜` (over `ℝ` or `ℂ`) is a compact embedded submanifold of the real
-vector space of `n × n` matrices. This file describes its tangent space at each `g ∈ G` as a real
-subspace of the matrices: it is `g 𝔤 = 𝔤 g`, where `𝔤 = ClosedSubgroup.matrixLieAlgebra G` is the
-Lie algebra of `G`.
+By the closed-subgroup theorem, a closed subgroup $`G` of the unitary group $`U(n)`, that is
+{name}`Matrix.unitaryGroup` of $`n` and $`\Bbbk` (over $`\mathbb{R}` or $`\mathbb{C}`) is a compact
+embedded submanifold of the real vector space of $`n \times n` matrices. This file describes its
+tangent space at each $`g \in G` as a real subspace of the matrices: it is
+$`g \mathfrak{g} = \mathfrak{g} g`, where $`\mathfrak{g}`, the
+{name}`ClosedSubgroup.matrixLieAlgebra` of $`G` is the Lie algebra of $`G`.
 
-The tangent space is taken to be the tangent cone `tangentConeAt ℝ G g` of `G` at `g`, the set
-of all limits of rescaled secants `cₖ • (gₖ - g)` with `gₖ ∈ G` tending to `g`. This notion
-depends only on `G` as a set of matrices, not on a chosen manifold structure, and a map that is
-differentiable at `g` has its derivative on this cone determined by its values on `G`. So, for
-instance, the derivative at `g` of a retraction of a neighbourhood of `G` onto `G` is the
-identity on `g 𝔤`.
+The tangent space is taken to be the tangent cone $`\operatorname{tangentConeAt}(\mathbb{R}, G, g)`
+of $`G` at $`g`, the set of all limits of rescaled secants $`c_k \cdot (g_k - g)` with $`g_k \in G`
+tending to $`g`. This notion depends only on $`G` as a set of matrices, not on a chosen manifold
+structure, and a map that is differentiable at $`g` has its derivative on this cone determined by
+its values on $`G`. So, for instance, the derivative at $`g` of a retraction of a neighbourhood of
+$`G` onto $`G` is the identity on $`g \mathfrak{g}`.
 
-The inclusion `g 𝔤 ⊆ tangentConeAt ℝ G g` holds because `t ↦ g exp (t X)` is a curve in `G` with
-velocity `g X` at `t = 0`. For the converse, left multiplication by `g⁻¹` reduces to `g = 1`. There,
-a local logarithm, the inverse of `exp` near `0` given by the inverse function theorem, has
-derivative the identity at `1`, and so carries the tangent cone of `G` at `1` into the tangent
-cone at `0` of `{Y : exp Y ∈ G}`. That cone lies in `𝔤` by the limit criterion
-`ClosedSubgroup.mem_matrixLieAlgebra_of_tendsto`. Finally `Ad(g) 𝔤 = 𝔤` gives `g 𝔤 = 𝔤 g`.
+The inclusion $`g(\mathfrak{g}) \subseteq \operatorname{tangentConeAt}(\mathbb{R}, G, g)` holds
+because $`t \mapsto g \exp(t X)` is a curve in $`G` with velocity $`g X` at $`t = 0`. For the
+converse, left multiplication by $`g^{-1}` reduces to $`g = 1`. There, a local logarithm, the
+inverse of $`\exp` near $`0` given by the inverse function theorem, has derivative the identity at
+$`1`, and so carries the tangent cone of $`G` at $`1` into the tangent cone at $`0` of
+$`\{Y : \exp(Y) \in G\}`. That cone lies in $`\mathfrak{g}` by the limit criterion
+{name}`ClosedSubgroup.mem_matrixLieAlgebra_of_tendsto`. Finally
+$`\operatorname{Ad}(g) \mathfrak{g} = \mathfrak{g}` gives $`g \mathfrak{g} = \mathfrak{g} g`.
 
 ## Main definitions
 
-* `ClosedSubgroup.matrixTangentSpace`: the subspace `g 𝔤` of the matrices, for `g ∈ G`.
+* {forward}`ClosedSubgroup.matrixTangentSpace`: the subspace $`g \mathfrak{g}` of the matrices, for
+  $`g \in G`.
 
 ## Main results
 
-* `ClosedSubgroup.mem_matrixTangentSpace_iff`: `V ∈ g 𝔤` exactly when `g⁻¹ V ∈ 𝔤`.
-* `ClosedSubgroup.matrixTangentSpace_eq_map_mulRight`: `g 𝔤 = 𝔤 g`.
-* `ClosedSubgroup.mem_posTangentConeAt_of_mem_matrixTangentSpace`: `g 𝔤` lies in the positive
-  tangent cone of `G` at `g`.
-* `ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`: the tangent cone of `G` at `g` is `g 𝔤`.
-* `ClosedSubgroup.contMDiff_subtypeVal_subtypeVal`: the matrix inclusion `G → Matrix n n 𝕜` is
-  smooth for the canonical Lie-group structure on `G` under `Matrix.linftyOpTopologicalSpace`,
-  factoring through `ClosedSubgroup.pullbackDiffeomorphToGL` via
-  `ClosedSubgroup.subtypeVal_subtypeVal_eq_comp_pullbackDiffeomorphToGL`.
-* `ClosedSubgroup.range_mvfderiv_subtypeVal_subtypeVal`: the manifold differential of the matrix
-  inclusion `G → Matrix n n 𝕜` at `g ∈ G` has range `g 𝔤`.
-* `ClosedSubgroup.isSmoothEmbedding_subtypeVal_subtypeVal`,
-  `ClosedSubgroup.injective_mfderiv_subtypeVal_subtypeVal`,
-  `ClosedSubgroup.contMDiff_iff_comp_subtypeVal_subtypeVal`: the matrix inclusion
-  `G → Matrix n n 𝕜` is a smooth embedding, so for `r ≤ ∞` a map into `G` is `C^r` if and only if
-  its underlying matrix-valued map is `C^r`.
-* `ClosedSubgroup.contMDiff_liftOfMemOn`: `ClosedSubgroup.liftOfMemOn` preserves `C^r` regularity
-  for `r ≤ ∞`.
-* `ClosedSubgroup.fderiv_apply_mem_matrixTangentSpace`: the derivative at `x` of a map with values
-  in `G` near `x` lies in the tangent space of `G` at its value.
+* {forward}`ClosedSubgroup.mem_matrixTangentSpace_iff`: $`V \in g \mathfrak{g}` exactly when
+  $`g^{-1} V \in \mathfrak{g}`.
+* {forward}`ClosedSubgroup.matrixTangentSpace_eq_map_mulRight`: $`g \mathfrak{g} = \mathfrak{g} g`.
+* {forward}`ClosedSubgroup.mem_posTangentConeAt_of_mem_matrixTangentSpace`: $`g \mathfrak{g}` lies
+  in the positive tangent cone of $`G` at $`g`.
+* {forward}`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`: the tangent cone of $`G` at $`g` is
+  $`g \mathfrak{g}`.
+* {forward}`ClosedSubgroup.contMDiff_subtypeVal_subtypeVal`: the matrix inclusion
+  {forward_lean}`G → Matrix n n 𝕜` is smooth for the canonical Lie-group structure on $`G` under
+  {name}`Matrix.linftyOpTopologicalSpace`, factoring through
+  {forward}`ClosedSubgroup.pullbackDiffeomorphToGL` via
+  {forward}`ClosedSubgroup.subtypeVal_subtypeVal_eq_comp_pullbackDiffeomorphToGL`.
+* {forward}`ClosedSubgroup.range_mvfderiv_subtypeVal_subtypeVal`: the manifold differential of the
+  matrix inclusion {forward_lean}`G → Matrix n n 𝕜` at $`g \in G` has range $`g \mathfrak{g}`.
+* {forward}`ClosedSubgroup.isSmoothEmbedding_subtypeVal_subtypeVal`,
+  {forward}`ClosedSubgroup.injective_mfderiv_subtypeVal_subtypeVal`,
+  {forward}`ClosedSubgroup.contMDiff_iff_comp_subtypeVal_subtypeVal`: the matrix inclusion
+  {forward_lean}`G → Matrix n n 𝕜` is a smooth embedding, so for $`r \le \infty` a map into $`G` is
+  $`C^r` if and only if its underlying matrix-valued map is $`C^r`.
+* {forward}`ClosedSubgroup.contMDiff_liftOfMemOn`: {name}`ClosedSubgroup.liftOfMemOn` preserves
+  $`C^r` regularity for $`r \le \infty`.
+* {forward}`ClosedSubgroup.fderiv_apply_mem_matrixTangentSpace`: the derivative at $`x` of a map
+  with values in $`G` near $`x` lies in the tangent space of $`G` at its value.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts in
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
   Mathematics 222, Springer (2015), Sections 3.3 and 3.7.
 -/
 
@@ -96,20 +106,21 @@ section
 variable {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
 
 variable (G) in
-/-- The tangent space `g 𝔤 = {g X : X ∈ 𝔤}` at `g ∈ G` of a closed subgroup `G` of `U(n)`, as a
-real subspace of the matrices. By `ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace` it is the
-tangent cone of `G` at `g`, and by `ClosedSubgroup.matrixTangentSpace_eq_map_mulRight` it is also
-`𝔤 g`. -/
+/-- The tangent space $`g \mathfrak{g} = \{g X : X \in \mathfrak{g}\}` at $`g \in G` of a closed
+subgroup {lean}`G` of $`U(n)`, as a real subspace of the matrices. By
+{forward}`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace` it is the tangent cone of {lean}`G` at
+{lean}`g`, and by {forward}`ClosedSubgroup.matrixTangentSpace_eq_map_mulRight` it is also
+$`\mathfrak{g} g`. -/
 def matrixTangentSpace (g : G) : Submodule ℝ (Matrix n n 𝕜) :=
   G.matrixLieAlgebra.toSubmodule.map (LinearMap.mulLeft ℝ (g : Matrix n n 𝕜))
 
-/-- `g X` lies in the tangent space at `g` for every `X` in the Lie algebra. -/
+/-- $`g X` lies in the tangent space at {lean}`g` for every {lean}`X` in the Lie algebra. -/
 theorem mul_mem_matrixTangentSpace (g : G) {X : Matrix n n 𝕜} (hX : X ∈ G.matrixLieAlgebra) :
     (g : Matrix n n 𝕜) * X ∈ G.matrixTangentSpace g :=
   ⟨X, hX, rfl⟩
 
-/-- A matrix `V` lies in the tangent space `g 𝔤` exactly when `g⁻¹ V ∈ 𝔤`; for a unitary `g` the
-inverse is `star g`. -/
+/-- A matrix {lean}`V` lies in the tangent space $`g \mathfrak{g}` exactly when
+$`g^{-1} V \in \mathfrak{g}`; for a unitary {lean}`g` the inverse is $`\operatorname{star}(g)`. -/
 @[simp]
 theorem mem_matrixTangentSpace_iff {g : G} {V : Matrix n n 𝕜} :
     V ∈ G.matrixTangentSpace g ↔ star (g : Matrix n n 𝕜) * V ∈ G.matrixLieAlgebra := by
@@ -119,8 +130,8 @@ theorem mem_matrixTangentSpace_iff {g : G} {V : Matrix n n 𝕜} :
   · intro hV
     exact ⟨_, hV, by simp [← mul_assoc]⟩
 
-/-- A matrix `V` lies in the tangent space at `g` exactly when `V g⁻¹ ∈ 𝔤`; for a unitary `g` the
-inverse is `star g`. -/
+/-- A matrix {lean}`V` lies in the tangent space at {lean}`g` exactly when
+$`V g^{-1} \in \mathfrak{g}`; for a unitary {lean}`g` the inverse is $`\operatorname{star}(g)`. -/
 theorem mem_matrixTangentSpace_iff_mul_star {g : G} {V : Matrix n n 𝕜} :
     V ∈ G.matrixTangentSpace g ↔ V * star (g : Matrix n n 𝕜) ∈ G.matrixLieAlgebra := by
   rw [mem_matrixTangentSpace_iff]
@@ -131,8 +142,8 @@ theorem mem_matrixTangentSpace_iff_mul_star {g : G} {V : Matrix n n 𝕜} :
   · intro h
     simpa [mul_assoc] using mul_mul_star_mem_matrixLieAlgebra (inv_mem g.property) h
 
-/-- **`g 𝔤 = 𝔤 g`.** The tangent space at `g` is also the image of the Lie algebra under right
-multiplication by `g`. -/
+/-- *$`g \mathfrak{g} = \mathfrak{g} g`.* The tangent space at {lean}`g` is also the image of the
+Lie algebra under right multiplication by {lean}`g`. -/
 theorem matrixTangentSpace_eq_map_mulRight (g : G) :
     G.matrixTangentSpace g =
       G.matrixLieAlgebra.toSubmodule.map (LinearMap.mulRight ℝ (g : Matrix n n 𝕜)) := by
@@ -154,7 +165,7 @@ section TangentCone
 
 open scoped Matrix.Norms.Operator
 
-/-- If `exp Y` lies in `G`, so does `exp (-Y)`. -/
+/-- If $`\exp Y` lies in {lean}`G`, so does $`\exp (-Y)`. -/
 private theorem exists_eq_exp_neg {Y : Matrix n n 𝕜}
     (hY : ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp Y) :
     ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp (-Y) := by
@@ -165,7 +176,7 @@ private theorem exists_eq_exp_neg {Y : Matrix n n 𝕜}
   rw [Matrix.UnitaryGroup.inv_val]
   exact (left_inv_eq_right_inv h (Unitary.mul_star_self_of_mem g.property)).symm
 
-/-- The tangent cone at `0` of `{Y : exp Y ∈ G}` lies in the Lie algebra. -/
+/-- The tangent cone at $`0` of $`\{Y : \exp(Y) \in G\}` lies in the Lie algebra. -/
 private theorem tangentConeAt_setOf_exp_subset :
     tangentConeAt ℝ {Y : Matrix n n 𝕜 | ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp Y} 0 ⊆
       G.matrixLieAlgebra := by
@@ -186,7 +197,7 @@ private theorem tangentConeAt_setOf_exp_subset :
       exact exists_eq_exp_neg hk
     · rwa [abs_of_pos h, inv_mul_cancel₀ h.ne', one_smul]
 
-/-- The tangent cone of `G` at `1` lies in the Lie algebra. -/
+/-- The tangent cone of {lean}`G` at $`1` lies in the Lie algebra. -/
 private theorem tangentConeAt_one_subset :
     tangentConeAt ℝ (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) 1 ⊆
       G.matrixLieAlgebra := by
@@ -221,8 +232,9 @@ private theorem tangentConeAt_one_subset :
   rintro _ ⟨M, ⟨⟨g, hg, rfl⟩, hM⟩, rfl⟩
   exact ⟨g, hg, hM.symm⟩
 
-/-- Every vector `g X`, `X ∈ 𝔤`, of the tangent space at `g` is a velocity of a curve in `G`
-starting at `g`, so it lies in the positive tangent cone of `G` at `g`. -/
+/-- Every vector $`g X`, $`X \in \mathfrak{g}`, of the tangent space at {lean}`g` is a velocity of a
+curve in {lean}`G` starting at {lean}`g`, so it lies in the positive tangent cone of {lean}`G` at
+{lean}`g`. -/
 theorem mem_posTangentConeAt_of_mem_matrixTangentSpace {g : G} {V : Matrix n n 𝕜}
     (hV : V ∈ G.matrixTangentSpace g) :
     V ∈ posTangentConeAt (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
@@ -242,8 +254,8 @@ theorem mem_posTangentConeAt_of_mem_matrixTangentSpace {g : G} {V : Matrix n n �
     hγ.hasDerivWithinAt.mem_posTangentConeAt rfl hmem
   simpa using h
 
-/-- **The tangent space of a closed subgroup of `U(n)`.** The tangent cone of `G` at `g ∈ G`, as a
-set of matrices, is the subspace `g 𝔤`. -/
+/-- *The tangent space of a closed subgroup of $`U(n)`.* The tangent cone of {lean}`G` at
+$`g \in G`, as a set of matrices, is the subspace $`g \mathfrak{g}`. -/
 theorem tangentConeAt_eq_matrixTangentSpace (g : G) :
     tangentConeAt ℝ (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) (g : Matrix n n 𝕜) =
       G.matrixTangentSpace g := by
@@ -263,9 +275,10 @@ theorem tangentConeAt_eq_matrixTangentSpace (g : G) :
     exact ⟨g⁻¹ * h, mul_mem (inv_mem g.property) hh, by simp⟩
   · exact tangentConeAt_mono_field (mem_posTangentConeAt_of_mem_matrixTangentSpace hV)
 
-/-- **The derivative of a `G`-valued map lies in the tangent space.** If `O` takes values in `G`
-near `x`, then every directional derivative `∂ᵥO(x)` lies in the tangent space `g 𝔤` of `G` at
-`g = O x`. No differentiability is assumed: where `O` is not differentiable, `fderiv` is `0`. -/
+/-- *The derivative of a {lean}`G`-valued map lies in the tangent space.* If {lean}`O` takes values
+in {lean}`G` near {lean}`x`, then every directional derivative $`\partial_v O(x)` lies in the
+tangent space $`g \mathfrak{g}` of {lean}`G` at {lean}`g = O x`. No differentiability is assumed:
+where {lean}`O` is not differentiable, {name}`fderiv` is $`0`. -/
 theorem fderiv_apply_mem_matrixTangentSpace {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {O : E → Matrix n n 𝕜} {x : E} {g : G}
     (hO : ∀ᶠ y in 𝓝 x, O y ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
@@ -292,8 +305,8 @@ attribute [local instance] NormedAddCommGroup.toSeminormedAddCommGroup
 
 attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContinuousStar
 
-/-- The smooth diffeomorphism `G ≃ₘ^∞ G.toGL` obtained by pulling back the embedded Lie-subgroup
-manifold structure of `G.toGL` along `G.equivToGL`. -/
+/-- The smooth diffeomorphism from {lean}`G` to {lean}`G.toGL` obtained by pulling back the embedded
+Lie-subgroup manifold structure of {lean}`G.toGL` along {lean}`G.equivToGL`. -/
 def pullbackDiffeomorphToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     let _ := (embeddedLieSubgroupData G).chartedSpace
     G ≃ₘ^∞⟮𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule),
@@ -301,7 +314,7 @@ def pullbackDiffeomorphToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
   let _ := (embeddedLieSubgroupData G).chartedSpace
   G.equivToGL.toHomeomorph.pullbackDiffeomorph _ ∞
 
-/-- On underlying points, `pullbackDiffeomorphToGL G` agrees with `G.equivToGL`. -/
+/-- On underlying points, {lean}`pullbackDiffeomorphToGL G` agrees with {lean}`G.equivToGL`. -/
 @[simp]
 theorem coe_pullbackDiffeomorphToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     (g : G) : pullbackDiffeomorphToGL G g = G.equivToGL g :=
@@ -310,7 +323,8 @@ theorem coe_pullbackDiffeomorphToGL (G : ClosedSubgroup (Matrix.unitaryGroup n �
     (I := 𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule))
     (n := ∞) G.equivToGL.toHomeomorph) g
 
-/-- The matrix inclusion `G → Matrix n n 𝕜` factors through `pullbackDiffeomorphToGL G`. -/
+/-- The matrix inclusion {lean}`G → Matrix n n 𝕜` factors through {lean}`pullbackDiffeomorphToGL G`.
+-/
 theorem subtypeVal_subtypeVal_eq_comp_pullbackDiffeomorphToGL
     (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     (fun g : G ↦ ((g : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜)) =
@@ -320,8 +334,8 @@ theorem subtypeVal_subtypeVal_eq_comp_pullbackDiffeomorphToGL
   rw [Function.comp_apply, coe_pullbackDiffeomorphToGL]
   exact (coe_equivToGL G g).symm
 
-/-- For the canonical Lie-group structure on `G` (with the operator-norm topology selected), the
-matrix inclusion `G → Matrix n n 𝕜` is smooth. -/
+/-- For the canonical Lie-group structure on {lean}`G` (with the operator-norm topology selected),
+the matrix inclusion {lean}`G → Matrix n n 𝕜` is smooth. -/
 theorem contMDiff_subtypeVal_subtypeVal (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     ContMDiff 𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule)
       𝓘(ℝ, Matrix n n 𝕜) ∞ (fun g : G ↦ ((g : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜)) := by
@@ -330,9 +344,9 @@ theorem contMDiff_subtypeVal_subtypeVal (G : ClosedSubgroup (Matrix.unitaryGroup
   exact (embeddedLieSubgroupData G).contMDiff_unitsVal_subtypeVal.comp
     (pullbackDiffeomorphToGL G).contMDiff
 
-/-- For the canonical Lie-group structure on `G` (with the operator-norm topology selected), at any
-`g ∈ G` the range of the differential of the matrix inclusion `G → Matrix n n 𝕜` at `g` is the
-left translate `g · 𝔤 = G.matrixTangentSpace g`. -/
+/-- For the canonical Lie-group structure on {lean}`G` (with the operator-norm topology selected),
+at any $`g \in G` the range of the differential of the matrix inclusion {lean}`G → Matrix n n 𝕜` at
+{lean}`g` is the left translate $`g \cdot \mathfrak{g}` = {lean}`G.matrixTangentSpace g`. -/
 theorem range_mvfderiv_subtypeVal_subtypeVal {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     (g : G) :
     (mvfderiv 𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule)
@@ -348,7 +362,7 @@ theorem range_mvfderiv_subtypeVal_subtypeVal {G : ClosedSubgroup (Matrix.unitary
   simpa only [coe_equivToGL, ← matrixLieAlgebra_eq_linearLieSubalgebra,
     matrixTangentSpace] using h
 
-/-- **The matrix inclusion `G → Matrix n n 𝕜` is a smooth embedding.** -/
+/-- *The matrix inclusion {lean}`G → Matrix n n 𝕜` is a smooth embedding.* -/
 theorem isSmoothEmbedding_subtypeVal_subtypeVal (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     Manifold.IsSmoothEmbedding
       𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule)
@@ -358,7 +372,8 @@ theorem isSmoothEmbedding_subtypeVal_subtypeVal (G : ClosedSubgroup (Matrix.unit
   exact isSmoothEmbedding_comp_diffeomorph (pullbackDiffeomorphToGL G)
     (embeddedLieSubgroupData G).isSmoothEmbedding_unitsVal_subtypeVal
 
-/-- At every `g ∈ G`, the differential of the matrix inclusion `G → Matrix n n 𝕜` is injective. -/
+/-- At every $`g \in G`, the differential of the matrix inclusion {lean}`G → Matrix n n 𝕜` is
+injective. -/
 theorem injective_mfderiv_subtypeVal_subtypeVal (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     (g : G) :
     Function.Injective
@@ -367,8 +382,8 @@ theorem injective_mfderiv_subtypeVal_subtypeVal (G : ClosedSubgroup (Matrix.unit
   ((isSmoothEmbedding_subtypeVal_subtypeVal G).isImmersion.isImmersionAt g).mfderiv_injective
     (by simp)
 
-/-- A map into a closed subgroup `G ≤ U(n)` is `C^r` (for `r ≤ ∞`) if and only if the underlying
-matrix-valued map is `C^r`. -/
+/-- A map into a closed subgroup $`G \le U(n)` is $`C^r` (for $`r \le \infty`) if and only if the
+underlying matrix-valued map is $`C^r`. -/
 theorem contMDiff_iff_comp_subtypeVal_subtypeVal {EM HM M : Type*} [NormedAddCommGroup EM]
     [NormedSpace ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM} [TopologicalSpace M]
     [ChartedSpace HM M] {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
@@ -379,8 +394,9 @@ theorem contMDiff_iff_comp_subtypeVal_subtypeVal {EM HM M : Type*} [NormedAddCom
         (fun x ↦ ((O x : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜)) :=
   ((isSmoothEmbedding_subtypeVal_subtypeVal G).of_le hr).contMDiff_iff_comp
 
-/-- If `O : E → Matrix n n 𝕜` is `C^r` (for `r ≤ ∞`) on an open subset `X ⊆ E` and takes values
-in `G` on `X`, then its lift `G.liftOfMemOn hOmem : X → G` is `C^r`. -/
+/-- If {lean}`O : E → Matrix n n 𝕜` is $`C^r` (for $`r \le \infty`) on an open subset
+$`X \subseteq E` and takes values in {lean}`G` on {lean}`X`, then its lift
+{lean}`G.liftOfMemOn hOmem : X → G` is $`C^r`. -/
 theorem contMDiff_liftOfMemOn (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : TopologicalSpace.Opens E}
     {r : ℕ∞ω} (hr : r ≤ ∞) {O : E → Matrix n n 𝕜} (hO : ContDiffOn ℝ r O X)

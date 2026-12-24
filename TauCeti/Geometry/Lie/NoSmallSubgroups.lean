@@ -10,38 +10,44 @@ public import TauCeti.Topology.Algebra.Group.NoSmallSubgroups
 
 import TauCeti.Geometry.Lie.Basic
 import TauCeti.Geometry.Lie.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional real Lie groups have no small subgroups
 
-Every finite-dimensional real Lie group `G` satisfies `TauCeti.HasNoSmallSubgroups G`.
+Every finite-dimensional real Lie group $`G` satisfies {name}`TauCeti.HasNoSmallSubgroups` for $`G`.
 
-Near `0` in the Lie algebra `LeftInvariantDerivation I G`, the local logarithm `lieLog` satisfies
-`lieLog (lieExp X) = X` on some open ball `Metric.ball 0 R` (`eventually_lieLog_lieExp`), and near
-`1` in `G` it satisfies `lieExp (lieLog g) = g` (`eventually_lieExp_lieLog`). Setting `r = R / 2`
-and taking the identity neighbourhood `U` where `lieExp (lieLog g) = g` and `‖lieLog g‖ < r`, any
-element `g` all of whose natural-number powers stay in `U` has `X = lieLog g` satisfying
-`‖k • X‖ < r` for every `k : ℕ` by induction: `‖k • X‖ < r` and `‖X‖ < r` force
-`‖(k + 1) • X‖ < 2 * r = R`, where `lieLog` inverts `lieExp ((k + 1) • X) = g ^ (k + 1) ∈ U`.
-Archimedean unboundedness of `k • ‖X‖` then forces `X = 0` and `g = 1`.
+Near $`0` in the Lie algebra {name}`LeftInvariantDerivation` of $`I` and $`G`, the local logarithm
+{name}`lieLog` satisfies $`\operatorname{lieLog}(\operatorname{lieExp}(X)) = X` on some open ball
+{forward_lean}`Metric.ball 0 R` ({name}`eventually_lieLog_lieExp`), and near $`1` in $`G` it
+satisfies $`\operatorname{lieExp}(\operatorname{lieLog}(g)) = g` ({name}`eventually_lieExp_lieLog`).
+Setting $`r = R / 2` and taking the identity neighbourhood $`U` where
+$`\operatorname{lieExp}(\operatorname{lieLog}(g)) = g` and $`\|\operatorname{lieLog}(g)\| < r`, any
+element $`g` all of whose natural-number powers stay in $`U` has $`X = \operatorname{lieLog}(g)`
+satisfying $`\|k \cdot X\| < r` for every $`k : \mathbb{N}` by induction: $`\|k \cdot X\| < r` and
+$`\|X\| < r` force $`\|(k + 1) \cdot X\| < 2 \cdot r = R`, where {name}`lieLog` inverts
+$`\operatorname{lieExp}((k + 1) \cdot X) = g^{k + 1} \in U`. Archimedean unboundedness of
+$`k \cdot \|X\|` then forces $`X = 0` and $`g = 1`.
 
 As an immediate corollary, every continuous homomorphism from a profinite group into a
-finite-dimensional real Lie group has open kernel (`TauCeti.Lie.isOpen_ker_of_lieGroup`).
+finite-dimensional real Lie group has open kernel ({forward}`TauCeti.Lie.isOpen_ker_of_lieGroup`).
 
 ## Main results
 
-* `TauCeti.Lie.exists_mem_nhds_one_forall_pow_mem_imp_eq_one`: in a finite-dimensional real Lie
-  group, some identity neighbourhood `U ∈ 𝓝 1` has `1` as the only element all of whose
-  natural-number powers lie in `U`.
-* `TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`: every finite-dimensional real Lie group has no
-  small subgroups.
-* `TauCeti.Lie.isOpen_ker_of_lieGroup`: every continuous homomorphism from a profinite group into
-  a finite-dimensional real Lie group has open kernel.
+* {forward}`TauCeti.Lie.exists_mem_nhds_one_forall_pow_mem_imp_eq_one`: in a finite-dimensional real
+  Lie group, some identity neighbourhood $`U \in \mathcal{N} 1` has $`1` as the only element all of
+  whose natural-number powers lie in $`U`.
+* {forward}`TauCeti.Lie.hasNoSmallSubgroups_of_lieGroup`: every finite-dimensional real Lie group
+  has no small subgroups.
+* {forward}`TauCeti.Lie.isOpen_ker_of_lieGroup`: every continuous homomorphism from a profinite
+  group into a finite-dimensional real Lie group has open kernel.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Problem 20-8.
-* T. Tao, *Hilbert's Fifth Problem and Related Topics*, AMS GSM 153 (2014), Proposition 1.2.2.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Problem 20-8.
+* T. Tao, _Hilbert's Fifth Problem and Related Topics_, AMS GSM 153 (2014), Proposition 1.2.2.
 -/
 
 public section
@@ -60,8 +66,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H]
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G]
 
-/-- In a finite-dimensional real Lie group, there is an identity neighbourhood `U ∈ 𝓝 1` such that
-`1` is the only element all of whose natural-number powers lie in `U`. -/
+/-- In a finite-dimensional real Lie group, there is an identity neighbourhood
+$`U \in \mathcal{N} 1` such that $`1` is the only element all of whose natural-number powers lie in
+$`U`. -/
 theorem exists_mem_nhds_one_forall_pow_mem_imp_eq_one
     (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G] :
     ∃ U ∈ 𝓝 (1 : G), ∀ g : G, (∀ n : ℕ, g ^ n ∈ U) → g = 1 := by
@@ -112,7 +119,7 @@ theorem exists_mem_nhds_one_forall_pow_mem_imp_eq_one
     exact (hnsmul_lt k).not_gt hle
   rw [← hg1.1, hX0, lieExp_zero]
 
-/-- **Every finite-dimensional real Lie group has no small subgroups.** -/
+/-- *Every finite-dimensional real Lie group has no small subgroups.* -/
 theorem hasNoSmallSubgroups_of_lieGroup (I : ModelWithCorners ℝ E H) [LieGroup I ∞ G] :
     HasNoSmallSubgroups G :=
   HasNoSmallSubgroups.of_forall_pow_mem (exists_mem_nhds_one_forall_pow_mem_imp_eq_one I)

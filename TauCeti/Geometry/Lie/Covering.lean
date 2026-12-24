@@ -15,6 +15,9 @@ import TauCeti.Topology.Homotopy.Covering
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Lie.AutomaticSmoothness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie homomorphisms with invertible differential
@@ -31,23 +34,23 @@ graph subgroups.
 
 ## Main results
 
-* `MonoidHom.isLocalDiffeomorph_of_isLocalHomeomorph`: local homeomorphisms of Lie groups
+* {forward}`MonoidHom.isLocalDiffeomorph_of_isLocalHomeomorph`: local homeomorphisms of Lie groups
   are smooth local diffeomorphisms.
-* `ContMDiffMonoidMorphism.isLocalHomeomorph_iff_lieMap_bijective`: the local criterion.
-* `ContMDiffMonoidMorphism.isLocalDiffeomorph_iff_isLocalHomeomorph`: equivalence of local
+* {forward}`ContMDiffMonoidMorphism.isLocalHomeomorph_iff_lieMap_bijective`: the local criterion.
+* {forward}`ContMDiffMonoidMorphism.isLocalDiffeomorph_iff_isLocalHomeomorph`: equivalence of local
   differential and topological isomorphisms.
-* `ContMDiffMonoidMorphism.isCoveringMap_iff_lieMap_bijective`: equivalence of covering maps
-  and bijective Lie maps.
-* `ContMDiffMonoidMorphism.isCoveringMap_of_lieMap_bijective`: bijective Lie maps give covering
-  maps.
-* `ContMDiffMonoidMorphism.bijective_of_lieMap_bijective_of_simplyConnectedSpace`: the
+* {forward}`ContMDiffMonoidMorphism.isCoveringMap_iff_lieMap_bijective`: equivalence of covering
+  maps and bijective Lie maps.
+* {forward}`ContMDiffMonoidMorphism.isCoveringMap_of_lieMap_bijective`: bijective Lie maps give
+  covering maps.
+* {forward}`ContMDiffMonoidMorphism.bijective_of_lieMap_bijective_of_simplyConnectedSpace`: the
   bijectivity criterion over a simply connected target.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Cambridge Studies in
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Cambridge Studies in
   Advanced Mathematics 113 (2008), Exercise 2.3, for the covering-map assertion.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Proposition 4.40 and Problem 20-11(b),(c).
 -/
 

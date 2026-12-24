@@ -10,64 +10,72 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The side of a bicollared hypersurface is a manifold with boundary
 
-Let `M` be a topological `(n + 1)`-manifold and `f : N → M` an `n`-manifold with a bicollar
-`b : N × ℝ → M` (`TauCeti.IsBicollar`). A *side* of the bicollar is a set `C ⊆ M` which meets the
-bicollar exactly in its half `b (N × [0, ∞))`, and which is open in `M` away from the image of `f`.
-Cutting `M` along the image of `f` and keeping `C` produces a topological manifold with boundary:
-this file equips `C` with charts in the Euclidean half-space `EuclideanHalfSpace (n + 1)` and shows
-that its manifold boundary is exactly the image of `f`.
+Let $`M` be a topological $`(n + 1)`-manifold and $`f : N \to M` an $`n`-manifold with a bicollar
+$`b : N \times \mathbb{R} \to M` ({name}`TauCeti.IsBicollar`). A _side_ of the bicollar is a set
+$`C \subseteq M` which meets the bicollar exactly in its half $`b (N \times [0, \infty))`, and which
+is open in $`M` away from the image of $`f`. Cutting $`M` along the image of $`f` and keeping $`C`
+produces a topological manifold with boundary: this file equips $`C` with charts in the Euclidean
+half-space {forward_lean}`EuclideanHalfSpace (n + 1)` and shows that its manifold boundary is
+exactly the image of $`f`.
 
 The charts are of two kinds.
 
-* At a point of the image of `f`, the chart reads the bicollar backwards: a point `b (y, t)` with
-  `t ≥ 0` goes to the chart coordinates of `y` in `N` together with the normal coordinate `t`,
-  assembled into a point of the half-space by `TauCeti.EuclideanHalfSpace.collarDiffeomorph`. The
-  image of `f` is sent to the boundary hyperplane.
-* At any other point of `C`, the chart is a chart of `M`, followed by a fixed homeomorphism of
-  `ℝⁿ⁺¹` onto the open half-space `{x | 0 < x 0}` (exponentiating the zeroth coordinate). These
-  points are therefore interior points.
+* At a point of the image of $`f`, the chart reads the bicollar backwards: a point $`b(y, t)` with
+  $`t \ge 0` goes to the chart coordinates of $`y` in $`N` together with the normal coordinate $`t`,
+  assembled into a point of the half-space by {name}`TauCeti.EuclideanHalfSpace.collarDiffeomorph`.
+  The image of $`f` is sent to the boundary hyperplane.
+* At any other point of $`C`, the chart is a chart of $`M`, followed by a fixed homeomorphism of
+  $`\mathbb{R}^{n+1}` onto the open half-space $`\{x \mid 0 < x_0\}` (exponentiating the zeroth
+  coordinate). These points are therefore interior points.
 
 This is how the manifolds with boundary of geometric topology arise from closed manifolds: the
 exterior of a knot is the side of the boundary torus of a solid torus neighbourhood, and the
 complement of an open ball, deleted for a connected sum, is a side of the boundary sphere.
 
-When `M` and `N` are `C^k` manifolds and the bicollar is a `C^k` local diffeomorphism of `N × ℝ`
-into `M`, these charts have `C^k` transition maps, so the side is a `C^k` manifold with boundary.
-Between two collar charts the transition is a chart change of `N` times the identity of the
-normal coordinate, and between two interior charts it is a chart change of `M`. Between a collar
-chart and an interior chart it is the bicollar, or its inverse, read in charts: it is only defined
-at positive normal coordinate, where the truncation of the normal coordinate at `0` plays no role.
+When $`M` and $`N` are $`C^k` manifolds and the bicollar is a $`C^k` local diffeomorphism of
+$`N \times \mathbb{R}` into $`M`, these charts have $`C^k` transition maps, so the side is a $`C^k`
+manifold with boundary. Between two collar charts the transition is a chart change of $`N` times the
+identity of the normal coordinate, and between two interior charts it is a chart change of $`M`.
+Between a collar chart and an interior chart it is the bicollar, or its inverse, read in charts: it
+is only defined at positive normal coordinate, where the truncation of the normal coordinate at $`0`
+plays no role.
 
 ## Main definitions
 
-* `TauCeti.IsBicollar.sideChartedSpace`: the charted-space structure on a side of a bicollar,
-  modelled on `EuclideanHalfSpace (n + 1)`. Every charted space is a `C⁰` manifold, so this is a
-  topological manifold with boundary, and it is a smooth one when the bicollar is a smooth local
-  diffeomorphism.
+* {forward}`TauCeti.IsBicollar.sideChartedSpace`: the charted-space structure on a side of a
+  bicollar, modelled on {forward_lean}`EuclideanHalfSpace (n + 1)`. Every charted space is a $`C^0`
+  manifold, so this is a topological manifold with boundary, and it is a smooth one when the
+  bicollar is a smooth local diffeomorphism.
 
 ## Main results
 
-* `TauCeti.IsBicollar.boundary_sideChartedSpace`: the manifold boundary of the side is the image
-  of `f`.
-* `TauCeti.IsBicollar.interior_sideChartedSpace`: its manifold interior is the rest of the side.
-* `TauCeti.IsBicollar.isManifold_sideChartedSpace`: when the bicollar is a smooth local
+* {forward}`TauCeti.IsBicollar.boundary_sideChartedSpace`: the manifold boundary of the side is the
+  image of $`f`.
+* {forward}`TauCeti.IsBicollar.interior_sideChartedSpace`: its manifold interior is the rest of the
+  side.
+* {forward}`TauCeti.IsBicollar.isManifold_sideChartedSpace`: when the bicollar is a smooth local
   diffeomorphism, the side is a smooth manifold with boundary.
-* `TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into `M` is smooth.
+* {forward}`TauCeti.IsBicollar.contMDiff_subtypeVal_sideChartedSpace`: its inclusion into $`M` is
+  smooth.
 
 ## Implementation notes
 
-The charted-space structure depends on the chosen bicollar: a set `C` may be a side of several
-bicollars, so `sideChartedSpace` is a definition rather than an instance.
+The charted-space structure depends on the chosen bicollar: a set $`C` may be a side of several
+bicollars, so {forward (full := TauCeti.IsBicollar.sideChartedSpace)}`sideChartedSpace` is a
+definition rather than an instance.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341, for bicollared hypersurfaces.
-* D. Rolfsen, *Knots and Links*, Publish or Perish (1976), Section 9F, for knot exteriors as
+* D. Rolfsen, _Knots and Links_, Publish or Perish (1976), Section 9F, for knot exteriors as
   manifolds with boundary.
 -/
 
@@ -88,7 +96,7 @@ variable {n : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 namespace IsBicollar
 
 /-- The nonnegative half of a bicollar, read in the half-space model of the normal direction and
-viewed in the side `C`. -/
+viewed in the side {lean}`C`. -/
 private def collarPiece (hC : b ⁻¹' C = univ ×ˢ Ici 0) : N × EuclideanHalfSpace 1 → C :=
   codRestrict (fun p => b (p.1, p.2.val 0)) C fun p => by
     have hp : (p.1, p.2.val 0) ∈ b ⁻¹' C := by
@@ -126,9 +134,9 @@ private theorem collarPiece_apply_zero (hb : IsBicollar f b) (hC : b ⁻¹' C = 
     (y : N) : (collarPiece hC (y, 0) : M) = f y := by
   rw [coe_collarPiece, EuclideanHalfSpace.val_zero_apply, hb.apply_zero]
 
-/-- The chart of a side of a bicollar at a point `f y`: read the point through the bicollar, take
-the chart of `N` at `y` on the first coordinate, and assemble the result with the normal
-coordinate into a point of the half-space. -/
+/-- The chart of a side of a bicollar at a point {lean}`f y`: read the point through the bicollar,
+take the chart of {lean}`N` at {lean}`y` on the first coordinate, and assemble the result with the
+normal coordinate into a point of the half-space. -/
 private def collarChart (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hb : IsBicollar f b) (y : N) :
     OpenPartialHomeomorph C (EuclideanHalfSpace (n + 1)) :=
   haveI : Nonempty (N × EuclideanHalfSpace 1) := ⟨(y, 0)⟩
@@ -163,7 +171,8 @@ private theorem isOpenEmbedding_inclusion_sdiff (hCo : IsOpen (C \ range f)) :
 
 omit [ChartedSpace (EuclideanSpace ℝ (Fin (n + 1))) M] [TopologicalSpace N]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] in
-/-- The inverse of the inclusion `C \ range f → C` sends a point of `C` off `range f` to itself. -/
+/-- The inverse of the inclusion {lean}`↥(C \ range f) → ↥C` sends a point of {lean}`C` off
+{lean}`range f` to itself. -/
 private theorem inclusion_sdiff_symm_apply (hCo : IsOpen (C \ range f)) [Nonempty ↥(C \ range f)]
     {c : C} (hc : (c : M) ∉ range f) :
     ((isOpenEmbedding_inclusion_sdiff hCo).toOpenPartialHomeomorph _).symm c =
@@ -172,8 +181,9 @@ private theorem inclusion_sdiff_symm_apply (hCo : IsOpen (C \ range f)) [Nonempt
     (isOpenEmbedding_inclusion_sdiff hCo).toOpenPartialHomeomorph_left_inv
       (x := (⟨c, c.property, hc⟩ : ↥(C \ range f)))
 
-/-- The chart of a side of a bicollar at a point `x` off the image of `f`: a chart of `M` at `x`,
-followed by a homeomorphism of `ℝⁿ⁺¹` onto the open half-space. -/
+/-- The chart of a side of a bicollar at a point {lean}`x` off the image of {lean}`f`: a chart of
+{lean}`M` at {lean}`x`, followed by a homeomorphism of $`\mathbb{R}^{n+1}` onto the open half-space.
+-/
 private def interiorChart (hCo : IsOpen (C \ range f)) (x : C) (hx : (x : M) ∉ range f) :
     OpenPartialHomeomorph C (EuclideanHalfSpace (n + 1)) :=
   haveI : Nonempty ↥(C \ range f) := ⟨⟨x, x.property, hx⟩⟩
@@ -201,7 +211,7 @@ private theorem interiorChart_spec (hCo : IsOpen (C \ range f)) (x : C)
     exact Real.exp_pos _
 
 open Classical in
-/-- The preferred chart of a side of a bicollar: a collar chart on the image of `f`, and an
+/-- The preferred chart of a side of a bicollar: a collar chart on the image of {lean}`f`, and an
 interior chart elsewhere. -/
 private def sideChart (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
     (hCo : IsOpen (C \ range f)) (x : C) : OpenPartialHomeomorph C (EuclideanHalfSpace (n + 1)) :=
@@ -217,10 +227,10 @@ private theorem sideChart_spec (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×�
   · rw [sideChart, dite_eq_right h]
     exact (interiorChart_spec hCo x h).imp_right fun h0 => iff_of_false h0.ne' h
 
-/-- A side `C` of a bicollar `b` of `f : N → M` — a set meeting the bicollar exactly in its
-nonnegative half and open away from the image of `f` — is charted on the Euclidean half-space
-`EuclideanHalfSpace (n + 1)`. The image of `f` is its manifold boundary
-(`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
+/-- A side {lean}`C` of a bicollar {lean}`b` of $`f : N \to M` — a set meeting the bicollar exactly
+in its nonnegative half and open away from the image of {lean}`f` — is charted on the Euclidean
+half-space {lean}`EuclideanHalfSpace (n + 1)`. The image of {lean}`f` is its manifold boundary
+({forward}`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
 @[instance_reducible]
 def sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
     (hCo : IsOpen (C \ range f)) : ChartedSpace (EuclideanHalfSpace (n + 1)) C where
@@ -229,7 +239,7 @@ def sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
   mem_chart_source x := (sideChart_spec hb hC hCo x).1
   chart_mem_atlas x := mem_range_self x
 
-/-- The manifold boundary of a side of a bicollar of `f` is the image of `f`. -/
+/-- The manifold boundary of a side of a bicollar of {lean}`f` is the image of {lean}`f`. -/
 theorem boundary_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
     (hCo : IsOpen (C \ range f)) :
     letI := hb.sideChartedSpace (n := n) hC hCo
@@ -241,8 +251,8 @@ theorem boundary_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ 
     modelWithCornersEuclideanHalfSpace_apply, mem_ofPred_eq, mem_preimage, eq_comm (a := (0 : ℝ))]
   exact (sideChart_spec hb hC hCo x).2
 
-/-- The manifold interior of a side of a bicollar of `f` is the part of the side off the image
-of `f`. -/
+/-- The manifold interior of a side of a bicollar of {lean}`f` is the part of the side off the image
+of {lean}`f`. -/
 theorem interior_sideChartedSpace (hb : IsBicollar f b) (hC : b ⁻¹' C = univ ×ˢ Ici 0)
     (hCo : IsOpen (C \ range f)) :
     letI := hb.sideChartedSpace (n := n) hC hCo
@@ -343,8 +353,8 @@ private theorem mem_interiorChart_target (hCo : IsOpen (C \ range f)) (x : C)
 
 variable {k : WithTop ℕ∞}
 
-/-- Read through the inverse of a collar chart, the point of `N × [0, ∞)` depends smoothly on
-the chart coordinates. -/
+/-- Read through the inverse of a collar chart, the point of $`N \times [0, \infty)` depends
+smoothly on the chart coordinates. -/
 private theorem contMDiffAt_collarChart_symm_pair [IsManifold (𝓡 n) k N] (y : N)
     {z : EuclideanHalfSpace (n + 1)}
     (hz : ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm z).1 ∈
@@ -359,7 +369,7 @@ private theorem contMDiffAt_collarChart_symm_pair [IsManifold (𝓡 n) k N] (y :
   exact ((contMDiffAt_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas y) hz).comp z
     (contMDiff_fst.comp hcd).contMDiffAt).prodMk (contMDiff_snd.comp hcd).contMDiffAt
 
-/-- Read through the inverse of a collar chart, the point of `M` depends smoothly on the chart
+/-- Read through the inverse of a collar chart, the point of {lean}`M` depends smoothly on the chart
 coordinates. -/
 private theorem contMDiffAt_collarChart_symm_coe [IsManifold (𝓡 n) k N]
     (hbd : ContMDiff ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b) (y : N)
@@ -379,7 +389,7 @@ private theorem contMDiffAt_collarChart_symm_coe [IsManifold (𝓡 n) k N]
   have h := hbd.contMDiffAt.comp z (hq.contMDiffAt.comp z hp)
   exact h
 
-/-- In an interior chart, the point of `M` depends smoothly on the chart coordinates. -/
+/-- In an interior chart, the point of {lean}`M` depends smoothly on the chart coordinates. -/
 private theorem contMDiffAt_interiorChart_symm_coe [IsManifold (𝓡 (n + 1)) k M] (x : M)
     {z : EuclideanHalfSpace (n + 1)}
     (hz : 0 < z.val 0)
@@ -393,7 +403,7 @@ private theorem contMDiffAt_interiorChart_symm_coe [IsManifold (𝓡 (n + 1)) k 
     ((EuclideanHalfSpace.contMDiffOn_interiorEmbedding_symm n).contMDiffAt
       ((isOpen_lt continuous_const (by fun_prop)).mem_nhds hz))
 
-/-- Reading a smooth family of points of `N × [0, ∞)` in a collar chart is smooth. -/
+/-- Reading a smooth family of points of $`N \times [0, \infty)` in a collar chart is smooth. -/
 private theorem contMDiffAt_collarDiffeomorph_chartAt [IsManifold (𝓡 n) k N] (y : N)
     {g : EuclideanHalfSpace (n + 1) → N × EuclideanHalfSpace 1} {z : EuclideanHalfSpace (n + 1)}
     (hg : ContMDiffAt (𝓡∂ (n + 1)) ((𝓡 n).prod (𝓡∂ 1)) k g z)
@@ -404,7 +414,7 @@ private theorem contMDiffAt_collarDiffeomorph_chartAt [IsManifold (𝓡 n) k N] 
     (((contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas y) hgz).comp z
       (contMDiffAt_fst.comp z hg)).prodMk (contMDiffAt_snd.comp z hg))
 
-/-- Reading a smooth family of points of `M` in an interior chart is smooth. -/
+/-- Reading a smooth family of points of {lean}`M` in an interior chart is smooth. -/
 private theorem contMDiffAt_interiorEmbedding_chartAt [IsManifold (𝓡 (n + 1)) k M] (x : M)
     {σ : EuclideanHalfSpace (n + 1) → M} {z : EuclideanHalfSpace (n + 1)}
     (hσ : ContMDiffAt (𝓡∂ (n + 1)) (𝓡 (n + 1)) k σ z)
@@ -576,11 +586,12 @@ private theorem contMDiffOn_interiorChart_symm_trans_collarChart [IsManifold (�
     (contMDiffAt_snd.comp z hB)
   simpa [hσz, hbinv] using hq2
 
-/-- **The side of a smooth bicollar is a smooth manifold with boundary.** Let `M` be a `C^k`
-`(n + 1)`-manifold and `N` a `C^k` `n`-manifold. If the bicollar `b : N × ℝ → M` of `f` is a `C^k`
-local diffeomorphism, then the charts of `TauCeti.IsBicollar.sideChartedSpace` on a side `C` have
-`C^k` transition maps, so `C` is a `C^k` manifold with boundary, its boundary being the image of
-`f` (`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
+/-- *The side of a smooth bicollar is a smooth manifold with boundary.* Let {lean}`M` be a $`C^k`
+$`(n + 1)`-manifold and {lean}`N` a $`C^k` {lean}`n`-manifold. If the bicollar
+$`b : N \times \mathbb{R} \to M` of {lean}`f` is a $`C^k` local diffeomorphism, then the charts of
+{name}`TauCeti.IsBicollar.sideChartedSpace` on a side {lean}`C` have $`C^k` transition maps, so
+{lean}`C` is a $`C^k` manifold with boundary, its boundary being the image of {lean}`f`
+({name}`TauCeti.IsBicollar.boundary_sideChartedSpace`). -/
 theorem isManifold_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M] [IsManifold (𝓡 n) k N]
     (hb : IsBicollar f b) (hbd : IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)
     (hC : b ⁻¹' C = univ ×ˢ Ici 0) (hCo : IsOpen (C \ range f)) :
@@ -607,8 +618,8 @@ theorem isManifold_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M] [IsManifold 
   simpa using symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn hrefl hrefl (key x x')
     (by rw [← OpenPartialHomeomorph.symm_source, hsymm]; exact key x' x)
 
-/-- The inclusion of a side of a smooth bicollar into the ambient manifold is `C^k`, for the
-manifold structure of `TauCeti.IsBicollar.isManifold_sideChartedSpace`. -/
+/-- The inclusion of a side of a smooth bicollar into the ambient manifold is $`C^k`, for the
+manifold structure of {name}`TauCeti.IsBicollar.isManifold_sideChartedSpace`. -/
 theorem contMDiff_subtypeVal_sideChartedSpace [IsManifold (𝓡 (n + 1)) k M]
     [IsManifold (𝓡 n) k N] (hb : IsBicollar f b)
     (hbd : ContMDiff ((𝓡 n).prod 𝓘(ℝ)) (𝓡 (n + 1)) k b)

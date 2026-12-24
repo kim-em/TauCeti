@@ -13,6 +13,8 @@ import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Data.Rat.Encodable
 import Mathlib.Basic.Countable.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational and integral subgroup controls
 
@@ -20,15 +22,16 @@ The rational additive subgroup of the real line and the integral special-linear 
 SL2 over the reals are nontrivial countable subgroups. Their canonical Lie algebras are zero,
 and they have no native connected immersed Lie-subgroup presentations.
 
-The real additive group is written `Multiplicative ℝ` to use the multiplicative subgroup API;
+The real additive group is written {lean}`Multiplicative ℝ` to use the multiplicative subgroup API;
 its charts and smooth structure are those of the real line. For SL2 over the reals, the
 conclusions hold for every Lie-group atlas on the existing matrix-subspace topology.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 7,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 7,
   Example 7.3(f), pp.151–152, and Proposition 7.17, pp.157–158.
-* Mathlib, `LinearAlgebra/Matrix/SpecialLinearGroup.lean`, the integral map and transvections.
+* Mathlib, {module}`Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup`, the integral map and
+  transvections.
 -/
 
 public section

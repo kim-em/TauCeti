@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.EvenRepresentation
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.HalfSpin
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Neg
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth half-spin actions in an orthonormal frame
@@ -22,23 +25,24 @@ that comparison, and computes their differentials in quadratic Clifford coordina
 The source is the embedded compact Spin carrier in Clifford units, with its established Lie
 group structure. The weight-one action of its product with the circle is smooth as well,
 including joint smoothness in the group element and the half-spinor. These are actions on the
-covering group, not a smooth structure on the central quotient `Spinᶜ(4)`.
+covering group, not a smooth structure on the central quotient $`\operatorname{Spin}^c(4)`.
 
 ## Main results
 
-* `Orientation.realHalfSpinSmoothHom`: the smooth action on a chirality eigenspace.
-* `Orientation.realHalfSpinSmoothHom_apply`: comparison with `halfSpinRep` in the frame.
-* `Orientation.unitsLieAlgebraLieEquiv_lieMap_realHalfSpinSmoothHom`: its differential.
-* `Orientation.contMDiff_realSpinCHalfSpinRep_apply`: joint smoothness of the weight-one
+* {forward}`Orientation.realHalfSpinSmoothHom`: the smooth action on a chirality eigenspace.
+* {forward}`Orientation.realHalfSpinSmoothHom_apply`: comparison with
+  {name}`CliffordAlgebra.halfSpinRep` in the frame.
+* {forward}`Orientation.unitsLieAlgebraLieEquiv_lieMap_realHalfSpinSmoothHom`: its differential.
+* {forward}`Orientation.contMDiff_realSpinCHalfSpinRep_apply`: joint smoothness of the weight-one
   action on the product with the circle.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5 and Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5 and Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 
-The smooth restriction and differential reuse `AlgHom.realCliffordSpinEvenSmoothHom`.
+The smooth restriction and differential reuse {name}`AlgHom.realCliffordSpinEvenSmoothHom`.
 -/
 
 public section
@@ -97,7 +101,7 @@ private def framedHalfSpinAction :
     ((evenHalfSpinAction o ρ ε).comp (b.realEvenCliffordEquiv hQ).toAlgHom)
 
 /-- The smooth half-spin representation of the embedded compact coordinate Spin group, on the
-actual chirality eigenspace of the negative-metric Clifford module in the frame `b`. -/
+actual chirality eigenspace of the negative-metric Clifford module in the frame {lean}`b`. -/
 def realHalfSpinSmoothHom :
     ContMDiffMonoidMorphism 𝓘(ℝ, SpinModel) 𝓘(ℝ, S →L[ℂ] S) ∞ SpinRange (S →L[ℂ] S)ˣ :=
   AlgHom.realCliffordSpinEvenSmoothHom (A := S →L[ℂ] S) (framedHalfSpinAction o hQ b ρ ε)
@@ -150,8 +154,8 @@ theorem contMDiff_realHalfSpinRep_apply :
   (((ContinuousLinearMap.restrictScalarsL ℂ S S ℝ ℝ).contDiff.contMDiff.comp
     (contMDiff_realHalfSpinRep o hQ b ρ ε)).comp contMDiff_fst).clm_apply contMDiff_snd
 
-/-- The weight-one half-spin representation on the covering group `Spin(4) × U(1)` is smooth
-in operator norm after the frame comparison. -/
+/-- The weight-one half-spin representation on the covering group
+$`\operatorname{Spin}(4) \times U(1)` is smooth in operator norm after the frame comparison. -/
 theorem contMDiff_realSpinCHalfSpinRep :
     ContMDiff (𝓘(ℝ, SpinModel).prod (𝓡 1)) 𝓘(ℝ, S →L[ℂ] S) ∞
       (fun p : SpinRange × Circle ↦ (spinCHalfSpinRep o ρ ε

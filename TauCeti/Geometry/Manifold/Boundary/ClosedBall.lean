@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Orientation.ClosedBall
 public import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 import TauCeti.Geometry.Manifold.Instances.ClosedBall.Outward
 
+set_option doc.verso true
+
 /-!
 # The orientation of the sphere as the boundary of the ball
 
@@ -19,7 +21,7 @@ unit ball preserves orientation. Both orientations test a tangent basis by adjoi
 radial vector first and reading the resulting basis in the ambient inner product space.
 The comparison holds in ambient dimension one, where the sphere consists of two points.
 
-See John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 15.
+See John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 15.
 -/
 
 public section

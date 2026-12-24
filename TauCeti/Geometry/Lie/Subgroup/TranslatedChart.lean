@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating a subgroup slice chart
@@ -17,16 +20,16 @@ translation by a subgroup point preserves the subgroup slice.
 
 ## Main result
 
-* `Subgroup.isSliceChart_smul_symm_transOpenPartialHomeomorph` shows that translation preserves
-  the subgroup slice.
+* {forward}`Subgroup.isSliceChart_smul_symm_transOpenPartialHomeomorph` shows that translation
+  preserves the subgroup slice.
 
 The result is purely topological.  It does not install a manifold structure on the subgroup or
 assert smoothness of the translated charts.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
-* H. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 9.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
+* H. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 9.1.
 -/
 
 public section

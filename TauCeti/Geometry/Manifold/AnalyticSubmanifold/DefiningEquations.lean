@@ -10,23 +10,27 @@ public import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.DefiningEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular defining equations for analytic submanifolds
 
-`IsOpen.isMAnalyticSubmanifold_inter_preimage_singleton` identifies a nonempty regular level
-on an open set as an analytic submanifold of the ambient manifold. It uses
-`TauCeti.isSmoothEmbedding_coe_regularLevel` to embed the level and
-`Manifold.IsSmoothEmbedding.isMAnalyticSubmanifold_range` to recognize its image.
+{forward}`IsOpen.isMAnalyticSubmanifold_inter_preimage_singleton` identifies a nonempty regular
+level on an open set as an analytic submanifold of the ambient manifold. It uses
+{name}`TauCeti.isSmoothEmbedding_coe_regularLevel` to embed the level and
+{name}`Manifold.IsSmoothEmbedding.isMAnalyticSubmanifold_range` to recognize its image.
 
-`TauCeti.isMAnalyticSubmanifold_iff_locally_eq_zero` characterizes analytic submanifolds by local
-regular equations with as many components as the codimension. The forward direction uses
-`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding` and
-`TauCeti.SmoothEmbedding.exists_contMDiffOn_eq_zero`. Over `ℂ` these are holomorphic equations.
+{forward}`TauCeti.isMAnalyticSubmanifold_iff_locally_eq_zero` characterizes analytic submanifolds by
+local regular equations with as many components as the codimension. The forward direction uses
+{name}`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding` and
+{name}`TauCeti.SmoothEmbedding.exists_contMDiffOn_eq_zero`. Over $`\mathbb{C}` these are holomorphic
+equations.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.1.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.1.
 -/
 
 public section
@@ -41,9 +45,9 @@ variable {𝕜 E H M : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ω M]
   {n d : ℕ} {e : E ≃L[𝕜] Fin n → 𝕜}
 
-/-- The nonempty level `f = c` on an open set of a boundaryless analytic manifold is an analytic
-submanifold of codimension `finrank 𝕜 F` if `f` is analytic and its differential is surjective at
-each point of the level. Surjectivity at any point of the level makes the codomain
+/-- The nonempty level $`f = c` on an open set of a boundaryless analytic manifold is an analytic
+submanifold of codimension {lean}`finrank 𝕜 F` if {lean}`f` is analytic and its differential is
+surjective at each point of the level. Surjectivity at any point of the level makes the codomain
 finite-dimensional. -/
 theorem _root_.IsOpen.isMAnalyticSubmanifold_inter_preimage_singleton
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : M → F} {c : F} {U : Set M}
@@ -81,9 +85,9 @@ theorem _root_.IsOpen.isMAnalyticSubmanifold_inter_preimage_singleton
   exact ((isSmoothEmbedding_subtypeVal_comp_iff).2 hemb).isMAnalyticSubmanifold_range
     (ContinuousLinearEquiv.refl 𝕜 _) e
 
-/-- A subset of an `n`-dimensional boundaryless analytic manifold is a `d`-dimensional analytic
-submanifold precisely when it is nonempty, `d ≤ n`, and locally the zero set of `n - d` analytic
-equations with surjective differential along the zero set. -/
+/-- A subset of an {lean}`n`-dimensional boundaryless analytic manifold is a {lean}`d`-dimensional
+analytic submanifold precisely when it is nonempty, $`d \le n`, and locally the zero set of $`n - d`
+analytic equations with surjective differential along the zero set. -/
 theorem isMAnalyticSubmanifold_iff_locally_eq_zero {s : Set M} :
     IsMAnalyticSubmanifold I e d s ↔ s.Nonempty ∧ d ≤ n ∧
       ∀ x ∈ s, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ g : M → Fin (n - d) → 𝕜,

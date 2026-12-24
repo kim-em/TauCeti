@@ -10,48 +10,55 @@ public import TauCeti.Geometry.Lie.Exponential.Smoothness
 public import TauCeti.Geometry.Lie.Exponential.Trotter
 public import TauCeti.Geometry.Lie.Tangent.Differential
 import TauCeti.Geometry.Lie.Exponential.Homomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous homomorphisms of Lie groups are smooth
 
-Every continuous group homomorphism `f : G → G'` between finite-dimensional real Lie groups is
+Every continuous group homomorphism $`f : G \to G'` between finite-dimensional real Lie groups is
 smooth. Consequently a Lie-group homomorphism may be specified as a continuous homomorphism, and
-the Lie functor `lieMap` applies to every continuous homomorphism.
+the Lie functor {name (scope := "TauCeti.Geometry.Lie.Functor")}`lieMap` applies to every
+continuous homomorphism.
 
 ## The argument
 
-For a left-invariant derivation `X` of `G`, the composite `t ↦ f (lieExp (t • X))` is a continuous
-one-parameter subgroup of `G'`, so by the classification of continuous one-parameter subgroups it
-is `t ↦ lieExp (t • L X)` for a unique left-invariant derivation `L X` of `G'`. Uniqueness makes
-`L` homogeneous, and the Trotter product formula
+For a left-invariant derivation $`X` of $`G`, the composite
+$`t \mapsto f(\operatorname{lieExp}(t \cdot X))` is a continuous one-parameter subgroup of $`G'`, so
+by the classification of continuous one-parameter subgroups it is
+$`t \mapsto \operatorname{lieExp}(t \cdot L(X))` for a unique left-invariant derivation $`L(X)` of
+$`G'`. Uniqueness makes $`L` homogeneous, and the Trotter product formula
 
-`lieExp (t • (X + Y)) = lim (lieExp ((t / n) • X) * lieExp ((t / n) • Y)) ^ n`,
+$`\operatorname{lieExp}(t \cdot (X + Y)) = \lim_{n \to \infty} \left(\operatorname{lieExp}((t / n) \cdot X) \cdot \operatorname{lieExp}((t / n) \cdot Y)\right)^n`,
 
-which `f` preserves because it is a continuous homomorphism, makes it additive. So `L` is linear
-between finite-dimensional spaces, hence smooth, and `f (lieExp X) = lieExp (L X)`.
-Near the identity `f = lieExp ∘ L ∘ lieLog`, so `f` is smooth at the identity, and a homomorphism
-smooth at one point is smooth everywhere by translation
-(`TauCeti.contMDiff_of_contMDiffAt_mulHom`).
+which $`f` preserves because it is a continuous homomorphism, makes it additive. So $`L` is linear
+between finite-dimensional spaces, hence smooth, and
+$`f(\operatorname{lieExp}(X)) = \operatorname{lieExp}(L(X))`. Near the identity
+$`f = \operatorname{lieExp} \circ L \circ \operatorname{lieLog}`, so $`f` is smooth at the identity,
+and a homomorphism smooth at one point is smooth everywhere by translation
+({name (scope := "TauCeti.Geometry.Manifold.Algebra.Monoid")}`TauCeti.contMDiff_of_contMDiffAt_mulHom`).
 
-The linear map `L` is not exposed: once `f` is known to be smooth, it is the differential
-`lieMap` of the bundled smooth homomorphism, characterized by `map_lieExp`.
+The linear map $`L` is not exposed: once $`f` is known to be smooth, it is the differential
+{name (scope := "TauCeti.Geometry.Lie.Functor")}`lieMap` of the bundled smooth homomorphism,
+characterized by {name (scope := "TauCeti.Geometry.Lie.Functor")}`TauCeti.Lie.map_lieExp`.
 
 ## Main results
 
-* `TauCeti.Lie.contMDiff_of_continuous_monoidHom`: **automatic smoothness.** A continuous
+* {forward}`TauCeti.Lie.contMDiff_of_continuous_monoidHom`: *automatic smoothness.* A continuous
   homomorphism between finite-dimensional real Lie groups is smooth.
-* `TauCeti.Lie.contMDiff_of_groupLieAlgebraMap_ne_zero`: a homomorphism whose differential at the
-  identity is nonzero is smooth; no continuity is assumed. In particular so is one whose
+* {forward}`TauCeti.Lie.contMDiff_of_groupLieAlgebraMap_ne_zero`: a homomorphism whose differential
+  at the identity is nonzero is smooth; no continuity is assumed. In particular so is one whose
   differential is surjective onto a nonzero Lie algebra
-  (`TauCeti.Lie.contMDiff_of_surjective_groupLieAlgebraMap`).
-* `ContinuousMonoidHom.toContMDiffMonoidMorphism`: a continuous homomorphism of such Lie groups,
-  bundled as a smooth monoid morphism.
-* `ContinuousMulEquiv.toDiffeomorph`: an isomorphism of topological groups between such Lie groups,
-  as a diffeomorphism.
+  ({forward}`TauCeti.Lie.contMDiff_of_surjective_groupLieAlgebraMap`).
+* {forward}`ContinuousMonoidHom.toContMDiffMonoidMorphism`: a continuous homomorphism of such Lie
+  groups, bundled as a smooth monoid morphism.
+* {forward}`ContinuousMulEquiv.toDiffeomorph`: an isomorphism of topological groups between such Lie
+  groups, as a diffeomorphism.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Chapter 3: a continuous homomorphism of matrix Lie groups intertwines the exponentials through a
   linear map, proved with one-parameter subgroups and the Lie product formula.
 -/
@@ -81,12 +88,15 @@ section Generator
 
 variable [T2Space G] [T2Space G']
 
-/-- The generator of the continuous one-parameter subgroup `t ↦ f (lieExp (t • X))` of `G'`. -/
+/-- The generator of the continuous one-parameter subgroup
+$`t \mapsto f(\operatorname{lieExp}(t \cdot X))` of {lean}`G'`.
+-/
 private def homGenerator (f : G →ₜ* G') (X : LeftInvariantDerivation I G) :
     LeftInvariantDerivation I' G' :=
   (oneParameterSubgroupEquiv (I := I') (G := G')).symm (f.comp (oneParameterSubgroup X))
 
-/-- The defining property of the generator: `f (lieExp (t • X)) = lieExp (t • Y)`. -/
+/-- The defining property of the generator:
+$`f(\operatorname{lieExp}(t \cdot X)) = \operatorname{lieExp}(t \cdot Y)`. -/
 private theorem map_lieExp_smul (f : G →ₜ* G') (X : LeftInvariantDerivation I G) (t : ℝ) :
     f (lieExp (t • X)) = lieExp (t • homGenerator (I' := I') f X) := by
   have h := (oneParameterSubgroupEquiv (I := I') (G := G')).apply_symm_apply
@@ -95,7 +105,7 @@ private theorem map_lieExp_smul (f : G →ₜ* G') (X : LeftInvariantDerivation 
   rw [← oneParameterSubgroup_apply, ← oneParameterSubgroup_apply, homGenerator, h,
     ContinuousMonoidHom.coe_comp, comp_apply]
 
-/-- The generator is determined by the values of `f` along the one-parameter subgroup. -/
+/-- The generator is determined by the values of {lean}`f` along the one-parameter subgroup. -/
 private theorem homGenerator_eq_of_forall (f : G →ₜ* G') {X : LeftInvariantDerivation I G}
     {Y : LeftInvariantDerivation I' G'} (h : ∀ t : ℝ, f (lieExp (t • X)) = lieExp (t • Y)) :
     homGenerator f X = Y := by
@@ -109,8 +119,8 @@ private theorem homGenerator_smul (f : G →ₜ* G') (c : ℝ) (X : LeftInvarian
   homGenerator_eq_of_forall (I' := I') f fun t ↦ by
     rw [smul_smul, smul_smul, map_lieExp_smul (I' := I')]
 
-/-- Additivity of the generator: `f` carries the Trotter approximants of `X + Y` to those of the
-two generators, and both sequences converge. -/
+/-- Additivity of the generator: {lean}`f` carries the Trotter approximants of $`X + Y` to those of
+the two generators, and both sequences converge. -/
 private theorem homGenerator_add (f : G →ₜ* G') (X Y : LeftInvariantDerivation I G) :
     homGenerator f (X + Y) = homGenerator (I' := I') f X + homGenerator (I' := I') f Y := by
   refine homGenerator_eq_of_forall f fun t ↦ ?_
@@ -136,10 +146,10 @@ private theorem homGeneratorLinearMap_apply (f : G →ₜ* G')
 
 end Generator
 
-/-- **Automatic smoothness.** A continuous homomorphism between finite-dimensional real Lie groups
-is smooth. Near the identity it is `lieExp ∘ L ∘ lieLog` for the linear map `L` sending a
-left-invariant derivation `X` to the generator of the one-parameter subgroup
-`t ↦ f (lieExp (t • X))`. -/
+/-- *Automatic smoothness.* A continuous homomorphism between finite-dimensional real Lie groups is
+smooth. Near the identity it is $`\operatorname{lieExp} \circ L \circ \operatorname{lieLog}` for the
+linear map $`L` sending a left-invariant derivation $`X` to the generator of the one-parameter
+subgroup $`t \mapsto f(\operatorname{lieExp}(t \cdot X))`. -/
 theorem contMDiff_of_continuous_monoidHom {F : Type*} [FunLike F G G'] [MonoidHomClass F G G']
     (f : F) (hf : Continuous f) : ContMDiff I I' ∞ f := by
   let _ : T2Space G := I.t2Space_of_lieGroup ∞
@@ -152,7 +162,7 @@ theorem contMDiff_of_continuous_monoidHom {F : Type*} [FunLike F G G'] [MonoidHo
   simpa only [homGeneratorLinearMap_apply, one_smul, hφ] using
     map_lieExp_smul (I' := I') φ X 1
 
-/-- **A homomorphism with nonzero differential is smooth.** Its differential at the identity is
+/-- *A homomorphism with nonzero differential is smooth.* Its differential at the identity is
 nonzero, so it is differentiable, hence continuous, at the identity. It is therefore continuous,
 hence smooth by automatic smoothness. -/
 theorem contMDiff_of_groupLieAlgebraMap_ne_zero {f : G →* G'}
@@ -168,8 +178,8 @@ theorem contMDiff_of_groupLieAlgebraMap_ne_zero {f : G →* G'}
   have := topologicalGroup_of_lieGroup (G := G') I' ∞
   exact contMDiff_of_continuous_monoidHom f (continuous_of_continuousAt_one f hd.continuousAt)
 
-/-- **A homomorphism with surjective differential onto a nonzero Lie algebra is smooth**, since its
-differential is then nonzero (`TauCeti.Lie.contMDiff_of_groupLieAlgebraMap_ne_zero`). -/
+/-- *A homomorphism with surjective differential onto a nonzero Lie algebra is smooth*, since its
+differential is then nonzero ({name}`TauCeti.Lie.contMDiff_of_groupLieAlgebraMap_ne_zero`). -/
 theorem contMDiff_of_surjective_groupLieAlgebraMap [Nontrivial E'] {f : G →* G'}
     (hf : Surjective (f.groupLieAlgebraMap I I')) : ContMDiff I I' ∞ f :=
   contMDiff_of_groupLieAlgebraMap_ne_zero fun h ↦ by
@@ -186,7 +196,7 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [LieGroup I ∞ G]
 
 variable (I I') in
 /-- A continuous homomorphism between finite-dimensional real Lie groups, as a smooth monoid
-morphism (`TauCeti.Lie.contMDiff_of_continuous_monoidHom`). -/
+morphism ({name}`TauCeti.Lie.contMDiff_of_continuous_monoidHom`). -/
 def toContMDiffMonoidMorphism (f : G →ₜ* G') : ContMDiffMonoidMorphism I I' ∞ G G' where
   toMonoidHom := f.toMonoidHom
   contMDiff_toFun := TauCeti.Lie.contMDiff_of_continuous_monoidHom f f.continuous
@@ -210,9 +220,9 @@ namespace ContinuousMulEquiv
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [LieGroup I ∞ G] [LieGroup I' ∞ G']
 
 variable (I I') in
-/-- **A topological group isomorphism of Lie groups is a diffeomorphism.** An isomorphism of
+/-- *A topological group isomorphism of Lie groups is a diffeomorphism.* An isomorphism of
 topological groups between finite-dimensional real Lie groups is smooth in both directions
-(`TauCeti.Lie.contMDiff_of_continuous_monoidHom`), so any two Lie group structures on one
+({name}`TauCeti.Lie.contMDiff_of_continuous_monoidHom`), so any two Lie group structures on one
 topological group have the same smooth maps. -/
 def toDiffeomorph (e : G ≃ₜ* G') : G ≃ₘ⟮I, I'⟯ G' where
   toEquiv := e.toEquiv

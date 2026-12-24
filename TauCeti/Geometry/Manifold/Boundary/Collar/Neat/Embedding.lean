@@ -12,50 +12,62 @@ import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neat embeddings of collared manifolds
 
-Let `M` be a manifold with boundary and `c : ∂M × [0, 1) → M` a `C^k` collar
-(`TauCeti.SmoothCollar`), `1 ≤ k ≤ ∞`. A map `Φ : M → V × ℝ` into a normed space times a line is
-a *neat embedding along `c`* (`TauCeti.SmoothCollar.IsNeatEmbedding`) if it is a `C^k` closed
-embedding with injective differential, its last coordinate is the global depth
-`TauCeti.SmoothCollar.globalDepth` of `c`, so that `Φ` sends exactly `∂M` to `V × {0}` and the
-rest of `M` to `V × (0, ∞)`, and it is *orthogonal along the collar*: for some `ε > 0`,
-`Φ (c (y, t)) = (Φ₁ y, t)` for `t < ε`, where `Φ₁ y` is the first coordinate of `Φ y`.
+Let $`M` be a manifold with boundary and $`c : \partial M \times [0, 1) \to M` a $`C^k` collar
+({name}`TauCeti.SmoothCollar`), $`1 \le k \le \infty`. A map $`\Phi : M \to V \times \mathbb{R}`
+into a normed space times a line is a _neat embedding along $`c`_
+({forward}`TauCeti.SmoothCollar.IsNeatEmbedding`) if it is a $`C^k` closed embedding with injective
+differential, its last coordinate is the global depth {name}`TauCeti.SmoothCollar.globalDepth` of
+$`c`, so that $`\Phi` sends exactly $`\partial M` to $`V \times \{0\}` and the rest of $`M` to
+$`V \times (0, \infty)`, and it is _orthogonal along the collar_: for some $`\varepsilon > 0`,
+$`\Phi (c (y, t)) = (\Phi_1 y, t)` for $`t < \varepsilon`, where $`\Phi_1 y` is the first coordinate
+of $`\Phi y`.
 
-The candidate `neatMap ψ g` is built from a map `ψ` of the boundary and a map `g` of `M`. With `ρ`
-the global depth and `β = neatCutoff ∘ ρ`, a cut-off equal to `1` up to depth `1 / 8` and to `0`
-from depth `1 / 4` on, it is `x ↦ ((A x, (1 - β x) • g x), ρ x)`, where the boundary part `A` is
-`c (y, t) ↦ β (c (y, t)) • ψ y` on the image of the collar and `0` elsewhere. When `M` is compact,
-`ψ` and `g` are `C^k` embeddings with injective differentials, `neatMap ψ g` is a neat embedding
-(`TauCeti.SmoothCollar.isNeatEmbedding_neatMap`).
+The candidate {forward_lean (ns := TauCeti.SmoothCollar)}`neatMap c ψ g` is built from a map
+$`\psi` of the boundary and a map $`g` of $`M`. With $`\rho` the global depth and
+{forward_lean (ns := TauCeti.SmoothCollar.IsNeatEmbedding)}`β = neatCutoff ∘ ρ`, a cut-off equal to
+$`1` up to depth $`1 / 8` and to $`0` from depth $`1 / 4` on, it is
+$`x \mapsto ((A x, (1 - \beta x) \cdot g x), \rho x)`, where the boundary part $`A` is
+$`c (y, t) \mapsto \beta (c (y, t)) \cdot \psi y` on the image of the collar and $`0` elsewhere.
+When $`M` is compact, $`\psi` and $`g` are $`C^k` embeddings with injective differentials,
+{forward_lean (ns := TauCeti.SmoothCollar)}`neatMap c ψ g` is a neat embedding
+({forward}`TauCeti.SmoothCollar.isNeatEmbedding_neatMap`).
 
-Mathlib's Whitney embedding theorem `exists_embedding_euclidean_of_compact` supplies `g`, so a
-prescribed `C^k` embedding `ψ` of the boundary of a compact Hausdorff smooth manifold into
-`ℝ^d`, with injective differential, extends to a neat embedding equal to `y ↦ ((ψ y, 0), 0)` on
-`∂M` (`TauCeti.SmoothCollar.exists_isNeatEmbedding_extend`). Applied to the boundary as well, it
-supplies `ψ`, so every such manifold has a neat embedding into `ℝ^N × ℝ`
-(`TauCeti.SmoothCollar.exists_isNeatEmbedding`).
+Mathlib's Whitney embedding theorem {name}`exists_embedding_euclidean_of_compact` supplies $`g`, so
+a prescribed $`C^k` embedding $`\psi` of the boundary of a compact Hausdorff smooth manifold into
+$`\mathbb{R}^d`, with injective differential, extends to a neat embedding equal to
+$`y \mapsto ((\psi y, 0), 0)` on $`\partial M`
+({forward}`TauCeti.SmoothCollar.exists_isNeatEmbedding_extend`). Applied to the boundary as well, it
+supplies $`\psi`, so every such manifold has a neat embedding into $`\mathbb{R}^N \times \mathbb{R}`
+({forward}`TauCeti.SmoothCollar.exists_isNeatEmbedding`).
 
 ## Main definitions
 
-* `TauCeti.SmoothCollar.IsNeatEmbedding`: a neat embedding along a collar.
-* `TauCeti.SmoothCollar.neatCutoff`: the cut-off profile `β`.
-* `TauCeti.SmoothCollar.neatMap`: the candidate neat embedding built from maps of `∂M` and `M`.
+* {forward}`TauCeti.SmoothCollar.IsNeatEmbedding`: a neat embedding along a collar.
+* {forward}`TauCeti.SmoothCollar.neatCutoff`: the cut-off profile $`\beta`.
+* {forward}`TauCeti.SmoothCollar.neatMap`: the candidate neat embedding built from maps of
+  $`\partial M` and $`M`.
 
 ## Main results
 
-* `TauCeti.SmoothCollar.IsNeatEmbedding.fst_prodMk_globalDepth`,
-  `TauCeti.SmoothCollar.IsNeatEmbedding.contMDiff_globalDepth`: a neat embedding is its tangential
-  coordinate paired with the global depth, which is therefore `C^k`.
-* `TauCeti.SmoothCollar.IsNeatEmbedding.map_fst_continuousLinearEquiv`: neatness is preserved by
-  a linear isomorphism of the first factor.
-* `TauCeti.SmoothCollar.isNeatEmbedding_neatMap`: built from embeddings with injective
-  differentials, `neatMap` is a neat embedding of a compact manifold.
-* `TauCeti.SmoothCollar.exists_isNeatEmbedding_extend`: an embedding of the boundary extends to
-  a neat embedding.
-* `TauCeti.SmoothCollar.exists_isNeatEmbedding`: a neat embedding into `ℝ^N × ℝ` exists.
+* {forward}`TauCeti.SmoothCollar.IsNeatEmbedding.fst_prodMk_globalDepth`,
+  {forward}`TauCeti.SmoothCollar.IsNeatEmbedding.contMDiff_globalDepth`: a neat embedding is its
+  tangential coordinate paired with the global depth, which is therefore $`C^k`.
+* {forward}`TauCeti.SmoothCollar.IsNeatEmbedding.map_fst_continuousLinearEquiv`: neatness is
+  preserved by a linear isomorphism of the first factor.
+* {forward}`TauCeti.SmoothCollar.isNeatEmbedding_neatMap`: built from embeddings with injective
+  differentials, {forward (full := TauCeti.SmoothCollar.neatMap)}`neatMap` is a neat embedding of a
+  compact manifold.
+* {forward}`TauCeti.SmoothCollar.exists_isNeatEmbedding_extend`: an embedding of the boundary
+  extends to a neat embedding.
+* {forward}`TauCeti.SmoothCollar.exists_isNeatEmbedding`: a neat embedding into
+  $`\mathbb{R}^N \times \mathbb{R}` exists.
 -/
 
 public section
@@ -80,10 +92,11 @@ namespace SmoothCollar
 
 variable {k : WithTop ℕ∞} (c : SmoothCollar n k M)
 
-/-- **A neat embedding along a collar.** A map `Φ : M → V × ℝ` is a neat embedding along the
-`C^k` collar `c` if it is a `C^k` closed embedding with injective differential, its last
-coordinate is the global depth of `c`, and it is orthogonal along the collar: for some `ε > 0`,
-`Φ (c (y, t)) = (Φ₁ y, t)` for `t < ε`, where `Φ₁ y` is the first coordinate of `Φ y`. -/
+/-- *A neat embedding along a collar.* A map $`\Phi : M \to V \times \mathbb{R}` is a neat embedding
+along the $`C^k` collar {lean}`c` if it is a $`C^k` closed embedding with injective differential,
+its last coordinate is the global depth of {lean}`c`, and it is orthogonal along the collar: for
+some $`\varepsilon > 0`, $`\Phi (c (y, t)) = (\Phi_1 y, t)` for $`t < \varepsilon`, where
+$`\Phi_1 y` is the first coordinate of $`\Phi y`. -/
 structure IsNeatEmbedding (Φ : M → V × ℝ) : Prop where
   contMDiff : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, V × ℝ) k Φ
   isClosedEmbedding : IsClosedEmbedding Φ
@@ -97,11 +110,11 @@ namespace IsNeatEmbedding
 
 variable {c} {Φ : M → V × ℝ}
 
-/-- A neat embedding sends exactly the boundary to `V × {0}`. -/
+/-- A neat embedding sends exactly the boundary to $`V \times \{0\}`. -/
 theorem snd_eq_zero_iff (hΦ : c.IsNeatEmbedding Φ) {x : M} : (Φ x).2 = 0 ↔ x ∈ B := by
   rw [hΦ.snd_apply, c.globalDepth_eq_zero_iff]
 
-/-- A neat embedding takes values in `V × [0, ∞)`. -/
+/-- A neat embedding takes values in $`V \times [0, \infty)`. -/
 theorem snd_nonneg (hΦ : c.IsNeatEmbedding Φ) (x : M) : 0 ≤ (Φ x).2 := by
   rw [hΦ.snd_apply]
   exact c.globalDepth_nonneg x
@@ -111,12 +124,12 @@ theorem fst_prodMk_globalDepth (hΦ : c.IsNeatEmbedding Φ) :
     (fun x ↦ ((Φ x).1, c.globalDepth x)) = Φ :=
   funext fun x ↦ Prod.ext rfl (hΦ.snd_apply x).symm
 
-/-- The global depth is `C^k` when there is a neat embedding, as its last coordinate. -/
+/-- The global depth is $`C^k` when there is a neat embedding, as its last coordinate. -/
 theorem contMDiff_globalDepth (hΦ : c.IsNeatEmbedding Φ) :
     ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ) k c.globalDepth :=
   funext hΦ.snd_apply ▸ contDiff_snd.contMDiff.comp hΦ.contMDiff
 
-/-- **Changing the tangential coordinates.** Following a neat embedding by a linear isomorphism of
+/-- *Changing the tangential coordinates.* Following a neat embedding by a linear isomorphism of
 the first factor gives a neat embedding. -/
 theorem map_fst_continuousLinearEquiv (hΦ : c.IsNeatEmbedding Φ) (e : V ≃L[ℝ] V') :
     c.IsNeatEmbedding fun x ↦ (e (Φ x).1, (Φ x).2) := by
@@ -144,13 +157,13 @@ end IsNeatEmbedding
 
 /-! ### The cut-off -/
 
-/-- The cut-off profile of a neat embedding: the neck cut-off `t ↦ σ(2 - 8 t)` for the smooth
-transition function `σ`. It is `1` exactly on `(-∞, 1 / 8]`, `0` exactly on `[1 / 4, ∞)`, and takes
-values in `[0, 1]`. -/
+/-- The cut-off profile of a neat embedding: the neck cut-off $`t \mapsto \sigma(2 - 8 t)` for the
+smooth transition function $`\sigma`. It is $`1` exactly on $`(-\infty, 1 / 8]`, $`0` exactly on
+$`[1 / 4, \infty)`, and takes values in $`[0, 1]`. -/
 def neatCutoff (t : ℝ) : ℝ :=
   neckCutoff (-8) (t - 1 / 8)
 
-/-- The defining formula of `neatCutoff`. -/
+/-- The defining formula of {name}`neatCutoff`. -/
 theorem neatCutoff_def (t : ℝ) : neatCutoff t = neckCutoff (-8) (t - 1 / 8) :=
   (rfl)
 
@@ -158,17 +171,17 @@ theorem neatCutoff_def (t : ℝ) : neatCutoff t = neckCutoff (-8) (t - 1 / 8) :=
 theorem neatCutoff_nonneg (t : ℝ) : 0 ≤ neatCutoff t :=
   neckCutoff_nonneg _ _
 
-/-- The cut-off is at most `1`. -/
+/-- The cut-off is at most $`1`. -/
 theorem neatCutoff_le_one (t : ℝ) : neatCutoff t ≤ 1 :=
   neckCutoff_le_one _ _
 
-/-- The cut-off is `1` exactly on `(-∞, 1 / 8]`. -/
+/-- The cut-off is $`1` exactly on $`(-\infty, 1 / 8]`. -/
 @[simp]
 theorem neatCutoff_eq_one_iff {t : ℝ} : neatCutoff t = 1 ↔ t ≤ 1 / 8 := by
   rw [neatCutoff, neckCutoff_def, Real.smoothTransition.eq_one_iff_one_le]
   constructor <;> intro h <;> linarith
 
-/-- The cut-off is `0` exactly on `[1 / 4, ∞)`. -/
+/-- The cut-off is $`0` exactly on $`[1 / 4, \infty)`. -/
 @[simp]
 theorem neatCutoff_eq_zero_iff {t : ℝ} : neatCutoff t = 0 ↔ 1 / 4 ≤ t := by
   rw [neatCutoff, neckCutoff_def, Real.smoothTransition.zero_iff_nonpos]
@@ -179,7 +192,7 @@ theorem contDiff_neatCutoff : ContDiff ℝ ∞ neatCutoff :=
   (contDiff_neckCutoff (-8) (n := ⊤)).comp (contDiff_id.sub contDiff_const)
 
 /-- The cut-off does not see the cut-off profile of the global depth, which is the identity up to
-`1 / 4` and at least `1 / 4` beyond. -/
+$`1 / 4` and at least $`1 / 4` beyond. -/
 @[simp]
 theorem neatCutoff_depthProfile (t : ℝ) : neatCutoff (depthProfile t) = neatCutoff t := by
   rcases le_or_gt t (1 / 4) with h | h
@@ -189,23 +202,24 @@ theorem neatCutoff_depthProfile (t : ℝ) : neatCutoff (depthProfile t) = neatCu
 
 /-! ### The construction -/
 
-/-- The boundary part of the neat map: `c (y, t) ↦ neatCutoff t • ψ y` on the image of the collar,
-extended by `0`. -/
+/-- The boundary part of the neat map: $`c(y, t) \mapsto \operatorname{neatCutoff}(t) \cdot \psi(y)`
+on the image of the collar, extended by $`0`. -/
 def neatBoundaryPart (ψ : ↥B → V) : M → V :=
   Subtype.val.extend (fun x : c.opensRange ↦ neatCutoff (c.depth x) • ψ (c.retraction x)) 0
 
-/-- The defining formula of `neatBoundaryPart`. -/
+/-- The defining formula of {name}`neatBoundaryPart`. -/
 theorem neatBoundaryPart_def (ψ : ↥B → V) :
     c.neatBoundaryPart ψ =
       Subtype.val.extend (fun x : c.opensRange ↦ neatCutoff (c.depth x) • ψ (c.retraction x)) 0 :=
   (rfl)
 
-/-- The candidate neat map `x ↦ ((A x, (1 - β x) • g x), ρ x)` built from maps `ψ` of the boundary
-and `g` of `M`, where `ρ` is the global depth, `β = neatCutoff ∘ ρ` and `A = neatBoundaryPart ψ`. -/
+/-- The candidate neat map $`x \mapsto ((A x, (1 - \beta x) \cdot g x), \rho x)` built from maps
+{lean}`ψ` of the boundary and {lean}`g` of {lean}`M`, where $`\rho` is the global depth,
+{forward_lean}`β = neatCutoff ∘ ρ` and $`A = \operatorname{neatBoundaryPart}(\psi)`. -/
 def neatMap (ψ : ↥B → V) (g : M → W) (x : M) : (V × W) × ℝ :=
   ((c.neatBoundaryPart ψ x, (1 - neatCutoff (c.globalDepth x)) • g x), c.globalDepth x)
 
-/-- The defining formula of `neatMap`. -/
+/-- The defining formula of {name}`neatMap`. -/
 theorem neatMap_def (ψ : ↥B → V) (g : M → W) (x : M) :
     c.neatMap ψ g x =
       ((c.neatBoundaryPart ψ x, (1 - neatCutoff (c.globalDepth x)) • g x), c.globalDepth x) :=
@@ -217,24 +231,25 @@ theorem neatMap_snd (ψ : ↥B → V) (g : M → W) (x : M) :
     (c.neatMap ψ g x).2 = c.globalDepth x :=
   (rfl)
 
-/-- On the image of the collar, the boundary part is `neatCutoff (depth) • ψ (retraction)`. -/
+/-- On the image of the collar, the boundary part is
+{lean}`neatCutoff (c.depth x) • ψ (c.retraction x)`. -/
 theorem neatBoundaryPart_apply_coe (ψ : ↥B → V) (x : c.opensRange) :
     c.neatBoundaryPart ψ x = neatCutoff (c.depth x) • ψ (c.retraction x) :=
   Subtype.val_injective.extend_apply _ _ x
 
-/-- The boundary part at `c (y, t)` is `neatCutoff t • ψ y`. -/
+/-- The boundary part at $`c(y, t)` is $`\operatorname{neatCutoff}(t) \cdot \psi(y)`. -/
 @[simp]
 theorem neatBoundaryPart_apply (ψ : ↥B → V) (p : ↥B × normalIioOpens 1) :
     c.neatBoundaryPart ψ (c p) = neatCutoff ((p.2 : EuclideanHalfSpace 1).val 0) • ψ p.1 := by
   rw [← c.depth_apply p, ← c.retraction_apply p]
   exact c.neatBoundaryPart_apply_coe ψ ⟨c p, c.apply_mem_opensRange p⟩
 
-/-- The cut-off of the global depth at `c (y, t)` is the cut-off of `t`. -/
+/-- The cut-off of the global depth at $`c(y, t)` is the cut-off of $`t`. -/
 theorem neatCutoff_globalDepth_apply (p : ↥B × normalIioOpens 1) :
     neatCutoff (c.globalDepth (c p)) = neatCutoff ((p.2 : EuclideanHalfSpace 1).val 0) := by
   rw [globalDepth_apply, neatCutoff_depthProfile]
 
-/-- Where the cut-off of the global depth is `1`, the point is `c (y, t)` with `t ≤ 1 / 8`. -/
+/-- Where the cut-off of the global depth is $`1`, the point is $`c(y, t)` with $`t \le 1 / 8`. -/
 private theorem exists_apply_eq_of_neatCutoff_globalDepth_eq_one {x : M}
     (hx : neatCutoff (c.globalDepth x) = 1) :
     ∃ p : ↥B × normalIioOpens 1, c p = x ∧ (p.2 : EuclideanHalfSpace 1).val 0 ≤ 1 / 8 := by
@@ -245,7 +260,7 @@ private theorem exists_apply_eq_of_neatCutoff_globalDepth_eq_one {x : M}
   · rw [c.globalDepth_eq_half_of_notMem h, neatCutoff_eq_one_iff] at hx
     norm_num at hx
 
-/-- Off the part of the collar of depth at most `1 / 4`, the boundary part vanishes. -/
+/-- Off the part of the collar of depth at most $`1 / 4`, the boundary part vanishes. -/
 theorem neatBoundaryPart_eq_zero (ψ : ↥B → V) {x : M}
     (hx : x ∉ c '' {p | (p.2 : EuclideanHalfSpace 1).val 0 ≤ 1 / 4}) :
     c.neatBoundaryPart ψ x = 0 := by
@@ -256,7 +271,8 @@ theorem neatBoundaryPart_eq_zero (ψ : ↥B → V) {x : M}
   · rw [neatBoundaryPart_def, extend_apply' _ _ _ fun ⟨y, hy⟩ ↦ h (hy ▸ y.property),
       Pi.zero_apply]
 
-/-- The neat map is orthogonal along the collar: `c (y, t) ↦ ((ψ y, 0), t)` for `t ≤ 1 / 8`. -/
+/-- The neat map is orthogonal along the collar: $`c (y, t) \mapsto ((\psi y, 0), t)` for
+$`t \le 1 / 8`. -/
 theorem neatMap_apply_of_le (ψ : ↥B → V) (g : M → W) (p : ↥B × normalIioOpens 1)
     (hp : (p.2 : EuclideanHalfSpace 1).val 0 ≤ 1 / 8) :
     c.neatMap ψ g (c p) = ((ψ p.1, 0), (p.2 : EuclideanHalfSpace 1).val 0) := by
@@ -264,7 +280,7 @@ theorem neatMap_apply_of_le (ψ : ↥B → V) (g : M → W) (p : ↥B × normalI
   simp only [neatMap_def, neatBoundaryPart_apply, h1, one_smul,
     sub_self, zero_smul, globalDepth_apply_of_le _ _ (hp.trans (by norm_num))]
 
-/-- On the boundary the neat map is `y ↦ ((ψ y, 0), 0)`. -/
+/-- On the boundary the neat map is $`y \mapsto ((\psi y, 0), 0)`. -/
 @[simp]
 theorem neatMap_boundary (ψ : ↥B → V) (g : M → W) (y : ↥B) :
     c.neatMap ψ g y = ((ψ y, 0), 0) := by
@@ -273,7 +289,7 @@ theorem neatMap_boundary (ψ : ↥B → V) (g : M → W) (y : ↥B) :
   have h := c.neatMap_apply_of_le ψ g (y, normalIioOpensZero one_pos) (by rw [h0]; norm_num)
   rwa [c.apply_zero, h0] at h
 
-/-- The neat map is injective when `ψ` and `g` are. -/
+/-- The neat map is injective when {lean}`ψ` and {lean}`g` are. -/
 theorem neatMap_injective {ψ : ↥B → V} {g : M → W} (hψi : Injective ψ) (hgi : Injective g) :
     Injective (c.neatMap ψ g) := by
   intro x x' h
@@ -297,7 +313,8 @@ section Boundary
 
 variable [T2Space M] [CompactSpace ↥((𝓡∂ (n + 1)).boundary M)]
 
-/-- The boundary part is `C^k` when `ψ` is, for a compact boundary and Hausdorff `M`. -/
+/-- The boundary part is $`C^k` when {lean}`ψ` is, for a compact boundary and Hausdorff {lean}`M`.
+-/
 theorem contMDiff_neatBoundaryPart (hk : k ≤ ∞) {ψ : ↥B → V}
     (hψ : ContMDiff (𝓡 n) 𝓘(ℝ, V) k ψ) :
     ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, V) k (c.neatBoundaryPart ψ) := by
@@ -309,7 +326,8 @@ theorem contMDiff_neatBoundaryPart (hk : k ≤ ∞) {ψ : ↥B → V}
   exact ((contDiff_neatCutoff.of_le hk).contMDiff.comp c.contMDiff_depth).smul
     (hψ.comp c.contMDiff_retraction)
 
-/-- The neat map is `C^k` when `ψ` and `g` are, for a compact boundary and Hausdorff `M`. -/
+/-- The neat map is $`C^k` when {lean}`ψ` and {lean}`g` are, for a compact boundary and Hausdorff
+{lean}`M`. -/
 theorem contMDiff_neatMap (hk : k ≤ ∞) {ψ : ↥B → V} {g : M → W}
     (hψ : ContMDiff (𝓡 n) 𝓘(ℝ, V) k ψ) (hg : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, W) k g) :
     ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, (V × W) × ℝ) k (c.neatMap ψ g) :=
@@ -318,10 +336,10 @@ theorem contMDiff_neatMap (hk : k ≤ ∞) {ψ : ↥B → V} {g : M → W}
       (c.contMDiff_globalDepth hk))).smul hg)).prodMk_space (c.contMDiff_globalDepth hk)
 
 open ContinuousLinearMap in
-/-- **The common kernel at the collar core.** At `c (y, t)` with `t ≤ 1 / 8`, a tangent vector
-killed by the derivatives of both the boundary part and the global depth vanishes, when `ψ` has
-injective differential: in collar coordinates these two maps are `(y, t) ↦ ψ y` and
-`(y, t) ↦ t`. -/
+/-- *The common kernel at the collar core.* At $`c(y, t)` with $`t \le 1 / 8`, a tangent vector
+killed by the derivatives of both the boundary part and the global depth vanishes, when {lean}`ψ`
+has injective differential: in collar coordinates these two maps are $`(y, t) \mapsto \psi y` and
+$`(y, t) \mapsto t`. -/
 private theorem eq_zero_of_mvfderiv_eq_zero_of_le (hk : k ≤ ∞) (hk0 : k ≠ 0) {ψ : ↥B → V}
     (hψ : ContMDiff (𝓡 n) 𝓘(ℝ, V) k ψ) (hψd : ∀ y, Injective (mfderiv (𝓡 n) 𝓘(ℝ, V) ψ y))
     {p : ↥B × normalIioOpens 1} (hp : (p.2 : EuclideanHalfSpace 1).val 0 ≤ 1 / 8)
@@ -367,8 +385,8 @@ private theorem eq_zero_of_mvfderiv_eq_zero_of_le (hk : k ≤ ∞) (hk0 : k ≠ 
   rw [hw, map_zero]
 
 open ContinuousLinearMap in
-/-- The neat map has injective differential when `ψ` and `g` have, for a compact boundary and
-Hausdorff `M`. -/
+/-- The neat map has injective differential when {lean}`ψ` and {lean}`g` have, for a compact
+boundary and Hausdorff {lean}`M`. -/
 theorem mfderiv_neatMap_injective (hk : k ≤ ∞) (hk0 : k ≠ 0) {ψ : ↥B → V} {g : M → W}
     (hψ : ContMDiff (𝓡 n) 𝓘(ℝ, V) k ψ) (hψd : ∀ y, Injective (mfderiv (𝓡 n) 𝓘(ℝ, V) ψ y))
     (hg : ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, W) k g)
@@ -410,8 +428,8 @@ theorem mfderiv_neatMap_injective (hk : k ≤ ∞) (hk0 : k ≠ 0) {ψ : ↥B �
 
 end Boundary
 
-/-- **The neat map is a neat embedding** of a compact manifold, when `ψ` is a `C^k` embedding of
-the boundary and `g` a `C^k` embedding of `M`, both with injective differentials. -/
+/-- *The neat map is a neat embedding* of a compact manifold, when {lean}`ψ` is a $`C^k` embedding
+of the boundary and {lean}`g` a $`C^k` embedding of {lean}`M`, both with injective differentials. -/
 theorem isNeatEmbedding_neatMap [CompactSpace M] (hk : k ≤ ∞) (hk0 : k ≠ 0) {ψ : ↥B → V}
     {g : M → W} (hψ : ContMDiff (𝓡 n) 𝓘(ℝ, V) k ψ) (hψi : Injective ψ)
     (hψd : ∀ y, Injective (mfderiv (𝓡 n) 𝓘(ℝ, V) ψ y))
@@ -431,10 +449,11 @@ theorem isNeatEmbedding_neatMap [CompactSpace M] (hk : k ≤ ∞) (hk0 : k ≠ 0
 variable [T2Space M] [CompactSpace M] [IsManifold (𝓡∂ (n + 1)) ∞ M]
 
 attribute [local instance] isManifold_boundary in
-/-- **Extension of an embedding of the boundary to a neat embedding.** On a compact Hausdorff
-smooth manifold with a `C^k` collar, `1 ≤ k ≤ ∞`, a `C^k` embedding `ψ` of the boundary into
-`ℝ^d` with injective differential is the restriction to `∂M` of a neat embedding of `M` into
-`(ℝ^d × ℝ^m) × ℝ`: the neat embedding is `y ↦ ((ψ y, 0), 0)` on `∂M`. -/
+/-- *Extension of an embedding of the boundary to a neat embedding.* On a compact Hausdorff smooth
+manifold with a $`C^k` collar, $`1 \le k \le \infty`, a $`C^k` embedding {lean}`ψ` of the boundary
+into $`\mathbb{R}^d` with injective differential is the restriction to $`\partial M` of a neat
+embedding of {lean}`M` into $`(\mathbb{R}^d \times \mathbb{R}^m) \times \mathbb{R}`: the neat
+embedding is $`y \mapsto ((\psi y, 0), 0)` on $`\partial M`. -/
 theorem exists_isNeatEmbedding_extend (hk : k ≤ ∞) (hk0 : k ≠ 0) {d : ℕ}
     {ψ : ↥B → EuclideanSpace ℝ (Fin d)}
     (hψ : ContMDiff (𝓡 n) 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) k ψ) (hψi : Injective ψ)
@@ -447,8 +466,8 @@ theorem exists_isNeatEmbedding_extend (hk : k ≤ ∞) (hk0 : k ≠ 0) {d : ℕ}
     c.neatMap_boundary ψ g⟩
 
 attribute [local instance] isManifold_boundary in
-/-- **Neat embeddings exist.** A compact Hausdorff smooth manifold with a `C^k` collar,
-`1 ≤ k ≤ ∞`, has a neat embedding into `ℝ^N × ℝ`. -/
+/-- *Neat embeddings exist.* A compact Hausdorff smooth manifold with a $`C^k` collar,
+$`1 \le k \le \infty`, has a neat embedding into $`\mathbb{R}^N \times \mathbb{R}`. -/
 theorem exists_isNeatEmbedding (hk : k ≤ ∞) (hk0 : k ≠ 0) :
     ∃ (N : ℕ) (Φ : M → EuclideanSpace ℝ (Fin N) × ℝ), c.IsNeatEmbedding Φ := by
   obtain ⟨d, ψ, hψ, hψe, hψd⟩ := exists_embedding_euclidean_of_compact (I := 𝓡 n) (M := ↥B)

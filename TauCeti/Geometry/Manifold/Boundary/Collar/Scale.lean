@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variable-depth scaling of the half-line
@@ -18,8 +21,8 @@ Scaling fixes the zero section, composes by multiplying depths, and inverts by t
 
 ## Main definitions
 
-* `TauCeti.EuclideanHalfSpace.prodScaleDiffeomorph`: positive variable-depth scaling over any
-  charted base, at arbitrary regularity.
+* {forward}`TauCeti.EuclideanHalfSpace.prodScaleDiffeomorph`: positive variable-depth scaling over
+  any charted base, at arbitrary regularity.
 -/
 
 public section
@@ -39,7 +42,7 @@ section ProdScale
 variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace N] [ChartedSpace H N] {k : WithTop ℕ∞}
 
-/-- Scale each half-line fibre by a positive `C^k` function on an arbitrary charted space. -/
+/-- Scale each half-line fibre by a positive $`C^k` function on an arbitrary charted space. -/
 def prodScaleDiffeomorph (δ : N → ℝ) (hδ : ContMDiff I 𝓘(ℝ) k δ)
     (hpos : ∀ x, 0 < δ x) :
     (N × EuclideanHalfSpace 1) ≃ₘ^k⟮I.prod (𝓡∂ 1), I.prod (𝓡∂ 1)⟯ (N × EuclideanHalfSpace 1) := by

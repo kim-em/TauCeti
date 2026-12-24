@@ -16,59 +16,70 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The backward flow collar of the boundary
 
-Let `M` be a compact smooth Hausdorff manifold modeled on the Euclidean half-space `𝓡∂ (n + 1)`
-and `V` a smooth vector field on `M` pointing outward along the whole boundary
-(`TauCeti.IsOutwardPointingField`). Its backward flow from the boundary,
+Let $`M` be a compact smooth Hausdorff manifold modeled on the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)` and $`V` a smooth vector field on $`M` pointing outward along the
+whole boundary ({name}`TauCeti.IsOutwardPointingField`). Its backward flow from the boundary,
 
-`Φ (t, s) = forwardIntegralCurve (-V) s (-t)`, for `t < 0` and `s ∈ ∂M`,
+$`\Phi(t, s) = \operatorname{forwardIntegralCurve}(-V, s, -t)`, for $`t < 0` and
+$`s \in \partial M`,
 
-is defined for all negative times, lies in the interior of `M` and is injective
-(`TauCeti.IsOutwardPointingField.injOn_forwardIntegralCurve_neg`). This file shows that it is a
-diffeomorphism from the open half-cylinder `(-∞, 0) × ∂M` onto an open subset of the interior of
-`M` (`TauCeti.IsOutwardPointingField.exists_partialDiffeomorph_backwardFlow`). Here `∂M` carries
-the manifold structure of `TauCeti.isManifold_boundary`, modeled on `EuclideanSpace ℝ (Fin n)`, and
-the interior carries its charts in `EuclideanSpace ℝ (Fin (n + 1))`
-(`ModelWithCorners.instChartedSpaceInterior`), so that source and target are boundaryless. For
-every `c < 0`, the part of the interior outside the collar `Φ ((c, 0) × ∂M)` is compact: with the
-boundary, the collar is an open subset of `M`, because near a boundary point the forward flow-out
-of `∂M × [0, -c)` covers a neighbourhood.
+is defined for all negative times, lies in the interior of $`M` and is injective
+({name}`TauCeti.IsOutwardPointingField.injOn_forwardIntegralCurve_neg`). This file shows that it is
+a diffeomorphism from the open half-cylinder $`(-\infty, 0) \times \partial M` onto an open subset
+of the interior of $`M`
+({forward}`TauCeti.IsOutwardPointingField.exists_partialDiffeomorph_backwardFlow`). Here
+$`\partial M` carries the manifold structure of {name}`TauCeti.isManifold_boundary`, modeled on
+{forward_lean}`EuclideanSpace ℝ (Fin n)`, and the interior carries its charts in
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` ({name}`ModelWithCorners.instChartedSpaceInterior`),
+so that source and target are boundaryless. For every $`c < 0`, the part of the interior outside the
+collar $`\Phi ((c, 0) \times \partial M)` is compact: with the boundary, the collar is an open
+subset of $`M`, because near a boundary point the forward flow-out of $`\partial M \times [0, -c)`
+covers a neighbourhood.
 
-Inside the interior, `Φ` intertwines the flow of the restriction of `V` to the interior with the
-translations of the time coordinate: `φ_T (Φ (r, s)) = Φ (r + T, s)` as long as `r + T < 0`
-(`TauCeti.IsOutwardPointingField.flowOf_restrictInterior`).
+Inside the interior, $`\Phi` intertwines the flow of the restriction of $`V` to the interior with
+the translations of the time coordinate: $`\varphi_T (\Phi (r, s)) = \Phi (r + T, s)` as long as
+$`r + T < 0` ({forward}`TauCeti.IsOutwardPointingField.flowOf_restrictInterior`).
 
-For the Liouville field of a compact Liouville domain `W`, which points outward along `∂W`, `Φ` is
-the collar `(-∞, 0) × ∂W ⇀ int W` along which the cylindrical end `[0, ∞) × ∂W` is attached to
-`W` in its completion, in the coordinate `t = log r` of the radial coordinate `r`.
+For the Liouville field of a compact Liouville domain $`W`, which points outward along
+$`\partial W`, $`\Phi` is the collar
+$`(-\infty, 0) \times \partial W \rightharpoonup \operatorname{int} W` along which the cylindrical
+end $`[0, \infty) \times \partial W` is attached to $`W` in its completion, in the coordinate
+$`t = \log r` of the radial coordinate $`r`.
 
-The proof is local. Near the boundary, the forward flow-out `(s, u) ↦ forwardIntegralCurve (-V) s u`
-of `∂M × [0, ∞)` is a local diffeomorphism at `(a, 0)` for each boundary point `a`
-(`TauCeti.isLocalDiffeomorphAt_flowOut_boundary`), hence at `(s, u)` for `(s, u)` near `(a, 0)`.
-At such a point with `u > 0`, reading the time coordinate `u = -t` of the half-line in `ℝ` and the
-interior of `M` in its own charts (`ModelWithCorners.isLocalDiffeomorph_subtypeVal_interior`) shows
-that `Φ` is a local diffeomorphism at `(-u, s)`. A point `(t, s)` far from the boundary is carried
-there by the flow of `V` in the interior: near `(t, s)`, `Φ` is the composite of a translation of
-the time coordinate, `Φ` near `(-u, s)`, and the time-`(t + u)` map of the flow of `V` in the
-interior, which is a local diffeomorphism (`TauCeti.isLocalDiffeomorphAt_flowOf`).
+The proof is local. Near the boundary, the forward flow-out
+$`(s, u) \mapsto \operatorname{forwardIntegralCurve}(-V, s, u)` of $`\partial M \times [0, \infty)`
+is a local diffeomorphism at $`(a, 0)` for each boundary point $`a`
+({name}`TauCeti.isLocalDiffeomorphAt_flowOut_boundary`), hence at $`(s, u)` for $`(s, u)` near
+$`(a, 0)`. At such a point with $`u > 0`, reading the time coordinate $`u = -t` of the half-line in
+$`\mathbb{R}` and the interior of $`M` in its own charts
+({name}`ModelWithCorners.isLocalDiffeomorph_subtypeVal_interior`) shows that $`\Phi` is a local
+diffeomorphism at $`(-u, s)`. A point $`(t, s)` far from the boundary is carried there by the flow
+of $`V` in the interior: near $`(t, s)`, $`\Phi` is the composite of a translation of the time
+coordinate, $`\Phi` near $`(-u, s)`, and the time-$`(t + u)` map of the flow of $`V` in the
+interior, which is a local diffeomorphism ({name}`TauCeti.isLocalDiffeomorphAt_flowOf`).
 
 ## Main results
 
-* `TauCeti.IsOutwardPointingField.flowOf_restrictInterior`: the backward flow of `V` from any
-  point is, at negative times, a trajectory of the restriction of `V` to the interior.
-* `TauCeti.IsOutwardPointingField.exists_partialDiffeomorph_backwardFlow`: the backward flow-out
-  of the boundary is a diffeomorphism from `(-∞, 0) × ∂M` onto an open subset of the interior,
-  outside each collar `(c, 0) × ∂M` of which the interior is compact.
+* {forward}`TauCeti.IsOutwardPointingField.flowOf_restrictInterior`: the backward flow of $`V` from
+  any point is, at negative times, a trajectory of the restriction of $`V` to the interior.
+* {forward}`TauCeti.IsOutwardPointingField.exists_partialDiffeomorph_backwardFlow`: the backward
+  flow-out of the boundary is a diffeomorphism from $`(-\infty, 0) \times \partial M` onto an open
+  subset of the interior, outside each collar $`(c, 0) \times \partial M` of which the interior is
+  compact.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.20 (the flow-out theorem) and Theorem 9.25 (flowing the boundary
   inward).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 2(a) (the collar of a Liouville domain and its completion).
 -/
 
@@ -84,8 +95,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
 
 /-! ### Negative times as depths in the half-line -/
 
-/-- At a negative time `t`, the depth map `u ↦ normalRay (-u)` from `ℝ` to the half-line is a
-local diffeomorphism: the normal ray at `-t > 0` composed with negation. -/
+/-- At a negative time {lean}`t`, the depth map
+{lean}`fun u : ℝ ↦ EuclideanHalfSpace.normalRay (-u)` from $`\mathbb{R}` to the half-line is a local
+diffeomorphism: the normal ray at $`-t > 0` composed with negation. -/
 private theorem isLocalDiffeomorphAt_normalRay_neg {t : ℝ} (ht : t < 0) :
     IsLocalDiffeomorphAt 𝓘(ℝ) (𝓡∂ 1) ∞ (fun u ↦ EuclideanHalfSpace.normalRay (-u)) t :=
   IsLocalDiffeomorphAt.comp (hf := (ContinuousLinearEquiv.neg ℝ).toDiffeomorph.isLocalDiffeomorph t)
@@ -100,8 +112,8 @@ include hV
 
 /-! ### The backward flow in the interior -/
 
-/-- The backward flow of `V` from `x` as a curve in the interior of `M`; its values at nonnegative
-times are junk. -/
+/-- The backward flow of {lean}`V` from {lean}`x` as a curve in the interior of {lean}`M`; its
+values at nonnegative times are junk. -/
 private noncomputable def backwardFlowInterior (x : M) (t : ℝ) : (𝓡∂ (n + 1)).interior M :=
   if ht : t < 0 then
     ⟨forwardIntegralCurve (-V) x (-t), hV.forwardIntegralCurve_neg_mem_interior x ht⟩
@@ -111,8 +123,8 @@ private theorem coe_backwardFlowInterior (x : M) {t : ℝ} (ht : t < 0) :
     (hV.backwardFlowInterior x t : M) = forwardIntegralCurve (-V) x (-t) := by
   simp only [backwardFlowInterior, ht, ↓reduceDIte]
 
-/-- At negative times, the backward flow of `V` is an integral curve of the restriction of `V` to
-the interior. -/
+/-- At negative times, the backward flow of {lean}`V` is an integral curve of the restriction of
+{lean}`V` to the interior. -/
 private theorem isMIntegralCurveOn_backwardFlowInterior (x : M) :
     IsMIntegralCurveOn (hV.backwardFlowInterior x) ((𝓡∂ (n + 1)).restrictInterior V)
       (Iio 0) :=
@@ -120,8 +132,8 @@ private theorem isMIntegralCurveOn_backwardFlowInterior (x : M) :
     (((hV.isMIntegralCurveOn_Iic_forwardIntegralCurve_neg x).mono Iio_subset_Iic_self).congr
       fun _ ht ↦ hV.coe_backwardFlowInterior x ht)
 
-/-- Inside the interior, the flow of `V` carries the backward flow at time `r` to the backward
-flow at time `r + T`, as long as `r + T < 0`. -/
+/-- Inside the interior, the flow of {lean}`V` carries the backward flow at time {lean}`r` to the
+backward flow at time $`r + T`, as long as $`r + T < 0`. -/
 private theorem flowOf_backwardFlowInterior (x : M) {r T : ℝ} (hr : r < 0) (hrT : r + T < 0) :
     (T, hV.backwardFlowInterior x r) ∈ flowDomain ((𝓡∂ (n + 1)).restrictInterior V) ∧
       flowOf ((𝓡∂ (n + 1)).restrictInterior V) T (hV.backwardFlowInterior x r) =
@@ -144,10 +156,11 @@ private theorem flowOf_backwardFlowInterior (x : M) {r T : ℝ} (hr : r < 0) (hr
   rw [flowOf_apply, hγ.eqOn_maximalIntegralCurve hW h0 hγ0 hT, comp_apply]
   exact congrArg _ (add_comm T r)
 
-/-- **The backward flow is a trajectory of `V` in the interior.** For an outward-pointing field
-`V` on a compact manifold with boundary and any point `x`, the flow of the restriction of `V` to
-the interior carries the point `forwardIntegralCurve (-V) x (-r)` of the backward flow at a
-negative time `r` to the point at time `r + T`, as long as `r + T < 0`. -/
+/-- *The backward flow is a trajectory of {lean}`V` in the interior.* For an outward-pointing field
+{lean}`V` on a compact manifold with boundary and any point {lean}`x`, the flow of the restriction
+of {lean}`V` to the interior carries the point {lean}`forwardIntegralCurve (-V) x (-r)` of the
+backward flow at a negative time {lean}`r` to the point at time $`r + T`, as long as $`r + T < 0`.
+-/
 theorem flowOf_restrictInterior (x : M) {r T : ℝ} (hr : r < 0) (hrT : r + T < 0) :
     (T, (⟨forwardIntegralCurve (-V) x (-r), hV.forwardIntegralCurve_neg_mem_interior x hr⟩ :
         (𝓡∂ (n + 1)).interior M)) ∈ flowDomain ((𝓡∂ (n + 1)).restrictInterior V) ∧
@@ -163,15 +176,17 @@ theorem flowOf_restrictInterior (x : M) {r T : ℝ} (hr : r < 0) (hrT : r + T < 
 
 /-! ### The backward flow-out of the boundary as a local diffeomorphism -/
 
-/-- The backward flow-out of the boundary, `(t, s) ↦ forwardIntegralCurve (-V) s (-t)`, as a map
-into the interior; its values at nonnegative times are junk. -/
+/-- The backward flow-out of the boundary,
+{lean}`fun ((t, s) : ℝ × (𝓡∂ (n + 1)).boundary M) ↦ forwardIntegralCurve (-V) s (-t)`, as a map into
+the interior; its values at nonnegative times are junk. -/
 private noncomputable def collarMap (p : ℝ × (𝓡∂ (n + 1)).boundary M) :
     (𝓡∂ (n + 1)).interior M :=
   hV.backwardFlowInterior p.2 p.1
 
-/-- **The forward flow-out of the boundary is a local diffeomorphism along the boundary.** The map
-`(s, u) ↦ forwardIntegralCurve (-V) s u` from `∂M × [0, ∞)` to `M` is a local diffeomorphism at
-every point `(a, 0)` of the zero slice. -/
+/-- *The forward flow-out of the boundary is a local diffeomorphism along the boundary.* The map
+{lean}`fun ((s, u) : (𝓡∂ (n + 1)).boundary M × ℝ) ↦ forwardIntegralCurve (-V) s u` from
+$`\partial M \times [0, \infty)` to {lean}`M` is a local diffeomorphism at every point $`(a, 0)` of
+the zero slice. -/
 theorem isLocalDiffeomorphAt_flowOut_zero (a : (𝓡∂ (n + 1)).boundary M) :
     IsLocalDiffeomorphAt ((𝓡 n).prod (𝓡∂ 1)) (𝓡∂ (n + 1)) ∞
       (fun p : (𝓡∂ (n + 1)).boundary M × EuclideanHalfSpace 1 ↦
@@ -183,8 +198,8 @@ theorem isLocalDiffeomorphAt_flowOut_zero (a : (𝓡∂ (n + 1)).boundary M) :
           hV.isOutwardPointing_neg_neg x).mono Icc_subset_Ici_self⟩
 
 omit [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [CompactSpace M] hV in
-/-- At a negative time, the map `(t, s) ↦ (s, depth -t)` from `ℝ × ∂M` to `∂M × [0, ∞)` is a local
-diffeomorphism. -/
+/-- At a negative time, the map $`(t, s) \mapsto (s, \operatorname{depth}(-t))` from
+$`\mathbb{R} \times \partial M` to $`\partial M \times [0, \infty)` is a local diffeomorphism. -/
 private theorem isLocalDiffeomorphAt_swap_normalRay_neg {p : ℝ × (𝓡∂ (n + 1)).boundary M}
     (hp : p.1 < 0) :
     IsLocalDiffeomorphAt (𝓘(ℝ).prod (𝓡 n)) ((𝓡 n).prod (𝓡∂ 1)) ∞
@@ -194,8 +209,8 @@ private theorem isLocalDiffeomorphAt_swap_normalRay_neg {p : ℝ × (𝓡∂ (n 
     (hg := (Diffeomorph.prodComm (𝓡∂ 1) (𝓡 n) (EuclideanHalfSpace 1) ((𝓡∂ (n + 1)).boundary M)
       ∞).isLocalDiffeomorph _)).congr_of_eventuallyEq (Eventually.of_forall fun _ ↦ rfl)
 
-/-- **Near the boundary**, the backward flow-out of the boundary is a local diffeomorphism at a
-point `(t, s)`, `t < 0`, at which the forward flow-out is a local diffeomorphism. -/
+/-- *Near the boundary*, the backward flow-out of the boundary is a local diffeomorphism at a
+point $`(t, s)`, $`t < 0`, at which the forward flow-out is a local diffeomorphism. -/
 private theorem isLocalDiffeomorphAt_collarMap_of_flowOut {p : ℝ × (𝓡∂ (n + 1)).boundary M}
     (hp : p.1 < 0)
     (hF : IsLocalDiffeomorphAt ((𝓡 n).prod (𝓡∂ 1)) (𝓡∂ (n + 1)) ∞
@@ -217,8 +232,8 @@ private theorem isLocalDiffeomorphAt_collarMap_of_flowOut {p : ℝ × (𝓡∂ (
     ((𝓡∂ (n + 1)).isLocalDiffeomorph_subtypeVal_interior _)
     (IsInducing.subtypeVal.continuousAt_iff.2 h.contMDiffAt.continuousAt)
 
-/-- **The backward flow-out of the boundary is a local diffeomorphism** at every point `(t, s)`
-with `t < 0`. -/
+/-- *The backward flow-out of the boundary is a local diffeomorphism* at every point $`(t, s)`
+with $`t < 0`. -/
 private theorem isLocalDiffeomorphAt_collarMap {p : ℝ × (𝓡∂ (n + 1)).boundary M}
     (hp : p.1 < 0) :
     IsLocalDiffeomorphAt (𝓘(ℝ).prod (𝓡 n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1))) ∞
@@ -269,7 +284,7 @@ private theorem isLocalDiffeomorphAt_collarMap {p : ℝ × (𝓡∂ (n + 1)).bou
 
 /-! ### The backward flow-out of the boundary as a partial diffeomorphism -/
 
-/-- The backward flow-out of the boundary is injective on `(-∞, 0) × ∂M`. -/
+/-- The backward flow-out of the boundary is injective on $`(-\infty, 0) \times \partial M`. -/
 private theorem injOn_collarMap : InjOn hV.collarMap (Prod.fst ⁻¹' Iio 0) := by
   intro p hp q hq hpq
   have h := congrArg Subtype.val hpq
@@ -281,9 +296,9 @@ private theorem injOn_collarMap : InjOn hV.collarMap (Prod.fst ⁻¹' Iio 0) := 
   simp only [Prod.mk.injEq] at h'
   exact Prod.ext h'.2 (Subtype.ext h'.1)
 
-/-- For `c < 0`, the boundary together with the collar `(c, 0) × ∂M` is a neighbourhood of each
-boundary point: near it, the forward flow-out for times in `[0, -c)` is a diffeomorphism onto a
-neighbourhood. -/
+/-- For $`c < 0`, the boundary together with the collar $`(c, 0) \times \partial M` is a
+neighbourhood of each boundary point: near it, the forward flow-out for times in $`[0, -c)` is a
+diffeomorphism onto a neighbourhood. -/
 private theorem boundary_union_image_collarMap_mem_nhds {c : ℝ} (hc : c < 0) {y : M}
     (hy : y ∈ (𝓡∂ (n + 1)).boundary M) :
     (𝓡∂ (n + 1)).boundary M ∪ Subtype.val '' (hV.collarMap '' (Prod.fst ⁻¹' Ioo c 0)) ∈ 𝓝 y := by
@@ -312,9 +327,9 @@ private theorem boundary_union_image_collarMap_mem_nhds {c : ℝ} (hc : c < 0) {
     rw [collarMap, hV.coe_backwardFlowInterior _ (neg_neg_of_pos hpos), neg_neg]
     exact hw'.symm
 
-/-- For `c < 0`, if the collar `(c, 0) × ∂M` has open image in the interior, the part of the
-interior outside it is compact: with the boundary, the collar is an open subset of the compact
-manifold `M`. -/
+/-- For $`c < 0`, if the collar $`(c, 0) \times \partial M` has open image in the interior, the part
+of the interior outside it is compact: with the boundary, the collar is an open subset of the
+compact manifold {lean}`M`. -/
 private theorem isCompact_compl_image_collarMap {c : ℝ} (hc : c < 0)
     (hA : IsOpen (hV.collarMap '' (Prod.fst ⁻¹' Ioo c 0))) :
     IsCompact (hV.collarMap '' (Prod.fst ⁻¹' Ioo c 0))ᶜ := by
@@ -337,13 +352,15 @@ private theorem isCompact_compl_image_collarMap {c : ℝ} (hc : c < 0)
   rw [(𝓡∂ (n + 1)).compl_boundary] at hy'
   exact ⟨⟨y, hy'⟩, rfl⟩
 
-/-- **The backward flow collar of the boundary.** Let `V` be a smooth vector field pointing
-outward along the boundary of a compact Hausdorff manifold `M` modeled on the half-space, with
+/-- *The backward flow collar of the boundary.* Let {lean}`V` be a smooth vector field pointing
+outward along the boundary of a compact Hausdorff manifold {lean}`M` modeled on the half-space, with
 nonempty boundary. Then the backward flow-out of the boundary,
-`(t, s) ↦ forwardIntegralCurve (-V) s (-t)`, is a diffeomorphism `Φ` from the open half-cylinder
-`(-∞, 0) × ∂M` onto an open subset of the interior of `M`. Here `∂M` and the interior of `M` are
-boundaryless manifolds, modeled on `EuclideanSpace ℝ (Fin n)` and `EuclideanSpace ℝ (Fin (n + 1))`.
-For every `c < 0`, the part of the interior outside the collar `Φ ((c, 0) × ∂M)` is compact. -/
+{lean}`fun ((t, s) : ℝ × (𝓡∂ (n + 1)).boundary M) ↦ forwardIntegralCurve (-V) s (-t)`, is a
+diffeomorphism $`\Phi` from the open half-cylinder $`(-\infty, 0) \times \partial M` onto an open
+subset of the interior of {lean}`M`. Here $`\partial M` and the interior of {lean}`M` are
+boundaryless manifolds, modeled on {lean}`EuclideanSpace ℝ (Fin n)` and
+{lean}`EuclideanSpace ℝ (Fin (n + 1))`. For every $`c < 0`, the part of the interior outside the
+collar $`\Phi ((c, 0) \times \partial M)` is compact. -/
 theorem exists_partialDiffeomorph_backwardFlow [Nonempty ((𝓡∂ (n + 1)).boundary M)] :
     ∃ Φ : PartialDiffeomorph (𝓘(ℝ).prod (𝓡 n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (n + 1)))
         (ℝ × (𝓡∂ (n + 1)).boundary M) ((𝓡∂ (n + 1)).interior M) ∞,

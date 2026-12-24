@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Geometry.Lie.Exponential.BCH.Bracket
 import TauCeti.Topology.Algebra.Lie.Bracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group commutator in exponential coordinates
 
-For a finite-dimensional real Lie group, write `bch X Y = lieLog (lieExp X * lieExp Y)`
-near the origin. The quadratic term of `bch X Y - bch Y X` is the Lie bracket. It has
-the same sign in the logarithm of the group commutator `⁅g, h⁆ = g * h * g⁻¹ * h⁻¹`.
+For a finite-dimensional real Lie group, write
+$`\operatorname{bch}(X, Y) = \operatorname{lieLog}(\operatorname{lieExp}(X) \cdot \operatorname{lieExp}(Y))`
+near the origin. The quadratic term of $`\operatorname{bch}(X, Y) - \operatorname{bch}(Y, X)` is the
+Lie bracket. It has the same sign in the logarithm of the group commutator
+$`[g, h] = g h g^{-1} h^{-1}`.
 
-Using `TauCeti.isBigO_lieLocalBCH_representative_sub_swap_sub_bracket`, the results
-`TauCeti.isBigO_lieLog_commutatorElement_lieExp_sub_bracket` and
-`TauCeti.eventually_lieExp_lieLog_commutatorElement_lieExp` give
-`⁅exp X, exp Y⁆ = exp (⁅X, Y⁆ + O(‖(X, Y)‖³))` near the origin. This estimate
+Using {name}`TauCeti.isBigO_lieLocalBCH_representative_sub_swap_sub_bracket`, the results
+{forward}`TauCeti.isBigO_lieLog_commutatorElement_lieExp_sub_bracket` and
+{forward}`TauCeti.eventually_lieExp_lieLog_commutatorElement_lieExp` give
+$`[\exp(X), \exp(Y)] = \exp([X, Y] + O(\|(X, Y)\|^3))` near the origin. This estimate
 controls the error in the commutator product formula in
-`TauCeti.Geometry.Lie.Exponential.BCH.Commutator.ProductFormula`.
+{module -checked}`TauCeti.Geometry.Lie.Exponential.BCH.Commutator.ProductFormula`.
 
 ## References
 
-* A. Kirillov Jr., *An Introduction to Lie Groups and Lie Algebras*, Chapter 3, on the
+* A. Kirillov Jr., _An Introduction to Lie Groups and Lie Algebras_, Chapter 3, on the
   Lie bracket and the local group law.
 -/
 

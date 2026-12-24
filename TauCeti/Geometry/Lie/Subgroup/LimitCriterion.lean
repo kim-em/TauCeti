@@ -6,36 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A limit criterion for the Lie algebra of a closed subgroup
 
-Let `K` be a closed subgroup of a finite-dimensional Lie group. Its Lie algebra consists exactly
-of the limits `X` for which there are eventually positive real numbers `tₙ → 0` and derivations
-`Xₙ → X` such that, eventually,
+Let $`K` be a closed subgroup of a finite-dimensional Lie group. Its Lie algebra consists exactly
+of the limits $`X` for which there are eventually positive real numbers $`t_n \to 0` and derivations
+$`X_n \to X` such that, eventually,
 
-`lieExp (tₙ • Xₙ) ∈ K`.
+$`\operatorname{lieExp}(t_n \cdot X_n) \in K`.
 
 This is the limit criterion used in the local-separation step of the closed-subgroup theorem. In
-that application, a hypothetical sequence of nonzero transverse coordinates `Yₙ → 0` is written
+that application, a hypothetical sequence of nonzero transverse coordinates $`Y_n \to 0` is written
 as
 
-`Yₙ = ‖Yₙ‖ • (‖Yₙ‖⁻¹ • Yₙ)`.
+$`Y_n = \|Y_n\| \cdot (\|Y_n\|^{-1} \cdot Y_n)`.
 
 A convergent subsequence of the normalized directions therefore satisfies the criterion below,
 forcing its limit into the subgroup Lie algebra and contradicting transversality.
 
 ## Main results
 
-* `TauCeti.Lie.mem_lieSubalgebraOfSubgroup_of_seq`: a convergent sequence of rescaled
+* {forward}`TauCeti.Lie.mem_lieSubalgebraOfSubgroup_of_seq`: a convergent sequence of rescaled
   infinitesimal elements whose exponentials lie in a closed subgroup has its limit in the
   subgroup Lie algebra.
-* `TauCeti.Lie.mem_lieSubalgebraOfSubgroup_iff_exists_seq`: the resulting sequential
+* {forward}`TauCeti.Lie.mem_lieSubalgebraOfSubgroup_iff_exists_seq`: the resulting sequential
   characterization.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Theorem 20.12.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Theorem 20.12.
 -/
 
 public section
@@ -56,8 +59,9 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 attribute [local instance] ContMDiffMul.boundarylessManifold
 
 /-- A limit criterion for the Lie algebra of a closed subgroup. Suppose eventually positive scales
-`tₙ` tend to zero, derivations `Xₙ` tend to `X`, and eventually `lieExp (tₙ • Xₙ)` lies in
-`K`. Then `X` belongs to the Lie algebra of `K`. -/
+$`t_n` tend to zero, derivations $`X_n` tend to {lean}`X`, and eventually
+$`\operatorname{lieExp}(t_n \cdot X_n)` lies in {lean}`K`. Then {lean}`X` belongs to the Lie algebra
+of {lean}`K`. -/
 theorem mem_lieSubalgebraOfSubgroup_of_seq {K : Subgroup G}
     (hK : IsClosed (K : Set G)) {X : LeftInvariantDerivation I G} {t : ℕ → ℝ}
     (ht_pos : ∀ᶠ n in atTop, 0 < t n) (ht : Tendsto t atTop (𝓝 0))

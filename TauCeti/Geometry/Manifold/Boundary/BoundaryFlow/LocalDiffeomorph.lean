@@ -10,47 +10,55 @@ public import TauCeti.Geometry.Manifold.Boundary.InwardFlow
 import TauCeti.Geometry.Manifold.Boundary.Derivative
 import TauCeti.Geometry.Manifold.IntegralCurve.Interval
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow-out of the boundary is a local diffeomorphism
 
-Let `M` be a smooth Hausdorff manifold modeled on the Euclidean half-space `𝓡∂ (n + 1)` and `v` a
-smooth vector field on `M` pointing inward at a boundary point `a`. Let `Φ x t` be a forward flow
-of `v` from the boundary, as given by `TauCeti.exists_contMDiffOn_boundaryFlow`: for boundary
-points `x` near `a` and small times `t ≥ 0`, the curve `s ↦ Φ x s` starts at `x` and is an
-integral curve of `v` on `[0, t]`. Then the **flow-out** of the boundary,
-`(x, t) ↦ Φ x t` on `∂M × [0, ∞)`, is a smooth local diffeomorphism at `(a, 0)`
-(`TauCeti.isLocalDiffeomorphAt_flowOut_boundary`). Here `∂M` carries the manifold structure of
-`TauCeti.isManifold_boundary`, and the time parameter is the half-line `EuclideanHalfSpace 1`, so
-that `∂M × [0, ∞)` is a manifold with boundary over `(𝓡 n).prod (𝓡∂ 1)`.
+Let $`M` be a smooth Hausdorff manifold modeled on the Euclidean half-space
+$`\mathcal{R}\partial (n + 1)` and $`v` a smooth vector field on $`M` pointing inward at a boundary
+point $`a`. Let $`\Phi x t` be a forward flow of $`v` from the boundary, as given by
+{name (scope := "TauCeti.Geometry.Manifold.Boundary.BoundaryFlow.Basic")}`TauCeti.exists_contMDiffOn_boundaryFlow`:
+for boundary points $`x` near $`a` and small times $`t \ge 0`, the curve $`s \mapsto \Phi x s`
+starts at $`x` and is an integral curve of $`v` on $`[0, t]`. Then the *flow-out* of the boundary,
+$`(x, t) \mapsto \Phi x t` on $`\partial M \times [0, \infty)`, is a smooth local diffeomorphism at
+$`(a, 0)` ({forward}`TauCeti.isLocalDiffeomorphAt_flowOut_boundary`). Here $`\partial M` carries the
+manifold structure of {name}`TauCeti.isManifold_boundary`, and the time parameter is the half-line
+{lean}`EuclideanHalfSpace 1`, so that $`\partial M \times [0, \infty)` is a manifold with boundary
+over $`(\mathcal{R}\, n) \times (\mathcal{R}\partial\, 1)`.
 
-In the preferred chart at `a` the flow `Φ` is the forward part of the local flow `Ψ` of the
+In the preferred chart at $`a` the flow $`\Phi` is the forward part of the local flow $`\Psi` of the
 coordinate field extended across the boundary hyperplane
-(`TauCeti.exists_contDiffOn_chartFlow_of_isOutwardPointing_neg`), by uniqueness of integral curves.
-The flow-out is read in charts as `(y, t) ↦ Ψ y t` on the coordinate hyperplane, which is defined
-and smooth at negative times too. Its derivative at `(a, 0)` is `(y', t') ↦ y' + t' w`, for `w` the
-coordinate field at `a`; it is injective since `w` points strictly inward. The zeroth coordinate of
-`Ψ y t` increases strictly with `t` and vanishes at `t = 0`, so the flow-out sends exactly the
-nonnegative times into the half-space. The inverse function theorem at boundary points,
-`TauCeti.isLocalDiffeomorphAt_of_injective_fderiv_of_mem_range_iff`, then applies. The boundaryless
-analogue, for complete fields and immersed hypersurfaces, is
-`TauCeti.isLocalDiffeomorph_globalFlow_comp`.
+({name}`TauCeti.exists_contDiffOn_chartFlow_of_isOutwardPointing_neg`), by uniqueness of integral
+curves. The flow-out is read in charts as $`(y, t) \mapsto \Psi y t` on the coordinate hyperplane,
+which is defined and smooth at negative times too. Its derivative at $`(a, 0)` is
+$`(y', t') \mapsto y' + t' w`, for $`w` the coordinate field at $`a`; it is injective since $`w`
+points strictly inward. The zeroth coordinate of $`\Psi y t` increases strictly with $`t` and
+vanishes at $`t = 0`, so the flow-out sends exactly the nonnegative times into the half-space. The
+inverse function theorem at boundary points,
+{name}`TauCeti.isLocalDiffeomorphAt_of_injective_fderiv_of_mem_range_iff`, then applies. The
+boundaryless analogue, for complete fields and immersed hypersurfaces, is
+{name (scope := "TauCeti.Geometry.Manifold.Flow.FlowOut")}`TauCeti.isLocalDiffeomorph_globalFlow_comp`.
 
 This is the local ingredient of the flow construction of a smooth collar (Hirsch, *Differential
-Topology*, Chapter 4, Theorem 6.1; Lee, *Introduction to Smooth Manifolds*, Theorem 9.25), whose
-other ingredients are the injectivity of the flow-out (`TauCeti.injOn_flowOut_boundary`) and a
-smooth depth (`TauCeti.exists_contMDiffMap_depth_boundary`).
+Topology*, Chapter 4, Theorem 6.1; Lee, _Introduction to Smooth Manifolds_, Theorem 9.25), whose
+other ingredients are the injectivity of the flow-out
+({name (scope := "TauCeti.Geometry.Manifold.Boundary.BoundaryFlow.Basic")}`TauCeti.injOn_flowOut_boundary`)
+and a smooth depth
+({name (scope := "TauCeti.Geometry.Manifold.Boundary.Depth")}`TauCeti.exists_contMDiffMap_depth_boundary`).
 
 ## Main results
 
-* `TauCeti.isLocalDiffeomorphAt_flowOut_boundary`: the flow-out of the boundary along an inward
-  field is a smooth local diffeomorphism at each point `(a, 0)` of the zero slice at which the
-  field points inward.
+* {forward}`TauCeti.isLocalDiffeomorphAt_flowOut_boundary`: the flow-out of the boundary along an
+  inward field is a smooth local diffeomorphism at each point $`(a, 0)` of the zero slice at which
+  the field points inward.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorems 9.20
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorems 9.20
   and 9.25.
 -/
 
@@ -63,8 +71,8 @@ namespace TauCeti
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
 
-/-- The flow-out `(y, s) ↦ Ψ (L y) (s 0)` of the coordinate hyperplane, for `L` its
-parametrization, factors through the continuous linear map `(y, s) ↦ (L y, s 0)`. -/
+/-- The flow-out $`(y, s) \mapsto \Psi(L(y), s(0))` of the coordinate hyperplane, for $`L` its
+parametrization, factors through the continuous linear map $`(y, s) \mapsto (L y, s 0)`. -/
 private theorem flowOut_euclideanHalfSpaceBoundaryParam_eq_comp
     (Ψ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → EuclideanSpace ℝ (Fin (n + 1))) :
     (fun q : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin 1) ↦
@@ -74,11 +82,12 @@ private theorem flowOut_euclideanHalfSpaceBoundaryParam_eq_comp
   funext q
   simp only [comp_apply, ContinuousLinearMap.coe_prodMap', Prod.map_apply', PiLp.proj_apply]
 
-/-- **The derivative of the flow-out of the coordinate hyperplane.** Let `Ψ z t` be differentiable
-at `(L y₀, 0)`, `L` the parametrization of the coordinate hyperplane, with `Ψ z 0 = z`, and let the
-velocity `w₀` of `t ↦ Ψ (L y₀) t` at `t = 0` have positive zeroth coordinate. Then the flow-out
-`(y, s) ↦ Ψ (L y) (s 0)` of the hyperplane has injective derivative at `(y₀, 0)`: the derivative
-is `(y', s') ↦ L y' + s' 0 • w₀`, and `w₀` is transverse to the hyperplane. -/
+/-- *The derivative of the flow-out of the coordinate hyperplane.* Let $`\Psi z t` be differentiable
+at $`(L y_0, 0)`, $`L` the parametrization of the coordinate hyperplane, with $`\Psi z 0 = z`, and
+let the velocity {lean}`w₀` of $`t \mapsto \Psi(L(y_0), t)` at $`t = 0` have positive zeroth
+coordinate. Then the flow-out $`(y, s) \mapsto \Psi(L(y), s(0))` of the hyperplane has injective
+derivative at $`(y_0, 0)`: the derivative is $`(y', s') \mapsto L y' + s' 0 \cdot w_0`, and
+{lean}`w₀` is transverse to the hyperplane. -/
 private theorem injective_fderiv_flowOut_euclideanHalfSpaceBoundaryParam
     {Ψ : EuclideanSpace ℝ (Fin (n + 1)) → ℝ → EuclideanSpace ℝ (Fin (n + 1))}
     {w₀ : EuclideanSpace ℝ (Fin (n + 1))} {y₀ : EuclideanSpace ℝ (Fin n)}
@@ -133,7 +142,8 @@ private theorem injective_fderiv_flowOut_euclideanHalfSpaceBoundaryParam
   rw [Subsingleton.elim i 0]
   exact hs
 
-/-- The extended chart of `∂M × [0, ∞)` at `(a, t₀)` reads `(x, t) ↦ (extChartAt a x, t)`. -/
+/-- The extended chart of $`\partial M \times [0, \infty)` at $`(a, t_0)` reads
+$`(x, t) \mapsto (\operatorname{extChartAt}(a, x), t)`. -/
 private theorem extChartAt_boundary_prod_euclideanHalfSpace_apply
     (a : ↥((𝓡∂ (n + 1)).boundary M)) (t₀ : EuclideanHalfSpace 1)
     (p : ↥((𝓡∂ (n + 1)).boundary M) × EuclideanHalfSpace 1) :
@@ -145,8 +155,9 @@ variable [IsManifold (𝓡∂ (n + 1)) ∞ M]
 
 variable [T2Space M]
 
-/-- Near `(a, 0)`, the flow-out `(x, t) ↦ Φ x t` of the boundary agrees with the chart flow `Ψ`
-at `a` read back on `M`: both are integral curves of `v` from `x`. -/
+/-- Near $`(a, 0)`, the flow-out $`(x, t) \mapsto \Phi x t` of the boundary agrees with the chart
+flow {lean}`Ψ` at {lean}`a` read back on {lean}`M`: both are integral curves of {lean}`v` from $`x`.
+-/
 private theorem eventually_flowOut_eq_extChartAt_symm (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x)
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))
@@ -190,12 +201,13 @@ private theorem eventually_flowOut_eq_extChartAt_symm (v : (x : M) → TangentSp
     (by rw [hΦx0, comp_apply, hΨ0, φ.left_inv hpφ])
   exact heq (right_mem_Icc.2 hτ)
 
-/-- **The flow-out of the boundary is a local diffeomorphism.** Let `v` be a smooth vector field
-on a Hausdorff manifold modeled on `𝓡∂ (n + 1)`, pointing inward at a boundary point `a`, and let
-`Φ x t` be such that for every boundary point `x` and time `t ≥ 0` with `(x, t)` in a
-neighbourhood `W` of `(a, 0)`, the curve `s ↦ Φ x s` starts at `x` and is an integral curve of `v`
-on `[0, t]`. Then the flow-out `(x, t) ↦ Φ x t` on `∂M × [0, ∞)` is a smooth local diffeomorphism
-at `(a, 0)`. -/
+/-- *The flow-out of the boundary is a local diffeomorphism.* Let {lean}`v` be a smooth vector field
+on a Hausdorff manifold modeled on $`\mathcal{R}\partial (n + 1)`, pointing inward at a boundary
+point {lean}`a`, and let $`\Phi x t` be such that for every boundary point $`x` and time $`t \ge 0`
+with $`(x, t)` in a neighbourhood {lean}`W` of $`(a, 0)`, the curve $`s \mapsto \Phi x s` starts at
+$`x` and is an integral curve of {lean}`v` on $`[0, t]`. Then the flow-out
+$`(x, t) \mapsto \Phi x t` on $`\partial M \times [0, \infty)` is a smooth local diffeomorphism at
+$`(a, 0)`. -/
 theorem isLocalDiffeomorphAt_flowOut_boundary (v : (x : M) → TangentSpace (𝓡∂ (n + 1)) x)
     (hv : ContMDiff (𝓡∂ (n + 1)) (𝓡∂ (n + 1)).tangent ∞
       (fun x ↦ (⟨x, v x⟩ : TangentBundle (𝓡∂ (n + 1)) M)))

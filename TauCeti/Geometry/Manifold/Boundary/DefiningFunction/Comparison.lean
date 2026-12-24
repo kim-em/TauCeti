@@ -10,35 +10,39 @@ import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Analysis.Calculus.Hadamard.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing two boundary defining functions
 
-Let `ρ` and `ρ'` be boundary defining functions on the same open set `U` of a smooth manifold `M`
-modelled on the half-space `𝓡∂ (n + 1)` (`TauCeti.IsBoundaryDefiningFunctionOn`). Then
-`ρ' = u ρ` on `U` for a function `u` that is smooth and positive on `U`, and at each boundary point
-`q ∈ U` the differentials satisfy `dρ'_q = u(q) dρ_q`
-(`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul`). For a Riemannian metric this says
-`u = |dρ'| / |dρ|` on the boundary
-(`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm`, in
-`Riemannian/InwardUnitNormal.lean`). Global boundary defining functions are the case `U = univ`.
+Let $`\rho` and $`\rho'` be boundary defining functions on the same open set $`U` of a smooth
+manifold $`M` modelled on the half-space $`\mathcal{R}\partial (n + 1)`
+({name}`TauCeti.IsBoundaryDefiningFunctionOn`). Then $`\rho' = u \rho` on $`U` for a function $`u`
+that is smooth and positive on $`U`, and at each boundary point $`q \in U` the differentials satisfy
+$`d\rho'_q = u(q)\, d\rho_q` ({forward}`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul`). For a
+Riemannian metric this says $`u = |d\rho'| / |d\rho|` on the boundary
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal")}`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul_norm_div_norm`,
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.InwardUnitNormal`). Global boundary
+defining functions are the case $`U = \operatorname{univ}`.
 
-On the interior `u = ρ' / ρ`. Near each point `q₀ ∈ U`, Hadamard division in the preferred
-half-space chart at `q₀` (`TauCeti.exists_contDiffOn_eq_smul_of_eq_zero`) writes `ρ = x⁰ G` and
-`ρ' = x⁰ G'` for the normal coordinate `x⁰` of the chart and functions `G`, `G'` smooth near `q₀`,
-and then `u = G' / G` near `q₀`. At a boundary point `q` the product rule gives `dρ_q = G(q) dx⁰_q`,
-so `G(q) ≠ 0`, and `u(q) = dρ'_q(v) / dρ_q(v)` for every inward vector `v`, which is positive by the
-sign test.
+On the interior $`u = \rho' / \rho`. Near each point $`q_0 \in U`, Hadamard division in the
+preferred half-space chart at $`q_0` ({name}`TauCeti.exists_contDiffOn_eq_smul_of_eq_zero`) writes
+$`\rho = x^0 G` and $`\rho' = x^0 G'` for the normal coordinate $`x^0` of the chart and functions
+$`G`, $`G'` smooth near $`q_0`, and then $`u = G' / G` near $`q_0`. At a boundary point $`q` the
+product rule gives $`d\rho_q = G(q)\, dx^0_q`, so $`G(q) \ne 0`, and
+$`u(q) = d\rho'_q(v) / d\rho_q(v)` for every inward vector $`v`, which is positive by the sign test.
 
 ## Main declarations
 
-* `TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul`: the comparison of two boundary defining
-  functions on the same open set.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.exists_eq_mul`: the comparison of two boundary
+  defining functions on the same open set.
 
 ## References
 
-* G. Uhlmann, A. Vasy, *The inverse problem for the local geodesic ray transform*, Invent. Math.
-  205 (2016), 83–120, Section 1 (the boundary defining function `ρ`).
+* G. Uhlmann, A. Vasy, _The inverse problem for the local geodesic ray transform_, Invent. Math.
+  205 (2016), 83–120, Section 1 (the boundary defining function $`\rho`).
 -/
 
 public section
@@ -57,9 +61,9 @@ namespace IsBoundaryDefiningFunctionOn
 
 variable {ρ ρ' : M → ℝ} {U : Set M}
 
-/-- **Hadamard division in a half-space chart.** Near a point `q₀` of its domain, a boundary
-defining function is the product of the normal coordinate `x⁰` of the preferred chart at `q₀` with
-a smooth function. -/
+/-- *Hadamard division in a half-space chart.* Near a point {lean}`q₀` of its domain, a boundary
+defining function is the product of the normal coordinate $`x^0` of the preferred chart at
+{lean}`q₀` with a smooth function. -/
 private theorem exists_eq_normal_mul (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q₀ : M}
     (hq₀U : q₀ ∈ U) :
     ∃ G : M → ℝ, ∃ N, IsOpen N ∧ q₀ ∈ N ∧
@@ -109,13 +113,16 @@ private theorem exists_eq_normal_mul (hρ : IsBoundaryDefiningFunctionOn n ρ U)
     exact h
 
 variable (n) in
-/-- The inward vector `e₀` of the preferred chart at `x`, as a tangent vector at `x`. -/
+/-- The inward vector $`e_0` of the preferred chart at {lean}`x`, as a tangent vector at {lean}`x`.
+-/
 private def inwardBasisVector (x : M) : TangentSpace (𝓡∂ (n + 1)) x :=
   EuclideanSpace.single 0 1
 
 variable (n) in
-/-- The ratio `ρ' / ρ` of two functions on the interior, extended to the boundary by the ratio
-`dρ'(e₀) / dρ(e₀)` of their derivatives along the inward vector `e₀` of the preferred chart. -/
+/-- The ratio $`\rho' / \rho` of two functions on the interior, extended to the boundary by the
+ratio $`d\rho'(e_0) / d\rho(e_0)` of their derivatives along the inward vector $`e_0` of the
+preferred chart.
+-/
 private def ratio (ρ ρ' : M → ℝ) (x : M) : ℝ := by
   classical
   exact if x ∈ (𝓡∂ (n + 1)).interior M then ρ' x / ρ x else
@@ -138,15 +145,15 @@ private theorem ratio_of_mem_boundary {x : M} (hx : x ∈ (𝓡∂ (n + 1)).boun
 
 omit [IsManifold (𝓡∂ (n + 1)) ∞ M] in
 /-- At a boundary point of its domain, a boundary defining function has positive derivative along
-the inward vector `e₀` of the preferred chart. -/
+the inward vector $`e_0` of the preferred chart. -/
 private theorem mvfderiv_inwardBasisVector_pos (hρ : IsBoundaryDefiningFunctionOn n ρ U) {x : M}
     (hxU : x ∈ U) (hx : x ∈ (𝓡∂ (n + 1)).boundary M) :
     0 < mvfderiv (𝓡∂ (n + 1)) ρ x (inwardBasisVector n x) :=
   (hρ.isOutwardPointing_neg_iff_mvfderiv_pos hxU hx _).mp (isOutwardPointing_neg_single_zero hx)
 
-/-- Near a point `x` of its domain where `σ = x⁰ H`, for the normal coordinate `x⁰` of the
-preferred chart at `x` and `H` smooth, the differential of `σ` at a boundary point `y` is
-`H(y) dx⁰_y`. -/
+/-- Near a point {lean}`x` of its domain where $`\sigma = x^0 H`, for the normal coordinate $`x^0`
+of the preferred chart at {lean}`x` and {lean}`H` smooth, the differential of {lean}`σ` at a
+boundary point {lean}`y` is $`H(y) dx^0_y`. -/
 private theorem mvfderiv_eq_smul_normal {x : M} {σ H : M → ℝ} {V : Set M} (hV : IsOpen V)
     (hH : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ H V)
     (hσH : ∀ y ∈ V, σ y = (chartAt (EuclideanHalfSpace (n + 1)) x y).val 0 * H y) {y : M}
@@ -163,8 +170,9 @@ private theorem mvfderiv_eq_smul_normal {x : M} {σ H : M → ℝ} {V : Set M} (
     ((hH.contMDiffAt (hV.mem_nhds hyV)).mdifferentiableAt (by simp)),
     hnc.eq_zero y hye hy, zero_smul, zero_add]
 
-/-- Near a point `x` of `U`, the ratio of two boundary defining functions on `U` is the smooth
-function `G' / G`, for their factors `ρ = x⁰ G` and `ρ' = x⁰ G'` in the preferred chart at `x`. -/
+/-- Near a point {lean}`x` of {lean}`U`, the ratio of two boundary defining functions on {lean}`U`
+is the smooth function $`G' / G`, for their factors $`\rho = x^0 G` and $`\rho' = x^0 G'` in the
+preferred chart at {lean}`x`. -/
 private theorem contMDiffAt_ratio (hρ : IsBoundaryDefiningFunctionOn n ρ U)
     (hρ' : IsBoundaryDefiningFunctionOn n ρ' U) {x : M} (hx : x ∈ U) :
     ContMDiffAt (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ (ratio n ρ ρ') x := by
@@ -200,9 +208,10 @@ private theorem contMDiffAt_ratio (hρ : IsBoundaryDefiningFunctionOn n ρ U)
   filter_upwards [(hN.inter hN').mem_nhds ⟨hxN, hxN'⟩] with y hy
   exact (hkey y hy).2
 
-/-- **Comparison of boundary defining functions.** Two boundary defining functions `ρ`, `ρ'` on the
-same open set `U` satisfy `ρ' = u ρ` on `U` for a function `u` smooth and positive on `U`, and
-`dρ'_q = u(q) dρ_q` at the boundary points `q ∈ U`. -/
+/-- *Comparison of boundary defining functions.* Two boundary defining functions {lean}`ρ`,
+{lean}`ρ'` on the same open set {lean}`U` satisfy $`\rho' = u \rho` on {lean}`U` for a function $`u`
+smooth and positive on {lean}`U`, and $`d\rho'_q = u(q)\, d\rho_q` at the boundary points
+$`q \in U`. -/
 theorem exists_eq_mul (hρ : IsBoundaryDefiningFunctionOn n ρ U)
     (hρ' : IsBoundaryDefiningFunctionOn n ρ' U) :
     ∃ u : M → ℝ, ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ u U ∧ (∀ x ∈ U, 0 < u x) ∧

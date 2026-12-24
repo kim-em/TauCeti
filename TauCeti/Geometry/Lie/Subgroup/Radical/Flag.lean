@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Lie.Subgroup.GeneralLinear
 public import TauCeti.Geometry.Lie.Subgroup.Radical.Filtration
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 
+set_option doc.verso true
+
 /-!
 # Commutation on the quotients of the upper central series
 
 If the adjoint action of a matrix is trivial on the Lie algebra modulo
-`[𝔥, rad 𝔥]`, then the matrix commutes with the identity component
-on each successive quotient of the upper central series.
+$`[\mathfrak{h}, \operatorname{rad} \mathfrak{h}]`, then the matrix commutes with the identity
+component on each successive quotient of the upper central series.
 
 ## References
 
@@ -36,9 +38,9 @@ namespace Subgroup
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {H : Subgroup (GeneralLinearGroup ι ℝ)} {s u : GeneralLinearGroup ι ℝ}
 
-/-- A symmetry whose adjoint action is trivial modulo `[𝔥, rad 𝔥]`
-commutes with the identity component on each successive quotient
-of the upper central series. The symmetry can lie outside `H`. -/
+/-- A symmetry whose adjoint action is trivial modulo
+$`[\mathfrak{h}, \operatorname{rad} \mathfrak{h}]` commutes with the identity component on each
+successive quotient of the upper central series. The symmetry can lie outside {lean}`H`. -/
 theorem commutator_mulVec_mem_ucsLinearLieSubalgebraBracketRadical
     (hH : IsClosed (H : Set (GeneralLinearGroup ι ℝ)))
     (hu : u ∈ H.ambientConnectedComponentOfOne)

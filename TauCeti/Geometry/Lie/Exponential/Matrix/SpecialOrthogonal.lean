@@ -14,6 +14,9 @@ public import TauCeti.Geometry.Lie.Exponential.OneParameter
 public import TauCeti.Geometry.Lie.Exponential.Unitary
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.LinearAlgebra.Matrix.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix exponential lines in the real special orthogonal group
@@ -22,21 +25,22 @@ This file identifies the real matrices whose exponential lines lie in the matrix
 group. The characterization supplies canonical matrix coordinates for comparing one-parameter
 subgroups of a concrete special orthogonal carrier with skew-adjoint infinitesimal actions.
 
-The orthogonal group is the unitary group of `Matrix n n ℝ`, so the orthogonal statements are the
-Banach star algebra results `exp_mem_unitary_of_mem_skewAdjoint` and
-`TauCeti.forall_exp_smul_mem_unitary_iff_mem_skewAdjoint` read at that algebra, translated by
-`Matrix.mem_so_iff_mem_skewAdjoint`. The determinant condition cutting out the special orthogonal
-group follows from `det (exp A) = exp (trace A)` (`Matrix.det_exp`), since a skew-symmetric matrix
-has trace zero.
+The orthogonal group is the unitary group of {forward_lean}`Matrix n n ℝ`, so the orthogonal
+statements are the Banach star algebra results
+{name}`NormedSpace.exp_mem_unitary_of_mem_skewAdjoint` and
+{name}`TauCeti.forall_exp_smul_mem_unitary_iff_mem_skewAdjoint` read at that algebra, translated by
+{name}`Matrix.mem_so_iff_mem_skewAdjoint`. The determinant condition cutting out the special
+orthogonal group follows from $`\det(\exp A) = \exp(\operatorname{trace}(A))`
+({name}`Matrix.det_exp`), since a skew-symmetric matrix has trace zero.
 
 ## Main results
 
-* `Matrix.exp_mem_specialOrthogonalGroup_of_mem_so` sends a skew-symmetric matrix to a special
-  orthogonal exponential.
-* `Matrix.forall_exp_smul_mem_orthogonalGroup_iff_mem_so` characterizes the matrices whose entire
-  exponential lines lie in the matrix orthogonal group.
-* `Matrix.forall_exp_smul_mem_specialOrthogonalGroup_iff_mem_so` characterizes the matrices whose
-  entire exponential lines lie in the matrix special orthogonal group.
+* {forward}`Matrix.exp_mem_specialOrthogonalGroup_of_mem_so` sends a skew-symmetric matrix to a
+  special orthogonal exponential.
+* {forward}`Matrix.forall_exp_smul_mem_orthogonalGroup_iff_mem_so` characterizes the matrices whose
+  entire exponential lines lie in the matrix orthogonal group.
+* {forward}`Matrix.forall_exp_smul_mem_specialOrthogonalGroup_iff_mem_so` characterizes the matrices
+  whose entire exponential lines lie in the matrix special orthogonal group.
 -/
 
 public section

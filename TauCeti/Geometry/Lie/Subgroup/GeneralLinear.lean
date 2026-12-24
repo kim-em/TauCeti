@@ -12,21 +12,25 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.Algebra.Lie.CartanInvolution.Reductive.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Lie algebra of a matrix subgroup
 
-For a subgroup `G` of `GL(n, ℝ)`, `Subgroup.linearLieAlgebra G` is the set of matrices whose
-whole exponential line stays in `G`. For closed `G` the coordinate equivalence
-`TauCeti.Lie.unitsLieAlgebraLieEquiv` identifies this set with the abstract subgroup Lie algebra.
-The identification shows that the set is closed under addition and matrix commutators.
+For a subgroup $`G` of $`\operatorname{GL}(n, \mathbb{R})`, the linear Lie algebra
+{name}`Subgroup.linearLieAlgebra` of $`G` is the set of matrices whose whole exponential line stays
+in $`G`. For closed $`G` the coordinate equivalence
+{name}`TauCeti.Lie.unitsLieAlgebraLieEquiv` identifies this set with the abstract subgroup Lie
+algebra. The identification shows that the set is closed under addition and matrix commutators.
 
-Inverse-transpose stability of `G` implies transpose stability of its linear Lie algebra, without
-a closedness hypothesis. For closed `G` the same holds for the bundled Lie subalgebra
-`Subgroup.linearLieSubalgebra G`, and then `X ↦ -Xᵀ` is a reductive Cartan involution of it
-(`LieSubalgebra.isReductiveCartanInvolution_restrictNegConjTranspose`): the Lie algebra of a closed
-subgroup of `GL(n, ℝ)` stable under transposition is reductive
-(`Subgroup.hasCentralRadical_linearLieSubalgebra`).
+Inverse-transpose stability of $`G` implies transpose stability of its linear Lie algebra, without a
+closedness hypothesis. For closed $`G` the same holds for the bundled Lie subalgebra
+{forward}`Subgroup.linearLieSubalgebra` of $`G`, and then $`X \mapsto -X^T` is a reductive Cartan
+involution of it ({name}`LieSubalgebra.isReductiveCartanInvolution_restrictNegConjTranspose`): the
+Lie algebra of a closed subgroup of $`\operatorname{GL}(n, \mathbb{R})` stable under transposition
+is reductive ({forward}`Subgroup.hasCentralRadical_linearLieSubalgebra`).
 
 If the Lie algebra commutes with a matrix on an invariant quotient,
 then the identity component of a closed subgroup commutes with it on that quotient.
@@ -57,8 +61,8 @@ theorem transpose_mem_linearLieAlgebra
   rw [Matrix.inverseTranspose_expUnit, Matrix.transpose_smul] at h
   simpa only [neg_smul, neg_neg] using h
 
-/-- The Lie algebra of a closed subgroup of `GL(n, ℝ)` stable under inverse transpose is stable
-under transpose. -/
+/-- The Lie algebra of a closed subgroup of $`\operatorname{GL}(n, \mathbb{R})` stable under inverse
+transpose is stable under transpose. -/
 theorem transpose_mem_linearLieSubalgebra
     (hGc : IsClosed (G : Set (Matrix.GeneralLinearGroup n ℝ)))
     (hG : ∀ g ∈ G, Matrix.GeneralLinearGroup.inverseTranspose g ∈ G)
@@ -66,8 +70,8 @@ theorem transpose_mem_linearLieSubalgebra
   (mem_linearLieSubalgebra_iff hGc).2 <|
     transpose_mem_linearLieAlgebra hG ((mem_linearLieSubalgebra_iff hGc).1 hX)
 
-/-- **The Lie algebra of a closed subgroup of `GL(n, ℝ)` stable under transposition is
-reductive**: its radical is its centre. -/
+/-- *The Lie algebra of a closed subgroup of $`\operatorname{GL}(n, \mathbb{R})` stable under
+transposition is reductive*: its radical is its centre. -/
 theorem hasCentralRadical_linearLieSubalgebra
     (hGc : IsClosed (G : Set (Matrix.GeneralLinearGroup n ℝ)))
     (hG : ∀ g ∈ G, Matrix.GeneralLinearGroup.inverseTranspose g ∈ G) :
@@ -82,7 +86,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {H : Subgroup (GeneralLinear
   {s : Matrix ι ι ℝ} {u : GeneralLinearGroup ι ℝ} {V W : Submodule ℝ (ι → ℝ)}
 
 /-- A matrix commutes with each element of the identity component
-modulo `W` on `V` if it commutes with each Lie algebra element there. -/
+modulo {lean}`W` on {lean}`V` if it commutes with each Lie algebra element there. -/
 theorem commutator_mulVec_mem_of_commutator_mem
     (hH : IsClosed (H : Set (GeneralLinearGroup ι ℝ)))
     (hu : u ∈ H.ambientConnectedComponentOfOne)

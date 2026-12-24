@@ -7,46 +7,55 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Image
 public import TauCeti.Geometry.Lie.Subgroup.Immersed.Correspondence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of integral leaf subgroups
 
-Let `φ : G → G'` be a smooth homomorphism of second-countable finite-dimensional real Lie groups
-and `𝔥` a Lie subalgebra of the Lie algebra of `G`. The image under `φ` of the integral leaf
-subgroup of `𝔥` is the integral leaf subgroup of the image of `𝔥` under the Lie map of `φ`
-(`LieSubalgebra.map_integralLeafSubgroup`). When `G` is connected, the range of `φ` is the integral
-leaf subgroup of the range of its Lie map (`ContMDiffMonoidMorphism.range_eq_integralLeafSubgroup`);
-in particular the image of `φ` is a connected immersed Lie subgroup of `G'`, closed or not.
+Let $`\varphi : G \to G'` be a smooth homomorphism of second-countable finite-dimensional real Lie
+groups and $`\mathfrak{h}` a Lie subalgebra of the Lie algebra of $`G`. The image under $`\varphi`
+of the integral leaf subgroup of $`\mathfrak{h}` is the integral leaf subgroup of the image of
+$`\mathfrak{h}` under the Lie map of $`\varphi` ({forward}`LieSubalgebra.map_integralLeafSubgroup`).
+When $`G` is connected, the range of $`\varphi` is the integral leaf subgroup of the range of its
+Lie map ({forward}`ContMDiffMonoidMorphism.range_eq_integralLeafSubgroup`); in particular the image
+of $`\varphi` is a connected immersed Lie subgroup of $`G'`, closed or not.
 
-Both statements reduce to generation by exponentials: an integral leaf subgroup is generated, as
-an abstract subgroup, by the exponentials of its Lie subalgebra
-(`LieSubalgebra.integralLeafSubgroup_eq_closure_lieExp_image`), `Subgroup.map` commutes with
-`Subgroup.closure`, and `φ ∘ lieExp = lieExp ∘ lieMap φ` (`map_lieExp`).
+Both statements reduce to generation by exponentials: an integral leaf subgroup is generated, as an
+abstract subgroup, by the exponentials of its Lie subalgebra
+({name}`LieSubalgebra.integralLeafSubgroup_eq_closure_lieExp_image`), {name}`Subgroup.map` commutes
+with {name}`Subgroup.closure`, and
+$`\varphi \circ \operatorname{lieExp} = \operatorname{lieExp} \circ \operatorname{lieMap}(\varphi)`
+({name}`map_lieExp`).
 
-With the Galois connection `TauCeti.Lie.gc_integralLeafSubgroup_lieSubalgebraOfSubgroup`,
-naturality turns into an adjunction for images: the image of a connected immersed subgroup `K`
-lies in an arbitrary subgroup `Q'` exactly when `K` lies in the integral leaf subgroup of the
-preimage of `lieSubalgebraOfSubgroup Q'` under the Lie map
-(`TauCeti.Lie.IsImmersedLieSubgroup.map_le_iff_le_integralLeafSubgroup_comap`).
+With the Galois connection {name}`TauCeti.Lie.gc_integralLeafSubgroup_lieSubalgebraOfSubgroup`,
+naturality turns into an adjunction for images: the image of a connected immersed subgroup $`K`
+lies in an arbitrary subgroup $`Q'` exactly when $`K` lies in the integral leaf subgroup of the
+preimage of $`\operatorname{lieSubalgebraOfSubgroup}(Q')` under the Lie map
+({forward}`TauCeti.Lie.IsImmersedLieSubgroup.map_le_iff_le_integralLeafSubgroup_comap`).
 
-Second countability enters through `LieSubalgebra.integralLeafSubgroup_eq_closure_lieExp_image`,
-whose proof factors smooth maps through the intrinsic manifold structure of a Frobenius leaf.
+Second countability enters through
+{name}`LieSubalgebra.integralLeafSubgroup_eq_closure_lieExp_image`, whose proof factors smooth maps
+through the intrinsic manifold structure of a Frobenius leaf.
 
 ## Main results
 
-* `LieSubalgebra.map_integralLeafSubgroup`: a smooth homomorphism maps the integral leaf subgroup
-  of `𝔥` onto the integral leaf subgroup of `𝔥.map (lieMap φ)`.
-* `ContMDiffMonoidMorphism.range_eq_integralLeafSubgroup`: the range of a smooth homomorphism
-  from a connected Lie group is the integral leaf subgroup of the range of its Lie map.
-* `TauCeti.Lie.IsImmersedLieSubgroup.map_le_iff_le_integralLeafSubgroup_comap`: the image of a
-  connected immersed subgroup lies in `Q'` exactly when the subgroup lies in the integral leaf
-  subgroup of `(lieSubalgebraOfSubgroup Q').comap (lieMap φ)`.
+* {forward}`LieSubalgebra.map_integralLeafSubgroup`: a smooth homomorphism maps the integral leaf
+  subgroup of $`\mathfrak{h}` onto the integral leaf subgroup of
+  $`\operatorname{map}(\operatorname{lieMap}(\varphi), \mathfrak{h})`.
+* {forward}`ContMDiffMonoidMorphism.range_eq_integralLeafSubgroup`: the range of a smooth
+  homomorphism from a connected Lie group is the integral leaf subgroup of the range of its Lie map.
+* {forward}`TauCeti.Lie.IsImmersedLieSubgroup.map_le_iff_le_integralLeafSubgroup_comap`: the image
+  of a connected immersed subgroup lies in $`Q'` exactly when the subgroup lies in the integral leaf
+  subgroup of
+  $`\operatorname{comap}(\operatorname{lieMap}(\varphi), \operatorname{lieSubalgebraOfSubgroup}(Q'))`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser (2002), Chapter I, §10:
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser (2002), Chapter I, §10:
   the image of a smooth homomorphism as an analytic subgroup.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Chapters 19 and 20.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Chapters 19 and 20.
 -/
 
 public section
@@ -70,8 +79,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {G : Type w} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [SecondCountableTopology G]
 
-/-- **Naturality of integral leaf subgroups.** A smooth homomorphism maps the integral leaf
-subgroup of `𝔥` onto the integral leaf subgroup of the image of `𝔥` under its Lie map. -/
+/-- *Naturality of integral leaf subgroups.* A smooth homomorphism maps the integral leaf subgroup
+of {lean}`𝔥` onto the integral leaf subgroup of the image of {lean}`𝔥` under its Lie map. -/
 theorem map_integralLeafSubgroup (φ : ContMDiffMonoidMorphism I I' ∞ G G')
     (𝔥 : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
     (𝔥.integralLeafSubgroup (I := I)).map φ.toMonoidHom =
@@ -94,10 +103,10 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {G : Type w} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [SecondCountableTopology G] [T2Space G] [T2Space G']
 
-/-- **The image of a connected immersed subgroup under a smooth homomorphism.** For a connected
-immersed Lie subgroup `K ≤ G` and an arbitrary subgroup `Q' ≤ G'`, the image of `K` lies in `Q'`
-exactly when `K` lies in the integral leaf subgroup of the preimage, under the Lie map, of the Lie
-algebra of `Q'`. -/
+/-- *The image of a connected immersed subgroup under a smooth homomorphism.* For a connected
+immersed Lie subgroup $`K \le G` and an arbitrary subgroup $`Q' \le G'`, the image of {lean}`K` lies
+in {lean}`Q'` exactly when {lean}`K` lies in the integral leaf subgroup of the preimage, under the
+Lie map, of the Lie algebra of {lean}`Q'`. -/
 theorem map_le_iff_le_integralLeafSubgroup_comap {K : Subgroup G}
     (hK : IsImmersedLieSubgroup (I := I) K) (φ : ContMDiffMonoidMorphism I I' ∞ G G')
     {Q' : Subgroup G'} :
@@ -117,7 +126,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   [PreconnectedSpace G]
 
-/-- **The range formula.** The range of a smooth homomorphism from a connected Lie group is the
+/-- *The range formula.* The range of a smooth homomorphism from a connected Lie group is the
 integral leaf subgroup of the range of its Lie map. -/
 theorem range_eq_integralLeafSubgroup (φ : ContMDiffMonoidMorphism I I' ∞ G G') :
     MonoidHom.range φ.toMonoidHom = (lieMap φ).range.integralLeafSubgroup (I := I') := by

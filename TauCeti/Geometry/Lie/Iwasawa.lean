@@ -15,37 +15,42 @@ public import TauCeti.Geometry.Manifold.Instances.GeneralLinearGroup
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth matrix Iwasawa decomposition
 
-The multiplication map from the unitary, positive real diagonal, and upper-unitriangular
-subgroups to `GL n 𝕜` is a real smooth diffeomorphism, for every `RCLike` field `𝕜` and every
-natural number `n`, including zero. For `𝕜 = ℝ` the unitary factor is orthogonal, while for
-`𝕜 = ℂ` it is unitary. The diagonal factor consists of real matrices in both cases.
+The multiplication map from the unitary, positive real diagonal, and upper-unitriangular subgroups
+to $`\operatorname{GL} n \mathbb{k}` is a real smooth diffeomorphism, for every {name}`RCLike` field
+$`\mathbb{k}` and every natural number $`n`, including zero. For $`\mathbb{k} = \mathbb{R}` the
+unitary factor is orthogonal, while for $`\mathbb{k} = \mathbb{C}` it is unitary. The diagonal
+factor consists of real matrices in both cases.
 
-The equivalence is exactly `TauCeti.iwasawaHomeomorph`. Its unitary factor is the normalized
+The equivalence is exactly {name}`TauCeti.iwasawaHomeomorph`. Its unitary factor is the normalized
 Gram–Schmidt frame of the columns. The triangular remainder has positive diagonal entries
-equal to the norms of the unnormalized Gram–Schmidt residuals. All smoothness is over `ℝ`;
+equal to the norms of the unnormalized Gram–Schmidt residuals. All smoothness is over $`\mathbb{R}`;
 no holomorphic dependence of the complex unitary factor is asserted.
 
 The factors carry the closed-subgroup smooth structures, modelled on their Lie subalgebras
 in the ambient real general linear groups. Their inclusions are smooth embeddings. Matrices
-use the operator norm and `Matrix.linftyOpTopologicalSpace`. Select the local instance
-`NormedAddCommGroup.toSeminormedAddCommGroup` before that topology instance when using
+use the operator norm and {name}`Matrix.linftyOpTopologicalSpace`. Select the local instance
+{name}`NormedAddCommGroup.toSeminormedAddCommGroup` before that topology instance when using
 these native matrix Lie groups.
 
 ## Main declarations
 
-* `TauCeti.iwasawaDiffeomorph`: the smooth matrix Iwasawa decomposition.
-* `TauCeti.iwasawaDiffeomorph_apply`, `TauCeti.iwasawaDiffeomorph_symm_apply`: its multiplication
-  and factorization formulas.
+* {forward}`TauCeti.iwasawaDiffeomorph`: the smooth matrix Iwasawa decomposition.
+* {forward}`TauCeti.iwasawaDiffeomorph_apply`, {forward}`TauCeti.iwasawaDiffeomorph_symm_apply`: its
+  multiplication and factorization formulas.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312: the Gram–Schmidt construction of the Iwasawa diffeomorphism for
-  `SL(m, ℂ)`. Here the same construction is used for `GL n 𝕜` over a `RCLike` field.
+  $`\operatorname{SL}(m, \mathbb{C})`. Here the same construction is used for
+  $`\operatorname{GL} n \mathbb{k}` over a {name}`RCLike` field.
 -/
 
 public section
@@ -229,9 +234,9 @@ local notation "NM" => LieSubalgebra.toSubmodule (TauCeti.Lie.lieSubalgebraOfSub
   (I := 𝓘(ℝ, Matrix (Fin n) (Fin n) 𝕜)) (TauCeti.upperUnitriangularGroup (Fin n) 𝕜))
 
 variable (𝕜 n) in
-/-- The real smooth multiplication diffeomorphism `K × A × N → GL (Fin n) 𝕜`, where `K` is
-unitary, `A` is positive real diagonal, and `N` is upper-unitriangular. Its underlying equivalence
-is `iwasawaHomeomorph 𝕜 n`. -/
+/-- The real smooth multiplication diffeomorphism $`K \times A \times N \to` {lean}`GL (Fin n) 𝕜`,
+where $`K` is unitary, $`A` is positive real diagonal, and $`N` is upper-unitriangular. Its
+underlying equivalence is {lean}`iwasawaHomeomorph 𝕜 n`. -/
 def iwasawaDiffeomorph :
     Diffeomorph (𝓘(ℝ, KM).prod (𝓘(ℝ, AM).prod 𝓘(ℝ, NM)))
       𝓘(ℝ, Matrix (Fin n) (Fin n) 𝕜)
@@ -271,7 +276,8 @@ theorem iwasawaDiffeomorph_apply
       GeneralLinearGroup.map (algebraMap ℝ 𝕜) (p.2.1 : GL (Fin n) ℝ) * (p.2.2 : GL (Fin n) 𝕜) :=
   iwasawaHomeomorph_apply p
 
-/-- The inverse of `iwasawaDiffeomorph` agrees with the inverse of `iwasawaHomeomorph`. -/
+/-- The inverse of {name}`iwasawaDiffeomorph` agrees with the inverse of {name}`iwasawaHomeomorph`.
+-/
 @[simp]
 theorem iwasawaDiffeomorph_symm_apply (g : GL (Fin n) 𝕜) :
     (iwasawaDiffeomorph 𝕜 n).symm g = (iwasawaHomeomorph 𝕜 n).symm g := by

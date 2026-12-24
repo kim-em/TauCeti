@@ -8,24 +8,28 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.Differential
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Normed
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric rank-zero Spin group as an embedded Lie group
 
-The even unitary group of `CliffordAlgebra (realCliffordForm 0 0)` is the two-element
-scalar subgroup `μ₂`. Unlike native `Spin(0)`, which is trivial, this is the structure
-group for rank-zero geometric spin lifts. We give this same subgroup of Clifford units
-the smooth structure furnished by the closed-subgroup theorem, retaining its induced
-topology. Its model and its Lie algebra are zero, and its inclusion in Clifford units
-is a smooth embedding.
+The even unitary group of
+{forward_lean (ns := TauCeti.CliffordAlgebra)}`CliffordAlgebra (realCliffordForm 0 0)` is the
+two-element scalar subgroup $`\mu_2`. Unlike native $`\operatorname{Spin}(0)`, which is trivial,
+this is the structure group for rank-zero geometric spin lifts. We give this same subgroup of
+Clifford units the smooth structure furnished by the closed-subgroup theorem, retaining its induced
+topology. Its model and its Lie algebra are zero, and its inclusion in Clifford units is a smooth
+embedding.
 
-The carrier of the existing algebraic identification with `Multiplicative (ZMod 2)`
+The carrier of the existing algebraic identification with {lean}`Multiplicative (ZMod 2)`
 and double cover of the trivial special orthogonal group now has a discrete,
 zero-dimensional Lie-group structure.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §2.
 -/
 
 public section
@@ -52,7 +56,7 @@ instance instFiniteEvenUnitaryGroupZero : Finite μ₂ := by
   infer_instance
 
 /-- The ambient one-parameter-subgroup model for the geometric rank-zero Spin group.
-It is the zero subspace, as `evenUnitaryGroupZero_lieSubalgebra_eq_bot` proves. -/
+It is the zero subspace, as {forward}`evenUnitaryGroupZero_lieSubalgebra_eq_bot` proves. -/
 abbrev evenUnitaryGroupZeroLieModel :=
   (TauCeti.Lie.lieSubalgebraOfSubgroup (I := 𝓘(ℝ, CliffordAlgebra Q₀)) μ₂).toSubmodule
 

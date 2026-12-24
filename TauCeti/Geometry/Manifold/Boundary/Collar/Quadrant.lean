@@ -6,38 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadrant charts and local collars at corners
 
-Let `F` be a metric space with a point `0`. A space locally modelled on the *quadrant*
-`[0, ∞) × [0, ∞) × F` near a point has a *corner* there: its boundary, the points where one of the
-two first coordinates vanishes, is the union of the two faces `{0} × [0, ∞) × F` and
-`[0, ∞) × {0} × F`, which meet in `{0} × {0} × F`. Topologically a corner is no different from a
-point of a face. The map
+Let $`F` be a metric space with a point $`0`. A space locally modelled on the _quadrant_
+$`[0, \infty) \times [0, \infty) \times F` near a point has a _corner_ there: its boundary, the
+points where one of the two first coordinates vanishes, is the union of the two faces
+$`\{0\} \times [0, \infty) \times F` and $`[0, \infty) \times \{0\} \times F`, which meet in
+$`\{0\} \times \{0\} \times F`. Topologically a corner is no different from a point of a face. The
+map
 
-`(a, b, z) ↦ (min a b, a - b, z)`
+$`(a, b, z) \mapsto (\min a b, a - b, z)`
 
-is a homeomorphism of `ℝ × ℝ × F`, with inverse `(u, v, z) ↦ (u + max v 0, u + max (-v) 0, z)`,
-which carries the closed quadrant onto the closed half-space `[0, ∞) × ℝ × F`, its boundary onto
-the face `{0} × ℝ × F`, and the open quadrant onto the open half-space
-(`TauCeti.quadrantFoldHomeomorph`). This file uses it to transfer the two facts of
-`TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall` from half-balls to quadrants.
+is a homeomorphism of $`\mathbb{R} \times \mathbb{R} \times F`, with inverse
+$`(u, v, z) \mapsto (u + \max v 0, u + \max (-v) 0, z)`, which carries the closed quadrant onto the
+closed half-space $`[0, \infty) \times \mathbb{R} \times F`, its boundary onto the face
+$`\{0\} \times \mathbb{R} \times F`, and the open quadrant onto the open half-space
+({forward}`TauCeti.quadrantFoldHomeomorph`). This file uses it to transfer the two facts of
+{module}`TauCeti.Geometry.Manifold.Boundary.Collar.HalfBall` from half-balls to quadrants.
 
-* **Charts from compactness at a corner.** Let `L` be a topological space, `w ∈ L` and
-  `Ξ : L → ℝ × ℝ × F` a map that is continuous and injective on a compact neighbourhood of `w`,
-  with both of its first two coordinates nonnegative there. Suppose that the points `s` of the open
-  quadrant near `0` are hit, `Ξ (Λ s) = s`, by points `Λ s` that converge to `w` as `s` tends to
-  `0`. Then an open neighbourhood of `w` is homeomorphic to a half-ball
-  `[0, δ) × B(0, δ)` of `ℝ × (ℝ × F)`, by the folded map
-  `ρ ↦ (min (Ξ ρ)₁ (Ξ ρ)₂, (Ξ ρ)₁ - (Ξ ρ)₂, (Ξ ρ)₃)`, whose first coordinate vanishes exactly where
-  one of the first two coordinates of `Ξ` does
-  (`TauCeti.exists_homeomorph_Ico_prod_ball_of_injOn_quadrant`).
-* **Collars at a corner.** If moreover a subset `B` of `L` is cut out near `w` by the vanishing of
-  one of the first two coordinates of `Ξ`, as the boundary of a compactified space of trajectories
-  is near a trajectory broken twice, then the points of `B` near `w` have a collar in `L` whose
-  points of positive depth lie outside `B` (`TauCeti.exists_isCollar_of_injOn_quadrant`). This is
-  the local collar of M. Brown's collaring theorem (`TauCeti.IsLocallyCollared`) at a corner.
+* *Charts from compactness at a corner.* Let $`L` be a topological space, $`w \in L` and
+  $`\Xi : L \to \mathbb{R} \times \mathbb{R} \times F` a map that is continuous and injective on a
+  compact neighbourhood of $`w`, with both of its first two coordinates nonnegative there. Suppose
+  that the points $`s` of the open quadrant near $`0` are hit, $`\Xi(\Lambda(s)) = s`, by points
+  $`\Lambda s` that converge to $`w` as $`s` tends to $`0`. Then an open neighbourhood of $`w` is
+  homeomorphic to a half-ball $`[0, \delta) \times B(0, \delta)` of
+  $`\mathbb{R} \times (\mathbb{R} \times F)`, by the folded map
+  $`\rho \mapsto (\min(\Xi(\rho)_1, \Xi(\rho)_2), \Xi(\rho)_1 - \Xi(\rho)_2, \Xi(\rho)_3)`, whose
+  first coordinate vanishes exactly where one of the first two coordinates of $`\Xi` does
+  ({forward}`TauCeti.exists_homeomorph_Ico_prod_ball_of_injOn_quadrant`).
+* *Collars at a corner.* If moreover a subset $`B` of $`L` is cut out near $`w` by the vanishing of
+  one of the first two coordinates of $`\Xi`, as the boundary of a compactified space of
+  trajectories is near a trajectory broken twice, then the points of $`B` near $`w` have a collar in
+  $`L` whose points of positive depth lie outside $`B`
+  ({forward}`TauCeti.exists_isCollar_of_injOn_quadrant`). This is the local collar of M. Brown's
+  collaring theorem ({name}`TauCeti.IsLocallyCollared`) at a corner.
 
 The two nonnegative coordinates are meant to be gluing parameters: near a trajectory broken twice,
 a compactified space of Morse trajectories is read by the gluing parameters at the two breaks and
@@ -50,10 +57,11 @@ open Function Set Topology Filter Metric
 
 namespace TauCeti
 
-/-- **Folding the quadrant onto the half-space.** The homeomorphism
-`(a, b, z) ↦ (min a b, a - b, z)` of `ℝ × (ℝ × E)`, with inverse
-`(u, v, z) ↦ (u + max v 0, u + max (-v) 0, z)`. It carries the open quadrant `0 < a, 0 < b` onto
-the open half-space `0 < u` (`TauCeti.preimage_quadrantFoldHomeomorph_setOf_pos`). -/
+/-- *Folding the quadrant onto the half-space.* The homeomorphism
+$`(a, b, z) \mapsto (\min a b, a - b, z)` of $`\mathbb{R} \times (\mathbb{R} \times E)`, with
+inverse $`(u, v, z) \mapsto (u + \max v 0, u + \max (-v) 0, z)`. It carries the open quadrant
+$`0 < a, 0 < b` onto the open half-space $`0 < u`
+({forward}`TauCeti.preimage_quadrantFoldHomeomorph_setOf_pos`). -/
 def quadrantFoldHomeomorph (E : Type*) [TopologicalSpace E] : ℝ × (ℝ × E) ≃ₜ ℝ × (ℝ × E) where
   toFun s := (min s.1 s.2.1, s.1 - s.2.1, s.2.2)
   invFun s := (s.1 + max s.2.1 0, s.1 + max (-s.2.1) 0, s.2.2)
@@ -64,21 +72,21 @@ def quadrantFoldHomeomorph (E : Type*) [TopologicalSpace E] : ℝ × (ℝ × E) 
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-/-- `TauCeti.quadrantFoldHomeomorph` sends `(a, b, z)` to `(min a b, a - b, z)`. -/
+/-- {name}`TauCeti.quadrantFoldHomeomorph` sends $`(a, b, z)` to $`(\min(a, b), a - b, z)`. -/
 @[simp]
 theorem quadrantFoldHomeomorph_apply {E : Type*} [TopologicalSpace E] (s : ℝ × (ℝ × E)) :
     quadrantFoldHomeomorph E s = (min s.1 s.2.1, s.1 - s.2.1, s.2.2) :=
   (rfl)
 
-/-- The inverse of `TauCeti.quadrantFoldHomeomorph` sends `(u, v, z)` to
-`(u + max v 0, u + max (-v) 0, z)`. -/
+/-- The inverse of {name}`TauCeti.quadrantFoldHomeomorph` sends $`(u, v, z)` to
+{forward_lean}`(u + max v 0, u + max (-v) 0, z)`. -/
 @[simp]
 theorem quadrantFoldHomeomorph_symm_apply {E : Type*} [TopologicalSpace E] (s : ℝ × (ℝ × E)) :
     (quadrantFoldHomeomorph E).symm s = (s.1 + max s.2.1 0, s.1 + max (-s.2.1) 0, s.2.2) :=
   (rfl)
 
-/-- `TauCeti.quadrantFoldHomeomorph` carries the open quadrant `0 < a, 0 < b` onto the open
-half-space `0 < u`. -/
+/-- {name}`TauCeti.quadrantFoldHomeomorph` carries the open quadrant $`0 < a, 0 < b` onto the open
+half-space $`0 < u`. -/
 theorem preimage_quadrantFoldHomeomorph_setOf_pos {E : Type*} [TopologicalSpace E] :
     quadrantFoldHomeomorph E ⁻¹' {s | 0 < s.1} = {s | 0 < s.1 ∧ 0 < s.2.1} := by
   ext s
@@ -86,17 +94,18 @@ theorem preimage_quadrantFoldHomeomorph_setOf_pos {E : Type*} [TopologicalSpace 
 
 variable {L F : Type*} [TopologicalSpace L] [MetricSpace F] [Zero F]
 
-/-- **A half-ball chart at a corner, from a locally injective map.** Let `Ξ : L → ℝ × (ℝ × F)` be
-continuous and injective on a compact neighbourhood `N` of `w`, with nonnegative first two
-coordinates on `N`. If the points `s` of
-the open quadrant `0 < s₁, 0 < s₂` near `0` are values `Ξ (Λ s) = s`, where `Λ s` tends to `w` as
-`s` tends to `0` (so that `Ξ w = 0`), then the folded map
+/-- *A half-ball chart at a corner, from a locally injective map.* Let
+$`\Xi : L \to \mathbb{R} \times (\mathbb{R} \times F)` be continuous and injective on a compact
+neighbourhood {lean}`N` of {lean}`w`, with nonnegative first two coordinates on {lean}`N`. If the
+points $`s` of the open quadrant $`0 < s_1, 0 < s_2` near $`0` are values $`\Xi(\Lambda(s)) = s`,
+where $`\Lambda s` tends to {lean}`w` as $`s` tends to $`0` (so that {lean}`Ξ w = 0`), then the
+folded map
 
-`ρ ↦ (min (Ξ ρ)₁ (Ξ ρ)₂, (Ξ ρ)₁ - (Ξ ρ)₂, (Ξ ρ)₃)`
+$`\rho \mapsto (\min(\Xi(\rho)_1, \Xi(\rho)_2), \Xi(\rho)_1 - \Xi(\rho)_2, \Xi(\rho)_3)`
 
-maps an open neighbourhood of `w` inside `N` homeomorphically onto a half-ball
-`[0, δ) × B(0, δ)`, and its first coordinate vanishes exactly where one of the first two
-coordinates of `Ξ` does. -/
+maps an open neighbourhood of {lean}`w` inside {lean}`N` homeomorphically onto a half-ball
+$`[0, \delta) \times B(0, \delta)`, and its first coordinate vanishes exactly where one of the first
+two coordinates of {lean}`Ξ` does. -/
 theorem exists_homeomorph_Ico_prod_ball_of_injOn_quadrant {Ξ : L → ℝ × (ℝ × F)} {w : L}
     {N : Set L} (hNw : N ∈ 𝓝 w) (hNc : IsCompact N) (hcont : ContinuousOn Ξ N) (hinj : InjOn Ξ N)
     (hnonneg : ∀ ρ ∈ N, 0 ≤ (Ξ ρ).1 ∧ 0 ≤ (Ξ ρ).2.1)
@@ -128,14 +137,15 @@ theorem exists_homeomorph_Ico_prod_ball_of_injOn_quadrant {Ξ : L → ℝ × (�
   exact min_eq_iff.trans ⟨Or.imp And.left And.left,
     Or.imp (fun h ↦ ⟨h, h ▸ hb⟩) (fun h ↦ ⟨h, h ▸ ha⟩)⟩
 
-/-- **Local collars at a corner.** Let `B ⊆ L`, `w` a point of `B`, and `Ξ : L → ℝ × (ℝ × F)`
-continuous and injective on a compact neighbourhood `N` of `w`, with nonnegative first two
-coordinates on `N`, such that a point of `N` lies in `B` exactly when one
-of the first two coordinates of `Ξ` vanishes there. If the points `s` of the open
-quadrant near `0` are values `Ξ (Λ s) = s`, where `Λ s` tends to `w` as `s` tends to `0`, then `w`
-has an open neighbourhood `U` in `B` with a collar `U × [0, 1) → L`, in the sense of
-`TauCeti.IsCollar`, whose points of positive depth lie outside `B`. This is the condition of
-M. Brown's local collars (`TauCeti.IsLocallyCollared`) at `w`. -/
+/-- *Local collars at a corner.* Let $`B \subseteq L`, {lean}`w` a point of {lean}`B`, and
+$`\Xi : L \to \mathbb{R} \times (\mathbb{R} \times F)` continuous and injective on a compact
+neighbourhood {lean}`N` of {lean}`w`, with nonnegative first two coordinates on {lean}`N`, such that
+a point of {lean}`N` lies in {lean}`B` exactly when one of the first two coordinates of {lean}`Ξ`
+vanishes there. If the points $`s` of the open quadrant near $`0` are values $`\Xi(\Lambda(s)) = s`,
+where $`\Lambda s` tends to {lean}`w` as $`s` tends to $`0`, then {lean}`w` has an open
+neighbourhood $`U` in {lean}`B` with a collar $`U \times [0, 1) \to L`, in the sense of
+{name}`TauCeti.IsCollar`, whose points of positive depth lie outside {lean}`B`. This is the
+condition of M. Brown's local collars ({name}`TauCeti.IsLocallyCollared`) at {lean}`w`. -/
 theorem exists_isCollar_of_injOn_quadrant {B : Set L} {Ξ : L → ℝ × (ℝ × F)} {w : B}
     {N : Set L} (hNw : N ∈ 𝓝 (w : L)) (hNc : IsCompact N) (hcont : ContinuousOn Ξ N)
     (hinj : InjOn Ξ N) (hnonneg : ∀ ρ ∈ N, 0 ≤ (Ξ ρ).1 ∧ 0 ≤ (Ξ ρ).2.1)

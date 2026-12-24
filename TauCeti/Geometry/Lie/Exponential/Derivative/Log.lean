@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Exponential.LocalInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives involving the local Lie logarithm
@@ -15,8 +18,8 @@ group multiplication.
 
 ## Main result
 
-* `hasDerivAt_mulInvariantLog_mulInvariantExp_smul_mul_mulInvariantExp_smul`: the local logarithm
-  of the product of two exponential lines has initial derivative `X + Y`.
+* {forward}`hasDerivAt_mulInvariantLog_mulInvariantExp_smul_mul_mulInvariantExp_smul`: the local
+  logarithm of the product of two exponential lines has initial derivative $`X + Y`.
 -/
 
 public section
@@ -32,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
-/-- The local logarithm of the product of two exponential lines has initial derivative `X + Y`. -/
+/-- The local logarithm of the product of two exponential lines has initial derivative $`X + Y`. -/
 theorem hasDerivAt_mulInvariantLog_mulInvariantExp_smul_mul_mulInvariantExp_smul
     [FiniteDimensional ℝ E]
     [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G]

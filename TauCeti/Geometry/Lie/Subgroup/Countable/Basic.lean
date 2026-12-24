@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Lie.Subgroup.Immersed.Basic
 public import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 
 import TauCeti.Topology.Algebra.Group.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable subgroups
@@ -24,17 +27,18 @@ In particular, every exponential curve contained in a countable subgroup is cons
 
 ## Main results
 
-* `TauCeti.Lie.ImmersedLieSubgroupData.eq_bot_of_countable`: a countable image of a connected
-  immersed presentation is trivial.
-* `TauCeti.Lie.IsImmersedLieSubgroup.eq_bot_of_countable`: a countable immersed subgroup is trivial.
-* `TauCeti.Lie.lieSubalgebraOfSubgroup_eq_bot_of_countable`: a countable subgroup has zero
+* {forward}`TauCeti.Lie.ImmersedLieSubgroupData.eq_bot_of_countable`: a countable image of a
+  connected immersed presentation is trivial.
+* {forward}`TauCeti.Lie.IsImmersedLieSubgroup.eq_bot_of_countable`: a countable immersed subgroup is
+  trivial.
+* {forward}`TauCeti.Lie.lieSubalgebraOfSubgroup_eq_bot_of_countable`: a countable subgroup has zero
   canonical Lie algebra.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 7,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 7,
   Proposition 7.17, pp.157–158, for intrinsic immersed subgroup presentations.
-* Mathlib, `Topology/Separation/CompletelyRegular.lean`, for total disconnectedness of
+* Mathlib, {module}`Mathlib.Topology.Separation.CompletelyRegular`, for total disconnectedness of
   countable subsets.
 -/
 

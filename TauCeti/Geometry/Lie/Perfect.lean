@@ -12,45 +12,51 @@ import TauCeti.Algebra.Lie.Killing.Perfect
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 import TauCeti.Geometry.Lie.Subgroup.Commutative
 import TauCeti.Geometry.Manifold.Algebra.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected Lie groups with perfect Lie algebra
 
-A Lie algebra `𝔤` is *perfect* when `⁅𝔤, 𝔤⁆ = 𝔤`, that is, when its first derived ideal
-`LieAlgebra.derivedSeries ℝ 𝔤 1` is everything. Lie algebras with nondegenerate Killing form, such
-as the Lie algebra of a compact semisimple group, are perfect
-(`TauCeti.derivedSeries_one_eq_top_of_isKilling`). A connected finite-dimensional real Lie group
-`G` with perfect Lie algebra admits no nontrivial continuous homomorphism to a commutative Lie
-group, and in particular none to the additive group of `ℝ`.
+A Lie algebra $`\mathfrak{g}` is _perfect_ when $`[\mathfrak{g}, \mathfrak{g}] = \mathfrak{g}`, that
+is, when its first derived ideal $`\operatorname{derivedSeries}(\mathbb{R}, \mathfrak{g}, 1)` is
+everything. Lie algebras with nondegenerate Killing form, such as the Lie algebra of a compact
+semisimple group, are perfect ({name}`TauCeti.derivedSeries_one_eq_top_of_isKilling`). A connected
+finite-dimensional real Lie group $`G` with perfect Lie algebra admits no nontrivial continuous
+homomorphism to a commutative Lie group, and in particular none to the additive group of
+$`\mathbb{R}`.
 
-The reason is that the Lie map of a homomorphism `φ : G → G'` is a Lie algebra homomorphism into
-the Lie algebra of `G'`, which is abelian when `G'` is commutative
-(`TauCeti.Lie.isLieAbelian_of_isMulCommutative`), so it kills `⁅𝔤, 𝔤⁆ = 𝔤`. A smooth homomorphism
-with zero Lie map from a connected group is trivial
-(`ContMDiffMonoidMorphism.toMonoidHom_eq_one_iff_lieMap_eq_zero`), and continuous homomorphisms of
-Lie groups are smooth (`TauCeti.Lie.contMDiff_of_continuous_monoidHom`). For `ℝ`, the type tag
-`Multiplicative ℝ` is a commutative Lie group (`Multiplicative.lieGroup`).
+The reason is that the Lie map of a homomorphism $`\varphi : G \to G'` is a Lie algebra homomorphism
+into the Lie algebra of $`G'`, which is abelian when $`G'` is commutative
+({name}`TauCeti.Lie.isLieAbelian_of_isMulCommutative`), so it kills
+$`[\mathfrak{g}, \mathfrak{g}] = \mathfrak{g}`. A smooth homomorphism with zero Lie map from a
+connected group is trivial ({name}`ContMDiffMonoidMorphism.toMonoidHom_eq_one_iff_lieMap_eq_zero`),
+and continuous homomorphisms of Lie groups are smooth
+({name}`TauCeti.Lie.contMDiff_of_continuous_monoidHom`). For $`\mathbb{R}`, the type tag
+{lean}`Multiplicative ℝ` is a commutative Lie group ({name}`Multiplicative.lieGroup`).
 
 This is the Lie-theoretic half of Weyl's theorem that the universal cover of a compact semisimple
-Lie group is compact. Its group-theoretic half extends every homomorphism to `ℝ` from a discrete
-central subgroup with compact quotient, by averaging over the quotient, to a continuous
+Lie group is compact. Its group-theoretic half extends every homomorphism to $`\mathbb{R}` from a
+discrete central subgroup with compact quotient, by averaging over the quotient, to a continuous
 homomorphism defined on the whole group; when the Lie algebra is perfect that extension is trivial,
-so the subgroup has no homomorphism to `ℝ` but the trivial one.
+so the subgroup has no homomorphism to $`\mathbb{R}` but the trivial one.
 
 ## Main results
 
-* `ContMDiffMonoidMorphism.toMonoidHom_eq_one_of_derivedSeries_one_eq_top`: a smooth homomorphism
-  from a connected Lie group with perfect Lie algebra to a commutative Lie group is trivial.
-* `MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top`: the same for continuous
+* {forward}`ContMDiffMonoidMorphism.toMonoidHom_eq_one_of_derivedSeries_one_eq_top`: a smooth
+  homomorphism from a connected Lie group with perfect Lie algebra to a commutative Lie group is
+  trivial.
+* {forward}`MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top`: the same for continuous
   homomorphisms.
-* `MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top_real`: a connected Lie group with
-  perfect Lie algebra has no nontrivial continuous homomorphism to `ℝ`.
+* {forward}`MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top_real`: a connected Lie group
+  with perfect Lie algebra has no nontrivial continuous homomorphism to $`\mathbb{R}`.
 
 ## References
 
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V (Weyl's theorem on compact semisimple groups).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Chapter 20.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Chapter 20.
 -/
 
 public section
@@ -72,8 +78,8 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {G' : Type*} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G']
   [LieGroup I' ∞ G'] [FiniteDimensional ℝ E'] [IsMulCommutative G']
 
-/-- **A connected Lie group with perfect Lie algebra has no nontrivial smooth homomorphism to a
-commutative Lie group.** -/
+/-- *A connected Lie group with perfect Lie algebra has no nontrivial smooth homomorphism to a
+commutative Lie group.* -/
 theorem ContMDiffMonoidMorphism.toMonoidHom_eq_one_of_derivedSeries_one_eq_top
     (φ : ContMDiffMonoidMorphism I I' ∞ G G')
     (h : LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1 = ⊤) :
@@ -83,8 +89,8 @@ theorem ContMDiffMonoidMorphism.toMonoidHom_eq_one_of_derivedSeries_one_eq_top
 
 variable (I') in
 include I' in
-/-- **A connected Lie group with perfect Lie algebra has no nontrivial continuous homomorphism to
-a commutative Lie group.** -/
+/-- *A connected Lie group with perfect Lie algebra has no nontrivial continuous homomorphism to
+a commutative Lie group.* -/
 theorem MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top (f : G →* G')
     (hf : Continuous f) (h : LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1 = ⊤) :
     f = 1 := by
@@ -98,8 +104,8 @@ theorem MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top (f : G →* G
 
 end CommutativeTarget
 
-/-- **A connected Lie group with perfect Lie algebra has no nontrivial continuous homomorphism to
-`ℝ`.** -/
+/-- *A connected Lie group with perfect Lie algebra has no nontrivial continuous homomorphism to
+$`\mathbb{R}`.* -/
 theorem MonoidHom.eq_one_of_continuous_of_derivedSeries_one_eq_top_real
     (f : G →* Multiplicative ℝ) (hf : Continuous f)
     (h : LieAlgebra.derivedSeries ℝ (LeftInvariantDerivation I G) 1 = ⊤) :

@@ -12,72 +12,78 @@ import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.ContMDiffMap.ExtChartAt
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of the vanishing ideal of a point and jets of smooth functions
 
-Let `I_x` be the ideal of smooth real functions on a manifold `M` vanishing at an interior point
-`x`, and write `φ = extChartAt I x` for the extended chart at `x`. For every `m`, the power
-`I_x ^ (m + 1)`, the ideal of finite sums of products of `m + 1` functions vanishing at `x`,
-consists exactly of the smooth functions `f` whose chart expression `f ∘ φ⁻¹` has vanishing
-derivatives of every order at most `m` at `φ x`. Consequently the quotient `C^∞(M) / I_x ^ (m + 1)`
-is the space of `m`-jets of smooth functions at `x`: two functions have the same class exactly
-when their chart expressions have the same Taylor coefficients of order at most `m`.
+Let $`I_x` be the ideal of smooth real functions on a manifold $`M` vanishing at an interior point
+$`x`, and write $`\varphi = \operatorname{extChartAt}(I, x)` for the extended chart at $`x`. For
+every $`m`, the power $`I_x^{m + 1}`, the ideal of finite sums of products of $`m + 1` functions
+vanishing at $`x`, consists exactly of the smooth functions $`f` whose chart expression
+$`f \circ \varphi^{-1}` has vanishing derivatives of every order at most $`m` at $`\varphi x`.
+Consequently the quotient $`C^{\infty}(M) / I_x^{m + 1}` is the space of $`m`-jets of smooth
+functions at $`x`: two functions have the same class exactly when their chart expressions have the
+same Taylor coefficients of order at most $`m`.
 
-Combined with the algebraic fact that a differential operator of order at most `m`, in
-Grothendieck's sense of iterated commutators with multiplication operators, maps
-`I_x ^ (m + 1)` into `I_x`, this shows that such an operator on `C^∞(M)` is local of order `m`:
-the value `(D f)(x)` depends only on the `m`-jet of `f` at `x`. No continuity of `D` is assumed.
+Combined with the algebraic fact that a differential operator of order at most $`m`, in
+Grothendieck's sense of iterated commutators with multiplication operators, maps $`I_x^{m + 1}` into
+$`I_x`, this shows that such an operator on $`C^{\infty}(M)` is local of order $`m`: the value
+$`(D f)(x)` depends only on the $`m`-jet of $`f` at $`x`. No continuity of $`D` is assumed.
 
-The inclusion of `I_x ^ (m + 1)` in the functions with vanishing `m`-jet holds because orders of
+The inclusion of $`I_x^{m + 1}` in the functions with vanishing $`m`-jet holds because orders of
 vanishing add under multiplication. It only uses that chart expressions of smooth functions are
 smooth at the image of an interior point, so it needs neither finite dimensionality, the Hausdorff
-property nor a smooth manifold structure on `M`. On a smooth manifold the same argument applies
-in the chart at `x` at every point `y` of its source whose image lies in the interior of the chart
-target, which lets one chart serve all nearby points. The converse is Hadamard's lemma of order `m`,
-`TauCeti.mem_smoothVanishingIdeal_pow_succ_of_iteratedFDeriv_eq_zero`, proved in
-`TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic`. The case `m = 1` is
-`TauCeti.mem_smoothVanishingIdeal_sq_iff_of_isInteriorPoint`.
+property nor a smooth manifold structure on $`M`. On a smooth manifold the same argument applies in
+the chart at $`x` at every point $`y` of its source whose image lies in the interior of the chart
+target, which lets one chart serve all nearby points. The converse is Hadamard's lemma of order
+$`m`, {name}`TauCeti.mem_smoothVanishingIdeal_pow_succ_of_iteratedFDeriv_eq_zero`, proved in
+{module}`TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Basic`. The case $`m = 1` is
+{name}`TauCeti.mem_smoothVanishingIdeal_sq_iff_of_isInteriorPoint`.
 
 ## Main results
 
-* `TauCeti.mem_smoothVanishingIdeal_pow_succ_iff_of_isInteriorPoint`: at an interior point of a
-  finite-dimensional Hausdorff manifold, `f ∈ I_x ^ (m + 1)` if and only if the derivatives of
-  order at most `m` of `f ∘ φ⁻¹` vanish at `φ x`.
-* `TauCeti.mem_smoothVanishingIdeal_pow_succ_iff`: the same at every point of a boundaryless
-  manifold.
-* `TauCeti.exists_mem_smoothVanishingIdeal_pow_eventuallyEq_comp_subtype_val`: on an open subset
-  `U ∋ x`, an element of `I_x(U) ^ n` agrees near `x` with the restriction of an element of
-  `I_x(M) ^ n`.
-* `TauCeti.quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff`: two smooth functions have the same
-  class modulo `I_x ^ (m + 1)` if and only if their chart expressions have the same derivatives of
-  order at most `m` at `φ x`.
-* `TauCeti.iteratedFDeriv_comp_eq_zero_of_mem_smoothVanishingIdeal_pow`: for a map `ψ` into `M`
-  along which smooth functions stay smooth at `z`, a function in `I_{ψ z} ^ (m + 1)` composed
-  with `ψ` has vanishing derivatives of order at most `m` at `z`.
-* `TauCeti.differentialOperators_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`,
-  `TauCeti.differentialOperators_apply_eq_of_sub_mem_smoothVanishingIdeal_pow`: a differential
-  operator of order at most `m` on `C^∞(M)` vanishes at `x` on `I_x ^ (m + 1)`.
-* `TauCeti.mem_differentialOperators_iff_forall_apply_eq_zero`: conversely, a linear endomorphism
-  of `C^∞(M)` vanishing at every `x` on `I_x ^ (m + 1)` is a differential operator of order at
-  most `m`.
-* `TauCeti.mem_differentialOperators_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`: on a
-  manifold modelled on `E`, an operator whose value at each `x` vanishes on the functions with
-  vanishing `m`-jet in some chart of the maximal atlas around `x` has order at most `m`. It rests on
-  `OpenPartialHomeomorph.iteratedFDeriv_comp_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`, the
-  jet inclusion in any chart of the maximal atlas.
-* `TauCeti.differentialOperators_apply_eq_of_iteratedFDeriv_eq`: a differential operator of order
-  at most `m` on `C^∞(M)` takes the same value at `x` on two functions with the same `m`-jet at
-  `x`.
-* `TauCeti.differentialOperators_apply_eq_of_eventuallyEq`,
-  `TauCeti.tsupport_differentialOperators_apply_subset`: in particular differential operators are
-  local and do not enlarge supports.
+* {forward}`TauCeti.mem_smoothVanishingIdeal_pow_succ_iff_of_isInteriorPoint`: at an interior point
+  of a finite-dimensional Hausdorff manifold, $`f \in I_x^{m + 1}` if and only if the derivatives of
+  order at most $`m` of $`f \circ \varphi^{-1}` vanish at $`\varphi x`.
+* {forward}`TauCeti.mem_smoothVanishingIdeal_pow_succ_iff`: the same at every point of a
+  boundaryless manifold.
+* {forward}`TauCeti.exists_mem_smoothVanishingIdeal_pow_eventuallyEq_comp_subtype_val`: on an open
+  subset $`U \ni x`, an element of $`I_x(U)^n` agrees near $`x` with the restriction of an element
+  of $`I_x(M)^n`.
+* {forward}`TauCeti.quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff`: two smooth functions have the
+  same class modulo $`I_x^{m + 1}` if and only if their chart expressions have the same derivatives
+  of order at most $`m` at $`\varphi x`.
+* {forward}`TauCeti.iteratedFDeriv_comp_eq_zero_of_mem_smoothVanishingIdeal_pow`: for a map $`\psi`
+  into $`M` along which smooth functions stay smooth at $`z`, a function in $`I_{\psi z}^{m + 1}`
+  composed with $`\psi` has vanishing derivatives of order at most $`m` at $`z`.
+* {forward}`TauCeti.differentialOperators_apply_eq_zero_of_mem_smoothVanishingIdeal_pow`,
+  {forward}`TauCeti.differentialOperators_apply_eq_of_sub_mem_smoothVanishingIdeal_pow`: a
+  differential operator of order at most $`m` on $`C^{\infty}(M)` vanishes at $`x` on
+  $`I_x^{m + 1}`.
+* {forward}`TauCeti.mem_differentialOperators_iff_forall_apply_eq_zero`: conversely, a linear
+  endomorphism of $`C^{\infty}(M)` vanishing at every $`x` on $`I_x^{m + 1}` is a differential
+  operator of order at most $`m`.
+* {forward}`TauCeti.mem_differentialOperators_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero`: on
+  a manifold modelled on $`E`, an operator whose value at each $`x` vanishes on the functions with
+  vanishing $`m`-jet in some chart of the maximal atlas around $`x` has order at most $`m`. It rests
+  on
+  {forward}`OpenPartialHomeomorph.iteratedFDeriv_comp_symm_eq_zero_of_mem_smoothVanishingIdeal_pow`,
+  the jet inclusion in any chart of the maximal atlas.
+* {forward}`TauCeti.differentialOperators_apply_eq_of_iteratedFDeriv_eq`: a differential operator of
+  order at most $`m` on $`C^{\infty}(M)` takes the same value at $`x` on two functions with the same
+  $`m`-jet at $`x`.
+* {forward}`TauCeti.differentialOperators_apply_eq_of_eventuallyEq`,
+  {forward}`TauCeti.tsupport_differentialOperators_apply_subset`: in particular differential
+  operators are local and do not enlarge supports.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural operations in differential geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural operations in differential geometry_, Springer,
   1993, §§1.3–1.6 and §12.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.8.
 -/
 
 public section
@@ -92,10 +98,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Orders of vanishing pass to compositions.** If `ψ : F → M`, defined on any real normed
-space `F`, sends `z` to `y` and every smooth function on `M` composed with `ψ` is smooth at `z`,
-then for every `f ∈ I_y ^ (m + 1)` the derivatives of order at most `m` of `f ∘ ψ` vanish at `z`.
-For `ψ` the inverse of a chart this says that `f` has vanishing `m`-jet at `y` in that chart. -/
+/-- *Orders of vanishing pass to compositions.* If $`\psi : F \to M`, defined on any real normed
+space {lean}`F`, sends {lean}`z` to {lean}`y` and every smooth function on {lean}`M` composed with
+{lean}`ψ` is smooth at {lean}`z`, then for every $`f \in I_y^{m + 1}` the derivatives of order at
+most {lean}`m` of $`f \circ \psi` vanish at {lean}`z`. For {lean}`ψ` the inverse of a chart this
+says that {lean}`f` has vanishing {lean}`m`-jet at {lean}`y` in that chart. -/
 theorem iteratedFDeriv_comp_eq_zero_of_mem_smoothVanishingIdeal_pow
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {ψ : F → M} {z : F} {y : M}
     (hψ : ψ z = y) (hs : ∀ g : C^∞⟮I, M; ℝ⟯, ContDiffAt ℝ ∞ ((g : M → ℝ) ∘ ψ) z)
@@ -123,8 +130,8 @@ theorem iteratedFDeriv_comp_eq_zero_of_mem_smoothVanishingIdeal_pow
         iteratedFDeriv_add_apply ((hs u).of_le (by simp)) ((hs v).of_le (by simp)), hu k hk,
         hv k hk, add_zero]
 
-/-- A function in `I_x ^ (m + 1)` has a chart expression whose derivatives of order at most `m`
-vanish at the image of `x`. -/
+/-- A function in $`I_x^{m + 1}` has a chart expression whose derivatives of order at most {lean}`m`
+vanish at the image of {lean}`x`. -/
 theorem iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow {x : M}
     (hx : I.IsInteriorPoint x) {m : ℕ} {f : C^∞⟮I, M; ℝ⟯}
     (hf : f ∈ smoothVanishingIdeal I x ^ (m + 1)) {k : ℕ} (hk : k ≤ m) :
@@ -133,9 +140,10 @@ theorem iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_
     ((extChartAt I x).left_inv (mem_extChartAt_source x))
     (fun g ↦ g.contMDiff.contMDiffAt.contDiffAt_comp_extChartAt_symm_of_isInteriorPoint hx) hf hk
 
-/-- On a smooth manifold, a function in `I_y ^ (m + 1)` has a chart expression whose derivatives
-of order at most `m` vanish at the image of `y`, in the extended chart at any point `x` whose
-source contains `y` and whose target contains the image of `y` in its interior. -/
+/-- On a smooth manifold, a function in $`I_y^{m + 1}` has a chart expression whose derivatives of
+order at most {lean}`m` vanish at the image of {lean}`y`, in the extended chart at any point
+{lean}`x` whose source contains {lean}`y` and whose target contains the image of {lean}`y` in its
+interior. -/
 theorem iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow_of_mem_source
     [IsManifold I ∞ M] {x y : M} (hy : y ∈ (extChartAt I x).source)
     (hy' : extChartAt I x y ∈ interior (extChartAt I x).target) {m : ℕ} {f : C^∞⟮I, M; ℝ⟯}
@@ -147,8 +155,8 @@ theorem iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_
         (contMDiffWithinAt_extChartAt_symm_target x (interior_subset hy'))).contMDiffAt
           (mem_interior_iff_mem_nhds.mp hy'))) hf hk
 
-/-- A differential operator of order at most `m` on `C^∞(M)` vanishes at `x` on every function
-in `I_x ^ (m + 1)`. -/
+/-- A differential operator of order at most {lean}`m` on $`C^{\infty}(M)` vanishes at {lean}`x` on
+every function in $`I_x^{m + 1}`. -/
 theorem differentialOperators_apply_eq_zero_of_mem_smoothVanishingIdeal_pow {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) {x : M}
@@ -158,8 +166,8 @@ theorem differentialOperators_apply_eq_zero_of_mem_smoothVanishingIdeal_pow {m :
     (x := f) (by simpa using hf)
   rwa [smul_eq_mul, Ideal.mul_top, mem_smoothVanishingIdeal_iff] at h
 
-/-- A differential operator of order at most `m` on `C^∞(M)` takes the same value at `x` on two
-smooth functions whose difference lies in `I_x ^ (m + 1)`. -/
+/-- A differential operator of order at most {lean}`m` on $`C^{\infty}(M)` takes the same value at
+{lean}`x` on two smooth functions whose difference lies in $`I_x^{m + 1}`. -/
 theorem differentialOperators_apply_eq_of_sub_mem_smoothVanishingIdeal_pow {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) {x : M}
@@ -168,10 +176,11 @@ theorem differentialOperators_apply_eq_of_sub_mem_smoothVanishingIdeal_pow {m : 
   have h := differentialOperators_apply_eq_zero_of_mem_smoothVanishingIdeal_pow hD hfg
   rwa [map_sub, ContMDiffMap.coe_sub, Pi.sub_apply, sub_eq_zero] at h
 
-/-- **Differential operators on `C^∞(M)` through the powers of the vanishing ideals.** A linear
-endomorphism `D` of `C^∞(M)` is a differential operator of order at most `m`, in the sense of
-iterated commutators with multiplication operators, if and only if `(D f)(x) = 0` for every point
-`x` and every `f ∈ I_x ^ (m + 1)`. No continuity of `D` is assumed. -/
+/-- *Differential operators on $`C^{\infty}(M)` through the powers of the vanishing ideals.* A
+linear endomorphism {lean}`D` of $`C^{\infty}(M)` is a differential operator of order at most
+{lean}`m`, in the sense of iterated commutators with multiplication operators, if and only if
+$`(D f)(x) = 0` for every point $`x` and every $`f \in I_x^{m + 1}`. No continuity of {lean}`D` is
+assumed. -/
 theorem mem_differentialOperators_iff_forall_apply_eq_zero {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯} :
     D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m ↔
@@ -185,10 +194,10 @@ theorem mem_differentialOperators_iff_forall_apply_eq_zero {m : ℕ}
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
 
-/-- **The powers of the vanishing ideal.** At an interior point `x` of a finite-dimensional
-Hausdorff real manifold, a smooth function is a finite sum of products of `m + 1` smooth functions
-vanishing at `x` if and only if its chart expression has vanishing derivatives of every order at
-most `m` at the image of `x`. -/
+/-- *The powers of the vanishing ideal.* At an interior point {lean}`x` of a finite-dimensional
+Hausdorff real manifold, a smooth function is a finite sum of products of $`m + 1` smooth functions
+vanishing at {lean}`x` if and only if its chart expression has vanishing derivatives of every order
+at most {lean}`m` at the image of {lean}`x`. -/
 theorem mem_smoothVanishingIdeal_pow_succ_iff_of_isInteriorPoint {x : M}
     (hx : I.IsInteriorPoint x) (m : ℕ) (f : C^∞⟮I, M; ℝ⟯) :
     f ∈ smoothVanishingIdeal I x ^ (m + 1) ↔ ∀ k ≤ m,
@@ -197,9 +206,10 @@ theorem mem_smoothVanishingIdeal_pow_succ_iff_of_isInteriorPoint {x : M}
     iteratedFDeriv_comp_extChartAt_symm_eq_zero_of_mem_smoothVanishingIdeal_pow hx hf hk,
     mem_smoothVanishingIdeal_pow_succ_of_iteratedFDeriv_eq_zero hx⟩
 
-/-- **The powers of the vanishing ideal**, indexed by the order of vanishing. At an interior point
-`x`, a smooth function lies in `I_x ^ m` if and only if its chart expression has vanishing
-derivatives of every order `k < m` at the image of `x`. For `m = 0` both sides always hold. -/
+/-- *The powers of the vanishing ideal*, indexed by the order of vanishing. At an interior point
+{lean}`x`, a smooth function lies in $`I_x^m` if and only if its chart expression has vanishing
+derivatives of every order $`k < m` at the image of {lean}`x`. For $`m = 0` both sides always hold.
+-/
 theorem mem_smoothVanishingIdeal_pow_iff_of_isInteriorPoint {x : M}
     (hx : I.IsInteriorPoint x) (m : ℕ) (f : C^∞⟮I, M; ℝ⟯) :
     f ∈ smoothVanishingIdeal I x ^ m ↔ ∀ k < m,
@@ -209,19 +219,20 @@ theorem mem_smoothVanishingIdeal_pow_iff_of_isInteriorPoint {x : M}
   | succ m =>
     simp only [mem_smoothVanishingIdeal_pow_succ_iff_of_isInteriorPoint hx, Nat.lt_succ_iff]
 
-/-- **The powers of the vanishing ideal.** On a finite-dimensional Hausdorff boundaryless real
-manifold, a smooth function is a finite sum of products of `m + 1` smooth functions vanishing at
-`x` if and only if its chart expression has vanishing derivatives of every order at most `m` at
-the image of `x`. -/
+/-- *The powers of the vanishing ideal.* On a finite-dimensional Hausdorff boundaryless real
+manifold, a smooth function is a finite sum of products of $`m + 1` smooth functions vanishing at
+{lean}`x` if and only if its chart expression has vanishing derivatives of every order at most
+{lean}`m` at the image of {lean}`x`. -/
 theorem mem_smoothVanishingIdeal_pow_succ_iff [BoundarylessManifold I M] (x : M) (m : ℕ)
     (f : C^∞⟮I, M; ℝ⟯) :
     f ∈ smoothVanishingIdeal I x ^ (m + 1) ↔ ∀ k ≤ m,
       iteratedFDeriv ℝ k ((f : M → ℝ) ∘ (extChartAt I x).symm) (extChartAt I x x) = 0 :=
   mem_smoothVanishingIdeal_pow_succ_iff_of_isInteriorPoint BoundarylessManifold.isInteriorPoint m f
 
-/-- **Powers of the vanishing ideal on an open subset.** A smooth function on an open subset
-`U ∋ x` in the `n`-th power of the vanishing ideal at `x` agrees near `x` with the restriction of a
-smooth function on `M` in the `n`-th power of the vanishing ideal at `x`. -/
+/-- *Powers of the vanishing ideal on an open subset.* A smooth function on an open subset
+$`U \ni x` in the {lean}`n`-th power of the vanishing ideal at {lean}`x` agrees near {lean}`x` with
+the restriction of a smooth function on {lean}`M` in the {lean}`n`-th power of the vanishing ideal
+at {lean}`x`. -/
 theorem exists_mem_smoothVanishingIdeal_pow_eventuallyEq_comp_subtype_val
     {U : TopologicalSpace.Opens M} {x : U} {n : ℕ} {h : C^∞⟮I, U; ℝ⟯}
     (hh : h ∈ smoothVanishingIdeal I x ^ n) :
@@ -243,9 +254,9 @@ theorem exists_mem_smoothVanishingIdeal_pow_eventuallyEq_comp_subtype_val
     · rintro ⟨g₁, hg₁, hgh₁⟩ ⟨g₂, hg₂, hgh₂⟩
       exact ⟨g₁ + g₂, add_mem hg₁ hg₂, hgh₁.add hgh₂⟩
 
-/-- **Jets as quotients.** At an interior point `x`, two smooth functions have the same class in
-`C^∞(M) / I_x ^ (m + 1)`, the space of `m`-jets at `x`, if and only if their chart expressions have
-the same derivatives of every order at most `m` at the image of `x`. -/
+/-- *Jets as quotients.* At an interior point {lean}`x`, two smooth functions have the same class in
+$`C^{\infty}(M) / I_x^{m + 1}`, the space of {lean}`m`-jets at {lean}`x`, if and only if their chart
+expressions have the same derivatives of every order at most {lean}`m` at the image of {lean}`x`. -/
 theorem quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff {x : M} (hx : I.IsInteriorPoint x)
     (m : ℕ) (f g : C^∞⟮I, M; ℝ⟯) :
     Ideal.Quotient.mk (smoothVanishingIdeal I x ^ (m + 1)) f =
@@ -264,10 +275,10 @@ theorem quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff {x : M} (hx : I.IsInter
     iteratedFDeriv_sub_apply (hu.contDiffAt.of_le (by simp)) (hv.contDiffAt.of_le (by simp)),
     sub_eq_zero]
 
-/-- **Differential operators factor through jets.** At an interior point `x`, a differential
-operator of order at most `m` on `C^∞(M)`, in the sense of iterated commutators with
-multiplication operators, takes the same value at `x` on two smooth functions whose chart
-expressions have the same derivatives of every order at most `m` at the image of `x`. -/
+/-- *Differential operators factor through jets.* At an interior point {lean}`x`, a differential
+operator of order at most {lean}`m` on $`C^{\infty}(M)`, in the sense of iterated commutators with
+multiplication operators, takes the same value at {lean}`x` on two smooth functions whose chart
+expressions have the same derivatives of every order at most {lean}`m` at the image of {lean}`x`. -/
 theorem differentialOperators_apply_eq_of_iteratedFDeriv_eq {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) {x : M}
@@ -280,9 +291,10 @@ theorem differentialOperators_apply_eq_of_iteratedFDeriv_eq {m : ℕ}
     rw [← Ideal.Quotient.eq]
     exact (quotient_mk_smoothVanishingIdeal_pow_succ_eq_iff hx m f g).mpr hfg
 
-/-- **Differential operators are local.** A differential operator of order at most `m` on
-`C^∞(M)` takes the same value at `x` on two smooth functions that agree near `x`: their difference
-vanishes near `x`, so it lies in `I_x ^ (m + 1)`. This holds at boundary points as well. -/
+/-- *Differential operators are local.* A differential operator of order at most {lean}`m` on
+$`C^{\infty}(M)` takes the same value at {lean}`x` on two smooth functions that agree near
+{lean}`x`: their difference vanishes near {lean}`x`, so it lies in $`I_x^{m + 1}`. This holds at
+boundary points as well. -/
 theorem differentialOperators_apply_eq_of_eventuallyEq {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m) {x : M}
@@ -292,8 +304,8 @@ theorem differentialOperators_apply_eq_of_eventuallyEq {m : ℕ}
     mem_smoothVanishingIdeal_pow_of_eventuallyEq_zero
       (by simpa [ContMDiffMap.coe_sub, sub_eq_zero] using hfg.sub_eq) _
 
-/-- A differential operator on `C^∞(M)` does not enlarge supports: `D f` vanishes outside the
-closed support of `f`. -/
+/-- A differential operator on $`C^{\infty}(M)` does not enlarge supports: {lean}`D f` vanishes
+outside the closed support of {lean}`f`. -/
 theorem tsupport_differentialOperators_apply_subset {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -304,8 +316,8 @@ theorem tsupport_differentialOperators_apply_subset {m : ℕ}
     (g := 0) (by simpa using (notMem_tsupport_iff_eventuallyEq.1 hf))
   exact hx (by simpa using h)
 
-/-- A differential operator on `C^∞(M)` sends compactly supported functions to compactly supported
-functions. -/
+/-- A differential operator on $`C^{\infty}(M)` sends compactly supported functions to compactly
+supported functions. -/
 theorem _root_.HasCompactSupport.differentialOperators_apply {m : ℕ}
     {D : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] C^∞⟮I, M; ℝ⟯}
     (hD : D ∈ differentialOperators ℝ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ C^∞⟮I, M; ℝ⟯ m)
@@ -321,8 +333,9 @@ namespace OpenPartialHomeomorph
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- A function in `I_x ^ (m + 1)` has a chart expression whose derivatives of order at most `m`
-vanish at `e x`, in every chart `e` of the maximal atlas whose source contains `x`. -/
+/-- A function in $`I_x^{m + 1}` has a chart expression whose derivatives of order at most {lean}`m`
+vanish at {lean}`e x`, in every chart {lean}`e` of the maximal atlas whose source contains
+{lean}`x`. -/
 theorem iteratedFDeriv_comp_symm_eq_zero_of_mem_smoothVanishingIdeal_pow
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {x : M}
     (hx : x ∈ e.source) {m : ℕ} {f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯}
@@ -339,10 +352,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- **Operators depending on chart jets are differential operators.** If every point `x` lies in
-the source of a chart `e` of the maximal atlas such that `(D f)(x) = 0` whenever the chart
-expression `f ∘ e⁻¹` has vanishing derivatives of order at most `m` at `e x`, then `D` is a
-differential operator of order at most `m` in Grothendieck's sense. -/
+/-- *Operators depending on chart jets are differential operators.* If every point $`x` lies in the
+source of a chart $`e` of the maximal atlas such that $`(D f)(x) = 0` whenever the chart expression
+$`f \circ e^{-1}` has vanishing derivatives of order at most {lean}`m` at $`e(x)`, then {lean}`D` is
+a differential operator of order at most {lean}`m` in Grothendieck's sense. -/
 theorem mem_differentialOperators_of_forall_apply_eq_zero_of_iteratedFDeriv_eq_zero {m : ℕ}
     {D : C^∞⟮𝓘(ℝ, E), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), M; ℝ⟯}
     (h : ∀ x : M, ∃ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, x ∈ e.source ∧

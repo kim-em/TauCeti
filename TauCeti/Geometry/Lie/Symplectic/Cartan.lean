@@ -10,21 +10,23 @@ public import TauCeti.Geometry.Lie.Adjoint.Units.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Cartan
 public import TauCeti.Analysis.Matrix.Normed
 
+set_option doc.verso true
+
 /-!
 # Smoothness and differential of the symplectic involution
 
 The symplectic inverse-transpose involution is inner, hence smooth for every Lie-group
 structure on the symplectic group. In particular this applies to the embedded structure
-supplied by the closed-subgroup theorem. Its ambient extension is conjugation by `J` on
+supplied by the closed-subgroup theorem. Its ambient extension is conjugation by $`J` on
 the general linear group. The differential of this extension at the identity restricts
-to negative transpose on `LieAlgebra.Symplectic.sp`, the symplectic Lie algebra.
+to negative transpose on {name}`LieAlgebra.Symplectic.sp`, the symplectic Lie algebra.
 
-We use `TauCeti.Lie.conjDiffeomorph` for smoothness and
-`TauCeti.Lie.tangentAd_units` for the differential in matrix coordinates.
+We use {name}`TauCeti.Lie.conjDiffeomorph` for smoothness and
+{name}`TauCeti.Lie.tangentAd_units` for the differential in matrix coordinates.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition.
 -/
 
 public section
@@ -58,8 +60,8 @@ end Smooth
 -- Use the operator-norm matrix topology for the general linear Lie group.
 attribute [local instance] Matrix.linftyOpTopologicalSpace
 
-/-- In ambient matrix coordinates the differential at the identity of conjugation by `J`
-restricts to the symplectic Lie involution `X ↦ -Xᵀ`. This conjugation extends the
+/-- In ambient matrix coordinates the differential at the identity of conjugation by {name}`J`
+restricts to the symplectic Lie involution $`X \mapsto -X^T`. This conjugation extends the
 symplectic inverse-transpose involution. -/
 theorem mfderiv_conj_symJ_one_apply (X : LieAlgebra.Symplectic.sp l ℝ) :
     (show Matrix (l ⊕ l) (l ⊕ l) ℝ from

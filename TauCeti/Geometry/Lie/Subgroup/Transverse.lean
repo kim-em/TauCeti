@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.TangentFrame
 import TauCeti.Analysis.Normed.Algebra.Exponential.Projection
 
+set_option doc.verso true
+
 /-!
 # Transversality at the identity
 
 A projection onto the tangent space determines a tangent frame by
-`TauCeti.exists_isTangentFrame_of_projection`. Near the identity, the only element
-`g` of `N` with `π (ρ g - 1) = 0` is the identity.
+{name}`TauCeti.exists_isTangentFrame_of_projection`. Near the identity, the only element
+$`g` of $`N` with $`\pi(\rho(g) - 1) = 0` is the identity.
 
 ## References
 

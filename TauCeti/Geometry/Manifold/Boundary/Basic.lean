@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Chart-independent detection of manifold boundary points
 
@@ -15,14 +17,14 @@ the range of a model with corners. This is the form used when computing the boun
 model.
 
 Mathlib states chart independence for charts of the atlas. The charts produced by local normal
-forms, such as the charts of `Manifold.IsImmersionAt`, are only known to lie in the maximal atlas,
-so the chart-independence statements here are proved for every chart of
-`IsManifold.maximalAtlas`. Membership in the
-maximal atlas makes a chart a local diffeomorphism, so Mathlib's
-`IsLocalDiffeomorphAt.isInteriorPoint_iff` gives chart independence without a global `IsManifold`
-assumption on the charted space.
+forms, such as the charts of
+{name (scope := "Mathlib.Geometry.Manifold.Immersion")}`Manifold.IsImmersionAt`, are only known to
+lie in the maximal atlas, so the chart-independence statements here are proved for every chart of
+{name}`IsManifold.maximalAtlas`. Membership in the maximal atlas makes a chart a local
+diffeomorphism, so Mathlib's {name}`IsLocalDiffeomorphAt.isInteriorPoint_iff` gives chart
+independence without a global {name}`IsManifold` assumption on the charted space.
 
-Under `IsManifold` at nonzero regularity, the preferred extended chart also sends an intrinsic
+Under {name}`IsManifold` at nonzero regularity, the preferred extended chart also sends an intrinsic
 interior point to coordinates with a neighborhood inside the extended chart target, and its inverse
 sends a point of its target to an interior point exactly when that point lies in the interior of
 the range of the model.
@@ -79,8 +81,8 @@ theorem isInteriorPoint_iff_mem_interior_range (hk : k ≠ 0)
   simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply] using
     (e.isLocalDiffeomorphAt_of_mem_maximalAtlas he hx).isInteriorPoint_iff hk
 
-/-- The inverse preferred chart at `α` sends a point `z` of its target to an interior point
-exactly when `z` lies in the interior of the range of the model, at any nonzero manifold
+/-- The inverse preferred chart at {lean}`α` sends a point {lean}`z` of its target to an interior
+point exactly when {lean}`z` lies in the interior of the range of the model, at any nonzero manifold
 regularity. -/
 theorem isInteriorPoint_extChartAt_symm_iff [IsManifold I k M] (hk : k ≠ 0) (α : M) {z : E}
     (hz : z ∈ (extChartAt I α).target) :
@@ -92,7 +94,8 @@ theorem isInteriorPoint_extChartAt_symm_iff [IsManifold I k M] (hk : k ≠ 0) (�
     ← Function.comp_apply (f := I), ← extChartAt_coe, (extChartAt I α).right_inv hz]
 
 /-- For two charts of the maximal atlas with nonzero differentiability exponent around a point
-`x`, if the first reads `x` in the interior of its extended target, so does the second. -/
+{lean}`x`, if the first reads {lean}`x` in the interior of its extended target, so does the second.
+-/
 theorem mem_interior_extend_target_of_mem_maximalAtlas (hk : k ≠ 0)
     (he : e ∈ IsManifold.maximalAtlas I k M) (he' : e' ∈ IsManifold.maximalAtlas I k M)
     (hex : x ∈ e.source) (hex' : x ∈ e'.source)

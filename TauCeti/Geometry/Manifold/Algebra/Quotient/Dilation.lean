@@ -7,11 +7,14 @@ module
 
 public import TauCeti.Geometry.Manifold.Algebra.Quotient
 import Mathlib.Tactic.TypeStar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilations of discrete submodule quotients
 
-`Submodule.orbitRelQuotientDilation` descends multiplication by a unit to the quotients by
+{forward}`Submodule.orbitRelQuotientDilation` descends multiplication by a unit to the quotients by
 two discrete submodules related by that unit. The same linear quotient construction
 gives the inverse, induced by multiplication by the inverse unit.
 
@@ -19,8 +22,8 @@ gives the inverse, induced by multiplication by the inverse unit.
 
 * The complex-torus descent is based on
   [TorusAffineDescent.lean](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Surfaces/Euclidean/TorusAffineDescent.lean#L26)
-  in shuxuezhuyi/lean-low-dimensional-topology, under the
-  [Apache 2.0 license](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
+  in shuxuezhuyi/lean-low-dimensional-topology, under the [Apache 2.0
+  license](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
 -/
 
 public section
@@ -34,15 +37,15 @@ variable {𝕜 R E : Type*} [NontriviallyNormedField 𝕜] [Ring R] [NormedAddCo
   (L L' : Submodule R E)
   [DiscreteTopology L] [DiscreteTopology L'] {n : ℕ∞ω}
 
-/-- A unit `u` carrying one discrete submodule onto another induces the `C^n` diffeomorphism
-`[x] ↦ [u • x]` of the two quotients. -/
+/-- A unit {lean}`u` carrying one discrete submodule onto another induces the $`C^n` diffeomorphism
+$`[x] \mapsto [u \cdot x]` of the two quotients. -/
 def orbitRelQuotientDilation (u : 𝕜ˣ) (h : u • L = L') :
     AddAction.orbitRel.Quotient L E ≃ₘ^n⟮𝓘(𝕜, E), 𝓘(𝕜, E)⟯ AddAction.orbitRel.Quotient L' E :=
   -- The image under the scalar-multiplication linear map is the pointwise scalar action.
   L.orbitRelQuotientDiffeomorph L' (DistribMulAction.toLinearEquiv R E u) h
     (contDiff_const_smul (u : 𝕜)) (contDiff_const_smul (↑u⁻¹ : 𝕜))
 
-/-- The dilation sends the class of `x` to the class of `u • x`. -/
+/-- The dilation sends the class of {lean}`x` to the class of $`u \cdot x`. -/
 @[simp]
 theorem orbitRelQuotientDilation_mk (u : 𝕜ˣ) (h : u • L = L') (x : E) :
     L.orbitRelQuotientDilation L' (n := n) u h (_root_.Quotient.mk (AddAction.orbitRel L E) x) =
@@ -52,7 +55,7 @@ theorem orbitRelQuotientDilation_mk (u : 𝕜ˣ) (h : u • L = L') (x : E) :
       (contDiff_const_smul (u : 𝕜)) (contDiff_const_smul (↑u⁻¹ : 𝕜))) _).trans
     (L.orbitRelQuotientCongr_mk L' e h x)
 
-/-- The inverse dilation sends the class of `x` to the class of `u⁻¹ • x`. -/
+/-- The inverse dilation sends the class of {lean}`x` to the class of $`u^{-1} \cdot x`. -/
 @[simp]
 theorem orbitRelQuotientDilation_symm_mk (u : 𝕜ˣ) (h : u • L = L') (x : E) :
     (L.orbitRelQuotientDilation L' (n := n) u h).symm

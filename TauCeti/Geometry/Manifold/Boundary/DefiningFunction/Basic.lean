@@ -9,62 +9,68 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.PartitionOfUnity.MVFDeriv
 public import TauCeti.Geometry.Manifold.Boundary.TangentSpace
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary defining functions
 
-Let `M` be a manifold modelled on the half-space `𝓡∂ (n + 1)`. A **boundary defining function**
-on an open set `U ⊆ M` (`TauCeti.IsBoundaryDefiningFunctionOn`) is a function `ρ : M → ℝ`,
-smooth on `U`, positive at the interior points of `U`, zero at the boundary points of `U`, with
-nonzero differential at the boundary points of `U`. The normal coordinate `x⁰` of a chart of the
-smooth maximal atlas is a boundary defining function on the chart source
-(`TauCeti.isBoundaryDefiningFunctionOn_normal`), so boundary defining functions exist locally.
-A smooth partition of unity `φ` subordinate to the domains of boundary defining functions `ρ i`
-glues them into the global boundary defining function `∑ᶠ i, φ i • ρ i`
-(`TauCeti.isBoundaryDefiningFunctionOn_finsum_smul`): at a boundary point `q` the glued
-differential is `∑ φ_i(q) dρ_i`, a convex combination of forms that are positive on the inward
-vectors. A Hausdorff σ-compact smooth manifold has such partitions of unity, hence a global
-boundary defining function (`TauCeti.exists_isBoundaryDefiningFunctionOn_univ`).
+Let $`M` be a manifold modelled on the half-space $`\mathcal{R}\partial (n + 1)`. A *boundary
+defining function* on an open set $`U \subseteq M` ({forward}`TauCeti.IsBoundaryDefiningFunctionOn`)
+is a function $`\rho : M \to \mathbb{R}`, smooth on $`U`, positive at the interior points of $`U`,
+zero at the boundary points of $`U`, with nonzero differential at the boundary points of $`U`. The
+normal coordinate $`x^0` of a chart of the smooth maximal atlas is a boundary defining function on
+the chart source ({forward}`TauCeti.isBoundaryDefiningFunctionOn_normal`), so boundary defining
+functions exist locally. A smooth partition of unity $`\varphi` subordinate to the domains of
+boundary defining functions $`\rho i` glues them into the global boundary defining function
+$`\sum_i \varphi_i \cdot \rho_i` ({forward}`TauCeti.isBoundaryDefiningFunctionOn_finsum_smul`): at a
+boundary point $`q` the glued differential is $`\sum_i \varphi_i(q)\, d\rho_i`, a convex combination
+of forms that are positive on the inward vectors. A Hausdorff σ-compact smooth manifold has such
+partitions of unity, hence a global boundary defining function
+({forward}`TauCeti.exists_isBoundaryDefiningFunctionOn_univ`).
 
 A boundary defining function has a local minimum at each boundary point of its domain, so by
-Fermat's theorem at a boundary point (`TauCeti.isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin`,
-in `Boundary/Orientation.lean`) the sign of its differential at a boundary point `q` detects the
-three kinds of tangent vectors: `dρ_q v` is strictly negative exactly on the outward vectors, zero
-exactly on the tangent space `T_q∂M` of the boundary and strictly positive exactly on the inward
-vectors. Since
-local diffeomorphisms preserve interior and boundary points, boundary defining functions pull back
-along them (`TauCeti.IsBoundaryDefiningFunctionOn.comp_isLocalDiffeomorph`).
+Fermat's theorem at a boundary point
+({name}`TauCeti.isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin`, in
+{module}`TauCeti.Geometry.Manifold.Boundary.Orientation`) the sign of its differential at a boundary
+point $`q` detects the three kinds of tangent vectors: $`d\rho_q(v)` is strictly negative exactly on
+the outward vectors, zero exactly on the tangent space $`T_q\partial M` of the boundary and strictly
+positive exactly on the inward vectors. Since local diffeomorphisms preserve interior and boundary
+points, boundary defining functions pull back along them
+({forward}`TauCeti.IsBoundaryDefiningFunctionOn.comp_isLocalDiffeomorph`).
 
 ## Main declarations
 
-* `TauCeti.IsBoundaryDefiningFunctionOn`: boundary defining functions on an open set.
-* `TauCeti.IsBoundaryDefiningFunctionOn.pos_iff` and
-  `TauCeti.IsBoundaryDefiningFunctionOn.eq_zero_iff`: the zero set is the boundary.
-* `TauCeti.IsBoundaryDefiningFunctionOn.isOutwardPointing_iff_mvfderiv_neg`,
-  `TauCeti.IsBoundaryDefiningFunctionOn.isOutwardPointing_neg_iff_mvfderiv_pos` and
-  `TauCeti.IsBoundaryDefiningFunctionOn.ker_mvfderiv`: the sign test.
-* `TauCeti.IsBoundaryDefiningFunctionOn.range_mfderiv_comp_eq_ker_mvfderiv`: if `ρ ∘ j` is a
-  boundary defining function, `j` and `ρ` are differentiable and `dj` is surjective, `dj` maps
-  `T_q∂M` onto the kernel of `dρ`.
-* `TauCeti.IsBoundaryDefiningFunctionOn.mvfderiv_ne_zero_of_comp`: if `ρ ∘ j` is a boundary
-  defining function and `j` and `ρ` are differentiable, then `dρ` is nonzero at the image of a
-  boundary point.
-* `TauCeti.isBoundaryDefiningFunctionOn_normal`: local existence, from the normal coordinate of a
-  chart.
-* `TauCeti.isBoundaryDefiningFunctionOn_finsum_smul` and
-  `TauCeti.exists_isBoundaryDefiningFunctionOn_univ`: gluing and global existence.
-* `TauCeti.IsBoundaryDefiningFunctionOn.mul_left`: a positive smooth multiple of a boundary
-  defining function is one; `TauCeti.IsBoundaryDefiningFunctionOn.not_mul_self` and
-  `TauCeti.IsBoundaryDefiningFunctionOn.not_neg`: its square and its negative are not.
-* `TauCeti.IsBoundaryDefiningFunctionOn.mono`, `TauCeti.IsBoundaryDefiningFunctionOn.congr`,
-  `TauCeti.IsBoundaryDefiningFunctionOn.comp_isLocalDiffeomorph` and
-  `TauCeti.IsBoundaryDefiningFunctionOn.comp_diffeomorph`: restriction to open subsets, congruence
-  and pullback along local diffeomorphisms.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn`: boundary defining functions on an open set.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.pos_iff` and
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.eq_zero_iff`: the zero set is the boundary.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.isOutwardPointing_iff_mvfderiv_neg`,
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.isOutwardPointing_neg_iff_mvfderiv_pos` and
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.ker_mvfderiv`: the sign test.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.range_mfderiv_comp_eq_ker_mvfderiv`: if
+  $`\rho \circ j` is a boundary defining function, $`j` and $`\rho` are differentiable and $`dj` is
+  surjective, $`dj` maps $`T_q\partial M` onto the kernel of $`d\rho`.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.mvfderiv_ne_zero_of_comp`: if $`\rho \circ j` is a
+  boundary defining function and $`j` and $`\rho` are differentiable, then $`d\rho` is nonzero at
+  the image of a boundary point.
+* {forward}`TauCeti.isBoundaryDefiningFunctionOn_normal`: local existence, from the normal
+  coordinate of a chart.
+* {forward}`TauCeti.isBoundaryDefiningFunctionOn_finsum_smul` and
+  {forward}`TauCeti.exists_isBoundaryDefiningFunctionOn_univ`: gluing and global existence.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.mul_left`: a positive smooth multiple of a boundary
+  defining function is one; {forward}`TauCeti.IsBoundaryDefiningFunctionOn.not_mul_self` and
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.not_neg`: its square and its negative are not.
+* {forward}`TauCeti.IsBoundaryDefiningFunctionOn.mono`,
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.congr`,
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.comp_isLocalDiffeomorph` and
+  {forward}`TauCeti.IsBoundaryDefiningFunctionOn.comp_diffeomorph`: restriction to open subsets,
+  congruence and pullback along local diffeomorphisms.
 
 ## References
 
-* G. Uhlmann, A. Vasy, *The inverse problem for the local geodesic ray transform*, Invent. Math.
-  205 (2016), 83–120, Section 1 (the boundary defining function `ρ`).
+* G. Uhlmann, A. Vasy, _The inverse problem for the local geodesic ray transform_, Invent. Math.
+  205 (2016), 83–120, Section 1 (the boundary defining function $`\rho`).
 * G. P. Paternain, M. Salo, G. Uhlmann, *Geometric Inverse Problems, with Emphasis on Two
   Dimensions*, Cambridge University Press (2023), Section 3.1.
 -/
@@ -83,9 +89,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalf
 /-! ### Boundary defining functions -/
 
 variable (n) in
-/-- `ρ` is a **boundary defining function** on the open set `U ⊆ M`: it is smooth on `U`, positive
-at the interior points of `U`, zero at the boundary points of `U`, and has nonzero differential at
-the boundary points of `U`. A global boundary defining function is one on `U = univ`. -/
+/-- {lean}`ρ` is a *boundary defining function* on the open set $`U \subseteq M`: it is smooth on
+{lean}`U`, positive at the interior points of {lean}`U`, zero at the boundary points of {lean}`U`,
+and has nonzero differential at the boundary points of {lean}`U`. A global boundary defining
+function is one on {lean}`U = univ`. -/
 structure IsBoundaryDefiningFunctionOn (ρ : M → ℝ) (U : Set M) : Prop where
   /-- The domain of a boundary defining function is open. -/
   isOpen : IsOpen U
@@ -137,16 +144,18 @@ theorem mdifferentiableAt (hρ : IsBoundaryDefiningFunctionOn n ρ U) {x : M} (h
   ((hρ.contMDiffOn x hx).contMDiffAt (hρ.isOpen.mem_nhds hx)).mdifferentiableAt
     (by simp)
 
-/-- **Sign test.** At a boundary point `q` of its domain, a boundary defining function `ρ` has
-`dρ_q v` strictly negative exactly for the outward vectors `v`. -/
+/-- *Sign test.* At a boundary point {lean}`q` of its domain, a boundary defining function {lean}`ρ`
+has $`d\rho_q(v)` strictly negative exactly for the outward vectors {lean}`v`. -/
 theorem isOutwardPointing_iff_mvfderiv_neg (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : M}
     (hqU : q ∈ U) (hq : q ∈ (𝓡∂ (n + 1)).boundary M) (v : TangentSpace (𝓡∂ (n + 1)) q) :
     IsOutwardPointing q v ↔ mvfderiv (𝓡∂ (n + 1)) ρ q v < 0 :=
   isOutwardPointing_iff_mvfderiv_neg_of_isLocalMin hq (hρ.isLocalMin hqU hq)
     (hρ.mvfderiv_ne_zero q hqU hq) v
 
-/-- **Sign test.** At a boundary point `q` of its domain, a boundary defining function `ρ` has
-`dρ_q v` strictly positive exactly for the inward vectors `v`, those with `-v` outward. -/
+/-- *Sign test.* At a boundary point {lean}`q` of its domain, a boundary defining function {lean}`ρ`
+has $`d\rho_q(v)` strictly positive exactly for the inward vectors {lean}`v`, those with $`-v`
+outward.
+-/
 theorem isOutwardPointing_neg_iff_mvfderiv_pos (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : M}
     (hqU : q ∈ U) (hq : q ∈ (𝓡∂ (n + 1)).boundary M) (v : TangentSpace (𝓡∂ (n + 1)) q) :
     IsOutwardPointing q (-v) ↔ 0 < mvfderiv (𝓡∂ (n + 1)) ρ q v :=
@@ -169,9 +178,10 @@ theorem ker_mvfderiv (hρ : IsBoundaryDefiningFunctionOn n ρ U)
   ext v
   exact hρ.mvfderiv_eq_zero_iff hqU v
 
-/-- If `ρ ∘ j` is a boundary defining function near `q ∈ ∂M`, `j` is differentiable at `q` with
-`dj_q` surjective and `ρ` is differentiable at `j q`, then `dj ∘ dι` maps the tangent space of
-the boundary at `q` onto the kernel of `dρ` at `j q`, where `ι : ∂M → M` is the inclusion. -/
+/-- If $`\rho \circ j` is a boundary defining function near $`q \in \partial M`, {lean}`j` is
+differentiable at {lean}`q` with $`dj_q` surjective and {lean}`ρ` is differentiable at {lean}`j q`,
+then $`dj \circ d\iota` maps the tangent space of the boundary at {lean}`q` onto the kernel of
+$`d\rho` at {lean}`j q`, where $`\iota : \partial M \to M` is the inclusion. -/
 theorem range_mfderiv_comp_eq_ker_mvfderiv {F H' N : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'} [TopologicalSpace N]
     [ChartedSpace H' N] {j : M → N} {ρ : N → ℝ} (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
@@ -186,8 +196,9 @@ theorem range_mfderiv_comp_eq_ker_mvfderiv {F H' N : Type*} [NormedAddCommGroup 
   rw [LinearMap.range_comp, ← boundaryTangentSpace_def, ← hker,
     Submodule.map_comap_eq_of_surjective hsurj]
 
-/-- If `ρ ∘ j` is a boundary defining function near `q ∈ ∂M` and `j` and `ρ` are differentiable at
-`q` and `j q`, then the differential of `ρ` at `j q` is nonzero. -/
+/-- If $`\rho \circ j` is a boundary defining function near $`q \in \partial M` and {lean}`j` and
+{lean}`ρ` are differentiable at {lean}`q` and {lean}`j q`, then the differential of {lean}`ρ` at
+{lean}`j q` is nonzero. -/
 theorem mvfderiv_ne_zero_of_comp {F H' N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N]
     {j : M → N} {ρ : N → ℝ} (hρU : IsBoundaryDefiningFunctionOn n (ρ ∘ j) U)
@@ -218,8 +229,8 @@ theorem congr (hρ : IsBoundaryDefiningFunctionOn n ρ U) {ρ' : M → ℝ} (h :
     rw [← (Filter.eventuallyEq_of_mem (hρ.isOpen.mem_nhds hx) h).mvfderiv_eq]
     exact hρ.mvfderiv_ne_zero x hx hb
 
-/-- A boundary defining function pulls back along a smooth local diffeomorphism `f` of manifolds
-with boundary to a boundary defining function on the preimage of its domain. -/
+/-- A boundary defining function pulls back along a smooth local diffeomorphism {lean}`f` of
+manifolds with boundary to a boundary defining function on the preimage of its domain. -/
 theorem comp_isLocalDiffeomorph {M' : Type*} [TopologicalSpace M']
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M'] {f : M' → M}
     (hf : IsLocalDiffeomorph (𝓡∂ (n + 1)) (𝓡∂ (n + 1)) ∞ f)
@@ -235,17 +246,17 @@ theorem comp_isLocalDiffeomorph {M' : Type*} [TopologicalSpace M']
       ((hf x).isInvertible_mfderiv (by simp))).mp
       (hρ.mvfderiv_ne_zero (f x) hx (by rwa [← mem_preimage, hf.preimage_boundary (by simp)]))
 
-/-- A boundary defining function pulls back along a smooth diffeomorphism `Φ` of manifolds with
-boundary to a boundary defining function on the preimage of its domain. -/
+/-- A boundary defining function pulls back along a smooth diffeomorphism {lean}`Φ` of manifolds
+with boundary to a boundary defining function on the preimage of its domain. -/
 theorem comp_diffeomorph {M' : Type*} [TopologicalSpace M']
     [ChartedSpace (EuclideanHalfSpace (n + 1)) M'] (Φ : M' ≃ₘ^∞⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ M)
     (hρ : IsBoundaryDefiningFunctionOn n ρ U) :
     IsBoundaryDefiningFunctionOn n (ρ ∘ Φ) (Φ ⁻¹' U) :=
   hρ.comp_isLocalDiffeomorph Φ.isLocalDiffeomorph
 
-/-- The product `u ρ` of a boundary defining function `ρ` with a smooth function `u` that is
-positive on its domain is a boundary defining function: at a boundary point its differential is
-`u dρ`. -/
+/-- The product $`u \rho` of a boundary defining function {lean}`ρ` with a smooth function {lean}`u`
+that is positive on its domain is a boundary defining function: at a boundary point its differential
+is $`u\, d\rho`. -/
 theorem mul_left (hρ : IsBoundaryDefiningFunctionOn n ρ U) {u : M → ℝ}
     (hu : ContMDiffOn (𝓡∂ (n + 1)) 𝓘(ℝ) ∞ u U) (hpos : ∀ x ∈ U, 0 < u x) :
     IsBoundaryDefiningFunctionOn n (fun x ↦ u x * ρ x) U where
@@ -259,8 +270,9 @@ theorem mul_left (hρ : IsBoundaryDefiningFunctionOn n ρ U) {u : M → ℝ}
     rw [mvfderiv_fun_mul hud (hρ.mdifferentiableAt hx), hρ.eq_zero x hx hb, zero_smul, add_zero]
     exact smul_ne_zero (hpos x hx).ne' (hρ.mvfderiv_ne_zero x hx hb)
 
-/-- The square `ρ²` of a boundary defining function is not a boundary defining function on a
-domain containing a boundary point `q`: its differential `2 ρ(q) dρ_q` vanishes there. -/
+/-- The square $`\rho^2` of a boundary defining function is not a boundary defining function on a
+domain containing a boundary point {lean}`q`: its differential $`2 \rho(q)\, d\rho_q` vanishes
+there. -/
 theorem not_mul_self (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : M} (hqU : q ∈ U)
     (hq : q ∈ (𝓡∂ (n + 1)).boundary M) :
     ¬IsBoundaryDefiningFunctionOn n (fun x ↦ ρ x * ρ x) U := fun h ↦ by
@@ -269,7 +281,7 @@ theorem not_mul_self (hρ : IsBoundaryDefiningFunctionOn n ρ U) {q : M} (hqU : 
     hρ.eq_zero q hqU hq, zero_smul, add_zero] at hd
   exact hd rfl
 
-/-- The negative `-ρ` of a boundary defining function is not a boundary defining function on a
+/-- The negative $`-\rho` of a boundary defining function is not a boundary defining function on a
 domain containing an interior point, where it is negative. -/
 theorem not_neg (hρ : IsBoundaryDefiningFunctionOn n ρ U) {x : M} (hxU : x ∈ U)
     (hx : x ∈ (𝓡∂ (n + 1)).interior M) :
@@ -280,7 +292,7 @@ theorem not_neg (hρ : IsBoundaryDefiningFunctionOn n ρ U) {x : M} (hxU : x ∈
 
 end IsBoundaryDefiningFunctionOn
 
-/-- **Local existence.** The normal coordinate `x⁰` of a chart of the smooth maximal atlas is a
+/-- *Local existence.* The normal coordinate $`x^0` of a chart of the smooth maximal atlas is a
 boundary defining function on the chart source. -/
 theorem isBoundaryDefiningFunctionOn_normal
     {e : OpenPartialHomeomorph M (EuclideanHalfSpace (n + 1))}
@@ -297,7 +309,7 @@ theorem isBoundaryDefiningFunctionOn_normal
   mvfderiv_ne_zero x hx _ :=
     mvfderiv_normal_ne_zero (IsManifold.maximalAtlas_subset_of_le (by simp) he) hx
 
-/-- On an open set of interior points, the constant `1` is a boundary defining function. -/
+/-- On an open set of interior points, the constant $`1` is a boundary defining function. -/
 theorem isBoundaryDefiningFunctionOn_one {U : Set M} (hU : IsOpen U)
     (hUi : U ⊆ (𝓡∂ (n + 1)).interior M) :
     IsBoundaryDefiningFunctionOn n (fun _ ↦ (1 : ℝ)) U where
@@ -309,8 +321,9 @@ theorem isBoundaryDefiningFunctionOn_one {U : Set M} (hU : IsOpen U)
   mvfderiv_ne_zero _ hx hb := absurd (hUi hx) fun hi ↦
     (ModelWithCorners.disjoint_interior_boundary (I := 𝓡∂ (n + 1))).ne_of_mem hi hb rfl
 
-/-- **Gluing.** For a smooth partition of unity `φ` on `M` subordinate to the domains of boundary
-defining functions `ρ i`, the sum `∑ᶠ i, φ i • ρ i` is a global boundary defining function. -/
+/-- *Gluing.* For a smooth partition of unity {lean}`φ` on {lean}`M` subordinate to the domains of
+boundary defining functions $`\rho i`, the sum $`\sum_i \varphi_i \cdot \rho_i` is a global boundary
+defining function. -/
 theorem isBoundaryDefiningFunctionOn_finsum_smul {ι : Type*} {U : ι → Set M} {ρ : ι → M → ℝ}
     (hρ : ∀ i, IsBoundaryDefiningFunctionOn n (ρ i) (U i))
     {φ : SmoothPartitionOfUnity ι (𝓡∂ (n + 1)) M univ} (hφ : φ.IsSubordinate U) :
@@ -332,7 +345,7 @@ theorem isBoundaryDefiningFunctionOn_finsum_smul {ι : Type*} {U : ι → Set M}
     rw [h0] at h
     exact h.ne rfl
 
-/-- **Global existence.** A Hausdorff σ-compact smooth manifold modelled on the half-space, for
+/-- *Global existence.* A Hausdorff σ-compact smooth manifold modelled on the half-space, for
 instance a Hausdorff second-countable one, has a global boundary defining function. -/
 theorem exists_isBoundaryDefiningFunctionOn_univ [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M]
     [SigmaCompactSpace M] : ∃ ρ : M → ℝ, IsBoundaryDefiningFunctionOn n ρ univ := by

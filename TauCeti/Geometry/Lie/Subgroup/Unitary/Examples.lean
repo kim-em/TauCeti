@@ -20,41 +20,48 @@ import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.PosDef
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete closed subgroups of the unitary group and counterexample
 
-This file records concrete examples of closed subgroups of `Matrix.unitaryGroup n ℂ` and their
+This file records concrete examples of closed subgroups of $`U(n)` and their
 matrix Lie algebras:
 
-* **The finite group `{±1} ⊂ U(1)` (`TauCeti.Lie.pmOneSubgroup`):** its Lie algebra is trivial
-  (`⊥`).
-* **The disconnected counterexample `T² ⋊ ℤ/2 ⊂ U(2)`
-  (`TauCeti.Lie.torusSemidirectZ2Subgroup`):** diagonal and anti-diagonal unitary `2 × 2` matrices
-  form a closed subgroup whose Lie algebra consists of purely imaginary diagonal matrices (abelian).
-  The weighted inner product with `⟨e₁, e₁⟩ = 1`, `⟨e₂, e₂⟩ = 2`, `⟨e₁, e₂⟩ = 0` is
-  infinitesimally `ad`-invariant, yet conjugation by the swap matrix `!![0, 1; 1, 0]` exchanges
-  `e₁` and `e₂`, so it fails `Ad`-invariance.
+* *The finite group $`\{\pm 1\} \subset U(1)` ({forward}`TauCeti.Lie.pmOneSubgroup`):* its Lie
+  algebra is trivial ($`\bot`).
+* *The disconnected counterexample $`T^2 \rtimes \mathbb{Z}/2 \subset U(2)`
+  ({forward}`TauCeti.Lie.torusSemidirectZ2Subgroup`):* diagonal and anti-diagonal unitary
+  $`2 \times 2` matrices form a closed subgroup whose Lie algebra consists of purely imaginary
+  diagonal matrices (abelian). The weighted inner product with $`\langle e_1, e_1\rangle = 1`,
+  $`\langle e_2, e_2\rangle = 2`, $`\langle e_1, e_2\rangle = 0` is infinitesimally
+  {name (full := LieAlgebra.ad)}`ad`-invariant, yet conjugation by the swap matrix
+  {lean}`!![0, 1; 1, 0]` exchanges $`e_1` and $`e_2`, so it fails
+  {name (full := TauCeti.Lie.Ad)}`Ad`-invariance.
 
 ## Main definitions
 
-* `TauCeti.Lie.pmOneSubgroup`: the finite closed subgroup `{±1} ⊂ U(1)`.
-* `TauCeti.Lie.torusSemidirectZ2Subgroup`, `TauCeti.Lie.torusE₁`, `TauCeti.Lie.torusE₂`, and
-  `TauCeti.Lie.weightedDiagBilinForm`: the disconnected subgroup `T² ⋊ ℤ/2 ⊂ U(2)` and an
-  `ad`-invariant inner product that is not `Ad`-invariant.
+* {forward}`TauCeti.Lie.pmOneSubgroup`: the finite closed subgroup $`\{\pm 1\} \subset U(1)`.
+* {forward}`TauCeti.Lie.torusSemidirectZ2Subgroup`, {forward}`TauCeti.Lie.torusE₁`,
+  {forward}`TauCeti.Lie.torusE₂`, and {forward}`TauCeti.Lie.weightedDiagBilinForm`: the disconnected
+  subgroup $`T^2 \rtimes \mathbb{Z}/2 \subset U(2)` and an
+  {name (full := LieAlgebra.ad)}`ad`-invariant inner product that is not
+  {name (full := TauCeti.Lie.Ad)}`Ad`-invariant.
 
 ## Main results
 
-* `TauCeti.Lie.finite_pmOneSubgroup`, `TauCeti.Lie.mem_pmOneSubgroup_iff`,
-  `TauCeti.Lie.matrixLieAlgebra_pmOneSubgroup`.
-* `TauCeti.Lie.mem_torusSemidirectZ2Subgroup_iff`,
-  `TauCeti.Lie.mem_matrixLieAlgebra_torusSemidirectZ2Subgroup_iff`,
-  `TauCeti.Lie.lieInvariant_weightedDiagBilinForm`,
-  `TauCeti.Lie.not_isInvariantForm_weightedDiagBilinForm`.
+* {forward}`TauCeti.Lie.finite_pmOneSubgroup`, {forward}`TauCeti.Lie.mem_pmOneSubgroup_iff`,
+  {forward}`TauCeti.Lie.matrixLieAlgebra_pmOneSubgroup`.
+* {forward}`TauCeti.Lie.mem_torusSemidirectZ2Subgroup_iff`,
+  {forward}`TauCeti.Lie.mem_matrixLieAlgebra_torusSemidirectZ2Subgroup_iff`,
+  {forward}`TauCeti.Lie.lieInvariant_weightedDiagBilinForm`,
+  {forward}`TauCeti.Lie.not_isInvariantForm_weightedDiagBilinForm`.
 
 ## References
 
-* S.-J. Oh and D. Tataru, *The Yang–Mills heat flow and the caloric gauge*, Astérisque 436 (2022),
+* S.-J. Oh and D. Tataru, _The Yang–Mills heat flow and the caloric gauge_, Astérisque 436 (2022),
   §1.1.
 * S.-J. Oh and D. Tataru, *The hyperbolic Yang–Mills equation for connections in an arbitrary
   topological class*, Comm. Math. Phys. 365 (2019), §1.1 and §6.1, (6.1)–(6.2).
@@ -70,7 +77,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti.Lie
 
-/-! ### Finite group `{±1} ⊂ U(1)` -/
+/-! ### Finite group $`\{\pm 1\} \subset U(1)` -/
 
 section FinitePmOne
 
@@ -85,7 +92,7 @@ private theorem pmOneGen_sq : pmOneGen ^ 2 = 1 :=
 private theorem isOfFinOrder_pmOneGen : IsOfFinOrder pmOneGen :=
   isOfFinOrder_iff_pow_eq_one.mpr ⟨2, by decide, pmOneGen_sq⟩
 
-/-- The finite closed subgroup `{±1} ⊂ U(1)`. -/
+/-- The finite closed subgroup $`\{\pm 1\} \subset U(1)`. -/
 def pmOneSubgroup : ClosedSubgroup (Matrix.unitaryGroup (Fin 1) ℂ) where
   toSubgroup := Subgroup.zpowers pmOneGen
   isClosed' :=
@@ -98,14 +105,15 @@ private theorem coe_pmOneSubgroup :
 private theorem mem_pmOneSubgroup_iff_zpowers {U : Matrix.unitaryGroup (Fin 1) ℂ} :
     U ∈ pmOneSubgroup ↔ U ∈ Subgroup.zpowers pmOneGen := Iff.rfl
 
-/-- `{±1} ⊂ U(1)` is finite. -/
+/-- $`\{\pm 1\} \subset U(1)` is finite. -/
 theorem finite_pmOneSubgroup :
     (pmOneSubgroup : Set (Matrix.unitaryGroup (Fin 1) ℂ)).Finite := by
   have : Finite (Subgroup.zpowers pmOneGen) := isOfFinOrder_pmOneGen.finite_zpowers
   rw [coe_pmOneSubgroup]
   exact Set.toFinite _
 
-/-- Membership in `pmOneSubgroup` characterizes the two-element group `{1, -1} ⊂ U(1)`. -/
+/-- Membership in {name}`pmOneSubgroup` characterizes the two-element group
+$`\{1, -1\} \subset U(1)`. -/
 theorem mem_pmOneSubgroup_iff {U : Matrix.unitaryGroup (Fin 1) ℂ} :
     U ∈ pmOneSubgroup ↔
       (U : Matrix (Fin 1) (Fin 1) ℂ) = 1 ∨ (U : Matrix (Fin 1) (Fin 1) ℂ) = -1 := by
@@ -113,19 +121,19 @@ theorem mem_pmOneSubgroup_iff {U : Matrix.unitaryGroup (Fin 1) ℂ} :
   exact ⟨fun h ↦ h.imp (congrArg Subtype.val) (congrArg Subtype.val),
     fun h ↦ h.imp Subtype.ext Subtype.ext⟩
 
-/-- The Lie algebra of `{±1} ⊂ U(1)` is trivial (`⊥`). -/
+/-- The Lie algebra of $`\{\pm 1\} \subset U(1)` is trivial ($`\bot`). -/
 @[simp]
 theorem matrixLieAlgebra_pmOneSubgroup : pmOneSubgroup.matrixLieAlgebra = ⊥ :=
   ClosedSubgroup.matrixLieAlgebra_eq_bot_of_countable finite_pmOneSubgroup.countable
 
 end FinitePmOne
 
-/-! ### Disconnected counterexample `T² ⋊ ℤ/2 ⊂ U(2)` -/
+/-! ### Disconnected counterexample $`T^2 \rtimes \mathbb{Z}/2 \subset U(2)` -/
 
 section DisconnectedCounterexample
 
-/-- The disconnected closed subgroup `T² ⋊ ℤ/2 ⊂ U(2)`, realized as the normalizer of the
-diagonal torus `TauCeti.unitaryTorus (Fin 2)` in `U(2)`. -/
+/-- The disconnected closed subgroup $`T^2 \rtimes \mathbb{Z}/2 \subset U(2)`, realized as the
+normalizer of the diagonal torus {lean}`TauCeti.unitaryTorus (Fin 2)` in $`U(2)`. -/
 def torusSemidirectZ2Subgroup : ClosedSubgroup (Matrix.unitaryGroup (Fin 2) ℂ) where
   toSubgroup := Subgroup.normalizer (unitaryTorus (Fin 2) : Set (Matrix.unitaryGroup (Fin 2) ℂ))
   isClosed' := Subgroup.isClosed_normalizer (isTorus_unitaryTorus (n := Fin 2)).isClosed
@@ -136,7 +144,7 @@ private theorem mem_torusSemidirectZ2Subgroup_iff_mem_normalizer
       U ∈ Subgroup.normalizer (unitaryTorus (Fin 2) : Set (Matrix.unitaryGroup (Fin 2) ℂ)) :=
   Iff.rfl
 
-/-- Membership in `torusSemidirectZ2Subgroup` means being diagonal or anti-diagonal. -/
+/-- Membership in {name}`torusSemidirectZ2Subgroup` means being diagonal or anti-diagonal. -/
 theorem mem_torusSemidirectZ2Subgroup_iff {U : Matrix.unitaryGroup (Fin 2) ℂ} :
     U ∈ torusSemidirectZ2Subgroup ↔
       ((U : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = 0 ∧ (U : Matrix (Fin 2) (Fin 2) ℂ) 1 0 = 0) ∨
@@ -193,7 +201,8 @@ private theorem isOpen_unitaryTorus_subgroupOf_normalizer :
   exact hT.isOpen_subgroupOf_normalizer (Unitary.model (Matrix (Fin 2) (Fin 2) ℂ))
 end
 
-/-- An exponential line staying in `torusSemidirectZ2Subgroup` remains in the diagonal torus. -/
+/-- An exponential line staying in {name}`torusSemidirectZ2Subgroup` remains in the diagonal torus.
+-/
 private theorem exp_smul_diag_of_mem_torusSemidirectZ2Subgroup
     {X : Matrix (Fin 2) (Fin 2) ℂ} (hX : X ∈ torusSemidirectZ2Subgroup.matrixLieAlgebra)
     (t : ℝ) :
@@ -219,8 +228,8 @@ private theorem exp_smul_diag_of_mem_torusSemidirectZ2Subgroup
       NormedSpace.exp (t • X) by simp [γ, f]] at hdiag
   exact ⟨hdiag (by decide), hdiag (by decide)⟩
 
-/-- The Lie algebra of `T² ⋊ ℤ/2 ⊂ U(2)` is the abelian algebra of purely imaginary diagonal
-`2 × 2` matrices. -/
+/-- The Lie algebra of $`T^2 \rtimes \mathbb{Z}/2 \subset U(2)` is the abelian algebra of purely
+imaginary diagonal $`2 \times 2` matrices. -/
 theorem mem_matrixLieAlgebra_torusSemidirectZ2Subgroup_iff (X : Matrix (Fin 2) (Fin 2) ℂ) :
     X ∈ torusSemidirectZ2Subgroup.matrixLieAlgebra ↔
       X 0 1 = 0 ∧ X 1 0 = 0 ∧ (X 0 0).re = 0 ∧ (X 1 1).re = 0 := by
@@ -253,41 +262,45 @@ theorem mem_matrixLieAlgebra_torusSemidirectZ2Subgroup_iff (X : Matrix (Fin 2) (
       mem_torusSemidirectZ2Subgroup_iff.mpr (Or.inl ?_), rfl⟩
     dsimp only; rw [hdiag, Matrix.exp_diagonal]; simp
 
-/-- First diagonal basis element `e₁ = diag(i, 0)` of the Lie algebra of `T² ⋊ ℤ/2`. -/
+/-- First diagonal basis element $`e_1 = \operatorname{diag}(i, 0)` of the Lie algebra of
+$`T^2 \rtimes \mathbb{Z}/2`. -/
 def torusE₁ : torusSemidirectZ2Subgroup.matrixLieAlgebra :=
   ⟨!![Complex.I, 0; 0, 0], (mem_matrixLieAlgebra_torusSemidirectZ2Subgroup_iff _).2 (by simp)⟩
 
-/-- Second diagonal basis element `e₂ = diag(0, i)` of the Lie algebra of `T² ⋊ ℤ/2`. -/
+/-- Second diagonal basis element $`e_2 = \operatorname{diag}(0, i)` of the Lie algebra of
+$`T^2 \rtimes \mathbb{Z}/2`. -/
 def torusE₂ : torusSemidirectZ2Subgroup.matrixLieAlgebra :=
   ⟨!![0, 0; 0, Complex.I], (mem_matrixLieAlgebra_torusSemidirectZ2Subgroup_iff _).2 (by simp)⟩
 
-/-- The underlying matrix of `torusE₁` is `diag(i, 0)`. -/
+/-- The underlying matrix of {name}`torusE₁` is $`\operatorname{diag}(i, 0)`. -/
 @[simp] theorem coe_torusE₁ :
     (torusE₁ : Matrix (Fin 2) (Fin 2) ℂ) = !![Complex.I, 0; 0, 0] := (rfl)
 
-/-- The underlying matrix of `torusE₂` is `diag(0, i)`. -/
+/-- The underlying matrix of {name}`torusE₂` is $`\operatorname{diag}(0, i)`. -/
 @[simp] theorem coe_torusE₂ :
     (torusE₂ : Matrix (Fin 2) (Fin 2) ℂ) = !![0, 0; 0, Complex.I] := (rfl)
 
-/-- The imaginary-diagonal coordinate map on `torusSemidirectZ2Subgroup.matrixLieAlgebra`. -/
+/-- The imaginary-diagonal coordinate map on {lean}`torusSemidirectZ2Subgroup.matrixLieAlgebra`. -/
 private def torusDiagIm : torusSemidirectZ2Subgroup.matrixLieAlgebra →ₗ[ℝ] (Fin 2 → ℝ) :=
   LinearMap.pi fun i ↦ Complex.imLm.comp
     ((Matrix.entryLinearMap ℝ ℂ i i).comp
       torusSemidirectZ2Subgroup.matrixLieAlgebra.incl.toLinearMap)
 
-/-- The weighted quadratic form `v ↦ v₀² + 2 v₁²` on `torusSemidirectZ2Subgroup.matrixLieAlgebra`.
+/-- The weighted quadratic form $`v \mapsto v_0^2 + 2 v_1^2` on
+{lean}`torusSemidirectZ2Subgroup.matrixLieAlgebra`.
 -/
 private def weightedDiagQuad :
     QuadraticForm ℝ torusSemidirectZ2Subgroup.matrixLieAlgebra :=
   (QuadraticMap.weightedSumSquares ℝ ![(1 : ℝ), 2]).comp torusDiagIm
 
-/-- The weighted inner product on the abelian Lie algebra of `T² ⋊ ℤ/2` with
-`⟨e₁, e₁⟩ = 1`, `⟨e₂, e₂⟩ = 2`, and `⟨e₁, e₂⟩ = 0`. -/
+/-- The weighted inner product on the abelian Lie algebra of $`T^2 \rtimes \mathbb{Z}/2` with
+$`\langle e_1, e_1\rangle = 1`, $`\langle e_2, e_2\rangle = 2`, and $`\langle e_1, e_2\rangle = 0`.
+-/
 def weightedDiagBilinForm :
     LinearMap.BilinForm ℝ torusSemidirectZ2Subgroup.matrixLieAlgebra :=
   QuadraticMap.associated weightedDiagQuad
 
-/-- Evaluation formula for `weightedDiagBilinForm`. -/
+/-- Evaluation formula for {name}`weightedDiagBilinForm`. -/
 @[simp]
 theorem weightedDiagBilinForm_apply (X Y : torusSemidirectZ2Subgroup.matrixLieAlgebra) :
     weightedDiagBilinForm X Y =
@@ -301,12 +314,13 @@ theorem weightedDiagBilinForm_apply (X Y : torusSemidirectZ2Subgroup.matrixLieAl
     Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
   ring
 
-/-- `weightedDiagBilinForm` is symmetric. -/
+/-- {name}`weightedDiagBilinForm` is symmetric. -/
 theorem isSymm_weightedDiagBilinForm : weightedDiagBilinForm.IsSymm := by
   rw [weightedDiagBilinForm, LinearMap.BilinForm.isSymm_iff]
   exact QuadraticForm.associated_isSymm ℝ weightedDiagQuad
 
-/-- `weightedDiagBilinForm` is positive definite on `torusSemidirectZ2Subgroup.matrixLieAlgebra`. -/
+/-- {name}`weightedDiagBilinForm` is positive definite on
+{lean}`torusSemidirectZ2Subgroup.matrixLieAlgebra`. -/
 theorem posDef_weightedDiagBilinForm : weightedDiagBilinForm.toQuadraticMap.PosDef := by
   have hdiagIm : Function.Injective torusDiagIm := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -322,17 +336,18 @@ theorem posDef_weightedDiagBilinForm : weightedDiagBilinForm.toQuadraticMap.PosD
     (QuadraticMap.posDef_weightedSumSquares_iff _).mpr fun i ↦ by fin_cases i <;> norm_num
   exact hws.comp torusDiagIm hdiagIm
 
-/-- Normalization of `e₁` under `weightedDiagBilinForm`: `⟨e₁, e₁⟩ = 1`. -/
+/-- Normalization of $`e_1` under {name}`weightedDiagBilinForm`: $`\langle e_1, e_1\rangle = 1`. -/
 theorem weightedDiagBilinForm_torusE₁_torusE₁ : weightedDiagBilinForm torusE₁ torusE₁ = 1 := by simp
 
-/-- Normalization of `e₂` under `weightedDiagBilinForm`: `⟨e₂, e₂⟩ = 2`. -/
+/-- Normalization of $`e_2` under {name}`weightedDiagBilinForm`: $`\langle e_2, e_2\rangle = 2`. -/
 theorem weightedDiagBilinForm_torusE₂_torusE₂ : weightedDiagBilinForm torusE₂ torusE₂ = 2 := by simp
 
-/-- Orthogonality of `e₁` and `e₂` under `weightedDiagBilinForm`: `⟨e₁, e₂⟩ = 0`. -/
+/-- Orthogonality of $`e_1` and $`e_2` under {name}`weightedDiagBilinForm`:
+$`\langle e_1, e_2\rangle = 0`. -/
 theorem weightedDiagBilinForm_torusE₁_torusE₂ : weightedDiagBilinForm torusE₁ torusE₂ = 0 := by simp
 
-/-- `weightedDiagBilinForm` is infinitesimally `ad`-invariant because the Lie algebra of
-`T² ⋊ ℤ/2` is abelian. -/
+/-- {name}`weightedDiagBilinForm` is infinitesimally {name (full := LieAlgebra.ad)}`ad`-invariant
+because the Lie algebra of $`T^2 \rtimes \mathbb{Z}/2` is abelian. -/
 theorem lieInvariant_weightedDiagBilinForm :
     weightedDiagBilinForm.lieInvariant torusSemidirectZ2Subgroup.matrixLieAlgebra := by
   have isDiag_of_mem (A : torusSemidirectZ2Subgroup.matrixLieAlgebra) :
@@ -346,8 +361,11 @@ theorem lieInvariant_weightedDiagBilinForm :
     exact TauCeti.lie_eq_zero_of_isDiag (isDiag_of_mem A) (isDiag_of_mem B)
   simp [hlie]
 
-/-- Conjugation by the swap matrix `!![0, 1; 1, 0] ∈ T² ⋊ ℤ/2` exchanges `e₁` and `e₂`, so
-`weightedDiagBilinForm` is **not** `Ad(T² ⋊ ℤ/2)`-invariant even though it is `ad`-invariant. -/
+/-- Conjugation by the swap matrix
+$`\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \in T^2 \rtimes \mathbb{Z}/2` exchanges $`e_1` and
+$`e_2`, so {name}`weightedDiagBilinForm` is *not*
+$`\operatorname{Ad}(T^2 \rtimes \mathbb{Z}/2)`-invariant even though it is
+{name (full := LieAlgebra.ad)}`ad`-invariant. -/
 theorem not_isInvariantForm_weightedDiagBilinForm :
     ¬ TauCeti.Representation.IsInvariantForm torusSemidirectZ2Subgroup.matrixAdjointRepresentation
       weightedDiagBilinForm := by

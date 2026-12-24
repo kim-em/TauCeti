@@ -16,75 +16,84 @@ import TauCeti.Geometry.Lie.Adjoint.Exponential.Formula
 import TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane
 import TauCeti.Geometry.Lie.Subgroup.Weyl.Faithful
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-one representatives of root reflections
 
-Let `G` be a finite-dimensional real Lie group with Lie algebra `𝔤` of left-invariant derivations,
-let `t ⊆ 𝔤` be a subspace and `α ∈ t*`. A **root pair** of `t` is a pair `x, y ∈ 𝔤` that every
-`H ∈ t` rotates by the angle `α(H)`,
+Let $`G` be a finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}` of left-invariant
+derivations, let $`t \subseteq \mathfrak{g}` be a subspace and $`\alpha \in t^*`. A *root pair* of
+$`t` is a pair $`x, y \in \mathfrak{g}` that every $`H \in t` rotates by the angle $`\alpha(H)`,
 
-`⁅H, x⁆ = α(H) y`,  `⁅H, y⁆ = -α(H) x`;
+$`[H, x] = \alpha(H) y`,  $`[H, y] = -\alpha(H) x`;
 
-it is **normalized** when its bracket `Z = ⁅x, y⁆` lies in `t` with `α(Z) = 1`. For a positive
-definite invariant form, `x, y, Z` then span a copy of `so(3) ≅ 𝔰𝔲(2)`
-(`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`). The results below use only
-the first equation and the normalization. They give `⁅x, H⁆ = -α(H) y` for `H ∈ t` and
-`⁅x, Z⁆ = -y`, so `ad x` kills the hyperplane `ker α` of `t` and rotates the plane spanned by `Z`
-and `y`. By the adjoint-exponential formula `Ad (exp X) = exp (ad X)`, the one-parameter subgroup
-of `x` acts on `t` by
+it is *normalized* when its bracket $`Z = [x, y]` lies in $`t` with $`\alpha(Z) = 1`. For a positive
+definite invariant form, $`x, y, Z` then span a copy of $`\mathfrak{so}(3) \cong \mathfrak{su}(2)`
+({name}`LinearMap.BilinForm.exists_injective_lieHom_soThree_of_lie_eq_smul`). The results below use
+only the first equation and the normalization. They give $`[x, H] = -\alpha(H) y` for $`H \in t` and
+$`[x, Z] = -y`, so $`\operatorname{ad}(x)` kills the hyperplane $`\ker \alpha` of $`t` and rotates
+the plane spanned by $`Z` and $`y`. By the adjoint-exponential formula
+$`\operatorname{Ad}(\exp(X)) = \exp(\operatorname{ad}(X))`, the one-parameter subgroup of $`x` acts
+on $`t` by
 
-`Ad (exp (θ x)) H = H - α(H) ((1 - cos θ) Z + sin θ y)`
+$`\operatorname{Ad}(\exp(\theta x)) H = H - \alpha(H) ((1 - \cos \theta) Z + \sin \theta \, y)`
 
-(`TauCeti.Lie.Ad_lieExp_smul_apply_of_lie_eq_smul`). At `θ = π` this is the **root reflection**
+({forward}`TauCeti.Lie.Ad_lieExp_smul_apply_of_lie_eq_smul`). At $`\theta = \pi` this is the *root
+reflection*
 
-`Ad (exp (π x)) H = H - α(H) α^∨`,  `α^∨ = 2 Z`,
+$`\operatorname{Ad}(\exp(\pi x)) H = H - \alpha(H) \alpha^\vee`,  $`\alpha^\vee = 2 Z`,
 
-which fixes `ker α` and sends the coroot `α^∨` (with `α(α^∨) = 2`) to its negative
-(`TauCeti.Lie.Ad_lieExp_pi_smul_apply_of_lie_eq_smul`). So `n_α = exp (π x)` is a group element
-realizing the reflection of the root `α`:
+which fixes $`\ker \alpha` and sends the coroot $`\alpha^\vee` (with $`\alpha(\alpha^\vee) = 2`) to
+its negative ({forward}`TauCeti.Lie.Ad_lieExp_pi_smul_apply_of_lie_eq_smul`). So
+$`n_{\alpha} = \exp(\pi(x))` is a group element realizing the reflection of the root $`\alpha`:
 
-* when `t` is the Lie algebra of a closed connected subgroup `T`, such as a torus, `n_α`
-  normalizes `T` (`TauCeti.Lie.lieExp_pi_smul_mem_normalizer_of_lie_eq_smul`), since an element
-  normalizes such a subgroup once its adjoint action maps the Lie algebra into itself;
-* for every `X ∈ t` with `α(X) = 0`, `ad x` kills `X`, so the whole one-parameter subgroup of `x`,
-  and with it `n_α`, lies in the identity component `Z_G(X)⁰` of the adjoint stabilizer of `X`
-  (`TauCeti.Lie.lieExp_smul_mem_connectedComponentIn_stabilizer_continuousAdjointRepresentation`).
+* when $`t` is the Lie algebra of a closed connected subgroup $`T`, such as a torus, $`n_{\alpha}`
+  normalizes $`T` ({forward}`TauCeti.Lie.lieExp_pi_smul_mem_normalizer_of_lie_eq_smul`), since an
+  element normalizes such a subgroup once its adjoint action maps the Lie algebra into itself;
+* for every $`X \in t` with $`\alpha(X) = 0`, $`\operatorname{ad}(x)` kills $`X`, so the whole
+  one-parameter subgroup of $`x`, and with it $`n_{\alpha}`, lies in the identity component
+  $`Z_G(X)^0` of the adjoint stabilizer of $`X`
+  ({name}`TauCeti.Lie.lieExp_smul_mem_connectedComponentIn_stabilizer_continuousAdjointRepresentation`).
 
-For a maximal torus `T` of a compact Lie group and a symmetric positive definite invariant form `B`
-on `𝔤`, every nonzero real root plane of `T` (`TauCeti.IsRootPlane`) with nonzero root `α` contains
-a normalized root pair, a rescaling of `v, J v` for any `v ≠ 0` in the plane
-(`TauCeti.IsRootPlane.exists_injective_lieHom_soThree`). Hence every real root `α` of `T` has a
-representative `n_α` in the normalizer `N(T)` whose class in the Weyl group `N(T) / T` acts on `𝔱`
-as the `B`-orthogonal reflection in `ker α`, that is, as `Module.reflection` along the coroot
-`α^∨ ∈ 𝔱`, the element with `α(α^∨) = 2` that is `B`-orthogonal to `ker α`; and `n_α` lies in
-`Z_G(X)⁰` whenever `α(X) = 0`
-(`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`). When `G` is also
-connected, the Weyl group acts faithfully on `𝔱`, so the reflection is a single element of the
-Weyl group (`TauCeti.Lie.IsMaximalTorus.existsUnique_weylAdjointRepresentation_eq_reflection`).
-No integration of `𝔰𝔲(2)` to a homomorphism `SU(2) → G` is needed for this: `n_α` is an
-exponential.
+For a maximal torus $`T` of a compact Lie group and a symmetric positive definite invariant form
+$`B` on $`\mathfrak{g}`, every nonzero real root plane of $`T` ({name}`TauCeti.IsRootPlane`) with
+nonzero root $`\alpha` contains a normalized root pair, a rescaling of $`v, J v` for any $`v \ne 0`
+in the plane ({name}`TauCeti.IsRootPlane.exists_injective_lieHom_soThree`). Hence every real root
+$`\alpha` of $`T` has a representative $`n_{\alpha}` in the normalizer $`N(T)` whose class in the
+Weyl group $`N(T) / T` acts on $`\mathfrak{t}` as the $`B`-orthogonal reflection in $`\ker \alpha`,
+that is, as {name}`Module.reflection` along the coroot $`\alpha^\vee \in \mathfrak{t}`, the element
+with $`\alpha(\alpha^\vee) = 2` that is $`B`-orthogonal to $`\ker \alpha`; and $`n_{\alpha}` lies in
+$`Z_G(X)^0` whenever $`\alpha(X) = 0`
+({forward}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`). When $`G` is
+also connected, the Weyl group acts faithfully on $`\mathfrak{t}`, so the reflection is a single
+element of the Weyl group
+({forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_weylAdjointRepresentation_eq_reflection`). No
+integration of $`\mathfrak{su}(2)` to a homomorphism $`\operatorname{SU}(2) \to G` is needed for
+this: $`n_{\alpha}` is an exponential.
 
 ## Main results
 
-* `TauCeti.Lie.Ad_lieExp_smul_apply_of_lie_eq_smul`: the one-parameter subgroup of a normalized
-  root pair acts on `t` by a rotation in the plane of `Z` and `y`.
-* `TauCeti.Lie.Ad_lieExp_pi_smul_apply_of_lie_eq_smul`: `exp (π x)` acts on `t` by the root
-  reflection `H ↦ H - α(H) (2 Z)`.
-* `TauCeti.Lie.lieExp_pi_smul_mem_normalizer_of_lie_eq_smul`: `exp (π x)` normalizes a closed
-  connected subgroup with Lie algebra `t`.
-* `TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`: every real root
-  of a maximal torus of a compact Lie group has a representative in the normalizer acting on `𝔱`
-  by the orthogonal reflection in the root, lying in `Z_G(X)⁰` whenever `α(X) = 0`.
-* `TauCeti.Lie.IsMaximalTorus.existsUnique_weylAdjointRepresentation_eq_reflection`: for a
+* {forward}`TauCeti.Lie.Ad_lieExp_smul_apply_of_lie_eq_smul`: the one-parameter subgroup of a
+  normalized root pair acts on $`t` by a rotation in the plane of $`Z` and $`y`.
+* {forward}`TauCeti.Lie.Ad_lieExp_pi_smul_apply_of_lie_eq_smul`: $`\exp(\pi(x))` acts on $`t` by the
+  root reflection $`H \mapsto H - \alpha(H) (2 Z)`.
+* {forward}`TauCeti.Lie.lieExp_pi_smul_mem_normalizer_of_lie_eq_smul`: $`\exp(\pi(x))` normalizes a
+  closed connected subgroup with Lie algebra $`t`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection`: every real
+  root of a maximal torus of a compact Lie group has a representative in the normalizer acting on
+  $`\mathfrak{t}` by the orthogonal reflection in the root, lying in $`Z_G(X)^0` whenever
+  $`\alpha(X) = 0`.
+* {forward}`TauCeti.Lie.IsMaximalTorus.existsUnique_weylAdjointRepresentation_eq_reflection`: for a
   compact connected Lie group, exactly one element of the Weyl group acts by this reflection.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 2 and Chapter V, § 2 (the subgroups of rank one
   and the reflections of the Weyl group).
-* E. Meinrenken, *Lie groups and Lie algebras*, lecture notes, Proposition 12.5 (the Weyl group
+* E. Meinrenken, _Lie groups and Lie algebras_, lecture notes, Proposition 12.5 (the Weyl group
   contains the root reflections).
 -/
 
@@ -113,9 +122,10 @@ section RootPair
 variable {t : Submodule ℝ (LeftInvariantDerivation I G)} {α : Dual ℝ t}
   {x y : LeftInvariantDerivation I G}
 
-/-- **The one-parameter subgroup of a normalized root pair rotates `t`.** Let `⁅X, x⁆ = α(X) y`
-for every `X ∈ t`, and let `Z = ⁅x, y⁆` lie in `t` with `α(Z) = 1`. Then `exp (θ x)` fixes `ker α`
-and acts on `t` by `Ad (exp (θ x)) X = X - α(X) ((1 - cos θ) Z + sin θ y)`. -/
+/-- *The one-parameter subgroup of a normalized root pair rotates {lean}`t`.* Let
+$`[X, x] = \alpha(X) y` for every $`X \in t`, and let $`Z = [x, y]` lie in {lean}`t` with
+$`\alpha(Z) = 1`. Then $`\exp(\theta(x))` fixes $`\ker \alpha` and acts on {lean}`t` by
+$`\operatorname{Ad}(\exp(\theta x)) X = X - \alpha(X) ((1 - \cos \theta) Z + \sin \theta \, y)`. -/
 theorem Ad_lieExp_smul_apply_of_lie_eq_smul
     (hx : ∀ X : t, ⁅(X : LeftInvariantDerivation I G), x⁆ = α X • y)
     (hxy : ⁅x, y⁆ ∈ t)
@@ -148,10 +158,10 @@ theorem Ad_lieExp_smul_apply_of_lie_eq_smul
   rw [hdecomp, map_add, map_smul, hX₀, hZ]
   module
 
-/-- **`exp (π x)` acts on `t` by the root reflection.** Let `⁅X, x⁆ = α(X) y` for every `X ∈ t`,
-and let `⁅x, y⁆` lie in `t` with `α(⁅x, y⁆) = 1`. Then `exp (π x)` acts on `t` by
-`X ↦ X - α(X) α^∨`, the reflection fixing `ker α` along the coroot `α^∨ = 2 ⁅x, y⁆`, for which
-`α(α^∨) = 2`. -/
+/-- *$`\exp(\pi(x))` acts on {lean}`t` by the root reflection.* Let $`[X, x] = \alpha(X) y` for
+every $`X \in t`, and let {lean}`⁅x, y⁆` lie in {lean}`t` with {lean}`α ⟨⁅x, y⁆, hxy⟩ = 1`. Then
+$`\exp(\pi(x))` acts on {lean}`t` by $`X \mapsto X - \alpha(X) \alpha^\vee`, the reflection fixing
+$`\ker \alpha` along the coroot $`\alpha^\vee = 2 [x, y]`, for which $`\alpha(\alpha^\vee) = 2`. -/
 theorem Ad_lieExp_pi_smul_apply_of_lie_eq_smul
     (hx : ∀ X : t, ⁅(X : LeftInvariantDerivation I G), x⁆ = α X • y)
     (hxy : ⁅x, y⁆ ∈ t)
@@ -161,9 +171,10 @@ theorem Ad_lieExp_pi_smul_apply_of_lie_eq_smul
   rw [Ad_lieExp_smul_apply_of_lie_eq_smul hx hxy hα, cos_pi, sin_pi]
   module
 
-/-- **`exp (π x)` normalizes `T`.** Let `T` be a closed preconnected subgroup, such as a torus,
-with Lie algebra `𝔱`. If `⁅X, x⁆ = α(X) y` for every `X ∈ 𝔱`, and `⁅x, y⁆` lies in `𝔱`
-with `α(⁅x, y⁆) = 1`, then `exp (π x)` lies in the normalizer of `T`. -/
+/-- *$`\exp(\pi(x))` normalizes {lean}`T`.* Let {lean}`T` be a closed preconnected subgroup, such as
+a torus, with Lie algebra $`\mathfrak{t}`. If $`[X, x] = \alpha(X) y` for every
+$`X \in \mathfrak{t}`, and {lean}`⁅x, y⁆` lies in $`\mathfrak{t}` with {lean}`α ⟨⁅x, y⁆, hxy⟩ = 1`,
+then $`\exp(\pi(x))` lies in the normalizer of {lean}`T`. -/
 theorem lieExp_pi_smul_mem_normalizer_of_lie_eq_smul {T : Subgroup G}
     (hT : IsClosed (T : Set G)) (hconn : IsPreconnected (T : Set G))
     {α : Dual ℝ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule}
@@ -187,7 +198,8 @@ section MaximalTorus
 variable [CompactSpace G]
 
 /-- A nonzero root plane of a maximal torus with nonzero root contains a normalized root pair: the
-images `x, y` of `ê₀, ê₁` under its rank-one homomorphism `so(3) → 𝔤`. -/
+images $`x, y` of $`\hat{e}_0, \hat{e}_1` under its rank-one homomorphism $`so(3) \to \mathfrak{g}`.
+-/
 private theorem IsMaximalTorus.exists_lie_eq_smul_of_isRootPlane {T : Subgroup G}
     (hT : IsMaximalTorus T) {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)}
     (hBs : B.IsSymm) (hBp : B.toQuadraticMap.PosDef)
@@ -210,13 +222,15 @@ private theorem IsMaximalTorus.exists_lie_eq_smul_of_isRootPlane {T : Subgroup G
   refine ⟨_, _, fun X ↦ ?_, hxy ▸ hf₂, (congrArg α (Subtype.ext hxy)).trans hα₁⟩
   rw [hf₀, hf₁, lie_smul, h.lie_apply, smul_comm]
 
-/-- **Every real root of a maximal torus has a rank-one representative of its reflection.** Let
-`T` be a maximal torus of a compact Lie group with Lie algebra `𝔱`, let `B` be a symmetric
-positive definite invariant form on `𝔤`, and let `V` be a nonzero real root plane of `𝔱` with
-nonzero root `α`. Then there are a coroot `α^∨ ∈ 𝔱`, the unique element with `α(α^∨) = 2` that is
-`B`-orthogonal to `ker α`, and an element `n` of the normalizer of `T` whose class in the Weyl
-group `N(T) / T` acts on `𝔱` by the reflection `X ↦ X - α(X) α^∨`; moreover `n` lies in the
-identity component of the adjoint stabilizer `Z_G(X)` of every `X ∈ 𝔱` with `α(X) = 0`. -/
+/-- *Every real root of a maximal torus has a rank-one representative of its reflection.* Let
+{lean}`T` be a maximal torus of a compact Lie group with Lie algebra $`\mathfrak{t}`, let {lean}`B`
+be a symmetric positive definite invariant form on $`\mathfrak{g}`, and let {lean}`V` be a nonzero
+real root plane of $`\mathfrak{t}` with nonzero root {lean}`α`. Then there are a coroot
+$`\alpha^\vee \in \mathfrak{t}`, the unique element with $`\alpha(\alpha^\vee) = 2` that is
+{lean}`B`-orthogonal to $`\ker \alpha`, and an element $`n` of the normalizer of {lean}`T` whose
+class in the Weyl group $`N(T) / T` acts on $`\mathfrak{t}` by the reflection
+$`X \mapsto X - \alpha(X) \alpha^\vee`; moreover $`n` lies in the identity component of the adjoint
+stabilizer $`Z_G(X)` of every $`X \in \mathfrak{t}` with $`\alpha(X) = 0`. -/
 theorem IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection {T : Subgroup G}
     [IsMulCommutative T] (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)} (hBs : B.IsSymm)
@@ -258,11 +272,13 @@ theorem IsMaximalTorus.exists_weylAdjointRepresentation_eq_reflection {T : Subgr
     exact lieExp_smul_mem_connectedComponentIn_stabilizer_continuousAdjointRepresentation (I := I)
       (by rw [← lie_skew, hx X, hX, zero_smul, neg_zero]) π
 
-/-- **The reflection of a real root is a well-defined element of the Weyl group.** Let `T` be a
-maximal torus of a compact connected Lie group, `B` a symmetric positive definite invariant form
-on `𝔤`, and `V` a nonzero real root plane of `𝔱` with nonzero root `α`. Then exactly one element
-of the Weyl group `N(T) / T` acts on `𝔱` by the reflection `X ↦ X - α(X) α^∨` along the coroot
-`α^∨`, the element of `𝔱` with `α(α^∨) = 2` that is `B`-orthogonal to `ker α`. -/
+/-- *The reflection of a real root is a well-defined element of the Weyl group.* Let {lean}`T` be a
+maximal torus of a compact connected Lie group, {lean}`B` a symmetric positive definite invariant
+form on $`\mathfrak{g}`, and {lean}`V` a nonzero real root plane of $`\mathfrak{t}` with nonzero
+root {lean}`α`. Then exactly one element of the Weyl group $`N(T) / T` acts on $`\mathfrak{t}` by
+the reflection $`X \mapsto X - \alpha(X) \alpha^\vee` along the coroot $`\alpha^\vee`, the element
+of $`\mathfrak{t}` with $`\alpha(\alpha^\vee) = 2` that is {lean}`B`-orthogonal to $`\ker \alpha`.
+-/
 theorem IsMaximalTorus.existsUnique_weylAdjointRepresentation_eq_reflection [ConnectedSpace G]
     {T : Subgroup G} [IsMulCommutative T] (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (LeftInvariantDerivation I G)} (hBs : B.IsSymm)

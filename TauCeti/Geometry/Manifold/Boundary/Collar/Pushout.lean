@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Boundary.Pushout
 public import TauCeti.Topology.Order.Interval.Basic
 import TauCeti.Topology.ContinuousMap.Glue.ClosedEmbeddings
 import TauCeti.Topology.Category.TopCat.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collars of a seam in a pushout
@@ -19,21 +22,21 @@ of the seam. Positive normal coordinates come from the left piece and negative c
 the right piece. At depth zero the formulas coincide by the pushout square. Distinct boundary
 types are compared by reparametrizing one collar along the prescribed seam homeomorphism.
 
-* `TauCeti.IsCollar.glueHomeomorph` identifies the signed cylinder with an open subset of
+* {forward}`TauCeti.IsCollar.glueHomeomorph` identifies the signed cylinder with an open subset of
   the pushout of two collared attaching maps.
-* `TauCeti.SmoothCollar.glueHomeomorph` does this for the boundary pushout
-  (`TauCeti.BoundaryPushout`) of two bordered manifolds with given smooth collars, glued along a
-  homeomorphism of their boundaries.
-* `TauCeti.IsCollar.glue_flip_apply_prodMap_homeomorphNegIoo`: swapping the two pieces of the
-  pushout reverses the sign of the depth coordinate.
+* {forward}`TauCeti.SmoothCollar.glueHomeomorph` does this for the boundary pushout
+  ({name}`TauCeti.BoundaryPushout`) of two bordered manifolds with given smooth collars, glued along
+  a homeomorphism of their boundaries.
+* {forward}`TauCeti.IsCollar.glue_flip_apply_prodMap_homeomorphNegIoo`: swapping the two pieces of
+  the pushout reverses the sign of the depth coordinate.
 
 The signed cylinder is the collar neighbourhood of the seam used in the textbook construction of
 the smooth structure on two manifolds glued along their boundaries.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, Springer GTM 218, 2nd ed. (2013), Theorem 9.29.
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, Theorem 2.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, Springer GTM 218, 2nd ed. (2013), Theorem 9.29.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, Theorem 2.1.
 -/
 
 public noncomputable section
@@ -319,7 +322,7 @@ variable {n : ℕ} {a b : ℕ∞ω} {M N : Type u} [TopologicalSpace M] [Topolog
 variable (c : SmoothCollar n a M) (d : SmoothCollar n b N)
   (e : ((𝓡∂ (n + 1)).boundary M) ≃ₜ ((𝓡∂ (n + 1)).boundary N))
 
-/-- The first smooth collar, with depth read in the real interval `[0, 1)`, is a topological
+/-- The first smooth collar, with depth read in the real interval $`[0, 1)`, is a topological
 collar of the first attaching map. -/
 theorem isCollar_seamInl :
     IsCollar (seamInl (n := n) M) (c ∘ Prod.map id (homeomorphNormalIioOpens 1).symm) := by
@@ -327,7 +330,7 @@ theorem isCollar_seamInl :
   exact c.isCollar
 
 /-- The second smooth collar, reparametrized along the seam homeomorphism and with depth read in
-the real interval `[0, 1)`, is a topological collar of the second attaching map. -/
+the real interval $`[0, 1)`, is a topological collar of the second attaching map. -/
 theorem isCollar_seamInr :
     IsCollar (seamInr e) (d ∘ Prod.map e (homeomorphNormalIioOpens 1).symm) := by
   rw [coe_seamInr]
@@ -399,13 +402,13 @@ over the boundary point identified by the seam homeomorphism. -/
   refine (glueHomeomorph c d e).symm_apply_eq.2 (Subtype.ext ?_)
   rw [coe_glueHomeomorph_signedInr, Homeomorph.apply_symm_apply, Homeomorph.symm_apply_apply]
 
-/-- Every seam point of the first piece lies in the open collar neighbourhood `opensGlue`. -/
+/-- Every seam point of the first piece lies in the open collar neighbourhood {name}`opensGlue`. -/
 theorem inl_boundary_mem_opensGlue (x : (𝓡∂ (n + 1)).boundary M) :
     pushout.inl (seamInl M) (seamInr e) (x : M) ∈ opensGlue c d e := by
   rw [← c.apply_zero x]
   exact inl_apply_mem_opensGlue c d e _
 
-/-- Every seam point of the second piece lies in the open collar neighbourhood `opensGlue`. -/
+/-- Every seam point of the second piece lies in the open collar neighbourhood {name}`opensGlue`. -/
 theorem inr_boundary_mem_opensGlue (y : (𝓡∂ (n + 1)).boundary N) :
     pushout.inr (seamInl M) (seamInr e) (y : N) ∈ opensGlue c d e := by
   rw [← d.apply_zero y]

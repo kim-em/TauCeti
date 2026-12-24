@@ -7,23 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A global collar for the Euclidean half-space
 
 The standard half-space has an explicit collar of its boundary: split off the zeroth coordinate
-and restrict the inward normal to the half-open interval `[0, 1)`.  This model collar supplies the
+and restrict the inward normal to the half-open interval $`[0, 1)`.  This model collar supplies the
 standard-coordinate input for local-to-global collar constructions on manifolds with boundary.
 
-The construction reuses Tau Ceti's `EuclideanHalfSpace.homeomorphNormalIio` to identify `[0, 1)`
-with the initial segment of the one-dimensional half-space, and
-`EuclideanHalfSpace.collarDiffeomorph` for the product identification.
+The construction reuses Tau Ceti's
+{name (full := TauCeti.EuclideanHalfSpace.homeomorphNormalIio)}`EuclideanHalfSpace.homeomorphNormalIio`
+to identify $`[0, 1)` with the initial segment of the one-dimensional half-space, and
+{name (full := TauCeti.EuclideanHalfSpace.collarDiffeomorph)}`EuclideanHalfSpace.collarDiffeomorph`
+for the product identification.
 
 ## Main results
 
-* `EuclideanHalfSpace.isCollar_boundaryParam`: the standard boundary parametrization admits the
-  explicit collar obtained from the product half-space diffeomorphism.
-* `EuclideanHalfSpace.isCollared_boundaryParam`: the corresponding existential statement.
+* {forward (full := TauCeti.EuclideanHalfSpace.isCollar_boundaryParam)}`EuclideanHalfSpace.isCollar_boundaryParam`:
+  the standard boundary parametrization admits the explicit collar obtained from the product
+  half-space diffeomorphism.
+* {forward (full := TauCeti.EuclideanHalfSpace.isCollared_boundaryParam)}`EuclideanHalfSpace.isCollared_boundaryParam`:
+  the corresponding existential statement.
 -/
 
 public section
@@ -108,7 +115,7 @@ theorem mem_range_boundaryCollar_iff (n : ℕ)
     · simp [t]
     · simp [t]
 
-/-- The explicit map `boundaryCollar n` is a collar of the standard half-space boundary
+/-- The explicit map {lean}`boundaryCollar n` is a collar of the standard half-space boundary
 parametrization. -/
 theorem isCollar_boundaryParam (n : ℕ) :
     IsCollar (EuclideanHalfSpace.boundaryParam n) (boundaryCollar n) := by

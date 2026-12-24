@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Analytic.Submanifold.ContDiff
 public import TauCeti.Geometry.Manifold.AnalyticSubmanifold.Transport
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic maps on submanifolds in manifold charts
 
 An analytic parametrization of a stratum in a manifold and its inverse have different chart
-tests. `TauCeti.AnalyticOnSubmanifoldInto` reads the values of a map in a target chart.
-`TauCeti.ChartwiseAnalyticOn` reads its domain through a source chart. Both use
-`TauCeti.AnalyticOnSubmanifold` for the resulting map in coordinates.
+tests. {forward}`TauCeti.AnalyticOnSubmanifoldInto` reads the values of a map in a target chart.
+{forward}`TauCeti.ChartwiseAnalyticOn` reads its domain through a source chart. Both use
+{name}`TauCeti.AnalyticOnSubmanifold` for the resulting map in coordinates.
 
-On an analytic submanifold both tests are equivalent to Mathlib's `ContMDiffOn` of order
-`ω`. Thus they are independent of the maximal-atlas chart and the linear coordinates, and
-are preserved and reflected by analytic diffeomorphisms. For `ChartwiseAnalyticOn`, the
-comparison with `ContMDiffOn`, maximal-atlas independence and diffeomorphism transport
-assume boundaryless models. These equivalences let one transport the parametrizations of
-open simplices without choosing a manifold structure on each simplex or its image.
+On an analytic submanifold both tests are equivalent to Mathlib's {name}`ContMDiffOn` of order
+$`\omega`. Thus they are independent of the maximal-atlas chart and the linear coordinates, and are
+preserved and reflected by analytic diffeomorphisms. For
+{forward (full := TauCeti.ChartwiseAnalyticOn)}`ChartwiseAnalyticOn`, the comparison with
+{name}`ContMDiffOn`, maximal-atlas independence and diffeomorphism transport assume boundaryless
+models. These equivalences let one transport the parametrizations of open simplices without choosing
+a manifold structure on each simplex or its image.
 
-The comparison uses `contMDiffOn_iff_of_mem_maximalAtlas'` for the target and
-`contMDiffOn_iff_source_of_mem_maximalAtlas` for the source. As in
-`TauCeti.AnalyticOnSubmanifold`, the tests are vacuous on an empty domain. On a nonempty
+The comparison uses {name}`contMDiffOn_iff_of_mem_maximalAtlas'` for the target and
+{name}`contMDiffOn_iff_source_of_mem_maximalAtlas` for the source. As in
+{name}`TauCeti.AnalyticOnSubmanifold`, the tests are vacuous on an empty domain. On a nonempty
 domain they also detect the submanifold condition, with the dimension parameter capped
 at the ambient dimension.
 -/
@@ -97,7 +101,7 @@ theorem analyticOnSubmanifoldInto_iff_of_continuousLinearEquiv
     AnalyticOnSubmanifoldInto I e d f S ↔ AnalyticOnSubmanifoldInto I e' d f S :=
   ⟨fun hf ↦ hf.of_continuousLinearEquiv e', fun hf ↦ hf.of_continuousLinearEquiv e⟩
 
-/-- When the image lies in one target chart, the chart test separates into `C^ω` regularity
+/-- When the image lies in one target chart, the chart test separates into $`C^{\omega}` regularity
 of the map and the submanifold condition on the domain. -/
 theorem analyticOnSubmanifold_comp_extend_iff (hφ : φ ∈ maximalAtlas I ω M)
     (hm : MapsTo f S φ.source) :
@@ -142,7 +146,7 @@ theorem analyticOnSubmanifoldInto_iff_contMDiffOn :
     exact exists_analyticOnSubmanifold_comp_extend hc (hs ⟨x, hx⟩) hx
       (chart_mem_maximalAtlas _) (mem_chart_source H _)
 
-/-- On a given analytic submanifold, the target chart test is equivalent to being `C^ω`
+/-- On a given analytic submanifold, the target chart test is equivalent to being $`C^{\omega}`
 within the domain. -/
 theorem IsAnalyticSubmanifold.analyticOnSubmanifoldInto_iff_contMDiffOn
     (hs : IsAnalyticSubmanifold d S) :
@@ -150,7 +154,7 @@ theorem IsAnalyticSubmanifold.analyticOnSubmanifoldInto_iff_contMDiffOn
   rw [TauCeti.analyticOnSubmanifoldInto_iff_contMDiffOn, min_eq_left hs.le]
   exact and_iff_left (fun _ ↦ hs)
 
-/-- The chart test implies `C^ω` regularity within the domain. -/
+/-- The chart test implies $`C^{\omega}` regularity within the domain. -/
 theorem AnalyticOnSubmanifoldInto.contMDiffOn (hf : AnalyticOnSubmanifoldInto I e d f S) :
     ContMDiffOn 𝓘(𝕜, Fin m → 𝕜) I ω f S :=
   (analyticOnSubmanifoldInto_iff_contMDiffOn.mp hf).1
@@ -199,8 +203,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {f g : M → F} {s : Set M}
 
 variable (I e d) in
-/-- A map into a normed space is analytic on a submanifold of `M` if locally, in the
-preferred chart at each point followed by `e`, it is analytic on the coordinate image
+/-- A map into a normed space is analytic on a submanifold of {lean}`M` if locally, in the
+preferred chart at each point followed by {lean}`e`, it is analytic on the coordinate image
 of the submanifold. Only values over the source of the chart enter the test. -/
 def ChartwiseAnalyticOn (f : M → F) (s : Set M) : Prop :=
   ∀ x ∈ s, ∃ U, IsOpen U ∧ e (extChartAt I x x) ∈ U ∧ U ⊆ e '' (extChartAt I x).target ∧
@@ -329,14 +333,14 @@ theorem chartwiseAnalyticOn_iff_contMDiffOn :
         (chartAt H x).open_source⟩
 
 /-- On an analytic submanifold of a manifold, reading the map in source charts is
-equivalent to `C^ω` regularity within the submanifold. -/
+equivalent to $`C^{\omega}` regularity within the submanifold. -/
 theorem IsMAnalyticSubmanifold.chartwiseAnalyticOn_iff_contMDiffOn
     (hs : IsMAnalyticSubmanifold I e d s) :
     ChartwiseAnalyticOn I e d f s ↔ ContMDiffOn I 𝓘(𝕜, F) ω f s := by
   rw [TauCeti.chartwiseAnalyticOn_iff_contMDiffOn, min_eq_left hs.le]
   exact and_iff_left (fun _ ↦ hs)
 
-/-- A map analytic in source charts is `C^ω` within its domain. -/
+/-- A map analytic in source charts is $`C^{\omega}` within its domain. -/
 theorem ChartwiseAnalyticOn.contMDiffOn (hf : ChartwiseAnalyticOn I e d f s) :
     ContMDiffOn I 𝓘(𝕜, F) ω f s :=
   (chartwiseAnalyticOn_iff_contMDiffOn.mp hf).1

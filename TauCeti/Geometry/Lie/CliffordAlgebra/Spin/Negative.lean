@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Geometry.Lie.CliffordAlgebra.Spin.EvenRepresentation
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Neg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth negative-metric realization of compact Spin
 
-Compact real Spin has its established Lie structure on its range in the units of the
-positive Clifford algebra. Geometric Clifford multiplication instead takes place in the
-negative Clifford algebra. This file realizes the algebraic comparison
-`CliffordAlgebra.realCliffordSpinGroupEquivNeg n 0` as a smooth homomorphism from that
-positive units range to the units of `CliffordAlgebra (realCliffordForm 0 n)`.
+Compact real Spin has its established Lie structure on its range in the units of the positive
+Clifford algebra. Geometric Clifford multiplication instead takes place in the negative Clifford
+algebra. This file realizes the algebraic comparison
+{forward_lean}`CliffordAlgebra.realCliffordSpinGroupEquivNeg n 0` as a smooth homomorphism from that
+positive units range to the units of
+{forward_lean (ns := TauCeti.CliffordAlgebra)}`CliffordAlgebra (realCliffordForm 0 n)`.
 
 The construction uses the even-algebra comparison, so it requires no isomorphism of the
 full real Clifford algebras and no Lie structure on the negative Spin subgroup. Its value
@@ -29,10 +33,10 @@ not replace the separate geometric two-element group in that rank.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Sections 1–3.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Sections 1–3.
 * The smooth restriction and its differential use
-  `AlgHom.realCliffordSpinEvenSmoothHom` and
-  `AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinEvenSmoothHom`.
+  {name}`AlgHom.realCliffordSpinEvenSmoothHom` and
+  {name}`AlgHom.unitsLieAlgebraLieEquiv_lieMap_realCliffordSpinEvenSmoothHom`.
 -/
 
 public section

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import TauCeti.Geometry.Lie.Subgroup.Differential
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.LieAlgebra
 
+set_option doc.verso true
+
 /-!
 # The smooth complex Spin carrier and its quadratic Lie coordinates
 
@@ -19,12 +21,13 @@ Clifford elements. These coordinates allow Clifford actions to be compared with 
 differentials while retaining the complex scalar structure of the algebraic action.
 
 The construction follows the compact real carrier in
-`TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Projection`, using the complex exponential-line
-characterization in `TauCeti.Topology.Algebra.CliffordAlgebra.Spin.LieAlgebra`.
+{module -checked}`TauCeti.Geometry.Lie.CliffordAlgebra.Spin.Projection`, using the complex
+exponential-line characterization in
+{module}`TauCeti.Topology.Algebra.CliffordAlgebra.Spin.LieAlgebra`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, Sections 2 and 5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, Sections 2 and 5.
 -/
 
 public section
@@ -98,7 +101,7 @@ private theorem coe_complexSpinAmbientCoordinateLieEquiv_apply (hQ : Q.Nondegene
   rfl
 
 /-- The real Lie algebra of complex Spin in the complex quadratic Clifford coordinates.
-`RestrictScalars` keeps the complex quadratic carrier and regards it as a real Lie algebra. -/
+{name}`RestrictScalars` keeps the complex quadratic carrier and regards it as a real Lie algebra. -/
 def complexSpinLieEquivQuadratic [Fact Q.Nondegenerate] :
     LeftInvariantDerivation 𝓘(ℝ, SpinLieModel) SpinUnitsRange ≃ₗ⁅ℝ⁆
       RestrictScalars ℝ ℂ (quadraticLieSubalgebra Q) :=

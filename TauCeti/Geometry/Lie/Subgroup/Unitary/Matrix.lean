@@ -29,100 +29,124 @@ import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Hermitian
 import TauCeti.LinearAlgebra.Matrix.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix Lie algebra of a closed subgroup of the unitary group
 
-For a closed subgroup `G` of the unitary group `U(n) = Matrix.unitaryGroup n 𝕜` (over `ℝ` or `ℂ`),
-this file defines its Lie algebra as a real Lie subalgebra of the matrices,
-`𝔤 = {X : exp (t • X) ∈ G for all real t}`, with the commutator bracket, and the adjoint action
-`Ad(g) X = g X g⁻¹` of `G` on it. This is the concrete form in which compact matrix groups enter
-gauge theory: connections and curvatures are `𝔤`-valued forms, and gauge transformations act on
-curvatures by `Ad` (while on connections the transformation also includes an inhomogeneous
-derivative term).
+For a closed subgroup $`G` of the unitary group $`U(n)` = {name}`Matrix.unitaryGroup` applied to
+$`n` and $`\Bbbk` (over $`\mathbb{R}` or $`\mathbb{C}`), this file defines its Lie algebra as a real
+Lie subalgebra of the matrices,
+$`\mathfrak{g} = \{X : \exp(t \cdot X) \in G \text{ for all real } t\}`, with the commutator
+bracket, and the adjoint action $`\operatorname{Ad}(g) X = g X g^{-1}` of $`G` on it. This is the
+concrete form in which compact matrix groups enter gauge theory: connections and curvatures are
+$`\mathfrak{g}`-valued forms, and gauge transformations act on curvatures by $`\operatorname{Ad}`
+(while on connections the transformation also includes an inhomogeneous derivative term).
 
-That `𝔤` is closed under addition and the commutator is the closed-subgroup theorem: `G` embeds
-as a closed subgroup `G.toGL` of `(Matrix n n 𝕜)ˣ` (packaged with the topological group isomorphism
-`ClosedSubgroup.equivToGL` and `ClosedSubgroup.embeddedLieSubgroupData`, whose charts pull back
-to give `ClosedSubgroup.instChartedSpace`, `ClosedSubgroup.instIsManifold`, and
-`ClosedSubgroup.instLieGroup` on `G` itself), whose Lie algebra in matrix coordinates coincides
-with `𝔤` through `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`.
+That $`\mathfrak{g}` is closed under addition and the commutator is the closed-subgroup theorem:
+$`G` embeds as a closed subgroup $`\operatorname{toGL}(G)` of
+$`\operatorname{Matrix}(n, n, \Bbbk)^\times` (packaged with the topological group isomorphism
+{forward}`ClosedSubgroup.equivToGL` and {forward}`ClosedSubgroup.embeddedLieSubgroupData`, whose
+charts pull back to give {forward}`ClosedSubgroup.instChartedSpace`,
+{forward}`ClosedSubgroup.instIsManifold`, and {forward}`ClosedSubgroup.instLieGroup` on $`G`
+itself), whose Lie algebra in matrix coordinates coincides with $`\mathfrak{g}` through
+{name}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_lieSubalgebraOfSubgroup_iff`.
 
-We also characterize the Lie algebras of `ClosedSubgroup.unitaryGroup` (`Xᴴ = -X`),
-`ClosedSubgroup.specialUnitary` (`Xᴴ = -X ∧ X.trace = 0`), countable closed subgroups (trivial Lie
-algebra `⊥`), reindexed subgroups
-`(Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G` (with isomorphism
-`ClosedSubgroup.matrixLieAlgebraReindexEquiv`), and block-diagonal products
-`ClosedSubgroup.fromBlocksProd` (with isomorphism
-`ClosedSubgroup.matrixLieAlgebraFromBlocksProdEquiv`). Differentiating the invariance of a
-bilinear form under `Ad(exp (t • X))` at `t = 0` shows that an `Ad(G)`-invariant form on `𝔤` is
-also invariant under `ad X = ⁅X, ·⁆`. The trace form `⟨X, Y⟩ = -Re tr (X Y)` is an
-`Ad(G)`-invariant inner product on `𝔤` for every closed `G`.
+We also characterize the Lie algebras of {name}`ClosedSubgroup.unitaryGroup`
+($`X^{\mathsf{H}} = -X`), {name}`ClosedSubgroup.specialUnitary`
+($`X^{\mathsf{H}} = -X \land \operatorname{tr}(X) = 0`), countable closed subgroups (trivial Lie
+algebra $`\bot`), reindexed subgroups {name}`ContinuousMulEquiv.closedSubgroupOrderIso`
+(closedSubgroupOrderIso) of {name}`Matrix.unitaryReindexContinuousMulEquiv` (for 𝕜 and $`e`) applied
+to $`G` (with isomorphism {forward}`ClosedSubgroup.matrixLieAlgebraReindexEquiv`), and
+block-diagonal products {name}`ClosedSubgroup.fromBlocksProd` (with isomorphism
+{forward}`ClosedSubgroup.matrixLieAlgebraFromBlocksProdEquiv`). Differentiating the invariance of a
+bilinear form under $`\operatorname{Ad}(\exp(t \cdot X))` at $`t = 0` shows that an
+$`\operatorname{Ad}(G)`-invariant form on $`\mathfrak{g}` is also invariant under
+$`\operatorname{ad} X = [X, \cdot]`. The trace form
+$`\langle X, Y \rangle = -\operatorname{Re} \operatorname{tr}(X Y)` is an
+$`\operatorname{Ad}(G)`-invariant inner product on $`\mathfrak{g}` for every closed $`G`.
 
 ## Main definitions
 
-* `ClosedSubgroup.toGL`, `ClosedSubgroup.equivToGL`, `ClosedSubgroup.embeddedLieSubgroupData`:
-  embedding of `G ≤ U(n)` into `(Matrix n n 𝕜)ˣ` as a topological group isomorphism and its embedded
+* {forward}`ClosedSubgroup.toGL`, {forward}`ClosedSubgroup.equivToGL`,
+  {forward}`ClosedSubgroup.embeddedLieSubgroupData`: embedding of $`G \le U(n)` into
+  $`\operatorname{Matrix}(n, n, \Bbbk)^\times` as a topological group isomorphism and its embedded
   Lie subgroup data.
-* `ClosedSubgroup.instChartedSpace`, `ClosedSubgroup.instIsManifold`,
-  `ClosedSubgroup.instLieGroup`: the canonical smooth real Lie-group structure on `G` pulled back
-  along `ClosedSubgroup.equivToGL` under `Matrix.linftyOpTopologicalSpace`.
-* `ClosedSubgroup.matrixLieAlgebra`: the Lie algebra of a closed subgroup of `U(n)`.
-* `ClosedSubgroup.exp`: the group-valued matrix exponential `G.matrixLieAlgebra → G`, with
-  `ClosedSubgroup.exp_zero`, `ClosedSubgroup.exp_neg`, `ClosedSubgroup.exp_add_of_commute`,
-  `ClosedSubgroup.exp_add_of_lie_eq_zero`, and `ClosedSubgroup.exp_add_smul`.
-* `ClosedSubgroup.matrixAdjointRepresentation`: its adjoint representation `X ↦ g X g⁻¹`.
-* `ClosedSubgroup.matrixTraceForm`: the trace form `⟨X, Y⟩ = -Re tr (X Y)`.
-* `ClosedSubgroup.matrixLieAlgebraFromBlocksProdEquiv`: the Lie algebra of the block-diagonal
-  product `ClosedSubgroup.fromBlocksProd` is the product of the Lie algebras.
-* `ClosedSubgroup.matrixLieAlgebraReindexEquiv`: reindexing induces an isomorphism of Lie algebras.
+* {forward}`ClosedSubgroup.instChartedSpace`, {forward}`ClosedSubgroup.instIsManifold`,
+  {forward}`ClosedSubgroup.instLieGroup`: the canonical smooth real Lie-group structure on $`G`
+  pulled back along {forward}`ClosedSubgroup.equivToGL` under
+  {name}`Matrix.linftyOpTopologicalSpace`.
+* {forward}`ClosedSubgroup.matrixLieAlgebra`: the Lie algebra of a closed subgroup of $`U(n)`.
+* {forward}`ClosedSubgroup.exp`: the group-valued matrix exponential from
+  {forward}`ClosedSubgroup.matrixLieAlgebra` of $`G` to $`G`, with
+  {forward}`ClosedSubgroup.exp_zero`, {forward}`ClosedSubgroup.exp_neg`,
+  {forward}`ClosedSubgroup.exp_add_of_commute`, {forward}`ClosedSubgroup.exp_add_of_lie_eq_zero`,
+  and {forward}`ClosedSubgroup.exp_add_smul`.
+* {forward}`ClosedSubgroup.matrixAdjointRepresentation`: its adjoint representation
+  $`X \mapsto g X g^{-1}`.
+* {forward}`ClosedSubgroup.matrixTraceForm`: the trace form
+  $`\langle X, Y \rangle = -\operatorname{Re} \operatorname{tr}(X Y)`.
+* {forward}`ClosedSubgroup.matrixLieAlgebraFromBlocksProdEquiv`: the Lie algebra of the
+  block-diagonal product {name}`ClosedSubgroup.fromBlocksProd` is the product of the Lie algebras.
+* {forward}`ClosedSubgroup.matrixLieAlgebraReindexEquiv`: reindexing induces an isomorphism of Lie
+  algebras.
 
 ## Main results
 
-* `ClosedSubgroup.isCompact_image_coe_matrix`: a closed subgroup of `U(n)` is compact as a set of
+* {forward}`ClosedSubgroup.isCompact_image_coe_matrix`: a closed subgroup of $`U(n)` is compact as a
+  set of matrices.
+* {forward}`ClosedSubgroup.inv_mem_image_coe_matrix`,
+  {forward}`ClosedSubgroup.mul_mem_image_coe_matrix`,
+  {forward}`ClosedSubgroup.isUnit_det_of_mem_image_coe_matrix`: as a set of matrices, a closed
+  subgroup of $`U(n)` is closed under matrix inverse and product and consists of invertible
   matrices.
-* `ClosedSubgroup.inv_mem_image_coe_matrix`, `ClosedSubgroup.mul_mem_image_coe_matrix`,
-  `ClosedSubgroup.isUnit_det_of_mem_image_coe_matrix`: as a set of matrices, a closed subgroup of
-  `U(n)` is closed under matrix inverse and product and consists of invertible matrices.
-* `ClosedSubgroup.mem_unitary_of_mem_image`, `ClosedSubgroup.ringInverse_eq_star_of_mem_image`,
-  `ClosedSubgroup.mul_mul_ringInverse_mem_matrixLieAlgebra`: unitarity, ring-inverse formula, and
-  adjoint invariance for matrices in the image of `G`.
-* `ClosedSubgroup.liftOfMemOn`, `ClosedSubgroup.coe_liftOfMemOn`,
-  `ClosedSubgroup.coe_comp_liftOfMemOn`: set-theoretic lift of a matrix-valued map landing in `G`
-  on an open set.
-* `ClosedSubgroup.mem_matrixLieAlgebra_iff`: exponential-line membership criterion.
-* `ClosedSubgroup.mem_matrixLieAlgebra_of_tendsto`: the limit criterion, a limit `X` of matrices
-  `Xₖ` with `exp (tₖ • Xₖ) ∈ G` for positive scales `tₖ → 0` lies in the Lie algebra.
-* `ClosedSubgroup.conjTranspose_eq_neg_of_mem_matrixLieAlgebra`: the Lie algebra consists of
-  skew-Hermitian matrices.
-* `ClosedSubgroup.mem_matrixLieAlgebra_iff_conjTranspose_eq_neg_of_forall_mem`: the Lie algebra of
-  all of `U(n)` is the skew-Hermitian matrices.
-* `ClosedSubgroup.eq_zero_of_mem_matrixLieAlgebra_of_countable`: a countable closed subgroup has
-  Lie algebra `0`.
-* `ClosedSubgroup.matrixAdjointRepresentation_lie`: each `Ad(g)` preserves the bracket.
-* `ClosedSubgroup.lieInvariant_of_isInvariantForm`: an `Ad(G)`-invariant bilinear form is
-  `ad`-invariant, `B ⁅X, Y⁆ Z = -B Y ⁅X, Z⁆`.
-* `ClosedSubgroup.neg_trace_mul_eq_matrixTraceForm`: `-tr (X Y)` is real and equals
-  `G.matrixTraceForm X Y`.
-* `ClosedSubgroup.matrixTraceForm_eq_frobenius_real_inner`: the trace form is the restriction of
-  the real Frobenius inner product.
-* `ClosedSubgroup.posDef_matrixTraceForm`, `ClosedSubgroup.isInvariantForm_matrixTraceForm`: the
-  trace form is positive definite and `Ad(G)`-invariant.
-* `ClosedSubgroup.mem_matrixLieAlgebra_fromBlocksProd_iff`: the Lie algebra of a block-diagonal
-  product.
-* `ClosedSubgroup.mem_matrixLieAlgebra_unitaryGroup_iff`,
-  `ClosedSubgroup.mem_matrixLieAlgebra_specialUnitary_iff`: Lie algebras of `U(n)` and `SU(n)`.
-* `ClosedSubgroup.mem_matrixLieAlgebra_unitaryGroup_iff_of_unique`,
-  `ClosedSubgroup.lie_eq_zero_of_unique`,
-  `ClosedSubgroup.matrixAdjointRepresentation_eq_id_of_unique`:
-  `𝔲(1) = iℝ` is abelian with trivial adjoint representation.
-* `ClosedSubgroup.matrixLieAlgebra_eq_bot_of_countable`: every countable closed subgroup of `U(n)`
-  has trivial Lie algebra `⊥`.
-* `ClosedSubgroup.mem_matrixLieAlgebra_reindex_iff`: the Lie algebra of a reindexed subgroup.
+* {forward}`ClosedSubgroup.mem_unitary_of_mem_image`,
+  {forward}`ClosedSubgroup.ringInverse_eq_star_of_mem_image`,
+  {forward}`ClosedSubgroup.mul_mul_ringInverse_mem_matrixLieAlgebra`: unitarity, ring-inverse
+  formula, and adjoint invariance for matrices in the image of $`G`.
+* {forward}`ClosedSubgroup.liftOfMemOn`, {forward}`ClosedSubgroup.coe_liftOfMemOn`,
+  {forward}`ClosedSubgroup.coe_comp_liftOfMemOn`: set-theoretic lift of a matrix-valued map landing
+  in $`G` on an open set.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_iff`: exponential-line membership criterion.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_of_tendsto`: the limit criterion, a limit $`X` of
+  matrices $`X_k` with $`\exp (t_k \cdot X_k) \in G` for positive scales $`t_k \to 0` lies in the
+  Lie algebra.
+* {forward}`ClosedSubgroup.conjTranspose_eq_neg_of_mem_matrixLieAlgebra`: the Lie algebra consists
+  of skew-Hermitian matrices.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_iff_conjTranspose_eq_neg_of_forall_mem`: the Lie
+  algebra of all of $`U(n)` is the skew-Hermitian matrices.
+* {forward}`ClosedSubgroup.eq_zero_of_mem_matrixLieAlgebra_of_countable`: a countable closed
+  subgroup has Lie algebra $`0`.
+* {forward}`ClosedSubgroup.matrixAdjointRepresentation_lie`: each $`\operatorname{Ad}(g)` preserves
+  the bracket.
+* {forward}`ClosedSubgroup.lieInvariant_of_isInvariantForm`: an $`\operatorname{Ad}(G)`-invariant
+  bilinear form is {name}`LieAlgebra.ad`-invariant, $`B([X, Y], Z) = -B(Y, [X, Z])`.
+* {forward}`ClosedSubgroup.neg_trace_mul_eq_matrixTraceForm`: $`-\operatorname{tr}(X(Y))` is real
+  and equals {forward}`ClosedSubgroup.matrixTraceForm` of $`G` applied to $`X` and $`Y`.
+* {forward}`ClosedSubgroup.matrixTraceForm_eq_frobenius_real_inner`: the trace form is the
+  restriction of the real Frobenius inner product.
+* {forward}`ClosedSubgroup.posDef_matrixTraceForm`,
+  {forward}`ClosedSubgroup.isInvariantForm_matrixTraceForm`: the trace form is positive definite and
+  $`\operatorname{Ad}(G)`-invariant.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_fromBlocksProd_iff`: the Lie algebra of a
+  block-diagonal product.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_unitaryGroup_iff`,
+  {forward}`ClosedSubgroup.mem_matrixLieAlgebra_specialUnitary_iff`: Lie algebras of $`U(n)` and
+  $`\operatorname{SU}(n)`.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_unitaryGroup_iff_of_unique`,
+  {forward}`ClosedSubgroup.lie_eq_zero_of_unique`,
+  {forward}`ClosedSubgroup.matrixAdjointRepresentation_eq_id_of_unique`:
+  $`\mathfrak{u}(1) = i\mathbb{R}` is abelian with trivial adjoint representation.
+* {forward}`ClosedSubgroup.matrixLieAlgebra_eq_bot_of_countable`: every countable closed subgroup of
+  $`U(n)` has trivial Lie algebra $`\bot`.
+* {forward}`ClosedSubgroup.mem_matrixLieAlgebra_reindex_iff`: the Lie algebra of a reindexed
+  subgroup.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts in
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
   Mathematics 222, Springer (2015), Section 3.3.
 -/
 
@@ -139,18 +163,18 @@ namespace ClosedSubgroup
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- A closed subgroup of `U(n)` is compact. Stated for the entrywise topology, so that it applies
+/-- A closed subgroup of $`U(n)` is compact. Stated for the entrywise topology, so that it applies
 where the topology of the operator norm is selected instead. -/
 private theorem isCompact_coe (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     IsCompact (G : Set (Matrix.unitaryGroup n 𝕜)) :=
   G.isClosed'.isCompact
 
-/-- A closed subgroup of `U(n)` is compact as a set of matrices. -/
+/-- A closed subgroup of $`U(n)` is compact as a set of matrices. -/
 theorem isCompact_image_coe_matrix (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     IsCompact (((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :=
   (isCompact_coe G).image continuous_subtypeVal
 
-/-- The matrix inverse of a matrix in a closed subgroup `G` of `U(n)` is in `G`. -/
+/-- The matrix inverse of a matrix in a closed subgroup {lean}`G` of $`U(n)` is in {lean}`G`. -/
 theorem inv_mem_image_coe_matrix {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {A : Matrix n n 𝕜} (hA : A ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
     A⁻¹ ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G := by
@@ -158,7 +182,7 @@ theorem inv_mem_image_coe_matrix {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜
   refine ⟨g⁻¹, G.inv_mem hg, ?_⟩
   rw [Matrix.UnitaryGroup.inv_val, Matrix.UnitaryGroup.coe_nonsing_inv]
 
-/-- The product of two matrices in a closed subgroup `G` of `U(n)` is in `G`. -/
+/-- The product of two matrices in a closed subgroup {lean}`G` of $`U(n)` is in {lean}`G`. -/
 theorem mul_mem_image_coe_matrix {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {A B : Matrix n n 𝕜} (hA : A ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
     (hB : B ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
@@ -167,34 +191,35 @@ theorem mul_mem_image_coe_matrix {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜
   obtain ⟨g₂, hg₂, rfl⟩ := hB
   exact ⟨g₁ * g₂, G.mul_mem hg₁ hg₂, Matrix.UnitaryGroup.mul_val g₁ g₂⟩
 
-/-- A matrix in a closed subgroup `G` of `U(n)` has invertible determinant. -/
+/-- A matrix in a closed subgroup {lean}`G` of $`U(n)` has invertible determinant. -/
 theorem isUnit_det_of_mem_image_coe_matrix {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {A : Matrix n n 𝕜} (hA : A ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
     IsUnit A.det := by
   obtain ⟨g, -, rfl⟩ := hA
   exact Matrix.UnitaryGroup.det_isUnit g
 
-/-- A matrix lying in the image of a closed subgroup `G ≤ U(n)` is unitary. -/
+/-- A matrix lying in the image of a closed subgroup $`G \le U(n)` is unitary. -/
 theorem mem_unitary_of_mem_image {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {M : Matrix n n 𝕜} (hM : M ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
     M ∈ unitary (Matrix n n 𝕜) := by
   obtain ⟨g, _, rfl⟩ := hM
   exact g.property
 
-/-- For a matrix in the image of a closed subgroup `G ≤ U(n)`, its ring inverse is its adjoint. -/
+/-- For a matrix in the image of a closed subgroup $`G \le U(n)`, its ring inverse is its adjoint.
+-/
 theorem ringInverse_eq_star_of_mem_image {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {M : Matrix n n 𝕜} (hM : M ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
     Ring.inverse M = star M :=
   Unitary.ringInverse_coe ⟨M, mem_unitary_of_mem_image hM⟩
 
-/-- Lifts a matrix-valued map `O : E → Matrix n n 𝕜` taking values in `G` on an open set `X ⊆ E`
-to a `G`-valued map `X → G`. -/
+/-- Lifts a matrix-valued map {lean}`O : E → Matrix n n 𝕜` taking values in {lean}`G` on an open set
+$`X \subseteq E` to a {lean}`G`-valued map $`X \to G`. -/
 def liftOfMemOn (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) {E : Type*} [TopologicalSpace E]
     {X : TopologicalSpace.Opens E} {O : E → Matrix n n 𝕜}
     (hOmem : ∀ x ∈ X, O x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) (x : X) : G :=
   ⟨(hOmem x x.property).choose, (hOmem x x.property).choose_spec.1⟩
 
-/-- The matrix underlying `G.liftOfMemOn hOmem x` is `O x`. -/
+/-- The matrix underlying {lean}`G.liftOfMemOn hOmem x` is {lean}`O x`. -/
 @[simp]
 theorem coe_liftOfMemOn (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) {E : Type*}
     [TopologicalSpace E] {X : TopologicalSpace.Opens E} {O : E → Matrix n n 𝕜}
@@ -202,7 +227,8 @@ theorem coe_liftOfMemOn (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) {E : T
     ((G.liftOfMemOn hOmem x : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜) = O x :=
   (hOmem x x.property).choose_spec.2
 
-/-- Composing `G.liftOfMemOn hOmem` with the matrix inclusion recovers `O ∘ Subtype.val`. -/
+/-- Composing {lean}`G.liftOfMemOn hOmem` with the matrix inclusion recovers
+{lean}`O ∘ Subtype.val`. -/
 theorem coe_comp_liftOfMemOn (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) {E : Type*}
     [TopologicalSpace E] {X : TopologicalSpace.Opens E} {O : E → Matrix n n 𝕜}
     (hOmem : ∀ x ∈ X, O x ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G) :
@@ -210,28 +236,29 @@ theorem coe_comp_liftOfMemOn (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) {
       O ∘ Subtype.val :=
   funext (G.coe_liftOfMemOn hOmem)
 
-/-- The subgroup of the general linear group carried by a closed subgroup of `U(n)`, its image
-under `Unitary.toUnits`. -/
+/-- The subgroup of the general linear group carried by a closed subgroup of $`U(n)`, its image
+under {name}`Unitary.toUnits`. -/
 def toGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) : Subgroup (Matrix n n 𝕜)ˣ :=
   (G : Subgroup (Matrix.unitaryGroup n 𝕜)).map Unitary.toUnits
 
-/-- The units of `G.toGL` are the images of the elements of `G`. -/
+/-- The units of {lean}`G.toGL` are the images of the elements of {lean}`G`. -/
 @[simp]
 theorem mem_toGL {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)} {u : (Matrix n n 𝕜)ˣ} :
     u ∈ G.toGL ↔ ∃ g ∈ G, Unitary.toUnits g = u :=
   Subgroup.mem_map
 
-/-- The image of an element of `G` lies in `G.toGL`. -/
+/-- The image of an element of {lean}`G` lies in {lean}`G.toGL`. -/
 theorem toUnits_mem_toGL {G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
     {g : Matrix.unitaryGroup n 𝕜} (hg : g ∈ G) : Unitary.toUnits g ∈ G.toGL :=
   mem_toGL.mpr ⟨g, hg, rfl⟩
 
-/-- As a set, `G.toGL` is the image of `G` under `Unitary.toUnits`. -/
+/-- As a set, {lean}`G.toGL` is the image of {lean}`G` under {name}`Unitary.toUnits`. -/
 theorem coe_toGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     (G.toGL : Set (Matrix n n 𝕜)ˣ) = Unitary.toUnits '' (G : Set (Matrix.unitaryGroup n 𝕜)) :=
   Subgroup.coe_map _ _
 
-/-- The image of `ClosedSubgroup.unitaryGroup n 𝕜` in `(Matrix n n 𝕜)ˣ` is `unitarySubgroup`. -/
+/-- The image of {lean}`ClosedSubgroup.unitaryGroup n 𝕜` in {lean}`(Matrix n n 𝕜)ˣ` is
+{name}`unitarySubgroup`. -/
 @[simp]
 theorem toGL_unitaryGroup :
     (unitaryGroup n 𝕜).toGL = unitarySubgroup (Matrix n n 𝕜)ˣ := by
@@ -240,7 +267,8 @@ theorem toGL_unitaryGroup :
     TauCeti.mem_unitary_units_iff]
   exact ⟨fun ⟨u, hu⟩ ↦ hu ▸ u.property, fun hg ↦ ⟨⟨g, hg⟩, Units.ext rfl⟩⟩
 
-/-- The image of `ClosedSubgroup.specialUnitary n 𝕜` in `GL n 𝕜` is `TauCeti.GLSpecialUnitary`. -/
+/-- The image of {lean}`ClosedSubgroup.specialUnitary n 𝕜` in {lean}`GL n 𝕜` is
+{name}`TauCeti.GLSpecialUnitary`. -/
 @[simp]
 theorem toGL_specialUnitary :
     (specialUnitary n 𝕜).toGL = TauCeti.GLSpecialUnitary n 𝕜 := by
@@ -260,18 +288,19 @@ attribute [local instance] NormedAddCommGroup.toSeminormedAddCommGroup
 
 attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContinuousStar
 
-/-- The subgroup of units determined by `G` is closed, being the compact image of `G`. -/
+/-- The subgroup of units determined by {lean}`G` is closed, being the compact image of {lean}`G`.
+-/
 theorem isClosed_toGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     IsClosed (toGL G : Set (Matrix n n 𝕜)ˣ) :=
   G.coe_toGL ▸ ((isCompact_coe G).image (Unitary.continuous_toUnits (M := Matrix n n 𝕜))).isClosed
 
-/-- Canonical embedded Lie subgroup data for `G.toGL ≤ (Matrix n n 𝕜)ˣ`. -/
+/-- Canonical embedded Lie subgroup data for {lean}`G.toGL` $`\le` {lean}`(Matrix n n 𝕜)ˣ`. -/
 def embeddedLieSubgroupData (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     EmbeddedLieSubgroupData 𝓘(ℝ, Matrix n n 𝕜) (toGL G)
       (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule :=
   EmbeddedLieSubgroupData.ofIsClosed (I := 𝓘(ℝ, Matrix n n 𝕜)) (isClosed_toGL G)
 
-/-- The topological group isomorphism `G ≃ₜ* G.toGL` induced by `Unitary.toUnits`. -/
+/-- The topological group isomorphism {lean}`G ≃ₜ* G.toGL` induced by {name}`Unitary.toUnits`. -/
 def equivToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) : G ≃ₜ* toGL G where
   __ := Subgroup.equivMapOfInjective (G : Subgroup (Matrix.unitaryGroup n 𝕜)) Unitary.toUnits
     Unitary.toUnits_injective
@@ -288,7 +317,7 @@ def equivToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) : G ≃ₜ* toGL
       rwa [Subgroup.coe_equivMapOfInjective_apply] at h
     exact (congrArg Units.val h1).symm
 
-/-- The underlying matrix of `G.equivToGL g` is that of `g`. -/
+/-- The underlying matrix of {lean}`G.equivToGL g` is that of {lean}`g`. -/
 @[simp]
 theorem coe_equivToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) (g : G) :
     ((G.equivToGL g : (Matrix n n 𝕜)ˣ) : Matrix n n 𝕜) = (g : Matrix n n 𝕜) :=
@@ -296,22 +325,23 @@ theorem coe_equivToGL (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) (g : G) 
     (Subgroup.coe_equivMapOfInjective_apply (G : Subgroup (Matrix.unitaryGroup n 𝕜))
       Unitary.toUnits Unitary.toUnits_injective g)
 
-/-- The underlying matrix of `(G.equivToGL).symm u` is that of `u`. -/
+/-- The underlying matrix of {lean}`(G.equivToGL).symm u` is that of {lean}`u`. -/
 @[simp]
 theorem coe_equivToGL_symm (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) (u : toGL G) :
     (((G.equivToGL.symm u : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜)) =
       ((u : (Matrix n n 𝕜)ˣ) : Matrix n n 𝕜) := by
   rw [← coe_equivToGL G (G.equivToGL.symm u), ContinuousMulEquiv.apply_symm_apply]
 
-/-- Canonical `ChartedSpace` structure on `G`, pulled back from `G.embeddedLieSubgroupData` along
-`G.equivToGL`. Available where `Matrix.linftyOpTopologicalSpace` is selected as a local instance.
+/-- Canonical {name}`ChartedSpace` structure on {lean}`G`, pulled back from
+{lean}`G.embeddedLieSubgroupData` along {lean}`G.equivToGL`. Available where
+{name}`Matrix.linftyOpTopologicalSpace` is selected as a local instance.
 -/
 instance instChartedSpace (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     ChartedSpace (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule G :=
   let _ := (embeddedLieSubgroupData G).chartedSpace
   G.equivToGL.toHomeomorph.pullbackChartedSpace
 
-/-- `G` is a smooth real manifold for its pulled-back closed-subgroup atlas. -/
+/-- {lean}`G` is a smooth real manifold for its pulled-back closed-subgroup atlas. -/
 instance instIsManifold (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     IsManifold 𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule) ∞
       G :=
@@ -319,7 +349,7 @@ instance instIsManifold (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
   let _ := (embeddedLieSubgroupData G).lieGroup
   G.equivToGL.toHomeomorph.pullback_isManifold _ ∞
 
-/-- `G` is a smooth real Lie group for its pulled-back closed-subgroup atlas. -/
+/-- {lean}`G` is a smooth real Lie group for its pulled-back closed-subgroup atlas. -/
 instance instLieGroup (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     LieGroup 𝓘(ℝ, (lieSubalgebraOfSubgroup (I := 𝓘(ℝ, Matrix n n 𝕜)) (toGL G)).toSubmodule) ∞
       G :=
@@ -327,7 +357,8 @@ instance instLieGroup (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
   let _ := (embeddedLieSubgroupData G).lieGroup
   G.equivToGL.lieGroup_pullbackChartedSpace
 
-/-- Membership of the exponential line in `G` is membership in the Lie algebra of the units. -/
+/-- Membership of the exponential line in {lean}`G` is membership in the Lie algebra of the units.
+-/
 private theorem forall_exp_mem_iff (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     (X : Matrix n n 𝕜) :
     (∀ t : ℝ, ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp (t • X)) ↔
@@ -363,7 +394,7 @@ private theorem forall_exp_mem_lie (G : ClosedSubgroup (Matrix.unitaryGroup n �
   rw [forall_exp_mem_iff] at hX hY ⊢
   simpa only [LieEquiv.map_lie] using LieSubalgebra.lie_mem _ hX hY
 
-/-- The limit criterion for the Lie algebra of the closed subgroup of units determined by `G`,
+/-- The limit criterion for the Lie algebra of the closed subgroup of units determined by {lean}`G`,
 read in matrix coordinates. -/
 private theorem forall_exp_mem_of_tendsto (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     {X : Matrix n n 𝕜} {t : ℕ → ℝ} {Xn : ℕ → Matrix n n 𝕜} (ht_pos : ∀ᶠ k in atTop, 0 < t k)
@@ -380,8 +411,8 @@ private theorem forall_exp_mem_of_tendsto (G : ClosedSubgroup (Matrix.unitaryGro
     refine ⟨g, hg, Units.ext ?_⟩
     simp [hgk]
 
-/-- A real linear functional on matrices, along conjugation by the exponential line of `X`, has
-derivative at `0` its value on the commutator. -/
+/-- A real linear functional on matrices, along conjugation by the exponential line of {lean}`X`,
+has derivative at $`0` its value on the commutator. -/
 private theorem hasDerivAt_linearMap_exp_mul_mul_exp_neg (ℓ : Matrix n n 𝕜 →ₗ[ℝ] ℝ)
     (X Y : Matrix n n 𝕜) :
     HasDerivAt (fun t : ℝ ↦ ℓ (NormedSpace.exp (t • X) * Y * NormedSpace.exp (t • (-X))))
@@ -391,9 +422,10 @@ private theorem hasDerivAt_linearMap_exp_mul_mul_exp_neg (ℓ : Matrix n n 𝕜 
 
 end Transport
 
-/-- The Lie algebra of a closed subgroup `G` of the unitary group `U(n)`, as a real Lie subalgebra
-of the `n × n` matrices: the matrices `X` whose exponential line `t ↦ exp (t • X)` stays in `G`.
-That it is closed under addition and the commutator is the closed-subgroup theorem. -/
+/-- The Lie algebra of a closed subgroup {lean}`G` of the unitary group $`U(n)`, as a real Lie
+subalgebra of the $`n \times n` matrices: the matrices $`X` whose exponential line
+$`t \mapsto \exp (t \cdot X)` stays in {lean}`G`. That it is closed under addition and the
+commutator is the closed-subgroup theorem. -/
 def matrixLieAlgebra (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     LieSubalgebra ℝ (Matrix n n 𝕜) where
   carrier := {X | ∀ t : ℝ, ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp (t • X)}
@@ -404,13 +436,14 @@ def matrixLieAlgebra (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
 
 variable {G H : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
 
-/-- A matrix lies in the Lie algebra exactly when its exponential line stays in `G`. -/
+/-- A matrix lies in the Lie algebra exactly when its exponential line stays in {lean}`G`. -/
 theorem mem_matrixLieAlgebra_iff {X : Matrix n n 𝕜} :
     X ∈ G.matrixLieAlgebra ↔ ∀ t : ℝ, ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp (t • X) :=
   Iff.rfl
 
-/-- **The limit criterion for the Lie algebra.** If positive scales `tₖ → 0` and matrices
-`Xₖ → X` have `exp (tₖ • Xₖ) ∈ G` for all large `k`, then `X` lies in the Lie algebra of `G`. -/
+/-- *The limit criterion for the Lie algebra.* If positive scales $`t_k \to 0` and matrices
+$`X_k \to X` have $`\exp (t_k \cdot X_k) \in G` for all large $`k`, then {lean}`X` lies in the Lie
+algebra of {lean}`G`. -/
 theorem mem_matrixLieAlgebra_of_tendsto {X : Matrix n n 𝕜} {t : ℕ → ℝ} {Xn : ℕ → Matrix n n 𝕜}
     (ht_pos : ∀ᶠ k in atTop, 0 < t k) (ht : Tendsto t atTop (𝓝 0))
     (hXn : Tendsto Xn atTop (𝓝 X))
@@ -419,7 +452,7 @@ theorem mem_matrixLieAlgebra_of_tendsto {X : Matrix n n 𝕜} {t : ℕ → ℝ} 
   forall_exp_mem_of_tendsto G ht_pos ht hXn hmem
 
 variable (G) in
-/-- The group-valued matrix exponential `G.matrixLieAlgebra → G`. -/
+/-- The group-valued matrix exponential {lean}`G.matrixLieAlgebra → G`. -/
 def exp (X : G.matrixLieAlgebra) : G :=
   have h : ∃ g ∈ G, (g : Matrix n n 𝕜) = NormedSpace.exp (X : Matrix n n 𝕜) := by
     simpa only [one_smul] using mem_matrixLieAlgebra_iff.mp X.property 1
@@ -432,19 +465,19 @@ def exp (X : G.matrixLieAlgebra) : G :=
       Subtype.ext hg'.symm
     exact hsub ▸ hg⟩
 
-/-- The underlying matrix of `G.exp X` is `NormedSpace.exp (X : Matrix n n 𝕜)`. -/
+/-- The underlying matrix of {lean}`G.exp X` is {lean}`NormedSpace.exp (X : Matrix n n 𝕜)`. -/
 @[simp]
 theorem coe_exp (X : G.matrixLieAlgebra) :
     ((G.exp X : Matrix.unitaryGroup n 𝕜) : Matrix n n 𝕜) =
       NormedSpace.exp (X : Matrix n n 𝕜) :=
   (rfl)
 
-/-- The exponential of `0` is the identity element of `G`. -/
+/-- The exponential of $`0` is the identity element of {lean}`G`. -/
 @[simp]
 theorem exp_zero : G.exp 0 = 1 :=
   Subtype.ext (Subtype.ext (by simp))
 
-/-- The exponential of `-X` is the inverse of `G.exp X`. -/
+/-- The exponential of $`-X` is the inverse of {lean}`G.exp X`. -/
 @[simp]
 theorem exp_neg (X : G.matrixLieAlgebra) : G.exp (-X) = (G.exp X)⁻¹ := by
   refine eq_inv_iff_mul_eq_one.mpr (Subtype.ext (Subtype.ext ?_))
@@ -466,14 +499,14 @@ theorem exp_add_of_lie_eq_zero {X Y : G.matrixLieAlgebra} (h : ⁅X, Y⁆ = 0) :
     G.exp (X + Y) = G.exp X * G.exp Y :=
   exp_add_of_commute (sub_eq_zero.mp (congrArg Subtype.val h))
 
-/-- The one-parameter subgroup law: `t ↦ G.exp (t • X)` satisfies
-`G.exp ((s + t) • X) = G.exp (s • X) * G.exp (t • X)`. -/
+/-- The one-parameter subgroup law: {lean}`fun t : ℝ => G.exp (t • X)` satisfies
+{lean}`G.exp ((s + t) • X) = G.exp (s • X) * G.exp (t • X)`. -/
 theorem exp_add_smul (s t : ℝ) (X : G.matrixLieAlgebra) :
     G.exp ((s + t) • X) = G.exp (s • X) * G.exp (t • X) := by
   rw [add_smul]
   exact exp_add_of_commute (((Commute.refl _).smul_left s).smul_right t)
 
-/-- The group-valued exponential `G.exp : G.matrixLieAlgebra → G` is continuous. -/
+/-- The group-valued exponential {lean}`G.exp : G.matrixLieAlgebra → G` is continuous. -/
 theorem continuous_exp : Continuous (G.exp) := by
   rw [continuous_induced_rng, continuous_induced_rng]
   have hcont : @Continuous (Matrix n n 𝕜) (Matrix n n 𝕜)
@@ -483,7 +516,7 @@ theorem continuous_exp : Continuous (G.exp) := by
     open scoped Matrix.Norms.Operator in exact NormedSpace.exp_continuous
   exact hcont.comp continuous_subtypeVal
 
-/-- The Lie algebra of a closed subgroup of `U(n)` consists of skew-Hermitian matrices. -/
+/-- The Lie algebra of a closed subgroup of $`U(n)` consists of skew-Hermitian matrices. -/
 theorem conjTranspose_eq_neg_of_mem_matrixLieAlgebra {X : Matrix n n 𝕜}
     (hX : X ∈ G.matrixLieAlgebra) : Xᴴ = -X :=
   conjTranspose_eq_neg_of_forall_exp_mem G hX
@@ -496,7 +529,7 @@ attribute [local instance] NormedAddCommGroup.toSeminormedAddCommGroup
 
 attribute [local instance] Matrix.linftyOpTopologicalSpace Matrix.linftyOpContinuousStar
 
-/-- **The Lie algebra of `U(n)`.** If `G` is all of `U(n)`, its Lie algebra is the
+/-- *The Lie algebra of $`U(n)`.* If {lean}`G` is all of $`U(n)`, its Lie algebra is the
 skew-Hermitian matrices. -/
 theorem mem_matrixLieAlgebra_iff_conjTranspose_eq_neg_of_forall_mem (hG : ∀ g, g ∈ G)
     {X : Matrix n n 𝕜} :
@@ -505,15 +538,15 @@ theorem mem_matrixLieAlgebra_iff_conjTranspose_eq_neg_of_forall_mem (hG : ∀ g,
     ⟨⟨_, exp_mem_unitary_of_mem_skewAdjoint (skewAdjoint.smul_mem t (skewAdjoint.mem_iff.mpr hX))⟩,
       hG _, rfl⟩⟩
 
-/-- The Lie algebra of the full unitary group `ClosedSubgroup.unitaryGroup n 𝕜` consists of the
-skew-Hermitian matrices `Xᴴ = -X`. -/
+/-- The Lie algebra of the full unitary group {lean}`ClosedSubgroup.unitaryGroup n 𝕜` consists of
+the skew-Hermitian matrices {lean}`Xᴴ = -X`. -/
 @[simp]
 theorem mem_matrixLieAlgebra_unitaryGroup_iff {X : Matrix n n 𝕜} :
     X ∈ (unitaryGroup n 𝕜).matrixLieAlgebra ↔ Xᴴ = -X :=
   mem_matrixLieAlgebra_iff_conjTranspose_eq_neg_of_forall_mem (mem_unitaryGroup n 𝕜)
 
-/-- The Lie algebra of the special unitary group `SU(n)` consists of the trace-free skew-Hermitian
-matrices `Xᴴ = -X` and `tr X = 0`. -/
+/-- The Lie algebra of the special unitary group $`\operatorname{SU}(n)` consists of the trace-free
+skew-Hermitian matrices {lean}`Xᴴ = -X` and $`\operatorname{tr} X = 0`. -/
 @[simp]
 theorem mem_matrixLieAlgebra_specialUnitary_iff {X : Matrix n n 𝕜} :
     X ∈ (specialUnitary n 𝕜).matrixLieAlgebra ↔ Xᴴ = -X ∧ X.trace = 0 := by
@@ -521,8 +554,8 @@ theorem mem_matrixLieAlgebra_specialUnitary_iff {X : Matrix n n 𝕜} :
   rw [toGL_specialUnitary] at h
   exact h.trans (TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSpecialUnitary_lieSubalgebra_iff X)
 
-/-- **A countable closed subgroup has Lie algebra `0`.** This is the matrix form of
-`TauCeti.Lie.lieSubalgebraOfSubgroup_eq_bot_of_countable`. -/
+/-- *A countable closed subgroup has Lie algebra $`0`.* This is the matrix form of
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup_eq_bot_of_countable`. -/
 theorem eq_zero_of_mem_matrixLieAlgebra_of_countable
     (hG : (G : Set (Matrix.unitaryGroup n 𝕜)).Countable) {X : Matrix n n 𝕜}
     (hX : X ∈ G.matrixLieAlgebra) : X = 0 := by
@@ -536,7 +569,9 @@ theorem eq_zero_of_mem_matrixLieAlgebra_of_countable
   -- of `(Matrix n n 𝕜)ˣ` from the equivalence, instead of searching for it as `map_zero` would.
   exact h0.trans TauCeti.Lie.unitsLieAlgebraLieEquiv.toLinearEquiv.map_zero
 
-/-- Every countable closed subgroup of `Matrix.unitaryGroup n 𝕜` has trivial Lie algebra `⊥`. -/
+/-- Every countable closed subgroup of {lean}`Matrix.unitaryGroup n 𝕜` has trivial Lie algebra
+$`\bot`.
+-/
 theorem matrixLieAlgebra_eq_bot_of_countable
     (hG : (G : Set (Matrix.unitaryGroup n 𝕜)).Countable) :
     G.matrixLieAlgebra = ⊥ := by
@@ -544,7 +579,8 @@ theorem matrixLieAlgebra_eq_bot_of_countable
   simp only [LieSubalgebra.mem_bot]
   exact ⟨eq_zero_of_mem_matrixLieAlgebra_of_countable hG, fun h ↦ h ▸ zero_mem _⟩
 
-/-- Under the `L∞` operator norm, `G.matrixLieAlgebra` equals `(toGL G).linearLieSubalgebra`. -/
+/-- Under the $`L^\infty` operator norm, {lean}`G.matrixLieAlgebra` equals
+{lean}`(toGL G).linearLieSubalgebra`. -/
 theorem matrixLieAlgebra_eq_linearLieSubalgebra (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)) :
     G.matrixLieAlgebra = (toGL G).linearLieSubalgebra := by
   ext X
@@ -556,7 +592,7 @@ end OperatorNorm
 theorem matrixLieAlgebra_mono (h : G ≤ H) : G.matrixLieAlgebra ≤ H.matrixLieAlgebra :=
   fun _ hX t ↦ (hX t).imp fun _ hg ↦ ⟨h hg.1, hg.2⟩
 
-/-- Conjugation by an element of `G` preserves the Lie algebra of `G`. -/
+/-- Conjugation by an element of {lean}`G` preserves the Lie algebra of {lean}`G`. -/
 theorem mul_mul_star_mem_matrixLieAlgebra {g : Matrix.unitaryGroup n 𝕜} (hg : g ∈ G)
     {X : Matrix n n 𝕜} (hX : X ∈ G.matrixLieAlgebra) :
     (g : Matrix n n 𝕜) * X * star (g : Matrix n n 𝕜) ∈ G.matrixLieAlgebra := by
@@ -569,7 +605,7 @@ theorem mul_mul_star_mem_matrixLieAlgebra {g : Matrix.unitaryGroup n 𝕜} (hg :
   rw [← Matrix.smul_mul, ← Matrix.mul_smul, hconj, ← hht]
   simp
 
-/-- Conjugation by a matrix in the image of `G` preserves `G.matrixLieAlgebra`. -/
+/-- Conjugation by a matrix in the image of {lean}`G` preserves {lean}`G.matrixLieAlgebra`. -/
 theorem mul_mul_ringInverse_mem_matrixLieAlgebra (G : ClosedSubgroup (Matrix.unitaryGroup n 𝕜))
     {M X : Matrix n n 𝕜} (hM : M ∈ ((↑) : Matrix.unitaryGroup n 𝕜 → Matrix n n 𝕜) '' G)
     (hX : X ∈ G.matrixLieAlgebra) :
@@ -579,8 +615,9 @@ theorem mul_mul_ringInverse_mem_matrixLieAlgebra (G : ClosedSubgroup (Matrix.uni
   exact mul_mul_star_mem_matrixLieAlgebra hg hX
 
 variable (G) in
-/-- The adjoint representation `Ad(g) X = g X g⁻¹` of a closed subgroup `G` of `U(n)` on its Lie
-algebra. For a unitary `g` the inverse `g⁻¹` is the conjugate transpose `star g`. -/
+/-- The adjoint representation $`\operatorname{Ad}(g) X = g X g^{-1}` of a closed subgroup {lean}`G`
+of $`U(n)` on its Lie algebra. For a unitary $`g` the inverse $`g^{-1}` is the conjugate transpose
+$`\operatorname{star}(g)`. -/
 def matrixAdjointRepresentation : Representation ℝ G G.matrixLieAlgebra where
   toFun g :=
     { toFun X := ⟨(g : Matrix n n 𝕜) * X * star (g : Matrix n n 𝕜),
@@ -590,14 +627,16 @@ def matrixAdjointRepresentation : Representation ℝ G G.matrixLieAlgebra where
   map_one' := by ext1 X; ext1; simp
   map_mul' g h := by ext1 X; ext1; simp [mul_assoc]
 
-/-- `Ad(g)` acts on matrices by `X ↦ g X g⁻¹`, with `g⁻¹ = star g`. -/
+/-- $`\operatorname{Ad}(g)` acts on matrices by $`X \mapsto g X g^{-1}`, with
+$`g^{-1} = \operatorname{star}(g)`. -/
 @[simp]
 theorem coe_matrixAdjointRepresentation_apply (g : G) (X : G.matrixLieAlgebra) :
     (G.matrixAdjointRepresentation g X : Matrix n n 𝕜) =
       (g : Matrix n n 𝕜) * X * star (g : Matrix n n 𝕜) :=
   (rfl)
 
-/-- Each `Ad(g)` is an automorphism of the Lie algebra: it preserves the commutator. -/
+/-- Each $`\operatorname{Ad}(g)` is an automorphism of the Lie algebra: it preserves the commutator.
+-/
 @[simp]
 theorem matrixAdjointRepresentation_lie (g : G) (X Y : G.matrixLieAlgebra) :
     G.matrixAdjointRepresentation g ⁅X, Y⁆ =
@@ -608,8 +647,9 @@ theorem matrixAdjointRepresentation_lie (g : G) (X Y : G.matrixLieAlgebra) :
   -- Conjugation by `g` is the star-algebra automorphism `Unitary.conjStarAlgAut`.
   simp only [← Unitary.conjStarAlgAut_apply (S := ℝ), map_sub, map_mul]
 
-/-- For an `Ad(G)`-invariant form `B`, `B (Ad(exp (t X)) Y) Z = B Y (Ad(exp (-t X)) Z)`, written
-in the ambient matrices through a linear retraction `P` of the matrices onto the Lie algebra. -/
+/-- For an $`\operatorname{Ad}(G)`-invariant form {lean}`B`,
+$`B(\operatorname{Ad}(\exp(t X)) Y, Z) = B(Y, \operatorname{Ad}(\exp(-t X)) Z)`, written in the
+ambient matrices through a linear retraction {lean}`P` of the matrices onto the Lie algebra. -/
 private theorem form_exp_mul_mul_exp_neg_eq {B : LinearMap.BilinForm ℝ G.matrixLieAlgebra}
     (hB : TauCeti.Representation.IsInvariantForm G.matrixAdjointRepresentation B)
     {P : Matrix n n 𝕜 →ₗ[ℝ] G.matrixLieAlgebra} (hP : ∀ W : G.matrixLieAlgebra, P W = W)
@@ -633,9 +673,10 @@ private theorem form_exp_mul_mul_exp_neg_eq {B : LinearMap.BilinForm ℝ G.matri
   rw [Representation.inv_self_apply] at h
   rw [hY, hZ, hP, hP, h]
 
-/-- **An `Ad`-invariant form is `ad`-invariant.** If a bilinear form on the Lie algebra of a closed
-subgroup `G` of `U(n)` is invariant under every `Ad(g)`, `g ∈ G`, then every `ad(X)` is skew for it:
-`B ⁅X, Y⁆ Z = -B Y ⁅X, Z⁆`. -/
+/-- *An $`\operatorname{Ad}`-invariant form is {name}`LieAlgebra.ad`-invariant.* If a bilinear form
+on the Lie algebra of a closed subgroup {lean}`G` of $`U(n)` is invariant under every
+$`\operatorname{Ad}(g)`, $`g \in G`, then every $`\operatorname{ad}(X)` is skew for it:
+$`B([X, Y], Z) = -B(Y, [X, Z])`. -/
 theorem lieInvariant_of_isInvariantForm {B : LinearMap.BilinForm ℝ G.matrixLieAlgebra}
     (hB : TauCeti.Representation.IsInvariantForm G.matrixAdjointRepresentation B) :
     B.lieInvariant G.matrixLieAlgebra := by
@@ -666,8 +707,9 @@ theorem lieInvariant_of_isInvariantForm {B : LinearMap.BilinForm ℝ G.matrixLie
   exact h
 
 variable (G) in
-/-- The trace form `⟨X, Y⟩ = -Re tr (X Y)` on the Lie algebra of a closed subgroup of `U(n)`. On
-skew-Hermitian matrices it is the real part of the Frobenius inner product `tr (Xᴴ Y)`. -/
+/-- The trace form $`\langle X, Y \rangle = -\operatorname{Re} \operatorname{tr}(X Y)` on the Lie
+algebra of a closed subgroup of $`U(n)`. On skew-Hermitian matrices it is the real part of the
+Frobenius inner product $`\operatorname{tr}(X^{\mathsf{H}} Y)`. -/
 def matrixTraceForm : LinearMap.BilinForm ℝ G.matrixLieAlgebra :=
   LinearMap.mk₂ ℝ (fun X Y ↦ -RCLike.re ((X : Matrix n n 𝕜) * Y).trace)
     (fun X X' Y ↦ by simp [add_mul]; ring)
@@ -675,13 +717,14 @@ def matrixTraceForm : LinearMap.BilinForm ℝ G.matrixLieAlgebra :=
     (fun X Y Y' ↦ by simp [mul_add]; ring)
     (fun c X Y ↦ by simp [RCLike.smul_re])
 
-/-- The trace form is `-Re tr (X Y)`. -/
+/-- The trace form is $`-\operatorname{Re} \operatorname{tr}(X Y)`. -/
 @[simp]
 theorem matrixTraceForm_apply (X Y : G.matrixLieAlgebra) :
     G.matrixTraceForm X Y = -RCLike.re ((X : Matrix n n 𝕜) * Y).trace :=
   (rfl)
 
-/-- For the trace form, `-tr (X * Y)` is real and coincides with the trace form embedded in `𝕜`. -/
+/-- For the trace form, $`-\operatorname{tr} (X \cdot Y)` is real and coincides with the trace form
+embedded in {lean}`𝕜`. -/
 theorem neg_trace_mul_eq_matrixTraceForm (X Y : G.matrixLieAlgebra) :
     -((X : Matrix n n 𝕜) * (Y : Matrix n n 𝕜)).trace = algebraMap ℝ 𝕜 (G.matrixTraceForm X Y) := by
   apply RCLike.ext
@@ -719,7 +762,7 @@ theorem posDef_matrixTraceForm : G.matrixTraceForm.toQuadraticMap.PosDef := by
     real_inner_self_eq_norm_sq]
   exact sq_pos_of_pos (norm_pos_iff.mpr (fun h ↦ hX (Subtype.ext h)))
 
-/-- The trace form is invariant under the adjoint action of `G`. -/
+/-- The trace form is invariant under the adjoint action of {lean}`G`. -/
 theorem isInvariantForm_matrixTraceForm :
     TauCeti.Representation.IsInvariantForm G.matrixAdjointRepresentation G.matrixTraceForm := by
   refine TauCeti.Representation.isInvariantForm_iff.mpr fun g X Y ↦ ?_
@@ -744,8 +787,9 @@ private theorem exp_smul_fromBlocks_zero (t : ℝ) (A : Matrix n n 𝕜) (D : Ma
 variable {G₁ : ClosedSubgroup (Matrix.unitaryGroup n 𝕜)}
   {G₂ : ClosedSubgroup (Matrix.unitaryGroup m 𝕜)}
 
-/-- **The Lie algebra of a block-diagonal product** consists of the block-diagonal matrices
-`diag(X₁, X₂)` with `X₁` in the Lie algebra of `G₁` and `X₂` in that of `G₂`. -/
+/-- *The Lie algebra of a block-diagonal product* consists of the block-diagonal matrices
+$`\operatorname{diag}(X_1, X_2)` with $`X_1` in the Lie algebra of {lean}`G₁` and $`X_2` in that of
+{lean}`G₂`. -/
 theorem mem_matrixLieAlgebra_fromBlocksProd_iff {X : Matrix (n ⊕ m) (n ⊕ m) 𝕜} :
     X ∈ (G₁.fromBlocksProd G₂).matrixLieAlgebra ↔
       X.toBlocks₁₂ = 0 ∧ X.toBlocks₂₁ = 0 ∧ X.toBlocks₁₁ ∈ G₁.matrixLieAlgebra ∧
@@ -787,7 +831,8 @@ theorem mem_matrixLieAlgebra_fromBlocksProd_iff {X : Matrix (n ⊕ m) (n ⊕ m) 
     rw [Matrix.UnitaryGroup.coe_sum, ← Matrix.fromBlocks_toBlocks X, h₁₂, h₂₁,
       exp_smul_fromBlocks_zero, hg₁t, hg₂t]
 
-/-- The block-diagonal matrix `diag(X₁, X₂)` lies in the Lie algebra of the product. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(X_1, X_2)` lies in the Lie algebra of the
+product. -/
 theorem fromBlocks_mem_matrixLieAlgebra_fromBlocksProd {X₁ X₂}
     (h₁ : X₁ ∈ G₁.matrixLieAlgebra) (h₂ : X₂ ∈ G₂.matrixLieAlgebra) :
     Matrix.fromBlocks X₁ 0 0 X₂ ∈ (G₁.fromBlocksProd G₂).matrixLieAlgebra :=
@@ -802,8 +847,8 @@ theorem eq_fromBlocks_of_mem_matrixLieAlgebra_fromBlocksProd {X : Matrix (n ⊕ 
   exact Matrix.eq_fromBlocks_of_toBlocks₁₂_eq_zero_of_toBlocks₂₁_eq_zero h₁₂ h₂₁
 
 variable (G₁ G₂) in
-/-- The Lie algebra of the block-diagonal product `G₁ × G₂` is the product of the Lie algebras,
-through `diag(X₁, X₂) ↦ (X₁, X₂)`. -/
+/-- The Lie algebra of the block-diagonal product $`G_1 \times G_2` is the product of the Lie
+algebras, through $`\operatorname{diag}(X_1, X_2) \mapsto (X_1, X_2)`. -/
 def matrixLieAlgebraFromBlocksProdEquiv :
     (G₁.fromBlocksProd G₂).matrixLieAlgebra ≃ₗ⁅ℝ⁆ G₁.matrixLieAlgebra × G₂.matrixLieAlgebra where
   toFun X := (⟨(X : Matrix (n ⊕ m) (n ⊕ m) 𝕜).toBlocks₁₁,
@@ -842,7 +887,7 @@ theorem coe_matrixLieAlgebraFromBlocksProdEquiv_snd_apply
       (X : Matrix (n ⊕ m) (n ⊕ m) 𝕜).toBlocks₂₂ :=
   (rfl)
 
-/-- The inverse equivalence is the block-diagonal matrix `diag(X₁, X₂)`. -/
+/-- The inverse equivalence is the block-diagonal matrix $`\operatorname{diag}(X_1, X_2)`. -/
 @[simp]
 theorem coe_matrixLieAlgebraFromBlocksProdEquiv_symm_apply
     (X : G₁.matrixLieAlgebra × G₂.matrixLieAlgebra) :
@@ -850,8 +895,8 @@ theorem coe_matrixLieAlgebraFromBlocksProdEquiv_symm_apply
       Matrix.fromBlocks (X.1 : Matrix n n 𝕜) 0 0 (X.2 : Matrix m m 𝕜) :=
   (rfl)
 
-/-- The adjoint action of `diag(g₁, g₂)` acts on the blocks of the Lie algebra of the product by
-the adjoint actions of `g₁` and `g₂`. -/
+/-- The adjoint action of $`\operatorname{diag}(g_1, g_2)` acts on the blocks of the Lie algebra of
+the product by the adjoint actions of {lean}`g₁` and {lean}`g₂`. -/
 theorem matrixLieAlgebraFromBlocksProdEquiv_matrixAdjointRepresentation {g₁ g₂}
     (h₁ : g₁ ∈ G₁) (h₂ : g₂ ∈ G₂) (X : (G₁.fromBlocksProd G₂).matrixLieAlgebra) :
     G₁.matrixLieAlgebraFromBlocksProdEquiv G₂
@@ -873,8 +918,8 @@ end FromBlocks
 
 section Unique
 
-/-- A matrix over a singleton index type `[Unique n]` lies in the Lie algebra of `U(n)` iff its
-diagonal entry has real part `0`. -/
+/-- A matrix over a singleton index type {lean}`[Unique n]` lies in the Lie algebra of $`U(n)` iff
+its diagonal entry has real part $`0`. -/
 theorem mem_matrixLieAlgebra_unitaryGroup_iff_of_unique [Unique n] (X : Matrix n n 𝕜) :
     X ∈ (unitaryGroup n 𝕜).matrixLieAlgebra ↔ RCLike.re (X default default) = 0 := by
   rw [mem_matrixLieAlgebra_unitaryGroup_iff]
@@ -883,7 +928,7 @@ theorem mem_matrixLieAlgebra_unitaryGroup_iff_of_unique [Unique n] (X : Matrix n
   rw [Subsingleton.elim i default, Subsingleton.elim j default]
   apply RCLike.ext <;> simp [hre]
 
-/-- On a singleton index type (in particular `U(1)`), the Lie algebra is abelian: every Lie
+/-- On a singleton index type (in particular $`U(1)`), the Lie algebra is abelian: every Lie
 bracket vanishes. -/
 @[simp]
 theorem lie_eq_zero_of_unique [Unique n] (X Y : G.matrixLieAlgebra) : ⁅X, Y⁆ = 0 :=
@@ -891,7 +936,7 @@ theorem lie_eq_zero_of_unique [Unique n] (X Y : G.matrixLieAlgebra) : ⁅X, Y⁆
     Matrix.uniqueStarRingEquiv.injective (by simp [Matrix.mul_apply, mul_comm])
   Subtype.ext (by simp [LieRing.of_associative_ring_bracket, hmul])
 
-/-- On a singleton index type (in particular `U(1)`), the adjoint representation is trivial. -/
+/-- On a singleton index type (in particular $`U(1)`), the adjoint representation is trivial. -/
 @[simp]
 theorem matrixAdjointRepresentation_eq_id_of_unique [Unique n] (g : G) :
     G.matrixAdjointRepresentation g = LinearMap.id := by
@@ -908,8 +953,8 @@ section Reindex
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
 /-- A matrix lies in the Lie algebra of
-`(Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G` iff its inverse
-reindexing lies in the Lie algebra of `G`. -/
+{lean}`(Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G` iff its inverse
+reindexing lies in the Lie algebra of {lean}`G`. -/
 @[simp]
 theorem mem_matrixLieAlgebra_reindex_iff (e : n ≃ m) {Y : Matrix m m 𝕜} :
     Y ∈ ((Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G).matrixLieAlgebra ↔
@@ -935,9 +980,9 @@ theorem mem_matrixLieAlgebra_reindex_iff (e : n ≃ m) {Y : Matrix m m 𝕜} :
       (Matrix.reindex e.symm e.symm Y)).trans (by simp [Matrix.reindexLinearEquiv])
 
 variable (G) in
-/-- Reindexing along a bijection `e : n ≃ m` induces a Lie-algebra isomorphism
-from `G.matrixLieAlgebra` to the Lie algebra of
-`(Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G`. -/
+/-- Reindexing along a bijection $`e : n \simeq m` induces a Lie-algebra isomorphism
+from {lean}`G.matrixLieAlgebra` to the Lie algebra of
+{lean}`(Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G`. -/
 def matrixLieAlgebraReindexEquiv (e : n ≃ m) :
     G.matrixLieAlgebra ≃ₗ⁅ℝ⁆
       ((Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso G).matrixLieAlgebra :=
@@ -947,7 +992,8 @@ def matrixLieAlgebraReindexEquiv (e : n ≃ m) :
       exact ⟨fun ⟨X, hX, h⟩ ↦ by simpa [Matrix.reindex_apply, ← h] using hX,
         fun hY ↦ ⟨Matrix.reindex e.symm e.symm Y, hY, by simp [Matrix.reindex_apply]⟩⟩)
 
-/-- The forward map of `matrixLieAlgebraReindexEquiv` reindexes the underlying matrix by `e`. -/
+/-- The forward map of {name}`matrixLieAlgebraReindexEquiv` reindexes the underlying matrix by
+{lean}`e`. -/
 @[simp]
 theorem coe_matrixLieAlgebraReindexEquiv_apply (e : n ≃ m) (X : G.matrixLieAlgebra) :
     ((G.matrixLieAlgebraReindexEquiv e X :
@@ -955,8 +1001,8 @@ theorem coe_matrixLieAlgebraReindexEquiv_apply (e : n ≃ m) (X : G.matrixLieAlg
         Matrix m m 𝕜) = Matrix.reindex e e (X : Matrix n n 𝕜) := by
   simp [matrixLieAlgebraReindexEquiv]
 
-/-- The inverse map of `matrixLieAlgebraReindexEquiv` reindexes the underlying matrix by
-`e.symm`. -/
+/-- The inverse map of {name}`matrixLieAlgebraReindexEquiv` reindexes the underlying matrix by
+{lean}`e.symm`. -/
 @[simp]
 theorem coe_matrixLieAlgebraReindexEquiv_symm_apply (e : n ≃ m)
     (Y : ((Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso
@@ -966,7 +1012,7 @@ theorem coe_matrixLieAlgebraReindexEquiv_symm_apply (e : n ≃ m)
   simp [matrixLieAlgebraReindexEquiv]
 
 /-- Inverse reindexing intertwines the adjoint action of the reindexed subgroup with that of
-`G`. -/
+{lean}`G`. -/
 theorem matrixLieAlgebraReindexEquiv_symm_matrixAdjointRepresentation (e : n ≃ m)
     {g : Matrix.unitaryGroup n 𝕜} (hg : g ∈ G)
     (Y : ((Matrix.unitaryReindexContinuousMulEquiv 𝕜 e).closedSubgroupOrderIso

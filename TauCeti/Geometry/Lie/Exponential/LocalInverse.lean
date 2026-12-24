@@ -9,6 +9,9 @@ import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Local inverse of the Lie-group exponential
 
@@ -20,21 +23,23 @@ tangent-space exponential.
 
 ## Main results
 
-* `mulInvariantLog`: a local logarithm from the group to its tangent Lie algebra.
-* `lieLog`: the same chosen local logarithm, valued in left-invariant derivations.
-* `hasFDerivAt_mulInvariantLogChart_one`: the coordinate logarithm has derivative the identity
-  at the identity coordinate.
-* `eventually_mulInvariantExp_log`: exponential followed after logarithm is locally the identity.
-* `eventually_mulInvariantLog_exp`: logarithm followed after exponential is locally the identity.
-* `TauCeti.eventuallyEq_of_tendsto_of_lieExp_eventuallyEq`: `lieExp` is locally injective at zero,
-  in filter form.
-* `isLocalDiffeomorphAt_lieExp_zero`: the canonical Lie-group exponential is a local
-  `C∞` local diffeomorphism at zero.
-* `isLocalDiffeomorphAt_mulInvariantExpChart_zero`: the fully charted exponential is a local
-  `C∞` local diffeomorphism at zero.
-* `exists_injOn_mulInvariantExp_modelSpace`: exponential is injective near zero.
-* `TauCeti.exists_contMDiffMap_eventually_apply_lieExp_eq`: every smooth germ on the Lie algebra
-  at zero is the pullback along `lieExp` of a globally smooth function on the group.
+* {forward}`mulInvariantLog`: a local logarithm from the group to its tangent Lie algebra.
+* {forward}`lieLog`: the same chosen local logarithm, valued in left-invariant derivations.
+* {forward}`hasFDerivAt_mulInvariantLogChart_one`: the coordinate logarithm has derivative the
+  identity at the identity coordinate.
+* {forward}`eventually_mulInvariantExp_log`: exponential followed after logarithm is locally the
+  identity.
+* {forward}`eventually_mulInvariantLog_exp`: logarithm followed after exponential is locally the
+  identity.
+* {forward}`TauCeti.eventuallyEq_of_tendsto_of_lieExp_eventuallyEq`: {name}`lieExp` is locally
+  injective at zero, in filter form.
+* {forward}`isLocalDiffeomorphAt_lieExp_zero`: the canonical Lie-group exponential is a local
+  $`C^\infty` local diffeomorphism at zero.
+* {forward}`isLocalDiffeomorphAt_mulInvariantExpChart_zero`: the fully charted exponential is a
+  local $`C^\infty` local diffeomorphism at zero.
+* {forward}`exists_injOn_mulInvariantExp_modelSpace`: exponential is injective near zero.
+* {forward}`TauCeti.exists_contMDiffMap_eventually_apply_lieExp_eq`: every smooth germ on the Lie
+  algebra at zero is the pullback along {name}`lieExp` of a globally smooth function on the group.
 -/
 public section
 open Filter Function Manifold
@@ -344,7 +349,7 @@ theorem lieLog_one [FiniteDimensional ℝ E] [LieGroup I ∞ G]
   rw [hlog]
   exact LinearEquiv.map_zero _
 
-/-- Locally around zero, the derivation-valued Lie logarithm is a left inverse to `lieExp`. -/
+/-- Locally around zero, the derivation-valued Lie logarithm is a left inverse to {name}`lieExp`. -/
 theorem eventually_lieLog_lieExp [FiniteDimensional ℝ E] [LieGroup I ∞ G]
     [T2Space G] [BoundarylessManifold I G] :
     ∀ᶠ X in 𝓝 (0 : LeftInvariantDerivation I G),
@@ -409,7 +414,7 @@ theorem eventually_mulInvariantExp_log [FiniteDimensional ℝ E] [LieGroup I ∞
   apply (extChartAt I (1 : G)).injOn (by simpa only [L] using hexp) hg
   simpa only [F, L, mulInvariantExpChart_apply] using hcoord
 
-/-- Locally around the identity, `lieExp` is a left inverse to the derivation-valued Lie
+/-- Locally around the identity, {name}`lieExp` is a left inverse to the derivation-valued Lie
 logarithm. -/
 theorem eventually_lieExp_lieLog [FiniteDimensional ℝ E] [LieGroup I ∞ G]
     [T2Space G] [BoundarylessManifold I G] :
@@ -429,7 +434,7 @@ theorem eventually_lieExp_lieLog [FiniteDimensional ℝ E] [LieGroup I ∞ G]
 
 namespace TauCeti
 
-/-- **The Lie-group exponential is locally injective at zero.** Two functions into the Lie algebra
+/-- *The Lie-group exponential is locally injective at zero.* Two functions into the Lie algebra
 that tend to zero along a filter and have eventually equal exponentials are eventually equal. -/
 theorem eventuallyEq_of_tendsto_of_lieExp_eventuallyEq [FiniteDimensional ℝ E]
     [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G] {α : Type*} {l : Filter α}
@@ -622,8 +627,8 @@ theorem isLocalDiffeomorphAt_lieExp_zero [FiniteDimensional ℝ E]
 
 namespace TauCeti
 
-/-- **Smooth functions with a prescribed germ along the exponential.** Every smooth function `φ`
-on the Lie algebra is, near `0`, the composite of a globally smooth function on `G` with the
+/-- *Smooth functions with a prescribed germ along the exponential.* Every smooth function {lean}`φ`
+on the Lie algebra is, near $`0`, the composite of a globally smooth function on {lean}`G` with the
 exponential. -/
 theorem exists_contMDiffMap_eventually_apply_lieExp_eq [FiniteDimensional ℝ E]
     [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G] {φ : LeftInvariantDerivation I G → ℝ}

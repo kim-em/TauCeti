@@ -16,109 +16,133 @@ import TauCeti.Geometry.Lie.Subgroup.CartanChart
 import TauCeti.Geometry.Lie.Subgroup.LieAlgebra.GroupLieAlgebra
 import TauCeti.Geometry.Lie.Subgroup.Torus.Stabilizer
 import TauCeti.RepresentationTheory.ReflectingHyperplane.FundamentalDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoint stabilizers of torus elements and their root planes
 
-Let `G` be a Lie group with Lie algebra `𝔤` of left-invariant derivations, `B` a separating
-invariant form on `𝔤`, and let `𝔤 = t ⊕ E₁ ⊕ ⋯ ⊕ E_r` be a decomposition into an abelian subspace
-`t` and root planes `E_i` with roots `α_i ∈ t*` (`TauCeti.IsRootPlaneDecomposition B t α E J`).
-For a symmetric positive definite invariant form `B`, as on the Lie algebra of a compact Lie
-group, the root planes of a maximal abelian subspace `t` form such a decomposition
-(`TauCeti.exists_isRootPlaneDecomposition_of_forall_lt`, `TauCeti.exists_isRootPlaneDecomposition`).
-For a maximal torus `T` with Lie algebra `t = Lie(T)` and an invariant inner product,
-`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane` writes `𝔤` as the internal direct sum
-of `t` and two-dimensional root planes with nonzero roots. This file determines the adjoint
-stabilizer `Z_G(X) = {g | Ad_g X = X}` of `X ∈ t` from the roots that vanish at `X`.
+Let $`G` be a Lie group with Lie algebra $`\mathfrak{g}` of left-invariant derivations, $`B` a
+separating invariant form on $`\mathfrak{g}`, and let
+$`\mathfrak{g} = t \oplus E_1 \oplus \cdots \oplus E_r` be a decomposition into an abelian subspace
+$`t` and root planes $`E_i` with roots $`\alpha_i \in t^*`
+({forward_lean}`TauCeti.IsRootPlaneDecomposition B t α E J`). For a symmetric positive definite
+invariant form $`B`, as on the Lie algebra of a compact Lie group, the root planes of a maximal
+abelian subspace $`t` form such a decomposition
+({name (scope := "TauCeti.Algebra.Lie.InvariantForm.RootPlane.Decomposition")}`TauCeti.exists_isRootPlaneDecomposition_of_forall_lt`,
+{name (scope := "TauCeti.Algebra.Lie.InvariantForm.RootPlane.Decomposition")}`TauCeti.exists_isRootPlaneDecomposition`).
+For a maximal torus $`T` with Lie algebra $`t = \operatorname{Lie}(T)` and an invariant inner
+product,
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.Torus.Root.Plane")}`TauCeti.Lie.IsMaximalTorus.exists_isInternal_isRootPlane`
+writes $`\mathfrak{g}` as the internal direct sum of $`t` and two-dimensional root planes with
+nonzero roots. This file determines the adjoint stabilizer
+$`Z_G(X) = \{g \mid \operatorname{Ad}_g X = X\}` of $`X \in t` from the roots that vanish at $`X`.
 
-* **Its Lie algebra.** The Lie algebra of `Z_G(X)` is the centralizer of `X`
-  (`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`), which is `t`
-  together with the root planes whose roots vanish at `X`:
+* *Its Lie algebra.* The Lie algebra of $`Z_G(X)` is the centralizer of $`X`
+  ({name}`TauCeti.Lie.lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`), which is
+  $`t` together with the root planes whose roots vanish at $`X`:
 
-  `Lie Z_G(X) = t ⊕ ⨁ {E_i | α_i(X) = 0}`
+  $`\operatorname{Lie} Z_G(X) = t \oplus \bigoplus \{E_i \mid \alpha_i(X) = 0\}`
 
-  (`toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`). A nonzero
-  vector of a root plane lies in it exactly when its root vanishes at `X`
-  (`IsRootPlane.mem_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff`), and
-  the codimension of `Lie Z_G(X)` in `𝔤` is the total dimension
-  `dim (𝔤 ⧸ Lie Z_G(X)) = ∑ {dim E_i | α_i(X) ≠ 0}` of the remaining planes, which is the
-  dimension of the orbit `G/Z_G(X)` once that is identified as a manifold
-  (`finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`).
-* **Comparing stabilizers.** When every plane is nonzero, `Lie Z_G(X) ≤ Lie Z_G(Y)` exactly when
-  every root vanishing at `X` vanishes at `Y`
-  (`lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff`). For a compact
-  connected group the stabilizers are connected and closed, so they are determined by their Lie
-  algebras, and the same holds for the stabilizers themselves:
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation)}`toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`).
+  A nonzero vector of a root plane lies in it exactly when its root vanishes at $`X`
+  ({forward (full := TauCeti.IsRootPlane.mem_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff)}`IsRootPlane.mem_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff`),
+  and the codimension of $`\operatorname{Lie} Z_G(X)` in $`\mathfrak{g}` is the total dimension
+  $`\dim(\mathfrak{g} / \operatorname{Lie} Z_G(X)) = \sum \{\dim E_i \mid \alpha_i(X) \ne 0\}` of
+  the remaining planes, which is the dimension of the orbit $`G/Z_G(X)` once that is identified as a
+  manifold
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation)}`finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`).
+* *Comparing stabilizers.* When every plane is nonzero,
+  $`\operatorname{Lie} Z_G(X) \le \operatorname{Lie} Z_G(Y)` exactly when every root vanishing at
+  $`X` vanishes at $`Y`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff)}`lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff`).
+  For a compact connected group the stabilizers are connected and closed, so they are determined by
+  their Lie algebras, and the same holds for the stabilizers themselves:
 
-  `Z_G(X) ≤ Z_G(Y) ↔ ∀ i, α_i(X) = 0 → α_i(Y) = 0`
+  $`Z_G(X) \le Z_G(Y) \iff \forall i,\ \alpha_i(X) = 0 \to \alpha_i(Y) = 0`
 
-  (`stabilizer_continuousAdjointRepresentation_le_iff`). Thus the stabilizer `Z_G(X)` itself, not
-  just its conjugacy class, is determined by the set of roots vanishing at `X`, the pattern of root
-  hyperplanes through `X` (`stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff`).
-  Since the roots not vanishing at `X` do not vanish near `X`, every `Y ∈ t` close enough to `X`
-  has `Z_G(Y) ≤ Z_G(X)` (`eventually_stabilizer_continuousAdjointRepresentation_le`).
-  Conjugate stabilizers can have different patterns: in `SU(3)`, an element where only `α₁`
-  vanishes and one where only `α₂` vanishes have conjugate stabilizers. So stabilizer types, the
-  conjugacy classes of stabilizers, correspond to vanishing patterns only up to the Weyl group. On
-  a closed Weyl chamber these patterns are its faces; that comparison needs the Weyl group and is
-  made in `TauCeti.Geometry.Lie.Subgroup.Weyl.StabilizerType`.
-* **Regular elements.** If the roots are nonzero, `Lie Z_G(X) = t` exactly when no root vanishes
-  at `X` (`toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_eq_iff`),
-  and for a torus `T`, such as a maximal torus, of a compact connected group with `t = Lie(T)`,
-  `Z_G(X) = T` exactly when `X` is regular (`stabilizer_continuousAdjointRepresentation_eq_iff`).
-  The same holds for a decomposition of the tangent Lie algebra `GroupLieAlgebra I G` over the image
-  of `Lie(T)` (`stabilizer_adjointRepresentation_eq_iff`), and then, for an `Ad`-invariant
-  separating form `B`, the coadjoint stabilizer of the covector `B X` is `T` exactly when `X` is
-  regular (`stabilizer_coadjointRepresentation_apply_eq_iff`). More generally the stabilizers of
-  `X, Y ∈ t` in the tangent Lie algebra, and those of the covectors `B X` and `B Y`, compare by the
-  roots vanishing at `X` and `Y` (`stabilizer_adjointRepresentation_le_iff`,
-  `stabilizer_coadjointRepresentation_apply_le_iff`). For a maximal torus, if the
-  covectors `B p` and `B q` of `p, q ∈ t` lie in one coadjoint orbit and `q` is regular, then so is
-  `p`, since the stabilizer of `B p` contains `T` and is conjugate to `T`
-  (`apply_ne_zero_of_orbitRel_coadjointRepresentation`).
-* **Covectors vanishing on the root planes.** When no root vanishes, every covector vanishing on
-  the sum of the root planes is a covector `B p` with `p ∈ t`, so `T` fixes it
-  (`le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator`).
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_le_iff)}`stabilizer_continuousAdjointRepresentation_le_iff`).
+  Thus the stabilizer $`Z_G(X)` itself, not just its conjugacy class, is determined by the set of
+  roots vanishing at $`X`, the pattern of root hyperplanes through $`X`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff)}`stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff`).
+  Since the roots not vanishing at $`X` do not vanish near $`X`, every $`Y \in t` close enough to
+  $`X` has $`Z_G(Y) \le Z_G(X)`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.eventually_stabilizer_continuousAdjointRepresentation_le)}`eventually_stabilizer_continuousAdjointRepresentation_le`).
+  Conjugate stabilizers can have different patterns: in $`\operatorname{SU}(3)`, an element where
+  only $`\alpha_1` vanishes and one where only $`\alpha_2` vanishes have conjugate stabilizers. So
+  stabilizer types, the conjugacy classes of stabilizers, correspond to vanishing patterns only up
+  to the Weyl group. On a closed Weyl chamber these patterns are its faces; that comparison needs
+  the Weyl group and is made in
+  {module -checked}`TauCeti.Geometry.Lie.Subgroup.Weyl.StabilizerType`.
+* *Regular elements.* If the roots are nonzero, $`\operatorname{Lie} Z_G(X) = t` exactly when no
+  root vanishes at $`X`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_eq_iff)}`toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_eq_iff`),
+  and for a torus $`T`, such as a maximal torus, of a compact connected group with
+  $`t = \operatorname{Lie}(T)`, $`Z_G(X) = T` exactly when $`X` is regular
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_iff)}`stabilizer_continuousAdjointRepresentation_eq_iff`).
+  The same holds for a decomposition of the tangent Lie algebra {name}`GroupLieAlgebra` of $`I` and
+  $`G` over the image of $`\operatorname{Lie}(T)`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_adjointRepresentation_eq_iff)}`stabilizer_adjointRepresentation_eq_iff`),
+  and then, for an {name}`TauCeti.Lie.Ad`-invariant separating form $`B`, the coadjoint stabilizer
+  of the covector $`B(X)` is $`T` exactly when $`X` is regular
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_coadjointRepresentation_apply_eq_iff)}`stabilizer_coadjointRepresentation_apply_eq_iff`).
+  More generally the stabilizers of $`X, Y \in t` in the tangent Lie algebra, and those of the
+  covectors $`B(X)` and $`B(Y)`, compare by the roots vanishing at $`X` and $`Y`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_adjointRepresentation_le_iff)}`stabilizer_adjointRepresentation_le_iff`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_coadjointRepresentation_apply_le_iff)}`stabilizer_coadjointRepresentation_apply_le_iff`).
+  For a maximal torus, if the covectors $`B(p)` and $`B(q)` of $`p, q \in t` lie in one coadjoint
+  orbit and $`q` is regular, then so is $`p`, since the stabilizer of $`B(p)` contains $`T` and is
+  conjugate to $`T`
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.apply_ne_zero_of_orbitRel_coadjointRepresentation)}`apply_ne_zero_of_orbitRel_coadjointRepresentation`).
+* *Covectors vanishing on the root planes.* When no root vanishes, every covector vanishing on the
+  sum of the root planes is a covector $`B(p)` with $`p \in t`, so $`T` fixes it
+  ({forward (full := TauCeti.IsRootPlaneDecomposition.le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator)}`le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator`).
 
-Connectedness of `G` is needed for the group statements: in `O(2)`, with `T = SO(2)` and no roots,
-the stabilizer of `0` is all of `O(2)`, not `T`.
+Connectedness of $`G` is needed for the group statements: in $`O(2)`, with
+$`T = \operatorname{SO}(2)` and no roots, the stabilizer of $`0` is all of $`O(2)`, not $`T`.
 
-Unqualified names above and below are in the namespace `TauCeti.IsRootPlaneDecomposition`; names
-starting with `IsRootPlane.` are in the namespace `TauCeti`.
+Unqualified names above and below are in the namespace {name}`TauCeti.IsRootPlaneDecomposition`;
+names starting with {lit}`IsRootPlane.` are in the namespace TauCeti.
 
 ## Main results
 
-* `toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`: the Lie
-  algebra of `Z_G(X)` is `t` plus the root planes with `α_i(X) = 0`.
-* `finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`: the
-  codimension of the Lie algebra of `Z_G(X)` in `𝔤`.
-* `lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff`,
-  `stabilizer_continuousAdjointRepresentation_le_iff`,
-  `stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff`: the stabilizers of `X, Y ∈ t`
-  are compared by the roots vanishing at `X` and `Y`.
-* `eventually_stabilizer_continuousAdjointRepresentation_le`: stabilizers of points of `t` near
-  `X` lie in `Z_G(X)`.
-* `stabilizer_continuousAdjointRepresentation_eq_iff`, `stabilizer_adjointRepresentation_eq_iff`:
-  the stabilizer of `X` is the torus exactly when `X` is regular.
-* `stabilizer_coadjointRepresentation_apply_eq_iff`: the coadjoint stabilizer of `B X` is the torus
-  exactly when `X` is regular.
-* `mem_lieSubalgebraOfSubgroup_of_lie_eq_zero`: a derivation commuting with a regular element
-  belongs to the Lie algebra of any subgroup whose tangent Lie algebra contains `t`.
-* `isMaximalTorus_of_forall_apply_ne_zero`: a torus whose Lie algebra contains `t` is maximal
-  if `t` contains a regular element. The ambient group may be disconnected or noncompact.
-* `stabilizer_adjointRepresentation_le_iff`, `stabilizer_coadjointRepresentation_apply_le_iff`: the
-  same comparison of stabilizers by vanishing roots in the tangent Lie algebra and for the
-  covectors `B X`.
-* `apply_ne_zero_of_orbitRel_coadjointRepresentation`: for a maximal torus, regularity is constant
-  on the points of `t` whose covectors lie in one coadjoint orbit.
-* `le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator`: the torus fixes the covectors
-  vanishing on the root planes.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation)}`toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`:
+  the Lie algebra of $`Z_G(X)` is $`t` plus the root planes with $`\alpha_i(X) = 0`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation)}`finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation`:
+  the codimension of the Lie algebra of $`Z_G(X)` in $`\mathfrak{g}`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff)}`lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_le_iff)}`stabilizer_continuousAdjointRepresentation_le_iff`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff)}`stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff`:
+  the stabilizers of $`X, Y \in t` are compared by the roots vanishing at $`X` and $`Y`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.eventually_stabilizer_continuousAdjointRepresentation_le)}`eventually_stabilizer_continuousAdjointRepresentation_le`:
+  stabilizers of points of $`t` near $`X` lie in $`Z_G(X)`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_continuousAdjointRepresentation_eq_iff)}`stabilizer_continuousAdjointRepresentation_eq_iff`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_adjointRepresentation_eq_iff)}`stabilizer_adjointRepresentation_eq_iff`:
+  the stabilizer of $`X` is the torus exactly when $`X` is regular.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_coadjointRepresentation_apply_eq_iff)}`stabilizer_coadjointRepresentation_apply_eq_iff`:
+  the coadjoint stabilizer of $`B(X)` is the torus exactly when $`X` is regular.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.mem_lieSubalgebraOfSubgroup_of_lie_eq_zero)}`mem_lieSubalgebraOfSubgroup_of_lie_eq_zero`:
+  a derivation commuting with a regular element belongs to the Lie algebra of any subgroup whose
+  tangent Lie algebra contains $`t`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.isMaximalTorus_of_forall_apply_ne_zero)}`isMaximalTorus_of_forall_apply_ne_zero`:
+  a torus whose Lie algebra contains $`t` is maximal if $`t` contains a regular element. The ambient
+  group may be disconnected or noncompact.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_adjointRepresentation_le_iff)}`stabilizer_adjointRepresentation_le_iff`,
+  {forward (full := TauCeti.IsRootPlaneDecomposition.stabilizer_coadjointRepresentation_apply_le_iff)}`stabilizer_coadjointRepresentation_apply_le_iff`:
+  the same comparison of stabilizers by vanishing roots in the tangent Lie algebra and for the
+  covectors $`B(X)`.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.apply_ne_zero_of_orbitRel_coadjointRepresentation)}`apply_ne_zero_of_orbitRel_coadjointRepresentation`:
+  for a maximal torus, regularity is constant on the points of $`t` whose covectors lie in one
+  coadjoint orbit.
+* {forward (full := TauCeti.IsRootPlaneDecomposition.le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator)}`le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator`:
+  the torus fixes the covectors vanishing on the root planes.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter V, § 2.
-* M. M. Alexandrino and R. G. Bettiol, *Lie Groups and Geometric Aspects of Isometric Actions*,
+* M. M. Alexandrino and R. G. Bettiol, _Lie Groups and Geometric Aspects of Isometric Actions_,
   Springer, 2015, Lemma 4.26 and Theorem 4.31.
 -/
 
@@ -149,9 +173,9 @@ namespace IsRootPlane
 
 variable {α : Dual ℝ t} {V : Submodule ℝ (LeftInvariantDerivation I G)} {J : Module.End ℝ V}
 
-/-- **Root planes in the Lie algebra of the stabilizer.** A vector `v` of a root plane `E` with
-root `α` lies in the Lie algebra of the adjoint stabilizer of `X ∈ t` exactly when `α(X) = 0` or
-`v = 0`. -/
+/-- *Root planes in the Lie algebra of the stabilizer.* A vector {lean}`v` of a root plane {lean}`E`
+with root {lean}`α` lies in the Lie algebra of the adjoint stabilizer of $`X \in t` exactly when
+$`\alpha(X) = 0` or $`v = 0`. -/
 theorem mem_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff
     (h : IsRootPlane B t α V J) (X : t) (v : V) :
     (v : LeftInvariantDerivation I G) ∈ lieSubalgebraOfSubgroup (I := I)
@@ -160,8 +184,8 @@ theorem mem_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_i
   rw [lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation, mem_lieAnnihilator,
     ← lie_skew, neg_eq_zero, h.lie_eq_zero_iff]
 
-/-- A nonzero root plane `E` with root `α` lies in the Lie algebra of the adjoint stabilizer of
-`X ∈ t` exactly when `α(X) = 0`. -/
+/-- A nonzero root plane {lean}`E` with root {lean}`α` lies in the Lie algebra of the adjoint
+stabilizer of $`X \in t` exactly when $`\alpha(X) = 0`. -/
 theorem le_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_iff
     (h : IsRootPlane B t α V J) (X : t) (hV : V ≠ ⊥) :
     V ≤ (lieSubalgebraOfSubgroup (I := I)
@@ -185,9 +209,10 @@ variable {ι : Type*} {T : Subgroup G} {B : LinearMap.BilinForm ℝ (GroupLieAlg
   {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}
   {V : ι → Submodule ℝ (GroupLieAlgebra I G)} {J : (i : ι) → Module.End ℝ (V i)}
 
-/-- **A derivation commuting with a regular element belongs to the subgroup Lie algebra.**
-Suppose the tangent Lie algebra of `T` contains `t`. If the image `X` of `D` lies in `t` and no
-root of a nonzero plane vanishes there, every derivation commuting with `D` lies in `Lie(T)`. -/
+/-- *A derivation commuting with a regular element belongs to the subgroup Lie algebra.* Suppose the
+tangent Lie algebra of {lean}`T` contains {lean}`t`. If the image {lean}`X` of {lean}`D` lies in
+{lean}`t` and no root of a nonzero plane vanishes there, every derivation commuting with {lean}`D`
+lies in $`\operatorname{Lie}(T)`. -/
 theorem mem_lieSubalgebraOfSubgroup_of_lie_eq_zero (hD : IsRootPlaneDecomposition B t α V J)
     (ht : t ≤ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule.map
       (leftInvariantDerivationLieEquivGroupLieAlgebra (I := I) (G := G)
@@ -202,10 +227,10 @@ theorem mem_lieSubalgebraOfSubgroup_of_lie_eq_zero (hD : IsRootPlaneDecompositio
     (by rw [← hDX, ← LieEquiv.map_lie, hY, map_zero])
   simpa only [LieEquiv.symm_apply_apply] using mem_map_lieSubalgebraOfSubgroup_iff.mp (ht hYt)
 
-/-- **A torus containing a regular element of a root-plane decomposition is maximal.**
-Suppose `t` lies in the tangent Lie algebra of a torus `T`, and no root of a nonzero plane
-vanishes at `X ∈ t`. Then `T` is a maximal torus, even for a disconnected or noncompact ambient
-group. -/
+/-- *A torus containing a regular element of a root-plane decomposition is maximal.* Suppose
+{lean}`t` lies in the tangent Lie algebra of a torus {lean}`T`, and no root of a nonzero plane
+vanishes at $`X \in t`. Then {lean}`T` is a maximal torus, even for a disconnected or noncompact
+ambient group. -/
 theorem isMaximalTorus_of_forall_apply_ne_zero
     (hD : IsRootPlaneDecomposition B t α V J) (hT : IsTorus T)
     (ht : t ≤ (lieSubalgebraOfSubgroup (I := I) T).toSubmodule.map
@@ -223,9 +248,9 @@ variable {ι : Type*} [Finite ι] {α : ι → Dual ℝ t}
 /-! ### The Lie algebra of the stabilizer -/
 
 omit [Finite ι] in
-/-- **The Lie algebra of the adjoint stabilizer of a torus element.** For a separating invariant
-form and `X ∈ t`, the Lie algebra of `Z_G(X) = {g | Ad_g X = X}` is `t` together with the root
-planes whose roots vanish at `X`. -/
+/-- *The Lie algebra of the adjoint stabilizer of a torus element.* For a separating invariant form
+and $`X \in t`, the Lie algebra of $`Z_G(X) = \{g \mid \operatorname{Ad}_g X = X\}` is {lean}`t`
+together with the root planes whose roots vanish at {lean}`X`. -/
 theorem toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation [Fintype ι]
     (hD : IsRootPlaneDecomposition B t α V J) (hB : B.lieInvariant (LeftInvariantDerivation I G))
     (hsep : B.SeparatingLeft) (X : t) :
@@ -237,10 +262,10 @@ theorem toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresen
     ← lieAnnihilator_bilinForm_apply_eq_of_lieInvariant hB hsep, hD.lieAnnihilator_eq hB hsep X]
 
 omit [Finite ι] in
-/-- **The codimension of the Lie algebra of the stabilizer of a torus element.** For a separating
-invariant form and `X ∈ t`, the quotient of `𝔤` by the Lie algebra of `Z_G(X)` has dimension
-`∑ {dim E_i | α_i(X) ≠ 0}`. This is the dimension of the orbit `G/Z_G(X)` once that is identified
-as a manifold, which is not done here. -/
+/-- *The codimension of the Lie algebra of the stabilizer of a torus element.* For a separating
+invariant form and $`X \in t`, the quotient of $`\mathfrak{g}` by the Lie algebra of $`Z_G(X)` has
+dimension $`\sum \{\dim E_i \mid \alpha_i(X) \ne 0\}`. This is the dimension of the orbit
+$`G/Z_G(X)` once that is identified as a manifold, which is not done here. -/
 theorem finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation
     [Fintype ι] (hD : IsRootPlaneDecomposition B t α V J)
     (hB : B.lieInvariant (LeftInvariantDerivation I G)) (hsep : B.SeparatingLeft) (X : t) :
@@ -256,9 +281,9 @@ theorem finrank_quotient_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRep
 
 /-! ### Comparing stabilizers -/
 
-/-- **Comparing stabilizers in the Lie algebra.** For a separating invariant form whose root planes
-are nonzero and `X, Y ∈ t`, the Lie algebra of `Z_G(X)` lies in that of `Z_G(Y)` exactly when
-every root vanishing at `X` vanishes at `Y`. -/
+/-- *Comparing stabilizers in the Lie algebra.* For a separating invariant form whose root planes
+are nonzero and $`X, Y \in t`, the Lie algebra of $`Z_G(X)` lies in that of $`Z_G(Y)` exactly when
+every root vanishing at {lean}`X` vanishes at {lean}`Y`. -/
 theorem lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_le_iff
     (hD : IsRootPlaneDecomposition B t α V J)
     (hB : B.lieInvariant (LeftInvariantDerivation I G)) (hsep : B.SeparatingLeft)
@@ -288,10 +313,10 @@ section Compact
 
 variable [CompactSpace G] [ConnectedSpace G]
 
-/-- **Comparing the stabilizers of a compact connected group.** For a separating invariant form
-whose root planes are nonzero and `X, Y ∈ t`, the adjoint stabilizer `Z_G(X)` lies in `Z_G(Y)`
-exactly when every root vanishing at `X` vanishes at `Y`. The stabilizers are closed and connected,
-so each is determined by its Lie algebra. -/
+/-- *Comparing the stabilizers of a compact connected group.* For a separating invariant form whose
+root planes are nonzero and $`X, Y \in t`, the adjoint stabilizer $`Z_G(X)` lies in $`Z_G(Y)`
+exactly when every root vanishing at {lean}`X` vanishes at {lean}`Y`. The stabilizers are closed and
+connected, so each is determined by its Lie algebra. -/
 theorem stabilizer_continuousAdjointRepresentation_le_iff
     (hD : IsRootPlaneDecomposition B t α V J)
     (hB : B.lieInvariant (LeftInvariantDerivation I G)) (hsep : B.SeparatingLeft)
@@ -307,10 +332,10 @@ theorem stabilizer_continuousAdjointRepresentation_le_iff
     (isConnected_stabilizer_continuousAdjointRepresentation _).isPreconnected
     (isClosed_stabilizer_continuousAdjointRepresentation _)⟩
 
-/-- **Equal adjoint stabilizers have equal root vanishing patterns.** For a compact connected
-group, a separating invariant form whose root planes are nonzero and `X, Y ∈ t`, the adjoint
-stabilizers of `X` and `Y` agree exactly when the same roots vanish at `X` and at `Y`. This is
-equality of the stabilizers, not of their conjugacy classes: stabilizer types correspond to
+/-- *Equal adjoint stabilizers have equal root vanishing patterns.* For a compact connected group, a
+separating invariant form whose root planes are nonzero and $`X, Y \in t`, the adjoint stabilizers
+of {lean}`X` and {lean}`Y` agree exactly when the same roots vanish at {lean}`X` and at {lean}`Y`.
+This is equality of the stabilizers, not of their conjugacy classes: stabilizer types correspond to
 vanishing patterns only up to the Weyl group. -/
 theorem stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff
     (hD : IsRootPlaneDecomposition B t α V J)
@@ -326,10 +351,10 @@ theorem stabilizer_continuousAdjointRepresentation_eq_stabilizer_iff
   exact ⟨fun h i ↦ ⟨h.1 i, h.2 i⟩, fun h ↦ ⟨fun i ↦ (h i).1, fun i ↦ (h i).2⟩⟩
 
 open Filter Topology in
-/-- **Stabilizers near a point of `t` are smaller.** For a compact connected Lie group, a
-separating invariant form, and a decomposition of `𝔤` over `t` into nonzero root planes, every
-`Y ∈ t` close enough to `X ∈ t` has adjoint stabilizer `Z_G(Y) ≤ Z_G(X)`: the finitely many roots
-not vanishing at `X` do not vanish near `X`. -/
+/-- *Stabilizers near a point of {lean}`t` are smaller.* For a compact connected Lie group, a
+separating invariant form, and a decomposition of $`\mathfrak{g}` over {lean}`t` into nonzero root
+planes, every $`Y \in t` close enough to $`X \in t` has adjoint stabilizer $`Z_G(Y) \le Z_G(X)`: the
+finitely many roots not vanishing at {lean}`X` do not vanish near {lean}`X`. -/
 theorem eventually_stabilizer_continuousAdjointRepresentation_le
     (hD : IsRootPlaneDecomposition B t α V J) (hB : B.lieInvariant (LeftInvariantDerivation I G))
     (hsep : B.SeparatingLeft) (hV : ∀ i, V i ≠ ⊥) (X : t) :
@@ -353,9 +378,9 @@ end Compact
 
 /-! ### Regular elements -/
 
-/-- **The stabilizer of a regular element.** For a separating invariant form whose roots and root
-planes are nonzero and `X ∈ t`, the Lie algebra of `Z_G(X)` is `t` exactly when no root vanishes
-at `X`. -/
+/-- *The stabilizer of a regular element.* For a separating invariant form whose roots and root
+planes are nonzero and $`X \in t`, the Lie algebra of $`Z_G(X)` is {lean}`t` exactly when no root
+vanishes at {lean}`X`. -/
 theorem toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation_eq_iff
     (hD : IsRootPlaneDecomposition B t α V J) (hB : B.lieInvariant (LeftInvariantDerivation I G))
     (hsep : B.SeparatingLeft) (hα : ∀ i, α i ≠ 0) (hV : ∀ i, V i ≠ ⊥) (X : t) :
@@ -378,10 +403,11 @@ theorem toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresen
   · rw [hD.toSubmodule_lieSubalgebraOfSubgroup_stabilizer_continuousAdjointRepresentation hB hsep X]
     simp [h]
 
-/-- **The stabilizer of a regular element is the torus.** Let `T` be a torus of a compact connected
-Lie group, for instance a maximal torus, and decompose the Lie algebra into `t = Lie(T)` and
-nonzero root planes with nonzero roots, for a separating invariant form. Then `X ∈ t` has adjoint
-stabilizer `Z_G(X) = T` exactly when no root vanishes at `X`. -/
+/-- *The stabilizer of a regular element is the torus.* Let {lean}`T` be a torus of a compact
+connected Lie group, for instance a maximal torus, and decompose the Lie algebra into
+$`t = \operatorname{Lie}(T)` and nonzero root planes with nonzero roots, for a separating invariant
+form. Then $`X \in t` has adjoint stabilizer $`Z_G(X) = T` exactly when no root vanishes at
+{lean}`X`. -/
 theorem stabilizer_continuousAdjointRepresentation_eq_iff [CompactSpace G] [ConnectedSpace G]
     {T : Subgroup G} (hT : IsTorus T) (ht : (lieSubalgebraOfSubgroup (I := I) T).toSubmodule = t)
     (hD : IsRootPlaneDecomposition B t α V J) (hB : B.lieInvariant (LeftInvariantDerivation I G))
@@ -399,9 +425,9 @@ theorem stabilizer_continuousAdjointRepresentation_eq_iff [CompactSpace G] [Conn
     (isConnected_stabilizer_continuousAdjointRepresentation _).isPreconnected hTc h.le
 
 omit [T2Space G] [Finite ι] in
-/-- Pull a decomposition of the tangent Lie algebra `GroupLieAlgebra I G` for a separating form
-`B` back along evaluation at the identity: the pulled-back form on the left-invariant derivations
-is separating, and the pulled-back subspaces decompose for it with the same roots. -/
+/-- Pull a decomposition of the tangent Lie algebra {lean}`GroupLieAlgebra I G` for a separating
+form {lean}`B` back along evaluation at the identity: the pulled-back form on the left-invariant
+derivations is separating, and the pulled-back subspaces decompose for it with the same roots. -/
 private theorem comap_leftInvariantDerivation
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)} {t : Submodule ℝ (GroupLieAlgebra I G)}
     {α : ι → Dual ℝ t} {V : ι → Submodule ℝ (GroupLieAlgebra I G)}
@@ -420,12 +446,13 @@ private theorem comap_leftInvariantDerivation
   rw [map_zero]
   exact hsep _ fun y ↦ by simpa using hx (e.symm y)
 
-/-- **The stabilizer of a regular element of the tangent Lie algebra.** Let `T` be a torus of a
+/-- *The stabilizer of a regular element of the tangent Lie algebra.* Let {lean}`T` be a torus of a
 compact connected Lie group, for instance a maximal torus, and decompose the tangent Lie algebra
-`GroupLieAlgebra I G` into the image `t` of `Lie(T)` and nonzero root planes with nonzero roots,
-for a separating invariant form. Then `X ∈ t` has adjoint stabilizer `Z_G(X) = T` exactly when no
-root vanishes at `X`. This is `stabilizer_continuousAdjointRepresentation_eq_iff`, transported
-along evaluation at the identity. -/
+{lean}`GroupLieAlgebra I G` into the image {lean}`t` of $`\operatorname{Lie}(T)` and nonzero root
+planes with nonzero roots, for a separating invariant form. Then $`X \in t` has adjoint stabilizer
+$`Z_G(X) = T` exactly when no root vanishes at {lean}`X`. This is
+{name}`stabilizer_continuousAdjointRepresentation_eq_iff`, transported along evaluation at the
+identity. -/
 theorem stabilizer_adjointRepresentation_eq_iff [CompactSpace G] [ConnectedSpace G]
     {T : Subgroup G} (hT : IsTorus T) {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}
@@ -452,10 +479,11 @@ theorem stabilizer_adjointRepresentation_eq_iff [CompactSpace G] [ConnectedSpace
   · ext H
     simpa using LinearMap.congr_fun h (e.symm.toLinearEquiv.submoduleMap t H)
 
-/-- **The coadjoint stabilizer of a regular covector.** Let `T` be a torus of a compact connected
-Lie group and decompose the tangent Lie algebra into the image `t` of `Lie(T)` and nonzero root
-planes with nonzero roots, for a separating `Ad`-invariant form `B`. Then for `X ∈ t` the covector
-`B X` has coadjoint stabilizer `T` exactly when no root vanishes at `X`. -/
+/-- *The coadjoint stabilizer of a regular covector.* Let {lean}`T` be a torus of a compact
+connected Lie group and decompose the tangent Lie algebra into the image {lean}`t` of
+$`\operatorname{Lie}(T)` and nonzero root planes with nonzero roots, for a separating
+{name}`Ad`-invariant form {lean}`B`. Then for $`X \in t` the covector {lean}`B X` has coadjoint
+stabilizer {lean}`T` exactly when no root vanishes at {lean}`X`. -/
 theorem stabilizer_coadjointRepresentation_apply_eq_iff [CompactSpace G] [ConnectedSpace G]
     {T : Subgroup G} (hT : IsTorus T) {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}
@@ -471,11 +499,12 @@ theorem stabilizer_coadjointRepresentation_apply_eq_iff [CompactSpace G] [Connec
   exact hD.stabilizer_adjointRepresentation_eq_iff hT ht
     (lieInvariant_of_isInvariantForm_adjointRepresentation hB) hsep hα hV X
 
-/-- **Comparing the stabilizers of points of the tangent Lie algebra.** For a compact connected Lie
-group, decompose the tangent Lie algebra `GroupLieAlgebra I G` into `t` and nonzero root planes,
-for a separating invariant form. Then for `X, Y ∈ t`, `Z_G(X) ≤ Z_G(Y)` exactly when every root
-vanishing at `X` vanishes at `Y`. This is `stabilizer_continuousAdjointRepresentation_le_iff`,
-transported along evaluation at the identity. -/
+/-- *Comparing the stabilizers of points of the tangent Lie algebra.* For a compact connected Lie
+group, decompose the tangent Lie algebra {lean}`GroupLieAlgebra I G` into {lean}`t` and nonzero root
+planes, for a separating invariant form. Then for $`X, Y \in t`, $`Z_G(X) \le Z_G(Y)` exactly when
+every root vanishing at {lean}`X` vanishes at {lean}`Y`. This is
+{name}`stabilizer_continuousAdjointRepresentation_le_iff`, transported along evaluation at the
+identity. -/
 theorem stabilizer_adjointRepresentation_le_iff [CompactSpace G] [ConnectedSpace G]
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)} {t : Submodule ℝ (GroupLieAlgebra I G)}
     {α : ι → Dual ℝ t} {V : ι → Submodule ℝ (GroupLieAlgebra I G)}
@@ -495,10 +524,10 @@ theorem stabilizer_adjointRepresentation_le_iff [CompactSpace G] [ConnectedSpace
     stabilizer_adjointRepresentation_eq_stabilizer_continuousAdjointRepresentation]
   simpa [e] using key
 
-/-- **Comparing coadjoint stabilizers of torus covectors.** For a compact connected Lie group,
-decompose the tangent Lie algebra into `t` and nonzero root planes, for a separating
-`Ad`-invariant form `B`. Then for `X, Y ∈ t` the coadjoint stabilizer of `B X` lies in that of
-`B Y` exactly when every root vanishing at `X` vanishes at `Y`. -/
+/-- *Comparing coadjoint stabilizers of torus covectors.* For a compact connected Lie group,
+decompose the tangent Lie algebra into {lean}`t` and nonzero root planes, for a separating
+{name}`Ad`-invariant form {lean}`B`. Then for $`X, Y \in t` the coadjoint stabilizer of {lean}`B X`
+lies in that of {lean}`B Y` exactly when every root vanishing at {lean}`X` vanishes at {lean}`Y`. -/
 theorem stabilizer_coadjointRepresentation_apply_le_iff [CompactSpace G] [ConnectedSpace G]
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)} {t : Submodule ℝ (GroupLieAlgebra I G)}
     {α : ι → Dual ℝ t} {V : ι → Submodule ℝ (GroupLieAlgebra I G)}
@@ -513,11 +542,11 @@ theorem stabilizer_coadjointRepresentation_apply_le_iff [CompactSpace G] [Connec
   exact hD.stabilizer_adjointRepresentation_le_iff
     (lieInvariant_of_isInvariantForm_adjointRepresentation hB) hsep hV X Y
 
-/-- **Regularity is constant along coadjoint orbits in `t`.** Let `T` be a maximal torus of a
-compact connected Lie group, and decompose the tangent Lie algebra into the image `t` of `Lie(T)`
-and nonzero root planes, for a separating `Ad`-invariant form `B`. If the covectors `B p` and `B q`
-of two points `p, q ∈ t` lie in one coadjoint orbit and no root vanishes at `q`, then no root
-vanishes at `p`. -/
+/-- *Regularity is constant along coadjoint orbits in {lean}`t`.* Let {lean}`T` be a maximal torus
+of a compact connected Lie group, and decompose the tangent Lie algebra into the image {lean}`t` of
+$`\operatorname{Lie}(T)` and nonzero root planes, for a separating {name}`Ad`-invariant form
+{lean}`B`. If the covectors {lean}`B p` and {lean}`B q` of two points $`p, q \in t` lie in one
+coadjoint orbit and no root vanishes at {lean}`q`, then no root vanishes at {lean}`p`. -/
 theorem apply_ne_zero_of_orbitRel_coadjointRepresentation [CompactSpace G] [ConnectedSpace G]
     {T : Subgroup G} [IsMulCommutative T] (hT : IsMaximalTorus T)
     {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
@@ -544,10 +573,11 @@ theorem apply_ne_zero_of_orbitRel_coadjointRepresentation [CompactSpace G] [Conn
   rw [← hT.eq_of_le (hT.map_conj g).isTorus hle] at hconj
   exact (hstab p).mp hconj i
 
-/-- **A commutative subgroup fixes the covectors vanishing on the root planes.** Decompose the
-tangent Lie algebra into the image `t` of the Lie algebra of a commutative subgroup `T` and root
-planes with nonzero roots, for a separating `Ad`-invariant form `B`. Then `T` fixes, under the
-coadjoint action, every covector vanishing on the sum `⨆ i, V i` of the root planes. -/
+/-- *A commutative subgroup fixes the covectors vanishing on the root planes.* Decompose the tangent
+Lie algebra into the image {lean}`t` of the Lie algebra of a commutative subgroup {lean}`T` and root
+planes with nonzero roots, for a separating {name}`Ad`-invariant form {lean}`B`. Then {lean}`T`
+fixes, under the coadjoint action, every covector vanishing on the sum {lean}`⨆ i, V i` of the root
+planes. -/
 theorem le_stabilizer_coadjointRepresentation_of_mem_dualAnnihilator {T : Subgroup G}
     [IsMulCommutative T] {B : LinearMap.BilinForm ℝ (GroupLieAlgebra I G)}
     {t : Submodule ℝ (GroupLieAlgebra I G)} {α : ι → Dual ℝ t}

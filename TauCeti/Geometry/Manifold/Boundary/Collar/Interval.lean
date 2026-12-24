@@ -10,28 +10,31 @@ public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.Orientation.Interval
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The interval collar of `[0, 1]`
+# The interval collar of $`[0, 1]`
 
-The unit interval `[0, 1]` is a manifold with boundary whose boundary consists of its two
-endpoints. This file builds its *interval collar* `TauCeti.SmoothCollar.unitInterval`, the smooth
-collar
+The unit interval $`[0, 1]` is a manifold with boundary whose boundary consists of its two
+endpoints. This file builds its _interval collar_ {forward}`TauCeti.SmoothCollar.unitInterval`, the
+smooth collar
 
-`(0, t) ↦ t / 2`, `(1, t) ↦ 1 - t / 2`, for `t ∈ [0, 1)`,
+$`(0, t) \mapsto t / 2`, $`(1, t) \mapsto 1 - t / 2`, for $`t \in [0, 1)`,
 
-written uniformly as `(x, t) ↦ x + (1 - 2 x) t / 2` for an endpoint `x ∈ {0, 1}`. Its image is
-`[0, 1/2) ∪ (1/2, 1]`, the interval without its midpoint
-(`TauCeti.SmoothCollar.range_unitInterval`). The factor `1/2` is needed: the map
-`(x, t) ↦ x + (1 - 2 x) t` without it sends `(0, 1/2)` and `(1, 1/2)` to the same point
-(`TauCeti.not_injective_add_sign_mul_normal`).
+written uniformly as $`(x, t) \mapsto x + (1 - 2 x) t / 2` for an endpoint $`x \in \{0, 1\}`. Its
+image is $`[0, 1/2) \cup (1/2, 1]`, the interval without its midpoint
+({forward}`TauCeti.SmoothCollar.range_unitInterval`). The factor $`1/2` is needed: the map
+$`(x, t) \mapsto x + (1 - 2 x) t` without it sends $`(0, 1/2)` and $`(1, 1/2)` to the same point
+({forward}`TauCeti.not_injective_add_sign_mul_normal`).
 
-Near each endpoint `x` the collar is a partial diffeomorphism from `{x} × [0, 1)` onto the half of
-the interval at distance less than `1/2` from `x`, with inverse `z ↦ (x, 2 |z - x|)`; this is what
-makes it a local diffeomorphism.
+Near each endpoint $`x` the collar is a partial diffeomorphism from $`\{x\} \times [0, 1)` onto the
+half of the interval at distance less than $`1/2` from $`x`, with inverse
+$`z \mapsto (x, 2 |z - x|)`; this is what makes it a local diffeomorphism.
 
-The boundary of `[0, 1]` is zero-dimensional, so its charts and the interval charts are written
-with the model dimension `0 + 1` used by the boundary constructions.
+The boundary of $`[0, 1]` is zero-dimensional, so its charts and the interval charts are written
+with the model dimension $`0 + 1` used by the boundary constructions.
 -/
 
 public section
@@ -51,7 +54,7 @@ attribute [local instance] intervalBoundaryChartedSpace
 local notation "B" => ModelWithCorners.boundary (I := 𝓡∂ (0 + 1)) (Icc (0 : ℝ) 1)
 local notation "D" => normalIioOpens 1
 
-/-- An endpoint of `[0, 1]` is `0` or `1`. -/
+/-- An endpoint of $`[0, 1]` is $`0` or $`1`. -/
 private theorem boundary_coe_eq (x : B) : ((x : Icc (0 : ℝ) 1) : ℝ) = 0 ∨
     ((x : Icc (0 : ℝ) 1) : ℝ) = 1 := by
   have hx : (x : Icc (0 : ℝ) 1) ∈ ({⊥, ⊤} : Set (Icc (0 : ℝ) 1)) :=
@@ -60,8 +63,8 @@ private theorem boundary_coe_eq (x : B) : ((x : Icc (0 : ℝ) 1) : ℝ) = 0 ∨
   · left; rw [hx, Icc.coe_bot]
   · right; rw [Set.mem_singleton_iff.1 hx, Icc.coe_top]
 
-/-- The value `x + (1 - 2 x) t / 2` of the interval collar at an endpoint `x` and normal
-coordinate `t ∈ [0, 1)` lies in `[0, 1]`. -/
+/-- The value $`x + (1 - 2 x) t / 2` of the interval collar at an endpoint {lean}`x` and normal
+coordinate $`t \in [0, 1)` lies in $`[0, 1]`. -/
 private theorem collar_mem_Icc (x : B) (t : D) :
     ((x : Icc (0 : ℝ) 1) : ℝ) + (1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ)) *
       ((t : EuclideanHalfSpace 1).val 0 / 2) ∈ Icc (0 : ℝ) 1 := by
@@ -69,13 +72,13 @@ private theorem collar_mem_Icc (x : B) (t : D) :
   rw [coe_homeomorphNormalIioOpens] at h0 h1
   rcases boundary_coe_eq x with hx | hx <;> rw [hx] <;> constructor <;> linarith
 
-/-- The underlying map of the interval collar of `[0, 1]`:
-`(x, t) ↦ x + (1 - 2 x) t / 2`, that is `(0, t) ↦ t / 2` and `(1, t) ↦ 1 - t / 2`. -/
+/-- The underlying map of the interval collar of $`[0, 1]`: $`(x, t) \mapsto x + (1 - 2 x) t / 2`,
+that is $`(0, t) \mapsto t / 2` and $`(1, t) \mapsto 1 - t / 2`. -/
 private def unitIntervalCollarFun (p : B × D) : Icc (0 : ℝ) 1 :=
   ⟨((p.1 : Icc (0 : ℝ) 1) : ℝ) + (1 - 2 * ((p.1 : Icc (0 : ℝ) 1) : ℝ)) *
       ((p.2 : EuclideanHalfSpace 1).val 0 / 2), collar_mem_Icc p.1 p.2⟩
 
-/-- The interval collar reads as `x + (1 - 2 x) t / 2` in `ℝ`. -/
+/-- The interval collar reads as $`x + (1 - 2 x) t / 2` in $`\mathbb{R}`. -/
 @[simp]
 private theorem coe_unitIntervalCollarFun (p : B × D) :
     (unitIntervalCollarFun p : ℝ) = ((p.1 : Icc (0 : ℝ) 1) : ℝ) +
@@ -98,26 +101,27 @@ private theorem contMDiff_unitIntervalCollarFun {k : ℕ∞ω} :
   have h := hg.contMDiff.comp (hxp.prodMk_space htp)
   exact contMDiff_iff_comp_subtypeVal_Icc.2 ⟨continuous_induced_rng.2 h.continuous, h⟩
 
-/-! ### The local inverses near the endpoints -/
+/-! ## The local inverses near the endpoints -/
 
-/-- The sign `1 - 2 x` of an endpoint `x ∈ {0, 1}` squares to one. -/
+/-- The sign $`1 - 2 x` of an endpoint $`x \in \{0, 1\}` squares to one. -/
 private theorem sign_mul_self (x : B) :
     (1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ)) * (1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ)) = 1 := by
   rcases boundary_coe_eq x with hx | hx <;> rw [hx] <;> norm_num
 
-/-- The sign `1 - 2 x` of an endpoint `x ∈ {0, 1}` has absolute value one. -/
+/-- The sign $`1 - 2 x` of an endpoint $`x \in \{0, 1\}` has absolute value one. -/
 private theorem abs_sign (x : B) : |1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ)| = 1 :=
   (mul_self_eq_one_iff.1 ((abs_mul_abs_self _).trans (sign_mul_self x))).resolve_right
     fun h ↦ by linarith [abs_nonneg (1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ))]
 
-/-- A point `z` of `[0, 1]` lies on the inward side of the endpoint `x`: `(1 - 2 x) (z - x) ≥ 0`. -/
+/-- A point {lean}`z` of $`[0, 1]` lies on the inward side of the endpoint {lean}`x`:
+$`(1 - 2 x) (z - x) \ge 0`. -/
 private theorem sign_mul_sub_nonneg (x : B) (z : Icc (0 : ℝ) 1) :
     0 ≤ (1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ)) * ((z : ℝ) - ((x : Icc (0 : ℝ) 1) : ℝ)) := by
   obtain ⟨h0, h1⟩ := z.property
   rcases boundary_coe_eq x with hx | hx <;> rw [hx] <;> nlinarith
 
-/-- The point of the half-line model with normal coordinate `2 (1 - 2 x) (z - x)`: the normal
-coordinate of a point `z` of `[0, 1]` seen from the endpoint `x`. -/
+/-- The point of the half-line model with normal coordinate $`2 (1 - 2 x) (z - x)`: the normal
+coordinate of a point {lean}`z` of $`[0, 1]` seen from the endpoint {lean}`x`. -/
 private def normalPoint (x : B) (z : Icc (0 : ℝ) 1) : EuclideanHalfSpace 1 :=
   normalRay (2 * (1 - 2 * ((x : Icc (0 : ℝ) 1) : ℝ)) * ((z : ℝ) - ((x : Icc (0 : ℝ) 1) : ℝ)))
 
@@ -142,18 +146,18 @@ private theorem contMDiff_normalPoint {k : ℕ∞ω} (x : B) :
     exact mul_nonneg zero_le_two (sign_mul_sub_nonneg x z)
   exact h.congr fun z ↦ normalRay_eq_symm _
 
-/-- Two endpoints at distance less than `1` are equal. -/
+/-- Two endpoints at distance less than $`1` are equal. -/
 private theorem eq_of_abs_sub_lt {x y : B}
     (h : |((y : Icc (0 : ℝ) 1) : ℝ) - ((x : Icc (0 : ℝ) 1) : ℝ)| < 1) : y = x := by
   refine Subtype.ext (Subtype.ext ?_)
   rcases boundary_coe_eq x with hx | hx <;> rcases boundary_coe_eq y with hy | hy <;>
     simp only [hx, hy] at h ⊢ <;> norm_num at h
 
-/-- The points of `[0, 1]` at distance less than `1/2` from the endpoint `x`. -/
+/-- The points of $`[0, 1]` at distance less than $`1/2` from the endpoint {lean}`x`. -/
 private def nearEnd (x : B) : Set (Icc (0 : ℝ) 1) :=
   {z | |(z : ℝ) - ((x : Icc (0 : ℝ) 1) : ℝ)| < 1 / 2}
 
-/-- The interval collar stays within distance `1/2` of its endpoint. -/
+/-- The interval collar stays within distance $`1/2` of its endpoint. -/
 private theorem unitIntervalCollarFun_mem_nearEnd (p : B × D) :
     unitIntervalCollarFun p ∈ nearEnd p.1 := by
   simp only [nearEnd, mem_ofPred_eq]
@@ -163,8 +167,8 @@ private theorem unitIntervalCollarFun_mem_nearEnd (p : B × D) :
     abs_of_nonneg (by linarith)]
   linarith
 
-/-- The regions near the two endpoints are disjoint: a point near both `x` and `y` forces
-`x = y`. -/
+/-- The regions near the two endpoints are disjoint: a point near both {lean}`x` and {lean}`y`
+forces $`x = y`. -/
 private theorem eq_of_mem_nearEnd {x y : B} {z : Icc (0 : ℝ) 1} (hx : z ∈ nearEnd x)
     (hy : z ∈ nearEnd y) : x = y := by
   refine eq_of_abs_sub_lt ?_
@@ -174,7 +178,7 @@ private theorem eq_of_mem_nearEnd {x y : B} {z : Icc (0 : ℝ) 1} (hx : z ∈ ne
     _ < 1 / 2 + 1 / 2 := add_lt_add (by rwa [abs_sub_comm]) hy
     _ = 1 := by norm_num
 
-/-- A point of `[0, 1]` other than its midpoint is near one of the endpoints. -/
+/-- A point of $`[0, 1]` other than its midpoint is near one of the endpoints. -/
 private theorem exists_mem_nearEnd {z : Icc (0 : ℝ) 1} (hz : (z : ℝ) ≠ 1 / 2) :
     ∃ x : B, z ∈ nearEnd x := by
   obtain ⟨h0, h1⟩ := z.property
@@ -200,14 +204,14 @@ private theorem normalPoint_mem (x : B) {z : Icc (0 : ℝ) 1} (hz : z ∈ nearEn
   linarith
 
 open Classical in
-/-- The local inverse of the interval collar near the endpoint `x`: `z ↦ (x, 2 |z - x|)`, on the
-points at distance less than `1/2` from `x`. -/
+/-- The local inverse of the interval collar near the endpoint {lean}`x`:
+$`z \mapsto (x, 2 |z - x|)`, on the points at distance less than $`1/2` from {lean}`x`. -/
 private def localInv (x : B) (z : Icc (0 : ℝ) 1) : B × D :=
   (x, if hz : z ∈ nearEnd x then ⟨normalPoint x z, normalPoint_mem x hz⟩
     else normalIioOpensZero one_pos)
 
-/-- The interval collar near the endpoint `x`, as a partial diffeomorphism from `{x} × [0, 1)` onto
-the points at distance less than `1/2` from `x`. -/
+/-- The interval collar near the endpoint {lean}`x`, as a partial diffeomorphism from
+$`\{x\} \times [0, 1)` onto the points at distance less than $`1/2` from {lean}`x`. -/
 private def localCollar (k : ℕ∞ω) (x : B) :
     PartialDiffeomorph ((𝓡 0).prod (𝓡∂ 1)) (𝓡∂ (0 + 1)) (B × D) (Icc (0 : ℝ) 1) k where
   toFun := unitIntervalCollarFun
@@ -241,12 +245,12 @@ private def localCollar (k : ℕ∞ω) (x : B) :
       simp [localInv, hw]
     exact (contMDiffAt_const.prodMk h).contMDiffWithinAt
 
-/-- The map of `localCollar k x` is the interval collar. -/
+/-- The map of {lean}`localCollar k x` is the interval collar. -/
 private theorem localCollar_apply (k : ℕ∞ω) (x : B) (p : B × D) :
     (localCollar k x).toPartialEquiv p = unitIntervalCollarFun p :=
   rfl
 
-/-- The inverse of `localCollar k x` is `localInv x`. -/
+/-- The inverse of {lean}`localCollar k x` is {lean}`localInv x`. -/
 private theorem localCollar_symm_apply (k : ℕ∞ω) (x : B) (z : Icc (0 : ℝ) 1) :
     (localCollar k x).toPartialEquiv.symm z = localInv x z :=
   rfl
@@ -275,22 +279,22 @@ private theorem unitIntervalCollarFun_zero (x : B) :
   simp
 
 variable (k : ℕ∞ω) in
-/-- The **interval collar** of `[0, 1]`: the smooth collar `(0, t) ↦ t / 2`, `(1, t) ↦ 1 - t / 2`,
-for `t ∈ [0, 1)`. -/
+/-- The *interval collar* of $`[0, 1]`: the smooth collar $`(0, t) \mapsto t / 2`,
+$`(1, t) \mapsto 1 - t / 2`, for $`t \in [0, 1)`. -/
 def SmoothCollar.unitInterval : SmoothCollar 0 k (Icc (0 : ℝ) 1) where
   toFun := unitIntervalCollarFun
   isLocalDiffeomorph' := isLocalDiffeomorph_unitIntervalCollarFun
   injective' := injective_unitIntervalCollarFun
   apply_zero' := unitIntervalCollarFun_zero
 
-/-- The interval collar of `[0, 1]` is `(x, t) ↦ x + (1 - 2 x) t / 2`. -/
+/-- The interval collar of $`[0, 1]` is $`(x, t) \mapsto x + (1 - 2 x) t / 2`. -/
 @[simp]
 theorem SmoothCollar.coe_unitInterval_apply {k : ℕ∞ω} (p : B × D) :
     (SmoothCollar.unitInterval k p : ℝ) = ((p.1 : Icc (0 : ℝ) 1) : ℝ) +
       (1 - 2 * ((p.1 : Icc (0 : ℝ) 1) : ℝ)) * ((p.2 : EuclideanHalfSpace 1).val 0 / 2) :=
   (rfl)
 
-/-- The image of the interval collar of `[0, 1]` is `[0, 1/2) ∪ (1/2, 1]`, the interval without
+/-- The image of the interval collar of $`[0, 1]` is $`[0, 1/2) \cup (1/2, 1]`, the interval without
 its midpoint. -/
 theorem SmoothCollar.range_unitInterval {k : ℕ∞ω} :
     range (SmoothCollar.unitInterval k) = {z : Icc (0 : ℝ) 1 | (z : ℝ) ≠ 1 / 2} := by
@@ -310,9 +314,10 @@ theorem SmoothCollar.range_unitInterval {k : ℕ∞ω} :
       ← localCollar_apply k x]
     exact (localCollar k x).right_inv hx
 
-/-- **The factor `1/2` is needed.** Without it, the map `(x, t) ↦ x + (1 - 2 x) t`, which moves an
-endpoint `x` of `[0, 1]` by `t` in the direction of the sign `1 - 2 x = ±1` of its inward normal,
-that is `(0, t) ↦ t` and `(1, t) ↦ 1 - t`, sends `(0, 1/2)` and `(1, 1/2)` to the same point. -/
+/-- *The factor $`1/2` is needed.* Without it, the map $`(x, t) \mapsto x + (1 - 2 x) t`, which
+moves an endpoint $`x` of $`[0, 1]` by $`t` in the direction of the sign $`1 - 2 x = \pm1` of its
+inward normal, that is $`(0, t) \mapsto t` and $`(1, t) \mapsto 1 - t`, sends $`(0, 1/2)` and
+$`(1, 1/2)` to the same point. -/
 theorem not_injective_add_sign_mul_normal :
     ¬Injective (fun p : B × D ↦ ((p.1 : Icc (0 : ℝ) 1) : ℝ) +
       (1 - 2 * ((p.1 : Icc (0 : ℝ) 1) : ℝ)) * (p.2 : EuclideanHalfSpace 1).val 0) := by

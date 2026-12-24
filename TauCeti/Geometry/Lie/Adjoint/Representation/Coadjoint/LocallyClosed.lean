@@ -9,38 +9,44 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.Orbit
 public import TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.OrbitSpace
 import TauCeti.Topology.Algebra.GroupAction.LocallyClosedOrbit
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally closed coadjoint orbits are embedded
 
-Let `G` be a σ-compact real Lie group with Lie algebra `𝔤 = GroupLieAlgebra I G`, and give the
-dual `𝔤*` its module topology, its unique Hausdorff vector-space topology. The orbit map
-`ι_ν : G ⧸ G_ν → 𝔤*`, `[g] ↦ Ad*_g ν` (`Representation.orbitMap`), is a continuous injection onto
-the coadjoint orbit of `ν`, but for a noncompact group it need not be a topological embedding: a
-coadjoint orbit need not even be locally closed in `𝔤*`. This file shows that local closedness is
-the only obstruction:
+Let $`G` be a σ-compact real Lie group with Lie algebra
+$`\mathfrak{g} = \operatorname{GroupLieAlgebra}(I, G)`, and give the dual $`\mathfrak{g}^*` its
+module topology, its unique Hausdorff vector-space topology. The orbit map
+$`\iota_{\nu} : G / G_{\nu} \to \mathfrak{g}^*`, $`[g] \mapsto \operatorname{Ad}^*_g \nu`
+({name}`Representation.orbitMap`), is a continuous injection onto the coadjoint orbit of $`\nu`, but
+for a noncompact group it need not be a topological embedding: a coadjoint orbit need not even be
+locally closed in $`\mathfrak{g}^*`. This file shows that local closedness is the only obstruction:
 
-`ι_ν` is a topological embedding exactly when its image, the coadjoint orbit of `ν`, is locally
-closed in `𝔤*` (`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`). The same holds
-for the orbit read through any homeomorphism out of `𝔤*`, such as coordinates in a basis or the
+$`\iota_{\nu}` is a topological embedding exactly when its image, the coadjoint orbit of $`\nu`, is
+locally closed in $`\mathfrak{g}^*`
+({forward}`Module.Dual.isEmbedding_orbitMap_coadjointRepresentation_iff`). The same holds for the
+orbit read through any homeomorphism out of $`\mathfrak{g}^*`, such as coordinates in a basis or the
 identification with the continuous dual
-(`Module.Dual.isEmbedding_homeomorph_comp_orbitMap_coadjointRepresentation_iff`).
+({forward}`Module.Dual.isEmbedding_homeomorph_comp_orbitMap_coadjointRepresentation_iff`).
 
-The coadjoint action is jointly continuous (`TauCeti.Lie.continuous_coadjointRepresentation_apply`)
-and `𝔤*` is locally compact, so this is the open mapping theorem for orbits of σ-compact groups
-(`TauCeti.isEmbedding_iff_isLocallyClosed_range`). For a compact group every coadjoint orbit is
-compact, hence closed
-(`Module.Dual.isClosed_range_orbitMap_coadjointRepresentation_of_compactSpace`). A noncompact
-group can have orbits that are locally closed but not closed: the coadjoint orbit of a nonzero
-nilpotent element of `𝔰𝔩(2, ℝ)` is one half of the punctured nilpotent cone, which is open in its
-closure, so its orbit map is an embedding
-(`Matrix.SpecialLinearGroup.isEmbedding_orbitMap_coadjointRepresentation_tracePairing_single`).
+The coadjoint action is jointly continuous
+({name}`TauCeti.Lie.continuous_coadjointRepresentation_apply`) and $`\mathfrak{g}^*` is locally
+compact, so this is the open mapping theorem for orbits of σ-compact groups
+({name}`TauCeti.isEmbedding_iff_isLocallyClosed_range`). For a compact group every coadjoint orbit
+is compact, hence closed
+({forward}`Module.Dual.isClosed_range_orbitMap_coadjointRepresentation_of_compactSpace`). A
+noncompact group can have orbits that are locally closed but not closed: the coadjoint orbit of a
+nonzero nilpotent element of $`\mathfrak{sl}(2, \mathbb{R})` is one half of the punctured nilpotent
+cone, which is open in its closure, so its orbit map is an embedding
+({name (scope := "TauCeti.Geometry.Lie.Adjoint.Representation.Coadjoint.SpecialLinear")}`Matrix.SpecialLinearGroup.isEmbedding_orbitMap_coadjointRepresentation_tracePairing_single`).
 
 ## References
 
-* J. Glimm, *Locally compact transformation groups*, Transactions of the American Mathematical
+* J. Glimm, _Locally compact transformation groups_, Transactions of the American Mathematical
   Society 101 (1961), 124–138, Theorem 1.
-* A. A. Kirillov, *Lectures on the Orbit Method*, Graduate Studies in Mathematics 64, AMS, 2004,
+* A. A. Kirillov, _Lectures on the Orbit Method_, Graduate Studies in Mathematics 64, AMS, 2004,
   Section 1.2.
 -/
 
@@ -61,9 +67,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace (Module.Dual ℝ (GroupLieAlgebra I G))]
   [IsModuleTopology ℝ (Module.Dual ℝ (GroupLieAlgebra I G))]
 
-/-- **A coadjoint orbit is embedded exactly when it is locally closed.** For a σ-compact real Lie
-group `G` and the module topology on `𝔤*`, the orbit map `[g] ↦ Ad*_g ν` of `G ⧸ G_ν` is a
-topological embedding if and only if its image, the coadjoint orbit of `ν`, is locally closed. -/
+/-- *A coadjoint orbit is embedded exactly when it is locally closed.* For a σ-compact real Lie
+group {lean}`G` and the module topology on $`\mathfrak{g}^*`, the orbit map
+$`[g] \mapsto \operatorname{Ad}^*_g \nu` of $`G / G_{\nu}` is a topological embedding if and only if
+its image, the coadjoint orbit of {lean}`ν`, is locally closed. -/
 theorem isEmbedding_orbitMap_coadjointRepresentation_iff [SigmaCompactSpace G]
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     IsEmbedding ((coadjointRepresentation ℝ I G).orbitMap ν) ↔
@@ -87,11 +94,12 @@ theorem isEmbedding_orbitMap_coadjointRepresentation_iff [SigmaCompactSpace G]
       rw [MulAction.compHom_smul_def, Module.End.smul_def]
       exact (coadjointRepresentation ℝ I G).orbitMap_smul ν g q
 
-/-- **A coadjoint orbit read through a homeomorphism is embedded exactly when it is locally
-closed.** For a σ-compact real Lie group `G`, the module topology on `𝔤*` and a homeomorphism
-`e : 𝔤* ≃ₜ F`, such as coordinates in a basis or the identification with the continuous dual, the
-map `[g] ↦ e (Ad*_g ν)` of `G ⧸ G_ν` is a topological embedding if and only if its image is
-locally closed in `F`. -/
+/-- *A coadjoint orbit read through a homeomorphism is embedded exactly when it is locally closed.*
+For a σ-compact real Lie group {lean}`G`, the module topology on $`\mathfrak{g}^*` and a
+homeomorphism $`e : \mathfrak{g}^* \simeq_{t} F`, such as coordinates in a basis or the
+identification with the continuous dual, the map $`[g] \mapsto e(\operatorname{Ad}^*_g \nu)` of
+$`G / G_{\nu}` is a topological embedding if and only if its image is locally closed in {lean}`F`.
+-/
 theorem isEmbedding_homeomorph_comp_orbitMap_coadjointRepresentation_iff [SigmaCompactSpace G]
     {F : Type*} [TopologicalSpace F] (e : Module.Dual ℝ (GroupLieAlgebra I G) ≃ₜ F)
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
@@ -102,9 +110,9 @@ theorem isEmbedding_homeomorph_comp_orbitMap_coadjointRepresentation_iff [SigmaC
   · simpa only [← e.preimage_symm] using h.preimage e.symm.continuous
   · simpa only [e.preimage_image] using h.preimage e.continuous
 
-/-- **The coadjoint orbits of a compact group are closed.** For a compact real Lie group `G` and
-the module topology on `𝔤*`, the coadjoint orbit of `ν`, the image of the orbit map
-`[g] ↦ Ad*_g ν`, is compact, hence closed. -/
+/-- *The coadjoint orbits of a compact group are closed.* For a compact real Lie group {lean}`G` and
+the module topology on $`\mathfrak{g}^*`, the coadjoint orbit of {lean}`ν`, the image of the orbit
+map $`[g] \mapsto \operatorname{Ad}^*_g \nu`, is compact, hence closed. -/
 theorem isClosed_range_orbitMap_coadjointRepresentation_of_compactSpace [CompactSpace G]
     (ν : Module.Dual ℝ (GroupLieAlgebra I G)) :
     IsClosed (Set.range ((coadjointRepresentation ℝ I G).orbitMap ν)) := by

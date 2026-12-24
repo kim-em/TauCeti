@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Torus
 import TauCeti.Geometry.Lie.Subgroup.Torus.Exhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of tori
@@ -15,25 +18,26 @@ In a compact connected finite-dimensional real Lie group, a maximal torus equals
 centralizer, and the centralizer of any torus is connected. The statements apply to arbitrary
 models with corners.
 
-Both work in the centralizer `K` of an element `g`, a compact Lie group by Cartan's closed-subgroup
-theorem in which `g` is central, and use that its maximal tori are conjugate in `K`. If `g`
-centralizes a torus `S`, a maximal torus of `K` containing `S` is conjugate in `K` to a maximal
-torus through `g`, by an element commuting with `g`, so it contains `g`. Thus `S` and `g` lie in a
-common torus, which joins `1` to `g` inside the centralizer of `S`.
-The full centralizer of an element need not be connected: in `SO(3)` the centralizer of
-`diag(1, -1, -1)` is a copy of `O(2)`.
+Both work in the centralizer $`K` of an element $`g`, a compact Lie group by Cartan's
+closed-subgroup theorem in which $`g` is central, and use that its maximal tori are conjugate in
+$`K`. If $`g` centralizes a torus $`S`, a maximal torus of $`K` containing $`S` is conjugate in $`K`
+to a maximal torus through $`g`, by an element commuting with $`g`, so it contains $`g`. Thus $`S`
+and $`g` lie in a common torus, which joins $`1` to $`g` inside the centralizer of $`S`. The full
+centralizer of an element need not be connected: in $`\operatorname{SO}(3)` the centralizer of
+$`\operatorname{diag}(1, -1, -1)` is a copy of $`O(2)`.
 
 ## Main results
 
-* `TauCeti.Lie.IsMaximalTorus.centralizer_eq`: the centralizer of a maximal torus is the torus.
-* `TauCeti.Lie.IsTorus.exists_isTorus_le_mem_of_mem_centralizer`: an element centralizing a torus
-  lies in a common torus with it.
-* `TauCeti.Lie.IsTorus.isConnected_centralizer`: the centralizer of a torus is connected.
+* {forward}`TauCeti.Lie.IsMaximalTorus.centralizer_eq`: the centralizer of a maximal torus is the
+  torus.
+* {forward}`TauCeti.Lie.IsTorus.exists_isTorus_le_mem_of_mem_centralizer`: an element centralizing a
+  torus lies in a common torus with it.
+* {forward}`TauCeti.Lie.IsTorus.isConnected_centralizer`: the centralizer of a torus is connected.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Corollary 4.52, p.206.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Corollary 4.52, p.206.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter IV, § 2.
 -/
 
@@ -76,9 +80,9 @@ theorem IsMaximalTorus.centralizer_eq {T : Subgroup G} (hT : IsMaximalTorus T) :
   exact hmap ▸ ⟨g, hgS, by simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, hconj]⟩
 
 include I in
-/-- **An element centralizing a torus lies in a common torus with it.** In a compact connected
-finite-dimensional real Lie group, if `h` commutes with every element of a torus `S`, then some
-torus contains both `S` and `h`. -/
+/-- *An element centralizing a torus lies in a common torus with it.* In a compact connected
+finite-dimensional real Lie group, if {lean}`h` commutes with every element of a torus {lean}`S`,
+then some torus contains both {lean}`S` and {lean}`h`. -/
 theorem IsTorus.exists_isTorus_le_mem_of_mem_centralizer {S : Subgroup G} (hS : IsTorus S) {h : G}
     (hh : h ∈ Subgroup.centralizer (S : Set G)) : ∃ R : Subgroup G, IsTorus R ∧ S ≤ R ∧ h ∈ R := by
   -- The centralizer `K` of `h` is a compact Lie group containing `S` and a maximal torus `T`
@@ -121,8 +125,8 @@ theorem IsTorus.exists_isTorus_le_mem_of_mem_centralizer {S : Subgroup G} (hS : 
     fun t ht ↦ ⟨⟨t, hSK ht⟩, hSS' (Subgroup.mem_subgroupOf.mpr ht), rfl⟩, ⟨x, hsx ▸ hs, rfl⟩⟩
 
 include I in
-/-- **The centralizer of a torus is connected.** In a compact connected finite-dimensional real Lie
-group, the centralizer of a torus `S` is connected. -/
+/-- *The centralizer of a torus is connected.* In a compact connected finite-dimensional real Lie
+group, the centralizer of a torus {lean}`S` is connected. -/
 theorem IsTorus.isConnected_centralizer {S : Subgroup G} (hS : IsTorus S) :
     IsConnected (Subgroup.centralizer (S : Set G) : Set G) := by
   -- Each element `h` of the centralizer lies in a torus containing `S`, which is a connected

@@ -13,28 +13,33 @@ import TauCeti.Geometry.Manifold.GroupAction.TransverseSlice
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local sections of `G → G ⧸ K` for an embedded Lie subgroup
+# Local sections of $`G \to G / K` for an embedded Lie subgroup
 
-Let `K` be an embedded Lie subgroup of a real Lie group `G` modelled on a Banach space. The
-differential at `1` of the inclusion of `K` has a continuous left inverse
-(`TauCeti.Lie.EmbeddedLieSubgroupData.hasLeftInverse_groupLieAlgebraMap_subtype`), so the Lie
-algebra `𝔨` of `K` has a closed complement `𝔪` in `𝔤`. A map `χ : 𝔪 → G` through `1` whose
-differential at `0` is the inclusion of `𝔪` is then a local section of `G → G ⧸ K` near the identity
-coset: `(k, m) ↦ k * χ m` is a local diffeomorphism at `(1, 0)`, by the inverse function theorem
-for the action of `K` on `G` by left multiplication, at whose point `1` the isotropy algebra is
-trivial and the orbit tangent space is `𝔨`. The homogeneous space `G ⧸ K` itself is not needed.
-The chart slice `m ↦ φ⁻¹ (φ 1 + m)` of `G` along `𝔪`, for the extended chart `φ` at `1`, is such a
-map `χ`.
+Let $`K` be an embedded Lie subgroup of a real Lie group $`G` modelled on a Banach space. The
+differential at $`1` of the inclusion of $`K` has a continuous left inverse
+({name}`TauCeti.Lie.EmbeddedLieSubgroupData.hasLeftInverse_groupLieAlgebraMap_subtype`), so the Lie
+algebra $`\mathfrak{k}` of $`K` has a closed complement $`\mathfrak{m}` in $`\mathfrak{g}`. A map
+$`\chi : \mathfrak{m} \to G` through $`1` whose differential at $`0` is the inclusion of
+$`\mathfrak{m}` is then a local section of $`G \to G / K` near the identity coset:
+$`(k, m) \mapsto k \cdot \chi(m)` is a local diffeomorphism at $`(1, 0)`, by the inverse function
+theorem for the action of $`K` on $`G` by left multiplication, at whose point $`1` the isotropy
+algebra is trivial and the orbit tangent space is $`\mathfrak{k}`. The homogeneous space $`G / K`
+itself is not needed. The chart slice $`m \mapsto \varphi^{-1} (\varphi 1 + m)` of $`G` along
+$`\mathfrak{m}`, for the extended chart $`\varphi` at $`1`, is such a map $`\chi`.
 
 ## Main results
 
-* `TauCeti.Lie.EmbeddedLieSubgroupData.isLocalDiffeomorphAt_mul_of_isCompl`: for a closed
-  complement `𝔪` of the Lie algebra of `K`, and `χ : 𝔪 → G` through `1` with differential the
-  inclusion, the map `(k, m) ↦ k * χ m` is a local diffeomorphism at `(1, 0)`.
-* `TauCeti.Lie.EmbeddedLieSubgroupData.exists_isCompl_mul_mem_nhds_one`: such a closed complement
-  and local section exist for every embedded Lie subgroup of a Banach Lie group.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.isLocalDiffeomorphAt_mul_of_isCompl`: for a closed
+  complement $`\mathfrak{m}` of the Lie algebra of $`K`, and $`\chi : \mathfrak{m} \to G` through
+  $`1` with differential the inclusion, the map $`(k, m) \mapsto k \cdot \chi(m)` is a local
+  diffeomorphism at $`(1, 0)`.
+* {forward}`TauCeti.Lie.EmbeddedLieSubgroupData.exists_isCompl_mul_mem_nhds_one`: such a closed
+  complement and local section exist for every embedded Lie subgroup of a Banach Lie group.
 -/
 
 public section
@@ -51,11 +56,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   {G : Type*} [TopologicalSpace G] [ChartedSpace H G] [Group G] [LieGroup I ∞ G]
   {K : Subgroup G} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Local sections of `G → G ⧸ K`.** Let `K` be an embedded Lie subgroup of a Banach Lie group
-`G`, let `𝔪` be a closed complement of the Lie algebra `𝔨` of `K` in `𝔤`, and let `χ : 𝔪 → G` be
-smooth near `0` with `χ 0 = 1` and differential at `0` the inclusion of `𝔪`. Then
-`(k, m) ↦ k * χ m` is a local diffeomorphism at `(1, 0)`; in particular, the products `k * χ m`
-with `m` near `0` cover a neighbourhood of `1`. -/
+/-- *Local sections of $`G \to G / K`.* Let {lean}`K` be an embedded Lie subgroup of a Banach Lie
+group {lean}`G`, let {lean}`𝔪` be a closed complement of the Lie algebra $`\mathfrak{k}` of
+{lean}`K` in $`\mathfrak{g}`, and let $`\chi : \mathfrak{m} \to G` be smooth near $`0` with
+{lean}`χ 0 = 1` and differential at $`0` the inclusion of {lean}`𝔪`. Then
+$`(k, m) \mapsto k \cdot \chi(m)` is a local diffeomorphism at $`(1, 0)`; in particular, the
+products $`k \cdot \chi(m)` with $`m` near $`0` cover a neighbourhood of $`1`. -/
 theorem isLocalDiffeomorphAt_mul_of_isCompl (d : EmbeddedLieSubgroupData I K F)
     {𝔪 : Submodule ℝ E} [CompleteSpace 𝔪]
     (h𝔪 : let _ := d.chartedSpace
@@ -113,12 +119,13 @@ theorem isLocalDiffeomorphAt_mul_of_isCompl (d : EmbeddedLieSubgroupData I K F)
   · rw [hrange, hχ0, horbit]
     exact h𝔪E
 
-/-- **Local sections of `G → G ⧸ K` exist.** Let `K` be an embedded Lie subgroup of a Banach Lie
-group `G`. Then the Lie algebra of `K` has a closed complement `𝔪` in `𝔤`, and there is a map
-`χ : 𝔪 → G`, smooth on an open neighbourhood `t` of `0`, with `χ 0 = 1` and differential at `0`
-the inclusion of `𝔪`, such that for every neighbourhood `O` of `0` the products `k * χ m` with
-`k ∈ K` and `m ∈ O` form a neighbourhood of `1`. The map `χ` is the chart slice
-`m ↦ φ⁻¹ (φ 1 + m)` for the extended chart `φ` of `G` at `1`. -/
+/-- *Local sections of $`G \to G / K` exist.* Let {lean}`K` be an embedded Lie subgroup of a Banach
+Lie group {lean}`G`. Then the Lie algebra of {lean}`K` has a closed complement $`\mathfrak{m}` in
+$`\mathfrak{g}`, and there is a map $`\chi : \mathfrak{m} \to G`, smooth on an open neighbourhood
+$`t` of $`0`, with $`\chi 0 = 1` and differential at $`0` the inclusion of $`\mathfrak{m}`, such
+that for every neighbourhood $`O` of $`0` the products $`k \cdot \chi(m)` with $`k \in K` and
+$`m \in O` form a neighbourhood of $`1`. The map $`\chi` is the chart slice
+$`m \mapsto \varphi^{-1} (\varphi 1 + m)` for the extended chart $`\varphi` of {lean}`G` at $`1`. -/
 theorem exists_isCompl_mul_mem_nhds_one [I.Boundaryless] (d : EmbeddedLieSubgroupData I K F) :
     ∃ (𝔪 : Submodule ℝ E) (χ : 𝔪 → G) (t : Set 𝔪), IsClosed (𝔪 : Set E) ∧
       (let _ := d.chartedSpace; IsCompl (K.subtype.groupLieAlgebraMap 𝓘(ℝ, F) I).range

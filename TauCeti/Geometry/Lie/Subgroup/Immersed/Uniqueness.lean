@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Lie.Subgroup.Immersed.Differential
 public import TauCeti.Geometry.Lie.Subgroup.Image
 import TauCeti.Geometry.Lie.Exponential.Homomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of connected immersed subgroups
@@ -22,15 +25,22 @@ correspondence. Each source retains its intrinsic topology, and neither image is
 
 ## Main results
 
-* `le_of_range_lieMapToHom_le`: inclusion of differential ranges implies inclusion of images.
-* `eq_of_range_lieMapToHom_eq`: equal differential ranges give equal images.
-* `contMDiff_homOfLe`: differential-range inclusion makes the canonical factorization smooth.
-* `existsUnique_contMDiff_monoidHom_of_range_lieMapToHom_le`: the unique smooth factorization.
-* `contMDiffHomOfRangeLe`: the bundled smooth factorization, with differential, identity
-  and composition formulas.
-* `contMDiff_mulEquivOfEq` and `contMDiff_mulEquivOfEq_symm`: the canonical equivalence and
-  its inverse are smooth when the differential ranges agree.
-* `diffeomorphOfRangeEq`: the resulting diffeomorphism, with multiplication and inverse formulas.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.le_of_range_lieMapToHom_le)}`le_of_range_lieMapToHom_le`:
+  inclusion of differential ranges implies inclusion of images.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.eq_of_range_lieMapToHom_eq)}`eq_of_range_lieMapToHom_eq`:
+  equal differential ranges give equal images.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.contMDiff_homOfLe)}`contMDiff_homOfLe`:
+  differential-range inclusion makes the canonical factorization smooth.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.existsUnique_contMDiff_monoidHom_of_range_lieMapToHom_le)}`existsUnique_contMDiff_monoidHom_of_range_lieMapToHom_le`:
+  the unique smooth factorization.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.contMDiffHomOfRangeLe)}`contMDiffHomOfRangeLe`:
+  the bundled smooth factorization, with differential, identity and composition formulas.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.contMDiff_mulEquivOfEq)}`contMDiff_mulEquivOfEq`
+  and
+  {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.contMDiff_mulEquivOfEq_symm)}`contMDiff_mulEquivOfEq_symm`:
+  the canonical equivalence and its inverse are smooth when the differential ranges agree.
+* {forward (full := TauCeti.Lie.ImmersedLieSubgroupData.diffeomorphOfRangeEq)}`diffeomorphOfRangeEq`:
+  the resulting diffeomorphism, with multiplication and inverse formulas.
 
 The intrinsic presenting Lie groups are uniquely smoothly isomorphic by a group equivalence
 commuting with their ambient injections. Exponential naturality determines this equivalence in
@@ -38,7 +48,7 @@ local exponential coordinates, hence makes both directions smooth.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Theorem 19.26,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Theorem 19.26,
   pp.506–507, and Proposition 7.17, pp.157–158.
 -/
 

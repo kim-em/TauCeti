@@ -8,60 +8,71 @@ module
 public import TauCeti.Geometry.Lie.ContinuousFunctor
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
 import TauCeti.Algebra.Module.ZLattice.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of commutative Lie groups and the kernels of their exponentials
 
-Let `G` be a commutative finite-dimensional real Lie group with Lie algebra `𝔤`, exponential
-`exp : 𝔤 → G` and kernel `Λ = ker(exp)`. A continuous homomorphism `f : G → G'` is differentiated
-to its Lie map `df : 𝔤 → 𝔤'`, which satisfies `f ∘ exp = exp ∘ df`. So `df` carries `Λ` into
-`Λ' = ker(exp')`, functorially in `f`, and descends to `𝔤 / Λ → 𝔤' / Λ'`, which is `f` under the
-identifications `𝔤 / Λ ≃ G` of preconnected groups.
+Let $`G` be a commutative finite-dimensional real Lie group with Lie algebra $`\mathfrak{g}`,
+exponential $`\exp : \mathfrak{g} \to G` and kernel $`\Lambda = \ker(\exp)`. A continuous
+homomorphism $`f : G \to G'` is differentiated to its Lie map
+$`df : \mathfrak{g} \to \mathfrak{g}'`, which satisfies $`f \circ \exp = \exp \circ df`. So $`df`
+carries $`\Lambda` into $`\Lambda' = \ker(\exp')`, functorially in $`f`, and descends to
+$`\mathfrak{g} / \Lambda \to \mathfrak{g}' / \Lambda'`, which is $`f` under the identifications
+$`\mathfrak{g} / \Lambda \simeq G` of preconnected groups.
 
-Conversely, for preconnected `G` every real-linear map `φ : 𝔤 → 𝔤'` with `φ(Λ) ⊆ Λ'` is the Lie
-map of a unique continuous homomorphism, so continuous homomorphisms `G → G'` correspond exactly
-to linear maps carrying `Λ` into `Λ'` (`ContinuousMonoidHom.lieMapKerEquiv`). When `G` is
-moreover compact, `Λ` is a full lattice, so every additive map `Λ → Λ'` extends uniquely to a
-real-linear map, and the continuous homomorphisms `G → G'` are exactly the additive maps `Λ → Λ'`
-(`TauCeti.existsUnique_continuousMonoidHom_lieMap_ker`). This is the full faithfulness of
-`T ↦ ker(exp_T)` on compact connected commutative Lie groups.
+Conversely, for preconnected $`G` every real-linear map $`\varphi : \mathfrak{g} \to \mathfrak{g}'`
+with $`\varphi(\Lambda) \subseteq \Lambda'` is the Lie map of a unique continuous homomorphism, so
+continuous homomorphisms $`G \to G'` correspond exactly to linear maps carrying $`\Lambda` into
+$`\Lambda'` ({forward}`ContinuousMonoidHom.lieMapKerEquiv`). When $`G` is moreover compact,
+$`\Lambda` is a full lattice, so every additive map $`\Lambda \to \Lambda'` extends uniquely to a
+real-linear map, and the continuous homomorphisms $`G \to G'` are exactly the additive maps
+$`\Lambda \to \Lambda'` ({forward}`TauCeti.existsUnique_continuousMonoidHom_lieMap_ker`). This is
+the full faithfulness of $`T \mapsto \ker(\exp_T)` on compact connected commutative Lie groups.
 
 The converse direction uses that the Lie map is characterized by the identity
-`f ∘ exp = exp ∘ φ` (`ContinuousMonoidHom.lieMap_apply_eq_of_lieExp`). As examples, the Lie map
-of the `n`-th power map of a commutative Lie group is multiplication by `n`, so on the kernel of
-the exponential it acts as `λ ↦ n λ`.
+$`f \circ \exp = \exp \circ \varphi` ({name}`ContinuousMonoidHom.lieMap_apply_eq_of_lieExp`). As
+examples, the Lie map of the $`n`-th power map of a commutative Lie group is multiplication by $`n`,
+so on the kernel of the exponential it acts as $`\lambda \mapsto n \lambda`.
 
 ## Main definitions
 
-* `ContinuousMonoidHom.lieMapKer f : ker(exp) →+ ker(exp')`: the restriction of the Lie map.
-* `ContinuousMonoidHom.lieMapQuotient f : 𝔤 / Λ →+ 𝔤' / Λ'`: the map it induces.
-* `ContinuousMonoidHom.ofLieLinearMap φ hφ : G →ₜ* G'`: the homomorphism with Lie map `φ`.
-* `ContinuousMonoidHom.lieMapKerEquiv`: continuous homomorphisms out of a preconnected `G` are
-  the linear maps of Lie algebras carrying `Λ` into `Λ'`.
+* {forward}`ContinuousMonoidHom.lieMapKer` $`f`, an additive map from $`\ker(\exp)` to
+  $`\ker(\exp')`: the restriction of the Lie map.
+* {forward}`ContinuousMonoidHom.lieMapQuotient` $`f`, an additive map
+  $`\mathfrak{g} / \Lambda \to \mathfrak{g}' / \Lambda'`: the map it induces.
+* {forward}`ContinuousMonoidHom.ofLieLinearMap` $`\varphi` $`h_\varphi`, a continuous homomorphism
+  $`G \to G'`: the homomorphism with Lie map $`\varphi`.
+* {forward}`ContinuousMonoidHom.lieMapKerEquiv`: continuous homomorphisms out of a preconnected $`G`
+  are the linear maps of Lie algebras carrying $`\Lambda` into $`\Lambda'`.
 
 ## Main results
 
-* `ContinuousMonoidHom.lieMapKer_id`, `ContinuousMonoidHom.lieMapKer_comp`,
-  `ContinuousMonoidHom.lieMapQuotient_id`, `ContinuousMonoidHom.lieMapQuotient_comp`:
-  functoriality.
-* `ContinuousMonoidHom.lieExpQuotientKerContinuousAddEquiv_lieMapQuotient`: the induced map of
-  quotients is `f` under the exponential identifications.
-* `ContinuousMonoidHom.lieMap_ofLieLinearMap`: the Lie map of `ofLieLinearMap φ hφ` is `φ`.
-* `TauCeti.existsUnique_continuousMonoidHom_lieMap_ker`: for compact connected `G`, every
-  additive map `ker(exp) → ker(exp')` is the restriction of the Lie map of exactly one continuous
-  homomorphism `G → G'`.
-* `ContinuousMonoidHom.lieMap_id_pow`, `ContinuousMonoidHom.lieMapKer_id_pow`: the `n`-th power
-  map `ContinuousMonoidHom.id G ^ n` differentiates to multiplication by `n`, on `𝔤` and on `Λ`.
+* {forward}`ContinuousMonoidHom.lieMapKer_id`, {forward}`ContinuousMonoidHom.lieMapKer_comp`,
+  {forward}`ContinuousMonoidHom.lieMapQuotient_id`,
+  {forward}`ContinuousMonoidHom.lieMapQuotient_comp`: functoriality.
+* {forward}`ContinuousMonoidHom.lieExpQuotientKerContinuousAddEquiv_lieMapQuotient`: the induced map
+  of quotients is $`f` under the exponential identifications.
+* {forward}`ContinuousMonoidHom.lieMap_ofLieLinearMap`: the Lie map of
+  {forward}`ContinuousMonoidHom.ofLieLinearMap` $`\varphi` $`h_\varphi` is $`\varphi`.
+* {forward}`TauCeti.existsUnique_continuousMonoidHom_lieMap_ker`: for compact connected $`G`, every
+  additive map $`\ker(\exp) \to \ker(\exp')` is the restriction of the Lie map of exactly one
+  continuous homomorphism $`G \to G'`.
+* {forward}`ContinuousMonoidHom.lieMap_id_pow`, {forward}`ContinuousMonoidHom.lieMapKer_id_pow`: the
+  $`n`-th power map {name}`ContinuousMonoidHom.id` of $`G` raised to the power $`n` differentiates
+  to multiplication by $`n`, on $`\mathfrak{g}` and on $`\Lambda`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser (2002), Cor. 1.103(c)
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser (2002), Cor. 1.103(c)
   and Prop. 4.58, for continuous homomorphisms of tori as maps of exponential lattices.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map).
-* *Complex theory of abelian varieties*, Stanford VIGRE seminar notes (2004), Theorem 1.8 and
+* _Complex theory of abelian varieties_, Stanford VIGRE seminar notes (2004), Theorem 1.8 and
   § 1.2, pp. 2–4, for homomorphisms of complex tori as linear maps carrying lattice into lattice,
-  <https://math.stanford.edu/~conrad/vigregroup/vigre04/abvaran.pdf>.
+  {url}`https://math.stanford.edu/~conrad/vigregroup/vigre04/abvaran.pdf`.
 -/
 
 public section
@@ -90,15 +101,15 @@ variable [IsMulCommutative G] [IsMulCommutative G']
 
 /-! ### The Lie map on the kernel of the exponential -/
 
-/-- **The Lie map carries the kernel of the exponential into the kernel of the exponential.** -/
+/-- *The Lie map carries the kernel of the exponential into the kernel of the exponential.* -/
 theorem lieMap_mem_ker_lieExpAddMonoidHom (f : G →ₜ* G') {X : LeftInvariantDerivation I G}
     (hX : X ∈ (lieExpAddMonoidHom (I := I) (G := G)).ker) :
     lieMap (I := I) (I' := I') f X ∈ (lieExpAddMonoidHom (I := I') (G := G')).ker := by
   rw [mem_ker_lieExpAddMonoidHom] at hX ⊢
   rw [← map_lieExp, hX, map_one]
 
-/-- The restriction of the Lie map of `f` to the kernels of the exponentials,
-`ker(exp) → ker(exp')`. -/
+/-- The restriction of the Lie map of {lean}`f` to the kernels of the exponentials,
+$`\ker(\exp) \to \ker(\exp')`. -/
 def lieMapKer (f : G →ₜ* G') :
     (lieExpAddMonoidHom (I := I) (G := G)).ker →+ (lieExpAddMonoidHom (I := I') (G := G')).ker where
   toFun X := ⟨lieMap (I := I) (I' := I') f X, lieMap_mem_ker_lieExpAddMonoidHom f X.property⟩
@@ -132,7 +143,8 @@ theorem lieMapKer_comp
 
 /-! ### The induced map of quotients -/
 
-/-- The map `𝔤 / ker(exp) → 𝔤' / ker(exp')` induced by the Lie map of `f`. -/
+/-- The map $`\mathfrak{g} / \ker(\exp) \to \mathfrak{g}' / \ker(\exp')` induced by the Lie map of
+{lean}`f`. -/
 def lieMapQuotient (f : G →ₜ* G') :
     LeftInvariantDerivation I G ⧸ (lieExpAddMonoidHom (I := I) (G := G)).ker →+
       LeftInvariantDerivation I' G' ⧸ (lieExpAddMonoidHom (I := I') (G := G')).ker :=
@@ -168,8 +180,8 @@ theorem lieMapQuotient_comp
 
 variable [IsTopologicalGroup G]
 
-/-- **The induced map of quotients is `f`** under the identifications `𝔤 / ker(exp) ≃ G` of
-preconnected commutative Lie groups. -/
+/-- *The induced map of quotients is {lean}`f`* under the identifications
+$`\mathfrak{g} / \ker(\exp) \simeq G` of preconnected commutative Lie groups. -/
 theorem lieExpQuotientKerContinuousAddEquiv_lieMapQuotient [PreconnectedSpace G]
     [IsTopologicalGroup G'] [PreconnectedSpace G'] (f : G →ₜ* G')
     (q : LeftInvariantDerivation I G ⧸ (lieExpAddMonoidHom (I := I) (G := G)).ker) :
@@ -184,9 +196,9 @@ theorem lieExpQuotientKerContinuousAddEquiv_lieMapQuotient [PreconnectedSpace G]
 
 variable [PreconnectedSpace G]
 
-/-- The continuous homomorphism `G → G'` of a preconnected commutative Lie group with Lie map
-`φ`, for a real-linear map `φ : 𝔤 → 𝔤'` carrying `ker(exp)` into `ker(exp')`: it sends `exp X` to
-`exp (φ X)`. -/
+/-- The continuous homomorphism $`G \to G'` of a preconnected commutative Lie group with Lie map
+{lean}`φ`, for a real-linear map $`\varphi : \mathfrak{g} \to \mathfrak{g}'` carrying $`\ker(\exp)`
+into $`\ker(\exp')`: it sends $`\exp X` to $`\exp(\varphi(X))`. -/
 def ofLieLinearMap (φ : LeftInvariantDerivation I G →ₗ[ℝ] LeftInvariantDerivation I' G')
     (hφ : ∀ X ∈ (lieExpAddMonoidHom (I := I) (G := G)).ker,
       φ X ∈ (lieExpAddMonoidHom (I := I') (G := G')).ker) : G →ₜ* G' :=
@@ -197,7 +209,7 @@ def ofLieLinearMap (φ : LeftInvariantDerivation I G →ₗ[ℝ] LeftInvariantDe
     ((continuous_lieExpAddMonoidHom (I := I') (G := G')).comp φ.continuous_of_finiteDimensional)
     fun X hX ↦ AddMonoidHom.mem_ker.2 (AddMonoidHom.mem_ker.1 (hφ X hX))
 
-/-- The homomorphism `ofLieLinearMap φ hφ` sends `exp X` to `exp (φ X)`. -/
+/-- The homomorphism {lean}`ofLieLinearMap φ hφ` sends $`\exp X` to $`\exp(\varphi(X))`. -/
 @[simp]
 theorem ofLieLinearMap_lieExp
     (φ : LeftInvariantDerivation I G →ₗ[ℝ] LeftInvariantDerivation I' G')
@@ -206,7 +218,7 @@ theorem ofLieLinearMap_lieExp
     ofLieLinearMap φ hφ (lieExp X) = lieExp (φ X) := by
   simp [ofLieLinearMap]
 
-/-- **The Lie map of `ofLieLinearMap φ hφ` is `φ`.** -/
+/-- *The Lie map of {lean}`ofLieLinearMap φ hφ` is {lean}`φ`.* -/
 @[simp]
 theorem lieMap_ofLieLinearMap
     (φ : LeftInvariantDerivation I G →ₗ[ℝ] LeftInvariantDerivation I' G')
@@ -215,9 +227,10 @@ theorem lieMap_ofLieLinearMap
     lieMap (I := I) (I' := I') (ofLieLinearMap φ hφ) X = φ X :=
   lieMap_apply_eq_of_lieExp _ φ (fun Y ↦ (ofLieLinearMap_lieExp φ hφ Y).symm) X
 
-/-- **Continuous homomorphisms are linear maps preserving the exponential kernels.** For a
-preconnected commutative Lie group `G`, differentiation identifies continuous homomorphisms
-`G → G'` with the real-linear maps `𝔤 → 𝔤'` carrying `ker(exp)` into `ker(exp')`. -/
+/-- *Continuous homomorphisms are linear maps preserving the exponential kernels.* For a
+preconnected commutative Lie group {lean}`G`, differentiation identifies continuous homomorphisms
+$`G \to G'` with the real-linear maps $`\mathfrak{g} \to \mathfrak{g}'` carrying $`\ker(\exp)` into
+$`\ker(\exp')`. -/
 def lieMapKerEquiv :
     (G →ₜ* G') ≃ {φ : LeftInvariantDerivation I G →ₗ[ℝ] LeftInvariantDerivation I' G' //
       ∀ X ∈ (lieExpAddMonoidHom (I := I) (G := G)).ker,
@@ -260,10 +273,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space G] [BoundarylessManifold I G] [T2Space G'] [BoundarylessManifold I' G']
   [IsMulCommutative G] [IsMulCommutative G'] [CompactSpace G] [PreconnectedSpace G]
 
-/-- **Tori and their exponential lattices** (full faithfulness): for a compact connected
-commutative Lie group `G` and a commutative Lie group `G'`, every additive map between the kernels
+/-- *Tori and their exponential lattices* (full faithfulness): for a compact connected commutative
+Lie group {lean}`G` and a commutative Lie group {lean}`G'`, every additive map between the kernels
 of their exponentials is the restriction of the Lie map of exactly one continuous homomorphism
-`G →ₜ* G'`. For `Circle` the kernel is `2πℤ`, and `z ↦ z²` restricts to multiplication by `2`. -/
+{lean}`G →ₜ* G'`. For {name (scope := "Mathlib.Analysis.Complex.Circle")}`Circle` the kernel is
+$`2\pi\mathbb{Z}`, and $`z \mapsto z^2` restricts to multiplication by $`2`. -/
 theorem existsUnique_continuousMonoidHom_lieMap_ker
     (g : (lieExpAddMonoidHom (I := I) (G := G)).ker →+
       (lieExpAddMonoidHom (I := I') (G := G')).ker) :
@@ -294,7 +308,7 @@ theorem existsUnique_continuousMonoidHom_lieMap_ker
     exact hf ⟨X, hX⟩
 
 end TauCeti
-/-! ### Multiplication by `n` -/
+/-! ### Multiplication by $`n` -/
 
 namespace ContinuousMonoidHom
 
@@ -307,16 +321,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G]
   [IsMulCommutative G] [ContinuousMul G]
 
-/-- **The `n`-th power map `ContinuousMonoidHom.id G ^ n` differentiates to multiplication by
-`n`.** -/
+/-- *The {lean}`n`-th power map {lean}`ContinuousMonoidHom.id G ^ n` differentiates to
+multiplication by {lean}`n`.* -/
 @[simp]
 theorem lieMap_id_pow (n : ℕ) (X : LeftInvariantDerivation I G) :
     lieMap (I := I) (I' := I) (ContinuousMonoidHom.id G ^ n) X = n • X := by
   refine lieMap_apply_eq_of_lieExp _ ((n : ℝ) • LinearMap.id) (fun Y ↦ ?_) X |>.trans ?_ <;>
     simp [Nat.cast_smul_eq_nsmul, lieExp_nsmul]
 
-/-- On the kernel of the exponential, the `n`-th power map acts as `λ ↦ n λ`; in particular
-multiplication by two acts as `λ ↦ 2 λ` on the kernel of the exponential. -/
+/-- On the kernel of the exponential, the {lean}`n`-th power map acts as
+$`\lambda \mapsto n \lambda`; in particular multiplication by two acts as
+$`\lambda \mapsto 2 \lambda` on the kernel of the exponential. -/
 theorem lieMapKer_id_pow (n : ℕ) :
     lieMapKer (I := I) (I' := I) (ContinuousMonoidHom.id G ^ n) = n • AddMonoidHom.id _ := by
   ext X

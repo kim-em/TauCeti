@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 public import TauCeti.Geometry.Lie.InvariantVectorField.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral curves of invariant vector fields
@@ -19,22 +22,27 @@ every point, after which Mathlib's uniform-time theorem produces global integral
 
 ## Main results
 
-* `IsMIntegralCurveOn.const_mul_mulInvariantVectorField`: left translation preserves invariant
-  integral curves.
-* `IsMIntegralCurve.const_mul_mulInvariantVectorField`: the global version of that translation law.
-* `exists_isMIntegralCurve_mulInvariantVectorField`: every left-invariant vector field has a global
-  integral curve through every point.
-* `existsUnique_isMIntegralCurve_mulInvariantVectorField`: that global curve is unique.
-* `mulInvariantIntegralCurve`: the resulting canonical global integral curve.
-* `hasDerivAt_extChartAt_mulInvariantIntegralCurve_zero`: in identity-chart coordinates, the
-  canonical curve has initial velocity equal to its generator.
-* `contMDiff_mulInvariantIntegralCurve`: canonical invariant integral curves are smooth.
-* `mulInvariantIntegralCurve_eq_const_mul`: curves through arbitrary points are left translates of
-  the curve through the identity.
-* `mulInvariantIntegralCurve_add`: the identity curve satisfies the one-parameter subgroup law.
-* `mulInvariantIntegralCurve_smul`: scaling the vector field rescales time along its curves.
-* `mulInvariantOneParameterSubgroup`: the identity curve bundled as a continuous homomorphism.
-* `contMDiff_mulInvariantOneParameterSubgroup`: canonical one-parameter subgroups are smooth.
+* {forward}`IsMIntegralCurveOn.const_mul_mulInvariantVectorField`: left translation preserves
+  invariant integral curves.
+* {forward}`IsMIntegralCurve.const_mul_mulInvariantVectorField`: the global version of that
+  translation law.
+* {forward}`exists_isMIntegralCurve_mulInvariantVectorField`: every left-invariant vector field has
+  a global integral curve through every point.
+* {forward}`existsUnique_isMIntegralCurve_mulInvariantVectorField`: that global curve is unique.
+* {forward}`mulInvariantIntegralCurve`: the resulting canonical global integral curve.
+* {forward}`hasDerivAt_extChartAt_mulInvariantIntegralCurve_zero`: in identity-chart coordinates,
+  the canonical curve has initial velocity equal to its generator.
+* {forward}`contMDiff_mulInvariantIntegralCurve`: canonical invariant integral curves are smooth.
+* {forward}`mulInvariantIntegralCurve_eq_const_mul`: curves through arbitrary points are left
+  translates of the curve through the identity.
+* {forward}`mulInvariantIntegralCurve_add`: the identity curve satisfies the one-parameter subgroup
+  law.
+* {forward}`mulInvariantIntegralCurve_smul`: scaling the vector field rescales time along its
+  curves.
+* {forward}`mulInvariantOneParameterSubgroup`: the identity curve bundled as a continuous
+  homomorphism.
+* {forward}`contMDiff_mulInvariantOneParameterSubgroup`: canonical one-parameter subgroups are
+  smooth.
 -/
 
 public section
@@ -178,8 +186,8 @@ theorem eq_mulInvariantIntegralCurve [CompleteSpace E]
   (existsUnique_isMIntegralCurve_mulInvariantVectorField v x).unique ⟨hγ0, hγ⟩
     (existsUnique_isMIntegralCurve_mulInvariantVectorField v x).choose_spec.1
 
-/-- The canonical invariant integral curve through `x` is the left translate by `x` of the
-canonical curve through the identity. -/
+/-- The canonical invariant integral curve through {lean}`x` is the left translate by {lean}`x` of
+the canonical curve through the identity. -/
 theorem mulInvariantIntegralCurve_eq_const_mul [CompleteSpace E]
     [LieGroup I (minSmoothness ℝ 3) G] [T2Space G]
     [BoundarylessManifold I G] (v : GroupLieAlgebra I G) (x : G) :
@@ -236,8 +244,8 @@ noncomputable def mulInvariantOneParameterSubgroup [CompleteSpace E]
   continuous_toFun :=
     (isMIntegralCurve_mulInvariantIntegralCurve v 1).continuous.comp continuous_toAdd
 
-/-- Evaluating the invariant one-parameter subgroup at time `t` recovers the canonical integral
-curve through the identity. -/
+/-- Evaluating the invariant one-parameter subgroup at time {lean}`t` recovers the canonical
+integral curve through the identity. -/
 @[simp]
 theorem mulInvariantOneParameterSubgroup_apply [CompleteSpace E]
     [LieGroup I (minSmoothness ℝ 3) G] [T2Space G]

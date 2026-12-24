@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Lie.Subgroup.PosUpperTriangular.Immersed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lie groups immersed in `GL_n` through the positive triangular group
+# Lie groups immersed in $`\operatorname{GL}_n` through the positive triangular group
 
-Let `C` be a connected real Lie group and `f : C →* GL_n(𝕜)`, for `𝕜` the real or complex numbers,
-an injective homomorphism which is a smooth immersion into the general linear group (as a real
-Lie group of units) and takes values in the positive triangular group `AN` of upper-triangular
-matrices with positive real diagonal. Corestricting `f` to `AN` presents `C` as a connected
-immersed Lie subgroup of `AN`, for the closed-subgroup smooth structure of `AN`. The results on
-such subgroups (`TauCeti.Lie.ImmersedLieSubgroupData.lieExp_bijective_of_posUpperTriangular` and
-its companions) then apply to `C` with its own intrinsic topology: the exponential of `C` is a
-global diffeomorphism and `f` is a smooth embedding with closed image.
+Let $`C` be a connected real Lie group and $`f` from $`C` to $`\operatorname{GL}_n(\mathbb{k})`, for
+$`\mathbb{k}` the real or complex numbers, an injective homomorphism which is a smooth immersion
+into the general linear group (as a real Lie group of units) and takes values in the positive
+triangular group $`AN` of upper-triangular matrices with positive real diagonal. Corestricting $`f`
+to $`AN` presents $`C` as a connected immersed Lie subgroup of $`AN`, for the closed-subgroup smooth
+structure of $`AN`. The results on such subgroups
+({name}`TauCeti.Lie.ImmersedLieSubgroupData.lieExp_bijective_of_posUpperTriangular` and its
+companions) then apply to $`C` with its own intrinsic topology: the exponential of $`C` is a global
+diffeomorphism and $`f` is a smooth embedding with closed image.
 
 ## Main definitions
 
-* `TauCeti.Lie.lieExpDiffeomorphOfImmersedPosUpperTriangular`: the exponential of `C` as a global
-  diffeomorphism.
+* {forward}`TauCeti.Lie.lieExpDiffeomorphOfImmersedPosUpperTriangular`: the exponential of $`C` as a
+  global diffeomorphism.
 
 ## Main results
 
-* `TauCeti.Lie.lieExp_bijective_of_immersed_posUpperTriangular`: the exponential of `C` is
+* {forward}`TauCeti.Lie.lieExp_bijective_of_immersed_posUpperTriangular`: the exponential of $`C` is
   bijective.
-* `TauCeti.Lie.isSmoothEmbedding_of_immersed_posUpperTriangular` and
-  `TauCeti.Lie.isClosedEmbedding_of_immersed_posUpperTriangular`: `f` is a smooth embedding and a
-  closed embedding, so its image is closed.
+* {forward}`TauCeti.Lie.isSmoothEmbedding_of_immersed_posUpperTriangular` and
+  {forward}`TauCeti.Lie.isClosedEmbedding_of_immersed_posUpperTriangular`: $`f` is a smooth
+  embedding and a closed embedding, so its image is closed.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition (1996), Chapter VI,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition (1996), Chapter VI,
   Section 4, Example, pp.311–312, for the positive triangular factor.
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups* (2012), Section 14.4,
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_ (2012), Section 14.4,
   Theorem 14.4.8, for Lie groups whose exponential is a global diffeomorphism.
 -/
 
@@ -73,9 +77,9 @@ local notation "Model" => LieSubalgebra.toSubmodule
 
 variable [FiniteDimensional ℝ E] [T2Space C] [ConnectedSpace C]
 
-/-- A connected real Lie group `C` with an injective smooth immersive homomorphism into `GL_n(𝕜)`
-with values in the positive triangular group `AN` presents a connected immersed Lie subgroup
-of `AN`. -/
+/-- A connected real Lie group {lean}`C` with an injective smooth immersive homomorphism into
+$`\operatorname{GL}_n(\mathbb{k})` with values in the positive triangular group $`AN` presents a
+connected immersed Lie subgroup of $`AN`. -/
 private def immersedLieSubgroupDataOfPosUpperTriangular (f : C →* GL (Fin n) 𝕜) (hinj : Injective f)
     (himm : IsImmersion I 𝓘(ℝ, Mat) ∞ f) (hf : ∀ c, f c ∈ AN) :
     ImmersedLieSubgroupData 𝓘(ℝ, Model) (f.codRestrict AN hf).range where
@@ -88,25 +92,26 @@ private def immersedLieSubgroupDataOfPosUpperTriangular (f : C →* GL (Fin n) �
   range_eq := rfl
   isImmersion := posUpperTriangularEmbeddedLieSubgroupData.isImmersion_codRestrict himm hf
 
-/-- **Exponential coordinates on Lie groups immersed in the positive triangular group.** If a
-connected real Lie group `C` has an injective smooth immersive homomorphism into `GL_n(𝕜)` with
-values in the positive triangular group, then the exponential of `C` is bijective. -/
+/-- *Exponential coordinates on Lie groups immersed in the positive triangular group.* If a
+connected real Lie group {lean}`C` has an injective smooth immersive homomorphism into
+$`\operatorname{GL}_n(\mathbb{k})` with values in the positive triangular group, then the
+exponential of {lean}`C` is bijective. -/
 theorem lieExp_bijective_of_immersed_posUpperTriangular {f : C →* GL (Fin n) 𝕜}
     (hinj : Injective f) (himm : IsImmersion I 𝓘(ℝ, Mat) ∞ f) (hf : ∀ c, f c ∈ AN) :
     Bijective (lieExp : LeftInvariantDerivation I C → C) :=
   (immersedLieSubgroupDataOfPosUpperTriangular f hinj himm
     hf).lieExp_bijective_of_posUpperTriangular
 
-/-- The exponential of a connected real Lie group immersed in `GL_n(𝕜)` through the positive
-triangular group, as a global diffeomorphism. -/
+/-- The exponential of a connected real Lie group immersed in $`\operatorname{GL}_n(\mathbb{k})`
+through the positive triangular group, as a global diffeomorphism. -/
 def lieExpDiffeomorphOfImmersedPosUpperTriangular {f : C →* GL (Fin n) 𝕜}
     (hinj : Injective f) (himm : IsImmersion I 𝓘(ℝ, Mat) ∞ f) (hf : ∀ c, f c ∈ AN) :
     Diffeomorph 𝓘(ℝ, LeftInvariantDerivation I C) I (LeftInvariantDerivation I C) C ∞ :=
   (immersedLieSubgroupDataOfPosUpperTriangular f hinj himm
     hf).posUpperTriangularLieExpDiffeomorph
 
-/-- The exponential diffeomorphism of a connected Lie group immersed in `GL_n(𝕜)` through the
-positive triangular group is its Lie exponential. -/
+/-- The exponential diffeomorphism of a connected Lie group immersed in
+$`\operatorname{GL}_n(\mathbb{k})` through the positive triangular group is its Lie exponential. -/
 @[simp]
 theorem lieExpDiffeomorphOfImmersedPosUpperTriangular_apply {f : C →* GL (Fin n) 𝕜}
     (hinj : Injective f) (himm : IsImmersion I 𝓘(ℝ, Mat) ∞ f) (hf : ∀ c, f c ∈ AN)
@@ -116,9 +121,9 @@ theorem lieExpDiffeomorphOfImmersedPosUpperTriangular_apply {f : C →* GL (Fin 
     hf).posUpperTriangularLieExpDiffeomorph_apply X
 
 omit [T2Space C] in
-/-- An injective smooth immersive homomorphism from a connected real Lie group into `GL_n(𝕜)`
-with values in the positive triangular group is a closed embedding for the intrinsic topology
-of its source. -/
+/-- An injective smooth immersive homomorphism from a connected real Lie group into
+$`\operatorname{GL}_n(\mathbb{k})` with values in the positive triangular group is a closed
+embedding for the intrinsic topology of its source. -/
 theorem isClosedEmbedding_of_immersed_posUpperTriangular {f : C →* GL (Fin n) 𝕜}
     (hinj : Injective f) (himm : IsImmersion I 𝓘(ℝ, Mat) ∞ f) (hf : ∀ c, f c ∈ AN) :
     Topology.IsClosedEmbedding f :=
@@ -127,8 +132,9 @@ theorem isClosedEmbedding_of_immersed_posUpperTriangular {f : C →* GL (Fin n) 
       hf).isClosedEmbedding_toHom_of_posUpperTriangular
 
 omit [T2Space C] in
-/-- An injective smooth immersive homomorphism from a connected real Lie group into `GL_n(𝕜)`
-with values in the positive triangular group is a smooth embedding. -/
+/-- An injective smooth immersive homomorphism from a connected real Lie group into
+$`\operatorname{GL}_n(\mathbb{k})` with values in the positive triangular group is a smooth
+embedding. -/
 theorem isSmoothEmbedding_of_immersed_posUpperTriangular {f : C →* GL (Fin n) 𝕜}
     (hinj : Injective f) (himm : IsImmersion I 𝓘(ℝ, Mat) ∞ f) (hf : ∀ c, f c ∈ AN) :
     IsSmoothEmbedding I 𝓘(ℝ, Mat) ∞ f :=

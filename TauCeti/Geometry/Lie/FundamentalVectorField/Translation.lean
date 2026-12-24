@@ -8,40 +8,45 @@ module
 public import TauCeti.Geometry.Lie.FundamentalVectorField
 public import TauCeti.Geometry.Lie.Subgroup.Commutative
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental vector fields of translations
 
-A normed space `V` acts on itself by translations. As a Lie group action, this is the action of
-`Multiplicative V`, the Lie group with the charts of `V`, by `g • x = toAdd g + x`
-(`Multiplicative.contMDiffSMulSelf`). Its Lie algebra is the tangent space of `V` at the origin,
-which Mathlib identifies with `V` itself by `tangentSpaceCastModel`.
+A normed space $`V` acts on itself by translations. As a Lie group action, this is the action of
+{forward_lean}`Multiplicative V`, the Lie group with the charts of $`V`, by
+$`g \cdot x = \operatorname{toAdd}(g) + x` ({name}`Multiplicative.contMDiffSMulSelf`). Its Lie
+algebra is the tangent space of $`V` at the origin, which Mathlib identifies with $`V` itself by
+{name}`tangentSpaceCastModel`.
 
-Every translation has derivative the identity, so the fundamental vector field of `ξ` is the
-constant vector field `ξ` (`TauCeti.fundamentalVectorField_multiplicative`). For a
+Every translation has derivative the identity, so the fundamental vector field of $`\xi` is the
+constant vector field $`\xi` ({forward}`TauCeti.fundamentalVectorField_multiplicative`). For a
 finite-dimensional real space, the infinitesimal action by fundamental vector fields is therefore
-the action of the abelian Lie algebra `V` by infinitesimal translations
-(`TauCeti.InfinitesimalAction.fundamental_multiplicative`). These are the generators of the
+the action of the abelian Lie algebra $`V` by infinitesimal translations
+({forward}`TauCeti.InfinitesimalAction.fundamental_multiplicative`). These are the generators of the
 phase-space translations of a symplectic vector space, whose moment maps are not equivariant.
 
-More generally, a linear subspace `W ≤ V` acts on `V` by translations, as the Lie group
-`Multiplicative W`. This action is smooth (`Submodule.contMDiffVAdd`), and its fundamental
-vector field of `ξ` is the constant vector field `ξ`, read in `V`
-(`TauCeti.fundamentalVectorField_multiplicative_submodule`), so for a finite-dimensional real
-space these fields are the infinitesimal translations along `W`
-(`TauCeti.InfinitesimalAction.fundamental_multiplicative_submodule`). These are the symmetries of
-cotangent reduction by translations along a subspace.
+More generally, a linear subspace $`W \le V` acts on $`V` by translations, as the Lie group
+{forward_lean}`Multiplicative W`. This action is smooth ({name}`Submodule.contMDiffVAdd`), and its
+fundamental vector field of $`\xi` is the constant vector field $`\xi`, read in $`V`
+({forward}`TauCeti.fundamentalVectorField_multiplicative_submodule`), so for a finite-dimensional
+real space these fields are the infinitesimal translations along $`W`
+({forward}`TauCeti.InfinitesimalAction.fundamental_multiplicative_submodule`). These are the
+symmetries of cotangent reduction by translations along a subspace.
 
 ## Main results
 
-* `TauCeti.fundamentalVectorField_multiplicative`: the fundamental vector fields of translations
-  are constant.
-* `TauCeti.InfinitesimalAction.fundamental_multiplicative`: the fundamental vector fields of the
-  translation action form the infinitesimal translation action.
-* `TauCeti.fundamentalVectorField_multiplicative_submodule`: the fundamental vector fields of
-  translations along a subspace are constant.
-* `TauCeti.InfinitesimalAction.fundamental_multiplicative_submodule`: the fundamental vector
-  fields of the translation action along a subspace form the infinitesimal translation action.
+* {forward}`TauCeti.fundamentalVectorField_multiplicative`: the fundamental vector fields of
+  translations are constant.
+* {forward}`TauCeti.InfinitesimalAction.fundamental_multiplicative`: the fundamental vector fields
+  of the translation action form the infinitesimal translation action.
+* {forward}`TauCeti.fundamentalVectorField_multiplicative_submodule`: the fundamental vector fields
+  of translations along a subspace are constant.
+* {forward}`TauCeti.InfinitesimalAction.fundamental_multiplicative_submodule`: the fundamental
+  vector fields of the translation action along a subspace form the infinitesimal translation
+  action.
 -/
 
 public section
@@ -50,9 +55,9 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- **The fundamental vector fields of translations are constant.** For the action of
-`Multiplicative V` on a normed space `V` by translations, the fundamental vector field of `ξ` is
-the constant vector field `ξ`. -/
+/-- *The fundamental vector fields of translations are constant.* For the action of
+{lean}`Multiplicative V` on a normed space {lean}`V` by translations, the fundamental vector field
+of {lean}`ξ` is the constant vector field {lean}`ξ`. -/
 theorem fundamentalVectorField_multiplicative {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     (ξ : GroupLieAlgebra 𝓘(𝕜, V) (Multiplicative V)) (x : V) :
@@ -66,9 +71,9 @@ theorem fundamentalVectorField_multiplicative {𝕜 : Type*} [NontriviallyNormed
   -- Both sides are `ξ`, read in the model space `V`.
   rfl
 
-/-- **The infinitesimal action of the translation group.** On a finite-dimensional real normed
-space `V`, the fundamental vector fields of the action of `Multiplicative V` by translations are
-the infinitesimal translations `x ↦ ξ` of its abelian Lie algebra. -/
+/-- *The infinitesimal action of the translation group.* On a finite-dimensional real normed space
+{lean}`V`, the fundamental vector fields of the action of {lean}`Multiplicative V` by translations
+are the infinitesimal translations $`x \mapsto \xi` of its abelian Lie algebra. -/
 theorem InfinitesimalAction.fundamental_multiplicative {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [FiniteDimensional ℝ V] :
     InfinitesimalAction.fundamental 𝓘(ℝ, V) (Multiplicative V) 𝓘(ℝ, V) V =
@@ -82,9 +87,9 @@ theorem InfinitesimalAction.fundamental_multiplicative {V : Type*} [NormedAddCom
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {V : Type*} [NormedAddCommGroup V]
   [NormedSpace 𝕜 V] (W : Submodule 𝕜 V)
 
-/-- **The fundamental vector fields of translations along a subspace are constant.** For the
-action of `Multiplicative W` on `V` by translations, the fundamental vector field of `ξ` is the
-constant vector field `ξ`, read in `W ≤ V`. -/
+/-- *The fundamental vector fields of translations along a subspace are constant.* For the action of
+{lean}`Multiplicative W` on {lean}`V` by translations, the fundamental vector field of {lean}`ξ` is
+the constant vector field {lean}`ξ`, read in $`W \le V`. -/
 @[simp]
 theorem fundamentalVectorField_multiplicative_submodule
     (ξ : GroupLieAlgebra 𝓘(𝕜, W) (Multiplicative W)) (x : V) :
@@ -98,10 +103,10 @@ theorem fundamentalVectorField_multiplicative_submodule
   -- Both sides are `ξ`, read in the model space `V`.
   rfl
 
-/-- **The infinitesimal action of translations along a subspace.** For a linear subspace `W` of a
-finite-dimensional real normed space `V`, the fundamental vector fields of the action of
-`Multiplicative W` on `V` by translations are the infinitesimal translations `x ↦ ξ` of its abelian
-Lie algebra, read in `W ≤ V`. -/
+/-- *The infinitesimal action of translations along a subspace.* For a linear subspace {lean}`W` of
+a finite-dimensional real normed space {lean}`V`, the fundamental vector fields of the action of
+{lean}`Multiplicative W` on {lean}`V` by translations are the infinitesimal translations
+$`x \mapsto \xi` of its abelian Lie algebra, read in $`W \le V`. -/
 theorem InfinitesimalAction.fundamental_multiplicative_submodule {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (W : Submodule ℝ V) :
     InfinitesimalAction.fundamental 𝓘(ℝ, W) (Multiplicative W) 𝓘(ℝ, V) V =

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Units
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent spaces of closed subgroups in a linear representation
@@ -14,7 +17,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 Use the algebra of the representation as the common ambient space.
 For a closed subgroup and a closed embedding, tangent vectors are exactly
 the generators of exponential lines in the image of the subgroup.
-The map `TauCeti.linearExp` lifts the exponential to the group. On tangent
+The map {forward}`TauCeti.linearExp` lifts the exponential to the group. On tangent
 vectors the lift lies in the subgroup and maps back to the given exponential.
 -/
 
@@ -108,7 +111,7 @@ theorem linearExp_def (ρ : G →* Rˣ) (v : R) :
 
 variable {ρ : G →* Rˣ} {v : R}
 
-/-- A group element with image `expUnit v` is the lift of that exponential. -/
+/-- A group element with image {lean}`expUnit v` is the lift of that exponential. -/
 theorem linearExp_eq_of_map_eq_expUnit (hρ : Function.Injective ρ) {g : G}
     (he : ρ g = TauCeti.expUnit v) :
     linearExp ρ v = g := by

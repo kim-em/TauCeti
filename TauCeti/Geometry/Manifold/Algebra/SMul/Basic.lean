@@ -8,74 +8,90 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth translations and diffeomorphisms from group actions
 
-This file packages the action of an element of a group with a `ContMDiffConstSMul` instance as a
-self-diffeomorphism. Unlike `Diffeomorph.smul`, this construction does not require a manifold
-structure on the acting group or joint smoothness of the action. Smooth multiplication supplies
-the required smoothness of individual left and right translations via self-action instances, as does
-smooth addition for additive translations, and a jointly `C^n` right action `(x, g) ↦ op g • x`
-likewise induces `ContMDiffConstSMul I' n Gᵐᵒᵖ M`.
+This file packages the action of an element of a group with a {name}`ContMDiffConstSMul` instance as
+a self-diffeomorphism. Unlike {name}`Diffeomorph.smul`, this construction does not require a
+manifold structure on the acting group or joint smoothness of the action. Smooth multiplication
+supplies the required smoothness of individual left and right translations via self-action
+instances, as does smooth addition for additive translations, and a jointly $`C^n` right action
+$`(x, g) \mapsto op g \cdot x` likewise induces {name}`ContMDiffConstSMul` for $`G^{mop}` acting on
+$`M` with model $`I'` and smoothness $`n` ({forward}`ContMDiff.contMDiffConstSMul_op`).
 
 It also records that pointwise smoothness of the action of an element of finite order passes to
 the finite cyclic group it generates, since every element of that group acts by an iterate.
 
-Finally, an action by `C^n` maps stays one after a continuous linear change of the model vector
-space, and after restricting the scalars of a boundaryless model. Both operations keep the
-charted space, so the quotient atlas of a free, properly discontinuous action
-(`MulAction.instChartedSpaceQuotient`) is literally the same atlas for the new model. The quotient
-manifold theorem `MulAction.instIsManifoldQuotient` and the local diffeomorphism
-`TauCeti.isLocalDiffeomorph_quotientMk` therefore apply to the new model on the same orbit space.
-For a linear change of model, Mathlib's `ContinuousLinearEquiv.toTransContinuousLinearEquiv`
-is the identity comparison diffeomorphism there. In particular, the quotient of a complex
-manifold by an action by biholomorphisms has as underlying real manifold the quotient of the
-underlying real manifold.
+Finally, an action by $`C^n` maps stays one after a continuous linear change of the model vector
+space, and after restricting the scalars of a boundaryless model. Both operations keep the charted
+space, so the quotient atlas of a free, properly discontinuous action
+({name (scope := "Mathlib.Geometry.Manifold.Instances.Quotient")}`MulAction.instChartedSpaceQuotient`)
+is literally the same atlas for the new model. The quotient manifold theorem
+{name (scope := "Mathlib.Geometry.Manifold.Instances.Quotient")}`MulAction.instIsManifoldQuotient`
+and the local diffeomorphism
+{name (scope := "TauCeti.Geometry.Manifold.Instances.Quotient")}`TauCeti.isLocalDiffeomorph_quotientMk`
+therefore apply to the new model on the same orbit space. For a linear change of model, Mathlib's
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv` is the identity comparison diffeomorphism
+there. In particular, the quotient of a complex manifold by an action by biholomorphisms has as
+underlying real manifold the quotient of the underlying real manifold.
 
 ## Main declarations
 
-* `ContMDiffMul.contMDiffConstSMul`, `ContMDiffMul.contMDiffConstSMul_op`: smooth multiplication
-  gives smooth left and right translations.
-* `ContMDiff.contMDiffConstSMul_op`: a jointly `C^n` right action `(x, g) ↦ op g • x` gives
-  pointwise `C^n` right translations (`ContMDiffConstSMul`).
-* `SetLike.contMDiffConstSMul`: a subobject, such as a submonoid, a subgroup or a submodule, of
-  a type acting by `C^n` maps also acts by `C^n` maps.
-* `Submodule.contMDiffVAdd`: a submodule of a normed space acts on it by `C^n` translations.
-* `ContMDiffSMul.contMDiffConstSMul`: a `C^n` action is by `C^n` maps.
-* `ContMDiffSMul.contMDiff_smul_const`: the orbit maps `g ↦ g • x` of a `C^n` action are `C^n`.
-* `SetLike.contMDiff_subtypeVal_of_contMDiffSMul`: a subobject, such as a submonoid or a subgroup,
-  whose left multiplication on the ambient type is a `C^n` action has a `C^n` inclusion.
-* `ContMDiffSMul.mdifferentiableAt_smul_const`: the orbit maps of a `C^n` action, with `n ≠ 0`,
-  are differentiable.
-* `ContMDiffConstSMul.mdifferentiable_const_smul`, `ContMDiffSMul.mdifferentiable_const_smul`: the
-  translations `y ↦ g • y` of an action by `C^n` maps, with `n ≠ 0`, are differentiable.
-* `MDifferentiableAt.smul_point_of_apply_smul`: differentiability of a map with
-  `f (g • y) = r • f y` at `x` gives its differentiability at the moved point `g • x`.
-* `ContMDiffConstSMul.mfderiv_const_smul_comp`, `ContMDiffConstSMul.mfderiv_inv_smul_mfderiv_smul`,
-  `ContMDiffConstSMul.mfderiv_smul_mfderiv_inv_smul`,
-  `ContMDiffConstSMul.injective_mfderiv_const_smul`: the differentials of these translations
-  satisfy the chain rule `d(g •) ∘ d(h •) = d((g * h) •)`, the differentials of the translations
-  by `g` and `g⁻¹` are inverse to each other, and each of them is injective.
-* `ContMDiffSMul.prod_of_smul_eq`: an action on `M × N` through `C^n` maps to types acting by
-  `C^n` actions on `M` and on `N`, such as the factorwise action of a product group, is `C^n`.
-* `Prod.contMDiffSMul_modelWithCornersSelf`: a factorwise smooth action on a product of normed
-  spaces is smooth for the model of the product normed space.
-* `ContMDiffSMul.contMDiffOn_comp_smul_symm`: in the coordinates `(w, g) ↦ e (g • e.symm w)` of
-  a `C^n` partial homeomorphism `e` with `C^n` inverse, a `C^n` action is jointly `C^n`.
-* `ContinuousLinearEquiv.contMDiffConstSMul_transContinuousLinearEquiv_iff`: a linear change of
-  the model vector space does not change whether an action is by `C^n` maps.
-* `ContMDiffConstSMul.restrictScalars`: an action by maps that are `C^n` for a boundaryless model
-  over `𝕜'` is by maps that are `C^n` for its scalar restriction to a smaller field `𝕜`; for
-  instance, biholomorphisms are diffeomorphisms.
-* `Diffeomorph.constSmul`: the diffeomorphism given by a fixed element of a pointwise-smooth
-  group action. It sends the identity element to the identity diffeomorphism and products to
-  composites (`Diffeomorph.constSmul_one`, `Diffeomorph.constSmul_mul`).
-* `Diffeomorph.constSmul_injective`, `Diffeomorph.infinite_of_faithfulSMul`: for a faithful
-  action these diffeomorphisms are distinct, so an infinite group acting faithfully gives
+* {forward}`ContMDiffMul.contMDiffConstSMul`, {forward}`ContMDiffMul.contMDiffConstSMul_op`: smooth
+  multiplication gives smooth left and right translations.
+* {forward}`ContMDiff.contMDiffConstSMul_op`: a jointly $`C^n` right action
+  $`(x, g) \mapsto op g \cdot x` gives pointwise $`C^n` right translations
+  ({name}`ContMDiffConstSMul`).
+* {forward}`SetLike.contMDiffConstSMul`: a subobject, such as a submonoid, a subgroup or a
+  submodule, of a type acting by $`C^n` maps also acts by $`C^n` maps.
+* {forward}`Submodule.contMDiffVAdd`: a submodule of a normed space acts on it by $`C^n`
+  translations.
+* {forward}`ContMDiffSMul.contMDiffConstSMul`: a $`C^n` action is by $`C^n` maps.
+* {forward}`ContMDiffSMul.contMDiff_smul_const`: the orbit maps $`g \mapsto g \cdot x` of a $`C^n`
+  action are $`C^n`.
+* {forward}`SetLike.contMDiff_subtypeVal_of_contMDiffSMul`: a subobject, such as a submonoid or a
+  subgroup, whose left multiplication on the ambient type is a $`C^n` action has a $`C^n` inclusion.
+* {forward}`ContMDiffSMul.mdifferentiableAt_smul_const`: the orbit maps of a $`C^n` action, with
+  $`n \ne 0`, are differentiable.
+* {forward}`ContMDiffConstSMul.mdifferentiable_const_smul`,
+  {forward}`ContMDiffSMul.mdifferentiable_const_smul`: the translations $`y \mapsto g \cdot y` of an
+  action by $`C^n` maps, with $`n \ne 0`, are differentiable.
+* {forward}`MDifferentiableAt.smul_point_of_apply_smul`: differentiability of a map with
+  $`f (g \cdot y) = r \cdot f y` at $`x` gives its differentiability at the moved point
+  $`g \cdot x`.
+* {forward}`ContMDiffConstSMul.mfderiv_const_smul_comp`,
+  {forward}`ContMDiffConstSMul.mfderiv_inv_smul_mfderiv_smul`,
+  {forward}`ContMDiffConstSMul.mfderiv_smul_mfderiv_inv_smul`,
+  {forward}`ContMDiffConstSMul.injective_mfderiv_const_smul`: the differentials of these
+  translations satisfy the chain rule $`d(g \cdot) \circ d(h \cdot) = d((g \cdot h) \cdot)`, the
+  differentials of the translations by $`g` and $`g^{-1}` are inverse to each other, and each of
+  them is injective.
+* {forward}`ContMDiffSMul.prod_of_smul_eq`: an action on $`M \times N` through $`C^n` maps to types
+  acting by $`C^n` actions on $`M` and on $`N`, such as the factorwise action of a product group, is
+  $`C^n`.
+* {forward}`Prod.contMDiffSMul_modelWithCornersSelf`: a factorwise smooth action on a product of
+  normed spaces is smooth for the model of the product normed space.
+* {forward}`ContMDiffSMul.contMDiffOn_comp_smul_symm`: in the coordinates
+  $`(w, g) \mapsto e(g \cdot e^{-1}(w))` of a $`C^n` partial homeomorphism $`e` with $`C^n` inverse,
+  a $`C^n` action is jointly $`C^n`.
+* {forward}`ContinuousLinearEquiv.contMDiffConstSMul_transContinuousLinearEquiv_iff`: a linear
+  change of the model vector space does not change whether an action is by $`C^n` maps.
+* {forward}`ContMDiffConstSMul.restrictScalars`: an action by maps that are $`C^n` for a
+  boundaryless model over $`\mathbb{k}'` is by maps that are $`C^n` for its scalar restriction to a
+  smaller field $`\mathbb{k}`; for instance, biholomorphisms are diffeomorphisms.
+* {forward}`Diffeomorph.constSmul`: the diffeomorphism given by a fixed element of a
+  pointwise-smooth group action. It sends the identity element to the identity diffeomorphism and
+  products to composites ({forward}`Diffeomorph.constSmul_one`,
+  {forward}`Diffeomorph.constSmul_mul`).
+* {forward}`Diffeomorph.constSmul_injective`, {forward}`Diffeomorph.infinite_of_faithfulSMul`: for a
+  faithful action these diffeomorphisms are distinct, so an infinite group acting faithfully gives
   infinitely many diffeomorphisms.
-* `TauCeti.contMDiff_smul_of_mem_zpowers`: if an element of finite order acts by a `C^n` map, so
-  does every element of the cyclic group it generates.
+* {forward}`TauCeti.contMDiff_smul_of_mem_zpowers`: if an element of finite order acts by a $`C^n`
+  map, so does every element of the cyclic group it generates.
 -/
 
 public section
@@ -100,10 +116,11 @@ instance ContMDiffMul.contMDiffConstSMul_op {𝕜 : Type*} [NontriviallyNormedFi
     {n : ℕ∞ω} [ContMDiffMul I n G] : ContMDiffConstSMul I n Gᵐᵒᵖ G where
   contMDiff_const_smul _ := contMDiff_mul_right
 
-/-- A jointly `C^n` right action `(x, g) ↦ MulOpposite.op g • x` acts by `C^n` maps
-(`ContMDiffConstSMul`), without requiring a manifold structure on `Gᵐᵒᵖ`. -/
-@[to_additive /-- A jointly `C^n` right additive action `(x, g) ↦ AddOpposite.op g +ᵥ x` acts by
-`C^n` maps (`ContMDiffConstVAdd`), without requiring a manifold structure on `Gᵃᵒᵖ`. -/]
+/-- A jointly $`C^n` right action {lean}`fun ((x, g) : M × G) ↦ MulOpposite.op g • x` acts by $`C^n`
+maps ({name}`ContMDiffConstSMul`), without requiring a manifold structure on $`G^{mop}`. -/
+@[to_additive /-- A jointly $`C^n` right additive action
+$`(x, g) \mapsto \operatorname{op}(g) +_v x` acts by $`C^n` maps ({name}`ContMDiffConstVAdd`),
+without requiring a manifold structure on $`G^{aop}`. -/]
 theorem ContMDiff.contMDiffConstSMul_op {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -116,10 +133,11 @@ theorem ContMDiff.contMDiffConstSMul_op {𝕜 : Type*} [NontriviallyNormedField 
   ⟨fun γ ↦ (hsmul.comp (contMDiff_id.prodMk (contMDiff_const (c := MulOpposite.unop γ)))).congr
     fun _ ↦ by simp⟩
 
-/-- A subobject `s` of a type `G` acting on `M` by `C^n` maps, such as a submonoid, a subgroup or a
-submodule of `G`, also acts on `M` by `C^n` maps. -/
-@[to_additive /-- A subobject `s` of a type `G` acting additively on `M` by `C^n` maps, such as an
-additive submonoid, an additive subgroup or a submodule of `G`, also acts on `M` by `C^n` maps. -/]
+/-- A subobject {lean}`s` of a type {lean}`G` acting on {lean}`M` by $`C^n` maps, such as a
+submonoid, a subgroup or a submodule of {lean}`G`, also acts on {lean}`M` by $`C^n` maps. -/
+@[to_additive /-- A subobject {lean}`s` of a type {lean}`G` acting additively on {lean}`M` by $`C^n`
+maps, such as an additive submonoid, an additive subgroup or a submodule of {lean}`G`, also acts on
+{lean}`M` by $`C^n` maps. -/]
 instance SetLike.contMDiffConstSMul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω}
@@ -127,18 +145,19 @@ instance SetLike.contMDiffConstSMul {𝕜 : Type*} [NontriviallyNormedField 𝕜
     [ContMDiffConstSMul I n G M] (s : S) : ContMDiffConstSMul I n s M where
   contMDiff_const_smul g := contMDiff_const_smul (g : G)
 
-/-- A submodule `W` of a normed space `V` acts on `V` by `C^n` translations, for the model `W` of
-`W` itself. -/
+/-- A submodule {lean}`W` of a normed space {lean}`V` acts on {lean}`V` by $`C^n` translations, for
+the model {lean}`W` of {lean}`W` itself. -/
 instance Submodule.contMDiffVAdd {𝕜 : Type*} [NontriviallyNormedField 𝕜] {V : Type*}
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] (W : Submodule 𝕜 V) {n : ℕ∞ω} :
     ContMDiffVAdd 𝓘(𝕜, W) 𝓘(𝕜, V) n W V where
   contMDiff_vadd := (W.subtypeL.contMDiff.comp contMDiff_fst).add contMDiff_snd
 
-/-- A `C^n` action is by `C^n` maps. This has to be a theorem instead of an instance because
-`ContMDiffSMul` depends on the model `I` of the acting type, which `ContMDiffConstSMul` doesn't. -/
-@[to_additive /-- A `C^n` additive action is by `C^n` maps. This has to be a theorem instead of an
-instance because `ContMDiffVAdd` depends on the model `I` of the acting type, which
-`ContMDiffConstVAdd` doesn't. -/]
+/-- A $`C^n` action is by $`C^n` maps. This has to be a theorem instead of an instance because
+{name}`ContMDiffSMul` depends on the model {lean}`I` of the acting type, which
+{name}`ContMDiffConstSMul` doesn't. -/
+@[to_additive /-- A $`C^n` additive action is by $`C^n` maps. This has to be a theorem instead of an
+instance because {name}`ContMDiffVAdd` depends on the model {lean}`I` of the acting type, which
+{name}`ContMDiffConstVAdd` doesn't. -/]
 theorem ContMDiffSMul.contMDiffConstSMul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
@@ -149,8 +168,8 @@ theorem ContMDiffSMul.contMDiffConstSMul {𝕜 : Type*} [NontriviallyNormedField
     [ContMDiffSMul I I' n G M] : ContMDiffConstSMul I' n G M :=
   ⟨ContMDiffSMul.contMDiff_const_smul (I := I)⟩
 
-/-- The orbit map `g ↦ g • x` of a `C^n` action is `C^n`. -/
-@[to_additive /-- The orbit map `g ↦ g +ᵥ x` of a `C^n` additive action is `C^n`. -/]
+/-- The orbit map $`g \mapsto g \cdot x` of a $`C^n` action is $`C^n`. -/
+@[to_additive /-- The orbit map $`g \mapsto g +_v x` of a $`C^n` additive action is $`C^n`. -/]
 theorem ContMDiffSMul.contMDiff_smul_const {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -161,11 +180,12 @@ theorem ContMDiffSMul.contMDiff_smul_const {𝕜 : Type*} [NontriviallyNormedFie
     [ContMDiffSMul I I' n G M] (x : M) : ContMDiff I I' n fun g : G ↦ g • x :=
   contMDiff_id.smul contMDiff_const
 
-/-- The inclusion of a subobject `K` of a type `G` with a unit, such as a submonoid or a subgroup,
-acting smoothly on `G` by left multiplication is smooth, since it is the action on `1`. -/
-@[to_additive /-- The inclusion of a subobject `K` of a type `G` with a zero, such as an additive
-submonoid or an additive subgroup, acting smoothly on `G` by left addition is smooth, since it is
-the action on `0`. -/]
+/-- The inclusion of a subobject {lean}`K` of a type {lean}`G` with a unit, such as a submonoid or a
+subgroup, acting smoothly on {lean}`G` by left multiplication is smooth, since it is the action on
+$`1`. -/
+@[to_additive /-- The inclusion of a subobject {lean}`K` of a type {lean}`G` with a zero, such as an
+additive submonoid or an additive subgroup, acting smoothly on {lean}`G` by left addition is smooth,
+since it is the action on $`0`. -/]
 theorem SetLike.contMDiff_subtypeVal_of_contMDiffSMul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -178,9 +198,9 @@ theorem SetLike.contMDiff_subtypeVal_of_contMDiffSMul {𝕜 : Type*} [Nontrivial
   (ContMDiffSMul.contMDiff_smul_const (I := I') (I' := I) (n := n) (G := K) (1 : G)).congr
     fun h ↦ (mul_one (h : G)).symm
 
-/-- The orbit map `g ↦ g • x` of a `C^n` action, with `n ≠ 0`, is differentiable. -/
-@[to_additive /-- The orbit map `g ↦ g +ᵥ x` of a `C^n` additive action, with `n ≠ 0`, is
-differentiable. -/]
+/-- The orbit map $`g \mapsto g \cdot x` of a $`C^n` action, with $`n \ne 0`, is differentiable. -/
+@[to_additive /-- The orbit map $`g \mapsto g +_v x` of a $`C^n` additive action, with $`n \ne 0`,
+is differentiable. -/]
 theorem ContMDiffSMul.mdifferentiableAt_smul_const {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -192,9 +212,10 @@ theorem ContMDiffSMul.mdifferentiableAt_smul_const {𝕜 : Type*} [NontriviallyN
     MDifferentiableAt I I' (fun h : G ↦ h • x) g :=
   (contMDiff_smul_const (n := n) x).mdifferentiableAt hn
 
-/-- Each translation `y ↦ g • y` of an action by `C^n` maps, with `n ≠ 0`, is differentiable. -/
-@[to_additive /-- Each translation `y ↦ g +ᵥ y` of an additive action by `C^n` maps, with
-`n ≠ 0`, is differentiable. -/]
+/-- Each translation $`y \mapsto g \cdot y` of an action by $`C^n` maps, with $`n \ne 0`, is
+differentiable. -/
+@[to_additive /-- Each translation $`y \mapsto g +_v y` of an additive action by $`C^n` maps, with
+$`n \ne 0`, is differentiable. -/]
 theorem ContMDiffConstSMul.mdifferentiable_const_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -202,9 +223,10 @@ theorem ContMDiffConstSMul.mdifferentiable_const_smul {𝕜 : Type*} [Nontrivial
     [ContMDiffConstSMul I n G M] (hn : n ≠ 0) (g : G) : MDifferentiable I I fun y : M ↦ g • y :=
   (contMDiff_const_smul (I := I) (n := n) g).mdifferentiable hn
 
-/-- Each translation `y ↦ g • y` of a `C^n` action, with `n ≠ 0`, is differentiable. -/
-@[to_additive /-- Each translation `y ↦ g +ᵥ y` of a `C^n` additive action, with `n ≠ 0`, is
-differentiable. -/]
+/-- Each translation $`y \mapsto g \cdot y` of a $`C^n` action, with $`n \ne 0`, is differentiable.
+-/
+@[to_additive /-- Each translation $`y \mapsto g +_v y` of a $`C^n` additive action, with
+$`n \ne 0`, is differentiable. -/]
 theorem ContMDiffSMul.mdifferentiable_const_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -215,12 +237,14 @@ theorem ContMDiffSMul.mdifferentiable_const_smul {𝕜 : Type*} [NontriviallyNor
     [ContMDiffSMul I I' n G M] (hn : n ≠ 0) (g : G) : MDifferentiable I' I' fun y : M ↦ g • y :=
   (ContMDiffSMul.contMDiff_const_smul (I := I) (n := n) g).mdifferentiable hn
 
-/-- **Differentiability transports along equivariance.** If `f (g • y) = r • f y` for every `y`,
-where `g` and `r` act by `C^n` maps with `n ≠ 0`, and `f` is differentiable at `x`, then `f` is
-differentiable at `g • x`, since `f = (r • ·) ∘ f ∘ (g⁻¹ • ·)`. -/
-@[to_additive /-- **Differentiability transports along additive equivariance.** If
-`f (g +ᵥ y) = r +ᵥ f y` for every `y`, where `g` and `r` act by `C^n` maps with `n ≠ 0`, and `f`
-is differentiable at `x`, then `f` is differentiable at `g +ᵥ x`. -/]
+/-- *Differentiability transports along equivariance.* If $`f (g \cdot y) = r \cdot f y` for every
+$`y`, where {lean}`g` and {lean}`r` act by $`C^n` maps with $`n \ne 0`, and {lean}`f` is
+differentiable at {lean}`x`, then {lean}`f` is differentiable at $`g \cdot x`, since
+$`f = (r \cdot \cdot) \circ f \circ (g^{-1} \cdot \cdot)`. -/
+@[to_additive /-- *Differentiability transports along additive equivariance.* If
+$`f(g +_v y) = r +_v f(y)` for every $`y`, where {lean}`g` and {lean}`r` act by $`C^n` maps with
+$`n \ne 0`, and {lean}`f` is differentiable at {lean}`x`, then {lean}`f` is differentiable at
+{lean}`g +ᵥ x`. -/]
 theorem MDifferentiableAt.smul_point_of_apply_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -240,13 +264,13 @@ theorem MDifferentiableAt.smul_point_of_apply_smul {𝕜 : Type*} [NontriviallyN
       (hf := (contMDiff_const_smul (I := I) (n := n) g⁻¹).mdifferentiableAt hn)
       (hy := inv_smul_smul g x))
 
-/-- **Chain rule for translations.** For an action by `C^n` maps, with `n ≠ 0`, the differential
-of the translation by `h` at `x`, followed by that of the translation by `g` at `y = h • x`, is the
-differential of the translation by `c = g * h` at `x`. -/
-@[to_additive /-- **Chain rule for additive translations.** For an additive action by `C^n` maps,
-with `n ≠ 0`, the differential of the translation by `h` at `x`, followed by that of the
-translation by `g` at `y = h +ᵥ x`, is the differential of the translation by `c = g + h` at
-`x`. -/]
+/-- *Chain rule for translations.* For an action by $`C^n` maps, with $`n \ne 0`, the differential
+of the translation by {lean}`h` at {lean}`x`, followed by that of the translation by {lean}`g` at
+$`y = h \cdot x`, is the differential of the translation by $`c = g \cdot h` at {lean}`x`. -/
+@[to_additive /-- *Chain rule for additive translations.* For an additive action by $`C^n` maps,
+with $`n \ne 0`, the differential of the translation by {lean}`h` at {lean}`x`, followed by that of
+the translation by {lean}`g` at {lean}`y = h +ᵥ x`, is the differential of the translation by
+$`c = g + h` at {lean}`x`. -/]
 theorem ContMDiffConstSMul.mfderiv_const_smul_comp {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -262,11 +286,12 @@ theorem ContMDiffConstSMul.mfderiv_const_smul_comp {𝕜 : Type*} [NontriviallyN
   rw [hfun]
   exact (mfderiv_comp_apply_of_eq x (hd g y) (hd h x) hy v).symm
 
-/-- For an action of a group by `C^n` maps, with `n ≠ 0`, the differential of the translation by
-`g⁻¹` at `y = g • x` inverts the differential of the translation by `g` at `x`. -/
-@[to_additive /-- For an additive action of an additive group by `C^n` maps, with `n ≠ 0`, the
-differential of the translation by `-g` at `y = g +ᵥ x` inverts the differential of the
-translation by `g` at `x`. -/]
+/-- For an action of a group by $`C^n` maps, with $`n \ne 0`, the differential of the translation by
+$`g^{-1}` at $`y = g \cdot x` inverts the differential of the translation by {lean}`g` at {lean}`x`.
+-/
+@[to_additive /-- For an additive action of an additive group by $`C^n` maps, with $`n \ne 0`, the
+differential of the translation by $`-g` at {lean}`y = g +ᵥ x` inverts the differential of the
+translation by {lean}`g` at {lean}`x`. -/]
 theorem ContMDiffConstSMul.mfderiv_inv_smul_mfderiv_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -281,11 +306,12 @@ theorem ContMDiffConstSMul.mfderiv_inv_smul_mfderiv_smul {𝕜 : Type*} [Nontriv
   -- the two fibres coincide only up to defeq, so `id_apply` closes the goal by `exact`, not `rw`.
   exact ContinuousLinearMap.id_apply v
 
-/-- For an action of a group by `C^n` maps, with `n ≠ 0`, the differential of the translation by
-`g` at `x` inverts the differential of the translation by `g⁻¹` at `y = g • x`. -/
-@[to_additive /-- For an additive action of an additive group by `C^n` maps, with `n ≠ 0`, the
-differential of the translation by `g` at `x` inverts the differential of the translation by `-g`
-at `y = g +ᵥ x`. -/]
+/-- For an action of a group by $`C^n` maps, with $`n \ne 0`, the differential of the translation by
+{lean}`g` at {lean}`x` inverts the differential of the translation by $`g^{-1}` at $`y = g \cdot x`.
+-/
+@[to_additive /-- For an additive action of an additive group by $`C^n` maps, with $`n \ne 0`, the
+differential of the translation by {lean}`g` at {lean}`x` inverts the differential of the
+translation by $`-g` at {lean}`y = g +ᵥ x`. -/]
 theorem ContMDiffConstSMul.mfderiv_smul_mfderiv_inv_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -301,9 +327,9 @@ theorem ContMDiffConstSMul.mfderiv_smul_mfderiv_inv_smul {𝕜 : Type*} [Nontriv
   -- `1 • g • x`; these fibres coincide only up to defeq, so `id_apply` closes it by `exact`.
   exact ContinuousLinearMap.id_apply w
 
-/-- For an action of a group by `C^n` maps, with `n ≠ 0`, the differential of each translation is
-injective. -/
-@[to_additive /-- For an additive action of an additive group by `C^n` maps, with `n ≠ 0`, the
+/-- For an action of a group by $`C^n` maps, with $`n \ne 0`, the differential of each translation
+is injective. -/
+@[to_additive /-- For an additive action of an additive group by $`C^n` maps, with $`n \ne 0`, the
 differential of each translation is injective. -/]
 theorem ContMDiffConstSMul.injective_mfderiv_const_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -313,12 +339,13 @@ theorem ContMDiffConstSMul.injective_mfderiv_const_smul {𝕜 : Type*} [Nontrivi
     Function.Injective (mfderiv I I (fun y : M ↦ g • y) x) :=
   Function.LeftInverse.injective (mfderiv_inv_smul_mfderiv_smul hn g x rfl)
 
-/-- **Factorwise actions on products.** Let `K` act on `M × N` through `C^n` maps `φ : K → G` and
-`ψ : K → G'` into types acting by `C^n` actions on `M` and on `N`,
-`k • (x, y) = (φ k • x, ψ k • y)`. Then the action of `K` is `C^n`. For instance, `G × G'` acting
-factorwise on `M × N`, with `φ` and `ψ` the two projections. -/
+/-- *Factorwise actions on products.* Let {lean}`K` act on $`M \times N` through $`C^n` maps
+$`\varphi : K \to G` and $`\psi : K \to G'` into types acting by $`C^n` actions on {lean}`M` and on
+{lean}`N`, $`k \cdot (x, y) = (\varphi k \cdot x, \psi k \cdot y)`. Then the action of {lean}`K` is
+$`C^n`. For instance, $`G \times G'` acting factorwise on $`M \times N`, with {lean}`φ` and
+{lean}`ψ` the two projections. -/
 @[to_additive prod_of_vadd_eq
-/-- **Factorwise additive actions on products.** Let `K` act additively on `M × N` through `C^n`
+/-- *Factorwise additive actions on products.* Let `K` act additively on `M × N` through `C^n`
 maps `φ : K → G` and `ψ : K → G'` into types acting additively by `C^n` actions on `M` and on `N`,
 `k +ᵥ (x, y) = (φ k +ᵥ x, ψ k +ᵥ y)`. Then the additive action of `K` is `C^n`. -/]
 theorem ContMDiffSMul.prod_of_smul_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -347,10 +374,10 @@ theorem ContMDiffSMul.prod_of_smul_eq {𝕜 : Type*} [NontriviallyNormedField �
     exact ((hφ.comp contMDiff_fst).smul (contMDiff_fst.comp contMDiff_snd)).prodMk
       ((hψ.comp contMDiff_fst).smul (contMDiff_snd.comp contMDiff_snd))
 
-/-- A type acting smoothly on two normed spaces acts smoothly, factorwise, on their product, for
-the model `𝓘(𝕜, A × B)` of the product normed space rather than the product model
-`𝓘(𝕜, A).prod 𝓘(𝕜, B)` of `ContMDiffSMul.prod_of_smul_eq`. Constructions taking a normed space
-with a smooth linear action, such as associated bundles, then apply to products. -/
+/-- A type acting smoothly on two normed spaces acts smoothly, factorwise, on their product, for the
+model $`\mathcal{I}(\mathbb{k}, A \times B)` of the product normed space rather than the product
+model {lean}`𝓘(𝕜, A).prod 𝓘(𝕜, B)` of {name}`ContMDiffSMul.prod_of_smul_eq`. Constructions taking a
+normed space with a smooth linear action, such as associated bundles, then apply to products. -/
 instance Prod.contMDiffSMul_modelWithCornersSelf {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {HK : Type*} [TopologicalSpace HK] {J : ModelWithCorners 𝕜 F HK}
@@ -365,12 +392,14 @@ instance Prod.contMDiffSMul_modelWithCornersSelf {𝕜 : Type*} [NontriviallyNor
     ((ContMDiffSMul.contMDiff_smul (I := J) (I' := 𝓘(𝕜, B))).comp
       (contMDiff_fst.prodMk (contDiff_snd.contMDiff.comp contMDiff_snd)))
 
-/-- In the coordinates of a `C^n` partial homeomorphism `e` with `C^n` inverse, a `C^n` action is
-the jointly `C^n` map `(w, g) ↦ e (g • e.symm w)` on the set of pairs for which it is defined.
-That set is open (`OpenPartialHomeomorph.isOpen_setOf_mem_target_smul_symm_mem_source`). -/
-@[to_additive /-- In the coordinates of a `C^n` partial homeomorphism `e` with `C^n` inverse, a
-`C^n` additive action is the jointly `C^n` map `(w, g) ↦ e (g +ᵥ e.symm w)` on the set of pairs
-for which it is defined. -/]
+/-- In the coordinates of a $`C^n` partial homeomorphism {lean}`e` with $`C^n` inverse, a $`C^n`
+action is the jointly $`C^n` map $`(w, g) \mapsto e(g \cdot e^{-1}(w))` on the set of pairs for
+which it is defined. That set is open
+({name (scope := "TauCeti.Topology.OpenPartialHomeomorph.MulAction")}`OpenPartialHomeomorph.isOpen_setOf_mem_target_smul_symm_mem_source`).
+-/
+@[to_additive /-- In the coordinates of a $`C^n` partial homeomorphism {lean}`e` with $`C^n`
+inverse, a $`C^n` additive action is the jointly $`C^n` map $`(w, g) \mapsto e(g +_v e^{-1}(w))` on
+the set of pairs for which it is defined. -/]
 theorem ContMDiffSMul.contMDiffOn_comp_smul_symm {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
@@ -399,18 +428,18 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G M : Type*} [TopologicalSpace M] [ChartedSpace H M] [SMul G M] {n : ℕ∞ω}
 
 /-- Changing the vector-space coordinates of the model by a continuous linear equivalence does not
-change whether a type acts by `C^n` maps. The charted space is unchanged. -/
+change whether a type acts by $`C^n` maps. The charted space is unchanged. -/
 @[to_additive (attr := simp) /-- Changing the vector-space coordinates of the model by a
-continuous linear equivalence does not change whether a type acts additively by `C^n` maps. The
+continuous linear equivalence does not change whether a type acts additively by $`C^n` maps. The
 charted space is unchanged. -/]
 theorem contMDiffConstSMul_transContinuousLinearEquiv_iff (e : E ≃L[𝕜] F) :
     ContMDiffConstSMul (I.transContinuousLinearEquiv e) n G M ↔ ContMDiffConstSMul I n G M :=
   ⟨fun h ↦ ⟨fun g ↦ by simpa using h.contMDiff_const_smul g⟩,
     fun h ↦ ⟨fun g ↦ by simpa using h.contMDiff_const_smul g⟩⟩
 
-/-- An action by `C^n` maps remains an action by `C^n` maps after a linear change of the model
+/-- An action by $`C^n` maps remains an action by $`C^n` maps after a linear change of the model
 vector space, so that quotients by it inherit the transported model. -/
-@[to_additive /-- An additive action by `C^n` maps remains an additive action by `C^n` maps after
+@[to_additive /-- An additive action by $`C^n` maps remains an additive action by $`C^n` maps after
 a linear change of the model vector space. -/]
 instance instContMDiffConstSMulTransContinuousLinearEquiv [ContMDiffConstSMul I n G M]
     (e : E ≃L[𝕜] F) : ContMDiffConstSMul (I.transContinuousLinearEquiv e) n G M :=
@@ -425,14 +454,16 @@ variable (𝕜 : Type*) {𝕜' : Type*} [NontriviallyNormedField 𝕜] [Nontrivi
   [IsScalarTower 𝕜 𝕜' E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜' E H}
   [I.Boundaryless] {G M : Type*} [TopologicalSpace M] [ChartedSpace H M] [SMul G M] {n : ℕ∞ω}
 
-/-- An action by maps which are `C^n` for a boundaryless model `I` over `𝕜'` is an action by maps
-which are `C^n` for its scalar restriction `I.restrictScalars 𝕜` to the smaller field `𝕜`, for the
-same charts. For instance, an action by biholomorphisms of a complex manifold is an action by
-diffeomorphisms of the underlying real manifold; for the self-model `𝓘(𝕜', E)`, the restricted
-model is `𝓘(𝕜, E)` (`modelWithCornersSelf_restrictScalars`). -/
-@[to_additive (dont_translate := 𝕜 𝕜') /-- An additive action by maps which are `C^n` for a
-boundaryless model `I` over `𝕜'` is an additive action by maps which are `C^n` for its scalar
-restriction `I.restrictScalars 𝕜` to the smaller field `𝕜`, for the same charts. -/]
+/-- An action by maps which are $`C^n` for a boundaryless model {lean}`I` over {lean}`𝕜'` is an
+action by maps which are $`C^n` for its scalar restriction {lean}`I.restrictScalars 𝕜` to the
+smaller field {lean}`𝕜`, for the same charts. For instance, an action by biholomorphisms of a
+complex manifold is an action by diffeomorphisms of the underlying real manifold; for the self-model
+$`\mathcal{I}(\mathbb{k}', E)`, the restricted model is $`\mathcal{I}(\mathbb{k}, E)`
+({name}`modelWithCornersSelf_restrictScalars`). -/
+@[to_additive (dont_translate := 𝕜 𝕜') /-- An additive action by maps which are $`C^n` for a
+boundaryless model {lean}`I` over {lean}`𝕜'` is an additive action by maps which are $`C^n` for its
+scalar restriction {lean}`I.restrictScalars 𝕜` to the smaller field {lean}`𝕜`, for the same charts.
+-/]
 theorem restrictScalars (h : ContMDiffConstSMul I n G M) :
     ContMDiffConstSMul (I.restrictScalars 𝕜) n G M :=
   ⟨fun g ↦ (h.contMDiff_const_smul g).restrictScalars 𝕜⟩
@@ -448,7 +479,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [Group G] [MulAction G M] {n : ℕ∞ω} [ContMDiffConstSMul I n G M] (g : G)
 
 variable (I n) in
-/-- The diffeomorphism given by a fixed element of a pointwise `Cⁿ` group action. Its inverse is
+/-- The diffeomorphism given by a fixed element of a pointwise $`C^n` group action. Its inverse is
 scalar multiplication by the inverse group element. -/
 @[to_additive
 /-- The diffeomorphism given by a fixed element of a pointwise `Cⁿ` additive group action. Its
@@ -470,14 +501,15 @@ lemma constSmul_apply (x : M) : constSmul I n g x = g • x := (rfl)
   negation. -/]
 lemma constSmul_symm_apply (x : M) : (constSmul I n g).symm x = g⁻¹ • x := (rfl)
 
-/-- The diffeomorphism associated to a fixed group element is the function `x ↦ g • x`. -/
+/-- The diffeomorphism associated to a fixed group element is the function $`x \mapsto g \cdot x`.
+-/
 @[to_additive
   /-- The diffeomorphism associated to a fixed additive-group element is the function
   `x ↦ g +ᵥ x`. -/]
 lemma coe_constSmul : ⇑(constSmul I n g : M ≃ₘ^n⟮I, I⟯ M) = fun x ↦ g • x := (rfl)
 
 /-- The inverse of the diffeomorphism associated to a fixed group element is the function
-`x ↦ g⁻¹ • x`. -/
+$`x \mapsto g^{-1} \cdot x`. -/
 @[to_additive
   /-- The inverse of the diffeomorphism associated to a fixed additive-group element is the
   function `x ↦ -g +ᵥ x`. -/]
@@ -515,10 +547,10 @@ theorem constSmul_injective [FaithfulSMul G M] :
     Function.Injective (constSmul I n : G → M ≃ₘ^n⟮I, I⟯ M) :=
   fun _ _ h ↦ eq_of_smul_eq_smul fun x ↦ DFunLike.congr_fun h x
 
-/-- An infinite group acting faithfully by `C^n` maps gives infinitely many `C^n`
+/-- An infinite group acting faithfully by $`C^n` maps gives infinitely many $`C^n`
 self-diffeomorphisms. -/
-@[to_additive /-- An infinite additive group acting faithfully by `C^n` maps gives infinitely many
-`C^n` self-diffeomorphisms; for instance the translations of an infinite additive Lie group. -/]
+@[to_additive /-- An infinite additive group acting faithfully by $`C^n` maps gives infinitely many
+$`C^n` self-diffeomorphisms; for instance the translations of an infinite additive Lie group. -/]
 theorem infinite_of_faithfulSMul [Infinite G] [FaithfulSMul G M] : Infinite (M ≃ₘ^n⟮I, I⟯ M) :=
   Infinite.of_injective _ (constSmul_injective (I := I) (n := n) (G := G))
 
@@ -531,8 +563,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H}
   {G : Type*} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [Group G] [MulAction G M]
 
-/-- If `g` has finite order and acts by a `C^n` map, so does every element of the cyclic group
-generated by `g`: it acts by an iterate of the action of `g`. -/
+/-- If {lean}`g` has finite order and acts by a $`C^n` map, so does every element of the cyclic
+group generated by {lean}`g`: it acts by an iterate of the action of {lean}`g`. -/
 theorem contMDiff_smul_of_mem_zpowers {n : ℕ∞ω} {g : G} (hg : IsOfFinOrder g)
     (hsmooth : ContMDiff I I n fun x : M ↦ g • x) {k : G} (hk : k ∈ Subgroup.zpowers g) :
     ContMDiff I I n fun x : M ↦ k • x := by

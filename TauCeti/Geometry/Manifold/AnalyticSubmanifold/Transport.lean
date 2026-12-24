@@ -16,40 +16,51 @@ import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.LinearSlice
 import TauCeti.Topology.Algebra.Module.Equiv.Fin
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products, analytic isomorphisms, embeddings, and induced atlases for analytic submanifolds
 
-This file relates `TauCeti.IsMAnalyticSubmanifold` to products of manifolds, local and global
-analytic isomorphisms, analytic smooth embeddings (`Manifold.IsSmoothEmbedding`), and induced `C^ω`
-manifold structures (`TauCeti.linearSliceChartedSpace`).
+This file relates {name}`TauCeti.IsMAnalyticSubmanifold` to products of manifolds, local and global
+analytic isomorphisms, analytic smooth embeddings ({name}`Manifold.IsSmoothEmbedding`), and induced
+$`C^{\omega}` manifold structures ({name}`TauCeti.linearSliceChartedSpace`).
 
-* **Products** (`TauCeti.IsMAnalyticSubmanifold.prod`): the Cartesian product `s ×ˢ t` of
-  `d₁`- and `d₂`-dimensional analytic submanifolds is a `(d₁ + d₂)`-dimensional analytic
-  submanifold of `M × N` for any continuous linear coordinate equivalence on `E × E'`.
-* **Local and global analytic isomorphisms**
-  (`OpenPartialHomeomorph.isMAnalyticSubmanifold_image`,
-  `Diffeomorph.isMAnalyticSubmanifold_image`, `Diffeomorph.isMAnalyticSubmanifold_preimage`, and
-  their `_iff` companions): an analytic open partial homeomorphism with analytic inverse
-  (and in particular any analytic diffeomorphism `Φ : M ≃ₘ^ω⟮I, J⟯ N`) between boundaryless `C^ω`
-  manifolds preserves `IsMAnalyticSubmanifold` without requiring completeness of `𝕜`.
-* **Induced `C^ω` manifold structure** (`TauCeti.IsMAnalyticSubmanifold.exists_isManifold`,
-  `TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding`): every `d`-dimensional analytic
-  submanifold `s ⊆ M` carries a `ChartedSpace (Fin d → 𝕜) s` making `s` a `C^ω` manifold with
-  `C^ω` inclusion `(Subtype.val : s → M)`, and when `M` is modelled on `𝓘(𝕜, E)` this inclusion
-  is a `C^ω` smooth embedding (`Manifold.IsSmoothEmbedding`).
-* **Images of `C^ω` smooth embeddings**
-  (`TauCeti.IsMAnalyticSubmanifold.image_of_isSmoothEmbedding`,
-  `Manifold.IsSmoothEmbedding.isMAnalyticSubmanifold_range`): over a complete field `𝕜`, a `C^ω`
-  smooth embedding transports analytic submanifolds of its domain to analytic submanifolds of its
-  codomain; in particular, the range of a nonempty `C^ω` smooth embedding is an analytic
-  submanifold.
+* *Products* ({forward}`TauCeti.IsMAnalyticSubmanifold.prod`): the Cartesian product
+  {forward_lean}`s ×ˢ t` of $`d_1`- and $`d_2`-dimensional analytic submanifolds is a
+  $`(d_1 + d_2)`-dimensional analytic submanifold of $`M \times N` for any continuous linear
+  coordinate equivalence on $`E \times E'`.
+* *Local and global analytic isomorphisms*
+  ({forward}`OpenPartialHomeomorph.isMAnalyticSubmanifold_image`,
+  {forward}`Diffeomorph.isMAnalyticSubmanifold_image`,
+  {forward}`Diffeomorph.isMAnalyticSubmanifold_preimage`, and the companions
+  {forward}`Diffeomorph.isMAnalyticSubmanifold_image_iff` and
+  {forward}`Diffeomorph.isMAnalyticSubmanifold_preimage_iff`): an analytic
+  open partial homeomorphism with analytic inverse (and in particular any analytic diffeomorphism
+  $`\Phi` from $`M` to $`N` (with respect to the models $`I` and $`J`)) between boundaryless
+  $`C^{\omega}` manifolds preserves {name}`TauCeti.IsMAnalyticSubmanifold` without requiring
+  completeness of $`\mathbb{k}`.
+* *Induced $`C^{\omega}` manifold structure*
+  ({forward}`TauCeti.IsMAnalyticSubmanifold.exists_isManifold`,
+  {forward}`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding`): every $`d`-dimensional
+  analytic submanifold $`s \subseteq M` carries a charted space structure ({name}`ChartedSpace`) on
+  $`s` modelled on $`\operatorname{Fin}(d) \to \mathbb{k}` making $`s` a $`C^{\omega}` manifold with
+  $`C^{\omega}` inclusion {name}`Subtype.val` $`: s \to M`, and when $`M` is modelled on
+  $`\mathcal{I}(\mathbb{k}, E)` this inclusion is a $`C^{\omega}` smooth embedding
+  ({name}`Manifold.IsSmoothEmbedding`).
+* *Images of $`C^{\omega}` smooth embeddings*
+  ({forward}`TauCeti.IsMAnalyticSubmanifold.image_of_isSmoothEmbedding`,
+  {forward}`Manifold.IsSmoothEmbedding.isMAnalyticSubmanifold_range`): over a complete field
+  $`\mathbb{k}`, a $`C^{\omega}` smooth embedding transports analytic submanifolds of its domain to
+  analytic submanifolds of its codomain; in particular, the range of a nonempty $`C^{\omega}` smooth
+  embedding is an analytic submanifold.
 
 ## References
 
-* S. G. Krantz and H. R. Parks, *A Primer of Real Analytic Functions*, second edition,
+* S. G. Krantz and H. R. Parks, _A Primer of Real Analytic Functions_, second edition,
   Birkhäuser, 2002, Chapter 2 and §6.4.
-* H. Whitney and F. Bruhat, *Quelques propriétés fondamentales des ensembles analytiques-réels*,
+* H. Whitney and F. Bruhat, _Quelques propriétés fondamentales des ensembles analytiques-réels_,
   Commentarii Mathematici Helvetici 33 (1959), 132–160.
 -/
 
@@ -75,9 +86,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### Products of analytic submanifolds -/
 
-/-- The Cartesian product of a `d₁`-dimensional analytic submanifold of `M` and a `d₂`-dimensional
-analytic submanifold of `N` is a `(d₁ + d₂)`-dimensional analytic submanifold of `M × N` for any
-continuous linear coordinate equivalence on `E × E'`. -/
+/-- The Cartesian product of a {lean}`d₁`-dimensional analytic submanifold of {lean}`M` and a
+{lean}`d₂`-dimensional analytic submanifold of {lean}`N` is a $`(d_1 + d_2)`-dimensional analytic
+submanifold of $`M \times N` for any continuous linear coordinate equivalence on $`E \times E'`. -/
 theorem IsMAnalyticSubmanifold.prod {e₁ : E ≃L[𝕜] Fin n → 𝕜} {e₂ : E' ≃L[𝕜] Fin m → 𝕜}
     (hs : IsMAnalyticSubmanifold I e₁ d₁ s) (ht : IsMAnalyticSubmanifold J e₂ d₂ t)
     (e_prod : (E × E') ≃L[𝕜] Fin l → 𝕜) :
@@ -135,10 +146,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ω N]
   {n m d : ℕ}
 
-/-- An open partial homeomorphism `Φ : OpenPartialHomeomorph M N` that is `C^ω` on its source with
-`C^ω` inverse on its target maps the part of a `d`-dimensional analytic submanifold `s` in
-`Φ.source` to a `d`-dimensional analytic submanifold of `N`, provided `s ∩ Φ.source` is
-nonempty. -/
+/-- An open partial homeomorphism {lean}`Φ : OpenPartialHomeomorph M N` that is $`C^{\omega}` on its
+source with $`C^{\omega}` inverse on its target maps the part of a {lean}`d`-dimensional analytic
+submanifold {lean}`s` in {lean}`Φ.source` to a {lean}`d`-dimensional analytic submanifold of
+{lean}`N`, provided {lean}`s ∩ Φ.source` is nonempty. -/
 theorem isMAnalyticSubmanifold_image (Φ : OpenPartialHomeomorph M N)
     (hΦ : ContMDiffOn I J ω Φ Φ.source) (hΦs : ContMDiffOn J I ω Φ.symm Φ.target)
     {e : E ≃L[𝕜] Fin n → 𝕜} {e' : E' ≃L[𝕜] Fin m → 𝕜} {s : Set M}
@@ -207,8 +218,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ω N]
   {n m d : ℕ}
 
-/-- An analytic diffeomorphism `Φ : M ≃ₘ^ω⟮I, J⟯ N` maps a `d`-dimensional analytic submanifold of
-`M` to a `d`-dimensional analytic submanifold of `N`. -/
+/-- An analytic diffeomorphism {lean}`Φ : M ≃ₘ^ω⟮I, J⟯ N` maps a {lean}`d`-dimensional analytic
+submanifold of {lean}`M` to a {lean}`d`-dimensional analytic submanifold of {lean}`N`. -/
 theorem isMAnalyticSubmanifold_image (Φ : M ≃ₘ^ω⟮I, J⟯ N)
     {e : E ≃L[𝕜] Fin n → 𝕜} {e' : E' ≃L[𝕜] Fin m → 𝕜} {s : Set M}
     (hs : IsMAnalyticSubmanifold I e d s) :
@@ -216,8 +227,8 @@ theorem isMAnalyticSubmanifold_image (Φ : M ≃ₘ^ω⟮I, J⟯ N)
   simpa using Φ.toHomeomorph.toOpenPartialHomeomorph.isMAnalyticSubmanifold_image
     Φ.contMDiff.contMDiffOn Φ.symm.contMDiff.contMDiffOn hs (by simpa using hs.nonempty)
 
-/-- Pulling back a `d`-dimensional analytic submanifold along an analytic diffeomorphism gives a
-`d`-dimensional analytic submanifold. -/
+/-- Pulling back a {lean}`d`-dimensional analytic submanifold along an analytic diffeomorphism gives
+a {lean}`d`-dimensional analytic submanifold. -/
 theorem isMAnalyticSubmanifold_preimage (Φ : M ≃ₘ^ω⟮I, J⟯ N)
     {e : E ≃L[𝕜] Fin n → 𝕜} {e' : E' ≃L[𝕜] Fin m → 𝕜} {t : Set N}
     (ht : IsMAnalyticSubmanifold J e' d t) :
@@ -225,14 +236,14 @@ theorem isMAnalyticSubmanifold_preimage (Φ : M ≃ₘ^ω⟮I, J⟯ N)
   rw [← Φ.symm_image_eq_preimage]
   exact Φ.symm.isMAnalyticSubmanifold_image ht
 
-/-- An analytic diffeomorphism preserves `IsMAnalyticSubmanifold` on images. -/
+/-- An analytic diffeomorphism preserves {name}`IsMAnalyticSubmanifold` on images. -/
 theorem isMAnalyticSubmanifold_image_iff (Φ : M ≃ₘ^ω⟮I, J⟯ N)
     (e : E ≃L[𝕜] Fin n → 𝕜) {e' : E' ≃L[𝕜] Fin m → 𝕜} {s : Set M} :
     IsMAnalyticSubmanifold J e' d (Φ '' s) ↔ IsMAnalyticSubmanifold I e d s := by
   refine ⟨fun h ↦ ?_, Φ.isMAnalyticSubmanifold_image⟩
   simpa only [Φ.symm_image_image] using Φ.symm.isMAnalyticSubmanifold_image h
 
-/-- An analytic diffeomorphism preserves `IsMAnalyticSubmanifold` on preimages. -/
+/-- An analytic diffeomorphism preserves {name}`IsMAnalyticSubmanifold` on preimages. -/
 theorem isMAnalyticSubmanifold_preimage_iff (Φ : M ≃ₘ^ω⟮I, J⟯ N)
     {e : E ≃L[𝕜] Fin n → 𝕜} (e' : E' ≃L[𝕜] Fin m → 𝕜) {t : Set N} :
     IsMAnalyticSubmanifold I e d (Φ ⁻¹' t) ↔ IsMAnalyticSubmanifold J e' d t := by
@@ -240,7 +251,7 @@ theorem isMAnalyticSubmanifold_preimage_iff (Φ : M ≃ₘ^ω⟮I, J⟯ N)
 
 end Diffeomorph
 
-/-! ### Induced `C^ω` manifold structure and smooth embeddings -/
+/-! ### Induced $`C^{\omega}` manifold structure and smooth embeddings -/
 
 namespace TauCeti
 
@@ -252,7 +263,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ω M]
   {n d : ℕ} {s : Set M}
 
-/-- Private linear-slice chart package induced by `IsMAnalyticSubmanifold I e d s`. -/
+/-- Private linear-slice chart package induced by {lean}`IsMAnalyticSubmanifold I e d s`. -/
 private theorem IsMAnalyticSubmanifold.exists_linearSliceCharts {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e d s) :
     ∃ (c : s → OpenPartialHomeomorph M ((Fin d → 𝕜) × (Fin (n - d) → 𝕜)))
@@ -309,9 +320,9 @@ private theorem IsMAnalyticSubmanifold.exists_linearSliceCharts {e : E ≃L[𝕜
       fun v hv ↦ by simpa [c] using hv.2).congr fun _ _ ↦ rfl
   exact ⟨c, hc, hcover, hcs, hci⟩
 
-/-- Every `d`-dimensional analytic submanifold `s` of a boundaryless `C^ω` manifold `M` admits a
-charted-space structure modelled on `Fin d → 𝕜` making `s` a `C^ω` manifold with `C^ω` inclusion
-`Subtype.val : s → M`. -/
+/-- Every {lean}`d`-dimensional analytic submanifold {lean}`s` of a boundaryless $`C^{\omega}`
+manifold {lean}`M` admits a charted-space structure modelled on {lean}`Fin d → 𝕜` making {lean}`s` a
+$`C^{\omega}` manifold with $`C^{\omega}` inclusion {lean}`Subtype.val : s → M`. -/
 theorem IsMAnalyticSubmanifold.exists_isManifold {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e d s) :
     ∃ C : ChartedSpace (Fin d → 𝕜) s, letI := C
@@ -324,8 +335,9 @@ theorem IsMAnalyticSubmanifold.exists_isManifold {e : E ≃L[𝕜] Fin n → �
     contMDiff_subtypeVal_linearSliceChartedSpace c hc
       (fun x z hz ↦ (hci x).contMDiffAt ((c x).open_target.mem_nhds hz)) hcover⟩
 
-/-- Every `d`-dimensional analytic submanifold `s` of a boundaryless `C^ω` manifold admits a
-`C^ω` manifold structure modelled on `Fin d → 𝕜` for which the inclusion is a `C^ω` embedding. -/
+/-- Every {lean}`d`-dimensional analytic submanifold {lean}`s` of a boundaryless $`C^{\omega}`
+manifold admits a $`C^{\omega}` manifold structure modelled on {lean}`Fin d → 𝕜` for which the
+inclusion is a $`C^{\omega}` embedding. -/
 theorem IsMAnalyticSubmanifold.exists_isSmoothEmbedding {e : E ≃L[𝕜] Fin n → 𝕜}
     (hs : IsMAnalyticSubmanifold I e d s) :
     ∃ C : ChartedSpace (Fin d → 𝕜) s, letI := C
@@ -354,8 +366,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ω N]
   {n m k : ℕ}
 
-/-- Over a complete field `𝕜`, a `C^ω` smooth embedding `f : M → N` maps any `k`-dimensional
-analytic submanifold of `M` to a `k`-dimensional analytic submanifold of `N`. -/
+/-- Over a complete field {lean}`𝕜`, a $`C^{\omega}` smooth embedding $`f : M \to N` maps any
+{lean}`k`-dimensional analytic submanifold of {lean}`M` to a {lean}`k`-dimensional analytic
+submanifold of {lean}`N`. -/
 theorem IsMAnalyticSubmanifold.image_of_isSmoothEmbedding
     {e : E ≃L[𝕜] Fin m → 𝕜} {e' : E' ≃L[𝕜] Fin n → 𝕜} {s : Set M} {f : M → N}
     (hs : IsMAnalyticSubmanifold I e k s) (hf : Manifold.IsSmoothEmbedding I J ω f) :
@@ -411,9 +424,9 @@ theorem IsMAnalyticSubmanifold.image_of_isSmoothEmbedding
     (fun z hz ↦ hform z hz.2) (fun z hz ↦ h.source_subset_preimage_source hz.2)
     fun z _ ↦ hUiff z] at himg_S₀
 
-/-- Over a complete field `𝕜`, the range of a `C^ω` smooth embedding of a nonempty boundaryless
-`C^ω` manifold with `d`-dimensional model into a boundaryless `C^ω` manifold is a `d`-dimensional
-analytic submanifold. -/
+/-- Over a complete field {lean}`𝕜`, the range of a $`C^{\omega}` smooth embedding of a nonempty
+boundaryless $`C^{\omega}` manifold with {lean}`d`-dimensional model into a boundaryless
+$`C^{\omega}` manifold is a {lean}`d`-dimensional analytic submanifold. -/
 theorem _root_.Manifold.IsSmoothEmbedding.isMAnalyticSubmanifold_range [Nonempty M]
     {d : ℕ} (e : E ≃L[𝕜] Fin d → 𝕜) (e' : E' ≃L[𝕜] Fin n → 𝕜) {f : M → N}
     (hf : Manifold.IsSmoothEmbedding I J ω f) :

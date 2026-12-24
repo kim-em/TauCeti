@@ -10,50 +10,61 @@ public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.AlgebraicTopology.Singular.Torus.Lattice
 public import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first homology of a connected commutative Lie group
 
-Let `G` be a connected commutative real Lie group with Lie algebra `𝔤`, and let
-`Λ = ker (exp : 𝔤 → G)`, the kernel of `TauCeti.lieExpAddMonoidHom`; when `G` is compact, `Λ` is a
-full lattice in `𝔤` (`TauCeti.isZLattice_ker_lieExpAddMonoidHom`). This file identifies the first
-integral singular homology of `G` with `Λ`.
+Let $`G` be a connected commutative real Lie group with Lie algebra $`\mathfrak{g}`, and let
+$`\Lambda = \ker (\exp : \mathfrak{g} \to G)`, the kernel of {name}`TauCeti.lieExpAddMonoidHom`;
+when $`G` is compact, $`\Lambda` is a full lattice in $`\mathfrak{g}`
+({forward}`TauCeti.isZLattice_ker_lieExpAddMonoidHom`). This file identifies the first integral
+singular homology of $`G` with $`\Lambda`.
 
 The exponential is a continuous open surjection whose fibres are the orbits of translation by
-`Λ`, so it induces a homeomorphism `TauCeti.lieExpOrbitRelQuotientHomeomorph` from the orbit space
-`AddAction.orbitRel.Quotient Λ 𝔤` onto `G`, sending the orbit of `X` to `exp X`. That orbit space
-is the standard model of `𝔤 / Λ` on which `AddSubgroup.orbitRelQuotientFirstHomologyEquiv` computes
-first homology. Transporting first homology along the homeomorphism gives
-`TauCeti.lieExpFirstHomologyEquiv : H₁(G; ℤ) ≃ₗ[ℤ] Λ`.
+$`\Lambda`, so it induces a homeomorphism {forward}`TauCeti.lieExpOrbitRelQuotientHomeomorph` from
+the orbit space {name}`AddAction.orbitRel.Quotient` of $`\Lambda` acting on $`\mathfrak{g}` onto
+$`G`, sending the orbit of $`X` to $`\exp X`.
+That orbit space is the standard model of $`\mathfrak{g} / \Lambda` on which
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` computes first homology. Transporting first
+homology along the homeomorphism gives {forward}`TauCeti.lieExpFirstHomologyEquiv`, a
+$`\mathbb{Z}`-linear isomorphism $`H_1(G; \mathbb{Z}) \simeq \Lambda`.
 
-The class of a loop `γ` in `G` goes to `Γ 1 - Γ 0` for any continuous lift `Γ` of `γ` through the
-exponential (`TauCeti.lieExpFirstHomologyEquiv_loopClass`). The identification is natural: a
-continuous map `ψ : G → G'` and a continuous additive map `f : 𝔤 → 𝔤'` with
-`ψ (exp X) = exp (f X)` act on first homology and on the lattices in the same way
-(`TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_of_lieExp`). In particular the `n`-th power
-map of `G` acts on `H₁(G; ℤ) ≃ Λ` as multiplication by `n`
-(`TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_pow`).
+The class of a loop $`\gamma` in $`G` goes to $`\Gamma 1 - \Gamma 0` for any continuous lift
+$`\Gamma` of $`\gamma` through the exponential
+({forward}`TauCeti.lieExpFirstHomologyEquiv_loopClass`). The identification is natural: a continuous
+map $`\psi : G \to G'` and a continuous additive map $`f : \mathfrak{g} \to \mathfrak{g}'` with
+$`\psi(\exp X) = \exp(f(X))` act on first homology and on the lattices in the same way
+({forward}`TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_of_lieExp`). In particular the
+$`n`-th power map of $`G` acts on $`H_1(G; \mathbb{Z}) \simeq \Lambda` as multiplication by $`n`
+({forward}`TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_pow`).
 
-This is the homology half of the lattice uniformization of compact connected commutative complex
-Lie groups; it needs only the underlying real Lie group. Singular chains with integer coefficients
-are defined on spaces in the lowest universe, so the model spaces and `G` are types in `Type`.
+This is the homology half of the lattice uniformization of compact connected commutative complex Lie
+groups; it needs only the underlying real Lie group. Singular chains with integer coefficients are
+defined on spaces in the lowest universe, so the model spaces and $`G` are types in {lean}`Type`.
 
 ## Main declarations
 
-* `TauCeti.lieExpOrbitRelQuotientHomeomorph`: the homeomorphism `𝔤 / Λ ≃ₜ G`, `[X] ↦ exp X`.
-* `TauCeti.lieExpFirstHomologyEquiv`: the isomorphism `H₁(G; ℤ) ≃ₗ[ℤ] Λ`.
-* `TauCeti.lieExpFirstHomologyEquiv_loopClass`: the period displacement of a lifted loop.
-* `TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_of_lieExp`: naturality.
-* `TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_pow`: power maps act by multiplication.
+* {forward}`TauCeti.lieExpOrbitRelQuotientHomeomorph`: the homeomorphism
+  $`\mathfrak{g} / \Lambda \simeq_t G`, $`[X] \mapsto \exp X`.
+* {forward}`TauCeti.lieExpFirstHomologyEquiv`: the isomorphism $`H_1(G; \mathbb{Z}) \simeq \Lambda`
+  of $`\mathbb{Z}`-modules.
+* {forward}`TauCeti.lieExpFirstHomologyEquiv_loopClass`: the period displacement of a lifted loop.
+* {forward}`TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_of_lieExp`: naturality.
+* {forward}`TauCeti.lieExpFirstHomologyEquiv_singularHomologyMap_pow`: power maps act by
+  multiplication.
 
 ## References
 
-* Stanford VIGRE notes, *Complex theory of abelian varieties* (2004), Theorem 1.8 and § 1.2,
-  pp. 2–4, <https://math.stanford.edu/~conrad/vigregroup/vigre04/abvaran.pdf>: a connected
-  compact commutative complex Lie group is `𝔤 / Λ` through its exponential, with `Λ = H₁`.
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Stanford VIGRE notes, _Complex theory of abelian varieties_ (2004), Theorem 1.8 and § 1.2, pp.
+  2–4, {url}`https://math.stanford.edu/~conrad/vigregroup/vigre04/abvaran.pdf`: a connected compact
+  commutative complex Lie group is $`\mathfrak{g} / \Lambda` through its exponential, with
+  $`\Lambda = H_1`.
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.1.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter I, § 3 (The Exponential Map).
 -/
 
@@ -89,10 +100,10 @@ private theorem lieExp_eq_lieExp_iff_mem_orbit (X Y : LeftInvariantDerivation I 
     rw [AddSubgroup.vadd_def, vadd_eq_add, lieExp_add, mem_ker_lieExpAddMonoidHom.1 k.property,
       one_mul]
 
-/-- **A connected commutative Lie group is the orbit space of its Lie algebra under translation by
-the kernel of the exponential.** It sends the orbit of `X` to `exp X`
-(`TauCeti.lieExpOrbitRelQuotientHomeomorph_mk`): the exponential is a continuous open surjection
-whose fibres are the orbits of its kernel. -/
+/-- *A connected commutative Lie group is the orbit space of its Lie algebra under translation by
+the kernel of the exponential.* It sends the orbit of $`X` to $`\exp X`
+({forward}`TauCeti.lieExpOrbitRelQuotientHomeomorph_mk`): the exponential is a continuous open
+surjection whose fibres are the orbits of its kernel. -/
 def lieExpOrbitRelQuotientHomeomorph :
     AddAction.orbitRel.Quotient (lieExpAddMonoidHom (I := I) (G := G)).ker
       (LeftInvariantDerivation I G) ≃ₜ G :=
@@ -101,7 +112,7 @@ def lieExpOrbitRelQuotientHomeomorph :
       lieExp_surjective_of_preconnectedSpace).addOrbitRelQuotientHomeomorph
     lieExp_eq_lieExp_iff_mem_orbit
 
-/-- `TauCeti.lieExpOrbitRelQuotientHomeomorph` sends the orbit of `X` to `exp X`. -/
+/-- {name}`TauCeti.lieExpOrbitRelQuotientHomeomorph` sends the orbit of {lean}`X` to $`\exp X`. -/
 @[simp]
 theorem lieExpOrbitRelQuotientHomeomorph_mk (X : LeftInvariantDerivation I G) :
     lieExpOrbitRelQuotientHomeomorph (I := I) (G := G)
@@ -109,27 +120,27 @@ theorem lieExpOrbitRelQuotientHomeomorph_mk (X : LeftInvariantDerivation I G) :
       lieExp (I := I) X :=
   Topology.IsQuotientMap.addOrbitRelQuotientHomeomorph_mk _ _ X
 
-/-- The inverse of `TauCeti.lieExpOrbitRelQuotientHomeomorph` sends `exp X` to the orbit of
-`X`. -/
+/-- The inverse of {name}`TauCeti.lieExpOrbitRelQuotientHomeomorph` sends $`\exp X` to the orbit of
+{lean}`X`. -/
 @[simp]
 theorem lieExpOrbitRelQuotientHomeomorph_symm_lieExp (X : LeftInvariantDerivation I G) :
     (lieExpOrbitRelQuotientHomeomorph (I := I) (G := G)).symm (lieExp (I := I) X) =
       _root_.Quotient.mk (AddAction.orbitRel (lieExpAddMonoidHom (I := I) (G := G)).ker _) X :=
   Topology.IsQuotientMap.addOrbitRelQuotientHomeomorph_symm_apply _ _ X
 
-/-- **The first homology of a connected commutative Lie group is the kernel of its exponential.**
+/-- *The first homology of a connected commutative Lie group is the kernel of its exponential.*
 First singular homology with integer coefficients is transported along
-`TauCeti.lieExpOrbitRelQuotientHomeomorph` to the orbit space of translation by the kernel, where
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` identifies it with the kernel. -/
+{name}`TauCeti.lieExpOrbitRelQuotientHomeomorph` to the orbit space of translation by the kernel,
+where {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` identifies it with the kernel. -/
 def lieExpFirstHomologyEquiv :
     ((singularChains ℤ).obj (TopCat.of G)).homology 1 ≃ₗ[ℤ]
       (lieExpAddMonoidHom (I := I) (G := G)).ker :=
   (lieExpAddMonoidHom (I := I) (G := G)).ker.firstHomologyEquivOfHomeomorph
     (lieExpOrbitRelQuotientHomeomorph (I := I) (G := G))
 
-/-- `TauCeti.lieExpFirstHomologyEquiv` moves a class to the orbit space along the inverse of
-`TauCeti.lieExpOrbitRelQuotientHomeomorph` and applies
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` there. -/
+/-- {name}`TauCeti.lieExpFirstHomologyEquiv` moves a class to the orbit space along the inverse of
+{name}`TauCeti.lieExpOrbitRelQuotientHomeomorph` and applies
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` there. -/
 theorem lieExpFirstHomologyEquiv_apply (c : ((singularChains ℤ).obj (TopCat.of G)).homology 1) :
     lieExpFirstHomologyEquiv (I := I) (G := G) c =
       (lieExpAddMonoidHom (I := I) (G := G)).ker.orbitRelQuotientFirstHomologyEquiv
@@ -137,9 +148,9 @@ theorem lieExpFirstHomologyEquiv_apply (c : ((singularChains ℤ).obj (TopCat.of
           (lieExpOrbitRelQuotientHomeomorph (I := I) (G := G)).symm.toContinuousMap c) :=
   AddSubgroup.firstHomologyEquivOfHomeomorph_apply _ _ c
 
-/-- The inverse of `TauCeti.lieExpFirstHomologyEquiv` sends `λ` to the class that
-`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` attaches to `λ` on the orbit space, carried to `G`
-by `TauCeti.lieExpOrbitRelQuotientHomeomorph`. -/
+/-- The inverse of {name}`TauCeti.lieExpFirstHomologyEquiv` sends $`\lambda` to the class that
+{name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv` attaches to $`\lambda` on the orbit space,
+carried to {lean}`G` by {name}`TauCeti.lieExpOrbitRelQuotientHomeomorph`. -/
 theorem lieExpFirstHomologyEquiv_symm_apply (l : (lieExpAddMonoidHom (I := I) (G := G)).ker) :
     (lieExpFirstHomologyEquiv (I := I) (G := G)).symm l =
       ContinuousMap.singularHomologyMap ℤ 1
@@ -147,8 +158,9 @@ theorem lieExpFirstHomologyEquiv_symm_apply (l : (lieExpAddMonoidHom (I := I) (G
         ((lieExpAddMonoidHom (I := I) (G := G)).ker.orbitRelQuotientFirstHomologyEquiv.symm l) :=
   AddSubgroup.firstHomologyEquivOfHomeomorph_symm_apply _ _ l
 
-/-- On a class carried from the orbit space by `TauCeti.lieExpOrbitRelQuotientHomeomorph`,
-`TauCeti.lieExpFirstHomologyEquiv` is `AddSubgroup.orbitRelQuotientFirstHomologyEquiv`. -/
+/-- On a class carried from the orbit space by {name}`TauCeti.lieExpOrbitRelQuotientHomeomorph`,
+{name}`TauCeti.lieExpFirstHomologyEquiv` is {name}`AddSubgroup.orbitRelQuotientFirstHomologyEquiv`.
+-/
 @[simp]
 theorem lieExpFirstHomologyEquiv_singularHomologyMap_lieExpOrbitRelQuotientHomeomorph
     (c : ((singularChains ℤ).obj (TopCat.of (AddAction.orbitRel.Quotient
@@ -159,8 +171,8 @@ theorem lieExpFirstHomologyEquiv_singularHomologyMap_lieExpOrbitRelQuotientHomeo
       (lieExpAddMonoidHom (I := I) (G := G)).ker.orbitRelQuotientFirstHomologyEquiv c :=
   AddSubgroup.firstHomologyEquivOfHomeomorph_singularHomologyMap _ _ c
 
-/-- **Period displacement.** The homology class of a loop `γ` in `G` corresponds to `Γ 1 - Γ 0`,
-for any continuous lift `Γ` of `γ` through the exponential. -/
+/-- *Period displacement.* The homology class of a loop {lean}`γ` in {lean}`G` corresponds to
+{lean}`Γ 1 - Γ 0`, for any continuous lift {lean}`Γ` of {lean}`γ` through the exponential. -/
 theorem lieExpFirstHomologyEquiv_loopClass {g : G} (γ : Path g g)
     (Γ : C(unitInterval, LeftInvariantDerivation I G)) (hΓ : ∀ t, lieExp (I := I) (Γ t) = γ t) :
     (lieExpFirstHomologyEquiv (I := I) (G := G)
@@ -168,9 +180,10 @@ theorem lieExpFirstHomologyEquiv_loopClass {g : G} (γ : Path g g)
           LeftInvariantDerivation I G) = Γ 1 - Γ 0 := by
   exact AddSubgroup.firstHomologyEquivOfHomeomorph_loopClass _ _ γ Γ fun t ↦ by simp [← hΓ t]
 
-/-- **Naturality.** Let `ψ : G → G'` be a continuous map and `f : 𝔤 → 𝔤'` a continuous additive
-map of Lie algebras with `ψ (exp X) = exp (f X)`. On first homology, `ψ` acts as `f` on the kernels
-of the exponentials. -/
+/-- *Naturality.* Let $`\psi : G \to G'` be a continuous map and
+$`f : \mathfrak{g} \to \mathfrak{g}'` a continuous additive map of Lie algebras with
+$`\psi(\exp X) = \exp(f(X))`. On first homology, {lean}`ψ` acts as {lean}`f` on the kernels of the
+exponentials. -/
 theorem lieExpFirstHomologyEquiv_singularHomologyMap_of_lieExp
     {E' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
@@ -209,9 +222,9 @@ theorem lieExpFirstHomologyEquiv_singularHomologyMap_of_lieExp
     lieExpFirstHomologyEquiv_singularHomologyMap_lieExpOrbitRelQuotientHomeomorph]
   exact AddSubgroup.orbitRelQuotientFirstHomologyEquiv_singularHomologyMap _ _ f hf φ hφ c
 
-/-- **Power maps act by multiplication.** The `n`-th power map of `G` acts on first homology,
-read in the kernel of the exponential through `TauCeti.lieExpFirstHomologyEquiv`, as
-multiplication by `n`. -/
+/-- *Power maps act by multiplication.* The {lean}`n`-th power map of {lean}`G` acts on first
+homology, read in the kernel of the exponential through {name}`TauCeti.lieExpFirstHomologyEquiv`, as
+multiplication by {lean}`n`. -/
 theorem lieExpFirstHomologyEquiv_singularHomologyMap_pow (n : ℕ)
     (c : ((singularChains ℤ).obj (TopCat.of G)).homology 1) :
     lieExpFirstHomologyEquiv (I := I) (G := G)
