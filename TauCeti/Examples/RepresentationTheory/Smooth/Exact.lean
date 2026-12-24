@@ -9,15 +9,18 @@ public import TauCeti.NumberTheory.Padics.QuotientTower
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 public import TauCeti.RepresentationTheory.Smooth.Exact
 
+set_option doc.verso true
+
 /-!
 # Examples for kernels and cokernels of smooth representations
 
-Let `G = ℤ_p`, written multiplicatively, act on the finite set `ℤ_p ⧸ p ℤ_p ≅ ℤ/p`, and let
-`ε : A[ℤ/p] → A` be the sum of the coefficients, a morphism of smooth representations to the
-trivial representation. Its kernel in `SmoothRep A G` is the augmentation submodule of the vectors
-whose coefficients sum to zero, with its induced action, and its cokernel is zero: both are
-computed on the underlying `A`-modules (`TauCeti.SmoothRep.range_kernel_ι`,
-`TauCeti.SmoothRep.ker_cokernel_π`).
+Let $`G = \mathbb{Z}_p`, written multiplicatively, act on the finite set
+$`\mathbb{Z}_p / p \mathbb{Z}_p \cong \mathbb{Z}/p`, and let $`\varepsilon : A[\mathbb{Z}/p] \to A`
+be the sum of the coefficients, a morphism of smooth representations to the trivial representation.
+Its kernel in {name}`TauCeti.SmoothRep` of $`A` and $`G` is the augmentation submodule of the
+vectors whose coefficients sum to zero, with its induced action, and its cokernel is zero: both are
+computed on the underlying $`A`-modules ({name}`TauCeti.SmoothRep.range_kernel_ι`,
+{name}`TauCeti.SmoothRep.ker_cokernel_π`).
 -/
 
 public section
@@ -28,17 +31,19 @@ namespace TauCeti.Examples.SmoothRepExact
 
 variable (A : Type) [Ring A] (p : ℕ) [Fact p.Prime]
 
-/-- The finite quotient `ℤ_p ⧸ p ℤ_p` of `ℤ_p`, written multiplicatively. -/
+/-- The finite quotient $`\mathbb{Z}_p / p \mathbb{Z}_p` of $`\mathbb{Z}_p`, written
+multiplicatively. -/
 abbrev X : Type :=
   Multiplicative ℤ_[p] ⧸ ((FiniteQuotientTower.padicTower p).ker 1).toSubgroup
 
-/-- The coefficient sum `A[ℤ/p] → A` as a morphism of smooth representations of `ℤ_p`. -/
+/-- The coefficient sum $`A[\mathbb{Z}/p] \to A` as a morphism of smooth representations of
+$`\mathbb{Z}_p`. -/
 noncomputable abbrev ε :
     SmoothRep.of (ofMulAction A (Multiplicative ℤ_[p]) (X p)) ⟶
       SmoothRep.of (trivial A (Multiplicative ℤ_[p]) A) :=
   ObjectProperty.homMk (permutationAugmentation A (Multiplicative ℤ_[p]) (X p))
 
-/-- The coefficient sum `ε` is surjective. -/
+/-- The coefficient sum {name}`ε` is surjective. -/
 private theorem ε_surjective : Function.Surjective (ε A p).hom.hom := by
   rw [ObjectProperty.homMk_hom]
   exact (Rep.epi_iff_surjective _).1 (permutationAugmentation_epi A _ (X p))

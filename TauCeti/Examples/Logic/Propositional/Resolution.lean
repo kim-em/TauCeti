@@ -8,26 +8,30 @@ module
 import TauCeti.Logic.Propositional.Resolution.Counting
 import TauCeti.Logic.Propositional.Resolution.Completeness
 
+set_option doc.verso true
+
 /-!
 # Regression examples: resolvents and resolution derivations
 
 These examples exercise resolution from a downstream module, through public statements only.
-The variables are the natural numbers `x = 0`, `y = 1` and `z = 2`.
-The width-three example also uses `3` and `4`.
+The variables are the natural numbers $`x = 0`, $`y = 1` and $`z = 2`.
+The width-three example also uses $`3` and $`4`.
 
-* `resolve {x, y} {¬x, z} x = {y, z}` and `resolve {x} {¬x} x = ∅`;
-* clauses are sets, so no factoring rule is needed: `resolve {x, y} {¬x, y} x = {y}`;
-* a resolvent on `x` may still contain `x` when a premise is tautological:
-  `resolve {x, ¬x} {¬x, y} x = {¬x, y}`;
-* from the four clauses on `x` and `y`, the list `[∅, {¬y}, {y}]` followed by the four clauses is
-  a derivation of length `7`;
-* the unit clauses `{x}` and `{¬x}` derive the empty clause and so are unsatisfiable;
+* $`\operatorname{resolve}(\{x, y\}, \{\neg x, z\}, x) = \{y, z\}` and
+  $`\operatorname{resolve}(\{x\}, \{\neg x\}, x) = \emptyset`;
+* clauses are sets, so no factoring rule is needed:
+  $`\operatorname{resolve}(\{x, y\}, \{\neg x, y\}, x) = \{y\}`;
+* a resolvent on $`x` may still contain $`x` when a premise is tautological:
+  $`\operatorname{resolve}(\{x, \neg x\}, \{\neg x, y\}, x) = \{\neg x, y\}`;
+* from the four clauses on $`x` and $`y`, the list $`[\emptyset, \{\neg y\}, \{y\}]` followed by the
+  four clauses is a derivation of length $`7`;
+* the unit clauses $`\{x\}` and $`\{\neg x\}` derive the empty clause and so are unsatisfiable;
 * the one-variable closure bound is sharp, and width three is not preserved by resolution.
 -/
 
 open TauCeti.Propositional
 
-/-! ### Resolvents -/
+/-! ## Resolvents -/
 
 example : resolve ({(0, true), (1, true)} : Clause ℕ) {(0, false), (2, true)} (0, true) =
     {(1, true), (2, true)} := by

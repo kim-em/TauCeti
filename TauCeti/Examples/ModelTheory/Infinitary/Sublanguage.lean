@@ -9,30 +9,42 @@ import TauCeti.ModelTheory.Infinitary.Sublanguage
 import TauCeti.ModelTheory.Infinitary.SmallPresentation
 import TauCeti.ModelTheory.Infinitary.Satisfiability
 
+set_option doc.verso true
+
 /-!
 # Regression examples: symbol-sublanguage expansions and generated sublanguages
 
-These examples exercise `expandSymbStructure`, symbol locality across expansions, and the
-generated symbol sublanguages of a single sentence and of a countable set of sentences from a
-downstream module, through public statements only:
+These examples exercise
+{name (full := FirstOrder.Language.expandSymbStructure)}`expandSymbStructure`, symbol locality
+across expansions, and the generated symbol sublanguages of a single sentence and of a countable set
+of sentences from a downstream module, through public statements only:
 
-* **Relational expansion on `Empty` without `[Nonempty]`**: over an uncountable relational
-  language in `Language.{1, 1}`, any sublanguage structure on `Empty` expands via
-  `expandSymbStructure`, gives `IsExpansionOn`, recovers the original structure under `reduct`,
-  interprets out-of-sublanguage relations as empty, and preserves sentence satisfaction;
-* **Nonempty-carrier expansion with function symbols**: over an uncountable algebraic language in
-  `Language.{1, 1}`, expanding a sublanguage structure on `ℕ` evaluates in-sublanguage function
-  terms via the sublanguage structure and transfers `L_{ω₁ω}` sentence satisfaction;
-* **Symbol-locality round-trip**: restricting a structure on `Bool` to a sublanguage and
+* *Relational expansion on {name}`Empty` without {lean}`[Nonempty]`*: over an uncountable relational
+  language in {lean}`FirstOrder.Language.{1, 1}`, any sublanguage structure on {name}`Empty` expands
+  via {name (full := FirstOrder.Language.expandSymbStructure)}`expandSymbStructure`, gives
+  {name (full := FirstOrder.Language.LHom.IsExpansionOn)}`IsExpansionOn`, recovers the original
+  structure under {name (full := FirstOrder.Language.LHom.reduct)}`reduct`, interprets
+  out-of-sublanguage relations as empty, and preserves sentence satisfaction;
+* *Nonempty-carrier expansion with function symbols*: over an uncountable algebraic language in
+  {lean}`FirstOrder.Language.{1, 1}`, expanding a sublanguage structure on $`\mathbb{N}` evaluates
+  in-sublanguage function terms via the sublanguage structure and transfers $`L_{\omega_1\omega}`
+  sentence satisfaction;
+* *Symbol-locality round-trip*: restricting a structure on {name}`Bool` to a sublanguage and
   re-expanding empties out-of-sublanguage relations while preserving satisfaction of sentences
   whose symbols lie in the sublanguage;
-* **Generated countable sublanguage of a sentence composed with `smallPresentation`**: over an
-  uncountable language in `Language.{1, 1}`, `φ.symbSublang` has countably many symbols and
-  shrinks to `Language.{0, 0}` via `smallPresentation`;
-* **Generated countable sublanguage of a countable theory**: over an uncountable language in
-  `Language.{1, 1}`, `BoundedFormulaInf.setSymbSublang T` and
-  `BoundedFormulaInf.toSetSymbSublang T` are countable and preserve `Theoryω.IsSatisfiable` via
-  `expandSymbStructure`.
+* *Generated countable sublanguage of a sentence composed with
+  {name (full := FirstOrder.Language.smallPresentation)}`smallPresentation`*: over an uncountable
+  language in {lean}`FirstOrder.Language.{1, 1}`, the generated symbol sublanguage of $`\varphi` has
+  countably many symbols and shrinks to {lean}`FirstOrder.Language.{0, 0}` via
+  {name (full := FirstOrder.Language.smallPresentation)}`smallPresentation`;
+* *Generated countable sublanguage of a countable theory*: over an uncountable language in
+  {lean}`FirstOrder.Language.{1, 1}`,
+  {name (full := FirstOrder.Language.BoundedFormulaInf.setSymbSublang)}`BoundedFormulaInf.setSymbSublang`
+  of $`T` and
+  {name (full := FirstOrder.Language.BoundedFormulaInf.toSetSymbSublang)}`BoundedFormulaInf.toSetSymbSublang`
+  of $`T` are countable and preserve
+  {name (full := FirstOrder.Language.Theoryω.IsSatisfiable)}`Theoryω.IsSatisfiable` via
+  {name (full := FirstOrder.Language.expandSymbStructure)}`expandSymbStructure`.
 -/
 
 open FirstOrder FirstOrder.Language

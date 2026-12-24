@@ -9,22 +9,28 @@ import TauCeti.RingTheory.Perfectoid.AlmostSetup
 import TauCeti.RingTheory.Perfectoid.Padic
 import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence
 
+set_option doc.verso true
+
 /-!
 # Examples of the almost setup of a perfectoid Tate ring
 
-These examples test the almost setup `(R°, R°°)` on the perfectoid field `ℂ_p`:
+These examples test the almost setup $`(R^{\circ}, R^{\circ\circ})` on the perfectoid field
+$`\mathbb{C}_p`:
 
-* the setup is found for `ℂ_p` from its perfectoid structure alone, and its ideal is the ideal of
-  topologically nilpotent elements of `𝓞_{ℂ_p}`;
-* the residue module `𝓞_{ℂ_p} ⧸ 𝓞_{ℂ_p}°°` is almost zero, and so every root `ϖ ^ (1 / p ^ n)`
-  of a pseudouniformiser with compatible roots, and every pseudouniformiser, acts on it by zero;
-* `𝓞_{ℂ_p}` itself is not almost zero, since a pseudouniformiser does not kill `1`;
-* for any ring of integral elements `P.plus` of `ℂ_p`, the almost setup `(P.plus, ℂ_p°°)` exists,
-  `ℂ_p° ⧸ P.plus` is almost zero, and the inclusion `P.plus →ₗ ℂ_p°` is an almost isomorphism.
+* the setup is found for $`\mathbb{C}_p` from its perfectoid structure alone, and its ideal is the
+  ideal of topologically nilpotent elements of $`\mathcal{O}_{\mathbb{C}_p}`;
+* the residue module $`\mathcal{O}_{\mathbb{C}_p} / \mathcal{O}_{\mathbb{C}_p}^{\circ\circ}` is
+  almost zero, and so every root $`\varpi^{1 / p^n}` of a pseudouniformiser with compatible roots,
+  and every pseudouniformiser, acts on it by zero;
+* $`\mathcal{O}_{\mathbb{C}_p}` itself is not almost zero, since a pseudouniformiser does not kill
+  $`1`;
+* for any ring of integral elements $`P^{+}` of $`\mathbb{C}_p`, the almost setup
+  $`(P^{+}, \mathbb{C}_p^{\circ\circ})` exists, $`\mathbb{C}_p^{\circ} / P^{+}` is almost zero, and
+  the inclusion (a linear map from $`P^{+}` to $`\mathbb{C}_p^{\circ}`) is an almost isomorphism.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §3, Definition 3.21 and Example 3.22(i).
+* P. Scholze, _Étale cohomology of diamonds_, §3, Definition 3.21 and Example 3.22(i).
 -/
 
 open TauCeti.Huber TauCeti.Almost TauCeti.Perfectoid

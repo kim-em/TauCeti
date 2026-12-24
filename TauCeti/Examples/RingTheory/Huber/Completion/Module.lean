@@ -9,13 +9,15 @@ public import TauCeti.RingTheory.Huber.ModuleTopology.CompletedScalars
 public import TauCeti.RingTheory.Huber.Adic
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for completed scalars on finite modules
 
-For the `2`-adic topology on `ℤ`, the completed-scalar comparison on the free rank-one
-module sends a sum of elementary tensors to the expected integer. The completion of the
-finite module `ℤ/3ℤ`, with its natural topology over the same base, vanishes. This checks
-that the construction accepts non-Hausdorff original modules, not just complete modules.
+For the $`2`-adic topology on $`\mathbb{Z}`, the completed-scalar comparison on the free rank-one
+module sends a sum of elementary tensors to the expected integer. The completion of the finite
+module $`\mathbb{Z}/3\mathbb{Z}`, with its natural topology over the same base, vanishes. This
+checks that the construction accepts non-Hausdorff original modules, not just complete modules.
 -/
 
 public section
@@ -26,7 +28,7 @@ noncomputable section
 
 namespace TauCeti.Examples.HuberCompletedModule
 
-/-- The `2`-adic topology used for the integer completion checks. -/
+/-- The $`2`-adic topology used for the integer completion checks. -/
 local instance integerTopology : TopologicalSpace ℤ := (Ideal.span {(2 : ℤ)}).adicTopology
 
 private local instance integerUniformSpace : UniformSpace ℤ :=

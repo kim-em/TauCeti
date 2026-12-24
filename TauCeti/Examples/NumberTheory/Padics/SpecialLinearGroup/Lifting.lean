@@ -7,16 +7,20 @@ module
 
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.Lifting
 
+set_option doc.verso true
+
 /-!
-# Regression examples: the lifting lemma at `ℓ = 3`
+# Regression examples: the lifting lemma at $`\mathcal{l} = 3`
 
 These examples check from a downstream module that
 
-* the lifting lemma modulo `ℓ²` applies at `ℓ = 3`: a closed subgroup of `SL₂(ℤ₃)` or `GL₂(ℤ₃)`
-  that surjects modulo `9` is everything;
-* the residual argument for `ℓ ≥ 5` breaks at `ℓ = 3`: there the first congruence layer is reached
-  by cubing a lift of `[[1, 1], [0, 1]]`, but the lift `[[1, 1], [-3, -2]]` to `SL₂(ℤ/9)` has cube
-  `1`. This is why `3`-adic surjectivity is read modulo `9`.
+* the lifting lemma modulo $`\mathcal{l}^2` applies at $`\mathcal{l} = 3`: a closed subgroup of
+  $`\operatorname{SL}_2(\mathbb{Z}_3)` or $`\operatorname{GL}_2(\mathbb{Z}_3)` that surjects modulo
+  $`9` is everything;
+* the residual argument for $`\mathcal{l} \ge 5` breaks at $`\mathcal{l} = 3`: there the first
+  congruence layer is reached by cubing a lift of $`[[1, 1], [0, 1]]`, but the lift
+  $`[[1, 1], [-3, -2]]` to $`\operatorname{SL}_2(\mathbb{Z}/9)` has cube $`1`. This is why $`3`-adic
+  surjectivity is read modulo $`9`.
 -/
 
 open Matrix PadicInt TauCeti

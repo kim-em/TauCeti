@@ -7,20 +7,25 @@ module
 
 public import TauCeti.NumberTheory.NumberField.LocalDepthOrder.Cyclotomic
 
+set_option doc.verso true
+
 /-!
 # Examples of the local-depth order
 
-The Gaussian field `ℚ(i) = ℚ(ζ₄)` has `|μ(ℚ(i))| = 4` roots of unity, and the prime `2` is totally
-ramified, `(2) = 𝔓 ^ 2` with `𝔓 = (ζ₄ - 1) = (1 + i)` up to a unit. Along the levels `𝔓 ^ h` the
+The Gaussian field $`\mathbb{Q}(i) = \mathbb{Q}(\zeta_4)` has $`|\mu(\mathbb{Q}(i))| = 4` roots of
+unity, and the prime $`2` is totally ramified, $`(2) = \mathfrak{P}^2` with
+$`\mathfrak{P} = (\zeta_4 - 1) = (1 + i)` up to a unit. Along the levels $`\mathfrak{P}^h` the
 local-depth order is
 
-* `r(𝔓 ^ h) = 1` for `h ≤ 3`,
-* `r(𝔓 ^ h) = 2` for `h = 4, 5`,
-* `r(𝔓 ^ h) = 4` for `h ≥ 6`.
+* $`r(\mathfrak{P}^h) = 1` for $`h \le 3`,
+* $`r(\mathfrak{P}^h) = 2` for $`h = 4, 5`,
+* $`r(\mathfrak{P}^h) = 4` for $`h \ge 6`.
 
-The ramification index `e(𝔓 | 2) = 2` is the denominator in `⌊h / 2 - 1⌋`: with `e = 1` the level
-`𝔓 ^ 2` would already have order `2`. The level `𝔓 ^ 6` is the first one satisfying the full-depth
-inequality `h ≥ e (ord₂ 4 + 1 / (2 - 1)) = 6`. Every number field has `r(𝓞 F) = 1`.
+The ramification index $`e(\mathfrak{P} | 2) = 2` is the denominator in $`\lfloor h / 2 - 1\rfloor`:
+with $`e = 1` the level $`\mathfrak{P}^2` would already have order $`2`. The level $`\mathfrak{P}^6`
+is the first one satisfying the full-depth inequality
+$`h \ge e (\operatorname{ord}_2 4 + 1 / (2 - 1)) = 6`. Every number field has
+$`r(\mathcal{O} F) = 1`.
 -/
 
 public section

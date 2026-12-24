@@ -10,23 +10,29 @@ import Mathlib.Algebra.Field.ZMod
 import TauCeti.Algebra.FreeAbelianGroup.Basic
 import TauCeti.RingTheory.BlochGroup.InversionSymbol
 
+set_option doc.verso true
+
 /-!
 # Checks for the full-tensor lecture kernel
 
-* `B_raw(𝔽₂) = 0`, since `𝔽₂` has no exceptional unit.
-* Over `𝔽₃` the free abelian group `A₀` on the exceptional units is infinite cyclic on `[-1]`, the
-  tensor square `T` of the unit group is cyclic of order two on the lecture boundary
-  `(-1) ⊗ (-1)` of `[-1]`, and `B_raw(𝔽₃)` consists of the even multiples of `[-1]`.
-* Over `𝔽₅` the five-term element of the pair `(2, 3)` is `[4]`, whose lecture boundary `2 ⊗ 4` has
-  order two, so the five-term relations do not lie in `B_raw(𝔽₅)`. The lecture cycle `2 • [4]`
-  lies in the kernel `K_raw` of `B_raw(𝔽₅) → B(𝔽₅)` and has infinite order.
-* Over `ℚ` the lecture cycle `4 • [-1]` lies in the kernel of `B_raw(ℚ) → B(ℚ)` and has infinite
+* $`B_{\mathrm{raw}}(\mathbb{F}_2) = 0`, since $`\mathbb{F}_2` has no exceptional unit.
+* Over $`\mathbb{F}_3` the free abelian group $`A_0` on the exceptional units is infinite cyclic on
+  $`[-1]`, the tensor square $`T` of the unit group is cyclic of order two on the lecture boundary
+  $`(-1) \otimes (-1)` of $`[-1]`, and $`B_{\mathrm{raw}}(\mathbb{F}_3)` consists of the even
+  multiples of $`[-1]`.
+* Over $`\mathbb{F}_5` the five-term element of the pair $`(2, 3)` is $`[4]`, whose lecture boundary
+  $`2 \otimes 4` has order two, so the five-term relations do not lie in
+  $`B_{\mathrm{raw}}(\mathbb{F}_5)`. The lecture cycle $`2 \cdot [4]` lies in the kernel
+  $`K_{\mathrm{raw}}` of $`B_{\mathrm{raw}}(\mathbb{F}_5) \to B(\mathbb{F}_5)` and has infinite
   order.
+* Over $`\mathbb{Q}` the lecture cycle $`4 \cdot [-1]` lies in the kernel of
+  $`B_{\mathrm{raw}}(\mathbb{Q}) \to B(\mathbb{Q})` and has infinite order.
 
-The lecture boundaries are detected by the bilinear forms `(a, b) ↦ s(a) s(b)` on the unit groups,
-for a homomorphism `s` from the unit group to `ℤ/2` (over `𝔽₃`) or `ℤ/4` (over `𝔽₅`). Infinite
-order holds because a free abelian group has unique division (`FreeAddCommGroup.instHasUniqueDiv`)
-and its generators are nonzero (`FreeAddCommGroup.of_ne_zero`).
+The lecture boundaries are detected by the bilinear forms $`(a, b) \mapsto s(a) s(b)` on the unit
+groups, for a homomorphism $`s` from the unit group to $`\mathbb{Z}/2` (over $`\mathbb{F}_3`) or
+$`\mathbb{Z}/4` (over $`\mathbb{F}_5`). Infinite order holds because a free abelian group has unique
+division ({name}`FreeAddCommGroup.instHasUniqueDiv`) and its generators are nonzero
+({name}`FreeAddCommGroup.of_ne_zero`).
 -/
 
 public section
@@ -36,9 +42,9 @@ namespace TauCeti.LectureKernelChecks
 open Additive TensorProduct
 open scoped Ring
 
-/-- A nonzero multiple of the generator `[x]` of an exceptional unit has infinite order: a free
-abelian group has unique division (`FreeAddCommGroup.instHasUniqueDiv`), hence is torsion-free, and
-its generators are nonzero. -/
+/-- A nonzero multiple of the generator $`[x]` of an exceptional unit has infinite order: a free
+abelian group has unique division ({name}`FreeAddCommGroup.instHasUniqueDiv`), hence is
+torsion-free, and its generators are nonzero. -/
 private theorem addOrderOf_nsmul_rawSymbol {A : Type*} [CommRing A] {x : A}
     (hx : x ∈ exceptionalUnits A) {n : ℕ} (hn : n ≠ 0) :
     addOrderOf (n • preBlochReducedRawSymbol x) = 0 := by
@@ -46,7 +52,7 @@ private theorem addOrderOf_nsmul_rawSymbol {A : Type*} [CommRing A] {x : A}
   exact fun h =>
     FreeAddCommGroup.of_ne_zero _ (nsmul_right_injective hn (h.trans (nsmul_zero n).symm))
 
-/-! ### The field with two elements -/
+/-! ## The field with two elements -/
 
 /-- `B_raw(𝔽₂) = 0`: the free abelian group on the exceptional units of `𝔽₂` is zero, since `𝔽₂`
 has no element outside `{0, 1}`. -/
@@ -58,8 +64,8 @@ example : lectureKernel (ZMod 2) = ⊥ := by
 
 /-! ### The field with three elements -/
 
-/-- `[-1]` generates the free abelian group on the exceptional units of `𝔽₃`, since `-1` is the
-only exceptional unit. -/
+/-- $`[-1]` generates the free abelian group on the exceptional units of $`\mathbb{F}_3`, since
+$`-1` is the only exceptional unit. -/
 theorem zmultiples_preBlochReducedRawSymbol_neg_one_zmod_three :
     AddSubgroup.zmultiples (preBlochReducedRawSymbol (-1 : ZMod 3)) = ⊤ := by
   have hW : ∀ x : ZMod 3, x ≠ 0 ∧ x ≠ 1 → x = -1 := by decide
@@ -74,7 +80,8 @@ theorem zmultiples_preBlochReducedRawSymbol_neg_one_zmod_three :
   | neg w ih => exact neg_mem ih
   | add α β hα hβ => exact add_mem hα hβ
 
-/-- Over `𝔽₃` the lecture boundary of `[-1]` is `(-1) ⊗ (-1)`, since `1 - (-1) = -1`. -/
+/-- Over $`\mathbb{F}_3` the lecture boundary of $`[-1]` is $`(-1) \otimes (-1)`, since
+$`1 - (-1) = -1`. -/
 theorem lectureBoundary_preBlochReducedRawSymbol_neg_one_zmod_three :
     lectureBoundary (ZMod 3) (preBlochReducedRawSymbol (-1)) =
       ofMul (-1 : (ZMod 3)ˣ) ⊗ₜ ofMul (-1 : (ZMod 3)ˣ) := by
@@ -82,8 +89,9 @@ theorem lectureBoundary_preBlochReducedRawSymbol_neg_one_zmod_three :
     (by decide)
   rwa [Units.val_neg, Units.val_one] at h
 
-/-- Over `𝔽₃` the lecture boundary `(-1) ⊗ (-1)` of `[-1]` has order two: the bilinear form
-`(a, b) ↦ s(a) s(b)`, with `s` the sign `𝔽₃ˣ → ℤ/2`, takes the value `1` on it. -/
+/-- Over $`\mathbb{F}_3` the lecture boundary $`(-1) \otimes (-1)` of $`[-1]` has order two: the
+bilinear form $`(a, b) \mapsto s(a) s(b)`, with $`s` the sign $`\mathbb{F}_3^x \to \mathbb{Z}/2`,
+takes the value $`1` on it. -/
 theorem addOrderOf_lectureBoundary_preBlochReducedRawSymbol_neg_one_zmod_three :
     addOrderOf (lectureBoundary (ZMod 3) (preBlochReducedRawSymbol (-1))) = 2 := by
   rw [lectureBoundary_preBlochReducedRawSymbol_neg_one_zmod_three]
@@ -99,10 +107,11 @@ theorem addOrderOf_lectureBoundary_preBlochReducedRawSymbol_neg_one_zmod_three :
   · rw [← tmul_smul, ← ofMul_pow, neg_one_sq, ofMul_one, tmul_zero]
   · simp [s]
 
-/-- Over `𝔽₃` the tensor square of the unit group is generated by `(-1) ⊗ (-1)`. Every unit is
-`1` or `-1`, so `-1` generates the unit group, and the tensors of generators of two modules
-generate their tensor product: Mathlib's `Submodule.map₂_span_span` for the tensor product map,
-which sends `⊤ × ⊤` onto everything (`TensorProduct.map₂_mk_top_top_eq_top`). -/
+/-- Over $`\mathbb{F}_3` the tensor square of the unit group is generated by $`(-1) \otimes (-1)`.
+Every unit is $`1` or $`-1`, so $`-1` generates the unit group, and the tensors of generators of two
+modules generate their tensor product: Mathlib's {name}`Submodule.map₂_span_span` for the tensor
+product map, which sends $`\top \times \top` onto everything
+({name}`TensorProduct.map₂_mk_top_top_eq_top`). -/
 private theorem zmultiples_ofMul_neg_one_tmul_ofMul_neg_one_zmod_three :
     AddSubgroup.zmultiples (ofMul (-1 : (ZMod 3)ˣ) ⊗ₜ[ℤ] ofMul (-1 : (ZMod 3)ˣ)) = ⊤ := by
   have h : Submodule.span ℤ {ofMul (-1 : (ZMod 3)ˣ)} = ⊤ := by
@@ -154,8 +163,8 @@ example : lectureKernel (ZMod 3) =
 
 /-! ### The field with five elements -/
 
-/-- Over `𝔽₅` the five-term element of the pair `(2, 3)` is `[4]`: its five arguments are `2`,
-`3`, `3/2 = 4`, `(1 - 1/2)/(1 - 1/3) = 2` and `(1 - 2)/(1 - 3) = 3`. -/
+/-- Over $`\mathbb{F}_5` the five-term element of the pair $`(2, 3)` is $`[4]`: its five arguments
+are $`2`, $`3`, $`3/2 = 4`, $`(1 - 1/2)/(1 - 1/3) = 2` and $`(1 - 2)/(1 - 3) = 3`. -/
 theorem preBlochReducedFiveTerm_two_three_zmod_five :
     preBlochReducedFiveTerm (2 : ZMod 5) 3 = preBlochReducedRawSymbol 4 := by
   have hinv (a b : ZMod 5) (h : a * b = 1) : a⁻¹ʳ = b :=
@@ -165,8 +174,8 @@ theorem preBlochReducedFiveTerm_two_three_zmod_five :
     (by decide : ((1 - 3) * 4 : ZMod 5) = 2), (by decide : ((1 - 2) * 2 : ZMod 5) = 3)]
   abel
 
-/-- Over `𝔽₅` the generator `[4]` lies in the five-term relations, as the five-term element of
-the admissible pair `(2, 3)`. -/
+/-- Over $`\mathbb{F}_5` the generator $`[4]` lies in the five-term relations, as the five-term
+element of the admissible pair $`(2, 3)`. -/
 theorem preBlochReducedRawSymbol_four_mem_preBlochReducedRelations_zmod_five :
     preBlochReducedRawSymbol (4 : ZMod 5) ∈ preBlochReducedRelations (ZMod 5) :=
   preBlochReducedFiveTerm_two_three_zmod_five ▸
@@ -175,9 +184,11 @@ theorem preBlochReducedRawSymbol_four_mem_preBlochReducedRelations_zmod_five :
         mem_exceptionalUnits.2 ⟨.of_mul_eq_one 2 (by decide), .of_mul_eq_one 2 (by decide)⟩,
         .of_mul_eq_one 4 (by decide)⟩
 
-/-- Over `𝔽₅` the lecture boundary of `[4]` has order two. It is `2 ⊗ 4 = 2 • (2 ⊗ 2)`, killed by
-two since `2⁴ = 1`, and the bilinear form `(a, b) ↦ ℓ(a) ℓ(b)`, with `ℓ : 𝔽₅ˣ → ℤ/4` the
-logarithm to the base `2`, takes the value `2` on it. -/
+/-- Over $`\mathbb{F}_5` the lecture boundary of $`[4]` has order two. It is
+$`2 \otimes 4 = 2 \cdot (2 \otimes 2)`, killed by two since $`2^4 = 1`, and the bilinear form
+$`(a, b) \mapsto \mathcal{l}(a) \mathcal{l}(b)`, with
+$`\mathcal{l} : \mathbb{F}_5^x \to \mathbb{Z}/4` the logarithm to the base $`2`, takes the value
+$`2` on it. -/
 theorem addOrderOf_lectureBoundary_preBlochReducedRawSymbol_four_zmod_five :
     addOrderOf (lectureBoundary (ZMod 5) (preBlochReducedRawSymbol 4)) = 2 := by
   obtain ⟨u, hu⟩ : ∃ u : (ZMod 5)ˣ, (u : ZMod 5) = 2 := ⟨⟨2, 3, by decide, by decide⟩, rfl⟩

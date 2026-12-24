@@ -8,12 +8,14 @@ module
 import TauCeti.ModelTheory.RelationalConfiguration.Functional.Coding
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # The functional coding space for a constant symbol
 
 In the language of one constant symbol, a function table is the value of the constant, and the
-graph code of the table with value `3` has unary graph relation `{3}`. The graph codes are not
-closed on `ℕ`, while for the relational language of graphs every code is a graph code.
+graph code of the table with value $`3` has unary graph relation $`\{3\}`. The graph codes are not
+closed on $`\mathbb{N}`, while for the relational language of graphs every code is a graph code.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration FunctionalConfiguration

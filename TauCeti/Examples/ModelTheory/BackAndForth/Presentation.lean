@@ -7,6 +7,8 @@ module
 
 import TauCeti.ModelTheory.Scott.PotentialIso
 
+set_option doc.verso true
+
 /-!
 # Regression examples for the presentations of back-and-forth systems
 

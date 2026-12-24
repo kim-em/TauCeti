@@ -63,15 +63,19 @@ form ({name}`IsPGroup.exists_isComplement'_iff_sylow`):
   and $`H =`
   {lean}`(⊤ : Subgroup (Multiplicative (ZMod 4))).prod (⊥ : Subgroup (Multiplicative (ZMod 3)))` in
   {lean}`Multiplicative (ZMod 4) × Multiplicative (ZMod 3)`, $`[G : H] = 3` is coprime to $`|N| = 2`
-  with inverse exponent $`e = 1`, and $`N` has local complement {lean}`⊥` inside $`N`, yet $`N` has
-  neither a local complement in $`H` nor a global complement in $`C_4 \times C_3`.
+  with inverse exponent $`e = 1`, and $`N` has local complement
+  {lean}`(⊥ : Subgroup (Multiplicative (ZMod 4) × Multiplicative (ZMod 3)))` inside $`N`, yet $`N`
+  has neither a local complement in $`H` nor a global complement in $`C_4 \times C_3`.
 * *Prime-power subgroup sharpness in $`C_2 \times C_3`.* In the cyclic group
   {lean}`Multiplicative (ZMod 2) × Multiplicative (ZMod 3)` of order six, the whole group
-  $`N = \top` is finite, abelian, normal, and complemented by {lean}`⊥`, yet for every Sylow
+  $`N = \top` is finite, abelian, normal, and complemented by
+  {lean}`(⊥ : Subgroup (Multiplicative (ZMod 2) × Multiplicative (ZMod 3)))`, yet for every Sylow
   $`2`-subgroup $`P` one has
-  {lean}`∀ P : Sylow 2 (Multiplicative (ZMod 2) × Multiplicative (ZMod 3)), ¬ ((⊤ : Subgroup _) ≤ (P : Subgroup _))`
-  and hence no local complement of {lean}`⊤` in $`P`, showing that the hypothesis {name}`IsPGroup`
-  for $`p` and $`N` cannot be dropped in {name}`IsPGroup.exists_isComplement'_iff_sylow`.
+  {lean}`∀ P : Sylow 2 (Multiplicative (ZMod 2) × Multiplicative (ZMod 3)), ¬ ((⊤ : Subgroup _) ≤ P.toSubgroup)`
+  and hence no local complement of
+  {lean}`(⊤ : Subgroup (Multiplicative (ZMod 2) × Multiplicative (ZMod 3)))` in $`P`, showing that
+  the hypothesis {name}`IsPGroup` for $`p` and $`N` cannot be dropped in
+  {name}`IsPGroup.exists_isComplement'_iff_sylow`.
 -/
 
 public section

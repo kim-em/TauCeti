@@ -7,26 +7,35 @@ module
 
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import TauCeti.RingTheory.Huber.BanachModule.ProductNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the nonarchimedean product seminorm and completed product norm
 
-This file tests `TauCeti.Huber.BanachModule.productSeminorm`,
-`TauCeti.Huber.hasBasis_banachTensorTopology`,
-`TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm`, and
-`TauCeti.Huber.BanachModule.CompletedTensor.productNorm` on concrete and degenerate cases:
+This file tests {name}`TauCeti.Huber.BanachModule.productSeminorm`,
+{name}`TauCeti.Huber.hasBasis_banachTensorTopology`,
+{name}`TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm`, and
+{name}`TauCeti.Huber.BanachModule.CompletedTensor.productNorm` on concrete and degenerate cases:
 
-* in `L ⊗[L] L`, `2 ⊗ₜ 3 - 7 ⊗ₜ 1` has product seminorm `1`, including on `ℚ_[2]` and `ℚ_[3]`
-  where `2` and `3` respectively have strictly smaller norm than `1`;
-* tensoring the zero module `Fin 0 → K` produces zero `productSeminorm` and zero
-  `CompletedTensor.productSeminorm` everywhere;
-* in `K ⊗[K] K`, `1 ⊗ₜ c + d ⊗ₜ 1` has product seminorm `‖c + d‖`, vanishing for `d = -c` even
-  when the displayed two-term presentation has positive maximum `‖c‖`;
-* on `V ⊗̂_L W`, scalar first factors satisfy `|a ⊗ w| = ‖a‖ * ‖w‖`, and in `ℚ_[2] ⊗̂_{ℚ_[2]} ℚ_[2]`
-  the sum `1 ⊗ 1 + 1 ⊗ 1` has norm `1 / 2 < 1`;
-* on `ℚ_[2]` equipped with the rescaled norm `(3 / 4) * ‖x‖` (whose nonzero norms miss
-  `[7 / 8, 1]`), `|1 ⊗ 1| = 3 / 4` directly in the original norm without renorming, and the
-  open balls of `productSeminorm` and `productNorm` form neighbourhood bases of `0`.
+* in $`L \otimes_{L} L`, $`2 \otimes 3 - 7 \otimes 1` has product seminorm $`1`, including on
+  {lean}`ℚ_[2]` and {lean}`ℚ_[3]` where $`2` and $`3` respectively have strictly smaller norm than
+  $`1`;
+* tensoring the zero module {forward_lean}`Fin 0 → K` produces zero
+  {name (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` and zero
+  {name (full := TauCeti.Huber.BanachModule.CompletedTensor.productSeminorm)}`CompletedTensor.productSeminorm`
+  everywhere;
+* in $`K \otimes_{K} K`, $`1 \otimes c + d \otimes 1` has product seminorm $`\|c + d\|`, vanishing
+  for $`d = -c` even when the displayed two-term presentation has positive maximum $`\|c\|`;
+* on $`V \hat{\otimes}_L W`, scalar first factors satisfy $`|a \otimes w| = \|a\| \cdot \|w\|`, and
+  in $`\mathbb{Q}_2 \hat{\otimes}_{\mathbb{Q}_2} \mathbb{Q}_2` the sum $`1 \otimes 1 + 1 \otimes 1`
+  has norm $`1 / 2 < 1`;
+* on {lean}`ℚ_[2]` equipped with the rescaled norm $`(3 / 4) \cdot \|x\|` (whose nonzero norms miss
+  $`[7 / 8, 1]`), $`|1 \otimes 1| = 3 / 4` directly in the original norm without renorming, and the
+  open balls of {name (full := TauCeti.Huber.BanachModule.productSeminorm)}`productSeminorm` and
+  {name (full := TauCeti.Huber.BanachModule.CompletedTensor.productNorm)}`productNorm` form
+  neighbourhood bases of $`0`.
 -/
 
 public section
@@ -149,10 +158,11 @@ end Completed
 
 noncomputable section ScaledNorm
 
-/-- A wrapper around `ℚ_[2]` equipped with the rescaled norm `(3 / 4) * ‖x.val‖`. -/
+/-- A wrapper around {lean}`ℚ_[2]` equipped with the rescaled norm
+{lean}`fun x : ScaledQ2 => (3 / 4 : ℝ) * ‖x.val‖`. -/
 @[ext]
 structure ScaledQ2 where
-  /-- The underlying `2`-adic rational number. -/
+  /-- The underlying $`2`-adic rational number. -/
   val : ℚ_[2]
 
 instance : AddCommGroup ScaledQ2 where
@@ -174,19 +184,20 @@ instance : AddCommGroup ScaledQ2 where
   zsmul_succ' _ _ := ScaledQ2.ext (SubNegMonoid.zsmul_succ' _ _)
   zsmul_neg' _ _ := ScaledQ2.ext (SubNegMonoid.zsmul_neg' _ _)
 
-/-- The underlying value of `0 : ScaledQ2` is `0`. -/
+/-- The underlying value of {lean}`0 : ScaledQ2` is $`0`. -/
 @[simp]
 theorem ScaledQ2.val_zero : (0 : ScaledQ2).val = 0 := (rfl)
 
-/-- Addition on `ScaledQ2` acts on underlying values. -/
+/-- Addition on {name}`ScaledQ2` acts on underlying values. -/
 @[simp]
 theorem ScaledQ2.val_add (x y : ScaledQ2) : (x + y).val = x.val + y.val := (rfl)
 
-/-- Negation on `ScaledQ2` acts on underlying values. -/
+/-- Negation on {name}`ScaledQ2` acts on underlying values. -/
 @[simp]
 theorem ScaledQ2.val_neg (x : ScaledQ2) : (-x).val = -x.val := (rfl)
 
-/-- The rescaled `2`-adic additive group norm `x ↦ (3 / 4) * ‖x.val‖` on `ScaledQ2`. -/
+/-- The rescaled $`2`-adic additive group norm {lean}`fun x : ScaledQ2 => (3 / 4 : ℝ) * ‖x.val‖` on
+{name}`ScaledQ2`. -/
 def scaledQ2Norm : AddGroupNorm ScaledQ2 where
   toFun x := (3 / 4 : ℝ) * ‖x.val‖
   map_zero' := by simp
@@ -199,7 +210,7 @@ def scaledQ2Norm : AddGroupNorm ScaledQ2 where
 instance : NormedAddCommGroup ScaledQ2 :=
   scaledQ2Norm.toNormedAddCommGroup
 
-/-- The norm of `x : ScaledQ2` is `(3 / 4) * ‖x.val‖`. -/
+/-- The norm of {lean}`x : ScaledQ2` is {lean}`(3 / 4) * ‖x.val‖`. -/
 @[simp]
 theorem norm_scaledQ2 (x : ScaledQ2) : ‖x‖ = (3 / 4 : ℝ) * ‖x.val‖ := (rfl)
 
@@ -218,7 +229,7 @@ instance : Module ℚ_[2] ScaledQ2 where
   add_smul a b x := ScaledQ2.ext (add_mul a b x.val)
   zero_smul x := ScaledQ2.ext (zero_mul x.val)
 
-/-- Scalar multiplication on `ScaledQ2` multiplies the underlying value. -/
+/-- Scalar multiplication on {name}`ScaledQ2` multiplies the underlying value. -/
 @[simp]
 theorem ScaledQ2.val_smul (a : ℚ_[2]) (x : ScaledQ2) : (a • x).val = a * x.val := (rfl)
 

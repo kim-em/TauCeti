@@ -9,25 +9,27 @@ public import TauCeti.Probability.Kernel.Invariance
 public import TauCeti.Probability.MarkovChain.Examples.Cycle
 public import TauCeti.Probability.MarkovChain.Occupation.Ergodic
 
+set_option doc.verso true
+
 /-!
 # Examples: time averages of Markov chains on two states
 
 Worked cases of the ergodic theorem
-`ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw` for the
-indicator `f` of the state `0` of `Fin 2`, whose mean under the uniform law is `1/2`.
+{name}`ProbabilityTheory.Kernel.Invariant.ae_tendsto_inv_smul_sum_range_markovChainLaw` for the
+indicator $`f` of the state $`0` of {lean}`Fin 2`, whose mean under the uniform law is $`1/2`.
 
-* The chain that exchanges the two states, `cycleKernel 2`, is irreducible with the uniform law
-  invariant. From every initial law the time averages of `f` tend to `1/2` almost surely, although
-  the law at time `k`, started at `0`, is the point mass at `k mod 2` and does not converge: its
-  total variation distance to the uniform law is `1` at every time.
+* The chain that exchanges the two states, $`\operatorname{cycleKernel}(2)`, is irreducible with the
+  uniform law invariant. From every initial law the time averages of $`f` tend to $`1/2` almost
+  surely, although the law at time $`k`, started at $`0`, is the point mass at $`k \bmod 2` and does
+  not converge: its total variation distance to the uniform law is $`1` at every time.
 * The identity kernel is not irreducible, and every law is invariant for it, the uniform one
-  included. Started at `0`, the chain stays there, and the time averages of `f` tend to
-  `f 0 = 1`, not to the uniform mean `1/2`. So irreducibility cannot be dropped from the ergodic
+  included. Started at $`0`, the chain stays there, and the time averages of $`f` tend to
+  $`f(0) = 1`, not to the uniform mean $`1/2`. So irreducibility cannot be dropped from the ergodic
   theorem.
 
 ## References
 
-* D. A. Levin and Y. Peres, *Markov chains and mixing times*, second edition, American
+* D. A. Levin and Y. Peres, _Markov chains and mixing times_, second edition, American
   Mathematical Society, 2017, Theorem C.1.
 -/
 

@@ -7,19 +7,21 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.JointResidues
 
+set_option doc.verso true
+
 /-!
 # Examples of joint residue laws
 
-All examples use the uniform probability measure on `{1, …, N}` and the moduli `![2, 3]` or
-`![4, 9]`, indexed by `Fin 2`.
+All examples use the uniform probability measure on $`\{1, \ldots, N\}` and the moduli
+{lean}`![2, 3]` or {lean}`![4, 9]`, indexed by {lean}`Fin 2`.
 
-* For `N = 5` and moduli `2, 3` the residue pair `(0, 0)` has probability `0`, since no sample
-  point is divisible by `6`, while `(1, 1)` has probability `1 / 5`. The absolute errors against
-  `1 / 6` sum to `1 / 3`.
-* For `N = 6` and moduli `2, 3`, and for `N = 36` and moduli `4, 9`, the sample covers a complete
-  period and every residue pair is equally likely; the moduli need not be prime.
-* For `N = 2` and moduli `4, 9` the absolute errors sum to `17 / 9 = 2 (1 - 2 / 36)`.
-* For the empty family of moduli the single residue tuple has probability `1`.
+* For $`N = 5` and moduli $`2, 3` the residue pair $`(0, 0)` has probability $`0`, since no sample
+  point is divisible by $`6`, while $`(1, 1)` has probability $`1 / 5`. The absolute errors against
+  $`1 / 6` sum to $`1 / 3`.
+* For $`N = 6` and moduli $`2, 3`, and for $`N = 36` and moduli $`4, 9`, the sample covers a
+  complete period and every residue pair is equally likely; the moduli need not be prime.
+* For $`N = 2` and moduli $`4, 9` the absolute errors sum to $`17 / 9 = 2 (1 - 2 / 36)`.
+* For the empty family of moduli the single residue tuple has probability $`1`.
 -/
 
 public section
@@ -30,20 +32,20 @@ open scoped Function -- for the `on` notation in `Pairwise (Nat.Coprime on q)`
 
 namespace TauCeti.JointResiduesExamples
 
-/-- The moduli `2` and `3` are positive. -/
+/-- The moduli $`2` and $`3` are positive. -/
 local instance neZero_two_three (i : Fin 2) : NeZero (![2, 3] i) :=
   ⟨by fin_cases i <;> decide⟩
 
-/-- The moduli `4` and `9` are positive. -/
+/-- The moduli $`4` and $`9` are positive. -/
 local instance neZero_four_nine (i : Fin 2) : NeZero (![4, 9] i) :=
   ⟨by fin_cases i <;> decide⟩
 
-/-- The moduli `2` and `3` are coprime. -/
+/-- The moduli $`2` and $`3` are coprime. -/
 theorem pairwise_coprime_two_three : Pairwise (Nat.Coprime on ![2, 3]) := by
   intro i j hij
   fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | decide
 
-/-- The moduli `4` and `9` are coprime. -/
+/-- The moduli $`4` and $`9` are coprime. -/
 theorem pairwise_coprime_four_nine : Pairwise (Nat.Coprime on ![4, 9]) := by
   intro i j hij
   fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | decide

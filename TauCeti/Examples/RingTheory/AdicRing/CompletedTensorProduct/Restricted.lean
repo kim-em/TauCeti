@@ -7,13 +7,17 @@ module
 
 public import TauCeti.RingTheory.AdicRing.CompletedTensorProduct.Restricted
 
+set_option doc.verso true
+
 /-!
 # Checks for the base change of restricted power series
 
-These checks use only the public interface of
-`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv : A⟨X₁, …, Xₘ⟩ ⊗̂_A C ≃+* C⟨X₁, …, Xₘ⟩`.
-With no variables it sends `1 ⊗ c` to the constant series `c`; with one variable it sends the
-variable of `A⟨X⟩` to the variable of `C⟨X⟩`, and its inverse sends the variable back.
+These checks use only the public interface of the ring isomorphism
+{name}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv` from
+$`A\langle X_1, \ldots, X_m\rangle \mathbin{\hat{\otimes}}_A C` to
+$`C\langle X_1, \ldots, X_m\rangle`. With no variables it sends $`1 \otimes c` to the constant
+series $`c`; with one variable it sends the variable of $`A\langle X\rangle` to the variable of
+$`C\langle X\rangle`, and its inverse sends the variable back.
 -/
 
 public section

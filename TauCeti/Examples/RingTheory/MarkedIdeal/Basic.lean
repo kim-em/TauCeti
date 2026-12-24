@@ -9,19 +9,25 @@ public import TauCeti.Algebra.DualNumber.Order
 public import TauCeti.RingTheory.Ideal.Order.Topology
 public import TauCeti.RingTheory.MarkedIdeal.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of affine ideal order and marked ideals
 
-These examples exercise `Ideal.orderAt`, `TauCeti.MarkedIdeal`, rescaling, and marked sums:
+These examples exercise {name}`Ideal.orderAt`, {name}`TauCeti.MarkedIdeal`, rescaling, and marked
+sums:
 
-* the unit ideal has order `0` at every prime and empty positive-mark cosupport;
-* the zero ideal has order `⊤` at every prime and full positive-mark cosupport;
-* over the dual numbers `k[ε] / (ε²)` of a field `k`, the maximal ideal `𝔪` has order `1` whereas
-  `𝔪² = ⊥` has order `⊤`; hence `(𝔪, 2)` has empty cosupport while its rescaling `(𝔪², 4)` has
-  full nonempty cosupport, showing that these power and cosupport formulas can fail over arbitrary
-  local rings without `[NoZeroDivisors (maximalIdeal R).AssociatedGraded]` (in
-  `Ideal.localOrder_pow`) or `[IsRegularRing R]` (in `TauCeti.MarkedIdeal.cosupport_pow`);
-* summing `(⟨y²⟩, 2)` and `(⟨x³⟩, 2)` gives `(⟨y⁴, x⁶⟩, 4)`;
+* the unit ideal has order $`0` at every prime and empty positive-mark cosupport;
+* the zero ideal has order {lean}`(⊤ : ℕ∞)` at every prime and full positive-mark cosupport;
+* over the dual numbers $`k[\varepsilon] / (\varepsilon^2)` of a field $`k`, the maximal ideal
+  $`\mathfrak{m}` has order $`1` whereas $`\mathfrak{m}^2 = \bot` has order {lean}`(⊤ : ℕ∞)`; hence
+  $`(\mathfrak{m}, 2)` has empty cosupport while its rescaling $`(\mathfrak{m}^2, 4)` has full
+  nonempty cosupport, showing that these power and cosupport formulas can fail over arbitrary local
+  rings without a {name}`NoZeroDivisors` instance on the associated graded ring of
+  {name}`IsLocalRing.maximalIdeal` $`R` (in {name}`Ideal.localOrder_pow`) or an
+  {name}`IsRegularRing` instance on $`R` (in {name}`TauCeti.MarkedIdeal.cosupport_pow`);
+* summing $`(\langle y^2\rangle, 2)` and $`(\langle x^3\rangle, 2)` gives
+  $`(\langle y^4, x^6\rangle, 4)`;
 * a unit summand produces the unit ideal and empty cosupport;
 * two zero summands produce the zero ideal and full cosupport with the positive product mark.
 
@@ -54,7 +60,7 @@ example (p : PrimeSpectrum R) (d : ℕ) (hd : 0 < d) :
 
 end UnitZero
 
-/-! ### Non-regular counterexample: dual numbers `k[ε] / (ε²)` -/
+/-! ### Non-regular counterexample: dual numbers $`k[\varepsilon] / (\varepsilon^2)` -/
 
 namespace TauCeti.Examples.MarkedIdeal
 

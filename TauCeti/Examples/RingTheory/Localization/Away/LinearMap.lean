@@ -11,18 +11,21 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Localization.Away.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for recovering an isomorphism from its reduction and its localization
 
-A linear map is bijective when it is injective modulo `π` and bijective after inverting `π`, for
-`π` regular on its source and target. Each test is satisfied by the identity, and neither can be
-dropped:
+A linear map is bijective when it is injective modulo $`\pi` and bijective after inverting $`\pi`,
+for $`\pi` regular on its source and target. Each test is satisfied by the identity, and neither can
+be dropped:
 
-* multiplication by a nonunit `π` on `R` is bijective after inverting `π`, but is zero, and not
-  injective, modulo `π`;
-* the inclusion `R → R[1/π]` of flat `R`-modules, for a nonunit nonzerodivisor `π`, is bijective
-  after inverting `π` but is not surjective, and it is not injective modulo `π`. For `R = ℤ_ℓ`
-  this is the inclusion `ℤ_ℓ → ℚ_ℓ`.
+* multiplication by a nonunit $`\pi` on $`R` is bijective after inverting $`\pi`, but is zero, and
+  not injective, modulo $`\pi`;
+* the inclusion $`R \to R[1/\pi]` of flat $`R`-modules, for a nonunit nonzerodivisor $`\pi`, is
+  bijective after inverting $`\pi` but is not surjective, and it is not injective modulo $`\pi`. For
+  $`R = \mathbb{Z}_{\mathcal{l}}` this is the inclusion
+  $`\mathbb{Z}_{\mathcal{l}} \to \mathbb{Q}_{\mathcal{l}}`.
 -/
 
 public section
@@ -40,7 +43,7 @@ example (M : Type*) [AddCommGroup M] [Module R M] :
   simp only [LinearMap.lTensor_id, LinearMap.id_coe]
   exact ⟨injective_id, bijective_id⟩
 
-/-- For a nonunit `π`, the class of `1 ⊗ 1` in `R ⧸ (π) ⊗ R` is nonzero. -/
+/-- For a nonunit {lean}`π`, the class of $`1 \otimes 1` in $`R / (\pi) \otimes R` is nonzero. -/
 private theorem one_tmul_one_ne_zero (hπ : ¬ IsUnit π) :
     (1 : R ⧸ Ideal.span {π}) ⊗ₜ[R] (1 : R) ≠ 0 := fun h ↦ by
   have : Nontrivial (R ⧸ Ideal.span {π}) :=
@@ -48,20 +51,21 @@ private theorem one_tmul_one_ne_zero (hπ : ¬ IsUnit π) :
   exact (one_ne_zero : (1 : R ⧸ Ideal.span {π}) ≠ 0) <| by
     simpa using congr(TensorProduct.rid R (R ⧸ Ideal.span {π}) $h)
 
-/-- In `R ⧸ (π) ⊗ M`, the tensor `1 ⊗ π • x` vanishes. -/
+/-- In $`R / (\pi) \otimes M`, the tensor $`1 \otimes \pi \cdot x` vanishes. -/
 private theorem one_tmul_smul_eq_zero {M : Type*} [AddCommGroup M] [Module R M] (x : M) :
     (1 : R ⧸ Ideal.span {π}) ⊗ₜ[R] (π • x) = 0 := by
   rw [← smul_tmul]
   simp [Algebra.smul_def]
 
 include A in
-/-- Multiplication by `π` on `R` becomes bijective after inverting `π`. -/
+/-- Multiplication by {lean}`π` on {lean}`R` becomes bijective after inverting {lean}`π`. -/
 theorem bijective_lTensor_smul_id : Bijective ((π • LinearMap.id : R →ₗ[R] R).lTensor A) := by
   rw [LinearMap.lTensor_smul, LinearMap.lTensor_id, ← Module.algebraMap_end_eq_smul_id,
     ← Module.End.isUnit_iff]
   exact IsLocalizedModule.map_units (TensorProduct.mk R A R 1) ⟨π, Submonoid.mem_powers π⟩
 
-/-- For a nonunit `π`, multiplication by `π` on `R` is not injective modulo `π`. -/
+/-- For a nonunit {lean}`π`, multiplication by {lean}`π` on {lean}`R` is not injective modulo
+{lean}`π`. -/
 theorem not_injective_lTensor_quotient_smul_id (hπ : ¬ IsUnit π) :
     ¬ Injective ((π • LinearMap.id : R →ₗ[R] R).lTensor (R ⧸ Ideal.span {π})) := fun h ↦
   one_tmul_one_ne_zero hπ <| h <| by
@@ -79,7 +83,8 @@ section Inclusion
 variable (K : Type*) [CommRing K] [Algebra R K] [IsLocalization.Away π K]
 
 include A in
-/-- For a nonzerodivisor `π`, the inclusion `R → R[1/π]` becomes bijective after inverting `π`. -/
+/-- For a nonzerodivisor {lean}`π`, the inclusion $`R \to R[1/\pi]` becomes bijective after
+inverting {lean}`π`. -/
 theorem bijective_lTensor_linearMap (hπ : π ∈ nonZeroDivisors R) :
     Bijective ((Algebra.linearMap R K).lTensor A) := by
   have : Module.Flat R A := IsLocalization.flat A (Submonoid.powers π)
@@ -96,7 +101,7 @@ theorem bijective_lTensor_linearMap (hπ : π ∈ nonZeroDivisors R) :
   rw [smul_tmul]
   simp [← hk, Algebra.smul_def, mul_comm]
 
-/-- For a nonunit nonzerodivisor `π`, the inclusion `R → R[1/π]` is not surjective. -/
+/-- For a nonunit nonzerodivisor {lean}`π`, the inclusion $`R \to R[1/\pi]` is not surjective. -/
 theorem not_surjective_linearMap (hπ : π ∈ nonZeroDivisors R) (hπu : ¬ IsUnit π) :
     ¬ Surjective (Algebra.linearMap R K) := fun h ↦ hπu <| by
   obtain ⟨x, hx⟩ := h (IsLocalization.Away.invSelf π)
@@ -104,8 +109,8 @@ theorem not_surjective_linearMap (hπ : π ∈ nonZeroDivisors R) (hπu : ¬ IsU
   rw [Algebra.linearMap_apply] at hx
   rw [map_mul, hx, IsLocalization.Away.mul_invSelf, map_one]
 
-/-- For a nonunit `π`, the inclusion `R → R[1/π]` is not injective modulo `π`: the class of
-`1 ⊗ 1` is nonzero but maps to `1 ⊗ π • π⁻¹ = 0`. -/
+/-- For a nonunit {lean}`π`, the inclusion $`R \to R[1/\pi]` is not injective modulo {lean}`π`: the
+class of $`1 \otimes 1` is nonzero but maps to $`1 \otimes \pi \cdot \pi^{-1} = 0`. -/
 theorem not_injective_lTensor_quotient_linearMap (hπ : ¬ IsUnit π) :
     ¬ Injective ((Algebra.linearMap R K).lTensor (R ⧸ Ideal.span {π})) := fun h ↦
   one_tmul_one_ne_zero hπ <| h <| by

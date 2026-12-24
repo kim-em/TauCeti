@@ -9,19 +9,23 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Three
 public import TauCeti.NumberTheory.Cyclotomic.Completion
 public import TauCeti.NumberTheory.Padics.AdicCompletion
 
+set_option doc.verso true
+
 /-!
-# Checks for the completions of `ℚ(ζ₃)` at the places over `7`
+# Checks for the completions of $`\mathbb{Q}(\zeta_3)` at the places over $`7`
 
-Since `7 ≡ 1 mod 3`, the polynomial `X² + X + 1` has the two roots `2` and `4` in `𝔽₇`, and
-`F = ℚ(ζ₃) = complexField 3` has two places over `7`: the kernels of the ring homomorphisms
-`𝓞 F → 𝔽₇` sending `complexRoot 3` to `2` and to `4`. These checks show:
+Since $`7 \equiv 1 \pmod{3}`, the polynomial $`X^2 + X + 1` has the two roots $`2` and $`4` in
+$`\mathbb{F}_7`, and $`F = \mathbb{Q}(\zeta_3) = \operatorname{complexField}(3)` has two places over
+$`7`: the kernels of the ring homomorphisms $`\mathcal{O} F \to \mathbb{F}_7` sending
+$`\operatorname{complexRoot}(3)` to $`2` and to $`4`. These checks show:
 
-* at every place `v` over `7` the reduction of `complexRoot 3` is `2` or `4`, and the residue
-  field of `F_v` has `7` elements;
-* there are two distinct places over `7`, at which `complexRoot 3` reduces to `2` and to `4`
-  respectively, so a statement at one chosen place does not cover the other;
-* at every place `v` over `7` the local degree `[F_v : ℚ₇]` is `1`, the completion map from `ℚ₇`
-  to `F_v` is bijective, and `F_v ≅ ℚ₇` as topological `ℚ`-algebras.
+* at every place $`v` over $`7` the reduction of $`\operatorname{complexRoot}(3)` is $`2` or $`4`,
+  and the residue field of $`F_v` has $`7` elements;
+* there are two distinct places over $`7`, at which $`\operatorname{complexRoot}(3)` reduces to $`2`
+  and to $`4` respectively, so a statement at one chosen place does not cover the other;
+* at every place $`v` over $`7` the local degree $`[F_v : \mathbb{Q}_7]` is $`1`, the completion map
+  from $`\mathbb{Q}_7` to $`F_v` is bijective, and $`F_v \cong \mathbb{Q}_7` as topological
+  $`\mathbb{Q}`-algebras.
 -/
 
 public section
@@ -35,10 +39,11 @@ namespace TauCeti.Examples.CyclotomicCompletionSeven
 local notation "F" => complexField 3
 local notation "ζ" => complexField.zetaInteger 3
 
-/-- Seven is prime, so `ZMod 7` is the field `𝔽₇`. -/
+/-- Seven is prime, so {lean}`ZMod 7` is the field $`\mathbb{F}_7`. -/
 local instance instFactPrimeSeven : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
 
-/-- The ring homomorphism `𝓞 F → 𝔽₇` sending `complexRoot 3` to a root `a` of `X² + X + 1`. -/
+/-- The ring homomorphism $`\mathcal{O} F \to \mathbb{F}_7` sending {lean}`complexRoot 3` to a root
+{lean}`a` of $`X^2 + X + 1`. -/
 private noncomputable def toZModSeven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) : 𝓞 F →+* ZMod 7 :=
   ((complexField.isPrimitiveRoot_zeta 3).integralPowerBasis.lift a <| by
     rw [IsPrimitiveRoot.integralPowerBasis_gen, ← NumberField.RingOfIntegers.minpoly_coe,
@@ -46,19 +51,19 @@ private noncomputable def toZModSeven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) : �
         (by norm_num), cyclotomic_three]
     simpa [add_assoc] using ha).toRingHom
 
-/-- `toZModSeven a ha` sends `complexRoot 3` to `a`. -/
+/-- {lean}`toZModSeven a ha` sends {lean}`complexRoot 3` to {lean}`a`. -/
 private theorem toZModSeven_zetaInteger (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) :
     toZModSeven a ha ζ = a := by
   rw [toZModSeven, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
     complexField.zetaInteger_eq_toInteger, ← IsPrimitiveRoot.integralPowerBasis_gen,
     PowerBasis.lift_gen]
 
-/-- `toZModSeven a ha` sends `7` to `0`. -/
+/-- {lean}`toZModSeven a ha` sends $`7` to $`0`. -/
 private theorem toZModSeven_natCast_seven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) :
     toZModSeven a ha ((7 : ℕ) : 𝓞 F) = 0 := by
   rw [map_natCast, ZMod.natCast_self]
 
-/-- The place of `F` cut out by `toZModSeven a ha`. -/
+/-- The place of $`F` cut out by {lean}`toZModSeven a ha`. -/
 private noncomputable def placeSeven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) :
     HeightOneSpectrum (𝓞 F) where
   asIdeal := RingHom.ker (toZModSeven a ha)
@@ -68,29 +73,30 @@ private noncomputable def placeSeven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) :
     rw [h, Ideal.mem_bot] at h7
     exact absurd h7 (by exact_mod_cast (show (7 : ℕ) ≠ 0 by norm_num))
 
-/-- Membership in `placeSeven a ha` is vanishing under `toZModSeven a ha`. -/
+/-- Membership in {lean}`placeSeven a ha` is vanishing under {lean}`toZModSeven a ha`. -/
 private theorem mem_placeSeven_iff (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) {x : 𝓞 F} :
     x ∈ (placeSeven a ha).asIdeal ↔ toZModSeven a ha x = 0 :=
   RingHom.mem_ker
 
-/-- The place `placeSeven a ha` lies over `7`. -/
+/-- The place {lean}`placeSeven a ha` lies over $`7`. -/
 private theorem seven_mem_placeSeven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0) :
     ((7 : ℕ) : 𝓞 F) ∈ (placeSeven a ha).asIdeal :=
   (mem_placeSeven_iff a ha).2 (toZModSeven_natCast_seven a ha)
 
-/-- If `n : ℕ` reduces to `a` in `𝔽₇`, then `complexRoot 3 - n` lies in `placeSeven a ha`. -/
+/-- If $`n : \mathbb{N}` reduces to {lean}`a` in $`\mathbb{F}_7`, then {lean}`complexRoot 3 - n`
+lies in {lean}`placeSeven a ha`. -/
 private theorem zetaInteger_sub_natCast_mem_placeSeven (a : ZMod 7) (ha : a ^ 2 + a + 1 = 0)
     (n : ℕ) (hn : (n : ZMod 7) = a) : ζ - n ∈ (placeSeven a ha).asIdeal := by
   rw [mem_placeSeven_iff, map_sub, toZModSeven_zetaInteger, map_natCast, hn, sub_self]
 
-/-- At a place `v` of `F`, the reduction of `complexRoot 3` is the image of `n : ℕ` exactly when
-`complexRoot 3 - n` lies in `v`. -/
+/-- At a place {lean}`v` of $`F`, the reduction of {lean}`complexRoot 3` is the image of
+$`n : \mathbb{N}` exactly when {lean}`complexRoot 3 - n` lies in {lean}`v`. -/
 private theorem residue_zetaInteger_eq_natCast_iff (v : HeightOneSpectrum (𝓞 F)) (n : ℕ) :
     residue (v.adicCompletionIntegers F) (algebraMap (𝓞 F) (v.adicCompletionIntegers F) ζ) = n ↔
       ζ - n ∈ v.asIdeal := by
   rw [← v.residue_algebraMap_adicCompletionIntegers_eq_iff (K := F), map_natCast, map_natCast]
 
-/-- At each place over `7` the reduction of `complexRoot 3` is `2` or `4`. -/
+/-- At each place over $`7` the reduction of {lean}`complexRoot 3` is $`2` or $`4`. -/
 private theorem residue_zetaInteger_eq_two_or_four (v : HeightOneSpectrum (𝓞 F))
     (hv : ((7 : ℕ) : 𝓞 F) ∈ v.asIdeal) :
     residue (v.adicCompletionIntegers F) (algebraMap (𝓞 F) (v.adicCompletionIntegers F) ζ) = 2 ∨

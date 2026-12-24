@@ -7,13 +7,15 @@ module
 
 import TauCeti.ModelTheory.RelationalConfiguration.Sentence.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression example: every Boolean sequence is a truth sequence
 
-Over a language with countably many nullary relation symbols `R₀, R₁, …` and no other symbols,
-the truth sequence of the list of sentences `R₀, R₁, …` takes every value in Cantor space: for
-each `z : ℕ → Bool`, the structure on `ℕ` in which `Rₖ` holds exactly when `z k = true` has truth
-sequence `z`.
+Over a language with countably many nullary relation symbols $`R_0, R_1, \ldots` and no other
+symbols, the truth sequence of the list of sentences $`R_0, R_1, \ldots` takes every value in Cantor
+space: for each {lean}`∀ z : ℕ → Bool, True`, the structure on $`\mathbb{N}` in which $`R_k` holds
+exactly when $`z(k) = \mathrm{true}` has truth sequence $`z`.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration

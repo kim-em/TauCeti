@@ -8,16 +8,18 @@ module
 public import TauCeti.RepresentationTheory.Smooth.Invariants
 public import Mathlib.Topology.Instances.ZMod
 
+set_option doc.verso true
+
 /-!
 # Examples of invariants of smooth representations
 
-For the trivial representation every subgroup acts trivially, so `V^U = V`.
+For the trivial representation every subgroup acts trivially, so $`V^U = V`.
 
 Taking invariants is not right exact without invertibility of the order of the group. For the
-discrete group `G = ℤ/p` and `A = 𝔽_p`, the augmentation `𝔽_p[G] → 𝔽_p`, `[g] ↦ 1`, is an
-epimorphism of smooth representations, but its restriction to `G`-invariants is not surjective:
-a `G`-invariant of `𝔽_p[G]` has constant coefficients, so its augmentation is `p` times a
-coefficient, which is zero.
+discrete group $`G = \mathbb{Z}/p` and $`A = \mathbb{F}_p`, the augmentation
+$`\mathbb{F}_p[G] \to \mathbb{F}_p`, $`[g] \mapsto 1`, is an epimorphism of smooth representations,
+but its restriction to $`G`-invariants is not surjective: a $`G`-invariant of $`\mathbb{F}_p[G]` has
+constant coefficients, so its augmentation is $`p` times a coefficient, which is zero.
 -/
 
 public section
@@ -32,7 +34,7 @@ example {A G V : Type*} [CommRing A] [Group G] [AddCommGroup V] [Module A V] (U 
   ext v
   simp [mem_invariants]
 
-/-- **Invariants are not right exact.** For `G = ℤ/p` (discrete) and `A = 𝔽_p`, the augmentation
+/-- *Invariants are not right exact.* For `G = ℤ/p` (discrete) and `A = 𝔽_p`, the augmentation
 `𝔽_p[G] → 𝔽_p` is an epimorphism of smooth representations whose map on `G`-invariants is not
 surjective. -/
 example (p : ℕ) [Fact p.Prime] :

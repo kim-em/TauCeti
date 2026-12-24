@@ -9,17 +9,20 @@ public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 public import TauCeti.NumberTheory.Height.GeneralizedGlobalField.Extension
 
+set_option doc.verso true
+
 /-!
 # Tests of generalized global fields
 
-* Over `ℚ`, at `a = 2`, the archimedean factor of the product formula is `2` and the
-  nonarchimedean factor is `1 / 2`, with product `2 · 1/2 = 1`.
-* `ℚ(i)`, here any `4`-th cyclotomic extension of `ℚ`, has a single archimedean absolute
-  value, whose completion is `ℂ`, counted twice.
-* Extending the family of `ℚ` to a number field `K` gives total weight `[K : ℚ]`, as for the
-  number-field family of `K`.
-* Omitting the archimedean place of `ℚ` breaks the product formula at `2`: an admissible family
-  on `ℚ` whose nonarchimedean members are the finite places of `ℚ` has an archimedean member.
+* Over $`\mathbb{Q}`, at $`a = 2`, the archimedean factor of the product formula is $`2` and the
+  nonarchimedean factor is $`1 / 2`, with product $`2 \cdot 1/2 = 1`.
+* $`\mathbb{Q}(i)`, here any $`4`-th cyclotomic extension of $`\mathbb{Q}`, has a single archimedean
+  absolute value, whose completion is $`\mathbb{C}`, counted twice.
+* Extending the family of $`\mathbb{Q}` to a number field $`K` gives total weight
+  $`[K : \mathbb{Q}]`, as for the number-field family of $`K`.
+* Omitting the archimedean place of $`\mathbb{Q}` breaks the product formula at $`2`: an admissible
+  family on $`\mathbb{Q}` whose nonarchimedean members are the finite places of $`\mathbb{Q}` has an
+  archimedean member.
 -/
 
 public section
@@ -28,19 +31,20 @@ open Height AdmissibleAbsValues NumberField
 
 namespace TauCeti.Examples.GeneralizedGlobalField
 
-/-- Over `ℚ`, at `a = 2`, the archimedean factor of the product formula is `2`: `ℚ` has one
-archimedean absolute value, the real one, counted once. -/
+/-- Over $`\mathbb{Q}`, at $`a = 2`, the archimedean factor of the product formula is $`2`:
+$`\mathbb{Q}` has one archimedean absolute value, the real one, counted once. -/
 theorem prod_archAbsVal_rat_two : (archAbsVal.map (· (2 : ℚ))).prod = 2 := by
   rw [prod_archAbsVal_eq]
   exact (InfinitePlace.prod_eq_abs_norm (2 : ℚ)).trans (by simp [Algebra.norm_self])
 
-/-- Over `ℚ`, at `a = 2`, the nonarchimedean factor of the product formula is `1 / 2`. -/
+/-- Over $`\mathbb{Q}`, at $`a = 2`, the nonarchimedean factor of the product formula is $`1 / 2`.
+-/
 theorem finprod_nonarchAbsVal_rat_two :
     ∏ᶠ v : nonarchAbsVal, v.val (2 : ℚ) = 1 / 2 := by
   rw [prod_nonarchAbsVal_eq (· (2 : ℚ))]
   exact (FinitePlace.prod_eq_inv_abs_norm two_ne_zero).trans (by simp [Algebra.norm_self])
 
-/-- **Check.** Over `ℚ`, at `a = 2`, the product formula reads `2 · 1/2 = 1`. -/
+/-- *Check.* Over `ℚ`, at `a = 2`, the product formula reads `2 · 1/2 = 1`. -/
 example : (archAbsVal.map (· (2 : ℚ))).prod = 2 ∧
     ∏ᶠ v : nonarchAbsVal, v.val (2 : ℚ) = 1 / 2 ∧ (2 : ℝ) * (1 / 2) = 1 :=
   ⟨prod_archAbsVal_rat_two, finprod_nonarchAbsVal_rat_two, by norm_num⟩
@@ -49,8 +53,8 @@ section Gaussian
 
 variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- **Check.** `ℚ(i)`, a `4`-th cyclotomic extension of `ℚ`, has one archimedean absolute value,
-whose completion is `ℂ`, and it occurs twice in `archAbsVal`. -/
+/-- *Check.* $`\mathbb{Q}(i)`, a $`4`-th cyclotomic extension of $`\mathbb{Q}`, has one archimedean
+absolute value, whose completion is $`\mathbb{C}`, and it occurs twice in {name}`archAbsVal`. -/
 theorem exists_archAbsVal_eq_replicate_two_of_isCyclotomicExtension_four :
     ∃ v : AbsoluteValue K ℝ,
       archAbsVal = Multiset.replicate 2 v ∧ Nonempty (v.Completion ≃+* ℂ) := by
@@ -73,7 +77,7 @@ theorem exists_archAbsVal_eq_replicate_two_of_isCyclotomicExtension_four :
 
 end Gaussian
 
-/-- **Check.** Extending the family of `ℚ` to a number field `K` gives the same total weight
+/-- *Check.* Extending the family of `ℚ` to a number field `K` gives the same total weight
 `[K : ℚ]` as the number-field family of `K`: the local degrees above the real place of `ℚ` add up
 to `[K : ℚ]`. -/
 example (K : Type*) [Field K] [NumberField K] :
@@ -81,9 +85,9 @@ example (K : Type*) [Field K] [NumberField K] :
   rw [GeneralizedGlobalField.totalWeight_extendAbsValues, totalWeight_eq_finrank,
     totalWeight_eq_finrank, Module.finrank_self, mul_one]
 
-/-- **Check.** The archimedean place of `ℚ` cannot be omitted: an admissible family of absolute
-values on `ℚ` whose nonarchimedean members are the finite places of `ℚ` has an archimedean member,
-because at `2` the nonarchimedean factor alone is `1 / 2 ≠ 1`. -/
+/-- *Check.* The archimedean place of $`\mathbb{Q}` cannot be omitted: an admissible family of
+absolute values on $`\mathbb{Q}` whose nonarchimedean members are the finite places of $`\mathbb{Q}`
+has an archimedean member, because at $`2` the nonarchimedean factor alone is $`1 / 2 \ne 1`. -/
 theorem archAbsVal_ne_zero_of_nonarchAbsVal_eq_setOf_isFinitePlace (I : AdmissibleAbsValues ℚ)
     (hn : I.nonarchAbsVal = {v | IsFinitePlace v}) : I.archAbsVal ≠ 0 := by
   intro ha

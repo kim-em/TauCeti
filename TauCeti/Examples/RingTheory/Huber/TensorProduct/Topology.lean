@@ -7,12 +7,14 @@ module
 
 import TauCeti.RingTheory.Huber.TensorProduct.Topology
 
+set_option doc.verso true
+
 /-!
 # Examples of the tensor topology
 
-For discrete rings `A`, `B` and `C`, the tensor topology on `B ⊗[A] C` is discrete. The pairs of
-definition `(A, 0)`, `(B, 0)` and `(C, 0)` are compatible, so the ideal of definition `J` of the
-tensor product is zero and `{0}`, the image of `J`, is open.
+For discrete rings $`A`, $`B` and $`C`, the tensor topology on $`B \otimes_{A} C` is discrete. The
+pairs of definition $`(A, 0)`, $`(B, 0)` and $`(C, 0)` are compatible, so the ideal of definition
+$`J` of the tensor product is zero and $`\{0\}`, the image of $`J`, is open.
 -/
 
 open TensorProduct TauCeti.Huber

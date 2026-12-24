@@ -7,12 +7,15 @@ module
 
 import TauCeti.NumberTheory.ModularForms.Newforms.Hecke.Charpoly
 
+set_option doc.verso true
+
 /-!
 # Checks for the Hecke characteristic polynomials of newspaces
 
-* A zero-dimensional newspace `S_k(N, χ)ⁿᵉʷ` has no newforms, so the characteristic polynomial
-  `∏_f (X - aₙ(f))` of every `Tₙ` on it (`TauCeti.charpoly_heckeTCuspNewCharEnd`) is the empty
-  product `1`. This happens at level one and weight four, where `S₄(SL(2, ℤ)) = 0`.
+* A zero-dimensional newspace $`S_k(N, \chi)^{new}` has no newforms, so the characteristic
+  polynomial $`\prod_f (X - a_n(f))` of every $`T_n` on it
+  ({name}`TauCeti.charpoly_heckeTCuspNewCharEnd`) is the empty product $`1`. This happens at level
+  one and weight four, where $`S_4(\operatorname{SL}(2, \mathbb{Z})) = 0`.
 -/
 
 public section

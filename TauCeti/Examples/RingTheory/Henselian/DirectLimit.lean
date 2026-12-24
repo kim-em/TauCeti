@@ -7,6 +7,8 @@ module
 
 import TauCeti.RingTheory.Henselian.DirectLimit
 
+set_option doc.verso true
+
 /-!
 # Tests for Henselian pairs under directed colimits
 
@@ -18,7 +20,7 @@ open Ring.DirectLimit
 
 namespace TauCeti.Examples.HenselianDirectLimit
 
-/-- *henselian_colimit_constant*: the constant identity system of a Henselian pair has a
+/-- _henselian_colimit_constant_: the constant identity system of a Henselian pair has a
 Henselian colimit. -/
 example (R : Type*) [CommRing R] (I : Ideal R) [HenselianRing R I] :
     HenselianRing (Ring.DirectLimit (fun _ : ℕ ↦ R) fun _ _ _ ↦ RingHom.id R)
@@ -27,7 +29,7 @@ example (R : Type*) [CommRing R] (I : Ideal R) [HenselianRing R I] :
     ⟨fun _ _ ↦ rfl, fun _ _ _ _ _ _ ↦ rfl⟩
   henselianRing (I := fun _ ↦ I) fun _ _ _ ↦ le_refl I
 
-/-- *henselian_colimit_zero_ideal*: every directed colimit is Henselian along the colimit of the
+/-- _henselian_colimit_zero_ideal_: every directed colimit is Henselian along the colimit of the
 zero ideals. -/
 example {ι : Type*} [Preorder ι] [Nonempty ι] [IsDirectedOrder ι] (G : ι → Type*)
     [∀ i, CommRing (G i)] (f : ∀ i j, i ≤ j → G i →+* G j) [DirectedSystem G (f · · ·)] :
@@ -35,7 +37,7 @@ example {ι : Type*} [Preorder ι] [Nonempty ι] [IsDirectedOrder ι] (G : ι �
   have (i : ι) : HenselianRing (G i) ⊥ := ⟨bot_le, fun _ _ a₀ h _ ↦ ⟨a₀, by simpa using h, by simp⟩⟩
   henselianRing fun _ _ _ ↦ bot_le
 
-/-- *henselian_zero_ring*: in the zero ring the unit ideal equals the zero ideal, so the zero ring
+/-- _henselian_zero_ring_: in the zero ring the unit ideal equals the zero ideal, so the zero ring
 is Henselian along it, and so is the colimit of the constant system. -/
 example : HenselianRing (Ring.DirectLimit (fun _ : ℕ ↦ ZMod 1) fun _ _ _ ↦ RingHom.id (ZMod 1))
     (⨆ i, (⊤ : Ideal (ZMod 1)).map (of (fun _ : ℕ ↦ ZMod 1) (fun _ _ _ ↦ RingHom.id _) i)) :=

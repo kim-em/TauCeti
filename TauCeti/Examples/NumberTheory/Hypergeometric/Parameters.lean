@@ -9,16 +9,18 @@ public import TauCeti.NumberTheory.Hypergeometric.Parameters
 import Mathlib.Tactic.NormNum
 import TauCeti.Algebra.AddCircle
 
+set_option doc.verso true
+
 /-!
 # Examples of hypergeometric parameter pairs
 
-Concrete parameter pairs, with classes in `ℚ/ℤ` written through their representatives in
-`(0, 1]`:
+Concrete parameter pairs, with classes in $`\mathbb{Q}/\mathbb{Z}` written through their
+representatives in $`(0, 1]`:
 
-* `α = {1/2}`, `β = {1}` (the class of `0`) is a pair of degree `1`, and its `β` displays the
-  class of `0` as `1`, not `0`.
-* `α = {1/4, 3/4}`, `β = {1/2, 1}` has common denominator `4`, the lcm of the additive orders
-  `4, 4, 2, 1`. Both the shift by `1/2` and the negation map it to itself.
+* $`\alpha = \{1/2\}`, $`\beta = \{1\}` (the class of $`0`) is a pair of degree $`1`, and its
+  $`\beta` displays the class of $`0` as $`1`, not $`0`.
+* $`\alpha = \{1/4, 3/4\}`, $`\beta = \{1/2, 1\}` has common denominator $`4`, the lcm of the
+  additive orders $`4, 4, 2, 1`. Both the shift by $`1/2` and the negation map it to itself.
 -/
 
 public section
@@ -27,7 +29,7 @@ open TauCeti.Hypergeometric
 
 namespace TauCeti.Hypergeometric.Examples
 
-/-- The pair `α = {1/2}`, `β = {1}`. -/
+/-- The pair $`\alpha = \{1/2\}`, $`\beta = \{1\}`. -/
 noncomputable def half : Parameters where
   α := {((1 / 2 : ℚ) : AddCircle (1 : ℚ))}
   β := {((1 : ℚ) : AddCircle (1 : ℚ))}
@@ -46,7 +48,7 @@ example : half.degree = 1 := by
 example : half.β = {0} ∧ rep 0 = 1 ∧ rep0 0 = 0 :=
   ⟨by simp [half, AddCircle.coe_period], rep_zero, rep0_zero⟩
 
-/-- The pair `α = {1/4, 3/4}`, `β = {1/2, 1}`. -/
+/-- The pair $`\alpha = \{1/4, 3/4\}`, $`\beta = \{1/2, 1\}`. -/
 noncomputable def quarter : Parameters where
   α := {((1 / 4 : ℚ) : AddCircle (1 : ℚ)), ((3 / 4 : ℚ) : AddCircle (1 : ℚ))}
   β := {((1 / 2 : ℚ) : AddCircle (1 : ℚ)), ((1 : ℚ) : AddCircle (1 : ℚ))}
@@ -62,7 +64,7 @@ example : quarter.degree = 2 := by
   rw [← Parameters.card_α]
   rfl
 
-/-- The common denominator of `quarter` is `4`. -/
+/-- The common denominator of {name}`quarter` is $`4`. -/
 theorem denominator_quarter : quarter.denominator = 4 := by
   refine Nat.dvd_antisymm (quarter.denominator_dvd_iff.2 ?_) ?_
   · simp only [quarter, Multiset.insert_eq_cons, Multiset.cons_add, Multiset.singleton_add,

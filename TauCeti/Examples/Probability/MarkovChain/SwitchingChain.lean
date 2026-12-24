@@ -8,27 +8,34 @@ module
 public import TauCeti.Probability.MarkovChain.Examples.Cycle
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Examples: two copies of the switching chain
 
-The chain on `{0, 1} = Fin 2` that always switches is the finite cycle `cycleKernel 2`. These
-examples work out its independent product with itself, `cycleKernel 2 ∥ₖ cycleKernel 2`.
+The chain on $`\{0, 1\} = \operatorname{Fin}(2)` that always switches is the finite cycle
+$`\operatorname{cycleKernel}(2)`. These examples work out its independent product with itself,
+$`\operatorname{cycleKernel}(2) \parallel_k \operatorname{cycleKernel}(2)`.
 
-* Two independent copies started at `0` and at `1` have not met by time `m`, for every `m`, with
-  probability one. At every time their laws are at total variation distance `2`, so the coupling
-  bound `tvDist ((κ ^ m) ∘ₘ δ₀) ((κ ^ m) ∘ₘ δ₁) ≤ 2 · P(τ > m)` of
-  `ProbabilityTheory.Kernel.tvDist_pow_comp_le_parallelComp` is an equality `2 = 2 · 1`. Any two
-  realizations started at `0` and at `1`, independent or not, almost surely never meet.
+* Two independent copies started at $`0` and at $`1` have not met by time $`m`, for every $`m`, with
+  probability one. At every time their laws are at total variation distance $`2`, so the coupling
+  bound
+  $`\operatorname{tvDist}((\kappa ^ m) \circ_m \delta_0, (\kappa ^ m) \circ_m \delta_1) \le 2 \cdot P(\tau > m)`
+  of
+  {name (scope := "TauCeti.Probability.MarkovChain.Coupling.Basic")}`ProbabilityTheory.Kernel.tvDist_pow_comp_le_parallelComp`
+  is an equality $`2 = 2 \cdot 1`. Any two realizations started at $`0` and at $`1`, independent or
+  not, almost surely never meet.
 * Started from the product of the uniform invariant law with itself, the two copies start together
-  with probability `1/2` and otherwise never meet.
-* The switching chain is irreducible but has period `2`, and its product with itself is not
-  irreducible: `(0, 1)` and `(1, 0)` only reach each other, and never reach the diagonal. So the
-  aperiodicity hypothesis of `ProbabilityTheory.Kernel.IsAperiodic.isIrreducible_parallelComp`
+  with probability $`1/2` and otherwise never meet.
+* The switching chain is irreducible but has period $`2`, and its product with itself is not
+  irreducible: $`(0, 1)` and $`(1, 0)` only reach each other, and never reach the diagonal. So the
+  aperiodicity hypothesis of
+  {name (scope := "TauCeti.Probability.MarkovChain.Product.Basic")}`ProbabilityTheory.Kernel.IsAperiodic.isIrreducible_parallelComp`
   cannot be dropped.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.8.
 -/
 
 public section
@@ -43,7 +50,7 @@ namespace TauCeti.Examples.SwitchingChain
 example : cycleKernel 2 0 = Measure.dirac 1 ∧ cycleKernel 2 1 = Measure.dirac 0 := by
   simp
 
-/-! ### Two copies started at `0` and at `1` -/
+/-! ### Two copies started at $`0` and at $`1` -/
 
 -- Two independent copies started at `0` and at `1` have not met by time `m`, for every `m`.
 example (m : ℕ) :

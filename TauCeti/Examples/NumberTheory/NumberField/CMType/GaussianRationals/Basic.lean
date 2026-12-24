@@ -11,34 +11,53 @@ public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Basic
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 import TauCeti.NumberTheory.NumberField.CMType.Reflex.Norm.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# CM types, the reflex field and the reflex norm of `ℚ(i)`
+# CM types, the reflex field and the reflex norm of $`\mathbb{Q}(i)`
 
-This file checks the CM-type, reflex-field and reflex-norm API of `TauCeti.CMType` on `ℚ(i)`,
-modelled as the
-fourth cyclotomic field `CyclotomicField 4 ℚ` with its primitive fourth root of unity `ζ = i`.
+This file checks the CM-type, reflex-field and reflex-norm API of {name}`TauCeti.CMType` on
+$`\mathbb{Q}(i)`, modelled as the fourth cyclotomic field {lean}`CyclotomicField 4 ℚ` with its
+primitive fourth root of unity $`\zeta = i`.
 
-The embeddings of `ℚ(i)` are `i ↦ I` and `i ↦ -I`
-(`TauCeti.GaussianRationalsCMType.eq_or_eq_star`); each singleton is a CM type
-(`exists_coe_eq_singleton`, through `TauCeti.CMType.ofPair`), and every CM type has one element
-(`natCard_eq_one`). Since `ℚ(i)` has an embedding, no CM type of `ℚ(i)` is the full embedding set
-or empty (`TauCeti.CMType.coe_ne_univ`, `TauCeti.CMType.coe_ne_empty`): a condition asking only for
-at least one embedding from each conjugate pair would accept the full set. For `Φ = {i ↦ I}` the
-type trace of `i` is `I` (`typeTrace_Φ_ζ`), so the reflex field is `ℚ(I) ⊆ ℂ` (`reflexField_Φ`)
-and is not `ℚ` (`reflexField_Φ_ne_bot`), while the full trace of `i` vanishes (`trace_ζ`), unlike
-its type trace.
+The embeddings of $`\mathbb{Q}(i)` are $`i \mapsto I` and $`i \mapsto -I`
+({forward}`TauCeti.GaussianRationalsCMType.eq_or_eq_star`); each singleton is a CM type
+({forward (full := TauCeti.GaussianRationalsCMType.exists_coe_eq_singleton)}`exists_coe_eq_singleton`,
+through {name}`TauCeti.CMType.ofPair`), and every CM type has one element
+({forward (full := TauCeti.GaussianRationalsCMType.natCard_eq_one)}`natCard_eq_one`). Since
+$`\mathbb{Q}(i)` has an embedding, no CM type of $`\mathbb{Q}(i)` is the full embedding set or empty
+({name}`TauCeti.CMType.coe_ne_univ`, {name}`TauCeti.CMType.coe_ne_empty`): a condition asking only
+for at least one embedding from each conjugate pair would accept the full set. For
+$`\Phi = \{i \mapsto I\}` the type trace of $`i` is $`I`
+({forward (full := TauCeti.GaussianRationalsCMType.typeTrace_Φ_ζ)}`typeTrace_Φ_ζ`), so the reflex
+field is $`\mathbb{Q}(I) \subseteq \mathbb{C}`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexField_Φ)}`reflexField_Φ`) and is not
+$`\mathbb{Q}`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexField_Φ_ne_bot)}`reflexField_Φ_ne_bot`),
+while the full trace of $`i` vanishes
+({forward (full := TauCeti.GaussianRationalsCMType.trace_ζ)}`trace_ζ`), unlike its type trace.
 
-The reflex norm `N_Φ : ℚ(I) → K`, defined on the reflex field `ℚ(I)` of `reflexField_Φ`, inverts
-the selected embedding: `N_Φ(φ c) = c` (`reflexNorm_Φ`), so `N_Φ(2 + I) = 2 + i`
-(`reflexNorm_Φ_two_add_I`). For the complementary type `ιΦ = {i ↦ -I}`,
-`N_{ιΦ}(2 + I) = 2 - i` (`reflexNorm_star_Φ_two_add_I`), the conjugate of `N_Φ(2 + I)`; in
-particular `N_{ιΦ}(2 + I) ≠ 2 + i` (`reflexNorm_star_Φ_two_add_I_ne`).
+The reflex norm $`N_{\Phi} : \mathbb{Q}(I) \to K`, defined on the reflex field $`\mathbb{Q}(I)` of
+{forward (full := TauCeti.GaussianRationalsCMType.reflexField_Φ)}`reflexField_Φ`, inverts the
+selected embedding: $`N_{\Phi}(\varphi c) = c`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexNorm_Φ)}`reflexNorm_Φ`), so
+$`N_{\Phi}(2 + I) = 2 + i`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexNorm_Φ_two_add_I)}`reflexNorm_Φ_two_add_I`).
+For the complementary type $`\iota\Phi = \{i \mapsto -I\}`, $`N_{\iota\Phi}(2 + I) = 2 - i`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexNorm_star_Φ_two_add_I)}`reflexNorm_star_Φ_two_add_I`),
+the conjugate of $`N_{\Phi}(2 + I)`; in particular $`N_{\iota\Phi}(2 + I) \ne 2 + i`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexNorm_star_Φ_two_add_I_ne)}`reflexNorm_star_Φ_two_add_I_ne`).
 
-`ℚ(i)` is a CM field (`isCMField_K`), and Milne's identity `N_Φ(a) · ι(N_Φ(a)) = Nm(a)`
-(`TauCeti.CMType.reflexNorm_mul_complexConj_reflexNorm`) reads `(2 + i)(2 - i) = 5` at
-`a = 2 + I` (`reflexNorm_Φ_mul_complexConj_two_add_I`), so the norm of `2 + I` from the reflex
-field `ℚ(I)` to `ℚ` is `5` (`norm_two_add_I`).
+$`\mathbb{Q}(i)` is a CM field
+({forward (full := TauCeti.GaussianRationalsCMType.isCMField_K)}`isCMField_K`), and Milne's identity
+$`N_{\Phi}(a) \cdot \iota(N_{\Phi}(a)) = \operatorname{Nm}(a)`
+({name}`TauCeti.CMType.reflexNorm_mul_complexConj_reflexNorm`) reads $`(2 + i)(2 - i) = 5` at
+$`a = 2 + I`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexNorm_Φ_mul_complexConj_two_add_I)}`reflexNorm_Φ_mul_complexConj_two_add_I`),
+so the norm of $`2 + I` from the reflex field $`\mathbb{Q}(I)` to $`\mathbb{Q}` is $`5`
+({forward (full := TauCeti.GaussianRationalsCMType.norm_two_add_I)}`norm_two_add_I`).
 -/
 
 public section
@@ -47,25 +66,26 @@ open NumberField Polynomial IntermediateField
 
 namespace TauCeti.GaussianRationalsCMType
 
-/-- `ℚ(i)`, as the fourth cyclotomic field. -/
+/-- $`\mathbb{Q}(i)`, as the fourth cyclotomic field. -/
 abbrev K : Type := CyclotomicField 4 ℚ
 
 local instance instIsCyclotomicExtensionK : IsCyclotomicExtension {4} ℚ K :=
   have : NeZero ((4 : ℕ) : ℚ) := ⟨by norm_num⟩
   CyclotomicField.isCyclotomicExtension 4 ℚ
 
-/-- The primitive fourth root of unity `i` of `ℚ(i)`. -/
+/-- The primitive fourth root of unity $`i` of $`\mathbb{Q}(i)`. -/
 noncomputable abbrev ζ : K := IsCyclotomicExtension.zeta 4 ℚ K
 
 theorem isPrimitiveRoot_ζ : IsPrimitiveRoot ζ 4 := IsCyclotomicExtension.zeta_spec 4 ℚ K
 
-/-- The embedding `ℚ(i) → ℂ` sending `i` to `I`, as a `ℚ`-algebra map. -/
+/-- The embedding $`\mathbb{Q}(i) \to \mathbb{C}` sending $`i` to $`I`, as a $`\mathbb{Q}`-algebra
+map. -/
 noncomputable def φₐ : K →ₐ[ℚ] ℂ :=
   (isPrimitiveRoot_ζ.embeddingsEquivPrimitiveRoots ℂ
     (cyclotomic.irreducible_rat (by norm_num))).symm
     ⟨Complex.I, (mem_primitiveRoots (by norm_num)).2 Complex.isPrimitiveRoot_I⟩
 
-/-- The embedding `ℚ(i) → ℂ` sending `i` to `I`. -/
+/-- The embedding $`\mathbb{Q}(i) \to \mathbb{C}` sending $`i` to $`I`. -/
 noncomputable def φ : K →+* ℂ := φₐ.toRingHom
 
 theorem φₐ_ζ : φₐ ζ = Complex.I := by
@@ -89,7 +109,7 @@ theorem star_φ_ne_self : star φ ≠ φ := fun h ↦ by
 theorem card_ringHom : Fintype.card (K →+* ℂ) = 2 := by
   rw [Embeddings.card, finrank_eq_two_of_isCyclotomicExtension_four]
 
-/-- The embeddings of `ℚ(i)` are `i ↦ I` and `i ↦ -I`. -/
+/-- The embeddings of $`\mathbb{Q}(i)` are $`i \mapsto I` and $`i \mapsto -I`. -/
 theorem eq_or_eq_star (ψ : K →+* ℂ) : ψ = φ ∨ ψ = star φ := by
   classical
   by_contra h
@@ -100,7 +120,7 @@ theorem eq_or_eq_star (ψ : K →+* ℂ) : ψ = φ ∨ ψ = star φ := by
   have := card_ringHom
   omega
 
-/-- The CM type `{i ↦ I}` of `ℚ(i)`. -/
+/-- The CM type $`\{i \mapsto I\}` of $`\mathbb{Q}(i)`. -/
 noncomputable def Φ : CMType K := CMType.ofPair φ star_φ_ne_self eq_or_eq_star
 
 @[simp]
@@ -110,46 +130,46 @@ theorem coe_Φ : (Φ : Set (K →+* ℂ)) = {φ} :=
 theorem coe_star_Φ : ((star Φ : CMType K) : Set (K →+* ℂ)) = {star φ} := by
   rw [CMType.coe_star_eq_image, coe_Φ, Set.image_singleton]
 
-/-- The only embedding in `Φ` is `φ : i ↦ I`. -/
+/-- The only embedding in {name}`Φ` is $`\varphi : i \mapsto I`. -/
 theorem mem_Φ_iff {ψ : K →+* ℂ} : ψ ∈ Φ ↔ ψ = φ := by
   rw [← SetLike.mem_coe, coe_Φ, Set.mem_singleton_iff]
 
-/-- The only embedding in `star Φ` is `star φ : i ↦ -I`. -/
+/-- The only embedding in {lean}`star Φ` is {lean}`star φ`, which sends $`i \mapsto -I`. -/
 theorem mem_star_Φ_iff {ψ : K →+* ℂ} : ψ ∈ star Φ ↔ ψ = star φ := by
   rw [← SetLike.mem_coe, coe_star_Φ, Set.mem_singleton_iff]
 
-/-- **Each singleton of an embedding of `ℚ(i)` is a CM type.** -/
+/-- *Each singleton of an embedding of $`\mathbb{Q}(i)` is a CM type.* -/
 theorem exists_coe_eq_singleton (ψ : K →+* ℂ) : ∃ Ψ : CMType K, (Ψ : Set (K →+* ℂ)) = {ψ} := by
   rcases eq_or_eq_star ψ with rfl | rfl
   · exact ⟨Φ, coe_Φ⟩
   · exact ⟨star Φ, coe_star_Φ⟩
 
-/-- **Every CM type of `ℚ(i)` has one embedding.** -/
+/-- *Every CM type of $`\mathbb{Q}(i)` has one embedding.* -/
 theorem natCard_eq_one (Ψ : CMType K) : Nat.card Ψ = 1 := by
   have h := Ψ.two_mul_card_eq_finrank
   rw [finrank_eq_two_of_isCyclotomicExtension_four] at h
   omega
 
-/-! `ℚ(i)` has a complex embedding, so its CM types are neither the full embedding set
-(`TauCeti.CMType.coe_ne_univ`) nor empty (`TauCeti.CMType.coe_ne_empty`). -/
+/-! $`\mathbb{Q}(i)` has a complex embedding, so its CM types are neither the full embedding set
+({name}`TauCeti.CMType.coe_ne_univ`) nor empty ({name}`TauCeti.CMType.coe_ne_empty`). -/
 
 example (Ψ : CMType K) : (Ψ : Set (K →+* ℂ)) ≠ Set.univ := Ψ.coe_ne_univ
 
 example (Ψ : CMType K) : (Ψ : Set (K →+* ℂ)) ≠ ∅ := Ψ.coe_ne_empty
 
-/-- **The type trace of `{i ↦ I}` at `i` is `I`.** -/
+/-- *The type trace of $`\{i \mapsto I\}` at $`i` is $`I`.* -/
 @[simp]
 theorem typeTrace_Φ_ζ : Φ.typeTrace ζ = Complex.I := by
   rw [CMType.typeTrace_eq_of_coe_eq_singleton coe_Φ, φ_ζ]
 
-/-- The full trace of `i` vanishes, whereas its type trace for `{i ↦ I}` is `I`
-(`typeTrace_Φ_ζ`). -/
+/-- The full trace of $`i` vanishes, whereas its type trace for $`\{i \mapsto I\}` is $`I`
+({name}`typeTrace_Φ_ζ`). -/
 theorem trace_ζ : Algebra.trace ℚ K ζ = 0 := by
   have h := Φ.typeTrace_add_typeTrace_star_eq_trace ζ
   rw [CMType.typeTrace_star, typeTrace_Φ_ζ, Complex.conj_I, add_neg_cancel] at h
   exact (algebraMap ℚ ℂ).injective (by rw [← h, map_zero])
 
-/-- **The reflex field of `{i ↦ I}` is `ℚ(I) ⊆ ℂ`.** -/
+/-- *The reflex field of $`\{i \mapsto I\}` is $`\mathbb{Q}(I) \subseteq \mathbb{C}`.* -/
 theorem reflexField_Φ : Φ.reflexField = ℚ⟮Complex.I⟯ := by
   refine le_antisymm (CMType.reflexField_le_iff.2 fun a ↦ ?_)
     (adjoin_simple_le_iff.2 (typeTrace_Φ_ζ ▸ Φ.typeTrace_mem_reflexField ζ))
@@ -161,7 +181,7 @@ theorem reflexField_Φ : Φ.reflexField = ℚ⟮Complex.I⟯ := by
   rw [AlgHom.map_adjoin, Set.image_singleton, φₐ_ζ] at hφa
   exact algebra_adjoin_le_adjoin ℚ _ hφa
 
-/-- The reflex field of `{i ↦ I}` is not `ℚ`. -/
+/-- The reflex field of $`\{i \mapsto I\}` is not $`\mathbb{Q}`. -/
 theorem reflexField_Φ_ne_bot : Φ.reflexField ≠ ⊥ := by
   intro h
   have hI := typeTrace_Φ_ζ ▸ Φ.typeTrace_mem_reflexField ζ
@@ -179,22 +199,22 @@ theorem star_φ_two_sub_ζ : star φ (2 - ζ) = 2 + Complex.I := by
 -- `ℚ(i)` is formally unramified over `ℚ`, so its reflex norms are defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **`N_Φ` inverts the selected embedding** `φ : i ↦ I`. -/
+/-- *$`N_{\Phi}` inverts the selected embedding* $`\varphi : i \mapsto I`. -/
 theorem reflexNorm_Φ {a : Φ.reflexField} {c : K} (ha : (a : ℂ) = φ c) :
     Φ.reflexNorm le_rfl a = c :=
   CMType.reflexNorm_apply_of_coe_eq_singleton coe_Φ ha
 
-/-- **The Check `N_Φ(2 + I) = 2 + i`.** -/
+/-- *The Check $`N_{\Phi}(2 + I) = 2 + i`.* -/
 theorem reflexNorm_Φ_two_add_I (h : 2 + Complex.I ∈ Φ.reflexField) :
     Φ.reflexNorm le_rfl ⟨2 + Complex.I, h⟩ = 2 + ζ :=
   reflexNorm_Φ φ_two_add_ζ.symm
 
-/-- **The Check `N_{ιΦ}(2 + I) = 2 - i`.** -/
+/-- *The Check $`N_{\iota\Phi}(2 + I) = 2 - i`.* -/
 theorem reflexNorm_star_Φ_two_add_I (h : 2 + Complex.I ∈ (star Φ).reflexField) :
     (star Φ).reflexNorm le_rfl ⟨2 + Complex.I, h⟩ = 2 - ζ :=
   CMType.reflexNorm_apply_of_coe_eq_singleton coe_star_Φ star_φ_two_sub_ζ.symm
 
-/-- **The Check `N_{ιΦ}(2 + I) ≠ 2 + i`.** -/
+/-- *The Check $`N_{\iota\Phi}(2 + I) \ne 2 + i`.* -/
 theorem reflexNorm_star_Φ_two_add_I_ne (h : 2 + Complex.I ∈ (star Φ).reflexField) :
     (star Φ).reflexNorm le_rfl ⟨2 + Complex.I, h⟩ ≠ 2 + ζ := by
   rw [reflexNorm_star_Φ_two_add_I]
@@ -205,7 +225,7 @@ theorem reflexNorm_star_Φ_two_add_I_ne (h : 2 + Complex.I ∈ (star Φ).reflexF
     linear_combination -this / 2
   simp at this
 
-/-- `ℚ(i)` is a CM field. -/
+/-- $`\mathbb{Q}(i)` is a CM field. -/
 theorem isCMField_K : IsCMField K :=
   IsCyclotomicExtension.Rat.isCMField K (S := {4}) ⟨4, rfl, by norm_num⟩
 
@@ -215,7 +235,7 @@ theorem complexConj_two_add_ζ : IsCMField.complexConj K (2 + ζ) = 2 - ζ := by
   apply φ.injective
   simp [map_ofNat, φ_ζ, sub_eq_add_neg]
 
-/-- **The Check `N_Φ(2 + I) · ι(N_Φ(2 + I)) = (2 + i)(2 - i) = 5`.** -/
+/-- *The Check $`N_{\Phi}(2 + I) \cdot \iota(N_{\Phi}(2 + I)) = (2 + i)(2 - i) = 5`.* -/
 theorem reflexNorm_Φ_mul_complexConj_two_add_I (h : 2 + Complex.I ∈ Φ.reflexField) :
     Φ.reflexNorm le_rfl ⟨2 + Complex.I, h⟩ *
       IsCMField.complexConj K (Φ.reflexNorm le_rfl ⟨2 + Complex.I, h⟩) = 5 := by
@@ -223,8 +243,8 @@ theorem reflexNorm_Φ_mul_complexConj_two_add_I (h : 2 + Complex.I ∈ Φ.reflex
   rw [reflexNorm_Φ_two_add_I, complexConj_two_add_ζ]
   linear_combination -hζ
 
-/-- **The Check `Nm_{ℚ(I)/ℚ}(2 + I) = 5`**, from Milne's identity
-`N_Φ(a) · ι(N_Φ(a)) = Nm(a)`. -/
+/-- *The Check $`\operatorname{Nm}_{\mathbb{Q}(I)/\mathbb{Q}}(2 + I) = 5`*, from Milne's identity
+$`N_{\Phi}(a) \cdot \iota(N_{\Phi}(a)) = \operatorname{Nm}(a)`. -/
 theorem norm_two_add_I (h : 2 + Complex.I ∈ Φ.reflexField) :
     Algebra.norm ℚ (⟨2 + Complex.I, h⟩ : Φ.reflexField) = 5 := by
   apply (algebraMap ℚ K).injective

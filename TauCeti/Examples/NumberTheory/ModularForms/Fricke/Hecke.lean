@@ -11,18 +11,20 @@ public import Mathlib.NumberTheory.MulChar.Lemmas
 import TauCeti.NumberTheory.DirichletCharacter.Basic
 import TauCeti.NumberTheory.DirichletCharacter.Conductor
 
+set_option doc.verso true
+
 /-!
 # Checks for the Fricke–Hecke commutation law
 
-Let `χ` be the quartic Dirichlet character modulo `5` with `χ(2) = i`. The weight-three
-Eisenstein series `E₃^{1,χ}`, of nebentypus `χ`, and `E₃^{χ⁻¹,1}`, of nebentypus `χ⁻¹`, are
-eigenforms of `T₂` with eigenvalues `1 + 4i` and `4 - i`
-(`TauCeti.EisensteinSeries.heckeTNat_normalizedCharEisensteinSeriesMF`).
+Let $`\chi` be the quartic Dirichlet character modulo $`5` with $`\chi(2) = i`. The weight-three
+Eisenstein series $`E_3^{1,\chi}`, of nebentypus $`\chi`, and $`E_3^{\chi^{-1},1}`, of nebentypus
+$`\chi^{-1}`, are eigenforms of $`T_2` with eigenvalues $`1 + 4i` and $`4 - i`
+({name}`TauCeti.EisensteinSeries.heckeTNat_normalizedCharEisensteinSeriesMF`).
 
-Moving `T₂` past the normalized Fricke operator introduces the scalar `χ(2) = i`
-(`TauCeti.normalizedFrickeOperator_heckeTNat_of_mem_modFormCharSpace`), so the Fricke image of
-`E₃^{1,χ}` has the eigenvalue `i⁻¹ (1 + 4i) = 4 - i` of `E₃^{χ⁻¹,1}`. As `4 - i ≠ 1 + 4i`, the
-law fails without the scalar.
+Moving $`T_2` past the normalized Fricke operator introduces the scalar $`\chi(2) = i`
+({name}`TauCeti.normalizedFrickeOperator_heckeTNat_of_mem_modFormCharSpace`), so the Fricke image of
+$`E_3^{1,\chi}` has the eigenvalue $`i^{-1} (1 + 4i) = 4 - i` of $`E_3^{\chi^{-1},1}`. As
+$`4 - i \ne 1 + 4i`, the law fails without the scalar.
 -/
 
 public section
@@ -33,14 +35,14 @@ open scoped MatrixGroups
 
 namespace TauCeti.Examples.FrickeHecke
 
-/-- The residue `2`, a generator of `(ZMod 5)ˣ`. -/
+/-- The residue $`2`, a generator of {lean}`(ZMod 5)ˣ`. -/
 abbrev two : (ZMod 5)ˣ := ZMod.unitOfCoprime 2 (by norm_num)
 
-/-- The value of `two` in `ZMod 5`. -/
+/-- The value of {name}`two` in {lean}`ZMod 5`. -/
 theorem coe_two : ((two : (ZMod 5)ˣ) : ZMod 5) = 2 :=
   ZMod.coe_unitOfCoprime 2 _
 
-/-- `2` has order `4` modulo `5`. -/
+/-- $`2` has order $`4` modulo $`5`. -/
 theorem orderOf_two : orderOf two = 4 := by
   rw [orderOf_eq_iff (by norm_num)]
   refine ⟨Units.ext ?_, fun m hm h0 ↦ ?_⟩
@@ -49,7 +51,7 @@ theorem orderOf_two : orderOf two = 4 := by
   · rw [Ne, Units.ext_iff, Units.val_pow_eq_pow_val, coe_two]
     interval_cases m <;> decide
 
-/-- `2` generates `(ZMod 5)ˣ`. -/
+/-- $`2` generates {lean}`(ZMod 5)ˣ`. -/
 theorem mem_zpowers_two (x : (ZMod 5)ˣ) : x ∈ Subgroup.zpowers two := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
   have htop : Subgroup.zpowers two = ⊤ := Subgroup.eq_top_of_card_eq _ (by
@@ -57,41 +59,41 @@ theorem mem_zpowers_two (x : (ZMod 5)ˣ) : x ∈ Subgroup.zpowers two := by
   rw [htop]
   exact Subgroup.mem_top x
 
-/-- `i` is a fourth root of unity, `4` being the order of `(ZMod 5)ˣ`. -/
+/-- $`i` is a fourth root of unity, $`4` being the order of {lean}`(ZMod 5)ˣ`. -/
 theorem I_mem_rootsOfUnity :
     Units.mk0 I I_ne_zero ∈ rootsOfUnity (Fintype.card (ZMod 5)ˣ) ℂ := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
   rw [ZMod.card_units, _root_.mem_rootsOfUnity, Units.ext_iff]
   simp [I_pow_four]
 
-/-- The quartic character modulo `5` sending `2` to `i`. -/
+/-- The quartic character modulo $`5` sending $`2` to $`i`. -/
 noncomputable def quarticChar : DirichletCharacter ℂ 5 :=
   MulChar.ofRootOfUnity I_mem_rootsOfUnity mem_zpowers_two
 
-/-- `χ(2) = i`. -/
+/-- $`\chi(2) = i`. -/
 theorem quarticChar_two : quarticChar 2 = I := by
   rw [← coe_two]
   exact MulChar.ofRootOfUnity_spec I_mem_rootsOfUnity mem_zpowers_two
 
-/-- The quartic character is primitive: its level `5` is prime and `χ ≠ 1`, since
-`χ(2) = i ≠ 1`. -/
+/-- The quartic character is primitive: its level $`5` is prime and $`\chi \ne 1`, since
+$`\chi(2) = i \ne 1`. -/
 theorem isPrimitive_quarticChar : quarticChar.IsPrimitive := by
   refine isPrimitive_of_ne_one_of_prime Nat.prime_five fun h ↦ ?_
   have h2 := quarticChar_two
   rw [h, ← coe_two, MulChar.one_apply (Units.isUnit two)] at h2
   simpa using congrArg Complex.im h2
 
-/-- The normalized Eisenstein series `E₃^{1,χ}`, of nebentypus `χ`. -/
+/-- The normalized Eisenstein series $`E_3^{1,\chi}`, of nebentypus $`\chi`. -/
 noncomputable abbrev eisensteinOneQuartic : ModularForm ((Gamma1 5).map (mapGL ℝ)) 3 :=
   normalizedCharEisensteinSeriesMF (N := 5) (k := 3) (1 : DirichletCharacter ℂ 1) quarticChar
     (by norm_num) (by norm_num)
 
-/-- The normalized Eisenstein series `E₃^{χ⁻¹,1}`, of nebentypus `χ⁻¹`. -/
+/-- The normalized Eisenstein series $`E_3^{\chi^{-1},1}`, of nebentypus $`\chi^{-1}`. -/
 noncomputable abbrev eisensteinQuarticInvOne : ModularForm ((Gamma1 5).map (mapGL ℝ)) 3 :=
   normalizedCharEisensteinSeriesMF (N := 5) (k := 3) quarticChar⁻¹ (1 : DirichletCharacter ℂ 1)
     (by norm_num) (by norm_num)
 
-/-- `T₂ E₃^{1,χ} = (1 + 4i) E₃^{1,χ}`. -/
+/-- $`T_2 E_3^{1,\chi} = (1 + 4i) E_3^{1,\chi}`. -/
 theorem heckeTNat_two_eisensteinOneQuartic :
     heckeTNat 3 2 eisensteinOneQuartic = (1 + 4 * I) • eisensteinOneQuartic := by
   refine (heckeTNat_normalizedCharEisensteinSeriesMF _ _ _ _ isPrimitive_quarticChar
@@ -101,7 +103,7 @@ theorem heckeTNat_two_eisensteinOneQuartic :
   norm_num
   ring
 
-/-- `T₂ E₃^{χ⁻¹,1} = (4 - i) E₃^{χ⁻¹,1}`. -/
+/-- $`T_2 E_3^{\chi^{-1},1} = (4 - i) E_3^{\chi^{-1},1}`. -/
 theorem heckeTNat_two_eisensteinQuarticInvOne :
     heckeTNat 3 2 eisensteinQuarticInvOne = (4 - I) • eisensteinQuarticInvOne := by
   refine (heckeTNat_normalizedCharEisensteinSeriesMF _ _ _ _ isPrimitive_one_level_one
@@ -112,8 +114,9 @@ theorem heckeTNat_two_eisensteinQuarticInvOne :
   norm_num
   ring
 
-/-- The Fricke image of `E₃^{1,χ}` has the `T₂` eigenvalue `i⁻¹ (1 + 4i) = 4 - i` of
-`E₃^{χ⁻¹,1}`: the commutation law moves `T₂` past Fricke with the scalar `χ(2) = i`. -/
+/-- The Fricke image of $`E_3^{1,\chi}` has the $`T_2` eigenvalue $`i^{-1} (1 + 4i) = 4 - i` of
+$`E_3^{\chi^{-1},1}`: the commutation law moves $`T_2` past Fricke with the scalar $`\chi(2) = i`.
+-/
 theorem heckeTNat_two_normalizedFrickeOperator_eisensteinOneQuartic :
     heckeTNat 3 2 (normalizedFrickeOperator 3 eisensteinOneQuartic) =
       (4 - I) • normalizedFrickeOperator 3 eisensteinOneQuartic := by

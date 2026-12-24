@@ -7,26 +7,31 @@ module
 
 import TauCeti.RingTheory.Almost.Monoidal
 
+set_option doc.verso true
+
 /-!
 # Examples of the monoidal structure on almost modules
 
-These examples test the localized symmetric monoidal structure on `TauCeti.Almost.Module S`:
+These examples test the localized symmetric monoidal structure on {name}`TauCeti.Almost.Module`
+$`S`:
 
-* the inclusion `m ⊆ V` stays an almost isomorphism after tensoring with any module; for `m ≠ V`,
-  tensoring it with `V ⧸ m` gives the zero map `V ⧸ m ⊗ m → V ⧸ m ⊗ V ≅ V ⧸ m`, which is not an
-  isomorphism of `V`-modules but becomes one after almostification;
-* the tensor unit is `V^a`, isomorphic to `m^a`, and `M^a ⊗ N^a ≅ (M ⊗[V] N)^a`;
-* `(V ⧸ m)^a ⊗ X` is zero for every almost module `X`, while `ℤ^a ⊗ ℤ^a` is not zero for the
-  classical setup `(ℤ, ℤ)`;
-* the tensor product of almost modules is `V`-linear and right exact;
-* almost elements are lax monoidal with almost-isomorphic comparisons, `M ↦ M_!` preserves tensor
-  products, and its unit comparison `(V^a)_! → V` is an isomorphism for the classical setup but
-  not for the zero setup over `ℤ`.
+* the inclusion $`m \subseteq V` stays an almost isomorphism after tensoring with any module; for
+  $`m \ne V`, tensoring it with $`V / m` gives the zero map
+  $`V / m \otimes m \to V / m \otimes V \cong V / m`, which is not an isomorphism of $`V`-modules
+  but becomes one after almostification;
+* the tensor unit is $`V^a`, isomorphic to $`m^a`, and $`M^a \otimes N^a \cong (M \otimes_{V} N)^a`;
+* $`(V / m)^a \otimes X` is zero for every almost module $`X`, while
+  $`\mathbb{Z}^a \otimes \mathbb{Z}^a` is not zero for the classical setup
+  $`(\mathbb{Z}, \mathbb{Z})`;
+* the tensor product of almost modules is $`V`-linear and right exact;
+* almost elements are lax monoidal with almost-isomorphic comparisons, $`M \mapsto M_!` preserves
+  tensor products, and its unit comparison $`(V^a)_! \to V` is an isomorphism for the classical
+  setup but not for the zero setup over $`\mathbb{Z}`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2, (2.2.5).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Proposition 4.5.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2, (2.2.5).
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Proposition 4.5.
 -/
 
 open CategoryTheory Limits MonoidalCategory TensorProduct TauCeti.Almost TauCeti.Almost.BasicSetup
@@ -122,7 +127,7 @@ example (S : BasicSetup V) (X : Module S) :
     PreservesFiniteColimits (tensorLeft X) ∧ PreservesFiniteColimits (tensorRight X) :=
   ⟨inferInstance, inferInstance⟩
 
-/-! ### Almost elements and the left adjoint `M ↦ M_!` -/
+/-! ### Almost elements and the left adjoint $`M \mapsto M_!` -/
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal in
 -- The unit comparison `V → (𝟙_)_*` of almost elements is an almost isomorphism, but for the zero

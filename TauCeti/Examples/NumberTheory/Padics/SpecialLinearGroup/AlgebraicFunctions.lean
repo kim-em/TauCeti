@@ -8,21 +8,25 @@ module
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.AlgebraicFunctions
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.FirstCongruence
 
+set_option doc.verso true
+
 /-!
-# Regression examples: algebraic functions on the first congruence subgroup of `SL₂(ℤ_p)`
+# Regression examples: algebraic functions on the first congruence subgroup of
+$`\operatorname{SL}_2(\mathbb{Z}_p)`
 
 These examples check from a downstream module that, on the first congruence subgroup
-`G₁ ≤ SL₂(ℤ_p)`,
+$`G_1 \le \operatorname{SL}_2(\mathbb{Z}_p)`,
 
-* `dim C^alg_{≤0} = 1`, the constants;
-* `dim C^alg_{≤1} / C^alg_{≤0} = 4`, spanned by the four matrix entries, with no linear relation;
-* `dim C^alg_{≤2} / C^alg_{≤1} = 9 = C(5, 3) - C(3, 3)`, the relation `xw - yz = 1` removing one
-  of the ten quadrics, so that `dim C^alg_{≤2} = 14` rather than the `15` polynomials of degree at
-  most two in four variables;
-* restriction to the trivial subgroup, which is not open, kills `x - 1`, which does not lie in the
-  ideal `(xw - yz - 1)`: it does not vanish on `G₁`.
+* $`\dim C^{\mathrm{alg}}_{\le 0} = 1`, the constants;
+* $`\dim C^{\mathrm{alg}}_{\le 1} / C^{\mathrm{alg}}_{\le 0} = 4`, spanned by the four matrix
+  entries, with no linear relation;
+* $`\dim C^{\mathrm{alg}}_{\le 2} / C^{\mathrm{alg}}_{\le 1} = 9 = C(5, 3) - C(3, 3)`, the relation
+  $`xw - yz = 1` removing one of the ten quadrics, so that $`\dim C^{\mathrm{alg}}_{\le 2} = 14`
+  rather than the $`15` polynomials of degree at most two in four variables;
+* restriction to the trivial subgroup, which is not open, kills $`x - 1`, which does not lie in the
+  ideal $`(xw - yz - 1)`: it does not vanish on $`G_1`.
 
-The coefficient field `K` is any topological field over `ℚ_p`.
+The coefficient field $`K` is any topological field over $`\mathbb{Q}_p`.
 -/
 
 open TauCeti MvPolynomial Matrix

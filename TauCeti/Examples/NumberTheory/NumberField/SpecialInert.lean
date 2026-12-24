@@ -10,22 +10,25 @@ public import TauCeti.NumberTheory.NumberField.Ideal.DegreeOne
 public import TauCeti.NumberTheory.NumberField.Ideal.Norm
 public import TauCeti.NumberTheory.NumberField.Ideal.SpecialInert.Completion
 
+set_option doc.verso true
+
 /-!
 # Checks for special inert primes
 
-This file checks `Ideal.IsSpecialInert` against the degenerate cases it must reject and on
-`ℚ(i)`, modelled as a `4`-th cyclotomic extension `K` of `ℚ`.
+This file checks {name}`Ideal.IsSpecialInert` against the degenerate cases it must reject and on
+$`\mathbb{Q}(i)`, modelled as a $`4`-th cyclotomic extension $`K` of $`\mathbb{Q}`.
 
-For any extension `F / K` of number fields, a prime `v` is rejected when its absolute norm is `2`
-(so `2` is never special inert, although it is prime), when its absolute norm is a square `p²`
-(a prime of residue degree two over `ℚ`, even if odd and unramified), when it splits in `F`, and
-when its residue degree over `ℤ` is not one. Locally, a place whose completion has degree two over
-`ℚ_p` is rejected.
+For any extension $`F / K` of number fields, a prime $`v` is rejected when its absolute norm is $`2`
+(so $`2` is never special inert, although it is prime), when its absolute norm is a square $`p^2` (a
+prime of residue degree two over $`\mathbb{Q}`, even if odd and unramified), when it splits in $`F`,
+and when its residue degree over $`\mathbb{Z}` is not one. Locally, a place whose completion has
+degree two over $`\mathbb{Q}_p` is rejected.
 
-In `ℚ(i)` the prime `3` is special inert, and the residue field of the prime `3 ℤ[i]` above it has
-`9` elements, while the residue field of `3` in the base `ℚ` has `3`. The split prime `5` and the
-ramified even prime `2` are not special inert. A predicate testing only oddness would accept `5`.
-The completion of `ℚ(i)` above `3` has a residue field of `9` elements as well.
+In $`\mathbb{Q}(i)` the prime $`3` is special inert, and the residue field of the prime
+$`3 \mathbb{Z}[i]` above it has $`9` elements, while the residue field of $`3` in the base
+$`\mathbb{Q}` has $`3`. The split prime $`5` and the ramified even prime $`2` are not special inert.
+A predicate testing only oddness would accept $`5`. The completion of $`\mathbb{Q}(i)` above $`3`
+has a residue field of $`9` elements as well.
 -/
 
 open Ideal NumberField IsDedekindDomain

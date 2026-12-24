@@ -14,34 +14,37 @@ public import TauCeti.LinearAlgebra.TensorProduct.Pi.Basic
 public import TauCeti.RingTheory.DiscreteValuationRing.EigenvalueLifting
 public import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
 
+set_option doc.verso true
+
 /-!
 # Checks for the Deligne–Serre eigenvalue lifting lemma
 
-`TauCeti.exists_valuationSubring_forall_baseChange_apply_eq_smul` lifts a residual eigenvalue
-system of commuting operators on a finite free module `M` over a DVR `O` to a common eigenvector in
-`V ⊗[O] M`, for a DVR `V` dominating `O` in a finite extension `L` of the fraction field `K`. The
-checks below show, on `M = O²` with a uniformizer `ϖ`, that two strengthenings of its conclusion
-are false.
+{name}`TauCeti.exists_valuationSubring_forall_baseChange_apply_eq_smul` lifts a residual eigenvalue
+system of commuting operators on a finite free module $`M` over a DVR $`O` to a common eigenvector
+in $`V \otimes_{O} M`, for a DVR $`V` dominating $`O` in a finite extension $`L` of the fraction
+field $`K`. The checks below show, on $`M = O^2` with a uniformizer $`\varpi`, that two
+strengthenings of its conclusion are false.
 
-* *The residual eigenvector need not lift.* The operator `[[0, ϖ], [0, 0]]` reduces to zero, so
-  `e₂` is a residual eigenvector with eigenvalue `0`. Over every domain in which `ϖ` is nonzero,
-  every eigenvector of this operator lies on the line of `e₁`. So no lifted eigenvector reduces
-  to `e₂`, and the eigenvector which the lifting lemma produces from `e₂` lies on the line of
-  `e₁`, although its eigenvalue does reduce to `0`.
-* *The fraction field must be extended.* The companion operator `[[0, ϖ], [1, 0]]` squares to
-  `ϖ`, so each of its eigenvalues `c` over a domain satisfies `c ^ 2 = ϖ`. A uniformizer has no
-  square root in `K`, so this operator has no nonzero eigenvector over `K`, although its
-  reduction has the eigenvector `e₂`. Over any ring containing a square root `α` of `ϖ`, the
-  vector `(α, 1)` is an eigenvector with eigenvalue `α`. For `O = 𝔽₂⟦t⟧` and `ϖ = t`, every field
-  over `K` in which the operator has an eigenvector is an inseparable extension of `K`: the
-  eigenvalue is a square root of `t`, which is purely inseparable over `K` but not in `K`. So the
-  lifting lemma cannot assert that `L / K` is separable.
+* _The residual eigenvector need not lift._ The operator $`[[0, \varpi], [0, 0]]` reduces to zero,
+  so $`e_2` is a residual eigenvector with eigenvalue $`0`. Over every domain in which $`\varpi` is
+  nonzero, every eigenvector of this operator lies on the line of $`e_1`. So no lifted eigenvector
+  reduces to $`e_2`, and the eigenvector which the lifting lemma produces from $`e_2` lies on the
+  line of $`e_1`, although its eigenvalue does reduce to $`0`.
+* _The fraction field must be extended._ The companion operator $`[[0, \varpi], [1, 0]]` squares to
+  $`\varpi`, so each of its eigenvalues $`c` over a domain satisfies $`c^2 = \varpi`. A uniformizer
+  has no square root in $`K`, so this operator has no nonzero eigenvector over $`K`, although its
+  reduction has the eigenvector $`e_2`. Over any ring containing a square root $`\alpha` of
+  $`\varpi`, the vector $`(\alpha, 1)` is an eigenvector with eigenvalue $`\alpha`. For
+  $`O = \mathbb{F}_2[[t]]` and $`\varpi = t`, every field over $`K` in which the operator has an
+  eigenvector is an inseparable extension of $`K`: the eigenvalue is a square root of $`t`, which is
+  purely inseparable over $`K` but not in $`K`. So the lifting lemma cannot assert that $`L / K` is
+  separable.
 
-Vectors of `A ⊗[O] O²` are read in coordinates through `TensorProduct.piScalarRight`.
+Vectors of $`A \otimes_{O} O^2` are read in coordinates through {name}`TensorProduct.piScalarRight`.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, Lemme 6.11 and its proof.
 -/
 
@@ -57,9 +60,9 @@ section Nilpotent
 
 variable (ϖ : O)
 
-/-- If `ϖ` lies in the maximal ideal of the local ring `O`, then `[[0, ϖ], [0, 0]]` reduces to
-zero, so every vector of `κ ⊗[O] O²`, in particular `e₂`, is a residual eigenvector with
-eigenvalue `0`. -/
+/-- If {lean}`ϖ` lies in the maximal ideal of the local ring {lean}`O`, then
+$`[[0, \varpi], [0, 0]]` reduces to zero, so every vector of $`\kappa \otimes_{O} O^2`, in
+particular $`e_2`, is a residual eigenvector with eigenvalue $`0`. -/
 theorem nilpotent_baseChange_residueField_eq_zero [IsLocalRing O] (hϖ : ϖ ∈ maximalIdeal O) :
     (toLin' !![0, ϖ; 0, 0]).baseChange (ResidueField O) = 0 := by
   have h : !![0, ϖ; 0, 0] = ϖ • !![0, 1; 0, 0] := by
@@ -69,9 +72,9 @@ theorem nilpotent_baseChange_residueField_eq_zero [IsLocalRing O] (hϖ : ϖ ∈ 
   ext x
   simp [← algebraMap_smul (ResidueField O) ϖ, (residue_eq_zero_iff ϖ).2 hϖ]
 
-/-- Over an `O`-algebra `A` without zero divisors in which `ϖ` is nonzero, every eigenvector of
-`[[0, ϖ], [0, 0]]` lies on the line of `e₁`, whatever its eigenvalue: its second coordinate
-vanishes. -/
+/-- Over an {lean}`O`-algebra {lean}`A` without zero divisors in which {lean}`ϖ` is nonzero, every
+eigenvector of $`[[0, \varpi], [0, 0]]` lies on the line of $`e_1`, whatever its eigenvalue: its
+second coordinate vanishes. -/
 theorem piScalarRight_one_eq_zero_of_nilpotent_baseChange_eq_smul {A : Type*} [CommRing A]
     [NoZeroDivisors A] [Algebra O A] (hϖ : algebraMap O A ϖ ≠ 0) {c : A} {v : A ⊗[O] (Fin 2 → O)}
     (hv : (toLin' !![0, ϖ; 0, 0]).baseChange A v = c • v) :
@@ -94,7 +97,7 @@ theorem piScalarRight_one_eq_zero_of_nilpotent_baseChange_eq_smul {A : Type*} [C
   · simpa [hϖ, eq_comm] using h0
   · exact h1
 
-/-- *Failure of prescribed eigenvector lifting*: over an `O`-algebra `A` that is a domain in which
+/-- _Failure of prescribed eigenvector lifting_: over an `O`-algebra `A` that is a domain in which
 `ϖ` is nonzero, no eigenvector of `[[0, ϖ], [0, 0]]` reduces to `e₂` along an `O`-algebra map
 `φ : A → B` to a nontrivial ring, although `e₁` is an eigenvector with eigenvalue `0`. -/
 example {A B : Type*} [CommRing A] [IsDomain A] [Algebra O A] [CommRing B] [Nontrivial B]
@@ -141,7 +144,7 @@ section Companion
 
 variable (ϖ : O)
 
-/-- The companion operator `[[0, ϖ], [1, 0]]` squares to `ϖ`. -/
+/-- The companion operator $`[[0, \varpi], [1, 0]]` squares to {lean}`ϖ`. -/
 theorem companion_mul_self :
     (toLin' !![0, ϖ; 1, 0] * toLin' !![0, ϖ; 1, 0] : Module.End O (Fin 2 → O)) = ϖ • 1 := by
   have h : !![0, ϖ; 1, 0] * !![0, ϖ; 1, 0] = ϖ • (1 : Matrix (Fin 2) (Fin 2) O) := by
@@ -150,20 +153,20 @@ theorem companion_mul_self :
   rw [Module.End.mul_eq_comp, toLin'_apply', ← mulVecLin_mul, h, ← toLin'_apply', map_smul,
     toLin'_apply', mulVecLin_one, Module.End.one_eq_id]
 
-/-- The companion operator `[[0, ϖ], [1, 0]]` sends `e₁` to `e₂`. -/
+/-- The companion operator $`[[0, \varpi], [1, 0]]` sends $`e_1` to $`e_2`. -/
 private theorem companion_single_zero :
     toLin' !![0, ϖ; 1, 0] (Pi.single 0 1 : Fin 2 → O) = Pi.single 1 1 := by
   ext i
   fin_cases i <;> simp
 
-/-- The companion operator `[[0, ϖ], [1, 0]]` sends `e₂` to `ϖ e₁`. -/
+/-- The companion operator $`[[0, \varpi], [1, 0]]` sends $`e_2` to $`\varpi e_1`. -/
 private theorem companion_single_one :
     toLin' !![0, ϖ; 1, 0] (Pi.single 1 1 : Fin 2 → O) = ϖ • Pi.single 0 1 := by
   ext i
   fin_cases i <;> simp
 
-/-- Every eigenvalue `c` of the companion operator `[[0, ϖ], [1, 0]]` over an `O`-algebra `A`
-that is a domain satisfies `c ^ 2 = ϖ`. -/
+/-- Every eigenvalue {lean}`c` of the companion operator $`[[0, \varpi], [1, 0]]` over an
+{lean}`O`-algebra {lean}`A` that is a domain satisfies $`c^2 = \varpi`. -/
 theorem sq_eq_of_companion_baseChange_eq_smul {A : Type*} [CommRing A] [IsDomain A] [Algebra O A]
     {c : A} {v : A ⊗[O] (Fin 2 → O)} (hv0 : v ≠ 0)
     (hv : (toLin' !![0, ϖ; 1, 0]).baseChange A v = c • v) :
@@ -175,8 +178,8 @@ theorem sq_eq_of_companion_baseChange_eq_smul {A : Type*} [CommRing A] [IsDomain
   rw [sq]
   exact smul_left_injective A hv0 h
 
-/-- If `ϖ` lies in the maximal ideal of the local ring `O`, then the reduction of the companion
-operator `[[0, ϖ], [1, 0]]` has the eigenvector `e₂` with eigenvalue `0`. -/
+/-- If {lean}`ϖ` lies in the maximal ideal of the local ring {lean}`O`, then the reduction of the
+companion operator $`[[0, \varpi], [1, 0]]` has the eigenvector $`e_2` with eigenvalue $`0`. -/
 theorem companion_baseChange_residueField_one_tmul_single_one [IsLocalRing O]
     (hϖ : ϖ ∈ maximalIdeal O) :
     (toLin' !![0, ϖ; 1, 0]).baseChange (ResidueField O) (1 ⊗ₜ Pi.single 1 1) =
@@ -185,17 +188,19 @@ theorem companion_baseChange_residueField_one_tmul_single_one [IsLocalRing O]
     ← algebraMap_smul (ResidueField O) ϖ]
   simp [ResidueField.algebraMap_eq, (residue_eq_zero_iff ϖ).2 hϖ]
 
-/-- An irreducible element `ϖ` of an integrally closed domain `O` has no square root in the
-fraction field `K` of `O`; this is `IsIntegrallyClosedIn.isSquare_algebraMap_iff` applied to
-`ϖ`, which is not a square in `O`. -/
+/-- An irreducible element {lean}`ϖ` of an integrally closed domain {lean}`O` has no square root in
+the fraction field {lean}`K` of {lean}`O`; this is
+{name}`IsIntegrallyClosedIn.isSquare_algebraMap_iff` applied to {lean}`ϖ`, which is not a square in
+{lean}`O`. -/
 private theorem sq_ne_algebraMap_of_irreducible [IsIntegrallyClosed O] (K : Type*) [Field K]
     [Algebra O K] [IsFractionRing O K] (hϖ : Irreducible ϖ) (y : K) :
     y ^ 2 ≠ algebraMap O K ϖ := fun h ↦
   hϖ.not_isSquare ((IsIntegrallyClosedIn.isSquare_algebraMap_iff (A := K)).1 ⟨y, by rw [← h, sq]⟩)
 
-/-- *Necessity of a fraction-field extension*: for an irreducible element `ϖ` of an integrally
-closed domain `O`, such as a uniformizer of a DVR, the companion operator `[[0, ϖ], [1, 0]]` has
-no nonzero eigenvector over the fraction field `K` of `O`, since `ϖ` has no square root in `K`. -/
+/-- _Necessity of a fraction-field extension_: for an irreducible element {lean}`ϖ` of an integrally
+closed domain {lean}`O`, such as a uniformizer of a DVR, the companion operator
+$`[[0, \varpi], [1, 0]]` has no nonzero eigenvector over the fraction field {lean}`K` of {lean}`O`,
+since {lean}`ϖ` has no square root in {lean}`K`. -/
 theorem not_exists_companion_baseChange_fractionRing_eq_smul [IsIntegrallyClosed O]
     (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K] (hϖ : Irreducible ϖ) :
     ¬ ∃ (c : K) (v : K ⊗[O] (Fin 2 → O)), v ≠ 0 ∧
@@ -218,10 +223,10 @@ example {A : Type*} [CommRing A] [Nontrivial A] [Algebra O A] {α : A}
       ← smul_tmul, ← algebraMap_smul A ϖ, ← hα]
     simp [smul_tmul', sq, add_comm]
 
-/-- *An inseparable instance of the lifting*: let `ϖ` be an irreducible element of an
-integrally closed domain `O` of characteristic two, with fraction field `K`. No eigenvalue of the
-companion operator `[[0, ϖ], [1, 0]]` over a field `L` containing `K` is separable over `K`: it is
-a square root of `ϖ` outside `K`. -/
+/-- _An inseparable instance of the lifting_: let {lean}`ϖ` be an irreducible element of an
+integrally closed domain {lean}`O` of characteristic two, with fraction field {lean}`K`. No
+eigenvalue of the companion operator $`[[0, \varpi], [1, 0]]` over a field {lean}`L` containing
+{lean}`K` is separable over {lean}`K`: it is a square root of {lean}`ϖ` outside {lean}`K`. -/
 theorem not_isSeparable_of_companion_baseChange_eq_smul [IsIntegrallyClosed O]
     [CharP O 2] (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K] (hϖ : Irreducible ϖ)
     {L : Type*} [Field L] [Algebra O L] [Algebra K L] [IsScalarTower O K L] {c : L}

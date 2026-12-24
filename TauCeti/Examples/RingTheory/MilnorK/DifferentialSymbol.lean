@@ -10,12 +10,15 @@ import TauCeti.FieldTheory.Frobenius.Range
 import TauCeti.FieldTheory.RatFunc.Kaehler
 import TauCeti.RingTheory.MilnorK.DifferentialSymbol
 
+set_option doc.verso true
+
 /-!
 # Checks for the differential symbol of Milnor K-theory
 
-Over a rational function field `k(t)`, the differential symbol of `{t}` is the nonzero form
-`dt / t`. Over `𝔽ₚ(t)` the kernel of the differential symbol on `K₁ᴹ` is `p K₁ᴹ`, so `{t}` is not
-divisible by `p` in `K₁ᴹ(𝔽ₚ(t))`: the differential symbol detects that `t` is not a `p`-th power.
+Over a rational function field $`k(t)`, the differential symbol of $`\{t\}` is the nonzero form
+$`dt / t`. Over $`\mathbb{F}_p(t)` the kernel of the differential symbol on $`K_1^M` is $`p K_1^M`,
+so $`\{t\}` is not divisible by $`p` in $`K_1^M(\mathbb{F}_p(t))`: the differential symbol detects
+that $`t` is not a $`p`-th power.
 -/
 
 namespace TauCeti.MilnorK.DifferentialSymbolChecks

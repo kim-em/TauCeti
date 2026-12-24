@@ -12,13 +12,16 @@ import Mathlib.FieldTheory.KrullTopology
 import TauCeti.FieldTheory.Galois.Restriction
 import TauCeti.NumberTheory.NumberField.RestrictedRamification.Cyclotomic
 
-/-!
-# Checks: the primes `ℓ` with `ℓ^∞ ∣ [ℚ_S : ℚ]`
+set_option doc.verso true
 
-* For `S` the set of finite places of `ℚ` above `2`, `ℚ(μ_{2^∞}) ≤ ℚ_S` and `2^∞` divides the
-  supernatural order of `G_{ℚ,S}`: `2 ∈ P`.
-* For `S = ∅`, `ℚ_S = ℚ`, so `G_{ℚ,S}` is trivial and no prime divides its supernatural order:
-  `P = ∅`.
+/-!
+# Checks: the primes $`\mathcal{l}` with $`\mathcal{l}^{\infty} \mid [\mathbb{Q}_S : \mathbb{Q}]`
+
+* For $`S` the set of finite places of $`\mathbb{Q}` above $`2`,
+  $`\mathbb{Q}(\mu_{2^{\infty}}) \le \mathbb{Q}_S` and $`2^{\infty}` divides the supernatural order
+  of $`G_{\mathbb{Q},S}`: $`2 \in P`.
+* For $`S = \emptyset`, $`\mathbb{Q}_S = \mathbb{Q}`, so $`G_{\mathbb{Q},S}` is trivial and no prime
+  divides its supernatural order: $`P = \emptyset`.
 -/
 
 public section
@@ -46,7 +49,7 @@ example :
 
 -- Over `ℚ`, instance search finds an `Algebra ℚ ↥K_S` (and `SMul ℚ ℚ`) other than those in the
 -- type `galoisGroupS ℚ Ω S`, so the Krull topology is supplied with the intermediate-field algebra.
-/-- The Krull topology on `G_{ℚ,S}`. -/
+/-- The Krull topology on $`G_{\mathbb{Q},S}`. -/
 noncomputable local instance (Ω : Type*) [Field Ω] [Algebra ℚ Ω]
     (S : Set (HeightOneSpectrum (𝓞 ℚ))) :
     TopologicalSpace (galoisGroupS ℚ Ω S) :=

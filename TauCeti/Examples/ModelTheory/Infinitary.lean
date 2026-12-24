@@ -9,29 +9,32 @@ import TauCeti.ModelTheory.Infinitary.CodedConnectives
 import Mathlib.ModelTheory.Graph
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Regression examples: infinitary syntax and realization
 
 These examples exercise the infinitary syntax and its realization from a downstream module,
 through public statements only:
 
-* a finitary formula keeps its meaning under the embedding `toInf`, at every carrier;
-* an `ℕ`-indexed conjunction is realized exactly when every conjunct is;
+* a finitary formula keeps its meaning under the embedding
+  {name (full := FirstOrder.Language.BoundedFormula.toInf)}`toInf`, at every carrier;
+* an $`\mathbb{N}`-indexed conjunction is realized exactly when every conjunct is;
 * over the empty carrier, a conjunction is true and a disjunction is false;
 * a nullary relation on the empty structure takes the value the structure assigns it;
 * in nested quantifiers, each quantifier binds the last bound-variable slot;
 * coded conjunctions and disjunctions realize as the conjunction and disjunction of their branches,
   for an empty source carrier, with unused target indices, and with a decoder that sends several
   target indices to the same branch;
-* `simp` uses a formula- or sentence-level hypothesis, or a default-priority formula-level rewrite
-  rule, before descending to bounded realization.
+* {tactic}`simp` uses a formula- or sentence-level hypothesis, or a default-priority formula-level
+  rewrite rule, before descending to bounded realization.
 -/
 
 universe u v u' uι w
 
 open FirstOrder FirstOrder.Language BoundedFormulaInf
 
-/-! ### The finitary embedding -/
+/-! ## The finitary embedding -/
 
 -- A finitary formula keeps its meaning in the infinitary syntax.
 example {L : Language.{u, v}} {α : Type u'} {M : Type w} [L.Structure M] {n : ℕ}
@@ -132,7 +135,7 @@ example {L : Language.{u, v}} {α : Type u'} {M : Type w} [L.Structure M] {n : �
       ((iSupAlong c φs).Realize v xs ↔ (φs false).Realize v xs ∨ (φs true).Realize v xs) := by
   simp [Bool.forall_bool, Bool.exists_bool]
 
-/-! ### Formula- and sentence-level facts in `simp` -/
+/-! ### Formula- and sentence-level facts in {tactic}`simp` -/
 
 -- The bridges to bounded realization are low-priority simp lemmas, so a hypothesis stated at the
 -- formula or sentence level is used as stated rather than pre-empted.

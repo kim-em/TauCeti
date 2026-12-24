@@ -11,18 +11,21 @@ import Mathlib.LinearAlgebra.Basis.Prod
 import TauCeti.Algebra.Category.ModuleCat.SpanSingleton
 import TauCeti.CategoryTheory.Linear.Biproduct
 
+set_option doc.verso true
+
 /-!
 # The endomorphism algebra of the dual numbers and their residue module
 
-Let `B = k[ε]` be the dual numbers over a commutative ring `k` and `S = B/(ε)`. An endomorphism of
-`B ⊕ S` has four blocks. Evaluation at the two cyclic generators identifies the diagonal blocks
-with `B` and `k` and each off-diagonal block with `k`. The block from `S` to `B` takes values in
-`ε B`, so its coordinate is the coefficient of `ε`. Over a field this gives dimension five for
-the endomorphism algebra in the dual-number example of the Auslander correspondence.
+Let $`B = k[\varepsilon]` be the dual numbers over a commutative ring $`k` and
+$`S = B/(\varepsilon)`. An endomorphism of $`B \oplus S` has four blocks. Evaluation at the two
+cyclic generators identifies the diagonal blocks with $`B` and $`k` and each off-diagonal block with
+$`k`. The block from $`S` to $`B` takes values in $`\varepsilon B`, so its coordinate is the
+coefficient of $`\varepsilon`. Over a field this gives dimension five for the endomorphism algebra
+in the dual-number example of the Auslander correspondence.
 
 ## References
 
-* A. Hochenegger, M. Kalck, D. Ploog, *Spherical subcategories in representation theory*,
+* A. Hochenegger, M. Kalck, D. Ploog, _Spherical subcategories in representation theory_,
   arXiv:1502.06838v4, Section 3.1, for the two-vertex presentation of this Auslander algebra.
 -/
 
@@ -40,9 +43,9 @@ local notation "P" => dualNumberFree k
 local notation "S" => dualNumberResidue k
 local notation "s₁" => ModuleCat.Hom.hom (dualNumberProj k) (1 : DualNumber k)
 
-/-- The four blocks of an endomorphism of `B ⊕ S`, in row order. The diagonal blocks and the
+/-- The four blocks of an endomorphism of $`B \oplus S`, in row order. The diagonal blocks and the
 lower left block are evaluated at the corresponding cyclic generators. In the upper right block
-we take the coefficient of `ε`. -/
+we take the coefficient of $`\varepsilon`. -/
 noncomputable def endDualNumberBiprodResidueEquiv :
     End (P ⊞ S) ≃ₗ[k] (B × k) × (k × k) := by
   let regularEval := (ModuleCat.homSelfLinearEquiv k P).toAddEquiv

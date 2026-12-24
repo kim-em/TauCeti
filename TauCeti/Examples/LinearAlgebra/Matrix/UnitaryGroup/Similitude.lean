@@ -11,17 +11,21 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of unitary similitudes of the split skew-hermitian form
 
-These examples test `Matrix.similitudeGroupOf`, `Matrix.sesqTraceForm` and the antidiagonal
-form `TauCeti.JAntidiag`:
+These examples test {name}`Matrix.similitudeGroupOf`, {name}`Matrix.sesqTraceForm` and the
+antidiagonal form {name}`TauCeti.JAntidiag`:
 
-* in characteristic two the rank-two antidiagonal form is `[[0, 1], [1, 0]]`;
-* over a field `F` of characteristic zero with a `ℚ`-algebra endomorphism `σ`, the scalar `2` is a
-  similitude with multiplier `4` for rational multipliers, so it is not a unitary element;
-* for complex conjugation on `ℂ` over `ℝ` and `m = 1`, the trace form pairs `e₀` and `e₁` to
-  `[ℂ : ℝ] = 2`, and exchanging the two vectors changes the sign.
+* in characteristic two the rank-two antidiagonal form is $`[[0, 1], [1, 0]]`;
+* over a field $`F` of characteristic zero with a $`\mathbb{Q}`-algebra endomorphism $`\sigma`, the
+  scalar $`2` is a similitude with multiplier $`4` for rational multipliers, so it is not a unitary
+  element;
+* for complex conjugation on $`\mathbb{C}` over $`\mathbb{R}` and $`m = 1`, the trace form pairs
+  $`e_0` and $`e_1` to $`[\mathbb{C} : \mathbb{R}] = 2`, and exchanging the two vectors changes the
+  sign.
 -/
 
 open Matrix TauCeti

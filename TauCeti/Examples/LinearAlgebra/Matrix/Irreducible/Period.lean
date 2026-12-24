@@ -11,13 +11,15 @@ public import TauCeti.LinearAlgebra.Matrix.Irreducible.Period
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
-/-!
-# Periods of two `2 × 2` matrices
+set_option doc.verso true
 
-The swap `[[0, 1], [1, 0]]` has closed walks of every even length and of no odd length, so both
-of its indices have period `2`, and it is not primitive. The matrix `[[1, 1], [1, 0]]` has a
-positive square, so it is primitive, and both of its indices have period `1`: the first through
-its loop, the second, which has no loop, through `Matrix.isPrimitive_iff_period_eq_one`.
+/-!
+# Periods of two $`2 \times 2` matrices
+
+The swap $`[[0, 1], [1, 0]]` has closed walks of every even length and of no odd length, so both
+of its indices have period $`2`, and it is not primitive. The matrix $`[[1, 1], [1, 0]]` has a
+positive square, so it is primitive, and both of its indices have period $`1`: the first through
+its loop, the second, which has no loop, through {name}`Matrix.isPrimitive_iff_period_eq_one`.
 -/
 
 public section
@@ -66,16 +68,16 @@ theorem not_isPrimitive_swap : ¬swap.IsPrimitive := by
 def fib : Matrix (Fin 2) (Fin 2) ℝ :=
   !![1, 1; 1, 0]
 
-/-- The matrix `[[1, 1], [1, 0]]` is primitive, its square `[[2, 1], [1, 1]]` being positive. -/
+/-- The matrix $`[[1, 1], [1, 0]]` is primitive, its square $`[[2, 1], [1, 1]]` being positive. -/
 theorem isPrimitive_fib : fib.IsPrimitive := by
   refine ⟨fun i j ↦ ?_, 2, two_pos, fun i j ↦ ?_⟩ <;>
     fin_cases i <;> fin_cases j <;> norm_num [fib, sq, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- The first index of `[[1, 1], [1, 0]]` has period one, through its loop. -/
+/-- The first index of $`[[1, 1], [1, 0]]` has period one, through its loop. -/
 theorem period_fib_zero : fib.period 0 = 1 :=
   period_eq_one_of_pos (by norm_num [fib])
 
-/-- The second index of `[[1, 1], [1, 0]]` has period one, although it carries no loop. -/
+/-- The second index of $`[[1, 1], [1, 0]]` has period one, although it carries no loop. -/
 theorem period_fib_one : fib.period 1 = 1 :=
   ((isPrimitive_iff_period_eq_one 1).mp isPrimitive_fib).2
 

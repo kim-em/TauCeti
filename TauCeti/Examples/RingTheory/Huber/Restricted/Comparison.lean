@@ -14,14 +14,18 @@ import TauCeti.RingTheory.PowerSeries.Adic.Complete
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
 import TauCeti.RingTheory.PowerSeries.Restricted
 
+set_option doc.verso true
+
 /-!
-# Examples of restricted power series over adic, discrete, and `p`-adic rings
+# Examples of restricted power series over adic, discrete, and $`p`-adic rings
 
 Concrete tests of adic quotient presentations, noetherianity, Gauss comparisons, universal
-properties into linearly topologized and normed targets, and `k = 0` boundary cases:
-discrete coefficients (`A[X₁, …, Xₖ]`), `p`-adic integers `ℤ_[p]` (`(ℤ/pᵐℤ)[X₁, …, Xₖ]` for all
-`m : ℕ` and noetherianity), `(p, X)`-adic evaluation `ℤ_[p]⟨T⟩ →+* ℤ_[p]⟦X⟧` (`T ↦ 1 + X`) vs.
-non-existence of `T ↦ p⁻¹` over `ℚ_[p]`, and `k = 0` completion counterexamples on `ℤ[X]`.
+properties into linearly topologized and normed targets, and $`k = 0` boundary cases: discrete
+coefficients ($`A[X_1, \ldots, X_k]`), $`p`-adic integers $`\mathbb{Z}_p`
+($`(\mathbb{Z}/p^m\mathbb{Z})[X_1, \ldots, X_k]` for all $`m : \mathbb{N}` and noetherianity),
+$`(p, X)`-adic evaluation a ring homomorphism from $`\mathbb{Z}_p\langle T\rangle` to
+$`\mathbb{Z}_p[[X]]` ($`T \mapsto 1 + X`) vs. non-existence of $`T \mapsto p^{-1}` over
+$`\mathbb{Q}_p`, and $`k = 0` completion counterexamples on $`\mathbb{Z}[X]`.
 -/
 
 open Filter Topology TauCeti.Huber TauCeti.MvPowerSeries IsLocalRing Polynomial

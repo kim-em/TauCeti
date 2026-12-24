@@ -7,23 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.PositiveMonoid.Levi
 
+set_option doc.verso true
+
 /-!
 # Checks: the Levi positive monoid, its extension and the Levi character
 
-Let `O` be a discrete valuation ring with fraction field `L`, `ϖ` the image of a uniformizer `π`,
-and `K` the maximal ideal. Take for `G` the Levi `GL₂ × GL₂ ⊆ GL₄` of the Siegel parabolic, the
-block diagonal matrices for the two blocks of size two, embedded by inclusion, and for `z` the
-central Siegel element `u₂ = ν(ϖ) = diag(ϖ, ϖ, 1, 1)`.
+Let $`O` be a discrete valuation ring with fraction field $`L`, $`\varpi` the image of a uniformizer
+$`\pi`, and $`K` the maximal ideal. Take for $`G` the Levi
+$`\operatorname{GL}_2 \times \operatorname{GL}_2 \subseteq \operatorname{GL}_4` of the Siegel
+parabolic, the block diagonal matrices for the two blocks of size two, embedded by inclusion, and
+for $`z` the central Siegel element
+$`u_2 = \nu(\varpi) = \operatorname{diag}(\varpi, \varpi, 1, 1)`.
 
-* For `Q` the Siegel parabolic itself and `λ = (1, 1, 0, 0)`, reversed within each block of size
-  two, the Levi character sends `u₂` to `ϖ ^ 2` and `u₂⁻¹` to `ϖ ^ (-2)`.
-* For `Q` with the three blocks `{0, 1}`, `{2}`, `{3}`, the monoid `Δ^Q` contains `u₂⁻¹` but not
-  the inverse of the positive partial cocharacter `ν(ϖ) = diag(ϖ, ϖ, ϖ, 1)`: inverting `u₂` does
-  not invert every positive element. Indeed `u₂ ^ k ν(ϖ)⁻¹ = diag(ϖ ^ (k - 1), ϖ ^ (k - 1), ϖ⁻¹, 1)`
+* For $`Q` the Siegel parabolic itself and $`\lambda = (1, 1, 0, 0)`, reversed within each block of
+  size two, the Levi character sends $`u_2` to $`\varpi^2` and $`u_2^{-1}` to $`\varpi^{-2}`.
+* For $`Q` with the three blocks $`\{0, 1\}`, $`\{2\}`, $`\{3\}`, the monoid $`\Delta^Q` contains
+  $`u_2^{-1}` but not the inverse of the positive partial cocharacter
+  $`\nu(\varpi) = \operatorname{diag}(\varpi, \varpi, \varpi, 1)`: inverting $`u_2` does not invert
+  every positive element. Indeed
+  $`u_2^k \nu(\varpi)^{-1} = \operatorname{diag}(\varpi^{k - 1}, \varpi^{k - 1}, \varpi^{-1}, 1)`
   would lie in the positive parahoric monoid, so that by
-  `TauCeti.exists_eq_zpow_smul_map_of_mem_positiveParahoricMonoid` it is `ϖ ^ c • h` with `h`
-  integral and `h 3 3` a unit modulo `K`; but the last two diagonal entries give
-  `h 3 3 = π * h 2 2`.
+  {name}`TauCeti.exists_eq_zpow_smul_map_of_mem_positiveParahoricMonoid` it is $`\varpi^c \cdot h`
+  with $`h` integral and $`h(3, 3)` a unit modulo $`K`; but the last two diagonal entries give
+  $`h(3, 3) = \pi \cdot h(2, 2)`.
 -/
 
 public section
@@ -32,10 +38,10 @@ open Matrix IsLocalRing Submonoid
 
 namespace TauCeti.Examples.PositiveParahoricLevi
 
-/-- The ranking of `Fin 4` into the two blocks of size two of the Siegel parabolic. -/
+/-- The ranking of {lean}`Fin 4` into the two blocks of size two of the Siegel parabolic. -/
 abbrev siegel (i : Fin 4) : ℕ := (i : ℕ) / 2
 
-/-- The Siegel cocharacter `(1, 1, 0, 0)`, with exponent `1` on the first block of size two. -/
+/-- The Siegel cocharacter $`(1, 1, 0, 0)`, with exponent $`1` on the first block of size two. -/
 abbrev siegelExponent (c : ℕ) : ℤ := if c = 0 then 1 else 0
 
 theorem antitone_siegelExponent : Antitone siegelExponent := fun c d hcd ↦ by
@@ -47,7 +53,8 @@ variable {O L : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Fi
   (hϖ : algebraMap O L π = ϖ)
 
 variable (ϖ) in
-/-- The central Siegel element `u₂ = diag(ϖ, ϖ, 1, 1)` of the Levi `GL₂ × GL₂`. -/
+/-- The central Siegel element $`u_2 = \operatorname{diag}(\varpi, \varpi, 1, 1)` of the Levi
+$`\operatorname{GL}_2 \times \operatorname{GL}_2`. -/
 abbrev siegelElement : leviSubgroup siegel L :=
   ⟨blockCocharacter siegel ϖ siegelExponent, by
     rw [blockCocharacter_def]
@@ -57,7 +64,7 @@ abbrev siegelElement : leviSubgroup siegel L :=
 theorem commute_siegelElement (g : leviSubgroup siegel L) : Commute (siegelElement ϖ) g :=
   Subtype.ext (commute_blockCocharacter g.property ϖ siegelExponent).eq
 
-/-! ### The Levi character for the Siegel parabolic -/
+/-! ## The Levi character for the Siegel parabolic -/
 
 omit [IsFractionRing O L] in
 theorem siegelElement_mem :
@@ -92,9 +99,9 @@ example :
 
 omit hπ hϖ
 
-/-! ### Inverting `u₂` does not invert the other positive elements -/
+/-! ### Inverting $`u_2` does not invert the other positive elements -/
 
-/-- The ranking of `Fin 4` into the three blocks `{0, 1}`, `{2}` and `{3}`. -/
+/-- The ranking of {lean}`Fin 4` into the three blocks $`\{0, 1\}`, $`\{2\}` and $`\{3\}`. -/
 abbrev threeBlocks : Fin 4 → Fin 3 := ![0, 0, 1, 2]
 
 theorem antitone_siegel_threeBlocks : Antitone ![(1 : ℤ), 0, 0] := fun i j hij ↦ by
@@ -103,7 +110,8 @@ theorem antitone_siegel_threeBlocks : Antitone ![(1 : ℤ), 0, 0] := fun i j hij
 theorem antitone_partial_threeBlocks : Antitone ![(1 : ℤ), 1, 0] := fun i j hij ↦ by
   fin_cases i <;> fin_cases j <;> simp_all
 
-/-- In the blocks of `threeBlocks`, the Siegel element is `ν(ϖ)` for the cocharacter `(1, 0, 0)`. -/
+/-- In the blocks of {name}`threeBlocks`, the Siegel element is $`\nu(\varpi)` for the cocharacter
+$`(1, 0, 0)`. -/
 theorem coe_siegelElement_eq :
     ((siegelElement ϖ : leviSubgroup siegel L) : GL (Fin 4) L) =
       blockCocharacter threeBlocks ϖ ![1, 0, 0] := by
@@ -120,7 +128,8 @@ theorem siegelElement_mem_threeBlocks :
   exact blockCocharacter_mem_positiveParahoricMonoid ϖ antitone_siegel_threeBlocks
 
 variable (ϖ) in
-/-- The value `diag(ϖ, ϖ, ϖ, 1)` of the positive partial cocharacter `(1, 1, 0)`, in the Levi. -/
+/-- The value $`\operatorname{diag}(\varpi, \varpi, \varpi, 1)` of the positive partial cocharacter
+$`(1, 1, 0)`, in the Levi. -/
 abbrev partialElement : leviSubgroup siegel L :=
   ⟨blockCocharacter threeBlocks ϖ ![1, 1, 0], by
     rw [blockCocharacter_def]

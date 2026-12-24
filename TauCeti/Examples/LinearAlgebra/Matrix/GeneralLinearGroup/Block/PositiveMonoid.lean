@@ -8,19 +8,23 @@ module
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.PositiveMonoid
 
+set_option doc.verso true
+
 /-!
 # Checks: the positive parahoric monoid
 
-The positive block-central cocharacters are the antitone exponent tuples: for two blocks,
-`(1, 0)` and `(-1, -2)` are positive while `(0, 1)` is not, and constant tuples, including
-negative ones, are positive. The zero cocharacter has value `1`, so the parahoric `𝒬` lies in the
-positive parahoric monoid, and a constant cocharacter has a scalar value, so `ϖ⁻¹` lies in it.
+The positive block-central cocharacters are the antitone exponent tuples: for two blocks, $`(1, 0)`
+and $`(-1, -2)` are positive while $`(0, 1)` is not, and constant tuples, including negative ones,
+are positive. The zero cocharacter has value $`1`, so the parahoric $`\mathcal{Q}` lies in the
+positive parahoric monoid, and a constant cocharacter has a scalar value, so $`\varpi^{-1}` lies in
+it.
 
-For `GL₂` over the `3`-adic integers, with two blocks of size one, `K` the maximal ideal and
-`ϖ = 3` in `ℚ₃`, the diagonal matrix `diag(1, ϖ)` is invertible but not positive: by
-`TauCeti.exists_eq_zpow_smul_map_of_mem_positiveParahoricMonoid` it would be `ϖ ^ c • h` with `h`
-integral and `h 1 1` a unit; the second entry forces `c = 1`, and then the first entry of `h`
-would be `ϖ⁻¹`, which is not integral.
+For $`\operatorname{GL}_2` over the $`3`-adic integers, with two blocks of size one, $`K` the
+maximal ideal and $`\varpi = 3` in $`\mathbb{Q}_3`, the diagonal matrix
+$`\operatorname{diag}(1, \varpi)` is invertible but not positive: by
+{name}`TauCeti.exists_eq_zpow_smul_map_of_mem_positiveParahoricMonoid` it would be
+$`\varpi^c \cdot h` with $`h` integral and $`h_{1,1}` a unit; the second entry forces $`c = 1`, and
+then the first entry of $`h` would be $`\varpi^{-1}`, which is not integral.
 -/
 
 public section
@@ -52,10 +56,10 @@ example (ϖ : Lˣ) : GeneralLinearGroup.scalar I ϖ⁻¹ ∈ positiveParahoricMo
   simpa using blockCocharacter_mem_positiveParahoricMonoid (b := b) (K := K) ϖ
     (antitone_const : Antitone fun _ : β ↦ (-1 : ℤ))
 
-/-- The uniformizer `3` of `ℚ₃`, as a unit. -/
+/-- The uniformizer $`3` of $`\mathbb{Q}_3`, as a unit. -/
 noncomputable abbrev ϖ₃ : ℚ_[3]ˣ := Units.mk0 3 three_ne_zero
 
-/-- **`diag(1, ϖ)` is not positive.** For `GL₂` over `ℤ₃`, with two blocks of size one, the
+/-- *`diag(1, ϖ)` is not positive.* For `GL₂` over `ℤ₃`, with two blocks of size one, the
 diagonal matrix `diag(1, 3)` is not in the positive parahoric monoid of the maximal ideal. -/
 example :
     GeneralLinearGroup.diagonal ![1, ϖ₃] ∉ positiveParahoricMonoid (id : Fin 2 →

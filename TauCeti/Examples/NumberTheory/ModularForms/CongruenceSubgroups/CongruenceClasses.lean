@@ -8,13 +8,16 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.CongruenceClasses.Principal
 
-/-!
-# Checks for congruence classes: `H¹_cong(Γ(3), 𝔽₅) = 0`
+set_option doc.verso true
 
-Multiplication by `6 · 3 = 18` is injective on `𝔽₅`, so every congruence class of `Γ(3)` with
-values in `𝔽₅` is zero, both as a character and as a class in `H¹(Γ(3), 𝔽₅)` for the trivial
-action. Ordinary `H¹(Γ(3), 𝔽₅)` is not zero, since `Γ(3)` is free of rank three; so at level `3`
-with `𝔽₅` coefficients a kernel consisting of congruence classes is zero.
+/-!
+# Checks for congruence classes: $`H^1_{\operatorname{cong}}(\Gamma(3), \mathbb{F}_5) = 0`
+
+Multiplication by $`6 \cdot 3 = 18` is injective on $`\mathbb{F}_5`, so every congruence class of
+$`\Gamma(3)` with values in $`\mathbb{F}_5` is zero, both as a character and as a class in
+$`H^1(\Gamma(3), \mathbb{F}_5)` for the trivial action. Ordinary $`H^1(\Gamma(3), \mathbb{F}_5)` is
+not zero, since $`\Gamma(3)` is free of rank three; so at level $`3` with $`\mathbb{F}_5`
+coefficients a kernel consisting of congruence classes is zero.
 -/
 
 public section
@@ -23,17 +26,18 @@ open CongruenceSubgroup
 
 namespace TauCeti.Examples.CongruenceClasses
 
-/-- Multiplication by `6 · 3 = 18` is injective on `𝔽₅`. -/
+/-- Multiplication by $`6 \cdot 3 = 18` is injective on $`\mathbb{F}_5`. -/
 theorem isSMulRegular_zmod_five : IsSMulRegular (ZMod 5) (6 * 3) := by
   unfold IsSMulRegular Function.Injective
   decide
 
-/-- The congruence classes of `Γ(3)` with values in `𝔽₅` are zero. -/
+/-- The congruence classes of $`\Gamma(3)` with values in $`\mathbb{F}_5` are zero. -/
 theorem congruenceClasses_Gamma_three_zmod_five :
     congruenceClasses (Gamma 3) (ZMod 5) (ZMod 5) = ⊥ :=
   congruenceClasses_Gamma_eq_bot isSMulRegular_zmod_five
 
-/-- `H¹_cong(Γ(3), 𝔽₅) = 0` for the trivial action of `Γ(3)` on `𝔽₅`. -/
+/-- $`H^1_{\operatorname{cong}}(\Gamma(3), \mathbb{F}_5) = 0` for the trivial action of $`\Gamma(3)`
+on $`\mathbb{F}_5`. -/
 theorem congruenceClassesH1_Gamma_three_zmod_five :
     congruenceClassesH1 (Gamma 3) (Rep.trivial (ZMod 5) (Gamma 3) (ZMod 5)) = ⊥ :=
   congruenceClassesH1_Gamma_eq_bot _ isSMulRegular_zmod_five

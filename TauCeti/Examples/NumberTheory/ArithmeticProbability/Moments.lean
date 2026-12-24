@@ -7,22 +7,26 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Moments
 
+set_option doc.verso true
+
 /-!
 # Examples of divisibility probabilities and prime-sum moments
 
-All examples use the uniform probability measure on `{1, …, N}`.
+All examples use the uniform probability measure on $`\{1, \ldots, N\}`.
 
-* For `N = 5`, the probability that `2` divides the sample is `2 / 5`, with signed error
-  `-1 / 10` against `1 / 2`; a divisor `7 > N` has probability `0`.
-* For `N = 12`, the probability that both `4` and `6` divide the sample is `1 / 12`, through
-  `lcm 4 6 = 12`, not `⌊12 / 24⌋ / 12 = 0`. For `N = 5`, the probability that both `2` and `3`
-  divide the sample is `0`, while the product of the marginal probabilities is `2 / 25`.
-* For `N = 5` the centered product of the divisibility indicators of `2` and `3` averages to
-  `-1 / 15`, not to the model value `0`. The centered square of the indicator of `2` averages to
-  exactly `1 / 4` for every `N`.
-* Take `P = {2, 3}` and `a p = p`, so the model mean is `A = 2` and the model variance is `V = 3`.
-  For `N = 5` the values on `1, …, 5` are `0, 2, 3, 2, 0`, with mean `7 / 5` and second moment
-  `9 / 5` about `A`. For the complete period `N = 6` the mean is `2` and the second moment is `3`.
+* For $`N = 5`, the probability that $`2` divides the sample is $`2 / 5`, with signed error
+  $`-1 / 10` against $`1 / 2`; a divisor $`7 > N` has probability $`0`.
+* For $`N = 12`, the probability that both $`4` and $`6` divide the sample is $`1 / 12`, through
+  {lean}`lcm 4 6 = 12`, not $`\lfloor12 / 24\rfloor / 12 = 0`. For $`N = 5`, the probability that
+  both $`2` and $`3` divide the sample is $`0`, while the product of the marginal probabilities is
+  $`2 / 25`.
+* For $`N = 5` the centered product of the divisibility indicators of $`2` and $`3` averages to
+  $`-1 / 15`, not to the model value $`0`. The centered square of the indicator of $`2` averages to
+  exactly $`1 / 4` for every $`N`.
+* Take $`P = \{2, 3\}` and $`a(p) = p`, so the model mean is $`A = 2` and the model variance is
+  $`V = 3`. For $`N = 5` the values on $`1, \ldots, 5` are $`0, 2, 3, 2, 0`, with mean $`7 / 5` and
+  second moment $`9 / 5` about $`A`. For the complete period $`N = 6` the mean is $`2` and the
+  second moment is $`3`.
 -/
 
 open MeasureTheory TauCeti.Probability ArithmeticFunction

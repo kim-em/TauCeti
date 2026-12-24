@@ -7,16 +7,18 @@ module
 
 import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Limit
 
+set_option doc.verso true
+
 /-!
 # Tests of Tate's limit
 
 * A constant function along the identity has Tate limit zero, and the distance bound
-  `C / (d - 1)` is attained there.
+  $`C / (d - 1)` is attained there.
 * A function that already scales exactly is its own Tate limit.
-* The hypothesis `1 < d` cannot be dropped: along the successor map with `d = 1`, the normalized
-  iterates of `n ↦ n` diverge.
+* The hypothesis $`1 < d` cannot be dropped: along the successor map with $`d = 1`, the normalized
+  iterates of $`n \mapsto n` diverge.
 * On an elliptic curve, the Tate limit of half the naïve height under doubling is half the
-  canonical height, and the Tate limit along tripling with factor `9` is the canonical height.
+  canonical height, and the Tate limit along tripling with factor $`9` is the canonical height.
 -/
 
 open Filter Topology TauCeti

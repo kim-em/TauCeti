@@ -8,15 +8,19 @@ module
 public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Congruence.Kernel
 
+set_option doc.verso true
+
 /-!
 # Degenerate congruence kernels
 
-Two boundary cases of `TauCeti.SpecialLinearGroup.congruenceKernel`. In rank one `SL(1, A)` is
-trivial, so its congruence kernel is trivial. Every field has finite quotients, and over a
-field the only nonzero level is the unit ideal, whose principal congruence subgroup is all of
-`SL(n, K)`, so the congruence kernel is the whole profinite completion. In particular the image
-of the nontrivial matrix `[[1, 1], [0, 1]]` over `ZMod 2` lies in the congruence kernel, which is
-why `etaFn_mem_congruenceKernel_iff_eq_one` excludes fields.
+Two boundary cases of {name}`TauCeti.SpecialLinearGroup.congruenceKernel`. In rank one
+$`\operatorname{SL}(1, A)` is trivial, so its congruence kernel is trivial. Every field has finite
+quotients, and over a field the only nonzero level is the unit ideal, whose principal congruence
+subgroup is all of $`\operatorname{SL}(n, K)`, so the congruence kernel is the whole profinite
+completion. In particular the image of the nontrivial matrix $`[[1, 1], [0, 1]]` over {lean}`ZMod 2`
+lies in the congruence kernel, which is why
+{name (full := TauCeti.SpecialLinearGroup.etaFn_mem_congruenceKernel_iff_eq_one)}`etaFn_mem_congruenceKernel_iff_eq_one`
+excludes fields.
 -/
 
 public section
@@ -36,7 +40,7 @@ example {A : Type*} [CommRing A] [IsDomain A] [Ring.HasFiniteQuotients A] :
   exact hγ ▸ H.one_mem
 
 /-- Over a field the congruence kernel is the whole profinite completion: the only nonzero level
-is the unit ideal, whose principal congruence subgroup is all of `SL(n, K)`. -/
+is the unit ideal, whose principal congruence subgroup is all of $`\operatorname{SL}(n, K)`. -/
 theorem congruenceKernel_eq_top_of_field {n : Type*} [Fintype n] [DecidableEq n] {K : Type*}
     [Field K] [Ring.HasFiniteQuotients K] : congruenceKernel n K = ⊤ := by
   refine eq_top_iff.2 fun x _ ↦ mem_congruenceKernel_iff.2 fun I hI ↦ ?_
@@ -46,7 +50,7 @@ theorem congruenceKernel_eq_top_of_field {n : Type*} [Fintype n] [DecidableEq n]
     mem_ker_map_quotientMk_iff]
   simp [(Ideal.eq_bot_or_top I).resolve_left hI]
 
-/-- The upper unipotent matrix `[[1, 1], [0, 1]]` over `ZMod 2`. -/
+/-- The upper unipotent matrix $`[[1, 1], [0, 1]]` over {lean}`ZMod 2`. -/
 def upperUnipotent : SpecialLinearGroup (Fin 2) (ZMod 2) :=
   ⟨!![1, 1; 0, 1], by simp [det_fin_two]⟩
 

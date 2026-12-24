@@ -11,11 +11,13 @@ import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Rational components of A₁ × A₁
 
-The simply connected integral datum has roots `±(2, 0)` and `±(0, 2)` and coroots `±(1, 0)` and
-`±(0, 1)`. Its two components survive rationalization, including restriction to the rational
+The simply connected integral datum has roots $`\pm(2, 0)` and $`\pm(0, 2)` and coroots $`\pm(1, 0)`
+and $`\pm(0, 1)`. Its two components survive rationalization, including restriction to the rational
 root and coroot spans, with the original four root labels and integer pairings.
 -/
 
@@ -45,11 +47,11 @@ def datum : RootPairing (Fin 4) ℤ (Fin 2 → ℤ) (Fin 2 → ℤ) where
     fin_cases i <;> fin_cases j <;> ext k <;> fin_cases k <;>
       norm_num [dotProduct, Fin.sum_univ_two, Equiv.swap_apply_def]
 
-/-- The roots of the datum are `±(2, 0)` and `±(0, 2)`. -/
+/-- The roots of the datum are $`\pm(2, 0)` and $`\pm(0, 2)`. -/
 theorem root_datum (i : Fin 4) :
     datum.root i = ![![2, 0], ![-2, 0], ![0, 2], ![0, -2]] i := (rfl)
 
-/-- The coroots of the datum are `±(1, 0)` and `±(0, 1)`. -/
+/-- The coroots of the datum are $`\pm(1, 0)` and $`\pm(0, 1)`. -/
 theorem coroot_datum (i : Fin 4) :
     datum.coroot i = ![![1, 0], ![-1, 0], ![0, 1], ![0, -1]] i := (rfl)
 

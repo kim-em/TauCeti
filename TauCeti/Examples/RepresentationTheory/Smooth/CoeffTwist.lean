@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.RepresentationTheory.Smooth.CoeffTwist
 
+set_option doc.verso true
+
 /-!
 # Examples for twists of smooth representations by ring automorphisms
 
-Complex conjugation `σ ∈ Aut(ℂ)` twists a complex representation `V` to `V^σ`, on which `z ∈ ℂ`
-acts as `conj z`: the vector `i • v` of `V^σ` is `-i • v` in `V`. The twist is an autoequivalence
-of the smooth category, it preserves admissibility and irreducibility, and twisting twice by
-complex conjugation is twisting by the identity, which is the identity functor.
+Complex conjugation $`\sigma \in \operatorname{Aut}(\mathbb{C})` twists a complex representation
+$`V` to $`V^{\sigma}`, on which $`z \in \mathbb{C}` acts as $`\operatorname{conj}(z)`: the vector
+$`i \cdot v` of $`V^{\sigma}` is $`-i \cdot v` in $`V`. The twist is an autoequivalence of the
+smooth category, it preserves admissibility and irreducibility, and twisting twice by complex
+conjugation is twisting by the identity, which is the identity functor.
 -/
 
 public section

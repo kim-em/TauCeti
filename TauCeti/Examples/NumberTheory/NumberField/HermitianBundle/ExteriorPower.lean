@@ -8,12 +8,14 @@ module
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.ExteriorPower
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Prod
 
+set_option doc.verso true
+
 /-!
 # Exterior powers of hermitian vector bundles: checks
 
-On the orthogonal sum `Ō_K ⊕ Ō_K` the 2-vector `e₁ ∧ e₂` has norm one at every complex
-embedding, and the determinant of `Ō_K ⊕ Ō_K` is a line. Rescaling a metric by `c` rescales the
-norm of a decomposable `n`-vector by `e^{-n c}`, not by `e^{-c}`.
+On the orthogonal sum $`\bar{O}_K \oplus \bar{O}_K` the 2-vector $`e_1 \land e_2` has norm one at
+every complex embedding, and the determinant of $`\bar{O}_K \oplus \bar{O}_K` is a line. Rescaling a
+metric by $`c` rescales the norm of a decomposable $`n`-vector by $`e^{-n c}`, not by $`e^{-c}`.
 -/
 
 public section

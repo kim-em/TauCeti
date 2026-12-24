@@ -7,15 +7,17 @@ module
 
 import TauCeti.ModelTheory.RelationalConfiguration.Universal
 
-/-!
-# Regression examples: the universal coding of continuous `S∞`-spaces
+set_option doc.verso true
 
-* For `ℕ` with the evaluation action and the singletons `S n = {n}`, the unary symbol of the code
-  of `x` (arity `1`, with `Nat.unpair 1 = (0, 1)`) holds exactly at `x`; so the code of `1` holds
-  at `1` and not at `0`.
-* The binary symbol (arity `2`, with `Nat.unpair 2 = (1, 0)`) reads no entries: its value is the
-  same at every pair.
-* For `ℕ` with the evaluation action and for the logic action on the codes of a countable
+/-!
+# Regression examples: the universal coding of continuous $`S_\infty`-spaces
+
+* For $`\mathbb{N}` with the evaluation action and the singletons $`S(n) = \{n\}`, the unary symbol
+  of the code of $`x` (arity $`1`, with {lean}`Nat.unpair 1 = (0, 1)`) holds exactly at $`x`; so the
+  code of $`1` holds at $`1` and not at $`0`.
+* The binary symbol (arity $`2`, with {lean}`Nat.unpair 2 = (1, 0)`) reads no entries: its value is
+  the same at every pair.
+* For $`\mathbb{N}` with the evaluation action and for the logic action on the codes of a countable
   relational language, the hypotheses of the reduction hold, so their orbit relations, and in the
   second case isomorphism of codes, are Borel reducible to isomorphism of codes of the universal
   language; the logic action also embeds as a Borel set of codes.

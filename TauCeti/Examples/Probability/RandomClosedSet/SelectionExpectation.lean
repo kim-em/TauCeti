@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Probability.RandomClosedSet.SelectionExpectation
 
+set_option doc.verso true
+
 /-!
 # Worked examples: integrable selections and the selection expectation
 
-These examples test the definitions of `MeasureTheory.Measure.integrableSelections`,
-`MeasureTheory.Measure.IsIntegrablyBounded` and `MeasureTheory.Measure.selectionExpectation`
-against the standard examples of Molchanov, *Theory of Random Sets*, §2.1.2.
+These examples test the definitions of {name}`MeasureTheory.Measure.integrableSelections`,
+{name}`MeasureTheory.Measure.IsIntegrablyBounded` and
+{name}`MeasureTheory.Measure.selectionExpectation` against the standard examples of Molchanov,
+_Theory of Random Sets_, §2.1.2.
 
 * The empty set-valued map is integrably bounded but has no integrable selection, so
   nonemptiness is needed for a selection to exist.
-* For a non-integrable real random variable `η`, the map `{0, η}` has the integrable selection
-  `0` but is not integrably bounded, and the map `{-η, η}` has no integrable selection at all
-  (Molchanov, p. 241), so integrable boundedness is needed for a selection to exist.
-* On a one-point probability space, the deterministic set `{0, 1} ⊆ ℝ` is its own selection
-  expectation, which is not convex: without an atomless measure or almost surely convex values
-  the selection expectation need not be convex (Molchanov, Example 2.1.23).
+* For a non-integrable real random variable $`\eta`, the map $`\{0, \eta\}` has the integrable
+  selection $`0` but is not integrably bounded, and the map $`\{-\eta, \eta\}` has no integrable
+  selection at all (Molchanov, p. 241), so integrable boundedness is needed for a selection to
+  exist.
+* On a one-point probability space, the deterministic set {lean}`({0, 1} : Set ℝ)` is its own
+  selection expectation, which is not convex: without an atomless measure or almost surely convex
+  values the selection expectation need not be convex (Molchanov, Example 2.1.23).
 -/
 
 public section
@@ -32,7 +36,7 @@ namespace TauCeti.Examples.SelectionExpectation
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-! ### The empty set-valued map -/
+/-! ## The empty set-valued map -/
 
 /-- The empty set-valued map is integrably bounded: the supremum over the empty set is `0`. -/
 example {E : Type*} [NormedAddCommGroup E] : P.IsIntegrablyBounded fun _ ↦ (∅ : Set E) := by
@@ -68,7 +72,7 @@ example {η : Ω → ℝ} (hη : AEStronglyMeasurable η P) (hni : ¬ Integrable
 /-! ### A non-convex selection expectation -/
 
 /-- On a one-point probability space, the selection expectation of the deterministic set
-`{0, 1} ⊆ ℝ` is `{0, 1}`. -/
+{lean}`({0, 1} : Set ℝ)` is {lean}`({0, 1} : Set ℝ)`. -/
 theorem selectionExpectation_dirac_unit_pair :
     (dirac ()).selectionExpectation (fun _ : Unit ↦ ({0, 1} : Set ℝ)) = {0, 1} := by
   have hclosed : IsClosed ({0, 1} : Set ℝ) := (toFinite _).isClosed

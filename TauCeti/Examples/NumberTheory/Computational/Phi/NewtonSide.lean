@@ -7,18 +7,21 @@ module
 
 import TauCeti.NumberTheory.Computational.Phi.NewtonSide
 
+set_option doc.verso true
+
 /-!
-# Checks for `φ`-Newton sides and residual polynomials
+# Checks for $`\varphi`-Newton sides and residual polynomials
 
-Checks for `φ = X`, `p = 3`: computed `3`-adic `X`-Newton sides and residual polynomials,
-non-examples and degenerate cases. In base `X` the coefficients of `f` are the constants
-`C (f.coeff i)` (`TauCeti.Computational.phiExpansion_X`).
+Checks for $`\varphi = X`, $`p = 3`: computed $`3`-adic $`X`-Newton sides and residual polynomials,
+non-examples and degenerate cases. In base $`X` the coefficients of $`f` are the constants
+{forward_lean}`Polynomial.C ((f : Polynomial ℤ).coeff i)`
+({name}`TauCeti.Computational.phiExpansion_X`).
 
-* `X ^ 2 - 3` has the side `(s, u, e, h, d) = (0, 1, 2, 1, 1)` of slope `-1 / 2`, and no side of
-  slope `-1`. Its residual polynomial is `Y - 1`.
-* The zero polynomial has no side, and its residual polynomial is `0`.
-* `(X - 3) ^ 2` has the side `(0, 2, 1, 1, 2)` of slope `-1` and the residual polynomial
-  `(Y - 1) ^ 2`, which is not square-free.
+* $`X^2 - 3` has the side $`(s, u, e, h, d) = (0, 1, 2, 1, 1)` of slope $`-1 / 2`, and no side of
+  slope $`-1`. Its residual polynomial is $`Y - 1`.
+* The zero polynomial has no side, and its residual polynomial is $`0`.
+* $`(X - 3)^2` has the side $`(0, 2, 1, 1, 2)` of slope $`-1` and the residual polynomial
+  $`(Y - 1)^2`, which is not square-free.
 
 ## References
 

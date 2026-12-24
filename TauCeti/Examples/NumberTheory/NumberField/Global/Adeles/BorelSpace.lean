@@ -8,13 +8,16 @@ module
 public import TauCeti.NumberTheory.NumberField.Countable
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace
 
+set_option doc.verso true
+
 /-!
 # Checks for the Borel structure of the adeles
 
-Checks of the second countability of the adeles of a number field `K`: `GL₀(𝔸_K)` is a
-singleton, and it is second countable. The Check that a product of a Borel set of infinite adeles
-and a Borel set of finite adeles is a Borel set of adeles is the first example of the `Examples`
-section of `TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace`.
+Checks of the second countability of the adeles of a number field $`K`:
+$`\operatorname{GL}_0(\mathbb{A}_K)` is a singleton, and it is second countable. The Check that a
+product of a Borel set of infinite adeles and a Borel set of finite adeles is a Borel set of adeles
+is the first example of the Examples section of
+{module}`TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace`.
 -/
 
 public section

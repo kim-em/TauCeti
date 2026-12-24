@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace formula between two different spaces
 
-The trace formula `Tr (T_{K₁} T_{K₂}) = ∫ K₁ (x, y) K₂ (y, x)`
-(`TauCeti.trace_integralOperatorL2_comp`) pairs a kernel on `Ω × Ω'` with a kernel on `Ω' × Ω`
-for two different measure spaces. These Checks take `Ω = {1}` and `Ω' = {2}` (as subtypes of `ℕ`)
-with counting measure, `A = E₁₂ : L²({2}) → L²({1})` the integral operator of the kernel
-`1_{(1, 2)}` and `C = E₂₁ : L²({1}) → L²({2})` that of `1_{(2, 1)}`:
+The trace formula $`\operatorname{Tr}(T_{K_1} T_{K_2}) = \int K_1(x, y) K_2(y, x)`
+({name}`TauCeti.trace_integralOperatorL2_comp`) pairs a kernel on $`\Omega \times \Omega'` with a
+kernel on $`\Omega' \times \Omega` for two different measure spaces. These Checks take
+$`\Omega = \{1\}` and $`\Omega' = \{2\}` (as subtypes of $`\mathbb{N}`) with counting measure,
+$`A = E_{12} : L^2(\{2\}) \to L^2(\{1\})` the integral operator of the kernel $`1_{(1, 2)}` and
+$`C = E_{21} : L^2(\{1\}) \to L^2(\{2\})` that of $`1_{(2, 1)}`:
 
-`Tr (A C) = 1 = k_A (1, 2) k_C (2, 1)`
+$`\operatorname{Tr}(A C) = 1 = k_A(1, 2) k_C(2, 1)`
 
-(`TauCeti.Examples.TwoSpace.trace_integralOperatorL2_kernelA_comp`).
+({forward}`TauCeti.Examples.TwoSpace.trace_integralOperatorL2_kernelA_comp`).
 -/
 
 public section
@@ -31,25 +35,25 @@ namespace TauCeti.Examples.TwoSpace
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The one-point space `Ω = {1}`. -/
+/-- The one-point space $`\Omega = \{1\}`. -/
 abbrev Ω₁ : Type := ({1} : Set ℕ)
 
-/-- The one-point space `Ω' = {2}`. -/
+/-- The one-point space $`\Omega' = \{2\}`. -/
 abbrev Ω₂ : Type := ({2} : Set ℕ)
 
-/-- The point `1 ∈ Ω`. -/
+/-- The point $`1 \in \Omega`. -/
 def one : Ω₁ := ⟨1, rfl⟩
 
-/-- The point `2 ∈ Ω'`. -/
+/-- The point $`2 \in \Omega'`. -/
 def two : Ω₂ := ⟨2, rfl⟩
 
 variable (𝕜) in
-/-- The kernel `1_{(1, 2)}` of `A = E₁₂ : L²({2}) → L²({1})`. -/
+/-- The kernel $`1_{(1, 2)}` of $`A = E_{12} : L^2(\{2\}) \to L^2(\{1\})`. -/
 def kernelA : Lp 𝕜 2 ((Measure.count : Measure Ω₁).prod (Measure.count : Measure Ω₂)) :=
   indicatorConstLp 2 (measurableSet_singleton (one, two)) (by simp) 1
 
 variable (𝕜) in
-/-- The kernel `1_{(2, 1)}` of `C = E₂₁ : L²({1}) → L²({2})`. -/
+/-- The kernel $`1_{(2, 1)}` of $`C = E_{21} : L^2(\{1\}) \to L^2(\{2\})`. -/
 def kernelC : Lp 𝕜 2 ((Measure.count : Measure Ω₂).prod (Measure.count : Measure Ω₁)) :=
   indicatorConstLp 2 (measurableSet_singleton (two, one)) (by simp) 1
 
@@ -63,8 +67,9 @@ theorem kernelC_apply (p : Ω₂ × Ω₁) : kernelC 𝕜 p = 1 := by
   rw [kernelC, ae_iff_of_countable.1 indicatorConstLp_coeFn p (by simp)]
   simp [Subsingleton.elim p (two, one)]
 
-/-- **Check: the two-space trace formula.** `Tr (E₁₂ E₂₁) = 1 = k_{E₁₂} (1, 2) k_{E₂₁} (2, 1)`
-for `E₁₂ : L²({2}) → L²({1})` and `E₂₁ : L²({1}) → L²({2})`. -/
+/-- *Check: the two-space trace formula.*
+$`\operatorname{Tr}(E_{12} E_{21}) = 1 = k_{E_{12}}(1, 2) k_{E_{21}}(2, 1)` for
+$`E_{12} : L^2(\{2\}) \to L^2(\{1\})` and $`E_{21} : L^2(\{1\}) \to L^2(\{2\})`. -/
 theorem trace_integralOperatorL2_kernelA_comp :
     (integralOperatorL2 Measure.count Measure.count (kernelA 𝕜) ∘L
         integralOperatorL2 Measure.count Measure.count (kernelC 𝕜)).trace = 1 ∧

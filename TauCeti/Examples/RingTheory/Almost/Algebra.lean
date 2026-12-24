@@ -7,31 +7,35 @@ module
 
 import TauCeti.RingTheory.Almost.Algebra
 
+set_option doc.verso true
+
 /-!
 # Examples of almost algebras
 
-These examples test the category `TauCeti.Almost.Algebra S` of almost algebras and the
-almostification functor `TauCeti.Almost.Algebra.toAlmost S`:
+These examples test the category {name}`TauCeti.Almost.Algebra` $`S` of almost algebras and the
+almostification functor {name}`TauCeti.Almost.Algebra.toAlmost` $`S`:
 
-* `(V ⧸ m)^a` is zero for every setup, and for the zero setup every almost algebra is zero;
-* for the classical setup `(ℤ, ℤ)`, `ℤ^a` is not zero, and almostification of algebras is full
-  and faithful;
-* the inclusion `ℤ → ℚ` almostifies to an isomorphism for the zero setup but not for the classical
-  setup, since it is not surjective.
+* $`(V / m)^a` is zero for every setup, and for the zero setup every almost algebra is zero;
+* for the classical setup $`(\mathbb{Z}, \mathbb{Z})`, $`\mathbb{Z}^a` is not zero, and
+  almostification of algebras is full and faithful;
+* the inclusion $`\mathbb{Z} \to \mathbb{Q}` almostifies to an isomorphism for the zero setup but
+  not for the classical setup, since it is not surjective.
 
-They also test the functor `TauCeti.Almost.Algebra.elements S` of almost elements and the
-adjunction `TauCeti.Almost.Algebra.adj S`:
+They also test the functor {name}`TauCeti.Almost.Algebra.elements` $`S` of almost elements and the
+adjunction {name}`TauCeti.Almost.Algebra.adj` $`S`:
 
-* for the zero setup, and for `(V ⧸ m)^a` in every setup, the algebra of almost elements is zero;
-* for the classical setup `(ℤ, ℤ)`, the unit `ℤ → (ℤ^a)_*` is bijective, so `(ℤ^a)_*` is nonzero,
-  and almostification of algebras is an equivalence;
+* for the zero setup, and for $`(V / m)^a` in every setup, the algebra of almost elements is zero;
+* for the classical setup $`(\mathbb{Z}, \mathbb{Z})`, the unit $`\mathbb{Z} \to (\mathbb{Z}^a)_*`
+  is bijective, so $`(\mathbb{Z}^a)_*` is nonzero, and almostification of algebras is an
+  equivalence;
 * every almost algebra is the almostification of its algebra of almost elements;
-* for the classical setup on `ℚ`, `homEquiv` distinguishes the identity of `(ℚ × ℚ)^a` from the
-  swap.
+* for the classical setup on $`\mathbb{Q}`,
+  {name (full := TauCeti.Almost.Algebra.homEquiv)}`homEquiv` distinguishes the identity of
+  $`(\mathbb{Q} \times \mathbb{Q})^a` from the swap.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2.
 -/
 
 open CategoryTheory Limits TauCeti.Almost TauCeti.Almost.BasicSetup TauCeti.Almost.Algebra

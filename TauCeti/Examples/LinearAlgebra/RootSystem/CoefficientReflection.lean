@@ -7,15 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Coefficient
 
-/-!
-# Coefficient reflections in types `A₁` and `B₂`
+set_option doc.verso true
 
-In type `B₂` the Cartan matrix is `!![2, -2; -1, 2]`, with the short root second. Reflecting the
-coefficient column `(1, 0)` of the long simple root `e₁ - e₂` at the short node gives `(1, 2)`, the
-column of `e₁ + e₂`, and using the transpose of the Cartan matrix instead would wrongly give
-`(1, 1)`. The orbit of the long simple root has four columns and misses the short roots, while
-the orbits of both simple roots together give all eight roots of the pinned datum. In type `A₁`
-the orbit of the coordinate column is `{1, -1}`, which does not contain zero.
+/-!
+# Coefficient reflections in types $`A_1` and $`B_2`
+
+In type $`B_2` the Cartan matrix is {lean}`!![2, -2; -1, 2]`, with the short root second. Reflecting
+the coefficient column $`(1, 0)` of the long simple root $`e_1 - e_2` at the short node gives
+$`(1, 2)`, the column of $`e_1 + e_2`, and using the transpose of the Cartan matrix instead would
+wrongly give $`(1, 1)`. The orbit of the long simple root has four columns and misses the short
+roots, while the orbits of both simple roots together give all eight roots of the pinned datum. In
+type $`A_1` the orbit of the coordinate column is {lean}`({1, -1} : Set ℤ)`, which does not contain
+zero.
 -/
 
 public section
@@ -24,10 +27,10 @@ open Matrix Set
 
 namespace TauCeti.Examples
 
-/-- The Cartan matrix of type `A₁`. -/
+/-- The Cartan matrix of type $`A_1`. -/
 abbrev cartanA₁ : Matrix (Fin 1) (Fin 1) ℤ := !![2]
 
-/-- The Cartan matrix of type `B₂`, with the short root second. -/
+/-- The Cartan matrix of type $`B_2`, with the short root second. -/
 abbrev cartanB₂ : Matrix (Fin 2) (Fin 2) ℤ := !![2, -2; -1, 2]
 
 theorem cartanA₁_apply_same (i : Fin 1) : cartanA₁ i i = 2 := by
@@ -37,7 +40,7 @@ theorem cartanA₁_apply_same (i : Fin 1) : cartanA₁ i i = 2 := by
 theorem cartanB₂_apply_same (i : Fin 2) : cartanB₂ i i = 2 := by
   fin_cases i <;> rfl
 
-/-- The update of `Matrix.columnReflection` at the first node of `B₂`. -/
+/-- The update of {name}`Matrix.columnReflection` at the first node of $`B_2`. -/
 theorem columnReflection_cartanB₂_zero (c : Fin 2 → ℤ) :
     cartanB₂.columnReflection cartanB₂_apply_same 0 c = ![-c 0 + c 1, c 1] := by
   ext i
@@ -46,7 +49,7 @@ theorem columnReflection_cartanB₂_zero (c : Fin 2 → ℤ) :
     ring
   · simp
 
-/-- The update of `Matrix.columnReflection` at the second node of `B₂`. -/
+/-- The update of {name}`Matrix.columnReflection` at the second node of $`B_2`. -/
 theorem columnReflection_cartanB₂_one (c : Fin 2 → ℤ) :
     cartanB₂.columnReflection cartanB₂_apply_same 1 c = ![c 0, 2 * c 0 - c 1] := by
   ext i
@@ -79,7 +82,7 @@ example :
 example : ![1, 0] ᵥ* cartanB₂ = ![2, -2] ∧ ![1, 2] ᵥ* cartanB₂ = ![0, 2] := by
   constructor <;> (ext i; fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two])
 
-/-- The orbit of the column of the long simple root of `B₂`. -/
+/-- The orbit of the column of the long simple root of $`B_2`. -/
 theorem orbit_cartanB₂_long :
     MulAction.orbit (cartanB₂.columnReflectionGroup cartanB₂_apply_same) ![1, 0] =
       {![1, 0], ![-1, 0], ![1, 2], ![-1, -2]} := by
@@ -122,7 +125,7 @@ example : (DynkinType.B 2).cartanMatrix = cartanB₂ :=
     ext i j
     fin_cases i <;> fin_cases j <;> rfl
 
-/-- **The orbits of both simple roots of the pinned `B₂` give all eight root columns.** -/
+/-- *The orbits of both simple roots of the pinned `B₂` give all eight root columns.* -/
 example : (⋃ i : Fin (DynkinType.B 2).rank,
     MulAction.orbit
       ((DynkinType.B 2).cartanMatrix.columnReflectionGroup (DynkinType.B 2).cartanMatrix_apply_same)

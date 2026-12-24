@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Examples.Probability.MarkovChain.Absorbing
 public import TauCeti.Probability.MarkovChain.MeanHittingTime.LinearSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: mean hitting times and the first-step equations
 
-Worked values of the mean hitting time `E_x τ_A` (`ProbabilityTheory.Kernel.meanHittingTime`),
-obtained from the first-step equations alone.
+Worked values of the mean hitting time $`E_x \tau_A`
+({name}`ProbabilityTheory.Kernel.meanHittingTime`), obtained from the first-step equations alone.
 
-* For the identity kernel on two states, `E_true τ_{false} = ⊤`: the chain never leaves `true`.
-* For the absorbing two-state chain `TauCeti.Probability.absorbingChain p`, in which `true` is
-  absorbing and `false` stays put with probability `p`, the value `⊤` is forced at the absorbing
-  state: the first-step equation there reads `h true = 1 + h true`, so `E_true τ_{false} = ⊤`.
-* With `p = 1/2`, `E_false τ_{true} = 2`, the mean of a geometric law with parameter `1/2`. Both
-  `h false = 2` and `h false = ⊤` solve the equation `h false = 1 + h false / 2`; the mean
-  hitting time is the least solution, which selects `2`.
-* For every `p < 1` the absorbing state is reachable from both states, so the real mean hitting
+* For the identity kernel on two states, $`E_{\mathrm{true}} \tau_{\mathrm{false}} = \top`: the
+  chain never leaves {name}`true`.
+* For the absorbing two-state chain {forward_lean}`TauCeti.Probability.absorbingChain p`, in which
+  {name}`true` is absorbing and {name}`false` stays put with probability $`p`, the value $`\top` is
+  forced at the absorbing state: the first-step equation there reads
+  $`h(\mathrm{true}) = 1 + h(\mathrm{true})`, so $`E_{\mathrm{true}} \tau_{\mathrm{false}} = \top`.
+* With $`p = 1/2`, $`E_{\mathrm{false}} \tau_{\mathrm{true}} = 2`, the mean of a geometric law with
+  parameter $`1/2`. Both $`h(\mathrm{false}) = 2` and $`h(\mathrm{false}) = \top` solve the equation
+  $`h(\mathrm{false}) = 1 + h(\mathrm{false}) / 2`; the mean hitting time is the least solution,
+  which selects $`2`.
+* For every $`p < 1` the absorbing state is reachable from both states, so the real mean hitting
   time is the unique real solution of the first-step equations:
-  `E_false τ_{true} = 1 / (1 - p)`, the mean of a geometric law with parameter `1 - p`.
+  $`E_{\mathrm{false}} \tau_{\mathrm{true}} = 1 / (1 - p)`, the mean of a geometric law with
+  parameter $`1 - p`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.3.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.3.
 -/
 
 public section
@@ -55,8 +62,8 @@ variable {p : unitInterval} (hp : (p : ℝ) = 1 / 2)
 
 include hp
 
-/-- With `p = 1/2`, a step from `false` averages a function over the two states with equal
-weights `1/2`. -/
+/-- With $`p = 1/2`, a step from {name}`false` averages a function over the two states with equal
+weights $`1/2`. -/
 theorem lintegral_absorbingChain_false (h : Bool → ℝ≥0∞) :
     ∫⁻ y, h y ∂absorbingChain p false = 2⁻¹ * h false + 2⁻¹ * h true := by
   have hσ : (unitInterval.toNNReal (unitInterval.symm p) : ℝ≥0∞) = 2⁻¹ := by

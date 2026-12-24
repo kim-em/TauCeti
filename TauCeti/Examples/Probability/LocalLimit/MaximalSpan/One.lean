@@ -9,17 +9,20 @@ public import TauCeti.Probability.LocalLimit.MaximalSpan.One
 public import Mathlib.Probability.UniformOn
 public import TauCeti.Probability.Distributions.Bernoulli.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of integer laws with and without maximal span one
 
-* The uniform law on `{0, 2, 3}` has maximal span one: the differences of its atoms include
-  `3 - 2 = 1`.
-* The uniform law on `{0, 2}` does not: it is carried by `2ℤ`.
-* The Rademacher law on `{-1, 1}`, and indeed every `Ber(1, -1, p)`, does not: it is carried by
-  `1 + 2ℤ`. For `p > 0` its atoms nevertheless generate `ℤ` as a group, so the condition that the
-  support generates `ℤ` would wrongly accept it; the differences of its atoms do not generate `ℤ`.
-* The Bernoulli law `Ber(1, 0, p)` on `{0, 1}` with `0 < p < 1` has maximal span one, and a point
-  mass does not.
+* The uniform law on $`\{0, 2, 3\}` has maximal span one: the differences of its atoms include
+  $`3 - 2 = 1`.
+* The uniform law on $`\{0, 2\}` does not: it is carried by $`2\mathbb{Z}`.
+* The Rademacher law on $`\{-1, 1\}`, and indeed every $`\operatorname{Ber}(1, -1, p)`, does not: it
+  is carried by $`1 + 2\mathbb{Z}`. For $`p > 0` its atoms nevertheless generate $`\mathbb{Z}` as a
+  group, so the condition that the support generates $`\mathbb{Z}` would wrongly accept it; the
+  differences of its atoms do not generate $`\mathbb{Z}`.
+* The Bernoulli law $`\operatorname{Ber}(1, 0, p)` on $`\{0, 1\}` with $`0 < p < 1` has maximal span
+  one, and a point mass does not.
 -/
 
 open MeasureTheory Measure ProbabilityTheory TauCeti.Probability unitInterval

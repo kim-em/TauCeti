@@ -8,18 +8,22 @@ module
 public import Mathlib.Data.ZMod.Defs
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution.NormalizedIndicator
 
+set_option doc.verso true
+
 /-!
 # Checks for the normalised idempotents of a Hecke algebra
 
-Checks for `TauCeti.HeckeAlgebra.normalizedIndicator`, the function `e_U = μ(U)⁻¹ 1_U` of a
-compact open subgroup `U` of invertible volume.
+Checks for {name}`TauCeti.HeckeAlgebra.normalizedIndicator`, the function $`e_U = \mu(U)^{-1} 1_U`
+of a compact open subgroup $`U` of invertible volume.
 
-* For any such `U`, `e_U` takes the value `μ(U)⁻¹` on `U`, vanishes off `U`, and is idempotent.
-* On `C₂ = {1, s}` with counting volume and coefficients in which `2` is a unit (such as `ℤ[1/2]`),
-  `C₂` has volume `2` and `e_{C₂} = (1/2)(δ₁ + δ_s)` has constant value `1/2`.
-* On `C₂` with counting volume the compact open singleton `{s}` has volume `1`, but
-  `δ_s * δ_s = δ₁ ≠ δ_s`: normalised idempotents are attached to subgroups, not to arbitrary
-  compact open sets of volume `1`.
+* For any such $`U`, $`e_U` takes the value $`\mu(U)^{-1}` on $`U`, vanishes off $`U`, and is
+  idempotent.
+* On $`C_2 = \{1, s\}` with counting volume and coefficients in which $`2` is a unit (such as
+  $`\mathbb{Z}[1/2]`), $`C_2` has volume $`2` and $`e_{C_2} = (1/2)(\delta_1 + \delta_s)` has
+  constant value $`1/2`.
+* On $`C_2` with counting volume the compact open singleton $`\{s\}` has volume $`1`, but
+  $`\delta_s \cdot \delta_s = \delta_1 \ne \delta_s`: normalised idempotents are attached to
+  subgroups, not to arbitrary compact open sets of volume $`1`.
 -/
 
 public section
@@ -30,7 +34,7 @@ namespace TauCeti.Examples.HeckeIdempotent
 
 open HeckeAlgebra
 
-/-! ### 1. The normalised function of a compact open subgroup -/
+/-! ## 1. The normalised function of a compact open subgroup -/
 
 section General
 
@@ -60,21 +64,21 @@ section C2
 
 variable {A : Type*} [CommSemiring A] (μ : HaarMeasureWithValues A (Multiplicative (ZMod 2)))
 
-/-- The compact open singleton `{x}` of `C₂`. -/
+/-- The compact open singleton {lean}`({x} : Set (Multiplicative (ZMod 2)))` of $`C_2`. -/
 abbrev pt (x : Multiplicative (ZMod 2)) : CompactOpens (Multiplicative (ZMod 2)) :=
   ⟨⟨{x}, isCompact_singleton⟩, isOpen_discrete _⟩
 
-/-- The nonidentity element `s` of `C₂`. -/
+/-- The nonidentity element {name}`s` of $`C_2`. -/
 abbrev s : Multiplicative (ZMod 2) := Multiplicative.ofAdd 1
 
-/-- Every point of `C₂` has the volume of the identity. -/
+/-- Every point of $`C_2` has the volume of the identity. -/
 theorem apply_pt (x : Multiplicative (ZMod 2)) : μ (pt x) = μ (pt 1) := by
   rw [← μ.apply_smul x (pt 1)]
   congr 1
   ext y
   simp [CompactOpens.coe_smul, Set.smul_set_singleton]
 
-/-- With counting volume, `C₂` has volume `2`. -/
+/-- With counting volume, $`C_2` has volume $`2`. -/
 theorem apply_top (h1 : μ (pt 1) = 1) :
     μ ((⊤ : OpenSubgroup (Multiplicative (ZMod 2))).toCompactOpens isCompact_univ) = 2 := by
   have htop : (⊤ : OpenSubgroup (Multiplicative (ZMod 2))).toCompactOpens isCompact_univ =
@@ -94,12 +98,12 @@ example (h1 : μ (pt 1) = 1)
     ← apply_top μ h1]
   exact h.mul_val_inv
 
-/-- The point mass `δ_x` at `x ∈ C₂`. -/
+/-- The point mass $`\delta_x` at $`x \in C_2`. -/
 noncomputable def δ (x : Multiplicative (ZMod 2)) : HeckeAlgebra μ :=
   ofCompactlySupported
     ⟨compactOpenIndicator (pt x) 1, compactOpenIndicator_mem_compactlySupported _ 1⟩
 
-/-- The point mass `δ_x` takes the value `1` at `x` and vanishes elsewhere. -/
+/-- The point mass $`\delta_x` takes the value $`1` at {lean}`x` and vanishes elsewhere. -/
 theorem δ_apply (x y : Multiplicative (ZMod 2)) :
     (δ μ x).toCompactlySupported.val y = if y = x then 1 else 0 := by
   simp [δ, Set.indicator_apply]

@@ -8,10 +8,12 @@ module
 import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.Bruhat
 import TauCeti.LinearAlgebra.RootSystem.Weyl.ExtendedAffine.SpecialNode
 
+set_option doc.verso true
+
 /-!
 # Checks for extended affine length and Bruhat order
 
-In type `A₁` the alcove stabilizer in the extended affine Weyl group has two elements. They both
+In type $`A_1` the alcove stabilizer in the extended affine Weyl group has two elements. They both
 have length zero and are incomparable. At the coroot lattice the length-zero subgroup is trivial.
 The rank-one check uses the characterization that the highest root belongs to the base.
 -/

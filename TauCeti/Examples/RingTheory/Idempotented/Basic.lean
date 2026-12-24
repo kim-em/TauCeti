@@ -8,15 +8,17 @@ module
 public import TauCeti.Data.Finsupp.Pointwise
 public import TauCeti.RingTheory.Idempotented.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for idempotented algebras and nondegenerate modules
 
 * A nonzero ring with the zero multiplication is not idempotented.
-* For a nontrivial commutative ring `A`, the algebra `H = ⊕_{n ∈ ℕ} A = ℕ →₀ A` with the
-  componentwise product is idempotented, and the product `∏_n A = ℕ → A`, a module over
-  `A ⊕ H` through the inclusion `H → ∏_n A`, is not nondegenerate: the all-one tuple has no finite
-  local unit.
-* A nondegenerate module is its own nondegenerate part, a module annihilated by `H` has zero
+* For a nontrivial commutative ring $`A`, the algebra $`H = \bigoplus_{n \in \mathbb{N}} A`, that is
+  {forward_lean}`ℕ →₀ A` with the componentwise product is idempotented, and the product
+  $`\prod_n A = \mathbb{N} \to A`, a module over $`A \oplus H` through the inclusion
+  $`H \to \prod_n A`, is not nondegenerate: the all-one tuple has no finite local unit.
+* A nondegenerate module is its own nondegenerate part, a module annihilated by $`H` has zero
   nondegenerate part, and so does the zero module.
 -/
 
@@ -33,14 +35,15 @@ namespace TauCeti.Examples.Idempotented
 
 variable (A : Type*) [CommRing A]
 
-/-- `∏_n A` as a module over the unitization of `⊕_n A`, through the inclusion
-`Finsupp.coeFnNonUnitalAlgHom`. -/
+/-- $`\prod_n A` as a module over the unitization of $`\bigoplus_n A`, through the inclusion
+{name}`Finsupp.coeFnNonUnitalAlgHom`. -/
 noncomputable abbrev piModule : Module (Unitization A (ℕ →₀ A)) (ℕ → A) :=
   Module.compHom (ℕ → A) (Unitization.lift (Finsupp.coeFnNonUnitalAlgHom A)).toRingHom
 
 attribute [local instance] piModule
 
-/-- The action of `A ⊕ (⊕_n A)` on `∏_n A`: apply the inclusion, then multiply. -/
+/-- The action of $`A \oplus (\bigoplus_n A)` on $`\prod_n A`: apply the inclusion, then multiply.
+-/
 theorem piModule_smul (r : Unitization A (ℕ →₀ A)) (m : ℕ → A) :
     r • m = Unitization.lift (Finsupp.coeFnNonUnitalAlgHom A) r * m :=
   rfl
@@ -48,7 +51,7 @@ theorem piModule_smul (r : Unitization A (ℕ →₀ A)) (m : ℕ → A) :
 /-- `⊕_n A` with the componentwise product is idempotented. -/
 example : IsIdempotented (ℕ →₀ A) := inferInstance
 
-/-- **`∏_n A` is not a nondegenerate `⊕_n A`-module** for `A ≠ 0`: a local unit `e` of the
+/-- *`∏_n A` is not a nondegenerate `⊕_n A`-module* for `A ≠ 0`: a local unit `e` of the
 all-one tuple would satisfy `e n = 1` for every `n`, so it would not be finitely supported. -/
 example [Nontrivial A] : ¬IsNondegenerate A (ℕ →₀ A) (ℕ → A) := by
   rw [isNondegenerate_iff]

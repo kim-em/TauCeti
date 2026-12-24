@@ -7,16 +7,19 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Laws
 
+set_option doc.verso true
+
 /-!
 # Examples of laws of arithmetic observations
 
-* The constant observation `7` on `{1, 2, 3, 4}` has mass `1` at `7`, not `1 / 4`.
-* On `{1, 2}` the identity observation has cumulative distribution function `1 / 2` at `1`:
-  the sample starts at `1`, not at `0`, and the endpoint is inclusive.
-* The constant observation `1` has characteristic function `i` at `π / 2`, with the phase
-  `exp (i t x)` and no factor `2 π`.
-* With the scale `s_m = m + 1`, the normalized `ω` and `Ω` observations converge in distribution
-  together, whatever the centers.
+* The constant observation $`7` on {lean}`({1, 2, 3, 4} : Finset ℕ)` has mass $`1` at $`7`, not
+  $`1 / 4`.
+* On {lean}`({1, 2} : Finset ℕ)` the identity observation has cumulative distribution function
+  $`1 / 2` at $`1`: the sample starts at $`1`, not at $`0`, and the endpoint is inclusive.
+* The constant observation $`1` has characteristic function $`i` at $`\pi / 2`, with the phase
+  $`\exp(i(t, x))` and no factor $`2 \pi`.
+* With the scale $`s_m = m + 1`, the normalized $`\omega` and $`\Omega` observations converge in
+  distribution together, whatever the centers.
 -/
 
 open Filter Finset MeasureTheory ProbabilityTheory TauCeti.Probability

@@ -8,11 +8,13 @@ module
 import TauCeti.Probability.RandomWalk.Endpoints
 import TauCeti.Probability.RandomWalk.FirstReturn
 
+set_option doc.verso true
+
 /-!
 # First returns of the simple random walk
 
 The first three possible excursion lengths are two, four and six. Their probabilities
-are the successive differences of the return probabilities `1`, `1/2`, `3/8` and `5/16`.
+are the successive differences of the return probabilities $`1`, $`1/2`, $`3/8` and $`5/16`.
 -/
 
 open MeasureTheory TauCeti.Probability

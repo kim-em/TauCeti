@@ -7,14 +7,16 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Category
 
+set_option doc.verso true
+
 /-!
 # Examples for the category of smooth representations
 
-For a discrete group the inclusion `SmoothRep A G ⥤ Rep A G` is an equivalence and every counit
-of the smooth-part adjunction is invertible. The counit sends a smooth vector to its underlying
-vector, the smooth part of a morphism acts as the morphism itself, and the smooth part of the zero
-representation is a zero object. The endomorphisms of the trivial smooth representation on `A` are
-the scalars.
+For a discrete group the inclusion $`\operatorname{SmoothRep}(A, G) \to \operatorname{Rep}(A, G)` is
+an equivalence and every counit of the smooth-part adjunction is invertible. The counit sends a
+smooth vector to its underlying vector, the smooth part of a morphism acts as the morphism itself,
+and the smooth part of the zero representation is a zero object. The endomorphisms of the trivial
+smooth representation on $`A` are the scalars.
 -/
 
 public section

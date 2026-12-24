@@ -9,13 +9,15 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.ComputeDegree
 import TauCeti.NumberTheory.ArithmeticStatistics.LocalDiscriminant.PMaximal
 
-/-!
-# Examples of `p`-maximal polynomials
+set_option doc.verso true
 
-Linear polynomials are `p`-maximal, `X ^ 2` is never `p`-maximal, and `X ^ 2 - 3` is `3`-maximal
-although `3` divides its discriminant `12`: `p`-maximality is strictly weaker than a unit
-discriminant. Three quarters of the pairs of residues modulo `4` are the lower coefficients of a
-`2`-maximal monic quadratic.
+/-!
+# Examples of $`p`-maximal polynomials
+
+Linear polynomials are $`p`-maximal, $`X^2` is never $`p`-maximal, and $`X^2 - 3` is $`3`-maximal
+although $`3` divides its discriminant $`12`: $`p`-maximality is strictly weaker than a unit
+discriminant. Three quarters of the pairs of residues modulo $`4` are the lower coefficients of a
+$`2`-maximal monic quadratic.
 -/
 
 open Polynomial

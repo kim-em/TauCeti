@@ -8,13 +8,15 @@ module
 import Mathlib.ModelTheory.Graph
 import TauCeti.ModelTheory.RelationalConfiguration.Complexity
 
+set_option doc.verso true
+
 /-!
 # Examples: clopen, closed and Gδ model classes
 
-For a binary relation symbol `R`, the configurations on `ℕ` satisfying the `∀∃` sentence
-`∀ x, ∃ y, R(x, y)` form a Gδ set, hence a Polish space in the subspace topology. Irreflexivity of
-`R` is a universal sentence, so its model class is closed, and the simple-graph theory, whose
-axioms are universal, has a closed model class on every carrier.
+For a binary relation symbol $`R`, the configurations on $`\mathbb{N}` satisfying the
+$`\forall\exists` sentence $`\forall x, \exists y, R(x, y)` form a Gδ set, hence a Polish space in
+the subspace topology. Irreflexivity of $`R` is a universal sentence, so its model class is closed,
+and the simple-graph theory, whose axioms are universal, has a closed model class on every carrier.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration BoundedFormula

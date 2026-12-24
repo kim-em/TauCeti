@@ -8,11 +8,13 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.BorelSpace
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Unique
 
-/-!
-# `GL₁` of the adeles and the ideles
+set_option doc.verso true
 
-For `n = 1`, the matrix-units topology and Borel structure of `GL₁(𝔸_F)` agree with those of the
-ideles `𝔸_Fˣ`, through the entry of a `1 × 1` matrix.
+/-!
+# $`\operatorname{GL}_1` of the adeles and the ideles
+
+For $`n = 1`, the matrix-units topology and Borel structure of $`\operatorname{GL}_1(\mathbb{A}_F)`
+agree with those of the ideles $`\mathbb{A}_F^x`, through the entry of a $`1 \times 1` matrix.
 -/
 
 public section

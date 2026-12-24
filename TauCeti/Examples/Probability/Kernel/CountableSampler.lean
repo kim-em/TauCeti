@@ -9,28 +9,32 @@ public import TauCeti.Probability.Kernel.CountableSampler
 public import TauCeti.Probability.Distributions.Geometric.Basic
 public import TauCeti.Probability.Quantile.Discrete
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: endpoint conventions of cumulative-weight samplers
 
-Worked values of `MeasureTheory.Measure.countableSampler` and
-`MeasureTheory.Measure.natSampler`, which send a uniform variable `u ∈ [0,1)` to the state
-whose left-closed, right-open cumulative-mass interval contains `u`.
+Worked values of {name}`MeasureTheory.Measure.countableSampler` and
+{name}`MeasureTheory.Measure.natSampler`, which send a uniform variable $`u \in [0,1)` to the state
+whose left-closed, right-open cumulative-mass interval contains $`u`.
 
-* For the weights `1/2, 0, 1/2` on `{0, 1, 2}`, enumerated in their natural order, the sampler
-  sends `[0, 1/2)` to `0` and `[1/2, 1)` to `2`, and never returns the weight-zero state `1`.
-  With closed intervals the point `1/2` would lie in the intervals of all three states, the
-  degenerate interval `{1/2}` of the state `1` included, so a closed-interval rule is not even
-  well defined there. At the level `1/2` the sampler returns `2`, the upper quantile of the
-  index law, while its lower quantile is `0`.
-* For the geometric weights `2^{-(k+1)}` on `ℕ` (`halfGeometric`), the cumulative masses are
-  `1 - 2^{-k}`, and `[1 - 2^{-k}, 1 - 2^{-k-1})` goes to `k`. These intervals cover `[0,1)`
-  exactly: every `u < 1` lies in one of them and `u = 1` in none, which is why the sampler is
-  defined on `[0,1)`.
+* For the weights $`1/2, 0, 1/2` on $`\{0, 1, 2\}`, enumerated in their natural order, the sampler
+  sends $`[0, 1/2)` to $`0` and $`[1/2, 1)` to $`2`, and never returns the weight-zero state $`1`.
+  With closed intervals the point $`1/2` would lie in the intervals of all three states, the
+  degenerate interval $`\{1/2\}` of the state $`1` included, so a closed-interval rule is not even
+  well defined there. At the level $`1/2` the sampler returns $`2`, the upper quantile of the
+  index law, while its lower quantile is $`0`.
+* For the geometric weights $`2^{-(k+1)}` on $`\mathbb{N}`
+  ({forward (full := TauCeti.Examples.CountableSampler.halfGeometric)}`halfGeometric`), the
+  cumulative masses are $`1 - 2^{-k}`, and $`[1 - 2^{-k}, 1 - 2^{-k-1})` goes to $`k`. These
+  intervals cover $`[0,1)` exactly: every $`u < 1` lies in one of them and $`u = 1` in none, which
+  is why the sampler is defined on $`[0,1)`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1, for simulating a chain
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1, for simulating a chain
   from cumulative weights.
 -/
 
@@ -43,14 +47,14 @@ open scoped ENNReal
 
 namespace TauCeti.Examples.CountableSampler
 
-/-! ### Weights `1/2, 0, 1/2` on `{0, 1, 2}` -/
+/-! ### Weights $`1/2, 0, 1/2` on $`\{0, 1, 2\}` -/
 
-/-- The law on `{0, 1, 2}` with weights `1/2`, `0` and `1/2`. -/
+/-- The law on $`\{0, 1, 2\}` with weights $`1/2`, $`0` and $`1/2`. -/
 def halfZeroHalf : Measure (Fin 3) :=
   (2⁻¹ : ℝ≥0∞) • (Measure.dirac 0 + Measure.dirac 2)
 
-/-- The mass of a set under `halfZeroHalf` collects `1/2` from each of the states `0` and `2`
-it contains. -/
+/-- The mass of a set under {name}`halfZeroHalf` collects $`1/2` from each of the states $`0` and
+$`2` it contains. -/
 theorem halfZeroHalf_real (s : Set (Fin 3)) [DecidablePred (· ∈ s)] :
     halfZeroHalf.real s = (if 0 ∈ s then 1 / 2 else 0) + (if 2 ∈ s then 1 / 2 else 0) := by
   simp only [measureReal_def, halfZeroHalf, smul_apply, add_apply,
@@ -113,9 +117,9 @@ example :
       halfZeroHalf_real]
     norm_num
 
-/-! ### Geometric weights `2^{-(k+1)}` on `ℕ` -/
+/-! ### Geometric weights $`2^{-(k+1)}` on $`\mathbb{N}` -/
 
-/-- The geometric law of parameter `1/2`, with weights `2^{-(k+1)}` on `ℕ`. -/
+/-- The geometric law of parameter $`1/2`, with weights $`2^{-(k+1)}` on $`\mathbb{N}`. -/
 def halfGeometric : Measure ℕ := geometricMeasure ⟨1 / 2, by norm_num, by norm_num⟩
 
 instance : IsProbabilityMeasure halfGeometric := by
@@ -126,12 +130,12 @@ private theorem one_sub_half_pow (k : ℕ) : (1 - 1 / 2 : ℝ) ^ k = (2 ^ k)⁻�
   rw [← inv_pow]
   norm_num
 
-/-- The cumulative mass of `halfGeometric` strictly below `k` is `1 - 2^{-k}`. -/
+/-- The cumulative mass of {name}`halfGeometric` strictly below {lean}`k` is $`1 - 2^{-k}`. -/
 theorem halfGeometric_real_Iio (k : ℕ) : halfGeometric.real (Iio k) = 1 - (2 ^ k)⁻¹ := by
   rw [← Iio_def, halfGeometric, geometricMeasure_real_Iio (by simp [← unitInterval.coe_ne_zero]),
     Subtype.coe_mk, one_sub_half_pow]
 
-/-- The cumulative mass of `halfGeometric` up to `k` is `1 - 2^{-(k+1)}`. -/
+/-- The cumulative mass of {name}`halfGeometric` up to {lean}`k` is $`1 - 2^{-(k+1)}`. -/
 theorem halfGeometric_real_Iic (k : ℕ) :
     halfGeometric.real (Iic k) = 1 - (2 ^ (k + 1))⁻¹ := by
   rw [← Iic_def, halfGeometric, geometricMeasure_real_Iic (by simp [← unitInterval.coe_ne_zero]),

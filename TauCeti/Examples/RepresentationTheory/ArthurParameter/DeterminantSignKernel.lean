@@ -8,15 +8,17 @@ module
 public import TauCeti.RepresentationTheory.ArthurParameter.DeterminantSignKernel
 import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso true
+
 /-!
 # Checks for the determinant constraint on sign vectors
 
-* A single summand of dimension three (the parameter of dual `SO₃`) leaves only the zero sign
-  vector, although the unrestricted sign group is `ZMod 2`.
+* A single summand of dimension three (the parameter of dual $`\operatorname{SO}_3`) leaves only the
+  zero sign vector, although the unrestricted sign group is {lean}`ZMod 2`.
 * With no summands the kernel is the whole (trivial) sign group.
-* For two odd-dimensional summands, membership is `s 0 = s 1`, and two of the four sign vectors
+* For two odd-dimensional summands, membership is $`s(0) = s(1)`, and two of the four sign vectors
   are admissible.
-* For dimensions `(1, 2)`, membership is `s 0 = 0`: the sign of the even block stays free.
+* For dimensions $`(1, 2)`, membership is $`s(0) = 0`: the sign of the even block stays free.
 -/
 
 public section

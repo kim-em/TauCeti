@@ -9,15 +9,18 @@ public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Monomial
 public import TauCeti.NumberTheory.ModularForms.ArithmeticSubgroups
 
+set_option doc.verso true
+
 /-!
 # Split Cartan levels: examples
 
-The split Cartan subgroup `C_s(ℓ)` of `GL₂(𝔽_ℓ)` is the diagonal torus and `C_s⁺(ℓ)` is the
-monomial subgroup. Both contain `-1`, so their projective indices are their indices:
-`[GL₂(𝔽₁₃) : ±C_s⁺(13)] = 91` and `[GL₂(𝔽₁₃) : ±C_s(13)] = 182`. At `ℓ = 2` the monomial
-subgroup has order `2` and index `3`, while the normalizer of the (trivial) split Cartan
-subgroup is all of `GL₂(𝔽₂)`, of order `6`. The determinant is surjective on `C_s(13)` and
-`C_s⁺(13)`, and `C_s(13)` has index `2` in `C_s⁺(13)`.
+The split Cartan subgroup $`C_s(\mathcal{l})` of $`\operatorname{GL}_2(\mathbb{F}_{\mathcal{l}})` is
+the diagonal torus and $`C_s^+(\mathcal{l})` is the monomial subgroup. Both contain $`-1`, so their
+projective indices are their indices: $`[\operatorname{GL}_2(\mathbb{F}_{13}) : \pm C_s^+(13)] = 91`
+and $`[\operatorname{GL}_2(\mathbb{F}_{13}) : \pm C_s(13)] = 182`. At $`\mathcal{l} = 2` the
+monomial subgroup has order $`2` and index $`3`, while the normalizer of the (trivial) split Cartan
+subgroup is all of $`\operatorname{GL}_2(\mathbb{F}_2)`, of order $`6`. The determinant is
+surjective on $`C_s(13)` and $`C_s^+(13)`, and $`C_s(13)` has index $`2` in $`C_s^+(13)`.
 -/
 
 public section

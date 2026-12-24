@@ -13,18 +13,20 @@ import TauCeti.Algebra.Module.Injective.TrivSqZeroExt
 import TauCeti.RingTheory.MvPolynomial.FirstJet
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # The injective envelope of the residue field at a doubled point
 
-The quotient of a polynomial ring in `n` variables over `k` by the square of its variable ideal
-is the trivial square-zero extension of `k` by `kⁿ`. The `k`-linear dual of the regular module
+The quotient of a polynomial ring in $`n` variables over $`k` by the square of its variable ideal
+is the trivial square-zero extension of $`k` by $`k^n`. The $`k`-linear dual of the regular module
 is the injective envelope of the residue field. The envelope and the regular module have length
-`n + 1` and are nonisomorphic if `n ≥ 2`. In particular, for `k[X,Y]/(X,Y)²` both have length
+$`n + 1` and are nonisomorphic if $`n \ge 2`. In particular, for $`k[X,Y]/(X,Y)^2` both have length
 three.
 
 ## References
 
-* M. Auslander, I. Reiten and S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten and S. O. Smalø, _Representation Theory of Artin Algebras_,
   Corollary II.3.2(a) and Proposition II.4.6.
 -/
 

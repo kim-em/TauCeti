@@ -7,28 +7,31 @@ module
 
 public import TauCeti.NumberTheory.SerreWeight.ProjectiveInertia
 
+set_option doc.verso true
+
 /-!
 # Examples of Serre's weight table
 
-Concrete values of `TauCeti.SerreWeightData.weight` and `TauCeti.SerreWeightData.edixhovenWeight`:
+Concrete values of {name}`TauCeti.SerreWeightData.weight` and
+{name}`TauCeti.SerreWeightData.edixhovenWeight`:
 
-* the `p`-torsion of a supersingular elliptic curve (niveau two, `(0, 1)`) has weight `2`, and
-  unramified data have weight `p`, not the value `1` of the tame formula;
-* at `p = 5` the niveau-two data `(1, 3)` have weight `9 = 3 + 1 * (5 + 1)`, and three twists by
-  `χ` (one twist by `χ⁻¹`) give the data `(0, 2)` of weight `3`;
-* the generic wild rows `(1, 3)` and `(3, 1)` at `p = 5` both have weight `9`;
-* the peu and très ramifiée extensions of `1` by `χ` have weights `2` and `p + 1` for odd `p`,
-  and `2` and `4` for `p = 2`, while their wild exponents agree;
-* Edixhoven's weight is `1` on unramified data and `3` on dyadic très ramifiée data;
-* at `p = 5`, the three rows `(0, 2)` coming from Fontaine–Laffaille weights `{0, 2}` have weight
-  `3`;
-* at `p = 7` the bad-dihedral weights are attained: the niveau-one row `(0, 3)` and the niveau-two
-  row `(0, 4)` have projective inertia of order two and weights `4 = (7 + 1) / 2` and
-  `5 = (7 + 3) / 2`, while the row `(0, 2)` of weight `3` has projective inertia of order three;
-* at `p = 3` the supersingular row `(0, 1)` has weight `2 = (3 + 1) / 2` but projective inertia of
-  order four, and the très ramifiée row `(0, 1)` has inertial ratio `χ` of order two (additive
-  order of `ratioExponent` two) and weight `4`, so the bad-dihedral constraint needs tame data,
-  where that order is the order of projective inertia.
+* the $`p`-torsion of a supersingular elliptic curve (niveau two, $`(0, 1)`) has weight $`2`, and
+  unramified data have weight $`p`, not the value $`1` of the tame formula;
+* at $`p = 5` the niveau-two data $`(1, 3)` have weight $`9 = 3 + 1 \cdot (5 + 1)`, and three twists
+  by $`\chi` (one twist by $`\chi^{-1}`) give the data $`(0, 2)` of weight $`3`;
+* the generic wild rows $`(1, 3)` and $`(3, 1)` at $`p = 5` both have weight $`9`;
+* the peu and très ramifiée extensions of $`1` by $`\chi` have weights $`2` and $`p + 1` for odd
+  $`p`, and $`2` and $`4` for $`p = 2`, while their wild exponents agree;
+* Edixhoven's weight is $`1` on unramified data and $`3` on dyadic très ramifiée data;
+* at $`p = 5`, the three rows $`(0, 2)` coming from Fontaine–Laffaille weights $`\{0, 2\}` have
+  weight $`3`;
+* at $`p = 7` the bad-dihedral weights are attained: the niveau-one row $`(0, 3)` and the niveau-two
+  row $`(0, 4)` have projective inertia of order two and weights $`4 = (7 + 1) / 2` and
+  $`5 = (7 + 3) / 2`, while the row $`(0, 2)` of weight $`3` has projective inertia of order three;
+* at $`p = 3` the supersingular row $`(0, 1)` has weight $`2 = (3 + 1) / 2` but projective inertia
+  of order four, and the très ramifiée row $`(0, 1)` has inertial ratio $`\chi` of order two
+  (additive order of {name}`TauCeti.SerreWeightData.ratioExponent` two) and weight $`4`, so the
+  bad-dihedral constraint needs tame data, where that order is the order of projective inertia.
 -/
 
 public section

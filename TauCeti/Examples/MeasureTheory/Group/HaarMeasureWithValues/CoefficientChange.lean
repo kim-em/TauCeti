@@ -8,12 +8,14 @@ module
 import Mathlib.Data.ZMod.Basic
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.CoefficientChange
 
+set_option doc.verso true
+
 /-!
 # Examples: change of coefficients for Hecke algebras
 
 * Changing coefficients along the identity does not change the underlying function.
-* For a compact open subgroup `U` of volume `2` over `ℤ`, `1_U ⋆ 1_U = 2 • 1_U` becomes zero
-  after reduction modulo `2`.
+* For a compact open subgroup $`U` of volume $`2` over $`\mathbb{Z}`, $`1_U \star 1_U = 2 \cdot 1_U`
+  becomes zero after reduction modulo $`2`.
 -/
 
 open TopologicalSpace LocallyConstant

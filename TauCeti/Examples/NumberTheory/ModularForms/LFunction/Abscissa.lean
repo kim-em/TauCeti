@@ -17,24 +17,28 @@ import TauCeti.NumberTheory.LSeries.RiemannZeta.Meromorphic
 import TauCeti.NumberTheory.ModularForms.LFunction.Abscissa
 import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the abscissa of convergence
 
-The `q`-expansion coefficients `240 σ₃(n)` of the Eisenstein series `E₄` give the L-series
-`240 ζ(s) ζ(s - 3)` on `Re s > 4`. It converges absolutely exactly there, so its abscissa of
-absolute convergence is `4`: the bound `k` of
-`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le` is attained in
-weight `4`. As real `x ↓ 4`, `(x - 4) L(E₄, x) → 240 ζ(4) = 8π⁴/3`, where `L(E₄, x)` is
-Mathlib's `LSeries` of the coefficients. Its zeta product gives a meromorphic continuation
-with a simple pole at `4`. The constant coefficient of `E₄` is `1`, so it is not cuspidal.
+The $`q`-expansion coefficients $`240 \sigma_3(n)` of the Eisenstein series $`E_4` give the L-series
+$`240 \zeta(s) \zeta(s - 3)` on $`\operatorname{Re} s > 4`. It converges absolutely exactly there,
+so its abscissa of absolute convergence is $`4`: the bound $`k` of
+{name}`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le` is attained in
+weight $`4`. As real $`x \downarrow 4`, $`(x - 4) L(E_4, x) \to 240 \zeta(4) = 8\pi^4/3`, where
+$`L(E_4, x)` is Mathlib's {name}`LSeries` of the coefficients. Its zeta product gives a meromorphic
+continuation with a simple pole at $`4`. The constant coefficient of $`E_4` is $`1`, so it is not
+cuspidal.
 
-* For `Δ` the cusp bound `(k + 1) / 2 = 13 / 2` (`CuspForm.abscissaOfAbsConv_qExpansion_coeff_le`)
-  gives the safe bound `7`, and the bound `k = 12` of
-  `TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le` also holds. The
-  abscissa of `Δ` is not `12`: that bound is not attained, and it does not replace the cusp bound.
-* In weight one the bound is `1`.
-* The zero form, and every form of weight `0`, has abscissa `⊥ = -∞`, which satisfies every upper
-  bound.
+* For $`\Delta` the cusp bound $`(k + 1) / 2 = 13 / 2`
+  ({name}`CuspForm.abscissaOfAbsConv_qExpansion_coeff_le`) gives the safe bound $`7`, and the bound
+  $`k = 12` of {name}`TauCeti.ModularFormClass.abscissaOfAbsConv_qExpansion_coeff_le_of_Gamma1_le`
+  also holds. The abscissa of $`\Delta` is not $`12`: that bound is not attained, and it does not
+  replace the cusp bound.
+* In weight one the bound is $`1`.
+* The zero form, and every form of weight $`0`, has abscissa $`\bot = -\infty`, which satisfies
+  every upper bound.
 -/
 
 public section
@@ -51,29 +55,29 @@ private theorem coeff_E₄_eq {n : ℕ} (hn : n ≠ 0) :
     (Nat.cast_ofNat : ((3 : ℕ) : ℂ) = 3).symm, sigmaC_natCast]
   simp
 
-/-- `L(E₄, s) = 240 ζ(s) ζ(s - 3)` for `Re s > 4`. -/
+/-- $`L(E_4, s) = 240 \zeta(s) \zeta(s - 3)` for $`\operatorname{Re} s > 4`. -/
 theorem LSeries_E₄ {s : ℂ} (hs : 4 < s.re) :
     LSeries (fun n ↦ (qExpansion 1 E₄).coeff n) s =
       240 * (riemannZeta s * riemannZeta (s - 3)) := by
   rw [LSeries_congr (fun hn ↦ coeff_E₄_eq hn) s, LSeries_smul,
     LSeries_sigmaC (by norm_num; linarith)]
 
-/-- The L-series of `E₄` converges absolutely exactly on `Re s > 4`. -/
+/-- The L-series of {name}`E₄` converges absolutely exactly on $`\operatorname{Re} s > 4`. -/
 theorem LSeriesSummable_E₄_iff {s : ℂ} :
     LSeriesSummable (fun n ↦ (qExpansion 1 E₄).coeff n) s ↔ 4 < s.re := by
   rw [LSeriesSummable_congr s (fun hn ↦ coeff_E₄_eq hn), LSeriesSummable.smul_iff (by norm_num),
     LSeriesSummable_sigmaC_iff]
   norm_num
 
-/-- The abscissa of absolute convergence of `L(E₄, s)` is `4`. -/
+/-- The abscissa of absolute convergence of $`L(E_4, s)` is $`4`. -/
 theorem abscissaOfAbsConv_E₄ :
     LSeries.abscissaOfAbsConv (fun n ↦ (qExpansion 1 E₄).coeff n) = 4 := by
   have h := TauCeti.LSeries.abscissaOfAbsConv_eq_of_LSeriesSummable_iff
     (f := fun n ↦ (qExpansion 1 E₄).coeff n) (a := 4) fun _ ↦ LSeriesSummable_E₄_iff
   exact_mod_cast h
 
-/-- `(x - 4) L(E₄, x) → 240 ζ(4) = 8π⁴/3` as real `x ↓ 4`, where `L(E₄, x)` is Mathlib's
-`LSeries` of the coefficients. -/
+/-- $`(x - 4) L(E_4, x) \to 240 \zeta(4) = 8\pi^4/3` as real $`x \downarrow 4`, where $`L(E_4, x)`
+is Mathlib's {name}`LSeries` of the coefficients. -/
 theorem tendsto_sub_four_mul_LSeries_E₄ :
     Tendsto (fun x : ℝ ↦ ((x : ℂ) - 4) * LSeries (fun n ↦ (qExpansion 1 E₄).coeff n) x)
       (𝓝[>] 4) (𝓝 (8 * (π : ℂ) ^ 4 / 3)) := by
@@ -96,8 +100,8 @@ theorem tendsto_sub_four_mul_LSeries_E₄ :
     push_cast
     ring
 
-/-- The zeta product continues the coefficient L-series of `E₄` from `Re s > 4` and has a
-simple pole at `4`. -/
+/-- The zeta product continues the coefficient L-series of {name}`E₄` from
+$`\operatorname{Re} s > 4` and has a simple pole at $`4`. -/
 theorem LSeries_E₄_hasMeromorphicContinuationAt_four :
     let F := fun s : ℂ ↦ 240 * (riemannZeta s * riemannZeta (s - 3))
     (∀ s : ℂ, 4 < s.re → LSeries (fun n ↦ (qExpansion 1 E₄).coeff n) s = F s) ∧

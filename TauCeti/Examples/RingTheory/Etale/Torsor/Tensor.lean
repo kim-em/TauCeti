@@ -8,6 +8,8 @@ module
 import TauCeti.RingTheory.Etale.Torsor.Tensor
 import TauCeti.RingTheory.Etale.Torsor.Trivial
 
+set_option doc.verso true
+
 /-!
 # Tests for tensor products of finite étale torsors
 

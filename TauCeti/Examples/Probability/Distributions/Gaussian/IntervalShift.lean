@@ -10,24 +10,27 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.DecimalBounds
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.DecimalBounds
 
+set_option doc.verso true
+
 /-!
 # Decimal checks for shifting intervals under the standard Gaussian measure
 
-With `φ = gaussianPDFReal 0 1` and `Φ = cdf (gaussianReal 0 1)`, the interval `(a, b)` has
-Gaussian measure `Φ(b) − Φ(a)` and Gaussian perimeter `φ(a) + φ(b)`.
+With $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` and
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`, the interval $`(a, b)` has Gaussian
+measure $`\Phi(b) - \Phi(a)` and Gaussian perimeter $`\varphi(a) + \varphi(b)`.
 
-* `(0, 1)` has measure `0.341345` and perimeter `0.640913`; its right shift to a half-line is
-  `(0.408796, ∞)`, of measure `0.341345` and perimeter `0.366963`, up to `10⁻⁶`.
-* Negative control: `(−1, 0)` has `a + b < 0`, and its right shifts `(−0.9, 0.063724)` and
-  `(−0.5, 0.385003)`, of the same measure up to `10⁻⁶`, have perimeters `0.664218` and `0.722510`,
-  both larger than `0.640913`.
+* $`(0, 1)` has measure $`0.341345` and perimeter $`0.640913`; its right shift to a half-line is
+  $`(0.408796, \infty)`, of measure $`0.341345` and perimeter $`0.366963`, up to $`10^{-6}`.
+* Negative control: $`(-1, 0)` has $`a + b < 0`, and its right shifts $`(-0.9, 0.063724)` and
+  $`(-0.5, 0.385003)`, of the same measure up to $`10^{-6}`, have perimeters $`0.664218` and
+  $`0.722510`, both larger than $`0.640913`.
 
-The value `v` is checked as `|x − v| < 5 · 10⁻⁷`, or `< 10⁻⁶` where the endpoints are rounded.
-The tails come from partial sums of the alternating Maclaurin series of the error function
-(`TauCeti.Probability.mul_sum_range_two_mul_le_cdf_gaussianReal_sub_half`,
-`TauCeti.Probability.cdf_gaussianReal_sub_half_le_mul_sum_range_two_mul_add_one`) and the bounds
-`Real.inv_sqrt_two_mul_pi_gt_d8`, `Real.inv_sqrt_two_mul_pi_lt_d8` on `(2π)^{−1/2}`, the density
-from `TauCeti.Probability.gaussianPDFReal_zero_one_bounds`.
+The value $`v` is checked as $`|x - v| < 5 \cdot 10^{-7}`, or $`< 10^{-6}` where the endpoints are
+rounded. The tails come from partial sums of the alternating Maclaurin series of the error function
+({name}`TauCeti.Probability.mul_sum_range_two_mul_le_cdf_gaussianReal_sub_half`,
+{name}`TauCeti.Probability.cdf_gaussianReal_sub_half_le_mul_sum_range_two_mul_add_one`) and the
+bounds {name}`Real.inv_sqrt_two_mul_pi_gt_d8`, {name}`Real.inv_sqrt_two_mul_pi_lt_d8` on
+$`(2\pi)^{-1/2}`, the density from {name}`TauCeti.Probability.gaussianPDFReal_zero_one_bounds`.
 -/
 
 open Finset ProbabilityTheory Real TauCeti.Probability
@@ -36,7 +39,7 @@ public noncomputable section
 
 namespace TauCeti.Examples.GaussianIntervalShift
 
-/-- Two-sided bounds on `Φ(r) − 1/2` from the first ten and eleven terms of the error function
+/-- Two-sided bounds on $`\Phi(r) - 1/2` from the first ten and eleven terms of the error function
 series. -/
 private theorem cdf_bounds {r : ℝ} (hr : 0 ≤ r) (hr6 : r ^ 2 ≤ 6) :
     r / √(2 * π) * ∑ i ∈ range (2 * 5),
@@ -48,7 +51,7 @@ private theorem cdf_bounds {r : ℝ} (hr : 0 ≤ r) (hr6 : r ^ 2 ≤ 6) :
   ⟨mul_sum_range_two_mul_le_cdf_gaussianReal_sub_half hr hr6 5,
     cdf_gaussianReal_sub_half_le_mul_sum_range_two_mul_add_one hr hr6 5⟩
 
-/-- `φ(0) + φ(1) = 0.640913`: the Gaussian perimeter of `(0, 1)`. -/
+/-- $`\varphi(0) + \varphi(1) = 0.640913`: the Gaussian perimeter of $`(0, 1)`. -/
 theorem abs_gaussianPDFReal_zero_add_gaussianPDFReal_one_sub_lt :
     |(gaussianPDFReal 0 1 0 + gaussianPDFReal 0 1 1) - 0.640913| < 5e-7 := by
   rw [gaussianPDFReal_zero_one, gaussianPDFReal_zero_one, abs_sub_lt_iff]

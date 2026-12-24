@@ -8,14 +8,19 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Restricted.Coeff
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Check: the algebraic tensor product of two Tate algebras is not complete
 
-For a prime `p`, the series `Σₙ pⁿTⁿSⁿ` of `ℚ_p⟨T⟩ ⊗̂_{ℚ_p} ℚ_p⟨S⟩ ≃ ℚ_p⟨T, S⟩` is not the image of
-an element of the algebraic tensor product `ℚ_p⟨T⟩ ⊗_{ℚ_p} ℚ_p⟨S⟩`: its matrix of coefficients
-is diagonal with nonzero entries `pⁿ`, of infinite rank, while the image of a finite sum of pure
-tensors has a coefficient matrix of finite rank. So the comparison of completed and algebraic
-tensor products for finite algebras needs its finiteness hypothesis, including for `p = 2`.
+For a prime $`p`, the series $`\Sigma_n p^nT^nS^n` of
+$`\mathbb{Q}_p\langle T\rangle \mathbin{\widehat{\otimes}}_{\mathbb{Q}_p} \mathbb{Q}_p\langle S\rangle \simeq \mathbb{Q}_p\langle T, S\rangle`
+is not the image of an element of the algebraic tensor product
+$`\mathbb{Q}_p\langle T\rangle \otimes_{\mathbb{Q}_p} \mathbb{Q}_p\langle S\rangle`: its matrix of
+coefficients is diagonal with nonzero entries $`p^n`, of infinite rank, while the image of a finite
+sum of pure tensors has a coefficient matrix of finite rank. So the comparison of completed and
+algebraic tensor products for finite algebras needs its finiteness hypothesis, including for
+$`p = 2`.
 -/
 
 public section
@@ -26,7 +31,7 @@ namespace TauCeti.Examples.PolydiscCoeff
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- `p` is topologically nilpotent in `ℚ_p`. -/
+/-- {lean}`p` is topologically nilpotent in $`\mathbb{Q}_p`. -/
 theorem isTopologicallyNilpotent_p : IsTopologicallyNilpotent (p : ℚ_[p]) :=
   tendsto_pow_atTop_nhds_zero_of_norm_lt_one Padic.norm_p_lt_one
 

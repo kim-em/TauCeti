@@ -10,39 +10,43 @@ public import TauCeti.NumberTheory.NewtonPolygon.Mul
 public import TauCeti.NumberTheory.Padics.LogGauge
 import TauCeti.Algebra.Polynomial.LinearFactor.Basic
 
+set_option doc.verso true
+
 /-!
 # Newton polygons of products, sums and polynomials vanishing at zero
 
-Worked examples testing the product, addition and root-counting theorems for Newton polygons
-against the standard small cases. Over `ℚ_[p]` the valuation is `TauCeti.padicRealValuation p`,
-normalised by `v(p) = 1`; the remaining examples hold for every real additive valuation `v` on a
-ring.
+Worked examples testing the product, addition and root-counting theorems for Newton polygons against
+the standard small cases. Over $`\mathbb{Q}_p` the valuation is {name}`TauCeti.padicRealValuation`
+$`p`, normalised by $`v(p) = 1`; the remaining examples hold for every real additive valuation $`v`
+on a ring.
 
-* **A product of linear factors.** `(1 - X) (1 - p X)` has the finite slopes `0` and `1`, those
-  of its two factors (`Polynomial.newtonSlopes_mul`, `Polynomial.newtonSlopes_one_sub_C_mul_X`).
-* **A local product law without a global one.** In `R⟦X⟧`, the geometric series `∑ Xⁿ` and
-  `1 - X` have product `1` (`PowerSeries.mk_one_mul_one_sub_eq_one`). The Newton polygon of
-  `∑ Xⁿ` is the horizontal half-line of height `0`, so the Minkowski sum of the two polygons is
-  that half-line, while the polygon of the product is a single point. The supporting values of
-  the product are the sums of those of the factors exactly at the slopes `σ ≤ 0`, which
-  correspond to the radii `r ≤ 1` when `v` comes from a norm. At every slope `σ < 0`, where
-  `∑ Xⁿ` converges, the finite faces of the factors and of the product are all the single index
-  `0`, as the local product law `PowerSeries.isFiniteFace_newtonPolygon_mul` requires.
-* **Sums.** The Newton polygon of `1 + X ^ 2` has height `0` at the index `1`, where both `1` and
-  `X ^ 2` have the coefficient `0`. So the pointwise minimum of the Newton polygons of `1` and
-  `X ^ 2`, which is `⊤` at the index `1`, is not a lower bound for the polygon of their sum; its
+* *A product of linear factors.* $`(1 - X)(1 - pX)` has the finite slopes $`0` and $`1`, those of
+  its two factors ({name}`Polynomial.newtonSlopes_mul`,
+  {name}`Polynomial.newtonSlopes_one_sub_C_mul_X`).
+* *A local product law without a global one.* In $`R[[X]]`, the geometric series $`\sum X^n` and
+  $`1 - X` have product $`1` ({name}`PowerSeries.mk_one_mul_one_sub_eq_one`). The Newton polygon of
+  $`\sum X^n` is the horizontal half-line of height $`0`, so the Minkowski sum of the two polygons
+  is that half-line, while the polygon of the product is a single point. The supporting values of
+  the product are the sums of those of the factors exactly at the slopes $`\sigma \le 0`, which
+  correspond to the radii $`r \le 1` when $`v` comes from a norm. At every slope $`\sigma < 0`,
+  where $`\sum X^n` converges, the finite faces of the factors and of the product are all the single
+  index $`0`, as the local product law {name}`PowerSeries.isFiniteFace_newtonPolygon_mul` requires.
+* *Sums.* The Newton polygon of $`1 + X^2` has height $`0` at the index $`1`, where both $`1` and
+  $`X^2` have the coefficient $`0`. So the pointwise minimum of the Newton polygons of $`1` and
+  $`X^2`, which is $`\top` at the index $`1`, is not a lower bound for the polygon of their sum; its
   lower convex envelope is, and here it equals that polygon, the equality case of
-  `Polynomial.lowerConvexEnvelope_inf_le_newtonPolygon_add`.
-* **Roots at zero.** `X ^ 2 (1 - p X)` has the roots `0, 0, p⁻¹` but the single finite slope `1`:
-  the double root `0` contributes no slope, and the finite slope is the negated valuation of the
-  one nonzero root, as in `Polynomial.newtonSlopes_eq_map_roots`.
+  {name (scope := "TauCeti.NumberTheory.NewtonPolygon.Add")}`Polynomial.lowerConvexEnvelope_inf_le_newtonPolygon_add`.
+* *Roots at zero.* $`X^2 (1 - p X)` has the roots $`0, 0, p^{-1}` but the single finite slope $`1`:
+  the double root $`0` contributes no slope, and the finite slope is the negated valuation of the
+  one nonzero root, as in
+  {name (scope := "TauCeti.NumberTheory.NewtonPolygon.Roots")}`Polynomial.newtonSlopes_eq_map_roots`.
 
 ## References
 
-* K. S. Kedlaya, [*Newton polygons*](https://kskedlaya.org/18.787/newton-poly.pdf),
+* K. S. Kedlaya, [_Newton polygons_](https://kskedlaya.org/18.787/newton-poly.pdf),
   MIT 18.787, fall 2007, §§1–3. Kedlaya plots coefficient points at negative indices; our
   convention uses positive indices, so the slopes have the opposite sign.
-* M. Lazard, *Les zéros d'une fonction analytique d'une variable sur un corps valué complet*,
+* M. Lazard, _Les zéros d'une fonction analytique d'une variable sur un corps valué complet_,
   Publications Mathématiques de l'IHÉS 14 (1962), §1, Proposition 1.
 -/
 
@@ -52,19 +56,20 @@ open TauCeti
 
 namespace TauCeti.NewtonPolygonProductExample
 
-/-- The heights `0` on `[0, k]` and `⊤` beyond form a convex sequence. -/
+/-- The heights $`0` on $`[0, k]` and $`\top` beyond form a convex sequence. -/
 private theorem isConvexSeq_ite_le (k : ℕ) :
     IsConvexSeq fun n : ℕ => if n ≤ k then (0 : WithTop ℝ) else ⊤ := by
   simpa using (isConvexSeq_affine_ite_iff (s := Set.Iic k) 0 0).2 Set.ordConnected_Iic
 
-/-- For `σ ≤ 0`, the line of slope `σ` through the origin supports the zero heights. -/
+/-- For $`\sigma \le 0`, the line of slope {lean}`σ` through the origin supports the zero heights.
+-/
 private theorem isSupportingLine_zero {σ : ℝ} (hσ : σ ≤ 0) :
     IsSupportingLine (0 : ℕ → WithTop ℝ) σ 0 :=
   isSupportingLine_iff_forall.mpr fun n =>
     WithTop.coe_le_coe.mpr (by nlinarith [Nat.cast_nonneg (α := ℝ) n])
 
-/-- For `σ ≤ 0`, the line of slope `σ` through the origin supports the heights `0` on `[0, k]`
-and `⊤` beyond. -/
+/-- For $`\sigma \le 0`, the line of slope {lean}`σ` through the origin supports the heights $`0` on
+$`[0, k]` and $`\top` beyond. -/
 private theorem isSupportingLine_ite_le {σ : ℝ} (hσ : σ ≤ 0) (k : ℕ) :
     IsSupportingLine (fun n : ℕ => if n ≤ k then (0 : WithTop ℝ) else ⊤) σ 0 :=
   isSupportingLine_iff_forall.mpr fun n => by
@@ -80,18 +85,18 @@ variable {p : ℕ} [Fact p.Prime]
 
 private theorem p_ne_zero : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
 
-/-- Over `ℚ_[p]`, `1 - p X` is a nonzero multiple of `X - p⁻¹`. -/
+/-- Over $`\mathbb{Q}_p`, $`1 - pX` is a nonzero multiple of $`X - p^{-1}`. -/
 private theorem one_sub_p_X_eq :
     (1 - C (p : ℚ_[p]) * X : ℚ_[p][X]) = C (-(p : ℚ_[p])) * (X - C (p : ℚ_[p])⁻¹) := by
   simp only [mul_sub, ← C_mul, neg_mul, mul_inv_cancel₀ p_ne_zero, map_neg, map_one]
   ring
 
-/-- Over `ℚ_[p]`, `1 - p X` has the single finite slope `1`. -/
+/-- Over $`\mathbb{Q}_p`, $`1 - pX` has the single finite slope $`1`. -/
 private theorem newtonSlopes_one_sub_p_X :
     (1 - C (p : ℚ_[p]) * X : ℚ_[p][X]).newtonSlopes (padicRealValuation p) = {1} := by
   rw [newtonSlopes_one_sub_C_mul_X _ (by simp), padicRealValuation_p, WithTop.untop₀_one]
 
-/-- Over `ℚ_[p]`, `(1 - X) (1 - p X)` has the finite slopes `0` and `1`. -/
+/-- Over $`\mathbb{Q}_p`, $`(1 - X)(1 - pX)` has the finite slopes $`0` and $`1`. -/
 theorem newtonSlopes_one_sub_X_mul_one_sub_p_X :
     ((1 - X) * (1 - C (p : ℚ_[p]) * X) : ℚ_[p][X]).newtonSlopes (padicRealValuation p) =
       {0, 1} := by
@@ -110,8 +115,8 @@ open PowerSeries
 
 variable {R : Type*} [Ring R] (v : AddValuation R (WithTop ℝ))
 
-/-- The Newton polygon of the geometric series `∑ Xⁿ` is the horizontal half-line of height
-`0`. -/
+/-- The Newton polygon of the geometric series $`\sum X^n` is the horizontal half-line of height
+$`0`. -/
 theorem newtonPolygon_mk_one : (mk 1 : R⟦X⟧).newtonPolygon v = 0 := by
   have h : (fun n => v (coeff n (mk 1 : R⟦X⟧))) = fun n : ℕ => ((0 + 0 * n : ℝ) : WithTop ℝ) := by
     funext n
@@ -120,7 +125,7 @@ theorem newtonPolygon_mk_one : (mk 1 : R⟦X⟧).newtonPolygon v = 0 := by
   funext n
   simp
 
-/-- The Newton polygon of `1 - X` is the horizontal segment of height `0` on `[0, 1]`. -/
+/-- The Newton polygon of $`1 - X` is the horizontal segment of height $`0` on $`[0, 1]`. -/
 theorem newtonPolygon_one_sub_X :
     (1 - X : R⟦X⟧).newtonPolygon v = fun n => if n ≤ 1 then 0 else ⊤ := by
   have h : (fun n => v (coeff n (1 - X : R⟦X⟧))) = fun n => if n ≤ 1 then 0 else ⊤ := by
@@ -128,8 +133,8 @@ theorem newtonPolygon_one_sub_X :
     rcases n with _ | _ | n <;> simp [coeff_one, coeff_X]
   rw [newtonPolygon_def, h, (isConvexSeq_ite_le 1).lowerConvexEnvelope_eq]
 
-/-- The Minkowski sum of the Newton polygons of `∑ Xⁿ` and `1 - X` is the horizontal half-line of
-height `0`. -/
+/-- The Minkowski sum of the Newton polygons of $`\sum X^n` and $`1 - X` is the horizontal half-line
+of height $`0`. -/
 theorem minkowskiSum_newtonPolygon_mk_one_newtonPolygon_one_sub_X :
     minkowskiSum ((mk 1 : R⟦X⟧).newtonPolygon v) ((1 - X : R⟦X⟧).newtonPolygon v) = 0 := by
   rw [newtonPolygon_mk_one, newtonPolygon_one_sub_X]
@@ -138,14 +143,14 @@ theorem minkowskiSum_newtonPolygon_mk_one_newtonPolygon_one_sub_X :
   · simpa using minkowskiSum_add_le (0 : ℕ → WithTop ℝ) (fun n => if n ≤ 1 then 0 else ⊤) n 0
   · split_ifs <;> simp
 
-/-- At a slope `σ < 0` the Newton polygon of `∑ Xⁿ` has the finite face `{0}`. -/
+/-- At a slope $`\sigma < 0` the Newton polygon of $`\sum X^n` has the finite face $`\{0\}`. -/
 theorem isFiniteFace_newtonPolygon_mk_one {σ : ℝ} (hσ : σ < 0) :
     IsFiniteFace ((mk 1 : R⟦X⟧).newtonPolygon v) σ 0 0 := by
   rw [newtonPolygon_mk_one]
   refine isFiniteFace_iff.mpr ⟨le_rfl, 0, isSupportingLine_zero hσ.le, Set.ext fun n => ?_⟩
   simp [eq_comm (a := (0 : WithTop ℝ)), hσ.ne]
 
-/-- At a slope `σ < 0` the Newton polygon of `1 - X` has the finite face `{0}`. -/
+/-- At a slope $`\sigma < 0` the Newton polygon of $`1 - X` has the finite face $`\{0\}`. -/
 theorem isFiniteFace_newtonPolygon_one_sub_X {σ : ℝ} (hσ : σ < 0) :
     IsFiniteFace ((1 - X : R⟦X⟧).newtonPolygon v) σ 0 0 := by
   rw [newtonPolygon_one_sub_X]
@@ -165,7 +170,7 @@ open PowerSeries
 
 variable {R : Type*} [CommRing R] (v : AddValuation R (WithTop ℝ))
 
-/-- **No global product law.** The Newton polygon of `(∑ Xⁿ) (1 - X) = 1`, a single point, is not
+/-- *No global product law.* The Newton polygon of $`(\sum X^n)(1 - X) = 1`, a single point, is not
 the Minkowski sum of the Newton polygons of the factors, a horizontal half-line. -/
 theorem newtonPolygon_mk_one_mul_one_sub_X_ne_minkowskiSum :
     (mk 1 * (1 - X) : R⟦X⟧).newtonPolygon v ≠
@@ -175,9 +180,10 @@ theorem newtonPolygon_mk_one_mul_one_sub_X_ne_minkowskiSum :
   intro h
   simpa using congrFun h 1
 
-/-- **The local product law.** The supporting values of the Newton polygon of `(∑ Xⁿ) (1 - X)` are
-the sums of those of the factors exactly at the slopes `σ ≤ 0`. At a slope `σ > 0` the supporting
-value of `∑ Xⁿ` is `⊥`: no line of positive slope lies below its constant heights. -/
+/-- *The local product law.* The supporting values of the Newton polygon of $`(\sum X^n)(1 - X)` are
+the sums of those of the factors exactly at the slopes $`\sigma \le 0`. At a slope $`\sigma > 0` the
+supporting value of $`\sum X^n` is $`\bot`: no line of positive slope lies below its constant
+heights. -/
 theorem supportingValue_newtonPolygon_mk_one_mul_one_sub_X_eq_add_iff (σ : ℝ) :
     supportingValue ((mk 1 * (1 - X) : R⟦X⟧).newtonPolygon v) σ =
         supportingValue ((mk 1 : R⟦X⟧).newtonPolygon v) σ +
@@ -208,8 +214,8 @@ theorem supportingValue_newtonPolygon_mk_one_mul_one_sub_X_eq_add_iff (σ : ℝ)
         (by simp)
     rw [hs₁, hs₂, add_zero]
 
-/-- At a slope `σ < 0` the local product law gives the Newton polygon of `(∑ Xⁿ) (1 - X)` the
-finite face `{0 + 0}`, in agreement with the polygon of the product `1`. -/
+/-- At a slope $`\sigma < 0` the local product law gives the Newton polygon of $`(\sum X^n)(1 - X)`
+the finite face $`\{0 + 0\}`, in agreement with the polygon of the product $`1`. -/
 theorem isFiniteFace_newtonPolygon_mk_one_mul_one_sub_X {σ : ℝ} (hσ : σ < 0) :
     IsFiniteFace ((mk 1 * (1 - X) : R⟦X⟧).newtonPolygon v) σ 0 0 :=
   isFiniteFace_newtonPolygon_mul v (isFiniteFace_newtonPolygon_mk_one v hσ)
@@ -223,12 +229,12 @@ open Polynomial
 
 variable {R : Type*} [Ring R] (v : AddValuation R (WithTop ℝ))
 
-/-- The coefficient heights of `1 + X ^ 2` are `0` at `0` and `2` and `⊤` elsewhere. -/
+/-- The coefficient heights of $`1 + X^2` are $`0` at $`0` and $`2` and $`\top` elsewhere. -/
 private theorem addValuation_coeff_one_add_X_sq (n : ℕ) :
     v ((1 + X ^ 2 : R[X]).coeff n) = if n = 0 ∨ n = 2 then 0 else ⊤ := by
   rcases n with _ | _ | _ | n <;> simp [coeff_one, coeff_X_pow]
 
-/-- The Newton polygon of `1 + X ^ 2` is the horizontal segment of height `0` on `[0, 2]`. -/
+/-- The Newton polygon of $`1 + X^2` is the horizontal segment of height $`0` on $`[0, 2]`. -/
 theorem newtonPolygon_one_add_X_sq :
     (1 + X ^ 2 : R[X]).newtonPolygon v = fun n => if n ≤ 2 then 0 else ⊤ := by
   have h₀ : (1 + X ^ 2 : R[X]).newtonPolygon v 0 ≤ 0 := by simp
@@ -247,7 +253,7 @@ theorem newtonPolygon_one_add_X_sq :
   · rw [addValuation_coeff_one_add_X_sq]
     rcases n with _ | _ | _ | n <;> simp
 
-/-- The pointwise minimum of the Newton polygons of `1` and `X ^ 2` is `⊤` at the index `1`,
+/-- The pointwise minimum of the Newton polygons of $`1` and $`X^2` is $`\top` at the index $`1`,
 where neither polynomial has a nonzero coefficient. -/
 theorem inf_newtonPolygon_one_newtonPolygon_X_sq_apply_one :
     ((1 : R[X]).newtonPolygon v ⊓ (X ^ 2 : R[X]).newtonPolygon v) 1 = ⊤ := by
@@ -258,8 +264,8 @@ theorem inf_newtonPolygon_one_newtonPolygon_X_sq_apply_one :
   rw [Pi.inf_apply, newtonPolygon_one, h]
   simp
 
-/-- **The pointwise minimum is not a lower bound.** The pointwise minimum of the Newton polygons
-of `1` and `X ^ 2` does not lie below the Newton polygon of `1 + X ^ 2`. -/
+/-- *The pointwise minimum is not a lower bound.* The pointwise minimum of the Newton polygons
+of $`1` and $`X^2` does not lie below the Newton polygon of $`1 + X^2`. -/
 theorem not_inf_newtonPolygon_le_newtonPolygon_one_add_X_sq :
     ¬(1 : R[X]).newtonPolygon v ⊓ (X ^ 2 : R[X]).newtonPolygon v ≤
       (1 + X ^ 2 : R[X]).newtonPolygon v := fun h => by
@@ -267,8 +273,8 @@ theorem not_inf_newtonPolygon_le_newtonPolygon_one_add_X_sq :
   rw [inf_newtonPolygon_one_newtonPolygon_X_sq_apply_one, newtonPolygon_one_add_X_sq] at h₁
   simp at h₁
 
-/-- The lower convex envelope of the pointwise minimum of the Newton polygons of `1` and `X ^ 2`
-is the Newton polygon of `1 + X ^ 2`. -/
+/-- The lower convex envelope of the pointwise minimum of the Newton polygons of $`1` and $`X^2`
+is the Newton polygon of $`1 + X^2`. -/
 theorem lowerConvexEnvelope_inf_newtonPolygon_one_newtonPolygon_X_sq :
     lowerConvexEnvelope ((1 : R[X]).newtonPolygon v ⊓ (X ^ 2 : R[X]).newtonPolygon v) =
       (1 + X ^ 2 : R[X]).newtonPolygon v := by
@@ -287,12 +293,13 @@ open Polynomial
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Over `ℚ_[p]`, `X ^ 2 (1 - p X)` has the single finite slope `1`. -/
+/-- Over $`\mathbb{Q}_p`, $`X^2 (1 - p X)` has the single finite slope $`1`. -/
 theorem newtonSlopes_X_sq_mul_one_sub_p_X :
     (X ^ 2 * (1 - C (p : ℚ_[p]) * X) : ℚ_[p][X]).newtonSlopes (padicRealValuation p) = {1} := by
   rw [newtonSlopes_X_pow_mul, newtonSlopes_one_sub_p_X]
 
-/-- Over `ℚ_[p]`, the roots of `X ^ 2 (1 - p X)` are `0` with multiplicity two and `p⁻¹`. -/
+/-- Over $`\mathbb{Q}_p`, the roots of $`X^2 (1 - p X)` are $`0` with multiplicity two and
+$`p^{-1}`. -/
 theorem roots_X_sq_mul_one_sub_p_X :
     (X ^ 2 * (1 - C (p : ℚ_[p]) * X) : ℚ_[p][X]).roots = {0, 0, (p : ℚ_[p])⁻¹} := by
   rw [one_sub_p_X_eq, roots_mul (mul_ne_zero (pow_ne_zero 2 X_ne_zero)
@@ -301,9 +308,9 @@ theorem roots_X_sq_mul_one_sub_p_X :
   simp [two_nsmul, Multiset.singleton_add]
 
 open scoped Classical in
-/-- **The root zero has no slope.** Over `ℚ_[p]`, the finite slopes of `X ^ 2 (1 - p X)` are the
-negated valuations of its nonzero roots: the double root `0` contributes no slope, and the root
-`p⁻¹` of valuation `-1` gives the slope `1`. -/
+/-- *The root zero has no slope.* Over $`\mathbb{Q}_p`, the finite slopes of $`X^2 (1 - p X)` are
+the negated valuations of its nonzero roots: the double root $`0` contributes no slope, and the root
+$`p^{-1}` of valuation $`-1` gives the slope $`1`. -/
 theorem newtonSlopes_X_sq_mul_one_sub_p_X_eq_map_roots :
     (X ^ 2 * (1 - C (p : ℚ_[p]) * X) : ℚ_[p][X]).newtonSlopes (padicRealValuation p) =
       ((X ^ 2 * (1 - C (p : ℚ_[p]) * X) : ℚ_[p][X]).roots.filter (· ≠ 0)).map

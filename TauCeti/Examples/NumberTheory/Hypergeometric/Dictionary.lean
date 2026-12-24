@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.Hypergeometric.Dictionary
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of the dictionary between cyclotomic data and parameter pairs
 
-* `A = {4}` gives `α = {1/4, 3/4}`, the arguments of the roots of `Φ_4 = X² + 1`, and not the
-  four classes `{1/4, 1/2, 3/4, 1}` of the roots of `X⁴ - 1`. `A = {1}` gives `α = {1}`, the
-  class of `0`.
-* The pair `α = {1/6}`, `β = {1/3}` is not Galois stable: in the pair of a cyclotomic datum a
-  class of order `6` comes with all `φ(6) = 2` classes of that order.
-* `A = {10, 6, 3, 2}`, `B = {14, 1, 1, 1}` has degree `9 = 4 + 2 + 2 + 1 = 6 + 1 + 1 + 1` and
-  common denominator `lcm = 210`.
+* $`A = \{4\}` gives $`\alpha = \{1/4, 3/4\}`, the arguments of the roots of $`\Phi_4 = X^2 + 1`,
+  and not the four classes $`\{1/4, 1/2, 3/4, 1\}` of the roots of $`X^4 - 1`. $`A = \{1\}` gives
+  $`\alpha = \{1\}`, the class of $`0`.
+* The pair $`\alpha = \{1/6\}`, $`\beta = \{1/3\}` is not Galois stable: in the pair of a cyclotomic
+  datum a class of order $`6` comes with all $`\varphi(6) = 2` classes of that order.
+* $`A = \{10, 6, 3, 2\}`, $`B = \{14, 1, 1, 1\}` has degree $`9 = 4 + 2 + 2 + 1 = 6 + 1 + 1 + 1` and
+  common denominator $`\operatorname{lcm} = 210`.
 -/
 
 public section
@@ -35,7 +37,7 @@ example : primitiveClasses {1} = {0} := by
   rw [primitiveClasses_singleton, show (Finset.Icc 1 1).filter (Nat.Coprime 1) = {1} by decide]
   simp [AddCircle.coe_period]
 
-/-- The pair `α = {1/6}`, `β = {1/3}`. -/
+/-- The pair $`\alpha = \{1/6\}`, $`\beta = \{1/3\}`. -/
 noncomputable def sixthThird : Parameters where
   α := {((1 / 6 : ℚ) : AddCircle (1 : ℚ))}
   β := {((1 / 3 : ℚ) : AddCircle (1 : ℚ))}
@@ -63,7 +65,7 @@ example : ¬ sixthThird.IsGaloisStable := by
   have h2 : Nat.totient 6 = 2 := by decide
   omega
 
-/-- The datum `A = {10, 6, 3, 2}`, `B = {14, 1, 1, 1}`. -/
+/-- The datum $`A = \{10, 6, 3, 2\}`, $`B = \{14, 1, 1, 1\}`. -/
 def tenSixThreeTwo : CyclotomicData where
   A := {10, 6, 3, 2}
   B := {14, 1, 1, 1}

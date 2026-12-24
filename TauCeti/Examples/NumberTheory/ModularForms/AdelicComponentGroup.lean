@@ -9,18 +9,23 @@ public import TauCeti.NumberTheory.ModularForms.AdelicComponentGroup
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ResidueField
 
+set_option doc.verso true
+
 /-!
-# Checks for the congruence groups of the `GL₂` components
+# Checks for the congruence groups of the $`\operatorname{GL}_2` components
 
-The first two checks concern the congruence groups `Γ_{g,U} = GL₂(ℚ)^+ ∩ gUg⁻¹`
-(`TauCeti.AdelicExamples.GL2.componentGroup`) at principal levels `K(N)` and `g = 1`, and go
-through `TauCeti.AdelicExamples.GL2.mapGL_mem_componentGroup_principalLevel_one_iff`. The last
-concerns only the congruence subgroups `Γ₀(3)`, `Γ₁(3)` and `Γ(3)` of `SL₂(ℤ)`.
+The first two checks concern the congruence groups
+$`\Gamma_{g,U} = \operatorname{GL}_2(\mathbb{Q})^+ \cap gUg^{-1}`
+({name}`TauCeti.AdelicExamples.GL2.componentGroup`) at principal levels $`K(N)` and $`g = 1`, and go
+through {name}`TauCeti.AdelicExamples.GL2.mapGL_mem_componentGroup_principalLevel_one_iff`. The last
+concerns only the congruence subgroups $`\Gamma_0(3)`, $`\Gamma_1(3)` and $`\Gamma(3)` of
+$`\operatorname{SL}_2(\mathbb{Z})`.
 
-* At principal level `1` the component of `1` has group `Γ(1) = SL₂(ℤ)`.
-* The scalar `-1` lies in the component group at principal level `2`, but not at principal
-  level `3`.
-* The matrix `[[1, 1], [0, 1]]` lies in `Γ₀(3)` and `Γ₁(3)` but not in `Γ(3)`.
+* At principal level $`1` the component of $`1` has group
+  $`\Gamma(1) = \operatorname{SL}_2(\mathbb{Z})`.
+* The scalar $`-1` lies in the component group at principal level $`2`, but not at principal
+  level $`3`.
+* The matrix $`[[1, 1], [0, 1]]` lies in $`\Gamma_0(3)` and $`\Gamma_1(3)` but not in $`\Gamma(3)`.
 -/
 
 public section
@@ -31,7 +36,8 @@ open scoped MatrixGroups
 
 namespace TauCeti.Examples.AdelicComponentGroup
 
-/-- At principal level `1`, the component of `1` has group `Γ(1) = SL₂(ℤ)`. -/
+/-- At principal level $`1`, the component of $`1` has group
+$`\Gamma(1) = \operatorname{SL}_2(\mathbb{Z})`. -/
 theorem componentGroup_principalLevel_one :
     componentGroup (principalLevel ℚ (Fin 2) (Ideal.span {((1 : ℕ) : ℤ)})) 1 =
       (SpecialLinearGroup.mapGL (n := Fin 2) (R := ℤ) ℚ).range := by
@@ -47,7 +53,7 @@ theorem componentGroup_principalLevel_one :
   · rintro ⟨γ, rfl⟩
     exact mapGL_mem_componentGroup_principalLevel_one_iff.mpr (by simp [Gamma_one_top])
 
-/-- The scalar `-1` lies in the component group of `1` at principal level `2`. -/
+/-- The scalar $`-1` lies in the component group of $`1` at principal level $`2`. -/
 theorem neg_one_mem_componentGroup_principalLevel_two :
     -1 ∈ componentGroup (principalLevel ℚ (Fin 2) (Ideal.span {((2 : ℕ) : ℤ)})) 1 := by
   have h : (-1 : SL(2, ℤ)) ∈ Gamma 2 := by
@@ -55,7 +61,7 @@ theorem neg_one_mem_componentGroup_principalLevel_two :
     decide
   simpa using mapGL_mem_componentGroup_principalLevel_one_iff.mpr h
 
-/-- The scalar `-1` does not lie in the component group of `1` at principal level `3`. -/
+/-- The scalar $`-1` does not lie in the component group of $`1` at principal level $`3`. -/
 theorem neg_one_notMem_componentGroup_principalLevel_three :
     -1 ∉ componentGroup (principalLevel ℚ (Fin 2) (Ideal.span {((3 : ℕ) : ℤ)})) 1 := by
   have h : (-1 : SL(2, ℤ)) ∉ Gamma 3 := by
@@ -63,7 +69,8 @@ theorem neg_one_notMem_componentGroup_principalLevel_three :
     decide
   simpa using mapGL_mem_componentGroup_principalLevel_one_iff.not.mpr h
 
-/-- The matrix `[[1, 1], [0, 1]]` lies in `Γ₀(3)` and `Γ₁(3)` but not in `Γ(3)`. -/
+/-- The matrix $`[[1, 1], [0, 1]]` lies in $`\Gamma_0(3)` and $`\Gamma_1(3)` but not in
+$`\Gamma(3)`. -/
 theorem T_mem_Gamma0_three_and_Gamma1_three_and_notMem_Gamma_three :
     ModularGroup.T ∈ Gamma0 3 ∧ ModularGroup.T ∈ Gamma1 3 ∧ ModularGroup.T ∉ Gamma 3 := by
   refine ⟨?_, ?_, ?_⟩

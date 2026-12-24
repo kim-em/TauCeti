@@ -8,20 +8,22 @@ module
 public import Mathlib.Algebra.Central.Basic
 public import TauCeti.RingTheory.HochschildCohomology.Matrix.Derivation
 
-/-!
-# Hochschild cohomology and derivations of `k` and `M₂(k)`
+set_option doc.verso true
 
-For a field `k`, the algebras `k` and `M₂(k)` are Morita equivalent, so their full Hochschild
-cohomologies agree; neither fact is proved here. The examples below prove, for both algebras,
-that `HHⁿ⁺¹ = 0` (both are separable) and that `HH⁰`, the centre, is one-dimensional. The
-degree-one cocycles, the derivations, are different: `k` has no nonzero `k`-linear derivations,
-while the derivations of `M₂(k)` form a three-dimensional space. They are all inner, and
-`m ↦ (a ↦ a m - m a)` identifies them with `M₂(k)/k`.
+/-!
+# Hochschild cohomology and derivations of $`k` and $`M_2(k)`
+
+For a field $`k`, the algebras $`k` and $`M_2(k)` are Morita equivalent, so their full Hochschild
+cohomologies agree; neither fact is proved here. The examples below prove, for both algebras, that
+$`\operatorname{HH}^{n+1} = 0` (both are separable) and that $`\operatorname{HH}^0`, the centre, is
+one-dimensional. The degree-one cocycles, the derivations, are different: $`k` has no nonzero
+$`k`-linear derivations, while the derivations of $`M_2(k)` form a three-dimensional space. They are
+all inner, and $`m \mapsto (a \mapsto a m - m a)` identifies them with $`M_2(k)/k`.
 
 The derivations are the degree-one cohomology of the positive-arity Hochschild complex, which has
 no cochains of arity zero; so this is the computation behind the statement that the
 positive-arity complex is not Morita-invariant. The identification of the cocycles of the
-classical complex used here with the positive-arity `A∞` Hochschild cochains of an algebra
+classical complex used here with the positive-arity $`A_\infty` Hochschild cochains of an algebra
 concentrated in degree zero is not made in this file.
 -/
 
@@ -31,7 +33,7 @@ namespace TauCeti.Examples.MatrixDerivations
 
 variable (k : Type*) [Field k]
 
-/-- The derivations of `M₂(k)` form a three-dimensional space. -/
+/-- The derivations of $`M_2(k)` form a three-dimensional space. -/
 theorem finrank_hochschildBimoduleCocycles_one_matrix_two :
     Module.finrank k
       (hochschildBimoduleCocycles k (Matrix (Fin 2) (Fin 2) k) (Matrix (Fin 2) (Fin 2) k) 1) = 3 :=

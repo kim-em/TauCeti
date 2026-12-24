@@ -9,22 +9,26 @@ public import TauCeti.RingTheory.Ideal.SchematicClosure
 public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the schematic closure
 
-Let `O` be a domain with fraction field `K` and `ϖ ∈ O` a nonzero nonunit (for instance a
+Let $`O` be a domain with fraction field $`K` and $`\varpi \in O` a nonzero nonunit (for instance a
 uniformizer of a discrete valuation ring). Two examples of the schematic closure:
 
-* a non-integral point: for `A = O[x]` and the ideal `I = (x - ϖ⁻¹)` of the generic fibre
-  `K[x] = K ⊗[O] O[x]`, the closure ideal is `I^♮ = (ϖx - 1)`
-  (`TauCeti.Examples.closureIdeal_span_X_sub_inv`). The closure `O[x] ⧸ (ϖx - 1)` has no section
-  (`TauCeti.Examples.isEmpty_algHom_closure_span_X_sub_inv`) and, over a local ring, an empty
-  special fibre (`TauCeti.Examples.subsingleton_residueField_tensorProduct_closure_span_X_sub_inv`):
-  the `K`-point `x = ϖ⁻¹` does not extend to an `O`-point.
-* the failure of `(0)^♮ = 0` without flatness: the closure of the zero ideal is the `O`-torsion
-  ideal, which for `A = O × O ⧸ (ϖ)` is `0 × O ⧸ (ϖ)`, not `0` when `ϖ` is a nonunit
-  (`TauCeti.Examples.mem_closureIdeal_bot_prod_iff`).
+* a non-integral point: for $`A = O[x]` and the ideal $`I = (x - \varpi^{-1})` of the generic fibre
+  $`K[x] = K \otimes_{O} O[x]`, the closure ideal is $`I^\natural = (\varpi x - 1)`
+  ({forward}`TauCeti.Examples.closureIdeal_span_X_sub_inv`). The closure $`O[x] / (\varpi x - 1)`
+  has no section ({forward}`TauCeti.Examples.isEmpty_algHom_closure_span_X_sub_inv`) and, over a
+  local ring, an empty special fibre
+  ({forward}`TauCeti.Examples.subsingleton_residueField_tensorProduct_closure_span_X_sub_inv`): the
+  $`K`-point $`x = \varpi^{-1}` does not extend to an $`O`-point.
+* the failure of $`(0)^\natural = 0` without flatness: the closure of the zero ideal is the
+  $`O`-torsion ideal, which for $`A = O \times O / (\varpi)` is $`0 \times O / (\varpi)`, not $`0`
+  when $`\varpi` is a nonunit ({forward}`TauCeti.Examples.mem_closureIdeal_bot_prod_iff`).
 -/
 
 public section
@@ -36,7 +40,8 @@ open Polynomial TensorProduct Algebra.TensorProduct SchematicClosure
 variable {O K : Type*} [CommRing O] [Field K] [Algebra O K] [IsFractionRing O K]
   {ϖ : O}
 
-/-- In `K ⊗[O] O[x]`, the element `1 ⊗ (ϖx - 1)` is the unit `ϖ ⊗ 1` times `1 ⊗ x - ϖ⁻¹ ⊗ 1`. -/
+/-- In $`K \otimes_{O} O[x]`, the element $`1 \otimes (\varpi x - 1)` is the unit
+$`\varpi \otimes 1` times $`1 \otimes x - \varpi^{-1} \otimes 1`. -/
 private theorem includeRight_C_mul_X_sub_one (hϖ0 : ϖ ≠ 0) :
     (includeRight : O[X] →ₐ[O] K ⊗[O] O[X]) (C ϖ * X - 1) =
       (algebraMap O K ϖ ⊗ₜ[O] (1 : O[X])) *
@@ -46,10 +51,11 @@ private theorem includeRight_C_mul_X_sub_one (hϖ0 : ϖ ≠ 0) :
   simp only [mul_one, one_mul, map_sub, map_one, includeRight_apply, ← smul_eq_C_mul,
     Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul, Algebra.TensorProduct.one_def]
 
-/-- **The closure of the non-integral point `x = ϖ⁻¹`.** For `A = O[x]` and the ideal
-`I = (x - ϖ⁻¹)` of `K[x] = K ⊗[O] O[x]`, the closure ideal is `I^♮ = (ϖx - 1)`: the quotient
-`O[x] ⧸ (ϖx - 1)` is the localization `O[1/ϖ]`, torsion-free over `O`, and `ϖx - 1` generates `I`
-in the generic fibre. -/
+/-- *The closure of the non-integral point $`x = \varpi^{-1}`.* For $`A = O[x]` and the ideal
+$`I = (x - \varpi^{-1})` of $`K[x] = K \otimes_{O} O[x]`, the closure ideal is
+$`I^\natural = (\varpi x - 1)`: the quotient $`O[x] / (\varpi x - 1)` is the localization
+$`O[1/\varpi]`, torsion-free over {lean}`O`, and $`\varpi x - 1` generates $`I` in the generic
+fibre. -/
 theorem closureIdeal_span_X_sub_inv (hϖ0 : ϖ ≠ 0) :
     closureIdeal K (Ideal.span
         {(1 : K) ⊗ₜ[O] (X : O[X]) - (algebraMap O K ϖ)⁻¹ ⊗ₜ[O] (1 : O[X])}) =
@@ -64,7 +70,7 @@ theorem closureIdeal_span_X_sub_inv (hϖ0 : ϖ ≠ 0) :
   rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, includeRight_C_mul_X_sub_one hϖ0]
   exact Ideal.span_singleton_mul_left_unit hu _
 
-/-- `ϖ` is invertible in the closure of `x = ϖ⁻¹`, with inverse the class of `x`. -/
+/-- {lean}`ϖ` is invertible in the closure of $`x = \varpi^{-1}`, with inverse the class of $`x`. -/
 private theorem algebraMap_mul_mk_X_eq_one (hϖ0 : ϖ ≠ 0) :
     algebraMap O (closure K (Ideal.span
         {(1 : K) ⊗ₜ[O] (X : O[X]) - (algebraMap O K ϖ)⁻¹ ⊗ₜ[O] (1 : O[X])})) ϖ *
@@ -75,8 +81,8 @@ private theorem algebraMap_mul_mk_X_eq_one (hϖ0 : ϖ ≠ 0) :
   rwa [map_sub, map_mul, map_one, sub_eq_zero, Polynomial.C_eq_algebraMap,
     Ideal.Quotient.mk_algebraMap] at h
 
-/-- **The closure of `x = ϖ⁻¹` has no section**: an `O`-point of `O[x] ⧸ (ϖx - 1)` would make
-`ϖ` a unit. -/
+/-- *The closure of $`x = \varpi^{-1}` has no section*: an {lean}`O`-point of
+$`O[x] / (\varpi x - 1)` would make {lean}`ϖ` a unit. -/
 theorem isEmpty_algHom_closure_span_X_sub_inv (hϖ0 : ϖ ≠ 0) (hϖ : ¬IsUnit ϖ) :
     IsEmpty (closure K (Ideal.span
         {(1 : K) ⊗ₜ[O] (X : O[X]) - (algebraMap O K ϖ)⁻¹ ⊗ₜ[O] (1 : O[X])}) →ₐ[O] O) := by
@@ -84,8 +90,8 @@ theorem isEmpty_algHom_closure_span_X_sub_inv (hϖ0 : ϖ ≠ 0) (hϖ : ¬IsUnit 
   simpa only [map_mul, map_one, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply]
     using congrArg f (algebraMap_mul_mk_X_eq_one (K := K) hϖ0)
 
-/-- **The closure of `x = ϖ⁻¹` has empty special fibre**: over a local ring `O` with `ϖ` in the
-maximal ideal, `κ ⊗[O] O[x] ⧸ (ϖx - 1)` is the zero ring. -/
+/-- *The closure of $`x = \varpi^{-1}` has empty special fibre*: over a local ring {lean}`O` with
+{lean}`ϖ` in the maximal ideal, $`\kappa \otimes_{O} O[x] / (\varpi x - 1)` is the zero ring. -/
 theorem subsingleton_residueField_tensorProduct_closure_span_X_sub_inv [IsLocalRing O] (hϖ0 : ϖ ≠ 0)
     (hϖ : ¬IsUnit ϖ) :
     Subsingleton (IsLocalRing.ResidueField O ⊗[O] closure K (Ideal.span
@@ -96,9 +102,10 @@ theorem subsingleton_residueField_tensorProduct_closure_span_X_sub_inv [IsLocalR
     ← Algebra.smul_def, ← TensorProduct.smul_tmul]
   simp [Algebra.smul_def, (IsLocalRing.residue_eq_zero_iff ϖ).mpr hϖ]
 
-/-- **The closure of the zero ideal is the torsion, without flatness.** For `A = O × O ⧸ (ϖ)`,
-`(a, b) ∈ (0)^♮` exactly when `a = 0`: the closure of the zero ideal of the generic fibre is
-`0 × O ⧸ (ϖ)`. When `ϖ` is a nonunit, `A` is not torsion-free and this closure is not `0`. -/
+/-- *The closure of the zero ideal is the torsion, without flatness.* For
+$`A = O \times O / (\varpi)`, $`(a, b) \in (0)^\natural` exactly when $`a = 0`: the closure of the
+zero ideal of the generic fibre is $`0 \times O / (\varpi)`. When {lean}`ϖ` is a nonunit, $`A` is
+not torsion-free and this closure is not $`0`. -/
 theorem mem_closureIdeal_bot_prod_iff (hϖ0 : ϖ ≠ 0) (a : O) (b : O ⧸ Ideal.span {ϖ}) :
     (a, b) ∈ closureIdeal K (⊥ : Ideal (K ⊗[O] (O × O ⧸ Ideal.span {ϖ}))) ↔ a = 0 := by
   have : IsDomain O := (IsFractionRing.isDomain_iff_isField (K := K)).mpr (Field.toIsField K)

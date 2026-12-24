@@ -13,27 +13,32 @@ import TauCeti.Algebra.Category.FGModuleCat.Zero
 import TauCeti.Algebra.Category.ModuleCat.CartanMap.Morita
 import TauCeti.Algebra.Category.ModuleCat.End
 
+set_option doc.verso true
+
 /-!
 # Tests: generator-cogenerators and the Morita-Tachikawa correspondence
 
 This file checks the statements of the Morita-Tachikawa correspondence on small examples.
 
-* For an Artin algebra `A`, `A ⊕ D A` is a generator-cogenerator of `mod A`.
+* For an Artin algebra $`A`, $`A \oplus D A` is a generator-cogenerator of $`\operatorname{mod}(A)`.
 * The Artin hypothesis of the description of generator-cogenerators through indecomposable objects
-  (`TauCeti.isGeneratorCogenerator_iff_forall_indecomposable`) is needed. In `mod ℤ` every
-  indecomposable projective object is isomorphic to `ℤ`
-  (`FGModuleCat.nonempty_iso_of_projective_of_indecomposable`), and there is no nonzero injective
-  object (`FGModuleCat.subsingleton_of_injective_of_not_isField`, for domains that are not fields).
-  But `ℤ` is not a cogenerator of `mod ℤ`.
-* The pairs `(k, k)` and `(k, k²)` are different classes for the correspondence, although both
-  are generator-cogenerators with `add k = add k² = mod k`: their endomorphism algebras `k` and
-  `Mat₂(k)` have dimensions `1` and `4`.
-* The pairs `(k, k)` and `(Mat₂(k), k²)` are the same class: the Morita equivalence
-  `mod k ≌ mod Mat₂(k)` carries `k` to the simple module `k²`, whose endomorphism algebra is `k`.
+  ({name}`TauCeti.isGeneratorCogenerator_iff_forall_indecomposable`) is needed. In
+  $`\operatorname{mod}(\mathbb{Z})` every indecomposable projective object is isomorphic to
+  $`\mathbb{Z}` ({name}`FGModuleCat.nonempty_iso_of_projective_of_indecomposable`), and there is no
+  nonzero injective object ({name}`FGModuleCat.subsingleton_of_injective_of_not_isField`, for
+  domains that are not fields). But $`\mathbb{Z}` is not a cogenerator of
+  $`\operatorname{mod}(\mathbb{Z})`.
+* The pairs $`(k, k)` and $`(k, k^2)` are different classes for the correspondence, although both
+  are generator-cogenerators with
+  $`\operatorname{add}(k) = \operatorname{add}(k^2) = \operatorname{mod}(k)`: their endomorphism
+  algebras $`k` and $`\operatorname{Mat}_2(k)` have dimensions $`1` and $`4`.
+* The pairs $`(k, k)` and $`(\operatorname{Mat}_2(k), k^2)` are the same class: the Morita
+  equivalence $`\operatorname{mod}(k) \simeq \operatorname{mod}(\operatorname{Mat}_2(k))` carries
+  $`k` to the simple module $`k^2`, whose endomorphism algebra is $`k`.
 
 ## References
 
-* B. J. Müller, *The classification of algebras by dominant dimension*, Canad. J. Math. 20
+* B. J. Müller, _The classification of algebras by dominant dimension_, Canad. J. Math. 20
   (1968), 398–409, Theorem 2.
 -/
 
@@ -50,7 +55,7 @@ section Artin
 variable {R : Type u} [CommRing R] [IsArtinianRing R] {E : Type u} [AddCommGroup E] [Module R E]
   {f : R ⧸ Ring.jacobson R →ₗ[R] E} {A : Type u} [Ring A] [Algebra R A] [Module.Finite R A]
 
-/-- *isGeneratorCogenerator_regular_biprod_dual*: for an Artin algebra `A`, the module
+/-- _isGeneratorCogenerator_regular_biprod_dual_: for an Artin algebra `A`, the module
 `A ⊕ D A` is a generator-cogenerator of `mod A`. -/
 example (hf : IsInjectiveEnvelope f) :
     IsGeneratorCogenerator (FGModuleCat.of A A ⊞ hf.fgModuleCatMatlisDualRegular (A := A)) :=
@@ -60,7 +65,7 @@ end Artin
 
 section Int
 
-/-- *isGeneratorCogenerator_iff_forall_indecomposable_int*: the Artin hypothesis of
+/-- _isGeneratorCogenerator_iff_forall_indecomposable_int_: the Artin hypothesis of
 `TauCeti.isGeneratorCogenerator_iff_forall_indecomposable` is needed. Every indecomposable
 projective and every indecomposable injective object of `mod ℤ` is a direct summand of `ℤ` (there
 is no nonzero injective object), but `ℤ` is not a generator-cogenerator of `mod ℤ`. -/
@@ -82,7 +87,7 @@ section Field
 
 variable (k : Type u) [Field k]
 
-/-- *pairs_field_field_sq*: the pairs `(k, k)` and `(k, k²)` are different classes of the
+/-- _pairs_field_field_sq_: the pairs `(k, k)` and `(k, k²)` are different classes of the
 Morita-Tachikawa correspondence. Both `k` and `k²` are generator-cogenerators of `mod k`, with the
 same additive closure, all of `mod k`; but their endomorphism algebras `k` and `Mat₂(k)` have
 dimensions `1` and `4`, so they are not isomorphic. -/
@@ -103,7 +108,7 @@ example : IsGeneratorCogenerator (FGModuleCat.of k k) ∧
 
 open Matrix.Module in
 open scoped ModuleCat.Algebra in
-/-- *pairs_field_matrix*: the pairs `(k, k)` and `(Mat₂(k), k²)` are the same class of the
+/-- _pairs_field_matrix_: the pairs `(k, k)` and `(Mat₂(k), k²)` are the same class of the
 Morita-Tachikawa correspondence. The `k`-linear Morita equivalence `mod k ≌ mod Mat₂(k)` carries
 the generator-cogenerator `k` to the column module `k²`, which is therefore a generator-cogenerator
 of `mod Mat₂(k)`, and the endomorphism `k`-algebra of `k²` over `Mat₂(k)` is `k`. -/

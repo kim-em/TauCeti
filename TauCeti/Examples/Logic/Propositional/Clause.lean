@@ -9,6 +9,9 @@ import TauCeti.Logic.Propositional.Clause
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: clauses, models and entailment
@@ -16,11 +19,12 @@ import Mathlib.Tactic.FinCases
 These examples exercise the semantics of clauses from a downstream module, through public
 statements only:
 
-* the empty formula is satisfiable and the formula `{∅}` is not, and over an empty type of
-  variables these are the only two formulas;
-* `{x, ¬x}` is tautological while `{x, ¬y}` is not, and the latter is false under `x ↦ false`,
-  `y ↦ true`, which pins the polarity convention: `(v, true)` is the positive literal;
-* the two unit clauses of `x` form an unsatisfiable set that entails every clause;
+* the empty formula is satisfiable and the formula $`\{\emptyset\}` is not, and over an empty type
+  of variables these are the only two formulas;
+* $`\{x, \neg x\}` is tautological while $`\{x, \neg y\}` is not, and the latter is false under
+  $`x \mapsto \mathrm{false}`, $`y \mapsto \mathrm{true}`, which pins the polarity convention:
+  {forward_lean}`(v, true)` is the positive literal;
+* the two unit clauses of $`x` form an unsatisfiable set that entails every clause;
 * the four clauses on two variables are unsatisfiable, and each three of them have exactly one
   model;
 * relabelling along a non-injective map can turn a non-tautological clause into a tautology.
@@ -30,7 +34,7 @@ open TauCeti.Propositional
 
 variable {V : Type*}
 
-/-! ### The two degenerate formulas -/
+/-! ## The two degenerate formulas -/
 
 -- The empty formula is satisfiable.
 example : Satisfiable ((∅ : CNF V) : Set (Clause V)) := by

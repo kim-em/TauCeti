@@ -8,14 +8,16 @@ module
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.Class
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Dual
 
+set_option doc.verso true
+
 /-!
 # The Arakelov degree of a dual line: checks
 
-Over `ℚ`, the trivial line with generator norm `e^{-a}` has degree `a` and its dual has degree
-`-a`, computed with any functional `f` and section `s` with `f s ≠ 0`, also when `s` does not
-generate the line (for instance `s = 2`), and in particular with the generator `1` and the
-identity functional. The section-free degree `lineDegree` and the degree of the class in the
-compactified Picard group give the same values.
+Over $`\mathbb{Q}`, the trivial line with generator norm $`e^{-a}` has degree $`a` and its dual has
+degree $`-a`, computed with any functional $`f` and section $`s` with $`f s \ne 0`, also when $`s`
+does not generate the line (for instance $`s = 2`), and in particular with the generator $`1` and
+the identity functional. The section-free degree {name}`TauCeti.HermitianMetric.lineDegree` and the
+degree of the class in the compactified Picard group give the same values.
 -/
 
 public section

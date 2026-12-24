@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LFunctions.Zeros.CriticalLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A certified list of zeros on the critical line
 
-The quadratic `f s = (s - (1/2 + i)) (s - (1/2 - i))` has simple zeros at `1/2 ± i`. On the
-rectangle `[0, 1] × [-2, 2]` the two rectangles `[0, 1] × [1/2, 3/2]` and
-`[0, 1] × [-3/2, -1/2]` with multiplicities `[1, 1]` form a certificate in the sense of
-`TauCeti.HasZerosInRects`. Each of the two rectangles is symmetric under `s ↦ 1 - conj s`, as is
-the divisor of `f`, so the symmetry criterion places each zero on the critical line, and the
-certificate transfers this to the whole rectangle.
+The quadratic $`f(s) = (s - (1/2 + i)) (s - (1/2 - i))` has simple zeros at $`1/2 \pm i`. On the
+rectangle $`[0, 1] \times [-2, 2]` the two rectangles $`[0, 1] \times [1/2, 3/2]` and
+$`[0, 1] \times [-3/2, -1/2]` with multiplicities $`[1, 1]` form a certificate in the sense of
+{name}`TauCeti.HasZerosInRects`. Each of the two rectangles is symmetric under
+$`s \mapsto 1 - \overline{s}`, as is the divisor of
+{forward (full := TauCeti.CriticalLineCertificateExample.f)}`f`, so the symmetry criterion places
+each zero on the critical line, and the certificate transfers this to the whole rectangle.
 -/
 
 public section
@@ -26,10 +30,10 @@ namespace TauCeti.CriticalLineCertificateExample
 
 open LFunctions
 
-/-- The zero `1/2 + i` of `f`. -/
+/-- The zero $`1/2 + i` of {forward}`f`. -/
 noncomputable def zeroAbove : ℂ := ⟨1 / 2, 1⟩
 
-/-- The zero `1/2 - i` of `f`. -/
+/-- The zero $`1/2 - i` of {forward}`f`. -/
 noncomputable def zeroBelow : ℂ := ⟨1 / 2, -1⟩
 
 @[simp] theorem zeroAbove_re : zeroAbove.re = 1 / 2 := (rfl)
@@ -42,7 +46,7 @@ theorem zeroAbove_ne_zeroBelow : zeroAbove ≠ zeroBelow := by
   have := congrArg im h
   norm_num at this
 
-/-- A quadratic with simple zeros at `1/2 + i` and `1/2 - i`. -/
+/-- A quadratic with simple zeros at $`1/2 + i` and $`1/2 - i`. -/
 noncomputable def f (s : ℂ) : ℂ := (s - zeroAbove) * (s - zeroBelow)
 
 private theorem analyticAt_f (s : ℂ) : AnalyticAt ℂ f s := by
@@ -51,7 +55,7 @@ private theorem analyticAt_f (s : ℂ) : AnalyticAt ℂ f s := by
 
 private theorem meromorphicOn_f : MeromorphicOn f univ := fun s _ ↦ (analyticAt_f s).meromorphicAt
 
-/-- The divisor of `f` is `1` at each of its two zeros and `0` elsewhere. -/
+/-- The divisor of {name}`f` is $`1` at each of its two zeros and $`0` elsewhere. -/
 theorem divisor_f (s : ℂ) : MeromorphicOn.divisor f univ s =
     if s = zeroAbove ∨ s = zeroBelow then 1 else 0 := by
   have hfun : f = (· - zeroAbove) * (· - zeroBelow) := (rfl)
@@ -71,7 +75,7 @@ private theorem support_f :
   simp only [Function.mem_support, divisor_f, mem_insert_iff, mem_singleton_iff]
   split_ifs with h <;> simp [h]
 
-/-- The zero count of `f` in a region only sees the two zeros of `f`. -/
+/-- The zero count of {name}`f` in a region only sees the two zeros of {name}`f`. -/
 private theorem zeroCount_f (S : Set ℂ) :
     zeroCount f univ S = ∑ᶠ s ∈ S ∩ {zeroAbove, zeroBelow},
       (MeromorphicOn.divisor f univ s).toNat := by
@@ -83,7 +87,7 @@ private theorem meromorphicOrderAt_f {s : ℂ} (ha : s ≠ zeroAbove) (hb : s �
   · rfl
   simp [f, sub_eq_zero, ha, hb]
 
-/-- A function with no zero on the frontier of a rectangle has order `0` there; a zero of `f`
+/-- A function with no zero on the frontier of a rectangle has order $`0` there; a zero of {name}`f`
 avoids the frontier when it lies in the open rectangle or outside the closed one. -/
 private theorem frontier_order {z w : ℂ} (hre : z.re < w.re) (him : z.im < w.im)
     (ha : z.im < 1 ∧ 1 < w.im ∨ 1 < z.im ∨ w.im < 1)
@@ -105,11 +109,11 @@ private theorem frontier_order {z w : ℂ} (hre : z.re < w.re) (him : z.im < w.i
   · exact key _ zeroAbove_re (by simpa using ha) hs
   · exact key _ zeroBelow_re (by simpa using hb) hs
 
-/-- The rectangles `[0, 1] × [1/2, 3/2]` and `[0, 1] × [-3/2, -1/2]`, each enclosing one zero
-of `f`. -/
+/-- The rectangles $`[0, 1] \times [1/2, 3/2]` and $`[0, 1] \times [-3/2, -1/2]`, each enclosing one
+zero of {name}`f`. -/
 noncomputable def rects : List (ℂ × ℂ) := [(⟨0, 1 / 2⟩, ⟨1, 3 / 2⟩), (⟨0, -3 / 2⟩, ⟨1, -1 / 2⟩)]
 
-/-- The two rectangles certify the two zeros of `f` in `[0, 1] × [-2, 2]`. -/
+/-- The two rectangles certify the two zeros of {name}`f` in $`[0, 1] \times [-2, 2]`. -/
 theorem hasZerosInRects : HasZerosInRects f univ ⟨0, -2⟩ ⟨1, 2⟩ rects [1, 1] where
   meromorphicOn := meromorphicOn_f
   rectangle_subset := subset_univ _
@@ -160,8 +164,8 @@ theorem hasZerosInRects : HasZerosInRects f univ ⟨0, -2⟩ ⟨1, 2⟩ rects [1
     rw [zeroCount_f, hinter, finsum_mem_pair zeroAbove_ne_zeroBelow]
     simp [divisor_f]
 
-/-- The divisor of `f` is invariant under the reflection `s ↦ 1 - conj s`, which fixes both
-zeros. -/
+/-- The divisor of {name}`f` is invariant under the reflection $`s \mapsto 1 - \overline{s}`, which
+fixes both zeros. -/
 private theorem divisor_f_one_sub_conj (s : ℂ) :
     MeromorphicOn.divisor f univ (1 - conj s) = MeromorphicOn.divisor f univ s := by
   have key (c : ℂ) (hc : c.re = 1 / 2) : 1 - conj s = c ↔ s = c := by
@@ -170,8 +174,8 @@ private theorem divisor_f_one_sub_conj (s : ℂ) :
     constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨by linarith, h2⟩
   simp only [divisor_f, key _ zeroAbove_re, key _ zeroBelow_re]
 
-/-- Both zeros of `f` in `[0, 1] × [-2, 2]` lie on the critical line, by the symmetry criterion
-in each certified rectangle. -/
+/-- Both zeros of {name}`f` in $`[0, 1] \times [-2, 2]` lie on the critical line, by the symmetry
+criterion in each certified rectangle. -/
 theorem allOnCriticalLine : AllOnCriticalLine f univ (Rectangle ⟨0, -2⟩ ⟨1, 2⟩) := by
   refine hasZerosInRects.allOnCriticalLine fun B hB ↦ ?_
   have hcount := hasZerosInRects.map_zeroCount

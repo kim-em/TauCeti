@@ -8,6 +8,8 @@ module
 public import TauCeti.ModelTheory.ModelExistence.Presentation
 public import Mathlib.ModelTheory.Satisfiability
 
+set_option doc.verso true
+
 /-!
 # Finiteness and the omitted types in a first-order presentation
 
@@ -18,7 +20,7 @@ First-order compactness nevertheless gives an infinite model of the same theory.
 the disjunction's name holds and all its component names fail: the model realizes exactly the
 obstruction type that the presentation requires us to omit.
 
-This example follows D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University
+This example follows D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University
 Press, 2016, Chapter 1. The compactness step uses Mathlib's first-order satisfiability API.
 -/
 
@@ -30,7 +32,7 @@ open FirstOrder FirstOrder.Language
 
 namespace TauCeti.FinitenessPresentation
 
-/-- The first-order pure-equality sentence asserting that there are exactly `n` elements. -/
+/-- The first-order pure-equality sentence asserting that there are exactly {lean}`n` elements. -/
 def exactCard (n : ℕ) : Language.empty.Sentence :=
   Sentence.cardGe Language.empty n ⊓ (Sentence.cardGe Language.empty (n + 1)).not
 
@@ -39,7 +41,7 @@ theorem exactCard_def (n : ℕ) :
     exactCard n =
       Sentence.cardGe Language.empty n ⊓ (Sentence.cardGe Language.empty (n + 1)).not := (rfl)
 
-/-- Exact finite cardinality means cardinality at least `n` and less than `n + 1`. -/
+/-- Exact finite cardinality means cardinality at least {lean}`n` and less than $`n + 1`. -/
 @[simp]
 theorem realize_exactCard_iff (n : ℕ) (M : Type w) [Language.empty.Structure M] :
     M ⊨ exactCard n ↔ (n : Cardinal) ≤ Cardinal.mk M ∧ Cardinal.mk M < n + 1 := by

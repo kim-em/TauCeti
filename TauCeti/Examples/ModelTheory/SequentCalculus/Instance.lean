@@ -8,25 +8,29 @@ module
 import TauCeti.ModelTheory.SequentCalculus.Instance
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Regression examples: instances and depth of formulas
 
 These examples exercise the instances and the depth of first-order formulas from a downstream
 module, through public statements only:
 
-* `⊥` and atoms have depth `0`, an implication of atoms has depth `1`, and the defined connectives
-  cost depth: `¬¬p` and `p ⊔ q`, which is `(p → ⊥) → q`, have depth `2`;
-* instantiating the bound position of `R(x₀, #0)` at `f(x₁)` gives `R(x₀, f(x₁))`, leaving the free
-  variable `x₀` alone;
+* $`\bot` and atoms have depth $`0`, an implication of atoms has depth $`1`, and the defined
+  connectives cost depth: $`\neg\neg p` and $`p \sqcup q`, which is $`(p \to \bot) \to q`, have
+  depth $`2`;
+* instantiating the bound position of $`R(x_0, \#0)` at $`f(x_1)` gives $`R(x_0, f(x_1))`, leaving
+  the free variable $`x_0` alone;
 * a term at a bound position that does not occur in the formula contributes no free variable: the
-  instance of `P(x₀)`, with one vacuous bound position, at `x₁` has `x₀` as its only free variable.
+  instance of $`P(x_0)`, with one vacuous bound position, at $`x_1` has $`x_0` as its only free
+  variable.
 -/
 
 open FirstOrder FirstOrder.Language BoundedFormula
 
 variable {L : Language} {n : ℕ}
 
-/-! ### Depth -/
+/-! ## Depth -/
 
 example : (⊥ : L.BoundedFormula ℕ n).depth = 0 := depth_bot
 

@@ -7,34 +7,40 @@ module
 
 public import TauCeti.ModelTheory.BackAndForth.Graph
 public import TauCeti.ModelTheory.Interpolation.Malitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: Malitz interpolation for `L_{ω₁ω}`
+# Examples: Malitz interpolation for $`L_{\omega_1\omega}`
 
 Downstream regression and worked examples exercising the public Malitz interpolation interface
-`malitz_interpolation`, which gives a universal interpolant whenever the consequent is universal:
+{name (full := FirstOrder.Language.malitz_interpolation)}`malitz_interpolation`, which gives a
+universal interpolant whenever the consequent is universal:
 
-* **Degenerate interpolants**: over any relational language, when `φ` is unsatisfiable
-  (`φ ⊨ ⊥`), `⊥` is a universal interpolant of `φ ⊨ ψ` with empty relation support; when `ψ` is
-  valid (`⊤ ⊨ ψ`), `⊤` is one; and `malitz_interpolation` applies in both cases once `ψ` is
-  universal.
-* **A non-degenerate universal interpolant**: over a language with a shared binary relation `R`
-  and side relations `P, Q`, the sentence `(∀ x y, R(x, y)) ∧ (∃ x y, P(x, y))` is not universal
-  and entails the universal sentence `∀ x y, R(x, y) ∨ Q(x, y)`. Malitz interpolation produces a
-  universal interpolant mentioning only `R`, which holds on `Unit` when every relation is full and
-  fails on `Unit` when every relation is empty.
-* **The consequent must be universal**: over `Language.graph`, the existential sentence
-  `∃ x y, adj(x, y)` entails itself, yet no universal sentence lies between it and itself.
-  Universal sentences descend to substructures, and the one-vertex graph embeds into the complete
-  graph on `Bool`, which has an edge while the one-vertex graph has none.
+* *Degenerate interpolants*: over any relational language, when $`\varphi` is unsatisfiable
+  ($`\varphi \models \bot`), $`\bot` is a universal interpolant of $`\varphi \models \psi` with
+  empty relation support; when $`\psi` is valid ($`\top \models \psi`), $`\top` is one; and
+  {name (full := FirstOrder.Language.malitz_interpolation)}`malitz_interpolation` applies in both
+  cases once $`\psi` is universal.
+* *A non-degenerate universal interpolant*: over a language with a shared binary relation $`R` and
+  side relations $`P, Q`, the sentence $`(\forall x\, y,\ R(x, y)) \land (\exists x\, y,\ P(x, y))`
+  is not universal and entails the universal sentence $`\forall x\, y,\ R(x, y) \lor Q(x, y)`.
+  Malitz interpolation produces a universal interpolant mentioning only $`R`, which holds on
+  {name}`Unit` when every relation is full and fails on {name}`Unit` when every relation is empty.
+* *The consequent must be universal*: over
+  {name (full := FirstOrder.Language.graph)}`Language.graph`, the existential sentence
+  $`\exists x\, y,\ \operatorname{adj}(x, y)` entails itself, yet no universal sentence lies between
+  it and itself. Universal sentences descend to substructures, and the one-vertex graph embeds into
+  the complete graph on {name}`Bool`, which has an edge while the one-vertex graph has none.
 
 The two worked examples are
-`TauCeti.MalitzInterpolationExample.exists_isUniversal_interpolant` and
-`TauCeti.MalitzInterpolationExample.not_exists_isUniversal_interpolant_hasEdge`.
+{forward}`TauCeti.MalitzInterpolationExample.exists_isUniversal_interpolant` and
+{forward}`TauCeti.MalitzInterpolationExample.not_exists_isUniversal_interpolant_hasEdge`.
 
 ## References
 
-* J. Malitz, *Universal classes in infinitary languages*, Duke Mathematical Journal 36 (1969),
+* J. Malitz, _Universal classes in infinitary languages_, Duke Mathematical Journal 36 (1969),
   621–630.
 * M. Harrison-Trainor and M. Kretschmer, *Infinitary logic has no expressive efficiency over
   finitary logic*, Journal of Symbolic Logic 89 (2024), Theorem 4.5.
@@ -100,19 +106,20 @@ def leftRel : ThreeGraph.Relations 2 := .inr (.inl Language.adj)
 /-- The binary relation occurring only in the consequent. -/
 def rightRel : ThreeGraph.Relations 2 := .inr (.inr Language.adj)
 
-/-- The sentence `(∀ x y, R(x, y)) ∧ (∃ x y, P(x, y))` for the shared relation `R` and the left
-relation `P`; it is not universal. -/
+/-- The sentence $`(\forall x\, y,\ R(x, y)) \land (\exists x\, y,\ P(x, y))` for the shared
+relation $`R` and the left relation $`P`; it is not universal. -/
 def fullAndLeftEdge : ThreeGraph.Sentenceω :=
   BoundedFormulaInf.all (BoundedFormulaInf.all (.rel sharedRel ![&0, &1])) ⊓
     BoundedFormulaInf.ex (BoundedFormulaInf.ex (.rel leftRel ![&0, &1]))
 
-/-- The universal sentence `∀ x y, R(x, y) ∨ Q(x, y)` for the shared relation `R` and the right
-relation `Q`. -/
+/-- The universal sentence $`\forall x\, y,\ R(x, y) \lor Q(x, y)` for the shared relation $`R` and
+the right relation $`Q`. -/
 def sharedOrRight : ThreeGraph.Sentenceω :=
   BoundedFormulaInf.all (BoundedFormulaInf.all
     (.rel sharedRel ![&0, &1] ⊔ .rel rightRel ![&0, &1]))
 
-/-- The structure on `Unit` in which every relation holds (`full = true`) or none does. -/
+/-- The structure on {name}`Unit` in which every relation holds ({lean}`full = true`) or none does.
+-/
 abbrev unitStructure (full : Bool) : ThreeGraph.Structure Unit :=
   ⟨fun f => isEmptyElim f, fun _ _ => full⟩
 
@@ -142,9 +149,9 @@ private theorem relationsIn_inter_subset :
     rcases hR' with h | h <;> cases h
   · exact Set.mem_singleton _
 
-/-- Malitz interpolation of `fullAndLeftEdge ⊨ sharedOrRight` yields a universal interpolant that
-mentions only the shared relation, holds on `Unit` when every relation is full, and fails on `Unit`
-when every relation is empty. -/
+/-- Malitz interpolation of {name}`fullAndLeftEdge` $`\models` {name}`sharedOrRight` yields a
+universal interpolant that mentions only the shared relation, holds on {name}`Unit` when every
+relation is full, and fails on {name}`Unit` when every relation is empty. -/
 theorem exists_isUniversal_interpolant :
     ∃ θ : ThreeGraph.Sentenceω, θ.IsUniversal ∧
       θ.relationsIn ⊆ {⟨2, sharedRel⟩} ∧
@@ -173,7 +180,8 @@ example : ¬fullAndLeftEdge.IsUniversal := by
 
 /-! ### The consequent must be universal -/
 
-/-- The existential sentence `∃ x y, adj(x, y)` of the language of graphs: there is an edge. -/
+/-- The existential sentence $`\exists x\, y,\ \operatorname{adj}(x, y)` of the language of graphs:
+there is an edge. -/
 def hasEdge : Language.graph.Sentenceω :=
   BoundedFormulaInf.ex (BoundedFormulaInf.ex (.rel Language.adj ![&0, &1]))
 
@@ -195,9 +203,9 @@ private def unitEmbedding :
     map_rel' := fun
       | .adj, _ => by simp [SimpleGraph.relMap_adj] }
 
-/-- The sentence `∃ x y, adj(x, y)` entails itself and is not universal, and no universal sentence
-lies between it and itself: the hypothesis of `malitz_interpolation` that the consequent is
-universal cannot be dropped. -/
+/-- The sentence $`\exists x\, y,\ \operatorname{adj}(x, y)` entails itself and is not universal,
+and no universal sentence lies between it and itself: the hypothesis of {name}`malitz_interpolation`
+that the consequent is universal cannot be dropped. -/
 theorem not_exists_isUniversal_interpolant_hasEdge :
     Sentenceω.Entails hasEdge hasEdge ∧ ¬hasEdge.IsUniversal ∧
       ¬∃ θ : Language.graph.Sentenceω, θ.IsUniversal ∧

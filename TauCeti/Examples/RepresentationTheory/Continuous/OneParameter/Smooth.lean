@@ -7,26 +7,32 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.OneParameter.Smooth
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vectors of representations of the real line: checks
 
-Checks for `ContRepresentation.isLieSmoothVector_iff_isSmoothVector_toSemigroup`.
+Checks for {name}`ContRepresentation.isLieSmoothVector_iff_isSmoothVector_toSemigroup`.
 
-* For `π(t)v = eᵗv` on `ℂ`, the orbit maps are smooth although `‖π(t)‖ = eᵗ` is unbounded, so
-  every vector is smooth in both senses: the semigroup smooth vectors are everything.
+* For $`\pi(t)v = e^tv` on $`\mathbb{C}`, the orbit maps are smooth although $`\|\pi(t)\| = e^t` is
+  unbounded, so every vector is smooth in both senses: the semigroup smooth vectors are everything.
 * For the trivial representation every orbit is constant, so again every vector is smooth in both
   senses.
 
 ## Main declarations
 
-* `TauCeti.OneParameterSmoothChecks.expRep`: the representation `π(t)v = eᵗv` of `ℝ` on `ℂ`.
-* `TauCeti.OneParameterSmoothChecks.isLieSmoothVector_expRep`: every vector is Lie-smooth for it.
-* `TauCeti.OneParameterSmoothChecks.continuous_expRep_apply`: its orbit maps are continuous.
+* {forward}`TauCeti.OneParameterSmoothChecks.expRep`: the representation $`\pi(t)v = e^tv` of
+  $`\mathbb{R}` on $`\mathbb{C}`.
+* {forward}`TauCeti.OneParameterSmoothChecks.isLieSmoothVector_expRep`: every vector is Lie-smooth
+  for it.
+* {forward}`TauCeti.OneParameterSmoothChecks.continuous_expRep_apply`: its orbit maps are
+  continuous.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), §2.
 -/
 
@@ -37,24 +43,24 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.OneParameterSmoothChecks
 
-/-- The representation `π(t)v = eᵗv` of `(ℝ, +)` on `ℂ`. -/
+/-- The representation $`\pi(t)v = e^tv` of $`(\mathbb{R}, +)` on $`\mathbb{C}`. -/
 def expRep : ContRepresentation ℂ (Multiplicative ℝ) ℂ :=
   .ofMonoidHom
     { toFun g := algebraMap ℂ (ℂ →L[ℂ] ℂ) (Real.exp g.toAdd)
       map_one' := by simp
       map_mul' g h := by rw [toAdd_mul, Real.exp_add, Complex.ofReal_mul, map_mul] }
 
-/-- The representation `π(t)v = eᵗv` multiplies by `eᵗ`. -/
+/-- The representation $`\pi(t)v = e^tv` multiplies by $`e^t`. -/
 theorem expRep_apply (g : Multiplicative ℝ) (v : ℂ) : expRep g v = Real.exp g.toAdd * v :=
   (rfl)
 
-/-- Every vector is Lie-smooth for `π(t)v = eᵗv`: its orbit `t ↦ eᵗv` is smooth. -/
+/-- Every vector is Lie-smooth for $`\pi(t)v = e^tv`: its orbit $`t \mapsto e^tv` is smooth. -/
 theorem isLieSmoothVector_expRep (v : ℂ) : IsLieSmoothVector 𝓘(ℝ) expRep v := by
   rw [isLieSmoothVector_iff_contDiff]
   simp only [expRep_apply, toAdd_ofAdd]
   exact (Complex.ofRealCLM.contDiff.comp Real.contDiff_exp).mul contDiff_const
 
-/-- The orbit maps of `π(t)v = eᵗv` are continuous. -/
+/-- The orbit maps of $`\pi(t)v = e^tv` are continuous. -/
 theorem continuous_expRep_apply (v : ℂ) : Continuous fun g => expRep g v :=
   ((isLieSmoothVector_iff_contDiff expRep v).mp (isLieSmoothVector_expRep v)).continuous
 

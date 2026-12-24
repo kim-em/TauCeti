@@ -7,13 +7,16 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Restricted.Pair
 
+set_option doc.verso true
+
 /-!
 # Checks for completed base change of weighted restricted power series
 
-The isomorphism `A⟨X⟩_T ⊗̂_A B ≃ B⟨X⟩_{λ(T)}` computes on completed pure tensors, sends
-constants to the right factor, fixes the variables, and is inverse to its symmetric map. The
-checks are stated for arbitrary weights, and use the simp normal forms of the API.
-The plus-ring checks retain arbitrary compatible coefficient plus rings and test the inverse
+The isomorphism
+$`A\langle X\rangle_T \mathbin{\hat{\otimes}_A} B \simeq B\langle X\rangle_{\lambda(T)}` computes on
+completed pure tensors, sends constants to the right factor, fixes the variables, and is inverse to
+its symmetric map. The checks are stated for arbitrary weights, and use the simp normal forms of the
+API. The plus-ring checks retain arbitrary compatible coefficient plus rings and test the inverse
 comparison on constants and on differences of weighted variables.
 -/
 

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.Logic.Propositional.Formula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: propositional formulas and negation normal form
@@ -13,11 +16,16 @@ import TauCeti.Logic.Propositional.Formula
 These examples exercise propositional formulas from a downstream module, through public
 statements only:
 
-* `and (var x) (neg (var x))` has size `2` and three subformulas, and is unsatisfiable;
-* subformulas form a set: `and φ φ` for `φ = or (var x) (var x)` has three subformulas, fewer than
-  the bound `size + 1 = 4` of `card_subformulas_le`;
-* the negation normal form of `neg (and (var x) (neg (var y)))` is `or (neg (var x)) (var y)`,
-  and the formula obtained without flipping the connective is not equivalent to the original;
+* {forward_lean (ns := TauCeti.Propositional.PropForm)}`and (var x) (neg (var x))` has size $`2` and
+  three subformulas, and is unsatisfiable;
+* subformulas form a set: {forward_lean}`and φ φ` for
+  $`\varphi = or(\operatorname{var}(x), \operatorname{var}(x))` has three subformulas, fewer than
+  the bound $`\operatorname{size} + 1 = 4` of
+  {name (full := TauCeti.Propositional.PropForm.card_subformulas_le)}`card_subformulas_le`;
+* the negation normal form of
+  {forward_lean (ns := TauCeti.Propositional.PropForm)}`neg (and (var x) (neg (var y)))` is
+  {forward_lean (ns := TauCeti.Propositional.PropForm)}`or (neg (var x)) (var y)`, and the formula
+  obtained without flipping the connective is not equivalent to the original;
 * a double negation and a negated constant are not in negation normal form;
 * two distinct variables are equisatisfiable formulas that are not equivalent.
 -/
@@ -26,7 +34,7 @@ open TauCeti.Propositional PropForm
 
 variable {V : Type*} [DecidableEq V]
 
-/-! ### A contradiction -/
+/-! ## A contradiction -/
 
 example (x : V) : (and (var x) (neg (var x))).size = 2 := by
   simp

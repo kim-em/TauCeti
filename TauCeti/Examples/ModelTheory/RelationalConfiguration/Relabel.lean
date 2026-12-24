@@ -10,18 +10,21 @@ import TauCeti.ModelTheory.RelationalConfiguration.BackAndForth
 import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # Examples of relabelling and Borel completeness
 
-Relabelling along a bijection `e` moves the truth of an atom from `v` to `e ∘ v`: along the
-3-cycle `0 ↦ 1 ↦ 2 ↦ 0` of `Fin 3`, a unary predicate true at `0` becomes true at `1`, not at `2`.
-Relabelling there and back is the identity, and a class and its relabelling have Borel bireducible
-isomorphism relations. The empty class is not Borel complete.
+Relabelling along a bijection $`e` moves the truth of an atom from $`v` to $`e \circ v`: along the
+3-cycle $`0 \mapsto 1 \mapsto 2 \mapsto 0` of {lean}`Fin 3`, a unary predicate true at $`0` becomes
+true at $`1`, not at $`2`. Relabelling there and back is the identity, and a class and its
+relabelling have Borel bireducible isomorphism relations. The empty class is not Borel complete.
 
-Over `ℕ`, relabelling the code of `P = {0}` along the transposition of `0` and `1` gives the code
-of `P = {1}`, and agrees with the logic action of that transposition. On the carrier `Fin 0`, a
-language without nullary symbols has a single code, and its isomorphism relation has one class;
-with one nullary symbol there are two codes, both fixed by relabelling, in two classes.
+Over $`\mathbb{N}`, relabelling the code of $`P = \{0\}` along the transposition of $`0` and $`1`
+gives the code of $`P = \{1\}`, and agrees with the logic action of that transposition. On the
+carrier {lean}`Fin 0`, a language without nullary symbols has a single code, and its isomorphism
+relation has one class; with one nullary symbol there are two codes, both fixed by relabelling, in
+two classes.
 -/
 
 public section
@@ -61,7 +64,7 @@ example : ¬ BorelComplete (∅ : Set (RelationalConfiguration Language.graph �
 
 namespace TauCeti.RelationalConfiguration.RelabelChecks
 
-/-! ### Relabelling along a transposition -/
+/-! ## Relabelling along a transposition -/
 
 -- Relabelling the code of `P = {0}` along the transposition `(0 1)` gives the code of `P = {1}`.
 example {L : Language} (R : L.Relations 1) (c : RelationalConfiguration L ℕ)
@@ -75,14 +78,15 @@ example {L : Language} (c : RelationalConfiguration L ℕ) :
     relabel (Equiv.swap 0 1) c = Equiv.swap 0 1 • c :=
   relabel_perm _ c
 
-/-! ### The carrier `Fin 0` -/
+/-! ### The carrier {lean}`Fin 0` -/
 
 /-- Over the empty carrier, every configuration is fixed by every relabelling. -/
 private theorem relabel_fin_zero {L : Language} (e : Fin 0 ≃ Fin 0)
     (c : RelationalConfiguration L (Fin 0)) : relabel e c = c := by
   rw [Subsingleton.elim e (Equiv.refl _), relabel_refl, Homeomorph.refl_apply, id_eq]
 
-/-- On the empty carrier, the classes of `classIso univ` are the codes. -/
+/-- On the empty carrier, the classes of
+{lean}`classIso (Set.univ : Set (RelationalConfiguration L (Fin 0)))` are the codes. -/
 private theorem card_quotient_classIso_univ_fin_zero {L : Language} [L.IsRelational] :
     Nat.card (Quotient (classIso (Set.univ : Set (RelationalConfiguration L (Fin 0))))) =
       Nat.card (RelationalConfiguration L (Fin 0)) :=
@@ -108,7 +112,7 @@ def nullaryLanguage : Language.{0, 0} where
     | 0 => Unit
     | _ + 1 => Empty
 
-/-- `nullaryLanguage` has no function symbols. -/
+/-- {name}`nullaryLanguage` has no function symbols. -/
 instance isRelational_nullaryLanguage : nullaryLanguage.IsRelational :=
   fun _ => inferInstanceAs (IsEmpty Empty)
 

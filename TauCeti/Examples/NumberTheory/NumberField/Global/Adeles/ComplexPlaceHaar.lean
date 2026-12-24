@@ -7,16 +7,22 @@ module
 
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Haar measure at the complex place of an imaginary quadratic field
 
-A sanity computation for `TauCeti.GlobalNumberFields.infiniteAdeleHaar`, the normalized Haar
-measure on the infinite adeles, which is twice Lebesgue measure at each complex place. Let `K` be
-an imaginary quadratic field, that is a number field of degree `2` with a complex place `w`, so
-that `K_∞ = K_w ≅ ℂ`. The unit square `Set.Ico 0 1 ×ℂ Set.Ico 0 1` at `w` (`unitSquare`) has
-`infiniteAdeleHaar` mass `2` (`infiniteAdeleHaar_unitSquare`), whereas Lebesgue measure `dx dy`
-gives the unit square in `ℂ` mass `1` (`Complex.volume_reProdIm`).
+A sanity computation for {name}`TauCeti.GlobalNumberFields.infiniteAdeleHaar`, the normalized Haar
+measure on the infinite adeles, which is twice Lebesgue measure at each complex place. Let $`K` be
+an imaginary quadratic field, that is a number field of degree $`2` with a complex place $`w`, so
+that $`K_{\infty} = K_w \cong \mathbb{C}`. The unit square {lean}`Set.Ico 0 1 ×ℂ Set.Ico 0 1` at
+$`w` ({forward (full := TauCeti.Examples.ComplexPlaceHaar.unitSquare)}`unitSquare`) has
+{name (full := TauCeti.GlobalNumberFields.infiniteAdeleHaar)}`infiniteAdeleHaar` mass $`2`
+({forward (full := TauCeti.Examples.ComplexPlaceHaar.infiniteAdeleHaar_unitSquare)}`infiniteAdeleHaar_unitSquare`),
+whereas Lebesgue measure $`dx\,dy` gives the unit square in $`\mathbb{C}` mass $`1`
+({name}`Complex.volume_reProdIm`).
 -/
 
 public section
@@ -30,23 +36,23 @@ namespace TauCeti.Examples.ComplexPlaceHaar
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The infinite adeles of `K` whose coordinate at the complex place `w` lies in the unit square
-`Set.Ico 0 1 ×ℂ Set.Ico 0 1`; when `w` is the only infinite place, this is the unit square in
-`K_∞ = K_w ≅ ℂ`. -/
+/-- The infinite adeles of {lean}`K` whose coordinate at the complex place {lean}`w` lies in the
+unit square {lean}`Set.Ico 0 1 ×ℂ Set.Ico 0 1`; when {lean}`w` is the only infinite place, this is
+the unit square in $`K_{\infty} = K_w \cong \mathbb{C}`. -/
 def unitSquare (w : {w : InfinitePlace K // w.IsComplex}) : Set (InfiniteAdeleRing K) :=
   InfiniteAdeleRing.continuousAddEquivMixedSpace K ⁻¹' {x | x.2 w ∈ Set.Ico 0 1 ×ℂ Set.Ico 0 1}
 
 omit [NumberField K] in
-/-- Membership in `unitSquare w` reads off the coordinate at `w` in the mixed space. -/
+/-- Membership in {lean}`unitSquare w` reads off the coordinate at {lean}`w` in the mixed space. -/
 theorem mem_unitSquare_iff {w : {w : InfinitePlace K // w.IsComplex}} {x : InfiniteAdeleRing K} :
     x ∈ unitSquare w ↔
       (InfiniteAdeleRing.continuousAddEquivMixedSpace K x).2 w ∈ Set.Ico 0 1 ×ℂ Set.Ico 0 1 :=
   Iff.rfl
 
 open scoped Classical in
-/-- **`infiniteAdeleHaar` gives the unit square at a complex place mass `2`.** For a number
-field `K` of degree `2` with a complex place `w` (an imaginary quadratic field), the unit square
-at `w` has `infiniteAdeleHaar` mass `2`, twice its Lebesgue mass `1`. -/
+/-- *{name}`infiniteAdeleHaar` gives the unit square at a complex place mass $`2`.* For a number
+field {lean}`K` of degree $`2` with a complex place {lean}`w` (an imaginary quadratic field), the
+unit square at {lean}`w` has {name}`infiniteAdeleHaar` mass $`2`, twice its Lebesgue mass $`1`. -/
 theorem infiniteAdeleHaar_unitSquare (hK : Module.finrank ℚ K = 2)
     (w : {w : InfinitePlace K // w.IsComplex}) : infiniteAdeleHaar K (unitSquare w) = 2 := by
   have hpos : 0 < nrComplexPlaces K := Fintype.card_pos_iff.mpr ⟨w⟩

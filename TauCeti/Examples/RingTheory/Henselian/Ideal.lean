@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RingTheory.Henselian.Ideal
 
+set_option doc.verso true
+
 /-!
 # Tests for henselian pairs and nested ideals
 
-The proper nonzero ideals `(4) ≤ (2)` of `ℤ/16ℤ` exercise restriction of the
-henselian ideal, quotient descent and two-stage lifting. A simple root modulo `(4)`
-lifts to an actual nonzero root in `(4)`, not just to an element of `(2)`.
+The proper nonzero ideals $`(4) \le (2)` of $`\mathbb{Z}/16\mathbb{Z}` exercise restriction of the
+henselian ideal, quotient descent and two-stage lifting. A simple root modulo $`(4)`
+lifts to an actual nonzero root in $`(4)`, not just to an element of $`(2)`.
 The zero and unit ideals test the boundary cases of the nested-ideal criterion.
 -/
 
@@ -49,7 +51,8 @@ example : HenselianRing ((ZMod 16) ⧸ Ideal.span {(4 : ZMod 16)})
     ((Ideal.span {2}).map (Ideal.Quotient.mk (Ideal.span {4}))) :=
   inferInstance
 
-/-- The simple root zero modulo `(4)` lifts to a nonzero root in `(4)` over `ℤ/16ℤ`. -/
+/-- The simple root zero modulo $`(4)` lifts to a nonzero root in $`(4)` over
+$`\mathbb{Z}/16\mathbb{Z}`. -/
 theorem exists_nonzero_root : ∃ a : ZMod 16,
     a ^ 2 + a - 4 = 0 ∧ a ∈ Ideal.span {4} ∧ a ≠ 0 := by
   have : HenselianRing (ZMod 16) (Ideal.span {4}) := henselianRing_of_le four_le_two

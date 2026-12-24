@@ -9,15 +9,19 @@ import Mathlib.Algebra.Quaternion
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.DivisionRing
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.FiniteField
 
+set_option doc.verso true
+
 /-!
 # Checks for the Steinberg kernel of a division ring
 
-* Over a finite field, `K₂` lies in the diagonal subgroup, and every diagonal element of `K₂` is
-  trivial because every Steinberg symbol is. So `K₂(𝔽_q)` is trivial and the stable map
-  `St(𝔽_q) → GL(𝔽_q)` is injective (Milnor, Corollaries 9.9 and 9.13).
+* Over a finite field, $`K_2` lies in the diagonal subgroup, and every diagonal element of $`K_2` is
+  trivial because every Steinberg symbol is. So $`K_2(\mathbb{F}_q)` is trivial and the stable map
+  $`\operatorname{St}(\mathbb{F}_q) \to \operatorname{GL}(\mathbb{F}_q)` is injective (Milnor,
+  Corollaries 9.9 and 9.13).
 * The containment in the monomial subgroup needs no commutativity: it holds in rank three over the
-  rational quaternions `ℍ[ℚ]`, a skew field.
-* `St₃(ℚ)` is a central extension of its image in `GL₃(ℚ)`.
+  rational quaternions $`\mathbb{H}[\mathbb{Q}]`, a skew field.
+* $`\operatorname{St}_3(\mathbb{Q})` is a central extension of its image in
+  $`\operatorname{GL}_3(\mathbb{Q})`.
 -/
 
 open TauCeti TauCeti.IndexedSteinbergGroup

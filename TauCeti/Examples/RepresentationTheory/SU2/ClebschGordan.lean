@@ -9,34 +9,37 @@ public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Orthogonality
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Recursion
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.SpecialValues
 
+set_option doc.verso true
+
 /-!
-# Checks for the Clebsch–Gordan coefficients of `SU(2)`
+# Checks for the Clebsch–Gordan coefficients of $`\operatorname{SU}(2)`
 
-Sanity checks of the admissible triples `TauCeti.SU2.IsTriad` and of the Clebsch–Gordan
-coefficients `TauCeti.SU2.clebschGordan` against the familiar values for the coupling of two
-spins `½` and of two spins `1` (Edmonds, *Angular Momentum in Quantum Mechanics*, §3.5), with
-negative controls
-showing that each ingredient of the definitions is needed. Recall that
-`clebschGordan d₁ d₂ d i₁ i₂ i` is `(j₁ m₁ j₂ m₂ | j₁ j₂ j m)` with `j_r = d_r / 2` and
-`m_r = i_r - d_r / 2`.
+Sanity checks of the admissible triples {name}`TauCeti.SU2.IsTriad` and of the Clebsch–Gordan
+coefficients {name}`TauCeti.SU2.clebschGordan` against the familiar values for the coupling of two
+spins $`\frac{1}{2}` and of two spins $`1` (Edmonds, _Angular Momentum in Quantum Mechanics_, §3.5),
+with negative controls showing that each ingredient of the definitions is needed. Recall that
+$`\operatorname{clebschGordan}(d_1, d_2, d, i_1, i_2, i)` is $`(j_1 m_1 j_2 m_2 | j_1 j_2 j m)` with
+$`j_r = d_r / 2` and $`m_r = i_r - d_r / 2`.
 
-* `½ ⊗ ½ = 0 ⊕ 1`: the spins `0` and `1` are admissible, `½` is not, and the coefficients of the
-  triplet and of the singlet `(e_↑ ⊗ e_↓ - e_↓ ⊗ e_↑)/√2` are the expected ones.
-* `1 ⊗ 1`: `(1 1 1 0 | 1 1) = 1/√2` and `(1 0 1 0 | 1 0) = 0`.
+* $`\frac{1}{2} \otimes \frac{1}{2} = 0 \oplus 1`: the spins $`0` and $`1` are admissible,
+  $`\frac{1}{2}` is not, and the coefficients of the triplet and of the singlet
+  $`(e_\uparrow \otimes e_\downarrow - e_\downarrow \otimes e_\uparrow)/\sqrt{2}` are the expected
+  ones.
+* $`1 \otimes 1`: $`(1 1 1 0 | 1 1) = 1/\sqrt{2}` and $`(1 0 1 0 | 1 0) = 0`.
 * The dimension count, and its failure without the parity condition.
-* The selection rule `m = m₁ + m₂` is not a consequence of Racah's sum.
+* The selection rule $`m = m_1 + m_2` is not a consequence of Racah's sum.
 * The special values of Edmonds (3.5.12)–(3.5.13) and of the stretched coefficients.
-* The lowering recursion of Edmonds (3.5.9) at `½ ⊗ ½ → 1`, and the failure of its variant with
-  the wrong matrix entry; the raising recursion (3.5.10) at the singlet.
-* The orthogonality relations of Edmonds (3.5.3)–(3.5.4) at `½ ⊗ ½`, and the failure of the sum
-  over the coupled spins without the spin `0`.
+* The lowering recursion of Edmonds (3.5.9) at $`\frac{1}{2} \otimes \frac{1}{2} \to 1`, and the
+  failure of its variant with the wrong matrix entry; the raising recursion (3.5.10) at the singlet.
+* The orthogonality relations of Edmonds (3.5.3)–(3.5.4) at $`\frac{1}{2} \otimes \frac{1}{2}`, and
+  the failure of the sum over the coupled spins without the spin $`0`.
 -/
 
 public section
 
 open Finset TauCeti.SU2
 
-/-! ### Admissible triples -/
+/-! ## Admissible triples -/
 
 /-- `½ ⊗ ½ = 0 ⊕ 1`: the spins `0` and `1` are admissible. -/
 example : IsTriad 1 1 0 ∧ IsTriad 1 1 2 := by decide

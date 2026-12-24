@@ -10,17 +10,22 @@ public import TauCeti.NumberTheory.Padics.UnitsCharacter
 public import TauCeti.RepresentationTheory.Smooth.Induction.KlingenLevel
 import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
-# Klingen invariants of unramified principal series of `GSp₄(ℚ_p)` and `GL₂(ℚ_p)`
+# Klingen invariants of unramified principal series of $`\operatorname{GSp}_4(\mathbb{Q}_p)` and
+$`\operatorname{GL}_2(\mathbb{Q}_p)`
 
-Let `a_j` be nonzero complex numbers, one for each diagonal entry of a matrix in `GSp(l ⊕ l, ℚ_p)`.
-The character `b ↦ ∏ j, a_j ^ v(b_jj)` of the Borel subgroup is unramified.
+Let $`a_j` be nonzero complex numbers, one for each diagonal entry of a matrix in
+$`\operatorname{GSp}(l \oplus l, \mathbb{Q}_p)`. The character $`b \mapsto \prod_j a_j^{v(b_{jj})}`
+of the Borel subgroup is unramified.
 
-* For `GSp₄(ℚ_p)`, the Borel subgroup and the Klingen parahoric subgroup have `4` double cosets, and
-  the Klingen invariants of the smooth induction of the character have dimension `4`.
-* For `l` with one element, `GSp(l ⊕ l, ℚ_p)` is `GL₂(ℚ_p)` and the Klingen parahoric subgroup is
-  the Iwahori subgroup of the matrices that are upper triangular modulo `p`. The invariants have
-  dimension `2`.
+* For $`\operatorname{GSp}_4(\mathbb{Q}_p)`, the Borel subgroup and the Klingen parahoric subgroup
+  have $`4` double cosets, and the Klingen invariants of the smooth induction of the character have
+  dimension $`4`.
+* For $`l` with one element, $`\operatorname{GSp}(l \oplus l, \mathbb{Q}_p)` is
+  $`\operatorname{GL}_2(\mathbb{Q}_p)` and the Klingen parahoric subgroup is the Iwahori subgroup of
+  the matrices that are upper triangular modulo $`p`. The invariants have dimension $`2`.
 -/
 
 public section
@@ -33,12 +38,12 @@ open GSp
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The character `t ↦ ∏ j, a j ^ v(t j)` of `ι → ℚ_pˣ`. -/
+/-- The character $`t \mapsto \prod_j a(j)^{v(t(j))}` of $`\iota \to \mathbb{Q}_p^x`. -/
 noncomputable def unramifiedTorusCharacter {ι : Type*} [Fintype ι] (a : ι → ℂˣ) :
     (ι → ℚ_[p]ˣ) →* ℂˣ :=
   ∏ j, (unramifiedCharacter ℚ_[p] (a j)).toMonoidHom.comp (Pi.evalMonoidHom _ j)
 
-/-- The character `t ↦ ∏ j, a j ^ v(t j)` is trivial on `ι → ℤ_pˣ`. -/
+/-- The character $`t \mapsto \prod_j a(j)^{v(t(j))}` is trivial on $`\iota \to \mathbb{Z}_p^x`. -/
 theorem unramifiedTorusCharacter_unitsMap {ι : Type*} [Fintype ι] (a : ι → ℂˣ) (u : ι → ℤ_[p]ˣ) :
     unramifiedTorusCharacter (p := p) a (fun j ↦ Units.map (algebraMap ℤ_[p] ℚ_[p]) (u j)) = 1 := by
   have h (v : ℤ_[p]ˣ) : Units.map (algebraMap ℤ_[p] ℚ_[p]) v = padicIntUnitsInclusion p v :=

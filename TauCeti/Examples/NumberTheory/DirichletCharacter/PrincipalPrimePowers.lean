@@ -11,6 +11,8 @@ import TauCeti.NumberTheory.LSeries.RiemannZeta.LogDeriv.NearOne
 import TauCeti.NumberTheory.ArithmeticFunction.VonMangoldt
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Principal-character geometric remainder checks
 

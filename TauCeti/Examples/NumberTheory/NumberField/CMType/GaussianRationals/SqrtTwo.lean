@@ -9,22 +9,35 @@ public import TauCeti.Examples.NumberTheory.NumberField.CMType.GaussianRationals
 public import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.FieldTheory.KummerPolynomial
 import Mathlib.RingTheory.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reflex norm of `ℚ(i)` from `ℚ(i, √2)`
+# The reflex norm of $`\mathbb{Q}(i)` from $`\mathbb{Q}(i, \sqrt{2})`
 
-This file checks the reflex norm `N_{k,Φ}` of `TauCeti.CMType.reflexNorm` from a field `k`
-strictly larger than the reflex field, for the CM type `Φ = {i ↦ I}` of `ℚ(i)` of
-`TauCeti.GaussianRationalsCMType`, whose reflex field is `E* = ℚ(I)`, and `k = ℚ(i, √2) ⊆ ℂ`.
+This file checks the reflex norm $`N_{k,\Phi}` of {name}`TauCeti.CMType.reflexNorm` from a field
+$`k` strictly larger than the reflex field, for the CM type $`\Phi = \{i \mapsto I\}` of
+$`\mathbb{Q}(i)` of {forward}`TauCeti.GaussianRationalsCMType`, whose reflex field is
+$`E^* = \mathbb{Q}(I)`, and $`k = \mathbb{Q}(i, \sqrt{2}) \subseteq \mathbb{C}`.
 
-The field `k` is `ℚ(I)(√2)` with scalars restricted to `ℚ` (`gaussianSqrtTwo`), and it is
-`ℚ(I, √2)` (`gaussianSqrtTwo_eq`). The element `√2` is not in `E* = ℚ(I)`
-(`sqrt_two_notMem_reflexField`): the trace of an element of `ℚ(i)` is `φ(c) + conj(φ(c))`, so a
-real element of `ℚ(I)` is rational. Hence `X² - 2` is the minimal polynomial of `√2` over `E*`
-(`minpoly_sqrt_two`) and `Nm_{k/E*}(√2) = -2` (`norm_sqrt_two`). By
-`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`,
-`N_{k,Φ}(√2) = N_Φ(Nm_{k/E*}(√2)) = N_Φ(-2) = -2` (`reflexNorm_gaussianSqrtTwo_sqrt_two`).
-Omitting the norm from `k` to `E*` would apply `N_Φ` to `√2`, which is not in its domain `E*`.
+The field $`k` is $`\mathbb{Q}(I)(\sqrt{2})` with scalars restricted to $`\mathbb{Q}`
+({forward (full := TauCeti.GaussianRationalsCMType.gaussianSqrtTwo)}`gaussianSqrtTwo`), and it is
+$`\mathbb{Q}(I, \sqrt{2})`
+({forward (full := TauCeti.GaussianRationalsCMType.gaussianSqrtTwo_eq)}`gaussianSqrtTwo_eq`). The
+element $`\sqrt{2}` is not in $`E^* = \mathbb{Q}(I)`
+({forward (full := TauCeti.GaussianRationalsCMType.sqrt_two_notMem_reflexField)}`sqrt_two_notMem_reflexField`):
+the trace of an element of $`\mathbb{Q}(i)` is $`\varphi(c) + \operatorname{conj}(\varphi(c))`, so a
+real element of $`\mathbb{Q}(I)` is rational. Hence $`X^2 - 2` is the minimal polynomial of
+$`\sqrt{2}` over $`E^*`
+({forward (full := TauCeti.GaussianRationalsCMType.minpoly_sqrt_two)}`minpoly_sqrt_two`) and
+$`\operatorname{Nm}_{k/E^*}(\sqrt{2}) = -2`
+({forward (full := TauCeti.GaussianRationalsCMType.norm_sqrt_two)}`norm_sqrt_two`). By
+{name}`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`,
+$`N_{k,\Phi}(\sqrt{2}) = N_{\Phi}(\operatorname{Nm}_{k/E^*}(\sqrt{2})) = N_{\Phi}(-2) = -2`
+({forward (full := TauCeti.GaussianRationalsCMType.reflexNorm_gaussianSqrtTwo_sqrt_two)}`reflexNorm_gaussianSqrtTwo_sqrt_two`).
+Omitting the norm from $`k` to $`E^*` would apply $`N_{\Phi}` to $`\sqrt{2}`, which is not in its
+domain $`E^*`.
 -/
 
 public section
@@ -33,7 +46,7 @@ open NumberField Polynomial IntermediateField
 
 namespace TauCeti.GaussianRationalsCMType
 
-/-- `√2` is not in the reflex field `ℚ(I)` of `{i ↦ I}`. -/
+/-- $`\sqrt{2}` is not in the reflex field $`\mathbb{Q}(I)` of $`\{i \mapsto I\}`. -/
 theorem sqrt_two_notMem_reflexField : ((√2 : ℝ) : ℂ) ∉ Φ.reflexField := by
   rw [CMType.reflexField_eq_fieldRange_of_coe_eq_singleton coe_Φ]
   intro h
@@ -47,24 +60,26 @@ theorem sqrt_two_notMem_reflexField : ((√2 : ℝ) : ℂ) ∉ Φ.reflexField :=
   push_cast
   linarith
 
-/-- The field `ℚ(I)(√2) ⊆ ℂ`, obtained by adjoining `√2` to the reflex field `ℚ(I)` of `Φ`. -/
+/-- The field $`\mathbb{Q}(I)(\sqrt{2}) \subseteq \mathbb{C}`, obtained by adjoining $`\sqrt{2}` to
+the reflex field $`\mathbb{Q}(I)` of {name}`Φ`. -/
 noncomputable abbrev reflexFieldSqrtTwo : IntermediateField Φ.reflexField ℂ :=
   Φ.reflexField⟮((√2 : ℝ) : ℂ)⟯
 
-/-- The field `k = ℚ(i, √2) ⊆ ℂ`, as `ℚ(I)(√2)` with scalars restricted to `ℚ`. -/
+/-- The field $`k = \mathbb{Q}(i, \sqrt{2}) \subseteq \mathbb{C}`, as $`\mathbb{Q}(I)(\sqrt{2})`
+with scalars restricted to $`\mathbb{Q}`. -/
 noncomputable abbrev gaussianSqrtTwo : IntermediateField ℚ ℂ :=
   reflexFieldSqrtTwo.restrictScalars ℚ
 
-/-- `ℚ(I)(√2) = ℚ(I, √2)`. -/
+/-- $`\mathbb{Q}(I)(\sqrt{2}) = \mathbb{Q}(I, \sqrt{2})`. -/
 theorem gaussianSqrtTwo_eq : gaussianSqrtTwo = ℚ⟮Complex.I, ((√2 : ℝ) : ℂ)⟯ := by
   rw [gaussianSqrtTwo, reflexFieldSqrtTwo, restrictScalars_adjoin, reflexField_Φ,
     Set.union_singleton, adjoin_insert_adjoin, Set.pair_comm]
 
-/-- The reflex field `ℚ(I)` is contained in `ℚ(i, √2)`. -/
+/-- The reflex field $`\mathbb{Q}(I)` is contained in $`\mathbb{Q}(i, \sqrt{2})`. -/
 theorem reflexField_le_gaussianSqrtTwo : Φ.reflexField ≤ gaussianSqrtTwo := fun x hx ↦
   reflexFieldSqrtTwo.algebraMap_mem ⟨x, hx⟩
 
-/-- The minimal polynomial of `√2` over the reflex field `ℚ(I)` is `X² - 2`. -/
+/-- The minimal polynomial of $`\sqrt{2}` over the reflex field $`\mathbb{Q}(I)` is $`X^2 - 2`. -/
 theorem minpoly_sqrt_two :
     minpoly Φ.reflexField ((√2 : ℝ) : ℂ) = X ^ 2 - C 2 := by
   refine (minpoly.eq_of_irreducible_of_monic (irreducible_X_pow_sub_C_of_prime Nat.prime_two
@@ -87,8 +102,9 @@ theorem minpoly_sqrt_two :
 -- `ℚ(i)` is formally unramified over `ℚ`, so its reflex norms are defined.
 attribute [local instance] Algebra.FormallyUnramified.of_isSeparable
 
-/-- **`Nm_{k/E*}(√2) = -2`** for `k = ℚ(i, √2)` over `E* = ℚ(I)`, with `E*` acting on `k`
-through the inclusion, as in `TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`. -/
+/-- *$`\operatorname{Nm}_{k/E^*}(\sqrt{2}) = -2`* for $`k = \mathbb{Q}(i, \sqrt{2})` over
+$`E^* = \mathbb{Q}(I)`, with $`E^*` acting on $`k` through the inclusion, as in
+{name}`TauCeti.CMType.reflexNorm_apply_eq_reflexNorm_norm`. -/
 theorem norm_sqrt_two :
     letI := (IntermediateField.inclusion reflexField_le_gaussianSqrtTwo).toRingHom.toAlgebra
     Algebra.norm Φ.reflexField
@@ -108,7 +124,9 @@ theorem norm_sqrt_two :
   let e : gaussianSqrtTwo ≃+* reflexFieldSqrtTwo := RingEquiv.refl _
   exact (Algebra.norm_eq_of_equiv_equiv (RingEquiv.refl _) e (RingHom.ext fun _ ↦ rfl) _).trans hL
 
-/-- **The Check `N_{k,Φ}(√2) = N_Φ(Nm_{k/E*}(√2)) = N_Φ(-2) = -2`** for `k = ℚ(i, √2)`. -/
+/-- *The Check
+$`N_{k,\Phi}(\sqrt{2}) = N_{\Phi}(\operatorname{Nm}_{k/E^*}(\sqrt{2})) = N_{\Phi}(-2) = -2`* for
+$`k = \mathbb{Q}(i, \sqrt{2})`. -/
 theorem reflexNorm_gaussianSqrtTwo_sqrt_two :
     Φ.reflexNorm reflexField_le_gaussianSqrtTwo ⟨((√2 : ℝ) : ℂ), mem_adjoin_simple_self _ _⟩ =
       -2 := by

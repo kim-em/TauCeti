@@ -9,28 +9,34 @@ public import Mathlib.Algebra.Polynomial.Inductions
 public import TauCeti.Algebra.Polynomial.Expand
 public import TauCeti.LinearAlgebra.Projection.LeftInverse
 import Mathlib.Algebra.Polynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Left inverses for which `id - φ` does not reach the kernel
+# Left inverses for which $`id - \varphi` does not reach the kernel
 
-On the polynomial ring `R[X]`, multiplication by `X` has the left inverse `Polynomial.divX`,
-which drops the constant coefficient and lowers the other degrees by one. The kernel of `divX`
-consists of the constants, while the only polynomial fixed by `divX` is `0`: its coefficients
-would all be equal, and all but finitely many of them vanish. So when `R` is nontrivial, the map
-`id - φ` from the `ψ`-fixed vectors to `ker ψ`, for `φ = X * ·` and `ψ = divX`, is not surjective.
-This is the shift example showing that surjectivity of that map, `LinearMap.fixedSubmoduleToKer`,
-is not a formal consequence of `ψ ∘ₗ φ = id` (`LinearMap.map_ker_fixedSubmoduleToKer` computes
+On the polynomial ring $`R[X]`, multiplication by $`X` has the left inverse {name}`Polynomial.divX`,
+which drops the constant coefficient and lowers the other degrees by one. The kernel of
+{name (full := Polynomial.divX)}`divX` consists of the constants, while the only polynomial fixed by
+{name (full := Polynomial.divX)}`divX` is $`0`: its coefficients would all be equal, and all but
+finitely many of them vanish. So when $`R` is nontrivial, the map $`id - \varphi` from the
+$`\psi`-fixed vectors to $`\ker \psi`, for $`\varphi = X \cdot \cdot` and $`\psi` =
+{name (full := Polynomial.divX)}`divX`, is not surjective. This is the shift example showing that
+surjectivity of that map, {name}`LinearMap.fixedSubmoduleToKer`, is not a formal consequence of
+$`\psi \circ \varphi = \operatorname{id}` ({name}`LinearMap.map_ker_fixedSubmoduleToKer` computes
 only its kernel).
 
-The map can fail to be surjective even when many vectors are `ψ`-fixed: on `R[X]` take
-`φ = expand 3` and its left inverse `ψ = contract 3`. The variable `X` lies in the kernel of `ψ`,
-but if `x - φ x = X` with `ψ x = x`, then `x` has coefficient `1` at every power of `3`, which no
-polynomial has (`TauCeti.ExpandContractLeftInverse.exists_not_surjective_fixedSubmoduleToKer`).
+The map can fail to be surjective even when many vectors are $`\psi`-fixed: on $`R[X]` take
+$`\varphi = \operatorname{expand}(3)` and its left inverse $`\psi = \operatorname{contract}(3)`. The
+variable $`X` lies in the kernel of $`\psi`, but if $`x - \varphi x = X` with $`\psi x = x`, then
+$`x` has coefficient $`1` at every power of $`3`, which no polynomial has
+({forward}`TauCeti.ExpandContractLeftInverse.exists_not_surjective_fixedSubmoduleToKer`).
 
 ## References
 
 * K. S. Kedlaya, J. Pottharst and L. Xiao, *Cohomology of arithmetic families of
-  `(φ, Γ)`-modules*, J. Amer. Math. Soc. 27 (2014), §4.2.
+  $`(\varphi, \Gamma)`-modules*, J. Amer. Math. Soc. 27 (2014), §4.2.
 -/
 
 public section
@@ -41,7 +47,7 @@ namespace TauCeti.DivXLeftInverse
 
 variable (R : Type*) [CommRing R]
 
-/-- `Polynomial.divX` as an `R`-linear endomorphism of `R[X]`. -/
+/-- {name}`Polynomial.divX` as an {lean}`R`-linear endomorphism of $`R[X]`. -/
 noncomputable def divXLinear : Module.End R R[X] where
   __ := divX_hom
   map_smul' a p := by simp [smul_eq_C_mul]
@@ -50,13 +56,13 @@ noncomputable def divXLinear : Module.End R R[X] where
 theorem divXLinear_apply (p : R[X]) : divXLinear R p = divX p :=
   divX_hom_toFun
 
-/-- `divX` is a left inverse of multiplication by `X`. -/
+/-- {name}`divX` is a left inverse of multiplication by {name}`X`. -/
 theorem divXLinear_comp_mulLeft_X : divXLinear R ∘ₗ LinearMap.mulLeft R (X : R[X]) = .id :=
   LinearMap.ext fun p ↦ by
     ext n
     simp [coeff_divX, coeff_X_mul]
 
-/-- The only polynomial fixed by `divX` is `0`. -/
+/-- The only polynomial fixed by {name}`divX` is $`0`. -/
 theorem fixedSubmodule_divXLinear : (divXLinear R).fixedSubmodule = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun p hp ↦ ?_
   have hp : ∀ n, p.coeff (n + 1) = p.coeff n := fun n ↦ by
@@ -69,8 +75,8 @@ theorem fixedSubmodule_divXLinear : (divXLinear R).fixedSubmodule = ⊥ := by
   ext n
   rw [coeff_zero, hc, ← hc (p.natDegree + 1), coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self _)]
 
-/-- For `φ = X * ·` and `ψ = divX`, the map `id - φ` from the `ψ`-fixed vectors to `ker ψ` is not
-surjective. -/
+/-- For $`\varphi = X \cdot \cdot` and $`\psi` = {name (full := Polynomial.divX)}`divX`, the map
+$`id - \varphi` from the $`\psi`-fixed vectors to $`\ker \psi` is not surjective. -/
 theorem not_surjective_fixedSubmoduleToKer [Nontrivial R] :
     ¬ Function.Surjective (LinearMap.fixedSubmoduleToKer (divXLinear_comp_mulLeft_X R)) := by
   intro h
@@ -85,10 +91,11 @@ end TauCeti.DivXLeftInverse
 
 namespace TauCeti.ExpandContractLeftInverse
 
-/-- The map `1 - φ` from the `ψ`-fixed vectors to the kernel of `ψ` need not be surjective, even
-though `ψ ∘ₗ φ = id`. For instance, on `R[X]` take `φ = expand 3` and its left inverse
-`ψ = contract 3`: the variable `X` lies in the kernel of `ψ` but is not `x - φ x` for any
-`ψ`-fixed `x`. -/
+/-- The map $`1 - \varphi` from the $`\psi`-fixed vectors to the kernel of $`\psi` need not be
+surjective, even though $`\psi \circ \varphi = \operatorname{id}`. For instance, on $`R[X]` take
+$`\varphi = \operatorname{expand}(3)` and its left inverse $`\psi = \operatorname{contract}(3)`: the
+variable {name}`X` lies in the kernel of $`\psi` but is not $`x - \varphi x` for any $`\psi`-fixed
+$`x`. -/
 theorem exists_not_surjective_fixedSubmoduleToKer (R : Type*) [CommRing R] [Nontrivial R] :
     ∃ (φ ψ : Module.End R R[X]) (h : ψ ∘ₗ φ = LinearMap.id),
       ¬ Function.Surjective (LinearMap.fixedSubmoduleToKer h) := by

@@ -8,18 +8,20 @@ module
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import TauCeti.RingTheory.Artinian.Socle
 
+set_option doc.verso true
+
 /-!
 # Checks for the occurrence of characters of Artinian algebras
 
-`AlgHom.exists_ne_zero_forall_smul_eq_smul` says that every character of a commutative Artinian
-`k`-algebra has a nonzero eigenvector in every faithful module. The checks below show that neither
-faithfulness nor the Artinian hypothesis can be dropped.
+{name}`AlgHom.exists_ne_zero_forall_smul_eq_smul` says that every character of a commutative
+Artinian $`k`-algebra has a nonzero eigenvector in every faithful module. The checks below show that
+neither faithfulness nor the Artinian hypothesis can be dropped.
 
-* Let `k × k` act on `k` through the first projection. This action is not faithful, and the
+* Let $`k \times k` act on $`k` through the first projection. This action is not faithful, and the
   second-projection character has no nonzero eigenvector, although the first-projection character
   does.
-* The polynomial ring `k[X]` acts faithfully on itself, but the character `X ↦ 0` has no nonzero
-  eigenvector: it would be a nonzero polynomial killed by `X`.
+* The polynomial ring $`k[X]` acts faithfully on itself, but the character $`X \mapsto 0` has no
+  nonzero eigenvector: it would be a nonzero polynomial killed by $`X`.
 -/
 
 open Polynomial
@@ -28,7 +30,7 @@ namespace TauCeti.ArtinianSocleChecks
 
 variable (k : Type*) [Field k]
 
-/-- *Failure of occurrence for a nonfaithful action*: when `k × k` acts on `k` through the first
+/-- _Failure of occurrence for a nonfaithful action_: when `k × k` acts on `k` through the first
 projection, the second-projection character has no nonzero eigenvector. -/
 example :
     letI : Module (k × k) k := Module.compHom k (RingHom.fst k k)

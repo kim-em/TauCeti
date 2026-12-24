@@ -19,16 +19,20 @@ import TauCeti.RingTheory.Huber.Padic.Basic
 import TauCeti.RingTheory.Valuation.AdicSeparated
 import TauCeti.Topology.Algebra.Valued.NormedValued
 
+set_option doc.verso true
+
 /-!
 # Examples of complete rank-one valuation bases
 
-* `ℤ_[p]` with pseudouniformiser `p` satisfies `TauCeti.Huber.IsCompleteRankOneBase`, its fraction
-  field `ℚ_[p]` is the localisation `ℤ_[p][1/p]`, and its valued fraction field is complete of rank
-  one with integer ring topologically isomorphic to `ℤ_[p]`.
-* `𝓞_ℂ_[p]` with pseudouniformiser `p` also satisfies `TauCeti.Huber.IsCompleteRankOneBase`, even
-  though its maximal ideal is not finitely generated (`¬ IsNoetherianRing 𝓞_ℂ_[p]`).
-* Neither `0` nor a unit can serve as pseudouniformiser, even over a field: the class records that
-  `ϖ` is a genuine pseudouniformiser rather than only that the topology is adic.
+* $`\mathbb{Z}_p` with pseudouniformiser $`p` satisfies {name}`TauCeti.Huber.IsCompleteRankOneBase`,
+  its fraction field $`\mathbb{Q}_p` is the localisation $`\mathbb{Z}_p[1/p]`, and its valued
+  fraction field is complete of rank one with integer ring topologically isomorphic to
+  $`\mathbb{Z}_p`.
+* $`{\mathcal{O}_{\mathbb{C}}}_p` with pseudouniformiser $`p` also satisfies
+  {name}`TauCeti.Huber.IsCompleteRankOneBase`, even though its maximal ideal is not finitely
+  generated ($`\neg \operatorname{IsNoetherianRing}({\mathcal{O}_{\mathbb{C}}}_p)`).
+* Neither $`0` nor a unit can serve as pseudouniformiser, even over a field: the class records that
+  $`\varpi` is a genuine pseudouniformiser rather than only that the topology is adic.
 -/
 
 public section
@@ -38,7 +42,8 @@ namespace TauCeti.HuberExamples
 open IsLocalRing TauCeti.Huber Topology
 open scoped NNReal
 
-/-- The `p`-adic integers form a complete rank-one valuation base with pseudouniformiser `p`. -/
+/-- The {lean}`p`-adic integers form a complete rank-one valuation base with pseudouniformiser
+{lean}`p`. -/
 theorem isCompleteRankOneBase_padicInt (p : ℕ) [Fact p.Prime] :
     IsCompleteRankOneBase ℤ_[p] (p : ℤ_[p]) where
   ringKrullDim_eq_one := IsDiscreteValuationRing.ringKrullDim_eq_one ℤ_[p]
@@ -48,8 +53,8 @@ theorem isCompleteRankOneBase_padicInt (p : ℕ) [Fact p.Prime] :
   isAdic := _root_.PadicInt.maximalIdeal_eq_span_p (p := p) ▸ PadicInt.isAdic_maximalIdeal
   isAdicComplete := _root_.PadicInt.maximalIdeal_eq_span_p (p := p) ▸ inferInstance
 
-/-- The non-noetherian valuation ring `𝓞_ℂ_[p]` of `ℂ_p` forms a complete rank-one valuation base
-with pseudouniformiser `p`. -/
+/-- The non-noetherian valuation ring $`{\mathcal{O}_{\mathbb{C}}}_p` of $`\mathbb{C}_p` forms a
+complete rank-one valuation base with pseudouniformiser {lean}`p`. -/
 theorem isCompleteRankOneBase_padicComplexInt (p : ℕ) [Fact p.Prime] :
     IsCompleteRankOneBase 𝓞_ℂ_[p] (p : 𝓞_ℂ_[p]) := by
   have hv := PadicComplexInt.integers_normedFieldValuation p

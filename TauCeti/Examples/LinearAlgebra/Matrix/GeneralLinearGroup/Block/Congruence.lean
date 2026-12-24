@@ -7,15 +7,20 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Congruence
 
+set_option doc.verso true
+
 /-!
 # Checks: two-block congruence subgroups
 
-For two blocks, ranked by `Sum.isRight`, `P(J, K)` consists of the `(A B; C D)` with `C ≡ 0`
-modulo `K` and `A ≡ 1`, `D ≡ 1` modulo `J`. With `J = ⊤` the diagonal blocks and the upper-right
-block are arbitrary. For `GL₂` over `ZMod 9` and the ideal `(3)`, whose residue field is `𝔽₃`, the
-level `P((3), (3))` contains the upper unipotent `(1 1; 0 1)` but not the lower unipotent
-`(1 0; 1 1)`, and the diagonal matrix `diag(2, 1)` lies in `P(⊤, (3))` but not in `P((3), (3))`,
-since `2 ≢ 1` modulo `3`.
+For two blocks, ranked by {name}`Sum.isRight`, $`P(J, K)` consists of the
+$`\begin{pmatrix} A & B \\ C & D \end{pmatrix}` with $`C \equiv 0` modulo $`K` and $`A \equiv 1`,
+$`D \equiv 1` modulo $`J`. With $`J = \top` the diagonal blocks and the upper-right block are
+arbitrary. For $`\operatorname{GL}_2` over {lean}`ZMod 9` and the ideal $`(3)`, whose residue field
+is $`\mathbb{F}_3`, the level $`P((3), (3))` contains the upper unipotent
+$`\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` but not the lower unipotent
+$`\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}`, and the diagonal matrix
+$`\operatorname{diag}(2, 1)` lies in $`P(\top, (3))` but not in $`P((3), (3))`, since
+$`2 \not\equiv 1` modulo $`3`.
 -/
 
 public section

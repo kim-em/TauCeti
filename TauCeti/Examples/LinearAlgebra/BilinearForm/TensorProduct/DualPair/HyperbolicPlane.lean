@@ -18,14 +18,15 @@ set_option doc.verso true
 /-!
 # The hyperbolic plane over $`\mathbb{F}_3` and mutual centralizers of the dual pair
 
-Over a nondiscrete local field, the images of $`O(V)` and `Sp(W)` in the isometry group of
-$`V \otimes W` are each other's full centralizers. This file checks that the local-field hypothesis
-is needed. Let $`V = \mathbb{F}_3^2` with the hyperbolic form $`b(x, y) = x_0 y_1 + x_1 y_0`
-({forward}`TauCeti.DualPairExamples.hyperbolicF3`) and $`s` the swap of the two coordinates
-({forward}`TauCeti.DualPairExamples.swapF3`), which interchanges the isotropic basis vectors.
+Over a nondiscrete local field, the images of $`O(V)` and $`\operatorname{Sp}(W)` in the isometry
+group of $`V \otimes W` are each other's full centralizers. This file checks that the local-field
+hypothesis is needed. Let $`V = \mathbb{F}_3^2` with the hyperbolic form
+$`b(x, y) = x_0 y_1 + x_1 y_0` ({forward}`TauCeti.DualPairExamples.hyperbolicF3`) and $`s` the swap
+of the two coordinates ({forward}`TauCeti.DualPairExamples.swapF3`), which interchanges the
+isotropic basis vectors.
 
-* `O(V) = {±1, ±s}`: an automorphism $`g` is an isometry of $`b` exactly when $`g = c` or `g = c s`
-  for some $`c` with $`c^2 = 1`
+* $`O(V) = \{\pm 1, \pm s\}`: an automorphism $`g` is an isometry of $`b` exactly when $`g = c` or
+  $`g = c s` for some $`c` with $`c^2 = 1`
   ({forward}`TauCeti.DualPairExamples.mem_isometryGroup_hyperbolicF3_iff`).
 * So $`s` centralizes $`O(V)` ({forward}`TauCeti.DualPairExamples.commute_swapF3`). For every form
   $`\omega` on every $`W`, $`s \otimes 1` is an isometry of $`b \otimes \omega`
@@ -34,7 +35,7 @@ is needed. Let $`V = \mathbb{F}_3^2` with the hyperbolic form $`b(x, y) = x_0 y_
   ({forward}`TauCeti.DualPairExamples.commute_congr_swapF3_refl`).
 * But $`s \otimes 1` is not $`1 \otimes h` for any automorphism $`h` of a nonzero $`W`
   ({forward}`TauCeti.DualPairExamples.congr_swapF3_refl_ne`): the centralizer of the image of
-  $`O(V)` is larger than the image of `Sp(W)`.
+  $`O(V)` is larger than the image of $`\operatorname{Sp}(W)`.
 
 ## References
 
@@ -85,8 +86,8 @@ private theorem isometry_basis_cases :
         ((a = ![c, 0] ∧ d = ![0, c]) ∨ (a = ![0, c] ∧ d = ![c, 0])) := by
   decide
 
-/-- *The orthogonal group of the hyperbolic plane over $`\mathbb{F}_3`* is `{±1, ±s}`: an
-automorphism is an isometry exactly when it is $`c` or `c s` for some $`c` with $`c^2 = 1`. -/
+/-- *The orthogonal group of the hyperbolic plane over $`\mathbb{F}_3`* is $`\{\pm 1, \pm s\}`: an
+automorphism is an isometry exactly when it is $`c` or $`c s` for some $`c` with $`c^2 = 1`. -/
 theorem mem_isometryGroup_hyperbolicF3_iff
     (g : (Fin 2 → ZMod 3) ≃ₗ[ZMod 3] (Fin 2 → ZMod 3)) :
     g ∈ hyperbolicF3.isometryGroup ↔ ∃ c : ZMod 3, c ^ 2 = 1 ∧
@@ -135,7 +136,7 @@ theorem commute_congr_swapF3_refl {g : (Fin 2 → ZMod 3) ≃ₗ[ZMod 3] (Fin 2 
   unfold Commute SemiconjBy
   rw [← LinearEquiv.one_eq_refl, ← TensorProduct.congr_mul, ← TensorProduct.congr_mul, h]
 
-/-- *$`s \otimes 1` is not in the image of `Sp(W)`.* For a nonzero {lean}`W`,
+/-- *$`s \otimes 1` is not in the image of $`\operatorname{Sp}(W)`.* For a nonzero {lean}`W`,
 $`s \otimes 1 \ne 1 \otimes h` for every automorphism {lean}`h` of {lean}`W`: on $`\mathbb{F}_3^2`
 the centralizer of the image of $`O(V)` is larger than the image of the symplectic factor. -/
 theorem congr_swapF3_refl_ne [Nontrivial W] (h : W ≃ₗ[ZMod 3] W) :

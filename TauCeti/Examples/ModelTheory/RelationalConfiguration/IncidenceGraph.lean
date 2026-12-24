@@ -8,14 +8,17 @@ module
 import Mathlib.ModelTheory.Graph
 import TauCeti.ModelTheory.RelationalConfiguration.IncidenceGraph
 
+set_option doc.verso true
+
 /-!
 # Examples of incidence graphs
 
-In the language of graphs, a configuration in which `adj(0, 1)` holds and `adj(1, 0)` fails joins
-the tuple vertex of `adj(0, 1)` to its truth vertex and leaves that of `adj(1, 0)` without one. A
-language with no relation symbols has incidence graphs with no edges. Two configurations that
-differ at a nullary atom have no colour-preserving isomorphism of incidence graphs, although the
-tuple vertex of a nullary atom has no position neighbours.
+In the language of graphs, a configuration in which $`\operatorname{adj}(0, 1)` holds and
+$`\operatorname{adj}(1, 0)` fails joins the tuple vertex of $`\operatorname{adj}(0, 1)` to its truth
+vertex and leaves that of $`\operatorname{adj}(1, 0)` without one. A language with no relation
+symbols has incidence graphs with no edges. Two configurations that differ at a nullary atom have no
+colour-preserving isomorphism of incidence graphs, although the tuple vertex of a nullary atom has
+no position neighbours.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration IncidenceVertex

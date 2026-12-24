@@ -8,13 +8,15 @@ module
 public import TauCeti.ModelTheory.Infinitary.EM.SkolemTower.Stage
 public import TauCeti.ModelTheory.Order
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the finite stages of the Skolem tower
 
-Over the language of orders, start from the single least-element formula `ψ(x₀) = ∀y (x₀ ≤ y)`.
-Stage zero is exactly `{ψ}`: it is not closed under negation. Stage one is a successor family, so
-it contains the negation of the image of `ψ`. Every stage has countably many function symbols,
-relation symbols and formulas.
+Over the language of orders, start from the single least-element formula
+$`\psi(x_0) = \forall y\, (x_0 \le y)`. Stage zero is exactly $`\{\psi\}`: it is not closed under
+negation. Stage one is a successor family, so it contains the negation of the image of $`\psi`.
+Every stage has countably many function symbols, relation symbols and formulas.
 -/
 
 public section
@@ -23,7 +25,7 @@ open FirstOrder FirstOrder.Language
 
 namespace TauCeti.Examples.SkolemStage
 
-/-- The least-element formula `∀y (x₀ ≤ y)` of the language of orders. -/
+/-- The least-element formula $`\forall y\, (x_0 \le y)` of the language of orders. -/
 abbrev leastFormula : Language.order.BoundedFormulaω Empty 1 :=
   (((Term.var (Sum.inr 0)).le (Term.var (Sum.inr 1)) :
     Language.order.BoundedFormula Empty 2).all).toInf

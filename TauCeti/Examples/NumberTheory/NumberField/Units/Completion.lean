@@ -12,16 +12,19 @@ import TauCeti.RingTheory.AdicCompletion.Units
 import TauCeti.RingTheory.DedekindDomain.SInteger.Unit
 import TauCeti.RingTheory.DedekindDomain.SInteger.Unit.Completion
 
-/-!
-# Tests of the `p`-adic completion of global units and `S`-units
+set_option doc.verso true
 
-* For a number field `F`, the `p`-adic completion of the global units `(𝓞 F)ˣ` injects into that
-  of `Fˣ`, and so does the completion of the `S`-units; for finite `S` the latter is
-  `ℤ_[p] ⊗ Set.unit S F`.
-* Over `ℚ` with `p = 2`, the class of `-1` survives in the `2`-adic completion of `ℚˣ`, since `-1`
-  is not a square in `ℚ`: discarding the torsion of the units would give the wrong completion.
-* Over `ℚ` with `p` odd, the `p`-adic completion of the units `{±1}` of `ℤ` is zero, since every
-  unit is its own `p`-th power.
+/-!
+# Tests of the $`p`-adic completion of global units and $`S`-units
+
+* For a number field $`F`, the $`p`-adic completion of the global units $`(\mathcal{O} F)^x` injects
+  into that of $`F^x`, and so does the completion of the $`S`-units; for finite $`S` the latter is
+  $`\mathbb{Z}_p` tensored with {name}`Set.unit` of $`S` and $`F`.
+* Over $`\mathbb{Q}` with $`p = 2`, the class of $`-1` survives in the $`2`-adic completion of
+  $`\mathbb{Q}^x`, since $`-1` is not a square in $`\mathbb{Q}`: discarding the torsion of the units
+  would give the wrong completion.
+* Over $`\mathbb{Q}` with $`p` odd, the $`p`-adic completion of the units $`\{\pm 1\}` of
+  $`\mathbb{Z}` is zero, since every unit is its own $`p`-th power.
 -/
 
 open IsDedekindDomain NumberField

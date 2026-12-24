@@ -7,13 +7,16 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.GL2Coefficient
 
-/-!
-# The coefficient `Sym²(Std)` of `GL₂` and its contragredient
+set_option doc.verso true
 
-Checks of `TauCeti.RepresentationTheory.ClassicalGroups.GL2Coefficient` on
-`V_(2,0) = Sym²(Std)`: it has dimension three and scalar weight two, its contragredient has
-scalar weight minus two and has its highest weight `(0, -2)` as a weight, and a determinant
-twist `V_(a+m,b+m)` changes the scalar weight by `2 m`.
+/-!
+# The coefficient $`\operatorname{Sym}^2(\operatorname{Std})` of $`\operatorname{GL}_2` and its
+contragredient
+
+Checks of {module}`TauCeti.RepresentationTheory.ClassicalGroups.GL2Coefficient` on
+$`V_{(2,0)} = \operatorname{Sym}^2(\operatorname{Std})`: it has dimension three and scalar weight
+two, its contragredient has scalar weight minus two and has its highest weight $`(0, -2)` as a
+weight, and a determinant twist $`V_{a+m,b+m}` changes the scalar weight by $`2 m`.
 -/
 
 public section

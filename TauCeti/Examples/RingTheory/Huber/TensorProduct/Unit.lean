@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Pair.Polydisc
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Adic
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Checks for the completed tensor unit
 
@@ -24,14 +26,14 @@ open TensorProduct TauCeti.Huber
 
 namespace TauCeti.Examples.CompletedTensorUnit
 
-/-- *symmetry_and_unit_on_charts_unit*: the unit over the two-adic closed disc fixes `T`. -/
+/-- _symmetry_and_unit_on_charts_unit_: the unit over the two-adic closed disc fixes `T`. -/
 example :
     CompletedTensor.rightUnitor ℚ_[2] (restrictedMvPowerSeriesCompletion 1 ℚ_[2])
       (CompletedTensor.toCompletion ℚ_[2] (restrictedMvPowerSeriesCompletion 1 ℚ_[2]) ℚ_[2]
         (Pair.polydiscVar 1 ℚ_[2] 0 ⊗ₜ[ℚ_[2]] 1)) = Pair.polydiscVar 1 ℚ_[2] 0 := by
   simp
 
-/-- *symmetry_and_unit_on_charts_unit*: both maps of the unit preserve the disc plus ring,
+/-- _symmetry_and_unit_on_charts_unit_: both maps of the unit preserve the disc plus ring,
 and their composites are the identity. -/
 example :
     let P := Pair.powerBounded ℚ_[2]

@@ -8,19 +8,24 @@ module
 import TauCeti.NumberTheory.Padics.PadicInt.LocalizationAway
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
-# Checks for local detection of divisibility in `ℤ[1/Δ]`
+# Checks for local detection of divisibility in $`\mathbb{Z}[1/\Delta]`
 
 These checks cover:
 
-* the map `ℤ[1/3] → ℤ_2`, which sends `1/3`, `2/3` and `-1/9` to themselves in `ℚ_2`;
-* localized divisibility with numerator zero: every local condition `d ∣ 0` holds;
-* `Δ = -1`, which inverts nothing and keeps every prime condition: `d ∣ b` in `ℤ` exactly when
-  `d ∣ b` in `ℤ_p` for every prime `p`;
-* `Δ = 4 = 2²`, which removes exactly the condition at `2`: the primes tested are the primes
-  `p ≠ 2`, and `2` divides `1` in `ℤ[1/4]`, as `2` is a unit of every tested `ℤ_p`;
-* a denominator at an uninverted prime fails local integrality: `1/3 ∉ ℤ[1/2]`, detected in `ℤ_3`;
-* the valuation form: `9 ∤ 2 ^ k * 3` for every `k`, as `v_3(9) = 2 > 1 = v_3(3)`.
+* the map $`\mathbb{Z}[1/3] \to \mathbb{Z}_2`, which sends $`1/3`, $`2/3` and $`-1/9` to themselves
+  in $`\mathbb{Q}_2`;
+* localized divisibility with numerator zero: every local condition $`d \mid 0` holds;
+* $`\Delta = -1`, which inverts nothing and keeps every prime condition: $`d \mid b` in
+  $`\mathbb{Z}` exactly when $`d \mid b` in $`\mathbb{Z}_p` for every prime $`p`;
+* $`\Delta = 4 = 2^2`, which removes exactly the condition at $`2`: the primes tested are the primes
+  $`p \ne 2`, and $`2` divides $`1` in $`\mathbb{Z}[1/4]`, as $`2` is a unit of every tested
+  $`\mathbb{Z}_p`;
+* a denominator at an uninverted prime fails local integrality: $`1/3 \notin \mathbb{Z}[1/2]`,
+  detected in $`\mathbb{Z}_3`;
+* the valuation form: $`9 \nmid 2^k \cdot 3` for every $`k`, as $`v_3(9) = 2 > 1 = v_3(3)`.
 -/
 
 namespace TauCeti.Examples.LocalizationAway

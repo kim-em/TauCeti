@@ -7,17 +7,21 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.TensorHighestVector
 
+set_option doc.verso true
+
 /-!
 # Highest weight vectors of tensor products of binary forms in small degree
 
-Checks of `TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.TensorHighestVector` in two
-integer variables `x = X 0` and `y = X 1`.
+Checks of {module}`TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.TensorHighestVector`
+in two integer variables $`x` = {lean}`(MvPolynomial.X 0 : MvPolynomial (Fin 2) ℤ)` and $`y` =
+{lean}`(MvPolynomial.X 1 : MvPolynomial (Fin 2) ℤ)`.
 
-* For `m = n = 0` the highest weight vector is `1 ⊗ 1`, not the zero vector.
-* For `m = n = 1` and `r = 0` it is `x ⊗ x`; for `r = 1` it is `x ⊗ y - y ⊗ x`, with a minus sign.
-* For `r > min m n` it is zero, and for `r ≤ min m n` it is nonzero.
-* The upper unipotent matrix `!![1, 1; 0, 1]` fixes `x ⊗ y - y ⊗ x`, and `diag(2, 3)` multiplies it
-  by `6`, the weight `(1, 1)`.
+* For $`m = n = 0` the highest weight vector is $`1 \otimes 1`, not the zero vector.
+* For $`m = n = 1` and $`r = 0` it is $`x \otimes x`; for $`r = 1` it is
+  $`x \otimes y - y \otimes x`, with a minus sign.
+* For $`r > \min(m, n)` it is zero, and for $`r \le \min m n` it is nonzero.
+* The upper unipotent matrix {lean}`!![1, 1; 0, 1]` fixes $`x \otimes y - y \otimes x`, and
+  $`\operatorname{diag}(2, 3)` multiplies it by $`6`, the weight $`(1, 1)`.
 -/
 
 public section

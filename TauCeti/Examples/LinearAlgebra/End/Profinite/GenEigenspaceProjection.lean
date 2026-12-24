@@ -8,21 +8,24 @@ module
 import TauCeti.LinearAlgebra.End.Profinite.GenEigenspaceProjection
 import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Examples of projections onto topological generalized eigenspaces of profinite modules
 
-On the `p`-adic integers with the filtration `J n = (p ^ n)`, let `T` be multiplication by
-`c + p` and `Q` multiplication by `d`:
+On the $`p`-adic integers with the filtration $`J n = (p^n)`, let $`T` be multiplication by
+$`c + p` and $`Q` multiplication by $`d`:
 
-* the projection for `(T, c)` is the identity, because `T - c = p` is topologically nilpotent;
-* nevertheless no power of `T - c` kills a nonzero vector, so the maximal generalized
-  `c`-eigenspace of `T` in the algebraic sense is zero: the projection is not the projection onto
+* the projection for $`(T, c)` is the identity, because $`T - c = p` is topologically nilpotent;
+* nevertheless no power of $`T - c` kills a nonzero vector, so the maximal generalized
+  $`c`-eigenspace of $`T` in the algebraic sense is zero: the projection is not the projection onto
   an algebraic generalized eigenspace;
-* the joint projection for `(T, c)` and `(Q, d)` is the identity, its range is all of `ℤ_[p]`;
-* the projection for `(T, c + 1)` vanishes, because `T - (c + 1) = p - 1` is a unit.
+* the joint projection for $`(T, c)` and $`(Q, d)` is the identity, its range is all of
+  $`\mathbb{Z}_p`;
+* the projection for $`(T, c + 1)` vanishes, because $`T - (c + 1) = p - 1` is a unit.
 
-For `p = 11`, `c = 5` and `d = 6` this is multiplication by `T = 16` and `Q = 6`, with the ordinary
-roots `α = 2` and `β = 3`, so that `c = α + β` and `d = αβ`.
+For $`p = 11`, $`c = 5` and $`d = 6` this is multiplication by $`T = 16` and $`Q = 6`, with the
+ordinary roots $`\alpha = 2` and $`\beta = 3`, so that $`c = \alpha + \beta` and $`d = \alpha\beta`.
 -/
 
 open IsLocalRing Module.End

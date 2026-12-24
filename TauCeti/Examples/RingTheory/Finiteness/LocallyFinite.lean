@@ -9,18 +9,21 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.RingTheory.Finiteness.LocallyFinite
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 
+set_option doc.verso true
+
 /-!
-# Locally finite vectors over `ℤ_p`
+# Locally finite vectors over $`\mathbb{Z}_p`
 
-Two checks for `TauCeti.locallyFinitePart` with `k = ℤ_p`.
+Two checks for {name}`TauCeti.locallyFinitePart` with $`k = \mathbb{Z}_p`.
 
-* Multiplication by `p⁻¹` preserves the one-dimensional `ℚ_p`-space `ℚ_p`, but no finitely
-  generated `ℤ_p`-submodule of `ℚ_p` containing `1` is stable under it: such a submodule would
-  make `p⁻¹` integral over the integrally closed ring `ℤ_p`. Since `ℚ_p = ℤ_p[p⁻¹]`, the
-  `ℤ_p`-submodules stable under `p⁻¹` are the `ℚ_p`-submodules, so for `ℚ_p` acting on itself the
-  locally finite part is zero.
-* When the acting ring is `ℤ_p` itself, every vector `v` lies in the finitely generated
-  submodule `ℤ_p v`, and the locally finite part is everything.
+* Multiplication by $`p^{-1}` preserves the one-dimensional $`\mathbb{Q}_p`-space $`\mathbb{Q}_p`,
+  but no finitely generated $`\mathbb{Z}_p`-submodule of $`\mathbb{Q}_p` containing $`1` is stable
+  under it: such a submodule would make $`p^{-1}` integral over the integrally closed ring
+  $`\mathbb{Z}_p`. Since $`\mathbb{Q}_p = \mathbb{Z}_p[p^{-1}]`, the $`\mathbb{Z}_p`-submodules
+  stable under $`p^{-1}` are the $`\mathbb{Q}_p`-submodules, so for $`\mathbb{Q}_p` acting on itself
+  the locally finite part is zero.
+* When the acting ring is $`\mathbb{Z}_p` itself, every vector $`v` lies in the finitely generated
+  submodule $`\mathbb{Z}_p v`, and the locally finite part is everything.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace TauCeti.LocallyFinitePartChecks
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- No finitely generated `ℤ_p`-submodule of `ℚ_p` containing `1` is stable under multiplication
-by `p⁻¹`. -/
+/-- No finitely generated $`\mathbb{Z}_p`-submodule of $`\mathbb{Q}_p` containing $`1` is stable
+under multiplication by $`p^{-1}`. -/
 theorem exists_inv_mul_notMem {N : Submodule ℤ_[p] ℚ_[p]} (hN : N.FG) (h1 : (1 : ℚ_[p]) ∈ N) :
     ∃ x ∈ N, (p : ℚ_[p])⁻¹ * x ∉ N := by
   by_contra! h
@@ -43,8 +46,8 @@ theorem exists_inv_mul_notMem {N : Submodule ℤ_[p] ℚ_[p]} (hN : N.FG) (h1 : 
   simp only [norm_inv, Padic.norm_p, inv_inv] at hle
   linarith
 
-/-- For `ℚ_p` acting on itself, the only vector lying in a `ℚ_p`-stable finitely generated
-`ℤ_p`-submodule is `0`. -/
+/-- For $`\mathbb{Q}_p` acting on itself, the only vector lying in a $`\mathbb{Q}_p`-stable finitely
+generated $`\mathbb{Z}_p`-submodule is $`0`. -/
 theorem locallyFinitePart_padic_eq_bot : locallyFinitePart ℤ_[p] ℚ_[p] ℚ_[p] ℚ_[p] = ⊥ := by
   refine eq_bot_iff.mpr fun v hv ↦ (Submodule.mem_bot _).mpr ?_
   obtain ⟨N, hN, hv⟩ := mem_locallyFinitePart.mp hv
@@ -57,7 +60,7 @@ theorem locallyFinitePart_padic_eq_bot : locallyFinitePart ℤ_[p] ℚ_[p] ℚ_[
   rw [← smul_eq_mul] at hpx
   exact hpx (N.smul_mem _ hx)
 
-/-- When `ℤ_p` acts on `ℚ_p` by scalars, every vector is locally finite. -/
+/-- When $`\mathbb{Z}_p` acts on $`\mathbb{Q}_p` by scalars, every vector is locally finite. -/
 theorem locallyFinitePart_padicInt_eq_top : locallyFinitePart ℤ_[p] ℤ_[p] ℚ_[p] ℚ_[p] = ⊤ :=
   locallyFinitePart_eq_top
 

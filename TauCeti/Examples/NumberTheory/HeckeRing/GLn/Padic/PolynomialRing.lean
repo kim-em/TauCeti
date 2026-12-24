@@ -8,19 +8,24 @@ module
 public import TauCeti.Examples.NumberTheory.HeckeRing.GLn.Padic.Comparison
 public import TauCeti.NumberTheory.HeckeRing.GLn.Padic.PolynomialRing
 
+set_option doc.verso true
+
 /-!
-# Checks: the polynomial and Laurent presentations of the local Hecke rings of `GL_n`
+# Checks: the polynomial and Laurent presentations of the local Hecke rings of
+$`\operatorname{GL}_n`
 
-Small cases of `HeckeRing.GLn.polynomialRingPadicEquiv`, which identifies `ℤ[X₀, …, X_{n-1}]`
-with the integral local Hecke ring `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))`, and of
-`HeckeRing.GLn.laurentPolynomialRingPadicEquiv`, which identifies `ℤ[X₀, …, X_{n-1}, X_{n-1}⁻¹]`
-with the rational local Hecke ring `H(GL_n(ℤ_p), GL_n(ℚ_p))`:
+Small cases of {name}`HeckeRing.GLn.polynomialRingPadicEquiv`, which identifies
+$`\mathbb{Z}[X_0, \ldots, X_{n-1}]` with the integral local Hecke ring
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))`,
+and of {name}`HeckeRing.GLn.laurentPolynomialRingPadicEquiv`, which identifies
+$`\mathbb{Z}[X_0, \ldots, X_{n-1}, X_{n-1}^{-1}]` with the rational local Hecke ring
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), \operatorname{GL}_n(\mathbb{Q}_p))`:
 
-* in rank one, the polynomial-to-Laurent inclusion `ℤ[X] → ℤ[X, X⁻¹]` is the inclusion of the
-  integral local Hecke ring of `GL₁` into the rational one, with `X` the double coset of `p` and
-  `X⁻¹` that of `p⁻¹`, not the other way round;
-* in rank two, `X₀` is the double coset of `diag(1, p)`, of degree `p + 1`, which is `3` at
-  `p = 2`.
+* in rank one, the polynomial-to-Laurent inclusion $`\mathbb{Z}[X] \to \mathbb{Z}[X, X^{-1}]` is the
+  inclusion of the integral local Hecke ring of $`\operatorname{GL}_1` into the rational one, with
+  $`X` the double coset of $`p` and $`X^{-1}` that of $`p^{-1}`, not the other way round;
+* in rank two, $`X_0` is the double coset of $`\operatorname{diag}(1, p)`, of degree $`p + 1`, which
+  is $`3` at $`p = 2`.
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace TauCeti.Examples.PadicPolynomialRing
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **Rank one, polynomial side**: `X` is the double coset of `p` in the integral local Hecke
+/-- *Rank one, polynomial side*: `X` is the double coset of `p` in the integral local Hecke
 ring of `GL₁`. -/
 example : polynomialRingPadicEquiv 1 p (MvPolynomial.X 0) =
     HeckeCosetModule.single ℤ (HeckeCoset.mk (GLPadicInt (Fin 1) p) (GLPadicInt (Fin 1) p)
@@ -39,7 +44,7 @@ example : polynomialRingPadicEquiv 1 p (MvPolynomial.X 0) =
   rw [← padicScalarElem_def]
   exact polynomialRingPadicEquiv_X_rev_zero 1 p
 
-/-- **Rank one, the polynomial-to-Laurent inclusion**: on `ℤ[X]`, the Laurent presentation of the
+/-- *Rank one, the polynomial-to-Laurent inclusion*: on `ℤ[X]`, the Laurent presentation of the
 rational local Hecke ring of `GL₁` is the polynomial presentation of the integral one followed by
 the integral inclusion, so `X` is again the double coset of `p`. -/
 example : laurentPolynomialRingPadicEquiv 1 p (algebraMap (MvPolynomial (Fin 1) ℤ)
@@ -48,7 +53,7 @@ example : laurentPolynomialRingPadicEquiv 1 p (algebraMap (MvPolynomial (Fin 1) 
   (laurentPolynomialRingPadicEquiv_algebraMap 1 p _).trans
     (congrArg _ (polynomialRingPadicEquiv_X_rev_zero 1 p))
 
-/-- **Rank one, Laurent side**: the formal inverse `X⁻¹` is the double coset of `p⁻¹`. -/
+/-- *Rank one, Laurent side*: the formal inverse `X⁻¹` is the double coset of `p⁻¹`. -/
 example : laurentPolynomialRingPadicEquiv 1 p (IsLocalization.Away.invSelf
       (S := Localization.Away (MvPolynomial.X 0 : MvPolynomial (Fin 1) ℤ))
       (MvPolynomial.X 0 : MvPolynomial (Fin 1) ℤ)) =
@@ -56,13 +61,13 @@ example : laurentPolynomialRingPadicEquiv 1 p (IsLocalization.Away.invSelf
       ⟨(padicScalar 1 p)⁻¹, Submonoid.mem_top _⟩) 1 :=
   laurentPolynomialRingPadicEquiv_invSelf 1 p
 
-/-- In rank two, the exponents of `X₀` are `(0, 1)`: it is `T(1, p)`. -/
+/-- In rank two, the exponents of $`X_0` are $`(0, 1)`: it is $`T(1, p)`. -/
 theorem heckeGenExponent_two_zero : heckeGenExponent 2 0 = ![0, 1] := by
   funext i
   fin_cases i <;> simp [heckeGenExponent_apply]
 
-/-- **Rank two**: `X₀` is the double coset of `diag(1, p)` in the integral local Hecke ring of
-`GL₂`, of degree `p + 1`. -/
+/-- *Rank two*: $`X_0` is the double coset of $`\operatorname{diag}(1, p)` in the integral local
+Hecke ring of $`\operatorname{GL}_2`, of degree $`p + 1`. -/
 theorem deg_polynomialRingPadicEquiv_X_zero :
     LeftCosetModule.deg (padicIntEntries (Fin 2) p) (GLPadicInt (Fin 2) p) ℤ
       (polynomialRingPadicEquiv 2 p (MvPolynomial.X 0)) = p + 1 := by

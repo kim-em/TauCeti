@@ -8,24 +8,29 @@ module
 import TauCeti.RingTheory.Almost.Module
 import TauCeti.RingTheory.Almost.ValuationRing
 
+set_option doc.verso true
+
 /-!
 # Examples of almost modules
 
-These examples test the category `TauCeti.Almost.Module S` of almost modules and the
-almostification functor `toAlmost S`:
+These examples test the category {name}`TauCeti.Almost.Module` $`S` of almost modules and the
+almostification functor $`\operatorname{toAlmost}(S)`:
 
-* `V ⧸ m` almostifies to zero for every setup; for a valuation ring with non-finitely-generated
-  maximal ideal `m` so does the residue field, while `V ⧸ (ε)` does not for `ε ∈ m`;
-* for the classical setup `(ℤ, ℤ)`, `ℤ^a` is not zero, multiplication by `2` on `ℤ` becomes a
-  monomorphism but neither an epimorphism nor an isomorphism, and `toAlmost` is an equivalence;
+* $`V / m` almostifies to zero for every setup; for a valuation ring with non-finitely-generated
+  maximal ideal $`m` so does the residue field, while $`V / (\varepsilon)` does not for
+  $`\varepsilon \in m`;
+* for the classical setup $`(\mathbb{Z}, \mathbb{Z})`, $`\mathbb{Z}^a` is not zero, multiplication
+  by $`2` on $`\mathbb{Z}` becomes a monomorphism but neither an epimorphism nor an isomorphism, and
+  {name}`TauCeti.Almost.Module.toAlmost` is an equivalence;
 * for the zero setup every almost module is zero;
-* the inclusion `m ⊆ V` becomes an isomorphism, `toAlmost` is exact and `V`-linear, and the
-  factorisation of `toAlmost` through itself is the identity.
+* the inclusion $`m \subseteq V` becomes an isomorphism, {name}`TauCeti.Almost.Module.toAlmost` is
+  exact and $`V`-linear, and the factorisation of {name}`TauCeti.Almost.Module.toAlmost` through
+  itself is the identity.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4.
 -/
 
 open CategoryTheory Limits IsLocalRing TauCeti.Almost TauCeti.Almost.BasicSetup

@@ -11,15 +11,17 @@ import TauCeti.NumberTheory.NumberField.Quadratic.EmbeddingBound
 import TauCeti.NumberTheory.QuadraticOrder.CoordinateReduction
 import TauCeti.NumberTheory.QuadraticOrder.Reduction
 
+set_option doc.verso true
+
 /-!
 # Boundary cases for reduction and embeddings of quadratic orders
 
 These examples distinguish scalar divisibility from norm divisibility, injective coordinate
-rectangles from endpoint collisions, and bounds under complex algebra maps from injectivity.
-The square-root parameters include the nonsquare, non-squarefree integer `20`, the square `4`
-and the repeated-root case `0`. Reduction is also checked at moduli `0` and `1`, the quotient
-sizes `4` and `9` of `ℤ[√5]/(2)` and `ℤ[√20]/(3)` are exhibited, the latter a field, and the empty
-coordinate set gives the empty rectangle.
+rectangles from endpoint collisions, and bounds under complex algebra maps from injectivity. The
+square-root parameters include the nonsquare, non-squarefree integer $`20`, the square $`4` and the
+repeated-root case $`0`. Reduction is also checked at moduli $`0` and $`1`, the quotient sizes $`4`
+and $`9` of $`\mathbb{Z}[\sqrt{5}]/(2)` and $`\mathbb{Z}[\sqrt{20}]/(3)` are exhibited, the latter a
+field, and the empty coordinate set gives the empty rectangle.
 -/
 
 open QuadraticAlgebra

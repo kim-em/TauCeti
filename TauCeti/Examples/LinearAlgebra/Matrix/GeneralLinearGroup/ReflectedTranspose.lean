@@ -9,19 +9,21 @@ import TauCeti.Algebra.Group.Subgroup.RangeOpposite
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ReflectedTranspose
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the reflected transpose
 
-These examples exercise `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ReflectedTranspose` and
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose`.
+These examples exercise {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ReflectedTranspose`
+and {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose`.
 
-* In rank four the reflected transpose exchanges the endpoints `0` and `3` and fixes the interior
-  indices `1` and `2`. So it sends `e₀₁(t)` to `e₁₃(t)`, whereas the reflection in the
-  antidiagonal, which reverses all four indices, would give `e₂₃(t)`; and it sends `e₁₂(t)` to
-  `e₂₁(t)`. The lower left elementary matrix `e₃₀(t)` is fixed.
-* The determinant on the group `GL_m(A, I)` of invertible matrices congruent to the identity
-  modulo `I` does not change under transposition, so its kernel is stable under transposition, and
-  the induced anti-automorphism of its range is the identity.
+* In rank four the reflected transpose exchanges the endpoints $`0` and $`3` and fixes the interior
+  indices $`1` and $`2`. So it sends $`e_{01}(t)` to $`e_{13}(t)`, whereas the reflection in the
+  antidiagonal, which reverses all four indices, would give $`e_{23}(t)`; and it sends $`e_{12}(t)`
+  to $`e_{21}(t)`. The lower left elementary matrix $`e_{30}(t)` is fixed.
+* The determinant on the group $`\operatorname{GL}_m(A, I)` of invertible matrices congruent to the
+  identity modulo $`I` does not change under transposition, so its kernel is stable under
+  transposition, and the induced anti-automorphism of its range is the identity.
 -/
 
 open Matrix TauCeti

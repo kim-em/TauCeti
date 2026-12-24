@@ -10,11 +10,13 @@ import TauCeti.RingTheory.CohenMacaulay.TrivSqZeroExt
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for Cohen–Macaulay rings
 
-Fields, integers and finite-variable polynomial rings are Cohen–Macaulay. The zero ring is
-allowed, as are nonreduced Artinian rings such as `ℤ/4`. In contrast, adjoining square-zero
+Fields, integers and finite-variable polynomial rings are Cohen–Macaulay. The zero ring is allowed,
+as are nonreduced Artinian rings such as $`\mathbb{Z}/4`. In contrast, adjoining square-zero
 residue-field torsion to a positive-dimensional local ring destroys Cohen–Macaulayness.
 -/
 

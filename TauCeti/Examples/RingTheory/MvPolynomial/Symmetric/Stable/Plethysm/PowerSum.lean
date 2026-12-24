@@ -7,15 +7,17 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.PowerSum
 
+set_option doc.verso true
+
 /-!
-# Plethysm with multiples of `p₁`
+# Plethysm with multiples of $`p_1`
 
-Checks of the λ-operations `TauCeti.PreLambdaStructure.symmetricFunction` on the symmetric functions
-over a pre-λ ring `A`, through the plethysm of `pₙ` with multiples of `p₁`:
+Checks of the λ-operations {name}`TauCeti.PreLambdaStructure.symmetricFunction` on the symmetric
+functions over a pre-λ ring $`A`, through the plethysm of $`p_n` with multiples of $`p_1`:
 
-* A line element `q` of `A` is a letter: `pₙ[q p₁] = qⁿ pₙ`.
-* An integer `c` counts letters: `pₙ[c p₁] = c pₙ`, if `1` is a line element of `A`. So
-  `p₂[2 p₁] = 2 p₂` and not `4 p₂`.
+* A line element $`q` of $`A` is a letter: $`p_n[q p_1] = q^n p_n`.
+* An integer $`c` counts letters: $`p_n[c p_1] = c p_n`, if $`1` is a line element of $`A`. So
+  $`p_2[2 p_1] = 2 p_2` and not $`4 p_2`.
 
 ## References
 

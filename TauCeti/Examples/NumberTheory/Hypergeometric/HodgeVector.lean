@@ -8,15 +8,18 @@ module
 public import TauCeti.Examples.NumberTheory.Hypergeometric.Zigzag
 public import TauCeti.NumberTheory.Hypergeometric.HodgeVector
 
+set_option doc.verso true
+
 /-!
 # Examples of the weight and the Hodge vector
 
-* The Legendre pair `α = (1/2, 1/2)`, `β = (1, 1)`: the two copies of `1/2` are recorded at the
-  heights `0` and `1`, so the weight is `1` and the Hodge vector is `(1, 1)`. Recording both
-  copies at `Z(1/2) - 1 = 1` would give weight `0` and Hodge vector `(2)`.
-* The pair `α = (1/2, 1/2)`, `β = (1/4, 3/4)`: the copies of `1/2` are recorded at `-1` and `0`,
-  so the least recorded height is `-1`, the weight is `1` and the Hodge vector is `(1, 1)`.
-* For a pair of degree `0` the weight is `0` and the Hodge vector is `(0)`.
+* The Legendre pair $`\alpha = (1/2, 1/2)`, $`\beta = (1, 1)`: the two copies of $`1/2` are recorded
+  at the heights $`0` and $`1`, so the weight is $`1` and the Hodge vector is $`(1, 1)`. Recording
+  both copies at $`Z(1/2) - 1 = 1` would give weight $`0` and Hodge vector $`(2)`.
+* The pair $`\alpha = (1/2, 1/2)`, $`\beta = (1/4, 3/4)`: the copies of $`1/2` are recorded at $`-1`
+  and $`0`, so the least recorded height is $`-1`, the weight is $`1` and the Hodge vector is
+  $`(1, 1)`.
+* For a pair of degree $`0` the weight is $`0` and the Hodge vector is $`(0)`.
 -/
 
 public section
@@ -26,7 +29,7 @@ open TauCeti.Hypergeometric
 namespace TauCeti.Hypergeometric.Examples
 
 /-- The weight and the Hodge vector of a pair of positive degree whose recorded heights are
-`{m, m + 1}`. -/
+{lean}`({m, m + 1} : Finset ℤ)`. -/
 private theorem weight_hodgeVector_of_recordedHeights {P : Parameters} {m : ℤ}
     (hP : P.recordedHeights = {m, m + 1}) :
     P.minHeight = m ∧ P.weight = 1 ∧ P.hodgeVector = [1, 1] := by

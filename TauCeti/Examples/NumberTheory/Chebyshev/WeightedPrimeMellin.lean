@@ -9,12 +9,14 @@ import TauCeti.NumberTheory.Chebyshev.Mertens.Basic
 import TauCeti.NumberTheory.Chebyshev.PrimeTail
 import TauCeti.NumberTheory.Chebyshev.WeightedPrimeMellin
 
+set_option doc.verso true
+
 /-!
 # Endpoints and normalization of weighted-prime Mellin smoothing
 
 The examples retain the dyadic term in an inclusive tail, the primality filter and integer
 part of a real cutoff, and the sign and real scalar action of real and complex prime weights.
-The mass and logarithmic moment at smoothing parameter `2` check the outer normalization of
+The mass and logarithmic moment at smoothing parameter $`2` check the outer normalization of
 the Mellin integral.
 -/
 

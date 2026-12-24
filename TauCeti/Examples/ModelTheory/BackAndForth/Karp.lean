@@ -9,19 +9,23 @@ import TauCeti.ModelTheory.BackAndForth.Karp
 import TauCeti.ModelTheory.Order
 import Mathlib.ModelTheory.Order
 
+set_option doc.verso true
+
 /-!
 # Regression examples for infinitary equivalence
 
 These downstream examples use the public API. The forward direction of Karp's theorem holds at a
-carrier in a higher universe than both structures, and agreement at `ℕ` transports to every
-encodable carrier. Contrapositively, `(ℕ, ≤)` and `(ℤ, ≤)` are not potentially isomorphic: the
-sentence asserting a least element holds in the first and fails in the second.
+carrier in a higher universe than both structures, and agreement at $`\mathbb{N}` transports to
+every encodable carrier. Contrapositively, $`(\mathbb{N}, \le)` and $`(\mathbb{Z}, \le)` are not
+potentially isomorphic: the sentence asserting a least element holds in the first and fails in the
+second.
 
-The converse holds at any carrier into which the second structure is coded, not only `M ⊕ N`:
-for countable structures the carrier `ℕ` gives Karp's theorem for `L_{ω₁ω}`, and for empty
-structures the empty carrier suffices. On countable structures, agreement at `ℕ` is isomorphism,
-so pure sets of different finite sizes are separated. Two empty structures that differ on a
-nullary relation are separated by that relation, at every carrier in every universe.
+The converse holds at any carrier into which the second structure is coded, not only $`M \oplus N`:
+for countable structures the carrier $`\mathbb{N}` gives Karp's theorem for $`L_{\omega_1\omega}`,
+and for empty structures the empty carrier suffices. On countable structures, agreement at
+$`\mathbb{N}` is isomorphism, so pure sets of different finite sizes are separated. Two empty
+structures that differ on a nullary relation are separated by that relation, at every carrier in
+every universe.
 -/
 
 universe u

@@ -9,21 +9,25 @@ public import TauCeti.RepresentationTheory.CharacterTable.Gallagher
 public import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
 
+set_option doc.verso true
+
 /-!
 # Checks for Gallagher's correspondence
 
-These examples check `TauCeti.irreducibleCharactersOver` and `TauCeti.gallagher_bijOn` in the two
-degenerate cases `N = G` and `N = 1`, and in the explicit case `G = C₂`, `χ̂ = sgn`.
+These examples check {name}`TauCeti.irreducibleCharactersOver` and {name}`TauCeti.gallagher_bijOn`
+in the two degenerate cases $`N = G` and $`N = 1`, and in the explicit case $`G = C_2`,
+$`\hat{\chi} = \operatorname{sgn}`.
 
-* `N = G`: the quotient `G ⧸ G` is trivial, its only irreducible character is `1`, and the
-  correspondence says that `χ` is the only irreducible character of `G` lying over its own
-  restriction to `G`.
-* `N = 1`: every irreducible character lies over the trivial character of the trivial subgroup,
-  and for a linear character `χ` the correspondence `TauCeti.gallagher_bijOn_bot` says that
-  multiplication by `χ` permutes the irreducible characters of `G`, read through `G ⧸ ⊥`.
-* `N = 1`, `G = C₂` (as `Equiv.Perm (Fin 2)`) and `χ̂ = sgn` (`TauCeti.signLinearCharacter` read
-  in `k`): the bijection exchanges `1` and `sgn`, so it is not the identity, although `χ̂` restricts
-  to the trivial character of `1`.
+* $`N = G`: the quotient $`G / G` is trivial, its only irreducible character is $`1`, and the
+  correspondence says that $`\chi` is the only irreducible character of $`G` lying over its own
+  restriction to $`G`.
+* $`N = 1`: every irreducible character lies over the trivial character of the trivial subgroup, and
+  for a linear character $`\chi` the correspondence {name}`TauCeti.gallagher_bijOn_bot` says that
+  multiplication by $`\chi` permutes the irreducible characters of $`G`, read through $`G / \bot`.
+* $`N = 1`, $`G = C_2` (as {lean}`Equiv.Perm (Fin 2)`) and $`\hat{\chi} = \operatorname{sgn}`
+  ({name}`TauCeti.signLinearCharacter` read in $`k`): the bijection exchanges $`1` and
+  $`\operatorname{sgn}`, so it is not the identity, although $`\hat{\chi}` restricts to the trivial
+  character of $`1`.
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace TauCeti.Examples.RepresentationTheory.Gallagher
 
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {G : Type*} [Group G] [Fintype G]
 
-/-- **`N = G`**: an irreducible character `χ` is the only irreducible character lying over its
+/-- *`N = G`*: an irreducible character `χ` is the only irreducible character lying over its
 restriction to `⊤`, the image of the trivial character of `G ⧸ ⊤`. -/
 example {χ : G → k} (hχ : χ ∈ irreducibleCharacters k G) :
     irreducibleCharactersOver k (⊤ : Subgroup G) (fun n => χ n) = {χ} := by
@@ -46,11 +50,11 @@ example {χ : G → k} (hχ : χ ∈ irreducibleCharacters k G) :
     Set.image_singleton]
   simp
 
-/-- **`N = 1`**: every irreducible character of `G` lies over the trivial character of `⊥`. -/
+/-- *`N = 1`*: every irreducible character of `G` lies over the trivial character of `⊥`. -/
 example : irreducibleCharactersOver k (⊥ : Subgroup G) (fun _ => 1) = irreducibleCharacters k G :=
   irreducibleCharactersOver_bot one_ne_zero
 
-/-! ### `G = C₂`, `χ̂ = sgn` -/
+/-! ## $`G = C_2`, $`\hat{\chi} = \operatorname{sgn}` -/
 
 section Sign
 

@@ -10,11 +10,13 @@ public import Mathlib.Probability.Distributions.Uniform
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Optimal weighting for a signed three-atom observable
 
 The uniform target and the observable with values 1, -1, 2 have optimal proposal masses
-1/4, 1/4, 1/2. The attainment identity `TauCeti.lintegral_mul_isWeight_optimalProposal_sq`
+1/4, 1/4, 1/2. The attainment identity {name}`TauCeti.lintegral_mul_isWeight_optimalProposal_sq`
 gives its second moment of 16/9, compared with 2 for plain sampling.
 -/
 

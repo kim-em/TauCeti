@@ -8,13 +8,16 @@ module
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Linfty.Basic
 import Mathlib.MeasureTheory.Measure.Count
 
-/-!
-# The conditional expectation on `L∞` of a non-integrable bounded function
+set_option doc.verso true
 
-For counting measure on `ℕ` and the full σ-algebra, the conditional expectation on `L∞` of the
-constant `1` is `1`, while Mathlib's conditional expectation `μ[1 | m]`, defined only for
-integrable functions, is `0`. For the symbol `1` on `ℕ × ℕ`, this is the difference between the
-identity Schur multiplier and the zero multiplier.
+/-!
+# The conditional expectation on $`L^\infty` of a non-integrable bounded function
+
+For counting measure on $`\mathbb{N}` and the full σ-algebra, the conditional expectation on
+$`L^\infty` of the constant $`1` is $`1`, while Mathlib's conditional expectation $`\mu[1 | m]`,
+defined only for integrable functions, is $`0`. For the symbol $`1` on
+$`\mathbb{N} \times \mathbb{N}`, this is the difference between the identity Schur multiplier and
+the zero multiplier.
 -/
 
 public section
@@ -23,16 +26,16 @@ open MeasureTheory
 
 namespace TauCeti.Examples
 
-/-- Counting measure on `ℕ` is σ-finite on the full σ-algebra; a local instance for the example
-below. -/
+/-- Counting measure on $`\mathbb{N}` is σ-finite on the full σ-algebra; a local instance for the
+example below. -/
 local instance instSigmaFiniteTrimCountNat :
     SigmaFinite ((Measure.count : Measure ℕ).trim le_rfl) := by
   rw [trim_eq_self]
   infer_instance
 
-/-- On `ℕ` with counting measure, the conditional expectation on `L∞` with respect to the full
-σ-algebra fixes the constant `1`, while `Measure.count[1 | m] = 0` for the full σ-algebra `m`,
-because `1` is not integrable. -/
+/-- On $`\mathbb{N}` with counting measure, the conditional expectation on $`L^\infty` with respect
+to the full σ-algebra fixes the constant $`1`, while $`\operatorname{count}[1 \mid m] = 0` for the
+full σ-algebra $`m`, because $`1` is not integrable. -/
 theorem condExpLinftyCLM_count_one :
     (condExpLinftyCLM ℝ ℝ le_rfl Measure.count ((memLp_top_const (1 : ℝ)).toLp _) : ℕ → ℝ)
         =ᵐ[Measure.count] 1 ∧

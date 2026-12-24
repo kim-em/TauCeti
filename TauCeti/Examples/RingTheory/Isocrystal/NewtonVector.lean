@@ -9,20 +9,24 @@ import TauCeti.RingTheory.Isocrystal.NewtonVector
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of Newton vectors and admissible sets
 
-These examples test `TauCeti.twoRhoPairing`, `TauCeti.IsNewtonVector` and
-`TauCeti.admissibleNewtonVectors`:
+These examples test {name}`TauCeti.twoRhoPairing`, {name}`TauCeti.IsNewtonVector` and
+{name}`TauCeti.admissibleNewtonVectors`:
 
-* for `GL₄` and `μ = (1, 1, 0, 0)`, the ordinary vector pairs to `4` with `2ρ` and the basic vector
-  `(1/2, 1/2, 1/2, 1/2)` pairs to `0`;
-* in the negative normalization of Shimura varieties, the ordinary `GL₂` vector `(0, -1)` pairs to
-  `1`, while the unsorted vector `(-1, 0)` pairs to `-1` and is not a Newton vector;
-* `(1/2, 0)` is not a Newton vector, since the slope `1/2` occurs only once;
-* in `B(GL₂, (1, 0))` the basic vector is strictly below the ordinary one;
-* vectors with different totals, such as `(0)` and `(1)`, are not comparable for dominance;
-* for `GL₀`, the empty vector is admissible for the empty cocharacter and pairs to `0`.
+* for $`\operatorname{GL}_4` and $`\mu = (1, 1, 0, 0)`, the ordinary vector pairs to $`4` with
+  $`2\rho` and the basic vector $`(1/2, 1/2, 1/2, 1/2)` pairs to $`0`;
+* in the negative normalization of Shimura varieties, the ordinary $`\operatorname{GL}_2` vector
+  $`(0, -1)` pairs to $`1`, while the unsorted vector $`(-1, 0)` pairs to $`-1` and is not a Newton
+  vector;
+* $`(1/2, 0)` is not a Newton vector, since the slope $`1/2` occurs only once;
+* in $`B(\operatorname{GL}_2, (1, 0))` the basic vector is strictly below the ordinary one;
+* vectors with different totals, such as $`(0)` and $`(1)`, are not comparable for dominance;
+* for $`\operatorname{GL}_0`, the empty vector is admissible for the empty cocharacter and pairs to
+  $`0`.
 
 ## References
 
@@ -32,7 +36,7 @@ These examples test `TauCeti.twoRhoPairing`, `TauCeti.IsNewtonVector` and
 
 open Finset TauCeti
 
-/-! ### Pairings with `2ρ` -/
+/-! ### Pairings with $`2\rho` -/
 
 -- `⟨2ρ, (1, 1, 0, 0)⟩ = 4` for `GL₄`, the dimension of the ordinary stratum.
 example : twoRhoPairing (![1, 1, 0, 0] : Fin 4 → ℚ) = 4 := by

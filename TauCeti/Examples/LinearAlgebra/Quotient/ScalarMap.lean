@@ -11,17 +11,19 @@ public import TauCeti.Data.ZMod.Nilpotent
 public import TauCeti.LinearAlgebra.Quotient.ScalarMap
 public import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
 
+set_option doc.verso true
+
 /-!
 # Checks for multiplication by a scalar between quotients by ideals
 
-Over `ℤ ⧸ p ^ 2`, with maximal ideal `(p)`:
+Over $`\mathbb{Z} / p^2`, with maximal ideal $`(p)`:
 
-* the kernel of multiplication by `p` on `ℤ ⧸ p ^ 2` is the ideal `(p)`, so multiplication by `p`
-  is an injective map `(ℤ ⧸ p ^ 2) ⧸ (p) → ℤ ⧸ p ^ 2`;
-* the scalar `1` does not carry the ideal `(p)` into `0`, so it defines no such map;
-* for the module `M = (ℤ ⧸ p ^ 2) ⧸ (p)`, which is not free, multiplication by `p` from `M ⧸ p M`
-  to `M` is zero on a nonzero module, although the colon condition `(0 : p) = (p)` holds; freeness
-  cannot be dropped from `Ideal.smulMapQ_injective_iff`.
+* the kernel of multiplication by $`p` on $`\mathbb{Z} / p^2` is the ideal $`(p)`, so multiplication
+  by $`p` is an injective map $`(\mathbb{Z} / p^2) / (p) \to \mathbb{Z} / p^2`;
+* the scalar $`1` does not carry the ideal $`(p)` into $`0`, so it defines no such map;
+* for the module $`M = (\mathbb{Z} / p^2) / (p)`, which is not free, multiplication by $`p` from
+  $`M / p M` to $`M` is zero on a nonzero module, although the colon condition $`(0 : p) = (p)`
+  holds; freeness cannot be dropped from {name}`Ideal.smulMapQ_injective_iff`.
 -/
 
 public section

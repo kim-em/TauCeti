@@ -11,21 +11,26 @@ public import TauCeti.NumberTheory.Padics.StandardAddChar
 import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 
+set_option doc.verso true
+
 /-!
-# The Weil index of `x²` over `ℚ₂`
+# The Weil index of $`x^2` over $`\mathbb{Q}_2`
 
-Check of the Weil index `AddChar.weilIndex`: for the character `ψ₂(t) = exp(-2πi frac₂(t))` of
-`ℚ₂`, the Weil index of the quadratic form `x²` is `γ(x²) = (1 - i)/√2`.
+Check of the Weil index {name}`AddChar.weilIndex`: for the character
+$`\psi_2(t) = \exp(-2\pi i \operatorname{frac}_2(t))` of $`\mathbb{Q}_2`, the Weil index of the
+quadratic form $`x^2` is $`\gamma(x^2) = (1 - i)/\sqrt{2}`.
 
-The character `ψ₂` is the inverse of the standard character `TauCeti.padicAddChar 2`, which is
-`exp(2πi {x})` for the class `{x}` of `x` in `ℚ₂/ℤ₂`. It is continuous and nontrivial, trivial on
-`ℤ₂`, and `ψ₂(1/4) = exp(-πi/2) = -i`.
+The character $`\psi_2` is the inverse of the standard character {lean}`TauCeti.padicAddChar 2`,
+which is $`\exp(2\pi i \{x\})` for the class $`\{x\}` of $`x` in $`\mathbb{Q}_2/\mathbb{Z}_2`. It is
+continuous and nontrivial, trivial on $`\mathbb{Z}_2`, and $`\psi_2(1/4) = \exp(-\pi i/2) = -i`.
 
-For `Q(x) = x²` on `ℚ₂` the polar form is `B_Q(x, y) = 2xy`. The form `ψ₂ ∘ Q` is trivial on
-`L = ℤ₂`, whose dual lattice for `ψ₂ ∘ B_Q` is `L' = ½ℤ₂`. The quotient `L'/L` has the two classes
-of `0` and `½`, with `ψ₂(0²) = 1` and `ψ₂((½ + z)²) = ψ₂(¼) = -i` for `z ∈ ℤ₂`. So the Gauss sum
-is `S = 1 - i`, and `γ(x²) = S/|S| = (1 - i)/√2`
-(`AddChar.weilIndex_eq_finsum_div_norm`).
+For $`Q(x) = x^2` on $`\mathbb{Q}_2` the polar form is $`B_Q(x, y) = 2xy`. The form
+$`\psi_2 \circ Q` is trivial on $`L = \mathbb{Z}_2`, whose dual lattice for $`\psi_2 \circ B_Q` is
+$`L' = \tfrac{1}{2}\mathbb{Z}_2`. The quotient $`L'/L` has the two classes of $`0` and
+$`\tfrac{1}{2}`, with $`\psi_2(0^2) = 1` and
+$`\psi_2((\tfrac{1}{2} + z)^2) = \psi_2(\tfrac{1}{4}) = -i` for $`z \in \mathbb{Z}_2`. So the Gauss
+sum is $`S = 1 - i`, and $`\gamma(x^2) = S/|S| = (1 - i)/\sqrt{2}`
+({name}`AddChar.weilIndex_eq_finsum_div_norm`).
 -/
 
 public section
@@ -36,24 +41,26 @@ open Complex
 
 namespace TauCeti.WeilIndexDyadicExamples
 
-/-- The character `ψ₂(x) = exp(-2πi {x})` of `ℚ₂`: the inverse of the standard character. -/
+/-- The character $`\psi_2(x) = \exp(-2\pi i \{x\})` of $`\mathbb{Q}_2`: the inverse of the standard
+character.
+-/
 def ψ : AddChar ℚ_[2] Circle :=
   (padicAddChar 2)⁻¹
 
-/-- `ψ₂` is trivial on `ℤ₂`. -/
+/-- $`\psi_2` is trivial on $`\mathbb{Z}_2`. -/
 theorem ψ_apply_of_norm_le_one {x : ℚ_[2]} (hx : ‖x‖ ≤ 1) : ψ x = 1 := by
   rw [ψ, AddChar.inv_apply]
   exact padicAddChar_apply_of_norm_le_one (by rwa [norm_neg])
 
-/-- `ψ₂` is continuous. -/
+/-- $`\psi_2` is continuous. -/
 theorem continuous_ψ : Continuous ψ :=
   continuous_padicAddChar.comp continuous_neg
 
-/-- `ψ₂` is nontrivial. -/
+/-- $`\psi_2` is nontrivial. -/
 theorem ψ_ne_one : ψ ≠ 1 :=
   inv_ne_one.mpr padicAddChar_ne_one
 
-/-- `ψ₂(1/4) = exp(-πi/2) = -i`. -/
+/-- $`\psi_2(1/4) = \exp(-\pi i/2) = -i`. -/
 theorem ψ_one_div_four : (ψ (1 / 4) : ℂ) = -I := by
   have h : (1 / 4 : ℚ_[2]) = ((1 : ℤ) : ℚ_[2]) / ((2 : ℕ) : ℚ_[2]) ^ 2 := by norm_num
   rw [ψ, AddChar.inv_apply', Circle.coe_inv, h, padicAddChar_intCast_div_pow,
@@ -63,27 +70,27 @@ theorem ψ_one_div_four : (ψ (1 / 4) : ℂ) = -I := by
   push_cast
   ring
 
-/-! ### The Weil index of `x²` over `ℚ₂` -/
+/-! ## The Weil index of $`x^2` over $`\mathbb{Q}_2` -/
 
-/-- The quadratic form `Q(x) = x²` on `ℚ₂`, on vectors indexed by `Fin 1`. -/
+/-- The quadratic form $`Q(x) = x^2` on $`\mathbb{Q}_2`, on vectors indexed by {lean}`Fin 1`. -/
 abbrev Q : QuadraticForm ℚ_[2] (Fin 1 → ℚ_[2]) := QuadraticMap.proj (R := ℚ_[2]) (A := ℚ_[2]) 0 0
 
 theorem Q_apply (x : Fin 1 → ℚ_[2]) : Q x = x 0 * x 0 :=
   QuadraticMap.proj_apply _ _ x
 
-/-- The polar form of `Q` is `B_Q(u, x) = 2ux`. -/
+/-- The polar form of {name}`Q` is $`B_Q(u, x) = 2ux`. -/
 theorem polarBilin_Q_apply (u x : Fin 1 → ℚ_[2]) :
     QuadraticMap.polarBilin Q u x = 2 * (u 0 * x 0) := by
   simp only [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar, Q_apply, Pi.add_apply]
   ring
 
-/-- The polar form of `Q` is nondegenerate. -/
+/-- The polar form of {name}`Q` is nondegenerate. -/
 theorem nondegenerate_polarBilin_Q : (QuadraticMap.polarBilin Q).Nondegenerate := by
   refine LinearMap.BilinForm.nondegenerate_iff_det_toMatrix'_ne_zero.mpr ?_
   rw [Matrix.det_unique, LinearMap.BilinForm.toMatrix'_apply, polarBilin_Q_apply]
   simp
 
-/-- The lattice `L = ℤ₂`. -/
+/-- The lattice $`L = \mathbb{Z}_2`. -/
 def L : AddSubgroup (Fin 1 → ℚ_[2]) :=
   (PadicInt.subring 2).toAddSubgroup.comap (Pi.evalAddMonoidHom (fun _ ↦ ℚ_[2]) 0)
 
@@ -98,21 +105,21 @@ theorem isOpen_L : IsOpen (L : Set (Fin 1 → ℚ_[2])) := by
   rw [this]
   exact (IsUltrametricDist.isOpen_closedBall 0 one_ne_zero).preimage (continuous_apply 0)
 
-/-- `ℤ₂` is closed under squaring. -/
+/-- $`\mathbb{Z}_2` is closed under squaring. -/
 private theorem norm_mul_self_le_one {z : ℚ_[2]} (h : ‖z‖ ≤ 1) : ‖z * z‖ ≤ 1 :=
   (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) h).trans h)
 
-/-- `ψ₂ ∘ Q` is trivial on `L`. -/
+/-- $`\psi_2 \circ Q` is trivial on {name}`L`. -/
 theorem ψ_Q_eq_one_of_mem_L {x : Fin 1 → ℚ_[2]} (hx : x ∈ L) : ψ (Q x) = 1 := by
   rw [Q_apply]
   have h := mem_L.mp hx
   exact ψ_apply_of_norm_le_one (norm_mul_self_le_one h)
 
-/-- The dual lattice `L'` of `L` for `ψ₂ ∘ B_Q`. -/
+/-- The dual lattice {name}`L'` of {name}`L` for $`\psi_2 \circ B_Q`. -/
 abbrev L' : AddSubgroup (Fin 1 → ℚ_[2]) :=
   L.characterAnnihilator ψ (QuadraticMap.polarBilin Q)
 
-/-- `L' = ½ℤ₂`. -/
+/-- $`L' = \tfrac{1}{2}\mathbb{Z}_2`. -/
 theorem mem_L' {x : Fin 1 → ℚ_[2]} : x ∈ L' ↔ ‖2 * x 0‖ ≤ 1 := by
   rw [AddSubgroup.mem_characterAnnihilator, ← forall_padicAddChar_mul_eq_one_iff]
   refine ⟨fun h t ht ↦ ?_, fun h u hu ↦ ?_⟩
@@ -123,7 +130,8 @@ theorem mem_L' {x : Fin 1 → ℚ_[2]} : x ∈ L' ↔ ‖2 * x 0‖ ≤ 1 := by
       show -(2 * (u 0 * x 0)) = -u 0 * (2 * x 0) by ring]
     exact h _ (by rwa [norm_neg, ← mem_L])
 
-/-- An element of `½ℤ₂` outside `ℤ₂` lies in `½ + ℤ₂`: the residue field of `ℤ₂` is `𝔽₂`. -/
+/-- An element of $`\tfrac{1}{2}\mathbb{Z}_2` outside $`\mathbb{Z}_2` lies in
+$`\tfrac{1}{2} + \mathbb{Z}_2`: the residue field of $`\mathbb{Z}_2` is $`\mathbb{F}_2`. -/
 theorem norm_sub_half_le_one {y : ℚ_[2]} (h2 : ‖2 * y‖ ≤ 1) (hy : ¬‖y‖ ≤ 1) :
     ‖y - 1 / 2‖ ≤ 1 := by
   obtain ⟨n, hn, hw⟩ := PadicInt.exists_mem_range (⟨2 * y, h2⟩ : ℤ_[2])
@@ -140,7 +148,8 @@ theorem norm_sub_half_le_one {y : ℚ_[2]} (h2 : ‖2 * y‖ ≤ 1) (hy : ¬‖y
   · rw [show y - 1 / 2 = z by linear_combination hz' / 2]
     exact z.norm_le_one
 
-/-- For `x ∈ L' = ½ℤ₂` outside `L = ℤ₂`, `ψ₂(Q x) = ψ₂(¼) = -i`. -/
+/-- For $`x \in L' = \tfrac{1}{2}\mathbb{Z}_2` outside $`L = \mathbb{Z}_2`,
+$`\psi_2(Q(x)) = \psi_2(\tfrac{1}{4}) = -i`. -/
 theorem ψ_Q_eq_neg_I_of_mem_L'_of_notMem_L {x : Fin 1 → ℚ_[2]} (hx : x ∈ L') (hxL : x ∉ L) :
     (ψ (Q x) : ℂ) = -I := by
   have hz := norm_sub_half_le_one (mem_L'.mp hx) (mt mem_L.mpr hxL)
@@ -154,13 +163,13 @@ theorem ψ_Q_eq_neg_I_of_mem_L'_of_notMem_L {x : Fin 1 → ℚ_[2]} (hx : x ∈ 
       (max_le hz (norm_mul_self_le_one hz))
   rw [hQ, AddChar.map_add_eq_mul, ψ_apply_of_norm_le_one hzz, mul_one, ψ_one_div_four]
 
-/-- A class of `L'/L` is zero exactly when its representative lies in `L`. -/
+/-- A class of $`L'/L` is zero exactly when its representative lies in {name}`L`. -/
 theorem out_mem_L_iff (c : L' ⧸ L.addSubgroupOf L') :
     ((c.out : L') : Fin 1 → ℚ_[2]) ∈ L ↔ c = 0 := by
   conv_rhs => rw [← QuotientAddGroup.out_eq' c]
   rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
 
-/-- The class of `½` in `L'/L`. -/
+/-- The class of $`\tfrac{1}{2}` in $`L'/L`. -/
 def halfClass : L' ⧸ L.addSubgroupOf L' :=
   QuotientAddGroup.mk ⟨fun _ ↦ 1 / 2, mem_L'.mpr (by norm_num)⟩
 
@@ -168,7 +177,7 @@ theorem halfClass_ne_zero : halfClass ≠ 0 := by
   have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by simpa using Padic.norm_p (p := 2)
   simp [halfClass, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf, mem_L, h2]
 
-/-- `L'/L` has exactly the two classes `0` and `½`. -/
+/-- $`L'/L` has exactly the two classes $`0` and $`\tfrac{1}{2}`. -/
 theorem eq_halfClass_of_ne_zero {c : L' ⧸ L.addSubgroupOf L'} (hc : c ≠ 0) : c = halfClass := by
   have hout : ((c.out : L') : Fin 1 → ℚ_[2]) ∉ L := mt (out_mem_L_iff c).mp hc
   have h := norm_sub_half_le_one (mem_L'.mp (c.out).property) (mt mem_L.mpr hout)
@@ -176,8 +185,9 @@ theorem eq_halfClass_of_ne_zero {c : L' ⧸ L.addSubgroupOf L'} (hc : c ≠ 0) :
     mem_L]
   simpa [neg_add_eq_sub, norm_sub_rev] using h
 
-/-- **Check: the Weil index of `x²` over `ℚ₂`.** For `ψ₂(t) = exp(-2πi frac₂(t))` and the Borel
-σ-algebra on `ℚ₂`, `γ(x²) = (1 - i)/√2`. -/
+/-- *Check: the Weil index of $`x^2` over $`\mathbb{Q}_2`.* For
+$`\psi_2(t) = \exp(-2\pi i \operatorname{frac}_2(t))` and the Borel σ-algebra on $`\mathbb{Q}_2`,
+$`\gamma(x^2) = (1 - i)/\sqrt{2}`. -/
 theorem weilIndex_sq {_ : MeasurableSpace ℚ_[2]} [BorelSpace ℚ_[2]] :
     ψ.weilIndex Q = (1 - I) / (Real.sqrt 2 : ℂ) := by
   classical

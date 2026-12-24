@@ -7,22 +7,31 @@ module
 
 public import TauCeti.Examples.ModelTheory.RelationalConfiguration.AnalyticPC
 public import TauCeti.ModelTheory.RelationalConfiguration.BackAndForth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: a back-and-forth class that is not a sentence cut
 
-With countably many relation symbols, every back-and-forth class `{d | bfEquivSetoid L V α c d}`
-at a countable level `α` on a countable carrier is the model class of a single `L_{ω₁ω}` sentence
-(`TauCeti.RelationalConfiguration.modelsOf_scottSentenceAtLevel`). The countability of the
-language cannot be dropped.
+With countably many relation symbols, every back-and-forth class
+$`\{d \mid \operatorname{bfEquivSetoid}(L, V, \alpha, c, d)\}` at a countable level $`\alpha` on a
+countable carrier is the model class of a single $`L_{\omega_1\omega}` sentence
+({name (scope := "TauCeti.ModelTheory.RelationalConfiguration.LevelSentence")}`TauCeti.RelationalConfiguration.modelsOf_scottSentenceAtLevel`).
+The countability of the language cannot be dropped.
 
-Take unary predicates `P_r`, one for each real number `r`, and the code `emptyCode` on `ℕ` in which
-every `P_r` is empty. Its level-one class is the single code `emptyCode`: a code `d` in that class
-matches each of its elements with an element of `emptyCode` of the same atomic type, so no element
-of `d` satisfies any `P_r` (`setOf_bfEquivSetoid_one_emptyCode`). But a sentence mentions only
-countably many of the `P_r`, so its model class is never a single code
-(`TauCeti.RelationalConfiguration.modelsOf_ne_singleton`). Hence no sentence has the level-one
-class of `emptyCode` as its model class (`not_exists_modelsOf_eq_setOf_bfEquivSetoid_one`).
+Take unary predicates $`P_r`, one for each real number $`r`, and the code
+{forward (full := TauCeti.LevelSentenceExample.emptyCode)}`emptyCode` on $`\mathbb{N}` in which
+every $`P_r` is empty. Its level-one class is the single code
+{forward (full := TauCeti.LevelSentenceExample.emptyCode)}`emptyCode`: a code $`d` in that class
+matches each of its elements with an element of
+{forward (full := TauCeti.LevelSentenceExample.emptyCode)}`emptyCode` of the same atomic type, so no
+element of $`d` satisfies any $`P_r`
+({forward (full := TauCeti.LevelSentenceExample.setOf_bfEquivSetoid_one_emptyCode)}`setOf_bfEquivSetoid_one_emptyCode`).
+But a sentence mentions only countably many of the $`P_r`, so its model class is never a single code
+({name}`TauCeti.RelationalConfiguration.modelsOf_ne_singleton`). Hence no sentence has the level-one
+class of {forward (full := TauCeti.LevelSentenceExample.emptyCode)}`emptyCode` as its model class
+({forward (full := TauCeti.LevelSentenceExample.not_exists_modelsOf_eq_setOf_bfEquivSetoid_one)}`not_exists_modelsOf_eq_setOf_bfEquivSetoid_one`).
 -/
 
 public section
@@ -34,7 +43,7 @@ namespace TauCeti.LevelSentenceExample
 universe o
 
 /-- The level-one back-and-forth class of the empty code is the empty code alone: an element
-satisfying some `P_r` has no partner in `emptyCode` of the same atomic type. -/
+satisfying some $`P_r` has no partner in {name}`emptyCode` of the same atomic type. -/
 theorem setOf_bfEquivSetoid_one_emptyCode :
     {d | bfEquivSetoid realPredicates ℕ (1 : Ordinal.{o}) emptyCode d} = {emptyCode} := by
   ext d
@@ -48,8 +57,9 @@ theorem setOf_bfEquivSetoid_one_emptyCode :
   rw [Subsingleton.elim (Fin.elim0 : Fin 0 → ℕ) ![], Matrix.Fin.snoc_vecEmpty] at hR
   simpa [toStructure_relMap] using hR.symm
 
-/-- **Level classes need not be sentence cuts.** With uncountably many relation symbols, the
-level-one back-and-forth class of `emptyCode` is not the model class of any `L_{ω₁ω}` sentence. -/
+/-- *Level classes need not be sentence cuts.* With uncountably many relation symbols, the level-one
+back-and-forth class of {name}`emptyCode` is not the model class of any $`L_{\omega_1\omega}`
+sentence. -/
 theorem not_exists_modelsOf_eq_setOf_bfEquivSetoid_one :
     ¬ ∃ θ : realPredicates.Sentenceω,
       modelsOf θ = {d | bfEquivSetoid realPredicates ℕ (1 : Ordinal.{o}) emptyCode d} := by

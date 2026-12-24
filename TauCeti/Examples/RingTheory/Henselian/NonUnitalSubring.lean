@@ -8,12 +8,15 @@ module
 public import TauCeti.RingTheory.Henselian.NonUnitalSubring
 import Mathlib.NumberTheory.Padics.PadicIntegers
 
+set_option doc.verso true
+
 /-!
 # Checks for henselian nonunital subrings
 
-The ideal `pℤ_p` of the `p`-adic integers is a henselian nonunital subring, through the
-comparison with henselian pairs and the completeness of `ℤ_p`. The ideal `2ℤ` of `ℤ` is not,
-since `2` has no quasi-inverse in `2ℤ`, and neither is the whole of `ℤ`, since `-1` has none.
+The ideal $`p\mathbb{Z}_p` of the $`p`-adic integers is a henselian nonunital subring, through the
+comparison with henselian pairs and the completeness of $`\mathbb{Z}_p`. The ideal $`2\mathbb{Z}` of
+$`\mathbb{Z}` is not, since $`2` has no quasi-inverse in $`2\mathbb{Z}`, and neither is the whole of
+$`\mathbb{Z}`, since $`-1` has none.
 -/
 
 public section

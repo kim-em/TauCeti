@@ -9,22 +9,28 @@ public import TauCeti.Probability.Distributions.Gaussian.Quantile
 import TauCeti.Analysis.SpecialFunctions.Gaussian.DecimalBounds
 import TauCeti.Probability.Distributions.Gaussian.DecimalBounds
 
+set_option doc.verso true
+
 /-!
 # Checks for the mean-value bounds on the Gaussian cdf and quantile
 
-With `φ = gaussianPDFReal 0 1`, `Φ = cdf (gaussianReal 0 1)` and
-`Φ⁻¹ = (gaussianReal 0 1).quantile`:
+With $`\varphi = \operatorname{gaussianPDFReal}(0, 1)`,
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` and
+$`\Phi^{-1} = \operatorname{quantile}(\operatorname{gaussianReal}(0, 1))`:
 
-* On a degenerate interval `a = b` both mean-value bounds read `0 ≤ 0`.
-* On `[0, 1]`: `0.24197 < φ(1) ≤ Φ(1) − 1/2 ≤ φ(0) < 0.39895`, while `Φ(1) − 1/2 ≈ 0.34134`.
-* With the empty grid `a₀ = 0`: `Φ⁻¹ (1/2) ≤ 0`, which `Φ 0 = 1/2` sharpens to `Φ⁻¹ (1/2) = 0`,
-  and `Φ 0 = 1/2 < 3/4` gives `0 < Φ⁻¹ (3/4)`.
-* With the one-panel grid `0, 1`: `7/10 ≤ 1/2 + φ(1) ≈ 0.742` gives `Φ⁻¹ (7/10) ≤ 1`, and
-  `1/2 + φ(0) ≈ 0.899 < 19/20` gives `1 < Φ⁻¹ (19/20)`.
+* On a degenerate interval $`a = b` both mean-value bounds read $`0 \le 0`.
+* On $`[0, 1]`: $`0.24197 < \varphi(1) \le \Phi(1) - 1/2 \le \varphi(0) < 0.39895`, while
+  $`\Phi(1) - 1/2 \approx 0.34134`.
+* With the empty grid $`a_0 = 0`: $`\Phi^{-1} (1/2) \le 0`, which $`\Phi 0 = 1/2` sharpens to
+  $`\Phi^{-1} (1/2) = 0`, and $`\Phi 0 = 1/2 < 3/4` gives $`0 < \Phi^{-1} (3/4)`.
+* With the one-panel grid $`0, 1`: $`7/10 \le 1/2 + \varphi(1) \approx 0.742` gives
+  $`\Phi^{-1} (7/10) \le 1`, and $`1/2 + \varphi(0) \approx 0.899 < 19/20` gives
+  $`1 < \Phi^{-1} (19/20)`.
 
-The decimal values of `φ` come from `TauCeti.Probability.gaussianPDFReal_zero_one_one_mem_Ioo`
-and the bounds `Real.inv_sqrt_two_mul_pi_gt_d8`, `Real.inv_sqrt_two_mul_pi_lt_d8` on
-`φ(0) = (2π)^{−1/2}`.
+The decimal values of $`\varphi` come from
+{name}`TauCeti.Probability.gaussianPDFReal_zero_one_one_mem_Ioo` and the bounds
+{name}`Real.inv_sqrt_two_mul_pi_gt_d8`, {name}`Real.inv_sqrt_two_mul_pi_lt_d8` on
+$`\varphi(0) = (2\pi)^{-1/2}`.
 -/
 
 public section

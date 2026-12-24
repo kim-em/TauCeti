@@ -9,13 +9,17 @@ import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Cyclic
 import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Fusion
 import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Quaternion
 
+set_option doc.verso true
+
 /-!
 # Regression examples: class-fusion maps on class data
 
-This downstream kernel check exercises the `@[expose]`d definition `TauCeti.ClassData.fusion` in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Fusion` across module boundaries:
-fusing `cyclicClassData 4` into `quaternionClassData 2` along the cyclic rotation subgroup `⟨a⟩`
-collapses the inverse pair `1, 3` into a single real quaternion class of order `4`.
+This downstream kernel check exercises the {attr}`@[expose]`d definition
+{name}`TauCeti.ClassData.fusion` in
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Fusion` across module
+boundaries: fusing $`\operatorname{cyclicClassData}(4)` into
+$`\operatorname{quaternionClassData}(2)` along the cyclic rotation subgroup $`\langle a\rangle`
+collapses the inverse pair $`1, 3` into a single real quaternion class of order $`4`.
 -/
 
 namespace TauCeti.Examples

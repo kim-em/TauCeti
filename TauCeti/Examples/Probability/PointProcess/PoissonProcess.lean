@@ -12,29 +12,32 @@ public import TauCeti.Probability.PointProcess.Poisson.Superposition.Basic
 public import TauCeti.Probability.PointProcess.Poisson.Thinning
 public import TauCeti.Probability.Renewal.Exponential.Poisson
 
+set_option doc.verso true
+
 /-!
 # Examples: the homogeneous Poisson process on the half-line
 
-Worked values for homogeneous Poisson random measures on `ℝ≥0`, whose counts `N_t` count the
-points in `(0, t]`.
+Worked values for homogeneous Poisson random measures on $`\mathbb{R}\ge0`, whose counts $`N_t`
+count the points in $`(0, t]`.
 
-* The arrivals of independent exponential waiting times of rate `r` put a Poisson number of
-  points of mean `r (t - s)` in each window `(s, t]`, so the window is empty with probability
-  `exp (-r (t - s))`.
-* On the grid `Δ ℕ` the counts form the chain started at `0` with transition `i ↦ i + Poi(r Δ)`.
-  Two steps of this kernel give `i + Poi(2 r Δ)`, which is the law of `i + N_{2Δ}`.
-* Bernoulli thinning with retention probability `0` keeps nothing and discards the whole
-  process, and retention probability `1` swaps the two roles. The two parts are independent in
+* The arrivals of independent exponential waiting times of rate $`r` put a Poisson number of
+  points of mean $`r(t - s)` in each window $`(s, t]`, so the window is empty with probability
+  $`\exp(-r(t - s))`.
+* On the grid $`\Delta \mathbb{N}` the counts form the chain started at $`0` with transition
+  $`i \mapsto i + \operatorname{Poi}(r \Delta)`. Two steps of this kernel give
+  $`i + \operatorname{Poi}(2 r \Delta)`, which is the law of $`i + N_{2\Delta}`.
+* Bernoulli thinning with retention probability $`0` keeps nothing and discards the whole
+  process, and retention probability $`1` swaps the two roles. The two parts are independent in
   both cases.
-* Independent processes of rates `1` and `2` superpose to a process with no point in `(0, 1]`
-  with probability `exp (-3)`. In particular the superposition is not a Poisson random measure of
-  rate `2`, the larger of the two rates.
+* Independent processes of rates $`1` and $`2` superpose to a process with no point in $`(0, 1]`
+  with probability $`\exp (-3)`. In particular the superposition is not a Poisson random measure of
+  rate $`2`, the larger of the two rates.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Theorem 3.3, Corollary 5.9 and Chapter 7.
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, Chapter 9.
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, Chapter 9.
 -/
 
 public section

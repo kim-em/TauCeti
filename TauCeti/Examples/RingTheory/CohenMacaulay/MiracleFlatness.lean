@@ -12,17 +12,21 @@ import TauCeti.RingTheory.Flat.TrivSqZeroExt
 import TauCeti.RingTheory.KrullDimension.Fiber
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 
+set_option doc.verso true
+
 /-!
 # Tests: miracle flatness needs a Cohen–Macaulay target
 
-Miracle flatness (Stacks, Lemma 10.128.1 (00R4)) says that a local homomorphism `A → S` of
-Noetherian local rings with `A` regular, `S` Cohen–Macaulay and
-`dim S = dim A + dim S ⧸ 𝔪_A S` is flat. The Cohen–Macaulay hypothesis cannot be dropped.
+Miracle flatness (Stacks, Lemma 10.128.1 (00R4)) says that a local homomorphism $`A \to S` of
+Noetherian local rings with $`A` regular, $`S` Cohen–Macaulay and
+$`\dim S = \dim A + \dim S / \mathfrak{m}_A S` is flat. The Cohen–Macaulay hypothesis cannot be
+dropped.
 
-For `A = k⟦x, y⟧` and `S = A[z] ⧸ (z², xz, yz)`, the map `A → S` is finite and local, `S` has
-dimension two and its closed fibre `k[z] ⧸ (z²)` has dimension zero, so the dimension formula
-holds; but `S` has depth zero, so it is not Cohen–Macaulay, and it is not flat over `A`. Here
-`S` is the trivial square-zero extension `A ⊕ κ(A)`, with `z = (0, 1)`, and `A = k⟦x⟧⟦y⟧`.
+For $`A = k[[x, y]]` and $`S = A[z] / (z^2, xz, yz)`, the map $`A \to S` is finite and local, $`S`
+has dimension two and its closed fibre $`k[z] / (z^2)` has dimension zero, so the dimension formula
+holds; but $`S` has depth zero, so it is not Cohen–Macaulay, and it is not flat over $`A`. Here $`S`
+is the trivial square-zero extension $`A \oplus \kappa(A)`, with $`z = (0, 1)`, and
+$`A = k[[x]][[y]]`.
 -/
 
 open IsLocalRing TrivSqZeroExt
@@ -35,7 +39,7 @@ open Polynomial
 
 variable {A : Type*} [CommRing A] [IsLocalRing A]
 
-/-- *test_flat_needs_cohenMacaulay*: if `𝔪 = (x, y)`, then `A ⊕ κ(A)` is the ring
+/-- _test_flat_needs_cohenMacaulay_: if `𝔪 = (x, y)`, then `A ⊕ κ(A)` is the ring
 `A[z] ⧸ (z², xz, yz)`, with `z = (0, 1)`. -/
 example {x y : A} (hxy : maximalIdeal A = Ideal.span {x, y}) :
     Nonempty ((A[X] ⧸ (Ideal.span {X ^ 2, C x * X, C y * X} : Ideal A[X])) ≃ₐ[A]
@@ -80,7 +84,7 @@ section General
 
 variable (A : Type*) [CommRing A] [IsRegularLocalRing A]
 
-/-- *test_flat_needs_cohenMacaulay*: `A → A ⊕ κ(A)` is a finite local homomorphism of
+/-- _test_flat_needs_cohenMacaulay_: `A → A ⊕ κ(A)` is a finite local homomorphism of
 Noetherian local rings. -/
 example : Module.Finite A (TrivSqZeroExt A (A ⧸ maximalIdeal A)) ∧
     IsLocalRing (TrivSqZeroExt A (A ⧸ maximalIdeal A)) ∧
@@ -88,14 +92,14 @@ example : Module.Finite A (TrivSqZeroExt A (A ⧸ maximalIdeal A)) ∧
     IsNoetherianRing (TrivSqZeroExt A (A ⧸ maximalIdeal A)) :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
-/-- *test_flat_needs_cohenMacaulay*: the dimension formula of miracle flatness holds for
+/-- _test_flat_needs_cohenMacaulay_: the dimension formula of miracle flatness holds for
 `A → A ⊕ κ(A)`, since the closed fibre has dimension zero. -/
 example : ringKrullDim (TrivSqZeroExt A (A ⧸ maximalIdeal A)) = ringKrullDim A +
     ringKrullDim (TrivSqZeroExt A (A ⧸ maximalIdeal A) ⧸
       (maximalIdeal A).map (algebraMap A (TrivSqZeroExt A (A ⧸ maximalIdeal A)))) := by
   rw [ringKrullDim_quotient_map_maximalIdeal_eq_zero, add_zero, ringKrullDim_eq]
 
-/-- *test_flat_needs_cohenMacaulay*: over a regular local ring of positive dimension,
+/-- _test_flat_needs_cohenMacaulay_: over a regular local ring of positive dimension,
 `A ⊕ κ(A)` has depth zero, is not Cohen–Macaulay and is not flat over `A`. -/
 example (hd : 0 < ringKrullDim A) :
     depth (ModuleCat.of (TrivSqZeroExt A (A ⧸ maximalIdeal A))
@@ -118,7 +122,7 @@ open _root_.PowerSeries
 
 variable (k : Type*) [Field k]
 
-/-- *test_flat_needs_cohenMacaulay*: `A = k⟦x⟧⟦y⟧` is regular of dimension two, with maximal
+/-- _test_flat_needs_cohenMacaulay_: `A = k⟦x⟧⟦y⟧` is regular of dimension two, with maximal
 ideal `(x, y)`, and `A ⊕ κ(A)` also has dimension two. -/
 example : IsRegularLocalRing k⟦X⟧⟦X⟧ ∧ ringKrullDim k⟦X⟧⟦X⟧ = 2 ∧
     maximalIdeal k⟦X⟧⟦X⟧ = Ideal.span {C X, X} ∧

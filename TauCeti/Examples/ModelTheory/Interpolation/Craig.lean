@@ -11,6 +11,9 @@ public import TauCeti.ModelTheory.Infinitary.Infinite
 public import TauCeti.ModelTheory.Interpolation.Craig
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: relational Craig interpolation and PC separation
@@ -18,25 +21,34 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 Downstream regression and worked examples exercising the public relational interpolation core and
 the projective-class separation interface:
 
-* **Degenerate interpolants**: when `φ` is unsatisfiable (`φ ⊨ ⊥`), `⊥` interpolates `φ ⊨ ψ` with
-  empty relation support; when `ψ` is valid (`⊤ ⊨ ψ`), `⊤` interpolates `φ ⊨ ψ` with empty relation
-  support; and `craig_interpolation_relational` applies in both cases.
-* **Non-degenerate pure-equality interpolant**: over `Language.graph.sum Language.graph`, the
-  sentence `∃ x y, x ≠ y ∧ R₁(x, y)` entails `(∃ x y, x ≠ y) ∨ ∃ x, R₂(x, x)`; relational Craig
-  interpolation produces a relation-free sentence `θ` satisfied on `Bool` and refuted on `Unit`, so
-  `θ` is semantically neither `⊥` nor `⊤`.
-* **Parity of finite sets**: over `Language.empty`, finite sets of even cardinality form a
-  projective class along `LHom.sumInl : Language.empty →ᴸ Language.empty.sum Language.graph`
+* *Degenerate interpolants*: when $`\varphi` is unsatisfiable ($`\varphi \models \bot`), $`\bot`
+  interpolates $`\varphi \models \psi` with empty relation support; when $`\psi` is valid
+  ($`\top \models \psi`), $`\top` interpolates $`\varphi \models \psi` with empty relation support;
+  and
+  {name (full := FirstOrder.Language.craig_interpolation_relational)}`craig_interpolation_relational`
+  applies in both cases.
+* *Non-degenerate pure-equality interpolant*: over
+  {lean}`FirstOrder.Language.graph.sum FirstOrder.Language.graph`, the sentence
+  $`\exists x\, y,\ x \ne y \land R_1(x, y)` entails
+  $`(\exists x\, y,\ x \ne y) \lor \exists x,\ R_2(x, x)`; relational Craig interpolation produces a
+  relation-free sentence $`\theta` satisfied on {name}`Bool` and refuted on {name}`Unit`, so
+  $`\theta` is semantically neither $`\bot` nor $`\top`.
+* *Parity of finite sets*: over {name (full := FirstOrder.Language.empty)}`Language.empty`, finite
+  sets of even cardinality form a projective class along
+  {lean}`(FirstOrder.Language.LHom.sumInl : FirstOrder.Language.empty →ᴸ FirstOrder.Language.empty.sum FirstOrder.Language.graph)`
   (finiteness together with the graph of a fixed-point-free involution), as do finite sets of odd
-  cardinality (finiteness together with the graph of an involution with a unique fixed point).
-  Their disjointness on countable nonempty carriers yields, via `pcSeparation`, a
-  pure-equality sentence of `Language.empty` separating even from odd nonempty finite sets in every
-  universe, and the countable disjunction `evenCardSentence` asserting "exactly `2n` elements for
-  some `n`" gives an explicit such sentence. The theorems are
-  `TauCeti.ParityOfFiniteSetsExample.pcMem_evenFiniteSentence_iff` and
-  `TauCeti.ParityOfFiniteSetsExample.pcMem_oddFiniteSentence_iff`, which describe the two projective
-  classes, and `TauCeti.ParityOfFiniteSetsExample.realize_evenCardSentence_iff`, which describes the
-  models of `evenCardSentence`.
+  cardinality (finiteness together with the graph of an involution with a unique fixed point). Their
+  disjointness on countable nonempty carriers yields, via
+  {name (full := FirstOrder.Language.pcSeparation)}`pcSeparation`, a pure-equality sentence of
+  {name (full := FirstOrder.Language.empty)}`Language.empty` separating even from odd nonempty
+  finite sets in every universe, and the countable disjunction
+  {forward (full := TauCeti.ParityOfFiniteSetsExample.evenCardSentence)}`evenCardSentence` asserting
+  "exactly $`2n` elements for some $`n`" gives an explicit such sentence. The theorems are
+  {forward}`TauCeti.ParityOfFiniteSetsExample.pcMem_evenFiniteSentence_iff` and
+  {forward}`TauCeti.ParityOfFiniteSetsExample.pcMem_oddFiniteSentence_iff`, which describe the two
+  projective classes, and {forward}`TauCeti.ParityOfFiniteSetsExample.realize_evenCardSentence_iff`,
+  which describes the models of
+  {forward (full := TauCeti.ParityOfFiniteSetsExample.evenCardSentence)}`evenCardSentence`.
 -/
 
 public noncomputable section
@@ -47,7 +59,7 @@ namespace TauCeti
 
 open Cardinal FirstOrder FirstOrder.Language
 
-/-! ### Degenerate interpolants -/
+/-! ## Degenerate interpolants -/
 
 -- An unsatisfiable antecedent admits `⊥` as a relation-free interpolant, and
 -- `craig_interpolation_relational` applies directly.
@@ -164,8 +176,8 @@ end Nondegenerate
 
 namespace ParityOfFiniteSetsExample
 
-/-- The expanded language `Language.empty.sum Language.graph` adding one binary relation symbol to
-the empty language. -/
+/-- The expanded language {lean}`Language.empty.sum Language.graph` adding one binary relation
+symbol to the empty language. -/
 abbrev InvLang := Language.empty.sum Language.graph
 
 private abbrev invRel : InvLang.Relations 2 := .inr Language.adj
@@ -182,9 +194,10 @@ private theorem realize_invAtom {M : Type w} [InvLang.Structure M] {n : ℕ}
   refine of_eq (congrArg (Structure.RelMap (L := InvLang) invRel) ?_)
   ext k; fin_cases k <;> simp
 
-/-- Axioms saying that the binary relation of `Language.graph` is the graph of an involution:
-totality (`∀ x, ∃ y, R(x, y)`), functionality (`∀ x y z, R(x, y) → R(x, z) → y = z`), and
-symmetry (`∀ x y, R(x, y) → R(y, x)`, Mathlib's `Relations.symmetric`). -/
+/-- Axioms saying that the binary relation of {name}`Language.graph` is the graph of an involution:
+totality ($`\forall x, \exists y, R(x, y)`), functionality
+($`\forall x\, y\, z,\ R(x, y) \to R(x, z) \to y = z`), and symmetry
+($`\forall x\, y,\ R(x, y) \to R(y, x)`, Mathlib's {name}`Relations.symmetric`). -/
 def involutionGraphSentence : InvLang.Sentenceω :=
   (BoundedFormulaInf.all (BoundedFormulaInf.ex (invAtom 0 1))) ⊓
     (BoundedFormulaInf.all <| BoundedFormulaInf.all <| BoundedFormulaInf.all <|
@@ -192,7 +205,7 @@ def involutionGraphSentence : InvLang.Sentenceω :=
     invRel.symmetric.toInf
 
 /-- Finiteness together with the graph of a fixed-point-free involution (fixed-point-freeness is
-Mathlib's `Relations.irreflexive`). -/
+Mathlib's {name}`Relations.irreflexive`). -/
 def evenFiniteSentence : InvLang.Sentenceω :=
   InvLang.infiniteSentence.not ⊓ involutionGraphSentence ⊓ invRel.irreflexive.toInf
 
@@ -203,8 +216,8 @@ def oddFiniteSentence : InvLang.Sentenceω :=
     (BoundedFormulaInf.all <| BoundedFormulaInf.all <|
       (invAtom 0 0).imp ((invAtom 1 1).imp (BoundedFormulaInf.equal &0 &1)))
 
-/-- Pure-equality sentence over `Language.empty` asserting that the carrier has size `2n` for some
-natural number `n`. -/
+/-- Pure-equality sentence over {name}`Language.empty` asserting that the carrier has size $`2n` for
+some natural number $`n`. -/
 def evenCardSentence : Language.empty.Sentenceω :=
   .iSup fun n : ℕ =>
     (Sentence.cardGe Language.empty (n + n)).toInf ⊓
@@ -230,7 +243,8 @@ private theorem realize_involutionGraphSentence_iff {M : Type w} [InvLang.Struct
     show (1 : Fin 2) = Fin.last 1 from rfl, show (1 : Fin 3) = (Fin.last 1).castSucc from rfl,
     show (2 : Fin 3) = Fin.last 2 from rfl, Fin.snoc_castSucc, Fin.snoc_last, and_assoc]
 
-/-- Extract an involutive permutation whose graph is `invRel` from `involutionGraphSentence`. -/
+/-- Extract an involutive permutation whose graph is {name}`invRel` from
+{name}`involutionGraphSentence`. -/
 private theorem exists_perm_of_involutionGraphSentence {M : Type w} [InvLang.Structure M]
     (h : SentenceInf.Realize involutionGraphSentence M) :
     ∃ σ : Equiv.Perm M, σ ^ 2 = 1 ∧
@@ -244,7 +258,8 @@ private theorem exists_perm_of_involutionGraphSentence {M : Type w} [InvLang.Str
     fun x y => ⟨fun hxy => by simpa using hfun x (f x) y (hf x) hxy,
       fun hxy => by rw [← hxy]; simpa using hf x⟩⟩
 
-/-- The `InvLang`-structure on `M` interpreting the relation symbol as the graph of `f`. -/
+/-- The {name}`InvLang`-structure on {lean}`M` interpreting the relation symbol as the graph of
+{lean}`f`. -/
 @[instance_reducible]
 private def graphStructure {M : Type w} [Language.empty.Structure M] (f : M → M) :
     InvLang.Structure M :=
@@ -265,8 +280,8 @@ private theorem realize_involutionGraphSentence_graphStructure {M : Type w}
   exact ⟨fun x => ⟨f x, rfl⟩, fun _ _ _ hxy hxz => hxy.symm.trans hxz,
     fun x _ hxy => by rw [← hxy, hf x]⟩
 
-/-- Over `Language.empty`, every finite structure of even cardinality is in the projective class
-of `evenFiniteSentence`: expand it by a fixed-point-free involution. -/
+/-- Over {name}`Language.empty`, every finite structure of even cardinality is in the projective
+class of {name}`evenFiniteSentence`: expand it by a fixed-point-free involution. -/
 private theorem pcMem_evenFiniteSentence_of_even {M : Type w} [Language.empty.Structure M]
     (hfin : Finite M) {k : ℕ} (hk : Nat.card M = k + k) :
     LHom.PCMem LHom.sumInl evenFiniteSentence M := by
@@ -287,8 +302,8 @@ private theorem pcMem_evenFiniteSentence_of_even {M : Type w} [Language.empty.St
     realize_involutionGraphSentence_graphStructure fun x => by simp [f]⟩,
     by simp [S, irrefl_def, hnofix]⟩
 
-/-- Over `Language.empty`, the projective class of `evenFiniteSentence` consists of the finite
-structures whose carrier has even cardinality. -/
+/-- Over {name}`Language.empty`, the projective class of {name}`evenFiniteSentence` consists of the
+finite structures whose carrier has even cardinality. -/
 theorem pcMem_evenFiniteSentence_iff {M : Type w} [Language.empty.Structure M] :
     LHom.PCMem LHom.sumInl evenFiniteSentence M ↔ Finite M ∧ Even (Nat.card M) := by
   constructor
@@ -311,8 +326,8 @@ theorem pcMem_evenFiniteSentence_iff {M : Type w} [Language.empty.Structure M] :
   · rintro ⟨hfin, k, hk⟩
     exact pcMem_evenFiniteSentence_of_even hfin hk
 
-/-- Over `Language.empty`, every finite structure of odd cardinality is in the projective
-class of `oddFiniteSentence`: expand it by an involution with a single fixed point. -/
+/-- Over {name}`Language.empty`, every finite structure of odd cardinality is in the projective
+class of {name}`oddFiniteSentence`: expand it by an involution with a single fixed point. -/
 private theorem pcMem_oddFiniteSentence_of_odd {M : Type w} [Language.empty.Structure M]
     {k : ℕ} (hk : Nat.card M = 2 * k + 1) :
     LHom.PCMem LHom.sumInl oddFiniteSentence M := by
@@ -351,8 +366,8 @@ private theorem pcMem_oddFiniteSentence_of_odd {M : Type w} [Language.empty.Stru
       Fin.snoc_apply_zero, Fin.snoc_zero, show (1 : Fin 2) = Fin.last 1 from rfl, Fin.snoc_last]
     exact fun x y hx hy => ((hfix_iff x).1 hx).trans ((hfix_iff y).1 hy).symm
 
-/-- Over `Language.empty`, the projective class of `oddFiniteSentence` consists of the finite
-structures whose carrier has odd cardinality. -/
+/-- Over {name}`Language.empty`, the projective class of {name}`oddFiniteSentence` consists of the
+finite structures whose carrier has odd cardinality. -/
 theorem pcMem_oddFiniteSentence_iff {M : Type w} [Language.empty.Structure M] :
     LHom.PCMem LHom.sumInl oddFiniteSentence M ↔ Finite M ∧ Odd (Nat.card M) := by
   constructor
@@ -382,7 +397,8 @@ theorem pcMem_oddFiniteSentence_iff {M : Type w} [Language.empty.Structure M] :
   · rintro ⟨-, k, hk⟩
     exact pcMem_oddFiniteSentence_of_odd hk
 
-/-- `evenCardSentence` holds in `M` exactly when `M` is finite of even cardinality. -/
+/-- {name}`evenCardSentence` holds in {lean}`M` exactly when {lean}`M` is finite of even
+cardinality. -/
 theorem realize_evenCardSentence_iff (M : Type w) [Language.empty.Structure M] :
     SentenceInf.Realize evenCardSentence M ↔ Finite M ∧ Even (Nat.card M) := by
   simp only [evenCardSentence, SentenceInf.realize_iSup, SentenceInf.realize_inf,

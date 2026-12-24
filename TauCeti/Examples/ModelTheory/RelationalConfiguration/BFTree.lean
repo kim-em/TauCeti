@@ -7,18 +7,20 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.BFTree
 
+set_option doc.verso true
+
 /-!
 # Examples of the forced back-and-forth tree
 
-These examples exercise the forced back-and-forth tree on `ℕ`, along the identity enumeration,
-through public statements only.
+These examples exercise the forced back-and-forth tree on $`\mathbb{N}`, along the identity
+enumeration, through public statements only.
 
-* For a unary predicate `P` in a language without nullary symbols, the codes of `P = {0}` and of
-  `P = ∅` have the tree of the root alone: no answer to the first left query `0` has its atomic
-  type. That tree is well-founded of rank `1`.
-* A code and its image under the transposition of `0` and `1` (for instance the codes of `P = {0}`
-  and `P = {1}`) are isomorphic, so their forced tree has a branch.
-* Two codes disagreeing on a nullary relation symbol `Q` have the empty tree: the empty tuples
+* For a unary predicate $`P` in a language without nullary symbols, the codes of $`P = \{0\}` and of
+  $`P = \emptyset` have the tree of the root alone: no answer to the first left query $`0` has its
+  atomic type. That tree is well-founded of rank $`1`.
+* A code and its image under the transposition of $`0` and $`1` (for instance the codes of
+  $`P = \{0\}` and $`P = \{1\}`) are isomorphic, so their forced tree has a branch.
+* Two codes disagreeing on a nullary relation symbol $`Q` have the empty tree: the empty tuples
   already differ in atomic type.
 -/
 
@@ -30,8 +32,8 @@ namespace TauCeti.RelationalConfiguration.BFTreeExamples
 
 variable {L : Language} [L.IsRelational]
 
-/-- The forced tree of `P = {0}` against `P = ∅` contains no list of length one, because the first
-left query `0` satisfies `P` and no right answer does. -/
+/-- The forced tree of $`P = \{0\}` against $`P = \emptyset` contains no list of length one, because
+the first left query $`0` satisfies $`P` and no right answer does. -/
 theorem singleton_notMem_bfTree {R : L.Relations 1}
     {c d : RelationalConfiguration L ℕ} (hc : c.eval (atom R ![0]) = true)
     (hd : ∀ v, d.eval (atom R ![v]) = false) (p : ℕ × ℕ) : [p] ∉ bfTree id c d := by

@@ -8,10 +8,12 @@ module
 import TauCeti.RingTheory.Henselian.Approximation.Completion
 import Mathlib.Tactic.NormNum
 
-/-!
-# Checks for the `(t, I)`-adic completion
+set_option doc.verso true
 
-The unit-parameter completion kills `I` immediately, while the principal adic
+/-!
+# Checks for the $`(t, I)`-adic completion
+
+The unit-parameter completion kills $`I` immediately, while the principal adic
 completion retains elements visible in a deeper residue. These examples also
 exercise the zero-ideal case and the inverse-limit mapping property.
 -/

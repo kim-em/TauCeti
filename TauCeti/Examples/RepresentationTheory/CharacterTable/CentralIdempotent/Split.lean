@@ -11,16 +11,21 @@ public import TauCeti.GroupTheory.SpecificGroups.Cyclic.Character
 public import TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent.Split
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.LinearCharacter.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: central idempotents of characters over a splitting field
 
-* The trivial character of `S₃` gives `(1/6) ∑_g g`.
-* `C₂ = ℤˣ` over `ℚ₂`: the characters `1` and `t ↦ -1` give `e_± = (1 ± t)/2`, which are
-  orthogonal idempotents with sum `1` (both characters stay irreducible over an algebraic closure
-  of `ℚ₂`), and neither lies in the image of `ℤ₂[C₂]`.
-* `C₃ = Multiplicative (ZMod 3)` over a field `K` containing a primitive cube root of unity `ζ`:
-  the characters `r ↦ ζ ^ j` give `e_j = (1/3)(1 + ζ^{-j} r + ζ^{-2j} r²)`, and `∑_j e_j = 1`.
+* The trivial character of $`S_3` gives $`(1/6) \sum_g g`.
+* $`C_2 = \mathbb{Z}^x` over $`\mathbb{Q}_2`: the characters $`1` and $`t \mapsto -1` give
+  $`e_\pm = (1 \pm t)/2`, which are orthogonal idempotents with sum $`1` (both characters stay
+  irreducible over an algebraic closure of $`\mathbb{Q}_2`), and neither lies in the image of
+  $`\mathbb{Z}_2[C_2]`.
+* {forward_lean}`C₃ = Multiplicative (ZMod 3)` over a field $`K` containing a primitive cube root of
+  unity $`\zeta`: the characters $`r \mapsto \zeta^j` give
+  $`e_j = (1/3)(1 + \zeta^{-j} r + \zeta^{-2j} r^2)`, and $`\sum_j e_j = 1`.
 -/
 
 public section
@@ -37,17 +42,17 @@ example (g : Equiv.Perm (Fin 3)) :
       1 / 6 := by
   simp [Representation.char_trivial, Fintype.card_perm, Nat.factorial]
 
-/-- The sign character `t ↦ -1` of `C₂ = ℤˣ` over `ℚ₂`. -/
+/-- The sign character $`t \mapsto -1` of $`C_2 = \mathbb{Z}^x` over $`\mathbb{Q}_2`. -/
 noncomputable abbrev signCharacter : ℤˣ →* ℚ_[2]ˣ := Units.map (Int.castRingHom ℚ_[2])
 
 noncomputable instance invertibleNatCardUnitsInt : Invertible (Nat.card ℤˣ : ℚ_[2]) :=
   invertibleOfNonzero (by simp [Nat.card_eq_fintype_card, Fintype.card_units_int])
 
-/-- `e₊ = (1 + t)/2`, from the trivial character of `C₂ = ℤˣ` over `ℚ₂`. -/
+/-- $`e_+ = (1 + t)/2`, from the trivial character of $`C_2 = \mathbb{Z}^x` over $`\mathbb{Q}_2`. -/
 noncomputable abbrev ePlus : MonoidAlgebra ℚ_[2] ℤˣ :=
   primitiveCentralIdempotent (Representation.ofLinearCharacter (1 : ℤˣ →* ℚ_[2]ˣ))
 
-/-- `e₋ = (1 - t)/2`, from the sign character of `C₂ = ℤˣ` over `ℚ₂`. -/
+/-- $`e_- = (1 - t)/2`, from the sign character of $`C_2 = \mathbb{Z}^x` over $`\mathbb{Q}_2`. -/
 noncomputable abbrev eMinus : MonoidAlgebra ℚ_[2] ℤˣ :=
   primitiveCentralIdempotent (Representation.ofLinearCharacter signCharacter)
 
@@ -58,8 +63,8 @@ example : ePlus.coeff (-1) = 1 / 2 ∧ eMinus.coeff (-1) = -1 / 2 ∧
     Nat.card_eq_fintype_card, Fintype.card_units_int]
   norm_num
 
-/-- The base changes of the trivial and sign characters to `ℚ₂^alg` are not isomorphic: their
-characters differ at `t = -1`. -/
+/-- The base changes of the trivial and sign characters to $`\mathbb{Q}_2^{\mathrm{alg}}` are not
+isomorphic: their characters differ at $`t = -1`. -/
 theorem isEmpty_equiv_baseChange :
     IsEmpty (((Representation.ofLinearCharacter (1 : ℤˣ →* ℚ_[2]ˣ)).baseChange
         (AlgebraicClosure ℚ_[2])).Equiv
@@ -117,19 +122,20 @@ section CyclicThree
 
 variable {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 3)
 
-/-- The character `r ↦ ζ ^ j` of `C₃ = Multiplicative (ZMod 3)`, for a primitive cube root of
-unity `ζ`, where `r = ofAdd 1`. -/
+/-- The character $`r \mapsto \zeta^j` of {forward_lean}`C₃ = Multiplicative (ZMod 3)`, for a
+primitive cube root of unity {lean}`ζ`, where $`r = \operatorname{ofAdd}(1)`. -/
 noncomputable abbrev cubeCharacter (j : ℕ) : Multiplicative (ZMod 3) →* Kˣ :=
   MulEquiv.zmodCoordChar (.refl _) (ζ := (hζ.isUnit (by norm_num)).unit ^ j) (by
     rw [pow_right_comm, (hζ.isUnit_unit (by norm_num)).pow_eq_one, one_pow])
 
-/-- `|C₃| = 3` is invertible in a field containing a primitive cube root of unity. -/
+/-- $`|C_3| = 3` is invertible in a field containing a primitive cube root of unity. -/
 noncomputable abbrev invertibleNatCardCyclicThree :
     Invertible (Nat.card (Multiplicative (ZMod 3)) : K) :=
   have := hζ.neZero'
   invertibleOfNonzero (by simpa using NeZero.ne ((3 : ℕ) : K))
 
-/-- `e_j = (1/3)(1 + ζ^{-j} r + ζ^{-2j} r²)` for the character `r ↦ ζ ^ j` of `C₃`. -/
+/-- $`e_j = (1/3)(1 + \zeta^{-j} r + \zeta^{-2j} r^2)` for the character $`r \mapsto \zeta^j` of
+$`C_3`. -/
 theorem primitiveCentralIdempotent_cubeCharacter (j : ℕ) :
     primitiveCentralIdempotent (Representation.ofLinearCharacter (cubeCharacter hζ j)) =
       (3 : K)⁻¹ • (MonoidAlgebra.single 1 1 +
@@ -143,8 +149,8 @@ theorem primitiveCentralIdempotent_cubeCharacter (j : ℕ) :
       MonoidAlgebra.coeff_single, Nat.card_eq_fintype_card, ZMod.card, ZMod.val_one_eq_one_mod,
       ZMod.val_two_eq_two_mod, ← pow_mul, mul_comm j 2]
 
-/-- For `i ≠ j` in `{0, 1, 2}` the characters `r ↦ ζ ^ i` and `r ↦ ζ ^ j` stay non-isomorphic over
-an algebraic closure: they differ at `r`. -/
+/-- For $`i \ne j` in $`\{0, 1, 2\}` the characters $`r \mapsto \zeta^i` and $`r \mapsto \zeta^j`
+stay non-isomorphic over an algebraic closure: they differ at $`r`. -/
 theorem isEmpty_equiv_baseChange_cubeCharacter {i j : ℕ} (hi : i < 3) (hj : j < 3) (hij : i ≠ j) :
     IsEmpty (((Representation.ofLinearCharacter (cubeCharacter hζ i)).baseChange
         (AlgebraicClosure K)).Equiv

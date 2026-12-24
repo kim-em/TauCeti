@@ -10,16 +10,19 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.NumberTheory.Padics.ProperSpace
 
+set_option doc.verso true
+
 /-!
 # Examples of smooth duals
 
 The smooth dual of the zero representation is zero, and the smooth dual of a trivial
-representation, or of a smooth representation on a finitely generated module such as `A[G ⧸ U]`
-for an open subgroup `U` of finite index, is the whole algebraic dual.
+representation, or of a smooth representation on a finitely generated module such as $`A[G / U]`
+for an open subgroup $`U` of finite index, is the whole algebraic dual.
 
-For `G = ℚ_[p]` and `V = ℚ[ℚ_[p] ⧸ ℤ_[p]]`, the compact open subgroup `ℤ_[p]` acts trivially, so
-every linear form on `V` and on its smooth dual is smooth. Since `ℚ_[p] ⧸ ℤ_[p]` is infinite, `V`
-is infinite-dimensional and the evaluation map `V → V^∨∨` is not surjective.
+For $`G = \mathbb{Q}_p` and $`V = \mathbb{Q}[\mathbb{Q}_p / \mathbb{Z}_p]`, the compact open
+subgroup $`\mathbb{Z}_p` acts trivially, so every linear form on $`V` and on its smooth dual is
+smooth. Since $`\mathbb{Q}_p / \mathbb{Z}_p` is infinite, $`V` is infinite-dimensional and the
+evaluation map $`V \to V^{\vee\vee}` is not surjective.
 -/
 
 public section
@@ -49,14 +52,14 @@ example (ρ : Representation A G V) [IsSmooth ρ] (v : V) (f : ρ.dual.smoothVec
     (ρ.smoothDualEval v : Dual A _) f = (f : Dual A V) v := by
   simp
 
-/-! ### The representation `ℚ[ℚ_[p] ⧸ ℤ_[p]]` -/
+/-! ## The representation $`\mathbb{Q}[\mathbb{Q}_p / \mathbb{Z}_p]` -/
 
 namespace Examples.SmoothDual
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The `p`-adic integers `ℤ_[p]` as an open subgroup of the additive group of `ℚ_[p]`, written
-multiplicatively. -/
+/-- The {lean}`p`-adic integers $`\mathbb{Z}_p` as an open subgroup of the additive group of
+$`\mathbb{Q}_p`, written multiplicatively. -/
 noncomputable def padicIntOpenSubgroup : OpenSubgroup (Multiplicative ℚ_[p]) where
   toSubgroup := AddSubgroup.toSubgroup (PadicInt.subring p).toAddSubgroup
   isOpen' := by
@@ -65,16 +68,16 @@ noncomputable def padicIntOpenSubgroup : OpenSubgroup (Multiplicative ℚ_[p]) w
     -- `Multiplicative ℚ_[p]` carries the topology of `ℚ_[p]`, and the carrier is that of `ℤ_[p]`.
     exact h
 
-/-- The quotient `ℚ_[p] ⧸ ℤ_[p]`, written multiplicatively. -/
+/-- The quotient $`\mathbb{Q}_p / \mathbb{Z}_p`, written multiplicatively. -/
 abbrev PadicQuotient : Type :=
   Multiplicative ℚ_[p] ⧸ (padicIntOpenSubgroup p : Subgroup (Multiplicative ℚ_[p]))
 
-/-- An element of `ℚ_[p]` lies in `ℤ_[p]` exactly when its norm is at most `1`. -/
+/-- An element of $`\mathbb{Q}_p` lies in $`\mathbb{Z}_p` exactly when its norm is at most $`1`. -/
 theorem mem_padicIntOpenSubgroup_iff {x : Multiplicative ℚ_[p]} :
     x ∈ padicIntOpenSubgroup p ↔ ‖x.toAdd‖ ≤ 1 :=
   Iff.rfl
 
-/-- `ℤ_[p]` is a compact open subgroup of `ℚ_[p]`, written multiplicatively. -/
+/-- $`\mathbb{Z}_p` is a compact open subgroup of $`\mathbb{Q}_p`, written multiplicatively. -/
 theorem isCompact_padicIntOpenSubgroup :
     IsCompact (padicIntOpenSubgroup p : Set (Multiplicative ℚ_[p])) := by
   have : (padicIntOpenSubgroup p : Set (Multiplicative ℚ_[p])) =
@@ -83,7 +86,7 @@ theorem isCompact_padicIntOpenSubgroup :
   rw [this]
   exact (isCompact_closedBall (0 : ℚ_[p]) 1).image continuous_ofAdd
 
-/-- The open subgroup `ℤ_[p]` fixes every point of `ℚ_[p] ⧸ ℤ_[p]`. -/
+/-- The open subgroup $`\mathbb{Z}_p` fixes every point of $`\mathbb{Q}_p / \mathbb{Z}_p`. -/
 theorem smul_eq_of_mem_padicIntOpenSubgroup {g : Multiplicative ℚ_[p]}
     (hg : g ∈ padicIntOpenSubgroup p) (x : PadicQuotient p) :
     g • x = x := by
@@ -91,7 +94,8 @@ theorem smul_eq_of_mem_padicIntOpenSubgroup {g : Multiplicative ℚ_[p]}
   rw [MulAction.Quotient.smul_coe, smul_eq_mul, QuotientGroup.eq]
   simpa [mul_comm] using inv_mem hg
 
-/-- The quotient `ℚ_[p] ⧸ ℤ_[p]` is infinite: the classes of `p⁻ⁿ` are pairwise distinct. -/
+/-- The quotient $`\mathbb{Q}_p / \mathbb{Z}_p` is infinite: the classes of $`p^{-n}` are pairwise
+distinct. -/
 theorem infinite_quotient_padicIntOpenSubgroup :
     Infinite (PadicQuotient p) := by
   have hp : (1 : ℝ) < p := mod_cast (Fact.out : p.Prime).one_lt
@@ -109,7 +113,8 @@ theorem infinite_quotient_padicIntOpenSubgroup :
   · exact (one_lt_zpow₀ hp (by omega : (0 : ℤ) < m)).not_ge ((le_max_right _ _).trans h)
   · exact (one_lt_zpow₀ hp (by omega : (0 : ℤ) < n)).not_ge ((le_max_left _ _).trans h)
 
-/-- `ℚ[ℚ_[p] ⧸ ℤ_[p]]` is not finite-dimensional over `ℚ`, as `ℚ_[p] ⧸ ℤ_[p]` is infinite. -/
+/-- $`\mathbb{Q}[\mathbb{Q}_p / \mathbb{Z}_p]` is not finite-dimensional over $`\mathbb{Q}`, as
+$`\mathbb{Q}_p / \mathbb{Z}_p` is infinite. -/
 theorem not_finite_monoidAlgebra_padicQuotient :
     ¬Module.Finite ℚ (MonoidAlgebra ℚ (PadicQuotient p)) := by
   intro h
@@ -120,8 +125,10 @@ theorem not_finite_monoidAlgebra_padicQuotient :
   · exact not_subsingleton ℚ h
   · exact not_finite (PadicQuotient p)
 
-/-- **The evaluation map to the double smooth dual need not be surjective.** For `G = ℚ_[p]` and
-`V = ℚ[ℚ_[p] ⧸ ℤ_[p]]`, the evaluation map `V → V^∨∨` is not surjective. -/
+/-- *The evaluation map to the double smooth dual need not be surjective.* For $`G = \mathbb{Q}_p`
+and $`V = \mathbb{Q}[\mathbb{Q}_p / \mathbb{Z}_p]`, the evaluation map $`V \to V^{\vee\vee}` is not
+surjective.
+-/
 theorem not_surjective_smoothDualEval_padic :
     ¬Function.Surjective
       (smoothDualEval (ofMulAction ℚ (Multiplicative ℚ_[p]) (PadicQuotient p))) := by

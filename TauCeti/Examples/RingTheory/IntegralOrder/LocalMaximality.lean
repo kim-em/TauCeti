@@ -8,12 +8,15 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.RingTheory.IntegralOrder.LocalMaximality
 
+set_option doc.verso true
+
 /-!
 # Checks for maximality at a prime
 
-The ring `ℤ[x]/(x³)` is not maximal at `2`: the element `x²/2` of `ℤ[x]/(x³)[1/2]` has square
-zero, so it is integral, but it does not come from `ℤ[x]/(x³)`, since `x²` is not twice an
-element of `ℤ[x]/(x³)`. Adjoining it gives the proper overring `ℤ + ℤx + ℤ(x²/2)`.
+The ring $`\mathbb{Z}[x]/(x^3)` is not maximal at $`2`: the element $`x^2/2` of
+$`\mathbb{Z}[x]/(x^3)[1/2]` has square zero, so it is integral, but it does not come from
+$`\mathbb{Z}[x]/(x^3)`, since $`x^2` is not twice an element of $`\mathbb{Z}[x]/(x^3)`. Adjoining it
+gives the proper overring $`\mathbb{Z} + \mathbb{Z}x + \mathbb{Z}(x^2/2)`.
 -/
 
 public section
@@ -24,7 +27,7 @@ namespace TauCeti.LocalMaximalityChecks
 
 open IntegralOrder
 
-/-- `ℤ[x]/(x³)` is not maximal at `2`. -/
+/-- $`\mathbb{Z}[x]/(x^3)` is not maximal at $`2`. -/
 theorem not_isMaximalAt_two_adjoinRoot_X_pow_three :
     ¬ IsMaximalAt (2 : ℤ) (AdjoinRoot (X ^ 3 : ℤ[X])) := by
   have : Module.Finite ℤ (AdjoinRoot (X ^ 3 : ℤ[X])) := (monic_X_pow 3).finite_adjoinRoot

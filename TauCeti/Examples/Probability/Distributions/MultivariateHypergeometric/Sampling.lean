@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Sampling
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # A uniform two-item sample from two categories of sizes two and three
 
@@ -23,7 +25,7 @@ open scoped ENNReal
 namespace TauCeti.Examples
 
 /-- In the population with two marked and three unmarked items, the joint count masses for
-two draws without replacement are `3/10`, `6/10`, and `1/10`. -/
+two draws without replacement are $`3/10`, $`6/10`, and $`1/10`. -/
 theorem uniform_two_subset_marked_count_masses :
     let f := fun i : Fin 5 ↦ decide (i.val < 2)
     let μ := (uniformOn ((univ : Finset (Fin 5)).powersetCard 2 : Set (Finset (Fin 5)))).map

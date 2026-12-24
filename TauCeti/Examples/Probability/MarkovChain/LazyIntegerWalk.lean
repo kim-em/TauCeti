@@ -7,21 +7,24 @@ module
 
 import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Lazy
 
+set_option doc.verso true
+
 /-!
 # Examples: the lazy symmetric walk on the integers
 
-Worked values for `TauCeti.Probability.lazyIntegerWalk`, which stays put with probability `1 / 2`
-and steps to each neighbour with probability `1 / 4`.
+Worked values for {name}`TauCeti.Probability.lazyIntegerWalk`, which stays put with probability
+$`1 / 2` and steps to each neighbour with probability $`1 / 4`.
 
-* Started at `0`, the walk is at `y ≥ -n` at time `n` with probability `(2n choose n + y) / 4 ^ n`;
-  for instance it is back at `0` at time two with probability `6 / 16 = 3 / 8`.
+* Started at $`0`, the walk is at $`y \ge -n` at time $`n` with probability
+  $`\binom{2n}{n + y} / 4^n`; for instance it is back at $`0` at time two with probability
+  $`6 / 16 = 3 / 8`.
 * The walk is irreducible and aperiodic and has no invariant probability, so the mass of every
   state tends to zero. Yet the law at each time is a probability measure, at total variation
-  distance `1` from the zero measure: the pointwise limit is not a limit in total variation.
+  distance $`1` from the zero measure: the pointwise limit is not a limit in total variation.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §§1.6–1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §§1.6–1.8.
 -/
 
 open MeasureTheory ProbabilityTheory Filter TauCeti.Probability

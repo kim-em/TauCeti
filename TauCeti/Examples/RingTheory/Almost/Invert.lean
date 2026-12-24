@@ -13,35 +13,47 @@ import TauCeti.RingTheory.Almost.Invert
 import TauCeti.RingTheory.Almost.ValuationRing
 import TauCeti.Topology.Algebra.Ring.Subring
 
+set_option doc.verso true
+
 /-!
 # Examples of inverting an ideal element on almost modules and algebras
 
-These examples test `TauCeti.Almost.invert`, `TauCeti.Almost.Algebra.invert`, and the exactness
-results after inverting `ϖ ∈ m`:
+These examples test {name}`TauCeti.Almost.invert`, {name}`TauCeti.Almost.Algebra.invert`, and the
+exactness results after inverting $`\varpi \in m`:
 
-* inverting `0 ∈ m` sends every almost module to zero and every almost algebra to a subsingleton
-  algebra, whereas inverting `2` on `classical ℤ` kills the `2`-torsion summand of
-  `ℤ × (ℤ ⧸ (2))` while keeping the product nonzero, and distinguishes `𝟙` from the coordinate swap
-  on `(ℤ × ℤ)^a`;
-* inverting a unit `ϖ ∈ m` (forcing `S = classical V`) makes `Almost.invert` an equivalence of
-  categories compatible with `Almost.Module.elements`, and preserves `A_*` on almost algebras;
-* for `ϖ ∈ m`, `Almost.Algebra.invert S ϖ` is naturally isomorphic to
-  `(Almost.invert S hϖ).mapCommMon ⋙ ModuleCat.CommMonModuleEquivalenceCommAlgebra.functor` and
-  identifies `(R^a)_*[1/ϖ]` with `R[1/ϖ]`;
-* for `S = ofValuationRing h` on a valuation domain with non-finitely-generated maximal ideal `m`
-  and `ϖ ∈ m`, `(V ⧸ (ϖ))^a` is nonzero while `Almost.invert` kills it, so `Almost.invert` is not
-  faithful; moreover, the non-exact short complex `m ⟶ V ⟶ 0` has almost zero homology and becomes
-  exact after inverting `ϖ`;
-* for `V = 𝓞_ℂ_[p]` and `ϖ = p`, `Almost.invert` is not faithful, `Localization.Away p` is
-  canonically `𝓞_ℂ_[p]`-isomorphic to `ℂ_[p]`, base-changing to `ℂ_[p]` gives equivalences for
-  almost modules and algebras, and the single-term complex with `ResidueField 𝓞_ℂ_[p]` in degree
-  `0` is not exact at `0`, has almost zero homology in every degree, and becomes acyclic after
-  inverting `p`.
+* inverting $`0 \in m` sends every almost module to zero and every almost algebra to a subsingleton
+  algebra, whereas inverting $`2` on $`\operatorname{classical}(\mathbb{Z})` kills the $`2`-torsion
+  summand of $`\mathbb{Z} \times (\mathbb{Z} / (2))` while keeping the product nonzero, and
+  distinguishes $`𝟙` from the coordinate swap on $`(\mathbb{Z} \times \mathbb{Z})^a`;
+* inverting a unit $`\varpi \in m` (forcing $`S = \operatorname{classical}(V)`) makes
+  {name (full := TauCeti.Almost.invert)}`Almost.invert` an equivalence of categories compatible with
+  {name (full := TauCeti.Almost.Module.elements)}`Almost.Module.elements`, and preserves $`A_*` on
+  almost algebras;
+* for $`\varpi \in m`, {name (full := TauCeti.Almost.Algebra.invert)}`Almost.Algebra.invert` at
+  $`\varpi` is naturally isomorphic (by
+  {name (full := TauCeti.Almost.Algebra.invertIsoMapCommMon)}`Almost.Algebra.invertIsoMapCommMon`)
+  to {name (full := CategoryTheory.Functor.mapCommMon)}`Functor.mapCommMon` of
+  {name (full := TauCeti.Almost.invert)}`Almost.invert` followed by
+  {name}`ModuleCat.CommMonModuleEquivalenceCommAlgebra.functor`, and identifies
+  $`(R^a)_*[1/\varpi]` with $`R[1/\varpi]`;
+* for $`S = \operatorname{ofValuationRing}(h)` on a valuation domain with non-finitely-generated
+  maximal ideal $`m` and $`\varpi \in m`, $`(V / (\varpi))^a` is nonzero while
+  {name (full := TauCeti.Almost.invert)}`Almost.invert` kills it, so
+  {name (full := TauCeti.Almost.invert)}`Almost.invert` is not faithful; moreover, the non-exact
+  short complex $`m \longrightarrow V \longrightarrow 0` has almost zero homology and becomes exact
+  after inverting $`\varpi`;
+* for $`V = {\mathcal{O}_{\mathbb{C}}}_p` and $`\varpi = p`,
+  {name (full := TauCeti.Almost.invert)}`Almost.invert` is not faithful, {name}`Localization.Away`
+  of $`p` is canonically $`{\mathcal{O}_{\mathbb{C}}}_p`-isomorphic to $`\mathbb{C}_p`,
+  base-changing to $`\mathbb{C}_p` gives equivalences for almost modules and algebras, and the
+  single-term complex with $`\operatorname{ResidueField}({\mathcal{O}_{\mathbb{C}}}_p)` in degree
+  $`0` is not exact at $`0`, has almost zero homology in every degree, and becomes acyclic after
+  inverting $`p`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §5.2.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Exercise 4.1.9.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §5.2.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Exercise 4.1.9.
 -/
 
 open CategoryTheory Limits IsLocalRing TauCeti.Almost TauCeti.Almost.BasicSetup
@@ -168,7 +180,7 @@ example {ϖ : V} (hϖ : ϖ ∈ (ofValuationRing h).ideal) :
 
 end ValuationRing
 
-/-! ### The integers of `ℂ_p` at `ϖ = p` -/
+/-! ### The integers of $`\mathbb{C}_p` at $`\varpi = p` -/
 
 section PadicComplex
 

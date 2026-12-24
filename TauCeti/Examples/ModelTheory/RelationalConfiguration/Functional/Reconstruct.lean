@@ -8,12 +8,14 @@ module
 import TauCeti.ModelTheory.RelationalConfiguration.Functional.Reconstruct
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # Graph axioms and reconstruction for a constant symbol
 
 In the language of one constant symbol, the code whose graph relation is empty is not a model of
-the graph axioms (totality fails), while the graph code of the table with value `3` is, and the
-reconstruction of its decoded structure interprets the constant by `3`. In the relational language
+the graph axioms (totality fails), while the graph code of the table with value $`3` is, and the
+reconstruction of its decoded structure interprets the constant by $`3`. In the relational language
 of graphs every code models the graph axioms.
 -/
 

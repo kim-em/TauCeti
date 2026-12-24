@@ -7,21 +7,24 @@ module
 
 public import TauCeti.NumberTheory.Nahm.GaussFactor
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values of the Gauss factor of `Q(n) = n² / 2`
+# Values of the Gauss factor of $`Q(n) = n^2 / 2`
 
-For `Q(n) = n² / 2`, the number `2` is a denominator and a strong period. At the fraction
-`a / 3` the Gauss factor is the average of `1` and `(-1) ^ a`. So it is `0` for `a = 1` and `1`
-for `a = 2` and `a = 4`. In particular `a = 1` and `a = 4` give the same root of unity but different
-Gauss factors: the factor depends on the fraction `a / m`, not only on `e(a / m)`.
+For $`Q(n) = n^2 / 2`, the number $`2` is a denominator and a strong period. At the fraction
+$`a / 3` the Gauss factor is the average of $`1` and $`(-1)^a`. So it is $`0` for $`a = 1` and $`1`
+for $`a = 2` and $`a = 4`. In particular $`a = 1` and $`a = 4` give the same root of unity but
+different Gauss factors: the factor depends on the fraction $`a / m`, not only on $`e(a / m)`.
 
 ## Main results
 
-* `TauCeti.Examples.isQuadraticDenominator_one_two`,
-  `TauCeti.Examples.isQuadraticStrongPeriod_one_two`: the modulus `2` is admissible.
-* `TauCeti.Examples.nahmGaussFactor_one_two`: the Gauss factor at `a / 3` as an average of two
-  phases.
+* {forward}`TauCeti.Examples.isQuadraticDenominator_one_two`,
+  {forward}`TauCeti.Examples.isQuadraticStrongPeriod_one_two`: the modulus $`2` is admissible.
+* {forward}`TauCeti.Examples.nahmGaussFactor_one_two`: the Gauss factor at $`a / 3` as an average of
+  two phases.
 -/
 
 public section
@@ -30,18 +33,18 @@ namespace TauCeti.Examples
 
 open ZMod
 
-/-- The modulus `2` is a denominator of `Q(n) = n² / 2`. -/
+/-- The modulus $`2` is a denominator of $`Q(n) = n^2 / 2`. -/
 theorem isQuadraticDenominator_one_two :
     IsQuadraticDenominator (1 : Matrix (Fin 1) (Fin 1) ℚ) 0 0 2 :=
   ⟨two_pos, fun n ↦ ⟨n 0 ^ 2, by simp [quadraticExponent_def, dotProduct]; ring⟩⟩
 
-/-- The modulus `2` is a strong period of `Q(n) = n² / 2`. -/
+/-- The modulus $`2` is a strong period of $`Q(n) = n^2 / 2`. -/
 theorem isQuadraticStrongPeriod_one_two :
     IsQuadraticStrongPeriod (1 : Matrix (Fin 1) (Fin 1) ℚ) 0 0 2 :=
   ⟨two_pos, fun n u ↦ ⟨2 * n 0 * u 0 + 2 * u 0 ^ 2, by
     simp [quadraticExponent_def, dotProduct]; ring⟩⟩
 
-/-- At `a / 3` the Gauss factor of `Q(n) = n² / 2` is the average of the two phases. -/
+/-- At $`a / 3` the Gauss factor of $`Q(n) = n^2 / 2` is the average of the two phases. -/
 theorem nahmGaussFactor_one_two (a : ℤ) :
     nahmGaussFactor (1 : Matrix (Fin 1) (Fin 1) ℚ) 0 0 2 a 3 =
       2⁻¹ * (1 + stdAddChar (a : ZMod 2)) := by

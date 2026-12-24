@@ -13,22 +13,26 @@ import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 import TauCeti.RingTheory.Huber.Restricted.Adic
 import TauCeti.RingTheory.Huber.WeightedEval.Completion
 
+set_option doc.verso true
+
 /-!
 # Examples of saturated submodules, Artin–Rees, and adhesiveness
 
-* Over the `p`-adic base `ℤ_[p]`, every `p`-saturated submodule of `Fin 3 → ℤ_[p]⟨ξ₁, ξ₂⟩` is
-  finitely generated, `(p)`-adically complete, and closed in the `(p)`-adic module topology.
-* For the non-admissible algebra `A = ℤ_[p]⟨T⟩ ⧸ (p² T)`, which has genuine `(p²)`-torsion
-  witnessed by the class of `T`, the generic fibre `A[1/p]` is noetherian, `A` is `(p)`-adically
-  complete, its `(p)`-primary torsion ideal `A[p^∞]` is nonzero and finitely generated, and
-  `A ⧸ A[p^∞]` is finitely presented over `A`.
-* Over the non-noetherian complete rank-one valuation base `𝓞_ℂ_[p]`, the maximal ideal
-  `𝔪 ⊆ 𝓞_ℂ_[p]` is not `p`-saturated (`p • 1 ∈ 𝔪`, `1 ∉ 𝔪`) and is not finitely generated,
-  showing that the `ϖ`-saturation hypothesis in
-  `TauCeti.Huber.IsTopologicallyFinitePresentation.fg_of_forall_smul_mem` cannot be omitted.
-  Nevertheless, `𝔪` still satisfies the Artin–Rees bound and carries the subspace `(p)`-adic
-  topology from `𝓞_ℂ_[p]`, illustrating that those properties require neither saturation nor finite
-  generation.
+* Over the $`p`-adic base $`\mathbb{Z}_p`, every $`p`-saturated submodule of
+  $`\operatorname{Fin}(3) \to \mathbb{Z}_p\langle \xi_1, \xi_2\rangle` is finitely generated,
+  $`(p)`-adically complete, and closed in the $`(p)`-adic module topology.
+* For the non-admissible algebra $`A = \mathbb{Z}_p\langle T\rangle / (p^2 T)`, which has genuine
+  $`(p^2)`-torsion witnessed by the class of $`T`, the generic fibre $`A[1/p]` is noetherian, $`A`
+  is $`(p)`-adically complete, its $`(p)`-primary torsion ideal $`A[p^{\infty}]` is nonzero and
+  finitely generated, and $`A / A[p^{\infty}]` is finitely presented over $`A`.
+* Over the non-noetherian complete rank-one valuation base $`{\mathcal{O}_{\mathbb{C}}}_p`, the
+  maximal ideal $`\mathfrak{m} \subseteq {\mathcal{O}_{\mathbb{C}}}_p` is not $`p`-saturated
+  ($`p \cdot 1 \in \mathfrak{m}`, $`1 \notin \mathfrak{m}`) and is not finitely generated, showing
+  that the $`\varpi`-saturation hypothesis in
+  {name}`TauCeti.Huber.IsTopologicallyFinitePresentation.fg_of_forall_smul_mem` cannot be omitted.
+  Nevertheless, $`\mathfrak{m}` still satisfies the Artin–Rees bound and carries the subspace
+  $`(p)`-adic topology from $`{\mathcal{O}_{\mathbb{C}}}_p`, illustrating that those properties
+  require neither saturation nor finite generation.
 -/
 
 public section

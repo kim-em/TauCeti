@@ -9,17 +9,20 @@ public import TauCeti.RingTheory.Grassmannian.Plucker
 public import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 public import TauCeti.Order.Hom.PowersetCard
 import TauCeti.LinearAlgebra.ExteriorPower.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Plücker map
 
-The point of the chart of `G(2, A⁴)` indexed by the first two basis vectors with quotient matrix
-`((1, 0, a, b), (0, 1, c, d))` has Plücker coordinates `(1 : c : d : -a : -b : ad - bc)`, and these
-satisfy the Plücker relation `p₁₂ p₃₄ - p₁₃ p₂₄ + p₁₄ p₂₃ = 0`.
+The point of the chart of $`G(2, A^4)` indexed by the first two basis vectors with quotient matrix
+$`((1, 0, a, b), (0, 1, c, d))` has Plücker coordinates $`(1 : c : d : -a : -b : ad - bc)`, and
+these satisfy the Plücker relation $`p_{12} p_{34} - p_{13} p_{24} + p_{14} p_{23} = 0`.
 
-`TauCeti.plucker_fin_two_graph` computes the tuple as sorted maximal minors using
-`TauCeti.plucker` and `Set.powersetCard.ofLtPair`;
-`TauCeti.Grassmannian.exteriorPower_map_two_mulVecLin`
+{forward}`TauCeti.plucker_fin_two_graph` computes the tuple as sorted maximal minors using
+{name}`TauCeti.plucker` and {name}`Set.powersetCard.ofLtPair`;
+{forward}`TauCeti.Grassmannian.exteriorPower_map_two_mulVecLin`
 computes it via the exterior-power map and proves the relation.
 -/
 
@@ -29,14 +32,15 @@ namespace TauCeti.Grassmannian
 
 variable {A : Type*} [CommRing A]
 
-/-- **The Plücker coordinates of a point of `G(2, A⁴)`.** The quotient `q : A⁴ → A²` with matrix
-`((1, 0, a, b), (0, 1, c, d))`, the point of the chart indexed by the first two basis vectors,
-has `⋀² q (eᵢ ∧ eⱼ) = pᵢⱼ f₁ ∧ f₂` with
-`(p₁₂, p₁₃, p₁₄, p₂₃, p₂₄, p₃₄) = (1, c, d, -a, -b, ad - bc)`, and these satisfy the Plücker
-relation `p₁₂ p₃₄ - p₁₃ p₂₄ + p₁₄ p₂₃ = 0`. By
-`Module.Grassmannian.toSubmodule_plucker_ofSurjective`, the Plücker point of `ker q` is the kernel
-of `⋀² q`, the linear form with these coordinates. Without the signs of the exterior power, the
-coordinates `(1, c, d, a, b, ad - bc)` would give `2(ad - bc)` in the relation. -/
+/-- *The Plücker coordinates of a point of $`G(2, A^4)`.* The quotient $`q : A^4 \to A^2` with
+matrix $`((1, 0, a, b), (0, 1, c, d))`, the point of the chart indexed by the first two basis
+vectors, has $`\textstyle\bigwedge^2 q(e_i \wedge e_j) = p_{ij} f_1 \wedge f_2` with
+$`(p_{12}, p_{13}, p_{14}, p_{23}, p_{24}, p_{34}) = (1, c, d, -a, -b, ad - bc)`, and these satisfy
+the Plücker relation $`p_{12} p_{34} - p_{13} p_{24} + p_{14} p_{23} = 0`. By
+{name}`Module.Grassmannian.toSubmodule_plucker_ofSurjective`, the Plücker point of $`\ker q` is the
+kernel of $`\textstyle\bigwedge^2 q`, the linear form with these coordinates. Without the signs of
+the exterior power, the coordinates $`(1, c, d, a, b, ad - bc)` would give $`2(ad - bc)` in the
+relation. -/
 theorem exteriorPower_map_two_mulVecLin (a b c d : A) :
     let q := (!![1, 0, a, b; 0, 1, c, d] : Matrix (Fin 2) (Fin 4) A).mulVecLin
     let e : Fin 4 → Fin 4 → A := fun i ↦ Pi.single i 1
@@ -64,11 +68,11 @@ theorem exteriorPower_map_two_mulVecLin (a b c d : A) :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, by ring⟩ <;> rw [key] <;> congr 1 <;> simp [P, mul_comm]
 
 open Set.powersetCard in
-/-- On the `p12 = 1` quotient graph chart, the Plücker coordinates in order
-`p12, p13, p14, p23, p24, p34` are `1, c, d, -a, -b, a * d - b * c`.
-The label `pij` uses one-indexed columns `i, j`; the statement indexes it via
-`ofLtPair` at the zero-indexed pair `(i - 1, j - 1)`.
-For the chart convention, see [Nitsure, Construction of Hilbert and Quot Schemes]
+/-- On the $`p_{12} = 1` quotient graph chart, the Plücker coordinates in order
+$`p_{12}, p_{13}, p_{14}, p_{23}, p_{24}, p_{34}` are $`1, c, d, -a, -b, a \cdot d - b \cdot c`.
+The label $`p_{ij}` uses one-indexed columns $`i, j`; the statement indexes it via
+{name}`ofLtPair` at the zero-indexed pair $`(i - 1, j - 1)`.
+For the chart convention, see \[Nitsure, Construction of Hilbert and Quot Schemes\]
 (https://arxiv.org/abs/math/0504590), §1. -/
 theorem _root_.TauCeti.plucker_fin_two_graph {R : Type*} [CommRing R] (a b c d : R) :
     (fun i : Fin 6 ↦ plucker (Matrix.row !![1, 0, a, b; 0, 1, c, d])

@@ -8,18 +8,23 @@ module
 public import TauCeti.ModelTheory.SequentCalculus.ConsistencyProperty
 public import TauCeti.ModelTheory.SequentCalculus.Soundness
 
+set_option doc.verso true
+
 /-!
 # Examples: the consistency property of unrefutable sets
 
-These examples exercise the consistency property of unrefutable sets of the sequent calculus `LK`
-from a downstream module through public statements only. Fix a unary relation symbol `P`.
+These examples exercise the consistency property of unrefutable sets of the sequent calculus
+$`\mathrm{LK}` from a downstream module through public statements only. Fix a unary relation symbol
+$`P`.
 
-* The Henkin sentence of `P(x₀)` is `P(c₀)`, for the Henkin constant `c₀ = L.con 0`.
-* The set `{∀x P(x), ¬P(c₀)}`, the set of Henkin sentences of `{∀x P(x), ¬P(x₀)}`, is not a member:
-  the left universal rule at `x₀`, then left implication, derive `∀x P(x), ¬P(x₀) ⇒ ∅` without
-  cuts.
-* The set `{¬∀x P(x)}` is a member: a derivation of `¬∀x P(x) ⇒ ∅` would make that sequent valid,
-  but the structure `{0, 1}` with `P = {0}` satisfies `¬∀x P(x)`.
+* The Henkin sentence of $`P(x_0)` is $`P(c_0)`, for the Henkin constant $`c_0`, given by
+  {name}`FirstOrder.Language.con` of $`L` at $`0`.
+* The set $`\{\forall x\, P(x), \neg P(c_0)\}`, the set of Henkin sentences of
+  $`\{\forall x\, P(x), \neg P(x_0)\}`, is not a member: the left universal rule at $`x_0`, then
+  left implication, derive $`\forall x\, P(x), \neg P(x_0) \Rightarrow \emptyset` without cuts.
+* The set $`\{\neg \forall x\, P(x)\}` is a member: a derivation of
+  $`\neg \forall x\, P(x) \Rightarrow \emptyset` would make that sequent valid, but the structure
+  $`\{0, 1\}` with $`P = \{0\}` satisfies $`\neg \forall x\, P(x)`.
 -/
 
 public section
@@ -56,8 +61,8 @@ example : toHenkin '' ({(P.boundedFormula₁ &0).all, (P.formula₁ (Term.var 0)
   simp only [cutRank_allL, cutRank_impL, cutRank_botL]
   exact (congrArg (max · 0) (cutRank_ax _ _ _ _)).trans (max_self 0)
 
-/-- The structure on `{0, 1}`, written `ULift Bool` with `0` as `false`, in which every relation
-holds exactly of the tuples of zeros and every function is constantly zero. -/
+/-- The structure on $`\{0, 1\}`, written {lean}`ULift Bool` with $`0` as {name}`false`, in which
+every relation holds exactly of the tuples of zeros and every function is constantly zero. -/
 local instance allFalseStructureOfConsistency : L.Structure (ULift.{max u v} Bool) where
   funMap _ _ := ⟨false⟩
   RelMap _ xs := ∀ i, xs i = ⟨false⟩

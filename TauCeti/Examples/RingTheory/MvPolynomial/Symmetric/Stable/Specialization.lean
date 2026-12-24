@@ -8,21 +8,24 @@ module
 public import Mathlib.RingTheory.PowerSeries.Exp
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization
 
+set_option doc.verso true
+
 /-!
 # Two specializations of the symmetric functions
 
 Checks of the convolution group of specializations of
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization`:
+{module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization`:
 
-* the convolution inverse of the evaluation at one element `x` sends `h₁` to `-x`, `hₙ` to `0`
-  for `n ≥ 2` and `eₙ` to `(-x)ⁿ`; when `A` is a domain and `x ≠ 0`, it is not the evaluation at
-  any finite family, since an evaluation at `k` elements sends `eₙ` to `0` for `n > k`;
-* the rational specialization with `p₁ ↦ 1` and `pₙ ↦ 0` for `n ≥ 2` sends `hₙ` to `1 / n!`, so
-  its generating series `∑ₙ φ(hₙ) tⁿ` is `exp(t)`.
+* the convolution inverse of the evaluation at one element $`x` sends $`h_1` to $`-x`, $`h_n` to
+  $`0` for $`n \ge 2` and $`e_n` to $`(-x)^n`; when $`A` is a domain and $`x \ne 0`, it is not the
+  evaluation at any finite family, since an evaluation at $`k` elements sends $`e_n` to $`0` for
+  $`n > k`;
+* the rational specialization with $`p_1 \mapsto 1` and $`p_n \mapsto 0` for $`n \ge 2` sends $`h_n`
+  to $`1 / n!`, so its generating series $`\sum_n \varphi(h_n) t^n` is $`\exp(t)`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 2.
 -/
 
@@ -67,15 +70,15 @@ end OneElement
 
 section Exp
 
-/-- The rational specialization with `p₁ ↦ 1` and `pₙ ↦ 0` for `n ≥ 2` is unchanged by the
-involution `ω`, which multiplies `pₙ` by `(-1)ⁿ⁺¹`. -/
+/-- The rational specialization with $`p_1 \mapsto 1` and $`p_n \mapsto 0` for $`n \ge 2` is
+unchanged by the involution $`\omega`, which multiplies $`p_n` by $`(-1)^{n+1}`. -/
 theorem liftPsum_single_zero_one_comp_omega :
     (liftPsum ℚ (Pi.single 0 (1 : ℚ))).comp (omega ℚ).toAlgHom = liftPsum ℚ (Pi.single 0 (1 : ℚ)) :=
   algHom_ext_of_stablePsum fun r => by
     rcases r with _ | r <;> simp [omega_of_stablePsum]
 
-/-- The rational specialization with `p₁ ↦ 1` and `pₙ ↦ 0` for `n ≥ 2` sends `eₙ` to `1 / n!`, by
-Newton's identities. -/
+/-- The rational specialization with $`p_1 \mapsto 1` and $`p_n \mapsto 0` for $`n \ge 2` sends
+$`e_n` to $`1 / n!`, by Newton's identities. -/
 theorem liftPsum_single_zero_one_of_stableEsymm (n : ℕ) :
     liftPsum ℚ (Pi.single 0 (1 : ℚ)) (of _ n (stableEsymm ℚ n)) = 1 / n.factorial := by
   induction n with
@@ -91,8 +94,8 @@ theorem liftPsum_single_zero_one_of_stableEsymm (n : ℕ) :
     · have hp2 : p.2 ≠ 0 := fun h0 => hne (Prod.ext (by simpa [h0] using mem_antidiagonal.1 hp) h0)
       simp [hp2]
 
-/-- The rational specialization with `p₁ ↦ 1` and `pₙ ↦ 0` for `n ≥ 2` sends `hₙ = ω(eₙ)` to
-`1 / n!`, since it is unchanged by `ω`. -/
+/-- The rational specialization with $`p_1 \mapsto 1` and $`p_n \mapsto 0` for $`n \ge 2` sends
+$`h_n = \omega(e_n)` to $`1 / n!`, since it is unchanged by $`\omega`. -/
 theorem liftPsum_single_zero_one_of_stableHsymm (n : ℕ) :
     liftPsum ℚ (Pi.single 0 (1 : ℚ)) (of _ n (stableHsymm ℚ n)) = 1 / n.factorial := by
   have h := DFunLike.congr_fun liftPsum_single_zero_one_comp_omega (of _ n (stableEsymm ℚ n))

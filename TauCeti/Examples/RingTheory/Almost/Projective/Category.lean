@@ -7,13 +7,15 @@ module
 
 import TauCeti.RingTheory.Almost.Projective.Category
 
+set_option doc.verso true
+
 /-!
 # Examples of internal projectivity for almost modules
 
 Multiplication by two on an infinite free almost module doubles a chosen coordinate through
 the scalar factorization. The setup ideal supplies an internally projective almost module
 through the finite factorization criterion. Over the zero setup every module admits a factorization
-through the zero free module. Over the classical setup `ℤ/2` fails the lifting criterion.
+through the zero free module. Over the classical setup $`\mathbb{Z}/2` fails the lifting criterion.
 -/
 
 open CategoryTheory TauCeti.Almost TauCeti.Almost.Module

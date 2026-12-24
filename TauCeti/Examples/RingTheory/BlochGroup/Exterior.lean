@@ -11,13 +11,15 @@ import Mathlib.RingTheory.ZMod.UnitsCyclic
 import TauCeti.RingTheory.BlochGroup.Exterior
 import TauCeti.RingTheory.BlochGroup.InversionSymbol
 
+set_option doc.verso true
+
 /-!
 # Checks for the exterior Bloch group
 
-Over `𝔽₅` the Bloch group is strictly smaller than the exterior Bloch group: the symbol `[3]` lies
-in $\tilde{B}(\mathbb{F}_5) = P(\mathbb{F}_5)$ but not in `B(𝔽₅)`. Over an algebraically closed
-field the two groups agree. Over `ℚ` the inversion symbol `[2] + [1/2]` does not lie in the
-exterior Bloch group.
+Over $`\mathbb{F}_5` the Bloch group is strictly smaller than the exterior Bloch group: the symbol
+$`[3]` lies in $`\tilde{B}(\mathbb{F}_5) = P(\mathbb{F}_5)` but not in $`B(\mathbb{F}_5)`. Over an
+algebraically closed field the two groups agree. Over $`\mathbb{Q}` the inversion symbol
+$`[2] + [1/2]` does not lie in the exterior Bloch group.
 -/
 
 namespace TauCeti.ExteriorBlochGroupChecks

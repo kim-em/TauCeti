@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Coherence
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Checks for integral completed tensor associativity
 
 The two-term checks fix the factor order in both directions. The two-adic check uses a
-proper plus ring: reassociation does not turn the nonintegral scalar `1/2` into an integral
-element. Multiplication into `ℚ₂` detects this obstruction. A zero middle factor is also
+proper plus ring: reassociation does not turn the nonintegral scalar $`1/2` into an integral
+element. Multiplication into $`\mathbb{Q}_2` detects this obstruction. A zero middle factor is also
 permitted.
 -/
 
@@ -33,7 +35,7 @@ variable (A B C D : Type*) [CommRing A] [CommRing B] [CommRing C] [CommRing D]
   [IsAdicHom (algebraMap A B)] [IsAdicHom (algebraMap A C)]
   [IsAdicHom (algebraMap A D)]
 
-/-- *associator_two_terms*: the two summands retain the order of all three factors. -/
+/-- _associator_two_terms_: the two summands retain the order of all three factors. -/
 example (b₁ b₂ : B) (c₁ c₂ : C) (d₁ d₂ : D) :
     CompletedTensor.assoc A B C D
       (CompletedTensor.toCompletion A (CompletedTensor A B C) D
@@ -46,7 +48,7 @@ example (b₁ b₂ : B) (c₁ c₂ : C) (d₁ d₂ : D) :
           (b₂ ⊗ₜ[A] CompletedTensor.toCompletion A C D (c₂ ⊗ₜ[A] d₂)) := by
   simp only [map_add, CompletedTensor.assoc_tmul]
 
-/-- *associator_inverse_two_terms*: inverse reassociation keeps the same factor order. -/
+/-- _associator_inverse_two_terms_: inverse reassociation keeps the same factor order. -/
 example (b₁ b₂ : B) (c₁ c₂ : C) (d₁ d₂ : D) :
     (CompletedTensor.assoc A B C D).symm
       (CompletedTensor.toCompletion A B (CompletedTensor A C D)
@@ -59,7 +61,7 @@ example (b₁ b₂ : B) (c₁ c₂ : C) (d₁ d₂ : D) :
           (CompletedTensor.toCompletion A B C (b₂ ⊗ₜ[A] c₂) ⊗ₜ[A] d₂) := by
   simp only [map_add, CompletedTensor.assoc_symm_tmul]
 
-/-- *associator_zero_factor*: a zero middle factor gives a zero ring on both sides. -/
+/-- _associator_zero_factor_: a zero middle factor gives a zero ring on both sides. -/
 example [Subsingleton C] (S : Pair B) (T : Pair C) (U : Pair D)
     (x : CompletedTensor A (CompletedTensor A B C) D) :
     CompletedTensor.assoc A B C D x = 0 ∧

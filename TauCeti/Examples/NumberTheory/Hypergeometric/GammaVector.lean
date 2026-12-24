@@ -8,26 +8,32 @@ module
 public import TauCeti.NumberTheory.Hypergeometric.Pochhammer
 public import TauCeti.NumberTheory.Hypergeometric.WildPrimes
 
+set_option doc.verso true
+
 /-!
 # Examples of gamma vectors
 
-* `A = {2, 2, 2, 2}`, `B = {1, 1, 1, 1}`, the LMFDB family `A2.2.2.2_B1.1.1.1`: `γ(2) = 4` and
-  `γ(1) = -8`, so the gamma multiset is `[-1^8, 2^4]`. Reading `γ` from `B` instead would give
-  `[1^8, -2^4]`.
-* `A = {1}`, `B = {2}`: `Φ_1 / Φ_2 = (X - 1)² / (X² - 1)`, so `γ(1) = 2` and `γ(2) = -1`. This is
-  read off from the defining identity `Φ_1 · (X² - 1) = Φ_2 · (X - 1)²` by uniqueness.
-* `A = {30}`, `B = {5, 3, 2, 1}` has scale `1007769600000`. Its gamma exponents give
-  Chebyshev's factorial ratio `(30n)! n! / ((6n)! (10n)! (15n)!)`, tabulated by Bober
+* $`A = \{2, 2, 2, 2\}`, $`B = \{1, 1, 1, 1\}`, the LMFDB family
+  [A2.2.2.2\_B1.1.1.1][LMFDB-A2.2.2.2_B1.1.1.1]: $`\gamma(2) = 4` and $`\gamma(1) = -8`, so the
+  gamma multiset is $`[-1^8, 2^4]`. Reading $`\gamma` from $`B` instead would give
+  $`[1^8, -2^4]`.
+* $`A = \{1\}`, $`B = \{2\}`: $`\Phi_1 / \Phi_2 = (X - 1)^2 / (X^2 - 1)`, so $`\gamma(1) = 2` and
+  $`\gamma(2) = -1`. This is read off from the defining identity
+  $`\Phi_1 \cdot (X^2 - 1) = \Phi_2 \cdot (X - 1)^2` by uniqueness.
+* $`A = \{30\}`, $`B = \{5, 3, 2, 1\}` has scale $`1007769600000`. Its gamma exponents give
+  Chebyshev's factorial ratio $`\frac{(30n)!\, n!}{(6n)!\, (10n)!\, (15n)!}`, tabulated by Bober
   (Table 2, entry 31).
 
-Bober's datum has wild set `{2, 3, 5}` although its gamma coefficient at each of these primes
+Bober's datum has wild set $`\{2, 3, 5\}` although its gamma coefficient at each of these primes
 vanishes. Wildness tests divisibility of the nonzero gamma indices, rather than just the
 coefficient at the prime itself.
 
 ## References
 
-* J. W. Bober, *Factorial ratios, hypergeometric series, and a family of step functions*,
+* J. W. Bober, _Factorial ratios, hypergeometric series, and a family of step functions_,
   J. London Math. Soc. 79 (2009), 422–444. [arXiv:0709.1977](https://arxiv.org/abs/0709.1977).
+
+[LMFDB-A2.2.2.2_B1.1.1.1]: https://www.lmfdb.org/Motive/Hypergeometric/Q/A2.2.2.2_B1.1.1.1
 -/
 
 public section
@@ -36,7 +42,9 @@ open Polynomial TauCeti.Hypergeometric
 
 namespace TauCeti.Hypergeometric.Examples
 
-/-- The datum `A = {2, 2, 2, 2}`, `B = {1, 1, 1, 1}` of the LMFDB family `A2.2.2.2_B1.1.1.1`. -/
+/-- The datum $`A = \{2, 2, 2, 2\}`, $`B = \{1, 1, 1, 1\}` of the LMFDB family
+[A2.2.2.2\_B1.1.1.1](https://www.lmfdb.org/Motive/Hypergeometric/Q/A2.2.2.2_B1.1.1.1).
+-/
 def quartic : CyclotomicData where
   A := {2, 2, 2, 2}
   B := {1, 1, 1, 1}
@@ -55,7 +63,7 @@ theorem gamma_one_quartic : quartic.gamma 1 = -8 := by
 example : quartic.gammaMultiset.count 2 = 4 ∧ quartic.gammaMultiset.count (-1) = 8 := by
   simp [gamma_two_quartic, gamma_one_quartic, Int.sign_eq_one_of_pos]
 
-/-- The datum `A = {1}`, `B = {2}`. -/
+/-- The datum $`A = \{1\}`, $`B = \{2\}`. -/
 def oneTwo : CyclotomicData where
   A := {1}
   B := {2}
@@ -63,8 +71,8 @@ def oneTwo : CyclotomicData where
   disjoint := Multiset.disjoint_left.2 (by simp)
   totient_sum_eq := by simp
 
-/-- The gamma vector of `A = {1}`, `B = {2}` is `γ(1) = 2`, `γ(2) = -1`, read off from the
-identity `Φ_1 · (X² - 1) = Φ_2 · (X - 1)²` by uniqueness. -/
+/-- The gamma vector of $`A = \{1\}`, $`B = \{2\}` is $`\gamma(1) = 2`, $`\gamma(2) = -1`, read off
+from the identity $`\Phi_1 \cdot (X^2 - 1) = \Phi_2 \cdot (X - 1)^2` by uniqueness. -/
 theorem gamma_oneTwo : oneTwo.gamma = fun n ↦ if n = 1 then 2 else if n = 2 then -1 else 0 := by
   refine (oneTwo.eq_gamma_of_phiA_mul_prod_eq_phiB_mul_prod (R := ℚ) (I := {1, 2}) ?_ ?_).symm
   · intro n hn
@@ -92,7 +100,7 @@ example : oneTwo.gammaScale = 1 / 4 ∧
   rw [oneTwo.prod_ascPochhammer_div_eq_mul_prod_factorial]
   norm_num [hM, hs, gamma_oneTwo, Nat.factorial]
 
-/-- The degree-eight datum `A = {30}`, `B = {5, 3, 2, 1}` for Chebyshev's factorial ratio
+/-- The degree-eight datum $`A = \{30\}`, $`B = \{5, 3, 2, 1\}` for Chebyshev's factorial ratio
 (Bober, Table 2, entry 31). -/
 def bober : CyclotomicData where
   A := {30}
@@ -107,7 +115,7 @@ theorem gammaSupport_bober : bober.gammaSupport = {1, 2, 3, 5, 6, 10, 15, 30} :=
   decide
 
 /-- On its divisor support Bober's gamma vector has two positive entries, at
-`1` and `30`, and three negative entries, at `6`, `10`, and `15`. -/
+$`1` and $`30`, and three negative entries, at $`6`, $`10`, and $`15`. -/
 theorem gamma_bober : bober.gamma = fun m ↦
     if m ∈ ({1, 30} : Finset ℕ) then 1 else if m ∈ ({6, 10, 15} : Finset ℕ) then -1 else 0 := by
   funext m

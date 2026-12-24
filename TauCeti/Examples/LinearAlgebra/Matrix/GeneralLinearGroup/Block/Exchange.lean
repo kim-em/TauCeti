@@ -8,18 +8,21 @@ module
 public import TauCeti.GroupTheory.Perm.LongestElement
 public import TauCeti.GroupTheory.Perm.Parabolic.BlockExchange
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Exchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the Siegel block exchange
 
-The block exchange `finAddFlip` of `Fin (n + n)` in small ranks:
+The block exchange {name}`finAddFlip` of {forward_lean}`Fin (n + n)` in small ranks:
 
-* for `n = 0` it is the unique permutation of the empty set;
-* for `n = 1` it exchanges the two coordinates, and conjugating a `2 × 2` matrix by it exchanges
-  the two diagonal entries and the two off-diagonal entries;
-* for `n = 2` it sends `(0, 1, 2, 3)` to `(2, 3, 0, 1)`, while the full reversal sends it to
-  `(3, 2, 1, 0)`; it is the longest `(2, 2)`-shuffle, of length `4`, while the full reversal has
-  length `6` and is not a shuffle.
+* for $`n = 0` it is the unique permutation of the empty set;
+* for $`n = 1` it exchanges the two coordinates, and conjugating a $`2 \times 2` matrix by it
+  exchanges the two diagonal entries and the two off-diagonal entries;
+* for $`n = 2` it sends $`(0, 1, 2, 3)` to $`(2, 3, 0, 1)`, while the full reversal sends it to
+  $`(3, 2, 1, 0)`; it is the longest $`(2, 2)`-shuffle, of length $`4`, while the full reversal has
+  length $`6` and is not a shuffle.
 -/
 
 public section

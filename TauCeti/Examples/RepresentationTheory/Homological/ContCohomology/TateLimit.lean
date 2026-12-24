@@ -12,18 +12,21 @@ import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
 
+set_option doc.verso true
+
 /-!
 # A nonzero derived limit in Tate's inverse-limit sequence
 
-For any base `p > 1`, take the product of the cyclic groups of orders `p^n`, with trivial
-coefficients `ℤ/p^n`. The sequence of coordinate characters represents a nonzero class in
-`lim¹ H¹`. Indeed, a solution of the difference equation would give a continuous
-character modulo `p` taking value one on every coordinate generator of positive index.
+For any base $`p > 1`, take the product of the cyclic groups of orders $`p^n`, with trivial
+coefficients $`\mathbb{Z}/p^n`. The sequence of coordinate characters represents a nonzero class in
+$`\lim^1 H^1`. Indeed, a solution of the difference equation would give a continuous
+character modulo $`p` taking value one on every coordinate generator of positive index.
 These generators tend to zero. Thus some nonzero classes in degree two with coefficients
 in the inverse limit vanish at every finite level.
 
 We use the character description of first cohomology and the Milnor injection of
-`TauCeti.ContinuousCohomology` (K. Rubin, *Euler Systems*, Appendix B, §2).
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLimit.Milnor`
+(K. Rubin, _Euler Systems_, Appendix B, §2).
 -/
 
 public section
@@ -50,7 +53,7 @@ local instance instDistribMulActionZMod (n : ℕ) :
 
 private local instance (n : ℕ) : ContinuousSMul (G p) (ZMod n) := ⟨continuous_snd⟩
 
-/-- Reduction modulo `p ^ n` as an equivariant additive homomorphism for the trivial actions. -/
+/-- Reduction modulo $`p^n` as an equivariant additive homomorphism for the trivial actions. -/
 def reduction (n : ℕ) :
     ZMod (p ^ (n + 1)) →+[Multiplicative (∀ j : ℕ, ZMod (p ^ j))] ZMod (p ^ n) :=
   { (ZMod.castHom (pow_dvd_pow p (Nat.le_succ n)) (ZMod (p ^ n))).toAddMonoidHom with
@@ -62,14 +65,14 @@ def reduction (n : ℕ) :
 
 -- The public transition equality identifies both endpoints with discrete modules by reduction.
 /-- The tower of trivial discrete coefficients on the product of cyclic groups,
-with reduction modulo successive powers of `p` as transition maps. -/
+with reduction modulo successive powers of {lean}`p` as transition maps. -/
 @[expose] def coefficients : ℕᵒᵖ ⥤ TopRep ℤ (Multiplicative (∀ n : ℕ, ZMod (p ^ n))) :=
   Functor.ofOpSequence (X := fun n ↦
     ofDiscreteModule ℤ (Multiplicative (∀ j : ℕ, ZMod (p ^ j))) (ZMod (p ^ n))) fun n ↦
       ofDiscreteModuleMap (reduction p n).toAddMonoidHom.toIntLinearMap
         (fun g m ↦ (reduction p n).map_smul g m)
 
-/-- The coefficient module at level `n` is the residue ring modulo `p ^ n`. -/
+/-- The coefficient module at level {lean}`n` is the residue ring modulo $`p^n`. -/
 @[simp] theorem coefficients_obj_V (n : ℕ) :
     ((coefficients p).obj (op n)).V = ZMod (p ^ n) := (rfl)
 
@@ -81,7 +84,7 @@ instance (i : ℕᵒᵖ) : DiscreteTopology ((coefficients p).obj i).V :=
 @[simp] theorem coefficients_obj_ρ_apply (i : ℕᵒᵖ) (g : Multiplicative (∀ n : ℕ, ZMod (p ^ n)))
     (x : ((coefficients p).obj i).V) : ((coefficients p).obj i).ρ g x = x := (rfl)
 
-/-- The transition from level `n + 1` to level `n` is reduction modulo `p ^ n`. -/
+/-- The transition from level $`n + 1` to level {lean}`n` is reduction modulo $`p^n`. -/
 @[simp] theorem coefficients_map_homOfLE_succ (n : ℕ) :
     (coefficients p).map (homOfLE (Nat.le_succ n)).op =
       ofDiscreteModuleMap (reduction p n).toAddMonoidHom.toIntLinearMap

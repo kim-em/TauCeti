@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.RingTheory.CyclicCohomology.Normalized.HKR.Connes
 
-/-!
-# Connes' operator on `HH_0` of a polynomial ring
+set_option doc.verso true
 
-For `A = R[X]`, Connes' operator sends the class of `X ^ m` in `HH_0` to `ε_1 (d (X ^ m))`, the
-class of `m X ^ (m - 1) ⊗ X` in `HH_1`. This is the computation
-`B [X ^ m] = [1 ⊗ X ^ m] = m [X ^ (m - 1) ⊗ X]`.
+/-!
+# Connes' operator on $`HH_0` of a polynomial ring
+
+For $`A = R[X]`, Connes' operator sends the class of $`X^m` in $`HH_0` to
+$`\varepsilon_1 (d (X^m))`, the class of $`m X^{m - 1} \otimes X` in $`HH_1`. This is the
+computation $`B [X^m] = [1 \otimes X^m] = m [X^{m - 1} \otimes X]`.
 -/
 
 public section
@@ -24,7 +26,7 @@ namespace TauCeti.Examples.HKRConnes
 
 variable (R : Type*) [CommRing R]
 
-/-- `B [X ^ m] = m [X ^ (m - 1) ⊗ X]` in the normalized Hochschild homology of `R[X]`. -/
+/-- $`B [X^m] = m [X^{m - 1} \otimes X]` in the normalized Hochschild homology of $`R[X]`. -/
 theorem homologyB_X_pow (m : ℕ) :
     homologyB R R[X] 0 (antisymmetrizedClass R R[X] 0 (X ^ m) Fin.elim0) =
       antisymmetrizedClass R R[X] 1 (m • X ^ (m - 1)) ![X] := by

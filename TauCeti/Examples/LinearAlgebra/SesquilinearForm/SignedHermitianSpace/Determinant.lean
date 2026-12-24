@@ -7,14 +7,16 @@ module
 
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Determinant
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Gram determinants of hyperbolic and diagonal spaces
 
-Gram determinant checks for hermitian spaces (`ε = 1`) over a commutative ring `K` with
-involution `σ`, in the standard bases:
+Gram determinant checks for hermitian spaces ($`\varepsilon = 1`) over a commutative ring $`K` with
+involution $`\sigma`, in the standard bases:
 
-* the hyperbolic plane `H` has Gram determinant `det H = -1`;
-* `det (H^r ⊥ ⟨a⟩) = (-1) ^ r * a`.
+* the hyperbolic plane $`H` has Gram determinant $`\det H = -1`;
+* $`\det (H^r \bot \langle a\rangle) = (-1)^r \cdot a`.
 -/
 
 public section
@@ -25,7 +27,7 @@ namespace TauCeti.Examples.HermitianDeterminant
 
 variable {K : Type*} [CommRing K] {σ : K →+* K} [RingHomInvPair σ σ]
 
-/-- The standard basis of `H^r = (Fin r → K) × (Fin r → K)`. -/
+/-- The standard basis of $`H^r` = {lean}`(Fin r → K) × (Fin r → K)`. -/
 noncomputable abbrev hyperbolicBasis (K : Type*) [CommRing K] (r : ℕ) :
     Basis (Fin r ⊕ Fin r) K ((Fin r → K) × (Fin r → K)) :=
   (Pi.basisFun K (Fin r)).prod (Pi.basisFun K (Fin r))
@@ -35,7 +37,7 @@ example : (LinearMap.toMatrix₂ (hyperbolicBasis K 1) (hyperbolicBasis K 1)
     (hyperbolic K σ 1 (Fin 1)).form).det = -1 := by
   simp [det_toMatrix₂_hyperbolic]
 
-/-- **`det (H^r ⊥ ⟨a⟩) = (-1) ^ r * a`.** -/
+/-- *$`\det (H^r \bot \langle a\rangle) = (-1)^r \cdot a`.* -/
 theorem det_toMatrix₂_hyperbolic_prod_diagonal (r : ℕ) {a : K} (ha : σ a = a)
     (ha₀ : a ∈ nonZeroDivisors K) :
     (LinearMap.toMatrix₂ ((hyperbolicBasis K r).prod (Pi.basisFun K (Fin 1)))

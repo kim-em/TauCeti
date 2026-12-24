@@ -7,6 +7,8 @@ module
 
 import TauCeti.MeasureTheory.Measure.Haar.Matrix.LDU
 
+set_option doc.verso true
+
 /-!
 # Examples of integration in complex LDU coordinates
 

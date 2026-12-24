@@ -7,12 +7,14 @@ module
 
 import TauCeti.ModelTheory.Infinitary.NegationClosed
 
+set_option doc.verso true
+
 /-!
-# Regression examples: negation-closed fragments of `L_{ω₁ω}`
+# Regression examples: negation-closed fragments of $`L_{\omega_1\omega}`
 
 These examples exercise negation closure from a downstream module, through public statements only:
 
-* the negation closure of the empty fragment is the empty fragment: no `⊥` is added at an arity
+* the negation closure of the empty fragment is the empty fragment: no $`\bot` is added at an arity
   without a member;
 * over an arbitrary language, with no countability assumption on its symbols, the negation closure
   of the fragment of a single sentence is countable and contains its double negation.

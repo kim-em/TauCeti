@@ -9,30 +9,35 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Indicator
 import TauCeti.MeasureTheory.Integral.SchurTest
 
+set_option doc.verso true
+
 /-!
 # Examples: Schur's test for indicator kernels on the line
 
 These examples pin the constants of Schur's test for integral operators with operator-valued
-kernels on `Lᵖ(ℝ)`, `1 ≤ p ≤ ∞` (`TauCeti.integralOperatorLp`,
-`TauCeti.norm_integralOperatorLp_le`):
-if the operator-norm row integrals of the kernel are at most `A` and its column integrals at most
-`B`, the operator has norm at most `A ^ (1 - 1/p) B ^ (1/p)`. Each kernel below is an indicator
-kernel `1_s(x) 1_t(y) L`, for which this bound is the norm
-(`TauCeti.norm_integralOperatorLp_curry_indicator_prod`).
+kernels on $`L^p(\mathbb{R})`, $`1 \le p \le \infty` ({name}`TauCeti.integralOperatorLp`,
+{name}`TauCeti.norm_integralOperatorLp_le`):
+if the operator-norm row integrals of the kernel are at most $`A` and its column integrals at most
+$`B`, the operator has norm at most $`A^{1 - 1/p} B^{1/p}`. Each kernel below is an indicator
+kernel $`1_s(x) 1_t(y) L`, for which this bound is the norm
+({name}`TauCeti.norm_integralOperatorLp_curry_indicator_prod`).
 
-* **A scalar kernel.** `K(x, y) = 2` on `[0, 1]²` has row and column bounds `2`. It sends `1_[0,1]`,
-  of norm `1`, to `2 · 1_[0,1]`, of norm `2`, and has norm `2` on every `Lᵖ`. For `p = 2` the
-  scalar Schur estimate `∫ (∫ k(x, y) g(y) dy)² dx ≤ A^(p-1) B ∫ g^p` of
-  `TauCeti.lintegral_rpow_lintegral_mul_le` for the input `g = 1_[0,1]` reads `4 ≤ 2 · 2 · 1 = 4`.
-* **A matrix kernel.** On `ℂ²`, `K(x, y) = diag(2, 3)` on `[0, 1]²` has operator-norm row and
-  column bounds `3`, the operator norm of `diag(2, 3)`, which is its larger entry. It sends
-  `1_[0,1] (0, 1)`, of norm `1`, to `1_[0,1] (0, 3)`, of norm `3`, and has norm `3` on every `Lᵖ`.
-* **The zero kernel** gives the zero operator on every `Lᵖ`, for any row and column bounds,
-  including `A = 0` at `p = 1`.
-* **A row bound alone does not suffice.** `K(x, y) = 1` on `[0, 2] × [0, 1]` has row integrals at
-  most `1` and column integrals at most `2`. It sends `1_[0,1]`, of norm `1`, to `1_[0,2]`, and
-  has norm `2 ^ (1/p)`: `2`, `√2` and `1` on `L¹`, `L²` and `L∞`. So for `p < ∞` its norm
-  exceeds the row bound `1`.
+* *A scalar kernel.* $`K(x, y) = 2` on $`[0, 1]^2` has row and column bounds $`2`. It sends
+  $`1_{[0,1]}`, of norm $`1`, to $`2 \cdot 1_{[0,1]}`, of norm $`2`, and has norm $`2` on every
+  $`L^p`. For $`p = 2` the scalar Schur estimate
+  $`\int \left(\int k(x, y) g(y) \, dy\right)^2 dx \le A^{p-1} B \int g^p` of
+  {name}`TauCeti.lintegral_rpow_lintegral_mul_le` for the input $`g = 1_{[0,1]}` reads
+  $`4 \le 2 \cdot 2 \cdot 1 = 4`.
+* *A matrix kernel.* On $`\mathbb{C}^2`, $`K(x, y) = \operatorname{diag}(2, 3)` on $`[0, 1]^2` has
+  operator-norm row and column bounds $`3`, the operator norm of $`\operatorname{diag}(2, 3)`, which
+  is its larger entry. It sends $`1_{[0,1]} (0, 1)`, of norm $`1`, to $`1_{[0,1]} (0, 3)`, of norm
+  $`3`, and has norm $`3` on every $`L^p`.
+* *The zero kernel* gives the zero operator on every $`L^p`, for any row and column bounds,
+  including $`A = 0` at $`p = 1`.
+* *A row bound alone does not suffice.* $`K(x, y) = 1` on $`[0, 2] \times [0, 1]` has row integrals
+  at most $`1` and column integrals at most $`2`. It sends $`1_{[0,1]}`, of norm $`1`, to
+  $`1_{[0,2]}`, and has norm $`2^{1/p}`: $`2`, $`\sqrt{2}` and $`1` on $`L^1`, $`L^2` and
+  $`L^\infty`. So for $`p < \infty` its norm exceeds the row bound $`1`.
 -/
 
 public section
@@ -55,7 +60,7 @@ private theorem volume_real_Icc_zero_one : volume.real (Icc (0 : ℝ) 1) = 1 := 
 private theorem volume_real_Icc_zero_two : volume.real (Icc (0 : ℝ) 2) = 2 := by
   simp [Real.volume_real_Icc]
 
-/-! ### The scalar kernel `2` on the unit square -/
+/-! ## The scalar kernel $`2` on the unit square -/
 
 section Scalar
 
@@ -63,14 +68,14 @@ private theorem norm_two_smul_id : ‖(2 : ℝ) • ContinuousLinearMap.id ℝ �
   rw [norm_smul, ContinuousLinearMap.norm_id]
   norm_num
 
-/-- The row integrals of the kernel `2 · 1_[0,1](x) 1_[0,1](y)` are at most `2`. -/
+/-- The row integrals of the kernel $`2 \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` are at most $`2`. -/
 theorem ae_lintegral_enorm_twoSmulId_row_le :
     ∀ᵐ x ∂volume, ∫⁻ y, ‖curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ (2 : ℝ) • ContinuousLinearMap.id ℝ ℝ) x y‖ₑ ≤ ((2 : ℝ≥0) : ℝ≥0∞) :=
   ae_lintegral_enorm_curry_indicator_prod_row_le measurableSet_Icc <| by
     simp [← ofReal_norm, norm_two_smul_id]
 
-/-- The column integrals of the kernel `2 · 1_[0,1](x) 1_[0,1](y)` are at most `2`. -/
+/-- The column integrals of the kernel $`2 \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` are at most $`2`. -/
 theorem ae_lintegral_enorm_twoSmulId_column_le :
     ∀ᵐ y ∂volume, ∫⁻ x, ‖curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ (2 : ℝ) • ContinuousLinearMap.id ℝ ℝ) x y‖ₑ ≤ ((2 : ℝ≥0) : ℝ≥0∞) :=
@@ -85,7 +90,7 @@ variable {hK : AEStronglyMeasurable (uncurry (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (
   {hB : ∀ᵐ y ∂volume, ∫⁻ x, ‖curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
     fun _ ↦ (2 : ℝ) • ContinuousLinearMap.id ℝ ℝ) x y‖ₑ ≤ B}
 
-/-- The kernel `2 · 1_[0,1](x) 1_[0,1](y)` sends `1_[0,1]` to `2 · 1_[0,1]`. -/
+/-- The kernel $`2 \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` sends $`1_{[0,1]}` to $`2 \cdot 1_{[0,1]}`. -/
 theorem integralOperatorLp_twoSmulId_indicatorConstLp :
     integralOperatorLp (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
         fun _ ↦ (2 : ℝ) • ContinuousLinearMap.id ℝ ℝ)) p hK hA hB
@@ -95,8 +100,8 @@ theorem integralOperatorLp_twoSmulId_indicatorConstLp :
     measurableSet_Icc (by simp) (by simp)]
   simp
 
-/-- The kernel `2 · 1_[0,1](x) 1_[0,1](y)` has norm `2` on every `Lᵖ`, the bound of Schur's
-test for the row and column bounds `2`. -/
+/-- The kernel $`2 \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` has norm $`2` on every $`L^p`, the bound of
+Schur's test for the row and column bounds $`2`. -/
 theorem norm_integralOperatorLp_twoSmulId :
     ‖integralOperatorLp (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ (2 : ℝ) • ContinuousLinearMap.id ℝ ℝ)) p hK hA hB‖ = 2 := by
@@ -114,10 +119,11 @@ example : ‖integralOperatorLp (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).i
 
 end Scalar
 
-/-- **The scalar Schur estimate at `p = 2`.** For the kernel `k = 2 · 1_[0,1](x) 1_[0,1](y)`,
-with row and column bounds `2`, and the input `g = 1_[0,1]`, both sides of
-`∫ (∫ k(x, y) g(y) dy)² dx ≤ 2 ^ (2 - 1) · 2 · ∫ g²` of `TauCeti.lintegral_rpow_lintegral_mul_le`
-equal `4`. -/
+/-- *The scalar Schur estimate at $`p = 2`.* For the kernel
+$`k = 2 \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)`, with row and column bounds $`2`, and the input
+$`g = 1_{[0,1]}`, both sides of
+$`\int \left(\int k(x, y) g(y) \, dy\right)^2 dx \le 2^{2 - 1} \cdot 2 \cdot \int g^2` of
+{name}`TauCeti.lintegral_rpow_lintegral_mul_le` equal $`4`. -/
 theorem lintegral_rpow_lintegral_two_mul_indicator :
     ∫⁻ x, (∫⁻ y, (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator (fun _ ↦ 2) (x, y) *
         (Icc (0 : ℝ) 1).indicator (fun _ ↦ 1) y) ^ (2 : ℝ) = 4 ∧
@@ -152,11 +158,12 @@ theorem lintegral_rpow_lintegral_two_mul_indicator :
     volume_Icc_zero_one']
   norm_num
 
-/-! ### The matrix kernel `diag(2, 3)` on the unit square -/
+/-! ### The matrix kernel $`\operatorname{diag}(2, 3)` on the unit square -/
 
 section Matrix
 
-/-- The diagonal matrix `diag(2, 3)` acting on `ℂ²`, here `Fin 2 → ℂ` with the sup norm. -/
+/-- The diagonal matrix $`\operatorname{diag}(2, 3)` acting on $`\mathbb{C}^2`, here
+{lean}`Fin 2 → ℂ` with the sup norm. -/
 def diagTwoThree : (Fin 2 → ℂ) →L[ℂ] Fin 2 → ℂ :=
   ContinuousLinearMap.pi fun i ↦ (![2, 3] i : ℂ) • ContinuousLinearMap.proj i
 
@@ -165,7 +172,7 @@ theorem diagTwoThree_apply (v : Fin 2 → ℂ) : diagTwoThree v = ![2 * v 0, 3 *
   ext i
   fin_cases i <;> simp [diagTwoThree]
 
-/-- `diag(2, 3)` has operator norm `3`, the larger of its entries. -/
+/-- $`\operatorname{diag}(2, 3)` has operator norm $`3`, the larger of its entries. -/
 theorem norm_diagTwoThree : ‖diagTwoThree‖ = 3 := by
   refine le_antisymm (diagTwoThree.opNorm_le_bound (by norm_num) fun v ↦ ?_) ?_
   · refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i ↦ ?_
@@ -179,16 +186,16 @@ theorem norm_diagTwoThree : ‖diagTwoThree‖ = 3 := by
       fin_cases i <;> simp
     rwa [h3, Pi.norm_single, Pi.norm_single, norm_one, mul_one, Complex.norm_ofNat] at h
 
-/-- The operator-norm row integrals of the kernel `diag(2, 3) · 1_[0,1](x) 1_[0,1](y)` are at
-most `3`. -/
+/-- The operator-norm row integrals of the kernel
+$`\operatorname{diag}(2, 3) \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` are at most $`3`. -/
 theorem ae_lintegral_enorm_diagTwoThree_row_le :
     ∀ᵐ x ∂volume, ∫⁻ y, ‖curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ diagTwoThree) x y‖ₑ ≤ ((3 : ℝ≥0) : ℝ≥0∞) :=
   ae_lintegral_enorm_curry_indicator_prod_row_le measurableSet_Icc <| by
     simp [← ofReal_norm, norm_diagTwoThree]
 
-/-- The operator-norm column integrals of the kernel `diag(2, 3) · 1_[0,1](x) 1_[0,1](y)` are
-at most `3`. -/
+/-- The operator-norm column integrals of the kernel
+$`\operatorname{diag}(2, 3) \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` are at most $`3`. -/
 theorem ae_lintegral_enorm_diagTwoThree_column_le :
     ∀ᵐ y ∂volume, ∫⁻ x, ‖curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ diagTwoThree) x y‖ₑ ≤ ((3 : ℝ≥0) : ℝ≥0∞) :=
@@ -203,7 +210,8 @@ variable {hK : AEStronglyMeasurable (uncurry (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (
   {hB : ∀ᵐ y ∂volume, ∫⁻ x, ‖curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
     fun _ ↦ diagTwoThree) x y‖ₑ ≤ B}
 
-/-- The kernel `diag(2, 3) · 1_[0,1](x) 1_[0,1](y)` sends `1_[0,1] (0, 1)` to `1_[0,1] (0, 3)`. -/
+/-- The kernel $`\operatorname{diag}(2, 3) \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` sends
+$`1_{[0,1]} (0, 1)` to $`1_{[0,1]} (0, 3)`. -/
 theorem integralOperatorLp_diagTwoThree_indicatorConstLp :
     integralOperatorLp (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
         fun _ ↦ diagTwoThree)) p hK hA hB
@@ -213,8 +221,8 @@ theorem integralOperatorLp_diagTwoThree_indicatorConstLp :
     measurableSet_Icc (by simp) (by simp)]
   simp
 
-/-- The kernel `diag(2, 3) · 1_[0,1](x) 1_[0,1](y)` has norm `3` on every `Lᵖ`, the operator
-norm of `diag(2, 3)`, which is its larger entry. -/
+/-- The kernel $`\operatorname{diag}(2, 3) \cdot 1_{[0,1]}(x) 1_{[0,1]}(y)` has norm $`3` on every
+$`L^p`, the operator norm of $`\operatorname{diag}(2, 3)`, which is its larger entry. -/
 theorem norm_integralOperatorLp_diagTwoThree :
     ‖integralOperatorLp (curry ((Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ diagTwoThree)) p hK hA hB‖ = 3 := by
@@ -233,13 +241,13 @@ end Matrix
 
 /-! ### The zero kernel -/
 
-/-- The zero kernel admits the row and column bounds `0`. -/
+/-- The zero kernel admits the row and column bounds $`0`. -/
 theorem ae_lintegral_enorm_zero_le :
     ∀ᵐ _ ∂(volume : Measure ℝ), ∫⁻ _ : ℝ, ‖(0 : ℝ →L[ℝ] ℝ)‖ₑ ≤ ((0 : ℝ≥0) : ℝ≥0∞) := by
   simp [← ofReal_norm]
 
-/-- The zero kernel gives the zero operator on every `Lᵖ`, whatever its row and column bounds; in
-particular for `A = 0` at `p = 1`, where the bound `A ^ (1 - 1/p) B ^ (1/p)` is `B`. -/
+/-- The zero kernel gives the zero operator on every $`L^p`, whatever its row and column bounds; in
+particular for $`A = 0` at $`p = 1`, where the bound $`A^{1 - 1/p} B^{1/p}` is {lean}`B`. -/
 theorem integralOperatorLp_zero {hK : AEStronglyMeasurable (uncurry fun _ _ : ℝ ↦
       (0 : ℝ →L[ℝ] ℝ)) (volume.prod volume)} {A B : ℝ≥0}
     {hA : ∀ᵐ _ ∂(volume : Measure ℝ), ∫⁻ _ : ℝ, ‖(0 : ℝ →L[ℝ] ℝ)‖ₑ ≤ A}
@@ -257,14 +265,14 @@ example : integralOperatorLp (fun _ _ : ℝ ↦ (0 : ℝ →L[ℝ] ℝ)) 1
 
 section Row
 
-/-- The row integrals of the kernel `1_[0,2](x) 1_[0,1](y)` are at most `1`. -/
+/-- The row integrals of the kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` are at most $`1`. -/
 theorem ae_lintegral_enorm_rect_row_le :
     ∀ᵐ x ∂volume, ∫⁻ y, ‖curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ) x y‖ₑ ≤ ((1 : ℝ≥0) : ℝ≥0∞) :=
   ae_lintegral_enorm_curry_indicator_prod_row_le measurableSet_Icc <| by
     simp [← ofReal_norm]
 
-/-- The column integrals of the kernel `1_[0,2](x) 1_[0,1](y)` are at most `2`. -/
+/-- The column integrals of the kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` are at most $`2`. -/
 theorem ae_lintegral_enorm_rect_column_le :
     ∀ᵐ y ∂volume, ∫⁻ x, ‖curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ) x y‖ₑ ≤ ((2 : ℝ≥0) : ℝ≥0∞) :=
@@ -279,7 +287,7 @@ variable {hK : AEStronglyMeasurable (uncurry (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (
   {hB : ∀ᵐ y ∂volume, ∫⁻ x, ‖curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
     fun _ ↦ ContinuousLinearMap.id ℝ ℝ) x y‖ₑ ≤ B}
 
-/-- The kernel `1_[0,2](x) 1_[0,1](y)` sends `1_[0,1]` to `1_[0,2]`. -/
+/-- The kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` sends $`1_{[0,1]}` to $`1_{[0,2]}`. -/
 theorem integralOperatorLp_rect_indicatorConstLp :
     integralOperatorLp (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
         fun _ ↦ ContinuousLinearMap.id ℝ ℝ)) p hK hA hB
@@ -289,8 +297,8 @@ theorem integralOperatorLp_rect_indicatorConstLp :
     measurableSet_Icc (by simp) (by simp)]
   simp
 
-/-- The kernel `1_[0,2](x) 1_[0,1](y)` has norm `2 ^ (1/p)` on `Lᵖ`, the bound of Schur's test
-for the row bound `1` and the column bound `2`. -/
+/-- The kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` has norm $`2^{1/p}` on $`L^p`, the bound of Schur's test
+for the row bound $`1` and the column bound $`2`. -/
 theorem norm_integralOperatorLp_rect :
     ‖integralOperatorLp (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ)) p hK hA hB‖ = 2 ^ p.toReal⁻¹ := by
@@ -299,30 +307,30 @@ theorem norm_integralOperatorLp_rect :
     volume_real_Icc_zero_two]
   simp
 
-/-- On `L¹` the kernel `1_[0,2](x) 1_[0,1](y)` has norm `2`. -/
+/-- On $`L^1` the kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` has norm $`2`. -/
 theorem norm_integralOperatorLp_rect_one :
     ‖integralOperatorLp (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ)) 1 hK hA hB‖ = 2 := by
   rw [norm_integralOperatorLp_rect]
   simp
 
-/-- On `L²` the kernel `1_[0,2](x) 1_[0,1](y)` has norm `√2`. -/
+/-- On $`L^2` the kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` has norm $`\sqrt{2}`. -/
 theorem norm_integralOperatorLp_rect_two :
     ‖integralOperatorLp (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ)) 2 hK hA hB‖ = √2 := by
   rw [norm_integralOperatorLp_rect, Real.sqrt_eq_rpow]
   norm_num
 
-/-- On `L∞` the kernel `1_[0,2](x) 1_[0,1](y)` has norm `1`, its row bound. -/
+/-- On $`L^\infty` the kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)` has norm $`1`, its row bound. -/
 theorem norm_integralOperatorLp_rect_top :
     ‖integralOperatorLp (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ)) ∞ hK hA hB‖ = 1 := by
   rw [norm_integralOperatorLp_rect]
   simp
 
-/-- **A row bound alone does not suffice.** For `p < ∞` the kernel `1_[0,2](x) 1_[0,1](y)`, whose
-row integrals are at most `1` (`ae_lintegral_enorm_rect_row_le`), has norm greater than `1` on
-`Lᵖ`. -/
+/-- *A row bound alone does not suffice.* For $`p < \infty` the kernel $`1_{[0,2]}(x) 1_{[0,1]}(y)`,
+whose row integrals are at most $`1` ({name}`ae_lintegral_enorm_rect_row_le`), has norm greater than
+$`1` on $`L^p`. -/
 theorem one_lt_norm_integralOperatorLp_rect (hp : p ≠ ∞) :
     1 < ‖integralOperatorLp (curry ((Icc (0 : ℝ) 2 ×ˢ Icc (0 : ℝ) 1).indicator
       fun _ ↦ ContinuousLinearMap.id ℝ ℝ)) p hK hA hB‖ := by

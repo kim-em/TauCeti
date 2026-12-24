@@ -12,30 +12,34 @@ public import Mathlib.Topology.Instances.ZMod
 
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Examples.MeasureTheory.Measure.Haar.ConvergentHaarProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for normalized restricted Haar products
 
-Three instances of `TauCeti.restrictedHaar_eq_finprod_smul`, which rescales the normalized
-restricted Haar product `restrictedHaar B μ` when the local Haar measures are rescaled by
-`c i • μ i`:
+Three instances of {name}`TauCeti.restrictedHaar_eq_finprod_smul`, which rescales the normalized
+restricted Haar product $`\operatorname{restrictedHaar}(B, \mu)` when the local Haar measures are
+rescaled by $`c i \cdot \mu i`:
 
-* unit local scalars preserve the measure (`TauCeti.restrictedHaar_eq_of_eq_one_smul`);
-* rescaling one local factor by `2` rescales the restricted product by `2`
-  (`TauCeti.restrictedHaar_eq_two_smul_of_mulSingle`);
-* rescaling two local factors by `2` and `1 / 2` preserves the restricted product
-  (`TauCeti.restrictedHaar_eq_of_mulSingle_two_mul_mulSingle_inv`).
+* unit local scalars preserve the measure ({forward}`TauCeti.restrictedHaar_eq_of_eq_one_smul`);
+* rescaling one local factor by $`2` rescales the restricted product by $`2`
+  ({forward}`TauCeti.restrictedHaar_eq_two_smul_of_mulSingle`);
+* rescaling two local factors by $`2` and $`1 / 2` preserves the restricted product
+  ({forward}`TauCeti.restrictedHaar_eq_of_mulSingle_two_mul_mulSingle_inv`).
 
-Three instances of the functoriality `TauCeti.map_restrictedProductCongrRight_restrictedHaar`:
+Three instances of the functoriality {name}`TauCeti.map_restrictedProductCongrRight_restrictedHaar`:
 
 * the identity family preserves the restricted Haar product, so every box mass
-  (`TauCeti.map_restrictedProductCongrRight_refl_restrictedHaar`);
-* on one copy of the additive group `ℝ` with Lebesgue measure and reference subgroup `ℝ`,
-  `x ↦ 2x` sends the restricted Haar product to the one of `(x ↦ 2x)_* vol = vol / 2`: the box
-  `[0, 2]` has pushforward mass `1` (`TauCeti.map_addRestrictedProductCongrRight_two_mul_box`);
-* on one copy of `C₄ = ZMod 4` with counting measure and reference subgroup `{0, 2}`, inversion
-  `x ↦ -x` preserves the mass `2` of the box `{0, 2}`
-  (`TauCeti.map_addRestrictedProductCongrRight_neg_box`).
+  ({forward}`TauCeti.map_restrictedProductCongrRight_refl_restrictedHaar`);
+* on one copy of the additive group $`\mathbb{R}` with Lebesgue measure and reference subgroup
+  $`\mathbb{R}`, $`x \mapsto 2x` sends the restricted Haar product to the one of
+  $`(x \mapsto 2x)_* \operatorname{vol} = \operatorname{vol} / 2`: the box $`[0, 2]` has pushforward
+  mass $`1` ({forward}`TauCeti.map_addRestrictedProductCongrRight_two_mul_box`);
+* on one copy of {forward_lean}`C₄ = ZMod 4` with counting measure and reference subgroup
+  $`\{0, 2\}`, inversion $`x \mapsto -x` preserves the mass $`2` of the box $`\{0, 2\}`
+  ({forward}`TauCeti.map_addRestrictedProductCongrRight_neg_box`).
 -/
 
 public section
@@ -62,14 +66,14 @@ theorem restrictedHaar_eq_of_eq_one_smul (hμ' : ∀ i, μ' i = (1 : ℝ≥0) �
     restrictedHaar B μ' hμ'B = restrictedHaar B μ hμB := by
   rw [restrictedHaar_eq_finprod_smul B μ hμB μ' hμ'B 1 hμ', Pi.one_def, finprod_one, one_smul]
 
-/-- Rescaling the local Haar measure at one index by `2` rescales the restricted Haar product
-by `2`. -/
+/-- Rescaling the local Haar measure at one index by $`2` rescales the restricted Haar product
+by $`2`. -/
 theorem restrictedHaar_eq_two_smul_of_mulSingle (j : ι)
     (hμ' : ∀ i, μ' i = (Pi.mulSingle j 2 : ι → ℝ≥0) i • μ i) :
     restrictedHaar B μ' hμ'B = (2 : ℝ≥0) • restrictedHaar B μ hμB := by
   rw [restrictedHaar_eq_finprod_smul B μ hμB μ' hμ'B _ hμ', finprod_mulSingle]
 
-/-- Rescaling the local Haar measures at two indices by `2` and `1 / 2` preserves the restricted
+/-- Rescaling the local Haar measures at two indices by $`2` and $`1 / 2` preserves the restricted
 Haar product. -/
 theorem restrictedHaar_eq_of_mulSingle_two_mul_mulSingle_inv (j k : ι)
     (hμ' : ∀ i, μ' i = ((Pi.mulSingle j 2 : ι → ℝ≥0) i * (Pi.mulSingle k 2⁻¹ : ι → ℝ≥0) i) • μ i) :
@@ -104,12 +108,12 @@ end Refl
 
 section Real
 
-/-- The reference subgroup `ℝ` of `ℝ` is open. -/
+/-- The reference subgroup $`\mathbb{R}` of $`\mathbb{R}` is open. -/
 local instance : Fact (∀ _ : Unit, IsOpen ((⊤ : AddSubgroup ℝ) : Set ℝ)) :=
   ⟨fun _ ↦ isOpen_univ⟩
 
-/-- On one copy of `ℝ` with Lebesgue measure, `x ↦ 2x` sends the restricted Haar product to one
-under which the box `[0, 2]` has mass `1`. -/
+/-- On one copy of $`\mathbb{R}` with Lebesgue measure, $`x \mapsto 2x` sends the restricted Haar
+product to one under which the box $`[0, 2]` has mass $`1`. -/
 theorem map_addRestrictedProductCongrRight_two_mul_box :
     (restrictedAddHaar (fun _ : Unit ↦ (⊤ : AddSubgroup ℝ)) (fun _ ↦ volume)
         (by simp [Filter.cofinite_eq_bot])).map
@@ -133,13 +137,14 @@ end Real
 
 section CyclicFour
 
-/-- The reference subgroup `{0, 2}` of `ZMod 4` is open. -/
+/-- The reference subgroup $`\{0, 2\}` of {lean}`ZMod 4` is open. -/
 local instance : Fact (∀ _ : Unit, IsOpen
     ((AddSubgroup.zmultiples (2 : ZMod 4) : AddSubgroup (ZMod 4)) : Set (ZMod 4))) :=
   ⟨fun _ ↦ isOpen_discrete _⟩
 
-/-- On one copy of `C₄ = ZMod 4` with counting measure and reference subgroup `{0, 2}`, inversion
-sends the restricted Haar product to one under which the box `{0, 2}` still has mass `2`. -/
+/-- On one copy of {forward_lean}`C₄ = ZMod 4` with counting measure and reference subgroup
+$`\{0, 2\}`, inversion sends the restricted Haar product to one under which the box $`\{0, 2\}`
+still has mass $`2`. -/
 theorem map_addRestrictedProductCongrRight_neg_box :
     (restrictedAddHaar (fun _ : Unit ↦ AddSubgroup.zmultiples (2 : ZMod 4)) (fun _ ↦ count)
         (by simp [Filter.cofinite_eq_bot])).map

@@ -7,13 +7,16 @@ module
 
 import TauCeti.NumberTheory.CuspTruncationSet
 
+set_option doc.verso true
+
 /-!
 # Checks for the cusp counting function
 
-For `(a,b) = (2,3)`: `ℓ(2,3,12) = 1`, from `(i,j) = (3,2)` alone, and `ℓ(2,3,6) = 0`, since
-the only representations `6 = 2·3 + 3·0 = 2·0 + 3·2` each have a zero coefficient. The set
-`S(2,3,1) = {1,…,10} ∪ {12}` has `11` elements and its coprime part `T(2,3,1) = {1,5,7}` has `3`.
-For `(a,b) = (2,5)`, `T(2,5,0) = {1,3}` has `2` elements.
+For $`(a,b) = (2,3)`: $`\mathcal{l}(2,3,12) = 1`, from $`(i,j) = (3,2)` alone, and
+$`\mathcal{l}(2,3,6) = 0`, since the only representations
+$`6 = 2\cdot3 + 3\cdot0 = 2\cdot0 + 3\cdot2` each have a zero coefficient. The set
+$`S(2,3,1) = \{1,\ldots,10\} \cup \{12\}` has $`11` elements and its coprime part
+$`T(2,3,1) = \{1,5,7\}` has $`3`. For $`(a,b) = (2,5)`, $`T(2,5,0) = \{1,3\}` has $`2` elements.
 -/
 
 open TauCeti

@@ -9,11 +9,13 @@ import Mathlib.Data.ZMod.Basic
 import TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow
 import TauCeti.RepresentationTheory.Symmetric.Specht.StandardBasis
 
+set_option doc.verso true
+
 /-!
 # The standard Specht basis over commutative rings
 
 The ambient recovery map reconstructs Specht vectors over any commutative ring. For the shape
-`(2, 1)` the same standard tableaux index bases over `ℤ` and in characteristic two.
+$`(2, 1)` the same standard tableaux index bases over $`\mathbb{Z}` and in characteristic two.
 -/
 
 open scoped BigOperators

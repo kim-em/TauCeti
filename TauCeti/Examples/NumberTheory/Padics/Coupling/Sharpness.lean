@@ -7,12 +7,14 @@ module
 
 import TauCeti.NumberTheory.Padics.Coupling.Sharpness
 
+set_option doc.verso true
+
 /-!
 # The selected coupling coefficient with a nonunit factorial
 
 At residue characteristic three, use one derivative at the first source and three at the
-second. The source multidegree is `(3, 9)`, the partner multidegree is `(1, 3)`, and the
-factorial is `6`. The distinguished scale is `-1`. The factorial has norm strictly less than one.
+second. The source multidegree is $`(3, 9)`, the partner multidegree is $`(1, 3)`, and the
+factorial is $`6`. The distinguished scale is $`-1`. The factorial has norm strictly less than one.
 The preceding residue calculation uses multiplicities one and two and allows an arbitrary
 integral factor.
 -/

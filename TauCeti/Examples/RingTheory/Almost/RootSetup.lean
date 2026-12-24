@@ -8,25 +8,29 @@ module
 import TauCeti.RingTheory.Almost.RootSetup
 import TauCeti.RingTheory.Perfect.FrobeniusRootIdeal
 
+set_option doc.verso true
+
 /-!
 # Examples of root setups
 
-These examples test the root setup of a compatible sequence of `p`-power roots:
+These examples test the root setup of a compatible sequence of $`p`-power roots:
 
-* the constant sequence `1` gives the classical setup, and so does every sequence starting with a
-  unit, while the constant sequence `0` gives the zero setup;
-* a sequence with `ϖ 0 = 0` but `ϖ 1 ≠ 0` has a nonzero ideal, so `ϖ 0 = 0` alone does not force
-  the zero setup; its `m~` is flat although no root is a nonzerodivisor;
-* if `ϖ 0` does not divide `ϖ 1`, then `V ⧸ (ϖ 0)` is not almost zero, while `V ⧸ m` is;
-* in a perfect ring of characteristic `p`, the root setup of the `p`-power roots of `f` has as
-  ideal the radical of `(f)`.
+* the constant sequence $`1` gives the classical setup, and so does every sequence starting with a
+  unit, while the constant sequence $`0` gives the zero setup;
+* a sequence with $`\varpi 0 = 0` but $`\varpi 1 \ne 0` has a nonzero ideal, so $`\varpi 0 = 0`
+  alone does not force the zero setup; its $`\tilde{m}` is flat although no root is a
+  nonzerodivisor;
+* if $`\varpi 0` does not divide $`\varpi 1`, then $`V / (\varpi 0)` is not almost zero, while
+  $`V / m` is;
+* in a perfect ring of characteristic $`p`, the root setup of the $`p`-power roots of $`f` has as
+  ideal the radical of $`(f)`.
 -/
 
 open TauCeti TauCeti.Almost TauCeti.Almost.BasicSetup
 
 variable {V : Type*} [CommRing V] {p : ℕ} (hp : 2 ≤ p)
 
-/-! ### Degenerate sequences -/
+/-! ## Degenerate sequences -/
 
 -- The constant sequence `1` gives the classical setup.
 example : ofCompatibleRoots hp (ϖ := fun _ ↦ (1 : V)) (fun _ ↦ one_pow p) = classical V :=

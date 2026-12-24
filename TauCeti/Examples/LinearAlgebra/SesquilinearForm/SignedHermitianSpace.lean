@@ -14,43 +14,51 @@ import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Split.Coordin
 import Mathlib.Algebra.Star.Rat
 import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: signed hermitian spaces
 
-These examples exercise `TauCeti.SignedHermitianSpace` over `starRingEnd`:
+These examples exercise {name}`TauCeti.SignedHermitianSpace` over {name}`starRingEnd`:
 
 * the zero rational space carries a signed hermitian structure of either sign;
-* on the complex line, `conj x * y` is hermitian with value `1` at `(i, i)`, and `conj x * i * y`
-  is skew-hermitian;
+* on the complex line, $`\operatorname{conj}(x) \cdot y` is hermitian with value $`1` at $`(i, i)`,
+  and $`\operatorname{conj}(x) \cdot i \cdot y` is skew-hermitian;
 * no one-dimensional rational space is skew-hermitian, since its form would vanish;
-* on the complex hermitian line the adjoint of multiplication by `i` is multiplication by `-i`,
+* on the complex hermitian line the adjoint of multiplication by $`i` is multiplication by $`-i`,
   so the adjoint is conjugate-linear rather than linear.
 
-They also exercise the comparison with the linear-first convention `h(x, y) = k(y, x)` of
-`TauCeti.SignedHermitianSpace.flipEquiv`:
+They also exercise the comparison with the linear-first convention $`h(x, y) = k(y, x)` of
+{name}`TauCeti.SignedHermitianSpace.flipEquiv`:
 
-* on the complex hermitian line `k(x, y) = conj x * y` the linear-first form takes the value `i`
-  at `(i, 1)` and `-i` at `(1, i)`, whereas `k` itself takes the value `-i` at `(i, 1)`;
+* on the complex hermitian line $`k(x, y) = \operatorname{conj}(x) \cdot y` the linear-first form
+  takes the value $`i` at $`(i, 1)` and $`-i` at $`(1, i)`, whereas $`k` itself takes the value
+  $`-i` at $`(i, 1)`;
 * the zero form on the zero rational space is a nondegenerate linear-first hermitian form, and
   the comparison carries it to a signed hermitian space with zero form;
 * for the linear-first form of the complex hermitian line, the adjoint of multiplication by
-  `2 + i` is multiplication by `2 - i`, neither the identity nor the inverse `(2 - i) / 5`;
-* on the split hermitian line `k(x, y) = swap x * y` over `ℚ × ℚ`, the vectors `v = (1, 0)` and
-  `w = (0, 1)` have `k(v, w) = (0, 1)` and `h(v, w) = (1, 0)`;
-* on a split space over `F × F` in dual coordinates `(x, ℓ)`, the linear-first form is
-  `h((x, ℓ), (y, m)) = (m x, ℓ y)`, and its isometry group is the general linear group of the
-  first idempotent summand.
+  $`2 + i` is multiplication by $`2 - i`, neither the identity nor the inverse $`(2 - i) / 5`;
+* on the split hermitian line $`k(x, y) = \operatorname{swap}(x) \cdot y` over
+  $`\mathbb{Q} \times \mathbb{Q}`, the vectors $`v = (1, 0)` and $`w = (0, 1)` have
+  $`k(v, w) = (0, 1)` and $`h(v, w) = (1, 0)`;
+* on a split space over $`F \times F` in dual coordinates $`(x, \mathcal{l})`, the linear-first form
+  is $`h((x, \mathcal{l}), (y, m)) = (m x, \mathcal{l} y)`, and its isometry group is the general
+  linear group of the first idempotent summand.
 
-Finally they exercise trace forms of skew-hermitian spaces over the split algebras `𝔽₂ × 𝔽₂` and
-`𝔽₃ × 𝔽₃`, with the involution `(a, b) ↦ (b, a)` (`RingEquiv.prodComm`):
+Finally they exercise trace forms of skew-hermitian spaces over the split algebras
+$`\mathbb{F}_2 \times \mathbb{F}_2` and $`\mathbb{F}_3 \times \mathbb{F}_3`, with the involution
+$`(a, b) \mapsto (b, a)` ({name}`RingEquiv.prodComm`):
 
-* over `E = 𝔽₂ × 𝔽₂`, the form `w(x, y) = σ x * y` on `W = E` is skew-hermitian, as `-1 = 1`; for
-  `x = (a, b)` and `y = (c, d)` its trace form is `Tr w(x, y) = b c + a d`, the hyperbolic plane
-  over `𝔽₂`, with `Tr w(x, x) = 2 a b = 0`: alternating and nondegenerate;
-* the nondegenerate skew-hermitian forms of rank one, `⟨c⟩` with `σ c = -c` and `c` a unit, are
-  `⟨(1, 1)⟩` over `𝔽₂ × 𝔽₂` and `⟨(1, 2)⟩`, `⟨(2, 1)⟩` over `𝔽₃ × 𝔽₃`; their trace forms are
-  alternating and nondegenerate, as `TauCeti.SignedHermitianSpace.isAlt_traceForm_trace_split`
-  and `TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace_split` show for every
+* over $`E = \mathbb{F}_2 \times \mathbb{F}_2`, the form $`w(x, y) = \sigma(x) \cdot y` on $`W = E`
+  is skew-hermitian, as $`-1 = 1`; for $`x = (a, b)` and $`y = (c, d)` its trace form is
+  $`\operatorname{Tr} w(x, y) = b c + a d`, the hyperbolic plane over $`\mathbb{F}_2`, with
+  $`\operatorname{Tr} w(x, x) = 2 a b = 0`: alternating and nondegenerate;
+* the nondegenerate skew-hermitian forms of rank one, $`\langle c\rangle` with $`\sigma c = -c` and
+  $`c` a unit, are $`\langle(1, 1)\rangle` over $`\mathbb{F}_2 \times \mathbb{F}_2` and
+  $`\langle(1, 2)\rangle`, $`\langle(2, 1)\rangle` over $`\mathbb{F}_3 \times \mathbb{F}_3`; their
+  trace forms are alternating and nondegenerate, as
+  {name}`TauCeti.SignedHermitianSpace.isAlt_traceForm_trace_split` and
+  {name}`TauCeti.SignedHermitianSpace.nondegenerate_traceForm_trace_split` show for every
   skew-hermitian space over a split algebra.
 -/
 
@@ -89,7 +97,7 @@ example :
   rw [map_smulₛₗ, signedHermitianAdjoint_id, starRingEnd_apply, Complex.star_def,
     Complex.conj_I]
 
-/-! ### The linear-first convention -/
+/-! ## The linear-first convention -/
 
 -- On the complex hermitian line the linear-first form takes the value `i` at `(i, 1)`.
 example : (flipEquiv ℂ ℂ (starRingEnd ℂ) 1 (line (ε := 1) (1 : ℂ) (by simp) (one_mem _)) :
@@ -157,27 +165,29 @@ public section
 
 namespace TauCeti.Examples.SplitTraceForm
 
-/-- The involution `(a, b) ↦ (b, a)` is its own inverse. -/
+/-- The involution $`(a, b) \mapsto (b, a)` is its own inverse. -/
 local instance instRingHomInvPairProdComm (F : Type*) [CommRing F] :
     RingHomInvPair ((RingEquiv.prodComm : F × F ≃+* F × F) : F × F →+* F × F)
       ((RingEquiv.prodComm : F × F ≃+* F × F) : F × F →+* F × F) :=
   RingHomInvPair.of_forall_eq_swap fun _ ↦ rfl
 
-/-- The skew-hermitian line `⟨c⟩` over `F × F`, with form `w(x, y) = σ (x 0) * c * y 0`, for `c`
-with `σ c = c.swap = -c` and `c` a unit. -/
+/-- The skew-hermitian line $`\langle c\rangle` over $`F \times F`, with form
+$`w(x, y) = \sigma(x(0)) \cdot c \cdot y(0)`, for {lean}`c` with $`\sigma(c)`, that is
+{lean}`c.swap`, equal to {lean}`-c` and {lean}`c` a unit. -/
 noncomputable abbrev skewLine {F : Type*} [CommRing F] (c : F × F) (hc : c.swap = -c)
     (hu : IsUnit c) : SignedHermitianSpace (F × F) (Fin 1 → F × F)
       ((RingEquiv.prodComm : F × F ≃+* F × F) : F × F →+* F × F) (-1) :=
   diagonal _ (-1) ![c] (fun i ↦ by fin_cases i; simpa using hc)
     (fun i ↦ by fin_cases i; exact hu.mem_nonZeroDivisors)
 
-/-- Over `𝔽₂ × 𝔽₂`, the form `w(x, y) = σ x * y` is skew-hermitian: `σ 1 = 1 = -1`. -/
+/-- Over $`\mathbb{F}_2 \times \mathbb{F}_2`, the form $`w(x, y) = \sigma(x) \cdot y` is
+skew-hermitian: $`\sigma 1 = 1 = -1`. -/
 noncomputable abbrev twoLine : SignedHermitianSpace (ZMod 2 × ZMod 2) (Fin 1 → ZMod 2 × ZMod 2)
     ((RingEquiv.prodComm : ZMod 2 × ZMod 2 ≃+* _) : ZMod 2 × ZMod 2 →+* ZMod 2 × ZMod 2) (-1) :=
   skewLine 1 (by decide) isUnit_one
 
-/-- The trace form of `w(x, y) = σ x * y` over `𝔽₂ × 𝔽₂` is `b c + a d` for `x = (a, b)` and
-`y = (c, d)`: the hyperbolic plane over `𝔽₂`. -/
+/-- The trace form of $`w(x, y) = \sigma(x) \cdot y` over $`\mathbb{F}_2 \times \mathbb{F}_2` is
+$`b c + a d` for $`x = (a, b)` and $`y = (c, d)`: the hyperbolic plane over $`\mathbb{F}_2`. -/
 theorem traceForm_twoLine (x y : Fin 1 → ZMod 2 × ZMod 2) :
     twoLine.traceForm (Algebra.trace (ZMod 2) (ZMod 2 × ZMod 2))
         (RingHom.map_algebraMap_of_forall_eq_swap fun _ ↦ rfl) x y =
@@ -207,7 +217,7 @@ example (c : ZMod 3 × ZMod 3) : c.swap = -c ∧ IsUnit c ↔ c = (1, 2) ∨ c =
   revert c
   decide
 
-/-- The skew-hermitian line `⟨(1, 2)⟩` over `𝔽₃ × 𝔽₃`. -/
+/-- The skew-hermitian line $`\langle(1, 2)\rangle` over $`\mathbb{F}_3 \times \mathbb{F}_3`. -/
 noncomputable abbrev threeLine : SignedHermitianSpace (ZMod 3 × ZMod 3) (Fin 1 → ZMod 3 × ZMod 3)
     ((RingEquiv.prodComm : ZMod 3 × ZMod 3 ≃+* _) : ZMod 3 × ZMod 3 →+* ZMod 3 × ZMod 3) (-1) :=
   skewLine (1, 2) (by decide) (isUnit_iff_exists_inv.2 ⟨(1, 2), by decide⟩)

@@ -10,15 +10,17 @@ public import TauCeti.NumberTheory.BinaryQuartic.Dehomogenize
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+
 /-!
 # Checks for quartic discriminants and nonsingular quartics over finite fields
 
-* `x⁴ - y⁴` dehomogenizes to `X⁴ - 1`, and `Δ(x⁴ - y⁴) = -256` is the polynomial discriminant
-  of `X⁴ - 1`.
-* For `x³ y - x y³`, which vanishes at `[1 : 0]`, `Δ = 4` is `1²` times the discriminant `4` of
-  the cubic `X³ - X`.
-* Over `𝔽₂`, `𝔽₃` and `𝔽₅` there are `12`, `144` and `2400` binary quartic forms with nonzero
-  discriminant.
+* $`x^4 - y^4` dehomogenizes to $`X^4 - 1`, and $`\Delta(x^4 - y^4) = -256` is the polynomial
+  discriminant of $`X^4 - 1`.
+* For $`x^3 y - x y^3`, which vanishes at $`[1 : 0]`, $`\Delta = 4` is $`1^2` times the discriminant
+  $`4` of the cubic $`X^3 - X`.
+* Over $`\mathbb{F}_2`, $`\mathbb{F}_3` and $`\mathbb{F}_5` there are $`12`, $`144` and $`2400`
+  binary quartic forms with nonzero discriminant.
 -/
 
 public section

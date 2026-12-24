@@ -12,38 +12,47 @@ import TauCeti.Algebra.Lie.SpecialLinear.Killing
 import TauCeti.Algebra.Lie.Symplectic.Killing
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
 
+set_option doc.verso true
+
 /-!
-# `Sp(2, ℝ)`, `O(2)` and `GL(1, ℂ)` in rank one, and the Killing forms of `𝔰𝔭(2)` and `𝔰𝔭(4)`
+# $`\operatorname{Sp}(2, \mathbb{R})`, $`O(2)` and $`\operatorname{GL}(1, \mathbb{C})` in rank one,
+and the Killing forms of $`\mathfrak{sp}(2)` and $`\mathfrak{sp}(4)`
 
-Inside the real `2 × 2` matrices, indexed by `Fin 1 ⊕ Fin 1` with `J = [[0, -1], [1, 0]]`, three
-conditions are in play: being symplectic, `Aᵀ J A = J`; being orthogonal, `A Aᵀ = 1`; and
-commuting with `J`, that is, being the realification of a complex `1 × 1` matrix. Any two of them
-imply the third (`Matrix.symplecticGroup_inf_orthogonalGroup`,
-`Matrix.symplecticGroup_inf_centralizer_J`, `Matrix.orthogonalGroup_inf_centralizer_J`), and in rank
-one each pairwise intersection is `SO(2)`, the realification of `U(1)`. This file checks that no
-single condition suffices:
+Inside the real $`2 \times 2` matrices, indexed by {lean}`Fin 1 ⊕ Fin 1` with
+$`J = [[0, -1], [1, 0]]`, three conditions are in play: being symplectic, $`A^T J A = J`; being
+orthogonal, $`A A^T = 1`; and commuting with $`J`, that is, being the realification of a complex
+$`1 \times 1` matrix. Any two of them imply the third
+({name}`Matrix.symplecticGroup_inf_orthogonalGroup`,
+{name}`Matrix.symplecticGroup_inf_centralizer_J`, {name}`Matrix.orthogonalGroup_inf_centralizer_J`),
+and in rank one each pairwise intersection is $`\operatorname{SO}(2)`, the realification of $`U(1)`.
+This file checks that no single condition suffices:
 
-* `diag(1, -1)` is orthogonal, but has determinant `-1`, so is not symplectic, and does not
-  commute with `J`;
-* `diag(2, 1/2)` has determinant `1`, so is symplectic since `Sp(2, ℝ) = SL(2, ℝ)`
-  (`Matrix.mem_symplecticGroup_iff_det_eq_one`), but is neither orthogonal nor commuting with `J`;
-* the realification `2 • 1` of the complex scalar `2` commutes with `J`, but has determinant `4`,
-  so is not symplectic, and is not orthogonal.
+* $`\operatorname{diag}(1, -1)` is orthogonal, but has determinant $`-1`, so is not symplectic, and
+  does not commute with $`J`;
+* $`\operatorname{diag}(2, 1/2)` has determinant $`1`, so is symplectic since
+  $`\operatorname{Sp}(2, \mathbb{R}) = \operatorname{SL}(2, \mathbb{R})`
+  ({name}`Matrix.mem_symplecticGroup_iff_det_eq_one`), but is neither orthogonal nor commuting with
+  $`J`;
+* the realification $`2 \cdot 1` of the complex scalar $`2` commutes with $`J`, but has determinant
+  $`4`, so is not symplectic, and is not orthogonal.
 
-The realification of `e^(iθ)` is the rotation `[[cos θ, -sin θ], [sin θ, cos θ]]`, an element of
-`SO(2)`.
+The realification of $`e^{i\theta}` is the rotation
+$`[[\cos \theta, -\sin \theta], [\sin \theta, \cos \theta]]`, an element of $`\operatorname{SO}(2)`.
 
-On the Lie algebra side, `𝔰𝔭(2, ℝ) = 𝔰𝔩(2, ℝ)` (`LieAlgebra.Symplectic.sp_eq_sl`), and both
-Killing forms are `4 trace (X Y)`, the classical Killing form of `𝔰𝔩(2)`. For `𝔰𝔭(4, ℝ) ⊆ 𝔰𝔩(4, ℝ)`
-the Killing form of `𝔰𝔭(4)` is `6 trace (X Y)`, whereas the Killing form `8 trace (X Y)` of
-`𝔰𝔩(4)` restricts to a different form on `𝔰𝔭(4)`: the Killing form of a Lie subalgebra need not be
-the restriction of the ambient Killing form.
+On the Lie algebra side, $`\mathfrak{sp}(2, \mathbb{R}) = \mathfrak{sl}(2, \mathbb{R})`
+({name}`LieAlgebra.Symplectic.sp_eq_sl`), and both Killing forms are $`4 \operatorname{trace}(X Y)`,
+the classical Killing form of $`\mathfrak{sl}(2)`. For
+$`\mathfrak{sp}(4, \mathbb{R}) \subseteq \mathfrak{sl}(4, \mathbb{R})` the Killing form of
+$`\mathfrak{sp}(4)` is $`6 \operatorname{trace}(X Y)`, whereas the Killing form
+$`8 \operatorname{trace}(X Y)` of $`\mathfrak{sl}(4)` restricts to a different form on
+$`\mathfrak{sp}(4)`: the Killing form of a Lie subalgebra need not be the restriction of the ambient
+Killing form.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Graduate Texts in
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Graduate Texts in
   Mathematics 9, Springer, 1972, §1.2 and §5.1.
 -/
 
@@ -55,7 +64,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti.Examples.SymplecticRankOne
 
-/-- **`diag(1, -1)` is orthogonal, but neither symplectic nor commuting with `J`.** -/
+/-- *$`\operatorname{diag}(1, -1)` is orthogonal, but neither symplectic nor commuting with
+{name}`J`.* -/
 theorem mem_orthogonalGroup_and_notMem_symplecticGroup_and_not_commute_J :
     (fromBlocks !![1] 0 0 !![-1] : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) ∈
         orthogonalGroup (Fin 1 ⊕ Fin 1) ℝ ∧
@@ -72,7 +82,8 @@ theorem mem_orthogonalGroup_and_notMem_symplecticGroup_and_not_commute_J :
   · have h₀₁ := congr_fun₂ h.eq (Sum.inl 0) (Sum.inr 0)
     norm_num [J, fromBlocks_multiply] at h₀₁
 
-/-- **`diag(2, 1/2)` is symplectic, but neither orthogonal nor commuting with `J`.** -/
+/-- *$`\operatorname{diag}(2, 1/2)` is symplectic, but neither orthogonal nor commuting with
+{name}`J`.* -/
 theorem mem_symplecticGroup_and_notMem_orthogonalGroup_and_not_commute_J :
     (fromBlocks !![2] 0 0 !![1 / 2] : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) ∈
         symplecticGroup (Fin 1) ℝ ∧
@@ -89,12 +100,12 @@ theorem mem_symplecticGroup_and_notMem_orthogonalGroup_and_not_commute_J :
   · have h₀₁ := congr_fun₂ h.eq (Sum.inl 0) (Sum.inr 0)
     norm_num [J, fromBlocks_multiply] at h₀₁
 
-/-- The realification of the complex scalar `2` is `2 • 1`. -/
+/-- The realification of the complex scalar $`2` is $`2 \cdot 1`. -/
 theorem realify_two : (2 : Matrix (Fin 1) (Fin 1) ℂ).realify = 2 := by
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;> simp [Matrix.ofNat_apply]
 
-/-- **The realification `2 • 1` of the complex scalar `2` commutes with `J`, but is neither
-symplectic nor orthogonal.** -/
+/-- *The realification $`2 \cdot 1` of the complex scalar $`2` commutes with {name}`J`, but is
+neither symplectic nor orthogonal.* -/
 theorem commute_J_and_notMem_symplecticGroup_and_notMem_orthogonalGroup :
     Commute (J (Fin 1) ℝ) (2 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) ∧
       (2 : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) ∉ symplecticGroup (Fin 1) ℝ ∧
@@ -106,7 +117,8 @@ theorem commute_J_and_notMem_symplecticGroup_and_notMem_orthogonalGroup :
       ← diagonal_one, diagonal_eq_diagonal_iff] at h
     norm_num at h
 
-/-- **Each pairwise intersection of `Sp(2, ℝ)`, `O(2)` and `GL(1, ℂ)` is `SO(2)`.** -/
+/-- *Each pairwise intersection of $`\operatorname{Sp}(2, \mathbb{R})`, $`O(2)` and
+$`\operatorname{GL}(1, \mathbb{C})` is $`\operatorname{SO}(2)`.* -/
 theorem inf_eq_specialOrthogonalGroup :
     symplecticGroup (Fin 1) ℝ ⊓ orthogonalGroup (Fin 1 ⊕ Fin 1) ℝ =
         specialOrthogonalGroup (Fin 1 ⊕ Fin 1) ℝ ∧
@@ -118,7 +130,8 @@ theorem inf_eq_specialOrthogonalGroup :
     orthogonalGroup_inf_centralizer_J, map_realifyAlgHom_unitaryGroup_eq_specialOrthogonalGroup,
     and_self]
 
-/-- **The realification of `e^(iθ)` is the rotation by `θ`**, `[[cos θ, -sin θ], [sin θ, cos θ]]`.
+/-- *The realification of $`e^{i\theta}` is the rotation by {lean}`θ`*,
+$`[[\cos \theta, -\sin \theta], [\sin \theta, \cos \theta]]`.
 -/
 theorem realify_exp_mul_I_smul_one (θ : ℝ) :
     (Complex.exp (θ * Complex.I) • (1 : Matrix (Fin 1) (Fin 1) ℂ)).realify =
@@ -127,7 +140,7 @@ theorem realify_exp_mul_I_smul_one (θ : ℝ) :
   ext (i | i) (j | j) <;> fin_cases i <;> fin_cases j <;>
     simp [J, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
 
-/-- The rotation by `θ` lies in `SO(2)`. -/
+/-- The rotation by {lean}`θ` lies in $`\operatorname{SO}(2)`. -/
 theorem rotation_mem_specialOrthogonalGroup (θ : ℝ) :
     (fromBlocks !![Real.cos θ] !![-Real.sin θ] !![Real.sin θ] !![Real.cos θ] :
         Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) ∈
@@ -137,8 +150,9 @@ theorem rotation_mem_specialOrthogonalGroup (θ : ℝ) :
   rw [mem_unitaryGroup_iff]
   simp [smul_smul, Complex.conj_mul']
 
-/-- **The Killing form of `𝔰𝔭(2, ℝ)` is `4 trace (X Y)`**, the classical Killing form of
-`𝔰𝔩(2, ℝ)`, which restricts to it along `𝔰𝔭(2, ℝ) = 𝔰𝔩(2, ℝ)`. -/
+/-- *The Killing form of $`\mathfrak{sp}(2, \mathbb{R})` is $`4 \operatorname{trace}(X Y)`*, the
+classical Killing form of $`\mathfrak{sl}(2, \mathbb{R})`, which restricts to it along
+$`\mathfrak{sp}(2, \mathbb{R}) = \mathfrak{sl}(2, \mathbb{R})`. -/
 theorem killingForm_sp_fin_one_apply (X Y : sp (Fin 1) ℝ) :
     killingForm ℝ (sp (Fin 1) ℝ) X Y =
         4 * ((X : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) * Y).trace ∧
@@ -150,8 +164,9 @@ theorem killingForm_sp_fin_one_apply (X Y : sp (Fin 1) ℝ) :
     norm_num
   · exact LinearMap.congr_fun₂ (killingForm_sl_compl₁₂_inclusion_eq_iff.mpr (by simp)) X Y
 
-/-- **The Killing form of `𝔰𝔭(4, ℝ)` is `6 trace (X Y)`, whereas the Killing form of `𝔰𝔩(4, ℝ)`
-restricts to `8 trace (X Y)` on `𝔰𝔭(4, ℝ)`.** -/
+/-- *The Killing form of $`\mathfrak{sp}(4, \mathbb{R})` is $`6 \operatorname{trace}(X Y)`, whereas
+the Killing form of $`\mathfrak{sl}(4, \mathbb{R})` restricts to $`8 \operatorname{trace}(X Y)` on
+$`\mathfrak{sp}(4, \mathbb{R})`.* -/
 theorem killingForm_sp_fin_two_apply (X Y : sp (Fin 2) ℝ) :
     killingForm ℝ (sp (Fin 2) ℝ) X Y =
         6 * ((X : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ) * Y).trace ∧
@@ -164,7 +179,8 @@ theorem killingForm_sp_fin_two_apply (X Y : sp (Fin 2) ℝ) :
   · rw [killingForm_sl_inclusion_apply]
     norm_num
 
-/-- **The Killing form of `𝔰𝔭(4, ℝ)` is not the restriction of the Killing form of `𝔰𝔩(4, ℝ)`.** -/
+/-- *The Killing form of $`\mathfrak{sp}(4, \mathbb{R})` is not the restriction of the Killing form
+of $`\mathfrak{sl}(4, \mathbb{R})`.* -/
 theorem killingForm_sl_compl₁₂_inclusion_ne_killingForm_sp_fin_two :
     (killingForm ℝ (sl (Fin 2 ⊕ Fin 2) ℝ)).compl₁₂
         (LieSubalgebra.inclusion (sp_le_sl (l := Fin 2))).toLinearMap

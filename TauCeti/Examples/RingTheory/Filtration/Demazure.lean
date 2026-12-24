@@ -7,15 +7,17 @@ module
 
 import TauCeti.RingTheory.Filtration.Demazure
 
+set_option doc.verso true
+
 /-!
 # Checks for Demazure filtrations below the exact type
 
-Over a discrete valuation ring `A` with maximal ideal `𝔪` and residue field `k`, take the type
-`μ = (2, 1, 0)`. The module `k³`, of the lower type `(1, 1, 1)`, carries Demazure filtrations of
-type `μ`: the tower first chooses a rank-two quotient of `k³`, which `k³` itself is not. The
-module `A ⧸ 𝔪 ³`, of type `(3)`, has the same length but does not: its type is not dominated by
-`μ`, and already its first quotient `A ⧸ 𝔪` is too small for the two-dimensional first graded
-piece.
+Over a discrete valuation ring $`A` with maximal ideal $`\mathfrak{m}` and residue field $`k`, take
+the type $`\mu = (2, 1, 0)`. The module $`k^3`, of the lower type $`(1, 1, 1)`, carries Demazure
+filtrations of type $`\mu`: the tower first chooses a rank-two quotient of $`k^3`, which $`k^3`
+itself is not. The module $`A / \mathfrak{m}^3`, of type $`(3)`, has the same length but does not:
+its type is not dominated by $`\mu`, and already its first quotient $`A / \mathfrak{m}` is too small
+for the two-dimensional first graded piece.
 -/
 
 open IsLocalRing

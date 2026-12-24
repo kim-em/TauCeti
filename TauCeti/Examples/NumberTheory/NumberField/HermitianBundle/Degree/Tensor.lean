@@ -7,13 +7,16 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Tensor
 
+set_option doc.verso true
+
 /-!
 # Checks for the degree of a tensor product of hermitian lines
 
-Over `ℚ`, the trivial lines with generator norms `e^(−a)` and `e^(−b)` have degrees `a` and `b`,
-and their tensor product has degree `a + b` (`TauCeti.HermitianMetric.sectionDegree_tmul`): the
-line `Ō_ℚ` rescaled by `e^(−a)` has degree `a` computed with `1`, and the tensor product of the
-two rescaled lines has degree `a + b` computed with `1 ⊗ 1`.
+Over $`\mathbb{Q}`, the trivial lines with generator norms $`e^{-a}` and $`e^{-b}` have degrees $`a`
+and $`b`, and their tensor product has degree $`a + b`
+({name}`TauCeti.HermitianMetric.sectionDegree_tmul`): the line $`\bar{O}_{\mathbb{Q}}` rescaled by
+$`e^{-a}` has degree $`a` computed with $`1`, and the tensor product of the two rescaled lines has
+degree $`a + b` computed with $`1 \otimes 1`.
 -/
 
 public section

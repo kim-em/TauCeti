@@ -14,18 +14,21 @@ import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Inertia.Image
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.RingTheory.RootsOfUnity.FourthAndSixth
 
+set_option doc.verso true
+
 /-!
-# Inertia of `G_ℚ` above `2` moves `√-1`
+# Inertia of $`G_{\mathbb{Q}}` above $`2` moves $`\sqrt{-}1`
 
-Let `ι ∈ ℚ^alg` be a square root of `-1` and `Q` a prime ideal of the integral closure `O` of
-`𝓞 ℚ` in `ℚ^alg` above the rational prime `2`. Then the inertia group `I_Q` contains an element
-sending `ι` to `-ι`, so neither `I_Q` nor the decomposition group `D_Q` acts trivially on `ι`.
+Let $`\iota \in \mathbb{Q}^{\mathrm{alg}}` be a square root of $`-1` and $`Q` a prime ideal of the
+integral closure $`O` of $`\mathcal{O} \mathbb{Q}` in $`\mathbb{Q}^{\mathrm{alg}}` above the
+rational prime $`2`. Then the inertia group $`I_Q` contains an element sending $`\iota` to
+$`-\iota`, so neither $`I_Q` nor the decomposition group $`D_Q` acts trivially on $`\iota`.
 
-The field `E = ℚ(ι)` is the cyclotomic field of level `4`, in which `2` ramifies
-(`NumberField.Chebotarev.mem_ramifiedPrimes_of_natCast_mem`). As `E / ℚ` is Galois, the prime
-`Q ∩ 𝓞 E` is ramified, so `I_Q` does not fix `E` pointwise
-(`TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup_iff`), and an element of `I_Q` moving `E`
-moves its generator `ι`.
+The field $`E = \mathbb{Q}(\iota)` is the cyclotomic field of level $`4`, in which $`2` ramifies
+({name}`NumberField.Chebotarev.mem_ramifiedPrimes_of_natCast_mem`). As $`E / \mathbb{Q}` is Galois,
+the prime $`Q \cap \mathcal{O} E` is ramified, so $`I_Q` does not fix $`E` pointwise
+({name}`TauCeti.GaloisRep.inertiaGroup_le_fixingSubgroup_iff`), and an element of $`I_Q` moving $`E`
+moves its generator $`\iota`.
 -/
 
 public section
@@ -42,8 +45,9 @@ local notation "Γ" => AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
 variable {ι : AlgebraicClosure ℚ} {v : HeightOneSpectrum (𝓞 ℚ)}
   {Q : Ideal (integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ))}
 
-/-- **Inertia above `2` moves `√-1`.** If `Q` is a prime of `O` above the rational prime `2`, some
-element of the inertia group `I_Q` sends the square root `ι` of `-1` to `-ι`. -/
+/-- *Inertia above $`2` moves $`\sqrt{-}1`.* If {lean}`Q` is a prime of $`O` above the rational
+prime $`2`, some element of the inertia group $`I_Q` sends the square root {lean}`ι` of $`-1` to
+$`-\iota`. -/
 theorem exists_mem_inertiaGroup_apply_eq_neg (hι : ι ^ 2 = -1) [Q.IsPrime]
     (hQv : Q.under (𝓞 ℚ) = v.asIdeal) (hp : Ideal.absNorm v.asIdeal = 2) :
     ∃ σ ∈ inertiaGroup ℚ Q, DFunLike.coe (F := Γ) σ ι = -ι := by
@@ -85,8 +89,9 @@ theorem exists_mem_inertiaGroup_apply_eq_neg (hι : ι ^ 2 = -1) [Q.IsPrime]
   exact (τ.apply_eq_or_eq_neg_of_sq_eq (R := ℚ) (c := -1)
     (by rw [hι, map_neg, map_one])).resolve_left hτ
 
-/-- **The decomposition group above `2` moves `√-1`.** If `Q` is a prime of `O` above the rational
-prime `2`, the decomposition group `D_Q` does not fix the square root `ι` of `-1`. -/
+/-- *The decomposition group above $`2` moves $`\sqrt{-}1`.* If {lean}`Q` is a prime of $`O` above
+the rational prime $`2`, the decomposition group $`D_Q` does not fix the square root {lean}`ι` of
+$`-1`. -/
 theorem not_forall_mem_decompositionGroup_apply_eq (hι : ι ^ 2 = -1) [Q.IsPrime]
     (hQv : Q.under (𝓞 ℚ) = v.asIdeal) (hp : Ideal.absNorm v.asIdeal = 2) :
     ¬ ∀ σ ∈ decompositionGroup ℚ Q, DFunLike.coe (F := Γ) σ ι = ι := by

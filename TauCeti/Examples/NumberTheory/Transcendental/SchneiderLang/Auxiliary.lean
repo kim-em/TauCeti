@@ -7,6 +7,8 @@ module
 
 import TauCeti.NumberTheory.Transcendental.SchneiderLang.Auxiliary
 
+set_option doc.verso true
+
 /-!
 # Schneider–Lang auxiliary function normalizations
 

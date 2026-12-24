@@ -10,17 +10,23 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.Padic.Basic
 public import TauCeti.NumberTheory.LocalField.Padic
 public import TauCeti.NumberTheory.Padics.RingHoms
 
-/-!
-# Checks: the `p + 1` left cosets of `GL₂(ℤ_p) diag(p, 1) GL₂(ℤ_p)`
+set_option doc.verso true
 
-For `G = GL₂(ℚ_p)` and `U = GL₂(ℤ_p)`, the double coset `U diag(p, 1) U` is the union of `p + 1`
-left cosets `gU`. Here `GL₂(ℤ_p)` is the group of integral points
-`HeckeRing.GLn.integralGL ℤ_[p] ℚ_[p]` (`HeckeRing.GLn.glPadicInt_eq_integralGL`), `diag(p, 1)`
-is the matrix `HeckeRing.GLn.minusculeDiag (TauCeti.padicPrimeUnit p) 2 1`, and the count is the
-case `n = 2`, `j = 1`, `q = p` of the Gaussian binomial count
-`HeckeRing.GLn.degree_minusculeCoset`: the residue field of `ℤ_p` has `p` elements, so
-`[2, 1]_p = p + 1`; in particular the double coset is not a single left coset. The double coset
-`U diag(p, p) U` of the central element `diag(p, p)` is a single left coset.
+/-!
+# Checks: the $`p + 1` left cosets of
+$`\operatorname{GL}_2(\mathbb{Z}_p) \operatorname{diag}(p, 1) \operatorname{GL}_2(\mathbb{Z}_p)`
+
+For $`G = \operatorname{GL}_2(\mathbb{Q}_p)` and $`U = \operatorname{GL}_2(\mathbb{Z}_p)`, the
+double coset $`U \operatorname{diag}(p, 1) U` is the union of $`p + 1` left cosets $`gU`. Here
+$`\operatorname{GL}_2(\mathbb{Z}_p)` is the group of integral points
+{name}`HeckeRing.GLn.integralGL` of $`\mathbb{Z}_p` in $`\mathbb{Q}_p`
+({name}`HeckeRing.GLn.glPadicInt_eq_integralGL`), $`\operatorname{diag}(p, 1)` is the matrix
+{name}`HeckeRing.GLn.minusculeDiag` for the unit {name}`TauCeti.padicPrimeUnit` with $`n = 2`,
+$`j = 1`, and the count is the same case, with $`q = p`, of the Gaussian binomial count
+{name}`HeckeRing.GLn.degree_minusculeCoset`: the residue field of $`\mathbb{Z}_p` has $`p`
+elements, so $`[2, 1]_p = p + 1`; in particular the double coset is not a single left coset.
+The double coset $`U \operatorname{diag}(p, p) U` of the central element
+$`\operatorname{diag}(p, p)` is a single left coset.
 -/
 
 public section
@@ -31,7 +37,7 @@ namespace TauCeti.Examples.PadicCosets
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **`GL₂(ℤ_p) diag(p, 1) GL₂(ℤ_p)` is the union of `p + 1` left cosets.** -/
+/-- *`GL₂(ℤ_p) diag(p, 1) GL₂(ℤ_p)` is the union of `p + 1` left cosets.* -/
 example : (minusculeCoset ℤ_[p] (padicPrimeUnit p) 2 1).degree = p + 1 := by
   rw [degree_minusculeCoset PadicInt.irreducible_p (by simp) (by norm_num),
     PadicInt.card_residueField]

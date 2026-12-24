@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.ModularForms.Newforms.Label.Orbit
 import TauCeti.Examples.NumberTheory.ModularForms.Newforms.Nebentypus
 
-/-!
-# Checks for the labels `N.k.a.x` of newforms
+set_option doc.verso true
 
-The label prefix `11.2.a` names the new part of `S₂(11, 1)`
-(`TauCeti.NewformLabelPrefix.newspace_mk_zero`), which has dimension `1`
-(`TauCeti.Examples.Nebentypus.newDimension_eleven`). So exactly one newform `f` has this prefix
-(`TauCeti.NewformLabelPrefix.finrank_newspace_eq_one_iff`): it is the only newform of level `11`,
-weight `2` and trivial nebentypus. Its Galois conjugates have its prefix, so they are `f`, and its
-Galois orbit is `{f}`. So its first trace coefficient is `[K_f : ℚ] = 1`, and its label is
-`11.2.a.a`.
+/-!
+# Checks for the labels $`N.k.a.x` of newforms
+
+The label prefix $`\mathtt{11.2.a}` names the new part of $`S_2(11, 1)`
+({name}`TauCeti.NewformLabelPrefix.newspace_mk_zero`), which has dimension $`1`
+({name}`TauCeti.Examples.Nebentypus.newDimension_eleven`). So exactly one newform $`f` has this
+prefix ({name}`TauCeti.NewformLabelPrefix.finrank_newspace_eq_one_iff`): it is the only newform of
+level $`11`, weight $`2` and trivial nebentypus. Its Galois conjugates have its prefix, so they are
+$`f`, and its Galois orbit is $`\{f\}`. So its first trace coefficient is $`[K_f : \mathbb{Q}] = 1`,
+and its label is $`\mathtt{11.2.a.a}`.
 -/
 
 public section
@@ -26,13 +28,13 @@ open Module HeckeRing.GL2
 
 namespace TauCeti.Examples.NewformLabelOrbit
 
-/-- The newspace named by the label prefix `11.2.a` is the new part of `S₂(11, 1)`, of
-dimension `1`. -/
+/-- The newspace named by the label prefix $`\mathtt{11.2.a}` is the new part of $`S_2(11, 1)`, of
+dimension $`1`. -/
 theorem finrank_newspace_eleven :
     finrank ℂ ((⟨11, 2, 0⟩ : NewformLabelPrefix).newspace 11 2) = 1 := by
   rw [NewformLabelPrefix.newspace_mk_zero, ← newDimension_def 11, Nebentypus.newDimension_eleven]
 
-/-- **`11.2.a.a`**: the newspace of `11.2.a` has dimension `1`, so it holds exactly one newform
+/-- *`11.2.a.a`*: the newspace of `11.2.a` has dimension `1`, so it holds exactly one newform
 `f`, the only newform of level `11`, weight `2` and trivial nebentypus. Its Galois conjugates have
 its prefix, so `f` is a fixed point and its Galois orbit is `{f}`. So its first trace coefficient
 is `[K_f : ℚ] = 1`, and its label is `11.2.a.a`. -/

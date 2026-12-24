@@ -11,12 +11,15 @@ import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.PowerSeries.Inverse
 
+set_option doc.verso true
+
 /-!
 # Tests for secant sequences
 
-In `ℚ⟦X⟧`, of dimension one, both `[X]` and `[X²]` are secant: secancy does not single out a
-uniformizer. Over any local ring, `[0]` and `[1]` are never secant for a nonzero module, and a
-repeated entry `[r, r]` is never secant, since the second `r` acts on a module it already kills.
+In $`\mathbb{Q}[[X]]`, of dimension one, both $`[X]` and $`[X^2]` are secant: secancy does not
+single out a uniformizer. Over any local ring, $`[0]` and $`[1]` are never secant for a nonzero
+module, and a repeated entry $`[r, r]` is never secant, since the second $`r` acts on a module it
+already kills.
 -/
 
 open TauCeti Module IsLocalRing PowerSeries

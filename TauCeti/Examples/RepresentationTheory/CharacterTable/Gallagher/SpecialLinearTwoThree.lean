@@ -9,26 +9,46 @@ public import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.SpecialLinearTwoThree
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.QuaternionEight
 public import TauCeti.RepresentationTheory.CharacterTable.Gallagher
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gallagher's correspondence for `SL(2, 3)` over the character of degree two of `Q₈`
+# Gallagher's correspondence for $`\operatorname{SL}(2, 3)` over the character of degree two of
+$`Q_8`
 
-Let `G = SL(2, 3)`, `N = Q₈` its quaternion subgroup (`TauCeti.sl2ZModThreeQuaternionSubgroup`)
-and `θ` the restriction to `N` of the rational character `χhat` of degree two of `G`, the fifth row
-of the certified table (`TauCeti.irreducibleCharacters_specialLinearTwoThree`). These checks read
-the characters of `G` off that table and prove:
+Let $`G = \operatorname{SL}(2, 3)`, $`N = Q_8` its quaternion subgroup
+({name}`TauCeti.sl2ZModThreeQuaternionSubgroup`) and
+{forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.θ)}`θ` the
+restriction to
+{forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.N)}`N` of the
+rational character
+{forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.χhat)}`χhat`
+of degree two of $`G`, the fifth row of the certified table
+({name}`TauCeti.irreducibleCharacters_specialLinearTwoThree`). These checks read the characters of
+$`G` off that table and prove:
 
-* `θ` is the character `χ₂` of degree two of `Q₈`: precomposed with
-  `TauCeti.sl2ZModThreeQuaternionEquiv` it is the last row of the table of `QuaternionGroup 2`;
-* `Irr(G | θ)` consists of the three characters `χhat`, `χhat ω` and `χhat ω²` of degree two,
-  where `ω` and `ω²` are the nonreal linear characters of `G`, inflated from `G ⧸ N ≅ C₃`, and
-  these three are distinct;
-* so, by `TauCeti.gallagher_bijOn` with the extension `χhat` of `θ`, the quotient `G ⧸ N` has
-  exactly three irreducible characters.
+* {forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.θ)}`θ` is
+  the character $`\chi_2` of degree two of $`Q_8`: precomposed with
+  {name}`TauCeti.sl2ZModThreeQuaternionEquiv` it is the last row of the table of
+  {lean}`QuaternionGroup 2`;
+* $`\operatorname{Irr}(G \mid \theta)` consists of the three characters
+  {forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.χhat)}`χhat`,
+  {forward_lean (ns := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree)}`χhat ω`
+  and $`\hat{\chi}\,\omega^2` of degree two, where $`\omega` and $`\omega^2` are the nonreal linear
+  characters of $`G`, inflated from $`G / N \cong C_3`, and these three are distinct;
+* so, by {name}`TauCeti.gallagher_bijOn` with the extension
+  {forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.χhat)}`χhat`
+  of {forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.θ)}`θ`,
+  the quotient $`G / N` has exactly three irreducible characters.
 
-On `N` the character `χhat` takes the value `2` at `1`, `-2` at `-1` and `0` at the six elements of
-order four; every element of `N` has order dividing four, because its order divides both `|N| = 8`
-and the exponent `12` of `G`.
+On {forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.N)}`N` the
+character
+{forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.χhat)}`χhat`
+takes the value $`2` at $`1`, $`-2` at $`-1` and $`0` at the six elements of order four; every
+element of
+{forward (full := TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree.N)}`N` has
+order dividing four, because its order divides both $`|N| = 8` and the exponent $`12` of $`G`.
 -/
 
 public section
@@ -37,37 +57,39 @@ namespace TauCeti.Examples.RepresentationTheory.GallagherSpecialLinearTwoThree
 
 open Matrix QuaternionGroup
 
-/-- The quaternion subgroup `Q₈` of `SL(2, 3)`. -/
+/-- The quaternion subgroup $`Q_8` of $`\operatorname{SL}(2, 3)`. -/
 abbrev N : Subgroup (SpecialLinearGroup (Fin 2) (ZMod 3)) := sl2ZModThreeQuaternionSubgroup
 
-/-- The rational character `χhat` of degree two of `SL(2, 3)`. -/
+/-- The rational character {name}`χhat` of degree two of $`\operatorname{SL}(2, 3)`. -/
 noncomputable abbrev χhat : SpecialLinearGroup (Fin 2) (ZMod 3) → ℂ :=
   specialLinearTwoThreeCharacter ⟨4, by decide⟩
 
-/-- The linear character `ω` of `SL(2, 3)`, with value `ω = exp (2πi/3)` at `t`. -/
+/-- The linear character $`\omega` of $`\operatorname{SL}(2, 3)`, with value
+$`\omega = \exp(2\pi i/3)` at $`t`. -/
 noncomputable abbrev ω₁ : SpecialLinearGroup (Fin 2) (ZMod 3) → ℂ :=
   specialLinearTwoThreeCharacter ⟨1, by decide⟩
 
-/-- The linear character `ω²` of `SL(2, 3)`, the complex conjugate of `ω₁`. -/
+/-- The linear character $`\omega^2` of $`\operatorname{SL}(2, 3)`, the complex conjugate of
+{name}`ω₁`. -/
 noncomputable abbrev ω₂ : SpecialLinearGroup (Fin 2) (ZMod 3) → ℂ :=
   specialLinearTwoThreeCharacter ⟨2, by decide⟩
 
-/-- The restriction of `χhat` to `Q₈`. -/
+/-- The restriction of {name}`χhat` to $`Q_8`. -/
 @[expose] noncomputable def θ (n : N) : ℂ := χhat n
 
-/-- Sums over `Q₈`. Local, so that `Nat.card N` stays in simp-normal form elsewhere. -/
+/-- Sums over $`Q_8`. Local, so that {lean}`Nat.card N` stays in simp-normal form elsewhere. -/
 noncomputable local instance fintypeN : Fintype N := Fintype.ofFinite _
 
 private theorem index_neg_one : specialLinearTwoThreeClassData.index (-1) = ⟨1, by decide⟩ := by
   decide
 
-/-- At `-1`, row `i` takes the value in the second column. -/
+/-- At $`-1`, row {lean}`i` takes the value in the second column. -/
 private theorem specialLinearTwoThreeCharacter_neg_one (i : SpecialLinearTwoThreeClassIndex) :
     specialLinearTwoThreeCharacter i (-1) =
       Cyclotomic.complexEmbedding (specialLinearTwoThreeExactCharacterTable i ⟨1, by decide⟩) := by
   rw [specialLinearTwoThreeCharacter_apply, index_neg_one]
 
-/-- The values of `χhat` at elements whose fourth power is trivial. -/
+/-- The values of {name}`χhat` at elements whose fourth power is trivial. -/
 private theorem table_four_of_pow_four :
     ∀ g : SpecialLinearGroup (Fin 2) (ZMod 3), g ^ 4 = 1 →
       specialLinearTwoThreeExactCharacterTable ⟨4, by decide⟩
@@ -76,7 +98,7 @@ private theorem table_four_of_pow_four :
   simp only [specialLinearTwoThreeExactCharacterTable_apply]
   decide +kernel
 
-/-- Every element of `Q₈` has fourth power `1`: its order divides `8` and the exponent `12`. -/
+/-- Every element of $`Q_8` has fourth power $`1`: its order divides $`8` and the exponent $`12`. -/
 private theorem pow_four_eq_one (n : N) : (n : SpecialLinearGroup (Fin 2) (ZMod 3)) ^ 4 = 1 := by
   rw [← orderOf_dvd_iff_pow_eq_one]
   have h8 : orderOf (n : SpecialLinearGroup (Fin 2) (ZMod 3)) ∣ 8 := by
@@ -86,7 +108,7 @@ private theorem pow_four_eq_one (n : N) : (n : SpecialLinearGroup (Fin 2) (ZMod 
     exponent_specialLinearGroup_two_three ▸ Monoid.order_dvd_exponent _
   exact (Nat.dvd_gcd h8 h12).trans (by decide)
 
-/-- `-1` as an element of `Q₈`. -/
+/-- $`-1` as an element of $`Q_8`. -/
 private def negOne : N := ⟨-1, neg_one_mem_sl2ZModThreeQuaternionSubgroup⟩
 
 private theorem coe_negOne : (negOne : SpecialLinearGroup (Fin 2) (ZMod 3)) = -1 :=
@@ -99,7 +121,7 @@ private theorem one_ne_negOne : (1 : N) ≠ negOne := by
   rw [Ne, Subtype.ext_iff]
   decide
 
-/-- `θ` is `2` at `1`, `-2` at `-1` and `0` elsewhere on `Q₈`. -/
+/-- {name}`θ` is $`2` at $`1`, $`-2` at $`-1` and $`0` elsewhere on $`Q_8`. -/
 private theorem θ_eq (n : N) :
     θ n = (if n = 1 then 2 else 0) + (if n = negOne then -2 else 0) := by
   rw [θ, χhat, specialLinearTwoThreeCharacter_apply, table_four_of_pow_four _ (pow_four_eq_one n)]
@@ -121,26 +143,27 @@ private theorem θ_inv (n : N) : θ n⁻¹ = θ n := by
     rw [inv_eq_iff_eq_inv, negOne_inv]
   simp only [θ_eq, h1, h2]
 
-/-- **The defining sum of `Irr(G | θ)`**, at any function on `G`, is `2 ψ(1) - 2 ψ(-1)`. -/
+/-- *The defining sum of $`\operatorname{Irr}(G \mid \theta)`*, at any function on $`G`, is
+$`2 \psi(1) - 2 \psi(-1)`. -/
 private theorem sum_mul_θ_inv (ψ : SpecialLinearGroup (Fin 2) (ZMod 3) → ℂ) :
     ∑ n : N, ψ n * θ n⁻¹ = 2 * ψ 1 - 2 * ψ (-1) := by
   simp only [θ_inv]
   simp [θ_eq, mul_add, Finset.sum_add_distrib, coe_negOne]
   ring
 
-/-- `χhat` restricts to `θ` on `Q₈`. -/
+/-- {name}`χhat` restricts to {name}`θ` on $`Q_8`. -/
 theorem χhat_restrict (n : N) : χhat n = θ n :=
   rfl
 
-/-- At `1` and at `-1`, `θ` takes the values of `χhat`. -/
+/-- At $`1` and at $`-1`, {name}`θ` takes the values of {name}`χhat`. -/
 private theorem θ_one : θ 1 = χhat 1 := by
   rw [← χhat_restrict, OneMemClass.coe_one]
 
 private theorem θ_negOne : θ negOne = χhat (-1) :=
   (χhat_restrict negOne).symm
 
-/-- **`θ` is an irreducible character of `Q₈`**: it is a character, and its norm is
-`(2² + 2²)/8 = 1`. -/
+/-- *{name}`θ` is an irreducible character of $`Q_8`*: it is a character, and its norm is
+$`(2^2 + 2^2)/8 = 1`. -/
 theorem θ_mem : θ ∈ irreducibleCharacters ℂ N := by
   obtain ⟨W, hW⟩ := irreducibleCharacters_subset_range
     (specialLinearTwoThreeCharacter_mem_irreducibleCharacters ⟨4, by decide⟩)
@@ -161,13 +184,13 @@ theorem θ_mem : θ ∈ irreducibleCharacters ℂ N := by
   · simp only [θ_eq, one_ne_negOne]
     norm_num
 
-/-- The only row of degree two in the table of `Q₈` is the last. -/
+/-- The only row of degree two in the table of $`Q_8` is the last. -/
 private theorem eq_four_of_degree_two :
     ∀ j, quaternionGroupTwoCharacterTable j ⟨0, by decide⟩ = 2 → j = ⟨4, by decide⟩ := by
   simp only [quaternionGroupTwoCharacterTable_apply]
   decide
 
-/-- **`θ` is the character `χ₂` of degree two of `Q₈`**: read through
+/-- *`θ` is the character `χ₂` of degree two of `Q₈`*: read through
 `TauCeti.sl2ZModThreeQuaternionEquiv`, it is the last row of the table of `QuaternionGroup 2`. -/
 example : θ ∘ sl2ZModThreeQuaternionEquiv = fun x : QuaternionGroup 2 =>
     (quaternionGroupTwoCharacterTable ⟨4, by decide⟩ ((quaternionClassData 2).index x) : ℂ) := by
@@ -182,7 +205,8 @@ example : θ ∘ sl2ZModThreeQuaternionEquiv = fun x : QuaternionGroup 2 =>
   have h1' : quaternionGroupTwoCharacterTable j ⟨0, by decide⟩ = 2 := by exact_mod_cast h1
   rw [← hj, eq_four_of_degree_two j h1']
 
-/-- In the table of `SL(2, 3)`, only the three rows of degree two differ at `1` and `-1`. -/
+/-- In the table of $`\operatorname{SL}(2, 3)`, only the three rows of degree two differ at $`1` and
+$`-1`. -/
 private theorem degree_ne_table_one_iff :
     ∀ i : SpecialLinearTwoThreeClassIndex,
       (specialLinearTwoThreeCharacterDegrees i : Cyclotomic 12) ≠
@@ -192,7 +216,7 @@ private theorem degree_ne_table_one_iff :
     specialLinearTwoThreeExactCharacterTable_apply]
   decide +kernel
 
-/-- Row `i` takes the same value at `1` and `-1` exactly when its degree is the entry in the
+/-- Row {lean}`i` takes the same value at $`1` and $`-1` exactly when its degree is the entry in the
 second column. -/
 private theorem character_one_eq_neg_one_iff (i : SpecialLinearTwoThreeClassIndex) :
     specialLinearTwoThreeCharacter i 1 = specialLinearTwoThreeCharacter i (-1) ↔
@@ -201,7 +225,7 @@ private theorem character_one_eq_neg_one_iff (i : SpecialLinearTwoThreeClassInde
   simp [specialLinearTwoThreeCharacter_one, specialLinearTwoThreeCharacter_neg_one,
     ← Cyclotomic.complexEmbedding_injective.eq_iff]
 
-/-- `χhat ω` and `χhat ω²` are the last two rows of the table. -/
+/-- {forward_lean}`χhat ω` and $`\hat{\chi}\,\omega^2` are the last two rows of the table. -/
 private theorem χhat_mul_ω₁ :
     (fun g => χhat g * ω₁ g) = specialLinearTwoThreeCharacter ⟨5, by decide⟩ := by
   funext g
@@ -216,7 +240,8 @@ private theorem χhat_mul_ω₂ :
   rw [← map_mul,
     (specialLinearTwoThreeExactCharacterTable_row_four_mul _).2]
 
-/-- **`Irr(SL(2, 3) | χ₂)` consists of `χhat`, `χhat ω` and `χhat ω²`.** -/
+/-- *$`\operatorname{Irr}(\operatorname{SL}(2, 3) \mid \chi_2)` consists of {name}`χhat`,
+{forward_lean}`χhat ω` and $`\hat{\chi}\,\omega^2`.* -/
 theorem irreducibleCharactersOver_θ :
     irreducibleCharactersOver ℂ N θ =
       {χhat, fun g => χhat g * ω₁ g, fun g => χhat g * ω₂ g} := by
@@ -243,15 +268,15 @@ theorem irreducibleCharactersOver_θ :
     · exact ⟨specialLinearTwoThreeCharacter_mem_irreducibleCharacters _,
         (key _).2 (Or.inr (Or.inr rfl))⟩
 
-/-- The value of row `i` at `t`, the fourth column of the table. -/
+/-- The value of row {lean}`i` at $`t`, the fourth column of the table. -/
 private theorem specialLinearTwoThreeCharacter_t (i : SpecialLinearTwoThreeClassIndex) :
     specialLinearTwoThreeCharacter i sl2ZModThreeT =
       Cyclotomic.complexEmbedding (specialLinearTwoThreeExactCharacterTable i ⟨3, by decide⟩) := by
   have h : specialLinearTwoThreeClassData.index sl2ZModThreeT = ⟨3, by decide⟩ := by decide
   rw [specialLinearTwoThreeCharacter_apply, h]
 
-/-- **The three characters of `SL(2, 3)` over `χ₂` are distinct**: at `t`, of order three, they
-take the values `-1`, `-ω` and `-ω²`. -/
+/-- *The three characters of $`\operatorname{SL}(2, 3)` over $`\chi_2` are distinct*: at $`t`, of
+order three, they take the values $`-1`, $`-\omega` and $`-\omega^2`. -/
 theorem ncard_irreducibleCharactersOver_θ : (irreducibleCharactersOver ℂ N θ).ncard = 3 := by
   rw [irreducibleCharactersOver_θ, χhat_mul_ω₁, χhat_mul_ω₂]
   have hne (i j : SpecialLinearTwoThreeClassIndex)
@@ -266,7 +291,7 @@ theorem ncard_irreducibleCharactersOver_θ : (irreducibleCharactersOver ℂ N θ
   refine Set.ncard_eq_three.2 ⟨_, _, _, hne _ _ ?_, hne _ _ ?_, hne _ _ ?_, rfl⟩ <;>
     simp only [specialLinearTwoThreeExactCharacterTable_apply] <;> decide +kernel
 
-/-- **Gallagher's correspondence counts `Irr(G ⧸ N)`**: `β ↦ χhat · (β ∘ π)` is a bijection from
+/-- *Gallagher's correspondence counts `Irr(G ⧸ N)`*: `β ↦ χhat · (β ∘ π)` is a bijection from
 `Irr(SL(2, 3) ⧸ Q₈)` onto the three characters over `χ₂`, so the quotient, which is cyclic of order
 three, has three irreducible characters. -/
 example : (irreducibleCharacters ℂ (SpecialLinearGroup (Fin 2) (ZMod 3) ⧸ N)).ncard = 3 := by

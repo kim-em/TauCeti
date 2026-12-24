@@ -8,24 +8,28 @@ module
 public import TauCeti.MeasureTheory.Measure.Haar.RestrictedProduct.Basic
 public import TauCeti.MeasureTheory.Measure.Count.Topology
 public import Mathlib.Topology.Instances.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples for convergent restricted products of local Haar measures
 
-Checks for `TauCeti.convergentHaarProduct`, the convergent restricted product of local Haar
-measures `μ i` on `Πʳ i, [G i, B i]` with exceptional set `S`:
+Checks for {name}`TauCeti.convergentHaarProduct`, the convergent restricted product of local Haar
+measures $`\mu i` on $`\Pi^r i, [G i, B i]` with exceptional set $`S`:
 
-* when every tail mass `μ i (B i)` is `1`, it is `restrictedHaar`, and the integral box has mass
-  `∏ i ∈ S, μ i (B i)`; for one copy of `C₄ = ZMod 4` with counting measure, `B = {0, 2}` and `S`
-  the whole index set, the integral box has mass `2`;
-* the `SL_2` tail factors `1 - q_v⁻²` have a positive infinite product, strictly less than `1`
-  when the tail is nonempty;
-* rescaling the local measure at one index by `c ≠ 0` rescales the product by `c`;
-* a single tail factor of mass `2` is normalized to `2⁻¹ • μ`, while the product keeps the
-  compensating factor `2`;
-* on one copy of `C₄` with counting measure, changing the restricting subgroup from `C₄` to `{0}`
-  transports a measure of total mass `4` to one of total mass `4`, and on two copies the total
-  mass is `16`.
+* when every tail mass $`\mu_i(B_i)` is $`1`, it is {forward}`TauCeti.restrictedHaar`, and the
+  integral box has mass $`\prod_{i \in S} \mu_i(B_i)`; for one copy of {forward_lean}`C₄ = ZMod 4`
+  with counting measure, $`B = \{0, 2\}` and $`S` the whole index set, the integral box has mass
+  $`2`;
+* the $`\operatorname{SL}_2` tail factors $`1 - q_v^{-2}` have a positive infinite product, strictly
+  less than $`1` when the tail is nonempty;
+* rescaling the local measure at one index by $`c \ne 0` rescales the product by $`c`;
+* a single tail factor of mass $`2` is normalized to $`2^{-1} \cdot \mu`, while the product keeps
+  the compensating factor $`2`;
+* on one copy of $`C_4` with counting measure, changing the restricting subgroup from $`C_4` to
+  $`\{0\}` transports a measure of total mass $`4` to one of total mass $`4`, and on two copies the
+  total mass is $`16`.
 -/
 
 public section
@@ -98,37 +102,38 @@ example {ι : Type*} (q : ι → ℝ) (hq : ∀ v, 1 < q v) (hsum : Summable fun
 
 namespace TauCeti.ConvergentHaarProductExamples
 
-/-! ### Counting measure on `C₄ = ZMod 4` -/
+/-! ## Counting measure on {forward_lean}`C₄ = ZMod 4` -/
 
 /-- The subgroup `2ℤ/4 = {0, 2}` of `ZMod 4`. -/
 local notation "twoZMod4" => AddSubgroup.zmultiples (2 : ZMod 4)
 
-/-- `2ℤ/4 = {0, 2}` has counting measure `2`. -/
+/-- $`2\mathbb{Z}/4 = \{0, 2\}` has counting measure $`2`. -/
 lemma count_zmultiples_two : count (twoZMod4 : Set (ZMod 4)) = 2 := by
   have h : addOrderOf (2 : ZMod 4) = 2 := by
     simpa using ZMod.addOrderOf_coe (n := 4) 2 four_ne_zero
   rw [count_apply .of_discrete, ← ENat.card_coe_set_eq]
   simp [← Nat.card_eq_fintype_card, h]
 
-/-- Every index outside `Finset.univ` satisfies any predicate, since there is no such index. -/
+/-- Every index outside {name}`Finset.univ` satisfies any predicate, since there is no such index.
+-/
 lemma forall_notMem_univ {ι : Type*} [Fintype ι] {p : ι → Prop} :
     ∀ i ∉ (Finset.univ : Finset ι), p i :=
   fun i hi ↦ absurd (Finset.mem_univ i) hi
 
-/-- No index lies outside `Finset.univ`. -/
+/-- No index lies outside {name}`Finset.univ`. -/
 local instance isEmpty_notMem_univ {ι : Type*} [Fintype ι] :
     IsEmpty {i // i ∉ (Finset.univ : Finset ι)} :=
   ⟨fun i ↦ i.property (Finset.mem_univ _)⟩
 
 
-/-- Every subset of `ZMod 4` is open. -/
+/-- Every subset of {lean}`ZMod 4` is open. -/
 local instance factIsOpenZModFour {ι : Type} (U : ι → AddSubgroup (ZMod 4)) :
     Fact (∀ i, IsOpen (U i : Set (ZMod 4))) :=
   ⟨fun _ ↦ isOpen_discrete _⟩
 
-/-- With the whole finite index set as exceptional set, the convergent product of counting
-measures on copies of `ZMod 4` gives the restricted product total mass `4 ^ card ι`, for any
-family of restricting subgroups. -/
+/-- With the whole finite index set as exceptional set, the convergent product of counting measures
+on copies of {lean}`ZMod 4` gives the restricted product total mass {lean}`4 ^ Fintype.card ι`, for
+any family of restricting subgroups. -/
 lemma convergentAddHaarProduct_count_univ {ι : Type} [Fintype ι]
     (U : ι → AddSubgroup (ZMod 4)) :
     convergentAddHaarProduct U Finset.univ forall_notMem_univ
@@ -148,13 +153,13 @@ example : convergentAddHaarProduct (fun _ : Unit ↦ twoZMod4) Finset.univ
   rw [convergentAddHaarProduct_box _ _ _ _ _ subset_rfl forall_notMem_univ]
   simp [count_zmultiples_two]
 
-/-- `{0, 2}` has mass `1` for half counting measure. -/
+/-- {lean}`({0, 2} : Set (ZMod 4))` has mass $`1` for half counting measure. -/
 lemma half_count_zmultiples_two :
     ((2 : ℝ≥0)⁻¹ • (count : Measure (ZMod 4))) (twoZMod4 : Set (ZMod 4)) = 1 := by
   rw [coe_nnreal_smul_apply, count_zmultiples_two, ENNReal.coe_inv two_ne_zero]
   exact ENNReal.inv_mul_cancel (by norm_num) (by norm_num)
 
-/-- Half counting measure is a Haar measure on `ZMod 4`. -/
+/-- Half counting measure is a Haar measure on {lean}`ZMod 4`. -/
 local instance isAddHaarMeasure_half_count_zmodFour :
     IsAddHaarMeasure ((2 : ℝ≥0)⁻¹ • (count : Measure (ZMod 4))) :=
   IsAddHaarMeasure.nnreal_smul _ (by norm_num)

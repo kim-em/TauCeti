@@ -9,35 +9,38 @@ public import TauCeti.RingTheory.LambdaRing.Adams
 public import TauCeti.RingTheory.LambdaRing.Special
 import TauCeti.RingTheory.Binomial
 
+set_option doc.verso true
+
 /-!
 # Examples of pre-λ structures
 
 These examples test the definitions of pre-λ structures, their morphisms, λ-ideals, line
 elements, Adams operations and specialness against the standard small cases.
 
-* In the binomial structure on `ℤ`, `λ² 2 = 1` and `λ² 1 = 0`, so `λ²` is not additive and the
-  ideal `(2)` is not a λ-ideal: a quotient structure on `ℤ ⧸ (2)` would identify `λ² 2 = 1` with
-  `λ² 0 = 0`.
-* The total operation `λ_t m = (1 + t + t²)ᵐ` defines a second pre-λ structure on `ℤ`, with
-  `λ² 1 = 1`. There is no morphism from the binomial structure to it, so the identity of `ℤ` is
-  not a morphism between the two.
-* `0` is a line element, and it is not a unit of a nontrivial ring.
-* In the line-monomial structure on the Laurent polynomials `ℤ[u, u⁻¹]`,
-  `λ² (u + u⁻¹) = u u⁻¹ = 1`.
-* For the trivial monoid the line-monomial structure is the binomial structure on `ℤ`.
-* Adams operations are not power maps: in the binomial structure on `ℤ`, `ψ² (-1) = -1`, while
-  the line `u` of `ℤ[u, u⁻¹]` has `ψ² u = u²`.
-* The integral formula `ψ³ x = x³ - 3 x λ² x + 3 λ³ x` gives `ψ³ 2 = 8 - 6 + 0 = 2` in binomial
-  `ℤ`, as it must since the binomial Adams operations are the identity.
-* In the sum-law structure `λ_t m = (1 + t + t²)ᵐ`, `ψ² 1 = 1 - 2 = -1`, so `ψ²` does not fix
-  `1` and is not a ring homomorphism; this structure is not special, since `λ² 1 = 1` violates the
-  unit axiom `λ_t 1 = 1 + t`.
-* The binomial structure on `ℤ`, and the pointwise binomial structure on locally constant
+* In the binomial structure on $`\mathbb{Z}`, $`\lambda^2(2) = 1` and $`\lambda^2(1) = 0`, so
+  $`\lambda^2` is not additive and the ideal $`(2)` is not a λ-ideal: a quotient structure on
+  $`\mathbb{Z} / (2)` would identify $`\lambda^2(2) = 1` with $`\lambda^2(0) = 0`.
+* The total operation $`\lambda_t(m) = (1 + t + t^2)^m` defines a second pre-λ structure on
+  $`\mathbb{Z}`, with $`\lambda^2(1) = 1`. There is no morphism from the binomial structure to it,
+  so the identity of $`\mathbb{Z}` is not a morphism between the two.
+* $`0` is a line element, and it is not a unit of a nontrivial ring.
+* In the line-monomial structure on the Laurent polynomials $`\mathbb{Z}[u, u^{-1}]`,
+  $`\lambda^2(u + u^{-1}) = u u^{-1} = 1`.
+* For the trivial monoid the line-monomial structure is the binomial structure on $`\mathbb{Z}`.
+* Adams operations are not power maps: in the binomial structure on $`\mathbb{Z}`,
+  $`\psi^2 (-1) = -1`, while the line $`u` of $`\mathbb{Z}[u, u^{-1}]` has $`\psi^2 u = u^2`.
+* The integral formula $`\psi^3(x) = x^3 - 3 x \lambda^2(x) + 3 \lambda^3(x)` gives
+  $`\psi^3 2 = 8 - 6 + 0 = 2` in binomial $`\mathbb{Z}`, as it must since the binomial Adams
+  operations are the identity.
+* In the sum-law structure $`\lambda_t(m) = (1 + t + t^2)^m`, $`\psi^2 1 = 1 - 2 = -1`, so $`\psi^2`
+  does not fix $`1` and is not a ring homomorphism; this structure is not special, since
+  $`\lambda^2(1) = 1` violates the unit axiom $`\lambda_t(1) = 1 + t`.
+* The binomial structure on $`\mathbb{Z}`, and the pointwise binomial structure on locally constant
   integer-valued functions, are special.
 
 ## References
 
-* C. A. Weibel, *The K-book*, §II.4.
+* C. A. Weibel, _The K-book_, §II.4.
 -/
 
 public noncomputable section
@@ -61,7 +64,7 @@ example : ¬ (binomial ℤ).IsLambdaIdeal (Ideal.span {2}) := fun h => by
   rw [binomial_lambda_two_two, Ideal.mem_span_singleton] at h2
   exact absurd h2 (by decide)
 
-/-- The unit `1 + t + t²` of `ℤ⟦t⟧`. -/
+/-- The unit $`1 + t + t^2` of $`\mathbb{Z}[[t]]`. -/
 def oneAddXAddXSq : (ℤ⟦X⟧)ˣ :=
   (isUnit_iff_constantCoeff.2 (by simp) : IsUnit (1 + X + X ^ 2 : ℤ⟦X⟧)).unit
 
@@ -97,7 +100,7 @@ theorem coeff_one_zpow_oneAddXAddXSq (m : ℤ) :
     rw [sub_add_cancel, ih] at this
     omega
 
-/-- The total operation `m ↦ (1 + t + t²)ᵐ`. -/
+/-- The total operation $`m \mapsto (1 + t + t^2)^m`. -/
 def sumLawTotal : Multiplicative ℤ →* ℤ⟦X⟧ :=
   (Units.coeHom _).comp (zpowersHom _ oneAddXAddXSq)
 
@@ -105,7 +108,7 @@ theorem sumLawTotal_apply (m : Multiplicative ℤ) :
     sumLawTotal m = ↑(oneAddXAddXSq ^ m.toAdd) :=
   (rfl)
 
-/-- The pre-λ structure on `ℤ` with total operation `λ_t m = (1 + t + t²)ᵐ`. -/
+/-- The pre-λ structure on $`\mathbb{Z}` with total operation $`\lambda_t(m) = (1 + t + t^2)^m`. -/
 def sumLaw : PreLambdaStructure ℤ :=
   ofTotalHom sumLawTotal
     (fun _ => by rw [sumLawTotal_apply]; exact constantCoeff_zpow_oneAddXAddXSq _)

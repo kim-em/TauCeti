@@ -8,17 +8,20 @@ module
 import TauCeti.RingTheory.Huber.Kaehler.Generators
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic
 
+set_option doc.verso true
+
 /-!
 # Examples of continuous differentials
 
-The degenerate cases of `Ωᶜ[B⁄A]`: the continuous differentials of a complete Hausdorff Huber
-ring over itself vanish, and the derivation `d` kills the image of the base ring. The comparison
-with Mathlib's Kähler differentials sends `d` to `d`. Over a base of noetherian type, the continuous
-differentials of the restricted power series `A⟨X₁, …, Xₖ⟩` are finitely generated.
+The degenerate cases of $`\Omega^{c}[B/A]`: the continuous differentials of a complete Hausdorff
+Huber ring over itself vanish, and the derivation $`d` kills the image of the base ring. The
+comparison with Mathlib's Kähler differentials sends $`d` to $`d`. Over a base of noetherian type,
+the continuous differentials of the restricted power series $`A\langle X_1, \ldots, X_k\rangle` are
+finitely generated.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30 (1996), §1.6, (1.6.2).
 -/
 

@@ -11,11 +11,13 @@ import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.PowerSeries.Inverse
 
+set_option doc.verso true
+
 /-!
 # Examples of CM-secant sequences
 
-Both `[X]` and `[X²]` are CM-secant on `ℚ⟦X⟧`; the entry need not be a uniformizer.
-The empty list is CM-secant on a field and on the zero module, while `[0]` fails on a field
+Both $`[X]` and $`[X^2]` are CM-secant on $`\mathbb{Q}[[X]]`; the entry need not be a uniformizer.
+The empty list is CM-secant on a field and on the zero module, while $`[0]` fails on a field
 because it does not lower support dimension. Parameter completion preserves the given prefix.
 -/
 

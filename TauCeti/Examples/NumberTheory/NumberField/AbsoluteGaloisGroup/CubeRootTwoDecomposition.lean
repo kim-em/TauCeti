@@ -13,33 +13,41 @@ import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.FieldTheory.GaloisGroups.Cubic
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The decomposition group above `5` in `ℚ(∛2, ζ₃)`
+# The decomposition group above $`5` in $`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)`
 
-Let `L ⊆ ℚ^alg` be the splitting field `ℚ(∛2, ζ₃)` of `X³ - 2`, whose Galois group over `ℚ` is
-`S₃` (`TauCeti.natCard_gal_X_pow_three_sub_two`), and let `Q` be a prime ideal of the integral
-closure `O` of `𝓞 ℚ` in `ℚ^alg` above the rational prime `5`. Then the image of the decomposition
-group `D_Q ≤ G_ℚ` in `Gal(L/ℚ)` has order `2` and is not a normal subgroup. Its conjugates are the
-images of the decomposition groups at the other primes above `5`, so a decomposition group that
-depends only on the place `5` of `ℚ`, and not on the prime `Q` above it, is not well defined.
+Let $`L \subseteq \mathbb{Q}^{\mathrm{alg}}` be the splitting field
+$`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)` of $`X^3 - 2`, whose Galois group over $`\mathbb{Q}` is $`S_3`
+({name}`TauCeti.natCard_gal_X_pow_three_sub_two`), and let $`Q` be a prime ideal of the integral
+closure $`O` of $`\mathcal{O} \mathbb{Q}` in $`\mathbb{Q}^{\mathrm{alg}}` above the rational prime
+$`5`. Then the image of the decomposition group $`D_Q \le G_{\mathbb{Q}}` in
+$`\operatorname{Gal}(L/\mathbb{Q})` has order $`2` and is not a normal subgroup. Its conjugates are
+the images of the decomposition groups at the other primes above $`5`, so a decomposition group that
+depends only on the place $`5` of $`\mathbb{Q}`, and not on the prime $`Q` above it, is not well
+defined.
 
 The argument is elementary:
 
-* modulo `Q`, `X³ - 2` has the root `3`: for a cube root `β` of `2` and a primitive cube root `ζ`
-  of unity, `(3 - β) (3 - ζ β) (3 - ζ² β) = 25 ∈ Q`, so exactly one cube root `α` of `2` has
-  `α ≡ 3 mod Q` (two of them would differ by an element of `Q` dividing `6`);
-* `D_Q` preserves `Q` and fixes `3`, hence fixes `α`;
-* an arithmetic Frobenius at `Q` lies in `D_Q` and sends `ζ` to `ζ ^ 5 = ζ²`;
-* so the image of `D_Q` in `Gal(L/ℚ)` is `{1, Frob}`, of order two, and it does not contain the
-  conjugate of `Frob` by an automorphism sending `α` to `ζ α`.
+* modulo $`Q`, $`X^3 - 2` has the root $`3`: for a cube root $`\beta` of $`2` and a primitive cube
+  root $`\zeta` of unity, $`(3 - \beta) (3 - \zeta \beta) (3 - \zeta^2 \beta) = 25 \in Q`, so
+  exactly one cube root $`\alpha` of $`2` has $`\alpha \equiv 3 \bmod Q` (two of them would differ
+  by an element of $`Q` dividing $`6`);
+* $`D_Q` preserves $`Q` and fixes $`3`, hence fixes $`\alpha`;
+* an arithmetic Frobenius at $`Q` lies in $`D_Q` and sends $`\zeta` to $`\zeta^5 = \zeta^2`;
+* so the image of $`D_Q` in $`\operatorname{Gal}(L/\mathbb{Q})` is $`\{1, \operatorname{Frob}\}`, of
+  order two, and it does not contain the conjugate of $`\operatorname{Frob}` by an automorphism
+  sending $`\alpha` to $`\zeta \alpha`.
 
 ## Main results
 
-* `TauCeti.Examples.CubeRootTwoDecomposition.natCard_map_decompositionGroup`: the image of `D_Q`
-  in `Gal(L/ℚ)` has order `2`.
-* `TauCeti.Examples.CubeRootTwoDecomposition.not_normal_map_decompositionGroup`: this image is
-  not normal.
+* {forward}`TauCeti.Examples.CubeRootTwoDecomposition.natCard_map_decompositionGroup`: the image of
+  $`D_Q` in $`\operatorname{Gal}(L/\mathbb{Q})` has order $`2`.
+* {forward}`TauCeti.Examples.CubeRootTwoDecomposition.not_normal_map_decompositionGroup`: this image
+  is not normal.
 -/
 
 public section
@@ -62,11 +70,12 @@ local notation "Γ" => AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
 /-- The integral closure of `𝓞 ℚ` in `ℚ^alg`. -/
 local notation "O" => integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ)
 
-/-- The splitting field `ℚ(∛2, ζ₃)` of `X³ - 2` inside `ℚ^alg`. -/
+/-- The splitting field $`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)` of $`X^3 - 2` inside
+$`\mathbb{Q}^{\mathrm{alg}}`. -/
 abbrev splittingField : IntermediateField ℚ (AlgebraicClosure ℚ) :=
   IntermediateField.adjoin ℚ ((X ^ 3 - 2 : ℚ[X]).rootSet (AlgebraicClosure ℚ))
 
-/-- `ℚ(∛2, ζ₃)` is normal over `ℚ`, being a splitting field. -/
+/-- $`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)` is normal over $`\mathbb{Q}`, being a splitting field. -/
 instance instNormalSplittingField : Normal ℚ splittingField :=
   have := IntermediateField.adjoin_rootSet_isSplittingField (K := ℚ) (L := AlgebraicClosure ℚ)
     (p := X ^ 3 - 2) (IsAlgClosed.splits _)
@@ -74,7 +83,9 @@ instance instNormalSplittingField : Normal ℚ splittingField :=
 
 variable {v : HeightOneSpectrum (𝓞 ℚ)} {Q : Ideal O}
 
-/-- An element `x` of `ℚ^alg` with `x ^ n = m ∈ ℕ` for some `0 < n` lifts to `O`. -/
+/-- An element {lean}`x` of $`\mathbb{Q}^{\mathrm{alg}}` with $`x^n = m \in \mathbb{N}` for some
+$`0 < n` lifts to $`O`.
+-/
 private theorem exists_coe_eq_of_pow_eq {x : AlgebraicClosure ℚ} {n m : ℕ} (hn : 0 < n)
     (h : x ^ n = m) : ∃ y : O, (y : AlgebraicClosure ℚ) = x ∧ y ^ n = m := by
   refine ⟨⟨x, IsIntegral.of_pow hn ?_⟩, rfl, Subtype.ext ?_⟩
@@ -83,19 +94,21 @@ private theorem exists_coe_eq_of_pow_eq {x : AlgebraicClosure ℚ} {n m : ℕ} (
   · rw [SubmonoidClass.coe_pow]
     simpa using h
 
-/-- Above `5`, a natural number lies in `Q` exactly when `5` divides it. -/
+/-- Above $`5`, a natural number lies in {lean}`Q` exactly when $`5` divides it. -/
 private theorem natCast_mem_iff (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) (n : ℕ) : (n : O) ∈ Q ↔ 5 ∣ n := by
   have : Q.LiesOver v.asIdeal := ⟨hQv.symm⟩
   rw [← hp, ← Rat.HeightOneSpectrum.natCast_mem_iff_absNorm_asIdeal_dvd,
     Ideal.mem_of_liesOver Q v.asIdeal, map_natCast]
 
-/-- The coercion to `ℚ^alg` of a cube root of `2` in `O` is a cube root of `2`. -/
+/-- The coercion to $`\mathbb{Q}^{\mathrm{alg}}` of a cube root of $`2` in $`O` is a cube root of
+$`2`. -/
 private theorem coe_pow_three {α : O} (hα : α ^ 3 = 2) : (α : AlgebraicClosure ℚ) ^ 3 = 2 := by
   rw [← SubmonoidClass.coe_pow, hα, ← Subalgebra.coe_val, map_ofNat]
 
-/-- **At most one cube root of `2` is `≡ 3 mod Q`.** Two distinct ones `α`, `ω α` would give
-`(α - ω α) (α - ω² α) α = 6 ∈ Q`, while `5 ∤ 6`. -/
+/-- *At most one cube root of $`2` is $`\equiv 3 \bmod Q`.* Two distinct ones {lean}`α`,
+$`\omega \alpha` would give $`(\alpha - \omega \alpha) (\alpha - \omega^2 \alpha) \alpha = 6 \in Q`,
+while $`5 \nmid 6`. -/
 private theorem eq_of_sub_three_mem (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) {α α' : O} (hα : α ^ 3 = 2) (hα' : α' ^ 3 = 2)
     (h : α - 3 ∈ Q) (h' : α' - 3 ∈ Q) : α = α' := by
@@ -120,7 +133,8 @@ private theorem eq_of_sub_three_mem (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
   have := (natCast_mem_iff hQv hp 6).mp hmem
   norm_num at this
 
-/-- **Some cube root of `2` is `≡ 3 mod Q`**: `(3 - β) (3 - ζ β) (3 - ζ² β) = 25 ∈ Q`. -/
+/-- *Some cube root of $`2` is $`\equiv 3 \bmod Q`*:
+$`(3 - \beta) (3 - \zeta \beta) (3 - \zeta^2 \beta) = 25 \in Q`. -/
 private theorem exists_sub_three_mem [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) : ∃ α : O, α ^ 3 = 2 ∧ α - 3 ∈ Q := by
   obtain ⟨β, hβ⟩ := IsAlgClosed.exists_pow_nat_eq (2 : AlgebraicClosure ℚ) three_pos
@@ -145,7 +159,7 @@ private theorem exists_sub_three_mem [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.a
   · exact ⟨z * b, mul_pow_three_eq_two hz3 hb, hneg h⟩
   · exact ⟨z ^ 2 * b, pow_mul_pow_three_eq_two hz3 hb 2, hneg h⟩
 
-/-- **The decomposition group fixes the cube root of `2` that is `≡ 3 mod Q`.** -/
+/-- *The decomposition group fixes the cube root of $`2` that is $`\equiv 3 \bmod Q`.* -/
 private theorem smul_eq_of_mem_decompositionGroup (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) {α : O} (hα : α ^ 3 = 2) (h : α - 3 ∈ Q)
     {σ : Field.absoluteGaloisGroup ℚ} (hσ : σ ∈ decompositionGroup ℚ Q) : σ • α = α := by
@@ -157,7 +171,8 @@ private theorem smul_eq_of_mem_decompositionGroup (hQv : Q.under (𝓞 ℚ) = v.
     have := Ideal.smul_mem_pointwise_smul σ _ Q h
     rwa [hσQ, smul_sub, h3] at this
 
-/-- An arithmetic Frobenius at `Q` above `5` sends a primitive cube root of unity `ζ` to `ζ²`. -/
+/-- An arithmetic Frobenius at {lean}`Q` above $`5` sends a primitive cube root of unity {lean}`ζ`
+to $`\zeta^2`. -/
 private theorem apply_eq_sq_of_isArithFrobAtIntegralPrime (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) {ζ : AlgebraicClosure ℚ} (hζ : IsPrimitiveRoot ζ 3)
     {σ : Γ} (hσ : IsArithFrobAtIntegralPrime σ Q) : σ ζ = ζ ^ 2 := by
@@ -174,8 +189,9 @@ private theorem apply_eq_sq_of_isArithFrobAtIntegralPrime (hQv : Q.under (𝓞 �
     rw [show 5 = 3 + 2 by rfl, pow_add, hζ.pow_eq_one, one_mul]
   simpa [coe_toIntegralClosure_apply (F := ℚ) σ, hzζ, this] using hσz
 
-/-- An automorphism of `ℚ^alg` fixing a cube root `a` of `2` and a primitive cube root of unity
-`ζ` restricts to the identity of `ℚ(∛2, ζ₃)`. -/
+/-- An automorphism of $`\mathbb{Q}^{\mathrm{alg}}` fixing a cube root {lean}`a` of $`2` and a
+primitive cube root of unity {lean}`ζ` restricts to the identity of
+$`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)`. -/
 private theorem restrictNormalHom_eq_one {ζ a : AlgebraicClosure ℚ} (hζ : IsPrimitiveRoot ζ 3)
     (ha : a ^ 3 = 2) {τ : Γ} (hτa : τ a = a) (hτζ : τ ζ = ζ) :
     AlgEquiv.restrictNormalHom splittingField τ = 1 := by
@@ -189,8 +205,9 @@ private theorem restrictNormalHom_eq_one {ζ a : AlgebraicClosure ℚ} (hζ : Is
     rw [SetLike.mem_coe, IntermediateField.mem_fixedField_zpowers_iff, map_mul, map_pow, hτa, hτζ]
   exact (IntermediateField.mem_fixedField_zpowers_iff τ x).mp (hle hx)
 
-/-- The data of the proof: a cube root `a` of `2` that is `≡ 3 mod Q` and fixed by `D_Q`, a
-primitive cube root of unity `ζ`, and an element `σ₀ ∈ D_Q` with `σ₀ ζ = ζ²`. -/
+/-- The data of the proof: a cube root $`a` of $`2` that is $`\equiv 3 \bmod Q` and fixed by $`D_Q`,
+a primitive cube root of unity $`\zeta`, and an element $`\sigma_0 \in D_Q` with
+$`\sigma_0 \zeta = \zeta^2`. -/
 private theorem exists_data [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) :
     ∃ (a ζ : AlgebraicClosure ℚ) (σ₀ : Γ), a ^ 3 = 2 ∧ IsPrimitiveRoot ζ 3 ∧
@@ -207,8 +224,8 @@ private theorem exists_data [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     fun σ hσ ↦ (smul_integralClosure_eq_iff σ α).mp
       (smul_eq_of_mem_decompositionGroup hQv hp hα hα3 hσ)⟩
 
-/-- A primitive cube root of unity lies in `ℚ(∛2, ζ₃)`, as the quotient of two roots of
-`X³ - 2`. -/
+/-- A primitive cube root of unity lies in $`\mathbb{Q}(\sqrt[3]{2}, \zeta_3)`, as the quotient of
+two roots of $`X^3 - 2`. -/
 private theorem mem_splittingField {ζ a : AlgebraicClosure ℚ} (hζ : IsPrimitiveRoot ζ 3)
     (ha : a ^ 3 = 2) : ζ ∈ splittingField := by
   have ha0 := ne_zero_of_pow_three_eq_two ha
@@ -218,8 +235,9 @@ private theorem mem_splittingField {ζ a : AlgebraicClosure ℚ} (hζ : IsPrimit
   simpa [mul_div_cancel_right₀ _ ha0] using
     div_mem (hroot _ hζa) (hroot _ ha)
 
-/-- **The image of `D_Q` in `Gal(L/ℚ)` is `{1, r₀}`** for the restriction `r₀ ≠ 1` of an element
-`σ₀ ∈ D_Q` fixing a cube root `a` of `2`, which every element of `D_Q` fixes. -/
+/-- *The image of $`D_Q` in $`\operatorname{Gal}(L/\mathbb{Q})` is $`\{1, r_0\}`* for the
+restriction $`r_0 \ne 1` of an element $`\sigma_0 \in D_Q` fixing a cube root $`a` of $`2`, which
+every element of $`D_Q` fixes. -/
 private theorem map_decompositionGroup_eq [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) :
     ∃ (a ζ : AlgebraicClosure ℚ) (σ₀ : Γ), a ^ 3 = 2 ∧ IsPrimitiveRoot ζ 3 ∧
@@ -252,7 +270,8 @@ private theorem map_decompositionGroup_eq [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) 
     rw [map_mul, map_inv, inv_mul_eq_one] at h1
     exact h1.symm
 
-/-- **The image of `D_Q` in `Gal(ℚ(∛2, ζ₃)/ℚ)` has order `2`** for a prime `Q` of `O` above `5`. -/
+/-- *The image of $`D_Q` in $`\operatorname{Gal}(\mathbb{Q}(\sqrt[3]{2}, \zeta_3)/\mathbb{Q})` has
+order $`2`* for a prime {lean}`Q` of $`O` above $`5`. -/
 theorem natCard_map_decompositionGroup [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) :
     Nat.card ((decompositionGroup ℚ Q).map (AlgEquiv.restrictNormalHom splittingField)) = 2 := by
@@ -267,8 +286,9 @@ theorem natCard_map_decompositionGroup [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v
   · exact .inl rfl
   · exact .inr rfl
 
-/-- **The image of `D_Q` in `Gal(ℚ(∛2, ζ₃)/ℚ)` is not normal** for a prime `Q` of `O` above `5`,
-so the decomposition group depends on the prime `Q` and not only on the place `5`. -/
+/-- *The image of $`D_Q` in $`\operatorname{Gal}(\mathbb{Q}(\sqrt[3]{2}, \zeta_3)/\mathbb{Q})` is
+not normal* for a prime {lean}`Q` of $`O` above $`5`, so the decomposition group depends on the
+prime {lean}`Q` and not only on the place $`5`. -/
 theorem not_normal_map_decompositionGroup [Q.IsPrime] (hQv : Q.under (𝓞 ℚ) = v.asIdeal)
     (hp : Ideal.absNorm v.asIdeal = 5) :
     ¬ ((decompositionGroup ℚ Q).map (AlgEquiv.restrictNormalHom splittingField)).Normal := by

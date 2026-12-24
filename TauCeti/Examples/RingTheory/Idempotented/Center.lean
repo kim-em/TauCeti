@@ -9,15 +9,17 @@ public import Mathlib.Data.Matrix.Basis
 public import TauCeti.Data.Finsupp.Pointwise
 public import TauCeti.RingTheory.Idempotented.Center
 
+set_option doc.verso true
+
 /-!
 # Checks for bimodule endomorphisms acting on nondegenerate modules
 
-* A coefficient scalar `a ∈ A` is a bimodule endomorphism `x ↦ a • x` of `H`, and acts on a
-  nondegenerate module by `a`.
+* A coefficient scalar $`a \in A` is a bimodule endomorphism $`x \mapsto a \cdot x` of $`H`, and
+  acts on a nondegenerate module by $`a`.
 * Multiplication by a noncentral element is not a bimodule endomorphism: left multiplication by
-  `E₀₁` on `M₂(ℚ)` does not commute with left multiplication by `E₁₀`.
-* For `H = ⊕_{n ∈ ℕ} ℚ`, which has no identity element, the identity bimodule endomorphism (the
-  all-one multiplier) acts as the identity of the centre.
+  $`E_{01}` on $`M_2(\mathbb{Q})` does not commute with left multiplication by $`E_{10}`.
+* For $`H = \bigoplus_{n \in \mathbb{N}} \mathbb{Q}`, which has no identity element, the identity
+  bimodule endomorphism (the all-one multiplier) acts as the identity of the centre.
 -/
 
 public section

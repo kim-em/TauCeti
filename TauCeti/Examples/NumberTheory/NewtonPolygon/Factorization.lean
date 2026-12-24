@@ -10,25 +10,28 @@ public import TauCeti.NumberTheory.Padics.LogGauge
 import TauCeti.NumberTheory.NewtonPolygon.Irreducible
 import Mathlib.Algebra.Polynomial.UnitTrinomial
 
+set_option doc.verso true
+
 /-!
-# Explicit Newton slope factorisations over `ℚ_[p]`
+# Explicit Newton slope factorisations over $`\mathbb{Q}_p`
 
-Concrete instances of the Newton slope factorisation and irreducibility theorems on `ℚ_[p]`,
-with respect to the real `p`-adic additive valuation `TauCeti.padicRealValuation p` normalised by
-`v(p) = 1`:
+Concrete instances of the Newton slope factorisation and irreducibility theorems on $`\mathbb{Q}_p`,
+with respect to the real $`p`-adic additive valuation {name}`TauCeti.padicRealValuation` applied to
+$`p` normalised by $`v(p) = 1`:
 
-* The quadratic polynomial `1 + p X + p ^ 3 X ^ 2` has Newton polygon heights `0, 1, 3` at
-  `0, 1, 2`, so its finite Newton slopes are `1` and `2`. Since these slopes have multiplicity
-  one, `1 + p X + p ^ 3 X ^ 2` splits into linear factors over `ℚ_[p]` and factors uniquely into
-  coprime constant-one linear polynomials of slopes `1` and `2`, whose roots in `ℚ_[p]` have
-  norms `p` and `p ^ 2`.
-* By contrast, `1 - p⁻¹ X ^ 2` is pure of slope `-1 / 2` with multiplicity `2`. Since `-1` is
-  coprime to `2`, it is irreducible over `ℚ_[p]` (so it does not split over `ℚ_[p]`), while it
-  splits into linear factors in any field extension of `ℚ_[p]` containing a square root of `p`.
+* The quadratic polynomial $`1 + p X + p^3 X^2` has Newton polygon heights $`0, 1, 3` at $`0, 1, 2`,
+  so its finite Newton slopes are $`1` and $`2`. Since these slopes have multiplicity one,
+  $`1 + p X + p^3 X^2` splits into linear factors over $`\mathbb{Q}_p` and factors uniquely into
+  coprime constant-one linear polynomials of slopes $`1` and $`2`, whose roots in $`\mathbb{Q}_p`
+  have norms $`p` and $`p^2`.
+* By contrast, $`1 - p^{-1} X^2` is pure of slope $`-1 / 2` with multiplicity $`2`. Since $`-1` is
+  coprime to $`2`, it is irreducible over $`\mathbb{Q}_p` (so it does not split over
+  $`\mathbb{Q}_p`), while it splits into linear factors in any field extension of $`\mathbb{Q}_p`
+  containing a square root of $`p`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §§3–4.
 -/
 
@@ -42,33 +45,33 @@ section DistinctSlopes
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The polynomial `1 + p X + p ^ 3 X ^ 2` is the trinomial with exponents `0, 1, 2` and
-coefficients `1, p, p ^ 3`. -/
+/-- The polynomial $`1 + p X + p^3 X^2` is the trinomial with exponents $`0, 1, 2` and
+coefficients $`1, p, p^3`. -/
 private theorem one_add_p_X_add_p_cube_X_sq_eq_trinomial :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]) =
       trinomial 0 1 2 1 (p : ℚ_[p]) ((p : ℚ_[p]) ^ 3) := by
   simp [trinomial]
 
-/-- The constant coefficient of `1 + p X + p ^ 3 X ^ 2` is `1`. -/
+/-- The constant coefficient of $`1 + p X + p^3 X^2` is $`1`. -/
 private theorem coeff_zero_one_add_p_X_add_p_cube_X_sq :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]).coeff 0 = 1 := by
   rw [one_add_p_X_add_p_cube_X_sq_eq_trinomial]
   exact trinomial_trailing_coeff' (by decide) (by decide)
 
-/-- The linear coefficient of `1 + p X + p ^ 3 X ^ 2` is `p`. -/
+/-- The linear coefficient of $`1 + p X + p^3 X^2` is {lean}`p`. -/
 private theorem coeff_one_one_add_p_X_add_p_cube_X_sq :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]).coeff 1 = (p : ℚ_[p]) := by
   rw [one_add_p_X_add_p_cube_X_sq_eq_trinomial]
   exact trinomial_middle_coeff (by decide) (by decide)
 
-/-- The quadratic coefficient of `1 + p X + p ^ 3 X ^ 2` is `p ^ 3`. -/
+/-- The quadratic coefficient of $`1 + p X + p^3 X^2` is $`p^3`. -/
 private theorem coeff_two_one_add_p_X_add_p_cube_X_sq :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]).coeff 2 =
       (p : ℚ_[p]) ^ 3 := by
   rw [one_add_p_X_add_p_cube_X_sq_eq_trinomial]
   exact trinomial_leading_coeff' (by decide) (by decide)
 
-/-- The coefficients of `1 + p X + p ^ 3 X ^ 2` vanish above degree `2`. -/
+/-- The coefficients of $`1 + p X + p^3 X^2` vanish above degree $`2`. -/
 private theorem coeff_eq_zero_one_add_p_X_add_p_cube_X_sq {n : ℕ} (hn : 2 < n) :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]).coeff n = 0 := by
   simp only [coeff_add, coeff_one, coeff_C_mul, coeff_X, coeff_X_pow]
@@ -77,8 +80,8 @@ private theorem coeff_eq_zero_one_add_p_X_add_p_cube_X_sq {n : ℕ} (hn : 2 < n)
   have h2 : n ≠ 2 := by omega
   simp [h0, h1, h2]
 
-/-- Over `ℚ_[p]`, the quadratic polynomial `1 + p X + p ^ 3 X ^ 2` has finite Newton slopes
-`{1, 2}`. -/
+/-- Over $`\mathbb{Q}_p`, the quadratic polynomial $`1 + p X + p^3 X^2` has finite Newton slopes
+$`\{1, 2\}`. -/
 theorem newtonSlopes_one_add_p_X_add_p_cube_X_sq :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]).newtonSlopes
       (padicRealValuation p) = {1, 2} := by
@@ -131,8 +134,8 @@ theorem newtonSlopes_one_add_p_X_add_p_cube_X_sq :
   rw [hs0, hs1]
   rfl
 
-/-- Over `ℚ_[p]`, `1 + p X + p ^ 3 X ^ 2` splits into linear factors, because its finite Newton
-slopes `1` and `2` are distinct. -/
+/-- Over $`\mathbb{Q}_p`, $`1 + p X + p^3 X^2` splits into linear factors, because its finite Newton
+slopes $`1` and $`2` are distinct. -/
 theorem splits_one_add_p_X_add_p_cube_X_sq :
     (1 + C (p : ℚ_[p]) * X + C ((p : ℚ_[p]) ^ 3) * X ^ 2 : ℚ_[p][X]).Splits := by
   have hp1 : (1 : ℝ) < p := Nat.one_lt_cast.mpr (Fact.out : p.Prime).one_lt
@@ -141,8 +144,9 @@ theorem splits_one_add_p_X_add_p_cube_X_sq :
   rw [newtonSlopes_one_add_p_X_add_p_cube_X_sq]
   simp
 
-/-- Over `ℚ_[p]`, `1 + p X + p ^ 3 X ^ 2` factors as a product `g₁ * g₂` of coprime constant-one
-linear factors pure of slopes `1` and `2`, whose roots in `ℚ_[p]` have norms `p` and `p ^ 2`. -/
+/-- Over $`\mathbb{Q}_p`, $`1 + p X + p^3 X^2` factors as a product $`g_1 \cdot g_2` of coprime
+constant-one linear factors pure of slopes $`1` and $`2`, whose roots in $`\mathbb{Q}_p` have norms
+{lean}`p` and $`p^2`. -/
 theorem exists_coprime_linear_factors_one_add_p_X_add_p_cube_X_sq :
     ∃ g₁ g₂ : ℚ_[p][X], g₁.coeff 0 = 1 ∧ g₂.coeff 0 = 1 ∧
       g₁.natDegree = 1 ∧ g₂.natDegree = 1 ∧ IsCoprime g₁ g₂ ∧
@@ -197,7 +201,7 @@ section PureIrreducible
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Over `ℚ_[p]`, `1 - p⁻¹ X ^ 2` is pure of slope `-1 / 2` with multiplicity `2`. -/
+/-- Over $`\mathbb{Q}_p`, $`1 - p^{-1} X^2` is pure of slope $`-1 / 2` with multiplicity $`2`. -/
 theorem newtonSlopes_one_sub_inv_p_X_sq :
     (1 - C (p : ℚ_[p])⁻¹ * X ^ 2 : ℚ_[p][X]).newtonSlopes (padicRealValuation p) =
       {-1 / 2, -1 / 2} := by
@@ -231,7 +235,8 @@ private theorem natDegree_one_sub_inv_p_X_sq :
     natDegree_C_mul_X_pow 2 (p : ℚ_[p])⁻¹ (inv_ne_zero hp_ne)
   rw [natDegree_sub_eq_right_of_natDegree_lt (by simp [hdeg]), hdeg]
 
-/-- Over `ℚ_[p]`, `1 - p⁻¹ X ^ 2` is irreducible, by the Newton polygon irreducibility criterion. -/
+/-- Over $`\mathbb{Q}_p`, $`1 - p^{-1} X^2` is irreducible, by the Newton polygon irreducibility
+criterion. -/
 theorem irreducible_one_sub_inv_p_X_sq :
     Irreducible (1 - C (p : ℚ_[p])⁻¹ * X ^ 2 : ℚ_[p][X]) := by
   refine irreducible_of_forall_mem_newtonSlopes_eq_div (v := padicRealValuation p)
@@ -246,7 +251,7 @@ theorem irreducible_one_sub_inv_p_X_sq :
   · rw [Multiset.mem_singleton.mp hm']
     norm_num
 
-/-- Over `ℚ_[p]`, `1 - p⁻¹ X ^ 2` does not split into linear factors. -/
+/-- Over $`\mathbb{Q}_p`, $`1 - p^{-1} X^2` does not split into linear factors. -/
 theorem not_splits_one_sub_inv_p_X_sq :
     ¬ (1 - C (p : ℚ_[p])⁻¹ * X ^ 2 : ℚ_[p][X]).Splits := by
   intro hsp
@@ -254,8 +259,9 @@ theorem not_splits_one_sub_inv_p_X_sq :
   rw [natDegree_one_sub_inv_p_X_sq] at h1
   omega
 
-/-- In any field extension `L` of `ℚ_[p]` containing a square root `π` of `p`, the polynomial
-`1 - p⁻¹ X ^ 2` splits into linear factors `(1 - π⁻¹ X) * (1 + π⁻¹ X)`. -/
+/-- In any field extension {lean}`L` of $`\mathbb{Q}_p` containing a square root {lean}`π` of
+{lean}`p`, the polynomial $`1 - p^{-1} X^2` splits into linear factors
+$`(1 - \pi^{-1}(X)) \cdot (1 + \pi^{-1}(X))`. -/
 theorem splits_map_one_sub_inv_p_X_sq_of_sq_eq {L : Type*} [Field L] [Algebra ℚ_[p] L]
     {π : L} (hπ : π ^ 2 = algebraMap ℚ_[p] L p) :
     ((1 - C (p : ℚ_[p])⁻¹ * X ^ 2 : ℚ_[p][X]).map (algebraMap ℚ_[p] L)).Splits := by

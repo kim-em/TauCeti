@@ -8,12 +8,16 @@ module
 import TauCeti.RingTheory.Idempotented.Unital
 import Mathlib.Algebra.Algebra.Unitization
 
+set_option doc.verso true
+
 /-!
 # Checks for nondegenerate modules over a unital algebra
 
-* For `H = A` unital, `NondegMod A A ≌ ModuleCat A`.
-* The unitization `ℤ ⊕ ℤ`, as a module over itself, is not nondegenerate: `1 ∈ H` sends the unit
-  `(1, 0)` to `(0, 1)`. So `NondegMod A H` is a proper subcategory of the modules over `A ⊕ H`.
+* For $`H = A` unital, $`\operatorname{NondegMod}(A, A)` is equivalent (as a category) to
+  $`\operatorname{ModuleCat}(A)`.
+* The unitization $`\mathbb{Z} \oplus \mathbb{Z}`, as a module over itself, is not nondegenerate:
+  $`1 \in H` sends the unit $`(1, 0)` to $`(0, 1)`. So $`\operatorname{NondegMod}(A, H)` is a proper
+  subcategory of the modules over $`A \oplus H`.
 -/
 
 open CategoryTheory TauCeti

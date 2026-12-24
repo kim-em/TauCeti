@@ -8,21 +8,28 @@ module
 public import TauCeti.Algebra.TrivSqZeroExt.SymmetricBimodule
 public import TauCeti.RingTheory.DeltaRing.TrivSqZeroExt
 
+set_option doc.verso true
+
 /-!
-# Checks for the `δ`-structures on `ℤ ⊕ ZMod 2 ε`
+# Checks for the $`\delta`-structures on $`\mathbb{Z} \oplus \operatorname{ZMod}(2)\,\varepsilon`
 
-These examples exercise the `2`-`δ`-structures `δ_c (a, b) = ((a - a ^ 2) / 2, (c - ā) b)` on
-the square-zero extension `ℤ ⊕ ZMod 2 ε`, a ring of characteristic zero with `2`-torsion, for
-`c : ZMod 2`. The opposite action of `ℤ` on `ZMod 2` is the integer action.
+These examples exercise the $`2`-$`\delta`-structures
+$`\delta_c(a, b) = \left(\frac{a - a^2}{2}, (c - \bar{a})\, b\right)` on the square-zero extension
+$`\mathbb{Z} \oplus \operatorname{ZMod}(2)\,\varepsilon`, a ring of characteristic zero with
+$`2`-torsion, for $`c` in {lean}`ZMod 2`. The opposite action of $`\mathbb{Z}` on {lean}`ZMod 2` is
+the integer action.
 
-* `δ_c ε = c ε`, and `δ_c (1 + ε) = (c - 1) ε`, which differs from `δ_c 1 + δ_c ε = c ε`: the
-  addition correction `-(1 * ε) = -ε` is needed.
-* The inclusion of `ℤ` is a `δ`-map, and so is the projection to `ℤ`; for the projection this
-  follows from its compatibility with the Frobenius lifts since `2` is a nonzerodivisor on `ℤ`,
-  although the source has `2`-torsion.
-* The parameters `0` and `1` give `δ₀ ε = 0` and `δ₁ ε = ε ≠ 0`, but both Frobenius lifts are
-  `(a, b) ↦ (a, 0)`. So the identity intertwines the Frobenius lifts without being a `δ`-map,
-  and for `δ₁` the element `ε` has `φ ε = ε ^ 2 = 0` but `δ₁ ε ≠ 0`.
+* $`\delta_c \varepsilon = c \varepsilon`, and $`\delta_c (1 + \varepsilon) = (c - 1) \varepsilon`,
+  which differs from $`\delta_c 1 + \delta_c \varepsilon = c \varepsilon`: the addition correction
+  $`-(1 \cdot \varepsilon) = -\varepsilon` is needed.
+* The inclusion of $`\mathbb{Z}` is a $`\delta`-map, and so is the projection to $`\mathbb{Z}`; for
+  the projection this follows from its compatibility with the Frobenius lifts since $`2` is a
+  nonzerodivisor on $`\mathbb{Z}`, although the source has $`2`-torsion.
+* The parameters $`0` and $`1` give $`\delta_0 \varepsilon = 0` and
+  $`\delta_1 \varepsilon = \varepsilon \ne 0`, but both Frobenius lifts are
+  $`(a, b) \mapsto (a, 0)`. So the identity intertwines the Frobenius lifts without being a
+  $`\delta`-map, and for $`\delta_1` the element $`\varepsilon` has
+  $`\varphi \varepsilon = \varepsilon^2 = 0` but $`\delta_1 \varepsilon \ne 0`.
 -/
 
 public section

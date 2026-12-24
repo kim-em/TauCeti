@@ -7,13 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.WeilDeligne.Operations
 
+set_option doc.verso true
+
 /-!
 # Checks for operations on raw Weil–Deligne parameters
 
-* Duality changes `N` to `-Nᵗ`, and double duality recovers `N` through the evaluation map.
+* Duality changes $`N` to $`-N^t`, and double duality recovers $`N` through the evaluation map.
 * Tensoring two rank-one parameters gives the product character with zero monodromy, since a
   nilpotent endomorphism of a line is zero.
-* The sum has monodromy `N ⊕ N'`, and twisting by a character leaves the monodromy unchanged.
+* The sum has monodromy $`N \oplus N'`, and twisting by a character leaves the monodromy unchanged.
 -/
 
 public section

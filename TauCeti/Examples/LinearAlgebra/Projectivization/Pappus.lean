@@ -9,16 +9,19 @@ public import Mathlib.Algebra.Quaternion
 public import TauCeti.LinearAlgebra.Projectivization.Pappus
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.RingTheory.LittleWedderburn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Pappus' theorem
 
 * Pappus' theorem holds in every projective space over a finite division ring, since such a ring
-  is a field (`TauCeti.Examples.ProjectivizationPappus.isPappian_of_finite`).
-* Pappus' theorem holds in the projective plane over `ℚ`
-  (`TauCeti.Examples.ProjectivizationPappus.isPappian_rat`).
-* Pappus' theorem fails in the projective plane over the rational quaternions, since `i j ≠ j i`
-  (`TauCeti.Examples.ProjectivizationPappus.not_isPappian_quaternion`).
+  is a field ({forward}`TauCeti.Examples.ProjectivizationPappus.isPappian_of_finite`).
+* Pappus' theorem holds in the projective plane over $`\mathbb{Q}`
+  ({forward}`TauCeti.Examples.ProjectivizationPappus.isPappian_rat`).
+* Pappus' theorem fails in the projective plane over the rational quaternions, since $`i j \ne j i`
+  ({forward}`TauCeti.Examples.ProjectivizationPappus.not_isPappian_quaternion`).
 -/
 
 open Projectivization
@@ -33,7 +36,7 @@ theorem isPappian_of_finite (K V : Type*) [DivisionRing K] [Finite K] [AddCommGr
     [Module K V] : IsPappian K V :=
   isPappian K V
 
-/-- Pappus' theorem holds in the projective plane over `ℚ`. -/
+/-- Pappus' theorem holds in the projective plane over $`\mathbb{Q}`. -/
 theorem isPappian_rat : IsPappian ℚ (Fin 3 → ℚ) :=
   isPappian ℚ _
 

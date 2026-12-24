@@ -9,23 +9,38 @@ public import TauCeti.Examples.NumberTheory.NumberField.CMType.GaussianRationals
 public import TauCeti.NumberTheory.NumberField.CMType.Prod
 public import TauCeti.RingTheory.Etale.Field
 public import TauCeti.RingTheory.Etale.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reflex norm of a CM type on `ℚ(i) × ℚ(i)`
+# The reflex norm of a CM type on $`\mathbb{Q}(i) \times \mathbb{Q}(i)`
 
-This file checks the reflex norm of `TauCeti.CMType` on the CM algebra `E = ℚ(i) × ℚ(i)`, which is
-not a field, with the CM type `Ψ = TauCeti.CMType.prod Φ ιΦ`
-(`TauCeti.GaussianRationalsCMType.Square.Ψ`) made of `Φ = {i ↦ I}` on the first factor and
-`ιΦ = {i ↦ -I}` on the second.
+This file checks the reflex norm of {name}`TauCeti.CMType` on the CM algebra
+$`E = \mathbb{Q}(i) \times \mathbb{Q}(i)`, which is not a field, with the CM type
+$`\Psi = \operatorname{prod}(\Phi, \iota\Phi)` (see {name}`TauCeti.CMType.prod`)
+({forward}`TauCeti.GaussianRationalsCMType.Square.Ψ`) made of $`\Phi = \{i \mapsto I\}` on the first
+factor and $`\iota\Phi = \{i \mapsto -I\}` on the second.
 
-The embeddings of `E` factor through the projections (`RingHom.exists_eq_comp_fst_or_snd`) and have
-nonzero kernels (`TauCeti.GaussianRationalsCMType.Square.ker_ne_bot`), so no embedding of `E` has an
-inverse. The reflex field of `Ψ` is `ℚ(I)` (`reflexField_Ψ`), and the reflex norm `N_Ψ : ℚ(I) → E`
-is the pair of the reflex norms of the Gaussian field, `N_Ψ(a) = (N_Φ(a), N_{ιΦ}(a))`
-(`reflexNorm_Ψ_eq_prod`); for instance `N_Ψ(2 + I) = (2 + i, 2 - i)` (`reflexNorm_Ψ_two_add_I`). The
-representation of `E` over `ℚ(I)` with the type trace is `E` itself, with `a ∈ ℚ(I)` acting by
-`σ a = (φ⁻¹ a, (ιφ)⁻¹ a)` (`reflexNorm_Ψ`): no inverse of an embedding of `E` is used, only the
-inverses of the isomorphisms `θ₁, θ₂ : ℚ(i) ≃ ℚ(I)` of the factors.
+The embeddings of {forward (full := TauCeti.GaussianRationalsCMType.Square.E)}`E` factor through the
+projections ({name}`RingHom.exists_eq_comp_fst_or_snd`) and have nonzero kernels
+({forward}`TauCeti.GaussianRationalsCMType.Square.ker_ne_bot`), so no embedding of
+{forward (full := TauCeti.GaussianRationalsCMType.Square.E)}`E` has an inverse. The reflex field of
+{forward (full := TauCeti.GaussianRationalsCMType.Square.Ψ)}`Ψ` is $`\mathbb{Q}(I)`
+({forward (full := TauCeti.GaussianRationalsCMType.Square.reflexField_Ψ)}`reflexField_Ψ`), and the
+reflex norm $`N_{\Psi} : \mathbb{Q}(I) \to E` is the pair of the reflex norms of the Gaussian field,
+$`N_{\Psi}(a) = (N_{\Phi}(a), N_{\iota\Phi}(a))`
+({forward (full := TauCeti.GaussianRationalsCMType.Square.reflexNorm_Ψ_eq_prod)}`reflexNorm_Ψ_eq_prod`);
+for instance $`N_{\Psi}(2 + I) = (2 + i, 2 - i)`
+({forward (full := TauCeti.GaussianRationalsCMType.Square.reflexNorm_Ψ_two_add_I)}`reflexNorm_Ψ_two_add_I`).
+The representation of {forward (full := TauCeti.GaussianRationalsCMType.Square.E)}`E` over
+$`\mathbb{Q}(I)` with the type trace is
+{forward (full := TauCeti.GaussianRationalsCMType.Square.E)}`E` itself, with $`a \in \mathbb{Q}(I)`
+acting by $`\sigma(a) = (\varphi^{-1}(a), (\iota\varphi)^{-1}(a))`
+({forward (full := TauCeti.GaussianRationalsCMType.Square.reflexNorm_Ψ)}`reflexNorm_Ψ`): no inverse
+of an embedding of {forward (full := TauCeti.GaussianRationalsCMType.Square.E)}`E` is used, only the
+inverses of the isomorphisms $`\theta_1, \theta_2 : \mathbb{Q}(i) \simeq \mathbb{Q}(I)` of the
+factors.
 -/
 
 public section
@@ -34,26 +49,28 @@ open NumberField IntermediateField
 
 namespace TauCeti.GaussianRationalsCMType.Square
 
-/-- The CM algebra `ℚ(i) × ℚ(i)`. -/
+/-- The CM algebra $`\mathbb{Q}(i) \times \mathbb{Q}(i)`. -/
 abbrev E : Type := K × K
 
 -- A number field is étale over `ℚ`, so `ℚ(i) × ℚ(i)` is too (`TauCeti.Algebra.Etale.prod`); hence
 -- it is formally unramified over `ℚ` and its reflex norms are defined.
 attribute [local instance] Algebra.Etale.of_isSeparable
 
-/-- The CM type `Ψ = {φ ∘ fst, ιφ ∘ snd}` on `ℚ(i) × ℚ(i)`: `Φ = {i ↦ I}` on the first factor and
-`ιΦ = {i ↦ -I}` on the second. -/
+/-- The CM type
+$`\Psi = \{\varphi \circ \operatorname{fst}, \iota\varphi \circ \operatorname{snd}\}` on
+$`\mathbb{Q}(i) \times \mathbb{Q}(i)`: $`\Phi = \{i \mapsto I\}` on the first factor and
+$`\iota\Phi = \{i \mapsto -I\}` on the second. -/
 noncomputable def Ψ : CMType E := CMType.prod Φ (star Φ)
 
-/-! Embeddings of `ℚ(i) × ℚ(i)` factor through the projections
-(`RingHom.exists_eq_comp_fst_or_snd`). -/
+/-! Embeddings of $`\mathbb{Q}(i) \times \mathbb{Q}(i)` factor through the projections
+({name}`RingHom.exists_eq_comp_fst_or_snd`). -/
 
 example (ψ : E →+* ℂ) :
     (∃ ψ' : K →+* ℂ, ψ = ψ'.comp (RingHom.fst K K)) ∨
       ∃ ψ' : K →+* ℂ, ψ = ψ'.comp (RingHom.snd K K) :=
   RingHom.exists_eq_comp_fst_or_snd ψ
 
-/-- **Embeddings of `ℚ(i) × ℚ(i)` have nonzero kernels.** -/
+/-- *Embeddings of $`\mathbb{Q}(i) \times \mathbb{Q}(i)` have nonzero kernels.* -/
 theorem ker_ne_bot (ψ : E →+* ℂ) : RingHom.ker ψ ≠ ⊥ := by
   intro h
   -- `(1, 0) * (0, 1) = 0`, so `ψ` kills `(1, 0)` or `(0, 1)`.
@@ -61,11 +78,12 @@ theorem ker_ne_bot (ψ : E →+* ℂ) : RingHom.ker ψ ≠ ⊥ := by
   rcases mul_eq_zero.1 h1 with h0 | h0 <;>
     simpa [Prod.ext_iff] using (RingHom.injective_iff_ker_eq_bot ψ).2 h (h0.trans (map_zero ψ).symm)
 
-/-- The reflex field of `Ψ` is the compositum of those of `Φ` and `ιΦ`, both `ℚ(I)`. -/
+/-- The reflex field of {name}`Ψ` is the compositum of those of {name}`Φ` and $`\iota\Phi`, both
+$`\mathbb{Q}(I)`. -/
 theorem reflexField_Ψ : Ψ.reflexField = Φ.reflexField := by
   simp [Ψ, CMType.reflexField_star]
 
-/-- `φ` maps `ℚ(i)` onto the reflex field. -/
+/-- {name}`φ` maps $`\mathbb{Q}(i)` onto the reflex field. -/
 noncomputable def θ₁ : K ≃+* Φ.reflexField :=
   ((AlgEquiv.ofInjectiveField φ.toRatAlgHom).trans
     (IntermediateField.equivOfEq
@@ -78,7 +96,7 @@ theorem coe_θ₁ (c : K) : (θ₁ c : ℂ) = φ c := (rfl)
 theorem φ_θ₁_symm (a : Φ.reflexField) : φ (θ₁.symm a) = a := by
   rw [← coe_θ₁, RingEquiv.apply_symm_apply]
 
-/-- `ιφ` maps `ℚ(i)` onto the reflex field. -/
+/-- $`\iota\varphi` maps $`\mathbb{Q}(i)` onto the reflex field. -/
 noncomputable def θ₂ : K ≃+* Φ.reflexField :=
   ((AlgEquiv.ofInjectiveField (star φ).toRatAlgHom).trans
     (IntermediateField.equivOfEq
@@ -91,13 +109,16 @@ theorem coe_θ₂ (c : K) : (θ₂ c : ℂ) = star φ c := (rfl)
 theorem star_φ_θ₂_symm (a : Φ.reflexField) : star φ (θ₂.symm a) = a := by
   rw [← coe_θ₂, RingEquiv.apply_symm_apply]
 
-/-- The reflex field `ℚ(I)` acting on `ℚ(i) × ℚ(i)` through `(θ₁⁻¹, θ₂⁻¹)`. -/
+/-- The reflex field $`\mathbb{Q}(I)` acting on $`\mathbb{Q}(i) \times \mathbb{Q}(i)` through
+$`(\theta_1^{-1}, \theta_2^{-1})`. -/
 noncomputable def σ : Φ.reflexField →+* E := θ₁.symm.toRingHom.prod θ₂.symm.toRingHom
 
 @[simp]
 theorem σ_apply (a : Φ.reflexField) : σ a = (θ₁.symm a, θ₂.symm a) := (rfl)
 
-/-- **The reflex norm of `Ψ`:** `N_Ψ(a) = (θ₁⁻¹ a, θ₂⁻¹ a) = (φ⁻¹ a, (ιφ)⁻¹ a)`. -/
+/-- *The reflex norm of {name}`Ψ`:*
+$`N_{\Psi}(a) = (\theta_1^{-1}(a), \theta_2^{-1}(a)) = (\varphi^{-1}(a), (\iota\varphi)^{-1}(a))`.
+-/
 theorem reflexNorm_Ψ (a : Φ.reflexField) :
     Ψ.reflexNorm reflexField_Ψ.le a = σ a := by
   -- `N_Ψ(a)` is the determinant of `a` on `ℚ(i) × ℚ(i)`, free of rank one over itself, with `ℚ(I)`
@@ -125,8 +146,8 @@ theorem reflexNorm_Ψ (a : Φ.reflexField) :
   rw [CMType.reflexNorm_eq_smulDet Ψ _ E htr,
     smulDet_eq_pow_of_smul_eq (c := σ a) fun v ↦ hsmul a v, Module.finrank_self, pow_one]
 
-/-- **The reflex norm of `Ψ` is the pair of the Gaussian reflex norms** of `Φ` and `ιΦ`:
-`N_Ψ(a) = (N_Φ(a), N_{ιΦ}(a))`. -/
+/-- *The reflex norm of {name}`Ψ` is the pair of the Gaussian reflex norms* of {name}`Φ` and
+$`\iota\Phi`: $`N_{\Psi}(a) = (N_{\Phi}(a), N_{\iota\Phi}(a))`. -/
 theorem reflexNorm_Ψ_eq_prod (a : Φ.reflexField) :
     Ψ.reflexNorm reflexField_Ψ.le a =
       (Φ.reflexNorm le_rfl a,
@@ -135,7 +156,7 @@ theorem reflexNorm_Ψ_eq_prod (a : Φ.reflexField) :
   exact Prod.ext (CMType.reflexNorm_apply_of_coe_eq_singleton coe_Φ (φ_θ₁_symm a).symm).symm
     (CMType.reflexNorm_apply_of_coe_eq_singleton coe_star_Φ (star_φ_θ₂_symm a).symm).symm
 
-/-- **The Check `N_Ψ(2 + I) = (2 + i, 2 - i)`.** -/
+/-- *The Check $`N_{\Psi}(2 + I) = (2 + i, 2 - i)`.* -/
 theorem reflexNorm_Ψ_two_add_I (h : 2 + Complex.I ∈ Φ.reflexField) :
     Ψ.reflexNorm reflexField_Ψ.le ⟨2 + Complex.I, h⟩ = (2 + ζ, 2 - ζ) := by
   rw [reflexNorm_Ψ, σ_apply]

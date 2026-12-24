@@ -9,25 +9,30 @@ public import TauCeti.Probability.Distributions.Gaussian.IsoperimetricProfile
 public import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Gaussian isoperimetric function and the orthogonal splitting
 
-Checks of the one-dimensional Gaussian isoperimetric function `I = φ ∘ Φ⁻¹`
-(`TauCeti.Probability.gaussianIsoperimetricProfile`) and of the orthogonal splitting of the
+Checks of the one-dimensional Gaussian isoperimetric function $`I = \varphi \circ \Phi^{-1}`
+({name}`TauCeti.Probability.gaussianIsoperimetricProfile`) and of the orthogonal splitting of the
 standard Gaussian measure:
 
-* `I(1 - Φ(1)) = φ(1)` and `I(1/3) = I(2/3)`;
-* the quantile of the standard Gaussian law takes the value `0` at the levels `0` and `1`, where
-  `φ` of it would be `φ(0) ≠ 0`, so the separate definition `I(0) = I(1) = 0` is forced;
-* `I'(3/10) = -Φ⁻¹(3/10)` and `I''(3/10) = -1/I(3/10)`;
-* in `ℝ²`, `γ({x₁ + x₂ < √2}) = Φ(1)`, by projection onto `(e₁ + e₂)/√2`;
-* on the plane `{x ∈ ℝ³ | x₁ + x₂ + x₃ = 0}`, the coordinate `√(3/2) x₁` has the standard
-  normal law, with the factor `√(q/(q-1))` at `q = 3`;
-* the splittings along `F = {0}` and `F = E`, where the standard Gaussian on the zero factor is
-  the Dirac mass `δ₀`;
-* the standard Gaussian on `ℝ²` has the density `multivariateGaussianPDF 0 1`, whose value at the
-  origin is `(2π)⁻¹`.
+* $`I(1 - \Phi(1)) = \varphi(1)` and $`I(1/3) = I(2/3)`;
+* the quantile of the standard Gaussian law takes the value $`0` at the levels $`0` and $`1`, where
+  $`\varphi` of it would be $`\varphi(0) \ne 0`, so the separate definition $`I(0) = I(1) = 0` is
+  forced;
+* $`I'(3/10) = -\Phi^{-1}(3/10)` and $`I''(3/10) = -1/I(3/10)`;
+* in $`\mathbb{R}^2`, $`\gamma(\{x_1 + x_2 < \sqrt{2}\}) = \Phi(1)`, by projection onto
+  $`(e_1 + e_2)/\sqrt{2}`;
+* on the plane $`\{x \in \mathbb{R}^3 \mid x_1 + x_2 + x_3 = 0\}`, the coordinate $`\sqrt{3/2} x_1`
+  has the standard normal law, with the factor {forward_lean}`√(q/(q-1))` at $`q = 3`;
+* the splittings along $`F = \{0\}` and $`F = E`, where the standard Gaussian on the zero factor is
+  the Dirac mass $`\delta_0`;
+* the standard Gaussian on $`\mathbb{R}^2` has the density
+  $`\operatorname{multivariateGaussianPDF}(0, 1)`, whose value at the origin is $`(2\pi)^{-1}`.
 -/
 
 open MeasureTheory ProbabilityTheory Real Set TauCeti.Probability
@@ -88,11 +93,12 @@ example : (stdGaussian (EuclideanSpace ℝ (Fin 2))).real {x | x 0 + x 1 < √2}
     EuclideanSpace.inner_single_right, conj_trivial, one_mul]
   rw [inv_mul_lt_iff₀ h2, mul_one]
 
-/-- The plane `{x ∈ ℝ³ | x₁ + x₂ + x₃ = 0}`, the orthogonal complement of `(1, 1, 1)`. -/
+/-- The plane $`\{x \in \mathbb{R}^3 \mid x_1 + x_2 + x_3 = 0\}`, the orthogonal complement of
+$`(1, 1, 1)`. -/
 abbrev sumZeroPlane : Submodule ℝ (EuclideanSpace ℝ (Fin 3)) :=
   (ℝ ∙ (!₂[1, 1, 1] : EuclideanSpace ℝ (Fin 3)))ᗮ
 
-/-- The projection `(2/3, -1/3, -1/3)` of `e₁` to the plane, rescaled to a unit vector. -/
+/-- The projection $`(2/3, -1/3, -1/3)` of $`e_1` to the plane, rescaled to a unit vector. -/
 private noncomputable def unitVec : sumZeroPlane :=
   ⟨√(3 / 2) • !₂[2 / 3, -1 / 3, -1 / 3], by
     rw [Submodule.mem_orthogonal_singleton_iff_inner_right]

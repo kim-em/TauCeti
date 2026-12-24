@@ -8,19 +8,23 @@ module
 import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Parity
 import Mathlib.Algebra.CharP.Two
 
+set_option doc.verso true
+
 /-!
 # Checks for the parity of coweights and the fusion sign
 
-The parity `ε(μ) = ⟨2ρ, μ⟩ mod 2` of a tuple of coweights is additive over the legs, so the unit
-tuple is even for every set of legs, and the parity of a disjoint union of legs is the sum of the
-parities of its parts. For `GL_2` the minuscule coweight `(1, 0)`, whose Schubert variety is the
-projective line `ℙ¹` (the same as for the minuscule coweight of `PGL_2`), has dimension `1` and is
-odd. Two such legs have total dimension `2` and are even, as is their collision `(2, 0)`; reading
-off the parity of a single leg would give `1`.
+The parity $`\varepsilon(\mu) = \langle 2\rho, \mu \rangle \bmod 2` of a tuple of coweights is
+additive over the legs, so the unit tuple is even for every set of legs, and the parity of a
+disjoint union of legs is the sum of the parities of its parts. For $`\operatorname{GL}_2` the
+minuscule coweight $`(1, 0)`, whose Schubert variety is the projective line $`\mathbb{P}^1` (the
+same as for the minuscule coweight of $`\operatorname{PGL}_2`), has dimension $`1` and is odd. Two
+such legs have total dimension $`2` and are even, as is their collision $`(2, 0)`; reading off the
+parity of a single leg would give $`1`.
 
 The commutativity constraint of the fusion product is corrected by Mathlib's sign
-`(-1 : ℤˣ) ^ (e * f)` for parities `e f : ZMod 2`. It is `-1` exactly at the odd/odd pair, it is
-multiplicative in each slot (`uzpow_add`), and its image in a field of characteristic two is `1`.
+$`(-1 : \mathbb{Z}^x)^{e \cdot f}` for parities $`e, f` in {lean}`ZMod 2`. It is $`-1` exactly at
+the odd/odd pair, it is multiplicative in each slot ({name}`uzpow_add`), and its image in a field of
+characteristic two is $`1`.
 -/
 
 open RootPairing TauCeti TauCeti.GeneralLinear

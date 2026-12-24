@@ -7,11 +7,13 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Map.Basic
 
+set_option doc.verso true
+
 /-!
 # Using the functoriality of completed tensor products
 
 The induced map of completed tensor rings computes on algebraic tensors through the public
-`simp` set, fixes every element for identity data, and is zero when the target has a zero
+{tactic}`simp` set, fixes every element for identity data, and is zero when the target has a zero
 factor.
 -/
 

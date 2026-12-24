@@ -7,6 +7,8 @@ module
 
 import TauCeti.MeasureTheory.Constructions.Polish.Graph
 
+set_option doc.verso true
+
 /-!
 # Evaluating functions from their Borel graphs
 

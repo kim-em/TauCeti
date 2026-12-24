@@ -17,39 +17,53 @@ import TauCeti.NumberTheory.ModularForms.Basic
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Elliptic.Gamma.One
 import TauCeti.NumberTheory.ModularForms.EllipticPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the auxiliary-level descent of the characteristic-zero comparison
 
-At the levels `N ≤ 3`, the comparison of arithmetic and analytic modular forms in characteristic
-zero passes through an auxiliary level `M ≥ 4` prime to `N`: `M = 4` for `N = 1` or `3`, and
-`M = 5` for `N = 2`. Then `Γ₁(N) ⊓ Γ₁(M) = Γ₁(N M)` (`CongruenceSubgroup.Gamma1_lcm_eq_inf`), and an
-analytic form on `Γ₁(N)` is a form on `Γ₁(N M)` fixed by the slash action of `Γ₁(N)`
-(`ModularForm.mem_range_restrictₗ_iff`). These checks evaluate that analytic half at the
-auxiliary levels. Their arithmetic half, the descent of rules on `μ_N`-structures, needs the
+At the levels $`N \le 3`, the comparison of arithmetic and analytic modular forms in characteristic
+zero passes through an auxiliary level $`M \ge 4` prime to $`N`: $`M = 4` for $`N = 1` or $`3`, and
+$`M = 5` for $`N = 2`. Then $`\Gamma_1(N) \sqcap \Gamma_1(M) = \Gamma_1(N M)`
+({name}`CongruenceSubgroup.Gamma1_lcm_eq_inf`), and an analytic form on $`\Gamma_1(N)` is a form on
+$`\Gamma_1(N M)` fixed by the slash action of $`\Gamma_1(N)`
+({name}`ModularForm.mem_range_restrictₗ_iff`). These checks evaluate that analytic half at the
+auxiliary levels. Their arithmetic half, the descent of rules on $`\mu_N`-structures, needs the
 arithmetic modular forms themselves.
 
 ## Main results
 
-* **The point `i` at the auxiliary level `4` of `N = 1`.** A form on `Γ₁(4)` fixed by the slash
-  action of `SL(2, ℤ)` comes from level one (`mem_range_restrictₗ_iff_forall_slash_eq`) and
-  satisfies `f i = i ^ (-k) f i` (`apply_I_eq_I_zpow_neg_mul`), so it vanishes at `i` unless
-  `4 ∣ k` (`apply_I_eq_zero_of_forall_slash_eq`). Restricted to `Γ₁(4)`, `E₆` vanishes at `i`
-  (`restrict_E₆_apply_I`) while `Δ` does not (`restrict_discriminant_apply_I_ne_zero`). Only the
-  identity of `Γ₁(4)` fixes `i`, and `Γ₁(4)` alone forces no zero there: `E₆(2 z)` is a form of
-  weight `6` on `Γ₁(4)` that does not vanish at `i`
-  (`stabilizer_I_eq_bot_and_levelRaise_E₆_apply_I_ne_zero`), as `2 i` is not on the orbit of `i`
-  (`smul_I_ne_scaleGL_two_smul_I`).
-* **The auxiliary levels.** `Γ₁(1) ⊓ Γ₁(4) = Γ₁(4)`, `Γ₁(2) ⊓ Γ₁(5) = Γ₁(10)` and
-  `Γ₁(3) ⊓ Γ₁(4) = Γ₁(12)` (`Gamma1_inf_Gamma1_auxiliary`). At `N = 2` the level `4` would not do:
-  `Γ₁(2) ⊓ Γ₁(4) = Γ₁(4)` is not `Γ₁(2 M)` for any `M` prime to `2`
-  (`Gamma1_two_inf_Gamma1_four_ne_Gamma1_two_mul`).
+* *The point $`i` at the auxiliary level $`4` of $`N = 1`.* A form on $`\Gamma_1(4)` fixed by the
+  slash action of $`\operatorname{SL}(2, \mathbb{Z})` comes from level one
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.mem_range_restrictₗ_iff_forall_slash_eq)}`mem_range_restrictₗ_iff_forall_slash_eq`)
+  and satisfies $`f i = i^{-k} f i`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.apply_I_eq_I_zpow_neg_mul)}`apply_I_eq_I_zpow_neg_mul`),
+  so it vanishes at $`i` unless $`4 \mid k`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.apply_I_eq_zero_of_forall_slash_eq)}`apply_I_eq_zero_of_forall_slash_eq`).
+  Restricted to $`\Gamma_1(4)`, $`E_6` vanishes at $`i`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.restrict_E₆_apply_I)}`restrict_E₆_apply_I`)
+  while $`\Delta` does not
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.restrict_discriminant_apply_I_ne_zero)}`restrict_discriminant_apply_I_ne_zero`).
+  Only the identity of $`\Gamma_1(4)` fixes $`i`, and $`\Gamma_1(4)` alone forces no zero there:
+  $`E_6(2 z)` is a form of weight $`6` on $`\Gamma_1(4)` that does not vanish at $`i`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.stabilizer_I_eq_bot_and_levelRaise_E₆_apply_I_ne_zero)}`stabilizer_I_eq_bot_and_levelRaise_E₆_apply_I_ne_zero`),
+  as $`2 i` is not on the orbit of $`i`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.smul_I_ne_scaleGL_two_smul_I)}`smul_I_ne_scaleGL_two_smul_I`).
+* *The auxiliary levels.* $`\Gamma_1(1) \sqcap \Gamma_1(4) = \Gamma_1(4)`,
+  $`\Gamma_1(2) \sqcap \Gamma_1(5) = \Gamma_1(10)` and
+  $`\Gamma_1(3) \sqcap \Gamma_1(4) = \Gamma_1(12)`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.Gamma1_inf_Gamma1_auxiliary)}`Gamma1_inf_Gamma1_auxiliary`).
+  At $`N = 2` the level $`4` would not do: $`\Gamma_1(2) \sqcap \Gamma_1(4) = \Gamma_1(4)` is not
+  $`\Gamma_1(2 M)` for any $`M` prime to $`2`
+  ({forward (full := TauCeti.Examples.AuxiliaryLevel.Gamma1_two_inf_Gamma1_four_ne_Gamma1_two_mul)}`Gamma1_two_inf_Gamma1_four_ne_Gamma1_two_mul`).
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), §2.
-* J.-P. Serre, *A Course in Arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973, VII.3.
+* J.-P. Serre, _A Course in Arithmetic_, Graduate Texts in Mathematics 7, Springer, 1973, VII.3.
 -/
 
 public section
@@ -61,10 +75,11 @@ open scoped MatrixGroups ModularForm
 
 namespace TauCeti.Examples.AuxiliaryLevel
 
-/-! ### The point `i` at the auxiliary level `4` -/
+/-! ### The point $`i` at the auxiliary level $`4` -/
 
-/-- **Descent from the auxiliary level `4` to level one.** A form on `Γ₁(4)` is the restriction of
-a form of level one exactly when it is fixed by the slash action of `SL(2, ℤ)`. -/
+/-- *Descent from the auxiliary level $`4` to level one.* A form on $`\Gamma_1(4)` is the
+restriction of a form of level one exactly when it is fixed by the slash action of
+$`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem mem_range_restrictₗ_iff_forall_slash_eq {k : ℤ}
     (f : ModularForm ((Gamma1 4).map (mapGL ℝ)) k) :
     f ∈ LinearMap.range
@@ -74,8 +89,8 @@ theorem mem_range_restrictₗ_iff_forall_slash_eq {k : ℤ}
     Subgroup.IsArithmetic.isCusp_of_isCusp]
   exact ⟨fun h γ ↦ h _ ⟨γ, rfl⟩, by rintro h _ ⟨γ, rfl⟩; exact h γ⟩
 
-/-- **The transformation law at `i`.** A form on `Γ₁(4)` fixed by the slash action of `SL(2, ℤ)`
-satisfies `f i = i ^ (-k) f i`. -/
+/-- *The transformation law at $`i`.* A form on $`\Gamma_1(4)` fixed by the slash action of
+$`\operatorname{SL}(2, \mathbb{Z})` satisfies $`f i = i^{-k} f i`. -/
 theorem apply_I_eq_I_zpow_neg_mul {k : ℤ} (f : ModularForm ((Gamma1 4).map (mapGL ℝ)) k)
     (hf : ∀ γ : SL(2, ℤ), ⇑f ∣[k] γ = ⇑f) : f I = Complex.I ^ (-k) * f I := by
   -- `S` fixes `i`, with automorphy factor `denom S i = i`
@@ -85,8 +100,8 @@ theorem apply_I_eq_I_zpow_neg_mul {k : ℤ} (f : ModularForm ((Gamma1 4).map (ma
   rw [mul_comm]
   exact h.symm
 
-/-- **The forced zero at `i`.** A form on `Γ₁(4)` fixed by the slash action of `SL(2, ℤ)` vanishes
-at `i` unless `4 ∣ k`. -/
+/-- *The forced zero at $`i`.* A form on $`\Gamma_1(4)` fixed by the slash action of
+$`\operatorname{SL}(2, \mathbb{Z})` vanishes at $`i` unless $`4 \mid k`. -/
 theorem apply_I_eq_zero_of_forall_slash_eq {k : ℤ}
     (f : ModularForm ((Gamma1 4).map (mapGL ℝ)) k) (hf : ∀ γ : SL(2, ℤ), ⇑f ∣[k] γ = ⇑f)
     (hk : ¬(4 : ℤ) ∣ k) : f I = 0 := by
@@ -97,7 +112,7 @@ theorem apply_I_eq_zero_of_forall_slash_eq {k : ℤ}
       (by rintro _ ⟨γ, rfl⟩; exact hf γ)) hk
   rwa [ModularForm.coe_ofSlashInvariant] at h
 
-/-- **`E₆` at `i`.** Restricted to `Γ₁(4)`, `E₆` vanishes at `i`. -/
+/-- *$`E_6` at $`i`.* Restricted to $`\Gamma_1(4)`, $`E_6` vanishes at $`i`. -/
 theorem restrict_E₆_apply_I :
     ModularForm.restrict (Subgroup.map_le_range (mapGL ℝ) (Gamma1 4)) ModularForm.E₆ I = 0 := by
   -- `E₆` is fixed by the slash action of `SL(2, ℤ)`, and its weight `6` is not divisible by `4`
@@ -105,15 +120,16 @@ theorem restrict_E₆_apply_I :
   rw [ModularForm.coe_restrict, ModularForm.SL_slash]
   exact SlashInvariantFormClass.slash_action_eq ModularForm.E₆ _ ⟨γ, rfl⟩
 
-/-- **`Δ` at `i`.** Restricted to `Γ₁(4)`, `Δ`, of weight `12`, does not vanish at `i`: the
-exception `4 ∣ k` in `apply_I_eq_zero_of_forall_slash_eq` is needed. -/
+/-- *$`\Delta` at $`i`.* Restricted to $`\Gamma_1(4)`, $`\Delta`, of weight $`12`, does not vanish
+at $`i`: the exception $`4 \mid k` in {name}`apply_I_eq_zero_of_forall_slash_eq` is needed. -/
 theorem restrict_discriminant_apply_I_ne_zero :
     CuspForm.restrict (Subgroup.map_le_range (mapGL ℝ) (Gamma1 4))
       CuspForm.discriminant I ≠ 0 := by
   rw [CuspForm.coe_restrict, CuspForm.coe_discriminant]
   exact ModularForm.discriminant_ne_zero I
 
-/-- **`2 i` is not on the orbit of `i`.** No element of `SL(2, ℤ)` carries `i` to `2 i`. -/
+/-- *$`2 i` is not on the orbit of $`i`.* No element of $`\operatorname{SL}(2, \mathbb{Z})` carries
+$`i` to $`2 i`. -/
 theorem smul_I_ne_scaleGL_two_smul_I (γ : SL(2, ℤ)) : γ • I ≠ TauCeti.scaleGL 2 • I := by
   intro hγ
   -- `Im (γ • i) = 1 / (c ^ 2 + d ^ 2)` for `γ = (a, b; c, d)`, while `Im (2 i) = 2`
@@ -128,8 +144,9 @@ theorem smul_I_ne_scaleGL_two_smul_I (γ : SL(2, ℤ)) : γ • I ≠ TauCeti.sc
   have h1 : (2 * (γ 1 0 ^ 2 + γ 1 1 ^ 2) : ℤ) = 1 := by exact_mod_cast him
   omega
 
-/-- **`Γ₁(4)` alone imposes nothing at `i`.** Only the identity of `Γ₁(4)` fixes `i`, and `E₆(2 z)`,
-a form of weight `6` on `Γ₁(4)` (`TauCeti.ModularForm.levelRaise`), does not vanish at `i`. -/
+/-- *$`\Gamma_1(4)` alone imposes nothing at $`i`.* Only the identity of $`\Gamma_1(4)` fixes $`i`,
+and $`E_6(2 z)`, a form of weight $`6` on $`\Gamma_1(4)` ({name}`TauCeti.ModularForm.levelRaise`),
+does not vanish at $`i`. -/
 theorem stabilizer_I_eq_bot_and_levelRaise_E₆_apply_I_ne_zero :
     stabilizer (Gamma1 4) I = ⊥ ∧
       TauCeti.ModularForm.levelRaise 2
@@ -148,16 +165,16 @@ theorem stabilizer_I_eq_bot_and_levelRaise_E₆_apply_I_ne_zero :
 
 /-! ### The auxiliary levels -/
 
-/-- **The auxiliary levels.** With `M = 4` at `N = 1` and `N = 3`, and `M = 5` at `N = 2`,
-`Γ₁(N) ⊓ Γ₁(M) = Γ₁(N M)`. -/
+/-- *The auxiliary levels.* With $`M = 4` at $`N = 1` and $`N = 3`, and $`M = 5` at $`N = 2`,
+$`\Gamma_1(N) \sqcap \Gamma_1(M) = \Gamma_1(N M)`. -/
 theorem Gamma1_inf_Gamma1_auxiliary :
     Gamma1 1 ⊓ Gamma1 4 = Gamma1 4 ∧ Gamma1 2 ⊓ Gamma1 5 = Gamma1 10 ∧
       Gamma1 3 ⊓ Gamma1 4 = Gamma1 12 := by
   -- `M` is prime to `N`, so `Γ₁(N) ⊓ Γ₁(M) = Γ₁(lcm N M)`
   refine ⟨?_, ?_, ?_⟩ <;> rw [← Gamma1_lcm_eq_inf] <;> rfl
 
-/-- **The auxiliary level at `N = 2` cannot be `4`.** `Γ₁(2) ⊓ Γ₁(4)` is `Γ₁(4)`, which is not
-`Γ₁(2 M)` for any `M` prime to `2`. -/
+/-- *The auxiliary level at $`N = 2` cannot be $`4`.* $`\Gamma_1(2) \sqcap \Gamma_1(4)` is
+$`\Gamma_1(4)`, which is not $`\Gamma_1(2 M)` for any $`M` prime to $`2`. -/
 theorem Gamma1_two_inf_Gamma1_four_ne_Gamma1_two_mul :
     Gamma1 2 ⊓ Gamma1 4 = Gamma1 4 ∧
       ∀ M : ℕ, Nat.Coprime 2 M → Gamma1 2 ⊓ Gamma1 4 ≠ Gamma1 (2 * M) := by

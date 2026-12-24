@@ -11,17 +11,20 @@ import TauCeti.MeasureTheory.MeasurableSpace.Card
 import TauCeti.Topology.MetricSpace.Perfect
 import TauCeti.Topology.Perfect
 
+set_option doc.verso true
+
 /-!
 # Regression examples: perfect sets and cardinality
 
 These examples exercise the perfect set theorem for Borel sets and the cardinality bounds on
 concrete spaces:
 
-* the irrational numbers of `[0, 1]`, an uncountable Borel set that is neither open nor closed,
-  contain the range of a continuous injection of Cantor space and have `𝔠` elements;
-* Baire space `ℕ → ℕ`, as a nonempty perfect subset of itself, has `𝔠` elements;
-* every quotient of `ℝ` has at most `𝔠` classes; here the countable separation hypothesis is
-  found by instance search from the standard Borel structure of `ℝ`.
+* the irrational numbers of $`[0, 1]`, an uncountable Borel set that is neither open nor closed,
+  contain the range of a continuous injection of Cantor space and have $`\mathfrak{c}` elements;
+* Baire space $`\mathbb{N} \to \mathbb{N}`, as a nonempty perfect subset of itself, has
+  $`\mathfrak{c}` elements;
+* every quotient of $`\mathbb{R}` has at most $`\mathfrak{c}` classes; here the countable separation
+  hypothesis is found by instance search from the standard Borel structure of $`\mathbb{R}`.
 -/
 
 open Set Cardinal

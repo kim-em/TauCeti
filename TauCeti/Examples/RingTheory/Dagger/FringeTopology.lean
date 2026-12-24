@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Dagger.FringePresentation.Model
 
+set_option doc.verso true
+
 /-!
 # Checks for fringe neighborhoods on the overconvergent disc
 

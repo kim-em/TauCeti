@@ -8,21 +8,23 @@ module
 import Mathlib.Data.ZMod.Basic
 import TauCeti.RingTheory.AdicCompletion.FactorialPower
 
+set_option doc.verso true
+
 /-!
 # Checks for the factorial idempotent
 
 A finite ring is complete for the zero ideal, with finite quotients, so its factorial idempotents
-are the eventual values of the factorial powers. In `ZMod 6 ≃ ZMod 2 × ZMod 3`, multiplication by
-`2` is nilpotent on the first factor and invertible on the second, and its factorial idempotent
-is `4`, the idempotent cutting out the second factor. It is neither `0` nor `1`, so the factorial
-idempotent of a non-unit need not vanish. The nilpotent `2` of `ZMod 8` has factorial idempotent
-`0`, and the unit `3` of `ZMod 8` has factorial idempotent `1`.
+are the eventual values of the factorial powers. In {lean}`ZMod 6 ≃ ZMod 2 × ZMod 3`, multiplication
+by $`2` is nilpotent on the first factor and invertible on the second, and its factorial idempotent
+is $`4`, the idempotent cutting out the second factor. It is neither $`0` nor $`1`, so the factorial
+idempotent of a non-unit need not vanish. The nilpotent $`2` of {lean}`ZMod 8` has factorial
+idempotent $`0`, and the unit $`3` of {lean}`ZMod 8` has factorial idempotent $`1`.
 
-Skinner and Wiles' exponents `p ^ n * (p ^ m - 1)` separate the unit and the nilpotent factors in
-the same way. In `ZMod 25`, with `p = 5` and `m = 1`, the powers `2 ^ (5 ^ n * 4)` are eventually
-`1`, the first of them being `2 ^ 20 = 1`; in `ZMod 125` the powers `5 ^ (5 ^ n * 4)` are
-eventually `0`, as is already `5 ^ 3`. For `m = 0` all exponents vanish, and the powers of the
-nilpotent `5` are constantly `1` rather than its factorial idempotent `0`.
+Skinner and Wiles' exponents $`p^n \cdot (p^m - 1)` separate the unit and the nilpotent factors in
+the same way. In {lean}`ZMod 25`, with $`p = 5` and $`m = 1`, the powers $`2^{5^n \cdot 4}` are
+eventually $`1`, the first of them being $`2^{20} = 1`; in {lean}`ZMod 125` the powers
+$`5^{5^n \cdot 4}` are eventually $`0`, as is already $`5^3`. For $`m = 0` all exponents vanish, and
+the powers of the nilpotent $`5` are constantly $`1` rather than its factorial idempotent $`0`.
 -/
 
 namespace TauCeti.FactorialIdempotentChecks

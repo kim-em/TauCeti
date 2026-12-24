@@ -9,15 +9,18 @@ import Mathlib.NumberTheory.NumberField.Basic
 import TauCeti.RingTheory.IntegralClosure.MvPolynomial
 import TauCeti.RingTheory.Japanese
 
+set_option doc.verso true
+
 /-!
 # Examples of N-1 and Japanese domains
 
-Fields are Japanese, with no separability hypothesis on the extension. `ℤ`, the polynomial ring
-`ℚ[X]` and the ring of integers of a number field are Noetherian integrally closed domains of
-characteristic zero, hence Japanese and N-1. For `ℤ` the defining property applies to the fraction
-field `ℚ` rather than `FractionRing ℤ`: the integral closure of `ℤ` in any number field, in any
-universe, is a finite `ℤ`-module. Polynomial rings in finitely many variables over a Noetherian
-Japanese domain are Japanese again, in every characteristic.
+Fields are Japanese, with no separability hypothesis on the extension. $`\mathbb{Z}`, the polynomial
+ring $`\mathbb{Q}[X]` and the ring of integers of a number field are Noetherian integrally closed
+domains of characteristic zero, hence Japanese and N-1. For $`\mathbb{Z}` the defining property
+applies to the fraction field $`\mathbb{Q}` rather than {lean}`FractionRing ℤ`: the integral closure
+of $`\mathbb{Z}` in any number field, in any universe, is a finite $`\mathbb{Z}`-module. Polynomial
+rings in finitely many variables over a Noetherian Japanese domain are Japanese again, in every
+characteristic.
 -/
 
 open TauCeti.Ring NumberField

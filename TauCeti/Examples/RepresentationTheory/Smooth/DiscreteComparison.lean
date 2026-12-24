@@ -7,13 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.DiscreteComparison
 
+set_option doc.verso true
+
 /-!
 # Examples for smooth representations as discrete continuous representations
 
-The equivalence `SmoothRep A G ≌ SmoothDiscreteTopRep A G` sends a trivial representation to a
-trivial one and a zero representation to a zero object. For a discrete group every representation
-is smooth, so every object of `Rep A G` reaches `SmoothDiscreteTopRep A G`, and the comparison
-identifies both the underlying module and the action through one linear equivalence.
+The equivalence {name}`TauCeti.SmoothRep.equivSmoothDiscreteTopRep` between
+{name}`TauCeti.SmoothRep` and {name}`TauCeti.SmoothDiscreteTopRep` sends a trivial representation
+to a trivial one and a zero representation to a zero object. For a discrete group every
+representation is smooth, so every object of {name}`Rep` reaches
+{name}`TauCeti.SmoothDiscreteTopRep`, and the comparison identifies both the underlying module
+and the action through one linear equivalence.
 -/
 
 public section

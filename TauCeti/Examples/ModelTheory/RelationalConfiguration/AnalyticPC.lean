@@ -8,15 +8,19 @@ module
 import Mathlib.Analysis.Real.Cardinality
 public import TauCeti.ModelTheory.RelationalConfiguration.AnalyticPC
 
+set_option doc.verso true
+
 /-!
 # Examples: an invariant analytic class that is not a projective class
 
-Take unary predicates `P_r`, one for each real number `r`. The code on `ℕ` in which every `P_r` is
-empty is fixed by every permutation of `ℕ`, so its singleton is an isomorphism-invariant class of
-codes, and the singleton is analytic. But a single `L_{ω₁ω}` sentence mentions only countably many
-of the `P_r`, so the singleton is not the projective class of any sentence along
-`LHom.sumInl : L →ᴸ L.sum W`. The forward direction of the analytic characterization (an invariant
-analytic class is a projective class) therefore needs countably many relation symbols.
+Take unary predicates $`P_r`, one for each real number $`r`. The code on $`\mathbb{N}` in which
+every $`P_r` is empty is fixed by every permutation of $`\mathbb{N}`, so its singleton is an
+isomorphism-invariant class of codes, and the singleton is analytic. But a single
+$`L_{\omega_1\omega}` sentence mentions only countably many of the $`P_r`, so the singleton is not
+the projective class of any sentence along
+{name}`FirstOrder.Language.LHom.sumInl`, the inclusion of $`L` into $`L \oplus W`. The forward
+direction of the analytic characterization (an invariant analytic class is a projective class)
+therefore needs countably many relation symbols.
 -/
 
 public section
@@ -25,7 +29,7 @@ open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration MeasureTheor
 
 namespace TauCeti.AnalyticPCExample
 
-/-- The relational language with one unary predicate `P_r` for each real number `r`. -/
+/-- The relational language with one unary predicate $`P_r` for each real number $`r`. -/
 @[expose] def realPredicates : Language where
   Functions _ := Empty
   Relations
@@ -34,19 +38,19 @@ namespace TauCeti.AnalyticPCExample
 
 instance : realPredicates.IsRelational := fun _ => inferInstanceAs (IsEmpty Empty)
 
-/-- `realPredicates` has no nullary relation symbols. -/
+/-- {name}`realPredicates` has no nullary relation symbols. -/
 instance : IsEmpty (realPredicates.Relations 0) := inferInstanceAs (IsEmpty Empty)
 
-/-- `realPredicates` has no relation symbols of arity two or more. -/
+/-- {name}`realPredicates` has no relation symbols of arity two or more. -/
 instance (n : ℕ) : IsEmpty (realPredicates.Relations (n + 2)) := inferInstanceAs (IsEmpty Empty)
 
-/-- The predicates `P_r` are uncountably many. -/
+/-- The predicates $`P_r` are uncountably many. -/
 theorem not_countable_relations : ¬ Countable (Σ n, realPredicates.Relations n) := fun _ =>
   Cardinal.not_countable_real (Set.countable_univ_iff.2
     ((show Function.Injective fun r : ℝ => (⟨1, r⟩ : Σ n, realPredicates.Relations n) from
       fun _ _ hrs => eq_of_heq (Sigma.mk.inj_iff.1 hrs).2).countable))
 
-/-- The code on `ℕ` in which every predicate `P_r` is empty. -/
+/-- The code on $`\mathbb{N}` in which every predicate $`P_r` is empty. -/
 def emptyCode : RelationalConfiguration realPredicates ℕ :=
   RelationalConfiguration.mk fun _ => false
 

@@ -7,17 +7,23 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.CyclicTwo
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.NormalizedExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Gallagher's normalized extension
 
 These examples check the uniqueness of Gallagher's normalized extension,
-`Representation.semidirectProduct_extension_det_eq_one_unique`, in two degenerate cases.
+{name}`Representation.semidirectProduct_extension_det_eq_one_unique`, in two degenerate cases.
 
-* `Γ = 1`, `V = F = ℚ`, `A = C₂ = Multiplicative (ZMod 2)`: the normalized extension of the
-  trivial representation is trivial on `A`. The sign of `A`, `signRep`, also extends it, but has
-  determinant `-1` at the generator, so it is not the normalized extension.
-* `A = 1`: every extension of `ρ`, in particular the normalized one, is `x ↦ ρ x.left`.
+* $`\Gamma = 1`, $`V = F = \mathbb{Q}`, $`A = C_2` $`=` {lean}`Multiplicative (ZMod 2)`: the
+  normalized extension of the trivial representation is trivial on $`A`. The sign of $`A`,
+  {forward (full := TauCeti.Examples.RepresentationTheory.NormalizedExtension.signRep)}`signRep`,
+  also extends it, but has determinant $`-1` at the generator, so it is not the normalized
+  extension.
+* $`A = 1`: every extension of $`\rho`, in particular the normalized one, is
+  $`x \mapsto \rho(x_{\mathrm{left}})`.
 -/
 
 public section
@@ -26,9 +32,9 @@ open Module SemidirectProduct
 
 namespace TauCeti.Examples.RepresentationTheory.NormalizedExtension
 
-/-! ### `Γ = 1` and `A = C₂` over `ℚ` -/
+/-! ## $`\Gamma = 1` and $`A = C_2` over $`\mathbb{Q}` -/
 
-/-- The sign of `A = C₂` as a representation of `1 ⋊ C₂` on `ℚ`. -/
+/-- The sign of $`A = C_2` as a representation of $`1 \rtimes C_2` on $`\mathbb{Q}`. -/
 def signRep (φ : Multiplicative (ZMod 2) →* MulAut Unit) :
     Representation ℚ (Unit ⋊[φ] Multiplicative (ZMod 2)) ℚ :=
   (cyclicTwoSign (Module.End ℚ ℚ)).comp rightHom
@@ -43,7 +49,7 @@ example (φ : Multiplicative (ZMod 2) →* MulAut Unit) :
     (signRep φ (inr (Multiplicative.ofAdd 1))).det = -1 := by
   simp [signRep]
 
-/-- **The normalized extension over `Γ = 1` is trivial on `A = C₂`**: a representation of
+/-- *The normalized extension over `Γ = 1` is trivial on `A = C₂`*: a representation of
 `1 ⋊ C₂` on `ℚ` acting with determinant `1` on `C₂` is trivial, since `|C₂| = 2` is coprime to
 `dim ℚ = 1` and the trivial representation is such an extension. -/
 example (φ : Multiplicative (ZMod 2) →* MulAut Unit)
@@ -61,9 +67,9 @@ example (φ : Multiplicative (ZMod 2) →* MulAut Unit)
     (fun _ ↦ by simp) hd (fun _ ↦ by simp)
   simp [this]
 
-/-! ### `A = 1` -/
+/-! ### $`A = 1` -/
 
-/-- **For `A = 1` every extension is `x ↦ ρ x.left`**: `x = inl x.left * inr x.right` with
+/-- *For `A = 1` every extension is `x ↦ ρ x.left`*: `x = inl x.left * inr x.right` with
 `inr x.right = 1`. -/
 example {F Γ V : Type*} [Field F] [Group Γ] [AddCommGroup V] [Module F V]
     {φ : Unit →* MulAut Γ} (ρ : Representation F Γ V) (ρ' : Representation F (Γ ⋊[φ] Unit) V)

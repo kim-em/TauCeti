@@ -11,18 +11,22 @@ public import TauCeti.RingTheory.AdicCompletion.Localization.Basic
 public import TauCeti.RingTheory.DedekindDomain.AdicValuation.IdealCompletion
 public import TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for dyadic completions and localization
 
-For a commutative ring `R`, write `C = lim R ⧸ 2ⁿ` for its dyadic completion. These checks show:
+For a commutative ring $`R`, write $`C = \lim R / 2^n` for its dyadic completion. These checks show:
 
-* inverting elements that lie in no dyadic prime, that is in no nonzero prime containing `2`, does
-  not change `C`;
-* the dyadic completion of `ℤ[1/2]`, and that of `ℚ`, is the zero ring, since `2` is a unit;
-* inverting a dyadic element is excluded: `ℤ → ℤ[1/2]` induces no isomorphism of dyadic
-  completions, since `ℤ₂` is not the zero ring;
-* for a nonzero ideal `I` of a Dedekind domain, two ring maps into the `I`-adic completion agree as
-  soon as their components in the complete discrete valuation rings `𝒪_v`, `v ⊇ I`, agree.
+* inverting elements that lie in no dyadic prime, that is in no nonzero prime containing $`2`, does
+  not change $`C`;
+* the dyadic completion of $`\mathbb{Z}[1/2]`, and that of $`\mathbb{Q}`, is the zero ring, since
+  $`2` is a unit;
+* inverting a dyadic element is excluded: $`\mathbb{Z} \to \mathbb{Z}[1/2]` induces no isomorphism
+  of dyadic completions, since $`\mathbb{Z}_2` is not the zero ring;
+* for a nonzero ideal $`I` of a Dedekind domain, two ring maps into the $`I`-adic completion agree
+  as soon as their components in the complete discrete valuation rings $`\mathcal{O}_v`,
+  $`v \supseteq I`, agree.
 -/
 
 public section
@@ -42,7 +46,8 @@ example {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {M : Submonoid R}
       (by simpa using h2)).2 fun v hv ↦ hM v (hv (Ideal.mem_span_singleton_self 2)) hm)
     (by rw [Ideal.map_span, Set.image_singleton, map_ofNat])⟩
 
-/-- The dyadic completion of `ℤ[1/2]` is the zero ring, not `ℤ[1/2]`: `2` is a unit there. -/
+/-- The dyadic completion of $`\mathbb{Z}[1/2]` is the zero ring, not $`\mathbb{Z}[1/2]`: $`2` is a
+unit there. -/
 theorem subsingleton_adicCompletion_away_two :
     Subsingleton (AdicCompletion (Ideal.span {(2 : Localization.Away (2 : ℤ))})
       (Localization.Away (2 : ℤ))) := by

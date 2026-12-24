@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Symmetry
 public import Mathlib.Topology.Instances.Int
 
+set_option doc.verso true
+
 /-!
 # Checks for completed tensor symmetry
 

@@ -8,41 +8,44 @@ module
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import TauCeti.RepresentationTheory.Continuous.BanachRep.Exact
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict exact structure on Banach representations: a monomorphism that is not an inflation
 
-Checks for `TauCeti.BanachRep.exactStructure`, whose inflations are the injective morphisms with
-closed range (`TauCeti.BanachRep.exactStructure_isInflation_iff`).
+Checks for {name}`TauCeti.BanachRep.exactStructure`, whose inflations are the injective morphisms
+with closed range ({name}`TauCeti.BanachRep.exactStructure_isInflation_iff`).
 
-On the Banach space `c₀ = C₀(I, 𝕜)` of null families over an infinite discrete index type, with
-the trivial action of a monoid `G`, the diagonal operator `T` of a null family `d` with nonzero
-entries is an injective morphism, hence a monomorphism, but it is not an inflation. Its range
-is dense, since it contains every unit vector
-(`ZeroAtInftyContinuousMap.denseRange_diagonalCLM`), and it is not closed, since it misses `d`
-itself: the only family `x` with `x i * d i = d i` for all `i` is the constant family `1`, which
-is not null. So the sequence `0 → c₀ → c₀ → c₀ / T(c₀) → 0` is not a conflation: an exact structure
-whose inflations were all the monomorphisms would admit it, and the algebraic quotient
-`c₀ / T(c₀)` is not even Hausdorff.
+On the Banach space $`c_0 = C_0(I, \mathbb{k})` of null families over an infinite discrete index
+type, with the trivial action of a monoid $`G`, the diagonal operator $`T` of a null family $`d`
+with nonzero entries is an injective morphism, hence a monomorphism, but it is not an inflation. Its
+range is dense, since it contains every unit vector
+({name}`ZeroAtInftyContinuousMap.denseRange_diagonalCLM`), and it is not closed, since it misses
+$`d` itself: the only family $`x` with $`x(i) \cdot d(i) = d(i)` for all $`i` is the constant family
+$`1`, which is not null. So the sequence $`0 \to c_0 \to c_0 \to c_0 / T(c_0) \to 0` is not a
+conflation: an exact structure whose inflations were all the monomorphisms would admit it, and the
+algebraic quotient $`c_0 / T(c_0)` is not even Hausdorff.
 
-The standard instance is `I = ℕ` and `d n = c ^ n` for a scalar `c` with `0 < ‖c‖ < 1`, for
-instance `T(x)_n = p ^ n x_n` over `ℚ_p`.
+The standard instance is $`I = \mathbb{N}` and $`d n = c^n` for a scalar $`c` with $`0 < \|c\| < 1`,
+for instance $`T(x)_n = p^n x_n` over $`\mathbb{Q}_p`.
 
 ## Main declarations
 
-* `TauCeti.BanachRepExactChecks.mono_and_not_isInflation_of_hom_eq_diagonalCLM`: the diagonal
-  operator of a null family with nonzero entries on an infinite index type is a monomorphism of
-  trivial Banach representations that is not an inflation.
-* `TauCeti.BanachRepExactChecks.exists_mono_not_isInflation`: over every complete nontrivially
-  normed field and for every topological monoid, some monomorphism of Banach representations is
-  not an inflation.
+* {forward}`TauCeti.BanachRepExactChecks.mono_and_not_isInflation_of_hom_eq_diagonalCLM`: the
+  diagonal operator of a null family with nonzero entries on an infinite index type is a
+  monomorphism of trivial Banach representations that is not an inflation.
+* {forward}`TauCeti.BanachRepExactChecks.exists_mono_not_isInflation`: over every complete
+  nontrivially normed field and for every topological monoid, some monomorphism of Banach
+  representations is not an inflation.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Documenta Mathematica, Extra Volume Kato
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Documenta Mathematica, Extra Volume Kato
   (2003), 285–385, §1.2.
-* P. Colmez and W. Nizioł, *On the cohomology of `p`-adic analytic spaces, II: The
-  `C_st`-conjecture* (2025), §2.1.
+* P. Colmez and W. Nizioł, *On the cohomology of $`p`-adic analytic spaces, II: The
+  $`C_{\mathrm{st}}`-conjecture* (2025), §2.1.
 -/
 
 public noncomputable section
@@ -59,10 +62,11 @@ universe u
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] (G : Type*) [Monoid G]
   [TopologicalSpace G] {I : Type*} [TopologicalSpace I] [DiscreteTopology I]
 
-/-- **A dense injection on `c₀` is not an inflation.** On an infinite discrete index type `I`,
-the diagonal operator of a null family `d` with nonzero entries, acting on `C₀(I, 𝕜)` with the
-trivial action of `G`, is a monomorphism of Banach representations but not an inflation of
-`TauCeti.BanachRep.exactStructure`: its range is not closed. -/
+/-- *A dense injection on $`c_0` is not an inflation.* On an infinite discrete index type {lean}`I`,
+the diagonal operator of a null family {lean}`d` with nonzero entries, acting on
+$`C_0(I, \mathbb{k})` with the trivial action of {lean}`G`, is a monomorphism of Banach
+representations but not an inflation of {name}`TauCeti.BanachRep.exactStructure`: its range is not
+closed. -/
 theorem mono_and_not_isInflation_of_hom_eq_diagonalCLM [Infinite I] {d : C₀(I, 𝕜)}
     (hd : ∀ i, d i ≠ 0)
     {f : BanachRep.of (ContinuousRep.trivial G 𝕜 C₀(I, 𝕜)) ⟶
@@ -73,10 +77,10 @@ theorem mono_and_not_isInflation_of_hom_eq_diagonalCLM [Infinite I] {d : C₀(I,
   rw [exactStructure_isInflation_iff, hf] at h
   exact not_isClosed_range_diagonalCLM_toBCF hreg h.2
 
-/-- **Monomorphisms need not be inflations.** Over every complete nontrivially normed field and
-for every topological monoid `G`, the trivial representation of `G` on `c₀ = C₀(ℕ, 𝕜)` has an
-endomorphism that is a monomorphism but not an inflation: the diagonal operator
-`T(x)_n = c ^ n x_n` for any `c` with `0 < ‖c‖ < 1`. -/
+/-- *Monomorphisms need not be inflations.* Over every complete nontrivially normed field and for
+every topological monoid {lean}`G`, the trivial representation of {lean}`G` on
+$`c_0 = C_0(\mathbb{N}, \mathbb{k})` has an endomorphism that is a monomorphism but not an
+inflation: the diagonal operator $`T(x)_n = c^n x_n` for any $`c` with $`0 < \|c\| < 1`. -/
 theorem exists_mono_not_isInflation :
     ∃ (X : BanachRep.{u} 𝕜 G) (f : X ⟶ X), Mono f ∧ ¬exactStructure.IsInflation f := by
   obtain ⟨c, hc₀, hc₁⟩ := NormedField.exists_norm_lt_one 𝕜

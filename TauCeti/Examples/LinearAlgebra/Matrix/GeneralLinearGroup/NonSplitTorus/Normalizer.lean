@@ -9,17 +9,22 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonSplitTorus.Normalizer
 public import TauCeti.NumberTheory.ModularForms.ArithmeticSubgroups
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-split Cartan levels: examples
 
-For `ℓ = 13` and `𝔽_{13²} = GaloisField 13 2`, the non-split Cartan subgroup `C_ns(13)` of
-`GL₂(𝔽₁₃)` has order `168` and projective index `156`, and its normalizer `C_ns⁺(13)` has order
-`336`, contains `C_ns(13)` with index `2`, and has projective index `78`. The determinant maps
-both onto `𝔽₁₃ˣ`.
+For $`\mathcal{l} = 13` and $`\mathbb{F}_{13^2}` $`=` {lean}`GaloisField 13 2`, the non-split Cartan
+subgroup $`C_{\mathrm{ns}}(13)` of $`\operatorname{GL}_2(\mathbb{F}_{13})` has order $`168` and
+projective index $`156`, and its normalizer $`C_{\mathrm{ns}}^{+}(13)` has order $`336`, contains
+$`C_{\mathrm{ns}}(13)` with index $`2`, and has projective index $`78`. The determinant maps both
+onto $`\mathbb{F}_{13}^x`.
 
-For `ℓ = 2` and `𝔽₄ = GaloisField 2 2`, the non-split Cartan subgroup `C_ns(2)` is cyclic of order
-`3`, and its normalizer is all of `GL₂(𝔽₂)`, of order `6`.
+For $`\mathcal{l} = 2` and {forward_lean}`𝔽₄ = GaloisField 2 2`, the non-split Cartan subgroup
+$`C_{\mathrm{ns}}(2)` is cyclic of order $`3`, and its normalizer is all of
+$`\operatorname{GL}_2(\mathbb{F}_2)`, of order $`6`.
 -/
 
 public section
@@ -73,7 +78,7 @@ instance instIsQuadraticExtensionGaloisFieldTwo :
     Algebra.IsQuadraticExtension (ZMod 2) (GaloisField 2 2) :=
   ⟨GaloisField.finrank 2 two_ne_zero⟩
 
-/-- `|C_ns(2)| = 2² - 1 = 3`. -/
+/-- $`|C_{\mathrm{ns}}(2)| = 2^2 - 1 = 3`. -/
 theorem natCard_gl2NonSplitTorus_two :
     Nat.card (GL2NonSplitTorus (ZMod 2) (GaloisField 2 2)) = 3 := by
   rw [GL2NonSplitTorus.natCard_eq, Nat.card_zmod]

@@ -9,16 +9,18 @@ public import TauCeti.NumberTheory.ModularForms.Fricke.LevelOne
 public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
-/-!
-# The auxiliary form `E₄ - 5 ^ 4 · V₅ E₄` at level `5`
+set_option doc.verso true
 
-At `p = 5` the Eisenstein series `E₄ = 1 + 240 q + ⋯` is congruent to `1` modulo `5`. The form
-`g = E₄ - 5 ^ 4 · V₅ E₄` of level `Γ₁(5)` has `q`-coefficient `240`, of `5`-adic valuation one,
-while its normalized Fricke image `𝒲₅ g = 25 · (V₅ E₄ - E₄)` has `q`-coefficient
-`25 · (0 - 240) = -6000`, of `5`-adic valuation three. The latter equals `1 + 4 / 2`, so this
-fixes the sign and scaling of the normalized Fricke operator in the bound
-`v₅(𝒲₅ g) ≥ 1 + k / 2` of
-`TauCeti.ModularForm.exists_qExpansion_normalizedFrickeOperator_E_sub_norm_coeff_le`.
+/-!
+# The auxiliary form $`E_4 - 5^4 \cdot V_5 E_4` at level $`5`
+
+At $`p = 5` the Eisenstein series $`E_4 = 1 + 240 q + \cdots` is congruent to $`1` modulo $`5`. The
+form $`g = E_4 - 5^4 \cdot V_5 E_4` of level $`\Gamma_1(5)` has $`q`-coefficient $`240`, of
+$`5`-adic valuation one, while its normalized Fricke image
+$`\mathcal{W}_5 g = 25 \cdot (V_5 E_4 - E_4)` has $`q`-coefficient $`25 \cdot (0 - 240) = -6000`, of
+$`5`-adic valuation three. The latter equals $`1 + 4 / 2`, so this fixes the sign and scaling of the
+normalized Fricke operator in the bound $`v_5(\mathcal{W}_5 g) \ge 1 + k / 2` of
+{name (scope := "TauCeti.NumberTheory.ModularForms.LevelOne.FrickeCongruence")}`TauCeti.ModularForm.exists_qExpansion_normalizedFrickeOperator_E_sub_norm_coeff_le`.
 -/
 
 public section
@@ -29,16 +31,16 @@ open scoped MatrixGroups Pointwise
 
 namespace TauCeti.Examples.FrickeLevelOne
 
-/-- The level-one Eisenstein series `E₄`, viewed as a form for `Γ₁(1)`. -/
+/-- The level-one Eisenstein series {name}`E₄`, viewed as a form for $`\Gamma_1(1)`. -/
 noncomputable abbrev E₄' : ModularForm ((Gamma1 1).map (mapGL ℝ)) 4 :=
   mcast rfl E₄ Gamma1_one_map_eq_SL
 
-/-- `V₁` carries `Γ₁(5)` into `Γ₁(1)`. -/
+/-- $`V_1` carries $`\Gamma_1(5)` into $`\Gamma_1(1)`. -/
 theorem le_one : (Gamma1 5).map (mapGL ℝ) ≤
     ConjAct.toConjAct (scaleGL 1)⁻¹ • (Gamma1 1).map (mapGL ℝ) :=
   Gamma1_map_le_conjAct_scaleGL_of_dvd (by norm_num)
 
-/-- `V₅` carries `Γ₁(5)` into `Γ₁(1)`. -/
+/-- $`V_5` carries $`\Gamma_1(5)` into $`\Gamma_1(1)`. -/
 theorem le_five : (Gamma1 5).map (mapGL ℝ) ≤
     ConjAct.toConjAct (scaleGL 5)⁻¹ • (Gamma1 1).map (mapGL ℝ) :=
   Gamma1_map_le_conjAct_scaleGL_of_dvd (by norm_num)

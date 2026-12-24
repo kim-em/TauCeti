@@ -8,13 +8,15 @@ module
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Det.Dual
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Det.Prod
 
+set_option doc.verso true
+
 /-!
 # The Arakelov degree and slope of a hermitian vector bundle: checks
 
-* Over `ℚ`, the orthogonal sum of the trivial lines with generator norms `e^{-a}` and `e^{-b}` has
-  degree `a + b` and slope `(a + b) / 2`, and its dual has slope `-(a + b) / 2`.
-* Rescaling every norm of `Ō_K ⊕ Ō_K` by `e^{-c}` adds `2 [K : ℚ] c` to the degree, twice the
-  change for a line, while rescaling the zero bundle leaves its degree `0`.
+* Over $`\mathbb{Q}`, the orthogonal sum of the trivial lines with generator norms $`e^{-a}` and
+  $`e^{-b}` has degree $`a + b` and slope $`(a + b) / 2`, and its dual has slope $`-(a + b) / 2`.
+* Rescaling every norm of $`\bar{O}_K \oplus \bar{O}_K` by $`e^{-c}` adds $`2 [K : \mathbb{Q}] c` to
+  the degree, twice the change for a line, while rescaling the zero bundle leaves its degree $`0`.
 -/
 
 public section
@@ -23,7 +25,7 @@ open NumberField TauCeti HermitianBundle
 
 namespace TauCeti.HermitianBundleDegreeChecks
 
-/-- Over `ℚ`, the trivial line with generator norm `e^{-a}` has degree `a`. -/
+/-- Over $`\mathbb{Q}`, the trivial line with generator norm $`e^{-a}` has degree {lean}`a`. -/
 theorem degree_trivial_rat_rescale (a : ℝ) : ((trivial ℚ).rescale a).degree = a := by
   simp
 
@@ -32,8 +34,8 @@ has degree `a + b`. -/
 example (a b : ℝ) : (((trivial ℚ).rescale a).prod ((trivial ℚ).rescale b)).degree = a + b := by
   rw [degree_prod, degree_trivial_rat_rescale, degree_trivial_rat_rescale]
 
-/-- Over `ℚ`, the orthogonal sum of the trivial lines with generator norms `e^{-a}` and `e^{-b}`
-has rank two. -/
+/-- Over $`\mathbb{Q}`, the orthogonal sum of the trivial lines with generator norms $`e^{-a}` and
+$`e^{-b}` has rank two. -/
 theorem rank_prod_trivial_rat_rescale (a b : ℝ) :
     (((trivial ℚ).rescale a).prod ((trivial ℚ).rescale b)).rank = 2 := by
   rw [HermitianBundle.rank_prod, rank_rescale, rank_rescale, rank_trivial]

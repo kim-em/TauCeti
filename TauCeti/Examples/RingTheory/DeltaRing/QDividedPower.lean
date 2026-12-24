@@ -7,12 +7,15 @@ module
 
 import TauCeti.RingTheory.DeltaRing.QDividedPower
 
+set_option doc.verso true
+
 /-!
 # Checks for the q-divided power operation
 
-Over `ℤ` with its unique `δ`-structure and `q = 1`, so that `[p]_q = p`: the prime `p` lies in
-`N(ℤ) = φ⁻¹(p ℤ)` and `γ p = p ^ (p - 1)`, the value `p ^ p / p` of the divided power operation;
-at `p = 2` this is `γ 2 = 2`, and the congruence `δ [p]_q ≡ 1` reads `δ 2 = -1 ≡ 1` modulo `2`.
+Over $`\mathbb{Z}` with its unique $`\delta`-structure and $`q = 1`, so that $`[p]_q = p`: the prime
+$`p` lies in $`N(\mathbb{Z}) = \varphi^{-1}(p \mathbb{Z})` and $`\gamma p = p^{p - 1}`, the value
+$`p^p / p` of the divided power operation; at $`p = 2` this is $`\gamma 2 = 2`, and the congruence
+$`\delta [p]_q \equiv 1` reads $`\delta 2 = -1 \equiv 1` modulo $`2`.
 -/
 
 namespace TauCeti.QDividedPowerChecks

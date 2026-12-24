@@ -12,19 +12,22 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Jacobs
 import TauCeti.LinearAlgebra.QuadraticForm.TensorProduct
 import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Witt.Decomposition
 
+set_option doc.verso true
+
 /-!
-# Regression examples: signatures of Hermitian spaces over `ℂ/ℝ`
+# Regression examples: signatures of Hermitian spaces over $`\mathbb{C}/\mathbb{R}`
 
-Over `ℂ/ℝ`, for complex conjugation `Complex.conjAe`, the quadratic form
-`TauCeti.SignedHermitianSpace.toQuadraticForm`, `x ↦ h(x, x)` on the underlying real space, of a
-Hermitian space has twice its Hermitian signature.
+Over $`\mathbb{C}/\mathbb{R}`, for complex conjugation {name}`Complex.conjAe`, the quadratic form
+{name}`TauCeti.SignedHermitianSpace.toQuadraticForm`, $`x \mapsto h(x, x)` on the underlying real
+space, of a Hermitian space has twice its Hermitian signature.
 
-* `h = ⟨1, -1⟩` has quadratic form `⟨1, 1⟩ ⊗ ⟨1, -1⟩ ≅ ⟨1, 1, -1, -1⟩`, by Jacobson's
-  tensor-product model `TauCeti.SignedHermitianSpace.toQuadraticForm_equivalent_tmul` with `d = -1`
-  and `s = i`; its signature is `(2, 2)`, twice that of `h`.
-* In the hyperbolic plane `H` (Gram matrix `[[0, 1], [1, 0]]`) the vectors `(1, 1)`, `(1, -1)` are
-  orthogonal with values `2` and `-2`. Since `H ≅ ⟨1, -1⟩`, its quadratic form also has signature
-  `(2, 2)`.
+* $`h = \langle1, -1\rangle` has quadratic form
+  $`\langle1, 1\rangle \otimes \langle1, -1\rangle \cong \langle1, 1, -1, -1\rangle`, by Jacobson's
+  tensor-product model {name}`TauCeti.SignedHermitianSpace.toQuadraticForm_equivalent_tmul` with
+  $`d = -1` and $`s = i`; its signature is $`(2, 2)`, twice that of $`h`.
+* In the hyperbolic plane $`H` (Gram matrix $`[[0, 1], [1, 0]]`) the vectors $`(1, 1)`, $`(1, -1)`
+  are orthogonal with values $`2` and $`-2`. Since $`H \cong \langle1, -1\rangle`, its quadratic
+  form also has signature $`(2, 2)`.
 -/
 
 public section
@@ -38,12 +41,13 @@ local instance instRingHomInvPairConjAe :
     RingHomInvPair (Complex.conjAe : ℂ →+* ℂ) (Complex.conjAe : ℂ →+* ℂ) :=
   ⟨by ext; simp, by ext; simp⟩
 
-/-- The diagonal Hermitian plane `⟨1, -1⟩` over `ℂ/ℝ`. -/
+/-- The diagonal Hermitian plane $`\langle1, -1\rangle` over $`\mathbb{C}/\mathbb{R}`. -/
 noncomputable abbrev plusMinus : SignedHermitianSpace ℂ (Fin 2 → ℂ) (Complex.conjAe : ℂ →+* ℂ) 1 :=
   diagonal _ 1 ![1, -1] (fun i ↦ by fin_cases i <;> simp)
     (fun i ↦ by fin_cases i <;> simp)
 
-/-- A real quadratic form equivalent to `⟨1, 1⟩ ⊗ ⟨1, -1⟩` has signature `(2, 2)`. -/
+/-- A real quadratic form equivalent to $`\langle1, 1\rangle \otimes \langle1, -1\rangle` has
+signature $`(2, 2)`. -/
 theorem sigPos_eq_two_and_sigNeg_eq_two_of_equivalent_weightedSumSquares {M : Type*}
     [AddCommGroup M] [Module ℝ M] {Q : QuadraticForm ℝ M}
     (h : Q.Equivalent (weightedSumSquares ℝ fun p : Fin 2 × Fin 2 ↦
@@ -59,7 +63,7 @@ theorem sigPos_eq_two_and_sigNeg_eq_two_of_equivalent_weightedSumSquares {M : Ty
       {(0, 1), (1, 1)} by ext ⟨i, j⟩; fin_cases i <;> fin_cases j <;> simp]
     exact Set.ncard_pair (by decide)
 
-/-- `⟨1, -1⟩` has quadratic form `⟨1, 1⟩ ⊗ ⟨1, -1⟩`. -/
+/-- $`\langle1, -1\rangle` has quadratic form $`\langle1, 1\rangle \otimes \langle1, -1\rangle`. -/
 theorem plusMinus_toQuadraticForm_equivalent :
     (plusMinus.toQuadraticForm (F := ℝ) (σ := Complex.conjAe)).Equivalent
       (weightedSumSquares ℝ fun p : Fin 2 × Fin 2 ↦
@@ -81,23 +85,25 @@ example : sigPos (plusMinus.toQuadraticForm (F := ℝ) (σ := Complex.conjAe)) =
   sigPos_eq_two_and_sigNeg_eq_two_of_equivalent_weightedSumSquares
     plusMinus_toQuadraticForm_equivalent
 
-/-! ### The hyperbolic plane -/
+/-! ## The hyperbolic plane -/
 
-/-- The hyperbolic plane `H` over `ℂ/ℝ`, with Gram matrix `[[0, 1], [1, 0]]`. -/
+/-- The hyperbolic plane $`H` over $`\mathbb{C}/\mathbb{R}`, with Gram matrix $`[[0, 1], [1, 0]]`.
+-/
 noncomputable abbrev plane :
     SignedHermitianSpace ℂ ((Fin 1 → ℂ) × (Fin 1 → ℂ)) (Complex.conjAe : ℂ →+* ℂ) 1 :=
   hyperbolic ℂ _ 1 (Fin 1)
 
-/-- The vectors `(1, 1)` and `(1, -1)` of `H`. -/
+/-- The vectors $`(1, 1)` and $`(1, -1)` of $`H`. -/
 noncomputable abbrev planeVec : Fin 2 → (Fin 1 → ℂ) × (Fin 1 → ℂ) := ![(1, 1), (1, -1)]
 
-/-- In `H`, the vectors `(1, 1)` and `(1, -1)` are orthogonal, with values `2` and `-2`. -/
+/-- In $`H`, the vectors $`(1, 1)` and $`(1, -1)` are orthogonal, with values $`2` and $`-2`. -/
 theorem plane_form_planeVec :
     plane.form (planeVec 0) (planeVec 0) = 2 ∧ plane.form (planeVec 1) (planeVec 1) = -2 ∧
       plane.form (planeVec 0) (planeVec 1) = 0 := by
   refine ⟨?_, ?_, ?_⟩ <;> simp <;> norm_num
 
-/-- `H ≅ ⟨1, -1⟩`, so `H` has quadratic form `⟨1, 1⟩ ⊗ ⟨1, -1⟩`. -/
+/-- $`H \cong \langle1, -1\rangle`, so $`H` has quadratic form
+$`\langle1, 1\rangle \otimes \langle1, -1\rangle`. -/
 theorem plane_toQuadraticForm_equivalent :
     (plane.toQuadraticForm (F := ℝ) (σ := Complex.conjAe)).Equivalent
       (weightedSumSquares ℝ fun p : Fin 2 × Fin 2 ↦

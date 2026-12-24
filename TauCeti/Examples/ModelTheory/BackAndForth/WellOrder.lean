@@ -7,15 +7,18 @@ module
 
 import TauCeti.ModelTheory.BackAndForth.WellOrder
 
+set_option doc.verso true
+
 /-!
 # Regression examples: back-and-forth equivalence of ordinal multiples
 
 Through public statements only, these examples check:
 
-* the well-orders `ω ^ 2` and `ω ^ 2 * 2` are back-and-forth equivalent at level `2`, yet not
-  isomorphic, so equivalence at level `γ` does not count the copies of `ω ^ γ`;
-* the nonzero multiples are needed: the empty order `ω * 0` is not equivalent at level `1` to
-  the nonempty `ω * 1`.
+* the well-orders $`\omega^2` and $`\omega^2 \cdot 2` are back-and-forth equivalent at level $`2`,
+  yet not isomorphic, so equivalence at level $`\gamma` does not count the copies of
+  $`\omega^{\gamma}`;
+* the nonzero multiples are needed: the empty order $`\omega \cdot 0` is not equivalent at level
+  $`1` to the nonempty $`\omega \cdot 1`.
 -/
 
 open FirstOrder FirstOrder.Language Ordinal TauCeti

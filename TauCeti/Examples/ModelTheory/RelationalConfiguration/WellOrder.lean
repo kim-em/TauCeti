@@ -7,20 +7,33 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 
+set_option doc.verso true
+
 /-!
 # Examples: coded well-orders and their descending trees
 
-In `Language.order`, whose one binary symbol is `leSymb`, the class `wellOrderClass leSymb` asks
-the relation `codeRel leSymb c` of a code to be a strict well-order of `ℕ`.
+In {name (full := FirstOrder.Language.order)}`Language.order`, whose one binary symbol is
+{name (full := FirstOrder.Language.IsOrdered.leSymb)}`leSymb`, the class
+$`\operatorname{wellOrderClass}(\operatorname{leSymb})` asks the relation
+$`\operatorname{codeRel}(\operatorname{leSymb}, c)` of a code to be a strict well-order of
+$`\mathbb{N}`.
 
-* The code of `(ℕ, <)` lies in `wellOrderClass leSymb`, with order type `ω`. The code of `(ℤ, <)`
-  transported to `ℕ` along `Equiv.intEquivNat` does not.
-* The descending tree of the code of `(ℕ, <)` is the tree of strictly decreasing finite sequences
-  in `ℕ`. Its rank is `ω + 1`, the successor of the order type
-  (`Descriptive.Tree.rank_descendingTree_eq_succ_type`), and so bounds the order type `ω`.
-* The descending tree of the transported code of `(ℤ, <)` has the branch `0, -1, -2, …`.
-* The code of `(ℕ, ≤)` is not in `wellOrderClass leSymb`, since a coded well-order is strict, and
-  its descending tree has the constant branch `0, 0, 0, …`.
+* The code of $`(\mathbb{N}, <)` lies in
+  {lean}`TauCeti.RelationalConfiguration.wellOrderClass
+    (FirstOrder.Language.IsOrdered.leSymb (L := FirstOrder.Language.order))`,
+  with order type $`\omega`. The code of $`(\mathbb{Z}, <)` transported to $`\mathbb{N}` along
+  {name}`Equiv.intEquivNat` does not.
+* The descending tree of the code of $`(\mathbb{N}, <)` is the tree of strictly decreasing finite
+  sequences in $`\mathbb{N}`. Its rank is $`\omega + 1`, the successor of the order type
+  ({name}`Descriptive.Tree.rank_descendingTree_eq_succ_type`), and so bounds the order type
+  $`\omega`.
+* The descending tree of the transported code of $`(\mathbb{Z}, <)` has the branch
+  $`0, -1, -2, \ldots`.
+* The code of $`(\mathbb{N}, \le)` is not in
+  {lean}`TauCeti.RelationalConfiguration.wellOrderClass
+    (FirstOrder.Language.IsOrdered.leSymb (L := FirstOrder.Language.order))`,
+  since a coded well-order is strict, and its descending tree has the constant branch
+  $`0, 0, 0, \ldots`.
 -/
 
 public section
@@ -30,19 +43,20 @@ open scoped Ordinal
 
 namespace TauCeti.Examples.ModelTheory.WellOrder
 
-/-- The code of `(ℕ, <)` in `Language.order`, reading `leSymb` as the strict order. -/
+/-- The code of $`(\mathbb{N}, <)` in {name}`Language.order`, reading {name}`leSymb` as the strict
+order. -/
 noncomputable abbrev natLtCode : RelationalConfiguration Language.order ℕ :=
   ofRel fun x y : ℕ => x < y
 
-/-- The code of `(ℤ, <)` transported to `ℕ` along `Equiv.intEquivNat`. -/
+/-- The code of $`(\mathbb{Z}, <)` transported to $`\mathbb{N}` along {name}`Equiv.intEquivNat`. -/
 noncomputable abbrev intLtCode : RelationalConfiguration Language.order ℕ :=
   ofRel fun x y : ℕ => Equiv.intEquivNat.symm x < Equiv.intEquivNat.symm y
 
-/-- The code of `(ℕ, ≤)` in `Language.order`. -/
+/-- The code of $`(\mathbb{N}, \le)` in {name}`Language.order`. -/
 noncomputable abbrev natLeCode : RelationalConfiguration Language.order ℕ :=
   @ofStructure Language.order ℕ (orderStructure ℕ)
 
-/-- The code of `(ℕ, <)` is a coded well-order. -/
+/-- The code of $`(\mathbb{N}, <)` is a coded well-order. -/
 theorem natLtCode_mem_wellOrderClass : natLtCode ∈ wellOrderClass leSymb := by
   rw [mem_wellOrderClass, codeRel_ofRel]
   infer_instance
@@ -70,8 +84,8 @@ example :
         rank (descendingTree (codeRel leSymb natLtCode)) :=
   @type_le_rank_descendingTree ℕ _ (mem_wellOrderClass.1 natLtCode_mem_wellOrderClass)
 
-/-- The descending tree of the code of `(ℤ, <)` transported to `ℕ` has the branch
-`0, -1, -2, …`. -/
+/-- The descending tree of the code of $`(\mathbb{Z}, <)` transported to $`\mathbb{N}` has the
+branch $`0, -1, -2, \ldots`. -/
 theorem intEquivNat_neg_mem_body_descendingTree_intLtCode :
     (fun n : ℕ => Equiv.intEquivNat (-n)) ∈ body (descendingTree (codeRel leSymb intLtCode)) := by
   rw [codeRel_ofRel, mem_body_descendingTree_iff]

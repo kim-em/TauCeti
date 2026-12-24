@@ -10,21 +10,24 @@ import Mathlib.FieldTheory.Finite.Polynomial
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import TauCeti.RingTheory.Perfectoid.Integral.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for integral perfectoid rings
 
-* `𝔽_p`, and the non-domain `𝔽_p × 𝔽_p`, are integral perfectoid, with adic element `0`; over
-  `𝔽_p` the kernel of Fontaine's map is computed to be `(p)`, and Frobenius `A ⧸ π → A ⧸ π ^ p`
-  is surjective for the adic element `π = 0`.
-* An integral perfectoid ring of characteristic `p` is perfect, hence reduced. The idempotent step
-  in the proof that a principal Fontaine kernel in characteristic `p` is `(p)` cannot be skipped:
-  over `𝔽_p × 𝔽_p` the two coordinate equations of `p = ξ a` hold with `a₀` not a unit.
-* The zero ring is integral perfectoid, although `p` is a unit there.
-* `ℤ_p` is not integral perfectoid, although Frobenius on `ℤ_p ⧸ p = 𝔽_p` is bijective: `π ^ p ∣ p`
-  forces `π` to be a unit, and `ℤ_p` is not complete for a unit. So the adic element cannot be
-  dropped.
-* `𝔽_p[X]` is not integral perfectoid, although it is complete for `π = 0`: `X` is not a `p`-th
-  power. So the Frobenius condition cannot be dropped.
+* $`\mathbb{F}_p`, and the non-domain $`\mathbb{F}_p \times \mathbb{F}_p`, are integral perfectoid,
+  with adic element $`0`; over $`\mathbb{F}_p` the kernel of Fontaine's map is computed to be
+  $`(p)`, and Frobenius $`A / \pi \to A / \pi^p` is surjective for the adic element $`\pi = 0`.
+* An integral perfectoid ring of characteristic $`p` is perfect, hence reduced. The idempotent step
+  in the proof that a principal Fontaine kernel in characteristic $`p` is $`(p)` cannot be skipped:
+  over $`\mathbb{F}_p \times \mathbb{F}_p` the two coordinate equations of $`p = \xi a` hold with
+  $`a_0` not a unit.
+* The zero ring is integral perfectoid, although $`p` is a unit there.
+* $`\mathbb{Z}_p` is not integral perfectoid, although Frobenius on
+  $`\mathbb{Z}_p / p = \mathbb{F}_p` is bijective: $`\pi^p \mid p` forces $`\pi` to be a unit, and
+  $`\mathbb{Z}_p` is not complete for a unit. So the adic element cannot be dropped.
+* $`\mathbb{F}_p[X]` is not integral perfectoid, although it is complete for $`\pi = 0`: $`X` is not
+  a $`p`-th power. So the Frobenius condition cannot be dropped.
 -/
 
 open Ideal TauCeti.Perfectoid
@@ -33,7 +36,7 @@ namespace TauCeti.Examples
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-! ### Perfect rings of characteristic `p` -/
+/-! ## Perfect rings of characteristic $`p` -/
 
 example : IsIntegralPerfectoid p (ZMod p) := inferInstance
 

@@ -14,31 +14,35 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Sign
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.NumberTheory.DedekindSum
 
+set_option doc.verso true
+
 /-!
 # Checks for the cotangent form of Dedekind sums
 
 A residue route to the reciprocity law of Dedekind sums writes
-`s(h, c) = (1 / (4c)) ∑_{j=1}^{c-1} cot(π j / c) cot(π h j / c)` and integrates
-`cot(π z) cot(π h z) cot(π c z)` around a rectangle one period wide. The residue at the integer
-pole is `−(h² + c² + 1) / (3π h c)`, and the residues sum to `−1/π`. Tau Ceti proves the
-reciprocity law `TauCeti.dedekindSum_add_dedekindSum` by counting lattice points instead, so these
-checks test the cotangent normalization and the integer-pole residue against the Dedekind sum
-`TauCeti.dedekindSum`.
+$`s(h, c) = \frac{1}{4c} \sum_{j=1}^{c-1} \cot(\pi j / c) \cot(\pi h j / c)` and integrates
+$`\cot(\pi z) \cot(\pi h z) \cot(\pi c z)` around a rectangle one period wide. The residue at the
+integer pole is $`-(h^2 + c^2 + 1) / (3\pi h c)`, and the residues sum to $`-1/\pi`. Tau Ceti proves
+the reciprocity law {name}`TauCeti.dedekindSum_add_dedekindSum` by counting lattice points instead,
+so these checks test the cotangent normalization and the integer-pole residue against the Dedekind
+sum {name}`TauCeti.dedekindSum`.
 
-* At `(h, c) = (2, 3)` the two terms are `cot(π/3) cot(2π/3)` and `cot(2π/3) cot(4π/3)`, both
-  `−1/3`, so the cotangent form gives `(1/12)(−1/3 − 1/3) = −1/18 = s(2, 3)`. The normalization
-  `1 / (2c)` would give `−1/9`.
-* At `(h, c) = (1, 1)` the integrand is `cot³(π z)`, with a triple pole at `0` and no poles at
-  fractions. Its residue there is `−1/π = −3/(3π)`, the integer-pole residue at `h = c = 1`, and
-  `s(1, 1) = 0 = 3/12 − 1/4`. The residue comes from `TauCeti.Contour.residue_deriv_eq_zero`:
-  off the integers `(cot²(π z))′ = −2π (cot³(π z) + cot(π z))`, so the residue of `cot³(π z)` is
-  minus the residue `1/π` of `cot(π z)` (`TauCeti.Contour.residue_cot_pi_mul_intCast`).
+* At $`(h, c) = (2, 3)` the two terms are $`\cot(\pi/3) \cot(2\pi/3)` and
+  $`\cot(2\pi/3) \cot(4\pi/3)`, both $`-1/3`, so the cotangent form gives
+  $`(1/12)(-1/3 - 1/3) = -1/18 = s(2, 3)`. The normalization $`1 / (2c)` would give $`-1/9`.
+* At $`(h, c) = (1, 1)` the integrand is $`\cot^3(\pi z)`, with a triple pole at $`0` and no poles
+  at fractions. Its residue there is $`-1/\pi = -3/(3\pi)`, the integer-pole residue at
+  $`h = c = 1`, and $`s(1, 1) = 0 = 3/12 - 1/4`. The residue comes from
+  {name}`TauCeti.Contour.residue_deriv_eq_zero`: off the integers
+  $`(\cot^2(\pi z))' = -2\pi (\cot^3(\pi z) + \cot(\pi z))`, so the residue of $`\cot^3(\pi z)` is
+  minus the residue $`1/\pi` of $`\operatorname{cot}(\pi(z))`
+  ({name}`TauCeti.Contour.residue_cot_pi_mul_intCast`).
 
 ## References
 
-* H. Rademacher and E. Grosswald, *Dedekind Sums*, Carus Mathematical Monographs **16**,
+* H. Rademacher and E. Grosswald, _Dedekind Sums_, Carus Mathematical Monographs *16*,
   Mathematical Association of America, 1972, Chapter 2.
-* M. Beck and S. Robins, *Computing the Continuous Discretely*, 2nd ed., Undergraduate Texts in
+* M. Beck and S. Robins, _Computing the Continuous Discretely_, 2nd ed., Undergraduate Texts in
   Mathematics, Springer, 2015, Chapter 8.
 -/
 
@@ -48,19 +52,21 @@ open Real Filter Finset Topology TauCeti.Contour
 
 namespace TauCeti.Examples.DedekindSumCotangent
 
-/-! ### The cotangent form at `(h, c) = (2, 3)` -/
+/-! ### The cotangent form at $`(h, c) = (2, 3)` -/
 
-/-- `cot(2π/3) = −√3/3`, by reflection from `Real.cot_pi_div_three`. -/
+/-- $`\operatorname{cot}(2\pi/3) = -\sqrt{3}/3`, by reflection from {name}`Real.cot_pi_div_three`.
+-/
 private theorem cot_two_pi_div_three : cot (2 * π / 3) = -(√3 / 3) := by
   rw [show 2 * π / 3 = π - π / 3 by ring, Real.cot_eq_cos_div_sin, cos_pi_sub, sin_pi_sub,
     neg_div, ← Real.cot_eq_cos_div_sin, Real.cot_pi_div_three]
 
-/-- `cot(4π/3) = √3/3`, by `π`-periodicity from `Real.cot_pi_div_three`. -/
+/-- $`\operatorname{cot}(4\pi/3) = \sqrt{3}/3`, by $`\pi`-periodicity from
+{name}`Real.cot_pi_div_three`. -/
 private theorem cot_four_pi_div_three : cot (4 * π / 3) = √3 / 3 := by
   rw [show 4 * π / 3 = π / 3 + π by ring, Real.cot_eq_cos_div_sin, cos_add_pi, sin_add_pi,
     neg_div_neg_eq, ← Real.cot_eq_cos_div_sin, Real.cot_pi_div_three]
 
-/-- The cotangent sum for `(h, c) = (2, 3)` has the two terms `j = 1, 2`. -/
+/-- The cotangent sum for $`(h, c) = (2, 3)` has the two terms $`j = 1, 2`. -/
 theorem sum_cot_mul_cot_two_three :
     ∑ j ∈ Ioo (0 : ℤ) 3, cot (π * j / 3) * cot (π * 2 * j / 3) =
       cot (π / 3) * cot (2 * π / 3) + cot (2 * π / 3) * cot (4 * π / 3) := by
@@ -69,7 +75,7 @@ theorem sum_cot_mul_cot_two_three :
   rw [show π * 1 / 3 = π / 3 by ring, show π * 2 * 1 / 3 = 2 * π / 3 by ring,
     show π * 2 / 3 = 2 * π / 3 by ring, show π * 2 * 2 / 3 = 4 * π / 3 by ring]
 
-/-- **The cotangent form at `(h, c) = (2, 3)`.** Both terms are `−1/3`, so the normalization
+/-- *The cotangent form at `(h, c) = (2, 3)`.* Both terms are `−1/3`, so the normalization
 `1 / (4c)` gives `(1/12)(−1/3 − 1/3) = −1/18`, which is `s(2, 3) = 1/18 − 1/9` by the defining
 sum. The normalization `1 / (2c)` would give `−1/9`. -/
 example : cot (π / 3) * cot (2 * π / 3) = -1 / 3 ∧ cot (2 * π / 3) * cot (4 * π / 3) = -1 / 3 ∧
@@ -89,9 +95,9 @@ example : cot (π / 3) * cot (2 * π / 3) = -1 / 3 ∧ cot (2 * π / 3) * cot (4
   push_cast
   linear_combination (-1 / 54 : ℝ) * h3
 
-/-! ### The residue route at `(h, c) = (1, 1)` -/
+/-! ### The residue route at $`(h, c) = (1, 1)` -/
 
-/-- **A triple pole.** `cot(π z)` has a simple pole at `0`, so `cot³(π z)` has a triple one. -/
+/-- *A triple pole.* `cot(π z)` has a simple pole at `0`, so `cot³(π z)` has a triple one. -/
 example : meromorphicOrderAt (fun z : ℂ ↦ Complex.cot (π * z) ^ 3) 0 = -3 := by
   have hcot : (fun z : ℂ ↦ Complex.cot (π * z)) =
       fun z ↦ Complex.cos (π * z) / Complex.sin (π * z) :=
@@ -104,7 +110,7 @@ example : meromorphicOrderAt (fun z : ℂ ↦ Complex.cot (π * z) ^ 3) 0 = -3 :
   -- `3 · (-1) = -3`, computed in `ℤ` and cast to `WithTop ℤ`
   simpa using (WithTop.coe_mul (a := (3 : ℤ)) (b := -1)).symm
 
-/-- **The residue at the integer pole.** The residue of `cot³(π z)` at `0` is
+/-- *The residue at the integer pole.* The residue of `cot³(π z)` at `0` is
 `−1/π = −(1² + 1² + 1) / (3π · 1 · 1)`. Off the integers
 `(cot²(π z))′ = −2π (cot³(π z) + cot(π z))`, which has residue `0`, so the residue of
 `cot³(π z)` is minus the residue `1/π` of `cot(π z)`. -/
@@ -135,7 +141,7 @@ example : residue (fun z : ℂ ↦ Complex.cot (π * z) ^ 3) 0 = -1 / π ∧
     residue (fun z : ℂ ↦ Complex.cot (π * z)) 0 = 1 / π)] at hadd
   linear_combination hadd.symm.trans h3
 
-/-- **Reciprocity at `(1, 1)`.** `s(1, 1) = 0 = 3/12 − 1/4`: there are no poles at fractions. -/
+/-- *Reciprocity at `(1, 1)`.* `s(1, 1) = 0 = 3/12 − 1/4`: there are no poles at fractions. -/
 example : dedekindSum 1 1 = 0 ∧ ((1 : ℚ) ^ 2 + 1 ^ 2 + 1) / (12 * 1 * 1) - 1 / 4 = 0 :=
   ⟨dedekindSum_one_right 1, by norm_num⟩
 

@@ -8,12 +8,14 @@ module
 public import TauCeti.RepresentationTheory.Smooth.Averaging
 import TauCeti.RepresentationTheory.Invariants
 
+set_option doc.verso true
+
 /-!
 # Examples of the averaging projector
 
 On a trivial representation of a compact group of invertible pro-order, the averaging projector is
-the identity. For the finite discrete group `ℤˣ = {1, -1}` acting on `ℚ` by multiplication, it is
-`v ↦ (v + (-v)) / 2 = 0`.
+the identity. For the finite discrete group $`\mathbb{Z}^\times = \{1, -1\}` acting on $`\mathbb{Q}`
+by multiplication, it is $`v \mapsto (v + (-v)) / 2 = 0`.
 -/
 
 public section

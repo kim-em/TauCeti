@@ -11,6 +11,8 @@ import TauCeti.RingTheory.Dagger.WeakCompletion.Quotient
 import TauCeti.RingTheory.Dagger.WeakCompletion.Surjective
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for maps and quotients of weak completions
 

@@ -8,22 +8,26 @@ module
 public import TauCeti.NumberTheory.ArithmeticProbability.Patterns
 public import Mathlib.Tactic.NormNum.GCD
 
+set_option doc.verso true
+
 /-!
 # Examples of divisibility patterns
 
-All examples use the uniform probability measure on `{1, …, N}`.
+All examples use the uniform probability measure on $`\{1, \ldots, N\}`.
 
-* The empty set of moduli divides every sample point. For `P = {2, 3}` the probability that both
-  divide the sample is `0` for `N = 5` and `1 / 6` for `N = 6`. Without coprimality the product
-  of the moduli is the wrong denominator: for `N = 4`, both `2` and `4` divide the sample with
-  probability `1 / 4`, through `lcm 2 4 = 4`, while `⌊4 / 8⌋ / 4 = 0`.
-* For `N = 5` the pattern "`2` divides, `3` does not" has probability `2 / 5`, at distance `1 / 15`
-  from the Bernoulli value `1 / 2 * (1 - 1 / 3) = 1 / 3`.
-* Over the complete period `N = 6` the atoms of `P = {2, 3}` have exactly the Bernoulli
-  probabilities: `1 / 3` for neither, `1 / 3` for only `2`, `1 / 6` for only `3` and `1 / 6` for
-  both. For `N = 5` the atoms "only `3`" and "both" have probabilities `1 / 5` and `0` instead.
+* The empty set of moduli divides every sample point. For $`P = \{2, 3\}` the probability that both
+  divide the sample is $`0` for $`N = 5` and $`1 / 6` for $`N = 6`. Without coprimality the product
+  of the moduli is the wrong denominator: for $`N = 4`, both $`2` and $`4` divide the sample with
+  probability $`1 / 4`, through {lean}`lcm 2 4 = 4`, while $`\lfloor4 / 8\rfloor / 4 = 0`.
+* For $`N = 5` the pattern "$`2` divides, $`3` does not" has probability $`2 / 5`, at distance
+  $`1 / 15` from the Bernoulli value $`1 / 2 \cdot (1 - 1 / 3) = 1 / 3`.
+* Over the complete period $`N = 6` the atoms of $`P = \{2, 3\}` have exactly the Bernoulli
+  probabilities: $`1 / 3` for neither, $`1 / 3` for only $`2`, $`1 / 6` for only $`3` and $`1 / 6`
+  for both. For $`N = 5` the atoms "only $`3`" and "both" have probabilities $`1 / 5` and $`0`
+  instead.
 * A pattern requiring and excluding the same prime is empty, while the product
-  `1 / 2 * (1 - 1 / 2) = 1 / 4` is not `0`, so disjointness cannot be dropped from the comparison.
+  $`1 / 2 \cdot (1 - 1 / 2) = 1 / 4` is not $`0`, so disjointness cannot be dropped from the
+  comparison.
 -/
 
 open MeasureTheory Finset TauCeti.Probability

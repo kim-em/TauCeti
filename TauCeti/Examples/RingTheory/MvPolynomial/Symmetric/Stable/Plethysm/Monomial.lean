@@ -8,17 +8,19 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.Monomial
 import TauCeti.RingTheory.Binomial
 
+set_option doc.verso true
+
 /-!
 # Plethysm with small alphabets of monomials
 
-Checks of `TauCeti.SymmetricFunction.plethysmMonoidAlgebra`, the plethysm `f ↦ f[P]` with an
-integral combination `P` of monomials of a commutative monoid `N`:
+Checks of {name}`TauCeti.SymmetricFunction.plethysmMonoidAlgebra`, the plethysm $`f \mapsto f[P]`
+with an integral combination $`P` of monomials of a commutative monoid $`N`:
 
-* Elements of `N` are letters: `p₂[[q]] = [q]²`, and `e₂[1 + [q]] = [q]` and
-  `h₂[1 + [q]] = 1 + [q] + [q]²` are the values at the two letters `1` and `[q]`.
-* Integers count letters: `h₂[2] = 3`.
-* A negative multiplicity is not a letter with a negative value: `hₙ[-1] = 0` for `n ≥ 2` and
-  `p₂[-1] = -1`, while at one variable equal to `-1` the values of `h₂` and `p₂` are `1`.
+* Elements of $`N` are letters: $`p_2[[q]] = [q]^2`, and $`e_2[1 + [q]] = [q]` and
+  $`h_2[1 + [q]] = 1 + [q] + [q]^2` are the values at the two letters $`1` and $`[q]`.
+* Integers count letters: $`h_2[2] = 3`.
+* A negative multiplicity is not a letter with a negative value: $`h_n[-1] = 0` for $`n \ge 2` and
+  $`p_2[-1] = -1`, while at one variable equal to $`-1` the values of $`h_2` and $`p_2` are $`1`.
 
 ## References
 

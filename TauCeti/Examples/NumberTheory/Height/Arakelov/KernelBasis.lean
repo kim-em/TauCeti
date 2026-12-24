@@ -9,40 +9,48 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.NumberTheory.Height.Arakelov.SiegelsLemma
 import TauCeti.NumberTheory.NumberField.WorkedExamples.GaussianRationals.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Worked examples: Siegel's lemma and kernel bases over `ℚ` and `ℚ(i)`
+# Worked examples: Siegel's lemma and kernel bases over $`\mathbb{Q}` and $`\mathbb{Q}(i)`
 
 This file exercises the archimedean slice volumes, kernel-basis theorems, and fixed-field Siegel
-lemma of `TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PlaceDecomposition`,
-`TauCeti.NumberTheory.Height.Arakelov.KernelBasis`, and
-`TauCeti.NumberTheory.Height.Arakelov.SiegelsLemma`:
+lemma of {module}`TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PlaceDecomposition`,
+{module}`TauCeti.NumberTheory.Height.Arakelov.KernelBasis`, and
+{module}`TauCeti.NumberTheory.Height.Arakelov.SiegelsLemma`:
 
-0. **Archimedean slice volumes at `k = 0` and `k = n`.** For `⊥ : Submodule K (Fin n → K)`
-   `euclideanBallSlice` has volume `1`, while for `⊤ : Submodule K (Fin n → K)` `supSlice` has
-   volume at least `2 ^ (r₁ * n) * π ^ (r₂ * n)`.
-1. **Single rational linear form `(1, 2)` (`U = 1, V = 2`).** `TauCeti.exists_ne_zero_height2_le`
-   produces a nonzero solution of `x 0 + 2 * x 1 = 0` with `H₂(x) ≤ √2 * √5`, while `(-2, 1)`
-   attains `H₂(-2, 1) = √5 ≤ √2 * √5`.
-2. **Repeated rational rows `(1, 1, 0)` (`U = 2, V = 3`, rank `1`).** Without row independence,
-   `TauCeti.exists_ne_zero_height2_le` gives a nonzero solution of Euclidean height at most `2 * √3`
-   (attained with slack by `(0, 0, 1)` of height `1`), while
-   `Matrix.exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le` uses `A.rank = 1` to produce a
-   `2`-element integral basis of `ker A`.
-3. **Full-rank `1 × 1` matrix `!![1]` (`U = V = 1`, `k = 0`).** The kernel is `⊥`, confirming that
-   `#m < #ι` is necessary for a nonzero solution, while the basis theorem still applies at `k = 0`.
-4. **Gaussian-rational system `A = !![θ, -1]` over `K = ℚ(i)`.** Here `ker A = K ∙ ![1, θ]` has
-   dimension `1`, `[K : ℚ] = 2`, `nrComplexPlaces K = 1`, `discr K = -4`, and `H₂(rowSpace A) = √2`
-   by Hodge duality. The sup-height kernel-basis theorem gives an integral generator of height at
-   most `2 * √(2 / π)`, while `![1, θ]` has absolute projective sup height `1 ≤ 2 * √(2 / π)`.
+0. *Archimedean slice volumes at $`k = 0` and $`k = n`.* For $`\bot` (the zero submodule of $`K^n`)
+   {name}`Submodule.euclideanBallSlice` has volume $`1`, while for $`\top` (the full submodule
+   $`K^n`) {name}`Submodule.supSlice` has volume at least
+   $`2^{r_1 \cdot n} \cdot \pi^{r_2 \cdot n}`.
+1. *Single rational linear form $`(1, 2)` ($`U = 1, V = 2`).*
+   {name}`TauCeti.exists_ne_zero_height2_le` produces a nonzero solution of
+   $`x(0) + 2 \cdot x(1) = 0` with $`H_2(x) \le \sqrt{2} \cdot \sqrt{5}`, while $`(-2, 1)` attains
+   $`H_2(-2, 1) = \sqrt{5} \le \sqrt{2} \cdot \sqrt{5}`.
+2. *Repeated rational rows $`(1, 1, 0)` ($`U = 2, V = 3`, rank $`1`).* Without row independence,
+   {name}`TauCeti.exists_ne_zero_height2_le` gives a nonzero solution of Euclidean height at most
+   $`2 \cdot \sqrt{3}` (attained with slack by $`(0, 0, 1)` of height $`1`), while
+   {name}`Matrix.exists_linearIndependent_mulVec_eq_zero_prod_absHeight_le` uses
+   $`\operatorname{rank}(A) = 1` to produce a $`2`-element integral basis of $`\ker A`.
+3. *Full-rank $`1 \times 1` matrix {lean}`!![1]` ($`U = V = 1`, $`k = 0`).* The kernel is $`\bot`,
+   confirming that $`\#m < \#\iota` is necessary for a nonzero solution, while the basis theorem
+   still applies at $`k = 0`.
+4. *Gaussian-rational system {forward_lean}`A = !![θ, -1]` over $`K = \mathbb{Q}(i)`.* Here
+   $`\ker A = K \cdot (1, \theta)` has dimension $`1`, $`[K : \mathbb{Q}] = 2`,
+   $`\operatorname{nrComplexPlaces}(K) = 1`, $`\operatorname{discr}(K) = -4`, and
+   $`H_2(\operatorname{rowSpace}(A)) = \sqrt{2}` by Hodge duality. The sup-height kernel-basis
+   theorem gives an integral generator of height at most $`2 \cdot \sqrt{2 / \pi}`, while
+   {forward_lean}`![1, θ]` has absolute projective sup height $`1 \le 2 \cdot \sqrt{2 / \pi}`.
 
 ## References
 
-* E. Bombieri and J. Vaaler, *On Siegel's lemma*, Invent. Math. **73** (1983), 11–32.
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry*, Cambridge University Press (2006),
+* E. Bombieri and J. Vaaler, _On Siegel's lemma_, Invent. Math. *73* (1983), 11–32.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_, Cambridge University Press (2006),
   §2.9.
-* J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative Subspace Theorem*,
-  Ann. of Math. **177** (2013), 513–590, §13, Lemma 13.1.
+* J.-H. Evertse and R. G. Ferretti, _A further improvement of the quantitative Subspace Theorem_,
+  Ann. of Math. *177* (2013), 513–590, §13, Lemma 13.1.
 -/
 
 noncomputable section
@@ -51,7 +59,7 @@ open Matrix MeasureTheory Metric Module NumberField NumberField.InfinitePlace Se
   TauCeti.NumberField
 open scoped BigOperators
 
-/-! ### 0. Archimedean slice volumes at `k = 0` and `k = n` -/
+/-! ### 0. Archimedean slice volumes at $`k = 0` and $`k = n` -/
 
 open scoped Classical in
 example (K : Type*) [Field K] [NumberField K] (n : ℕ) :
@@ -69,7 +77,7 @@ example (K : Type*) [Field K] [NumberField K] (n : ℕ) :
   · simpa [finrank_top, Module.finrank_fintype_fun_eq_card] using
       (⊤ : Submodule K (Fin n → K)).two_pow_mul_pi_pow_le_volume_real_supSlice
 
-/-! ### 1. Single rational linear form `(1, 2)` -/
+/-! ### 1. Single rational linear form $`(1, 2)` -/
 
 example :
     (∃ x : Fin 2 → ℚ, x ≠ 0 ∧ x 0 + 2 * x 1 = 0 ∧ height2 x ≤ √2 * √5) ∧
@@ -88,7 +96,7 @@ example :
   exact ⟨⟨x, hx0, by simpa [L, Fin.sum_univ_two] using hLx 0, by norm_num at hxle; exact hxle⟩,
     hgen, le_mul_of_one_le_left (Real.sqrt_nonneg 5) (Real.one_le_sqrt.2 one_le_two)⟩
 
-/-! ### 2. Repeated rational rows `(1, 1, 0)`: rank `1` vs `U = 2` -/
+/-! ### 2. Repeated rational rows $`(1, 1, 0)`: rank $`1` vs $`U = 2` -/
 
 open scoped Classical in
 example :
@@ -125,7 +133,7 @@ example :
   exact ⟨⟨x, hx0, funext fun i ↦ by simpa [mulVec, dotProduct] using hAx i,
     by norm_num at hxle; linarith⟩, he₃, by simp [hrank], ⟨b, hb_li, hb_span⟩⟩
 
-/-! ### 3. Full-rank `1 × 1` matrix (`U = V = 1`, `k = 0`) -/
+/-! ### 3. Full-rank $`1 \times 1` matrix ($`U = V = 1`, $`k = 0`) -/
 
 open scoped Classical in
 example :
@@ -141,7 +149,7 @@ example :
     Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
   exact ⟨hker, by simp [h]⟩
 
-/-! ### 4. Gaussian-rational kernel basis over `ℚ(i)` -/
+/-! ### 4. Gaussian-rational kernel basis over $`\mathbb{Q}(i)` -/
 
 open scoped Classical in
 example (K : Type*) [Field K] [NumberField K] {θ : 𝓞 K}

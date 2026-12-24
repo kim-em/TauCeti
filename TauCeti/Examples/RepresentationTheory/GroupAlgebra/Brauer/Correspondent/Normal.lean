@@ -12,18 +12,21 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Split.NormalPSubgroup
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 public import TauCeti.GroupTheory.SpecificGroups.Alternating.Basic
 
-/-!
-# Examples: the Brauer correspondent of `𝔽₃[S₃]` at `A₃`
+set_option doc.verso true
 
-For `S₃` at `p = 3` and `D = A₃ ≅ C₃`, the defect group of the single block `1` of `𝔽₃[S₃]`:
-`N_{S₃}(D) = S₃`, the Brauer correspondent of `1` is `1`, which is the single block of
-`𝔽₃[N_{S₃}(D)]`, and its defect groups are exactly the image of `D` under `S₃ ≃* N_{S₃}(D)`. This
-is what Brauer's first main theorem predicts: the identity on the single block. Tau Ceti proves it
-as `TauCeti.brauerCorrespondence` over every field splitting `N_G(D)`. The field `𝔽₃` is not
-algebraically closed but splits `S₃` and `N_{S₃}(A₃)`: `A₃` is a normal `3`-subgroup with
-quotient of exponent `2`, and `-1` is a primitive square root of unity in `𝔽₃`
-(`TauCeti.finrank_end_eq_one_of_isPGroup_of_normal`). So `TauCeti.brauerCorrespondence` applies
-over `𝔽₃`, and it sends the block `1` to the block `1`.
+/-!
+# Examples: the Brauer correspondent of $`\mathbb{F}_3[S_3]` at $`A_3`
+
+For $`S_3` at $`p = 3` and $`D = A_3 \cong C_3`, the defect group of the single block $`1` of
+$`\mathbb{F}_3[S_3]`: $`N_{S_3}(D) = S_3`, the Brauer correspondent of $`1` is $`1`, which is the
+single block of $`\mathbb{F}_3[N_{S_3}(D)]`, and its defect groups are exactly the image of $`D`
+under $`S_3 \simeq_{*} N_{S_3}(D)`. This is what Brauer's first main theorem predicts: the identity
+on the single block. Tau Ceti proves it as {name}`TauCeti.brauerCorrespondence` over every field
+splitting $`N_G(D)`. The field $`\mathbb{F}_3` is not algebraically closed but splits $`S_3` and
+$`N_{S_3}(A_3)`: $`A_3` is a normal $`3`-subgroup with quotient of exponent $`2`, and $`-1` is a
+primitive square root of unity in $`\mathbb{F}_3`
+({name}`TauCeti.finrank_end_eq_one_of_isPGroup_of_normal`). So {name}`TauCeti.brauerCorrespondence`
+applies over $`\mathbb{F}_3`, and it sends the block $`1` to the block $`1`.
 -/
 
 public section
@@ -33,10 +36,11 @@ namespace TauCeti.Examples.BrauerCorrespondentNormal
 open CategoryTheory _root_.MonoidAlgebra TauCeti.GroupAlgebraBlockExamples
   TauCeti.Examples.BlockDefectSymmetric
 
-/-- `N_{S₃}(A₃)`, the normalizer of the defect group `A₃` of the block of `𝔽₃[S₃]`. -/
+/-- $`N_{S_3}(A_3)`, the normalizer of the defect group $`A_3` of the block of $`\mathbb{F}_3[S_3]`.
+-/
 abbrev N : Subgroup S₃ := Subgroup.normalizer ((alternatingGroup (Fin 3) : Subgroup S₃) : Set S₃)
 
-/-- The isomorphism `S₃ ≃* N_{S₃}(A₃)`, `A₃` being normal. -/
+/-- The isomorphism $`S_3 \simeq_{*} N_{S_3}(A_3)`, $`A_3` being normal. -/
 noncomputable abbrev σ : S₃ ≃* N := Subgroup.normalizerEquivOfNormal (alternatingGroup (Fin 3))
 
 -- `N_{S₃}(A₃) = S₃`.
@@ -48,12 +52,12 @@ example : brauerCorrespondent (Subgroup.centralizer_le_normalizer
       ((alternatingGroup (Fin 3) : Subgroup S₃) : Set S₃)) (1 : MonoidAlgebra (ZMod 3) S₃) = 1 :=
   brauerCorrespondent_one _
 
-/-- `1` is a block of `𝔽₃[N_{S₃}(A₃)]`. -/
+/-- $`1` is a block of $`\mathbb{F}_3[N_{S_3}(A_3)]`. -/
 theorem isBlockIdempotent_one_normalizer :
     IsBlockIdempotent (1 : Subalgebra.center (ZMod 3) (MonoidAlgebra (ZMod 3) N)) := by
   simpa using isBlockIdempotent_one_zmod_three.domCongr σ
 
-/-- It is the only block of `𝔽₃[N_{S₃}(A₃)]`. -/
+/-- It is the only block of $`\mathbb{F}_3[N_{S_3}(A_3)]`. -/
 theorem eq_one_of_isBlockIdempotent_normalizer
     (b : Subalgebra.center (ZMod 3) (MonoidAlgebra (ZMod 3) N)) (hb : IsBlockIdempotent b) :
     b = 1 := by
@@ -78,15 +82,16 @@ example {P : Subgroup N} : IsDefectGroup (ZMod 3) 3 (1 : MonoidAlgebra (ZMod 3) 
   · rintro rfl
     simpa [h1] using (isDefectGroup_domCongr_map_iff σ).2 (isDefectGroup_one_zmod_three_iff.2 rfl)
 
-/-- **`𝔽₃` splits `S₃`**: every simple finite-dimensional representation of `S₃` over `𝔽₃` has a
-one-dimensional endomorphism space. -/
+/-- *$`\mathbb{F}_3` splits {name}`S₃`*: every simple finite-dimensional representation of
+{name}`S₃` over $`\mathbb{F}_3` has a one-dimensional endomorphism space. -/
 theorem finrank_end_eq_one_s₃ (V : FDRep (ZMod 3) S₃) (hV : Simple V) :
     Module.finrank (ZMod 3) (V ⟶ V) = 1 :=
   finrank_end_eq_one_of_isPGroup_of_normal isPGroup_three_alternatingGroup_fin_three
     alternatingGroup.commutator_perm_le (IsPrimitiveRoot.neg_one 3 (by decide))
     Equiv.Perm.sq_mem_alternatingGroup V hV
 
-/-- **`𝔽₃` splits `N_{S₃}(A₃)`**, with the normal `3`-subgroup `A₃ ∩ N_{S₃}(A₃)`. -/
+/-- *$`\mathbb{F}_3` splits $`N_{S_3}(A_3)`*, with the normal $`3`-subgroup
+$`A_3 \cap N_{S_3}(A_3)`. -/
 theorem finrank_end_eq_one_normalizer (V : FDRep (ZMod 3) N) (hV : Simple V) :
     Module.finrank (ZMod 3) (V ⟶ V) = 1 := by
   refine finrank_end_eq_one_of_isPGroup_of_normal
@@ -98,7 +103,7 @@ theorem finrank_end_eq_one_normalizer (V : FDRep (ZMod 3) N) (hV : Simple V) :
   rw [commutator_def, Subgroup.map_commutator] at h
   exact alternatingGroup.commutator_perm_le (Subgroup.commutator_mono le_top le_top h)
 
-/-- The block `1` of `𝔽₃[S₃]` with its defect group `A₃`. -/
+/-- The block $`1` of $`\mathbb{F}_3[S_3]` with its defect group $`A_3`. -/
 noncomputable abbrev blockOne : {B : Subalgebra.center (ZMod 3) (MonoidAlgebra (ZMod 3) S₃) //
     IsBlockIdempotent B ∧ IsDefectGroup (ZMod 3) 3 (B : MonoidAlgebra (ZMod 3) S₃)
       (alternatingGroup (Fin 3))} :=

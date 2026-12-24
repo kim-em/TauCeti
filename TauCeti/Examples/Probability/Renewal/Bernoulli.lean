@@ -11,23 +11,25 @@ public import TauCeti.Topology.UnitInterval.Half
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Tactic.NormNum
 
-/-!
-# Examples: renewal processes with increments `0` or `a`
+set_option doc.verso true
 
-Worked values for increments equal to `a > 0` or to `0`, each with probability `1/2`. The count
-`N_t` runs over the closed interval `[0, t]`, so the zero increments before the first positive
+/-!
+# Examples: renewal processes with increments $`0` or $`a`
+
+Worked values for increments equal to $`a > 0` or to $`0`, each with probability $`1/2`. The count
+$`N_t` runs over the closed interval $`[0, t]`, so the zero increments before the first positive
 increment are genuine arrivals at time zero.
 
-* The count at time zero is geometric, `P(N₀ = j) = 2^(-(j+1))`, and the renewal function is
-  `m(0) = 1`.
-* At `t = 3a/2` the count has mass `P(N_t = j) = j / 2^(j+1)`, and `m(3a/2) = 3`.
-* A count that ignored the zero increments would only see the increments `a`, that is `q = 1`.
-  It would give `m(0) = 0` and `m(3a/2) = 1`.
-* The renewal measure gives mass `2 = 1/q` to every multiple `n a`.
+* The count at time zero is geometric, $`P(N_0 = j) = 2^{-(j+1)}`, and the renewal function is
+  $`m(0) = 1`.
+* At $`t = 3a/2` the count has mass $`P(N_t = j) = j / 2^{j+1}`, and $`m(3a/2) = 3`.
+* A count that ignored the zero increments would only see the increments $`a`, that is $`q = 1`.
+  It would give $`m(0) = 0` and $`m(3a/2) = 1`.
+* The renewal measure gives mass $`2 = 1/q` to every multiple $`n a`.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich, 2025,
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich, 2025,
   Propositions 5.1 and 5.2.
 -/
 
@@ -42,12 +44,12 @@ namespace TauCeti.Examples.BernoulliRenewal
 
 variable {a : ℝ≥0}
 
-/-- At `t = 3a/2` one positive increment fits: `⌊(3a/2)/a⌋₊ = 1`. -/
+/-- At $`t = 3a/2` one positive increment fits: $`\lfloor(3a/2)/a\rfloor_+ = 1`. -/
 theorem natFloor_three_mul_div_two_div (ha : 0 < a) : ⌊3 * a / 2 / a⌋₊ = 1 := by
   rw [div_right_comm, mul_div_cancel_right₀ _ ha.ne', Nat.floor_div_ofNat]
   simp
 
-/-! ### The renewal function at `q = 1/2` -/
+/-! ### The renewal function at $`q = 1/2` -/
 
 -- `m(0) = 1`: on average one zero increment precedes the first increment `a`.
 example (ha : 0 < a) : (bernoulliMeasure a 0 half).renewalFunction 0 = 1 := by
@@ -62,8 +64,8 @@ example (ha : 0 < a) : (bernoulliMeasure a 0 half).renewalFunction (3 * a / 2) =
 
 /-! ### Ignoring the zero increments
 
-Without the zero increments only the increments `a` remain, the case `q = 1`. Then nothing arrives
-at time zero, and `[0, 3a/2]` holds only the arrival at `a`. -/
+Without the zero increments only the increments $`a` remain, the case $`q = 1`. Then nothing arrives
+at time zero, and $`[0, 3a/2]` holds only the arrival at $`a`. -/
 
 -- `m(0) = 0` without zero increments.
 example (ha : 0 < a) : (bernoulliMeasure a 0 1).renewalFunction 0 = 0 := by
@@ -76,7 +78,7 @@ example (ha : 0 < a) : (bernoulliMeasure a 0 1).renewalFunction (3 * a / 2) = 1 
     natFloor_three_mul_div_two_div ha]
   norm_num
 
-/-! ### The count law at `q = 1/2` -/
+/-! ### The count law at $`q = 1/2` -/
 
 section Count
 
@@ -118,7 +120,7 @@ example (hindep : iIndepFun T P)
 
 end Count
 
-/-! ### The renewal measure at `q = 1/2` -/
+/-! ### The renewal measure at $`q = 1/2` -/
 
 -- The renewal measure gives mass `2 = 1/q` to every multiple `n a`.
 example (ha : 0 < a) (n : ℕ) : (bernoulliMeasure a 0 half).renewalMeasure {n • a} = 2 := by

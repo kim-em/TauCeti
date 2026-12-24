@@ -9,14 +9,16 @@ public import TauCeti.RingTheory.LocalProperties.Fiber.KernelBaseChange
 
 import Mathlib.RingTheory.Flat.TorsionFree
 
+set_option doc.verso true
+
 /-!
 # Cohomology and base change from the closed fibres: checks
 
-Over a domain `R`, multiplication by a nonzero nonunit `a` (for instance `2` on `ℤ`) has kernel
-zero, but its cokernel `R ⧸ aR` is torsion, so it is not projective. Hence the base change map
-`κ(m) ⊗ ker f → ker (κ(m) ⊗ f)` fails to be surjective at some maximal ideal (at `m ∋ a`, where
-`κ(m) ⊗ f = 0`): the hypothesis of
-`LinearMap.bijective_tensorKer_of_forall_surjective_tensorKer_residueField` is not automatic.
+Over a domain $`R`, multiplication by a nonzero nonunit $`a` (for instance $`2` on $`\mathbb{Z}`)
+has kernel zero, but its cokernel $`R / aR` is torsion, so it is not projective. Hence the base
+change map $`\kappa(m) \otimes \ker f \to \ker (\kappa(m) \otimes f)` fails to be surjective at some
+maximal ideal (at $`m \ni a`, where $`\kappa(m) \otimes f = 0`): the hypothesis of
+{name}`LinearMap.bijective_tensorKer_of_forall_surjective_tensorKer_residueField` is not automatic.
 -/
 
 public section

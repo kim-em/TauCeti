@@ -11,21 +11,29 @@ import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Card
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.ZMod
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Card
 
+set_option doc.verso true
+
 /-!
 # Explicit fixed-level checks for principal modular quotients and obstructions
 
 These examples evaluate the general order, signed-quotient, projective-index, and obstruction
-theorems at specific finite levels `N ∈ {6, 8, 10, 11, 12}`:
+theorems at specific finite levels $`N \in \{6, 8, 10, 11, 12\}`:
 
-* **Orders of `SL₂(ℤ/Nℤ)`, `Q_N = SL₂(ℤ/Nℤ) ⧸ {±I}`, and `PSL₂(ℤ/Nℤ)` at `N = 8, 12`**:
-  `Q_8` has order `192` while `PSL₂(ℤ/8ℤ)` has order `96`, and `Q_12` has order `576` while
-  `PSL₂(ℤ/12ℤ)` has order `288`, because `±3I` (mod `8`) and `±5I` (mod `12`) are extra central
-  elements outside `{±I}`.
-* **Projective indices `(GammaProjective N).index`** at `N ∈ {6, 8, 10, 11, 12}` (`72`, `192`,
-  `360`, `660`, `576`), ruling out `7 ∣ (GammaProjective N).index` at `N ∈ {6, 10, 12}`.
-* **Separation of the composition-factor obstruction from the order obstruction (`N = 11`,
-  `ℓ = 5`)**: `|PSL₂(𝔽₅)| = 60 ∣ 660 = (GammaProjective 11).index`, yet `PSL₂(𝔽₅)` cannot occur
-  as a subnormal section of `PSL₂(ℤ) ⧸ Γ.normalCore` whenever `Γ(11) ≤ Γ.liftSL`, since `5 ∤ 11`.
+* *Orders of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})`,
+  $`Q_N = \operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z}) / \{\pm I\}`, and
+  $`\operatorname{PSL}_2(\mathbb{Z}/N\mathbb{Z})` at $`N = 8, 12`*: $`Q_8` has order $`192` while
+  $`\operatorname{PSL}_2(\mathbb{Z}/8\mathbb{Z})` has order $`96`, and $`Q_{12}` has order $`576`
+  while $`\operatorname{PSL}_2(\mathbb{Z}/12\mathbb{Z})` has order $`288`, because $`\pm3I` (mod
+  $`8`) and $`\pm5I` (mod $`12`) are extra central elements outside $`\{\pm I\}`.
+* *Projective indices the index of {name}`TauCeti.CongruenceSubgroup.GammaProjective` $`N`* at
+  $`N \in \{6, 8, 10, 11, 12\}` ($`72`, $`192`, $`360`, $`660`, $`576`), ruling out
+  $`7 \mid \operatorname{index}(\operatorname{GammaProjective}(N))` at $`N \in \{6, 10, 12\}`.
+* *Separation of the composition-factor obstruction from the order obstruction ($`N = 11`,
+  $`\mathcal{l} = 5`)*:
+  $`|\operatorname{PSL}_2(\mathbb{F}_5)| = 60 \mid 660 = \operatorname{index}(\operatorname{GammaProjective}(11))`,
+  yet $`\operatorname{PSL}_2(\mathbb{F}_5)` cannot occur as a subnormal section of
+  $`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` whenever
+  $`\Gamma(11) \le \operatorname{liftSL}(\Gamma)`, since $`5 \nmid 11`.
 -/
 
 public section
@@ -36,7 +44,8 @@ open scoped MatrixGroups
 
 namespace TauCeti.Examples.NumberTheory.ModularForms.CongruenceSubgroups
 
-/-! ### Finite-level orders of `SL₂(ℤ/Nℤ)`, `Q_N`, and `PSL₂(ℤ/Nℤ)` -/
+/-! ## Finite-level orders of $`\operatorname{SL}_2(\mathbb{Z}/N\mathbb{Z})`, $`Q_N`, and
+$`\operatorname{PSL}_2(\mathbb{Z}/N\mathbb{Z})` -/
 
 private theorem card_fin_two_zmod_of_index {N k : ℕ} [NeZero N] (hN : 3 ≤ N)
     (hidx : (GammaProjective N).index = k)
@@ -59,14 +68,16 @@ private theorem card_fin_two_zmod_of_index {N k : ℕ} [NeZero N] (hN : 3 ≤ N)
   rw [hsl, h4] at h
   omega
 
-/-- At modulus `8`, `|SL₂(ℤ/8ℤ)| = 384`, `|Q_8| = 192`, and `|PSL₂(ℤ/8ℤ)| = 96`. -/
+/-- At modulus $`8`, $`|\operatorname{SL}_2(\mathbb{Z}/8\mathbb{Z})| = 384`, $`|Q_8| = 192`, and
+$`|\operatorname{PSL}_2(\mathbb{Z}/8\mathbb{Z})| = 96`. -/
 theorem card_fin_two_zmod_eight :
     Nat.card SL(2, ZMod 8) = 384 ∧
       Nat.card (TauCeti.Matrix.SignedQuotient (Fin 2) (ZMod 8)) = 192 ∧
       Nat.card PSL(2, ZMod 8) = 96 :=
   card_fin_two_zmod_of_index (by omega) GammaProjective_index_eight (by decide)
 
-/-- At modulus `12`, `|SL₂(ℤ/12ℤ)| = 1152`, `|Q_12| = 576`, and `|PSL₂(ℤ/12ℤ)| = 288`. -/
+/-- At modulus $`12`, $`|\operatorname{SL}_2(\mathbb{Z}/12\mathbb{Z})| = 1152`, $`|Q_{12}| = 576`,
+and $`|\operatorname{PSL}_2(\mathbb{Z}/12\mathbb{Z})| = 288`. -/
 theorem card_fin_two_zmod_twelve :
     Nat.card SL(2, ZMod 12) = 1152 ∧
       Nat.card (TauCeti.Matrix.SignedQuotient (Fin 2) (ZMod 12)) = 576 ∧
@@ -93,9 +104,12 @@ example :
     gammaProjective_index_eleven, GammaProjective_index_twelve]
   decide
 
-/-- Separation of the composition-factor obstruction from the order obstruction (`N = 11`,
-`ℓ = 5`): `|PSL₂(𝔽₅)| = 60 ∣ 660 = (GammaProjective 11).index`, yet `PSL₂(𝔽₅)` cannot occur as a
-subnormal section of `PSL₂(ℤ) ⧸ Γ.normalCore` whenever `Γ(11) ≤ Γ.liftSL`. -/
+/-- Separation of the composition-factor obstruction from the order obstruction ($`N = 11`,
+$`\mathcal{l} = 5`):
+$`|\operatorname{PSL}_2(\mathbb{F}_5)| = 60 \mid 660 = \operatorname{index}(\operatorname{GammaProjective}(11))`,
+yet $`\operatorname{PSL}_2(\mathbb{F}_5)` cannot occur as a subnormal section of
+$`\operatorname{PSL}_2(\mathbb{Z}) / \operatorname{normalCore}(\Gamma)` whenever
+$`\Gamma(11) \le \operatorname{liftSL}(\Gamma)`. -/
 theorem psl_zmod_five_dvd_index_and_not_hasSubnormalSection_eleven
     {Γ : Subgroup PSL(2, ℤ)} (h : CongruenceSubgroup.Gamma 11 ≤ Γ.liftSL) :
     Nat.card PSL(2, ZMod 5) ∣ (GammaProjective 11).index ∧

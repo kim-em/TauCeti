@@ -8,15 +8,20 @@ module
 public import TauCeti.RingTheory.Huber.BanachModule.CompletedTensor
 public import Mathlib.Algebra.Algebra.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Checks for the completed tensor product of topological modules
 
-The elementary tensor map is the completion image of the algebraic tensor, so it respects signs
-and vanishes on a zero factor. Lifting multiplication of a complete nonarchimedean ring evaluates
-products, the zero bilinear map lifts to zero, and the functor `map` cancels two signs and kills a
-zero factor on the whole completion. The unit isomorphism `lid` evaluates scalar multiples and
-kills everything when the module is zero; the comparison `finiteProjectiveEquiv` is zero in rank
-zero, recovers Mathlib's algebraic unit map in rank one, and keeps signs in rank two.
+The elementary tensor map is the completion image of the algebraic tensor, so it respects signs and
+vanishes on a zero factor. Lifting multiplication of a complete nonarchimedean ring evaluates
+products, the zero bilinear map lifts to zero, and the functor
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.map` cancels two signs and kills a zero factor
+on the whole completion. The unit isomorphism
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.lid` evaluates scalar multiples and kills
+everything when the module is zero; the comparison
+{forward}`TauCeti.Huber.BanachModule.CompletedTensor.finiteProjectiveEquiv` is zero in rank zero,
+recovers Mathlib's algebraic unit map in rank one, and keeps signs in rank two.
 -/
 
 public section

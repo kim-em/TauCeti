@@ -8,15 +8,19 @@ module
 import TauCeti.NumberTheory.GaloisRepresentation.TateTwist
 import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Cyclotomic
 
+set_option doc.verso true
+
 /-!
 # Examples: Tate twists
 
-* `M(0) = M`.
-* `ℤ_ℓ(1)` is the first Tate twist of the trivial line, and twisting it once more gives
-  determinant `χ_ℓ²`.
-* `ℤ_ℓ(1)^∨ ≅ ℤ_ℓ(−1)`, the line of `χ_ℓ⁻¹`, and not `ℤ_ℓ(1)`: over a nonarchimedean local field
-  with residue field of `q` elements and `ℓ` prime to the residue characteristic, an arithmetic
-  Frobenius lift acts on `ℤ_ℓ(1)` by `q` and on `ℤ_ℓ(−1)` by `q⁻¹`, and `q² ≠ 1`.
+* $`M(0) = M`.
+* $`\mathbb{Z}_{\mathcal{l}}(1)` is the first Tate twist of the trivial line, and twisting it once
+  more gives determinant $`\chi_{\mathcal{l}}^2`.
+* $`\mathbb{Z}_{\mathcal{l}}(1)^\vee \cong \mathbb{Z}_{\mathcal{l}}(-1)`, the line of
+  $`\chi_{\mathcal{l}}^{-1}`, and not $`\mathbb{Z}_{\mathcal{l}}(1)`: over a nonarchimedean local
+  field with residue field of $`q` elements and $`\mathcal{l}` prime to the residue characteristic,
+  an arithmetic Frobenius lift acts on $`\mathbb{Z}_{\mathcal{l}}(1)` by $`q` and on
+  $`\mathbb{Z}_{\mathcal{l}}(-1)` by $`q^{-1}`, and $`q^2 \ne 1`.
 -/
 
 open TauCeti ContinuousRep

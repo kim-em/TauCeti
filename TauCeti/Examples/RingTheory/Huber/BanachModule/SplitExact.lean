@@ -8,10 +8,12 @@ module
 public import Mathlib.Algebra.Algebra.Bilinear
 public import TauCeti.RingTheory.Huber.BanachModule.SplitExact
 
+set_option doc.verso true
+
 /-!
 # Checks for split exactness of completed tensor products
 
-These checks use the standard split sequence `U → U × Q → Q`, verify preservation of
+These checks use the standard split sequence $`U \to U \times Q \to Q`, verify preservation of
 its continuous retraction and section on the entire completions, and distinguish the
 ordered summands using lifted multiplication. The component formulas retain subtraction
 signs, and a zero summand contributes nothing.

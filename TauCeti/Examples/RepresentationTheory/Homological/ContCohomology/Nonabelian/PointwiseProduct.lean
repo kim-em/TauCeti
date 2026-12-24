@@ -8,16 +8,20 @@ module
 public import Mathlib.GroupTheory.Perm.Fin
 public import TauCeti.Data.ZMod.MonoidHomEquiv
 
-/-!
-# Pointwise products of homomorphisms to `S₃`
+set_option doc.verso true
 
-For a group `G` acting trivially on a nonabelian group `A`, the first cohomology `H¹(G, A)` is the
-set of continuous homomorphisms `G → A` modulo conjugation
-(`TauCeti.NonabelianH1.equivOfTrivial`). It is only a pointed set: pointwise multiplication need
-not preserve homomorphisms. For `A = S₃ = Perm (Fin 3)` and two homomorphisms from a quadratic
-quotient `G → ℤ/2` sending its generator to the distinct transpositions `(0 1)` and `(1 2)`, the
-pointwise product sends the generator to a 3-cycle, which cannot be the image of an element of
-order two. The homomorphisms `ℤ/2 → S₃` are those of `TauCeti.zmodMonoidHomEquiv`.
+/-!
+# Pointwise products of homomorphisms to $`S_3`
+
+For a group $`G` acting trivially on a nonabelian group $`A`, the first cohomology $`H^1(G, A)` is
+the set of continuous homomorphisms $`G \to A` modulo conjugation
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Trivial")}`TauCeti.NonabelianH1.equivOfTrivial`).
+It is only a pointed set: pointwise multiplication need not preserve homomorphisms. For
+$`A = S_3 = \operatorname{Perm}(\operatorname{Fin}(3))` and two homomorphisms from a quadratic
+quotient $`G \to \mathbb{Z}/2` sending its generator to the distinct transpositions $`(0\ 1)` and
+$`(1\ 2)`, the pointwise product sends the generator to a 3-cycle, which cannot be the image of an
+element of order two. The homomorphisms $`\mathbb{Z}/2 \to S_3` are those of
+{name}`TauCeti.zmodMonoidHomEquiv`.
 -/
 
 public section
@@ -26,10 +30,10 @@ open Equiv
 
 namespace TauCeti.NonabelianPointwiseExample
 
-/-- **Pointwise products of homomorphisms to `S₃` need not be homomorphisms.** If `φ₁ g` and
-`φ₂ g` are the transpositions `(0 1)` and `(1 2)`, no homomorphism agrees with `x ↦ φ₁ x * φ₂ x`:
-it would send `g²` to the square of the 3-cycle `(0 1)(1 2)`, which is not `1`, while
-`φ₁ (g²) * φ₂ (g²) = 1`. -/
+/-- *Pointwise products of homomorphisms to $`S_3` need not be homomorphisms.* If {lean}`φ₁ g` and
+{lean}`φ₂ g` are the transpositions $`(0\ 1)` and $`(1\ 2)`, no homomorphism agrees with
+{lean}`fun x => φ₁ x * φ₂ x`: it would send $`g^2` to the square of the 3-cycle $`(0\ 1)(1\ 2)`,
+which is not $`1`, while $`\varphi_1(g^2) \cdot \varphi_2(g^2) = 1`. -/
 theorem not_exists_monoidHom_eq_mul {Γ : Type*} [Group Γ] (φ₁ φ₂ : Γ →* Perm (Fin 3)) (g : Γ)
     (h₁ : φ₁ g = swap 0 1) (h₂ : φ₂ g = swap 1 2) :
     ¬ ∃ ψ : Γ →* Perm (Fin 3), ∀ x, ψ x = φ₁ x * φ₂ x := by
@@ -38,8 +42,8 @@ theorem not_exists_monoidHom_eq_mul {Γ : Type*} [Group Γ] (φ₁ φ₂ : Γ �
   rw [map_mul, map_mul, map_mul, hψ, h₁, h₂] at h
   exact absurd h (by decide)
 
-/-- The two homomorphisms from a quadratic quotient `χ : Γ →* ℤ/2` to `S₃` sending the generator to
-`(0 1)` and to `(1 2)` have a pointwise product that is not a homomorphism. -/
+/-- The two homomorphisms from a quadratic quotient {lean}`χ : Γ →* ℤ/2` to $`S_3` sending the
+generator to $`(0\ 1)` and to $`(1\ 2)` have a pointwise product that is not a homomorphism. -/
 theorem not_exists_monoidHom_eq_mul_quadratic {Γ : Type*} [Group Γ]
     (χ : Γ →* Multiplicative (ZMod 2)) (hχ : Function.Surjective χ) :
     ¬ ∃ ψ : Γ →* Perm (Fin 3), ∀ x,

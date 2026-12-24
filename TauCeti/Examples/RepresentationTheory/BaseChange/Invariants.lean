@@ -7,14 +7,16 @@ module
 
 import TauCeti.RepresentationTheory.BaseChange.Invariants
 
+set_option doc.verso true
+
 /-!
 # Examples: invariants under a field extension
 
-For any field extension `K → L` and any group, including the infinite group `Multiplicative ℤ`,
-extending scalars commutes with taking invariants. Over `ℤ → ℤ/2`, which is
-not free, the comparison map can fail to be surjective
-(`TauCeti.signRepresentation_invariantsBaseChangeMap_not_surjective` in
-`TauCeti.Examples.RepresentationTheory.Smooth.BaseChange`).
+For any field extension $`K \to L` and any group, including the infinite group
+{lean}`Multiplicative ℤ`, extending scalars commutes with taking invariants. Over
+$`\mathbb{Z} \to \mathbb{Z}/2`, which is not free, the comparison map can fail to be surjective
+({name (scope := "TauCeti.Examples.RepresentationTheory.Smooth.BaseChange")}`TauCeti.signRepresentation_invariantsBaseChangeMap_not_surjective`
+in {module -checked}`TauCeti.Examples.RepresentationTheory.Smooth.BaseChange`).
 -/
 
 -- `L ⊗_K V^ℤ ≃ (L ⊗_K V)^ℤ` for an action of the infinite cyclic group.

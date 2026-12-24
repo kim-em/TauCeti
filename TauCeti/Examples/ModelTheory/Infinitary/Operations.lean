@@ -8,6 +8,8 @@ module
 import TauCeti.ModelTheory.Infinitary.Operations
 import Mathlib.ModelTheory.Semantics
 
+set_option doc.verso true
+
 /-!
 # Regression examples: bound-variable relabelling and weakening
 
@@ -18,7 +20,8 @@ public statements only:
   the new last slot;
 * the same holds for nested quantifiers;
 * relabelling along a non-injective slot map identifies bound variables;
-* weakening a finitary formula has the meaning of Mathlib's `BoundedFormula.liftAt` inserting the
+* weakening a finitary formula has the meaning of Mathlib's
+  {name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt` inserting the
   new slots after the existing ones.
 -/
 

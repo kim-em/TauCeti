@@ -8,16 +8,21 @@ module
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.FirstCongruence
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.SymmetricPower
 
+set_option doc.verso true
+
 /-!
 # Regression examples: symmetric powers on the first congruence subgroups
 
 These examples check from a downstream module that
 
-* `G₁ ≤ SL₂(ℤ_p)` acts on `Symᵏ(ℚ_p²)` with image spanning `End(Symᵏ(ℚ_p²))`, for every prime,
-  including `p = 2`, where `G₁` is not uniform;
-* `G₁^m ≤ SL₂(ℤ_p)^m` acts on `⨂ᵢ Sym^{kᵢ}(ℚ_p²)` with image spanning its endomorphisms, and so
-  every `ℚ_p`-algebra map `ℚ_p ⊗ ℤ_p[[G₁^m]] → End(⨂ᵢ Sym^{kᵢ}(ℚ_p²))` extending the action is
-  surjective.
+* $`G_1 \le \operatorname{SL}_2(\mathbb{Z}_p)` acts on $`\operatorname{Sym}^k(\mathbb{Q}_p^2)` with
+  image spanning $`\operatorname{End}(\operatorname{Sym}^k(\mathbb{Q}_p^2))`, for every prime,
+  including $`p = 2`, where $`G_1` is not uniform;
+* $`G_1^m \le \operatorname{SL}_2(\mathbb{Z}_p)^m` acts on
+  $`\bigotimes_i \operatorname{Sym}^{k_i}(\mathbb{Q}_p^2)` with image spanning its endomorphisms,
+  and so every $`\mathbb{Q}_p`-algebra map
+  $`\mathbb{Q}_p \otimes \mathbb{Z}_p[[G_1^m]] \to \operatorname{End}(\bigotimes_i \operatorname{Sym}^{k_i}(\mathbb{Q}_p^2))`
+  extending the action is surjective.
 -/
 
 open Matrix TauCeti

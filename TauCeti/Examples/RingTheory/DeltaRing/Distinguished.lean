@@ -9,16 +9,20 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import TauCeti.RingTheory.DeltaRing.Distinguished
 public import TauCeti.RingTheory.DeltaRing.Localization
 
+set_option doc.verso true
+
 /-!
 # Checks for distinguished elements
 
-In `ℤ` with its unique `δ`-structure, `2` is distinguished for `p = 2` (`δ 2 = -1`), while `3` is
-not distinguished for `p = 3` (`δ 3 = -8`), although `3 ∈ (3, φ 3) = (3)`: the criterion
-`p ∈ (d, φ d)` needs `d` and `p` in the Jacobson radical, which is `0` in `ℤ`. The element `0` is
-never distinguished in a nonzero `δ`-ring, while in the zero ring every element is distinguished.
+In $`\mathbb{Z}` with its unique $`\delta`-structure, $`2` is distinguished for $`p = 2`
+($`\delta 2 = -1`), while $`3` is not distinguished for $`p = 3` ($`\delta 3 = -8`), although
+$`3 \in (3, \varphi 3) = (3)`: the criterion $`p \in (d, \varphi d)` needs $`d` and $`p` in the
+Jacobson radical, which is $`0` in $`\mathbb{Z}`. The element $`0` is never distinguished in a
+nonzero $`\delta`-ring, while in the zero ring every element is distinguished.
 
-In the localization `ℤ_(p)` of `ℤ` at `(p)`, with the `δ`-structure extending that of `ℤ`:
-`δ p = 1 - p ^ (p - 1)`, `p` and its unit multiples `u * p` are distinguished, and `p ^ 2` is not.
+In the localization $`\mathbb{Z}_p` of $`\mathbb{Z}` at $`(p)`, with the $`\delta`-structure
+extending that of $`\mathbb{Z}`: $`\delta p = 1 - p^{p - 1}`, $`p` and its unit multiples
+$`u \cdot p` are distinguished, and $`p^2` is not.
 -/
 
 public section
@@ -55,16 +59,16 @@ section Localization
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- `(p)` is a prime ideal of `ℤ`. -/
+/-- $`(p)` is a prime ideal of $`\mathbb{Z}`. -/
 local instance instIsPrimeSpanNatCast : (Ideal.span {(p : ℤ)}).IsPrime :=
   Ideal.isPrime_span_singleton_of_prime (Nat.prime_iff_prime_int.1 hp.out)
 
-/-- The `δ`-structure on `ℤ_(p)` extending that of `ℤ`. -/
+/-- The $`\delta`-structure on $`\mathbb{Z}_p` extending that of $`\mathbb{Z}`. -/
 noncomputable local instance instDeltaRingLocalizationAtPrime :
     DeltaRing p (Localization.AtPrime (Ideal.span {(p : ℤ)})) :=
   localization (isUnit_algebraMap_frobenius_int (S := (Ideal.span {(p : ℤ)}).primeCompl))
 
-/-- `p` lies in the Jacobson radical of `ℤ_(p)`, its maximal ideal. -/
+/-- {lean}`p` lies in the Jacobson radical of $`\mathbb{Z}_p`, its maximal ideal. -/
 private theorem natCast_mem_jacobson_localization :
     (p : Localization.AtPrime (Ideal.span {(p : ℤ)})) ∈
       Ring.jacobson (Localization.AtPrime (Ideal.span {(p : ℤ)})) := by

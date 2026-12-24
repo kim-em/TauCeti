@@ -10,20 +10,23 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.Unipotent.Semisimple
 
-/-!
-# Example: `soc(V) ⊕ V/soc(V)` need not be semisimple
+set_option doc.verso true
 
-A semisimplification cannot be defined in one step through the socle. Let `p` be an odd prime and
-`V = 𝔽_p³`, on which a generator of the cyclic group `ℤ/p` acts by the three-dimensional unipotent
-Jordan block `1 + N`, `N³ = 0` (the block has order `p` since `p ≥ 3`, so any action of `ℤ_p`
-through it factors through `ℤ/p`). Its socle, the sum of its
-irreducible subrepresentations, is the invariants `V^G`: every irreducible subrepresentation of a
-representation of a `p`-group in characteristic `p` lies in `V^G`
-(`Subrepresentation.toSubmodule_le_invariants_of_isPGroup`), and every nonzero
-invariant vector lies in one (`Representation.exists_isIrreducible_mem_of_mem_invariants`). The sum
-`V^G ⊕ V/V^G` is not semisimple: a semisimple representation of a `p`-group in characteristic `p`
-is trivial (`Representation.IsSemisimpleRepresentation.eq_trivial_of_isPGroup`), while the
-generator `g` moves the class of `e₃` in `V/V^G`, since `(g - 1)² e₃ = N² e₃ = e₁ ≠ 0`.
+/-!
+# Example: $`\operatorname{soc}(V) \oplus V/\operatorname{soc}(V)` need not be semisimple
+
+A semisimplification cannot be defined in one step through the socle. Let $`p` be an odd prime and
+$`V = \mathbb{F}_p^3`, on which a generator of the cyclic group $`\mathbb{Z}/p` acts by the
+three-dimensional unipotent Jordan block $`1 + N`, $`N^3 = 0` (the block has order $`p` since
+$`p \ge 3`, so any action of $`\mathbb{Z}_p` through it factors through $`\mathbb{Z}/p`). Its socle,
+the sum of its irreducible subrepresentations, is the invariants $`V^G`: every irreducible
+subrepresentation of a representation of a $`p`-group in characteristic $`p` lies in $`V^G`
+({name}`Subrepresentation.toSubmodule_le_invariants_of_isPGroup`), and every nonzero invariant
+vector lies in one ({name}`Representation.exists_isIrreducible_mem_of_mem_invariants`). The sum
+$`V^G \oplus V/V^G` is not semisimple: a semisimple representation of a $`p`-group in characteristic
+$`p` is trivial ({name}`Representation.IsSemisimpleRepresentation.eq_trivial_of_isPGroup`), while
+the generator $`g` moves the class of $`e_3` in $`V/V^G`, since
+$`(g - 1)^2 e_3 = N^2 e_3 = e_1 \ne 0`.
 -/
 
 public section
@@ -34,8 +37,9 @@ namespace TauCeti.Examples.SocleJordanBlock
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The three-dimensional unipotent Jordan block over `𝔽_p`, `p` odd, as a representation of
-`ℤ/p`: `a` acts by `(1 + N)^a = 1 + a N + a (a - 1) / 2 N²`, so a generator acts by `1 + N`. -/
+/-- The three-dimensional unipotent Jordan block over $`\mathbb{F}_p`, {lean}`p` odd, as a
+representation of $`\mathbb{Z}/p`: $`a` acts by $`(1 + N)^a = 1 + a N + a (a - 1) / 2 N^2`, so a
+generator acts by $`1 + N`. -/
 noncomputable def jordanBlock (hp : p ≠ 2) :
     Representation (ZMod p) (Multiplicative (ZMod p)) (Fin 3 → ZMod p) where
   toFun a := Matrix.toLin' !![1, a.toAdd, a.toAdd * (a.toAdd - 1) / 2; 0, 1, a.toAdd; 0, 0, 1]
@@ -59,7 +63,7 @@ noncomputable def jordanBlock (hp : p ≠ 2) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, key] <;> ring
 
-/-- The action of `a` on the Jordan block, as a matrix. -/
+/-- The action of {lean}`a` on the Jordan block, as a matrix. -/
 @[simp]
 theorem jordanBlock_apply (hp : p ≠ 2) (a : Multiplicative (ZMod p)) :
     jordanBlock p hp a =
@@ -77,8 +81,8 @@ theorem le_soc (hp : p ≠ 2) (U : Subrepresentation (jordanBlock p hp))
   exact Subrepresentation.toSubmodule_le_invariants_of_isPGroup
     (ZModModule.isPGroup_multiplicative p (ZMod p)) U hU
 
-/-- **`soc(V) ⊕ V/soc(V)` is not semisimple** for the three-dimensional unipotent Jordan block of
-`ℤ/p` over `𝔽_p`, `p` odd. -/
+/-- *$`\operatorname{soc}(V) \oplus V/\operatorname{soc}(V)` is not semisimple* for the
+three-dimensional unipotent Jordan block of $`\mathbb{Z}/p` over $`\mathbb{F}_p`, {lean}`p` odd. -/
 theorem not_isSemisimpleRepresentation_soc_prod_quotient (hp : p ≠ 2) :
     ¬ ((soc p hp).toRepresentation.prod (soc p hp).quotient).IsSemisimpleRepresentation := by
   intro h

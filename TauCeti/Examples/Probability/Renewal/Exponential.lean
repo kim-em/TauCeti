@@ -9,28 +9,33 @@ public import TauCeti.Probability.Renewal.Excess.Memoryless
 public import TauCeti.Probability.Renewal.Exponential.Equilibrium
 public import TauCeti.Probability.Renewal.Exponential.Measure
 
+set_option doc.verso true
+
 /-!
 # Examples: renewal processes with exponential increments
 
-Worked values for the exponential law `nnrealExpMeasure r` of rate `r` on `ℝ≥0`.
+Worked values for the exponential law $`\operatorname{nnrealExpMeasure}(r)` of rate $`r` on
+$`\mathbb{R}\ge0`.
 
-* The renewal function is `m(t) = r * t`, so `m(t + h) - m(t) = r * h` for every `t`: the
-  nonlattice renewal limit `h · (1 / mean)` holds exactly, at every time, since the mean of the
-  increments is `1 / r`.
-* The renewal central limit theorem normalizes by `σ √(t / μ³) = √(r t)`, where `μ = σ = 1 / r`;
-  the normalization `σ √(t / μ)` would give `√(t / r)` instead.
-* The renewal measure is `δ₀ + r • nnvolume`; at rate `2` it gives `[0, 1]` the mass `3`.
-* The process has no arrival in `[0, t]` with probability `e^{-r t}`, which is also the
-  probability that the first increment exceeds `t`.
-* The excess satisfies `P(E_t ≤ x) = 1 - e^{-r x}` at every time `t`. This is already the
-  limit `(1 / μ) ∫₀ˣ P(T₁ > s) ds` of the excess-life limit theorem: the exponential law is its
-  own equilibrium excess law, so the process starts in equilibrium.
+* The renewal function is $`m(t) = r \cdot t`, so $`m(t + h) - m(t) = r \cdot h` for every $`t`: the
+  nonlattice renewal limit $`h \cdot (1 / \operatorname{mean})` holds exactly, at every time, since
+  the mean of the increments is $`1 / r`.
+* The renewal central limit theorem normalizes by $`\sigma \sqrt{t / \mu^3} = \sqrt{r t}`, where
+  $`\mu = \sigma = 1 / r`; the normalization $`\sigma \sqrt{t / \mu}` would give $`\sqrt{t / r}`
+  instead.
+* The renewal measure is $`\delta_0 + r \cdot \operatorname{nnvolume}`; at rate $`2` it gives
+  $`[0, 1]` the mass $`3`.
+* The process has no arrival in $`[0, t]` with probability $`e^{-r t}`, which is also the
+  probability that the first increment exceeds $`t`.
+* The excess satisfies $`P(E_t \le x) = 1 - e^{-r x}` at every time $`t`. This is already the limit
+  $`(1 / \mu) \int_0^x P(T_1 > s) \, ds` of the excess-life limit theorem: the exponential law is
+  its own equilibrium excess law, so the process starts in equilibrium.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI.
-* V. Tassion, *Applied Stochastic Processes*, ETH Zürich lecture notes (2025), Chapters 5, 6
+* V. Tassion, _Applied Stochastic Processes_, ETH Zürich lecture notes (2025), Chapters 5, 6
   and 9.
 -/
 
@@ -94,7 +99,7 @@ example {r : ℝ} (hr : 0 < r) (t : ℝ) :
   congr 1
   field_simp
 
-/-! ### No arrival before `t` -/
+/-! ### No arrival before $`t` -/
 
 /-- For independent exponential increments of rate `r`, there is no arrival in `[0, t]` with
 probability `e^{-r t}`, which is also the probability that the first increment exceeds `t`. -/

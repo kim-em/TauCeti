@@ -9,16 +9,20 @@ import TauCeti.NumberTheory.Padics.Cohomology.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Coefficients.Localization.Padic.Basic
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 
+set_option doc.verso true
+
 /-!
 # Checks: rationalisation of lattice cohomology
 
-Checks that the hypotheses of `TauCeti.ContinuousCohomology.rationalizationEquiv` are met by the
-inclusion `ℤ_p → ℚ_p` with the trivial action of a compact group `G`, so that
-`ℚ_p ⊗[ℤ_p] Hⁿ(G, ℤ_p) ≃ Hⁿ(G, ℚ_p)` in every degree.
+Checks that the hypotheses of {name}`TauCeti.ContinuousCohomology.rationalizationEquiv` are met by
+the inclusion $`\mathbb{Z}_p \to \mathbb{Q}_p` with the trivial action of a compact group $`G`, so
+that $`\mathbb{Q}_p \otimes_{\mathbb{Z}_p} H^n(G, \mathbb{Z}_p) \simeq H^n(G, \mathbb{Q}_p)` in
+every degree.
 
-For `G = ℤ_p` with the trivial action, first cohomology is computed on both sides of the
-comparison: `H¹(ℤ_p, ℤ_p) = ℤ_p` and `H¹(ℤ_p, ℚ_p) = Hom_cts(ℤ_p, ℚ_p) = ℚ_p`, by evaluation of
-a continuous character at `1` (`TauCeti.padicIntH1LinearEquiv`).
+For $`G = \mathbb{Z}_p` with the trivial action, first cohomology is computed on both sides of the
+comparison: $`H^1(\mathbb{Z}_p, \mathbb{Z}_p) = \mathbb{Z}_p` and
+$`H^1(\mathbb{Z}_p, \mathbb{Q}_p) = \operatorname{Hom}_{\mathrm{cts}}(\mathbb{Z}_p, \mathbb{Q}_p) = \mathbb{Q}_p`,
+by evaluation of a continuous character at $`1` ({name}`TauCeti.padicIntH1LinearEquiv`).
 -/
 
 open CategoryTheory TauCeti.ContinuousCohomology
@@ -44,8 +48,8 @@ section PadicIntH1
 
 open TauCeti TauCeti.ContCohomology
 
-/-! `ℤ_p` also acts on itself by translation (Mathlib's `Multiplicative.smul`), so the
-`ℤ_p`-coefficient check names the action it refers to. -/
+/-! $`\mathbb{Z}_p` also acts on itself by translation (Mathlib's {name}`Multiplicative.smul`), so
+the $`\mathbb{Z}_p`-coefficient check names the action it refers to. -/
 
 /-- For the trivial action of `ℤ_p`, `H¹(ℤ_p, ℤ_p) = ℤ_p`. -/
 noncomputable example [i : DistribMulAction (Multiplicative ℤ_[p]) ℤ_[p]]

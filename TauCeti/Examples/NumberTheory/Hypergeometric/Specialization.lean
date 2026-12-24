@@ -9,12 +9,14 @@ public import TauCeti.NumberTheory.Hypergeometric.Specialization
 public import TauCeti.Examples.NumberTheory.Hypergeometric.CyclotomicData
 import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+
 /-!
 # Examples of specialization cusps and good and tame primes
 
-For the Legendre datum, `t = -3` approaches the zero cusp at the tame prime `3` and is good
-at `5`. The parameters `8` and `1/7` approach the one and infinity cusps at `7`.
-The prime `2` stays wild even when a cusp occurs. The special parameter `1` has no tame primes.
+For the Legendre datum, $`t = -3` approaches the zero cusp at the tame prime $`3` and is good
+at $`5`. The parameters $`8` and $`1/7` approach the one and infinity cusps at $`7`.
+The prime $`2` stays wild even when a cusp occurs. The special parameter $`1` has no tame primes.
 
 These examples also exercise inversion and the exchange of the two cyclotomic multisets.
 -/

@@ -8,17 +8,20 @@ module
 import TauCeti.ModelTheory.Infinitary.Hanf.Defs
 import TauCeti.Examples.ModelTheory.ModelExistence.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Hanf numbers of single sentences
 
 The Hanf predicates count nonempty models only, and these checks distinguish that convention from
 one counting all models.
 
-* `∀x ⊥` has Hanf number `0`: it has no nonempty model, so every cardinal is a Hanf bound. Over the
-  empty language, counting its empty model would give `1` instead.
-* Over the empty language, "there are exactly two elements" has Hanf number `3 = succ 2`: its
-  nonempty models all have cardinality `2`, which is attained. So `2` is not a Hanf bound, and `3`
-  is one, since there is no model of cardinality at least `3`.
+* $`\forall x\, \bot` has Hanf number $`0`: it has no nonempty model, so every cardinal is a Hanf
+  bound. Over the empty language, counting its empty model would give $`1` instead.
+* Over the empty language, "there are exactly two elements" has Hanf number
+  $`3 = \operatorname{succ}(2)`: its nonempty models all have cardinality $`2`, which is attained.
+  So $`2` is not a Hanf bound, and $`3` is one, since there is no model of cardinality at least
+  $`3`.
 -/
 
 universe w

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Uniform
 
+set_option doc.verso true
+
 /-!
 # Checks for the uniform completed tensor product
 

@@ -8,22 +8,28 @@ module
 public import Mathlib.Analysis.Complex.Circle
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real Schrödinger model on `L²(ℝ)` and the Gaussian
+# The real Schrödinger model on $`L^2(\mathbb{R})` and the Gaussian
 
-Checks on the Schrödinger representation `LinearMap.schroedingerLp` of the real Heisenberg group
-on `L²(ℝ)`, for the pairing `B u y = u y` and the character `ψ t = exp (2π i t)`, so that
-`ρψ(t, (x, y)) φ (u) = ψ (t + u y + x y / 2) φ (u + x)`, applied to the Gaussian
-`G u = exp (-π u²)`.
+Checks on the Schrödinger representation {name}`LinearMap.schroedingerLp` of the real Heisenberg
+group on $`L^2(\mathbb{R})`, for the pairing $`B(u, y) = u y` and the character
+$`\psi(t) = \exp(2\pi i t)`, so that
+$`\rho_\psi(t, (x, y))\, \varphi(u) = \psi(t + u y + x y / 2)\, \varphi(u + x)`, applied to the
+Gaussian $`G(u) = \exp(-\pi u^2)`.
 
-* The central element `(t, 0, 0)` acts by the scalar `ψ t`.
-* Translation `(0, (x, 0))` takes `G` to `u ↦ exp (-π (u + x)²)`, with the same `L²` norm.
-* Changing a representative on a null set does not change the `L²` vector.
-* Translation by one takes `G` to `u ↦ exp (-π (u + 1)²)`, which is not `G`: an identity operator
-  fails this check.
-* Modulation `(0, (0, 1))` takes `G` to `u ↦ ψ u exp (-π u²)`, with the positive sign in the
-  character.
+* The central element $`(t, 0, 0)` acts by the scalar $`\psi t`.
+* Translation $`(0, (x, 0))` takes {forward (full := TauCeti.SchroedingerRealExamples.G)}`G` to
+  $`u \mapsto \exp (-\pi (u + x)^2)`, with the same $`L^2` norm.
+* Changing a representative on a null set does not change the $`L^2` vector.
+* Translation by one takes {forward (full := TauCeti.SchroedingerRealExamples.G)}`G` to
+  $`u \mapsto \exp (-\pi (u + 1)^2)`, which is not
+  {forward (full := TauCeti.SchroedingerRealExamples.G)}`G`: an identity operator fails this check.
+* Modulation $`(0, (0, 1))` takes {forward (full := TauCeti.SchroedingerRealExamples.G)}`G` to
+  $`u \mapsto \psi(u) \exp(-\pi u^2)`, with the positive sign in the character.
 -/
 
 public section
@@ -37,33 +43,33 @@ attribute [local instance] TauCeti.trivialMulDistribMulAction
 
 namespace TauCeti.SchroedingerRealExamples
 
-/-- The character `ψ t = exp (2π i t)` of `ℝ`, with values in `ℂ`. -/
+/-- The character $`\psi(t) = \exp(2\pi i t)` of $`\mathbb{R}`, with values in $`\mathbb{C}`. -/
 def ψ : AddChar ℝ ℂ :=
   Circle.coeHom.compAddChar Real.fourierChar
 
-/-- `ψ` is the Fourier character `𝐞` of Mathlib, viewed in `ℂ`. -/
+/-- {name}`ψ` is the Fourier character $`\mathbf{e}` of Mathlib, viewed in $`\mathbb{C}`. -/
 theorem ψ_apply' (t : ℝ) : ψ t = (Real.fourierChar t : ℂ) :=
   (rfl)
 
-/-- `ψ t = exp (2π i t)`. -/
+/-- $`\psi(t) = \exp(2\pi i t)`. -/
 theorem ψ_apply (t : ℝ) : ψ t = Complex.exp (2 * π * t * Complex.I) := by
   rw [ψ_apply', Real.fourierChar_apply]
   push_cast
   ring_nf
 
-/-- `ψ` is unitary. -/
+/-- {name}`ψ` is unitary. -/
 theorem norm_ψ (t : ℝ) : ‖ψ t‖ = 1 := by
   rw [ψ_apply', Circle.norm_coe]
 
-/-- `ψ` is continuous. -/
+/-- {name}`ψ` is continuous. -/
 theorem continuous_ψ : Continuous ψ := by
   rw [ψ, MonoidHom.coe_compAddChar]
   exact continuous_subtypeVal.comp Real.continuous_fourierChar
 
-/-- The pairing `B u y = u y` on `ℝ × ℝ`. -/
+/-- The pairing $`B(u, y) = u y` on $`\mathbb{R} \times \mathbb{R}`. -/
 abbrev B : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ := LinearMap.mul ℝ ℝ
 
-/-- The modulations `u ↦ ψ (u y)` are measurable. -/
+/-- The modulations {lean}`fun u : ℝ ↦ ψ (u * y)` are measurable. -/
 theorem aestronglyMeasurable_modulation (y : ℝ) :
     AEStronglyMeasurable (fun u ↦ ψ (B u y)) volume := by
   simp only [B, LinearMap.mul_apply']
@@ -72,26 +78,26 @@ theorem aestronglyMeasurable_modulation (y : ℝ) :
 /-- The real Heisenberg group, in the half-form convention. -/
 abbrev H := (⅟(2 : ℝ) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension
 
-/-- The Schrödinger representation on `L²(ℝ)`. -/
+/-- The Schrödinger representation on $`L^2(\mathbb{R})`. -/
 abbrev ρ := B.schroedingerLp ψ ℂ volume 2 norm_ψ aestronglyMeasurable_modulation
 
-/-- The Gaussian `G u = exp (-π u²)`, as the Schwartz function `SchwartzMap.gaussian`. -/
+/-- The Gaussian $`G(u) = \exp(-\pi u^2)`, as the Schwartz function {name}`SchwartzMap.gaussian`. -/
 def G : 𝓢(ℝ, ℂ) :=
   SchwartzMap.gaussian (b := (π : ℂ)) (by simpa using Real.pi_pos)
 
-/-- `G u = exp (-π u²)`. -/
+/-- $`G(u) = \exp(-\pi u^2)`. -/
 theorem G_apply (u : ℝ) : G u = (Real.exp (-π * u ^ 2) : ℂ) := by
   rw [G, SchwartzMap.gaussian_apply, ← Complex.ofReal_pow, Real.norm_eq_abs, sq_abs]
   push_cast
   ring_nf
 
-/-- Each translate `u ↦ exp (-π (u + x)²)` of the Gaussian lies in `L²(ℝ)`. -/
+/-- Each translate $`u \mapsto \exp (-\pi (u + x)^2)` of the Gaussian lies in $`L^2(\mathbb{R})`. -/
 theorem memLp_gaussian (x : ℝ) :
     MemLp (fun u : ℝ ↦ (Real.exp (-π * (u + x) ^ 2) : ℂ)) 2 volume := by
   have := (G.memLp 2 two_ne_zero).comp_measurePreserving (measurePreserving_add_right volume x)
   simpa only [Function.comp_def, G_apply] using this
 
-/-- The class of `u ↦ exp (-π (u + x)²)` in `L²(ℝ)`. -/
+/-- The class of $`u \mapsto \exp (-\pi (u + x)^2)` in $`L^2(\mathbb{R})`. -/
 abbrev gaussian (x : ℝ) : Lp ℂ 2 (volume : Measure ℝ) :=
   (memLp_gaussian x).toLp _
 
@@ -100,7 +106,7 @@ example (t : ℝ) (f : Lp ℂ 2 (volume : Measure ℝ)) :
     ρ (FactorSet.inl _ (ofAdd t) : H) f = ψ t • f := by
   simp [ρ]
 
-/-- Translation `(0, (x, 0))` takes the Gaussian to `u ↦ exp (-π (u + x)²)`. -/
+/-- Translation $`(0, (x, 0))` takes the Gaussian to $`u \mapsto \exp (-\pi (u + x)^2)`. -/
 theorem ρ_translation_gaussian (x : ℝ) : ρ (⟨1, ofAdd (x, 0)⟩ : H) (G.toLp 2) = gaussian x := by
   rw [ρ, gaussian, SchwartzMap.toLp_of_ne_zero _ two_ne_zero, LinearMap.schroedingerLp_toLp]
   exact MemLp.toLp_congr _ _ (Filter.Eventually.of_forall fun u ↦ by

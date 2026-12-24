@@ -9,19 +9,22 @@ public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 import Mathlib.NumberTheory.RamificationInertia.Unramified
 import TauCeti.NumberTheory.NumberField.RestrictedRamification.Roots
 
+set_option doc.verso true
+
 /-!
-# Check: a cube root of `2` lies in `ℚ_S` for `S = {2, 3}`, and `3` cannot be omitted
+# Check: a cube root of $`2` lies in $`\mathbb{Q}_S` for $`S = \{2, 3\}`, and $`3` cannot be omitted
 
-Let `Ω` be any field extension of `ℚ` and `x ∈ Ω` a root of `X³ - 2`. This is the root of an
-`S`-unit check for restricted ramification with `u = 2`, `n = 3` and `S` the places above `2`.
+Let $`\Omega` be any field extension of $`\mathbb{Q}` and $`x \in \Omega` a root of $`X^3 - 2`. This
+is the root of an $`S`-unit check for restricted ramification with $`u = 2`, $`n = 3` and $`S` the
+places above $`2`.
 
-* `x` lies in the maximal extension `ℚ_S` unramified outside the places above `2` and `3`
-  (`TauCeti.RestrictedRamification.mem_maxUnramifiedOutside_of_pow_eq`): the new prime `3` is the
-  exponent `n`.
-* `x` does not lie in the maximal extension unramified outside the places above `2`: the prime `3`
-  ramifies in `ℚ(x)`. In the ring of integers of `ℚ(x)` one has `3 = (x + 1)³ (x - 1)` and
-  `x - 1` is a unit with inverse `x² + x + 1`, so every prime `P` above `3` contains `x + 1` and
-  `3 ∈ P²`; hence `e(P | 3) ≥ 2`.
+* $`x` lies in the maximal extension $`\mathbb{Q}_S` unramified outside the places above $`2` and
+  $`3` ({name}`TauCeti.RestrictedRamification.mem_maxUnramifiedOutside_of_pow_eq`): the new prime
+  $`3` is the exponent $`n`.
+* $`x` does not lie in the maximal extension unramified outside the places above $`2`: the prime
+  $`3` ramifies in $`\mathbb{Q}(x)`. In the ring of integers of $`\mathbb{Q}(x)` one has
+  $`3 = (x + 1)^3 (x - 1)` and $`x - 1` is a unit with inverse $`x^2 + x + 1`, so every prime $`P`
+  above $`3` contains $`x + 1` and $`3 \in P^2`; hence $`e(P | 3) \ge 2`.
 -/
 
 public section
@@ -36,8 +39,8 @@ open TauCeti.RestrictedRamification
 
 variable {Ω : Type*} [Field Ω] [Algebra ℚ Ω] {x : Ω}
 
-/-- **A root of `X³ - 2` lies in `ℚ_S`, `S` the places above `2` and `3`**: it is a cube root of
-the `S`-unit `2`, and the places dividing the exponent `3` are in `S`. -/
+/-- *A root of $`X^3 - 2` lies in $`\mathbb{Q}_S`, $`S` the places above $`2` and $`3`*: it is a
+cube root of the $`S`-unit $`2`, and the places dividing the exponent $`3` are in $`S`. -/
 theorem mem_maxUnramifiedOutside_two_three_of_pow_three_eq_two (hx : x ^ 3 = 2) :
     x ∈ maxUnramifiedOutside ℚ Ω {v | (2 : 𝓞 ℚ) ∈ v.asIdeal ∨ (3 : 𝓞 ℚ) ∈ v.asIdeal} := by
   refine mem_maxUnramifiedOutside_of_pow_eq (a := algebraMap (𝓞 ℚ) ℚ 2) (n := 3) ?_
@@ -46,8 +49,8 @@ theorem mem_maxUnramifiedOutside_two_three_of_pow_three_eq_two (hx : x ^ 3 = 2) 
   · exact fun h ↦ hv (Or.inr (by exact_mod_cast h))
   · exact (HeightOneSpectrum.valuation_eq_one_iff_notMem v).2 fun h ↦ hv (Or.inl h)
 
-/-- **`3` ramifies in `ℚ(∛2)`.** If a number field `L` contains `y` with `y³ = 2`, then `(3)` is
-not unramified in `𝓞 L`. -/
+/-- *$`3` ramifies in $`\mathbb{Q}(\sqrt[3]{2})`.* If a number field {lean}`L` contains {lean}`y`
+with $`y^3 = 2`, then $`(3)` is not unramified in {lean}`𝓞 L`. -/
 theorem not_isUnramifiedIn_three_of_pow_three_eq_two {L : Type*} [Field L] [NumberField L]
     {y : L} (hy : y ^ 3 = 2) : ¬ Algebra.IsUnramifiedIn (𝓞 L) (Ideal.span {(3 : ℤ)}) := by
   intro hun
@@ -89,8 +92,8 @@ theorem not_isUnramifiedIn_three_of_pow_three_eq_two {L : Type*} [Field L] [Numb
       (Ideal.pow_le_self two_ne_zero))) hP.isPrime) h0
   exact hfin.not_pow_dvd_of_multiplicity_lt (m := 2) (by omega) (Ideal.dvd_iff_le.2 hle)
 
-/-- **The prime `3` cannot be omitted**: a root of `X³ - 2` does not lie in `ℚ_S` for `S` the
-places above `2`, since `3` ramifies in `ℚ(x)`. -/
+/-- *The prime $`3` cannot be omitted*: a root of $`X^3 - 2` does not lie in $`\mathbb{Q}_S` for
+$`S` the places above $`2`, since $`3` ramifies in $`\mathbb{Q}(x)`. -/
 theorem notMem_maxUnramifiedOutside_two_of_pow_three_eq_two (hx : x ^ 3 = 2) :
     x ∉ maxUnramifiedOutside ℚ Ω {v | (2 : 𝓞 ℚ) ∈ v.asIdeal} := by
   refine notMem_maxUnramifiedOutside_of_not_isUnramifiedIn Nat.prime_three

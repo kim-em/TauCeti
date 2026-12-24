@@ -12,16 +12,18 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.Normed.Lp.Dual
 import TauCeti.Data.ENNReal.Holder
 
+set_option doc.verso true
+
 /-!
 # A unit vector at every point with vanishing Pettis set integrals
 
-On a space with null singletons, send each point to its unit coordinate vector in `ℓᵖ`,
-where `1 < p ≤ ∞`. Every continuous linear functional vanishes on all but countably many
-of these vectors by `ContinuousLinearMap.memℓp_lp_single`. The resulting function is Pettis
+On a space with null singletons, send each point to its unit coordinate vector in $`\mathcal{l}^p`,
+where $`1 < p \le \infty`. Every continuous linear functional vanishes on all but countably many
+of these vectors by {name}`ContinuousLinearMap.memℓp_lp_single`. The resulting function is Pettis
 integrable with all set integrals zero, yet its norm is identically one.
 
 Thus the null set in scalar uniqueness for Pettis integrals really can depend on the
-functional. Even a Hilbert target (`p = 2`) and a probability measure (Lebesgue measure on
+functional. Even a Hilbert target ($`p = 2`) and a probability measure (Lebesgue measure on
 the unit interval) do not allow the essential separability assumption to be dropped.
 -/
 
@@ -33,7 +35,7 @@ open scoped ENNReal
 namespace MeasureTheory.Measure
 
 /-- On any nonzero measure space with null singletons, a function taking values in the unit
-sphere of `ℓᵖ` can have the same Pettis integrals as zero over every measurable set. No
+sphere of $`\mathcal{l}^p` can have the same Pettis integrals as zero over every measurable set. No
 separable set contains its values almost everywhere. -/
 theorem exists_norm_eq_one_pettisIntegral_restrict_eq_zero
     {α : Type*} [MeasurableSpace α] (μ : Measure α) [NullSingletonClass μ] [NeZero μ]

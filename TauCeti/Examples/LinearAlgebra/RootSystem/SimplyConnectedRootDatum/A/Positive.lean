@@ -7,13 +7,15 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.A.Positive
 
-/-!
-# The greatest roots of types `A₁`, `A₂` and `A₇`
+set_option doc.verso true
 
-The pinned datum of type `A₇` has `28` positive roots, and its highest root `e₀ - e₇` has
-simple-root coefficients `(1, 1, 1, 1, 1, 1, 1)` and height `7`. In type `A₂` the highest root is
-`e₀ - e₂`, the root `e₁ - e₂` is positive while `e₂ - e₁` is not, and the negative root `e₂ - e₀`
-has column `(-1, -1)`. In type `A₁` the greatest column is `(1)`.
+/-!
+# The greatest roots of types $`A_1`, $`A_2` and $`A_7`
+
+The pinned datum of type $`A_7` has $`28` positive roots, and its highest root $`e_0 - e_7` has
+simple-root coefficients $`(1, 1, 1, 1, 1, 1, 1)` and height $`7`. In type $`A_2` the highest root
+is $`e_0 - e_2`, the root $`e_1 - e_2` is positive while $`e_2 - e_1` is not, and the negative root
+$`e_2 - e_0` has column $`(-1, -1)`. In type $`A_1` the greatest column is $`(1)`.
 -/
 
 public section

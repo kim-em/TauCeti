@@ -11,33 +11,41 @@ import Mathlib.Algebra.DualNumber
 import Mathlib.Algebra.MvPolynomial.Expand
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples and counterexamples for linear Noether normalization
 
-* **Polynomial rings:** `MvPolynomial (Fin n) k` is normalized in its standard generators `X` by
-  the identity matrix `1 : Matrix (Fin n) (Fin n) k` with `d = n`.
-* **Zero-dimensional presentations:** a field `k` presented by a single generator `![0] : Fin 1 → k`
-  is normalized with `d = 0` and the unique `0 × 1` matrix over `k`.
-* **Nonreduced algebras:** `k[X₀, X₁] ⧸ (X₁²)` is nonreduced (`X₁ ≠ 0`, `X₁² = 0`) and is
-  normalized by the projection matrix `!![1, 0] : Matrix (Fin 1) (Fin 2) k` onto `X₀` (`d = 1`;
-  `algebraicIndependent_mk_span_X_one_sq`, `finite_aeval_mk_span_X_one_sq`).
-* **Necessity of flatness for base change:** `![2 * Polynomial.X] : Fin 1 → ℤ[X]` is algebraically
-  independent over `ℤ`, yet its base change `(1 : ZMod 2) ⊗ₜ[ℤ] ·` in `ZMod 2 ⊗[ℤ] ℤ[X]` vanishes,
-  showing that `[Module.Flat R S]` in `AlgebraicIndependent.one_tmul` cannot be dropped.
-* **Failure of linearity over finite fields:** over `𝔽₂ = ZMod 2`, the nontrivial coordinate ring
-  `A = 𝔽₂[X₀, X₁] ⧸ (X₀ X₁ (X₀ + X₁))` of the union of the three `𝔽₂`-rational lines through the
-  origin has Krull dimension `1`, witnessed by the quadratic polynomial `z = x₀² + x₀ x₁ + x₁²`
-  which is algebraically independent over `𝔽₂` and makes `A` module-finite over `𝔽₂[Z]` (since
-  `xᵢ³ - z xᵢ = 0` for `i = 0, 1`). However, `A` admits *no* `𝔽₂`-linear Noether normalization
-  `(d, C)` in any dimension `d : ℕ`: any such normalization would satisfy `ringKrullDim A = d`,
-  forcing `d = 1`, and a single `𝔽₂`-linear form `c₀ x₀ + c₁ x₁` vanishes identically along one of
-  the three lines `X₀ = 0`, `X₁ = 0`, or `X₀ + X₁ = 0`, so `A` is not integral over it.
+* *Polynomial rings:* `MvPolynomial (Fin n) k` is normalized in its standard generators $`X` by
+  the identity matrix `1 : Matrix (Fin n) (Fin n) k` with $`d = n`.
+* *Zero-dimensional presentations:* a field $`k` presented by a single generator `![0] : Fin 1 → k`
+  is normalized with $`d = 0` and the unique $`0 \times 1` matrix over $`k`.
+* *Nonreduced algebras:* $`k[X_0, X_1] / (X_1^2)` is nonreduced ($`X_1 \ne 0`, $`X_1^2 = 0`) and is
+  normalized by the projection matrix `!![1, 0] : Matrix (Fin 1) (Fin 2) k` onto $`X_0` ($`d = 1`;
+  {forward (full := TauCeti.NoetherNormalizationExamples.algebraicIndependent_mk_span_X_one_sq)}`algebraicIndependent_mk_span_X_one_sq`,
+  {forward (full := TauCeti.NoetherNormalizationExamples.finite_aeval_mk_span_X_one_sq)}`finite_aeval_mk_span_X_one_sq`).
+* *Necessity of flatness for base change:* `![2 * Polynomial.X] : Fin 1 → ℤ[X]` is algebraically
+  independent over $`\mathbb{Z}`, yet its base change `(1 : ZMod 2) ⊗ₜ[ℤ] ·` in `ZMod 2 ⊗[ℤ] ℤ[X]`
+  vanishes, showing that `[Module.Flat R S]` in
+  {name (scope := "TauCeti.RingTheory.AlgebraicIndependent.BaseChange")}`AlgebraicIndependent.one_tmul`
+  cannot be dropped.
+* *Failure of linearity over finite fields:* over {forward_lean}`𝔽₂ = ZMod 2`, the nontrivial
+  coordinate ring $`A = \mathbb{F}_2[X_0, X_1] / (X_0 X_1 (X_0 + X_1))` of the union of the three
+  $`\mathbb{F}_2`-rational lines through the origin has Krull dimension $`1`, witnessed by the
+  quadratic polynomial $`z = x_0^2 + x_0 x_1 + x_1^2` which is algebraically independent over
+  $`\mathbb{F}_2` and makes $`A` module-finite over $`\mathbb{F}_2[Z]` (since $`x_i^3 - z x_i = 0`
+  for $`i = 0, 1`). However, $`A` admits _no_ $`\mathbb{F}_2`-linear Noether normalization $`(d, C)`
+  in any dimension $`d : \mathbb{N}`: any such normalization would satisfy
+  $`\operatorname{ringKrullDim}(A) = d`, forcing $`d = 1`, and a single $`\mathbb{F}_2`-linear form
+  $`c_0 x_0 + c_1 x_1` vanishes identically along one of the three lines $`X_0 = 0`, $`X_1 = 0`, or
+  $`X_0 + X_1 = 0`, so $`A` is not integral over it.
 
 ## References
 
-* J. S. Milne, *Algebraic Geometry*, Remark 2.47.
-* J. S. Milne, *A Primer of Commutative Algebra*, Remark 8.4.
+* J. S. Milne, _Algebraic Geometry_, Remark 2.47.
+* J. S. Milne, _A Primer of Commutative Algebra_, Remark 8.4.
 -/
 
 public section
@@ -81,8 +89,8 @@ example (k : Type*) [Field k] :
     fun a ↦ ⟨MvPolynomial.C a, by simp⟩
   exact ⟨hadj, hind, AlgHom.Finite.of_surjective _ hsurj, by simp⟩
 
-/-- In `R[X₀, X₁] ⧸ (X₁²)`, the residue class of `X₀` indexed by `Fin 1` is algebraically
-independent over `R`. -/
+/-- In $`R[X_0, X_1] / (X_1^2)`, the residue class of $`X_0` indexed by {lean}`Fin 1` is
+algebraically independent over {lean}`R`. -/
 theorem algebraicIndependent_mk_span_X_one_sq (R : Type*) [CommRing R] :
     AlgebraicIndependent R (fun _ : Fin 1 ↦
       Ideal.Quotient.mk (Ideal.span {(X 1 : MvPolynomial (Fin 2) R) ^ 2}) (X 0)) := by
@@ -100,7 +108,8 @@ theorem algebraicIndependent_mk_span_X_one_sq (R : Type*) [CommRing R] :
     MvPolynomial.algHom_ext <| Fin.forall_fin_one.mpr (by simp [hproj])
   exact Function.LeftInverse.injective fun p ↦ congr($hleft p)
 
-/-- Evaluating `R[Y₀]` at the residue class of `X₀` makes `R[X₀, X₁] ⧸ (X₁²)` module-finite. -/
+/-- Evaluating $`R[Y_0]` at the residue class of $`X_0` makes $`R[X_0, X_1] / (X_1^2)`
+module-finite. -/
 theorem finite_aeval_mk_span_X_one_sq (R : Type*) [CommRing R] :
     (aeval (R := R) fun _ : Fin 1 ↦
       Ideal.Quotient.mk (Ideal.span {(X 1 : MvPolynomial (Fin 2) R) ^ 2}) (X 0)).Finite := by

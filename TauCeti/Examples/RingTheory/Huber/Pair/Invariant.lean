@@ -10,19 +10,23 @@ public import TauCeti.RingTheory.Huber.Pair.Invariant
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.RingTheory.Huber.Prod
 
+set_option doc.verso true
+
 /-!
 # Tests: the invariant Huber pair
 
-Two families of tests for `TauCeti.Huber.invariantPair` and the orbit product.
+Two families of tests for {name}`TauCeti.Huber.invariantPair` and the orbit product.
 
-For an action fixing every element, the invariant ring is all of `A`, the invariant pair has plus
-ring `A⁺`, and the orbit product of `a` is `a ^ #G`. In characteristic `p` with `#G = p`, the
-trace `∑ g, g • a = p • a` vanishes identically although every element is invariant, so the
-invariant ring is not the image of an averaging operator when `p` divides the group order.
+For an action fixing every element, the invariant ring is all of $`A`, the invariant pair has plus
+ring $`A^+`, and the orbit product of $`a` is $`a^{\#G}`. In characteristic $`p` with $`\#G = p`,
+the trace $`\sum_{g} g \cdot a = p \cdot a` vanishes identically although every element is
+invariant, so the invariant ring is not the image of an averaging operator when $`p` divides the
+group order.
 
-For the swap of the factors of `K × K`, the invariant ring is the diagonal copy of `K`, the
-orbit product of the diagonal element `(ϖ, ϖ)` is `(ϖ², ϖ²)`, and for the pair with plus ring
-`(K × K)°` an invariant element `(a, a)` lies in the invariant plus ring exactly when `a ∈ K°`.
+For the swap of the factors of $`K \times K`, the invariant ring is the diagonal copy of $`K`, the
+orbit product of the diagonal element $`(\varpi, \varpi)` is $`(\varpi^2, \varpi^2)`, and for the
+pair with plus ring $`(K \times K)^\circ` an invariant element $`(a, a)` lies in the invariant plus
+ring exactly when $`a \in K^\circ`.
 -/
 
 public section
@@ -71,7 +75,7 @@ section Swap
 
 variable {K : Type*} [CommRing K]
 
-/-- The automorphism of `K × K` swapping the factors. -/
+/-- The automorphism of $`K \times K` swapping the factors. -/
 abbrev swap : RingAut (K × K) :=
   RingEquiv.prodComm
 
@@ -81,7 +85,7 @@ theorem swap_apply (x : K × K) : swap x = (x.2, x.1) :=
 theorem swap_sq : (swap (K := K)) ^ 2 = 1 :=
   RingEquiv.ext fun _ ↦ rfl
 
-/-- The group `{1, swap}` acting on `K × K`. -/
+/-- The group {lean}`({1, swap} : Set (RingAut (K × K)))` acting on $`K \times K`. -/
 abbrev Swap (K : Type*) [CommRing K] : Subgroup (RingAut (K × K)) :=
   Subgroup.zpowers swap
 
@@ -100,7 +104,7 @@ theorem mem_fixedPoints_swap {x : K × K} :
     · simp [Subgroup.smul_def, h]
     · simp [Subgroup.smul_def, h, swap_apply, Prod.ext_iff, hx]
 
-/-- The orbit product of the diagonal element `(a, a)` under the swap is `(a², a²)`. -/
+/-- The orbit product of the diagonal element $`(a, a)` under the swap is $`(a^2, a^2)`. -/
 theorem orbitProd_swap_diagonal [Nontrivial K] [Fintype (Swap K)] (a : K) :
     orbitProd (Swap K) (a, a) = (a ^ 2, a ^ 2) := by
   have hcard : Fintype.card (Swap K) = 2 := by

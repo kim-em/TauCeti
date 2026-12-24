@@ -11,20 +11,23 @@ public import Mathlib.Algebra.QuadraticAlgebra.Integral
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 
+set_option doc.verso true
+
 /-!
 # Star-order examples
 
 Star-orders in four small algebras with involution:
 
-* the integer order `ℤ ⊆ ℚ` with the identity involution;
-* the subring `ℚ ⊆ ℚ`, which is star-stable and spans `ℚ` but is not finitely generated over `ℤ`,
-  hence underlies no star-order;
-* the matrix order `M₂(ℤ) ⊆ M₂(ℚ)` with the transpose, a noncommutative star-order containing the
-  matrix units;
-* the conjugation-stable order `ℤ[2i]` in `ℚ(i)`, realised as `QuadraticAlgebra ℚ (-1) 0`, whose
-  underlying order is not maximal since it lies strictly inside the order `ℤ[i]`, with index `2`;
-  the localizations of `ℤ[2i]` and `ℤ[i]` at every submonoid of `ℤ` containing `2` agree, so
-  the inclusion becomes an equality over `ℤ_(p)` for `p` odd.
+* the integer order $`\mathbb{Z} \subseteq \mathbb{Q}` with the identity involution;
+* the subring $`\mathbb{Q} \subseteq \mathbb{Q}`, which is star-stable and spans $`\mathbb{Q}` but
+  is not finitely generated over $`\mathbb{Z}`, hence underlies no star-order;
+* the matrix order $`M_2(\mathbb{Z}) \subseteq M_2(\mathbb{Q})` with the transpose, a noncommutative
+  star-order containing the matrix units;
+* the conjugation-stable order $`\mathbb{Z}[2i]` in $`\mathbb{Q}(i)`, realised as
+  {lean}`QuadraticAlgebra ℚ (-1) 0`, whose underlying order is not maximal since it lies strictly
+  inside the order $`\mathbb{Z}[i]`, with index $`2`; the localizations of $`\mathbb{Z}[2i]` and
+  $`\mathbb{Z}[i]` at every submonoid of $`\mathbb{Z}` containing $`2` agree, so the inclusion
+  becomes an equality over $`\mathbb{Z}_p` for $`p` odd.
 -/
 
 public section
@@ -33,9 +36,9 @@ open QuadraticAlgebra
 
 namespace TauCeti.IntegralOrder.StarOrderExample
 
-/-! ### The integer order in `ℚ` -/
+/-! ## The integer order in $`\mathbb{Q}` -/
 
-/-- `1 / 2` is not an integer. -/
+/-- $`1 / 2` is not an integer. -/
 theorem half_notMem_range : (1 / 2 : ℚ) ∉ Set.range (algebraMap ℤ ℚ) := by
   rintro ⟨n, hn⟩
   rw [algebraMap_int_eq, eq_intCast] at hn
@@ -61,7 +64,8 @@ example : ∀ x ∈ (⊤ : Subalgebra ℤ ℚ), star x ∈ (⊤ : Subalgebra ℤ
 example : Submodule.span ℚ ((⊤ : Subalgebra ℤ ℚ) : Set ℚ) = ⊤ := by
   simp
 
-/-- The subring `ℚ ⊆ ℚ` is not an order, since `1 / 2` is not integral over `ℤ`. -/
+/-- The subring $`\mathbb{Q} \subseteq \mathbb{Q}` is not an order, since $`1 / 2` is not integral
+over $`\mathbb{Z}`. -/
 theorem not_isOrder_top : ¬ IsOrder ℚ (⊤ : Subalgebra ℤ ℚ) := fun h =>
   half_notMem_range <| IsIntegrallyClosed.isIntegral_iff.1 <|
     h.isIntegral (x := 1 / 2) Algebra.mem_top
@@ -69,7 +73,7 @@ theorem not_isOrder_top : ¬ IsOrder ℚ (⊤ : Subalgebra ℤ ℚ) := fun h =>
 -- ... so it underlies no star-order.
 example (O : StarOrder ℤ ℚ ℚ) : O.toSubalgebra ≠ ⊤ := fun h => not_isOrder_top (h ▸ O.isOrder)
 
-/-! ### The matrix star-order `M₂(ℤ) ⊆ M₂(ℚ)` -/
+/-! ### The matrix star-order $`M_2(\mathbb{Z}) \subseteq M_2(\mathbb{Q})` -/
 
 -- The involution of `M₂(ℚ)` is the transpose.
 example (M : Matrix (Fin 2) (Fin 2) ℚ) : star M = M.transpose := by
@@ -94,9 +98,10 @@ example : Matrix.single (0 : Fin 2) (1 : Fin 2) (1 : ℚ) * Matrix.single 1 0 1 
     Matrix.single 1 0 1 * Matrix.single 0 1 1 := fun h => by
   simpa using congrFun (congrFun h 0) 0
 
-/-! ### The nonmaximal star-order `ℤ[2i] ⊆ ℚ(i)` -/
+/-! ### The nonmaximal star-order $`\mathbb{Z}[2i] \subseteq \mathbb{Q}(i)` -/
 
-/-- `ℤ[c i]` consists of the elements `m + c k i` of `ℚ(i)` with `m, k ∈ ℤ`. -/
+/-- $`\mathbb{Z}[c i]` consists of the elements $`m + c k i` of $`\mathbb{Q}(i)` with
+$`m, k \in \mathbb{Z}`. -/
 theorem mem_adjoin_intCast_mul_omega (c : ℤ) {x : QuadraticAlgebra ℚ (-1) 0} :
     x ∈ Algebra.adjoin ℤ {(c : QuadraticAlgebra ℚ (-1) 0) * ω} ↔
       ∃ m k : ℤ, x = ⟨m, c * k⟩ := by
@@ -111,17 +116,20 @@ theorem mem_adjoin_intCast_mul_omega (c : ℤ) {x : QuadraticAlgebra ℚ (-1) 0}
   · rw [hx]
     ext <;> simp [mul_comm]
 
-/-- `ℤ[2i]` consists of the elements `m + 2 k i` of `ℚ(i)` with `m, k ∈ ℤ`. -/
+/-- $`\mathbb{Z}[2i]` consists of the elements $`m + 2 k i` of $`\mathbb{Q}(i)` with
+$`m, k \in \mathbb{Z}`. -/
 theorem mem_adjoin_two_omega {x : QuadraticAlgebra ℚ (-1) 0} :
     x ∈ Algebra.adjoin ℤ {2 * ω} ↔ ∃ m k : ℤ, x = ⟨m, 2 * k⟩ := by
   simpa using mem_adjoin_intCast_mul_omega 2
 
-/-- `ℤ[i]` consists of the elements `m + k i` of `ℚ(i)` with `m, k ∈ ℤ`. -/
+/-- $`\mathbb{Z}[i]` consists of the elements $`m + k i` of $`\mathbb{Q}(i)` with
+$`m, k \in \mathbb{Z}`. -/
 theorem mem_adjoin_omega {x : QuadraticAlgebra ℚ (-1) 0} :
     x ∈ Algebra.adjoin ℤ {ω} ↔ ∃ m k : ℤ, x = ⟨m, k⟩ := by
   simpa using mem_adjoin_intCast_mul_omega 1
 
-/-- An element `m + k i` of `ℤ[i]` lies in `ℤ[2i]` exactly when `k` is even. -/
+/-- An element $`m + k i` of $`\mathbb{Z}[i]` lies in $`\mathbb{Z}[2i]` exactly when {lean}`k` is
+even. -/
 theorem mk_mem_adjoin_two_omega_iff {m k : ℤ} :
     (⟨m, k⟩ : QuadraticAlgebra ℚ (-1) 0) ∈ Algebra.adjoin ℤ {2 * ω} ↔ Even k := by
   rw [mem_adjoin_two_omega]
@@ -130,18 +138,19 @@ theorem mk_mem_adjoin_two_omega_iff {m k : ℤ} :
   have : k = 2 * k' := by exact_mod_cast this
   omega
 
-/-- `ℤ[2i] ⊆ ℤ[i]`. -/
+/-- $`\mathbb{Z}[2i] \subseteq \mathbb{Z}[i]`. -/
 theorem adjoin_two_omega_le_adjoin_omega :
     Algebra.adjoin ℤ {2 * ω} ≤ Algebra.adjoin ℤ {(ω : QuadraticAlgebra ℚ (-1) 0)} := by
   refine Algebra.adjoin_le ?_
   rintro _ rfl
   exact mul_mem (Subalgebra.algebraMap_mem _ (2 : ℤ)) (Algebra.subset_adjoin rfl)
 
-/-- `ω = i` is integral over `ℤ`. -/
+/-- $`\omega = i` is integral over $`\mathbb{Z}`. -/
 theorem isIntegral_omega_neg_one : IsIntegral ℤ (ω : QuadraticAlgebra ℚ (-1) 0) :=
   isIntegral_omega ⟨-1, by simp⟩ ⟨0, by simp⟩
 
-/-- For `z ∈ ℚ(i)` integral over `ℤ` with nonzero imaginary part, `ℤ[z]` is an order in `ℚ(i)`. -/
+/-- For $`z \in \mathbb{Q}(i)` integral over $`\mathbb{Z}` with nonzero imaginary part,
+$`\mathbb{Z}[z]` is an order in $`\mathbb{Q}(i)`. -/
 theorem isOrder_adjoin_of_im_ne_zero {z : QuadraticAlgebra ℚ (-1) 0} (hz : IsIntegral ℤ z)
     (hz0 : z.im ≠ 0) : IsOrder ℚ (Algebra.adjoin ℤ {z}) := by
   refine isOrder_iff.2 ⟨.of_fg hz.fg_adjoin_singleton, eq_top_iff.2 fun x _ => ?_⟩
@@ -174,9 +183,9 @@ example : ∃ O : StarOrder ℤ ℚ (QuadraticAlgebra ℚ (-1) 0),
     ext <;> simp
   exact Int.not_even_one (mk_mem_adjoin_two_omega_iff.1 (this ▸ hω))
 
-/-! ### The inclusion `ℤ[2i] ⊆ ℤ[i]` -/
+/-! ### The inclusion $`\mathbb{Z}[2i] \subseteq \mathbb{Z}[i]` -/
 
-/-- Twice an element of `ℤ[i]` lies in `ℤ[2i]`. -/
+/-- Twice an element of $`\mathbb{Z}[i]` lies in $`\mathbb{Z}[2i]`. -/
 theorem add_self_mem_adjoin_two_omega {x : QuadraticAlgebra ℚ (-1) 0}
     (hx : x ∈ Algebra.adjoin ℤ {ω}) : x + x ∈ Algebra.adjoin ℤ {2 * ω} := by
   obtain ⟨m, k, rfl⟩ := mem_adjoin_omega.1 hx
@@ -185,7 +194,8 @@ theorem add_self_mem_adjoin_two_omega {x : QuadraticAlgebra ℚ (-1) 0}
   rw [this, mk_mem_adjoin_two_omega_iff]
   exact even_two_mul k
 
-/-- The inclusion `ℤ[2i] ⊆ ℤ[i]` has index `2`: `i` represents the nontrivial coset. -/
+/-- The inclusion $`\mathbb{Z}[2i] \subseteq \mathbb{Z}[i]` has index $`2`: $`i` represents the
+nontrivial coset. -/
 theorem relIndex_adjoin_two_omega :
     (Subalgebra.toSubmodule (Algebra.adjoin ℤ {2 * ω})).toAddSubgroup.relIndex
       (Subalgebra.toSubmodule
@@ -198,11 +208,13 @@ theorem relIndex_adjoin_two_omega :
     mk_mem_adjoin_two_omega_iff, Int.even_add_one]
   by_cases h : Even k <;> simp [h]
 
-/-- **The inclusion `ℤ[2i] ⊆ ℤ[i]` is an equality away from `2`.** For every submonoid `S` of `ℤ`
-containing `2`, the localizations at `S` of the underlying `ℤ`-modules of the orders `ℤ[2i]` and
-`ℤ[i]` agree, as `ℤ_S`-submodules of the localization of `ℚ(i)`. This applies in particular to the
-complement `S = P.primeCompl` of any prime `P` of `ℤ` not containing `2`, such as `P = (p)` for an
-odd prime `p`, giving the equality over `ℤ_(p)`. -/
+/-- *The inclusion $`\mathbb{Z}[2i] \subseteq \mathbb{Z}[i]` is an equality away from $`2`.* For
+every submonoid {lean}`S` of $`\mathbb{Z}` containing $`2`, the localizations at {lean}`S` of the
+underlying $`\mathbb{Z}`-modules of the orders $`\mathbb{Z}[2i]` and $`\mathbb{Z}[i]` agree, as
+$`\mathbb{Z}_S`-submodules of the localization of $`\mathbb{Q}(i)`. This applies in particular to
+the complement $`S = \mathbb{Z} \setminus P` ({name}`Ideal.primeCompl`) of any prime $`P` of
+$`\mathbb{Z}` not containing $`2`, such as $`P = (p)` for an odd prime $`p`, giving the equality
+over $`\mathbb{Z}_p`. -/
 theorem localized_adjoin_two_omega (S : Submonoid ℤ) (h2 : (2 : ℤ) ∈ S) :
     (Subalgebra.toSubmodule (Algebra.adjoin ℤ {2 * ω})).localized S =
       (Subalgebra.toSubmodule

@@ -7,10 +7,12 @@ module
 
 import TauCeti.NumberTheory.ArithmeticStatistics.ArithmeticFamily.Density
 
+set_option doc.verso true
+
 /-!
 # Examples of relative densities
 
-The `0 / 0 = 0` convention gives the empty family density zero in itself, while every
+The $`0 / 0 = 0` convention gives the empty family density zero in itself, while every
 nonempty family, finite or not, has density one in itself. In the natural numbers ordered by
 size, a finite set has density zero and its complement has density one.
 -/

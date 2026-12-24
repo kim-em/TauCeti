@@ -9,16 +9,18 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.Away
 public import TauCeti.RingTheory.Huber.Padic.Field
 public import TauCeti.RingTheory.Huber.Pair.Complete
 
-/-!
-# Checks for the Tate ring `A₀[1/π]`
+set_option doc.verso true
 
-* Compatibility: for every ring of integral elements `A⁺` of `ℚ_p`, the `p`-adic topology on
-  `A⁺[1/p] = ℚ_p` is the topology of `ℚ_p`, so the general results recover that `ℚ_p` is a
-  complete Hausdorff Tate ring.
-* Computation: in `ℤ[1/2]`, the neighbourhood `2² ℤ` contains `4` but not `2`, and `π⁰ ℤ = ℤ`
-  does not contain `1/2`.
-* Degenerate case: for `π = 1` every neighbourhood `πⁿ A₀` is the whole ring, so the topology is
-  indiscrete.
+/-!
+# Checks for the Tate ring $`A_0[1/\pi]`
+
+* Compatibility: for every ring of integral elements $`A^+` of $`\mathbb{Q}_p`, the $`p`-adic
+  topology on $`A^+[1/p] = \mathbb{Q}_p` is the topology of $`\mathbb{Q}_p`, so the general results
+  recover that $`\mathbb{Q}_p` is a complete Hausdorff Tate ring.
+* Computation: in $`\mathbb{Z}[1/2]`, the neighbourhood $`2^2 \mathbb{Z}` contains $`4` but not
+  $`2`, and $`\pi^0 \mathbb{Z} = \mathbb{Z}` does not contain $`1/2`.
+* Degenerate case: for $`\pi = 1` every neighbourhood $`\pi^n A_0` is the whole ring, so the
+  topology is indiscrete.
 -/
 
 public section
@@ -32,13 +34,14 @@ section Padic
 variable (p : ℕ) [Fact p.Prime] {Aplus : Subring ℚ_[p]} (h : IsRingOfIntegralElements Aplus)
 include h
 
-/-- `ℚ_p` is a localisation of any of its rings of integral elements away from `p`. -/
+/-- $`\mathbb{Q}_p` is a localisation of any of its rings of integral elements away from {lean}`p`.
+-/
 theorem isLocalizationAway : IsLocalization.Away (p : Aplus) ℚ_[p] :=
   Aplus.isLocalizationAway_of_isOpen h.isOpen _
     (by simpa using (Padic.isPseudoUniformizer_p (p := p)).isTopologicallyNilpotent)
     (by simpa using (Padic.isPseudoUniformizer_p (p := p)).isUnit)
 
-/-- The neighbourhoods of zero of `ℚ_p` have basis `pⁿ A⁺`. -/
+/-- The neighbourhoods of zero of $`\mathbb{Q}_p` have basis $`p^n A^+`. -/
 theorem hasBasis_nhds_zero :
     (𝓝 (0 : ℚ_[p])).HasBasis (fun _ : ℕ ↦ True)
       fun n ↦ (awayNhd (p : Aplus) ℚ_[p] n : Set ℚ_[p]) := by
@@ -52,7 +55,7 @@ theorem hasBasis_nhds_zero :
     mem_awayNhd, Set.mem_smul_set, smul_eq_mul, Subtype.exists, map_mul, map_pow, map_natCast]
   exact ⟨fun ⟨y, hy, e⟩ ↦ ⟨y, hy, e⟩, fun ⟨a, b, e⟩ ↦ ⟨a, b, e⟩⟩
 
-/-- **Compatibility**: the `p`-adic topology on `A⁺[1/p]` is the topology of `ℚ_p`. -/
+/-- *Compatibility*: the `p`-adic topology on `A⁺[1/p]` is the topology of `ℚ_p`. -/
 example :
     have := isLocalizationAway p h
     awayTopology (p : Aplus) ℚ_[p] = (inferInstance : TopologicalSpace ℚ_[p]) := by
@@ -83,16 +86,16 @@ end Padic
 
 section Dyadic
 
-/-- `ℤ → ℤ[1/2]` is injective. -/
+/-- $`\mathbb{Z} \to \mathbb{Z}[1/2]` is injective. -/
 theorem algebraMap_injective : Function.Injective (algebraMap ℤ (Localization.Away (2 : ℤ))) :=
   IsLocalization.injective _ (powers_le_nonZeroDivisors_of_noZeroDivisors two_ne_zero)
 
-/-- **Computation**: `4 ∈ 2² ℤ` in `ℤ[1/2]`. -/
+/-- *Computation*: `4 ∈ 2² ℤ` in `ℤ[1/2]`. -/
 example :
     algebraMap ℤ (Localization.Away (2 : ℤ)) 4 ∈ awayNhd (2 : ℤ) (Localization.Away (2 : ℤ)) 2 :=
   mem_awayNhd.mpr ⟨1, by norm_num⟩
 
-/-- **Computation**: `2 ∉ 2² ℤ` in `ℤ[1/2]`. -/
+/-- *Computation*: `2 ∉ 2² ℤ` in `ℤ[1/2]`. -/
 example :
     algebraMap ℤ (Localization.Away (2 : ℤ)) 2 ∉ awayNhd (2 : ℤ) (Localization.Away (2 : ℤ)) 2 := by
   rintro hmem
@@ -100,7 +103,7 @@ example :
   have := algebraMap_injective ha
   omega
 
-/-- **Non-example**: `1/2` is not in the image `π⁰ ℤ` of `ℤ` in `ℤ[1/2]`, so `awayNhd` is not the
+/-- *Non-example*: `1/2` is not in the image `π⁰ ℤ` of `ℤ` in `ℤ[1/2]`, so `awayNhd` is not the
 whole localisation. -/
 example :
     IsLocalization.Away.invSelf (2 : ℤ) ∉ awayNhd (2 : ℤ) (Localization.Away (2 : ℤ)) 0 := by
@@ -119,11 +122,11 @@ section Degenerate
 
 variable {R : Type*} [CommRing R]
 
-/-- **Degenerate case**: for `π = 1` every neighbourhood `πⁿ A₀` is all of `A₀`. -/
+/-- *Degenerate case*: for `π = 1` every neighbourhood `πⁿ A₀` is all of `A₀`. -/
 example (n : ℕ) : awayNhd (1 : R) R n = ⊤ :=
   eq_top_iff.mpr fun x _ ↦ mem_awayNhd.mpr ⟨x, by simp⟩
 
-/-- `R` is its own localisation away from `1`. -/
+/-- {lean}`R` is its own localisation away from $`1`. -/
 theorem isLocalizationAway_one : IsLocalization.Away (1 : R) R :=
   IsLocalization.self (Submonoid.powers_le.mpr ((IsUnit.mem_submonoid_iff 1).mpr isUnit_one))
 

@@ -7,15 +7,19 @@ module
 
 public import TauCeti.NumberTheory.HeckeRing.GLn.Padic.Localization
 
-/-!
-# Checks for the central localization of the local Hecke ring of `GL_n`
+set_option doc.verso true
 
-The localization of the integral local Hecke ring `H(GL_n(ℤ_p), M_n(ℤ_p) ∩ GL_n(ℚ_p))` away from
-the central coset `[K (p I) K]` is the rational local Hecke ring, and there the inverse of
-`[K (p I) K]` is the coset `[K (p⁻¹ I) K]`, in every rank `n`: their product is `1`. In positive
-rank `[K (p⁻¹ I) K]` is not integral (`HeckeRing.GLn.padicScalar_inv_notMem_padicIntEntries`); in
-rank `0` both cosets are the identity. The check is over `ℤ`, a case of the localization over any
-commutative coefficient semiring.
+/-!
+# Checks for the central localization of the local Hecke ring of $`\operatorname{GL}_n`
+
+The localization of the integral local Hecke ring
+$`H(\operatorname{GL}_n(\mathbb{Z}_p), M_n(\mathbb{Z}_p) \cap \operatorname{GL}_n(\mathbb{Q}_p))`
+away from the central coset $`[K (p I) K]` is the rational local Hecke ring, and there the inverse
+of $`[K (p I) K]` is the coset $`[K (p^{-1} I) K]`, in every rank $`n`: their product is $`1`. In
+positive rank $`[K (p^{-1} I) K]` is not integral
+({name}`HeckeRing.GLn.padicScalar_inv_notMem_padicIntEntries`); in rank $`0` both cosets are the
+identity. The check is over $`\mathbb{Z}`, a case of the localization over any commutative
+coefficient semiring.
 -/
 
 public section

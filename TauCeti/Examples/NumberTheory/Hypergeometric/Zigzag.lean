@@ -8,16 +8,18 @@ module
 public import TauCeti.NumberTheory.Hypergeometric.Zigzag
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of the zigzag walk
 
-* The Legendre pair `α = (1/2, 1/2)`, `β = (1, 1)`: the sorted list is `1/2, 1/2, 1, 1` and the
-  walk is `0, 1, 2, 1, 0`. The two copies of `1/2` are recorded at `0` and `1`, which the block
-  form gives as `Z(1/2) - 2` and `Z(1/2) - 1` with `Z(1/2) = 2`; recording every copy at
-  `Z(1/2) - 1` would give `1, 1`.
-* The pair `α = (1/2, 1/2)`, `β = (1/4, 3/4)`: the sorted list is `1/4, 1/2, 1/2, 3/4` and the
-  walk is `0, -1, 0, 1, 0`, so the copies of `1/2` are recorded at `-1` and `0`.
-* For a pair of degree `0` the walk is constantly `0`.
+* The Legendre pair $`\alpha = (1/2, 1/2)`, $`\beta = (1, 1)`: the sorted list is $`1/2, 1/2, 1, 1`
+  and the walk is $`0, 1, 2, 1, 0`. The two copies of $`1/2` are recorded at $`0` and $`1`, which
+  the block form gives as $`Z(1/2) - 2` and $`Z(1/2) - 1` with $`Z(1/2) = 2`; recording every copy
+  at $`Z(1/2) - 1` would give $`1, 1`.
+* The pair $`\alpha = (1/2, 1/2)`, $`\beta = (1/4, 3/4)`: the sorted list is $`1/4, 1/2, 1/2, 3/4`
+  and the walk is $`0, -1, 0, 1, 0`, so the copies of $`1/2` are recorded at $`-1` and $`0`.
+* For a pair of degree $`0` the walk is constantly $`0`.
 -/
 
 public section
@@ -30,7 +32,7 @@ private theorem coe_ne_coe {x y : ℚ} (hx : x ∈ Ioc (0 : ℚ) 1) (hy : y ∈ 
     (hxy : x ≠ y) : (x : AddCircle (1 : ℚ)) ≠ y :=
   (AddCircle.coe_eq_coe_iff_of_mem_Ioc (a := 0) (by simpa using hx) (by simpa using hy)).not.2 hxy
 
-/-- The Legendre pair `α = (1/2, 1/2)`, `β = (1, 1)`. -/
+/-- The Legendre pair $`\alpha = (1/2, 1/2)`, $`\beta = (1, 1)`. -/
 noncomputable def zigzagLegendre : Parameters where
   α := {((1 / 2 : ℚ) : AddCircle (1 : ℚ)), ((1 / 2 : ℚ) : AddCircle (1 : ℚ))}
   β := {((1 : ℚ) : AddCircle (1 : ℚ)), ((1 : ℚ) : AddCircle (1 : ℚ))}
@@ -95,7 +97,7 @@ example : zigzagLegendre.blockStart ((1 / 2 : ℚ) : AddCircle (1 : ℚ)) = 0 �
   exact ⟨h0, (hblock 0 (by norm_num)).trans Nat.cast_zero,
     (hblock 1 (by norm_num)).trans Nat.cast_one⟩
 
-/-- The pair `α = (1/2, 1/2)`, `β = (1/4, 3/4)`. -/
+/-- The pair $`\alpha = (1/2, 1/2)`, $`\beta = (1/4, 3/4)`. -/
 noncomputable def zigzagHalfQuarter : Parameters where
   α := {((1 / 2 : ℚ) : AddCircle (1 : ℚ)), ((1 / 2 : ℚ) : AddCircle (1 : ℚ))}
   β := {((1 / 4 : ℚ) : AddCircle (1 : ℚ)), ((3 / 4 : ℚ) : AddCircle (1 : ℚ))}

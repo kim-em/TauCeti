@@ -7,11 +7,13 @@ module
 
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.ImaginaryAxis
 
+set_option doc.verso true
+
 /-!
 # Zeros outside the open critical strip
 
 The principal character modulo two has zeros on the imaginary axis from the missing Euler
-factor at two. The Riemann zeta function itself has a trivial zero at `-2`.
+factor at two. The Riemann zeta function itself has a trivial zero at $`-2`.
 -/
 
 open Complex DirichletCharacter TauCeti

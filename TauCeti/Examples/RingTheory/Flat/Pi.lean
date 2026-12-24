@@ -9,22 +9,25 @@ import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.RingTheory.Flat.EquationalCriterion
 import TauCeti.RingTheory.Flat.Pi
 
+set_option doc.verso true
+
 /-!
 # Checks for products of flat modules
 
-Over a noetherian ring, in particular over `ℤ`, an arbitrary product of flat modules is flat, and a
-nonempty product of faithfully flat modules is faithfully flat.
+Over a noetherian ring, in particular over $`\mathbb{Z}`, an arbitrary product of flat modules is
+flat, and a nonempty product of faithfully flat modules is faithfully flat.
 
-Coherence cannot be dropped. Let `k` be a nontrivial commutative ring and `R = k ⊕ V` the trivial
-square-zero extension by the free module `V` on `x₀, x₁, …`, so that `V² = 0`. In `∏ₙ R` the
-vector `(x₁, x₂, …)` is killed by `x₀`. If the product were flat, the equational criterion would
-write it as `∑ⱼ aⱼ yⱼ` with finitely many `aⱼ` killed by `x₀`, that is `aⱼ ∈ V`; every coordinate of
-such a sum lies in the span of the `aⱼ`, which misses `xₙ₊₁` for `n` large. So `∏ₙ R` is a product
-of free modules that is not flat, and `R` is not coherent (Chase, Theorem 2.1).
+Coherence cannot be dropped. Let $`k` be a nontrivial commutative ring and $`R = k \oplus V` the
+trivial square-zero extension by the free module $`V` on $`x_0, x_1, \ldots`, so that $`V^2 = 0`. In
+$`\prod_n R` the vector $`(x_1, x_2, \ldots)` is killed by $`x_0`. If the product were flat, the
+equational criterion would write it as $`\sum_j a_j y_j` with finitely many $`a_j` killed by $`x_0`,
+that is $`a_j \in V`; every coordinate of such a sum lies in the span of the $`a_j`, which misses
+$`x_{n+1}` for $`n` large. So $`\prod_n R` is a product of free modules that is not flat, and $`R`
+is not coherent (Chase, Theorem 2.1).
 
 ## References
 
-* S. U. Chase, *Direct products of modules*, Trans. Amer. Math. Soc. 97 (1960), Theorem 2.1.
+* S. U. Chase, _Direct products of modules_, Trans. Amer. Math. Soc. 97 (1960), Theorem 2.1.
 -/
 
 namespace TauCeti.FlatPiChecks

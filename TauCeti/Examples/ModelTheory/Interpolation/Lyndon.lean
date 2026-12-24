@@ -8,27 +8,36 @@ module
 import Mathlib.ModelTheory.Graph
 import TauCeti.ModelTheory.Interpolation.Lyndon
 
+set_option doc.verso true
+
 /-!
-# Examples: Lyndon interpolation for `L_{ω₁ω}`
+# Examples: Lyndon interpolation for $`L_{\omega_1\omega}`
 
 Downstream regression and worked examples exercising the public Lyndon interpolation interface:
 
-* **Degenerate interpolants**: over any language `L` (including function symbols), when `φ` is
-  unsatisfiable (`φ ⊨ ⊥`), `⊥` interpolates `φ ⊨ ψ` with empty function and signed relation
-  supports; when `ψ` is valid (`⊤ ⊨ ψ`), `⊤` interpolates `φ ⊨ ψ` with empty function and signed
-  relation supports; and `lyndon_interpolation` applies in both cases.
-* **Strictly polarity-sensitive relational interpolant**: over a language with a shared binary
-  relation `R` and side relations `P, Q`, the sentence `(∃ x, R(x, x)) ∧ (∀ x, R(x, x) → P(x, x))`
-  uses `R` in both polarities while `(∃ x, R(x, x)) ∨ (∃ x, Q(x, x))` uses `R` only positively.
-  Relational Lyndon interpolation produces an interpolant `θ` with `θ.relationsInSigned false = ∅`
-  and `θ.relationsInSigned true ⊆ {⟨2, R⟩}` (whereas Craig interpolation only bounds unsigned
-  occurrences by `{⟨2, R⟩}`), non-degenerate on `Unit`, and upward monotone in `R` alone on every
-  carrier.
-* **Function-symbol elimination with polarity preservation**: over `Language.graph[[Unit]]`, the
-  finite theory `{adj(c, c), ∀ x, adj(x, c) → x = c}` uses the constant `c` and uses `adj` in both
-  polarities, while `∃ x, adj(x, x)` uses no function symbols and uses `adj` only positively.
-  `Theoryω.lyndon_interpolation` produces a function-free, negative-free interpolant non-degenerate
-  on `Unit`.
+* *Degenerate interpolants*: over any language $`L` (including function symbols), when $`\varphi` is
+  unsatisfiable ($`\varphi \models \bot`), $`\bot` interpolates $`\varphi \models \psi` with empty
+  function and signed relation supports; when $`\psi` is valid ($`\top \models \psi`), $`\top`
+  interpolates $`\varphi \models \psi` with empty function and signed relation supports; and
+  {name (full := FirstOrder.Language.lyndon_interpolation)}`lyndon_interpolation` applies in both
+  cases.
+* *Strictly polarity-sensitive relational interpolant*: over a language with a shared binary
+  relation $`R` and side relations $`P, Q`, the sentence
+  $`(\exists x, R(x, x)) \land (\forall x, R(x, x) \to P(x, x))` uses $`R` in both polarities while
+  $`(\exists x, R(x, x)) \lor (\exists x, Q(x, x))` uses $`R` only positively. Relational Lyndon
+  interpolation produces an interpolant $`\theta` with
+  $`\operatorname{relationsInSigned}(\theta, \mathrm{false}) = \emptyset` and
+  $`\operatorname{relationsInSigned}(\theta, \mathrm{true}) \subseteq \{\langle 2, R\rangle\}`
+  (whereas Craig interpolation only bounds unsigned occurrences by $`\{\langle 2, R\rangle\}`),
+  non-degenerate on {name}`Unit`, and upward monotone in $`R` alone on every carrier.
+* *Function-symbol elimination with polarity preservation*: over
+  $`\operatorname{graph}[[\operatorname{Unit}]]`, the finite theory
+  $`\{\operatorname{adj}(c, c), \forall x, \operatorname{adj}(x, c) \to x = c\}` uses the constant
+  $`c` and uses {name (full := FirstOrder.Language.adj)}`adj` in both polarities, while
+  $`\exists x, \operatorname{adj}(x, x)` uses no function symbols and uses
+  {name (full := FirstOrder.Language.adj)}`adj` only positively.
+  {name (full := FirstOrder.Language.Theoryω.lyndon_interpolation)}`Theoryω.lyndon_interpolation`
+  produces a function-free, negative-free interpolant non-degenerate on {name}`Unit`.
 -/
 
 universe u v w

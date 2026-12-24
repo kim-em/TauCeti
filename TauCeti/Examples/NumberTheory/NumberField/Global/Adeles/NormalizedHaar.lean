@@ -8,18 +8,29 @@ module
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.NormalizedHaar
 public import TauCeti.NumberTheory.NumberField.Global.Adeles.RatFundamentalDomain
 public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normalized Haar measure on the adeles of `ℚ`: the unit box
+# The normalized Haar measure on the adeles of $`\mathbb{Q}`: the unit box
 
-Check of `TauCeti.GlobalNumberFields.adeleHaar`: for `K = ℚ`, the box `[0,1) × ∏_p ℤ_p` in
-`𝔸_ℚ = ℝ × 𝔸_{ℚ,f}`, which is `TauCeti.GlobalNumberFields.ratFundamentalDomain`, has
-mass `1` (`adeleHaar_ratFundamentalDomain`). The box is the product of its real and finite
-factors (`ratFundamentalDomain_eq_prod`). The real factor `[0,1)` is the set of
-infinite adeles whose coordinate at the unique (real) infinite place lies in `[0,1)`
-(`realUnitInterval`); it has `infiniteAdeleHaar` mass `1` because `ℚ` has no complex place, so the
-factor `2 ^ r₂` is `1` (`infiniteAdeleHaar_realUnitInterval`), and the integral adeles have
-`finiteAdeleHaar` mass `1` by definition.
+Check of {name}`TauCeti.GlobalNumberFields.adeleHaar`: for $`K = \mathbb{Q}`, the box
+$`[0,1) \times \prod_p \mathbb{Z}_p` in
+$`\mathbb{A}_{\mathbb{Q}} = \mathbb{R} \times \mathbb{A}_{\mathbb{Q},f}`, which is
+{name}`TauCeti.GlobalNumberFields.ratFundamentalDomain`, has mass $`1`
+({forward (full := TauCeti.Examples.RatAdeleHaar.adeleHaar_ratFundamentalDomain)}`adeleHaar_ratFundamentalDomain`).
+The box is the product of its real and finite factors
+({forward (full := TauCeti.Examples.RatAdeleHaar.ratFundamentalDomain_eq_prod)}`ratFundamentalDomain_eq_prod`).
+The real factor $`[0,1)` is the set of infinite adeles whose coordinate at the unique (real)
+infinite place lies in $`[0,1)`
+({forward (full := TauCeti.Examples.RatAdeleHaar.realUnitInterval)}`realUnitInterval`); it has
+{name (full := TauCeti.GlobalNumberFields.infiniteAdeleHaar)}`infiniteAdeleHaar` mass $`1` because
+$`\mathbb{Q}` has no complex place, so the factor $`2^r_2` is $`1`
+({forward (full := TauCeti.Examples.RatAdeleHaar.infiniteAdeleHaar_realUnitInterval)}`infiniteAdeleHaar_realUnitInterval`),
+and the integral adeles have
+{name (full := TauCeti.GlobalNumberFields.finiteAdeleHaar)}`finiteAdeleHaar` mass $`1` by
+definition.
 -/
 
 public section
@@ -31,16 +42,17 @@ open IsDedekindDomain MeasureTheory Measure NumberField TauCeti.GlobalNumberFiel
 
 namespace TauCeti.Examples.RatAdeleHaar
 
-/-- The unique infinite place of `ℚ`, as a real place. -/
+/-- The unique infinite place of $`\mathbb{Q}`, as a real place. -/
 abbrev realPlace : {w : InfinitePlace ℚ // w.IsReal} :=
   ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩
 
-/-- The infinite adeles of `ℚ` whose real coordinate lies in `[0, 1)`. -/
+/-- The infinite adeles of $`\mathbb{Q}` whose real coordinate lies in $`[0, 1)`. -/
 def realUnitInterval : Set (InfiniteAdeleRing ℚ) :=
   InfiniteAdeleRing.continuousAddEquivMixedSpace ℚ ⁻¹' {x | x.1 realPlace ∈ Set.Ico 0 1}
 
 open scoped Classical in
-/-- **`[0, 1)` has mass `1`** for the normalized Haar measure on the infinite adeles of `ℚ`. -/
+/-- *$`[0, 1)` has mass $`1`* for the normalized Haar measure on the infinite adeles of
+$`\mathbb{Q}`. -/
 theorem infiniteAdeleHaar_realUnitInterval : infiniteAdeleHaar ℚ realUnitInterval = 1 := by
   rw [infiniteAdeleHaar_apply, realUnitInterval,
     Set.image_preimage_eq _ (InfiniteAdeleRing.continuousAddEquivMixedSpace ℚ).surjective]
@@ -53,8 +65,8 @@ theorem infiniteAdeleHaar_realUnitInterval : infiniteAdeleHaar ℚ realUnitInter
     volume_pi_pi, volume_pi, Measure.pi_of_empty]
   simp
 
-/-- The standard fundamental domain `ratFundamentalDomain` of `𝔸_ℚ` is the box
-`[0,1) × ∏_p ℤ_p`. -/
+/-- The standard fundamental domain {name}`ratFundamentalDomain` of $`\mathbb{A}_{\mathbb{Q}}` is
+the box $`[0,1) \times \prod_p \mathbb{Z}_p`. -/
 theorem ratFundamentalDomain_eq_prod :
     ratFundamentalDomain = realUnitInterval ×ˢ FiniteAdeleRing.integralAdeles (𝓞 ℚ) ℚ := by
   ext ⟨x, y⟩
@@ -62,7 +74,7 @@ theorem ratFundamentalDomain_eq_prod :
   simp [realUnitInterval, AdeleRing.ratRealComponent_apply,
     InfiniteAdeleRing.ringEquiv_mixedSpace_apply, FiniteAdeleRing.mem_integralAdeles]
 
-/-- **The Check `μ_𝔸([0,1) × ∏_p ℤ_p) = 1`** for `K = ℚ`. -/
+/-- *The Check $`\mu_{\mathbb{A}}([0,1) \times \prod_p \mathbb{Z}_p) = 1`* for $`K = \mathbb{Q}`. -/
 theorem adeleHaar_ratFundamentalDomain : adeleHaar ℚ ratFundamentalDomain = 1 := by
   rw [ratFundamentalDomain_eq_prod, adeleHaar_prod, infiniteAdeleHaar_realUnitInterval,
     finiteAdeleHaar_integralAdeles, one_mul]

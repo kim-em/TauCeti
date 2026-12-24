@@ -12,23 +12,26 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Normalized
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 
+set_option doc.verso true
+
 /-!
 # Checks for the normalizations and constant terms of Eisenstein series
 
-* At level one, Mathlib's `E₄` has `a₀ = 1` and `a₁ = 240`. The series with both characters
+* At level one, Mathlib's $`E_4` has $`a_0 = 1` and $`a_1 = 240`. The series with both characters
   trivial in the divisor-sum normalization
-  (`TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`) has `aₙ = σ₃(n)` for `n ≥ 1`, so
-  `a₁ = 1`, and `a₀ = -B₄ / 8 = 1/240`. Its `q`-expansion is that of `E₄` divided by `240`: the
-  two normalizations are proportional, not equal.
-* For the odd quadratic character `χ = (-3 / ·)` modulo `3`, `B₁,χ = 1/3 - 2/3 = -1/3`. In both
-  orderings `(1, χ)` and `(χ, 1)` the normalized weight-one series
-  (`TauCeti.EisensteinSeries.normalizedCharE1MF`) has `a₀ = -B₁,χ / 2 = 1/6` and `a₁ = 1`. The
-  normalized weight-two series (`TauCeti.EisensteinSeries.normalizedCharG2MF`) keeps the Bernoulli
-  term only when the first modulus is `1`, so in the second ordering, with first modulus `3`, it
-  has `a₀ = 0`. There `χ(-1) · 1 = -1 ≠ (-1)²` breaks the parity condition of weight two, so that
-  series is in fact identically zero (`TauCeti.EisensteinSeries.charG2MF_eq_zero`).
-* `E₂(z) - 2 E₂(2z)` (`TauCeti.EisensteinSeries.correctedE2 2`) begins `-1 - 24 q - 24 q² - ⋯`,
-  and at `t = 1` the correction `E₂(z) - E₂(z)` is zero.
+  ({name}`TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`) has $`a_n = \sigma_3(n)` for
+  $`n \ge 1`, so $`a_1 = 1`, and $`a_0 = -B_4 / 8 = 1/240`. Its $`q`-expansion is that of $`E_4`
+  divided by $`240`: the two normalizations are proportional, not equal.
+* For the odd quadratic character $`\chi = (-3 / \cdot)` modulo $`3`,
+  $`B_1,\chi = 1/3 - 2/3 = -1/3`. In both orderings $`(1, \chi)` and $`(\chi, 1)` the normalized
+  weight-one series ({name}`TauCeti.EisensteinSeries.normalizedCharE1MF`) has
+  $`a_0 = -B_1,\chi / 2 = 1/6` and $`a_1 = 1`. The normalized weight-two series
+  ({name}`TauCeti.EisensteinSeries.normalizedCharG2MF`) keeps the Bernoulli term only when the first
+  modulus is $`1`, so in the second ordering, with first modulus $`3`, it has $`a_0 = 0`. There
+  $`\chi(-1) \cdot 1 = -1 \ne (-1)^2` breaks the parity condition of weight two, so that series is
+  in fact identically zero ({name}`TauCeti.EisensteinSeries.charG2MF_eq_zero`).
+* $`E_2(z) - 2 E_2(2z)` ({lean}`TauCeti.EisensteinSeries.correctedE2 2`) begins
+  $`-1 - 24 q - 24 q^2 - \cdots`, and at $`t = 1` the correction $`E_2(z) - E_2(z)` is zero.
 -/
 
 public section

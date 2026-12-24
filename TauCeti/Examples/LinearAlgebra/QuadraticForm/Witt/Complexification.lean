@@ -9,20 +9,23 @@ import Mathlib.LinearAlgebra.Complex.Module
 import TauCeti.FieldTheory.SquareClassGroup.Real
 import TauCeti.LinearAlgebra.QuadraticForm.Witt.BaseChange
 
-/-!
-# The Witt index of `⟨1, 1⟩` over `ℝ` and over `ℂ`
+set_option doc.verso true
 
-The plane `⟨1, 1⟩` is positive definite over `ℝ`, so it is anisotropic and has Witt index `0`.
-Over `ℂ` the unit `-1 = i²` is a square, so `⟨1, 1⟩` is the hyperbolic plane and has Witt
-index `1`. Complexification therefore raises the Witt index of `⟨1, 1⟩` from `0` to `1`, and the
-anisotropic part of the complexification, which is zero, is not the complexification of the
-anisotropic part, which is a plane. This is the standard example showing that the hypothesis of
-`TauCeti.RegularFormClass.anisotropicPart_baseChange` cannot be dropped, and that the inequality
-`TauCeti.RegularFormClass.wittIndex_le_wittIndex_baseChange` can be strict.
+/-!
+# The Witt index of $`\langle1, 1\rangle` over $`\mathbb{R}` and over $`\mathbb{C}`
+
+The plane $`\langle1, 1\rangle` is positive definite over $`\mathbb{R}`, so it is anisotropic and
+has Witt index $`0`. Over $`\mathbb{C}` the unit $`-1 = i^2` is a square, so $`\langle1, 1\rangle`
+is the hyperbolic plane and has Witt index $`1`. Complexification therefore raises the Witt index of
+$`\langle1, 1\rangle` from $`0` to $`1`, and the anisotropic part of the complexification, which is
+zero, is not the complexification of the anisotropic part, which is a plane. This is the standard
+example showing that the hypothesis of {name}`TauCeti.RegularFormClass.anisotropicPart_baseChange`
+cannot be dropped, and that the inequality
+{name}`TauCeti.RegularFormClass.wittIndex_le_wittIndex_baseChange` can be strict.
 
 ## References
 
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields* (2005), Chapter I, §3 and §4.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_ (2005), Chapter I, §3 and §4.
 -/
 
 namespace TauCeti.RegularFormClass
@@ -36,7 +39,7 @@ is `1`. -/
 example : wittIndex (Quotient.mk (regularFormSetoid ℂ) ⟨2, ![1, 1]⟩) = 1 :=
   wittIndex_mk_binary_of_isSquare (Units.isSquare_coe_iff.mp ⟨Complex.I, by simp⟩)
 
-/-- **The anisotropic part does not commute with complexification.** The complexification of the
+/-- *The anisotropic part does not commute with complexification.* The complexification of the
 anisotropic real plane `⟨1, 1⟩` is hyperbolic, so its anisotropic part is zero, whereas the
 complexification of the anisotropic part of `⟨1, 1⟩` is a plane. -/
 example :

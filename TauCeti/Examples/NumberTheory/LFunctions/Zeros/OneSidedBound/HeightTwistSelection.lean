@@ -8,20 +8,23 @@ module
 public import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.ResidueClass
 import TauCeti.NumberTheory.LSeries.Quadratic.LegendreTwistSelection
 
+set_option doc.verso true
+
 /-!
 # Examples for choosing the auxiliary prime at the height of a zero
 
-These examples exercise `TauCeti.OneSidedBound.LFunction_ne_zero_of_primeRemainder_le_of_density`.
+These examples exercise
+{name}`TauCeti.OneSidedBound.LFunction_ne_zero_of_primeRemainder_le_of_density`.
 
-* **Choice of prime:** the selected prime of a reduced class exceeds `2`, is prime to the
+* *Choice of prime:* the selected prime of a reduced class exceeds $`2`, is prime to the
   modulus, and gives nonvanishing of the Legendre twists throughout the box.
-* **Height zero:** at a real point the box has height `H = 0`.
-* **Height bound:** one count at height `H` covers a point with `|Im ρ| ≤ H`, including the edge
-  of the box, even with coefficient `2` in the remainder bound.
-* **Principal pole:** the trivial character is covered away from `s = 1`.
-* **Parameter moduli:** use the class `q / 2 - 1` at `q = 1680 N` and `β > 1/2`.
+* *Height zero:* at a real point the box has height $`H = 0`.
+* *Height bound:* one count at height $`H` covers a point with $`|\operatorname{Im} \rho| \le H`,
+  including the edge of the box, even with coefficient $`2` in the remainder bound.
+* *Principal pole:* the trivial character is covered away from $`s = 1`.
+* *Parameter moduli:* use the class $`q / 2 - 1` at $`q = 1680 N` and $`\beta > 1/2`.
   The all-level criterion combines the hypotheses at every parameter modulus to exclude zeros
-  right of `1/2` for all Dirichlet L-functions.
+  right of $`1/2` for all Dirichlet L-functions.
 -/
 
 public section

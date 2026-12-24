@@ -14,52 +14,62 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Neat.TwoPrimes
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Basic
 import Mathlib.RingTheory.Ideal.Int
 import Mathlib.Tactic.NormNum.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of neat and non-neat complex matrices
 
 Neatness of a rational matrix is tested on its complex eigenvalues. This file computes three
-standard examples in `GL₂(ℂ)`, and tests the criterion that congruences at two primes force
-neatness:
+standard examples in $`\operatorname{GL}_2(\mathbb{C})`, and tests the criterion that congruences at
+two primes force neatness:
 
-* `TauCeti.isNeat_toLin_diagGL_two_inv_two`: `diag(2, 1/2)` is neat, since its eigenvalues
-  generate the infinite cyclic group `2 ^ ℤ`.
-* `TauCeti.not_isNeat_toLin_orderThree`: the element `(0, -1; 1, -1)` of order three of `SL₂(ℤ)`
-  is not neat, as no nontrivial element of finite order is.
-* `TauCeti.not_isNeat_toLin_twoMulOrderSix` and `TauCeti.not_isOfFinOrder_twoMulOrderSix`: the
-  matrix `2 • (0, -1; 1, 1) = (0, -2; 2, 2)` has determinant `4`, hence infinite order, yet it
-  is not neat. Its eigenvalues are `2ω` and `2ω⁻¹` for a primitive sixth root of unity `ω`, and
-  their quotient `ω²` is a primitive cube root of unity. So neatness is strictly stronger than
-  generating a torsion-free cyclic group.
-* `TauCeti.isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup_two_three`: an element of
-  `GLₙ(ℤ)` that is upper unitriangular modulo `2` and modulo `3` is neat.
-* `TauCeti.exists_mem_upperUnitriangularCongruenceSubgroup_three_not_isNeat`: one prime does not
-  suffice, since `(1, 1; -3, -2)` is upper unitriangular modulo `3` and has order three.
+* {forward}`TauCeti.isNeat_toLin_diagGL_two_inv_two`: $`\operatorname{diag}(2, 1/2)` is neat, since
+  its eigenvalues generate the infinite cyclic group $`2^{\mathbb{Z}}`.
+* {forward}`TauCeti.not_isNeat_toLin_orderThree`: the element {lean}`!![(0 : ℤ), -1; 1, -1]` of
+  order three of $`\operatorname{SL}_2(\mathbb{Z})` is not neat, as no nontrivial element of finite
+  order is.
+* {forward}`TauCeti.not_isNeat_toLin_twoMulOrderSix` and
+  {forward}`TauCeti.not_isOfFinOrder_twoMulOrderSix`: the matrix
+  {lean}`(2 : ℤ) • !![(0 : ℤ), -1; 1, 1] = !![0, -2; 2, 2]` has determinant $`4`, hence infinite
+  order, yet it is not neat. Its eigenvalues are $`2\omega` and $`2\omega^{-1}` for a primitive
+  sixth root of unity $`\omega`, and their quotient $`\omega^2` is a primitive cube root of unity.
+  So neatness is strictly stronger than generating a torsion-free cyclic group.
+* {forward}`TauCeti.isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup_two_three`: an
+  element of $`\operatorname{GL}_n(\mathbb{Z})` that is upper unitriangular modulo $`2` and modulo
+  $`3` is neat.
+* {forward}`TauCeti.exists_mem_upperUnitriangularCongruenceSubgroup_three_not_isNeat`: one prime
+  does not suffice, since {lean}`!![(1 : ℤ), 1; -3, -2]` is upper unitriangular modulo $`3` and has
+  order three.
 
-For `PGL₂` neatness is measured in the adjoint representation, conjugation on `M₂(ℂ)`. The level
-`K(5)K(13)`, principal at `5` and `13` and maximal elsewhere, meets `PGL₂(ℚ)` in the classes of
-integral matrices that are scalar modulo `5` and modulo `13`:
+For $`\operatorname{PGL}_2` neatness is measured in the adjoint representation, conjugation on
+$`M_2(\mathbb{C})`. The level $`K(5)K(13)`, principal at $`5` and $`13` and maximal elsewhere, meets
+$`\operatorname{PGL}_2(\mathbb{Q})` in the classes of integral matrices that are scalar modulo $`5`
+and modulo $`13`:
 
-* `TauCeti.isNeat_ofLinearEquiv_innerAut_map_of_map_eq_one_five_thirteen`: every element of
-  `PGLₙ(ℤ)` that is trivial modulo `5` and modulo `13` acts neatly on `Mₙ(ℂ)` by conjugation.
-* `TauCeti.isNeat_ofLinearEquiv_innerAut_map_mk_fiveThirteen` and
-  `TauCeti.not_isNeat_toLin_map_fiveThirteen`: the matrix `γ = (57, 455; 455, 3632)` of
-  determinant `-1` is `≡ 57 · 1` modulo `65`, so its class in `PGL₂(ℤ)` acts neatly by
-  conjugation, although `γ` itself is not neat in `GL₂(ℂ)`: the product of its two eigenvalues
-  is `det γ = -1`. Neatness in `PGL₂` therefore allows elements of negative determinant, which
-  reverse the orientation of the upper half-plane.
-* `TauCeti.map_mk_eq_one_two_and_not_isNeat_ofLinearEquiv_innerAut_diag_one_neg_one`: one prime
-  does not suffice for `PGL₂` either, since `diag(1, -1)` is trivial modulo `2` and conjugation by
-  it has eigenvalue `-1`.
+* {forward}`TauCeti.isNeat_ofLinearEquiv_innerAut_map_of_map_eq_one_five_thirteen`: every element of
+  $`\operatorname{PGL}_n(\mathbb{Z})` that is trivial modulo $`5` and modulo $`13` acts neatly on
+  $`M_n(\mathbb{C})` by conjugation.
+* {forward}`TauCeti.isNeat_ofLinearEquiv_innerAut_map_mk_fiveThirteen` and
+  {forward}`TauCeti.not_isNeat_toLin_map_fiveThirteen`: the matrix $`\gamma = (57, 455; 455, 3632)`
+  of determinant $`-1` is $`\equiv 57 \cdot 1` modulo $`65`, so its class in
+  $`\operatorname{PGL}_2(\mathbb{Z})` acts neatly by conjugation, although $`\gamma` itself is not
+  neat in $`\operatorname{GL}_2(\mathbb{C})`: the product of its two eigenvalues is
+  $`\det \gamma = -1`. Neatness in $`\operatorname{PGL}_2` therefore allows elements of negative
+  determinant, which reverse the orientation of the upper half-plane.
+* {forward}`TauCeti.map_mk_eq_one_two_and_not_isNeat_ofLinearEquiv_innerAut_diag_one_neg_one`: one
+  prime does not suffice for $`\operatorname{PGL}_2` either, since $`\operatorname{diag}(1, -1)` is
+  trivial modulo $`2` and conjugation by it has eigenvalue $`-1`.
 
 ## References
 
-* J. S. Milne, *Introduction to Shimura varieties*, §3, p. 34.
-* P. Allen et al., *Potential automorphy over CM fields*, Ann. of Math. 197 (2023), §6.5.1,
+* J. S. Milne, _Introduction to Shimura varieties_, §3, p. 34.
+* P. Allen et al., _Potential automorphy over CM fields_, Ann. of Math. 197 (2023), §6.5.1,
   Lemma 6.5.2.
 * J. Newton and J. A. Thorne, *Torsion Galois representations over CM fields and Hecke algebras
   in the derived category*, Forum Math. Sigma 4 (2016), §3.1, p. 41, for the remark that neat
-  arithmetic groups preserve orientation, which the example of `γ` qualifies.
+  arithmetic groups preserve orientation, which the example of $`\gamma` qualifies.
 -/
 
 public section
@@ -68,8 +78,9 @@ namespace TauCeti
 
 open LinearMap.GeneralLinearGroup Matrix.GeneralLinearGroup
 
-/-- The diagonal matrix `diag(2, 1/2)`, the image in `GL₂(ℂ)` of an element of `SL₂(ℚ)`, is
-neat: its eigenvalues `2` and `1/2` generate the infinite cyclic group `2 ^ ℤ`. -/
+/-- The diagonal matrix $`\operatorname{diag}(2, 1/2)`, the image in
+$`\operatorname{GL}_2(\mathbb{C})` of an element of $`\operatorname{SL}_2(\mathbb{Q})`, is neat: its
+eigenvalues $`2` and $`1/2` generate the infinite cyclic group $`2^{\mathbb{Z}}`. -/
 theorem isNeat_toLin_diagGL_two_inv_two :
     IsNeat (toLin (Matrix.GeneralLinearGroup.diagonal
       ![Units.mk0 (2 : ℂ) two_ne_zero, (Units.mk0 (2 : ℂ) two_ne_zero)⁻¹])) := by
@@ -92,8 +103,9 @@ theorem isNeat_toLin_diagGL_two_inv_two :
     exact (zpow_eq_one_iff_right₀ zero_le_two (by norm_num)).mp hnorm
   rw [hk, zpow_zero]
 
-/-- The element `(0, -1; 1, -1)` of order three of `SL₂(ℤ)`, viewed in `GL₂(ℂ)`, is not neat:
-a neat element of finite order is trivial. -/
+/-- The element {lean}`!![(0 : ℤ), -1; 1, -1]` of order three of $`\operatorname{SL}_2(\mathbb{Z})`,
+viewed in $`\operatorname{GL}_2(\mathbb{C})`, is not neat: a neat element of finite order is
+trivial. -/
 theorem not_isNeat_toLin_orderThree :
     ¬ IsNeat (toLin (mkOfDetNeZero !![(0 : ℂ), -1; 1, -1] (by simp [Matrix.det_fin_two]))) := by
   set g := mkOfDetNeZero !![(0 : ℂ), -1; 1, -1] (by simp [Matrix.det_fin_two])
@@ -109,8 +121,8 @@ theorem not_isNeat_toLin_orderThree :
     isOfFinOrder_iff_pow_eq_one.mpr ⟨3, by norm_num, by rw [← map_pow, hg3, map_one]⟩
   exact hg1 (toLin.injective ((hneat.eq_one_of_isOfFinOrder hfin).trans (map_one toLin).symm))
 
-/-- If `r` is a root of `X² - X + 1`, then `2r` is an eigenvalue of `(0, -2; 2, 2)`, with
-eigenvector `(1, -r)`. -/
+/-- If {lean}`r` is a root of $`X^2 - X + 1`, then $`2r` is an eigenvalue of
+{lean}`!![(0 : ℂ), -2; 2, 2]`, with eigenvector $`(1, -r)`. -/
 private theorem hasEigenvalue_twoMulOrderSix {r : ℂ} (hr : r ^ 2 - r + 1 = 0)
     (h4 : Matrix.det !![(0 : ℂ), -2; 2, 2] ≠ 0) :
     Module.End.HasEigenvalue
@@ -123,9 +135,9 @@ private theorem hasEigenvalue_twoMulOrderSix {r : ℂ} (hr : r ^ 2 - r + 1 = 0)
   · simp [val_mkOfDetNeZero, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     linear_combination 2 * hr
 
-/-- The matrix `2 • (0, -1; 1, 1) = (0, -2; 2, 2)` in `GL₂(ℂ)` is not neat: its eigenvalues are
-`2ω` and `2(1 - ω)` for a root `ω` of `X² - X + 1`, and their quotient is a nontrivial cube root
-of unity. -/
+/-- The matrix {lean}`(2 : ℤ) • !![(0 : ℤ), -1; 1, 1] = !![0, -2; 2, 2]` in
+$`\operatorname{GL}_2(\mathbb{C})` is not neat: its eigenvalues are $`2\omega` and $`2(1 - \omega)`
+for a root $`\omega` of $`X^2 - X + 1`, and their quotient is a nontrivial cube root of unity. -/
 theorem not_isNeat_toLin_twoMulOrderSix :
     ¬ IsNeat (toLin (mkOfDetNeZero !![(0 : ℂ), -2; 2, 2] (by norm_num [Matrix.det_fin_two]))) := by
   intro hneat
@@ -157,7 +169,8 @@ theorem not_isNeat_toLin_twoMulOrderSix :
   · exact isOfFinOrder_iff_pow_eq_one.mpr ⟨3, by norm_num, by rw [mul_pow, inv_pow, hcube,
       mul_inv_cancel]⟩
 
-/-- The matrix `(0, -2; 2, 2)` has determinant `4`, so it has infinite order in `GL₂(ℂ)`. -/
+/-- The matrix {lean}`!![(0 : ℂ), -2; 2, 2]` has determinant $`4`, so it has infinite order in
+$`\operatorname{GL}_2(\mathbb{C})`. -/
 theorem not_isOfFinOrder_twoMulOrderSix :
     ¬ IsOfFinOrder (mkOfDetNeZero !![(0 : ℂ), -2; 2, 2] (by norm_num [Matrix.det_fin_two])) := by
   intro hfin
@@ -171,8 +184,9 @@ theorem not_isOfFinOrder_twoMulOrderSix :
   rw [hdet] at hnorm
   norm_num at hnorm
 
-/-- An element of `GLₙ(ℤ)` that is upper unitriangular modulo `2` and modulo `3`, that is, an
-integral point of the product of the pro-`2` and pro-`3` Iwahori subgroups, is neat in `GLₙ(ℂ)`. -/
+/-- An element of $`\operatorname{GL}_n(\mathbb{Z})` that is upper unitriangular modulo $`2` and
+modulo $`3`, that is, an integral point of the product of the pro-$`2` and pro-$`3` Iwahori
+subgroups, is neat in $`\operatorname{GL}_n(\mathbb{C})`. -/
 theorem isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup_two_three {n : Type*}
     [Fintype n] [LinearOrder n] {g : GL n ℤ}
     (h2 : g ∈ upperUnitriangularCongruenceSubgroup n (Ideal.span {2}))
@@ -183,9 +197,9 @@ theorem isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup_two_three {
   exact isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup (q := 2) (q' := 3)
     (by norm_num) h2 h3
 
-/-- A congruence at a single prime does not force neatness: the matrix `(1, 1; -3, -2)` of
-`SL₂(ℤ)` is upper unitriangular modulo `3`, but it has order three, so it is not neat in
-`GL₂(ℂ)`. -/
+/-- A congruence at a single prime does not force neatness: the matrix
+{lean}`!![(1 : ℤ), 1; -3, -2]` of $`\operatorname{SL}_2(\mathbb{Z})` is upper unitriangular modulo
+$`3`, but it has order three, so it is not neat in $`\operatorname{GL}_2(\mathbb{C})`. -/
 theorem exists_mem_upperUnitriangularCongruenceSubgroup_three_not_isNeat :
     ∃ g ∈ upperUnitriangularCongruenceSubgroup (Fin 2) (Ideal.span {(3 : ℤ)}),
       ¬ IsNeat (toLin (map (algebraMap ℤ ℂ) g)) := by
@@ -211,8 +225,9 @@ theorem exists_mem_upperUnitriangularCongruenceSubgroup_three_not_isNeat :
 
 section ProjGenLinGroup
 
-/-- Every element of `PGLₙ(ℤ)` that is trivial modulo `5` and modulo `13`, that is, every
-rational point of the level `K(5)K(13)` of `PGLₙ`, acts neatly on `Mₙ(ℂ)` by conjugation. -/
+/-- Every element of $`\operatorname{PGL}_n(\mathbb{Z})` that is trivial modulo $`5` and modulo
+$`13`, that is, every rational point of the level $`K(5)K(13)` of $`\operatorname{PGL}_n`, acts
+neatly on $`M_n(\mathbb{C})` by conjugation. -/
 theorem isNeat_ofLinearEquiv_innerAut_map_of_map_eq_one_five_thirteen {n : Type*} [Fintype n]
     [DecidableEq n] {γ : Matrix.ProjGenLinGroup n ℤ}
     (h5 : Matrix.ProjGenLinGroup.map (Int.castRingHom (ZMod 5)) γ = 1)
@@ -224,8 +239,8 @@ theorem isNeat_ofLinearEquiv_innerAut_map_of_map_eq_one_five_thirteen {n : Type*
   exact isNeat_ofLinearEquiv_innerAut_map_of_pow_eq_one (q := 5) (q' := 13) (a := 0) (a' := 0)
     (by norm_num) (by rw [pow_zero, pow_one, h5]) (by rw [pow_zero, pow_one, h13])
 
-/-- The class of `γ = (57, 455; 455, 3632)`, a matrix of determinant `-1` congruent to `57 · 1`
-modulo `65`, acts neatly on `M₂(ℂ)` by conjugation. -/
+/-- The class of $`\gamma = (57, 455; 455, 3632)`, a matrix of determinant $`-1` congruent to
+$`57 \cdot 1` modulo $`65`, acts neatly on $`M_2(\mathbb{C})` by conjugation. -/
 theorem isNeat_ofLinearEquiv_innerAut_map_mk_fiveThirteen {γ : GL (Fin 2) ℤ}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) ℤ) = !![57, 455; 455, 3632]) :
     IsNeat (ofLinearEquiv (Matrix.ProjGenLinGroup.innerAut (Matrix.ProjGenLinGroup.map
@@ -236,8 +251,8 @@ theorem isNeat_ofLinearEquiv_innerAut_map_mk_fiveThirteen {γ : GL (Fin 2) ℤ}
   · rw [hγ]
     decide
 
-/-- If `r` is a root of `X² - 3689 X - 1`, then `r` is an eigenvalue of `(57, 455; 455, 3632)`,
-with eigenvector `(455, r - 57)`. -/
+/-- If {lean}`r` is a root of $`X^2 - 3689 X - 1`, then {lean}`r` is an eigenvalue of
+{lean}`!![(57 : ℤ), 455; 455, 3632]`, with eigenvector $`(455, r - 57)`. -/
 private theorem hasEigenvalue_fiveThirteen {γ : GL (Fin 2) ℤ}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) ℤ) = !![57, 455; 455, 3632]) {r : ℂ}
     (hr : r ^ 2 - 3689 * r - 1 = 0) :
@@ -251,9 +266,9 @@ private theorem hasEigenvalue_fiveThirteen {γ : GL (Fin 2) ℤ}
   · simp [hγ, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     linear_combination -hr
 
-/-- The matrix `γ = (57, 455; 455, 3632)` is not neat in `GL₂(ℂ)`: its eigenvalues are the two
-roots of `X² - 3689 X - 1`, whose product `-1` has order two. Compare
-`TauCeti.isNeat_ofLinearEquiv_innerAut_map_mk_fiveThirteen`. -/
+/-- The matrix $`\gamma = (57, 455; 455, 3632)` is not neat in $`\operatorname{GL}_2(\mathbb{C})`:
+its eigenvalues are the two roots of $`X^2 - 3689 X - 1`, whose product $`-1` has order two. Compare
+{name}`TauCeti.isNeat_ofLinearEquiv_innerAut_map_mk_fiveThirteen`. -/
 theorem not_isNeat_toLin_map_fiveThirteen {γ : GL (Fin 2) ℤ}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) ℤ) = !![57, 455; 455, 3632]) :
     ¬ IsNeat (toLin (map (algebraMap ℤ ℂ) γ)) := by
@@ -273,9 +288,9 @@ theorem not_isNeat_toLin_map_fiveThirteen {γ : GL (Fin 2) ℤ}
   rw [hneg] at hmem
   exact not_isNeat_of_neg_one_mem_eigenvalueSubgroup hmem
 
-/-- A congruence at a single prime does not force neatness in `PGL₂`: `g = diag(1, -1)` is the
-identity modulo `2`, but conjugation by it multiplies the matrix unit `E₀₁` by `-1`, so it is not
-neat on `M₂(ℂ)`. -/
+/-- A congruence at a single prime does not force neatness in $`\operatorname{PGL}_2`:
+$`g = \operatorname{diag}(1, -1)` is the identity modulo $`2`, but conjugation by it multiplies the
+matrix unit $`E_{01}` by $`-1`, so it is not neat on $`M_2(\mathbb{C})`. -/
 theorem map_mk_eq_one_two_and_not_isNeat_ofLinearEquiv_innerAut_diag_one_neg_one {g : GL (Fin 2) ℤ}
     (hg : (g : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 0; 0, -1]) :
     Matrix.ProjGenLinGroup.map (Int.castRingHom (ZMod 2)) (Matrix.ProjGenLinGroup.mk g) = 1 ∧

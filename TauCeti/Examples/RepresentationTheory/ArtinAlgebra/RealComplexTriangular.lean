@@ -15,6 +15,8 @@ import TauCeti.Algebra.Homology.ShortComplex.ShortExact
 import TauCeti.CategoryTheory.AlmostSplit.Minimal
 import TauCeti.RingTheory.Jacobson.Quotient
 
+set_option doc.verso true
+
 /-!
 # A real–complex Auslander–Reiten mesh
 
@@ -23,14 +25,14 @@ entry and complex upper corner, the two column modules give an almost-split sequ
 column embeds in the second by right multiplication by the upper matrix unit. The almost-split
 sequence ends at the cokernel of this inclusion. Its middle term is indecomposable, so it occurs
 with multiplicity one. The space of irreducible morphisms from the first column to the second has
-real dimension two, and the corresponding valued edge has label `(1, 2)`. The second edge has
-label `(2, 1)`, and translation sends the cokernel vertex to the first-column vertex.
+real dimension two, and the corresponding valued edge has label $`(1, 2)`. The second edge has
+label $`(2, 1)`, and translation sends the cokernel vertex to the first-column vertex.
 
-Open the scope `TauCeti.RealComplexTriangular` for the diagonal bimodule actions that implement
+Open the scope TauCeti.RealComplexTriangular for the diagonal bimodule actions that implement
 the algebra as a trivial square-zero extension and for the scalar action on the first column.
 
 Auslander, Reiten and Smalø give this example with the diagonal positions exchanged in
-*Representation Theory of Artin Algebras*, §VII.2, p. 235. The multiplicity and valuation
+_Representation Theory of Artin Algebras_, §VII.2, p. 235. The multiplicity and valuation
 comparison uses their Propositions VII.1.3 and VII.1.5.
 -/
 
@@ -427,7 +429,7 @@ public theorem finrank_residue_radicalQuotient_secondColumn_middle :
       1 :=
   finrank_residue_radicalQuotient_self ℝ secondColumn
 
-/-- The first arrow of the mesh has valuation `(1, 2)`. The first entry counts the copy of the
+/-- The first arrow of the mesh has valuation $`(1, 2)`. The first entry counts the copy of the
 second column in the middle term of the almost-split sequence. -/
 @[simp] public theorem irreducibleMorphismValuation_firstColumn_secondColumn :
     irreducibleMorphismValuation ℝ firstColumn secondColumn = (1, 2) := by
@@ -460,7 +462,7 @@ private instance : Module.Finite T firstColumn :=
 private instance : Module.Finite T secondColumn :=
   Module.Finite.of_surjective _ secondColumn_toSpanSingleton_surjective
 
-/-- The second arrow of the same mesh has valuation `(2, 1)`. Its second entry
+/-- The second arrow of the same mesh has valuation $`(2, 1)`. Its second entry
 counts the same middle summand as the first entry of the incoming map to the middle term. -/
 @[simp] public theorem irreducibleMorphismValuation_secondColumn_cokernel :
     irreducibleMorphismValuation ℝ secondColumn (cokernel inclusion) = (2, 1) := by
@@ -534,14 +536,14 @@ public def cokernelVertexRepresentativeIso :
   rw [ModuleCat.arTranslation_obj]
   exact hi.map Iso.symm
 
-/-- The first arrow in the valued Auslander–Reiten quiver has label `(1, 2)`. -/
+/-- The first arrow in the valued Auslander–Reiten quiver has label $`(1, 2)`. -/
 @[simp] public theorem valuationMatrix_firstVertex_secondVertex :
     IrreducibleMorphismQuiver.valuationMatrix ℝ _ firstVertex secondVertex = some (1, 2) := by
   apply IrreducibleMorphismQuiver.valuationMatrix_eq_some_iff.mpr
   exact (irreducibleMorphismValuation_congr ℝ firstVertexRepresentativeIso
     secondVertexRepresentativeIso).trans irreducibleMorphismValuation_firstColumn_secondColumn
 
-/-- The arrow from the second-column vertex to the cokernel vertex has label `(2, 1)`. -/
+/-- The arrow from the second-column vertex to the cokernel vertex has label $`(2, 1)`. -/
 @[simp] public theorem valuationMatrix_secondVertex_cokernelVertex :
     IrreducibleMorphismQuiver.valuationMatrix ℝ _ secondVertex cokernelVertex = some (2, 1) := by
   have h := IrreducibleMorphismQuiver.valuationMatrix_eq_map_swap

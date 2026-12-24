@@ -11,17 +11,20 @@ import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.RingTheory.TrivSqZeroExt
 
+set_option doc.verso true
+
 /-!
 # Tests: the weak global dimension of small rings
 
-The weak global dimension `TauCeti.weakGlobalDimension A` of a ring is the supremum of the flat
-dimensions of its modules. Over a left Noetherian ring it equals the global dimension
-(`TauCeti.globalDimension_eq_weakGlobalDimension`, Auslander's theorem). This file tests it on
+The weak global dimension {name}`TauCeti.weakGlobalDimension` $`A` of a ring is the supremum of the
+flat dimensions of its modules. Over a left Noetherian ring it equals the global dimension
+({name}`TauCeti.globalDimension_eq_weakGlobalDimension`, Auslander's theorem). This file tests it on
 small examples:
 
-* a field has weak global dimension `0`, and the zero ring has weak global dimension `⊥`;
-* `ℤ` has weak global dimension `1`;
-* the dual numbers `k[ε] = k[x] ⧸ (x²)` over a field `k` have infinite weak global dimension.
+* a field has weak global dimension $`0`, and the zero ring has weak global dimension $`\bot`;
+* $`\mathbb{Z}` has weak global dimension $`1`;
+* the dual numbers $`k[\varepsilon] = k[x] / (x^2)` over a field $`k` have infinite weak global
+  dimension.
 -/
 
 namespace TauCeti
@@ -30,19 +33,19 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- *weakGlobalDimension_field*: a field has weak global dimension `0`. -/
+/-- _weakGlobalDimension_field_: a field has weak global dimension `0`. -/
 example : weakGlobalDimension.{u} k = 0 :=
   weakGlobalDimension_eq_zero_of_isSemisimpleRing k
 
-/-- *weakGlobalDimension_punit*: the zero ring has weak global dimension `⊥`. -/
+/-- _weakGlobalDimension_punit_: the zero ring has weak global dimension `⊥`. -/
 example : weakGlobalDimension.{0} PUnit = ⊥ :=
   (weakGlobalDimension_eq_bot_iff PUnit).2 inferInstance
 
-/-- *weakGlobalDimension_int*: `ℤ` has weak global dimension `1`. -/
+/-- _weakGlobalDimension_int_: `ℤ` has weak global dimension `1`. -/
 example : weakGlobalDimension.{0} ℤ = 1 :=
   weakGlobalDimension_eq_one_of_isDedekindDomain Int.not_isField
 
-/-- *weakGlobalDimension_dualNumbers*: the dual numbers over a field have infinite weak global
+/-- _weakGlobalDimension_dualNumbers_: the dual numbers over a field have infinite weak global
 dimension. They form a Noetherian ring, so their weak global dimension is their global dimension,
 which is infinite since they are a local ring that is not regular (`ε² = 0` with `ε ≠ 0`). -/
 example : weakGlobalDimension.{u} (DualNumber k) = ⊤ := by

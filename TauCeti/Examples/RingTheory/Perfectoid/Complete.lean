@@ -9,12 +9,14 @@ import TauCeti.RingTheory.Perfectoid.Complete
 import TauCeti.RingTheory.Perfectoid.IsAlgClosed
 import TauCeti.NumberTheory.Padics.Complex.Basic
 
-/-!
-# Checks for `p`-adic completeness of perfectoid power-bounded rings
+set_option doc.verso true
 
-The completeness instance applies to the completed algebraic closure of `ℚₚ` and to products
-of perfectoid rings. It also applies in equal characteristic, where the ideal `(p)` is zero.
-Neither invertibility nor regularity of `p` in the ambient ring is needed.
+/-!
+# Checks for $`p`-adic completeness of perfectoid power-bounded rings
+
+The completeness instance applies to the completed algebraic closure of $`\mathbb{Q}_p` and to
+products of perfectoid rings. It also applies in equal characteristic, where the ideal $`(p)` is
+zero. Neither invertibility nor regularity of $`p` in the ambient ring is needed.
 -/
 
 open TauCeti.Huber TauCeti.Perfectoid

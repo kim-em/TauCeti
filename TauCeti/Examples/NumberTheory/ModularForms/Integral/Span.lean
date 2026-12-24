@@ -10,13 +10,16 @@ import TauCeti.NumberTheory.ModularForms.Integral.Hecke.Basic
 import TauCeti.NumberTheory.ModularForms.Integral.Span
 import TauCeti.NumberTheory.NumberField.RingOfIntegers.Subfield
 
+set_option doc.verso true
+
 /-!
 # Checks for the weight-one lattice of forms integral at every cusp
 
-Let `𝓞` be the ring of integers of `ℚ(ζ_N)` inside `ℂ`, and `L ⊆ M₁(Γ₁(N))` the forms whose
-expansions at every cusp have coefficients in `𝓞`. Then `L` is a finite free `ℤ`-module, the cusp
-forms in `L` span `S₁(Γ₁(N))` over `ℂ`, and `L` is stable under the diamond operators and under
-`Tₚ` for primes `p ∤ N`: the lattice of Deligne–Serre's Proposition 2.7 in weight one.
+Let $`\mathcal{O}` be the ring of integers of $`\mathbb{Q}(\zeta_N)` inside $`\mathbb{C}`, and
+$`L \subseteq M_1(\Gamma_1(N))` the forms whose expansions at every cusp have coefficients in
+$`\mathcal{O}`. Then $`L` is a finite free $`\mathbb{Z}`-module, the cusp forms in $`L` span
+$`S_1(\Gamma_1(N))` over $`\mathbb{C}`, and $`L` is stable under the diamond operators and under
+$`T_p` for primes $`p \nmid N`: the lattice of Deligne–Serre's Proposition 2.7 in weight one.
 -/
 
 public section

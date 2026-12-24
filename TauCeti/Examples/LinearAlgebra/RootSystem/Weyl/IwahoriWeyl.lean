@@ -8,16 +8,18 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Root.Base
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.IwahoriWeyl.Length
 
-/-!
-# Iwahori–Weyl groups: tori and `GL₂`
+set_option doc.verso true
 
-For a torus, a root datum without roots, the Iwahori–Weyl group is the cocharacter lattice `N`, all
+/-!
+# Iwahori–Weyl groups: tori and $`\operatorname{GL}_2`
+
+For a torus, a root datum without roots, the Iwahori–Weyl group is the cocharacter lattice $`N`, all
 of it has length zero, and the affine Weyl group is trivial.
 
-For the diagonal root datum of `GL₂`, with cocharacter lattice `ℤ²` and the base `e₁ - e₂`, the
-translation by `(1, 0)` has length `1` and the translation by `(1, -1)`, a coroot, has length `2`.
-The length-zero subgroup `Ω` is infinite cyclic, by the sum of the coordinates of the translation
-part.
+For the diagonal root datum of $`\operatorname{GL}_2`, with cocharacter lattice $`\mathbb{Z}^2` and
+the base $`e_1 - e_2`, the translation by $`(1, 0)` has length $`1` and the translation by
+$`(1, -1)`, a coroot, has length $`2`. The length-zero subgroup $`\Omega` is infinite cyclic, by the
+sum of the coordinates of the translation part.
 -/
 
 public section
@@ -68,7 +70,8 @@ section Length
 
 variable [DecidableEq (diagonalRootDatum.{0} 2).rationalRootSystem.Component]
 
-/-- The length of the translation by `x` in the Iwahori–Weyl group of `GL₂` is `|x₁ - x₂|`. -/
+/-- The length of the translation by {lean}`x` in the Iwahori–Weyl group of $`\operatorname{GL}_2`
+is $`|x_1 - x_2|`. -/
 theorem iwahoriWeylLength_diagonalRootBase_one_constVAdd (x : ULift.{0} (Fin 2) → ℤ) :
     (diagonalRootBase 1).iwahoriWeylLength ⟨AffineEquiv.constVAdd ℤ _ x, by simp⟩ =
       (x (.up 0) - x (.up 1)).natAbs := by
@@ -99,7 +102,8 @@ example : (diagonalRootBase 1).iwahoriWeylLength
 
 end Length
 
-/-- The coroot lattice of `GL₂` is the lattice of the cocharacters with coordinate sum `0`. -/
+/-- The coroot lattice of $`\operatorname{GL}_2` is the lattice of the cocharacters with coordinate
+sum $`0`. -/
 theorem mem_corootSpan_diagonalRootDatum_two_iff {x : ULift.{0} (Fin 2) → ℤ} :
     x ∈ (diagonalRootDatum 2).corootSpan ℤ ↔ x (.up 0) + x (.up 1) = 0 := by
   constructor

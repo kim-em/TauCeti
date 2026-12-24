@@ -10,16 +10,19 @@ public import TauCeti.NumberTheory.ModularForms.MulDiscriminant
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for multiplication by the discriminant
 
-The eta product `f = η(z) η(23z)` is a cusp form of weight one on `Γ₁(23)`. Its `q`-expansion is
-`q ∏ₙ (1 - qⁿ)(1 - q²³ⁿ) = q - q² - q³ + ⋯`, the pentagonal series times its `q²³`-expansion
-(`TauCeti.Examples.EtaTwentyThree.qExpansion_etaTwentyThree`).
-Multiplying by `Δ = q - 24q² + 252q³ + ⋯` gives the form `f Δ = q² - 25q³ + ⋯` of weight `13`.
-Multiplying back by `Δ⁻¹ = q⁻¹ (1 + 24q + ⋯)` recovers `a₁ = b₂ = 1` and
-`a₂ = b₃ + 24 b₂ = -1` from the coefficients `bₙ` of `f Δ`: integral combinations, so the
-denominator stays `1`.
+The eta product $`f = \eta(z) \eta(23z)` is a cusp form of weight one on $`\Gamma_1(23)`. Its
+$`q`-expansion is $`q \prod_n (1 - q^n)(1 - q^{23n}) = q - q^2 - q^3 + \cdots`, the pentagonal
+series times its $`q^{23}`-expansion
+({name}`TauCeti.Examples.EtaTwentyThree.qExpansion_etaTwentyThree`). Multiplying by
+$`\Delta = q - 24q^2 + 252q^3 + \cdots` gives the form $`f \Delta = q^2 - 25q^3 + \cdots` of weight
+$`13`. Multiplying back by $`\Delta^{-1} = q^{-1} (1 + 24q + \cdots)` recovers $`a_1 = b_2 = 1` and
+$`a_2 = b_3 + 24 b_2 = -1` from the coefficients $`b_n` of $`f \Delta`: integral combinations, so
+the denominator stays $`1`.
 -/
 
 public section
@@ -30,11 +33,11 @@ open scoped MatrixGroups Real
 
 namespace TauCeti.Examples.EtaTwentyThree
 
-/-- `f Δ`, a modular form of weight `13` on `Γ₁(23)`. -/
+/-- $`f \Delta`, a modular form of weight $`13` on $`\Gamma_1(23)`. -/
 noncomputable abbrev etaTwentyThreeMulDiscriminant : ModularForm ((Gamma1 23).map (mapGL ℝ)) 13 :=
   mulDiscriminant (Subgroup.map_le_range _ _) (CuspForm.toModularFormₗ etaTwentyThree)
 
-/-- The `q`-expansion of `f Δ` is the product of those of `f` and `Δ`. -/
+/-- The $`q`-expansion of $`f \Delta` is the product of those of $`f` and $`\Delta`. -/
 theorem qExpansion_etaTwentyThreeMulDiscriminant :
     qExpansion 1 etaTwentyThreeMulDiscriminant =
       qExpansion 1 etaTwentyThree * qExpansion 1 discriminant := by
@@ -48,7 +51,7 @@ theorem qExpansion_etaTwentyThreeMulDiscriminant :
   exact qExpansion_mul (ModularFormClass.analyticAt_cuspFunction_zero etaTwentyThree one_pos
     (one_mem_strictPeriods_Gamma1_map 23)) hΔ
 
-/-- `f Δ = q² - 25q³ + ⋯`. -/
+/-- $`f \Delta = q^2 - 25q^3 + \cdots`. -/
 theorem qExpansion_etaTwentyThreeMulDiscriminant_coeff :
     (qExpansion 1 etaTwentyThreeMulDiscriminant).coeff 1 = 0 ∧
       (qExpansion 1 etaTwentyThreeMulDiscriminant).coeff 2 = 1 ∧

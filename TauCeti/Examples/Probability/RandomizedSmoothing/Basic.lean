@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.RandomizedSmoothing.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for Gaussian smoothing
 

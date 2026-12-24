@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.Henselian.Quotient
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 
+set_option doc.verso true
+
 /-!
 # Checks for quotients of henselian pairs
 
-The pair `(ℤ⟦t⟧, (t))` is henselian by completeness. Quotienting by `(2)` exercises
-permanence for an ideal not contained in `(t)`, and the image of `(t)` is still nonzero.
-A simple root with derivative `3` lifts in this quotient although `3` was not a unit
-in `ℤ⟦t⟧`. The other checks cover the zero and unit quotient ideals and composition
+The pair $`(\mathbb{Z}[[t]], (t))` is henselian by completeness. Quotienting by $`(2)` exercises
+permanence for an ideal not contained in $`(t)`, and the image of $`(t)` is still nonzero.
+A simple root with derivative $`3` lifts in this quotient although $`3` was not a unit
+in $`\mathbb{Z}[[t]]`. The other checks cover the zero and unit quotient ideals and composition
 of surjections.
 -/
 
@@ -96,8 +98,8 @@ example : ¬IsUnit (3 : R) := by
     simpa only [map_ofNat] using h.map PowerSeries.constantCoeff
   rcases Int.isUnit_iff.mp h' with h3 | h3 <;> omega
 
-/-- In `ℤ⟦t⟧/(2)`, the polynomial `Y² + 3Y - t` has a nonzero root in the image
-of `(t)`. Its derivative at zero is a unit only after passing to the quotient. -/
+/-- In $`\mathbb{Z}[[t]]/(2)`, the polynomial $`Y^2 + 3Y - t` has a nonzero root in the image
+of $`(t)`. Its derivative at zero is a unit only after passing to the quotient. -/
 theorem TauCeti.Examples.HenselianQuotient.exists_nonzero_root :
     ∃ x : PowerSeries ℤ ⧸ Ideal.span {PowerSeries.C 2},
       x ≠ 0 ∧ x ^ 2 + 3 * x = Ideal.Quotient.mk _ PowerSeries.X ∧

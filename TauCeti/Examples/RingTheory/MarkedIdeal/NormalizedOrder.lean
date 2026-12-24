@@ -11,18 +11,21 @@ import Mathlib.Basic.ENNReal.Inv
 import Mathlib.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPolynomial.Ideal.Point
 
+set_option doc.verso true
+
 /-!
 # Examples of normalized, exceptional and residual orders
 
-These examples exercise `TauCeti.normalizedOrder`, `TauCeti.exceptionalOrder` and
-`TauCeti.residualOrder` on the pair `(x²y³, 2)` in the affine plane over a field, at the origin:
+These examples exercise {name}`TauCeti.normalizedOrder`, {name}`TauCeti.exceptionalOrder` and
+{name}`TauCeti.residualOrder` on the pair $`(x^2y^3, 2)` in the affine plane over a field, at the
+origin:
 
-* the normalized order is `5 / 2`;
-* along the boundary `x = 0` the exceptional order is `1`, and the residual order is `3 / 2`;
-* along both axes `x = 0` and `y = 0` the residual order is `0`;
-* at the point `(1, 0)`, off the boundary `x = 0`, the residual order is the normalized order, since
-  only boundary components through the point are subtracted;
-* an empty family has residual order `∞`, not `0`.
+* the normalized order is $`5 / 2`;
+* along the boundary $`x = 0` the exceptional order is $`1`, and the residual order is $`3 / 2`;
+* along both axes $`x = 0` and $`y = 0` the residual order is $`0`;
+* at the point $`(1, 0)`, off the boundary $`x = 0`, the residual order is the normalized order,
+  since only boundary components through the point are subtracted;
+* an empty family has residual order $`\infty`, not $`0`.
 
 ## References
 
@@ -41,7 +44,7 @@ namespace TauCeti.Examples.NormalizedOrder
 
 variable {k : Type*} [Field k]
 
-/-- The order of `x²y³` at the origin is `5`. -/
+/-- The order of $`x^2y^3` at the origin is $`5`. -/
 theorem orderAt_X_sq_mul_X_cube :
     (Ideal.span {(X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 2) k)}).orderAt
       (pointToPoint (0 : Fin 2 → k)) = 5 := by
@@ -52,21 +55,21 @@ theorem orderAt_X_sq_mul_X_cube :
     coe_monomial, MvPowerSeries.order_monomial_of_ne_zero one_ne_zero]
   simp
 
-/-- The multiplicity of `x` in `x²y³` is `2`. -/
+/-- The multiplicity of $`x` in $`x^2y^3` is $`2`. -/
 theorem emultiplicity_X_zero :
     emultiplicity (X 0 : MvPolynomial (Fin 2) k) (X 0 ^ 2 * X 1 ^ 3) = 2 := by
   rw [emultiplicity_mul prime_X, emultiplicity_pow_self_of_prime prime_X, emultiplicity_pow prime_X,
     emultiplicity_eq_zero.2 (by simp [X_dvd_X])]
   simp
 
-/-- The multiplicity of `y` in `x²y³` is `3`. -/
+/-- The multiplicity of $`y` in $`x^2y^3` is $`3`. -/
 theorem emultiplicity_X_one :
     emultiplicity (X 1 : MvPolynomial (Fin 2) k) (X 0 ^ 2 * X 1 ^ 3) = 3 := by
   rw [emultiplicity_mul prime_X, emultiplicity_pow_self_of_prime prime_X, emultiplicity_pow prime_X,
     emultiplicity_eq_zero.2 (by simp [X_dvd_X])]
   simp
 
-/-- The normalized order of `(x²y³, 2)` at the origin is `5 / 2`. -/
+/-- The normalized order of $`(x^2y^3, 2)` at the origin is $`5 / 2`. -/
 theorem normalizedOrder_X_sq_mul_X_cube :
     normalizedOrder (fun _ : Unit ↦ (X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 2) k)) (fun _ ↦ 2)
       (pointToPoint (0 : Fin 2 → k)) = 5 / 2 := by
@@ -75,7 +78,7 @@ theorem normalizedOrder_X_sq_mul_X_cube :
   simp only [NNRat.cast_ofNat, ENNReal.coe_ofNat, Set.range_const, orderAt_X_sq_mul_X_cube] at this
   rw [this, ENat.toENNReal_ofNat]
 
-/-- The exceptional order of `(x²y³, 2)` along `x = 0` is `1`. -/
+/-- The exceptional order of $`(x^2y^3, 2)` along $`x = 0` is $`1`. -/
 theorem exceptionalOrder_X_zero :
     exceptionalOrder (fun _ : Unit ↦ (X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 2) k)) (fun _ ↦ 2)
       (X 0) = 1 := by
@@ -86,7 +89,7 @@ theorem exceptionalOrder_X_zero :
   rw [this]
   exact ENNReal.div_self two_ne_zero ENNReal.ofNat_ne_top
 
-/-- The exceptional order of `(x²y³, 2)` along `y = 0` is `3 / 2`. -/
+/-- The exceptional order of $`(x^2y^3, 2)` along $`y = 0` is $`3 / 2`. -/
 theorem exceptionalOrder_X_one :
     exceptionalOrder (fun _ : Unit ↦ (X 0 ^ 2 * X 1 ^ 3 : MvPolynomial (Fin 2) k)) (fun _ ↦ 2)
       (X 1) = 3 / 2 := by

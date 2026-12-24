@@ -8,12 +8,14 @@ module
 public import TauCeti.ModelTheory.Scott.DenseLinearOrder
 public import Mathlib.Analysis.Real.Cardinality
 
+set_option doc.verso true
+
 /-!
 # Regression examples for the Scott analysis of dense linear orders
 
 These downstream examples check the rational numbers: their internal Scott rank is one, they are
 potentially isomorphic but not isomorphic to the real numbers, and their Scott sentence holds in
-the uncountable model `ℝ` but fails in the discrete order `ℤ`.
+the uncountable model $`\mathbb{R}` but fails in the discrete order $`\mathbb{Z}`.
 -/
 
 public section

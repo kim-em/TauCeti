@@ -12,31 +12,37 @@ import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of almost finitely generated and presented modules
 
-These examples test `TauCeti.Almost.BasicSetup.AlmostFG`, `UniformlyAlmostFG` and `AlmostFP`:
+These examples test {name}`TauCeti.Almost.BasicSetup.AlmostFG`,
+{name (full := TauCeti.Almost.BasicSetup.UniformlyAlmostFG)}`UniformlyAlmostFG` and
+{name (full := TauCeti.Almost.BasicSetup.AlmostFP)}`AlmostFP`:
 
-* `Vⁿ` has uniform bound `n` and is almost finitely presented for every setup, while over `ℚ` in
-  the classical setup `ℚ²` does not have uniform bound `1`;
-* for every setup, a nonzero element of `m` prevents `ℕ →₀ V` from being almost finitely
-  generated; in particular `ℕ →₀ ℤ` is not almost finitely generated classically, while for the
-  zero setup it is almost finitely presented with uniform bound `0`;
-* the uniform bound `0` holds for `V ⧸ m` in every setup but not for `ℤ ⧸ 2` classically;
-* through the almost isomorphism `m → V`, the ideal `m` of every setup is almost finitely
+* $`V^n` has uniform bound $`n` and is almost finitely presented for every setup, while over
+  $`\mathbb{Q}` in the classical setup $`\mathbb{Q}^2` does not have uniform bound $`1`;
+* for every setup, a nonzero element of $`m` prevents $`\mathbb{N} \to_0 V` from being almost
+  finitely generated; in particular {lean}`ℕ →₀ ℤ` is not almost finitely generated classically,
+  while for the zero setup it is almost finitely presented with uniform bound $`0`;
+* the uniform bound $`0` holds for $`V / m` in every setup but not for $`\mathbb{Z} / 2`
+  classically;
+* through the almost isomorphism $`m \to V`, the ideal $`m` of every setup is almost finitely
   generated; for a valuation domain with non-finitely-generated maximal ideal, such as
-  `𝓞_ℂ_[p]`, it has uniform bound `1` although it is not a finitely generated module;
-* the epsilon criterion shows that the same maximal ideal is almost finitely presented,
-  although it is not finitely presented. Multiplication by `ε` gives its finite approximation;
-* invariance under almost isomorphisms shows that `m` is almost finitely presented for every
-  setup, and the kernel criterion shows the same for `V ⧸ m`;
+  $`{\mathcal{O}_{\mathbb{C}}}_p`, it has uniform bound $`1` although it is not a finitely generated
+  module;
+* the epsilon criterion shows that the same maximal ideal is almost finitely presented, although it
+  is not finitely presented. Multiplication by $`\varepsilon` gives its finite approximation;
+* invariance under almost isomorphisms shows that $`m` is almost finitely presented for every
+  setup, and the kernel criterion shows the same for $`V / m`;
 * extensions of almost finitely presented modules, such as products, are almost finitely
   presented, and in the classical setup this recovers the extension property of finitely
   presented modules.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.3.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.3.
 -/
 
 open IsLocalRing TauCeti.Almost TauCeti.Almost.BasicSetup
@@ -109,7 +115,7 @@ example : (zero ℤ).AlmostFP (ℕ →₀ ℤ) :=
 example : (zero ℤ).UniformlyAlmostFG (ℕ →₀ ℤ) 0 :=
   uniformlyAlmostFG_bound_zero_iff.mpr isAlmostZero_zero
 
-/-! ### The uniform bound `0` -/
+/-! ### The uniform bound $`0` -/
 
 -- `V ⧸ m` has uniform bound `0` for every setup, while `ℤ ⧸ 2` does not classically.
 example : S.UniformlyAlmostFG (V ⧸ S.ideal) 0 :=
@@ -119,7 +125,7 @@ example : ¬ (classical ℤ).UniformlyAlmostFG (ZMod 2) 0 := by
   rw [uniformlyAlmostFG_bound_zero_iff, isAlmostZero_classical_iff]
   exact fun h ↦ zero_ne_one (Subsingleton.elim (0 : ZMod 2) 1)
 
-/-! ### The ideal `m` -/
+/-! ### The ideal $`m` -/
 
 -- The ideal `m` of every setup is almost finitely generated: `m → V` is an almost isomorphism.
 example : S.AlmostFG S.ideal :=

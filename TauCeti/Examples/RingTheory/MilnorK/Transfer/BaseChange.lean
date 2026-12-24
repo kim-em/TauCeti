@@ -10,23 +10,27 @@ public import TauCeti.RingTheory.MilnorK.Transfer.BaseChange
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.CoefficientMap
 import TauCeti.NumberTheory.Multiquadratic.Prime.Radicands
 
+set_option doc.verso true
+
 /-!
 # Checks for the base change of the simple transfer
 
-For a field extension `F' / F` and a monic irreducible polynomial `π = ∏ᵢ πᵢ ^ eᵢ` over `F`, the
-base change formula `res_{F'/F} ∘ N_π = Σᵢ eᵢ · N_{πᵢ} ∘ resᵢ`
-(`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`) is checked here as follows.
+For a field extension $`F' / F` and a monic irreducible polynomial $`\pi = \prod_i \pi_i^{e_i}` over
+$`F`, the base change formula
+$`\operatorname{res}_{F'/F} \circ N_\pi = \Sigma_i e_i \cdot N_{\pi_i} \circ \operatorname{res}_i`
+({name}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`) is checked here as follows.
 
 * In degree zero, where each transfer is multiplication by a degree, it is the identity
-  `deg π = Σᵢ eᵢ deg πᵢ`.
-* If the minimal polynomial of `a` stays irreducible over `F'`, then
-  `res ∘ N_{a/F} = N_{a/F'} ∘ res`.
-* Over the transcendental extension `ℚ(u)` of `ℚ`, the polynomial `t² − 2` stays irreducible, so
-  base change compares the transfers at `t² − 2` over `ℚ` and over `ℚ(u)`; here `ℚ(u)(t)` is not
-  finite over `ℚ(t)`. The place `t − u` of `ℚ(u)(t)` lies over no finite place of `ℚ(t)`: its order
-  is trivial on `ℚ(t)`, and its residue vanishes on the image of `K_*ᴹ(ℚ(t))`.
-* Over the field `ℚ_p` of `p`-adic numbers, the completion of `ℚ` at `p`, infinite over `ℚ`, every
-  `π` is separable, so all the multiplicities `eᵢ` are one.
+  $`\deg \pi = \Sigma_i e_i \deg \pi_i`.
+* If the minimal polynomial of $`a` stays irreducible over $`F'`, then
+  $`\operatorname{res} \circ N_{a/F} = N_{a/F'} \circ \operatorname{res}`.
+* Over the transcendental extension $`\mathbb{Q}(u)` of $`\mathbb{Q}`, the polynomial $`t^2 - 2`
+  stays irreducible, so base change compares the transfers at $`t^2 - 2` over $`\mathbb{Q}` and over
+  $`\mathbb{Q}(u)`; here $`\mathbb{Q}(u)(t)` is not finite over $`\mathbb{Q}(t)`. The place $`t - u`
+  of $`\mathbb{Q}(u)(t)` lies over no finite place of $`\mathbb{Q}(t)`: its order is trivial on
+  $`\mathbb{Q}(t)`, and its residue vanishes on the image of $`K_*^{M}(\mathbb{Q}(t))`.
+* Over the field $`\mathbb{Q}_p` of $`p`-adic numbers, the completion of $`\mathbb{Q}` at $`p`,
+  infinite over $`\mathbb{Q}`, every $`\pi` is separable, so all the multiplicities $`e_i` are one.
 -/
 
 public section
@@ -36,9 +40,9 @@ open scoped IntermediateField
 
 namespace TauCeti.MilnorK.BaseChangeChecks
 
-/-! ### Degree zero -/
+/-! ## Degree zero -/
 
-/-- **Degree zero.** On `K_0ᴹ = ℤ` the transfer at `π` is multiplication by `deg π`, so base change
+/-- *Degree zero.* On `K_0ᴹ = ℤ` the transfer at `π` is multiplication by `deg π`, so base change
 along `F' / F` reads `deg π = Σᵢ eᵢ deg πᵢ`. -/
 example {F F' : Type*} [Field F] [Field F'] [Algebra F F']
     (π : {π : F[X] // π.Monic ∧ Irreducible π}) :
@@ -57,7 +61,7 @@ example {F F' : Type*} [Field F] [Field F'] [Algebra F F']
 
 /-! ### A minimal polynomial that stays irreducible -/
 
-/-- **A minimal polynomial that stays irreducible.** If the minimal polynomial `π` of `a` stays
+/-- *A minimal polynomial that stays irreducible.* If the minimal polynomial `π` of `a` stays
 irreducible over `F'`, then `res ∘ N_{a/F} = N_{a/F'} ∘ res`, where `N_{a/F'}` is the transfer at
 the place `π` of `F'(t)`. -/
 example {F F' E : Type*} [Field F] [Field F'] [Field E] [Algebra F F'] [Algebra F E] {a : E}
@@ -75,14 +79,14 @@ example {F F' E : Type*} [Field F] [Field F'] [Field E] [Algebra F F'] [Algebra 
 
 /-! ### A transcendental extension -/
 
-/-- The polynomial `t² − 2` is monic and irreducible over `ℚ`. -/
+/-- The polynomial $`t^2 - 2` is monic and irreducible over $`\mathbb{Q}`. -/
 theorem monic_irreducible_X_sq_sub_two :
     (X ^ 2 - C 2 : ℚ[X]).Monic ∧ Irreducible (X ^ 2 - C 2 : ℚ[X]) :=
   ⟨monic_X_pow_sub_C _ two_ne_zero,
     by simpa using Multiquadratic.irreducible_X_sq_sub_C_natCast_of_prime Nat.prime_two⟩
 
-/-- The polynomial `t² − 2` stays irreducible over `ℚ(u)`: the leading coefficient of a square root
-of `2` in `ℚ(u)` would be a square root of `2` in `ℚ`. -/
+/-- The polynomial $`t^2 - 2` stays irreducible over $`\mathbb{Q}(u)`: the leading coefficient of a
+square root of $`2` in $`\mathbb{Q}(u)` would be a square root of $`2` in $`\mathbb{Q}`. -/
 theorem irreducible_X_sq_sub_two_map_ratFunc :
     Irreducible ((X ^ 2 - C 2 : ℚ[X]).map (algebraMap ℚ (RatFunc ℚ))) := by
   rw [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C, map_ofNat]
@@ -91,7 +95,7 @@ theorem irreducible_X_sq_sub_two_map_ratFunc :
       (RatFunc.leadingCoeffHom b) ?_
   rw [← map_pow, hb, ← map_ofNat RatFunc.C 2, RatFunc.leadingCoeffHom_C]
 
-/-- **A transcendental extension.** Over `ℚ(u)` the polynomial `t² − 2` stays irreducible, and
+/-- *A transcendental extension.* Over `ℚ(u)` the polynomial `t² − 2` stays irreducible, and
 base change compares the transfers at `t² − 2` over `ℚ` and over `ℚ(u)`, although `ℚ(u)(t)` is not
 finite over `ℚ(t)`. -/
 example {n : ℕ} (x : degree (ℚ[X] ⧸ Ideal.span {X ^ 2 - C 2}) n) :
@@ -106,8 +110,9 @@ example {n : ℕ} (x : degree (ℚ[X] ⧸ Ideal.span {X ^ 2 - C 2}) n) :
   degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible
     ⟨X ^ 2 - C 2, monic_irreducible_X_sq_sub_two⟩ irreducible_X_sq_sub_two_map_ratFunc x
 
-/-- The place `t − u` of `ℚ(u)(t)` lies over no finite place of `ℚ(t)`: `t − u` divides the image of
-no nonzero polynomial over `ℚ`, since `u` is transcendental over `ℚ`. -/
+/-- The place $`t - u` of $`\mathbb{Q}(u)(t)` lies over no finite place of $`\mathbb{Q}(t)`:
+$`t - u` divides the image of no nonzero polynomial over $`\mathbb{Q}`, since $`u` is transcendental
+over $`\mathbb{Q}`. -/
 theorem not_X_sub_C_X_dvd_map (p : ℚ[X]) (hp : p ≠ 0) :
     ¬(X - C (RatFunc.X : RatFunc ℚ)) ∣ p.map (algebraMap ℚ (RatFunc ℚ)) := fun h ↦ by
   -- `u` is transcendental for the `ℚ`-algebra structure of a field of characteristic zero, which
@@ -118,7 +123,7 @@ theorem not_X_sub_C_X_dvd_map (p : ℚ[X]) (hp : p ≠ 0) :
   exact hp (transcendental_iff.1 hu p
     (by rwa [dvd_iff_isRoot, IsRoot.def, eval_map_algebraMap] at h))
 
-/-- **The place `t − u` is trivial on `ℚ(t)`**: its order vanishes on the image of `ℚ(t)`. -/
+/-- *The place `t − u` is trivial on `ℚ(t)`*: its order vanishes on the image of `ℚ(t)`. -/
 example (r : RatFunc ℚ) :
     (Place.adicOfIrreducible (irreducible_X_sub_C (RatFunc.X : RatFunc ℚ))).ord
       (ratFuncMapRingHom ℚ (RatFunc ℚ) r) = 0 := by
@@ -126,7 +131,7 @@ example (r : RatFunc ℚ) :
   exact Place.ord_adicOfIrreducible_mapRingHom_eq_zero _ _ _
     (fun p hp ↦ not_X_sub_C_X_dvd_map p hp.ne_zero) r
 
-/-- **The residue at `t − u` vanishes on the image of `K_*ᴹ(ℚ(t))`.** -/
+/-- *The residue at `t − u` vanishes on the image of `K_*ᴹ(ℚ(t))`.* -/
 example (y : MilnorK (RatFunc ℚ)) :
     ratFuncResidue (RatFunc ℚ) (irreducible_X_sub_C (RatFunc.X : RatFunc ℚ))
       (map (ratFuncMapRingHom ℚ (RatFunc ℚ)) y) = 0 :=
@@ -135,7 +140,7 @@ example (y : MilnorK (RatFunc ℚ)) :
 
 /-! ### A completion -/
 
-/-- **A completion.** Over `ℚ_p`, infinite over `ℚ`, every monic irreducible `π` over `ℚ` is
+/-- *A completion.* Over `ℚ_p`, infinite over `ℚ`, every monic irreducible `π` over `ℚ` is
 separable, so its factors over `ℚ_p` have multiplicity one and `res ∘ N_π = Σᵢ N_{πᵢ} ∘ resᵢ`. -/
 example (p : ℕ) [Fact p.Prime] (π : {π : ℚ[X] // π.Monic ∧ Irreducible π}) {n : ℕ}
     (x : degree (ℚ[X] ⧸ Ideal.span {(π : ℚ[X])}) n) :

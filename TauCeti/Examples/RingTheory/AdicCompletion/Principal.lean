@@ -8,6 +8,8 @@ module
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import TauCeti.RingTheory.AdicCompletion.Principal
 
+set_option doc.verso true
+
 /-!
 # Checks for completeness for principal subideals
 

@@ -9,12 +9,14 @@ import Mathlib.RingTheory.Perfectoid.FontaineTheta
 import TauCeti.RingTheory.Perfectoid.Padic
 import TauCeti.RingTheory.Perfectoid.Plus
 
+set_option doc.verso true
+
 /-!
 # Checks for Frobenius on perfectoid plus rings
 
-These checks use arbitrary rings of integral elements of `ℂ_p`, a product that is not a
-field, and the zero ring. The Fontaine-map check supplies `p`-adic completeness directly
-from the pseudouniformiser `p` of `ℂ_p`; it does not assume completeness as an extra input.
+These checks use arbitrary rings of integral elements of $`\mathbb{C}_p`, a product that is not a
+field, and the zero ring. The Fontaine-map check supplies $`p`-adic completeness directly from the
+pseudouniformiser $`p` of $`\mathbb{C}_p`; it does not assume completeness as an extra input.
 -/
 
 open TauCeti.Huber TauCeti.Perfectoid

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Probability.RandomizedSmoothing.HalfSpace
 
+set_option doc.verso true
+
 /-!
 # Checks for half-space classifiers
 
-On `EuclideanSpace ℝ (Fin 1)`, the classifier returning `A` exactly when `x 0 ≤ 0` is certified
-at a point with `x 0 < 0` exactly up to the radius `-x 0`, at every noise scale. On the decision
-boundary the first class has probability `1 / 2` at every noise scale `σ ≠ 0`, and no positive
-radius is certified there at any noise scale. Reflecting the normal and the threshold of a
-half-space classifier swaps its two classes and leaves the certified radius unchanged, and the
-second class is certified exactly up to the distance to the boundary on its own side.
+On {lean}`EuclideanSpace ℝ (Fin 1)`, the classifier returning $`A` exactly when $`x 0 \le 0` is
+certified at a point with $`x(0) < 0` exactly up to the radius $`-x(0)`, at every noise scale. On
+the decision boundary the first class has probability $`1 / 2` at every noise scale $`\sigma \ne 0`,
+and no positive radius is certified there at any noise scale. Reflecting the normal and the
+threshold of a half-space classifier swaps its two classes and leaves the certified radius
+unchanged, and the second class is certified exactly up to the distance to the boundary on its own
+side.
 -/
 
 public section

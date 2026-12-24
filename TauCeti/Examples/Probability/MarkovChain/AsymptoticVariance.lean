@@ -12,27 +12,31 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 import TauCeti.Topology.UnitInterval.Half
 
+set_option doc.verso true
+
 /-!
 # Examples: asymptotic variances of finite Markov chains
 
-Worked values of the asymptotic variance `ProbabilityTheory.Kernel.asymptoticVariance`, the
+Worked values of the asymptotic variance {name}`ProbabilityTheory.Kernel.asymptoticVariance`, the
 variance of the Gaussian limit in Gordin's central limit theorem for an irreducible finite chain,
-computed through the Poisson formula `σ²(f) = ∑ₓ π {x} (g x ^ 2 - (P g x) ^ 2)` for a solution `g`
-of the Poisson equation `g - P g = f - E_π f`.
+computed through the Poisson formula
+$`\sigma^2(f) = \sum_x \pi\{x\} \left(g(x)^2 - (P g(x))^2\right)` for a solution $`g` of the Poisson
+equation $`g - P g = f - E_{\pi} f`.
 
-* The two-state chain with `a = 1/3`, `b = 1/2` and `f` the indicator of `false` has asymptotic
-  variance `a b (2 - a - b) / (a + b) ^ 3 = 42/125`. The Poisson formula gives this value for every
-  solution `g + c` of the Poisson equation, not only for the solution `g` with `g true = 0`.
-* For the switching chain `a = b = 1` and `f = (1, -1)`, the Poisson solution `g = (1/2, -1/2)` has
-  `P g = -g`, and the asymptotic variance of every `f` is `0`. Indeed, from every initial law the
-  path alternates almost surely, so the partial sums of `f` along it take only the values `-1`, `0`
-  and `1`.
-* A chain of period two: on four states `0, 1, 2, 3` with rows `(0, 0, 3/10, 7/10)`,
-  `(0, 0, 3/5, 2/5)`, `(1/2, 1/2, 0, 0)` and `(1/5, 4/5, 0, 0)`, the sign vector `(1, 1, -1, -1)` is
-  an eigenvector of `P` for the eigenvalue `-1`. The stationary law is
-  `(19/109, 71/218, 27/109, 55/218)`, the matrix `1 - P + Π` is invertible nonetheless, and
-  `f = (1, -2, 1/2, 3)` has `E_π f = 44/109`, Poisson solution
-  `(0, -375/109, -177/109, -17/109)` and asymptotic variance `7552899/5180116 ≈ 1.458`.
+* The two-state chain with $`a = 1/3`, $`b = 1/2` and $`f` the indicator of {name}`false` has
+  asymptotic variance $`a b (2 - a - b) / (a + b)^3 = 42/125`. The Poisson formula gives this value
+  for every solution $`g + c` of the Poisson equation, not only for the solution $`g` with
+  $`g(\mathrm{true}) = 0`.
+* For the switching chain $`a = b = 1` and $`f = (1, -1)`, the Poisson solution $`g = (1/2, -1/2)`
+  has $`P g = -g`, and the asymptotic variance of every $`f` is $`0`. Indeed, from every initial law
+  the path alternates almost surely, so the partial sums of $`f` along it take only the values
+  $`-1`, $`0` and $`1`.
+* A chain of period two: on four states $`0, 1, 2, 3` with rows $`(0, 0, 3/10, 7/10)`,
+  $`(0, 0, 3/5, 2/5)`, $`(1/2, 1/2, 0, 0)` and $`(1/5, 4/5, 0, 0)`, the sign vector
+  $`(1, 1, -1, -1)` is an eigenvector of $`P` for the eigenvalue $`-1`. The stationary law is
+  $`(19/109, 71/218, 27/109, 55/218)`, the matrix $`1 - P + \Pi` is invertible nonetheless, and
+  $`f = (1, -2, 1/2, 3)` has $`E_{\pi} f = 44/109`, Poisson solution
+  $`(0, -375/109, -177/109, -17/109)` and asymptotic variance $`7552899/5180116 \approx 1.458`.
 -/
 
 public section
@@ -44,12 +48,12 @@ open scoped Matrix NNReal ENNReal
 
 namespace TauCeti.Examples.AsymptoticVariance
 
-/-! ### The two-state chain with `a = 1/3` and `b = 1/2` -/
+/-! ## The two-state chain with $`a = 1/3` and $`b = 1/2` -/
 
-/-- The switching probability `1/3`. -/
+/-- The switching probability $`1/3`. -/
 def third : unitInterval := ⟨1 / 3, by norm_num, by norm_num⟩
 
-/-- The value of `third`. -/
+/-- The value of {name}`third`. -/
 theorem coe_third : (third : ℝ) = 1 / 3 := (rfl)
 
 -- With `f` the indicator of `false`, the asymptotic variance is
@@ -70,7 +74,7 @@ example (c : ℝ) : ∑ x, (twoStateEquilibrium third half).real {x} *
     (by rw [coe_third, coe_half]; norm_num), coe_third, coe_half]
   ring
 
-/-! ### The switching chain `a = b = 1` -/
+/-! ### The switching chain $`a = b = 1` -/
 
 -- For `f = (1, -1)`, the Poisson solution `g = (1/2, -1/2)` satisfies `P g = -g`, and
 -- `g - P g = 2 g = f - E_π f` with `E_π f = 0`.
@@ -124,30 +128,31 @@ example (ν : Measure Bool) :
 
 /-! ### A chain of period two on four states -/
 
-/-- The transition matrix of a chain of period two on `Fin 4`: the states `0, 1` move only to
-`2, 3` and back. -/
+/-- The transition matrix of a chain of period two on {lean}`Fin 4`: the states $`0, 1` move only to
+$`2, 3` and back. -/
 def periodicMatrix : Matrix (Fin 4) (Fin 4) ℝ≥0 :=
   !![0, 0, 3 / 10, 7 / 10; 0, 0, 3 / 5, 2 / 5; 1 / 2, 1 / 2, 0, 0; 1 / 5, 4 / 5, 0, 0]
 
-/-- The matrix `periodicMatrix` is row-stochastic. -/
+/-- The matrix {name}`periodicMatrix` is row-stochastic. -/
 theorem periodicMatrix_mem_rowStochastic : periodicMatrix ∈ Matrix.rowStochastic ℝ≥0 (Fin 4) := by
   rw [Matrix.mem_rowStochastic_iff_sum]
   refine ⟨fun _ _ => by simp, fun i => ?_⟩
   fin_cases i <;> simp [periodicMatrix, Fin.sum_univ_four] <;> norm_num
 
-/-- The Markov kernel with transition matrix `periodicMatrix`. -/
+/-- The Markov kernel with transition matrix {name}`periodicMatrix`. -/
 def periodicChain : Kernel (Fin 4) (Fin 4) :=
   Matrix.rowStochastic.toKernel ⟨periodicMatrix, periodicMatrix_mem_rowStochastic⟩
 
 instance : IsMarkovKernel periodicChain := by
   unfold periodicChain; infer_instance
 
-/-- The transition probabilities of `periodicChain` are the entries of `periodicMatrix`. -/
+/-- The transition probabilities of {name}`periodicChain` are the entries of {name}`periodicMatrix`.
+-/
 @[simp]
 theorem periodicChain_real (i j : Fin 4) : (periodicChain i).real {j} = periodicMatrix i j := by
   simp [periodicChain, measureReal_def]
 
-/-- The stationary weights of `periodicChain`. -/
+/-- The stationary weights of {name}`periodicChain`. -/
 def periodicWeights : Fin 4 → ℝ≥0 := ![19 / 109, 71 / 218, 27 / 109, 55 / 218]
 
 /-- The stationary weights sum to one. -/
@@ -156,19 +161,19 @@ theorem sum_periodicWeights : ∑ i, (periodicWeights i : ℝ≥0∞) = 1 := by
   simp [periodicWeights, Fin.sum_univ_four]
   norm_num
 
-/-- The stationary law of `periodicChain`. -/
+/-- The stationary law of {name}`periodicChain`. -/
 def periodicStationary : Measure (Fin 4) :=
   (PMF.ofFintype (fun i => (periodicWeights i : ℝ≥0∞)) sum_periodicWeights).toMeasure
 
 instance : IsProbabilityMeasure periodicStationary := by
   unfold periodicStationary; infer_instance
 
-/-- The masses of `periodicStationary` are the weights `periodicWeights`. -/
+/-- The masses of {name}`periodicStationary` are the weights {name}`periodicWeights`. -/
 @[simp]
 theorem periodicStationary_real (i : Fin 4) : periodicStationary.real {i} = periodicWeights i := by
   simp [periodicStationary, measureReal_def, PMF.ofFintype_apply]
 
-/-- The law `periodicStationary` is invariant for `periodicChain`. -/
+/-- The law {name}`periodicStationary` is invariant for {name}`periodicChain`. -/
 theorem periodicChain_invariant : periodicChain.Invariant periodicStationary := by
   rw [periodicChain, periodicStationary,
     Matrix.rowStochastic.invariant_toKernel_toMeasure_iff_vecMul]
@@ -183,7 +188,7 @@ example : periodicChain.transitionMatrix *ᵥ ![1, 1, -1, -1] = -![1, 1, -1, -1]
   funext i
   fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four, periodicMatrix] <;> norm_num
 
-/-- Although the chain is periodic, the matrix `1 - P + Π` is invertible. -/
+/-- Although the chain is periodic, the matrix $`1 - P + \Pi` is invertible. -/
 theorem isUnit_one_sub_transitionMatrix_periodicChain_add_stationaryMatrix :
     IsUnit (1 - periodicChain.transitionMatrix + periodicStationary.stationaryMatrix) := by
   rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, Matrix.det_succ_row_zero]

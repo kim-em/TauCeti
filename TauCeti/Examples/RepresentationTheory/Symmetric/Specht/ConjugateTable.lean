@@ -9,21 +9,24 @@ public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 public import TauCeti.RepresentationTheory.Symmetric.Specht.ConjugateTable
 public import TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow
 
+set_option doc.verso true
+
 /-!
-# The sign-transpose identity on the character tables of `S₃` and `S₄`
+# The sign-transpose identity on the character tables of $`S_3` and $`S_4`
 
-Checks of `TauCeti.spechtChar_conjugate` and its consequences in
-`TauCeti.RepresentationTheory.Symmetric.Specht.ConjugateTable` on small symmetric groups.
+Checks of {name}`TauCeti.spechtChar_conjugate` and its consequences in
+{module}`TauCeti.RepresentationTheory.Symmetric.Specht.ConjugateTable` on small symmetric groups.
 
-* On three letters the shape `(2, 1)` is its own conjugate, so its character vanishes on the
+* On three letters the shape $`(2, 1)` is its own conjugate, so its character vanishes on the
   transposition, and the row involution of the complex character table fixes its row. Its value
-  at the identity is the degree `2`.
-* On four letters the conjugate of `(3, 1)` is `(2, 1, 1)`. On the representatives
-  `1, (0 1), (0 1)(2 3), (0 1 2), (0 1 2 3)` of the classes `1⁴, 2·1², 2², 3·1, 4`, the row of
-  `(2, 1, 1)` is the row of `(3, 1)` times the signs `1, -1, 1, 1, -1`.
+  at the identity is the degree $`2`.
+* On four letters the conjugate of $`(3, 1)` is $`(2, 1, 1)`. On the representatives
+  $`1, (0\ 1), (0\ 1)(2\ 3), (0\ 1\ 2), (0\ 1\ 2\ 3)` of the classes
+  $`1^4, 2\cdot1^2, 2^2, 3\cdot1, 4`, the row of $`(2, 1, 1)` is the row of $`(3, 1)` times the
+  signs $`1, -1, 1, 1, -1`.
 
-Both conjugates are read off the conjugate `(2, 1ⁿ)` of the shape `(n + 1, 1)`
-(`TauCeti.Nat.Partition.conjugate_parts_singletonSecondRow`).
+Both conjugates are read off the conjugate $`(2, 1^n)` of the shape $`(n + 1, 1)`
+({name}`TauCeti.Nat.Partition.conjugate_parts_singletonSecondRow`).
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.Examples
 open TauCeti.Nat.Partition (conjugate_parts_singletonSecondRow conjugate_singletonSecondRow_one
   singletonSecondRow)
 
-/-! ### Three letters -/
+/-! ## Three letters -/
 
 /-- The character of `S^((2,1))` vanishes on the transposition `(0 1)`. -/
 example : spechtChar (singletonSecondRow 1) (Equiv.swap 0 1) = 0 :=
@@ -53,7 +56,7 @@ example :
 
 /-! ### Four letters -/
 
-/-- The conjugate of the shape `(3, 1)` of `4` is `(2, 1, 1)`. -/
+/-- The conjugate of the shape $`(3, 1)` of $`4` is $`(2, 1, 1)`. -/
 theorem conjugate_singletonSecondRow_two_parts :
     (singletonSecondRow 2).conjugate.parts = {2, 1, 1} := by
   rw [conjugate_parts_singletonSecondRow]

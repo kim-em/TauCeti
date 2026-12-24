@@ -7,13 +7,15 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Checks for successive completed base change
 
-These checks exercise the comparison from an importing module: its formula on differences
-of tensors, its inverse, zero factors, and preservation of arbitrary plus rings. The discrete
-example uses the first projection `ℤ × ℤ → ℤ`; an intermediate scalar in its kernel dies,
-whereas the other coordinate survives.
+These checks exercise the comparison from an importing module: its formula on differences of
+tensors, its inverse, zero factors, and preservation of arbitrary plus rings. The discrete example
+uses the first projection $`\mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}`; an intermediate scalar in
+its kernel dies, whereas the other coordinate survives.
 -/
 
 public section

@@ -9,15 +9,18 @@ public import TauCeti.NumberTheory.NumberField.Countable
 public import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 
+set_option doc.verso true
+
 /-!
 # Checks for the normalized Haar measure on the finite adeles
 
-Checks of the additive Haar measure `μ_f` on the finite adeles `𝔸_{K,f}` of a number field `K`,
-normalized to give `∏_v 𝒪_v` mass one:
+Checks of the additive Haar measure $`\mu_f` on the finite adeles $`\mathbb{A}_{K,f}` of a number
+field $`K`, normalized to give $`\prod_v \mathcal{O}_v` mass one:
 
-* for a nonzero ideal `𝔞` of `𝓞 K`, the closure of `𝔞` in `∏_v 𝒪_v` has measure
-  `(Ideal.absNorm 𝔞)⁻¹`;
-* `μ_f` is not a finite measure.
+* for a nonzero ideal $`\mathfrak{a}` of $`\mathcal{O} K`, the closure of $`\mathfrak{a}` in
+  $`\prod_v \mathcal{O}_v` has measure $`(\operatorname{absNorm}(\mathfrak{a}))^{-1}` (with
+  {name}`Ideal.absNorm`);
+* $`\mu_f` is not a finite measure.
 -/
 
 public section

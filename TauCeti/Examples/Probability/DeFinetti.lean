@@ -7,13 +7,15 @@ module
 
 import TauCeti.Probability.DeFinetti
 
+set_option doc.verso true
+
 /-!
 # Worked examples: the de Finetti public API
 
 This file demonstrates the public de Finetti API available from the single facade import
-`TauCeti.Probability.DeFinetti`. The initial bare references give a compact index of the principal
-process predicates, implications, representation theorems, uniqueness results, and empirical
-convergence statements.
+{module}`TauCeti.Probability.DeFinetti`. The initial bare references give a compact index of the
+principal process predicates, implications, representation theorems, uniqueness results, and
+empirical convergence statements.
 
 The worked examples then use two complementary descriptions of an exchangeable law. The canonical
 mixing-law example shows that an i.i.d. path law has a Dirac de Finetti measure. The two affine
@@ -23,16 +25,18 @@ illustrate how the representation theorem and its affine equivalence are used in
 calculations.
 
 Further worked examples live with the objects they concern: the conditionally i.i.d. coin-flip
-construction in `Exchangeability/ConditionallyIID/CoinFlips.lean`, the constant-witness
-characterisation of i.i.d. in `ConditionallyIID/Const.lean`, and the stationary but
-non-exchangeable 3-cycle in `Exchangeability/ThreeCycle.lean`.
+construction in
+{module -checked}`TauCeti.Probability.Exchangeability.ConditionallyIID.CoinFlips`, the
+constant-witness characterisation of i.i.d. in the module ConditionallyIID/Const, and the
+stationary but non-exchangeable 3-cycle in the module Exchangeability/ThreeCycle.
 
 The canonical mixing-law example rests on the uniqueness statement
-`eq_deFinettiMeasure_of_pathLaw_eq_bind_infinitePi` together with the barycentre computation
-`Measure.deFinettiBarycenter_dirac`; the affine examples rest on `deFinettiEquiv` and its values on
-Dirac mixing laws and on convex combinations, in both directions. A reader adapting these
-calculations to
-another exchangeable law should start from those results.
+{name (full := TauCeti.Probability.eq_deFinettiMeasure_of_pathLaw_eq_bind_infinitePi)}`eq_deFinettiMeasure_of_pathLaw_eq_bind_infinitePi`
+together with the barycentre computation
+{name (full := MeasureTheory.Measure.deFinettiBarycenter_dirac)}`Measure.deFinettiBarycenter_dirac`;
+the affine examples rest on {name (full := TauCeti.Probability.deFinettiEquiv)}`deFinettiEquiv` and
+its values on Dirac mixing laws and on convex combinations, in both directions. A reader adapting
+these calculations to another exchangeable law should start from those results.
 -/
 
 open MeasureTheory
@@ -84,7 +88,7 @@ example := @ConditionallyIIDWith.tendsto_empiricalMeasure_ae
 example := @deFinetti_tendsto_empiricalMeasure_apply
 example := @deFinetti_empiricalMeasure
 
-/-! ### Using the canonical mixing law -/
+/-! ## Using the canonical mixing law -/
 
 section CanonicalMixture
 

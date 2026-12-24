@@ -7,15 +7,17 @@ module
 
 public import TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition.Identity
 
+set_option doc.verso true
+
 /-!
 # Check: a nontrivial scalar character fails the Frobenius identity for the trivial representation
 
-Let `ρ` be the trivial representation of rank `m` and `s = χ` the representation of a continuous
-character on the line `A`. Then `P_ρ(g) = (X - 1)^m` and `P_ρ(g)(s(g))` is multiplication by
-`(χ(g) - 1)^m`. Over a domain this is nonzero as soon as `χ(g) ≠ 1`, so for a nontrivial
-character the identity `P_ρ(g)(s(g)) = 0` fails somewhere on `G_F`. By the Frobenius identities
-(`TauCeti.ContinuousRep.aeval_charpoly_eq_zero_of_frobeniusSet`) it then cannot hold at all the
-Frobenius lifts above a set of places of Dirichlet density one.
+Let $`\rho` be the trivial representation of rank $`m` and $`s = \chi` the representation of a
+continuous character on the line $`A`. Then $`P_{\rho}(g) = (X - 1)^m` and $`P_{\rho}(g)(s(g))` is
+multiplication by $`(\chi(g) - 1)^m`. Over a domain this is nonzero as soon as $`\chi(g) \ne 1`, so
+for a nontrivial character the identity $`P_{\rho}(g)(s(g)) = 0` fails somewhere on $`G_F`. By the
+Frobenius identities ({name}`TauCeti.ContinuousRep.aeval_charpoly_eq_zero_of_frobeniusSet`) it then
+cannot hold at all the Frobenius lifts above a set of places of Dirichlet density one.
 -/
 
 public section
@@ -32,8 +34,8 @@ variable {Γ A M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CommRing A] [Topolo
   [IsTopologicalRing A] [AddCommGroup M] [Module A M] [TopologicalSpace M] [Module.Free A M]
   [Module.Finite A M]
 
-/-- For `ρ` trivial of rank `m` and `s` the character `χ`, `P_ρ(g)(s(g))` is multiplication by
-`(χ(g) - 1)^m` on the line `A`. -/
+/-- For $`\rho` trivial of rank $`m` and $`s` the character {lean}`χ`, $`P_{\rho}(g)(s(g))` is
+multiplication by $`(\chi(g) - 1)^m` on the line {lean}`A`. -/
 theorem aeval_ofCharacter_charpoly_trivial_apply (χ : Γ →ₜ* Aˣ) (g : Γ) (a : A) :
     aeval (ofCharacter χ g) (trivial Γ A M g).charpoly a = ((χ g : A) - 1) ^ finrank A M * a := by
   have hs : ofCharacter χ g - 1 = ((χ g : A) - 1) • (1 : Module.End A A) := by
@@ -41,7 +43,8 @@ theorem aeval_ofCharacter_charpoly_trivial_apply (χ : Γ →ₜ* Aˣ) (g : Γ) 
     simp
   simp [charpoly_trivial_apply, hs, smul_pow]
 
-/-- Over a domain, `P_ρ(g)(s(g)) ≠ 0` for `ρ` trivial and `s` a character with `χ(g) ≠ 1`. -/
+/-- Over a domain, $`P_{\rho}(g)(s(g)) \ne 0` for $`\rho` trivial and $`s` a character with
+$`\chi(g) \ne 1`. -/
 theorem aeval_ofCharacter_charpoly_trivial_ne_zero [IsDomain A] (χ : Γ →ₜ* Aˣ) {g : Γ}
     (hg : χ g ≠ 1) : aeval (ofCharacter χ g) (trivial Γ A M g).charpoly ≠ 0 := by
   intro h
@@ -57,10 +60,10 @@ variable {F A M : Type*} [Field F] [NumberField F] [CommRing A] [IsDomain A] [To
   [IsTopologicalRing A] [T2Space A] [AddCommGroup M] [Module A M] [Module.Free A M]
   [Module.Finite A M] [TopologicalSpace M] [IsModuleTopology A M]
 
-/-- **A nontrivial scalar character fails the Frobenius identity on a density-one set.** For `ρ`
-trivial and `s = χ` a nontrivial continuous character of `G_F` with values in a Hausdorff
-topological domain, `P_ρ(Φ)(s(Φ)) = 0` fails at some Frobenius lift `Φ` above every set of places
-of Dirichlet density one. -/
+/-- *A nontrivial scalar character fails the Frobenius identity on a density-one set.* For $`\rho`
+trivial and $`s = \chi` a nontrivial continuous character of $`G_F` with values in a Hausdorff
+topological domain, $`P_{\rho}(\Phi)(s(\Phi)) = 0` fails at some Frobenius lift $`\Phi` above every
+set of places of Dirichlet density one. -/
 theorem exists_mem_frobeniusSet_aeval_charpoly_ne_zero
     (χ : Field.absoluteGaloisGroup F →ₜ* Aˣ) (hχ : χ ≠ 1)
     {Pl : Set (HeightOneSpectrum (𝓞 F))} (hPl : NumberField.Set.HasDirichletDensity Pl 1) :

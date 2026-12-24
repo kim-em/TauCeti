@@ -9,22 +9,27 @@ public import Mathlib.RingTheory.LittleWedderburn
 public import TauCeti.Examples.RepresentationTheory.GroupAlgebra.Block.Defect.Symmetric
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Algebra
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.DefectZero.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The defect-zero block of `𝔽₂[S₃]` is `M₂(𝔽₂)`
+# The defect-zero block of $`\mathbb{F}_2[S_3]` is $`M_2(\mathbb{F}_2)`
 
-The Check of the defect-zero criterion on `S₃ = Equiv.Perm (Fin 3)` over `𝔽₂`, which splits `S₃`:
-the block `ρ + ρ²` of `𝔽₂[S₃]` (`ρ` a `3`-cycle), of defect group `1`, has block algebra
-isomorphic to `M₂(𝔽₂)`, of dimension `4`.
+The Check of the defect-zero criterion on {forward_lean}`S₃ = Equiv.Perm (Fin 3)` over
+$`\mathbb{F}_2`, which splits $`S_3`: the block $`\rho + \rho^2` of $`\mathbb{F}_2[S_3]` ($`\rho` a
+$`3`-cycle), of defect group $`1`, has block algebra isomorphic to $`M_2(\mathbb{F}_2)`, of
+dimension $`4`.
 
-The argument: a block of defect group `1` has block algebra `M_n(D)` for a finite-dimensional
-division algebra `D` over `𝔽₂`
-(`TauCeti.IsBlockIdempotent.exists_algEquiv_matrix_divisionRing_of_isDefectGroup_bot`), and `D`
-is finite, hence commutative (`littleWedderburn`). The block algebra of `ρ + ρ²` is not
-commutative, since `ρ` and the transposition `s = (0 1)` act there without commuting, so `n ≥ 2`;
-and it has dimension at most `4`, since `𝔽₂[S₃]` has dimension `6` and the block algebra of the
-other block `1 + ρ + ρ²` contains the independent elements `1 + ρ + ρ²` and `(1 + ρ + ρ²) s`. So
-`n² dim D ≤ 4` forces `n = 2` and `D = 𝔽₂`.
+The argument: a block of defect group $`1` has block algebra $`M_n(D)` for a finite-dimensional
+division algebra $`D` over $`\mathbb{F}_2`
+({name}`TauCeti.IsBlockIdempotent.exists_algEquiv_matrix_divisionRing_of_isDefectGroup_bot`), and
+$`D` is finite, hence commutative ({name}`littleWedderburn`). The block algebra of $`\rho + \rho^2`
+is not commutative, since $`\rho` and the transposition $`s = (0\ 1)` act there without commuting,
+so $`n \ge 2`; and it has dimension at most $`4`, since $`\mathbb{F}_2[S_3]` has dimension $`6` and
+the block algebra of the other block $`1 + \rho + \rho^2` contains the independent elements
+$`1 + \rho + \rho^2` and $`(1 + \rho + \rho^2) s`. So $`n^2 \dim D \le 4` forces $`n = 2` and
+$`D = \mathbb{F}_2`.
 -/
 
 public section
@@ -34,22 +39,23 @@ namespace TauCeti.DefectZeroSymmetricExamples
 open _root_.MonoidAlgebra Module GroupAlgebraBlockExamples Examples.BlockDefectSymmetric
   PrincipalBlockDefectExamples
 
-/-- The blocks `1 + ρ + ρ²` and `ρ + ρ²` of `𝔽₂[S₃]`. -/
+/-- The blocks $`1 + \rho + \rho^2` and $`\rho + \rho^2` of $`\mathbb{F}_2[S_3]`. -/
 noncomputable abbrev blocksS₃ : Fin 2 → Subalgebra.center (ZMod 2) (MonoidAlgebra (ZMod 2) S₃) :=
   ![blockOneS₃, blockTwoS₃]
 
-/-- The blocks `1 + ρ + ρ²` and `ρ + ρ²` of `𝔽₂[S₃]` form a complete orthogonal family. -/
+/-- The blocks $`1 + \rho + \rho^2` and $`\rho + \rho^2` of $`\mathbb{F}_2[S_3]` form a complete
+orthogonal family. -/
 theorem completeOrthogonalIdempotents_blocksS₃ : CompleteOrthogonalIdempotents blocksS₃ :=
   CompleteOrthogonalIdempotents.pair_iff.2
     ⟨isBlockIdempotent_blockOneS₃.isIdempotentElem, eq_sub_of_add_eq' blockOneS₃_add_blockTwoS₃⟩
 
-/-- Each member of `blocksS₃` is a block idempotent. -/
+/-- Each member of {name}`blocksS₃` is a block idempotent. -/
 theorem isBlockIdempotent_blocksS₃ (i : Fin 2) : IsBlockIdempotent (blocksS₃ i) := by
   fin_cases i
   exacts [isBlockIdempotent_blockOneS₃, isBlockIdempotent_blockTwoS₃]
 
-/-- The block algebra of `1 + ρ + ρ²` contains two linearly independent elements, its identity
-`1 + ρ + ρ²` and `(1 + ρ + ρ²) s (1 + ρ + ρ²)`. -/
+/-- The block algebra of $`1 + \rho + \rho^2` contains two linearly independent elements, its
+identity $`1 + \rho + \rho^2` and $`(1 + \rho + \rho^2) s (1 + \rho + \rho^2)`. -/
 theorem two_le_finrank_blockAlgebra_blockOneS₃ :
     2 ≤ finrank (ZMod 2) isBlockIdempotent_blockOneS₃.BlockAlgebra := by
   set hb := isBlockIdempotent_blockOneS₃
@@ -70,8 +76,8 @@ theorem two_le_finrank_blockAlgebra_blockOneS₃ :
       key b (by simpa +decide [Finsupp.single_apply] using hs)⟩
   simpa using hli.fintype_card_le_finrank
 
-/-- The block algebra of `ρ + ρ²` has dimension at most `4`: `𝔽₂[S₃]` has dimension `6`, and
-the block algebra of `1 + ρ + ρ²` has dimension at least `2`. -/
+/-- The block algebra of $`\rho + \rho^2` has dimension at most $`4`: $`\mathbb{F}_2[S_3]` has
+dimension $`6`, and the block algebra of $`1 + \rho + \rho^2` has dimension at least $`2`. -/
 theorem finrank_blockAlgebra_blockTwoS₃_le :
     finrank (ZMod 2) isBlockIdempotent_blockTwoS₃.BlockAlgebra ≤ 4 := by
   have h6 : finrank (ZMod 2) (MonoidAlgebra (ZMod 2) S₃) = 6 := by
@@ -88,8 +94,9 @@ theorem finrank_blockAlgebra_blockTwoS₃_le :
     finrank (ZMod 2) isBlockIdempotent_blockTwoS₃.BlockAlgebra = 6 at h6
   omega
 
-/-- The block algebra of `ρ + ρ²` is not commutative: `ρ` and `s` act there without commuting,
-since `(ρ + ρ²) ρ s` has coefficient `1` at `ρ² s` and `(ρ + ρ²) s ρ` has coefficient `0`. -/
+/-- The block algebra of $`\rho + \rho^2` is not commutative: {name}`ρ` and {name}`s` act there
+without commuting, since $`(\rho + \rho^2) \rho s` has coefficient $`1` at $`\rho^2 s` and
+$`(\rho + \rho^2) s \rho` has coefficient $`0`. -/
 theorem not_commute_blockAlgebra_blockTwoS₃ :
     ¬ ∀ x y : isBlockIdempotent_blockTwoS₃.BlockAlgebra, x * y = y * x := by
   set hb := isBlockIdempotent_blockTwoS₃
@@ -101,8 +108,8 @@ theorem not_commute_blockAlgebra_blockTwoS₃ :
     add_mul, mul_add, of_apply, single_mul_single] at h'
   simp +decide [Finsupp.single_apply] at h'
 
-/-- **Check.** The defect-zero block `ρ + ρ²` of `𝔽₂[S₃]` is a matrix algebra over `𝔽₂`: its block
-algebra is isomorphic to `M₂(𝔽₂)`. -/
+/-- *Check.* The defect-zero block $`\rho + \rho^2` of $`\mathbb{F}_2[S_3]` is a matrix algebra over
+$`\mathbb{F}_2`: its block algebra is isomorphic to $`M_2(\mathbb{F}_2)`. -/
 theorem nonempty_algEquiv_matrix_blockAlgebra_blockTwoS₃ :
     Nonempty (isBlockIdempotent_blockTwoS₃.BlockAlgebra ≃ₐ[ZMod 2]
       Matrix (Fin 2) (Fin 2) (ZMod 2)) := by
@@ -138,8 +145,8 @@ theorem nonempty_algEquiv_matrix_blockAlgebra_blockTwoS₃ :
       (Algebra.botEquiv (ZMod 2) D)
   exact ⟨e.trans eD.mapMatrix⟩
 
-/-- **Check.** The block algebra of the defect-zero block `ρ + ρ²` of `𝔽₂[S₃]` has dimension
-`4`. -/
+/-- *Check.* The block algebra of the defect-zero block $`\rho + \rho^2` of $`\mathbb{F}_2[S_3]` has
+dimension $`4`. -/
 theorem finrank_blockAlgebra_blockTwoS₃ :
     finrank (ZMod 2) isBlockIdempotent_blockTwoS₃.BlockAlgebra = 4 := by
   obtain ⟨e⟩ := nonempty_algEquiv_matrix_blockAlgebra_blockTwoS₃

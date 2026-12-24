@@ -8,24 +8,31 @@ module
 public import TauCeti.ModelTheory.Infinitary.EM.Template
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression example: realizability of templates is not of finite character
 
-Over unary predicates `Pᵢ` (`i : ℕ`), interpret `Pᵢ x` on `ℕ` as `i ≤ x`, so that `x` has height
-`x`, and let `a` be the identity sequence. Every `Pᵢ(x₀)` is eventually true along `a`, while
-`⋀ᵢ Pᵢ(x₀)` is never true. The template declaring every formula true except `⋀ᵢ Pᵢ(x₀)` therefore
-records, on `Δ = {Pᵢ(x₀) | i} ∪ {⋀ᵢ Pᵢ(x₀)}`, what is eventually true along `a`. Each finite part of
-`Δ` is realized by a tail of `a`, but no sequence over a nonempty index order, in any structure,
-realizes the template on all of `Δ`. So `L_{ω₁ω}` has no compactness for templates, and templates
-used for stretching must carry witness conditions instead.
+Over unary predicates $`P_i` ($`i : \mathbb{N}`), interpret $`P_i x` on $`\mathbb{N}` as $`i \le x`,
+so that $`x` has height $`x`, and let $`a` be the identity sequence. Every $`P_i(x_0)` is eventually
+true along $`a`, while $`\bigwedge_i P_i(x_0)` is never true. The template declaring every formula
+true except $`\bigwedge_i P_i(x_0)` therefore records, on
+$`\Delta = \{P_i(x_0) \mid i\} \cup \{\bigwedge_i P_i(x_0)\}`, what is eventually true along $`a`.
+Each finite part of {forward (full := TauCeti.Examples.Height.Δ)}`Δ` is realized by a tail of $`a`,
+but no sequence over a nonempty index order, in any structure, realizes the template on all of
+{forward (full := TauCeti.Examples.Height.Δ)}`Δ`. So $`L_{\omega_1\omega}` has no compactness for
+templates, and templates used for stretching must carry witness conditions instead.
 
 ## References
 
-* C. Freer, `cameronfreer/infinitary-logic` (Apache-2.0) at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`: the same height counterexample is
-  `T_counterexample`, over `HeightCex.Lang`, in
-  `InfinitaryLogic/Conditional/MorleyHanfTransfer.lean`.
+* C. Freer, [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic)
+  (Apache-2.0) at commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/tree/518a366cba97b1ae8c4dc64a297a396939bc3e0b):
+  the same height counterexample is the source's counterexample theorem, over the source's height
+  language, in
+  [InfinitaryLogic/Conditional/MorleyHanfTransfer.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Conditional/MorleyHanfTransfer.lean).
 -/
 
 public section
@@ -34,25 +41,25 @@ namespace TauCeti.Examples.Height
 
 open FirstOrder FirstOrder.Language Filter
 
-/-- The language of the unary predicates `Pᵢ`, `i : ℕ`. Its body is exposed so that its symbol
-types reduce in the definitions below. -/
+/-- The language of the unary predicates $`P_i`, $`i : \mathbb{N}`. Its body is exposed so that its
+symbol types reduce in the definitions below. -/
 @[expose] def heightLang : Language :=
   ⟨fun _ ↦ Empty, fun k ↦ PLift (k = 1) × ℕ⟩
 
-/-- The structure on `ℕ` in which `Pᵢ x` holds when `i ≤ x`. -/
+/-- The structure on $`\mathbb{N}` in which $`P_i x` holds when $`i \le x`. -/
 instance : heightLang.Structure ℕ where
   funMap f := Empty.elim f
   RelMap R xs := R.2 ≤ xs ⟨0, by rw [R.1.down]; exact Nat.one_pos⟩
 
-/-- The relation symbol `Pᵢ`. -/
+/-- The relation symbol $`P_i`. -/
 def Psym (i : ℕ) : heightLang.Relations 1 :=
   (⟨rfl⟩, i)
 
-/-- The formula `Pᵢ(x₀)`. -/
+/-- The formula $`P_i(x_0)`. -/
 def P (i : ℕ) : heightLang.BoundedFormulaω Empty 1 :=
   .rel (Psym i) ![Term.var (Sum.inr 0)]
 
-/-- The formula `⋀ᵢ Pᵢ(x₀)`. -/
+/-- The formula $`\bigwedge_i P_i(x_0)`. -/
 def allP : heightLang.BoundedFormulaω Empty 1 :=
   .iInf P
 
@@ -62,8 +69,10 @@ theorem realize_P {N : Type*} [heightLang.Structure N] (i : ℕ) (xs : Fin 1 →
   rw [P, BoundedFormulaInf.realize_rel]
   exact iff_of_eq (congrArg _ (funext fun j ↦ by simp [Fin.fin_one_eq_zero j]))
 
-/-- `Pᵢ` holds at `x` in `ℕ` exactly when `i ≤ x`. This is the instance's `RelMap` unfolded: the
-relation symbol `Psym i` carries `i`, and the index `⟨0, _⟩` it reads is `(0 : Fin 1)`. -/
+/-- $`P_i` holds at $`x` in $`\mathbb{N}` exactly when $`i \le x`. This is the instance's
+{name (full := FirstOrder.Language.Structure.RelMap)}`RelMap` unfolded: the relation symbol
+{lean}`Psym i` carries {lean}`i`, and the index $`\langle 0, \_ \rangle` it reads is
+{lean}`(0 : Fin 1)`. -/
 @[simp]
 theorem relMap_Psym_nat (i : ℕ) (xs : Fin 1 → ℕ) : Structure.RelMap (Psym i) xs ↔ i ≤ xs 0 :=
   Iff.rfl
@@ -73,11 +82,11 @@ theorem realize_P_nat (i : ℕ) (xs : Fin 1 → ℕ) :
     (P i).Realize (Empty.elim : Empty → ℕ) xs ↔ i ≤ xs 0 := by
   rw [realize_P, relMap_Psym_nat]
 
-/-- The formulas `Pᵢ(x₀)` and `⋀ᵢ Pᵢ(x₀)`. -/
+/-- The formulas $`P_i(x_0)` and $`\bigwedge_i P_i(x_0)`. -/
 def Δ : Set (Σ n, heightLang.BoundedFormulaω Empty n) :=
   insert ⟨1, allP⟩ (Set.range fun i ↦ ⟨1, P i⟩)
 
-/-- The template declaring every formula true except `⋀ᵢ Pᵢ(x₀)`. -/
+/-- The template declaring every formula true except $`\bigwedge_i P_i(x_0)`. -/
 def Φ : heightLang.EMTemplate :=
   ⟨fun n ↦ {φ | (⟨n, φ⟩ : Σ n, heightLang.BoundedFormulaω Empty n) ≠ ⟨1, allP⟩}⟩
 
@@ -87,18 +96,18 @@ theorem P_mem_Φ (i : ℕ) : P i ∈ Φ.formulas 1 := by
 theorem allP_notMem_Φ : allP ∉ Φ.formulas 1 := by
   simp [Φ]
 
-/-- Every `Pᵢ(x₀)` is eventually true along the identity sequence. -/
+/-- Every $`P_i(x_0)` is eventually true along the identity sequence. -/
 theorem eventually_realize_P (i : ℕ) :
     ∀ᶠ k in atTop, (P i).Realize (Empty.elim : Empty → ℕ) ![k] :=
   eventually_atTop.2 ⟨i, fun k hk ↦ by simpa using hk⟩
 
-/-- `⋀ᵢ Pᵢ(x₀)` is never true in `ℕ`. -/
+/-- $`\bigwedge_i P_i(x_0)` is never true in $`\mathbb{N}`. -/
 theorem not_realize_allP (xs : Fin 1 → ℕ) : ¬allP.Realize (Empty.elim : Empty → ℕ) xs := by
   simp only [allP, BoundedFormulaInf.realize_iInf, realize_P_nat, not_forall, not_le]
   exact ⟨xs 0 + 1, Nat.lt_succ_self _⟩
 
-/-- **Finite parts are realized.** Every finite part of `Δ` is realized by a tail of the identity
-sequence of `ℕ`. -/
+/-- *Finite parts are realized.* Every finite part of {name}`Δ` is realized by a tail of the
+identity sequence of $`\mathbb{N}`. -/
 theorem exists_realizesOn_of_finite {Δ₀ : Set (Σ n, heightLang.BoundedFormulaω Empty n)}
     (hΔ₀ : Δ₀.Finite) (hsub : Δ₀ ⊆ Δ) : ∃ N : ℕ, Φ.RealizesOn (fun k : ℕ ↦ k + N) Δ₀ := by
   -- Only finitely many `Pᵢ(x₀)` occur in `Δ₀`; shift past all their indices.
@@ -113,8 +122,8 @@ theorem exists_realizesOn_of_finite {Δ₀ : Set (Σ n, heightLang.BoundedFormul
   · exact iff_of_false (not_realize_allP _) allP_notMem_Φ
   · exact iff_of_true (by simpa using (hN hp).trans (Nat.le_add_left _ _)) (P_mem_Φ i)
 
-/-- **The whole is not realized.** No sequence over a nonempty index order, in any structure,
-realizes the template on `Δ`. -/
+/-- *The whole is not realized.* No sequence over a nonempty index order, in any structure,
+realizes the template on {name}`Δ`. -/
 theorem not_realizesOn {K : Type*} [LinearOrder K] [Nonempty K] {N : Type*}
     [heightLang.Structure N] (b : K → N) : ¬Φ.RealizesOn b Δ := fun h ↦ by
   let t : Fin 1 ↪o K := .ofStrictMono (fun _ ↦ Classical.arbitrary K) (Subsingleton.strictMono _)

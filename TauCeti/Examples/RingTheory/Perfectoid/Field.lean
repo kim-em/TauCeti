@@ -9,14 +9,17 @@ import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.NumberTheory.Padics.FermatLittle
 import TauCeti.RingTheory.Perfectoid.Padic
 
+set_option doc.verso true
+
 /-!
 # Checks for perfectoid fields
 
-`ℂ_p` is a perfectoid field, so its value group is `p`-divisible: `‖p‖ = p⁻¹` is the `p`-th power
-of a norm. `ℚ_p` is not a perfectoid field, although `‖p‖ < 1` and the `p`-th power map on
-`ℤ_p ⧸ p = 𝔽_p` is surjective. By the characterisation, the norms of `ℚ_p` therefore do not
-accumulate at `1`: the condition that a perfectoid field is not discretely valued cannot be dropped.
-In characteristic `p`, the characterisation reduces to perfectness.
+$`\mathbb{C}_p` is a perfectoid field, so its value group is $`p`-divisible: $`\|p\| = p^{-1}` is
+the $`p`-th power of a norm. $`\mathbb{Q}_p` is not a perfectoid field, although $`\|p\| < 1` and
+the $`p`-th power map on $`\mathbb{Z}_p / p = \mathbb{F}_p` is surjective. By the characterisation,
+the norms of $`\mathbb{Q}_p` therefore do not accumulate at $`1`: the condition that a perfectoid
+field is not discretely valued cannot be dropped. In characteristic $`p`, the characterisation
+reduces to perfectness.
 -/
 
 open TauCeti.Huber TauCeti.Perfectoid

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Character
 
+set_option doc.verso true
+
 /-!
 # Examples of smooth characters
 

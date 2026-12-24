@@ -8,21 +8,25 @@ module
 public import TauCeti.ModelTheory.SequentCalculus.Soundness
 public import TauCeti.ModelTheory.SequentCalculus.Structural
 
+set_option doc.verso true
+
 /-!
-# Examples: structural lemmas of the sequent calculus `LK`
+# Examples: structural lemmas of the sequent calculus $`\mathrm{LK}`
 
-These examples exercise inversion and the identity lemma of `LK` from a downstream module through
-public statements only.
+These examples exercise inversion and the identity lemma of $`\mathrm{LK}` from a downstream module
+through public statements only.
 
-* Inverting right implication in a derivation of `⇒ p → p` of height `1` gives a derivation of
-  `p ⇒ p` of height at most `1`.
-* Inverting the right universal rule in a derivation of `⇒ ∀x (x = x)` of height `2` gives, for
-  every term `t`, a derivation of `⇒ t = t` of height at most `2`, without cuts.
-* The left universal rule cannot be inverted with its principal formula removed: `∀x P(x) ⇒ P(x₀)`
-  has a derivation, while `P(x₁) ⇒ P(x₀)` is not valid (carrier `{0, 1}`, `P = {1}`, `x₁ ↦ 1`,
-  every other variable sent to `0`), so by soundness it has none.
-* By the identity lemma, `∀x P(x) ⇒ ∀x P(x)`, whose shared formula is not atomic, has a
-  derivation without cuts.
+* Inverting right implication in a derivation of $`\Rightarrow p \to p` of height $`1` gives a
+  derivation of $`p \Rightarrow p` of height at most $`1`.
+* Inverting the right universal rule in a derivation of $`\Rightarrow \forall x\, (x = x)` of height
+  $`2` gives, for every term $`t`, a derivation of $`\Rightarrow t = t` of height at most $`2`,
+  without cuts.
+* The left universal rule cannot be inverted with its principal formula removed:
+  $`\forall x\, P(x) \Rightarrow P(x_0)` has a derivation, while $`P(x_1) \Rightarrow P(x_0)` is not
+  valid (carrier $`\{0, 1\}`, $`P = \{1\}`, $`x_1 \mapsto 1`, every other variable sent to $`0`), so
+  by soundness it has none.
+* By the identity lemma, $`\forall x\, P(x) \Rightarrow \forall x\, P(x)`, whose shared formula is
+  not atomic, has a derivation without cuts.
 -/
 
 public section
@@ -33,7 +37,7 @@ open FirstOrder FirstOrder.Language BoundedFormula TauCeti.SequentCalculus LKDer
 
 variable {L : Language.{u, v}}
 
-/-! ### Inversion -/
+/-! ## Inversion -/
 
 open Classical in
 -- Inverting `⇒ p → p`, of height `1`, gives `p ⇒ p` of height at most `1`.
@@ -68,8 +72,8 @@ section LeftUniversal
 
 variable (P : L.Relations 1)
 
-/-- The structure on `{0, 1}`, written `ULift Bool` with `0` as `false`, in which every relation
-holds exactly of the tuples of ones and every function is constantly zero. -/
+/-- The structure on $`\{0, 1\}`, written {lean}`ULift Bool` with $`0` as {name}`false`, in which
+every relation holds exactly of the tuples of ones and every function is constantly zero. -/
 local instance allTrueStructure : L.Structure (ULift.{max u v} Bool) where
   funMap _ _ := ⟨false⟩
   RelMap _ xs := ∀ i, xs i = ⟨true⟩

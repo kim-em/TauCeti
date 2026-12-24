@@ -10,13 +10,16 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Haar
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 import TauCeti.RingTheory.DedekindDomain.Countable
 
-/-!
-# The dyadic box in the finite adeles of `ℚ`
+set_option doc.verso true
 
-A check of the additive Haar measure `μ_f` on the finite adeles of `ℚ`, normalized to give
-`∏_p ℤ_p` mass one: the box with factor `2ℤ₂` at the place `2` and `ℤ_p` at every odd prime `p`
-has mass `1/2`. It is the translate of `∏_p ℤ_p` by the finite idele concentrated at `2` with
-component `2`, a uniformizer at `2`, which scales `μ_f` by `|2|_2 = 2⁻¹`.
+/-!
+# The dyadic box in the finite adeles of $`\mathbb{Q}`
+
+A check of the additive Haar measure $`\mu_f` on the finite adeles of $`\mathbb{Q}`, normalized to
+give $`\prod_p \mathbb{Z}_p` mass one: the box with factor $`2\mathbb{Z}_2` at the place $`2` and
+$`\mathbb{Z}_p` at every odd prime $`p` has mass $`1/2`. It is the translate of
+$`\prod_p \mathbb{Z}_p` by the finite idele concentrated at $`2` with component $`2`, a uniformizer
+at $`2`, which scales $`\mu_f` by $`|2|_2 = 2^{-1}`.
 -/
 
 public section

@@ -7,30 +7,34 @@ module
 
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import TauCeti.RepresentationTheory.Continuous.BoundedVectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `G`-bounded vectors: checks
+# $`G`-bounded vectors: checks
 
-Checks for `ContRepresentation.boundedVectors`.
+Checks for {name}`ContRepresentation.boundedVectors`.
 
-* In the trivial representation every orbit is a point, so every vector is `G`-bounded.
-* Let the infinite cyclic group act on `ℚ_p` through the powers of a unit `c`, so that `n` acts by
-  multiplication by `cⁿ`. If `‖c‖ = 1` the action is isometric and every vector is `G`-bounded. For
-  `c = p` no nonzero vector is `G`-bounded: `‖p⁻ᵐ x‖ = pᵐ ‖x‖` is unbounded as `m → ∞`. So the
-  `G`-bounded vectors depend on the action, and can be zero although the space is not.
+* In the trivial representation every orbit is a point, so every vector is $`G`-bounded.
+* Let the infinite cyclic group act on $`\mathbb{Q}_p` through the powers of a unit $`c`, so that
+  $`n` acts by multiplication by $`c^n`. If $`\|c\| = 1` the action is isometric and every vector is
+  $`G`-bounded. For $`c = p` no nonzero vector is $`G`-bounded: $`\|p^{-m} x\| = p^m \|x\|` is
+  unbounded as $`m \to \infty`. So the $`G`-bounded vectors depend on the action, and can be zero
+  although the space is not.
 
 ## Main declarations
 
-* `TauCeti.BoundedVectorsChecks.scaling`: the action of the infinite cyclic group on `ℚ_p` through
-  the powers of a unit.
-* `TauCeti.BoundedVectorsChecks.boundedVectors_scaling_eq_top`: the scaling action by a unit of
-  norm one has every vector `G`-bounded.
-* `TauCeti.BoundedVectorsChecks.boundedVectors_scaling_p_eq_bot`: the scaling action by `p` has no
-  nonzero `G`-bounded vector.
+* {forward}`TauCeti.BoundedVectorsChecks.scaling`: the action of the infinite cyclic group on
+  $`\mathbb{Q}_p` through the powers of a unit.
+* {forward}`TauCeti.BoundedVectorsChecks.boundedVectors_scaling_eq_top`: the scaling action by a
+  unit of norm one has every vector $`G`-bounded.
+* {forward}`TauCeti.BoundedVectorsChecks.boundedVectors_scaling_p_eq_bot`: the scaling action by
+  $`p` has no nonzero $`G`-bounded vector.
 
 ## References
 
-* P. Colmez, G. Dospinescu, W. Nizioł, *Factorisation de la cohomologie étale `p`-adique de la
+* P. Colmez, G. Dospinescu, W. Nizioł, *Factorisation de la cohomologie étale $`p`-adique de la
   tour de Drinfeld*, Forum Math. Pi 11 (2023), §5.1.
 -/
 
@@ -47,7 +51,8 @@ example {G : Type*} [Monoid G] (v : ℕ → ℚ) : v ∈ (trivial ℚ G (ℕ →
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The action of the infinite cyclic group on `ℚ_p` in which `n` multiplies by `cⁿ`. -/
+/-- The action of the infinite cyclic group on $`\mathbb{Q}_p` in which $`n` multiplies by $`c^n`.
+-/
 def scaling (c : ℚ_[p]ˣ) : ContRepresentation ℚ_[p] (Multiplicative ℤ) ℚ_[p] :=
   .ofMonoidHom
     { toFun n := ((c ^ n.toAdd : ℚ_[p]ˣ) : ℚ_[p]) • ContinuousLinearMap.id ℚ_[p] ℚ_[p]
@@ -62,13 +67,13 @@ theorem scaling_apply (c : ℚ_[p]ˣ) (n : Multiplicative ℤ) (x : ℚ_[p]) :
     scaling c n x = ((c ^ n.toAdd : ℚ_[p]ˣ) : ℚ_[p]) * x :=
   (rfl)
 
-/-- Scaling by a unit of norm one is isometric, so every vector is `G`-bounded. -/
+/-- Scaling by a unit of norm one is isometric, so every vector is $`G`-bounded. -/
 theorem boundedVectors_scaling_eq_top {c : ℚ_[p]ˣ} (hc : ‖(c : ℚ_[p])‖ = 1) :
     (scaling c).boundedVectors = ⊤ :=
   boundedVectors_eq_top_of_norm_apply_le fun n x ↦ by
     simp [scaling_apply, hc]
 
-/-- Scaling by `p` has no nonzero `G`-bounded vector. -/
+/-- Scaling by {lean}`p` has no nonzero $`G`-bounded vector. -/
 theorem boundedVectors_scaling_p_eq_bot :
     (scaling
       (Units.mk0 (p : ℚ_[p]) (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero))).boundedVectors =

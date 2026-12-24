@@ -10,19 +10,21 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 import Mathlib.Analysis.Real.Pi.Bounds
 import TauCeti.Probability.Distributions.Gaussian.Moments
 
+set_option doc.verso true
+
 /-!
-# Checks for the `W₁` bound for sums of independent variables
+# Checks for the $`W_1` bound for sums of independent variables
 
-Let `γ = gaussianReal 0 1`. The bound
-`W₁(law of ∑ Xᵢ, γ) ≤ 2 ∑ E Xᵢ² · E|Xᵢ| + ∑ E|Xᵢ|³` of
-`TauCeti.Probability.wassersteinEDist_map_sum_le` is evaluated in two cases.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`. The bound
+$`W_1(\text{law of } \sum X_i, \gamma) \le 2 \sum E X_i^2 \cdot E|X_i| + \sum E|X_i|^3` of
+{name}`TauCeti.Probability.wassersteinEDist_map_sum_le` is evaluated in two cases.
 
-* `n ≥ 1` independent Rademacher signs scaled by `1/√n`: each summand has `E Xᵢ² = 1/n`,
-  `E|Xᵢ| = 1/√n` and `E|Xᵢ|³ = 1/(n √n)`, so the bound is `3/√n`. One sign gives `3`, and nine
-  signs scaled by `1/3` give `1`.
-* A single standard normal variable: the distance is `0`, but the bound is
-  `2 E|Z| + E|Z|³ = 4 √(2/π) > 3`, since `E|Z| = √(2/π)` and `E|Z|³ = 2 √(2/π)`. The bound does
-  not vanish at the normal law.
+* $`n \ge 1` independent Rademacher signs scaled by $`1/\sqrt{n}`: each summand has
+  $`E X_i^2 = 1/n`, $`E|X_i| = 1/\sqrt{n}` and $`E|X_i|^3 = 1/(n \sqrt{n})`, so the bound is
+  $`3/\sqrt{n}`. One sign gives $`3`, and nine signs scaled by $`1/3` give $`1`.
+* A single standard normal variable: the distance is $`0`, but the bound is
+  $`2 E|Z| + E|Z|^3 = 4 \sqrt{2/\pi} > 3`, since $`E|Z| = \sqrt{2/\pi}` and
+  $`E|Z|^3 = 2 \sqrt{2/\pi}`. The bound does not vanish at the normal law.
 -/
 
 open MeasureTheory ProbabilityTheory Real TauCeti.Probability
@@ -35,7 +37,7 @@ namespace TauCeti.Examples.SteinIndependentSum
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
   [Fintype ι]
 
-/-- **Independent Rademacher signs.** For `n ≥ 1` independent signs `εᵢ`, the law of
+/-- *Independent Rademacher signs.* For `n ≥ 1` independent signs `εᵢ`, the law of
 `∑ εᵢ / √n` is within `3 / √n` of the standard normal law in `W₁`. -/
 example [Nonempty ι] {ε : ι → Ω → ℝ} (hindep : iIndepFun ε P)
     (hε : ∀ i, HasLaw (ε i) rademacherMeasure P) :
@@ -72,7 +74,7 @@ example [Nonempty ι] {ε : ι → Ω → ℝ} (hindep : iIndepFun ε P)
   field_simp
   ring
 
-/-- **The bound at the normal law.** For a single variable `Z` with law `γ`, the right side of
+/-- *The bound at the normal law.* For a single variable `Z` with law `γ`, the right side of
 the bound is `4 √(2/π)`, which exceeds `3`, although `Z` has law `γ` and the distance is `0`. -/
 example {Z : Ω → ℝ} (hZ : HasLaw Z (gaussianReal 0 1) P) :
     2 * ∑ _i : Fin 1, (∫ ω, Z ω ^ 2 ∂P) * (∫ ω, |Z ω| ∂P) + ∑ _i : Fin 1, ∫ ω, |Z ω| ^ 3 ∂P =

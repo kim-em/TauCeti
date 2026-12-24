@@ -7,14 +7,16 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.PrimeModel
 
+set_option doc.verso true
+
 /-!
 # Examples of the finite centered prime model
 
-* For `P = {2, 3}` and unit weights, the model fourth moment is `203 / 432`: the multiplicity
-  vectors `(4, 0)`, `(2, 2)` and `(0, 4)` contribute `1 / 16`, `6 · (1 / 4) (2 / 9) = 1 / 3` and
-  `2 / 27`, while `(3, 1)` and `(1, 3)` contribute `0` since `ν_p(1) = 0`. The paired vector
-  `(2, 2)` alone gives only `1 / 3`.
-* For empty `P` every positive-order model moment vanishes.
+* For $`P = \{2, 3\}` and unit weights, the model fourth moment is $`203 / 432`: the multiplicity
+  vectors $`(4, 0)`, $`(2, 2)` and $`(0, 4)` contribute $`1 / 16`,
+  $`6 \cdot (1 / 4) (2 / 9) = 1 / 3` and $`2 / 27`, while $`(3, 1)` and $`(1, 3)` contribute $`0`
+  since $`\nu_p(1) = 0`. The paired vector $`(2, 2)` alone gives only $`1 / 3`.
+* For empty $`P` every positive-order model moment vanishes.
 -/
 
 open Finset TauCeti.Probability

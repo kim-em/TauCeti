@@ -12,6 +12,8 @@ import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 import TauCeti.MeasureTheory.Integral.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 
+set_option doc.verso true
+
 /-!
 # Beta-gas normalizability tests
 

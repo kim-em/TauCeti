@@ -11,18 +11,22 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Const
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant kernel is the projection onto the constants
 
-For a probability measure `μ`, the constant function `1` is a unit vector of `L²(μ)`, and the
-kernel `(x, y) ↦ 1 · conj 1` is the constant `1` of `L²(μ ⊗ μ)`. Its integral operator is the
-orthogonal projection onto the constants (`TauCeti.Examples.integralOperatorL2_const_one`), with
-Hilbert–Schmidt norm `‖T_1‖₂ = 1 = ‖1‖_{L²(μ ⊗ μ)}`
-(`TauCeti.Examples.schattenGauge_two_integralOperatorL2_const_one`).
-On `[0, 1]` with Lebesgue measure this gives
-`TauCeti.Examples.integralOperatorL2_const_one_volume_restrict_Icc_zero_one` and
-`TauCeti.Examples.schattenGauge_two_integralOperatorL2_const_one_volume_restrict_Icc_zero_one`.
+For a probability measure $`\mu`, the constant function $`1` is a unit vector of $`L^2(\mu)`, and
+the kernel $`(x, y) \mapsto 1 \cdot \overline{1}` is the constant $`1` of $`L^2(\mu \otimes \mu)`.
+Its integral operator is the orthogonal projection onto the constants
+({forward}`TauCeti.Examples.integralOperatorL2_const_one`), with Hilbert–Schmidt norm
+$`\|T_1\|_2 = 1 = \|1\|_{L^2(\mu \otimes \mu)}`
+({forward}`TauCeti.Examples.schattenGauge_two_integralOperatorL2_const_one`). On $`[0, 1]` with
+Lebesgue measure this gives
+{forward}`TauCeti.Examples.integralOperatorL2_const_one_volume_restrict_Icc_zero_one` and
+{forward}`TauCeti.Examples.schattenGauge_two_integralOperatorL2_const_one_volume_restrict_Icc_zero_one`.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace TauCeti.Examples
 
 variable {α 𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace α] (μ : Measure α) [IsProbabilityMeasure μ]
 
-/-- **The constant kernel is the projection onto the constants.** -/
+/-- *The constant kernel is the projection onto the constants.* -/
 theorem integralOperatorL2_const_one :
     integralOperatorL2 μ μ (Lp.const 2 (μ.prod μ) (1 : 𝕜)) =
       (LinearMap.range (Lp.constₗ 2 μ 𝕜 : 𝕜 →ₗ[𝕜] Lp 𝕜 2 μ)).starProjection := by
@@ -47,14 +51,15 @@ theorem integralOperatorL2_const_one :
   rw [← hK, integralOperatorL2_prodMul_star, Measure.starProjection_range_constₗ]
   simp [InnerProductSpace.rankOne_apply, average_eq_integral, ← Lp.const_smul]
 
-/-- **Hilbert–Schmidt norm of the constant kernel.** `‖T_1‖₂ = 1 = ‖1‖_{L²(μ ⊗ μ)}`. -/
+/-- *Hilbert–Schmidt norm of the constant kernel.* $`\|T_1\|_2 = 1 = \|1\|_{L^2(\mu \otimes \mu)}`.
+-/
 theorem schattenGauge_two_integralOperatorL2_const_one :
     schattenGauge 2 (integralOperatorL2 μ μ (Lp.const 2 (μ.prod μ) (1 : 𝕜))) = 1 := by
   rw [schattenGauge_two_integralOperatorL2, ← ofReal_norm,
     Lp.norm_const_of_isProbabilityMeasure two_ne_zero, norm_one, ENNReal.ofReal_one]
 
-/-- **The constant kernel on `[0, 1]`.** For Lebesgue measure on `[0, 1]`, the integral operator
-of the constant kernel `1` is the projection onto the constants. -/
+/-- *The constant kernel on $`[0, 1]`.* For Lebesgue measure on $`[0, 1]`, the integral operator
+of the constant kernel $`1` is the projection onto the constants. -/
 theorem integralOperatorL2_const_one_volume_restrict_Icc_zero_one :
     integralOperatorL2 _ _
         (Lp.const 2 ((volume.restrict (Icc (0 : ℝ) 1)).prod (volume.restrict (Icc (0 : ℝ) 1)))
@@ -63,8 +68,8 @@ theorem integralOperatorL2_const_one_volume_restrict_Icc_zero_one :
         (Lp.constₗ 2 (volume.restrict (Icc (0 : ℝ) 1)) 𝕜 : 𝕜 →ₗ[𝕜] Lp 𝕜 2 _)).starProjection :=
   integralOperatorL2_const_one _
 
-/-- **Hilbert–Schmidt norm of the constant kernel on `[0, 1]`.** For Lebesgue measure on
-`[0, 1]`, the integral operator of the constant kernel `1` has Hilbert–Schmidt norm `1`. -/
+/-- *Hilbert–Schmidt norm of the constant kernel on $`[0, 1]`.* For Lebesgue measure on
+$`[0, 1]`, the integral operator of the constant kernel $`1` has Hilbert–Schmidt norm $`1`. -/
 theorem schattenGauge_two_integralOperatorL2_const_one_volume_restrict_Icc_zero_one :
     schattenGauge 2 (integralOperatorL2 _ _
         (Lp.const 2 ((volume.restrict (Icc (0 : ℝ) 1)).prod (volume.restrict (Icc (0 : ℝ) 1)))

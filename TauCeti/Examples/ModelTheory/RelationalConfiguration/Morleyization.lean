@@ -7,16 +7,18 @@ module
 
 import TauCeti.ModelTheory.RelationalConfiguration.Morleyization
 
+set_option doc.verso true
+
 /-!
 # Regression examples: expansion codes and their reducts
 
-For a relational language `L` on the carrier `ℕ`:
+For a relational language $`L` on the carrier $`\mathbb{N}`:
 
 * for the empty family the expansion code and the reduct are mutually inverse, in both orders:
   with no new symbols, every expanded code is the expansion of its reduct;
-* for the family `{⊤}` of one unary formula, the new bit of every canonical expansion is true at
-  every vertex;
-* flipping that bit at vertex `0` gives an expanded code that differs from the canonical expansion
+* for the family $`\{\top\}` of one unary formula, the new bit of every canonical expansion is true
+  at every vertex;
+* flipping that bit at vertex $`0` gives an expanded code that differs from the canonical expansion
   but has the same reduct, so the reduct is inverse to the expansion code only on canonical
   expansions.
 -/

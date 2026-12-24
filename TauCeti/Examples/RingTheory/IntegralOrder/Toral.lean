@@ -11,22 +11,25 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.RingTheory.IntegralOrder.Toral
 import TauCeti.Algebra.Algebra.Subalgebra.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: toral orders of the split quadratic algebra
 
-Let `R` be a domain with fraction field `K`, and embed the split quadratic algebra `K × K`,
-written `Fin 2 → K`, diagonally into `M₂(K)`. With `O = M₂(R)` and `g = 1` the toral order is
-`R × R` (`TauCeti.ToralOrderExample.mem_toralOrder_one_iff`). Translating by the unipotent unit
-`g = [[1, π⁻¹], [0, 1]]` for a nonzero `π ∈ R` gives instead
-`g⁻¹ diag(a, b) g = [[a, (a - b) / π], [0, b]]`, so the toral order is the congruence order
-`{(a, b) ∈ R × R | a ≡ b mod π}`
-(`TauCeti.ToralOrderExample.mem_toralOrder_unipotent_iff`). Thus the toral order depends on the
-translate.
+Let $`R` be a domain with fraction field $`K`, and embed the split quadratic algebra $`K \times K`,
+written {forward_lean}`Fin 2 → K`, diagonally into $`M_2(K)`. With $`O = M_2(R)` and $`g = 1` the
+toral order is $`R \times R` ({forward}`TauCeti.ToralOrderExample.mem_toralOrder_one_iff`).
+Translating by the unipotent unit $`g = [[1, \pi^{-1}], [0, 1]]` for a nonzero $`\pi \in R` gives
+instead $`g^{-1} \operatorname{diag}(a, b) g = [[a, (a - b) / \pi], [0, b]]`, so the toral order is
+the congruence order $`\{(a, b) \in R \times R \mid a \equiv b \bmod \pi\}`
+({forward}`TauCeti.ToralOrderExample.mem_toralOrder_unipotent_iff`). Thus the toral order depends on
+the translate.
 
 ## References
 
-* I. Khayutin, *Joint equidistribution of CM points*, Ann. of Math. 189 (2019), §2.4.4.
+* I. Khayutin, _Joint equidistribution of CM points_, Ann. of Math. 189 (2019), §2.4.4.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti.ToralOrderExample
 
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K]
 
-/-- With `g = 1`, the toral order of the diagonal embedding of `K × K` into `M₂(K)` and the order
-`M₂(R)` is `R × R`. -/
+/-- With $`g = 1`, the toral order of the diagonal embedding of $`K \times K` into $`M_2(K)` and the
+order $`M_2(R)` is $`R \times R`. -/
 theorem mem_toralOrder_one_iff {x : Fin 2 → K} :
     x ∈ (⊥ : Subalgebra R K).matrix.toralOrder (diagonalAlgHom R) 1 ↔
       ∀ i, x i ∈ Set.range (algebraMap R K) := by
@@ -48,9 +51,9 @@ theorem mem_toralOrder_one_iff {x : Fin 2 → K} :
 
 variable [IsFractionRing R K]
 
-/-- **A congruence toral order.** Translating the diagonal embedding of `K × K` into `M₂(K)`
-by `[[1, π⁻¹], [0, 1]]`, for a nonzero `π ∈ R`, turns the toral order of `M₂(R)` into the
-congruence order `{(a, b) ∈ R × R | a ≡ b mod π}`. -/
+/-- *A congruence toral order.* Translating the diagonal embedding of $`K \times K` into $`M_2(K)`
+by $`[[1, \pi^{-1}], [0, 1]]`, for a nonzero $`\pi \in R`, turns the toral order of $`M_2(R)` into
+the congruence order $`\{(a, b) \in R \times R \mid a \equiv b \bmod \pi\}`. -/
 theorem mem_toralOrder_unipotent_iff {π : R} (hπ : π ≠ 0) {x : Fin 2 → K} :
     x ∈ (⊥ : Subalgebra R K).matrix.toralOrder (diagonalAlgHom R)
         (GeneralLinearGroup.upperRightHom (algebraMap R K π)⁻¹) ↔

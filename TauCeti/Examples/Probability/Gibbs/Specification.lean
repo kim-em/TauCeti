@@ -7,21 +7,28 @@ module
 
 public import TauCeti.Probability.Gibbs.Specification
 import TauCeti.MeasureTheory.Constructions.Cylinder.Events
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for specifications and Gibbs measures
 
-Configurations `ℤ → Bool`, with `ℤ` acting on itself by translation (written multiplicatively,
-`Multiplicative ℤ`).
+Configurations {lean}`ℤ → Bool`, with $`\mathbb{Z}` acting on itself by translation (written
+multiplicatively, {lean}`Multiplicative ℤ`).
 
-* On the closed shift-invariant subshift `X₀` of the two constant configurations, any coordinate
-  outside a finite set `Λ` determines the configuration, so the exterior σ-algebra of `Λ` is the
-  full trace σ-algebra. The identity kernels `γ_Λ(· | ω) = δ_ω` are then a specification, and every
-  measure on `X₀` is Gibbs for it.
-* On the full shift, the event `{ω(0) = 1}` is not measurable for the exterior σ-algebra of `{0}`,
-  since two configurations differing only at `0` have the same exterior. (The site `0` of `ℤ` is
-  `1 = ofAdd 0` in `Multiplicative ℤ`.) Informally, this is why the identity kernels are not a
-  specification there: `ω ↦ δ_ω({ω(0) = 1})` is not measurable for that exterior σ-algebra.
+* On the closed shift-invariant subshift
+  {forward (full := TauCeti.Examples.GibbsSpecification.X₀)}`X₀` of the two constant configurations,
+  any coordinate outside a finite set $`\Lambda` determines the configuration, so the exterior
+  σ-algebra of $`\Lambda` is the full trace σ-algebra. The identity kernels
+  $`\gamma_{\Lambda}(\cdot | \omega) = \delta_{\omega}` are then a specification, and every measure
+  on {forward (full := TauCeti.Examples.GibbsSpecification.X₀)}`X₀` is Gibbs for it.
+* On the full shift, the event $`\{\omega(0) = 1\}` is not measurable for the exterior σ-algebra of
+  $`\{0\}`, since two configurations differing only at $`0` have the same exterior. (The site $`0`
+  of $`\mathbb{Z}` is $`1 = \operatorname{ofAdd}(0)` in {lean}`Multiplicative ℤ`.) Informally, this
+  is why the identity kernels are not a specification there:
+  $`\omega \mapsto \delta_{\omega}(\{\omega(0) = 1\})` is not measurable for that exterior
+  σ-algebra.
 -/
 
 open MeasureTheory ProbabilityTheory Set
@@ -30,7 +37,7 @@ public noncomputable section
 
 namespace TauCeti.Examples.GibbsSpecification
 
-/-- The subshift of the two constant configurations `ℤ → Bool`. -/
+/-- The subshift of the two constant configurations {lean}`ℤ → Bool`. -/
 def X₀ : Subshift (Multiplicative ℤ) (Multiplicative ℤ) Bool where
   carrier := {ω | ∀ i j, ω i = ω j}
   isClosed := by
@@ -39,16 +46,16 @@ def X₀ : Subshift (Multiplicative ℤ) (Multiplicative ℤ) Bool where
       isClosed_eq (continuous_apply i) (continuous_apply j)
   smul_mem' _ _ hω _ _ := hω _ _
 
-/-- A configuration lies in `X₀` exactly when it is constant. -/
+/-- A configuration lies in {name}`X₀` exactly when it is constant. -/
 @[simp]
 theorem mem_X₀_iff (ω : Multiplicative ℤ → Bool) : ω ∈ X₀ ↔ ∀ i j, ω i = ω j :=
   Iff.rfl
 
-/-- A configuration of `X₀` is constant. -/
+/-- A configuration of {name}`X₀` is constant. -/
 theorem X₀_val_apply_eq (ω : X₀) (i j : Multiplicative ℤ) : ω.val i = ω.val j :=
   ω.property i j
 
-/-- On `X₀`, the exterior σ-algebra of every finite set is the full trace σ-algebra: a single
+/-- On {name}`X₀`, the exterior σ-algebra of every finite set is the full trace σ-algebra: a single
 coordinate outside the set determines the configuration. -/
 theorem exterior_X₀ (Λ : Finset (Multiplicative ℤ)) :
     X₀.exterior (Λ : Set (Multiplicative ℤ)) = Subtype.instMeasurableSpace := by
@@ -63,14 +70,15 @@ theorem exterior_X₀ (Λ : Finset (Multiplicative ℤ)) :
       exact X₀.measurable_apply_exterior (by simpa using hi)
   exact measurable_iff_comap_le.1 hval s hs
 
-/-- The identity map of `X₀` is measurable from every exterior σ-algebra. -/
+/-- The identity map of {name}`X₀` is measurable from every exterior σ-algebra. -/
 private theorem measurable_id_exterior (Λ : Finset (Multiplicative ℤ)) :
     Measurable[X₀.exterior (Λ : Set (Multiplicative ℤ)), Subtype.instMeasurableSpace]
       (id : X₀ → X₀) := by
   rw [exterior_X₀]
   exact measurable_id
 
-/-- **The identity specification on `X₀`**: `γ_Λ(· | ω) = δ_ω`. -/
+/-- *The identity specification on {name}`X₀`*:
+$`\gamma_{\Lambda}(\cdot | \omega) = \delta_{\omega}`. -/
 def idSpec : Specification X₀ where
   kernel Λ := Kernel.deterministic id (measurable_id_exterior Λ)
   isMarkovKernel Λ := Kernel.isMarkovKernel_deterministic _
@@ -89,7 +97,7 @@ theorem idSpec_kernel_apply (Λ : Finset (Multiplicative ℤ)) (ω : X₀) :
     idSpec.kernel Λ ω = Measure.dirac ω :=
   Kernel.deterministic_apply (measurable_id_exterior Λ) ω
 
-/-- Every measure on `X₀` is Gibbs for the identity specification. -/
+/-- Every measure on {name}`X₀` is Gibbs for the identity specification. -/
 theorem isGibbs_idSpec (μ : Measure X₀) : idSpec.IsGibbs μ := by
   refine Specification.isGibbs_iff.2 fun Λ => ?_
   have h : ⇑(idSpec.kernel Λ) = Measure.dirac := funext (idSpec_kernel_apply Λ)

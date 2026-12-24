@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Probability.RandomizedSmoothing.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Checks for the Lipschitz bounds of Gaussian smoothing
 
-On the real line, the indicator of `(-∞, 0]` has smoothing `x ↦ Φ (-x / σ)` at noise scale
-`σ > 0`, so its probit `x ↦ -x / σ` is exactly `σ⁻¹`-Lipschitz, and the smoothing has derivative
-`-(σ √(2π))⁻¹` at the boundary point `0`, attaining the Lipschitz constant of the smoothing. The
-constant `1 / 2` has constant probit `0`.
+On the real line, the indicator of $`(-\infty, 0]` has smoothing $`x \mapsto \Phi (-x / \sigma)` at
+noise scale $`\sigma > 0`, so its probit $`x \mapsto -x / \sigma` is exactly
+$`\sigma^{-1}`-Lipschitz, and the smoothing has derivative $`-(\sigma \sqrt{2\pi})^{-1}` at the
+boundary point $`0`, attaining the Lipschitz constant of the smoothing. The constant $`1 / 2` has
+constant probit $`0`.
 -/
 
 public section
@@ -26,8 +29,8 @@ open TauCeti.Probability TauCeti.Probability.RandomizedSmoothing
 
 namespace TauCeti.Examples.RandomizedSmoothingLipschitz
 
-/-- On the real line, `(-∞, 0]` is the closed half-space with unit normal `1` and threshold `0`,
-so the half-space lemmas apply to its indicator. -/
+/-- On the real line, $`(-\infty, 0]` is the closed half-space with unit normal $`1` and threshold
+$`0`, so the half-space lemmas apply to its indicator. -/
 theorem Iic_zero_eq_setOf_inner_one_le : Iic (0 : ℝ) = {y : ℝ | ⟪y, 1⟫ ≤ 0} :=
   Set.ext fun _ => by simp
 

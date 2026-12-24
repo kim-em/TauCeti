@@ -10,26 +10,37 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 -- `Matrix.GeneralLinearGroup.mem_range_map_iff_det_mem_range`.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
 public import Mathlib.RingTheory.PowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A power-series deformation that is not conjugate to a constant one
 
-Over a commutative ring `K`, a representation `ρ : G →* GL_r(K⟦t⟧)` is *constant* when it takes
-values in the constant matrices `GL_r(K) ⊆ GL_r(K⟦t⟧)`, the image of
-`Matrix.GeneralLinearGroup.map PowerSeries.C`. These examples accompany the constancy criterion
-of A. Landesman and D. Litt, *Canonical representations of surface groups*, Ann. of Math. 199
-(2024), Proposition 3.2.1, pp. 21–23 (arXiv:2205.15352v4), which gives conditions under which a
-constant-determinant deformation of a representation over `ℂ⟦t⟧` is conjugate to a constant one.
+Over a commutative ring $`K`, a representation $`\rho` of $`G` in $`\operatorname{GL}_r(K[\![t]\!])`
+(a monoid homomorphism from $`G` to $`\operatorname{GL}_r(K[\![t]\!])`) is _constant_ when it takes
+values in the constant matrices $`\operatorname{GL}_r(K) \subseteq \operatorname{GL}_r(K[\![t]\!])`,
+the image of {name}`Matrix.GeneralLinearGroup.map` applied to {name}`PowerSeries.C`. These examples
+accompany the constancy criterion of A. Landesman and D. Litt, _Canonical representations of surface
+groups_, Ann. of Math. 199 (2024), Proposition 3.2.1, pp. 21–23 (arXiv:2205.15352v4), which gives
+conditions under which a constant-determinant deformation of a representation over
+$`\mathbb{C}[\![t]\!]` is conjugate to a constant one.
 
-* The representation `ρ_∞ : ℤ →* GL₂(K⟦t⟧)`, `n ↦ [[1, t], [0, 1]] ^ n`
-  (`TauCeti.Examples.PowerSeriesDeformation.ρ`), reduces to the trivial representation modulo `t`
-  (`map_constantCoeff_comp_ρ`) and has determinant `1` (`det_comp_ρ`). For nontrivial `K`, no
-  element of `GL₂(K⟦t⟧)` conjugates it into the constant matrices
-  (`not_exists_conj_mem_range_map_C`): a constant conjugate of `[[1, t], [0, 1]]` reduces to the
-  identity modulo `t`, so it is the identity, while `[[1, t], [0, 1]] ≠ 1`.
-* In rank one, if `det (ρ₁ g)` is a constant unit then `ρ₁ g` is a constant matrix, since a
-  `1 × 1` matrix is its determinant. This is the case `f = PowerSeries.C` of
-  `Matrix.GeneralLinearGroup.mem_range_map_iff_det_mem_range`, spelled out below.
+* The representation $`\rho_\infty` of $`\mathbb{Z}` in $`\operatorname{GL}_2(K[\![t]\!])` (a monoid
+  homomorphism from $`\mathbb{Z}` to $`\operatorname{GL}_2(K[\![t]\!])`),
+  $`n \mapsto [[1, t], [0, 1]]^n` ({forward}`TauCeti.Examples.PowerSeriesDeformation.ρ`), reduces to
+  the trivial representation modulo $`t`
+  ({forward (full := TauCeti.Examples.PowerSeriesDeformation.map_constantCoeff_comp_ρ)}`map_constantCoeff_comp_ρ`)
+  and has determinant $`1`
+  ({forward (full := TauCeti.Examples.PowerSeriesDeformation.det_comp_ρ)}`det_comp_ρ`). For
+  nontrivial $`K`, no element of $`\operatorname{GL}_2(K[\![t]\!])` conjugates it into the constant
+  matrices
+  ({forward (full := TauCeti.Examples.PowerSeriesDeformation.not_exists_conj_mem_range_map_C)}`not_exists_conj_mem_range_map_C`):
+  a constant conjugate of $`[[1, t], [0, 1]]` reduces to the identity modulo $`t`, so it is the
+  identity, while $`[[1, t], [0, 1]] \ne 1`.
+* In rank one, if $`\det(\rho_1(g))` is a constant unit then $`\rho_1 g` is a constant matrix, since
+  a $`1 \times 1` matrix is its determinant. This is the case $`f` equal to {name}`PowerSeries.C` of
+  {name}`Matrix.GeneralLinearGroup.mem_range_map_iff_det_mem_range`, spelled out below.
 -/
 
 public section
@@ -40,7 +51,9 @@ open Matrix GeneralLinearGroup PowerSeries
 
 variable {K : Type*} [CommRing K]
 
-/-- The representation `ρ_∞ : ℤ →* GL₂(K⟦t⟧)`, `n ↦ [[1, t], [0, 1]] ^ n`. -/
+/-- The representation $`\rho_\infty` of $`\mathbb{Z}` in $`\operatorname{GL}_2(K[\![t]\!])` (a
+monoid homomorphism from $`\mathbb{Z}` to $`\operatorname{GL}_2(K[\![t]\!])`),
+$`n \mapsto [[1, t], [0, 1]]^n`. -/
 noncomputable def ρ : Multiplicative ℤ →* GL (Fin 2) K⟦X⟧ :=
   zpowersHom _ (upperRightHom X)
 
@@ -53,19 +66,19 @@ theorem ρ_apply (n : Multiplicative ℤ) :
 theorem ρ_ofAdd_one : ρ (Multiplicative.ofAdd (1 : ℤ)) = upperRightHom (X : K⟦X⟧) := by
   simp [ρ]
 
-/-- `ρ_∞` reduces to the trivial representation modulo `t`. -/
+/-- $`\rho_{\infty}` reduces to the trivial representation modulo $`t`. -/
 theorem map_constantCoeff_comp_ρ :
     (GeneralLinearGroup.map constantCoeff).comp (ρ : Multiplicative ℤ →* GL (Fin 2) K⟦X⟧) = 1 := by
   ext1
   simp [-upperRightHom_apply, map_upperRightHom]
 
-/-- `ρ_∞` has constant determinant `1`. -/
+/-- $`\rho_{\infty}` has constant determinant $`1`. -/
 theorem det_comp_ρ :
     GeneralLinearGroup.det.comp (ρ : Multiplicative ℤ →* GL (Fin 2) K⟦X⟧) = 1 := by
   ext1
   simp [Units.ext_iff]
 
-/-- **`ρ_∞` is not conjugate over `K⟦t⟧` to a constant representation.** -/
+/-- *$`\rho_{\infty}` is not conjugate over $`K[\![t]\!]` to a constant representation.* -/
 theorem not_exists_conj_mem_range_map_C [Nontrivial K] :
     ¬ ∃ P : GL (Fin 2) K⟦X⟧, ∀ n,
       P * ρ n * P⁻¹ ∈ (GeneralLinearGroup.map (C : K →+* K⟦X⟧)).range := by

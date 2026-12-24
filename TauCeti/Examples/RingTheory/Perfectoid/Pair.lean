@@ -8,18 +8,23 @@ module
 import TauCeti.RingTheory.Perfectoid.Padic
 import TauCeti.RingTheory.Perfectoid.Pair
 
+set_option doc.verso true
+
 /-!
 # Checks for Fontaine's map on perfectoid Huber pairs
 
-* Every Huber pair `P` on `ℂ_p` has an integral perfectoid plus ring `P.plus`, so `(p)`-adic
-  completeness is synthesized automatically when forming `WittVector.fontaineTheta P.plus p`, its
-  surjectivity, and its regular distinguished kernel generator.
-* On `(Pair.powerBounded ℂ_p).plus = ℂ_p°`, extracting compatible `p`-power roots `ϖ` of `p` yields
-  the explicit classical formula `ker θ = (p - [ϖ])` for all primes `p` (including `p = 2`), while
-  the nonzero element `ξ ^ 2 ∈ ker θ` is not distinguished and does not generate `ker θ`.
+* Every Huber pair $`P` on $`\mathbb{C}_p` has an integral perfectoid plus ring `P.plus`, so
+  $`(p)`-adic completeness is synthesized automatically when forming
+  `WittVector.fontaineTheta P.plus p`, its surjectivity, and its regular distinguished kernel
+  generator.
+* On `(Pair.powerBounded ℂ_p).plus = ℂ_p°`, extracting compatible $`p`-power roots $`\varpi` of $`p`
+  yields the explicit classical formula $`\ker \theta = (p - [\varpi])` for all primes $`p`
+  (including $`p = 2`), while the nonzero element $`\xi^2 \in \ker \theta` is not distinguished and
+  does not generate $`\ker \theta`.
 * No domain assumption is needed: `Pair.powerBounded (ℂ_p × ℂ_p)` has nontrivial zero divisors, yet
-  `ker θ` still admits a distinguished nonzerodivisor generator.
-* On the zero Tate ring, `P.plus` is integral perfectoid and `frobenius_surjective_plus` holds.
+  $`\ker \theta` still admits a distinguished nonzerodivisor generator.
+* On the zero Tate ring, `P.plus` is integral perfectoid and
+  {name (full := TauCeti.Perfectoid.frobenius_surjective_plus)}`frobenius_surjective_plus` holds.
 -/
 
 open Ideal TauCeti.Huber TauCeti.Perfectoid
@@ -29,7 +34,7 @@ namespace TauCeti.Examples
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-! ### Arbitrary Huber pairs on `ℂ_p` -/
+/-! ## Arbitrary Huber pairs on $`\mathbb{C}_p` -/
 
 -- Every plus ring of `ℂ_p` is integral perfectoid; `(p)`-adic completeness is automatic.
 example (P : Pair ℂ_[p]) : IsIntegralPerfectoid p P.plus := inferInstance
@@ -48,7 +53,7 @@ example (P : Pair ℂ_[p]) :
   exact ⟨surjective_fontaineTheta_of_isPerfectoidTateRing P,
     exists_regular_generator_ker_fontaineTheta P⟩
 
-/-! ### Explicit formula `ker θ = (p - [p♭])` on `ℂ_p°` (for all primes `p`, including `p = 2`) -/
+/-! ### Explicit formula `ker θ = (p - [p♭])` on `ℂ_p°` (for all primes $`p`, including $`p = 2`) -/
 
 -- Extracting compatible `p`-power roots `ϖ` of `p` in `ℂ_p°` gives `ϖ.untilt = p` and
 -- `ker θ = (p - [ϖ])` for every prime `p` (including `p = 2`).
@@ -123,7 +128,7 @@ example :
   refine ⟨ξ ^ 2, nonZeroDivisors.ne_zero (pow_mem hreg 2), hsq_ker, ?_, hnot_span⟩
   rwa [← ker_fontaineTheta_eq_span_iff_isDistinguished (Pair.powerBounded ℂ_[p]) hsq_ker]
 
-/-! ### Non-domain product `ℂ_p × ℂ_p` and the zero Tate ring -/
+/-! ### Non-domain product $`\mathbb{C}_p \times \mathbb{C}_p` and the zero Tate ring -/
 
 -- `ℂ_p × ℂ_p` has zero divisors, yet `ker θ` still has a regular distinguished generator.
 example :

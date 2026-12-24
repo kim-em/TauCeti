@@ -8,20 +8,23 @@ module
 public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.TitsSystem
 
+set_option doc.verso true
+
 /-!
-# The standard Tits system of `GL₂(𝔽₂)`: examples
+# The standard Tits system of $`\operatorname{GL}_2(\mathbb{F}_2)`: examples
 
-The standard Tits system `TauCeti.glTitsSystem` of `GLₙ₊₁(k)` takes for `N` the monomial
-subgroup, the group of rational points of the scheme-theoretic normalizer of the diagonal torus,
-and not the normalizer of the group `T(k)` of diagonal matrices. The two differ in `GL₂(𝔽₂)`:
-there `T(𝔽₂)` is trivial, so its normalizer is the whole group, in which the upper-triangular
-subgroup `B` is not normal, and `B` with that normalizer is not a Tits system.
+The standard Tits system {name}`TauCeti.glTitsSystem` of $`\operatorname{GL}_{n+1}(k)` takes for
+$`N` the monomial subgroup, the group of rational points of the scheme-theoretic normalizer of the
+diagonal torus, and not the normalizer of the group $`T(k)` of diagonal matrices. The two differ in
+$`\operatorname{GL}_2(\mathbb{F}_2)`: there $`T(\mathbb{F}_2)` is trivial, so its normalizer is the
+whole group, in which the upper-triangular subgroup $`B` is not normal, and $`B` with that
+normalizer is not a Tits system.
 
-The examples check, for the standard Tits system of `GL₂(𝔽₂)`:
+The examples check, for the standard Tits system of $`\operatorname{GL}_2(\mathbb{F}_2)`:
 
-* the subgroup `N` consists of the two permutation matrices, and it is not the normalizer of
-  `T(𝔽₂)`;
-* the intersection `B ∩ N` is trivial, and the Weyl group `N / (B ∩ N)` has order `2`.
+* the subgroup $`N` consists of the two permutation matrices, and it is not the normalizer of
+  $`T(\mathbb{F}_2)`;
+* the intersection $`B \cap N` is trivial, and the Weyl group $`N / (B \cap N)` has order $`2`.
 -/
 
 public section

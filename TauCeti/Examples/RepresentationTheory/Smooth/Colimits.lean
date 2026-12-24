@@ -8,17 +8,20 @@ module
 public import TauCeti.NumberTheory.Padics.QuotientTower
 public import TauCeti.RepresentationTheory.Smooth.Colimits
 
+set_option doc.verso true
+
 /-!
 # Examples for colimits of smooth representations
 
-Colimits in `SmoothRep A G` are computed in `Rep A G`: the inclusion carries a colimit, for
-instance a coproduct of any family, to the colimit of the included diagram. A morphism of smooth
-representations that is not surjective has a nonzero cokernel, and the kernel of any morphism maps
-injectively to the source.
+Colimits in $`\operatorname{SmoothRep}(A, G)` are computed in $`\operatorname{Rep}(A, G)`: the
+inclusion carries a colimit, for instance a coproduct of any family, to the colimit of the included
+diagram. A morphism of smooth representations that is not surjective has a nonzero cokernel, and the
+kernel of any morphism maps injectively to the source.
 
-For `G = ℤ_p` (written multiplicatively) the direct sum `⊕_n ℤ[ℤ_p ⧸ p^n ℤ_p]` of the permutation
-representations is smooth, while their product is not (see the smooth-representation examples):
-sums and products of smooth representations differ.
+For $`G = \mathbb{Z}_p` (written multiplicatively) the direct sum
+$`\bigoplus_n \mathbb{Z}[\mathbb{Z}_p / p^n \mathbb{Z}_p]` of the permutation representations is
+smooth, while their product is not (see the smooth-representation examples): sums and products of
+smooth representations differ.
 -/
 
 public section

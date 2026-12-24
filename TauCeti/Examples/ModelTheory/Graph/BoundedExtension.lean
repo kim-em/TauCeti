@@ -8,14 +8,17 @@ module
 import TauCeti.ModelTheory.Graph.BoundedExtension
 import TauCeti.ModelTheory.Infinitary.QuantifierRank
 
+set_option doc.verso true
+
 /-!
 # Regression examples: quantifier rank and agreement under bounded extension
 
-* The atom `Adj(x₀, x₁)` and `⊥` have rank `0`; `∀x ∃y Adj(x, y)` has rank `2`, and so has its
-  image in infinitary logic; an implication of formulas of ranks `1` and `2` has rank `2`.
-* `K₁` and `K₂` both have the extension property up to `0`, and they agree on every sentence of
-  rank at most `1`; but they differ on `∃x ∃y Adj(x, y)`, of rank `2`, so the rank bound `d + 1`
-  is sharp at `d = 0`.
+* The atom $`\operatorname{Adj}(x_0, x_1)` and $`\bot` have rank $`0`;
+  $`\forall x\, \exists y\, \operatorname{Adj}(x, y)` has rank $`2`, and so has its image in
+  infinitary logic; an implication of formulas of ranks $`1` and $`2` has rank $`2`.
+* $`K_1` and $`K_2` both have the extension property up to $`0`, and they agree on every sentence of
+  rank at most $`1`; but they differ on $`\exists x\, \exists y\, \operatorname{Adj}(x, y)`, of rank
+  $`2`, so the rank bound $`d + 1` is sharp at $`d = 0`.
 * A graph with the full extension property satisfies exactly the sentences true in the Rado graph.
 -/
 

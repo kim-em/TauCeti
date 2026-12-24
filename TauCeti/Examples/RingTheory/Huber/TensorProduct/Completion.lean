@@ -8,10 +8,12 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Completion
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Using the completed tensor ring
 
-The integral maps from the discrete integers into the `p`-adic integers extend to the
+The integral maps from the discrete integers into the $`p`-adic integers extend to the
 completed self-tensor even though these outgoing maps are not adic. The computations below
 use only the public interface. Generic checks test the structures visible to an importing
 module, including the zero-factor case.

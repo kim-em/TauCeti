@@ -9,18 +9,22 @@ public import TauCeti.RingTheory.DeltaRing.Free
 public import TauCeti.RingTheory.DeltaRing.Localization
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
+set_option doc.verso true
+
 /-!
-# Checks for free `δ`-rings
+# Checks for free $`\delta`-rings
 
-These examples exercise the free `δ`-ring `FreeDeltaRing p S = ℤ[x_{s,n}]`. Its Frobenius sends
-`x_{s,0}` to `x_{s,0} ^ p + p * x_{s,1}`. At `p = 2`, the `δ`-map `FreeDeltaRing 2 Unit → ℤ`
-with `x_0 ↦ 2` sends `x_1 = δ x_0` to `δ 2 = -1`. Every function on the generators `x_{s,0}`
-extends to exactly one `δ`-map. The free `δ`-ring on the empty type is `ℤ`. The free `δ`-ring on
-one generator is strictly bigger than the free ring `ℤ[x]`, since `x_1 = δ x_0` is not a
-polynomial in `x_0`.
+These examples exercise the free $`\delta`-ring
+$`\operatorname{FreeDeltaRing}(p, S) = \mathbb{Z}[x_{s,n}]`. Its Frobenius sends $`x_{s,0}` to
+$`x_{s,0}^p + p \cdot x_{s,1}`. At $`p = 2`, the $`\delta`-map
+$`\operatorname{FreeDeltaRing}(2, \operatorname{Unit}) \to \mathbb{Z}` with $`x_0 \mapsto 2` sends
+$`x_1 = \delta x_0` to $`\delta 2 = -1`. Every function on the generators $`x_{s,0}` extends to
+exactly one $`\delta`-map. The free $`\delta`-ring on the empty type is $`\mathbb{Z}`. The free
+$`\delta`-ring on one generator is strictly bigger than the free ring $`\mathbb{Z}[x]`, since
+$`x_1 = \delta x_0` is not a polynomial in $`x_0`.
 
-Its generator `d = x_0` is not distinguished, since `δ d = x_1` is not a unit, but it becomes
-distinguished after inverting `δ d` and its Frobenius iterates (Bhatt and Scholze, *Prisms and
+Its generator $`d = x_0` is not distinguished, since $`\delta d = x_1` is not a unit, but it becomes
+distinguished after inverting $`\delta d` and its Frobenius iterates (Bhatt and Scholze, *Prisms and
 prismatic cohomology*, Example 2.21).
 -/
 

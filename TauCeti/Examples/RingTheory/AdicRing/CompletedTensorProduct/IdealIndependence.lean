@@ -7,6 +7,8 @@ module
 
 import TauCeti.RingTheory.AdicRing.CompletedTensorProduct
 
+set_option doc.verso true
+
 /-!
 # Changes of tensor ideals of definition
 

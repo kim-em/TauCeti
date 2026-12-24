@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Skew.CellSet
 
+set_option doc.verso true
+
 /-!
 # Two skew Schur functions computed from their cell sets
 
-Checks of `TauCeti.SymmetricFunction.skewSchur_eq_of_image_sub` and
-`TauCeti.SymmetricFunction.skewSchur_eq_mul_of_image_add` over a commutative ring `R`. A
-straight Schur function `s_λ` is the skew Schur function `s_(λ/∅)`
-(`TauCeti.SymmetricFunction.skewSchur_bot`).
+Checks of {name}`TauCeti.SymmetricFunction.skewSchur_eq_of_image_sub` and
+{name}`TauCeti.SymmetricFunction.skewSchur_eq_mul_of_image_add` over a commutative ring $`R`. A
+straight Schur function $`s_\lambda` is the skew Schur function $`s_{\lambda/\emptyset}`
+({name}`TauCeti.SymmetricFunction.skewSchur_bot`).
 
-* `s_((2,2)/(1)) = s_((2,1))`: the three cells `(0,1)`, `(1,0)`, `(1,1)` of `(2,2)/(1)` are the
-  images of the cells `(1,0)`, `(0,1)`, `(0,0)` of `(2,1)` under the half turn `c ↦ (1,1) - c`.
-* `s_((2,1)/(1)) = s_((1))²`: the two cells `(0,1)` and `(1,0)` of `(2,1)/(1)` are translates
-  of the single cell of `(1)` and share no row and no column.
+* $`s_{(2,2)/(1)} = s_{(2,1)}`: the three cells $`(0,1)`, $`(1,0)`, $`(1,1)` of $`(2,2)/(1)` are the
+  images of the cells $`(1,0)`, $`(0,1)`, $`(0,0)` of $`(2,1)` under the half turn
+  $`c \mapsto (1,1) - c`.
+* $`s_{(2,1)/(1)} = s_{(1)}^2`: the two cells $`(0,1)` and $`(1,0)` of $`(2,1)/(1)` are translates
+  of the single cell of $`(1)` and share no row and no column.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Section 7.10.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Section 7.10.
 -/
 
 public section

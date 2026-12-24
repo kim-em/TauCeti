@@ -13,25 +13,29 @@ import TauCeti.NumberTheory.Chebotarev.Density.PrimesCongruent
 import TauCeti.NumberTheory.NumberField.AbsoluteGaloisGroup.Frobenius.Cyclotomic
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
+set_option doc.verso true
+
 /-!
-# The cyclotomic character mod `N` at Frobenius lifts
+# The cyclotomic character mod $`N` at Frobenius lifts
 
 This file specialises the Chebotarev density of Frobenius images
-(`TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_apply_eq`) to the cyclotomic character mod
-`N`. Let `χ_N : G_ℚ → (ℤ/N)ˣ` be the cyclotomic character mod `N`, the action of `G_ℚ` on the
-`N`-th roots of unity. It is continuous for the Krull topology and surjective, by irreducibility
-of the cyclotomic polynomials over `ℚ`, and `(ℤ/N)ˣ` is commutative, so each of its elements is a
-conjugacy class of size `1`. Hence for a set `Pl` of places of Dirichlet density one and any
-`a ∈ (ℤ/N)ˣ`, the places of `Pl` at which every arithmetic Frobenius lift `σ` at some prime above
-them has `χ_N(σ) = a` have Dirichlet density `1/φ(N)`, and there are infinitely many of them.
+({name}`TauCeti.GaloisRep.hasDirichletDensity_setOf_forall_apply_eq`) to the cyclotomic character
+mod $`N`. Let $`\chi_N : G_{\mathbb{Q}} \to (\mathbb{Z}/N)^x` be the cyclotomic character mod $`N`,
+the action of $`G_{\mathbb{Q}}` on the $`N`-th roots of unity. It is continuous for the Krull
+topology and surjective, by irreducibility of the cyclotomic polynomials over $`\mathbb{Q}`, and
+$`(\mathbb{Z}/N)^x` is commutative, so each of its elements is a conjugacy class of size $`1`. Hence
+for a set $`Pl` of places of Dirichlet density one and any $`a \in (\mathbb{Z}/N)^x`, the places of
+$`Pl` at which every arithmetic Frobenius lift $`\sigma` at some prime above them has
+$`\chi_N(\sigma) = a` have Dirichlet density $`1/\varphi(N)`, and there are infinitely many of them.
 
-At a place whose rational prime `p` does not divide `N`, every arithmetic Frobenius lift has
-`χ_N(σ) = p mod N` (`TauCeti.GaloisRep.localModularCyclotomicCharacter_eq_absNorm_of_under_eq`),
-so the density statement is Dirichlet's theorem
-(`NumberField.Chebotarev.hasDirichletDensity_primesCongruent`): the places of `Pl` with
-`p ≡ a mod N` have density `1/φ(N)`.
-The same identity shows that the Frobenius lifts above finitely many places are not dense in `G_ℚ`:
-for a large prime `ℓ`, the cyclotomic character mod `ℓ` takes too few values on them.
+At a place whose rational prime $`p` does not divide $`N`, every arithmetic Frobenius lift has
+$`\chi_N(\sigma) = p \bmod N`
+({name}`TauCeti.GaloisRep.localModularCyclotomicCharacter_eq_absNorm_of_under_eq`), so the density
+statement is Dirichlet's theorem
+({name}`NumberField.Chebotarev.hasDirichletDensity_primesCongruent`): the places of $`Pl` with
+$`p \equiv a \bmod N` have density $`1/\varphi(N)`. The same identity shows that the Frobenius lifts
+above finitely many places are not dense in $`G_{\mathbb{Q}}`: for a large prime $`\mathcal{l}`, the
+cyclotomic character mod $`\mathcal{l}` takes too few values on them.
 -/
 
 public section
@@ -42,9 +46,10 @@ namespace TauCeti.Examples.CyclotomicFrobeniusDensity
 
 variable (N : ℕ) [NeZero N]
 
-/-- **Dirichlet densities from the cyclotomic character.** For a set `Pl` of places of `ℚ` of
-Dirichlet density one and `a ∈ (ℤ/N)ˣ`, the places of `Pl` at which every arithmetic Frobenius
-lift `σ` at some prime above them has `χ_N(σ) = a` have Dirichlet density `1/φ(N)`. -/
+/-- *Dirichlet densities from the cyclotomic character.* For a set {lean}`Pl` of places of
+$`\mathbb{Q}` of Dirichlet density one and $`a \in (\mathbb{Z}/N)^x`, the places of {lean}`Pl` at
+which every arithmetic Frobenius lift $`\sigma` at some prime above them has $`\chi_N(\sigma) = a`
+have Dirichlet density $`1/\varphi(N)`. -/
 theorem hasDirichletDensity_setOf_localModularCyclotomicCharacter_eq
     {Pl : Set (HeightOneSpectrum (𝓞 ℚ))} (hPl : NumberField.Set.HasDirichletDensity Pl 1)
     (a : (ZMod N)ˣ) :
@@ -63,9 +68,9 @@ theorem hasDirichletDensity_setOf_localModularCyclotomicCharacter_eq
   rwa [Nat.card_coe_set_eq, ConjClasses.ncard_carrier_mk_of_mem_center
     (Submonoid.mem_center_iff.mpr fun _ ↦ mul_comm _ _), hrange, Nat.cast_one] at h
 
-/-- For a set `Pl` of places of `ℚ` of Dirichlet density one and `a ∈ (ℤ/N)ˣ`, infinitely many
-places of `Pl` have a prime above them at which every arithmetic Frobenius lift `σ` has
-`χ_N(σ) = a`. -/
+/-- For a set {lean}`Pl` of places of $`\mathbb{Q}` of Dirichlet density one and
+$`a \in (\mathbb{Z}/N)^x`, infinitely many places of {lean}`Pl` have a prime above them at which
+every arithmetic Frobenius lift $`\sigma` has $`\chi_N(\sigma) = a`. -/
 theorem infinite_setOf_localModularCyclotomicCharacter_eq
     {Pl : Set (HeightOneSpectrum (𝓞 ℚ))} (hPl : NumberField.Set.HasDirichletDensity Pl 1)
     (a : (ZMod N)ˣ) :
@@ -77,8 +82,9 @@ theorem infinite_setOf_localModularCyclotomicCharacter_eq
   exact GaloisRep.infinite_setOf_forall_apply_eq
     (continuous_localModularCyclotomicCharacter ℚ N) hPl g
 
-/-- Away from the primes dividing `N`, a place `v` of `ℚ` has a maximal ideal of `O` above it at
-which every arithmetic Frobenius lift `σ` has `χ_N(σ) = a` exactly when `N(v) ≡ a mod N`. -/
+/-- Away from the primes dividing {lean}`N`, a place {lean}`v` of $`\mathbb{Q}` has a maximal ideal
+of $`O` above it at which every arithmetic Frobenius lift $`\sigma` has $`\chi_N(\sigma) = a`
+exactly when $`N(v) \equiv a \bmod N`. -/
 theorem exists_forall_localModularCyclotomicCharacter_eq_iff {v : HeightOneSpectrum (𝓞 ℚ)}
     (hv : ¬Ideal.absNorm v.asIdeal ∣ N) (a : (ZMod N)ˣ) :
     (∃ Q : Ideal (integralClosure (𝓞 ℚ) (AlgebraicClosure ℚ)), Q.IsMaximal ∧
@@ -101,8 +107,9 @@ theorem exists_forall_localModularCyclotomicCharacter_eq_iff {v : HeightOneSpect
     exact ⟨Q, hQ, hQv, fun σ hσ ↦ Units.ext <|
       (GaloisRep.localModularCyclotomicCharacter_eq_absNorm_of_under_eq N hQv hv hσ).trans ha⟩
 
-/-- **Dirichlet's theorem in density form.** For a set `Pl` of places of `ℚ` of Dirichlet density
-one and `a ∈ (ℤ/N)ˣ`, the places `v ∈ Pl` with `N(v) ≡ a mod N` have Dirichlet density `1/φ(N)`. -/
+/-- *Dirichlet's theorem in density form.* For a set {lean}`Pl` of places of $`\mathbb{Q}` of
+Dirichlet density one and $`a \in (\mathbb{Z}/N)^x`, the places $`v \in Pl` with
+$`N(v) \equiv a \bmod N` have Dirichlet density $`1/\varphi(N)`. -/
 theorem hasDirichletDensity_setOf_absNorm_eq
     {Pl : Set (HeightOneSpectrum (𝓞 ℚ))} (hPl : NumberField.Set.HasDirichletDensity Pl 1)
     (a : (ZMod N)ˣ) :
@@ -115,9 +122,9 @@ theorem hasDirichletDensity_setOf_absNorm_eq
   simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, ← ZMod.natCast_eq_natCast_iff',
     ZMod.natCast_zmod_val, and_comm]
 
-/-- **The Frobenius lifts above finitely many places are not dense.** For a finite set `T` of
-places of `ℚ`, the arithmetic Frobenius lifts at maximal ideals above `T` (`frobeniusSet T`) are not
-dense in `G_ℚ` for the Krull topology. -/
+/-- *The Frobenius lifts above finitely many places are not dense.* For a finite set {lean}`T` of
+places of $`\mathbb{Q}`, the arithmetic Frobenius lifts at maximal ideals above {lean}`T`
+($`\operatorname{frobeniusSet}(T)`) are not dense in $`G_{\mathbb{Q}}` for the Krull topology. -/
 theorem not_dense_frobeniusSet_of_finite {T : Set (HeightOneSpectrum (𝓞 ℚ))} (hT : T.Finite) :
     ¬Dense (GaloisRep.frobeniusSet T) := by
   -- For a prime `ℓ` larger than the rational primes of `T` and than `#T + 1`, the continuous

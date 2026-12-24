@@ -10,11 +10,13 @@ public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.Sextic
 import TauCeti.NumberTheory.Cyclotomic.OddLevel
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Three.Basic
 
+set_option doc.verso true
+
 /-!
 # The sextic symbol at the Eisenstein prime of norm seven
 
-The prime `1 + 3ω` sends `ω` to `2` in the residue field. The values at `2` and `3`
-distinguish the character from its conjugate, and the values of its sixth power at `2` and `7`
+The prime $`1 + 3\omega` sends $`\omega` to $`2` in the residue field. The values at $`2` and $`3`
+distinguish the character from its conjugate, and the values of its sixth power at $`2` and $`7`
 distinguish the trivial character from the constant function one.
 -/
 

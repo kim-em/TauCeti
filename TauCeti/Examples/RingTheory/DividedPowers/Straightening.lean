@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.WordFiltration.Ordered
 public import TauCeti.RingTheory.DividedPowers.Filtration
 
+set_option doc.verso true
+
 /-!
 # Straightening a single divided-power coordinate
 

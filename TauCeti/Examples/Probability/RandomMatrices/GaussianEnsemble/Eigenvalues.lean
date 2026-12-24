@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Probability.RandomMatrices.GaussianEnsemble.Eigenvalues
 
+set_option doc.verso true
+
 /-!
 # Examples: eigenvalue laws of the GOE and GUE in small sizes
 
-Checks for the ordered eigenvalue laws of `TauCeti.Probability.gueMeasure` and
-`TauCeti.Probability.goeMeasure`.
+Checks for the ordered eigenvalue laws of {name}`TauCeti.Probability.gueMeasure` and
+{name}`TauCeti.Probability.goeMeasure`.
 
-* For `n = 1` the single GUE eigenvalue is a standard Gaussian, and the single GOE eigenvalue is
-  a centred Gaussian of variance `2`.
-* Without the factor `n!`, the Hermite ensemble on the strictly decreasing chamber has total mass
-  `1 / n!`; for `n = 2` this is `1 / 2`.
+* For $`n = 1` the single GUE eigenvalue is a standard Gaussian, and the single GOE eigenvalue is
+  a centred Gaussian of variance $`2`.
+* Without the factor $`n!`, the Hermite ensemble on the strictly decreasing chamber has total mass
+  $`1 / n!`; for $`n = 2` this is $`1 / 2`.
 -/
 
 open MeasureTheory ProbabilityTheory Real selfAdjoint TauCeti.Probability

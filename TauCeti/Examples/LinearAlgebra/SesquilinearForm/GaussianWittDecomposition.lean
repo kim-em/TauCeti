@@ -9,18 +9,25 @@ public import Mathlib.Algebra.QuadraticAlgebra.Basic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Witt.Decomposition
 import TauCeti.Algebra.QuadraticAlgebra.Discriminant
 import TauCeti.Algebra.Ring.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hermitian planes over `ℚ(i)`: Witt index and norms
+# Hermitian planes over $`\mathbb{Q}(i)`: Witt index and norms
 
-Over `E = ℚ(i)`, modelled as `QuadraticAlgebra ℚ (-1) 0` with its conjugation, and `F = ℚ`:
+Over $`E = \mathbb{Q}(i)`, modelled as {lean}`QuadraticAlgebra ℚ (-1) 0` with its conjugation, and
+$`F = \mathbb{Q}`:
 
-* the norm of `x = a + bi` is `N(x) = a² + b²` (`QuadraticAlgebra.norm`), so `N(i) = 1` and,
-  the norm being nonnegative (`norm_nonneg`, by `QuadraticAlgebra.norm_nonneg_of_discr_nonpos`),
-  `-1` is not a norm from `ℚ(i)`;
-* the plane `⟨1, 1⟩` (form `star x₀ * y₀ + star x₁ * y₁`) is anisotropic, because
-  `N(x₀) + N(x₁) = 0` forces `x₀ = x₁ = 0`, so its Witt index is `0`;
-* the plane `⟨1, -1⟩` has Witt index `1`, since it is equivalent to the hyperbolic plane.
+* the norm of $`x = a + bi` is $`N(x) = a^2 + b^2` ({name}`QuadraticAlgebra.norm`), so $`N(i) = 1`
+  and, the norm being nonnegative
+  ({forward (full := TauCeti.GaussianWittExamples.norm_nonneg)}`norm_nonneg`, by
+  {name}`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`), $`-1` is not a norm from $`\mathbb{Q}(i)`;
+* the plane $`\langle1, 1\rangle` (form
+  $`\operatorname{star}(x_0) \cdot y_0 + \operatorname{star}(x_1) \cdot y_1`) is anisotropic,
+  because $`N(x_0) + N(x_1) = 0` forces $`x_0 = x_1 = 0`, so its Witt index is $`0`;
+* the plane $`\langle1, -1\rangle` has Witt index $`1`, since it is equivalent to the hyperbolic
+  plane.
 -/
 
 public section
@@ -29,35 +36,35 @@ open TauCeti SignedHermitianSpace
 
 namespace TauCeti.GaussianWittExamples
 
-/-- The Gaussian rationals `ℚ(i)`. -/
+/-- The Gaussian rationals $`\mathbb{Q}(i)`. -/
 abbrev E : Type := QuadraticAlgebra ℚ (-1) 0
 
-/-- `N(i) = 1`. -/
+/-- $`N(i) = 1`. -/
 theorem norm_i : QuadraticAlgebra.norm (⟨0, 1⟩ : E) = 1 := by
   simp [QuadraticAlgebra.norm_def]
 
-/-- Norms from `ℚ(i)` are nonnegative: the discriminant is `-4`, so this is
-`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`. -/
+/-- Norms from $`\mathbb{Q}(i)` are nonnegative: the discriminant is $`-4`, so this is
+{name}`QuadraticAlgebra.norm_nonneg_of_discr_nonpos`. -/
 theorem norm_nonneg (x : E) : 0 ≤ QuadraticAlgebra.norm x :=
   QuadraticAlgebra.norm_nonneg_of_discr_nonpos (by norm_num [QuadraticAlgebra.discr_def]) x
 
-/-- `-1` is not a norm from `ℚ(i)`, as norms are nonnegative. -/
+/-- $`-1` is not a norm from $`\mathbb{Q}(i)`, as norms are nonnegative. -/
 theorem norm_ne_neg_one (x : E) : QuadraticAlgebra.norm x ≠ -1 := fun h ↦ by
   linarith [norm_nonneg x]
 
-/-- The conjugation of `ℚ(i)` is nontrivial. -/
+/-- The conjugation of $`\mathbb{Q}(i)` is nontrivial. -/
 theorem exists_starRingEnd_ne : ∃ z : E, starRingEnd E z ≠ z :=
   ⟨⟨0, 1⟩, fun h ↦ by
     have h' := congrArg QuadraticAlgebra.im h
     simp only [starRingEnd_apply, QuadraticAlgebra.im_star] at h'
     norm_num at h'⟩
 
-/-- The hermitian plane `⟨1, 1⟩` over `ℚ(i)`. -/
+/-- The hermitian plane $`\langle1, 1\rangle` over $`\mathbb{Q}(i)`. -/
 noncomputable abbrev planeOneOne : SignedHermitianSpace E (Fin 2 → E) (starRingEnd E) 1 :=
   diagonal (starRingEnd E) 1 ![1, 1] (fun i ↦ by fin_cases i <;> simp)
     (fun i ↦ by fin_cases i <;> simp)
 
-/-- **`⟨1, 1⟩` is anisotropic over `ℚ(i)`.** -/
+/-- *$`\langle1, 1\rangle` is anisotropic over $`\mathbb{Q}(i)`.* -/
 theorem anisotropic_planeOneOne : planeOneOne.Anisotropic := by
   rw [anisotropic_iff]
   rintro x hiso
@@ -75,12 +82,12 @@ theorem anisotropic_planeOneOne : planeOneOne.Anisotropic := by
       simp [QuadraticAlgebra.norm_eq_zero_iff_eq_zero.1 h₀,
         QuadraticAlgebra.norm_eq_zero_iff_eq_zero.1 h₁]))
 
-/-- **`⟨1, 1⟩` has Witt index `0` over `ℚ(i)`.** -/
+/-- *$`\langle1, 1\rangle` has Witt index $`0` over $`\mathbb{Q}(i)`.* -/
 theorem wittIndex_planeOneOne : planeOneOne.wittIndex = 0 :=
   (wittIndex_eq_zero_iff exists_starRingEnd_ne).2 anisotropic_planeOneOne
 
-/-- **`⟨1, -1⟩` has Witt index `1` over `ℚ(i)`**, being equivalent to the hyperbolic plane by
-`equivalent_hyperbolic_diagonal`. -/
+/-- *$`\langle1, -1\rangle` has Witt index $`1` over $`\mathbb{Q}(i)`*, being equivalent to the
+hyperbolic plane by {name}`equivalent_hyperbolic_diagonal`. -/
 theorem wittIndex_planeOneNegOne :
     (diagonal (starRingEnd E) 1 ![1, -1] (fun i ↦ by fin_cases i <;> simp)
       (fun i ↦ by fin_cases i <;> simp)).wittIndex = 1 := by

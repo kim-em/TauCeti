@@ -7,26 +7,37 @@ module
 
 public import TauCeti.Probability.GraphicalModel.ChainRule
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: conditional independence of fair bits
 
-Worked values of `TauCeti.GraphicalModel.CondIndep` for laws of fair bits. A fair bit takes the
-values `false` and `true` with mass `1/2` each.
+Worked values of {name}`TauCeti.GraphicalModel.CondIndep` for laws of fair bits. A fair bit takes
+the values {name}`false` and {name}`true` with mass $`1/2` each.
 
-* Three independent fair bits (`threeBits`, margins in `margin_threeBits`): at every
-  configuration `p(x_2) p(x_{0,1,2}) = 1/2 · 1/8` and `p(x_{0,2}) p(x_{1,2}) = 1/4 · 1/4`, so
-  `{0} ⊥ {1} | {2}`. The identity without the factor `p(x_S)` compares `1/8` with `1/16` and
-  fails.
-* Two copies of one fair bit (`twoCopies`): at `x = (false, false)`,
-  `p(x_∅) p(x_{0,1}) = 1/2` but `p(x_0) p(x_1) = 1/4`, so `{0} ⊥ {1} | ∅` fails, while
-  `{0} ⊥ {1} | {0}` holds.
-* One fair bit (`oneBit`) is not independent of itself, since `{0} ⊥ {0} | ∅` asks that each
-  value has mass `0` or the total mass `1`.
-* The parity of two independent fair bits (`parity`, with `x 0 = x 1 xor x 2`): `{0} ⊥ {1} | ∅`
-  and `{0} ⊥ {2} | ∅` hold, but `{0} ⊥ {1, 2} | ∅` fails (at `x = (false, false, false)`,
-  `1 · 1/4` against `1/2 · 1/4`). By the chain rule `condIndep_union_iff`, `{0} ⊥ {2} | {1}`
-  fails as well: the conditioning on `{1}` in its second clause cannot be dropped.
+* Three independent fair bits
+  ({forward (full := TauCeti.Examples.GraphicalModel.threeBits)}`threeBits`, margins in
+  {forward (full := TauCeti.Examples.GraphicalModel.margin_threeBits)}`margin_threeBits`): at every
+  configuration $`p(x_2) p(x_{0,1,2}) = 1/2 \cdot 1/8` and $`p(x_{0,2}) p(x_{1,2}) = 1/4 \cdot 1/4`,
+  so $`\{0\} \perp \{1\} \mid \{2\}`. The identity without the factor $`p(x_S)` compares $`1/8` with
+  $`1/16` and fails.
+* Two copies of one fair bit
+  ({forward (full := TauCeti.Examples.GraphicalModel.twoCopies)}`twoCopies`): at
+  {forward_lean}`x = (false, false)`, $`p(x_\emptyset) p(x_{0,1}) = 1/2` but $`p(x_0) p(x_1) = 1/4`,
+  so $`\{0\} \perp \{1\} \mid \emptyset` fails, while $`\{0\} \perp \{1\} \mid \{0\}` holds.
+* One fair bit ({forward (full := TauCeti.Examples.GraphicalModel.oneBit)}`oneBit`) is not
+  independent of itself, since $`\{0\} \perp \{0\} \mid \emptyset` asks that each value has mass
+  $`0` or the total mass $`1`.
+* The parity of two independent fair bits
+  ({forward (full := TauCeti.Examples.GraphicalModel.parity)}`parity`, with
+  $`x(0) = x(1) \operatorname{xor} x(2)`): $`\{0\} \perp \{1\} \mid \emptyset` and
+  $`\{0\} \perp \{2\} \mid \emptyset` hold, but $`\{0\} \perp \{1, 2\} \mid \emptyset` fails (at
+  {forward_lean}`x = (false, false, false)`, $`1 \cdot 1/4` against $`1/2 \cdot 1/4`). By the chain
+  rule {name (full := TauCeti.GraphicalModel.condIndep_union_iff)}`condIndep_union_iff`,
+  $`\{0\} \perp \{2\} \mid \{1\}` fails as well: the conditioning on $`\{1\}` in its second clause
+  cannot be dropped.
 -/
 
 public section
@@ -38,17 +49,19 @@ open scoped NNReal
 
 namespace TauCeti.Examples.GraphicalModel
 
-/-- The law of three independent fair bits: each configuration has mass `1/8`. -/
+/-- The law of three independent fair bits: each configuration has mass $`1/8`. -/
 def threeBits : (Fin 3 → Bool) → ℝ≥0 := fun _ => 1 / 8
 
-/-- The law of two copies of one fair bit: `(false, false)` and `(true, true)` have mass `1/2`. -/
+/-- The law of two copies of one fair bit: {lean}`(false, false)` and {lean}`(true, true)` have mass
+$`1/2`. -/
 def twoCopies : (Fin 2 → Bool) → ℝ≥0 := fun y => if y 0 = y 1 then 1 / 2 else 0
 
 /-- The law of one fair bit. -/
 def oneBit : (Fin 1 → Bool) → ℝ≥0 := fun _ => 1 / 2
 
-/-- The law of the parity of two independent fair bits: `x 1` and `x 2` are independent fair bits
-and `x 0 = x 1 xor x 2`, so each of the four configurations with this property has mass `1/4`. -/
+/-- The law of the parity of two independent fair bits: $`x(1)` and $`x(2)` are independent fair
+bits and $`x(0) = x(1) \operatorname{xor} x(2)`, so each of the four configurations with this
+property has mass $`1/4`. -/
 def parity : (Fin 3 → Bool) → ℝ≥0 := fun y => if y 0 = xor (y 1) (y 2) then 1 / 4 else 0
 
 section Count
@@ -56,16 +69,18 @@ section Count
 variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Fintype (X v)]
   [∀ v, DecidableEq (X v)] {A : Finset V} {x : ∀ v, X v} {c : ℝ≥0} {n : ℕ}
 
-/-- A margin of a law of constant mass, from the number of configurations that agree with `x` on
-`A`. The hypothesis uses the decidability instance of `margin_const`, so that `decide` proves it
-for concrete sets; a count written out by hand elaborates with a different instance. -/
+/-- A margin of a law of constant mass, from the number of configurations that agree with {lean}`x`
+on {lean}`A`. The hypothesis uses the decidability instance of {name}`margin_const`, so that
+{name}`decide` proves it for concrete sets; a count written out by hand elaborates with a different
+instance. -/
 private theorem margin_const_of_card
     (h : #(univ.filter fun y : ∀ v, X v => ∀ v ∈ A, y v = x v) = n) :
     margin (fun _ => c) A x = n * c := by
   rw [margin_const, h]
 
-/-- A margin of a law of mass `c` on the configurations where `P` holds and `0` elsewhere, from
-the number of configurations that satisfy `P` and agree with `x` on `A`. -/
+/-- A margin of a law of mass {lean}`c` on the configurations where {lean}`P` holds and $`0`
+elsewhere, from the number of configurations that satisfy {lean}`P` and agree with {lean}`x` on
+{lean}`A`. -/
 private theorem margin_ite_of_card {P : (∀ v, X v) → Prop} [DecidablePred P]
     (h : #((univ.filter fun y : ∀ v, X v => ∀ v ∈ A, y v = x v).filter P) = n) :
     margin (fun y => if P y then c else 0) A x = n * c := by
@@ -73,7 +88,7 @@ private theorem margin_ite_of_card {P : (∀ v, X v) → Prop} [DecidablePred P]
 
 end Count
 
-/-- The margins of `threeBits` on the sets that appear in `{0} ⊥ {1} | {2}`. -/
+/-- The margins of {name}`threeBits` on the sets that appear in $`\{0\} \perp \{1\} \mid \{2\}`. -/
 theorem margin_threeBits (x : Fin 3 → Bool) :
     margin threeBits {2} x = 1 / 2 ∧ margin threeBits ({0} ∪ {1} ∪ {2}) x = 1 / 8 ∧
       margin threeBits ({0} ∪ {2}) x = 1 / 4 ∧ margin threeBits ({1} ∪ {2}) x = 1 / 4 := by
@@ -138,7 +153,8 @@ example : CondIndep parity {0} {2} ∅ := by
   norm_num
 
 /-- The parity of two independent fair bits is not independent of the pair: at
-`x = (false, false, false)` the identity compares `1 · 1/4` with `1/2 · 1/4`. -/
+{forward_lean}`x = (false, false, false)` the identity compares $`1 \cdot 1/4` with
+$`1/2 \cdot 1/4`. -/
 theorem not_condIndep_parity_zero_one_two : ¬CondIndep parity {0} ({1} ∪ {2}) ∅ := by
   intro h
   have := condIndep_iff.1 h fun _ => false

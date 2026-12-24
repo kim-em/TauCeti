@@ -6,18 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.IsotropicFlag.Antidiagonal.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The long simple root group of `Sp₄` in the antidiagonal model: checks
+# The long simple root group of $`\operatorname{Sp}_4` in the antidiagonal model: checks
 
-Checks for the antidiagonal form `Q = TauCeti.JAntidiag 2 R` and its congruence
-`TauCeti.antidiagCongr` to `JFin 2 R`. In one-based matrix units, with zero-based indices in the
-Lean statements:
+Checks for the antidiagonal form $`Q` =
+{forward_lean (ns := TauCeti.Examples.AntidiagonalSymplectic)}`TauCeti.JAntidiag 2 R` and its
+congruence {name}`TauCeti.antidiagCongr` to $`\operatorname{JFin}(2, R)`. In one-based matrix units,
+with zero-based indices in the Lean statements:
 
-* the long simple root group `x_{2ε₂}(a) = I + a E₂₃` preserves `Q`;
-* `I + a E₁₃` does not, for `a ≠ 0`;
-* conjugated into the `JFin` model, `P (I + a E₂₃) P⁻¹ = I - a E₂₄`: the same root group is the
-  group of matrix units `E₂₄` there.
+* the long simple root group $`x_{2\varepsilon_2}(a) = I + a E_{23}` preserves $`Q`;
+* $`I + a E_{13}` does not, for $`a \ne 0`;
+* conjugated into the {forward_lean (ns := TauCeti.Examples.AntidiagonalSymplectic)}`JFin` model,
+  $`P (I + a E_{23}) P^{-1} = I - a E_{24}`: the same root group is the group of matrix units
+  $`E_{24}` there.
 -/
 
 public section
@@ -28,7 +33,8 @@ namespace TauCeti.Examples.AntidiagonalSymplectic
 
 variable {R : Type*} [CommRing R]
 
-/-- The long simple root group `I + a E₂₃` preserves the antidiagonal form of `Sp₄`. -/
+/-- The long simple root group $`I + a E_{23}` preserves the antidiagonal form of
+$`\operatorname{Sp}_4`. -/
 theorem root_mul_JAntidiag_mul_transpose (a : R) :
     (1 + single (1 : Fin (2 + 2)) 2 a) * JAntidiag 2 R * (1 + single (1 : Fin (2 + 2)) 2 a)ᵀ =
       JAntidiag 2 R := by
@@ -37,7 +43,8 @@ theorem root_mul_JAntidiag_mul_transpose (a : R) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, single_apply]
 
-/-- The matrix `I + a E₁₃` does not preserve the antidiagonal form of `Sp₄` for `a ≠ 0`. -/
+/-- The matrix $`I + a E_{13}` does not preserve the antidiagonal form of $`\operatorname{Sp}_4` for
+$`a \ne 0`. -/
 theorem not_mul_JAntidiag_mul_transpose {a : R} (ha : a ≠ 0) :
     (1 + single (0 : Fin (2 + 2)) 2 a) * JAntidiag 2 R * (1 + single (0 : Fin (2 + 2)) 2 a)ᵀ ≠
       JAntidiag 2 R := by
@@ -48,7 +55,8 @@ theorem not_mul_JAntidiag_mul_transpose {a : R} (ha : a ≠ 0) :
   simpa [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, single_apply] using h₀₁
 
 open GLSymplecticFin.IsotropicFlag in
-/-- In the `JFin` model the root group `I + a E₂₃` of the antidiagonal model becomes `I - a E₂₄`. -/
+/-- In the {name}`JFin` model the root group $`I + a E_{23}` of the antidiagonal model becomes
+$`I - a E_{24}`. -/
 theorem antidiagCongr_mul_root_mul_inv (a : R) :
     (antidiagCongr 2 R : Matrix (Fin (2 + 2)) (Fin (2 + 2)) R) *
         (1 + single (1 : Fin (2 + 2)) 2 a) *

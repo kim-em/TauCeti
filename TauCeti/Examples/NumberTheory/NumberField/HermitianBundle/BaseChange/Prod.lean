@@ -7,12 +7,16 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange.Prod
 
+set_option doc.verso true
+
 /-!
 # Checks for base change of orthogonal sums of hermitian vector bundles
 
-* At a complex embedding `τ` of `L`, `‖(a ⊗ x, a ⊗ y)‖_τ² = |τ a|² (‖x‖_{τ|K}² + ‖y‖_{τ|K}²)` in
-  `E_{𝓞 L} ⊕ F_{𝓞 L}`, the square norm of `a ⊗ (x, y)` in `(E ⊕ F)_{𝓞 L}`.
-* The inverse isometry sends `(a ⊗ x, a ⊗ y)` back to `a ⊗ (x, y)`.
+* At a complex embedding $`\tau` of $`L`,
+  $`\|(a \otimes x, a \otimes y)\|_\tau^2 = |\tau(a)|^2 (\|x\|_{\tau|K}^2 + \|y\|_{\tau|K}^2)` in
+  $`E_{\mathcal{O} L} \oplus F_{\mathcal{O} L}`, the square norm of $`a \otimes (x, y)` in
+  $`(E \oplus F)_{\mathcal{O} L}`.
+* The inverse isometry sends $`(a \otimes x, a \otimes y)` back to $`a \otimes (x, y)`.
 -/
 
 public section

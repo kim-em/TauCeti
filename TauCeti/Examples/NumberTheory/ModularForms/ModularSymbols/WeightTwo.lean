@@ -8,29 +8,36 @@ module
 public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Map
 public import TauCeti.NumberTheory.ModularForms.Petersson.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for weight-two boundary periods at level eleven
 
-In weight two a period of a cusp form on `Γ₁(N)` vanishes on `(D - γ D) ⊗ P` for every
-`γ ∈ Γ₁(N)`, since the coefficient module `Sym⁰` is trivial
-(`TauCeti.ModularSymbols.periodMap_mk_sub_degreeZeroRep_tmul_eq_zero`). The check takes the
-nonzero cusp form `f = η(z)² η(11 z)²` of weight two on `Γ₁(11)`, for which `2 ⟨f, f⟩` is positive.
-So `2 ⟨f, f⟩` is not a scalar multiple of a weight-two boundary period of `f`, and no identity of
-that shape expresses the Petersson norm of `f`.
+In weight two a period of a cusp form on $`\Gamma_1(N)` vanishes on $`(D - \gamma D) \otimes P` for
+every $`\gamma \in \Gamma_1(N)`, since the coefficient module $`\operatorname{Sym}^0` is trivial
+({name}`TauCeti.ModularSymbols.periodMap_mk_sub_degreeZeroRep_tmul_eq_zero`). The check takes the
+nonzero cusp form $`f = \eta(z)^2 \eta(11 z)^2` of weight two on $`\Gamma_1(11)`, for which
+$`2 \langle f, f\rangle` is positive. So $`2 \langle f, f\rangle` is not a scalar multiple of a
+weight-two boundary period of $`f`, and no identity of that shape expresses the Petersson norm of
+$`f`.
 
-Here `⟨f, f⟩` is the Petersson product of level eleven, `CuspForm.peterssonInnerCosets`: the
-integral of `|f(τ)|² (Im τ)²` over `Γ₁(11) \ ℍ`, taken as a sum over the cosets of
-`Γ₁(11)·{±I}` in `SL(2, ℤ)` of integrals over translates of the fundamental domain `𝒟` of
-`SL(2, ℤ)`. It is not divided by the volume of `Γ₁(11) \ ℍ`, which does not change its sign. The
-level-one pairing `CuspForm.peterssonInnerFd` integrates over `𝒟` alone and is not used here.
+Here $`\langle f, f\rangle` is the Petersson product of level eleven,
+{name}`CuspForm.peterssonInnerCosets`: the integral of $`|f(\tau)|^2 (\operatorname{Im} \tau)^2`
+over $`\Gamma_1(11) \backslash \mathbb{H}`, taken as a sum over the cosets of
+$`\Gamma_1(11) \cdot \{\pm I\}` in $`\operatorname{SL}(2, \mathbb{Z})` of integrals over translates
+of the fundamental domain $`\mathcal{D}` of $`\operatorname{SL}(2, \mathbb{Z})`. It is not divided
+by the volume of $`\Gamma_1(11) \backslash \mathbb{H}`, which does not change its sign. The
+level-one pairing {name}`CuspForm.peterssonInnerFd` integrates over $`\mathcal{D}` alone and is not
+used here.
 
 ## Main results
 
-* `exists_etaQuotient_eleven_two_mul_peterssonInnerCosets_ne_mul_boundaryPeriod`: the cusp form
-  `f` of weight two on `Γ₁(11)` whose function is `η(z)² η(11 z)²` has `0 < 2 ⟨f, f⟩`, and
-  `2 ⟨f, f⟩` is not `c` times the period of `f` on `(D - γ D) ⊗ P` for any `c ∈ ℂ` and
-  `γ ∈ Γ₁(11)`.
+* {forward (full := TauCeti.Examples.WeightTwoBoundaryPeriod.exists_etaQuotient_eleven_two_mul_peterssonInnerCosets_ne_mul_boundaryPeriod)}`exists_etaQuotient_eleven_two_mul_peterssonInnerCosets_ne_mul_boundaryPeriod`:
+  the cusp form $`f` of weight two on $`\Gamma_1(11)` whose function is $`\eta(z)^2 \eta(11 z)^2`
+  has $`0 < 2 \langle f, f\rangle`, and $`2 \langle f, f\rangle` is not $`c` times the period of
+  $`f` on $`(D - \gamma D) \otimes P` for any $`c \in \mathbb{C}` and $`\gamma \in \Gamma_1(11)`.
 -/
 
 public section
@@ -49,15 +56,17 @@ example (N : ℕ) [NeZero N] (f : CuspForm ((Gamma1 N).map (mapGL ℝ)) 2) {γ :
       (Coinvariants.mk _ ((D - degreeZeroRep ℤ γ D) ⊗ₜ P)) = 0 :=
   periodMap_mk_sub_degreeZeroRep_tmul_eq_zero _ f hγ D P
 
-/-- **`2 ⟨f, f⟩` is not a multiple of a weight-two boundary period at level eleven.** The eta
-quotient `η(z)² η(11 z)²` is a cusp form `f` of weight two on `Γ₁(11)`
-(`TauCeti.ModularForm.etaQuotientCuspForm`: the exponents sum to `2 · 2` and both congruence sums
-are `2 + 22 = 24`). It does not vanish on the upper half-plane, so `2 ⟨f, f⟩` is a positive real
-number (`CuspForm.peterssonInnerCosets_definite`), while the period of `f` on `(D - γ D) ⊗ P` is
-zero for every `γ ∈ Γ₁(11)` (`TauCeti.ModularSymbols.periodMap_mk_sub_degreeZeroRep_tmul_eq_zero`).
+/-- *$`2 \langle f, f\rangle` is not a multiple of a weight-two boundary period at level eleven.*
+The eta quotient $`\eta(z)^2 \eta(11 z)^2` is a cusp form $`f` of weight two on $`\Gamma_1(11)`
+({name}`TauCeti.ModularForm.etaQuotientCuspForm`: the exponents sum to $`2 \cdot 2` and both
+congruence sums are $`2 + 22 = 24`). It does not vanish on the upper half-plane, so
+$`2 \langle f, f\rangle` is a positive real number ({name}`CuspForm.peterssonInnerCosets_definite`),
+while the period of $`f` on $`(D - \gamma D) \otimes P` is zero for every $`\gamma \in \Gamma_1(11)`
+({name}`TauCeti.ModularSymbols.periodMap_mk_sub_degreeZeroRep_tmul_eq_zero`).
 
-The pairing is the Petersson product of level eleven, `CuspForm.peterssonInnerCosets`, an integral
-over `Γ₁(11) \ ℍ`, not the level-one pairing `CuspForm.peterssonInnerFd` over `𝒟`. -/
+The pairing is the Petersson product of level eleven, {name}`CuspForm.peterssonInnerCosets`, an
+integral over $`\Gamma_1(11) \backslash \mathbb{H}`, not the level-one pairing
+{name}`CuspForm.peterssonInnerFd` over $`\mathcal{D}`. -/
 theorem exists_etaQuotient_eleven_two_mul_peterssonInnerCosets_ne_mul_boundaryPeriod :
     ∃ f : CuspForm ((Gamma1 11).map (mapGL ℝ)) 2,
       ⇑f = (fun τ : UpperHalfPlane ↦ etaQuotient 11 (fun _ ↦ 2) τ) ∧

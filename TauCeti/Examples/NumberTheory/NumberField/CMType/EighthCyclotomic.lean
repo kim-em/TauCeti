@@ -11,28 +11,47 @@ public import TauCeti.NumberTheory.NumberField.CMType.Reflex.Basic
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.FieldTheory.IntermediateField.Map
 import TauCeti.FieldTheory.IntermediateField.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A non-primitive CM type on `ℚ(ζ₈)`
+# A non-primitive CM type on $`\mathbb{Q}(\zeta_8)`
 
-This file checks the primitivity and reflex-field API of `TauCeti.CMType` on the eighth
-cyclotomic field `K = ℚ(ζ)`, `ζ` a primitive eighth root of unity, modelled as
-`CyclotomicField 8 ℚ`.
+This file checks the primitivity and reflex-field API of {name}`TauCeti.CMType` on the eighth
+cyclotomic field $`K = \mathbb{Q}(\zeta)`, {forward (full := TauCeti.EighthCyclotomicCMType.ζ)}`ζ` a
+primitive eighth root of unity, modelled as {lean}`CyclotomicField 8 ℚ`.
 
-The element `s = ζ + ζ³` satisfies `s² = -2` (`s_sq`), so `F = ℚ(s) ⊆ K` is `ℚ(√-2)`, of degree
-two (`finrank_F`), while `[K : ℚ] = 4` (`finrank_K`). Every complex embedding sends `s`
-to `±i√2` (`apply_eq_or_apply_eq_neg`), and the embeddings sending `s` to `i√2` form a CM type
-`Φ` (`TauCeti.EighthCyclotomicCMType.sqrtNegTwoType`). They are the two embeddings
-`ζ ↦ ζ₈` and `ζ ↦ ζ₈³`, for the primitive eighth root of unity `ζ₈ = (1 + i)/√2`
-(`isPrimitiveRoot_ζ₈`, `mem_Φ_iff`). Membership only depends on the value
-at `s`, so `Φ` is induced from the corresponding type on `ℚ(√-2)` (`induced_Φ₀`) and is not
-primitive (`not_isPrimitive_Φ`). An induced type has the reflex field of the type it is induced
-from, so the reflex field of `Φ` is `ℚ(i√2) ⊆ ℂ` (`reflexField_Φ`), of degree two
-(`finrank_reflexField_Φ`), not the degree-four field `K`.
+The element $`s = \zeta + \zeta^3` satisfies $`s^2 = -2`
+({forward (full := TauCeti.EighthCyclotomicCMType.s_sq)}`s_sq`), so $`F = \mathbb{Q}(s) \subseteq K`
+is $`\mathbb{Q}(\sqrt{-}2)`, of degree two
+({forward (full := TauCeti.EighthCyclotomicCMType.finrank_F)}`finrank_F`), while
+$`[K : \mathbb{Q}] = 4` ({forward (full := TauCeti.EighthCyclotomicCMType.finrank_K)}`finrank_K`).
+Every complex embedding sends {forward (full := TauCeti.EighthCyclotomicCMType.s)}`s` to
+$`\pm i\sqrt{2}`
+({forward (full := TauCeti.EighthCyclotomicCMType.apply_eq_or_apply_eq_neg)}`apply_eq_or_apply_eq_neg`),
+and the embeddings sending {forward (full := TauCeti.EighthCyclotomicCMType.s)}`s` to $`i\sqrt{2}`
+form a CM type {forward (full := TauCeti.EighthCyclotomicCMType.Φ)}`Φ`
+({forward}`TauCeti.EighthCyclotomicCMType.sqrtNegTwoType`). They are the two embeddings
+$`\zeta \mapsto \zeta_8` and $`\zeta \mapsto \zeta_8^3`, for the primitive eighth root of unity
+$`\zeta_8 = (1 + i)/\sqrt{2}`
+({forward (full := TauCeti.EighthCyclotomicCMType.isPrimitiveRoot_ζ₈)}`isPrimitiveRoot_ζ₈`,
+{forward (full := TauCeti.EighthCyclotomicCMType.mem_Φ_iff)}`mem_Φ_iff`). Membership only depends on
+the value at {forward (full := TauCeti.EighthCyclotomicCMType.s)}`s`, so
+{forward (full := TauCeti.EighthCyclotomicCMType.Φ)}`Φ` is induced from the corresponding type on
+$`\mathbb{Q}(\sqrt{-}2)` ({forward (full := TauCeti.EighthCyclotomicCMType.induced_Φ₀)}`induced_Φ₀`)
+and is not primitive
+({forward (full := TauCeti.EighthCyclotomicCMType.not_isPrimitive_Φ)}`not_isPrimitive_Φ`). An
+induced type has the reflex field of the type it is induced from, so the reflex field of
+{forward (full := TauCeti.EighthCyclotomicCMType.Φ)}`Φ` is
+$`\mathbb{Q}(i\sqrt{2}) \subseteq \mathbb{C}`
+({forward (full := TauCeti.EighthCyclotomicCMType.reflexField_Φ)}`reflexField_Φ`), of degree two
+({forward (full := TauCeti.EighthCyclotomicCMType.finrank_reflexField_Φ)}`finrank_reflexField_Φ`),
+not the degree-four field {forward (full := TauCeti.EighthCyclotomicCMType.K)}`K`.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, p.11, Proposition 1.9, p.12, and Proposition 1.18,
+* J. S. Milne, _Complex Multiplication_, §1, p.11, Proposition 1.9, p.12, and Proposition 1.18,
   p.14.
 -/
 
@@ -42,28 +61,29 @@ open NumberField Polynomial IntermediateField Complex
 
 namespace TauCeti.EighthCyclotomicCMType
 
-/-! ### Square roots of `-2`
+/-! ### Square roots of $`-2`
 
-The CM type `sqrtNegTwoType` is stated for any field with a square root of `-2` so that the same
-construction gives both the type `Φ` on `ℚ(ζ₈)` and the type `Φ₀` on `ℚ(√-2)` it is induced
-from; it is kept in this example because its only uses are these two types. -/
+The CM type {forward}`sqrtNegTwoType` is stated for any field with a square root of $`-2` so that
+the same construction gives both the type {forward}`Φ` on $`\mathbb{Q}(\zeta_8)` and the type
+{forward}`Φ₀` on $`\mathbb{Q}(\sqrt{-}2)` it is induced from; it is kept in this example because its
+only uses are these two types. -/
 
 section SqrtNegTwo
 
 variable {L : Type*} [Field L]
 
-/-- **A square root of `-2` generates a quadratic extension of `ℚ`.** -/
+/-- *A square root of $`-2` generates a quadratic extension of $`\mathbb{Q}`.* -/
 private theorem finrank_adjoin_eq_two [Algebra ℚ L] {x : L} (hx : x ^ 2 = -2) :
     Module.finrank ℚ ℚ⟮x⟯ = 2 :=
   TauCeti.IntermediateField.finrank_adjoin_simple_eq_two_of_not_isSquare (a := -2)
     (by rw [hx, map_neg, map_ofNat]) fun h => by linarith [h.nonneg]
 
-/-- `Complex.I_mul_ofReal_sqrt_sq` at `x = 2`, with the cast of `2` normalised for
-`linear_combination`. -/
+/-- {name}`Complex.I_mul_ofReal_sqrt_sq` at $`x = 2`, with the cast of $`2` normalised for
+{tactic}`linear_combination`. -/
 private theorem I_mul_sqrt_two_sq : (I * √2) ^ 2 = -2 := by
   rw [I_mul_ofReal_sqrt_sq zero_le_two, ofReal_ofNat]
 
-/-- **Every complex embedding sends a square root of `-2` to `±i√2`.** -/
+/-- *Every complex embedding sends a square root of $`-2` to $`\pm i\sqrt{2}`.* -/
 private theorem apply_eq_or_apply_eq_neg {t : L} (ht : t ^ 2 = -2) (ψ : L →+* ℂ) :
     ψ t = I * √2 ∨ ψ t = -(I * √2) := by
   refine sq_eq_sq_iff_eq_or_eq_neg.1 ?_
@@ -72,7 +92,7 @@ private theorem apply_eq_or_apply_eq_neg {t : L} (ht : t ^ 2 = -2) (ψ : L →+*
 private theorem I_mul_sqrt_two_ne_neg : I * √2 ≠ -(I * √2) :=
   self_ne_neg.2 (mul_ne_zero I_ne_zero (ofReal_sqrt_ne_zero two_pos))
 
-/-- The CM type of the embeddings sending a square root `t` of `-2` to `i√2`. -/
+/-- The CM type of the embeddings sending a square root {forward}`t` of $`-2` to $`i\sqrt{2}`. -/
 noncomputable def sqrtNegTwoType (t : L) (ht : t ^ 2 = -2) : CMType L where
   carrier := {ψ | ψ t = I * √2}
   star_mem_iff' ψ := by
@@ -86,21 +106,21 @@ theorem mem_sqrtNegTwoType {t : L} {ht : t ^ 2 = -2} {ψ : L →+* ℂ} :
 
 end SqrtNegTwo
 
-/-! ### The field `ℚ(ζ₈)` -/
+/-! ### The field $`\mathbb{Q}(\zeta_8)` -/
 
-/-- `ℚ(ζ₈)`, as the eighth cyclotomic field. -/
+/-- $`\mathbb{Q}(\zeta_8)`, as the eighth cyclotomic field. -/
 abbrev K : Type := CyclotomicField 8 ℚ
 
 local instance instIsCyclotomicExtensionK : IsCyclotomicExtension {8} ℚ K :=
   have : NeZero ((8 : ℕ) : ℚ) := ⟨by norm_num⟩
   CyclotomicField.isCyclotomicExtension 8 ℚ
 
-/-- The primitive eighth root of unity `ζ` of `ℚ(ζ₈)`. -/
+/-- The primitive eighth root of unity {name}`ζ` of $`\mathbb{Q}(\zeta_8)`. -/
 noncomputable abbrev ζ : K := IsCyclotomicExtension.zeta 8 ℚ K
 
 theorem isPrimitiveRoot_ζ : IsPrimitiveRoot ζ 8 := IsCyclotomicExtension.zeta_spec 8 ℚ K
 
-/-- `[ℚ(ζ₈) : ℚ] = 4`. -/
+/-- $`[\mathbb{Q}(\zeta_8) : \mathbb{Q}] = 4`. -/
 theorem finrank_K : Module.finrank ℚ K = 4 := by
   rw [IsCyclotomicExtension.finrank K (cyclotomic.irreducible_rat (n := 8) (by norm_num))]
   decide
@@ -108,19 +128,20 @@ theorem finrank_K : Module.finrank ℚ K = 4 := by
 theorem ζ_pow_four : ζ ^ 4 = -1 :=
   (isPrimitiveRoot_ζ.pow_of_dvd (by norm_num) (by norm_num : 4 ∣ 8)).eq_neg_one_of_two_right
 
-/-- The square root `s = ζ + ζ³` of `-2` in `ℚ(ζ₈)`. -/
+/-- The square root $`s = \zeta + \zeta^3` of $`-2` in $`\mathbb{Q}(\zeta_8)`. -/
 noncomputable abbrev s : K := ζ + ζ ^ 3
 
 theorem s_sq : s ^ 2 = -2 := by
   linear_combination (ζ ^ 2 + 2) * ζ_pow_four
 
-/-- The CM type `Φ` of `ℚ(ζ₈)`: the embeddings sending `√-2 = ζ + ζ³` to `i√2`. -/
+/-- The CM type {name}`Φ` of $`\mathbb{Q}(\zeta_8)`: the embeddings sending
+$`\sqrt{-}2 = \zeta + \zeta^3` to $`i\sqrt{2}`. -/
 noncomputable def Φ : CMType K := sqrtNegTwoType s s_sq
 
 theorem mem_Φ {φ : K →+* ℂ} : φ ∈ Φ ↔ φ s = I * √2 :=
   Iff.rfl
 
-/-- The primitive eighth root of unity `ζ₈ = (1 + i)/√2` in `ℂ`. -/
+/-- The primitive eighth root of unity $`\zeta_8 = (1 + i)/\sqrt{2}` in $`\mathbb{C}`. -/
 noncomputable def ζ₈ : ℂ := (1 + I) / √2
 
 theorem ζ₈_def : ζ₈ = (1 + I) / √2 :=
@@ -130,7 +151,7 @@ theorem ζ₈_sq : ζ₈ ^ 2 = I := by
   rw [ζ₈_def, div_pow, sq_ofReal_sqrt zero_le_two, ofReal_ofNat]
   linear_combination (1 / 2 : ℂ) * I_sq
 
-/-- `ζ₈` is a primitive eighth root of unity, since `ζ₈ ^ 4 = i ^ 2 = -1`. -/
+/-- {name}`ζ₈` is a primitive eighth root of unity, since $`\zeta_8^4 = i^2 = -1`. -/
 theorem isPrimitiveRoot_ζ₈ : IsPrimitiveRoot ζ₈ 8 := by
   have h4 : ζ₈ ^ 4 = -1 := by rw [show 4 = 2 * 2 from rfl, pow_mul, ζ₈_sq, I_sq]
   rw [IsPrimitiveRoot.iff_orderOf]
@@ -148,8 +169,9 @@ theorem ζ₈_add_ζ₈_pow_three : ζ₈ + ζ₈ ^ 3 = I * √2 := by
 theorem ζ₈_mul_ζ₈_pow_three : ζ₈ * ζ₈ ^ 3 = -1 := by
   linear_combination (ζ₈ ^ 2 + I) * ζ₈_sq + I_sq
 
-/-- **`Φ = {ζ ↦ ζ₈, ζ ↦ ζ₈³}`.** An embedding of `ℚ(ζ₈)` sends `√-2 = ζ + ζ³` to `i√2` exactly
-when it sends `ζ` to `ζ₈` or to `ζ₈³`. -/
+/-- *$`\Phi = \{\zeta \mapsto \zeta_8, \zeta \mapsto \zeta_8^3\}`.* An embedding of
+$`\mathbb{Q}(\zeta_8)` sends $`\sqrt{-}2 = \zeta + \zeta^3` to $`i\sqrt{2}` exactly when it sends
+{name}`ζ` to {name}`ζ₈` or to $`\zeta_8^3`. -/
 theorem mem_Φ_iff {φ : K →+* ℂ} : φ ∈ Φ ↔ φ ζ = ζ₈ ∨ φ ζ = ζ₈ ^ 3 := by
   have hx4 : φ ζ ^ 4 = -1 := by rw [← map_pow, ζ_pow_four, map_neg, map_one]
   have hs : φ s = φ ζ + φ ζ ^ 3 := by rw [map_add, map_pow]
@@ -166,31 +188,34 @@ theorem mem_Φ_iff {φ : K →+* ℂ} : φ ∈ Φ ↔ φ ζ = ζ₈ ∨ φ ζ = 
   · intro h
     linear_combination (φ ζ + I * √2) * h + φ ζ * I_mul_sqrt_two_sq
 
-/-! ### The subfield `ℚ(√-2)` and non-primitivity -/
+/-! ### The subfield $`\mathbb{Q}(\sqrt{-}2)` and non-primitivity -/
 
-/-- The subfield `ℚ(√-2) = ℚ(ζ + ζ³)` of `ℚ(ζ₈)`. -/
+/-- The subfield $`\mathbb{Q}(\sqrt{-}2) = \mathbb{Q}(\zeta + \zeta^3)` of $`\mathbb{Q}(\zeta_8)`.
+-/
 noncomputable abbrev F : IntermediateField ℚ K := ℚ⟮s⟯
 
-/-- The generator `√-2` of `F`. -/
+/-- The generator $`\sqrt{-}2` of {name}`F`. -/
 noncomputable abbrev t : F := AdjoinSimple.gen ℚ s
 
 theorem t_sq : t ^ 2 = -2 :=
   (algebraMap F K).injective <| by
     rw [map_pow, AdjoinSimple.algebraMap_gen, s_sq, map_neg, map_ofNat]
 
-/-- `[ℚ(√-2) : ℚ] = 2`. -/
+/-- $`[\mathbb{Q}(\sqrt{-}2) : \mathbb{Q}] = 2`. -/
 theorem finrank_F : Module.finrank ℚ F = 2 :=
   finrank_adjoin_eq_two s_sq
 
-/-- The CM type of `ℚ(√-2)` sending `√-2` to `i√2`. -/
+/-- The CM type of $`\mathbb{Q}(\sqrt{-}2)` sending $`\sqrt{-}2` to $`i\sqrt{2}`. -/
 noncomputable def Φ₀ : CMType F := sqrtNegTwoType t t_sq
 
-/-- **`Φ` is induced from `ℚ(√-2)`**: both of its embeddings send `√-2` to `i√2`. -/
+/-- *{name}`Φ` is induced from $`\mathbb{Q}(\sqrt{-}2)`*: both of its embeddings send $`\sqrt{-}2`
+to $`i\sqrt{2}`. -/
 theorem induced_Φ₀ : Φ₀.induced (algebraMap F K) = Φ := by
   ext φ
   simp [Φ₀, Φ]
 
-/-- **`Φ` is not primitive**: it is induced from the proper subfield `ℚ(√-2)`. -/
+/-- *{name}`Φ` is not primitive*: it is induced from the proper subfield $`\mathbb{Q}(\sqrt{-}2)`.
+-/
 theorem not_isPrimitive_Φ : ¬ Φ.IsPrimitive := fun h => by
   have hF := (CMType.isPrimitive_iff Φ).1 h F ⟨Φ₀, induced_Φ₀⟩
   have h2 := finrank_F
@@ -199,7 +224,7 @@ theorem not_isPrimitive_Φ : ¬ Φ.IsPrimitive := fun h => by
 
 /-! ### The reflex field -/
 
-/-- `Φ` has two embeddings, half of the four embeddings of `ℚ(ζ₈)`. -/
+/-- {name}`Φ` has two embeddings, half of the four embeddings of $`\mathbb{Q}(\zeta_8)`. -/
 theorem card_Φ : Nat.card Φ = 2 := by
   have := Φ.two_mul_card_eq_finrank
   rw [finrank_K] at this
@@ -210,7 +235,7 @@ theorem typeTrace_Φ_s : Φ.typeTrace s = 2 * (I * √2) := by
     finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite _), Finset.sum_const,
     ← Nat.card_eq_card_finite_toFinset, SetLike.coe_sort_coe, card_Φ, nsmul_eq_mul, Nat.cast_ofNat]
 
-/-- `t` generates `F = ℚ⟮s⟯`. -/
+/-- {name}`t` generates {lean}`F = ℚ⟮s⟯`. -/
 theorem adjoin_t_eq_top : ℚ⟮t⟯ = ⊤ :=
   lift_injective _ (by rw [lift_adjoin_simple, AdjoinSimple.coe_gen, lift_top])
 
@@ -218,7 +243,7 @@ theorem apply_mem_of_mem_Φ₀ {ψ : F →+* ℂ} (hψ : ψ ∈ Φ₀) (a : F) :
   rw [← mem_sqrtNegTwoType.1 hψ]
   simpa using apply_mem_adjoin_image ψ.toRatAlgHom (S := {t}) (adjoin_t_eq_top ▸ mem_top)
 
-/-- **The reflex field of `Φ` is `ℚ(i√2) ⊆ ℂ`.** -/
+/-- *The reflex field of {name}`Φ` is $`\mathbb{Q}(i\sqrt{2}) \subseteq \mathbb{C}`.* -/
 theorem reflexField_Φ : Φ.reflexField = ℚ⟮I * √2⟯ := by
   refine le_antisymm ?_ (adjoin_simple_le_iff.2 ?_)
   · rw [← induced_Φ₀, CMType.reflexField_induced, CMType.reflexField_le_iff]
@@ -231,7 +256,8 @@ theorem reflexField_Φ : Φ.reflexField = ℚ⟮I * √2⟯ := by
     have h2 : (2 : ℂ)⁻¹ ∈ Φ.reflexField := inv_mem (ofNat_mem _ 2)
     simpa using mul_mem h2 h
 
-/-- **The reflex field of `Φ` has degree two**, whereas `[ℚ(ζ₈) : ℚ] = 4` (`finrank_K`). -/
+/-- *The reflex field of {name}`Φ` has degree two*, whereas
+$`[\mathbb{Q}(\zeta_8) : \mathbb{Q}] = 4` ({name}`finrank_K`). -/
 theorem finrank_reflexField_Φ : Module.finrank ℚ Φ.reflexField = 2 := by
   rw [reflexField_Φ]
   exact finrank_adjoin_eq_two I_mul_sqrt_two_sq

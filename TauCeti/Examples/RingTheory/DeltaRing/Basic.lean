@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.RingTheory.DeltaRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the `δ`-structure on `ℤ` and on integer scalars
+# Checks for the $`\delta`-structure on $`\mathbb{Z}` and on integer scalars
 
-These examples exercise the unique `δ`-structure `δ n = (n - n ^ p) / p` on `ℤ`, whose Frobenius
-is the identity, and its image in every `δ`-ring. The division is exact integer division, and
-negative integers and `p = 2` are included. In every `δ`-ring `δ p = 1 - p ^ (p - 1)`, so a
-nonzero ring in which `p = 0`, such as `ZMod p`, has no `δ`-structure.
+These examples exercise the unique $`\delta`-structure $`\delta n = (n - n^p) / p` on $`\mathbb{Z}`,
+whose Frobenius is the identity, and its image in every $`\delta`-ring. The division is exact
+integer division, and negative integers and $`p = 2` are included. In every $`\delta`-ring
+$`\delta p = 1 - p^{p - 1}`, so a nonzero ring in which $`p = 0`, such as {forward_lean}`ZMod p`,
+has no $`\delta`-structure.
 -/
 
 namespace TauCeti.Examples

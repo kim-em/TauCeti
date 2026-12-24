@@ -9,18 +9,20 @@ public import TauCeti.NumberTheory.ArithmeticFunction.PrimeDivisibilitySum
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso true
+
 /-!
 # Examples of weighted prime divisibility sums
 
-Take `P = {2, 3}` with weights `a p = p`.
-* The value at `12` is `2 + 3 = 5`, not `2 * 2 + 3 = 7`: prime powers are counted once.
-* The value at `0` is `0`, although every member of `P` divides `0`.
-* At the prime powers `2 ^ 3` and `5 ^ 1` the values are `2` and `0`.
+Take $`P = \{2, 3\}` with weights $`a(p) = p`.
+* The value at $`12` is $`2 + 3 = 5`, not $`2 \cdot 2 + 3 = 7`: prime powers are counted once.
+* The value at $`0` is $`0`, although every member of $`P` divides $`0`.
+* At the prime powers $`2^3` and $`5^1` the values are $`2` and $`0`.
 
-With unit weights over the prime factors of `12` the value at `12` is `ω 12 = 2`, while
-`Ω 12 = 3`. For `P = {2}` and weight `2`, the values at `4` and `2` are both `2`, so the coprime
-law fails for the non-coprime pair `2, 2`. Weights cancel pointwise, and weights outside `P` are
-never seen.
+With unit weights over the prime factors of $`12` the value at $`12` is $`\omega 12 = 2`, while
+$`\Omega 12 = 3`. For $`P = \{2\}` and weight $`2`, the values at $`4` and $`2` are both $`2`, so
+the coprime law fails for the non-coprime pair $`2, 2`. Weights cancel pointwise, and weights
+outside $`P` are never seen.
 -/
 
 public section

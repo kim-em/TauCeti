@@ -7,20 +7,23 @@ module
 
 import TauCeti.LinearAlgebra.TensorProduct.Homology.Image
 
+set_option doc.verso true
+
 /-!
 # Tests for the base change of images of maps on homology
 
-Over a domain `R` with a nonzero nonunit `t`, the base change map
-`LinearMap.homologyImageBaseChange` to `R ⧸ t R` can fail to be injective or surjective, even when
-all the modules are `R` itself.
+Over a domain $`R` with a nonzero nonunit $`t`, the base change map
+{name}`LinearMap.homologyImageBaseChange` to $`R / t R` can fail to be injective or surjective, even
+when all the modules are $`R` itself.
 
-* For the map of complexes `0 → R → 0` to `0 → R → 0` given by multiplication by `t`, the image
-  on homology is `t R`. Its base change to `R ⧸ t R` is nonzero, but the specialized map is zero,
-  so its image is zero. The base change map is not injective, although `N₃ ⧸ range d = R` is free.
-* For the identity map of `0 → R --t--> R`, the image on homology is the kernel of multiplication
-  by `t`, which is zero. After base change to `R ⧸ t R` multiplication by `t` is zero, so the image
-  on homology is `R ⧸ t R`. The base change map is not surjective: the cokernel `R ⧸ t R` of `d`
-  is not flat.
+* For the map of complexes $`0 \to R \to 0` to $`0 \to R \to 0` given by multiplication by $`t`, the
+  image on homology is $`t R`. Its base change to $`R / t R` is nonzero, but the specialized map is
+  zero, so its image is zero. The base change map is not injective, although
+  $`N_3 / \operatorname{range}(d) = R` is free.
+* For the identity map of $`0 \to R --t-\to R`, the image on homology is the kernel of
+  multiplication by $`t`, which is zero. After base change to $`R / t R` multiplication by $`t` is
+  zero, so the image on homology is $`R / t R`. The base change map is not surjective: the cokernel
+  $`R / t R` of $`d` is not flat.
 -/
 
 namespace TauCeti.Examples.HomologyImage

@@ -8,6 +8,8 @@ module
 import TauCeti.RingTheory.Almost.Projective.Presentation
 import TauCeti.RingTheory.Almost.ValuationRing
 
+set_option doc.verso true
+
 /-!
 # Almost finite presentation from finite free factorizations
 

@@ -8,16 +8,19 @@ module
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.Conductor
 
+set_option doc.verso true
+
 /-!
 # Checks for the conductor of a good Hecke eigenform
 
-* `Δ` at level one has conductor `1` (`HeckeRing.GL2.EigenformAwayFromLevel.conductor_level_one`),
-  and its primitive associate is `Δ` itself
-  (`HeckeRing.GL2.Newform.coe_primitiveAssociate_toEigenformAwayFromLevel`).
-* Every newform of level `11` has conductor `11`
-  (`HeckeRing.GL2.Newform.conductor_toEigenformAwayFromLevel`): the check is stated for an
-  arbitrary one, and none is constructed here. Raised to level `22` it is old there, but its
-  conductor is still `11`, not `22` (`HeckeRing.GL2.EigenformAwayFromLevel.conductor_levelRaise`).
+* $`\Delta` at level one has conductor $`1`
+  ({name}`HeckeRing.GL2.EigenformAwayFromLevel.conductor_level_one`), and its primitive associate is
+  $`\Delta` itself ({name}`HeckeRing.GL2.Newform.coe_primitiveAssociate_toEigenformAwayFromLevel`).
+* Every newform of level $`11` has conductor $`11`
+  ({name}`HeckeRing.GL2.Newform.conductor_toEigenformAwayFromLevel`): the check is stated for an
+  arbitrary one, and none is constructed here. Raised to level $`22` it is old there, but its
+  conductor is still $`11`, not $`22`
+  ({name}`HeckeRing.GL2.EigenformAwayFromLevel.conductor_levelRaise`).
 -/
 
 public section

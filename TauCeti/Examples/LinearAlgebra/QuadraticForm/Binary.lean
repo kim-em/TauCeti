@@ -9,20 +9,23 @@ import Mathlib.Data.ZMod.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.CharTwo
 
-/-!
-# Nonsingular binary forms `[a, b]`: checks
+set_option doc.verso true
 
-These examples test the binary forms `TauCeti.binaryQuadraticForm R a b`, written `[a, b]`, against
-the expected answers. The mixed term is present: `[0, 0]` takes the value `1` at `(1, 1)`. The
-nonsingularity criterion `1 - 4ab ≠ 0` detects the singular form `[1, 1]` in characteristic three.
-Over `𝔽₂` the anisotropic form `[1, 1]` is nonsingular but not hyperbolic, while `[1, 0]` is
-hyperbolic. Finally, the form `x ↦ x ^ 2` on the line `𝔽₂` satisfies Mathlib's
-`QuadraticMap.Nondegenerate` but has zero polar form, so the comparison
-`QuadraticMap.nondegenerate_polar_iff_of_even_finrank` needs its even-dimension hypothesis.
+/-!
+# Nonsingular binary forms $`[a, b]`: checks
+
+These examples test the binary forms {name}`TauCeti.binaryQuadraticForm` with arguments $`R`, $`a`
+and $`b`, written $`[a, b]`, against the expected answers. The mixed term is present: $`[0, 0]`
+takes the value $`1` at $`(1, 1)`. The nonsingularity criterion $`1 - 4ab \ne 0` detects the
+singular form $`[1, 1]` in characteristic three. Over $`\mathbb{F}_2` the anisotropic form $`[1, 1]`
+is nonsingular but not hyperbolic, while $`[1, 0]` is hyperbolic. Finally, the form $`x \mapsto x^2`
+on the line $`\mathbb{F}_2` satisfies Mathlib's {name}`QuadraticMap.Nondegenerate` but has zero
+polar form, so the comparison {name}`QuadraticMap.nondegenerate_polar_iff_of_even_finrank` needs its
+even-dimension hypothesis.
 
 ## References
 
-* R. Elman, N. Karpenko, and A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, and A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   American Mathematical Society Colloquium Publications 56 (2008), Chapter II, §7.
 -/
 

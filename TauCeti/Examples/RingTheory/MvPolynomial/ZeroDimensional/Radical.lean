@@ -17,33 +17,38 @@ import TauCeti.FieldTheory.Minpoly
 import TauCeti.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.Polynomial.Radical
 
+set_option doc.verso true
+
 /-!
 # Examples of the radical of a zero-dimensional ideal
 
-Over a perfect field `k`, `Ideal.radical_eq_sup_span` computes the radical of an ideal `I` of
-`k[x]` with finite-dimensional quotient as `I ⊔ (r₁(x₁), …, rₙ(xₙ))`, where `rᵢ` is the radical
-(`UniqueFactorizationMonoid.radical`) of the minimal polynomial of the class of `xᵢ`: the product
-of its distinct monic irreducible factors. This file works out that right side for three ideals
-over an arbitrary field, and checks it against the radical computed directly.
+Over a perfect field $`k`,
+{name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Radical")}`Ideal.radical_eq_sup_span`
+computes the radical of an ideal $`I` of $`k[x]` with finite-dimensional quotient as
+$`I \sqcup (r_1(x_1), \ldots, r_n(x_n))`, where $`r_i` is the radical
+({name}`UniqueFactorizationMonoid.radical`) of the minimal polynomial of the class of $`x_i`: the
+product of its distinct monic irreducible factors. This file works out that right side for three
+ideals over an arbitrary field, and checks it against the radical computed directly.
 
-* `(x ^ n) ⊆ k[x]`, `n ≠ 0`: the minimal polynomial of `x` is `T ^ n`, its radical is `T`, and the
-  formula gives the radical `(x)`. In characteristic `p` the minimal polynomial `m = T ^ p` has
-  derivative `0`, so its squarefree part `m / gcd(m, m′)` as computed in characteristic `0` is
-  `1`, and using it in place of the radical would give the unit ideal. For `p = 2` and `k = 𝔽₂`
-  this is the ideal `(x²) ⊆ 𝔽₂[x]`.
-* `(x², y) ⊆ k[x, y]`: the minimal polynomials are `T²` and `T`, and the formula gives the radical
-  `(x, y)`.
-* `((x - a)², (x - a)(y - b), (y - b)²) ⊆ k[x, y]`: the minimal polynomials are `(T - a)²` and
-  `(T - b)²`, the ideal is not radical, and the formula gives its radical `(x - a, y - b)`.
+* $`(x^n) \subseteq k[x]`, $`n \ne 0`: the minimal polynomial of $`x` is $`T^n`, its radical is
+  $`T`, and the formula gives the radical $`(x)`. In characteristic $`p` the minimal polynomial
+  $`m = T^p` has derivative $`0`, so its squarefree part $`m / \gcd(m, m')` as computed in
+  characteristic $`0` is $`1`, and using it in place of the radical would give the unit ideal. For
+  $`p = 2` and $`k = \mathbb{F}_2` this is the ideal $`(x^2) \subseteq \mathbb{F}_2[x]`.
+* $`(x^2, y) \subseteq k[x, y]`: the minimal polynomials are $`T^2` and $`T`, and the formula gives
+  the radical $`(x, y)`.
+* $`((x - a)^2, (x - a)(y - b), (y - b)^2) \subseteq k[x, y]`: the minimal polynomials are
+  $`(T - a)^2` and $`(T - b)^2`, the ideal is not radical, and the formula gives its radical
+  $`(x - a, y - b)`.
 
-In characteristic `0`, the radical of a polynomial `p` is the squarefree part `p / gcd(p, p′)`.
-For Sturmfels's eliminant `p = x⁸ + (6/25) x⁶ + (17/625) x⁴ + (8/15625) x²` both are
-`x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x`: the polynomial `p / x` is separable, as a Bézout
+In characteristic $`0`, the radical of a polynomial $`p` is the squarefree part $`p / \gcd(p, p')`.
+For Sturmfels's eliminant $`p = x^8 + (6/25) x^6 + (17/625) x^4 + (8/15625) x^2` both are
+$`x^7 + (6/25) x^5 + (17/625) x^3 + (8/15625) x`: the polynomial $`p / x` is separable, as a Bézout
 identity with its derivative shows.
 
 ## References
 
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002, Theorem 2.2 and the example following it.
 -/
 
@@ -59,11 +64,11 @@ section Ideals
 
 open MvPolynomial
 
-/-! ### The ideal `(x ^ n)` in one variable -/
+/-! ### The ideal $`(x^n)` in one variable -/
 
 section OneVariable
 
-/-- In `k[x] ⧸ (x ^ n)` with `n ≠ 0`, the minimal polynomial of the class of `x` is `T ^ n`. -/
+/-- In $`k[x] / (x^n)` with $`n \ne 0`, the minimal polynomial of the class of $`x` is $`T^n`. -/
 theorem minpoly_mk_X_span_X_pow {n : ℕ} (hn : n ≠ 0) :
     minpoly k (Ideal.Quotient.mk (Ideal.span {(X () ^ n : MvPolynomial Unit k)}) (X ())) =
       Polynomial.X ^ n := by
@@ -79,8 +84,8 @@ theorem minpoly_mk_X_span_X_pow {n : ℕ} (hn : n ≠ 0) :
     simp only [map_pow, aeval_X, Polynomial.natDegree_pow, Polynomial.natDegree_X] at this
     omega
 
-/-- **The radical formula for `(x ^ n)`.** For `n ≠ 0`, the ideal `(x ^ n)` together with
-`r(x)`, where `r = T` is the radical of the minimal polynomial `T ^ n` of `x`, generates `(x)`. -/
+/-- *The radical formula for $`(x^n)`.* For $`n \ne 0`, the ideal $`(x^n)` together with $`r(x)`,
+where $`r = T` is the radical of the minimal polynomial $`T^n` of $`x`, generates $`(x)`. -/
 theorem span_X_pow_sup_span_aeval_radical_minpoly [DecidableEq k] {n : ℕ} (hn : n ≠ 0) :
     Ideal.span {(X () ^ n : MvPolynomial Unit k)} ⊔
         Ideal.span (Set.range fun i ↦ Polynomial.aeval (X i : MvPolynomial Unit k)
@@ -92,7 +97,7 @@ theorem span_X_pow_sup_span_aeval_radical_minpoly [DecidableEq k] {n : ℕ} (hn 
     Ideal.span_singleton_le_span_singleton]
   exact dvd_pow_self _ hn
 
-/-- The radical of `(x ^ n)`, `n ≠ 0`, is `(x)`. -/
+/-- The radical of $`(x^n)`, $`n \ne 0`, is $`(x)`. -/
 theorem radical_span_X_pow {n : ℕ} (hn : n ≠ 0) :
     (Ideal.span {(X () ^ n : MvPolynomial Unit k)}).radical = Ideal.span {X ()} := by
   have hker : RingHom.ker (eval (0 : Unit → k)) = Ideal.span {X ()} := by
@@ -103,9 +108,9 @@ theorem radical_span_X_pow {n : ℕ} (hn : n ≠ 0) :
   rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
   simp [hn]
 
-/-- In characteristic `p`, the derivative of `T ^ p` vanishes, so the squarefree part
-`T ^ p / gcd(T ^ p, (T ^ p)′)`, with the monic gcd, is `1`, while for `p ≠ 0` the radical of
-`T ^ p` is `T`. -/
+/-- In characteristic {lean}`p`, the derivative of $`T^p` vanishes, so the squarefree part
+$`T^p / \gcd(T^p, (T^p)')`, with the monic gcd, is $`1`, while for $`p \ne 0` the radical of
+$`T^p` is $`T`. -/
 theorem X_pow_div_normalize_gcd_derivative (p : ℕ) [CharP k p] [DecidableEq k] :
     (Polynomial.X ^ p : Polynomial k) / normalize (EuclideanDomain.gcd (Polynomial.X ^ p)
       (Polynomial.derivative (Polynomial.X ^ p))) = 1 := by
@@ -113,10 +118,10 @@ theorem X_pow_div_normalize_gcd_derivative (p : ℕ) [CharP k p] [DecidableEq k]
     EuclideanDomain.gcd_zero_right, (Polynomial.monic_X_pow p).normalize_eq_self]
   exact EuclideanDomain.div_self (pow_ne_zero p Polynomial.X_ne_zero)
 
-/-- **The squarefree part `m / gcd(m, m′)` does not give the radical in characteristic `p`.**
-Let `p ≠ 0` be the characteristic of `k`. The ideal `(x ^ p)` together with `q(x)`, where
-`q = m / gcd(m, m′)` (with the monic gcd) for the minimal polynomial `m = T ^ p` of `x`, is the unit
-ideal, while the radical of `(x ^ p)` is `(x)` (`radical_span_X_pow`). -/
+/-- *The squarefree part $`m / \gcd(m, m')` does not give the radical in characteristic {lean}`p`.*
+Let $`p \ne 0` be the characteristic of {lean}`k`. The ideal $`(x^p)` together with $`q(x)`, where
+$`q = m / \gcd(m, m')` (with the monic gcd) for the minimal polynomial $`m = T^p` of $`x`, is the
+unit ideal, while the radical of $`(x^p)` is $`(x)` ({name}`radical_span_X_pow`). -/
 theorem span_X_pow_sup_span_aeval_div_normalize_gcd_derivative_minpoly (p : ℕ) [CharP k p]
     [DecidableEq k] (hp : p ≠ 0) :
     Ideal.span {(X () ^ p : MvPolynomial Unit k)} ⊔
@@ -132,12 +137,12 @@ theorem span_X_pow_sup_span_aeval_div_normalize_gcd_derivative_minpoly (p : ℕ)
 
 end OneVariable
 
-/-! ### The ideal `(x², y)` -/
+/-! ### The ideal $`(x^2, y)` -/
 
 section XSqY
 
-/-- In `k[x, y] ⧸ (x², y)` the class of `x` is nonzero: evaluating at `x = ε`, `y = 0` in the dual
-numbers kills `x²` and `y` but not `x`. -/
+/-- In $`k[x, y] / (x^2, y)` the class of $`x` is nonzero: evaluating at $`x = \varepsilon`,
+$`y = 0` in the dual numbers kills $`x^2` and $`y` but not $`x`. -/
 private theorem mk_X_zero_span_X_zero_sq_X_one_ne_zero :
     Ideal.Quotient.mk (Ideal.span {X 0 ^ 2, X 1} : Ideal (MvPolynomial (Fin 2) k)) (X 0) ≠ 0 := by
   let φ : MvPolynomial (Fin 2) k →+* DualNumber k :=
@@ -150,7 +155,7 @@ private theorem mk_X_zero_span_X_zero_sq_X_one_ne_zero :
     (RingHom.mem_ker.mp (hle (Ideal.Quotient.eq_zero_iff_mem.mp h)))
   simp [φ] at this
 
-/-- In `k[x, y] ⧸ (x², y)` the minimal polynomial of the class of `x` is `T²`. -/
+/-- In $`k[x, y] / (x^2, y)` the minimal polynomial of the class of $`x` is $`T^2`. -/
 theorem minpoly_mk_X_zero_span_X_zero_sq_X_one :
     minpoly k (Ideal.Quotient.mk (Ideal.span {X 0 ^ 2, X 1} : Ideal (MvPolynomial (Fin 2) k))
       (X 0)) = Polynomial.X ^ 2 := by
@@ -163,7 +168,7 @@ theorem minpoly_mk_X_zero_span_X_zero_sq_X_one :
         X 0 ^ 2 ∈ (Ideal.span {X 0 ^ 2, X 1} : Ideal (MvPolynomial (Fin 2) k)))
   · simpa using mk_X_zero_span_X_zero_sq_X_one_ne_zero
 
-/-- In `k[x, y] ⧸ (x², y)` the minimal polynomial of the class of `y` is `T`. -/
+/-- In $`k[x, y] / (x^2, y)` the minimal polynomial of the class of $`y` is $`T`. -/
 theorem minpoly_mk_X_one_span_X_zero_sq_X_one :
     minpoly k (Ideal.Quotient.mk (Ideal.span {X 0 ^ 2, X 1} : Ideal (MvPolynomial (Fin 2) k))
       (X 1)) = Polynomial.X := by
@@ -177,9 +182,9 @@ theorem minpoly_mk_X_one_span_X_zero_sq_X_one :
   · have := nontrivial_of_ne _ _ (mk_X_zero_span_X_zero_sq_X_one_ne_zero (k := k))
     simp
 
-/-- **The radical formula for `(x², y)`.** The ideal `(x², y)` together with `r(x)` and `s(y)`,
-where `r = T` and `s = T` are the radicals of the minimal polynomials `T²` of `x` and `T` of `y`,
-generates `(x, y)`. -/
+/-- *The radical formula for $`(x^2, y)`.* The ideal $`(x^2, y)` together with $`r(x)` and $`s(y)`,
+where $`r = T` and $`s = T` are the radicals of the minimal polynomials $`T^2` of $`x` and $`T` of
+$`y`, generates $`(x, y)`. -/
 theorem span_X_zero_sq_X_one_sup_span_aeval_radical_minpoly [DecidableEq k] :
     Ideal.span {X 0 ^ 2, X 1} ⊔
         Ideal.span (Set.range fun i ↦ Polynomial.aeval (X i : MvPolynomial (Fin 2) k)
@@ -199,7 +204,7 @@ theorem span_X_zero_sq_X_one_sup_span_aeval_radical_minpoly [DecidableEq k] :
   exact ⟨Ideal.pow_mem_of_mem _ (Ideal.subset_span (Set.mem_insert _ _)) 2 two_pos,
     Ideal.subset_span (Set.mem_insert_of_mem _ rfl)⟩
 
-/-- The radical of `(x², y)` is `(x, y)`. -/
+/-- The radical of $`(x^2, y)` is $`(x, y)`. -/
 theorem radical_span_X_zero_sq_X_one :
     (Ideal.span {X 0 ^ 2, X 1} : Ideal (MvPolynomial (Fin 2) k)).radical =
       Ideal.span {X 0, X 1} := by
@@ -218,15 +223,15 @@ theorem radical_span_X_zero_sq_X_one :
 
 end XSqY
 
-/-! ### The ideal `((x - a)², (x - a)(y - b), (y - b)²)` -/
+/-! ### The ideal $`((x - a)^2, (x - a)(y - b), (y - b)^2)` -/
 
 section SquareOfPoint
 
 variable (c : Fin 2 → k)
 
-/-- In `k[x, y] ⧸ ((x - a)², (x - a)(y - b), (y - b)²)`, with `(a, b) = c`, the class of
-`x_i - c_i` is nonzero: evaluating at `c` plus `ε` in the coordinate `i`, in the dual numbers,
-kills the three generators but not `x_i - c_i`. -/
+/-- In $`k[x, y] / ((x - a)^2, (x - a)(y - b), (y - b)^2)`, with $`(a, b) = c`, the class of
+$`x_i - c_i` is nonzero: evaluating at {lean}`c` plus $`\varepsilon` in the coordinate {lean}`i`, in
+the dual numbers, kills the three generators but not $`x_i - c_i`. -/
 private theorem mk_X_sub_C_span_sq_ne_zero (i : Fin 2) :
     Ideal.Quotient.mk (Ideal.span {(X 0 - C (c 0)) ^ 2, (X 0 - C (c 0)) * (X 1 - C (c 1)),
       (X 1 - C (c 1)) ^ 2} : Ideal (MvPolynomial (Fin 2) k)) (X i - C (c i)) ≠ 0 := by
@@ -241,8 +246,8 @@ private theorem mk_X_sub_C_span_sq_ne_zero (i : Fin 2) :
     (RingHom.mem_ker.mp (hle (Ideal.Quotient.eq_zero_iff_mem.mp h)))
   simp [φ] at this
 
-/-- In `k[x, y] ⧸ ((x - a)², (x - a)(y - b), (y - b)²)`, with `(a, b) = c`, the minimal polynomial
-of the class of `x_i` is `(T - c_i)²`. -/
+/-- In $`k[x, y] / ((x - a)^2, (x - a)(y - b), (y - b)^2)`, with $`(a, b) = c`, the minimal
+polynomial of the class of $`x_i` is $`(T - c_i)^2`. -/
 theorem minpoly_mk_X_span_sq (i : Fin 2) :
     minpoly k (Ideal.Quotient.mk (Ideal.span {(X 0 - C (c 0)) ^ 2,
       (X 0 - C (c 0)) * (X 1 - C (c 1)), (X 1 - C (c 1)) ^ 2} : Ideal (MvPolynomial (Fin 2) k))
@@ -254,17 +259,17 @@ theorem minpoly_mk_X_span_sq (i : Fin 2) :
     fin_cases i <;> simp
   · simpa [← Ideal.Quotient.mk_algebraMap] using mk_X_sub_C_span_sq_ne_zero c i
 
-/-- `((x - a)², (x - a)(y - b), (y - b)²)` is not radical: it contains `(x - a)²` but not
-`x - a`. -/
+/-- $`((x - a)^2, (x - a)(y - b), (y - b)^2)` is not radical: it contains $`(x - a)^2` but not
+$`x - a`. -/
 theorem not_isRadical_span_sq :
     ¬ (Ideal.span {(X 0 - C (c 0)) ^ 2, (X 0 - C (c 0)) * (X 1 - C (c 1)), (X 1 - C (c 1)) ^ 2} :
       Ideal (MvPolynomial (Fin 2) k)).IsRadical := fun h ↦
   mk_X_sub_C_span_sq_ne_zero c 0 <| Ideal.Quotient.eq_zero_iff_mem.mpr <|
     h ⟨2, Ideal.subset_span (Set.mem_insert _ _)⟩
 
-/-- **The radical formula for `((x - a)², (x - a)(y - b), (y - b)²)`.** With `(a, b) = c`, the
-ideal together with `x - a` and `y - b`, the radicals of the minimal polynomials `(T - a)²` and
-`(T - b)²` evaluated at `x` and `y`, generates `(x - a, y - b)`. -/
+/-- *The radical formula for $`((x - a)^2, (x - a)(y - b), (y - b)^2)`.* With $`(a, b) = c`, the
+ideal together with $`x - a` and $`y - b`, the radicals of the minimal polynomials $`(T - a)^2` and
+$`(T - b)^2` evaluated at $`x` and $`y`, generates $`(x - a, y - b)`. -/
 theorem span_sq_sup_span_aeval_radical_minpoly [DecidableEq k] :
     Ideal.span {(X 0 - C (c 0)) ^ 2, (X 0 - C (c 0)) * (X 1 - C (c 1)), (X 1 - C (c 1)) ^ 2} ⊔
         Ideal.span (Set.range fun i ↦ Polynomial.aeval (X i : MvPolynomial (Fin 2) k)
@@ -288,8 +293,8 @@ theorem span_sq_sup_span_aeval_radical_minpoly [DecidableEq k] :
   exact ⟨Ideal.pow_mem_of_mem _ h0 2 two_pos, Ideal.mul_mem_left _ _ h1,
     Ideal.pow_mem_of_mem _ h1 2 two_pos⟩
 
-/-- The radical of `((x - a)², (x - a)(y - b), (y - b)²)` is `(x - a, y - b)`, with
-`(a, b) = c`. -/
+/-- The radical of $`((x - a)^2, (x - a)(y - b), (y - b)^2)` is $`(x - a, y - b)`, with
+$`(a, b) = c`. -/
 theorem radical_span_sq :
     (Ideal.span {(X 0 - C (c 0)) ^ 2, (X 0 - C (c 0)) * (X 1 - C (c 1)), (X 1 - C (c 1)) ^ 2} :
       Ideal (MvPolynomial (Fin 2) k)).radical = Ideal.span (Set.range fun i ↦ X i - C (c i)) := by
@@ -309,14 +314,14 @@ section Eliminant
 
 open Polynomial
 
-/-- Sturmfels's eliminant `x⁸ + (6/25) x⁶ + (17/625) x⁴ + (8/15625) x²` is `x` times
-`x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x`. -/
+/-- Sturmfels's eliminant $`x^8 + (6/25) x^6 + (17/625) x^4 + (8/15625) x^2` is $`x` times
+$`x^7 + (6/25) x^5 + (17/625) x^3 + (8/15625) x`. -/
 private theorem eliminant_eq_X_mul :
     (X ^ 8 + C (6 / 25) * X ^ 6 + C (17 / 625) * X ^ 4 + C (8 / 15625) * X ^ 2 : k[X]) =
       X * (X ^ 7 + C (6 / 25) * X ^ 5 + C (17 / 625) * X ^ 3 + C (8 / 15625) * X) := by
   ring
 
-/-- The derivative of Sturmfels's eliminant, with its common factor `X` visible. -/
+/-- The derivative of Sturmfels's eliminant, with its common factor {name}`X` visible. -/
 private theorem derivative_eliminant :
     derivative (X ^ 8 + C (6 / 25) * X ^ 6 + C (17 / 625) * X ^ 4 +
       C (8 / 15625) * X ^ 2 : k[X]) =
@@ -326,7 +331,7 @@ private theorem derivative_eliminant :
     derivative_C, zero_mul, zero_add, Nat.cast_one, pow_one]
   ring
 
-/-- The derivative of Sturmfels's eliminant divided by `X`. -/
+/-- The derivative of Sturmfels's eliminant divided by {name}`X`. -/
 private theorem derivative_eliminant_div_X :
     derivative (X ^ 7 + C (6 / 25) * X ^ 5 + C (17 / 625) * X ^ 3 +
       C (8 / 15625) * X : k[X]) =
@@ -337,8 +342,8 @@ private theorem derivative_eliminant_div_X :
 
 variable [CharZero k]
 
-/-- `x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x` is separable in characteristic `0`, by an explicit
-Bézout identity with its derivative. -/
+/-- $`x^7 + (6/25) x^5 + (17/625) x^3 + (8/15625) x` is separable in characteristic $`0`, by an
+explicit Bézout identity with its derivative. -/
 private theorem separable_eliminant_div_X :
     (X ^ 7 + C (6 / 25) * X ^ 5 + C (17 / 625) * X ^ 3 + C (8 / 15625) * X : k[X]).Separable :=
   ⟨C (-61640625 / 128) * X + C (-986328125 / 128) * X ^ 3 + C (-3076171875 / 64) * X ^ 5,
@@ -349,8 +354,9 @@ private theorem separable_eliminant_div_X :
       simp only [eval_add, eval_mul, eval_C, eval_X, eval_pow, eval_one, eval_ofNat]
       ring⟩
 
-/-- **Sturmfels's eliminant: its radical.** The radical of
-`x⁸ + (6/25) x⁶ + (17/625) x⁴ + (8/15625) x²` is `x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x`. -/
+/-- *Sturmfels's eliminant: its radical.* The radical of
+$`x^8 + (6/25) x^6 + (17/625) x^4 + (8/15625) x^2` is
+$`x^7 + (6/25) x^5 + (17/625) x^3 + (8/15625) x`. -/
 theorem radical_eliminant [DecidableEq k] :
     radical (X ^ 8 + C (6 / 25) * X ^ 6 + C (17 / 625) * X ^ 4 + C (8 / 15625) * X ^ 2 : k[X]) =
       X ^ 7 + C (6 / 25) * X ^ 5 + C (17 / 625) * X ^ 3 + C (8 / 15625) * X := by
@@ -359,10 +365,10 @@ theorem radical_eliminant [DecidableEq k] :
   rw [eliminant_eq_X_mul, radical_mul_of_dvd hdvd, Polynomial.radical_eq_self_iff]
   exact ⟨by monicity!, separable_eliminant_div_X.squarefree⟩
 
-/-- **Sturmfels's eliminant: its squarefree part.** For
-`p = x⁸ + (6/25) x⁶ + (17/625) x⁴ + (8/15625) x²`, the monic gcd of `p` and `p′` is `x`, so
-`p / gcd(p, p′) = x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x`, the radical of `p`
-(`radical_eliminant`). -/
+/-- *Sturmfels's eliminant: its squarefree part.* For
+$`p = x^8 + (6/25) x^6 + (17/625) x^4 + (8/15625) x^2`, the monic gcd of $`p` and $`p'` is $`x`, so
+$`p / \gcd(p, p') = x^7 + (6/25) x^5 + (17/625) x^3 + (8/15625) x`, the radical of $`p`
+({name}`radical_eliminant`). -/
 theorem eliminant_div_normalize_gcd_derivative [DecidableEq k] :
     (X ^ 8 + C (6 / 25) * X ^ 6 + C (17 / 625) * X ^ 4 + C (8 / 15625) * X ^ 2 : k[X]) /
         normalize (EuclideanDomain.gcd

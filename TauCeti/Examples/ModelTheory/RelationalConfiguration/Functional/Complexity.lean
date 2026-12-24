@@ -13,20 +13,23 @@ import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.ModelTheory.Algebra.Field.CharP
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # Models of first-order theories in the functional coding space
 
-In the functional coding space of the language of graphs, every function table is the empty map,
-and the models of Mathlib's `Theory.simpleGraph` are exactly the configurations whose relation
-code lies in `graphClass`. In the language of rings, the models of `Theory.fieldOfChar 2` form an
-isomorphism-invariant Borel class, which contains a code of the countable field `𝔽₂(t)` and no
-code of `ℚ`.
+In the functional coding space of the language of graphs, every function table is the empty map, and
+the models of Mathlib's {name (full := FirstOrder.Language.Theory.simpleGraph)}`Theory.simpleGraph`
+are exactly the configurations whose relation code lies in
+{name}`TauCeti.RelationalConfiguration.graphClass`. In the language of rings, the models of
+{lean}`FirstOrder.Language.Theory.fieldOfChar 2` form an isomorphism-invariant Borel class, which
+contains a code of the countable field $`\mathbb{F}_2(t)` and no code of $`\mathbb{Q}`.
 -/
 
 open FirstOrder FirstOrder.Language MeasureTheory TauCeti RelationalConfiguration
   FunctionalConfiguration
 
-/-! ### Simple graphs -/
+/-! ## Simple graphs -/
 
 -- The language of graphs has no function symbols, so every function table is the empty map.
 example (F : FunctionalConfiguration Language.graph ℕ) :

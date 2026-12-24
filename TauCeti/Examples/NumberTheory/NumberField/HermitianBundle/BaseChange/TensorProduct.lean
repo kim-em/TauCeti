@@ -7,12 +7,16 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Checks for base change of tensor products of hermitian vector bundles
 
-* The inverse isometry sends `(a ⊗ x) ⊗ (b ⊗ y)` to `(a b) ⊗ (x ⊗ y)`.
-* At a complex embedding `τ` of `L`, the norm of `(a ⊗ x) ⊗ (1 ⊗ y)` in `E_{𝓞 L} ⊗ F_{𝓞 L}` is
-  the norm of `a ⊗ (x ⊗ y)` in `(E ⊗ F)_{𝓞 L}`, namely `|τ a| ‖x‖_{τ|K} ‖y‖_{τ|K}`.
+* The inverse isometry sends $`(a \otimes x) \otimes (b \otimes y)` to
+  $`(a b) \otimes (x \otimes y)`.
+* At a complex embedding $`\tau` of $`L`, the norm of $`(a \otimes x) \otimes (1 \otimes y)` in
+  $`E_{\mathcal{O} L} \otimes F_{\mathcal{O} L}` is the norm of $`a \otimes (x \otimes y)` in
+  $`(E \otimes F)_{\mathcal{O} L}`, namely $`|\tau a| \|x\|_{\tau|K} \|y\|_{\tau|K}`.
 -/
 
 public section

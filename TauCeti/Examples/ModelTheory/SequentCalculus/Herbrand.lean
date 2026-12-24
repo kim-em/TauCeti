@@ -7,28 +7,31 @@ module
 
 public import TauCeti.ModelTheory.SequentCalculus.Herbrand
 
+set_option doc.verso true
+
 /-!
 # Examples: Herbrand's theorem
 
 These examples exercise Herbrand's theorem and the limits of its hypotheses, from a downstream
-module through public statements only. Throughout, `P` is a unary relation symbol and `f` a unary
+module through public statements only. Throughout, $`P` is a unary relation symbol and $`f` a unary
 function symbol of an arbitrary language.
 
-* For `φ(x) = P(x) → P(f(x))`, the formula `∃x φ` is valid. No single instance of `φ` is valid,
-  even as a one-element disjunction, but the disjunction of the instances at `x₀` and `f(x₀)` is a
-  tautology in the three atoms `P(x₀)`, `P(f(x₀))` and `P(f(f(x₀)))`, hence valid: if
-  `P(x₀) → P(f(x₀))` fails then `P(f(x₀))` is false, so `P(f(x₀)) → P(f(f(x₀)))` holds.
-* Quantifier-freeness is needed: the drinker formula `∃x (P(x) → ∀y P(y))` is valid, but no finite
-  disjunction of its instances `P(t) → ∀y P(y)` is valid. On the carrier `{0, 1}`, with every
-  function symbol and every variable sent to `0` and `P = {0}`, every term has value `0`, so every
-  instance fails.
-* Equality-freeness is needed for the tautological form: `∃x (x = x)` is valid, and so is its
-  instance `x₀ = x₀`, but no disjunction of instances `t = t` is a tautology, since a truth
+* For $`\varphi(x) = P(x) \to P(f(x))`, the formula $`\exists x\, \varphi` is valid. No single
+  instance of $`\varphi` is valid, even as a one-element disjunction, but the disjunction of the
+  instances at $`x_0` and $`f(x_0)` is a tautology in the three atoms $`P(x_0)`, $`P(f(x_0))` and
+  $`P(f(f(x_0)))`, hence valid: if $`P(x_0) \to P(f(x_0))` fails then $`P(f(x_0))` is false, so
+  $`P(f(x_0)) \to P(f(f(x_0)))` holds.
+* Quantifier-freeness is needed: the drinker formula $`\exists x\, (P(x) \to \forall y\, P(y))` is
+  valid, but no finite disjunction of its instances $`P(t) \to \forall y\, P(y)` is valid. On the
+  carrier $`\{0, 1\}`, with every function symbol and every variable sent to $`0` and $`P = \{0\}`,
+  every term has value $`0`, so every instance fails.
+* Equality-freeness is needed for the tautological form: $`\exists x\, (x = x)` is valid, and so is
+  its instance $`x_0 = x_0`, but no disjunction of instances $`t = t` is a tautology, since a truth
   assignment may make every equation false.
 
 ## References
 
-* Samuel R. Buss, *An introduction to proof theory*, in *Handbook of Proof Theory*, Elsevier,
+* Samuel R. Buss, _An introduction to proof theory_, in _Handbook of Proof Theory_, Elsevier,
   1998, Theorem 2.5.1 and the paragraph after its proof.
 -/
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.ModelTheory.Infinitary.Substitution
 
+set_option doc.verso true
+
 /-!
 # Substitution and relabelling regression examples
 

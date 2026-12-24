@@ -8,15 +8,17 @@ module
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import TauCeti.RingTheory.Morita.RepresentationFinite
 
-/-!
-# Tests: counting indecomposable modules distinguishes `k` from `k × k`
+set_option doc.verso true
 
-The number of isomorphism classes of finitely generated indecomposable modules is a Morita
-invariant (`IsMoritaEquivalent.card_skeleton_finite_indecomposable_modules_eq`), and over a
-commutative semisimple ring it is the number of maximal ideals
-(`TauCeti.card_skeleton_finite_indecomposable_eq_card_maximalSpectrum`). This file computes it for
-a field `k`, which has one class, and for `k × k`, which has two (the two factors). Hence `k` and
-`k × k` are not Morita equivalent.
+/-!
+# Tests: counting indecomposable modules distinguishes $`k` from $`k \times k`
+
+The number of isomorphism classes of finitely generated indecomposable modules is a Morita invariant
+({name}`IsMoritaEquivalent.card_skeleton_finite_indecomposable_modules_eq`), and over a commutative
+semisimple ring it is the number of maximal ideals
+({name}`TauCeti.card_skeleton_finite_indecomposable_eq_card_maximalSpectrum`). This file computes it
+for a field $`k`, which has one class, and for $`k \times k`, which has two (the two factors). Hence
+$`k` and $`k \times k` are not Morita equivalent.
 -/
 
 open CategoryTheory
@@ -27,7 +29,7 @@ universe u
 
 variable (k : Type u) [Field k]
 
-/-- *not_isMoritaEquivalent_field_prod*: over a field `k` every finitely generated indecomposable
+/-- _not_isMoritaEquivalent_field_prod_: over a field `k` every finitely generated indecomposable
 module is isomorphic to `k`, while over `k × k` there are two of them up to isomorphism, one for
 each factor. Hence `k` and `k × k` are not Morita equivalent. -/
 example : Nat.card (Skeleton (ObjectProperty.FullSubcategory

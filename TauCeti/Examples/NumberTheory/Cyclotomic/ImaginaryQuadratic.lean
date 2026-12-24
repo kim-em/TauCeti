@@ -11,16 +11,20 @@ import TauCeti.NumberTheory.Cyclotomic.Basic
 import TauCeti.NumberTheory.Cyclotomic.RootsOfUnity
 import TauCeti.NumberTheory.NumberField.CMField.Extension
 
+set_option doc.verso true
+
 /-!
 # Checks: cyclotomic extensions of an imaginary quadratic field
 
-Let `K` be an imaginary quadratic field and `F = K(μ_n)`. Then `F` is abelian over `K` and over
-`ℚ`, and it is a CM field. If `5 ∤ n`, for instance `n = 3p` for a prime `p > 5`, then `F` contains
-no primitive fifth root of unity, although `K` itself may be ramified at `5`.
+Let $`K` be an imaginary quadratic field and $`F = K(\mu_n)`. Then $`F` is abelian over $`K` and
+over $`\mathbb{Q}`, and it is a CM field. If $`5 \nmid n`, for instance $`n = 3p` for a prime
+$`p > 5`, then $`F` contains no primitive fifth root of unity, although $`K` itself may be ramified
+at $`5`.
 
-These are the properties of the field `F = K(μ_{3p})` in the OpenAI preprint *Modularity of
-elliptic curves over imaginary quadratic fields* (4 October 2026), §5, p.11, where `ζ₅ ∉ F` is
-proved by bounding the ramification index at `5`; here it follows from a degree count.
+These are the properties of the field $`F = K(\mu_{3p})` in the OpenAI preprint *Modularity of
+elliptic curves over imaginary quadratic fields* (4 October 2026), §5, p.11, where
+$`\zeta_5 \notin F` is proved by bounding the ramification index at $`5`; here it follows from a
+degree count.
 -/
 
 namespace TauCeti.Examples.CyclotomicImaginaryQuadratic

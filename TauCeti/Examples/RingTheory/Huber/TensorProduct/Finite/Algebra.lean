@@ -11,6 +11,8 @@ import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import Mathlib.RingTheory.Flat.EquationalCriterion
 public import Mathlib.RingTheory.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # Checks for completed finite base change
 
@@ -39,7 +41,7 @@ noncomputable local instance unitTensorTopology : TopologicalSpace (A ⊗[A] A) 
 local instance : IsTopologicalRing (A ⊗[A] A) := IsModuleTopology.isTopologicalRing A _
 local instance : IsHuberRing (A ⊗[A] A) := IsHuberRing.of_isModuleTopology (A := A)
 
-/-- *baseChangeIso_identity*: the inverse comparison followed by the unit map
+/-- _baseChangeIso_identity_: the inverse comparison followed by the unit map
 multiplies the specified coefficients. -/
 example (c a : A) :
     Algebra.TensorProduct.rid A A A
@@ -48,7 +50,7 @@ example (c a : A) :
         (CompletedTensor.toCompletion A A A (c ⊗ₜ[A] a))) = a * c := by
   simp
 
-/-- *baseChangeIso_proper_plus*: the comparison cannot turn a coefficient outside
+/-- _baseChangeIso_proper_plus_: the comparison cannot turn a coefficient outside
 the chosen plus ring into an integral element. -/
 example (S : Pair A) {a : A} (ha : a ∉ S.plus) :
     CompletedTensor.baseChangeEquiv A A A
@@ -78,7 +80,7 @@ attribute [local instance 2000] Algebra.toSMul
 local instance : IsAdicHom (algebraMap ℤ (ℤ × ℤ)) :=
   IsAdicHom.of_discrete_iff.mpr inferInstance
 
-/-- *baseChangeIso_split*: the two ordered idempotents give the two ordered sheets. -/
+/-- _baseChangeIso_split_: the two ordered idempotents give the two ordered sheets. -/
 example (c₁ c₂ : ℤ) :
     (Algebra.TensorProduct.prodRight ℤ ℤ ℤ ℤ ℤ
       ((CompletedTensor.baseChangeEquiv ℤ ℤ (ℤ × ℤ)

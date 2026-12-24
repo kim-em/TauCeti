@@ -9,23 +9,25 @@ public import TauCeti.Probability.RandomizedSmoothing.MonteCarlo
 import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Analysis.SpecialFunctions.Gaussian.DecimalBounds
 
+set_option doc.verso true
+
 /-!
 # Checks for Monte Carlo certification
 
-With no samples the hit count and the Clopper–Pearson bound are `0`, so nothing is certified.
-For a constant classifier every sample is a hit, the bound is `α ^ (1 / N)`, and the certificate
-is true. At level `α = 0` the bound is `0`, so the failure event is empty. A constant selection
-rule reduces the selection stage to a fixed class, and with an empty selection sample every rule
-is constant. The selection sample must be independent of the estimation sample: with one sample at
-level `3 / 4`, reading the class from the estimation sample itself makes a half-space classifier
-with `x` on its boundary fail with probability `1`, while the same rule applied to an independent
-sample fails with probability at most `3 / 4`. With one sample at level `3 / 4` the largest radius
-is `σ Φ⁻¹ (3 / 4)`, and at level `1 / 2` no radius is returned. Two-point halfspace samples also
-check the requested class and the convention at the decision boundary. With `100000` samples at
-level `1 / 1000` the cap `Φ⁻¹ ((1 / 1000) ^ (1 / 100000))` lies in `(3.80, 3.83)`, so every
-returned radius is below `3.83 σ`, while a constant classifier returns a radius above `3.8 σ`.
-The decimal bounds come from the Mills ratio bounds on the Gaussian tail and the decimal values
-of `log 2`, `e⁻¹` and `(2π)^{-1/2}`.
+With no samples the hit count and the Clopper–Pearson bound are $`0`, so nothing is certified. For a
+constant classifier every sample is a hit, the bound is $`\alpha^{1 / N}`, and the certificate is
+true. At level $`\alpha = 0` the bound is $`0`, so the failure event is empty. A constant selection
+rule reduces the selection stage to a fixed class, and with an empty selection sample every rule is
+constant. The selection sample must be independent of the estimation sample: with one sample at
+level $`3 / 4`, reading the class from the estimation sample itself makes a half-space classifier
+with $`x` on its boundary fail with probability $`1`, while the same rule applied to an independent
+sample fails with probability at most $`3 / 4`. With one sample at level $`3 / 4` the largest radius
+is $`\sigma \Phi^{-1} (3 / 4)`, and at level $`1 / 2` no radius is returned. Two-point halfspace
+samples also check the requested class and the convention at the decision boundary. With $`100000`
+samples at level $`1 / 1000` the cap $`\Phi^{-1} ((1 / 1000)^{1 / 100000})` lies in $`(3.80, 3.83)`,
+so every returned radius is below $`3.83 \sigma`, while a constant classifier returns a radius above
+$`3.8 \sigma`. The decimal bounds come from the Mills ratio bounds on the Gaussian tail and the
+decimal values of $`\log 2`, $`e^{-1}` and $`(2\pi)^{-1/2}`.
 -/
 
 public section
@@ -160,8 +162,9 @@ example {σ : ℝ} {C : E → Fin 2} (hC : Measurable C) (x : E) :
 
 namespace TauCeti.Examples.RandomizedSmoothingMonteCarlo
 
-/-- The level `(1 / 1000) ^ (1 / 100000)` is `e^{-t}` with `t = log 1000 / 100000`, which lies in
-`(6.9074, 6.9081) × 10⁻⁵`, so the level lies in `(1 - 6.9081 × 10⁻⁵, 1 - 6.906 × 10⁻⁵)`. -/
+/-- The level $`(1 / 1000)^{1 / 100000}` is $`e^{-t}` with $`t = \log 1000 / 100000`, which lies in
+$`(6.9074, 6.9081) \times 10^{-5}`, so the level lies in
+$`(1 - 6.9081 \times 10^{-5}, 1 - 6.906 \times 10^{-5})`. -/
 theorem one_div_thousand_rpow_mem_Ioo :
     (1 / 1000 : ℝ) ^ ((1 : ℝ) / 100000) ∈ Ioo (1 - 6.9081e-5) (1 - 6.906e-5) := by
   -- `log 1000 = 10 log 2 - log 1.024`, and `3 / 128 ≤ log 1.024 ≤ 3 / 125`.
@@ -193,8 +196,9 @@ theorem one_div_thousand_rpow_mem_Ioo :
   have h4 : t * t < t * 6.9081e-5 := mul_lt_mul_of_pos_left ht1 ht0'
   exact ⟨by linarith only [hlo, ht1], by linarith only [hmul, h3, h4, ht0]⟩
 
-/-- `Φ(3.8) < 1 - 6.9081 × 10⁻⁵`, from the lower Mills ratio bound
-`3.8 φ(3.8) ≤ (1 + 3.8²) (1 - Φ(3.8))` and decimal bounds on `(2π)^{-1/2}` and `e^{-7.22}`. -/
+/-- $`\Phi(3.8) < 1 - 6.9081 \times 10^{-5}`, from the lower Mills ratio bound
+$`3.8 \varphi(3.8) \le (1 + 3.8^2) (1 - \Phi(3.8))` and decimal bounds on $`(2\pi)^{-1/2}` and
+$`e^{-7.22}`. -/
 theorem cdf_gaussianReal_three_point_eight_lt : cdf (gaussianReal 0 1) 3.8 < 1 - 6.9081e-5 := by
   have hL := mul_gaussianPDFReal_le_one_add_sq_mul_one_sub_cdf 3.8
   have hφ : gaussianPDFReal 0 1 3.8 = (√(2 * π))⁻¹ * (exp (-1) ^ 7 * exp (-0.22)) := by
@@ -210,8 +214,9 @@ theorem cdf_gaussianReal_three_point_eight_lt : cdf (gaussianReal 0 1) 3.8 < 1 -
   norm_num at hL hφlo ⊢
   linarith only [hL, hφlo]
 
-/-- `1 - 6.906 × 10⁻⁵ < Φ(3.83)`, from the Mills ratio bound `1 - Φ(3.83) < φ(3.83) / 3.83` and
-decimal bounds on `(2π)^{-1/2}` and `e^{-7.33445}`. -/
+/-- $`1 - 6.906 \times 10^{-5} < \Phi(3.83)`, from the Mills ratio bound
+$`1 - \Phi(3.83) < \varphi(3.83) / 3.83` and decimal bounds on $`(2\pi)^{-1/2}` and $`e^{-7.33445}`.
+-/
 theorem cdf_gaussianReal_three_point_eight_three_gt :
     1 - 6.906e-5 < cdf (gaussianReal 0 1) 3.83 := by
   have hU := one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div (r := 3.83) (by norm_num)
@@ -231,8 +236,8 @@ theorem cdf_gaussianReal_three_point_eight_three_gt :
   norm_num at hU hφhi ⊢
   linarith only [hU, hφhi]
 
-/-- The cap `Φ⁻¹ (α ^ (1 / N))` on the certified radius for `N = 100000` samples at level
-`α = 1 / 1000` lies in `(3.80, 3.83)`; its value is about `3.81`. -/
+/-- The cap $`\Phi^{-1} (\alpha^{1 / N})` on the certified radius for $`N = 100000` samples at level
+$`\alpha = 1 / 1000` lies in $`(3.80, 3.83)`; its value is about $`3.81`. -/
 theorem quantile_gaussianReal_rpow_mem_Ioo :
     (gaussianReal 0 1).quantile ((1 / 1000 : ℝ) ^ ((1 : ℝ) / 100000)) ∈ Ioo 3.8 3.83 := by
   have hp := one_div_thousand_rpow_mem_Ioo

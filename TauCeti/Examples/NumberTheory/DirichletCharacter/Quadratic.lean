@@ -12,14 +12,16 @@ import TauCeti.NumberTheory.DirichletCharacter.Dyadic.Classification
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 public import TauCeti.NumberTheory.DirichletCharacter.OddPrimePower.Quadratic
 
+set_option doc.verso true
+
 /-!
 # Local quadratic-character examples
 
 Worked computations of complex Dirichlet characters at levels 3, 9, 25, 4 and 16.
 At level nine, the two primitive characters of order three distinguish the complete character
 group from its quadratic subgroup. The level-three and level-twenty-five tables include
-nonunits, where the characters vanish. The level-four character `χ₄` shows that the odd-prime
-classification fails at `p = 2`, and the dyadic counts are `1, 1, 2, 4`. At level sixteen the
+nonunits, where the characters vanish. The level-four character $`\chi_4` shows that the odd-prime
+classification fails at $`p = 2`, and the dyadic counts are $`1, 1, 2, 4`. At level sixteen the
 four quadratic value triples exclude the all-minus-one triple.
 -/
 

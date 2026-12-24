@@ -9,11 +9,13 @@ public import TauCeti.RingTheory.AffineGrassmannian.Lattice.JetAction
 import TauCeti.RingTheory.AffineGrassmannian.Lattice.Stabilizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 
+set_option doc.verso true
+
 /-!
 # A lattice interval on which first-jet factorization fails
 
-The matrix `1 + XE₁₂` has trivial first jet, but moves the diagonal lattice with exponents
-`(1, -1)`. Thus first jets do not suffice for the interval between `XL₀` and `X⁻¹L₀`.
+The matrix $`1 + XE_{12}` has trivial first jet, but moves the diagonal lattice with exponents
+$`(1, -1)`. Thus first jets do not suffice for the interval between $`XL_0` and $`X^{-1}L_0`.
 The calculation works over every nonzero commutative ring, in particular over every field.
 Laurent series use Mathlib's localization algebra structure over power series.
 -/
@@ -69,8 +71,8 @@ example : diagonal ![1, -1]
 
 variable [Nontrivial R]
 
-/-- The arc `1 + XE₁₂` moves the lattice of `(1, -1)`, although its first jet is the identity.
-At entry `(0,1)`, preserving the lattice would require `X²` to divide `X`. -/
+/-- The arc $`1 + XE_{12}` moves the lattice of $`(1, -1)`, although its first jet is the identity.
+At entry $`(0,1)`, preserving the lattice would require $`X^2` to divide $`X`. -/
 theorem map_transvectionUnit_X_smul_diagonal_ne :
     GeneralLinearGroup.map (algebraMap R⟦X⟧ R⸨X⸩)
         (transvectionUnit (zero_ne_one : (0 : Fin 2) ≠ 1) (PowerSeries.X : R⟦X⟧)) •

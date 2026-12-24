@@ -9,6 +9,8 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 import TauCeti.RingTheory.Etale.PiTensorProduct
 import TauCeti.RingTheory.Etale.Idempotent
 
+set_option doc.verso true
+
 /-!
 # Checks for étale indexed tensor products
 

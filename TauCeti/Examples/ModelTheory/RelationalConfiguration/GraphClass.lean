@@ -9,20 +9,26 @@ public import Mathlib.Combinatorics.SimpleGraph.Operations
 public import Mathlib.ModelTheory.Order
 public import TauCeti.ModelTheory.RelationalConfiguration.GraphClass
 
+set_option doc.verso true
+
 /-!
 # Examples of codes of simple graphs
 
-The code of the empty graph on `ℕ` lies in `graphClass`; a code with `adj(0, 0)`, or with
-`adj(0, 1)` but not `adj(1, 0)`, does not. The codes of the one-edge graphs on `{0, 1}` and on
-`{5, 7}` are isomorphic, and the code of the one-edge graph is not isomorphic to that of the path
-`0 - 1 - 2`. The class is the range of the coding of simple graphs, membership depends only on
-the adjacency atoms, and it is an intersection of clopen sets, so closed and standard Borel.
+The code of the empty graph on $`\mathbb{N}` lies in
+{name}`TauCeti.RelationalConfiguration.graphClass`; a code with $`\operatorname{adj}(0, 0)`, or with
+$`\operatorname{adj}(0, 1)` but not $`\operatorname{adj}(1, 0)`, does not. The codes of the one-edge
+graphs on $`\{0, 1\}` and on $`\{5, 7\}` are isomorphic, and the code of the one-edge graph is not
+isomorphic to that of the path $`0 - 1 - 2`. The class is the range of the coding of simple graphs,
+membership depends only on the adjacency atoms, and it is an intersection of clopen sets, so closed
+and standard Borel.
 
-Borel completeness passes to unions but not to intersections: `graphClass` meets the class of the
-single code of the empty graph, which is isomorphism invariant and Borel, in that one code, and a
-class with one isomorphism class is not Borel complete. Renaming the symbol `adj` to the distinct
-binary symbol `le` of `Language.order` is a language equivalence, and the image of `graphClass`
-under it is Borel complete.
+Borel completeness passes to unions but not to intersections:
+{name}`TauCeti.RelationalConfiguration.graphClass` meets the class of the single code of the empty
+graph, which is isomorphism invariant and Borel, in that one code, and a class with one isomorphism
+class is not Borel complete. Renaming the symbol {name (full := FirstOrder.Language.adj)}`adj` to
+the distinct binary symbol {name (full := FirstOrder.Language.orderRel.le)}`le` of
+{name (full := FirstOrder.Language.order)}`Language.order` is a language equivalence, and the image
+of {name}`TauCeti.RelationalConfiguration.graphClass` under it is Borel complete.
 -/
 
 public section
@@ -63,7 +69,7 @@ example : ¬isoSetoid Language.graph ℕ (SimpleGraph.edge 0 1).toRelationalConf
   simp only [SimpleGraph.edge_adj] at h0 h2
   omega
 
-/-! ### The class as a set of codes -/
+/-! ## The class as a set of codes -/
 
 -- `graphClass` is the range of the coding of simple graphs.
 example : Set.range (SimpleGraph.toRelationalConfiguration :
@@ -109,7 +115,7 @@ example : StandardBorelSpace graphClass := inferInstance
 
 namespace TauCeti.Examples.ModelTheory.GraphClass
 
-/-- The class whose only member is the code of the empty graph on `ℕ`. -/
+/-- The class whose only member is the code of the empty graph on $`\mathbb{N}`. -/
 noncomputable def emptyGraphClass : Set (RelationalConfiguration Language.graph ℕ) :=
   {(⊥ : SimpleGraph ℕ).toRelationalConfiguration}
 
@@ -150,8 +156,8 @@ example : ¬BorelComplete (graphClass ∩ emptyGraphClass) := by
 
 /-! ### Renaming the symbol -/
 
-/-- Renaming `adj` to the binary symbol `le` of `Language.order` is an equivalence of
-languages. -/
+/-- Renaming {name}`adj` to the binary symbol {name (full := FirstOrder.Language.orderRel.le)}`le`
+of {name}`Language.order` is an equivalence of languages. -/
 def graphEquivOrder : Language.graph ≃ᴸ Language.order where
   toLHom := ⟨fun _ => isEmptyElim, fun _ r => by cases r; exact .le⟩
   invLHom := ⟨fun _ => isEmptyElim, fun _ r => by cases r; exact .adj⟩

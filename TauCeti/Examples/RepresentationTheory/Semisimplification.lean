@@ -10,15 +10,18 @@ import TauCeti.RepresentationTheory.Augmentation.Semisimple
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RepresentationTheory.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Examples: the semisimplification of a representation
 
 * An irreducible representation is equivalent to its semisimplification, and the
   semisimplification of the zero representation is zero.
 * The semisimplification is idempotent, and a representation with an irreducible subrepresentation
-  `W` and irreducible quotient `V/W` has semisimplification `W ⊕ V/W`.
-* In characteristic `p`, the regular representation of the cyclic group of order `p` (for `p = 2`
-  the action of `ℤ/2` on `𝔽₂²` by `(1 1; 0 1)` in the basis `e₀ + e₁, e₁`) has the
+  $`W` and irreducible quotient $`V/W` has semisimplification $`W \oplus V/W`.
+* In characteristic $`p`, the regular representation of the cyclic group of order $`p` (for $`p = 2`
+  the action of $`\mathbb{Z}/2` on $`\mathbb{F}_2^2` by
+  $`\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` in the basis $`e_0 + e_1, e_1`) has the
   characteristic polynomials of its semisimplification but is not equivalent to it.
 -/
 

@@ -10,14 +10,17 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 
 import Mathlib.RingTheory.PicardGroup
 
+set_option doc.verso true
+
 /-!
 # Checks for the Arakelov degree under base change
 
-For `K = ℚ`, `L = ℚ(i)` and `M = (ℤ, 2 |·|)`, `deg(M) = -log 2` and `deg(M_{𝓞 L}) = -2 log 2`,
-through `TauCeti.HermitianMetric.sectionDegree_baseChange`, computed with the generating section
-`1` and with the non-generating section `2`.
+For $`K = \mathbb{Q}`, $`L = \mathbb{Q}(i)` and $`M = (\mathbb{Z}, 2 |\cdot|)`, $`\deg(M) = -\log 2`
+and $`\deg(M_{\mathcal{O} L}) = -2 \log 2`, through
+{name}`TauCeti.HermitianMetric.sectionDegree_baseChange`, computed with the generating section $`1`
+and with the non-generating section $`2`.
 
-`ℚ(i)` is the model `QuadraticAlgebra ℚ (-1) 0`.
+$`\mathbb{Q}(i)` is the model {lean}`QuadraticAlgebra ℚ (-1) 0`.
 -/
 
 public section
@@ -31,14 +34,14 @@ local instance TauCeti.ArakelovBaseChangeChecks.instFactNotIsSquareNegOne :
 
 namespace TauCeti.ArakelovBaseChangeChecks
 
-/-- The Gaussian rationals `ℚ(i)`. -/
+/-- The Gaussian rationals $`\mathbb{Q}(i)`. -/
 abbrev L := QuadraticAlgebra ℚ ((-1 : ℤ) : ℚ) 0
 
-/-- The hermitian line `M = (ℤ, 2 |·|)` over `ℚ`. -/
+/-- The hermitian line $`M = (\mathbb{Z}, 2 |\cdot|)` over $`\mathbb{Q}`. -/
 noncomputable abbrev M : HermitianMetric ℚ (𝓞 ℚ) :=
   (HermitianMetric.trivial ℚ).rescale (-Real.log 2)
 
-/-- `deg(ℤ, 2 |·|) = -log 2`, computed with the generator `1`. -/
+/-- $`\deg(\mathbb{Z}, 2 |\cdot|) = -\log 2`, computed with the generator $`1`. -/
 theorem sectionDegree_M_one : M.sectionDegree 1 = -Real.log 2 := by
   rw [HermitianMetric.sectionDegree_rescale _ _ one_ne_zero,
     HermitianMetric.sectionDegree_trivial_one, Module.finrank_self]

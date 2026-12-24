@@ -10,18 +10,25 @@ import TauCeti.RingTheory.Perfectoid.Padic
 import TauCeti.RingTheory.Perfectoid.Pair
 import TauCeti.NumberTheory.Padics.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for perfectoid Tate rings from integral perfectoid rings
 
-These checks exercise `TauCeti.RingTheory.Perfectoid.Away` on `ℂ_p` regarded as `ℂ_p°[1/π]`, where
-`π ∈ ℂ_p°` satisfies `π ^ p = p`:
+These checks exercise {module}`TauCeti.RingTheory.Perfectoid.Away` on $`\mathbb{C}_p` regarded as
+$`\mathbb{C}_p^\circ[1/\pi]`, where $`\pi \in \mathbb{C}_p^\circ` satisfies $`\pi^p = p`:
 
-* `algebraMap_mul_mem_range_of_isPowerBounded` recovers `π x ∈ ℂ_p°` for power-bounded `x ∈ ℂ_p`;
-* `isUniform_of_dvd_of_pow_dvd_pow` and `isPerfectoidTateRing_of_bijective_frobeniusModPow` certify
-  uniformity and perfectoidness of `ℂ_p` purely from its integral perfectoid subring `ℂ_p°`;
-* `π⁻¹` satisfies the `n = 0` condition `π * π⁻¹ = 1 ∈ ℂ_p°` while failing power-boundedness,
-  showing that the `n = 0` condition alone in
-  `isPowerBounded_iff_forall_untilt_mul_mem_range` does not suffice.
+* {name (full := TauCeti.Huber.algebraMap_mul_mem_range_of_isPowerBounded)}`algebraMap_mul_mem_range_of_isPowerBounded`
+  recovers $`\pi x \in \mathbb{C}_p^\circ` for power-bounded $`x \in \mathbb{C}_p`;
+* {name (full := TauCeti.Huber.isUniform_of_dvd_of_pow_dvd_pow)}`isUniform_of_dvd_of_pow_dvd_pow`
+  and
+  {name (full := TauCeti.Perfectoid.isPerfectoidTateRing_of_bijective_frobeniusModPow)}`isPerfectoidTateRing_of_bijective_frobeniusModPow`
+  certify uniformity and perfectoidness of $`\mathbb{C}_p` purely from its integral perfectoid
+  subring $`\mathbb{C}_p^\circ`;
+* $`\pi^{-1}` satisfies the $`n = 0` condition $`\pi \cdot \pi^{-1} = 1 \in \mathbb{C}_p^\circ`
+  while failing power-boundedness, showing that the $`n = 0` condition alone in
+  {name (full := TauCeti.Perfectoid.isPowerBounded_iff_forall_untilt_mul_mem_range)}`isPowerBounded_iff_forall_untilt_mul_mem_range`
+  does not suffice.
 -/
 
 open Filter Ideal Topology TauCeti.Huber TauCeti.Perfectoid

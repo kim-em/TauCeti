@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.Huber.ModuleTopology.CompletedScalars
 public import TauCeti.RingTheory.Huber.Adic
 
+set_option doc.verso true
+
 /-!
 # Checks for completed scalar actions on finite modules
 
-For the integers with the `(p)`-adic topology, the constructed action on their completion
-agrees with multiplication, including when `p = 0` (discrete) or `p = 1` (indiscrete).
+For the integers with the $`(p)`-adic topology, the constructed action on their completion
+agrees with multiplication, including when $`p = 0` (discrete) or $`p = 1` (indiscrete).
 The general checks exercise the scalar tower, the completed-linear comparison and its inverse
 without unfolding their constructions.
 -/

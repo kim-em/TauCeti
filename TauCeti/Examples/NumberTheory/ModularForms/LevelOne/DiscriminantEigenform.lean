@@ -7,14 +7,18 @@ module
 
 import TauCeti.NumberTheory.ModularForms.LevelOne.DiscriminantEigenform
 
-/-!
-# Checks for the normalization of the Hecke eigenvalues of `Δ`
+set_option doc.verso true
 
-The first coefficients of `Δ` are `(τ(1), τ(2), τ(3), τ(4), τ(6)) = (1, -24, 252, -1472, -6048)`.
-They fix the arithmetic normalization of the Hecke eigenvalues: the prime-power recurrence, with
-the power `p ^ (k - 1)` of weight `12`, gives `τ(4) = τ(2)² - 2¹¹ = 576 - 2048`, and coprime
-multiplicativity gives `τ(6) = τ(2) τ(3) = -24 · 252`
-(`TauCeti.ModularForm.discriminant_qExpansion_coeff_four` and `_six`).
+/-!
+# Checks for the normalization of the Hecke eigenvalues of $`\Delta`
+
+The first coefficients of $`\Delta` are
+$`(\tau(1), \tau(2), \tau(3), \tau(4), \tau(6)) = (1, -24, 252, -1472, -6048)`. They fix the
+arithmetic normalization of the Hecke eigenvalues: the prime-power recurrence, with the power
+$`p^{k - 1}` of weight $`12`, gives $`\tau(4) = \tau(2)^2 - 2^{11} = 576 - 2048`, and coprime
+multiplicativity gives $`\tau(6) = \tau(2) \tau(3) = -24 \cdot 252`
+({name}`TauCeti.ModularForm.discriminant_qExpansion_coeff_four` and
+{name}`TauCeti.ModularForm.discriminant_qExpansion_coeff_six`).
 -/
 
 open UpperHalfPlane ModularForm TauCeti.ModularForm

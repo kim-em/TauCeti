@@ -11,26 +11,30 @@ public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.Place
 public import TauCeti.Topology.Algebra.Group.DiscontinuousSubgroup
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A number field is not discrete in its finite adeles
 
-The additive group `G_a(K) = K` of a number field `K` is not discrete in the finite adele ring
-`𝔸_{K,f}`. It meets the compact open integral adeles `∏_v 𝒪_v` in an infinite set, containing
-the natural numbers, so the criterion
-`AddSubgroup.discreteTopology_iff_finite_inter_of_isCompact` fails. This is the additive group
-`G_a`, read directly in the finite adele ring, for the criterion
-`TauCeti.AdelicPoints.discreteTopology_range_finiteDiagonal_iff`: the rational points of an affine
-group scheme need not be discrete in its finite adelic points, unlike in its full adelic points.
+The additive group $`G_a(K) = K` of a number field $`K` is not discrete in the finite adele ring
+$`\mathbb{A}_{K,f}`. It meets the compact open integral adeles $`\prod_v \mathcal{O}_v` in an
+infinite set, containing the natural numbers, so the criterion
+{name}`AddSubgroup.discreteTopology_iff_finite_inter_of_isCompact` fails. This is the additive group
+$`G_a`, read directly in the finite adele ring, for the criterion
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.AdelicPoints.Discrete")}`TauCeti.AdelicPoints.discreteTopology_range_finiteDiagonal_iff`:
+the rational points of an affine group scheme need not be discrete in its finite adelic points,
+unlike in its full adelic points.
 
 ## Main declarations
 
-* `TauCeti.FiniteAdelicDiscreteness.not_discreteTopology_range_algebraMap`: `K` is not discrete in
-  `𝔸_{K,f}`.
+* {forward}`TauCeti.FiniteAdelicDiscreteness.not_discreteTopology_range_algebraMap`: $`K` is not
+  discrete in $`\mathbb{A}_{K,f}`.
 
 ## References
 
-* A. Borel, *Some finiteness properties of adele groups over number fields*, Publ. Math. IHÉS 16
+* A. Borel, _Some finiteness properties of adele groups over number fields_, Publ. Math. IHÉS 16
   (1963), §1.8, p. 9.
 -/
 
@@ -43,7 +47,7 @@ namespace TauCeti.FiniteAdelicDiscreteness
 
 variable (K : Type*) [Field K] [NumberField K]
 
-/-- **A number field is not discrete in its finite adeles.** The diagonal copy of `K` meets the
+/-- *A number field is not discrete in its finite adeles.* The diagonal copy of {lean}`K` meets the
 compact open integral adeles in the infinitely many natural numbers. -/
 theorem not_discreteTopology_range_algebraMap :
     ¬ DiscreteTopology (algebraMap K 𝔸ᶠ[K]).range.toAddSubgroup := by

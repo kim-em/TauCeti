@@ -8,10 +8,12 @@ module
 import TauCeti.NumberTheory.Height.LinearForm
 import TauCeti.NumberTheory.NumberField.Global.Places.Rat
 
+set_option doc.verso true
+
 /-!
 # Tests of local linear-form height bounds
 
-The finite-place estimate needs its archimedean constant even at the `2`-adic place.
+The finite-place estimate needs its archimedean constant even at the $`2`-adic place.
 The height of an unnormalized linear-form value cannot be bounded by projective heights:
 scaling a vector changes that value but not its projective height.
 These examples also check the one-coordinate case and totalized division at a zero value.

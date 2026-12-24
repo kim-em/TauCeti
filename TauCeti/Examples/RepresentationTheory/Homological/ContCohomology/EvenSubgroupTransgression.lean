@@ -8,39 +8,51 @@ module
 public import TauCeti.Data.ZMod.TrivialAction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression.Character
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: prescribed restriction to `2ℤ ⊂ ℤ` and the transgression
+# Check: prescribed restriction to $`2\mathbb{Z} \subset \mathbb{Z}` and the transgression
 
-A Check of lifting through a finite central isogeny with prescribed restriction, in rank one
-with `q` trivial: `G = ℤ`, `N = 2ℤ` and `ρ_N(2) = -1`. A lift of `q` restricting to `ρ_N` on `N`
-is a homomorphism `ρ' : ℤ → D` with `ρ'(1)² = -1`. It exists for `D = μ₄` and not for `D = μ₂`,
-and correspondingly the transgression of `χ = ρ_N` vanishes for `μ₄` and not for `μ₂`.
+A Check of lifting through a finite central isogeny with prescribed restriction, in rank one with
+$`q` trivial: $`G = \mathbb{Z}`, $`N = 2\mathbb{Z}` and $`\rho_N(2) = -1`. A lift of $`q`
+restricting to $`\rho_N` on $`N` is a homomorphism $`\rho' : \mathbb{Z} \to D` with
+$`\rho'(1)^2 = -1`. It exists for $`D = \mu_4` and not for $`D = \mu_2`, and correspondingly the
+transgression of $`\chi = \rho_N` vanishes for $`\mu_4` and not for $`\mu_2`.
 
-The cyclic groups are written additively, `μ₄ ≅ ℤ/4` and `μ₂ ≅ ℤ/2` with `-1` corresponding to
-`2` and to `1`, and `ℤ` acts trivially. So `χ` is the character `2k ↦ 2k` of `2ℤ` into `ℤ/4`, the
-restriction of reduction modulo `4`, and the character `2k ↦ k` into `ℤ/2`. By the character
-criterion `TauCeti.ContCohomology.discreteTransgression_eq_zero_iff_exists_extension`, the
-transgression `tg(χ) ∈ H²(ℤ ⧸ 2ℤ, D)` vanishes exactly when `χ` extends to `ℤ`: reduction
-modulo `4` extends the first, while every homomorphism `ℤ → ℤ/2` kills `2`.
+The cyclic groups are written additively, $`\mu_4 \cong \mathbb{Z}/4` and
+$`\mu_2 \cong \mathbb{Z}/2` with $`-1` corresponding to $`2` and to $`1`, and $`\mathbb{Z}` acts
+trivially. So $`\chi` is the character $`2k \mapsto 2k` of $`2\mathbb{Z}` into $`\mathbb{Z}/4`, the
+restriction of reduction modulo $`4`, and the character $`2k \mapsto k` into $`\mathbb{Z}/2`. By the
+character criterion
+{name}`TauCeti.ContCohomology.discreteTransgression_eq_zero_iff_exists_extension`, the transgression
+$`tg(\chi) \in H^2(\mathbb{Z} / 2\mathbb{Z}, D)` vanishes exactly when $`\chi` extends to
+$`\mathbb{Z}`: reduction modulo $`4` extends the first, while every homomorphism
+$`\mathbb{Z} \to \mathbb{Z}/2` kills $`2`.
 
-Correspondingly `tg(χ)` is the class of `-1` in `H²(ℤ ⧸ 2ℤ, D) ≃ D / D²`
-(`TauCeti.ContCohomology.explicitH2CyclicEquiv`): by
-`TauCeti.ContCohomology.explicitH2CyclicEquiv_discreteTransgression_of_smul_eq_self` it is the
-class of `χ(2)⁻¹ = (-1)⁻¹ = -1`, written `-χ(2)` additively. It is the class of `2` in
-`(ℤ/4) / 2 (ℤ/4)`, which is zero, and of `1` in `ℤ/2`, which is not.
+Correspondingly $`tg(\chi)` is the class of $`-1` in
+$`H^2(\mathbb{Z} / 2\mathbb{Z}, D) \simeq D / D^2`
+({name}`TauCeti.ContCohomology.explicitH2CyclicEquiv`): by
+{name}`TauCeti.ContCohomology.explicitH2CyclicEquiv_discreteTransgression_of_smul_eq_self` it is the
+class of $`\chi(2)^{-1} = (-1)^{-1} = -1`, written $`-\chi(2)` additively. It is the class of $`2`
+in $`(\mathbb{Z}/4) / 2 (\mathbb{Z}/4)`, which is zero, and of $`1` in $`\mathbb{Z}/2`, which is
+not.
 
 ## Main results
 
-* `TauCeti.Examples.EvenSubgroupTransgression.discreteTransgression_classZModFour`: the
-  transgression of `χ` with values in `μ₄ ≅ ℤ/4` vanishes.
-* `TauCeti.Examples.EvenSubgroupTransgression.discreteTransgression_classZModTwo_ne_zero`: the
-  transgression of `χ` with values in `μ₂ ≅ ℤ/2` does not vanish.
-* `TauCeti.Examples.EvenSubgroupTransgression.not_exists_extension_charZModTwo`: no homomorphism
-  `ℤ → ℤ/2` restricts to `χ`, that is, no `ρ' : ℤ → μ₂` has `ρ'(1)² = -1`.
-* `explicitH2CyclicEquiv_discreteTransgression_classZModFour` and
-  `explicitH2CyclicEquiv_discreteTransgression_classZModTwo` (in the namespace
-  `TauCeti.Examples.EvenSubgroupTransgression`): `tg(χ)` is the class of `-1` in `D / D²`.
+* {forward}`TauCeti.Examples.EvenSubgroupTransgression.discreteTransgression_classZModFour`: the
+  transgression of $`\chi` with values in $`\mu_4 \cong \mathbb{Z}/4` vanishes.
+* {forward}`TauCeti.Examples.EvenSubgroupTransgression.discreteTransgression_classZModTwo_ne_zero`:
+  the transgression of $`\chi` with values in $`\mu_2 \cong \mathbb{Z}/2` does not vanish.
+* {forward}`TauCeti.Examples.EvenSubgroupTransgression.not_exists_extension_charZModTwo`: no
+  homomorphism $`\mathbb{Z} \to \mathbb{Z}/2` restricts to $`\chi`, that is, no
+  $`\rho' : \mathbb{Z} \to \mu_2` has $`\rho'(1)^2 = -1`.
+* {forward (full := TauCeti.Examples.EvenSubgroupTransgression.explicitH2CyclicEquiv_discreteTransgression_classZModFour)}`explicitH2CyclicEquiv_discreteTransgression_classZModFour`
+  and
+  {forward (full := TauCeti.Examples.EvenSubgroupTransgression.explicitH2CyclicEquiv_discreteTransgression_classZModTwo)}`explicitH2CyclicEquiv_discreteTransgression_classZModTwo`
+  (in the namespace TauCeti.Examples.EvenSubgroupTransgression): $`tg(\chi)` is the class of $`-1`
+  in $`D / D^2`.
 -/
 
 public section
@@ -51,7 +63,7 @@ open Multiplicative TauCeti.ContCohomology
 
 namespace TauCeti.Examples.EvenSubgroupTransgression
 
-/-- The subgroup `2ℤ` of `ℤ`, written multiplicatively. -/
+/-- The subgroup $`2\mathbb{Z}` of $`\mathbb{Z}`, written multiplicatively. -/
 abbrev evenSubgroup : Subgroup (Multiplicative ℤ) :=
   Subgroup.zpowers (ofAdd 2)
 
@@ -59,23 +71,24 @@ theorem two_dvd_toAdd (n : evenSubgroup) : (2 : ℤ) ∣ toAdd (n : Multiplicati
   obtain ⟨_, k, rfl⟩ := n
   exact ⟨k, by simp [mul_comm]⟩
 
-/-- The generator `2` of `2ℤ`. -/
+/-- The generator $`2` of $`2\mathbb{Z}`. -/
 abbrev two : evenSubgroup :=
   ⟨ofAdd 2, Subgroup.mem_zpowers _⟩
 
-/-! ### `D = μ₄ ≅ ℤ/4` -/
+/-! ### $`D = \mu_4 \cong \mathbb{Z}/4` -/
 
-/-- The trivial action of `ℤ` on `ℤ/4`. -/
+/-- The trivial action of $`\mathbb{Z}` on $`\mathbb{Z}/4`. -/
 local instance trivialActionZModFour : DistribMulAction (Multiplicative ℤ) (ZMod 4) :=
   trivialZModAction 4 _
 
-/-- The trivial action of `ℤ` on `ℤ/4` is continuous for the discrete topologies. -/
+/-- The trivial action of $`\mathbb{Z}` on $`\mathbb{Z}/4` is continuous for the discrete
+topologies. -/
 local instance continuousSMulZModFour : ContinuousSMul (Multiplicative ℤ) (ZMod 4) :=
   ⟨continuous_of_discreteTopology⟩
 
 theorem smul_eq_self_zModFour (g : Multiplicative ℤ) (m : ZMod 4) : g • m = m := rfl
 
-/-- Reduction modulo `4`, `ℤ → ℤ/4`. -/
+/-- Reduction modulo $`4`, $`\mathbb{Z} \to \mathbb{Z}/4`. -/
 def reduceFour : Multiplicative ℤ →* Multiplicative (ZMod 4) :=
   (Int.castAddHom (ZMod 4)).toMultiplicative
 
@@ -83,8 +96,8 @@ def reduceFour : Multiplicative ℤ →* Multiplicative (ZMod 4) :=
 theorem reduceFour_apply (n : Multiplicative ℤ) : reduceFour n = ofAdd ((toAdd n : ℤ) : ZMod 4) :=
   (rfl)
 
-/-- The character `χ : 2ℤ → μ₄ ≅ ℤ/4`, `2k ↦ 2k`, with `χ(2) = 2`, the element corresponding to
-`-1 ∈ μ₄`. -/
+/-- The character $`\chi : 2\mathbb{Z} \to \mu_4 \cong \mathbb{Z}/4`, $`2k \mapsto 2k`, with
+$`\chi(2) = 2`, the element corresponding to $`-1 \in \mu_4`. -/
 def charZModFour : evenSubgroup →ₜ* Multiplicative (ZMod 4) where
   toMonoidHom := reduceFour.comp evenSubgroup.subtype
   continuous_toFun := continuous_of_discreteTopology
@@ -96,34 +109,36 @@ theorem charZModFour_apply (n : evenSubgroup) : charZModFour n = reduceFour n :=
 theorem charZModFour_two : charZModFour two = ofAdd 2 := by
   simp
 
-/-- The class of `charZModFour` in `H¹(2ℤ, ℤ/4)`, invariant under conjugation by `ℤ`. -/
+/-- The class of {name}`charZModFour` in $`H^1(2\mathbb{Z}, \mathbb{Z}/4)`, invariant under
+conjugation by $`\mathbb{Z}`. -/
 def classZModFour : H1ConjInvariants (Multiplicative ℤ) (ZMod 4) evenSubgroup :=
   ⟨(H1EquivOfSmulEqSelf (fun (n : evenSubgroup) (m : ZMod 4) ↦ smul_eq_self_zModFour n m)).symm
       (Additive.ofMul charZModFour),
     mem_H1ConjInvariants_of_smul_eq_self_of_le_center smul_eq_self_zModFour
       (le_top.trans_eq CommGroup.center_eq_top.symm) _⟩
 
-/-- **For `D = μ₄` the transgression of `χ` vanishes**: reduction modulo `4` extends `χ`, that is,
-`ρ'(1) = i` has `ρ'(1)² = -1`. -/
+/-- *For $`D = \mu_4` the transgression of $`\chi` vanishes*: reduction modulo $`4` extends $`\chi`,
+that is, $`\rho'(1) = i` has $`\rho'(1)^2 = -1`. -/
 theorem discreteTransgression_classZModFour :
     discreteTransgression (Multiplicative ℤ) (ZMod 4) evenSubgroup classZModFour = 0 := by
   rw [discreteTransgression_eq_zero_iff_exists_extension smul_eq_self_zModFour]
   exact ⟨reduceFour, fun n ↦ by simp [classZModFour]⟩
 
-/-! ### `D = μ₂ ≅ ℤ/2` -/
+/-! ### $`D = \mu_2 \cong \mathbb{Z}/2` -/
 
-/-- The trivial action of `ℤ` on `ℤ/2`. -/
+/-- The trivial action of $`\mathbb{Z}` on $`\mathbb{Z}/2`. -/
 local instance trivialActionZModTwo : DistribMulAction (Multiplicative ℤ) (ZMod 2) :=
   trivialZModAction 2 _
 
-/-- The trivial action of `ℤ` on `ℤ/2` is continuous for the discrete topologies. -/
+/-- The trivial action of $`\mathbb{Z}` on $`\mathbb{Z}/2` is continuous for the discrete
+topologies. -/
 local instance continuousSMulZModTwo : ContinuousSMul (Multiplicative ℤ) (ZMod 2) :=
   ⟨continuous_of_discreteTopology⟩
 
 theorem smul_eq_self_zModTwo (g : Multiplicative ℤ) (m : ZMod 2) : g • m = m := rfl
 
-/-- The character `χ : 2ℤ → μ₂ ≅ ℤ/2`, `2k ↦ k`, with `χ(2) = 1`, the element corresponding to
-`-1 ∈ μ₂`. -/
+/-- The character $`\chi : 2\mathbb{Z} \to \mu_2 \cong \mathbb{Z}/2`, $`2k \mapsto k`, with
+$`\chi(2) = 1`, the element corresponding to $`-1 \in \mu_2`. -/
 def charZModTwo : evenSubgroup →ₜ* Multiplicative (ZMod 2) where
   toFun n := ofAdd (((toAdd (n : Multiplicative ℤ) / 2 : ℤ)) : ZMod 2)
   map_one' := by simp
@@ -140,15 +155,17 @@ theorem charZModTwo_apply (n : evenSubgroup) :
 theorem charZModTwo_two : charZModTwo two = ofAdd 1 := by
   simp
 
-/-- The class of `charZModTwo` in `H¹(2ℤ, ℤ/2)`, invariant under conjugation by `ℤ`. -/
+/-- The class of {name}`charZModTwo` in $`H^1(2\mathbb{Z}, \mathbb{Z}/2)`, invariant under
+conjugation by $`\mathbb{Z}`. -/
 def classZModTwo : H1ConjInvariants (Multiplicative ℤ) (ZMod 2) evenSubgroup :=
   ⟨(H1EquivOfSmulEqSelf (fun (n : evenSubgroup) (m : ZMod 2) ↦ smul_eq_self_zModTwo n m)).symm
       (Additive.ofMul charZModTwo),
     mem_H1ConjInvariants_of_smul_eq_self_of_le_center smul_eq_self_zModTwo
       (le_top.trans_eq CommGroup.center_eq_top.symm) _⟩
 
-/-- **No `ρ' : ℤ → μ₂` restricts to `χ`**: every homomorphism `ℤ → ℤ/2` kills `2`, since
-`x + x = 0` in `ℤ/2`, while `χ(2) = 1`. -/
+/-- *No $`\rho' : \mathbb{Z} \to \mu_2` restricts to $`\chi`*: every homomorphism
+$`\mathbb{Z} \to \mathbb{Z}/2` kills $`2`, since $`x + x = 0` in $`\mathbb{Z}/2`, while
+$`\chi(2) = 1`. -/
 theorem not_exists_extension_charZModTwo :
     ¬ ∃ ψ : Multiplicative ℤ →* Multiplicative (ZMod 2),
       ∀ n : evenSubgroup, ψ n = charZModTwo n := by
@@ -161,15 +178,15 @@ theorem not_exists_extension_charZModTwo :
   induction x using Multiplicative.rec with
   | ofAdd a => revert a h; decide
 
-/-- **For `D = μ₂` the transgression of `χ` does not vanish.** -/
+/-- *For $`D = \mu_2` the transgression of $`\chi` does not vanish.* -/
 theorem discreteTransgression_classZModTwo_ne_zero :
     discreteTransgression (Multiplicative ℤ) (ZMod 2) evenSubgroup classZModTwo ≠ 0 := by
   rw [Ne, discreteTransgression_eq_zero_iff_exists_extension smul_eq_self_zModTwo]
   simpa [classZModTwo] using not_exists_extension_charZModTwo
 
-/-! ### The transgression in `H²(ℤ ⧸ 2ℤ, D) ≃ D / D²` -/
+/-! ### The transgression in $`H^2(\mathbb{Z} / 2\mathbb{Z}, D) \simeq D / D^2` -/
 
-/-- The generator `1 + 2ℤ` of `ℤ ⧸ 2ℤ`. -/
+/-- The generator $`1 + 2\mathbb{Z}` of $`\mathbb{Z} / 2\mathbb{Z}`. -/
 abbrev oneMod : Multiplicative ℤ ⧸ evenSubgroup :=
   ((ofAdd 1 : Multiplicative ℤ) : Multiplicative ℤ ⧸ evenSubgroup)
 
@@ -194,22 +211,23 @@ theorem orderOf_oneMod : orderOf oneMod = 2 := by
   simp only [← ofAdd_zsmul, toAdd_ofAdd, smul_eq_mul] at h
   omega
 
-/-- `ℤ ⧸ 2ℤ` is finite: it is generated by `oneMod`, of order two. -/
+/-- $`\mathbb{Z} / 2\mathbb{Z}` is finite: it is generated by {name}`oneMod`, of order two. -/
 instance finite_quotient_evenSubgroup : Finite (Multiplicative ℤ ⧸ evenSubgroup) :=
   haveI : Finite (Subgroup.zpowers oneMod) :=
     (isOfFinOrder_iff_pow_eq_one.mpr ⟨2, two_pos, oneMod_pow_two⟩).finite_zpowers
   Finite.of_equiv _ (Equiv.subtypeUnivEquiv mem_zpowers_oneMod)
 
-/-- A choice of `Fintype` structure on `ℤ ⧸ 2ℤ`. -/
+/-- A choice of {name}`Fintype` structure on $`\mathbb{Z} / 2\mathbb{Z}`. -/
 noncomputable local instance fintypeQuotientEvenSubgroup :
     Fintype (Multiplicative ℤ ⧸ evenSubgroup) :=
   Fintype.ofFinite _
 
 attribute [local instance] TauCeti.continuousSMul_quotient_fixedPoints_of_discreteTopology
 
-/-- **For `D = μ₄` the transgression of `χ` is the class of `-1`**: under
-`H²(ℤ ⧸ 2ℤ, ℤ/4) ≃ (ℤ/4) / 2 (ℤ/4)`, `tg(χ)` is the class of `2`, the element corresponding to
-`-1 ∈ μ₄`; it is zero since `2 = 2 · 1`. -/
+/-- *For $`D = \mu_4` the transgression of $`\chi` is the class of $`-1`*: under
+$`H^2(\mathbb{Z} / 2\mathbb{Z}, \mathbb{Z}/4) \simeq (\mathbb{Z}/4) / 2 (\mathbb{Z}/4)`, $`tg(\chi)`
+is the class of $`2`, the element corresponding to $`-1 \in \mu_4`; it is zero since
+$`2 = 2 \cdot 1`. -/
 theorem explicitH2CyclicEquiv_discreteTransgression_classZModFour :
     explicitH2CyclicEquiv (Multiplicative ℤ ⧸ evenSubgroup)
         (FixedPoints.addSubgroup evenSubgroup (ZMod 4)) oneMod mem_zpowers_oneMod
@@ -222,9 +240,9 @@ theorem explicitH2CyclicEquiv_discreteTransgression_classZModFour :
   ext
   simpa [orderOf_oneMod, ← ofAdd_nsmul] using (by decide : (-2 : ZMod 4) = 2)
 
-/-- **For `D = μ₂` the transgression of `χ` is the class of `-1`**: under
-`H²(ℤ ⧸ 2ℤ, ℤ/2) ≃ (ℤ/2) / 2 (ℤ/2) = ℤ/2`, `tg(χ)` is the class of `1`, the element corresponding
-to `-1 ∈ μ₂`. -/
+/-- *For $`D = \mu_2` the transgression of $`\chi` is the class of $`-1`*: under
+$`H^2(\mathbb{Z} / 2\mathbb{Z}, \mathbb{Z}/2) \simeq (\mathbb{Z}/2) / 2 (\mathbb{Z}/2) = \mathbb{Z}/2`,
+$`tg(\chi)` is the class of $`1`, the element corresponding to $`-1 \in \mu_2`. -/
 theorem explicitH2CyclicEquiv_discreteTransgression_classZModTwo :
     explicitH2CyclicEquiv (Multiplicative ℤ ⧸ evenSubgroup)
         (FixedPoints.addSubgroup evenSubgroup (ZMod 2)) oneMod mem_zpowers_oneMod

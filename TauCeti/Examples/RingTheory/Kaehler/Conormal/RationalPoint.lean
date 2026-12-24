@@ -9,22 +9,32 @@ public import TauCeti.RingTheory.Kaehler.Conormal
 public import TauCeti.RingTheory.Ideal.Cotangent.Span
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.Polynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the conormal map at a rational point needs no Noetherian hypothesis
 
-Tau Ceti's `AlgHom.kerCotangentToTensor_residueField_bijective` says that for a `k`-algebra `A`
-with a `k`-point `φ`, the local ring `R = A_𝔭` at `𝔭 = ker φ` has bijective conormal map
-`𝔪/𝔪² → κ ⊗[R] Ω[R⁄k]`, with no Noetherian hypothesis on `A`. It sends the class of `a ∈ 𝔭` to
-`1 ⊗ da` (`KaehlerDifferential.kerCotangentToTensor_toCotangent`). Concretely:
+Tau Ceti's {name}`AlgHom.kerCotangentToTensor_residueField_bijective` says that for a $`k`-algebra
+$`A` with a $`k`-point $`\varphi`, the local ring $`R = A_{\mathfrak{p}}` at
+$`\mathfrak{p} = \ker \varphi` has bijective conormal map
+$`\mathfrak{m}/\mathfrak{m}^2 \to \kappa \otimes_R \Omega_{R/k}`, with no Noetherian hypothesis on
+$`A`. It sends the class of $`a \in \mathfrak{p}` to $`1 \otimes da`
+({name}`KaehlerDifferential.kerCotangentToTensor_toCotangent`). Concretely:
 
-* for `R = k`, both sides are zero (`subsingleton_cotangent_self`,
-  `subsingleton_tensor_self`);
-* for `R = k[x]_(x)` the class of `x`, which spans `𝔪/𝔪²`, maps to `1 ⊗ dx`
-  (`polynomial_span_toCotangent_X_eq_top`, `polynomial_kerCotangentToTensor_X`);
-* for the non-Noetherian `R = k[x₀, x₁, …]` localized at `(x₀, x₁, …)` the conormal map is still
-  bijective (`mvPolynomial_kerCotangentToTensor_bijective`), sending the class of `xᵢ` to
-  `1 ⊗ dxᵢ` (`mvPolynomial_kerCotangentToTensor_X`).
+* for $`R = k`, both sides are zero
+  ({forward (full := TauCeti.ConormalRationalPointExample.subsingleton_cotangent_self)}`subsingleton_cotangent_self`,
+  {forward (full := TauCeti.ConormalRationalPointExample.subsingleton_tensor_self)}`subsingleton_tensor_self`);
+* for $`R = k[x]_x` the class of $`x`, which spans $`\mathfrak{m}/\mathfrak{m}^2`, maps to
+  $`1 \otimes dx`
+  ({forward (full := TauCeti.ConormalRationalPointExample.polynomial_span_toCotangent_X_eq_top)}`polynomial_span_toCotangent_X_eq_top`,
+  {forward (full := TauCeti.ConormalRationalPointExample.polynomial_kerCotangentToTensor_X)}`polynomial_kerCotangentToTensor_X`);
+* for the non-Noetherian $`R = k[x_0, x_1, \ldots]` localized at $`(x_0, x_1, \ldots)` the conormal
+  map is still bijective
+  ({forward (full := TauCeti.ConormalRationalPointExample.mvPolynomial_kerCotangentToTensor_bijective)}`mvPolynomial_kerCotangentToTensor_bijective`),
+  sending the class of $`x_i` to $`1 \otimes dx_i`
+  ({forward (full := TauCeti.ConormalRationalPointExample.mvPolynomial_kerCotangentToTensor_X)}`mvPolynomial_kerCotangentToTensor_X`).
 
 The Stacks Project, Lemma 10.140.4 (Tag 00TU), states injectivity for Noetherian rings only.
 -/
@@ -41,20 +51,21 @@ variable {k : Type*} [Field k]
 
 attribute [local instance] RingHom.ker_isPrime
 
-/-- The local ring `A_𝔭` of a `k`-algebra `A` at the kernel `𝔭` of a `k`-point `φ`. -/
+/-- The local ring $`A_{\mathfrak{p}}` of a {lean}`k`-algebra {lean}`A` at the kernel
+$`\mathfrak{p}` of a {lean}`k`-point {lean}`φ`. -/
 abbrev LocalRingAt {A : Type*} [CommRing A] [Algebra k A] (φ : A →ₐ[k] k) : Type _ :=
   Localization.AtPrime (RingHom.ker (φ : A →+* k))
 
 section Field
 
-/-- For `R = k` the conormal module is zero. -/
+/-- For $`R = k` the conormal module is zero. -/
 theorem subsingleton_cotangent_self :
     Subsingleton (RingHom.ker (algebraMap k (ResidueField k))).Cotangent :=
   (Ideal.cotangent_subsingleton_iff _).mpr <| by
     rw [(RingHom.injective_iff_ker_eq_bot _).mp (algebraMap k (ResidueField k)).injective]
     exact IsIdempotentElem.zero
 
-/-- For `R = k` the fibre of the differentials is zero. -/
+/-- For $`R = k` the fibre of the differentials is zero. -/
 theorem subsingleton_tensor_self : Subsingleton (ResidueField k ⊗[k] Ω[k⁄k]) :=
   inferInstance
 
@@ -64,11 +75,11 @@ section Polynomial
 
 open Polynomial
 
-/-- The `k`-point `x ↦ 0` of `k[x]`. -/
+/-- The {lean}`k`-point $`x \mapsto 0` of $`k[x]`. -/
 abbrev evalZero : k[X] →ₐ[k] k :=
   Polynomial.aeval 0
 
-/-- The image of `x` in `R = k[x]_(x)` lies in the maximal ideal, the kernel of `R → κ`. -/
+/-- The image of $`x` in $`R = k[x]_x` lies in the maximal ideal, the kernel of $`R \to \kappa`. -/
 theorem algebraMap_X_mem_ker_residueField :
     algebraMap k[X] (LocalRingAt (evalZero (k := k))) X ∈
       RingHom.ker (algebraMap _ (ResidueField (LocalRingAt (evalZero (k := k))))) := by
@@ -76,7 +87,7 @@ theorem algebraMap_X_mem_ker_residueField :
   exact (IsLocalization.AtPrime.to_map_mem_maximal_iff _
     (RingHom.ker (evalZero (k := k) : k[X] →+* k)) _).mpr (by simp)
 
-/-- For `R = k[x]_(x)`, the conormal map sends the class of `x` to `1 ⊗ dx`. -/
+/-- For $`R = k[x]_x`, the conormal map sends the class of $`x` to $`1 \otimes dx`. -/
 theorem polynomial_kerCotangentToTensor_X :
     kerCotangentToTensor k (LocalRingAt (evalZero (k := k)))
         (ResidueField (LocalRingAt (evalZero (k := k))))
@@ -85,7 +96,7 @@ theorem polynomial_kerCotangentToTensor_X :
       1 ⊗ₜ D k _ (algebraMap k[X] (LocalRingAt (evalZero (k := k))) X) :=
   kerCotangentToTensor_toCotangent _ _ _ _
 
-/-- For `R = k[x]_(x)`, the class of `x` spans `𝔪/𝔪²`. -/
+/-- For $`R = k[x]_x`, the class of $`x` spans $`\mathfrak{m}/\mathfrak{m}^2`. -/
 theorem polynomial_span_toCotangent_X_eq_top :
     Submodule.span (LocalRingAt (evalZero (k := k)))
         {(RingHom.ker (algebraMap _ (ResidueField (LocalRingAt (evalZero (k := k)))))).toCotangent
@@ -109,12 +120,12 @@ end Polynomial
 
 section MvPolynomial
 
-/-- The `k`-point `0` of `k[x₀, x₁, …]`. -/
+/-- The {lean}`k`-point $`0` of $`k[x_0, x_1, \ldots]`. -/
 abbrev mvEvalZero : MvPolynomial ℕ k →ₐ[k] k :=
   MvPolynomial.aeval 0
 
-/-- The image of each `xᵢ` in `R = k[x₀, x₁, …]_(x₀, x₁, …)` lies in the maximal ideal, the kernel
-of `R → κ`. -/
+/-- The image of each $`x_i` in $`R = k[x_0, x_1, \ldots]_{x_0, x_1, \ldots}` lies in the maximal
+ideal, the kernel of $`R \to \kappa`. -/
 theorem mvPolynomial_algebraMap_X_mem_ker_residueField (i : ℕ) :
     algebraMap (MvPolynomial ℕ k) (LocalRingAt (mvEvalZero (k := k))) (MvPolynomial.X i) ∈
       RingHom.ker (algebraMap _ (ResidueField (LocalRingAt (mvEvalZero (k := k))))) := by
@@ -123,15 +134,15 @@ theorem mvPolynomial_algebraMap_X_mem_ker_residueField (i : ℕ) :
     (RingHom.ker (mvEvalZero (k := k) : MvPolynomial ℕ k →+* k)) _).mpr
     (by simp [RingHom.mem_ker])
 
-/-- For `R = k[x₀, x₁, …]` localized at `(x₀, x₁, …)`, which is not Noetherian, the conormal map is
-bijective. -/
+/-- For $`R = k[x_0, x_1, \ldots]` localized at $`(x_0, x_1, \ldots)`, which is not Noetherian, the
+conormal map is bijective. -/
 theorem mvPolynomial_kerCotangentToTensor_bijective :
     Function.Bijective (kerCotangentToTensor k (LocalRingAt (mvEvalZero (k := k)))
       (ResidueField (LocalRingAt (mvEvalZero (k := k))))) :=
   mvEvalZero.kerCotangentToTensor_residueField_bijective
 
-/-- For `R = k[x₀, x₁, …]` localized at `(x₀, x₁, …)`, the conormal map sends the class of `xᵢ`
-to `1 ⊗ dxᵢ`. -/
+/-- For $`R = k[x_0, x_1, \ldots]` localized at $`(x_0, x_1, \ldots)`, the conormal map sends the
+class of $`x_i` to $`1 \otimes dx_i`. -/
 theorem mvPolynomial_kerCotangentToTensor_X (i : ℕ) :
     kerCotangentToTensor k (LocalRingAt (mvEvalZero (k := k)))
         (ResidueField (LocalRingAt (mvEvalZero (k := k))))

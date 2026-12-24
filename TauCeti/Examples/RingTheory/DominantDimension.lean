@@ -10,34 +10,39 @@ public import TauCeti.RingTheory.DominantDimension.Basic
 import TauCeti.Algebra.DualNumber.Trace
 import TauCeti.Examples.RepresentationTheory.ArtinAlgebra.UpperTriangular.Nakayama
 import TauCeti.RingTheory.Morita.Tachikawa.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests: dominant dimensions of small rings
 
-The dominant dimension `dom.dim Γ` (`TauCeti.dominantDimension`) is the supremum of the `n` for
-which the left regular module has a coresolution `0 → Γ → I⁰ → ⋯ → Iⁿ⁻¹` whose terms are all
-projective and injective. This file computes it for four rings.
+The dominant dimension $`\operatorname{dom.dim} \Gamma` ({name}`TauCeti.dominantDimension`) is the
+supremum of the $`n` for which the left regular module has a coresolution
+$`0 \to \Gamma \to I^0 \to \cdots \to I^{n-1}` whose terms are all projective and injective. This
+file computes it for four rings.
 
-* A left self-injective ring has dominant dimension `⊤`. This applies to the dual numbers `k[ε]`
-  over a field, which are a Frobenius algebra, and to the zero ring.
-* `dominantDimension ℤ = 0`, since the only projective-injective `ℤ`-module is `0`. The flat
-  version of the dominant dimension is `1` for `ℤ`, so the two notions differ outside Artin
-  algebras.
-* Over a field `k`, the upper triangular algebra `T₂(k)`, the path algebra of `• → •`, has
-  dominant dimension `1`. The second column `P₁` is projective, injective (over a field) and
-  faithful, so `T₂(k)` embeds into a sum of copies of it and `dom.dim T₂(k) ≥ 1`. The upper bound
-  `dom.dim T₂(k) < 2` holds over every nontrivial commutative ring `k`: the cokernel of the
-  inclusion of the first column into the second is the simple module at the second vertex, which
-  is killed by the first diagonal idempotent and by the upper matrix unit, and no nonzero element
-  of a projective module is. Consequently `T₂(k)` is not the endomorphism ring of a
-  generator-cogenerator of `mod A` for any Artin algebra `A` (a check of the Morita-Tachikawa
-  correspondence).
+* A left self-injective ring has dominant dimension $`\top`. This applies to the dual numbers
+  $`k[\varepsilon]` over a field, which are a Frobenius algebra, and to the zero ring.
+* {forward_lean (ns := TauCeti.UpperTriangularTwo)}`dominantDimension ℤ = 0`, since the only
+  projective-injective $`\mathbb{Z}`-module is $`0`. The flat version of the dominant dimension is
+  $`1` for $`\mathbb{Z}`, so the two notions differ outside Artin algebras.
+* Over a field $`k`, the upper triangular algebra $`T_2(k)`, the path algebra of
+  $`\bullet \to \bullet`, has dominant dimension $`1`. The second column $`P_1` is projective,
+  injective (over a field) and faithful, so $`T_2(k)` embeds into a sum of copies of it and
+  $`\operatorname{dom.dim} T_2(k) \ge 1`. The upper bound $`\operatorname{dom.dim} T_2(k) < 2`
+  holds over every nontrivial commutative ring $`k`: the cokernel of the inclusion of the first
+  column into the second is the simple module at the second vertex, which is killed by the first
+  diagonal idempotent and by the upper matrix unit, and no nonzero element of a projective module
+  is. Consequently $`T_2(k)` is not the endomorphism ring of a generator-cogenerator of
+  $`\operatorname{mod}(A)` for any Artin algebra $`A` (a check of the
+  Morita-Tachikawa correspondence).
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   University Press (1995), §VI.5.
-* C. Xi, *Frobenius bimodules and flat-dominant dimensions*, arXiv:1903.07921v1, §1, for the
+* C. Xi, _Frobenius bimodules and flat-dominant dimensions_, arXiv:1903.07921v1, §1, for the
   comparison with the flat version.
 -/
 
@@ -49,18 +54,18 @@ namespace TauCeti
 
 universe u
 
-/-- *dominantDimension_dualNumber*: the dual numbers over a field are self-injective, as the
+/-- _dominantDimension_dualNumber_: the dual numbers over a field are self-injective, as the
 coefficient of `ε` is a Frobenius functional, so they have dominant dimension `⊤`. -/
 example (k : Type u) [Field k] : dominantDimension (DualNumber k) = ⊤ := by
   have := ((isFrobeniusFunctional_smul_sndHom_iff k 1).2 fun _ h ↦ by simpa using h)
     |>.moduleInjective_self
   exact dominantDimension_eq_top_of_injective _
 
-/-- *dominantDimension_zero_ring*: the zero ring has dominant dimension `⊤`. -/
+/-- _dominantDimension_zero_ring_: the zero ring has dominant dimension `⊤`. -/
 example (Γ : Type u) [Ring Γ] [Subsingleton Γ] : dominantDimension Γ = ⊤ :=
   dominantDimension_eq_top_of_subsingleton Γ
 
-/-- *dominantDimension_int*: `ℤ` has dominant dimension `0`. -/
+/-- _dominantDimension_int_: `ℤ` has dominant dimension `0`. -/
 example : dominantDimension ℤ = 0 :=
   dominantDimension_int
 
@@ -74,8 +79,9 @@ section CommRing
 
 variable (k : Type u) [CommRing k]
 
-/-- **`dom.dim T₂(k) < 2`**: `T₂(k)` has no injective copresentation `0 → T₂(k) → I⁰ → I¹` by
-projective-injective modules. This holds over every nontrivial commutative ring `k`. -/
+/-- *$`\operatorname{dom.dim} T_2(k) < 2`*: $`T_2(k)` has no injective copresentation
+$`0 \to T_2(k) \to I^0 \to I^1` by projective-injective modules. This holds over every nontrivial
+commutative ring {lean}`k`. -/
 theorem not_two_le_dominantDimension [Nontrivial k] : ¬ 2 ≤ dominantDimension (T₂ k) := by
   rw [two_le_dominantDimension_iff]
   rintro ⟨I₀, I₁, f, g, w, hf, hex, ⟨-, -, hI₀⟩, ⟨-, hI₁, -⟩⟩
@@ -113,7 +119,7 @@ theorem not_two_le_dominantDimension [Nontrivial k] : ¬ 2 ≤ dominantDimension
   -- The upper left entry of `e₀₁ t` is zero, while that of `e₀₀` is one.
   simpa [entry] using congrArg (entry k · 0 0) ht'
 
-/-- *not_ringEquiv_end_upperTriangular*: over any nontrivial commutative ring `k`, `T₂(k)` is not
+/-- _not_ringEquiv_end_upperTriangular_: over any nontrivial commutative ring `k`, `T₂(k)` is not
 the endomorphism ring of a generator-cogenerator of `mod A` for any Artin algebra `A`, since such
 endomorphism rings have dominant dimension at least `2` (the forward Morita-Tachikawa
 direction). -/
@@ -127,8 +133,8 @@ end CommRing
 
 variable (k : Type u) [Field k]
 
-/-- **`dom.dim T₂(k) ≥ 1`** over a field `k`: the second column of `T₂(k)` is a faithful
-projective-injective module, so `T₂(k)` embeds into a finite sum of copies of it. -/
+/-- *$`\operatorname{dom.dim} T_2(k) \ge 1`* over a field {lean}`k`: the second column of $`T_2(k)`
+is a faithful projective-injective module, so $`T_2(k)` embeds into a finite sum of copies of it. -/
 theorem one_le_dominantDimension : 1 ≤ dominantDimension (T₂ k) := by
   have := (isInjectiveEnvelope_firstColumnInclusion k).moduleInjective
   have : Module.Finite k ((P k) 1) := Module.Finite.of_injective
@@ -142,8 +148,8 @@ theorem one_le_dominantDimension : 1 ≤ dominantDimension (T₂ k) := by
     · simpa [entry, g₁] using congrArg (entry k ·.val 1 1) (h g₁)
   exact one_le_dominantDimension_of_faithfulSMul k (T₂ k) ((P k) 1)
 
-/-- **`dom.dim T₂(k) = 1`**: over a field `k`, the upper triangular algebra `T₂(k)`, the path
-algebra of `• → •`, has dominant dimension `1`. -/
+/-- *$`\operatorname{dom.dim} T_2(k) = 1`*: over a field {lean}`k`, the upper triangular algebra
+$`T_2(k)`, the path algebra of $`\bullet \to \bullet`, has dominant dimension $`1`. -/
 theorem dominantDimension_eq_one : dominantDimension (T₂ k) = 1 := by
   refine le_antisymm (not_lt.1 fun h ↦ not_two_le_dominantDimension k ?_)
     (one_le_dominantDimension k)

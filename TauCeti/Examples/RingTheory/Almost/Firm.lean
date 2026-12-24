@@ -7,32 +7,40 @@ module
 
 import TauCeti.RingTheory.Almost.Firm
 
+set_option doc.verso true
+
 /-!
 # Examples of firm modules
 
-These examples test the action map `m~ ⊗[V] M → M`, the equivalence `m~ ⊗[V] m ≃ m~`, firm
-modules, the functor `M ↦ m~ ⊗[V] M` and its right adjoint `N ↦ Hom_V(m~, N)`:
+These examples test the action map $`\tilde{m} \otimes_V M \to M`, the equivalence
+$`\tilde{m} \otimes_V m \simeq \tilde{m}`, firm modules, the functor
+$`M \mapsto \tilde{m} \otimes_V M` and its right adjoint
+$`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)`:
 
-* over the classical setup `(ℤ, ℤ)` the action map and the equivalence are computed on explicit
-  tensors, fixing the scalar conventions, and both vanish for the zero setup;
-* `m~` and every module are firm for the classical setup, `m~` is firm for every setup, `ℤ` is not
-  firm for the zero setup of `ℤ`, and a firm almost zero module is zero;
-* the functor `firm` kills `V ⧸ m` for every setup and every module for the zero setup, but not
-  `ℤ` for the classical setup;
-* the unit and counit of `firm ⊣ closure` are coevaluation and evaluation, `closure` kills every
-  firm module for the zero setup but not `firm ℤ` for the classical setup, firm modules form an
-  abelian category, and `firm` is an exact localization functor for the almost isomorphisms.
+* over the classical setup $`(\mathbb{Z}, \mathbb{Z})` the action map and the equivalence are
+  computed on explicit tensors, fixing the scalar conventions, and both vanish for the zero setup;
+* $`\tilde{m}` and every module are firm for the classical setup, $`\tilde{m}` is firm for every
+  setup, $`\mathbb{Z}` is not firm for the zero setup of $`\mathbb{Z}`, and a firm almost zero
+  module is zero;
+* the functor {name (full := TauCeti.Almost.BasicSetup.firm)}`firm` kills $`V / m` for every setup
+  and every module for the zero setup, but not $`\mathbb{Z}` for the classical setup;
+* the unit and counit of {name (full := TauCeti.Almost.BasicSetup.firm)}`firm` ⊣
+  {name (full := TauCeti.Almost.BasicSetup.closure)}`closure` are coevaluation and evaluation,
+  {name}`closure` kills every firm module for the zero setup but not
+  $`\operatorname{firm}(\mathbb{Z})` for the classical setup, firm modules form an abelian category,
+  and {name (full := TauCeti.Almost.BasicSetup.firm)}`firm` is an exact localization functor for the
+  almost isomorphisms.
 
 ## References
 
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Construction 4.1.5.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Construction 4.1.5.
 -/
 
 open CategoryTheory Limits TensorProduct TauCeti.Almost TauCeti.Almost.BasicSetup
 
 variable {V : Type*} [CommRing V]
 
-/-! ### The action map and the equivalence `m~ ⊗[V] m ≃ m~` -/
+/-! ### The action map and the equivalence $`\tilde{m} \otimes_V m \simeq \tilde{m}` -/
 
 -- Over `(ℤ, ℤ)`, `(2 ⊗ 3) ⊗ 5 + (7 ⊗ 11) ⊗ 13 ↦ 2 * 3 * 5 + 7 * 11 * 13 = 1031`.
 example : (classical ℤ).tildeAct ℤ
@@ -98,7 +106,7 @@ example : (zero V).IsFirm Unit :=
 example (S : BasicSetup V) (h : S.IsFirm (V ⧸ S.ideal)) : Subsingleton (V ⧸ S.ideal) :=
   h.subsingleton_of_isAlmostZero S.isAlmostZero_quotient
 
-/-! ### The functor `firm` -/
+/-! ### The functor {name}`firm` -/
 
 -- `firm` kills `V ⧸ m`.
 example (S : BasicSetup V) : IsZero (S.firm.obj (ModuleCat.of V (V ⧸ S.ideal))) :=
@@ -114,7 +122,9 @@ example : ¬ IsZero ((classical ℤ).firm.obj (ModuleCat.of ℤ ℤ)) := by
   intro h
   exact zero_ne_one (Subsingleton.elim (0 : ℤ) 1)
 
-/-! ### The functor `closure`, the adjunction `firm ⊣ closure` and the localization -/
+/-! ### The functor {name (full := TauCeti.Almost.BasicSetup.closure)}`closure`, the adjunction
+{name (full := TauCeti.Almost.BasicSetup.firm)}`firm` ⊣
+{name (full := TauCeti.Almost.BasicSetup.closure)}`closure` and the localization -/
 
 -- The counit of `firm ⊣ closure` evaluates: `t ⊗ g ↦ g t`.
 example (S : BasicSetup V) (N : S.Firm) (t : S.tilde) (g : ModuleCat.of V S.tilde ⟶ N.obj) :

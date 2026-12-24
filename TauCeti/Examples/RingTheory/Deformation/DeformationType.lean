@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RingTheory.Deformation.DeformationType
 
+set_option doc.verso true
+
 /-!
 # Checks for global deformation types and framed deformations of a fixed type
 
-With no frames, the framed deformations of type `𝒮` are the deformations of type `𝒮`. Over the
-residue field there is exactly one framed deformation of type `𝒮` when `ρbar` is continuous. The
-local lift of a framed lift does not change under simultaneous strict conjugation, while the
-unframed restriction changes by conjugation; only its strict class is invariant. With unrestricted
-local problems the deformations of type `𝒮` are the deformations with determinant `χ`.
+With no frames, the framed deformations of type $`\mathcal{S}` are the deformations of type
+$`\mathcal{S}`. Over the residue field there is exactly one framed deformation of type
+$`\mathcal{S}` when $`\bar{\rho}` is continuous. The local lift of a framed lift does not change
+under simultaneous strict conjugation, while the unframed restriction changes by conjugation; only
+its strict class is invariant. With unrestricted local problems the deformations of type
+$`\mathcal{S}` are the deformations with determinant $`\chi`.
 -/
 
 public section

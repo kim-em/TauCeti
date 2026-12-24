@@ -10,19 +10,23 @@ public import TauCeti.LinearAlgebra.Matrix.TensorProduct
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Algebra
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # The defect-zero criterion needs a splitting field
 
-Over a field `k` of characteristic `p` that splits `G`, a block of `k[G]` has defect group `1`
-exactly when its block algebra is a matrix algebra over `k`. The splitting hypothesis is needed:
+Over a field $`k` of characteristic $`p` that splits $`G`, a block of $`k[G]` has defect group $`1`
+exactly when its block algebra is a matrix algebra over $`k`. The splitting hypothesis is needed:
 
-* over `𝔽₂`, the block `r + r²` of `𝔽₂[C₃]` has defect group `1`, since `1` is the only
-  `2`-subgroup of `C₃` and `Br_1` is the identity, but its block algebra `(r + r²) 𝔽₂[C₃]` has
-  dimension `2`, which is not a square, so it is not a matrix algebra over `𝔽₂`;
-* over a field `K` of characteristic `2` containing a root `α` of `X² + X + 1`, for instance
-  `𝔽₄`, which splits `C₃`, the two blocks `1 + α² r + α r²` and `1 + α r + α² r²` into which
-  `r + r²` splits (`TauCeti.GroupAlgebraBlockExamples.centerMapRingHom_r_add_r_sq`) have block
-  algebras isomorphic to `K = M₁(K)`.
+* over $`\mathbb{F}_2`, the block $`r + r^2` of $`\mathbb{F}_2[C_3]` has defect group $`1`, since
+  $`1` is the only $`2`-subgroup of $`C_3` and $`\operatorname{Br}_1` is the identity, but its block
+  algebra $`(r + r^2) \mathbb{F}_2[C_3]` has dimension $`2`, which is not a square, so it is not a
+  matrix algebra over $`\mathbb{F}_2`;
+* over a field $`K` of characteristic $`2` containing a root $`\alpha` of $`X^2 + X + 1`, for
+  instance $`\mathbb{F}_4`, which splits $`C_3`, the two blocks $`1 + \alpha^2 r + \alpha r^2` and
+  $`1 + \alpha r + \alpha^2 r^2` into which $`r + r^2` splits
+  ({name}`TauCeti.GroupAlgebraBlockExamples.centerMapRingHom_r_add_r_sq`) have block algebras
+  isomorphic to $`K = M_1(K)`.
 -/
 
 public section
@@ -31,9 +35,9 @@ namespace TauCeti.DefectZeroSplittingExamples
 
 open _root_.MonoidAlgebra Module GroupAlgebraBlockExamples
 
-/-! ### The block `r + r²` of `𝔽₂[C₃]` -/
+/-! ## The block $`r + r^2` of $`\mathbb{F}_2[C_3]` -/
 
-/-- Every `2`-subgroup of `C₃` is trivial: its order is a power of `2` dividing `3`. -/
+/-- Every $`2`-subgroup of {name}`C₃` is trivial: its order is a power of $`2` dividing $`3`. -/
 theorem eq_bot_of_isPGroup_two {Q : Subgroup C₃} (hQ : IsPGroup 2 Q) : Q = ⊥ := by
   obtain ⟨n, hn⟩ := hQ.exists_card_eq
   have h3 : Nat.card Q ∣ 3 := by
@@ -42,8 +46,8 @@ theorem eq_bot_of_isPGroup_two {Q : Subgroup C₃} (hQ : IsPGroup 2 Q) : Q = ⊥
   exact Subgroup.eq_bot_of_card_eq Q <| hn.trans <|
     Nat.Coprime.eq_one_of_dvd (Nat.Coprime.pow_left n (by norm_num)) h3
 
-/-- **Check.** The block `r + r²` of `𝔽₂[C₃]` has defect group `1`: `1` is the only
-`2`-subgroup of `C₃`, and `Br_1` is the identity. -/
+/-- *Check.* The block $`r + r^2` of $`\mathbb{F}_2[C_3]` has defect group $`1`: $`1` is the only
+$`2`-subgroup of {name}`C₃`, and $`\operatorname{Br}_1` is the identity. -/
 theorem isDefectGroup_r_add_r_sq_bot :
     IsDefectGroup (ZMod 2) 2 (of (ZMod 2) C₃ r + of (ZMod 2) C₃ (r ^ 2)) ⊥ := by
   refine isDefectGroup_iff.2 ⟨IsPGroup.of_bot, ?_, fun Q hQ _ _ ↦ eq_bot_of_isPGroup_two hQ⟩
@@ -52,30 +56,31 @@ theorem isDefectGroup_r_add_r_sq_bot :
   have := congrArg (fun x ↦ x.coeff r) h
   simp +decide at this
 
-/-- In characteristic `2`, `r + r² = 1 - (1 + r + r²)` in the centre of `𝔽₂[C₃]`. -/
+/-- In characteristic $`2`, $`r + r^2 = 1 - (1 + r + r^2)` in the centre of $`\mathbb{F}_2[C_3]`. -/
 theorem toCenter_r_add_r_sq_eq_one_sub :
     toCenter (of (ZMod 2) C₃ r + of (ZMod 2) C₃ (r ^ 2)) =
       1 - toCenter (1 + of (ZMod 2) C₃ r + of (ZMod 2) C₃ (r ^ 2)) := by
   refine Subtype.ext (ext (Finsupp.ext fun h ↦ ?_))
   fin_cases h <;> simp +decide [Finsupp.single_apply, one_def]
 
-/-- The blocks `1 + r + r²` and `r + r²` of `𝔽₂[C₃]`. -/
+/-- The blocks $`1 + r + r^2` and $`r + r^2` of $`\mathbb{F}_2[C_3]`. -/
 noncomputable abbrev blocksF₂ : Fin 2 → Subalgebra.center (ZMod 2) (MonoidAlgebra (ZMod 2) C₃) :=
   ![toCenter (1 + of (ZMod 2) C₃ r + of (ZMod 2) C₃ (r ^ 2)),
     toCenter (of (ZMod 2) C₃ r + of (ZMod 2) C₃ (r ^ 2))]
 
-/-- The blocks `1 + r + r²` and `r + r²` of `𝔽₂[C₃]` form a complete orthogonal family. -/
+/-- The blocks $`1 + r + r^2` and $`r + r^2` of $`\mathbb{F}_2[C_3]` form a complete orthogonal
+family. -/
 theorem completeOrthogonalIdempotents_blocksF₂ : CompleteOrthogonalIdempotents blocksF₂ :=
   CompleteOrthogonalIdempotents.pair_iff.2
     ⟨isBlockIdempotent_one_add_r_add_r_sq.isIdempotentElem, toCenter_r_add_r_sq_eq_one_sub⟩
 
-/-- Each member of `blocksF₂` is a block idempotent. -/
+/-- Each member of {name}`blocksF₂` is a block idempotent. -/
 theorem isBlockIdempotent_blocksF₂ (i : Fin 2) : IsBlockIdempotent (blocksF₂ i) := by
   fin_cases i
   exacts [isBlockIdempotent_one_add_r_add_r_sq, isBlockIdempotent_r_add_r_sq]
 
-/-- The block algebra of `r + r²` contains two linearly independent elements, its identity
-`r + r²` and `(r + r²) r = 1 + r²`. -/
+/-- The block algebra of $`r + r^2` contains two linearly independent elements, its identity
+$`r + r^2` and $`(r + r^2) r = 1 + r^2`. -/
 theorem two_le_finrank_blockAlgebra_r_add_r_sq :
     2 ≤ finrank (ZMod 2) isBlockIdempotent_r_add_r_sq.BlockAlgebra := by
   set hb := isBlockIdempotent_r_add_r_sq
@@ -97,7 +102,8 @@ theorem two_le_finrank_blockAlgebra_r_add_r_sq :
     exact ⟨by simpa +decide [one_def] using hr, by simpa +decide [one_def] using h1⟩
   simpa using hli.fintype_card_le_finrank
 
-/-- **Check.** The block algebra `(r + r²) 𝔽₂[C₃]` has dimension `2` over `𝔽₂`. -/
+/-- *Check.* The block algebra $`(r + r^2) \mathbb{F}_2[C_3]` has dimension $`2` over
+$`\mathbb{F}_2`. -/
 theorem finrank_blockAlgebra_r_add_r_sq :
     finrank (ZMod 2) isBlockIdempotent_r_add_r_sq.BlockAlgebra = 2 := by
   have h3 : finrank (ZMod 2) (MonoidAlgebra (ZMod 2) C₃) = 3 := by
@@ -115,8 +121,8 @@ theorem finrank_blockAlgebra_r_add_r_sq :
   change _ + finrank (ZMod 2) isBlockIdempotent_r_add_r_sq.BlockAlgebra = 3 at h3
   omega
 
-/-- **Check.** The block algebra `(r + r²) 𝔽₂[C₃]` of the defect-zero block `r + r²` is not a
-matrix algebra over `𝔽₂`: its dimension `2` is not a square. -/
+/-- *Check.* The block algebra $`(r + r^2) \mathbb{F}_2[C_3]` of the defect-zero block $`r + r^2` is
+not a matrix algebra over $`\mathbb{F}_2`: its dimension $`2` is not a square. -/
 theorem isEmpty_algEquiv_matrix_blockAlgebra_r_add_r_sq (n : ℕ) :
     IsEmpty (isBlockIdempotent_r_add_r_sq.BlockAlgebra ≃ₐ[ZMod 2]
       Matrix (Fin n) (Fin n) (ZMod 2)) := by
@@ -135,15 +141,17 @@ section Split
 
 variable {K : Type*} [Field K] [CharP K 2] {α : K}
 
-/-- **Check.** Over a field `K` of characteristic `2` containing a root `α` of `X² + X + 1`, for
-instance `𝔽₄`, the block algebra of `1 + α² r + α r²` is isomorphic to `K = M₁(K)`. -/
+/-- *Check.* Over a field {lean}`K` of characteristic $`2` containing a root {lean}`α` of
+$`X^2 + X + 1`, for instance $`\mathbb{F}_4`, the block algebra of $`1 + \alpha^2 r + \alpha r^2` is
+isomorphic to $`K = M_1(K)`. -/
 noncomputable def blockAlgebraEOneAlgEquivMatrix (hα : α ^ 2 + α + 1 = 0) :
     (isBlockIdempotent_eOne hα).BlockAlgebra ≃ₐ[K] Matrix (Fin 1) (Fin 1) K :=
   (blockAlgebraAlgEquivOfMulOfEqSmul _ (by simpa only [coe_toCenter] using eOne_mul_of hα)).trans
     (Matrix.finOneAlgEquiv K K)
 
-/-- **Check.** Over a field `K` of characteristic `2` containing a root `α` of `X² + X + 1`, for
-instance `𝔽₄`, the block algebra of `1 + α r + α² r²` is isomorphic to `K = M₁(K)`. -/
+/-- *Check.* Over a field {lean}`K` of characteristic $`2` containing a root {lean}`α` of
+$`X^2 + X + 1`, for instance $`\mathbb{F}_4`, the block algebra of $`1 + \alpha r + \alpha^2 r^2` is
+isomorphic to $`K = M_1(K)`. -/
 noncomputable def blockAlgebraETwoAlgEquivMatrix (hα : α ^ 2 + α + 1 = 0) :
     (isBlockIdempotent_eTwo hα).BlockAlgebra ≃ₐ[K] Matrix (Fin 1) (Fin 1) K :=
   (blockAlgebraAlgEquivOfMulOfEqSmul _ (by simpa only [coe_toCenter] using eTwo_mul_of hα)).trans

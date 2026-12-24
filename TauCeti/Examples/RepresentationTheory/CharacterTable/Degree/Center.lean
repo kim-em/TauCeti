@@ -9,15 +9,17 @@ public import TauCeti.GroupTheory.Perm.FinThree.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Degree.Center
 public import TauCeti.RepresentationTheory.Symmetric.Standard
 
+set_option doc.verso true
+
 /-!
 # Regression examples: degrees divide the index of a central subgroup
 
-`Representation.finrank_dvd_index_of_le_center` says that the degree of an irreducible complex
-representation of a finite group divides the index of every central subgroup. These examples
-check on `S₃` that centrality cannot be dropped: the stabilizer of the point `2`, which is the
-subgroup `⟨(0 1)⟩` of order `2` by `TauCeti.stabilizer_perm_fin_three_eq_zpowers`, has index `3`,
-it is not central, and the standard representation is irreducible of degree `2`, which does not
-divide `3`. The trivial subgroup is central, and `2` divides its index `6`.
+{name}`Representation.finrank_dvd_index_of_le_center` says that the degree of an irreducible complex
+representation of a finite group divides the index of every central subgroup. These examples check
+on $`S_3` that centrality cannot be dropped: the stabilizer of the point $`2`, which is the subgroup
+$`\langle(0 1)\rangle` of order $`2` by {name}`TauCeti.stabilizer_perm_fin_three_eq_zpowers`, has
+index $`3`, it is not central, and the standard representation is irreducible of degree $`2`, which
+does not divide $`3`. The trivial subgroup is central, and $`2` divides its index $`6`.
 -/
 
 namespace TauCeti.FinrankDvdIndexOfLeCenterExamples

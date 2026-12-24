@@ -10,12 +10,14 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.RingTheory.LaurentSeries.Rescale
 import TauCeti.RingTheory.PowerSeries.SelfConvolution
 
+set_option doc.verso true
+
 /-!
 # Ramified changes of cusp parameter
 
-Under `q = t²` the discriminant starts with `t² - 24 t⁴`. Both choices of square root
+Under $`q = t^2` the discriminant starts with $`t^2 - 24 t^4`. Both choices of square root
 give the same Laurent series, with zero constant term. Over the integers, the substitution
-`q = t²(1+t)` also detects holomorphy of the unmarked Tate expansion.
+$`q = t^2(1+t)` also detects holomorphy of the unmarked Tate expansion.
 -/
 
 open UpperHalfPlane ModularForm TauCeti.ModularForm

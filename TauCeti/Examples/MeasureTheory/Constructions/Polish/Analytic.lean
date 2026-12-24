@@ -8,12 +8,14 @@ module
 import Mathlib.Topology.Instances.Real.Lemmas
 import TauCeti.MeasureTheory.Constructions.Polish.Analytic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: continuous images of Baire space
 
-Equality on `ℝ` has a closed, hence analytic, graph, so `ℝ` is a continuous image of Baire
-space. The parametrization needs a point: on the empty type equality, a reflexive relation, has an
-empty and so analytic graph, but no map from Baire space to the empty type exists.
+Equality on $`\mathbb{R}` has a closed, hence analytic, graph, so $`\mathbb{R}` is a continuous
+image of Baire space. The parametrization needs a point: on the empty type equality, a reflexive
+relation, has an empty and so analytic graph, but no map from Baire space to the empty type exists.
 -/
 
 open MeasureTheory

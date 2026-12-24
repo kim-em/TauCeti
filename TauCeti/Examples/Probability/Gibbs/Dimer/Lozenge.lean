@@ -6,16 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Gibbs.Dimer.Lozenge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for lozenge Gibbs measures
 
-The point mass at the empty configuration `emptyConfig` satisfies every cylinder identity of
-`TauCeti.IsLozengeGibbs` (`dirac_emptyConfig_cylinder`): for `F ≠ ∅`
-the window `E` contains the three edges of a face containing an edge of `F`, on which a plane
-tiling has an edge, so neither cylinder contains the empty configuration; for `F = ∅` the two
-tilings are equal. But it gives full mass to a configuration that is not a plane tiling
-(`not_isTiling_emptyConfig`), so it is not lozenge Gibbs (`not_isLozengeGibbs_dirac_emptyConfig`):
+The point mass at the empty configuration
+{forward (full := TauCeti.Examples.LozengeGibbs.emptyConfig)}`emptyConfig` satisfies every cylinder
+identity of {name}`TauCeti.IsLozengeGibbs`
+({forward (full := TauCeti.Examples.LozengeGibbs.dirac_emptyConfig_cylinder)}`dirac_emptyConfig_cylinder`):
+for $`F \ne \emptyset` the window $`E` contains the three edges of a face containing an edge of
+$`F`, on which a plane tiling has an edge, so neither cylinder contains the empty configuration; for
+$`F = \emptyset` the two tilings are equal. But it gives full mass to a configuration that is not a
+plane tiling
+({forward (full := TauCeti.Examples.LozengeGibbs.not_isTiling_emptyConfig)}`not_isTiling_emptyConfig`),
+so it is not lozenge Gibbs
+({forward (full := TauCeti.Examples.LozengeGibbs.not_isLozengeGibbs_dirac_emptyConfig)}`not_isLozengeGibbs_dirac_emptyConfig`):
 the concentration clause is what excludes it.
 -/
 
@@ -38,7 +46,7 @@ theorem not_isTiling_emptyConfig : ¬ IsTiling univ {e | emptyConfig e = true} :
   obtain ⟨e, ⟨he, -⟩, -⟩ := h ⟨0, true⟩
   simp [emptyConfig] at he
 
-/-- **The cylinder identities hold for the point mass at the empty configuration.** -/
+/-- *The cylinder identities hold for the point mass at the empty configuration.* -/
 theorem dirac_emptyConfig_cylinder (F E : Finset TriEdge) (ω ω' : TriEdge → Bool)
     (hω : IsTiling univ {e | ω e = true}) (hω' : IsTiling univ {e | ω' e = true})
     (hF : ∀ e ∉ F, ω e = ω' e)

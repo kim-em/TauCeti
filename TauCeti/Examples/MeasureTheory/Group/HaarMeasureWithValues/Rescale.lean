@@ -8,12 +8,15 @@ module
 import Mathlib.Data.ZMod.Defs
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Rescale
 
+set_option doc.verso true
+
 /-!
 # Examples: rescaling a Haar measure with values in a ring
 
-* Rescaling by `0` gives the zero measure, hence zero multiplication.
-* With counting volume on `C₂ = {1, s}` doubled, `(f ⋆ g)(1) = 2 (f(1) g(1) + f(s) g(s))`.
-* Rescaling by `-1 ∈ ℤˣ` identifies the Hecke algebras of `-μ` and `μ`, through `f ↦ -f`.
+* Rescaling by $`0` gives the zero measure, hence zero multiplication.
+* With counting volume on $`C_2 = \{1, s\}` doubled, $`(f \star g)(1) = 2 (f(1) g(1) + f(s) g(s))`.
+* Rescaling by $`-1 \in \mathbb{Z}^x` identifies the Hecke algebras of $`-\mu` and $`\mu`, through
+  $`f \mapsto -f`.
 -/
 
 open TopologicalSpace LocallyConstant

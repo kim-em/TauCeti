@@ -10,47 +10,58 @@ public import Mathlib.MeasureTheory.Integral.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A rank-one operator: off-diagonal interpolation needs `q₀ ≠ q₁`
+# A rank-one operator: off-diagonal interpolation needs $`q_0 \ne q_1`
 
-The off-diagonal Marcinkiewicz theorem `TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`
-interpolates between a weak type `(p₀, q₀)` bound
+The off-diagonal Marcinkiewicz theorem
+{name (scope := "TauCeti.MeasureTheory.Integral.Marcinkiewicz.OffDiagonal")}`TauCeti.lintegral_rpow_le_of_rpow_mul_meas_lt_le_rpow`
+interpolates between a weak type $`(p_0, q_0)` bound
 
-`r ^ q₀ * ν {T g > r} ≤ A₀ * (∫⁻ ‖g‖ ^ p₀) ^ (q₀ / p₀)`
+$`r^{q_0} \, \nu\{T g > r\} \le A_0 \left(\int \|g\|^{p_0}\right)^{q_0 / p_0}`
 
-and a weak type `(p₁, q₁)` bound for a subadditive operator `T`, and it assumes `p₀ ≠ p₁` and
-`q₀ ≠ q₁`. This file shows on the real line that the hypothesis `q₀ ≠ q₁` cannot be dropped.
+and a weak type $`(p_1, q_1)` bound for a subadditive operator $`T`, and it assumes $`p_0 \ne p_1`
+and $`q_0 \ne q_1`. This file shows on the real line that the hypothesis $`q_0 \ne q_1` cannot be
+dropped.
 
-Let `T` be the rank-one operator `T f (y) = (∫_0^1 f) |y|^{-1/2}`. Its modulus is dominated by
-the sublinear operator `rankOneOperator g y = (∫_0^1 |g|) |y|^{-1/2}`, with values in `ℝ≥0∞`
-(`eNorm_setIntegral_mul_abs_rpow_le_rankOneOperator`), which equals it for nonnegative `g`
-integrable on `[0, 1]`, away from `y = 0`. Since `|y|^{-1/2}` lies in weak `L²` but not in `L²`:
+Let $`T` be the rank-one operator $`T f (y) = (\int_0^1 f) |y|^{-1/2}`. Its modulus is dominated by
+the sublinear operator $`\operatorname{rankOneOperator}(g, y) = (\int_0^1 |g|) |y|^{-1/2}`, with
+values in $`\mathbb{R}\ge0\infty`
+({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.eNorm_setIntegral_mul_abs_rpow_le_rankOneOperator)}`eNorm_setIntegral_mul_abs_rpow_le_rankOneOperator`),
+which equals it for nonnegative $`g` integrable on $`[0, 1]`, away from $`y = 0`. Since
+$`|y|^{-1/2}` lies in weak $`L^2` but not in $`L^2`:
 
-* `rankOneOperator` is subadditive (`rankOneOperator_add_le`);
-* it is of weak type `(1, 2)` (`rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm`)
-  and of weak type `(2, 2)`
-  (`rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm_rpow_two`), both with
-  constant `2`, in exactly the form of the hypotheses of the off-diagonal theorem;
-* it is not of strong type `(4/3, 2)` with any finite constant
-  (`not_exists_lintegral_rankOneOperator_rpow_le`), since it maps the indicator of `[0, 1]`, which
-  lies in every `Lᵖ`, to `|y|^{-1/2}`, which is not square integrable
-  (`TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior`).
+* {forward (full := TauCeti.Examples.MarcinkiewiczRankOne.rankOneOperator)}`rankOneOperator` is
+  subadditive
+  ({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.rankOneOperator_add_le)}`rankOneOperator_add_le`);
+* it is of weak type $`(1, 2)`
+  ({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm)}`rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm`)
+  and of weak type $`(2, 2)`
+  ({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm_rpow_two)}`rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm_rpow_two`),
+  both with constant $`2`, in exactly the form of the hypotheses of the off-diagonal theorem;
+* it is not of strong type $`(4/3, 2)` with any finite constant
+  ({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.not_exists_lintegral_rankOneOperator_rpow_le)}`not_exists_lintegral_rankOneOperator_rpow_le`),
+  since it maps the indicator of $`[0, 1]`, which lies in every $`L^p`, to $`|y|^{-1/2}`, which is
+  not square integrable ({name}`TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior`).
 
-The same holds for the linear operator `T` itself: its distribution function obeys the same
-bound (`rpow_two_mul_volume_lt_eNorm_setIntegral_mul_abs_rpow_le`), and it is not of strong type
-`(4/3, 2)` either (`not_exists_lintegral_eNorm_setIntegral_mul_abs_rpow_le`). The sublinear
-operator is the one to which the off-diagonal theorem applies: the Bochner integral vanishes on
-functions that are not integrable on `[0, 1]`, so `y ↦ |T f (y)|` is not subadditive on all
-measurable functions, as the theorem's hypothesis asks.
+The same holds for the linear operator $`T` itself: its distribution function obeys the same bound
+({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.rpow_two_mul_volume_lt_eNorm_setIntegral_mul_abs_rpow_le)}`rpow_two_mul_volume_lt_eNorm_setIntegral_mul_abs_rpow_le`),
+and it is not of strong type $`(4/3, 2)` either
+({forward (full := TauCeti.Examples.MarcinkiewiczRankOne.not_exists_lintegral_eNorm_setIntegral_mul_abs_rpow_le)}`not_exists_lintegral_eNorm_setIntegral_mul_abs_rpow_le`).
+The sublinear operator is the one to which the off-diagonal theorem applies: the Bochner integral
+vanishes on functions that are not integrable on $`[0, 1]`, so $`y \mapsto |T f (y)|` is not
+subadditive on all measurable functions, as the theorem's hypothesis asks.
 
-With `p₀ = 1`, `p₁ = 2`, `q₀ = q₁ = 2` and `θ = 1/2`, the interpolated exponents are
-`1/p = (1 - θ)/1 + θ/2 = 3/4` and `1/q = 1/2`, so `(p, q) = (4/3, 2)`. Every hypothesis of the
-off-diagonal theorem except `q₀ ≠ q₁` holds, and its conclusion fails.
+With $`p_0 = 1`, $`p_1 = 2`, $`q_0 = q_1 = 2` and $`\theta = 1/2`, the interpolated exponents are
+$`1/p = (1 - \theta)/1 + \theta/2 = 3/4` and $`1/q = 1/2`, so $`(p, q) = (4/3, 2)`. Every hypothesis
+of the off-diagonal theorem except $`q_0 \ne q_1` holds, and its conclusion fails.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 249, Springer,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 249, Springer,
   2014, Theorem 1.4.19 (the off-diagonal Marcinkiewicz theorem).
 -/
 
@@ -61,19 +72,20 @@ public noncomputable section
 
 namespace TauCeti.Examples.MarcinkiewiczRankOne
 
-/-- The sublinear rank-one operator `g ↦ (∫_0^1 |g|) |y|^{-1/2}` on the real line, with values in
-`ℝ≥0∞`. It dominates the modulus of the linear operator `f ↦ (∫_0^1 f) |y|^{-1/2}`, and equals
-it for nonnegative functions integrable on `[0, 1]`, away from `y = 0`. -/
+/-- The sublinear rank-one operator $`g \mapsto (\int_0^1 |g|) |y|^{-1/2}` on the real line, with
+values in $`\mathbb{R}\ge0\infty`. It dominates the modulus of the linear operator
+$`f \mapsto (\int_0^1 f) |y|^{-1/2}`, and equals it for nonnegative functions integrable on
+$`[0, 1]`, away from $`y = 0`. -/
 def rankOneOperator (g : ℝ → ℝ) (y : ℝ) : ℝ≥0∞ :=
   (∫⁻ x in Icc 0 1, ‖g x‖ₑ) * ‖y‖ₑ ^ (-(1 / 2 : ℝ))
 
-/-- The defining formula of `rankOneOperator`. -/
+/-- The defining formula of {name}`rankOneOperator`. -/
 theorem rankOneOperator_apply (g : ℝ → ℝ) (y : ℝ) :
     rankOneOperator g y = (∫⁻ x in Icc 0 1, ‖g x‖ₑ) * ‖y‖ₑ ^ (-(1 / 2 : ℝ)) :=
   (rfl)
 
 /-- The rank-one operator dominates the modulus of the linear operator
-`f ↦ (∫_0^1 f) |y|^{-1/2}`. -/
+$`f \mapsto (\int_0^1 f) |y|^{-1/2}`. -/
 theorem eNorm_setIntegral_mul_abs_rpow_le_rankOneOperator (g : ℝ → ℝ) (y : ℝ) :
     ‖(∫ x in Icc 0 1, g x) * |y| ^ (-(1 / 2 : ℝ))‖ₑ ≤ rankOneOperator g y := by
   rw [rankOneOperator_apply, eNorm_mul]
@@ -93,7 +105,7 @@ theorem rankOneOperator_add_le {g : ℝ → ℝ} (hg : AEMeasurable g (volume.re
         lintegral_mono fun x => eNorm_add_le _ _
     _ = _ := lintegral_add_left' hg.eNorm _
 
-/-- For `0 < r < ∞`, the threshold `r < I a^{-1/2}` forces `a < (I / r)²`. -/
+/-- For $`0 < r < \infty`, the threshold $`r < I a^{-1/2}` forces $`a < (I / r)^2`. -/
 private theorem lt_div_rpow_two_of_lt_mul_rpow_neg_half {r I a : ℝ≥0∞} (hr : r ≠ 0)
     (hr' : r ≠ ⊤) (h : r < I * a ^ (-(1 / 2 : ℝ))) : a < (I / r) ^ (2 : ℝ) := by
   -- Multiplying through gives `r a^{1/2} < I`, so `a^{1/2} < I / r`; then square.
@@ -103,8 +115,8 @@ private theorem lt_div_rpow_two_of_lt_mul_rpow_neg_half {r I a : ℝ≥0∞} (hr
     rwa [ENNReal.lt_div_iff_mul_lt (Or.inl hr) (Or.inl hr')]
   rwa [one_div, ENNReal.rpow_inv_lt_iff two_pos] at h₁
 
-/-- The distribution function of the rank-one operator: `T g` lies in weak `L²`, with
-`r² |{T g > r}| ≤ 2 (∫_0^1 |g|)²`. -/
+/-- The distribution function of the rank-one operator: $`T g` lies in weak $`L^2`, with
+$`r^2 |\{T g > r\}| \le 2 (\int_0^1 |g|)^2`. -/
 theorem rpow_two_mul_volume_lt_rankOneOperator_le (g : ℝ → ℝ) (r : ℝ≥0∞) :
     r ^ (2 : ℝ) * volume {y | r < rankOneOperator g y} ≤
       2 * (∫⁻ x in Icc 0 1, ‖g x‖ₑ) ^ (2 : ℝ) := by
@@ -127,8 +139,8 @@ theorem rpow_two_mul_volume_lt_rankOneOperator_le (g : ℝ → ℝ) (r : ℝ≥0
       rw [Real.volume_eball, ENNReal.div_rpow_of_nonneg _ _ zero_le_two, mul_left_comm,
         ENNReal.mul_div_cancel (by positivity) (by finiteness)]
 
-/-- **Weak type `(1, 2)`.** The rank-one operator satisfies the weak type `(1, 2)` bound with
-constant `2`, in the form of the hypotheses of the off-diagonal Marcinkiewicz theorem. -/
+/-- *Weak type $`(1, 2)`.* The rank-one operator satisfies the weak type $`(1, 2)` bound with
+constant $`2`, in the form of the hypotheses of the off-diagonal Marcinkiewicz theorem. -/
 theorem rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm (g : ℝ → ℝ) (r : ℝ≥0∞) :
     r ^ (2 : ℝ) * volume {y | r < rankOneOperator g y} ≤
       2 * (∫⁻ x, ‖g x‖ₑ ^ (1 : ℝ)) ^ ((2 : ℝ) / 1) := by
@@ -137,9 +149,9 @@ theorem rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm (g : ℝ �
   gcongr
   exact Measure.restrict_le_self
 
-/-- **Weak type `(2, 2)`.** The rank-one operator satisfies the weak type `(2, 2)` bound with
-constant `2`, in the form of the hypotheses of the off-diagonal Marcinkiewicz theorem. By the
-Cauchy–Schwarz inequality, `(∫_0^1 |g|)² ≤ ∫_0^1 |g|²`. -/
+/-- *Weak type $`(2, 2)`.* The rank-one operator satisfies the weak type $`(2, 2)` bound with
+constant $`2`, in the form of the hypotheses of the off-diagonal Marcinkiewicz theorem. By the
+Cauchy–Schwarz inequality, $`(\int_0^1 |g|)^2 \le \int_0^1 |g|^2`. -/
 theorem rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm_rpow_two {g : ℝ → ℝ}
     (hg : AEMeasurable g (volume.restrict (Icc 0 1))) (r : ℝ≥0∞) :
     r ^ (2 : ℝ) * volume {y | r < rankOneOperator g y} ≤
@@ -157,20 +169,21 @@ theorem rpow_two_mul_volume_lt_rankOneOperator_le_mul_lintegral_eNorm_rpow_two {
     _ = ∫⁻ x in Icc 0 1, ‖g x‖ₑ ^ (2 : ℝ) := by rw [← ENNReal.rpow_mul]; norm_num
     _ ≤ ∫⁻ x, ‖g x‖ₑ ^ (2 : ℝ) := setLIntegral_le_lintegral _ _
 
-/-- The function `|y|^{-1}` is not integrable near `0`: `∫ |y|^{-1} dy = ∞` on the real line. -/
+/-- The function $`|y|^{-1}` is not integrable near $`0`: $`\int |y|^{-1} \, dy = \infty` on the
+real line. -/
 private theorem lintegral_eNorm_rpow_neg_one_eq_top : ∫⁻ y : ℝ, ‖y‖ₑ ^ (-1 : ℝ) = ⊤ := by
   simpa using TauCeti.setLIntegral_enorm_sub_rpow_eq_top_of_mem_interior (mu := volume)
     (s := -1) (by simp) (Ω := univ) (x := (0 : ℝ)) (by simp)
 
-/-- The rank-one operator maps the indicator of `[0, 1]` to `|y|^{-1/2}`. -/
+/-- The rank-one operator maps the indicator of $`[0, 1]` to $`|y|^{-1/2}`. -/
 theorem rankOneOperator_indicator (y : ℝ) :
     rankOneOperator ((Icc 0 1).indicator 1) y = ‖y‖ₑ ^ (-(1 / 2 : ℝ)) := by
   rw [rankOneOperator_apply, setLIntegral_congr_fun measurableSet_Icc fun x hx => by
     rw [indicator_of_mem hx, Pi.one_apply, eNorm_one]]
   simp [Real.volume_Icc]
 
-/-- A bound `∫ (S v)² ≤ C (∫ |v|^{4/3})^{3/2}` for every `v` fails with every finite `C` as soon as
-`∫ (S v)² = ∞` for the indicator `v` of `[0, 1]`. -/
+/-- A bound $`\int (S v)^2 \le C (\int |v|^{4/3})^{3/2}` for every $`v` fails with every finite $`C`
+as soon as $`\int (S v)^2 = \infty` for the indicator $`v` of $`[0, 1]`. -/
 private theorem not_exists_of_lintegral_indicator_eq_top {S : (ℝ → ℝ) → ℝ → ℝ≥0∞}
     (hS : ∫⁻ y, S ((Icc 0 1).indicator 1) y ^ (2 : ℝ) = ⊤) :
     ¬ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ v : ℝ → ℝ, AEMeasurable v →
@@ -183,9 +196,9 @@ private theorem not_exists_of_lintegral_indicator_eq_top {S : (ℝ → ℝ) → 
     Real.volume_Icc, sub_zero, ENNReal.ofReal_one, ENNReal.one_rpow, mul_one] at hv
   exact hC (top_unique hv)
 
-/-- **Not of strong type `(4/3, 2)`.** No finite constant `C` bounds
-`∫ (T v)²` by `C (∫ |v|^{4/3})^{3/2}`: the indicator of `[0, 1]` has `∫ |v|^{4/3} = 1`, and its
-image `|y|^{-1/2}` is not square integrable. -/
+/-- *Not of strong type $`(4/3, 2)`.* No finite constant $`C` bounds $`\int (T v)^2` by
+$`C (\int |v|^{4/3})^{3/2}`: the indicator of $`[0, 1]` has $`\int |v|^{4/3} = 1`, and its image
+$`|y|^{-1/2}` is not square integrable. -/
 theorem not_exists_lintegral_rankOneOperator_rpow_le :
     ¬ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ v : ℝ → ℝ, AEMeasurable v →
       ∫⁻ y, rankOneOperator v y ^ (2 : ℝ) ≤
@@ -196,9 +209,11 @@ theorem not_exists_lintegral_rankOneOperator_rpow_le :
 
 /-! ### The linear rank-one operator -/
 
-/-- The distribution function of the linear rank-one operator `f ↦ (∫_0^1 f) |y|^{-1/2}`:
-`r² |{|T f| > r}| ≤ 2 (∫_0^1 |f|)²`. As for `rankOneOperator`, this bound gives the weak type
-`(1, 2)` and, by the Cauchy–Schwarz inequality, the weak type `(2, 2)` bounds with constant `2`. -/
+/-- The distribution function of the linear rank-one operator $`f \mapsto (\int_0^1 f) |y|^{-1/2}`:
+$`r^2 |\{|T f| > r\}| \le 2 (\int_0^1 |f|)^2`. As for {name}`rankOneOperator`, this bound gives the
+weak type $`(1, 2)` and, by the Cauchy–Schwarz inequality, the weak type $`(2, 2)` bounds with
+constant $`2`.
+-/
 theorem rpow_two_mul_volume_lt_eNorm_setIntegral_mul_abs_rpow_le (f : ℝ → ℝ) (r : ℝ≥0∞) :
     r ^ (2 : ℝ) * volume {y | r < ‖(∫ x in Icc 0 1, f x) * |y| ^ (-(1 / 2 : ℝ))‖ₑ} ≤
       2 * (∫⁻ x in Icc 0 1, ‖f x‖ₑ) ^ (2 : ℝ) := by
@@ -206,8 +221,8 @@ theorem rpow_two_mul_volume_lt_eNorm_setIntegral_mul_abs_rpow_le (f : ℝ → �
   gcongr
   exact eNorm_setIntegral_mul_abs_rpow_le_rankOneOperator f _
 
-/-- **The linear rank-one operator is not of strong type `(4/3, 2)`.** No finite constant `C`
-bounds `∫ |T f|²` by `C (∫ |f|^{4/3})^{3/2}` for `T f (y) = (∫_0^1 f) |y|^{-1/2}`. -/
+/-- *The linear rank-one operator is not of strong type $`(4/3, 2)`.* No finite constant $`C`
+bounds $`\int |T f|^2` by $`C (\int |f|^{4/3})^{3/2}` for $`T f (y) = (\int_0^1 f) |y|^{-1/2}`. -/
 theorem not_exists_lintegral_eNorm_setIntegral_mul_abs_rpow_le :
     ¬ ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ f : ℝ → ℝ, AEMeasurable f →
       ∫⁻ y, ‖(∫ x in Icc 0 1, f x) * |y| ^ (-(1 / 2 : ℝ))‖ₑ ^ (2 : ℝ) ≤

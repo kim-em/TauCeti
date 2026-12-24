@@ -8,16 +8,20 @@ module
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.FirstCongruence
 import TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
-# Regression examples: the first congruence subgroup of `SL₂(ℤ_p)`
+# Regression examples: the first congruence subgroup of $`\operatorname{SL}_2(\mathbb{Z}_p)`
 
 These examples check from a downstream module that
 
-* the index of `G₁` in `SL₂(ℤ_p)` is `|SL₂(𝔽₃)| = 24` for `p = 3` and `|SL₂(𝔽₅)| = 120` for
-  `p = 5`, and that of `G₁²` in `SL₂(ℤ₃)²` is `24² = 576`;
-* `G₁` and `G₁^m` are found to be compact topological groups by instance search, so their Iwasawa
-  algebras `ℤ_p[[G₁]]` and `ℤ_p[[G₁^m]]` are available;
-* the identity lies in `G₁`, and `-1` does for `p = 2` but not for `p = 3`.
+* the index of $`G_1` in $`\operatorname{SL}_2(\mathbb{Z}_p)` is
+  $`|\operatorname{SL}_2(\mathbb{F}_3)| = 24` for $`p = 3` and
+  $`|\operatorname{SL}_2(\mathbb{F}_5)| = 120` for $`p = 5`, and that of $`G_1^2` in
+  $`\operatorname{SL}_2(\mathbb{Z}_3)^2` is $`24^2 = 576`;
+* $`G_1` and $`G_1^m` are found to be compact topological groups by instance search, so their
+  Iwasawa algebras $`\mathbb{Z}_p[[G_1]]` and $`\mathbb{Z}_p[[G_1^m]]` are available;
+* the identity lies in $`G_1`, and $`-1` does for $`p = 2` but not for $`p = 3`.
 -/
 
 open TauCeti

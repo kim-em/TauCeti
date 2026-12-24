@@ -12,13 +12,15 @@ import TauCeti.ModelTheory.Infinitary.Infinite
 import Mathlib.ModelTheory.Order
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # Spaces of structures on finite, infinite and empty carriers
 
-The order on `ℕ` survives encoding and decoding, and its atom `0 ≤ 1` gives a clopen cylinder.
-The finite and infinite coding spaces have the advertised standard Borel structures. Empty
-carriers still retain nullary relations, and transport to a different universe preserves
-infinitary sentences. The coding space of graphs on `ℕ` has continuum many points.
+The order on $`\mathbb{N}` survives encoding and decoding, and its atom $`0 \le 1` gives a clopen
+cylinder. The finite and infinite coding spaces have the advertised standard Borel structures. Empty
+carriers still retain nullary relations, and transport to a different universe preserves infinitary
+sentences. The coding space of graphs on $`\mathbb{N}` has continuum many points.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration

@@ -7,12 +7,14 @@ module
 
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.Height
 
+set_option doc.verso true
+
 /-!
 # The Arakelov divisor of a point of projective space: examples
 
-Over `ℚ`, a tuple `x` of coprime integers spans the unit ideal, so `D_x` has finite part `ℤ`, and
-its degree is `log max_i |x_i|`. Rescaling by a nonzero rational does not change the class of
-`D_x`, and the class of the point `[1 : 1]` has degree `0`.
+Over $`\mathbb{Q}`, a tuple $`x` of coprime integers spans the unit ideal, so $`D_x` has finite part
+$`\mathbb{Z}`, and its degree is $`\log \max_i |x_i|`. Rescaling by a nonzero rational does not
+change the class of $`D_x`, and the class of the point $`[1 : 1]` has degree $`0`.
 -/
 
 public section

@@ -7,14 +7,18 @@ module
 
 public import TauCeti.RingTheory.DeltaRing.FreeAlgebra
 
-/-!
-# Checks for free `δ`-algebras
+set_option doc.verso true
 
-These examples exercise the free `δ`-algebra `FreeDeltaAlgebra p B S = B ⊗[ℤ] ℤ[x_{s,n}]` over a
-`δ`-ring `B`. Its Frobenius sends `x_{s,0}` to `x_{s,0} ^ p + p * x_{s,1}`, and `δ` of a scalar
-is computed in `B`. At `p = 2` over `B = ℤ`, the `δ`-map to `ℤ` with `x_0 ↦ 2` sends
-`x_1 = δ x_0` to `δ 2 = -1`. Every function on the generators `x_{s,0}` with values in a `δ`-ring
-under `B` extends to exactly one `B`-algebra `δ`-map.
+/-!
+# Checks for free $`\delta`-algebras
+
+These examples exercise the free $`\delta`-algebra
+$`\operatorname{FreeDeltaAlgebra}(p, B, S) = B \otimes_{\mathbb{Z}} \mathbb{Z}[x_{s,n}]` over a
+$`\delta`-ring $`B`. Its Frobenius sends $`x_{s,0}` to $`x_{s,0}^p + p \cdot x_{s,1}`, and $`\delta`
+of a scalar is computed in $`B`. At $`p = 2` over $`B = \mathbb{Z}`, the $`\delta`-map to
+$`\mathbb{Z}` with $`x_0 \mapsto 2` sends $`x_1 = \delta x_0` to $`\delta 2 = -1`. Every function on
+the generators $`x_{s,0}` with values in a $`\delta`-ring under $`B` extends to exactly one
+$`B`-algebra $`\delta`-map.
 -/
 
 public section

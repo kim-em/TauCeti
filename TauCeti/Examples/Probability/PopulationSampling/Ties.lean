@@ -9,36 +9,44 @@ public import TauCeti.Examples.Probability.PopulationSampling.RepeatedValues
 public import TauCeti.Probability.Exchangeability.FiniteDeFinetti
 public import TauCeti.Probability.Exchangeability.PermutedPopulation
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: sampling discrepancy of random populations with ties
 
 Worked values of the tie-weighted sampling bounds of
-`TauCeti.Probability.PopulationSampling.Ties` and of the finite de Finetti bound with ties
-`TauCeti.Probability.ExchangeableAt.finiteDeFinetti_ties`. Draw `m` values from a random
-population of size `n` with law `ρ`, once without replacement (`sampleWithoutReplacement`) and once
-with replacement (`sampleWithReplacement`), and write `p = n.descFactorial m / n ^ m`,
-`t = m.descFactorial 2 / n.descFactorial 2`. If `S` is a measurable set of populations with a
-repeated value, the two laws differ on every event, in either direction, by at most
-`1 - p - t * min p (1 - p) * ρ(S)`.
+{module}`TauCeti.Probability.PopulationSampling.Ties` and of the finite de Finetti bound with ties
+{name}`TauCeti.Probability.ExchangeableAt.finiteDeFinetti_ties`. Draw $`m` values from a random
+population of size $`n` with law $`\rho`, once without replacement
+({name}`TauCeti.Probability.sampleWithoutReplacement`) and once with replacement
+({name}`TauCeti.Probability.sampleWithReplacement`), and write
+$`p = \operatorname{descFactorial}(n, m) / n^m`,
+$`t = \operatorname{descFactorial}(m, 2) / \operatorname{descFactorial}(n, 2)`. If $`S` is a
+measurable set of populations with a repeated value, the two laws differ on every event, in either
+direction, by at most $`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S)`.
 
-* With `S = ∅` the error is the collision probability `1 - p`, both for random populations and in
-  the finite de Finetti form, where it is the error of
-  `TauCeti.Probability.ExchangeableAt.finiteDeFinetti_exact_collision`. If the population has a
-  repeated value almost surely, the error is the one-pair error `1 - p - t * min p (1 - p)`.
-* For `n = 3`, `m = 2`, let `ρ` be the even mixture of the distinct-valued population
-  `id : Fin 3 → Fin 3` and the one-pair population `update id 1 0`, and let `S` contain the second.
-  The error is `1/3 - 1/18 = 5/18`, the average of the errors `1/3` and `2/9` of the two
-  populations, against `1/3` for `S = ∅`. The all-distinct event has masses `5/6` and `5/9` under
-  the two sampling laws, so the largest event excess is exactly `5/18`.
-* A uniformly random ordering of the population `(0, 0, 2)` is exchangeable at `n = 3`, and its
-  `3`-prefix has a repeated value almost surely. With `m = 2` the error of the finite de Finetti
-  bound with ties is `2/9`, against `1/3` for `S = ∅`, and the largest event excess between the
-  `2`-prefix law and the with-replacement sample of the `3`-prefix law is exactly `2/9`.
+* With $`S = \emptyset` the error is the collision probability $`1 - p`, both for random populations
+  and in the finite de Finetti form, where it is the error of
+  {name}`TauCeti.Probability.ExchangeableAt.finiteDeFinetti_exact_collision`. If the population has
+  a repeated value almost surely, the error is the one-pair error
+  {forward_lean}`1 - p - t * min p (1 - p)`.
+* For $`n = 3`, $`m = 2`, let $`\rho` be the even mixture of the distinct-valued population
+  {lean}`id : Fin 3 → Fin 3` and the one-pair population
+  {lean}`Function.update (id : Fin 3 → Fin 3) 1 0`, and let $`S` contain the second. The error is
+  $`1/3 - 1/18 = 5/18`, the average of the errors $`1/3` and $`2/9` of the two populations, against
+  $`1/3` for $`S = \emptyset`. The all-distinct event has masses $`5/6` and $`5/9` under the two
+  sampling laws, so the largest event excess is exactly $`5/18`.
+* A uniformly random ordering of the population $`(0, 0, 2)` is exchangeable at $`n = 3`, and its
+  $`3`-prefix has a repeated value almost surely. With $`m = 2` the error of the finite de Finetti
+  bound with ties is $`2/9`, against $`1/3` for $`S = \emptyset`, and the largest event excess
+  between the $`2`-prefix law and the with-replacement sample of the $`3`-prefix law is exactly
+  $`2/9`.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764.
 -/
 
@@ -107,12 +115,12 @@ population `update id 1 0`. -/
 local notation "ρₘ" => (2⁻¹ : ℝ≥0∞) • Measure.dirac (id : Fin 3 → Fin 3) +
   (2⁻¹ : ℝ≥0∞) • Measure.dirac (update id (1 : Fin 3) 0)
 
-/-- The even mixture of the distinct-valued population `id : Fin 3 → Fin 3` and the one-pair
-population `update id 1 0` is a probability measure. -/
+/-- The even mixture of the distinct-valued population {lean}`id : Fin 3 → Fin 3` and the one-pair
+population {lean}`update id 1 0` is a probability measure. -/
 private theorem isProbabilityMeasure_tieMixture : IsProbabilityMeasure ρₘ :=
   ⟨by simp [ENNReal.inv_two_add_inv_two]⟩
 
-/-- Sampling the even mixture of `id : Fin 3 → Fin 3` and `update id 1 0` twice without
+/-- Sampling the even mixture of {lean}`id : Fin 3 → Fin 3` and {lean}`update id 1 0` twice without
 replacement gives every event the average of its masses under sampling the two populations. -/
 private theorem sampleWithoutReplacement_tieMixture_apply (A : Set (Fin 2 → Fin 3)) :
     sampleWithoutReplacement ρₘ A =
@@ -121,8 +129,8 @@ private theorem sampleWithoutReplacement_tieMixture_apply (A : Set (Fin 2 → Fi
   simp only [sampleWithoutReplacement_def, samplePopulation_add_right, samplePopulation_smul_right,
     add_apply, smul_apply, smul_eq_mul]
 
-/-- Sampling the even mixture of `id : Fin 3 → Fin 3` and `update id 1 0` twice with replacement
-gives every event the average of its masses under sampling the two populations. -/
+/-- Sampling the even mixture of {lean}`id : Fin 3 → Fin 3` and {lean}`update id 1 0` twice with
+replacement gives every event the average of its masses under sampling the two populations. -/
 private theorem sampleWithReplacement_tieMixture_apply (A : Set (Fin 2 → Fin 3)) :
     sampleWithReplacement ρₘ A =
       2⁻¹ * sampleWithReplacement (Measure.dirac (id : Fin 3 → Fin 3)) A +
@@ -130,18 +138,19 @@ private theorem sampleWithReplacement_tieMixture_apply (A : Set (Fin 2 → Fin 3
   simp only [sampleWithReplacement_def, samplePopulation_add_right, samplePopulation_smul_right,
     add_apply, smul_apply, smul_eq_mul]
 
-/-- The mixture gives the one-pair population `update id 1 0` mass `1/2`. -/
+/-- The mixture gives the one-pair population {lean}`update id 1 0` mass $`1/2`. -/
 private theorem tieMixture_singleton_update_id : ρₘ {update id (1 : Fin 3) 0} = 2⁻¹ := by
   have h : (id : Fin 3 → Fin 3) ∉ ({update id (1 : Fin 3) 0} : Set (Fin 3 → Fin 3)) := by
     simp only [Set.mem_singleton_iff]
     decide
   simp [h]
 
-/-- **The mixture bound with ties for `n = 3`, `m = 2`.** For the even mixture of the
-distinct-valued population `id : Fin 3 → Fin 3` and the one-pair population `update id 1 0`, with
-`S` the one-pair population, the two sampling laws differ on every event, in either direction, by
-at most `1 - p - t * min p (1 - p) * ρ(S) = 1 - 2/3 - (1/3) * (1/3) * (1/2) = 5/18`, the average of
-the errors `1/3` and `2/9` of the two populations. -/
+/-- *The mixture bound with ties for $`n = 3`, $`m = 2`.* For the even mixture of the
+distinct-valued population {lean}`id : Fin 3 → Fin 3` and the one-pair population
+{lean}`update id 1 0`, with $`S` the one-pair population, the two sampling laws differ on every
+event, in either direction, by at most
+$`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S) = 1 - 2/3 - (1/3) \cdot (1/3) \cdot (1/2) = 5/18`,
+the average of the errors $`1/3` and $`2/9` of the two populations. -/
 private theorem tieMixture_le_add (A : Set (Fin 2 → Fin 3)) :
     sampleWithoutReplacement ρₘ A ≤ sampleWithReplacement ρₘ A + 5 / 18 ∧
       sampleWithReplacement ρₘ A ≤ sampleWithoutReplacement ρₘ A + 5 / 18 := by
@@ -159,9 +168,9 @@ private theorem tieMixture_le_add (A : Set (Fin 2 → Fin 3)) :
     rw [tieMixture_singleton_update_id]
     norm_num [Nat.descFactorial, ENNReal.ofReal_div_of_pos]
 
-/-- For `n = 3` and `m = 2`, the word of a sample of the one-pair population `update id 1 0` has
-distinct letters for exactly four of the six embeddings `Fin 2 ↪ Fin 3`: those whose image does
-not contain both `0` and `1`. -/
+/-- For $`n = 3` and $`m = 2`, the word of a sample of the one-pair population {lean}`update id 1 0`
+has distinct letters for exactly four of the six embeddings {lean}`Fin 2 ↪ Fin 3`: those whose image
+does not contain both $`0` and $`1`. -/
 private theorem natCard_embedding_update_id_fin_three_comp_injective :
     Nat.card {f : Fin 2 ↪ Fin 3 //
       update id (1 : Fin 3) 0 ∘ f ∈ {g : Fin 2 → Fin 3 | Injective g}} = 4 := by
@@ -172,9 +181,9 @@ private theorem natCard_embedding_update_id_fin_three_comp_injective :
       fun f => Injective (update id (1 : Fin 3) 0 ∘ f)), Nat.card_eq_fintype_card]
   decide
 
-/-- For `n = 3` and `m = 2`, the word of a sample of the one-pair population `update id 1 0` has
-distinct letters for exactly four of the nine index maps `Fin 2 → Fin 3`: one position takes `0`
-or `1` and the other takes `2`. -/
+/-- For $`n = 3` and $`m = 2`, the word of a sample of the one-pair population {lean}`update id 1 0`
+has distinct letters for exactly four of the nine index maps {lean}`Fin 2 → Fin 3`: one position
+takes $`0` or $`1` and the other takes $`2`. -/
 private theorem natCard_update_id_fin_three_comp_injective :
     Nat.card {f : Fin 2 → Fin 3 //
       update id (1 : Fin 3) 0 ∘ f ∈ {g : Fin 2 → Fin 3 | Injective g}} = 4 := by
@@ -182,7 +191,7 @@ private theorem natCard_update_id_fin_three_comp_injective :
   decide
 
 /-- Sampling the mixture twice without replacement gives the all-distinct event mass
-`(1/2) * 1 + (1/2) * (4/6) = 5/6`. -/
+$`(1/2) \cdot 1 + (1/2) \cdot (4/6) = 5/6`. -/
 private theorem sampleWithoutReplacement_tieMixture_injective :
     sampleWithoutReplacement ρₘ {f : Fin 2 → Fin 3 | Injective f} = 5 / 6 := by
   rw [sampleWithoutReplacement_tieMixture_apply,
@@ -197,7 +206,7 @@ private theorem sampleWithoutReplacement_tieMixture_injective :
   norm_num
 
 /-- Sampling the mixture twice with replacement gives the all-distinct event mass
-`(1/2) * (6/9) + (1/2) * (4/9) = 5/9`. -/
+$`(1/2) \cdot (6/9) + (1/2) \cdot (4/9) = 5/9`. -/
 private theorem sampleWithReplacement_tieMixture_injective :
     sampleWithReplacement ρₘ {f : Fin 2 → Fin 3 | Injective f} = 5 / 9 := by
   rw [sampleWithReplacement_tieMixture_apply,
@@ -210,11 +219,11 @@ private theorem sampleWithReplacement_tieMixture_injective :
     ENNReal.toReal_inv, ENNReal.toReal_ofNat]
   norm_num
 
-/-- **The mixture bound with ties is attained for `n = 3`, `m = 2`.** For the even mixture of the
-distinct-valued population `id : Fin 3 → Fin 3` and the one-pair population `update id 1 0`, the
-largest event excess of sampling without replacement over sampling with replacement is exactly
-the error `5/18` of the mixture bound with ties. The all-distinct event attains it, with masses
-`5/6` and `5/9`. -/
+/-- *The mixture bound with ties is attained for $`n = 3`, $`m = 2`.* For the even mixture of the
+distinct-valued population {lean}`id : Fin 3 → Fin 3` and the one-pair population
+{lean}`update id 1 0`, the largest event excess of sampling without replacement over sampling with
+replacement is exactly the error $`5/18` of the mixture bound with ties. The all-distinct event
+attains it, with masses $`5/6` and $`5/9`. -/
 theorem
     iSup_sampleWithoutReplacement_sub_sampleWithReplacement_smul_dirac_id_add_smul_dirac_fin_three :
     (⨆ (A : Set (Fin 2 → Fin 3)) (_ : MeasurableSet A),
@@ -238,8 +247,8 @@ section PermutedTie
 -- instance argument because Mathlib has no global measurable space on `Equiv.Perm (Fin 3)`.
 variable {_ : MeasurableSpace (Equiv.Perm (Fin 3))} [MeasurableSingletonClass (Equiv.Perm (Fin 3))]
 
-/-- A uniformly random ordering of the population `(0, 0, 2) = update id 1 0` has a repeated
-value in its `3`-prefix almost surely. -/
+/-- A uniformly random ordering of the population $`(0, 0, 2) =` {lean}`update id (1 : Fin 3) 0` has
+a repeated value in its $`3`-prefix almost surely. -/
 private theorem prefixLaw_permutedTie_setOf_not_injective :
     prefixLaw (uniformOn (Set.univ : Set (Equiv.Perm (Fin 3))))
         (permutedPopulation (update id (1 : Fin 3) 0) 0) 3 {f | ¬ Injective f} = 1 := by
@@ -278,10 +287,11 @@ example (A : Set (Fin 2 → Fin 3)) :
     rw [prefixLaw_permutedTie_setOf_not_injective] <;>
     norm_num [Nat.descFactorial, ENNReal.ofReal_div_of_pos]
 
-/-- **The bound is attained for a random ordering of `(0, 0, 2)`.** For the uniformly random
-ordering of the population `(0, 0, 2) = update id 1 0`, the largest event excess of the `2`-prefix
-law over the with-replacement sample of the `3`-prefix law is exactly the error `2/9` of the
-finite de Finetti bound with ties: the two laws are the sampling laws of the one-pair population.
+/-- *The bound is attained for a random ordering of $`(0, 0, 2)`.* For the uniformly random ordering
+of the population $`(0, 0, 2) =` {lean}`update id (1 : Fin 3) 0`, the largest event excess of the
+$`2`-prefix law over the with-replacement sample of the $`3`-prefix law is exactly the error $`2/9`
+of the finite de Finetti bound with ties: the two laws are the sampling laws of the one-pair
+population.
 -/
 theorem iSup_prefixLaw_sub_sampleWithReplacement_permutedPopulation_update_id_fin_three :
     (⨆ (A : Set (Fin 2 → Fin 3)) (_ : MeasurableSet A),

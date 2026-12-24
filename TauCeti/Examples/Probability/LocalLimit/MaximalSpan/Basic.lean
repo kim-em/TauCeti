@@ -8,15 +8,18 @@ module
 public import TauCeti.Probability.LocalLimit.MaximalSpan.One
 public import Mathlib.Probability.UniformOn
 
-/-!
-# Examples of integer laws of maximal span `d`
+set_option doc.verso true
 
-* The Rademacher law on `{-1, 1}`, and every `Ber(1, -1, p)` with `0 < p < 1`, has maximal span
-  `2`, carried by `1 + 2ℤ`, which is also `-1 + 2ℤ`. It has no maximal span `1`, whatever the
-  coset representative: the coset `1 + 2ℤ`, of span `2 > 1`, carries it.
-* The uniform law on `{0, 2, 3}` has maximal span `1`.
-* The uniform law on `{1, 4, 7}` has maximal span `3`, carried by `1 + 3ℤ`: the differences of its
-  atoms generate `3ℤ`.
+/-!
+# Examples of integer laws of maximal span $`d`
+
+* The Rademacher law on {lean}`({-1, 1} : Set ℤ)`, and every $`\operatorname{Ber}(1, -1, p)` with
+  $`0 < p < 1`, has maximal span $`2`, carried by $`1 + 2\mathbb{Z}`, which is also
+  $`-1 + 2\mathbb{Z}`. It has no maximal span $`1`, whatever the coset representative: the coset
+  $`1 + 2\mathbb{Z}`, of span $`2 > 1`, carries it.
+* The uniform law on {lean}`({0, 2, 3} : Set ℤ)` has maximal span $`1`.
+* The uniform law on {lean}`({1, 4, 7} : Set ℤ)` has maximal span $`3`, carried by
+  $`1 + 3\mathbb{Z}`: the differences of its atoms generate $`3\mathbb{Z}`.
 * A point mass has no maximal span.
 -/
 

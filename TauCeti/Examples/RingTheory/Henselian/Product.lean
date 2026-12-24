@@ -9,10 +9,12 @@ public import TauCeti.RingTheory.Henselian.Product
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.ZMod.LocalRing
 
+set_option doc.verso true
+
 /-!
 # Checks for products of henselian pairs
 
-Products of the Artinian local ring `ℤ/4ℤ` give finite and infinite henselian
+Products of the Artinian local ring $`\mathbb{Z}/4\mathbb{Z}` give finite and infinite henselian
 pairs with nonzero defining ideals. The empty product is allowed, and a bad
 factor cannot be hidden among good factors.
 -/

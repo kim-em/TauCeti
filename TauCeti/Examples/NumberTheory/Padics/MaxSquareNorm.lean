@@ -8,12 +8,14 @@ module
 import TauCeti.Analysis.Normed.Ring.MaxSquare
 import Mathlib.NumberTheory.Padics.PadicNumbers
 
+set_option doc.verso true
+
 /-!
 # A non-Tate norm on the topological Tate ring of p-adic numbers
 
-The norm `N(x) = max (|x|_p) (|x|_p ^ 2)` has the usual complete uniformity,
+The norm $`N(x) = \max(|x|_p, |x|_p^2)` has the usual complete uniformity,
 is ultrametric and norm-one, but has no multiplicative pseudo-uniformiser.
-In particular `N(p) N(p⁻¹) = p > 1`. These checks use explicit norm structures
+In particular $`N(p) N(p^{-1}) = p > 1`. These checks use explicit norm structures
 so that the usual normed-field instance cannot silently supply the original norm.
 -/
 

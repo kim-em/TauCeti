@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Dagger.DaggerAlgebra.FaithfullyFlat
 public import TauCeti.RingTheory.Dagger.FiniteExtension
 public import Mathlib.Algebra.DualNumber
 
+set_option doc.verso true
+
 /-!
 # Faithful dagger completion with and without nilpotents
 

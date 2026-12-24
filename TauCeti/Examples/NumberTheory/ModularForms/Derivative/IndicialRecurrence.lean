@@ -9,12 +9,14 @@ public import TauCeti.NumberTheory.ModularForms.Derivative.IndicialRecurrence
 
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # A resonant formal Serre-type operator with constant coefficients
 
 This file gives a formal second-order Serre-type operator with constant coefficients.
 The example is not a modular differential equation: its coefficients are formal data,
-with `b₁ = C (7 / 6)` rather than a weight-two modular coefficient. Its indicial evaluation
+with $`b_1 = C (7 / 6)` rather than a weight-two modular coefficient. Its indicial evaluation
 has the consecutive roots zero and one, but a normalized constant prefix cannot be extended
 through the resonant index.
 -/
@@ -27,7 +29,8 @@ namespace FormalSerre
 open PowerSeries
 
 /-- Constant coefficients of a formal Serre-type operator with indicial evaluation
-`z * (z - 1)` at starting weight `12`. These are formal coefficients, not modular coefficients. -/
+$`z \cdot (z - 1)` at starting weight $`12`. These are formal coefficients, not modular
+coefficients. -/
 def resonantOrderTwoCoefficients : Fin 2 → ℂ⟦X⟧ := ![0, C (7 / 6)]
 
 /-- The second-order example has indicial roots zero and one. -/

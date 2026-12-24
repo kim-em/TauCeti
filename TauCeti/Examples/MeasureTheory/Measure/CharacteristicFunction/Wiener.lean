@@ -8,18 +8,22 @@ module
 public import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Wiener
 import TauCeti.Probability.Distributions.Uniform.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for Wiener's lemma on the line
 
-Checks for `TauCeti.tendsto_average_norm_charFun_sq`: for a finite measure `σ` on `ℝ` with
-characteristic function `φ_σ = charFun σ`,
-`T⁻¹ ∫₀ᵀ |φ_σ(t)|² dt → Σ_ξ σ({ξ})²`.
+Checks for {name}`TauCeti.tendsto_average_norm_charFun_sq`: for a finite measure $`\sigma` on
+$`\mathbb{R}` with characteristic function $`\varphi_{\sigma} = \operatorname{charFun}(\sigma)`,
+$`T^{-1} \int_0^T |\varphi_{\sigma}(t)|^2 \, dt \to \sum_{\xi} \sigma(\{\xi\})^2`.
 
-* `σ = δ₀`: `|φ_σ|² = 1`, and the limit is `1`.
-* `σ = (δ₀ + δ₁)/2`: `|φ_σ(t)|² = (1 + cos t)/2`, and the limit is `1/2 = 1/4 + 1/4`.
-* `σ` Lebesgue measure on `[0, 1]`, which is the uniform law `uniformMeasure 0 1`: for `t ≠ 0`,
-  `|φ_σ(t)|² = (2 - 2 cos t)/t²`; at `t = 0` the value is `1`; at `t = π` both sides are `4/π²`.
-  The limit is `0`, since `σ` has no atoms.
+* $`\sigma = \delta_0`: $`|\varphi_{\sigma}|^2 = 1`, and the limit is $`1`.
+* $`\sigma = (\delta_0 + \delta_1)/2`: $`|\varphi_{\sigma}(t)|^2 = (1 + \cos t)/2`, and the limit is
+  $`1/2 = 1/4 + 1/4`.
+* $`\sigma` Lebesgue measure on $`[0, 1]`, which is the uniform law
+  $`\operatorname{uniformMeasure}(0, 1)`: for $`t \ne 0`,
+  $`|\varphi_{\sigma}(t)|^2 = (2 - 2 \cos t)/t^2`; at $`t = 0` the value is $`1`; at $`t = \pi` both
+  sides are $`4/\pi^2`. The limit is $`0`, since $`\sigma` has no atoms.
 -/
 
 public section
@@ -31,7 +35,7 @@ open scoped Topology
 
 namespace TauCeti.Examples.Wiener
 
-/-! ### The Dirac mass at `0` -/
+/-! ## The Dirac mass at $`0` -/
 
 /-- For `σ = δ₀`, `|φ_σ|² = 1`. -/
 example (t : ℝ) : ‖charFun (Measure.dirac (0 : ℝ)) t‖ ^ 2 = 1 := by
@@ -48,15 +52,15 @@ example :
 
 /-! ### Two atoms -/
 
-/-- The measure `(δ₀ + δ₁)/2`. -/
+/-- The measure $`(\delta_0 + \delta_1)/2`. -/
 def twoAtoms : Measure ℝ := (2⁻¹ : NNReal) • (Measure.dirac 0 + Measure.dirac 1)
 
-/-- The measure `(δ₀ + δ₁)/2` is finite. -/
+/-- The measure $`(\delta_0 + \delta_1)/2` is finite. -/
 instance isFiniteMeasure_twoAtoms : IsFiniteMeasure twoAtoms := by
   unfold twoAtoms
   infer_instance
 
-/-- The characteristic function of `(δ₀ + δ₁)/2` is `(1 + e^{it})/2`. -/
+/-- The characteristic function of $`(\delta_0 + \delta_1)/2` is $`(1 + e^{it})/2`. -/
 theorem charFun_twoAtoms (t : ℝ) : charFun twoAtoms t = (1 + cexp (t * I)) / 2 := by
   have hint (x : ℝ) : Integrable (fun y : ℝ => cexp (t * y * I)) (Measure.dirac x) :=
     integrable_dirac (by simp)
@@ -75,7 +79,7 @@ example (t : ℝ) : ‖charFun twoAtoms t‖ ^ 2 = (1 + Real.cos t) / 2 := by
   norm_num
   nlinarith [Real.sin_sq_add_cos_sq t]
 
-/-- The atoms of `(δ₀ + δ₁)/2` are `0` and `1`, each of mass `1/2`. -/
+/-- The atoms of $`(\delta_0 + \delta_1)/2` are $`0` and $`1`, each of mass $`1/2`. -/
 theorem measureReal_twoAtoms_singleton (ξ : ℝ) :
     twoAtoms.real {ξ} = (if ξ = 0 then 1 / 2 else 0) + (if ξ = 1 then 1 / 2 else 0) := by
   simp only [twoAtoms, measureReal_def, smul_apply, add_apply,
@@ -92,7 +96,7 @@ example :
   simp [measureReal_twoAtoms_singleton]
   norm_num
 
-/-! ### Lebesgue measure on `[0, 1]` -/
+/-! ### Lebesgue measure on $`[0, 1]` -/
 
 /-- Lebesgue measure on `[0, 1]` is the uniform law `uniformMeasure 0 1`, which is normalised
 Lebesgue measure on `Ioc 0 1`. -/
@@ -107,7 +111,8 @@ example {t : ℝ} (ht : t ≠ 0) :
   rw [charFun_uniformMeasure zero_lt_one ht]
   simp [mul_comm]
 
-/-- For Lebesgue measure on `[0, 1]` and `t ≠ 0`, `|φ_σ(t)|² = (2 - 2 cos t)/t²`. -/
+/-- For Lebesgue measure on $`[0, 1]` and $`t \ne 0`,
+$`|\varphi_{\sigma}(t)|^2 = (2 - 2 \cos t)/t^2`. -/
 private theorem norm_charFun_uniformMeasure_sq {t : ℝ} (ht : t ≠ 0) :
     ‖charFun (uniformMeasure 0 1) t‖ ^ 2 = (2 - 2 * Real.cos t) / t ^ 2 := by
   rw [charFun_uniformMeasure zero_lt_one ht, ← Complex.normSq_eq_norm_sq]

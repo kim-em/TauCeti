@@ -8,12 +8,16 @@ module
 public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.RingTheory.DeltaRing.Localization
 
-/-!
-# Checks for the `δ`-structure on a localization
+set_option doc.verso true
 
-The Frobenius lift of `ℤ` is the identity, so every localization of `ℤ` carries a unique
-compatible `δ`-structure. For `p = 2` on the rationals, `δ 3 = (3 - 9) / 2 = -3` in `ℤ` and the
-fraction formula `3 ^ 2 * 3 * δ (1 / 3) = 3 ^ 2 * δ 1 - 1 ^ 2 * δ 3 = 3` gives `δ (1 / 3) = 1 / 9`.
+/-!
+# Checks for the $`\delta`-structure on a localization
+
+The Frobenius lift of $`\mathbb{Z}` is the identity, so every localization of $`\mathbb{Z}` carries
+a unique compatible $`\delta`-structure. For $`p = 2` on the rationals,
+$`\delta 3 = (3 - 9) / 2 = -3` in $`\mathbb{Z}` and the fraction formula
+$`3^2 \cdot 3 \cdot \delta(1 / 3) = 3^2 \cdot \delta(1) - 1^2 \cdot \delta(3) = 3` gives
+$`\delta (1 / 3) = 1 / 9`.
 -/
 
 public section
@@ -24,7 +28,7 @@ open DeltaRing
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The `δ`-structure on `ℚ` extending that of `ℤ`. -/
+/-- The $`\delta`-structure on $`\mathbb{Q}` extending that of $`\mathbb{Z}`. -/
 noncomputable local instance : DeltaRing p ℚ :=
   localization (isUnit_algebraMap_frobenius_int (S := nonZeroDivisors ℤ))
 

@@ -7,23 +7,25 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Binary monomials, substitution and the symmetric-power dictionary in small degree
 
-Checks of `TauCeti.RingTheory.MvPolynomial.BinaryMonomial`,
-`TauCeti.RingTheory.MvPolynomial.LinearSubst` and
-`TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Polynomial` in two complex variables
-`x = X 0` and `y = X 1`. Each value below excludes a plausible wrong convention.
+Checks of {module}`TauCeti.RingTheory.MvPolynomial.BinaryMonomial`,
+{module}`TauCeti.RingTheory.MvPolynomial.LinearSubst` and
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Polynomial` in two complex
+variables $`x = X_0` and $`y = X_1`. Each value below excludes a plausible wrong convention.
 
-* The monomial `e_0^0` is `1`, not an empty product read as `0`; `e_1^2` is `x y` with
-  coefficient `1`, not `2 x y`; `e_2^1` is `0`, not `y²` from truncated subtraction.
-* The identity matrix fixes `x` and `y`; `diag(2, 3)` sends `x y` to `6 x y`, where the
-  contragredient substitution would give `x y / 6`; the upper unipotent matrix `!![1, 1; 0, 1]`
-  fixes `x` and sends `y` to `x + y`, where inverse-transpose substitution would send `x` to
-  `x - y`.
-* In degree `0` the dictionary between symmetric tensors and forms matches the unit tensor with
-  the constant `1`, which the zero map does not; in degree `2` it sends the pure symmetric tensor
-  of the two standard vectors to `x y` with coefficient `1`.
+* The monomial $`e_0^0` is $`1`, not an empty product read as $`0`; $`e_1^2` is $`x y` with
+  coefficient $`1`, not $`2 x y`; $`e_2^1` is $`0`, not $`y^2` from truncated subtraction.
+* The identity matrix fixes $`x` and $`y`; $`\operatorname{diag}(2, 3)` sends $`x y` to $`6 x y`,
+  where the contragredient substitution would give $`x y / 6`; the upper unipotent matrix
+  {lean}`!![1, 1; 0, 1]` fixes $`x` and sends $`y` to $`x + y`, where inverse-transpose substitution
+  would send $`x` to $`x - y`.
+* In degree $`0` the dictionary between symmetric tensors and forms matches the unit tensor with
+  the constant $`1`, which the zero map does not; in degree $`2` it sends the pure symmetric tensor
+  of the two standard vectors to $`x y` with coefficient $`1`.
 -/
 
 public section
@@ -33,7 +35,7 @@ open scoped TensorProduct
 
 namespace TauCeti.Examples
 
-/-! ### Binary monomials -/
+/-! ## Binary monomials -/
 
 /-- The monomial `e_0^0` is the constant `1`. -/
 example : polynomialMonomial ℂ 0 0 = 1 :=

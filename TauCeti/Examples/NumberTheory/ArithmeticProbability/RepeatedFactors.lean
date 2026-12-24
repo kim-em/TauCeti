@@ -8,19 +8,21 @@ module
 public import TauCeti.NumberTheory.ArithmeticProbability.RepeatedFactors
 import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso true
+
 /-!
 # Examples of repeated prime factors
 
-The examples use `D(n) = Ω n - ω n` with casts to `ℝ` before the subtraction.
+The examples use $`D(n) = \Omega n - \omega n` with casts to $`\mathbb{R}` before the subtraction.
 
-* `D(0) = D(1) = 0`.
-* `D(72) = 3`: the exponents are `3` at `2` and `2` at `3`.
-* The repeated powers of `2` in `12` that lie in `[2, 12]` are `2 ^ 2` only, and no power `3 ^ j`
-  with `j ≥ 2` divides `12`. In `8` the repeated powers of `2` are `2 ^ 2` and `2 ^ 3`.
-* For the composite base `4`, the power `4 ^ 2` divides `16`, but `Nat.factorization 16 4 = 0`.
-  Thus the count of repeated powers needs a prime base.
-* Under the uniform probability measure on `{1, 2, 3, 4}` the mean of `D` is `1 / 4`. On
-  `{1, ..., 12}` it is `5 / 12`.
+* $`D(0) = D(1) = 0`.
+* $`D(72) = 3`: the exponents are $`3` at $`2` and $`2` at $`3`.
+* The repeated powers of $`2` in $`12` that lie in $`[2, 12]` are $`2^2` only, and no power $`3^j`
+  with $`j \ge 2` divides $`12`. In $`8` the repeated powers of $`2` are $`2^2` and $`2^3`.
+* For the composite base $`4`, the power $`4^2` divides $`16`, but
+  {lean}`Nat.factorization 16 4 = 0`. Thus the count of repeated powers needs a prime base.
+* Under the uniform probability measure on $`\{1, 2, 3, 4\}` the mean of $`D` is $`1 / 4`. On
+  $`\{1, \ldots, 12\}` it is $`5 / 12`.
 -/
 
 open Finset ArithmeticFunction MeasureTheory TauCeti.Probability

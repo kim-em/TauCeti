@@ -8,15 +8,19 @@ module
 import TauCeti.ModelTheory.RelationalConfiguration.GraphClass
 import TauCeti.ModelTheory.RelationalConfiguration.PermSpace
 
+set_option doc.verso true
+
 /-!
 # Regression examples: characterisations of Borel completeness
 
-* `graphClass` satisfies the graph criterion and receives the orbit relation of the evaluation
-  action of `S∞` on `ℕ`, a Polish `S∞`-space with a single orbit.
-* The empty class fails the graph criterion, since `graphClass` is nonempty, and it does not
-  receive the orbit relation of the evaluation action of `S∞` on `ℕ`.
-* For the trivial action of `S∞` on Cantor space, the orbit relation is equality, so a Borel
-  complete class receives equality on Cantor space, as a continuous `S∞`-space.
+* {forward}`TauCeti.RelationalConfiguration.graphClass` satisfies the graph criterion and receives
+  the orbit relation of the evaluation action of $`S_\infty` on $`\mathbb{N}`, a Polish
+  $`S_\infty`-space with a single orbit.
+* The empty class fails the graph criterion, since
+  {forward}`TauCeti.RelationalConfiguration.graphClass` is nonempty, and it does not receive the
+  orbit relation of the evaluation action of $`S_\infty` on $`\mathbb{N}`.
+* For the trivial action of $`S_\infty` on Cantor space, the orbit relation is equality, so a Borel
+  complete class receives equality on Cantor space, as a continuous $`S_\infty`-space.
 * The logic action on the codes of a countable relational language recovers isomorphism of those
   codes.
 -/

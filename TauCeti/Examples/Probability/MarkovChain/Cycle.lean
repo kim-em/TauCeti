@@ -7,26 +7,28 @@ module
 
 public import TauCeti.Probability.MarkovChain.Examples.Cycle
 
+set_option doc.verso true
+
 /-!
 # Examples: the three-cycle
 
-Worked values for the deterministic cycle `0 → 1 → 2 → 0`, that is
-`TauCeti.Probability.cycleKernel 3`.
+Worked values for the deterministic cycle $`0 \to 1 \to 2 \to 0`, that is
+{lean}`TauCeti.Probability.cycleKernel 3`.
 
-Started at `0`, almost surely the visits to `0` occur at the times `0, 3, 6, …` and the visits to
-`2` at the times `2, 5, 8, …`. Every return gap to `0` is `3`, which is also the first positive
-return time, and every excursion from `0` is the word `(1, 2)`, of length `2`. The return gap is
-the excursion length plus one, for the step back to `0`: a convention identifying the gap with the
-excursion length would give `2` instead of `3`.
+Started at $`0`, almost surely the visits to $`0` occur at the times $`0, 3, 6, \ldots` and the
+visits to $`2` at the times $`2, 5, 8, \ldots`. Every return gap to $`0` is $`3`, which is also the
+first positive return time, and every excursion from $`0` is the word $`(1, 2)`, of length $`2`. The
+return gap is the excursion length plus one, for the step back to $`0`: a convention identifying the
+gap with the excursion length would give $`2` instead of $`3`.
 
-The uniform law is invariant but does not satisfy detailed balance: under it the flux from `0` to
-`1` is `1 / 3`, while the flux from `1` back to `0` is `0`. Indeed only the zero measure satisfies
-detailed balance for the three-cycle, whereas the two-cycle, which is an involution, satisfies it
-for the uniform law. Invariance and detailed balance are different conditions.
+The uniform law is invariant but does not satisfy detailed balance: under it the flux from $`0` to
+$`1` is $`1 / 3`, while the flux from $`1` back to $`0` is $`0`. Indeed only the zero measure
+satisfies detailed balance for the three-cycle, whereas the two-cycle, which is an involution,
+satisfies it for the uniform law. Invariance and detailed balance are different conditions.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §§1.5 and 1.9.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §§1.5 and 1.9.
 -/
 
 public section

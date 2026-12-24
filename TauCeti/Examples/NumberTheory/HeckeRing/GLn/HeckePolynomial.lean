@@ -13,19 +13,21 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
-# Examples of the integral Hecke polynomial of `GL_n`
+# Examples of the integral Hecke polynomial of $`\operatorname{GL}_n`
 
-Concrete computations pinning down the normalization of `TauCeti.glnHeckePolynomial`:
+Concrete computations pinning down the normalization of {name}`TauCeti.glnHeckePolynomial`:
 
-* In ranks `0`, `1` and `2` with explicit operators, `P` is `1`, `X - 3` and `X² - 3X + 10`.
-  The rank-one case carries no power of `q`, and the rank-two constant term is `q T_2`.
-* Over `ZMod 2` with `q = 0` and `T = (1, 1, 1)` the polynomial is `X² + X`, and in rank zero
-  with `T_0 = 0` over `ℤ` it is not monic.
-* The Satake values `s = 2`, `z = (3, 5)` give `(X - 6)(X - 10) = X² - 16X + 60`, with constant
-  term `60`, not `-60`.
-* The inversion `T'_i = T_{2-i} / T_2` at `q = 2`, `T = (1, 5, 3)` turns `X² - 5X + 6` into
-  `X² - (5/3)X + 2/3`.
+* In ranks $`0`, $`1` and $`2` with explicit operators, $`P` is $`1`, $`X - 3` and $`X^2 - 3X + 10`.
+  The rank-one case carries no power of $`q`, and the rank-two constant term is $`q T_2`.
+* Over {lean}`ZMod 2` with $`q = 0` and $`T = (1, 1, 1)` the polynomial is $`X^2 + X`, and in rank
+  zero with $`T_0 = 0` over $`\mathbb{Z}` it is not monic.
+* The Satake values $`s = 2`, $`z = (3, 5)` give $`(X - 6)(X - 10) = X^2 - 16X + 60`, with constant
+  term $`60`, not $`-60`.
+* The inversion $`T'_i = T_{2-i} / T_2` at $`q = 2`, $`T = (1, 5, 3)` turns $`X^2 - 5X + 6` into
+  $`X^2 - (5/3)X + 2/3`.
 -/
 
 public section

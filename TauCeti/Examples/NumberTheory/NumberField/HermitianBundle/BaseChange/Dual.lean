@@ -7,14 +7,16 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.BaseChange.Dual
 
+set_option doc.verso true
+
 /-!
 # Checks for base change of duals of hermitian vector bundles
 
-* The isometry sends `a ⊗ f` to the functional `b ⊗ x ↦ a b f(x)`; on `1 ⊗ f` this is the base
-  change `Module.Dual.baseChange` of `f`.
-* At a complex embedding `τ` of `L`, the dual norm of the base change of `f` in `(E_{𝓞 L})^∨` is
-  the dual norm of `f` at `τ|K`, and the dual norm of the image of `a ⊗ f` is
-  `|τ a| ‖f‖^∨_{τ|K}`.
+* The isometry sends $`a \otimes f` to the functional $`b \otimes x \mapsto a b f(x)`; on
+  $`1 \otimes f` this is the base change {name}`Module.Dual.baseChange` of $`f`.
+* At a complex embedding $`\tau` of $`L`, the dual norm of the base change of $`f` in
+  $`(E_{\mathcal{O}_L})^\vee` is the dual norm of $`f` at $`\tau|K`, and the dual norm of the image
+  of $`a \otimes f` is $`|\tau(a)| \, \|f\|^\vee_{\tau|K}`.
 -/
 
 public section

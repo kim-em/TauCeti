@@ -8,12 +8,14 @@ module
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.Twist
 
+set_option doc.verso true
+
 /-!
 # Checks for the primitive twists of newforms
 
-* The primitive twist of `Δ` by a trivial character, of any modulus, is `Δ` at level one
-  (`HeckeRing.GL2.Newform.primitiveTwistLevel_one`, `HeckeRing.GL2.Newform.coe_primitiveTwist_one`),
-  with `(a₁, a₂) = (1, -24)`.
+* The primitive twist of $`\Delta` by a trivial character, of any modulus, is $`\Delta` at level one
+  ({name}`HeckeRing.GL2.Newform.primitiveTwistLevel_one`,
+  {name}`HeckeRing.GL2.Newform.coe_primitiveTwist_one`), with $`(a_1, a_2) = (1, -24)`.
 -/
 
 public section

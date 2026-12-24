@@ -8,23 +8,29 @@ module
 import Mathlib.Algebra.Ring.Prod
 import Mathlib.Data.Rat.Lemmas
 import TauCeti.RingTheory.Etale.Torsor.Splitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests for frame torsors, universal frames, and splitting finite étale covers
 
-For the split cover `Fin 2 → A`, the frame algebra is the trivial `Perm (Fin 2)`-torsor, its two
-slot projections are exchanged by `Equiv.swap 0 1`, and the universal frame twists coordinates by
-the sheet permutation.
+For the split cover {forward_lean}`Fin 2 → A`, the frame algebra is the trivial
+{lean}`Equiv.Perm (Fin 2)`-torsor, its two slot projections are exchanged by {lean}`Equiv.swap 0 1`,
+and the universal frame twists coordinates by the sheet permutation.
 
-For the nonsplit quadratic étale cover `ℚ[X] ⧸ (X ^ 2 - 2)` over `ℚ`, the algebra has no section
-over `ℚ`, hence is not totally split over `ℚ`; over its `Perm (Fin 2)`-frame torsor `P`, the
-universal frame splits `P ⊗[ℚ] S ≃ₐ[P] (Fin 2 → P)` and exhibits two distinct square roots of `2`
-in `P` exchanged by `Equiv.swap 0 1`.
+For the nonsplit quadratic étale cover $`\mathbb{Q}[X] / (X^2 - 2)` over $`\mathbb{Q}`, the algebra
+has no section over $`\mathbb{Q}`, hence is not totally split over $`\mathbb{Q}`; over its
+{lean}`Equiv.Perm (Fin 2)`-frame torsor $`P`, the universal frame splits
+$`P \otimes_{\mathbb{Q}} S \simeq_{P\text{-alg}} (\operatorname{Fin} 2 \to P)` (a $`P`-algebra
+isomorphism) and exhibits two distinct square roots of $`2` in $`P` exchanged by
+{lean}`Equiv.swap 0 1`.
 
-Over the disconnected ring `ℚ × ℚ`, the clopen projection `(ℚ × ℚ) ⧸ (1 - (1, 0))` is finite étale
-of non-constant stalk rank (`1` on one point of `Spec (ℚ × ℚ)` and `0` on the other), so constant-
-rank Galois closure theorems do not apply directly, whereas
-`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit` produces a finite étale torsor
+Over the disconnected ring $`\mathbb{Q} \times \mathbb{Q}`, the clopen projection
+$`(\mathbb{Q} \times \mathbb{Q}) / (1 - (1, 0))` is finite étale of non-constant stalk rank ($`1` on
+one point of $`\operatorname{Spec} (\mathbb{Q} \times \mathbb{Q})` and $`0` on the other), so
+constant- rank Galois closure theorems do not apply directly, whereas
+{name}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit` produces a finite étale torsor
 splitting it.
 -/
 
@@ -37,7 +43,7 @@ namespace TauCeti.Algebra
 
 section SplitCover
 
-/-- *test_split_rank_two*: on the split cover `Fin 2 → A` over a nontrivial ring `A`, the two slot
+/-- _test_split_rank_two_: on the split cover `Fin 2 → A` over a nontrivial ring `A`, the two slot
 maps into `FrameAlgebra A (Fin 2 → A) (Fin 2)` are distinct and swapped by `Equiv.swap 0 1`. -/
 example (A : Type*) [CommRing A] [Nontrivial A] :
     FrameAlgebra.singleAlgHom A (Fin 2 → A) (0 : Fin 2) ≠
@@ -51,7 +57,7 @@ example (A : Type*) [CommRing A] [Nontrivial A] :
   refine ⟨fun h ↦ ?_, fun f ↦ by simp⟩
   exact absurd (FrameAlgebra.singleAlgHom_injective_of_etale hrank h) (by decide)
 
-/-- *test_universalFrame_split_twist*: under `permEquiv`, the `0`-th coordinate of
+/-- _test_universalFrame_split_twist_: under `permEquiv`, the `0`-th coordinate of
 `universalFramePiEquiv A (Fin 2) (1 ⊗ f)` evaluates to `f 0` on the identity sheet and to `f 1` on
 the transposed sheet `Equiv.swap 0 1`. -/
 example (A : Type*) [CommRing A] (f : Fin 2 → A) :
@@ -65,7 +71,7 @@ end SplitCover
 
 section QuadraticCover
 
-/-- *test_quadratic_nonsplit_over_base*: `ℚ[X] ⧸ (X ^ 2 - 2)` is finite étale of constant rank `2`
+/-- _test_quadratic_nonsplit_over_base_: `ℚ[X] ⧸ (X ^ 2 - 2)` is finite étale of constant rank `2`
 over `ℚ`, is not totally split over `ℚ`, and is split into two sheets over its `Perm (Fin 2)`-frame
 torsor `P`, where the two slot images of `X` are distinct square roots of `2` swapped by
 `Equiv.swap 0 1`. -/
@@ -124,7 +130,7 @@ end QuadraticCover
 
 section NonConstantRank
 
-/-- *test_nonconstant_rank_splitting*: over `ℚ × ℚ`, the clopen factor `(ℚ × ℚ) ⧸ (1 - (1, 0))` is
+/-- _test_nonconstant_rank_splitting_: over `ℚ × ℚ`, the clopen factor `(ℚ × ℚ) ⧸ (1 - (1, 0))` is
 finite étale with non-constant stalk rank, yet `exists_isFiniteEtaleTorsor_isTotallySplit` produces
 a finite étale torsor over `ℚ × ℚ` splitting it. -/
 example :
@@ -164,7 +170,7 @@ end NonConstantRank
 
 section Degenerate
 
-/-- *test_subsingleton_base*: over the zero ring, `exists_isFiniteEtaleTorsor_isTotallySplit`
+/-- _test_subsingleton_base_: over the zero ring, `exists_isFiniteEtaleTorsor_isTotallySplit`
 applies without nontriviality assumptions. -/
 example (A : Type u) [CommRing A] [Subsingleton A] (S : Type*) [CommRing S] [Algebra A S]
     [Algebra.Etale A S] [Module.Finite A S] :
@@ -173,7 +179,7 @@ example (A : Type u) [CommRing A] [Subsingleton A] (S : Type*) [CommRing S] [Alg
       IsFiniteEtaleTorsor G A P ∧ IsTotallySplit P (P ⊗[A] S) :=
   exists_isFiniteEtaleTorsor_isTotallySplit A S
 
-/-- *test_preconnected_finite_split*: over a ring with preconnected prime spectrum (such as any
+/-- _test_preconnected_finite_split_: over a ring with preconnected prime spectrum (such as any
 integral domain or local ring),
 `exists_isFiniteEtaleTorsor_isFiniteSplit_of_preconnectedSpace` upgrades the conclusion
 to constant-rank splitting `Algebra.IsFiniteSplit`. -/

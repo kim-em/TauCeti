@@ -8,17 +8,19 @@ module
 public import TauCeti.RingTheory.MvPolynomial.MaximalContact
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Maximal contact for the cusp
 
-These examples follow the marked cusp `(y² - x³, 2)` in the affine plane over `ℚ`, with
-`x = X 0` and `y = X 1`, through the blowup of the origin:
+These examples follow the marked cusp $`(y^2 - x^3, 2)` in the affine plane over $`\mathbb{Q}`, with
+$`x = X_0` and $`y = X_1`, through the blowup of the origin:
 
-* the second derivative along `y` is the unit `2`, and the contact hypersurface `z = 2y` has
+* the second derivative along $`y` is the unit $`2`, and the contact hypersurface $`z = 2y` has
   order one at the origin;
-* in the chart `y = xv` of `x` the controlled transform is `v² - x`, and the transformed contact
-  equation `2v` satisfies `x · 2v = z(x, xv)`;
-* in the chart `x = yu` of `y` the controlled transform is `1 - u³y`, which does not vanish at
+* in the chart $`y = xv` of $`x` the controlled transform is $`v^2 - x`, and the transformed contact
+  equation $`2v` satisfies $`x \cdot 2v = z(x, xv)`;
+* in the chart $`x = yu` of $`y` the controlled transform is $`1 - u^3y`, which does not vanish at
   the origin, so the origin of that chart leaves the cosupport.
 
 ## References
@@ -33,7 +35,7 @@ open MvPolynomial TauCeti
 
 namespace TauCeti.Examples.MaximalContact
 
-/-- The cusp `y² - x³`. -/
+/-- The cusp $`y^2 - x^3`. -/
 noncomputable abbrev cusp : MvPolynomial (Fin 2) ℚ := X 1 ^ 2 - X 0 ^ 3
 
 theorem two_le_orderAt_cusp : ((1 + 1 : ℕ) : ℕ∞) ≤ cusp.orderAt 0 := by

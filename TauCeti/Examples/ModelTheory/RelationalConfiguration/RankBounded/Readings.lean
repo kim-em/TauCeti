@@ -10,20 +10,26 @@ public import TauCeti.ModelTheory.RelationalConfiguration.EZero
 public import TauCeti.ModelTheory.RelationalConfiguration.GraphClass
 public import TauCeti.ModelTheory.RelationalConfiguration.RankBounded
 
+set_option doc.verso true
+
 /-!
 # Examples: the two readings of the level hypothesis of the Friedman–Stanley obstruction
 
-Hypothesis (a) of `TauCeti.RelationalConfiguration.not_borelComplete_of_rank_bounded` asks the
-isomorphic pairs of a level `K_α × K_α` to be measurable for the product of the subtype
-σ-algebras. Read in the ambient square of the coding space, it would be a stronger hypothesis.
+Hypothesis (a) of {name}`TauCeti.RelationalConfiguration.not_borelComplete_of_rank_bounded` asks the
+isomorphic pairs of a level $`K_{\alpha} \times K_{\alpha}` to be measurable for the product of the
+subtype σ-algebras. Read in the ambient square of the coding space, it would be a stronger
+hypothesis.
 
-A Borel reduction `g` of equality on Cantor space to isomorphism on `graphClass` (which is Borel
-complete) is injective, so for a non-measurable subset `B` of Cantor space the set
-`A = g '' B ⊆ graphClass` is not measurable and its codes are pairwise non-isomorphic. With
-`K = graphClass` and the rank `0` on `A` and `1` elsewhere, the level `K_0` is `A`, and the
-isomorphic pairs of `A × A` form the diagonal of `A`: measurable in `A × A` for the product of
-the subtype σ-algebras, as the preimage of the diagonal of the coding space, and not measurable in
-the ambient square, since its preimage under `c ↦ (c, c)` is `A`.
+A Borel reduction $`g` of equality on Cantor space to isomorphism on
+{name (full := TauCeti.RelationalConfiguration.graphClass)}`graphClass` (which is Borel complete) is
+injective, so for a non-measurable subset $`B` of Cantor space the set $`A = g(B) \subseteq`
+{name (full := TauCeti.RelationalConfiguration.graphClass)}`graphClass` is not measurable and its
+codes are pairwise non-isomorphic. With $`K =`
+{name (full := TauCeti.RelationalConfiguration.graphClass)}`graphClass` and the rank $`0` on $`A`
+and $`1` elsewhere, the level $`K_0` is $`A`, and the isomorphic pairs of $`A \times A` form the
+diagonal of $`A`: measurable in $`A \times A` for the product of the subtype σ-algebras, as the
+preimage of the diagonal of the coding space, and not measurable in the ambient square, since its
+preimage under $`c \mapsto (c, c)` is $`A`.
 -/
 
 public section
@@ -32,13 +38,13 @@ open FirstOrder FirstOrder.Language MeasureTheory Set TauCeti RelationalConfigur
 
 namespace TauCeti.Examples.RankBoundedReadings
 
-/-- The rank of the example: `0` on `A` and `1` elsewhere. -/
+/-- The rank of the example: $`0` on {lean}`A` and $`1` elsewhere. -/
 private noncomputable def rankOf (A : Set (RelationalConfiguration Language.graph ℕ))
     (c : RelationalConfiguration Language.graph ℕ) : Ordinal.{0} :=
   open Classical in if c ∈ A then 0 else 1
 
 /-- A non-measurable set of codes of graphs, any two of which are non-isomorphic: the image of a
-non-measurable subset of Cantor space under a Borel reduction of equality to `graphClass`. -/
+non-measurable subset of Cantor space under a Borel reduction of equality to {name}`graphClass`. -/
 theorem exists_not_measurableSet_pairwise :
     ∃ A ⊆ (graphClass : Set (RelationalConfiguration Language.graph ℕ)), ¬ MeasurableSet A ∧
       ∀ c ∈ A, ∀ d ∈ A, isoSetoid Language.graph ℕ c d → c = d := by

@@ -8,31 +8,35 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.RepresentationTheory.Continuous.KFinite
 import Mathlib.LinearAlgebra.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `K`-finite vectors: checks
+# $`K`-finite vectors: checks
 
-Checks for `ContRepresentation.IsKFinite`.
+Checks for {name}`ContRepresentation.IsKFinite`.
 
-* Every vector of a finite-dimensional representation is `K`-finite, and the zero vector always
+* Every vector of a finite-dimensional representation is $`K`-finite, and the zero vector always
   is.
-* In the trivial representation every orbit is a point, so every vector is `K`-finite, even in an
-  infinite-dimensional space; the trivial subgroup likewise makes every vector `K`-finite.
+* In the trivial representation every orbit is a point, so every vector is $`K`-finite, even in an
+  infinite-dimensional space; the trivial subgroup likewise makes every vector $`K`-finite.
 * The predicate needs no compactness to state, but without compactness it can fail: in the left
-  regular representation of the infinite cyclic group on all functions `ℤ → ℂ`, the translates of
-  the point mass at the identity are the point masses, which are linearly independent, so the
-  point mass is not `K`-finite for `K = ⊤`.
+  regular representation of the infinite cyclic group on all functions $`\mathbb{Z} \to \mathbb{C}`,
+  the translates of the point mass at the identity are the point masses, which are linearly
+  independent, so the point mass is not $`K`-finite for $`K = \top`.
 
 ## Main declarations
 
-* `TauCeti.KFiniteChecks.exists_not_isKFinite_top`: some continuous representation of the infinite
-  cyclic group has a vector that is not `K`-finite for `K = ⊤`. The witness, the left regular
-  representation `funLeftRegular` on `ℤ → ℂ`, and its two lemmas are private to this file: they
-  are test fixtures, not API.
+* {forward}`TauCeti.KFiniteChecks.exists_not_isKFinite_top`: some continuous representation of the
+  infinite cyclic group has a vector that is not $`K`-finite for $`K = \top`. The witness, the left
+  regular representation {forward}`TauCeti.KFiniteChecks.funLeftRegular` on
+  $`\mathbb{Z} \to \mathbb{C}`, and its two lemmas are private to this file: they are test fixtures,
+  not API.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), §4.1, pp. 20–22.
 -/
 
@@ -70,8 +74,8 @@ example {G E : Type*} [Group G] [AddCommGroup E] [Module ℂ E] [TopologicalSpac
 
 variable (G k : Type*) [Group G] [Field k] [TopologicalSpace k] [IsTopologicalRing k]
 
-/-- The left regular representation `(g • f)(x) = f(g⁻¹ x)` of a group `G` on all functions
-`G → k`, with the product topology. -/
+/-- The left regular representation $`(g \cdot f)(x) = f(g^{-1} x)` of a group {lean}`G` on all
+functions $`G \to k`, with the product topology. -/
 private def funLeftRegular : ContRepresentation k G (G → k) :=
   .ofMonoidHom
     { toFun g := ContinuousLinearMap.pi fun x => ContinuousLinearMap.proj (g⁻¹ * x)
@@ -86,7 +90,7 @@ private theorem funLeftRegular_apply (g : G) (f : G → k) (x : G) :
   (rfl)
 
 /-- The left regular representation carries the point mass at the identity to the point mass at
-`g`. -/
+{lean}`g`. -/
 private theorem funLeftRegular_single_one [DecidableEq G] (g : G) :
     funLeftRegular G k g (Pi.single 1 1) = Pi.single g 1 := by
   ext x
@@ -96,9 +100,9 @@ private theorem funLeftRegular_single_one [DecidableEq G] (g : G) :
   · rw [Pi.single_eq_of_ne (by rwa [ne_eq, inv_mul_eq_one, eq_comm]),
       Pi.single_eq_of_ne hx]
 
-/-- **Without compactness, `K`-finiteness can fail.** In the left regular representation of the
-infinite cyclic group on `ℤ → ℂ`, the translates of the point mass at the identity are linearly
-independent, so the point mass is not `K`-finite for `K = ⊤`. -/
+/-- *Without compactness, $`K`-finiteness can fail.* In the left regular representation of the
+infinite cyclic group on $`\mathbb{Z} \to \mathbb{C}`, the translates of the point mass at the
+identity are linearly independent, so the point mass is not $`K`-finite for $`K = \top`. -/
 theorem exists_not_isKFinite_top :
     ∃ π : ContRepresentation ℂ (Multiplicative ℤ) (Multiplicative ℤ → ℂ),
       ¬ π.IsKFinite ⊤ (Pi.single 1 1) := by

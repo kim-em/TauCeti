@@ -18,29 +18,35 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Normalization
 import TauCeti.RingTheory.PowerSeries.Hensel
 import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples for Kummer splitting of standard tame covers
 
 This file exercises the main results of
-`TauCeti.RingTheory.AdjoinRoot.StandardTameCover.KummerSplit` across three concrete settings:
+{module}`TauCeti.RingTheory.AdjoinRoot.StandardTameCover.KummerSplit` across three concrete
+settings:
 
-1. **Strictly henselian base with multi-component ramification.** Over `A = (AlgebraicClosure ℚ)⟦X⟧`
-   with regular divisor `f = X`, the two-component product cover
-   `C = A[x]/(x^2 − X) × A[x]/(x^3 − X)` (distinct ramification indices `2` and `3`) is its own
-   normalization away from `X`, and both directions of
-   `TauCeti.isFiniteProductOfStandardTameCovers_iff_exists_etale_standardTameCover` apply with no
-   unverified hypotheses.
-2. **Mixed-characteristic dimension-two base where `¬ f ∣ (e : A)` holds without `IsUnit (e : A)`.**
-   Over the two-dimensional regular local ring `A = O⟦X⟧` over a discrete valuation ring `O` in
-   which `e` is nonzero and non-invertible (instantiated concretely at `O = ℤ_(3)`, `e = 3`), the
-   exponent `e` is *not* a unit in `A`, yet `X` does not divide `e` in `A`. Thus the integral
-   closure of `O⟦X⟧` in the fraction field of `O⟦X⟧[y]/(y^e − X)` is `O⟦X⟧`-isomorphic to
-   `O⟦X⟧[y]/(y^e − X)`, showing that the hypothesis `¬ f ∣ (e : A)` is strictly weaker than
-   `IsUnit (e : A)`.
-3. **Failure of the unit-exponent condition in characteristic `2`.** Over `A = (ZMod 2)⟦X⟧`, the
-   exponent `2` is zero (hence not a unit in `A`), so the degree-`2` root cover `A[y]/(y^2 − X)`
-   fails the unit-exponent condition of `IsFiniteProductOfStandardTameCovers` along `X`.
+1. *Strictly henselian base with multi-component ramification.* Over
+   $`A = \overline{\mathbb{Q}}[\![X]\!]` with regular divisor $`f = X`, the two-component product
+   cover $`C = A[x]/(x^2 - X) \times A[x]/(x^3 - X)` (distinct ramification indices $`2` and $`3`)
+   is its own normalization away from $`X`, and both directions of
+   {name}`TauCeti.isFiniteProductOfStandardTameCovers_iff_exists_etale_standardTameCover` apply with
+   no unverified hypotheses.
+2. *Mixed-characteristic dimension-two base where $`\neg f \mid (e : A)` holds without
+   $`e \in A^\times`.* Over the two-dimensional regular local ring $`A = O[\![X]\!]` over a discrete
+   valuation ring $`O` in which $`e` is nonzero and non-invertible (instantiated concretely at
+   $`O = \mathbb{Z}_3`, $`e = 3`), the exponent $`e` is _not_ a unit in $`A`, yet $`X` does not
+   divide $`e` in $`A`. Thus the integral closure of $`O[\![X]\!]` in the fraction field of
+   $`O[\![X]\!][y]/(y^e - X)` is $`O[\![X]\!]`-isomorphic to $`O[\![X]\!][y]/(y^e - X)`, showing
+   that the hypothesis $`\neg f \mid (e : A)` is strictly weaker than $`e \in A^\times`.
+3. *Failure of the unit-exponent condition in characteristic $`2`.* Over
+   $`A = (\mathbb{Z}/2\mathbb{Z})[\![X]\!]`, the exponent $`2` is zero (hence not a unit in $`A`),
+   so the degree-$`2` root cover $`A[y]/(y^2 - X)` fails the unit-exponent condition of
+   {forward_lean (ns := TauCeti.Examples.KummerSplit)}`IsFiniteProductOfStandardTameCovers` along
+   $`X`.
 -/
 
 public section
@@ -51,11 +57,11 @@ namespace TauCeti.Examples.KummerSplit
 
 section StrictlyHenselianExample
 
-/-- Over the strictly henselian regular local base `A = (AlgebraicClosure ℚ)⟦X⟧`, for the
-two-component product cover `C = A[x]/(x^2 − X) × A[x]/(x^3 − X)` along `X`, there exist an
-exponent `e ≥ 1` invertible in `A` and a finite étale `(A[x]/(x^e − X))`-algebra `T` whose base
-change away from `X` is isomorphic to that of `C`, and `C` satisfies
-`IsFiniteProductOfStandardTameCovers A C X`. -/
+/-- Over the strictly henselian regular local base {forward_lean}`A = (AlgebraicClosure ℚ)⟦X⟧`, for
+the two-component product cover $`C = A[x]/(x^2 - X) \times A[x]/(x^3 - X)` along {name}`X`, there
+exist an exponent $`e \ge 1` invertible in $`A` and a finite étale $`(A[x]/(x^e - X))`-algebra $`T`
+whose base change away from {name}`X` is isomorphic to that of {name}`C`, and {name}`C` satisfies
+{name}`IsFiniteProductOfStandardTameCovers` with base $`A`, cover $`C` and divisor {name}`X`. -/
 theorem test_strictlyHenselian_multiComponent :
     let A := (AlgebraicClosure ℚ)⟦X⟧
     let d : Bool → ℕ := fun b ↦ cond b 2 3
@@ -114,10 +120,11 @@ end StrictlyHenselianExample
 
 section MixedCharacteristicExample
 
-/-- Over the two-dimensional regular local ring `O⟦X⟧` over a discrete valuation ring `O` in which
-`e` is nonzero and non-invertible, `(e : O⟦X⟧)` is *not* a unit, yet `X` does not divide `e` in
-`O⟦X⟧`, and the integral closure of `O⟦X⟧` in the fraction field of `O⟦X⟧[y]/(y^e − X)` is
-`O⟦X⟧`-isomorphic to `O⟦X⟧[y]/(y^e − X)`. -/
+/-- Over the two-dimensional regular local ring {lean}`O⟦X⟧` over a discrete valuation ring
+{lean}`O` in which {lean}`e` is nonzero and non-invertible, {lean}`(e : O⟦X⟧)` is _not_ a unit, yet
+{name}`X` does not divide {lean}`e` in {lean}`O⟦X⟧`, and the integral closure of {lean}`O⟦X⟧` in the
+fraction field of $`O[\![X]\!][y]/(y^e - X)` is {lean}`O⟦X⟧`-isomorphic to
+$`O[\![X]\!][y]/(y^e - X)`. -/
 theorem test_mixedCharacteristic_not_isUnit_exponent {O : Type*} [CommRing O] [IsDomain O]
     [IsDiscreteValuationRing O] {e : ℕ} (he_ne : (e : O) ≠ 0) (he_nu : ¬ IsUnit (e : O)) :
     ¬ IsUnit (e : O⟦X⟧) ∧ ¬ (X : O⟦X⟧) ∣ (e : O⟦X⟧) ∧
@@ -178,9 +185,9 @@ end MixedCharacteristicExample
 
 section NonUnitExponentCounterexample
 
-/-- Over `A = (ZMod 2)⟦X⟧`, the exponent `2` is zero (hence not a unit in `A`), so the degree-`2`
-root cover `A[y]/(y^2 − X)` fails the unit-exponent condition of
-`IsFiniteProductOfStandardTameCovers` along `X`. -/
+/-- Over {forward_lean}`A = (ZMod 2)⟦X⟧`, the exponent $`2` is zero (hence not a unit in $`A`), so
+the degree-$`2` root cover $`A[y]/(y^2 - X)` fails the unit-exponent condition of
+{name}`IsFiniteProductOfStandardTameCovers` along {name}`X`. -/
 theorem test_charTwo_not_isFiniteProductOfStandardTameCovers :
     ¬ IsFiniteProductOfStandardTameCovers ((ZMod 2)⟦X⟧)
         (standardTameCover ((ZMod 2)⟦X⟧) X 2) X := by

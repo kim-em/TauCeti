@@ -11,21 +11,23 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Checks for support-minimal vectors
 
-Coefficient vectors over `ℂ` indexed by `Fin 2` and `Fin 3`, standing for virtual characters
-expanded in two or three irreducible characters.
+Coefficient vectors over $`\mathbb{C}` indexed by {lean}`Fin 2` and {lean}`Fin 3`, standing for
+virtual characters expanded in two or three irreducible characters.
 
-* In the line spanned by `(1, 2)` every nonzero vector is support-minimal. The coordinate
-  rescaling `(3, 3)` keeps `(1, 2)` in the line, giving `(3, 6)`, while `(3, 5)` gives `(3, 10)`,
-  which scalar rigidity excludes from the line: `(3, 10) - 3 • (1, 2) = (0, 4)` would be a nonzero
+* In the line spanned by $`(1, 2)` every nonzero vector is support-minimal. The coordinate rescaling
+  $`(3, 3)` keeps $`(1, 2)` in the line, giving $`(3, 6)`, while $`(3, 5)` gives $`(3, 10)`, which
+  scalar rigidity excludes from the line: $`(3, 10) - 3 \cdot (1, 2) = (0, 4)` would be a nonzero
   vector of smaller support.
-* In the span of `(1, 2, 0)` and `(1, 1, 1)` the vector `(1, 1, 1)` is not support-minimal, since
-  `(1, 2, 0)` has smaller support; none of the nonempty proper `0/1` partial sums of `(1, 1, 1)`
+* In the span of $`(1, 2, 0)` and $`(1, 1, 1)` the vector $`(1, 1, 1)` is not support-minimal, since
+  $`(1, 2, 0)` has smaller support; none of the nonempty proper $`0/1` partial sums of $`(1, 1, 1)`
   lies in the span, so arbitrary coefficients are needed to see this.
-* In the whole space, the case where every virtual character is stable, the basis vector `(1, 0)`
-  is support-minimal and `(1, 1)` is not.
+* In the whole space, the case where every virtual character is stable, the basis vector $`(1, 0)`
+  is support-minimal and $`(1, 1)` is not.
 -/
 
 open Finsupp Submodule

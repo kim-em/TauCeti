@@ -8,17 +8,21 @@ module
 public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.NumberTheory.ThetaLift.UpOperator
 
-/-!
-# A sanity check of the lift law modulo `N` and the operator `Up`
+set_option doc.verso true
 
-A small model in which the hypotheses of `TauCeti.ThetaLift.LiftLaw` and
-`TauCeti.ThetaLift.IsRamified` hold non-trivially. There is one place and one index:
-`A = F = R = (ℤ/3)^{pt}`, the reduction is the identity, and `1 × 1` matrices are read through
-their single entry `χ T`. The representation `π g = χ(g)` of `GL₁(R)` on `ℤ/3` is a nontrivial
-character, and the lift `L(Ψ) φ = (∑_T Ψ(T) χ(T)) φ` obeys the lift law with `D = D' = 1` and
-`γ = 1`. The vector `2` is ramified, being `ψ - π(-1) ψ` for `ψ = 1`, and part (a) computes
-`Up 2 = 1` for the weight `ψ(c) = c` and every `Up`-family, in agreement with the direct
-evaluation `Up 2 = (1 · 1 + 2 · 2) · 2 = 1`.
+/-!
+# A sanity check of the lift law modulo $`N` and the operator $`\operatorname{Up}`
+
+A small model in which the hypotheses of {name}`TauCeti.ThetaLift.LiftLaw` and
+{name}`TauCeti.ThetaLift.IsRamified` hold non-trivially. There is one place and one index:
+$`A = F = R = (\mathbb{Z}/3)^{pt}`, the reduction is the identity, and $`1 \times 1` matrices are
+read through their single entry $`\chi T`. The representation $`\pi g = \chi(g)` of
+$`\operatorname{GL}_1(R)` on $`\mathbb{Z}/3` is a nontrivial character, and the lift
+$`L(\Psi) \varphi = (\sum_T \Psi(T) \chi(T)) \varphi` obeys the lift law with $`D = D' = 1` and
+$`\gamma = 1`. The vector $`2` is ramified, being $`\psi - \pi(-1) \psi` for $`\psi = 1`, and part
+(a) computes $`\operatorname{Up}(2) = 1` for the weight $`\psi(c) = c` and every
+$`\operatorname{Up}`-family, in agreement with the direct evaluation
+$`\operatorname{Up}(2) = (1 \cdot 1 + 2 \cdot 2) \cdot 2 = 1`.
 -/
 
 public section
@@ -27,10 +31,10 @@ open Matrix Matrix.GeneralLinearGroup TauCeti.ThetaLift
 
 namespace TauCeti.Examples.NumberTheory.ThetaLift.UpOperator
 
-/-- The residue ring `(ℤ/3)^P` at a single place. -/
+/-- The residue ring $`(\mathbb{Z}/3)^P` at a single place. -/
 abbrev R : Type := Unit → ZMod 3
 
-/-- The single entry of a `1 × 1` matrix over `R`, a multiplicative map. -/
+/-- The single entry of a $`1 \times 1` matrix over {name}`R`, a multiplicative map. -/
 def χ : Matrix Unit Unit R →* ZMod 3 where
   toFun T := T () () ()
   map_one' := rfl
@@ -39,11 +43,11 @@ def χ : Matrix Unit Unit R →* ZMod 3 where
 @[simp]
 theorem χ_apply (T : Matrix Unit Unit R) : χ T = T () () () := (rfl)
 
-/-- The character `g ↦ χ g` of `GL₁(R)` on `ℤ/3`. -/
+/-- The character $`g \mapsto \chi g` of $`\operatorname{GL}_1(R)` on $`\mathbb{Z}/3`. -/
 def π : Representation (ZMod 3) (GL Unit R) (ZMod 3) :=
   (Algebra.lmul (ZMod 3) (ZMod 3)).toRingHom.toMonoidHom.comp (χ.comp (Units.coeHom _))
 
-/-- The lift `L(Ψ) φ = (∑_T Ψ(T) χ(T)) φ`. -/
+/-- The lift $`L(\Psi) \varphi = (\sum_T \Psi(T) \chi(T)) \varphi`. -/
 def L : (Matrix Unit Unit R → ZMod 3) →ₗ[ZMod 3] ZMod 3 →ₗ[ZMod 3] ZMod 3 :=
   (Algebra.lmul (ZMod 3) (ZMod 3)).toLinearMap ∘ₗ ∑ T, χ T • LinearMap.proj T
 
@@ -53,13 +57,13 @@ theorem L_apply (Ψ : Matrix Unit Unit R → ZMod 3) (φ : ZMod 3) :
     L Ψ φ = (∑ T, Ψ T * χ T) * φ := by
   simp [L, Finset.mul_sum, mul_comm]
 
-/-- Sums over the `1 × 1` matrices are sums over `ℤ/3`. -/
+/-- Sums over the $`1 \times 1` matrices are sums over $`\mathbb{Z}/3`. -/
 theorem sum_matrix (f : Matrix Unit Unit R → ZMod 3) :
     ∑ T, f T = ∑ t : ZMod 3, f (of fun _ _ _ ↦ t) :=
   (Equiv.sum_comp ⟨fun t ↦ of fun _ _ _ ↦ t, fun T ↦ T () () (), fun _ ↦ rfl,
     fun _ ↦ by ext; rfl⟩ f).symm
 
-/-- **The lift law holds** with `D = D' = 1` and factor `γ = 1`. -/
+/-- *The lift law holds* with $`D = D' = 1` and factor $`\gamma = 1`. -/
 theorem liftLaw : LiftLaw (RingHom.id R) π π 1 1 () () L 1 where
   equivariant a b Ψ φ := by
     simp only [Algebra.algebraMap_self, Matrix.GeneralLinearGroup.map_id, MonoidHom.id_apply,
@@ -75,7 +79,7 @@ theorem liftLaw : LiftLaw (RingHom.id R) π π 1 1 () () L 1 where
       simp [directDatum_def, funext_iff]
     simp [h]
 
-/-- **A nonzero ramified vector**: `2 = 1 - π(-1) 1`. -/
+/-- *A nonzero ramified vector*: $`2 = 1 - \pi(-1) 1`. -/
 theorem isRamified_two : IsRamified (RingHom.id R) π 2 ∧ (2 : ZMod 3) ≠ 0 := by
   refine ⟨isRamified_iff.2 fun _ ↦ ⟨-1, 1, fun w' h ↦ (h (Subsingleton.elim _ _)).elim, ?_⟩,
     by decide⟩
@@ -84,7 +88,7 @@ theorem isRamified_two : IsRamified (RingHom.id R) π 2 ∧ (2 : ZMod 3) ≠ 0 :
     Pi.neg_apply, Pi.one_apply, mul_one, sub_neg_eq_add]
   decide
 
-/-- **Part (a) computes `Up`**: for `ψ(c) = c` and every `Up`-family `g`, `Up 2 = 1`. -/
+/-- *Part (a) computes `Up`*: for `ψ(c) = c` and every `Up`-family `g`, `Up 2 = 1`. -/
 example {g : (Unit → R) → GL Unit R} (hg : IsUpFamily (RingHom.id R) () g) :
     upOperator π 1 () g (fun c ↦ c ()) 2 = 1 := by
   have h := liftLaw.mirrorDatum_eq_smul_directDatum_upOperator hg isRamified_two.1

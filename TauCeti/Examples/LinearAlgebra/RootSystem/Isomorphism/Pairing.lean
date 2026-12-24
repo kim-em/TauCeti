@@ -8,16 +8,18 @@ module
 import TauCeti.LinearAlgebra.RootSystem.Isomorphism.Pairing
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Reduced
 
-/-!
-# Cartan-matching pairing comparisons in type `B₂`
+set_option doc.verso true
 
-The Bourbaki-numbered simple roots of `B₂` have ordered pairings `-2` and `-1`.
+/-!
+# Cartan-matching pairing comparisons in type $`B_2`
+
+The Bourbaki-numbered simple roots of $`B_2` have ordered pairings $`-2` and $`-1`.
 The comparison with any Cartan-matching base over a characteristic-zero domain must retain
 this order, rather than transposing the matrix. The target root pairing below need not span
 its ambient modules and its scalar ring need not be the integers of the source datum.
 
 The last check pairs with a nonsimple coroot, obtained by reflecting the short simple root
-at the long one. Its pairing with the long simple root is `2`.
+at the long one. Its pairing with the long simple root is $`2`.
 -/
 
 namespace TauCeti.Examples

@@ -9,15 +9,19 @@ public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Determinant
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.Basic
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Unique
 
-/-!
-# The determinant on adelic points of `GL₁`
+set_option doc.verso true
 
-Functoriality of adelic points along a morphism of affine groups `φ : G → G'` is precomposition
-with the coordinate map `φ* : O(G') → O(G)`, `BialgHom.mapDomain`, which is continuous for the
-point topologies (`BialgHom.continuous_mapDomain`). For the determinant `det : GL₁ → 𝔾ₘ`, read
-through the identifications `GL₁(𝔸_K) ≃ GL (Fin 1) 𝔸_K ≃ 𝔸_Kˣ` and `𝔾ₘ(𝔸_K) ≃ Hom(ℤ, 𝔸_Kˣ)`, the
-adelic determinant point map is the identity on the ideles: the `𝔾ₘ` unit of the determinant of a
-point is the entry of its one-by-one matrix.
+/-!
+# The determinant on adelic points of $`\operatorname{GL}_1`
+
+Functoriality of adelic points along a morphism of affine groups $`\varphi : G \to G'` is
+precomposition with the coordinate map $`\varphi^* : O(G') \to O(G)`, {name}`BialgHom.mapDomain`,
+which is continuous for the point topologies ({name}`BialgHom.continuous_mapDomain`). For the
+determinant $`\det : \operatorname{GL}_1 \to \mathbb{G}_m`, read through the identifications
+$`\operatorname{GL}_1(\mathbb{A}_K) \simeq \operatorname{GL}(\operatorname{Fin}(1), \mathbb{A}_K) \simeq \mathbb{A}_K^\times`
+and $`\mathbb{G}_m(\mathbb{A}_K) \simeq \operatorname{Hom}(\mathbb{Z}, \mathbb{A}_K^x)`, the adelic
+determinant point map is the identity on the ideles: the $`\mathbb{G}_m` unit of the determinant of
+a point is the entry of its one-by-one matrix.
 -/
 
 public section

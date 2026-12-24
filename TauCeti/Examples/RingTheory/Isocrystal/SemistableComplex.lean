@@ -10,27 +10,33 @@ public import TauCeti.RingTheory.Isocrystal.SemistableComplex
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Checks for the semistable complex
 
-These examples evaluate `TauCeti.semistableComplexD₀`, `TauCeti.semistableComplexD₁` and the
-rescaling chain map `TauCeti.semistableComplexRescale` on the two-dimensional Frobenius–monodromy
-datum of a semistable point at `p = 2`: `D = E = ℚ e₀ ⊕ ℚ e₁`, written `ℚ × ℚ`, with `φ e₀ = e₀`,
-`φ e₁ = 2 e₁`, `N e₁ = e₀`, `N e₀ = 0` and `ι = id`. It satisfies `N φ = 2 φ N`.
+These examples evaluate {name}`TauCeti.semistableComplexD₀`, {name}`TauCeti.semistableComplexD₁` and
+the rescaling chain map {name}`TauCeti.semistableComplexRescale` on the two-dimensional
+Frobenius–monodromy datum of a semistable point at $`p = 2`:
+$`D = E = \mathbb{Q} e_0 \oplus \mathbb{Q} e_1`, written $`\mathbb{Q} \times \mathbb{Q}`, with
+$`\varphi e_0 = e_0`, $`\varphi e_1 = 2 e_1`, $`N e_1 = e_0`, $`N e_0 = 0` and $`\iota = id`. It
+satisfies $`N \varphi = 2 \varphi N`.
 
-* `N (1 - φ / 2 ^ r) e₁ = (1 - 2 ^ (1 - r)) e₀` for every `r : ℤ`, which is also the value of the
-  lower map `1 - φ / 2 ^ (r - 1)` on `N e₁`; reusing `1 - φ / 2 ^ r` below would give
-  `(1 - 2 ^ (-r)) e₀` instead.
-* The values `D₁ (e₁, 0, 0) = e₀` and `D₁ (0, 0, e₀) = e₀` in weight `0`, and `D₁ (0, 0, e₁) = e₁`
-  in weight `1`, separately detect the `N` term, the sign of the subtraction and the lower exponent.
-* In weight `0` the lower map is `1 - 2 φ`: the image of `e₁` is `(-e₁, e₁, e₀)`, and `D₁` kills it.
-* For the normalized monodromy `-N / e` with `e = 2`, the first differential sends `e₁` to
-  `(-e₁, e₁, -e₀ / 2)`, and the second sends `(e₁, 0, 0)` to `-e₀ / 2` rather than `e₀`; a
-  sign-only change of convention would give `-e₀`.
-* With `N = 0` rescaling leaves both differentials unchanged, but the chain map still multiplies the
-  last term by `-1 / e`, so it is not the identity.
-* At `e = 0` the convention `0⁻¹ = 0` scales `N` to zero. Both chain-map squares still hold, but the
-  chain map kills the last term of a nonzero complex, so it is not an isomorphism.
+* $`N (1 - \varphi / 2^r) e_1 = (1 - 2^{1 - r}) e_0` for every $`r : \mathbb{Z}`, which is also the
+  value of the lower map $`1 - \varphi / 2^{r - 1}` on $`N e_1`; reusing $`1 - \varphi / 2^r` below
+  would give $`(1 - 2^{-r}) e_0` instead.
+* The values $`D_1 (e_1, 0, 0) = e_0` and $`D_1 (0, 0, e_0) = e_0` in weight $`0`, and
+  $`D_1 (0, 0, e_1) = e_1` in weight $`1`, separately detect the $`N` term, the sign of the
+  subtraction and the lower exponent.
+* In weight $`0` the lower map is $`1 - 2 \varphi`: the image of $`e_1` is $`(-e_1, e_1, e_0)`, and
+  $`D_1` kills it.
+* For the normalized monodromy $`-N / e` with $`e = 2`, the first differential sends $`e_1` to
+  $`(-e_1, e_1, -e_0 / 2)`, and the second sends $`(e_1, 0, 0)` to $`-e_0 / 2` rather than $`e_0`; a
+  sign-only change of convention would give $`-e_0`.
+* With $`N = 0` rescaling leaves both differentials unchanged, but the chain map still multiplies
+  the last term by $`-1 / e`, so it is not the identity.
+* At $`e = 0` the convention $`0^{-1} = 0` scales $`N` to zero. Both chain-map squares still hold,
+  but the chain map kills the last term of a nonzero complex, so it is not an isomorphism.
 -/
 
 public section
@@ -39,17 +45,17 @@ open CategoryTheory TauCeti
 
 namespace TauCeti.SemistableComplexChecks
 
-/-- The Frobenius `φ e₀ = e₀`, `φ e₁ = 2 e₁`. -/
+/-- The Frobenius $`\varphi e_0 = e_0`, $`\varphi e_1 = 2 e_1`. -/
 noncomputable def frob : ℚ × ℚ →ₗ[ℚ] ℚ × ℚ := LinearMap.id.prodMap ((2 : ℚ) • LinearMap.id)
 
-/-- The monodromy `N e₀ = 0`, `N e₁ = e₀`. -/
+/-- The monodromy $`N e_0 = 0`, $`N e_1 = e_0`. -/
 noncomputable def mono : ℚ × ℚ →ₗ[ℚ] ℚ × ℚ := LinearMap.inl ℚ ℚ ℚ ∘ₗ LinearMap.snd ℚ ℚ ℚ
 
 @[simp] lemma frob_apply (x : ℚ × ℚ) : frob x = (x.1, 2 * x.2) := by simp [frob]
 
 @[simp] lemma mono_apply (x : ℚ × ℚ) : mono x = (x.2, 0) := by simp [mono]
 
-/-- The datum satisfies the Frobenius–monodromy relation `N φ = 2 φ N`. -/
+/-- The datum satisfies the Frobenius–monodromy relation $`N \varphi = 2 \varphi N`. -/
 lemma mono_comp_frob : mono ∘ₗ frob = (2 : ℚ) • (frob ∘ₗ mono) := by
   ext <;> simp
 

@@ -10,17 +10,19 @@ import TauCeti.RingTheory.Huber.Restricted.Adic
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.FinitePresentation
 import TauCeti.RingTheory.Huber.WeightedEval.Completion
 
+set_option doc.verso true
+
 /-!
 # Examples of algebras topologically of finite presentation
 
-Over a complete rank-one valuation base `O` with pseudouniformiser `ϖ`:
+Over a complete rank-one valuation base $`O` with pseudouniformiser $`\varpi`:
 
-* `O⟨T⟩` and `O` itself are admissible, and `O⟨T⟩` is flat over `O`;
-* `O ⧸ ϖᵐ` (`m ≥ 1`) is topologically of finite presentation but not admissible;
-* `O⟨T⟩ ⧸ (ϖT)` is topologically of finite presentation but not admissible, the class of `T`
-  being a nonzero `ϖ`-torsion element;
-* the reductions `O⟨ξ⟩ ⧸ ϖᵐ` are finitely presented over `O ⧸ ϖᵐ`, and `O⟨ξ⟩` with its own
-  topology is strictly topologically of finite type.
+* $`O\langle T\rangle` and $`O` itself are admissible, and $`O\langle T\rangle` is flat over $`O`;
+* $`O / \varpi^m` ($`m \ge 1`) is topologically of finite presentation but not admissible;
+* $`O\langle T\rangle / (\varpi T)` is topologically of finite presentation but not admissible, the
+  class of $`T` being a nonzero $`\varpi`-torsion element;
+* the reductions $`O\langle\xi\rangle / \varpi^m` are finitely presented over $`O / \varpi^m`, and
+  $`O\langle\xi\rangle` with its own topology is strictly topologically of finite type.
 -/
 
 open TauCeti TauCeti.Huber

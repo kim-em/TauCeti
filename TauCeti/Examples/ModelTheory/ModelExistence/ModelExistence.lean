@@ -9,6 +9,8 @@ import TauCeti.ModelTheory.Basic
 import TauCeti.ModelTheory.ModelExistence.ModelExistence
 import TauCeti.ModelTheory.Infinitary.Encoding
 
+set_option doc.verso true
+
 /-!
 # Model existence applied to an atomic diagram
 

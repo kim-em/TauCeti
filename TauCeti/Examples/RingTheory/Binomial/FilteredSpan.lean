@@ -7,12 +7,14 @@ module
 
 import TauCeti.RingTheory.Binomial.FilteredSpan
 
+set_option doc.verso true
+
 /-!
 # Checks of bounded integral binomial expansions
 
 These examples use the bounded-span API through its public import. They cover an empty family,
 an integer linear combination in two commuting variables, and its explicit quadratic expansion,
-including a negative argument at `x = 0`, `y = 2`.
+including a negative argument at $`x = 0`, $`y = 2`.
 -/
 
 namespace TauCeti

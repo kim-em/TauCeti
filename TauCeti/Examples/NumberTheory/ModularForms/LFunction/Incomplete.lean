@@ -10,13 +10,15 @@ import TauCeti.Examples.NumberTheory.ModularForms.LFunction.Sign
 import TauCeti.NumberTheory.ModularForms.LFunction.Incomplete
 import TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
 
+set_option doc.verso true
+
 /-!
 # The central Euler multiplier at level eleven
 
-The weight-two cusp space on `Γ₁(11)` has dimension one, so the eta product determines
+The weight-two cusp space on $`\Gamma_1(11)` has dimension one, so the eta product determines
 the eleventh coefficient for every newform without any assumption on the character.
-At the center the actual factor is `10 / 11`. Using the good-prime quadratic in its place
-would give `1`. Comparing factors directly avoids assuming the central L-value is nonzero.
+At the center the actual factor is $`10 / 11`. Using the good-prime quadratic in its place
+would give $`1`. Comparing factors directly avoids assuming the central L-value is nonzero.
 -/
 
 open HeckeRing.GL2 UpperHalfPlane

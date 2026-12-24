@@ -8,18 +8,21 @@ module
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution.Integral
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution.NormalizedIndicator
 
+set_option doc.verso true
+
 /-!
 # The normalised idempotent of a compact group
 
-Let `G` be a compact Hausdorff topological group (more precisely, `G` itself is a compact open
-subgroup) and `μ` an `A`-valued Haar measure with `μ(G)` a unit, so that `e_G = μ(G)⁻¹ 1_G` is
-defined (`TauCeti.HeckeAlgebra.normalizedIndicator`). Then `e_G * f = (∫ f) e_G` for every `f` in
-the Hecke algebra.
+Let $`G` be a compact Hausdorff topological group (more precisely, $`G` itself is a compact open
+subgroup) and $`\mu` an $`A`-valued Haar measure with $`\mu(G)` a unit, so that
+$`e_G = \mu(G)^{-1} 1_G` is defined ({name}`TauCeti.HeckeAlgebra.normalizedIndicator`). Then
+$`e_G \cdot f = (\int f)\, e_G` for every $`f` in the Hecke algebra.
 
-The function `F = e_G * f` satisfies `e_G * F = F`, as `e_G` is idempotent, so it is left
-`G`-invariant (`TauCeti.HeckeAlgebra.normalizedIndicator_mul_eq_iff`), hence constant, `F = c e_G`.
-Integrating, `c = c ∫ e_G = ∫ F = (∫ e_G)(∫ f) = ∫ f`
-(`TauCeti.HeckeAlgebra.integral_mul`, `TauCeti.HeckeAlgebra.integral_normalizedIndicator`).
+The function $`F = e_G \cdot f` satisfies $`e_G \cdot F = F`, as $`e_G` is idempotent, so it is left
+$`G`-invariant ({name}`TauCeti.HeckeAlgebra.normalizedIndicator_mul_eq_iff`), hence constant,
+$`F = c e_G`. Integrating, $`c = c \int e_G = \int F = (\int e_G)(\int f) = \int f`
+({name}`TauCeti.HeckeAlgebra.integral_mul`,
+{name}`TauCeti.HeckeAlgebra.integral_normalizedIndicator`).
 -/
 
 public section
@@ -34,7 +37,7 @@ variable {A G : Type*} [CommSemiring A] [Group G] [TopologicalSpace G] [IsTopolo
   [T2Space G] {μ : HaarMeasureWithValues A G} {hG : IsCompact ((⊤ : OpenSubgroup G) : Set G)}
   (h : IsUnit (μ ((⊤ : OpenSubgroup G).toCompactOpens hG)))
 
-/-- A function on a compact group fixed by `e_G` is constant: it is `F(1) μ(G) e_G`. -/
+/-- A function on a compact group fixed by $`e_G` is constant: it is $`F(1) \mu(G) e_G`. -/
 theorem eq_smul_normalizedIndicator_top {F : HeckeAlgebra μ}
     (hF : normalizedIndicator μ ⊤ hG h * F = F) :
     F = (F.toCompactlySupported.val 1 * μ ((⊤ : OpenSubgroup G).toCompactOpens hG)) •
@@ -44,7 +47,7 @@ theorem eq_smul_normalizedIndicator_top {F : HeckeAlgebra μ}
   rw [mul_one] at hx
   simp [hx, mul_assoc]
 
-/-- **`e_G * f = (∫ f) e_G`** for the normalised idempotent `e_G` of a compact group. -/
+/-- *$`e_G \cdot f = (\int f)\, e_G`* for the normalised idempotent $`e_G` of a compact group. -/
 theorem normalizedIndicator_top_mul (f : HeckeAlgebra μ) :
     normalizedIndicator μ ⊤ hG h * f =
       μ.integral f.toCompactlySupported • normalizedIndicator μ ⊤ hG h := by

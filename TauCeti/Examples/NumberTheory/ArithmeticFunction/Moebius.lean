@@ -9,28 +9,37 @@ public import TauCeti.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import TauCeti.NumberTheory.ArithmeticFunction.Misc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Dirichlet inverse of the divisor count
 
-The dimension formula for newforms of level `N` weights the dimensions of the spaces of cusp
-forms at the levels `M ∣ N` by `β (N / M)`, where `β = μ * μ` is the Dirichlet inverse of the
-divisor count `σ₀` (`ArithmeticFunction.moebius_mul_moebius_mul_coe_sigma_zero`). At a prime
-power it takes the values `β(1) = 1`, `β(p) = -2`, `β(p ^ 2) = 1` and `β(p ^ r) = 0` for `r ≥ 3`
-(`ArithmeticFunction.moebius_mul_moebius_apply_prime_pow`), while `σ₀(p ^ j) = j + 1`.
+The dimension formula for newforms of level $`N` weights the dimensions of the spaces of cusp forms
+at the levels $`M \mid N` by $`\beta (N / M)`, where $`\beta = \mu \cdot \mu` is the Dirichlet
+inverse of the divisor count $`\sigma_0`
+({name}`ArithmeticFunction.moebius_mul_moebius_mul_coe_sigma_zero`). At a prime power it takes the
+values $`\beta(1) = 1`, $`\beta(p) = -2`, $`\beta(p^2) = 1` and $`\beta(p^r) = 0` for $`r \ge 3`
+({name}`ArithmeticFunction.moebius_mul_moebius_apply_prime_pow`), while $`\sigma_0(p^j) = j + 1`.
 
-The convolution `(β * σ₀)(p ^ k)` is the sum of the terms `β(p ^ i) σ₀(p ^ (k - i))` for `i ≤ k`
-(`ArithmeticFunction.mul_apply_prime_pow`). These terms are
-* `2, -2` at `p` (`terms_prime`),
-* `3, -4, 1` at `p ^ 2` (`terms_prime_sq`),
-* `4, -6, 2, 0` at `p ^ 3` (`terms_prime_pow_three`), the last because `β(p ^ 3) = 0`.
+The convolution $`(\beta \cdot \sigma_0)(p^k)` is the sum of the terms
+$`\beta(p^i) \sigma_0(p^{k - i})` for $`i \le k` ({name}`ArithmeticFunction.mul_apply_prime_pow`).
+These terms are
+* $`2, -2` at $`p`
+  ({forward (full := TauCeti.Examples.MoebiusMulMoebius.terms_prime)}`terms_prime`),
+* $`3, -4, 1` at $`p^2`
+  ({forward (full := TauCeti.Examples.MoebiusMulMoebius.terms_prime_sq)}`terms_prime_sq`),
+* $`4, -6, 2, 0` at $`p^3`
+  ({forward (full := TauCeti.Examples.MoebiusMulMoebius.terms_prime_pow_three)}`terms_prime_pow_three`),
+  the last because $`\beta(p^3) = 0`.
 
-Each list sums to `0`, the value of `β * σ₀ = 1` at `p ^ k` for `k ≥ 1`. This tests the signs of
-`β` and the vanishing of its values beyond `p ^ 2`.
+Each list sums to $`0`, the value of $`\beta \cdot \sigma_0 = 1` at $`p^k` for $`k \ge 1`. This
+tests the signs of $`\beta` and the vanishing of its values beyond $`p^2`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], §5.8.
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A first course in modular forms_], §5.8.
 -/
 
 public section
@@ -40,7 +49,7 @@ open scoped ArithmeticFunction.Moebius ArithmeticFunction.sigma
 
 namespace TauCeti.Examples.MoebiusMulMoebius
 
-/-- At `p` the terms `β(p ^ i) σ₀(p ^ (1 - i))` are `1 * 2` and `-2 * 1`. -/
+/-- At {lean}`p` the terms $`\beta(p^i) \sigma_0(p^{1 - i})` are $`1 \cdot 2` and $`-2 \cdot 1`. -/
 theorem terms_prime {p : ℕ} (hp : p.Prime) :
     (fun i : Fin 2 ↦ (μ * μ : ArithmeticFunction ℤ) (p ^ (i : ℕ)) * σ 0 (p ^ (1 - (i : ℕ)))) =
       ![2, -2] := by
@@ -48,7 +57,8 @@ theorem terms_prime {p : ℕ} (hp : p.Prime) :
   ext i
   fin_cases i <;> simp
 
-/-- At `p ^ 2` the terms `β(p ^ i) σ₀(p ^ (2 - i))` are `1 * 3`, `-2 * 2` and `1 * 1`. -/
+/-- At $`p^2` the terms $`\beta(p^i) \sigma_0(p^{2 - i})` are $`1 \cdot 3`, $`-2 \cdot 2` and
+$`1 \cdot 1`. -/
 theorem terms_prime_sq {p : ℕ} (hp : p.Prime) :
     (fun i : Fin 3 ↦ (μ * μ : ArithmeticFunction ℤ) (p ^ (i : ℕ)) * σ 0 (p ^ (2 - (i : ℕ)))) =
       ![3, -4, 1] := by
@@ -56,8 +66,8 @@ theorem terms_prime_sq {p : ℕ} (hp : p.Prime) :
   ext i
   fin_cases i <;> simp
 
-/-- At `p ^ 3` the terms `β(p ^ i) σ₀(p ^ (3 - i))` are `1 * 4`, `-2 * 3`, `1 * 2` and `0 * 1`: the
-last vanishes because `β(p ^ 3) = 0`. -/
+/-- At $`p^3` the terms $`\beta(p^i) \sigma_0(p^{3 - i})` are $`1 \cdot 4`, $`-2 \cdot 3`,
+$`1 \cdot 2` and $`0 \cdot 1`: the last vanishes because $`\beta(p^3) = 0`. -/
 theorem terms_prime_pow_three {p : ℕ} (hp : p.Prime) :
     (fun i : Fin 4 ↦ (μ * μ : ArithmeticFunction ℤ) (p ^ (i : ℕ)) * σ 0 (p ^ (3 - (i : ℕ)))) =
       ![4, -6, 2, 0] := by

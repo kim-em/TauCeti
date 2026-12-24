@@ -11,17 +11,21 @@ public import TauCeti.RingTheory.Huber.TensorProduct.Map.Basic
 public import TauCeti.RingTheory.Huber.TensorProduct.Symmetry
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Checks for completed tensor products of closed discs
 
-Over a Huber ring `A`, both iterated completed tensor products of three closed discs `A⟨T⟩`,
-`A⟨S⟩`, `A⟨R⟩` are identified with `A⟨T, S, R⟩`, coefficients and the three coordinates being
-pinned in the order `T, S, R`. Under these identifications the associator is the identity of
-`A⟨T, S, R⟩`; this holds for every Huber ring, so in particular for every complete
-nonarchimedean field, and is spelled out over `ℚ_p`. Under `A⟨T⟩ ⊗̂_A A⟨T⟩ ≃ A⟨T, S⟩` the symmetry
-of the completed tensor product is the automorphism `T ↔ S`, an involution, and over `ℚ_p` it is
-not the identity: it moves evaluation at `(T, S) = (0, 1)` to evaluation at `(1, 0)`. Only the
-symmetry on the disc chart is checked here; the unit is not.
+Over a Huber ring $`A`, both iterated completed tensor products of three closed discs
+$`A\langle T\rangle`, $`A\langle S\rangle`, $`A\langle R\rangle` are identified with
+$`A\langle T, S, R\rangle`, coefficients and the three coordinates being pinned in the order
+$`T, S, R`. Under these identifications the associator is the identity of
+$`A\langle T, S, R\rangle`; this holds for every Huber ring, so in particular for every complete
+nonarchimedean field, and is spelled out over $`\mathbb{Q}_p`. Under
+$`A\langle T\rangle \mathbin{\hat{\otimes}}_A A\langle T\rangle \simeq A\langle T, S\rangle` the
+symmetry of the completed tensor product is the automorphism $`T \leftrightarrow S`, an involution,
+and over $`\mathbb{Q}_p` it is not the identity: it moves evaluation at $`(T, S) = (0, 1)` to
+evaluation at $`(1, 0)`. Only the symmetry on the disc chart is checked here; the unit is not.
 -/
 
 public section
@@ -51,69 +55,75 @@ example :
 example (m n : ℕ) : IsHomeomorph (CompletedTensor.polydiscEquiv A m n) :=
   (CompletedTensor.polydiscEquiv A m n).toHomeomorph.isHomeomorph
 
-/-- The identification `(A⟨T⟩ ⊗̂_A A⟨S⟩) ⊗̂_A A⟨R⟩ ≃ A⟨T, S, R⟩`. -/
+/-- The identification
+$`(A\langle T\rangle \mathbin{\hat{\otimes}}_A A\langle S\rangle) \mathbin{\hat{\otimes}}_A A\langle R\rangle \simeq A\langle T, S, R\rangle`.
+-/
 noncomputable def leftDiscs :
     CompletedTensor A (CompletedTensor A (D 1) (D 1)) (D 1) ≃A[A] D 3 :=
   (CompletedTensor.congr (CompletedTensor.polydiscEquiv A 1 1)
     (ContinuousAlgEquiv.refl A (D 1))).trans
     (CompletedTensor.polydiscEquiv A (1 + 1) 1)
 
-/-- The identification `A⟨T⟩ ⊗̂_A (A⟨S⟩ ⊗̂_A A⟨R⟩) ≃ A⟨T, S, R⟩`. -/
+/-- The identification
+$`A\langle T\rangle \mathbin{\hat{\otimes}}_A (A\langle S\rangle \mathbin{\hat{\otimes}}_A A\langle R\rangle) \simeq A\langle T, S, R\rangle`.
+-/
 noncomputable def rightDiscs :
     CompletedTensor A (D 1) (CompletedTensor A (D 1) (D 1)) ≃A[A] D 3 :=
   (CompletedTensor.congr (ContinuousAlgEquiv.refl A (D 1))
     (CompletedTensor.polydiscEquiv A 1 1)).trans
     (CompletedTensor.polydiscEquiv A 1 (1 + 1))
 
-/-! In the next lemmas the last step is a `polydiscEquiv` lemma for `A⟨T₁, …, T_{1+1+1}⟩`,
-applied to a goal about `A⟨T₁, T₂, T₃⟩`: the ranks `1 + 1 + 1` and `3` agree by evaluation, and
-so do the indices, e.g. `Fin.castAdd 1 (Fin.castAdd 1 0)` and `0 : Fin 3`. -/
+/-! In the next lemmas the last step is a
+{name (full := TauCeti.Huber.CompletedTensor.polydiscEquiv)}`polydiscEquiv` lemma for
+$`A\langle T_1, \ldots, T_{1+1+1}\rangle`, applied to a goal about $`A\langle T_1, T_2, T_3\rangle`:
+the ranks $`1 + 1 + 1` and $`3` agree by evaluation, and so do the indices, e.g.
+{lean}`Fin.castAdd 1 (Fin.castAdd 1 (0 : Fin 1))` and {lean}`0 : Fin 3`. -/
 
-/-- `leftDiscs` sends `T` to the first coordinate. -/
+/-- {name}`leftDiscs` sends $`T` to the first coordinate. -/
 theorem leftDiscs_inl_inl_polydiscVar :
     leftDiscs A (CompletedTensor.inl A _ _ (CompletedTensor.inl A _ _ ((V 1) 0))) = (V 3) 0 := by
   rw [leftDiscs, ContinuousAlgEquiv.trans_apply, CompletedTensor.congr_inl,
     CompletedTensor.polydiscEquiv_inl_polydiscVar]
   exact CompletedTensor.polydiscEquiv_inl_polydiscVar A (1 + 1) 1 _
 
-/-- `leftDiscs` sends `S` to the second coordinate. -/
+/-- {name}`leftDiscs` sends $`S` to the second coordinate. -/
 theorem leftDiscs_inl_inr_polydiscVar :
     leftDiscs A (CompletedTensor.inl A _ _ (CompletedTensor.inr A _ _ ((V 1) 0))) = (V 3) 1 := by
   rw [leftDiscs, ContinuousAlgEquiv.trans_apply, CompletedTensor.congr_inl,
     CompletedTensor.polydiscEquiv_inr_polydiscVar]
   exact CompletedTensor.polydiscEquiv_inl_polydiscVar A (1 + 1) 1 _
 
-/-- `leftDiscs` sends `R` to the third coordinate. -/
+/-- {name}`leftDiscs` sends $`R` to the third coordinate. -/
 theorem leftDiscs_inr_polydiscVar :
     leftDiscs A (CompletedTensor.inr A _ _ ((V 1) 0)) = (V 3) 2 := by
   rw [leftDiscs, ContinuousAlgEquiv.trans_apply, CompletedTensor.congr_inr,
     ContinuousAlgEquiv.refl_apply]
   exact CompletedTensor.polydiscEquiv_inr_polydiscVar A (1 + 1) 1 _
 
-/-- `rightDiscs` sends `T` to the first coordinate. -/
+/-- {name}`rightDiscs` sends $`T` to the first coordinate. -/
 theorem rightDiscs_inl_polydiscVar :
     rightDiscs A (CompletedTensor.inl A _ _ ((V 1) 0)) = (V 3) 0 := by
   rw [rightDiscs, ContinuousAlgEquiv.trans_apply, CompletedTensor.congr_inl,
     ContinuousAlgEquiv.refl_apply]
   exact CompletedTensor.polydiscEquiv_inl_polydiscVar A 1 (1 + 1) _
 
-/-- `rightDiscs` sends `S` to the second coordinate. -/
+/-- {name}`rightDiscs` sends $`S` to the second coordinate. -/
 theorem rightDiscs_inr_inl_polydiscVar :
     rightDiscs A (CompletedTensor.inr A _ _ (CompletedTensor.inl A _ _ ((V 1) 0))) = (V 3) 1 := by
   rw [rightDiscs, ContinuousAlgEquiv.trans_apply, CompletedTensor.congr_inr,
     CompletedTensor.polydiscEquiv_inl_polydiscVar]
   exact CompletedTensor.polydiscEquiv_inr_polydiscVar A 1 (1 + 1) _
 
-/-- `rightDiscs` sends `R` to the third coordinate. -/
+/-- {name}`rightDiscs` sends $`R` to the third coordinate. -/
 theorem rightDiscs_inr_inr_polydiscVar :
     rightDiscs A (CompletedTensor.inr A _ _ (CompletedTensor.inr A _ _ ((V 1) 0))) = (V 3) 2 := by
   rw [rightDiscs, ContinuousAlgEquiv.trans_apply, CompletedTensor.congr_inr,
     CompletedTensor.polydiscEquiv_inr_polydiscVar]
   exact CompletedTensor.polydiscEquiv_inr_polydiscVar A 1 (1 + 1) _
 
-/-- Both iterated completed tensor products of three closed discs are `A⟨T, S, R⟩` by continuous
-`A`-algebra isomorphisms sending the three coordinates to `T, S, R` in this order, and under them
-the associator is the identity. -/
+/-- Both iterated completed tensor products of three closed discs are $`A\langle T, S, R\rangle` by
+continuous {lean}`A`-algebra isomorphisms sending the three coordinates to $`T, S, R` in this order,
+and under them the associator is the identity. -/
 theorem three_discs_associator_field :
     ∃ (eL : CompletedTensor A (CompletedTensor A (D 1) (D 1)) (D 1) ≃A[A] D 3)
       (eR : CompletedTensor A (D 1) (CompletedTensor A (D 1) (D 1)) ≃A[A] D 3),
@@ -149,26 +159,29 @@ theorem three_discs_associator_field :
       rw [hL (leftDiscs_inr_polydiscVar A), CompletedTensor.assoc_inr,
         rightDiscs_inr_inr_polydiscVar]
 
-/-- Under `A⟨T⟩ ⊗̂_A A⟨T⟩ ≃ A⟨T, S⟩`, the symmetry of the completed tensor product. -/
+/-- Under
+$`A\langle T\rangle \mathbin{\hat{\otimes}}_A A\langle T\rangle \simeq A\langle T, S\rangle`, the
+symmetry of the completed tensor product. -/
 noncomputable def discSwap : (D 2) ≃+* (D 2) :=
   (CompletedTensor.polydiscEquiv A 1 1).symm.toRingEquiv.trans
     ((CompletedTensor.comm A (D 1) (D 1)).trans (CompletedTensor.polydiscEquiv A 1 1).toRingEquiv)
 
-/-- `discSwap` is the composite of the inverse of `polydiscEquiv`, the symmetry and
-`polydiscEquiv`. -/
+/-- {name}`discSwap` is the composite of the inverse of
+{name (full := TauCeti.Huber.CompletedTensor.polydiscEquiv)}`polydiscEquiv`, the symmetry and
+{name (full := TauCeti.Huber.CompletedTensor.polydiscEquiv)}`polydiscEquiv`. -/
 theorem discSwap_apply (x : D 2) :
     discSwap A x = CompletedTensor.polydiscEquiv A 1 1
       (CompletedTensor.comm A _ _ ((CompletedTensor.polydiscEquiv A 1 1).symm x)) := by
   simp only [discSwap, RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv,
     ContinuousAlgEquiv.coe_toAlgEquiv]
 
-/-- The symmetry of `A⟨T, S⟩` is continuous. -/
+/-- The symmetry of $`A\langle T, S\rangle` is continuous. -/
 theorem continuous_discSwap : Continuous (discSwap A) :=
   (CompletedTensor.polydiscEquiv A 1 1).continuous.comp
     ((CompletedTensor.continuous_comm A _ _).comp
       (CompletedTensor.polydiscEquiv A 1 1).symm.continuous)
 
-/-- The symmetry sends `T` to `S`. -/
+/-- The symmetry sends $`T` to $`S`. -/
 theorem discSwap_polydiscVar_zero : discSwap A ((V 2) 0) = (V 2) 1 := by
   have h0 : (Fin.castAdd 1 0 : Fin 2) = 0 := by simp
   have h1 : (Fin.natAdd 1 (0 : Fin 1) : Fin 2) = 1 := by simp
@@ -176,7 +189,7 @@ theorem discSwap_polydiscVar_zero : discSwap A ((V 2) 0) = (V 2) 1 := by
     CompletedTensor.comm_inl,
     CompletedTensor.polydiscEquiv_inr_polydiscVar]
 
-/-- The symmetry sends `S` to `T`. -/
+/-- The symmetry sends $`S` to $`T`. -/
 theorem discSwap_polydiscVar_one : discSwap A ((V 2) 1) = (V 2) 0 := by
   have h0 : (Fin.castAdd 1 0 : Fin 2) = 0 := by simp
   have h1 : (Fin.natAdd 1 (0 : Fin 1) : Fin 2) = 1 := by simp
@@ -237,7 +250,8 @@ example :
         RingEquiv.refl _ :=
   three_discs_associator_field ℚ_[p]
 
-/-- Evaluation of `ℚ_p⟨T, S⟩` at a point `(x, y)` of the closed unit polydisc. -/
+/-- Evaluation of $`\mathbb{Q}_p\langle T, S\rangle` at a point $`(x, y)` of the closed unit
+polydisc. -/
 noncomputable def evalAt (x y : ℚ_[p]) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     restrictedMvPowerSeriesCompletion 2 ℚ_[p] →+* ℚ_[p] :=
   weightedEvalHomCompletion (φ := RingHom.id ℚ_[p]) (b := ![x, y]) isWeightFamily_one_weight
@@ -247,13 +261,13 @@ noncomputable def evalAt (x y : ℚ_[p]) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 
       · exact IsPowerBounded.of_norm_le_one hx
       · exact IsPowerBounded.of_norm_le_one hy)
 
-/-- Evaluation at `(x, y)` fixes the coefficients. -/
+/-- Evaluation at $`(x, y)` fixes the coefficients. -/
 theorem evalAt_algebraMap (x y : ℚ_[p]) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (a : ℚ_[p]) :
     evalAt p x y hx hy (algebraMap ℚ_[p] (restrictedMvPowerSeriesCompletion 2 ℚ_[p]) a) = a := by
   rw [algebraMap_completion_weightedRestrictedSubring_apply, evalAt, weightedEvalHomCompletion_coe,
     weightedEvalHom_weightedC, RingHom.id_apply]
 
-/-- Evaluation at `(x, y)` sends `T` to `x` and `S` to `y`. -/
+/-- Evaluation at $`(x, y)` sends $`T` to {lean}`x` and $`S` to {lean}`y`. -/
 theorem evalAt_polydiscVar (x y : ℚ_[p]) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (i : Fin 2) :
     evalAt p x y hx hy (Pair.polydiscVar 2 ℚ_[p] i) = ![x, y] i := by
   rw [evalAt, weightedEvalHomCompletion_coe, weightedEvalHom_weightedX]

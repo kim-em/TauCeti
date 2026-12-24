@@ -8,28 +8,34 @@ module
 public import TauCeti.Probability.MarkovChain.Cylinder
 public import TauCeti.Probability.MarkovChain.Examples.Cycle
 
+set_option doc.verso true
+
 /-!
 # Examples: cylinder probabilities of the three-cycle
 
-Worked values of the cylinder formula `MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq`
-for the deterministic cycle `0 → 1 → 2 → 0`, that is `TauCeti.Probability.cycleKernel 3`. For
-nondecreasing times `t 0 ≤ … ≤ t k`, the formula computes the probability that the chain is at
-`w 0, …, w k` at those times as the time-`t 0` weight of `w 0` times the product of the multi-step
-weights `(κ ^ (t (i + 1) - t i)) (w i) {w (i + 1)}` over the gaps between consecutive listed times.
+Worked values of the cylinder formula
+{name}`MeasureTheory.Measure.markovChainLaw_setOf_forall_apply_eq` for the deterministic cycle
+$`0 \to 1 \to 2 \to 0`, that is {lean}`TauCeti.Probability.cycleKernel 3`. For nondecreasing times
+$`t 0 \le \ldots \le t k`, the formula computes the probability that the chain is at
+$`w 0, \ldots, w k` at those times as the time-$`t(0)` weight of $`w(0)` times the product of the
+multi-step weights $`(\kappa ^ {t(i + 1) - t(i)})(w(i), \{w(i + 1)\})` over the gaps between
+consecutive listed times.
 
-* Started at `0`, the chain is at `0`, `2` and `0` at the times `0 < 2 < 3` with probability one.
-  The formula computes this probability as `1 · p₂(0, 2) · p₁(2, 0) = 1 · 1 · 1`.
-* Multiplying instead the one-step weights `κ y {y'}` between consecutive listed times gives
-  `κ 0 {2} · κ 2 {0} = 0`, not the probability `1`: over a gap of length `d` the weight must be the
-  `d`-step weight.
+* Started at $`0`, the chain is at $`0`, $`2` and $`0` at the times $`0 < 2 < 3` with probability
+  one. The formula computes this probability as
+  $`1 \cdot p_2(0, 2) \cdot p_1(2, 0) = 1 \cdot 1 \cdot 1`.
+* Multiplying instead the one-step weights $`\kappa(y, \{y'\})` between consecutive listed times
+  gives $`\kappa(0, \{2\}) \cdot \kappa(2, \{0\}) = 0`, not the probability $`1`: over a gap of
+  length $`d` the weight must be the $`d`-step weight.
 * At these times the cylinder probabilities of all triples of states form the point mass at
-  `(0, 2, 0)`. From an arbitrary initial measure `ν`, the cylinder of `(0, 2, 0)` has mass `ν {0}`.
+  $`(0, 2, 0)`. From an arbitrary initial measure $`\nu`, the cylinder of $`(0, 2, 0)` has mass
+  $`\nu(\{0\})`.
 * Every process on an arbitrary measure space whose path has the law of the three-cycle started at
-  `0` is at `0`, `2` and `0` at the times `0`, `2` and `3` with probability one.
+  $`0` is at $`0`, $`2` and $`0` at the times $`0`, $`2` and $`3` with probability one.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1, Theorem 1.1.3.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1, Theorem 1.1.3.
 -/
 
 public section

@@ -9,13 +9,15 @@ public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.SquaredLength
 public import TauCeti.LinearAlgebra.RootSystem.InvariantForm.UniqueScale
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Rational
 
+set_option doc.verso true
+
 /-!
 # Squared root lengths in the rational root systems of small type
 
-The rational root systems of types `A₂`, `B₂` and `G₂` exercise the squared-length theorem: for a
-positive-definite invariant form, every root of `A₂` has one squared length, while `B₂` has two, in
-ratio `2`, and `G₂` has two, in ratio `3`. The canonical root form is such a form, so the
-hypotheses are met.
+The rational root systems of types $`A_2`, $`B_2` and $`G_2` exercise the squared-length theorem:
+for a positive-definite invariant form, every root of $`A_2` has one squared length, while $`B_2`
+has two, in ratio $`2`, and $`G_2` has two, in ratio $`3`. The canonical root form is such a form,
+so the hypotheses are met.
 -/
 
 public section

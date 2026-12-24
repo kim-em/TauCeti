@@ -7,32 +7,36 @@ module
 
 import TauCeti.LinearAlgebra.QuadraticForm.Arf.Classification
 
+set_option doc.verso true
+
 /-!
-# The Arf invariant over `𝔽₂`: checks
+# The Arf invariant over $`\mathbb{F}_2`: checks
 
 These examples verify the characteristic-two quadratic invariants and normal-form properties on
-concrete low-dimensional spaces over `ZMod 2`:
+concrete low-dimensional spaces over {lean}`ZMod 2`:
 
-* On the zero-dimensional space `Fin 0 → ZMod 2`, the Arf invariant is `0`, the Gauss sum is `1`,
-  and `0` is the unique isotropic vector (`1` zero, whereas substituting `m = 0` into the `m ≥ 1`
-  formula with natural subtraction would give `2`).
-* On `𝔽₂²`, the hyperbolic plane `[0, 0]` (`x * y`) has Arf invariant `0`, Gauss sum `2`, and a
-  totally isotropic polar-Lagrangian coordinate line `(ZMod 2) ∙ ![1, 0]`, whereas the anisotropic
-  plane `[1, 1]` (`x ^ 2 + x * y + y ^ 2`) has Arf invariant `1`, Gauss sum `-2`, and no nonzero
-  isotropic vector.
-* Changing from the standard symplectic basis `![1, 0], ![0, 1]` of `[0, 0]` to the sheared
-  symplectic basis `a = ![1, 1], b = ![0, 1]` (`polar [0, 0] a b = 1`) moves the linear sum
-  `q a + q b` from `0` to `1`, while the Arf product `q a * q b = 0` remains invariant.
-* The orthogonal sum `[1, 1] ⊕ [1, 1]` on `𝔽₂⁴` has Arf invariant `0` (whereas the product of plane
-  invariants would give `1`), Gauss sum `4`, `10` isotropic vectors (matching `[0, 0] ⊕ [0, 0]`),
-  and a two-dimensional totally isotropic diagonal subspace equal to its own polar orthogonal
-  complement.
+* On the zero-dimensional space {lean}`Fin 0 → ZMod 2`, the Arf invariant is $`0`, the Gauss sum is
+  $`1`, and $`0` is the unique isotropic vector ($`1` zero, whereas substituting $`m = 0` into the
+  $`m \ge 1` formula with natural subtraction would give $`2`).
+* On $`\mathbb{F}_2^2`, the hyperbolic plane $`[0, 0]` ($`x \cdot y`) has Arf invariant $`0`, Gauss
+  sum $`2`, and a totally isotropic polar-Lagrangian coordinate line
+  {lean}`(ZMod 2) ∙ (![1, 0] : Fin 2 → ZMod 2)`, whereas the anisotropic plane $`[1, 1]`
+  ($`x^2 + x \cdot y + y^2`) has Arf invariant $`1`, Gauss sum $`-2`, and no nonzero isotropic
+  vector.
+* Changing from the standard symplectic basis {lean}`(![1, 0] : Fin 2 → ZMod 2)`,
+  {lean}`(![0, 1] : Fin 2 → ZMod 2)` of $`[0, 0]` to the sheared symplectic basis
+  $`a = (1, 1), b = (0, 1)` ($`\operatorname{polar}([0, 0], a, b) = 1`) moves the linear sum
+  $`q(a) + q(b)` from $`0` to $`1`, while the Arf product $`q(a) \cdot q(b) = 0` remains invariant.
+* The orthogonal sum $`[1, 1] \oplus [1, 1]` on $`\mathbb{F}_2^4` has Arf invariant $`0` (whereas
+  the product of plane invariants would give $`1`), Gauss sum $`4`, $`10` isotropic vectors
+  (matching $`[0, 0] \oplus [0, 0]`), and a two-dimensional totally isotropic diagonal subspace
+  equal to its own polar orthogonal complement.
 
 ## References
 
-* C. Arf, *Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)*, J.
-  Reine Angew. Math. **183** (1941), 148--167.
-* A. Pyronneau, *The Arf and Rohklin's invariant* (January 2024), §2.1, pp. 4--5.
+* C. Arf, _Untersuchungen über quadratische Formen in Körpern der Charakteristik 2 (Teil I)_, J.
+  Reine Angew. Math. *183* (1941), 148--167.
+* A. Pyronneau, _The Arf and Rohklin's invariant_ (January 2024), §2.1, pp. 4--5.
 -/
 
 open QuadraticMap

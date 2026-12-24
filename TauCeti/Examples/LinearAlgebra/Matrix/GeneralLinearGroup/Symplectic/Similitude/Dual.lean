@@ -8,11 +8,13 @@ module
 import Mathlib.Data.ZMod.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.Dual
 
+set_option doc.verso true
+
 /-!
 # Examples of multipliers of twisted contragredients
 
 The good-prime example uses the dual-spin normalization of Boxer, Calegari, Gee and Pilloni,
-[*Modularity theorems for abelian surfaces*](https://arxiv.org/abs/2502.20645v1),
+[_Modularity theorems for abelian surfaces_](https://arxiv.org/abs/2502.20645v1),
 §§ 1.8.7–8 and Lemma 1.8.28. The other examples compute a twisted multiplier in rank one
 and exhibit equal determinants with distinct multipliers over ℤ/4.
 -/

@@ -8,15 +8,18 @@ module
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.SelfDual
 
+set_option doc.verso true
+
 /-!
 # Checks for self-dual newforms
 
-* `Δ` is self-dual: its nebentypus is trivial, and its coefficients `1` and `-24` are fixed by
-  complex conjugation. A newform with a coefficient `i` is not self-dual, as `conj i = -i ≠ i`.
-* A newform whose nebentypus takes the value `i` at a unit `u` is not self-dual: self-duality
-  would give `χ = χ⁻¹`, hence `i = i⁻¹ = -i`.
+* $`\Delta` is self-dual: its nebentypus is trivial, and its coefficients $`1` and $`-24` are fixed
+  by complex conjugation. A newform with a coefficient $`i` is not self-dual, as
+  $`\operatorname{conj}(i) = -i \ne i`.
+* A newform whose nebentypus takes the value $`i` at a unit $`u` is not self-dual: self-duality
+  would give $`\chi = \chi^{-1}`, hence $`i = i^{-1} = -i`.
 * The zero cusp form has real coefficients, but it is not the cusp form of a newform, since its
-  first coefficient is `0 ≠ 1`.
+  first coefficient is $`0 \ne 1`.
 -/
 
 public section

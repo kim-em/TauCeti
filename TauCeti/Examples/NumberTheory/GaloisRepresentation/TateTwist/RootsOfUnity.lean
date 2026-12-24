@@ -7,12 +7,18 @@ module
 
 public import TauCeti.NumberTheory.GaloisRepresentation.TateTwist.RootsOfUnity
 
-/-!
-# Checks: `ℤ_ℓ(1)` and the Tate module of roots of unity
+set_option doc.verso true
 
-* Over `ℚ`, `ℤ_ℓ(1) ≅ PadicTateTwist ℓ ℚ^alg` as continuous representations of `G_ℚ`.
-* In characteristic `ℓ` the comparison fails: `PadicTateTwist ℓ (𝔽_ℓ)^alg = 0`, while `ℤ_ℓ(1)` is
-  the nonzero line `ℤ_ℓ`, so there is no isomorphism. The hypothesis `ℓ ≠ char F` is needed.
+/-!
+# Checks: $`\mathbb{Z}_{\mathcal{l}}(1)` and the Tate module of roots of unity
+
+* Over $`\mathbb{Q}`,
+  $`\mathbb{Z}_{\ell}(1) \cong \operatorname{PadicTateTwist}(\ell, \overline{\mathbb{Q}})` as
+  continuous representations of $`G_{\mathbb{Q}}`.
+* In characteristic $`\mathcal{l}` the comparison fails:
+  $`\operatorname{PadicTateTwist}(\ell, \overline{\mathbb{F}_{\ell}}) = 0`, while
+  $`\mathbb{Z}_{\mathcal{l}}(1)` is the nonzero line $`\mathbb{Z}_{\mathcal{l}}`, so there is no
+  isomorphism. The hypothesis $`\mathcal{l} \ne \operatorname{char} F` is needed.
 -/
 
 public section

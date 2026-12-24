@@ -8,17 +8,22 @@ module
 public import TauCeti.RingTheory.Huber.Padic.Restricted
 import TauCeti.Topology.Algebra.Nonarchimedean.GeometricSeries
 
+set_option doc.verso true
+
 /-!
 # Checks for adic restricted power series and Gauss comparisons
 
-Concrete checks for restricted power series over discrete rings, `ℤ_[p]`, and zero variables:
-(1) discrete restricted series equal polynomials on both carriers; (2) reducing `ℤ_[p]⟨X₁, …, Xₙ⟩`
-modulo `p ^ m` gives `(ZMod (p ^ m))[X₁, …, Xₙ]` compatibly across the Gauss comparison;
-(3) `∑ X ^ n` lies in `ℤ_[p]⟦X⟧` but in neither restricted-series subring; (4) in zero variables,
-`restrictedMvPowerSeriesCompletion 0 A ≃+* UniformSpace.Completion A`, isomorphic to `A` under
-completeness and separatedness (with both hypotheses sharp on indiscrete `ℤ` and `(3)`-adic `ℤ`);
-(5) linearly topologised `ℤ_[p]`-algebras admit evaluation at arbitrary tuples, while `p⁻¹ ∈ ℚ_[p]`
-is not power-bounded.
+Concrete checks for restricted power series over discrete rings, $`\mathbb{Z}_p`, and zero
+variables: (1) discrete restricted series equal polynomials on both carriers; (2) reducing
+$`\mathbb{Z}_p\langle X_1, \ldots, X_n\rangle` modulo $`p^m` gives
+$`(\mathbb{Z}/p^m\mathbb{Z})[X_1, \ldots, X_n]` compatibly across the Gauss comparison; (3)
+$`\sum_n X^n` lies in $`\mathbb{Z}_p[\![X]\!]` but in neither restricted-series subring; (4) in zero
+variables,
+{name (full := TauCeti.Huber.restrictedMvPowerSeriesCompletion)}`restrictedMvPowerSeriesCompletion`
+of $`A` is ring-isomorphic to {name}`UniformSpace.Completion` of $`A`, hence isomorphic to $`A`
+under completeness and separatedness (with both hypotheses sharp on indiscrete $`\mathbb{Z}` and
+$`(3)`-adic $`\mathbb{Z}`); (5) linearly topologised $`\mathbb{Z}_p`-algebras admit evaluation at
+arbitrary tuples, while $`p^{-1} \in \mathbb{Q}_p` is not power-bounded.
 -/
 
 public section
@@ -27,7 +32,7 @@ namespace TauCeti.Examples.HuberRestricted
 
 open Filter Topology UniformSpace TauCeti.Huber TauCeti.Huber.PadicInt TauCeti.MvPowerSeries
 
-/-! ### 1. Discrete coefficient rings: restricted series are polynomials -/
+/-! ## 1. Discrete coefficient rings: restricted series are polynomials -/
 
 noncomputable example {A : Type*} [CommRing A] [TopologicalSpace A] [NonarchimedeanRing A]
     [DiscreteTopology A] (k : ℕ) :
@@ -40,7 +45,7 @@ example {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] [DiscreteTopolog
     Function.Bijective (polynomialToRestricted (R := R) c) :=
   polynomialToRestricted_bijective_of_discreteTopology hc
 
-/-! ### 2. Reduction of `ℤ_[p]⟨X₁, …, Xₙ⟩` modulo `p ^ m` -/
+/-! ### 2. Reduction of $`\mathbb{Z}_p\langle X_1, \ldots, X_n\rangle` modulo $`p^m` -/
 
 section PadicChecks
 
@@ -56,8 +61,8 @@ example (n m : ℕ)
       quotientSpanPowRestrictedCompletionEquivMvPolynomialZMod n m q :=
   quotientSpanPowIsRestrictedEquivMvPolynomialZMod_quotientEquiv n m q
 
-/-- Reducing `1 + p X₀ + p² X₀² ∈ ℤ_[p]⟨X₀⟩` modulo `p ^ 2` kills `p² X₀²` and leaves `1 + p X₀`
-in `(ZMod (p ^ 2))[X₀]`. -/
+/-- Reducing $`1 + p X_0 + p^2 X_0^2 \in \mathbb{Z}_p\langle X_0\rangle` modulo $`p^2` kills
+$`p^2 X_0^2` and leaves $`1 + p X_0` in $`(\mathbb{Z}/p^2\mathbb{Z})[X_0]`. -/
 theorem coeff_reduction_quadratic_mod_p_sq :
     let q : MvPolynomial (Fin 1) ℤ_[p] :=
       1 + MvPolynomial.C (p : ℤ_[p]) * MvPolynomial.X 0 +
@@ -86,9 +91,11 @@ theorem coeff_reduction_quadratic_mod_p_sq :
     eq_comm (a := (0 : Fin 1 →₀ ℕ)), Finsupp.single_eq_zero] using
     (Nat.cast_pow (α := ZMod (p ^ 2)) p 2).symm.trans (ZMod.natCast_self (p ^ 2))
 
-/-! ### 3. `∑ X ^ n` lies in `ℤ_[p]⟦X⟧` but not in `ℤ_[p]⟨X⟩` -/
+/-! ### 3. $`\sum_n X^n` lies in $`\mathbb{Z}_p[\![X]\!]` but not in $`\mathbb{Z}_p\langle X\rangle`
+-/
 
-/-- The geometric series `∑_{n ≥ 0} X ^ n` over `ℤ_[p]` is neither Gauss- nor Huber-restricted. -/
+/-- The geometric series $`\sum_{n \ge 0} X^n` over $`\mathbb{Z}_p` is neither Gauss- nor
+Huber-restricted. -/
 theorem geometricSeries_not_mem_restricted :
     let geom : MvPowerSeries (Fin 1) ℤ_[p] := fun _ ↦ 1
     geom ∉ MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin 1 ↦ 1) ∧
@@ -103,7 +110,7 @@ theorem geometricSeries_not_mem_restricted :
     rintro _ ⟨n, rfl⟩; rw [Set.mem_ofPred_eq, MvPowerSeries.coeff_apply]; simp [geom]
   exact ⟨hnot, by rwa [weightedRestrictedSubring_eq_isRestricted_subring]⟩
 
-/-! ### 5. Linearly topologised vs normed universal property over `ℤ_[p]` -/
+/-! ### 5. Linearly topologised vs normed universal property over $`\mathbb{Z}_p` -/
 
 example (b : MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin 1 ↦ 1)) :
     (∃! ψ : MvPowerSeries.IsRestricted.subring (R := ℤ_[p]) (fun _ : Fin 1 ↦ 1) →ₐ[ℤ_[p]]

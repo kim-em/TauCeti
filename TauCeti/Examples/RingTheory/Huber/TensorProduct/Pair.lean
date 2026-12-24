@@ -8,12 +8,15 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Pair
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the completed tensor product of Huber pairs
 
-These checks use only the public interface. The plus ring of `B ⊗̂_A C` contains the images of
-`b ⊗ c` for `b ∈ B⁺` and `c ∈ C⁺`, every nilpotent and every idempotent element, and is the
-whole ring when one factor is zero. The pair-level extension restricts to the prescribed maps.
+These checks use only the public interface. The plus ring of $`B \hat{\otimes}_A C` contains the
+images of $`b \otimes c` for $`b \in B^+` and $`c \in C^+`, every nilpotent and every idempotent
+element, and is the whole ring when one factor is zero. The pair-level extension restricts to the
+prescribed maps.
 -/
 
 public section

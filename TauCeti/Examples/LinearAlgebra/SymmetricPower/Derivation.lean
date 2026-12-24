@@ -8,22 +8,27 @@ module
 public import TauCeti.LinearAlgebra.SymmetricPower.FinTwo
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Jordan blocks of the differential of a symmetric power
 
-Checks of `TauCeti.LinearAlgebra.SymmetricPower.Derivation` on `M = R²` with standard basis
-`e₁ = Pi.single 0 1`, `e₂ = Pi.single 1 1` and the nilpotent endomorphism `N` with `N e₂ = e₁`,
-`N e₁ = 0`. Write `f n j = e₁^{n-j} e₂^j` for the pure symmetric tensor of degree `n` with `n - j`
-factors `e₁` followed by `j` factors `e₂`.
+Checks of {module}`TauCeti.LinearAlgebra.SymmetricPower.Derivation` on $`M = R^2` with standard
+basis $`e_1` = {name}`Pi.single` $`0\ 1`, $`e_2` = {name}`Pi.single` $`1\ 1` and the nilpotent
+endomorphism $`N` with $`N e_2 = e_1`, $`N e_1 = 0`. Write $`f n j = e_1^{n-j} e_2^j` for the pure
+symmetric tensor of degree $`n` with $`n - j` factors $`e_1` followed by $`j` factors $`e_2`.
 
-* `d Symⁿ(N) (f n (j + 1)) = (j + 1) • f n j` over every commutative ring: the monomials
-  `f n 0, …, f n n` form a single Jordan block of size `n + 1` when the integers `1, …, n` are
-  invertible.
-* For `Sym²` over `ℚ`, `N² = 0` but `d Sym²(N)² ≠ 0`, while `d Sym²(N)³ = 0`: the nilpotency order
-  of the differential is that of a Jordan block of size `3`, not that of `N`. Only the unipotence of
-  `Sym²(exp N)` is transported, as `Sym²(exp N) = exp (d Sym²(N))`.
-* Over `𝔽₃`, `d Sym³(N)` kills both `f 3 3 = e₂³` (since `3 = 0`) and `f 3 0 = e₁³`, so the
-  monomials do not form a single Jordan block of size `4`; over `ℚ` it does not kill `e₂³`.
+* $`d \operatorname{Sym}^n(N) (f n (j + 1)) = (j + 1) \cdot f n j` over every commutative ring: the
+  monomials $`f n 0, \ldots, f n n` form a single Jordan block of size $`n + 1` when the integers
+  $`1, \ldots, n` are invertible.
+* For $`\operatorname{Sym}^2` over $`\mathbb{Q}`, $`N^2 = 0` but
+  $`d \operatorname{Sym}^2(N)^2 \ne 0`, while $`d \operatorname{Sym}^2(N)^3 = 0`: the nilpotency
+  order of the differential is that of a Jordan block of size $`3`, not that of $`N`. Only the
+  unipotence of $`\operatorname{Sym}^2(\exp N)` is transported, as
+  $`\operatorname{Sym}^2(\exp N) = \exp (d \operatorname{Sym}^2(N))`.
+* Over $`\mathbb{F}_3`, $`d \operatorname{Sym}^3(N)` kills both $`f 3 3 = e_2^3` (since $`3 = 0`)
+  and $`f 3 0 = e_1^3`, so the monomials do not form a single Jordan block of size $`4`; over
+  $`\mathbb{Q}` it does not kill $`e_2^3`.
 -/
 
 public section
@@ -35,13 +40,14 @@ namespace TauCeti.Examples
 
 variable {R : Type*} [CommRing R]
 
-/-- The nilpotent endomorphism of `R²` with `N e₂ = e₁` and `N e₁ = 0`. -/
+/-- The nilpotent endomorphism of $`R^2` with $`N e_2 = e_1` and $`N e_1 = 0`. -/
 noncomputable abbrev nilpotentTwo (R : Type*) [CommRing R] : Module.End R (Fin 2 → R) :=
   LinearMap.single R (fun _ ↦ R) 0 ∘ₗ LinearMap.proj 1
 
-/-- **The differential on monomials**: `d Symⁿ(N) (e₁^{n-j-1} e₂^{j+1}) = (j + 1) • e₁^{n-j} e₂^j`.
-The monomials form a single Jordan block of size `n + 1` only when `1, …, n` are invertible in
-`R`. -/
+/-- *The differential on monomials*:
+$`d \operatorname{Sym}^n(N) (e_1^{n-j-1} e_2^{j+1}) = (j + 1) \cdot e_1^{n-j} e_2^j`. The monomials
+form a single Jordan block of size $`n + 1` only when $`1, \ldots, n` are invertible in {lean}`R`.
+-/
 theorem differential_nilpotentTwo_symFinTwoMonomial {n j : ℕ} (hj : j + 1 ≤ n) :
     differential R _ n (nilpotentTwo R) (symFinTwoMonomial R n (j + 1)) =
       (j + 1) • symFinTwoMonomial R n j := by
@@ -52,7 +58,7 @@ theorem differential_nilpotentTwo_symFinTwoMonomial {n j : ℕ} (hj : j + 1 ≤ 
   simp [Derivation.leibniz, Derivation.leibniz_pow, show j + 1 + m - j = m + 1 by omega]
   ring
 
-/-- `N² = 0`. -/
+/-- $`N^2 = 0`. -/
 theorem nilpotentTwo_sq : nilpotentTwo R ^ 2 = 0 := by
   ext x i
   fin_cases i <;> simp [pow_two, Pi.single_apply]

@@ -9,17 +9,20 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 import TauCeti.NumberTheory.NumberField.Units.SUnit.Integer
 
+set_option doc.verso true
+
 /-!
-# Tests of the unit groups of rings of `S`-integers
+# Tests of the unit groups of rings of $`S`-integers
 
-The criterion `r₁ + r₂ + |S| ≥ 2` for a unit of infinite order, on its boundary cases.
+The criterion $`r_1 + r_2 + |S| \ge 2` for a unit of infinite order, on its boundary cases.
 
-* Over `ℚ` with `S = ∅`, the count is `1`: every unit of `ℤ` has finite order, and the torsion
-  `{±1}` has order `2`.
-* Over `ℚ` with one prime `p` in `S`, the count is `2`: `ℤ[1/p]` has a unit of infinite order.
-* Over `ℚ(i)` with `S = ∅`, the count is again `1`, since `ℚ(i)` has one complex and no real place:
-  every unit of `ℤ[i]` has finite order, and the torsion `{±1, ±i}` has order `4`. Inverting
-  primes does not change the torsion.
+* Over $`\mathbb{Q}` with $`S = \emptyset`, the count is $`1`: every unit of $`\mathbb{Z}` has
+  finite order, and the torsion $`\{\pm 1\}` has order $`2`.
+* Over $`\mathbb{Q}` with one prime $`p` in $`S`, the count is $`2`: $`\mathbb{Z}[1/p]` has a unit
+  of infinite order.
+* Over $`\mathbb{Q}(i)` with $`S = \emptyset`, the count is again $`1`, since $`\mathbb{Q}(i)` has
+  one complex and no real place: every unit of $`\mathbb{Z}[i]` has finite order, and the torsion
+  $`\{\pm 1, \pm i\}` has order $`4`. Inverting primes does not change the torsion.
 -/
 
 open IsDedekindDomain NumberField TauCeti.NumberField.SUnit

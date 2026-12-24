@@ -7,16 +7,21 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Component
 
-/-!
-# Two components of `Γ₀` over `ℤ` are different subgroups of `GL₂(ℚ)`
+set_option doc.verso true
 
-Over `A = ℤ` with fraction field `ℚ` and unit level, the upper unipotent matrix
-`(1, 1/2; 0, 1)` (Mathlib's `Matrix.GeneralLinearGroup.upperRightHom (1 / 2)`) lies in the
-component group `Γ₀(ℤ, 2ℤ)`, whose upper-right entries range over `(2ℤ)⁻¹ = ½ℤ`, but not in the
-principal component `Γ₀(ℤ, ℤ)`, whose upper-right entries are integers. So the component groups
-of different fractional ideals are in general different subgroups of `GL₂(K)`, although they are
-conjugate when the ideals differ by a principal factor
-(`TauCeti.Gamma0Component.map_conj_diagGL`).
+/-!
+# Two components of $`\Gamma_0` over $`\mathbb{Z}` are different subgroups of
+$`\operatorname{GL}_2(\mathbb{Q})`
+
+Over $`A = \mathbb{Z}` with fraction field $`\mathbb{Q}` and unit level, the upper unipotent matrix
+$`\begin{pmatrix} 1 & 1/2 \\ 0 & 1 \end{pmatrix}` (Mathlib's
+{lean}`Matrix.GeneralLinearGroup.upperRightHom (1 / 2 : ℚ)`) lies in the component group
+$`\Gamma_0(\mathbb{Z}, 2\mathbb{Z})`, whose upper-right entries range over
+$`(2\mathbb{Z})^{-1} = \tfrac{1}{2}\mathbb{Z}`, but not in the principal component
+$`\Gamma_0(\mathbb{Z}, \mathbb{Z})`, whose upper-right entries are integers. So the component groups
+of different fractional ideals are in general different subgroups of $`\operatorname{GL}_2(K)`,
+although they are conjugate when the ideals differ by a principal factor
+({name}`TauCeti.Gamma0Component.map_conj_diagGL`).
 -/
 
 public section

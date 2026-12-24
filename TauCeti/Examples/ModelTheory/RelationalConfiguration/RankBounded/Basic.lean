@@ -9,6 +9,8 @@ public import TauCeti.ModelTheory.RelationalConfiguration.BorelIsomorphism
 public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.ModelTheory.RelationalConfiguration.RankBounded
 
+set_option doc.verso true
+
 /-!
 # Examples: the Friedman–Stanley obstruction
 
@@ -17,13 +19,20 @@ isomorphism relations, whatever the rank: the class is an analytic subset of its
 is the whole class. In particular no rank on the coded graphs satisfies both hypotheses.
 
 The lemma has content for classes that are not analytic, such as the coded strict well-orders
-`wellOrderClass leSymb` on `ℕ`, with the order type as rank. Hypothesis (b) is the boundedness of
-order types on analytic sets (`exists_type_lt_omega_one_of_analyticSet`). For (a): codes in
-`wellOrderClass leSymb` are isomorphic exactly when they have the same type
-(`isoSetoid_iff_type_eq`), so on the level `K_α` isomorphism is the union, over the countably many
-types `γ ≤ α`, of the squares of the codes of type `γ`; each of these is empty or the trace of an
-isomorphism class, which is Borel (`measurableSet_setOf_isoSetoid_left`). So the coded
-well-orders are not Borel complete.
+{name (full := TauCeti.RelationalConfiguration.wellOrderClass)}`wellOrderClass`
+{name (full := FirstOrder.Language.leSymb)}`leSymb` on $`\mathbb{N}`, with the order
+type as rank. Hypothesis (b) is the boundedness of order types on analytic sets
+({name (full := TauCeti.RelationalConfiguration.exists_type_lt_omega_one_of_analyticSet)}`exists_type_lt_omega_one_of_analyticSet`).
+For (a): codes in
+{name (full := TauCeti.RelationalConfiguration.wellOrderClass)}`wellOrderClass`
+{name (full := FirstOrder.Language.leSymb)}`leSymb` are isomorphic exactly when they have the
+same type
+({name (full := TauCeti.RelationalConfiguration.isoSetoid_iff_type_eq)}`isoSetoid_iff_type_eq`),
+so on the level $`K_{\alpha}` isomorphism is the union, over the countably many types
+$`\gamma \le \alpha`, of the squares of the codes of type $`\gamma`; each of these is empty or the
+trace of an isomorphism class, which is Borel
+({name (full := TauCeti.RelationalConfiguration.measurableSet_setOf_isoSetoid_left)}`measurableSet_setOf_isoSetoid_left`).
+So the coded well-orders are not Borel complete.
 -/
 
 public section
@@ -58,7 +67,7 @@ example (ρ : RelationalConfiguration Language.graph ℕ → Ordinal.{0}) :
 
 namespace TauCeti.Examples.RankBounded
 
-/-- The rank of the well-order example: the order type of a coded strict well-order, `0` on the
+/-- The rank of the well-order example: the order type of a coded strict well-order, $`0` on the
 other codes. -/
 noncomputable def wellOrderRank (c : RelationalConfiguration Language.order ℕ) : Ordinal.{0} :=
   open Classical in

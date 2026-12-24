@@ -8,6 +8,8 @@ module
 import TauCeti.ModelTheory.Infinitary.Subst.Closed
 import Mathlib.ModelTheory.Order
 
+set_option doc.verso true
+
 /-!
 # Regression examples: negation-substitution closures
 

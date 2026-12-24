@@ -11,20 +11,23 @@ import TauCeti.NumberTheory.GaloisRepresentation.Unramified.Restriction
 import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Cyclotomic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for unramified local Galois representations and Frobenius polynomials
 
-For a nonarchimedean local field `K` with residue field of `q` elements and a prime `ℓ` different
-from the residue characteristic, the Tate module `ℤ_ℓ(1)` (the line of the `ℓ`-adic cyclotomic
-character) is unramified with Frobenius polynomial `X - q`; its geometric polynomial is
-`X - q⁻¹`. The trivial representation of rank `n` has Frobenius polynomial `(X - 1)^n`, and a
-representation whose Frobenius acts by a unipotent matrix `!![1, a; 0, 1]` has the Frobenius
-polynomial of the trivial representation of rank two, as for its semisimplification; more
-generally an extension of trivial representations has the Frobenius polynomial of a trivial
-representation. Restricted to a finite extension `L/K` of residue degree `f`, the Tate module
-`ℤ_ℓ(1)` has Frobenius polynomial `X - q^f`, where `q^f` is the cardinality of the residue field
-of `L`.
+For a nonarchimedean local field $`K` with residue field of $`q` elements and a prime $`\mathcal{l}`
+different from the residue characteristic, the Tate module $`\mathbb{Z}_{\mathcal{l}}(1)` (the line
+of the $`\mathcal{l}`-adic cyclotomic character) is unramified with Frobenius polynomial $`X - q`;
+its geometric polynomial is $`X - q^{-1}`. The trivial representation of rank $`n` has Frobenius
+polynomial $`(X - 1)^n`, and a representation whose Frobenius acts by a unipotent matrix
+{forward_lean}`!![1, a; 0, 1]` has the Frobenius polynomial of the trivial representation of rank
+two, as for its semisimplification; more generally an extension of trivial representations has the
+Frobenius polynomial of a trivial representation. Restricted to a finite extension $`L/K` of residue
+degree $`f`, the Tate module $`\mathbb{Z}_{\mathcal{l}}(1)` has Frobenius polynomial $`X - q^f`,
+where $`q^f` is the cardinality of the residue field of $`L`.
 -/
 
 open Polynomial TauCeti TauCeti.ContinuousRep ValuativeRel

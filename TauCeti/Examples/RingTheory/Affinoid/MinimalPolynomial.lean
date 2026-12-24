@@ -10,11 +10,13 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import TauCeti.RingTheory.Affinoid.Integral.Basic
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # Minimal equations with zero divisors and nilpotents
 
 The dual-number algebra over a Tate algebra has a nonzero square-zero generator. Its minimal
-polynomial is `X²`, and the minimal-equation formula for the supremum seminorm gives value zero
+polynomial is $`X^2`, and the minimal-equation formula for the supremum seminorm gives value zero
 on this generator. The formula therefore applies without reducing the target algebra.
 
 The algebraic divisibility theorem also applies to products over the integers, without a field

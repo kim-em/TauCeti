@@ -12,18 +12,24 @@ import TauCeti.Algebra.Category.ModuleCat.AuslanderReiten.Formula
 import TauCeti.Data.ZMod.LocalRing
 import TauCeti.Data.ZMod.Nilpotent
 
+set_option doc.verso true
+
 /-!
-# Tests: the Auslander–Reiten translate over `ℤ/p²ℤ`
+# Tests: the Auslander–Reiten translate over $`\mathbb{Z}/p^2\mathbb{Z}`
 
-For a prime `p`, the Auslander–Reiten translate of the residue field `ℤ/pℤ` over `ℤ/p²ℤ` is
-`ℤ/pℤ`, computed with any coefficient module `E` of Matlis duality. This is the case
-`R = ℤ/p²ℤ`, `ε = p` of `FGModuleCat.nonempty_arTranslate_residueFG_iso`.
+For a prime $`p`, the Auslander–Reiten translate of the residue field $`\mathbb{Z}/p\mathbb{Z}` over
+$`\mathbb{Z}/p^2\mathbb{Z}` is $`\mathbb{Z}/p\mathbb{Z}`, computed with any coefficient module $`E`
+of Matlis duality. This is the case $`R = \mathbb{Z}/p^2\mathbb{Z}`, $`\varepsilon = p` of
+{name}`FGModuleCat.nonempty_arTranslate_residueFG_iso`.
 
-Both sides of the Auslander–Reiten formula `(A/ℐ)(N, τM) ≅ D Ext¹(M, N)`
-(`ModuleCat.auslanderReitenFormula`) for `A = ℤ/p²ℤ` and `M = N = ℤ/pℤ` have length one. The
-underlying module `Ext¹(ℤ/pℤ, ℤ/pℤ)` is the residue field (`TauCeti.residueExt1Equiv`), so it has
-length one, and its Matlis dual `D Ext¹` has the same length
-(`TauCeti.length_linearMap_of_forall_isMaximal`).
+Both sides of the Auslander–Reiten formula
+$`(A/\mathcal{I})(N, \tau M) \cong D \operatorname{Ext}^1(M, N)`
+({name}`ModuleCat.auslanderReitenFormula`) for $`A = \mathbb{Z}/p^2\mathbb{Z}` and
+$`M = N = \mathbb{Z}/p\mathbb{Z}` have length one. The underlying module
+$`\operatorname{Ext}^1(\mathbb{Z}/p\mathbb{Z}, \mathbb{Z}/p\mathbb{Z})` is the residue field
+({name}`TauCeti.residueExt1Equiv`), so it has length one, and its Matlis dual
+$`D \operatorname{Ext}^1` has the same length
+({name}`TauCeti.length_linearMap_of_forall_isMaximal`).
 -/
 
 open CategoryTheory IsLocalRing
@@ -32,7 +38,7 @@ namespace TauCeti
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **`τ (ℤ/pℤ) ≅ ℤ/pℤ` over `ℤ/p²ℤ`**, for every coefficient module `E` of Matlis duality. The
+/-- *`τ (ℤ/pℤ) ≅ ℤ/pℤ` over `ℤ/p²ℤ`*, for every coefficient module `E` of Matlis duality. The
 residue sequence `0 ⟶ ℤ/pℤ ⟶ ℤ/p²ℤ ⟶ ℤ/pℤ ⟶ 0` is almost split, so its left-hand end is the
 translate of its right-hand end. -/
 example (E : Type) [AddCommGroup E] [Module (ZMod (p ^ 2)) E] [Module.Injective (ZMod (p ^ 2)) E]
@@ -44,7 +50,7 @@ example (E : Type) [AddCommGroup E] [Module (ZMod (p ^ 2)) E] [Module.Injective 
     (by rw [← sq]; exact ZMod.natCast_pow_eq_zero_of_le p le_rfl)
     (ZMod.natCast_self_pow_ne_zero (Fact.out : p.Prime).one_lt one_lt_two) E hE
 
-/-- **Both sides of the Auslander–Reiten formula have length one** for `M = N = ℤ/pℤ`, for every
+/-- *Both sides of the Auslander–Reiten formula have length one* for `M = N = ℤ/pℤ`, for every
 finite projective presentation of `ℤ/pℤ` computing `τ`. The left side is `Hom(ℤ/pℤ, τ(ℤ/pℤ))`
 modulo injectives; the right side is the Matlis dual `D Ext¹(ℤ/pℤ, ℤ/pℤ)`. The underlying module
 `Ext¹(ℤ/pℤ, ℤ/pℤ)`, computed in all modules, also has length one: it is the residue field. -/

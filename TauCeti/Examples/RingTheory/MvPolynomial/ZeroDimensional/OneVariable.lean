@@ -11,21 +11,23 @@ public import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.TraceForm
 import Mathlib.RingTheory.Trace.Basic
 import TauCeti.LinearAlgebra.Charpoly.Trace
 
+set_option doc.verso true
+
 /-!
 # Multiplicities, characteristic polynomial and real trace form of a cubic quotient
 
-The ideal `(x ^ 2 * (x - 1))` has multiplicity two at zero and one at one. Multiplication by the
-variable class has characteristic polynomial `X ^ 2 * (X - 1)` and trace one, in agreement with
-Stickelberger's formula. Over the reals the trace form of `1` has Gram matrix
-`[[3, 1, 1], [1, 1, 1], [1, 1, 1]]` in the power basis and has type `(2, 0)`.
+The ideal $`(x^2 \cdot (x - 1))` has multiplicity two at zero and one at one. Multiplication by the
+variable class has characteristic polynomial $`X^2 \cdot (X - 1)` and trace one, in agreement with
+Stickelberger's formula. Over the reals the trace form of $`1` has Gram matrix
+$`[[3, 1, 1], [1, 1, 1], [1, 1, 1]]` in the power basis and has type $`(2, 0)`.
 
 The signature counts the two distinct real points, while the quotient has dimension three.
 
 ## References
 
-* D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573, Theorem 1.2 and
+* D. A. Cox, _Stickelberger and the Eigenvalue Theorem_, arXiv:2007.12573, Theorem 1.2 and
   formulas (1.2) and (1.3).
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS 97, AMS, 2002, §2.3 and
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS 97, AMS, 2002, §2.3 and
   Theorem 2.8.
 -/
 
@@ -61,7 +63,7 @@ instance : Module.Free R
   .of_basis (quotientSpanPowerBasisOfMonic _ monic_uniqueAlgEquiv_X_sq_mul_X_sub_one).basis
 
 /-- Multiplication by the variable class in the cubic quotient has characteristic polynomial
-`X ^ 2 * (X - 1)`. -/
+$`X^2 \cdot (X - 1)`. -/
 theorem charpoly_lmul_mk_X_span_X_sq_mul_X_sub_one :
     (Algebra.lmul R (MvPolynomial Unit R ⧸ Ideal.span {X () ^ 2 * (X () - 1)})
         (Ideal.Quotient.mk _ (X ()))).charpoly =
@@ -142,7 +144,7 @@ theorem pointMultiplicity_span_X_sq_mul_X_sub_one_eq_zero_of_ne {a : Unit → K}
 
 end Multiplicities
 
-/-- The basis `1, x, x²` of the real cubic quotient, indexed by `Fin 3`. -/
+/-- The basis $`1, x, x^2` of the real cubic quotient, indexed by {lean}`Fin 3`. -/
 noncomputable def basisQuotientSpanXSqMulXSubOne :
     Module.Basis (Fin 3) ℝ
       (MvPolynomial Unit ℝ ⧸ Ideal.span {(X () ^ 2 * (X () - 1) : MvPolynomial Unit ℝ)}) := by
@@ -150,7 +152,7 @@ noncomputable def basisQuotientSpanXSqMulXSubOne :
   exact pb.basis.reindex (finCongr ((quotientSpanPowerBasisOfMonic_dim _ _).trans
     natDegree_uniqueAlgEquiv_X_sq_mul_X_sub_one))
 
-/-- The basis vector with index `i` is the `i`th power of the variable class. -/
+/-- The basis vector with index {lean}`i` is the {lean}`i`th power of the variable class. -/
 theorem basisQuotientSpanXSqMulXSubOne_apply (i : Fin 3) :
     basisQuotientSpanXSqMulXSubOne i =
       (Ideal.Quotient.mk
@@ -188,7 +190,7 @@ private theorem trace_pow_mk_X_span_X_sq_mul_X_sub_one (n : ℕ) :
     exact trace_mk_X_span_X_sq_mul_X_sub_one
   · rw [hp, htrace, ite_eq_right (by omega)]
 
-/-- The Gram matrix of the real trace form of `1` in the basis `1, x, x²`. -/
+/-- The Gram matrix of the real trace form of $`1` in the basis $`1, x, x^2`. -/
 theorem toMatrix_traceFormOf_span_X_sq_mul_X_sub_one :
     LinearMap.BilinForm.toMatrix basisQuotientSpanXSqMulXSubOne
       ((Ideal.span {(X () ^ 2 * (X () - 1) : MvPolynomial Unit ℝ)}).traceFormOf 1) =
@@ -232,8 +234,8 @@ private theorem equivalent_traceFormOf_span_X_sq_mul_X_sub_one :
     Fin.sum_univ_three]
   ring
 
-/-- The real trace form of `1` in the cubic quotient has two positive squares and no negative
-squares. The Gram matrix reduces to the diagonal with entries `2, 1, 0`. -/
+/-- The real trace form of $`1` in the cubic quotient has two positive squares and no negative
+squares. The Gram matrix reduces to the diagonal with entries $`2, 1, 0`. -/
 theorem sigPos_sigNeg_traceFormOf_span_X_sq_mul_X_sub_one :
     sigPos ((Ideal.span {(X () ^ 2 * (X () - 1) : MvPolynomial Unit ℝ)}).traceFormOf
       1).toQuadraticMap = 2 ∧
@@ -251,7 +253,7 @@ theorem sigPos_sigNeg_traceFormOf_span_X_sq_mul_X_sub_one :
   rw [hpos, hneg, Set.ncard_pair (by decide), Set.ncard_empty]
   exact ⟨rfl, rfl⟩
 
-/-- The real trace form of `1` has signature two, the number of distinct real points,
+/-- The real trace form of $`1` has signature two, the number of distinct real points,
 while the cubic quotient has dimension three. -/
 theorem signature_traceFormOf_span_X_sq_mul_X_sub_one :
     (sigPos ((Ideal.span {(X () ^ 2 * (X () - 1) : MvPolynomial Unit ℝ)}).traceFormOf

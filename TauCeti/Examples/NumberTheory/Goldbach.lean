@@ -8,19 +8,26 @@ module
 public import TauCeti.NumberTheory.Goldbach
 import Mathlib.NumberTheory.Bertrand
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Goldbach ranges
 
-* `EvenGoldbachUpTo 30` by a finite search, and with it `OddGoldbachUpTo 33` (for instance
-  `30 = 7 + 23` and `33 = 3 + 7 + 23`).
-* The lower limits `4` and `7` are needed: `2` is not a sum of two primes and `5` is not a sum of
-  three.
-* Bertrand's postulate puts a prime in `(x/2, x]` for every natural `x ≥ 2`, so the interval
-  transfer with `Δ = 2` and `x₀ = 2` turns `EvenGoldbachUpTo 30` and the vacuous
-  `OddGoldbachUpTo 6` into `OddGoldbachUpTo 56`.
+* {forward_lean (ns := TauCeti.Examples.NumberTheory.Goldbach)}`EvenGoldbachUpTo 30` by a finite
+  search, and with it
+  {forward_lean (ns := TauCeti.Examples.NumberTheory.Goldbach)}`OddGoldbachUpTo 33` (for instance
+  $`30 = 7 + 23` and $`33 = 3 + 7 + 23`).
+* The lower limits $`4` and $`7` are needed: $`2` is not a sum of two primes and $`5` is not a sum
+  of three.
+* Bertrand's postulate puts a prime in $`(x/2, x]` for every natural $`x \ge 2`, so the interval
+  transfer with $`\Delta = 2` and $`x_0 = 2` turns
+  {forward_lean (ns := TauCeti.Examples.NumberTheory.Goldbach)}`EvenGoldbachUpTo 30` and the vacuous
+  {forward_lean (ns := TauCeti.Examples.NumberTheory.Goldbach)}`OddGoldbachUpTo 6` into
+  {forward_lean (ns := TauCeti.Examples.NumberTheory.Goldbach)}`OddGoldbachUpTo 56`.
 * Ramaré and Saouter's short interval, taken as a hypothesis, with the even verification up to
-  `4 · 10¹⁸`, gives the ternary range up to `(4 · 10¹⁸ - 4) · 28314000 + 4`.
+  $`4 \cdot 10^{18}`, gives the ternary range up to $`(4 \cdot 10^{18} - 4) \cdot 28314000 + 4`.
 -/
 
 public section
@@ -29,7 +36,7 @@ namespace TauCeti.Examples.NumberTheory.Goldbach
 
 open TauCeti
 
-/-- A finite search verifies the even Goldbach range up to `30`. -/
+/-- A finite search verifies the even Goldbach range up to $`30`. -/
 theorem evenGoldbachUpTo_thirty : EvenGoldbachUpTo 30 := by
   rw [evenGoldbachUpTo_iff_forall_le_floor, Nat.floor_ofNat]
   decide
@@ -52,8 +59,8 @@ example : ¬∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ 5 = p + q + r :
   have := hr.two_le
   omega
 
-/-- Bertrand's postulate as a short-interval statement: for every natural `x ≥ 2` the interval
-`(x/2, x]` contains a prime. -/
+/-- Bertrand's postulate as a short-interval statement: for every natural $`x \ge 2` the interval
+$`(x/2, x]` contains a prime. -/
 theorem exists_prime_half_lt_le (x : ℕ) (hx : (2 : ℝ) ≤ x) :
     ∃ p : ℕ, p.Prime ∧ (x : ℝ) * (1 - 1 / 2) < p ∧ p ≤ x := by
   have hx : 2 ≤ x := by exact_mod_cast hx

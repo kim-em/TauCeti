@@ -7,14 +7,17 @@ module
 
 public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 
-/-!
-# Checks for the maximal extension unramified outside `S`
+set_option doc.verso true
 
-* For `S` the set of all finite places, `K_S` is the algebraic closure of `K` in `Ω`
-  (`TauCeti.RestrictedRamification.maxUnramifiedOutside_univ`), so `K_S = Ω` for `Ω` algebraic
-  over `K`. At the other extreme, `ℚ_∅ = ℚ` by Minkowski's theorem
-  (`TauCeti.RestrictedRamification.maxUnramifiedOutside_rat_empty`): a definition of `K_S` that
-  ignored ramification would give the algebraic closure of `ℚ` in `Ω` there as well.
+/-!
+# Checks for the maximal extension unramified outside $`S`
+
+* For $`S` the set of all finite places, $`K_S` is the algebraic closure of $`K` in $`\Omega`
+  ({name}`TauCeti.RestrictedRamification.maxUnramifiedOutside_univ`), so $`K_S = \Omega` for
+  $`\Omega` algebraic over $`K`. At the other extreme, $`\mathbb{Q}_\emptyset = \mathbb{Q}` by
+  Minkowski's theorem ({name}`TauCeti.RestrictedRamification.maxUnramifiedOutside_rat_empty`): a
+  definition of $`K_S` that ignored ramification would give the algebraic closure of $`\mathbb{Q}`
+  in $`\Omega` there as well.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 import TauCeti.ModelTheory.Scott.CharacteristicSentence
 import TauCeti.ModelTheory.Scott.NatPredicate
 
+set_option doc.verso true
+
 /-!
 # Regression examples for Scott sentences of finite structures
 

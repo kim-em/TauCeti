@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Henselization.DirectLimit
 
+set_option doc.verso true
+
 /-!
 # Checks for henselization and directed colimits
 

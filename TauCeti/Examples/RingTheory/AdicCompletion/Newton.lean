@@ -8,12 +8,15 @@ module
 import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.AdicCompletion.Newton
 
+set_option doc.verso true
+
 /-!
 # Checks for the quantitative Newton method
 
-These examples exercise Hensel's lemma with a derivative dividing `π ^ k` on square roots in
-`ℤ₂`. The derivative of `X ^ 2 - a` at `1` is `2`, never a unit, so the case `k = 0` does not
-apply; with `k = 1` the hypothesis `f(1) ≡ 0 mod 8` is the classical condition `a ≡ 1 mod 8`.
+These examples exercise Hensel's lemma with a derivative dividing $`\pi^k` on square roots in
+$`\mathbb{Z}_2`. The derivative of $`X^2 - a` at $`1` is $`2`, never a unit, so the case $`k = 0`
+does not apply; with $`k = 1` the hypothesis $`f(1) \equiv 0 \pmod{8}` is the classical condition
+$`a \equiv 1 \pmod{8}`.
 -/
 
 open Polynomial

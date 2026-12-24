@@ -7,13 +7,16 @@ module
 
 import TauCeti.RingTheory.DeltaRing.Completion
 
-/-!
-# Checks for the `δ`-structure on an adic completion
+set_option doc.verso true
 
-These examples exercise the `δ`-structure on the `2`-adic completion of `ℤ`, with its unique
-`2`-`δ`-structure `δ n = (n - n ^ 2) / 2`. The operation loses exactly one power of `2`: `2` is
-divisible by `2` but `δ 2 = -1` is not, so the shifted function `ℤ ⧸ 4 → ℤ ⧸ 2` sends the class
-of `2` to the nonzero class of `-1`, and so does the completed operation on the image of `2`.
+/-!
+# Checks for the $`\delta`-structure on an adic completion
+
+These examples exercise the $`\delta`-structure on the $`2`-adic completion of $`\mathbb{Z}`, with
+its unique $`2`-$`\delta`-structure $`\delta n = (n - n^2) / 2`. The operation loses exactly one
+power of $`2`: $`2` is divisible by $`2` but $`\delta 2 = -1` is not, so the shifted function
+$`\mathbb{Z} / 4 \to \mathbb{Z} / 2` sends the class of $`2` to the nonzero class of $`-1`, and so
+does the completed operation on the image of $`2`.
 -/
 
 namespace TauCeti.Examples

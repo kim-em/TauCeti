@@ -9,16 +9,19 @@ public import TauCeti.RepresentationTheory.Induction.Clifford.DegreeRatio
 public import TauCeti.RepresentationTheory.Induction.Mackey.Quaternion.Basic
 public import TauCeti.RepresentationTheory.Induction.LinearCharacter
 
-/-!
-# The degree ratio over the centre of `Q₈`
+set_option doc.verso true
 
-For `G = Q₈`, `N = Z(Q₈) = {1, a 2}` and `θ` its faithful linear character, the two-dimensional
-irreducible representation `W` of `Q₈`, induced from the character of the rotation subgroup
-sending `a 1` to `i`, lies over `θ`. The degree ratio `dim W / dim θ = 2` divides `|G : N| = 4`
-(`FDRep.finrank_dvd_finrank_and_finrank_div_finrank_dvd_index_of_liesOver`). Since `N` is central,
-`θ` is invariant and its inertia group is all of `Q₈`, so the ratio is not the index `1` of the
-inertia group: it is the dimension of the multiplicity space, a projective representation of
-`Q₈ / N ≅ C₂ × C₂`.
+/-!
+# The degree ratio over the centre of $`Q_8`
+
+For $`G = Q_8`, $`N = Z(Q_8) = \{1, a(2)\}` and $`\theta` its faithful linear character, the
+two-dimensional irreducible representation $`W` of $`Q_8`, induced from the character of the
+rotation subgroup sending {lean}`(QuaternionGroup.a 1 : QuaternionGroup 2)` to $`i`, lies over
+$`\theta`. The degree ratio $`\dim W / \dim \theta = 2` divides $`|G : N| = 4`
+({name}`FDRep.finrank_dvd_finrank_and_finrank_div_finrank_dvd_index_of_liesOver`). Since $`N` is
+central, $`\theta` is invariant and its inertia group is all of $`Q_8`, so the ratio is not the
+index $`1` of the inertia group: it is the dimension of the multiplicity space, a projective
+representation of $`Q_8 / N \cong C_2 \times C_2`.
 -/
 
 public section
@@ -27,13 +30,14 @@ open TauCeti
 
 namespace TauCeti.Examples.DegreeRatioQuaternion
 
-/-- The faithful linear character `θ` of the centre of `Q₈`: the restriction of the rotation
-character sending `a 1` to `i`, so `θ (a 2) = -1`. -/
+/-- The faithful linear character $`\theta` of the centre of $`Q_8`: the restriction of the rotation
+character sending {lean}`(QuaternionGroup.a 1 : QuaternionGroup 2)` to $`i`, so
+$`\theta (a 2) = -1`. -/
 noncomputable def centerChar : Subgroup.center (QuaternionGroup 2) →* ℂˣ :=
   quaternionGroupTwoRotationChar.comp
     (Subgroup.inclusion (center_quaternionGroup_le_quaternionRotations (by decide)))
 
-/-- The two-dimensional irreducible representation `W` of `Q₈`. -/
+/-- The two-dimensional irreducible representation $`W` of $`Q_8`. -/
 noncomputable abbrev twoDimRep : FDRep ℂ (QuaternionGroup 2) :=
   indFDRep (FDRep.ofLinearCharacter quaternionGroupTwoRotationChar)
 
@@ -49,7 +53,7 @@ example : (centerChar ⟨QuaternionGroup.a 2, quaternionGroup_a_self_mem_center 
     coe_quaternionGroupTwoRotationChar_a, ZMod.val_two_eq_two_mod]
   norm_num [Complex.I_sq]
 
-/-- `W` lies over `θ`. -/
+/-- $`W` lies over $`\theta`. -/
 theorem liesOver_twoDimRep : FDRep.LiesOver twoDimRep (Subgroup.center (QuaternionGroup 2)).subtype
     (FDRep.ofLinearCharacter centerChar) := by
   have : Nontrivial (FDRep.ofLinearCharacter (k := ℂ) quaternionGroupTwoRotationChar) :=
@@ -60,7 +64,8 @@ theorem liesOver_twoDimRep : FDRep.LiesOver twoDimRep (Subgroup.center (Quaterni
   rw [Subgroup.subtype_comp_inclusion, FDRep.actionRes_obj_ofLinearCharacter] at h
   exact h
 
-/-- The inertia group of `θ` is all of `Q₈`, since `θ` is a character of the centre. -/
+/-- The inertia group of $`\theta` is all of $`Q_8`, since $`\theta` is a character of the centre.
+-/
 theorem inertia_centerChar :
     inertia (G := QuaternionGroup 2) (FDRep.ofLinearCharacter centerChar) = ⊤ := by
   refine eq_top_iff.2 fun g _ => mem_inertia_iff_forall_char_conj_eq.2 fun x => ?_
@@ -68,7 +73,7 @@ theorem inertia_centerChar :
   ext
   rw [Subgroup.coe_mk, mul_assoc, ← Subgroup.mem_center_iff.1 x.property g, inv_mul_cancel_left]
 
-/-- **The degree ratio over the centre of `Q₈`** is `2`, which divides `|Q₈ : Z(Q₈)| = 4` but is
+/-- *The degree ratio over the centre of `Q₈`* is `2`, which divides `|Q₈ : Z(Q₈)| = 4` but is
 not the index `1` of the inertia group of `θ`. -/
 example : Module.finrank ℂ twoDimRep / Module.finrank ℂ (FDRep.ofLinearCharacter centerChar) = 2 ∧
     (Subgroup.center (QuaternionGroup 2)).index = 4 ∧

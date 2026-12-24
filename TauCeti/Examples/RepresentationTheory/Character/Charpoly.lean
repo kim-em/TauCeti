@@ -9,20 +9,22 @@ public import TauCeti.RepresentationTheory.Character.Charpoly.Basic
 public import TauCeti.RepresentationTheory.Charpoly
 public import TauCeti.RepresentationTheory.FDRep.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for characters and characteristic polynomials
 
 These examples exercise Newton's identities for the traces of the powers of a matrix and their
 character form.
 
-* `d = 2`: with `c_1 = -tr A` and `c_2 = det A`, Newton's identity in degree two gives
-  `2 det A = tr (A) ^ 2 - tr (A ^ 2)`.
-* `d = 0`: `det (1 - X A) = 1`, and both sides of the recurrence vanish in every positive degree.
-* A four-dimensional representation and an element with `g ^ 2 = 1`: the traces of the powers
-  alternate between `χ (g)` and `4`, and in characteristic zero `χ (g) = 2` forces the
-  characteristic polynomial `(X - 1) ^ 3 * (X + 1)`.
-* Adding a trivial summand of dimension `s` multiplies the characteristic polynomial by
-  `(X - 1) ^ s` and adds `s` to every trace of a power, including for `s = 0`.
+* $`d = 2`: with $`c_1 = -tr A` and $`c_2 = \det A`, Newton's identity in degree two gives
+  $`2 \det A = tr (A)^2 - tr (A^2)`.
+* $`d = 0`: $`\det(1 - X(A)) = 1`, and both sides of the recurrence vanish in every positive degree.
+* A four-dimensional representation and an element with $`g^2 = 1`: the traces of the powers
+  alternate between $`\chi (g)` and $`4`, and in characteristic zero $`\chi (g) = 2` forces the
+  characteristic polynomial $`(X - 1)^3 \cdot (X + 1)`.
+* Adding a trivial summand of dimension $`s` multiplies the characteristic polynomial by
+  $`(X - 1)^s` and adds $`s` to every trace of a power, including for $`s = 0`.
 -/
 
 public section
@@ -31,7 +33,7 @@ open Finset Module Polynomial Representation
 
 namespace TauCeti.Examples.RepresentationTheory.CharacterCharpoly
 
-/-! ### Matrices of size two and zero -/
+/-! ## Matrices of size two and zero -/
 
 /-- For a `2 × 2` matrix, Newton's identity in degree two reads `2 det A = tr (A) ^ 2 - tr (A ^ 2)`,
 so `det A = (tr (A) ^ 2 - tr (A ^ 2)) / 2` over `ℚ`. -/

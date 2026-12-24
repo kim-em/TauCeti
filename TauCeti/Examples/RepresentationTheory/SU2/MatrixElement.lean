@@ -7,12 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.SU2.MatrixElement.Basic
 
-/-!
-# Checks for the matrix elements of `SU(2)`
+set_option doc.verso true
 
-Sanity checks of the matrix elements `TauCeti.SU2.matrixElement` and of the entry polynomial
-`TauCeti.SU2.entrySum` in low spin, in Edmonds's convention (*Angular Momentum in Quantum
-Mechanics*, §4.1): `D^j_{m'm}(g) = ⟪e_{m'}, T^j(g) e_m⟫`, conjugate linear in the first argument.
+/-!
+# Checks for the matrix elements of $`\operatorname{SU}(2)`
+
+Sanity checks of the matrix elements {name}`TauCeti.SU2.matrixElement` and of the entry polynomial
+{name}`TauCeti.SU2.entrySum` in low spin, in Edmonds's convention (*Angular Momentum in Quantum
+Mechanics*, §4.1): $`D^j_{m'm}(g) = \langle e_{m'}, T^j(g) e_m \rangle`, conjugate linear in the
+first argument.
 -/
 
 public section

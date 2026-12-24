@@ -8,13 +8,16 @@ module
 public import TauCeti.RingTheory.Huber.TensorProduct.Finite.Etale
 public import Mathlib.RingTheory.Etale.Pi
 public import Mathlib.Topology.Instances.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale base change along a nonflat map
 
-Split covers `Fin n → ℤ` of every degree `n` stay finite étale after reduction modulo two,
-even though the new base map is neither injective nor flat. The `n = 0` case gives the
-zero completed algebra; finiteness does not require surjectivity on spectra.
+Split covers {forward_lean}`Fin n → ℤ` of every degree $`n` stay finite étale after reduction modulo
+two, even though the new base map is neither injective nor flat. The $`n = 0` case gives the zero
+completed algebra; finiteness does not require surjectivity on spectra.
 -/
 
 public section

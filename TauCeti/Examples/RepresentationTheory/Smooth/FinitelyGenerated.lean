@@ -9,14 +9,16 @@ public import TauCeti.RepresentationTheory.Smooth.FinitelyGenerated
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 
+set_option doc.verso true
+
 /-!
 # Examples of finitely generated smooth representations
 
-The permutation representation `A[G ⧸ U]` on the cosets of any subgroup is finitely generated,
-for instance `ℚ[ℚ_[p] ⧸ ℤ_[p]]`, which is smooth but not admissible, and so are finite direct sums
-of these. The trivial rank-one
-representation is finitely generated, being the quotient of `A[G ⧸ G]`, while the trivial
-representation of the trivial group on `ℚ^(ℕ)` is not.
+The permutation representation $`A[G / U]` on the cosets of any subgroup is finitely generated, for
+instance $`\mathbb{Q}[\mathbb{Q}_p / \mathbb{Z}_p]`, which is smooth but not admissible, and so are
+finite direct sums of these. The trivial rank-one representation is finitely generated, being the
+quotient of $`A[G / G]`, while the trivial representation of the trivial group on
+$`\mathbb{Q}^{\mathbb{N}}` is not.
 -/
 
 public section

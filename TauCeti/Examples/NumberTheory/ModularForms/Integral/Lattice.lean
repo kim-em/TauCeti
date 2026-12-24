@@ -11,19 +11,22 @@ import TauCeti.Combinatorics.Enumerative.Pentagonal.PowerSeries
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
 import TauCeti.RingTheory.PowerSeries.SubringCoeff
 
+set_option doc.verso true
+
 /-!
 # Checks for the integral lattice of cusp forms
 
-* Let `b₁, …, b_r` be a `ℂ`-basis of `S_k(Γ₁(N))` and `D ≠ 0` an integer such that `D` times
-  each coefficient at `∞` of each diamond translate of each `bᵢ` is an integer. Then
-  `D b₁, …, D b_r` lie in the Deligne–Serre lattice `L` (`TauCeti.CuspForm.diamondIntegral`), their
-  complex span still has dimension `r`, and `L` has rank `r`
-  (`TauCeti.CuspForm.finrank_diamondIntegral`). The zero subgroup spans `0`, which fails this
-  when `r > 0`.
-* On a form with integral coefficients and `a₂ = -1`, the operator `U₂` gives first coefficient
-  `a₂ = -1`, and each of its coefficients `a_{2m}` is an integer, being a coefficient of the form.
-* The eta product `η(z) η(23z)` gives a nonzero element of the weight-one lattice at level `23`.
-  At period `23`, its diamond translate by `5` starts `-q²³ + q⁴⁶ + ⋯`.
+* Let $`b_1, \ldots, b_r` be a $`\mathbb{C}`-basis of $`S_k(\Gamma_1(N))` and $`D \ne 0` an integer
+  such that $`D` times each coefficient at $`\infty` of each diamond translate of each $`b_i` is an
+  integer. Then $`D b_1, \ldots, D b_r` lie in the Deligne–Serre lattice $`L`
+  ({name}`TauCeti.CuspForm.diamondIntegral`), their complex span still has dimension $`r`, and $`L`
+  has rank $`r` ({name}`TauCeti.CuspForm.finrank_diamondIntegral`). The zero subgroup spans $`0`,
+  which fails this when $`r > 0`.
+* On a form with integral coefficients and $`a_2 = -1`, the operator $`U_2` gives first coefficient
+  $`a_2 = -1`, and each of its coefficients $`a_{2m}` is an integer, being a coefficient of the
+  form.
+* The eta product $`\eta(z) \eta(23z)` gives a nonzero element of the weight-one lattice at level
+  $`23`. At period $`23`, its diamond translate by $`5` starts $`-q^{23} + q^{46} + \cdots`.
 -/
 
 public section
@@ -75,7 +78,7 @@ open PowerSeries TauCeti.ModularForm
 
 namespace TauCeti.Examples.EtaTwentyThree
 
-/-- Every diamond translate of `η(z) η(23z)` has integral coefficients at infinity. -/
+/-- Every diamond translate of $`\eta(z) \eta(23z)` has integral coefficients at infinity. -/
 theorem etaTwentyThree_mem_diamondIntegral :
     etaTwentyThree ∈ CuspForm.diamondIntegral (Int.castRingHom ℂ).range 23 1 := by
   refine CuspForm.mem_diamondIntegral_of_mem_cuspFormCharSpace

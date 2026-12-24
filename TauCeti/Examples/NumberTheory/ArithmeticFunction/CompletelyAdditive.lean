@@ -9,15 +9,18 @@ public import TauCeti.NumberTheory.ArithmeticFunction.CompletelyAdditive
 public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso true
+
 /-!
 # Examples of completely additive functions and powers of additive functions
 
-* The real cast of `Ω`, the arithmetic logarithm, and the exponent of a fixed `p` in the
+* The real cast of $`\Omega`, the arithmetic logarithm, and the exponent of a fixed $`p` in the
   factorization are completely additive.
-* The real cast of `ω` is additive but not completely additive, since `ω 4 = 1` while
-  `ω 2 + ω 2 = 2`.
-* `powOfAdditive 1 f` and `powOfAdditive k 0` are both the cast of `ζ`.
-* `2 ^ ω` is multiplicative but not multiplicative on all pairs, while `2 ^ Ω` is.
+* The real cast of $`\omega` is additive but not completely additive, since $`\omega 4 = 1` while
+  $`\omega 2 + \omega 2 = 2`.
+* $`\operatorname{powOfAdditive}(1, f)` and $`\operatorname{powOfAdditive}(k, 0)` are both the cast
+  of $`\zeta`.
+* $`2^{\omega}` is multiplicative but not multiplicative on all pairs, while $`2^{\Omega}` is.
 -/
 
 public section

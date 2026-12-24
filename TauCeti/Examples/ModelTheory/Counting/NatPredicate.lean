@@ -7,24 +7,28 @@ module
 
 public import TauCeti.ModelTheory.Counting.OneElement
 public import TauCeti.ModelTheory.Scott.NatPredicate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuum many one-element models
 
-In the language with unary predicates indexed by `ℕ`, the sentence `TauCeti.oneElementSentence`
-asserting that there is exactly one element has continuum many countable models up to
-isomorphism. Each model records an arbitrary sequence of truth values for the predicates. The
-configurations on `Fin 1` form a copy of Cantor space (`configuration`), and no two distinct
+In the language with unary predicates indexed by $`\mathbb{N}`, the sentence
+{name}`TauCeti.oneElementSentence` asserting that there is exactly one element has continuum many
+countable models up to isomorphism. Each model records an arbitrary sequence of truth values for the
+predicates. The configurations on {lean}`Fin 1` form a copy of Cantor space
+({forward (full := TauCeti.NatPredicateCounting.configuration)}`configuration`), and no two distinct
 configurations are isomorphic.
 
-The perfect-set witness is entirely on `Fin 1`: the sentence has no models on `ℕ`, on the empty
-carrier, or on any `Fin n` with `n ≠ 1`. Thus counting only models on `ℕ` would miss all its
-models, not merely a countable contribution. In particular, a vacuous bound on ranks of its
-models on `ℕ` cannot rule out continuum many finite models.
+The perfect-set witness is entirely on {lean}`Fin 1`: the sentence has no models on $`\mathbb{N}`,
+on the empty carrier, or on any {forward_lean}`Fin n` with $`n \ne 1`. Thus counting only models on
+$`\mathbb{N}` would miss all its models, not merely a countable contribution. In particular, a
+vacuous bound on ranks of its models on $`\mathbb{N}` cannot rule out continuum many finite models.
 
-The models are `TauCeti.natPredicateLanguage`-structures built from `TauCeti.natPredicateStructure`.
-The count is the case of countably infinitely many relation symbols of
-`TauCeti.countableModelCount_oneElementSentence`.
+The models are {name}`TauCeti.natPredicateLanguage`-structures built from
+{name}`TauCeti.natPredicateStructure`. The count is the case of countably infinitely many relation
+symbols of {name}`TauCeti.countableModelCount_oneElementSentence`.
 -/
 
 public section
@@ -46,7 +50,7 @@ private theorem eval_code (z : ℕ → Bool) (i : ℕ) (x : Fin 1 → Fin 1) :
     (natPredicateStructure {i | z i = true}) (Equiv.ofUnique Unit (Fin 1)) 1
     (NatPredicateRel.pred i) x).trans (by simp [relMap_natPredicateStructure])
 
-/-- A Boolean sequence specifies the truth values of all the unary predicates on `Fin 1`.
+/-- A Boolean sequence specifies the truth values of all the unary predicates on {lean}`Fin 1`.
 This is a homeomorphism: every one-element configuration is obtained uniquely this way. -/
 noncomputable def configuration :
     (ℕ → Bool) ≃ₜ RelationalConfiguration natPredicateLanguage (Fin 1) where
@@ -71,7 +75,8 @@ noncomputable def configuration :
           Continuous fun z : ℕ → Bool => z i)
   continuous_invFun := continuous_pi fun i => continuous_eval _
 
-/-- The coordinate for predicate `i` is the `i`th bit, independently of the argument tuple. -/
+/-- The coordinate for predicate {lean}`i` is the {lean}`i`th bit, independently of the argument
+tuple. -/
 @[simp]
 theorem eval_configuration (z : ℕ → Bool) (i : ℕ) (x : Fin 1 → Fin 1) :
     (configuration z).eval (atom (NatPredicateRel.pred i) x) = z i := by

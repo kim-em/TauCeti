@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Probability.RandomizedSmoothing.CertifiedRadius
 
+set_option doc.verso true
+
 /-!
 # Checks for the certified radius
 
-A constant classifier has class probabilities one and zero and is certified at every radius, as
-is every classifier with a single class. At a tie between two classes no positive radius is
-certified. Equal bounds `pA = pB` give radius zero, and the bounds `pA = 9 / 10`, `pB = 1 / 10`
-give the one-sided radius `σ Φ⁻¹ (9 / 10)`.
+A constant classifier has class probabilities one and zero and is certified at every radius, as is
+every classifier with a single class. At a tie between two classes no positive radius is certified.
+Equal bounds $`p_A = p_B` give radius zero, and the bounds $`p_A = 9 / 10`, $`p_B = 1 / 10` give the
+one-sided radius $`\sigma \Phi^{-1} (9 / 10)`.
 -/
 
 public section

@@ -7,13 +7,15 @@ module
 
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.ModEq
 
+set_option doc.verso true
+
 /-!
 # Checks for congruence of finite adeles
 
-Examples of congruence of finite adeles over `ℤ ⊆ ℚ`: modulo zero congruence is equality;
-`1 ≡ 0` modulo `1`; `1` is not congruent to `0` modulo `2`; and the inverse-based expression
-`(x - y) / N` at `N = 0` is `0`, hence integral, even for the pair `(1, 0)`, which is not
-congruent modulo zero.
+Examples of congruence of finite adeles over $`\mathbb{Z} \subseteq \mathbb{Q}`: modulo zero
+congruence is equality; $`1 \equiv 0` modulo $`1`; $`1` is not congruent to $`0` modulo $`2`; and
+the inverse-based expression $`(x - y) / N` at $`N = 0` is $`0`, hence integral, even for the pair
+$`(1, 0)`, which is not congruent modulo zero.
 -/
 
 public section

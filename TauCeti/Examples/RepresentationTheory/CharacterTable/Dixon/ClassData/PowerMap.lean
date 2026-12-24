@@ -8,16 +8,20 @@ module
 import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Cyclic
 import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.PowerMap
 
+set_option doc.verso true
+
 /-!
 # Regression examples: inverse and power maps on class data
 
-These downstream kernel checks exercise the `@[expose]`d definitions in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.PowerMap` across module boundaries on
-`cyclicClassData 4`:
+These downstream kernel checks exercise the {attr}`@[expose]`d definitions in
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.PowerMap` across module
+boundaries on $`\operatorname{cyclicClassData}(4)`:
 
-* `cyclicClassData 4` has non-real classes (`invIndex` swaps `1` and `3`), and a proper square map
-  (`powIndex 2` sends both `1` and `3` to `2`);
-* `zpowIndex (-1)` agrees with `invIndex` on `cyclicClassData 4`.
+* $`\operatorname{cyclicClassData}(4)` has non-real classes ({name}`TauCeti.ClassData.invIndex`
+  swaps $`1` and $`3`), and a proper square map ($`\operatorname{powIndex}(2)` sends both $`1` and
+  $`3` to $`2`);
+* $`\operatorname{zpowIndex}(-1)` agrees with {name}`TauCeti.ClassData.invIndex` on
+  $`\operatorname{cyclicClassData}(4)`.
 -/
 
 namespace TauCeti.Examples

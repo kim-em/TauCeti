@@ -8,26 +8,30 @@ module
 public import TauCeti.Examples.ModelTheory.RelationalConfiguration.UnravelTree
 public import TauCeti.Examples.ModelTheory.RelationalConfiguration.Unravelling
 public import TauCeti.ModelTheory.RelationalConfiguration.UnravelOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the linear order of an unravelled graph code
 
-Examples and sanity checks for the order `TauCeti.RelationalConfiguration.unravelOrderRel χ` on
-`List ℚ × ℕ`, the lexicographic sum over `List ℚ` of the blocks `ω + (χ(x) + 2)`, and for its codes
-`TauCeti.RelationalConfiguration.unravelOrderCode c`.
+Examples and sanity checks for the order
+{forward_lean}`TauCeti.RelationalConfiguration.unravelOrderRel χ` on {lean}`List ℚ × ℕ`, the
+lexicographic sum over {lean}`List ℚ` of the blocks $`\omega + (\chi(x) + 2)`, and for its codes
+{forward_lean}`TauCeti.RelationalConfiguration.unravelOrderCode c`.
 
-* A point of the `ω`-part of a block and the first point of the finite part of the same block are
-  not near: the interval between them is infinite, as `ω` has no maximum. Points of distinct
-  blocks are not near either, by density of `List ℚ`.
-* The images of the empty graph and of the complete graph on `ℕ` are not isomorphic: the colour
-  of the node `[1, 1/2]` for the empty graph occurs at no node for the complete graph. At the node
-  `[1, 2]`, whose entries have the same colour `0`, the two colourings agree.
-* The finite part of the block of the root has `χ_c([]) + 2` points, the same number for every
+* A point of the $`\omega`-part of a block and the first point of the finite part of the same block
+  are not near: the interval between them is infinite, as $`\omega` has no maximum. Points of
+  distinct blocks are not near either, by density of {lean}`List ℚ`.
+* The images of the empty graph and of the complete graph on $`\mathbb{N}` are not isomorphic: the
+  colour of the node $`[1, 1/2]` for the empty graph occurs at no node for the complete graph. At
+  the node $`[1, 2]`, whose entries have the same colour $`0`, the two colourings agree.
+* The finite part of the block of the root has $`\chi_c([]) + 2` points, the same number for every
   code.
-* For the constant-true code, outside `graphClass`, the image is still a coded linear order, and
-  the finite part of the block of a node of length `1` has a size that no finite condensation
-  class of the image of a simple graph has; so the image is isomorphic to the image of no code in
-  `graphClass`.
+* For the constant-true code, outside {name}`TauCeti.RelationalConfiguration.graphClass`, the image
+  is still a coded linear order, and the finite part of the block of a node of length $`1` has a
+  size that no finite condensation class of the image of a simple graph has; so the image is
+  isomorphic to the image of no code in {name}`TauCeti.RelationalConfiguration.graphClass`.
 -/
 
 public section
@@ -36,17 +40,17 @@ namespace TauCeti.Examples.UnravelOrder
 
 open FirstOrder FirstOrder.Language TauCeti.RelationalConfiguration
 
-/-! ### Infinite intervals -/
+/-! ## Infinite intervals -/
 
-/-- A point of the `ω`-part of the block of `x` and the first point `(x, 0)` of its finite part
-bound an infinite interval. -/
+/-- A point of the $`\omega`-part of the block of {lean}`x` and the first point $`(x, 0)` of its
+finite part bound an infinite interval. -/
 theorem not_isNear_omega_zero (χ : List ℚ → ℕ) (x : List ℚ) {i : ℕ} (hi : χ x + 2 ≤ i) :
     ¬ IsNear (unravelOrderRel χ) (x, i) (x, 0) := by
   rw [isNear_comm, isNear_unravelOrderRel_iff (by simp)]
   simp only [not_and, not_lt]
   exact fun _ => hi
 
-/-- Two points of distinct blocks bound an infinite interval, by density of `List ℚ`. -/
+/-- Two points of distinct blocks bound an infinite interval, by density of {lean}`List ℚ`. -/
 theorem not_isNear_of_ne (χ : List ℚ → ℕ) {x y : List ℚ} (hxy : x ≠ y) (i j : ℕ) :
     ¬ IsNear (unravelOrderRel χ) (x, i) (y, j) := by
   wlog h : x < y generalizing x y i j
@@ -58,7 +62,7 @@ theorem not_isNear_of_ne (χ : List ℚ → ℕ) {x y : List ℚ} (hxy : x ≠ y
 
 /-! ### The empty and the complete graph -/
 
-/-- The colour of the node `[1, 1/2]` for the empty graph, two distinct vertices `(0, 1)` that are
+/-- The colour of the node $`[1, 1/2]` for the empty graph, two distinct vertices $`(0, 1)` that are
 not adjacent, occurs at no node for the complete graph. -/
 theorem unravelColor_top_ne (y : List ℚ) :
     unravelColor (⊤ : SimpleGraph ℕ).toRelationalConfiguration y ≠
@@ -68,7 +72,7 @@ theorem unravelColor_top_ne (y : List ℚ) :
   have h01 := hb 0 (by simp [hl]) 1 (by simp [hl])
   simp [Prod.ext_iff, UnravellingChecks.empty_def, unravelVertex_def] at h01
 
-/-- **The images of the empty and of the complete graph are not isomorphic.** -/
+/-- *The images of the empty and of the complete graph are not isomorphic.* -/
 theorem not_isoSetoid_unravelOrderCode_empty_top :
     ¬ isoSetoid Language.order ℕ (unravelOrderCode UnravellingChecks.empty)
       (unravelOrderCode (⊤ : SimpleGraph ℕ).toRelationalConfiguration) := by
@@ -77,8 +81,8 @@ theorem not_isoSetoid_unravelOrderCode_empty_top :
   obtain ⟨Φ, hΦ⟩ := isoSetoid_iff_exists_orderIso_unravelColor.1 h
   exact unravelColor_top_ne (Φ [1, 1 / 2]) (congrFun hΦ [1, 1 / 2])
 
-/-- Distinct rationals do not suffice to tell the colourings apart: at `[1, 2]` both entries have
-colour `0`, both colourings record equal, non-adjacent vertices, and the colours agree. -/
+/-- Distinct rationals do not suffice to tell the colourings apart: at $`[1, 2]` both entries have
+colour $`0`, both colourings record equal, non-adjacent vertices, and the colours agree. -/
 theorem unravelColor_empty_eq_unravelColor_top :
     unravelColor UnravellingChecks.empty [1, 2] =
       unravelColor (⊤ : SimpleGraph ℕ).toRelationalConfiguration [1, 2] := by
@@ -90,7 +94,7 @@ theorem unravelColor_empty_eq_unravelColor_top :
 
 /-! ### The block of the root -/
 
-/-- The finite part of the block of the root has `χ_c([]) + 2` points. -/
+/-- The finite part of the block of the root has $`\chi_c([]) + 2` points. -/
 theorem ncard_setOf_isNear_root (c : RelationalConfiguration Language.graph ℕ) :
     {q | IsNear (unravelOrderRel (unravelColor c)) ([], 0) q}.ncard = unravelColor c [] + 2 :=
   ncard_setOf_isNear_unravelOrderRel (by simp)
@@ -103,15 +107,16 @@ theorem ncard_setOf_isNear_root_eq (c d : RelationalConfiguration Language.graph
     (unravelColor_eq_iff (c := c) (d := d) (x := []) (y := [])).2
       ⟨rfl, fun i hi => absurd hi (Nat.not_lt_zero i)⟩]
 
-/-! ### A code outside `graphClass` -/
+/-! ### A code outside {name}`graphClass` -/
 
 /-- The image of the constant-true code is a coded linear order. -/
 example : unravelOrderCode UnravellingChecks.full ∈ linearOrderClass :=
   unravelOrderCode_mem_linearOrderClass UnravellingChecks.full
 
-/-- **A size of finite condensation classes that no simple graph has.** For every `c ∈ graphClass`,
-no condensation class of the order for `c` has the size of the finite part of the block of `[q]`
-for the constant-true code (an infinite class has `ncard` `0`). -/
+/-- *A size of finite condensation classes that no simple graph has.* For every
+{lean}`c ∈ graphClass`, no condensation class of the order for {lean}`c` has the size of the finite
+part of the block of $`[q]` for the constant-true code (an infinite class has {name}`Set.ncard`
+$`0`). -/
 theorem ncard_setOf_isNear_ne {c : RelationalConfiguration Language.graph ℕ}
     (hc : c ∈ graphClass) (q : ℚ) (p : List ℚ × ℕ) :
     {p' | IsNear (unravelOrderRel (unravelColor c)) p p'}.ncard ≠
@@ -124,7 +129,8 @@ theorem ncard_setOf_isNear_ne {c : RelationalConfiguration Language.graph ℕ}
   · rw [Set.Infinite.ncard hp]
     omega
 
-/-- The image of the constant-true code is isomorphic to the image of no code in `graphClass`. -/
+/-- The image of the constant-true code is isomorphic to the image of no code in {name}`graphClass`.
+-/
 theorem not_isoSetoid_unravelOrderCode_full {c : RelationalConfiguration Language.graph ℕ}
     (hc : c ∈ graphClass) :
     ¬ isoSetoid Language.order ℕ (unravelOrderCode UnravellingChecks.full)

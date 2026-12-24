@@ -11,26 +11,30 @@ import TauCeti.NumberTheory.LucasSequence.Specializations
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
 import TauCeti.FieldTheory.IntermediateField.PrimeDegree
 import TauCeti.FieldTheory.IntermediateField.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflexive closure of a non-Galois quartic field
 
-For `E = ℚ(a)`, where `a = i √(3 + √2)` and `b = i √(3 - √2)`, the four CM types have
-exactly two reflex fields: `ℚ(a + b)` and `ℚ(a - b)`. Their intersection is `ℚ(√7)`.
-Consequently the reflexive closure, defined using the intersection of *all* reflex fields,
-is `E ⋅ ℚ(√7) = ℚ(a,b)`, the degree-eight normal closure of `E`.
-Its real elements form the biquadratic field `ℚ(√2,√7)`.
+For $`E = \mathbb{Q}(a)`, where $`a = i \sqrt{3 + \sqrt{2}}` and $`b = i \sqrt{3 - \sqrt{2}}`, the
+four CM types have exactly two reflex fields: $`\mathbb{Q}(a + b)` and $`\mathbb{Q}(a - b)`. Their
+intersection is $`\mathbb{Q}(\sqrt{7})`. Consequently the reflexive closure, defined using the
+intersection of _all_ reflex fields, is $`E \cdot \mathbb{Q}(\sqrt{7}) = \mathbb{Q}(a,b)`, the
+degree-eight normal closure of $`E`. Its real elements form the biquadratic field
+$`\mathbb{Q}(\sqrt{2},\sqrt{7})`.
 
-The second type `Ψ` chooses the images `a` and `-b` of the generator. Classifying all four
-types ensures that intersecting these two reflex fields really computes the intersection
-over every CM type. This explicit field computation permits splitting tests in the
-reflexive closure, rather than only in an individual reflex field.
+The second type {forward (full := TauCeti.NonGaloisQuarticCMType.Ψ)}`Ψ` chooses the images $`a` and
+$`-b` of the generator. Classifying all four types ensures that intersecting these two reflex fields
+really computes the intersection over every CM type. This explicit field computation permits
+splitting tests in the reflexive closure, rather than only in an individual reflex field.
 
 ## References
 
 * Y. Liu, Y. Tian, L. Xiao, W. Zhang, X. Zhu, *On the Beilinson–Bloch–Kato conjecture for
   Rankin–Selberg motives*, Invent. Math. 228 (2022), Definition 3.3.2 and Remark 3.3.3.
-* J. S. Milne, *Complex Multiplication*, §1, Examples 1.19 and 1.28.
+* J. S. Milne, _Complex Multiplication_, §1, Examples 1.19 and 1.28.
 -/
 
 public section
@@ -49,7 +53,8 @@ private theorem ringHom_eq_four (ψ : E →+* ℂ) :
   · exact .inr (.inr (.inl (ringHom_ext (by simpa using h))))
   · exact .inr (.inr (.inr (ringHom_ext (by simpa [RingHom.star_apply, conj_b] using h))))
 
-/-- The CM type selecting `a` and `-b`, obtained by reversing the choice at `b` in `Φ`. -/
+/-- The CM type selecting {name}`a` and $`-b`, obtained by reversing the choice at {name}`b` in
+{name}`Φ`. -/
 noncomputable def Ψ : CMType E :=
   Φ.equivSet.symm {⟨E.val, by simp⟩}
 
@@ -66,7 +71,7 @@ private theorem val_ne_star_ιb : (E.val : E →+* ℂ) ≠ star (ιb : E →+* 
   have hm : star (ιb : E →+* ℂ) ∈ Φ := h ▸ (by simp)
   simp at hm
 
-/-- The second CM type consists of the inclusion and the conjugate of `ιb`. -/
+/-- The second CM type consists of the inclusion and the conjugate of {name}`ιb`. -/
 theorem coe_Ψ : (Ψ : Set (E →+* ℂ)) = {(E.val : E →+* ℂ), star (ιb : E →+* ℂ)} := by
   ext ψ
   rcases ringHom_eq_four ψ with rfl | rfl | rfl | rfl <;>
@@ -74,7 +79,7 @@ theorem coe_Ψ : (Ψ : Set (E →+* ℂ)) = {(E.val : E →+* ℂ), star (ιb : 
       val_ne_star_ιb, val_ne_star_ιb.symm, Φ.ringHom_star_ne_self,
       (Φ.ringHom_star_ne_self (ιb : E →+* ℂ)).symm]
 
-/-- The second CM type consists of the embeddings sending the generator to `a` or to `-b`. -/
+/-- The second CM type consists of the embeddings sending the generator to {name}`a` or to $`-b`. -/
 @[simp]
 theorem mem_Ψ_iff {ψ : E →+* ℂ} : ψ ∈ Ψ ↔ ψ gen = a ∨ ψ gen = -b := by
   rw [← SetLike.mem_coe, coe_Ψ, Set.mem_insert_iff, Set.mem_singleton_iff]
@@ -99,13 +104,13 @@ theorem cmType_eq_Φ_or_star_Φ_or_Ψ_or_star_Ψ (Ω : CMType E) :
       (by simpa [hb] using not_mem_Ψ_ιb))))
   · exact .inr (.inl (ext_choices (by simp [hv]) (by simp [hb])))
 
-/-- The type trace for `Ψ` sums the inclusion and the conjugate of `ιb`. -/
+/-- The type trace for {name}`Ψ` sums the inclusion and the conjugate of {name}`ιb`. -/
 @[simp]
 theorem typeTrace_Ψ (x : E) : Ψ.typeTrace x = x + conj (ιb x) := by
   rw [CMType.typeTrace_apply, coe_Ψ, finsum_mem_pair val_ne_star_ιb]
   simp [RingHom.star_apply]
 
-/-- The generator has type trace `a - b` for the second CM type. -/
+/-- The generator has type trace $`a - b` for the second CM type. -/
 theorem typeTrace_Ψ_gen : Ψ.typeTrace gen = a - b := by
   simp [conj_b, sub_eq_add_neg]
 
@@ -118,7 +123,7 @@ private theorem sqrt_seven_mem_adjoin_sub :
   rw [he]
   exact div_mem (add_mem (pow_mem (mem_adjoin_simple_self ℚ _) 2) (by simp)) (by simp)
 
-/-- The reflex field of the second type is `ℚ(a - b)`. -/
+/-- The reflex field of the second type is $`\mathbb{Q}(a - b)`. -/
 theorem reflexField_Ψ : Ψ.reflexField = ℚ⟮a - b⟯ := by
   refine le_antisymm ?_ (adjoin_simple_le_iff.mpr ?_)
   · let B := adjoin.powerBasis isIntegral_a
@@ -154,7 +159,8 @@ theorem reflexField_Φ_ne_reflexField_Ψ : Φ.reflexField ≠ Ψ.reflexField := 
   exact Estar_ne_E (eq_of_le_of_finrank_eq (adjoin_simple_le_iff.mpr ha)
     (finrank_E.trans finrank_Estar.symm)).symm
 
-/-- The intersection of the two distinct reflex fields is the real quadratic field `ℚ(√7)`. -/
+/-- The intersection of the two distinct reflex fields is the real quadratic field
+$`\mathbb{Q}(\sqrt{7})`. -/
 theorem inf_reflexField_Φ_reflexField_Ψ :
     Φ.reflexField ⊓ Ψ.reflexField = ℚ⟮((Real.sqrt 7 : ℝ) : ℂ)⟯ := by
   have hle : ℚ⟮((Real.sqrt 7 : ℝ) : ℂ)⟯ ≤ Φ.reflexField ⊓ Ψ.reflexField := by
@@ -169,7 +175,7 @@ theorem inf_reflexField_Φ_reflexField_Ψ :
   exact reflexField_Φ_ne_reflexField_Ψ (eq_of_le_of_finrank_eq (h ▸ inf_le_right)
     (finrank_reflexField_Φ.trans finrank_reflexField_Ψ.symm))
 
-/-- Intersecting the reflex fields of all four CM types gives `ℚ(√7)`. -/
+/-- Intersecting the reflex fields of all four CM types gives $`\mathbb{Q}(\sqrt{7})`. -/
 theorem reflexIntersection_E :
     NumberField.reflexIntersection E = ℚ⟮((Real.sqrt 7 : ℝ) : ℂ)⟯ := by
   rw [← inf_reflexField_Φ_reflexField_Ψ]
@@ -199,7 +205,7 @@ theorem reflexiveClosure_E_eq_normalClosure :
   exact div_mem (neg_mem ((le_sup_right : ℚ⟮((Real.sqrt 7 : ℝ) : ℂ)⟯ ≤ _)
     (mem_adjoin_simple_self ℚ _))) ((le_sup_left : E ≤ _) (mem_adjoin_simple_self ℚ a))
 
-/-- The real biquadratic field `ℚ(√2,√7)` has degree four. -/
+/-- The real biquadratic field $`\mathbb{Q}(\sqrt{2},\sqrt{7})` has degree four. -/
 theorem finrank_adjoin_sqrt_two_sup_adjoin_sqrt_seven :
     finrank ℚ ↥(ℚ⟮((Real.sqrt 2 : ℝ) : ℂ)⟯ ⊔ ℚ⟮((Real.sqrt 7 : ℝ) : ℂ)⟯) = 4 := by
   have : FiniteDimensional ℚ ℚ⟮((Real.sqrt 2 : ℝ) : ℂ)⟯ :=
@@ -210,7 +216,7 @@ theorem finrank_adjoin_sqrt_two_sup_adjoin_sqrt_seven :
   rw [IntermediateField.finrank_sup_adjoin_simple_eq_mul_two _ hs
     sqrt_seven_notMem_adjoin_sqrt_two, finrank_adjoin_sqrt_two]
 
-/-- The real elements of the reflexive closure form `ℚ(√2,√7)`. -/
+/-- The real elements of the reflexive closure form $`\mathbb{Q}(\sqrt{2},\sqrt{7})`. -/
 theorem mem_reflexiveClosure_and_im_eq_zero_iff {x : ℂ} :
     x ∈ NumberField.reflexiveClosure E (E.val : E →+* ℂ) ∧ x.im = 0 ↔
       x ∈ ℚ⟮((Real.sqrt 2 : ℝ) : ℂ)⟯ ⊔ ℚ⟮((Real.sqrt 7 : ℝ) : ℂ)⟯ := by

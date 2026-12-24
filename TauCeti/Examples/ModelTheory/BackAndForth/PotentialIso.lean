@@ -8,14 +8,17 @@ module
 import TauCeti.ModelTheory.BackAndForth.Presentation
 import Mathlib.ModelTheory.Order
 
+set_option doc.verso true
+
 /-!
 # Regression examples for potential isomorphism
 
-These downstream examples use the public API to check that potential isomorphism composes, and
-that potential isomorphism does not require every finitely generated partial equivalence to extend,
-as Mathlib's global extension property `Language.IsExtensionPair` does: `(ℕ, ≤)` is isomorphic to
-itself, yet the one-point partial isomorphism `1 ↦ 0` extends to no partial isomorphism defined at
-`0`.
+These downstream examples use the public API to check that potential isomorphism composes, and that
+potential isomorphism does not require every finitely generated partial equivalence to extend, as
+Mathlib's global extension property
+{name (full := FirstOrder.Language.IsExtensionPair)}`Language.IsExtensionPair` does:
+$`(\mathbb{N}, \le)` is isomorphic to itself, yet the one-point partial isomorphism $`1 \mapsto 0`
+extends to no partial isomorphism defined at $`0`.
 -/
 
 namespace TauCeti

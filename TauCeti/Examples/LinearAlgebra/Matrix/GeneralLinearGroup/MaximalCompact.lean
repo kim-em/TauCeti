@@ -8,29 +8,34 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MaximalCompact
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact subgroups meet the positive upper-triangular group trivially: checks
 
-Checks for `Matrix.GeneralLinearGroup.inf_posUpperTriangularGroup_eq_bot_of_isCompact`.
+Checks for {name}`Matrix.GeneralLinearGroup.inf_posUpperTriangularGroup_eq_bot_of_isCompact`.
 
-* `n = 0`: the general linear group is trivial, so both subgroups are `⊥`.
-* `n = 1`: `A N` is the group `ℝ_{>0}` of positive real scalars in `ℂˣ`, and the circle group
-  `U(1)` meets it trivially.
-* `n = 2`, `K = U(2)`: the unitary group meets `A N` trivially.
-* Positivity is load-bearing: `diag(1, -1)` is unitary and upper triangular with real diagonal,
-  but it is not the identity, so a compact subgroup can meet the group of all invertible upper
-  triangular matrices nontrivially.
+* $`n = 0`: the general linear group is trivial, so both subgroups are $`\bot`.
+* $`n = 1`: $`A N` is the group $`\mathbb{R}_{>0}` of positive real scalars in $`\mathbb{C}^x`, and
+  the circle group $`U(1)` meets it trivially.
+* $`n = 2`, $`K = U(2)`: the unitary group meets $`A N` trivially.
+* Positivity is load-bearing: $`\operatorname{diag}(1, -1)` is unitary and upper triangular with
+  real diagonal, but it is not the identity, so a compact subgroup can meet the group of all
+  invertible upper triangular matrices nontrivially.
 
 ## Main declarations
 
-* `TauCeti.CompactPosUpperTriangular.diagOneNegOne`: the invertible matrix `diag(1, -1)`.
-* `TauCeti.CompactPosUpperTriangular.diagOneNegOne_mem_inf`: it is unitary and upper triangular.
-* `TauCeti.CompactPosUpperTriangular.diagOneNegOne_ne_one`: it is not the identity.
+* {forward}`TauCeti.CompactPosUpperTriangular.diagOneNegOne`: the invertible matrix
+  $`\operatorname{diag}(1, -1)`.
+* {forward}`TauCeti.CompactPosUpperTriangular.diagOneNegOne_mem_inf`: it is unitary and upper
+  triangular.
+* {forward}`TauCeti.CompactPosUpperTriangular.diagOneNegOne_ne_one`: it is not the identity.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996),
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996),
   Chapter VI, §4, Theorem 6.46 (the compact/triangular intersection in the Iwasawa decomposition).
 -/
 
@@ -58,10 +63,10 @@ example : unitarySubgroup (GL (Fin 1) ℂ) ⊓ posUpperTriangularGroup (Fin 1) �
 example : unitarySubgroup (GL (Fin 2) ℂ) ⊓ posUpperTriangularGroup (Fin 2) ℂ = ⊥ :=
   inf_posUpperTriangularGroup_eq_bot_of_isCompact isCompact_unitarySubgroup
 
-/-- The invertible diagonal matrix `diag(1, -1)`. -/
+/-- The invertible diagonal matrix $`\operatorname{diag}(1, -1)`. -/
 def diagOneNegOne : GL (Fin 2) ℂ := GeneralLinearGroup.diagonal ![1, -1]
 
-/-- The matrix `diag(1, -1)` is unitary and upper triangular. -/
+/-- The matrix $`\operatorname{diag}(1, -1)` is unitary and upper triangular. -/
 theorem diagOneNegOne_mem_inf :
     diagOneNegOne ∈ unitarySubgroup (GL (Fin 2) ℂ) ⊓ upperTriangularGroup (Fin 2) ℂ := by
   refine ⟨mem_unitarySubgroup_GL_iff_mem_unitaryGroup.mpr ?_, ?_⟩
@@ -71,7 +76,8 @@ theorem diagOneNegOne_mem_inf :
   · rw [diagOneNegOne, ← UpperTriangularGroup.coe_diagonalHom]
     exact (UpperTriangularGroup.diagonalHom _).property
 
-/-- The matrix `diag(1, -1)` is not the identity, so positivity of the diagonal is needed. -/
+/-- The matrix $`\operatorname{diag}(1, -1)` is not the identity, so positivity of the diagonal is
+needed. -/
 theorem diagOneNegOne_ne_one : diagOneNegOne ≠ 1 := by
   intro h
   have h11 := congrArg (fun g : GL (Fin 2) ℂ ↦ (g : Matrix (Fin 2) (Fin 2) ℂ) 1 1) h

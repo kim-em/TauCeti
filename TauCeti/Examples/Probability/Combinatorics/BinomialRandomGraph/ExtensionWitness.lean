@@ -7,18 +7,23 @@ module
 
 import TauCeti.Probability.Combinatorics.BinomialRandomGraph.ExtensionWitness
 
+set_option doc.verso true
+
 /-!
 # Regression examples: extension witnesses and their laws in binomial random graphs
 
-* In `K₁` the vertex `0` witnesses the empty request and no vertex witnesses `({0}, ∅)`; in `K₂`
-  the vertex `1` witnesses `({0}, ∅)` and no vertex witnesses `(∅, {0})`.
-* The witness probability is `1/4` at `p = 1/2` with one positive and one negative vertex, `1`
-  for the empty request, and `0` at `p = 0` with a positive vertex.
-* With no candidates the witness count is `0`; for the empty request it is the number of
-  candidates; in `K₂` the request `({0}, ∅)` has one witness among the candidates `{1}`.
-* At `p = 1/2`, with one positive and one negative vertex and two candidates, the numbers
-  `0, 1, 2, 3` of witnesses have probabilities `9/16, 6/16, 1/16, 0`, and the expected number of
-  witnesses is `1/2`.
+* In $`K_1` the vertex $`0` witnesses the empty request and no vertex witnesses
+  {lean}`(({0}, ∅) : Finset ℕ × Finset ℕ)`; in $`K_2` the vertex $`1` witnesses
+  {lean}`(({0}, ∅) : Finset ℕ × Finset ℕ)` and no vertex witnesses
+  {lean}`((∅, {0}) : Finset ℕ × Finset ℕ)`.
+* The witness probability is $`1/4` at $`p = 1/2` with one positive and one negative vertex, $`1`
+  for the empty request, and $`0` at $`p = 0` with a positive vertex.
+* With no candidates the witness count is $`0`; for the empty request it is the number of
+  candidates; in $`K_2` the request {lean}`(({0}, ∅) : Finset ℕ × Finset ℕ)` has one witness among
+  the candidates {lean}`({1} : Finset ℕ)`.
+* At $`p = 1/2`, with one positive and one negative vertex and two candidates, the numbers
+  $`0, 1, 2, 3` of witnesses have probabilities $`9/16, 6/16, 1/16, 0`, and the expected number of
+  witnesses is $`1/2`.
 -/
 
 open MeasureTheory ProbabilityTheory unitInterval SimpleGraph

@@ -8,13 +8,16 @@ module
 import TauCeti.NumberTheory.NumberField.ArakelovDivisor.Basic
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
-/-!
-# Tests of Arakelov divisors over `ℚ`
+set_option doc.verso true
 
-The principal divisor `(2) = [2] - log 2 · [∞]` of `ℚ` has archimedean coefficient `-log 2` and
-finite part of norm `2`, so its degree `log 2 - log 2` vanishes. Since `ℤ` has trivial class group
-and `ℚ` has a single infinite place, the degree identifies the compactified Picard group of `ℚ`
-with `ℝ`; this is Gillet–Soulé's `deg : \widehat{CH}¹(Spec ℤ) ≃ ℝ`.
+/-!
+# Tests of Arakelov divisors over $`\mathbb{Q}`
+
+The principal divisor $`(2) = [2] - \log 2 \cdot [\infty]` of $`\mathbb{Q}` has archimedean
+coefficient $`-\log 2` and finite part of norm $`2`, so its degree $`\log 2 - \log 2` vanishes.
+Since $`\mathbb{Z}` has trivial class group and $`\mathbb{Q}` has a single infinite place, the
+degree identifies the compactified Picard group of $`\mathbb{Q}` with $`\mathbb{R}`; this is
+Gillet–Soulé's $`\deg : \widehat{CH}^1(\operatorname{Spec} \mathbb{Z}) \simeq \mathbb{R}`.
 -/
 
 open NumberField TauCeti

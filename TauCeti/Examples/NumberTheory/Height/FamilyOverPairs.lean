@@ -8,6 +8,8 @@ module
 import TauCeti.NumberTheory.Height.FamilyOverPairs.ProductFormula
 import TauCeti.NumberTheory.Height.NumberField
 
+set_option doc.verso true
+
 /-!
 # Constant families at two and one half
 

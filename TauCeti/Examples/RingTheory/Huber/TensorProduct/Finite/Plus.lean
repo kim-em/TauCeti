@@ -7,17 +7,22 @@ module
 
 public import TauCeti.RingTheory.Huber.TensorProduct.Finite.Plus
 
+set_option doc.verso true
+
 /-!
 # The plus-ring hypothesis of finite étale base change
 
-Finite étale base change of Huber pairs (`Pair.completedTensor.isFiniteEtale_inl`) needs the plus
-ring of the finite étale factor to be the integral closure of the image of the base plus ring.
-Take `A = B = C = K` a complete Hausdorff Tate ring (for instance a complete Tate field) with two
-rings of integral elements `K⁺₁ ⊊ K⁺₂` (for instance `K⁺₁ ⊊ K°`), the base and new base
-`(K, K⁺₁)` and the finite factor `(K, K⁺₂)`. Every other hypothesis holds: the identity ring map is
-finite and étale. The completed tensor product is `K` with plus ring `K⁺₂`, and the coprojection
-from `(K, K⁺₁)` is the identity ring map, which is finite as a ring map but not as a morphism of
-Huber pairs. For the bare identity this is `Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id`.
+Finite étale base change of Huber pairs
+({name (scope := "TauCeti.RingTheory.Huber.TensorProduct.Finite.Etale")}`TauCeti.Huber.Pair.completedTensor.isFiniteEtale_inl`)
+needs the plus ring of the finite étale factor to be the integral closure of the image of the base
+plus ring. Take $`A = B = C = K` a complete Hausdorff Tate ring (for instance a complete Tate field)
+with two rings of integral elements $`K^+_1 \subsetneq K^+_2` (for instance
+$`K^+_1 \subsetneq K^\circ`), the base and new base $`(K, K^+_1)` and the finite factor
+$`(K, K^+_2)`. Every other hypothesis holds: the identity ring map is finite and étale. The
+completed tensor product is $`K` with plus ring $`K^+_2`, and the coprojection from $`(K, K^+_1)` is
+the identity ring map, which is finite as a ring map but not as a morphism of Huber pairs. For the
+bare identity this is
+{name (full := TauCeti.Huber.Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id)}`Pair.Hom.IsFinite.plus_eq_of_toRingHom_eq_id`.
 -/
 
 public section
@@ -29,7 +34,8 @@ namespace TauCeti.Examples.FinitePairIdentityPlus
 variable {K : Type*} [CommRing K] [UniformSpace K] [IsUniformAddGroup K] [IsTopologicalRing K]
   [IsTateRing K] [CompleteSpace K] [T2Space K] (S T : Pair K)
 
-/-- The identity of `K` as a morphism of Huber pairs `(K, K⁺₁) → (K, K⁺₂)` for `K⁺₁ ≤ K⁺₂`. -/
+/-- The identity of {lean}`K` as a morphism of Huber pairs $`(K, K^+_1) \to (K, K^+_2)` for
+$`K^+_1 \le K^+_2`. -/
 def idHom (h : S.plus ≤ T.plus) : Pair.Hom S T where
   toRingHom := RingHom.id K
   continuous_toRingHom := continuous_id

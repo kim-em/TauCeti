@@ -11,37 +11,43 @@ import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # The weighted compact SU(2) metric example
 
 This example uses the native Lie algebra of the special unitary subgroup of GL₂. Its Pauli
 coordinates have the actual native group adjoint, as proved in
-`TauCeti.SU2.adjointRepresentation_pauliLieAlgebraEquiv`. Averaging a diagonal form gives the
+{name}`TauCeti.SU2.adjointRepresentation_pauliLieAlgebraEquiv`. Averaging a diagonal form gives the
 mean of its weights times the standard form.
 
-The weighted example's basis is z, x, y, so its weights (1, 2, 3) become (2, 3, 1) in native
-Pauli order.
-The weighted form pairs ⁅e₁, e₂⁆ with e₃ to minus six and e₂ with ⁅e₁, e₃⁆ to four. Twice the
-standard form gives minus four and four; `su2_integral_pauliForm` identifies it with the Haar
-average. The Killing form takes minus eight on the first basis vector.
+The weighted example's basis is z, x, y, so its weights (1, 2, 3) become (2, 3, 1) in native Pauli
+order. The weighted form pairs ⁅e₁, e₂⁆ with e₃ to minus six and e₂ with ⁅e₁, e₃⁆ to four. Twice the
+standard form gives minus four and four;
+{forward (full := TauCeti.Examples.LieGroups.su2_integral_pauliForm)}`su2_integral_pauliForm`
+identifies it with the Haar average. The Killing form takes minus eight on the first basis vector.
 
 ## Main definitions
 
-* `TauCeti.Examples.LieGroups.su2PauliForm`: the starting diagonal form on the native Lie algebra.
+* {forward}`TauCeti.Examples.LieGroups.su2PauliForm`: the starting diagonal form on the native Lie
+  algebra.
 
 ## Main results
 
-* `TauCeti.Examples.LieGroups.su2PauliForm_apply`: evaluation in native Pauli coordinates.
-* `TauCeti.Examples.LieGroups.su2PauliForm_isSymm` and `su2PauliForm_posDef`: symmetry and
-  positivity for strictly positive weights.
-* `TauCeti.Examples.LieGroups.su2_integral_weightedPauliBasis`: the specified Gram matrix.
-* `TauCeti.Examples.LieGroups.su2_integral_pauliForm`: the native inverse-adjoint Haar integral.
-* `TauCeti.Examples.LieGroups.su2_weightedPauliForm_skew_values`: the explicit adjoint
+* {forward}`TauCeti.Examples.LieGroups.su2PauliForm_apply`: evaluation in native Pauli coordinates.
+* {forward}`TauCeti.Examples.LieGroups.su2PauliForm_isSymm` and
+  {forward (full := TauCeti.Examples.LieGroups.su2PauliForm_posDef)}`su2PauliForm_posDef`: symmetry
+  and positivity for strictly positive weights.
+* {forward}`TauCeti.Examples.LieGroups.su2_integral_weightedPauliBasis`: the specified Gram matrix.
+* {forward}`TauCeti.Examples.LieGroups.su2_integral_pauliForm`: the native inverse-adjoint Haar
+  integral.
+* {forward}`TauCeti.Examples.LieGroups.su2_weightedPauliForm_skew_values`: the explicit adjoint
   pairings and Killing-form value.
 
 ## References
 
-* J. Hilgert and K.-H. Neeb, *Structure and Geometry of Lie Groups*, Springer Monographs in
+* J. Hilgert and K.-H. Neeb, _Structure and Geometry of Lie Groups_, Springer Monographs in
   Mathematics (2012), Lemma 10.4.14, for Haar averaging.
 -/
 

@@ -9,22 +9,29 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Instances.Int
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 
+set_option doc.verso true
+
 /-!
 # Worked examples: point measures and counts
 
-These examples test the carriers of `TauCeti.MeasureTheory.Measure.PointMeasure` and
-`TauCeti.MeasureTheory.Measure.LocallyFiniteMeasure` on small cases:
+These examples test the carriers of
+{name (scope := "TauCeti.MeasureTheory.Measure.PointMeasure.Basic")}`TauCeti.MeasureTheory.Measure.PointMeasure`
+and
+{name (scope := "TauCeti.MeasureTheory.Measure.LocallyFiniteMeasure.Basic")}`TauCeti.MeasureTheory.Measure.LocallyFiniteMeasure`
+on small cases:
 
-* `δ_a + δ_a` is a point measure with count `2` on `{a}`, and it is not simple;
-* Lebesgue measure on `ℝ` is locally finite but not integer-valued, since `[0, 1/2]` has mass
-  `1/2`;
-* counting measure on `ℚ ⊂ ℝ` is integer-valued but not finite on compact sets, since `[0, 1]`
-  contains infinitely many rationals;
-* the integer lattice `∑_{k ∈ ℤ} δ_k` is a point measure on `ℝ` with count `⊤` on `ℝ` and count
-  `2` on `[0, 2)`;
-* the diagonal lattice `∑_{k ∈ ℤ} δ_{(k, k)}` is a marked point measure on `ℝ × ℝ` with mass `2`
-  on `[0, 1] × ℝ`, while the vertical lattice `∑_{k ∈ ℤ} δ_{(0, k)}` is finite on compact subsets
-  of `ℝ × ℝ` but has infinite mass on `{0} × ℝ`, so it is not a marked measure.
+* $`\delta_a + \delta_a` is a point measure with count $`2` on $`\{a\}`, and it is not simple;
+* Lebesgue measure on $`\mathbb{R}` is locally finite but not integer-valued, since $`[0, 1/2]` has
+  mass $`1/2`;
+* counting measure on $`\mathbb{Q} \subset \mathbb{R}` is integer-valued but not finite on compact
+  sets, since $`[0, 1]` contains infinitely many rationals;
+* the integer lattice $`\sum_{k \in \mathbb{Z}} \delta_k` is a point measure on $`\mathbb{R}` with
+  count $`\top` on $`\mathbb{R}` and count $`2` on $`[0, 2)`;
+* the diagonal lattice $`\sum_{k \in \mathbb{Z}} \delta_{(k, k)}` is a marked point measure on
+  $`\mathbb{R} \times \mathbb{R}` with mass $`2` on $`[0, 1] \times \mathbb{R}`, while the vertical
+  lattice $`\sum_{k \in \mathbb{Z}} \delta_{(0, k)}` is finite on compact subsets of
+  $`\mathbb{R} \times \mathbb{R}` but has infinite mass on $`\{0\} \times \mathbb{R}`, so it is not
+  a marked measure.
 -/
 
 public section
@@ -34,7 +41,7 @@ open scoped ENNReal
 
 namespace TauCeti.Examples.PointMeasure
 
-/-! ### A double point -/
+/-! ## A double point -/
 
 variable {S : Type*} [TopologicalSpace S] [MeasurableSpace S] [MeasurableSingletonClass S]
 
@@ -86,8 +93,8 @@ example : ¬ IsFiniteMeasureOnCompacts ((Measure.count : Measure ℚ).map ((↑)
 
 /-! ### The integer lattice -/
 
-/-- The integer lattice `∑_{k ∈ ℤ} δ_k` is finite on compact subsets of `ℝ`: a compact set
-contains finitely many integers. -/
+/-- The integer lattice $`\sum_{k \in \mathbb{Z}} \delta_k` is finite on compact subsets of
+$`\mathbb{R}`: a compact set contains finitely many integers. -/
 theorem isFiniteMeasureOnCompacts_map_intCast :
     IsFiniteMeasureOnCompacts ((Measure.count : Measure ℤ).map ((↑) : ℤ → ℝ)) :=
   ⟨fun _ hK ↦ by
@@ -95,7 +102,7 @@ theorem isFiniteMeasureOnCompacts_map_intCast :
       Measure.count_apply_lt_top]
     exact (Int.isClosedEmbedding_coe_real.isCompact_preimage hK).finite_of_discrete⟩
 
-/-- The integer lattice `∑_{k ∈ ℤ} δ_k` as a point measure on `ℝ`. -/
+/-- The integer lattice $`\sum_{k \in \mathbb{Z}} \delta_k` as a point measure on $`\mathbb{R}`. -/
 noncomputable def intLattice : PointMeasure ℝ :=
   haveI := isFiniteMeasureOnCompacts_map_intCast
   PointMeasure.mk ((Measure.count : Measure ℤ).map ((↑) : ℤ → ℝ)) Measure.isIntegerValued_count.map
@@ -122,7 +129,8 @@ example : intLattice.count (Ico 0 2) = 2 := by
 
 /-! ### Marked lattices -/
 
-/-- The diagonal lattice `∑_{k ∈ ℤ} δ_{(k, k)}` on `ℝ × ℝ`. -/
+/-- The diagonal lattice $`\sum_{k \in \mathbb{Z}} \delta_{(k, k)}` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 noncomputable abbrev diagonalLattice : Measure (ℝ × ℝ) :=
   (Measure.count : Measure ℤ).map fun k : ℤ ↦ ((k : ℝ), (k : ℝ))
 
@@ -145,7 +153,8 @@ example : ((MarkedPointMeasure.mk diagonalLattice Measure.isIntegerValued_count.
     Measure.count_apply_finset]
   simp
 
-/-- The vertical lattice `∑_{k ∈ ℤ} δ_{(0, k)}` on `ℝ × ℝ`. -/
+/-- The vertical lattice $`\sum_{k \in \mathbb{Z}} \delta_{(0, k)}` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 noncomputable abbrev verticalLattice : Measure (ℝ × ℝ) :=
   (Measure.count : Measure ℤ).map fun k : ℤ ↦ ((0 : ℝ), (k : ℝ))
 

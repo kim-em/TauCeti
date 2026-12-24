@@ -7,28 +7,34 @@ module
 
 public import TauCeti.ModelTheory.SequentCalculus.Soundness
 
+set_option doc.verso true
+
 /-!
-# Examples: derivations of the sequent calculus `LK` and their soundness
+# Examples: derivations of the sequent calculus $`\mathrm{LK}` and their soundness
 
-These examples exercise the derivations of `LK` with equality, their height and cut rank, and
-soundness, from a downstream module through public statements only.
+These examples exercise the derivations of $`\mathrm{LK}` with equality, their height and cut rank,
+and soundness, from a downstream module through public statements only.
 
-* For atomic `p` and `q`, the sequent `p → q ⇒ p → q` is not an initial sequent, since initial
-  sequents share an atomic formula; it has a derivation without cuts of height `2`, by right and
-  then left implication.
-* `⇒ t = t` has a derivation of height `1` (`ref`, then an initial sequent), and the symmetry of
-  equality `s = t ⇒ t = s` one of height `2`: `ref` adds `s = s`, and `repl` with
-  `φ = (#0 = s)` rewrites `s = s` to `t = s`.
-* A derivation whose only cut is on `p → q` has cut rank `2`, and one whose only cut is on an atom
-  has cut rank `1`.
-* The eigenvariable condition matters: `P(x₀) ⇒ ∀y P(y), P(x₀)` is an initial sequent, but `x₀`
-  occurs free in its antecedent, so the right universal rule at `y = x₀` does not apply to it;
-  and indeed `P(x₀) ⇒ ∀y P(y)` is not valid (carrier `{0, 1}`, `P = {0}`, every variable sent to
-  `0`), so by soundness it has no derivation.
-* `⇒ x₀ = x₁` is not valid, so it has no derivation.
-* `⇒ ∃x (x = x)`, that is `⇒ ¬∀x ¬(x = x)`, has a derivation of height `4`: right implication,
-  left universal at `x₀`, left implication, and `ref` before the initial sequent
-  `x₀ = x₀ ⇒ x₀ = x₀`.
+* For atomic $`p` and $`q`, the sequent $`p \to q \Rightarrow p \to q` is not an initial sequent,
+  since initial sequents share an atomic formula; it has a derivation without cuts of height $`2`,
+  by right and then left implication.
+* $`\Rightarrow t = t` has a derivation of height $`1`
+  ({name}`TauCeti.SequentCalculus.LKDerivation.ref`, then an initial sequent), and the symmetry of
+  equality $`s = t \Rightarrow t = s` one of height $`2`:
+  {name}`TauCeti.SequentCalculus.LKDerivation.ref` adds $`s = s`, and
+  {name}`TauCeti.SequentCalculus.LKDerivation.repl` with $`\varphi = (\#0 = s)` rewrites $`s = s` to
+  $`t = s`.
+* A derivation whose only cut is on $`p \to q` has cut rank $`2`, and one whose only cut is on an
+  atom has cut rank $`1`.
+* The eigenvariable condition matters: $`P(x_0) \Rightarrow \forall y\, P(y), P(x_0)` is an initial
+  sequent, but $`x_0` occurs free in its antecedent, so the right universal rule at $`y = x_0` does
+  not apply to it; and indeed $`P(x_0) \Rightarrow \forall y\, P(y)` is not valid (carrier
+  $`\{0, 1\}`, $`P = \{0\}`, every variable sent to $`0`), so by soundness it has no derivation.
+* $`\Rightarrow x_0 = x_1` is not valid, so it has no derivation.
+* $`\Rightarrow \exists x\, (x = x)`, that is $`\Rightarrow \neg\forall x\, \neg(x = x)`, has a
+  derivation of height $`4`: right implication, left universal at $`x_0`, left implication, and
+  {name}`TauCeti.SequentCalculus.LKDerivation.ref` before the initial sequent
+  $`x_0 = x_0 \Rightarrow x_0 = x_0`.
 -/
 
 public section
@@ -39,7 +45,7 @@ open FirstOrder FirstOrder.Language BoundedFormula TauCeti.SequentCalculus LKDer
 
 variable {L : Language.{u, v}}
 
-/-! ### Implication -/
+/-! ## Implication -/
 
 -- `p → q ⇒ p → q` has a derivation without cuts of height `2`.
 example {p q : L.Formula ℕ} (hp : p.IsAtomic) (hq : q.IsAtomic) :
@@ -94,8 +100,8 @@ section Eigenvariable
 
 variable (P : L.Relations 1)
 
-/-- The structure on `{0, 1}`, written `ULift Bool` with `0` as `false`, in which every relation
-holds exactly of the tuples of zeros and every function is constantly zero. -/
+/-- The structure on $`\{0, 1\}`, written {lean}`ULift Bool` with $`0` as {name}`false`, in which
+every relation holds exactly of the tuples of zeros and every function is constantly zero. -/
 local instance allFalseStructure : L.Structure (ULift.{max u v} Bool) where
   funMap _ _ := ⟨false⟩
   RelMap _ xs := ∀ i, xs i = ⟨false⟩
@@ -139,7 +145,7 @@ example : IsEmpty (LKDerivation (∅ : Finset (L.Formula ℕ)) {(Term.var 0).equ
 
 end Eigenvariable
 
-/-! ### `∃x (x = x)` -/
+/-! ### $`\exists x\, (x = x)` -/
 
 open Classical in
 -- `⇒ ∃x (x = x)` has a derivation without cuts of height `4`.

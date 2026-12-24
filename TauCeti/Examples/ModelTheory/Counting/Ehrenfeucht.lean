@@ -13,51 +13,59 @@ public import TauCeti.ModelTheory.Scott.NatPredicate
 public import TauCeti.Order.CountableDenseLinearOrder
 import Mathlib.Data.Rat.Encodable
 import Mathlib.Order.Filter.AtTopBot.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ehrenfeucht's example: a sentence with exactly three countable models
 
-In the language `TauCeti.EhrenfeuchtCounting.ehrenfeuchtLanguage` of a binary relation `≤` and
-unary predicates `P n` for `n : ℕ`, the sentence `TauCeti.EhrenfeuchtCounting.ehrenfeuchtSentence`
-says that `≤` is a dense linear order without endpoints, that each `P n` holds of exactly one
-element `c n`, and that `c n < c (n + 1)`. This is Ehrenfeucht's example of a complete first-order
-theory with exactly three countable models, with its constants replaced by unary predicates so that
-the language is relational.
+In the language {forward}`TauCeti.EhrenfeuchtCounting.ehrenfeuchtLanguage` of a binary relation
+$`\le` and unary predicates $`P(n)` for $`n : \mathbb{N}`, the sentence
+{forward}`TauCeti.EhrenfeuchtCounting.ehrenfeuchtSentence` says that $`\le` is a dense linear order
+without endpoints, that each $`P(n)` holds of exactly one element $`c(n)`, and that
+$`c(n) < c(n + 1)`. This is Ehrenfeucht's example of a complete first-order theory with exactly
+three countable models, with its constants replaced by unary predicates so that the language is
+relational.
 
 A countable model is a countable dense linear order without endpoints together with the strictly
-increasing sequence `c`. Two such models are isomorphic exactly when there is an order isomorphism
+increasing sequence $`c`. Two such models are isomorphic exactly when there is an order isomorphism
 carrying one sequence to the other, and by the classification of countable dense orders with an
-increasing sequence (`Order.exists_orderIso_comp_eq_iff_of_strictMono`) this happens exactly when
-the two sequences are both bounded above or both unbounded, and both have a supremum or both do
-not. All three combinations allowed by `IsLUB.bddAbove` occur: in `ℚ`, the sequence `n` is
-unbounded and the sequence `-1 / (n + 1)` has supremum `0`, and in `ℚ ⊕ₗ ℚ` the sequence of the
-`n` in the left copy is bounded by the right copy without a supremum. These three realized
-combinations, together with the classification, give exactly three countable models
-(`TauCeti.EhrenfeuchtCounting.countableModelCount_ehrenfeuchtSentence`). In particular every
-isolating rank is bounded below `ω₁` on its models on `ℕ`.
+increasing sequence ({name}`Order.exists_orderIso_comp_eq_iff_of_strictMono`) this happens exactly
+when the two sequences are both bounded above or both unbounded, and both have a supremum or both do
+not. All three combinations allowed by {name}`IsLUB.bddAbove` occur: in $`\mathbb{Q}`, the sequence
+$`n` is unbounded and the sequence $`-1 / (n + 1)` has supremum $`0`, and in {lean}`ℚ ⊕ₗ ℚ` the
+sequence of the $`n` in the left copy is bounded by the right copy without a supremum. These three
+realized combinations, together with the classification, give exactly three countable models
+({forward}`TauCeti.EhrenfeuchtCounting.countableModelCount_ehrenfeuchtSentence`). In particular
+every isolating rank is bounded below $`\omega_1` on its models on $`\mathbb{N}`.
 
 ## Main results
 
-All in the namespace `TauCeti.EhrenfeuchtCounting`:
+All in the namespace TauCeti.EhrenfeuchtCounting:
 
-* `realize_ehrenfeuchtSentence_iff`: in a linear order interpreting `≤`, with `P n` holding exactly
-  at `c n`, the sentence holds exactly when the order is dense without endpoints and `c` is
-  strictly increasing.
-* `nonempty_equiv_iff`: two such models are isomorphic exactly when an order isomorphism carries
-  one sequence to the other.
-* `nonempty_equiv_iff_of_countable`: two countable models are isomorphic exactly when their
-  sequences are both bounded above or both unbounded, and both have a supremum or both do not.
-* `countableModelCount_ehrenfeuchtSentence`: exactly three countable models up to isomorphism.
-* `hasVaughtDichotomy_ehrenfeuchtSentence` and `hasVaughtCount_ehrenfeuchtSentence`: both forms
-  of the Vaught dichotomy hold, through their first alternative.
-* `exists_rank_bound_ehrenfeuchtSentence`: every isolating rank is bounded below `ω₁` on the models
-  on `ℕ`.
+* {forward (full := TauCeti.EhrenfeuchtCounting.realize_ehrenfeuchtSentence_iff)}`realize_ehrenfeuchtSentence_iff`:
+  in a linear order interpreting $`\le`, with $`P(n)` holding exactly at $`c(n)`, the sentence holds
+  exactly when the order is dense without endpoints and $`c` is strictly increasing.
+* {forward (full := TauCeti.EhrenfeuchtCounting.nonempty_equiv_iff)}`nonempty_equiv_iff`: two such
+  models are isomorphic exactly when an order isomorphism carries one sequence to the other.
+* {forward (full := TauCeti.EhrenfeuchtCounting.nonempty_equiv_iff_of_countable)}`nonempty_equiv_iff_of_countable`:
+  two countable models are isomorphic exactly when their sequences are both bounded above or both
+  unbounded, and both have a supremum or both do not.
+* {forward (full := TauCeti.EhrenfeuchtCounting.countableModelCount_ehrenfeuchtSentence)}`countableModelCount_ehrenfeuchtSentence`:
+  exactly three countable models up to isomorphism.
+* {forward (full := TauCeti.EhrenfeuchtCounting.hasVaughtDichotomy_ehrenfeuchtSentence)}`hasVaughtDichotomy_ehrenfeuchtSentence`
+  and
+  {forward (full := TauCeti.EhrenfeuchtCounting.hasVaughtCount_ehrenfeuchtSentence)}`hasVaughtCount_ehrenfeuchtSentence`:
+  both forms of the Vaught dichotomy hold, through their first alternative.
+* {forward (full := TauCeti.EhrenfeuchtCounting.exists_rank_bound_ehrenfeuchtSentence)}`exists_rank_bound_ehrenfeuchtSentence`:
+  every isolating rank is bounded below $`\omega_1` on the models on $`\mathbb{N}`.
 
 ## References
 
-* R. L. Vaught, *Denumerable models of complete theories*, in Infinitistic Methods (1961),
+* R. L. Vaught, _Denumerable models of complete theories_, in Infinitistic Methods (1961),
   303–321, where Ehrenfeucht's example is given.
-* D. Marker, *Model Theory: An Introduction*, Graduate Texts in Mathematics 217, Springer, 2002,
+* D. Marker, _Model Theory: An Introduction_, Graduate Texts in Mathematics 217, Springer, 2002,
   Chapter 4.
 -/
 
@@ -71,20 +79,20 @@ open RelationalConfiguration
 
 /-! ### The language and the sentence -/
 
-/-- The language of Ehrenfeucht's example: a unary predicate symbol `P n` for each natural number
-`n`, and the binary relation symbol `≤` of `Language.order`. -/
+/-- The language of Ehrenfeucht's example: a unary predicate symbol $`P(n)` for each natural number
+$`n`, and the binary relation symbol $`\le` of {name}`Language.order`. -/
 abbrev ehrenfeuchtLanguage : Language := natPredicateLanguage.sum Language.order
 
-/-- The unary predicate symbol `P n` of `ehrenfeuchtLanguage`. -/
+/-- The unary predicate symbol $`P(n)` of {name}`ehrenfeuchtLanguage`. -/
 abbrev predSymb (n : ℕ) : ehrenfeuchtLanguage.Relations 1 :=
   Sum.inl (NatPredicateRel.pred n)
 
-/-- The first-order sentence saying that `P n` holds of exactly one element. -/
+/-- The first-order sentence saying that $`P(n)` holds of exactly one element. -/
 private def existsUniqueSentence (n : ℕ) : ehrenfeuchtLanguage.Sentence :=
   ∃' ((predSymb n).boundedFormula₁ &0 ⊓ ∀' ((predSymb n).boundedFormula₁ &1 ⟹ (&1).bdEqual &0))
 
-/-- The first-order sentence saying that every element satisfying `P n` lies strictly below
-every element satisfying `P (n + 1)`. -/
+/-- The first-order sentence saying that every element satisfying $`P(n)` lies strictly below
+every element satisfying $`P(n + 1)`. -/
 private def predLtSentence (n : ℕ) : ehrenfeuchtLanguage.Sentence :=
   ∀' ∀' ((predSymb n).boundedFormula₁ &0 ⟹ (predSymb (n + 1)).boundedFormula₁ &1 ⟹
     ∼((&1).le &0))
@@ -96,9 +104,9 @@ private theorem countable_image_toOmega_dlo :
     Language.preorderTheory]
   exact ((Set.toFinite _).image _).countable
 
-/-- **Ehrenfeucht's sentence.** The sentence of `L_{ω₁ω}` saying that `≤` is a dense linear order
-without endpoints, that each `P n` holds of exactly one element `c n`, and that `c n < c (n + 1)`
-for every `n`. -/
+/-- *Ehrenfeucht's sentence.* The sentence of $`L_{\omega_1\omega}` saying that $`\le` is a dense
+linear order without endpoints, that each $`P(n)` holds of exactly one element $`c(n)`, and that
+$`c(n) < c(n + 1)` for every $`n`. -/
 noncomputable def ehrenfeuchtSentence : ehrenfeuchtLanguage.Sentenceω :=
   Theoryω.conjunction _ countable_image_toOmega_dlo ⊓
     (.iInf fun n => (existsUniqueSentence n).toInf) ⊓ .iInf fun n => (predLtSentence n).toInf
@@ -110,7 +118,7 @@ instance (n : ℕ) : Countable (ehrenfeuchtLanguage.Relations n) :=
 variable {M : Type*} [ehrenfeuchtLanguage.Structure M]
 
 /-- The sentence unfolded in an arbitrary structure: the order axioms, the uniqueness of the
-element satisfying each `P n`, and the order of these elements. -/
+element satisfying each $`P(n)`, and the order of these elements. -/
 private theorem realize_ehrenfeuchtSentence_iff_aux :
     SentenceInf.Realize ehrenfeuchtSentence M ↔ M ⊨ ehrenfeuchtLanguage.dlo ∧
       (∀ n, ∃! x : M, RelMap (predSymb n) ![x]) ∧
@@ -132,19 +140,20 @@ private theorem realize_ehrenfeuchtSentence_iff_aux :
     -- As above, `&0` and `&1` read off the entries of `Fin.snoc (Fin.snoc _ x) y`.
     simp [Fin.snoc]
 
-/-- A model of `ehrenfeuchtSentence` is a model of the theory of dense linear orders without
+/-- A model of {name}`ehrenfeuchtSentence` is a model of the theory of dense linear orders without
 endpoints. -/
 theorem model_dlo_of_realize (h : SentenceInf.Realize ehrenfeuchtSentence M) :
     M ⊨ ehrenfeuchtLanguage.dlo :=
   (realize_ehrenfeuchtSentence_iff_aux.1 h).1
 
-/-- In a model of `ehrenfeuchtSentence`, each `P n` holds at exactly one element `c n`. -/
+/-- In a model of {name}`ehrenfeuchtSentence`, each $`P(n)` holds at exactly one element $`c(n)`. -/
 theorem exists_forall_relMap_predSymb_iff_eq (h : SentenceInf.Realize ehrenfeuchtSentence M) :
     ∃ c : ℕ → M, ∀ n x, RelMap (predSymb n) ![x] ↔ x = c n := by
   choose c hc hu using (realize_ehrenfeuchtSentence_iff_aux.1 h).2.1
   exact ⟨c, fun n x => ⟨fun hx => hu n x hx, fun hx => hx ▸ hc n⟩⟩
 
-/-- Every model of `ehrenfeuchtSentence` is linearly ordered by its interpretation of `≤`. -/
+/-- Every model of {name}`ehrenfeuchtSentence` is linearly ordered by its interpretation of $`\le`.
+-/
 theorem exists_linearOrder_orderedStructure (h : SentenceInf.Realize ehrenfeuchtSentence M) :
     ∃ _ : LinearOrder M, ehrenfeuchtLanguage.OrderedStructure M := by
   have := model_dlo_of_realize h
@@ -156,9 +165,9 @@ section Ordered
 
 variable [LinearOrder M] [ehrenfeuchtLanguage.OrderedStructure M] {c : ℕ → M}
 
-/-- **The models of Ehrenfeucht's sentence.** In a linear order interpreting `≤`, where `P n`
-holds exactly at `c n`, the sentence holds exactly when the order is dense without endpoints and
-`c` is strictly increasing. -/
+/-- *The models of Ehrenfeucht's sentence.* In a linear order interpreting $`\le`, where $`P(n)`
+holds exactly at $`c(n)`, the sentence holds exactly when the order is dense without endpoints and
+{lean}`c` is strictly increasing. -/
 theorem realize_ehrenfeuchtSentence_iff (hc : ∀ n x, RelMap (predSymb n) ![x] ↔ x = c n) :
     SentenceInf.Realize ehrenfeuchtSentence M ↔
       DenselyOrdered M ∧ NoMinOrder M ∧ NoMaxOrder M ∧ StrictMono c := by
@@ -182,8 +191,8 @@ theorem realize_ehrenfeuchtSentence_iff (hc : ∀ n x, RelMap (predSymb n) ![x] 
 variable {N : Type*} [ehrenfeuchtLanguage.Structure N] [LinearOrder N]
   [ehrenfeuchtLanguage.OrderedStructure N] {d : ℕ → N}
 
-/-- If `P n` holds exactly at `c n`, it holds at a tuple of length one exactly when its entry is
-`c n`. -/
+/-- If $`P(n)` holds exactly at {lean}`c n`, it holds at a tuple of length one exactly when its
+entry is {lean}`c n`. -/
 private theorem relMap_predSymb_iff {α : Type*} [ehrenfeuchtLanguage.Structure α] {c : ℕ → α}
     (hc : ∀ n x, RelMap (predSymb n) ![x] ↔ x = c n) (n : ℕ) (x : Fin 1 → α) :
     RelMap (predSymb n) x ↔ x 0 = c n := by
@@ -192,9 +201,9 @@ private theorem relMap_predSymb_iff {α : Type*} [ehrenfeuchtLanguage.Structure 
   have h := hc n (x 0)
   rwa [hx] at h
 
-/-- **Isomorphic models.** Two linear orders interpreting `≤`, in which `P n` holds exactly at
-`c n`, respectively `d n`, are isomorphic structures exactly when some order isomorphism carries
-`c` to `d`. -/
+/-- *Isomorphic models.* Two linear orders interpreting $`\le`, in which $`P(n)` holds exactly at
+$`c(n)`, respectively $`d(n)`, are isomorphic structures exactly when some order isomorphism carries
+{lean}`c` to {lean}`d`. -/
 theorem nonempty_equiv_iff (hc : ∀ n x, RelMap (predSymb n) ![x] ↔ x = c n)
     (hd : ∀ n x, RelMap (predSymb n) ![x] ↔ x = d n) :
     Nonempty (M ≃[ehrenfeuchtLanguage] N) ↔ ∃ f : M ≃o N, f ∘ c = d := by
@@ -220,9 +229,10 @@ theorem nonempty_equiv_iff (hc : ∀ n x, RelMap (predSymb n) ![x] ↔ x = c n)
         exact (relMap_leSymb (L := ehrenfeuchtLanguage) _).trans
           (f.le_iff_le.trans (relMap_leSymb (L := ehrenfeuchtLanguage) x).symm)
 
-/-- **The classification of countable models.** Two countable models of `ehrenfeuchtSentence`,
-in which `P n` holds exactly at `c n`, respectively `d n`, are isomorphic exactly when `c` and `d`
-are both bounded above or both unbounded, and both have a supremum or both do not. -/
+/-- *The classification of countable models.* Two countable models of {name}`ehrenfeuchtSentence`,
+in which $`P(n)` holds exactly at $`c(n)`, respectively $`d(n)`, are isomorphic exactly when
+{lean}`c` and {lean}`d` are both bounded above or both unbounded, and both have a supremum or both
+do not. -/
 theorem nonempty_equiv_iff_of_countable [Countable M] [Countable N]
     (hM : SentenceInf.Realize ehrenfeuchtSentence M)
     (hN : SentenceInf.Realize ehrenfeuchtSentence N)
@@ -243,21 +253,22 @@ section Models
 
 variable {α : Type*} [LinearOrder α]
 
-/-- The structure on a linear order `α` with a sequence `c`: `≤` is the order of `α`, and `P n`
-holds exactly at `c n`. -/
+/-- The structure on a linear order {lean}`α` with a sequence {lean}`c`: $`\le` is the order of
+{lean}`α`, and $`P(n)` holds exactly at $`c(n)`. -/
 @[instance_reducible]
 def ehrenfeuchtStructure (c : ℕ → α) : ehrenfeuchtLanguage.Structure α where
   RelMap
     | .inl (.pred n) => fun x => x 0 = c n
     | .inr .le => fun x => x 0 ≤ x 1
 
-/-- In `ehrenfeuchtStructure c`, the predicate `P n` holds exactly at `c n`. -/
+/-- In {lean}`ehrenfeuchtStructure c`, the predicate $`P(n)` holds exactly at {lean}`c n`. -/
 theorem relMap_predSymb_ehrenfeuchtStructure (c : ℕ → α) (n : ℕ) (x : α) :
     letI := ehrenfeuchtStructure c
     RelMap (predSymb n) ![x] ↔ x = c n :=
   Iff.rfl
 
-/-- In `ehrenfeuchtStructure c`, the symbol `≤` is interpreted as the order of `α`. -/
+/-- In {lean}`ehrenfeuchtStructure c`, the symbol $`\le` is interpreted as the order of {lean}`α`.
+-/
 theorem orderedStructure_ehrenfeuchtStructure (c : ℕ → α) :
     letI := ehrenfeuchtStructure c
     ehrenfeuchtLanguage.OrderedStructure α :=
@@ -265,7 +276,7 @@ theorem orderedStructure_ehrenfeuchtStructure (c : ℕ → α) :
   ⟨fun _ => Iff.rfl⟩
 
 /-- A dense linear order without endpoints with a strictly increasing sequence is a model of
-`ehrenfeuchtSentence`. -/
+{name}`ehrenfeuchtSentence`. -/
 theorem realize_ehrenfeuchtSentence_ehrenfeuchtStructure [DenselyOrdered α] [NoMinOrder α]
     [NoMaxOrder α] {c : ℕ → α} (hc : StrictMono c) :
     letI := ehrenfeuchtStructure c
@@ -275,14 +286,14 @@ theorem realize_ehrenfeuchtSentence_ehrenfeuchtStructure [DenselyOrdered α] [No
   (realize_ehrenfeuchtSentence_iff (relMap_predSymb_ehrenfeuchtStructure c)).2
     ⟨inferInstance, inferInstance, inferInstance, hc⟩
 
-/-- The sequence `-1 / (n + 1)` in `ℚ`. -/
+/-- The sequence $`-1 / (n + 1)` in $`\mathbb{Q}`. -/
 private noncomputable def negInvSucc (n : ℕ) : ℚ := -((n : ℚ) + 1)⁻¹
 
 private theorem strictMono_negInvSucc : StrictMono negInvSucc := fun m n h => by
   simp only [negInvSucc, neg_lt_neg_iff]
   exact inv_strictAnti₀ (by positivity) (by exact_mod_cast Nat.succ_lt_succ h)
 
-/-- The sequence `-1 / (n + 1)` in `ℚ` has supremum `0`. -/
+/-- The sequence $`-1 / (n + 1)` in $`\mathbb{Q}` has supremum $`0`. -/
 private theorem isLUB_range_negInvSucc : IsLUB (range negInvSucc) 0 := by
   refine ⟨?_, fun b hb => not_lt.1 fun hb0 => ?_⟩
   · rintro _ ⟨n, rfl⟩
@@ -291,18 +302,18 @@ private theorem isLUB_range_negInvSucc : IsLUB (range negInvSucc) 0 := by
     rw [one_div] at hn
     exact (lt_neg.1 hn).not_ge (hb ⟨n, rfl⟩)
 
-/-- The sequence of the `n` in the left copy of `ℚ ⊕ₗ ℚ`. -/
+/-- The sequence of the {lean}`n` in the left copy of {lean}`ℚ ⊕ₗ ℚ`. -/
 private def inlNat (n : ℕ) : ℚ ⊕ₗ ℚ := toLex (.inl n)
 
 private theorem strictMono_inlNat : StrictMono inlNat := fun _ _ h =>
   Sum.Lex.inl_lt_inl_iff.2 (by exact_mod_cast h)
 
-/-- The sequence of the `n` in the left copy of `ℚ ⊕ₗ ℚ` is bounded by the right copy. -/
+/-- The sequence of the $`n` in the left copy of {lean}`ℚ ⊕ₗ ℚ` is bounded by the right copy. -/
 private theorem bddAbove_range_inlNat : BddAbove (range inlNat) :=
   ⟨toLex (.inr 0), by rintro _ ⟨n, rfl⟩; exact Sum.Lex.inl_le_inr _ _⟩
 
-/-- The sequence of the `n` in the left copy of `ℚ ⊕ₗ ℚ` has no supremum: the left copy has no
-upper bound of it, and the right copy has no least element. -/
+/-- The sequence of the $`n` in the left copy of {lean}`ℚ ⊕ₗ ℚ` has no supremum: the left copy has
+no upper bound of it, and the right copy has no least element. -/
 private theorem not_exists_isLUB_range_inlNat : ¬∃ a, IsLUB (range inlNat) a := by
   rintro ⟨a, ha⟩
   cases a with
@@ -321,15 +332,17 @@ end Models
 
 /-! ### Counting the models -/
 
-/-- The class of the countable model `ehrenfeuchtStructure a` of `ehrenfeuchtSentence`. -/
+/-- The class of the countable model {lean}`ehrenfeuchtStructure a` of {name}`ehrenfeuchtSentence`.
+-/
 private noncomputable def refClass {α : Type} [LinearOrder α] [Countable α] [DenselyOrdered α]
     [NoMinOrder α] [NoMaxOrder α] (a : ℕ → α) (ha : StrictMono a) :
     CountableModelClasses ehrenfeuchtSentence :=
   letI := ehrenfeuchtStructure a
   classOf ehrenfeuchtSentence (realize_ehrenfeuchtSentence_ehrenfeuchtStructure ha)
 
-/-- The class of `ehrenfeuchtStructure a` is that of a countable model whose sequence `c` is
-bounded above exactly when `a` is, and has a supremum exactly when `a` has. -/
+/-- The class of {lean}`ehrenfeuchtStructure a` is that of a countable model whose sequence
+{lean}`c` is bounded above exactly when {lean}`a` is, and has a supremum exactly when {lean}`a` has.
+-/
 private theorem refClass_eq_classOf_iff {α : Type} [LinearOrder α] [Countable α]
     [DenselyOrdered α] [NoMinOrder α] [NoMaxOrder α] {a : ℕ → α} (ha : StrictMono a)
     {M : Type*} [ehrenfeuchtLanguage.Structure M] [LinearOrder M]
@@ -345,9 +358,9 @@ private theorem refClass_eq_classOf_iff {α : Type} [LinearOrder α] [Countable 
     (nonempty_equiv_iff_of_countable (realize_ehrenfeuchtSentence_ehrenfeuchtStructure ha) hM
       (relMap_predSymb_ehrenfeuchtStructure a) hc)
 
-/-- The classes of two models `ehrenfeuchtStructure a` and `ehrenfeuchtStructure b` agree exactly
-when `a` and `b` are both bounded above or both unbounded, and both have a supremum or both do
-not. -/
+/-- The classes of two models {lean}`ehrenfeuchtStructure a` and {lean}`ehrenfeuchtStructure b`
+agree exactly when {lean}`a` and {lean}`b` are both bounded above or both unbounded, and both have a
+supremum or both do not. -/
 private theorem refClass_eq_refClass_iff {α β : Type} [LinearOrder α] [Countable α]
     [DenselyOrdered α] [NoMinOrder α] [NoMaxOrder α] [LinearOrder β] [Countable β]
     [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] {a : ℕ → α} {b : ℕ → β}
@@ -359,7 +372,7 @@ private theorem refClass_eq_refClass_iff {α β : Type} [LinearOrder α] [Counta
   refClass_eq_classOf_iff ha (realize_ehrenfeuchtSentence_ehrenfeuchtStructure hb)
     (relMap_predSymb_ehrenfeuchtStructure b)
 
-/-- **Ehrenfeucht's sentence has exactly three countable models.** Up to isomorphism, they are the
+/-- *Ehrenfeucht's sentence has exactly three countable models.* Up to isomorphism, they are the
 countable dense linear orders without endpoints with an unbounded increasing sequence, with a
 bounded one that has a supremum, and with a bounded one that has none. -/
 theorem countableModelCount_ehrenfeuchtSentence :
@@ -409,19 +422,20 @@ theorem not_hasPerfectlyManyCountableModels_ehrenfeuchtSentence :
     (countableModelCount_ehrenfeuchtSentence ▸ nat_lt_continuum 3)
 
 /-- Ehrenfeucht's sentence satisfies the perfect-set form of the Vaught dichotomy through its
-first alternative: it has at most `ℵ₀` countable models. -/
+first alternative: it has at most {lean}`ℵ₀` countable models. -/
 theorem hasVaughtDichotomy_ehrenfeuchtSentence : HasVaughtDichotomy ehrenfeuchtSentence :=
   hasVaughtDichotomy_iff.2 (.inl (countableModelCount_ehrenfeuchtSentence.trans_le
     natCast_lt_aleph0.le))
 
 /-- Ehrenfeucht's sentence satisfies the cardinal form of the Vaught dichotomy through its first
-alternative: it has at most `ℵ₀` countable models. -/
+alternative: it has at most {lean}`ℵ₀` countable models. -/
 theorem hasVaughtCount_ehrenfeuchtSentence : HasVaughtCount ehrenfeuchtSentence :=
   hasVaughtCount_iff.2 (.inl (countableModelCount_ehrenfeuchtSentence.trans_le
     natCast_lt_aleph0.le))
 
-/-- **Every isolating rank is bounded on Ehrenfeucht's sentence.** Having three countable models,
-the sentence has every isolating rank bounded strictly below `ω₁` on its models on `ℕ`. -/
+/-- *Every isolating rank is bounded on Ehrenfeucht's sentence.* Having three countable models, the
+sentence has every isolating rank bounded strictly below $`\omega_1` on its models on $`\mathbb{N}`.
+-/
 theorem exists_rank_bound_ehrenfeuchtSentence {ρ : RelationalConfiguration ehrenfeuchtLanguage ℕ →
     Ordinal.{0}} (hρ : IsIsolatingRank ρ) :
     ∃ β < Ordinal.omega 1, ∀ c ∈ modelsOf (V := ℕ) ehrenfeuchtSentence, ρ c < β :=

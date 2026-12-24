@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.ShiftInequality
 
+set_option doc.verso true
+
 /-!
 # Checks for the Gaussian shift inequality
 
 The half-space indicator in the direction of a nonzero shift meets the lower form with equality
 in both its hypothesis and its conclusion, as does the opposite half-space for the upper form,
 the zero shift returns the hypothesis, and the
-constant `1 / 2` at `t = 0` meets the hypothesis with equality while its conclusion
-`Φ (-‖δ‖) ≤ 1 / 2` is strict for a nonzero shift.
+constant $`1 / 2` at $`t = 0` meets the hypothesis with equality while its conclusion
+$`\Phi (-\|\delta\|) \le 1 / 2` is strict for a nonzero shift.
 -/
 
 public section

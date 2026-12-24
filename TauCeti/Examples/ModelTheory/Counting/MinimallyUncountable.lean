@@ -9,59 +9,71 @@ public import TauCeti.ModelTheory.Counting.EquivalenceRelation
 public import TauCeti.ModelTheory.Counting.MinimallyUncountable
 public import TauCeti.ModelTheory.RelationalConfiguration.WellOrder
 public import TauCeti.SetTheory.Ordinal.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes that are not minimally uncountable
 
-A set `K` of codes is minimally uncountable (`TauCeti.MinimallyUncountableOn`) when it meets
-uncountably many isomorphism classes and every `L_{ω₁ω}` sentence cuts it into two sides, one of
-which meets only countably many classes. This file checks minimal uncountability on two classes
-of codes on a countably infinite carrier that meet uncountably many isomorphism classes, and
-checks scatteredness and concentration at back-and-forth levels only on the second of them, the
-models of `TauCeti.equivalenceRelationSentence`.
+A set $`K` of codes is minimally uncountable ({name}`TauCeti.MinimallyUncountableOn`) when it meets
+uncountably many isomorphism classes and every $`L_{\omega_1\omega}` sentence cuts it into two
+sides, one of which meets only countably many classes. This file checks minimal uncountability on
+two classes of codes on a countably infinite carrier that meet uncountably many isomorphism classes,
+and checks scatteredness and concentration at back-and-forth levels only on the second of them, the
+models of {name}`TauCeti.equivalenceRelationSentence`.
 
-**Coded well-orders.** For a binary relation symbol `lt`, the first-order sentence
-`lastElementSentence lt` says that some element is not `lt`-below any element. A coded well-order
-satisfies it exactly when its order type is a successor ordinal
-(`mem_modelsOf_lastElementSentence_iff_type_mem_range_succ`). Every order type in `[ω, ω₁)` is
-coded (`TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq`), and isomorphic codes
-have equal order types. The successors `γ + 1` and the limits `ω * γ`, for `ω ≤ γ < ω₁`, are
-uncountably many distinct order types, so the sentence leaves uncountably many isomorphism classes
-of coded well-orders on each side, and the coded well-orders are not minimally uncountable
-(`not_minimallyUncountableOn_wellOrderClass`), in every relational language. The coded well-orders
-are not a measurable set of codes
-(`TauCeti.RelationalConfiguration.not_measurableSet_wellOrderClass`), so they are not the models of
-a sentence, and the characterizations of minimal uncountability for Borel classes do not apply to
-them.
+*Coded well-orders.* For a binary relation symbol $`\mathrm{lt}`, the first-order sentence
+{forward (full := TauCeti.MinimallyUncountableExamples.lastElementSentence)}`lastElementSentence`
+applied to $`\mathrm{lt}` says that some element is not $`\mathrm{lt}`-below any element. A coded
+well-order satisfies it exactly when its order type is a successor ordinal
+({forward (full := TauCeti.MinimallyUncountableExamples.mem_modelsOf_lastElementSentence_iff_type_mem_range_succ)}`mem_modelsOf_lastElementSentence_iff_type_mem_range_succ`).
+Every order type in $`[\omega, \omega_1)` is coded
+({name}`TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq`), and isomorphic codes
+have equal order types. The successors $`\gamma + 1` and the limits $`\omega \cdot \gamma`, for
+$`\omega \le \gamma < \omega_1`, are uncountably many distinct order types, so the sentence leaves
+uncountably many isomorphism classes of coded well-orders on each side, and the coded well-orders
+are not minimally uncountable
+({forward (full := TauCeti.MinimallyUncountableExamples.not_minimallyUncountableOn_wellOrderClass)}`not_minimallyUncountableOn_wellOrderClass`),
+in every relational language. The coded well-orders are not a measurable set of codes
+({name}`TauCeti.RelationalConfiguration.not_measurableSet_wellOrderClass`), so they are not the
+models of a sentence, and the characterizations of minimal uncountability for Borel classes do not
+apply to them.
 
-**Equivalence relations.** The models on `ℕ` of `TauCeti.equivalenceRelationSentence` carry a
-Cantor family of pairwise non-isomorphic codes
-(`TauCeti.hasCantorAntichainOn_modelsOf_equivalenceRelationSentence`). So they are not thin, hence
-not back-and-forth scattered (`TauCeti.bfScattered_modelsOf_iff_isThinOnNatModels`) and not
-concentrated at back-and-forth levels (`TauCeti.ConcentratedAtBFLevels.bfScattered`), and the
-sentence is not minimally uncountable, since minimally uncountable sentences are thin
-(`TauCeti.MinimallyUncountable.isThinOnNatModels`).
+*Equivalence relations.* The models on $`\mathbb{N}` of {name}`TauCeti.equivalenceRelationSentence`
+carry a Cantor family of pairwise non-isomorphic codes
+({name}`TauCeti.hasCantorAntichainOn_modelsOf_equivalenceRelationSentence`). So they are not thin,
+hence not back-and-forth scattered ({name}`TauCeti.bfScattered_modelsOf_iff_isThinOnNatModels`) and
+not concentrated at back-and-forth levels ({name}`TauCeti.ConcentratedAtBFLevels.bfScattered`), and
+the sentence is not minimally uncountable, since minimally uncountable sentences are thin
+({name}`TauCeti.MinimallyUncountable.isThinOnNatModels`).
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti.MinimallyUncountableExamples`.
+All declarations are in the namespace TauCeti.MinimallyUncountableExamples.
 
-* `lastElementSentence`: the sentence saying that some element is not `lt`-below any element.
+* {forward (full := TauCeti.MinimallyUncountableExamples.lastElementSentence)}`lastElementSentence`:
+  the sentence saying that some element is not $`\mathrm{lt}`-below any element.
 
 ## Main results
 
-* `not_countable_image_wellOrderClass_inter_modelsOf` and
-  `not_countable_image_wellOrderClass_sdiff_modelsOf`: the coded well-orders with, respectively
-  without, a last element meet uncountably many isomorphism classes.
-* `not_minimallyUncountableOn_wellOrderClass`: the coded well-orders are not minimally uncountable.
-* `not_bfScattered_modelsOf_equivalenceRelationSentence`,
-  `not_concentratedAtBFLevels_modelsOf_equivalenceRelationSentence` and
-  `not_minimallyUncountable_equivalenceRelationSentence`: the models on `ℕ` of the sentence of
-  equivalence relations are not scattered, not concentrated, and not minimally uncountable.
+* {forward (full := TauCeti.MinimallyUncountableExamples.not_countable_image_wellOrderClass_inter_modelsOf)}`not_countable_image_wellOrderClass_inter_modelsOf`
+  and
+  {forward (full := TauCeti.MinimallyUncountableExamples.not_countable_image_wellOrderClass_sdiff_modelsOf)}`not_countable_image_wellOrderClass_sdiff_modelsOf`:
+  the coded well-orders with, respectively without, a last element meet uncountably many isomorphism
+  classes.
+* {forward (full := TauCeti.MinimallyUncountableExamples.not_minimallyUncountableOn_wellOrderClass)}`not_minimallyUncountableOn_wellOrderClass`:
+  the coded well-orders are not minimally uncountable.
+* {forward (full := TauCeti.MinimallyUncountableExamples.not_bfScattered_modelsOf_equivalenceRelationSentence)}`not_bfScattered_modelsOf_equivalenceRelationSentence`,
+  {forward (full := TauCeti.MinimallyUncountableExamples.not_concentratedAtBFLevels_modelsOf_equivalenceRelationSentence)}`not_concentratedAtBFLevels_modelsOf_equivalenceRelationSentence`
+  and
+  {forward (full := TauCeti.MinimallyUncountableExamples.not_minimallyUncountable_equivalenceRelationSentence)}`not_minimallyUncountable_equivalenceRelationSentence`:
+  the models on $`\mathbb{N}` of the sentence of equivalence relations are not scattered, not
+  concentrated, and not minimally uncountable.
 
 ## References
 
-* Antonio Montalbán, *Computable Structure Theory: Beyond the Arithmetic*, Cambridge University
+* Antonio Montalbán, _Computable Structure Theory: Beyond the Arithmetic_, Cambridge University
   Press, 2021, Part 2, Chapter XII, §XII.2 (minimally unbounded sentences).
 -/
 
@@ -81,14 +93,14 @@ section WellOrder
 
 variable {L : Language.{u, v}} {V : Type w} {lt : L.Relations 2}
 
-/-- For a binary relation symbol `lt`, the first-order sentence saying that some element is not
-`lt`-below any element. For a strict linear order (e.g. a coded well-order), this says that there
-is a last element. -/
+/-- For a binary relation symbol {lean}`lt`, the first-order sentence saying that some element is
+not {lean}`lt`-below any element. For a strict linear order (e.g. a coded well-order), this says
+that there is a last element. -/
 def lastElementSentence (lt : L.Relations 2) : L.Sentenceω :=
   (∃' ∀' ∼(lt.boundedFormula₂ &0 &1)).toInf
 
-/-- A structure satisfies `lastElementSentence lt` exactly when some element is not `lt`-below any
-element. -/
+/-- A structure satisfies {lean}`lastElementSentence lt` exactly when some element is not
+{lean}`lt`-below any element. -/
 @[simp]
 theorem realize_lastElementSentence_iff {M : Type*} [L.Structure M] :
     SentenceInf.Realize (lastElementSentence lt) M ↔
@@ -97,13 +109,13 @@ theorem realize_lastElementSentence_iff {M : Type*} [L.Structure M] :
 
 variable [L.IsRelational]
 
-/-- A configuration satisfies `lastElementSentence lt` exactly when some element is not
-`codeRel lt`-below any element. -/
+/-- A configuration satisfies {lean}`lastElementSentence lt` exactly when some element is not
+{lean}`codeRel lt`-below any element. -/
 theorem mem_modelsOf_lastElementSentence {c : RelationalConfiguration L V} :
     c ∈ modelsOf (lastElementSentence lt) ↔ ∃ x, ∀ y, ¬ codeRel lt c x y := by
   simp only [mem_modelsOf, realize_lastElementSentence_iff, relMap_toStructure_iff_codeRel]
 
-/-- A coded well-order satisfies `lastElementSentence lt` exactly when its order type is a
+/-- A coded well-order satisfies {lean}`lastElementSentence lt` exactly when its order type is a
 successor ordinal. -/
 theorem mem_modelsOf_lastElementSentence_iff_type_mem_range_succ
     {c : RelationalConfiguration L V} (hc : c ∈ wellOrderClass lt) :
@@ -114,9 +126,9 @@ theorem mem_modelsOf_lastElementSentence_iff_type_mem_range_succ
 
 variable [Countable V] [Infinite V]
 
-/-- **Coded well-orders with a last element.** On a countably infinite carrier, the coded
-well-orders satisfying `lastElementSentence lt` meet uncountably many isomorphism classes: those of
-the successor order types `γ + 1` for `ω ≤ γ < ω₁`. -/
+/-- *Coded well-orders with a last element.* On a countably infinite carrier, the coded well-orders
+satisfying {lean}`lastElementSentence lt` meet uncountably many isomorphism classes: those of the
+successor order types $`\gamma + 1` for $`\omega \le \gamma < \omega_1`. -/
 theorem not_countable_image_wellOrderClass_inter_modelsOf :
     ¬ (Quotient.mk (isoSetoid L V) ''
       (wellOrderClass lt ∩ modelsOf (lastElementSentence lt))).Countable := by
@@ -129,9 +141,9 @@ theorem not_countable_image_wellOrderClass_inter_modelsOf :
   exact ⟨c, ⟨hc, (mem_modelsOf_lastElementSentence_iff_type_mem_range_succ hc).2
     ⟨γ, hct.symm⟩⟩, hct⟩
 
-/-- **Coded well-orders without a last element.** On a countably infinite carrier, the coded
-well-orders not satisfying `lastElementSentence lt` meet uncountably many isomorphism classes:
-those of the limit order types `ω * γ` for `ω ≤ γ < ω₁`. -/
+/-- *Coded well-orders without a last element.* On a countably infinite carrier, the coded
+well-orders not satisfying {lean}`lastElementSentence lt` meet uncountably many isomorphism classes:
+those of the limit order types $`\omega \cdot \gamma` for $`\omega \le \gamma < \omega_1`. -/
 theorem not_countable_image_wellOrderClass_sdiff_modelsOf :
     ¬ (Quotient.mk (isoSetoid L V) ''
       (wellOrderClass lt \ modelsOf (lastElementSentence lt))).Countable := by
@@ -154,8 +166,8 @@ theorem not_countable_image_wellOrderClass :
   fun h => not_countable_image_wellOrderClass_inter_modelsOf
     (h.mono (image_mono inter_subset_left))
 
-/-- **The coded well-orders are not minimally uncountable.** On a countably infinite carrier, in
-any relational language, the sentence `lastElementSentence lt` leaves uncountably many isomorphism
+/-- *The coded well-orders are not minimally uncountable.* On a countably infinite carrier, in any
+relational language, the sentence {lean}`lastElementSentence lt` leaves uncountably many isomorphism
 classes of coded well-orders on each side. -/
 theorem not_minimallyUncountableOn_wellOrderClass :
     ¬ MinimallyUncountableOn (wellOrderClass (V := V) lt) := fun h =>
@@ -167,21 +179,21 @@ end WellOrder
 
 /-! ### Equivalence relations -/
 
-/-- The models on `ℕ` of the sentence of equivalence relations are not thin: they carry a Cantor
-family of pairwise non-isomorphic codes. -/
+/-- The models on $`\mathbb{N}` of the sentence of equivalence relations are not thin: they carry a
+Cantor family of pairwise non-isomorphic codes. -/
 theorem not_isThinOnNatModels_equivalenceRelationSentence :
     ¬ IsThinOnNatModels equivalenceRelationSentence :=
   isThinOnNatModels_iff_not_hasCantorAntichainOn.not_left.2
     hasCantorAntichainOn_modelsOf_equivalenceRelationSentence
 
-/-- The models on `ℕ` of the sentence of equivalence relations are not back-and-forth
+/-- The models on $`\mathbb{N}` of the sentence of equivalence relations are not back-and-forth
 scattered. -/
 theorem not_bfScattered_modelsOf_equivalenceRelationSentence :
     ¬ BFScattered (modelsOf (V := ℕ) equivalenceRelationSentence) :=
   bfScattered_modelsOf_iff_isThinOnNatModels.not.2
     not_isThinOnNatModels_equivalenceRelationSentence
 
-/-- The models on `ℕ` of the sentence of equivalence relations are not concentrated at
+/-- The models on $`\mathbb{N}` of the sentence of equivalence relations are not concentrated at
 back-and-forth levels. -/
 theorem not_concentratedAtBFLevels_modelsOf_equivalenceRelationSentence :
     ¬ ConcentratedAtBFLevels (modelsOf (V := ℕ) equivalenceRelationSentence) :=

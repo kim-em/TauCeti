@@ -21,11 +21,11 @@ $`n \ne 0` the block of $`b` is not diagonalizable. A polynomial $`q` in $`f` ac
 through the values $`q(a)`, $`q(b)` and $`q(c)`, and the entry $`n` contributes the derivative of
 $`q` at $`b`.
 
-The characteristic polynomial of $`f` is `(X - a) q` with $`q = (X - b)^2 (X - c)`. Suppose that
+The characteristic polynomial of $`f` is $`(X - a) q` with $`q = (X - b)^2 (X - c)`. Suppose that
 $`a` is different from $`b` and $`c`; the case $`b = c` is allowed.
 
 * The projection $`q(a)^{-1} q(f)` is the projection onto the first coordinate, for every $`n`.
-* With a single factor $`X - b`, the polynomial `r = (X - b) (X - c)` still takes the value $`0` at
+* With a single factor $`X - b`, the polynomial $`r = (X - b) (X - c)` still takes the value $`0` at
   $`b` and $`c`, but its derivative at $`b` is $`b - c`. So if $`n \ne 0` and $`b \ne c`, then
   $`r(a)^{-1} r(f)` does not kill the third basis vector, and it is not a projection onto the
   $`a`-eigenspace.

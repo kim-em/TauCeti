@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.WeilNumber.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `5`-Weil number `(2 + i) / (2 - i)`
+# The $`5`-Weil number $`(2 + i) / (2 - i)`
 
-The complex numbers `2 + i` and `2 - i` are algebraic integers, and all their conjugates have
-absolute value `√5`. So they are `5`-Weil numbers of weight `1`, and their quotient is a `5`-Weil
-number of weight `0`.
+The complex numbers $`2 + i` and $`2 - i` are algebraic integers, and all their conjugates have
+absolute value $`\sqrt{5}`. So they are $`5`-Weil numbers of weight $`1`, and their quotient is a
+$`5`-Weil number of weight $`0`.
 
 ## Main results
 
-* `TauCeti.isPrimeWeilNumber_two_add_I_div_two_sub_I`: the quotient is a `5`-Weil number of weight
-  `0`.
+* {forward}`TauCeti.isPrimeWeilNumber_two_add_I_div_two_sub_I`: the quotient is a $`5`-Weil number
+  of weight $`0`.
 -/
 
 public section
@@ -30,12 +33,12 @@ private theorem monic_sq_sub (R : Type*) [CommRing R] :
     (X ^ 2 - 4 * X + 5 : R[X]).Monic := by
   monicity!
 
-/-- The value of `X ^ 2 - 4 * X + 5` at a complex number. -/
+/-- The value of $`X^2 - 4 \cdot X + 5` at a complex number. -/
 private theorem aeval_sq_sub (R : Type*) [CommRing R] [Algebra R ℂ] (z : ℂ) :
     aeval z (X ^ 2 - 4 * X + 5 : R[X]) = z ^ 2 - 4 * z + 5 := by
   simp [map_ofNat]
 
-/-- A root of `X ^ 2 - 4 * X + 5` is a `5`-Weil number of weight `1`. -/
+/-- A root of $`X^2 - 4 \cdot X + 5` is a $`5`-Weil number of weight $`1`. -/
 private theorem isPrimeWeilNumber_of_sq_sub {z : ℂ} (hz : z ^ 2 - 4 * z + 5 = 0) :
     IsPrimeWeilNumber 5 1 z := by
   refine IsWeilNumber.isPrimeWeilNumber ?_ ⟨X ^ 2 - 4 * X + 5, monic_sq_sub ℤ, by
@@ -49,7 +52,7 @@ private theorem isPrimeWeilNumber_of_sq_sub {z : ℂ} (hz : z ^ 2 - 4 * z + 5 = 
   rw [hnorm, Real.sqrt_eq_rpow]
   norm_num
 
-/-- The number `(2 + i) / (2 - i)` is a `5`-Weil number of weight `0`. -/
+/-- The number $`(2 + i) / (2 - i)` is a $`5`-Weil number of weight $`0`. -/
 theorem isPrimeWeilNumber_two_add_I_div_two_sub_I :
     IsPrimeWeilNumber 5 0 ((2 + Complex.I) / (2 - Complex.I)) := by
   have h₁ : IsPrimeWeilNumber 5 1 (2 + Complex.I) :=

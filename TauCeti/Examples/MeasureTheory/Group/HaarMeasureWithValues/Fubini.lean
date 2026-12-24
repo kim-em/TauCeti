@@ -7,11 +7,13 @@ module
 
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Fubini
 
+set_option doc.verso true
+
 /-!
 # Examples of Fubini's theorem for Haar measures with values in a ring
 
 * On a product of finite discrete groups with counting volumes, the product integral is the
-  iterated sum `∑ x, ∑ y, f (x, y)`, in either order.
+  iterated sum $`\sum_x \sum_y f(x, y)`, in either order.
 -/
 
 open TopologicalSpace LocallyConstant

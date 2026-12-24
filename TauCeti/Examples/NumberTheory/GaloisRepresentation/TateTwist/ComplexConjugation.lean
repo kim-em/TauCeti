@@ -8,15 +8,18 @@ module
 import TauCeti.NumberTheory.GaloisRepresentation.TateTwist.ComplexConjugation
 import TauCeti.NumberTheory.NumberField.ComplexConjugation.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
-# Checks: complex conjugation on Tate twists over `ℚ`
+# Checks: complex conjugation on Tate twists over $`\mathbb{Q}`
 
-For a complex conjugation `c ∈ G_ℚ` (an element of
-`TauCeti.NumberField.complexConjugations ℚ^alg`, which is nonempty):
+For a complex conjugation $`c \in G_{\mathbb{Q}}` (an element of
+$`\operatorname{complexConjugations}(\mathbb{Q}^{\mathrm{alg}})`, which is nonempty):
 
-* `c` acts on `ℤ_ℓ(1)` by `-1` and on `M(1)` by `-ρ(c)`;
-* `c` also acts on `ℤ_ℓ(−1)` by `-1`, so this sign does not distinguish `χ_ℓ` from `χ_ℓ⁻¹`;
-* in particular `c ≠ 1`.
+* $`c` acts on $`\mathbb{Z}_{\mathcal{l}}(1)` by $`-1` and on $`M(1)` by $`-\rho(c)`;
+* $`c` also acts on $`\mathbb{Z}_{\mathcal{l}}(-1)` by $`-1`, so this sign does not distinguish
+  $`\chi_{\mathcal{l}}` from $`\chi_{\mathcal{l}}^{-1}`;
+* in particular $`c \ne 1`.
 -/
 
 open TauCeti TauCeti.NumberField ContinuousRep

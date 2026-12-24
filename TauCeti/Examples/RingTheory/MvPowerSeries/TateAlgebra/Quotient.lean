@@ -12,42 +12,50 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
 public import TauCeti.Topology.MetricSpace.Ultra.Prod
 
 import Mathlib.RingTheory.PowerSeries.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharpness and instantiations of restricted-series quotient and lifting theorems
 
 Let `φ : R →+* S` be a bounded ring homomorphism between ultrametric normed rings. The quotient and
-lifting theorems in `TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Quotient` and
-`TauCeti.RingTheory.Huber.Restricted.BoundedLift` separate three regimes on `φ`: algebraic
-surjectivity, uniformly `L`-bounded preimages, and sharp approximate (`‖b‖ + ε`) or exact
-norm-attaining preimages. This file gives concrete `p`-adic and Tate-algebra witnesses separating
-those regimes and instantiating the strongest one:
+lifting theorems in {module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Quotient` and
+{module}`TauCeti.RingTheory.Huber.Restricted.BoundedLift` separate three regimes on $`\varphi`:
+algebraic surjectivity, uniformly $`L`-bounded preimages, and sharp approximate
+($`\|b\| + \varepsilon`) or exact norm-attaining preimages. This file gives concrete $`p`-adic and
+Tate-algebra witnesses separating those regimes and instantiating the strongest one:
 
-1. **Algebraic bijectivity + contractivity does not imply surjectivity of `restrictedMap`.**
-   The identity ring isomorphism from trivially normed `ℤ_[p]` (`WithAbs AbsoluteValue.trivial`) to
-   `p`-adically normed `ℤ_[p]` is contractive and bijective, yet its induced unit-radius map on
-   restricted univariate power series is not surjective
-   (`not_surjective_restrictedMap_trivialPadicInt`).
-2. **Uniformly `L`-bounded linear sections yield open quotient maps with continuous additive lifts,
-   but need not give an isometric quotient.** Witnessed by `evalZeroOneHom`: evaluating
-   `f ∈ ℚ_[p]{Y/2}` at `Y = 0` and `Y = 1` gives a contractive ring homomorphism
-   `ℚ_[p]{Y/2} →+* ℚ_[p] × ℚ_[p]` with `2`-bounded additive section `interpZeroOneAddHom` sending
-   `(u, v)` to `u + (v - u) Y`. At every positive polyradius `c`, `restrictedMap` is an open
-   quotient map (`isOpenQuotientMap_restrictedMap_evalZeroOneHom`) with continuous additive right
-   inverse `restrictedAddMap` (`continuous_restrictedAddMap`,
-   `rightInverse_restrictedAddMap_interpZeroOneAddHom`), yet every preimage of `(0, 1)` in
-   `ℚ_[p]{Y/2}` has Gauss norm at least `2 > ‖(0, 1)‖`, so the induced quotient equivalence is
-   **not** an isometry
-   (`not_isometry_quotientKerEquivOfSurjective_restrictedMap_evalZeroOneHom`).
-3. **Quotients of Tate algebras satisfy exact Gauss-norm lifting and isometric quotient
-   comparison.** Every ideal `I` of a finite-variable Tate algebra `K{Y/d}` over a complete
-   ultrametric field `K` is strictly closed (`Ideal.exists_mk_eq_and_norm_eq_isRestricted_subring`).
-   Consequently, for any second variable set `σ` and positive polyradius `c`, reducing coefficients
-   modulo `I` lifts restricted series with **exact** Gauss-norm equality
-   (`exists_restrictedMap_mk_eq_and_norm_eq_tateQuotient`) and induces an isometric quotient
-   equivalence (`Ideal.isometry_quotientKerEquivOfSurjective_restrictedMap_mk`), and likewise lifts
+1. *Algebraic bijectivity + contractivity does not imply surjectivity of `restrictedMap`.* The
+   identity ring isomorphism from trivially normed $`\mathbb{Z}_p` (`WithAbs AbsoluteValue.trivial`)
+   to $`p`-adically normed $`\mathbb{Z}_p` is contractive and bijective, yet its induced unit-radius
+   map on restricted univariate power series is not surjective
+   ({forward (full := TauCeti.Examples.TateAlgebraQuotient.not_surjective_restrictedMap_trivialPadicInt)}`not_surjective_restrictedMap_trivialPadicInt`).
+2. *Uniformly $`L`-bounded linear sections yield open quotient maps with continuous additive lifts,
+   but need not give an isometric quotient.* Witnessed by
+   {forward (full := TauCeti.Examples.TateAlgebraQuotient.evalZeroOneHom)}`evalZeroOneHom`:
+   evaluating `f ∈ ℚ_[p]{Y/2}` at $`Y = 0` and $`Y = 1` gives a contractive ring homomorphism
+   `ℚ_[p]{Y/2} →+* ℚ_[p] × ℚ_[p]` with $`2`-bounded additive section
+   {forward (full := TauCeti.Examples.TateAlgebraQuotient.interpZeroOneAddHom)}`interpZeroOneAddHom`
+   sending $`(u, v)` to `u + (v - u) Y`. At every positive polyradius $`c`, `restrictedMap` is an
+   open quotient map
+   ({forward (full := TauCeti.Examples.TateAlgebraQuotient.isOpenQuotientMap_restrictedMap_evalZeroOneHom)}`isOpenQuotientMap_restrictedMap_evalZeroOneHom`)
+   with continuous additive right inverse `restrictedAddMap`
+   ({name (full := TauCeti.MvPowerSeries.continuous_restrictedAddMap)}`continuous_restrictedAddMap`,
+   {forward (full := TauCeti.Examples.TateAlgebraQuotient.rightInverse_restrictedAddMap_interpZeroOneAddHom)}`rightInverse_restrictedAddMap_interpZeroOneAddHom`),
+   yet every preimage of $`(0, 1)` in `ℚ_[p]{Y/2}` has Gauss norm at least $`2 > \|(0, 1)\|`, so the
+   induced quotient equivalence is *not* an isometry
+   ({forward (full := TauCeti.Examples.TateAlgebraQuotient.not_isometry_quotientKerEquivOfSurjective_restrictedMap_evalZeroOneHom)}`not_isometry_quotientKerEquivOfSurjective_restrictedMap_evalZeroOneHom`).
+3. *Quotients of Tate algebras satisfy exact Gauss-norm lifting and isometric quotient comparison.*
+   Every ideal $`I` of a finite-variable Tate algebra `K{Y/d}` over a complete ultrametric field
+   $`K` is strictly closed ({name}`Ideal.exists_mk_eq_and_norm_eq_isRestricted_subring`).
+   Consequently, for any second variable set $`\sigma` and positive polyradius $`c`, reducing
+   coefficients modulo $`I` lifts restricted series with *exact* Gauss-norm equality
+   ({forward (full := TauCeti.Examples.TateAlgebraQuotient.exists_restrictedMap_mk_eq_and_norm_eq_tateQuotient)}`exists_restrictedMap_mk_eq_and_norm_eq_tateQuotient`)
+   and induces an isometric quotient equivalence
+   ({name}`Ideal.isometry_quotientKerEquivOfSurjective_restrictedMap_mk`), and likewise lifts
    elements of the completed Huber algebra `(K{Y/d} ⧸ I)⟨X₁, …, Xₖ⟩` with exact compared Gauss norm
-   (`exists_weightedMapCompletion_eq_and_norm_eq_tateQuotient`).
+   ({forward (full := TauCeti.Examples.TateAlgebraQuotient.exists_weightedMapCompletion_eq_and_norm_eq_tateQuotient)}`exists_weightedMapCompletion_eq_and_norm_eq_tateQuotient`).
 -/
 
 public section
@@ -62,7 +70,7 @@ section AlgebraicBijectionFailsSurjectivity
 variable (p : ℕ) [hp : Fact p.Prime]
 
 open Classical in
-/-- `WithAbs AbsoluteValue.trivial` on `ℤ_[p]` carries an ultrametric distance. -/
+/-- `WithAbs AbsoluteValue.trivial` on $`\mathbb{Z}_p` carries an ultrametric distance. -/
 local instance : IsUltrametricDist (WithAbs (AbsoluteValue.trivial : AbsoluteValue ℤ_[p] ℝ)) :=
   AbsoluteValue.isNonarchimedean_trivial.isUltrametricDist_withAbs
 
@@ -79,7 +87,7 @@ theorem norm_withAbs_trivial_padicInt_le
     exact PadicInt.norm_le_one x.ofAbs
 
 open Classical in
-/-- **Algebraic bijectivity and contractivity do not make `restrictedMap` surjective.** Although
+/-- *Algebraic bijectivity and contractivity do not make {name}`restrictedMap` surjective.* Although
 `WithAbs.equiv AbsoluteValue.trivial : WithAbs AbsoluteValue.trivial ≃+* ℤ_[p]` is a contractive
 ring isomorphism, its induced unit-radius map on restricted univariate power series is not
 surjective. -/
@@ -125,10 +133,10 @@ section BoundedSectionNotIsometry
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The radius `2` is positive. -/
+/-- The radius $`2` is positive. -/
 local instance : Fact (0 < (2 : ℝ)) := ⟨by norm_num⟩
 
-/-- Evaluating `f ∈ ℚ_[p]{Y/2}` at `Y = 0` and `Y = 1` gives a ring homomorphism
+/-- Evaluating `f ∈ ℚ_[p]{Y/2}` at $`Y = 0` and $`Y = 1` gives a ring homomorphism
 `ℚ_[p]{Y/2} →+* ℚ_[p] × ℚ_[p]`. -/
 noncomputable def evalZeroOneHom :
     IsRestricted.subring (R := ℚ_[p]) (fun _ : Fin 1 ↦ (2 : ℝ)) →+* ℚ_[p] × ℚ_[p] :=
@@ -138,7 +146,8 @@ noncomputable def evalZeroOneHom :
     (restrictedEval₂ (RingHom.id ℚ_[p]) (fun _ : Fin 1 ↦ (1 : ℚ_[p]))
       (fun _ ↦ le_rfl) (fun _ ↦ by norm_num))
 
-/-- `evalZeroOneHom` evaluates a restricted series in `ℚ_[p]{Y/2}` at `Y = 0` and `Y = 1`. -/
+/-- {name}`evalZeroOneHom` evaluates a restricted series in `ℚ_[p]{Y/2}` at $`Y = 0` and $`Y = 1`.
+-/
 @[simp]
 theorem evalZeroOneHom_apply
     (f : IsRestricted.subring (R := ℚ_[p]) (fun _ : Fin 1 ↦ (2 : ℝ))) :
@@ -148,15 +157,15 @@ theorem evalZeroOneHom_apply
           (fun _ ↦ le_rfl) (fun _ ↦ by norm_num) f) := by
   rfl
 
-/-- `evalZeroOneHom` is contractive for the Gauss norm at radius `2` and the `max` norm on
-`ℚ_[p] × ℚ_[p]`. -/
+/-- {name}`evalZeroOneHom` is contractive for the Gauss norm at radius $`2` and the {name}`max` norm
+on $`\mathbb{Q}_p \times \mathbb{Q}_p`. -/
 theorem norm_evalZeroOneHom_le
     (f : IsRestricted.subring (R := ℚ_[p]) (fun _ : Fin 1 ↦ (2 : ℝ))) :
     ‖evalZeroOneHom p f‖ ≤ ‖f‖ := by
   rw [evalZeroOneHom_apply, Prod.norm_def]
   exact max_le (norm_constantCoeff_le f) (norm_restrictedEval₂_le _ _ _ _ f)
 
-/-- Linear interpolation `(u, v) ↦ u + (v - u) Y` as an additive homomorphism
+/-- Linear interpolation $`(u, v) \mapsto u + (v - u) Y` as an additive homomorphism
 `ℚ_[p] × ℚ_[p] →+ ℚ_[p]{Y/2}`. -/
 noncomputable def interpZeroOneAddHom :
     ℚ_[p] × ℚ_[p] →+ IsRestricted.subring (R := ℚ_[p]) (fun _ : Fin 1 ↦ (2 : ℝ)) :=
@@ -165,7 +174,7 @@ noncomputable def interpZeroOneAddHom :
       ((algebraMap ℚ_[p] _).toAddMonoidHom.comp
         (AddMonoidHom.snd ℚ_[p] ℚ_[p] - AddMonoidHom.fst ℚ_[p] ℚ_[p]))
 
-/-- `interpZeroOneAddHom` maps `(u, v)` to the linear series `u + (v - u) Y`. -/
+/-- {name}`interpZeroOneAddHom` maps $`(u, v)` to the linear series `u + (v - u) Y`. -/
 @[simp]
 theorem interpZeroOneAddHom_apply (x : ℚ_[p] × ℚ_[p]) :
     interpZeroOneAddHom p x =
@@ -174,14 +183,14 @@ theorem interpZeroOneAddHom_apply (x : ℚ_[p] × ℚ_[p]) :
           (x.2 - x.1) * ⟨X 0, isRestricted_X _ 0⟩ := by
   rfl
 
-/-- `interpZeroOneAddHom` is a right inverse to `evalZeroOneHom`. -/
+/-- {name}`interpZeroOneAddHom` is a right inverse to {name}`evalZeroOneHom`. -/
 theorem rightInverse_interpZeroOneAddHom :
     Function.RightInverse (interpZeroOneAddHom p) (evalZeroOneHom p) := by
   rintro ⟨u, v⟩
   ext <;> simp
 
-/-- `interpZeroOneAddHom` is `2`-bounded for the `max` norm on `ℚ_[p] × ℚ_[p]` and the Gauss norm on
-`ℚ_[p]{Y/2}`. -/
+/-- {name}`interpZeroOneAddHom` is $`2`-bounded for the {name}`max` norm on
+$`\mathbb{Q}_p \times \mathbb{Q}_p` and the Gauss norm on `ℚ_[p]{Y/2}`. -/
 theorem norm_interpZeroOneAddHom_le (x : ℚ_[p] × ℚ_[p]) :
     ‖interpZeroOneAddHom p x‖ ≤ 2 * ‖x‖ := by
   rw [interpZeroOneAddHom_apply]
@@ -199,8 +208,8 @@ theorem norm_interpZeroOneAddHom_le (x : ℚ_[p] × ℚ_[p]) :
     linarith
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hu hv)
 
-/-- Every preimage of `(0, 1)` under `evalZeroOneHom` in `ℚ_[p]{Y/2}` has Gauss norm at least `2`,
-strictly larger than `‖((0, 1) : ℚ_[p] × ℚ_[p])‖ = 1`. -/
+/-- Every preimage of $`(0, 1)` under {name}`evalZeroOneHom` in `ℚ_[p]{Y/2}` has Gauss norm at least
+$`2`, strictly larger than $`\|((0, 1) : \mathbb{Q}_p \times \mathbb{Q}_p)\| = 1`. -/
 private theorem two_le_norm_of_evalZeroOneHom_eq
     {f : IsRestricted.subring (R := ℚ_[p]) (fun _ : Fin 1 ↦ (2 : ℝ))}
     (hf : evalZeroOneHom p f = (0, 1)) : 2 ≤ ‖f‖ := by
@@ -231,8 +240,8 @@ private theorem two_le_norm_of_evalZeroOneHom_eq
   rw [h1, norm_one] at hle
   linarith
 
-/-- For every variable set `σ` and positive polyradius `c : σ → ℝ`, `evalZeroOneHom` induces an open
-quotient map on restricted power series. -/
+/-- For every variable set {lean}`σ` and positive polyradius $`c : \sigma \to \mathbb{R}`,
+{name}`evalZeroOneHom` induces an open quotient map on restricted power series. -/
 theorem isOpenQuotientMap_restrictedMap_evalZeroOneHom
     {σ : Type*} {c : σ → ℝ} [∀ i, Fact (0 < c i)] :
     IsOpenQuotientMap (restrictedMap (c := c) (evalZeroOneHom p)
@@ -240,9 +249,9 @@ theorem isOpenQuotientMap_restrictedMap_evalZeroOneHom
   isOpenQuotientMap_restrictedMap (evalZeroOneHom p) _ fun x ↦
     ⟨interpZeroOneAddHom p x, rightInverse_interpZeroOneAddHom p x, norm_interpZeroOneAddHom_le p x⟩
 
-/-- For every variable set `σ` and polyradius `c : σ → ℝ`,
-`restrictedAddMap (interpZeroOneAddHom p)` is an additive right inverse to
-`restrictedMap (evalZeroOneHom p)`. -/
+/-- For every variable set {lean}`σ` and polyradius $`c : \sigma \to \mathbb{R}`,
+$`\operatorname{restrictedAddMap}(\operatorname{interpZeroOneAddHom}(p))` is an additive right
+inverse to $`\operatorname{restrictedMap}(\operatorname{evalZeroOneHom}(p))`. -/
 theorem rightInverse_restrictedAddMap_interpZeroOneAddHom {σ : Type*} {c : σ → ℝ} :
     Function.RightInverse
       (restrictedAddMap (c := c) (interpZeroOneAddHom p) (norm_interpZeroOneAddHom_le p))
@@ -250,9 +259,10 @@ theorem rightInverse_restrictedAddMap_interpZeroOneAddHom {σ : Type*} {c : σ �
         (fun f ↦ (one_mul ‖f‖).symm ▸ norm_evalZeroOneHom_le p f)) :=
   rightInverse_restrictedAddMap _ _ _ _ (rightInverse_interpZeroOneAddHom p)
 
-/-- For every variable set `σ` and positive polyradius `c : σ → ℝ`, the first-isomorphism
-equivalence induced by `restrictedMap (evalZeroOneHom p)` is **not** an isometry, even though
-`evalZeroOneHom p` admits the `2`-bounded additive section `interpZeroOneAddHom p`. -/
+/-- For every variable set {lean}`σ` and positive polyradius $`c : \sigma \to \mathbb{R}`, the
+first-isomorphism equivalence induced by
+$`\operatorname{restrictedMap}(\operatorname{evalZeroOneHom}(p))` is *not* an isometry, even though
+{lean}`evalZeroOneHom p` admits the $`2`-bounded additive section {lean}`interpZeroOneAddHom p`. -/
 theorem not_isometry_quotientKerEquivOfSurjective_restrictedMap_evalZeroOneHom
     {σ : Type*} {c : σ → ℝ} [∀ i, Fact (0 < c i)] :
     ¬ Isometry (RingHom.quotientKerEquivOfSurjective
@@ -275,10 +285,11 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {τ : Type*} [Finite τ] {d : τ → ℝ} [∀ j, Fact (0 < d j)]
   (I : Ideal (IsRestricted.subring (R := K) d))
 
-/-- **Exact Gauss-norm-attaining lifts over any Tate quotient algebra.** For any ideal `I` of
-`K{Y/d}`, any second variable set `σ`, and any positive polyradius `c : σ → ℝ`, every restricted
-series `G` over `K{Y/d} ⧸ I` lifts along `restrictedMap (Ideal.Quotient.mk I)` to a restricted
-series `F` over `K{Y/d}` of the exact same Gauss norm. -/
+/-- *Exact Gauss-norm-attaining lifts over any Tate quotient algebra.* For any ideal {lean}`I` of
+`K{Y/d}`, any second variable set {lean}`σ`, and any positive polyradius
+$`c : \sigma \to \mathbb{R}`, every restricted series {lean}`G` over `K{Y/d} ⧸ I` lifts along
+{lean}`restrictedMap (Ideal.Quotient.mk I)` to a restricted series $`F` over `K{Y/d}` of the exact
+same Gauss norm. -/
 theorem exists_restrictedMap_mk_eq_and_norm_eq_tateQuotient
     {σ : Type*} {c : σ → ℝ} [∀ i, Fact (0 < c i)]
     (G : IsRestricted.subring (R := IsRestricted.subring (R := K) d ⧸ I) c) :
@@ -301,9 +312,10 @@ example {σ : Type*} {c : σ → ℝ} [∀ i, Fact (0 < c i)] :
       (I.isOpenQuotientMap_restrictedMap_mk (c := c)).surjective) :=
   I.isometry_quotientKerEquivOfSurjective_restrictedMap_mk
 
-/-- **Completed Huber counterpart over Tate quotient algebras.** For any `k : ℕ`, every element of
-the completed Huber algebra `(K{Y/d} ⧸ I)⟨X₁, …, Xₖ⟩` lifts along `weightedMapCompletion` to an
-element of `(K{Y/d})⟨X₁, …, Xₖ⟩` of the exact same compared Gauss norm. -/
+/-- *Completed Huber counterpart over Tate quotient algebras.* For any $`k : \mathbb{N}`, every
+element of the completed Huber algebra `(K{Y/d} ⧸ I)⟨X₁, …, Xₖ⟩` lifts along
+{name}`weightedMapCompletion` to an element of `(K{Y/d})⟨X₁, …, Xₖ⟩` of the exact same compared
+Gauss norm. -/
 theorem exists_weightedMapCompletion_eq_and_norm_eq_tateQuotient {k : ℕ}
     (G : restrictedMvPowerSeriesCompletion k (IsRestricted.subring (R := K) d ⧸ I)) :
     ∃ F : restrictedMvPowerSeriesCompletion k (IsRestricted.subring (R := K) d),

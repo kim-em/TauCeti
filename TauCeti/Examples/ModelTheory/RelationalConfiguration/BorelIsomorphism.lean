@@ -9,18 +9,22 @@ public import Mathlib.Analysis.Real.Cardinality
 public import TauCeti.ModelTheory.RelationalConfiguration.BorelIsomorphism
 public import TauCeti.ModelTheory.Scott.Unary
 
+set_option doc.verso true
+
 /-!
 # Examples: Borel isomorphism needs countably many relation symbols
 
-Take a unary predicate `P_r` for every real `r` and the carrier `ℕ`. Every structure in this
-language has Scott height at most `ω`, so on `ℕ` isomorphism is back-and-forth equivalence at the
-countable level `ω`. Yet isomorphism is not Borel, as there are uncountably many relation symbols.
-So the characterisation `TauCeti.RelationalConfiguration.measurableSet_iso_inter_iff_exists_bfLevel`
-of Borel isomorphism by one countable level fails without its countability hypothesis.
+Take a unary predicate $`P_r` for every real $`r` and the carrier $`\mathbb{N}`. Every structure in
+this language has Scott height at most $`\omega`, so on $`\mathbb{N}` isomorphism is back-and-forth
+equivalence at the countable level $`\omega`. Yet isomorphism is not Borel, as there are uncountably
+many relation symbols. So the characterisation
+{name}`TauCeti.RelationalConfiguration.measurableSet_iso_inter_iff_exists_bfLevel` of Borel
+isomorphism by one countable level fails without its countability hypothesis.
 
-With a binary relation symbol `R_r` for every real `r` instead, the configurations on `ℕ` whose
-decoded structure has internal stabilization ordinal `0` do not form a Borel set, so the Borel
-strata `TauCeti.RelationalConfiguration.measurableSet_setOf_selfStabilizationOrdinal_le` need the
+With a binary relation symbol $`R_r` for every real $`r` instead, the configurations on
+$`\mathbb{N}` whose decoded structure has internal stabilization ordinal $`0` do not form a Borel
+set, so the Borel strata
+{name}`TauCeti.RelationalConfiguration.measurableSet_setOf_selfStabilizationOrdinal_le` need the
 countability hypothesis too.
 -/
 
@@ -35,7 +39,7 @@ namespace TauCeti.Examples.BorelIsomorphism
 inductive RealPredicateRel : ℕ → Type
   | pred : ℝ → RealPredicateRel 1
 
-/-- The relational language with one unary predicate `P_r` for each real number `r`. -/
+/-- The relational language with one unary predicate $`P_r` for each real number $`r`. -/
 def realPredicateLanguage : Language := ⟨fun _ => Empty, RealPredicateRel⟩
   deriving IsRelational
 
@@ -51,7 +55,7 @@ instance : Uncountable (Σ n, realPredicateLanguage.Relations n) :=
 inductive RealRelationRel : ℕ → Type
   | rel : ℝ → RealRelationRel 2
 
-/-- The relational language with one binary relation symbol `R_r` for each real number `r`. -/
+/-- The relational language with one binary relation symbol $`R_r` for each real number $`r`. -/
 def realRelationLanguage : Language := ⟨fun _ => Empty, RealRelationRel⟩
   deriving IsRelational
 

@@ -8,32 +8,36 @@ module
 import TauCeti.RingTheory.Almost.BasicSetup
 import Mathlib.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Examples of basic setups
 
 These examples test the basic setups of almost mathematics on their degenerate members, the
-classical setup `(V, V)` and the zero setup `(V, 0)`, and on concrete computations over `ℤ`:
+classical setup $`(V, V)` and the zero setup $`(V, 0)`, and on concrete computations over
+$`\mathbb{Z}`:
 
-* the multiplication maps `m~ → V` and `m~ → m` are computed on explicit tensors, and are
-  bijective onto `m` for the classical and the zero setups, while `m~` vanishes for the zero setup;
-* the residue module `V ⧸ m` is almost zero for every setup, as are submodules, quotients and
-  isomorphic copies of almost zero modules, while `ℤ` is not almost zero for the
+* the multiplication maps $`\tilde{m} \to V` and $`\tilde{m} \to m` are computed on explicit
+  tensors, and are bijective onto $`m` for the classical and the zero setups, while $`\tilde{m}`
+  vanishes for the zero setup;
+* the residue module $`V / m` is almost zero for every setup, as are submodules, quotients and
+  isomorphic copies of almost zero modules, while $`\mathbb{Z}` is not almost zero for the
   classical setup;
-* the inclusion `m → V` is always an almost isomorphism, every map is one for the zero setup, and
-  multiplication by `2` on `ℤ` is not one for the classical setup;
+* the inclusion $`m \to V` is always an almost isomorphism, every map is one for the zero setup, and
+  multiplication by $`2` on $`\mathbb{Z}` is not one for the classical setup;
 * the classical and the zero setups satisfy conditions (A) and (B);
-* the maximal ideal of `ℤ_[p]` is not idempotent, so it underlies no basic setup.
+* the maximal ideal of $`\mathbb{Z}_p` is not idempotent, so it underlies no basic setup.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.1.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.1.
 -/
 
 open TensorProduct TauCeti.Almost TauCeti.Almost.BasicSetup
 
 variable {V : Type*} [CommRing V]
 
-/-! ### The module `m~` and its multiplication maps -/
+/-! ### The module $`\tilde{m}` and its multiplication maps -/
 
 -- Over the classical setup `(ℤ, ℤ)`, `2 ⊗ 3 + 5 ⊗ 7 ↦ 2 * 3 + 5 * 7 = 41`.
 example : (classical ℤ).tildeMul

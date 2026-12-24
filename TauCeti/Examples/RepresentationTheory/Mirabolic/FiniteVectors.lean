@@ -11,20 +11,24 @@ import Mathlib.Analysis.Normed.Ring.Ultra
 import Mathlib.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
-# A compactly supported `P`-finite function on `ℚ_p`
+# A compactly supported $`P`-finite function on $`\mathbb{Q}_p`
 
-The mirabolic group `P(ℚ_p)` acts on the functions `ℚ_p → L` by translating the argument,
-`(g f)(x) = f(g⁻¹ x)` (`Representation.funLeft` of the trivial representation). The function
-`f = p · 1_{pℤ_p} - 1_{ℤ_p}` is a nonzero vector of `Π_c^{P-fin}` for this action:
+The mirabolic group $`P(\mathbb{Q}_p)` acts on the functions $`\mathbb{Q}_p \to L` by translating
+the argument, $`(g f)(x) = f(g^{-1} x)` ({name}`Representation.funLeft` of the trivial
+representation). The function $`f = p \cdot 1_{p\mathbb{Z}_p} - 1_{\mathbb{Z}_p}` is a nonzero
+vector of $`\Pi_c^{P\text{-fin}}` for this action:
 
-* it is invariant under `u(p)` and under `diag(ℤ_p^×, 1)`, so it is `P`-finite;
-* `∑_{i < p} u(i) f = 0`, because every `x ∈ ℤ_p` lies in exactly one of the cosets `i + pℤ_p`
-  with `0 ≤ i < p`; so `f` has infinite slope.
+* it is invariant under $`u(p)` and under $`\operatorname{diag}(\mathbb{Z}_p^\times, 1)`, so it is
+  $`P`-finite;
+* $`\sum_{i < p} u(i) f = 0`, because every $`x \in \mathbb{Z}_p` lies in exactly one of the cosets
+  $`i + p\mathbb{Z}_p` with $`0 \le i < p`; so $`f` has infinite slope.
 
-By contrast, `1_{ℤ_p}` is also invariant under `u(1)` and `diag(ℤ_p^×, 1)`, but
-`∑_{i < p^n} u(i)` multiplies it by `p^n`, as in the trivial representation
-(`Representation.infiniteSlope_trivial`).
+By contrast, $`1_{\mathbb{Z}_p}` is also invariant under $`u(1)` and
+$`\operatorname{diag}(\mathbb{Z}_p^\times, 1)`, but $`\sum_{i < p^n} u(i)` multiplies it by $`p^n`,
+as in the trivial representation ({name}`Representation.infiniteSlope_trivial`).
 -/
 
 public section
@@ -36,20 +40,20 @@ open Finset Multiplicative SemidirectProduct
 variable {p : ℕ} [Fact p.Prime] {L : Type*} [Field L]
 
 variable (p L) in
-/-- The function `p · 1_{pℤ_p} - 1_{ℤ_p}` on `ℚ_p`. -/
+/-- The function $`p \cdot 1_{p\mathbb{Z}_p} - 1_{\mathbb{Z}_p}` on $`\mathbb{Q}_p`. -/
 noncomputable def indicatorDiff (x : ℚ_[p]) : L :=
   (if ‖x‖ < 1 then (p : L) else 0) - if ‖x‖ ≤ 1 then 1 else 0
 
-/-- The translation action of `P(ℚ_p)` on the functions `ℚ_p → L`. -/
+/-- The translation action of $`P(\mathbb{Q}_p)` on the functions $`\mathbb{Q}_p \to L`. -/
 noncomputable abbrev translationRep :
     Representation L (AffineGroup ℚ_[p]) (ℚ_[p] → L) :=
   (Representation.trivial L (AffineGroup ℚ_[p]) L).funLeft ℚ_[p]
 
-/-- `indicatorDiff` is nonzero: its value at `1` is `-1`. -/
+/-- {name}`indicatorDiff` is nonzero: its value at $`1` is $`-1`. -/
 theorem indicatorDiff_ne_zero : indicatorDiff p L ≠ 0 := fun h ↦ by
   simpa [indicatorDiff] using congrFun h 1
 
-/-- Adding an element of `pℤ_p` does not change `indicatorDiff`. -/
+/-- Adding an element of $`p\mathbb{Z}_p` does not change {name}`indicatorDiff`. -/
 private lemma indicatorDiff_add {c : ℚ_[p]} (hc : ‖c‖ < 1) (x : ℚ_[p]) :
     indicatorDiff p L (c + x) = indicatorDiff p L x := by
   have hlt : ‖c + x‖ < 1 ↔ ‖x‖ < 1 := by
@@ -63,7 +67,7 @@ private lemma indicatorDiff_add {c : ℚ_[p]} (hc : ‖c‖ < 1) (x : ℚ_[p]) :
       (max_le h (by simpa using hc.le))
   simp only [indicatorDiff, hlt, hle]
 
-/-- For `x ∈ ℤ_p`, exactly one `i < p` has `x - i ∈ pℤ_p`. -/
+/-- For $`x \in \mathbb{Z}_p`, exactly one $`i < p` has $`x - i \in p\mathbb{Z}_p`. -/
 private lemma sum_ite_norm_neg_natCast_add_lt_one {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) :
     ∑ i ∈ range p, (if ‖-(i : ℚ_[p]) + x‖ < 1 then (p : L) else 0) = p := by
   set z : ℤ_[p] := Padic.lift x hx
@@ -81,7 +85,7 @@ private lemma sum_ite_norm_neg_natCast_add_lt_one {x : ℚ_[p]} (hx : ‖x‖ �
   rw [sum_congr rfl fun i hi ↦ if_congr (h i hi) rfl rfl, sum_ite_eq' (range p)]
   simp only [mem_range, ZMod.val_lt, ↓reduceIte]
 
-/-- `∑_{i < p} u(i)` kills `indicatorDiff`. -/
+/-- $`\sum_{i < p} u(i)` kills {name}`indicatorDiff`. -/
 private lemma sum_indicatorDiff_neg_natCast_add (x : ℚ_[p]) :
     ∑ i ∈ range p, indicatorDiff p L (-(i : ℚ_[p]) + x) = 0 := by
   by_cases hx : ‖x‖ ≤ 1
@@ -100,8 +104,8 @@ private lemma sum_indicatorDiff_neg_natCast_add (x : ℚ_[p]) :
     refine sum_eq_zero fun i _ ↦ ?_
     simp [indicatorDiff, hgt i, (not_le.mp (hgt i)).not_gt]
 
-/-- The function `p · 1_{pℤ_p} - 1_{ℤ_p}` lies in `Π_c^{P-fin}` for the translation action of
-`P(ℚ_p)` on functions on `ℚ_p`. -/
+/-- The function $`p \cdot 1_{p\mathbb{Z}_p} - 1_{\mathbb{Z}_p}` lies in $`\Pi_c^{P\text{-fin}}` for
+the translation action of $`P(\mathbb{Q}_p)` on functions on $`\mathbb{Q}_p`. -/
 theorem indicatorDiff_mem_compactMirabolicFinite :
     indicatorDiff p L ∈ (translationRep (p := p) (L := L)).compactMirabolicFinite := by
   rw [Representation.compactMirabolicFinite_eq_inf, Submodule.mem_inf,

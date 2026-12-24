@@ -10,10 +10,12 @@ public import TauCeti.RingTheory.Dagger.Omega.Kaehler
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.Unramified.Field
 
+set_option doc.verso true
+
 /-!
 # Differentials of a doubled dagger origin
 
-The quotient presentation retains the relation `d(X²) = 2X dX`, not `dX = 0`.
+The quotient presentation retains the relation $`d(X^2) = 2X\,dX`, not $`dX = 0`.
 In characteristic two the relation vanishes entirely: the differentials of the doubled origin
 are the base change of the free differential module of the disc. The same finiteness instance
 also applies to the zero algebra.
@@ -59,7 +61,8 @@ example (a : W) :
     (Omega.quotientEquiv K W I).symm (Omega.d K B (Ideal.Quotient.mk I a)) =
       Submodule.Quotient.mk ((1 : B) ⊗ₜ[W] Omega.d K W a) := by simp
 
-/-- In characteristic two, quotienting the dagger disc by `X²` imposes no differential relation. -/
+/-- In characteristic two, quotienting the dagger disc by $`X^2` imposes no differential relation.
+-/
 theorem injective_quotientMap_doubledOrigin_of_charTwo [CharP K 2] :
     Function.Injective (Omega.quotientMap K W I) := by
   rw [← LinearMap.ker_eq_bot, Omega.ker_quotientMap,

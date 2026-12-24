@@ -7,14 +7,17 @@ module
 
 public import TauCeti.ModelTheory.SequentCalculus.Valid
 
+set_option doc.verso true
+
 /-!
 # Examples: valid formulas, disjunctions and tautologies
 
-* For a nullary relation atom `p`, the disjunction of `p` and `¬p` is a tautology, hence valid.
-* For a term `t`, the equation `t = t` is valid, while the one-element disjunction of `t = t` is
-  not a tautology: a truth assignment may make the atom `t = t` false. So the equivalence of
+* For a nullary relation atom $`p`, the disjunction of $`p` and $`\neg p` is a tautology, hence
+  valid.
+* For a term $`t`, the equation $`t = t` is valid, while the one-element disjunction of $`t = t` is
+  not a tautology: a truth assignment may make the atom $`t = t` false. So the equivalence of
   validity and tautology for quantifier-free formulas needs them to be equality-free.
-* The empty disjunction is `⊥`, which is not valid.
+* The empty disjunction is $`\bot`, which is not valid.
 -/
 
 public section

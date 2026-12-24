@@ -7,39 +7,50 @@ module
 
 public import TauCeti.ModelTheory.Counting.EquivalenceRelation
 import Mathlib.SetTheory.Cardinal.Continuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Few classes below a limit level do not bound the classes at the limit
 
-Back-and-forth equivalence at a limit depth `λ` is equivalence at every depth below `λ`, so a
-class at depth `λ` is a coherent choice of one class at each smaller depth. Countably many classes
-at every depth below `λ` therefore do not bound the classes at `λ`, since a countable product of
-countable sets can have the size of the continuum. This file checks this on the models on `ℕ` of
-`TauCeti.equivalenceRelationSentence`, in the language of graphs.
+Back-and-forth equivalence at a limit depth $`\lambda` is equivalence at every depth below
+$`\lambda`, so a class at depth $`\lambda` is a coherent choice of one class at each smaller depth.
+Countably many classes at every depth below $`\lambda` therefore do not bound the classes at
+$`\lambda`, since a countable product of countable sets can have the size of the continuum. This
+file checks this on the models on $`\mathbb{N}` of {name}`TauCeti.equivalenceRelationSentence`, in
+the language of graphs.
 
-The language of graphs has a single relation symbol, so at every finite depth the codes on `ℕ`
-fall into finitely many back-and-forth classes
-(`TauCeti.RelationalConfiguration.finite_quotient_bfEquivSetoid_natCast`), and so do the models of
-the sentence (`finite_quotient_comap_bfEquivSetoid_natCast`). But the Cantor family
-`TauCeti.equivalenceRelationCantorFamily` of models is injective up to equivalence at depth `ω`
-(`TauCeti.bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff`): a class with exactly
-`k + 2` elements is seen at depth `k + 3`. So the models meet continuum many classes at depth `ω`
-(`mk_quotient_comap_bfEquivSetoid_omega0`).
+The language of graphs has a single relation symbol, so at every finite depth the codes on
+$`\mathbb{N}` fall into finitely many back-and-forth classes
+({name}`TauCeti.RelationalConfiguration.finite_quotient_bfEquivSetoid_natCast`), and so do the
+models of the sentence
+({forward (full := TauCeti.LimitLevelExamples.finite_quotient_comap_bfEquivSetoid_natCast)}`finite_quotient_comap_bfEquivSetoid_natCast`).
+But the Cantor family {name}`TauCeti.equivalenceRelationCantorFamily` of models is injective up to
+equivalence at depth $`\omega`
+({name}`TauCeti.bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff`): a class with exactly
+$`k + 2` elements is seen at depth $`k + 3`. So the models meet continuum many classes at depth
+$`\omega`
+({forward (full := TauCeti.LimitLevelExamples.mk_quotient_comap_bfEquivSetoid_omega0)}`mk_quotient_comap_bfEquivSetoid_omega0`).
 
-In the level-by-level smallness conditions `TauCeti.BFSmall`, depth `0` and the successor steps are
-controlled by counting, and the limit depths by isolation (`Setoid.IsolatedBy`): every point must
-be pinned, up to equivalence at the limit depth, by its class at some smaller depth. Isolation
-fails here at depth `ω` (`not_isolatedBy_comap_bfEquivSetoid_omega0`), and it is exactly the
-hypothesis that closes the gap between the finite depths and the limit.
+In the level-by-level smallness conditions {name}`TauCeti.BFSmall`, depth $`0` and the successor
+steps are controlled by counting, and the limit depths by isolation ({name}`Setoid.IsolatedBy`):
+every point must be pinned, up to equivalence at the limit depth, by its class at some smaller
+depth. Isolation fails here at depth $`\omega`
+({forward (full := TauCeti.LimitLevelExamples.not_isolatedBy_comap_bfEquivSetoid_omega0)}`not_isolatedBy_comap_bfEquivSetoid_omega0`),
+and it is exactly the hypothesis that closes the gap between the finite depths and the limit.
 
 ## Main results
 
-All in the namespace `TauCeti.LimitLevelExamples`, for the models on `ℕ` of
-`TauCeti.equivalenceRelationSentence`:
+All declared in this file's namespace, for the models on $`\mathbb{N}` of
+{name}`TauCeti.equivalenceRelationSentence`:
 
-* `finite_quotient_comap_bfEquivSetoid_natCast`: finitely many classes at every finite depth.
-* `mk_quotient_comap_bfEquivSetoid_omega0`: continuum many classes at depth `ω`.
-* `not_isolatedBy_comap_bfEquivSetoid_omega0`: depth `ω` is not isolated by the finite depths.
+* {forward (full := TauCeti.LimitLevelExamples.finite_quotient_comap_bfEquivSetoid_natCast)}`finite_quotient_comap_bfEquivSetoid_natCast`:
+  finitely many classes at every finite depth.
+* {forward (full := TauCeti.LimitLevelExamples.mk_quotient_comap_bfEquivSetoid_omega0)}`mk_quotient_comap_bfEquivSetoid_omega0`:
+  continuum many classes at depth $`\omega`.
+* {forward (full := TauCeti.LimitLevelExamples.not_isolatedBy_comap_bfEquivSetoid_omega0)}`not_isolatedBy_comap_bfEquivSetoid_omega0`:
+  depth $`\omega` is not isolated by the finite depths.
 -/
 
 public section
@@ -50,8 +61,8 @@ namespace TauCeti.LimitLevelExamples
 
 open RelationalConfiguration
 
-/-- At every finite depth, the models on `ℕ` of `equivalenceRelationSentence` fall into finitely
-many back-and-forth classes. -/
+/-- At every finite depth, the models on $`\mathbb{N}` of {name}`equivalenceRelationSentence` fall
+into finitely many back-and-forth classes. -/
 theorem finite_quotient_comap_bfEquivSetoid_natCast (k : ℕ) :
     Finite (Quotient ((bfEquivSetoid Language.graph ℕ (k : Ordinal.{0})).comap
       (Subtype.val : modelsOf (V := ℕ) equivalenceRelationSentence → _))) := by
@@ -59,8 +70,8 @@ theorem finite_quotient_comap_bfEquivSetoid_natCast (k : ℕ) :
     finite_quotient_bfEquivSetoid_natCast k
   exact Finite.of_equiv _ (Setoid.comapQuotientEquiv _ _).symm
 
-/-- The models on `ℕ` of `equivalenceRelationSentence` meet continuum many back-and-forth classes
-at depth `ω`. -/
+/-- The models on $`\mathbb{N}` of {name}`equivalenceRelationSentence` meet continuum many
+back-and-forth classes at depth $`\omega`. -/
 theorem mk_quotient_comap_bfEquivSetoid_omega0 :
     #(Quotient ((bfEquivSetoid Language.graph ℕ Ordinal.omega0.{0}).comap
       (Subtype.val : modelsOf (V := ℕ) equivalenceRelationSentence → _))) = 𝔠 :=
@@ -70,8 +81,8 @@ theorem mk_quotient_comap_bfEquivSetoid_omega0 :
       equivalenceRelationCantorFamily_mem_modelsOf, fun _ _ hne h =>
         hne (bfEquivSetoid_omega0_equivalenceRelationCantorFamily_iff.1 h)⟩
 
-/-- On the models on `ℕ` of `equivalenceRelationSentence`, back-and-forth equivalence at depth
-`ω` is not isolated by the finite depths. -/
+/-- On the models on $`\mathbb{N}` of {name}`equivalenceRelationSentence`, back-and-forth
+equivalence at depth $`\omega` is not isolated by the finite depths. -/
 theorem not_isolatedBy_comap_bfEquivSetoid_omega0 :
     ¬ ((bfEquivSetoid Language.graph ℕ Ordinal.omega0.{0}).comap
         (Subtype.val : modelsOf (V := ℕ) equivalenceRelationSentence → _)).IsolatedBy

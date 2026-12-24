@@ -8,15 +8,19 @@ module
 public import TauCeti.RepresentationTheory.Compact.LocallyConvex.IsotypicProjector.Basic
 import TauCeti.RepresentationTheory.Compact.Invariants
 
+set_option doc.verso true
+
 /-!
 # Locally convex representations of compact groups: checks
 
-Checks for `ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace` and
-`ContRepresentation.locallyConvexIsotypicProjector` on the space `ℕ → ℂ` with its product
-topology. This space is complete, Hausdorff and locally convex but has no compatible norm, so
-neither the Banach density theorem nor the Bochner integral formula for the projector applies to it.
+Checks for {name}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace` and
+{name}`ContRepresentation.locallyConvexIsotypicProjector` on the space $`\mathbb{N} \to \mathbb{C}`
+with its product topology. This space is complete, Hausdorff and locally convex but has no
+compatible norm, so neither the Banach density theorem nor the Bochner integral formula for the
+projector applies to it.
 
-* The density theorem applies to the trivial representation of any compact group on `ℕ → ℂ`.
+* The density theorem applies to the trivial representation of any compact group on
+  $`\mathbb{N} \to \mathbb{C}`.
 * On the trivial representation, the projector of the trivial one-dimensional representation is
   the identity.
 * On the trivial representation, the projector of a representation without nonzero invariant
@@ -41,7 +45,9 @@ example : Dense ((trivial ℂ G (ℕ → ℂ)).toRepresentation.gFiniteSubmodule
 
 variable [MeasurableSpace G] [BorelSpace G]
 
-/-- On the trivial representation, `e_σ v = (∫ g, dim(σ) conj(χ_σ g)) • v`. -/
+/-- On the trivial representation,
+$`e_\sigma(v) = \left(\int \dim(\sigma) \operatorname{conj}(\chi_\sigma(g)) \, dg\right) \cdot v`.
+-/
 theorem locallyConvexIsotypicProjector_trivial_apply {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℂ W] [FiniteDimensional ℂ W] (σ : ContRepresentation ℂ G W) (hσ : Continuous σ)
     (v : ℕ → ℂ) :
@@ -53,7 +59,7 @@ theorem locallyConvexIsotypicProjector_trivial_apply {W : Type*} [NormedAddCommG
   exact congrArg (ContinuousMap.compactIntegral _)
     (ContinuousMap.ext fun g ↦ by simp [trivial_apply])
 
-/-- **The trivial isotypic projector of the trivial representation is the identity.** -/
+/-- *The trivial isotypic projector of the trivial representation is the identity.* -/
 example (v : ℕ → ℂ) :
     locallyConvexIsotypicProjector (trivial ℂ G (ℕ → ℂ)) (continuous_apply_prod_trivial ℂ G _)
       (trivial ℂ G ℂ) (continuous_trivial ℂ G ℂ) v = v := by
@@ -63,8 +69,8 @@ example (v : ℕ → ℂ) :
     simp [isotypicKernel_apply]
   simp [hk]
 
-/-- **Isotypic projectors of representations without invariants vanish on the trivial
-representation**: for `σ` with no nonzero invariant vector, such as a nontrivial irreducible
+/-- *Isotypic projectors of representations without invariants vanish on the trivial
+representation*: for `σ` with no nonzero invariant vector, such as a nontrivial irreducible
 representation, `∫ χ_σ = dim σ^G = 0`. -/
 example {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
     (σ : ContRepresentation ℂ G W) (hσ : Continuous σ) (h : σ.invariants = ⊥) (v : ℕ → ℂ) :

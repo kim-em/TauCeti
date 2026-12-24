@@ -11,19 +11,21 @@ public import TauCeti.Algebra.Group.Conj
 public import TauCeti.RepresentationTheory.CharacterTable.SameBlock
 import TauCeti.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the block congruence of complex characters
 
-These examples compute `TauCeti.SameBlock` on the characters of `C₃` and `S₃`:
+These examples compute {name}`TauCeti.SameBlock` on the characters of $`C_3` and $`S_3`:
 
-* on `C₃`, modulo a proper ideal containing `2`, a faithful linear character is not congruent to
-  the trivial one: their difference `ζ₃ − 1` at a generator has norm `3`;
-* on `C₃`, modulo a prime ideal containing `3`, every linear character is congruent to the trivial
-  one, since `(1 − ζ₃)² = −3ζ₃`;
-* on `S₃`, modulo an ideal containing `2`, the sign character is congruent to the trivial one,
-  whereas modulo a proper ideal containing `2` the standard character is not: on the class of the
-  three transpositions the difference is `3 (0 − 1) = −3`; modulo an ideal containing `3` it is,
-  the difference on the two `3`-cycles being `2 (−1/2 − 1) = −3`.
+* on $`C_3`, modulo a proper ideal containing $`2`, a faithful linear character is not congruent to
+  the trivial one: their difference $`\zeta_3 - 1` at a generator has norm $`3`;
+* on $`C_3`, modulo a prime ideal containing $`3`, every linear character is congruent to the
+  trivial one, since $`(1 - \zeta_3)^2 = -3\zeta_3`;
+* on $`S_3`, modulo an ideal containing $`2`, the sign character is congruent to the trivial one,
+  whereas modulo a proper ideal containing $`2` the standard character is not: on the class of the
+  three transpositions the difference is $`3 (0 - 1) = -3`; modulo an ideal containing $`3` it is,
+  the difference on the two $`3`-cycles being $`2 (-1/2 - 1) = -3`.
 -/
 
 public section

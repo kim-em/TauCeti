@@ -7,13 +7,15 @@ module
 
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Examples of Noetherian adic completions
 
-The completions of `ℤ` along `(p)` and of `k[t]` along `(t)` are Noetherian by the completion
-instance. The polynomial ring `k[X₀, X₁, …]` is complete for the finitely generated zero ideal but
-is not Noetherian, so the hypothesis that `R ⧸ I` be Noetherian cannot be dropped from
-`Ideal.isNoetherianRing_of_isAdicComplete`.
+The completions of $`\mathbb{Z}` along $`(p)` and of $`k[t]` along $`(t)` are Noetherian by the
+completion instance. The polynomial ring $`k[X_0, X_1, \ldots]` is complete for the finitely
+generated zero ideal but is not Noetherian, so the hypothesis that $`R / I` be Noetherian cannot be
+dropped from {name}`Ideal.isNoetherianRing_of_isAdicComplete`.
 -/
 
 open MvPolynomial

@@ -8,13 +8,16 @@ module
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.FirstCongruence
 import TauCeti.NumberTheory.Padics.SpecialLinearGroup.PeterWeyl
 
-/-!
-# Regression example: the algebraic Peter–Weyl theorem on `G₁^m`
+set_option doc.verso true
 
-This example checks from a downstream module that, for every prime `p` (including `p = 2`) and
-the product `G₁^m ≤ SL₂(ℤ_p)^m` of first congruence subgroups, there is a surjective
-`ℚ_p`-algebra map `ℚ_p ⊗ ℤ_p[[G₁^m]] → End(⨂ᵢ Sym^{kᵢ}(ℚ_p²))` through which each group element
-acts by the algebraic representation.
+/-!
+# Regression example: the algebraic Peter–Weyl theorem on $`G_1^m`
+
+This example checks from a downstream module that, for every prime $`p` (including $`p = 2`) and the
+product $`G_1^m \le \operatorname{SL}_2(\mathbb{Z}_p)^m` of first congruence subgroups, there is a
+surjective $`\mathbb{Q}_p`-algebra map
+$`\mathbb{Q}_p \otimes \mathbb{Z}_p[[G_1^m]] \to \operatorname{End}\left(\bigotimes_i \operatorname{Sym}^{k_i}(\mathbb{Q}_p^2)\right)`
+through which each group element acts by the algebraic representation.
 -/
 
 open Matrix TauCeti

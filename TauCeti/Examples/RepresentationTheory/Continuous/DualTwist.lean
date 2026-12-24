@@ -10,14 +10,17 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations
 
+set_option doc.verso true
+
 /-!
 # Examples: contragredients of character lines and the inverse transpose
 
-* The dual of `ofCharacter χ` is `ofCharacter χ⁻¹`.
-* It is not `ofCharacter χ` unless `χ = χ⁻¹`: a dual defined by the transpose without the inverse
-  would return `χ` itself.
-* The transpose `g ↦ gᵀ` is not multiplicative on `GL₂(𝔽₂) ≅ S₃` (it is an anti-homomorphism), so
-  the dual of a framed representation needs the inverse transpose.
+* The dual of $`\operatorname{ofCharacter}(\chi)` is $`\operatorname{ofCharacter}(\chi^{-1})`.
+* It is not $`\operatorname{ofCharacter}(\chi)` unless $`\chi = \chi^{-1}`: a dual defined by the
+  transpose without the inverse would return $`\chi` itself.
+* The transpose $`g \mapsto g^T` is not multiplicative on
+  $`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3` (it is an anti-homomorphism), so the dual of a
+  framed representation needs the inverse transpose.
 -/
 
 open TauCeti ContinuousRep

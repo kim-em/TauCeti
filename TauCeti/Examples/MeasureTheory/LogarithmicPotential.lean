@@ -7,6 +7,8 @@ module
 
 import TauCeti.MeasureTheory.Measure.LogarithmicPotential.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithmic-potential regression
 

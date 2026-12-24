@@ -7,11 +7,13 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Line
 
+set_option doc.verso true
+
 /-!
 # The Arakelov degree of a hermitian line: examples
 
-Over `ℚ`, the trivial lines with generator norms `e^{-a}` and `e^{-b}` have degrees `a` and `b`,
-and their tensor product has degree `a + b`.
+Over $`\mathbb{Q}`, the trivial lines with generator norms $`e^{-a}` and $`e^{-b}` have degrees $`a`
+and $`b`, and their tensor product has degree $`a + b`.
 -/
 
 public section

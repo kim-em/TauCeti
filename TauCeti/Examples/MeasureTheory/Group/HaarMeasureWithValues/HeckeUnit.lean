@@ -11,14 +11,17 @@ public import Mathlib.NumberTheory.Padics.ProperSpace
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.HeckeUnit
 public import TauCeti.Topology.Algebra.Nonarchimedean.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples: identity elements for convolution
 
-* On the discrete group `Multiplicative (ZMod 3)` with counting volume (`μ({1}) = 1`), the point
-  mass at its identity `1` (the element `0` of `ZMod 3`) is a two-sided identity for convolution
-  on `C_c^∞(Multiplicative (ZMod 3), ℤ)`.
-* On `ℤ_p`, which is not discrete, no element of `C_c^∞(ℤ_p, ℚ)` is a left identity for
-  convolution, for any `ℚ`-valued Haar measure.
+* On the discrete group {lean}`Multiplicative (ZMod 3)` with counting volume ($`\mu(\{1\}) = 1`),
+  the point mass at its identity $`1` (the element $`0` of {lean}`ZMod 3`) is a two-sided identity
+  for convolution on
+  $`C_c^{\infty}(\operatorname{Multiplicative}(\operatorname{ZMod}(3)), \mathbb{Z})`.
+* On $`\mathbb{Z}_p`, which is not discrete, no element of $`C_c^{\infty}(\mathbb{Z}_p, \mathbb{Q})`
+  is a left identity for convolution, for any $`\mathbb{Q}`-valued Haar measure.
 -/
 
 public section

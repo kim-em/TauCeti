@@ -7,29 +7,32 @@ module
 
 import TauCeti.RingTheory.Almost.ShriekShriek
 
+set_option doc.verso true
+
 /-!
-# Examples of the unitisation `B_!!`
+# Examples of the unitisation $`B_{!!}`
 
-These examples test the unitisation `R_!! = (V ⊕ m~ ⊗[V] R) ⧸ I` of
-`TauCeti.Almost.BasicSetup.ShriekShriek` and the functor `B ↦ B_!!` of
-`TauCeti.Almost.Algebra.shriekShriek`:
+These examples test the unitisation $`R_{!!} = (V \oplus \tilde{m} \otimes_V R) / I` of
+{name}`TauCeti.Almost.BasicSetup.ShriekShriek` and the functor $`B \mapsto B_{!!}` of
+{name}`TauCeti.Almost.Algebra.shriekShriek`:
 
-* in the classical setup `(ℤ, ℤ)`, adding the relations of `2 ⊗ 3` and `5 ⊗ 7` gives the element
-  `(41, -(2 ⊗ 3 + 5 ⊗ 7) ⊗ 1)` of `ℤ ⊕ ℤ_!`;
-* for every setup, `V_!! → V` is bijective, and so is `((V^a)_*)_!! → V`: the unitisation of the
-  almost algebra `V^a` is `V`;
-* in the classical setup, `R_!! → R` is bijective for every `R`, and so is `B_!! → B_*` for every
-  almost algebra `B`;
-* in the zero setup, `R_! = 0` and `V → R_!!` is bijective for every `R`;
+* in the classical setup $`(\mathbb{Z}, \mathbb{Z})`, adding the relations of $`2 \otimes 3` and
+  $`5 \otimes 7` gives the element $`(41, -(2 \otimes 3 + 5 \otimes 7) \otimes 1)` of
+  $`\mathbb{Z} \oplus \mathbb{Z}_!`;
+* for every setup, $`V_{!!} \to V` is bijective, and so is $`((V^a)_*)_{!!} \to V`: the unitisation
+  of the almost algebra $`V^a` is $`V`;
+* in the classical setup, $`R_{!!} \to R` is bijective for every $`R`, and so is $`B_{!!} \to B_*`
+  for every almost algebra $`B`;
+* in the zero setup, $`R_! = 0` and $`V \to R_{!!}` is bijective for every $`R`;
 * the classical, zero-setup and unit-algebra cases are exact, and so is every almost algebra in
   the classical setup.
 
-The adjunction counit is invertible at the unit algebra and at all classical algebras.
-In the zero setup it need not be invertible, as the product algebra `ℤ × ℤ` shows.
+The adjunction counit is invertible at the unit algebra and at all classical algebras. In the zero
+setup it need not be invertible, as the product algebra $`\mathbb{Z} \times \mathbb{Z}` shows.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2.
 -/
 
 open CategoryTheory TensorProduct TauCeti.Almost TauCeti.Almost.BasicSetup

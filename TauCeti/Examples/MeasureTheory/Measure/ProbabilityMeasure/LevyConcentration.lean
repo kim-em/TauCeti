@@ -8,16 +8,19 @@ module
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.LevyConcentration
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 
+set_option doc.verso true
+
 /-!
 # Checks: the concentration function of a real law
 
-These examples check the concentration function `Q(ν, δ) = sup_u ν((u - δ, u + δ))` on two laws.
+These examples check the concentration function
+$`Q(\nu, \delta) = \sup_u \nu((u - \delta, u + \delta))` on two laws.
 
-* A point mass has `Q = 0` at radius `0`, because the interval `(u, u)` is empty, and `Q = 1` at
+* A point mass has $`Q = 0` at radius $`0`, because the interval $`(u, u)` is empty, and $`Q = 1` at
   each positive radius.
-* The law with atoms of mass `1/2` at `0` and at `1` has `Q = 1/2` at radius `1/2`: an open
-  interval of length `1` does not contain both atoms. The closed interval `[0, 1]` of radius `1/2`
-  has mass `1`, so closed intervals would give `1`.
+* The law with atoms of mass $`1/2` at $`0` and at $`1` has $`Q = 1/2` at radius $`1/2`: an open
+  interval of length $`1` does not contain both atoms. The closed interval $`[0, 1]` of radius
+  $`1/2` has mass $`1`, so closed intervals would give $`1`.
 -/
 
 open MeasureTheory Set
@@ -35,11 +38,11 @@ example (x : ℝ) : (diracProba x).concentration 0 = 0 :=
 example (x δ : ℝ) (hδ : 0 < δ) : (diracProba x).concentration δ = 1 :=
   ProbabilityMeasure.concentration_diracProba_of_pos x hδ
 
-/-- The law with atoms of mass `1/2` at `0` and at `1`. -/
+/-- The law with atoms of mass $`1/2` at $`0` and at $`1`. -/
 def twoAtoms : ProbabilityMeasure ℝ :=
   ProbabilityMeasure.convexComb ENNReal.inv_two_add_inv_two (diracProba 0) (diracProba 1)
 
-/-- The mass of a set under `twoAtoms` is half the number of atoms in it. -/
+/-- The mass of a set under {name}`twoAtoms` is half the number of atoms in it. -/
 private theorem measureReal_twoAtoms (s : Set ℝ) :
     (twoAtoms : Measure ℝ).real s = 2⁻¹ * s.indicator 1 0 + 2⁻¹ * s.indicator 1 1 := by
   by_cases h0 : (0 : ℝ) ∈ s <;> by_cases h1 : (1 : ℝ) ∈ s <;>

@@ -9,16 +9,18 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Orbit.ConvexHull
 public import TauCeti.LinearAlgebra.Matrix.Dual.Basic
 import TauCeti.LinearAlgebra.RootSystem.Positive
 
+set_option doc.verso true
+
 /-!
-# The convex hull of a Weyl orbit in a root system of type `A₁` in `ℝ²`
+# The convex hull of a Weyl orbit in a root system of type $`A_1` in $`\mathbb{R}^2`
 
-The roots `±(1, -1)` of `ℝ²`, paired with the coroots `±(1, -1)` by the dot product, form a root
-pairing of type `A₁` whose roots span only a line: the direction `(1, 1)` is central. With the
-simple root `(1, -1)`:
+The roots $`\pm(1, -1)` of $`\mathbb{R}^2`, paired with the coroots $`\pm(1, -1)` by the dot
+product, form a root pairing of type $`A_1` whose roots span only a line: the direction $`(1, 1)` is
+central. With the simple root $`(1, -1)`:
 
-* the weight `(1/2, 1/2)` is dominant and lies below `(1, 0)`, so it lies in the convex hull of the
-  Weyl orbit of `(1, 0)`, which contains `(0, 1)`; `(1, 0)` is an extreme point of that hull;
-* the central weight `(1, 1)` is fixed by the Weyl group, so the convex hull of its orbit is a
+* the weight $`(1/2, 1/2)` is dominant and lies below $`(1, 0)`, so it lies in the convex hull of
+  the Weyl orbit of $`(1, 0)`, which contains $`(0, 1)`; $`(1, 0)` is an extreme point of that hull;
+* the central weight $`(1, 1)` is fixed by the Weyl group, so the convex hull of its orbit is a
   point.
 -/
 
@@ -28,10 +30,10 @@ namespace TauCeti.Examples.WeylOrbitConvexHull
 
 open RootPairing Matrix
 
-/-- The root `(1, -1)` of `ℝ²`. -/
+/-- The root $`(1, -1)` of $`\mathbb{R}^2`. -/
 def alpha : Fin 2 → ℝ := ![1, -1]
 
-/-- The roots `(1, -1)` and `(-1, 1)`, which also serve as the coroots. -/
+/-- The roots $`(1, -1)` and $`(-1, 1)`, which also serve as the coroots. -/
 def roots : Fin 2 ↪ (Fin 2 → ℝ) :=
   ⟨![alpha, -alpha], by
     intro i j h
@@ -40,8 +42,8 @@ def roots : Fin 2 ↪ (Fin 2 → ℝ) :=
       | rfl
       | (have := congrFun h 0; norm_num [alpha] at this)⟩
 
-/-- The root pairing of type `A₁` in `ℝ²` with roots and coroots `±(1, -1)`, paired by the dot
-product. Its roots do not span `ℝ²`. -/
+/-- The root pairing of type $`A_1` in $`\mathbb{R}^2` with roots and coroots $`\pm(1, -1)`, paired
+by the dot product. Its roots do not span $`\mathbb{R}^2`. -/
 noncomputable def a1 : RootPairing (Fin 2) ℝ (Fin 2 → ℝ) (Fin 2 → ℝ) where
   toLinearMap := dotProductBilin ℝ ℝ
   root := roots
@@ -58,19 +60,19 @@ noncomputable def a1 : RootPairing (Fin 2) ℝ (Fin 2 → ℝ) (Fin 2 → ℝ) w
     fin_cases i <;> fin_cases j <;> fin_cases k <;>
       norm_num [roots, alpha, dotProduct, Fin.sum_univ_two]
 
-/-- The first root is `(1, -1)`. -/
+/-- The first root is $`(1, -1)`. -/
 lemma root_zero : a1.root 0 = alpha := rfl
 
-/-- The second root is `(-1, 1)`. -/
+/-- The second root is $`(-1, 1)`. -/
 lemma root_one : a1.root 1 = -alpha := rfl
 
-/-- The first coroot is `(1, -1)`. -/
+/-- The first coroot is $`(1, -1)`. -/
 lemma coroot_zero : a1.coroot 0 = alpha := rfl
 
-/-- The second coroot is `(-1, 1)`. -/
+/-- The second coroot is $`(-1, 1)`. -/
 lemma coroot_one : a1.coroot 1 = -alpha := rfl
 
-/-- The pairing of a root with a coroot is `2` or `-2`. -/
+/-- The pairing of a root with a coroot is $`2` or $`-2`. -/
 lemma pairing_eq (i j : Fin 2) : a1.pairing i j = if i = j then 2 else -2 := by
   fin_cases i <;> fin_cases j <;>
     norm_num [a1, RootPairing.pairing, RootPairing.root', roots, alpha, dotProduct,
@@ -83,7 +85,7 @@ instance : a1.IsReduced where
   eq_or_eq_neg i j _ := by
     fin_cases i <;> fin_cases j <;> simp [root_zero, root_one]
 
-/-- The base of `A₁` with the simple root `(1, -1)`. -/
+/-- The base of $`A_1` with the simple root $`(1, -1)`. -/
 noncomputable def base : a1.Base where
   support := {0}
   linearIndepOn_root := by
@@ -108,7 +110,7 @@ lemma base_support : base.support = {0} := rfl
 lemma toLinearMap_apply (x y : Fin 2 → ℝ) : a1.toLinearMap x y = x 0 * y 0 + x 1 * y 1 := by
   simp [a1, dotProduct, Fin.sum_univ_two]
 
-/-- The simple reflection carries `(1, 0)` to `(0, 1)`. -/
+/-- The simple reflection carries $`(1, 0)` to $`(0, 1)`. -/
 lemma ofIdx_smul_one_zero : weylGroup.ofIdx a1 0 • (![1, 0] : Fin 2 → ℝ) = ![0, 1] := by
   ext k
   fin_cases k <;>

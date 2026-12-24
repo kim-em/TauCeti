@@ -7,19 +7,22 @@ module
 
 import TauCeti.RingTheory.DeltaRing.Quotient
 
+set_option doc.verso true
+
 /-!
-# Checks for quotients of `δ`-rings
+# Checks for quotients of $`\delta`-rings
 
-The zero ideal is `δ`-stable and its quotient recovers the given `δ`-structure; the unit ideal is
-`δ`-stable with quotient the zero ring. For the `δ`-structure on `ℤ`, the ideal `(p)` is stable
-under the Frobenius, which is the identity, but not under `δ`, since `δ p = 1 - p ^ (p - 1)` is
-not divisible by `p`. So no `δ`-structure on `ℤ ⧸ (p)` makes the quotient map a `δ`-map.
+The zero ideal is $`\delta`-stable and its quotient recovers the given $`\delta`-structure; the unit
+ideal is $`\delta`-stable with quotient the zero ring. For the $`\delta`-structure on $`\mathbb{Z}`,
+the ideal $`(p)` is stable under the Frobenius, which is the identity, but not under $`\delta`,
+since $`\delta p = 1 - p^{p - 1}` is not divisible by $`p`. So no $`\delta`-structure on
+$`\mathbb{Z} / (p)` makes the quotient map a $`\delta`-map.
 
-For `p = 2`, where `δ 2 = -1`, the `δ`-stabilization of `(2)` contains the unit `-1`, so it is
-the unit ideal and the universal `δ`-quotient of `ℤ` in which `2` vanishes is the zero ring. In
-particular `(2) ≤ (2)` but the `δ`-stabilization of `(2)` does not lie in `(2)`: the minimality
-statement `ClosureOperator.IsClosed.closure_le_iff` for `deltaStabilization` needs its target to
-be `δ`-stable.
+For $`p = 2`, where $`\delta 2 = -1`, the $`\delta`-stabilization of $`(2)` contains the unit $`-1`,
+so it is the unit ideal and the universal $`\delta`-quotient of $`\mathbb{Z}` in which $`2` vanishes
+is the zero ring. In particular $`(2) \le (2)` but the $`\delta`-stabilization of $`(2)` does not
+lie in $`(2)`: the minimality statement {name}`ClosureOperator.IsClosed.closure_le_iff` for
+{name}`TauCeti.DeltaRing.deltaStabilization` needs its target to be $`\delta`-stable.
 -/
 
 namespace TauCeti.Examples

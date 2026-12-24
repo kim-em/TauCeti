@@ -8,14 +8,16 @@ module
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import TauCeti.RingTheory.Almost.ProZero
 
+set_option doc.verso true
+
 /-!
 # Examples of almost-pro-zero towers
 
 These examples test almost-pro-zero diagrams:
 
-* for a basic setup with `m ≠ V`, the constant tower `V ⧸ m` is almost-pro-zero but not pro-zero,
-  so being almost-pro-zero is strictly weaker than being pro-zero;
-* for the classical setup of a nontrivial ring `V`, the constant tower `V` is not
+* for a basic setup with $`m \ne V`, the constant tower $`V / m` is almost-pro-zero but not
+  pro-zero, so being almost-pro-zero is strictly weaker than being pro-zero;
+* for the classical setup of a nontrivial ring $`V`, the constant tower $`V` is not
   almost-pro-zero;
 * for the zero setup every tower is almost-pro-zero;
 * the almost-pro-isomorphisms of towers of modules satisfy two-out-of-three.

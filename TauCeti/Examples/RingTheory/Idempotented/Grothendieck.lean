@@ -9,14 +9,17 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectiv
 public import TauCeti.Data.Finsupp.Pointwise
 public import TauCeti.RingTheory.Idempotented.Grothendieck
 
+set_option doc.verso true
+
 /-!
 # Checks for the Grothendieck property of nondegenerate modules
 
-* For `H = ⊕_{n ∈ ℕ} ℚ = ℕ →₀ ℚ` with the componentwise product, which has no identity element,
-  `NondegMod ℚ H` is Grothendieck abelian, so it has enough injectives (Mathlib's
-  `IsGrothendieckAbelian.enoughInjectives`).
-* For a unital `H = A`, the separator `H • (A ⊕ A)` is nonzero when `A` is: it contains the image
-  of `1 ∈ H`.
+* For $`H = \bigoplus_{n \in \mathbb{N}} \mathbb{Q}` = {lean}`ℕ →₀ ℚ` with the componentwise
+  product, which has no identity element, $`\operatorname{NondegMod}(\mathbb{Q}, H)` is Grothendieck
+  abelian, so it has enough injectives (Mathlib's
+  {name (full := CategoryTheory.IsGrothendieckAbelian.enoughInjectives)}`IsGrothendieckAbelian.enoughInjectives`).
+* For a unital $`H = A`, the separator $`H \cdot (A \oplus A)` is nonzero when $`A` is: it contains
+  the image of $`1 \in H`.
 -/
 
 public section

@@ -13,38 +13,40 @@ import TauCeti.RingTheory.Coherent.MvPolynomial
 import TauCeti.RingTheory.MvPolynomial.Evaluation.Single
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Checks and counterexamples for coherent modules and coherent rings
 
 Noetherian rings are coherent, and over them coherence coincides with finite generation. The zero
 module is coherent over every ring, and the zero ring is coherent. Polynomial rings in countably
-many variables such as `ℤ[X_0, X_1, …]` (`MvPolynomial ℕ ℤ`) are coherent without being Noetherian,
-and localization preserves coherence for arbitrary localization carriers.
+many variables such as $`\mathbb{Z}[X_0, X_1, \ldots]` ({lean}`MvPolynomial ℕ ℤ`) are coherent
+without being Noetherian, and localization preserves coherence for arbitrary localization carriers.
 
-In the opposite direction, the quotient `R[x, y_0, y_1, …] ⧸ (x y_0, x y_1, …)` over any nontrivial
-commutative ring `R` (for instance a field `k`) is not coherent: its principal ideal `(x)` is
-finitely generated, whereas the `x`-torsion ideal annihilating `x` contains the infinitely many
-independent classes `y_0, y_1, …` and is not finitely generated, so `(x)` is not finitely
-presented. In particular, as a module over itself this quotient is finitely presented (free of rank
-one) without being coherent, separating coherence from finite presentation over non-Noetherian
-rings.
+In the opposite direction, the quotient $`R[x, y_0, y_1, \ldots] / (x y_0, x y_1, \ldots)` over any
+nontrivial commutative ring $`R` (for instance a field $`k`) is not coherent: its principal ideal
+$`(x)` is finitely generated, whereas the $`x`-torsion ideal annihilating $`x` contains the
+infinitely many independent classes $`y_0, y_1, \ldots` and is not finitely generated, so $`(x)` is
+not finitely presented. In particular, as a module over itself this quotient is finitely presented
+(free of rank one) without being coherent, separating coherence from finite presentation over
+non-Noetherian rings.
 -/
 
 namespace TauCeti.CoherentChecks
 
-/-- *coherent_test_noetherian*: a Noetherian ring is coherent, and over it coherence coincides with
+/-- _coherent_test_noetherian_: a Noetherian ring is coherent, and over it coherence coincides with
 finite generation. -/
 example (R M : Type*) [Ring R] [IsNoetherianRing R] [AddCommGroup M] [Module R M] :
     IsCoherentRing R ∧ (Module.IsCoherent R M ↔ Module.Finite R M) :=
   ⟨inferInstance, Module.isCoherent_iff_finite⟩
 
-/-- *coherent_test_zero*: the zero module is coherent over every ring, and the zero ring is a
+/-- _coherent_test_zero_: the zero module is coherent over every ring, and the zero ring is a
 coherent ring. -/
 example (R : Type*) [Ring R] :
     Module.IsCoherent R PUnit ∧ IsCoherentRing PUnit :=
   ⟨inferInstance, inferInstance⟩
 
-/-- *coherent_test_infinitePolynomial*: `ℤ[X_0, X_1, …]` (`MvPolynomial ℕ ℤ`) is a coherent ring
+/-- _coherent_test_infinitePolynomial_: `ℤ[X_0, X_1, …]` (`MvPolynomial ℕ ℤ`) is a coherent ring
 that is not Noetherian. -/
 example : IsCoherentRing (MvPolynomial ℕ ℤ) ∧ ¬ IsNoetherianRing (MvPolynomial ℕ ℤ) :=
   ⟨inferInstance, MvPolynomial.not_isNoetherianRing ℕ ℤ⟩
@@ -55,7 +57,7 @@ example (R : Type*) [CommRing R] [IsCoherentRing R] (T : Submonoid R)
     (S : Type*) [CommRing S] [Algebra R S] [IsLocalization T S] : IsCoherentRing S :=
   IsCoherentRing.of_isLocalization T
 
-/-- *coherent_test_nonCoherentRing* (*coherent_test_notJustFinitelyPresented*): over any nontrivial
+/-- _coherent_test_nonCoherentRing_ (_coherent_test_notJustFinitelyPresented_): over any nontrivial
 commutative ring `R` (such as a field `k`), in `S = R[x, y_0, y_1, …] ⧸ (x y_0, x y_1, …)` (Stacks,
 Section 10.90, Tag 05CU) the principal ideal `(x)` is finitely generated without being finitely
 presented, so `S` is finitely presented over itself (free of rank one) yet is neither a coherent

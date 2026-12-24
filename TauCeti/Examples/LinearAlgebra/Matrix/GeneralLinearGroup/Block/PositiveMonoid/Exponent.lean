@@ -7,22 +7,25 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.PositiveMonoid.Exponent
 
+set_option doc.verso true
+
 /-!
 # Checks: the exponent map and the lowest-weight characters of the positive parahoric monoid
 
-Let `O` be a discrete valuation ring with fraction field `L`, `ϖ` the image of a uniformizer, and
-let `K` be the maximal ideal. The lowest-weight scaling character `α` of a weight `λ` is the weight
-character `TauCeti.positiveParahoricCharacter` of the single unit `ϖ` and the weight row
-`w₀ λ = λ ∘ w₀⁻¹`, where `w₀` reverses all the indices.
+Let $`O` be a discrete valuation ring with fraction field $`L`, $`\varpi` the image of a
+uniformizer, and let $`K` be the maximal ideal. The lowest-weight scaling character $`\alpha` of a
+weight $`\lambda` is the weight character {name}`TauCeti.positiveParahoricCharacter` of the single
+unit $`\varpi` and the weight row $`w_0 \lambda = \lambda \circ w_0^{-1}`, where $`w_0` reverses all
+the indices.
 
-* For `λ = 0` the character is trivial.
-* An element of the parahoric `𝒬` has exponent zero and `α = 1`.
-* For `GL₂` with two blocks of size one and `λ = (x, y)`, the cocharacter `ν = (1, 0)` has
-  `α(ν(ϖ)) = ϖ ^ y`.
-* For `GL₄` with two blocks of size two and `λ = (1, 1, 0, 0)`, the cocharacter
-  `ν = (1, 1, 0, 0)` has `α(ν(ϖ)) = 1`. Reversing `λ` within each block instead of reversing all
-  the indices gives the weight row `(1, 1, 0, 0)` and the value `ϖ ^ 2`: the full reversal and the
-  blockwise reversal give different characters.
+* For $`\lambda = 0` the character is trivial.
+* An element of the parahoric $`\mathcal{Q}` has exponent zero and $`\alpha = 1`.
+* For $`\operatorname{GL}_2` with two blocks of size one and $`\lambda = (x, y)`, the cocharacter
+  $`\nu = (1, 0)` has $`\alpha(\nu(\varpi)) = \varpi^y`.
+* For $`\operatorname{GL}_4` with two blocks of size two and $`\lambda = (1, 1, 0, 0)`, the
+  cocharacter $`\nu = (1, 1, 0, 0)` has $`\alpha(\nu(\varpi)) = 1`. Reversing $`\lambda` within each
+  block instead of reversing all the indices gives the weight row $`(1, 1, 0, 0)` and the value
+  $`\varpi^2`: the full reversal and the blockwise reversal give different characters.
 -/
 
 public section
@@ -31,13 +34,14 @@ open Matrix IsLocalRing
 
 namespace TauCeti.Examples.PositiveParahoricExponent
 
-/-- The ranking of `Fin 4` into two blocks of size two. -/
+/-- The ranking of {lean}`Fin 4` into two blocks of size two. -/
 abbrev twoBlocks (i : Fin 4) : ℕ := (i : ℕ) / 2
 
-/-- The cocharacter `(1, 1, 0, 0)`, with exponent `1` on the first block and `0` on the second. -/
+/-- The cocharacter $`(1, 1, 0, 0)`, with exponent $`1` on the first block and $`0` on the second.
+-/
 abbrev firstBlock (c : ℕ) : ℤ := if c = 0 then 1 else 0
 
-/-- The cocharacter `(1, 1, 0, 0)` is positive. -/
+/-- The cocharacter $`(1, 1, 0, 0)` is positive. -/
 theorem antitone_firstBlock : Antitone firstBlock := fun c d hcd ↦ by
   unfold firstBlock
   split_ifs <;> omega

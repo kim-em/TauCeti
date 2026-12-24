@@ -7,6 +7,8 @@ module
 
 import TauCeti.LinearAlgebra.Matrix.MatchedFunctions.Basic
 
+set_option doc.verso true
+
 /-!
 # A single column without a matrix partner
 

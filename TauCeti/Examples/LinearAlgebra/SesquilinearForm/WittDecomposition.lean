@@ -9,16 +9,18 @@ import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Split.Witt
 import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Determinant
 import Mathlib.Analysis.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Witt decomposition of hermitian spaces
 
 These examples exercise the Witt decomposition of signed hermitian spaces:
 
-* over `ℂ/ℝ` the plane `⟨1, 1⟩` is anisotropic, so its Witt index is `0`, while `⟨1, -1⟩` is the
-  hyperbolic plane, of Witt index `1`;
-* the hyperbolic plane has Gram determinant `-1`;
-* over the split algebra `ℚ × ℚ` with the swap, the rank-three space `⟨1, 1, 1⟩` has Witt
-  index `1`, not `0` and not `3 / 2`.
+* over $`\mathbb{C}/\mathbb{R}` the plane $`\langle1, 1\rangle` is anisotropic, so its Witt index is
+  $`0`, while $`\langle1, -1\rangle` is the hyperbolic plane, of Witt index $`1`;
+* the hyperbolic plane has Gram determinant $`-1`;
+* over the split algebra $`\mathbb{Q} \times \mathbb{Q}` with the swap, the rank-three space
+  $`\langle1, 1, 1\rangle` has Witt index $`1`, not $`0` and not $`3 / 2`.
 -/
 
 open TauCeti SignedHermitianSpace

@@ -9,6 +9,8 @@ import TauCeti.RingTheory.Etale.Weakly
 import TauCeti.RingTheory.Henselization.IndEtale
 import TauCeti.RingTheory.Ideal.Pure
 
+set_option doc.verso true
+
 /-!
 # Checks for diagonal flatness of ind-étale algebras
 

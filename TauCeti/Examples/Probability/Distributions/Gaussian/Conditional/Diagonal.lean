@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Diagonal
 public import TauCeti.Probability.Distributions.Gaussian.LowDimension
 
+set_option doc.verso true
+
 /-!
 # A singular diagonal Gaussian conditioning example
 
-The explicit three-coordinate example has retained variance `a`, cross-covariance `(b, 0)`,
-and observed covariance `diag(1, 0)`. It is a valid covariance exactly when `b² ≤ a`. Its
-regression kernel at observation `(u, v)` has mean `m₁ + b * (u - m₂₁)` and variance
-`(a - b ^ 2).toNNReal`, independently of `v`, even outside the affine support of the observed
-law. This kernel agrees almost everywhere with the regular conditional law, including when
-the totalized joint law is Dirac for `a < b²`. At `a = b²` the kernel is Dirac; at `b² < a`
-it has positive variance.
+The explicit three-coordinate example has retained variance $`a`, cross-covariance $`(b, 0)`, and
+observed covariance $`\operatorname{diag}(1, 0)`. It is a valid covariance exactly when
+$`b^2 \le a`. Its regression kernel at observation $`(u, v)` has mean $`m_1 + b \cdot (u - m_{21})`
+and variance {forward_lean}`((a : ℝ) - b ^ 2).toNNReal`, independently of $`v`, even outside the
+affine support of the observed law. This kernel agrees almost everywhere with the regular
+conditional law, including when the totalized joint law is Dirac for $`a < b^2`. At $`a = b^2` the
+kernel is Dirac; at $`b^2 < a` it has positive variance.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Chapter 2.
 -/
 
@@ -33,45 +35,47 @@ open Matrix MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- A three-coordinate covariance with retained variance `a`, cross-covariance `(b, 0)`, and
-singular observed covariance `diag(1, 0)`. Its positive-semidefinite range is `b² ≤ a`. -/
+/-- A three-coordinate covariance with retained variance {lean}`a`, cross-covariance $`(b, 0)`, and
+singular observed covariance $`\operatorname{diag}(1, 0)`. Its positive-semidefinite range is
+$`b^2 \le a`. -/
 def gaussianSingularDiagonalCovariance (a b : ℝ) :
     Matrix (Unit ⊕ Fin 2) (Unit ⊕ Fin 2) ℝ :=
   fromBlocks (Matrix.of fun _ _ ↦ a) (Matrix.of fun _ ↦ ![b, 0])
     (Matrix.of fun i _ ↦ ![b, 0] i) (diagonal ![1, 0])
 
-/-- The retained variance is `a`. -/
+/-- The retained variance is {lean}`a`. -/
 @[simp]
 theorem gaussianSingularDiagonalCovariance_inl_inl (a b : ℝ) (i j : Unit) :
     gaussianSingularDiagonalCovariance a b (Sum.inl i) (Sum.inl j) = a := by
   rfl
 
-/-- The covariance from the retained coordinate to the observed coordinates is `(b, 0)`. -/
+/-- The covariance from the retained coordinate to the observed coordinates is $`(b, 0)`. -/
 @[simp]
 theorem gaussianSingularDiagonalCovariance_inl_inr (a b : ℝ) (i : Unit) (j : Fin 2) :
     gaussianSingularDiagonalCovariance a b (Sum.inl i) (Sum.inr j) = ![b, 0] j := by
   rfl
 
-/-- The covariance from the observed coordinates to the retained coordinate is `(b, 0)`. -/
+/-- The covariance from the observed coordinates to the retained coordinate is $`(b, 0)`. -/
 @[simp]
 theorem gaussianSingularDiagonalCovariance_inr_inl (a b : ℝ) (i : Fin 2) (j : Unit) :
     gaussianSingularDiagonalCovariance a b (Sum.inr i) (Sum.inl j) = ![b, 0] i := by
   rfl
 
-/-- The observed covariance entries are those of the singular diagonal matrix `diag(1, 0)`. -/
+/-- The observed covariance entries are those of the singular diagonal matrix
+$`\operatorname{diag}(1, 0)`. -/
 @[simp]
 theorem gaussianSingularDiagonalCovariance_inr_inr (a b : ℝ) (i j : Fin 2) :
     gaussianSingularDiagonalCovariance a b (Sum.inr i) (Sum.inr j) =
       diagonal ![1, 0] i j := by
   rfl
 
-/-- The observed covariance block is the singular diagonal matrix `diag(1, 0)`. -/
+/-- The observed covariance block is the singular diagonal matrix $`\operatorname{diag}(1, 0)`. -/
 @[simp]
 theorem gaussianSingularDiagonalCovariance_submatrix_inr (a b : ℝ) :
     (gaussianSingularDiagonalCovariance a b).submatrix Sum.inr Sum.inr = diagonal ![1, 0] := by
   rfl
 
-/-- The conditional covariance in the singular diagonal example is the scalar `a - b²`. -/
+/-- The conditional covariance in the singular diagonal example is the scalar $`a - b^2`. -/
 @[simp]
 theorem gaussianCondCov_gaussianSingularDiagonalCovariance (a b : ℝ) :
     (gaussianSingularDiagonalCovariance a b).gaussianCondCov =
@@ -82,7 +86,7 @@ theorem gaussianCondCov_gaussianSingularDiagonalCovariance (a b : ℝ) :
   simp [Fin.sum_univ_two, pow_two]
 
 /-- The singular diagonal example is a valid covariance precisely when the residual variance
-is nonnegative. This includes the rank-one boundary `a = b²`. -/
+is nonnegative. This includes the rank-one boundary $`a = b^2`. -/
 @[simp]
 theorem posSemidef_gaussianSingularDiagonalCovariance_iff (a b : ℝ) :
     (gaussianSingularDiagonalCovariance a b).PosSemidef ↔ b ^ 2 ≤ a := by
@@ -130,9 +134,10 @@ theorem gaussianCondMean_gaussianSingularDiagonalCovariance
   simp [Fin.sum_univ_two]
 
 /-- In the singular diagonal example the conditional kernel is a scalar Gaussian with mean
-`m₁ + b * (u - m₂₁)` and variance `(a - b ^ 2).toNNReal`: this is `a - b²` when `b² ≤ a`,
-and zero otherwise. It ignores the zero-variance observed coordinate even outside the affine
-support. It agrees with the regular conditional law almost everywhere under the observed law. -/
+$`m_1 + b \cdot (u - m_{21})` and variance {lean}`(a - b ^ 2).toNNReal`: this is $`a - b^2` when
+$`b^2 \le a`, and zero otherwise. It ignores the zero-variance observed coordinate even outside the
+affine support. It agrees with the regular conditional law almost everywhere under the observed law.
+-/
 theorem gaussianCondKernel_gaussianSingularDiagonalCovariance
     (m : EuclideanSpace ℝ (Unit ⊕ Fin 2)) (a b : ℝ) (x₂ : EuclideanSpace ℝ (Fin 2)) :
     m.gaussianCondKernel (gaussianSingularDiagonalCovariance a b) x₂ =

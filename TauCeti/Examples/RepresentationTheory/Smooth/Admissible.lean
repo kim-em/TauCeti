@@ -11,23 +11,29 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 import TauCeti.RepresentationTheory.OfMulAction
 import TauCeti.RepresentationTheory.Smooth.FinitelyGenerated
 
+set_option doc.verso true
+
 /-!
 # Examples of admissible representations
 
 The zero representation is admissible, and so is a trivial representation on a finitely generated
-module. For a compact group, here the trivial group, the trivial action on `ℚ^(ℕ)` is smooth but
-not admissible: its invariants under the whole group are the whole infinite-dimensional module.
+module. For a compact group, here the trivial group, the trivial action on
+$`\mathbb{Q}^{\mathbb{N}}` is smooth but not admissible: its invariants under the whole group are
+the whole infinite-dimensional module.
 
-For `G = ℤ_p`, written multiplicatively, the permutation representation `ℚ[ℤ_p ⧸ p^n ℤ_p]` is
-admissible, being smooth and finite-dimensional, and its `ℤ_p`-invariants are one-dimensional, as
-`ℤ_p` permutes the cosets transitively. For `G = ℚ_p`, the permutation representation
-`ℚ[ℚ_p ⧸ ℤ_p]` is smooth and finitely generated, but not admissible: the compact open subgroup
-`ℤ_p` acts trivially on it, so its `ℤ_p`-invariants are the whole infinite-dimensional space. The
-compactness of `ℤ_p` in `ℚ_p` is `TauCeti.Examples.SmoothDual.isCompact_padicIntOpenSubgroup`.
+For $`G = \mathbb{Z}_p`, written multiplicatively, the permutation representation
+$`\mathbb{Q}[\mathbb{Z}_p / p^n \mathbb{Z}_p]` is admissible, being smooth and finite-dimensional,
+and its $`\mathbb{Z}_p`-invariants are one-dimensional, as $`\mathbb{Z}_p` permutes the cosets
+transitively. For $`G = \mathbb{Q}_p`, the permutation representation
+$`\mathbb{Q}[\mathbb{Q}_p / \mathbb{Z}_p]` is smooth and finitely generated, but not admissible: the
+compact open subgroup $`\mathbb{Z}_p` acts trivially on it, so its $`\mathbb{Z}_p`-invariants are
+the whole infinite-dimensional space. The compactness of $`\mathbb{Z}_p` in $`\mathbb{Q}_p` is
+{name}`TauCeti.Examples.SmoothDual.isCompact_padicIntOpenSubgroup`.
 
-Admissibility quantifies over compact open subgroups. In `ℚ_p^ℕ` with the product topology every
-open subgroup contains a whole coordinate line `ℚ_p`, so no open subgroup is compact, and the
-trivial action of `ℚ_p^ℕ` on `ℚ^(ℕ)` is admissible.
+Admissibility quantifies over compact open subgroups. In $`\mathbb{Q}_p^{\mathbb{N}}` with the
+product topology every open subgroup contains a whole coordinate line $`\mathbb{Q}_p`, so no open
+subgroup is compact, and the trivial action of $`\mathbb{Q}_p^{\mathbb{N}}` on
+$`\mathbb{Q}^{\mathbb{N}}` is admissible.
 -/
 
 public section
@@ -55,7 +61,7 @@ section Padic
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **`ℚ[ℤ_p ⧸ p^n ℤ_p]` is admissible**, with one-dimensional `ℤ_p`-invariants. -/
+/-- *`ℚ[ℤ_p ⧸ p^n ℤ_p]` is admissible*, with one-dimensional `ℤ_p`-invariants. -/
 example (n : ℕ) :
     IsAdmissible (ofMulAction ℚ (Multiplicative ℤ_[p])
         (Multiplicative ℤ_[p] ⧸ (padicIntLevel p n).toSubgroup)) ∧
@@ -72,7 +78,7 @@ example (n : ℕ) :
   exact Nat.card_eq_one_iff_unique.2 ⟨inferInstance, inferInstance⟩
 
 open Examples.SmoothDual in
-/-- **`ℚ[ℚ_p ⧸ ℤ_p]` is smooth and finitely generated, but not admissible**: the compact open
+/-- *`ℚ[ℚ_p ⧸ ℤ_p]` is smooth and finitely generated, but not admissible*: the compact open
 subgroup `ℤ_p` acts trivially on it, and `ℚ_p ⧸ ℤ_p` is infinite. -/
 example : IsSmooth (ofMulAction ℚ (Multiplicative ℚ_[p]) (PadicQuotient p)) ∧
     Module.Finite (MonoidAlgebra ℚ (Multiplicative ℚ_[p]))
@@ -88,7 +94,7 @@ example : IsSmooth (ofMulAction ℚ (Multiplicative ℚ_[p]) (PadicQuotient p)) 
   rw [htop] at hfin
   exact not_finite_monoidAlgebra_padicQuotient p (Module.Finite.equiv (LinearEquiv.ofTop ⊤ rfl))
 
-/-- **`ℚ_p^ℕ` has no compact open subgroup**, so the trivial action of `ℚ_p^ℕ` on `ℚ^(ℕ)` is
+/-- *`ℚ_p^ℕ` has no compact open subgroup*, so the trivial action of `ℚ_p^ℕ` on `ℚ^(ℕ)` is
 admissible. An open subgroup contains a whole coordinate line `ℚ_p`, since a basic neighbourhood of
 `0` in the product topology constrains finitely many coordinates, and `ℚ_p` is not compact. -/
 example : (∀ U : OpenSubgroup (Multiplicative (ℕ → ℚ_[p])),

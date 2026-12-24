@@ -12,31 +12,36 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubinstein
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the `W₁` bound with dependency neighbourhoods
+# Checks for the $`W_1` bound with dependency neighbourhoods
 
-Let `γ = gaussianReal 0 1`. The bound
-`W₁(law of σ⁻¹ ∑ Xᵢ, γ) ≤ σ⁻³ ∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] + √(2/π) σ⁻² √(Var T)`, with
-`σ² = Var ∑ Xᵢ` and `T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ`, of
-`TauCeti.Probability.wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods` is evaluated in
-three cases, each `Xᵢ` being independent of the `Xⱼ` with `j ∉ N i`.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`. The bound
+$`W_1(\text{law of } \sigma^{-1} \sum X_i, \gamma) \le \sigma^{-3} \sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] + \sqrt{2/\pi}\, \sigma^{-2} \sqrt{\operatorname{Var} T}`,
+with $`\sigma^2 = \operatorname{Var} \sum X_i` and $`T = \sum_i X_i \sum_{j \in N i} X_j`, of
+{name}`TauCeti.Probability.wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods` is evaluated in
+three cases, each $`X_i` being independent of the $`X_j` with $`j \notin N i`.
 
-* `n ≥ 1` independent Rademacher signs with `N i = {i}`: `T = n` is constant and the bound is
-  `1 / √n`, below the `3 / √n` of the bound for independent sums.
-* The moving sums `Xᵢ = εᵢ + εᵢ₊₁`, `i < n`, of independent signs, with
-  `N i = {j | |j - i| ≤ 1}` and `n ≥ 2` (`wassersteinEDist_map_movingSum_le`): `σ² = 4 n - 2`,
-  `∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] = 18 n - 16` and `Var T = 40 n - 44`. Every quantity is a mean of
-  products of at most four signs, computed with
-  `TauCeti.Probability.HasKWiseIndepSigns.integral_mul_mul_mul_of_ne`. The bound is `1.52264`
-  for `n = 5` and `1.04669` for `n = 11`.
-* Two equal signs `X₁ = X₂ = ε`. With `N i = {i}` the independence fails, `E T = 2 ≠ σ² = 4`, and
-  the right side `1/4` is smaller than the distance, which exceeds `1/4`: the independence
-  hypothesis cannot be dropped. With `N i = {1, 2}` it holds vacuously and the bound is `1`.
+* $`n \ge 1` independent Rademacher signs with $`N i = \{i\}`: $`T = n` is constant and the bound is
+  $`1 / \sqrt{n}`, below the $`3 / \sqrt{n}` of the bound for independent sums.
+* The moving sums $`X_i = \varepsilon_i + \varepsilon_{i+1}`, $`i < n`, of independent signs, with
+  $`N i = \{j \mid |j - i| \le 1\}` and $`n \ge 2`
+  ({forward (full := TauCeti.Examples.SteinLocalDependence.wassersteinEDist_map_movingSum_le)}`wassersteinEDist_map_movingSum_le`):
+  $`\sigma^2 = 4 n - 2`, $`\sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] = 18 n - 16` and
+  $`\operatorname{Var} T = 40 n - 44`. Every quantity is a mean of products of at most four signs,
+  computed with {name}`TauCeti.Probability.HasKWiseIndepSigns.integral_mul_mul_mul_of_ne`. The bound
+  is $`1.52264` for $`n = 5` and $`1.04669` for $`n = 11`.
+* Two equal signs $`X_1 = X_2 = \varepsilon`. With $`N i = \{i\}` the independence fails,
+  $`E T = 2 \ne \sigma^2 = 4`, and the right side $`1/4` is smaller than the distance, which exceeds
+  $`1/4`: the independence hypothesis cannot be dropped. With $`N i = \{1, 2\}` it holds vacuously
+  and the bound is $`1`.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293, the bounds
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293, the bounds
   (3.11) and (3.12) in the proof of Theorem 3.5.
 -/
 
@@ -49,7 +54,7 @@ namespace TauCeti.Examples.SteinLocalDependence
 
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- **Independent Rademacher signs.** For `n ≥ 1` independent signs `εᵢ` with the trivial
+/-- *Independent Rademacher signs.* For `n ≥ 1` independent signs `εᵢ` with the trivial
 neighbourhoods `N i = {i}`, the variable `T = ∑ εᵢ²` is the constant `n`, so the second term
 vanishes and the law of `∑ εᵢ / √n` is within `1 / √n` of the standard normal law in `W₁`. -/
 example [Fintype ι] [Nonempty ι] {ε : ι → Ω → ℝ} (hindep : iIndepFun ε P)
@@ -100,7 +105,7 @@ section MovingSums
 
 variable {ε : ℕ → Ω → ℝ}
 
-/-- Almost surely every sign of the sequence is `±1`. -/
+/-- Almost surely every sign of the sequence is $`\pm1`. -/
 private theorem ae_forall_sign (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) :
     ∀ᵐ ω ∂P, ∀ k, ε k ω = 1 ∨ ε k ω = -1 :=
   ae_all_iff.2 fun k => ae_eq_one_or_eq_neg_one_of_map_eq_rademacherMeasure (hε k).map_eq
@@ -161,8 +166,10 @@ private theorem integral_sum_mul_sum_pairs (hindep : iIndepFun ε P)
   rw [h]
   split_ifs <;> simp
 
-/-- The neighbourhood sum of a moving window: with `N i = {j | |j - i| ≤ 1}` among the indices
-`0, …, m + 1`, the sum of `f` over `N i` has the two end terms only away from the ends. -/
+/-- The neighbourhood sum of a moving window: with $`N i = \{j \mid |j - i| \le 1\}` among the
+indices $`0, \ldots, m + 1`, the sum of {lean}`f` over $`N i` has the two end terms only away from
+the ends.
+-/
 private theorem sum_range_ite_neighbour (m : ℕ) (f : ℕ → ℝ) {i : ℕ} (hi : i < m + 2) :
     ∑ j ∈ Finset.range (m + 2), (if j ≤ i + 1 ∧ i ≤ j + 1 then f j else 0) =
       (if i = 0 then 0 else f (i - 1)) + f i + (if i = m + 1 then 0 else f (i + 1)) := by
@@ -185,8 +192,10 @@ private theorem sum_range_ite_neighbour (m : ℕ) (f : ℕ → ℝ) {i : ℕ} (h
       rw [this, Finset.sum_insert (by simp; omega), Finset.sum_pair (by omega)]
       simp [hi0.ne', him, add_assoc]
 
-/-- At an end of a moving window, `E[|εₐ + ε_b| (εₐ + 2 ε_b + ε_c)²] = 10` for distinct
-indices `a`, `b`, `c`: the end sign is `εₐ`, the middle one `ε_b`. -/
+/-- At an end of a moving window,
+$`E[|\varepsilon_a + \varepsilon_b| (\varepsilon_a + 2 \varepsilon_b + \varepsilon_c)^2] = 10` for
+distinct indices {lean}`a`, {lean}`b`, {lean}`c`: the end sign is $`\varepsilon_a`, the middle one
+$`\varepsilon_b`. -/
 private theorem integral_abs_mul_sq_end (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) {a b c : ℕ} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) :
@@ -199,7 +208,8 @@ private theorem integral_abs_mul_sq_end (hindep : iIndepFun ε P)
   rw [integral_congr_ae hae]
   exact integral_const_add_sum_mul hindep hε _ _ _ _ _ (by intro j _; fin_cases j <;> simpa)
 
-/-- At the left end of a moving window, `E[|ε₀ + ε₁| (ε₀ + 2 ε₁ + ε₂)²] = 10`. -/
+/-- At the left end of a moving window,
+$`E[|\varepsilon_0 + \varepsilon_1| (\varepsilon_0 + 2 \varepsilon_1 + \varepsilon_2)^2] = 10`. -/
 private theorem integral_abs_mul_sq_left (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (k : ℕ) :
     ∫ ω, |ε k ω + ε (k + 1) ω| * (ε k ω + ε (k + 1) ω + (ε (k + 1) ω + ε (k + 2) ω)) ^ 2 ∂P =
@@ -209,8 +219,9 @@ private theorem integral_abs_mul_sq_left (hindep : iIndepFun ε P)
   congr 1 with ω
   ring
 
-/-- At the right end of a moving window, `E[|ε₁ + ε₂| (ε₀ + 2 ε₁ + ε₂)²] = 10`: the left end
-read backwards. -/
+/-- At the right end of a moving window,
+$`E[|\varepsilon_1 + \varepsilon_2| (\varepsilon_0 + 2 \varepsilon_1 + \varepsilon_2)^2] = 10`: the
+left end read backwards. -/
 private theorem integral_abs_mul_sq_right (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (k : ℕ) :
     ∫ ω, |ε (k + 1) ω + ε (k + 2) ω| *
@@ -221,7 +232,9 @@ private theorem integral_abs_mul_sq_right (hindep : iIndepFun ε P)
   rw [add_comm (ε (k + 2) ω)]
   ring
 
-/-- Inside a moving window, `E[|ε₁ + ε₂| (ε₀ + 2 ε₁ + 2 ε₂ + ε₃)²] = 18`. -/
+/-- Inside a moving window,
+$`E[|\varepsilon_1 + \varepsilon_2| (\varepsilon_0 + 2 \varepsilon_1 + 2 \varepsilon_2 + \varepsilon_3)^2] = 18`.
+-/
 private theorem integral_abs_mul_sq_interior (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (k : ℕ) :
     ∫ ω, |ε (k + 1) ω + ε (k + 2) ω| * (ε k ω + ε (k + 1) ω + (ε (k + 1) ω + ε (k + 2) ω) +
@@ -252,7 +265,7 @@ private theorem integral_abs_mul_sq_interior (hindep : iIndepFun ε P)
       (by simp)]
   simp
 
-/-- A sum over the indices `0, …, m + 1` whose interior terms all equal `c`. -/
+/-- A sum over the indices $`0, \ldots, m + 1` whose interior terms all equal {lean}`c`. -/
 private theorem sum_range_add_two_eq (m : ℕ) {f : ℕ → ℝ} {a b c : ℝ} (h0 : f 0 = a)
     (hm : f (m + 1) = b) (hf : ∀ k < m, f (k + 1) = c) :
     ∑ k ∈ Finset.range (m + 2), f k = a + m * c + b := by
@@ -261,20 +274,21 @@ private theorem sum_range_add_two_eq (m : ℕ) {f : ℕ → ℝ} {a b c : ℝ} (
     Finset.card_range, nsmul_eq_mul, h0, hm]
   ring
 
-/-- Dropping the last index of a sum over `0, …, n` whose last term is zeroed out. -/
+/-- Dropping the last index of a sum over $`0, \ldots, n` whose last term is zeroed out. -/
 private theorem sum_range_succ_ite_last (n : ℕ) (y : ℕ → ℝ) :
     ∑ k ∈ Finset.range (n + 1), (if k = n then 0 else y k) = ∑ k ∈ Finset.range n, y k := by
   rw [Finset.sum_range_succ, ite_eq_left rfl, add_zero]
   exact Finset.sum_congr rfl fun k hk => by simp [(Finset.mem_range.1 hk).ne]
 
-/-- Shifting the index of a sum over `0, …, n` whose first term is zeroed out. -/
+/-- Shifting the index of a sum over $`0, \ldots, n` whose first term is zeroed out. -/
 private theorem sum_range_succ_ite_zero (n : ℕ) (y : ℕ → ℝ) :
     ∑ k ∈ Finset.range (n + 1), (if k = 0 then 0 else y k) =
       ∑ k ∈ Finset.range n, y (k + 1) := by
   simp [Finset.sum_range_succ']
 
-/-- The variance of the moving sum `∑_{i < n} (εᵢ + εᵢ₊₁) = ε₀ + 2 ε₁ + ⋯ + 2 εₙ₋₁ + εₙ` is
-`1 + 4 (n - 1) + 1 = 4 n - 2`. -/
+/-- The variance of the moving sum
+$`\sum_{i < n} (\varepsilon_i + \varepsilon_{i+1}) = \varepsilon_0 + 2 \varepsilon_1 + \cdots + 2 \varepsilon_{n-1} + \varepsilon_n`
+is $`1 + 4 (n - 1) + 1 = 4 n - 2`. -/
 private theorem variance_sum_movingSum (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (m : ℕ) :
     variance (fun ω => ∑ i : Fin (m + 1), (ε i ω + ε ((i : ℕ) + 1) ω)) P =
@@ -296,8 +310,9 @@ private theorem variance_sum_movingSum (hindep : iIndepFun ε P)
   push_cast
   ring
 
-/-- In the moving sums `Xᵢ = εᵢ + εᵢ₊₁`, each `Xᵢ` is independent of the family of the `Xⱼ`
-with `|j - i| ≥ 2`, which use only the signs other than `εᵢ` and `εᵢ₊₁`. -/
+/-- In the moving sums $`X_i = \varepsilon_i + \varepsilon_{i+1}`, each $`X_i` is independent of the
+family of the $`X_j` with $`|j - i| \ge 2`, which use only the signs other than $`\varepsilon_i` and
+$`\varepsilon_{i+1}`. -/
 private theorem indepFun_movingSum (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) {n : ℕ} (i : Fin n) :
     IndepFun (fun ω => ε i ω + ε ((i : ℕ) + 1) ω)
@@ -324,7 +339,8 @@ private theorem indepFun_movingSum (hindep : iIndepFun ε P)
     (ψ := fun (y : T → ℝ) j => y ⟨_, (hmem j).1⟩ + y ⟨_, (hmem j).2⟩) (by fun_prop)
     (by fun_prop)
 
-/-- The neighbourhood sum of a moving window over `Fin (m + 2)`, with `N i = {j | |j - i| ≤ 1}`. -/
+/-- The neighbourhood sum of a moving window over {lean}`Fin (m + 2)`, with
+$`N i = \{j \mid |j - i| \le 1\}`. -/
 private theorem sum_neighbour_eq (m : ℕ) (x : ℕ → ℝ) (i : Fin (m + 2)) :
     ∑ j ∈ Finset.univ.filter (fun j : Fin (m + 2) => (j : ℕ) ≤ i + 1 ∧ (i : ℕ) ≤ j + 1), x j =
       (if (i : ℕ) = 0 then 0 else x (i - 1)) + x i +
@@ -333,7 +349,8 @@ private theorem sum_neighbour_eq (m : ℕ) (x : ℕ → ℝ) (i : Fin (m + 2)) :
     Fin.sum_univ_eq_sum_range (fun j => if j ≤ i + 1 ∧ (i : ℕ) ≤ j + 1 then x j else 0)]
   exact sum_range_ite_neighbour m x i.isLt
 
-/-- `∑ᵢ xᵢ ∑_{|j - i| ≤ 1} xⱼ = ∑ᵢ xᵢ² + 2 ∑ᵢ xᵢ xᵢ₊₁` for indices `0, …, m + 1`. -/
+/-- $`\sum_i x_i \sum_{|j - i| \le 1} x_j = \sum_i x_i^2 + 2 \sum_i x_i x_{i+1}` for indices
+$`0, \ldots, m + 1`. -/
 private theorem sum_mul_neighbour_eq (m : ℕ) (x : ℕ → ℝ) :
     ∑ i ∈ Finset.range (m + 2), x i * ((if i = 0 then 0 else x (i - 1)) + x i +
         (if i = m + 1 then 0 else x (i + 1))) =
@@ -342,8 +359,8 @@ private theorem sum_mul_neighbour_eq (m : ℕ) (x : ℕ → ℝ) :
     sum_range_succ_ite_zero, add_tsub_cancel_right, sq, mul_comm (x (_ + 1))]
   ring
 
-/-- The coefficients of the products `εₖ εₖ₊₁` in `T` for the moving sums: `4` at the two ends
-and `6` inside. -/
+/-- The coefficients of the products $`\varepsilon_k \varepsilon_{k+1}` in $`T` for the moving sums:
+$`4` at the two ends and $`6` inside. -/
 private theorem sum_coeff_mul_eq (m : ℕ) (y : ℕ → ℝ) :
     ∑ k ∈ Finset.range (m + 2),
         (2 + (if k = m + 1 then 0 else 2) + (if k = 0 then 0 else 2)) * y k =
@@ -352,8 +369,9 @@ private theorem sum_coeff_mul_eq (m : ℕ) (y : ℕ → ℝ) :
   simp only [add_mul, ite_mul, zero_mul, Finset.sum_add_distrib, sum_range_succ_ite_last,
     sum_range_succ_ite_zero, Finset.mul_sum]
 
-/-- For the moving sums, `T = ∑ᵢ Xᵢ ∑_{|j - i| ≤ 1} Xⱼ` is almost surely the constant `4 n - 2`
-plus a combination of the products `εₖ εₖ₊₁` and `εₖ εₖ₊₂`. -/
+/-- For the moving sums, $`T = \sum_i X_i \sum_{|j - i| \le 1} X_j` is almost surely the constant
+$`4 n - 2` plus a combination of the products $`\varepsilon_k \varepsilon_{k+1}` and
+$`\varepsilon_k \varepsilon_{k+2}`. -/
 private theorem ae_sum_mul_neighbour_eq (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (m : ℕ) :
     ∀ᵐ ω ∂P, ∑ i : Fin (m + 2), (ε i ω + ε ((i : ℕ) + 1) ω) *
         ∑ j ∈ Finset.univ.filter (fun j : Fin (m + 2) => (j : ℕ) ≤ i + 1 ∧ (i : ℕ) ≤ j + 1),
@@ -382,7 +400,8 @@ private theorem ae_sum_mul_neighbour_eq (hε : ∀ k, HasLaw (ε k) rademacherMe
   push_cast
   ring
 
-/-- For the moving sums, `∑ᵢ E[|Xᵢ| (∑_{|j - i| ≤ 1} Xⱼ)²] = 10 + 18 (n - 2) + 10 = 18 n - 16`. -/
+/-- For the moving sums,
+$`\sum_i E[|X_i| (\sum_{|j - i| \le 1} X_j)^2] = 10 + 18 (n - 2) + 10 = 18 n - 16`. -/
 private theorem sum_integral_abs_mul_sq_movingSum (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (m : ℕ) :
     ∑ i : Fin (m + 2), ∫ ω, |ε i ω + ε ((i : ℕ) + 1) ω| *
@@ -409,8 +428,10 @@ private theorem sum_integral_abs_mul_sq_movingSum (hindep : iIndepFun ε P)
   push_cast
   ring
 
-/-- With `a = (4, 6, …, 6, 4)`, the combination `∑ₖ aₖ εₖ εₖ₊₁ + ∑ₖ 2 εₖ εₖ₊₂` of the moving
-sums has second moment `∑ₖ aₖ² + 4 (n - 1)`: its products of two signs are orthonormal. -/
+/-- With $`a = (4, 6, \ldots, 6, 4)`, the combination
+$`\sum_k a_k \varepsilon_k \varepsilon_{k+1} + \sum_k 2 \varepsilon_k \varepsilon_{k+2}` of the
+moving sums has second moment $`\sum_k a_k^2 + 4 (n - 1)`: its products of two signs are
+orthonormal. -/
 private theorem integral_sq_movingPairs (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (m : ℕ) (a : ℕ → ℝ) :
     ∫ ω, (∑ k ∈ Finset.range (m + 2), a k * (ε k ω * ε (k + 1) ω) +
@@ -451,8 +472,9 @@ private theorem integral_sq_movingPairs (hindep : iIndepFun ε P)
     Nat.cast_one, add_right_inj]
   ring
 
-/-- For the moving sums, `Var(∑ᵢ Xᵢ ∑_{|j - i| ≤ 1} Xⱼ) = 4² + 6² (n - 2) + 4² + 2² (n - 1)`,
-that is `40 n - 44`. -/
+/-- For the moving sums,
+$`\operatorname{Var}(\sum_i X_i \sum_{|j - i| \le 1} X_j) = 4^2 + 6^2 (n - 2) + 4^2 + 2^2 (n - 1)`,
+that is $`40 n - 44`. -/
 private theorem variance_sum_mul_neighbour_movingSum (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) (m : ℕ) :
     variance (fun ω => ∑ i : Fin (m + 2), (ε i ω + ε ((i : ℕ) + 1) ω) *
@@ -481,12 +503,14 @@ private theorem variance_sum_mul_neighbour_movingSum (hindep : iIndepFun ε P)
   push_cast
   ring
 
-/-- **Moving sums of independent signs.** Let `ε₀, ε₁, …` be independent Rademacher signs, and
-`Xᵢ = εᵢ + εᵢ₊₁` for `i < n` with `n ≥ 2`, with the neighbourhoods `N i = {j | |j - i| ≤ 1}`. Then
-`σ² = Var ∑ Xᵢ = 4 n - 2`, `∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] = 18 n - 16` and `Var T = 40 n - 44`, so
-the law of `∑ Xᵢ / √(4 n - 2)` is within
-`(18 n - 16) / (4 n - 2)^{3/2} + √(2/π) √(40 n - 44) / (4 n - 2)` of the standard normal law in
-`W₁`. -/
+/-- *Moving sums of independent signs.* Let $`\varepsilon_0, \varepsilon_1, \ldots` be independent
+Rademacher signs, and $`X_i = \varepsilon_i + \varepsilon_{i+1}` for $`i < n` with $`n \ge 2`, with
+the neighbourhoods $`N i = \{j \mid |j - i| \le 1\}`. Then
+$`\sigma^2 = \operatorname{Var} \sum X_i = 4 n - 2`,
+$`\sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] = 18 n - 16` and $`\operatorname{Var} T = 40 n - 44`, so
+the law of $`\sum X_i / \sqrt{4 n - 2}` is within
+$`(18 n - 16) / (4 n - 2)^{3/2} + \sqrt{2/\pi} \sqrt{40 n - 44} / (4 n - 2)` of the standard normal
+law in $`W_1`. -/
 theorem wassersteinEDist_map_movingSum_le (hindep : iIndepFun ε P)
     (hε : ∀ k, HasLaw (ε k) rademacherMeasure P) {n : ℕ} (hn : 2 ≤ n) :
     wassersteinEDist 1 (P.map fun ω => (∑ i : Fin n, (ε i ω + ε ((i : ℕ) + 1) ω)) / √(4 * n - 2))
@@ -509,9 +533,10 @@ theorem wassersteinEDist_map_movingSum_le (hindep : iIndepFun ε P)
   rwa [sum_integral_abs_mul_sq_movingSum hindep hε m,
     variance_sum_mul_neighbour_movingSum hindep hε m, Real.sq_sqrt h4.le] at hb
 
-/-- The value of the moving-sum bound `(18 n - 16) / σ³ + √(2/π) √(40 n - 44) / σ²`, with
-`σ² = 4 n - 2`, lies between the values computed from bounds `s₁ < σ < s₂` and
-`t₁ < √(40 n - 44) < t₂`. -/
+/-- The value of the moving-sum bound
+$`(18 n - 16) / \sigma^3 + \sqrt{2/\pi} \sqrt{40 n - 44} / \sigma^2`, with $`\sigma^2 = 4 n - 2`,
+lies between the values computed from bounds $`s_1 < \sigma < s_2` and
+$`t_1 < \sqrt{40 n - 44} < t_2`. -/
 private theorem movingSum_bound_mem_Ioo {n s₁ s₂ t₁ t₂ : ℝ} (hn : 1 ≤ n) (hs₁ : 0 < s₁)
     (hs : s₁ < √(4 * n - 2)) (hs' : √(4 * n - 2) < s₂)
     (ht : t₁ < √(40 * n - 44)) (ht' : √(40 * n - 44) < t₂) :
@@ -533,7 +558,7 @@ private theorem movingSum_bound_mem_Ioo {n s₁ s₂ t₁ t₂ : ℝ} (hn : 1 �
   · gcongr
     nlinarith [Real.sqrt_nonneg (40 * n - 44)]
 
-/-- **Moving sums, decimal values.** The bound of `wassersteinEDist_map_movingSum_le` is
+/-- *Moving sums, decimal values.* The bound of `wassersteinEDist_map_movingSum_le` is
 `1.52264` for `n = 5` and `1.04669` for `n = 11`, to within `10⁻⁵`. -/
 example :
     |(18 * ((5 : ℕ) : ℝ) - 16) / √(4 * ((5 : ℕ) : ℝ) - 2) ^ 3 +
@@ -557,9 +582,9 @@ end MovingSums
 
 section EqualSigns
 
-/-- `W₁(Rademacher, γ) > 1/4`, by Kantorovich–Rubinstein weak duality with the `1`-Lipschitz
-function `| |x| - 1 |`, which vanishes at `±1` and is at least
-`3/2 (|x| - 1)² - 1/2 (|x| - 1)⁴`, of Gaussian mean `3 √(2/π) - 2 > 1/4`. -/
+/-- $`W_1(\operatorname{Rademacher}, \gamma) > 1/4`, by Kantorovich–Rubinstein weak duality with the
+$`1`-Lipschitz function $`\big| |x| - 1 \big|`, which vanishes at $`\pm1` and is at least
+$`3/2 (|x| - 1)^2 - 1/2 (|x| - 1)^4`, of Gaussian mean $`3 \sqrt{2/\pi} - 2 > 1/4`. -/
 private theorem ofReal_one_div_four_lt_wassersteinEDist_rademacherMeasure :
     ENNReal.ofReal (1 / 4) < wassersteinEDist 1 rademacherMeasure (gaussianReal 0 1) := by
   have i1 : Integrable (fun x : ℝ => |x|) (gaussianReal 0 1) := integrable_abs_gaussianReal 0 1
@@ -610,13 +635,13 @@ private theorem ofReal_one_div_four_lt_wassersteinEDist_rademacherMeasure :
 
 variable {ε : Ω → ℝ}
 
-/-- Two copies of a Rademacher sign sum to `2 ε`, of variance `2²`. -/
+/-- Two copies of a Rademacher sign sum to $`2 \varepsilon`, of variance $`2^2`. -/
 private theorem variance_sum_fin_two (hε : HasLaw ε rademacherMeasure P) :
     variance (fun ω => ∑ _i : Fin 2, ε ω) P = 2 ^ 2 := by
   have : (fun ω => ∑ _i : Fin 2, ε ω) = fun ω => 2 * ε ω := by ext; simp
   rw [this, variance_const_mul, hε.variance_rademacherMeasure, mul_one]
 
-/-- **Two equal signs, with neighbourhoods too small for the independence hypothesis.** Take
+/-- *Two equal signs, with neighbourhoods too small for the independence hypothesis.* Take
 `X₁ = X₂ = ε` for a Rademacher sign `ε`, and `N i = {i}`, so that `Xᵢ` is not independent of the
 other variable. Then `E T = 2` differs from `σ² = Var(X₁ + X₂) = 4`, the right side of the bound
 evaluates to `1/4`, and the law of `(X₁ + X₂) / 2`, which is the Rademacher law, is at distance
@@ -651,7 +676,7 @@ example (hε : HasLaw ε rademacherMeasure P) :
   · rw [hlaw, not_le]
     exact ofReal_one_div_four_lt_wassersteinEDist_rademacherMeasure
 
-/-- **Two equal signs, with the full neighbourhoods.** For `X₁ = X₂ = ε` and `N i = {1, 2}` the
+/-- *Two equal signs, with the full neighbourhoods.* For `X₁ = X₂ = ε` and `N i = {1, 2}` the
 independence hypothesis holds vacuously, `T = (X₁ + X₂)² = 4` is constant, and the bound gives
 `W₁ ≤ 8 / 2³ = 1` for the Rademacher law `(X₁ + X₂) / 2`. -/
 example (hε : HasLaw ε rademacherMeasure P) :

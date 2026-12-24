@@ -13,38 +13,43 @@ import Mathlib.Tactic.NormNum
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Dynamics.Flow.Translation
 
+set_option doc.verso true
+
 /-!
 # Examples: renewal processes with deterministic increments
 
-Worked values and boundary cases for increments that all equal `a > 0`, that is, for the
-increment law `δ_a`. This law is lattice with greatest span `a`
-(`MeasureTheory.Measure.isGreatest_setOf_isLatticeSpan_dirac`), and it shows that the
+Worked values and boundary cases for increments that all equal $`a > 0`, that is, for the
+increment law $`\delta_a`. This law is lattice with greatest span $`a`
+({name}`MeasureTheory.Measure.isGreatest_setOf_isLatticeSpan_dirac`), and it shows that the
 nonlattice hypotheses of the renewal limit theorems cannot be dropped.
 
-* The count over `[0, t]` is `⌊t / a⌋` (`TauCeti.Probability.renewalCountNat_const`), so
-  `N_a = 1`: the arrival at time `a` is counted. A count over `[0, t)` would give `0`.
-* The renewal measure puts unit mass at each multiple `n a`, and the renewal function is
-  `⌊t / a⌋` (`TauCeti.Probability.renewalFunction_dirac`).
-* For `δ₁` the renewal function is `⌊t⌋`, so `m(n + 1/2) - m(n) = 0` while
-  `m(n + 1) - m(n + 1/2) = 1`. The increments `m(t + h) - m(t)` have no limit, for any window
-  `0 < h < a`, although the nonlattice Blackwell theorem
-  `MeasureTheory.Measure.tendsto_renewalFunction_add_sub` would predict the limit `h / a`.
-* The excess at time `t` is `(⌊t / a⌋ + 1) a - t` (`TauCeti.Probability.renewalExcess_const`). It
-  is periodic of period `a` (`TauCeti.Probability.renewalExcess_const_periodic`) with values in
-  `(0, a]`, so for `0 < x < a` the probability `P(E_t ≤ x)` takes both values `0` and `1` at
-  arbitrarily large times and has no limit. The excess-life limit
-  `TauCeti.Probability.tendsto_measureReal_renewalExcess_le` would predict `x / a`, the value at
-  `x` of the uniform equilibrium law on `(0, a)`.
+* The count over $`[0, t]` is $`\lfloor t / a\rfloor`
+  ({name}`TauCeti.Probability.renewalCountNat_const`), so $`N_a = 1`: the arrival at time $`a` is
+  counted. A count over $`[0, t)` would give $`0`.
+* The renewal measure puts unit mass at each multiple $`n a`, and the renewal function is
+  $`\lfloor t / a\rfloor` ({name}`TauCeti.Probability.renewalFunction_dirac`).
+* For $`\delta_1` the renewal function is $`\lfloor t\rfloor`, so $`m(n + 1/2) - m(n) = 0` while
+  $`m(n + 1) - m(n + 1/2) = 1`. The increments $`m(t + h) - m(t)` have no limit, for any window
+  $`0 < h < a`, although the nonlattice Blackwell theorem
+  {name (scope := "TauCeti.Probability.Renewal.Blackwell")}`MeasureTheory.Measure.tendsto_renewalFunction_add_sub`
+  would predict the limit $`h / a`.
+* The excess at time $`t` is $`(\lfloor t / a\rfloor + 1) a - t`
+  ({name}`TauCeti.Probability.renewalExcess_const`). It is periodic of period $`a`
+  ({name}`TauCeti.Probability.renewalExcess_const_periodic`) with values in $`(0, a]`, so for
+  $`0 < x < a` the probability $`P(E_t \le x)` takes both values $`0` and $`1` at arbitrarily large
+  times and has no limit. The excess-life limit
+  {name (scope := "TauCeti.Probability.Renewal.Excess.Limit")}`TauCeti.Probability.tendsto_measureReal_renewalExcess_le`
+  would predict $`x / a`, the value at $`x` of the uniform equilibrium law on $`(0, a)`.
 
-Both functions of `t` without a limit are periodic of period `a` and not constant, while a periodic
-function with a limit at infinity is constant: its value at `z` is the limit along the translates
-`z + n • a` (`Function.Periodic.eq_of_tendsto_of_tendsto_add_nsmul`).
+Both functions of $`t` without a limit are periodic of period $`a` and not constant, while a
+periodic function with a limit at infinity is constant: its value at $`z` is the limit along the
+translates $`z + n \cdot a` ({name}`Function.Periodic.eq_of_tendsto_of_tendsto_add_nsmul`).
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich, 2025,
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich, 2025,
   Propositions 5.1–5.2, Theorem 5.13 and Section 6.8.
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI.
 -/
 
@@ -79,13 +84,13 @@ example (ω : Ω) :
 example : (Measure.dirac a).renewalMeasure = Measure.sum fun n : ℕ ↦ Measure.dirac (n • a) := by
   simpa using renewalMeasure_bernoulliMeasure (a := a) (q := 1) (by simp)
 
-/-! ### Blackwell's theorem fails for `δ₁` -/
+/-! ### Blackwell's theorem fails for $`\delta_1` -/
 
-/-- For deterministic increments `a` and a window `0 < h < a`, the expected number of arrivals in
-`(t, t + h]` has no limit as `t → ∞`: it is `0` at the multiples of `a` and `1` at the times `h`
-before them.
-The nonlattice hypothesis of `MeasureTheory.Measure.tendsto_renewalFunction_add_sub` cannot be
-dropped. -/
+/-- For deterministic increments {lean}`a` and a window $`0 < h < a`, the expected number of
+arrivals in $`(t, t + h]` has no limit as $`t \to \infty`: it is $`0` at the multiples of {lean}`a`
+and $`1` at the times {lean}`h` before them. The nonlattice hypothesis of
+{name (scope := "TauCeti.Probability.Renewal.Blackwell")}`MeasureTheory.Measure.tendsto_renewalFunction_add_sub`
+cannot be dropped. -/
 theorem not_exists_tendsto_renewalFunction_dirac_add_sub {h : ℝ≥0} (hh : 0 < h) (hha : h < a) :
     ¬ ∃ L, Tendsto (fun t : ℝ≥0 ↦ ((Measure.dirac a).renewalFunction (t + h)).toReal -
       ((Measure.dirac a).renewalFunction t).toReal) atTop (𝓝 L) := by
@@ -149,10 +154,12 @@ example (ha : 0 < a) (t : ℝ≥0) (ω : Ω) :
   rw [add_one_mul, add_comm a]
   gcongr
 
-/-- For deterministic increments `a` and `0 < x < a`, the probability `P(E_t ≤ x)` that the
-excess at time `t` is at most `x` has no limit as `t → ∞`: it is `0` at the multiples of `a` and
-`P(Ω) ≠ 0` at the times `x` before them. The nonlattice hypothesis of
-`TauCeti.Probability.tendsto_measureReal_renewalExcess_le` cannot be dropped. -/
+/-- For deterministic increments {lean}`a` and $`0 < x < a`, the probability $`P(E_t \le x)` that
+the excess at time $`t` is at most {lean}`x` has no limit as $`t \to \infty`: it is $`0` at the
+multiples of {lean}`a` and $`P(\Omega) \ne 0` at the times {lean}`x` before them. The nonlattice
+hypothesis of
+{name (scope := "TauCeti.Probability.Renewal.Excess.Limit")}`TauCeti.Probability.tendsto_measureReal_renewalExcess_le`
+cannot be dropped. -/
 theorem not_exists_tendsto_measureReal_renewalExcess_const_le [MeasurableSpace Ω]
     {P : Measure Ω} [IsFiniteMeasure P] [NeZero P] {x : ℝ≥0} (hx : 0 < x) (hxa : x < a) :
     ¬ ∃ L, Tendsto (fun t ↦ P.real {ω | renewalExcess (fun (_ : ℕ) (_ : Ω) ↦ a) t ω ≤ x})

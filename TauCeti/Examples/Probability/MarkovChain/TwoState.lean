@@ -9,23 +9,27 @@ public import TauCeti.Probability.MarkovChain.Examples.TwoState
 import Mathlib.Tactic.NormNum
 import TauCeti.Topology.UnitInterval.Half
 
+set_option doc.verso true
+
 /-!
 # Examples: worked values for two-state chains
 
-Worked values of the closed forms of `TauCeti.Probability.twoStateChain`.
+Worked values of the closed forms of {name}`TauCeti.Probability.twoStateChain`.
 
-* With `a = 1/2` and `b = 1/4` the equilibrium law is `(1/3, 2/3)`, detailed balance reads
-  `1/3 · 1/2 = 2/3 · 1/4`, the mean return time to `false` is `3 = 1 / π {false}`, and started at
-  `false` the total variation distance to equilibrium is `(4/3) · 4⁻ⁿ`: `4/3, 1/3, 1/12, …`.
-* The chain with `a = b = 1` always switches. Its equilibrium law is uniform, but started at
-  `false` its distance to equilibrium is `1` at every time, so the aperiodicity hypothesis of
-  `ProbabilityTheory.Kernel.Invariant.tendsto_tvDist_pow_comp` cannot be dropped. Two copies started
-  at `false` and at `true` are at total variation distance `2` at every time: they never meet, and
-  the coupling bound `2 · P(τ > n) = 2` is attained.
+* With $`a = 1/2` and $`b = 1/4` the equilibrium law is $`(1/3, 2/3)`, detailed balance reads
+  $`1/3 \cdot 1/2 = 2/3 \cdot 1/4`, the mean return time to {name}`false` is
+  $`3 = 1 / \pi(\{\mathrm{false}\})`, and started at {name}`false` the total variation distance to
+  equilibrium is $`(4/3) \cdot 4^{-n}`: $`4/3, 1/3, 1/12, \ldots`.
+* The chain with $`a = b = 1` always switches. Its equilibrium law is uniform, but started at
+  {name}`false` its distance to equilibrium is $`1` at every time, so the aperiodicity hypothesis of
+  {name (scope := "TauCeti.Probability.MarkovChain.Equilibrium")}`ProbabilityTheory.Kernel.Invariant.tendsto_tvDist_pow_comp`
+  cannot be dropped. Two copies started at {name}`false` and at {name}`true` are at total variation
+  distance $`2` at every time: they never meet, and the coupling bound $`2 \cdot P(\tau > n) = 2` is
+  attained.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, Example 1.1.4 and §1.8.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, Example 1.1.4 and §1.8.
 -/
 
 public section
@@ -36,12 +40,12 @@ open MeasureTheory ProbabilityTheory TauCeti.Probability unitInterval
 
 namespace TauCeti.Examples.TwoStateChain
 
-/-! ### The chain with `a = 1/2` and `b = 1/4` -/
+/-! ### The chain with $`a = 1/2` and $`b = 1/4` -/
 
-/-- The switching probability `1/4`. -/
+/-- The switching probability $`1/4`. -/
 def quarter : unitInterval := ⟨1 / 4, by norm_num, by norm_num⟩
 
-/-- The value of `quarter`. -/
+/-- The value of {name}`quarter`. -/
 theorem coe_quarter : (quarter : ℝ) = 1 / 4 := (rfl)
 
 -- The equilibrium law is `(1/3, 2/3)`.
@@ -73,7 +77,7 @@ example (n : ℕ) :
   rw [tvDist_twoStateChain_pow_false_twoStateEquilibrium, coe_half, coe_quarter]
   norm_num
 
-/-! ### The switching chain `a = b = 1` -/
+/-! ### The switching chain $`a = b = 1` -/
 
 -- Its equilibrium law is uniform.
 example : (twoStateEquilibrium 1 1).real {true} = 1 / 2 := by

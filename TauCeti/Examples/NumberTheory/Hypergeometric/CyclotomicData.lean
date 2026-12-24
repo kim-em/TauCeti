@@ -8,18 +8,21 @@ module
 public import TauCeti.NumberTheory.Hypergeometric.WildPrimes
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of cyclotomic data
 
-* `A = {2, 2}`, `B = {1, 1}`, the LMFDB family `A2.2_B1.1` of the Legendre curves: degree `2`,
-  `Φ_A = (X + 1)²`, `Φ_B = (X - 1)²`, constant coefficients `1 = (-1)^0` and `1 = (-1)^2`.
-* `A = {2, 2}`, `B = {2, 1}` has the common index `2`, and `A = {3}`, `B = {1}` has totient sums
-  `2 ≠ 1`; neither is a cyclotomic datum.
-* `A = {4}`, `B = {2, 1}`: `Φ_A = X² + 1` and `Φ_B = X² - 1` are coprime over `ℚ` but not over
-  `ℤ`, since `Φ_A - Φ_B = 2`.
+* $`A = \{2, 2\}`, $`B = \{1, 1\}`, the LMFDB family A2.2\_B1.1 of the Legendre curves: degree
+  $`2`, $`\Phi_A = (X + 1)^2`, $`\Phi_B = (X - 1)^2`, constant coefficients $`1 = (-1)^0` and
+  $`1 = (-1)^2`.
+* $`A = \{2, 2\}`, $`B = \{2, 1\}` has the common index $`2`, and $`A = \{3\}`, $`B = \{1\}` has
+  totient sums $`2 \ne 1`; neither is a cyclotomic datum.
+* $`A = \{4\}`, $`B = \{2, 1\}`: $`\Phi_A = X^2 + 1` and $`\Phi_B = X^2 - 1` are coprime over
+  $`\mathbb{Q}` but not over $`\mathbb{Z}`, since $`\Phi_A - \Phi_B = 2`.
 
-The two accepted data have wild set `{2}`. For the quarter parameters, `3 - 1` is not a
-multiple of the common denominator, whereas `3² - 1` is.
+The two accepted data have wild set $`\{2\}`. For the quarter parameters, $`3 - 1` is not a
+multiple of the common denominator, whereas $`3^2 - 1` is.
 -/
 
 public section
@@ -28,7 +31,7 @@ open Polynomial TauCeti.Hypergeometric
 
 namespace TauCeti.Hypergeometric.Examples
 
-/-- The datum `A = {2, 2}`, `B = {1, 1}` of the Legendre family. -/
+/-- The datum $`A = \{2, 2\}`, $`B = \{1, 1\}` of the Legendre family. -/
 def legendre : CyclotomicData where
   A := {2, 2}
   B := {1, 1}
@@ -59,7 +62,7 @@ example : ¬ Disjoint ({2, 2} : Multiset ℕ) {2, 1} := by
 example : (({3} : Multiset ℕ).map Nat.totient).sum ≠ (({1} : Multiset ℕ).map Nat.totient).sum := by
   simp [Nat.totient_prime Nat.prime_three]
 
-/-- The datum `A = {4}`, `B = {2, 1}`. -/
+/-- The datum $`A = \{4\}`, $`B = \{2, 1\}`. -/
 def cyclotomicQuarter : CyclotomicData where
   A := {4}
   B := {2, 1}

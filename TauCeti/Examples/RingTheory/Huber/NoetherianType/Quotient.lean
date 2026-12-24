@@ -10,21 +10,24 @@ import TauCeti.RingTheory.Huber.NoetherianType.Quotient
 import TauCeti.RingTheory.Huber.Padic.Basic
 import TauCeti.RingTheory.Huber.Padic.TateAlgebra
 
+set_option doc.verso true
+
 /-!
 # Examples: ideals and quotients of Huber rings of noetherian type
 
 Both alternatives of noetherian type are exercised. In the strongly noetherian Tate ring
-`ℚ_p⟨T₁, …, Tₙ⟩` every ideal is closed and every quotient is of noetherian type. The ring `ℤ_[p]`
-is not Tate, but it is its own noetherian ring of definition, so every quotient of `ℤ_[p]` is of
-noetherian type through the image of that ring of definition.
+$`\mathbb{Q}_p\langle T_1, \ldots, T_n\rangle` every ideal is closed and every quotient is of
+noetherian type. The ring $`\mathbb{Z}_p` is not Tate, but it is its own noetherian ring of
+definition, so every quotient of $`\mathbb{Z}_p` is of noetherian type through the image of that
+ring of definition.
 
-Finally, the Hausdorff hypothesis of `TauCeti.Huber.IsNoetherianType.isClosed_ideal` cannot be
-dropped: with the indiscrete topology every Cauchy filter on `ℤ` converges, but the zero ideal is
-not closed.
+Finally, the Hausdorff hypothesis of {name}`TauCeti.Huber.IsNoetherianType.isClosed_ideal` cannot be
+dropped: with the indiscrete topology every Cauchy filter on $`\mathbb{Z}` converges, but the zero
+ideal is not closed.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Lemma 2.3(ii).
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Lemma 2.3(ii).
 -/
 
 open TauCeti.Huber

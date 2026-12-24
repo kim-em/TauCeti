@@ -16,23 +16,27 @@ import Mathlib.RingTheory.DualNumber
 import Mathlib.RingTheory.Finiteness.Prod
 import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.KrullDimension.PID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests for the pure dimension of torsion-free algebras and of supports
 
-For an ideal `I` of a domain `R`, the algebra `R ⊕ I ε` with `ε² = 0` is torsion-free over `R`, so
-its spectrum is pure of the dimension of `R`, although the algebra is not reduced if `I ≠ 0`. For
-the Tate algebra `R = K⟨X, Y⟩` and `I = (X, Y)`, this is Buzzard's example of a Hecke algebra: the
-commuting matrices `φ = !![1, X; 0, 1]` and `t = !![0, Y; 0, 0]` generate it inside the
-endomorphisms of `R²`. The support of `R²` over every commutative `R`-algebra acting on it is pure
-of the same dimension.
+For an ideal $`I` of a domain $`R`, the algebra $`R \oplus I \varepsilon` with $`\varepsilon^2 = 0`
+is torsion-free over $`R`, so its spectrum is pure of the dimension of $`R`, although the algebra is
+not reduced if $`I \ne 0`. For the Tate algebra $`R = K\langle X, Y\rangle` and $`I = (X, Y)`, this
+is Buzzard's example of a Hecke algebra: the commuting matrices {forward_lean}`φ = !![1, X; 0, 1]`
+and {forward_lean}`t = !![0, Y; 0, 0]` generate it inside the endomorphisms of $`R^2`. The support
+of $`R^2` over every commutative $`R`-algebra acting on it is pure of the same dimension.
 
-Torsion-freeness cannot be replaced by faithfulness: `ℤ × ℤ/2` is a faithful finite `ℤ`-algebra, but
-its spectrum has a component of dimension one and an isolated point.
+Torsion-freeness cannot be replaced by faithfulness: $`\mathbb{Z} \times \mathbb{Z}/2` is a faithful
+finite $`\mathbb{Z}`-algebra, but its spectrum has a component of dimension one and an isolated
+point.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois representations* (2007), Section 5
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois representations_ (2007), Section 5
 -/
 
 public section
@@ -45,7 +49,7 @@ section Domain
 
 variable {R : Type*} [CommRing R] (I : Ideal R)
 
-/-- The spectrum of `R ⊕ I ε` is pure of the dimension of the domain `R`. -/
+/-- The spectrum of $`R \oplus I \varepsilon` is pure of the dimension of the domain {lean}`R`. -/
 theorem isPureDimensional_trivSqZeroExt [IsDomain R] {d : ℕ} (hd : ringKrullDim R = d) :
     IsPureDimensional d (PrimeSpectrum (TrivSqZeroExt R I)) := by
   have : IsTorsionFree R (TrivSqZeroExt R I) := inferInstanceAs (IsTorsionFree R (R × I))

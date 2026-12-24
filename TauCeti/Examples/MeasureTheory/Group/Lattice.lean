@@ -9,31 +9,47 @@ public import TauCeti.MeasureTheory.Group.FundamentalDomain
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Data.Fintype.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for lattices and Weil's formula
 
 Worked examples for lattices in locally compact groups and the unfolding formula
-`∫_G f = ∫_(G/Γ) ∑_(γ ∈ Γ) f(g γ)`.
+$`\int_G f = \int_{G/\Gamma} \sum_{\gamma \in \Gamma} f(g \gamma)`.
 
-* *`θℤ ⊂ ℝ`.* For `θ > 0`, `[t, t + θ)` is a fundamental domain for the right translation action
-  of `θℤ` on `ℝ` (`isAddFundamentalDomain_Ico_op_zmultiples`), so the covolume of `θℤ` for
-  Lebesgue measure is `θ` (`addCovolume_op_zmultiples`), and Weil's formula reads
-  `∫_ℝ f = ∫_t^(t + θ) ∑_n f(x + n θ) dx` (`lintegral_eq_setLIntegral_Ico_tsum_add_zsmul`). These
-  live in `TauCeti/MeasureTheory/Integral/IntervalIntegral/Periodic.lean`. Here, the covolume of
-  `ℤ` is `1` (`addCovolume_op_zmultiples_one`), Weil's formula for `ℤ ⊂ ℝ` reads
-  `∫_ℝ f = ∫_0^1 ∑_n f(x + n) dx` (`lintegral_eq_setLIntegral_Ico_tsum_add_intCast`), and
-  multiplying Lebesgue measure by `c` multiplies the covolume by `c`
-  (`addCovolume_op_zmultiples_smul_measure`, from `MeasureTheory.addCovolume_smul_measure`).
-* *The side of the coset sum.* In `S₃`, with `Γ = {1, (0 1)}` (`coe_Γ`) and `f` the indicator of
-  `(0 2)` (`indicatorSwap`), the right-translated sum `∑_(γ ∈ Γ) f(g γ)` is `1` at both
-  elements `(0 2)` and `(0 2)(0 1)` of the left coset `(0 2) Γ`
-  (`sum_indicatorSwap_swap_zero_two_mul`, `sum_indicatorSwap_swap_zero_two_mul_swap_zero_one_mul`),
-  while the left-translated sum `∑_(γ ∈ Γ) f(γ g)` is `1` at `(0 2)` and `0` at `(0 2)(0 1)`
-  (`sum_indicatorSwap_mul_swap_zero_two`, `sum_indicatorSwap_mul_swap_zero_two_mul_swap_zero_one`),
-  so it is not a function on `G / Γ`. With `1`, `(0 2)`, `(1 2)` representing the three left
-  cosets (`image_mul_eq_univ`), the sum of the right-translated sums over them is
-  `1 = ∑_g f(g)` (`sum_sum_indicatorSwap_mul_eq_one_and_sum_indicatorSwap_eq_one`).
+* _$`\theta\mathbb{Z} \subset \mathbb{R}`._ For $`\theta > 0`, $`[t, t + \theta)` is a fundamental
+  domain for the right translation action of $`\theta\mathbb{Z}` on $`\mathbb{R}`
+  ({name (full := TauCeti.isAddFundamentalDomain_Ico_op_zmultiples)}`isAddFundamentalDomain_Ico_op_zmultiples`),
+  so the covolume of $`\theta\mathbb{Z}` for Lebesgue measure is $`\theta`
+  ({name (full := TauCeti.addCovolume_op_zmultiples)}`addCovolume_op_zmultiples`), and Weil's
+  formula reads $`\int_{\mathbb{R}} f = \int_t^{t + \theta} \sum_n f(x + n \theta) dx`
+  ({name (full := TauCeti.lintegral_eq_setLIntegral_Ico_tsum_add_zsmul)}`lintegral_eq_setLIntegral_Ico_tsum_add_zsmul`).
+  These live in {module}`TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic`. Here, the
+  covolume of $`\mathbb{Z}` is $`1`
+  ({forward (full := TauCeti.Examples.Lattice.addCovolume_op_zmultiples_one)}`addCovolume_op_zmultiples_one`),
+  Weil's formula for $`\mathbb{Z} \subset \mathbb{R}` reads
+  $`\int_{\mathbb{R}} f = \int_0^1 \sum_n f(x + n) dx`
+  ({forward (full := TauCeti.Examples.Lattice.lintegral_eq_setLIntegral_Ico_tsum_add_intCast)}`lintegral_eq_setLIntegral_Ico_tsum_add_intCast`),
+  and multiplying Lebesgue measure by $`c` multiplies the covolume by $`c`
+  ({forward (full := TauCeti.Examples.Lattice.addCovolume_op_zmultiples_smul_measure)}`addCovolume_op_zmultiples_smul_measure`,
+  from {name}`MeasureTheory.addCovolume_smul_measure`).
+* _The side of the coset sum._ In $`S_3`, with $`\Gamma = \{1, (0\,1)\}`
+  ({forward (full := TauCeti.Examples.Lattice.coe_Γ)}`coe_Γ`) and $`f` the indicator of $`(0\,2)`
+  ({forward (full := TauCeti.Examples.Lattice.indicatorSwap)}`indicatorSwap`), the right-translated
+  sum $`\sum_{\gamma \in \Gamma} f(g \gamma)` is $`1` at both elements $`(0\,2)` and $`(0\,2)(0\,1)`
+  of the left coset $`(0 2) \Gamma`
+  ({forward (full := TauCeti.Examples.Lattice.sum_indicatorSwap_swap_zero_two_mul)}`sum_indicatorSwap_swap_zero_two_mul`,
+  {forward (full := TauCeti.Examples.Lattice.sum_indicatorSwap_swap_zero_two_mul_swap_zero_one_mul)}`sum_indicatorSwap_swap_zero_two_mul_swap_zero_one_mul`),
+  while the left-translated sum $`\sum_{\gamma \in \Gamma} f(\gamma g)` is $`1` at $`(0\,2)` and
+  $`0` at $`(0\,2)(0\,1)`
+  ({forward (full := TauCeti.Examples.Lattice.sum_indicatorSwap_mul_swap_zero_two)}`sum_indicatorSwap_mul_swap_zero_two`,
+  {forward (full := TauCeti.Examples.Lattice.sum_indicatorSwap_mul_swap_zero_two_mul_swap_zero_one)}`sum_indicatorSwap_mul_swap_zero_two_mul_swap_zero_one`),
+  so it is not a function on $`G / \Gamma`. With $`1`, $`(0\,2)`, $`(1\,2)` representing the three
+  left cosets ({forward (full := TauCeti.Examples.Lattice.image_mul_eq_univ)}`image_mul_eq_univ`),
+  the sum of the right-translated sums over them is $`1 = \sum_g f(g)`
+  ({forward (full := TauCeti.Examples.Lattice.sum_sum_indicatorSwap_mul_eq_one_and_sum_indicatorSwap_eq_one)}`sum_sum_indicatorSwap_mul_eq_one_and_sum_indicatorSwap_eq_one`).
 -/
 
 public section
@@ -46,32 +62,35 @@ open MeasureTheory Set Function
 
 open scoped ENNReal
 
-/-! ### The lattice `θℤ ⊂ ℝ` -/
+/-! ## The lattice $`\theta\mathbb{Z} \subset \mathbb{R}` -/
 
-/-- **The covolume of `ℤ` in `ℝ` is `1`.** -/
+/-- *The covolume of $`\mathbb{Z}` in $`\mathbb{R}` is $`1`.* -/
 theorem addCovolume_op_zmultiples_one :
     addCovolume (AddSubgroup.op <| .zmultiples (1 : ℝ)) ℝ volume = 1 := by
   simp
 
-/-- **Weil's formula for `ℤ ⊂ ℝ`**: `∫_ℝ f = ∫_0^1 ∑_n f(x + n) dx` for measurable
-`f : ℝ → [0, ∞]`. -/
+/-- *Weil's formula for $`\mathbb{Z} \subset \mathbb{R}`*:
+$`\int_{\mathbb{R}} f = \int_0^1 \sum_n f(x + n) dx` for measurable
+$`f : \mathbb{R} \to [0, \infty]`. -/
 theorem lintegral_eq_setLIntegral_Ico_tsum_add_intCast {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ x, f x = ∫⁻ x in Ico (0 : ℝ) 1, ∑' n : ℤ, f (x + n) := by
   simpa using lintegral_eq_setLIntegral_Ico_tsum_add_zsmul one_pos 0 hf
 
-/-- **Haar rescaling.** For Haar measure `c • volume` on `ℝ`, the covolume of `θℤ` is `c θ`. -/
+/-- *Haar rescaling.* For Haar measure $`c \cdot \operatorname{volume}` on $`\mathbb{R}`, the
+covolume of $`\theta\mathbb{Z}` is $`c \theta`. -/
 theorem addCovolume_op_zmultiples_smul_measure {θ : ℝ} (hθ : 0 < θ) (c : ℝ≥0∞) :
     addCovolume (AddSubgroup.op <| .zmultiples θ) ℝ (c • volume) = c * ENNReal.ofReal θ := by
   rw [addCovolume_smul_measure, addCovolume_op_zmultiples hθ]
 
-/-! ### The side of the coset sum in `S₃` -/
+/-! ### The side of the coset sum in $`S_3` -/
 
 open Equiv
 
-/-- The subgroup `Γ = {1, (0 1)}` of `S₃ = Perm (Fin 3)`, generated by the transposition `(0 1)`. -/
+/-- The subgroup $`\Gamma = \{1, (0\,1)\}` of {forward_lean}`S₃ = Perm (Fin 3)`, generated by the
+transposition $`(0\,1)`. -/
 abbrev Γ : Subgroup (Perm (Fin 3)) := Subgroup.zpowers (swap 0 1)
 
-/-- The elements of `Γ` are `1` and `(0 1)`. -/
+/-- The elements of {name}`Γ` are $`1` and $`(0\,1)`. -/
 theorem coe_Γ : (Γ : Set (Perm (Fin 3))) = {1, swap 0 1} := by
   ext g
   simp only [SetLike.mem_coe, Subgroup.mem_zpowers_iff, mem_insert_iff, mem_singleton_iff]
@@ -82,41 +101,41 @@ theorem coe_Γ : (Γ : Set (Perm (Fin 3))) = {1, swap 0 1} := by
   · rintro (rfl | rfl)
     exacts [⟨0, by simp⟩, ⟨1, by simp⟩]
 
-/-- The indicator `f` of the transposition `(0 2)`. -/
+/-- The indicator $`f` of the transposition $`(0\,2)`. -/
 def indicatorSwap (g : Perm (Fin 3)) : ℕ := if g = swap 0 2 then 1 else 0
 
-/-- The right-translated coset sum at `(0 2)` is `1`. -/
+/-- The right-translated coset sum at $`(0\,2)` is $`1`. -/
 theorem sum_indicatorSwap_swap_zero_two_mul :
     ∑ γ ∈ ({1, swap 0 1} : Finset (Perm (Fin 3))), indicatorSwap (swap 0 2 * γ) = 1 := by
   decide
 
-/-- The right-translated coset sum at `(0 2)(0 1)`, in the same left coset `(0 2) Γ`, is also
-`1`. -/
+/-- The right-translated coset sum at $`(0\,2)(0\,1)`, in the same left coset $`(0 2) \Gamma`, is
+also $`1`. -/
 theorem sum_indicatorSwap_swap_zero_two_mul_swap_zero_one_mul :
     ∑ γ ∈ ({1, swap 0 1} : Finset (Perm (Fin 3))), indicatorSwap (swap 0 2 * swap 0 1 * γ) = 1 := by
   decide
 
-/-- The left-translated sum at `(0 2)` is `1`. -/
+/-- The left-translated sum at $`(0\,2)` is $`1`. -/
 theorem sum_indicatorSwap_mul_swap_zero_two :
     ∑ γ ∈ ({1, swap 0 1} : Finset (Perm (Fin 3))), indicatorSwap (γ * swap 0 2) = 1 := by
   decide
 
-/-- The left-translated sum at `(0 2)(0 1)` is `0`, so the left-translated sum is not constant on
-the left coset `(0 2) Γ`. -/
+/-- The left-translated sum at $`(0\,2)(0\,1)` is $`0`, so the left-translated sum is not constant
+on the left coset $`(0 2) \Gamma`. -/
 theorem sum_indicatorSwap_mul_swap_zero_two_mul_swap_zero_one :
     ∑ γ ∈ ({1, swap 0 1} : Finset (Perm (Fin 3))),
       indicatorSwap (γ * (swap 0 2 * swap 0 1)) = 0 := by
   decide
 
-/-- `1`, `(0 2)` and `(1 2)` represent the three left cosets of `Γ`: the products `g γ` exhaust
-`S₃`. -/
+/-- $`1`, $`(0\,2)` and $`(1\,2)` represent the three left cosets of {name}`Γ`: the products
+$`g \gamma` exhaust $`S_3`. -/
 theorem image_mul_eq_univ :
     ((({1, swap 0 2, swap 1 2} : Finset (Perm (Fin 3))) ×ˢ
       ({1, swap 0 1} : Finset (Perm (Fin 3)))).image fun p => p.1 * p.2) = Finset.univ := by
   decide
 
-/-- **Weil's formula in `S₃`**: summing the right-translated sums over the three left cosets gives
-`1 = ∑_g f(g)`. -/
+/-- *Weil's formula in $`S_3`*: summing the right-translated sums over the three left cosets gives
+$`1 = \sum_g f(g)`. -/
 theorem sum_sum_indicatorSwap_mul_eq_one_and_sum_indicatorSwap_eq_one :
     ∑ g ∈ ({1, swap 0 2, swap 1 2} : Finset (Perm (Fin 3))),
         ∑ γ ∈ ({1, swap 0 1} : Finset (Perm (Fin 3))), indicatorSwap (g * γ) = 1 ∧

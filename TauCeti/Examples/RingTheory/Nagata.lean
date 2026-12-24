@@ -10,16 +10,19 @@ import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import TauCeti.FieldTheory.AlgebraicClosure
 import TauCeti.RingTheory.Nagata
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of Nagata rings
 
-Fields, the zero ring and Artinian rings such as `ZMod n` for `n ≠ 0` are Nagata, being Noetherian
-of Krull dimension zero. `ℤ`, `ℚ[X]` and Dedekind domains with perfect fraction field are
-Noetherian Japanese domains of dimension at most one, hence Nagata, and so are their quotients and
-their finite algebras, such as rings of integers of number fields. A discrete valuation ring is
-Nagata exactly when it is Japanese. Over a Nagata ring, such as a field, integral closures in
-reduced algebras of finite type are finite.
+Fields, the zero ring and Artinian rings such as {forward_lean}`ZMod n` for $`n \ne 0` are Nagata,
+being Noetherian of Krull dimension zero. $`\mathbb{Z}`, $`\mathbb{Q}[X]` and Dedekind domains with
+perfect fraction field are Noetherian Japanese domains of dimension at most one, hence Nagata, and
+so are their quotients and their finite algebras, such as rings of integers of number fields. A
+discrete valuation ring is Nagata exactly when it is Japanese. Over a Nagata ring, such as a field,
+integral closures in reduced algebras of finite type are finite.
 -/
 
 open TauCeti.Ring NumberField

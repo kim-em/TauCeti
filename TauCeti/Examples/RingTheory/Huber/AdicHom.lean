@@ -9,19 +9,22 @@ import TauCeti.RingTheory.Huber.AdicHom.Completion
 import TauCeti.RingTheory.Huber.Padic.Field
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic
 
+set_option doc.verso true
+
 /-!
 # Examples of adic homomorphisms
 
-The inclusion `ℤ_[p] → ℚ_[p]` is adic although its source is not Tate. In contrast,
-`ℤ → ℤ_[p]`, with the discrete topology on `ℤ`, is continuous but not adic. These examples
-separate adicness from continuity and test the intrinsic criterion using open ideals.
+The inclusion $`\mathbb{Z}_p \to \mathbb{Q}_p` is adic although its source is not Tate. In contrast,
+$`\mathbb{Z} \to \mathbb{Z}_p`, with the discrete topology on $`\mathbb{Z}`, is continuous but not
+adic. These examples separate adicness from continuity and test the intrinsic criterion using open
+ideals.
 
 The generic examples construct an adic map from compatible pairs of definition and consume
 its boundedness and continuity properties with the caller's ring and topology instances.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, Definition 6.23 and Example 6.24.
+* T. Wedhorn, _Adic Spaces_, Definition 6.23 and Example 6.24.
 -/
 
 open Topology

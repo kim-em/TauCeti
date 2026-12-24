@@ -7,11 +7,16 @@ module
 
 import TauCeti.NumberTheory.Cyclotomic.CoprimeCompositum
 
+set_option doc.verso true
+
 /-!
 # Checks for cyclotomic fields of coprime orders
 
-* `ℚ(ζ₄) ⊓ ℚ(ζ₃) = ℚ` and `ℚ(ζ₄) ⊔ ℚ(ζ₃) = ℚ(ζ₁₂)`.
-* Coprimality is needed: `ℚ(ζ₄) ⊓ ℚ(ζ₈) = ℚ(ζ₄) = ℚ(i)`, which is not `ℚ`.
+* $`\mathbb{Q}(\zeta_4) \sqcap \mathbb{Q}(\zeta_3) = \mathbb{Q}` and
+  $`\mathbb{Q}(\zeta_4) \sqcup \mathbb{Q}(\zeta_3) = \mathbb{Q}(\zeta_{12})`.
+* Coprimality is needed:
+  $`\mathbb{Q}(\zeta_4) \sqcap \mathbb{Q}(\zeta_8) = \mathbb{Q}(\zeta_4) = \mathbb{Q}(i)`, which is
+  not $`\mathbb{Q}`.
 -/
 
 namespace TauCeti.Examples.CyclotomicCoprimeCompositum

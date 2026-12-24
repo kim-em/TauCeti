@@ -10,11 +10,13 @@ public import TauCeti.RingTheory.MvPolynomial.Ideal
 public import Mathlib.RingTheory.Regular.Flat
 import TauCeti.RingTheory.Localization.Module
 
+set_option doc.verso true
+
 /-!
 # Sharpness of the depth-two bijectivity criterion
 
-For an arbitrary field `k`, the inclusion `(x, y) → k[x, y]` becomes bijective at every prime
-other than `(x, y)`, while its source has local depth exactly one at `(x, y)`. It is not
+For an arbitrary field $`k`, the inclusion $`(x, y) \to k[x, y]` becomes bijective at every prime
+other than $`(x, y)`, while its source has local depth exactly one at $`(x, y)`. It is not
 surjective. The final example checks the entire prime-local alternative with the weaker bound
 one, including the associated-prime condition on the codomain.
 
@@ -183,7 +185,7 @@ private theorem inclusion_source_depth_one :
     simp at contradiction
   · exact tsub_eq_zero_iff_le.mp (le_antisymm source_bound zero_le)
 
-/-- The inclusion `(x, y) → k[x, y]` is bijective after localization away from the origin,
+/-- The inclusion $`(x, y) \to k[x, y]` is bijective after localization away from the origin,
 has source depth one at the origin, and is not surjective. -/
 theorem _root_.LinearMap.bijective_of_depth.test_maximal_ideal :
     let ideal : Ideal (MvPolynomial (Fin 2) field) :=

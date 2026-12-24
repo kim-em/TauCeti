@@ -7,19 +7,23 @@ module
 
 public import TauCeti.ModelTheory.ModelExistence.ConsistencyProperty
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the consistency property of satisfiable instances
 
-These examples exercise `ConsistencyProperty.ofSatisfiable` from a downstream module, through
-public statements only. Its members are the satisfiable theories of `L[[ℕ]]` made of the image of a
-theory `T` and finitely many instances of members of a formation-closed fragment `A`:
+These examples exercise
+{name (full := FirstOrder.Language.ConsistencyProperty.ofSatisfiable)}`ConsistencyProperty.ofSatisfiable`
+from a downstream module, through public statements only. Its members are the satisfiable theories
+of $`L[[\mathbb{N}]]` made of the image of a theory $`T` and finitely many instances of members of a
+formation-closed fragment $`A`:
 
-* for an unsatisfiable `T` the family is empty. In particular `T = {∀ x, ⊥}`, which holds exactly
-  in the empty structure, gives the empty family, since models are nonempty;
-* for a satisfiable `T`, the image of `T` itself is a member (no instances added);
-* for a unary relation symbol `R`, `T = ∅` and any formation-closed `A`, the theory
-  `{R(c₀), ¬R(c₁)}` is a member: interpret `c₀` as an element in `R` and `c₁` as one outside it.
-  No member contains both `R(c₀)` and `¬R(c₀)`.
+* for an unsatisfiable $`T` the family is empty. In particular $`T = \{\forall x, \bot\}`, which
+  holds exactly in the empty structure, gives the empty family, since models are nonempty;
+* for a satisfiable $`T`, the image of $`T` itself is a member (no instances added);
+* for a unary relation symbol $`R`, $`T = \emptyset` and any formation-closed $`A`, the theory
+  $`\{R(c_0), \neg R(c_1)\}` is a member: interpret $`c_0` as an element in $`R` and $`c_1` as one
+  outside it. No member contains both $`R(c_0)` and $`\neg R(c_0)`.
 
 The family is the one of the proof of Theorem 4.9 in D. Marker, *Lectures on Infinitary Model
 Theory*, Cambridge University Press, 2016, Chapter 4, with no types to omit.
@@ -35,7 +39,7 @@ open FirstOrder FirstOrder.Language
 
 variable {L : Language.{u, v}}
 
-/-! ### Unsatisfiable theories give the empty family -/
+/-! ## Unsatisfiable theories give the empty family -/
 
 -- For an unsatisfiable theory the family has no member.
 example {A : Fragment L} (hA : A.FormationClosed) {T : L.Theoryω}
@@ -43,11 +47,11 @@ example {A : Fragment L} (hA : A.FormationClosed) {T : L.Theoryω}
     (ConsistencyProperty.ofSatisfiable T A hA hT).sets = ∅ :=
   Set.not_nonempty_iff_eq_empty.1 (mt ConsistencyProperty.ofSatisfiable_sets_nonempty_iff.1 h)
 
-/-- The sentence `∀ x, ⊥`. -/
+/-- The sentence {lean}`∀ x, ⊥`. -/
 def allFalsum (L : Language.{u, v}) : L.Sentenceω :=
   (⊥ : L.BoundedFormulaω Empty 1).all
 
-/-- `∀ x, ⊥` holds exactly in the empty structure. -/
+/-- {lean}`∀ x, ⊥` holds exactly in the empty structure. -/
 theorem realize_allFalsum_iff (M : Type*) [L.Structure M] :
     SentenceInf.Realize (allFalsum L) M ↔ IsEmpty M := by
   simp [allFalsum, SentenceInf.realize_def, FormulaInf.realize_def, BoundedFormulaInf.realize_all,
@@ -76,27 +80,28 @@ example {A : Fragment L} (hA : A.FormationClosed) :
 
 section UnaryRelation
 
-/-- The sentence `R(c)` of `L[[ℕ]]`, for a unary relation symbol `R` of `L` and the Henkin
-constant `c`. -/
+/-- The sentence $`R(c)` of $`L[[\mathbb{N}]]`, for a unary relation symbol {lean}`R` of {lean}`L`
+and the Henkin constant {lean}`c`. -/
 def relCon (R : L.Relations 1) (c : ℕ) : L[[ℕ]].Sentenceω :=
   .rel ((L.lhomWithConstants ℕ).onRelation R) ![(L.con c).term]
 
-/-- An `L`-structure on `Bool` whose function symbols are constantly `false` and in which the
-relation symbol `R` holds of `true` only, all other relation symbols being empty. -/
+/-- An {lean}`L`-structure on {name}`Bool` whose function symbols are constantly {name}`false` and
+in which the relation symbol {lean}`R` holds of {name}`true` only, all other relation symbols being
+empty. -/
 @[instance_reducible]
 def boolStructure (R : L.Relations 1) : L.Structure Bool where
   funMap _ _ := false
   RelMap {n} r xs := (⟨n, r⟩ : Σ n, L.Relations n) = ⟨1, R⟩ ∧ ∀ i, xs i = true
 
-/-- In `boolStructure R`, a relation symbol holds of a tuple exactly when it is `R` and every
-entry of the tuple is `true`. -/
+/-- In {lean}`boolStructure R`, a relation symbol holds of a tuple exactly when it is {lean}`R` and
+every entry of the tuple is {name}`true`. -/
 theorem relMap_boolStructure (R : L.Relations 1) {n : ℕ} (r : L.Relations n) (xs : Fin n → Bool) :
     letI := boolStructure R
     Structure.RelMap r xs ↔ (⟨n, r⟩ : Σ n, L.Relations n) = ⟨1, R⟩ ∧ ∀ i, xs i = true :=
   Iff.rfl
 
-/-- In `boolStructure R`, expanded by interpreting the Henkin constants by `e`, the sentence
-`R(c)` holds exactly when `e c = true`. -/
+/-- In {lean}`boolStructure R`, expanded by interpreting the Henkin constants by {lean}`e`, the
+sentence $`R(c)` holds exactly when {lean}`e c = true`. -/
 theorem realize_relCon_boolStructure (R : L.Relations 1) (e : ℕ → Bool) (c : ℕ) :
     letI := boolStructure R
     letI := constantsOn.structure e

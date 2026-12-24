@@ -13,16 +13,18 @@ import TauCeti.Examples.NumberTheory.ModularForms.Newforms.Nebentypus
 import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import TauCeti.NumberTheory.MulChar.Basic
 
+set_option doc.verso true
+
 /-!
 # Prime depletion at levels one, eleven and twenty-seven
 
 The 2-depletion of the discriminant form removes a good Euler factor with quadratic
 denominator. For the level-11 eta product, eleven is a bad prime and the denominator
-is linear. At the central point this multiplies the full L-value by `10/11`.
+is linear. At the central point this multiplies the full L-value by $`10/11`.
 
-The unique newform of weight two, level 27 and trivial character has `a₃ = 0` and local denominator
-`P₃(X) = 1`. The incomplete L-function at three and the L-function of the 3-depletion at level
-81 both agree with the original L-function on all of ℂ.
+The unique newform of weight two, level 27 and trivial character has $`a_3 = 0` and local
+denominator $`P_3(X) = 1`. The incomplete L-function at three and the L-function of the 3-depletion
+at level 81 both agree with the original L-function on all of ℂ.
 -/
 
 open HeckeRing.GL2 UpperHalfPlane
@@ -73,7 +75,7 @@ public theorem L_two_depletion_discriminant (s : ℂ) :
 open FrickeSign
 
 /-- Removing the bad Euler factor at eleven multiplies the central value of
-`η(z)² η(11z)²` by `10/11`. -/
+$`\eta(z)^2 \eta(11z)^2` by $`10/11`. -/
 public theorem L_depletion_etaEleven_one :
     _root_.ModularForm.L (by decide)
         (CuspForm.depletion 11 (L := 121) (by decide) (by decide) etaEleven) 1 =

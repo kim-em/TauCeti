@@ -9,13 +9,15 @@ public import TauCeti.NumberTheory.BinaryQuartic.Action
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of binary quartic changes of variables
 
 Swapping coordinates reverses the coefficients. The two elementary shears distinguish
 row-vector substitution from its transpose. Scalar substitution exhibits the determinant
 weights, whereas the twisted action of a scalar is trivial. A shear in characteristic three
-preserves a nonzero discriminant even when both `I` and `J` vanish.
+preserves a nonzero discriminant even when both $`I` and $`J` vanish.
 -/
 
 public section

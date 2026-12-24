@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Huber.Pair.Complete
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Checks for completeness of rings of integral elements
 
-The subring `A⁺` is allowed to vary: on `ℚ_p` the prime `p` gives the adic topology,
+The subring $`A^+` is allowed to vary: on $`\mathbb{Q}_p` the prime $`p` gives the adic topology,
 completeness, and the localization description for every ring of integral elements.
-The nonunit conclusion is tested on `p` and on zero. The zero-ring checks verify that
+The nonunit conclusion is tested on $`p` and on zero. The zero-ring checks verify that
 completeness and localization do not require nontriviality, whereas excluding units does.
 -/
 

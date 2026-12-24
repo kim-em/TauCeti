@@ -12,25 +12,33 @@ public import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 public import TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.LocalUnits
 import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The squaring map on the ideles of `ℚ`
+# The squaring map on the ideles of $`\mathbb{Q}`
 
-The squaring map `x ↦ x²` of `𝔾ₘ` induces on adelic points the squaring map of the ideles `𝔸_ℚ^×`.
-Its image `(𝔸_ℚ^×)²` is not open, and has infinite index. At every odd prime `p` there is a unit
-`u_p ∈ ℤ_p^×` that is not a square in `ℚ_p` (a lift of a quadratic nonresidue modulo `p`,
-`IsDedekindDomain.HeightOneSpectrum.exists_unit_not_isSquare`). Every open subgroup of the ideles
-contains, at almost every prime, the units `ℤ_p^×` (the units of valuation one) of `ℚ_p` embedded
-at that single place (`eventually_unitsOfAdicCompletion_mem_of_isOpen`), so it contains a nonsquare
-idele; and the ideles concentrated at distinct odd primes with value `u_p` lie in distinct cosets
-of the squares. So the adelic squaring map is neither surjective nor open. The ideles are the adelic
-points of `𝔾ₘ` (`TauCeti.MultiplicativeGroup.pointsContinuousMulEquiv`), and squaring on them is the
-map induced by `x ↦ x²`.
+The squaring map $`x \mapsto x^2` of $`\mathbb{G}_m` induces on adelic points the squaring map of
+the ideles $`\mathbb{A}_\mathbb{Q}^\times`. Its image $`(\mathbb{A}_\mathbb{Q}^\times)^2` is not
+open, and has infinite index. At every odd prime $`p` there is a unit $`u_p \in \mathbb{Z}_p^\times`
+that is not a square in $`\mathbb{Q}_p` (a lift of a quadratic nonresidue modulo $`p`,
+{name}`IsDedekindDomain.HeightOneSpectrum.exists_unit_not_isSquare`). Every open subgroup of the
+ideles contains, at almost every prime, the units $`\mathbb{Z}_p^\times` (the units of valuation
+one) of $`\mathbb{Q}_p` embedded at that single place
+({name (full := IsDedekindDomain.FiniteAdeleRing.eventually_unitsOfAdicCompletion_mem_of_isOpen)}`eventually_unitsOfAdicCompletion_mem_of_isOpen`),
+so it contains a nonsquare idele; and the ideles concentrated at distinct odd primes with value
+$`u_p` lie in distinct cosets of the squares. So the adelic squaring map is neither surjective nor
+open. The ideles are the adelic points of $`\mathbb{G}_m`
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.MultiplicativeGroup.Topology")}`TauCeti.MultiplicativeGroup.pointsContinuousMulEquiv`),
+and squaring on them is the map induced by $`x \mapsto x^2`.
 
 ## Main results
 
-* `TauCeti.Examples.AdelicSquares.not_isOpen_range_sq`: `(𝔸_ℚ^×)²` is not open.
-* `TauCeti.Examples.AdelicSquares.not_finiteIndex_range_sq`: `(𝔸_ℚ^×)²` has infinite index.
+* {forward}`TauCeti.Examples.AdelicSquares.not_isOpen_range_sq`: $`(\mathbb{A}_\mathbb{Q}^\times)^2`
+  is not open.
+* {forward}`TauCeti.Examples.AdelicSquares.not_finiteIndex_range_sq`:
+  $`(\mathbb{A}_\mathbb{Q}^\times)^2` has infinite index.
 -/
 
 public section
@@ -39,15 +47,15 @@ open IsDedekindDomain IsDedekindDomain.FiniteAdeleRing NumberField Rat.HeightOne
 
 namespace TauCeti.Examples.AdelicSquares
 
-/-- The places of `ℚ` at the prime `2`: a single place. -/
+/-- The places of $`\mathbb{Q}` at the prime $`2`: a single place. -/
 theorem finite_setOf_primesEquiv_eq_two :
     {v : HeightOneSpectrum (𝓞 ℚ) | (primesEquiv v : ℕ) = 2}.Finite :=
   (Set.finite_singleton (primesEquiv.symm ⟨2, Nat.prime_two⟩)).subset fun _ hv ↦
     (Equiv.eq_symm_apply _).2 (Subtype.ext hv)
 
-/-- At the place `v` of `ℚ` of an odd prime `p`, there is a unit of `ℚ_p` of valuation one which
-is not a square: the image of a unit of `ℤ_p` that is not a square in `ℚ_p`
-(`HeightOneSpectrum.exists_unit_not_isSquare`). -/
+/-- At the place {lean}`v` of $`\mathbb{Q}` of an odd prime $`p`, there is a unit of $`\mathbb{Q}_p`
+of valuation one which is not a square: the image of a unit of $`\mathbb{Z}_p` that is not a square
+in $`\mathbb{Q}_p` ({name}`HeightOneSpectrum.exists_unit_not_isSquare`). -/
 theorem exists_valued_eq_one_not_isSquare (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : (primesEquiv v : ℕ) ≠ 2) :
     ∃ u : (v.adicCompletion ℚ)ˣ, Valued.v (u : v.adicCompletion ℚ) = 1 ∧
@@ -62,8 +70,8 @@ theorem exists_valued_eq_one_not_isSquare (v : HeightOneSpectrum (𝓞 ℚ))
   exact ⟨Units.map (algebraMap _ _).toMonoidHom c,
     (HeightOneSpectrum.adicCompletionIntegers.integers ℚ v).valuation_unit c, hc⟩
 
-/-- An idele of `ℚ` concentrated at the single place `v` with value `u` is a square only if `u` is
-a square in `ℚ_v`. -/
+/-- An idele of $`\mathbb{Q}` concentrated at the single place {lean}`v` with value {lean}`u` is a
+square only if {lean}`u` is a square in $`\mathbb{Q}_v`. -/
 theorem isSquare_of_isSquare_ofFiniteIdele {v : HeightOneSpectrum (𝓞 ℚ)}
     {u : (v.adicCompletion ℚ)ˣ}
     (h : IsSquare (IdeleGroup.ofFiniteIdele (𝓞 ℚ) ℚ (unitsOfAdicCompletion ℚ v u))) :
@@ -74,7 +82,7 @@ theorem isSquare_of_isSquare_ofFiniteIdele {v : HeightOneSpectrum (𝓞 ℚ)}
     map_mul] at this
   exact ⟨_, by rw [this, Units.val_mul]⟩
 
-/-- **The squares are not open in the ideles of `ℚ`.** -/
+/-- *The squares are not open in the ideles of $`\mathbb{Q}`.* -/
 theorem not_isOpen_range_sq :
     ¬IsOpen ((powMonoidHom 2 : IdeleGroup (𝓞 ℚ) ℚ →* IdeleGroup (𝓞 ℚ) ℚ).range :
       Set (IdeleGroup (𝓞 ℚ) ℚ)) := by
@@ -89,7 +97,7 @@ theorem not_isOpen_range_sq :
   obtain ⟨y, hy⟩ := hv u hu1
   exact hu (isSquare_of_isSquare_ofFiniteIdele ⟨y, by simpa [sq] using hy.symm⟩)
 
-/-- **The squares have infinite index in the ideles of `ℚ`.** -/
+/-- *The squares have infinite index in the ideles of $`\mathbb{Q}`.* -/
 theorem not_finiteIndex_range_sq :
     ¬(powMonoidHom 2 : IdeleGroup (𝓞 ℚ) ℚ →* IdeleGroup (𝓞 ℚ) ℚ).range.FiniteIndex := by
   intro hfin

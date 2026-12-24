@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Probability.GaltonWatson.Immigration
 
+set_option doc.verso true
+
 /-!
 # Examples: Galton–Watson processes with immigration
 
 Worked values for the Galton–Watson process with immigration of
-`MeasureTheory.Measure.IsGaltonWatsonImmigration`.
+{name}`MeasureTheory.Measure.IsGaltonWatsonImmigration`.
 
-* Doubling with one immigrant, `ν = δ₂` and `ρ = δ₁`: generation `n` has `2 ^ n - 1`
-  individuals almost surely, its mean is `2 ^ n - 1`, and `Z n / 2 ^ n → 1` almost surely.
-* Binary splitting with one immigrant, `ν = ½ δ₀ + ½ δ₂` and `ρ = δ₁`: from one individual the
-  next generation has `1` or `3` individuals, with probability `½` each. A kernel in which the
-  immigrant arrived before reproduction would instead let two individuals reproduce, giving
-  `0`, `2` or `4` individuals with probabilities `¼`, `½` and `¼`.
+* Doubling with one immigrant, $`\nu = \delta_2` and $`\rho = \delta_1`: generation $`n` has
+  $`2^n - 1` individuals almost surely, its mean is $`2^n - 1`, and $`Z n / 2^n \to 1` almost
+  surely.
+* Binary splitting with one immigrant, $`\nu = \frac{1}{2} \delta_0 + \frac{1}{2} \delta_2` and
+  $`\rho = \delta_1`: from one individual the next generation has $`1` or $`3` individuals, with
+  probability $`\frac{1}{2}` each. A kernel in which the immigrant arrived before reproduction would
+  instead let two individuals reproduce, giving $`0`, $`2` or $`4` individuals with probabilities
+  $`\frac{1}{4}`, $`\frac{1}{2}` and $`\frac{1}{4}`.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press (2016),
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press (2016),
   Section 12.1.
 -/
 
@@ -39,8 +43,8 @@ section Doubling
 
 variable {Ω : Type*} [MeasurableSpace Ω] {Z : ℕ → Ω → ℕ} {μ : Measure Ω}
 
-/-- With two children per individual and one immigrant per generation, generation `n` has
-`2 ^ n - 1` individuals almost surely. -/
+/-- With two children per individual and one immigrant per generation, generation $`n` has
+$`2^n - 1` individuals almost surely. -/
 theorem ae_eq_two_pow_sub_one
     (h : Measure.IsGaltonWatsonImmigration (Measure.dirac 2) (Measure.dirac 1) Z μ) :
     ∀ᵐ ω ∂μ, ∀ n, Z n ω = 2 ^ n - 1 := by

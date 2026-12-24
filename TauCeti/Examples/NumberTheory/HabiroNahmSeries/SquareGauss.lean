@@ -7,11 +7,14 @@ module
 
 public import TauCeti.NumberTheory.HabiroNahmSeries.SquareGauss
 
+set_option doc.verso true
+
 /-!
 # Examples for the square Gauss family
 
-The values of `a'_m` for `m = 1, 2, 3, 4`, the sign of the printed formula `½ (1 + i^m)²` at
-`m = 4`, and the step from `m = 1` to `m = 3`, which needs the conjugation of `ℤ[i]`.
+The values of $`a'_m` for $`m = 1, 2, 3, 4`, the sign of the printed formula
+$`\tfrac{1}{2} (1 + i^m)^2` at $`m = 4`, and the step from $`m = 1` to $`m = 3`, which needs the
+conjugation of $`\mathbb{Z}[i]`.
 -/
 
 public section
@@ -24,14 +27,14 @@ example : squareGaussTaylor 2 = 0 := by simp
 
 example : squareGaussTaylor 3 = ⟨0, -1⟩ := by simp
 
-/-- The formula `½ (1 + i^m)²` has the wrong sign at `m = 4`. -/
+/-- The formula $`\tfrac{1}{2} (1 + i^m)^2` has the wrong sign at $`m = 4`. -/
 theorem two_mul_squareGaussTaylor_four_ne :
     2 * squareGaussTaylor 4 ≠ (1 + (⟨0, 1⟩ : GaussianInt) ^ 4) ^ 2 := by
   rw [squareGaussTaylor_of_four_dvd dvd_rfl]
   intro h
   simpa [pow_succ] using congrArg Zsqrtd.re h
 
-/-- The step from `m = 1` to `m = 3` needs the conjugation: the two values are different. -/
+/-- The step from $`m = 1` to $`m = 3` needs the conjugation: the two values are different. -/
 theorem squareGaussTaylor_three_mul_one_ne :
     squareGaussTaylor (3 * 1) ≠ squareGaussTaylor 1 := by
   rw [squareGaussTaylor_mul_of_mod_four_eq_three rfl, squareGaussTaylor_of_mod_four_eq_one rfl]

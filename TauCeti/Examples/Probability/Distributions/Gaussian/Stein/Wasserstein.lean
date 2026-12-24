@@ -16,21 +16,23 @@ import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PositivePart
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 
+set_option doc.verso true
+
 /-!
 # Checks for the Wasserstein bound through the Stein class
 
-Let `γ = gaussianReal 0 1`. The bound
-`W₁(μ, γ) ≤ ⨆ f ∈ steinClass, |∫ (f′(x) - x f(x)) dμ(x)|` of
-`TauCeti.Probability.wassersteinEDist_le_iSup_steinClass` is tested on three laws.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`. The bound
+$`W_1(\mu, \gamma) \le \sup_{f \in \operatorname{steinClass}} \left|\int (f'(x) - x f(x)) \, d\mu(x)\right|`
+of {name}`TauCeti.Probability.wassersteinEDist_le_iSup_steinClass` is tested on three laws.
 
-* The unit mass at `0`: `W₁(δ₀, γ) = E|Z| = √(2/π)`, and the Stein operator integrates to `f′(0)`,
-  which is at most `√(2/π)` on the Stein class. So the bound holds with equality, and both sides
-  are `√(2/π)`.
-* The Rademacher law, with masses `1/2` at `±1`: its `W₁` distance from `γ` is
-  `E | |Z| - 1 | = 4Φ(1) + 4φ(1) - 2φ(0) - 3`, numerically `0.53538`, where `Φ` and `φ` are the
-  distribution function and the density of `γ`.
+* The unit mass at $`0`: $`W_1(\delta_0, \gamma) = E|Z| = \sqrt{2/\pi}`, and the Stein operator
+  integrates to $`f'(0)`, which is at most $`\sqrt{2/\pi}` on the Stein class. So the bound holds
+  with equality, and both sides are $`\sqrt{2/\pi}`.
+* The Rademacher law, with masses $`1/2` at $`\pm1`: its $`W_1` distance from $`\gamma` is
+  $`E | |Z| - 1 | = 4\Phi(1) + 4\varphi(1) - 2\varphi(0) - 3`, numerically $`0.53538`, where $`\Phi`
+  and $`\varphi` are the distribution function and the density of $`\gamma`.
 * A Cauchy law of positive scale has no finite first moment, so the supremum over the Stein class
-  is infinite, and so is its `W₁` distance from `γ`.
+  is infinite, and so is its $`W_1` distance from $`\gamma`.
 -/
 
 open MeasureTheory ProbabilityTheory Real TauCeti.Probability
@@ -40,7 +42,7 @@ public section
 
 namespace TauCeti.Examples.SteinWasserstein
 
-/-- **The unit mass at `0`: the bound through the Stein class is an equality.** Both sides are
+/-- *The unit mass at `0`: the bound through the Stein class is an equality.* Both sides are
 `E|Z| = √(2/π)`: the Stein operator integrates to `f′(0)` against the unit mass, and
 `|f′(0)| ≤ √(2/π)` on the Stein class. -/
 example :
@@ -54,7 +56,7 @@ example :
   rw [integral_dirac, zero_mul, sub_zero, Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal ((mem_steinClass.1 hf).2.2.1 0)
 
-/-- **The Rademacher law.** Its `W₁` distance from `γ` is
+/-- *The Rademacher law.* Its `W₁` distance from `γ` is
 `E | |Z| - 1 | = 4Φ(1) + 4φ(1) - 2φ(0) - 3`. The optimal plan sends each half-line to the atom of
 the same sign. -/
 example :
@@ -92,7 +94,7 @@ example :
     integral_add h₁ h₂, hA, hC, hB]
   ring
 
-/-- **A Cauchy law of positive scale.** It has no finite first moment, so its `W₁` distance from
+/-- *A Cauchy law of positive scale.* It has no finite first moment, so its `W₁` distance from
 `γ` and the supremum of the Stein operator over the Stein class are both infinite. -/
 example (m : ℝ) {s : ℝ≥0} (hs : s ≠ 0) :
     wassersteinEDist 1 (cauchyMeasure m s) (gaussianReal 0 1) = ∞ ∧

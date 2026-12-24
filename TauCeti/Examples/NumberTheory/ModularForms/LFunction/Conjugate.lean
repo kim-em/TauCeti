@@ -8,6 +8,8 @@ module
 import TauCeti.NumberTheory.ModularForms.LFunction.Conjugate
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 
+set_option doc.verso true
+
 /-!
 # Values of conjugate newform L-functions
 

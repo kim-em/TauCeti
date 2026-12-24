@@ -8,17 +8,24 @@ module
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Framed
 
+set_option doc.verso true
+
 /-!
 # Examples: framed continuous representations
 
 * In rank zero there is exactly one framed representation, and its carrier is zero.
-* In rank one a framed representation is a character: `ofFramed ρ ≅ ofCharacter χ` for
-  `χ = det ∘ ρ`.
+* In rank one a framed representation is a character:
+  $`\operatorname{ofFramed}(\rho) \cong \operatorname{ofCharacter}(\chi)` for
+  $`\chi = \det \circ \rho`.
 * Changing coefficients along the identity changes nothing.
-* `(1 a; 0 1)` and `(1 ℓa; 0 1)` with `a ≠ 0` are conjugate under `GL₂(ℚ_ℓ)` but not under
-  `GL₂(ℤ_ℓ)`, so by `TauCeti.ContinuousRep.nonempty_iso_ofFramed_iff` isomorphism of framed
-  representations over `ℤ_ℓ` is finer than conjugacy over the fraction field. The representations
-  of `ℤ` they generate are compared in `TauCeti.ContinuousRep.ReductionCheck.isEmpty_iso_unipotent`.
+* $`\begin{pmatrix} 1 & a \\ 0 & 1 \end{pmatrix}` and
+  $`\begin{pmatrix} 1 & \ell a \\ 0 & 1 \end{pmatrix}` with $`a \ne 0` are conjugate under
+  $`\operatorname{GL}_2(\mathbb{Q}_{\mathcal{l}})` but not under
+  $`\operatorname{GL}_2(\mathbb{Z}_{\mathcal{l}})`, so by
+  {name}`TauCeti.ContinuousRep.nonempty_iso_ofFramed_iff` isomorphism of framed representations over
+  $`\mathbb{Z}_{\mathcal{l}}` is finer than conjugacy over the fraction field. The representations
+  of $`\mathbb{Z}` they generate are compared in
+  {name (scope := "TauCeti.Examples.RepresentationTheory.Continuous.Reduction")}`TauCeti.ContinuousRep.ReductionCheck.isEmpty_iso_unipotent`.
 -/
 
 open TauCeti ContinuousRep

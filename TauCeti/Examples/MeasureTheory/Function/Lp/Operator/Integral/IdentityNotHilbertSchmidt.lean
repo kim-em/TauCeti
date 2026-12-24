@@ -9,15 +9,19 @@ public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Projection
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The identity of `L²([0, 1])` is not Hilbert–Schmidt
+# The identity of $`L^2([0, 1])` is not Hilbert–Schmidt
 
-`L²([0, 1])` (Lebesgue measure restricted to `[0, 1]`) is infinite dimensional, as `L²` of the
-open interval `(0, 1)` (`TauCeti.Examples.not_finiteDimensional_Lp_two_unitInterval`), so its
-identity has infinite Schatten `2`-gauge (`TauCeti.Examples.schattenGauge_two_id_unitInterval`)
-and is the integral operator of no square-integrable kernel
-(`TauCeti.Examples.not_exists_integralOperatorL2_eq_id_unitInterval`).
+$`L^2([0, 1])` (Lebesgue measure restricted to $`[0, 1]`) is infinite dimensional, as $`L^2` of the
+open interval $`(0, 1)` ({forward}`TauCeti.Examples.not_finiteDimensional_Lp_two_unitInterval`), so
+its identity has infinite Schatten $`2`-gauge
+({forward}`TauCeti.Examples.schattenGauge_two_id_unitInterval`) and is the integral operator of no
+square-integrable kernel
+({forward}`TauCeti.Examples.not_exists_integralOperatorL2_eq_id_unitInterval`).
 -/
 
 public section
@@ -29,21 +33,21 @@ namespace TauCeti.Examples
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **`L²([0, 1])` is infinite dimensional.** -/
+/-- *$`L^2([0, 1])` is infinite dimensional.* -/
 theorem not_finiteDimensional_Lp_two_unitInterval :
     ¬FiniteDimensional 𝕜 (Lp 𝕜 2 (volume.restrict (Icc (0 : ℝ) 1))) := by
   rw [← Measure.restrict_congr_set (Ioo_ae_eq_Icc (μ := volume))]
   exact L2.not_finiteDimensional_restrict_of_isOpen volume isOpen_Ioo (nonempty_Ioo.2 zero_lt_one)
 
-/-- **The identity of `L²([0, 1])` is not Hilbert–Schmidt.** Its Schatten `2`-gauge is
+/-- *The identity of $`L^2([0, 1])` is not Hilbert–Schmidt.* Its Schatten $`2`-gauge is
 infinite. -/
 theorem schattenGauge_two_id_unitInterval :
     schattenGauge 2 (ContinuousLinearMap.id 𝕜 (Lp 𝕜 2 (volume.restrict (Icc (0 : ℝ) 1)))) =
       ∞ :=
   schattenGauge_id_of_not_finiteDimensional 2 not_finiteDimensional_Lp_two_unitInterval
 
-/-- **The identity of `L²([0, 1])` has no kernel.** It is the integral operator of no
-square-integrable kernel on `[0, 1]²`. -/
+/-- *The identity of $`L^2([0, 1])` has no kernel.* It is the integral operator of no
+square-integrable kernel on $`[0, 1]^2`. -/
 theorem not_exists_integralOperatorL2_eq_id_unitInterval :
     ¬∃ K : Lp 𝕜 2 ((volume.restrict (Icc (0 : ℝ) 1)).prod (volume.restrict (Icc (0 : ℝ) 1))),
       integralOperatorL2 _ _ K = ContinuousLinearMap.id 𝕜 _ :=

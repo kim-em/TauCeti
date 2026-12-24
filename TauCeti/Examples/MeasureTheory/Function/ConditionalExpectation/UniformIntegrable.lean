@@ -7,30 +7,34 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Count
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.UniformIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectations need not concentrate on a common set
 
-Relative conditional expectations of one function in `Lᵖ` over σ-algebras containing a common
+Relative conditional expectations of one function in $`L^p` over σ-algebras containing a common
 σ-algebra on which the measure is σ-finite concentrate on a single set of finite measure
-(`TauCeti.exists_measurableSet_eLpNorm_indicator_compl_lt_of_isRelativeCondExp`). This file shows
-that σ-finiteness of each trimmed measure separately does not suffice.
+({name}`TauCeti.exists_measurableSet_eLpNorm_indicator_compl_lt_of_isRelativeCondExp`). This file
+shows that σ-finiteness of each trimmed measure separately does not suffice.
 
-On `ℕ` with counting measure, for each `n` let `ℱ n` be the σ-algebra of the partition pairing `0`
-with `n` and leaving all other points as singletons, that is, of the fibres of
-`Function.update id n 0`. Its cells are finite, so the trimmed measure is σ-finite
-(`TauCeti.Examples.sigmaFinite_trim_comap_update`). For `n ≠ 0` the relative conditional
-expectation of the indicator of `{0}` over `ℱ n` is `1/2` on `{0, n}` and zero elsewhere. Given a
-set of finite measure, that is, a finite set, choose `n ≠ 0` outside it: the point `n` alone
-contributes `1/2` to the `Lᵖ` seminorm off that set. Hence the family is not uniformly tight
-(`TauCeti.Examples.not_unifTight_of_isRelativeCondExp_comap_update`), although it is uniformly
-integrable (`TauCeti.uniformIntegrable_of_isRelativeCondExp`). A set lying in every `ℱ n` contains
-each `n` exactly when it contains `0`, so it is `∅` or `ℕ`: the only common sub-σ-algebra is the
-trivial one, on which the counting measure is not σ-finite.
+On $`\mathbb{N}` with counting measure, for each $`n` let $`\mathcal{F} n` be the σ-algebra of the
+partition pairing $`0` with $`n` and leaving all other points as singletons, that is, of the fibres
+of {forward_lean}`Function.update id n 0`. Its cells are finite, so the trimmed measure is σ-finite
+({forward}`TauCeti.Examples.sigmaFinite_trim_comap_update`). For $`n \ne 0` the relative conditional
+expectation of the indicator of {lean}`({0} : Set ℕ)` over $`\mathcal{F} n` is $`1/2` on $`\{0, n\}`
+and zero elsewhere. Given a set of finite measure, that is, a finite set, choose $`n \ne 0` outside
+it: the point $`n` alone contributes $`1/2` to the $`L^p` seminorm off that set. Hence the family is
+not uniformly tight ({forward}`TauCeti.Examples.not_unifTight_of_isRelativeCondExp_comap_update`),
+although it is uniformly integrable ({name}`TauCeti.uniformIntegrable_of_isRelativeCondExp`). A set
+lying in every $`\mathcal{F} n` contains each $`n` exactly when it contains $`0`, so it is
+{lean}`(∅ : Set ℕ)` or $`\mathbb{N}`: the only common sub-σ-algebra is the trivial one, on which the
+counting measure is not σ-finite.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.6 (conditional expectations on general measure spaces and their uniform
   integrability, whose hypotheses this example shows to be needed).
 -/
@@ -46,8 +50,8 @@ private theorem integrable_indicator_zero :
     Integrable (({0} : Set ℕ).indicator fun _ ↦ (1 : ℝ)) Measure.count :=
   (integrableOn_const (by simp)).integrable_indicator (measurableSet_singleton 0)
 
-/-- The σ-algebra on `ℕ` of the partition pairing `0` with `n` has σ-finite trimmed counting
-measure, since its cells are finite. -/
+/-- The σ-algebra on $`\mathbb{N}` of the partition pairing $`0` with {lean}`n` has σ-finite trimmed
+counting measure, since its cells are finite. -/
 theorem sigmaFinite_trim_comap_update (n : ℕ) :
     SigmaFinite (Measure.count.trim
       (le_top : MeasurableSpace.comap (Function.update id n 0) ⊤ ≤ ⊤)) := by
@@ -62,9 +66,9 @@ theorem sigmaFinite_trim_comap_update (n : ℕ) :
   · exact .inl hxn
   · exact .inr (by simpa [Function.update_apply, hxn] using hx)
 
-/-- On `ℕ` with counting measure, relative conditional expectations of the indicator of `{0}` over
-the σ-algebras of the partitions pairing `0` with `n` do not form a uniformly tight family in any
-`Lᵖ`, `p ≠ 0`. -/
+/-- On $`\mathbb{N}` with counting measure, relative conditional expectations of the indicator of
+{lean}`({0} : Set ℕ)` over the σ-algebras of the partitions pairing $`0` with $`n` do not form a
+uniformly tight family in any $`L^p`, $`p \ne 0`. -/
 theorem not_unifTight_of_isRelativeCondExp_comap_update {p : ℝ≥0∞} (hp : p ≠ 0)
     {g : ℕ → ℕ → ℝ}
     (hg : ∀ n, IsRelativeCondExp (le_top : MeasurableSpace.comap (Function.update id n 0) ⊤ ≤ ⊤)
@@ -102,9 +106,9 @@ theorem not_unifTight_of_isRelativeCondExp_comap_update {p : ℝ≥0∞} (hp : p
           · simp [hk]
   exact (ENNReal.half_lt_self ha eNorm_ne_top).not_ge (hle.trans (hsg n))
 
-/-- On `ℕ` with counting measure, the conditional expectations of the indicator of `{0}` over the
-σ-algebras of the partitions pairing `0` with `n` are not uniformly tight in any `Lᵖ`, `p ≠ 0`,
-although each trimmed measure is σ-finite. -/
+/-- On $`\mathbb{N}` with counting measure, the conditional expectations of the indicator of
+{lean}`({0} : Set ℕ)` over the σ-algebras of the partitions pairing $`0` with $`n` are not uniformly
+tight in any $`L^p`, $`p \ne 0`, although each trimmed measure is σ-finite. -/
 theorem not_unifTight_condExp_comap_update {p : ℝ≥0∞} (hp : p ≠ 0) :
     ¬UnifTight (fun n ↦ Measure.count[({0} : Set ℕ).indicator (fun _ ↦ (1 : ℝ)) |
       MeasurableSpace.comap (Function.update id n 0) ⊤]) p Measure.count :=

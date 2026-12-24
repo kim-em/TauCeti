@@ -8,14 +8,16 @@ module
 public import TauCeti.NumberTheory.FactorialFactorization.Basic
 import Mathlib.Tactic.IntervalCases
 
-/-!
-# Checks for the least number of bounded factors of `n!`
+set_option doc.verso true
 
-* `4! = 24 = 2 · 12`, and `24 > 16`, so `factorialFactorCount 16 4 = 2`.
-* `4! = 2 · 3 · 4`, and two factors at most `4` have product at most `16 < 24`, so
-  `factorialFactorCount 4 4 = 3`.
-* `3! = 6` has the prime factor `3 > 2`, so it has no factorization into factors at most `2` and
-  `factorialFactorCount 2 3` is the junk value `0`.
+/-!
+# Checks for the least number of bounded factors of $`n!`
+
+* $`4! = 24 = 2 \cdot 12`, and $`24 > 16`, so $`\operatorname{factorialFactorCount}(16, 4) = 2`.
+* $`4! = 2 \cdot 3 \cdot 4`, and two factors at most $`4` have product at most $`16 < 24`, so
+  $`\operatorname{factorialFactorCount}(4, 4) = 3`.
+* $`3! = 6` has the prime factor $`3 > 2`, so it has no factorization into factors at most $`2` and
+  $`\operatorname{factorialFactorCount}(2, 3)` is the junk value $`0`.
 -/
 
 public section

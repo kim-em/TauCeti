@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Affinoid.Subdomain.Laurent
 
+set_option doc.verso true
+
 /-!
 # Boundary cases for Laurent subdomains
 

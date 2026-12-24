@@ -11,20 +11,23 @@ public import TauCeti.RepresentationTheory.RankTwo
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Checks for the rank-two trace identity
 
-For a rank-two representation with trace `T` and determinant `δ`, the identity
-`δ g * T (g⁻¹ h) - T g * T h + T (g h) = 0`
-(`Representation.det_mul_trace_inv_mul_sub_trace_mul_trace_add_trace_mul_of_finrank_eq_two`) needs
-`T (g⁻¹ h)`, not `T (g h⁻¹)`.
+For a rank-two representation with trace $`T` and determinant $`\delta`, the identity
+$`\delta(g) \cdot T(g^{-1}(h)) - T(g) \cdot T(h) + T(g(h)) = 0`
+({name}`Representation.det_mul_trace_inv_mul_sub_trace_mul_trace_add_trace_mul_of_finrank_eq_two`)
+needs $`T(g^{-1} h)`, not $`T(g h^{-1})`.
 
-* For `g = diag(2, 3)` and `h = 1` over `ℚ`, the identity reads
-  `6 * (1/2 + 1/3) - 5 * 2 + 5 = 0`, while with `T (g h⁻¹)` in its place the expression is
-  `6 * 5 - 5 * 2 + 5 = 25`.
-* For the trivial representation on `A²`, `T = 2` and `δ = 1`.
+* For $`g = \operatorname{diag}(2, 3)` and $`h = 1` over $`\mathbb{Q}`, the identity reads
+  $`6 \cdot (1/2 + 1/3) - 5 \cdot 2 + 5 = 0`, while with $`T(g h^{-1})` in its place the expression
+  is $`6 \cdot 5 - 5 \cdot 2 + 5 = 25`.
+* For the trivial representation on $`A^2`, $`T = 2` and $`\delta = 1`.
 
-The counterexample at `diag(2, 3)` is the one of G. Chenevier, arXiv:0809.0415v2, Lemma 1.9, p. 11.
+The counterexample at $`\operatorname{diag}(2, 3)` is the one of G. Chenevier, arXiv:0809.0415v2,
+Lemma 1.9, p. 11.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti.Examples.RankTwo
 
 open Matrix
 
-/-- The diagonal matrix `diag(2, 3)` over `ℚ`. -/
+/-- The diagonal matrix $`\operatorname{diag}(2, 3)` over $`\mathbb{Q}`. -/
 abbrev diagTwoThree : Matrix (Fin 2) (Fin 2) ℚ := !![2, 0; 0, 3]
 
 theorem inv_diagTwoThree : diagTwoThree⁻¹ = !![1 / 2, 0; 0, 1 / 3] := by

@@ -10,26 +10,31 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Analysis.Calculus.Deriv.PositivePart
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Stein's characterization of the standard normal law
 
-Let `γ = gaussianReal 0 1`. By `TauCeti.Probability.eq_gaussianReal_iff_integral_stein`, a
-probability law `μ` on `ℝ` is `γ` exactly when `∫ (f′(x) - x f(x)) dμ(x) = 0` for every
-compactly supported `C¹` function `f`. This file evaluates that integral for the single test
-function `f(x) = x (1 - x²)²` on `[-1, 1]`, extended by `0` (`steinTestFunction`), which is `C¹`
-with compact support and has `f′(0) = 1`.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`. By
+{name}`TauCeti.Probability.eq_gaussianReal_iff_integral_stein`, a probability law $`\mu` on
+$`\mathbb{R}` is $`\gamma` exactly when $`\int (f'(x) - x f(x)) \, d\mu(x) = 0` for every compactly
+supported $`C^1` function $`f`. This file evaluates that integral for the single test function
+$`f(x) = x (1 - x^2)^2` on $`[-1, 1]`, extended by $`0`
+({forward (full := TauCeti.Examples.SteinCharacterization.steinTestFunction)}`steinTestFunction`),
+which is $`C^1` with compact support and has $`f'(0) = 1`.
 
-* The unit mass at `0`: the integral is `f′(0) = 1`.
-* The centred normal law `N(0, v)`: Gaussian integration by parts gives `(1 - v) E f′(X)`, and
-  `E f′(X) > 0` for every `v`, so the integral is nonzero exactly when `v ≠ 1`. Its sign is that
-  of `1 - v`: negative for `v = 4`, positive for `v = 1/4`.
-* The uniform law on `[-√3, √3]`, which is centred with variance `1` like `γ`: the integral is
-  `-8 / (105 √3) ≈ -0.04399`. So the condition sees more than the first two moments, and the law
-  is not `γ`.
-* The law with masses `1/2` at `±1`: the integral vanishes, since `f` and `f′` vanish at `±1`,
-  although the law is not `γ`. One test function does not suffice; the characterization uses
-  every admissible `f`.
+* The unit mass at $`0`: the integral is $`f'(0) = 1`.
+* The centred normal law $`N(0, v)`: Gaussian integration by parts gives $`(1 - v) E f'(X)`, and
+  $`E f'(X) > 0` for every $`v`, so the integral is nonzero exactly when $`v \ne 1`. Its sign is
+  that of $`1 - v`: negative for $`v = 4`, positive for $`v = 1/4`.
+* The uniform law on $`[-\sqrt{3}, \sqrt{3}]`, which is centred with variance $`1` like $`\gamma`:
+  the integral is $`-8 / (105 \sqrt{3}) \approx -0.04399`. So the condition sees more than the first
+  two moments, and the law is not $`\gamma`.
+* The law with masses $`1/2` at $`\pm1`: the integral vanishes, since $`f` and $`f'` vanish at
+  $`\pm1`, although the law is not $`\gamma`. One test function does not suffice; the
+  characterization uses every admissible $`f`.
 -/
 
 open MeasureTheory ProbabilityTheory Real Set TauCeti.Probability
@@ -39,11 +44,11 @@ public section
 
 namespace TauCeti.Examples.SteinCharacterization
 
-/-- The test function `x (1 - x²)²` on `[-1, 1]`, extended by `0`, written as
-`x (max (1 - x²) 0)²`. -/
+/-- The test function $`x (1 - x^2)^2` on $`[-1, 1]`, extended by $`0`, written as
+$`x (\max (1 - x^2) 0)^2`. -/
 noncomputable def steinTestFunction (x : ℝ) : ℝ := x * max (1 - x ^ 2) 0 ^ 2
 
-/-- The derivative of the test function: `(1 - x²)(1 - 5 x²)` on `[-1, 1]` and `0` outside. -/
+/-- The derivative of the test function: $`(1 - x^2)(1 - 5 x^2)` on $`[-1, 1]` and $`0` outside. -/
 theorem hasDerivAt_steinTestFunction (x : ℝ) :
     HasDerivAt steinTestFunction (max (1 - x ^ 2) 0 * (max (1 - x ^ 2) 0 - 4 * x ^ 2)) x := by
   have h := ((hasDerivAt_pow 2 x).const_sub 1).max_zero_pow (n := 2) (by norm_num)
@@ -62,12 +67,12 @@ theorem contDiff_steinTestFunction : ContDiff ℝ 1 steinTestFunction :=
   contDiff_one_iff_deriv.2 ⟨fun x => (hasDerivAt_steinTestFunction x).differentiableAt,
     by rw [deriv_steinTestFunction]; fun_prop⟩
 
-/-- The test function vanishes outside `(-1, 1)`. -/
+/-- The test function vanishes outside $`(-1, 1)`. -/
 theorem steinTestFunction_eq_zero {x : ℝ} (hx : 1 ≤ x ^ 2) : steinTestFunction x = 0 := by
   rw [steinTestFunction, max_eq_right (by linarith)]
   simp
 
-/-- The test function has compact support, contained in `[-1, 1]`. -/
+/-- The test function has compact support, contained in $`[-1, 1]`. -/
 theorem hasCompactSupport_steinTestFunction : HasCompactSupport steinTestFunction := by
   refine HasCompactSupport.intro (isCompact_Icc (a := -1) (b := 1)) fun x hx => ?_
   have h : 1 < |x| := by
@@ -75,12 +80,12 @@ theorem hasCompactSupport_steinTestFunction : HasCompactSupport steinTestFunctio
     exact hx (abs_le.1 (not_lt.1 h'))
   exact steinTestFunction_eq_zero (one_lt_sq_iff_one_lt_abs x |>.2 h).le
 
-/-- `x f(x) = x² (1 - x²)²` is nonnegative. -/
+/-- $`x f(x) = x^2 (1 - x^2)^2` is nonnegative. -/
 private theorem mul_steinTestFunction_nonneg (x : ℝ) : 0 ≤ x * steinTestFunction x := by
   rw [steinTestFunction, ← mul_assoc]
   exact mul_nonneg (mul_self_nonneg x) (sq_nonneg _)
 
-/-- **The unit mass at `0`.** The integral of the Stein operator is `f′(0) = 1`. -/
+/-- *The unit mass at `0`.* The integral of the Stein operator is `f′(0) = 1`. -/
 example : ∫ x, (deriv steinTestFunction x - x * steinTestFunction x) ∂Measure.dirac 0 = 1 := by
   simp [deriv_steinTestFunction]
 
@@ -101,8 +106,8 @@ private theorem integrable_mul_steinTestFunction (μ : Measure ℝ) [IsFiniteMea
   continuous_mul_steinTestFunction.integrable_of_hasCompactSupport
     hasCompactSupport_steinTestFunction.mul_left
 
-/-- **Gaussian integration by parts for the test function**: `E[X f(X)] = v E f′(X)` for
-`X ∼ N(0, v)`. -/
+/-- *Gaussian integration by parts for the test function*: $`E[X f(X)] = v E f'(X)` for
+$`X \sim N(0, v)`. -/
 private theorem integral_mul_steinTestFunction_gaussianReal (v : ℝ≥0) :
     ∫ x, x * steinTestFunction x ∂gaussianReal 0 v =
       v * ∫ x, deriv steinTestFunction x ∂gaussianReal 0 v := by
@@ -110,9 +115,9 @@ private theorem integral_mul_steinTestFunction_gaussianReal (v : ℝ≥0) :
     (contDiff_steinTestFunction.differentiable one_ne_zero)
     (by simpa using integrable_mul_steinTestFunction _) (integrable_deriv_steinTestFunction _)
 
-/-- Against every centred normal law, `E f′(X) > 0`: at `v = 0` it is `f′(0) = 1`, and for
-`v ≠ 0` it is `E[X f(X)] / v`, the mean of a nonnegative continuous function that is positive at
-`1/2`. -/
+/-- Against every centred normal law, $`E f'(X) > 0`: at $`v = 0` it is $`f'(0) = 1`, and for
+$`v \ne 0` it is $`E[X f(X)] / v`, the mean of a nonnegative continuous function that is positive at
+$`1/2`. -/
 private theorem integral_deriv_steinTestFunction_pos (v : ℝ≥0) :
     0 < ∫ x, deriv steinTestFunction x ∂gaussianReal 0 v := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -127,7 +132,7 @@ private theorem integral_deriv_steinTestFunction_pos (v : ℝ≥0) :
   rw [integral_mul_steinTestFunction_gaussianReal] at hxf
   exact pos_of_mul_pos_right hxf v.coe_nonneg
 
-/-- **Centred normal laws.** Against `N(0, v)` the integral of the Stein operator is
+/-- *Centred normal laws.* Against `N(0, v)` the integral of the Stein operator is
 `(1 - v) E f′(X)` with `E f′(X) > 0`, so its sign is that of `1 - v`: it vanishes only for the
 standard normal law. -/
 example (v : ℝ≥0) :
@@ -143,7 +148,7 @@ example (v : ℝ≥0) :
   refine ⟨h, ?_⟩
   rw [h, sign_mul, sign_pos (integral_deriv_steinTestFunction_pos v), mul_one]
 
-/-- **The law with masses `1/2` at `±1`.** It is centred with variance `1` and is not `γ`, but the
+/-- *The law with masses `1/2` at `±1`.* It is centred with variance `1` and is not `γ`, but the
 integral of the Stein operator vanishes, since `f` and `f′` vanish at `±1`: one test function does
 not suffice. -/
 example : ∫ x, (deriv steinTestFunction x - x * steinTestFunction x) ∂rademacherMeasure = 0 ∧
@@ -157,7 +162,7 @@ example : ∫ x, (deriv steinTestFunction x - x * steinTestFunction x) ∂radema
     have h1 := congrArg (· {(1 : ℝ)}) h
     simp at h1
 
-/-- `∫_{-√3}^{√3} x f(x) dx = ∫_{-1}^{1} x² (1 - x²)² dx = 16/105`. -/
+/-- $`\int_{-\sqrt{3}}^{\sqrt{3}} x f(x) dx = \int_{-1}^1 x^2 (1 - x^2)^2 dx = 16/105`. -/
 private theorem integral_mul_steinTestFunction :
     ∫ x in -√3..√3, x * steinTestFunction x = 16 / 105 := by
   have hi (a b : ℝ) : IntervalIntegrable (fun x => x * steinTestFunction x) volume a b :=
@@ -194,7 +199,7 @@ private theorem integral_mul_steinTestFunction :
   · rw [uIcc_of_le (by linarith), mem_Icc] at hx
     nlinarith
 
-/-- **The uniform law on `[-√3, √3]`.** It is centred with variance `1`, like `γ`, but the
+/-- *The uniform law on `[-√3, √3]`.* It is centred with variance `1`, like `γ`, but the
 integral of the Stein operator is `-8 / (105 √3) ≈ -0.04399`, so by Stein's characterization it is
 not `γ`. -/
 example : ∫ x, x ∂uniformMeasure (-√3) √3 = 0 ∧ variance id (uniformMeasure (-√3) √3) = 1 ∧

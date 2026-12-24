@@ -9,27 +9,29 @@ public import TauCeti.Probability.Process.Poisson.Filtered
 public import TauCeti.Probability.Process.Poisson.Microscopic
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
 
+set_option doc.verso true
+
 /-!
 # Examples: the microscopic characterization of Poisson processes
 
 Worked instances of the microscopic characterization
-`ProbabilityTheory.HasIndepIncrements.hasLaw_sub_poissonMeasure_iff_stationary_small_time`: a count
-process with stationary independent increments has Poisson increments of rate `r` exactly when
-`P(N h = 1) = r h + o(h)` and `P(N h ≥ 2) = o(h)` as `h ↓ 0`.
+{name}`ProbabilityTheory.HasIndepIncrements.hasLaw_sub_poissonMeasure_iff_stationary_small_time`: a
+count process with stationary independent increments has Poisson increments of rate $`r` exactly
+when $`P(N(h) = 1) = r h + o(h)` and $`P(N h \ge 2) = o(h)` as $`h \downarrow 0`.
 
-* A Poisson process of rate `r` has exactly one point by time `h` with probability `r h e^{-r h}`,
-  and two or more points with probability `O(h²)`.
-* Counting every point of a Poisson count `N` of rate `r ≠ 0` twice gives the doubled process
-  `2 N`. It starts at zero, is nondecreasing, has stationary independent increments and never has
+* A Poisson process of rate $`r` has exactly one point by time $`h` with probability
+  $`r h e^{-r h}`, and two or more points with probability $`O(h^2)`.
+* Counting every point of a Poisson count $`N` of rate $`r \ne 0` twice gives the doubled process
+  $`2 N`. It starts at zero, is nondecreasing, has stationary independent increments and never has
   exactly one point, so it satisfies the one-occurrence condition with rate zero. But it has two or
-  more points by time `h` with probability `1 - e^{-r h}`, which is asymptotic to `r h` and hence
-  not `o(h)`. So no rate gives its values or its increments the Poisson laws, and it is a Poisson
+  more points by time $`h` with probability $`1 - e^{-r h}`, which is asymptotic to $`r h` and hence
+  not $`o(h)`. So no rate gives its values or its increments the Poisson laws, and it is a Poisson
   process for no filtration: the multiple-occurrence condition of the characterization cannot be
   dropped.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich, Spring 2025, §9.5,
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich, Spring 2025, §9.5,
   Theorem 9.4.
 -/
 
@@ -73,8 +75,9 @@ section Doubled
 
 variable {N : ℝ≥0 → Ω → ℕ}
 
-/-- The doubled process `2 N` has two or more points by time `h` exactly when `N` has at least
-one. For a count with Poisson marginals of rate `r` this has probability `r h + o(h)`. -/
+/-- The doubled process $`2 N` has two or more points by time $`h` exactly when {lean}`N` has at
+least one. For a count with Poisson marginals of rate {lean}`r` this has probability $`r h + o(h)`.
+-/
 theorem tendsto_measureReal_two_le_two_mul_div
     (hmarg : ∀ t, HasLaw (N t) (poissonMeasure (r * t)) P) :
     Tendsto (fun h : ℝ≥0 ↦ P.real {ω | 2 ≤ 2 * N h ω} / h) (𝓝[>] 0) (𝓝 (r : ℝ)) := by
@@ -84,8 +87,8 @@ theorem tendsto_measureReal_two_le_two_mul_div
     omega
   simpa only [hset] using tendsto_measureReal_ne_zero_div_of_hasLaw_poissonMeasure r hmarg
 
-/-- The doubled process of a count with Poisson marginals of rate `r ≠ 0` does not have Poisson
-marginals of any rate `r'`: its multiple-occurrence probability is not `o(h)`. -/
+/-- The doubled process of a count with Poisson marginals of rate $`r \ne 0` does not have Poisson
+marginals of any rate {lean}`r'`: its multiple-occurrence probability is not $`o(h)`. -/
 theorem not_forall_hasLaw_two_mul_poissonMeasure
     (hmarg : ∀ t, HasLaw (N t) (poissonMeasure (r * t)) P) (hr : r ≠ 0) (r' : ℝ≥0) :
     ¬ ∀ t, HasLaw (fun ω ↦ 2 * N t ω) (poissonMeasure (r' * t)) P := by

@@ -7,16 +7,18 @@ module
 
 import TauCeti.ModelTheory.Infinitary.QuantifierRank
 
+set_option doc.verso true
+
 /-!
 # Regression examples: quantifier rank of infinitary formulas
 
 These examples exercise the quantifier rank from a downstream module, through public statements
 only:
 
-* a formula `∀ ∃ φ` with `φ` atomic has rank `2`;
-* an `ℕ`-indexed conjunction whose conjuncts have every finite rank has rank `ω`;
-* transport from an empty carrier keeps rank `0`, every branch being padding;
-* recoding into `L_{ω₁ω}` preserves rank, up to lifting into a common universe.
+* a formula $`\forall \exists \varphi` with $`\varphi` atomic has rank $`2`;
+* an $`\mathbb{N}`-indexed conjunction whose conjuncts have every finite rank has rank $`\omega`;
+* transport from an empty carrier keeps rank $`0`, every branch being padding;
+* recoding into $`L_{\omega_1\omega}` preserves rank, up to lifting into a common universe.
 -/
 
 universe u v u' uι

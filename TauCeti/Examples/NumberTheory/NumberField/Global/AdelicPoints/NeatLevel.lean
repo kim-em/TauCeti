@@ -9,14 +9,17 @@ public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Unipotent
 public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.NeatPoint
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.NeatLevel
 
+set_option doc.verso true
+
 /-!
 # Examples of neat and non-neat levels
 
-* For the additive group `𝔾ₐ = Spec K[X]`, every rational point is unipotent, so every level of
-  `𝔾ₐ(𝔸_{K,f})`, for instance the compact open integral adeles, is a neat level.
-* For `GL₁`, the whole group `GL₁(𝔸_{K,f})` is not a neat level over any field `L` in which
-  `2 ≠ 0`: its arithmetic group at `x = 1` is all of `GL₁(K)`, which contains `-1`, a point of
-  order two with eigenvalue `-1`.
+* For the additive group $`\mathbb{G}_a = \operatorname{Spec} K[X]`, every rational point is
+  unipotent, so every level of $`\mathbb{G}_a(\mathbb{A}_{K,f})`, for instance the compact open
+  integral adeles, is a neat level.
+* For $`\operatorname{GL}_1`, the whole group $`\operatorname{GL}_1(\mathbb{A}_{K,f})` is not a neat
+  level over any field $`L` in which $`2 \ne 0`: its arithmetic group at $`x = 1` is all of
+  $`\operatorname{GL}_1(K)`, which contains $`-1`, a point of order two with eigenvalue $`-1`.
 -/
 
 public section

@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.DeltaRing.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for the `δ`-structure on a monoid algebra
+# Checks for the $`\delta`-structure on a monoid algebra
 
-These examples exercise the `δ`-structure on `ℤ[M]`. For `M = Multiplicative ℕ` the monoid
-algebra is the polynomial ring `ℤ[x]` with `x = of ℤ M (ofAdd 1)`; its `δ`-structure has
-`δ x = 0` and `φ x = x ^ p`. The coefficients still carry the `δ`-structure of `ℤ`: at `p = 2`,
-`δ (2 x) = -x ^ 2`, since `φ (2 x) = 2 x ^ 2` and `(2 x) ^ 2 = 4 x ^ 2`.
+These examples exercise the $`\delta`-structure on $`\mathbb{Z}[M]`. For
+{forward_lean}`M = Multiplicative ℕ` the monoid algebra is the polynomial ring $`\mathbb{Z}[x]` with
+$`x = of(\mathbb{Z}, M, \operatorname{ofAdd}(1))`; its $`\delta`-structure has $`\delta x = 0` and
+$`\varphi x = x^p`. The coefficients still carry the $`\delta`-structure of $`\mathbb{Z}`: at
+$`p = 2`, $`\delta (2 x) = -x^2`, since $`\varphi (2 x) = 2 x^2` and $`(2 x)^2 = 4 x^2`.
 -/
 
 public section
@@ -26,7 +30,7 @@ open DeltaRing
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The `δ`-structure on `ℤ[M]`. -/
+/-- The $`\delta`-structure on $`\mathbb{Z}[M]`. -/
 noncomputable local instance (M : Type*) [CommMonoid M] : DeltaRing p ℤ[M] :=
   monoidAlgebra M (isRegular_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hp.out.ne_zero))
 

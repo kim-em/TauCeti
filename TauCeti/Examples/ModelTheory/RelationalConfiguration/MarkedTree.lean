@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Examples.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.ModelTheory.RelationalConfiguration.MarkedTree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the cover graph of a coded order
 
-The cover graph of the chain `(ℕ, ≤)` with its least element marked is a ray with its end marked:
-`u` and `v` are adjacent exactly when they differ by one, and `0` is the only marked vertex. In
-particular it is a marked tree, so `markedTreeClass` contains an infinite code.
+The cover graph of the chain $`(\mathbb{N}, \le)` with its least element marked is a ray with its
+end marked: $`u` and $`v` are adjacent exactly when they differ by one, and $`0` is the only marked
+vertex. In particular it is a marked tree, so
+{name}`TauCeti.RelationalConfiguration.markedTreeClass` contains an infinite code.
 
 The checks of the two presentations of trees:
 
-* the same ray with the vertex `1` marked is not isomorphic to the ray with `0` marked, as distinct
-  roots give distinct orders;
-* the cover graph of the star, in which `0` lies below every element and other pairs are
+* the same ray with the vertex $`1` marked is not isomorphic to the ray with $`0` marked, as
+  distinct roots give distinct orders;
+* the cover graph of the star, in which $`0` lies below every element and other pairs are
   incomparable, is the star with its centre marked;
-* the cover-graph map is not continuous on `treeClass`: inserting `n` between `0` and `1` in the
-  star gives coded trees `T_n` converging to the star, but `0` and `1` are adjacent in the cover
-  graph of the star and in that of no `T_n` with `n ≥ 2`;
-* the map is still Borel: the adjacency coordinate `(u, v)` of the output is the indicator of a
-  closed set of codes, one of `u`, `v` lying strictly below the other with no vertex strictly
-  between, and for `(0, 1)` this closed set is not open.
+* the cover-graph map is not continuous on {name}`TauCeti.RelationalConfiguration.treeClass`:
+  inserting $`n` between $`0` and $`1` in the star gives coded trees $`T_n` converging to the star,
+  but $`0` and $`1` are adjacent in the cover graph of the star and in that of no $`T_n` with
+  $`n \ge 2`;
+* the map is still Borel: the adjacency coordinate $`(u, v)` of the output is the indicator of a
+  closed set of codes, one of $`u`, $`v` lying strictly below the other with no vertex strictly
+  between, and for $`(0, 1)` this closed set is not open.
 
-The star and the trees `T_n` as coded trees, and the trees of finite sequences, are in the
-examples for `OrderClass`.
+The star and the trees $`T_n` as coded trees, and the trees of finite sequences, are in the
+examples for {module}`TauCeti.Examples.ModelTheory.RelationalConfiguration.OrderClass`.
 -/
 
 public section
@@ -39,25 +44,26 @@ open FirstOrder FirstOrder.Language TauCeti TauCeti.RelationalConfiguration
 
 namespace TauCeti.Examples.MarkedTree
 
-/-- The code of the chain `(ℕ, ≤)`. -/
+/-- The code of the chain $`(\mathbb{N}, \le)`. -/
 noncomputable abbrev chain : RelationalConfiguration Language.order ℕ :=
   @ofStructure Language.order ℕ (orderStructure ℕ)
 
 private theorem relCovBy_chain (u v : ℕ) : RelCovBy (codeRel leSymb chain) u v ↔ u + 1 = v := by
   rw [relCovBy_codeRel_leSymb_ofStructure_orderStructure, Nat.covBy_iff_add_one_eq]
 
-/-- In the cover graph of `(ℕ, ≤)`, two vertices are adjacent exactly when they differ by one. -/
+/-- In the cover graph of $`(\mathbb{N}, \le)`, two vertices are adjacent exactly when they differ
+by one. -/
 private theorem codeRel_coverGraphCode_chain (u v : ℕ) :
     codeRel adjSymb (coverGraphCode chain) u v ↔ u + 1 = v ∨ v + 1 = u := by
   rw [codeRel_coverGraphCode, relCovBy_chain, relCovBy_chain]
 
-/-- In the cover graph of `(ℕ, ≤)`, the only marked vertex is `0`. -/
+/-- In the cover graph of $`(\mathbb{N}, \le)`, the only marked vertex is $`0`. -/
 private theorem isMarked_coverGraphCode_chain (v : ℕ) :
     IsMarked (coverGraphCode chain) v ↔ v = 0 := by
   simp only [isMarked_coverGraphCode, chain, codeRel_leSymb_ofStructure_orderStructure]
   exact ⟨fun h => Nat.le_zero.1 (h 0), fun h w => h ▸ Nat.zero_le w⟩
 
-/-- The graph of the cover graph of `(ℕ, ≤)` is the Hasse diagram of `ℕ`. -/
+/-- The graph of the cover graph of $`(\mathbb{N}, \le)` is the Hasse diagram of $`\mathbb{N}`. -/
 private theorem markedGraph_coverGraphCode_chain :
     markedGraph (coverGraphCode chain) = SimpleGraph.hasse ℕ := by
   ext u v
@@ -76,16 +82,17 @@ example : coverGraphCode chain ∈ markedTreeClass := by
   · rw [codeRel_coverGraphCode_chain] at h
     omega
 
-/-! ### Rays with distinct marked vertices -/
+/-! ## Rays with distinct marked vertices -/
 
-/-- The ray on `ℕ`, `u` and `v` adjacent when they differ by one, with the vertex `m` marked. -/
+/-- The ray on $`\mathbb{N}`, $`u` and $`v` adjacent when they differ by one, with the vertex
+{lean}`m` marked. -/
 @[instance_reducible]
 def rayStructure (m : ℕ) : markedGraphLanguage.Structure ℕ where
   RelMap
     | .adj => fun x => x 0 + 1 = x 1 ∨ x 1 + 1 = x 0
     | .mark => fun x => x 0 = m
 
-/-- The code of the ray with the vertex `m` marked. -/
+/-- The code of the ray with the vertex {lean}`m` marked. -/
 noncomputable abbrev ray (m : ℕ) : RelationalConfiguration markedGraphLanguage ℕ :=
   @ofStructure markedGraphLanguage ℕ (rayStructure m)
 
@@ -97,12 +104,12 @@ private theorem isMarked_ray (m v : ℕ) : IsMarked (ray m) v ↔ v = m := by
   rw [ray, @isMarked_ofStructure _ (rayStructure m)]
   exact Iff.rfl
 
-/-- The cover graph of `(ℕ, ≤)` is the ray with `0` marked. -/
+/-- The cover graph of $`(\mathbb{N}, \le)` is the ray with $`0` marked. -/
 theorem coverGraphCode_chain : coverGraphCode chain = ray 0 :=
   ext_markedGraph (fun u v => by rw [codeRel_coverGraphCode_chain, codeRel_ray])
     fun v => by rw [isMarked_coverGraphCode_chain, isMarked_ray]
 
-/-- The ray with `1` marked is not isomorphic to the ray with `0` marked. -/
+/-- The ray with $`1` marked is not isomorphic to the ray with $`0` marked. -/
 theorem not_isoSetoid_ray_zero_one : ¬ isoSetoid markedGraphLanguage ℕ (ray 0) (ray 1) := by
   -- a relabelling would send `1` to `0`, and the two neighbours `0`, `2` of `1` to neighbours
   -- of `0`, of which there is only `1`
@@ -123,8 +130,9 @@ theorem not_isoSetoid_ray_zero_one : ¬ isoSetoid markedGraphLanguage ℕ (ray 0
 
 /-! ### The cover graph of the star -/
 
-/-- In the cover graph of the star, `u` and `v` are adjacent exactly when one of them is `0` and
-the other is not. Its marked vertices are described by `isMarked_coverGraphCode_star`. -/
+/-- In the cover graph of the star, {lean}`u` and {lean}`v` are adjacent exactly when one of them is
+$`0` and the other is not. Its marked vertices are described by
+{forward}`isMarked_coverGraphCode_star`. -/
 theorem codeRel_coverGraphCode_star (u v : ℕ) :
     codeRel adjSymb (coverGraphCode star) u v ↔ u = 0 ∧ v ≠ 0 ∨ v = 0 ∧ u ≠ 0 := by
   have hcov (a b : ℕ) : RelCovBy (codeRel leSymb star) a b ↔ a = 0 ∧ b ≠ 0 := by
@@ -140,15 +148,15 @@ theorem codeRel_coverGraphCode_star (u v : ℕ) :
       · exact hbw (.inr h.symm)
   rw [codeRel_coverGraphCode, hcov, hcov]
 
-/-- In the cover graph of the star, `0` is the only marked vertex. -/
+/-- In the cover graph of the star, $`0` is the only marked vertex. -/
 theorem isMarked_coverGraphCode_star (v : ℕ) : IsMarked (coverGraphCode star) v ↔ v = 0 := by
   rw [isMarked_coverGraphCode, codeRel_ofRel]
   refine ⟨fun h => ?_, fun h w => .inl h⟩
   rcases h (v + 1) with h | h <;> omega
 
-/-! ### The cover-graph map is not continuous on `treeClass` -/
+/-! ### The cover-graph map is not continuous on {name}`treeClass` -/
 
-/-- In the cover graph of the star with `n ≥ 2` inserted, `0` and `1` are not adjacent. -/
+/-- In the cover graph of the star with $`n \ge 2` inserted, $`0` and $`1` are not adjacent. -/
 theorem not_codeRel_coverGraphCode_starInsert {n : ℕ} (hn : 2 ≤ n) :
     ¬ codeRel adjSymb (coverGraphCode (starInsert n)) 0 1 := by
   rw [codeRel_coverGraphCode, codeRel_ofRel, relCovBy_iff, relCovBy_iff]
@@ -156,7 +164,7 @@ theorem not_codeRel_coverGraphCode_starInsert {n : ℕ} (hn : 2 ≤ n) :
   · exact h n ⟨⟨by omega, by omega⟩, by omega, by omega⟩
   · omega
 
-/-- The stars with `n` inserted between `0` and `1` converge to the star: each coordinate is
+/-- The stars with $`n` inserted between $`0` and $`1` converge to the star: each coordinate is
 eventually that of the star. -/
 theorem tendsto_starInsert : Filter.Tendsto starInsert Filter.atTop (nhds star) := by
   refine tendsto_nhds_iff.2 fun a => ?_
@@ -171,7 +179,7 @@ theorem tendsto_starInsert : Filter.Tendsto starInsert Filter.atTop (nhds star) 
   refine decide_eq_decide.2 ?_
   omega
 
-/-- **The cover-graph map is not continuous on `treeClass`.** -/
+/-- *The cover-graph map is not continuous on {name}`treeClass`.* -/
 theorem not_continuousOn_coverGraphCode :
     ¬ ContinuousOn (coverGraphCode : RelationalConfiguration Language.order ℕ → _) treeClass := by
   intro hcont
@@ -195,9 +203,9 @@ example (u v : ℕ) :
       codeRel adjSymb (coverGraphCode c) u v} :=
   isClosed_setOf_codeRel_coverGraphCode u v
 
-/-- The closed set of codes in which `0` and `1` are adjacent in the cover graph is not open. It
-contains the star but none of the trees `starInsert n`, `n ≥ 2` (the star with `n` inserted
-between `0` and `1`), converging to it. -/
+/-- The closed set of codes in which $`0` and $`1` are adjacent in the cover graph is not open. It
+contains the star but none of the trees {forward_lean}`starInsert n`, $`n \ge 2` (the star with $`n`
+inserted between $`0` and $`1`), converging to it. -/
 theorem not_isOpen_setOf_codeRel_coverGraphCode :
     ¬ IsOpen {c : RelationalConfiguration Language.order ℕ |
       codeRel adjSymb (coverGraphCode c) 0 1} := by

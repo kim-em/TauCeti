@@ -10,6 +10,8 @@ import Mathlib.Data.Nat.Squarefree
 import Mathlib.Data.ZMod.Basic
 import TauCeti.NumberTheory.ArithmeticStatistics.LocalConditions
 
+set_option doc.verso true
+
 /-!
 # Examples of local specifications
 

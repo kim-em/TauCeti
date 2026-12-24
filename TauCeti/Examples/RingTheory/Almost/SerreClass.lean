@@ -7,26 +7,28 @@ module
 
 import TauCeti.RingTheory.Almost.SerreClass
 
+set_option doc.verso true
+
 /-!
 # Examples for the Serre class of almost zero modules
 
 These examples test the Serre class of almost zero modules and its isomorphisms modulo the class:
 
 * an extension of almost zero modules is almost zero;
-* the inclusion `m → V` is an isomorphism modulo almost zero modules for every setup; for the zero
-  setup of `ℤ` it is the inclusion `0 → ℤ`, which is not an isomorphism, so isomorphisms modulo
-  almost zero modules are more than isomorphisms;
-* multiplication by `2` on `ℤ` is not an isomorphism modulo almost zero modules for the classical
-  setup;
-* linear maps out of or into `V ⧸ m` form almost zero modules, while `ℤ →ₗ[ℤ] ℤ` is not almost
-  zero for the classical setup.
+* the inclusion $`m \to V` is an isomorphism modulo almost zero modules for every setup; for the
+  zero setup of $`\mathbb{Z}` it is the inclusion $`0 \to \mathbb{Z}`, which is not an isomorphism,
+  so isomorphisms modulo almost zero modules are more than isomorphisms;
+* multiplication by $`2` on $`\mathbb{Z}` is not an isomorphism modulo almost zero modules for the
+  classical setup;
+* linear maps out of or into $`V / m` form almost zero modules, while {lean}`ℤ →ₗ[ℤ] ℤ` is not
+  almost zero for the classical setup.
 -/
 
 open CategoryTheory TauCeti.Almost TauCeti.Almost.BasicSetup
 
 variable {V : Type*} [CommRing V]
 
-/-! ### The Serre class -/
+/-! ## The Serre class -/
 
 -- An extension of almost zero modules is almost zero.
 example (S : BasicSetup V) {X : ShortComplex (ModuleCat V)} (hX : X.ShortExact)

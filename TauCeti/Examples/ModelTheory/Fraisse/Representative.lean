@@ -8,21 +8,24 @@ module
 import TauCeti.ModelTheory.Fraisse.Representative
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # Regression examples: isomorphism closures of representative families
 
-In the language of graphs, with `K₁` the one-vertex graph and `K₂` the complete graph on two
+In the language of graphs, with $`K_1` the one-vertex graph and $`K_2` the complete graph on two
 vertices:
 
 * the isomorphism closure of the empty family is empty;
-* the family of two copies of `K₁` has the same closure as the family of one copy: duplicate
-  representatives change nothing (`representativeClass_comp`);
-* `K₂` is not in that closure, since it has two vertices.
+* the family of two copies of $`K_1` has the same closure as the family of one copy: duplicate
+  representatives change nothing
+  ({name (full := FirstOrder.Language.representativeClass_comp)}`representativeClass_comp`);
+* $`K_2` is not in that closure, since it has two vertices.
 
-The two membership simp rules are exercised too: `simp` puts each representative in its closure, and
-unfolds membership in the closure to an isomorphism with some representative.
+The two membership simp rules are exercised too: {tactic}`simp` puts each representative in its
+closure, and unfolds membership in the closure to an isomorphism with some representative.
 
-When the age of `M` lies in the closure, finite tuples factor through representatives. A tuple with
+When the age of $`M` lies in the closure, finite tuples factor through representatives. A tuple with
 a repeated coordinate factors through a tuple with the same repetition, since the embedding is
 injective. The empty tuple factors too, and in a language with a constant the representative's
 image contains the constant.

@@ -12,34 +12,41 @@ import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.NumberTheory.Multiquadratic.SquareClass.Rational
 import TauCeti.NumberTheory.NumberField.RestrictedRamification.Quadratic
 import TauCeti.NumberTheory.NumberField.Unramified.Subextension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the fields of degree at most two unramified outside `2`
+# Checks: the fields of degree at most two unramified outside $`2`
 
-Hermite's theorem `TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le` says
-that only finitely many subextensions of `Ω / ℚ` of bounded degree are unramified outside a finite
-set `S` of places. For `S` the places above `2` and degree at most two they are exactly `ℚ`
-together with those of `ℚ(i)`, `ℚ(√2)` and `ℚ(√-2)` that lie in `Ω`, the quadratic fields of
-discriminant `-4`, `8` and `-8`.
+Hermite's theorem {name}`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le` says
+that only finitely many subextensions of $`\Omega / \mathbb{Q}` of bounded degree are unramified
+outside a finite set $`S` of places. For $`S` the places above $`2` and degree at most two they are
+exactly $`\mathbb{Q}` together with those of $`\mathbb{Q}(i)`, $`\mathbb{Q}(\sqrt{2})` and
+$`\mathbb{Q}(\sqrt{-}2)` that lie in $`\Omega`, the quadratic fields of discriminant $`-4`, $`8` and
+$`-8`.
 
-A quadratic subfield is `ℚ(x)` with `x² = a` a squarefree integer
-(`TauCeti.IntermediateField.exists_sq_mem_range_adjoin_simple_eq_of_finrank_eq_two`, then the
-squarefree part). An odd prime `p ∣ a` ramifies in `ℚ(x)` and lies below no place above `2`
-(`TauCeti.RestrictedRamification.notMem_maxUnramifiedOutside_of_sq_eq_of_dvd`), which is
-excluded. So `|a|` is a squarefree power of `2`, and `a ≠ 1` as `x ∉ ℚ`; hence
-`a ∈ {-1, 2, -2}` (`Int.squarefree_and_forall_odd_prime_not_dvd_iff`). Conversely the roots
-of `X² + 1`, `X² - 2` and `X² + 2` lie in `ℚ_S`
-(`Examples/NumberTheory/NumberField/RestrictedRamification/Roots.lean`).
+A quadratic subfield is $`\mathbb{Q}(x)` with $`x^2 = a` a squarefree integer
+({name}`TauCeti.IntermediateField.exists_sq_mem_range_adjoin_simple_eq_of_finrank_eq_two`, then the
+squarefree part). An odd prime $`p \mid a` ramifies in $`\mathbb{Q}(x)` and lies below no place
+above $`2` ({name}`TauCeti.RestrictedRamification.notMem_maxUnramifiedOutside_of_sq_eq_of_dvd`),
+which is excluded. So $`|a|` is a squarefree power of $`2`, and $`a \ne 1` as
+$`x \notin \mathbb{Q}`; hence $`a \in \{-1, 2, -2\}`
+({name}`Int.squarefree_and_forall_odd_prime_not_dvd_iff`). Conversely the roots of $`X^2 + 1`,
+$`X^2 - 2` and $`X^2 + 2` lie in $`\mathbb{Q}_S`
+({module}`TauCeti.Examples.NumberTheory.NumberField.RestrictedRamification.Roots`).
 
 ## Main results
 
-* `TauCeti.Examples.RestrictedRamification.notMem_maxUnramifiedOutside_two_of_sq_eq_of_dvd`: an
-  odd prime dividing a squarefree radicand `a` keeps the root of `X² - a` out of `ℚ_S`.
-* `TauCeti.Examples.RestrictedRamification.unramifiedOutside_two_iff_of_finrank_eq_two`: a
-  quadratic subfield of `Ω` is unramified outside `2` iff it is `ℚ(x)` with
-  `x² ∈ {-1, 2, -2}`.
-* `TauCeti.Examples.RestrictedRamification.setOf_unramifiedOutside_two_finrank_le_two`: the
-  subextensions of degree at most two unramified outside `2` are `ℚ` and those fields `ℚ(x)`.
+* {forward}`TauCeti.Examples.RestrictedRamification.notMem_maxUnramifiedOutside_two_of_sq_eq_of_dvd`:
+  an odd prime dividing a squarefree radicand $`a` keeps the root of $`X^2 - a` out of
+  $`\mathbb{Q}_S`.
+* {forward}`TauCeti.Examples.RestrictedRamification.unramifiedOutside_two_iff_of_finrank_eq_two`: a
+  quadratic subfield of $`\Omega` is unramified outside $`2` iff it is $`\mathbb{Q}(x)` with
+  $`x^2 \in \{-1, 2, -2\}`.
+* {forward}`TauCeti.Examples.RestrictedRamification.setOf_unramifiedOutside_two_finrank_le_two`: the
+  subextensions of degree at most two unramified outside $`2` are $`\mathbb{Q}` and those fields
+  $`\mathbb{Q}(x)`.
 -/
 
 public section
@@ -52,9 +59,9 @@ namespace TauCeti.Examples.RestrictedRamification
 
 open TauCeti.RestrictedRamification IsDedekindDomain
 
-/-- **An odd prime dividing a squarefree radicand keeps the root out of `ℚ_S`, `S` the places
-above `2`.** If `x² = a` with `a` a squarefree integer and an odd prime `p` divides `a`, then
-`x ∉ ℚ_S`: no place above `2` lies above `p`. -/
+/-- *An odd prime dividing a squarefree radicand keeps the root out of $`\mathbb{Q}_S`, $`S` the
+places above $`2`.* If $`x^2 = a` with {lean}`a` a squarefree integer and an odd prime {lean}`p`
+divides {lean}`a`, then $`x \notin \mathbb{Q}_S`: no place above $`2` lies above {lean}`p`. -/
 theorem notMem_maxUnramifiedOutside_two_of_sq_eq_of_dvd {Ω : Type*} [Field Ω] [Algebra ℚ Ω]
     {x : Ω} {a : ℤ} (hsf : Squarefree a) (hx : x ^ 2 = a) {p : ℕ} (hp : p.Prime) (hodd : Odd p)
     (hpa : (p : ℤ) ∣ a) :
@@ -69,9 +76,9 @@ theorem notMem_maxUnramifiedOutside_two_of_sq_eq_of_dvd {Ω : Type*} [Field Ω] 
 
 variable {Ω : Type*} [Field Ω] [CharZero Ω]
 
-/-- **The quadratic fields unramified outside `2`.** A subextension `L` of `Ω / ℚ` of degree two
-is unramified at every finite place not above `2` exactly when `L = ℚ(x)` for a root `x` of
-`X² + 1`, `X² - 2` or `X² + 2`. -/
+/-- *The quadratic fields unramified outside $`2`.* A subextension {lean}`L` of
+$`\Omega / \mathbb{Q}` of degree two is unramified at every finite place not above $`2` exactly when
+$`L = \mathbb{Q}(x)` for a root $`x` of $`X^2 + 1`, $`X^2 - 2` or $`X^2 + 2`. -/
 theorem unramifiedOutside_two_iff_of_finrank_eq_two {L : IntermediateField ℚ Ω}
     (hL : finrank ℚ L = 2) :
     (∀ v ∉ {v : HeightOneSpectrum (𝓞 ℚ) | (2 : 𝓞 ℚ) ∈ v.asIdeal},
@@ -117,10 +124,11 @@ theorem unramifiedOutside_two_iff_of_finrank_eq_two {L : IntermediateField ℚ �
     · exact mem_maxUnramifiedOutside_two_of_sq_eq_two hx
     · exact mem_maxUnramifiedOutside_two_of_sq_eq_neg_two hx
 
-/-- **Hermite's finite set for `S = {2, ∞}` and degree at most two.** The subextensions of
-`Ω / ℚ` of degree at most two that are unramified at every finite place not above `2` are `ℚ` and
-the fields `ℚ(x)` for `x ∈ Ω` with `x² ∈ {-1, 2, -2}`: those of `ℚ(i)`, `ℚ(√2)` and `ℚ(√-2)` that
-lie in `Ω`. -/
+/-- *Hermite's finite set for $`S = \{2, \infty\}` and degree at most two.* The subextensions of
+$`\Omega / \mathbb{Q}` of degree at most two that are unramified at every finite place not above
+$`2` are $`\mathbb{Q}` and the fields $`\mathbb{Q}(x)` for $`x \in \Omega` with
+$`x^2 \in \{-1, 2, -2\}`: those of $`\mathbb{Q}(i)`, $`\mathbb{Q}(\sqrt{2})` and
+$`\mathbb{Q}(\sqrt{-}2)` that lie in {lean}`Ω`. -/
 theorem setOf_unramifiedOutside_two_finrank_le_two :
     {L : IntermediateField ℚ Ω | FiniteDimensional ℚ L ∧ finrank ℚ L ≤ 2 ∧
       ∀ v ∉ {v : HeightOneSpectrum (𝓞 ℚ) | (2 : 𝓞 ℚ) ∈ v.asIdeal},

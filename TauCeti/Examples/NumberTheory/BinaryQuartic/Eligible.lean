@@ -8,21 +8,25 @@ module
 public import TauCeti.NumberTheory.BinaryQuartic.Eligible
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for binary quartic invariants and eligible pairs
 
-These examples evaluate the invariants `I`, `J` and the discriminant `Δ` on explicit forms and
-exercise the classification of eligible invariant pairs.
+These examples evaluate the invariants $`I`, $`J` and the discriminant $`\Delta` on explicit forms
+and exercise the classification of eligible invariant pairs.
 
-* `x³ y - x y³` has `(I, J, Δ) = (3, 0, 4)`, and `x⁴ - y⁴` has `(-12, 0, -256)`; the latter
-  fixes the sign of `Δ`. The all-ones form has `(10, 25, 125)`, and `x⁴` has `(0, 0, 0)`.
-* Over `𝔽₃` the form `x³ y - x y³` has `I = J = 0` but `Δ = 1`, so `27 Δ = 4 I³ - J²` does not
-  determine `Δ` in characteristic three.
-* Scaling by `2` multiplies `I` by `2² = 4`.
-* `x³ y - x² y²` realizes `(1, 2)` and `x² y²` realizes `(1, -2)`, so the sign of `J` matters;
-  `x³ y - y⁴` realizes `(0, 27)` and `x³ y + x² y² - x y³ - y⁴` realizes `(4, 16)`.
-* `(1, 0)` is not eligible, no pair `(2, J)` is eligible, and translating by `(9, 27)`
-  preserves eligibility and ineligibility, as for `(2, 0)` and `(11, 27)`.
+* $`x^3 y - x y^3` has $`(I, J, \Delta) = (3, 0, 4)`, and $`x^4 - y^4` has $`(-12, 0, -256)`; the
+  latter fixes the sign of $`\Delta`. The all-ones form has $`(10, 25, 125)`, and $`x^4` has
+  $`(0, 0, 0)`.
+* Over $`\mathbb{F}_3` the form $`x^3 y - x y^3` has $`I = J = 0` but $`\Delta = 1`, so
+  $`27 \Delta = 4 I^3 - J^2` does not determine $`\Delta` in characteristic three.
+* Scaling by $`2` multiplies $`I` by $`2^2 = 4`.
+* $`x^3 y - x^2 y^2` realizes $`(1, 2)` and $`x^2 y^2` realizes $`(1, -2)`, so the sign of $`J`
+  matters; $`x^3 y - y^4` realizes $`(0, 27)` and $`x^3 y + x^2 y^2 - x y^3 - y^4` realizes
+  $`(4, 16)`.
+* $`(1, 0)` is not eligible, no pair $`(2, J)` is eligible, and translating by $`(9, 27)`
+  preserves eligibility and ineligibility, as for $`(2, 0)` and $`(11, 27)`.
 -/
 
 public section
@@ -31,9 +35,9 @@ open TauCeti TauCeti.BinaryQuartic
 
 namespace TauCeti.Examples.NumberTheory.BinaryQuartic
 
-/-! ### Invariants of explicit forms -/
+/-! ## Invariants of explicit forms -/
 
-/-- The form `x³ y - x y³`, with roots `0`, `±1` and `∞`. -/
+/-- The form $`x^3 y - x y^3`, with roots $`0`, $`\pm1` and $`\infty`. -/
 abbrev xCubedYSubXYCubed (R : Type*) [CommRing R] : TauCeti.BinaryQuartic R := ![0, 1, 0, -1, 0]
 
 example : invI (xCubedYSubXYCubed ℤ) = 3 := by simp [invI_def]

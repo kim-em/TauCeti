@@ -12,23 +12,26 @@ import Mathlib.RingTheory.AdicCompletion.LocalRing
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.Localization.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the Artin approximation property
 
-* Every field has the Artin approximation property: its maximal ideal is zero, so a formal
-  solution is already a solution, at every order. This is proved in
-  `TauCeti.RingTheory.ArtinApproximation.Basic` as `TauCeti.hasArtinApproximation_of_field`; this
-  file supplies the counterexample below.
-* The local ring `K[t]_(t)` of a field `K` of characteristic different from `2` does not have
-  it (`TauCeti.ArtinApproximationExample.not_hasArtinApproximation`). In its completion the
-  equation `z² = 1 + t` has a solution `z ≡ 1` modulo `t`, by Hensel's lemma, since the
-  derivative `2z` is a unit there. But `1 + t` is not a square in `K[t]_(t)`
-  (`TauCeti.ArtinApproximationExample.not_isSquare_one_add_X`): a relation `p² = (1 + t) q²` in
-  `K[t]` with `q ≠ 0` is impossible, because the two sides have degrees of different parity. So
-  this formal solution cannot be approximated even to order `0`. This is why the approximation
-  theorem for nonhenselian rings produces solutions in a pointed étale extension (Stacks,
-  Tag 07QZ) rather than in the ring itself.
+* Every field has the Artin approximation property: its maximal ideal is zero, so a formal solution
+  is already a solution, at every order. This is proved in
+  {module}`TauCeti.RingTheory.ArtinApproximation.Basic` as
+  {name}`TauCeti.hasArtinApproximation_of_field`; this file supplies the counterexample below.
+* The local ring $`K[t]_t` of a field $`K` of characteristic different from $`2` does not have it
+  ({forward}`TauCeti.ArtinApproximationExample.not_hasArtinApproximation`). In its completion the
+  equation $`z^2 = 1 + t` has a solution $`z \equiv 1` modulo $`t`, by Hensel's lemma, since the
+  derivative $`2z` is a unit there. But $`1 + t` is not a square in $`K[t]_t`
+  ({forward}`TauCeti.ArtinApproximationExample.not_isSquare_one_add_X`): a relation
+  $`p^2 = (1 + t) q^2` in $`K[t]` with $`q \ne 0` is impossible, because the two sides have degrees
+  of different parity. So this formal solution cannot be approximated even to order $`0`. This is
+  why the approximation theorem for nonhenselian rings produces solutions in a pointed étale
+  extension (Stacks, Tag 07QZ) rather than in the ring itself.
 -/
 
 public section
@@ -44,7 +47,7 @@ variable (K : Type u) [Field K]
 local instance : (Ideal.span {(X : K[X])}).IsPrime :=
   Ideal.isPrime_span_singleton_of_prime prime_X
 
-/-- `1 + t` is not a square in the local ring `K[t]_(t)`. -/
+/-- $`1 + t` is not a square in the local ring $`K[t]_t`. -/
 theorem not_isSquare_one_add_X :
     ¬ IsSquare (algebraMap K[X] (Localization.AtPrime (Ideal.span {(X : K[X])})) (1 + X)) := by
   rintro ⟨a, ha⟩
@@ -64,9 +67,9 @@ theorem not_isSquare_one_add_X :
     show (1 + X : K[X]).natDegree = 1 by compute_degree!] at hdeg
   omega
 
-/-- If `2 ≠ 0` in `K`, the local ring `K[t]_(t)` does not have the Artin approximation property:
-the solution of `z² = 1 + t` in its completion is not approximated by any solution in
-`K[t]_(t)`, since there is none. -/
+/-- If $`2 \ne 0` in {lean}`K`, the local ring $`K[t]_t` does not have the Artin approximation
+property: the solution of $`z^2 = 1 + t` in its completion is not approximated by any solution in
+$`K[t]_t`, since there is none. -/
 theorem not_hasArtinApproximation (h2 : (2 : K) ≠ 0) :
     ¬ HasArtinApproximation (Localization.AtPrime (Ideal.span {(X : K[X])})) := by
   set A := Localization.AtPrime (Ideal.span {(X : K[X])})

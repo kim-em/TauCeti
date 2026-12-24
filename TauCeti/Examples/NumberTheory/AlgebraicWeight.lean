@@ -7,21 +7,24 @@ module
 
 public import TauCeti.NumberTheory.AlgebraicWeight.Embedding
 
+set_option doc.verso true
+
 /-!
 # Checks for embedding-indexed weights and their Hodge–Tate numbers
 
-These examples exercise the dominant-weight coordinates of `GL n` over a number field, the
-conjugation condition `(ℤⁿ)_w`, the Hodge–Tate multiset and extreme regularity.
+These examples exercise the dominant-weight coordinates of $`\operatorname{GL} n` over a number
+field, the conjugation condition $`(\mathbb{Z}^n)_w`, the Hodge–Tate multiset and extreme
+regularity.
 
-* Over `ℚ` in rank two, the weight `(k - 2, 0)` of a classical eigenform of weight `k ≥ 2` is
-  dominant, lies in `(ℤ²)_{k-2}` and has Hodge–Tate numbers `{k - 1, 0}`; for `k = 12` these are
-  `{11, 0}`.
-* For two conjugate embeddings, the weights `(1, 0)` and `(0, 0)` lie in no `(ℤ²)_w`, and
-  `(0, 1)` is not dominant.
-* The zero weight has the distinct Hodge–Tate numbers `{0, …, n - 1}`, although its unshifted
-  entries repeat.
-* `(5, 2, 1, 1)` is extremely regular: its shifted entries `(8, 4, 2, 1)` have distinct subset
-  sums.  `(0, 0, 0, 0)` is not: its shifted entries `(3, 2, 1, 0)` have `3 + 0 = 2 + 1`.
+* Over $`\mathbb{Q}` in rank two, the weight $`(k - 2, 0)` of a classical eigenform of weight
+  $`k \ge 2` is dominant, lies in $`(\mathbb{Z}^2)_{k-2}` and has Hodge–Tate numbers
+  $`\{k - 1, 0\}`; for $`k = 12` these are $`\{11, 0\}`.
+* For two conjugate embeddings, the weights $`(1, 0)` and $`(0, 0)` lie in no $`(\mathbb{Z}^2)_w`,
+  and $`(0, 1)` is not dominant.
+* The zero weight has the distinct Hodge–Tate numbers $`\{0, \ldots, n - 1\}`, although its
+  unshifted entries repeat.
+* $`(5, 2, 1, 1)` is extremely regular: its shifted entries $`(8, 4, 2, 1)` have distinct subset
+  sums.  $`(0, 0, 0, 0)` is not: its shifted entries $`(3, 2, 1, 0)` have $`3 + 0 = 2 + 1`.
 * With no embeddings nothing is extremely regular, even in rank zero.
 -/
 
@@ -31,9 +34,9 @@ open TauCeti TauCeti.EmbeddingWeight
 
 namespace TauCeti.Examples.NumberTheory.AlgebraicWeight
 
-/-! ### Classical eigenforms -/
+/-! ## Classical eigenforms -/
 
-/-- The weight `(k - 2, 0)`, at every embedding, for an integer `k ≥ 2`. -/
+/-- The weight $`(k - 2, 0)`, at every embedding, for an integer $`k \ge 2`. -/
 abbrev eigenformWeight (ι : Type*) (k : ℤ) (hk : 2 ≤ k) : EmbeddingWeight ι 2 :=
   ofAntitone (fun _ => ![k - 2, 0]) fun _ => by
     rw [Fin.antitone_iff_succ_le]
@@ -102,7 +105,7 @@ example : ¬ ((Finset.univ : Finset (Fin 2)).val.map (0 : DominantWeight 2).val)
 
 /-! ### Extreme regularity -/
 
-/-- The dominant weight `(5, 2, 1, 1)` of `GL 4`. -/
+/-- The dominant weight $`(5, 2, 1, 1)` of $`\operatorname{GL} 4`. -/
 abbrev weight5211 : DominantWeight 4 :=
   ⟨![5, 2, 1, 1], by
     rw [Fin.antitone_iff_succ_le]

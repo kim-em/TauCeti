@@ -8,6 +8,8 @@ module
 import TauCeti.RingTheory.Etale.Torsor.Trivial
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for trivial finite étale torsors
 
@@ -21,7 +23,7 @@ open _root_.TensorProduct
 
 attribute [local instance] rightRegularMulSemiringAction
 
-/-- *test_field_split*: the split algebra is a torsor over any field, including its nonzero
+/-- _test_field_split_: the split algebra is a torsor over any field, including its nonzero
 finite étale formulation. -/
 example (G K : Type*) [Group G] [Finite G] [Field K] :
     IsFiniteEtaleTorsor G K (G → K) ∧ Nontrivial (G → K) ∧ Module.Finite K (G → K) ∧
@@ -29,15 +31,15 @@ example (G K : Type*) [Group G] [Finite G] [Field K] :
       Function.Bijective (MulSemiringAction.tensorToPi K (G → K) G) :=
   ⟨inferInstance, (IsFiniteEtaleTorsor.iff_field K).mp inferInstance⟩
 
-/-- *test_field_char_divides*: the split two-sheeted cover is a torsor in characteristic two. -/
+/-- _test_field_char_divides_: the split two-sheeted cover is a torsor in characteristic two. -/
 example : IsFiniteEtaleTorsor (Multiplicative (ZMod 2)) (ZMod 2)
     (Multiplicative (ZMod 2) → ZMod 2) := inferInstance
 
-/-- *test_zero_ring*: the regular split torsor also exists over the zero ring. -/
+/-- _test_zero_ring_: the regular split torsor also exists over the zero ring. -/
 example (G : Type*) [Group G] [Finite G] :
     IsFiniteEtaleTorsor G (ZMod 1) (G → ZMod 1) := inferInstance
 
-/-- *test_trivial_group*: right translation by the one-element group does not move functions. -/
+/-- _test_trivial_group_: right translation by the one-element group does not move functions. -/
 example (A : Type*) [CommRing A] (f : Unit → A) (g : Unit) : g • f = f := by
   ext x
   simp
@@ -47,7 +49,7 @@ example (G A : Type*) [Group G] [Finite G] [CommRing A] (p : PrimeSpectrum A) :
     Module.rankAtStalk (R := A) (G → A) p = Nat.card G :=
   IsFiniteEtaleTorsor.rankAtStalk_eq_card (G := G) p
 
-/-- *galois_convention_three*: at group coordinate one, `δ₀ ⊗ δ₁` gives `δ₀` on the
+/-- _galois_convention_three_: at group coordinate one, `δ₀ ⊗ δ₁` gives `δ₀` on the
 regular three-cycle torsor. -/
 example : MulSemiringAction.tensorToPi ℚ (Multiplicative (ZMod 3) → ℚ)
     (Multiplicative (ZMod 3))

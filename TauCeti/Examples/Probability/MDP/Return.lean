@@ -9,20 +9,25 @@ public import TauCeti.Probability.MDP.Bellman
 public import TauCeti.Probability.MDP.Return
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Order.SuccPred.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for discounted returns of a Markov decision process
 
-A constant reward `c` has expected discounted return `c / (1 - γ)` and `N`-step return
-`c * (1 - γ ^ N) / (1 - γ)` under every policy, the `0`-step return is the terminal value at the
-initial state, and at discount `0` the expected return is the mean first reward
-`∑ a, π.first s {a} * reward s a`.
+A constant reward $`c` has expected discounted return $`c / (1 - \gamma)` and $`N`-step return
+$`c \cdot (1 - \gamma^N) / (1 - \gamma)` under every policy, the $`0`-step return is the terminal
+value at the initial state, and at discount $`0` the expected return is the mean first reward
+$`\sum_{a} \pi.\operatorname{first}(s)(\{a\}) \cdot \operatorname{reward}(s, a)`.
 
-Along the shift `n ↦ n + 1` on `ℕ` with one action, the state at time `n` is `s + n` and the
-`N`-step return is `∑ n < N, γ ^ n * reward (s + n) + γ ^ N * g (s + N)`; two alternating states
-give the analogous sum along `not^[n] s`. With `S = A` and `trans s a = pure a`, under the
-deterministic Markov policy `d` the state at time `n + 1` is the action at time `n`, and the
-action at time `n + 1` is `d (n + 1)` of that state, not `d n`.
+Along the shift $`n \mapsto n + 1` on $`\mathbb{N}` with one action, the state at time $`n` is
+$`s + n` and the $`N`-step return is
+$`\sum_{n < N} \gamma^n \cdot \operatorname{reward}(s + n) + \gamma^N \cdot g(s + N)`; two
+alternating states give the analogous sum along {forward_lean}`not^[n] s`. With $`S = A` and
+{tactic}`trans s a = pure a`, under the deterministic Markov policy $`d` the state at time $`n + 1`
+is the action at time $`n`, and the action at time $`n + 1` is $`d(n + 1)` of that state, not
+$`d(n)`.
 -/
 
 public section
@@ -40,7 +45,7 @@ variable {S A : Type*} [MeasurableSpace S] [MeasurableSpace A] [Countable S]
   [MeasurableSingletonClass S] [Countable A] [MeasurableSingletonClass A]
   (M : MDP S A) (π : HistoryPolicy S A) (s : S)
 
-/-! ### Constant rewards, zero horizon and zero discount -/
+/-! ## Constant rewards, zero horizon and zero discount -/
 
 /-- A constant reward `c` has expected discounted return `c / (1 - γ)`. -/
 example {c : ℝ} (hc : ∀ s a, M.reward s a = c) {γ : ℝ≥0} (hγ : γ < 1) :

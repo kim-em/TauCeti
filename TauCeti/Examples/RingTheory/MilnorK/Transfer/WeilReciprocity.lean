@@ -9,28 +9,35 @@ public import TauCeti.RingTheory.MilnorK.Transfer.WeilReciprocity
 import TauCeti.FieldTheory.FunctionField.Divisor.Principal
 import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 
+set_option doc.verso true
+
 /-!
 # Checks for Weil reciprocity on the projective line
 
-Weil reciprocity on the projective line, `Σ_v N_v ∂_v(y) = 0` over the places `v` of `F(t) / F`
-(`TauCeti.MilnorK.finsum_ratFuncTransferResidue`), is checked here as follows.
+Weil reciprocity on the projective line, $`\Sigma_v N_v \partial_v(y) = 0` over the places $`v` of
+$`F(t) / F` ({name}`TauCeti.MilnorK.finsum_ratFuncTransferResidue`), is checked here as follows.
 
-* For `a ∈ Fˣ` and `b ∈ F`, the class `{a, t - b}` of `K_2ᴹ(F(t))` has term `{a}` at the place of
-  `t - b`, term `-{a} = {a⁻¹}` at infinity, and term zero at every other place: its term at `v` is
-  `ord_v(t - b) deg(v) {a}` (`TauCeti.MilnorK.ratFuncTransferResidue_map_C_mul_ofUnit`). The
-  residue `∂_v` used here sends `{u₁, …, uₙ, t}`, for units `uᵢ` of the valuation ring and a
-  uniformizer `t`, to the symbol `{ū₁, …, ūₙ}` of the reductions
-  (`Valuation.milnorResidue_symbol_append_singleton`), so `∂_{t-b}{a, t - b} = {a}`. With the
-  residue of Weibel's *K-book* (the computation proving Weil Reciprocity Formula III.6.5.3) both
-  terms are inverted: `{a⁻¹}` at `t - b` and `{a}` at infinity.
-* The place at infinity is needed: over `ℚ` the terms of `{2, t}` at the finite places add up to
-  `{2}`, which is not zero; the term `-{2}` at infinity cancels them.
-* For a class `{f}` of degree one the term at `v` is `ord_v(f) deg(v)` in `K_0ᴹ(F) = ℤ`
-  (`TauCeti.MilnorK.ratFuncTransferResidue_degreeOneEquiv`), so the formula says
-  `Σ_v ord_v(f) deg(v) = 0`. This sum is the degree of the principal divisor of `f`
-  (`TauCeti.Divisor.degree_principal_eq_finsum`), so this is the case `F(t)` of the product formula
-  for function fields, `TauCeti.Divisor.degree_principal`, which
-  `TauCeti.Divisor.finsum_ord_mul_degree` states as a sum over places.
+* For $`a \in F^x` and $`b \in F`, the class $`\{a, t - b\}` of $`K_2^M(F(t))` has term $`\{a\}` at
+  the place of $`t - b`, term $`-\{a\} = \{a^{-1}\}` at infinity, and term zero at every other
+  place: its term at $`v` is $`\operatorname{ord}_v(t - b) \deg(v) \{a\}`
+  ({name}`TauCeti.MilnorK.ratFuncTransferResidue_map_C_mul_ofUnit`). The residue $`\partial_v` used
+  here sends $`\{u_1, \ldots, u_n, t\}`, for units $`u_i` of the valuation ring and a uniformizer
+  $`t`, to the symbol $`\{\bar{u}_1, \ldots, \bar{u}_n\}` of the reductions
+  ({name}`Valuation.milnorResidue_symbol_append_singleton`), so
+  $`\partial_{t-b}\{a, t - b\} = \{a\}`. With the residue of Weibel's _K-book_ (the computation
+  proving Weil Reciprocity Formula III.6.5.3) both terms are inverted: $`\{a^{-1}\}` at $`t - b` and
+  $`\{a\}` at infinity.
+* The place at infinity is needed: over $`\mathbb{Q}` the terms of $`\{2, t\}` at the finite places
+  add up to $`\{2\}`, which is not zero; the term $`-\{2\}` at infinity cancels them.
+* For a class $`\{f\}` of degree one the term at $`v` is $`\operatorname{ord}_v(f) \deg(v)` in
+  $`K_0^M(F) = \mathbb{Z}` ({name}`TauCeti.MilnorK.ratFuncTransferResidue_degreeOneEquiv`), so the
+  formula says $`\Sigma_v \operatorname{ord}_v(f) \deg(v) = 0`. This sum is the degree of the
+  principal divisor of $`f` ({name}`TauCeti.Divisor.degree_principal_eq_finsum`), so this is the
+  case $`F(t)` of the product formula for function fields,
+  {name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula")}`TauCeti.Divisor.degree_principal`,
+  which
+  {name (scope := "TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula")}`TauCeti.Divisor.finsum_ord_mul_degree`
+  states as a sum over places.
 -/
 
 
@@ -40,14 +47,17 @@ namespace TauCeti.MilnorK.WeilReciprocityChecks
 
 variable {F : Type*} [Field F]
 
-/-! ### The class `{a, t - b}` -/
+/-! ## The class $`\{a, t - b\}` -/
 
-/-- The class `{a, t - b}` of `K_2ᴹ(F(t))`, for `a ∈ Fˣ` and `b ∈ F`, written `{a} {t - b}`. -/
+/-- The class $`\{a, t - b\}` of $`K_2^M(F(t))`, for $`a \in F^x` and $`b \in F`, written
+$`\{a\} \{t - b\}`.
+-/
 public noncomputable def symbolConstXSubC (a : Fˣ) (b : F) : degree (RatFunc F) (1 + 1) :=
   ⟨map RatFunc.C (ofUnit a) * ofUnit (RatFunc.polyUnit (X - C b) (X_sub_C_ne_zero b)),
     SetLike.mul_mem_graded (map_mem_degree _ (ofUnit_mem_degree_one a)) (ofUnit_mem_degree_one _)⟩
 
-/-- The term of `{a, t - b}` at a place `v` is `ord_v(t - b) deg(v) {a}`. -/
+/-- The term of $`\{a, t - b\}` at a place {lean}`v` is
+$`\operatorname{ord}_v(t - b) \deg(v) \{a\}`. -/
 private theorem ratFuncTransferResidue_symbolConstXSubC (a : Fˣ) (b : F)
     (v : Place F (RatFunc F)) :
     ratFuncTransferResidue F 1 v (symbolConstXSubC a b) =
@@ -56,27 +66,27 @@ private theorem ratFuncTransferResidue_symbolConstXSubC (a : Fˣ) (b : F)
     (RatFunc.polyUnit (X - C b) (X_sub_C_ne_zero b)) _ (by simp [symbolConstXSubC])]
   simp only [RatFunc.coe_polyUnit, map_sub, RatFunc.algebraMap_X, RatFunc.algebraMap_C]
 
-/-- The term of `{a, t - b}` at infinity is `-{a}`, since `t - b` has order `-1` there. -/
+/-- The term of $`\{a, t - b\}` at infinity is $`-\{a\}`, since $`t - b` has order $`-1` there. -/
 private theorem ratFuncTransferResidue_infty_symbolConstXSubC (a : Fˣ) (b : F) :
     ratFuncTransferResidue F 1 (infty F) (symbolConstXSubC a b) =
       -degreeOneEquiv (Additive.ofMul a) := by
   rw [ratFuncTransferResidue_symbolConstXSubC, ord_infty_X_sub_C, degree_infty]
   simp
 
-/-- **The term at `t - b`**: `N_{t-b} ∂_{t-b}{a, t - b} = {a}`. -/
+/-- *The term at `t - b`*: `N_{t-b} ∂_{t-b}{a, t - b} = {a}`. -/
 example (a : Fˣ) (b : F) :
     ratFuncTransferResidue F 1 (adicOfIrreducible (irreducible_X_sub_C b))
       (symbolConstXSubC a b) = degreeOneEquiv (Additive.ofMul a) := by
   rw [ratFuncTransferResidue_symbolConstXSubC]
   simp
 
-/-- **The term at infinity**: `∂_∞{a, t - b} = -{a}`, that is `{a⁻¹}`. -/
+/-- *The term at infinity*: `∂_∞{a, t - b} = -{a}`, that is `{a⁻¹}`. -/
 example (a : Fˣ) (b : F) :
     ratFuncTransferResidue F 1 (infty F) (symbolConstXSubC a b) =
       degreeOneEquiv (Additive.ofMul a⁻¹) := by
   rw [ratFuncTransferResidue_infty_symbolConstXSubC, ofMul_inv, map_neg]
 
-/-- **The other terms vanish**: at every place other than `t - b` and infinity, the term of
+/-- *The other terms vanish*: at every place other than `t - b` and infinity, the term of
 `{a, t - b}` is zero. -/
 example (a : Fˣ) (b : F) {v : Place F (RatFunc F)} (hv : v ≠ infty F)
     (hb : v ≠ adicOfIrreducible (irreducible_X_sub_C b)) :
@@ -85,7 +95,7 @@ example (a : Fˣ) (b : F) {v : Place F (RatFunc F)} (hv : v ≠ infty F)
 
 /-! ### The place at infinity is needed -/
 
-/-- **The place at infinity is needed**: over `ℚ` the terms of `{2, t}` at the finite places add
+/-- *The place at infinity is needed*: over `ℚ` the terms of `{2, t}` at the finite places add
 up to `{2}`; the term `-{2}` at infinity cancels them. -/
 example :
     ∑ᶠ π : {π : ℚ[X] // π.Monic ∧ Irreducible π}, (ratFuncPlaceTransfer ℚ 1 π
@@ -107,7 +117,7 @@ example : ofUnit (Units.mk0 (2 : ℚ) two_ne_zero) ≠ 0 := by
 
 /-! ### Degree one: principal divisors have degree zero -/
 
-/-- **Degree one**: Weil reciprocity for a class `{f}` says `Σ_v ord_v(f) deg(v) = 0`, the degree
+/-- *Degree one*: Weil reciprocity for a class `{f}` says `Σ_v ord_v(f) deg(v) = 0`, the degree
 of the principal divisor of `f`, which is therefore zero. -/
 example (f : (RatFunc F)ˣ) :
     Divisor.degree (Divisor.principal (IsFunctionField.ratFunc F) f) = 0 := by

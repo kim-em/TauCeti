@@ -9,20 +9,22 @@ import TauCeti.RingTheory.AlgebraicIndependent.Topological
 import Mathlib.NumberTheory.Padics.Complex
 import Mathlib.Topology.UniformSpace.CompleteSeparated
 
+set_option doc.verso true
+
 /-!
 # Checks for the topological transcendence degree and topological independence
 
-The invariant `TauCeti.topologicalTrdeg` sees the topology of the extension field. It vanishes
-for the trivial extension and for `ℂ_p` over `ℚ_p`, although `ℂ_p` has infinite transcendence
-degree over `ℚ_p`; it equals the transcendence degree for the discrete topology, including the
-infinite case; and over a complete algebraically closed field embedded isometrically it vanishes
-only for the trivial extension.
+The invariant {name}`TauCeti.topologicalTrdeg` sees the topology of the extension field. It vanishes
+for the trivial extension and for $`\mathbb{C}_p` over $`\mathbb{Q}_p`, although $`\mathbb{C}_p` has
+infinite transcendence degree over $`\mathbb{Q}_p`; it equals the transcendence degree for the
+discrete topology, including the infinite case; and over a complete algebraically closed field
+embedded isometrically it vanishes only for the trivial extension.
 
-Temkin's topological algebraic independence `TauCeti.IsTopAlgIndependent` is algebraic
-independence for the discrete topology, and a singleton is independent exactly when it avoids
-the closure of the algebraic elements. The topological independence degree vanishes for the
-trivial extension and for `ℂ_p` over `ℚ_p`, and for the discrete topology it is the transcendence
-degree, so it is one for transcendence degree one.
+Temkin's topological algebraic independence {name}`TauCeti.IsTopAlgIndependent` is algebraic
+independence for the discrete topology, and a singleton is independent exactly when it avoids the
+closure of the algebraic elements. The topological independence degree vanishes for the trivial
+extension and for $`\mathbb{C}_p` over $`\mathbb{Q}_p`, and for the discrete topology it is the
+transcendence degree, so it is one for transcendence degree one.
 -/
 
 open Cardinal

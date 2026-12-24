@@ -7,13 +7,15 @@ module
 
 import TauCeti.MeasureTheory.Integral.BrezisLieb
 
+set_option doc.verso true
+
 /-!
 # The bound in the Brezis–Lieb lemma is needed
 
-`TauCeti.tendsto_integral_abs_norm_rpow_sub_sub` assumes that the sequence is bounded in `Lᵖ`. On
-`(0, 1)` with `p = 2`, the functions `f n = 1 + n 1_{(0, 1/n)}` converge to `1` at every point, but
-`|f n| ^ 2 - |f n - 1| ^ 2 - 1 = 2 n 1_{(0, 1/n)}`, whose integral is `2` for every `n ≥ 1`. So the
-conclusion fails for this sequence, whose `L²` norms are unbounded.
+{name}`TauCeti.tendsto_integral_abs_norm_rpow_sub_sub` assumes that the sequence is bounded in
+$`L^p`. On $`(0, 1)` with $`p = 2`, the functions $`f n = 1 + n 1_{(0, 1/n)}` converge to $`1` at
+every point, but $`|f n|^2 - |f n - 1|^2 - 1 = 2 n 1_{(0, 1/n)}`, whose integral is $`2` for every
+$`n \ge 1`. So the conclusion fails for this sequence, whose $`L^2` norms are unbounded.
 -/
 
 open MeasureTheory Filter Topology Set

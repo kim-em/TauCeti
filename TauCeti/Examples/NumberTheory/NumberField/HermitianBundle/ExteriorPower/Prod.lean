@@ -7,11 +7,14 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.ExteriorPower.Prod
 
+set_option doc.verso true
+
 /-!
 # The determinant of an orthogonal sum: checks
 
-`det (Ō_K ⊕ Ō_K) ≅ Ō_K` isometrically, through `⋀¹ Ō_K ⊗ ⋀¹ Ō_K ≅ ⋀² (Ō_K ⊕ Ō_K)`, and this
-isometry sends `1` to `e₁ ∧ e₂`. The determinant of an orthogonal sum has rank one.
+$`\det(\overline{O}_K \oplus \overline{O}_K) \cong \overline{O}_K` isometrically, through
+$`\bigwedge^1 \overline{O}_K \otimes \bigwedge^1 \overline{O}_K \cong \bigwedge^2 (\overline{O}_K \oplus \overline{O}_K)`,
+and this isometry sends $`1` to $`e_1 \land e_2`. The determinant of an orthogonal sum has rank one.
 -/
 
 public section
@@ -24,7 +27,9 @@ namespace TauCeti.HermitianDetProdChecks
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- The isometry `Ō_K ≅ Ō_K ⊗ Ō_K ≅ ⋀¹ Ō_K ⊗ ⋀¹ Ō_K ≅ ⋀² (Ō_K ⊕ Ō_K)`. -/
+/-- The isometry
+$`\overline{O}_K \cong \overline{O}_K \otimes \overline{O}_K \cong \bigwedge^1 \overline{O}_K \otimes \bigwedge^1 \overline{O}_K \cong \bigwedge^2 (\overline{O}_K \oplus \overline{O}_K)`.
+-/
 noncomputable def trivialIsometryEquivDetProd :
     HermitianMetric.IsometryEquiv (HermitianMetric.trivial K)
       (((HermitianMetric.trivial K).prod (HermitianMetric.trivial K)).exteriorPower 2) :=

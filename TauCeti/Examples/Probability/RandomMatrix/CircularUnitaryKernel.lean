@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Probability.RandomMatrices.CircularUnitary.Kernel
 
+set_option doc.verso true
+
 /-!
 # Checks for the CUE kernel
 
 Sanity checks for the kernel of the circular unitary ensemble, relative to Lebesgue measure on
-`[0, 2π)`:
+$`[0, 2\pi)`:
 
-* `K(θ, θ) = n / (2π)` and `∫₀^{2π} K(θ, θ) dθ = n`; at `n = 2` these are `1 / π` and `2`;
-* at `n = 2`, `∫∫ |e^{iθ₁} - e^{iθ₂}|² dθ₁ dθ₂ = 2 (2π)²` over `[0, 2π)²`, so the eigenangle
-  density `((2π)² 2!)⁻¹ |e^{iθ₁} - e^{iθ₂}|²` has mass `1`.
+* $`K(\theta, \theta) = n / (2\pi)` and $`\int_0^{2\pi} K(\theta, \theta) \, d\theta = n`; at
+  $`n = 2` these are $`1 / \pi` and $`2`;
+* at $`n = 2`, $`\iint |e^{i\theta_1} - e^{i\theta_2}|^2 \, d\theta_1 \, d\theta_2 = 2 (2\pi)^2`
+  over $`[0, 2\pi)^2`, so the eigenangle density
+  $`((2\pi)^2 \, 2!)^{-1} |e^{i\theta_1} - e^{i\theta_2}|^2` has mass $`1`.
 -/
 
 public section

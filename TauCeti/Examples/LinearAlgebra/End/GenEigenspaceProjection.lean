@@ -7,19 +7,23 @@ module
 
 import TauCeti.LinearAlgebra.End.GenEigenspaceProjection
 
+set_option doc.verso true
+
 /-!
 # Examples of joint projections onto maximal generalized eigenspaces
 
-Let `K` be a finite field and `c d : K`. On `K × K`:
+Let $`K` be a finite field and $`c, d \in K`. On $`K \times K`:
 
-* for `T = diag(c, c + 1)` and `Q = diag(d + 1, d)` the joint `(c, d)` projection is `0`, so its
-  kernel is all of `K × K`, although neither `T - c` nor `Q - d` is invertible on `K × K`. The
-  single projection `1 - e_{(T - c)(Q - d)}` built from the product `(T - c)(Q - d) = 0` is the
-  identity instead, so it does not cut out the joint generalized eigenspace;
-* for `T = diag(c, c + 1)` and `Q = diag(d, d)` the joint projection is `diag(1, 0)`;
-* for `T = c + N` with `N` a nonzero nilpotent Jordan block, the projection onto the maximal
-  generalized `c`-eigenspace of `T` is the identity, although the `c`-eigenspace of `T` is only
-  the line `K × 0`.
+* for $`T = \operatorname{diag}(c, c + 1)` and $`Q = \operatorname{diag}(d + 1, d)` the joint
+  $`(c, d)` projection is $`0`, so its kernel is all of $`K \times K`, although neither $`T - c` nor
+  $`Q - d` is invertible on $`K \times K`. The single projection $`1 - e_{(T - c)(Q - d)}` built
+  from the product $`(T - c)(Q - d) = 0` is the identity instead, so it does not cut out the joint
+  generalized eigenspace;
+* for $`T = \operatorname{diag}(c, c + 1)` and $`Q = \operatorname{diag}(d, d)` the joint projection
+  is $`\operatorname{diag}(1, 0)`;
+* for $`T = c + N` with $`N` a nonzero nilpotent Jordan block, the projection onto the maximal
+  generalized $`c`-eigenspace of $`T` is the identity, although the $`c`-eigenspace of $`T` is only
+  the line $`K \times 0`.
 -/
 
 open Module.End

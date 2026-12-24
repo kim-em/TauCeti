@@ -9,13 +9,15 @@ public import TauCeti.ModelTheory.RelationalConfiguration.NotBorel
 public import TauCeti.ModelTheory.RelationalConfiguration.UnravelOrder
 public import TauCeti.ModelTheory.RelationalConfiguration.UnravelTree
 
+set_option doc.verso true
+
 /-!
 # Examples: non-Borel isomorphism relations
 
 The coded graphs, the coded linear orders and the coded trees are Borel complete, so their
 isomorphism relations are not Borel. The empty class has the empty, Borel, isomorphism relation,
-consistently with its not being Borel complete. At depth `0`, the codes of `ω` and of `ω · 2`
-witness the failure of uniform back-and-forth separation.
+consistently with its not being Borel complete. At depth $`0`, the codes of $`\omega` and of
+$`\omega \cdot 2` witness the failure of uniform back-and-forth separation.
 -/
 
 public section

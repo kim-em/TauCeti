@@ -10,12 +10,14 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.ModularForms.LFunction.OffAxis
 import TauCeti.NumberTheory.ModularForms.Newforms.Conjugate
 
+set_option doc.verso true
+
 /-!
 # Why conjugating a newform L-function reflects the argument
 
-At height `π / (2 log 2)` the two factors of the conjugate second coefficient are
-`-i / 2^x` and `i / 2^x`. If the second coefficient is nonzero, in particular if it is
-nonreal, the discrepancy persists in the full sums for all sufficiently large `x`.
+At height $`\pi / (2 \log 2)` the two factors of the conjugate second coefficient are
+$`-i / 2^x` and $`i / 2^x`. If the second coefficient is nonzero, in particular if it is
+nonreal, the discrepancy persists in the full sums for all sufficiently large $`x`.
 -/
 
 open Complex Filter HeckeRing.GL2 UpperHalfPlane

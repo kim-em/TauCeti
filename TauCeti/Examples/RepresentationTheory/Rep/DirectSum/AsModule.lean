@@ -9,17 +9,19 @@ public import TauCeti.RepresentationTheory.Rep.DirectSum.AsModule
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 public import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the group-algebra module of a direct sum
 
-These examples exercise `Representation.directSumAsModuleEquiv` on three small families.
+These examples exercise {name}`Representation.directSumAsModuleEquiv` on three small families.
 
-* The empty family: both sides are the zero module, of dimension `0`.
-* One trivial summand on `k²`: the vector `(1, 0)` corresponds to `(1, 0)` in both directions,
-  and is not sent to `0`.
-* The trivial and sign characters of `C₂ = ℤˣ` over `ℂ`: the vector `(2, 3)` corresponds to
-  `(2, 3)`, and the generator `-1` sends it to `(2, -3)` on both sides. Swapping the two summands
-  without reindexing the vector instead gives `(-2, 3)`.
+* The empty family: both sides are the zero module, of dimension $`0`.
+* One trivial summand on $`k^2`: the vector $`(1, 0)` corresponds to $`(1, 0)` in both directions,
+  and is not sent to $`0`.
+* The trivial and sign characters of $`C_2 = \mathbb{Z}^x` over $`\mathbb{C}`: the vector $`(2, 3)`
+  corresponds to $`(2, 3)`, and the generator $`-1` sends it to $`(2, -3)` on both sides. Swapping
+  the two summands without reindexing the vector instead gives $`(-2, 3)`.
 -/
 
 public section
@@ -29,7 +31,7 @@ open scoped MonoidAlgebra
 
 namespace TauCeti.Examples.RepresentationTheory.DirectSumAsModule
 
-/-! ### The empty family -/
+/-! ## The empty family -/
 
 /-- Both sides of the comparison for an empty family have dimension `0`. -/
 example {k G : Type*} [Field k] [Monoid G] (V : Empty → Type*) [∀ i, AddCommGroup (V i)]
@@ -39,7 +41,7 @@ example {k G : Type*} [Field k] [Monoid G] (V : Empty → Type*) [∀ i, AddComm
   ⟨(directSum ρ).asModuleEquiv.finrank_eq.trans Module.finrank_zero_of_subsingleton,
     Module.finrank_zero_of_subsingleton⟩
 
-/-! ### One trivial summand on `k²` -/
+/-! ### One trivial summand on $`k^2` -/
 
 section Trivial
 
@@ -72,15 +74,16 @@ example :
 
 end Trivial
 
-/-! ### The trivial and sign characters of `C₂` over `ℂ` -/
+/-! ### The trivial and sign characters of $`C_2` over $`\mathbb{C}` -/
 
 section SignCharacter
 
-/-- The sign character of `ℤˣ`, the cyclic group of order `2`, with values in `ℂˣ`. -/
+/-- The sign character of $`\mathbb{Z}^x`, the cyclic group of order $`2`, with values in
+$`\mathbb{C}^x`. -/
 noncomputable abbrev sign : ℤˣ →* ℂˣ :=
   Units.map (Int.castRingHom ℂ).toMonoidHom
 
-/-- The trivial and the sign representations of `ℤˣ` on `ℂ`, in this order. -/
+/-- The trivial and the sign representations of $`\mathbb{Z}^x` on $`\mathbb{C}`, in this order. -/
 noncomputable abbrev trivialSign : Fin 2 → Representation ℂ ℤˣ ℂ :=
   ![ofLinearCharacter 1, ofLinearCharacter sign]
 
@@ -88,7 +91,7 @@ noncomputable abbrev trivialSign : Fin 2 → Representation ℂ ℤˣ ℂ :=
 noncomputable abbrev signTrivial : Fin 2 → Representation ℂ ℤˣ ℂ :=
   fun i ↦ trivialSign (Equiv.swap 0 1 i)
 
-/-- The vector `(2, 3)` of `ℂ ⊕ ℂ`. -/
+/-- The vector $`(2, 3)` of $`\mathbb{C} \oplus \mathbb{C}`. -/
 noncomputable abbrev twoThree : ⨁ _ : Fin 2, ℂ :=
   lof ℂ (Fin 2) (fun _ ↦ ℂ) 0 2 + lof ℂ (Fin 2) (fun _ ↦ ℂ) 1 3
 

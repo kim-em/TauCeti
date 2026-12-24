@@ -9,18 +9,22 @@ public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 
+set_option doc.verso true
+
 /-!
-# Check: Hermite's finiteness needs `S` to be finite
+# Check: Hermite's finiteness needs $`S` to be finite
 
-Hermite's theorem `TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le` says
-that for a finite set `S` of finite places of a number field `K`, only finitely many subextensions
-of `Ω / K` of degree at most `n` are unramified outside `S`. Finiteness of `S` is needed: when `S`
-contains every finite place of `ℚ`, the condition is empty, and the quadratic fields `ℚ(√q)`, `q`
-prime, are pairwise distinct subfields of an algebraically closed `Ω`, all admitted for `n = 2`.
+Hermite's theorem {name}`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le` says
+that for a finite set $`S` of finite places of a number field $`K`, only finitely many subextensions
+of $`\Omega / K` of degree at most $`n` are unramified outside $`S`. Finiteness of $`S` is needed:
+when $`S` contains every finite place of $`\mathbb{Q}`, the condition is empty, and the quadratic
+fields $`\mathbb{Q}(\sqrt{q})`, $`q` prime, are pairwise distinct subfields of an algebraically
+closed $`\Omega`, all admitted for $`n = 2`.
 
-The fields `ℚ(√q)` are told apart by their radicands: equal fields `ℚ(√q) = ℚ(√r)` make `q * r`
-a square (`TauCeti.IntermediateField.isSquare_mul_of_adjoin_simple_eq`), and two squarefree
-integers with a square product are equal (`Int.eq_of_squarefree_of_isSquare_mul`).
+The fields $`\mathbb{Q}(\sqrt{q})` are told apart by their radicands: equal fields
+$`\mathbb{Q}(\sqrt{q}) = \mathbb{Q}(\sqrt{r})` make $`q \cdot r` a square
+({name}`TauCeti.IntermediateField.isSquare_mul_of_adjoin_simple_eq`), and two squarefree integers
+with a square product are equal ({name}`Int.eq_of_squarefree_of_isSquare_mul`).
 -/
 
 public section
@@ -33,10 +37,10 @@ namespace TauCeti.Examples.RestrictedRamification
 
 variable {Ω : Type*} [Field Ω] [Algebra ℚ Ω] [IsAlgClosed Ω]
 
-/-- **Hermite's finiteness needs a finite `S`.** When `S` is the set of all finite places of `ℚ`,
-infinitely many subextensions of `Ω / ℚ` of degree at most `2` are unramified outside `S`: the
-fields `ℚ(√q)`, `q` prime, are pairwise distinct. Compare
-`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le`. -/
+/-- *Hermite's finiteness needs a finite $`S`.* When $`S` is the set of all finite places of
+$`\mathbb{Q}`, infinitely many subextensions of $`\Omega / \mathbb{Q}` of degree at most $`2` are
+unramified outside $`S`: the fields $`\mathbb{Q}(\sqrt{q})`, $`q` prime, are pairwise distinct.
+Compare {name}`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le`. -/
 theorem infinite_unramifiedOutside_univ_finrank_le_two :
     {L : IntermediateField ℚ Ω | FiniteDimensional ℚ L ∧ finrank ℚ L ≤ 2 ∧
       ∀ v ∉ (Set.univ : Set (HeightOneSpectrum (𝓞 ℚ))),

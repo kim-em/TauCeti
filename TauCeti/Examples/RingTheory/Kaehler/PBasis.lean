@@ -14,30 +14,38 @@ import Mathlib.FieldTheory.IsPerfectClosure
 import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 import TauCeti.FieldTheory.Frobenius.Range
 import TauCeti.FieldTheory.RatFunc.Kaehler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples of `p`-bases and Kähler differentials in prime characteristic
+# Examples of $`p`-bases and Kähler differentials in prime characteristic
 
-* **Perfect fields:** for any perfect field `k` of prime characteristic `p`, the empty family is a
-  `p`-basis, `Ω[k⁄ZMod p]` vanishes, `[k : k ^ p] = 1`, and `dim_k Ω[k⁄ZMod p] = 0`.
-* **Rational function field `𝔽_p(t)`:** `RatFunc.X` is a singleton `p`-basis of `RatFunc (ZMod p)`,
-  `[𝔽_p(t) : 𝔽_p(t ^ p)] = p`, `D (ZMod p) _ RatFunc.X` spans `Ω[𝔽_p(t)⁄𝔽_p]`, and
-  `dim Ω[𝔽_p(t)⁄𝔽_p] = 1`, including the case `p = 2`.
-* **Transcendence basis failing to be a `p`-basis:** in `RatFunc (ZMod p)`, `{RatFunc.X ^ p}` is a
-  transcendence basis over `ZMod p`, yet it is not a `p`-basis (`RatFunc.X ^ p ∈ k ^ p`) and its
-  differential vanishes.
-* **Countably infinite pure transcendental extension:** for
-  `k = FractionRing (MvPolynomial ℕ (ZMod p))`, the indeterminates form an infinite `p`-basis,
-  their differentials form an infinite `k`-basis of `Ω[k⁄ZMod p]`, and both
-  `FiniteDimensional (frobenius k p).fieldRange k` and `FiniteDimensional k Ω[k⁄ZMod p]` fail.
-* **Perfect closure of an infinite transcendental extension:** the perfect closure of
-  `FractionRing (MvPolynomial ℕ (ZMod p))` has transcendence degree `ℵ₀` over `ZMod p`, yet it is
-  perfect with empty `p`-basis, `Ω¹ = 0`, `[L : L ^ p] = 1 = p ^ 0`, and `dim_L Ω¹ = 0`.
+* *Perfect fields:* for any perfect field $`k` of prime characteristic $`p`, the empty family is a
+  $`p`-basis, $`\Omega[k/\operatorname{ZMod}(p)]` vanishes, $`[k : k^p] = 1`, and
+  $`\dim_k \Omega[k/\operatorname{ZMod}(p)] = 0`.
+* *Rational function field $`\mathbb{F}_p(t)`:* {name}`RatFunc.X` is a singleton $`p`-basis of
+  {forward_lean}`RatFunc (ZMod p)`, $`[\mathbb{F}_p(t) : \mathbb{F}_p(t^p)] = p`,
+  {forward_lean}`KaehlerDifferential.D (ZMod p) (RatFunc (ZMod p)) RatFunc.X` spans
+  $`\Omega[\mathbb{F}_p(t)/\mathbb{F}_p]`, and $`\dim \Omega[\mathbb{F}_p(t)/\mathbb{F}_p] = 1`,
+  including the case $`p = 2`.
+* *Transcendence basis failing to be a $`p`-basis:* in {forward_lean}`RatFunc (ZMod p)`,
+  $`\{X^p\}` is a transcendence basis over {forward_lean}`ZMod p`, yet it is not a $`p`-basis
+  ($`X^p \in k^p`) and its differential vanishes.
+* *Countably infinite pure transcendental extension:* for
+  {forward_lean}`k = FractionRing (MvPolynomial ℕ (ZMod p))`, the indeterminates form an infinite
+  $`p`-basis, their differentials form an infinite $`k`-basis of
+  $`\Omega[k/\operatorname{ZMod}(p)]`, and both $`k` is finite-dimensional over the image $`k^p` of
+  {name}`frobenius` and $`\Omega[k/\operatorname{ZMod}(p)]` is finite-dimensional over $`k` fail.
+* *Perfect closure of an infinite transcendental extension:* the perfect closure of
+  {forward_lean}`FractionRing (MvPolynomial ℕ (ZMod p))` has transcendence degree {forward_lean}`ℵ₀`
+  over {forward_lean}`ZMod p`, yet it is perfect with empty $`p`-basis, $`\Omega^1 = 0`,
+  $`[L : L^p] = 1 = p^0`, and $`\dim_L \Omega^1 = 0`.
 
-The rational-function example specializes `TauCeti.kaehlerBasisRatFunc`, while the
-polynomial-fraction-field example identifies `Ω[K⁄ZMod p]` by transporting Mathlib's polynomial
-differential basis `KaehlerDifferential.mvPolynomialBasis` along
-`KaehlerDifferential.isBaseChange_of_formallyEtale` via `IsBaseChange.basis`.
+The rational-function example specializes {name}`TauCeti.kaehlerBasisRatFunc`, while the
+polynomial-fraction-field example identifies $`\Omega[K/\operatorname{ZMod}(p)]` by transporting
+Mathlib's polynomial differential basis {name}`KaehlerDifferential.mvPolynomialBasis` along
+{name}`KaehlerDifferential.isBaseChange_of_formallyEtale` via {name}`IsBaseChange.basis`.
 -/
 
 namespace TauCeti.Examples
@@ -178,9 +186,10 @@ example (p : ℕ) [Fact p.Prime] :
       (algebraMap_mem_fieldRange_frobenius_of_perfectRing p)).mp hfd)
   exact ⟨hb, hfun ▸ bK.linearIndependent, hfun ▸ bK.span_eq, hnot_frob, hnot_kaehler⟩
 
-/-- The perfect closure `L` of `FractionRing (MvPolynomial ℕ (ZMod p))` has transcendence degree
-`ℵ₀` over `ZMod p`, yet it is perfect with empty `p`-basis, `Ω[L⁄ZMod p] = 0`,
-`[L : L ^ p] = 1 = p ^ 0`, and `dim_L Ω[L⁄ZMod p] = 0`. -/
+/-- The perfect closure $`L` of {lean}`FractionRing (MvPolynomial ℕ (ZMod p))` has transcendence
+degree {forward_lean}`ℵ₀` over {lean}`ZMod p`, yet it is perfect with empty {lean}`p`-basis,
+$`\Omega[L/\operatorname{ZMod}(p)] = 0`, $`[L : L^p] = 1 = p^0`, and
+$`\dim_L \Omega[L/\operatorname{ZMod}(p)] = 0`. -/
 public theorem perfectClosure_mvPolynomial_pBasis (p : ℕ) [Fact p.Prime] :
     let K := FractionRing (MvPolynomial ℕ (ZMod p))
     have : CharP K p := charP_of_injective_algebraMap

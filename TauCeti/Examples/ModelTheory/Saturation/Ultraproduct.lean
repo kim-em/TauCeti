@@ -9,18 +9,22 @@ import Mathlib.ModelTheory.Order
 import TauCeti.ModelTheory.Order
 import TauCeti.ModelTheory.Saturation.Ultraproduct
 import TauCeti.ModelTheory.Ultrapower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: saturation of ultrapowers of orders
 
-Examples illustrating Keisler's theorem on ultrapowers. A principal ultrafilter on `ℕ` is
-countably complete, and the ultrapower of `(ℕ, ≤)` along it collapses: it is isomorphic to
-`(ℕ, ≤)` by the diagonal embedding. Along a nonprincipal ultrafilter on `ℕ`, the ultrapower of
-`(ℚ, ≤)` is `ℵ₁`-saturated, and the class of the sequence `(n)ₙ` realizes the type
-`{n < x : n ∈ ℕ}` over the diagonal copy of `ℕ`.
+Examples illustrating Keisler's theorem on ultrapowers. A principal ultrafilter on $`\mathbb{N}` is
+countably complete, and the ultrapower of $`(\mathbb{N}, \le)` along it collapses: it is isomorphic
+to $`(\mathbb{N}, \le)` by the diagonal embedding. Along a nonprincipal ultrafilter on
+$`\mathbb{N}`, the ultrapower of $`(\mathbb{Q}, \le)` is {forward_lean}`ℵ₁`-saturated, and the class
+of the sequence $`(n)_n` realizes the type $`\{n < x : n \in \mathbb{N}\}` over the diagonal copy of
+$`\mathbb{N}`.
 
-That `(ℕ, ≤)` itself is not `ℵ₀`-saturated, so that the collapsed ultrapower is not saturated
-either, is not stated here.
+That $`(\mathbb{N}, \le)` itself is not {forward_lean}`ℵ₀`-saturated, so that the collapsed
+ultrapower is not saturated either, is not stated here.
 -/
 
 open FirstOrder FirstOrder.Language Filter

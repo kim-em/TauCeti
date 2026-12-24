@@ -7,14 +7,16 @@ module
 
 public import TauCeti.NumberTheory.NumberField.ComplexConjugation.ConjugatePlace
 
+set_option doc.verso true
+
 /-!
 # Tests of conjugate and self-conjugate places
 
-* `ℚ`: every prime is self-conjugate.
-* `ℚ(i)`, here any `4`-th cyclotomic extension of `ℚ`: the place above `3` is self-conjugate, and
-  neither place above `5` is, so conjugacy of places is not reflexive; the two places above `5`
-  are conjugate to each other.
-* `ℚ(2^(1/3))`, here any cubic field: any two finite places are conjugate.
+* $`\mathbb{Q}`: every prime is self-conjugate.
+* $`\mathbb{Q}(i)`, here any $`4`-th cyclotomic extension of $`\mathbb{Q}`: the place above $`3` is
+  self-conjugate, and neither place above $`5` is, so conjugacy of places is not reflexive; the two
+  places above $`5` are conjugate to each other.
+* $`\mathbb{Q}(2^{1/3})`, here any cubic field: any two finite places are conjugate.
 -/
 
 public section
@@ -30,13 +32,13 @@ section GaussianRationals
 
 variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
-/-- `ℚ(i)`: the place above `3` is self-conjugate, since it is friendly. -/
+/-- $`\mathbb{Q}(i)`: the place above $`3` is self-conjugate, since it is friendly. -/
 theorem isSelfConjugate_of_liesOver_three (v : HeightOneSpectrum (𝓞 K))
     [v.asIdeal.LiesOver (Ideal.span {(3 : ℤ)})] : IsSelfConjugate v :=
   ((isFriendly_iff_mod_four_eq_three v 3).mpr rfl).isSelfConjugate
 
-/-- `ℚ(i)`: neither place above `5` is self-conjugate. It is unramified over `ℚ` and not
-friendly. -/
+/-- $`\mathbb{Q}(i)`: neither place above $`5` is self-conjugate. It is unramified over
+$`\mathbb{Q}` and not friendly. -/
 theorem not_isSelfConjugate_of_liesOver_five (v : HeightOneSpectrum (𝓞 K))
     [v.asIdeal.LiesOver (Ideal.span {(5 : ℤ)})] : ¬IsSelfConjugate v := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
@@ -46,8 +48,9 @@ theorem not_isSelfConjugate_of_liesOver_five (v : HeightOneSpectrum (𝓞 K))
   exact absurd ((isFriendly_iff_mod_four_eq_three v 5).mp
     ((isFriendly_iff_ramificationIdx_eq_one_and_isSelfConjugate v).mpr ⟨he, h⟩)) (by decide)
 
-/-- `ℚ(i)`: the two places above `5` are conjugate. The Galois group `Gal(ℚ(i)/ℚ)` has order `2`
-and acts transitively on the places above `5`, so complex conjugation exchanges them. -/
+/-- $`\mathbb{Q}(i)`: the two places above $`5` are conjugate. The Galois group
+$`\operatorname{Gal}(\mathbb{Q}(i)/\mathbb{Q})` has order $`2` and acts transitively on the places
+above $`5`, so complex conjugation exchanges them. -/
 theorem isConjugate_of_liesOver_five (v v' : HeightOneSpectrum (𝓞 K))
     [v.asIdeal.LiesOver (Ideal.span {(5 : ℤ)})] [v'.asIdeal.LiesOver (Ideal.span {(5 : ℤ)})]
     (h : v ≠ v') : IsConjugate v v' := by
@@ -70,7 +73,7 @@ theorem isConjugate_of_liesOver_five (v v' : HeightOneSpectrum (𝓞 K))
 
 end GaussianRationals
 
-/-- `ℚ(2^(1/3))`, here any cubic field: any two finite places are conjugate. -/
+/-- $`\mathbb{Q}(2^{1/3})`, here any cubic field: any two finite places are conjugate. -/
 theorem isConjugate_of_finrank_eq_three {K : Type*} [Field K] [NumberField K]
     (hK : Module.finrank ℚ K = 3) (v v' : HeightOneSpectrum (𝓞 K)) : IsConjugate v v' :=
   isConjugate_of_odd_finrank (hK ▸ by decide) v v'

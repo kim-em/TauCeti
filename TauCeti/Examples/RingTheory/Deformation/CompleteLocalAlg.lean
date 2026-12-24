@@ -8,14 +8,16 @@ module
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import TauCeti.RingTheory.Deformation.CompleteLocalAlg
 
+set_option doc.verso true
+
 /-!
 # Checks for the complete local coefficient category
 
-The `p`-adic integers `ℤ_[p]`, reduced modulo `p`, form an object of the complete local coefficient
-category over `ℤ` with residue field `𝔽_p`, but not of the Artinian coefficient category: the
-chain of ideals `p ^ n ℤ_[p]` does not stabilise, so a definition of `\hat{C}_Λ` that also imposed
-the Artinian condition would exclude it. Its truncations are the quotients `ℤ_[p] ⧸ 𝔪 ^ (n + 1)`,
-and level `0` reduces to the residue field.
+The $`p`-adic integers $`\mathbb{Z}_p`, reduced modulo $`p`, form an object of the complete local
+coefficient category over $`\mathbb{Z}` with residue field $`\mathbb{F}_p`, but not of the Artinian
+coefficient category: the chain of ideals $`p^n \mathbb{Z}_p` does not stabilise, so a definition of
+$`\hat{C}_\Lambda` that also imposed the Artinian condition would exclude it. Its truncations are
+the quotients $`\mathbb{Z}_p / \mathfrak{m}^{n + 1}`, and level $`0` reduces to the residue field.
 -/
 
 public section

@@ -10,23 +10,27 @@ public import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 
 import Mathlib.RingTheory.Polynomial.Quotient
 import TauCeti.RingTheory.Unramified.RootExtraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests for standard tamely ramified covers
 
-These tests exercise the properties of the standard tamely ramified cover `A[x]/(x^e − f)`
-(`TauCeti.standardTameCover`) asserted in Stacks, Example 58.31.4 (0EYF), on two covers of the
-affine line along `f = t`, with `e = 2`.
+These tests exercise the properties of the standard tamely ramified cover $`A[x]/(x^e - f)`
+({name}`TauCeti.standardTameCover`) asserted in Stacks, Example 58.31.4 (0EYF), on two covers of the
+affine line along $`f = t`, with $`e = 2`.
 
-* Over `A = ℤ_(3)[t]`, where `ℤ_(3)` is the localization of `ℤ` at a height-one prime `v`
-  containing `3`, the exponent `2` is invertible. The cover `A[x]/(x² − t)` is free of rank `2`,
-  its restriction `A_t[x]/(x² − t)` to `D(t)` is étale over `A_t`, and it is the integral closure
-  of `A` in its localization at `t`: here `t` is a nonzerodivisor and `A/(t) ≅ ℤ_(3)` is reduced.
-* Over `A = 𝔽₂[t]` the exponent `2` vanishes, so it is not invertible in `A`. The derivative `2x`
-  of `x² − t` is zero, and `A_t[x]/(x² − t)` is not étale over `A_t`: a root cover that is étale
-  over its base has invertible exponent
-  (`TauCeti.isUnit_natCast_of_formallyUnramified_adjoinRoot_X_pow_sub_C`). So the invertibility
-  of `e` in Stacks' definition cannot be dropped.
+* Over $`A = \mathbb{Z}_3[t]`, where $`\mathbb{Z}_3` is the localization of $`\mathbb{Z}` at a
+  height-one prime $`v` containing $`3`, the exponent $`2` is invertible. The cover
+  $`A[x]/(x^2 - t)` is free of rank $`2`, its restriction $`A_t[x]/(x^2 - t)` to $`D(t)` is étale
+  over $`A_t`, and it is the integral closure of $`A` in its localization at $`t`: here $`t` is a
+  nonzerodivisor and $`A/(t) \cong \mathbb{Z}_3` is reduced.
+* Over $`A = \mathbb{F}_2[t]` the exponent $`2` vanishes, so it is not invertible in $`A`. The
+  derivative $`2x` of $`x^2 - t` is zero, and $`A_t[x]/(x^2 - t)` is not étale over $`A_t`: a root
+  cover that is étale over its base has invertible exponent
+  ({name}`TauCeti.isUnit_natCast_of_formallyUnramified_adjoinRoot_X_pow_sub_C`). So the
+  invertibility of $`e` in Stacks' definition cannot be dropped.
 
 ## References
 
@@ -41,10 +45,11 @@ namespace TauCeti.Examples.StandardTameCover
 
 variable (v : HeightOneSpectrum ℤ)
 
-/-- *test_standard_cover_kummer*: for a height-one prime `v` of `ℤ` containing `3`, so that
-`ℤ_(v)` is `ℤ_(3)`, and `A = ℤ_(v)[t]`, the standard cover `A[x]/(x² − t)` is free of rank `2`
-over `A`, the cover `A_t[x]/(x² − t)` of `D(t)` is étale over `A_t`, and `A[x]/(x² − t)` is the
-integral closure of `A` in its localization at `t`. -/
+/-- {forward}`test_standard_cover_kummer`: for a height-one prime {lean}`v` of $`\mathbb{Z}`
+containing $`3`, so that $`\mathbb{Z}_{(v)}` is $`\mathbb{Z}_{(3)}`, and
+$`A = \mathbb{Z}_{(v)}[t]`, the standard cover $`A[x]/(x^2 - t)` is free of rank $`2` over $`A`,
+the cover $`A_t[x]/(x^2 - t)` of $`D(t)` is étale over $`A_t`, and $`A[x]/(x^2 - t)` is the
+integral closure of $`A` in its localization at $`t`. -/
 theorem test_standard_cover_kummer (hv : (3 : ℤ) ∈ v.asIdeal) :
     (Module.Free (Localization.AtPrime v.asIdeal)[X]
         (standardTameCover (Localization.AtPrime v.asIdeal)[X] X 2) ∧
@@ -76,9 +81,9 @@ theorem test_standard_cover_kummer (hv : (3 : ℤ) ∈ v.asIdeal) :
     (algebraMap _ (Localization.Away (X : (Localization.AtPrime v.asIdeal)[X])))
   rwa [map_ofNat, map_ofNat, ← Nat.cast_ofNat] at this
 
-/-- *test_standard_cover_inseparable*: for `A = 𝔽₂[t]` and `e = 2`, the exponent `2` is not
-invertible in `A`, the derivative `2x` of `x² − t` vanishes over `A_t`, and the cover
-`A_t[x]/(x² − t)` of `D(t)` is not étale over `A_t`. -/
+/-- {forward}`test_standard_cover_inseparable`: for $`A = \mathbb{F}_2[t]` and $`e = 2`, the
+exponent $`2` is not invertible in $`A`, the derivative $`2x` of $`x^2 - t` vanishes over $`A_t`,
+and the cover $`A_t[x]/(x^2 - t)` of $`D(t)` is not étale over $`A_t`. -/
 theorem test_standard_cover_inseparable :
     ¬ IsUnit ((2 : ℕ) : (ZMod 2)[X]) ∧
       derivative (X ^ 2 - C (algebraMap (ZMod 2)[X] (Localization.Away (X : (ZMod 2)[X])) X)) =

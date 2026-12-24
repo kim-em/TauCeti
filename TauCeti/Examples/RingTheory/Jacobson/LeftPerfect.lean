@@ -14,31 +14,34 @@ public import TauCeti.RingTheory.Jacobson.Commutative
 public import TauCeti.RingTheory.Jacobson.MulOpposite
 public import TauCeti.RingTheory.MvPolynomial.Quotient.Local
 
+set_option doc.verso true
+
 /-!
 # Tests: semiperfect, semiprimary and left perfect rings
 
-A ring is left perfect (`TauCeti.IsLeftPerfectRing`) when it is semilocal and its Jacobson radical
-is left T-nilpotent. Every semiprimary ring, in particular every Artinian ring, is left and right
-perfect, and every left perfect ring is semiperfect. This file tests these notions on the
-following rings over a field `k`.
+A ring is left perfect ({name}`TauCeti.IsLeftPerfectRing`) when it is semilocal and its Jacobson
+radical is left T-nilpotent. Every semiprimary ring, in particular every Artinian ring, is left and
+right perfect, and every left perfect ring is semiperfect. This file tests these notions on the
+following rings over a field $`k`.
 
-* The power series ring `k⟦X⟧` is local, hence semiperfect, but its maximal ideal `(X)` is not
-  left T-nilpotent, so it is not left perfect.
-* The ring `ℤ` is not semiperfect: its Jacobson radical is zero and `ℤ` is not semisimple.
-* The dual numbers `k[ε]`, a local ring with square zero maximal ideal, and the upper triangular
-  matrices `T₂(k)`, an Artinian ring, are left and right perfect.
-* The ring `k[x₀, x₁, …] ⧸ (xᵢxⱼ : i, j)` is semiprimary, as its maximal ideal has square zero,
-  but it is not Noetherian.
-* **Bass's ring** `k[x₀, x₁, …] ⧸ (xᵢ^{i+2}, xᵢxⱼ : i ≠ j)` is left and right perfect without
-  being semiprimary: its maximal ideal is the sum of the nilpotent ideals `(xᵢ)`, of unbounded
-  nilpotency indices. Being perfect, it satisfies the descending chain condition on principal
-  ideals (Bass's Theorem P), although it is not Noetherian.
+* The power series ring $`k[\![X]\!]` is local, hence semiperfect, but its maximal ideal $`(X)` is
+  not left T-nilpotent, so it is not left perfect.
+* The ring $`\mathbb{Z}` is not semiperfect: its Jacobson radical is zero and $`\mathbb{Z}` is not
+  semisimple.
+* The dual numbers $`k[\varepsilon]`, a local ring with square zero maximal ideal, and the upper
+  triangular matrices $`T_2(k)`, an Artinian ring, are left and right perfect.
+* The ring $`k[x_0, x_1, \ldots] / (x_ix_j : i, j)` is semiprimary, as its maximal ideal has square
+  zero, but it is not Noetherian.
+* *Bass's ring* $`k[x_0, x_1, \ldots] / (x_i^{i+2}, x_ix_j : i \ne j)` is left and right perfect
+  without being semiprimary: its maximal ideal is the sum of the nilpotent ideals $`(x_i)`, of
+  unbounded nilpotency indices. Being perfect, it satisfies the descending chain condition on
+  principal ideals (Bass's Theorem P), although it is not Noetherian.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488: Theorem P, and §3, Examples (1) and (2), p. 475.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Graduate Texts in Mathematics 131,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Graduate Texts in Mathematics 131,
   Springer, 2001, §23.
 -/
 
@@ -56,11 +59,12 @@ variable (k : Type u) [Field k]
 
 section PowerSeries
 
-/-- *isSemiperfectRing_powerSeries*: the local ring `k⟦X⟧` is semiperfect. -/
+/-- _isSemiperfectRing_powerSeries_: the local ring `k⟦X⟧` is semiperfect. -/
 example : IsSemiperfectRing (PowerSeries k) := inferInstance
 
-/-- *not_isLeftTNilpotent_span_X*: the ideal `(X)` of `k⟦X⟧` is not left T-nilpotent, since the
-constant sequence `X, X, …` has nonzero products `Xⁿ`. -/
+/-- {forward}`TauCeti.LeftPerfectChecks.not_isLeftTNilpotent_span_X`: the ideal
+{lean}`(Ideal.span {PowerSeries.X} : Ideal (PowerSeries k))` of {lean}`PowerSeries k` is not left
+T-nilpotent, since the constant sequence $`X, X, \ldots` has nonzero products $`X^n`. -/
 theorem not_isLeftTNilpotent_span_X :
     ¬ IsLeftTNilpotent
       ((Ideal.span {PowerSeries.X} : Ideal (PowerSeries k)) : Set (PowerSeries k)) := by
@@ -69,7 +73,7 @@ theorem not_isLeftTNilpotent_span_X :
     Ideal.mem_span_singleton_self _
   simp [List.map_const', List.prod_replicate, PowerSeries.X_ne_zero] at hn
 
-/-- *not_isLeftPerfectRing_powerSeries*: the local ring `k⟦X⟧` is not left perfect, since its
+/-- _not_isLeftPerfectRing_powerSeries_: the local ring `k⟦X⟧` is not left perfect, since its
 maximal ideal `(X)` is not left T-nilpotent. -/
 example : ¬ IsLeftPerfectRing (PowerSeries k) := by
   rw [isLeftPerfectRing_iff_isLeftTNilpotent_maximalIdeal, PowerSeries.maximalIdeal_eq_span_X]
@@ -79,7 +83,7 @@ end PowerSeries
 
 /-! ### The integers -/
 
-/-- *not_isSemiperfectRing_int*: `ℤ` is not semiperfect. Its Jacobson radical is zero, since
+/-- _not_isSemiperfectRing_int_: `ℤ` is not semiperfect. Its Jacobson radical is zero, since
 `1 + x` and `1 - x` are units only for `x = 0`, so semilocality would make `ℤ` semisimple, hence
 Artinian, and an Artinian domain is a field. -/
 example : ¬ IsSemiperfectRing ℤ := by
@@ -97,7 +101,7 @@ example : ¬ IsSemiperfectRing ℤ := by
 
 /-! ### Artinian rings -/
 
-/-- *isLeftPerfectRing_dualNumber*: the dual numbers `k[ε]` are left and right perfect: they form a
+/-- _isLeftPerfectRing_dualNumber_: the dual numbers `k[ε]` are left and right perfect: they form a
 local ring whose maximal ideal `(ε)` has square zero. -/
 example : IsLeftPerfectRing (DualNumber k) ∧ IsLeftPerfectRing (DualNumber k)ᵐᵒᵖ := by
   have : IsLeftPerfectRing (DualNumber k) := by
@@ -108,7 +112,7 @@ example : IsLeftPerfectRing (DualNumber k) ∧ IsLeftPerfectRing (DualNumber k)�
       Submodule.zero_eq_bot]
   exact ⟨this, (RingEquiv.toOpposite (DualNumber k)).isLeftPerfectRing⟩
 
-/-- *isLeftPerfectRing_upperTriangular*: the algebra `T₂(k)` of upper triangular `2 × 2` matrices,
+/-- _isLeftPerfectRing_upperTriangular_: the algebra `T₂(k)` of upper triangular `2 × 2` matrices,
 a finite-dimensional algebra, is left and right perfect. -/
 example :
     IsLeftPerfectRing (Matrix.blockTriangularSubalgebra k k (id : Fin 2 → Fin 2)) ∧
@@ -121,7 +125,7 @@ example :
 
 section SqZero
 
-/-- *isSemiprimaryRing_sqZero*: the ring `k[x₀, x₁, …] ⧸ (xᵢxⱼ : i, j)`, the quotient by the square
+/-- _isSemiprimaryRing_sqZero_: the ring `k[x₀, x₁, …] ⧸ (xᵢxⱼ : i, j)`, the quotient by the square
 of the ideal of the variables, is semiprimary but not Noetherian. Its maximal ideal, the image of
 the ideal of the variables, has square zero. -/
 example :
@@ -145,24 +149,24 @@ end SqZero
 
 section BassRing
 
-/-- The ideal `(xᵢ^{i+2}, xᵢxⱼ : i ≠ j)` of `k[x₀, x₁, …]` defining Bass's ring. -/
+/-- The ideal $`(x_i^{i+2}, x_ix_j : i \ne j)` of $`k[x_0, x_1, \ldots]` defining Bass's ring. -/
 noncomputable def bassIdeal : Ideal (MvPolynomial ℕ k) :=
   Ideal.span (Set.range (fun i ↦ X i ^ (i + 2)) ∪ {p | ∃ i j, i ≠ j ∧ p = X i * X j})
 
-/-- **Bass's ring** `k[x₀, x₁, …] ⧸ (xᵢ^{i+2}, xᵢxⱼ : i ≠ j)`. -/
+/-- *Bass's ring* $`k[x_0, x_1, \ldots] / (x_i^{i+2}, x_ix_j : i \ne j)`. -/
 abbrev BassRing : Type u :=
   MvPolynomial ℕ k ⧸ bassIdeal k
 
-/-- The class in Bass's ring of the variable `xᵢ`. -/
+/-- The class in Bass's ring of the variable $`x_i`. -/
 noncomputable abbrev bassVar (i : ℕ) : BassRing k :=
   Ideal.Quotient.mk (bassIdeal k) (X i)
 
-/-- The relation `xᵢ^{i+2} = 0` of Bass's ring. -/
+/-- The relation $`x_i^{i+2} = 0` of Bass's ring. -/
 theorem bassVar_pow (i : ℕ) : bassVar k i ^ (i + 2) = 0 := by
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span (Or.inl ⟨i, rfl⟩)
 
-/-- The relation `xᵢxⱼ = 0` of Bass's ring, for `i ≠ j`. -/
+/-- The relation $`x_ix_j = 0` of Bass's ring, for $`i \ne j`. -/
 theorem bassVar_mul_bassVar {i j : ℕ} (hij : i ≠ j) : bassVar k i * bassVar k j = 0 := by
   rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span (Or.inr ⟨i, j, hij, rfl⟩)
@@ -192,7 +196,7 @@ private theorem bassIdeal_eq_span_monomial :
     · rintro ⟨_, ⟨i, j, hij, rfl⟩, rfl⟩
       exact ⟨i, j, hij, by simp [X, monomial_mul_monomial]⟩
 
-/-- The monomial `xᵢⁱ` does not vanish in Bass's ring. -/
+/-- The monomial $`x_i^i` does not vanish in Bass's ring. -/
 private theorem X_pow_self_notMem_bassIdeal (i : ℕ) : X i ^ i ∉ bassIdeal k := by
   rw [bassIdeal_eq_span_monomial, X_pow_eq_monomial, mem_ideal_span_monomial_image]
   intro h
@@ -220,8 +224,8 @@ theorem maximalIdeal_bassRing :
     Ideal.map_span, ← Set.range_comp]
   rfl
 
-/-- Multiplying `xᵢ` by an element of the maximal ideal of Bass's ring gives a multiple of `xᵢ²`,
-since `xᵢxⱼ = 0` for `j ≠ i`. -/
+/-- Multiplying $`x_i` by an element of the maximal ideal of Bass's ring gives a multiple of
+$`x_i^2`, since $`x_ix_j = 0` for $`j \ne i`. -/
 private theorem mul_bassVar_mem_span_sq {b : BassRing k} (hb : b ∈ maximalIdeal (BassRing k))
     (i : ℕ) : b * bassVar k i ∈ Ideal.span {bassVar k i ^ 2} := by
   have : maximalIdeal (BassRing k) ≤ (Ideal.span {bassVar k i ^ 2}).colon {bassVar k i} := by
@@ -234,8 +238,8 @@ private theorem mul_bassVar_mem_span_sq {b : BassRing k} (hb : b ∈ maximalIdea
       exact Ideal.zero_mem _
   simpa [Submodule.mem_colon_singleton] using this hb
 
-/-- A product of `xᵢ` with `n` elements of the maximal ideal of Bass's ring is a multiple of
-`xᵢ^{n+1}`. -/
+/-- A product of $`x_i` with {lean}`n` elements of the maximal ideal of Bass's ring is a multiple of
+$`x_i^{n+1}`. -/
 private theorem bassVar_mul_prod_mem_span_pow (i : ℕ) {b : ℕ → BassRing k}
     (hb : ∀ l, b l ∈ maximalIdeal (BassRing k)) (n : ℕ) :
     bassVar k i * ((List.range n).map b).prod ∈ Ideal.span {bassVar k i ^ (n + 1)} := by
@@ -248,7 +252,7 @@ private theorem bassVar_mul_prod_mem_span_pow (i : ℕ) {b : ℕ → BassRing k}
     rw [List.prod_range_succ, ← mul_assoc, ← hc]
     linear_combination (c * bassVar k i ^ n) * hd
 
-/-- *isLeftTNilpotent_maximalIdeal_bassRing*: the maximal ideal of Bass's ring is T-nilpotent,
+/-- _isLeftTNilpotent_maximalIdeal_bassRing_: the maximal ideal of Bass's ring is T-nilpotent,
 although it is not nilpotent. -/
 theorem isLeftTNilpotent_maximalIdeal_bassRing :
     IsLeftTNilpotent (maximalIdeal (BassRing k) : Set (BassRing k)) := by
@@ -288,11 +292,11 @@ instance isLeftPerfectRing_bassRing : IsLeftPerfectRing (BassRing k) :=
   isLeftPerfectRing_iff_isLeftTNilpotent_maximalIdeal.mpr
     (isLeftTNilpotent_maximalIdeal_bassRing k)
 
-/-- *isLeftPerfectRing_bassRing*: Bass's ring is left and right perfect. -/
+/-- _isLeftPerfectRing_bassRing_: Bass's ring is left and right perfect. -/
 example : IsLeftPerfectRing (BassRing k) ∧ IsLeftPerfectRing (BassRing k)ᵐᵒᵖ :=
   ⟨inferInstance, (RingEquiv.toOpposite (BassRing k)).isLeftPerfectRing⟩
 
-/-- *not_isSemiprimaryRing_bassRing*: Bass's ring is not semiprimary, since its maximal ideal is
+/-- _not_isSemiprimaryRing_bassRing_: Bass's ring is not semiprimary, since its maximal ideal is
 not nilpotent: for every `n`, the element `xₙⁿ` of its `n`-th power is nonzero. -/
 example : ¬ IsSemiprimaryRing (BassRing k) := by
   rintro ⟨-, n, hn⟩
@@ -301,11 +305,11 @@ example : ¬ IsSemiprimaryRing (BassRing k) := by
   rw [hn, Submodule.zero_eq_bot, Ideal.mem_bot, ← map_pow, Ideal.Quotient.eq_zero_iff_mem] at h
   exact X_pow_self_notMem_bassIdeal k n h
 
-/-- *not_isNoetherianRing_bassRing*: Bass's ring is not Noetherian. -/
+/-- _not_isNoetherianRing_bassRing_: Bass's ring is not Noetherian. -/
 example : ¬ IsNoetherianRing (BassRing k) :=
   not_isNoetherianRing_quotient_of_le_sq_idealOfVars (bassIdeal_le_sq_idealOfVars k)
 
-/-- *wellFoundedLT_principal_bassRing*: Bass's ring satisfies the descending chain condition on
+/-- _wellFoundedLT_principal_bassRing_: Bass's ring satisfies the descending chain condition on
 principal right ideals, which are its principal ideals as it is commutative, by Bass's Theorem P. -/
 example : WellFoundedLT {I : Submodule (BassRing k)ᵐᵒᵖ (BassRing k) // I.IsPrincipal} :=
   ((isLeftPerfectRing_tfae (BassRing k)).out 1 7).mp (isLeftPerfectRing_bassRing k)

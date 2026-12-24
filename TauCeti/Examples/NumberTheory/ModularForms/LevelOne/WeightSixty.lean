@@ -12,33 +12,37 @@ import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.Tactic.ReduceModChar
 import TauCeti.Algebra.Polynomial.SpecificDegree
 import TauCeti.FieldTheory.GaloisGroups.Quintic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois group of the weight-sixty Hecke polynomial
 
-The integral characteristic polynomial of `T₂` on the five-dimensional space of level-one
-cusp forms of weight 60 is `heckeCharpolySixtyTwo` by
-`TauCeti.charpoly_heckeTCuspLevelOne_sixty_two`. Its Galois group over `ℚ` is the full symmetric
-group on its five roots and hence is not solvable.
+The integral characteristic polynomial of $`T_2` on the five-dimensional space of level-one cusp
+forms of weight 60 is {forward_lean (ns := TauCeti)}`heckeCharpolySixtyTwo` by
+{name}`TauCeti.charpoly_heckeTCuspLevelOne_sixty_two`. Its Galois group over $`\mathbb{Q}` is the
+full symmetric group on its five roots and hence is not solvable.
 
 * Modulo 83 there is no linear or quadratic factor. To exclude the latter, dividing by
-  `X² + aX + b` and eliminating `b` between the two remainder coefficients gives a polynomial
-  in `a` with no zero in `𝔽₈₃`. This proves irreducibility, so the Galois action is transitive.
+  $`X^2 + aX + b` and eliminating $`b` between the two remainder coefficients gives a polynomial in
+  $`a` with no zero in $`\mathbb{F}_{83}`. This proves irreducibility, so the Galois action is
+  transitive.
 * Modulo 37 the polynomial is separable with three linear factors and one irreducible
   quadratic. The Galois group therefore contains a transposition. The degree is prime,
-  so `TauCeti.surjective_galActionHom_of_prime_natDegree` gives the full symmetric group.
-* Modulo 17 there are two repeated factors. The gcd with the derivative is `X² + X + 9`,
+  so {name}`TauCeti.surjective_galActionHom_of_prime_natDegree` gives the full symmetric group.
+* Modulo 17 there are two repeated factors. The gcd with the derivative is $`X^2 + X + 9`,
   so 17 divides the discriminant and the same factorization criterion does not apply.
 
 ## Main results
 
-* `TauCeti.irreducible_heckeCharpolySixtyTwo` proves irreducibility over `ℚ`.
-* `TauCeti.surjective_galActionHom_heckeCharpolySixtyTwo` gives the full symmetric group.
-* `TauCeti.not_isSolvable_gal_heckeCharpolySixtyTwo` rules out solvability.
+* {forward}`TauCeti.irreducible_heckeCharpolySixtyTwo` proves irreducibility over $`\mathbb{Q}`.
+* {forward}`TauCeti.surjective_galActionHom_heckeCharpolySixtyTwo` gives the full symmetric group.
+* {forward}`TauCeti.not_isSolvable_gal_heckeCharpolySixtyTwo` rules out solvability.
 
 ## References
 
-* B. L. van der Waerden, *Algebra* I, Springer, §61.
+* B. L. van der Waerden, _Algebra_ I, Springer, §61.
 -/
 
 public section
@@ -114,7 +118,7 @@ private theorem noQuadraticFactor_mod_eightyThree (a b : ZMod 83) :
   dsimp only [r] at hr
   linear_combination l ^ 2 * hr
 
-/-- Reduction of the level-one weight-60 characteristic polynomial of `T₂` modulo 83
+/-- Reduction of the level-one weight-60 characteristic polynomial of $`T_2` modulo 83
 gives an irreducible quintic. -/
 theorem irreducible_heckeCharpolySixtyTwo_mod_eightyThree :
     Irreducible (heckeCharpolySixtyTwo.map (Int.castRingHom (ZMod 83))) := by
@@ -129,8 +133,8 @@ theorem irreducible_heckeCharpolySixtyTwo_mod_eightyThree :
 
 local instance instFactPrimeThirtySevenWeightSixty : Fact (Nat.Prime 37) := ⟨by decide⟩
 
-/-- Modulo 37 the polynomial factors into three linear factors and a quadratic.
-See `factorDegrees_heckeCharpolySixtyTwo_thirtySeven` for the irreducible factor degrees. -/
+/-- Modulo 37 the polynomial factors into three linear factors and a quadratic. See
+{forward}`factorDegrees_heckeCharpolySixtyTwo_thirtySeven` for the irreducible factor degrees. -/
 theorem map_heckeCharpolySixtyTwo_thirtySeven :
     heckeCharpolySixtyTwo.map (Int.castRingHom (ZMod 37)) =
       (X - C 16) * (X - C 22) * (X - C 23) * (X ^ 2 + C 30 * X + C 34) := by
@@ -140,7 +144,7 @@ theorem map_heckeCharpolySixtyTwo_thirtySeven :
   ring_nf
   reduce_mod_char
 
-/-- The three linear factors and one irreducible quadratic at 37 give type `(1,1,1,2)`. -/
+/-- The three linear factors and one irreducible quadratic at 37 give type $`(1,1,1,2)`. -/
 @[simp]
 theorem factorDegrees_heckeCharpolySixtyTwo_thirtySeven :
     heckeCharpolySixtyTwo.factorDegrees 37 = {1, 1, 1, 2} := by

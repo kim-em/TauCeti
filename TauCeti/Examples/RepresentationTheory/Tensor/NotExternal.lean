@@ -11,21 +11,26 @@ public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 public import TauCeti.RepresentationTheory.Tensor.External
 import TauCeti.RingTheory.TensorProduct.Finite
 
+set_option doc.verso true
+
 /-!
-# A representation of `C₂ × C₂` that is not an external tensor product
+# A representation of $`C_2 \times C_2` that is not an external tensor product
 
 Irreducibility cannot be dropped from
-`Representation.exists_isIrreducible_nonempty_equiv_externalTensor` (and simplicity cannot be
-dropped from `FDRep.externalTensor_classification`), which write every finite-dimensional
-irreducible representation of a product `G × H` over an algebraically closed field as an external
-tensor product.
+{name (scope := "TauCeti.RepresentationTheory.Irreducible.ExternalTensor")}`Representation.exists_isIrreducible_nonempty_equiv_externalTensor`
+(and simplicity cannot be dropped from
+{name (scope := "TauCeti.RepresentationTheory.Irreducible.ExternalTensor")}`FDRep.externalTensor_classification`),
+which write every finite-dimensional irreducible representation of a product $`G \times H` over an
+algebraically closed field as an external tensor product.
 
-Write `C₂ = ℤˣ`, with trivial representation `1` and sign representation `sgn` on `ℂ`. The
-representation `τ = 1 ⊠ 1 ⊕ sgn ⊠ sgn` of `C₂ × C₂` on `ℂ²`, a sum of two lines, is not
-equivalent to an external tensor product `ρ ⊠ σ` of representations of the two factors, of any
-dimensions. Its character matrix `(χ_τ(g, h))_{g, h ∈ C₂}` is `2` times the identity, of rank two,
-whereas the character `χ_ρ(g) χ_σ(h)` of an external tensor product has rank at most one:
-`χ(1, 1) χ(-1, -1) = 4` but `χ(-1, 1) χ(1, -1) = 0`.
+Write $`C_2 = \mathbb{Z}^x`, with trivial representation $`1` and sign representation
+$`\operatorname{sgn}` on $`\mathbb{C}`. The representation
+$`\tau = 1 \boxtimes 1 \oplus \operatorname{sgn} \boxtimes \operatorname{sgn}` of $`C_2 \times C_2`
+on $`\mathbb{C}^2`, a sum of two lines, is not equivalent to an external tensor product
+$`\rho \boxtimes \sigma` of representations of the two factors, of any dimensions. Its character
+matrix $`(\chi_{\tau}(g, h))_{g, h \in C_2}` is $`2` times the identity, of rank two, whereas the
+character $`\chi_{\rho}(g) \chi_{\sigma}(h)` of an external tensor product has rank at most one:
+$`\chi(1, 1) \chi(-1, -1) = 4` but $`\chi(-1, 1) \chi(1, -1) = 0`.
 -/
 
 public section
@@ -34,33 +39,34 @@ open Representation TensorProduct
 
 namespace TauCeti.Examples.NotExternalTensor
 
-/-- The sign character `ℤˣ →* ℂˣ` of `C₂ = ℤˣ`. -/
+/-- The sign character {lean}`ℤˣ →* ℂˣ` of $`C_2 = \mathbb{Z}^x`. -/
 noncomputable def signChar : ℤˣ →* ℂˣ := Units.map (Int.castRingHom ℂ).toMonoidHom
 
-/-- The trivial representation of `C₂`, as the linear character `1`. -/
+/-- The trivial representation of $`C_2`, as the linear character $`1`. -/
 noncomputable abbrev trivialRep : Representation ℂ ℤˣ ℂ := ofLinearCharacter 1
 
-/-- The sign representation of `C₂` on `ℂ`. -/
+/-- The sign representation of $`C_2` on $`\mathbb{C}`. -/
 noncomputable abbrev signRep : Representation ℂ ℤˣ ℂ := ofLinearCharacter signChar
 
-/-- The representation `1 ⊠ 1 ⊕ sgn ⊠ sgn` of `C₂ × C₂`. -/
+/-- The representation $`1 \boxtimes 1 \oplus \operatorname{sgn} \boxtimes \operatorname{sgn}` of
+$`C_2 \times C_2`. -/
 noncomputable abbrev τ : Representation ℂ (ℤˣ × ℤˣ) ((ℂ ⊗[ℂ] ℂ) × (ℂ ⊗[ℂ] ℂ)) :=
   (trivialRep.externalTensor trivialRep).prod (signRep.externalTensor signRep)
 
-/-- The character of `τ` is `χ_τ(g, h) = 1 + g h`. -/
+/-- The character of {name}`τ` is $`\chi_{\tau}(g, h) = 1 + g h`. -/
 theorem char_τ (p : ℤˣ × ℤˣ) : τ.character p = 1 + ((p.1 : ℤ) : ℂ) * ((p.2 : ℤ) : ℂ) := by
   simp [signChar]
 
-/-- **The character matrix of `τ` has rank two**: `χ(1, 1) χ(-1, -1) = 4` but
-`χ(-1, 1) χ(1, -1) = 0`. -/
+/-- *The character matrix of {name}`τ` has rank two*: $`\chi(1, 1) \chi(-1, -1) = 4` but
+$`\chi(-1, 1) \chi(1, -1) = 0`. -/
 theorem char_τ_mul_ne :
     τ.character (1, 1) * τ.character (-1, -1) ≠ τ.character (-1, 1) * τ.character (1, -1) := by
   simp only [char_τ, Units.val_one, Units.val_neg, Int.cast_one, Int.cast_neg]
   norm_num
 
-/-- **`τ` is not an external tensor product**: for no representations `ρ` and `σ` of `C₂` is
-`τ ≃ ρ ⊠ σ`, because the character of `ρ ⊠ σ` is `χ_ρ(g) χ_σ(h)`, whose matrix has rank at most
-one. -/
+/-- *{name}`τ` is not an external tensor product*: for no representations {lean}`ρ` and {lean}`σ` of
+$`C_2` is $`\tau \simeq \rho \boxtimes \sigma`, because the character of $`\rho \boxtimes \sigma` is
+$`\chi_{\rho}(g) \chi_{\sigma}(h)`, whose matrix has rank at most one. -/
 theorem not_nonempty_equiv_externalTensor {V W : Type*} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup W] [Module ℂ W] (ρ : Representation ℂ ℤˣ V) (σ : Representation ℂ ℤˣ W) :
     ¬ Nonempty (Representation.Equiv τ (ρ.externalTensor σ)) := by

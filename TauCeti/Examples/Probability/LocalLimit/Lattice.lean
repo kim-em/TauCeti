@@ -8,13 +8,16 @@ module
 public import TauCeti.Probability.LocalLimit.Lattice
 public import TauCeti.Probability.Distributions.Bernoulli.Basic
 
+set_option doc.verso true
+
 /-!
 # The span hypothesis of the lattice local limit theorem is needed
 
-For Rademacher summands, with law `Ber(1, -1, p)` on `{-1, 1}`, the conclusion of
-`TauCeti.Probability.localLimit_lattice` fails: their law is carried by `1 + 2ℤ`, so it does not
-have maximal span one, and `TauCeti.Probability.hasMaximalSpanOne_of_localLimit_lattice` applies
-because the summands are bounded, hence square integrable.
+For Rademacher summands, with law $`\operatorname{Ber}(1, -1, p)` on $`\{-1, 1\}`, the conclusion of
+{name}`TauCeti.Probability.localLimit_lattice` fails: their law is carried by $`1 + 2\mathbb{Z}`, so
+it does not have maximal span one, and
+{name}`TauCeti.Probability.hasMaximalSpanOne_of_localLimit_lattice` applies because the summands are
+bounded, hence square integrable.
 -/
 
 open MeasureTheory ProbabilityTheory TauCeti.Probability unitInterval Filter

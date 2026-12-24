@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.Numerical
 public import TauCeti.RepresentationTheory.Quiver.Kronecker.A2.Basic
 
-/-!
-# The numerical Grothendieck groups of `1 ⟶ 2`
+set_option doc.verso true
 
-For the quiver `1 ⟶ 2`, the Kronecker quiver with a single arrow, the left and right numerical
-quotients of `G₀(mod kQ)` by the radicals of the Ext-Euler pairing are `G₀(mod kQ)` itself. This
-specializes `TauCeti.extEulerLeftNumericalQuotientMk_bijective_pathAlgebra` and
-`TauCeti.extEulerRightNumericalQuotientMk_bijective_pathAlgebra`, which hold for every finite
-acyclic quiver, to `1 ⟶ 2`. Its Ringel Euler matrix `[1, -1; 0, 1]` is
-`TauCeti.Quiver.Kronecker.eulerMatrixA2`, with determinant `1`
-(`TauCeti.Quiver.Kronecker.det_eulerMatrixA2`).
+/-!
+# The numerical Grothendieck groups of $`1 \longrightarrow 2`
+
+For the quiver $`1 \longrightarrow 2`, the Kronecker quiver with a single arrow, the left and right
+numerical quotients of $`G_0(\operatorname{mod} kQ)` by the radicals of the Ext-Euler pairing are
+$`G_0(\operatorname{mod} kQ)` itself. This specializes
+{name}`TauCeti.extEulerLeftNumericalQuotientMk_bijective_pathAlgebra` and
+{name}`TauCeti.extEulerRightNumericalQuotientMk_bijective_pathAlgebra`, which hold for every finite
+acyclic quiver, to $`1 \longrightarrow 2`. Its Ringel Euler matrix
+$`\begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}` is {name}`TauCeti.Quiver.Kronecker.eulerMatrixA2`,
+with determinant $`1` ({name}`TauCeti.Quiver.Kronecker.det_eulerMatrixA2`).
 -/
 
 public section

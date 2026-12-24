@@ -7,21 +7,26 @@ module
 
 import TauCeti.ModelTheory.Infinitary.QuantifierClass
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the universal and existential classes of infinitary formulas
 
-These examples compute the signed quantifier class `BoundedFormulaInf.universalSigned` on the basic
-formulas that separate it from the prenex `Π₁`/`Σ₁` count, through public statements only:
+These examples compute the signed quantifier class
+{name (full := FirstOrder.Language.BoundedFormulaInf.universalSigned)}`BoundedFormulaInf.universalSigned`
+on the basic formulas that separate it from the prenex $`\Pi_1`/$`\Sigma_1` count, through public
+statements only:
 
-* `∀ x, R(x)` is universal and not existential.
-* `∃ x, R(x)`, which is `¬∀ x, ¬R(x)` by definition, is existential and not universal.
-* The countable conjunction `⋀ₖ ∃ x, Rₖ(x)` is existential and not universal: infinitary
-  conjunctions and disjunctions do not count as quantifiers, so no prenex form is needed.
-* Atomic formulas, `⊥` and `⊤` are both universal and existential.
+* $`\forall x, R(x)` is universal and not existential.
+* $`\exists x, R(x)`, which is $`\neg\forall x, \neg R(x)` by definition, is existential and not
+  universal.
+* The countable conjunction $`\bigwedge_k \exists x, R_k(x)` is existential and not universal:
+  infinitary conjunctions and disjunctions do not count as quantifiers, so no prenex form is needed.
+* Atomic formulas, $`\bot` and $`\top` are both universal and existential.
 
-The last two examples are semantic: the existential sentence `⋀ₖ ∃ x, Rₖ(x)` passes from a
-structure to every structure it embeds into, and the universal sentence `∀ x, R(x)` passes from a
-structure to every structure embedding into it.
+The last two examples are semantic: the existential sentence $`\bigwedge_k \exists x, R_k(x)` passes
+from a structure to every structure it embeds into, and the universal sentence $`\forall x, R(x)`
+passes from a structure to every structure embedding into it.
 -/
 
 universe u v w w'

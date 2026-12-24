@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.Matrix.MaxPlus.KleenePlus
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Two Kleene-plus examples
 
 The two-vertex swap has nonpositive closed walks and an everywhere-finite Kleene plus,
-although each individual power has an entry `⊥`. A single positive loop shows why the
+although each individual power has an entry $`\bot`. A single positive loop shows why the
 closed-walk sign hypothesis is necessary: the second power already exceeds the Kleene plus.
 -/
 
@@ -58,7 +60,7 @@ theorem kleenePlus_swap (i j : Fin 2) : kleenePlus swap i j = 0 := by
   fin_cases i <;> fin_cases j <;>
     norm_num [mpPow_swap, mpOne_apply, swap_apply]
 
-/-- Every individual swap power has an entry `⊥`, despite its everywhere-finite Kleene plus. -/
+/-- Every individual swap power has an entry $`\bot`, despite its everywhere-finite Kleene plus. -/
 theorem exists_mpPow_swap_eq_bot (k : ℕ) : ∃ i j, mpPow swap k i j = ⊥ := by
   rw [mpPow_swap]
   split_ifs

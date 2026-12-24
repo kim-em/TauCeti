@@ -11,29 +11,37 @@ public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.CompactInduct
 public import TauCeti.Topology.Algebra.Group.Heisenberg.Bilinear
 public import TauCeti.Topology.LocallyConstant.CompactSupport
 public import TauCeti.Topology.MetricSpace.Ultra.CompactOpens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The induced Schrödinger model over `ℚ_p` and the indicator of `ℤ_p`
+# The induced Schrödinger model over $`\mathbb{Q}_p` and the indicator of $`\mathbb{Z}_p`
 
 Checks on the induced and compactly induced models of the Schrödinger representation
-(`LinearMap.inducedSchroedingerSubgroupEquiv`, `LinearMap.compactInductionSchroedingerEquiv`) for
-the pairing `B u y = u y` on `ℚ_p × ℚ_p` and a locally constant character `ψ` of `ℚ_p` (every
-continuous unitary character of `ℚ_p` is one). The Heisenberg group `H(ℚ_p²)` is a topological
-group (`LinearMap.isTopologicalGroup_extension_halfForm`), so the compact induction from
-`(H(Y), ψ_Y)` is defined.
+({name}`LinearMap.inducedSchroedingerSubgroupEquiv`,
+{name}`LinearMap.compactInductionSchroedingerEquiv`) for the pairing $`B(u, y) = u y` on
+$`\mathbb{Q}_p \times \mathbb{Q}_p` and a locally constant character $`\psi` of $`\mathbb{Q}_p`
+(every continuous unitary character of $`\mathbb{Q}_p` is one). The Heisenberg group
+$`H(\mathbb{Q}_p^2)` is a topological group
+({name}`LinearMap.isTopologicalGroup_extension_halfForm`), so the compact induction from
+$`(H(Y), \psi_Y)` is defined.
 
-* The covariant function attached to `φ` takes the value `φ 0` at the identity `(0, (0, 0))`.
-* The indicator `1_{ℤ_p}` lies in `S(ℚ_p)`; its covariant inverse is
-  `(t, (x, y)) ↦ ψ (t + ½ x y) 1_{ℤ_p} x`, and evaluation on the section `u ↦ (0, (u, 0))` recovers
-  `1_{ℤ_p}`. That the inverse lies in the compact induction, that is, is smooth with compact
-  support modulo `H(Y)`, is a separate assertion: it uses that `ℤ_p` is compact and open.
-* An additive character of `ℚ` taking `1 / 2` to `-1` is nontrivial and trivial at `1`; it does
-  not take `1 / 2` to `1`.
-* The conductor data over `ℚ₂` come from the standard character `ψ₂ = TauCeti.padicAddChar 2`:
-  `ψ₂ (1 / 2) = -1`, `ψ₂` is locally constant, and the annihilator of `ℤ₂` under
-  `(x, y) ↦ ψ₂ (x y)` is `ℤ₂`. So the compact induction from `(H(Y), ψ₂)` is defined, and the
-  covariant function attached to `1_{ℤ₂}` takes the value `-1` at the central element
-  `(1 / 2, (0, 0))`.
+* The covariant function attached to $`\varphi` takes the value $`\varphi 0` at the identity
+  $`(0, (0, 0))`.
+* The indicator $`1_{\mathbb{Z}_p}` lies in $`S(\mathbb{Q}_p)`; its covariant inverse is
+  $`(t, (x, y)) \mapsto \psi(t + \tfrac{1}{2} x y) 1_{\mathbb{Z}_p}(x)`, and evaluation on the
+  section $`u \mapsto (0, (u, 0))` recovers $`1_{\mathbb{Z}_p}`. That the inverse lies in the
+  compact induction, that is, is smooth with compact support modulo $`H(Y)`, is a separate
+  assertion: it uses that $`\mathbb{Z}_p` is compact and open.
+* An additive character of $`\mathbb{Q}` taking $`1 / 2` to $`-1` is nontrivial and trivial at $`1`;
+  it does not take $`1 / 2` to $`1`.
+* The conductor data over $`\mathbb{Q}_2` come from the standard character
+  {forward_lean}`ψ₂ = TauCeti.padicAddChar 2`: $`\psi_2 (1 / 2) = -1`,
+  {forward (full := TauCeti.SchroedingerDyadicExamples.ψ₂)}`ψ₂` is locally constant, and the
+  annihilator of $`\mathbb{Z}_2` under $`(x, y) \mapsto \psi_2(x y)` is $`\mathbb{Z}_2`. So the
+  compact induction from $`(H(Y), \psi_2)` is defined, and the covariant function attached to
+  $`1_{\mathbb{Z}_2}` takes the value $`-1` at the central element $`(1 / 2, (0, 0))`.
 -/
 
 public section
@@ -48,22 +56,23 @@ namespace TauCeti.SchroedingerPadicExamples
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- The pairing `B u y = u y` on `ℚ_p × ℚ_p`. -/
+/-- The pairing $`B(u, y) = u y` on $`\mathbb{Q}_p \times \mathbb{Q}_p`. -/
 abbrev B (p : ℕ) [Fact p.Prime] : ℚ_[p] →ₗ[ℚ_[p]] ℚ_[p] →ₗ[ℚ_[p]] ℚ_[p] := LinearMap.mul ℚ_[p] ℚ_[p]
 
-/-- The Heisenberg group of `ℚ_p²`, in the half-form convention. -/
+/-- The Heisenberg group of $`\mathbb{Q}_p^2`, in the half-form convention. -/
 abbrev H (p : ℕ) [Fact p.Prime] :=
   (⅟(2 : ℚ_[p]) • ((B p).polarizedForm - (B p).polarizedForm.flip)).bilinearFactorSet.Extension
 
-/-- The pairing `B u y = u y` is jointly continuous. -/
+/-- The pairing $`B(u, y) = u y` is jointly continuous. -/
 theorem continuous_B : Continuous fun q : ℚ_[p] × ℚ_[p] ↦ B p q.1 q.2 := by
   simpa using continuous_mul
 
-/-- `H(ℚ_p²)` is a topological group. -/
+/-- $`H(\mathbb{Q}_p^2)` is a topological group. -/
 instance instIsTopologicalGroupH : IsTopologicalGroup (H p) :=
   LinearMap.isTopologicalGroup_extension_halfForm continuous_B
 
-/-- The indicator `1_{ℤ_p}` as an element of the Schwartz–Bruhat space `S(ℚ_p)`. -/
+/-- The indicator $`1_{\mathbb{Z}_p}` as an element of the Schwartz–Bruhat space $`S(\mathbb{Q}_p)`.
+-/
 def indicatorZp (p : ℕ) [Fact p.Prime] : LocallyConstant.compactlySupported ℂ ℚ_[p] ℂ :=
   ⟨LocallyConstant.compactOpenIndicator (CompactOpens.closedBall (0 : ℚ_[p]) one_ne_zero) 1,
     LocallyConstant.compactOpenIndicator_mem_compactlySupported
@@ -71,14 +80,14 @@ def indicatorZp (p : ℕ) [Fact p.Prime] : LocallyConstant.compactlySupported �
 
 variable (ψ : AddChar ℚ_[p] ℂ)
 
-/-- **Check: value at the identity.** The covariant function attached to any `φ : ℚ_p → ℂ`
-takes the value `φ 0` at `(0, (0, 0))`. -/
+/-- *Check: value at the identity.* The covariant function attached to any
+$`\varphi : \mathbb{Q}_p \to \mathbb{C}` takes the value {lean}`φ 0` at $`(0, (0, 0))`. -/
 theorem inducedSchroedingerSubgroupEquiv_symm_apply_one (φ : ℚ_[p] → ℂ) :
     (((B p).inducedSchroedingerSubgroupEquiv ψ ℂ).symm φ).val 1 = φ 0 := by
   simp [FactorSet.Extension.one_left, FactorSet.Extension.one_right]
 
-/-- **Check: the covariant inverse of `1_{ℤ_p}`.** It is
-`(t, (x, y)) ↦ ψ (t + ½ x y) 1_{ℤ_p} x`. -/
+/-- *Check: the covariant inverse of $`1_{\mathbb{Z}_p}`.* It is
+$`(t, (x, y)) \mapsto \psi(t + \tfrac{1}{2} x y) 1_{\mathbb{Z}_p}(x)`. -/
 theorem compactInductionSchroedingerEquiv_symm_indicatorZp_apply (hψ : IsLocallyConstant ψ)
     (h : H p) :
     (((B p).compactInductionSchroedingerEquiv ψ ℂ hψ continuous_B).symm
@@ -87,16 +96,17 @@ theorem compactInductionSchroedingerEquiv_symm_indicatorZp_apply (hψ : IsLocall
         (closedBall (0 : ℚ_[p]) 1).indicator 1 h.right.toAdd.1 := by
   simp [indicatorZp, Pi.one_def]
 
-/-- **Check: evaluation recovers the indicator.** Evaluating the covariant inverse of `1_{ℤ_p}`
-on the section `u ↦ (0, (u, 0))` gives back `1_{ℤ_p}`. -/
+/-- *Check: evaluation recovers the indicator.* Evaluating the covariant inverse of
+$`1_{\mathbb{Z}_p}` on the section $`u \mapsto (0, (u, 0))` gives back $`1_{\mathbb{Z}_p}`. -/
 theorem compactInductionSchroedingerEquiv_symm_indicatorZp_section (hψ : IsLocallyConstant ψ)
     (u : ℚ_[p]) :
     (((B p).compactInductionSchroedingerEquiv ψ ℂ hψ continuous_B).symm (indicatorZp p)).val.val
         ⟨1, ofAdd (u, 0)⟩ = (closedBall (0 : ℚ_[p]) 1).indicator 1 u := by
   simp [indicatorZp, Pi.one_def]
 
-/-- **Check: compact-open support.** The covariant function attached to `1_{ℤ_p}` lies in the
-compact induction from `(H(Y), ψ_Y)`: it is smooth, and its support modulo `H(Y)` is compact. -/
+/-- *Check: compact-open support.* The covariant function attached to $`1_{\mathbb{Z}_p}` lies in
+the compact induction from $`(H(Y), \psi_Y)`: it is smooth, and its support modulo $`H(Y)` is
+compact. -/
 theorem inducedSchroedingerSubgroupEquiv_symm_indicatorZp_mem_compactInduction
     (hψ : IsLocallyConstant ψ) :
     ((B p).inducedSchroedingerSubgroupEquiv ψ ℂ).symm (indicatorZp p : LocallyConstant ℚ_[p] ℂ) ∈
@@ -112,15 +122,16 @@ namespace TauCeti.SchroedingerDyadicExamples
 
 open TauCeti.SchroedingerPadicExamples
 
-/-- The standard character `ψ₂` of `ℚ₂` (`TauCeti.padicAddChar 2`), with values in `ℂ`. -/
+/-- The standard character {name}`ψ₂` of $`\mathbb{Q}_2` ({lean}`TauCeti.padicAddChar 2`), with
+values in $`\mathbb{C}`. -/
 def ψ₂ : AddChar ℚ_[2] ℂ :=
   Circle.coeHom.compAddChar (padicAddChar 2)
 
-/-- `ψ₂` is the coercion of the standard character. -/
+/-- {name}`ψ₂` is the coercion of the standard character. -/
 theorem ψ₂_apply (x : ℚ_[2]) : ψ₂ x = padicAddChar 2 x :=
   (rfl)
 
-/-- **Check: `ψ₂ (1 / 2) = -1`.** -/
+/-- *Check: {lean}`ψ₂ (1 / 2) = -1`.* -/
 theorem ψ₂_one_div_two : ψ₂ (1 / 2) = -1 := by
   have h : (1 / 2 : ℚ_[2]) = ((1 : ℤ) : ℚ_[2]) / ((2 : ℕ) : ℚ_[2]) ^ 1 := by norm_num
   rw [ψ₂_apply, h, padicAddChar_intCast_div_pow, Real.fourierChar_apply]
@@ -128,21 +139,21 @@ theorem ψ₂_one_div_two : ψ₂ (1 / 2) = -1 := by
   push_cast
   ring
 
-/-- **Check: `ψ₂` is locally constant**, being trivial on the open subgroup `ℤ₂`. -/
+/-- *Check: {name}`ψ₂` is locally constant*, being trivial on the open subgroup $`\mathbb{Z}_2`. -/
 theorem isLocallyConstant_ψ₂ : IsLocallyConstant ψ₂ := by
   rw [show ⇑ψ₂ = (↑) ∘ padicAddChar 2 from funext ψ₂_apply]
   exact isLocallyConstant_padicAddChar.comp _
 
-/-- **Check: the conductor of `ψ₂` is `ℤ₂`.** For `y ∈ ℚ₂`, `ψ₂ (x y) = 1` for every `x ∈ ℤ₂`
-exactly when `y ∈ ℤ₂`. -/
+/-- *Check: the conductor of {name}`ψ₂` is $`\mathbb{Z}_2`.* For $`y \in \mathbb{Q}_2`,
+$`\psi_2(x y) = 1` for every $`x \in \mathbb{Z}_2` exactly when $`y \in \mathbb{Z}_2`. -/
 theorem forall_ψ₂_mul_eq_one_iff (y : ℚ_[2]) :
     (∀ x : ℚ_[2], ‖x‖ ≤ 1 → ψ₂ (x * y) = 1) ↔ ‖y‖ ≤ 1 := by
   simp_rw [ψ₂_apply, Circle.coe_eq_one]
   exact forall_padicAddChar_mul_eq_one_iff y
 
-/-- **Check: the central character of the compact induction.** The covariant function attached to
-`1_{ℤ₂}` in the compact induction from `(H(Y), ψ₂)` takes the value `ψ₂ (1 / 2) = -1` at the
-central element `(1 / 2, (0, 0))`. -/
+/-- *Check: the central character of the compact induction.* The covariant function attached to
+$`1_{\mathbb{Z}_2}` in the compact induction from $`(H(Y), \psi_2)` takes the value
+{lean}`ψ₂ (1 / 2) = -1` at the central element $`(1 / 2, (0, 0))`. -/
 theorem compactInductionSchroedingerEquiv_symm_indicatorZp_central :
     (((B 2).compactInductionSchroedingerEquiv ψ₂ ℂ isLocallyConstant_ψ₂ continuous_B).symm
         (indicatorZp 2)).val.val ⟨ofAdd (1 / 2), 1⟩ = -1 := by
@@ -153,8 +164,8 @@ end TauCeti.SchroedingerDyadicExamples
 
 namespace TauCeti.SchroedingerRationalExamples
 
-/-- **Check: a character of `ℚ` with `ψ (1 / 2) = -1`.** Such a character is trivial at `1`,
-nontrivial, and does not take `1 / 2` to `1`. -/
+/-- *Check: a character of $`\mathbb{Q}` with {lean}`ψ (1 / 2) = -1`.* Such a character is trivial
+at $`1`, nontrivial, and does not take $`1 / 2` to $`1`. -/
 theorem apply_one_eq_one_and_ne_one_and_apply_half_ne_one_of_apply_half_eq_neg_one
     (ψ : AddChar ℚ ℂ) (hψ : ψ (1 / 2) = -1) :
     ψ 1 = 1 ∧ ψ ≠ 1 ∧ ψ (1 / 2) ≠ 1 := by

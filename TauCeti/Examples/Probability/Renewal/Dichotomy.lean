@@ -9,21 +9,23 @@ public import TauCeti.MeasureTheory.Measure.NNReal
 public import TauCeti.Probability.Distributions.Exponential.Basic
 public import TauCeti.Probability.Renewal.Lattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples: the two ends of the lattice dichotomy
 
-Worked boundary cases of `MeasureTheory.Measure.IsLattice` for laws on `ℝ≥0`.
+Worked boundary cases of {name}`MeasureTheory.Measure.IsLattice` for laws on $`\mathbb{R}\ge0`.
 
-* The point mass `δ₀` is lattice, every positive number is a span of it, and it has no greatest
-  span: the maximal-span theory of the lattice renewal theorem needs `F {0} < 1`.
-* A law whose image in `ℝ` is exponential of positive rate is nonlattice.
-* The equal mixture of `δ₁` and the uniform law on `[0, 1]` is nonlattice although it has an atom,
-  because its absolutely continuous part is nonzero. The criterion for atomless laws does not
+* The point mass $`\delta_0` is lattice, every positive number is a span of it, and it has no
+  greatest span: the maximal-span theory of the lattice renewal theorem needs $`F(\{0\}) < 1`.
+* A law whose image in $`\mathbb{R}` is exponential of positive rate is nonlattice.
+* The equal mixture of $`\delta_1` and the uniform law on $`[0, 1]` is nonlattice although it has an
+  atom, because its absolutely continuous part is nonzero. The criterion for atomless laws does not
   apply to it.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, §V.2 and Chapter XI.
 -/
 

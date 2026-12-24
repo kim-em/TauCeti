@@ -7,6 +7,8 @@ module
 
 import TauCeti.RingTheory.Almost.Hom
 
+set_option doc.verso true
+
 /-!
 # Examples of linear representatives of almost morphisms
 

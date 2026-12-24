@@ -7,17 +7,19 @@ module
 
 import TauCeti.Order.PFilter.Map
 
+set_option doc.verso true
+
 /-!
 # Regression examples: pulling filters back along dense embeddings
 
 Pulling a filter back along an order embedding with dense range needs the local range condition
-of `Order.PFilter.comap`; density of the range is not enough, and neither is meeting the range
+of {name}`Order.PFilter.comap`; density of the range is not enough, and neither is meeting the range
 once.
 
-* The inclusion of `{0}` into `ℕ` has dense range, but the filter of the numbers at least `1` has
-  empty preimage.
-* Doubling `ℕ → ℕ` is an order embedding with dense range. The filter of the numbers at least `1`
-  meets its range, at `2`, but no even number in this filter lies below `1`.
+* The inclusion of {lean}`({0} : Set ℕ)` into $`\mathbb{N}` has dense range, but the filter of the
+  numbers at least $`1` has empty preimage.
+* Doubling $`\mathbb{N} \to \mathbb{N}` is an order embedding with dense range. The filter of the
+  numbers at least $`1` meets its range, at $`2`, but no even number in this filter lies below $`1`.
 -/
 
 open Order PFilter Set

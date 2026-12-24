@@ -8,36 +8,43 @@ module
 public import TauCeti.ModelTheory.Infinitary.CodedConnectives
 public import TauCeti.ModelTheory.Scott.WellOrder
 import TauCeti.ModelTheory.WellOrdering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Well-orders of bounded type
 
-For a countable ordinal `α`, the countable disjunction over `β < α` of the Scott sentences of the
-well-orders `β` is an `L_{ω₁ω}` sentence in the language of orders whose countable models are
-exactly the well-orders of order type below `α`. So every countable bound on order types is
-expressed by a single sentence, and the ordinal `α` itself is not a model. This is consistent with
-`Sentenceω.wellOrder_type_boundedness`, which bounds the order types of the models of any sentence
-all of whose models are well-ordered.
+For a countable ordinal $`\alpha`, the countable disjunction over $`\beta < \alpha` of the Scott
+sentences of the well-orders $`\beta` is an $`L_{\omega_1\omega}` sentence in the language of orders
+whose countable models are exactly the well-orders of order type below $`\alpha`. So every countable
+bound on order types is expressed by a single sentence, and the ordinal $`\alpha` itself is not a
+model. This is consistent with
+{name (full := FirstOrder.Language.Sentenceω.wellOrder_type_boundedness)}`Sentenceω.wellOrder_type_boundedness`,
+which bounds the order types of the models of any sentence all of whose models are well-ordered.
 
 No single sentence covers all countable well-orders: by
-`TauCeti.not_exists_sentenceω_realize_iff_wellFoundedLT`, no sentence of the language of orders has
-as its countable linear models exactly the countable well-orders. That result and its main step
-`TauCeti.exists_countable_realize_not_wellFoundedLT` are general facts about well-orders, so they
-live beside `Sentenceω.wellOrder_type_boundedness` in `TauCeti.ModelTheory.WellOrdering`.
+{name}`TauCeti.not_exists_sentenceω_realize_iff_wellFoundedLT`, no sentence of the language of
+orders has as its countable linear models exactly the countable well-orders. That result and its
+main step {name}`TauCeti.exists_countable_realize_not_wellFoundedLT` are general facts about
+well-orders, so they live beside
+{name (full := FirstOrder.Language.Sentenceω.wellOrder_type_boundedness)}`Sentenceω.wellOrder_type_boundedness`
+in {module}`TauCeti.ModelTheory.WellOrdering`.
 
 ## Main definitions
 
-* `Ordinal.boundedTypeSentence`: the disjunction of the Scott sentences of
+* {forward}`Ordinal.boundedTypeSentence`: the disjunction of the Scott sentences of
   the ordinals below a countable ordinal.
 
 ## Main results
 
-* `TauCeti.WellOrdersOfBoundedType.realize_boundedTypeSentence_iff_type_lt`: the countable linear
-  models of `boundedTypeSentence α` are the well-orders of type below `α`.
+* {forward}`TauCeti.WellOrdersOfBoundedType.realize_boundedTypeSentence_iff_type_lt`: the countable
+  linear models of {forward_lean (ns := Ordinal)}`boundedTypeSentence α` are the well-orders of type
+  below $`\alpha`.
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46, Cambridge University
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46, Cambridge University
   Press, 2016, §4.4.
 -/
 
@@ -53,8 +60,8 @@ open TauCeti
 
 /-! ### Disjunctions of Scott sentences of ordinals -/
 
-/-- For a countable ordinal `α`, the disjunction over the ordinals `β < α` of the Scott sentences
-of the well-orders `β`, in the language of orders. -/
+/-- For a countable ordinal {lean}`α`, the disjunction over the ordinals $`\beta < \alpha` of the
+Scott sentences of the well-orders $`\beta`, in the language of orders. -/
 noncomputable def boundedTypeSentence (α : Ordinal.{w}) (hα : α < ω₁) :
     Language.order.Sentenceω :=
   BoundedFormulaInf.iSupAlong
@@ -62,7 +69,7 @@ noncomputable def boundedTypeSentence (α : Ordinal.{w}) (hα : α < ω₁) :
     fun β => ordinalScottSentence β.val (β.property.trans hα)
 
 /-- The bounded-type sentence is the coded disjunction of the Scott sentences of the ordinals below
-`α`. -/
+{lean}`α`. -/
 theorem boundedTypeSentence_def (α : Ordinal.{w}) (hα : α < ω₁) :
     boundedTypeSentence α hα = BoundedFormulaInf.iSupAlong
       (IndexCoding.ofEncodableWith (Cardinal.countable_Iio_of_lt_omega_one hα).toEncodable)
@@ -73,8 +80,8 @@ end Ordinal
 
 namespace TauCeti.WellOrdersOfBoundedType
 
-/-- A structure satisfies the disjunction of the Scott sentences of the ordinals below `α` exactly
-when it satisfies one of them. -/
+/-- A structure satisfies the disjunction of the Scott sentences of the ordinals below {lean}`α`
+exactly when it satisfies one of them. -/
 @[simp]
 theorem realize_boundedTypeSentence {α : Ordinal.{w}} (hα : α < ω₁) (N : Type w')
     [Language.order.Structure N] :
@@ -84,17 +91,17 @@ theorem realize_boundedTypeSentence {α : Ordinal.{w}} (hα : α < ω₁) (N : T
   simp only [boundedTypeSentence_def, SentenceInf.realize_def, FormulaInf.realize_def,
     BoundedFormulaInf.realize_iSupAlong, Subtype.exists, Set.mem_Iio]
 
-/-- **The countable models of `boundedTypeSentence α`.** A countable ordered structure, in any
-universe, satisfies the disjunction of the Scott sentences of the ordinals below `α` exactly when
-it is order-isomorphic to some ordinal `β < α`. -/
+/-- *The countable models of {lean}`boundedTypeSentence α`.* A countable ordered structure, in any
+universe, satisfies the disjunction of the Scott sentences of the ordinals below {lean}`α` exactly
+when it is order-isomorphic to some ordinal $`\beta < \alpha`. -/
 theorem realize_boundedTypeSentence_iff {α : Ordinal.{w}} (hα : α < ω₁) (N : Type w')
     [Language.order.Structure N] [LE N] [Language.order.OrderedStructure N] [Countable N] :
     SentenceInf.Realize (boundedTypeSentence α hα) N ↔ ∃ β < α, Nonempty (β.ToType ≃o N) := by
   simp only [realize_boundedTypeSentence, realize_ordinalScottSentence_iff, exists_prop]
 
-/-- **Well-orders of bounded type.** A countable linear order, in any universe, satisfies the
-disjunction of the Scott sentences of the ordinals below `α` exactly when it is a well-order of
-order type below `α`. -/
+/-- *Well-orders of bounded type.* A countable linear order, in any universe, satisfies the
+disjunction of the Scott sentences of the ordinals below {lean}`α` exactly when it is a well-order
+of order type below {lean}`α`. -/
 theorem realize_boundedTypeSentence_iff_type_lt {α : Ordinal.{w}} (hα : α < ω₁) (N : Type w')
     [Language.order.Structure N] [LinearOrder N] [Language.order.OrderedStructure N]
     [Countable N] :
@@ -115,8 +122,8 @@ theorem realize_boundedTypeSentence_iff_type_lt {α : Ordinal.{w}} (hα : α < �
     obtain ⟨e⟩ := lift_type_eq.{w, w', 0}.1 hβN
     exact ⟨β, hβ, ⟨OrderIso.ofRelIsoLT e⟩⟩
 
-/-- The ordinal `α` is not a model of `boundedTypeSentence α`: its order type is not below
-itself. -/
+/-- The ordinal {lean}`α` is not a model of {lean}`boundedTypeSentence α`: its order type is not
+below itself. -/
 theorem not_realize_boundedTypeSentence_self {α : Ordinal.{w}} (hα : α < ω₁) :
     letI := orderStructure α.ToType
     ¬SentenceInf.Realize (boundedTypeSentence α hα) α.ToType := by

@@ -7,10 +7,12 @@ module
 
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Degree.Det.Prod
 
+set_option doc.verso true
+
 /-!
 # Checks for the degree of an orthogonal sum
 
-* The degree of `E ⊕ E` is twice the degree of `E`.
+* The degree of $`E \oplus E` is twice the degree of $`E`.
 * The degree of an orthogonal sum does not depend on the order of the summands, and is additive
   over three summands.
 -/

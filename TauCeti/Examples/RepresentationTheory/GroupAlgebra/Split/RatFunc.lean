@@ -11,15 +11,17 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Split.Center
 import TauCeti.FieldTheory.FunctionField.ConstantField
 import TauCeti.RingTheory.RootsOfUnity.Basic
 
-/-!
-# `𝔽₂(T)` does not split `C₃`
+set_option doc.verso true
 
-A field in which `3` is invertible and which splits `C₃` contains a primitive cube root of unity
-(`TauCeti.exists_isPrimitiveRoot_exponent_of_scalarSchur`). The rational function field
-`𝔽₂(T)` contains none: a root of `X² + X + 1` would be algebraic over `𝔽₂`, hence a constant
-(`TauCeti.algebraicClosure_ratFunc`), and `X² + X + 1` has no root in `𝔽₂`. So the infinite field
-`𝔽₂(T)` does not split `C₃`, although its extension `𝔽₄(T)` does: splitting passes up to
-extensions, not down to subfields.
+/-!
+# $`\mathbb{F}_2(T)` does not split $`C_3`
+
+A field in which $`3` is invertible and which splits $`C_3` contains a primitive cube root of unity
+({name}`TauCeti.exists_isPrimitiveRoot_exponent_of_scalarSchur`). The rational function field
+$`\mathbb{F}_2(T)` contains none: a root of $`X^2 + X + 1` would be algebraic over $`\mathbb{F}_2`,
+hence a constant ({name}`TauCeti.algebraicClosure_ratFunc`), and $`X^2 + X + 1` has no root in
+$`\mathbb{F}_2`. So the infinite field $`\mathbb{F}_2(T)` does not split $`C_3`, although its
+extension $`\mathbb{F}_4(T)` does: splitting passes up to extensions, not down to subfields.
 -/
 
 public section
@@ -28,7 +30,7 @@ open CategoryTheory
 
 namespace TauCeti.GroupAlgebraBlockExamples
 
-/-- `X² + X + 1` has no root in `𝔽₂(T)`. -/
+/-- $`X^2 + X + 1` has no root in $`\mathbb{F}_2(T)`. -/
 theorem not_exists_sq_add_self_add_one_eq_zero_ratFunc_zmod_two :
     ¬ ∃ α : RatFunc (ZMod 2), α ^ 2 + α + 1 = 0 := by
   rintro ⟨α, hα⟩
@@ -46,8 +48,8 @@ theorem not_exists_sq_add_self_add_one_eq_zero_ratFunc_zmod_two :
   have key : ∀ b : ZMod 2, b ^ 2 + b + 1 ≠ 0 := by decide
   exact key a ha
 
-/-- **`𝔽₂(T)` does not split `C₃`**: some simple finite-dimensional representation of `C₃` over
-`𝔽₂(T)` has an endomorphism space of dimension other than `1`. -/
+/-- *$`\mathbb{F}_2(T)` does not split {name}`C₃`*: some simple finite-dimensional representation of
+{name}`C₃` over $`\mathbb{F}_2(T)` has an endomorphism space of dimension other than $`1`. -/
 theorem not_scalarSchur_ratFunc_zmod_two_c₃ :
     ¬ ∀ V : FDRep (RatFunc (ZMod 2)) C₃, Simple V →
       Module.finrank (RatFunc (ZMod 2)) (V ⟶ V) = 1 := by

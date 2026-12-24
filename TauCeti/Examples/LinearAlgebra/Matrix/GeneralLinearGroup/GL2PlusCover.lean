@@ -7,14 +7,18 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GL2PlusCover
 
+set_option doc.verso true
+
 /-!
-# The universal cover of `GL⁺(2, ℝ)`: checks
+# The universal cover of $`\operatorname{GL}^+(2, \mathbb{R})`: checks
 
-Checks for `TauCeti.GL2PlusCover`:
+Checks for {name}`TauCeti.GL2PlusCover`:
 
-* `(1, φ ↦ φ + 1)` is not an element: `exp (iπ (φ + 1)) = -exp (iπφ)` is not a positive multiple
-  of `exp (iπφ)`, so `φ ↦ φ + 1` is not a phase lift of the identity.
-* `(-1, φ ↦ φ + 1)` is an element: it is `ofComplex (-1)`, the image of `λ = -1`.
+* $`(1, \varphi \mapsto \varphi + 1)` is not an element:
+  $`\exp(i\pi(\varphi + 1)) = -\exp(i\pi\varphi)` is not a positive multiple of
+  $`\exp(i\pi\varphi)`, so $`\varphi \mapsto \varphi + 1` is not a phase lift of the identity.
+* $`(-1, \varphi \mapsto \varphi + 1)` is an element: it is $`\operatorname{ofComplex}(-1)`, the
+  image of $`\lambda = -1`.
 -/
 
 public section
@@ -25,8 +29,8 @@ open Complex Real
 
 namespace TauCeti.GL2PlusCoverExamples
 
-/-- `(1, φ ↦ φ + 1)` is not an element of the cover: `φ ↦ φ + 1` is not a phase lift of the
-identity. -/
+/-- $`(1, \varphi \mapsto \varphi + 1)` is not an element of the cover:
+$`\varphi \mapsto \varphi + 1` is not a phase lift of the identity. -/
 theorem not_isPhaseLift_one_translate_one :
     ¬ IsPhaseLift (Matrix.GLPos.toComplexEnd 1)
       (CircleDeg1Lift.translate (Multiplicative.ofAdd 1)) := by
@@ -36,18 +40,18 @@ theorem not_isPhaseLift_one_translate_one :
   have h1 : (1 : ℤ) = 2 * n := by exact_mod_cast h0
   omega
 
-/-- The matrix of `ofComplex (-1)` is `-1`. -/
+/-- The matrix of $`\operatorname{ofComplex}(-1)` is $`-1`. -/
 theorem proj_ofComplex_neg_one : (GL2PlusCover.ofComplex (-1)).proj = -1 := by
   refine Subtype.ext (Units.ext ?_)
   simp [Matrix.GLPos.coe_neg_GL, Matrix.GLPos.coe_ofComplexUnits]
 
-/-- The phase map of `ofComplex (-1)` is `φ ↦ φ + 1`. -/
+/-- The phase map of $`\operatorname{ofComplex}(-1)` is $`\varphi \mapsto \varphi + 1`. -/
 theorem phaseMap_ofComplex_neg_one :
     (GL2PlusCover.ofComplex (-1)).phaseMap = CircleDeg1Lift.translate (Multiplicative.ofAdd 1) :=
   CircleDeg1Lift.ext fun φ ↦ by simp [add_comm]
 
-/-- `(-1, φ ↦ φ + 1)` is an element of the cover (`proj_ofComplex_neg_one`,
-`phaseMap_ofComplex_neg_one`). -/
+/-- $`(-1, \varphi \mapsto \varphi + 1)` is an element of the cover ({name}`proj_ofComplex_neg_one`,
+{name}`phaseMap_ofComplex_neg_one`). -/
 theorem exists_proj_eq_neg_one_phaseMap_eq_translate_one :
     ∃ g : GL2PlusCover,
       g.proj = -1 ∧ g.phaseMap = CircleDeg1Lift.translate (Multiplicative.ofAdd 1) :=

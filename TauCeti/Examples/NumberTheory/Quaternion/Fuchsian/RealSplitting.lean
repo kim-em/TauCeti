@@ -8,15 +8,19 @@ module
 public import TauCeti.NumberTheory.Quaternion.Fuchsian.RealSplitting
 import TauCeti.Algebra.Quaternion.Split
 
+set_option doc.verso true
+
 /-!
-# Real splittings over `ℚ`
+# Real splittings over $`\mathbb{Q}`
 
-Two quaternion algebras over `ℚ`, which has a single real place:
+Two quaternion algebras over $`\mathbb{Q}`, which has a single real place:
 
-* the split algebra `ℍ[ℚ,1,1] ≃ M₂(ℚ)` has a real splitting, sending `i` to `diag(1, -1)` and `j`
-  to `!![0, 1; 1, 0]`; the ramification condition is empty because `ℚ` has no other real place;
-* the rational Hamilton quaternions `ℍ[ℚ,-1,-1]` have no real splitting, since a real splitting
-  would make the real Hamilton quaternions, a division algebra, isomorphic to `M₂(ℝ)`.
+* the split algebra $`\mathbb{H}[\mathbb{Q},1,1] \simeq M_2(\mathbb{Q})` has a real splitting,
+  sending $`i` to $`\operatorname{diag}(1, -1)` and $`j` to {lean}`!![0, 1; 1, 0]`; the ramification
+  condition is empty because $`\mathbb{Q}` has no other real place;
+* the rational Hamilton quaternions $`\mathbb{H}[\mathbb{Q},-1,-1]` have no real splitting, since a
+  real splitting would make the real Hamilton quaternions, a division algebra, isomorphic to
+  $`M_2(\mathbb{R})`.
 -/
 
 public noncomputable section
@@ -25,8 +29,10 @@ open scoped Quaternion
 
 namespace TauCeti.RealSplittingExample
 
-/-- The real splitting of `ℍ[ℚ,1,1]` at the real place of `ℚ`: coefficients are read in `ℝ` and
-`ℍ[ℝ,1,1]` is identified with `M₂(ℝ)` by `i ↦ diag(1, -1)` and `j ↦ !![0, 1; 1, 0]`. -/
+/-- The real splitting of $`\mathbb{H}[\mathbb{Q},1,1]` at the real place of $`\mathbb{Q}`:
+coefficients are read in $`\mathbb{R}` and $`\mathbb{H}[\mathbb{R},1,1]` is identified with
+$`M_2(\mathbb{R})` by $`i \mapsto \operatorname{diag}(1, -1)` and
+$`j \mapsto \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`. -/
 def ratOneOne : RealSplitting ℚ 1 1 where
   place := Rat.castHom ℝ
   a_ne_zero := one_ne_zero
@@ -41,7 +47,7 @@ def ratOneOne : RealSplitting ℚ 1 1 where
     rw [QuaternionAlgebra.oneEquivMatrix_apply]
     fin_cases i <;> fin_cases j <;> simp [Matrix.algebraMap_eq_diagonal]
 
-/-- The splitting of `ℍ[ℚ,1,1]` in coordinates. -/
+/-- The splitting of $`\mathbb{H}[\mathbb{Q},1,1]` in coordinates. -/
 theorem ratOneOne_splitting_apply (q : ℍ[ℚ,1,1]) :
     ratOneOne.splitting q =
       !![(q.re : ℝ) + q.imI, (q.imJ : ℝ) + q.imK; (q.imJ : ℝ) - q.imK, (q.re : ℝ) - q.imI] := by
@@ -66,8 +72,8 @@ example : (ratOneOne.splitting ⟨1, 1, 0, 1⟩).det = 1 := by
   rw [RealSplitting.det_splitting, QuaternionAlgebra.normForm_apply_coordinates]
   norm_num
 
-/-- The rational Hamilton quaternions `ℍ[ℚ,-1,-1]` have no real splitting: both structure
-constants are negative at the real place of `ℚ`. -/
+/-- The rational Hamilton quaternions $`\mathbb{H}[\mathbb{Q},-1,-1]` have no real splitting: both
+structure constants are negative at the real place of $`\mathbb{Q}`. -/
 theorem isEmpty_neg_one_neg_one : IsEmpty (RealSplitting ℚ (-1) (-1)) :=
   ⟨fun S ↦ by
     have h := S.place_a_pos_or_place_b_pos

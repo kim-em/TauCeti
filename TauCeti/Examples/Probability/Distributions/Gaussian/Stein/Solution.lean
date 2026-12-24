@@ -10,23 +10,27 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 
+set_option doc.verso true
+
 /-!
 # Checks for the solution of the Stein equation
 
-Let `γ = gaussianReal 0 1` and let `f_h = TauCeti.Probability.steinSolution h` be the solution
-`f_h(w) = e^{w²/2} ∫_{t ≤ w} (h(t) - ∫ h dγ) e^{-t²/2} dt` of the Stein equation
-`f′(w) - w f(w) = h(w) - ∫ h dγ`. This file computes it for three test functions and shows why
-the centring constant `∫ h dγ` matters.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)` and let $`f_h` $`=`
+{name}`TauCeti.Probability.steinSolution` $`h` be the solution
+$`f_h(w) = e^{w^2/2} \int_{t \le w} \left(h(t) - \int h \, d\gamma\right) e^{-t^2/2} \, dt` of the
+Stein equation $`f'(w) - w f(w) = h(w) - \int h \, d\gamma`. This file computes it for three test
+functions and shows why the centring constant $`\int h \, d\gamma` matters.
 
-* `h(x) = x`: `∫ h dγ = 0` and `f_h ≡ -1`, and the Stein equation reads `0 + w = w`.
-* `h(x) = x²`: `∫ h dγ = 1` and `f_h(w) = -w`, since `-t e^{-t²/2}` is a primitive of
-  `(t² - 1) e^{-t²/2}`; the Stein equation reads `-1 + w² = w² - 1`.
-* `h(x) = |x|`: `∫ h dγ = √(2/π)`, and `f_h(0) = 0` because `h` is even.
-* `h ≡ 1` has `f_h ≡ 0`. Leaving out the centring constant, the function
-  `g(w) = e^{w²/2} ∫_{t ≤ w} e^{-t²/2} dt` solves `g′(w) - w g(w) = 1` at every point but is
-  unbounded, since `g(w) ≥ √(π/2) e^{w²/2}` for `w ≥ 0`. For bounded `h`, the centring is what
-  makes the Stein solution the bounded solution of its equation; an unbounded `h` such as `x²`
-  can have an unbounded Stein solution.
+* $`h(x) = x`: $`\int h \, d\gamma = 0` and $`f_h \equiv -1`, and the Stein equation reads
+  $`0 + w = w`.
+* $`h(x) = x^2`: $`\int h \, d\gamma = 1` and $`f_h(w) = -w`, since $`-t e^{-t^2/2}` is a primitive
+  of $`(t^2 - 1) e^{-t^2/2}`; the Stein equation reads $`-1 + w^2 = w^2 - 1`.
+* $`h(x) = |x|`: $`\int h \, d\gamma = \sqrt{2/\pi}`, and $`f_h(0) = 0` because $`h` is even.
+* $`h \equiv 1` has $`f_h \equiv 0`. Leaving out the centring constant, the function
+  $`g(w) = e^{w^2/2} \int_{t \le w} e^{-t^2/2} dt` solves $`g'(w) - w g(w) = 1` at every point but
+  is unbounded, since $`g(w) \ge \sqrt{\pi/2} e^{w^2/2}` for $`w \ge 0`. For bounded $`h`, the
+  centring is what makes the Stein solution the bounded solution of its equation; an unbounded $`h`
+  such as $`x^2` can have an unbounded Stein solution.
 -/
 
 open MeasureTheory ProbabilityTheory Real Set Filter TauCeti.Probability
@@ -36,14 +40,14 @@ public section
 
 namespace TauCeti.Examples.SteinSolution
 
-/-- **`h(x) = x`.** The Stein solution is the constant `-1`, and the Stein equation
+/-- *`h(x) = x`.* The Stein solution is the constant `-1`, and the Stein equation
 `f′(w) - w f(w) = h(w) - ∫ h dγ` reads `0 + w = w`. -/
 example (w : ℝ) :
     steinSolution id w = -1 ∧
       deriv (steinSolution id) w - w * steinSolution id w = id w - ∫ x, id x ∂gaussianReal 0 1 := by
   simp
 
-/-- **`h(x) = x²`.** The Gaussian mean is `1` and the Stein solution is `w ↦ -w`. -/
+/-- *`h(x) = x²`.* The Gaussian mean is `1` and the Stein solution is `w ↦ -w`. -/
 example : ∫ x, x ^ 2 ∂gaussianReal 0 1 = 1 ∧ steinSolution (fun x => x ^ 2) = fun w => -w := by
   have hm : ∫ x, x ^ 2 ∂gaussianReal 0 1 = 1 := by simp [integral_sq_gaussianReal]
   refine ⟨hm, funext fun w => ?_⟩
@@ -69,7 +73,7 @@ example : ∫ x, x ^ 2 ∂gaussianReal 0 1 = 1 ∧ steinSolution (fun x => x ^ 2
   rw [steinSolution_def, hm, hI, sub_zero, exp_neg]
   field_simp
 
-/-- **`h(x) = |x|`.** The Gaussian mean is `√(2/π)`, and the Stein solution vanishes at `0`:
+/-- *`h(x) = |x|`.* The Gaussian mean is `√(2/π)`, and the Stein solution vanishes at `0`:
 `h` is even, and reflecting `h` reflects its Stein solution with a change of sign. -/
 example : ∫ x, |x| ∂gaussianReal 0 1 = √(2 / π) ∧ steinSolution (fun x => |x|) 0 = 0 := by
   refine ⟨by simpa using integral_abs_gaussianReal 1, ?_⟩
@@ -78,7 +82,7 @@ example : ∫ x, |x| ∂gaussianReal 0 1 = √(2 / π) ∧ steinSolution (fun x 
   simp only [abs_neg, neg_zero] at h
   linarith
 
-/-- **The centring constant.** The constant test function `1` has Stein solution `0`. Without the
+/-- *The centring constant.* The constant test function `1` has Stein solution `0`. Without the
 centring, `g(w) = e^{w²/2} ∫_{t ≤ w} e^{-t²/2} dt` solves `g′(w) - w g(w) = 1` at every `w`, but
 is unbounded. -/
 example : steinSolution (fun _ => 1) = 0 ∧

@@ -7,17 +7,20 @@ module
 
 import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Basic
 
+set_option doc.verso true
+
 /-!
 # Regression examples: finite edge patterns and restriction laws of binomial random graphs
 
-* On `Fin 3`, the pattern with the pair `s(0, 1)` present and `s(0, 2)` absent has probability
-  `p (1 - p)`, which is `1/4` at `p = 1/2`; the empty pattern has probability `1`.
-* At `p = 0` a prescribed edge and at `p = 1` a prescribed non-edge have probability `0`.
-* Restricting `G(Fin 3, p)` along `Fin 2 ↪ Fin 3` gives `G(Fin 2, p)`: the edge `s(0, 1)` has
-  probability `p` on both sides.
-* The edgeless graph on zero vertices and on one vertex is induced with probability `1`.
-* Two distinct vertices are adjacent in the complement of `G(V, p)` with probability `1 - p`.
-* In `G(ℕ, p)`, the induced graphs on `{0, 1}` and on `{2, 3}` are independent.
+* On {lean}`Fin 3`, the pattern with the pair $`s(0, 1)` present and $`s(0, 2)` absent has
+  probability $`p(1 - p)`, which is $`1/4` at $`p = 1/2`; the empty pattern has probability $`1`.
+* At $`p = 0` a prescribed edge and at $`p = 1` a prescribed non-edge have probability $`0`.
+* Restricting $`G(\operatorname{Fin} 3, p)` along {lean}`Fin 2 ↪ Fin 3` gives
+  $`G(\operatorname{Fin} 2, p)`: the edge $`s(0, 1)` has probability $`p` on both sides.
+* The edgeless graph on zero vertices and on one vertex is induced with probability $`1`.
+* Two distinct vertices are adjacent in the complement of $`G(V, p)` with probability $`1 - p`.
+* In $`G(\mathbb{N}, p)`, the induced graphs on {lean}`({0, 1} : Set ℕ)` and on
+  {lean}`({2, 3} : Set ℕ)` are independent.
 -/
 
 open MeasureTheory ProbabilityTheory unitInterval SimpleGraph

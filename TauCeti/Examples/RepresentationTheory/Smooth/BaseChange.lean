@@ -9,17 +9,19 @@ public import TauCeti.RepresentationTheory.Smooth.BaseChange
 public import TauCeti.RepresentationTheory.OfMulAction.BaseChange
 public import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of change of coefficients
 
-Base change of a smooth representation is smooth; over a field, extension of scalars along a
-field extension commutes with the invariants of a finite group. Flat change of coefficients
-commutes with the invariants of a compact subgroup `U` of a smooth representation. Arbitrary
-change of coefficients commutes with the invariants of `U` on the permutation representation
-`A[G/U']`, both sides being free on the finite `U`-orbits of `G/U'`; this needs neither `U` compact
-nor `U'` open. For the sign
-representation of `ℤˣ ≅ ℤ/2` on `ℤ` and `B = ℤ/2`, the comparison map `B ⊗ V^U → (B ⊗ V)^U` is
-the map `0 → ℤ/2`, which is not surjective.
+Base change of a smooth representation is smooth; over a field, extension of scalars along a field
+extension commutes with the invariants of a finite group. Flat change of coefficients commutes with
+the invariants of a compact subgroup $`U` of a smooth representation. Arbitrary change of
+coefficients commutes with the invariants of $`U` on the permutation representation $`A[G/U']`, both
+sides being free on the finite $`U`-orbits of $`G/U'`; this needs neither $`U` compact nor $`U'`
+open. For the sign representation of $`\mathbb{Z}^x \cong \mathbb{Z}/2` on $`\mathbb{Z}` and
+$`B = \mathbb{Z}/2`, the comparison map $`B \otimes V^U \to (B \otimes V)^U` is the map
+$`0 \to \mathbb{Z}/2`, which is not surjective.
 -/
 
 public section
@@ -65,13 +67,13 @@ example {G : Type*} [Group G] (U U' : Subgroup G) :
   rw [ofMulAction_comp_subtype]
   exact invariantsBaseChangeMap_ofMulAction_bijective
 
-/-- The sign representation of `ℤˣ` on `ℤ`. -/
+/-- The sign representation of $`\mathbb{Z}^x` on $`\mathbb{Z}`. -/
 noncomputable abbrev signRepresentation : Representation ℤ ℤˣ ℤ :=
   ofDistribMulAction ℤ ℤˣ ℤ
 
-/-- **Base change need not commute with invariants.** For the sign representation of `ℤˣ` on `ℤ`
-and `B = ℤ/2`, the comparison map `B ⊗ V^U → (B ⊗ V)^U` is not surjective: its source is zero,
-while `1 ⊗ 1` is a nonzero invariant of the target. -/
+/-- *Base change need not commute with invariants.* For the sign representation of $`\mathbb{Z}^x`
+on $`\mathbb{Z}` and $`B = \mathbb{Z}/2`, the comparison map $`B \otimes V^U \to (B \otimes V)^U` is
+not surjective: its source is zero, while $`1 \otimes 1` is a nonzero invariant of the target. -/
 theorem signRepresentation_invariantsBaseChangeMap_not_surjective :
     ¬Function.Surjective (signRepresentation.invariantsBaseChangeMap (A := ZMod 2)) := by
   intro h

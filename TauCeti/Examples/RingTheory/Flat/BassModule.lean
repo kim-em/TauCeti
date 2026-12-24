@@ -8,11 +8,14 @@ module
 import Mathlib.RingTheory.LaurentSeries
 import TauCeti.RingTheory.Localization.BassModule
 
+set_option doc.verso true
+
 /-!
 # Constant Bass modules over the integers and power series
 
-The relations `eᵢ = p eᵢ₊₁` present `ℤ[1/p]` as an abelian group. Over a power series ring,
-the relations `eᵢ = X eᵢ₊₁` present the Laurent series, with `eᵢ` corresponding to `X⁻ⁱ`.
+The relations $`e_i = p e_{i+1}` present $`\mathbb{Z}[1/p]` as an abelian group. Over a power series
+ring, the relations $`e_i = X e_{i+1}` present the Laurent series, with $`e_i` corresponding to
+$`X^{-i}`.
 -/
 
 open scoped PowerSeries LaurentSeries

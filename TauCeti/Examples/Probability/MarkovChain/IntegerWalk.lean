@@ -8,29 +8,32 @@ module
 public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Classification
 public import TauCeti.Probability.MarkovChain.Examples.IntegerWalk.Invariant
 public import TauCeti.Topology.UnitInterval.Half
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: the nearest-neighbour walk on the integers
 
-Worked values for `TauCeti.Probability.integerWalk p`, which steps from `x` to `x + 1` with
-probability `p` and to `x - 1` with probability `q = 1 - p`.
+Worked values for {forward_lean}`TauCeti.Probability.integerWalk p`, which steps from $`x` to
+$`x + 1` with probability $`p` and to $`x - 1` with probability $`q = 1 - p`.
 
-* Two steps return to the starting state with probability `2pq`.
+* Two steps return to the starting state with probability $`2pq`.
 * Counting measure is invariant for the simple symmetric walk, yet the walk has no invariant
   probability and its mean return time is infinite: it is null recurrent. A characterization of
   positive recurrence through nonzero invariant measures, rather than invariant probabilities,
   would wrongly call it positive recurrent. Counting measure is invariant for the biased walks
   too, although they are transient.
-* For `p = 2/3` the walk is transient. It returns to its starting state with probability
-  `1 - |p - q| = 2/3`, and its diagonal Green function is the central-binomial series
-  `∑ C(2n, n) (pq)^n = 1 / √(1 - 4pq) = 3` with `pq = 2/9`, which is `1 / (1 - 2/3)`. Almost
-  every realization of this walk visits each integer only finitely often.
+* For $`p = 2/3` the walk is transient. It returns to its starting state with probability
+  $`1 - |p - q| = 2/3`, and its diagonal Green function is the central-binomial series
+  $`\sum_n \binom{2n}{n} (pq)^n = 1 / \sqrt{1 - 4pq} = 3` with $`pq = 2/9`, which is
+  $`1 / (1 - 2/3)`. Almost every realization of this walk visits each integer only finitely often.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §§1.6–1.7.
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. I, third
-  edition (1968), Chapter XI, for the return probability `1 - |p - q|`.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §§1.6–1.7.
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. I, third
+  edition (1968), Chapter XI, for the return probability $`1 - |p - q|`.
 -/
 
 public section
@@ -63,7 +66,7 @@ example : (∃ μ : Measure ℤ, μ ≠ 0 ∧ (integerWalk unitInterval.half).In
   ⟨⟨Measure.count, by simp, integerWalk_invariant_count _⟩, by simp [unitInterval.coe_half],
     integerWalk_not_isPositiveRecurrent _ 0⟩
 
-/-! ### The biased walk with `p = 2/3` -/
+/-! ### The biased walk with $`p = 2/3` -/
 
 section TwoThirds
 

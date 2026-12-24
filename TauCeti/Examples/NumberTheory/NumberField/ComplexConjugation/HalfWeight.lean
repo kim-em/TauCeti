@@ -10,27 +10,32 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Splitting
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests of place-constant functions with the conjugation relation
 
-`K = ℚ(i)`, here any `4`-th cyclotomic extension of `ℚ`, and a prime `p ≡ 3 mod 4`. The prime
-`p` is inert in `K`: it is unramified with inertia degree `2`, so by the splitting law of `ℚ(i)`
-(`TauCeti.NumberField.ncard_primesOver_eq_one_of_mod_four_eq_three`) a single place of `K` lies
-above `p`. A function `m` on the embeddings `K →+* Ω` with `m(c ∘ τ) + m(τ) = w` for every complex
-conjugation `c`, whose value at `τ` depends only on the place above `p` induced by `τ`, is
-therefore constant, and `2 m(τ) = w` on both embeddings: the half-weight conclusion of
-Lawrence–Venkatesh (§2.4, proof of Lemma 2.8) at an inert prime.
+$`K = \mathbb{Q}(i)`, here any $`4`-th cyclotomic extension of $`\mathbb{Q}`, and a prime
+$`p \equiv 3 \pmod 4`. The prime $`p` is inert in $`K`: it is unramified with inertia degree $`2`,
+so by the splitting law of $`\mathbb{Q}(i)`
+({name}`TauCeti.NumberField.ncard_primesOver_eq_one_of_mod_four_eq_three`) a single place of $`K`
+lies above $`p`. A function $`m` on the embeddings (ring homomorphisms from $`K` to $`\Omega`) with
+$`m(c \circ \tau) + m(\tau) = w` for every complex conjugation $`c`, whose value at $`\tau` depends
+only on the place above $`p` induced by $`\tau`, is therefore constant, and $`2 m(\tau) = w` on both
+embeddings: the half-weight conclusion of Lawrence–Venkatesh (§2.4, proof of Lemma 2.8) at an inert
+prime.
 
-At a prime `p ≡ 1 mod 4` the conclusion fails, so the hypothesis `p ≡ 3 mod 4` cannot be dropped:
-`p` splits into two places of `K`, and with `Ω = K`, the embedding `id` sent to one place and the
-complex conjugation to the other, the exponents `m(id) = 1`, `m(conj) = 0` (those of the CM
-elliptic curve with multiplication by `ℤ[i]`) satisfy `m(c ∘ τ) + m(τ) = 1` and are constant on
-places. The conclusion `2 m(τ) = 1` has no solution in `ℤ`, so the content is that exponents
-satisfying every other hypothesis with `w = 1` exist at such a prime.
+At a prime $`p \equiv 1 \pmod 4` the conclusion fails, so the hypothesis $`p \equiv 3 \pmod 4`
+cannot be dropped: $`p` splits into two places of $`K`, and with $`\Omega = K`, the embedding
+{name}`id` sent to one place and the complex conjugation to the other, the exponents
+$`m(\operatorname{id}) = 1`, $`m(\operatorname{conj}) = 0` (those of the CM elliptic curve with
+multiplication by $`\mathbb{Z}[i]`) satisfy $`m(c \circ \tau) + m(\tau) = 1` and are constant on
+places. The conclusion $`2 m(\tau) = 1` has no solution in $`\mathbb{Z}`, so the content is that
+exponents satisfying every other hypothesis with $`w = 1` exist at such a prime.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.4, proof of
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.4, proof of
   Lemma 2.8.
 -/
 
@@ -44,10 +49,10 @@ variable {K : Type*} [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
   {Ω : Type*} [Field Ω] [CharZero Ω] [Normal ℚ Ω]
   {A : Type*} [AddRightCancelMonoid A] {m : (K →+* Ω) → A} {w : A}
 
-/-- **`ℚ(i)` at `p ≡ 3 mod 4`: `2 m = w` on both embeddings.** Let `m` be a function on the
-embeddings `K →+* Ω` with `m(c ∘ τ) + m(τ) = w` for every complex conjugation `c`, constant on
-the fibres of a map `v` sending each embedding to a place of `K` above `p`. Then `2 m(τ) = w` for
-every `τ`. -/
+/-- *$`\mathbb{Q}(i)` at $`p \equiv 3 \pmod 4`: $`2 m = w` on both embeddings.* Let {lean}`m` be a
+function on the embeddings {lean}`K →+* Ω` with $`m(c \circ \tau) + m(\tau) = w` for every complex
+conjugation $`c`, constant on the fibres of a map {lean}`v` sending each embedding to a place of
+{lean}`K` above {lean}`p`. Then $`2 m(\tau) = w` for every {lean}`τ`. -/
 theorem two_nsmul_eq_of_mod_four_eq_three (p : ℕ) [Fact p.Prime] (h : p % 4 = 3)
     (hm : ∀ c ∈ complexConjugations Ω, ∀ τ, m ((c : Ω →+* Ω).comp τ) + m τ = w)
     (v : (K →+* Ω) → HeightOneSpectrum (𝓞 K))
@@ -66,16 +71,18 @@ theorem two_nsmul_eq_of_mod_four_eq_three (p : ℕ) [Fact p.Prime] (h : p % 4 = 
   nth_rewrite 1 [← hcτ]
   exact hm c hc τ
 
-/-! ### `ℚ(i)` at `p ≡ 1 mod 4` -/
+/-! ### $`\mathbb{Q}(i)` at $`p \equiv 1 \pmod 4` -/
 
 section Split
 
-/-- **The `p ≡ 3 mod 4` hypothesis of `two_nsmul_eq_of_mod_four_eq_three` is needed.** For
-`K = ℚ(i)`, `Ω = K`, `w = 1` and a prime `p ≡ 1 mod 4`, there are `m : (K →+* K) → ℤ` with
-`m(id) = 1` and `v` sending each embedding to a place above `p`, such that `m(c ∘ τ) + m(τ) = 1`
-for every complex conjugation `c` and `m` is constant on the fibres of `v`: every other hypothesis
-of `two_nsmul_eq_of_mod_four_eq_three` holds. Its conclusion `2 m(τ) = 1` fails for every `τ`,
-since `2 n = 1` has no solution `n : ℤ`; the content is the existence of `m` and `v`. -/
+/-- *The $`p \equiv 3 \pmod 4` hypothesis of {name}`two_nsmul_eq_of_mod_four_eq_three` is needed.*
+For $`K = \mathbb{Q}(i)`, $`\Omega = K`, $`w = 1` and a prime $`p \equiv 1 \pmod 4`, there are $`m`
+of type {lean}`(K →+* K) → ℤ` with $`m(\operatorname{id}) = 1` and $`v` sending each embedding to a
+place above {lean}`p`, such that $`m(c \circ \tau) + m(\tau) = 1` for every complex conjugation $`c`
+and $`m` is constant on the fibres of $`v`: every other hypothesis of
+{name}`two_nsmul_eq_of_mod_four_eq_three` holds. Its conclusion $`2 m(\tau) = 1` fails for every
+$`\tau`, since $`2 n = 1` has no solution $`n : \mathbb{Z}`; the content is the existence of $`m`
+and $`v`. -/
 theorem exists_not_two_nsmul_eq_of_mod_four_eq_one (p : ℕ) [Fact p.Prime] (h : p % 4 = 1) :
     ∃ (m : (K →+* K) → ℤ) (v : (K →+* K) → HeightOneSpectrum (𝓞 K)),
       (∀ c ∈ complexConjugations K, ∀ τ, m ((c : K →+* K).comp τ) + m τ = 1) ∧

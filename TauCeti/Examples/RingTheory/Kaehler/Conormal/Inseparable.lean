@@ -8,18 +8,22 @@ module
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.RingTheory.Ideal.Cotangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Check: the conormal map of `k[X] → k[X] / (X ^ p - t)` in characteristic `p`
+# Check: the conormal map of $`k[X] \to k[X] / (X^p - t)` in characteristic $`p`
 
-Tau Ceti's `KaehlerDifferential.kerCotangentToTensor_bijective_of_formallyEtale` says that for a
-surjection `P → S` with kernel `I` onto a formally étale `k`-algebra `S`, the conormal map
-`I/I² → S ⊗[P] Ω[P⁄k]` is bijective, identifying `I/I²` with `S ⊗[P] Ω[P⁄k]`. The formal
-étaleness cannot be dropped: for a field `k` of characteristic `p`, any `t : k` and
-`f = X ^ p - t`, the class of `f` spans `I/I²` for `I = (f)` and is nonzero, but it maps to
-`1 ⊗ df = 1 ⊗ p X ^ (p - 1) dX = 0`
-(`TauCeti.ConormalInseparableExample.not_injective_kerCotangentToTensor`). For `k = 𝔽_p(t)` the
-quotient `k[X] / (f)` is the inseparable field `k(t ^ (1 / p))`.
+Tau Ceti's
+{name (scope := "TauCeti.RingTheory.Kaehler.Conormal")}`KaehlerDifferential.kerCotangentToTensor_bijective_of_formallyEtale`
+says that for a surjection $`P \to S` with kernel $`I` onto a formally étale $`k`-algebra $`S`, the
+conormal map $`I/I^2 \to S \otimes_P \Omega_{P/k}` is bijective, identifying $`I/I^2` with
+$`S \otimes_P \Omega_{P/k}`. The formal étaleness cannot be dropped: for a field $`k` of
+characteristic $`p`, any $`t : k` and $`f = X^p - t`, the class of $`f` spans $`I/I^2` for
+$`I = (f)` and is nonzero, but it maps to $`1 \otimes df = 1 \otimes p X^{p - 1} dX = 0`
+({forward}`TauCeti.ConormalInseparableExample.not_injective_kerCotangentToTensor`). For
+$`k = \mathbb{F}_p(t)` the quotient $`k[X] / (f)` is the inseparable field $`k(t^{1 / p})`.
 -/
 
 public section
@@ -30,9 +34,9 @@ namespace TauCeti.ConormalInseparableExample
 
 variable {k : Type*} [Field k]
 
-/-- **Check.** In characteristic `p`, for `f = X ^ p - t`, the conormal map
-`(f) / (f)² → (k[X] / (f)) ⊗[k[X]] Ω[k[X]⁄k]` is not injective: it kills the nonzero class of `f`,
-since `df = p X ^ (p - 1) dX = 0`. -/
+/-- *Check.* In characteristic {lean}`p`, for $`f = X^p - t`, the conormal map
+$`(f) / (f)^2 \to (k[X] / (f)) \otimes_{k[X]} \Omega_{k[X]/k}` is not injective: it kills the
+nonzero class of $`f`, since $`df = p X^{p - 1} dX = 0`. -/
 theorem not_injective_kerCotangentToTensor (p : ℕ) [Fact p.Prime] [CharP k p] (t : k) :
     ¬ Function.Injective
       (kerCotangentToTensor k k[X] (k[X] ⧸ Ideal.span {X ^ p - C t})) := by

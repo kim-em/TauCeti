@@ -11,16 +11,19 @@ import Mathlib.Data.ZMod.QuotientRing
 public import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.RingTheory.Flat.TorsionFree
 
+set_option doc.verso true
+
 /-!
 # Checks for complete flatness
 
-For a prime `p`, `ℤ` is `p`-completely faithfully flat over itself, being faithfully flat, but it
-is not derived `p`-complete: the series `∑ (-p)ʲ`, whose sum would be `1 / (1 + p)`, has no sum
-in `ℤ`. So complete flatness does not imply completeness. The `p`-adic integers `ℤ_p` are
-`p`-completely faithfully flat over `ℤ`: they are torsion-free, hence flat, and `ℤ_p / p = F_p` is
-a nonzero vector space over `F_p`, although `ℤ_p` is not faithfully flat over `ℤ`, as
-`ℤ_p / q = 0` for primes `q ≠ p`. On the other hand `F_p = ℤ/(p)` is not `p`-completely flat
-over `ℤ`, as `Tor_1^ℤ(F_p, F_p) ≠ 0`.
+For a prime $`p`, $`\mathbb{Z}` is $`p`-completely faithfully flat over itself, being faithfully
+flat, but it is not derived $`p`-complete: the series $`\sum_j (-p)^j`, whose sum would be
+$`1 / (1 + p)`, has no sum in $`\mathbb{Z}`. So complete flatness does not imply completeness. The
+$`p`-adic integers $`\mathbb{Z}_p` are $`p`-completely faithfully flat over $`\mathbb{Z}`: they are
+torsion-free, hence flat, and $`\mathbb{Z}_p / p = F_p` is a nonzero vector space over $`F_p`,
+although $`\mathbb{Z}_p` is not faithfully flat over $`\mathbb{Z}`, as $`\mathbb{Z}_p / q = 0` for
+primes $`q \ne p`. On the other hand $`F_p = \mathbb{Z}/(p)` is not $`p`-completely flat over
+$`\mathbb{Z}`, as $`\operatorname{Tor}_1^{\mathbb{Z}}(F_p, F_p) \ne 0`.
 -/
 
 namespace TauCeti.Examples
@@ -67,8 +70,9 @@ example : ¬ IsDerivedComplete (Ideal.span {(p : ℤ)}) ℤ := by
   have := hp.out.two_le
   rcases Int.eq_one_or_neg_one_of_mul_eq_one h1 with h2 | h2 <;> omega
 
-/-- `ℤ_p` is `p`-completely faithfully flat over `ℤ`: it is flat, being torsion-free, and the
-reduction `F_p ⊗ ℤ_p` is a nonzero `F_p`-vector space, as it maps onto `ZMod p`. -/
+/-- $`\mathbb{Z}_p` is {lean}`p`-completely faithfully flat over $`\mathbb{Z}`: it is flat, being
+torsion-free, and the reduction $`F_p \otimes \mathbb{Z}_p` is a nonzero $`F_p`-vector space, as it
+maps onto {lean}`ZMod p`. -/
 public theorem isCompletelyFaithfullyFlatModule_padicInt :
     IsCompletelyFaithfullyFlatModule ℤ (Ideal.span {(p : ℤ)}) (ModuleCat.of ℤ ℤ_[p]) := by
   have : (Ideal.span {(p : ℤ)}).IsMaximal :=

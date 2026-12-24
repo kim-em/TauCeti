@@ -7,17 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Charpoly
 
+set_option doc.verso true
+
 /-!
 # Checks for the Frobenius identities
 
-These are algebraic checks of the identity `P_ρ(g)(s(g)) = 0`, `P_ρ(g) = det(X - ρ(g))`, proved
-on `G_F` from its Frobenius lifts in `TauCeti.ContinuousRep.aeval_charpoly_eq_zero_of_frobenius`.
+These are algebraic checks of the identity $`P_{\rho}(g)(s(g)) = 0`,
+$`P_{\rho}(g) = \det(X - \rho(g))`, proved on $`G_F` from its Frobenius lifts in
+{name (scope := "TauCeti.NumberTheory.GaloisRepresentation.FrobeniusRecognition.Identity")}`TauCeti.ContinuousRep.aeval_charpoly_eq_zero_of_frobenius`.
 
-* For `s = ρ` the identity is Cayley–Hamilton at every group element.
-* For `ρ` trivial of rank `m`, `P_ρ(g)(s(g)) = (s(g) - 1) ^ m`. When `m ≥ 2` every `s` with
-  `(s(g) - 1) ^ 2 = 0`, such as a nontrivial unipotent representation of rank two, satisfies the
-  identity, so annihilation alone does not force `s` to be semisimple; when `m = 1` the identity
-  forces `s(g) = 1`.
+* For $`s = \rho` the identity is Cayley–Hamilton at every group element.
+* For $`\rho` trivial of rank $`m`, $`P_{\rho}(g)(s(g)) = (s(g) - 1)^m`. When $`m \ge 2` every $`s`
+  with $`(s(g) - 1)^2 = 0`, such as a nontrivial unipotent representation of rank two, satisfies the
+  identity, so annihilation alone does not force $`s` to be semisimple; when $`m = 1` the identity
+  forces $`s(g) = 1`.
 -/
 
 public section

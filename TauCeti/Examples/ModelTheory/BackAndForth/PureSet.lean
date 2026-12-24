@@ -10,15 +10,18 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Data.Set.Finite.Range
 
+set_option doc.verso true
+
 /-!
 # Regression examples: back-and-forth levels separate finite pure sets from infinite ones
 
-Through public statements only, these examples check for the pure sets `ℕ` and `Fin 3`:
+Through public statements only, these examples check for the pure sets $`\mathbb{N}` and
+{lean}`Fin 3`:
 
-* their empty tuples are back-and-forth equivalent at level `3` but not at level `4`;
-* they are not equivalent at level `ω`, although they are at every finite level up to `3`;
-* in `ℕ`, a tuple and a tuple with a different equality pattern are inequivalent already at
-  level zero, while two injective tuples of the same length are equivalent at every level.
+* their empty tuples are back-and-forth equivalent at level $`3` but not at level $`4`;
+* they are not equivalent at level $`\omega`, although they are at every finite level up to $`3`;
+* in $`\mathbb{N}`, a tuple and a tuple with a different equality pattern are inequivalent already
+  at level zero, while two injective tuples of the same length are equivalent at every level.
 -/
 
 open FirstOrder TauCeti

@@ -7,18 +7,21 @@ module
 
 import TauCeti.ModelTheory.Infinitary.Theory
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the conjunction of a countable theory
 
-These examples exercise countable `L_{ω₁ω}` theories from a downstream module, through public
-statements only:
+These examples exercise countable $`L_{\omega_1\omega}` theories from a downstream module, through
+public statements only:
 
 * the conjunction of the empty theory holds in every structure, including the empty one, since
-  every index of the carrier codes no sentence and carries `⊤`;
+  every index of the carrier codes no sentence and carries $`\top`;
 * the conjunction of a single sentence is equivalent to that sentence;
-* the conjunction of `{φ, ⊥}` holds in no structure;
-* adding constants preserves modelhood: a structure is a model of an `L`-theory exactly when its
-  `L[[ℕ]]`-expansion, under any interpretation of the constants, is a model of the image theory.
+* the conjunction of $`\{\varphi, \bot\}` holds in no structure;
+* adding constants preserves modelhood: a structure is a model of an $`L`-theory exactly when its
+  $`L[[\mathbb{N}]]`-expansion, under any interpretation of the constants, is a model of the image
+  theory.
 -/
 
 universe u v w

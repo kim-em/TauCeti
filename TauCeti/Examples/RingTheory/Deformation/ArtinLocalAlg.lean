@@ -10,15 +10,19 @@ public import TauCeti.RingTheory.Deformation.ArtinLocalAlg
 public import TauCeti.RingTheory.Polynomial.Truncated.Basic
 import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # Checks for the Artinian coefficient category
 
-The rings `ℤ ⧸ p ^ (n + 1)`, reduced modulo `p`, are objects of the Artinian coefficient category
-over `ℤ` with residue field `𝔽_p`, so its objects need not be algebras over a field. The truncated
-polynomial ring `k[x] ⧸ (x ^ 3)` is an object over `k` whose augmentation is not a small extension:
-its kernel `(x)` is principal and nonzero, but is not killed by the maximal ideal, as `x ^ 2 ≠ 0`.
-The dual numbers, by contrast, give a small extension (`isSmallExtension_toResidue_dualNumbers`).
-The fibre product `k[ε] ×_k k[ε]` exists, as `k[ε] → k` is surjective.
+The rings $`\mathbb{Z} / p^{n + 1}`, reduced modulo $`p`, are objects of the Artinian coefficient
+category over $`\mathbb{Z}` with residue field $`\mathbb{F}_p`, so its objects need not be algebras
+over a field. The truncated polynomial ring $`k[x] / (x^3)` is an object over $`k` whose
+augmentation is not a small extension: its kernel $`(x)` is principal and nonzero, but is not killed
+by the maximal ideal, as $`x^2 \ne 0`. The dual numbers, by contrast, give a small extension
+({name (full := TauCeti.Deformation.ArtinLocalAlg.isSmallExtension_toResidue_dualNumbers)}`isSmallExtension_toResidue_dualNumbers`).
+The fibre product $`k[\varepsilon] \times_k k[\varepsilon]` exists, as $`k[\varepsilon] \to k` is
+surjective.
 -/
 
 public section
@@ -38,7 +42,7 @@ example (p n : ℕ) [Fact p.Prime] :
   ⟨(isArtinian_of_finite : IsArtinianRing (ZMod (p ^ (n + 1)))),
     (inferInstance : IsLocalRing (ZMod (p ^ (n + 1)))), ZMod.ringHom_surjective _⟩
 
-/-- `k[x] ⧸ (x ^ 3)` is an Artinian ring, being finite over `k`. -/
+/-- $`k[x] / (x^3)` is an Artinian ring, being finite over {lean}`k`. -/
 theorem isArtinianRing_cube (k : Type*) [Field k] :
     IsArtinianRing (AdjoinRoot (X ^ 3 : k[X])) :=
   have := (monic_X_pow 3).finite_adjoinRoot (R := k)
@@ -46,7 +50,8 @@ theorem isArtinianRing_cube (k : Type*) [Field k] :
 
 attribute [local instance] isArtinianRing_cube
 
-/-- The truncated polynomial ring `k[x] ⧸ (x ^ 3)`, augmented by `x ↦ 0`, as an object of `C_k`. -/
+/-- The truncated polynomial ring $`k[x] / (x^3)`, augmented by $`x \mapsto 0`, as an object of
+$`C_k`. -/
 -- Exposed because the carrier of `cube k` is `k[x] ⧸ (x ^ 3)` by definitional unfolding.
 @[expose] noncomputable def cube (k : Type*) [Field k] : ArtinLocalAlg k k :=
   mk' (AdjoinRoot (X ^ 3 : k[X])) (AdjoinRoot.liftAlgHom _ (AlgHom.id k k) 0 (by simp))

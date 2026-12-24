@@ -8,23 +8,26 @@ module
 import Mathlib.Basic.Complex.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.RelevantPair.Rescaling
 
+set_option doc.verso true
+
 /-!
 # Regression examples: relevant pairs of hermitian spaces
 
-These examples exercise `TauCeti.SignedHermitianSpace.IsRelevantPair` and
-`TauCeti.SignedHermitianSpace.RelevantFrame` over the split algebra `ℚ × ℚ`, whose involution
-exchanges the factors:
+These examples exercise {name}`TauCeti.SignedHermitianSpace.IsRelevantPair` and
+{name}`TauCeti.SignedHermitianSpace.RelevantFrame` over the split algebra
+$`\mathbb{Q} \times \mathbb{Q}`, whose involution exchanges the factors:
 
-* the zero space in the line `⟨1⟩` is a relevant pair of codimension `1` (`r = 0`), so relevance
-  allows a smaller space of rank zero;
-* the zero space in `H ⊥ ⟨1⟩` is a relevant pair of codimension `3` (`r = 1`), and the frame
-  gives rank `3`;
-* on the split line `⟨1⟩`, the nonzero vector `(1, 0)` has norm `0`, so it is the line vector of
-  no frame, whereas `(1, 1)` has norm `1` and `(2, 1)` has norm `2`.
+* the zero space in the line $`\langle1\rangle` is a relevant pair of codimension $`1` ($`r = 0`),
+  so relevance allows a smaller space of rank zero;
+* the zero space in $`H \bot \langle1\rangle` is a relevant pair of codimension $`3` ($`r = 1`), and
+  the frame gives rank $`3`;
+* on the split line $`\langle1\rangle`, the nonzero vector $`(1, 0)` has norm $`0`, so it is the
+  line vector of no frame, whereas $`(1, 1)` has norm $`1` and $`(2, 1)` has norm $`2`.
 
-Over `ℂ` with complex conjugation, negating the forms (rescaling by `c = -1`) keeps the zero space
-in `H ⊥ ⟨1⟩` a relevant pair, and sends the line vector of its standard frame, of norm `1`, to a
-line vector of norm `-1`: rescaling by `-1` exchanges the two signs of the line.
+Over $`\mathbb{C}` with complex conjugation, negating the forms (rescaling by $`c = -1`) keeps the
+zero space in $`H \bot \langle1\rangle` a relevant pair, and sends the line vector of its standard
+frame, of norm $`1`, to a line vector of norm $`-1`: rescaling by $`-1` exchanges the two signs of
+the line.
 -/
 
 open Module TauCeti SignedHermitianSpace

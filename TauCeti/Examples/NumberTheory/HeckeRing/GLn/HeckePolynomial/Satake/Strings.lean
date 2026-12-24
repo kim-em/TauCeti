@@ -7,13 +7,15 @@ module
 
 import TauCeti.NumberTheory.HeckeRing.GLn.HeckePolynomial.Satake.Strings
 
+set_option doc.verso true
+
 /-!
 # Repeated and complementary Satake roots in rank two
 
-One length-two block of the trivial character at `q = 4` has roots `4` and `1`.
+One length-two block of the trivial character at $`q = 4` has roots $`4` and $`1`.
 Two singleton blocks of the same character give a repeated root without
 twists. Opposite twists of magnitude one quarter give tops with equal arguments and
-squared norms whose product is `16`.
+squared norms whose product is $`16`.
 -/
 
 open TauCeti

@@ -8,24 +8,34 @@ module
 public import TauCeti.Examples.RepresentationTheory.CharacterTable.Glauberman.NormalizedExtension.Quaternion
 public import TauCeti.RepresentationTheory.Character.Twist
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.CanonicalExtension.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks for Glauberman's canonical extension over `SL(2, 3) = Q₈ ⋊ C₃`
+# Checks for Glauberman's canonical extension over $`\operatorname{SL}(2, 3) = Q_8 \rtimes C_3`
 
-Let `χ₂` be the character of the two-dimensional complex representation
-`TauCeti.quaternionGroupTwoRep` of `Q₈ = QuaternionGroup 2`, and let `C₃` act on `Q₈` through the
-automorphism `quaternionCycle`, `i ↦ j ↦ k ↦ i`, so that `Q₈ ⋊ C₃ ≅ SL(2, 3)`. These examples
-check Glauberman's canonical extension (`TauCeti.existsUnique_canonicalExtension`) and its values
-(`TauCeti.canonicalExtension_values`) in this case.
+Let {forward (full := TauCeti.Examples.RepresentationTheory.CanonicalExtensionQuaternion.χ₂)}`χ₂` be
+the character of the two-dimensional complex representation {name}`TauCeti.quaternionGroupTwoRep` of
+{forward_lean}`Q₈ = QuaternionGroup 2`, and let $`C_3` act on $`Q_8` through the automorphism
+{name}`TauCeti.Examples.RepresentationTheory.Automorphism.quaternionCycle`,
+$`i \mapsto j \mapsto k \mapsto i`, so that $`Q_8 \rtimes C_3 \cong \operatorname{SL}(2, 3)`. These
+examples check Glauberman's canonical extension ({name}`TauCeti.existsUnique_canonicalExtension`)
+and its values ({name}`TauCeti.canonicalExtension_values`) in this case.
 
-* The canonical extension `ψ` of `χ₂` is the character of the normalized extension of
-  `quaternionGroupTwoRep`, the natural representation of `SL(2, 3)` on `ℂ²`: its value at the
-  generator `s` of `C₃`, an element of order `3`, is `-1`.
-* For a linear character `λ ≠ 1` of `C₃`, the extension `ψ λ` of `χ₂` is afforded by the twist
-  `Representation.charTwist` of the natural representation by `λ`, on which `s` acts with
-  determinant `λ(s)² ≠ 1`, and it is not canonical.
-* The values of `ψ` are rational; it takes the values `2, -2, 0, -1, 1` at `1`, `-1`, `i`, `s`
-  and `-s`. For `λ(s) = ω` a primitive cube root of unity, `ψ λ` takes the value `-ω ∉ ℤ` at `s`.
+* The canonical extension $`\psi` of
+  {forward (full := TauCeti.Examples.RepresentationTheory.CanonicalExtensionQuaternion.χ₂)}`χ₂` is
+  the character of the normalized extension of
+  {forward_lean (ns := TauCeti.Examples.RepresentationTheory.CanonicalExtensionQuaternion)}`quaternionGroupTwoRep`,
+  the natural representation of $`\operatorname{SL}(2, 3)` on $`\mathbb{C}^2`: its value at the
+  generator $`s` of $`C_3`, an element of order $`3`, is $`-1`.
+* For a linear character $`\lambda \ne 1` of $`C_3`, the extension $`\psi(\lambda)` of
+  {forward (full := TauCeti.Examples.RepresentationTheory.CanonicalExtensionQuaternion.χ₂)}`χ₂` is
+  afforded by the twist {name}`Representation.charTwist` of the natural representation by
+  $`\lambda`, on which $`s` acts with determinant $`\lambda(s)^2 \ne 1`, and it is not canonical.
+* The values of $`\psi` are rational; it takes the values $`2, -2, 0, -1, 1` at $`1`, $`-1`, $`i`,
+  $`s` and $`-s`. For $`\lambda(s) = \omega` a primitive cube root of unity, $`\psi(\lambda)` takes
+  the value $`-\omega \notin \mathbb{Z}` at $`s`.
 -/
 
 public section
@@ -36,32 +46,33 @@ namespace TauCeti.Examples.RepresentationTheory.CanonicalExtensionQuaternion
 
 open Automorphism SU2 NormalizedExtensionQuaternion
 
-/-- `SL(2, 3)` as `Q₈ ⋊ C₃`, with `C₃` acting through `quaternionCycle`. -/
+/-- $`\operatorname{SL}(2, 3)` as $`Q_8 \rtimes C_3`, with $`C_3` acting through
+{name}`quaternionCycle`. -/
 abbrev SL23 : Type := QuaternionGroup 2 ⋊[quaternionCycleGroup.subtype] quaternionCycleGroup
 
-/-- The character `χ₂` of the two-dimensional representation of `Q₈`. -/
+/-- The character {name}`χ₂` of the two-dimensional representation of $`Q_8`. -/
 noncomputable abbrev χ₂ : QuaternionGroup 2 → ℂ := quaternionGroupTwoRep.character
 
-/-- `χ₂` is an irreducible character of `Q₈`. -/
+/-- {name}`χ₂` is an irreducible character of $`Q_8`. -/
 theorem χ₂_mem_irreducibleCharacters : χ₂ ∈ irreducibleCharacters ℂ (QuaternionGroup 2) :=
   character_mem_irreducibleCharacters quaternionGroupTwoRep
 
-/-- `|Q₈| = 8` and `|C₃| = 3` are coprime. -/
+/-- $`|Q_8| = 8` and $`|C_3| = 3` are coprime. -/
 theorem coprime_card : (Nat.card (QuaternionGroup 2)).Coprime (Nat.card quaternionCycleGroup) := by
   rw [Nat.card_zpowers, Automorphism.orderOf_quaternionCycle, Nat.card_eq_fintype_card,
     QuaternionGroup.card]
   decide
 
-/-- The character of an extension `ρ'` of `quaternionGroupTwoRep` to `SL(2, 3)` restricts to `χ₂`
-on `Q₈`. -/
+/-- The character of an extension {lean}`ρ'` of {name}`quaternionGroupTwoRep` to
+$`\operatorname{SL}(2, 3)` restricts to {name}`χ₂` on $`Q_8`. -/
 theorem character_comp_inl (ρ' : Representation ℂ SL23 (Fin 2 → ℂ))
     (h : ∀ g, ρ' (inl g) = quaternionGroupTwoRep g) : ρ'.character ∘ inl = χ₂ := by
   rw [← Representation.character_comp,
     show ρ'.comp inl = quaternionGroupTwoRep from MonoidHom.ext h]
 
-/-- **A normalized extension affords a canonical extension.** If `ρ'` extends
-`quaternionGroupTwoRep` to `SL(2, 3)` and `C₃` acts with determinant `1`, the character of `ρ'` is
-a canonical extension of `χ₂`. -/
+/-- *A normalized extension affords a canonical extension.* If {lean}`ρ'` extends
+{name}`quaternionGroupTwoRep` to $`\operatorname{SL}(2, 3)` and $`C_3` acts with determinant $`1`,
+the character of {lean}`ρ'` is a canonical extension of {name}`χ₂`. -/
 theorem isCanonicalExtension_character (ρ' : Representation ℂ SL23 (Fin 2 → ℂ))
     (h : ∀ g, ρ' (inl g) = quaternionGroupTwoRep g) (hd : ∀ s, (ρ' (inr s)).det = 1) :
     IsCanonicalExtension quaternionCycleGroup.subtype χ₂ ρ'.character := by
@@ -70,7 +81,8 @@ theorem isCanonicalExtension_character (ρ' : Representation ℂ SL23 (Fin 2 →
     (hc ▸ χ₂_mem_irreducibleCharacters)
   exact isCanonicalExtension_iff.2 ⟨character_mem_irreducibleCharacters ρ', hc, 2, ρ', rfl, hd⟩
 
-/-- The character of `ρ'` at `-s = inl (a 2) * inr s`, for the generator `s` of `C₃`, is `1`. -/
+/-- The character of {lean}`ρ'` at $`-s = \operatorname{inl}(a(2)) \cdot \operatorname{inr}(s)`, for
+the generator $`s` of $`C_3`, is $`1`. -/
 theorem character_inl_a_two_mul_inr_cycleGen (ρ' : Representation ℂ SL23 (Fin 2 → ℂ))
     (h : ∀ g, ρ' (inl g) = quaternionGroupTwoRep g) (hd : (ρ' (inr cycleGen)).det = 1) :
     ρ'.character (inl (a 2) * inr cycleGen) = 1 := by
@@ -80,20 +92,20 @@ theorem character_inl_a_two_mul_inr_cycleGen (ρ' : Representation ℂ SL23 (Fin
   rw [Representation.character, hneg, map_neg, ← Representation.character,
     character_inr_cycleGen ρ' h hd, neg_neg]
 
-/-- The normalized extension of `quaternionGroupTwoRep` to `SL(2, 3)`. -/
+/-- The normalized extension of {name}`quaternionGroupTwoRep` to $`\operatorname{SL}(2, 3)`. -/
 noncomputable def naturalRep : Representation ℂ SL23 (Fin 2 → ℂ) :=
   existsUnique_extension_quaternionCycleGroup.exists.choose
 
-/-- `naturalRep` extends `quaternionGroupTwoRep`. -/
+/-- {name}`naturalRep` extends {name}`quaternionGroupTwoRep`. -/
 theorem naturalRep_inl (g : QuaternionGroup 2) : naturalRep (inl g) = quaternionGroupTwoRep g :=
   existsUnique_extension_quaternionCycleGroup.exists.choose_spec.1 g
 
-/-- `C₃` acts on `naturalRep` with determinant `1`. -/
+/-- $`C_3` acts on {name}`naturalRep` with determinant $`1`. -/
 theorem det_naturalRep_inr (s : quaternionCycleGroup) : (naturalRep (inr s)).det = 1 :=
   existsUnique_extension_quaternionCycleGroup.exists.choose_spec.2 s
 
-/-- **The canonical extension of `χ₂` is the character of the natural representation** of
-`SL(2, 3)`, the normalized extension of `quaternionGroupTwoRep`. -/
+/-- *The canonical extension of {name}`χ₂` is the character of the natural representation* of
+$`\operatorname{SL}(2, 3)`, the normalized extension of {name}`quaternionGroupTwoRep`. -/
 theorem isCanonicalExtension_iff_eq {ψ : SL23 → ℂ} :
     IsCanonicalExtension quaternionCycleGroup.subtype χ₂ ψ ↔ ψ = naturalRep.character := by
   have h₀ := isCanonicalExtension_character naturalRep naturalRep_inl det_naturalRep_inr
@@ -101,17 +113,17 @@ theorem isCanonicalExtension_iff_eq {ψ : SL23 → ℂ} :
   exact (existsUnique_canonicalExtension coprime_card χ₂_mem_irreducibleCharacters
     fun s g ↦ character_quaternionGroupTwoRep_mulAut_apply _ g).unique hψ h₀
 
-/-- **The canonical extension `ψ` of `χ₂` takes the value `-1` at the generator of `C₃`**, an
+/-- *The canonical extension `ψ` of `χ₂` takes the value `-1` at the generator of `C₃`*, an
 element of order `3` of `SL(2, 3)`. -/
 example {ψ : SL23 → ℂ} (hψ : IsCanonicalExtension quaternionCycleGroup.subtype χ₂ ψ) :
     ψ (inr cycleGen) = -1 := by
   rw [isCanonicalExtension_iff_eq.1 hψ]
   exact character_inr_cycleGen _ naturalRep_inl (det_naturalRep_inr _)
 
-/-! ### The other extensions `ψ λ` -/
+/-! ## The other extensions $`\psi(\lambda)` -/
 
-/-- **For `λ ≠ 1`, the generator of `C₃` acts on the twist of `naturalRep` by `λ` with
-determinant `λ(s)² ≠ 1`.** -/
+/-- *For $`\lambda \ne 1`, the generator of $`C_3` acts on the twist of {name}`naturalRep` by
+$`\lambda` with determinant $`\lambda(s)^2 \ne 1`.* -/
 theorem det_charTwist_naturalRep_inr_cycleGen_ne_one {χ : quaternionCycleGroup →* ℂˣ}
     (hχ : χ ≠ 1) :
     (Representation.charTwist (χ.comp rightHom) naturalRep (inr cycleGen)).det ≠ 1 := by
@@ -127,7 +139,7 @@ theorem det_charTwist_naturalRep_inr_cycleGen_ne_one {χ : quaternionCycleGroup 
   have h2' : χ cycleGen ^ 2 = 1 := Units.ext (by simpa using h2)
   exact hgen ((pow_eq_one_iff_of_coprime (by norm_num : Nat.Coprime 3 2)).1 ⟨h3, h2'⟩)
 
-/-- **`ψ λ` extends `χ₂` but is not canonical for `λ ≠ 1`**: it is afforded by the twist of
+/-- *`ψ λ` extends `χ₂` but is not canonical for `λ ≠ 1`*: it is afforded by the twist of
 `naturalRep` by `λ`, on which the generator of `C₃` acts with determinant `λ(s)² ≠ 1`. -/
 example {χ : quaternionCycleGroup →* ℂˣ} (hχ : χ ≠ 1) :
     (Representation.charTwist (χ.comp rightHom) naturalRep).character ∘ inl = χ₂ ∧
@@ -138,7 +150,7 @@ example {χ : quaternionCycleGroup →* ℂˣ} (hχ : χ ≠ 1) :
 
 /-! ### Values -/
 
-/-- **The values of the canonical extension `ψ` of `χ₂` are rational** (Glauberman 1968,
+/-- *The values of the canonical extension `ψ` of `χ₂` are rational* (Glauberman 1968,
 Theorem 2 (b), p. 1470, through `TauCeti.canonicalExtension_values`): `χ₂` takes only the values
 `2, -2, 0`, so `ℚ(ψ) = ℚ(χ₂) = ℚ`. -/
 example (x : SL23) : ∃ q : ℚ, naturalRep.character x = q := by
@@ -157,7 +169,7 @@ example (x : SL23) : ∃ q : ℚ, naturalRep.character x = q := by
   obtain ⟨q, hq⟩ := hx
   exact ⟨q, hq.symm⟩
 
-/-- **Values `2, -2, 0, -1, 1`**: the canonical extension `ψ` of `χ₂` takes these values at `1`,
+/-- *Values `2, -2, 0, -1, 1`*: the canonical extension `ψ` of `χ₂` takes these values at `1`,
 `-1 = inl (a 2)`, `i = inl (a 1)`, the generator `s` of `C₃` and `-s`. -/
 example : naturalRep.character 1 = 2 ∧ naturalRep.character (inl (a 2)) = -2 ∧
     naturalRep.character (inl (a 1)) = 0 ∧ naturalRep.character (inr cycleGen) = -1 ∧
@@ -172,7 +184,7 @@ example : naturalRep.character 1 = 2 ∧ naturalRep.character (inl (a 2)) = -2 �
   · simp [hinl]
   · simp [hinl]
 
-/-- **`ψ λ` is not integer-valued on `C₃`**, unlike the canonical extension
+/-- *`ψ λ` is not integer-valued on `C₃`*, unlike the canonical extension
 (`TauCeti.IsCanonicalExtension.exists_int_eq_apply_inr`): for `λ(s) = ω` a primitive cube root of
 unity, the character `ψ λ` takes the value `-ω ∉ ℤ` at the generator `s` of `C₃`. -/
 example {χ : quaternionCycleGroup →* ℂˣ} {ω : ℂ} (hω : IsPrimitiveRoot ω 3)

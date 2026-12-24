@@ -12,24 +12,27 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.DecimalBounds
 import TauCeti.Probability.Distributions.Gaussian.Quantile
 
+set_option doc.verso true
+
 /-!
 # Decimal checks for the Gaussian isoperimetric function
 
-With `φ = gaussianPDFReal 0 1`, `Φ = cdf (gaussianReal 0 1)`, `Φ⁻¹` its quantile and
-`I = φ ∘ Φ⁻¹` (`TauCeti.Probability.gaussianIsoperimetricProfile`):
+With $`\varphi = \operatorname{gaussianPDFReal}(0, 1)`,
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`, $`\Phi^{-1}` its quantile and
+$`I = \varphi \circ \Phi^{-1}` ({name}`TauCeti.Probability.gaussianIsoperimetricProfile`):
 
-* `Φ⁻¹(1/3) = −0.430727` and `I(1/3) = I(2/3) = 0.363600`;
-* `I'(0.3) = −Φ⁻¹(0.3) = 0.524401` and `I''(0.3) = −1/I(0.3) = −2.876104`, up to `10⁻⁶`;
-* `Φ(1) = 0.841345`, `1 − Φ(√1.5) = 0.110336` and `(2π)⁻¹ = 0.159155`.
+* $`\Phi^{-1}(1/3) = -0.430727` and $`I(1/3) = I(2/3) = 0.363600`;
+* $`I'(0.3) = -\Phi^{-1}(0.3) = 0.524401` and $`I''(0.3) = -1/I(0.3) = -2.876104`, up to $`10^{-6}`;
+* $`\Phi(1) = 0.841345`, $`1 - \Phi(\sqrt{1.5}) = 0.110336` and $`(2\pi)^{-1} = 0.159155`.
 
-Each value `v` is checked as `|x − v| < 5 · 10⁻⁷`, or `< 10⁻⁶` where stated. Quantiles are
-located by evaluating `Φ` at two decimal points around them, through partial sums of the
+Each value $`v` is checked as $`|x - v| < 5 \cdot 10^{-7}`, or $`< 10^{-6}` where stated. Quantiles
+are located by evaluating $`\Phi` at two decimal points around them, through partial sums of the
 alternating error-function series
-(`TauCeti.Probability.mul_sum_range_two_mul_le_cdf_gaussianReal_sub_half`,
-`TauCeti.Probability.cdf_gaussianReal_sub_half_le_mul_sum_range_two_mul_add_one`); values of `φ`
-at an unknown point come from its values at decimal points of larger and smaller modulus
-(`TauCeti.Probability.gaussianPDFReal_le_of_sq_le`,
-`TauCeti.Probability.gaussianPDFReal_zero_one_bounds`).
+({name}`TauCeti.Probability.mul_sum_range_two_mul_le_cdf_gaussianReal_sub_half`,
+{name}`TauCeti.Probability.cdf_gaussianReal_sub_half_le_mul_sum_range_two_mul_add_one`); values of
+$`\varphi` at an unknown point come from its values at decimal points of larger and smaller modulus
+({name}`TauCeti.Probability.gaussianPDFReal_le_of_sq_le`,
+{name}`TauCeti.Probability.gaussianPDFReal_zero_one_bounds`).
 -/
 
 open Finset ProbabilityTheory Real Set TauCeti.Probability
@@ -38,7 +41,7 @@ public noncomputable section
 
 namespace TauCeti.Examples.GaussianIsoperimetryDecimal
 
-/-- A lower bound on `Φ(r)` from the first ten terms of the error-function series. -/
+/-- A lower bound on $`\Phi(r)` from the first ten terms of the error-function series. -/
 private theorem le_cdf {r c : ℝ} (hr : 0 ≤ r) (hr6 : r ^ 2 ≤ 6)
     (hsum : 0 ≤ ∑ i ∈ range (2 * 5), (-1) ^ i * (r ^ 2 / 2) ^ i / (i.factorial * (2 * i + 1)))
     (hc : c ≤ 1 / 2 + r * 0.39894228 *
@@ -50,7 +53,7 @@ private theorem le_cdf {r c : ℝ} (hr : 0 ≤ r) (hr6 : r ^ 2 ≤ 6)
   generalize (√(2 * π))⁻¹ = s at hlo h1
   nlinarith [mul_le_mul_of_nonneg_left h1.le (mul_nonneg hr hsum)]
 
-/-- An upper bound on `Φ(r)` from the first eleven terms of the error-function series. -/
+/-- An upper bound on $`\Phi(r)` from the first eleven terms of the error-function series. -/
 private theorem cdf_le {r c : ℝ} (hr : 0 ≤ r) (hr6 : r ^ 2 ≤ 6)
     (hsum : 0 ≤ ∑ i ∈ range (2 * 5 + 1),
       (-1) ^ i * (r ^ 2 / 2) ^ i / (i.factorial * (2 * i + 1)))
@@ -63,7 +66,7 @@ private theorem cdf_le {r c : ℝ} (hr : 0 ≤ r) (hr6 : r ^ 2 ≤ 6)
   generalize (√(2 * π))⁻¹ = s at hhi h2
   nlinarith [mul_le_mul_of_nonneg_left h2.le (mul_nonneg hr hsum)]
 
-/-- A quantile lies strictly between two points where `Φ` is below and above the level. -/
+/-- A quantile lies strictly between two points where $`\Phi` is below and above the level. -/
 private theorem quantile_mem_Ioo {u a b : ℝ} (hu : u ∈ Set.Ioo 0 1)
     (ha : cdf (gaussianReal 0 1) a < u) (hb : u < cdf (gaussianReal 0 1) b) :
     (gaussianReal 0 1).quantile u ∈ Set.Ioo a b := by
@@ -72,7 +75,7 @@ private theorem quantile_mem_Ioo {u a b : ℝ} (hu : u ∈ Set.Ioo 0 1)
   rw [← hq] at ha hb
   exact ⟨hm.lt_iff_lt.1 ha, hm.lt_iff_lt.1 hb⟩
 
-/-- `Φ⁻¹(1/3)` lies in `(−0.4307275, −0.4307265)`. -/
+/-- $`\Phi^{-1}(1/3)` lies in $`(-0.4307275, -0.4307265)`. -/
 private theorem quantile_one_third_mem :
     (gaussianReal 0 1).quantile (1 / 3) ∈ Set.Ioo (-0.4307275 : ℝ) (-0.4307265) := by
   refine quantile_mem_Ioo (by norm_num) ?_ ?_ <;> rw [cdf_gaussianReal_zero_one_neg]
@@ -83,14 +86,14 @@ private theorem quantile_one_third_mem :
       (by norm_num [sum_range_succ, Nat.factorial]) (by norm_num [sum_range_succ, Nat.factorial])
     linarith
 
-/-- `Φ⁻¹(1/3) = −0.430727`. -/
+/-- $`\Phi^{-1}(1/3) = -0.430727`. -/
 theorem abs_quantile_one_third_add_lt :
     |(gaussianReal 0 1).quantile (1 / 3) + 0.430727| < 5e-7 := by
   obtain ⟨h₁, h₂⟩ := quantile_one_third_mem
   rw [abs_lt]
   constructor <;> linarith
 
-/-- `I(1/3) = 0.363600`. -/
+/-- $`I(1/3) = 0.363600`. -/
 theorem abs_gaussianIsoperimetricProfile_one_third_sub_lt :
     |gaussianIsoperimetricProfile (1 / 3) - 0.363600| < 5e-7 := by
   rw [gaussianIsoperimetricProfile_of_mem_Ioo (by norm_num)]
@@ -111,7 +114,7 @@ example : |gaussianIsoperimetricProfile (2 / 3) - 0.363600| < 5e-7 := by
   rw [← gaussianIsoperimetricProfile_one_sub, show (1 : ℝ) - 2 / 3 = 1 / 3 by norm_num]
   exact abs_gaussianIsoperimetricProfile_one_third_sub_lt
 
-/-- `Φ⁻¹(0.3)` lies in `(−0.5244006, −0.5244004)`. -/
+/-- $`\Phi^{-1}(0.3)` lies in $`(-0.5244006, -0.5244004)`. -/
 private theorem quantile_three_tenths_mem :
     (gaussianReal 0 1).quantile 0.3 ∈ Set.Ioo (-0.5244006 : ℝ) (-0.5244004) := by
   refine quantile_mem_Ioo (by norm_num) ?_ ?_ <;> rw [cdf_gaussianReal_zero_one_neg]
@@ -129,7 +132,7 @@ example : ∃ d, HasDerivAt gaussianIsoperimetricProfile d 0.3 ∧ |d - 0.524401
   rw [abs_sub_lt_iff]
   constructor <;> linarith
 
-/-- `I(0.3)` lies in `(0.3476925, 0.34769265)`. -/
+/-- $`I(0.3)` lies in $`(0.3476925, 0.34769265)`. -/
 private theorem gaussianIsoperimetricProfile_three_tenths_mem :
     gaussianIsoperimetricProfile 0.3 ∈ Set.Ioo (0.3476925 : ℝ) 0.34769265 := by
   rw [gaussianIsoperimetricProfile_of_mem_Ioo (by norm_num)]

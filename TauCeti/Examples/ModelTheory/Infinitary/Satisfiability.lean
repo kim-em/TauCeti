@@ -9,18 +9,20 @@ public import TauCeti.ModelTheory.Infinitary.Satisfiability
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.Filter.Finite
 
+set_option doc.verso true
+
 /-!
-# Regression examples: satisfiability and entailment of `L_{ω₁ω}` theories
+# Regression examples: satisfiability and entailment of $`L_{\omega_1\omega}` theories
 
 These examples exercise satisfiability and entailment from a downstream module, through public
 statements only:
 
-* **`L_{ω₁ω}` is not compact.** In the language `{0, S, c}`, the theory consisting of
-  `⋁ₖ c = Sᵏ0` and of `c ≠ Sᵏ0` for every `k` is unsatisfiable, while each of its finite subsets
-  has a model, namely `ℕ` with `c` interpreted as a large number. Consequently the union of an
-  increasing chain of satisfiable theories need not be satisfiable.
-* a theory containing `⊥` is unsatisfiable and entails every sentence;
-* first-order entailment between sentences is recovered from `L_{ω₁ω}` entailment.
+* *$`L_{\omega_1\omega}` is not compact.* In the language $`\{0, S, c\}`, the theory consisting of
+  $`\bigvee_k c = S^k0` and of $`c \ne S^k0` for every $`k` is unsatisfiable, while each of its
+  finite subsets has a model, namely $`\mathbb{N}` with $`c` interpreted as a large number.
+  Consequently the union of an increasing chain of satisfiable theories need not be satisfiable.
+* a theory containing $`\bot` is unsatisfiable and entails every sentence;
+* first-order entailment between sentences is recovered from $`L_{\omega_1\omega}` entailment.
 -/
 
 @[expose] public section
@@ -31,30 +33,30 @@ open FirstOrder FirstOrder.Language Filter
 
 namespace NonCompactnessExample
 
-/-- The function symbols of the language `{0, S, c}`. -/
+/-- The function symbols of the language $`\{0, S, c\}`. -/
 inductive Func : ℕ → Type
   | zero : Func 0
   | const : Func 0
   | succ : Func 1
 
-/-- The language `{0, S, c}`, with no relation symbols. -/
+/-- The language $`\{0, S, c\}`, with no relation symbols. -/
 abbrev lang : Language.{0, 0} :=
   ⟨Func, fun _ => Empty⟩
 
-/-- The numeral `Sᵏ0`, as a closed term. -/
+/-- The numeral $`S^k0`, as a closed term. -/
 def numeral : ℕ → lang.Term (Empty ⊕ Fin 0)
   | 0 => .func Func.zero default
   | k + 1 => .func Func.succ ![numeral k]
 
-/-- The sentence `c = Sᵏ0`. -/
+/-- The sentence $`c = S^k0`. -/
 def eqNumeral (k : ℕ) : lang.Sentenceω :=
   .equal (.func Func.const default) (numeral k)
 
-/-- The theory `{⋁ₖ c = Sᵏ0} ∪ {c ≠ Sᵏ0 : k ∈ ℕ}`. -/
+/-- The theory $`\{\bigvee_k c = S^k0\} \cup \{c \ne S^k0 : k \in \mathbb{N}\}`. -/
 def theory : lang.Theoryω :=
   insert (.iSup eqNumeral) (Set.range fun k => (eqNumeral k).not)
 
-/-- The natural numbers, interpreting `c` as `N`. -/
+/-- The natural numbers, interpreting $`c` as $`N`. -/
 def NatWith (_N : ℕ) : Type :=
   ℕ
 
@@ -68,7 +70,7 @@ instance (N : ℕ) : lang.Structure (NatWith N) where
     | .succ, x => Nat.succ (x 0)
   RelMap r := Empty.elim r
 
-/-- In `NatWith N`, the numeral `Sᵏ0` denotes `k`. -/
+/-- In {lean}`NatWith N`, the numeral $`S^k0` denotes {lean}`k`. -/
 theorem realize_numeral (N k : ℕ) (v : Empty ⊕ Fin 0 → NatWith N) :
     (numeral k).realize v = (k : ℕ) := by
   induction k with
@@ -76,12 +78,12 @@ theorem realize_numeral (N k : ℕ) (v : Empty ⊕ Fin 0 → NatWith N) :
   | succ k ih =>
     exact congrArg Nat.succ ih
 
-/-- In `NatWith N`, the constant `c` denotes `N`. -/
+/-- In {lean}`NatWith N`, the constant $`c` denotes {lean}`N`. -/
 theorem funMap_const (N : ℕ) (x : Fin 0 → NatWith N) :
     Structure.funMap (L := lang) Func.const x = (N : ℕ) :=
   rfl
 
-/-- `NatWith N` satisfies `c = Sᵏ0` exactly when `N = k`. -/
+/-- {lean}`NatWith N` satisfies $`c = S^k0` exactly when $`N = k`. -/
 theorem realize_eqNumeral_iff (N k : ℕ) :
     SentenceInf.Realize (eqNumeral k) (NatWith N) ↔ N = k := by
   rw [SentenceInf.realize_def, FormulaInf.realize_def, eqNumeral,
@@ -89,17 +91,18 @@ theorem realize_eqNumeral_iff (N k : ℕ) :
   -- The left side is an equation in `NatWith N`, which is `ℕ` by definition.
   exact Iff.rfl
 
-/-- `NatWith N` satisfies `c ≠ Sᵏ0` exactly when `N ≠ k`. -/
+/-- {lean}`NatWith N` satisfies $`c \ne S^k0` exactly when $`N \ne k`. -/
 theorem realize_not_eqNumeral_iff (N k : ℕ) :
     SentenceInf.Realize (eqNumeral k).not (NatWith N) ↔ N ≠ k := by
   rw [SentenceInf.realize_not, realize_eqNumeral_iff]
 
-/-- Every `NatWith N` satisfies `⋁ₖ c = Sᵏ0`. -/
+/-- Every {lean}`NatWith N` satisfies $`\bigvee_k c = S^k0`. -/
 theorem realize_iSup_eqNumeral (N : ℕ) :
     SentenceInf.Realize (.iSup eqNumeral) (NatWith N) :=
   SentenceInf.realize_iSup.2 ⟨N, (realize_eqNumeral_iff N N).2 rfl⟩
 
-/-- The theory is unsatisfiable: a model satisfies `c = Sᵏ0` for some `k`, against `c ≠ Sᵏ0`. -/
+/-- The theory is unsatisfiable: a model satisfies $`c = S^k0` for some $`k`, against $`c \ne S^k0`.
+-/
 theorem not_isSatisfiable : ¬ theory.IsSatisfiable := by
   rw [Theoryω.isSatisfiable_iff]
   rintro ⟨M, _, _, hM⟩
@@ -108,7 +111,8 @@ theorem not_isSatisfiable : ¬ theory.IsSatisfiable := by
   obtain ⟨k, hk⟩ := SentenceInf.realize_iSup.1 hdisj
   exact SentenceInf.realize_not.1 (hneg.realize_of_mem (Set.mem_range_self k)) hk
 
-/-- Each sentence of the theory holds in `ℕ` once `c` is interpreted as a large enough number. -/
+/-- Each sentence of the theory holds in $`\mathbb{N}` once $`c` is interpreted as a large enough
+number. -/
 theorem eventually_realize {ψ : lang.Sentenceω} (hψ : ψ ∈ theory) :
     ∀ᶠ N in atTop, SentenceInf.Realize ψ (NatWith N) := by
   obtain rfl | ⟨k, rfl⟩ := hψ

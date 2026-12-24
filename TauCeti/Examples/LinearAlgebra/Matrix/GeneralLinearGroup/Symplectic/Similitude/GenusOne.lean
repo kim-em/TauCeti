@@ -7,18 +7,23 @@ module
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.GenusOne
 
+set_option doc.verso true
+
 /-!
-# The `p`-adic level groups of `GL₂(ℤ_p)` on `SL(2, ℤ)`
+# The $`p`-adic level groups of $`\operatorname{GL}_2(\mathbb{Z}_p)` on
+$`\operatorname{SL}(2, \mathbb{Z})`
 
-These examples specialize the genus-one comparison to `R = ℤ_p` and reduction modulo `pᵐ`:
-inside `GL₂(ℤ_p) = GSp₂(ℤ_p)`, which contains `SL(2, ℤ)`, Scholze's level groups meet `SL(2, ℤ)`
-in Mathlib's congruence subgroups of level `pᵐ`:
+These examples specialize the genus-one comparison to $`R = \mathbb{Z}_p` and reduction modulo
+$`p^m`: inside $`\operatorname{GL}_2(\mathbb{Z}_p) = \operatorname{GSp}_2(\mathbb{Z}_p)`, which
+contains $`\operatorname{SL}(2, \mathbb{Z})`, Scholze's level groups meet
+$`\operatorname{SL}(2, \mathbb{Z})` in Mathlib's congruence subgroups of level $`p^m`:
 
-```text
+```
 Γ(pᵐ) ∩ SL(2, ℤ) = Γ(pᵐ),    Γ₁(pᵐ) ∩ SL(2, ℤ) = Γ₁(pᵐ),    Γ₀(pᵐ) ∩ SL(2, ℤ) = Γ₀(pᵐ).
 ```
 
-The upper unipotent `T = (1 1; 0 1)` lies in `Γ₁(pᵐ)` at every depth, but not in `Γ(p)`.
+The upper unipotent $`T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` lies in $`\Gamma_1(p^m)` at
+every depth, but not in $`\Gamma(p)`.
 -/
 
 open TauCeti MatrixGroups

@@ -9,6 +9,8 @@ import TauCeti.ModelTheory.Scott.Isomorphism
 import TauCeti.ModelTheory.Scott.PureSet
 import Mathlib.ModelTheory.Graph
 
+set_option doc.verso true
+
 /-!
 # Scott isomorphism regression examples
 

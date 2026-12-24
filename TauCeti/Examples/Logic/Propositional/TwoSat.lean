@@ -7,17 +7,20 @@ module
 
 import TauCeti.Logic.Propositional.TwoSat
 
+set_option doc.verso true
+
 /-!
 # Regression examples: the implication relation and the 2-SAT criterion
 
 These examples exercise the implication relation and the criterion of Aspvall, Plass and Tarjan
 from a downstream module, through public statements only.
 
-* the unit clause `{x}` gives the pair `(¬x, x)`;
-* `{{x}, {¬x}}` is unsatisfiable, by the criterion;
-* `{∅}` gives no pairs;
-* `{{x, y}, {¬x, y}, {¬y}}` is unsatisfiable, by the chains `¬y → x → y` and `y → ¬y`;
-* the tautological clause `{x, ¬x}` gives the loops `(x, x)` and `(¬x, ¬x)`;
+* the unit clause $`\{x\}` gives the pair $`(\neg x, x)`;
+* $`\{\{x\}, \{\neg x\}\}` is unsatisfiable, by the criterion;
+* $`\{\emptyset\}` gives no pairs;
+* $`\{\{x, y\}, \{\neg x, y\}, \{\neg y\}\}` is unsatisfiable, by the chains $`\neg y \to x \to y`
+  and $`y \to \neg y`;
+* the tautological clause $`\{x, \neg x\}` gives the loops $`(x, x)` and $`(\neg x, \neg x)`;
 * a set of clauses with three literals each gives no pairs.
 -/
 

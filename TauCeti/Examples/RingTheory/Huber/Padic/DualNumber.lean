@@ -7,19 +7,24 @@ module
 
 public import TauCeti.RingTheory.Huber.DualNumber
 public import TauCeti.RingTheory.Huber.Padic.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonuniformity of the dual numbers over the p-adic field
 
-`not_isUniform_dualNumber` shows that the dual numbers over `ℚ_[p]` are not uniform:
-the nonzero square-zero element `ε` rules out reducedness.
+{forward (full := TauCeti.Huber.Padic.not_isUniform_dualNumber)}`not_isUniform_dualNumber` shows
+that the dual numbers over $`\mathbb{Q}_p` are not uniform: the nonzero square-zero element
+$`\varepsilon` rules out reducedness.
 -/
 
 public section
 
 namespace TauCeti.Huber.Padic
 
-/-- For prime `p`, the dual numbers over `ℚ_[p]` with the product topology are not uniform. -/
+/-- For prime {lean}`p`, the dual numbers over $`\mathbb{Q}_p` with the product topology are not
+uniform. -/
 theorem not_isUniform_dualNumber (p : ℕ) [Fact p.Prime] : ¬ IsUniform (DualNumber ℚ_[p]) :=
   TauCeti.Huber.not_isUniform_dualNumber (isPseudoUniformizer_p (p := p))
 

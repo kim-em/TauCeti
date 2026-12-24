@@ -9,11 +9,13 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 import Mathlib.Tactic.NormNum.Prime
 import TauCeti.NumberTheory.LFunctions.Zeros.OneSidedBound.Parameters
 
+set_option doc.verso true
+
 /-!
 # Small nonsplit primes for one-sided prime sum parameters
 
-The pair `(18480, 9239)` satisfies the parameter congruence. Every prime below `13` splits
-for every parameter whose base modulus is divisible by `18480`. The pair `(18480, 138599)`
+The pair $`(18480, 9239)` satisfies the parameter congruence. Every prime below $`13` splits
+for every parameter whose base modulus is divisible by $`18480`. The pair $`(18480, 138599)`
 attains this lower bound.
 -/
 

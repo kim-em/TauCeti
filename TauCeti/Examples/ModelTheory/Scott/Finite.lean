@@ -7,6 +7,8 @@ module
 
 import TauCeti.ModelTheory.Scott.Finite
 
+set_option doc.verso true
+
 /-!
 # Regression examples for the Scott rank of finite structures
 

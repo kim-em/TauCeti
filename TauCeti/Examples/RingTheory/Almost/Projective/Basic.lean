@@ -9,23 +9,26 @@ import TauCeti.RingTheory.Almost.Projective.Basic
 import TauCeti.RingTheory.Almost.ValuationRing
 import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 
+set_option doc.verso true
+
 /-!
 # Examples of almost finite projective modules
 
-These examples test `TauCeti.Almost.BasicSetup.IsAlmostFiniteProjective`:
+These examples test {name}`TauCeti.Almost.BasicSetup.IsAlmostFiniteProjective`:
 
-* `Vⁿ` is almost finite projective for every setup, including `n = 0`;
-* through the almost isomorphism `m → V`, the ideal `m` of every setup is almost finite
+* $`V^n` is almost finite projective for every setup, including $`n = 0`;
+* through the almost isomorphism $`m \to V`, the ideal $`m` of every setup is almost finite
   projective; for a valuation domain with non-finitely-generated maximal ideal, such as
-  `𝓞_ℂ_[p]`, it is not a finite projective module, so the almost notion is strictly weaker;
-* `V ⧸ m` is almost finite projective for every setup, while `ℤ ⧸ 2` is not classically, since it
-  is not a projective `ℤ`-module;
-* for the zero setup `ℕ →₀ ℤ` is almost finite projective, but classically it is not, since it
+  $`{\mathcal{O}_{\mathbb{C}}}_p`, it is not a finite projective module, so the almost notion is
+  strictly weaker;
+* $`V / m` is almost finite projective for every setup, while $`\mathbb{Z} / 2` is not classically,
+  since it is not a projective $`\mathbb{Z}`-module;
+* for the zero setup {lean}`ℕ →₀ ℤ` is almost finite projective, but classically it is not, since it
   is not almost finitely generated.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.4.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.4.
 -/
 
 open IsLocalRing TauCeti.Almost TauCeti.Almost.BasicSetup
@@ -41,7 +44,7 @@ example (n : ℕ) : S.IsAlmostFiniteProjective (Fin n → V) :=
 example : S.IsAlmostFiniteProjective (Fin 0 → V) :=
   isAlmostFiniteProjective_of_finite_of_projective S
 
-/-! ### The ideal `m` -/
+/-! ### The ideal $`m` -/
 
 -- The ideal `m` of every setup is almost finite projective: `m → V` is an almost isomorphism.
 example : S.IsAlmostFiniteProjective S.ideal :=

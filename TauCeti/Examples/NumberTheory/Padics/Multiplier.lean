@@ -8,18 +8,21 @@ module
 import TauCeti.Topology.ContinuousMap.Multiplier
 import Mathlib.NumberTheory.Padics.ProperSpace
 
+set_option doc.verso true
+
 /-!
 # Continuous multipliers over p-adic scalars
 
-Multiplication by the constant `p⁻¹` on `C(ℤ_p, ℚ_p)` has norm `p`, attained by the constant `1`,
-and is not contractive; multiplication by `p` has norm `p⁻¹` and is contractive. The former
-multiplier is contractive on the zero coefficient module, showing why the general module criterion
-needs a vector of positive seminorm.
+Multiplication by the constant $`p^{-1}` on $`C(\mathbb{Z}_p, \mathbb{Q}_p)` has norm $`p`, attained
+by the constant $`1`, and is not contractive; multiplication by $`p` has norm $`p^{-1}` and is
+contractive. The former multiplier is contractive on the zero coefficient module, showing why the
+general module criterion needs a vector of positive seminorm.
 
-On the commutative ring `ℚ_p × ℚ_p`, whose sup norm has `‖1‖ = 1`, multiplication by the constant
-`(p⁻¹, 1)` has norm `p`, attained by the constant `1`, but fixes the nonzero constant `(0, 1)`.
-Thus norm-one identity suffices for the scalar-ring operator norm formula, while it does not give
-the multiplicative identity `‖r • e‖ = ‖r‖ * ‖e‖` of `NormSMulClass`.
+On the commutative ring $`\mathbb{Q}_p \times \mathbb{Q}_p`, whose sup norm has $`\|1\| = 1`,
+multiplication by the constant $`(p^{-1}, 1)` has norm $`p`, attained by the constant $`1`, but
+fixes the nonzero constant $`(0, 1)`. Thus norm-one identity suffices for the scalar-ring operator
+norm formula, while it does not give the multiplicative identity
+$`\|r \cdot e\| = \|r\| \cdot \|e\|` of {name}`NormSMulClass`.
 -/
 
 open ContinuousMap

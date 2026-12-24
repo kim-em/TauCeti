@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.RepresentationTheory.Cyclic.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of coinvariant classes of twisted conjugacy
 
-These examples test `AddEquiv.zpowersRepresentation` and `MonoidHom.toCoinvariants`:
+These examples test {name}`AddEquiv.zpowersRepresentation` and {name}`MonoidHom.toCoinvariants`:
 
-* the positive generator acts by `τ`, its inverse by `τ⁻¹`, and the identity automorphism acts
-  trivially at every power, with coinvariants `A` itself;
-* the identity homomorphism of `Multiplicative A` is equivariant for the automorphism induced by
-  `τ`, while for the sign automorphism of `ℤ` the identity map of `Multiplicative ℤ` with the
-  identity endomorphism is not;
-* every equivariant homomorphism sends `1` to the zero class, and `b` and `g * b * (σ g)⁻¹` to
-  the same class;
-* for the sign automorphism of `ℤ` the coinvariants are `ZMod 2`: the class of `1` is nonzero
-  while the class of `2` is zero, and accordingly `ofAdd 0` and `ofAdd 1` are not twisted
-  conjugate in `Multiplicative ℤ`, while `ofAdd 2` and `ofAdd 0` are. The only integer fixed by
-  the sign automorphism is `0`, so fixed points cannot replace coinvariants.
+* the positive generator acts by $`\tau`, its inverse by $`\tau^{-1}`, and the identity automorphism
+  acts trivially at every power, with coinvariants $`A` itself;
+* the identity homomorphism of {forward_lean}`Multiplicative A` is equivariant for the automorphism
+  induced by $`\tau`, while for the sign automorphism of $`\mathbb{Z}` the identity map of
+  {lean}`Multiplicative ℤ` with the identity endomorphism is not;
+* every equivariant homomorphism sends $`1` to the zero class, and $`b` and
+  $`g \cdot b \cdot \sigma(g)^{-1}` to the same class;
+* for the sign automorphism of $`\mathbb{Z}` the coinvariants are {lean}`ZMod 2`: the class of $`1`
+  is nonzero while the class of $`2` is zero, and accordingly $`\operatorname{ofAdd}(0)` and
+  $`\operatorname{ofAdd}(1)` are not twisted conjugate in {lean}`Multiplicative ℤ`, while
+  $`\operatorname{ofAdd}(2)` and $`\operatorname{ofAdd}(0)` are. The only integer fixed by the sign
+  automorphism is $`0`, so fixed points cannot replace coinvariants.
 -/
 
 open Representation
 
 variable {A : Type*} [AddCommGroup A] (τ : A ≃+ A)
 
-/-! ### The representation -/
+/-! ## The representation -/
 
 -- The positive generator acts by `τ`.
 example (a : A) : τ.zpowersRepresentation (Multiplicative.ofAdd 1) a = τ a := by simp
@@ -71,7 +75,7 @@ example (hκ : ∀ g, (κ (σ g)).toAdd = τ (κ g).toAdd) (g b : G) :
     κ.toCoinvariants τ (g * b * (σ g)⁻¹) = κ.toCoinvariants τ b :=
   MonoidHom.toCoinvariants_mul_mul_inv_map hκ g b
 
-/-! ### The sign automorphism of `ℤ` -/
+/-! ### The sign automorphism of $`\mathbb{Z}` -/
 
 -- The class of `n` is its parity.
 example (n : ℤ) :

@@ -7,11 +7,13 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.CoefficientChange
 
+set_option doc.verso true
+
 /-!
 # Examples for change of coefficients of smooth representations
 
 Base change along the identity is naturally the identity functor, and the unit of the base change
-adjunction sends `v` to `1 ⊗ v`.
+adjunction sends $`v` to $`1 \otimes v`.
 -/
 
 public section

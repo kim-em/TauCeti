@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.SpecialLinear.Derived
 public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.NormOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of the norm-one subgroup of adelic points
 
-Two examples of the norm-one subgroup `G(𝔸_K)^1` (`TauCeti.AdelicPoints.normOne`).
+Two examples of the norm-one subgroup $`G(\mathbb{A}_K)^1` ({name}`TauCeti.AdelicPoints.normOne`).
 
-* The special linear group `SL_n` has no nontrivial rational character, so its norm-one subgroup
-  is all of `SL_n(𝔸_K)`.
+* The special linear group $`\operatorname{SL}_n` has no nontrivial rational character, so its
+  norm-one subgroup is all of $`\operatorname{SL}_n(\mathbb{A}_K)`.
 * The norm-one subgroup is not cut out by a condition on archimedean components. For the
-  multiplicative group over `ℚ`, the principal idele `2` has norm one, by the product formula,
-  while its archimedean component has absolute value `2`: the factor `2` at the real place is
-  compensated by the factor `1/2` at the place `2`. So `G(𝔸_ℚ)^1` is not the product of the
-  norm-one archimedean points `G(ℝ)^1` with the finite adelic points.
+  multiplicative group over $`\mathbb{Q}`, the principal idele $`2` has norm one, by the product
+  formula, while its archimedean component has absolute value $`2`: the factor $`2` at the real
+  place is compensated by the factor $`1/2` at the place $`2`. So $`G(\mathbb{A}_{\mathbb{Q}})^1` is
+  not the product of the norm-one archimedean points $`G(\mathbb{R})^1` with the finite adelic
+  points.
 
 ## Main declarations
 
-* `TauCeti.AdelicNormOne.normOne_specialLinear`: `SL_n(𝔸_K)^1 = SL_n(𝔸_K)`.
-* `TauCeti.AdelicNormOne.diagonal_two_mem_normOne`,
-  `TauCeti.AdelicNormOne.norm_diagonal_two_infinite`: the principal idele `2` of `ℚ` has norm one
-  and archimedean absolute value `2`.
+* {forward}`TauCeti.AdelicNormOne.normOne_specialLinear`:
+  $`\operatorname{SL}_n(\mathbb{A}_K)^1 = \operatorname{SL}_n(\mathbb{A}_K)`.
+* {forward}`TauCeti.AdelicNormOne.diagonal_two_mem_normOne`,
+  {forward}`TauCeti.AdelicNormOne.norm_diagonal_two_infinite`: the principal idele $`2` of
+  $`\mathbb{Q}` has norm one and archimedean absolute value $`2`.
 
 ## References
 
-* J. Arthur, *An introduction to the trace formula*, Clay Math. Proc. 4 (2005), §3, p. 16.
+* J. Arthur, _An introduction to the trace formula_, Clay Math. Proc. 4 (2005), §3, p. 16.
 -/
 
 public section
@@ -42,7 +47,8 @@ namespace TauCeti.AdelicNormOne
 
 open AdelicPoints
 
-/-- **`SL_n` has no rational characters,** so its norm-one adelic subgroup is everything. -/
+/-- *$`\operatorname{SL}_n` has no rational characters,* so its norm-one adelic subgroup is
+everything. -/
 theorem normOne_specialLinear (K : Type*) [Field K] [NumberField K] (n : ℕ) :
     normOne K (SpecialLinear.coordinateHopfAlgebra K n) = ⊤ :=
   have : Subsingleton (GroupLike K (SpecialLinear.coordinateHopfAlgebra K n)) :=
@@ -50,15 +56,15 @@ theorem normOne_specialLinear (K : Type*) [Field K] [NumberField K] (n : ℕ) :
       (SpecialLinear.groupLike_eq_one K n ψ).symm⟩
   normOne_eq_top _ _
 
-/-- The principal idele `2` of `ℚ`, the image of the rational point `2` of `𝔾ₘ`, lies in the
-norm-one subgroup of `𝔾ₘ(𝔸_ℚ)`. -/
+/-- The principal idele $`2` of $`\mathbb{Q}`, the image of the rational point $`2` of
+$`\mathbb{G}_m`, lies in the norm-one subgroup of $`\mathbb{G}_m(\mathbb{A}_{\mathbb{Q}})`. -/
 theorem diagonal_two_mem_normOne :
     diagonal (𝓞 ℚ) ℚ ℚ[T;T⁻¹] (MultiplicativeGroup.pointsMulEquiv.symm (Units.mk0 2 two_ne_zero)) ∈
       normOne ℚ ℚ[T;T⁻¹] :=
   diagonal_mem_normOne _
 
-/-- The principal idele `2` of `ℚ` has archimedean component of absolute value `2`, although it
-has idele norm one. -/
+/-- The principal idele $`2` of $`\mathbb{Q}` has archimedean component of absolute value $`2`,
+although it has idele norm one. -/
 theorem norm_diagonal_two_infinite (w : InfinitePlace ℚ) :
     ‖(diagonal (𝓞 ℚ) ℚ ℚ[T;T⁻¹]
       (MultiplicativeGroup.pointsMulEquiv.symm (Units.mk0 2 two_ne_zero))).ofConv

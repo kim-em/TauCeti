@@ -12,15 +12,19 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.Henselian.Approximation.Newton
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for Newton approximation with Elkik's Jacobian ideal
 
-These importing examples exercise `TauCeti.RingTheory.Henselian.Approximation.Newton` across the
-étale (`h = 0`) and ramified (`h ≥ 1`) regimes, overdetermined rectangular systems whose full-size
-minors vanish unless colon factors are used, infinite variable index types (`ι = ℕ`), degenerate
-filtrations (`σ = Empty`, `I = ⊥`, `t = 1`), and boundary counterexamples showing that neither
-`2 * h < n` nor `IsLeftRegular (t ^ h)` can be dropped.
+These importing examples exercise {module}`TauCeti.RingTheory.Henselian.Approximation.Newton` across
+the étale ($`h = 0`) and ramified ($`h \ge 1`) regimes, overdetermined rectangular systems whose
+full-size minors vanish unless colon factors are used, infinite variable index types
+($`\iota = \mathbb{N}`), degenerate filtrations ({forward_lean}`σ = Empty`, $`I = \bot`, $`t = 1`),
+and boundary counterexamples showing that neither $`2 \cdot h < n` nor
+{lean}`∀ {R : Type} [Monoid R] (t : R) (h : ℕ), IsLeftRegular (t ^ h)` can be dropped.
 -/
 
 open MvPolynomial TauCeti.HenselianApproximation
@@ -225,7 +229,7 @@ example (x y : ℕ → ℤ) (I : Ideal ℤ) (h0 : x 0 - y 0 ∈ I) :
   rw [vars_X, Finset.mem_singleton] at hx
   exact hx ▸ h0
 
-/-- **Sharpness of `2 * h < n`:** when `h = 1` and `n = 2 = 2 * h`, `f(X) = X ^ 2 - 5` at `a = 1`
+/-- *Sharpness of `2 * h < n`:* when `h = 1` and `n = 2 = 2 * h`, `f(X) = X ^ 2 - 5` at `a = 1`
 satisfies `f(1) = -4 ∈ filtrationIdeal 2 ⊤ 2`, `2 ^ 1 ∈ (elkikJacobianIdeal f).map (eval 1)`, and
 `IsLeftRegular ((2 : ℤ) ^ 1)`, yet `X ^ 2 - 5` has no root in `completion (2 : ℤ) ⊤` (already none
 modulo `8`). -/
@@ -263,7 +267,7 @@ example :
     have hsq : ∀ z : ZMod 8, z ^ 2 - 5 ≠ 0 := by decide
     exact hsq (r : ZMod 8) hmod
 
-/-- **Necessity of `IsLeftRegular (t ^ h)`:** over the `(2)`-adically complete ring `ZMod 16` with
+/-- *Necessity of `IsLeftRegular (t ^ h)`:* over the `(2)`-adically complete ring `ZMod 16` with
 zero-divisor parameter `t = 2`, `h = 1` and `n = 3 > 2 * h`, the constant equation `f = C 8` at
 `a = 0` satisfies `f(0) = 8 = 2 ^ 3 ∈ filtrationIdeal 2 ⊤ 3` and `2 ^ 1 ∈ H(0)` (via
 `C 2 ∈ Ann(C 8)`), yet neither a single Newton step into `filtrationIdeal 2 ⊤ 2 ^ 2 = ⊥` nor an

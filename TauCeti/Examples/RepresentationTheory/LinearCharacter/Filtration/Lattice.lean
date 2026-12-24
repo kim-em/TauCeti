@@ -9,14 +9,17 @@ import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RepresentationTheory.LinearCharacter.Filtration.Lattice
 
-/-!
-# Checks for the character filtration of a `p`-adic lattice
+set_option doc.verso true
 
-A finitely generated `ℤ_p`-module is `p`-adically separated, so the hypotheses of
-`Representation.charFiltration_eq_top_of_isHausdorff_of_span_range_eq_top` are met by a
-`G`-stable finitely generated `ℤ_p`-lattice spanning a `ℚ_p`-representation. With top index four,
-the exhaustiveness `V_0 = V` of Fontaine's filtration by the powers `χ ^ 3, χ ^ 2, χ, 1` of a
-character then follows from its exhaustiveness at every finite level `T ⧸ p ^ m T`.
+/-!
+# Checks for the character filtration of a $`p`-adic lattice
+
+A finitely generated $`\mathbb{Z}_p`-module is $`p`-adically separated, so the hypotheses of
+{name}`Representation.charFiltration_eq_top_of_isHausdorff_of_span_range_eq_top` are met by a
+$`G`-stable finitely generated $`\mathbb{Z}_p`-lattice spanning a $`\mathbb{Q}_p`-representation.
+With top index four, the exhaustiveness $`V_0 = V` of Fontaine's filtration by the powers
+$`\chi^3, \chi^2, \chi, 1` of a character then follows from its exhaustiveness at every finite level
+$`T / p^m T`.
 -/
 
 open Representation

@@ -14,20 +14,23 @@ import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
 import TauCeti.NumberTheory.ModularForms.Parity
 import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
+set_option doc.verso true
+
 /-!
 # Checks for the trivial nebentypus
 
-* In odd weight `k` the trivial character has `χ(-1) = 1`, while a nonzero form of weight `k`
-  needs `χ(-1) = (-1)ᵏ = -1`. So every form with trivial character is zero, and the zero form
+* In odd weight $`k` the trivial character has $`\chi(-1) = 1`, while a nonzero form of weight $`k`
+  needs $`\chi(-1) = (-1)^k = -1`. So every form with trivial character is zero, and the zero form
   lies in every character space.
 * At level one every form has trivial nebentypus. In weight four the decomposition
-  `M₄(1, 1) = S₄(1, 1) ⊕ E₄(1, 1)`
-  (`TauCeti.isCompl_eisensteinSubspace_range_cuspToModFormCharSpace`) has dimensions
-  `1 = 0 + 1`.
-* At level `11` and weight two the forms of trivial nebentypus are the forms on `Γ₀(11)`
-  (`TauCeti.modFormCharSpaceOneEquiv`). The decomposition `M₂(11, 1) = S₂(11, 1) ⊕ E₂(11, 1)`
-  (`TauCeti.isCompl_weightTwoEisensteinSubspace_range_cuspToModFormCharSpace`) has dimensions
-  `2 = 1 + 1`: `X₀(11)` has genus `1` and two cusps.
+  $`M_4(1, 1) = S_4(1, 1) \oplus E_4(1, 1)`
+  ({name}`TauCeti.isCompl_eisensteinSubspace_range_cuspToModFormCharSpace`) has dimensions
+  $`1 = 0 + 1`.
+* At level $`11` and weight two the forms of trivial nebentypus are the forms on $`\Gamma_0(11)`
+  ({name}`TauCeti.modFormCharSpaceOneEquiv`). The decomposition
+  $`M_2(11, 1) = S_2(11, 1) \oplus E_2(11, 1)`
+  ({name}`TauCeti.isCompl_weightTwoEisensteinSubspace_range_cuspToModFormCharSpace`) has dimensions
+  $`2 = 1 + 1`: $`X_0(11)` has genus $`1` and two cusps.
 -/
 
 public section

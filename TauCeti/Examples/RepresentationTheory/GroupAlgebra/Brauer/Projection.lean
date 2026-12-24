@@ -9,23 +9,38 @@ public import Mathlib.Data.Rat.Init
 public import Mathlib.GroupTheory.Perm.Fin
 public import TauCeti.Algebra.Group.Subgroup.Centralizer
 public import TauCeti.RepresentationTheory.GroupAlgebra.Brauer.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Brauer projection and the relative trace on `S₃`
+# The Brauer projection and the relative trace on $`S_3`
 
-Examples in the group algebra of the symmetric group `S₃ = Equiv.Perm (Fin 3)`. The first ones
-show that each hypothesis of the multiplicativity of the Brauer projection on invariants
-(`TauCeti.brauerProjection_mul`) is needed; the last ones compute relative traces
-(`TauCeti.relTrace`). Throughout, `r` is the `3`-cycle `finRotate 3`, `s` is the transposition
-`Equiv.swap 0 1` and `P = ⟨s⟩` has order `2`, so that `s r s = r²` and `C_{S₃}(P) = P`.
+Examples in the group algebra of the symmetric group {forward_lean}`S₃ = Equiv.Perm (Fin 3)`. The
+first ones show that each hypothesis of the multiplicativity of the Brauer projection on invariants
+({name}`TauCeti.brauerProjection_mul`) is needed; the last ones compute relative traces
+({name}`TauCeti.relTrace`). Throughout, {forward (full := TauCeti.Examples.BrauerProjectionS3.r)}`r`
+is the $`3`-cycle {lean}`finRotate 3`, {forward (full := TauCeti.Examples.BrauerProjectionS3.s)}`s`
+is the transposition {lean}`Equiv.swap 0 1` and $`P = \langle s\rangle` has order $`2`, so that
+$`s r s = r^2` and $`C_{S_3}(P) = P`.
 
-* Over `𝔽₂`, `x = r + r²` is `P`-invariant with `x² = x`, and `Br_P(x²) = 0 = Br_P(x)²`.
-* Invariance is needed: `Br_P(r r²) = Br_P(1) = 1`, but `Br_P(r) Br_P(r²) = 0`.
-* Characteristic `p` is needed: over `ℚ`, `Br_P(x²) = 2` but `Br_P(x)² = 0`. And `P` must be a
-  `p`-group: over `𝔽₂` with `P = ⟨r⟩ ≅ C₃` and `t` the sum of the three transpositions, `t` is
-  `⟨r⟩`-invariant, `Br_{⟨r⟩}(t) = 0`, but `Br_{⟨r⟩}(t²)` has coefficient `1` at the identity.
-* Over `𝔽₂`, `Tr_1^P(r) = r + r²`, which is `P`-invariant although `r` is not;
-  `Tr_1^P(1) = |P| • 1 = 0`; and `Tr_P^P` is the identity of `𝔽₂[S₃]^P`.
+* Over $`\mathbb{F}_2`, $`x = r + r^2` is
+  {forward (full := TauCeti.Examples.BrauerProjectionS3.P)}`P`-invariant with $`x^2 = x`, and
+  $`\operatorname{Br}_P(x^2) = 0 = \operatorname{Br}_P(x)^2`.
+* Invariance is needed: $`\operatorname{Br}_P(r r^2) = \operatorname{Br}_P(1) = 1`, but
+  $`\operatorname{Br}_P(r) \operatorname{Br}_P(r^2) = 0`.
+* Characteristic $`p` is needed: over $`\mathbb{Q}`, $`\operatorname{Br}_P(x^2) = 2` but
+  $`\operatorname{Br}_P(x)^2 = 0`. And {forward (full := TauCeti.Examples.BrauerProjectionS3.P)}`P`
+  must be a $`p`-group: over $`\mathbb{F}_2` with $`P = \langle r\rangle \cong C_3` and
+  {forward (full := TauCeti.Examples.BrauerProjectionS3.t)}`t` the sum of the three transpositions,
+  {forward (full := TauCeti.Examples.BrauerProjectionS3.t)}`t` is $`\langle r\rangle`-invariant,
+  $`\operatorname{Br}_{\langle r\rangle}(t) = 0`, but $`\operatorname{Br}_{\langle r\rangle}(t^2)`
+  has coefficient $`1` at the identity.
+* Over $`\mathbb{F}_2`, $`\operatorname{Tr}_1^P(r) = r + r^2`, which is
+  {forward (full := TauCeti.Examples.BrauerProjectionS3.P)}`P`-invariant although
+  {forward (full := TauCeti.Examples.BrauerProjectionS3.r)}`r` is not;
+  $`\operatorname{Tr}_1^P(1) = |P| \cdot 1 = 0`; and $`\operatorname{Tr}_P^P` is the identity of
+  $`\mathbb{F}_2[S_3]^P`.
 -/
 
 public section
@@ -34,41 +49,41 @@ namespace TauCeti.Examples.BrauerProjectionS3
 
 open MonoidAlgebra
 
-/-- The `3`-cycle `r = (0 1 2)` of `S₃`. -/
+/-- The $`3`-cycle $`r = (0\ 1\ 2)` of $`S_3`. -/
 abbrev r : Equiv.Perm (Fin 3) := finRotate 3
 
-/-- The transposition `s = (0 1)` of `S₃`. -/
+/-- The transposition $`s = (0\ 1)` of $`S_3`. -/
 abbrev s : Equiv.Perm (Fin 3) := Equiv.swap 0 1
 
-/-- The subgroup `P = ⟨s⟩` of order `2`. -/
+/-- The subgroup $`P = \langle s\rangle` of order $`2`. -/
 abbrev P : Subgroup (Equiv.Perm (Fin 3)) := Subgroup.zpowers s
 
 section Coefficients
 
 variable (R : Type) [CommRing R]
 
-/-- The element `x = r + r²` of `R[S₃]`. -/
+/-- The element $`x = r + r^2` of $`R[S_3]`. -/
 noncomputable abbrev x : MonoidAlgebra R (Equiv.Perm (Fin 3)) := single r 1 + single (r * r) 1
 
-/-- `x = r + r²` is invariant under conjugation by `P`. -/
+/-- $`x = r + r^2` is invariant under conjugation by {name}`P`. -/
 theorem x_mem_conjInvariants : x R ∈ conjInvariants R P := by
   refine mem_conjInvariants_zpowers_iff.2 ?_
   simp only [of_apply, mul_add, add_mul, single_mul_single, mul_one]
   rw [show s * r = r * r * s by decide, show s * (r * r) = r * s by decide, add_comm]
 
-/-- `r` and `r²` are not in the centralizer of `P`. -/
+/-- {name}`r` and $`r^2` are not in the centralizer of {name}`P`. -/
 private theorem r_notMem : r ∉ Subgroup.centralizer (P : Set (Equiv.Perm (Fin 3))) :=
   mt Subgroup.mem_centralizer_zpowers_iff.1 (by decide)
 
 private theorem r_sq_notMem : r * r ∉ Subgroup.centralizer (P : Set (Equiv.Perm (Fin 3))) :=
   mt Subgroup.mem_centralizer_zpowers_iff.1 (by decide)
 
-/-- `Br_P(x) = 0`, since neither `r` nor `r²` centralizes `P`. -/
+/-- $`\operatorname{Br}_P(x) = 0`, since neither {name}`r` nor $`r^2` centralizes {name}`P`. -/
 theorem brauerProjection_x : brauerProjection P (x R) = 0 := by
   rw [map_add, brauerProjection_single_of_notMem _ r_notMem,
     brauerProjection_single_of_notMem _ r_sq_notMem, add_zero]
 
-/-- `x² = 2 + x`. -/
+/-- $`x^2 = 2 + x`. -/
 theorem x_mul_x : x R * x R = single 1 2 + x R := by
   simp only [x, mul_add, add_mul, single_mul_single, mul_one,
     show r * (r * r) = 1 by decide, show r * r * r = 1 by decide,
@@ -82,7 +97,7 @@ end Coefficients
 example : x (ZMod 2) * x (ZMod 2) = x (ZMod 2) := by
   rw [x_mul_x, show (2 : ZMod 2) = 0 by decide, single_zero, zero_add]
 
-/-- **Check.** Over `𝔽₂`, `Br_P(x²) = 0 = Br_P(x)²`, as `brauerProjection_mul` predicts for the
+/-- *Check.* Over `𝔽₂`, `Br_P(x²) = 0 = Br_P(x)²`, as `brauerProjection_mul` predicts for the
 `P`-invariant `x`. -/
 example : brauerProjection P (x (ZMod 2) * x (ZMod 2)) = 0 ∧
     brauerProjection P (x (ZMod 2)) * brauerProjection P (x (ZMod 2)) = 0 := by
@@ -90,7 +105,7 @@ example : brauerProjection P (x (ZMod 2) * x (ZMod 2)) = 0 ∧
     zero_mul]
   exact ⟨rfl, rfl⟩
 
-/-- **Check: invariance is needed.** For `r` and `r²`, which are not `P`-invariant,
+/-- *Check: invariance is needed.* For `r` and `r²`, which are not `P`-invariant,
 `Br_P(r r²) = Br_P(1) = 1` but `Br_P(r) Br_P(r²) = 0`. -/
 example : brauerProjection P (single r (1 : ZMod 2) * single (r * r) 1) = 1 ∧
     brauerProjection P (single r (1 : ZMod 2)) * brauerProjection P (single (r * r) 1) = 0 := by
@@ -98,7 +113,7 @@ example : brauerProjection P (single r (1 : ZMod 2) * single (r * r) 1) = 1 ∧
     brauerProjection_one, brauerProjection_single_of_notMem _ r_notMem, zero_mul]
   exact ⟨rfl, rfl⟩
 
-/-- **Check: characteristic `p` is needed.** Over `ℚ`, `Br_P(x²) = 2` but `Br_P(x)² = 0`. -/
+/-- *Check: characteristic `p` is needed.* Over `ℚ`, `Br_P(x²) = 2` but `Br_P(x)² = 0`. -/
 example : brauerProjection P (x ℚ * x ℚ) = single 1 2 ∧
     brauerProjection P (x ℚ) * brauerProjection P (x ℚ) = 0 := by
   rw [x_mul_x, map_add, brauerProjection_x, add_zero, zero_mul,
@@ -106,14 +121,14 @@ example : brauerProjection P (x ℚ * x ℚ) = single 1 2 ∧
     brauerProjection_single_coe]
   exact ⟨rfl, rfl⟩
 
-/-- The subgroup `⟨r⟩ ≅ C₃`, which is not a `2`-group. -/
+/-- The subgroup $`\langle r\rangle \cong C_3`, which is not a $`2`-group. -/
 abbrev C3 : Subgroup (Equiv.Perm (Fin 3)) := Subgroup.zpowers r
 
-/-- The sum `t` of the three transpositions of `S₃`. -/
+/-- The sum {name}`t` of the three transpositions of $`S_3`. -/
 noncomputable abbrev t : MonoidAlgebra (ZMod 2) (Equiv.Perm (Fin 3)) :=
   single (Equiv.swap 0 1) 1 + single (Equiv.swap 0 2) 1 + single (Equiv.swap 1 2) 1
 
-/-- `t` is invariant under conjugation by `⟨r⟩`. -/
+/-- {name}`t` is invariant under conjugation by $`\langle r\rangle`. -/
 theorem t_mem_conjInvariants : t ∈ conjInvariants (ZMod 2) C3 := by
   refine mem_conjInvariants_zpowers_iff.2 ?_
   simp only [of_apply, mul_add, add_mul, single_mul_single, mul_one]
@@ -122,7 +137,7 @@ theorem t_mem_conjInvariants : t ∈ conjInvariants (ZMod 2) C3 := by
     show r * Equiv.swap 1 2 = Equiv.swap 0 2 * r by decide]
   abel
 
-/-- **Check: `P` must be a `p`-group.** Over `𝔽₂`, the `C₃`-invariant sum `t` of the
+/-- *Check: `P` must be a `p`-group.* Over `𝔽₂`, the `C₃`-invariant sum `t` of the
 transpositions has `Br_{C₃}(t) = 0`, while `Br_{C₃}(t²)` has coefficient `1` at the identity: it
 is `1 + r + r²`. -/
 example : brauerProjection C3 t = 0 ∧ (brauerProjection C3 (t * t)).coeff 1 = 1 := by
@@ -137,9 +152,9 @@ example : brauerProjection C3 t = 0 ∧ (brauerProjection C3 (t * t)).coeff 1 = 
       add_apply, Finsupp.single_apply]
     decide
 
-/-! ### The relative trace -/
+/-! ## The relative trace -/
 
-/-- Every element of `P` is `1` or `s`. -/
+/-- Every element of {name}`P` is $`1` or {name}`s`. -/
 private theorem s_zpow (k : ℤ) : s ^ k = 1 ∨ s ^ k = s := by
   obtain ⟨n, rfl | rfl⟩ := Int.even_or_odd' k
   · left
@@ -147,7 +162,7 @@ private theorem s_zpow (k : ℤ) : s ^ k = 1 ∨ s ^ k = s := by
   · right
     rw [zpow_add, zpow_mul, show s ^ (2 : ℤ) = 1 by decide, one_zpow, one_mul, zpow_one]
 
-/-- The transversal `{1, s}` of the trivial subgroup in `P`. -/
+/-- The transversal $`\{1, s\}` of the trivial subgroup in {name}`P`. -/
 private def transversal : Bool → P
   | false => 1
   | true => ⟨s, Subgroup.mem_zpowers s⟩
@@ -163,7 +178,7 @@ private theorem bijective_transversal :
     · exact ⟨false, congr_arg _ (Subtype.ext h.symm)⟩
     · exact ⟨true, congr_arg _ (Subtype.ext h.symm)⟩
 
-/-- **Check.** Over `𝔽₂`, `Tr_1^P(r) = r + r²`. -/
+/-- *Check.* Over `𝔽₂`, `Tr_1^P(r) = r + r²`. -/
 example : (relTrace (ZMod 2) ⊥ P (conjInvariantsBotEquiv (ZMod 2) (single r 1)) :
     MonoidAlgebra (ZMod 2) (Equiv.Perm (Fin 3))) = x (ZMod 2) := by
   rw [relTrace_apply_eq_sum_of_bijective transversal bijective_transversal]
@@ -184,14 +199,14 @@ example : single r (1 : ZMod 2) ∉ conjInvariants (ZMod 2) P := by
   revert this
   decide
 
-/-- **Check.** Over `𝔽₂`, `Tr_1^P(1) = |P| • 1 = 0`. -/
+/-- *Check.* Over `𝔽₂`, `Tr_1^P(1) = |P| • 1 = 0`. -/
 example : relTrace (ZMod 2) ⊥ P 1 = 0 := by
   ext1
   have hs : orderOf s = 2 := orderOf_eq_prime (by decide) (by decide)
   rw [relTrace_apply_of_mem (by simp), ← Nat.cast_smul_eq_nsmul (ZMod 2)]
   simp [Fintype.card_zpowers, hs, show (2 : ZMod 2) = 0 by decide]
 
-/-- **Check.** `Tr_P^P` is the identity of `𝔽₂[S₃]^P`. -/
+/-- *Check.* `Tr_P^P` is the identity of `𝔽₂[S₃]^P`. -/
 example (a : conjInvariants (ZMod 2) P) : relTrace (ZMod 2) P P a = a :=
   relTrace_self a
 

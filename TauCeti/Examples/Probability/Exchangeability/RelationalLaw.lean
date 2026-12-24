@@ -8,20 +8,24 @@ module
 import TauCeti.Combinatorics.DenseGraphLimits.ExchangeableGraphLaw.Relational.Basic
 import TauCeti.MeasureTheory.Measure.RelationalConfiguration
 import Mathlib.Logic.Equiv.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regression examples: exchangeable relational laws
 
 These examples exercise the correspondence between exchangeable relational laws and invariant laws
-on `ℕ`, and its agreement with the graph-specific correspondence, from a downstream module through
-public statements only:
+on $`\mathbb{N}`, and its agreement with the graph-specific correspondence, from a downstream module
+through public statements only:
 
-* the level-`0` marginal is recovered: nullary relation symbols have atoms on the empty carrier, so
+* the level-$`0` marginal is recovered: nullary relation symbols have atoms on the empty carrier, so
   that marginal need not be deterministic;
-* an invariant law is recovered along every injection `Fin n → ℕ`, not only along the initial
-  windows;
+* an invariant law is recovered along every injection {forward_lean}`Fin n → ℕ`, not only along the
+  initial windows;
 * both round trips of the correspondence;
-* a law on `ℕ` is determined by its windows without any countability assumption on the language;
+* a law on $`\mathbb{N}` is determined by its windows without any countability assumption on the
+  language;
 * for the language of graphs, the windows of the encoded extension of an exchangeable graph law
   are its encoded marginals;
 * decoding a relational law carried by simple graphs and re-encoding it recovers each marginal;
@@ -34,7 +38,7 @@ open MeasureTheory TauCeti TauCeti.RelationalConfiguration TauCeti.Probability
 
 open _root_.FirstOrder (Language)
 
-/-! ### Levels and injections -/
+/-! ## Levels and injections -/
 
 -- The level-`0` marginal is recovered. Only nullary symbols contribute atoms on the empty carrier,
 -- and their joint law there need not be deterministic.

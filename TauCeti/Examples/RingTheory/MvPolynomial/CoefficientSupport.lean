@@ -10,11 +10,13 @@ import TauCeti.RingTheory.MvPolynomial.Box
 import TauCeti.RingTheory.MvPolynomial.RestrictSupport
 import TauCeti.RingTheory.MvPolynomial.RestrictTotalDegree
 
+set_option doc.verso true
+
 /-!
 # Examples of coefficient-supported polynomial spaces
 
-The box of bidegrees at most `(1, 2)` and the total-degree ball of radius `2` both have rank
-`6`, but have different monomials. Empty and constant supports, the zero coefficient ring, and
+The box of bidegrees at most $`(1, 2)` and the total-degree ball of radius $`2` both have rank
+$`6`, but have different monomials. Empty and constant supports, the zero coefficient ring, and
 the equality with the univariate degree space test the boundaries of this dictionary.
 -/
 

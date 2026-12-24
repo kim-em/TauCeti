@@ -7,21 +7,24 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Moments
 
+set_option doc.verso true
+
 /-!
 # Examples of mixed moments of centered divisibility indicators
 
-All examples use the uniform probability measure on `{1, …, N}` and the centered divisibility
-indicators `f_p(n) = 1_{p ∣ n} - 1 / p`.
+All examples use the uniform probability measure on $`\{1, \ldots, N\}` and the centered
+divisibility indicators $`f_p(n) = 1_{p \mid n} - 1 / p`.
 
-* With all exponents zero the mixed moment is `1`. For `P = {2}` with exponent `2` the remainder
-  bound vanishes, so `f_2 ^ 2` averages to exactly `ν_2(2) = 1 / 4` for every `N`, odd or even.
-* For `N = 5`, `P = {2, 3}` and both exponents `1`, the mixed moment is `-1 / 15`, while the model
-  value `ν_2(1) ν_3(1)` is `0`.
-* Over the complete period `N = 3`, `f_3 ^ 3` averages to `ν_3(3) = 2 / 27`, so odd centered
+* With all exponents zero the mixed moment is $`1`. For $`P = \{2\}` with exponent $`2` the
+  remainder bound vanishes, so $`f_2^2` averages to exactly $`\nu_2(2) = 1 / 4` for every $`N`, odd
+  or even.
+* For $`N = 5`, $`P = \{2, 3\}` and both exponents $`1`, the mixed moment is $`-1 / 15`, while the
+  model value $`\nu_2(1) \nu_3(1)` is $`0`.
+* Over the complete period $`N = 3`, $`f_3^3` averages to $`\nu_3(3) = 2 / 27`, so odd centered
   moments need not vanish.
-* For `P = {3}`, `a 3 = -1`, `k = 3` and the complete period `N = 3`, the third moment of
-  `-1_{3 ∣ n}` about its model mean `-1 / 3` is `-2 / 27`; taking absolute weights in the model
-  would give `2 / 27`.
+* For $`P = \{3\}`, $`a(3) = -1`, $`k = 3` and the complete period $`N = 3`, the third moment of
+  $`-1_{3 \mid n}` about its model mean $`-1 / 3` is $`-2 / 27`; taking absolute weights in the
+  model would give $`2 / 27`.
 -/
 
 open MeasureTheory Finset TauCeti.Probability ArithmeticFunction

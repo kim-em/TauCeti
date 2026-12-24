@@ -7,18 +7,22 @@ module
 
 public import TauCeti.ModelTheory.SequentCalculus.CutElimination
 
+set_option doc.verso true
+
 /-!
-# Examples: cut elimination for the sequent calculus `LK`
+# Examples: cut elimination for the sequent calculus $`\mathrm{LK}`
 
 These examples exercise the tower of twos and cut elimination with its height bound, from a
 downstream module through public statements only.
 
-* `tower 0 h = h`, `tower 1 3 = 8`, `tower 2 2 = 16` and `tower 2 3 = 256`.
-* For an atomic `p`, the identity sequent `¬¬p ⇒ ¬¬p` has a derivation of height `3` with one cut,
-  on `p`, through `¬¬p ⇒ p` and `p ⇒ ¬¬p`, each of height `2`; its cut rank is `1`. Cut
-  elimination gives a derivation of it without cuts of height at most `tower 1 3 = 8`.
-* The reduction lemma removes that cut directly, keeping the cut rank `depth p = 0` and the height
-  at most `2 + 2 + 1 = 5`.
+* $`\operatorname{tower}(0, h) = h`, $`\operatorname{tower}(1, 3) = 8`,
+  $`\operatorname{tower}(2, 2) = 16` and $`\operatorname{tower}(2, 3) = 256`.
+* For an atomic $`p`, the identity sequent $`\neg\neg p \Rightarrow \neg\neg p` has a derivation of
+  height $`3` with one cut, on $`p`, through $`\neg\neg p \Rightarrow p` and
+  $`p \Rightarrow \neg\neg p`, each of height $`2`; its cut rank is $`1`. Cut elimination gives a
+  derivation of it without cuts of height at most $`\operatorname{tower}(1, 3) = 8`.
+* The reduction lemma removes that cut directly, keeping the cut rank $`\operatorname{depth}(p) = 0`
+  and the height at most $`2 + 2 + 1 = 5`.
 -/
 
 public section
@@ -29,7 +33,7 @@ open FirstOrder FirstOrder.Language BoundedFormula TauCeti.SequentCalculus LKDer
 
 variable {L : Language.{u, v}}
 
-/-! ### The tower of twos -/
+/-! ## The tower of twos -/
 
 example (h : ℕ) : Nat.tower 0 h = h := Nat.tower_zero h
 

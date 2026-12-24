@@ -9,6 +9,8 @@ import TauCeti.RingTheory.Huber.ResidueField
 import TauCeti.RingTheory.Huber.Padic.Field
 import TauCeti.RingTheory.Huber.LaurentSeries
 
+set_option doc.verso true
+
 /-!
 # Checks for infinite residue fields of complete Tate rings
 

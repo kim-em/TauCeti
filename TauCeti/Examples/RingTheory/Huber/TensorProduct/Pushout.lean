@@ -8,6 +8,8 @@ module
 import TauCeti.RingTheory.Huber.TensorProduct.Pushout
 import Mathlib.Topology.Instances.Int
 
+set_option doc.verso true
+
 /-!
 # Checks for completed pushouts of Huber pairs
 
@@ -26,7 +28,7 @@ variable {A B C : Type u}
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsHuberRing C]
   {S : Pair A} {T : Pair B} {U : Pair C}
 
-/-- *isCompletedPushout_identity*: pushing out along an identity returns the other factor. -/
+/-- _isCompletedPushout_identity_: pushing out along an identity returns the other factor. -/
 example (g : Pair.Hom S U) :
     IsCompletedPushout (Pair.Hom.id S) g g (Pair.Hom.id U) :=
   .of_existsUnique_desc (by simp) fun D _ _ _ _ _ _ _ V a b hab ↦ by
@@ -34,7 +36,7 @@ example (g : Pair.Hom S U) :
     rintro χ ⟨-, hχ⟩
     simpa using hχ
 
-/-- *isCompletedPushout_zero_factor*: a zero factor forces every target of a cocone to be zero. -/
+/-- _isCompletedPushout_zero_factor_: a zero factor forces every target of a cocone to be zero. -/
 example [Subsingleton C] (f : Pair.Hom S T) (g : Pair.Hom S U) (i : Pair.Hom T U) :
     IsCompletedPushout f g i (Pair.Hom.id U) :=
   .of_existsUnique_desc (by ext; exact Subsingleton.elim _ _) fun D _ _ _ _ _ _ _ V a b _ ↦ by
@@ -44,7 +46,7 @@ example [Subsingleton C] (f : Pair.Hom S T) (g : Pair.Hom S U) (i : Pair.Hom T U
     rintro χ ⟨-, hχ⟩
     simpa using hχ
 
-/-- *isCompletedPushout_fold*: identity and swap give distinct extensions of the diagonal. -/
+/-- _isCompletedPushout_fold_: identity and swap give distinct extensions of the diagonal. -/
 example : ∃ f : Pair.Hom (Pair.discrete ℤ) (Pair.discrete (ℤ × ℤ)),
     ¬ IsCompletedPushout f f
       (Pair.Hom.id (Pair.discrete (ℤ × ℤ))) (Pair.Hom.id (Pair.discrete (ℤ × ℤ))) := by

@@ -8,11 +8,13 @@ module
 import TauCeti.MeasureTheory.Integral.Entropy.Product
 import TauCeti.InformationTheory.KullbackLeibler.Convex
 
+set_option doc.verso true
+
 /-!
 # Regression examples for functional entropy
 
 The log-sum inequality applies to equal a.e. nonnegative integrable densities without a separate
-`x log x` integrability assumption. Product subadditivity applies to zero total mass and needs no
+$`x \log x` integrability assumption. Product subadditivity applies to zero total mass and needs no
 marginal hypotheses for finite factors.
 -/
 

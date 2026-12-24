@@ -9,21 +9,27 @@ import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
 import TauCeti.MeasureTheory.Measure.TotalVariation.Map
 public import Mathlib.Probability.UniformOn
 
+set_option doc.verso true
+
 /-!
 # Worked examples: event excess and total variation distance
 
-The *excess* of a measure `μ` over a measure `ν` is the largest event difference
-`⨆ (A) (_ : MeasurableSet A), μ A - ν A`, truncated in `ℝ≥0∞`. These examples evaluate it, and
-Mathlib's total variation distance `etvDist`, in small cases, using the general results of
-`TauCeti.MeasureTheory.Measure.TotalVariation`:
+The _excess_ of a measure $`\mu` over a measure $`\nu` is the largest event difference
+{lean}`fun (μ ν : MeasureTheory.Measure ℝ) => ⨆ (A) (_ : MeasurableSet A), μ A - ν A`, truncated in
+$`\mathbb{R}\ge0\infty`. These examples evaluate it, and Mathlib's total variation distance
+{name}`MeasureTheory.etvDist`, in small cases, using the general results of
+{module}`TauCeti.MeasureTheory.Measure.TotalVariation.Countable` and
+{module}`TauCeti.MeasureTheory.Measure.TotalVariation.Map`:
 
-* pushing two measures forward along a constant map leaves exactly the excess `μ univ - ν univ`
-  of the whole space, which is at most the excess of `μ` over `ν`;
-* on `Bool`, the point mass at `true` exceeds the uniform law by `1/2`. The sum of the truncated
-  singleton differences is `1/2 + 0`, the event `{true}` where the point mass is larger attains
-  it, and `etvDist` is `1`, twice the excess;
-* `etvDist μ μ` and the excess of `μ` over itself vanish, while two point masses at distinct
-  points have excess `1` and `etvDist` equal to `2`, the largest value for probability measures.
+* pushing two measures forward along a constant map leaves exactly the excess
+  $`\mu(\mathrm{univ}) - \nu(\mathrm{univ})` of the whole space, which is at most the excess of
+  $`\mu` over $`\nu`;
+* on {name}`Bool`, the point mass at {name}`true` exceeds the uniform law by $`1/2`. The sum of the
+  truncated singleton differences is $`1/2 + 0`, the event {lean}`({true} : Set Bool)` where the
+  point mass is larger attains it, and {name}`MeasureTheory.etvDist` is $`1`, twice the excess;
+* $`\operatorname{etvDist}(\mu, \mu)` and the excess of $`\mu` over itself vanish, while two point
+  masses at distinct points have excess $`1` and {name}`MeasureTheory.etvDist` equal to $`2`, the
+  largest value for probability measures.
 -/
 
 public section
@@ -33,7 +39,7 @@ open scoped ENNReal
 
 namespace TauCeti.Examples.TotalVariation
 
-/-! ### Constant pushforwards -/
+/-! ## Constant pushforwards -/
 
 -- Pushing two measures forward along a constant map leaves the excess `μ univ - ν univ` of the
 -- whole space, which is at most the excess of `μ` over `ν`, as for every measurable pushforward.
@@ -51,9 +57,9 @@ example {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] (μ ν : Measu
       ⨆ (A : Set α) (_ : MeasurableSet A), μ A - ν A :=
   iSup_measure_map_sub_le μ ν measurable_const
 
-/-! ### A point mass against the uniform law on `Bool` -/
+/-! ### A point mass against the uniform law on {name}`Bool` -/
 
-/-- The uniform law on `Bool` gives each point mass `1/2`. -/
+/-- The uniform law on {name}`Bool` gives each point mass $`1/2`. -/
 theorem uniformOn_univ_bool_singleton (b : Bool) :
     uniformOn (Set.univ : Set Bool) {b} = 2⁻¹ := by
   rw [uniformOn_univ, Measure.count_singleton]

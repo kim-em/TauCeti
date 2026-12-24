@@ -10,16 +10,18 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import TauCeti.RingTheory.MvPolynomial.PowerSubstitution
 
+set_option doc.verso true
+
 /-!
 # Native examples of power substitution and Frobenius graphs
 
-The field with four elements is the actual quadratic algebra over `ZMod 2` with generator
-`c` satisfying `c² + c + 1 = 0`. Its Frobenius graphs distinguish a strict degree bound from
-its equality endpoint, and show why a first jet can succeed when all values vanish. Further
-examples over `ℤ`, `ZMod 3` and `ZMod 2` compute exponent-zero collisions, weighted monomials
-and coefficients, evaluation on the substitution graph, compatibility of ordinary derivatives
-at `q = 2`, and compatibility of evaluated Hasse jets, including the boundary where a higher
-substituted jet survives.
+The field with four elements is the actual quadratic algebra over {lean}`ZMod 2` with generator $`c`
+satisfying $`c^2 + c + 1 = 0`. Its Frobenius graphs distinguish a strict degree bound from its
+equality endpoint, and show why a first jet can succeed when all values vanish. Further examples
+over $`\mathbb{Z}`, {lean}`ZMod 3` and {lean}`ZMod 2` compute exponent-zero collisions, weighted
+monomials and coefficients, evaluation on the substitution graph, compatibility of ordinary
+derivatives at $`q = 2`, and compatibility of evaluated Hasse jets, including the boundary where a
+higher substituted jet survives.
 -/
 
 public section

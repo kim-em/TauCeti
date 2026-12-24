@@ -10,15 +10,18 @@ public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.Order.Filter.Cofinite
 
+set_option doc.verso true
+
 /-!
 # Tests of height classes
 
-Height classes on `ℕ` separate unbounded growth rates and forget bounded oscillation:
-`[(-1)^n] = 0`, `[n + 7] = [n]` and `[n + (-1)^n] = [n]`, while `[n] ≠ 0` and `[2n] ≠ [n]`.
-The classes carry no multiplication, since `[1] = [0]` but `[n · 1] ≠ [n · 0]`. Pulling back
-along doubling multiplies `[n]` by `2`; pulling back along the inclusion of `{0}` kills it, so
-surjectivity is needed to detect classes. Northcott passes to `n + (-1)^n` and to the pullback
-along `ℕ × Fin 2 → ℕ`, but not along `ℕ × ℕ → ℕ`, whose fibres are infinite.
+Height classes on $`\mathbb{N}` separate unbounded growth rates and forget bounded oscillation:
+$`[(-1)^n] = 0`, $`[n + 7] = [n]` and $`[n + (-1)^n] = [n]`, while $`[n] \ne 0` and $`[2n] \ne [n]`.
+The classes carry no multiplication, since $`[1] = [0]` but $`[n \cdot 1] \ne [n \cdot 0]`. Pulling
+back along doubling multiplies $`[n]` by $`2`; pulling back along the inclusion of
+{lean}`({0} : Set ℕ)` kills it, so surjectivity is needed to detect classes. Northcott passes to
+$`n + (-1)^n` and to the pullback along {lean}`ℕ × Fin 2 → ℕ`, but not along
+$`\mathbb{N} \times \mathbb{N} \to \mathbb{N}`, whose fibres are infinite.
 -/
 
 public section
@@ -27,10 +30,10 @@ namespace TauCeti.HeightClassExamples
 
 open TauCeti HeightClass
 
-/-- The identity function `n ↦ n` on `ℕ`, as a real function. -/
+/-- The identity function $`n \mapsto n` on $`\mathbb{N}`, as a real function. -/
 noncomputable abbrev idReal : ℕ → ℝ := fun n ↦ n
 
-/-- The class `[n]` on `ℕ` is nonzero, since `n` is unbounded. -/
+/-- The class $`[n]` on $`\mathbb{N}` is nonzero, since $`n` is unbounded. -/
 theorem mk_idReal_ne_zero : mk idReal ≠ 0 := by
   rw [Ne, mk_eq_zero_iff]
   rintro ⟨C, hC⟩
@@ -39,7 +42,8 @@ theorem mk_idReal_ne_zero : mk idReal ≠ 0 := by
   rw [abs_of_nonneg (Nat.cast_nonneg n)] at this
   linarith
 
-/-- The function `n ↦ n` on `ℕ` is Northcott: `{n | n ≤ b}` lies in `{n | n ≤ ⌊b⌋₊}`. -/
+/-- The function $`n \mapsto n` on $`\mathbb{N}` is Northcott: $`\{n \mid n \le b\}` lies in
+$`\{n \mid n \le \lfloor b \rfloor_{+}\}`. -/
 instance : Northcott idReal where
   finite_le b := (Set.finite_Iic ⌊b⌋₊).subset fun n (hn : (n : ℝ) ≤ b) ↦ Nat.le_floor hn
 
@@ -94,7 +98,7 @@ example (e : ℕ ≃ ℕ) : pullback e ∘ₗ pullback e.symm = LinearMap.id := 
 example : Northcott fun n : ℕ ↦ (n : ℝ) + (-1) ^ n :=
   (northcott_congr (h := idReal) (mk_eq_mk_iff.2 ⟨1, fun n ↦ by simp⟩)).1 inferInstance
 
-/-- The first projection `ℕ × Fin 2 → ℕ` has finite fibres. -/
+/-- The first projection {lean}`ℕ × Fin 2 → ℕ` has finite fibres. -/
 instance : Filter.TendstoCofinite (Prod.fst : ℕ × Fin 2 → ℕ) :=
   (Filter.tendstoCofinite_iff_finite_preimage_singleton _).2 fun n ↦
     (Set.finite_range (Prod.mk n : Fin 2 → ℕ × Fin 2)).subset fun p (hp : p.1 = n) ↦

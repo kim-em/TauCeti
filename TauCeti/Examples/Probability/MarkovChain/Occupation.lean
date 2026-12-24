@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Probability.MarkovChain.Examples.Absorbing
 public import TauCeti.Probability.MarkovChain.Examples.Cycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: long-run occupation frequencies
 
 Worked values of the occupation limit
-`MeasureTheory.Measure.ae_tendsto_visitCount_div_markovChainLaw`. For a Markov kernel on a
-countable state space with measurable singletons, from any initial law, for almost every
-realization the fraction `V_y(n) / n` of the times `1, …, n` spent at a state `y` tends to
-`r_y = (m_y⁻¹).toReal` if the chain enters `y`, and to `0` if it does not, where `m_y` is the mean
-return time to `y`.
+{name}`MeasureTheory.Measure.ae_tendsto_visitCount_div_markovChainLaw`. For a Markov kernel on a
+countable state space with measurable singletons, from any initial law, for almost every realization
+the fraction $`V_y(n) / n` of the times $`1, \ldots, n` spent at a state $`y` tends to
+$`r_y = \operatorname{toReal}(m_y^{-1})` if the chain enters $`y`, and to $`0` if it does not, where
+$`m_y` is the mean return time to $`y`.
 
-* The switching chain on `Fin 2`, that is `TauCeti.Probability.cycleKernel 2`, has period `2` and
-  mean return time `2`. Started at `0`, the fraction of time spent at `0` tends to `1/2` almost
-  surely, and so does its mean, the Cesàro average of the return probabilities `p_n(0, 0)`. These
-  return probabilities alternate between `1` and `0` and have no limit, so the occupation limit is
-  not a limit of transition probabilities.
-* In the absorbing two-state chain `TauCeti.Probability.absorbingChain p`, the state `true` is
-  absorbing and `false` stays put with probability `p`. Started at `true`, the chain enters `false`
-  with probability zero, so the fraction of time at `false` tends to `0` through the indicator of
-  entrance. This holds even for `p = 1`, where `r_false = 1`. Started at `false` with `p ≠ 1`, the
-  chain enters `false` at time zero but the mean return time is infinite, so the limit is again
-  `0`, now because `r_false = 0`. For `p = 1`, started at `false`, the chain never moves and the
-  fraction tends to `1` almost surely.
+* The switching chain on {lean}`Fin 2`, that is {lean}`TauCeti.Probability.cycleKernel 2`, has
+  period $`2` and mean return time $`2`. Started at $`0`, the fraction of time spent at $`0` tends
+  to $`1/2` almost surely, and so does its mean, the Cesàro average of the return probabilities
+  $`p_n(0, 0)`. These return probabilities alternate between $`1` and $`0` and have no limit, so the
+  occupation limit is not a limit of transition probabilities.
+* In the absorbing two-state chain {forward_lean}`TauCeti.Probability.absorbingChain p`, the state
+  {name}`true` is absorbing and {name}`false` stays put with probability $`p`. Started at
+  {name}`true`, the chain enters {name}`false` with probability zero, so the fraction of time at
+  {name}`false` tends to $`0` through the indicator of entrance. This holds even for $`p = 1`, where
+  $`r_{\mathrm{false}} = 1`. Started at {name}`false` with $`p \ne 1`, the chain enters
+  {name}`false` at time zero but the mean return time is infinite, so the limit is again $`0`, now
+  because $`r_{\mathrm{false}} = 0`. For $`p = 1`, started at {name}`false`, the chain never moves
+  and the fraction tends to $`1` almost surely.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.10.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.10.
 -/
 
 public section

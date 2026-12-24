@@ -9,17 +9,20 @@ import TauCeti.RingTheory.Perfectoid.Cyclotomic.Specialization.Dictionary
 import TauCeti.RingTheory.Huber.ValuedField
 import TauCeti.RingTheory.WittVector.PadicInt
 
-/-!
-# Checks for the specialization dictionary of `A_inf`
+set_option doc.verso true
 
-Let `C` be a complete algebraically closed nonarchimedean field of characteristic zero which is
-perfectoid at `p`, with valuation ring `O_C` and residue field `k`. Its tilt has a primitive root
-system `ε`, and for every such `ε` the standard dictionary is normalized; putting `A_inf[1/p]` in
-place of `A_cris`, with its canonical maps, gives a dictionary with no parameter left. On it,
-Fontaine's map `θ` kills `ξ` while the Witt residue specialization sends `ξ` to `p ≠ 0` in
-`W(k)`, so a dictionary that replaced `w` by `θ` would fail `w(ξ) = p`. On the other side, the
-trivial system `ε = 1` gives `μ = 0` and is not primitive, and neither is the delayed system
-`ε ^ p` of a primitive `ε`, although the untilt of its second root `ε ^ (1 / p)` is not `1`.
+/-!
+# Checks for the specialization dictionary of $`A_{\inf}`
+
+Let $`C` be a complete algebraically closed nonarchimedean field of characteristic zero which is
+perfectoid at $`p`, with valuation ring $`O_C` and residue field $`k`. Its tilt has a primitive root
+system $`\varepsilon`, and for every such $`\varepsilon` the standard dictionary is normalized;
+putting $`A_{\inf}[1/p]` in place of $`A_{\mathrm{cris}}`, with its canonical maps, gives a dictionary with no
+parameter left. On it, Fontaine's map $`\theta` kills $`\xi` while the Witt residue specialization
+sends $`\xi` to $`p \ne 0` in $`W(k)`, so a dictionary that replaced $`w` by $`\theta` would fail
+$`w(\xi) = p`. On the other side, the trivial system $`\varepsilon = 1` gives $`\mu = 0` and is not
+primitive, and neither is the delayed system $`\varepsilon^p` of a primitive $`\varepsilon`,
+although the untilt of its second root $`\varepsilon^{1 / p}` is not $`1`.
 -/
 
 open Ideal TauCeti.Huber TauCeti.Perfectoid

@@ -10,43 +10,50 @@ public import TauCeti.ModelTheory.Counting.EquivalenceRelation
 public import TauCeti.ModelTheory.Scott.EquivalenceRelation
 import TauCeti.Data.Set.Infinite
 import TauCeti.Data.Setoid.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countably many equivalence relations with infinite classes
 
-In the language of graphs, an equivalence relation `r` is presented by the graph
-`SimpleGraph.fromRel r`, in which two vertices are adjacent when they are distinct and
-`r`-related. The sentence `TauCeti.EquivalenceRelationCounting.infiniteClassesSentence` of
-`L_{ω₁ω}` says that adjacency is such a graph and that every vertex has at least `n` neighbours,
-for every `n`: its models are the equivalence relations all of whose classes are infinite
-(`TauCeti.EquivalenceRelationCounting.realize_infiniteClassesSentence_iff`).
+In the language of graphs, an equivalence relation $`r` is presented by the graph
+{forward_lean}`SimpleGraph.fromRel r`, in which two vertices are adjacent when they are distinct and
+$`r`-related. The sentence {forward}`TauCeti.EquivalenceRelationCounting.infiniteClassesSentence` of
+$`L_{\omega_1\omega}` says that adjacency is such a graph and that every vertex has at least $`n`
+neighbours, for every $`n`: its models are the equivalence relations all of whose classes are
+infinite ({forward}`TauCeti.EquivalenceRelationCounting.realize_infiniteClassesSentence_iff`).
 
 Every model has internal Scott rank one, whatever its cardinality: a finite partial isomorphism
-extends by back-and-forth, since a new element is matched by a fresh element of the matching
-class, or of a class not yet met. So the internal Scott ranks of the models are bounded below
-`ω₁`, and the bounded-rank dichotomy
-(`TauCeti.countableModelCount_le_aleph0_or_hasPerfectlyMany_of_internalScottRank_le`) applies.
+extends by back-and-forth, since a new element is matched by a fresh element of the matching class,
+or of a class not yet met. So the internal Scott ranks of the models are bounded below $`\omega_1`,
+and the bounded-rank dichotomy
+({name}`TauCeti.countableModelCount_le_aleph0_or_hasPerfectlyMany_of_internalScottRank_le`) applies.
 Its first alternative holds: up to isomorphism, the countable models are the empty structure and,
-for each `k ∈ {1, 2, …, ℵ₀}`, the relation on `ℕ` with `k` infinite classes, since two countable
-equivalence relations with infinite classes and equally many classes are isomorphic
-(`TauCeti.isoSetoid_fromRel_iff_enatCard_eq`). So the sentence has exactly `ℵ₀` countable models
-(`TauCeti.EquivalenceRelationCounting.countableModelCount_infiniteClassesSentence`).
+for each $`k \in \{1, 2, \ldots, \aleph_0\}`, the relation on $`\mathbb{N}` with $`k` infinite
+classes, since two countable equivalence relations with infinite classes and equally many classes
+are isomorphic ({name}`TauCeti.isoSetoid_fromRel_iff_enatCard_eq`). So the sentence has exactly
+{forward_lean}`ℵ₀` countable models
+({forward}`TauCeti.EquivalenceRelationCounting.countableModelCount_infiniteClassesSentence`).
 
 ## Main results
 
-All in the namespace `TauCeti.EquivalenceRelationCounting`:
+All in the namespace of {forward}`TauCeti.EquivalenceRelationCounting.infiniteClassesSentence`:
 
-* `realize_infiniteClassesSentence_iff`: the models are the graphs of equivalence relations with
-  infinite classes.
-* `internalScottRank_eq_one_of_realize`: every model has internal Scott rank one.
-* `mk_quotient_isoSetoidOn_nat_infiniteClassesSentence`: `ℵ₀` models on `ℕ` up to isomorphism.
-* `countableModelCount_infiniteClassesSentence`: exactly `ℵ₀` countable models, so no perfect set
-  of pairwise non-isomorphic countable models
-  (`not_hasPerfectlyManyCountableModels_infiniteClassesSentence`).
+* {forward (full := TauCeti.EquivalenceRelationCounting.realize_infiniteClassesSentence_iff)}`realize_infiniteClassesSentence_iff`:
+  the models are the graphs of equivalence relations with infinite classes.
+* {forward (full := TauCeti.EquivalenceRelationCounting.internalScottRank_eq_one_of_realize)}`internalScottRank_eq_one_of_realize`:
+  every model has internal Scott rank one.
+* {forward (full := TauCeti.EquivalenceRelationCounting.mk_quotient_isoSetoidOn_nat_infiniteClassesSentence)}`mk_quotient_isoSetoidOn_nat_infiniteClassesSentence`:
+  {forward_lean}`ℵ₀` models on $`\mathbb{N}` up to isomorphism.
+* {forward (full := TauCeti.EquivalenceRelationCounting.countableModelCount_infiniteClassesSentence)}`countableModelCount_infiniteClassesSentence`:
+  exactly {forward_lean}`ℵ₀` countable models, so no perfect set of pairwise non-isomorphic
+  countable models
+  ({forward (full := TauCeti.EquivalenceRelationCounting.not_hasPerfectlyManyCountableModels_infiniteClassesSentence)}`not_hasPerfectlyManyCountableModels_infiniteClassesSentence`).
 
 ## References
 
-* D. Marker, *Lectures on Infinitary Model Theory*, Cambridge University Press, 2016, the chapter
+* D. Marker, _Lectures on Infinitary Model Theory_, Cambridge University Press, 2016, the chapter
   on Scott rank.
 -/
 
@@ -60,8 +67,8 @@ open RelationalConfiguration
 
 /-! ### The sentence -/
 
-/-- The first-order sentence saying that every vertex has at least `n` neighbours: for every `x`
-there are pairwise distinct `y₀, …, yₙ₋₁`, each adjacent to `x`. -/
+/-- The first-order sentence saying that every vertex has at least {lean}`n` neighbours: for every
+$`x` there are pairwise distinct $`y_0, \ldots, y_{n-1}`, each adjacent to $`x`. -/
 private noncomputable def neighborCardGe (n : ℕ) : Language.graph.Sentence :=
   Formula.iAlls (Fin 1) <| Formula.iExs (Fin n) <|
     (Formula.iInf fun p : {p : Fin n × Fin n // p.1 ≠ p.2} =>
@@ -81,12 +88,12 @@ private theorem realize_neighborCardGe_iff {M : Type*} [Language.graph.Structure
   · obtain ⟨y, hy, hadj⟩ := h (x 0)
     exact ⟨y, fun p hp => p.property (hy hp), hadj⟩
 
-/-- The sentence of `L_{ω₁ω}` in the language of graphs saying that adjacency is the graph of an
-equivalence relation all of whose classes are infinite. -/
+/-- The sentence of $`L_{\omega_1\omega}` in the language of graphs saying that adjacency is the
+graph of an equivalence relation all of whose classes are infinite. -/
 noncomputable def infiniteClassesSentence : Language.graph.Sentenceω :=
   equivalenceRelationSentence ⊓ .iInf fun n => (neighborCardGe n).toInf
 
-/-- The graph of an equivalence relation satisfies `infiniteClassesSentence` exactly when all
+/-- The graph of an equivalence relation satisfies {name}`infiniteClassesSentence` exactly when all
 classes of the relation are infinite. -/
 @[simp]
 theorem realize_infiniteClassesSentence_fromRel {V : Type*} (r : Setoid V) :
@@ -109,7 +116,7 @@ theorem realize_infiniteClassesSentence_fromRel {V : Type*} (r : Setoid V) :
   rw [hcl]
   exact ⟨fun h => h.mono sdiff_subset, fun h => h.sdiff (finite_singleton x)⟩
 
-/-- The models of `infiniteClassesSentence`, in any universe, are the graphs of equivalence
+/-- The models of {name}`infiniteClassesSentence`, in any universe, are the graphs of equivalence
 relations all of whose classes are infinite. -/
 theorem realize_infiniteClassesSentence_iff {M : Type*} [S : Language.graph.Structure M] :
     SentenceInf.Realize infiniteClassesSentence M ↔
@@ -122,8 +129,8 @@ theorem realize_infiniteClassesSentence_iff {M : Type*} [S : Language.graph.Stru
   · rintro ⟨r, rfl, hr⟩
     exact (realize_infiniteClassesSentence_fromRel r).2 hr
 
-/-- The models of `infiniteClassesSentence` on `V` are the configurations of the graphs of the
-equivalence relations on `V` with infinite classes. -/
+/-- The models of {name}`infiniteClassesSentence` on {lean}`V` are the configurations of the graphs
+of the equivalence relations on {lean}`V` with infinite classes. -/
 theorem mem_modelsOf_infiniteClassesSentence_iff {V : Type*}
     {c : RelationalConfiguration Language.graph V} :
     c ∈ modelsOf infiniteClassesSentence ↔ ∃ r : Setoid V,
@@ -136,7 +143,8 @@ theorem mem_modelsOf_infiniteClassesSentence_iff {V : Type*}
 
 /-! ### Scott rank -/
 
-/-- Every model of `infiniteClassesSentence`, of any cardinality, has internal Scott rank one. -/
+/-- Every model of {name}`infiniteClassesSentence`, of any cardinality, has internal Scott rank one.
+-/
 theorem internalScottRank_eq_one_of_realize {M : Type*} [Language.graph.Structure M]
     (hM : SentenceInf.Realize infiniteClassesSentence M) :
     internalScottRank (L := Language.graph) M = 1 := by
@@ -153,8 +161,8 @@ example : countableModelCount infiniteClassesSentence ≤ ℵ₀ ∨
 
 /-! ### Counting the models -/
 
-/-- The models of `infiniteClassesSentence` on `ℕ` have countably many isomorphism classes: the
-class of a model is determined by its number of classes in `ℕ∞`. -/
+/-- The models of {name}`infiniteClassesSentence` on $`\mathbb{N}` have countably many isomorphism
+classes: the class of a model is determined by its number of classes in {lean}`ℕ∞`. -/
 theorem countable_quotient_isoSetoidOn_nat_infiniteClassesSentence :
     Countable (Quotient (isoSetoidOn ℕ infiniteClassesSentence)) := by
   choose r hr hinf using fun c : modelsOf (V := ℕ) infiniteClassesSentence =>
@@ -173,8 +181,8 @@ private theorem fromRel_ker_ofNat_mem_modelsOf (k : ℕ) :
       modelsOf infiniteClassesSentence :=
   mem_modelsOf_infiniteClassesSentence_iff.2 ⟨_, rfl, Setoid.infinite_setOf_ker_finOfNat k⟩
 
-/-- The models of `infiniteClassesSentence` on `ℕ` have infinitely many isomorphism classes: for
-each `k`, the relation with `k + 1` infinite classes gives one. -/
+/-- The models of {name}`infiniteClassesSentence` on $`\mathbb{N}` have infinitely many isomorphism
+classes: for each $`k`, the relation with $`k + 1` infinite classes gives one. -/
 theorem infinite_quotient_isoSetoidOn_nat_infiniteClassesSentence :
     Infinite (Quotient (isoSetoidOn ℕ infiniteClassesSentence)) := by
   refine Infinite.of_injective (fun k : ℕ => (⟦⟨_, fromRel_ker_ofNat_mem_modelsOf k⟩⟧ :
@@ -185,15 +193,15 @@ theorem infinite_quotient_isoSetoidOn_nat_infiniteClassesSentence :
   have : k + 1 = k' + 1 := by exact_mod_cast hiso
   omega
 
-/-- The sentence has exactly `ℵ₀` models on `ℕ` up to isomorphism. -/
+/-- The sentence has exactly {lean}`ℵ₀` models on $`\mathbb{N}` up to isomorphism. -/
 theorem mk_quotient_isoSetoidOn_nat_infiniteClassesSentence :
     #(Quotient (isoSetoidOn ℕ infiniteClassesSentence)) = ℵ₀ :=
   have := countable_quotient_isoSetoidOn_nat_infiniteClassesSentence
   have := infinite_quotient_isoSetoidOn_nat_infiniteClassesSentence
   mk_eq_aleph0 _
 
-/-- On a finite carrier, any two models of `infiniteClassesSentence` are isomorphic: the carrier
-of a model must be empty. -/
+/-- On a finite carrier, any two models of {name}`infiniteClassesSentence` are isomorphic: the
+carrier of a model must be empty. -/
 theorem subsingleton_quotient_isoSetoidOn_infiniteClassesSentence {V : Type*} [Finite V] :
     Subsingleton (Quotient (isoSetoidOn V infiniteClassesSentence)) := by
   refine ⟨fun q q' => Quotient.inductionOn₂ q q' fun c d => Quotient.sound ?_⟩
@@ -204,9 +212,9 @@ theorem subsingleton_quotient_isoSetoidOn_infiniteClassesSentence {V : Type*} [F
   rw [hc, hd, isoSetoid_toRelationalConfiguration_fromRel_iff]
   exact ⟨⟨Equiv.refl V, fun {a} => isEmptyElim a⟩⟩
 
-/-- **The countable models of `infiniteClassesSentence`.** Up to isomorphism there are exactly
-`ℵ₀`: the empty structure and, for each `k ∈ {1, 2, …, ℵ₀}`, the relation on `ℕ` with `k` infinite
-classes. -/
+/-- *The countable models of {name}`infiniteClassesSentence`.* Up to isomorphism there are exactly
+{lean}`ℵ₀`: the empty structure and, for each $`k \in \{1, 2, \ldots, \aleph_0\}`, the relation on
+$`\mathbb{N}` with $`k` infinite classes. -/
 theorem countableModelCount_infiniteClassesSentence :
     countableModelCount infiniteClassesSentence = ℵ₀ := by
   refine le_antisymm (countableModelCount_le_aleph0_iff.2

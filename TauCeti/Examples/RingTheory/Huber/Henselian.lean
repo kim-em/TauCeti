@@ -9,13 +9,15 @@ public import TauCeti.RingTheory.Huber.Henselian.Basic
 public import TauCeti.RingTheory.Huber.Henselian.Independence
 public import TauCeti.RingTheory.Huber.Padic.Field
 
+set_option doc.verso true
+
 /-!
 # Checks for henselian Huber rings
 
-The power-bounded subring of `ℚ_p` lifts the simple root zero of `X^p - X - p`. A ring of
-definition is henselian along the radical of its ideal of definition. The power-bounded subring
-of `ℤ_p`, which is not a Tate ring, is henselian along its topologically nilpotent elements.
-Every discrete ring is henselian, and so is the complete field `ℚ_p`.
+The power-bounded subring of $`\mathbb{Q}_p` lifts the simple root zero of $`X^p - X - p`. A ring of
+definition is henselian along the radical of its ideal of definition. The power-bounded subring of
+$`\mathbb{Z}_p`, which is not a Tate ring, is henselian along its topologically nilpotent elements.
+Every discrete ring is henselian, and so is the complete field $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace TauCeti.Huber.HenselianChecks
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- *henselian_test_Zp*: lift the simple root zero of `X^p - X - p` into the principal
+/-- _henselian_test_Zp_: lift the simple root zero of `X^p - X - p` into the principal
 ideal of the power-bounded subring of `ℚ_p`. -/
 example : ∃ x : powerBoundedSubring ℚ_[p], (x : ℚ_[p]) ^ p - x = p ∧
     ∃ y : powerBoundedSubring ℚ_[p], (p : ℚ_[p]) * y = x := by
@@ -60,7 +62,7 @@ example {A : Type*} [CommRing A] [UniformSpace A] [IsUniformAddGroup A]
     HenselianRing P.ringOfDefinition P.idealOfDefinition.radical :=
   P.henselianRing fun _ hx ↦ P.mem_radical_idealOfDefinition_iff.mp hx
 
-/-- *henselian_test_not_tate*: `ℤ_p` has no pseudouniformizer, so it is not a Tate ring, but
+/-- _henselian_test_not_tate_: `ℤ_p` has no pseudouniformizer, so it is not a Tate ring, but
 `(ℤ_p°, ℤ_p°°)` is still a henselian pair. -/
 example : HenselianRing (powerBoundedSubring ℤ_[p]) (topologicallyNilpotentIdeal ℤ_[p]) :=
   inferInstance

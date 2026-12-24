@@ -10,33 +10,39 @@ import TauCeti.GroupTheory.Amenable.Infinite
 import TauCeti.GroupTheory.Amenable.Int
 import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 import TauCeti.MeasureTheory.Measure.Count.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A positive operator on `L∞` which is not countably additive on partitions
+# A positive operator on $`L^\infty` which is not countably additive on partitions
 
-A positive operator `T : L∞(μ) → L^q(ν)` with a preadjoint `V : Lʳ(ν) → L¹(μ)` is countably
-additive on partitions: almost everywhere `∑ᵢ T 𝟙_{Aᵢ} = T 𝟙_{⋃ᵢ Aᵢ}` for pairwise disjoint
-measurable `Aᵢ`
-(`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint`). Positivity
-alone does not suffice.
+A positive operator $`T : L^\infty(\mu) \to L^q(\nu)` with a preadjoint $`V : L^r(\nu) \to L^1(\mu)`
+is countably additive on partitions: almost everywhere $`\sum_i T 𝟙_{A_i} = T 𝟙_{\bigcup_i A_i}` for
+pairwise disjoint measurable $`A_i`
+({name}`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint`).
+Positivity alone does not suffice.
 
-On `ℤ` with counting measure, `L∞` is the space of all bounded functions on `ℤ`. An invariant mean
-on it, which exists because `ℤ` is amenable, is a positive functional taking the class of the
-constant function `1` to `1`. Its value at the indicator of a point does not depend on the point,
-and `N` distinct points have indicators summing to at most `1`, so it vanishes at every point
-(`TauCeti.AddMean.IsLeftInvariant.apply_eq_zero_of_finite_support`).
+On $`\mathbb{Z}` with counting measure, $`L^\infty` is the space of all bounded functions on
+$`\mathbb{Z}`. An invariant mean on it, which exists because $`\mathbb{Z}` is amenable, is a
+positive functional taking the class of the constant function $`1` to $`1`. Its value at the
+indicator of a point does not depend on the point, and $`N` distinct points have indicators summing
+to at most $`1`, so it vanishes at every point
+({name}`TauCeti.AddMean.IsLeftInvariant.apply_eq_zero_of_finite_support`).
 
-* `TauCeti.Examples.exists_positive_functional_lpTop_int`: there is a positive continuous linear
-  functional on `L∞(ℤ)` which takes `𝟙_ℤ` to `1` and vanishes on every finitely supported class.
-* `TauCeti.Examples.exists_isPositiveOnLp_not_ae_hasSum_linftyIndicator_singleton`: multiplying
-  this functional by the constant `1` on a one-point probability space gives, for every exponent
-  `q`, a positive operator `T : L∞(ℤ) → L^q` with `T 𝟙_{n} = 0` for every `n` but `T 𝟙_ℤ = 1`. So
-  `∑ₙ T 𝟙_{n} ≠ T 𝟙_ℤ` along the partition of `ℤ` into points, and `T` has no preadjoint.
+* {forward}`TauCeti.Examples.exists_positive_functional_lpTop_int`: there is a positive continuous
+  linear functional on $`L^\infty(\mathbb{Z})` which takes $`𝟙_{\mathbb{Z}}` to $`1` and vanishes on
+  every finitely supported class.
+* {forward}`TauCeti.Examples.exists_isPositiveOnLp_not_ae_hasSum_linftyIndicator_singleton`:
+  multiplying this functional by the constant $`1` on a one-point probability space gives, for every
+  exponent $`q`, a positive operator $`T : L^\infty(\mathbb{Z}) \to L^q` with $`T 𝟙_n = 0` for every
+  $`n` but $`T 𝟙_{\mathbb{Z}} = 1`. So $`\sum_n T 𝟙_{n} \ne T 𝟙_{\mathbb{Z}}` along the partition of
+  $`\mathbb{Z}` into points, and $`T` has no preadjoint.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
-  Springer, 2016, Section 2.1 (adjoint operators on `L∞`).
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
+  Springer, 2016, Section 2.1 (adjoint operators on $`L^\infty`).
 -/
 
 public section
@@ -46,10 +52,10 @@ open scoped ENNReal BoundedContinuousFunction
 
 namespace TauCeti.Examples
 
-/-- **A positive functional on `L∞(ℤ)` vanishing on finitely supported classes.** There is a
-positive continuous linear functional on `L∞` of counting measure on `ℤ` which takes the constant
-`1` to `1` and vanishes on every class with finite support. It is built from an invariant mean on
-`ℤ`. -/
+/-- *A positive functional on $`L^\infty(\mathbb{Z})` vanishing on finitely supported classes.*
+There is a positive continuous linear functional on $`L^\infty` of counting measure on $`\mathbb{Z}`
+which takes the constant $`1` to $`1` and vanishes on every class with finite support. It is built
+from an invariant mean on $`\mathbb{Z}`. -/
 theorem exists_positive_functional_lpTop_int :
     ∃ φ : Lp ℝ ∞ (Measure.count : Measure ℤ) →L[ℝ] ℝ,
       (∀ f : Lp ℝ ∞ (Measure.count : Measure ℤ), (∀ n, 0 ≤ f n) → 0 ≤ φ f) ∧
@@ -73,11 +79,12 @@ theorem exists_positive_functional_lpTop_int :
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- **Positivity does not give countable additivity on partitions.** For every exponent `q` there
-is a positive operator `T` from `L∞` of counting measure on `ℤ` to `L^q` of a one-point
-probability space for which `∑ₙ T 𝟙_{n} = T 𝟙_ℤ` fails, although the points partition `ℤ`. In
-particular `T` has no preadjoint `V : Lʳ → L¹(ℤ)`, so the preadjoint hypothesis of
-`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint` cannot be
+/-- *Positivity does not give countable additivity on partitions.* For every exponent {lean}`q`
+there is a positive operator $`T` from $`L^\infty` of counting measure on $`\mathbb{Z}` to $`L^q` of
+a one-point probability space for which $`\sum_n T 𝟙_{n} = T 𝟙_{\mathbb{Z}}` fails, although the
+points partition $`\mathbb{Z}`. In particular $`T` has no preadjoint $`V : L^r \to L^1(\mathbb{Z})`,
+so the preadjoint hypothesis of
+{name}`ContinuousLinearMap.IsPositiveOnLp.ae_hasSum_apply_linftyIndicator_of_preadjoint` cannot be
 dropped. -/
 theorem exists_isPositiveOnLp_not_ae_hasSum_linftyIndicator_singleton :
     ∃ T : Lp ℝ ∞ (Measure.count : Measure ℤ) →L[ℝ] Lp ℝ q (Measure.dirac ()),

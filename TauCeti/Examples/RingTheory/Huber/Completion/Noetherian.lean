@@ -7,18 +7,21 @@ module
 
 import TauCeti.RingTheory.Huber.Completion.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Examples: adic completeness and noetherianity of completions
 
-The completion of a ring with the `I`-adic topology, `I` finitely generated, is complete for the
+The completion of a ring with the $`I`-adic topology, $`I` finitely generated, is complete for the
 extended ideal. These examples apply this at the zero ideal (discrete topology), at the unit ideal
-(indiscrete topology, whose Hausdorff completion is the zero ring), at the ideal `(p)` of `ℤ` with
-its `(p)`-adic topology and additive uniformity, and at the ideal `(X)` of `ℤ[X]` with its
-`X`-adic topology; in the last two cases the completion is moreover Noetherian.
+(indiscrete topology, whose Hausdorff completion is the zero ring), at the ideal $`(p)` of
+$`\mathbb{Z}` with its $`(p)`-adic topology and additive uniformity, and at the ideal $`(X)` of
+$`\mathbb{Z}[X]` with its $`X`-adic topology; in the last two cases the completion is moreover
+Noetherian.
 
 ## References
 
-* [The Stacks Project][stacks], Lemma 10.96.3 (tag
+* {cite "stacks"}[The Stacks Project], Lemma 10.96.3 (tag
   [05GG](https://stacks.math.columbia.edu/tag/05GG)).
 -/
 

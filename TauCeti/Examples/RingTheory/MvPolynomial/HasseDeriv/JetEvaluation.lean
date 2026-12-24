@@ -10,11 +10,13 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Tactic.FinCases
 import TauCeti.RingTheory.MvPolynomial.HasseDeriv.JetEvaluation
 
+set_option doc.verso true
+
 /-!
 # Worked jet maps in monomial coordinates
 
 These examples compute a rectangular jet matrix in its actual monomial basis and its rank,
-exhibit a nonzero kernel element, and reduce a jet row modulo `3`. Repeated nodes and an order
+exhibit a nonzero kernel element, and reduce a jet row modulo $`3`. Repeated nodes and an order
 above the polynomial degree test that rows record the prescribed jets rather than just the
 points.
 -/

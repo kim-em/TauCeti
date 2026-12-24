@@ -8,6 +8,8 @@ module
 import Mathlib.Topology.Category.Profinite.Basic
 import TauCeti.RingTheory.Etale.FiniteEtaleSplit.Colimit
 
+set_option doc.verso true
+
 /-!
 # Tests for filtered colimits of rings without nonsplit finite étale covers
 

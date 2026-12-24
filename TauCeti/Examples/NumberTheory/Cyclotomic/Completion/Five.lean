@@ -12,11 +12,14 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
 import TauCeti.RingTheory.NormTrace.Pi
 import TauCeti.Topology.Algebra.Module.ModuleTopology
 
+set_option doc.verso true
+
 /-!
 # The integral algebra of the Gaussian field at five
 
-Since `5 ≡ 1 mod 4`, the local degrees of `ℚ(i) = ℚ(ζ₄)` at five are one. The two local
-coordinates split the integral algebra and give its determinant norm by multiplication.
+Since $`5 \equiv 1 \pmod{4}`, the local degrees of $`\mathbb{Q}(i) = \mathbb{Q}(\zeta_4)` at five
+are one. The two local coordinates split the integral algebra and give its determinant norm by
+multiplication.
 -/
 
 public section

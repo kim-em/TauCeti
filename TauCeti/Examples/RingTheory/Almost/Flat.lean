@@ -8,18 +8,21 @@ module
 import TauCeti.RingTheory.Almost.Flat
 import TauCeti.RingTheory.Almost.ValuationRing
 
+set_option doc.verso true
+
 /-!
 # Examples of flat almost modules over a valuation ring
 
-These examples test `TauCeti.Almost.Module.Flat` for the basic setup
-`TauCeti.Almost.BasicSetup.ofValuationRing` of a valuation domain `V` whose maximal ideal `m` is
-not finitely generated: for a nonzero `x`, the almostification of `V ⧸ (x)` is flat exactly when
-`x` is a unit, so `V^a` is flat while `(V ⧸ (ϖ))^a` is not for any nonzero `ϖ ∈ m`.
+These examples test {name}`TauCeti.Almost.Module.Flat` for the basic setup
+{name}`TauCeti.Almost.BasicSetup.ofValuationRing` of a valuation domain $`V` whose maximal ideal
+$`m` is not finitely generated: for a nonzero $`x`, the almostification of $`V / (x)` is flat
+exactly when $`x` is a unit, so $`V^a` is flat while $`(V / (\varpi))^a` is not for any nonzero
+$`\varpi \in m`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.4.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.4.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4.
 -/
 
 open IsLocalRing TauCeti.Almost TauCeti.Almost.Module TauCeti.Almost.BasicSetup

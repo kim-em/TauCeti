@@ -7,16 +7,18 @@ module
 
 import TauCeti.ModelTheory.ModelExistence.DirectedUnion
 
+set_option doc.verso true
+
 /-!
 # Regression examples: directed unions and omitting types
 
 These examples exercise directed unions of fragment-elementary substructures and type omission
 from a downstream module, through public statements only:
 
-* the chain form applies to chains of substructures indexed by `ℕ`;
-* the empty partial type of `0`-tuples is never omitted: the empty tuple realizes all of its
+* the chain form applies to chains of substructures indexed by $`\mathbb{N}`;
+* the empty partial type of $`0`-tuples is never omitted: the empty tuple realizes all of its
   members vacuously, even in the empty structure;
-* the partial type `{⊥}` is omitted by every structure.
+* the partial type $`\{\bot\}` is omitted by every structure.
 -/
 
 universe u v w

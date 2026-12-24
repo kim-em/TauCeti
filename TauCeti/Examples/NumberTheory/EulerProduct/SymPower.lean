@@ -8,14 +8,17 @@ module
 public import TauCeti.NumberTheory.EulerProduct.SymPower
 import Mathlib.Tactic.ComputeDegree
 
+set_option doc.verso true
+
 /-!
 # Checks for Euler factors of symmetric powers
 
-* For the discriminant form `Δ` (weight `12`), the Satake parameters at `2` have sum
-  `τ(2) = -24` and product `2 ^ 11`, so `α ^ 2 + α β + β ^ 2 = 576 - 2048 = -1472` and the
-  symmetric square factor at `2` is `1 + 1472 x - 2 ^ 11 · 1472 x ^ 2 - 2 ^ 33 x ^ 3`.
-* At a prime dividing the level a newform has Satake parameters `{a_p, 0}`, and only the
-  factor `j = n` survives: the Euler polynomial then has degree `1`, not `n + 1`.
+* For the discriminant form $`\Delta` (weight $`12`), the Satake parameters at $`2` have sum
+  $`\tau(2) = -24` and product $`2^{11}`, so
+  $`\alpha^2 + \alpha \beta + \beta^2 = 576 - 2048 = -1472` and the symmetric square factor at $`2`
+  is $`1 + 1472 x - 2^{11} \cdot 1472 x^2 - 2^{33} x^3`.
+* At a prime dividing the level a newform has Satake parameters $`\{a_p, 0\}`, and only the
+  factor $`j = n` survives: the Euler polynomial then has degree $`1`, not $`n + 1`.
 -/
 
 public section

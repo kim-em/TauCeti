@@ -11,19 +11,22 @@ import Mathlib.NumberTheory.Real.Irrational
 import TauCeti.Algebra.CharZero.RatCast
 import TauCeti.NumberTheory.ModularForms.QExpansion.Scalar
 
+set_option doc.verso true
+
 /-!
 # Rational descent and integrality on the discriminant line
 
-All Fourier coefficients of `Δ` are integral, so scaling by `√2` gives a form over `ℚ(√2)`
-and scaling by `1/11` gives a form over `ℚ`. The first coefficients show that `√2 Δ` does not
-descend to `ℚ` and `Δ / 11` lies outside the integral lattice. The same denominator obstructs
-integrality after raising the level to 11.
+All Fourier coefficients of $`\Delta` are integral, so scaling by $`\sqrt{2}` gives a form over
+$`\mathbb{Q}(\sqrt{2})` and scaling by $`1/11` gives a form over $`\mathbb{Q}`. The first
+coefficients show that $`\sqrt{2} \Delta` does not descend to $`\mathbb{Q}` and $`\Delta / 11` lies
+outside the integral lattice. The same denominator obstructs integrality after raising the level to
+11.
 -/
 
 open UpperHalfPlane TauCeti TauCeti.CuspForm
 
-/-- Multiplying the discriminant by `√2` requires a quadratic coefficient field,
-while dividing by `11` preserves rationality but loses integrality. -/
+/-- Multiplying the discriminant by $`\sqrt{2}` requires a quadratic coefficient field,
+while dividing by $`11` preserves rationality but loses integrality. -/
 public theorem TauCeti.Examples.discriminantNewform_scalarDescent :
     let Δ := discriminantNewform.toCuspForm
     let α : ℂ := Real.sqrt 2

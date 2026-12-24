@@ -7,13 +7,15 @@ module
 
 import TauCeti.ModelTheory.RelationalConfiguration.PCSentence
 
+set_option doc.verso true
+
 /-!
 # Examples of the PC sentence of a tree
 
-The PC sentence of the empty tree has no model, since soundness would produce a branch of it, so
-its projective class is empty. For the full tree on `Bool × ℕ`, every code on `ℕ`, expanded by the
-standard witness structure of any branch, is a model, so the projective class of its PC sentence
-contains every code.
+The PC sentence of the empty tree has no model, since soundness would produce a branch of it, so its
+projective class is empty. For the full tree on {lean}`Bool × ℕ`, every code on $`\mathbb{N}`,
+expanded by the standard witness structure of any branch, is a model, so the projective class of its
+PC sentence contains every code.
 -/
 
 open FirstOrder FirstOrder.Language Descriptive Descriptive.Tree TauCeti RelationalConfiguration

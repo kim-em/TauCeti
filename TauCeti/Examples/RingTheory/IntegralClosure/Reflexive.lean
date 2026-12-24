@@ -9,12 +9,15 @@ import TauCeti.RingTheory.IntegralClosure.Reflexive
 import TauCeti.LinearAlgebra.Dual.DoubleDual
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Reflexive-hull examples
 
 The double dual of a finite module over a Noetherian normal domain is reflexive, and maps to
-reflexive modules extend uniquely across evaluation. The mixed module `ℤ × ℤ/2` demonstrates
-that the source may have torsion: evaluation kills its torsion summand but not its free summand.
+reflexive modules extend uniquely across evaluation. The mixed module
+$`\mathbb{Z} \times \mathbb{Z}/2` demonstrates that the source may have torsion: evaluation kills
+its torsion summand but not its free summand.
 -/
 
 open Module TauCeti

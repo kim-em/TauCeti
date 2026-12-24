@@ -17,31 +17,38 @@ import TauCeti.NumberTheory.ModularForms.DedekindEta.QExpansion
 import TauCeti.NumberTheory.ModularForms.Fricke.Operator
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the sign of the functional equation
 
-The eta product `f = η(z)² η(11z)²` is a cusp form of weight `2` on `Γ₁(11)` with trivial
-character. The inversion law `η(-1/τ)² = -iτ η(τ)²` at `τ` and at `11τ` gives `f ∣ W₁₁ = -f` for
-the normalized Fricke operator `W₁₁`, an involution in even weight. The functional equation
-`Λ(f, k - s) = i^k ε Λ(f, s)` of an eigenform with eigenvalue `ε`
-(`TauCeti.CuspForm.frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul`) then has
-sign `i² (-1) = +1`.
+The eta product $`f = \eta(z)^2 \eta(11z)^2` is a cusp form of weight $`2` on $`\Gamma_1(11)` with
+trivial character. The inversion law $`\eta(-1/\tau)^2 = -i\tau \, \eta(\tau)^2` at $`\tau` and at
+$`11\tau` gives $`f \mid W_{11} = -f` for the normalized Fricke operator $`W_{11}`, an involution in
+even weight. The functional equation $`\Lambda(f, k - s) = i^k \varepsilon \Lambda(f, s)` of an
+eigenform with eigenvalue $`\varepsilon`
+({name (scope := "TauCeti.NumberTheory.ModularForms.LFunction.Sign")}`TauCeti.CuspForm.frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul`)
+then has sign $`i^2 (-1) = +1`.
 
-As `S₂(11, 1) ≅ S₂(Γ₀(11))` has dimension `1`, a newform of level `11` and weight `2` with trivial
-character is a multiple of `f`. So its Fricke sign is `-1`, and its coefficient at the bad prime
-`11` is `a₁₁ = -(-1) = 1`
-(`HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`). There is such a
-newform (`TauCeti.Examples.Nebentypus.card_newform_eleven`), and it is `f` itself
-(`exists_newform_toCuspForm_eq_etaEleven`): as `f = q E(q)² E(q¹¹)²` for the Euler function `E`
-(`TauCeti.ModularForm.qExpansion_etaQuotient_prime`), its first coefficient is `a₁ = 1`
-(`qExpansion_etaEleven_coeff_one`), as for a newform.
+As $`S_2(11, 1) \cong S_2(\Gamma_0(11))` has dimension $`1`, a newform of level $`11` and weight
+$`2` with trivial character is a multiple of $`f`. So its Fricke sign is $`-1`, and its coefficient
+at the bad prime $`11` is $`a_{11} = -(-1) = 1`
+({name}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`). There is such a
+newform ({name}`TauCeti.Examples.Nebentypus.card_newform_eleven`), and it is $`f` itself
+({forward (full := TauCeti.Examples.FrickeSign.exists_newform_toCuspForm_eq_etaEleven)}`exists_newform_toCuspForm_eq_etaEleven`):
+as $`f = q E(q)^2 E(q^{11})^2` for the Euler function $`E`
+({name}`TauCeti.ModularForm.qExpansion_etaQuotient_prime`), its first coefficient is $`a_1 = 1`
+({forward (full := TauCeti.Examples.FrickeSign.qExpansion_etaEleven_coeff_one)}`qExpansion_etaEleven_coeff_one`),
+as for a newform.
 
-At level one the Fricke matrix `!![0, -1; 1, 0]` is `S ∈ SL(2, ℤ)` and the normalizer is `1`, so
-the normalized Fricke operator `𝒲₁` fixes every form
-(`TauCeti.normalizedFrickeOperatorCusp_level_one`): `𝒲₁ Δ = Δ`. In weight `12` it squares to
-`(-1)¹² = 1`, so `𝒲₁ (𝒲₁ Δ)` is `Δ`, not `-Δ`. With Fricke eigenvalue `+1` the functional
-equation `Λ(Δ, 12 - s) = i¹² Λ(Δ, s)` has sign `i¹² · 1 = +1`.
+At level one the Fricke matrix {lean}`!![0, -1; 1, 0]` is $`S \in \operatorname{SL}(2, \mathbb{Z})`
+and the normalizer is $`1`, so the normalized Fricke operator $`\mathcal{W}_1` fixes every form
+({name}`TauCeti.normalizedFrickeOperatorCusp_level_one`): $`\mathcal{W}_1 \Delta = \Delta`. In
+weight $`12` it squares to $`(-1)^{12} = 1`, so $`\mathcal{W}_1(\mathcal{W}_1 \Delta)` is $`\Delta`,
+not $`-\Delta`. With Fricke eigenvalue $`+1` the functional equation
+$`\Lambda(\Delta, 12 - s) = i^{12} \Lambda(\Delta, s)` has sign $`i^{12} \cdot 1 = +1`.
 -/
 
 public section
@@ -51,34 +58,34 @@ open scoped MatrixGroups
 
 namespace TauCeti.Examples.FrickeSign
 
-/-- The exponents of `η(z)² η(11z)²` sum to twice the weight `2`. -/
+/-- The exponents of $`\eta(z)^2 \eta(11z)^2` sum to twice the weight $`2`. -/
 theorem sum_exponents : ∑ δ ∈ Nat.divisors 11, (fun _ ↦ (2 : ℤ)) δ = 2 * 2 := by
   simp [Nat.prime_eleven.divisors]
 
-/-- The order condition at `∞`: `24 ∣ 1 · 2 + 11 · 2`. -/
+/-- The order condition at $`\infty`: $`24 \mid 1 \cdot 2 + 11 \cdot 2`. -/
 theorem dvd_sum_divisor_mul_exponents :
     (24 : ℤ) ∣ ∑ δ ∈ Nat.divisors 11, (δ : ℤ) * (fun _ ↦ (2 : ℤ)) δ := by
   simp [Nat.prime_eleven.divisors]
 
-/-- The order condition at `0`: `24 ∣ 11 · 2 + 1 · 2`. -/
+/-- The order condition at $`0`: $`24 \mid 11 \cdot 2 + 1 \cdot 2`. -/
 theorem dvd_sum_codivisor_mul_exponents :
     (24 : ℤ) ∣ ∑ δ ∈ Nat.divisors 11, ((11 / δ : ℕ) : ℤ) * (fun _ ↦ (2 : ℤ)) δ := by
   simp [Nat.prime_eleven.divisors]
 
-/-- `η(z)² η(11z)²` vanishes at every cusp. -/
+/-- $`\eta(z)^2 \eta(11z)^2` vanishes at every cusp. -/
 theorem etaQuotientOrder_pos :
     ∀ d ∈ Nat.divisors 11, 0 < etaQuotientOrder 11 (fun _ ↦ 2) d := by
   simp only [Nat.prime_eleven.divisors, Finset.mem_insert, Finset.mem_singleton,
     etaQuotientOrder_def]
   rintro d (rfl | rfl) <;> norm_num [Finset.sum_pair]
 
-/-- The eta product `η(z)² η(11z)²`, a cusp form of weight `2` on `Γ₁(11)`. -/
+/-- The eta product $`\eta(z)^2 \eta(11z)^2`, a cusp form of weight $`2` on $`\Gamma_1(11)`. -/
 noncomputable def etaEleven : CuspForm ((Gamma1 11).map (mapGL ℝ)) 2 :=
   etaQuotientCuspForm 11 (fun _ ↦ 2) 2 sum_exponents dvd_sum_divisor_mul_exponents
     dvd_sum_codivisor_mul_exponents
     etaQuotientOrder_pos
 
-/-- The character of `η(z)² η(11z)²` is trivial: it is a product of squares of Kronecker
+/-- The character of $`\eta(z)^2 \eta(11z)^2` is trivial: it is a product of squares of Kronecker
 symbols. -/
 theorem etaQuotientChar_eleven :
     etaQuotientChar 11 (fun _ ↦ 2) 2 sum_exponents dvd_sum_divisor_mul_exponents
@@ -96,12 +103,12 @@ theorem etaQuotientChar_eleven :
     sq_intCast_kroneckerSym_eq_one (by simp : Int.gcd 1 d = 1)]
   simp
 
-/-- `η(z)² η(11z)²` lies in `S₂(11)` with trivial character. -/
+/-- $`\eta(z)^2 \eta(11z)^2` lies in $`S_2(11)` with trivial character. -/
 theorem etaEleven_mem_cuspFormCharSpace : etaEleven ∈ cuspFormCharSpace 2 1 :=
   etaQuotientChar_eleven ▸ etaQuotientCuspForm_mem_cuspFormCharSpace 11 _ 2 _ _ _ _
 
-/-- `η(z)² η(11z)²` has Fricke eigenvalue `-1`: by the inversion law of `η`,
-`f(-1/(11τ)) = -11 τ² f(τ)`. -/
+/-- $`\eta(z)^2 \eta(11z)^2` has Fricke eigenvalue $`-1`: by the inversion law of $`\eta`,
+$`f(-1/(11\tau)) = -11 \tau^2 f(\tau)`. -/
 theorem normalizedFrickeOperatorCusp_etaEleven :
     normalizedFrickeOperatorCusp (N := 11) 2 etaEleven = (-1 : ℂ) • etaEleven := by
   have hdet : 0 < (frickeGL ℝ 11 : Matrix (Fin 2) (Fin 2) ℝ).det := by simp
@@ -131,7 +138,7 @@ example (s : ℂ) :
   simpa using CuspForm.frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul etaEleven
     normalizedFrickeOperatorCusp_etaEleven s
 
-/-- `η(z)² η(11z)²` is not zero. -/
+/-- $`\eta(z)^2 \eta(11z)^2` is not zero. -/
 theorem etaEleven_ne_zero : etaEleven ≠ 0 :=
   etaQuotientCuspForm_ne_zero _ _ _ _ _ _ _
 
@@ -139,8 +146,8 @@ section LevelEleven
 
 open HeckeRing.GL2
 
-/-- A newform of level `11` and weight `2` with trivial character is a multiple of
-`η(z)² η(11z)²`. -/
+/-- A newform of level $`11` and weight $`2` with trivial character is a multiple of
+$`\eta(z)^2 \eta(11z)^2`. -/
 theorem exists_smul_etaEleven_eq_toCuspForm (g : Newform 11 2) (hχ : g.χ = 1) :
     ∃ c : ℂ, c • etaEleven = g.toCuspForm := by
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero'
@@ -149,7 +156,7 @@ theorem exists_smul_etaEleven_eq_toCuspForm (g : Newform 11 2) (hχ : g.χ = 1) 
     ⟨g.toCuspForm, hχ ▸ g.mem_charSpace⟩
   exact ⟨c, congr_arg Subtype.val hc⟩
 
-/-- A newform of level `11`, weight `2` and trivial character has `a₁₁ = 1`. -/
+/-- A newform of level $`11`, weight $`2` and trivial character has $`a_{11} = 1`. -/
 theorem qExpansion_coeff_eleven_eq_one_of_χ_eq_one (g : Newform 11 2) (hχ : g.χ = 1) :
     (UpperHalfPlane.qExpansion 1 g.toCuspForm).coeff 11 = 1 := by
   obtain ⟨c, hg⟩ := exists_smul_etaEleven_eq_toCuspForm g hχ
@@ -161,15 +168,15 @@ theorem qExpansion_coeff_eleven_eq_one_of_χ_eq_one (g : Newform 11 2) (hχ : g.
     g.frickeSign_eq_of_normalizedFrickeOperatorCusp_eq_smul hχ hW] at ha
   simpa using ha
 
-/-- `η(z)² η(11z)² = q + ⋯`: its first `q`-expansion coefficient is `1`. -/
+/-- $`\eta(z)^2 \eta(11z)^2 = q + \cdots`: its first $`q`-expansion coefficient is $`1`. -/
 theorem qExpansion_etaEleven_coeff_one : (UpperHalfPlane.qExpansion 1 etaEleven).coeff 1 = 1 := by
   rw [etaEleven, coe_etaQuotientCuspForm, qExpansion_etaQuotient_prime Nat.prime_eleven
     (r := fun _ ↦ 2) (a := 2) (b := 2) (m := 1) rfl rfl (by norm_num), pow_one,
     PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply]
   simp
 
-/-- **`η(z)² η(11z)²` is a newform**: the newform of level `11`, weight `2` and trivial character
-exists, and its cusp form is `η(z)² η(11z)²`. -/
+/-- *$`\eta(z)^2 \eta(11z)^2` is a newform*: the newform of level $`11`, weight $`2` and trivial
+character exists, and its cusp form is $`\eta(z)^2 \eta(11z)^2`. -/
 theorem exists_newform_toCuspForm_eq_etaEleven :
     ∃ g : Newform 11 2, g.χ = 1 ∧ g.toCuspForm = etaEleven := by
   obtain ⟨⟨g, hχ⟩⟩ := (Nat.card_pos_iff.1 (Nebentypus.card_newform_eleven ▸ one_pos)).1

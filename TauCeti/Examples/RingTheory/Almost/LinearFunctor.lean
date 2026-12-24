@@ -13,18 +13,20 @@ import TauCeti.Algebra.Homology.Ext.Basic
 import TauCeti.CategoryTheory.Monoidal.Tor.Basic
 import TauCeti.RingTheory.Almost.TowerLimit
 
+set_option doc.verso true
+
 /-!
 # Examples of linear functors applied to almost-pro-zero towers
 
-These examples apply `TauCeti.Almost.BasicSetup.IsAlmostProZero.comp` and
-`TauCeti.Almost.BasicSetup.almostProIsomorphisms_whiskerRight` (Bhatt, Lemma 3.6) to the functors
-`Hom_V(N, -)`, `N ⊗_V -`, `Ext^i_V(N, -)` and `Tor_i^V(N, -)` on `V`-modules, none of which is
-exact in general:
+These examples apply {name}`TauCeti.Almost.BasicSetup.IsAlmostProZero.comp` and
+{name}`TauCeti.Almost.BasicSetup.almostProIsomorphisms_whiskerRight` (Bhatt, Lemma 3.6) to the
+functors $`\operatorname{Hom}_V(N, -)`, $`N \otimes_V -`, $`\operatorname{Ext}^i_V(N, -)` and
+$`\operatorname{Tor}_i^V(N, -)` on $`V`-modules, none of which is exact in general:
 
-* each of them sends an almost-pro-zero diagram of `V`-modules to an almost-pro-zero diagram, and
+* each of them sends an almost-pro-zero diagram of $`V`-modules to an almost-pro-zero diagram, and
   an almost-pro-isomorphism to an almost-pro-isomorphism;
-* for an almost-pro-zero tower `M`, the first derived limit of the tower `Hom_V(N, Mₙ)` is almost
-  zero (Bhatt, Lemmas 3.4 and 3.6).
+* for an almost-pro-zero tower $`M`, the first derived limit of the tower
+  $`\operatorname{Hom}_V(N, M_n)` is almost zero (Bhatt, Lemmas 3.4 and 3.6).
 -/
 
 open CategoryTheory Opposite MonoidalCategory TauCeti TauCeti.Almost TauCeti.Almost.BasicSetup

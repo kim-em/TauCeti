@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Probability.MDP.LinearProgram
 
+set_option doc.verso true
+
 /-!
 # Checks for the linear programs of a discounted Markov decision process
 
-For `γ < 1` the constant `rewardBound / (1 - γ)` is primal feasible. On one state and one action,
-the only feasible occupancy for the initial weight `1` is `1 / (1 - γ)`.
+For $`\gamma < 1` the constant $`\operatorname{rewardBound} / (1 - \gamma)` is primal feasible. On
+one state and one action, the only feasible occupancy for the initial weight $`1` is
+$`1 / (1 - \gamma)`.
 
-Uniqueness of the primal minimizer needs positive weights. On two absorbing states with reward
-`0`, the optimal value is `0`, and the function equal to `1` at `true` and `0` at `false` is primal
-feasible. For the weights `μ true = 0` and `μ false = 1` it minimizes the primal objective
-without being the optimal value.
+Uniqueness of the primal minimizer needs positive weights. On two absorbing states with reward $`0`,
+the optimal value is $`0`, and the function equal to $`1` at {name}`true` and $`0` at {name}`false`
+is primal feasible. For the weights $`\mu(\mathrm{true}) = 0` and $`\mu(\mathrm{false}) = 1` it
+minimizes the primal objective without being the optimal value.
 -/
 
 public section
@@ -47,18 +50,18 @@ example (M : MDP Unit Unit) {γ : ℝ≥0} (hγ : γ < 1) {x : Unit × Unit → 
   rw [eq_div_iff (sub_pos.2 (NNReal.coe_lt_one.2 hγ)).ne', mul_comm]
   exact h
 
-/-- Two absorbing states with reward `0` and a single action. -/
+/-- Two absorbing states with reward $`0` and a single action. -/
 def absorbing : MDP Bool Unit where
   trans s _ := PMF.pure s
   reward _ _ := 0
   rewardBound := 0
   abs_reward_le _ _ := by simp
 
-/-- In `absorbing` the expected next value is the current value. -/
+/-- In {name}`absorbing` the expected next value is the current value. -/
 theorem expect_absorbing (v : Bool → ℝ) (s : Bool) (a : Unit) : absorbing.expect v s a = v s :=
   absorbing.expect_eq_of_trans_eq_pure rfl
 
-/-- The optimal value of `absorbing` is `0`. -/
+/-- The optimal value of {name}`absorbing` is $`0`. -/
 theorem optimalValue_absorbing {γ : ℝ≥0} (hγ : γ < 1) : absorbing.optimalValue γ = 0 := by
   refine ((absorbing.bellman_eq_self_iff hγ).1 (lp.ext (funext fun s ↦ ?_))).symm
   simp only [bellman_apply, expect_absorbing]

@@ -8,16 +8,18 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Tetrahedral
 
+set_option doc.verso true
+
 /-!
 # The determinant-kernel criterion for finite groups in odd characteristic: example
 
-The criterion `MonoidHom.hasInvariantLine_ker_det_or_tetrahedral` is stated for any group and any
-algebraically closed field with `2 ≠ 0`, with a determinant that is merely nontrivial. This example
-specializes it to the setting of Caraiani–Newton, Lemma 5.6.5: a finite group, an algebraically
-closed field of odd prime characteristic `p` and a determinant whose image has more than one
-element. The line predicate is spelled out as a one-dimensional subspace preserved by every element
-of determinant one, and the projective images as ranges of the composite with
-`GL(2, K) → PGL(2, K)`.
+The criterion {name}`MonoidHom.hasInvariantLine_ker_det_or_tetrahedral` is stated for any group and
+any algebraically closed field with $`2 \ne 0`, with a determinant that is merely nontrivial. This
+example specializes it to the setting of Caraiani–Newton, Lemma 5.6.5: a finite group, an
+algebraically closed field of odd prime characteristic $`p` and a determinant whose image has more
+than one element. The line predicate is spelled out as a one-dimensional subspace preserved by every
+element of determinant one, and the projective images as ranges of the composite with
+$`\operatorname{GL}(2, K) \to \operatorname{PGL}(2, K)`.
 -/
 
 public section

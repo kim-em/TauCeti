@@ -8,13 +8,15 @@ module
 import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.Depletion
 import TauCeti.NumberTheory.ModularForms.LevelOne.Newform
 
+set_option doc.verso true
+
 /-!
 # Checks for depletion
 
-* The `2`-depletion `1 - V₂ U₂` takes `Δ = q - 24 q² + 252 q³ + ⋯`, of level one, to
-  `q + 252 q³ + ⋯` at level `4` (`CuspForm.qExpansion_depletion_coeff`). Applying it again, at
-  level `8`, gives the same function (`CuspForm.coe_depletion_depletion`): a repeated prime does
-  not deplete twice.
+* The $`2`-depletion $`1 - V_2 U_2` takes $`\Delta = q - 24 q^2 + 252 q^3 + \cdots`, of level one,
+  to $`q + 252 q^3 + \cdots` at level $`4` ({name}`CuspForm.qExpansion_depletion_coeff`). Applying
+  it again, at level $`8`, gives the same function ({name}`CuspForm.coe_depletion_depletion`): a
+  repeated prime does not deplete twice.
 -/
 
 public section

@@ -8,20 +8,22 @@ module
 public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.JacobiTrudi
 
+set_option doc.verso true
+
 /-!
-# The Schur function `s_{(2, 1)}` under Jacobi--Trudi and `ω`
+# The Schur function $`s_{(2, 1)}` under Jacobi--Trudi and $`\omega`
 
-Checks of `TauCeti.SymmetricFunction.of_stableSchur_singletonSecondRow_eq_hsymm`,
-`TauCeti.SymmetricFunction.of_stableSchur_conjugate_singletonSecondRow_eq_esymm`, and
-`TauCeti.SymmetricFunction.omega_of_stableSchur` on the self-conjugate partition
-`(2, 1) = TauCeti.Nat.Partition.singletonSecondRow 1` over a commutative ring `R`:
+Checks of {name}`TauCeti.SymmetricFunction.of_stableSchur_singletonSecondRow_eq_hsymm`,
+{name}`TauCeti.SymmetricFunction.of_stableSchur_conjugate_singletonSecondRow_eq_esymm`, and
+{name}`TauCeti.SymmetricFunction.omega_of_stableSchur` on the self-conjugate partition
+$`(2, 1)` = {lean}`TauCeti.Nat.Partition.singletonSecondRow 1` over a commutative ring $`R`:
 
-* `s_{(2, 1)} = h₂ h₁ - h₃` and `s_{(2, 1)} = e₂ e₁ - e₃` in `Λ_R`;
-* `ω(s_{(2, 1)}) = s_{(2, 1)}`.
+* $`s_{(2, 1)} = h_2 h_1 - h_3` and $`s_{(2, 1)} = e_2 e_1 - e_3` in $`\Lambda_R`;
+* $`\omega(s_{(2, 1)}) = s_{(2, 1)}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, (3.4), (3.5), and (3.8).
 -/
 

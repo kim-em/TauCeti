@@ -7,15 +7,19 @@ module
 
 public import TauCeti.RingTheory.Kaehler.Presentation
 
-/-!
-# The pullback of `Ω[K⁄k]` does not generate `Ω[X'⁄k]` for an inseparable extension
+set_option doc.verso true
 
-Over a nontrivial ring `k` of characteristic `p ≠ 0` and for `t : k`, let
-`K = k[y] ⧸ (y ^ p - t)` and `X' = k[τ, y] ⧸ (τ ^ p - t, y ^ p - t)`. Then `Ω[K⁄k] = K dy`, while
-`Ω[X'⁄k]` is free on `dτ, dy` (`TauCeti.kaehlerDifferentialBasisPowSubC`), so the image `dy` of
-the generator of `Ω[K⁄k]` does not span `Ω[X'⁄k]`. Base change itself is still an isomorphism:
-for `k' = k[τ] ⧸ (τ ^ p - t)`, Mathlib's `KaehlerDifferential.tensorKaehlerEquiv` identifies
-`X' ⊗[K] Ω[K⁄k]` with `Ω[X'⁄k']`.
+/-!
+# The pullback of $`\Omega_{K/k}` does not generate $`\Omega_{X'/k}` for an inseparable extension
+
+Over a nontrivial ring $`k` of characteristic $`p \ne 0` and for $`t : k`, let
+$`K = k[y] / (y^p - t)` and $`X' = k[\tau, y] / (\tau^p - t, y^p - t)`. Then
+$`\Omega_{K/k} = K\,dy`, while $`\Omega_{X'/k}` is free on $`d\tau, dy`
+({name}`TauCeti.kaehlerDifferentialBasisPowSubC`), so the image $`dy` of the generator of
+$`\Omega_{K/k}` does not span $`\Omega_{X'/k}`. Base change itself is still an isomorphism: for
+$`k' = k[\tau] / (\tau^p - t)`, Mathlib's
+{name (scope := "Mathlib.RingTheory.Kaehler.TensorProduct")}`KaehlerDifferential.tensorKaehlerEquiv`
+identifies $`X' \otimes_K \Omega_{K/k}` with $`\Omega_{X'/k'}`.
 -/
 
 public section
@@ -24,11 +28,11 @@ open KaehlerDifferential MvPolynomial
 
 namespace TauCeti.Examples
 
-/-- **`dy` does not span `Ω[X'⁄k]`.** Over a nontrivial ring `k` of
-characteristic `p ≠ 0` and for `t : k`, the differentials of
-`X' = k[τ, y] ⧸ (τ ^ p - t, y ^ p - t)` are free on `dτ, dy`
-(`kaehlerDifferentialBasisPowSubC`), so the single differential `dy`, the image of the generator
-of `Ω[K⁄k]` for `K = k[y] ⧸ (y ^ p - t)`, does not span `Ω[X'⁄k]`. -/
+/-- *$`dy` does not span $`\Omega_{X'/k}`.* Over a nontrivial ring {lean}`k` of characteristic
+$`p \ne 0` and for $`t : k`, the differentials of $`X' = k[\tau, y] / (\tau^p - t, y^p - t)` are
+free on $`d\tau, dy` ({name}`kaehlerDifferentialBasisPowSubC`), so the single differential $`dy`,
+the image of the generator of $`\Omega_{K/k}` for $`K = k[y] / (y^p - t)`, does not span
+$`\Omega_{X'/k}`. -/
 theorem span_D_ne_top_powSubCQuotient {k : Type*} [CommRing k] [Nontrivial k] {p : ℕ}
     [CharP k p] (hp : p ≠ 0) (t : k) :
     Submodule.span (PowSubCQuotient k p fun _ : Fin 2 ↦ t)

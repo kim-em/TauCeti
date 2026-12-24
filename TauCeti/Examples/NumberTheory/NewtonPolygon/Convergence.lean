@@ -10,34 +10,41 @@ public import TauCeti.NumberTheory.Padics.Complex.Valuation
 public import TauCeti.NumberTheory.Padics.LogGauge
 import TauCeti.NumberTheory.Padics.Basic
 import TauCeti.NumberTheory.Padics.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Explicit radii and pointwise convergence of `p`-adic power series
+# Explicit radii and pointwise convergence of $`p`-adic power series
 
-Concrete instances comparing the intrinsic coefficient radius `PowerSeries.radius` with the
-pointwise convergence radius `PowerSeries.convergenceRadius` over `ℚ_[p]` and `ℂ_[p]`, with respect
-to `TauCeti.padicRealValuation p` (normalised by `v(p) = 1`):
+Concrete instances comparing the intrinsic coefficient radius {name}`PowerSeries.radius` with the
+pointwise convergence radius {name}`PowerSeries.convergenceRadius` over $`\mathbb{Q}_p` and
+$`\mathbb{C}_p`, with respect to {name}`TauCeti.padicRealValuation` at $`p` (normalised by
+$`v(p) = 1`):
 
-* **Strict inequality in a discretely normed base field.** The power series
-  `halfSlopeSeries p = ∑_{n ≥ 0} p ^ ⌈n / 2⌉ X ^ n ∈ ℚ_[p]⟦X⟧` has coefficient valuations
-  `⌈n / 2⌉`, whose Newton polygon is the line `n ↦ n / 2` of constant unit slope `1 / 2` and
-  whose lower linear growth `liminf_{n → ∞} ⌈n / 2⌉ / n` equals `1 / 2`. Its intrinsic
-  radius is therefore `√p`, and over the densely normed completion `ℂ_[p]` its pointwise
-  convergence radius also equals `√p` (with exact convergence set `Metric.ball 0 √p`, including
-  points of norm strictly between `1` and `√p`, and diverging on the boundary sphere `‖x‖ = √p`).
-  Over `ℚ_[p]`, however, every nonzero norm is an integer power of `p` (with no element of norm
-  strictly between `1` and `p`), so the pointwise convergence radius rounds down to
-  `p ^ ⌊1 / 2⌋ = 1 < √p`: the exact convergence set in `ℚ_[p]` is `Metric.closedBall 0 1`, while
-  the series still converges at every `ℚ_[p]`-point of `{x : ℚ_[p] | ‖x‖ ≤ √p}` despite failing
-  `IsRestricted √p`.
-* **Polynomials with finite root norms still have infinite radius.** The quadratic polynomial
-  `1 - p X ^ 2 ∈ ℚ_[p][X]` has roots in `ℂ_[p]`, every one of which has finite positive norm `√p`;
-  nevertheless, viewed in `ℚ_[p]⟦X⟧`, its intrinsic radius and its pointwise convergence radii in
-  both `ℚ_[p]` and `ℂ_[p]` are `⊤`.
+* *Strict inequality in a discretely normed base field.* The power series
+  $`\operatorname{halfSlopeSeries}(p) = \sum_{n \ge 0} p^{\lceil n / 2\rceil} X^n \in \mathbb{Q}_p[[X]]`
+  has coefficient valuations $`\lceil n / 2\rceil`, whose Newton polygon is the line
+  $`n \mapsto n / 2` of constant unit slope $`1 / 2` and whose lower linear growth
+  $`\liminf_{n \to \infty} \lceil n / 2\rceil / n` equals $`1 / 2`. Its intrinsic radius is
+  therefore $`\sqrt{p}`, and over the densely normed completion $`\mathbb{C}_p` its pointwise
+  convergence radius also equals $`\sqrt{p}` (with exact convergence set
+  {forward_lean}`Metric.ball 0 √p`, including points of norm strictly between $`1` and $`\sqrt{p}`,
+  and diverging on the boundary sphere $`\|x\| = \sqrt{p}`). Over $`\mathbb{Q}_p`, however, every
+  nonzero norm is an integer power of $`p` (with no element of norm strictly between $`1` and $`p`),
+  so the pointwise convergence radius rounds down to $`p^{\lfloor 1 / 2\rfloor} = 1 < \sqrt{p}`: the
+  exact convergence set in $`\mathbb{Q}_p` is {lean}`Metric.closedBall 0 1`, while the series still
+  converges at every $`\mathbb{Q}_p`-point of $`\{x \in \mathbb{Q}_p \mid \|x\| \le \sqrt{p}\}`
+  despite failing {name}`PowerSeries.IsRestricted` at $`\sqrt{p}`.
+* *Polynomials with finite root norms still have infinite radius.* The quadratic polynomial
+  $`1 - p X^2 \in \mathbb{Q}_p[X]` has roots in $`\mathbb{C}_p`, every one of which has finite
+  positive norm $`\sqrt{p}`; nevertheless, viewed in $`\mathbb{Q}_p[[X]]`, its intrinsic radius and
+  its pointwise convergence radii in both $`\mathbb{Q}_p` and $`\mathbb{C}_p` are
+  {lean}`(⊤ : ENNReal)`.
 
 ## References
 
-* N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, second edition,
+* N. Koblitz, _p-adic Numbers, p-adic Analysis, and Zeta-Functions_, second edition,
   Graduate Texts in Mathematics 58, Springer, 1984, Chapter IV §4.
 -/
 
@@ -61,11 +68,11 @@ private theorem ceil_two_mul_div_two (k : ℕ) : ⌈((2 * k : ℕ) : ℚ) / 2⌉
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The power series `∑_{n ≥ 0} p ^ ⌈n / 2⌉ X ^ n` over `ℚ_[p]`. -/
+/-- The power series $`\sum_{n \ge 0} p^{\lceil n / 2\rceil} X^n` over $`\mathbb{Q}_p`. -/
 noncomputable def halfSlopeSeries : ℚ_[p]⟦X⟧ :=
   PowerSeries.mk fun n ↦ (p : ℚ_[p]) ^ ⌈(n : ℚ) / 2⌉₊
 
-/-- The `n`-th coefficient of `halfSlopeSeries p` is `p ^ ⌈n / 2⌉`. -/
+/-- The {lean}`n`-th coefficient of {lean}`halfSlopeSeries p` is $`p^{\lceil n / 2\rceil}`. -/
 @[simp]
 theorem coeff_halfSlopeSeries (n : ℕ) :
     PowerSeries.coeff n (halfSlopeSeries p) = (p : ℚ_[p]) ^ ⌈(n : ℚ) / 2⌉₊ :=
@@ -73,16 +80,16 @@ theorem coeff_halfSlopeSeries (n : ℕ) :
 
 variable {p}
 
-/-- Under `padicRealValuation p`, the `n`-th coefficient of `halfSlopeSeries p` has valuation
-`⌈n / 2⌉`. -/
+/-- Under {lean}`padicRealValuation p`, the {lean}`n`-th coefficient of {lean}`halfSlopeSeries p`
+has valuation $`\lceil n / 2\rceil`. -/
 theorem padicRealValuation_coeff_halfSlopeSeries (n : ℕ) :
     padicRealValuation p (PowerSeries.coeff n (halfSlopeSeries p)) =
       ((⌈(n : ℚ) / 2⌉₊ : ℝ) : WithTop ℝ) := by
   rw [coeff_halfSlopeSeries, (padicRealValuation p).map_pow, padicRealValuation_p, nsmul_one]
   exact (WithTop.coe_natCast _).symm
 
-/-- The real `p`-adic valuation of the `n`-th coefficient of `halfSlopeSeries p` is at least
-`n / 2`. -/
+/-- The real {lean}`p`-adic valuation of the {lean}`n`-th coefficient of {lean}`halfSlopeSeries p`
+is at least $`n / 2`. -/
 private theorem half_le_padicRealValuation_coeff_halfSlopeSeries (n : ℕ) :
     (((n : ℝ) / 2 : ℝ) : WithTop ℝ) ≤
       padicRealValuation p (PowerSeries.coeff n (halfSlopeSeries p)) := by
@@ -91,15 +98,17 @@ private theorem half_le_padicRealValuation_coeff_halfSlopeSeries (n : ℕ) :
     exact_mod_cast Nat.le_ceil ((n : ℚ) / 2)
   simpa using hq
 
-/-- The coefficient heights of `halfSlopeSeries p` are admissible, being minorised by `n / 2`. -/
+/-- The coefficient heights of {lean}`halfSlopeSeries p` are admissible, being minorised by
+$`n / 2`. -/
 private theorem isAdmissible_halfSlopeSeries :
     IsAdmissible fun n ↦ padicRealValuation p (PowerSeries.coeff n (halfSlopeSeries p)) := by
   refine isAdmissible_iff.mpr ⟨0, 1 / 2, fun n ↦ ?_⟩
   simpa [div_eq_inv_mul] using half_le_padicRealValuation_coeff_halfSlopeSeries (p := p) n
 
-/-- **Newton polygon of `∑ p^⌈n/2⌉ Xⁿ`.** The Newton polygon of `halfSlopeSeries p` is the line
-`n ↦ n / 2`: the even-indexed coefficients sit directly on this line, while each odd-indexed
-coefficient sits `1 / 2` above the midpoint of its two even neighbours. -/
+/-- *Newton polygon of $`\sum p^{\lceil n/2\rceil} X^n`.* The Newton polygon of
+{lean}`halfSlopeSeries p` is the line $`n \mapsto n / 2`: the even-indexed coefficients sit directly
+on this line, while each odd-indexed coefficient sits $`1 / 2` above the midpoint of its two even
+neighbours. -/
 @[simp]
 theorem newtonPolygon_halfSlopeSeries (n : ℕ) :
     (halfSlopeSeries p).newtonPolygon (padicRealValuation p) n =
@@ -118,7 +127,7 @@ theorem newtonPolygon_halfSlopeSeries (n : ℕ) :
     (hminor n)
   simpa [div_eq_inv_mul] using hline
 
-/-- Every unit edge of the Newton polygon of `halfSlopeSeries p` has slope `1 / 2`. -/
+/-- Every unit edge of the Newton polygon of {lean}`halfSlopeSeries p` has slope $`1 / 2`. -/
 @[simp]
 theorem unitSlope_newtonPolygon_halfSlopeSeries (n : ℕ) :
     unitSlope ((halfSlopeSeries p).newtonPolygon (padicRealValuation p)) n = 1 / 2 := by
@@ -127,7 +136,8 @@ theorem unitSlope_newtonPolygon_halfSlopeSeries (n : ℕ) :
   push_cast
   ring
 
-/-- The lower linear growth `liminf_{n → ∞} v(aₙ) / n` of `halfSlopeSeries p` equals `1 / 2`. -/
+/-- The lower linear growth $`\liminf_{n \to \infty} v(a_n) / n` of {lean}`halfSlopeSeries p` equals
+$`1 / 2`. -/
 theorem linearGrowthInf_halfSlopeSeries :
     (linearGrowthInf fun n ↦
       (padicRealValuation p (PowerSeries.coeff n (halfSlopeSeries p))).toEReal) =
@@ -145,14 +155,17 @@ theorem linearGrowthInf_halfSlopeSeries :
     ⟨⟨0, h0⟩⟩
   exact iSup_const
 
-/-- The intrinsic coefficient radius of `∑_{n ≥ 0} p ^ ⌈n / 2⌉ X ^ n` is `√p`. -/
+/-- The intrinsic coefficient radius of $`\sum_{n \ge 0} p^{\lceil n / 2\rceil} X^n` is $`\sqrt{p}`.
+-/
 theorem radius_halfSlopeSeries :
     (halfSlopeSeries p).radius = ENNReal.ofReal (Real.sqrt p) := by
   rw [(halfSlopeSeries p).radius_eq_ofReal_rpow (padicRealValuation p) one_lt_natCast_p
     (fun _ hx ↦ norm_eq_rpow_neg_padicRealValuation hx) linearGrowthInf_halfSlopeSeries,
     Real.sqrt_eq_rpow]
 
-/-- Over `ℚ_[p]`, the pointwise convergence radius of `∑_{n ≥ 0} p ^ ⌈n / 2⌉ X ^ n` is `1`. -/
+/-- Over $`\mathbb{Q}_p`, the pointwise convergence radius of
+$`\sum_{n \ge 0} p^{\lceil n / 2\rceil} X^n` is $`1`.
+-/
 theorem convergenceRadius_padic_halfSlopeSeries :
     (halfSlopeSeries p).convergenceRadius ℚ_[p] = 1 := by
   have hdisc : ∀ y : ℚ_[p], ‖y‖ ≠ 0 → ∃ m : ℤ, ‖y‖ = (p : ℝ) ^ m := fun y hy ↦
@@ -167,8 +180,9 @@ theorem convergenceRadius_padic_halfSlopeSeries :
     ℚ_[p] hdisc linearGrowthInf_halfSlopeSeries hfloor hatt
   rwa [hfl0, zpow_zero, ENNReal.ofReal_one] at heq
 
-/-- Over `ℚ_[p]`, the pointwise convergence radius of `∑_{n ≥ 0} p ^ ⌈n / 2⌉ X ^ n` is strictly
-smaller than its intrinsic radius `√p`. -/
+/-- Over $`\mathbb{Q}_p`, the pointwise convergence radius of
+$`\sum_{n \ge 0} p^{\lceil n / 2\rceil} X^n` is strictly smaller than its intrinsic radius
+$`\sqrt{p}`. -/
 theorem convergenceRadius_padic_lt_radius_halfSlopeSeries :
     (halfSlopeSeries p).convergenceRadius ℚ_[p] < (halfSlopeSeries p).radius := by
   have hsqrt : (1 : ℝ) < Real.sqrt p := by
@@ -176,8 +190,8 @@ theorem convergenceRadius_padic_lt_radius_halfSlopeSeries :
   rw [convergenceRadius_padic_halfSlopeSeries, radius_halfSlopeSeries, ← ENNReal.ofReal_one]
   exact ENNReal.ofReal_lt_ofReal_iff (zero_lt_one.trans hsqrt) |>.mpr hsqrt
 
-/-- Over `ℚ_[p]`, `∑_{n ≥ 0} p ^ ⌈n / 2⌉ x ^ n` converges if and only if `‖x‖ ≤ 1` (i.e. on
-`Metric.closedBall (0 : ℚ_[p]) 1`). -/
+/-- Over $`\mathbb{Q}_p`, $`\sum_{n \ge 0} p^{\lceil n / 2\rceil} x^n` converges if and only if
+$`\|x\| \le 1` (i.e. on {lean}`Metric.closedBall (0 : ℚ_[p]) 1`). -/
 theorem summable_halfSlopeSeries_padic_iff {x : ℚ_[p]} :
     (Summable fun n ↦ PowerSeries.coeff n (halfSlopeSeries p) • x ^ n) ↔ ‖x‖ ≤ 1 := by
   constructor
@@ -191,9 +205,10 @@ theorem summable_halfSlopeSeries_padic_iff {x : ℚ_[p]} :
       (hx1.trans_eq convergenceRadius_padic_halfSlopeSeries.symm).trans_lt
         convergenceRadius_padic_lt_radius_halfSlopeSeries
 
-/-- Every element `x : ℚ_[p]` with `‖x‖ ≤ √p` actually has `‖x‖ ≤ 1`, so `halfSlopeSeries p`
-converges to `(halfSlopeSeries p).evalAt x` at every `ℚ_[p]`-point of `{x | ‖x‖ ≤ √p}`, despite
-failing `IsRestricted √p`. -/
+/-- Every element $`x : \mathbb{Q}_p` with $`\|x\| \le \sqrt{p}` actually has $`\|x\| \le 1`, so
+{lean}`halfSlopeSeries p` converges to {lean}`(halfSlopeSeries p).evalAt x` at every
+$`\mathbb{Q}_p`-point of $`\{x \mid \|x\| \le \sqrt{p}\}`, despite failing
+{name}`PowerSeries.IsRestricted` at $`\sqrt{p}`. -/
 theorem hasSum_evalAt_halfSlopeSeries_of_norm_le_sqrt {x : ℚ_[p]} (hx : ‖x‖ ≤ Real.sqrt p) :
     HasSum (fun n ↦ PowerSeries.coeff n (halfSlopeSeries p) • x ^ n)
       ((halfSlopeSeries p).evalAt x) := by
@@ -203,14 +218,14 @@ theorem hasSum_evalAt_halfSlopeSeries_of_norm_le_sqrt {x : ℚ_[p]} (hx : ‖x�
       (Padic.norm_le_pow_iff_norm_lt_pow_add_one x 0).mpr (by simpa using hx.trans_lt hsqrt)
   simpa only [PowerSeries.evalAt_def] using (summable_halfSlopeSeries_padic_iff.mpr hx1).hasSum
 
-/-- Over `ℂ_[p]`, the pointwise convergence radius of `∑_{n ≥ 0} p ^ ⌈n / 2⌉ X ^ n` equals its
-intrinsic radius `√p`. -/
+/-- Over $`\mathbb{C}_p`, the pointwise convergence radius of
+$`\sum_{n \ge 0} p^{\lceil n / 2\rceil} X^n` equals its intrinsic radius $`\sqrt{p}`. -/
 theorem convergenceRadius_padicComplex_halfSlopeSeries :
     (halfSlopeSeries p).convergenceRadius ℂ_[p] = ENNReal.ofReal (Real.sqrt p) := by
   rw [(halfSlopeSeries p).convergenceRadius_eq_radius ℂ_[p], radius_halfSlopeSeries]
 
-/-- At the boundary radius `√p`, `halfSlopeSeries p` is not restricted, because its even-degree
-terms satisfy `‖p ^ k‖ * (√p) ^ (2 k) = 1`. -/
+/-- At the boundary radius $`\sqrt{p}`, {lean}`halfSlopeSeries p` is not restricted, because its
+even-degree terms satisfy $`\|p^k\| \cdot (\sqrt{p})^{2 k} = 1`. -/
 theorem not_isRestricted_halfSlopeSeries_sqrt :
     ¬(halfSlopeSeries p).IsRestricted (Real.sqrt p) := by
   intro hres
@@ -225,8 +240,8 @@ theorem not_isRestricted_halfSlopeSeries_sqrt :
   rw [hconst] at heven
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds heven)
 
-/-- Over `ℂ_[p]`, `∑_{n ≥ 0} p ^ ⌈n / 2⌉ x ^ n` converges if and only if `‖x‖ < √p` (i.e. on
-`Metric.ball (0 : ℂ_[p]) √p`). -/
+/-- Over $`\mathbb{C}_p`, $`\sum_{n \ge 0} p^{\lceil n / 2\rceil} x^n` converges if and only if
+$`\|x\| < \sqrt{p}` (i.e. on {lean}`Metric.ball (0 : ℂ_[p]) √p`). -/
 theorem summable_halfSlopeSeries_padicComplex_iff {x : ℂ_[p]} :
     (Summable fun n ↦ PowerSeries.coeff n (halfSlopeSeries p) • x ^ n) ↔ ‖x‖ < Real.sqrt p := by
   constructor
@@ -243,8 +258,8 @@ theorem summable_halfSlopeSeries_padicComplex_iff {x : ℂ_[p]} :
     rw [convergenceRadius_padicComplex_halfSlopeSeries, ← ofReal_norm]
     exact ENNReal.ofReal_lt_ofReal_iff (Real.sqrt_pos.mpr p_pos) |>.mpr hx
 
-/-- There exist points in `ℂ_[p]` of norm strictly greater than `1` where `halfSlopeSeries p`
-converges (for instance, any element of norm `p ^ (1 / 3)`). -/
+/-- There exist points in $`\mathbb{C}_p` of norm strictly greater than $`1` where
+{lean}`halfSlopeSeries p` converges (for instance, any element of norm $`p^{1 / 3}`). -/
 theorem exists_one_lt_norm_and_summable_halfSlopeSeries :
     ∃ x : ℂ_[p], 1 < ‖x‖ ∧
       Summable fun n ↦ PowerSeries.coeff n (halfSlopeSeries p) • x ^ n := by
@@ -261,7 +276,8 @@ section PolynomialFiniteRootNorm
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Every root of `1 - p X ^ 2 ∈ ℚ_[p][X]` in `ℂ_[p]` has finite positive norm `√p`. -/
+/-- Every root of $`1 - p X^2 \in \mathbb{Q}_p[X]` in $`\mathbb{C}_p` has finite positive norm
+$`\sqrt{p}`. -/
 theorem norm_eq_sqrt_of_aeval_one_sub_C_mul_X_sq_eq_zero {α : ℂ_[p]}
     (hα : Polynomial.aeval α (1 - Polynomial.C (p : ℚ_[p]) * Polynomial.X ^ 2) = 0) :
     ‖α‖ = Real.sqrt p := by
@@ -270,7 +286,8 @@ theorem norm_eq_sqrt_of_aeval_one_sub_C_mul_X_sq_eq_zero {α : ℂ_[p]}
   rw [norm_mul, PadicComplex.norm_p, norm_pow] at hmul
   rw [(inv_mul_eq_one₀ (p_pos (p := p)).ne').mp hmul, Real.sqrt_sq (norm_nonneg α)]
 
-/-- The quadratic polynomial `1 - p X ^ 2 ∈ ℚ_[p][X]` has a root in `ℂ_[p]` of norm `√p`. -/
+/-- The quadratic polynomial $`1 - p X^2 \in \mathbb{Q}_p[X]` has a root in $`\mathbb{C}_p` of norm
+$`\sqrt{p}`. -/
 theorem exists_aeval_one_sub_C_mul_X_sq_eq_zero :
     ∃ α : ℂ_[p],
       Polynomial.aeval α (1 - Polynomial.C (p : ℚ_[p]) * Polynomial.X ^ 2) = 0 ∧

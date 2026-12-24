@@ -7,20 +7,25 @@ module
 
 import TauCeti.Probability.Combinatorics.BinomialRandomGraph.Extension
 
+set_option doc.verso true
+
 /-!
 # Regression examples: extension witnesses in binomial random graphs
 
-* In `K₁` the vertex `0` witnesses the empty request but not the request `({0}, ∅)`, since it lies
-  in the positive set; in `K₂` the vertex `1` witnesses `({0}, ∅)` and no vertex witnesses
-  `(∅, {0})`.
-* A vertex outside the request witnesses `({0}, {1})` with probability `1/4` at `p = 1/2`, the
-  empty request with probability `1`, and `({0}, ∅)` with probability `0` at `p = 0`.
-* With two candidates the request `({0}, {1})` has no witness with probability `9/16` at `p = 1/2`.
-* `B_0(0, p) = 1`, `B_0(1, p) = 0`, `B_1(3, 1/2) = 3/2`, `B_1(4, 1/2) = 1` and `B_2(4, 1/2) = 29/2`.
-* On `Fin 3` the bounded extension property up to `1` always fails, and indeed
-  `1 ≤ B_1(3, 1/2)`.
-* The exponential bound gives `B_1(4, 1/2) = 1 ≤ 16 exp (-3/2)`.
-* `B_1(n + 1, 1/2) = 2 (n + 1) (1/2) ^ n`, a summable sequence.
+* In $`K_1` the vertex $`0` witnesses the empty request but not the request $`(\{0\}, \emptyset)`,
+  since it lies in the positive set; in $`K_2` the vertex $`1` witnesses $`(\{0\}, \emptyset)` and
+  no vertex witnesses $`(\emptyset, \{0\})`.
+* A vertex outside the request witnesses $`(\{0\}, \{1\})` with probability $`1/4` at $`p = 1/2`,
+  the empty request with probability $`1`, and $`(\{0\}, \emptyset)` with probability $`0` at
+  $`p = 0`.
+* With two candidates the request $`(\{0\}, \{1\})` has no witness with probability $`9/16` at
+  $`p = 1/2`.
+* $`B_0(0, p) = 1`, $`B_0(1, p) = 0`, $`B_1(3, 1/2) = 3/2`, $`B_1(4, 1/2) = 1` and
+  $`B_2(4, 1/2) = 29/2`.
+* On {lean}`Fin 3` the bounded extension property up to $`1` always fails, and indeed
+  $`1 \le B_1(3, 1/2)`.
+* The exponential bound gives $`B_1(4, 1/2) = 1 \le 16 \exp (-3/2)`.
+* $`B_1(n + 1, 1/2) = 2 (n + 1) (1/2)^n`, a summable sequence.
 -/
 
 open MeasureTheory ProbabilityTheory unitInterval SimpleGraph TauCeti

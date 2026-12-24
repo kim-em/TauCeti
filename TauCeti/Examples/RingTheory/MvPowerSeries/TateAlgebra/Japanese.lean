@@ -13,21 +13,25 @@ import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
 import TauCeti.RingTheory.MvPowerSeries.Order
 
+set_option doc.verso true
+
 /-!
 # Non-vacuous field-extension examples for Tate algebras
 
-In at least one variable, the Gauss-normed fraction field `F := GaussFractionField σ K c` of a
-restricted-series ring `T := K{X / c}` admits genuine nontrivial finite extensions of both types:
+In at least one variable, the Gauss-normed fraction field
+$`F := \operatorname{GaussFractionField}(\sigma, K, c)` of a restricted-series ring
+$`T := K\{X / c\}` admits genuine nontrivial finite extensions of both types:
 
-* a degree-`2` separable extension defined by `Y ^ 2 + Xᵢ ^ 2 * Y + Xᵢ` (valid in every
-  characteristic, including characteristic `2`), and
-* in prime characteristic `p`, a nontrivial purely inseparable extension obtained by adjoining a
-  `p`-th root of `Xᵢ`.
+* a degree-$`2` separable extension defined by $`Y^2 + X_i^2 \cdot Y + X_i` (valid in every
+  characteristic, including characteristic $`2`), and
+* in prime characteristic $`p`, a nontrivial purely inseparable extension obtained by adjoining a
+  $`p`-th root of $`X_i`.
 
-This file exercises both `TauCeti.MvPowerSeries.isWeaklyStable_gaussFractionField` (spectral-norm
-comparison against a power basis over `[Countable σ] [NormedField K]`) and
-`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring` (finiteness of `integralClosure T L` over
-`[Finite σ] [NormedField K]`) on both extensions.
+This file exercises both {name}`TauCeti.MvPowerSeries.isWeaklyStable_gaussFractionField`
+(spectral-norm comparison against a power basis over `[Countable σ] [NormedField K]`) and
+{name}`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring` (finiteness of
+$`\operatorname{integralClosure}(T, L)` over the hypotheses {name}`Finite` $`\sigma` and
+{name}`NormedField` $`K`) on both extensions.
 -/
 
 public section
@@ -187,9 +191,9 @@ private theorem exists_purelyInseparable_root_extension (σ : Type u₁) (K : Ty
   exact ⟨M, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, pb.dim, inferInstance, pb.basis, hfin_gt⟩
 
-/-- In any characteristic (including `2`), `Y ^ 2 + Xᵢ ^ 2 * Y + Xᵢ` defines a degree-`2` separable
-extension of `GaussFractionField σ K c` on which `spectralNorm` is equivalent to the power-basis
-coordinate norm. -/
+/-- In any characteristic (including $`2`), $`Y^2 + X_i^2 \cdot Y + X_i` defines a degree-$`2`
+separable extension of {lean}`GaussFractionField σ K c` on which {name}`spectralNorm` is equivalent
+to the power-basis coordinate norm. -/
 theorem exists_separable_quadratic_basis_norm_comparison (σ : Type u₁) (K : Type u₂)
     [Countable σ] [Nonempty σ] [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (c : σ → ℝ) [∀ i, Fact (0 < c i)] :
@@ -207,9 +211,9 @@ theorem exists_separable_quadratic_basis_norm_comparison (σ : Type u₁) (K : T
   exact ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, n, inferInstance, b,
     hfin, C, D, hC, hD, hCD⟩
 
-/-- In prime characteristic `p`, adjoining a `p`-th root of a coordinate variable `Xᵢ` produces a
-nontrivial finite purely inseparable extension of `GaussFractionField σ K c` on which `spectralNorm`
-is equivalent to the power-basis coordinate norm. -/
+/-- In prime characteristic {lean}`p`, adjoining a {lean}`p`-th root of a coordinate variable $`X_i`
+produces a nontrivial finite purely inseparable extension of {lean}`GaussFractionField σ K c` on
+which {name}`spectralNorm` is equivalent to the power-basis coordinate norm. -/
 theorem exists_purelyInseparable_root_basis_norm_comparison (σ : Type u₁) (K : Type u₂)
     [Countable σ] [Nonempty σ] [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (p : ℕ) [Fact p.Prime] [CharP K p] (c : σ → ℝ) [∀ i, Fact (0 < c i)] :
@@ -227,9 +231,9 @@ theorem exists_purelyInseparable_root_basis_norm_comparison (σ : Type u₁) (K 
   exact ⟨M, inferInstance, inferInstance, inferInstance, inferInstance, n, inferInstance, b,
     hfin, C, D, hC, hD, hCD⟩
 
-/-- In any characteristic (including `2`), `Y ^ 2 + Xᵢ ^ 2 * Y + Xᵢ` defines a degree-`2` separable
-extension `L` of the fraction field of `T := K⟨X₁, …, Xₙ⟩` in which `integralClosure T L` is a
-finite `T`-module. -/
+/-- In any characteristic (including $`2`), $`Y^2 + X_i^2 \cdot Y + X_i` defines a degree-$`2`
+separable extension $`L` of the fraction field of $`T := K\langle X_1, \ldots, X_n \rangle` in which
+$`\operatorname{integralClosure}(T, L)` is a finite $`T`-module. -/
 theorem exists_separable_quadratic_finite_integralClosure (σ : Type u₁) (K : Type u₂)
     [Finite σ] [Nonempty σ] [NormedField K] [IsUltrametricDist K] [CompleteSpace K] :
     ∃ (L : Type (max u₁ u₂)) (_ : Field L)
@@ -248,9 +252,10 @@ theorem exists_separable_quadratic_finite_integralClosure (σ : Type u₁) (K : 
     inferInstance, hfin,
     Ring.IsJapanese.finite_integralClosure (GaussFractionField σ K (fun _ ↦ 1)) L⟩
 
-/-- In prime characteristic `p`, adjoining a `p`-th root of `Xᵢ` produces a nontrivial finite purely
-inseparable extension `M` of the fraction field of `T := K⟨X₁, …, Xₙ⟩` in which
-`integralClosure T M` is a finite `T`-module. -/
+/-- In prime characteristic {lean}`p`, adjoining a {lean}`p`-th root of $`X_i` produces a nontrivial
+finite purely inseparable extension $`M` of the fraction field of
+$`T := K\langle X_1, \ldots, X_n \rangle` in which $`\operatorname{integralClosure}(T, M)` is a
+finite $`T`-module. -/
 theorem exists_purelyInseparable_root_finite_integralClosure (σ : Type u₁) (K : Type u₂)
     [Finite σ] [Nonempty σ] [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (p : ℕ) [Fact p.Prime] [CharP K p] :

@@ -8,19 +8,21 @@ module
 import Mathlib.Data.ZMod.Basic
 import TauCeti.RingTheory.AdicCompletion.FactorialPower.TaylorWiles
 
+set_option doc.verso true
+
 /-!
 # Checks for the Taylor–Wiles projector
 
-Take `p = 7`, one auxiliary prime, and residual Frobenius eigenvalues `2` and `4`, so that
-`P = (X - 2) * (X - 4)` and the selected root is `2`, with `q = X - 4`. On
-`𝔽₇ × 𝔽₇ × 𝔽₇` let `V` act by `2`, `4` and `1` on the three lines. Then `q (V)` acts by `-2`, `0`
-and `-3`, and the Taylor–Wiles projector is `(1, 0, 1)`: it keeps the line with eigenvalue `2`,
-kills the line with eigenvalue `4`, and also keeps the third line, where `V` acts by `1`, which is
-not a root of `P`. So the projector cuts out the summand at the selected eigenvalue only when every
-eigenvalue of `V` is a root of `P`.
+Take $`p = 7`, one auxiliary prime, and residual Frobenius eigenvalues $`2` and $`4`, so that
+$`P = (X - 2) \cdot (X - 4)` and the selected root is $`2`, with $`q = X - 4`. On
+$`\mathbb{F}_7 \times \mathbb{F}_7 \times \mathbb{F}_7` let $`V` act by $`2`, $`4` and $`1` on the
+three lines. Then $`q(V)` acts by $`-2`, $`0` and $`-3`, and the Taylor–Wiles projector is
+$`(1, 0, 1)`: it keeps the line with eigenvalue $`2`, kills the line with eigenvalue $`4`, and also
+keeps the third line, where $`V` acts by $`1`, which is not a root of $`P`. So the projector cuts
+out the summand at the selected eigenvalue only when every eigenvalue of $`V` is a root of $`P`.
 
-If the selected root is a double root, for instance `P = (X - 2) ^ 2` and `q = X - 2`, then `q`
-vanishes at the selected root, and the projector kills the line where `V` acts by `2` instead of
+If the selected root is a double root, for instance $`P = (X - 2)^2` and $`q = X - 2`, then $`q`
+vanishes at the selected root, and the projector kills the line where $`V` acts by $`2` instead of
 keeping it.
 -/
 

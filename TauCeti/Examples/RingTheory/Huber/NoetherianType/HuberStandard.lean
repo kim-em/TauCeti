@@ -11,28 +11,32 @@ import TauCeti.RingTheory.Huber.Padic.Basic
 import TauCeti.RingTheory.Huber.Padic.TateAlgebra
 import TauCeti.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Examples: Huber's standing class and its separation from noetherian type
 
-All three alternatives of `TauCeti.Huber.IsHuberStandard` (Huber 1996, (1.1.1)) are exercised,
-together with quotient stability and the strict separation from `TauCeti.Huber.IsNoetherianType`:
+All three alternatives of {name}`TauCeti.Huber.IsHuberStandard` (Huber 1996, (1.1.1)) are exercised,
+together with quotient stability and the strict separation from
+{name}`TauCeti.Huber.IsNoetherianType`:
 
-* The Tate algebra `ℚ_p⟨T₁, …, Tₙ⟩` and its quotients belong to Huber's standing class via the
-  strongly noetherian Tate alternative.
-* The ring of `p`-adic integers `ℤ_[p]` and its quotients belong to Huber's standing class via the
-  finite-type-over-a-noetherian-ring-of-definition alternative, although `ℤ_[p]` is neither Tate nor
-  discrete.
-* The polynomial ring `ℤ[X₀, X₁, …]` with the discrete topology is not noetherian, yet belongs to
-  Huber's standing class via the discrete alternative.
-* The product `ℤ_[p] × ℤ[X₀, X₁, …]` of `p`-adic `ℤ_[p]` with discrete `ℤ[X₀, X₁, …]` is a
-  complete Hausdorff Huber ring of noetherian type — with `ℤ_[p] × ℤ` as an open noetherian ring of
-  definition and `((p, 0))` as an ideal of definition — that does **not** belong to Huber's
-  standing class. Since both factors belong to `IsHuberStandard`, this also shows that Huber's
-  standing class is not closed under binary products of topological rings.
+* The Tate algebra $`\mathbb{Q}_p\langle T_1, \ldots, T_n\rangle` and its quotients belong to
+  Huber's standing class via the strongly noetherian Tate alternative.
+* The ring of $`p`-adic integers $`\mathbb{Z}_p` and its quotients belong to Huber's standing class
+  via the finite-type-over-a-noetherian-ring-of-definition alternative, although $`\mathbb{Z}_p` is
+  neither Tate nor discrete.
+* The polynomial ring $`\mathbb{Z}[X_0, X_1, \ldots]` with the discrete topology is not noetherian,
+  yet belongs to Huber's standing class via the discrete alternative.
+* The product $`\mathbb{Z}_p \times \mathbb{Z}[X_0, X_1, \ldots]` of $`p`-adic $`\mathbb{Z}_p` with
+  discrete $`\mathbb{Z}[X_0, X_1, \ldots]` is a complete Hausdorff Huber ring of noetherian type —
+  with $`\mathbb{Z}_p \times \mathbb{Z}` as an open noetherian ring of definition and $`((p, 0))` as
+  an ideal of definition — that does *not* belong to Huber's standing class. Since both factors
+  belong to {name}`TauCeti.Huber.IsHuberStandard`, this also shows that Huber's standing class is
+  not closed under binary products of topological rings.
 
 ## References
 
-* R. Huber, *Étale Cohomology of Rigid Analytic Varieties and Adic Spaces*, (1.1.1).
+* R. Huber, _Étale Cohomology of Rigid Analytic Varieties and Adic Spaces_, (1.1.1).
 -/
 
 open IsLocalRing MvPolynomial Topology TauCeti.Huber
@@ -65,7 +69,7 @@ example :
   have _ : DiscreteTopology (MvPolynomial ℕ ℤ) := ⟨rfl⟩
   exact ⟨MvPolynomial.not_isNoetherianRing ℕ ℤ, inferInstance⟩
 
-/-- **Complete Hausdorff separation of `IsNoetherianType` and `IsHuberStandard`**: the product
+/-- *Complete Hausdorff separation of `IsNoetherianType` and `IsHuberStandard`*: the product
 `ℤ_[p] × ℤ[X₀, X₁, …]` (with discrete second factor) is a complete Hausdorff Huber ring of
 noetherian type that is not in Huber's standing class, while both factors are in `IsHuberStandard`.
 -/

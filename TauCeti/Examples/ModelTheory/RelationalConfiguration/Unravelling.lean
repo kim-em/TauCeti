@@ -7,18 +7,20 @@ module
 
 public import TauCeti.ModelTheory.RelationalConfiguration.Unravelling
 
+set_option doc.verso true
+
 /-!
 # Regression examples: unravelling a graph
 
-These examples check the colouring of `List ℚ` by a code of the language of graphs:
+These examples check the colouring of {lean}`List ℚ` by a code of the language of graphs:
 
-* the vertices of the node `[1/2, 1]` are `(1, 0)`;
+* the vertices of the node $`[1/2, 1]` are $`(1, 0)`;
 * the root has the same colour for every code, and on simple graphs every node of length one has
   the same colour, so colours begin to distinguish simple graphs at length two;
-* outside the simple graphs, the length-one node `[1]` already separates the constant-true code
+* outside the simple graphs, the length-one node $`[1]` already separates the constant-true code
   (a loop) from the empty graph, and by the unravelling lemma the two codes are not isomorphic;
-* the colour records ordered bits: for the code whose only true atom is `adjAtom 0 1`, the nodes
-  `[1/2, 1]` and `[1, 1/2]` have different colours.
+* the colour records ordered bits: for the code whose only true atom is
+  $`\operatorname{adjAtom}(0, 1)`, the nodes $`[1/2, 1]` and $`[1, 1/2]` have different colours.
 -/
 
 public section
@@ -29,7 +31,7 @@ open _root_.FirstOrder (Language)
 
 namespace UnravellingChecks
 
-/-! ### Vertices of a node -/
+/-! ## Vertices of a node -/
 
 example : unravelVertex [1 / 2, 1] 0 = 1 := by
   simp [unravelVertex_def]
@@ -57,13 +59,13 @@ example {c d : RelationalConfiguration Language.graph ℕ} (hc : IsSimpleGraph c
 /-- The constant-true code: every pair of vertices is related, including each vertex to itself. -/
 noncomputable def full : RelationalConfiguration Language.graph ℕ := mk fun _ ↦ true
 
-/-- The defining equation of `full`. -/
+/-- The defining equation of {name}`full`. -/
 theorem full_def : full = mk fun _ ↦ true := (rfl)
 
 /-- The empty graph. -/
 noncomputable def empty : RelationalConfiguration Language.graph ℕ := mk fun _ ↦ false
 
-/-- The defining equation of `empty`. -/
+/-- The defining equation of {name}`empty`. -/
 theorem empty_def : empty = mk fun _ ↦ false := (rfl)
 
 -- The colour of `[1]` for the constant-true code occurs at no node for the empty graph.
@@ -83,7 +85,7 @@ example : ¬ isoSetoid Language.graph ℕ full empty := by
 
 /-! ### The colour records ordered bits -/
 
-/-- The code whose only true atom is `adjAtom 0 1`. -/
+/-- The code whose only true atom is {lean}`adjAtom 0 1`. -/
 noncomputable def edge01 : RelationalConfiguration Language.graph ℕ :=
   adjArrayEquiv.symm fun p ↦ decide (p = (0, 1))
 

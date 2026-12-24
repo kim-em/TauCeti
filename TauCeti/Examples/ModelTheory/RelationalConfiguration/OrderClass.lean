@@ -8,29 +8,36 @@ module
 public import TauCeti.ModelTheory.RelationalConfiguration.OrderClass
 public import TauCeti.SetTheory.Cardinal.AlephOne
 
+set_option doc.verso true
+
 /-!
 # Examples: coded linear orders and coded trees
 
-The code of `(ℕ, ≤)` is a coded linear order and a coded tree (one infinite branch). The code of
-`(ℕ, <)` is not a coded linear order, as it is irreflexive, and the code of `(ℕ, ≥)` is not a
-coded tree, as it has no least element. The coded trees on `ℕ` do not form a closed class.
+The code of $`(\mathbb{N}, \le)` is a coded linear order and a coded tree (one infinite branch). The
+code of $`(\mathbb{N}, <)` is not a coded linear order, as it is irreflexive, and the code of
+$`(\mathbb{N}, \ge)` is not a coded tree, as it has no least element. The coded trees on
+$`\mathbb{N}` do not form a closed class.
 
-The code in which every pair is related fails antisymmetry, and the code of divisibility on `ℕ` is
-a partial order that is not total, so neither is a coded linear order. The code of the star, in
-which `0` lies below every element and other pairs are incomparable, is a coded tree, while the
-code of `(ℤ, ≤)` transported to `ℕ` is not, having no least element. Inserting `n` between `0`
-and `1` in the star still gives a coded tree.
+The code in which every pair is related fails antisymmetry, and the code of divisibility on
+$`\mathbb{N}` is a partial order that is not total, so neither is a coded linear order. The code of
+the star, in which $`0` lies below every element and other pairs are incomparable, is a coded tree,
+while the code of $`(\mathbb{Z}, \le)` transported to $`\mathbb{N}` is not, having no least element.
+Inserting $`n` between $`0` and $`1` in the star still gives a coded tree.
 
-A finite tree of finite sequences, such as `{[], [0], [1], [0, 0]}`, has no code on `ℕ`, while the
-full tree `List ℕ` has a code in `treeClass`.
+A finite tree of finite sequences, such as {lean}`({[], [0], [1], [0, 0]} : Set (List ℕ))`, has no
+code on $`\mathbb{N}`, while the full tree {lean}`List ℕ` has a code in
+{name (full := TauCeti.RelationalConfiguration.treeClass)}`treeClass`.
 
-The coded linear orders on `ℕ` meet uncountably many isomorphism classes. Adding the diagonal to
-the relation of a coded strict well-order gives a coded linear order. By
-`exists_mem_wellOrderClass_type_eq`, every order type `β` with `ω ≤ β < ω₁` is the type of a coded
-strict well-order on `ℕ`, and isomorphic codes with the diagonal added have strict parts of the
-same type. So `β ↦` the class of the reflexive closure of a code of type `β` is injective on the
-uncountable interval `[ω, ω₁)`, and `linearOrderClass` meets uncountably many classes of
-`isoSetoid Language.order ℕ`.
+The coded linear orders on $`\mathbb{N}` meet uncountably many isomorphism classes. Adding the
+diagonal to the relation of a coded strict well-order gives a coded linear order. By
+{name (full := TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq)}`exists_mem_wellOrderClass_type_eq`,
+every order type $`\beta` with $`\omega \le \beta < \omega_1` is the type of a coded strict
+well-order on $`\mathbb{N}`, and isomorphic codes with the diagonal added have strict parts of the
+same type. So $`\beta \mapsto` the class of the reflexive closure of a code of type $`\beta` is
+injective on the uncountable interval $`[\omega, \omega_1)`, and
+{name (full := TauCeti.RelationalConfiguration.linearOrderClass)}`linearOrderClass` meets
+uncountably many classes of
+{lean}`TauCeti.RelationalConfiguration.isoSetoid FirstOrder.Language.order ℕ`.
 -/
 
 public section
@@ -93,7 +100,7 @@ example :
 
 namespace TauCeti.Examples.ModelTheory.OrderClass
 
-/-- **The coded linear orders on `ℕ` meet uncountably many isomorphism classes.** -/
+/-- *The coded linear orders on $`\mathbb{N}` meet uncountably many isomorphism classes.* -/
 theorem not_countable_image_mk_linearOrderClass :
     ¬ ((Quotient.mk (isoSetoid Language.order ℕ)) '' linearOrderClass).Countable := by
   intro h
@@ -116,19 +123,19 @@ theorem not_countable_image_mk_linearOrderClass :
     exact hf.countable
   exact not_countable_Ico_omega_one Ordinal.omega0_lt_omega_one (countable_coe_iff.1 this)
 
-/-! ### The star -/
+/-! ## The star -/
 
-/-- The code of the star, in which `0` lies below every element and other pairs are
+/-- The code of the star, in which $`0` lies below every element and other pairs are
 incomparable. -/
 noncomputable abbrev star : RelationalConfiguration Language.order ℕ :=
   ofRel fun x y : ℕ => x = 0 ∨ x = y
 
-/-- The star with `n` inserted between `0` and `1`: for `2 ≤ n`, `0 < n < 1` and every other
-vertex is a leaf above `0`; for `n = 0` and `n = 1` this is the star. -/
+/-- The star with {lean}`n` inserted between $`0` and $`1`: for $`2 \le n`, $`0 < n < 1` and every
+other vertex is a leaf above $`0`; for $`n = 0` and $`n = 1` this is the star. -/
 noncomputable abbrev starInsert (n : ℕ) : RelationalConfiguration Language.order ℕ :=
   ofRel fun x y : ℕ => x = y ∨ x = 0 ∨ x = n ∧ y = 1
 
-/-- The star with `n` inserted between `0` and `1` is a coded tree. -/
+/-- The star with {lean}`n` inserted between $`0` and $`1` is a coded tree. -/
 theorem starInsert_mem_treeClass (n : ℕ) : starInsert n ∈ treeClass := by
   rw [mem_treeClass, codeRel_ofRel]
   have hpo : IsPartialOrder ℕ (fun x y : ℕ => x = y ∨ x = 0 ∨ x = n ∧ y = 1) :=
@@ -146,7 +153,7 @@ theorem starInsert_mem_treeClass (n : ℕ) : starInsert n ∈ treeClass := by
     simp only [Set.mem_ofPred_eq] at ha hb ⊢
     omega
 
-/-- Inserting `0` between `0` and `1` leaves the star unchanged. -/
+/-- Inserting $`0` between $`0` and $`1` leaves the star unchanged. -/
 theorem starInsert_zero : starInsert 0 = star :=
   congrArg ofRel (funext₂ fun _ _ => propext (by omega))
 
@@ -156,15 +163,15 @@ theorem star_mem_treeClass : star ∈ treeClass :=
 
 /-! ### Trees of finite sequences -/
 
-/-- A finite tree of finite sequences has no code on `ℕ`: its prefix order is isomorphic to the
-order of no coded tree, since `ℕ` is infinite. -/
+/-- A finite tree of finite sequences has no code on $`\mathbb{N}`: its prefix order is isomorphic
+to the order of no coded tree, since $`\mathbb{N}` is infinite. -/
 theorem isEmpty_relIso_of_finite {T : Descriptive.tree ℕ} (hT : (T : Set (List ℕ)).Finite)
     (c : RelationalConfiguration Language.order ℕ) :
     IsEmpty (codeRel leSymb c ≃r fun x y : T => (x : List ℕ) <+: y) :=
   ⟨fun e => have : Finite T := hT.to_subtype
     not_finite_iff_infinite.2 inferInstance (Finite.of_injective e e.injective)⟩
 
-/-- The tree `{[], [0], [1], [0, 0]}`. -/
+/-- The tree {lean}`({[], [0], [1], [0, 0]} : Set (List ℕ))`. -/
 def smallTree : Descriptive.tree ℕ :=
   ⟨{[], [0], [1], [0, 0]}, by
     intro x a h
@@ -178,7 +185,7 @@ def smallTree : Descriptive.tree ℕ :=
     · obtain rfl : x = [0] := by simpa using congrArg List.dropLast h
       simp⟩
 
-/-- The sequences of `smallTree`. -/
+/-- The sequences of {name}`smallTree`. -/
 theorem coe_smallTree : (smallTree : Set (List ℕ)) = {[], [0], [1], [0, 0]} := (rfl)
 
 /-- The tree `{[], [0], [1], [0, 0]}` is finite and so has no code on `ℕ`. -/

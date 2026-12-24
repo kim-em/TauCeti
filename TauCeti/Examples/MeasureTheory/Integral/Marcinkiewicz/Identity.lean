@@ -10,61 +10,65 @@ public import TauCeti.MeasureTheory.Integral.Marcinkiewicz.InfiniteEndpoint
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Integral.Lebesgue.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The identity operator: the Marcinkiewicz constant is not sharp
 
-The diagonal Marcinkiewicz theorem between weak type `(1, 1)` and `L^∞`,
-`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`, turns a subadditive operator
-`T` with
+The diagonal Marcinkiewicz theorem between weak type $`(1, 1)` and $`L^{\infty}`,
+{name}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`, turns a subadditive
+operator $`T` with
 
-`s * ν {T g > s} ≤ A * ∫⁻ ‖g‖ ∂μ` and `T g ≤ b ‖g‖_∞`
+$`s \cdot \nu\{T g > s\} \le A \cdot \int^{-} \|g\| \, d\mu` and $`T g \le b \|g\|_{\infty}`
 
-into one of strong type `(p, p)` for every `1 < p < ∞`, with the bound
+into one of strong type $`(p, p)` for every $`1 < p < \infty`, with the bound
 
-`∫⁻ (T v) ^ p ≤ p c ^ (1 - p) / (p - 1) · d⁻¹ A · ∫⁻ ‖v‖ ^ p`,
+$`\int^{-} (T v)^p \le p c^{1 - p} / (p - 1) \cdot d^{-1} A \cdot \int^{-} \|v\|^p`,
 
-for any splitting parameters `c, d > 0` with `b c + d ≤ 1`. This file computes the best constant
-this theorem can give, and tests it on the identity operator `T g = ‖g‖`, on any measure space,
-for which `A = b = 1` and the true strong type `(p, p)` constant is `1`.
+for any splitting parameters $`c, d > 0` with $`b c + d \le 1`. This file computes the best constant
+this theorem can give, and tests it on the identity operator $`T g = \|g\|`, on any measure space,
+for which $`A = b = 1` and the true strong type $`(p, p)` constant is $`1`.
 
-* The identity is subadditive, of weak type `(1, 1)` with constant `1` by Markov's inequality, and
-  bounded on `L^∞` with constant `1`, so the engine applies to it and returns
-  `∫⁻ ‖v‖ ^ p ≤ p c ^ (1 - p) / (p - 1) · d⁻¹ · ∫⁻ ‖v‖ ^ p` for every `c, d > 0` with `c + d ≤ 1`
-  (`TauCeti.Examples.MarcinkiewiczIdentity.lintegral_eNorm_rpow_le_mul_lintegral_eNorm_rpow`).
-* **The optimal splitting.** For `b > 0` the least value of `p c ^ (1 - p) / (p - 1) · d⁻¹` over
-  all admissible `c, d` is `b ^ (p - 1) · p (p / (p - 1)) ^ p`, attained at
-  `c = (p - 1) / (p b)` and `d = 1 / p`
-  (`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_mul_rpow_one_sub_div_mul_inv`). The lower bound
-  is Young's inequality `x ^ (p - 1) ≤ 1 / p + (p - 1) / p · x ^ p`.
-* The factor `p (p / (p - 1)) ^ p` exceeds `1`
-  (`TauCeti.Examples.MarcinkiewiczIdentity.one_lt_mul_div_sub_one_rpow`), so every constant the
-  engine produces for the identity does
-  (`TauCeti.Examples.MarcinkiewiczIdentity.one_lt_mul_rpow_one_sub_div_sub_one_mul_inv`), and it
-  tends to infinity as `p → 1`
-  (`TauCeti.Examples.MarcinkiewiczIdentity.tendsto_mul_div_sub_one_rpow_nhdsGT_one`).
-* The constants `A = 1` and `b = 1` of the identity cannot be lowered: the weak type `(1, 1)`
+* The identity is subadditive, of weak type $`(1, 1)` with constant $`1` by Markov's inequality, and
+  bounded on $`L^{\infty}` with constant $`1`, so the engine applies to it and returns
+  $`\int^{-} \|v\|^p \le p c^{1 - p} / (p - 1) \cdot d^{-1} \cdot \int^{-} \|v\|^p` for every
+  $`c, d > 0` with $`c + d \le 1`
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.lintegral_eNorm_rpow_le_mul_lintegral_eNorm_rpow`).
+* *The optimal splitting.* For $`b > 0` the least value of $`p c^{1 - p} / (p - 1) \cdot d^{-1}`
+  over all admissible $`c, d` is $`b^{p - 1} \cdot p (p / (p - 1))^p`, attained at
+  $`c = (p - 1) / (p b)` and $`d = 1 / p`
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_mul_rpow_one_sub_div_mul_inv`). The
+  lower bound is Young's inequality $`x^{p - 1} \le 1 / p + (p - 1) / p \cdot x^p`.
+* The factor $`p (p / (p - 1))^p` exceeds $`1`
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.one_lt_mul_div_sub_one_rpow`), so every constant
+  the engine produces for the identity does
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.one_lt_mul_rpow_one_sub_div_sub_one_mul_inv`),
+  and it tends to infinity as $`p \to 1`
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.tendsto_mul_div_sub_one_rpow_nhdsGT_one`).
+* The constants $`A = 1` and $`b = 1` of the identity cannot be lowered: the weak type $`(1, 1)`
   constant as soon as some set has positive finite measure
-  (`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_mul_meas_lt_enorm_le_mul_lintegral_enorm`), and
-  the `L^∞` constant for any nonzero measure
-  (`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_enorm_ae_le_ofReal_mul_eLpNormEssSup`). So the
-  best bound the theorem gives for the identity is
-  `∫⁻ ‖v‖ ^ p ≤ p (p / (p - 1)) ^ p · ∫⁻ ‖v‖ ^ p`.
-* The true constant of the identity is `1`: if some set has positive finite measure (Lebesgue
-  measure on the real line, for instance), it is the least `C` with
-  `∫⁻ ‖v‖ ^ p ≤ C ∫⁻ ‖v‖ ^ p` for every `v`
-  (`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_lintegral_enorm_rpow_le_mul`).
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_mul_meas_lt_enorm_le_mul_lintegral_enorm`),
+  and the $`L^{\infty}` constant for any nonzero measure
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_enorm_ae_le_ofReal_mul_eLpNormEssSup`).
+  So the best bound the theorem gives for the identity is
+  $`\int^{-} \|v\|^p \le p (p / (p - 1))^p \cdot \int^{-} \|v\|^p`.
+* The true constant of the identity is $`1`: if some set has positive finite measure (Lebesgue
+  measure on the real line, for instance), it is the least $`C` with
+  $`\int^{-} \|v\|^p \le C \int^{-} \|v\|^p` for every $`v`
+  ({forward}`TauCeti.Examples.MarcinkiewiczIdentity.isLeast_lintegral_enorm_rpow_le_mul`).
 
 So the constant of the Marcinkiewicz theorem is not sharp, and it degenerates at the endpoint
-`p = 1` even for an operator of strong type `(1, 1)`. This is not a defect of the theorem: its
-hypotheses only see the weak type `(1, 1)` bound, and the maximal function shows that a weak type
-`(1, 1)` operator bounded on `L^∞` need not be of strong type `(1, 1)`. The complex method of
-Riesz–Thorin (`TauCeti/MeasureTheory/Integral/RieszThorin.lean`) has the exact constant
-`M₀ ^ (1 - θ) M₁ ^ θ` instead, which is `1` for the identity.
+$`p = 1` even for an operator of strong type $`(1, 1)`. This is not a defect of the theorem: its
+hypotheses only see the weak type $`(1, 1)` bound, and the maximal function shows that a weak type
+$`(1, 1)` operator bounded on $`L^{\infty}` need not be of strong type $`(1, 1)`. The complex method
+of Riesz–Thorin ({module -checked}`TauCeti.MeasureTheory.Integral.RieszThorin`) has the exact
+constant $`M_0^{1 - \theta} M_1^{\theta}` instead, which is $`1` for the identity.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 249, Springer,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 249, Springer,
   2014, Theorem 1.3.2 (the Marcinkiewicz interpolation theorem).
 -/
 
@@ -85,10 +89,11 @@ variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {G : Type*} [MeasurableSpace G] [TopologicalSpace G] [OpensMeasurableSpace G]
   [ESeminormedAddMonoid G]
 
-/-- **The Marcinkiewicz theorem applied to the identity.** The identity `g ↦ ‖g‖` is subadditive,
-of weak type `(1, 1)` and bounded on `L^∞`, both with constant `1`, so
-`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` bounds its strong type `(p, p)`
-constant by `p c ^ (1 - p) / (p - 1) · d⁻¹` for every `c, d > 0` with `c + d ≤ 1`. -/
+/-- *The Marcinkiewicz theorem applied to the identity.* The identity $`g \mapsto \|g\|` is
+subadditive, of weak type $`(1, 1)` and bounded on $`L^{\infty}`, both with constant $`1`, so
+{name}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` bounds its strong type
+$`(p, p)` constant by $`p c^{1 - p} / (p - 1) \cdot d^{-1}` for every $`c, d > 0` with
+$`c + d \le 1`. -/
 theorem lintegral_eNorm_rpow_le_mul_lintegral_eNorm_rpow {v : α → G} (hv : AEMeasurable v μ)
     (hp : 1 < p) (hc : 0 < c) (hd : 0 < d) (hcd : c + d ≤ 1) :
     ∫⁻ x, ‖v x‖ₑ ^ p ∂μ ≤
@@ -109,7 +114,7 @@ end Engine
 
 /-! ### The best constant of the engine -/
 
-/-- The constant at `c = (p - 1) / (p b)` and `d = 1 / p`. -/
+/-- The constant at $`c = (p - 1) / (p b)` and $`d = 1 / p`. -/
 private theorem mul_rpow_one_sub_div_mul_inv_eq (hp : 1 < p) (hb : 0 < b) :
     p * ((p - 1) / (p * b)) ^ (1 - p) / (p - 1) * (1 / p)⁻¹ =
       b ^ (p - 1) * (p * (p / (p - 1)) ^ p) := by
@@ -124,8 +129,8 @@ private theorem mul_rpow_one_sub_div_mul_inv_eq (hp : 1 < p) (hb : 0 < b) :
   rw [hX, Real.rpow_eq_rpow_sub_one_mul hq.le hp0.ne']
   field_simp
 
-/-- **The lower bound for `b = 1`.** Young's inequality at `x = p c / (p - 1)` gives
-`p A (1 - c) ≤ 1` for `A = (p / (p - 1)) ^ (p - 1) c ^ (p - 1)`, and `d ≤ 1 - c`. -/
+/-- *The lower bound for $`b = 1`.* Young's inequality at $`x = p c / (p - 1)` gives
+$`p A (1 - c) \le 1` for $`A = (p / (p - 1))^{p - 1} c^{p - 1}`, and $`d \le 1 - c`. -/
 private theorem mul_div_sub_one_rpow_le (hp : 1 < p) (hc : 0 < c) (hd : 0 < d)
     (hcd : c + d ≤ 1) : p * (p / (p - 1)) ^ p ≤ p * c ^ (1 - p) / (p - 1) * d⁻¹ := by
   have hp0 : 0 < p := one_pos.trans hp
@@ -147,12 +152,12 @@ private theorem mul_div_sub_one_rpow_le (hp : 1 < p) (hc : 0 < c) (hd : 0 < d)
         div_nonneg (mul_nonneg hp0.le (sub_nonneg.2 hle)) (by positivity)
     _ = _ := by field_simp
 
-/-- **The optimal constant of Marcinkiewicz interpolation between weak type `(1, 1)` and `L^∞`.**
-For `p > 1` and an `L^∞` bound with constant `b > 0`, the constant
-`p c ^ (1 - p) / (p - 1) · d⁻¹` of
-`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`, over all splitting parameters
-`c, d > 0` with `b c + d ≤ 1`, has least value `b ^ (p - 1) · p (p / (p - 1)) ^ p`, attained at
-`c = (p - 1) / (p b)` and `d = 1 / p`. For the identity, `b = 1`. -/
+/-- *The optimal constant of Marcinkiewicz interpolation between weak type $`(1, 1)` and
+$`L^{\infty}`.* For $`p > 1` and an $`L^{\infty}` bound with constant $`b > 0`, the constant
+$`p c^{1 - p} / (p - 1) \cdot d^{-1}` of
+{name}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup`, over all splitting
+parameters $`c, d > 0` with $`b c + d \le 1`, has least value $`b^{p - 1} \cdot p (p / (p - 1))^p`,
+attained at $`c = (p - 1) / (p b)` and $`d = 1 / p`. For the identity, $`b = 1`. -/
 theorem isLeast_mul_rpow_one_sub_div_mul_inv (hp : 1 < p) (hb : 0 < b) :
     IsLeast {K | ∃ c d : ℝ, 0 < c ∧ 0 < d ∧ b * c + d ≤ 1 ∧ p * c ^ (1 - p) / (p - 1) * d⁻¹ = K}
       (b ^ (p - 1) * (p * (p / (p - 1)) ^ p)) := by
@@ -171,22 +176,22 @@ theorem isLeast_mul_rpow_one_sub_div_mul_inv (hp : 1 < p) (hb : 0 < b) :
           (by positivity)
     _ = p * (b ^ (p - 1) * (b * c) ^ (1 - p)) / (p - 1) * d⁻¹ := by ring
 
-/-- The best constant `p (p / (p - 1)) ^ p` of the Marcinkiewicz theorem for the identity exceeds
-the true constant `1`. -/
+/-- The best constant $`p (p / (p - 1))^p` of the Marcinkiewicz theorem for the identity exceeds
+the true constant $`1`. -/
 theorem one_lt_mul_div_sub_one_rpow (hp : 1 < p) : 1 < p * (p / (p - 1)) ^ p := by
   have hq : 1 < p / (p - 1) := by rw [one_lt_div (sub_pos.2 hp)]; linarith
   calc (1 : ℝ) = 1 * 1 := (mul_one 1).symm
     _ < p * (p / (p - 1)) ^ p :=
       mul_lt_mul hp (Real.one_lt_rpow hq (one_pos.trans hp)).le one_pos (one_pos.trans hp).le
 
-/-- **Every constant the Marcinkiewicz theorem gives for the identity exceeds `1`**, the true strong
-type `(p, p)` constant of the identity. -/
+/-- *Every constant the Marcinkiewicz theorem gives for the identity exceeds $`1`*, the true strong
+type $`(p, p)` constant of the identity. -/
 theorem one_lt_mul_rpow_one_sub_div_sub_one_mul_inv (hp : 1 < p) (hc : 0 < c) (hd : 0 < d)
     (hcd : c + d ≤ 1) : 1 < p * c ^ (1 - p) / (p - 1) * d⁻¹ :=
   (one_lt_mul_div_sub_one_rpow hp).trans_le (mul_div_sub_one_rpow_le hp hc hd hcd)
 
-/-- **The best constant of the Marcinkiewicz theorem for the identity blows up as `p → 1`**,
-although the identity is of strong type `(1, 1)`. -/
+/-- *The best constant of the Marcinkiewicz theorem for the identity blows up as $`p \to 1`*,
+although the identity is of strong type $`(1, 1)`. -/
 theorem tendsto_mul_div_sub_one_rpow_nhdsGT_one :
     Tendsto (fun p : ℝ => p * (p / (p - 1)) ^ p) (𝓝[>] 1) atTop := by
   have h : Tendsto (fun p : ℝ => (p - 1)⁻¹) (𝓝[>] 1) atTop := by
@@ -206,11 +211,11 @@ theorem tendsto_mul_div_sub_one_rpow_nhdsGT_one :
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- **The weak type `(1, 1)` constant of the identity is `1`.** By Markov's inequality the modulus
-`g ↦ ‖g‖` satisfies the weak type `(1, 1)` hypothesis
-`r * μ {‖g‖ > r} ≤ A * ∫⁻ ‖g‖ ∂μ` of
-`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` with `A = 1`, and if some set
-has positive finite measure, no smaller `A` does. -/
+/-- *The weak type $`(1, 1)` constant of the identity is $`1`.* By Markov's inequality the modulus
+$`g \mapsto \|g\|` satisfies the weak type $`(1, 1)` hypothesis
+$`r \cdot \mu\{\|g\| > r\} \le A \cdot \int^{-} \|g\| \, d\mu` of
+{name}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` with $`A = 1`, and if some
+set has positive finite measure, no smaller $`A` does. -/
 theorem isLeast_mul_meas_lt_enorm_le_mul_lintegral_enorm {s : Set α} (hs0 : μ s ≠ 0)
     (hst : μ s ≠ ∞) :
     IsLeast {A : ℝ≥0∞ | ∀ g : α → ℝ, AEMeasurable g μ → ∀ r : ℝ≥0∞,
@@ -235,10 +240,10 @@ theorem isLeast_mul_meas_lt_enorm_le_mul_lintegral_enorm {s : Set α} (hs0 : μ 
   rw [hint, hμu] at h
   exact (ENNReal.mul_le_mul_iff_left hs0 hst).1 h
 
-/-- **The `L^∞` constant of the identity is `1`.** The modulus `g ↦ ‖g‖` satisfies the `L^∞`
-hypothesis `‖g‖ ≤ b ‖g‖_∞` almost everywhere of
-`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` with `b = 1`, and for a nonzero
-measure no smaller `b` does. -/
+/-- *The $`L^{\infty}` constant of the identity is $`1`.* The modulus $`g \mapsto \|g\|` satisfies
+the $`L^{\infty}` hypothesis $`\|g\| \le b \|g\|_{\infty}` almost everywhere of
+{name}`TauCeti.lintegral_rpow_le_of_mul_meas_lt_le_of_le_eLpNormEssSup` with $`b = 1`, and for a
+nonzero measure no smaller $`b` does. -/
 theorem isLeast_enorm_ae_le_ofReal_mul_eLpNormEssSup (hμ : μ ≠ 0) :
     IsLeast {b : ℝ | ∀ g : α → ℝ, AEMeasurable g μ →
       (fun x => ‖g x‖ₑ) ≤ᵐ[μ] fun _ => ENNReal.ofReal b * eLpNormEssSup g μ} 1 := by
@@ -255,9 +260,9 @@ theorem isLeast_enorm_ae_le_ofReal_mul_eLpNormEssSup (hμ : μ ≠ 0) :
   refine hμ (Measure.measure_univ_eq_zero.1 (measure_mono_null (fun x _ => ?_) (ae_iff.1 h)))
   simpa using hlt
 
-/-- **The true constant of the identity operator is `1`.** If some set has positive finite
-measure, then for every `p > 0` the least `C` with `∫⁻ ‖v‖ ^ p ≤ C ∫⁻ ‖v‖ ^ p` for all
-measurable real functions `v` is `1`. -/
+/-- *The true constant of the identity operator is $`1`.* If some set has positive finite measure,
+then for every $`p > 0` the least $`C` with $`\int^{-} \|v\|^p \le C \int^{-} \|v\|^p` for all
+measurable real functions $`v` is $`1`. -/
 theorem isLeast_lintegral_enorm_rpow_le_mul (hp : 0 < p) {s : Set α} (hs0 : μ s ≠ 0)
     (hst : μ s ≠ ∞) :
     IsLeast {C : ℝ≥0∞ | ∀ v : α → ℝ, AEMeasurable v μ →

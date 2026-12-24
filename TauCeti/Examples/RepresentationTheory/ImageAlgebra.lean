@@ -13,18 +13,25 @@ import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.RepresentationTheory.LinearCharacter.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Check: the image algebra needs the character field as its base
 
-Let `K` be a field of characteristic zero containing a primitive cube root of unity `ζ`, for
-instance `ℚ(ζ₃)` or `ℂ`, and `χ` the faithful character of `ℤ/3` sending `1` to `ζ`, acting on
-the line `K`. The `ℚ`-span of the image of `χ` in `End_K(K)` is two-dimensional, and the
-`ℚ`-algebra it spans is not central over `ℚ`: the image consists of commuting operators, and
-multiplication by `ζ` is not a rational scalar. Over the character field `k(χ)`, by contrast, the
-image algebra `B(χ)` of `Representation.imageAlgebra` is one-dimensional: the checks at the end of
-`TauCeti.RepresentationTheory.ImageAlgebra` show this for every one-dimensional representation. So
-`B(ρ)` must be formed over `k(ρ)`, not over the prime field.
+Let $`K` be a field of characteristic zero containing a primitive cube root of unity $`\zeta`, for
+instance $`\mathbb{Q}(\zeta_3)` or $`\mathbb{C}`, and
+{forward (full := TauCeti.Examples.ImageAlgebra.χ)}`χ` the faithful character of $`\mathbb{Z}/3`
+sending $`1` to $`\zeta`, acting on the line $`K`. The $`\mathbb{Q}`-span of the image of
+{forward (full := TauCeti.Examples.ImageAlgebra.χ)}`χ` in $`\operatorname{End}_K(K)` is
+two-dimensional, and the $`\mathbb{Q}`-algebra it spans is not central over $`\mathbb{Q}`: the image
+consists of commuting operators, and multiplication by $`\zeta` is not a rational scalar. Over the
+character field $`k(\chi)`, by contrast, the image algebra $`B(\chi)` of
+{name (scope := "TauCeti.RepresentationTheory.ImageAlgebra")}`Representation.imageAlgebra` is
+one-dimensional: the checks at the end of
+{module -checked}`TauCeti.RepresentationTheory.ImageAlgebra` show this for every one-dimensional
+representation. So $`B(\rho)` must be formed over $`k(\rho)`, not over the prime field.
 -/
 
 public section
@@ -35,17 +42,18 @@ namespace TauCeti.Examples.ImageAlgebra
 
 variable {K : Type*} [Field K] {ζ : K} (hζ : IsPrimitiveRoot ζ 3)
 
-/-- The faithful character of `ℤ/3` sending `1` to `ζ`, as a representation on the line `K`:
-`a ∈ ℤ/3` acts by multiplication by `ζ ^ a`. -/
+/-- The faithful character of $`\mathbb{Z}/3` sending $`1` to {lean}`ζ`, as a representation on the
+line {lean}`K`: $`a \in \mathbb{Z}/3` acts by multiplication by $`\zeta^a`. -/
 noncomputable def χ : Representation K (Multiplicative (ZMod 3)) K :=
   Representation.ofLinearCharacter (AddChar.zmodChar 3 hζ.pow_eq_one).toMonoidHom.toHomUnits
 
-/-- `χ(a)` is multiplication by `ζ ^ a`. -/
+/-- $`\chi(a)` is multiplication by $`\zeta^a`. -/
 theorem χ_apply (a : Multiplicative (ZMod 3)) (x : K) : χ hζ a x = ζ ^ a.toAdd.val * x := by
   rw [χ, Representation.ofLinearCharacter_apply, MonoidHom.coe_toHomUnits,
     AddChar.toMonoidHom_apply, AddChar.zmodChar_apply]
 
-/-- Every power `ζ ^ n` is `χ(a)` applied to the vector `1 ∈ K`, for some `a ∈ ℤ/3`. -/
+/-- Every power $`\zeta^n` is $`\chi(a)` applied to the vector $`1 \in K`, for some
+$`a \in \mathbb{Z}/3`. -/
 private theorem exists_χ_apply_one_eq_pow (n : ℕ) : ∃ a, χ hζ a 1 = ζ ^ n :=
   ⟨Multiplicative.ofAdd (n : ZMod 3), by
     rw [χ_apply, mul_one, toAdd_ofAdd, ← AddChar.zmodChar_apply hζ.pow_eq_one,
@@ -53,7 +61,7 @@ private theorem exists_χ_apply_one_eq_pow (n : ℕ) : ∃ a, χ hζ a 1 = ζ ^ 
 
 variable [CharZero K]
 
-/-- **The `ℚ`-span of the image of `χ` is two-dimensional.** -/
+/-- *The $`\mathbb{Q}`-span of the image of {name}`χ` is two-dimensional.* -/
 theorem finrank_span_range_χ : finrank ℚ (Submodule.span ℚ (Set.range (χ hζ))) = 2 := by
   -- Evaluation at `1` is a `ℚ`-linear isomorphism `End_K(K) ≃ K`.
   let e : Module.End K K ≃ₗ[ℚ] K := LinearMap.ringLmapEquivSelf K ℚ K
@@ -87,8 +95,8 @@ theorem finrank_span_range_χ : finrank ℚ (Submodule.span ℚ (Set.range (χ h
       rw [← h, Rat.smul_def, mul_one])
   rw [← LinearEquiv.finrank_map_eq e, hspan, finrank_span_eq_card hli, Fintype.card_fin]
 
-/-- **The `ℚ`-algebra spanned by the image of `χ` is not central over `ℚ`**: its elements commute,
-and multiplication by `ζ` is not a rational scalar. -/
+/-- *The $`\mathbb{Q}`-algebra spanned by the image of {name}`χ` is not central over $`\mathbb{Q}`*:
+its elements commute, and multiplication by {lean}`ζ` is not a rational scalar. -/
 theorem not_isCentral_adjoin_range_χ :
     ¬ Algebra.IsCentral ℚ (Algebra.adjoin ℚ (Set.range (χ hζ))) := by
   intro h

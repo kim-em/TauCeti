@@ -9,21 +9,26 @@ public import Mathlib.FieldTheory.Finite.GaloisField
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Hyperbolic
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Orthogonal.Basis
 import TauCeti.FieldTheory.Finite.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regression examples: an orthogonal basis over `𝔽₄/𝔽₂`
+# Regression examples: an orthogonal basis over $`\mathbb{F}_4/\mathbb{F}_2`
 
-Examples in characteristic two: the hermitian plane over `𝔽₄/𝔽₂`. On `𝔽₄ = GaloisField 2 2` the
-conjugation of `𝔽₄/𝔽₂` is the Frobenius `x ↦ x ^ 2`, which has order `[𝔽₄ : 𝔽₂] = 2`: it is an
-involution, since `x ^ 4 = x`, and it is not the identity. For the standard form
-`h(x, y) = σ x₁ * y₁ + σ x₂ * y₂` on `𝔽₄²`:
+Examples in characteristic two: the hermitian plane over $`\mathbb{F}_4/\mathbb{F}_2`. On
+{forward_lean}`𝔽₄ = GaloisField 2 2` the conjugation of $`\mathbb{F}_4/\mathbb{F}_2` is the
+Frobenius $`x \mapsto x^2`, which has order $`[\mathbb{F}_4 : \mathbb{F}_2] = 2`: it is an
+involution, since $`x^4 = x`, and it is not the identity. For the standard form
+$`h(x, y) = \sigma(x_1) \cdot y_1 + \sigma(x_2) \cdot y_2` on $`\mathbb{F}_4^2`:
 
-* the standard basis `e₁, e₂` is orthogonal, with `h(eᵢ, eᵢ) = 1`;
-* the vector `(1, 1)` is isotropic, `h = 1 + 1 = 0`, so it is part of no orthogonal basis whose
+* the standard basis $`e_1, e_2` is orthogonal, with $`h(e_i, e_i) = 1`;
+* the vector $`(1, 1)` is isotropic, $`h = 1 + 1 = 0`, so it is part of no orthogonal basis whose
   diagonal values are nonzero;
-* the theorem `TauCeti.SignedHermitianSpace.exists_isOrthoᵢ_basis` applies over `𝔽₄/𝔽₂`: every
-  finite-dimensional hermitian space over `𝔽₄` for the Frobenius has an orthogonal basis with
-  nonzero diagonal values, with no hypothesis on the characteristic.
+* the theorem {name}`TauCeti.SignedHermitianSpace.exists_isOrthoᵢ_basis` applies over
+  $`\mathbb{F}_4/\mathbb{F}_2`: every finite-dimensional hermitian space over $`\mathbb{F}_4` for
+  the Frobenius has an orthogonal basis with nonzero diagonal values, with no hypothesis on the
+  characteristic.
 -/
 
 public section
@@ -32,27 +37,29 @@ open TauCeti SignedHermitianSpace Module
 
 namespace TauCeti.Examples.FourElementField
 
-/-- The field `𝔽₄` with four elements. -/
+/-- The field $`\mathbb{F}_4` with four elements. -/
 abbrev F4 : Type := GaloisField 2 2
 
-/-- The conjugation `x ↦ x ^ 2` of `𝔽₄/𝔽₂`. -/
+/-- The conjugation $`x \mapsto x^2` of $`\mathbb{F}_4/\mathbb{F}_2`. -/
 noncomputable abbrev frob : F4 →+* F4 := frobenius F4 2
 
-/-- The Frobenius of `𝔽₄` is an involution: `x ^ 4 = x`, as `𝔽₄` has `2 ^ 2` elements. -/
+/-- The Frobenius of $`\mathbb{F}_4` is an involution: $`x^4 = x`, as $`\mathbb{F}_4` has $`2^2`
+elements. -/
 theorem frob_frob (x : F4) : frob (frob x) = x :=
   FiniteField.involutive_of_natCard_eq_sq_of_eq_pow (GaloisField.card 2 2 two_ne_zero)
     (fun _ ↦ frobenius_def ..) x
 
-/-- The Frobenius of `𝔽₄` is its own inverse. -/
+/-- The Frobenius of $`\mathbb{F}_4` is its own inverse. -/
 local instance instRingHomInvPairFrob : RingHomInvPair frob frob :=
   ⟨RingHom.ext frob_frob, RingHom.ext frob_frob⟩
 
-/-- The Frobenius of `𝔽₄` is not the identity, as `𝔽₄` has `2 ^ 2` elements. -/
+/-- The Frobenius of $`\mathbb{F}_4` is not the identity, as $`\mathbb{F}_4` has $`2^2` elements. -/
 theorem exists_frob_ne : ∃ z : F4, frob z ≠ z := by
   simpa using FiniteField.exists_iterateFrobenius_ne_of_card_eq_sq (K := F4) (p := 2) (n := 1)
     (by rw [GaloisField.card 2 2 two_ne_zero]; norm_num)
 
-/-- The standard hermitian plane `h(x, y) = σ x₁ * y₁ + σ x₂ * y₂` over `𝔽₄/𝔽₂`. -/
+/-- The standard hermitian plane $`h(x, y) = \sigma(x_1) \cdot y_1 + \sigma(x_2) \cdot y_2` over
+$`\mathbb{F}_4/\mathbb{F}_2`. -/
 noncomputable abbrev plane : SignedHermitianSpace F4 (Fin 2 → F4) frob 1 := standard frob (Fin 2)
 
 -- The standard basis is orthogonal, with diagonal values `1`.
@@ -61,7 +68,7 @@ example : plane.form.IsOrthoᵢ (Pi.basisFun F4 (Fin 2)) ∧
   refine ⟨fun i j hij ↦ ?_, fun i ↦ ?_⟩ <;> fin_cases i <;> (try fin_cases j) <;>
     simp_all [Function.onFun]
 
-/-- In characteristic two the vector `(1, 1)` is isotropic: `h = 1 + 1 = 0`. -/
+/-- In characteristic two the vector $`(1, 1)` is isotropic: $`h = 1 + 1 = 0`. -/
 theorem isIsotropic_one : plane.IsIsotropic 1 := by
   refine isIsotropic_iff.2 ⟨?_, one_ne_zero⟩
   simp only [standard_form_apply, Pi.one_apply, map_one, mul_one, Fin.sum_univ_two]

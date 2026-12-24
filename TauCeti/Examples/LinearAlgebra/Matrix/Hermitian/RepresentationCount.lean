@@ -8,10 +8,12 @@ module
 import TauCeti.LinearAlgebra.Matrix.Hermitian.RepresentationCount
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Rank-one representation counts over the field of three elements
 
-With the identity involution on `ZMod 3`, the unit line has two representations in itself.
+With the identity involution on {lean}`ZMod 3`, the unit line has two representations in itself.
 The zero form on a line has one representation in the unit line, but no embedding: its only
 representation is the zero map. These examples distinguish the two counts for a degenerate source.
 -/

@@ -7,14 +7,16 @@ module
 
 public import TauCeti.RingTheory.Deformation.Restriction
 
+set_option doc.verso true
+
 /-!
 # Checks for restriction of lifts
 
 Restriction along the identity is the identity. The framed restricted lift is invariant under
-simultaneous strict conjugation of the lift and its frame, while the unframed restriction changes
-by conjugation. Restriction is not injective: along the inclusion of the trivial group every lift
-restricts to the same lift, while the trivial representation of `ℤ` has a distinct lift to `A`
-sending `1` to `u` for every element `u ≠ 1` of the strict kernel of `A`.
+simultaneous strict conjugation of the lift and its frame, while the unframed restriction changes by
+conjugation. Restriction is not injective: along the inclusion of the trivial group every lift
+restricts to the same lift, while the trivial representation of $`\mathbb{Z}` has a distinct lift to
+$`A` sending $`1` to $`u` for every element $`u \ne 1` of the strict kernel of $`A`.
 -/
 
 public section
@@ -52,8 +54,8 @@ example {H : Type*} [Monoid H] [TopologicalSpace H] [Subsingleton H] {σbar : H 
     (ρ ρ' : Lift σbar A) : ρ = ρ' :=
   Lift.ext fun h ↦ by rw [Subsingleton.elim h 1, map_one, map_one]
 
-/-- The lift of the trivial representation of `ℤ` sending `1` to an element `u` of the strict
-kernel. -/
+/-- The lift of the trivial representation of $`\mathbb{Z}` sending $`1` to an element {lean}`u` of
+the strict kernel. -/
 def zpowersLift (u : A.strictKernel n) : Lift (1 : Multiplicative ℤ →* GL n k) A where
   toMonoidHom := zpowersHom _ (u : GL n A.obj.left)
   isLocallyConstant' := IsLocallyConstant.of_discrete _

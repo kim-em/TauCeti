@@ -8,14 +8,17 @@ module
 public import TauCeti.RepresentationTheory.Smooth.Center.CoefficientChange
 public import TauCeti.RepresentationTheory.Smooth.Center.Discrete
 
+set_option doc.verso true
+
 /-!
 # Examples for the smooth centre
 
 For the trivial group the smooth centre is the coefficient ring. For a finite discrete group it is
-the centre of the group algebra, and for `ℤ` it is the ring of Laurent polynomials. The image of a
-scalar acts on every smooth representation as that scalar, and on morphisms the centre acts from
-either side. Under change of coefficients, scalars map by the coefficient homomorphism, so the
-scalar `2` vanishes after reduction modulo `2`, and changing along the identity changes nothing.
+the centre of the group algebra, and for $`\mathbb{Z}` it is the ring of Laurent polynomials. The
+image of a scalar acts on every smooth representation as that scalar, and on morphisms the centre
+acts from either side. Under change of coefficients, scalars map by the coefficient homomorphism, so
+the scalar $`2` vanishes after reduction modulo $`2`, and changing along the identity changes
+nothing.
 -/
 
 public section

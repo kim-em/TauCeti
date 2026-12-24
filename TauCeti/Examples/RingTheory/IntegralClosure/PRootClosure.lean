@@ -11,15 +11,18 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
-/-!
-# Examples of `p`-root closures and complete integral closures away from an element
+set_option doc.verso true
 
-* For `p = 3`, `ℤ` is `3`-root closed in the Gaussian integers, so its `3`-root closure is `ℤ`,
-  while `i` is integral over `ℤ`: the `p`-root closure can be strictly smaller than the integral
-  closure.
-* In characteristic `p`, the Frobenius embedding `𝔽_p[T] → 𝔽_p[T]`, `T ↦ T ^ p`, models
-  `𝔽_p[T] ⊆ 𝔽_p[T^{1/p}]`; every element is `p`-radicial, so the `p`-root closure is everything.
-* The complete integral closure of `ℤ` in `ℚ` away from `2` is `ℤ`.
+/-!
+# Examples of $`p`-root closures and complete integral closures away from an element
+
+* For $`p = 3`, $`\mathbb{Z}` is $`3`-root closed in the Gaussian integers, so its $`3`-root closure
+  is $`\mathbb{Z}`, while $`i` is integral over $`\mathbb{Z}`: the $`p`-root closure can be strictly
+  smaller than the integral closure.
+* In characteristic $`p`, the Frobenius embedding $`\mathbb{F}_p[T] \to \mathbb{F}_p[T]`,
+  $`T \mapsto T^p`, models $`\mathbb{F}_p[T] \subseteq \mathbb{F}_p[T^{1/p}]`; every element is
+  $`p`-radicial, so the $`p`-root closure is everything.
+* The complete integral closure of $`\mathbb{Z}` in $`\mathbb{Q}` away from $`2` is $`\mathbb{Z}`.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti
 
 section GaussianInt
 
-/-- A Gaussian integer lies in `ℤ` iff its imaginary part vanishes. -/
+/-- A Gaussian integer lies in $`\mathbb{Z}` iff its imaginary part vanishes. -/
 private theorem gaussianInt_mem_bot_iff {z : GaussianInt} :
     z ∈ (⊥ : Subalgebra ℤ GaussianInt) ↔ z.im = 0 := by
   rw [Algebra.mem_bot]
@@ -36,7 +39,7 @@ private theorem gaussianInt_mem_bot_iff {z : GaussianInt} :
   rintro ⟨n, rfl⟩
   simp
 
-/-- `b ^ 2 = 3 * a ^ 2` has no solution in positive integers: the two sides have `3`-adic
+/-- $`b^2 = 3 \cdot a^2` has no solution in positive integers: the two sides have $`3`-adic
 valuations of different parity. -/
 private theorem sq_ne_three_mul_sq {a b : ℕ} (hb : b ≠ 0) : b ^ 2 ≠ 3 * a ^ 2 := by
   intro h
@@ -48,8 +51,9 @@ private theorem sq_ne_three_mul_sq {a b : ℕ} (hb : b ≠ 0) : b ^ 2 ≠ 3 * a 
     Nat.multiplicity_pow, Nat.Prime.multiplicity_self] at h3
   omega
 
-/-- `ℤ` is `3`-root closed in `ℤ[i]`: if `(a + bi) ^ 3 = a ^ 3 - 3ab ^ 2 + (3a ^ 2 b - b ^ 3) i`
-is an integer, then `b (3a ^ 2 - b ^ 2) = 0`, and `b ^ 2 = 3a ^ 2` forces `b = 0`. -/
+/-- $`\mathbb{Z}` is $`3`-root closed in $`\mathbb{Z}[i]`: if
+$`(a + bi)^3 = a^3 - 3ab^2 + (3a^2 b - b^3) i` is an integer, then $`b (3a^2 - b^2) = 0`, and
+$`b^2 = 3a^2` forces $`b = 0`. -/
 theorem gaussianInt_bot_isPRootClosed_three :
     (⊥ : Subalgebra ℤ GaussianInt).IsPRootClosed 3 := by
   refine Subalgebra.isPRootClosed_iff.mpr fun z hz ↦ ?_

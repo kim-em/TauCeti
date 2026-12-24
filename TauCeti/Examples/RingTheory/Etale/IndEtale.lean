@@ -9,6 +9,8 @@ import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.Algebra.Category.CommAlgCat.BaseChange
 import TauCeti.RingTheory.Henselization.IndEtale
 
+set_option doc.verso true
+
 /-!
 # Base-change checks for ind-étale algebras
 

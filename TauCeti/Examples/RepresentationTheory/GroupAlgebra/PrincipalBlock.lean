@@ -9,16 +9,19 @@ public import TauCeti.Examples.RepresentationTheory.GroupAlgebra.Block.Basic
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Principal
 import Mathlib.Algebra.CharP.Invertible
 
+set_option doc.verso true
+
 /-!
 # Examples of principal blocks
 
-The Checks of the principal block (`TauCeti.principalBlockIdempotent`).
+The Checks of the principal block ({name}`TauCeti.principalBlockIdempotent`).
 
-* **`𝔽₂[S₃]`**: the augmentation of `1 + ρ + ρ²` is `3 = 1` and that of `ρ + ρ²` is `2 = 0`, so
-  `1 + ρ + ρ²` is the principal block and `ρ + ρ²` is not.
-* **`𝔽₂[C₃]` and `𝔽₄[C₃]`**: over every field of characteristic `2`, the principal block of
-  `k[C₃]` is `1 + r + r²`, the averaging idempotent, since `3 = 1`.
-* **`G = 1`**: the principal block is `1`.
+* *$`\mathbb{F}_2[S_3]`*: the augmentation of $`1 + \rho + \rho^2` is $`3 = 1` and that of
+  $`\rho + \rho^2` is $`2 = 0`, so $`1 + \rho + \rho^2` is the principal block and $`\rho + \rho^2`
+  is not.
+* *$`\mathbb{F}_2[C_3]` and $`\mathbb{F}_4[C_3]`*: over every field of characteristic $`2`, the
+  principal block of $`k[C_3]` is $`1 + r + r^2`, the averaging idempotent, since $`3 = 1`.
+* *$`G = 1`*: the principal block is $`1`.
 -/
 
 public section
@@ -27,41 +30,41 @@ namespace TauCeti.PrincipalBlockExamples
 
 open _root_.MonoidAlgebra TauCeti.GroupAlgebraBlockExamples
 
-/-! ### `𝔽₂[S₃]` -/
+/-! ## $`\mathbb{F}_2[S_3]` -/
 
-/-- The augmentation of `1 + ρ + ρ²` in `𝔽₂[S₃]` is `3 = 1`. -/
+/-- The augmentation of $`1 + \rho + \rho^2` in $`\mathbb{F}_2[S_3]` is $`3 = 1`. -/
 theorem augmentation_blockOneS₃ :
     augmentation (ZMod 2) S₃ (blockOneS₃ : MonoidAlgebra (ZMod 2) S₃) = 1 := by
   simp only [coe_blockOneS₃, of_apply, map_add, map_one, augmentation_single]
   decide
 
-/-- The augmentation of `ρ + ρ²` in `𝔽₂[S₃]` is `2 = 0`. -/
+/-- The augmentation of $`\rho + \rho^2` in $`\mathbb{F}_2[S_3]` is $`2 = 0`. -/
 theorem augmentation_blockTwoS₃ :
     augmentation (ZMod 2) S₃ (blockTwoS₃ : MonoidAlgebra (ZMod 2) S₃) = 0 := by
   simp only [coe_blockTwoS₃, of_apply, map_add, augmentation_single]
   decide
 
-/-- `1 + ρ + ρ²` is the principal block of `𝔽₂[S₃]`. -/
+/-- $`1 + \rho + \rho^2` is the principal block of $`\mathbb{F}_2[S_3]`. -/
 theorem blockOneS₃_eq_principalBlockIdempotent :
     blockOneS₃ = principalBlockIdempotent (ZMod 2) S₃ :=
   isBlockIdempotent_blockOneS₃.eq_principalBlockIdempotent_iff.2 <| by
     rw [centerAugmentation_apply, augmentation_blockOneS₃]
     exact one_ne_zero
 
-/-- `ρ + ρ²` is not the principal block of `𝔽₂[S₃]`. -/
+/-- $`\rho + \rho^2` is not the principal block of $`\mathbb{F}_2[S_3]`. -/
 theorem blockTwoS₃_ne_principalBlockIdempotent :
     blockTwoS₃ ≠ principalBlockIdempotent (ZMod 2) S₃ := fun h =>
   (isBlockIdempotent_blockTwoS₃.eq_principalBlockIdempotent_iff.1 h) <| by
     rw [centerAugmentation_apply, augmentation_blockTwoS₃]
 
-/-! ### `k[C₃]` in characteristic `2` -/
+/-! ### $`k[C_3]` in characteristic $`2` -/
 
 section C₃
 
 variable (K : Type*) [Field K] [CharP K 2]
 
-/-- **The principal block of `k[C₃]` in characteristic `2` is `1 + r + r²`**, for instance over
-`𝔽₂` and over `𝔽₄`. -/
+/-- *The principal block of $`k[C_3]` in characteristic $`2` is $`1 + r + r^2`*, for instance over
+$`\mathbb{F}_2` and over $`\mathbb{F}_4`. -/
 theorem coe_principalBlockIdempotent_c₃ :
     (principalBlockIdempotent K C₃ : MonoidAlgebra K C₃) =
       1 + of K C₃ r + of K C₃ (r ^ 2) := by

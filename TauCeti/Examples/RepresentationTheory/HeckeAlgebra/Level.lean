@@ -10,17 +10,19 @@ public import TauCeti.NumberTheory.HeckeRing.Commensurated
 public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Commutativity
 public import TauCeti.RepresentationTheory.HeckeAlgebra.Level
 
+set_option doc.verso true
+
 /-!
 # Examples of Hecke functions over a nonarchimedean local field
 
-Let `L` be a nonarchimedean local field, `K = GL_n(𝒪[L])` and `A` a commutative ring. Every double
-coset `K g K` in `GL_n(L)` is a finite union of left cosets, because `(GL_n(L), K)` is a Hecke
-pair, so:
+Let $`L` be a nonarchimedean local field, $`K = \operatorname{GL}_n(\mathcal{O}[L])` and $`A` a
+commutative ring. Every double coset $`K g K` in $`\operatorname{GL}_n(L)` is a finite union of left
+cosets, because $`(\operatorname{GL}_n(L), K)` is a Hecke pair, so:
 
-* the Hecke functions are the `K`-bi-invariant functions supported on finitely many double cosets;
-* they form the Hecke algebra of level `K`, through `f ↦ ((x K, y K) ↦ f (x⁻¹ y))`;
-* on `K`-invariant vectors, the Hecke operator of `f` is the right action of the kernel of
-  `x ↦ f x⁻¹`.
+* the Hecke functions are the $`K`-bi-invariant functions supported on finitely many double cosets;
+* they form the Hecke algebra of level $`K`, through $`f \mapsto ((x K, y K) \mapsto f(x^{-1} y))`;
+* on $`K`-invariant vectors, the Hecke operator of $`f` is the right action of the kernel of
+  $`x \mapsto f x^{-1}`.
 -/
 
 public section

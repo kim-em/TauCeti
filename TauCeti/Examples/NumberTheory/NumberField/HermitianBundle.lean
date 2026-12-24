@@ -9,21 +9,28 @@ public import TauCeti.NumberTheory.NumberField.HermitianBundle.Prod
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.Submodule
 public import TauCeti.NumberTheory.NumberField.HermitianBundle.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Examples of hermitian vector bundles over rings of integers
 
-* `Ō_K` has rank one and the zero module with the zero form on every fibre has rank zero.
-* `Ō_K` has `h_σ(1, 1) = 1`, and rescaling by `c` gives `‖1‖_σ = e^{-c}`.
-* The hermitian line of the unit ideal `(1)` with all weights zero is isometric to `Ō_K`.
-* A family of forms on `O_K` with `h_σ(1, 1) = 1` and `h_{conj σ}(1, 1) = 4` violates the
-  conjugation condition, although each form could be positive definite: it is not a hermitian
-  metric.
-* In the line of a fractional ideal with weights `λ_v`, `‖x‖_v = e^{-λ_v} |x|_v`.
-* `Ō_K ⊕ Ō_K` has rank two, its basis vectors are orthogonal, and `‖e₁ + e₂‖_σ² = 2`.
-* `Ō_K ⊗ E ≅ E` isometrically, `Ō_K ⊗ Ō_K` has rank one, and `‖1 ⊗ 1‖_σ = 1`.
-* If `e₁, e₂` are orthonormal at `σ` (as for `ℤ²` with the standard metric), the quotient metric
-  on `E ⧸ 𝓞 K (e₁ + e₂)` gives `‖[e₁]‖_σ = 1/√2`, not 1: the quotient metric is not the metric of
-  a complement lattice such as `𝓞 K e₁`.
+* $`\overline{O}_K` has rank one and the zero module with the zero form on every fibre has rank
+  zero.
+* $`\overline{O}_K` has $`h_{\sigma}(1, 1) = 1`, and rescaling by $`c` gives
+  $`\|1\|_{\sigma} = e^{-c}`.
+* The hermitian line of the unit ideal $`(1)` with all weights zero is isometric to
+  $`\overline{O}_K`.
+* A family of forms on $`O_K` with $`h_{\sigma}(1, 1) = 1` and
+  $`h_{\operatorname{conj}(\sigma)}(1, 1) = 4` violates the conjugation condition, although each
+  form could be positive definite: it is not a hermitian metric.
+* In the line of a fractional ideal with weights $`\lambda_v`, $`\|x\|_v = e^{-\lambda_v} |x|_v`.
+* $`\overline{O}_K \oplus \overline{O}_K` has rank two, its basis vectors are orthogonal, and
+  $`\|e_1 + e_2\|_{\sigma}^2 = 2`.
+* $`\overline{O}_K \otimes E \cong E` isometrically, $`\overline{O}_K \otimes \overline{O}_K` has
+  rank one, and $`\|1 \otimes 1\|_{\sigma} = 1`.
+* If $`e_1, e_2` are orthonormal at $`\sigma` (as for $`\mathbb{Z}^2` with the standard metric), the
+  quotient metric on $`E / \mathcal{O} K (e_1 + e_2)` gives $`\|[e_1]\|_{\sigma} = 1/\sqrt{2}`, not
+  1: the quotient metric is not the metric of a complement lattice such as $`\mathcal{O} K e_1`.
 -/
 
 public section

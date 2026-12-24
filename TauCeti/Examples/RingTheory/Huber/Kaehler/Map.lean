@@ -10,12 +10,14 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Data.ZMod.Basic
 public import TauCeti.Topology.Discrete
 
+set_option doc.verso true
+
 /-!
 # Using change of rings for continuous differentials
 
 These examples exercise the opaque cotangent presentation, semilinear change of rings,
 and scalar extension with arbitrary caller algebra instances. A discrete polynomial example
-reduces coefficients modulo four and carries `dX` to `dX`.
+reduces coefficients modulo four and carries $`dX` to $`dX`.
 -/
 
 public section

@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.BlochGroup.RefinedCrossRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the refined cross-ratio
 
 The refined cross-ratio remembers the square class that the ordinary cross-ratio forgets. Over
-`𝔽₅`, the configurations `(0, ∞, 1, 3)` and `(0, ∞, 2, 1)` of the projective line in column
-coordinates differ by the matrix `diag(1, 2)`, whose determinant `2` is not a square:
+$`\mathbb{F}_5`, the configurations $`(0, \infty, 1, 3)` and $`(0, \infty, 2, 1)` of the projective
+line in column coordinates differ by the matrix $`\operatorname{diag}(1, 2)`, whose determinant $`2`
+is not a square:
 
-* their cross-ratios agree, both being `3`
-  (`TauCeti.RefinedCrossRatioChecks.crossRatio_zero_infty_two_one_zmod_five`);
-* their refined cross-ratios `⟨2⟩[3]` and `[3]` differ, as the first refined boundary `λ₁`
-  separates them
-  (`TauCeti.RefinedCrossRatioChecks.refinedCrossRatio_zero_infty_two_one_ne_zmod_five`).
+* their cross-ratios agree, both being $`3`
+  ({forward}`TauCeti.RefinedCrossRatioChecks.crossRatio_zero_infty_two_one_zmod_five`);
+* their refined cross-ratios $`\langle2\rangle[3]` and $`[3]` differ, as the first refined boundary
+  $`\lambda_1` separates them
+  ({forward}`TauCeti.RefinedCrossRatioChecks.refinedCrossRatio_zero_infty_two_one_ne_zmod_five`).
 
-The normalizations `(0, ∞, 1, x) ↦ [x]` and `(0, ∞, a, b) ↦ ⟨a⟩[b/a]` are
-`TauCeti.refinedCrossRatio_zero_infty_one` and `TauCeti.refinedCrossRatio_zero_infty`.
+The normalizations $`(0, \infty, 1, x) \mapsto [x]` and
+$`(0, \infty, a, b) \mapsto \langle a\rangle[b/a]` are
+{name}`TauCeti.refinedCrossRatio_zero_infty_one` and {name}`TauCeti.refinedCrossRatio_zero_infty`.
 -/
 
 public section
@@ -33,8 +38,8 @@ open scoped LinearAlgebra.Projectivization
 
 local instance : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 
-/-- Over `𝔽₅` the configurations `(0, ∞, 2, 1)` and `(0, ∞, 1, 3)` have the same cross-ratio `3`.
-The first is the image of the second under `diag(1, 2)`. -/
+/-- Over $`\mathbb{F}_5` the configurations $`(0, \infty, 2, 1)` and $`(0, \infty, 1, 3)` have the
+same cross-ratio $`3`. The first is the image of the second under $`\operatorname{diag}(1, 2)`. -/
 theorem crossRatio_zero_infty_two_one_zmod_five :
     (mk (ZMod 5) ![1, 0] (by simp)).crossRatio (mk (ZMod 5) ![0, 1] (by simp))
         (mk (ZMod 5) ![1, 2] (by simp)) (mk (ZMod 5) ![1, 1] (by simp)) =
@@ -43,10 +48,12 @@ theorem crossRatio_zero_infty_two_one_zmod_five :
   rw [crossRatio_zero_infty, crossRatio_zero_infty_one]
   exact (div_eq_iff (by decide)).2 (by decide)
 
-/-- Over `𝔽₅` the refined cross-ratios `⟨2⟩[3]` of `(0, ∞, 2, 1)` and `[3]` of `(0, ∞, 1, 3)`
-differ, although the cross-ratios agree. Since `2 = 2² · 3` and `1 - 3 = 3`, the first refined
-boundary sends them to `ε(ε - 1)²` and `(ε - 1)²`, where `ε = ⟨3⟩`. As `ε² = 1`, their difference
-is `(ε - 1)³ = 4(ε - 1)`, which does not vanish because `3` is not a square. -/
+/-- Over $`\mathbb{F}_5` the refined cross-ratios $`\langle2\rangle[3]` of $`(0, \infty, 2, 1)` and
+$`[3]` of $`(0, \infty, 1, 3)` differ, although the cross-ratios agree. Since $`2 = 2^2 \cdot 3` and
+$`1 - 3 = 3`, the first refined boundary sends them to $`\varepsilon(\varepsilon - 1)^2` and
+$`(\varepsilon - 1)^2`, where $`\varepsilon = \langle3\rangle`. As $`\varepsilon^2 = 1`, their
+difference is $`(\varepsilon - 1)^3 = 4(\varepsilon - 1)`, which does not vanish because $`3` is not
+a square. -/
 theorem refinedCrossRatio_zero_infty_two_one_ne_zmod_five :
     refinedCrossRatio (mk (ZMod 5) ![1, 0] (by simp)) (mk (ZMod 5) ![0, 1] (by simp))
         (mk (ZMod 5) ![1, 2] (by simp)) (mk (ZMod 5) ![1, 1] (by simp)) ≠

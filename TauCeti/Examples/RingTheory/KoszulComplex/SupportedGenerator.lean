@@ -9,11 +9,13 @@ import TauCeti.Algebra.Category.ModuleCat.RatAddCircle
 import TauCeti.CategoryTheory.Linear.Endomorphism
 import TauCeti.RingTheory.KoszulComplex.Derived
 
+set_option doc.verso true
+
 /-!
 # The cohomology torsion hypothesis for the Koszul generator
 
-The rational stalk over `ℤ` is nonzero and right orthogonal to all shifts of the
-Koszul object on `2`. Multiplication by `2` is invertible on the rational stalk and
+The rational stalk over $`\mathbb{Z}` is nonzero and right orthogonal to all shifts of the
+Koszul object on $`2`. Multiplication by $`2` is invertible on the rational stalk and
 zero on the Koszul object.
 -/
 

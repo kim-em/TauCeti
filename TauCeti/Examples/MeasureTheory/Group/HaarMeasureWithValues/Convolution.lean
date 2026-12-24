@@ -8,13 +8,15 @@ module
 import Mathlib.Data.ZMod.Defs
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution
 
+set_option doc.verso true
+
 /-!
 # Examples of convolution against a Haar measure with values in a ring
 
-This file tests `TauCeti.HaarMeasureWithValues.convolution` and `TauCeti.HeckeAlgebra`:
+This file tests {name}`TauCeti.HaarMeasureWithValues.convolution` and {name}`TauCeti.HeckeAlgebra`:
 
 * zero volume gives zero multiplication;
-* for `C₂ = {1, s}` with counting volume, `(f ⋆ g)(1) = f(1) g(1) + f(s) g(s)`;
+* for $`C_2 = \{1, s\}` with counting volume, $`(f \star g)(1) = f(1) g(1) + f(s) g(s)`;
 * the Hecke algebra over a commutative ring is an associative non-unital ring whose
   multiplication is convolution.
 -/
@@ -25,7 +27,7 @@ namespace TauCeti.HaarMeasureWithValues
 
 variable {A G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
 
-/-! ### 1. Zero volume -/
+/-! ## 1. Zero volume -/
 
 example [CommRing A] (f g : compactlySupported A G A) :
     (0 : HaarMeasureWithValues A G).convolution f g = 0 := by

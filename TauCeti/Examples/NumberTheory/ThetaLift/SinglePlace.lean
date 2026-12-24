@@ -7,16 +7,22 @@ module
 
 import TauCeti.NumberTheory.LegendreSymbol.NegOne
 import TauCeti.NumberTheory.ThetaLift.Direction.PredictedDivisibility.SinglePlace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the partner for a height-one column
 
-This example models the signed multiplication in `New.Parameters.partner` from
-`src/New/Derivatives/FormalGroup/ThetaProducts.lean` in
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` on labels
-in `ZMod q`. Under
-`legendreSym d p = -1` and `p ≡ -1` modulo `q`, the signed partner fixes the occupied label
-at each odd exponent, while omitting the minus sign sends it to `-t`.
+This example models the signed multiplication in the source's partner function on parameters from
+[src/New/Derivatives/FormalGroup/ThetaProducts.lean][ThetaProducts] in
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] on labels in {forward_lean}`ZMod q`. Under
+$`\operatorname{legendreSym}(d, p) = -1` and $`p \equiv -1` modulo $`q`, the signed partner fixes
+the occupied label at each odd exponent, while omitting the minus sign sends it to $`-t`.
+
+[ThetaProducts]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Derivatives/FormalGroup/ThetaProducts.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 open TauCeti TauCeti.ComplexMultiplication

@@ -10,16 +10,18 @@ import Mathlib.Topology.Instances.ZMod
 import TauCeti.RepresentationTheory.Continuous.Determinant.Basic
 import TauCeti.RepresentationTheory.Continuous.Determinant.Operations
 
+set_option doc.verso true
+
 /-!
 # Examples: the determinant character
 
-* On the zero module the determinant character is `1`.
+* On the zero module the determinant character is $`1`.
 * The trivial representation has trivial determinant character.
 * The determinant of a rank-one character line is the character itself, not its inverse.
 * The determinant of the direct sum of two character lines is the product of the characters.
-* After the nonflat coefficient change `ℤ → ℤ/2`, a character line over `ℤ`, such as a sign
-  character with an element acting by `-1`, has trivial determinant character: the determinant
-  character commutes with every coefficient change, flat or not.
+* After the nonflat coefficient change $`\mathbb{Z} \to \mathbb{Z}/2`, a character line over
+  $`\mathbb{Z}`, such as a sign character with an element acting by $`-1`, has trivial determinant
+  character: the determinant character commutes with every coefficient change, flat or not.
 -/
 
 open TauCeti ContinuousRep

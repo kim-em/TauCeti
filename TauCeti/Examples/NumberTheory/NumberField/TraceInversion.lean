@@ -13,19 +13,23 @@ import TauCeti.NumberTheory.NumberField.Index.PureCubic
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Localization.Away.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of the trace inversion condition
 
-* For `F = ℚ`, where `discr ℚ = 1`, the integer `6` is admissible while `1` is not, although
-  `discr ℚ ∣ 1`: the factor `6` is a separate requirement. Positivity excludes `0` and `-6`, which
-  satisfy both divisibility conditions. Over `ℤ[1/6]` the coefficient ring has rank one.
-* For `F = ℚ(i)`, where `discr F = -4`, the integer `6` is not admissible but `12` is, although a
-  localization of a ring away from `6` is also a localization away from `12`. The condition is on
-  the chosen integer, not on the coefficient ring. The coefficient ring has rank two over
-  `ℤ[1/12]`.
-* For `F = ℚ(∛2)`, where `𝓞 F = ℤ[∛2]` and `discr F = -108 = -2² · 3³`, the admissible integers
-  are the positive multiples of `108`; neither `36` nor `54` is admissible. The integer `108`
-  gives the coefficient ring `ℤ[∛2][1/6]`, of rank three over `ℤ[1/108]`.
+* For $`F = \mathbb{Q}`, where $`\operatorname{discr}(\mathbb{Q}) = 1`, the integer $`6` is
+  admissible while $`1` is not, although $`\operatorname{discr}(\mathbb{Q}) \mid 1`: the factor $`6`
+  is a separate requirement. Positivity excludes $`0` and $`-6`, which satisfy both divisibility
+  conditions. Over $`\mathbb{Z}[1/6]` the coefficient ring has rank one.
+* For $`F = \mathbb{Q}(i)`, where $`\operatorname{discr}(F) = -4`, the integer $`6` is not
+  admissible but $`12` is, although a localization of a ring away from $`6` is also a localization
+  away from $`12`. The condition is on the chosen integer, not on the coefficient ring. The
+  coefficient ring has rank two over $`\mathbb{Z}[1/12]`.
+* For $`F = \mathbb{Q}(\sqrt[3]{2})`, where $`\mathcal{O}_F = \mathbb{Z}[\sqrt[3]{2}]` and
+  $`\operatorname{discr}(F) = -108 = -2^2 \cdot 3^3`, the admissible integers are the positive
+  multiples of $`108`; neither $`36` nor $`54` is admissible. The integer $`108` gives the
+  coefficient ring $`\mathbb{Z}[\sqrt[3]{2}][1/6]`, of rank three over $`\mathbb{Z}[1/108]`.
 -/
 
 public section
@@ -34,7 +38,7 @@ open NumberField
 
 namespace TauCeti
 
-/-! ### The rational numbers -/
+/-! ## The rational numbers -/
 
 example : TraceInversion ℚ 6 := by
   norm_num
@@ -117,11 +121,12 @@ example {K : Type*} [Field K] [NumberField K] (hK : Module.finrank ℚ K = 3) {�
   norm_num
   omega
 
-/-- `X³ - 2` is irreducible over `ℚ`. -/
+/-- $`X^3 - 2` is irreducible over $`\mathbb{Q}`. -/
 local instance : Fact (Irreducible (X ^ 3 - C (2 : ℚ))) :=
   ⟨by simpa [C_ofNat] using irreducible_X_pow_three_sub_two⟩
 
-/-- The cube root of two in `ℚ(∛2) = ℚ[X]/(X³ - 2)`, as an algebraic integer. -/
+/-- The cube root of two in $`\mathbb{Q}(\sqrt[3]{2}) = \mathbb{Q}[X]/(X^3 - 2)`, as an algebraic
+integer. -/
 private noncomputable def cubeRootTwo : 𝓞 (AdjoinRoot (X ^ 3 - C (2 : ℚ))) :=
   ⟨AdjoinRoot.root _, X ^ 3 - C 2, monic_X_pow_sub_C _ (by norm_num), by
     simp [AdjoinRoot.root_X_pow_sub_C_pow]⟩

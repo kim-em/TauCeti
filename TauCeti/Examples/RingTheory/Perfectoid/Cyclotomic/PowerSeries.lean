@@ -9,12 +9,15 @@ import TauCeti.NumberTheory.Padics.Complex.Basic
 import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 import TauCeti.RingTheory.Perfectoid.Cyclotomic.PowerSeries
 
-/-!
-# Checks for the cyclotomic maps `ℤ_p⟦T⟧ → A_inf`
+set_option doc.verso true
 
-For the ring of integers `𝓞_ℂ_[p]` of `ℂ_[p]`, the tilt contains a primitive root system `ε`,
-and for every `j` the map `ℤ_p⟦T⟧ → A_inf = W(𝓞_ℂ_[p]♭)`, `T ↦ [ε ^ (1 / p ^ j)] - 1`, exists
-and is faithfully flat.
+/-!
+# Checks for the cyclotomic maps $`\mathbb{Z}_p[[T]] \to A_{\mathrm{inf}}`
+
+For the ring of integers $`{\mathcal{O}_{\mathbb{C}}}_p` of $`\mathbb{C}_p`, the tilt contains a
+primitive root system $`\varepsilon`, and for every $`j` the map
+$`\mathbb{Z}_p[[T]] \to A_{\mathrm{inf}} = W({\mathcal{O}_{\mathbb{C}}}_p^\flat)`,
+$`T \mapsto [\varepsilon^{1 / p^j}] - 1`, exists and is faithfully flat.
 -/
 
 open PowerSeries TauCeti.Perfectoid

@@ -9,21 +9,24 @@ public import TauCeti.Algebra.Polynomial.Laurent.Regular
 public import TauCeti.LinearAlgebra.SesquilinearForm.LaurentSpecialization
 public import TauCeti.LinearAlgebra.SesquilinearForm.NumericalQuotient.Basic
 
+set_option doc.verso true
+
 /-!
 # Specialization can enlarge both radicals
 
-The sesquilinear pairing `b(x, y) = invert(x) * (1 - q) * y` on `ℤ[q, q⁻¹]` has trivial left
-and right radicals. Its specialization at `q = 1` is zero on the specialized modules, so both
-radicals become the whole module. In particular, specializing the original radicals gives
-strictly smaller submodules than taking the radicals after specializing the pairing.
+The sesquilinear pairing $`b(x, y) = \operatorname{invert}(x) \cdot (1 - q) \cdot y` on
+$`\mathbb{Z}[q, q^{-1}]` has trivial left and right radicals. Its specialization at $`q = 1` is zero
+on the specialized modules, so both radicals become the whole module. In particular, specializing
+the original radicals gives strictly smaller submodules than taking the radicals after specializing
+the pairing.
 
 This example uses the actual base change of a sesquilinear pairing, rather than just evaluating
 its matrix. The two radicals are submodules over the Laurent ring even though the first
-argument is semilinear for `LaurentPolynomial.invert`.
+argument is semilinear for {name}`LaurentPolynomial.invert`.
 
 ## References
 
-Dancso--Licata, *Koszul algebras and flow lattices*, Section 3.1, for the distinction between
+Dancso--Licata, _Koszul algebras and flow lattices_, Section 3.1, for the distinction between
 left and right radicals and the warning about specialization.
 -/
 
@@ -33,7 +36,8 @@ namespace TauCeti.NumericalQuotientExamples
 
 open LaurentPolynomial
 
-/-- The sesquilinear pairing `b(x, y) = invert(x) * (1 - q) * y` over the integral Laurent ring. -/
+/-- The sesquilinear pairing $`b(x, y) = \operatorname{invert}(x) \cdot (1 - q) \cdot y` over the
+integral Laurent ring. -/
 noncomputable def laurentPairing :
     ℤ[T;T⁻¹] →ₛₗ[(invert (R := ℤ)).toRingEquiv.toRingHom] ℤ[T;T⁻¹] →ₗ[ℤ[T;T⁻¹]] ℤ[T;T⁻¹] :=
   ((1 - T 1 : ℤ[T;T⁻¹]) • LinearMap.mul ℤ[T;T⁻¹] ℤ[T;T⁻¹]).comp
@@ -46,7 +50,7 @@ theorem laurentPairing_apply (x y : ℤ[T;T⁻¹]) :
     invert_toSemilinearMap_apply, LinearMap.mul_apply', smul_eq_mul]
   ring
 
-/-- The left radical of `invert(x) * (1 - q) * y` is zero. -/
+/-- The left radical of $`\operatorname{invert}(x) \cdot (1 - q) \cdot y` is zero. -/
 @[simp]
 theorem leftRadical_laurentPairing : leftRadical laurentPairing = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun x hx ↦ ?_
@@ -57,7 +61,7 @@ theorem leftRadical_laurentPairing : leftRadical laurentPairing = ⊥ := by
   have hinv : invert x = 0 := hreg.right.mul_right_eq_zero_iff.mp h
   exact (invert (R := ℤ)).injective (by simpa using hinv)
 
-/-- The right radical of `invert(x) * (1 - q) * y` is zero. -/
+/-- The right radical of $`\operatorname{invert}(x) \cdot (1 - q) \cdot y` is zero. -/
 @[simp]
 theorem rightRadical_laurentPairing : rightRadical laurentPairing = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun y hy ↦ ?_
@@ -67,7 +71,7 @@ theorem rightRadical_laurentPairing : rightRadical laurentPairing = ⊥ := by
     simpa using (isRegular_T_sub_T (R := ℤ) (m := 0) (n := 1) (by decide))
   exact hreg.left.mul_left_eq_zero_iff.mp h
 
-/-- After base change at `q = 1`, the pairing is identically zero. -/
+/-- After base change at $`q = 1`, the pairing is identically zero. -/
 @[simp]
 theorem laurentSpecialize_laurentPairing :
     laurentPairing.laurentSpecialize (ε₁ := (1 : ℤˣ)) (ε₂ := (1 : ℤˣ)) (by simp) = 0 := by

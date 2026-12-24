@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.NumberTheory.LcmUpto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples of `Nat.lcmUpto` and powersmoothness
+# Examples of {name}`Nat.lcmUpto` and powersmoothness
 
-Concrete computations for `Nat.lcmUpto`:
+Concrete computations for {name}`Nat.lcmUpto`:
 
-* `Nat.lcmUpto 0 = Nat.lcmUpto 1 = 1`, `Nat.lcmUpto 2 = 2`, and
-  `Nat.lcmUpto 10 = 2520 = 2 ^ 3 * 3 ^ 2 * 5 * 7`.
-* Prime-power divisibility cuts off between `2 ^ 3 = 8 ≤ 10` and `2 ^ 4 = 16 > 10`.
-* Bounding only the prime divisors (`∀ p, p.Prime → p ∣ 16 → p ≤ 10`) is strictly weaker than
-  `10`-powersmoothness (`¬ 16 ∣ Nat.lcmUpto 10`).
-* Composite integers exceeding the bound still divide `Nat.lcmUpto 10` when each `p`-primary part
-  `ordProj[p] d` is at most `10`, such as `12 = 4 * 3`.
+* {lean}`Nat.lcmUpto 0 = Nat.lcmUpto 1 ∧ Nat.lcmUpto 1 = 1`, {lean}`Nat.lcmUpto 2 = 2`, and
+  {lean}`Nat.lcmUpto 10 = 2520` with $`2520 = 2^3 \cdot 3^2 \cdot 5 \cdot 7`.
+* Prime-power divisibility cuts off between $`2^3 = 8 \le 10` and $`2^4 = 16 > 10`.
+* Bounding only the prime divisors ({lean}`∀ p, p.Prime → p ∣ 16 → p ≤ 10`) is strictly weaker than
+  $`10`-powersmoothness ({lean}`¬ 16 ∣ Nat.lcmUpto 10`).
+* Composite integers exceeding the bound still divide {lean}`Nat.lcmUpto 10` when each $`p`-primary
+  part {forward_lean}`ordProj[p] d` is at most $`10`, such as $`12 = 4 \cdot 3`.
 -/
 
 public section

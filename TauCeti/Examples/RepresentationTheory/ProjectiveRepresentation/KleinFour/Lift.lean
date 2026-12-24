@@ -10,42 +10,56 @@ public import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.PGL.Basic
 -- Non-public: `Matrix.GeneralLinearGroup.coe_mul_scalar` is used only in proofs.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Klein-four subgroup of `PGL₂` has no linear lift, but its pullback to `Q₈` has one
+# The Klein-four subgroup of $`\operatorname{PGL}_2` has no linear lift, but its pullback to $`Q_8`
+has one
 
 Checks for lifting projective representations through the finite central isogenies
-`G_D → PGL₂`, where `G_D = {g ∈ GL₂ | det g ∈ D}` for a finite subgroup `D` of `kˣ`. Every `G_D`
-sits inside `GL₂`, so it suffices to work with the quotient map `GL₂ → PGL₂`, whose kernel (the
-nonzero scalars) is not finite.
-Let `Q = C₂ × C₂` and let `q : Q →* PGL₂(k)` send the generators to the images of
-`A = diag(1, -1)` and of the coordinate swap `B` (`TauCeti.Examples.KleinFour.q`, the map to `PGL`
-of the projective representation `TauCeti.Examples.KleinFour.ρ`); when `2 ≠ 0` in `k` its image is
-a Klein-four subgroup. Any two lifts of the images of `a` and `b` to `GL₂(k)` are scalar
-multiples `cA`, `dB`, and these anticommute. Since `Q` is abelian, a homomorphism
-`σ : Q →* GL₂(k)` lifting `q` would make them commute, which is impossible when `2 ≠ 0` in
-`k` (`TauCeti.Examples.KleinFour.not_exists_monoidHom_lift_q`). So `q` lifts through
-no `G_D = {g ∈ GL₂ | det g ∈ D}`, whatever `D`.
+$`G_D \to \operatorname{PGL}_2`, where $`G_D = \{g \in \operatorname{GL}_2 \mid \det g \in D\}` for
+a finite subgroup $`D` of $`k^x`. Every $`G_D` sits inside $`\operatorname{GL}_2`, so it suffices to
+work with the quotient map $`\operatorname{GL}_2 \to \operatorname{PGL}_2`, whose kernel (the
+nonzero scalars) is not finite. Let $`Q = C_2 \times C_2` and let the homomorphism $`q` from $`Q` to
+$`\operatorname{PGL}_2(k)` send the generators to the images of $`A = \operatorname{diag}(1, -1)`
+and of the coordinate swap $`B` ({forward}`TauCeti.Examples.KleinFour.q`, the map to
+$`\operatorname{PGL}` of the projective representation {name}`TauCeti.Examples.KleinFour.ρ`); when
+$`2 \ne 0` in $`k` its image is a Klein-four subgroup. Any two lifts of the images of $`a` and $`b`
+to $`\operatorname{GL}_2(k)` are scalar multiples $`cA`, $`dB`, and these anticommute. Since $`Q` is
+abelian, a homomorphism $`\sigma` from $`Q` to $`\operatorname{GL}_2(k)` lifting
+{forward (full := TauCeti.Examples.KleinFour.q)}`q` would make them commute, which is impossible
+when $`2 \ne 0` in $`k` ({forward}`TauCeti.Examples.KleinFour.not_exists_monoidHom_lift_q`). So
+{forward (full := TauCeti.Examples.KleinFour.q)}`q` lifts through no
+$`G_D = \{g \in \operatorname{GL}_2 \mid \det g \in D\}`, whatever $`D`.
 
-Pulled back along the projection `π : Q₈ → C₂ × C₂` (`a ↦ a`, `x ↦ b`), the representation does
-lift, even into `SL₂(k)`, as soon as `k` contains a square root `i` of `-1`: send `a` to
-`I = iA = diag(i, -i)` and `x` to `J = iB`, so that `I⁴ = 1`, `J² = I² = -1` and `J⁻¹ I J = I⁻¹`
-(`TauCeti.Examples.KleinFour.quaternionLift`, built with `TauCeti.quaternionHom` from `I` and `J`
-in `SL₂(k)`). Two homomorphisms out of `Q₈` agree once they agree on `a` and `x`, so it suffices to
-compare `I` and `J` with scalar multiples of `A` and `B`.
+Pulled back along the projection $`\pi : Q_8 \to C_2 \times C_2` ($`a \mapsto a`, $`x \mapsto b`),
+the representation does lift, even into $`\operatorname{SL}_2(k)`, as soon as $`k` contains a square
+root $`i` of $`-1`: send $`a` to $`I = iA = \operatorname{diag}(i, -i)` and $`x` to $`J = iB`, so
+that $`I^4 = 1`, $`J^2 = I^2 = -1` and $`J^{-1} I J = I^{-1}`
+({forward}`TauCeti.Examples.KleinFour.quaternionLift`, built with {name}`TauCeti.quaternionHom` from
+$`I` and $`J` in $`\operatorname{SL}_2(k)`). Two homomorphisms out of $`Q_8` agree once they agree
+on $`a` and $`x`, so it suffices to compare $`I` and $`J` with scalar multiples of $`A` and $`B`.
 
 ## Main definitions
 
-* `TauCeti.Examples.KleinFour.q`: the homomorphism `C₂ × C₂ →* PGL₂(k)` onto the images of `A`
-  and `B`.
-* `TauCeti.Examples.KleinFour.quaternionProj`: the projection `Q₈ →* C₂ × C₂`.
-* `TauCeti.Examples.KleinFour.quaternionLift i hi`: the representation `Q₈ →* GL₂(k)`.
+* {forward}`TauCeti.Examples.KleinFour.q`: the homomorphism from $`C_2 \times C_2` to
+  $`\operatorname{PGL}_2(k)` onto the images of $`A` and $`B`.
+* {forward}`TauCeti.Examples.KleinFour.quaternionProj`: the projection from $`Q_8` to
+  $`C_2 \times C_2`.
+* {forward}`TauCeti.Examples.KleinFour.quaternionLift` applied to $`i` and a proof hi of
+  $`i \cdot i = -1`: the representation from $`Q_8` to $`\operatorname{GL}_2(k)`.
 
 ## Main results
 
-* `TauCeti.Examples.KleinFour.not_exists_monoidHom_lift_q`: `q` has no lift to `GL₂(k)`.
-* `TauCeti.Examples.KleinFour.mk_comp_quaternionLift`: `quaternionLift` lifts `q ∘ π`.
-* `TauCeti.Examples.KleinFour.det_quaternionLift`: it takes values in `SL₂(k)`.
+* {forward}`TauCeti.Examples.KleinFour.not_exists_monoidHom_lift_q`:
+  {forward (full := TauCeti.Examples.KleinFour.q)}`q` has no lift to $`\operatorname{GL}_2(k)`.
+* {forward}`TauCeti.Examples.KleinFour.mk_comp_quaternionLift`:
+  {forward (full := TauCeti.Examples.KleinFour.quaternionLift)}`quaternionLift` lifts
+  $`q \circ \pi`.
+* {forward}`TauCeti.Examples.KleinFour.det_quaternionLift`: it takes values in
+  $`\operatorname{SL}_2(k)`.
 -/
 
 public section
@@ -57,9 +71,9 @@ open scoped MatrixGroups
 
 variable {k : Type*} [Field k]
 
-/-- **No lift of the Klein-four group.** If `2 ≠ 0` in `k`, no homomorphism `Q →* GL₂(k)` sends
-each `g` to a scalar multiple of `M g`: the images of `a` and `b` would be multiples of `A` and
-`B`, which anticommute, while `Q` is abelian. -/
+/-- *No lift of the Klein-four group.* If $`2 \ne 0` in {lean}`k`, no homomorphism from $`Q` to
+$`\operatorname{GL}_2(k)` sends each $`g` to a scalar multiple of $`M(g)`: the images of {name}`a`
+and {name}`b` would be multiples of $`A` and $`B`, which anticommute, while {name}`Q` is abelian. -/
 theorem not_exists_monoidHom_smul_M [NeZero (2 : k)] :
     ¬ ∃ σ : Q →* GL (Fin 2) k,
       ∀ g, ∃ c : kˣ, (σ g : Matrix (Fin 2) (Fin 2) k) = (c : k) • M k g := by
@@ -74,20 +88,21 @@ theorem not_exists_monoidHom_smul_M [NeZero (2 : k)] :
   have h2 : (2 : k) * ((c : k) * d) = 0 := by linear_combination h01
   simp [NeZero.ne] at h2
 
-/-- The homomorphism `C₂ × C₂ →* PGL₂(k)` sending `a` and `b` to the images of `A = diag(1, -1)`
-and of the coordinate swap `B`, as the map to `PGL` of the projective representation `ρ`. Its image
-is a Klein-four subgroup when `2 ≠ 0` in `k`; in characteristic `2`, `A = 1`. -/
+/-- The homomorphism from $`C_2 \times C_2` to $`\operatorname{PGL}_2(k)` sending {name}`a` and
+{name}`b` to the images of $`A = \operatorname{diag}(1, -1)` and of the coordinate swap $`B`, as the
+map to $`\operatorname{PGL}` of the projective representation {name}`ρ`. Its image is a Klein-four
+subgroup when $`2 \ne 0` in {lean}`k`; in characteristic $`2`, $`A = 1`. -/
 noncomputable def q : Q →* PGL(Fin 2, k) :=
   (isProjectiveRep_ρ k).toPGL (Pi.basisFun k (Fin 2))
 
-/-- The matrix of `ρ g` in the standard basis is `M g`. -/
+/-- The matrix of $`\rho g` in the standard basis is $`M(g)`. -/
 theorem coe_toGL_ρ (g : Q) :
     ((Pi.basisFun k (Fin 2)).toGL (ρ k g) : Matrix (Fin 2) (Fin 2) k) = M k g := by
   ext i j
   simp [ρ_apply]
 
-/-- An element of `GL₂(k)` maps to `q g` in `PGL₂(k)` exactly when it is a scalar multiple of
-`M g`. -/
+/-- An element of $`\operatorname{GL}_2(k)` maps to {lean}`(q g : PGL(Fin 2, k))` in
+$`\operatorname{PGL}_2(k)` exactly when it is a scalar multiple of $`M(g)`. -/
 theorem mk_eq_q_iff (x : GL (Fin 2) k) (g : Q) :
     Matrix.ProjGenLinGroup.mk x = q g ↔
       ∃ c : kˣ, (x : Matrix (Fin 2) (Fin 2) k) = (c : k) • M k g := by
@@ -103,26 +118,28 @@ theorem mk_eq_q_iff (x : GL (Fin 2) k) (g : Q) :
     rw [Matrix.GeneralLinearGroup.coe_mul_scalar, hc, coe_toGL_ρ, smul_smul]
     simp
 
-/-- A homomorphism `σ : G →* GL₂(k)` lifts `q ∘ π` exactly when every `σ x` is a scalar multiple of
-`M (π x)`. -/
+/-- A homomorphism $`\sigma \colon G \to \operatorname{GL}_2(k)` lifts $`q \circ \pi` exactly when
+every $`\sigma x` is a scalar multiple of $`M(\pi(x))`. -/
 theorem mk_comp_eq_q_comp_iff {G : Type*} [Group G] (σ : G →* GL (Fin 2) k) (π : G →* Q) :
     Matrix.ProjGenLinGroup.mk.comp σ = q.comp π ↔
       ∀ x, ∃ c : kˣ, (σ x : Matrix (Fin 2) (Fin 2) k) = (c : k) • M k (π x) := by
   simp only [MonoidHom.ext_iff, MonoidHom.comp_apply, mk_eq_q_iff]
 
-/-- **Check: the Klein-four subgroup of `PGL₂(k)` does not lift to `GL₂(k)`** when `2 ≠ 0`. -/
+/-- *Check: the Klein-four subgroup of $`\operatorname{PGL}_2(k)` does not lift to
+$`\operatorname{GL}_2(k)`* when $`2 \ne 0`. -/
 theorem not_exists_monoidHom_lift_q [NeZero (2 : k)] :
     ¬ ∃ σ : Q →* GL (Fin 2) k, Matrix.ProjGenLinGroup.mk.comp σ = q := by
   rintro ⟨σ, hσ⟩
   exact not_exists_monoidHom_smul_M ⟨σ, (mk_comp_eq_q_comp_iff σ (MonoidHom.id Q)).1 hσ⟩
 
-/-! ### The pullback to `Q₈` -/
+/-! ### The pullback to $`Q_8` -/
 
-/-- The projection `π : Q₈ →* C₂ × C₂`, `aʲ ↦ aʲ` and `x aʲ ↦ aʲ b`. -/
+/-- The projection $`\pi` from $`Q_8` to $`C_2 \times C_2`, $`a^j \mapsto a^j` and
+$`x a^j \mapsto a^j b`. -/
 def quaternionProj : QuaternionGroup 2 →* Q :=
   quaternionHom (r := a) (s := b) (by decide) (by decide)
 
-/-- `π` sends `aʲ` to `aʲ`. -/
+/-- $`\pi` sends $`a^j` to $`a^j`. -/
 @[simp]
 theorem quaternionProj_a (j : ZMod 4) :
     quaternionProj (.a j) = Multiplicative.ofAdd ((j.val : ZMod 2), 0) := by
@@ -130,7 +147,7 @@ theorem quaternionProj_a (j : ZMod 4) :
   revert j
   decide
 
-/-- `π` sends `x aʲ` to `aʲ b`. -/
+/-- $`\pi` sends $`x a^j` to $`a^j b`. -/
 @[simp]
 theorem quaternionProj_xa (j : ZMod 4) :
     quaternionProj (.xa j) = Multiplicative.ofAdd ((j.val : ZMod 2), 1) := by
@@ -138,7 +155,7 @@ theorem quaternionProj_xa (j : ZMod 4) :
   revert j
   decide
 
-/-- `π` is surjective. -/
+/-- $`\pi` is surjective. -/
 theorem quaternionProj_surjective : Function.Surjective quaternionProj := by
   have h : ∀ y : Q, ∃ j : ZMod 4,
       Multiplicative.ofAdd ((j.val : ZMod 2), 0) = y ∨
@@ -148,11 +165,11 @@ theorem quaternionProj_surjective : Function.Surjective quaternionProj := by
   obtain ⟨j, hj | hj⟩ := h y
   exacts [⟨.a j, by rw [quaternionProj_a, hj]⟩, ⟨.xa j, by rw [quaternionProj_xa, hj]⟩]
 
-/-- `I = diag(i, -i)` in `SL₂(k)`. -/
+/-- $`I = \operatorname{diag}(i, -i)` in $`\operatorname{SL}_2(k)`. -/
 private def slI (i : k) (hi : i * i = -1) : SL(2, k) :=
   ⟨!![i, 0; 0, -i], by simp [det_fin_two_of, hi]⟩
 
-/-- `J = iB` in `SL₂(k)`. -/
+/-- $`J = iB` in $`\operatorname{SL}_2(k)`. -/
 private def slJ (i : k) (hi : i * i = -1) : SL(2, k) :=
   ⟨!![0, i; i, 0], by simp [det_fin_two_of, hi]⟩
 
@@ -168,12 +185,13 @@ private theorem slJ_mul_slI_mul_inv (i : k) (hi : i * i = -1) :
   simp only [SpecialLinearGroup.coe_mul]
   simp [slI, slJ, hi]
 
-/-- **The standard representation of `Q₈`** in `GL₂(k)`, for a square root `i` of `-1` in `k`:
-`aʲ ↦ Iʲ` and `x aʲ ↦ J Iʲ`, with `I = diag(i, -i)` and `J = iB`. -/
+/-- *The standard representation of $`Q_8`* in $`\operatorname{GL}_2(k)`, for a square root
+{lean}`i` of $`-1` in {lean}`k`: $`a^j \mapsto I^j` and $`x a^j \mapsto J I^j`, with
+$`I = \operatorname{diag}(i, -i)` and $`J = iB`. -/
 noncomputable def quaternionLift (i : k) (hi : i * i = -1) : QuaternionGroup 2 →* GL (Fin 2) k :=
   Matrix.SpecialLinearGroup.toGL.comp (quaternionHom (slJ_sq i hi) (slJ_mul_slI_mul_inv i hi))
 
-/-- `quaternionLift` sends `a` to `I = diag(i, -i)`. -/
+/-- {name}`quaternionLift` sends {name}`a` to $`I = \operatorname{diag}(i, -i)`. -/
 theorem coe_quaternionLift_a_one (i : k) (hi : i * i = -1) :
     (quaternionLift i hi (.a 1) : Matrix (Fin 2) (Fin 2) k) = !![i, 0; 0, -i] := by
   rw [quaternionLift, MonoidHom.comp_apply, quaternionHom_a,
@@ -181,21 +199,22 @@ theorem coe_quaternionLift_a_one (i : k) (hi : i * i = -1) :
     SpecialLinearGroup.coe_GL_coe_matrix]
   simp [slI]
 
-/-- `quaternionLift` sends `x` to `J = iB`. -/
+/-- {name}`quaternionLift` sends $`x` to $`J = iB`. -/
 theorem coe_quaternionLift_xa_zero (i : k) (hi : i * i = -1) :
     (quaternionLift i hi (.xa 0) : Matrix (Fin 2) (Fin 2) k) = !![0, i; i, 0] := by
   rw [quaternionLift, MonoidHom.comp_apply, quaternionHom_xa, ZMod.cast_zero, zpow_zero, mul_one,
     SpecialLinearGroup.coe_GL_coe_matrix]
   simp [slJ]
 
-/-- `quaternionLift` takes values in `SL₂(k)`. -/
+/-- {name}`quaternionLift` takes values in $`\operatorname{SL}_2(k)`. -/
 @[simp]
 theorem det_quaternionLift (i : k) (hi : i * i = -1) (g : QuaternionGroup 2) :
     (quaternionLift i hi g : Matrix (Fin 2) (Fin 2) k).det = 1 :=
   Matrix.SpecialLinearGroup.det_coe _
 
-/-- **Check: the pullback of `q` to `Q₈` lifts to `GL₂(k)`.** For a square root `i` of `-1` in
-`k`, `quaternionLift i hi` lifts `q ∘ π`; its values lie in `SL₂(k)` by `det_quaternionLift`. -/
+/-- *Check: the pullback of {name}`q` to $`Q_8` lifts to $`\operatorname{GL}_2(k)`.* For a square
+root {lean}`i` of $`-1` in {lean}`k`, {lean}`quaternionLift i hi` lifts $`q \circ \pi`; its values
+lie in $`\operatorname{SL}_2(k)` by {name}`det_quaternionLift`. -/
 theorem mk_comp_quaternionLift (i : k) (hi : i * i = -1) :
     Matrix.ProjGenLinGroup.mk.comp (quaternionLift i hi) = q.comp quaternionProj := by
   have hu : IsUnit i := IsUnit.of_mul_eq_one (-i) (by rw [mul_neg, hi, neg_neg])
@@ -208,7 +227,7 @@ theorem mk_comp_quaternionLift (i : k) (hi : i * i = -1) :
     ext x y
     fin_cases x <;> fin_cases y <;> simp
 
-/-- Every `quaternionLift i hi g` is a scalar multiple of `M (π g)`. -/
+/-- Every {lean}`quaternionLift i hi g` is a scalar multiple of $`M(\pi(g))`. -/
 theorem exists_quaternionLift_eq_smul (i : k) (hi : i * i = -1) (g : QuaternionGroup 2) :
     ∃ c : kˣ, (quaternionLift i hi g : Matrix (Fin 2) (Fin 2) k) =
       (c : k) • M k (quaternionProj g) :=

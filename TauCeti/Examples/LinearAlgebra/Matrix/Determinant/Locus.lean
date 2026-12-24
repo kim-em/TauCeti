@@ -10,14 +10,17 @@ import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import TauCeti.RingTheory.WittVector.Units
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Checks for the determinant locus
 
-Over the Witt vectors of a perfect ring, the determinant locus for `p` is the locus where the
-Witt coordinates of the determinant satisfy `det₀ = ⋯ = det_{N-1} = 0` with `det_N` a unit, and it
-is detected modulo `p ^ h` for every `h > N`. Over `W₂(𝔽₂) = ℤ/4` and `W₃(𝔽₂) = ℤ/8` the small
-cases separate the loci for different `N`, and at the excluded depth `h = N = 1` the matrices
-`(2)` and `(0)` agree modulo `2` although only the first lies in the locus.
+Over the Witt vectors of a perfect ring, the determinant locus for $`p` is the locus where the Witt
+coordinates of the determinant satisfy $`\det_0 = \cdots = \det_{N-1} = 0` with $`\det_N` a unit,
+and it is detected modulo $`p^h` for every $`h > N`. Over $`W_2(\mathbb{F}_2) = \mathbb{Z}/4` and
+$`W_3(\mathbb{F}_2) = \mathbb{Z}/8` the small cases separate the loci for different $`N`, and at the
+excluded depth $`h = N = 1` the matrices $`(2)` and $`(0)` agree modulo $`2` although only the first
+lies in the locus.
 -/
 
 open Ideal Matrix

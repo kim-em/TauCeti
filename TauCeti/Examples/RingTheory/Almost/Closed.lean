@@ -7,6 +7,8 @@ module
 
 import TauCeti.RingTheory.Almost.Closed
 
+set_option doc.verso true
+
 /-!
 # Internal Hom in classical and degenerate almost setups
 

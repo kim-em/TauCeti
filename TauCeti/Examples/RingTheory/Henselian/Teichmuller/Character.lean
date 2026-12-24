@@ -10,14 +10,17 @@ public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.RingTheory.Henselian.Basic
 public import TauCeti.RingTheory.Henselian.Teichmuller.Character
 
+set_option doc.verso true
+
 /-!
 # Checks for Teichmüller lifts of residual characters
 
-For a prime `p`, let `χ_p : G_ℚ → ℤ_pˣ` be the `p`-adic cyclotomic character and
-`ω = [χ_p mod p]` the Teichmüller lift of its reduction modulo `p`. Then `ω` reduces to
-`χ_p mod p`, has order exactly `p - 1` (the mod `p` cyclotomic character of `G_ℚ` is surjective),
-takes values in the `(p - 1)`-st roots of unity, and `χ_p = ω · ⟨χ_p⟩` with `⟨χ_p⟩` valued in the
-principal units `1 + pℤ_p`. The lift of the trivial character is trivial.
+For a prime $`p`, let $`\chi_p : G_{\mathbb{Q}} \to \mathbb{Z}_p^x` be the $`p`-adic cyclotomic
+character and $`\omega = [\chi_p \bmod p]` the Teichmüller lift of its reduction modulo $`p`. Then
+$`\omega` reduces to $`\chi_p \bmod p`, has order exactly $`p - 1` (the mod $`p` cyclotomic
+character of $`G_{\mathbb{Q}}` is surjective), takes values in the $`(p - 1)`-st roots of unity, and
+$`\chi_p = \omega \cdot \langle\chi_p\rangle` with $`\langle\chi_p\rangle` valued in the principal
+units $`1 + p\mathbb{Z}_p`. The lift of the trivial character is trivial.
 -/
 
 public section
@@ -28,7 +31,8 @@ open IsLocalRing
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The reduction of the `p`-adic cyclotomic character of `G_ℚ` modulo `p`. -/
+/-- The reduction of the {lean}`p`-adic cyclotomic character of $`G_{\mathbb{Q}}` modulo {lean}`p`.
+-/
 noncomputable abbrev modPCyclotomic : Field.absoluteGaloisGroup ℚ →* (ResidueField ℤ_[p])ˣ :=
   (Units.map (residue ℤ_[p] : ℤ_[p] →* ResidueField ℤ_[p])).comp (localCyclotomicCharacter p ℚ)
 

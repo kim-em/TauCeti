@@ -8,14 +8,16 @@ module
 import TauCeti.LinearAlgebra.End.Profinite.OrdinaryProjection
 import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Examples of the profinite ordinary projector
 
-On the `p`-adic integers with the filtration `J n = (p ^ n)`:
+On the $`p`-adic integers with the filtration $`J n = (p^n)`:
 
-* multiplication by `p` has ordinary projector `0`, although no power of `p` vanishes, so the
-  projector is not a fixed power of `U`;
-* multiplication by a unit `u` has ordinary projector `1`.
+* multiplication by $`p` has ordinary projector $`0`, although no power of $`p` vanishes, so the
+  projector is not a fixed power of $`U`;
+* multiplication by a unit $`u` has ordinary projector $`1`.
 -/
 
 open IsLocalRing Module.End

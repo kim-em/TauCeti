@@ -13,22 +13,25 @@ public import TauCeti.Probability.Moments.SubGaussian.Gaussian.Real
 import TauCeti.Analysis.Matrix.SingularValues
 import TauCeti.Probability.Distributions.Gaussian.Moments
 
+set_option doc.verso true
+
 /-!
 # Examples: least singular values in small cases
 
 Checks for the Rudelson–Vershynin least-singular-value bound
-`TauCeti.Probability.exists_measureReal_singularValues_card_sub_one_le_le`.
+{name}`TauCeti.Probability.exists_measureReal_singularValues_card_sub_one_le_le`.
 
-* For `N = 1` the least singular value is `|ξ|`. For a standard Gaussian `ξ` the probability
-  `ℙ(|ξ| ≤ ε)` is at most `√(2/π) ε`, and its ratio to `ε` tends to `√(2/π)` as `ε → 0`, so the
-  term linear in `ε` cannot be improved.
-* A `2 × 2` matrix with independent Rademacher entries is singular with probability `1/2`, which
-  is consistent with the term `c ^ N` at `ε = 0`.
-* Scaling the matrix by `1/√N` scales the least singular value by `1/√N`, so the threshold
-  `ε/√N` for `X` is the threshold `ε/N` for `X/√N`.
-* Independent Gaussian entries whose column `j` has law `N(0, 1 + (j mod 2))` satisfy the
-  hypotheses of the theorem with variance proxy `2`, although columns `0` and `1` have different
-  laws.
+* For $`N = 1` the least singular value is $`|\xi|`. For a standard Gaussian $`\xi` the probability
+  $`\mathbb{P}(|\xi| \le \varepsilon)` is at most $`\sqrt{2/\pi} \varepsilon`, and its ratio to
+  $`\varepsilon` tends to $`\sqrt{2/\pi}` as $`\varepsilon \to 0`, so the term linear in
+  $`\varepsilon` cannot be improved.
+* A $`2 \times 2` matrix with independent Rademacher entries is singular with probability $`1/2`,
+  which is consistent with the term $`c^N` at $`\varepsilon = 0`.
+* Scaling the matrix by $`1/\sqrt{N}` scales the least singular value by $`1/\sqrt{N}`, so the
+  threshold $`\varepsilon/\sqrt{N}` for $`X` is the threshold $`\varepsilon/N` for $`X/\sqrt{N}`.
+* Independent Gaussian entries whose column $`j` has law $`\mathcal{N}(0, 1 + (j \bmod 2))` satisfy
+  the hypotheses of the theorem with variance proxy $`2`, although columns $`0` and $`1` have
+  different laws.
 
 ## References
 
@@ -51,8 +54,9 @@ section OneDimensional
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {A : Ω → Matrix (Fin 1) (Fin 1) ℝ}
 
-/-- For `N = 1` with entry `ξ` of law `μ`, the least singular value is at most `ε` exactly when
-`|ξ| ≤ ε`, so its distribution function is the `μ`-mass of `[-ε, ε]`. -/
+/-- For $`N = 1` with entry $`\xi` of law {lean}`μ`, the least singular value is at most {lean}`ε`
+exactly when $`|\xi| \le \varepsilon`, so its distribution function is the {lean}`μ`-mass of
+$`[-\varepsilon, \varepsilon]`. -/
 theorem measureReal_singularValues_zero_le_eq {μ : Measure ℝ}
     (hA : HasLaw (fun ω ↦ A ω 0 0) μ P) (ε : ℝ) :
     P.real {ω | (toEuclideanLin (A ω)).singularValues 0 ≤ ε} = μ.real (Icc (-ε) ε) := by
@@ -67,7 +71,8 @@ variable (hA : HasLaw (fun ω ↦ A ω 0 0) (gaussianReal 0 1) P)
 
 include hA
 
-/-- With a standard Gaussian entry, `ℙ(s_min ≤ ε) ≤ √(2/π) ε`. -/
+/-- With a standard Gaussian entry,
+$`\mathbb{P}(s_{\min} \le \varepsilon) \le \sqrt{2/\pi} \varepsilon`. -/
 theorem measureReal_singularValues_zero_le_le {ε : ℝ} (hε : 0 ≤ ε) :
     P.real {ω | (toEuclideanLin (A ω)).singularValues 0 ≤ ε} ≤ √(2 / π) * ε := by
   rw [measureReal_singularValues_zero_le_eq hA, measureReal_def]
@@ -139,14 +144,14 @@ example {n : Type*} [Fintype n] [DecidableEq n] (X : Matrix n n ℝ) (i : ℕ) :
 
 /-! ### Columns with different Gaussian laws -/
 
-/-- The variance `1 + (j mod 2)` of column `j`. -/
+/-- The variance $`1 + (j \bmod 2)` of column {lean}`j`. -/
 def columnVariance {N : ℕ} (j : Fin N) : ℝ≥0 := 1 + ((j : ℕ) % 2 : ℕ)
 
-/-- Every column variance is at least `1`, as the second-moment hypothesis requires. -/
+/-- Every column variance is at least $`1`, as the second-moment hypothesis requires. -/
 theorem one_le_columnVariance {N : ℕ} (j : Fin N) : 1 ≤ columnVariance j := by
   simp [columnVariance]
 
-/-- Every column variance is at most `2`, so `2` is a common variance proxy. -/
+/-- Every column variance is at most $`2`, so $`2` is a common variance proxy. -/
 theorem columnVariance_le_two {N : ℕ} (j : Fin N) : columnVariance j ≤ 2 := by
   have h : (((j : ℕ) % 2 : ℕ) : ℝ≥0) ≤ 1 := by exact_mod_cast (by omega : (j : ℕ) % 2 ≤ 1)
   rw [columnVariance]

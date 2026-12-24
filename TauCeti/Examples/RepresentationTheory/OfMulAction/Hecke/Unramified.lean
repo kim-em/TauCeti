@@ -10,27 +10,38 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Character
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.HeckeSum
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hecke-sum direction for an unramified character of `F^×`
+# The Hecke-sum direction for an unramified character of $`F^\times`
 
-Let `G = ℚ_p^×`, `U = ℤ_p^×` (the units `U(ℚ_p, 0)` of valuation one) and `χ : G → ℚ^×` the
-unramified character `μ_2 : x ↦ 2^{v(x)}`, with `χ(p) = 2`, acting on the line `V = ℚ`. Every
-vector is `U`-invariant. Since `G` is commutative, `U` is normal and the double coset `U p U` is
-the single coset `p U`, and:
+Let $`G = \mathbb{Q}_p^\times`, $`U = \mathbb{Z}_p^\times` (the units $`U(\mathbb{Q}_p, 0)` of
+valuation one) and $`\chi : G \to \mathbb{Q}^\times` the unramified character
+$`\mu_2 : x \mapsto 2^{v(x)}`, with $`\chi(p) = 2`, acting on the line $`V = \mathbb{Q}`. Every
+vector is $`U`-invariant. Since $`G` is commutative, $`U` is normal and the double coset $`U p U` is
+the single coset $`p U`, and:
 
-* the right operator of `[U p U]` on the invariant line is multiplication by `χ(p)⁻¹ = 1/2`
-  (`coe_rightAction_unramifiedCharacter`);
-* the Hecke sum of `q_v : δ_x ↦ χ(x)⁻¹ v` over the double coset of `p`, evaluated at `δ_1`, is
-  `v / 2` (`heckeSum_heckeTestMap_unramifiedCharacter`);
-* the Hecke sum over the same double coset applied to the line of `χ` itself, with `q = id`, is
-  multiplication by `χ(p) = 2` (`heckeSum_id_unramifiedCharacter`), the opposite convention.
+* the right operator of $`[U p U]` on the invariant line is multiplication by $`\chi(p)^{-1} = 1/2`
+  ({forward (full := TauCeti.HeckeAlgebraLevel.UnramifiedCheck.coe_rightAction_unramifiedCharacter)}`coe_rightAction_unramifiedCharacter`);
+* the Hecke sum of $`q_v : \delta_x \mapsto \chi(x)^{-1} v` over the double coset of $`p`, evaluated
+  at $`\delta_1`, is $`v / 2`
+  ({forward (full := TauCeti.HeckeAlgebraLevel.UnramifiedCheck.heckeSum_heckeTestMap_unramifiedCharacter)}`heckeSum_heckeTestMap_unramifiedCharacter`);
+* the Hecke sum over the same double coset applied to the line of $`\chi` itself, with
+  $`q = \operatorname{id}`, is multiplication by $`\chi(p) = 2`
+  ({forward (full := TauCeti.HeckeAlgebraLevel.UnramifiedCheck.heckeSum_id_unramifiedCharacter)}`heckeSum_id_unramifiedCharacter`),
+  the opposite convention.
 
-The first two are instances of the normal-level results `coe_rightAction_indicator_orbit` and
-`heckeSum_mk_heckeTestMap_single_one_of_normal`, and the third of the single-right-coset
-evaluation `HeckeCoset.heckeSum_mk_eq_comp_of_mem_normalizer`. On the valuation quotient `ℤ`, with
-trivial level and the character `n ↦ 2^n`, `q_v(δ_ϖ) = v / 2` at the generator `ϖ`
-(`heckeTestMap_zpowersHom_single_ofAdd_one`).
+The first two are instances of the normal-level results
+{name (full := TauCeti.HeckeAlgebraLevel.coe_rightAction_indicator_orbit)}`coe_rightAction_indicator_orbit`
+and
+{name (full := TauCeti.HeckeAlgebraLevel.heckeSum_mk_heckeTestMap_single_one_of_normal)}`heckeSum_mk_heckeTestMap_single_one_of_normal`,
+and the third of the single-right-coset evaluation
+{name}`HeckeCoset.heckeSum_mk_eq_comp_of_mem_normalizer`. On the valuation quotient $`\mathbb{Z}`,
+with trivial level and the character $`n \mapsto 2^n`, $`q_v(\delta_{\varpi}) = v / 2` at the
+generator $`\varpi`
+({forward (full := TauCeti.HeckeAlgebraLevel.UnramifiedCheck.heckeTestMap_zpowersHom_single_ofAdd_one)}`heckeTestMap_zpowersHom_single_ofAdd_one`).
 -/
 
 public section
@@ -45,13 +56,13 @@ section Padic
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- The unramified character `μ_2` sends the uniformizer `p` to `2`. -/
+/-- The unramified character $`\mu_2` sends the uniformizer {lean}`p` to $`2`. -/
 theorem coe_unramifiedCharacter_padicPrimeUnit :
     (unramifiedCharacter ℚ_[p] (Units.mk0 (2 : ℚ) two_ne_zero) (padicPrimeUnit p) : ℚ) = 2 := by
   rw [unramifiedCharacter_apply_of_isUniformizer _ (isUniformizer_padicPrimeUnit p), Units.val_mk0]
 
-/-- **The right operator of `[U p U]` is `1/2`** on the invariant line of the unramified
-character with `χ(p) = 2`. -/
+/-- *The right operator of $`[U p U]` is $`1/2`* on the invariant line of the unramified
+character with $`\chi(p) = 2`. -/
 theorem coe_rightAction_unramifiedCharacter (v : ℚ) :
     (rightAction (ofLinearCharacter
       (unramifiedCharacter ℚ_[p] (Units.mk0 (2 : ℚ) two_ne_zero) : ℚ_[p]ˣ →* ℚˣ))
@@ -63,7 +74,7 @@ theorem coe_rightAction_unramifiedCharacter (v : ℚ) :
   rw [coe_rightAction_indicator_orbit, ofLinearCharacter_apply]
   simp [inv_mul_eq_div]
 
-/-- **The Hecke sum of `q_v` over `U p U` at `δ_1` is `v / 2`.** -/
+/-- *The Hecke sum of $`q_v` over $`U p U` at $`\delta_1` is $`v / 2`.* -/
 theorem heckeSum_heckeTestMap_unramifiedCharacter (v : ℚ) :
     HeckeCoset.heckeSum (HeckeCoset.mk (unitFiltration ℚ_[p] 0) (unitFiltration ℚ_[p] 0)
         (⟨padicPrimeUnit p, Submonoid.mem_top _⟩ : (⊤ : Submonoid ℚ_[p]ˣ)))
@@ -76,9 +87,9 @@ theorem heckeSum_heckeTestMap_unramifiedCharacter (v : ℚ) :
       rw [ofLinearCharacter_apply]
       simp [inv_mul_eq_div]
 
-/-- **The Hecke sum of the identity on the line of `χ` is multiplication by `χ(p) = 2`.**
-The Hecke sum of the identity over the double coset `U p U = pU`, on the line of the unramified
-character with `χ(p) = 2`, is multiplication by `χ(p) = 2`, not by `χ(p)⁻¹`. -/
+/-- *The Hecke sum of the identity on the line of $`\chi` is multiplication by $`\chi(p) = 2`.*
+The Hecke sum of the identity over the double coset $`U p U = pU`, on the line of the unramified
+character with $`\chi(p) = 2`, is multiplication by $`\chi(p) = 2`, not by $`\chi(p)^{-1}`. -/
 theorem heckeSum_id_unramifiedCharacter (v : ℚ) :
     HeckeCoset.heckeSum (HeckeCoset.mk (unitFiltration ℚ_[p] 0) (unitFiltration ℚ_[p] 0)
         (⟨padicPrimeUnit p, Submonoid.mem_top _⟩ : (⊤ : Submonoid ℚ_[p]ˣ)))
@@ -97,8 +108,9 @@ end Padic
 
 section ValuationQuotient
 
-/-- **`q_v(δ_ϖ) = v / 2` on the valuation quotient.** For the character `n ↦ 2^n` of `ℤ`, with
-trivial level, `q_v` sends the point mass at the generator `ϖ = 1` to `v / 2`. -/
+/-- *$`q_v(\delta_{\varpi}) = v / 2` on the valuation quotient.* For the character $`n \mapsto 2^n`
+of $`\mathbb{Z}`, with trivial level, $`q_v` sends the point mass at the generator $`\varpi = 1` to
+$`v / 2`. -/
 theorem heckeTestMap_zpowersHom_single_ofAdd_one (v : ℚ) :
     heckeTestMap (ofLinearCharacter (zpowersHom ℚˣ (Units.mk0 (2 : ℚ) two_ne_zero))) v
       (MonoidAlgebra.single (Multiplicative.ofAdd (1 : ℤ)) 1) = v / 2 := by

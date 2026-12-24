@@ -11,6 +11,8 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Maximum cycle mean of a two-vertex matrix
 

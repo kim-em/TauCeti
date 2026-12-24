@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of products of Haar measures with values in a ring
 
-* If `μ` and `ν` count points, then `μ.prod ν` counts the points of a rectangle.
+* If $`\mu` and $`\nu` count points, then the product measure $`\mu \times \nu` counts the points of
+  a rectangle.
 * A product with the zero measure is the zero measure.
-* The slice of a rectangle `U ×ˢ V` at a point of `U` is `V`.
+* The slice of a rectangle {forward_lean}`U ×ˢ V` at a point of $`U` is $`V`.
 -/
 
 open TopologicalSpace
@@ -22,7 +26,7 @@ namespace TauCeti.HaarMeasureWithValues
 variable {G H : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [T2Space G]
   [Group H] [TopologicalSpace H] [ContinuousMul H] [T2Space H]
 
-/-! ### Counting volumes -/
+/-! ## Counting volumes -/
 
 example (μ : HaarMeasureWithValues ℕ G) (ν : HaarMeasureWithValues ℕ H)
     (hμ : ∀ K, μ K = (K : Set G).ncard) (hν : ∀ K, ν K = (K : Set H).ncard)

@@ -9,20 +9,23 @@ public import TauCeti.Probability.RandomizedSmoothing.ClopperPearson
 import TauCeti.Probability.Distributions.Beta.Uniform
 import TauCeti.Probability.Distributions.Uniform.Quantile
 
+set_option doc.verso true
+
 /-!
 # Checks for binomial tails and Clopper–Pearson bounds
 
-Small binomial tails at success probability `1/2`, the Clopper–Pearson bound at the degenerate
-counts and levels, and closed forms of the bound: `α` after one success in one trial, where
-`Beta(1, 1)` is the uniform law on `[0, 1]` and its quantile at `α` is `α`,
-`(1/20) ^ (1/10)`, between `0.7411` and `0.7412`, after ten successes in ten trials, `1/2` after
-two in two at level `1/4`, and `1 - 1/√2 < 1/2` after one success in two trials at level `1/2`,
-which a single tail evaluation above the level already places below `1/2`.
+Small binomial tails at success probability $`1/2`, the Clopper–Pearson bound at the degenerate
+counts and levels, and closed forms of the bound: $`\alpha` after one success in one trial, where
+$`\operatorname{Beta}(1, 1)` is the uniform law on $`[0, 1]` and its quantile at $`\alpha` is
+$`\alpha`, $`(1/20)^{1/10}`, between $`0.7411` and $`0.7412`, after ten successes in ten trials,
+$`1/2` after two in two at level $`1/4`, and $`1 - 1/\sqrt{2} < 1/2` after one success in two trials
+at level $`1/2`, which a single tail evaluation above the level already places below $`1/2`.
 
-The coverage event `{k | p < cpLower α N k}` is computed exactly in three cases: with one trial
-at level `α ∈ [0, 1)` it has probability `p · 1[p < α]`; at level `0` it is `{k | N < k}` for
-`p < 1`, empty for `p = 1`, and null under `Bin(N, p)`; at level `1` it has probability
-`1[p < 1]`. After no successes in `N ≥ 1` trials the upper bound is `1 - α ^ (1 / N)`.
+The coverage event $`\{k \mid p < \operatorname{cpLower}(\alpha, N, k)\}` is computed exactly in
+three cases: with one trial at level $`\alpha \in [0, 1)` it has probability
+$`p \cdot 1[p < \alpha]`; at level $`0` it is {forward_lean}`{k : ℕ | N < k}` for $`p < 1`, empty
+for $`p = 1`, and null under $`\operatorname{Bin}(N, p)`; at level $`1` it has probability
+$`1[p < 1]`. After no successes in $`N \ge 1` trials the upper bound is $`1 - \alpha^{1 / N}`.
 -/
 
 public section
@@ -117,7 +120,7 @@ example (N : ℕ) {α : ℝ} (hα : α < 1) :
     cpLower 1 N 0 = 1 ∧ cpLower α N 0 = 0 ∧ cpLower 0 N N = 0 ∧ cpLower 1 N (N + 1) = 1 := by
   simp [hα]
 
-/-! ### Coverage -/
+/-! ## Coverage -/
 
 /-- With one trial at level `α ∈ [0, 1)` the coverage event `{k | p < cpLower α 1 k}` has
 probability `p · 1[p < α]`, which is at most `α` as `binomial_real_lt_cpLower_le` requires. The

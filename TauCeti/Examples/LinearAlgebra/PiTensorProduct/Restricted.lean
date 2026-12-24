@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.PiTensorProduct.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for restricted tensor products
 
-* The empty finite stage is the ring of scalars, with the empty pure tensor as `1`
-  (Mathlib's `PiTensorProduct.isEmptyEquiv`).
-* A zero reference vector kills nonzero tensors: if `w j = 0`, the empty pure tensor, which is
-  nonzero, has image `0` in the restricted tensor product, so the empty stage does not embed
-  (`TauCeti.RestrictedTensor.not_injective_ofFinite_empty`). The nonzero-reference hypothesis of
-  `TauCeti.RestrictedTensor.ofFinite_injective` cannot be dropped.
+* The empty finite stage is the ring of scalars, with the empty pure tensor as $`1`
+  (Mathlib's {name}`PiTensorProduct.isEmptyEquiv`).
+* A zero reference vector kills nonzero tensors: if $`w(j) = 0`, the empty pure tensor, which is
+  nonzero, has image $`0` in the restricted tensor product, so the empty stage does not embed
+  ({forward}`TauCeti.RestrictedTensor.not_injective_ofFinite_empty`). The nonzero-reference
+  hypothesis of {name}`TauCeti.RestrictedTensor.ofFinite_injective` cannot be dropped.
 -/
 
 public section
@@ -37,7 +40,7 @@ example (f : ∀ i : (∅ : Finset ι), W i) :
 variable [DecidableEq ι]
 
 /-- If a reference vector is zero, the empty stage does not embed in the restricted tensor
-product: its nonzero empty pure tensor is sent to `0`. -/
+product: its nonzero empty pure tensor is sent to $`0`. -/
 theorem not_injective_ofFinite_empty [Nontrivial R] {w : ∀ i, W i} {j : ι} (hj : w j = 0) :
     ¬ Function.Injective (ofFinite R W w ∅) := by
   intro hinj

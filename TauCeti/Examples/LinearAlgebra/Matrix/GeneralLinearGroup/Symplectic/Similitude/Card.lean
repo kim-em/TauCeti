@@ -10,15 +10,20 @@ import TauCeti.LinearAlgebra.SymplecticGroup.Card
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
-# The orders of `Sp₄(𝔽_ℓ)` and `GSp₄(𝔽_ℓ)` at small primes
+# The orders of $`\operatorname{Sp}_4(\mathbb{F}_\ell)` and $`\operatorname{GSp}_4(\mathbb{F}_\ell)`
+at small primes
 
-These examples evaluate the order formulas at `ℓ = 2` and `ℓ = 3`:
+These examples evaluate the order formulas at $`\mathcal{l} = 2` and $`\mathcal{l} = 3`:
 
-* `|GSp₄(𝔽₂)| = 1 · 16 · 3 · 15 = 720`: over `𝔽₂` the multiplier is trivial, so
-  `GSp₄(𝔽₂) = Sp₄(𝔽₂)`;
-* `|Sp₄(𝔽₃)| = 81 · 8 · 80 = 51840` and `|GSp₄(𝔽₃)| = 2 · 51840 = 103680`, the multiplier having
-  the two values `±1`.
+* $`|\operatorname{GSp}_4(\mathbb{F}_2)| = 1 \cdot 16 \cdot 3 \cdot 15 = 720`: over $`\mathbb{F}_2`
+  the multiplier is trivial, so
+  $`\operatorname{GSp}_4(\mathbb{F}_2) = \operatorname{Sp}_4(\mathbb{F}_2)`;
+* $`|\operatorname{Sp}_4(\mathbb{F}_3)| = 81 \cdot 8 \cdot 80 = 51840` and
+  $`|\operatorname{GSp}_4(\mathbb{F}_3)| = 2 \cdot 51840 = 103680`, the multiplier having the two
+  values $`\pm1`.
 -/
 
 open TauCeti

@@ -7,20 +7,23 @@ module
 
 public import TauCeti.ModelTheory.SequentCalculus.Subformula
 
+set_option doc.verso true
+
 /-!
-# Examples: the subformula property of the sequent calculus `LK`
+# Examples: the subformula property of the sequent calculus $`\mathrm{LK}`
 
 These examples exercise subformula instances and the subformula property, from a downstream
 module through public statements only.
 
-* For a unary relation `P` and a unary function `f`, one derivation without cuts of
-  `⇒ ∃x (P(x) → P(f(x)))` uses the instances `P(x₀) → P(f(x₀))` and `P(f(x₀)) → P(f(f(x₀)))`.
-  Neither is atomic nor a formula of the end sequent, and the terms `x₀` and `f(x₀)` do not occur
-  in it; the subformula property places them among its subformula instances, since the property
-  is about instances, not literal subformulas.
-* With cuts the property fails: for an atomic `p`, a cut on `θ = ∀x P(x)` between derivations of
-  `⇒ p → p, θ` and `θ ⇒ p → p` puts `θ` into a derivation of `⇒ p → p`, and `θ` is neither atomic
-  nor a subformula instance of `p → p`.
+* For a unary relation $`P` and a unary function $`f`, one derivation without cuts of
+  $`\Rightarrow \exists x\, (P(x) \to P(f(x)))` uses the instances $`P(x_0) \to P(f(x_0))` and
+  $`P(f(x_0)) \to P(f(f(x_0)))`. Neither is atomic nor a formula of the end sequent, and the terms
+  $`x_0` and $`f(x_0)` do not occur in it; the subformula property places them among its subformula
+  instances, since the property is about instances, not literal subformulas.
+* With cuts the property fails: for an atomic $`p`, a cut on $`\theta = \forall x\, P(x)` between
+  derivations of $`\Rightarrow p \to p, \theta` and $`\theta \Rightarrow p \to p` puts $`\theta`
+  into a derivation of $`\Rightarrow p \to p`, and $`\theta` is neither atomic nor a subformula
+  instance of $`p \to p`.
 -/
 
 public section
@@ -31,7 +34,7 @@ open FirstOrder FirstOrder.Language BoundedFormula TauCeti.SequentCalculus LKDer
 
 variable {L : Language.{u, v}} (P : L.Relations 1)
 
-/-! ### Instances at terms not in the end sequent -/
+/-! ## Instances at terms not in the end sequent -/
 
 section Instances
 

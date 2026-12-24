@@ -7,13 +7,15 @@ module
 
 import TauCeti.ModelTheory.Infinitary.Reindex
 
+set_option doc.verso true
+
 /-!
 # Regression examples: carrier transport of infinitary formulas
 
 These examples exercise carrier transport from a downstream module, through public statements only:
 
-* recoding a `Bool`-indexed conjunction into `L_{ω₁ω}` keeps its meaning, the padding branches of
-  `ℕ` being `⊤`;
+* recoding a {name}`Bool`-indexed conjunction into $`L_{\omega_1\omega}` keeps its meaning, the
+  padding branches of $`\mathbb{N}` being $`\top`;
 * transport along a sum injection preserves realization;
 * transport along a universe lift and back is the identity on syntax;
 * transport fixes the image of the finitary embedding.

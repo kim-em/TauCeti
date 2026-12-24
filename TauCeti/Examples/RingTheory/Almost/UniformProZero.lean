@@ -7,17 +7,19 @@ module
 
 import TauCeti.RingTheory.Almost.UniformProZero
 
+set_option doc.verso true
+
 /-!
 # Examples of uniformly almost-pro-zero towers
 
 These examples test uniformly almost-pro-zero towers:
 
-* for a basic setup with `m ≠ V`, the constant tower `V ⧸ m` is uniformly almost-pro-zero, with
-  constants `0`, but not pro-zero;
-* a tower whose transitions `F (n + 1) ⟶ F n` vanish is uniformly almost-pro-zero with constants
-  `1`, whatever its terms;
-* for the classical setup of a nontrivial ring and `g = 1`, the constant tower `V` is not uniformly
-  almost-pro-zero, for any constants.
+* for a basic setup with $`m \ne V`, the constant tower $`V / m` is uniformly almost-pro-zero, with
+  constants $`0`, but not pro-zero;
+* a tower whose transitions $`F (n + 1) \longrightarrow F n` vanish is uniformly almost-pro-zero
+  with constants $`1`, whatever its terms;
+* for the classical setup of a nontrivial ring and $`g = 1`, the constant tower $`V` is not
+  uniformly almost-pro-zero, for any constants.
 -/
 
 open CategoryTheory Opposite TauCeti TauCeti.Almost TauCeti.Almost.BasicSetup

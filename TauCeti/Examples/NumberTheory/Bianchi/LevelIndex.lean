@@ -9,12 +9,14 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Dedekind
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 import TauCeti.NumberTheory.NumberField.WorkedExamples.GaussianRationals.Splitting
 
+set_option doc.verso true
+
 /-!
 # Bianchi levels above five
 
-The prime ideal `(2 + i)` of the Gaussian integers, the ring of integers of the fourth
+The prime ideal $`(2 + i)` of the Gaussian integers, the ring of integers of the fourth
 cyclotomic field, has norm five. Its upper-triangular congruence subgroup has index six in the
-full integral general linear group. At level `(5)`, both primes above five contribute and the
+full integral general linear group. At level $`(5)`, both primes above five contribute and the
 index is thirty-six.
 -/
 

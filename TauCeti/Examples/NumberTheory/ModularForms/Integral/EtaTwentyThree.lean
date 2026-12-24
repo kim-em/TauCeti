@@ -11,12 +11,14 @@ import Mathlib.Tactic.NormNum.LegendreSymbol
 import TauCeti.Combinatorics.Enumerative.Pentagonal.PowerSeries
 import TauCeti.NumberTheory.ModularForms.DedekindEta.QExpansion
 
+set_option doc.verso true
+
 /-!
 # The weight-one eta product at level 23
 
-The eta product `η(z) η(23z)` has character `d ↦ (-23 / d)`, vanishes to order one at each
-cusp of `Γ₀(23)`, and has Fourier expansion `q - q² - q³ + ⋯` at infinity. At the matrix with
-rows `(14, 3)` and `(23, 5)`, its slash action multiplies the form by `-1`.
+The eta product $`\eta(z) \eta(23z)` has character $`d \mapsto (-23 / d)`, vanishes to order one at
+each cusp of $`\Gamma_0(23)`, and has Fourier expansion $`q - q^2 - q^3 + \cdots` at infinity. At
+the matrix with rows $`(14, 3)` and $`(23, 5)`, its slash action multiplies the form by $`-1`.
 -/
 
 public section
@@ -27,28 +29,28 @@ open scoped Real ModularForm MatrixGroups UpperHalfPlane
 
 namespace TauCeti.Examples.EtaTwentyThree
 
-/-- The exponents of `η(z) η(23z)` sum to twice the weight `1`. -/
+/-- The exponents of $`\eta(z) \eta(23z)` sum to twice the weight $`1`. -/
 theorem sum_exponents : ∑ δ ∈ Nat.divisors 23, (fun _ ↦ (1 : ℤ)) δ = 2 * 1 := by
   simp [(by decide : Nat.Prime 23).divisors]
 
-/-- The order condition at `∞`: `24 ∣ 1 + 23`. -/
+/-- The order condition at $`\infty`: $`24 \mid 1 + 23`. -/
 theorem dvd_sum_divisor_mul_exponents :
     (24 : ℤ) ∣ ∑ δ ∈ Nat.divisors 23, (δ : ℤ) * (fun _ ↦ (1 : ℤ)) δ := by
   simp [(by decide : Nat.Prime 23).divisors]
 
-/-- The order condition at `0`: `24 ∣ 23 + 1`. -/
+/-- The order condition at $`0`: $`24 \mid 23 + 1`. -/
 theorem dvd_sum_codivisor_mul_exponents :
     (24 : ℤ) ∣ ∑ δ ∈ Nat.divisors 23, ((23 / δ : ℕ) : ℤ) * (fun _ ↦ (1 : ℤ)) δ := by
   simp [(by decide : Nat.Prime 23).divisors]
 
-/-- `η(z) η(23z)` vanishes at every cusp. -/
+/-- $`\eta(z) \eta(23z)` vanishes at every cusp. -/
 theorem etaQuotientOrder_pos :
     ∀ d ∈ Nat.divisors 23, 0 < etaQuotientOrder 23 (fun _ ↦ 1) d := by
   simp only [(by decide : Nat.Prime 23).divisors, Finset.mem_insert, Finset.mem_singleton,
     etaQuotientOrder_def]
   rintro d (rfl | rfl) <;> norm_num [Finset.sum_pair]
 
-/-- The eta product `η(z) η(23z)`, a cusp form of weight one on `Γ₁(23)`. -/
+/-- The eta product $`\eta(z) \eta(23z)`, a cusp form of weight one on $`\Gamma_1(23)`. -/
 noncomputable def etaTwentyThree : CuspForm ((Gamma1 23).map (mapGL ℝ)) 1 :=
   etaQuotientCuspForm 23 (fun _ ↦ 1) 1 sum_exponents dvd_sum_divisor_mul_exponents
     dvd_sum_codivisor_mul_exponents etaQuotientOrder_pos
@@ -65,7 +67,8 @@ theorem etaTwentyThree_ne_zero : etaTwentyThree ≠ 0 :=
   etaQuotientCuspForm_ne_zero 23 (fun _ ↦ 1) 1 sum_exponents dvd_sum_divisor_mul_exponents
     dvd_sum_codivisor_mul_exponents etaQuotientOrder_pos
 
-/-- The `q`-expansion of `η(z) η(23z)` is `q P(q) P(q²³)`, with `P` the pentagonal series. -/
+/-- The $`q`-expansion of $`\eta(z) \eta(23z)` is $`q P(q) P(q^{23})`, with $`P` the pentagonal
+series. -/
 theorem qExpansion_etaTwentyThree :
     qExpansion 1 etaTwentyThree =
       X * (pentagonalSeries ℂ * expand 23 (by norm_num) (pentagonalSeries ℂ)) := by
@@ -73,7 +76,7 @@ theorem qExpansion_etaTwentyThree :
     (by decide : Nat.Prime 23) (r := fun _ ↦ 1) (a := 1) (b := 1) (m := 1) rfl rfl (by norm_num)]
   simp only [pow_one]
 
-/-- `η(z) η(23z) = q - q² - q³ + ⋯`. -/
+/-- $`\eta(z) \eta(23z) = q - q^2 - q^3 + \cdots`. -/
 theorem qExpansion_etaTwentyThree_coeff :
     (qExpansion 1 etaTwentyThree).coeff 0 = 0 ∧ (qExpansion 1 etaTwentyThree).coeff 1 = 1 ∧
       (qExpansion 1 etaTwentyThree).coeff 2 = -1 ∧ (qExpansion 1 etaTwentyThree).coeff 3 = -1 := by
@@ -83,8 +86,8 @@ theorem qExpansion_etaTwentyThree_coeff :
   simp [qExpansion_etaTwentyThree, coeff_mul, Finset.Nat.sum_antidiagonal_succ, coeff_expand,
     coeff_X, h2]
 
-/-- The character of `η(z) η(23 z)` at the residue class of `d` is the Kronecker symbol
-`(-23 / d)`. -/
+/-- The character of $`\eta(z) \eta(23 z)` at the residue class of {lean}`d` is the Kronecker symbol
+$`(-23 / d)`. -/
 theorem etaQuotientChar_twentythree_apply (u : (ZMod 23)ˣ) (d : ℤ) (hd : (d : ZMod 23) = u) :
     (etaQuotientChar 23 (fun _ ↦ 1) 1 (by decide) (by decide) (by decide) u : ℂ) =
       kroneckerSym (-23) d := by
@@ -121,17 +124,18 @@ example : ∃ (hk : ∑ _ ∈ (23 : ℕ).divisors, (1 : ℤ) = 2 * 1)
   rw [etaQuotientChar_twentythree_apply (-1) (-1) (by simp), kroneckerSym_neg_one_right]
   norm_num
 
-/-- The Jacobi symbol `(5 / 23)` is `-1`. -/
+/-- The Jacobi symbol $`(5 / 23)` is $`-1`. -/
 private lemma kroneckerSym_five_twentythree : kroneckerSym 5 23 = -1 := by
   rw [kroneckerSym_of_odd 5 (by decide)]
   norm_num
 
-/-- The Kronecker symbol `(-23 / 5)` is `-1`. -/
+/-- The Kronecker symbol $`(-23 / 5)` is $`-1`. -/
 theorem kroneckerSym_neg_twentythree_five : kroneckerSym (-23) 5 = -1 := by
   rw [kroneckerSym_of_odd _ (by decide)]
   norm_num
 
-/-- At `γ = (14 3; 23 5)` the Kronecker form gives `ε(γ) = (5 / 23) e(1/3)`. -/
+/-- At $`\gamma = \begin{pmatrix} 14 & 3 \\ 23 & 5 \end{pmatrix}` the Kronecker form gives
+$`\varepsilon(\gamma) = (5 / 23) e(1/3)`. -/
 private lemma etaMultiplier_eq_kroneckerSym_five_twentythree_mul {γ : SL(2, ℤ)}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) ℤ) = !![14, 3; 23, 5]) :
     etaMultiplier γ = kroneckerSym 5 23 * cexp (2 * π * I * (1 / 3)) := by

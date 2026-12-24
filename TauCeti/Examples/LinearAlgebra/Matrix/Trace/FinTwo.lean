@@ -10,20 +10,24 @@ import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples of the rank-two trace identity
 
-* For `g = diag(2, 3)` and `h = 1` over `ℚ`, the identity
-  `det g * tr (g⁻¹ h) - tr g * tr h + tr (g h) = 0` reads `6 * (1/2 + 1/3) - 5 * 2 + 5 = 0`,
-  while the variant with `tr (g h⁻¹)` in place of `tr (g⁻¹ h)` gives `6 * 5 - 5 * 2 + 5 = 25`.
-* For the trivial representation `1 ⊕ 1` the identity reads `2 - 4 + 2 = 0`.
-* Over `𝔽₂` the unipotent matrix `(1 1; 0 1)` has the trace and determinant of `1`, so the same
-  characteristic polynomial, without being conjugate to `1`.
+* For $`g = \operatorname{diag}(2, 3)` and $`h = 1` over $`\mathbb{Q}`, the identity
+  $`\det g \cdot tr(g^{-1}(h)) - tr g \cdot tr h + tr(g(h)) = 0` reads
+  $`6 \cdot (1/2 + 1/3) - 5 \cdot 2 + 5 = 0`, while the variant with $`tr(g(h^{-1}))` in place of
+  $`tr(g^{-1}(h))` gives $`6 \cdot 5 - 5 \cdot 2 + 5 = 25`.
+* For the trivial representation $`1 \oplus 1` the identity reads $`2 - 4 + 2 = 0`.
+* Over $`\mathbb{F}_2` the unipotent matrix $`\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` has the
+  trace and determinant of $`1`, so the same characteristic polynomial, without being conjugate to
+  $`1`.
 -/
 
 open Matrix
 
-/-! ### The numerical witness -/
+/-! ## The numerical witness -/
 
 example :
     let g : Matrix (Fin 2) (Fin 2) ℚ := !![2, 0; 0, 3]
@@ -46,7 +50,7 @@ example (A : Type*) [CommRing A] :
   simp only [det_one, trace_one, Fintype.card_fin]
   norm_num
 
-/-! ### Equal traces and determinants without conjugacy over `𝔽₂` -/
+/-! ### Equal traces and determinants without conjugacy over $`\mathbb{F}_2` -/
 
 example : (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) (ZMod 2)).charpoly =
     (1 : Matrix (Fin 2) (Fin 2) (ZMod 2)).charpoly := by

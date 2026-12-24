@@ -8,12 +8,14 @@ module
 import TauCeti.RingTheory.Invariant.ModuleDescent
 import TauCeti.RingTheory.Etale.Torsor.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for Galois descent of modules
 
 Over a finite étale torsor the descent isomorphisms apply with the hypotheses supplied by the
 Chase–Harrison–Rosenberg characterization. For a finite Galois extension of fields this is
-Speiser's lemma: an `L`-vector space with semilinear Galois action is spanned by its invariants.
+Speiser's lemma: an $`L`-vector space with semilinear Galois action is spanned by its invariants.
 The descent map is multiplication.
 -/
 
@@ -40,7 +42,7 @@ example (G A B : Type*) [Group G] [Finite G] [CommRing A] [CommRing B] [Algebra 
   exact ⟨⟨baseChangeInvariantsEquiv A B G N hG⟩,
     ⟨invariantsBaseChangeEquiv A B G M (exists_sum_smul_eq_one hG)⟩⟩
 
-/-- *Speiser's lemma*: for a finite Galois extension `L / K`, an `L`-vector space `V` with
+/-- _Speiser's lemma_: for a finite Galois extension `L / K`, an `L`-vector space `V` with
 semilinear Galois action is `L ⊗[K] Vᴳ`, by `x ⊗ v ↦ x • v`. -/
 example (K L : Type*) [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L]
     (V : Type*) [AddCommGroup V] [Module K V] [Module L V] [IsScalarTower K L V]

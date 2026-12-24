@@ -8,18 +8,21 @@ module
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Monomial.WeylQuotient
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Weyl.Quotient
 
+set_option doc.verso true
+
 /-!
 # Checks for the Steinberg group with the Weyl relations
 
-Milnor's models are `S_n = TauCeti.WeylSteinbergGroup (Fin n) ℤ`. Indices are counted from `0`,
-and `TauCeti.WeylSteinbergGroup.toGL` acts on integer row vectors from the right.
+Milnor's models are $`S_n` = {forward_lean (ns := TauCeti)}`TauCeti.WeylSteinbergGroup (Fin n) ℤ`.
+Indices are counted from $`0`, and {name}`TauCeti.WeylSteinbergGroup.toGL` acts on integer row
+vectors from the right.
 
-* `(2, -1) x₀₁(1) = (2, 1)` and `(2, -1) x₁₀(1) = (1, -1)`.
-* `(2, -1) w₀₁(1) = (1, 2)`, both vectors have `ℓ¹` norm `3`, and `w₀₁(1)` preserves the `ℓ¹`
-  norm of every integer row vector.
-* `S₂` satisfies the Weyl relation. The two-index Steinberg group does not, so `S₂` is not the
+* $`(2, -1) x_{01}(1) = (2, 1)` and $`(2, -1) x_{10}(1) = (1, -1)`.
+* $`(2, -1) w_{01}(1) = (1, 2)`, both vectors have $`\mathcal{l}^1` norm $`3`, and $`w_{01}(1)`
+  preserves the $`\mathcal{l}^1` norm of every integer row vector.
+* $`S_2` satisfies the Weyl relation. The two-index Steinberg group does not, so $`S_2` is not the
   group of the ordinary two-index presentation.
-* `S₀` and `S₁` are trivial, and `S₃` is `St₃(ℤ)`.
+* $`S_0` and $`S_1` are trivial, and $`S_3` is $`\operatorname{St}_3(\mathbb{Z})`.
 -/
 
 open TauCeti TauCeti.IndexedSteinbergGroup Matrix

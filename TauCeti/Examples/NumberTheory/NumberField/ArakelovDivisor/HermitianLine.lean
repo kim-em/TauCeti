@@ -8,15 +8,19 @@ module
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.Isometry
 public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 
+set_option doc.verso true
+
 /-!
 # Checks for the hermitian lines of Arakelov divisors
 
-* Over `ℚ`, the line `O((2))` of the principal divisor `(2) = [2] - log 2 · [∞]` is `½ ℤ` with
-  the norm `2 |·|`. Its section `½` has norm one and trivializes it; the section `2` has norm `4`.
-  Its class is zero, so `O((2))` is isometric to `O(0)`.
-* Over `ℚ(i)`, the divisor `(2 𝓞 K, -log |2|_v)`, which forgets the multiplicity `2` of the complex
-  place in the archimedean coefficient of `(2)`, has degree `log 4 - log 2 = log 2 ≠ 0`; so it is
-  not principal, and `O` of it is not isometric to `O(0)`.
+* Over $`\mathbb{Q}`, the line $`O((2))` of the principal divisor
+  $`(2) = [2] - \log 2 \cdot [\infty]` is $`\frac{1}{2} \mathbb{Z}` with the norm $`2 |\cdot|`. Its
+  section $`\frac{1}{2}` has norm one and trivializes it; the section $`2` has norm $`4`. Its class
+  is zero, so $`O((2))` is isometric to $`O(0)`.
+* Over $`\mathbb{Q}(i)`, the divisor $`(2 \mathcal{O} K, -\log |2|_v)`, which forgets the
+  multiplicity $`2` of the complex place in the archimedean coefficient of $`(2)`, has degree
+  $`\log 4 - \log 2 = \log 2 \ne 0`; so it is not principal, and $`O` of it is not isometric to
+  $`O(0)`.
 -/
 
 public section
@@ -30,34 +34,34 @@ local instance TauCeti.ArakelovDivisorLineChecks.instFactNotIsSquareNegOne :
 
 namespace TauCeti.ArakelovDivisorLineChecks
 
-/-! ### The line `O((2))` over `ℚ` -/
+/-! ## The line $`O((2))` over $`\mathbb{Q}` -/
 
-/-- The unit `2` of `ℚ`. -/
+/-- The unit $`2` of $`\mathbb{Q}`. -/
 noncomputable abbrev two : ℚˣ := Units.mk0 2 two_ne_zero
 
-/-- The principal divisor `(2)` of `ℚ`. -/
+/-- The principal divisor $`(2)` of $`\mathbb{Q}`. -/
 noncomputable abbrev D₂ : ArakelovDivisor ℚ := principal ℚ (Additive.ofMul two)
 
-/-- **`O((2))` has the norm `2 |·|`.** -/
+/-- *$`O((2))` has the norm $`2 |\cdot|`.* -/
 theorem placeNorm_D₂ (v : InfinitePlace ℚ)
     (x : ((D₂.finitePart⁻¹ : (FractionalIdeal (𝓞 ℚ)⁰ ℚ)ˣ) : FractionalIdeal (𝓞 ℚ)⁰ ℚ)) :
     D₂.hermitianMetric.placeNorm v x = 2 * v x := by
   simp [placeNorm_hermitianMetric, Real.exp_log two_pos]
 
-/-- The module of `O((2))` is `½ ℤ`. -/
+/-- The module of $`O((2))` is $`\frac{1}{2} \mathbb{Z}`. -/
 theorem coe_finitePart_D₂_inv :
     ((D₂.finitePart⁻¹ : (FractionalIdeal (𝓞 ℚ)⁰ ℚ)ˣ) : FractionalIdeal (𝓞 ℚ)⁰ ℚ) =
       spanSingleton _ (2⁻¹ : ℚ) := by
   simp [finitePart_principal]
 
-/-- `2 ∈ ½ ℤ`. -/
+/-- $`2 \in \frac{1}{2} \mathbb{Z}`. -/
 theorem two_mem : (2 : ℚ) ∈ ((D₂.finitePart⁻¹ : (FractionalIdeal (𝓞 ℚ)⁰ ℚ)ˣ) :
     FractionalIdeal (𝓞 ℚ)⁰ ℚ) := by
   rw [coe_finitePart_D₂_inv, mem_spanSingleton]
   exact ⟨4, by rw [Algebra.smul_def, map_ofNat]; norm_num⟩
 
-/-- **The section `2` of `O((2))` has norm `4`**, while the section `½` has norm one
-(`TauCeti.ArakelovDivisor.placeNorm_hermitianMetric_principal_inv`). -/
+/-- *The section $`2` of $`O((2))` has norm $`4`*, while the section $`\frac{1}{2}` has norm one
+({name}`TauCeti.ArakelovDivisor.placeNorm_hermitianMetric_principal_inv`). -/
 theorem placeNorm_D₂_two (v : InfinitePlace ℚ) :
     D₂.hermitianMetric.placeNorm v ⟨2, two_mem⟩ = 4 := by
   rw [placeNorm_D₂, InfinitePlace.map_ofNat]
@@ -68,27 +72,28 @@ example : Nonempty (HermitianMetric.IsometryEquiv D₂.hermitianMetric
     (0 : ArakelovDivisor ℚ).hermitianMetric) :=
   ArakelovPicardGroup.mk_eq_mk_iff_nonempty_isometryEquiv.mp (by simp)
 
-/-! ### Forgetting the multiplicity over `ℚ(i)` -/
+/-! ### Forgetting the multiplicity over $`\mathbb{Q}(i)` -/
 
-/-- The Gaussian rationals `ℚ(i)`. -/
+/-- The Gaussian rationals $`\mathbb{Q}(i)`. -/
 abbrev K := QuadraticAlgebra ℚ ((-1 : ℤ) : ℚ) 0
 
-/-- The unit `2` of `ℚ(i)`. -/
+/-- The unit $`2` of $`\mathbb{Q}(i)`. -/
 noncomputable abbrev twoK : Kˣ := Units.mk0 2 two_ne_zero
 
-/-- The divisor `(2 𝓞 K, v ↦ -log |2|_v)`: the principal divisor of `2` with the multiplicity
-`mult(v) = 2` of the complex place left out of its archimedean coefficient. -/
+/-- The divisor $`(2 \mathcal{O} K, v \mapsto -\log |2|_v)`: the principal divisor of $`2` with the
+multiplicity $`\operatorname{mult}(v) = 2` of the complex place left out of its archimedean
+coefficient. -/
 noncomputable abbrev D : ArakelovDivisor K :=
   ⟨toPrincipalIdeal (𝓞 K) K twoK, fun v ↦ -Real.log (v (2 : K))⟩
 
-/-- `ℚ(i)` has a single infinite place, a complex one. -/
+/-- $`\mathbb{Q}(i)` has a single infinite place, a complex one. -/
 theorem card_infinitePlace : Fintype.card (InfinitePlace K) = 1 := by
   have := QuadraticAlgebra.isTotallyComplex_iff.mpr (by norm_num : ((-1 : ℤ) : ℚ) < 0)
   rw [InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces,
     QuadraticAlgebra.nrComplexPlaces_eq_one (by norm_num), IsTotallyComplex.nrRealPlaces_eq_zero]
 
-/-- **Forgetting the multiplicity breaks the degree**: the divisor `D` has degree
-`log 4 - log 2 = log 2`. -/
+/-- *Forgetting the multiplicity breaks the degree*: the divisor {name}`D` has degree
+$`\log 4 - \log 2 = \log 2`. -/
 theorem degree_D : degree K D = Real.log 4 - Real.log 2 := by
   have hv (v : InfinitePlace K) : v (2 : K) = 2 := v.map_ofNat 2
   have hnorm : Algebra.norm ℚ (2 : K) = 4 := by
@@ -99,7 +104,7 @@ theorem degree_D : degree K D = Real.log 4 - Real.log 2 := by
     Finset.sum_const, Finset.card_univ, card_infinitePlace, one_smul]
   norm_num [sub_eq_add_neg]
 
-/-- **`D` is not principal**: its degree `log 2` is not zero. -/
+/-- *{name}`D` is not principal*: its degree $`\log 2` is not zero. -/
 theorem mk_D_ne_zero : ArakelovPicardGroup.mk K D ≠ 0 := by
   intro h
   have h0 := congrArg (ArakelovPicardGroup.degree K) h
@@ -108,7 +113,7 @@ theorem mk_D_ne_zero : ArakelovPicardGroup.mk K D ≠ 0 := by
   have : (0 : ℝ) < Real.log (4 / 2) := Real.log_pos (by norm_num)
   linarith
 
-/-- `O(D)` is not isometric to the trivial line `O(0)`. -/
+/-- $`O(D)` is not isometric to the trivial line $`O(0)`. -/
 theorem not_nonempty_isometryEquiv_D :
     ¬ Nonempty (HermitianMetric.IsometryEquiv D.hermitianMetric
       (0 : ArakelovDivisor K).hermitianMetric) := by

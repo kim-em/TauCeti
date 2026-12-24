@@ -9,34 +9,40 @@ public import TauCeti.FieldTheory.IntermediateField.Isomorphic
 public import TauCeti.NumberTheory.LocalField.MassFormula.Quadratic.PadicTwo
 public import TauCeti.NumberTheory.LocalField.Unramified.IntermediateField
 import TauCeti.FieldTheory.IntermediateField.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the unramified part and the automorphism count
 
-Checks of the decomposition of a finite subextension `L` of the separable closure of a
-nonarchimedean local field `K` by its unramified part `L ⊓ K^{ur} = K_{f(L/K)}`
-(`IntermediateField.inf_maximalUnramifiedExtension`), and of the automorphism count
-`#Aut_K(L) = #Aut_{K_f}(L) · #Stab([L])` along it (`IntermediateField.natCard_algEquiv_eq_mul`).
+Checks of the decomposition of a finite subextension $`L` of the separable closure of a
+nonarchimedean local field $`K` by its unramified part $`L \sqcap K^{ur} = K_{f(L/K)}`
+({name}`IntermediateField.inf_maximalUnramifiedExtension`), and of the automorphism count
+$`\#\operatorname{Aut}_K(L) = \#\operatorname{Aut}_{K_f}(L) \cdot \#\operatorname{Stab}([L])` along
+it ({name}`IntermediateField.natCard_algEquiv_eq_mul`).
 
-* The finiteness of `L` is needed: `K^{ur}` is its own unramified part, but it is infinite over
-  `K`, so its totalized residue degree is `0` and `K_0 = K ≠ K^{ur}`.
-* `K` is its own unramified part `K_1`, the totally ramified `ℚ_2(i)` has unramified part `K`
-  (`IntermediateField.inf_maximalUnramifiedExtension_eq_bot_iff`), and `K_f` is its own
-  unramified part.
-* For the unramified `L = K_f`, the count reads `f = 1 · f`, and `K_f` is the only subextension in
-  its isomorphism class, giving the orbit count `1 · f = f`.
-* For `L = ℚ_2(ζ_12) = ℚ_4(i)`, the compositum of the unramified quadratic extension
-  `ℚ_4 = ℚ_2(√-3)` and the ramified `ℚ_2(i)`, the degree is `4` and the residue degree `2`
-  (`TauCeti.inertiaDegree_unramifiedExtension_two_sup_adjoin_padicTwo`). It is Galois over `ℚ_2`,
-  so its class over `ℚ_4` is fixed by `Gal(ℚ_4/ℚ_2)` and the count reads `4 = 2 · 2`
-  (`TauCeti.natCard_algEquiv_extendScalars_unramifiedExtension_two_sup_adjoin_padicTwo`,
-  `TauCeti.natCard_extends_unramifiedExtension_two_sup_adjoin_padicTwo`).
+* The finiteness of $`L` is needed: $`K^{ur}` is its own unramified part, but it is infinite over
+  $`K`, so its totalized residue degree is $`0` and $`K_0 = K \ne K^{ur}`.
+* $`K` is its own unramified part $`K_1`, the totally ramified $`\mathbb{Q}_2(i)` has unramified
+  part $`K` ({name}`IntermediateField.inf_maximalUnramifiedExtension_eq_bot_iff`), and $`K_f` is its
+  own unramified part.
+* For the unramified $`L = K_f`, the count reads $`f = 1 \cdot f`, and $`K_f` is the only
+  subextension in its isomorphism class, giving the orbit count $`1 \cdot f = f`.
+* For $`L = \mathbb{Q}_2(\zeta_{12}) = \mathbb{Q}_4(i)`, the compositum of the unramified quadratic
+  extension $`\mathbb{Q}_4 = \mathbb{Q}_2(\sqrt{-}3)` and the ramified $`\mathbb{Q}_2(i)`, the
+  degree is $`4` and the residue degree $`2`
+  ({forward}`TauCeti.inertiaDegree_unramifiedExtension_two_sup_adjoin_padicTwo`). It is Galois over
+  $`\mathbb{Q}_2`, so its class over $`\mathbb{Q}_4` is fixed by
+  $`\operatorname{Gal}(\mathbb{Q}_4/\mathbb{Q}_2)` and the count reads $`4 = 2 \cdot 2`
+  ({forward}`TauCeti.natCard_algEquiv_extendScalars_unramifiedExtension_two_sup_adjoin_padicTwo`,
+  {forward}`TauCeti.natCard_extends_unramifiedExtension_two_sup_adjoin_padicTwo`).
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, §2.
-* J.-P. Serre, *Local Fields*, Chapter III, §5.
+  number field discriminants*, IMRN *2007*, rnm052, §2.
+* J.-P. Serre, _Local Fields_, Chapter III, §5.
 -/
 
 public section
@@ -109,7 +115,7 @@ example {f : ℕ} (hf : f ≠ 0) :
 
 end General
 
-/-- `ℚ_2(i)` is a totally ramified quadratic extension of `ℚ_2`. -/
+/-- $`\mathbb{Q}_2(i)` is a totally ramified quadratic extension of $`\mathbb{Q}_2`. -/
 private theorem adjoin_mem_totallyRamifiedOfDegree_two_padicTwo {x : SeparableClosure ℚ_[2]}
     (hx : x ^ 2 = -1) : ℚ_[2]⟮x⟯ ∈ totallyRamifiedOfDegree ℚ_[2] 2 := by
   obtain ⟨y₂, hy₂⟩ := IsSepClosed.exists_pow_nat_eq (-5 : SeparableClosure ℚ_[2]) 2
@@ -127,7 +133,8 @@ example {x : SeparableClosure ℚ_[2]} (hx : x ^ 2 = -1) :
   have := hL.2.finite
   exact (inf_maximalUnramifiedExtension_eq_bot_iff _).2 hL.2
 
-/-- The ramified `ℚ_2(i)` is not contained in the maximal unramified extension of `ℚ_2`. -/
+/-- The ramified $`\mathbb{Q}_2(i)` is not contained in the maximal unramified extension of
+$`\mathbb{Q}_2`. -/
 private theorem not_adjoin_le_maximalUnramifiedExtension_padicTwo {x : SeparableClosure ℚ_[2]}
     (hx : x ^ 2 = -1) :
     ¬ ℚ_[2]⟮x⟯ ≤ maximalUnramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) := fun h ↦ by
@@ -135,13 +142,13 @@ private theorem not_adjoin_le_maximalUnramifiedExtension_padicTwo {x : Separable
     (adjoin_mem_totallyRamifiedOfDegree_two_padicTwo hx) h
   omega
 
-/-- A square root of `-1` does not lie in `ℚ_4`. -/
+/-- A square root of $`-1` does not lie in $`\mathbb{Q}_4`. -/
 private theorem notMem_unramifiedExtension_two_padicTwo {x : SeparableClosure ℚ_[2]}
     (hx : x ^ 2 = -1) : x ∉ unramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) 2 := fun h ↦
   not_adjoin_le_maximalUnramifiedExtension_padicTwo hx ((adjoin_simple_le_iff.2 h).trans
     (unramifiedExtension_le_maximalUnramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) 2))
 
-/-- **`ℚ_2(ζ_12) = ℚ_4(i)` has degree four** over `ℚ_2`. -/
+/-- *$`\mathbb{Q}_2(\zeta_{12}) = \mathbb{Q}_4(i)` has degree four* over $`\mathbb{Q}_2`. -/
 theorem finrank_unramifiedExtension_two_sup_adjoin_padicTwo {x : SeparableClosure ℚ_[2]}
     (hx : x ^ 2 = -1) :
     Module.finrank ℚ_[2]
@@ -153,8 +160,9 @@ theorem finrank_unramifiedExtension_two_sup_adjoin_padicTwo {x : SeparableClosur
   rw [finrank_sup_adjoin_simple_eq_mul_two _ hx2 (notMem_unramifiedExtension_two_padicTwo hx),
     finrank_unramifiedExtension two_ne_zero]
 
-/-- **`ℚ_2(ζ_12) = ℚ_4(i)` has residue degree two** over `ℚ_2`: its unramified part contains
-`ℚ_4`, and it is not the unramified quartic extension, since it contains the ramified `ℚ_2(i)`. -/
+/-- *$`\mathbb{Q}_2(\zeta_{12}) = \mathbb{Q}_4(i)` has residue degree two* over $`\mathbb{Q}_2`: its
+unramified part contains $`\mathbb{Q}_4`, and it is not the unramified quartic extension, since it
+contains the ramified $`\mathbb{Q}_2(i)`. -/
 theorem inertiaDegree_unramifiedExtension_two_sup_adjoin_padicTwo {x : SeparableClosure ℚ_[2]}
     (hx : x ^ 2 = -1) :
     (unramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) 2 ⊔ ℚ_[2]⟮x⟯ :
@@ -182,7 +190,8 @@ theorem inertiaDegree_unramifiedExtension_two_sup_adjoin_padicTwo {x : Separable
   have := Nat.le_of_dvd four_pos hdvd
   interval_cases L.inertiaDegree <;> omega
 
-/-- `ℚ_2(ζ_12) = ℚ_4(i)` is normal over `ℚ_2`, as the compositum of two quadratic extensions. -/
+/-- $`\mathbb{Q}_2(\zeta_{12}) = \mathbb{Q}_4(i)` is normal over $`\mathbb{Q}_2`, as the compositum
+of two quadratic extensions. -/
 private theorem normal_unramifiedExtension_two_sup_adjoin_padicTwo {x : SeparableClosure ℚ_[2]}
     (hx : x ^ 2 = -1) :
     Normal ℚ_[2] (unramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) 2 ⊔ ℚ_[2]⟮x⟯ :
@@ -191,8 +200,9 @@ private theorem normal_unramifiedExtension_two_sup_adjoin_padicTwo {x : Separabl
     ⟨(mem_totallyRamifiedOfDegree_iff.1 (adjoin_mem_totallyRamifiedOfDegree_two_padicTwo hx)).1⟩
   infer_instance
 
-/-- **The automorphism count for `ℚ_2(ζ_12)`**: `#Aut_{ℚ_2}(ℚ_4(i)) = 4`, since `ℚ_4(i)` is
-Galois over `ℚ_2` of degree `4`. -/
+/-- *The automorphism count for $`\mathbb{Q}_2(\zeta_{12})`*:
+$`\#\operatorname{Aut}_{\mathbb{Q}_2}(\mathbb{Q}_4(i)) = 4`, since $`\mathbb{Q}_4(i)` is Galois over
+$`\mathbb{Q}_2` of degree $`4`. -/
 theorem natCard_algEquiv_unramifiedExtension_two_sup_adjoin_padicTwo
     {x : SeparableClosure ℚ_[2]} (hx : x ^ 2 = -1) :
     Nat.card ((unramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) 2 ⊔ ℚ_[2]⟮x⟯ :
@@ -208,8 +218,8 @@ theorem natCard_algEquiv_unramifiedExtension_two_sup_adjoin_padicTwo
   have : IsGalois ℚ_[2] L := ⟨⟩
   rw [IsGalois.card_aut_eq_finrank, hrank]
 
-/-- **The automorphism count for `ℚ_2(ζ_12)` over its unramified part**: `ℚ_4(i)` has `2`
-automorphisms over `ℚ_4`. -/
+/-- *The automorphism count for $`\mathbb{Q}_2(\zeta_{12})` over its unramified part*:
+$`\mathbb{Q}_4(i)` has $`2` automorphisms over $`\mathbb{Q}_4`. -/
 theorem natCard_algEquiv_extendScalars_unramifiedExtension_two_sup_adjoin_padicTwo
     {x : SeparableClosure ℚ_[2]} (hx : x ^ 2 = -1) :
     Nat.card (extendScalars (unramifiedExtension_inertiaDegree_le
@@ -225,8 +235,8 @@ theorem natCard_algEquiv_extendScalars_unramifiedExtension_two_sup_adjoin_padicT
     finrank_unramifiedExtension_two_sup_adjoin_padicTwo hx,
     inertiaDegree_unramifiedExtension_two_sup_adjoin_padicTwo hx]
 
-/-- **The class of `ℚ_2(ζ_12)` over `ℚ_4` is fixed**: both automorphisms of `ℚ_4` extend to
-`ℚ_4(i)`, so the automorphism count reads `4 = 2 · 2`. -/
+/-- *The class of $`\mathbb{Q}_2(\zeta_{12})` over $`\mathbb{Q}_4` is fixed*: both automorphisms of
+$`\mathbb{Q}_4` extend to $`\mathbb{Q}_4(i)`, so the automorphism count reads $`4 = 2 \cdot 2`. -/
 theorem natCard_extends_unramifiedExtension_two_sup_adjoin_padicTwo
     {x : SeparableClosure ℚ_[2]} (hx : x ^ 2 = -1) :
     Nat.card {τ : unramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2])

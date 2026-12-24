@@ -10,18 +10,22 @@ import Mathlib.Tactic.ComputeDegree
 import TauCeti.LinearAlgebra.QuadraticForm.Arf.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.ExtendScalars
 
-/-!
-# Coordinate scalar extension of `[1, 1]` from `𝔽₂` to `𝔽₄`
+set_option doc.verso true
 
-The binary block `[1, 1] = x² + x y + y²` over `𝔽₂` is the norm form of `𝔽₄ / 𝔽₂`. It is
-anisotropic and nonsingular. Its coordinate scalar extension keeps the mixed term `x y`, so over
-`𝔽₄ = 𝔽₂[ω] / (ω² + ω + 1)` it is again `x² + x y + y²`. That form vanishes at `(ω, 1)`, so scalar
-extension preserves nonsingularity but not anisotropy. Dropping the mixed term would instead give
-`x² + y² = (x + y)²`, which vanishes at `(1, 1)` already over `𝔽₂` and has zero polar form.
+/-!
+# Coordinate scalar extension of $`[1, 1]` from $`\mathbb{F}_2` to $`\mathbb{F}_4`
+
+The binary block $`[1, 1] = x^2 + x y + y^2` over $`\mathbb{F}_2` is the norm form of
+$`\mathbb{F}_4 / \mathbb{F}_2`. It is anisotropic and nonsingular. Its coordinate scalar extension
+keeps the mixed term $`x y`, so over
+$`\mathbb{F}_4 = \mathbb{F}_2[\omega] / (\omega^2 + \omega + 1)` it is again $`x^2 + x y + y^2`.
+That form vanishes at $`(\omega, 1)`, so scalar extension preserves nonsingularity but not
+anisotropy. Dropping the mixed term would instead give $`x^2 + y^2 = (x + y)^2`, which vanishes at
+$`(1, 1)` already over $`\mathbb{F}_2` and has zero polar form.
 
 ## References
 
-* R. Elman, N. Karpenko, A. Merkurjev, *The Algebraic and Geometric Theory of Quadratic Forms*,
+* R. Elman, N. Karpenko, A. Merkurjev, _The Algebraic and Geometric Theory of Quadratic Forms_,
   §7, Example 7.5 and the scalar extension before Lemma 7.15.
 -/
 

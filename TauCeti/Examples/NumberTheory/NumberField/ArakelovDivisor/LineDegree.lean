@@ -7,10 +7,12 @@ module
 
 public import TauCeti.NumberTheory.NumberField.ArakelovDivisor.LineDegree
 
+set_option doc.verso true
+
 /-!
 # The Arakelov degree of the line of an Arakelov divisor: examples
 
-The line `O(D)` of an Arakelov divisor has degree `deg^(D)`; for a principal divisor this is `0`.
+The line $`O(D)` of an Arakelov divisor has degree $`\deg^D`; for a principal divisor this is $`0`.
 -/
 
 public section

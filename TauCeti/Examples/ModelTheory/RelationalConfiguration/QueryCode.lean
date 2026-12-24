@@ -7,13 +7,15 @@ module
 
 import TauCeti.ModelTheory.RelationalConfiguration.QueryCode
 
+set_option doc.verso true
+
 /-!
 # Examples of the query code
 
-The query code reads a configuration through the decoder of `Encodable.ofCountable`, not through
-an enumeration of its own; it pads with `false`, so in the empty language, which has no atoms, it
-is constantly `false`. Changing a configuration at one atom changes its query code exactly at the
-indices decoding to that atom.
+The query code reads a configuration through the decoder of {name}`Encodable.ofCountable`, not
+through an enumeration of its own; it pads with {name}`false`, so in the empty language, which has
+no atoms, it is constantly {name}`false`. Changing a configuration at one atom changes its query
+code exactly at the indices decoding to that atom.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti RelationalConfiguration

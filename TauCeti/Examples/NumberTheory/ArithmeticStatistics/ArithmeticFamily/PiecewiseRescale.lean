@@ -7,13 +7,15 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticStatistics.ArithmeticFamily.PiecewiseRescale
 
+set_option doc.verso true
+
 /-!
 # Example of piecewise rescaling
 
-Order `ℕ` by size, and reorder it by doubling the height of every odd number. The even and the
-odd numbers each make up half of `ℕ` up to `X`, and for the new height the odd numbers count
-with weight `2⁻¹`, so the even numbers have density `(1/2) / (1/2 + 1/4) = 2/3` for the new
-height.
+Order $`\mathbb{N}` by size, and reorder it by doubling the height of every odd number. The even and
+the odd numbers each make up half of $`\mathbb{N}` up to $`X`, and for the new height the odd
+numbers count with weight $`2^{-1}`, so the even numbers have density $`(1/2) / (1/2 + 1/4) = 2/3`
+for the new height.
 -/
 
 public section
@@ -26,7 +28,7 @@ namespace TauCeti.Examples.PiecewiseRescale
 private noncomputable abbrev natFamily : ArithmeticFamily ℕ :=
   @ofNat ℕ id ⟨fun b ↦ finite_Iic b⟩
 
-/-- The height `n` on even and `2 * n` on odd natural numbers. -/
+/-- The height {lean}`n` on even and $`2 \cdot n` on odd natural numbers. -/
 def doubleOdd (n : ℕ) : ℕ := if Even n then n else 2 * n
 
 instance : Northcott doubleOdd :=
@@ -34,7 +36,7 @@ instance : Northcott doubleOdd :=
     simp only [doubleOdd, mem_ofPred_eq] at hn
     split_ifs at hn <;> simp only [mem_Iic] <;> omega⟩
 
-/-- There are `⌊X⌋₊ + 1` natural numbers of size at most `X ≥ 0`. -/
+/-- There are $`\lfloor X\rfloor_+ + 1` natural numbers of size at most $`X \ge 0`. -/
 private theorem count_natFamily_univ {X : ℝ} (hX : 0 ≤ X) :
     natFamily.count univ X = ⌊X⌋₊ + 1 := by
   rw [count_eq_ncard, ← Nat.card_Iic, ← Set.ncard_coe_finset, Finset.coe_Iic]
@@ -42,7 +44,8 @@ private theorem count_natFamily_univ {X : ℝ} (hX : 0 ≤ X) :
   ext n
   simp [Nat.le_floor_iff hX]
 
-/-- The even numbers of size at most `X` are the doubles of the numbers of size at most `X / 2`. -/
+/-- The even numbers of size at most {lean}`X` are the doubles of the numbers of size at most
+$`X / 2`. -/
 private theorem count_natFamily_even (X : ℝ) :
     natFamily.count {n | Even n} X = natFamily.count univ (X / 2) := by
   rw [count_eq_ncard, count_eq_ncard, eq_comm,
@@ -56,7 +59,7 @@ private theorem count_natFamily_even (X : ℝ) :
   · rintro ⟨⟨k, rfl⟩, hk⟩
     exact ⟨k, by push_cast at hk ⊢; linarith, by ring⟩
 
-/-- The natural numbers of size at most `X` make up `X + O(1)`. -/
+/-- The natural numbers of size at most $`X` make up $`X + O(1)`. -/
 private theorem tendsto_count_natFamily_univ :
     Tendsto (fun X ↦ (natFamily.count univ X : ℝ) / X ^ (1 : ℝ)) atTop (𝓝 1) := by
   have h : Tendsto (fun X : ℝ ↦ (⌊X⌋₊ : ℝ) / X + 1 / X) atTop (𝓝 1) := by
@@ -68,7 +71,7 @@ private theorem tendsto_count_natFamily_univ :
   push_cast
   ring
 
-/-- Half of the natural numbers of size at most `X` are even. -/
+/-- Half of the natural numbers of size at most $`X` are even. -/
 private theorem tendsto_count_natFamily_even :
     Tendsto (fun X ↦ (natFamily.count {n | Even n} X : ℝ) / X ^ (1 : ℝ)) atTop (𝓝 (1 / 2)) := by
   refine ((tendsto_count_natFamily_univ.comp (tendsto_id.atTop_div_const two_pos)).div_const
@@ -76,7 +79,7 @@ private theorem tendsto_count_natFamily_even :
   simp only [Function.comp_apply, id_eq, count_natFamily_even, Real.rpow_one]
   ring
 
-/-- Half of the natural numbers of size at most `X` are odd. -/
+/-- Half of the natural numbers of size at most $`X` are odd. -/
 private theorem tendsto_count_natFamily_odd :
     Tendsto (fun X ↦ (natFamily.count {n | Odd n} X : ℝ) / X ^ (1 : ℝ)) atTop (𝓝 (1 / 2)) := by
   have hodd : {n : ℕ | Odd n} = univ \ {n | Even n} := by
@@ -89,7 +92,7 @@ private theorem tendsto_count_natFamily_odd :
   push_cast
   ring
 
-/-- Doubling the height of the odd numbers gives the even numbers density `2 / 3`. -/
+/-- Doubling the height of the odd numbers gives the even numbers density $`2 / 3`. -/
 theorem hasDensity_even_ofNat_doubleOdd :
     (ofNat doubleOdd).HasDensity {n | Even n} univ (2 / 3) := by
   have hdisj : Disjoint {n : ℕ | Even n} {n | Odd n} :=

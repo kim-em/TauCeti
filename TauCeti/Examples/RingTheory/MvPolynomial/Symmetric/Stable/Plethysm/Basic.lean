@@ -8,21 +8,24 @@ module
 public import TauCeti.RingTheory.LambdaRing.Binomial
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.Basic
 
+set_option doc.verso true
+
 /-!
-# The evaluations `ev_a : Λ_ℤ → A` at small elements of λ-rings
+# The evaluations $`ev_a : \Lambda_{\mathbb{Z}} \to A` at small elements of λ-rings
 
-Checks of `TauCeti.SymmetricFunction.plethysm` over `ℤ`, where `f ↦ f[a]` is the evaluation
-`ev_a : Λ_ℤ → A` with `ev_a(eₙ) = λⁿ(a)`:
+Checks of {name}`TauCeti.SymmetricFunction.plethysm` over $`\mathbb{Z}`, where $`f \mapsto f[a]` is
+the evaluation $`ev_a : \Lambda_{\mathbb{Z}} \to A` with $`ev_a(e_n) = \lambda^n(a)`:
 
-* In `ℤ` with the binomial structure and `a = d ≥ 0`: `ev_d(eₙ) = C(d, n)` and `ev_d(pₙ) = d`,
-  and `ev_d` is the evaluation at `d` variables equal to `1`.
-* `a = -1` in binomial `ℤ`: `ev(eₙ) = (-1)ⁿ`, `ev(h₁) = -1`, `ev(hₙ) = 0` for `n ≥ 2` and
-  `ev(pₙ) = -1`. This is not the evaluation at one variable equal to `-1`, which sends `p₂` to `1`.
-* A line element `u` of a pre-λ ring: `ev_u(eₙ) = 0` for `n ≥ 2` and `ev_u(pₙ) = uⁿ`.
+* In $`\mathbb{Z}` with the binomial structure and $`a = d \ge 0`: $`ev_d(e_n) = C(d, n)` and
+  $`ev_d(p_n) = d`, and $`ev_d` is the evaluation at $`d` variables equal to $`1`.
+* $`a = -1` in binomial $`\mathbb{Z}`: $`ev(e_n) = (-1)^n`, $`ev(h_1) = -1`, $`ev(h_n) = 0` for
+  $`n \ge 2` and $`ev(p_n) = -1`. This is not the evaluation at one variable equal to $`-1`, which
+  sends $`p_2` to $`1`.
+* A line element $`u` of a pre-λ ring: $`ev_u(e_n) = 0` for $`n \ge 2` and $`ev_u(p_n) = u^n`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 8.
 -/
 

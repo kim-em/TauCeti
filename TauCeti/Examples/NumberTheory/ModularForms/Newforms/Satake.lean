@@ -9,21 +9,25 @@ public import TauCeti.NumberTheory.ModularForms.Newforms.Satake
 import TauCeti.Examples.NumberTheory.ModularForms.LFunction.Sign
 import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.Primes
 
+set_option doc.verso true
+
 /-!
 # Checks for the Satake parameters
 
-`η(z)² η(11z)²` is a newform of level `11` and weight `2` with trivial character
-(`TauCeti.Examples.FrickeSign.exists_newform_toCuspForm_eq_etaEleven`), and it has `a₁₁ = 1`
-(`TauCeti.Examples.FrickeSign.qExpansion_coeff_eleven_eq_one_of_χ_eq_one`). At the prime `11`
-dividing the level the extended nebentypus vanishes, so its Satake parameters at `11` are `{1, 0}`
-(`HeckeRing.GL2.Newform.satakeParameters_of_not_coprime`), with product `0`, and the Euler factor
-is the linear `1 - x`
-(`HeckeRing.GL2.Newform.prod_map_one_sub_mul_satakeParameters_of_not_coprime`). No pair with
-product `11` is the pair of Satake parameters: inserting `11` for the determinant would make the
+$`\eta(z)^2 \eta(11z)^2` is a newform of level $`11` and weight $`2` with trivial character
+({name}`TauCeti.Examples.FrickeSign.exists_newform_toCuspForm_eq_etaEleven`), and it has
+$`a_{11} = 1` ({name}`TauCeti.Examples.FrickeSign.qExpansion_coeff_eleven_eq_one_of_χ_eq_one`). At
+the prime $`11` dividing the level the extended nebentypus vanishes, so its Satake parameters at
+$`11` are {lean}`({1, 0} : Multiset ℂ)`
+({name}`HeckeRing.GL2.Newform.satakeParameters_of_not_coprime`), with product $`0`, and the Euler
+factor is the linear $`1 - x`
+({name}`HeckeRing.GL2.Newform.prod_map_one_sub_mul_satakeParameters_of_not_coprime`). No pair with
+product $`11` is the pair of Satake parameters: inserting $`11` for the determinant would make the
 factor quadratic.
 
-As `χ(11) = 0`, `a₁₂₁ = a₁₁² - χ(11) · 11 = 1` (`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq`);
-inserting the nonzero value `1` for `χ(11)` would give `1 - 11` instead.
+As $`\chi(11) = 0`, $`a_{121} = a_{11}^2 - \chi(11) \cdot 11 = 1`
+({name}`HeckeRing.GL2.Newform.qExpansion_coeff_prime_sq`); inserting the nonzero value $`1` for
+$`\chi(11)` would give $`1 - 11` instead.
 -/
 
 public section

@@ -8,17 +8,20 @@ module
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 public import TauCeti.NumberTheory.NumberField.Global.Ideles.Haar
 
+set_option doc.verso true
+
 /-!
 # Unit boxes for the normalized Haar measure on the ideles
 
-Example computations of the normalized Haar measure `d^×x` on the ideles
-(`TauCeti.GlobalNumberFields.ideleHaar`) on the unit box `∏_v 𝒪_vˣ × B`, where `B` is `[1, e]` at
-the real places and the annulus `1 ≤ |z| ≤ e` at the complex places:
+Example computations of the normalized Haar measure $`d^\times x` on the ideles
+({name}`TauCeti.GlobalNumberFields.ideleHaar`) on the unit box $`\prod_v \mathcal{O}_v^x \times B`,
+where $`B` is $`[1, e]` at the real places and the annulus $`1 \le |z| \le e` at the complex places:
 
-* over `ℚ`, which has one real place and no complex place, `d^×x(∏_p ℤ_pˣ × [1, e]) = 1`;
-* over `ℚ(i)`, a `4`-th cyclotomic extension of `ℚ` with no real place and one complex place, the
-  mass is `4π` (`2 · 2π · log e`; the density `dx dy / (x² + y²)` without the factor `2` would
-  give `2π`).
+* over $`\mathbb{Q}`, which has one real place and no complex place,
+  $`d^\times x\left(\prod_p \mathbb{Z}_p^\times \times [1, e]\right) = 1`;
+* over $`\mathbb{Q}(i)`, a $`4`-th cyclotomic extension of $`\mathbb{Q}` with no real place and one
+  complex place, the mass is $`4\pi` ($`2 \cdot 2\pi \cdot \log e`; the density
+  $`dx dy / (x^2 + y^2)` without the factor $`2` would give $`2\pi`).
 -/
 
 public section
@@ -31,8 +34,9 @@ open MeasureTheory NumberField NumberField.InfinitePlace NumberField.mixedEmbedd
 namespace TauCeti.GlobalNumberFields
 
 open scoped Classical in
-/-- **The unit box of the ideles over `ℚ`.** `d^×x(∏_p ℤ_pˣ × [1, e]) = 1`: `ℚ` has one real place
-and no complex place. -/
+/-- *The unit box of the ideles over $`\mathbb{Q}`.*
+$`d^\times x\left(\prod_p \mathbb{Z}_p^\times \times [1, e]\right) = 1`: $`\mathbb{Q}` has one real
+place and no complex place. -/
 theorem ideleHaar_rat_box_one_exp_one :
     ideleHaar ℚ (ContinuousMulEquiv.prodUnits _ _ ⁻¹'
         ((fun x : (InfiniteAdeleRing ℚ)ˣ ↦ InfiniteAdeleRing.ringEquiv_mixedSpace ℚ x) ⁻¹'
@@ -45,8 +49,9 @@ theorem ideleHaar_rat_box_one_exp_one :
 variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
 
 open scoped Classical in
-/-- **The unit annulus box of the ideles over `ℚ(i)`.** Over `ℚ(i)`, `d^×x` of `∏_v 𝒪_vˣ` times
-the annulus `1 ≤ |z| ≤ e` at the complex place is `4π`. -/
+/-- *The unit annulus box of the ideles over $`\mathbb{Q}(i)`.* Over $`\mathbb{Q}(i)`, $`d^\times x`
+of $`\prod_v \mathcal{O}_v^x` times the annulus $`1 \le |z| \le e` at the complex place is $`4\pi`.
+-/
 theorem ideleHaar_gaussian_box_one_exp_one :
     ideleHaar K (ContinuousMulEquiv.prodUnits _ _ ⁻¹'
         ((fun x : (InfiniteAdeleRing K)ˣ ↦ InfiniteAdeleRing.ringEquiv_mixedSpace K x) ⁻¹'

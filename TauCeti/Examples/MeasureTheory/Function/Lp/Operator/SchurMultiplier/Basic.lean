@@ -9,20 +9,23 @@ public import TauCeti.Examples.MeasureTheory.Function.Lp.Operator.Integral.Matri
 public import TauCeti.MeasureTheory.Function.Lp.Operator.SchurMultiplier.Basic
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
 
+set_option doc.verso true
+
 /-!
-# Examples: Schur multipliers on `S₂`
+# Examples: Schur multipliers on $`S_2`
 
-These examples check the Schur multiplier `S_M(A) = T_{M · k_A}` of
-`TauCeti.schurMultiplierOperator`.
+These examples check the Schur multiplier $`S_M(A) = T_{M \cdot k_A}` of
+{name}`TauCeti.schurMultiplierOperator`.
 
-* **A `2 × 2` symbol.** On `Fin 2` with counting measure and `M = [[1, 2], [3, 4]]`, `S_M`
-  multiplies the matrix entries entrywise: `⟪δ_i, S_M(A) δ_j⟫ = M(i, j) ⟪δ_i, A δ_j⟫`, so
-  `S_M([[a, b], [c, d]]) = [[a, 2b], [3c, 4d]]`. Its norm on `S₂` is `‖M‖_∞ = 4`, attained at the
-  matrix unit `E₁₁`: `S_M(E₁₁) = 4 E₁₁`.
-* **The diagonal symbol.** When `ν` vanishes on singletons, the indicator `1_{x = y}` of the
-  diagonal is `0` almost everywhere, so its Schur multiplier is `0`: a pointwise definition on the
+* *A $`2 \times 2` symbol.* On {lean}`Fin 2` with counting measure and $`M = [[1, 2], [3, 4]]`,
+  $`S_M` multiplies the matrix entries entrywise:
+  $`\langle \delta_i, S_M(A) \delta_j \rangle = M(i, j) \langle \delta_i, A \delta_j \rangle`, so
+  $`S_M([[a, b], [c, d]]) = [[a, 2b], [3c, 4d]]`. Its norm on $`S_2` is $`\|M\|_{\infty} = 4`,
+  attained at the matrix unit $`E_{11}`: $`S_M(E_{11}) = 4 E_{11}`.
+* *The diagonal symbol.* When $`\nu` vanishes on singletons, the indicator $`1_{x = y}` of the
+  diagonal is $`0` almost everywhere, so its Schur multiplier is $`0`: a pointwise definition on the
   diagonal would act on no Hilbert–Schmidt operator.
-* **The zero measure.** For `μ = ν = 0`, `S_M = 0` and `‖M‖_∞ = 0`.
+* *The zero measure.* For $`\mu = \nu = 0`, $`S_M = 0` and $`\|M\|_{\infty} = 0`.
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace TauCeti.Examples.SchurMultiplier
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The symbol `M = [[1, 2], [3, 4]]` on `Fin 2 × Fin 2`: `M(i, j) = 2 i + j + 1`. -/
+/-- The symbol $`M = [[1, 2], [3, 4]]` on {lean}`Fin 2 × Fin 2`: $`M(i, j) = 2 i + j + 1`. -/
 def symbol : Fin 2 × Fin 2 → 𝕜 := fun z ↦ ((2 * (z.1 : ℕ) + (z.2 : ℕ) + 1 : ℕ) : 𝕜)
 
 theorem iSup_eNorm_symbol : ⨆ z : Fin 2 × Fin 2, ‖symbol (𝕜 := 𝕜) z‖ₑ = 4 := by
@@ -53,15 +56,15 @@ theorem memLp_symbol :
   fin_cases z <;> simp [symbol] <;> norm_num
 
 variable (𝕜) in
-/-- The class of `M = [[1, 2], [3, 4]]` in `L^∞`. -/
+/-- The class of $`M = [[1, 2], [3, 4]]` in $`L^{\infty}`. -/
 def symbolLp : Lp 𝕜 ∞ ((Measure.count : Measure (Fin 2)).prod (Measure.count : Measure (Fin 2))) :=
   memLp_symbol.toLp _
 
 theorem symbolLp_apply (z : Fin 2 × Fin 2) : symbolLp 𝕜 z = symbol z :=
   ae_iff_of_countable.1 (MemLp.coeFn_toLp memLp_symbol) z (by simp)
 
-/-- **Check: `S_M` on `M₂`.** For `M = [[1, 2], [3, 4]]`, `S_M([[a, b], [c, d]])` has entries
-`a, 2b, 3c, 4d`. -/
+/-- *Check: $`S_M` on $`M_2`.* For $`M = [[1, 2], [3, 4]]`, $`S_M([[a, b], [c, d]])` has entries
+$`a, 2b, 3c, 4d`. -/
 theorem inner_countHilbertBasis_schurMultiplierOperator_symbolLp
     (A : SchattenClass 𝕜 2 (Lp 𝕜 2 (Measure.count : Measure (Fin 2)))
       (Lp 𝕜 2 (Measure.count : Measure (Fin 2)))) (i j : Fin 2) :
@@ -73,32 +76,32 @@ theorem inner_countHilbertBasis_schurMultiplierOperator_symbolLp
   rw [SchattenClass.inner_countHilbertBasis_schurMultiplierOperator, symbolLp_apply]
   rfl
 
-/-- `‖M‖_∞ = 4` for `M = [[1, 2], [3, 4]]`. -/
+/-- $`\|M\|_{\infty} = 4` for $`M = [[1, 2], [3, 4]]`. -/
 theorem norm_symbolLp : ‖symbolLp 𝕜‖ = 4 := by
   rw [symbolLp, Lp.norm_toLp, eLpNorm_exponent_top,
     eLpNormEssSup_eq_iSup (fun z ↦ by simp), iSup_eNorm_symbol]
   · simp
   · exact (measurable_of_countable _).aestronglyMeasurable
 
-/-- **Check: the norm of `S_M` on `S₂` is `4`** for `M = [[1, 2], [3, 4]]`. -/
+/-- *Check: the norm of $`S_M` on $`S_2` is $`4`* for $`M = [[1, 2], [3, 4]]`. -/
 theorem norm_schurMultiplierOperator_symbolLp : ‖schurMultiplierOperator (symbolLp 𝕜)‖ = 4 := by
   rw [norm_schurMultiplierOperator, norm_symbolLp]
 
 variable (𝕜) in
-/-- The matrix unit `E_{ab}` on `Fin 2`, as the Hilbert–Schmidt operator of the kernel
-`1_{(a, b)}`. -/
+/-- The matrix unit $`E_{ab}` on {lean}`Fin 2`, as the Hilbert–Schmidt operator of the kernel
+$`1_{(a, b)}`. -/
 def matrixUnit (a b : Fin 2) :
     SchattenClass 𝕜 2 (Lp 𝕜 2 (Measure.count : Measure (Fin 2)))
       (Lp 𝕜 2 (Measure.count : Measure (Fin 2))) :=
   kernelUnitary 𝕜 _ _ (matrixUnitKernel 𝕜 a b)
 
-/-- The kernel of `E_{ab}` is the indicator `1_{(a, b)}`. -/
+/-- The kernel of $`E_{ab}` is the indicator $`1_{(a, b)}`. -/
 @[simp]
 theorem kernel_matrixUnit (a b : Fin 2) :
     SchattenClass.kernel (matrixUnit 𝕜 a b) = matrixUnitKernel 𝕜 a b := by
   rw [matrixUnit, ← kernelUnitary_symm_apply, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **Check: the norm `4` is attained at `E₁₁`**: `S_M(E₁₁) = 4 E₁₁`. -/
+/-- *Check: the norm $`4` is attained at $`E_{11}`*: $`S_M(E_{11}) = 4 E_{11}`. -/
 theorem schurMultiplierOperator_symbolLp_matrixUnit :
     schurMultiplierOperator (symbolLp 𝕜) (matrixUnit 𝕜 1 1) = (4 : 𝕜) • matrixUnit 𝕜 1 1 := by
   refine SchattenClass.kernel_injective (Lp.ext ?_)
@@ -113,10 +116,11 @@ theorem schurMultiplierOperator_symbolLp_matrixUnit :
     simp [symbol]
   · simp [hz]
 
-/-! ### The diagonal symbol -/
+/-! ## The diagonal symbol -/
 
-/-- **Check: the diagonal symbol gives the zero multiplier.** When `ν` vanishes on singletons,
-the indicator of the diagonal is `0` in `L^∞(μ ⊗ ν)`, so its Schur multiplier is `0`. -/
+/-- *Check: the diagonal symbol gives the zero multiplier.* When {lean}`ν` vanishes on singletons,
+the indicator of the diagonal is $`0` in $`L^{\infty}(\mu \otimes \nu)`, so its Schur multiplier is
+$`0`. -/
 theorem schurMultiplierOperator_linftyIndicator_diagonal {α : Type*} [MeasurableSpace α]
     [MeasurableEq α] {μ ν : Measure α} [SigmaFinite μ] [SigmaFinite ν] [NullSingletonClass ν] :
     schurMultiplierOperator (linftyIndicator (μ.prod ν) 𝕜 (Set.diagonal α) measurableSet_diagonal) =
@@ -129,7 +133,7 @@ theorem schurMultiplierOperator_linftyIndicator_diagonal {α : Type*} [Measurabl
 
 /-! ### The zero measure -/
 
-/-- **Check: the zero measure.** For `μ = ν = 0`, `S_M = 0` and `‖M‖_∞ = 0`. -/
+/-- *Check: the zero measure.* For $`\mu = \nu = 0`, $`S_M = 0` and $`\|M\|_{\infty} = 0`. -/
 theorem schurMultiplierOperator_zero_measure {α : Type*} [MeasurableSpace α]
     (M : Lp 𝕜 ∞ ((0 : Measure α).prod (0 : Measure α))) :
     schurMultiplierOperator M = 0 ∧ ‖M‖ = 0 := by

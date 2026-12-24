@@ -7,25 +7,31 @@ module
 
 public import TauCeti.RingTheory.Etale.Torsor.Splitting
 import Mathlib.NumberTheory.Padics.PadicNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests for splitting finite étale algebras by finite étale torsors
 
-Concrete checks for `TauCeti.Algebra.FrameAlgebra.universalFrameEquiv`,
-`TauCeti.Algebra.FrameAlgebra.isFiniteSplit_tensorProduct`, and
-`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`:
+Concrete checks for {name}`TauCeti.Algebra.FrameAlgebra.universalFrameEquiv`,
+{name}`TauCeti.Algebra.FrameAlgebra.isFiniteSplit_tensorProduct`, and
+{name}`TauCeti.Algebra.exists_isFiniteEtaleTorsor_isTotallySplit`:
 
-* For the split algebra `Fin n → A` over any commutative ring `A`, the universal frame is an
-  isomorphism over `FrameAlgebra A (Fin n → A) (Fin n) ≃ₐ[A] (Equiv.Perm (Fin n) → A)`, and at
-  permutation `τ` and slot `i` it evaluates `p ⊗ f` to `(permEquiv A (Fin n) p τ) * f (τ i)`.
-* The cubic algebra `S = ℚ[X] ⧸ (X ^ 3 - 2)` is finite étale of rank `3` over `ℚ`, is not split
-  over `ℚ` (as `2` has `2`-adic valuation `1`, hence no rational cube root), and becomes finite
-  split over its frame algebra `FrameAlgebra ℚ S (Fin 3)`, which is a finite étale
-  `Equiv.Perm (Fin 3)`-torsor over `ℚ` of dimension `6`.
-* Over a ring `A` with an idempotent `e`, the finite étale algebra `A × (A ⧸ (1 - e))` has stalk
-  rank `2` on `D(e)` and `1` outside `D(e)` (so its rank can vary, and is nonconstant when `e` is
-  a nontrivial idempotent), and is totally split after base change to a finite étale torsor over
-  `A`.
+* For the split algebra {forward_lean}`Fin n → A` over any commutative ring $`A`, the universal
+  frame is an isomorphism over
+  $`\operatorname{FrameAlgebra}(A, \operatorname{Fin}(n) \to A, \operatorname{Fin}(n)) \simeq_{A\text{-alg}} (\operatorname{Perm}(\operatorname{Fin}(n)) \to A)`,
+  an $`A`-algebra isomorphism, and at permutation $`\tau` and slot $`i` it evaluates $`p \otimes f`
+  to $`\operatorname{permEquiv}(A, \operatorname{Fin}(n), p, \tau) \cdot f(\tau(i))`.
+* The cubic algebra $`S = \mathbb{Q}[X] / (X^3 - 2)` is finite étale of rank $`3` over
+  $`\mathbb{Q}`, is not split over $`\mathbb{Q}` (as $`2` has $`2`-adic valuation $`1`, hence no
+  rational cube root), and becomes finite split over its frame algebra
+  $`\operatorname{FrameAlgebra}(\mathbb{Q}, S, \operatorname{Fin}(3))`, which is a finite étale
+  {lean}`Equiv.Perm (Fin 3)`-torsor over $`\mathbb{Q}` of dimension $`6`.
+* Over a ring $`A` with an idempotent $`e`, the finite étale algebra $`A \times (A / (1 - e))` has
+  stalk rank $`2` on $`D(e)` and $`1` outside $`D(e)` (so its rank can vary, and is nonconstant when
+  $`e` is a nontrivial idempotent), and is totally split after base change to a finite étale torsor
+  over $`A`.
 * Local-ring, universe-polymorphic, and zero-ring edge cases.
 -/
 
@@ -49,14 +55,14 @@ example (A : Type*) [CommRing A] (n : ℕ) (p : FrameAlgebra A (Fin n → A) (Fi
 
 section CubicOverRat
 
-/-- The monic polynomial `X ^ 3 - 2` over `ℚ`. -/
+/-- The monic polynomial $`X^3 - 2` over $`\mathbb{Q}`. -/
 noncomputable abbrev cubicTwo : ℚ[X] := X ^ 3 - C 2
 
-/-- `X ^ 3 - 2` is monic over `ℚ`. -/
+/-- $`X^3 - 2` is monic over $`\mathbb{Q}`. -/
 theorem monic_cubicTwo : cubicTwo.Monic :=
   monic_X_pow_sub_C (n := 3) (2 : ℚ) (by norm_num)
 
-/-- `ℚ[X] ⧸ (X ^ 3 - 2)` is étale over `ℚ`. -/
+/-- $`\mathbb{Q}[X] / (X^3 - 2)` is étale over $`\mathbb{Q}`. -/
 local instance etale_adjoinRoot_cubicTwo : Algebra.Etale ℚ (AdjoinRoot cubicTwo) :=
   monic_cubicTwo.etale_adjoinRoot_iff.mpr
     (separable_X_pow_sub_C (2 : ℚ) (by norm_num) (by norm_num))

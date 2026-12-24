@@ -7,14 +7,16 @@ module
 
 public import TauCeti.Probability.RandomizedSmoothing.Sharpness
 
+set_option doc.verso true
+
 /-!
 # Checks for the sharpness of the certified radius
 
-For `pA = 3 / 4` and `pB = 1 / 4` two classes suffice: the slab classifier has these class
-probabilities at `x`, the one-sided radius `σ Φ⁻¹ (3 / 4)` is certified, and beyond it the
-second class is strictly more probable along the chosen direction. For `pA = 1 / 2` and
-`pB = 1 / 4` three classes are needed, and for `pA = 2 / 5` and `pB = 1 / 10` seven, five of them
-in the slab: the construction succeeds with that many classes and no classifier with one class
+For $`p_A = 3 / 4` and $`p_B = 1 / 4` two classes suffice: the slab classifier has these class
+probabilities at $`x`, the one-sided radius $`\sigma \Phi^{-1} (3 / 4)` is certified, and beyond it
+the second class is strictly more probable along the chosen direction. For $`p_A = 1 / 2` and
+$`p_B = 1 / 4` three classes are needed, and for $`p_A = 2 / 5` and $`p_B = 1 / 10` seven, five of
+them in the slab: the construction succeeds with that many classes and no classifier with one class
 fewer meets the bounds.
 -/
 

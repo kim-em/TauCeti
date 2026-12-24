@@ -11,21 +11,27 @@ import Mathlib.NumberTheory.Padics.PadicNumbers
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Checks: unramified Galois characters
 
-* `λ(1) = 1`.
-* `λ(q) = χ_ℓ|_{G_K}`: for `ℓ` prime to the residue characteristic, the `ℓ`-adic cyclotomic
-  character is the unramified character of `q`, the cardinality of the residue field.
-* The geometric variant of `λ(q)` takes an arithmetic Frobenius lift `Φ` to `q⁻¹`: `λ(q)(Φ⁻¹)`.
-* `λ(α) mod ℓ = λ(α mod ℓ)` for a unit `α` of `ℤ_ℓ`: every such unit, and every unit of `𝔽_ℓ`,
-  extends to `ℤ̂` (`zHat.lift`, the unit groups being profinite), and reduction modulo `ℓ` is a
-  continuous homomorphism `ℤ_ℓˣ → 𝔽_ℓˣ`, so coefficient change (`comp_unramifiedCharacter`)
-  applies.
-* There is no unramified `ℚ_p^×`-valued character of `G_K` sending an arithmetic Frobenius lift
-  to `p`: it would factor through a continuous character of the compact group `ℤ̂` into `ℚ_pˣ`,
-  which takes values of norm `1`, since the norms of the powers of a value stay bounded, and
-  `‖p‖ = p⁻¹`.
+* $`\lambda(1) = 1`.
+* $`\lambda(q) = \chi_{\ell}|_{G_K}`: for $`\mathcal{l}` prime to the residue characteristic, the
+  $`\mathcal{l}`-adic cyclotomic character is the unramified character of $`q`, the cardinality of
+  the residue field.
+* The geometric variant of $`\lambda(q)` takes an arithmetic Frobenius lift $`\Phi` to $`q^{-1}`:
+  $`\lambda(q)(\Phi^{-1})`.
+* $`\lambda(\alpha) \bmod \ell = \lambda(\alpha \bmod \ell)` for a unit $`\alpha` of
+  $`\mathbb{Z}_{\mathcal{l}}`: every such unit, and every unit of $`\mathbb{F}_{\mathcal{l}}`,
+  extends to $`\hat{\mathbb{Z}}` ({name (full := TauCeti.zHat.lift)}`zHat.lift`, the unit groups
+  being profinite), and reduction modulo $`\mathcal{l}` is a continuous homomorphism
+  $`\mathbb{Z}_{\mathcal{l}}^x \to \mathbb{F}_{\mathcal{l}}^x`, so coefficient change
+  ({name (full := TauCeti.GaloisRep.comp_unramifiedCharacter)}`comp_unramifiedCharacter`) applies.
+* There is no unramified $`\mathbb{Q}_p^\times`-valued character of $`G_K` sending an arithmetic
+  Frobenius lift to $`p`: it would factor through a continuous character of the compact group
+  $`\hat{\mathbb{Z}}` into $`\mathbb{Q}_p^x`, which takes values of norm $`1`, since the norms of
+  the powers of a value stay bounded, and $`\|p\| = p^{-1}`.
 -/
 
 open TauCeti TauCeti.GaloisRep ValuativeRel

@@ -8,19 +8,21 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Form
 
+set_option doc.verso true
+
 /-!
 # The invariant Hermitian form on binary forms in small degree
 
-Checks of `TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Form` in two complex
-variables `x = X 0` and `y = X 1`. Each value below excludes a plausible wrong convention.
+Checks of {module}`TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Form` in two complex
+variables $`x = X_0` and $`y = X_1`. Each value below excludes a plausible wrong convention.
 
-* In degree `0` the unit has squared norm `1`; in degree `2` the monomial `x y` has squared norm
-  `1 / 2`, where the unweighted coefficient form would give `1`, and `x²` and `x y` are
+* In degree $`0` the unit has squared norm $`1`; in degree $`2` the monomial $`x y` has squared norm
+  $`1 / 2`, where the unweighted coefficient form would give $`1`, and $`x^2` and $`x y` are
   orthogonal.
-* The form is conjugate-linear in its first argument: pairing `i x` with `x` gives `-i`, and
-  pairing `x` with `i x` gives `i`.
-* The form of degree `1` vanishes on the nonzero constant `1`: positivity holds on the forms of
-  degree `d` only.
+* The form is conjugate-linear in its first argument: pairing $`i x` with $`x` gives $`-i`, and
+  pairing $`x` with $`i x` gives $`i`.
+* The form of degree $`1` vanishes on the nonzero constant $`1`: positivity holds on the forms of
+  degree $`d` only.
 -/
 
 public section

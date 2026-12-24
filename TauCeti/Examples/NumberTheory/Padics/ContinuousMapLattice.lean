@@ -7,17 +7,20 @@ module
 
 import TauCeti.NumberTheory.Padics.ContinuousMapLattice
 
+set_option doc.verso true
+
 /-!
-# Checks: continuous maps into `V` land in a lattice
+# Checks: continuous maps into $`V` land in a lattice
 
-Checks that continuous maps from a compact space into `V` land in a lattice, for `T = ℤ_p` inside
-`V = ℚ_p`, the `ℤ_p`-span of the basis `1` (Rubin, *Euler Systems*, Appendix B, §2,
-Proposition 2.4).
+Checks that continuous maps from a compact space into $`V` land in a lattice, for
+$`T = \mathbb{Z}_p` inside $`V = \mathbb{Q}_p`, the $`\mathbb{Z}_p`-span of the basis $`1` (Rubin,
+_Euler Systems_, Appendix B, §2, Proposition 2.4).
 
-* For `X = ℤ_p`, the map `x ↦ x / p` lands in `p⁻¹ ℤ_p` and not in `ℤ_p`.
-* Compactness is needed: on the discrete noncompact space `ℕ`, the continuous map `n ↦ p^{-n}`
-  lands in no `p^{-n} ℤ_p`.
-* For empty `X`, both `C(X, ℤ_p)` and `C(X, ℚ_p)` are zero.
+* For $`X = \mathbb{Z}_p`, the map $`x \mapsto x / p` lands in $`p^{-1} \mathbb{Z}_p` and not in
+  $`\mathbb{Z}_p`.
+* Compactness is needed: on the discrete noncompact space $`\mathbb{N}`, the continuous map
+  $`n \mapsto p^{-n}` lands in no $`p^{-n} \mathbb{Z}_p`.
+* For empty $`X`, both $`C(X, \mathbb{Z}_p)` and $`C(X, \mathbb{Q}_p)` are zero.
 -/
 
 variable (p : ℕ) [Fact p.Prime]

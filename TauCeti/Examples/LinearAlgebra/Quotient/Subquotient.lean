@@ -8,11 +8,13 @@ module
 public import TauCeti.LinearAlgebra.Quotient.Subquotient
 import Mathlib.RingTheory.Ideal.Span
 
+set_option doc.verso true
+
 /-!
 # Subquotients of a module: reference values
 
-In the subquotient `(2) / (4)` of the ideals of `ℤ`, the class of `2` is nonzero, the class of `6`
-equals the class of `2`, and the class of `4` vanishes.
+In the subquotient $`(2) / (4)` of the ideals of $`\mathbb{Z}`, the class of $`2` is nonzero, the
+class of $`6` equals the class of $`2`, and the class of $`4` vanishes.
 -/
 
 public section

@@ -18,22 +18,25 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Rademacher.Basic
 import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples for the smoothing condition
 
 For independent identically distributed summands,
-`TauCeti.Probability.exists_integrable_norm_charFun_pow_iff` relates integrable powers of the
+{name}`TauCeti.Probability.exists_integrable_norm_charFun_pow_iff` relates integrable powers of the
 characteristic function to bounded densities of partial sums. See Bobkov and Marsiglietti,
-*Asymptotic behavior of Rényi entropy in the central limit theorem*, §2, following (2.1).
+_Asymptotic behavior of Rényi entropy in the central limit theorem_, §2, following (2.1).
 
-* The uniform law on `[-1, 1]` has a bounded density, but its characteristic function only
+* The uniform law on $`[-1, 1]` has a bounded density, but its characteristic function only
   becomes integrable on squaring.
 * For Rademacher signs both sides fail. Even without independence the sums are integer valued.
-* Repeating a single variable with density `|x|^(-1/3) / 3` on `[-1, 1]` separates the two
-  conditions. Plancherel gives a square-integrable characteristic function, but dilation
-  preserves the singularity in every positive-time sum. This gives
-  `TauCeti.Examples.Smoothing.exists_identDistrib_integrable_norm_charFun_sq_no_bounded_density_sum`.
+* Repeating a single variable with density $`|x|^{-1/3} / 3` on $`[-1, 1]` separates the two
+  conditions. Plancherel gives a square-integrable characteristic function, but dilation preserves
+  the singularity in every positive-time sum. This gives
+  {forward}`TauCeti.Examples.Smoothing.exists_identDistrib_integrable_norm_charFun_sq_no_bounded_density_sum`.
 -/
 
 public section

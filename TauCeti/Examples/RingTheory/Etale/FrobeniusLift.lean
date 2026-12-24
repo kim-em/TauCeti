@@ -15,25 +15,28 @@ import TauCeti.RingTheory.DeltaRing.Completion
 import TauCeti.RingTheory.Etale.Idempotent
 import TauCeti.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Checks for the completed étale Frobenius
 
-These checks compute `TauCeti.DeltaRing.IsFrobeniusLift.completedEtaleFrobenius` in examples, and
-show that neither étaleness nor the completion can be dropped.
+These checks compute {name}`TauCeti.DeltaRing.IsFrobeniusLift.completedEtaleFrobenius` in examples,
+and show that neither étaleness nor the completion can be dropped.
 
-* The `p`-adic completion of a formally étale `ℤ`-algebra `R` has exactly one Frobenius lift. For
-  `R = ℤ × ℤ` it is the identity. If `i ∈ R` is a square root of `-1`, as in `R = ℤ[i, 1 / 2]`, then
-  it sends `i` to `-i` at the prime `3`, which is inert in `ℤ[i]`, and fixes `i` at the prime `5`,
-  which splits. If `p` is invertible in `R`, the completion is zero.
-* The ring `ℤ[i]` is ramified at `2`, and its `2`-adic completion has no Frobenius lift.
-* The smooth `ℤ`-algebra `ℤ[t]` is not étale, and its `p`-adic completion has two different
-  Frobenius lifts, extending `t ↦ t ^ p` and `t ↦ t ^ p + p`.
-* The Frobenius lift `t ↦ t ^ p` of `ℤ[t]` does not extend to the étale `ℤ[t]`-algebra
-  `ℤ[t, 1 / (1 - t)]`. It extends to its completion, where `1 / (1 - t)` goes to
-  `1 / (1 - t ^ p)`.
-* The map `ℤ[t] → ℤ` with `t ↦ 0` is not flat, and it intertwines `t ↦ t ^ p` with the identity. At
-  `p = 2` both paths around the naturality square send `t + 2` to `2`. This is not the square of the
-  image of `t + 2`, which is `4`.
+* The $`p`-adic completion of a formally étale $`\mathbb{Z}`-algebra $`R` has exactly one Frobenius
+  lift. For $`R = \mathbb{Z} \times \mathbb{Z}` it is the identity. If $`i \in R` is a square root
+  of $`-1`, as in $`R = \mathbb{Z}[i, 1 / 2]`, then it sends $`i` to $`-i` at the prime $`3`, which
+  is inert in $`\mathbb{Z}[i]`, and fixes $`i` at the prime $`5`, which splits. If $`p` is
+  invertible in $`R`, the completion is zero.
+* The ring $`\mathbb{Z}[i]` is ramified at $`2`, and its $`2`-adic completion has no Frobenius lift.
+* The smooth $`\mathbb{Z}`-algebra $`\mathbb{Z}[t]` is not étale, and its $`p`-adic completion has
+  two different Frobenius lifts, extending $`t \mapsto t^p` and $`t \mapsto t^p + p`.
+* The Frobenius lift $`t \mapsto t^p` of $`\mathbb{Z}[t]` does not extend to the étale
+  $`\mathbb{Z}[t]`-algebra $`\mathbb{Z}[t, 1 / (1 - t)]`. It extends to its completion, where
+  $`1 / (1 - t)` goes to $`1 / (1 - t^p)`.
+* The map $`\mathbb{Z}[t] \to \mathbb{Z}` with $`t \mapsto 0` is not flat, and it intertwines
+  $`t \mapsto t^p` with the identity. At $`p = 2` both paths around the naturality square send
+  $`t + 2` to $`2`. This is not the square of the image of $`t + 2`, which is $`4`.
 -/
 
 public section
@@ -109,7 +112,7 @@ end Int
 
 section Polynomial
 
-/-- The map `t ↦ t ^ p` is a Frobenius lift of `ℤ[t]`. -/
+/-- The map $`t \mapsto t^p` is a Frobenius lift of $`\mathbb{Z}[t]`. -/
 theorem isFrobeniusLift_expand : IsFrobeniusLift p (expand ℤ p : ℤ[X] →+* ℤ[X]) := by
   have h : eval₂RingHom (C.comp (RingHom.id ℤ)) (X ^ p) = (expand ℤ p : ℤ[X] →+* ℤ[X]) :=
     ringHom_ext (by simp) (by simp)
@@ -179,22 +182,23 @@ end Away
 
 section Naturality
 
-/-- The map of `p`-adic completions induced by the map `ℤ[t] → ℤ` with `t ↦ 0`. -/
+/-- The map of {lean}`p`-adic completions induced by the map $`\mathbb{Z}[t] \to \mathbb{Z}` with
+$`t \mapsto 0`. -/
 noncomputable def completedEvalZero :
     AdicCompletion (span {(p : ℤ[X])}) ℤ[X] →+* AdicCompletion (span {(p : ℤ)}) ℤ :=
   AdicCompletion.liftOfComplete (J := span {(p : AdicCompletion (span {(p : ℤ)}) ℤ)})
     ((algebraMap ℤ _).comp (evalRingHom 0)) (map_span_natCast _ p).le
 
 omit hp in
-/-- The induced map sends a polynomial `f` to `f(0)`. -/
+/-- The induced map sends a polynomial {lean}`f` to $`f(0)`. -/
 @[simp]
 theorem completedEvalZero_algebraMap (f : ℤ[X]) :
     completedEvalZero p (algebraMap ℤ[X] _ f) = algebraMap ℤ _ (f.eval 0) := by
   rw [completedEvalZero, AdicCompletion.liftOfComplete_algebraMap, RingHom.comp_apply,
     coe_evalRingHom]
 
-/-- The map induced by `ℤ[t] → ℤ`, `t ↦ 0`, intertwines the completed étale Frobenius maps,
-although `ℤ` is not flat over `ℤ[t]`. -/
+/-- The map induced by $`\mathbb{Z}[t] \to \mathbb{Z}`, $`t \mapsto 0`, intertwines the completed
+étale Frobenius maps, although $`\mathbb{Z}` is not flat over $`\mathbb{Z}[t]`. -/
 theorem semiconj_completedEvalZero :
     Semiconj (completedEvalZero p) ((isFrobeniusLift_expand p).completedEtaleFrobenius ℤ[X])
       (isFrobeniusLift_id_int.completedEtaleFrobenius ℤ) :=

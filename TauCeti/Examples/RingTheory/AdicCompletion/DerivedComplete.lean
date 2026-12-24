@@ -8,14 +8,17 @@ module
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete
 
+set_option doc.verso true
+
 /-!
 # Checks for derived completeness of modules
 
-These examples exercise derived `p`-completeness over the `p`-adic integers. The ring `ℤ_[p]` and
-every product of copies of it are derived `p`-complete, but the countable direct sum is not,
-although each of its summands is. Derived completeness is therefore not a condition that can be
-tested summand by summand. Placed in a single degree of the derived category `D(ℤ_[p])`, `ℤ_[p]`
-is derived `p`-complete (degree zero) and `⊕_ℕ ℤ_[p]` is not (degree one).
+These examples exercise derived $`p`-completeness over the $`p`-adic integers. The ring
+$`\mathbb{Z}_p` and every product of copies of it are derived $`p`-complete, but the countable
+direct sum is not, although each of its summands is. Derived completeness is therefore not a
+condition that can be tested summand by summand. Placed in a single degree of the derived category
+$`D(\mathbb{Z}_p)`, $`\mathbb{Z}_p` is derived $`p`-complete (degree zero) and
+$`\bigoplus_{\mathbb{N}} \mathbb{Z}_p` is not (degree one).
 -/
 
 universe w

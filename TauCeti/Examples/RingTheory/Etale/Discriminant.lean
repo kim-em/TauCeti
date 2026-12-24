@@ -8,27 +8,30 @@ module
 import Mathlib.RingTheory.Ideal.Int
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import TauCeti.Algebra.QuadraticAlgebra.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests for the discriminant criterion on quadratic algebras
 
-`QuadraticAlgebra R a b` is `R[x] ⧸ (x² - b x - a)`, free over `R` with basis `1, x`, and the
-discriminant of this basis is `b² + 4a` (`Algebra.discr_quadraticAlgebra`). By the discriminant
-criterion it is étale over `R` exactly when this discriminant is a unit
-(`QuadraticAlgebra.etale_iff_isUnit_discr`).
+{forward_lean}`QuadraticAlgebra R a b` is $`R[x] / (x^2 - b x - a)`, free over $`R` with basis
+$`1, x`, and the discriminant of this basis is $`b^2 + 4a` ({name}`Algebra.discr_quadraticAlgebra`).
+By the discriminant criterion it is étale over $`R` exactly when this discriminant is a unit
+({name}`QuadraticAlgebra.etale_iff_isUnit_discr`).
 
-* The dual numbers `k[x] ⧸ (x²)` over a field `k` have discriminant `0`, so they are not étale over
-  `k`. This holds in every characteristic, including two.
-* Over the localization `ℤ_(p)` of `ℤ` at an odd prime `p`, written as any `A` with
-  `IsLocalization.AtPrime A (p)`, the algebra `A[x] ⧸ (x² - d)` has discriminant `4d`. It is étale
-  when `d` is a unit, and it is not étale when `d = p`.
+* The dual numbers $`k[x] / (x^2)` over a field $`k` have discriminant $`0`, so they are not étale
+  over $`k`. This holds in every characteristic, including two.
+* Over the localization $`\mathbb{Z}_p` of $`\mathbb{Z}` at an odd prime $`p`, written as any $`A`
+  with {name}`IsLocalization.AtPrime` $`A` $`(p)`, the algebra $`A[x] / (x^2 - d)` has discriminant
+  $`4d`. It is étale when $`d` is a unit, and it is not étale when $`d = p`.
 -/
 
 open QuadraticAlgebra
 
 namespace TauCeti
 
-/-- *test_discr_dual_numbers*: over a field `k`, the dual numbers `k[x] ⧸ (x²)` with basis `1, x`
+/-- _test_discr_dual_numbers_: over a field `k`, the dual numbers `k[x] ⧸ (x²)` with basis `1, x`
 have discriminant `0` and are not étale over `k`. -/
 example (k : Type*) [Field k] :
     Algebra.discr k (basis (0 : k) 0) = 0 ∧ ¬ Algebra.Etale k (QuadraticAlgebra k 0 0) := by
@@ -40,7 +43,7 @@ example (k : Type*) [Field k] :
 variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A]
   [IsLocalization.AtPrime A (Ideal.span {(p : ℤ)})]
 
-/-- *test_discr_quadratic*: for an odd prime `p`, a unit `d` of `ℤ_(p)` and the algebra
+/-- _test_discr_quadratic_: for an odd prime `p`, a unit `d` of `ℤ_(p)` and the algebra
 `ℤ_(p)[x] ⧸ (x² - d)` with basis `1, x`, the discriminant is `4d`, a unit, and the algebra is
 étale over `ℤ_(p)`. -/
 example (hp : p ≠ 2) {d : A} (hd : IsUnit d) :
@@ -57,7 +60,7 @@ example (hp : p ≠ 2) {d : A} (hd : IsUnit d) :
   exact ⟨by rw [Algebra.discr_quadraticAlgebra, hdiscr], h4.mul hd,
     etale_iff_isUnit_discr.mpr (hdiscr ▸ h4.mul hd)⟩
 
-/-- *test_discr_quadratic*: for a prime `p` and the algebra `ℤ_(p)[x] ⧸ (x² - p)` with basis `1, x`,
+/-- _test_discr_quadratic_: for a prime `p` and the algebra `ℤ_(p)[x] ⧸ (x² - p)` with basis `1, x`,
 the discriminant is `4p`, which is not a unit, and the algebra is not étale over `ℤ_(p)`. -/
 example : Algebra.discr A (basis (p : A) 0) = 4 * p ∧ ¬ IsUnit (4 * p : A) ∧
     ¬ Algebra.Etale A (QuadraticAlgebra A (p : A) 0) := by

@@ -10,27 +10,38 @@ import TauCeti.ModelTheory.Infinitary.LanguageMap
 import TauCeti.ModelTheory.Infinitary.QuantifierRank
 import TauCeti.ModelTheory.Infinitary.Subst.Bounds
 
+set_option doc.verso true
+
 /-!
 # Regression examples: language maps on infinitary formulas
 
 These examples exercise the action of language maps on infinitary formulas from a downstream
 module, through public statements only:
 
-* adding constants preserves truth: an `L_{ω₁ω}` sentence of `L` holds in an `L`-structure exactly
-  when its image holds in an `L[[ℕ]]`-expansion of it, however the constants are interpreted;
+* adding constants preserves truth: an $`L_{\omega_1\omega}` sentence of $`L` holds in an
+  $`L`-structure exactly when its image holds in an $`L[[\mathbb{N}]]`-expansion of it, however the
+  constants are interpreted;
 * consequently, the truth of the image does not depend on the interpretation of the constants;
 * a relation symbol mapped by a language map is read in the target structure, with no expansion
   hypothesis;
 * a language map commutes with embedding a finitary formula, weakening it and transporting it to
   another carrier, all at once;
-* a language map between languages in arbitrary universes commutes with substituting function
-  terms into a formula built with the binary connectives and closed by `alls`;
-* language maps and language equivalences commute with mixed free/bound `relabel`, `exs`,
-  `exsLast`, `toFormula` and `inst`, and preserve atomicity, quantifier rank and free-variable
-  support;
-* `addConstants` preserves `constantSupport` and commutes with `constantsVarsEquiv` and
-  `abstractConst`, while `lhomWithConstantsMap` maps `constantSupport` to its image and translates
-  `constantsVarsEquiv` into variable substitution.
+* a language map between languages in arbitrary universes commutes with substituting function terms
+  into a formula built with the binary connectives and closed by
+  {name}`FirstOrder.Language.BoundedFormulaInf.alls`;
+* language maps and language equivalences commute with mixed free/bound
+  {name}`TauCeti.BoundedFormulaInf.relabel`, {name}`FirstOrder.Language.BoundedFormulaInf.exs`,
+  {name}`FirstOrder.Language.BoundedFormulaInf.exsLast`,
+  {name}`FirstOrder.Language.BoundedFormulaInf.toFormula` and
+  {name}`FirstOrder.Language.BoundedFormulaInf.inst`, and preserve atomicity, quantifier rank and
+  free-variable support;
+* {name}`FirstOrder.Language.LHom.addConstants` preserves
+  {name}`FirstOrder.Language.BoundedFormulaInf.constantSupport` and commutes with
+  {name}`FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv` and
+  {name}`FirstOrder.Language.BoundedFormulaInf.abstractConst`, while
+  {name}`FirstOrder.Language.lhomWithConstantsMap` maps
+  {name}`FirstOrder.Language.BoundedFormulaInf.constantSupport` to its image and translates
+  {name}`FirstOrder.Language.BoundedFormulaInf.constantsVarsEquiv` into variable substitution.
 -/
 
 universe u v u' v' uι w

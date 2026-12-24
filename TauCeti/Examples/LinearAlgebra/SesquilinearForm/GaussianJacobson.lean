@@ -10,20 +10,25 @@ public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Dual
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Isometry
 import TauCeti.NumberTheory.SumTwoSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hermitian lines over `ℚ(i)`: `⟨1⟩ ≇ ⟨3⟩`
+# Hermitian lines over $`\mathbb{Q}(i)`: $`\langle 1\rangle \not\cong \langle 3\rangle`
 
-Over `E = ℚ(i)`, modelled as `QuadraticAlgebra ℚ (-1) 0` with its conjugation, let `⟨a⟩` be the
-hermitian line `E` with the form `star x * a * y` (`TauCeti.SignedHermitianSpace.line`). Two lines
-`⟨a⟩`, `⟨b⟩` are isometric exactly when `a / b` is a norm. Here:
+Over $`E = \mathbb{Q}(i)`, modelled as {lean}`QuadraticAlgebra ℚ (-1) 0` with its conjugation, let
+$`\langle a\rangle` be the hermitian line {forward (full := TauCeti.GaussianJacobsonExamples.E)}`E`
+with the form $`\operatorname{star}(x) \cdot a \cdot y` ({name}`TauCeti.SignedHermitianSpace.line`).
+Two lines $`\langle a\rangle`, $`\langle b\rangle` are isometric exactly when $`a / b` is a norm.
+Here:
 
-* `3` is not a sum of two rational squares (a sum of two rational squares has even valuation at
-  every prime `≡ 3 mod 4`, `Rat.even_padicValRat_sq_add_sq`, while `3` has valuation `1` at `3`),
-  so `3` is not a norm from `ℚ(i)`;
-* hence `⟨1⟩` and `⟨3⟩` are not isometric over `ℚ(i)`;
-* and their trace forms `x² + y²` and `3x² + 3y²` are not equivalent over `ℚ`, since the second
-  represents `3` and the first does not.
+* $`3` is not a sum of two rational squares (a sum of two rational squares has even valuation at
+  every prime $`\equiv 3 \pmod 4`, {name}`Rat.even_padicValRat_sq_add_sq`, while $`3` has valuation
+  $`1` at $`3`), so $`3` is not a norm from $`\mathbb{Q}(i)`;
+* hence $`\langle1\rangle` and $`\langle3\rangle` are not isometric over $`\mathbb{Q}(i)`;
+* and their trace forms $`x^2 + y^2` and $`3x^2 + 3y^2` are not equivalent over $`\mathbb{Q}`, since
+  the second represents $`3` and the first does not.
 
 This illustrates Jacobson's theorem that hermitian forms over a quadratic extension are classified
 by their trace forms: here both the lines and their trace forms are inequivalent.
@@ -35,14 +40,15 @@ open TauCeti SignedHermitianSpace
 
 namespace TauCeti.GaussianJacobsonExamples
 
-/-- `-1` is not a square in `ℚ`, so `QuadraticAlgebra ℚ (-1) 0` is the field `ℚ(i)`. -/
+/-- $`-1` is not a square in $`\mathbb{Q}`, so {lean}`QuadraticAlgebra ℚ (-1) 0` is the field
+$`\mathbb{Q}(i)`. -/
 local instance instFactNotIsSquareNegOneRat : Fact (¬ IsSquare (-1 : ℚ)) :=
   ⟨fun ⟨r, hr⟩ ↦ by nlinarith [mul_self_nonneg r]⟩
 
-/-- The Gaussian rationals `ℚ(i)`. -/
+/-- The Gaussian rationals $`\mathbb{Q}(i)`. -/
 abbrev E : Type := QuadraticAlgebra ℚ (-1) 0
 
-/-- `3` is not a norm from `ℚ(i)`. -/
+/-- $`3` is not a norm from $`\mathbb{Q}(i)`. -/
 theorem norm_ne_three (x : E) : QuadraticAlgebra.norm x ≠ 3 := by
   intro h
   rw [QuadraticAlgebra.norm_def] at h
@@ -51,11 +57,13 @@ theorem norm_ne_three (x : E) : QuadraticAlgebra.norm x ≠ 3 := by
     show (3 : ℚ) = (3 : ℕ) by norm_num, padicValRat.self (by norm_num)] at hv
   exact Int.not_even_one hv
 
-/-- The hermitian line `⟨a⟩` over `ℚ(i)`, for a nonzero rational `a`. -/
+/-- The hermitian line $`\langle a\rangle` over $`\mathbb{Q}(i)`, for a nonzero rational {lean}`a`.
+-/
 noncomputable abbrev lineQ (a : ℚ) (ha : a ≠ 0) : SignedHermitianSpace E E (starRingEnd E) 1 :=
   line (a : E) (by simp) (mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast ha))
 
-/-- **`⟨1⟩` and `⟨3⟩` are not isometric over `ℚ(i)`**, since `3` is not a norm. -/
+/-- *$`\langle1\rangle` and $`\langle3\rangle` are not isometric over $`\mathbb{Q}(i)`*, since $`3`
+is not a norm. -/
 theorem not_equivalent_lineQ_one_three :
     ¬ Equivalent (lineQ 1 one_ne_zero) (lineQ 3 three_ne_zero) := by
   intro hequiv
@@ -74,8 +82,8 @@ theorem not_equivalent_lineQ_one_three :
   rw [QuadraticAlgebra.algebraMap_norm_eq_mul_star, star_mul', hs, map_ofNat]
   linear_combination 3 * h
 
-/-- **The trace forms `x² + y²` and `3x² + 3y²` are not equivalent over `ℚ`**: the second
-represents `3` and the first does not. -/
+/-- *The trace forms $`x^2 + y^2` and $`3x^2 + 3y^2` are not equivalent over $`\mathbb{Q}`*: the
+second represents $`3` and the first does not. -/
 theorem not_equivalent_weightedSumSquares_one_three :
     ¬ (QuadraticMap.weightedSumSquares ℚ ![(1 : ℚ), 1]).Equivalent
       (QuadraticMap.weightedSumSquares ℚ ![(3 : ℚ), 3]) := by

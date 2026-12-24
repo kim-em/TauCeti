@@ -9,15 +9,17 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.RepresentationTheory.Smooth.Transpose
 
+set_option doc.verso true
+
 /-!
 # Examples for the transpose right action
 
-The right representation `v • g = ρ (gᵀ) v` attached to a smooth representation `ρ` of `GL n R`
-is neither the contragredient nor a twist by inverse transpose. A diagonal matrix acts on the
-right exactly as it acts on the left (inverse transpose would act by the inverse diagonal
-matrix), and the upper unipotent matrix `[[1, b], [0, 1]]` acts on the right as the lower
-unipotent matrix `[[1, 0], [b, 1]]` acts on the left. Converting to a right representation and
-back gives the original action, with no determinant factor.
+The right representation $`v \cdot g = \rho (g^T) v` attached to a smooth representation $`\rho` of
+$`\operatorname{GL}(n, R)` is neither the contragredient nor a twist by inverse transpose. A
+diagonal matrix acts on the right exactly as it acts on the left (inverse transpose would act by the
+inverse diagonal matrix), and the upper unipotent matrix $`[[1, b], [0, 1]]` acts on the right as
+the lower unipotent matrix $`[[1, 0], [b, 1]]` acts on the left. Converting to a right
+representation and back gives the original action, with no determinant factor.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 import Mathlib.ModelTheory.Graph
 import TauCeti.ModelTheory.Infinitary.GraphTranslation.Polarity
 
+set_option doc.verso true
+
 /-!
 # Regression examples: signed relation occurrences and polarity monotonicity
 
@@ -15,25 +17,42 @@ These examples exercise the signed occurrence calculus, polarity monotonicity, n
 pullback, and graph-translation polarity preservation from a downstream module, through public
 statements only:
 
-* **Infinitary graph reachability is upward monotone in the edge relation.** The countable
-  disjunction `⋁_{k : ℕ} walkInf k` of `k`-step walks in `Language.graph` has no negative relation
-  occurrences (`negativeRelationsIn = ∅`), so `BoundedFormulaInf.realize_mono_of_signed` transfers
-  it from `G.structure` to `G'.structure` whenever `G ≤ G'`.
-* **Maximum-degree bounds are downward monotone in the edge relation.** The sentence
-  `∀ x y z, adj(x, y) → adj(x, z) → y = z` has no positive relation occurrences
-  (`positiveRelationsIn = ∅`), so `SentenceInf.realize_mono_of_signed` transfers it from
-  `G'.structure` to `G.structure` whenever `G ≤ G'`.
-* **Signed separation along a non-injective language homomorphism.** Folding `L.sum L` onto `L`
-  via `(LHom.id L).sumElim (LHom.id L)` lets
-  `LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset` split any `L`-formula `φ` into a
-  formula of `L.sum L` whose positive relation occurrences lie in the left summand and whose
-  negative relation occurrences lie in the right summand.
-* **Lyndon's relational-to-functional vocabulary transfer.** Across `relationalize`, `graphAxioms`,
-  `relSym_inter`, and `backTranslate`, any graph-language sentence whose signed relation
-  occurrences lie in those shared by `(graphAxioms F).conjunction hF ⊓ φ.relationalize` and
-  `((graphAxioms F).conjunction hF).imp ψ.relationalize` back-translates to an `L`-sentence whose
-  signed relation occurrences lie in `φ.relationsInSigned s ∩ ψ.relationsInSigned s` at both
-  polarities.
+* *Infinitary graph reachability is upward monotone in the edge relation.* The countable disjunction
+  $`\bigvee_{k \in \mathbb{N}} \operatorname{walkInf}(k)` of $`k`-step walks in
+  {name (full := FirstOrder.Language.graph)}`Language.graph` has no negative relation occurrences
+  ({name (full := FirstOrder.Language.BoundedFormulaInf.negativeRelationsIn)}`negativeRelationsIn`
+  is $`\emptyset`), so
+  {name (full := FirstOrder.Language.BoundedFormulaInf.realize_mono_of_signed)}`BoundedFormulaInf.realize_mono_of_signed`
+  transfers it from {name (scope := "Mathlib.ModelTheory.Graph")}`SimpleGraph.structure` of $`G` to
+  {name (scope := "Mathlib.ModelTheory.Graph")}`SimpleGraph.structure` of $`G'` whenever
+  $`G \le G'`.
+* *Maximum-degree bounds are downward monotone in the edge relation.* The sentence
+  $`\forall x\, y\, z,\ \operatorname{adj}(x, y) \to \operatorname{adj}(x, z) \to y = z` has no
+  positive relation occurrences
+  ({name (full := FirstOrder.Language.BoundedFormulaInf.positiveRelationsIn)}`positiveRelationsIn`
+  is $`\emptyset`), so
+  {name (full := FirstOrder.Language.SentenceInf.realize_mono_of_signed)}`SentenceInf.realize_mono_of_signed`
+  transfers it from {name (scope := "Mathlib.ModelTheory.Graph")}`SimpleGraph.structure` of $`G'` to
+  {name (scope := "Mathlib.ModelTheory.Graph")}`SimpleGraph.structure` of $`G` whenever $`G \le G'`.
+* *Signed separation along a non-injective language homomorphism.* Folding
+  {name (full := FirstOrder.Language.sum)}`Language.sum` of $`L` with $`L` onto $`L` via
+  {forward_lean (ns := FirstOrder.Language)}`(LHom.id L).sumElim (LHom.id L)` lets
+  {name (full := FirstOrder.Language.LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset)}`LHom.exists_eq_onBoundedFormulaInf_of_relationsInSigned_subset`
+  split any $`L`-formula $`\varphi` into a formula of
+  {forward_lean (ns := FirstOrder.Language)}`L.sum L` whose positive relation occurrences lie in
+  the left summand and whose negative relation occurrences lie in the right summand.
+* *Lyndon's relational-to-functional vocabulary transfer.* Across
+  {name (full := FirstOrder.Language.BoundedFormulaInf.relationalize)}`relationalize`,
+  {name (full := FirstOrder.Language.graphAxioms)}`graphAxioms`,
+  {name (full := FirstOrder.Language.relSym_inter)}`relSym_inter`, and
+  {name (full := FirstOrder.Language.BoundedFormulaInf.backTranslate)}`backTranslate`, any
+  graph-language sentence whose signed relation occurrences lie in those shared by
+  $`\operatorname{conjunction}(\operatorname{graphAxioms}(F)) \sqcap \operatorname{relationalize}(\varphi)`
+  and
+  $`\operatorname{conjunction}(\operatorname{graphAxioms}(F)) \to \operatorname{relationalize}(\psi)`
+  back-translates to an $`L`-sentence whose signed relation occurrences lie in
+  $`\operatorname{relationsInSigned}(\varphi, s) \cap \operatorname{relationsInSigned}(\psi, s)` at
+  both polarities.
 -/
 
 universe u v uα uι

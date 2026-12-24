@@ -13,28 +13,31 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.PDF
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Support
 import TauCeti.Probability.Distributions.Uniform.Ball.Support
 
+set_option doc.verso true
+
 /-!
 # Examples: logarithmic potentials and the circular law in small cases
 
-Checks for the logarithmic potential `MeasureTheory.Measure.logarithmicPotential`, Girko's
-hermitization `Matrix.logarithmicPotential_eigenvalueMeasure_eq_log_norm_det`, and the circular
-law `TauCeti.Probability.circularLaw`.
+Checks for the logarithmic potential {name}`MeasureTheory.Measure.logarithmicPotential`, Girko's
+hermitization {name}`Matrix.logarithmicPotential_eigenvalueMeasure_eq_log_norm_det`, and the
+circular law {name}`TauCeti.Probability.circularLaw`.
 
-* The potential of the point mass at `0` is `log ‖z‖`.
-* The potential of the circular law is `(‖z‖² - 1)/2` inside the unit disc and `log ‖z‖` outside.
-  Inside, its Laplacian is `2 = 2π · π⁻¹`, that is `2π` times the density `π⁻¹` of the circular
-  law, as `Δ U_μ = 2π μ` predicts; outside the closed disc it is harmonic.
-* For `A = diag(a, b)` the potential of the eigenvalue measure at `z` is
-  `(log ‖a - z‖ + log ‖b - z‖)/2`. When `z` is neither `a` nor `b` this is
-  `log ‖det (A - z • 1)‖ / 2`, as the hermitization identity predicts.
-* A complex Ginibre matrix of size `1` has the Dirac mass at its entry as eigenvalue measure. The
+* The potential of the point mass at $`0` is $`\log \|z\|`.
+* The potential of the circular law is $`(\|z\|^2 - 1)/2` inside the unit disc and $`\log \|z\|`
+  outside. Inside, its Laplacian is $`2 = 2\pi \cdot \pi^{-1}`, that is $`2\pi` times the density
+  $`\pi^{-1}` of the circular law, as $`\Delta U_{\mu} = 2\pi \mu` predicts; outside the closed disc
+  it is harmonic.
+* For $`A = \operatorname{diag}(a, b)` the potential of the eigenvalue measure at $`z` is
+  $`(\log \|a - z\| + \log \|b - z\|)/2`. When $`z` is neither $`a` nor $`b` this is
+  $`\log \|\det (A - z \cdot 1)\| / 2`, as the hermitization identity predicts.
+* A complex Ginibre matrix of size $`1` has the Dirac mass at its entry as eigenvalue measure. The
   expected eigenvalue measure is the law of the entry, the standard proper complex Gaussian, with
-  density `π⁻¹ exp(-‖z‖²)`. Its support is the whole plane, while the circular law is supported
-  on the closed unit disc, so for `n = 1` it is not yet the circular law.
+  density $`\pi^{-1} \exp(-\|z\|^2)`. Its support is the whole plane, while the circular law is
+  supported on the closed unit disc, so for $`n = 1` it is not yet the circular law.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.8.
 -/
 
@@ -80,8 +83,8 @@ example {z : ℂ} (hz : 1 < ‖z‖) : Δ circularLaw.logarithmicPotential z = 0
 
 /-! ### A diagonal matrix of size two -/
 
-/-- The potential of the eigenvalue measure of `diag(a, b)` averages the logarithmic kernels at
-`a` and `b`. -/
+/-- The potential of the eigenvalue measure of $`\operatorname{diag}(a, b)` averages the logarithmic
+kernels at {lean}`a` and {lean}`b`. -/
 theorem logarithmicPotential_eigenvalueMeasure_diagonal_fin_two (a b z : ℂ) :
     ((diagonal ![a, b]).eigenvalueMeasure : Measure ℂ).logarithmicPotential z =
       (Real.log ‖a - z‖ + Real.log ‖b - z‖) / 2 := by

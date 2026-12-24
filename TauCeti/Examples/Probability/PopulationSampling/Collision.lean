@@ -10,35 +10,38 @@ public import TauCeti.Probability.Exchangeability.FiniteDeFinetti
 public import TauCeti.Probability.Exchangeability.PermutedPopulation
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Worked examples: sampling deterministic populations and the exact collision bound
 
-Draw `m` values from a population of `n` values, once without replacement
-(`sampleWithoutReplacement`) and once with replacement (`sampleWithReplacement`), and write
-`p = n.descFactorial m / n ^ m` for the probability that a uniform index map is injective. Every
-event has the same probability under the two laws up to the collision probability `1 - p`, in
-either direction, and for distinct population values the all-distinct event attains this error.
-These examples evaluate the general results in small cases.
+Draw $`m` values from a population of $`n` values, once without replacement
+({name}`TauCeti.Probability.sampleWithoutReplacement`) and once with replacement
+({name}`TauCeti.Probability.sampleWithReplacement`), and write
+$`p = \operatorname{descFactorial}(n, m) / n^m` for the probability that a uniform index map is
+injective. Every event has the same probability under the two laws up to the collision probability
+$`1 - p`, in either direction, and for distinct population values the all-distinct event attains
+this error. These examples evaluate the general results in small cases.
 
 * Sampling a population of three distinct values twice gives each of the six injective words
-  mass `1/6` without replacement and each of the nine words mass `1/9` with replacement. A
+  mass $`1/6` without replacement and each of the nine words mass $`1/9` with replacement. A
   constant observation of a sampled population leaves the total mass on the constant word.
-* For `n = 3`, `m = 2` the uniform index map is injective with probability `6/9`. For `n = 2`,
-  `m = 3` it never is. When there is no index map at all (`n = 0`, `m = 1`) the uniform law is
-  zero, so the collision mass is `0` rather than `1 - p = 1`.
-* For `n = 3`, `m = 2` and distinct values, the all-distinct event has masses `1` and `2/3`, so
-  the exact error `1/3` is attained. For `n = 4`, `m = 3` the exact error is `5/8`, below the
-  union bound `choose 3 2 / 4 = 3/4`.
-* For a process exchangeable at `n = 2` the two-term prefix law is within `1/2` of the
-  with-replacement sample, and a uniformly random ordering of two distinct values attains `1/2`.
-  For one term the error is `0` and the two laws agree.
-* For samples of size at most one, `p = 1` and the two sampling laws of a distinct-valued
-  population are at excess `0`. The all-distinct event must be measurable for the error to be
-  attained: under the trivial σ-algebra it is not, and the excess drops to `0`.
+* For $`n = 3`, $`m = 2` the uniform index map is injective with probability $`6/9`. For $`n = 2`,
+  $`m = 3` it never is. When there is no index map at all ($`n = 0`, $`m = 1`) the uniform law is
+  zero, so the collision mass is $`0` rather than $`1 - p = 1`.
+* For $`n = 3`, $`m = 2` and distinct values, the all-distinct event has masses $`1` and $`2/3`, so
+  the exact error $`1/3` is attained. For $`n = 4`, $`m = 3` the exact error is $`5/8`, below the
+  union bound $`\binom{3}{2} / 4 = 3/4`.
+* For a process exchangeable at $`n = 2` the two-term prefix law is within $`1/2` of the
+  with-replacement sample, and a uniformly random ordering of two distinct values attains $`1/2`.
+  For one term the error is $`0` and the two laws agree.
+* For samples of size at most one, $`p = 1` and the two sampling laws of a distinct-valued
+  population are at excess $`0`. The all-distinct event must be measurable for the error to be
+  attained: under the trivial σ-algebra it is not, and the excess drops to $`0`.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764, Theorem 13.
 -/
 
@@ -127,7 +130,7 @@ example :
   sampleWithoutReplacement_dirac_injective_apply_eq_one injective_id (Fin.castLEEmb (by decide))
     .of_discrete
 
-/-- For three distinct values sampled twice, the all-distinct event has mass `2/3` with
+/-- For three distinct values sampled twice, the all-distinct event has mass $`2/3` with
 replacement. -/
 theorem sampleWithReplacement_dirac_id_fin_three_injective_apply_eq :
     sampleWithReplacement (ι := Fin 2) (Measure.dirac (id : Fin 3 → Fin 3))
@@ -148,7 +151,7 @@ example :
     ENNReal.div_add_div_same, show (2 : ℝ≥0∞) + 1 = 3 by norm_num,
     ENNReal.div_self (by norm_num) (by norm_num)]
 
-/-- For `n = 4`, `m = 3` the collision probability is `1 - 24/64 = 5/8`. -/
+/-- For $`n = 4`, $`m = 3` the collision probability is $`1 - 24/64 = 5/8`. -/
 theorem one_sub_descFactorial_div_pow_four_three :
     1 - (Fintype.card (Fin 4)).descFactorial (Fintype.card (Fin 3)) /
       (Fintype.card (Fin 4) : ℝ≥0∞) ^ Fintype.card (Fin 3) = 5 / 8 := by
@@ -176,7 +179,7 @@ example : (5 / 8 : ℝ≥0∞) <
 
 /-! ### Exact-collision finite de Finetti -/
 
-/-- For `n = m = 2` the collision probability is `1 - 2/4 = 1/2`. -/
+/-- For $`n = m = 2` the collision probability is $`1 - 2/4 = 1/2`. -/
 theorem one_sub_descFactorial_div_pow_two_two :
     1 - (Nat.descFactorial 2 2 : ℝ≥0∞) / (2 : ℝ≥0∞) ^ 2 = 1 / 2 := by
   rw [← ENNReal.toReal_eq_toReal_iff' (by simp [ENNReal.sub_eq_top_iff]) (by simp),

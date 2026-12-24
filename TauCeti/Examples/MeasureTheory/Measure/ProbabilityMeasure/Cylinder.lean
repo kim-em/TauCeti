@@ -10,28 +10,33 @@ public import Mathlib.Probability.UniformOn
 public import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cylinder
 
+set_option doc.verso true
+
 /-!
 # Checks: the weak topology on spaces of configurations
 
-These examples check the weak topology on probability measures on sets of `Bool`-valued
-configurations indexed by `ℤ`: the full shift, the finitely supported configurations, and the two
-constant configurations. They illustrate that weak convergence can be tested on
-correlation functions, that one-point functions do not determine a measure, that point masses on a
-non-closed set of configurations can converge to a point mass outside it, and that the product of
-trivial σ-algebras is too coarse for the weak topology:
+These examples check the weak topology on probability measures on sets of {name}`Bool`-valued
+configurations indexed by $`\mathbb{Z}`: the full shift, the finitely supported configurations, and
+the two constant configurations. They illustrate that weak convergence can be tested on correlation
+functions, that one-point functions do not determine a measure, that point masses on a non-closed
+set of configurations can converge to a point mass outside it, and that the product of trivial
+σ-algebras is too coarse for the weak topology:
 
-* the point masses at the indicators of `[n, ∞)` converge to the point mass at the zero
+* the point masses at the indicators of $`[n, \infty)` converge to the point mass at the zero
   configuration, through convergence of all correlation functions;
-* the Bernoulli product `Bern(1/2)^{⊗ℤ}` and the mixture `(δ_0 + δ_1)/2` of the two constant
-  configurations have the same one-point functions `1/2` but two-point functions `1/4` and `1/2`
-  at `{0, 1}`, so one-point functions do not determine the measure;
-* the set of finitely supported configurations is not closed: the point masses at the indicators
-  of `[0, n]` converge to the point mass at the indicator of `[0, ∞)`, and they have no limit among
-  the probability measures on the finitely supported configurations;
-* with the trivial σ-algebra on `Bool`, the product σ-algebra on `ℤ → Bool` is trivial, its trace
-  on the two constant configurations does not contain the clopen set `{one'}` and differs from the
-  Borel σ-algebra, and the two point masses there coincide; with the discrete σ-algebra the
-  trace is the Borel σ-algebra and `(δ_zero' + δ_one')/2` gives `{one'}` mass `1/2`.
+* the Bernoulli product $`\operatorname{Bern}(1/2)^{\otimes \mathbb{Z}}` and the mixture
+  $`(\delta_0 + \delta_1)/2` of the two constant configurations have the same one-point functions
+  $`1/2` but two-point functions $`1/4` and $`1/2` at $`\{0, 1\}`, so one-point functions do not
+  determine the measure;
+* the set of finitely supported configurations is not closed: the point masses at the indicators of
+  $`[0, n]` converge to the point mass at the indicator of $`[0, \infty)`, and they have no limit
+  among the probability measures on the finitely supported configurations;
+* with the trivial σ-algebra on {name}`Bool`, the product σ-algebra on {lean}`ℤ → Bool` is trivial,
+  its trace on the two constant configurations does not contain the clopen set
+  {forward_lean (ns := TauCeti.Examples.WeakTopologyConfigurations)}`({one'} : Set _)` and differs
+  from the Borel σ-algebra, and the two point masses there coincide; with the discrete σ-algebra the
+  trace is the Borel σ-algebra and $`(\delta_{\mathrm{zero}'} + \delta_{\mathrm{one}'})/2` gives
+  {forward_lean (ns := TauCeti.Examples.WeakTopologyConfigurations)}`({one'} : Set _)` mass $`1/2`.
 -/
 
 open MeasureTheory Filter Topology Set SymbolicDynamics ProbabilityTheory
@@ -41,7 +46,7 @@ public noncomputable section
 
 namespace TauCeti.Examples.WeakTopologyConfigurations
 
-/-- A configuration as a point of the full shift `univ`. -/
+/-- A configuration as a point of the full shift {name}`univ`. -/
 def pt (x : ℤ → Bool) : (univ : Set (ℤ → Bool)) := ⟨x, mem_univ x⟩
 
 private theorem measurable_pt : Measurable pt :=
@@ -61,15 +66,18 @@ example : Tendsto (fun n : ℕ => diracProba (pt fun i => decide ((n : ℤ) ≤ 
     have h2 : ¬ ∀ j ∈ F, decide ((n : ℤ) ≤ j) = true := fun h => this (by simpa using h i hi)
     simp only [h1, h2, ite_false]
 
-/-- The two-sided Bernoulli product `Bern(1/2)^{⊗ℤ}`. -/
+/-- The two-sided Bernoulli product $`\operatorname{Bern}(1/2)^{\otimes \mathbb{Z}}`. -/
 def bernoulliProduct : ProbabilityMeasure (ℤ → Bool) :=
   ⟨Measure.infinitePi fun _ : ℤ => uniformOn (univ : Set Bool), inferInstance⟩
 
-/-- The two-sided Bernoulli product `Bern(1/2)^{⊗ℤ}`, as a measure on the full shift `univ`. -/
+/-- The two-sided Bernoulli product $`\operatorname{Bern}(1/2)^{\otimes \mathbb{Z}}`, as a measure
+on the full shift {name}`univ`.
+-/
 def bernoulliHalf : ProbabilityMeasure (univ : Set (ℤ → Bool)) :=
   bernoulliProduct.map pt
 
-/-- The mixture `(δ_0 + δ_1)/2` of the point masses at the two constant configurations. -/
+/-- The mixture $`(\delta_0 + \delta_1)/2` of the point masses at the two constant configurations.
+-/
 def constMix : ProbabilityMeasure (univ : Set (ℤ → Bool)) :=
   ProbabilityMeasure.convexComb ENNReal.inv_two_add_inv_two
     (diracProba (pt fun _ => false)) (diracProba (pt fun _ => true))
@@ -109,10 +117,10 @@ example : (∀ i : ℤ, bernoulliHalf.correlationFunction {i} = 2⁻¹ ∧
 /-- The finitely supported configurations. -/
 def finSupp : Set (ℤ → Bool) := {x | {i | x i = true}.Finite}
 
-/-- The indicator of `[0, n]`. -/
+/-- The indicator of $`[0, n]`. -/
 def segment (n : ℕ) : ℤ → Bool := fun i => decide (0 ≤ i ∧ i ≤ n)
 
-/-- The indicator of `[0, ∞)`. -/
+/-- The indicator of $`[0, \infty)`. -/
 def halfLine : ℤ → Bool := fun i => decide (0 ≤ i)
 
 private theorem segment_mem (n : ℕ) : segment n ∈ finSupp :=
@@ -171,10 +179,11 @@ def constants : Set (ℤ → Bool) := {fun _ => false, fun _ => true}
 /-- The zero configuration. -/
 def zero' : constants := ⟨fun _ => false, by simp [constants]⟩
 
-/-- The constant configuration `1`. -/
+/-- The constant configuration $`1`. -/
 def one' : constants := ⟨fun _ => true, by simp [constants]⟩
 
-/-- The trace on the constant configurations of the product of trivial σ-algebras on `Bool`. -/
+/-- The trace on the constant configurations of the product of trivial σ-algebras on {name}`Bool`.
+-/
 abbrev trivialTrace : MeasurableSpace constants :=
   (@MeasurableSpace.pi ℤ (fun _ => Bool) fun _ => ⊥).comap (↑)
 

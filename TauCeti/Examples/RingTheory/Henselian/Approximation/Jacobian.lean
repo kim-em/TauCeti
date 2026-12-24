@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.Henselian.Approximation.Jacobian
 public import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Computations with Elkik's presentation Jacobian ideal
 
 These importing examples distinguish empty and zero presentations from a unit equation,
 compute the derivative ideal of a hypersurface, and exhibit strict growth under reduction
-of coefficients. The non-zero-divisor `X^2 - 1` over `ZMod 2` has vanishing derivative
+of coefficients. The non-zero-divisor $`X^2 - 1` over {lean}`ZMod 2` has vanishing derivative
 and zero Elkik ideal.
 -/
 

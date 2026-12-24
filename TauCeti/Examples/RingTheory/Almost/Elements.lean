@@ -7,26 +7,31 @@ module
 
 import TauCeti.RingTheory.Almost.Elements
 
+set_option doc.verso true
+
 /-!
-# Examples of almost elements and of the left adjoint `M ↦ M_!`
+# Examples of almost elements and of the left adjoint $`M \mapsto M_!`
 
-These examples test the functor of almost elements `TauCeti.Almost.Module.elements S`, the functor
-`TauCeti.Almost.Module.shriek S` and their adjunctions with almostification:
+These examples test the functor of almost elements {name}`TauCeti.Almost.Module.elements` applied to
+$`S`, the functor {name}`TauCeti.Almost.Module.shriek` applied to $`S` and their adjunctions with
+almostification:
 
-* the unit `x ↦ (1 ↦ x)^a` sends a scalar `r` to `r • 𝟙` of `V^a`, in particular `1 : ℤ` to the
-  identity of `ℤ^a` for the classical setup, and the unit of `adjElements` is a natural isomorphism
-  for the classical setup;
-* for every setup with `m ≠ V`, the unit `V ⧸ m → ((V ⧸ m)^a)_*` is not injective, although it is an
-  almost isomorphism: almost elements of `N^a` are not elements of `N`;
-* for the zero setup every module of almost elements and every `M_!` is zero, so `(ℤ^a)_!` is not
-  isomorphic to `ℤ`, while for the classical setup the counit `(N^a)_! → N` is an isomorphism;
-* `(N^a)_! ≅ m~ ⊗[V] N`, so `(V^a)_! ≅ m~`, and under this isomorphism the counit is the action
-  map;
+* the unit $`x \mapsto (1 \mapsto x)^a` sends a scalar $`r` to $`r \cdot 𝟙` of $`V^a`, in particular
+  $`1 : \mathbb{Z}` to the identity of $`\mathbb{Z}^a` for the classical setup, and the unit of
+  {name (full := TauCeti.Almost.Module.adjElements)}`adjElements` is a natural isomorphism for the
+  classical setup;
+* for every setup with $`m \ne V`, the unit $`V / m \to ((V / m)^a)_*` is not injective, although it
+  is an almost isomorphism: almost elements of $`N^a` are not elements of $`N`;
+* for the zero setup every module of almost elements and every $`M_!` is zero, so
+  $`(\mathbb{Z}^a)_!` is not isomorphic to $`\mathbb{Z}`, while for the classical setup the counit
+  $`(N^a)_! \to N` is an isomorphism;
+* $`(N^a)_! \cong \tilde{m} \otimes_V N`, so $`(V^a)_! \cong \tilde{m}`, and under this isomorphism
+  the counit is the action map;
 * the category of almost modules is complete, cocomplete and has enough injectives.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2.
 -/
 
 open CategoryTheory Limits TensorProduct TauCeti.Almost TauCeti.Almost.BasicSetup
@@ -90,7 +95,7 @@ example (S : BasicSetup V) :
 example (S : BasicSetup V) : IsIso (adjElements S).counit :=
   inferInstance
 
-/-! ### The left adjoint `M ↦ M_!` -/
+/-! ### The left adjoint $`M \mapsto M_!` -/
 
 -- `(N^a)_! ≅ m~ ⊗[V] N`.
 noncomputable example (S : BasicSetup V) (N : ModuleCat V) :

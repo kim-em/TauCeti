@@ -7,27 +7,29 @@ module
 
 public import TauCeti.NumberTheory.GeometryOfNumbers.BoxMinima
 
+set_option doc.verso true
+
 /-!
 # Successive minima of the standard lattice for explicit boxes
 
-Concrete values of the successive minima `ZLattice.successiveMin` and of their natural-index
-extension `ZLattice.successiveMinNat`, read off from the minima of weighted boxes and
-cross-polytopes (`ZLattice.successiveMin_box`, `ZLattice.successiveMin_pi_box`,
-`ZLattice.successiveMin_pi_crosspolytope`).
+Concrete values of the successive minima {name}`ZLattice.successiveMin` and of their natural-index
+extension {name}`ZLattice.successiveMinNat`, read off from the minima of weighted boxes and
+cross-polytopes ({name}`ZLattice.successiveMin_box`, {name}`ZLattice.successiveMin_pi_box`,
+{name}`ZLattice.successiveMin_pi_crosspolytope`).
 
-* For `ℤ ⊆ ℝ` and `[-2, 2]` the only minimum is `1 / 2`: a body twice as long needs half the
-  dilation to reach the lattice vector `1`.
-* For `ℤ²` and the box `K₂₃ = [-1/2, 1/2] × [-1/3, 1/3]` the minima are `2` and `3`, and the same
-  holds for the cross-polytope `2 |x₀| + 3 |x₁| ≤ 1`, although its area is `1 / 3` rather than
-  `2 / 3`. The minima depend on more than the volume of the body.
+* For $`\mathbb{Z} \subseteq \mathbb{R}` and $`[-2, 2]` the only minimum is $`1 / 2`: a body twice
+  as long needs half the dilation to reach the lattice vector $`1`.
+* For $`\mathbb{Z}^2` and the box $`K_{23} = [-1/2, 1/2] \times [-1/3, 1/3]` the minima are $`2` and
+  $`3`, and the same holds for the cross-polytope $`2 |x_0| + 3 |x_1| \le 1`, although its area is
+  $`1 / 3` rather than $`2 / 3`. The minima depend on more than the volume of the body.
 * The natural-index extension of the minima is zero-based and vanishes from the dimension on. For
-  `ℤ²` and `K₂₃` its values at `0, 1, 2` are `2, 3, 0`, and for `ℤ⁶` and the box with weights
-  `1, …, 6` its value at `2` is the third minimum, `3`.
-* For `ℤⁿ` and the cube `[-1, 1]ⁿ` every minimum is `1`.
+  $`\mathbb{Z}^2` and $`K_{23}` its values at $`0, 1, 2` are $`2, 3, 0`, and for $`\mathbb{Z}^6` and
+  the box with weights $`1, \ldots, 6` its value at $`2` is the third minimum, $`3`.
+* For $`\mathbb{Z}^n` and the cube $`[-1, 1]^n` every minimum is $`1`.
 
 ## References
 
-* J.-H. Evertse, *Diophantine approximation, Chapter 2: Geometry of numbers*, lecture notes,
+* J.-H. Evertse, _Diophantine approximation, Chapter 2: Geometry of numbers_, lecture notes,
   Leiden University, 2023, §2.3, the definition of successive minima and Examples 2 and 3.
 -/
 
@@ -37,7 +39,8 @@ open Module Submodule ZLattice
 
 namespace TauCeti.BoxMinimaExample
 
-/-- For the lattice `ℤ ⊆ ℝ` and the interval `[-2, 2]`, the first minimum is `1 / 2`. -/
+/-- For the lattice $`\mathbb{Z} \subseteq \mathbb{R}` and the interval $`[-2, 2]`, the first
+minimum is $`1 / 2`. -/
 theorem successiveMin_int_Icc {K : ConvexBody ℝ} (hK : (K : Set ℝ) = Set.Icc (-2) 2) :
     successiveMin (span ℤ {(1 : ℝ)}) K ⟨0, by simp⟩ = 1 / 2 := by
   -- `[-2, 2]` is the box of weight `1 / 2` for the basis `1` of `ℝ`.
@@ -49,8 +52,8 @@ theorem successiveMin_int_Icc {K : ConvexBody ℝ} (hK : (K : Set ℝ) = Set.Icc
     simp only [hK, Set.mem_Icc, Set.mem_ofPred_eq]
     simp [← abs_le, inv_mul_le_iff₀ (by norm_num : (0 : ℝ) < 2)]
 
-/-- For the lattice `ℤ²` and the box `[-1/2, 1/2] × [-1/3, 1/3]`, the successive minima are `2`
-and `3`. -/
+/-- For the lattice $`\mathbb{Z}^2` and the box $`[-1/2, 1/2] \times [-1/3, 1/3]`, the successive
+minima are $`2` and $`3`. -/
 theorem successiveMin_box_two_three {K : ConvexBody (Fin 2 → ℝ)}
     (hK : (K : Set (Fin 2 → ℝ)) = {x | 2 * |x 0| ≤ 1 ∧ 3 * |x 1| ≤ 1}) :
     successiveMin (span ℤ (Set.range (Pi.basisFun ℝ (Fin 2)))) K ⟨0, by simp⟩ = 2 ∧
@@ -61,8 +64,8 @@ theorem successiveMin_box_two_three {K : ConvexBody (Fin 2 → ℝ)}
   have h := successiveMin_pi_box (fun _ ↦ by positivity) (fun i j hij ↦ by simpa using hij) hK'
   exact ⟨by norm_num [h], by norm_num [h]⟩
 
-/-- For the lattice `ℤ²` and the cross-polytope `2 |x₀| + 3 |x₁| ≤ 1`, the successive minima are
-`2` and `3`, as for the box `[-1/2, 1/2] × [-1/3, 1/3]`. -/
+/-- For the lattice $`\mathbb{Z}^2` and the cross-polytope $`2 |x_0| + 3 |x_1| \le 1`, the
+successive minima are $`2` and $`3`, as for the box $`[-1/2, 1/2] \times [-1/3, 1/3]`. -/
 theorem successiveMin_crosspolytope_two_three {K : ConvexBody (Fin 2 → ℝ)}
     (hK : (K : Set (Fin 2 → ℝ)) = {x | 2 * |x 0| + 3 * |x 1| ≤ 1}) :
     successiveMin (span ℤ (Set.range (Pi.basisFun ℝ (Fin 2)))) K ⟨0, by simp⟩ = 2 ∧
@@ -74,9 +77,9 @@ theorem successiveMin_crosspolytope_two_three {K : ConvexBody (Fin 2 → ℝ)}
     (fun i j hij ↦ by simpa using hij) hK'
   exact ⟨by norm_num [h], by norm_num [h]⟩
 
-/-- For the lattice `ℤ²` and the box `[-1/2, 1/2] × [-1/3, 1/3]`, the natural-index extension of
-the successive minima takes the values `2, 3, 0` at `0, 1, 2`: the index `2` is the dimension, not a
-third minimum. -/
+/-- For the lattice $`\mathbb{Z}^2` and the box $`[-1/2, 1/2] \times [-1/3, 1/3]`, the natural-index
+extension of the successive minima takes the values $`2, 3, 0` at $`0, 1, 2`: the index $`2` is the
+dimension, not a third minimum. -/
 theorem successiveMinNat_box_two_three {K : ConvexBody (Fin 2 → ℝ)}
     (hK : (K : Set (Fin 2 → ℝ)) = {x | 2 * |x 0| ≤ 1 ∧ 3 * |x 1| ≤ 1}) :
     successiveMinNat (span ℤ (Set.range (Pi.basisFun ℝ (Fin 2)))) K 0 = 2 ∧
@@ -87,8 +90,8 @@ theorem successiveMinNat_box_two_three {K : ConvexBody (Fin 2 → ℝ)}
   · rwa [successiveMinNat_of_lt _ _ (by simp)]
   · rwa [successiveMinNat_of_lt _ _ (by simp)]
 
-/-- For the lattice `ℤ⁶` and the box with weights `1, …, 6`, the natural index `2 = 2 * 1` denotes
-the third successive minimum, which is `3`. -/
+/-- For the lattice $`\mathbb{Z}^6` and the box with weights $`1, \ldots, 6`, the natural index
+$`2 = 2 \cdot 1` denotes the third successive minimum, which is $`3`. -/
 theorem successiveMinNat_box_six {K : ConvexBody (Fin 6 → ℝ)}
     (hK : (K : Set (Fin 6 → ℝ)) = {x | ∀ j : Fin 6, ((j : ℕ) + 1 : ℝ) * |x j| ≤ 1}) :
     successiveMinNat (span ℤ (Set.range (Pi.basisFun ℝ (Fin 6)))) K (2 * 1) = 3 := by
@@ -102,7 +105,7 @@ example (L : Submodule ℤ (Fin 6 → ℝ)) (K : ConvexBody (Fin 6 → ℝ)) :
     successiveMinNat L K (2 * 3) = 0 :=
   successiveMinNat_of_le L K (by simp)
 
-/-- For the lattice `ℤⁿ` and the cube `[-1, 1]ⁿ`, every successive minimum is `1`. -/
+/-- For the lattice $`\mathbb{Z}^n` and the cube $`[-1, 1]^n`, every successive minimum is $`1`. -/
 theorem successiveMin_cube {n : ℕ} {K : ConvexBody (Fin n → ℝ)}
     (hK : (K : Set (Fin n → ℝ)) = {x | ∀ j, |x j| ≤ 1}) (i : Fin (finrank ℝ (Fin n → ℝ))) :
     successiveMin (span ℤ (Set.range (Pi.basisFun ℝ (Fin n)))) K i = 1 :=

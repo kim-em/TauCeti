@@ -11,13 +11,15 @@ public import TauCeti.LinearAlgebra.Matrix.Metzler
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Uniformized matrices of a two-state rate matrix
 
-For the Q-matrix `Q = [[-2, 2], [1, -1]]`, whose largest total jump rate is `2`, the uniformized
-matrix at the rate `r = 2` is the stochastic matrix `[[0, 1], [1/2, 1/2]]`, while at the rate
-`r = 1` it is `[[-1, 2], [1, 0]]`, which has a negative entry and is not stochastic. The rate must
-be at least every total jump rate. For `Q = 0` the uniformized matrix is `1` at every rate.
+For the Q-matrix $`Q = [[-2, 2], [1, -1]]`, whose largest total jump rate is $`2`, the uniformized
+matrix at the rate $`r = 2` is the stochastic matrix $`[[0, 1], [1/2, 1/2]]`, while at the rate
+$`r = 1` it is $`[[-1, 2], [1, 0]]`, which has a negative entry and is not stochastic. The rate must
+be at least every total jump rate. For $`Q = 0` the uniformized matrix is $`1` at every rate.
 -/
 
 public section
@@ -26,10 +28,10 @@ open Matrix
 
 namespace TauCeti.UniformizedExamples
 
-/-- The two-state rate matrix `[[-2, 2], [1, -1]]`. -/
+/-- The two-state rate matrix $`[[-2, 2], [1, -1]]`. -/
 abbrev Q₂ : Matrix (Fin 2) (Fin 2) ℝ := !![-2, 2; 1, -1]
 
-/-- The two-state rate matrix `Q₂` is a Q-matrix. -/
+/-- The two-state rate matrix {name}`Q₂` is a Q-matrix. -/
 theorem isQMatrix_Q₂ : Q₂.IsQMatrix :=
   ⟨isMetzler_iff.mpr fun i j hij ↦ by fin_cases i <;> fin_cases j <;> simp_all,
     fun i ↦ by fin_cases i <;> simp [Fin.sum_univ_two]⟩

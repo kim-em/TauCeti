@@ -7,13 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.SU2.UnitaryModel
 
-/-!
-# Checks for the unitary model of `Symᵈ(ℂ²)`
+set_option doc.verso true
 
-Sanity checks of the magnetic quantum numbers `TauCeti.SU2.magneticWeight`, the invariant norms
-`TauCeti.SU2.monomialNorm` and the rescaling `TauCeti.SU2.monomialScale` in low spin, and of the
-torus action in the unitary model `TauCeti.SU2.unitaryModel`, in Edmonds's convention
-(*Angular Momentum in Quantum Mechanics*, §4.1): the index `i` carries `m = i - d / 2`.
+/-!
+# Checks for the unitary model of $`\operatorname{Sym}^d(\mathbb{C}^2)`
+
+Sanity checks of the magnetic quantum numbers {name}`TauCeti.SU2.magneticWeight`, the invariant
+norms {name}`TauCeti.SU2.monomialNorm` and the rescaling {name}`TauCeti.SU2.monomialScale` in low
+spin, and of the torus action in the unitary model {name}`TauCeti.SU2.unitaryModel`, in Edmonds's
+convention (_Angular Momentum in Quantum Mechanics_, §4.1): the index $`i` carries $`m = i - d / 2`.
 -/
 
 public section

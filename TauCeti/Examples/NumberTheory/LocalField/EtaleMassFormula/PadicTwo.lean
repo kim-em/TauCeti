@@ -8,39 +8,46 @@ module
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.Main
 public import TauCeti.NumberTheory.LocalField.MassFormula.Quadratic.PadicTwo
 import TauCeti.FieldTheory.IntermediateField.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the étale mass in degree two over `ℚ_2`
+# Checks: the étale mass in degree two over $`\mathbb{Q}_2`
 
-Checks of Bhargava's mass formula for étale algebras in its smallest wildly ramified case,
-degree two over `ℚ_2`, where the residue field has `q = 2` elements. Every value is computed from
-the explicit quadratic extensions of `ℚ_2`, independently of the general mass formulas.
+Checks of Bhargava's mass formula for étale algebras in its smallest wildly ramified case, degree
+two over $`\mathbb{Q}_2`, where the residue field has $`q = 2` elements. Every value is computed
+from the explicit quadratic extensions of $`\mathbb{Q}_2`, independently of the general mass
+formulas.
 
-* The subextensions of degree two of the separable closure of `ℚ_2` are the seven fields
-  `ℚ_2(√a)` for `a = -3, -1, -5, 2, -2, 10, -10`: the unramified quadratic extension
-  `ℚ_4 = ℚ_2(√-3)`, of residue degree `2`, and the six totally ramified quadratic extensions of
-  `TauCeti.totallyRamifiedOfDegree_two_eq_padicTwo`, of residue degree `1`
-  (`TauCeti.setOf_finrank_eq_two_padicTwo`, `TauCeti.encard_setOf_finrank_eq_two_padicTwo`).
-  Only `ℚ_4` has residue degree `2`.
-* Sorted by residue degree `f`, they are counted by Krasner's `∑_{f e = 2} #σ_{K_f}(e)`
-  (`TauCeti.encard_setOf_finrank_eq_sum_divisors`,
-  `TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq`,
-  `TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension`): six totally
-  ramified fields over `ℚ_2` and the single member `ℚ_4` of `σ_{ℚ_4}(1)`.
-* Their discriminant weights sum to `1 + 2 · 2⁻² + 4 · 2⁻³ = 2`: `ℚ_4` has `d = 0`, and a
-  ramified quadratic field has `d = c + 1`, where the wild exponents `c` are those of
-  `TauCeti.tsum_one_div_pow_wildExponent_two_padicTwo`
-  (`TauCeti.tsum_finrank_eq_two_one_div_pow_discriminantExponent_padicTwo`).
-* Each quadratic field is the stabilizer fixed field of `1! = 1` labelled transitive Galois set,
-  so the transitive Galois sets of size two also have total weight `2`.
-* A Galois set of size two is transitive or trivial, and the trivial one has weight `1`, so the
-  étale mass is `M_2(ℚ_2) = (1 + 2) / 2! = 3 / 2`, the value `1 + q⁻¹` of `TauCeti.etaleMass_two`.
+* The subextensions of degree two of the separable closure of $`\mathbb{Q}_2` are the seven fields
+  $`\mathbb{Q}_2(\sqrt{a})` for $`a = -3, -1, -5, 2, -2, 10, -10`: the unramified quadratic
+  extension $`\mathbb{Q}_4 = \mathbb{Q}_2(\sqrt{-}3)`, of residue degree $`2`, and the six totally
+  ramified quadratic extensions of {name}`TauCeti.totallyRamifiedOfDegree_two_eq_padicTwo`, of
+  residue degree $`1` ({forward}`TauCeti.setOf_finrank_eq_two_padicTwo`,
+  {forward}`TauCeti.encard_setOf_finrank_eq_two_padicTwo`). Only $`\mathbb{Q}_4` has residue degree
+  $`2`.
+* Sorted by residue degree $`f`, they are counted by Krasner's $`\sum_{f e = 2} \#\sigma_{K_f}(e)`
+  ({name}`TauCeti.encard_setOf_finrank_eq_sum_divisors`,
+  {name}`TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq`,
+  {name}`TauCeti.encard_setOf_finrank_eq_mul_and_inertiaDegree_eq_unramifiedExtension`): six totally
+  ramified fields over $`\mathbb{Q}_2` and the single member $`\mathbb{Q}_4` of
+  $`\sigma_{\mathbb{Q}_4}(1)`.
+* Their discriminant weights sum to $`1 + 2 \cdot 2^{-2} + 4 \cdot 2^{-3} = 2`: $`\mathbb{Q}_4` has
+  $`d = 0`, and a ramified quadratic field has $`d = c + 1`, where the wild exponents $`c` are those
+  of {name}`TauCeti.tsum_one_div_pow_wildExponent_two_padicTwo`
+  ({forward}`TauCeti.tsum_finrank_eq_two_one_div_pow_discriminantExponent_padicTwo`).
+* Each quadratic field is the stabilizer fixed field of $`1! = 1` labelled transitive Galois set,
+  so the transitive Galois sets of size two also have total weight $`2`.
+* A Galois set of size two is transitive or trivial, and the trivial one has weight $`1`, so the
+  étale mass is $`M_2(\mathbb{Q}_2) = (1 + 2) / 2! = 3 / 2`, the value $`1 + q^{-1}` of
+  {name}`TauCeti.etaleMass_two`.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, Thm. 1.1.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §3, for the square classes of `ℚ_2`.
+  number field discriminants*, IMRN *2007*, rnm052, Thm. 1.1.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §3, for the square classes of $`\mathbb{Q}_2`.
 -/
 
 public section
@@ -51,7 +58,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **The unramified quadratic extension of `ℚ_2`** is `ℚ_4 = ℚ_2(√-3)`. -/
+/-- *The unramified quadratic extension of $`\mathbb{Q}_2`* is
+$`\mathbb{Q}_4 = \mathbb{Q}_2(\sqrt{-}3)`. -/
 theorem unramifiedExtension_two_padicTwo {x : SeparableClosure ℚ_[2]} (hx : x ^ 2 = -3) :
     unramifiedExtension ℚ_[2] (SeparableClosure ℚ_[2]) 2 = ℚ_[2]⟮x⟯ := by
   have hx' : x ^ 2 = algebraMap ℚ_[2] (SeparableClosure ℚ_[2]) (-3) := by
@@ -70,10 +78,10 @@ theorem unramifiedExtension_two_padicTwo {x : SeparableClosure ℚ_[2]} (hx : x 
   have := eq_one_of_mem_totallyRamifiedOfDegree_of_le_maximalUnramifiedExtension h hle
   omega
 
-/-- **The quadratic extensions of `ℚ_2`.** If `x₀, …, x₆` are square roots of
-`-3, -1, -5, 2, -2, 10, -10` in the separable closure of `ℚ_2`, then its subextensions of degree
-two are `ℚ_2(x₀), …, ℚ_2(x₆)`: the unramified `ℚ_4 = ℚ_2(x₀)` and the six totally ramified
-quadratic extensions. -/
+/-- *The quadratic extensions of $`\mathbb{Q}_2`.* If $`x_0, \ldots, x_6` are square roots of
+$`-3, -1, -5, 2, -2, 10, -10` in the separable closure of $`\mathbb{Q}_2`, then its subextensions of
+degree two are $`\mathbb{Q}_2(x_0), \ldots, \mathbb{Q}_2(x_6)`: the unramified
+$`\mathbb{Q}_4 = \mathbb{Q}_2(x_0)` and the six totally ramified quadratic extensions. -/
 theorem setOf_finrank_eq_two_padicTwo {x₀ x₁ x₂ x₃ x₄ x₅ x₆ : SeparableClosure ℚ_[2]}
     (h₀ : x₀ ^ 2 = -3) (h₁ : x₁ ^ 2 = -1) (h₂ : x₂ ^ 2 = -5) (h₃ : x₃ ^ 2 = 2) (h₄ : x₄ ^ 2 = -2)
     (h₅ : x₅ ^ 2 = 10) (h₆ : x₆ ^ 2 = -10) :
@@ -82,7 +90,8 @@ theorem setOf_finrank_eq_two_padicTwo {x₀ x₁ x₂ x₃ x₄ x₅ x₆ : Sepa
   rw [setOf_finrank_eq_of_prime Nat.prime_two, unramifiedExtension_two_padicTwo h₀,
     totallyRamifiedOfDegree_two_eq_padicTwo h₁ h₂ h₃ h₄ h₅ h₆]
 
-/-- `ℚ_2` has exactly seven quadratic subextensions: `ℚ_4` and six totally ramified ones. -/
+/-- $`\mathbb{Q}_2` has exactly seven quadratic subextensions: $`\mathbb{Q}_4` and six totally
+ramified ones. -/
 theorem encard_setOf_finrank_eq_two_padicTwo :
     {L : IntermediateField ℚ_[2] (SeparableClosure ℚ_[2]) |
       Module.finrank ℚ_[2] L = 2}.encard = 7 := by
@@ -104,7 +113,7 @@ example : {L : IntermediateField ℚ_[2] (SeparableClosure ℚ_[2]) |
   · rintro rfl
     exact ⟨finrank_unramifiedExtension two_ne_zero, inertiaDegree_unramifiedExtension two_ne_zero⟩
 
-/-- **Krasner's count by residue degree in degree two over `ℚ_2`**: sorting the quadratic
+/-- *Krasner's count by residue degree in degree two over `ℚ_2`*: sorting the quadratic
 extensions by residue degree `f` and counting them as `#σ_{K_f}(2 / f)` gives `6 + 1 = 7`, the six
 members of `σ_{ℚ_2}(2)` and the single member `K_2` of `σ_{K_2}(1)`. -/
 example : {L : IntermediateField ℚ_[2] (SeparableClosure ℚ_[2]) |
@@ -119,8 +128,8 @@ example : {L : IntermediateField ℚ_[2] (SeparableClosure ℚ_[2]) |
     Finset.sum_pair (by decide), h₁, h₂]
   norm_num
 
-/-- **The transitive mass in degree two over `ℚ_2`**, from the fields:
-`∑_{[L : ℚ_2] = 2} 2 ^ (-d(L)) = 1 + 2 · 2⁻² + 4 · 2⁻³ = 2`. -/
+/-- *The transitive mass in degree two over $`\mathbb{Q}_2`*, from the fields:
+$`\sum_{[L : \mathbb{Q}_2] = 2} 2^{-d(L)} = 1 + 2 \cdot 2^{-2} + 4 \cdot 2^{-3} = 2`. -/
 theorem tsum_finrank_eq_two_one_div_pow_discriminantExponent_padicTwo :
     ∑' L : {L : IntermediateField ℚ_[2] (SeparableClosure ℚ_[2]) // Module.finrank ℚ_[2] L = 2},
       1 / (2 : ℝ≥0∞) ^ L.val.discriminantExponent = 2 := by
@@ -137,7 +146,8 @@ theorem tsum_finrank_eq_two_one_div_pow_discriminantExponent_padicTwo :
     ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top]
   norm_num
 
-/-- The transitive Galois sets of size two over `ℚ_2` carry total weight `1! · 2 = 2`. -/
+/-- The transitive Galois sets of size two over $`\mathbb{Q}_2` carry total weight
+$`1! \cdot 2 = 2`. -/
 theorem tsum_isTransitive_two_one_div_pow_discriminantExponent_padicTwo :
     ∑' ρ : {ρ : GaloisSet ℚ_[2] 2 // ρ.IsTransitive},
       1 / (2 : ℝ≥0∞) ^ ρ.val.discriminantExponent = 2 := by
@@ -147,8 +157,9 @@ theorem tsum_isTransitive_two_one_div_pow_discriminantExponent_padicTwo :
   rw [h, tsum_finrank_eq_two_one_div_pow_discriminantExponent_padicTwo]
   simp
 
-/-- **Bhargava's mass formula in degree two over `ℚ_2`**, from the fields: the trivial Galois set
-has weight `1` and the transitive ones weight `2`, so `M_2(ℚ_2) = (1 + 2) / 2! = 3 / 2`. -/
+/-- *Bhargava's mass formula in degree two over $`\mathbb{Q}_2`*, from the fields: the trivial
+Galois set has weight $`1` and the transitive ones weight $`2`, so
+$`M_2(\mathbb{Q}_2) = (1 + 2) / 2! = 3 / 2`. -/
 theorem etaleMass_two_padicTwo : etaleMass ℚ_[2] 2 = 3 / 2 := by
   rw [etaleMass_two_eq_tsum_finrank_eq_two, Padic.natCard_residueField, Nat.cast_ofNat,
     tsum_finrank_eq_two_one_div_pow_discriminantExponent_padicTwo]

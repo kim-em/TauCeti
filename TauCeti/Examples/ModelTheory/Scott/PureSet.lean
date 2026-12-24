@@ -7,17 +7,20 @@ module
 
 import TauCeti.ModelTheory.Scott.PureSet
 
+set_option doc.verso true
+
 /-!
 # Regression examples: Scott heights of pure sets
 
 Through public statements only, these examples check that pure sets separate the external
 Scott height from the internal Scott rank:
 
-* the countably infinite pure set has Scott height `ω` and internal Scott rank `1`, so it attains
-  the bound `scottHeight M ≤ internalScottRank M + ω`;
-* the pure set with `m` elements has Scott height `m + 1`, the empty one included, so no bound of
+* the countably infinite pure set has Scott height $`\omega` and internal Scott rank $`1`, so it
+  attains the bound
+  $`\operatorname{scottHeight}(M) \le \operatorname{internalScottRank}(M) + \omega`;
+* the pure set with $`m` elements has Scott height $`m + 1`, the empty one included, so no bound of
   the Scott height by the internal Scott rank plus a fixed natural number holds;
-* a pure set with three elements stabilizes externally at level `4` but not at level `3`.
+* a pure set with three elements stabilizes externally at level $`4` but not at level $`3`.
 -/
 
 open FirstOrder TauCeti

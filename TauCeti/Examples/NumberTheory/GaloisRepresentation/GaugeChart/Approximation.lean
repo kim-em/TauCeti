@@ -10,17 +10,20 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.NumberTheory.GaloisRepresentation.GaugeChart.Approximation
 
+set_option doc.verso true
+
 /-!
 # Examples: effective approximation in the gauge charts
 
-The unit hypothesis of `TauCeti.GaugeChart.exists_aeval_equations_eq_zero` cannot be dropped.
-In the chart of shape `t^(2,1)`, over a `p`-adically complete ring `A` in which `2` is a unit and
-`p ^ 7 ≠ 0` (for instance `ℤ_p` with `p` odd), take `u = e₁₁* = p³`, `x = p³`, `d = y = 1`, and
-the coordinates `solved i` solving `G₁, …, G₄`. Then `G₅ = u x ((a - 1) (a - 2) x y - 2 p)`
-is `p⁷` times a unit, so the point solves the chart equations modulo `p⁷`; but at every point
-congruent to it modulo `p⁴`, `u` and `x` are still `p³` times units and the last factor is `p`
-times a unit, so `G₅` is `p⁷` times a unit, which is nonzero. Here `n = 7 > 6`, so only the
-hypothesis that `u` is a unit fails.
+The unit hypothesis of {name}`TauCeti.GaugeChart.exists_aeval_equations_eq_zero` cannot be dropped.
+In the chart of shape $`t^{2,1}`, over a $`p`-adically complete ring $`A` in which $`2` is a unit
+and $`p^7 \ne 0` (for instance $`\mathbb{Z}_p` with $`p` odd), take $`u = e_{11}^* = p^3`,
+$`x = p^3`, $`d = y = 1`, and the coordinates $`\operatorname{solved}(i)` solving
+$`G_1, \ldots, G_4`. Then $`G_5 = u x ((a - 1) (a - 2) x y - 2 p)` is $`p^7` times a unit, so the
+point solves the chart equations modulo $`p^7`; but at every point congruent to it modulo $`p^4`,
+$`u` and $`x` are still $`p^3` times units and the last factor is $`p` times a unit, so $`G_5` is
+$`p^7` times a unit, which is nonzero. Here $`n = 7 > 6`, so only the hypothesis that $`u` is a unit
+fails.
 -/
 
 open MvPolynomial TauCeti.GaugeChart

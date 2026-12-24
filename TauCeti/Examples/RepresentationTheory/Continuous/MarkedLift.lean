@@ -10,17 +10,20 @@ public import TauCeti.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.DualNumber
 public import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # Checks for marked residual lifts
 
-* The identity marking makes the trivial representation on `A^n` a lift of the trivial
-  representation on `k^n`; in fact every marking does.
-* Over `𝔽₃[ε]`, multiplying a basis vector by `1 + ε` does not change its residual class, so the
-  new basis lifts the same marked residual basis.
-* Two bases lifting the same residual basis differ by a matrix reducing to `1`.
-* A marking matters: if `ρbar g` is `diag(1, -1)` in a basis `e₀, e₁` of a residual
-  representation in which `e₁ ≠ -e₁` (for instance over `𝔽₃`), then `ρ` cannot be a lift of
-  `ρbar` both for a marking `ι` and for `ι` followed by the swap `e₀ ↔ e₁`.
+* The identity marking makes the trivial representation on $`A^n` a lift of the trivial
+  representation on $`k^n`; in fact every marking does.
+* Over $`\mathbb{F}_3[\varepsilon]`, multiplying a basis vector by $`1 + \varepsilon` does not
+  change its residual class, so the new basis lifts the same marked residual basis.
+* Two bases lifting the same residual basis differ by a matrix reducing to $`1`.
+* A marking matters: if $`\bar\rho(g)` is $`\operatorname{diag}(1, -1)` in a basis $`e_0, e_1` of a
+  residual representation in which $`e_1 \ne -e_1` (for instance over $`\mathbb{F}_3`), then $`\rho`
+  cannot be a lift of $`\bar\rho` both for a marking $`\iota` and for $`\iota` followed by the swap
+  $`e_0 \leftrightarrow e_1`.
 -/
 
 open IsLocalRing TauCeti.ContinuousRep

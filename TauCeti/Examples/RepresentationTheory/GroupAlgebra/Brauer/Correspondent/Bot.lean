@@ -8,12 +8,15 @@ module
 public import TauCeti.Examples.RepresentationTheory.GroupAlgebra.Block.Defect.Symmetric
 public import TauCeti.RepresentationTheory.GroupAlgebra.Brauer.Correspondent
 
-/-!
-# Examples: the Brauer correspondent at `D = 1`
+set_option doc.verso true
 
-The Brauer correspondent at the trivial subgroup on `𝔽₂[S₃]`: `N_{S₃}(1) = S₃`, the Brauer
-correspondent at `1` keeps every coefficient, and the Brauer correspondent of the defect-zero block
-`ρ + ρ²` (`ρ` a `3`-cycle) is a block of `𝔽₂[N_{S₃}(1)]` of defect zero.
+/-!
+# Examples: the Brauer correspondent at $`D = 1`
+
+The Brauer correspondent at the trivial subgroup on $`\mathbb{F}_2[S_3]`: $`N_{S_3}(1) = S_3`, the
+Brauer correspondent at $`1` keeps every coefficient, and the Brauer correspondent of the
+defect-zero block $`\rho + \rho^2` ($`\rho` a $`3`-cycle) is a block of $`\mathbb{F}_2[N_{S_3}(1)]`
+of defect zero.
 -/
 
 public section

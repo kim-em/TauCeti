@@ -8,13 +8,16 @@ module
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import TauCeti.RingTheory.Affinoid.Polyradius
 
-/-!
-# The Tate algebra at radius `√p` over `ℚ_p`
+set_option doc.verso true
 
-The radius `√p` is not the norm of an element of `ℚ_p`, but `‖p‖ * √p ^ 2 = 1`. So
-`Y ↦ p X²` is an injective finite algebra map from the unit-radius Tate algebra `ℚ_p⟨Y⟩` to the
-restricted series `ℚ_p{X/√p}`, which is generated over it by the monomials `1` and `X`.
-Both this algebra and the algebra at radius `1 / √p` are strictly affinoid over `ℚ_p`.
+/-!
+# The Tate algebra at radius $`\sqrt{p}` over $`\mathbb{Q}_p`
+
+The radius $`\sqrt{p}` is not the norm of an element of $`\mathbb{Q}_p`, but
+$`\|p\| \cdot \sqrt{p}^2 = 1`. So $`Y \mapsto p X^2` is an injective finite algebra map from the
+unit-radius Tate algebra $`\mathbb{Q}_p\langle Y\rangle` to the restricted series
+$`\mathbb{Q}_p\{X/\sqrt{p}\}`, which is generated over it by the monomials $`1` and $`X`. Both this
+algebra and the algebra at radius $`1 / \sqrt{p}` are strictly affinoid over $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -23,7 +26,7 @@ open MvPowerSeries TauCeti.MvPowerSeries
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The radius `√p` is positive. -/
+/-- The radius $`\sqrt{p}` is positive. -/
 local instance : Fact (0 < √p) :=
   ⟨Real.sqrt_pos.mpr (Nat.cast_pos.mpr hp.out.pos)⟩
 

@@ -7,16 +7,21 @@ module
 
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
 
-/-!
-# Checks for the special parameter `Sp(2)`
+set_option doc.verso true
 
-* In `Sp(2)`, conjugation by `r(w)` scales the monodromy by `ω(w) = q ^ deg w`.
-* Reversing the two weights while keeping the same nonzero arrow `e₀ ↦ e₁` makes conjugation by
-  an element of degree one scale the monodromy by `q⁻¹` instead of `q`. For `q ≥ 2` in
-  characteristic zero there is therefore no Weil–Deligne parameter with the reversed weights.
-* The open kernel of the degree map is needed: on `W = ℤ` with the indiscrete topology and the
-  identity as degree, the `Sp(2)` action `r(w) = diag(1, 2 ^ deg w)` at `q = 2`, for `2 ≠ 0` in
-  the field, has kernel missing `1 ∈ ℤ`, which is not open, so it underlies no Weil–Deligne
+/-!
+# Checks for the special parameter $`\operatorname{Sp}(2)`
+
+* In $`\operatorname{Sp}(2)`, conjugation by $`r(w)` scales the monodromy by
+  $`\omega(w) = q^{\operatorname{deg}(w)}`.
+* Reversing the two weights while keeping the same nonzero arrow $`e_0 \mapsto e_1` makes
+  conjugation by an element of degree one scale the monodromy by $`q^{-1}` instead of $`q`. For
+  $`q \ge 2` in characteristic zero there is therefore no Weil–Deligne parameter with the reversed
+  weights.
+* The open kernel of the degree map is needed: on $`W = \mathbb{Z}` with the indiscrete topology and
+  the identity as degree, the $`\operatorname{Sp}(2)` action
+  $`r(w) = \operatorname{diag}(1, 2^{\operatorname{deg}(w)})` at $`q = 2`, for $`2 \ne 0` in the
+  field, has kernel missing $`1 \in \mathbb{Z}`, which is not open, so it underlies no Weil–Deligne
   parameter.
 -/
 
@@ -33,7 +38,7 @@ example (hdeg : Continuous deg) (hq : (q : E) ≠ 0) (w : W) :
       (q : E) ^ (deg w).toAdd • (special q 2 hdeg hq).N :=
   (special q 2 hdeg hq).conj_N w
 
-/-- **Reversed weights fail.** For `q ≥ 2` in characteristic zero, no Weil–Deligne parameter on
+/-- *Reversed weights fail.* For `q ≥ 2` in characteristic zero, no Weil–Deligne parameter on
 `E²` has monodromy the shift `e₀ ↦ e₁` and an element `w` of degree one acting by `diag(q, 1)`:
 conjugation by `r(w)` would scale the shift by `q⁻¹`, not by `q`. -/
 example [CharZero E] (hq : 2 ≤ q) {w : W} (hw : (deg w).toAdd = 1)
@@ -49,7 +54,7 @@ example [CharZero E] (hq : 2 ≤ q) {w : W} (hw : (deg w).toAdd = 1)
   nlinarith
 
 open Topology in
-/-- **The open degree kernel is necessary.** Give `W = ℤ` (written multiplicatively) the
+/-- *The open degree kernel is necessary.* Give `W = ℤ` (written multiplicatively) the
 indiscrete topology and take the identity as degree. When `2 ≠ 0` in `E`, the `Sp(2)` Weil action
 `r(w) = diag(1, 2 ^ deg w)` at `q = 2` has non-open kernel: the kernel misses `1 ∈ ℤ`, which
 scales `e₁` by `2 ≠ 1`, and the only open subsets of an indiscrete space are `∅` and the whole

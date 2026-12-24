@@ -10,18 +10,20 @@ import TauCeti.ModelTheory.BackAndForth.LinearOrder
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
-# Regression example: the realized types of `(ℚ, <)`
+# Regression example: the realized types of $`(\mathbb{Q}, <)`
 
-In the language of orders, whose only symbol is `≤`, the rationals realize one complete
-`L_{ω₁ω}`-type of single elements and three complete types of pairs, those of `x₀ < x₁`,
-`x₀ = x₁` and `x₀ > x₁`. Each type of pairs is isolated among the realized types by a
-quantifier-free formula: `¬ x₁ ≤ x₀`, `x₀ = x₁` and `¬ x₀ ≤ x₁`. Of these only `x₀ = x₁` is
-atomic; the strict comparisons are negations of atomic formulas, since `<` is not a symbol of the
-language.
+In the language of orders, whose only symbol is $`\le`, the rationals realize one complete
+$`L_{\omega_1\omega}`-type of single elements and three complete types of pairs, those of
+$`x_0 < x_1`, $`x_0 = x_1` and $`x_0 > x_1`. Each type of pairs is isolated among the realized types
+by a quantifier-free formula: $`\neg x_1 \le x_0`, $`x_0 = x_1` and $`\neg x_0 \le x_1`. Of these
+only $`x_0 = x_1` is atomic; the strict comparisons are negations of atomic formulas, since $`<` is
+not a symbol of the language.
 
-Tuples with the same order type have the same complete type, because `ℚ` forms an extension pair
-with itself.
+Tuples with the same order type have the same complete type, because $`\mathbb{Q}` forms an
+extension pair with itself.
 -/
 
 open FirstOrder FirstOrder.Language TauCeti

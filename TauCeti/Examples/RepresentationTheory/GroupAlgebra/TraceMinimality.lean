@@ -7,16 +7,21 @@ module
 
 public import TauCeti.Examples.RepresentationTheory.GroupAlgebra.Block.Basic
 
-/-!
-# Trace minimality on `𝔽₂[S₃]`
+set_option doc.verso true
 
-The relative trace `Tr_1^{S₃}(a) = ∑_g g a g⁻¹` has coefficient `|C_G(c)|` times the coefficient sum
-of `a` on the class of `c` at `c`. As `|C_G(1)| = 6`, `|C_G(ρ)| = 3` and `|C_G(s)| = 2`, over `𝔽₂`
-only the `3`-cycles survive: `Tr_1^{S₃}(a) = (a(ρ) + a(ρ²)) (ρ + ρ²)`, so
-`Tr_1^{S₃}(𝔽₂[S₃]) = 𝔽₂ (ρ + ρ²)`. It contains the block `e₁ = ρ + ρ² = Tr_1^{S₃}(ρ)`, of defect
-group `1`, and not the principal block `e₀ = 1 + ρ + ρ²`, for which
-`Tr_{⟨s⟩}^{S₃}(e₀) = 3 e₀ = e₀`. Taking maximal instead of minimal subgroups `P` with
-`e ∈ Tr_P^{S₃}(𝔽₂[S₃]^P)` would give `S₃` for both blocks.
+/-!
+# Trace minimality on $`\mathbb{F}_2[S_3]`
+
+The relative trace $`\operatorname{Tr}_1^{S_3}(a) = \sum_g g a g^{-1}` has coefficient $`|C_G(c)|`
+times the coefficient sum of $`a` on the class of $`c` at $`c`. As $`|C_G(1)| = 6`,
+$`|C_G(\rho)| = 3` and $`|C_G(s)| = 2`, over $`\mathbb{F}_2` only the $`3`-cycles survive:
+$`\operatorname{Tr}_1^{S_3}(a) = (a(\rho) + a(\rho^2)) (\rho + \rho^2)`, so
+$`\operatorname{Tr}_1^{S_3}(\mathbb{F}_2[S_3]) = \mathbb{F}_2 (\rho + \rho^2)`. It contains the
+block $`e_1 = \rho + \rho^2 = \operatorname{Tr}_1^{S_3}(\rho)`, of defect group $`1`, and not the
+principal block $`e_0 = 1 + \rho + \rho^2`, for which
+$`\operatorname{Tr}_{\langle s\rangle}^{S_3}(e_0) = 3 e_0 = e_0`. Taking maximal instead of minimal
+subgroups $`P` with $`e \in \operatorname{Tr}_P^{S_3}(\mathbb{F}_2[S_3]^P)` would give $`S_3` for
+both blocks.
 -/
 
 public section
@@ -25,7 +30,7 @@ namespace TauCeti.GroupAlgebraTraceMinimalityExamples
 
 open _root_.MonoidAlgebra TauCeti.GroupAlgebraBlockExamples
 
-/-- The subgroup `⟨s⟩` of order `2` has index `3` in `S₃`. -/
+/-- The subgroup $`\langle s\rangle` of order $`2` has index $`3` in {name}`S₃`. -/
 theorem index_zpowers_s : (Subgroup.zpowers s).index = 3 := by
   have h := (Subgroup.zpowers s).index_mul_card
   rw [Nat.card_zpowers, orderOf_eq_prime (p := 2) (by decide) (by decide), Nat.card_perm,
@@ -33,25 +38,26 @@ theorem index_zpowers_s : (Subgroup.zpowers s).index = 3 := by
   simp only [Nat.factorial] at h
   omega
 
-/-- `⟨s⟩` has index `3` in `S₃`, as a subgroup of `⊤`. -/
+/-- $`\langle s\rangle` has index $`3` in {name}`S₃`, as a subgroup of
+{lean}`(⊤ : Subgroup (Equiv.Perm (Fin 3)))`. -/
 private theorem index_subgroupOf_top_zpowers_s : ((Subgroup.zpowers s).subgroupOf ⊤).index = 3 :=
   (Subgroup.zpowers s).relIndex_top_right.trans index_zpowers_s
 
-/-- The number of `g` with `g⁻¹ c g = h`, read in `𝔽₂`: `|C_G(c)|` if `h` is conjugate to `c`,
-which is odd only for the `3`-cycles. -/
+/-- The number of $`g` with $`g^{-1} c g = h`, read in $`\mathbb{F}_2`: $`|C_G(c)|` if {lean}`h` is
+conjugate to {lean}`c`, which is odd only for the $`3`-cycles. -/
 private theorem card_filter_conj_eq (c h : S₃) :
     ((Finset.univ.filter fun g : S₃ => g⁻¹ * c * g = h).card : ZMod 2) =
       if (c ≠ 1 ∧ c * c * c = 1) ∧ (h ≠ 1 ∧ h * h * h = 1) then 1 else 0 := by
   revert c h
   decide +kernel
 
-/-- The `3`-cycles of `S₃` are `ρ` and `ρ²`. -/
+/-- The $`3`-cycles of {name}`S₃` are {name}`ρ` and $`\rho^2`. -/
 private theorem filter_threeCycle_eq :
     (Finset.univ.filter fun h : S₃ => h ≠ 1 ∧ h * h * h = 1) = {ρ, ρ ^ 2} := by
   decide +kernel
 
-/-- Over `𝔽₂`, `∑_g f(g⁻¹ c g) = f(ρ) + f(ρ²)` when `c` is a `3`-cycle and `0` otherwise, since
-`|C_G(c)|` is odd only for the `3`-cycles. -/
+/-- Over $`\mathbb{F}_2`, $`\sum_g f(g^{-1} c g) = f(\rho) + f(\rho^2)` when {lean}`c` is a
+$`3`-cycle and $`0` otherwise, since $`|C_G(c)|` is odd only for the $`3`-cycles. -/
 theorem sum_conj_eq (f : S₃ → ZMod 2) (c : S₃) :
     ∑ g : S₃, f (g⁻¹ * c * g) =
       (if c ≠ 1 ∧ c * c * c = 1 then 1 else 0) * (f ρ + f (ρ ^ 2)) := by
@@ -71,8 +77,9 @@ theorem sum_conj_eq (f : S₃ → ZMod 2) (c : S₃) :
     exact (ite_eq_left hc).symm
   · simp [hc]
 
-/-- **The trace from the trivial subgroup on `𝔽₂[S₃]`**: `Tr_1^{S₃}(a) = (a(ρ) + a(ρ²)) (ρ + ρ²)`.
-In particular every trace from `1` lies in `𝔽₂ (ρ + ρ²)`. -/
+/-- *The trace from the trivial subgroup on $`\mathbb{F}_2[S_3]`*:
+$`\operatorname{Tr}_1^{S_3}(a) = (a(\rho) + a(\rho^2)) (\rho + \rho^2)`. In particular every trace
+from $`1` lies in $`\mathbb{F}_2 (\rho + \rho^2)`. -/
 theorem relTrace_bot_top_eq (a : conjInvariants (ZMod 2) (⊥ : Subgroup S₃)) :
     (relTrace (ZMod 2) ⊥ ⊤ a : MonoidAlgebra (ZMod 2) S₃) =
       ((a : MonoidAlgebra (ZMod 2) S₃).coeff ρ + (a : MonoidAlgebra (ZMod 2) S₃).coeff (ρ ^ 2)) •
@@ -87,7 +94,7 @@ theorem relTrace_bot_top_eq (a : conjInvariants (ZMod 2) (⊥ : Subgroup S₃)) 
     ← coe_blockTwoS₃, coeff_blockTwoS₃]
   rw [sum_conj_eq, mul_comm]
 
-/-- `e₁ = ρ + ρ² = Tr_1^{S₃}(ρ)`. -/
+/-- $`e_1 = \rho + \rho^2 = \operatorname{Tr}_1^{S_3}(\rho)`. -/
 theorem relTrace_bot_top_of_ρ :
     (relTrace (ZMod 2) ⊥ ⊤ (conjInvariantsBotEquiv (ZMod 2) (of (ZMod 2) S₃ ρ)) :
         MonoidAlgebra (ZMod 2) S₃) =
@@ -98,8 +105,8 @@ theorem relTrace_bot_top_of_ρ :
     decide +kernel
   rw [coe_conjInvariantsBotEquiv, h, one_smul]
 
-/-- The principal block `e₀ = 1 + ρ + ρ²` is not a trace from the trivial subgroup: every
-`Tr_1^{S₃}(a)` has coefficient `0` at `1`. -/
+/-- The principal block $`e_0 = 1 + \rho + \rho^2` is not a trace from the trivial subgroup: every
+$`\operatorname{Tr}_1^{S_3}(a)` has coefficient $`0` at $`1`. -/
 theorem notMem_relTraceIdeal_bot_one_add_of_ρ_add_of_ρ_sq :
     (⟨_, center_le_conjInvariants ⊤ one_add_of_ρ_add_of_ρ_sq_mem_center⟩ :
       conjInvariants (ZMod 2) (⊤ : Subgroup S₃)) ∉
@@ -112,7 +119,8 @@ theorem notMem_relTraceIdeal_bot_one_add_of_ρ_add_of_ρ_sq :
     coeff_blockOneS₃, coeff_blockTwoS₃] at h
   simp at h
 
-/-- `Tr_{⟨s⟩}^{S₃}(e₀) = 3 e₀ = e₀`: the principal block is a trace from a subgroup of order `2`. -/
+/-- $`\operatorname{Tr}_{\langle s\rangle}^{S_3}(e_0) = 3 e_0 = e_0`: the principal block is a trace
+from a subgroup of order $`2`. -/
 theorem relTrace_zpowers_s_top_one_add_of_ρ_add_of_ρ_sq :
     (relTrace (ZMod 2) (Subgroup.zpowers s) ⊤
         ⟨_, center_le_conjInvariants _ one_add_of_ρ_add_of_ρ_sq_mem_center⟩ :

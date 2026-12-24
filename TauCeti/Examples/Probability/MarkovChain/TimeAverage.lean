@@ -8,27 +8,33 @@ module
 public import TauCeti.Probability.MarkovChain.TimeAverage
 import TauCeti.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # Examples: the error of time averages
 
 Worked cases of the spectral bound
-`ProbabilityTheory.Kernel.IsReversible.spectralGap_mul_integral_sq_sum_le`,
-`γ E[(Σ_{s < t} (f (X s) - E_π f)) ^ 2] ≤ 2 t Var_π f` for the chain started from `π`, and of the
-error bound `ProbabilityTheory.Kernel.IsReversible.measureReal_timeAverage_deviation_le` for the
-time average after a burn-in.
+{name}`ProbabilityTheory.Kernel.IsReversible.spectralGap_mul_integral_sq_sum_le`,
+$`\gamma \, \mathbb{E}\left[\left(\sum_{s < t} (f(X_s) - \mathbb{E}_\pi f)\right)^2\right] \le 2 t \operatorname{Var}_\pi f`
+for the chain started from $`\pi`, and of the error bound
+{name}`ProbabilityTheory.Kernel.IsReversible.measureReal_timeAverage_deviation_le` for the time
+average after a burn-in.
 
-* At `t = 1` the spectral bound reads `γ Var_π f ≤ 2 Var_π f`, which also follows from `γ ≤ 2`.
-* For the kernel all of whose rows are `π`, the chain of independent draws from `π`, the Dirichlet
-  form is the variance. So `γ = 1` as soon as some function has nonzero variance, and the centred
-  sum has second moment `t Var_π f`, half of the bound `2 t Var_π f / γ`.
-* The length `t ≥ 1` cannot be dropped from the error bound. At `t = 0` the time average is the
-  junk value `0 / 0 = 0`: for the constant function `1` on a one-point space, with `η = 1` and
-  `ε = 1/2`, the burn-in and length hypotheses hold with `r = 0`, but the event `|0 - 1| ≥ 1` is
-  certain.
+* At $`t = 1` the spectral bound reads
+  $`\gamma \operatorname{Var}_\pi f \le 2 \operatorname{Var}_\pi f`, which also follows from
+  $`\gamma \le 2`.
+* For the kernel all of whose rows are $`\pi`, the chain of independent draws from $`\pi`, the
+  Dirichlet form is the variance. So $`\gamma = 1` as soon as some function has nonzero variance,
+  and the centred sum has second moment $`t \operatorname{Var}_\pi f`, half of the bound
+  $`2 t \operatorname{Var}_\pi f / \gamma`.
+* The length $`t \ge 1` cannot be dropped from the error bound. At $`t = 0` the time average is the
+  junk value $`0 / 0 = 0`: for the constant function $`1` on a one-point space, with $`\eta = 1` and
+  $`\varepsilon = 1/2`, the burn-in and length hypotheses hold with $`r = 0`, but the event
+  $`|0 - 1| \ge 1` is certain.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov Chains and Mixing Times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov Chains and Mixing Times_,
   second edition, American Mathematical Society, 2017, Lemma 12.22 and Theorem 12.21.
 -/
 

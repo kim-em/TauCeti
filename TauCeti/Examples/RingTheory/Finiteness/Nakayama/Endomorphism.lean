@@ -7,17 +7,20 @@ module
 
 public import TauCeti.RingTheory.Finiteness.Nakayama.Endomorphism
 
+set_option doc.verso true
+
 /-!
-# Endomorphisms surjective modulo `n` on abelian groups
+# Endomorphisms surjective modulo $`n` on abelian groups
 
-Checks for `Module.End.disjoint_ker_torsionBy_of_codisjoint_range` over `ℤ`.
+Checks for {name}`Module.End.disjoint_ker_torsionBy_of_codisjoint_range` over $`\mathbb{Z}`.
 
-* On `ℤ/9`, multiplication by `2` is onto, so with `n = 9` no nonzero element is killed both by
-  `2` and by `9`.
-* On `ℤ/9` with `f = 0` and `n = 3`, the hypothesis `A = f(A) + 3A` fails, and so does the
-  conclusion: the element `3` is killed by `f` and by `3`.
-* On `ℚ/ℤ`, multiplication by `3` is onto, so `ℚ/ℤ = 3(ℚ/ℤ) + 3(ℚ/ℤ)`, but it kills the class of
-  `1/3`, which is `3`-torsion. So finite generation cannot be dropped.
+* On $`\mathbb{Z}/9`, multiplication by $`2` is onto, so with $`n = 9` no nonzero element is killed
+  both by $`2` and by $`9`.
+* On $`\mathbb{Z}/9` with $`f = 0` and $`n = 3`, the hypothesis $`A = f(A) + 3A` fails, and so does
+  the conclusion: the element $`3` is killed by $`f` and by $`3`.
+* On $`\mathbb{Q}/\mathbb{Z}`, multiplication by $`3` is onto, so
+  $`\mathbb{Q}/\mathbb{Z} = 3(\mathbb{Q}/\mathbb{Z}) + 3(\mathbb{Q}/\mathbb{Z})`, but it kills the
+  class of $`1/3`, which is $`3`-torsion. So finite generation cannot be dropped.
 -/
 
 public section
@@ -26,7 +29,8 @@ open scoped Pointwise
 
 namespace TauCeti.EndomorphismTorsionChecks
 
-/-- On `ℤ/9`, multiplication by `2` is onto, so its kernel meets the `9`-torsion in zero. -/
+/-- On $`\mathbb{Z}/9`, multiplication by $`2` is onto, so its kernel meets the $`9`-torsion in
+zero. -/
 theorem disjoint_ker_two_smul_torsionBy_nine :
     Disjoint (LinearMap.ker ((2 : ℤ) • 1 : Module.End ℤ (ZMod 9)))
       (Submodule.torsionBy ℤ (ZMod 9) 9) := by
@@ -36,8 +40,8 @@ theorem disjoint_ker_two_smul_torsionBy_nine :
   refine eq_top_iff.2 fun x _ ↦ Submodule.mem_sup_left ⟨5 * x, ?_⟩
   simp [zsmul_eq_mul, ← mul_assoc, h25]
 
-/-- On `ℤ/9` with `f = 0` and `n = 3`, the hypothesis `A = f(A) + 3A` fails, and so does the
-conclusion: the element `3` is killed by `f` and by `3`. -/
+/-- On $`\mathbb{Z}/9` with $`f = 0` and $`n = 3`, the hypothesis $`A = f(A) + 3A` fails, and so
+does the conclusion: the element $`3` is killed by $`f` and by $`3`. -/
 theorem not_codisjoint_range_zero_and_not_disjoint_ker_zero :
     ¬ Codisjoint (LinearMap.range (0 : Module.End ℤ (ZMod 9))) ((3 : ℤ) • ⊤) ∧
       ¬ Disjoint (LinearMap.ker (0 : Module.End ℤ (ZMod 9)))
@@ -53,7 +57,7 @@ theorem not_codisjoint_range_zero_and_not_disjoint_ker_zero :
     rw [Submodule.mem_torsionBy_iff, zsmul_eq_mul]
     decide
 
-/-- The class of `1 / 3` in `ℚ ⧸ ℤ` is not zero. -/
+/-- The class of $`1 / 3` in $`\mathbb{Q} / \mathbb{Z}` is not zero. -/
 private theorem mk_one_div_three_ne_zero :
     (Submodule.Quotient.mk (1 / 3 : ℚ) : ℚ ⧸ LinearMap.range (Algebra.linearMap ℤ ℚ)) ≠ 0 := by
   rw [Ne, Submodule.Quotient.mk_eq_zero]
@@ -66,9 +70,10 @@ private theorem mk_one_div_three_ne_zero :
   have : 3 * m = 1 := by exact_mod_cast h
   omega
 
-/-- On `ℚ ⧸ ℤ`, multiplication by `3` is onto, so `ℚ/ℤ = 3(ℚ/ℤ) + 3(ℚ/ℤ)`, but its kernel meets the
-`3`-torsion in the nonzero class of `1 / 3`. Finite generation cannot be dropped from
-`Module.End.disjoint_ker_torsionBy_of_codisjoint_range`. -/
+/-- On $`\mathbb{Q} / \mathbb{Z}`, multiplication by $`3` is onto, so
+$`\mathbb{Q}/\mathbb{Z} = 3(\mathbb{Q}/\mathbb{Z}) + 3(\mathbb{Q}/\mathbb{Z})`, but its kernel meets
+the $`3`-torsion in the nonzero class of $`1 / 3`. Finite generation cannot be dropped from
+{name}`Module.End.disjoint_ker_torsionBy_of_codisjoint_range`. -/
 theorem codisjoint_range_three_smul_and_not_disjoint_ker_torsionBy :
     Codisjoint (LinearMap.range ((3 : ℤ) • 1 :
         Module.End ℤ (ℚ ⧸ LinearMap.range (Algebra.linearMap ℤ ℚ)))) ((3 : ℤ) • ⊤) ∧

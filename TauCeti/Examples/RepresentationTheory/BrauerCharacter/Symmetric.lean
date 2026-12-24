@@ -11,26 +11,36 @@ public import TauCeti.RepresentationTheory.BrauerCharacter.Basic
 public import TauCeti.RepresentationTheory.Symmetric.Modular.Three.CharTwo
 public import TauCeti.RepresentationTheory.Symmetric.Modular.Three.Irreducible
 import TauCeti.RepresentationTheory.BrauerCharacter.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Examples: the simple modules and Brauer tables of `S₃` at `p = 3` and `p = 2`
+# Examples: the simple modules and Brauer tables of $`S_3` at $`p = 3` and $`p = 2`
 
-Checks for the basis theorem and the count of `p`-regular classes on `S₃ = Equiv.Perm (Fin 3)`,
-with `ρ` the `3`-cycle `(0 1 2)` and `s` the transposition `(0 1)`:
+Checks for the basis theorem and the count of $`p`-regular classes on
+{forward_lean}`S₃ = Equiv.Perm (Fin 3)`, with $`\rho` the $`3`-cycle $`(0\;1\;2)` and $`s` the
+transposition $`(0\;1)`:
 
-* `p = 3`: over every field `k` of characteristic `3` the simple modules are the trivial and sign
-  lines (`Representation.IsIrreducible.nonempty_equiv_trivial_or_sign_perm_fin_three`), and they
-  are not isomorphic (`TauCeti.not_nonempty_equiv_trivial_sign`), against the two `3`-regular
-  classes, of `1` and `s`. With `m = 2`, for every `τ : rootsOfUnity 2 k ≃* rootsOfUnity 2 L` into
-  a domain `L`, the Brauer table on the classes of `1` and `s` is `[[1, 1], [1, -1]]`
-  (`brauerTableThree_eq`), of determinant `-2` (`det_brauerTableThree`).
-* `p = 2`: over every field `k` of characteristic `2` the simple modules are the trivial line and
+* $`p = 3`: over every field $`k` of characteristic $`3` the simple modules are the trivial and sign
+  lines ({name}`Representation.IsIrreducible.nonempty_equiv_trivial_or_sign_perm_fin_three`), and
+  they are not isomorphic ({name}`TauCeti.not_nonempty_equiv_trivial_sign`), against the two
+  $`3`-regular classes, of $`1` and $`s`. With $`m = 2`, for every
+  $`\tau : \operatorname{rootsOfUnity}(2, k) \simeq_{*} \operatorname{rootsOfUnity}(2, L)` into a
+  domain $`L`, the Brauer table on the classes of $`1` and $`s` is $`[[1, 1], [1, -1]]`
+  ({forward (full := TauCeti.Examples.BrauerCharacterSymmetric.brauerTableThree_eq)}`brauerTableThree_eq`),
+  of determinant $`-2`
+  ({forward (full := TauCeti.Examples.BrauerCharacterSymmetric.det_brauerTableThree)}`det_brauerTableThree`).
+* $`p = 2`: over every field $`k` of characteristic $`2` the simple modules are the trivial line and
   the two-dimensional standard representation
-  (`Representation.IsIrreducible.nonempty_equiv_trivial_or_standard_perm_fin_three`), which are not
-  isomorphic (`TauCeti.not_nonempty_equiv_trivial_standardRepresentation`), against the two
-  `2`-regular classes, of `1` and `ρ`. Over a field of characteristic `2` with a primitive cube
-  root of unity, with `m = 3`, the Brauer table on the classes of `1` and `ρ` is
-  `[[1, 1], [2, -1]]` (`brauerTableTwo_eq`), of determinant `-3` (`det_brauerTableTwo`).
+  ({name}`Representation.IsIrreducible.nonempty_equiv_trivial_or_standard_perm_fin_three`), which
+  are not isomorphic ({name}`TauCeti.not_nonempty_equiv_trivial_standardRepresentation`), against
+  the two $`2`-regular classes, of $`1` and $`\rho`. Over a field of characteristic $`2` with a
+  primitive cube root of unity, with $`m = 3`, the Brauer table on the classes of $`1` and $`\rho`
+  is $`[[1, 1], [2, -1]]`
+  ({forward (full := TauCeti.Examples.BrauerCharacterSymmetric.brauerTableTwo_eq)}`brauerTableTwo_eq`),
+  of determinant $`-3`
+  ({forward (full := TauCeti.Examples.BrauerCharacterSymmetric.det_brauerTableTwo)}`det_brauerTableTwo`).
 -/
 
 public section
@@ -40,7 +50,7 @@ namespace TauCeti.Examples.BrauerCharacterSymmetric
 open _root_.Representation Module TauCeti.GroupAlgebraBlockExamples
   TauCeti.PRegularClassesSymmetricExamples
 
-/-! ### `p = 3` -/
+/-! ## $`p = 3` -/
 
 section Three
 
@@ -71,19 +81,19 @@ example : Nat.card (pRegularConjClasses 3 S₃) = 2 :=
 
 variable {L : Type*} [CommRing L] [IsDomain L] (τ : rootsOfUnity 2 k ≃* rootsOfUnity 2 L)
 
-/-- The transposition `s` is `3`-regular. -/
+/-- The transposition {name}`s` is $`3`-regular. -/
 private theorem coprime_three_orderOf_s : Nat.Coprime 3 (orderOf s) := by
   rw [orderOf_eq]
   decide
 
-/-- The Brauer table of `S₃` at `p = 3` with `m = 2`: rows the trivial and sign lines, columns
-the classes of `1` and of the transposition `s`. -/
+/-- The Brauer table of {name}`S₃` at $`p = 3` with $`m = 2`: rows the trivial and sign lines,
+columns the classes of $`1` and of the transposition {name}`s`. -/
 noncomputable def brauerTableThree : Matrix (Fin 2) (Fin 2) L :=
   Matrix.of fun i j ↦
     (![trivial k S₃ k, ofLinearCharacter (signLinearCharacter k (Fin 3))] i).brauerCharacter
       3 τ (![1, s] j)
 
-/-- **The Brauer table of `S₃` at `p = 3` is `[[1, 1], [1, -1]]`.** -/
+/-- *The Brauer table of {name}`S₃` at $`p = 3` is $`[[1, 1], [1, -1]]`.* -/
 theorem brauerTableThree_eq : brauerTableThree τ = !![1, 1; 1, -1] := by
   have hs : (-1 : k) ^ 2 = 1 := by norm_num
   ext i j
@@ -95,15 +105,15 @@ theorem brauerTableThree_eq : brauerTableThree τ = !![1, 1; 1, -1] := by
       rootsOfUnityLift_neg_one τ (Ring.neg_one_ne_one_of_char_ne_two
         (by rw [ringChar.eq k 3]; decide)) hs]
 
-/-- **The Brauer table of `S₃` at `p = 3` has determinant `-2`**, which is nonzero in every domain
-of characteristic other than `2`, for instance `ℂ`. -/
+/-- *The Brauer table of {name}`S₃` at $`p = 3` has determinant $`-2`*, which is nonzero in every
+domain of characteristic other than $`2`, for instance $`\mathbb{C}`. -/
 theorem det_brauerTableThree : (brauerTableThree τ).det = -2 := by
   rw [brauerTableThree_eq, Matrix.det_fin_two_of]
   ring
 
 end Three
 
-/-! ### `p = 2` -/
+/-! ### $`p = 2` -/
 
 section Two
 
@@ -133,21 +143,21 @@ example : Nat.card (pRegularConjClasses 2 S₃) = 2 :=
 variable [HasEnoughRootsOfUnity k 3] {L : Type*} [CommRing L] [IsDomain L]
   (τ : rootsOfUnity 3 k ≃* rootsOfUnity 3 L)
 
-/-- The Brauer table of `S₃` at `p = 2` with `m = 3`: rows the trivial line and the standard
-representation, columns the classes of `1` and of the `3`-cycle `ρ`. -/
+/-- The Brauer table of {name}`S₃` at $`p = 2` with $`m = 3`: rows the trivial line and the standard
+representation, columns the classes of $`1` and of the $`3`-cycle {name}`ρ`. -/
 noncomputable def brauerTableTwo : Matrix (Fin 2) (Fin 2) L :=
   !![(trivial k S₃ k).brauerCharacter 2 τ 1, (trivial k S₃ k).brauerCharacter 2 τ ρ;
     (standardRepresentation k (Fin 3)).brauerCharacter 2 τ 1,
     (standardRepresentation k (Fin 3)).brauerCharacter 2 τ ρ]
 
-/-- The `3`-cycle `ρ` has order `3`. -/
+/-- The $`3`-cycle {name}`ρ` has order $`3`. -/
 private theorem orderOf_ρ : orderOf ρ = 3 := by
   rw [orderOf_eq]
   decide
 
 omit [CharP k 2] in
-/-- **The Brauer table of `S₃` at `p = 2` is `[[1, 1], [2, -1]]`**: the standard representation
-takes at `g` the number of fixed points of `g` on `Fin 3` less one. -/
+/-- *The Brauer table of {name}`S₃` at $`p = 2` is $`[[1, 1], [2, -1]]`*: the standard
+representation takes at $`g` the number of fixed points of $`g` on {lean}`Fin 3` less one. -/
 theorem brauerTableTwo_eq : brauerTableTwo τ = !![1, 1; 2, -1] := by
   have hρ2 : Nat.Coprime 2 (orderOf ρ) := by
     rw [orderOf_ρ]
@@ -166,8 +176,8 @@ theorem brauerTableTwo_eq : brauerTableTwo τ = !![1, 1; 2, -1] := by
       finrank_augmentationSubrepresentation]
 
 omit [CharP k 2] in
-/-- **The Brauer table of `S₃` at `p = 2` has determinant `-3`**, which is nonzero in every domain
-of characteristic other than `3`, for instance `ℂ`. -/
+/-- *The Brauer table of {name}`S₃` at $`p = 2` has determinant $`-3`*, which is nonzero in every
+domain of characteristic other than $`3`, for instance $`\mathbb{C}`. -/
 theorem det_brauerTableTwo : (brauerTableTwo τ).det = -3 := by
   rw [brauerTableTwo_eq, Matrix.det_fin_two_of]
   ring

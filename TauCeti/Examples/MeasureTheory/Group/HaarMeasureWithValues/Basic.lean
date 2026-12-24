@@ -8,12 +8,15 @@ module
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.UnitProOrder
 
+set_option doc.verso true
+
 /-!
 # Examples of Haar measures with values in a ring
 
 * On a discrete group, the measure normalised on the trivial subgroup counts the points of a
   finite set, over every semiring.
-* No Haar measure on `ℤ_p` with values in `𝔽_p` gives `ℤ_p` volume `1`.
+* No Haar measure on $`\mathbb{Z}_p` with values in $`\mathbb{F}_p` gives $`\mathbb{Z}_p` volume
+  $`1`.
 * The unnormalised zero measure is allowed, and none of its volumes is a unit over a nonzero
   semiring.
 -/
@@ -22,7 +25,7 @@ open TopologicalSpace
 
 namespace TauCeti.HaarMeasureWithValues
 
-/-! ### Counting volume on a discrete group -/
+/-! ## Counting volume on a discrete group -/
 
 section Discrete
 
@@ -43,7 +46,7 @@ example (A : Type*) [Semiring A] (K : CompactOpens G) :
 
 end Discrete
 
-/-! ### No `𝔽_p`-valued Haar measure of total volume `1` on `ℤ_p` -/
+/-! ### No $`\mathbb{F}_p`-valued Haar measure of total volume $`1` on $`\mathbb{Z}_p` -/
 
 example (p : ℕ) [Fact p.Prime] (μ : HaarMeasureWithValues (ZMod p) (Multiplicative ℤ_[p])) :
     μ ((⊤ : OpenSubgroup (Multiplicative ℤ_[p])).toCompactOpens isCompact_univ) ≠ 1 := fun h1 ↦

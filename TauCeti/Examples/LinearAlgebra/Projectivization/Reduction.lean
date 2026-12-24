@@ -7,17 +7,21 @@ module
 
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.LinearAlgebra.Projectivization.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the reduction of points of the projective line
 
-Over the `2`-adic integers `ℤ_[2]`, with fraction field `ℚ_[2]`:
+Over the $`2`-adic integers {lean}`ℤ_[2]`, with fraction field {lean}`ℚ_[2]`:
 
-* `[1/2 : 1]` reduces to `∞ = [1 : 0]`, since `1/2` is not a `2`-adic integer
-  (`TauCeti.Examples.ProjectivizationReduction.reduction_mk_half_one`);
-* `[3 : 1]` reduces to `[1 : 1]`, since `3 ≡ 1 mod 2`
-  (`TauCeti.Examples.ProjectivizationReduction.reduction_mk_three_one`);
-* `∞` reduces to `∞` (`TauCeti.Examples.ProjectivizationReduction.reduction_mk_one_zero`).
+* $`[1/2 : 1]` reduces to $`\infty = [1 : 0]`, since $`1/2` is not a $`2`-adic integer
+  ({forward}`TauCeti.Examples.ProjectivizationReduction.reduction_mk_half_one`);
+* $`[3 : 1]` reduces to $`[1 : 1]`, since $`3 \equiv 1 \pmod 2`
+  ({forward}`TauCeti.Examples.ProjectivizationReduction.reduction_mk_three_one`);
+* $`\infty` reduces to $`\infty`
+  ({forward}`TauCeti.Examples.ProjectivizationReduction.reduction_mk_one_zero`).
 -/
 
 open IsLocalRing Projectivization
@@ -27,7 +31,7 @@ public section
 
 namespace TauCeti.Examples.ProjectivizationReduction
 
-/-- Over `ℤ_[2]`, the affine point `[1/2 : 1]` reduces to `∞`. -/
+/-- Over {lean}`ℤ_[2]`, the affine point $`[1/2 : 1]` reduces to $`\infty`. -/
 theorem reduction_mk_half_one :
     reduction ℤ_[2] (mk ℚ_[2] ![1 / 2, 1] (by simp)) = mk _ ![1, 0] (by simp) := by
   rw [reduction_mk_one_eq_mk_one_zero_iff]
@@ -37,7 +41,7 @@ theorem reduction_mk_half_one :
   rw [map_mul, ha, map_natCast, map_one]
   norm_num
 
-/-- Over `ℤ_[2]`, the affine point `[3 : 1]` reduces to `[1 : 1]`. -/
+/-- Over {lean}`ℤ_[2]`, the affine point $`[3 : 1]` reduces to $`[1 : 1]`. -/
 theorem reduction_mk_three_one :
     reduction ℤ_[2] (mk ℚ_[2] ![3, 1] (by simp)) = mk _ ![1, 1] (by simp) := by
   have h := reduction_mk_algebraMap_one (K := ℚ_[2]) (3 : ℤ_[2])
@@ -50,7 +54,7 @@ theorem reduction_mk_three_one :
   congr 1
   rw [show (3 : ResidueField ℤ_[2]) = 1 by linear_combination h2]
 
-/-- Over `ℤ_[2]`, the point `∞ = [1 : 0]` reduces to `∞`. -/
+/-- Over {lean}`ℤ_[2]`, the point $`\infty = [1 : 0]` reduces to $`\infty`. -/
 theorem reduction_mk_one_zero :
     reduction ℤ_[2] (mk ℚ_[2] ![1, 0] (by simp)) = mk _ ![1, 0] (by simp) :=
   Projectivization.reduction_mk_one_zero

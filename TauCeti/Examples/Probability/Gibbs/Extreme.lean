@@ -11,21 +11,30 @@ public import TauCeti.MeasureTheory.Group.ErgodicExtreme
 public import TauCeti.Algebra.Group.TypeTags.Countable
 import TauCeti.Dynamics.Ergodic.Action.TimeMap
 import TauCeti.Probability.Process.Tail.ProperAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the face property of invariant Gibbs measures
 
-On the subshift `X₀` of the two constant configurations `zeroBar` and `oneBar` of `ℤ → Bool`,
-with the identity specification `γ_Λ(· | ω) = δ_ω`
-(`TauCeti.Examples.GibbsSpecification.idSpec`), the shift fixes both points of `X₀`, so every
-probability measure on `X₀` is invariant and Gibbs: `𝒢_inv(γ) = 𝔓_inv(X₀)`
-(`gibbsInvariant_idSpec`), and the face property of
-`TauCeti.Specification.isExtreme_gibbsInvariant` holds trivially. The Dirac masses at `zeroBar`
-and `oneBar` are ergodic, hence extreme in `𝒢_inv(γ)`; their midpoint gives the invariant event
-`{oneBar}` measure `1/2`, so it is not ergodic and not extreme.
+On the subshift $`X_0` of the two constant configurations
+{forward (full := TauCeti.Examples.GibbsExtreme.zeroBar)}`zeroBar` and
+{forward (full := TauCeti.Examples.GibbsExtreme.oneBar)}`oneBar` of {lean}`ℤ → Bool`, with the
+identity specification $`\gamma_{\Lambda}(\cdot | \omega) = \delta_{\omega}`
+({name}`TauCeti.Examples.GibbsSpecification.idSpec`), the shift fixes both points of $`X_0`, so
+every probability measure on $`X_0` is invariant and Gibbs:
+$`\mathcal{G}_{\mathrm{inv}}(\gamma) = \mathfrak{P}_{\mathrm{inv}}(X_0)`
+({forward (full := TauCeti.Examples.GibbsExtreme.gibbsInvariant_idSpec)}`gibbsInvariant_idSpec`),
+and the face property of {name}`TauCeti.Specification.isExtreme_gibbsInvariant` holds trivially. The
+Dirac masses at {forward (full := TauCeti.Examples.GibbsExtreme.zeroBar)}`zeroBar` and
+{forward (full := TauCeti.Examples.GibbsExtreme.oneBar)}`oneBar` are ergodic, hence extreme in
+$`\mathcal{G}_{\mathrm{inv}}(\gamma)`; their midpoint gives the invariant event
+{forward_lean (ns := TauCeti.Examples.GibbsExtreme)}`({oneBar} : Set _)` measure $`1/2`, so it is
+not ergodic and not extreme.
 
-The hypothesis of the face property, that the translations of `ℤ` move every finite set off every
-finite set, is `TauCeti.Probability.exists_forall_smul_notMem_self`.
+The hypothesis of the face property, that the translations of $`\mathbb{Z}` move every finite set
+off every finite set, is {name}`TauCeti.Probability.exists_forall_smul_notMem_self`.
 -/
 
 open MeasureTheory Set TauCeti.MeasureTheory
@@ -37,35 +46,35 @@ namespace TauCeti.Examples.GibbsExtreme
 
 open TauCeti TauCeti.Examples.GibbsSpecification
 
-/-- The shift fixes every point of `X₀`. -/
+/-- The shift fixes every point of {name}`X₀`. -/
 theorem smul_X₀ (g : Multiplicative ℤ) (ω : X₀) : g • ω = ω :=
   Subtype.ext (by rw [Subshift.coe_smul]; exact funext fun i => X₀_val_apply_eq ω _ i)
 
-/-- Every measure on `X₀` is invariant under the shift. -/
+/-- Every measure on {name}`X₀` is invariant under the shift. -/
 instance smulInvariantMeasure_X₀ (μ : Measure X₀) :
     SMulInvariantMeasure (Multiplicative ℤ) X₀ μ :=
   ⟨fun g s _ => by simp only [smul_X₀, preimage_id']⟩
 
-/-- **`𝒢_inv = 𝔓_inv` for the identity specification.** Every invariant probability measure on
-`X₀` is Gibbs for the identity specification. -/
+/-- *$`\mathcal{G}_{\mathrm{inv}} = \mathfrak{P}_{\mathrm{inv}}` for the identity specification.*
+Every invariant probability measure on {name}`X₀` is Gibbs for the identity specification. -/
 theorem gibbsInvariant_idSpec :
     idSpec.gibbsInvariant = invariantMeasuresOfMeasureUnivEq (Multiplicative ℤ) X₀ 1 := by
   ext μ
   exact ⟨fun h => (Specification.mem_gibbsInvariant_iff.1 h).1, fun h =>
     Specification.mem_gibbsInvariant_iff.2 ⟨h, isGibbs_idSpec μ⟩⟩
 
-/-- The constant configuration `zeroBar`. -/
+/-- The constant configuration {name}`zeroBar`. -/
 def zeroBar : X₀ := ⟨fun _ => false, (mem_X₀_iff _).2 fun _ _ => rfl⟩
 
-/-- The constant configuration `oneBar`. -/
+/-- The constant configuration {name}`oneBar`. -/
 def oneBar : X₀ := ⟨fun _ => true, (mem_X₀_iff _).2 fun _ _ => rfl⟩
 
 /-- The two constant configurations differ. -/
 theorem zeroBar_ne_oneBar : zeroBar ≠ oneBar := fun h => by
   simpa [zeroBar, oneBar] using congrFun (congrArg Subtype.val h) 1
 
-/-- The Dirac masses at `zeroBar` and `oneBar` are extreme invariant Gibbs measures for the
-identity specification. -/
+/-- The Dirac masses at {name}`zeroBar` and {name}`oneBar` are extreme invariant Gibbs measures for
+the identity specification. -/
 theorem dirac_mem_extremePoints_gibbsInvariant (ω : X₀) :
     Measure.dirac ω ∈ extremePoints ℝ≥0∞ idSpec.gibbsInvariant := by
   have hmem : Measure.dirac ω ∈ idSpec.gibbsInvariant := by
@@ -74,11 +83,12 @@ theorem dirac_mem_extremePoints_gibbsInvariant (ω : X₀) :
   exact (idSpec.mem_extremePoints_gibbsInvariant_iff_ergodicSMul
     Probability.exists_forall_smul_notMem_self hmem).2 (ergodicSMul_dirac ω)
 
-/-- The midpoint of the Dirac masses at `zeroBar` and `oneBar`. -/
+/-- The midpoint of the Dirac masses at {name}`zeroBar` and {name}`oneBar`. -/
 def diracMidpoint : Measure X₀ :=
   (2 : ℝ≥0∞)⁻¹ • Measure.dirac zeroBar + (2 : ℝ≥0∞)⁻¹ • Measure.dirac oneBar
 
-/-- The invariant event `{oneBar}` has measure `1/2` under the midpoint. -/
+/-- The invariant event {forward_lean (ns := TauCeti.Examples.GibbsExtreme)}`({oneBar} : Set X₀)`
+has measure $`1/2` under the midpoint. -/
 theorem diracMidpoint_singleton_oneBar : diracMidpoint {oneBar} = 2⁻¹ := by
   simp [diracMidpoint, zeroBar_ne_oneBar]
 
@@ -91,7 +101,8 @@ theorem diracMidpoint_mem_gibbsInvariant : diracMidpoint ∈ idSpec.gibbsInvaria
   rw [gibbsInvariant_idSpec]
   exact mem_invariantMeasuresOfMeasureUnivEq_iff.2 ⟨inferInstance, diracMidpoint_univ⟩
 
-/-- **The midpoint is not ergodic**: the invariant event `{oneBar}` has measure `1/2`. -/
+/-- *The midpoint is not ergodic*: the invariant event
+{forward_lean (ns := TauCeti.Examples.GibbsExtreme)}`({oneBar} : Set X₀)` has measure $`1/2`. -/
 theorem not_ergodicSMul_diracMidpoint : ¬ ErgodicSMul (Multiplicative ℤ) X₀ diracMidpoint :=
   not_ergodicSMul_of_forall_smul_eq smul_X₀ (measurableSet_singleton oneBar).nullMeasurableSet
     (by simp [diracMidpoint_singleton_oneBar])

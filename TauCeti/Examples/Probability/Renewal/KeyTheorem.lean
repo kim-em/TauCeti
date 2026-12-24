@@ -7,26 +7,28 @@ module
 
 public import TauCeti.Probability.Renewal.KeyTheorem
 
+set_option doc.verso true
+
 /-!
 # Examples: the key renewal theorem contains Blackwell's theorem
 
-The window forcing `h = 1_{[0, c)}` is nonincreasing on `[0, c]`, and its convolution with the
-renewal measure `U` at a time `t ≥ c` is the renewal mass `U((t - c, t])`, that is, the increment
-`m(t) - m(t - c)` of the renewal function. Feeding this forcing into the bounded-age key renewal
-theorem `MeasureTheory.Measure.tendsto_renewalConv_indicator_Iio` gives
-`m(t) - m(t - c) → c / μ` for every nonlattice increment law of mean `μ`, with limit zero when
-`μ = ∞`: the nonlattice Blackwell theorem is the special case of the key renewal theorem for
-indicator forcing.
+The window forcing $`h = 1_{[0, c)}` is nonincreasing on $`[0, c]`, and its convolution with the
+renewal measure $`U` at a time $`t \ge c` is the renewal mass $`U((t - c, t])`, that is, the
+increment $`m(t) - m(t - c)` of the renewal function. Feeding this forcing into the bounded-age key
+renewal theorem {name}`MeasureTheory.Measure.tendsto_renewalConv_indicator_Iio` gives
+$`m(t) - m(t - c) \to c / \mu` for every nonlattice increment law of mean $`\mu`, with limit zero
+when $`\mu = \infty`: the nonlattice Blackwell theorem is the special case of the key renewal
+theorem for indicator forcing.
 
-The age cell `[0, c)` is half-open and its reflection `(t - c, t]` is half-open the other way, so
-an arrival exactly at the observation time `t` is counted and one exactly at `t - c` is not, in
-agreement with the count over `[0, t]`.
+The age cell $`[0, c)` is half-open and its reflection $`(t - c, t]` is half-open the other way, so
+an arrival exactly at the observation time $`t` is counted and one exactly at $`t - c` is not, in
+agreement with the count over $`[0, t]`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI.
-* V. Tassion, *Applied Stochastic Processes*, ETH Zürich lecture notes (2025), Theorems 5.13
+* V. Tassion, _Applied Stochastic Processes_, ETH Zürich lecture notes (2025), Theorems 5.13
   and 6.7.
 -/
 
@@ -39,7 +41,7 @@ namespace TauCeti.Examples.KeyRenewalTheorem
 
 variable (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 
-/-- **The key renewal theorem contains Blackwell's theorem.** For a nonlattice increment law,
+/-- *The key renewal theorem contains Blackwell's theorem.* For a nonlattice increment law,
 the bounded-age key renewal theorem applied to the window forcing `1_{[0, c)}` gives
 `m(t) - m(t - c) → c / μ`, with limit zero when the mean `μ` is infinite. -/
 example (hNL : ¬ F.IsLattice) (c : ℝ≥0) :

@@ -9,20 +9,24 @@ public import TauCeti.NumberTheory.Transcendental.AuxiliaryFunction
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Complex.ExponentialBounds
 
+set_option doc.verso true
+
 /-!
 # An instance of the auxiliary function
 
-`TauCeti.exists_ne_zero_int_norm_sum_le` applies to the `1024` constant functions `1` in one
-variable, with `N = 1`, `U = log 1024`, `V = 6`, `r = 1` and `R = e ^ 2`. Then
-`W = 7 + log 1024 ≈ 13.93`, so `12 ≤ W` and `e ≤ R / r = e ^ 2 ≤ exp (W / 6)`, and the count
-`(2 W) ^ 2 ≈ 776.3` is at most `1024 · 1 · log (e ^ 2) = 2048`. All the hypotheses hold together.
+{name}`TauCeti.exists_ne_zero_int_norm_sum_le` applies to the $`1024` constant functions $`1` in one
+variable, with $`N = 1`, $`U = \log 1024`, $`V = 6`, $`r = 1` and $`R = e^2`. Then
+$`W = 7 + \log 1024 \approx 13.93`, so $`12 \le W` and $`e \le R / r = e^2 \le \exp (W / 6)`, and
+the count $`(2 W)^2 \approx 776.3` is at most $`1024 \cdot 1 \cdot \log (e^2) = 2048`. All the
+hypotheses hold together.
 
-The conclusion gives integers `p_λ`, not all zero, with `|p_λ| ≤ e` and `|∑ p_λ| ≤ e ^ (-6)`. An
-integer of absolute value less than `1` is `0`, so `∑ p_λ = 0`, as for `(1, -1, 0, …, 0)`.
+The conclusion gives integers $`p_\lambda`, not all zero, with $`|p_\lambda| \le e` and
+$`\left|\sum p_\lambda\right| \le e^{-6}`. An integer of absolute value less than $`1` is $`0`, so
+$`\sum p_\lambda = 0`, as for $`(1, -1, 0, \ldots, 0)`.
 
 ## References
 
-* M. Waldschmidt, *Diophantine Approximation on Linear Algebraic Groups*, Grundlehren der
+* M. Waldschmidt, _Diophantine Approximation on Linear Algebraic Groups_, Grundlehren der
   mathematischen Wissenschaften 326, Springer, 2000, §4.5, Proposition 4.10 (pp. 131–132).
 -/
 

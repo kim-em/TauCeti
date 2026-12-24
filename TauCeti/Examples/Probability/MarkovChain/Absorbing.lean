@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.MarkovChain.Examples.Absorbing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: visits of the absorbing two-state chain
 
-Worked values of the visit law of `TauCeti.Probability.absorbingChain p`, started at `false`,
-where `ρ = p` is the return probability, `V` the number of positive-time visits to `false` and
-`G = ∑ n, p ^ n` the Green function at `false`.
+Worked values of the visit law of {forward_lean}`TauCeti.Probability.absorbingChain p`, started at
+{name}`false`, where $`\rho = p` is the return probability, $`V` the number of positive-time visits
+to {name}`false` and $`G = \sum_{n} p^{n}` the Green function at {name}`false`.
 
-* With `p = 1/2`: `ρ = 1/2`, `ℙ(V ≥ k) = 2⁻ᵏ`, `𝔼 V = 1` and `G = 2`. The mean number of visits
-  counting time zero is `2`, the value of `G` and not of `𝔼 V`.
-* With `p = 0` the chain is absorbed at once: `false` is transient with `ρ = 0`, `V = 0` almost
-  surely, and the mean return time is infinite, so the extended mean records nonreturn.
+* With $`p = 1/2`: $`\rho = 1/2`, $`\mathbb{P}(V \ge k) = 2^{-k}`, $`\mathbb{E} V = 1` and $`G = 2`.
+  The mean number of visits counting time zero is $`2`, the value of $`G` and not of
+  $`\mathbb{E} V`.
+* With $`p = 0` the chain is absorbed at once: {name}`false` is transient with $`\rho = 0`, $`V = 0`
+  almost surely, and the mean return time is infinite, so the extended mean records nonreturn.
 * On a state space with one point, every Markov kernel is positive recurrent with mean return
   time one.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.5.
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.5.
 -/
 
 public section
@@ -33,14 +37,14 @@ open scoped ENNReal
 
 namespace TauCeti.Examples.AbsorbingChain
 
-/-! ### The chain with `p = 1/2` -/
+/-! ### The chain with $`p = 1/2` -/
 
 section Half
 
 variable {p : unitInterval} (hp : (p : ℝ) = 1 / 2)
 
 include hp in
-/-- The value `1/2` of the staying probability, in `ℝ≥0∞`. -/
+/-- The value $`1/2` of the staying probability, in $`\mathbb{R}\ge0\infty`. -/
 theorem coe_toNNReal_eq_inv_two : (unitInterval.toNNReal p : ℝ≥0∞) = 2⁻¹ := by
   have h : unitInterval.toNNReal p = 2⁻¹ := NNReal.eq (by simp [hp])
   simp [h]
@@ -79,7 +83,7 @@ example : ∫⁻ x, ({n | x n = false}.encard : ℝ≥0∞)
 
 end Half
 
-/-! ### The chain with `p = 0` -/
+/-! ### The chain with $`p = 0` -/
 
 -- The state `false` is transient with return probability `0`.
 example : (absorbingChain 0).IsTransient false ∧

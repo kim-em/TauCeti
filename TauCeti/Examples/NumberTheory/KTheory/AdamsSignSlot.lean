@@ -7,20 +7,22 @@ module
 
 import TauCeti.NumberTheory.KTheory.AdamsSignSlot
 
+set_option doc.verso true
+
 /-!
 # Checks for the Adams-sign slots
 
-The sign `1` is called positive and `-1` negative.
+The sign $`1` is called positive and $`-1` negative.
 
-* At `j = 0`, the positive slot is `(0, 0)` and the negative slot is `(2, 1)`. Both have total
-  degree `0`.
-* At `j = -1`, the positive slot is `(2, 0)` and the negative slot is `(0, -1)`. Both have total
-  degree `-2`. The twist `-1` and the total degree `-2` are negative, so this case needs integer
-  degrees: in natural numbers the total degree `2 * 0 - 2` of the positive slot would be
-  truncated to `0`.
-* At `j = 1`, the positive slot is `(2, 2)`, so the positive sign does not always select
-  cohomological degree `0`.
-* Adding two to `j` keeps the cohomological degree and adds two to the twist.
+* At $`j = 0`, the positive slot is $`(0, 0)` and the negative slot is $`(2, 1)`. Both have total
+  degree $`0`.
+* At $`j = -1`, the positive slot is $`(2, 0)` and the negative slot is $`(0, -1)`. Both have total
+  degree $`-2`. The twist $`-1` and the total degree $`-2` are negative, so this case needs integer
+  degrees: in natural numbers the total degree $`2 \cdot 0 - 2` of the positive slot would be
+  truncated to $`0`.
+* At $`j = 1`, the positive slot is $`(2, 2)`, so the positive sign does not always select
+  cohomological degree $`0`.
+* Adding two to $`j` keeps the cohomological degree and adds two to the twist.
 -/
 
 namespace TauCeti.Examples.AdamsSignSlot

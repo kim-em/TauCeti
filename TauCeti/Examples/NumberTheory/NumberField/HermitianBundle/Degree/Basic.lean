@@ -11,25 +11,30 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 public import TauCeti.NumberTheory.NumberField.RingOfIntegers.Norm
 
 import Mathlib.Tactic.NormNum.RealSqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the Arakelov degree of hermitian lines
 
-Checks for the degree `log #(E / 𝓞 K • s) - Σ_σ log ‖s‖_σ` of
-`TauCeti.HermitianMetric.sectionDegree`.
+Checks for the degree $`\log \#(E / \mathcal{O}_K \cdot s) - \sum_\sigma \log \|s\|_\sigma` of
+{name}`TauCeti.HermitianMetric.sectionDegree`.
 
-* Degrees of hermitian lines: the Gaussian ideal `(1 + i)` of `ℚ(i)` with its standard metric
-  has degree `-log 2` and normalized degree `-(1/2) log 2`; over `ℚ`, `(ℤ, r |·|)` has degree
-  `-log r`.
-* Independence of the section, term by term: in `Ō_ℚ`, the section `2` has finite term `log 2`
-  and archimedean term `log 2`. In `ℚ(√2)`, the unit `1 + √2` leaves the finite term and the sum
-  of the archimedean terms unchanged, although it changes the norm at the embedding `√2 ↦ √2`.
-  On the trivial line over `ℚ(i)`, replacing `1` by `2` raises the finite term by `log 4`
-  and the sum over the two complex embeddings by `2 log 2`, whereas the sum over the single
-  complex place, without its multiplicity `2`, is only `log 2`.
+* Degrees of hermitian lines: the Gaussian ideal $`(1 + i)` of $`\mathbb{Q}(i)` with its standard
+  metric has degree $`-\log 2` and normalized degree $`-\frac{1}{2} \log 2`; over $`\mathbb{Q}`,
+  $`(\mathbb{Z}, r |\cdot|)` has degree $`-\log r`.
+* Independence of the section, term by term: in $`\bar{O}_{\mathbb{Q}}`, the section $`2` has finite
+  term $`\log 2` and archimedean term $`\log 2`. In $`\mathbb{Q}(\sqrt{2})`, the unit
+  $`1 + \sqrt{2}` leaves the finite term and the sum of the archimedean terms unchanged, although it
+  changes the norm at the embedding $`\sqrt{2} \mapsto \sqrt{2}`. On the trivial line over
+  $`\mathbb{Q}(i)`, replacing $`1` by $`2` raises the finite term by $`\log 4` and the sum over the
+  two complex embeddings by $`2 \log 2`, whereas the sum over the single complex place, without its
+  multiplicity $`2`, is only $`\log 2`.
 
-`ℚ(i)` and `ℚ(√2)` are the models `QuadraticAlgebra ℚ d 0`, whose rings of integers are compared
-with `ℤ[√d]` by `QuadraticAlgebra.ringOfIntegersEquiv`.
+$`\mathbb{Q}(i)` and $`\mathbb{Q}(\sqrt{2})` are the models {forward_lean}`QuadraticAlgebra ℚ d 0`,
+whose rings of integers are compared with $`\mathbb{Z}[\sqrt{d}]` by
+{name}`QuadraticAlgebra.ringOfIntegersEquiv`.
 -/
 
 public section
@@ -47,13 +52,14 @@ local instance TauCeti.ArakelovDegreeChecks.instFactNotIsSquareTwo :
 
 namespace TauCeti.ArakelovDegreeChecks
 
-/-- The Gaussian rationals `ℚ(i)`. -/
+/-- The Gaussian rationals $`\mathbb{Q}(i)`. -/
 abbrev K := QuadraticAlgebra ℚ ((-1 : ℤ) : ℚ) 0
 
-/-- The real quadratic field `ℚ(√2)`. -/
+/-- The real quadratic field $`\mathbb{Q}(\sqrt{2})`. -/
 abbrev L := QuadraticAlgebra ℚ ((2 : ℤ) : ℚ) 0
 
-/-- `1 + √d` is a nonzero element of `ℤ[√d] ⊆ 𝓞 ℚ(√d)`. -/
+/-- $`1 + \sqrt{d}` is a nonzero element of
+$`\mathbb{Z}[\sqrt{d}] \subseteq \mathcal{O} \mathbb{Q}(\sqrt{d})`. -/
 private theorem coe_ringOfIntegersEquiv_symm_one_one_ne_zero {d : ℤ} [Fact (¬ IsSquare d)]
     (hsf : Squarefree d) (hd4 : d % 4 ≠ 1) :
     ((QuadraticAlgebra.ringOfIntegersEquiv hsf hd4).symm ⟨1, 1⟩ :
@@ -62,14 +68,15 @@ private theorem coe_ringOfIntegersEquiv_symm_one_one_ne_zero {d : ℤ} [Fact (¬
   intro h
   simpa using congrArg QuadraticAlgebra.re h
 
-/-- The ideal `(2)` of `𝓞 F` has index `2 ^ [F : ℚ]`. -/
+/-- The ideal $`(2)` of {lean}`𝓞 F` has index $`2^{[F : \mathbb{Q}]}`. -/
 private theorem cardQuot_span_two (F : Type*) [Field F] [NumberField F] :
     ((Submodule.span (𝓞 F) {(2 : 𝓞 F)}).cardQuot : ℝ) = 2 ^ Module.finrank ℚ F := by
   rw [← Ideal.absNorm_apply, ← Nat.cast_ofNat (R := 𝓞 F) (n := 2), Ideal.absNorm_span_natCast,
     RingOfIntegers.rank]
   norm_num
 
-/-- The embedding `√2 ↦ √2` sends `1 + √2 ∈ 𝓞 ℚ(√2)` to the real number `1 + √2`. -/
+/-- The embedding $`\sqrt{2} \mapsto \sqrt{2}` sends
+$`1 + \sqrt{2} \in \mathcal{O} \mathbb{Q}(\sqrt{2})` to the real number $`1 + \sqrt{2}`. -/
 private theorem sqrtEmbedding_ringOfIntegersEquiv_symm_one_one :
     QuadraticAlgebra.sqrtEmbedding ((2 : ℤ) : ℚ)
         ((QuadraticAlgebra.ringOfIntegersEquiv (d := 2) Int.prime_two.squarefree (by norm_num)).symm
@@ -78,7 +85,7 @@ private theorem sqrtEmbedding_ringOfIntegersEquiv_symm_one_one :
     QuadraticAlgebra.sqrtRadicand_of_nonneg (by norm_num)]
   norm_num
 
-/-! ### Degrees of hermitian lines -/
+/-! ## Degrees of hermitian lines -/
 
 /-- `(ℤ, r |·|)` over `ℚ`, the trivial line with every norm multiplied by `r = e^{log r}`, has
 degree `-log r`. -/

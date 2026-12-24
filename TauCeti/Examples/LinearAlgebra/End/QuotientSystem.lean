@@ -9,16 +9,20 @@ import TauCeti.LinearAlgebra.End.QuotientSystem
 import TauCeti.NumberTheory.Padics.RingHoms
 import Mathlib.Analysis.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of finite quotient systems
 
-* On the `p`-adic integers, the filtration `J n = (p ^ n)` is a finite quotient system for every
-  `ℤ_[p]`-linear endomorphism, and `ℤ_[p]` is compact for its inverse-limit topology.
-* A module that is finite as a set has the one-term system `J = ⊥`; here multiplication by `2`
-  on `ZMod 6` as a `ℤ`-module, whose induced endomorphism of `ZMod 6 ⧸ ⊥` is again
-  multiplication by `2`.
-* Multiplication by `2` on `ℂ` admits no finite quotient system over `ℂ`: the only finite-index
-  `ℂ`-subspace of `ℂ` is `ℂ` itself, so separation fails.
+* On the $`p`-adic integers, the filtration $`J n = (p^n)` is a finite quotient system for every
+  $`\mathbb{Z}_p`-linear endomorphism, and $`\mathbb{Z}_p` is compact for its inverse-limit
+  topology.
+* A module that is finite as a set has the one-term system $`J = \bot`; here multiplication by $`2`
+  on {lean}`ZMod 6` as a $`\mathbb{Z}`-module, whose induced endomorphism of
+  {lean}`ZMod 6 ⧸ (⊥ : Submodule ℤ (ZMod 6))` is again multiplication by $`2`.
+* Multiplication by $`2` on $`\mathbb{C}` admits no finite quotient system over $`\mathbb{C}`: the
+  only finite-index $`\mathbb{C}`-subspace of $`\mathbb{C}` is $`\mathbb{C}` itself, so separation
+  fails.
 -/
 
 open IsLocalRing Module.End

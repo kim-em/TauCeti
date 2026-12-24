@@ -8,20 +8,24 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SplittingTorsor.FinitelyGenerated
 public import Mathlib.Topology.Instances.ZMod
 
-/-!
-# A unipotent extension of `𝔽₂` by `𝔽₂` with nonzero discrete splitting class
+set_option doc.verso true
 
-Let `Γ = ℤ/2`, written multiplicatively, act on `B = 𝔽₂²` through the unipotent matrix
-`σ = [[1, 1], [0, 1]]`, so that `σ • (x, y) = (x + y, y)`, and on `𝔽₂` trivially. Both carry the
-discrete topology, and each is a separate type, so that its action is not confused with one Mathlib
-already provides (the diagonal action on `𝔽₂ × 𝔽₂`, or the translation action
-`Multiplicative.smul` of `ℤ/2` on `𝔽₂`). The inclusion
-`x ↦ (x, 0)` of `A = 𝔽₂e₁` and the projection `(x, y) ↦ y` onto `C = B/A` form a short exact
-sequence `0 → A → B → C → 0` of discrete `Γ`-modules. The additive section `c ↦ (0, c)` has
-splitting cocycle `γ(σ) = id ∈ Hom(C, A)`, the sequence has no equivariant additive section, and so
-its splitting class in the cohomology `H¹(Γ, Hom(C, A))` of the discrete module `Hom(C, A)` is
-nonzero. By `TauCeti.ContCohomology.DiscreteShortExact.delta_eq_cup_discreteSplittingClass`, the
-connecting maps of the sequence are cup products with this nonzero class.
+/-!
+# A unipotent extension of $`\mathbb{F}_2` by $`\mathbb{F}_2` with nonzero discrete splitting class
+
+Let $`\Gamma = \mathbb{Z}/2`, written multiplicatively, act on $`B = \mathbb{F}_2^2` through the
+unipotent matrix $`\sigma = [[1, 1], [0, 1]]`, so that $`\sigma \cdot (x, y) = (x + y, y)`, and on
+$`\mathbb{F}_2` trivially. Both carry the discrete topology, and each is a separate type, so that
+its action is not confused with one Mathlib already provides (the diagonal action on
+$`\mathbb{F}_2 \times \mathbb{F}_2`, or the translation action {name}`Multiplicative.smul` of
+$`\mathbb{Z}/2` on $`\mathbb{F}_2`). The inclusion $`x \mapsto (x, 0)` of $`A = \mathbb{F}_2e_1` and
+the projection $`(x, y) \mapsto y` onto $`C = B/A` form a short exact sequence
+$`0 \to A \to B \to C \to 0` of discrete $`\Gamma`-modules. The additive section $`c \mapsto (0, c)`
+has splitting cocycle $`\gamma(\sigma) = id \in \operatorname{Hom}(C, A)`, the sequence has no
+equivariant additive section, and so its splitting class in the cohomology
+$`H^1(\Gamma, \operatorname{Hom}(C, A))` of the discrete module $`\operatorname{Hom}(C, A)` is
+nonzero. By {name}`TauCeti.ContCohomology.DiscreteShortExact.delta_eq_cup_discreteSplittingClass`,
+the connecting maps of the sequence are cup products with this nonzero class.
 -/
 
 public section
@@ -30,7 +34,7 @@ namespace TauCeti.Examples.UnipotentSplittingClass
 
 open ContCohomology DiscreteShortExact
 
-/-- The line `𝔽₂`, on which `ℤ/2` will act trivially. -/
+/-- The line $`\mathbb{F}_2`, on which $`\mathbb{Z}/2` will act trivially. -/
 @[ext]
 structure TrivialLine where
   /-- The coordinate. -/
@@ -38,7 +42,7 @@ structure TrivialLine where
 
 namespace TrivialLine
 
-/-- The coordinate, as an equivalence with `𝔽₂`. -/
+/-- The coordinate, as an equivalence with $`\mathbb{F}_2`. -/
 def equiv : TrivialLine ≃ ZMod 2 where
   toFun := val
   invFun := mk
@@ -57,7 +61,7 @@ instance : TopologicalSpace TrivialLine := ⊥
 
 instance : DiscreteTopology TrivialLine := ⟨rfl⟩
 
-/-- The trivial action of `ℤ/2`. -/
+/-- The trivial action of $`\mathbb{Z}/2`. -/
 instance : DistribMulAction (Multiplicative (ZMod 2)) TrivialLine where
   smul _ c := c
   one_smul _ := rfl
@@ -71,7 +75,8 @@ instance : ContinuousSMul (Multiplicative (ZMod 2)) TrivialLine := ⟨continuous
 
 end TrivialLine
 
-/-- The plane `𝔽₂²`, on which `ℤ/2` will act through the unipotent matrix `[[1, 1], [0, 1]]`. -/
+/-- The plane $`\mathbb{F}_2^2`, on which $`\mathbb{Z}/2` will act through the unipotent matrix
+$`[[1, 1], [0, 1]]`. -/
 @[ext]
 structure UnipotentPlane where
   /-- The first coordinate. -/
@@ -81,7 +86,7 @@ structure UnipotentPlane where
 
 namespace UnipotentPlane
 
-/-- The coordinates, as an equivalence with `𝔽₂²`. -/
+/-- The coordinates, as an equivalence with $`\mathbb{F}_2^2`. -/
 def equivProd : UnipotentPlane ≃ ZMod 2 × ZMod 2 where
   toFun b := (b.x, b.y)
   invFun p := ⟨p.1, p.2⟩
@@ -104,7 +109,8 @@ instance : TopologicalSpace UnipotentPlane := ⊥
 
 instance : DiscreteTopology UnipotentPlane := ⟨rfl⟩
 
-/-- The unipotent action `g • (x, y) = (x + a y, y)`, where `g` is the image of `a ∈ 𝔽₂`. -/
+/-- The unipotent action $`g \cdot (x, y) = (x + a y, y)`, where $`g` is the image of
+$`a \in \mathbb{F}_2`. -/
 instance : SMul (Multiplicative (ZMod 2)) UnipotentPlane where
   smul g b := ⟨b.x + g.toAdd * b.y, b.y⟩
 
@@ -127,7 +133,7 @@ end UnipotentPlane
 
 open UnipotentPlane
 
-/-- The inclusion `x ↦ (x, 0)` of the first coordinate axis. -/
+/-- The inclusion $`x \mapsto (x, 0)` of the first coordinate axis. -/
 def inclFst : TrivialLine →+ UnipotentPlane where
   toFun a := ⟨a.val, 0⟩
   map_zero' := rfl
@@ -135,7 +141,7 @@ def inclFst : TrivialLine →+ UnipotentPlane where
 
 @[simp] theorem inclFst_apply (a : TrivialLine) : inclFst a = ⟨a.val, 0⟩ := (rfl)
 
-/-- The inclusion `y ↦ (0, y)` of the second coordinate axis. -/
+/-- The inclusion $`y \mapsto (0, y)` of the second coordinate axis. -/
 def inclSnd : TrivialLine →+ UnipotentPlane where
   toFun c := ⟨0, c.val⟩
   map_zero' := rfl
@@ -143,7 +149,7 @@ def inclSnd : TrivialLine →+ UnipotentPlane where
 
 @[simp] theorem inclSnd_apply (c : TrivialLine) : inclSnd c = ⟨0, c.val⟩ := (rfl)
 
-/-- The second coordinate `(x, y) ↦ y`. -/
+/-- The second coordinate $`(x, y) \mapsto y`. -/
 def projSnd : UnipotentPlane →+ TrivialLine where
   toFun b := ⟨b.y⟩
   map_zero' := rfl
@@ -151,9 +157,9 @@ def projSnd : UnipotentPlane →+ TrivialLine where
 
 @[simp] theorem projSnd_apply (b : UnipotentPlane) : projSnd b = ⟨b.y⟩ := (rfl)
 
-/-- The short exact sequence `0 → 𝔽₂ → 𝔽₂² → 𝔽₂ → 0`, `x ↦ (x, 0)` and `(x, y) ↦ y`, of discrete
-`ℤ/2`-modules, with `ℤ/2` acting on the plane through `[[1, 1], [0, 1]]` and trivially on the
-line. -/
+/-- The short exact sequence $`0 \to \mathbb{F}_2 \to \mathbb{F}_2^2 \to \mathbb{F}_2 \to 0`,
+$`x \mapsto (x, 0)` and $`(x, y) \mapsto y`, of discrete $`\mathbb{Z}/2`-modules, with
+$`\mathbb{Z}/2` acting on the plane through $`[[1, 1], [0, 1]]` and trivially on the line. -/
 def unipotentExtension :
     DiscreteShortExact (Multiplicative (ZMod 2)) TrivialLine UnipotentPlane TrivialLine where
   incl := inclFst
@@ -171,13 +177,13 @@ def unipotentExtension :
 
 @[simp] theorem unipotentExtension_proj : unipotentExtension.proj = projSnd := (rfl)
 
-/-- The additive section `c ↦ (0, c)` of the projection. -/
+/-- The additive section $`c \mapsto (0, c)` of the projection. -/
 def zeroSection : unipotentExtension.AddSection := ⟨inclSnd, fun _ => by simp⟩
 
 @[simp] theorem zeroSection_apply (c : TrivialLine) : zeroSection c = ⟨0, c.val⟩ := (rfl)
 
-/-- **The splitting cocycle of `c ↦ (0, c)` at the generator is the identity of `𝔽₂`**:
-`γ(σ)(c) = σ • (0, σ⁻¹ • c) - (0, c) = (c, 0)`. -/
+/-- *The splitting cocycle of $`c \mapsto (0, c)` at the generator is the identity of
+$`\mathbb{F}_2`*: $`\gamma(\sigma)(c) = \sigma \cdot (0, \sigma^{-1} \cdot c) - (0, c) = (c, 0)`. -/
 theorem splittingCocycle_zeroSection_ofAdd_one :
     unipotentExtension.splittingCocycle zeroSection (Multiplicative.ofAdd 1) =
       PointwiseHom.of _ (AddMonoidHom.id TrivialLine) := by
@@ -185,8 +191,8 @@ theorem splittingCocycle_zeroSection_ofAdd_one :
   rw [incl_splittingCocycle_apply]
   ext <;> simp
 
-/-- **The unipotent extension has no equivariant additive section**: a section sends `1` to some
-`(t, 1)`, which `σ` moves to `(t + 1, 1)`. -/
+/-- *The unipotent extension has no equivariant additive section*: a section sends $`1` to some
+$`(t, 1)`, which $`\sigma` moves to $`(t + 1, 1)`. -/
 theorem not_exists_equivariant_addSection :
     ¬ ∃ s : unipotentExtension.AddSection,
       ∀ (g : Multiplicative (ZMod 2)) (c : TrivialLine), s (g • c) = g • s c := by
@@ -199,8 +205,8 @@ theorem not_exists_equivariant_addSection :
 
 instance : Nonempty unipotentExtension.AddSection := ⟨zeroSection⟩
 
-/-- **The discrete splitting class of the unipotent extension is nonzero** in
-`H¹(ℤ/2, Hom(𝔽₂, 𝔽₂))`. -/
+/-- *The discrete splitting class of the unipotent extension is nonzero* in
+$`H^1(\mathbb{Z}/2, \operatorname{Hom}(\mathbb{F}_2, \mathbb{F}_2))`. -/
 theorem discreteSplittingClass_ne_zero : unipotentExtension.discreteSplittingClass ≠ 0 := by
   rw [Ne, discreteSplittingClass_eq_zero_iff]
   exact not_exists_equivariant_addSection

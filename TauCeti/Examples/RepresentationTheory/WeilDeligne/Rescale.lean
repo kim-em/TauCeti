@@ -9,12 +9,16 @@ public import TauCeti.RepresentationTheory.WeilDeligne.Rescale
 
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Checks for rescaling the monodromy
 
-* `Sp(2)` is isomorphic to its rescaling by `2`, through `diag(1, 2)`.
-* For `q = 1`, the parameter of `W = ℤ` on `E²` with `r(Φ) = 1 + N`, `N² = 0 ≠ N`, is not
-  isomorphic to its rescaling by `2`: an automorphism commuting with `r` commutes with `N`.
+* $`\operatorname{Sp}(2)` is isomorphic to its rescaling by $`2`, through
+  $`\operatorname{diag}(1, 2)`.
+* For $`q = 1`, the parameter of $`W = \mathbb{Z}` on $`E^2` with $`r(\Phi) = 1 + N`,
+  $`N^2 = 0 \ne N`, is not isomorphic to its rescaling by $`2`: an automorphism commuting with $`r`
+  commutes with $`N`.
 -/
 
 public section
@@ -31,12 +35,12 @@ noncomputable example (hdeg : Continuous deg) (hq : (q : E) ≠ 0) (h2 : (2 : E)
     Iso (special q 2 hdeg hq) ((special q 2 hdeg hq).rescale 2) :=
   specialRescaleIso q hdeg hq 2 (Units.mk0 2 h2)
 
-/-- The unit `1 + N` of `End(E²)`, for the nilpotent shift `N`. -/
+/-- The unit $`1 + N` of $`\operatorname{End}(E^2)`, for the nilpotent shift {name}`N`. -/
 noncomputable def onePlusShift (E : Type*) [Field E] : (Module.End E (Fin 2 → E))ˣ :=
   (isNilpotent_finShift (R := E) 2).isUnit_one_add.unit
 
-/-- The parameter of the discrete group `W = ℤ`, with `q = 1` and `deg = id`, on `E²`:
-`r(m) = (1 + N) ^ m` and `N` the shift. -/
+/-- The parameter of the discrete group $`W = \mathbb{Z}`, with $`q = 1` and
+$`\deg = \operatorname{id}`, on $`E^2`: $`r(m) = (1 + N)^m` and {name}`N` the shift. -/
 noncomputable def unipotentParameter (E : Type*) [Field E] :
     WeilDeligneParameter E (Multiplicative ℤ) (Fin 2 → E) (MonoidHom.id _) 1 where
   r := (Units.coeHom (Module.End E (Fin 2 → E))).comp (zpowersHom _ (onePlusShift E))

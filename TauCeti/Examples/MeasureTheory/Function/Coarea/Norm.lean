@@ -9,23 +9,32 @@ public import TauCeti.MeasureTheory.Function.Coarea.Lipschitz
 import Mathlib.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for the coarea formula: the norm on a ball
 
-For `f(x) = ‖x‖` on a finite-dimensional real inner product space `E` of dimension `n ≥ 1` and
-`s` the ball of radius `R`, the coarea Jacobian `J f = ‖Df‖` is `1` away from the origin
-(`normDet_adjoint_fderiv_norm`), so the coarea formula reads
-`∫_ℝ H^{n-1}(B_R ∩ {‖x‖ = y}) dy = |B_R|`
-(`lintegral_euclideanHausdorffMeasure_ball_inter_norm_preimage`). The fibre over `0 < y < R` is
-the sphere of radius `y` (`ball_inter_norm_preimage_singleton`), so this is
-`∫_0^R H^{n-1}(S_r) dr = |B_R|` (`lintegral_Ioo_euclideanHausdorffMeasure_sphere`), the identity
-`TauCeti.volume_inter_ball_eq_lintegral_Ioo_euclideanHausdorffMeasure_inter_sphere` of polar
-integration with `s` the whole space; with `H^{n-1}(S_r) = n |B_1| r^{n-1}`
-(`TauCeti.euclideanHausdorffMeasure_sphere`) both sides are `|B_1| Rⁿ`.
+For $`f(x) = \|x\|` on a finite-dimensional real inner product space $`E` of dimension $`n \ge 1`
+and $`s` the ball of radius $`R`, the coarea Jacobian $`J f = \|Df\|` is $`1` away from the origin
+({forward (full := TauCeti.Examples.CoareaNorm.normDet_adjoint_fderiv_norm)}`normDet_adjoint_fderiv_norm`),
+so the coarea formula reads $`\int_{\mathbb{R}} H^{n-1}(B_R \cap \{\|x\| = y\})\, dy = |B_R|`
+({forward (full := TauCeti.Examples.CoareaNorm.lintegral_euclideanHausdorffMeasure_ball_inter_norm_preimage)}`lintegral_euclideanHausdorffMeasure_ball_inter_norm_preimage`).
+The fibre over $`0 < y < R` is the sphere of radius $`y`
+({forward (full := TauCeti.Examples.CoareaNorm.ball_inter_norm_preimage_singleton)}`ball_inter_norm_preimage_singleton`),
+so this is $`\int_0^R H^{n-1}(S_r) dr = |B_R|`
+({forward (full := TauCeti.Examples.CoareaNorm.lintegral_Ioo_euclideanHausdorffMeasure_sphere)}`lintegral_Ioo_euclideanHausdorffMeasure_sphere`),
+the identity
+{name (scope := "TauCeti.Geometry.Euclidean.Volume.Polar")}`TauCeti.volume_inter_ball_eq_lintegral_Ioo_euclideanHausdorffMeasure_inter_sphere`
+of polar integration with $`s` the whole space; with $`H^{n-1}(S_r) = n |B_1| r^{n-1}`
+({name (scope := "TauCeti.Geometry.Euclidean.Volume.Sphere")}`TauCeti.euclideanHausdorffMeasure_sphere`)
+both sides are $`|B_1| R^n`.
 
-For `n ≥ 2` the derivative `Df(x)` itself, a non-injective map `E → ℝ`, has norm determinant `0`
-(`normDet_fderiv_norm`), so a Jacobian without the adjoint would give `0`.
+For $`n \ge 2` the derivative $`Df(x)` itself, a non-injective map $`E \to \mathbb{R}`, has norm
+determinant $`0`
+({forward (full := TauCeti.Examples.CoareaNorm.normDet_fderiv_norm)}`normDet_fderiv_norm`), so a
+Jacobian without the adjoint would give $`0`.
 -/
 
 public section
@@ -42,7 +51,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- Away from the origin, the coarea Jacobian of the norm is `1`. -/
+/-- Away from the origin, the coarea Jacobian of the norm is $`1`. -/
 theorem normDet_adjoint_fderiv_norm {x : E} (hx : x ≠ 0) :
     (fderiv ℝ (‖·‖) x).adjoint.normDet = 1 := by
   have : Nontrivial E := ⟨⟨x, 0, hx⟩⟩
@@ -50,8 +59,8 @@ theorem normDet_adjoint_fderiv_norm {x : E} (hx : x ≠ 0) :
     norm_fderiv_norm ((contDiffAt_norm ℝ (n := 1) hx).differentiableAt one_ne_zero)]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The fibre of the norm over `0 < y < R` inside the ball of radius `R` is the sphere of radius
-`y`. -/
+/-- The fibre of the norm over $`0 < y < R` inside the ball of radius {lean}`R` is the sphere of
+radius {lean}`y`. -/
 theorem ball_inter_norm_preimage_singleton {R y : ℝ} (hy : y < R) :
     ball (0 : E) R ∩ (‖·‖) ⁻¹' {y} = sphere 0 y := by
   ext x
@@ -62,9 +71,9 @@ theorem ball_inter_norm_preimage_singleton {R y : ℝ} (hy : y < R) :
   · exact fun h => ⟨h ▸ hy, h⟩
 
 open LipschitzWith in
-/-- **The coarea formula for the norm on a ball**: the integral over `y` of the
-`(n - 1)`-dimensional measures of the fibres `{‖x‖ = y}` of the ball of radius `R` is its
-volume. -/
+/-- *The coarea formula for the norm on a ball*: the integral over $`y` of the
+$`(n - 1)`-dimensional measures of the fibres $`\{\|x\| = y\}` of the ball of radius {lean}`R` is
+its volume. -/
 theorem lintegral_euclideanHausdorffMeasure_ball_inter_norm_preimage [Nontrivial E] (R : ℝ) :
     ∫⁻ y : ℝ, μHE[finrank ℝ E - 1] (ball (0 : E) R ∩ (‖·‖) ⁻¹' {y}) = volume (ball (0 : E) R) := by
   have h := lintegral_euclideanHausdorffMeasure_inter_preimage_eq_lintegral_normDet_adjoint_fderiv
@@ -75,9 +84,9 @@ theorem lintegral_euclideanHausdorffMeasure_ball_inter_norm_preimage [Nontrivial
   filter_upwards [compl_mem_ae_iff.2 (measure_singleton (0 : E))] with x hx _
   rw [normDet_adjoint_fderiv_norm hx, ENNReal.ofReal_one]
 
-/-- **The coarea formula for the norm, in polar form**: `∫_0^R H^{n-1}(S_r) dr = |B_R|`, read off
-the coarea formula: the fibres over `y < 0` and `y ≥ R` are empty, and over `0 < y < R` they are
-the spheres `S_y`. -/
+/-- *The coarea formula for the norm, in polar form*: $`\int_0^R H^{n-1}(S_r) dr = |B_R|`, read off
+the coarea formula: the fibres over $`y < 0` and $`y \ge R` are empty, and over $`0 < y < R` they
+are the spheres $`S_y`. -/
 theorem lintegral_Ioo_euclideanHausdorffMeasure_sphere [Nontrivial E] (R : ℝ) :
     ∫⁻ r in Ioo 0 R, μHE[finrank ℝ E - 1] (sphere (0 : E) r) = volume (ball (0 : E) R) := by
   have hsupp : Function.support (fun y : ℝ =>
@@ -103,8 +112,9 @@ theorem lintegral_Ioo_euclideanHausdorffMeasure_sphere [Nontrivial E] (R : ℝ) 
     _ = volume (ball (0 : E) R) := lintegral_euclideanHausdorffMeasure_ball_inter_norm_preimage R
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- For `n ≥ 2` the derivative of the norm, a linear map `E → ℝ`, is not injective, so its norm
-determinant is `0`: a coarea Jacobian without the adjoint would make the formula read `0`. -/
+/-- For $`n \ge 2` the derivative of the norm, a linear map $`E \to \mathbb{R}`, is not injective,
+so its norm determinant is $`0`: a coarea Jacobian without the adjoint would make the formula read
+$`0`. -/
 theorem normDet_fderiv_norm (hE : 2 ≤ finrank ℝ E) (x : E) :
     ((fderiv ℝ (‖·‖) x : E →L[ℝ] ℝ) : E →ₗ[ℝ] ℝ).normDet = 0 := by
   rw [LinearMap.normDet_eq_zero_iff_ker_ne_bot, Ne, LinearMap.ker_eq_bot]

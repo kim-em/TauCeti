@@ -7,13 +7,15 @@ module
 
 import TauCeti.RingTheory.Huber.WeightedEval.Newton
 
+set_option doc.verso true
+
 /-!
 # Checks for Newton's method on restricted power series
 
-For the linear system `Fᵢ = Xᵢ - aᵢ` with `a ∈ A₀^N`, the Jacobian matrix is the identity, so
-Newton's method applies with `k = 0` and `M = 1` at every `t ≡ a mod ϖ` and produces a unique
-zero in the class of `t`. This checks that the hypotheses of
-`TauCeti.Huber.existsUnique_weightedEval_eq_zero` are satisfiable for a nontrivial family.
+For the linear system $`F_i = X_i - a_i` with $`a \in A_0^N`, the Jacobian matrix is the identity,
+so Newton's method applies with $`k = 0` and $`M = 1` at every $`t \equiv a \bmod \varpi` and
+produces a unique zero in the class of $`t`. This checks that the hypotheses of
+{name}`TauCeti.Huber.existsUnique_weightedEval_eq_zero` are satisfiable for a nontrivial family.
 -/
 
 open Pointwise TauCeti.Huber

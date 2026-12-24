@@ -9,23 +9,25 @@ import TauCeti.RingTheory.Almost.ValuationRing
 import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 import Mathlib.NumberTheory.Padics.RingHoms
 
+set_option doc.verso true
+
 /-!
 # Examples of the basic setup of a valuation ring
 
-These examples test `TauCeti.Almost.BasicSetup.ofValuationRing`:
+These examples test {name}`TauCeti.Almost.BasicSetup.ofValuationRing`:
 
-* for an arbitrary valuation domain with non-finitely-generated maximal ideal `m`, the setup is
-  neither the classical nor the zero setup, `V ⧸ m` is almost zero while `V ⧸ (ε)` is not for
-  every `ε ∈ m`, and conditions (A) and (B) hold;
-* for `V = 𝓞_ℂ_[p]`, the residue field is almost zero, `V ⧸ (p)` is not, and multiplication
-  `m ⊗[V] m → m` is bijective;
-* the hypothesis that `m` is not finitely generated fails for a field, whose maximal ideal is
-  zero, and for `ℤ_[p]`, whose maximal ideal `(p)` is principal.
+* for an arbitrary valuation domain with non-finitely-generated maximal ideal $`m`, the setup is
+  neither the classical nor the zero setup, $`V / m` is almost zero while $`V / (\varepsilon)` is
+  not for every $`\varepsilon \in m`, and conditions (A) and (B) hold;
+* for $`V = {\mathcal{O}_{\mathbb{C}}}_p`, the residue field is almost zero, $`V / (p)` is not, and
+  multiplication $`m \otimes_{V} m \to m` is bijective;
+* the hypothesis that $`m` is not finitely generated fails for a field, whose maximal ideal is
+  zero, and for $`\mathbb{Z}_p`, whose maximal ideal $`(p)` is principal.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.1.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.1.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4.
 -/
 
 open IsLocalRing TauCeti.Almost TauCeti.Almost.BasicSetup
@@ -63,7 +65,7 @@ example : (ofValuationRing h).PowersGenerate :=
 
 end General
 
-/-! ### The integers of `ℂ_p` -/
+/-! ### The integers of $`\mathbb{C}_p` -/
 
 section PadicComplex
 

@@ -7,18 +7,20 @@ module
 
 import TauCeti.ModelTheory.Infinitary.SmallPresentation
 
+set_option doc.verso true
+
 /-!
 # Regression examples: small presentations
 
 These examples exercise the small presentation from a downstream module, through public
-statements only, for a language in the universes `(1, 1)` with a unary function symbol and a
+statements only, for a language in the universes $`(1, 1)` with a unary function symbol and a
 binary relation symbol for every natural number:
 
-* its small presentation is a language in `Language.{0, 0}` with countably many function symbols
-  and countably many relation symbols;
-* a sentence keeps its meaning in the small presentation: an `L`-structure, reinterpreted along
-  the inverse map, satisfies the translation of `∀ x, R₀ (f₀ x) x` exactly when it satisfies the
-  sentence, so function symbols are transported too;
+* its small presentation is a language in {lean}`FirstOrder.Language.{0, 0}` with countably many
+  function symbols and countably many relation symbols;
+* a sentence keeps its meaning in the small presentation: an $`L`-structure, reinterpreted along the
+  inverse map, satisfies the translation of $`\forall x,\ R_0(f_0(x), x)` exactly when it satisfies
+  the sentence, so function symbols are transported too;
 * the small presentation of a relational language is relational.
 -/
 

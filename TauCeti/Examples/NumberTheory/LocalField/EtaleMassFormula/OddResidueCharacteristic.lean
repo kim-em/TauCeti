@@ -7,43 +7,48 @@ module
 
 public import TauCeti.NumberTheory.LocalField.EtaleMassFormula.Main
 public import TauCeti.NumberTheory.LocalField.MassFormula.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: the étale mass in degree two in odd residue characteristic
 
-Checks of Bhargava's mass formula for étale algebras in degree two over a nonarchimedean local
-field `K` of odd residue characteristic, whose residue field has `q` elements, and over `ℚ_p` for
-an odd prime `p`. Every value is computed from the explicit quadratic extensions of `K`,
+Checks of Bhargava's mass formula for étale algebras in degree two over a nonarchimedean local field
+$`K` of odd residue characteristic, whose residue field has $`q` elements, and over $`\mathbb{Q}_p`
+for an odd prime $`p`. Every value is computed from the explicit quadratic extensions of $`K`,
 independently of Serre's and Bhargava's mass formulas.
 
-* `σ_K(2)` has exactly two members, `K(√ϖ)` and `K(√(u ϖ))` for a uniformizer `ϖ` and a
-  nonsquare unit `u` (`TauCeti.encard_totallyRamifiedOfDegree_two`). Both are tamely ramified,
-  so both have discriminant exponent `1`
-  (`IntermediateField.discriminantExponent_eq_sub_one_iff`), and together they weigh `2 q⁻¹`.
-  They are the quadratic subextensions of residue degree `1`, so this is the value
-  `e · q ^ (-f (e - 1))` of the subfield count `TauCeti.tsum_inertiaDegree_eq` at
-  `(f, e) = (1, 2)`; over `ℚ_p` it is `2 / p`.
-* The only other quadratic subextension is the unramified quadratic extension `K_2`, of
-  discriminant exponent `0`, so the quadratic subextensions weigh `1 + 2 q⁻¹`.
+* $`\sigma_K(2)` has exactly two members, $`K(\sqrt{\varpi})` and $`K(\sqrt{u \varpi})` for a
+  uniformizer $`\varpi` and a nonsquare unit $`u`
+  ({name}`TauCeti.encard_totallyRamifiedOfDegree_two`). Both are tamely ramified, so both have
+  discriminant exponent $`1` ({name}`IntermediateField.discriminantExponent_eq_sub_one_iff`), and
+  together they weigh $`2 q^{-1}`. They are the quadratic subextensions of residue degree $`1`, so
+  this is the value $`e \cdot q^{-f (e - 1)}` of the subfield count
+  {name}`TauCeti.tsum_inertiaDegree_eq` at $`(f, e) = (1, 2)`; over $`\mathbb{Q}_p` it is $`2 / p`.
+* The only other quadratic subextension is the unramified quadratic extension $`K_2`, of
+  discriminant exponent $`0`, so the quadratic subextensions weigh $`1 + 2 q^{-1}`.
 * A Galois set of size two is trivial or transitive, so the étale mass is
-  `M_2(K) = (1 + (1 + 2 q⁻¹)) / 2! = 1 + q⁻¹`
-  (`TauCeti.etaleMass_two_eq_tsum_finrank_eq_two`), the value of `TauCeti.etaleMass_two`.
+  $`M_2(K) = (1 + (1 + 2 q^{-1})) / 2! = 1 + q^{-1}`
+  ({name}`TauCeti.etaleMass_two_eq_tsum_finrank_eq_two`), the value of
+  {name}`TauCeti.etaleMass_two`.
 
-The companion checks over `ℚ_2`, where the six ramified quadratic fields are wildly ramified, are
-in `TauCeti.Examples.NumberTheory.LocalField.EtaleMassFormula.PadicTwo`.
+The companion checks over $`\mathbb{Q}_2`, where the six ramified quadratic fields are wildly
+ramified, are in
+{module -checked}`TauCeti.Examples.NumberTheory.LocalField.EtaleMassFormula.PadicTwo`.
 
 ## Main results
 
-* `TauCeti.tsum_totallyRamifiedOfDegree_two_one_div_natCard_residueField_pow_discriminantExponent`:
-  `∑_{L ∈ σ_K(2)} q ^ (-d(L)) = 2 / q` in odd residue characteristic.
-* `TauCeti.tsum_finrank_eq_two_one_div_natCard_residueField_pow_discriminantExponent`:
-  `∑_{[L : K] = 2} q ^ (-d(L)) = 1 + 2 / q` in odd residue characteristic.
+* {forward}`TauCeti.tsum_totallyRamifiedOfDegree_two_one_div_natCard_residueField_pow_discriminantExponent`:
+  $`\sum_{L \in \sigma_K(2)} q^{-d(L)} = 2 / q` in odd residue characteristic.
+* {forward}`TauCeti.tsum_finrank_eq_two_one_div_natCard_residueField_pow_discriminantExponent`:
+  $`\sum_{[L : K] = 2} q^{-d(L)} = 1 + 2 / q` in odd residue characteristic.
 
 ## References
 
 * M. Bhargava, *Mass formulae for extensions of local fields, and conjectures on the density of
-  number field discriminants*, IMRN **2007**, rnm052, Thm. 1.1.
-* J.-P. Serre, *A Course in Arithmetic*, Chapter II, §3, for the square classes of `ℚ_p`.
+  number field discriminants*, IMRN *2007*, rnm052, Thm. 1.1.
+* J.-P. Serre, _A Course in Arithmetic_, Chapter II, §3, for the square classes of $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -57,8 +62,9 @@ namespace TauCeti
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- **The ramified quadratic weight in odd residue characteristic**: the two members of `σ_K(2)`
-are tamely ramified, of discriminant exponent `1`, so `∑_{L ∈ σ_K(2)} q ^ (-d(L)) = 2 / q`. -/
+/-- *The ramified quadratic weight in odd residue characteristic*: the two members of $`\sigma_K(2)`
+are tamely ramified, of discriminant exponent $`1`, so
+$`\sum_{L \in \sigma_K(2)} q^{-d(L)} = 2 / q`. -/
 theorem tsum_totallyRamifiedOfDegree_two_one_div_natCard_residueField_pow_discriminantExponent
     (h2 : ¬ ringChar 𝓀[K] ∣ 2) :
     ∑' L : totallyRamifiedOfDegree K 2,
@@ -69,7 +75,7 @@ theorem tsum_totallyRamifiedOfDegree_two_one_div_natCard_residueField_pow_discri
     ENNReal.tsum_set_const, encard_totallyRamifiedOfDegree_two h2]
   simp [ENNReal.div_eq_inv_mul, mul_comm]
 
-/-- **The subfield count at `(f, e) = (1, 2)`**, from the fields: in odd residue characteristic
+/-- *The subfield count at `(f, e) = (1, 2)`*, from the fields: in odd residue characteristic
 the quadratic subextensions of residue degree `1` weigh `2 · q ^ (-1)`, as
 `TauCeti.tsum_inertiaDegree_eq` predicts. -/
 example (h2 : ¬ ringChar 𝓀[K] ∣ 2) :
@@ -88,9 +94,9 @@ example (h2 : ¬ ringChar 𝓀[K] ∣ 2) :
   rw [← e.tsum_eq] at h
   simpa [e] using h
 
-/-- **The quadratic weight in odd residue characteristic**: the quadratic subextensions of
-`SeparableClosure K` are the unramified `K_2`, of weight `1`, and the two members of `σ_K(2)`, so
-`∑_{[L : K] = 2} q ^ (-d(L)) = 1 + 2 / q`. -/
+/-- *The quadratic weight in odd residue characteristic*: the quadratic subextensions of
+{lean}`SeparableClosure K` are the unramified $`K_2`, of weight $`1`, and the two members of
+$`\sigma_K(2)`, so $`\sum_{[L : K] = 2} q^{-d(L)} = 1 + 2 / q`. -/
 theorem tsum_finrank_eq_two_one_div_natCard_residueField_pow_discriminantExponent
     (h2 : ¬ ringChar 𝓀[K] ∣ 2) :
     ∑' L : {L : IntermediateField K (SeparableClosure K) // Module.finrank K L = 2},
@@ -101,7 +107,7 @@ theorem tsum_finrank_eq_two_one_div_natCard_residueField_pow_discriminantExponen
     IntermediateField.discriminantExponent_unramifiedExtension, pow_zero, div_one,
     tsum_totallyRamifiedOfDegree_two_one_div_natCard_residueField_pow_discriminantExponent h2]
 
-/-- **Bhargava's mass formula in degree two in odd residue characteristic**, from the fields:
+/-- *Bhargava's mass formula in degree two in odd residue characteristic*, from the fields:
 `M_2(K) = (1 + (1 + 2 / q)) / 2 = 1 + 1 / q`, the value of `TauCeti.etaleMass_two`. -/
 example (h2 : ¬ ringChar 𝓀[K] ∣ 2) :
     etaleMass K 2 = 1 + 1 / (Nat.card 𝓀[K] : ℝ≥0∞) := by
@@ -117,7 +123,7 @@ section Padic
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **The subfield count at `(f, e) = (1, 2)` over `ℚ_p`**, `p` odd: the two ramified quadratic
+/-- *The subfield count at `(f, e) = (1, 2)` over `ℚ_p`*, `p` odd: the two ramified quadratic
 extensions `ℚ_p(√p)` and `ℚ_p(√(u p))` have discriminant exponent `1`, and weigh `2 / p`. -/
 example (hp : p ≠ 2) :
     ∑' L : totallyRamifiedOfDegree ℚ_[p] 2,
@@ -126,7 +132,7 @@ example (hp : p ≠ 2) :
     TauCeti.tsum_totallyRamifiedOfDegree_two_one_div_natCard_residueField_pow_discriminantExponent
       (_root_.Padic.not_ringChar_residueField_dvd_two hp)
 
-/-- **The quadratic weight over `ℚ_p`**, `p` odd, from the fields: the unramified quadratic
+/-- *The quadratic weight over `ℚ_p`*, `p` odd, from the fields: the unramified quadratic
 extension and the two ramified ones weigh `1 + 2 / p`. -/
 example (hp : p ≠ 2) :
     ∑' L : {L : IntermediateField ℚ_[p] (SeparableClosure ℚ_[p]) //

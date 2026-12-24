@@ -10,15 +10,17 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Examples.NumberTheory.NumberField.RestrictedRamification.Roots
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Finrank
 
+set_option doc.verso true
+
 /-!
 # Checks: Hermite's finiteness needs the degree bound
 
 Hermite's theorem in the form
-`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le` bounds the degree. The
-bound is needed: for `S` the places of `ℚ` above `2` and `Ω` a separably closed field of
-characteristic zero, the cyclotomic fields `ℚ(ζ_{2^(k+1)}) ⊆ Ω`, `k ∈ ℕ`, are pairwise distinct,
-of degree `2^k`, and all unramified outside `S`. So infinitely many finite subextensions of `Ω`
-are unramified outside `S`.
+{name}`TauCeti.RestrictedRamification.finite_unramifiedOutside_of_finrank_le` bounds the degree. The
+bound is needed: for $`S` the places of $`\mathbb{Q}` above $`2` and $`\Omega` a separably closed
+field of characteristic zero, the cyclotomic fields $`\mathbb{Q}(\zeta_{2^{k+1}}) \subseteq \Omega`,
+$`k \in \mathbb{N}`, are pairwise distinct, of degree $`2^k`, and all unramified outside $`S`. So
+infinitely many finite subextensions of $`\Omega` are unramified outside $`S`.
 -/
 
 public section
@@ -33,9 +35,9 @@ open TauCeti.RestrictedRamification
 
 variable {Ω : Type*} [Field Ω] [CharZero Ω]
 
-/-- **The degree bound in Hermite's theorem is needed.** Over a separably closed field of
-characteristic zero, infinitely many finite subextensions of `Ω/ℚ`, the fields `ℚ(ζ_{2^(k+1)})`,
-are unramified outside the places above `2`. -/
+/-- *The degree bound in Hermite's theorem is needed.* Over a separably closed field of
+characteristic zero, infinitely many finite subextensions of $`\Omega/\mathbb{Q}`, the fields
+$`\mathbb{Q}(\zeta_{2^{k+1}})`, are unramified outside the places above $`2`. -/
 theorem infinite_setOf_unramifiedOutside_two [IsSepClosed Ω] :
     {L : IntermediateField ℚ Ω | FiniteDimensional ℚ L ∧
       ∀ v ∉ {v : HeightOneSpectrum (𝓞 ℚ) | (2 : 𝓞 ℚ) ∈ v.asIdeal},

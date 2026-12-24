@@ -9,6 +9,8 @@ public import TauCeti.ModelTheory.Infinitary.EM.Template
 public import TauCeti.ModelTheory.Order
 import Mathlib.Data.Finset.Sort
 
+set_option doc.verso true
+
 /-!
 # Regression examples: indiscernible sequences, templates and the Morley seed
 
@@ -16,29 +18,29 @@ These examples exercise indiscernibility, templates and the Morley seed from a d
 through public statements only.
 
 Indiscernibility:
-* in `(ℕ, <)` the identity sequence is indiscernible for `x₀ < x₁`;
-* in `(ℤ, <)` the sequence `n ↦ (-1)ⁿ n` is not, since `x₀ < x₁` holds at `(0, 2)` and fails at
-  `(0, 1)`;
+* in $`(\mathbb{N}, <)` the identity sequence is indiscernible for $`x_0 < x_1`;
+* in $`(\mathbb{Z}, <)` the sequence $`n \mapsto (-1)^n n` is not, since $`x_0 < x_1` holds at
+  $`(0, 2)` and fails at $`(0, 1)`;
 * every sequence is indiscernible for every sentence;
-* quantification does not preserve indiscernibility: in `(ℕ, <)` the identity sequence is
-  indiscernible for `¬(x₁ < x₀)` but not for `∀ x₁, ¬(x₁ < x₀)`.
+* quantification does not preserve indiscernibility: in $`(\mathbb{N}, <)` the identity sequence is
+  indiscernible for $`\neg(x_1 < x_0)` but not for $`\forall x_1, \neg(x_1 < x_0)`.
 
 Templates:
-* over a one-point index order the template of any sequence contains every formula of arity `2`,
-  `⊥` included;
-* for the identity sequence of a pure set `ℕ`, the template contains `x₀ ≠ x₁` and `x₀ = x₀` and
-  omits `x₀ = x₁`, its relabelling `x₀ = x₂` and `⊥`; the template is coherent on the equations
-  between variables, and the sequence realizes it there;
-* a template declaring `x₀ = x₁` true at arity `2` and `x₀ = x₂` false at arity `3` is not coherent,
-  and no sequence over an infinite index order realizes it on these two formulas.
+* over a one-point index order the template of any sequence contains every formula of arity $`2`,
+  $`\bot` included;
+* for the identity sequence of a pure set $`\mathbb{N}`, the template contains $`x_0 \ne x_1` and
+  $`x_0 = x_0` and omits $`x_0 = x_1`, its relabelling $`x_0 = x_2` and $`\bot`; the template is
+  coherent on the equations between variables, and the sequence realizes it there;
+* a template declaring $`x_0 = x_1` true at arity $`2` and $`x_0 = x_2` false at arity $`3` is not
+  coherent, and no sequence over an infinite index order realizes it on these two formulas.
 
 The Morley seed:
-* an injective sequence in any model of `φ` is indiscernible for the Morley seed of `φ`; for
-  `φ = ⊤` both members lie in its template;
-* a constant sequence over a two-point order is indiscernible for the Morley seed, with `x₀ ≠ x₁`
-  false, so it does not realize the template of an injective sequence;
-* over a one-point index order every sequence in a model of `φ` realizes the template of an
-  injective sequence in a model of `φ` on the Morley seed.
+* an injective sequence in any model of $`\varphi` is indiscernible for the Morley seed of
+  $`\varphi`; for $`\varphi = \top` both members lie in its template;
+* a constant sequence over a two-point order is indiscernible for the Morley seed, with
+  $`x_0 \ne x_1` false, so it does not realize the template of an injective sequence;
+* over a one-point index order every sequence in a model of $`\varphi` realizes the template of an
+  injective sequence in a model of $`\varphi` on the Morley seed.
 -/
 
 public section
@@ -49,7 +51,7 @@ open FirstOrder FirstOrder.Language
 
 attribute [local instance] orderStructure Language.emptyStructure
 
-/-- The increasing pair `(a, b)` of natural numbers. -/
+/-- The increasing pair $`(a, b)` of natural numbers. -/
 def pair (a b : ℕ) (h : a < b) : Fin 2 ↪o ℕ :=
   .ofStrictMono ![a, b] <| Fin.strictMono_iff_lt_succ.2 fun i ↦ by
     simpa [Fin.fin_one_eq_zero i] using h
@@ -58,10 +60,10 @@ def pair (a b : ℕ) (h : a < b) : Fin 2 ↪o ℕ :=
 
 @[simp] theorem pair_one (a b : ℕ) (h : a < b) : pair a b h 1 = b := by simp [pair]
 
-/-- The variable in bound position `i`. -/
+/-- The variable in bound position {lean}`i`. -/
 abbrev x {L : Language} {n : ℕ} (i : Fin n) : L.Term (Empty ⊕ Fin n) := Term.var (Sum.inr i)
 
-/-- The formula `xᵢ < xⱼ` of the language of orders. -/
+/-- The formula $`x_i < x_j` of the language of orders. -/
 def lt {n : ℕ} (i j : Fin n) : Language.order.BoundedFormulaω Empty n :=
   ((x i).lt (x j)).toOmega
 
@@ -70,7 +72,7 @@ theorem realize_lt {M : Type*} [Preorder M] {n : ℕ} (i j : Fin n) (xs : Fin n 
     (lt i j).Realize (Empty.elim : Empty → M) xs ↔ xs i < xs j := by
   simp [lt]
 
-/-! ### Indiscernibility -/
+/-! ## Indiscernibility -/
 
 -- In `(ℕ, <)` the identity sequence is indiscernible for `x₀ < x₁`.
 example : IsIndiscernibleOn (id : ℕ → ℕ) {⟨2, lt 0 1⟩} := by
@@ -88,7 +90,7 @@ example {L : Language} {M : Type*} [L.Structure M] (a : ℤ → M) (φ : L.Sente
     IsIndiscernibleOn a {⟨0, φ⟩} :=
   isIndiscernibleOn_of_forall_fst_eq_zero a (by simp)
 
-/-- The formula `¬(x₁ < x₀)`. -/
+/-- The formula $`\neg(x_1 < x_0)`. -/
 def notGt : Language.order.BoundedFormulaω Empty 2 :=
   (lt 1 0).not
 
@@ -118,7 +120,7 @@ example {L : Language} {M : Type*} [L.Structure M] (a : Unit → M)
   exact ⟨mem_templateOf_formulas.2 fun t ↦ (this t).elim,
     mem_templateOf_formulas.2 fun t ↦ (this t).elim⟩
 
-/-- The equation `xᵢ = xⱼ`. -/
+/-- The equation $`x_i = x_j`. -/
 def eq {L : Language} {n : ℕ} (i j : Fin n) : L.BoundedFormulaω Empty n :=
   .equal (x i) (x j)
 
@@ -127,12 +129,12 @@ theorem realize_eq {L : Language} {M : Type*} [L.Structure M] {n : ℕ} (i j : F
     (xs : Fin n → M) : (eq (L := L) i j).Realize (Empty.elim : Empty → M) xs ↔ xs i = xs j := by
   simp [eq]
 
-/-- The order embedding `0 ↦ 0, 1 ↦ 2` of bound positions. -/
+/-- The order embedding $`0 \mapsto 0, 1 \mapsto 2` of bound positions. -/
 def skipOne : Fin 2 ↪o Fin 3 :=
   .ofStrictMono ![0, 2] <| Fin.strictMono_iff_lt_succ.2 fun i ↦ by
     simp [Fin.fin_one_eq_zero i]
 
-/-- Relabelling `x₀ = x₁` along `0 ↦ 0, 1 ↦ 2` gives `x₀ = x₂`. -/
+/-- Relabelling $`x_0 = x_1` along $`0 \mapsto 0, 1 \mapsto 2` gives $`x_0 = x_2`. -/
 theorem mapBound_eq_skipOne {L : Language} : (eq (L := L) 0 1).mapBound skipOne = eq 0 2 := by
   simp [eq, skipOne]
 
@@ -164,8 +166,8 @@ example : Language.empty.disEq ∈ (Language.empty.templateOf (id : ℕ → ℕ)
   · rw [mapBound_eq_skipOne, mem_templateOf_formulas] at h
     simpa using h (Finset.orderEmbOfFin {0, 1, 2} (by decide))
 
-/-- A template declaring every formula of arity `2` true and every other formula false; in
-particular `x₀ = x₁` is declared true and `x₀ = x₂` false. -/
+/-- A template declaring every formula of arity $`2` true and every other formula false; in
+particular $`x_0 = x_1` is declared true and $`x_0 = x_2` false. -/
 def arityTwo (L : Language) : L.EMTemplate :=
   ⟨fun n ↦ {_φ | n = 2}⟩
 

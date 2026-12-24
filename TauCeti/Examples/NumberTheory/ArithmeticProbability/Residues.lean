@@ -7,18 +7,21 @@ module
 
 public import TauCeti.NumberTheory.ArithmeticProbability.Residues
 
+set_option doc.verso true
+
 /-!
 # Examples of residue laws
 
-All examples use the uniform probability measure on `{1, …, N}`.
+All examples use the uniform probability measure on $`\{1, \ldots, N\}`.
 
-* For `N = 5` and `d = 3` the residues `0`, `1`, `2` have probabilities `1 / 5`, `2 / 5`, `2 / 5`:
-  the residues `1` and `2` are heavy because the sample starts at `1`, not at `0`. Their absolute
-  errors against `1 / 3` sum to `4 / 15`, and the heavy residues together are hit with probability
-  `4 / 5`, exceeding their uniform share `2 / 3` by `2 / 15`, the maximal discrepancy of an event.
-* For `N = 2` and `d = 5` the absolute errors sum to `6 / 5`, more than `1`.
-* For `N = 6` and `d = 3` the sample covers a complete period and every residue has probability
-  `1 / 3`.
+* For $`N = 5` and $`d = 3` the residues $`0`, $`1`, $`2` have probabilities $`1 / 5`, $`2 / 5`,
+  $`2 / 5`: the residues $`1` and $`2` are heavy because the sample starts at $`1`, not at $`0`.
+  Their absolute errors against $`1 / 3` sum to $`4 / 15`, and the heavy residues together are hit
+  with probability $`4 / 5`, exceeding their uniform share $`2 / 3` by $`2 / 15`, the maximal
+  discrepancy of an event.
+* For $`N = 2` and $`d = 5` the absolute errors sum to $`6 / 5`, more than $`1`.
+* For $`N = 6` and $`d = 3` the sample covers a complete period and every residue has probability
+  $`1 / 3`.
 -/
 
 open MeasureTheory TauCeti.Probability

@@ -10,23 +10,30 @@ public import Mathlib.Data.Matrix.Basis
 public import TauCeti.RingTheory.Isocrystal.Monodromy.Transport
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks for monodromy transport
 
-These examples evaluate `TauCeti.monodromyTransport` on the two-dimensional monodromy of a
-semistable point over a field `K` of characteristic zero: `N e₁ = e₀` and `N e₀ = 0`, written as
-the matrix unit `E₀₁ = Matrix.single 0 1 1` acting on `Fin 2 → K`. It satisfies `N ^ 2 = 0`.
+These examples evaluate {name}`TauCeti.monodromyTransport` on the two-dimensional monodromy of a
+semistable point over a field $`K` of characteristic zero: $`N e_1 = e_0` and $`N e_0 = 0`, written
+as the matrix unit {forward_lean}`E₀₁ = Matrix.single 0 1 1` acting on {forward_lean}`Fin 2 → K`. It
+satisfies $`N^2 = 0`.
 
-* The transport along `c` sends `e₁` to `e₁ - c e₀` and fixes `e₀`; the transport `exp(+c N)`,
-  that is the transport along `-c`, would send `e₁` to `e₁ + c e₀`, which differs when `c ≠ 0`.
-* At `c = 0` and at `N = 0` the transport is the identity.
-* For ramification index `e = 2`, raw monodromy `N_raw = E₀₁`, normalized monodromy
-  `N_norm = E₀₁ / 2` and logarithm `ℓ = log_K(u)`, the transport of `N_norm` along `2 ℓ` is
-  `1 - ℓ E₀₁`, which is also the transport of `N_raw` along `ℓ`. Using `ℓ` with `N_norm` would
-  instead give `1 - (ℓ / 2) E₀₁`, which differs when `ℓ ≠ 0`.
-* For `N` with `N ^ 2 = 0`, the transports along `c` and `d` compose to the transport along
-  `c + d`, which is `1 - (c + d) N`.
+* The transport along $`c` sends $`e_1` to $`e_1 - c e_0` and fixes $`e_0`; the transport
+  $`\exp(+c N)`, that is the transport along $`-c`, would send $`e_1` to $`e_1 + c e_0`, which
+  differs when $`c \ne 0`.
+* At $`c = 0` and at $`N = 0` the transport is the identity.
+* For ramification index $`e = 2`, raw monodromy $`N_{\mathrm{raw}} = E_{01}`, normalized monodromy
+  $`N_{\mathrm{norm}} = E_{01} / 2` and logarithm $`\mathcal{l} = \log_K(u)`, the transport of
+  $`N_{\mathrm{norm}}` along $`2 \mathcal{l}` is $`1 - \mathcal{l} E_{01}`, which is also the
+  transport of $`N_{\mathrm{raw}}` along $`\mathcal{l}`. Using $`\mathcal{l}` with
+  $`N_{\mathrm{norm}}` would instead give $`1 - (\mathcal{l} / 2) E_{01}`, which differs when
+  $`\mathcal{l} \ne 0`.
+* For $`N` with $`N^2 = 0`, the transports along $`c` and $`d` compose to the transport along
+  $`c + d`, which is $`1 - (c + d) N`.
 -/
 
 public section
@@ -37,7 +44,8 @@ namespace TauCeti.MonodromyTransportChecks
 
 variable (K : Type*) [Field K]
 
-/-- The monodromy `N e₀ = 0`, `N e₁ = e₀` of a semistable point, as the matrix unit `E₀₁`. -/
+/-- The monodromy $`N e_0 = 0`, $`N e_1 = e_0` of a semistable point, as the matrix unit $`E_{01}`.
+-/
 noncomputable abbrev mono : Matrix (Fin 2) (Fin 2) K := single 0 1 1
 
 variable {K}

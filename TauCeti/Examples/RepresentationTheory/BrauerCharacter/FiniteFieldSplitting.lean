@@ -7,18 +7,28 @@ module
 
 public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.RepresentationTheory.BrauerCharacter.FiniteFieldSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples: finite fields with enough roots of unity split finite groups
 
-Examples of `TauCeti.scalarSchur_of_finite_of_hasEnoughRootsOfUnity`.
+Examples of {name}`TauCeti.scalarSchur_of_finite_of_hasEnoughRootsOfUnity`.
 
-* `C₅` at `p = 5`: `e' = 1`, so `𝔽₅` splits `C₅`: every simple representation of `C₅` over `𝔽₅`
-  has a one-dimensional endomorphism space (`scalarSchur_zmod_five`).
-* `C₃` at `p = 2`: every finite field of characteristic `2` containing a primitive cube root of
-  unity, for instance `𝔽₄`, splits `C₃` (`scalarSchur_cyclicThree`). Against this, `𝔽₂` does not
-  split `C₃` (`TauCeti.GroupAlgebraBlockExamples.not_scalarSchur_zmod_two_c₃`), so the root of
-  unity cannot be dropped.
+* {forward (full := TauCeti.Examples.FiniteFieldSplitting.C₅)}`C₅` at $`p = 5`: $`e' = 1`, so
+  $`\mathbb{F}_5` splits {forward (full := TauCeti.Examples.FiniteFieldSplitting.C₅)}`C₅`: every
+  simple representation of {forward (full := TauCeti.Examples.FiniteFieldSplitting.C₅)}`C₅` over
+  $`\mathbb{F}_5` has a one-dimensional endomorphism space
+  ({forward (full := TauCeti.Examples.FiniteFieldSplitting.scalarSchur_zmod_five)}`scalarSchur_zmod_five`).
+* {forward (full := TauCeti.Examples.FiniteFieldSplitting.C₃)}`C₃` at $`p = 2`: every finite field
+  of characteristic $`2` containing a primitive cube root of unity, for instance $`\mathbb{F}_4`,
+  splits {forward (full := TauCeti.Examples.FiniteFieldSplitting.C₃)}`C₃`
+  ({forward (full := TauCeti.Examples.FiniteFieldSplitting.scalarSchur_cyclicThree)}`scalarSchur_cyclicThree`).
+  Against this, $`\mathbb{F}_2` does not split
+  {forward (full := TauCeti.Examples.FiniteFieldSplitting.C₃)}`C₃`
+  ({name (scope := "TauCeti.Examples.RepresentationTheory.GroupAlgebra.Block.Split")}`TauCeti.GroupAlgebraBlockExamples.not_scalarSchur_zmod_two_c₃`),
+  so the root of unity cannot be dropped.
 -/
 
 public section
@@ -27,16 +37,16 @@ open CategoryTheory
 
 namespace TauCeti.Examples.FiniteFieldSplitting
 
-/-- The cyclic group of order `5`. -/
+/-- The cyclic group of order $`5`. -/
 abbrev C₅ := Multiplicative (ZMod 5)
 
-/-- The cyclic group of order `3`. -/
+/-- The cyclic group of order $`3`. -/
 abbrev C₃ := Multiplicative (ZMod 3)
 
-/-- `5` is prime. -/
+/-- $`5` is prime. -/
 local instance instFactPrimeFive : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 
-/-- **`𝔽₅` splits `C₅`**: with `e' = 1`, no root of unity beyond `1` is needed. -/
+/-- *$`\mathbb{F}_5` splits {name}`C₅`*: with $`e' = 1`, no root of unity beyond $`1` is needed. -/
 theorem scalarSchur_zmod_five :
     ∀ V : FDRep (ZMod 5) C₅, Simple V → Module.finrank (ZMod 5) (V ⟶ V) = 1 :=
   scalarSchur_of_finite_of_hasEnoughRootsOfUnity 5 (m := 1) fun g hg ↦ by
@@ -44,8 +54,8 @@ theorem scalarSchur_zmod_five :
     have h5 : orderOf g ∣ 5 := by simpa using orderOf_dvd_card (x := g)
     simp [Nat.Coprime.eq_one_of_dvd (Nat.coprime_comm.1 hg) h5]
 
-/-- **A finite field of characteristic `2` with a primitive cube root of unity splits `C₃`**, for
-instance `𝔽₄`. -/
+/-- *A finite field of characteristic $`2` with a primitive cube root of unity splits {name}`C₃`*,
+for instance $`\mathbb{F}_4`. -/
 theorem scalarSchur_cyclicThree {K : Type} [Field K] [Finite K] [CharP K 2]
     [HasEnoughRootsOfUnity K 3] :
     ∀ V : FDRep K C₃, Simple V → Module.finrank K (V ⟶ V) = 1 :=

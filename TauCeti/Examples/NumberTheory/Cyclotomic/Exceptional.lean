@@ -11,20 +11,24 @@ public import TauCeti.NumberTheory.NumberField.Cyclotomic.Exceptional
 public import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 public import TauCeti.NumberTheory.NumberField.Quadratic.Model
 
+set_option doc.verso true
+
 /-!
 # Checks for exceptional fields
 
-* `ℚ` is exceptional, but `ℚ(i)` is not: exceptionality does not pass to extensions.
-* `ℚ(√-7)` is totally imaginary and exceptional, so exceptionality is not the existence of a real
-  place.
-* `ℚ(√-2)` is totally imaginary, does not contain `i`, and is not exceptional, so exceptionality is
-  not the absence of `i`.
-* A field of positive characteristic is not exceptional, and neither is `ℝ`, although complex
-  conjugation inverts all its roots of unity: the real-place criterion needs a number field.
+* $`\mathbb{Q}` is exceptional, but $`\mathbb{Q}(i)` is not: exceptionality does not pass to
+  extensions.
+* $`\mathbb{Q}(\sqrt{-}7)` is totally imaginary and exceptional, so exceptionality is not the
+  existence of a real place.
+* $`\mathbb{Q}(\sqrt{-}2)` is totally imaginary, does not contain $`i`, and is not exceptional, so
+  exceptionality is not the absence of $`i`.
+* A field of positive characteristic is not exceptional, and neither is $`\mathbb{R}`, although
+  complex conjugation inverts all its roots of unity: the real-place criterion needs a number field.
 
-Weibel's *K-book* (Chapter VI, the remarks following Proposition 2.3) counts `ℝ` among the
+Weibel's _K-book_ (Chapter VI, the remarks following Proposition 2.3) counts $`\mathbb{R}` among the
 exceptional fields; under the definition, which asks for noncyclic Galois groups
-`Gal(F(μ_{2^ν}) / F)` at large `ν`, it is not, as these groups have at most two elements.
+$`\operatorname{Gal}(F(\mu_{2^{\nu}}) / F)` at large $`\nu`, it is not, as these groups have at most
+two elements.
 -/
 
 public section
@@ -44,7 +48,8 @@ example : ¬ IsExceptional (CyclotomicField 4 ℚ) := by
 
 section SqrtNegSeven
 
-/-- `-7` is not a square, so `QuadraticAlgebra ℚ (-7) 0` is the number field `ℚ(√-7)`. -/
+/-- $`-7` is not a square, so {lean}`QuadraticAlgebra ℚ (-7) 0` is the number field
+$`\mathbb{Q}(\sqrt{-}7)`. -/
 local instance factNotIsSquareNegSeven : Fact (¬ IsSquare (-7 : ℤ)) :=
   ⟨not_isSquare_of_neg (by norm_num)⟩
 
@@ -61,7 +66,8 @@ end SqrtNegSeven
 
 section SqrtNegTwo
 
-/-- `-2` is not a square, so `QuadraticAlgebra ℚ (-2) 0` is the number field `ℚ(√-2)`. -/
+/-- $`-2` is not a square, so {lean}`QuadraticAlgebra ℚ (-2) 0` is the number field
+$`\mathbb{Q}(\sqrt{-}2)`. -/
 local instance factNotIsSquareNegTwo : Fact (¬ IsSquare (-2 : ℚ)) :=
   ⟨not_isSquare_of_neg (by norm_num)⟩
 

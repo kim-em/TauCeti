@@ -11,17 +11,19 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Topology.Algebra.Group.Basic
 import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Integral
 
+set_option doc.verso true
+
 /-!
 # Examples of integration against a Haar measure with values in a ring
 
-This file tests the integral `μ.integral` against an `A`-valued Haar measure `μ`, which is
-`TauCeti.CompactOpensAddContent.integral` for the underlying finitely additive function:
+This file tests the integral against an $`A`-valued Haar measure $`\mu`, which is
+{name}`TauCeti.CompactOpensAddContent.integral` for the underlying finitely additive function:
 
-* the integral of the indicator `1_U • a` is `μ(U) a`, for scalar and module coefficients;
+* the integral of the indicator $`1_U \cdot a` is $`\mu(U) a`, for scalar and module coefficients;
 * a zero indicator has integral zero, and every integral vanishes over the zero coefficient ring;
-* with a finite discrete group and counting volume, the integral is `∑_g f(g)`;
-* for `C₂ = {1, s}` with counting volume, the integral is `f(1) + f(s)`, with values in `ℤ` and in
-  the `ℚ`-module `ℚ × ℚ`.
+* with a finite discrete group and counting volume, the integral is $`\sum_g f(g)`;
+* for $`C_2 = \{1, s\}` with counting volume, the integral is $`f(1) + f(s)`, with values in
+  $`\mathbb{Z}` and in the $`\mathbb{Q}`-module $`\mathbb{Q} \times \mathbb{Q}`.
 -/
 
 open TopologicalSpace LocallyConstant
@@ -30,7 +32,7 @@ namespace TauCeti.HaarMeasureWithValues
 
 variable {A G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
 
-/-! ### 1. Indicators -/
+/-! ## 1. Indicators -/
 
 section Indicator
 

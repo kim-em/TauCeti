@@ -8,23 +8,27 @@ module
 import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 import TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for Kummer extensions of a discrete valuation ring
 
-For a height-one prime `v` of `ℤ` containing a prime number `p`, the localization
-`ℤ_(v) = Localization.AtPrime v.asIdeal` is `ℤ_(p)`: a discrete valuation ring with fraction field
-`ℚ` and uniformizer `p`
-(`IsDedekindDomain.HeightOneSpectrum.irreducible_natCast_localizationAtPrime`).
-A field `L` generated over `ℚ` by a square root `α` of `p` is `ℚ(√p)`, and the results of
-`TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic` (Stacks, Lemma 15.116.2) compute the
-integral closure of `ℤ_(p)` in it.
+For a height-one prime $`v` of $`\mathbb{Z}` containing a prime number $`p`, the localization
+$`\mathbb{Z}_{(v)}`, the {name}`Localization.AtPrime` at the prime
+{name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v`, is $`\mathbb{Z}_p`: a discrete valuation
+ring with fraction field $`\mathbb{Q}` and uniformizer $`p`
+({name}`IsDedekindDomain.HeightOneSpectrum.irreducible_natCast_localizationAtPrime`). A field $`L`
+generated over $`\mathbb{Q}` by a square root $`\alpha` of $`p` is $`\mathbb{Q}(\sqrt{p})`, and the
+results of {module}`TauCeti.RingTheory.DiscreteValuationRing.Kummer.Basic` (Stacks, Lemma 15.116.2)
+compute the integral closure of $`\mathbb{Z}_p` in it.
 
-* For `p = 3` the integral closure is `ℤ_(3)[√3]`, a discrete valuation ring whose maximal ideal
-  has ramification index `2` over `ℤ_(3)`.
-* For `p = 2` the same holds: `[ℚ(√2) : ℚ] = 2`, the integral closure is `ℤ_(2)[√2]`, a discrete
-  valuation ring with ramification index `2`, and `ℚ(√2)` is totally ramified with respect to
-  `ℤ_(2)`. Since the residue characteristic `2` divides the ramification index, `ℚ(√2)` is not
-  tamely ramified with respect to `ℤ_(2)`.
+* For $`p = 3` the integral closure is $`\mathbb{Z}_3[\sqrt{3}]`, a discrete valuation ring whose
+  maximal ideal has ramification index $`2` over $`\mathbb{Z}_3`.
+* For $`p = 2` the same holds: $`[\mathbb{Q}(\sqrt{2}) : \mathbb{Q}] = 2`, the integral closure is
+  $`\mathbb{Z}_2[\sqrt{2}]`, a discrete valuation ring with ramification index $`2`, and
+  $`\mathbb{Q}(\sqrt{2})` is totally ramified with respect to $`\mathbb{Z}_2`. Since the residue
+  characteristic $`2` divides the ramification index, $`\mathbb{Q}(\sqrt{2})` is not tamely ramified
+  with respect to $`\mathbb{Z}_2`.
 -/
 
 open IntermediateField IsDedekindDomain IsLocalRing Polynomial
@@ -34,7 +38,7 @@ namespace TauCeti
 variable (v : HeightOneSpectrum ℤ) {L : Type*} [Field L] [Algebra ℚ L]
   [Algebra (Localization.AtPrime v.asIdeal) L] [IsScalarTower (Localization.AtPrime v.asIdeal) ℚ L]
 
-/-- *test_kummer_three*: for `A = ℤ_(3)` and `L = ℚ(√3)`, the integral closure of `A` in `L` is
+/-- _test_kummer_three_: for `A = ℤ_(3)` and `L = ℚ(√3)`, the integral closure of `A` in `L` is
 `A[√3]`, a discrete valuation ring whose maximal ideal has ramification index `2` over `A`. -/
 example (hv : (3 : ℤ) ∈ v.asIdeal) {α : L} (hα : α ^ 2 = 3) (hgen : ℚ⟮α⟯ = ⊤) :
     integralClosure (Localization.AtPrime v.asIdeal) L =
@@ -52,7 +56,7 @@ example (hv : (3 : ℤ) ∈ v.asIdeal) {α : L} (hα : α ^ 2 = 3) (hgen : ℚ�
     fun P _ ↦ IsDiscreteValuationRing.ramificationIdx_eq_of_pow_eq_of_irreducible
       (K := ℚ) hπ hα' hgen P⟩
 
-/-- *test_kummer_wild*: for `A = ℤ_(2)` and `L = ℚ(√2)`, clauses (1)–(5) of Stacks,
+/-- _test_kummer_wild_: for `A = ℤ_(2)` and `L = ℚ(√2)`, clauses (1)–(5) of Stacks,
 Lemma 15.116.2 hold: `[L : ℚ] = 2`, the integral closure of `A` in `L` is `A[√2]`, where `√2`
 has minimal polynomial `X ^ 2 - 2` over `A`, it is a discrete valuation ring, its maximal ideal
 has ramification index `2` over `A`, and `L` is totally ramified with respect to `A`. But `L` is

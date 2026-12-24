@@ -10,14 +10,16 @@ public import TauCeti.NumberTheory.NumberField.Global.AdelicPoints.Basic
 import TauCeti.NumberTheory.NumberField.FinitePlace.Basic
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Basic
 
+set_option doc.verso true
+
 /-!
 # Examples of adelic points of affine groups
 
-* For the multiplicative group `H = K[T;T⁻¹]` over a number field `K`, evaluation at `T` is an
-  injective map from `G(𝔸_K)` to `𝔸_K`, but it is not an embedding: the point topology on
-  `G(𝔸_K)` is the idele topology, and inversion is not continuous for the subspace topology of
-  `𝔸_K` on the ideles.
-* For the trivial coordinate Hopf algebra `H = K`, the adelic points form a subsingleton.
+* For the multiplicative group $`H = K[T, T^{-1}]` over a number field $`K`, evaluation at $`T` is
+  an injective map from $`G(\mathbb{A}_K)` to $`\mathbb{A}_K`, but it is not an embedding: the point
+  topology on $`G(\mathbb{A}_K)` is the idele topology, and inversion is not continuous for the
+  subspace topology of $`\mathbb{A}_K` on the ideles.
+* For the trivial coordinate Hopf algebra $`H = K`, the adelic points form a subsingleton.
 -/
 
 public section

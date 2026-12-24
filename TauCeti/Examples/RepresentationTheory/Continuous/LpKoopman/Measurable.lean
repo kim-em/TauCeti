@@ -10,17 +10,21 @@ public import TauCeti.RepresentationTheory.Continuous.LpKoopman.Measurable
 public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checks: strong continuity of the pullback representation of a measurable action
 
-Checks for `TauCeti.continuous_lpKoopman_apply_of_measurableSMul₂` and
-`TauCeti.tendsto_measure_preimage_inv_smul_symmDiff`, on the translations `x ↦ t + x` of `ℝ` with
-Lebesgue measure, read as the action of `Multiplicative ℝ`:
+Checks for {name}`TauCeti.continuous_lpKoopman_apply_of_measurableSMul₂` and
+{name}`TauCeti.tendsto_measure_preimage_inv_smul_symmDiff`, on the translations $`x \mapsto t + x`
+of $`\mathbb{R}` with Lebesgue measure, read as the action of {lean}`Multiplicative ℝ`:
 
-* for `1 ≤ p < ∞` the orbit `t ↦ π(t) 1_[0,1]` is continuous in `Lᵖ`, although in `L^∞` it is not
-  continuous at `0` (`TauCeti.Examples.LpKoopman.not_continuousAt_lpKoopman_unitIcc_top`);
-* `volume ([t, t + 1] ∆ [0, 1]) → 0` as `t → 0`.
+* for $`1 \le p < \infty` the orbit $`t \mapsto \pi(t) 1_{[0,1]}` is continuous in $`L^p`, although
+  in $`L^{\infty}` it is not continuous at $`0`
+  ({name (scope := "TauCeti.Examples.RepresentationTheory.Continuous.LpKoopman")}`TauCeti.Examples.LpKoopman.not_continuousAt_lpKoopman_unitIcc_top`);
+* $`\operatorname{volume}([t, t + 1] \mathbin{\Delta} [0, 1]) \to 0` as $`t \to 0`.
 -/
 
 public section
@@ -30,13 +34,14 @@ open scoped ENNReal symmDiff
 
 namespace TauCeti.Examples.LpKoopmanMeasurable
 
-/-- The translations of `ℝ`, as the action of `Multiplicative ℝ`, preserve Lebesgue measure. -/
+/-- The translations of $`\mathbb{R}`, as the action of {lean}`Multiplicative ℝ`, preserve Lebesgue
+measure. -/
 theorem measurePreserving_translate (t : Multiplicative ℝ) :
     MeasurePreserving (t • · : ℝ → ℝ) volume volume :=
   measurePreserving_multiplicative_smul volume t
 
-/-- **Check.** For `1 ≤ p < ∞`, the orbit `t ↦ π(t) 1_[0,1]` of the translations of `ℝ` is
-continuous in `Lᵖ`. -/
+/-- *Check.* For $`1 \le p < \infty`, the orbit $`t \mapsto \pi(t) 1_{[0,1]}` of the translations of
+$`\mathbb{R}` is continuous in $`L^p`. -/
 theorem continuous_lpKoopman_indicator_Icc (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     Continuous fun t : ℝ ↦ lpKoopman ℂ ℂ p volume measurePreserving_translate
       (Multiplicative.ofAdd t)
@@ -44,7 +49,7 @@ theorem continuous_lpKoopman_indicator_Icc (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp
   (continuous_lpKoopman_apply_of_measurableSMul₂ measurePreserving_translate hp _).comp
     continuous_ofAdd
 
-/-- **Check.** The measure of `[t, t + 1] ∆ [0, 1]` tends to `0` as `t → 0`. -/
+/-- *Check.* The measure of {forward_lean}`[t, t + 1] ∆ [0, 1]` tends to $`0` as $`t \to 0`. -/
 theorem tendsto_volume_Icc_symmDiff :
     Tendsto (fun t : ℝ ↦ volume (Icc t (t + 1) ∆ Icc 0 1)) (𝓝 0) (𝓝 0) := by
   have h := (tendsto_measure_preimage_inv_smul_symmDiff measurePreserving_translate

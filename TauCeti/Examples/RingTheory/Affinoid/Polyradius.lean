@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.Affinoid.Polyradius
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 
+set_option doc.verso true
+
 /-!
 # Strict and non-strict radii over the p-adic numbers
 
-The radius `p^(-1/2)` gives a strict affinoid algebra, and its Gauss norm is the supremum
+The radius $`p^{-1/2}` gives a strict affinoid algebra, and its Gauss norm is the supremum
 norm. In contrast, the square of the Liouville number is a positive radius outside the
-divisible hull of the value group of every `ℚ_p`: all p-adic norms are rational, whereas
+divisible hull of the value group of every $`\mathbb{Q}_p`: all p-adic norms are rational, whereas
 every positive power of this radius is transcendental. Its restricted-series algebra
 is therefore not strictly affinoid.
 

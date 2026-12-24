@@ -7,15 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Recoupling.ThreeJ
 
+set_option doc.verso true
+
 /-!
 # Checks for the 6-j symbol through 3-j symbols
 
-Checks of `TauCeti.SU2.sixJ_eq_sum_threeJ` (DLMF 34.4.1), with a negative control showing that its
-sign `(-1)^{k₁ + k₂ + k₃}` is needed. Recall that `sixJ a b c d e f` is
-`{j₁ j₂ j₃; l₁ l₂ l₃}` with `(a, b, c, d, e, f) = 2(j₁, j₂, j₃, l₁, l₂, l₃)`.
+Checks of {name}`TauCeti.SU2.sixJ_eq_sum_threeJ` (DLMF 34.4.1), with a negative control showing that
+its sign $`(-1)^{k_1 + k_2 + k_3}` is needed. Recall that $`\operatorname{sixJ}(a, b, c, d, e, f)`
+is $`\begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix}` with
+$`(a, b, c, d, e, f) = 2(j_1, j_2, j_3, l_1, l_2, l_3)`.
 
-* At `(0, 0, 0, 0, 0, 0)` both sides are `1`.
-* At `{0 0 0; ½ ½ ½} = -1/√2` the sum without the sign is `0`.
+* At $`(0, 0, 0, 0, 0, 0)` both sides are $`1`.
+* At
+  $`\begin{Bmatrix} 0 & 0 & 0 \\ \frac{1}{2} & \frac{1}{2} & \frac{1}{2} \end{Bmatrix} = -\frac{1}{\sqrt{2}}`
+  the sum without the sign is $`0`.
 -/
 
 public section

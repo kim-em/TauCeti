@@ -9,49 +9,59 @@ public import TauCeti.Examples.RepresentationTheory.SU2.RankOne
 public import TauCeti.Geometry.Lie.Subgroup.Unitary.DoubleCover
 import TauCeti.Geometry.Lie.AutomaticSmoothness
 import TauCeti.Geometry.Lie.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Checks: the double cover `SU(2) → SO(3)` as a rank-one homomorphism
+# Checks: the double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)` as a rank-one
+homomorphism
 
-A rank-one homomorphism `φ : SU(2) → G` of a root `α` (`TauCeti.IsRankOneMorphism`) has injective
-differential with `dφ(diag(i, -i)) = α∨` and `α(α∨) = 2`, but `φ` itself need not be injective: its
-kernel is only known to lie in the center `{1, -1}` of `SU(2)`
-(`TauCeti.IsRankOneMorphism.ker_le_center`). This file checks on the double cover
-`SU(2) → SO(3)` that this bound is attained, and records how the coroot is normalized there.
+A rank-one homomorphism $`\varphi : \operatorname{SU}(2) \to G` of a root $`\alpha`
+({name}`TauCeti.IsRankOneMorphism`) has injective differential with
+$`d\varphi(\operatorname{diag}(i, -i)) = \alpha^\vee` and $`\alpha(\alpha\lor) = 2`, but $`\varphi`
+itself need not be injective: its kernel is only known to lie in the center $`\{1, -1\}` of
+$`\operatorname{SU}(2)` ({name}`TauCeti.IsRankOneMorphism.ker_le_center`). This file checks on the
+double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)` that this bound is attained, and
+records how the coroot is normalized there.
 
-Let `φ` be the double cover `TauCeti.SU2.toSO3`, read on the Lie group `SU(2)`
-(`TauCeti.Examples.SpecialUnitaryTwo.nativeToSO3`), and let `T' ≤ SO(3)` be the circle of rotations
-about `e₃` (the range of `TauCeti.SU2.rotationTorusHom`), whose preimage is the diagonal torus `T`
-of `SU(2)`. The differential of `φ` is bijective, so it carries the root `α` of `T`, with
-`α(H) = 2` for `H = diag(i, -i)`, to a root `α'` of `T'`, and the invariant form `B` of `SU(2)` to
-an invariant form `B'` on the Lie algebra of `SO(3)`.
+Let $`\varphi` be the double cover {name}`TauCeti.SU2.toSO3`, read on the Lie group
+$`\operatorname{SU}(2)` ({forward}`TauCeti.Examples.SpecialUnitaryTwo.nativeToSO3`), and let
+$`T' \le \operatorname{SO}(3)` be the circle of rotations about $`e_3` (the range of
+{name}`TauCeti.SU2.rotationTorusHom`), whose preimage is the diagonal torus $`T` of
+$`\operatorname{SU}(2)`. The differential of $`\varphi` is bijective, so it carries the root
+$`\alpha` of $`T`, with $`\alpha(H) = 2` for $`H = \operatorname{diag}(i, -i)`, to a root $`\alpha'`
+of $`T'`, and the invariant form $`B` of $`\operatorname{SU}(2)` to an invariant form $`B'` on the
+Lie algebra of $`\operatorname{SO}(3)`.
 
-* `φ` is a rank-one homomorphism of `α'`
-  (`TauCeti.Examples.SpecialUnitaryTwo.isRankOneMorphism_nativeToSO3`), with coroot
-  `α'∨ = dφ(H)`.
-* `dφ(H) = 2 Z` for the generator `Z` of the rotations about `e₃`, `exp(t Z)` being the rotation of
-  `TauCeti.SU2.rotationTorusHom` at `e^{it}`
-  (`TauCeti.Examples.SpecialUnitaryTwo.lieMap_nativeToSO3_torusGenerator_eq_two_smul`), and `Z` has
-  period `2π` (`lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator_eq_one_iff`, in the same
-  namespace).
-  So `α'(2 Z) = 2`, and the half coroot `Z` is an integral cocharacter of `SO(3)`, whereas the half
-  coroot `H / 2` of `SU(2)` is not
-  (`TauCeti.Examples.SpecialUnitaryTwo.coe_lieExp_two_pi_smul_half_torusGenerator`).
-* The kernel of `φ` is the whole center `{1, -1}`
-  (`TauCeti.Examples.SpecialUnitaryTwo.ker_nativeToSO3_comp_eq_center`), so `φ` is not injective
-  (`TauCeti.Examples.SpecialUnitaryTwo.not_injective_nativeToSO3`): the kernel bound is attained,
-  and a rank-one homomorphism need not be injective.
-* The element `diag(i, -i) = diag(e^{iπ/2}, e^{-iπ/2})` of `SU(2)` conjugates `E₁₂` to `-E₁₂`
-  (`TauCeti.Examples.SpecialUnitaryTwo.torusExp_pi_div_two_mul_single_zero_one_mul_inv`); it is
-  not central (`TauCeti.SU2.torusExp_pi_div_two_notMem_center`), so it lies in the kernel of no
-  rank-one homomorphism
-  (`TauCeti.Examples.SpecialUnitaryTwo.apply_torusExp_pi_div_two_ne_one`).
+* $`\varphi` is a rank-one homomorphism of $`\alpha'`
+  ({forward}`TauCeti.Examples.SpecialUnitaryTwo.isRankOneMorphism_nativeToSO3`), with coroot
+  $`\alpha'^\vee = d\varphi(H)`.
+* $`d\varphi(H) = 2 Z` for the generator $`Z` of the rotations about $`e_3`, $`\exp(t Z)` being the
+  rotation of {name}`TauCeti.SU2.rotationTorusHom` at $`e^{it}`
+  ({forward}`TauCeti.Examples.SpecialUnitaryTwo.lieMap_nativeToSO3_torusGenerator_eq_two_smul`), and
+  $`Z` has period $`2\pi`
+  ({forward (full := TauCeti.Examples.SpecialUnitaryTwo.lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator_eq_one_iff)}`lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator_eq_one_iff`,
+  in the same namespace). So $`\alpha'(2 Z) = 2`, and the half coroot $`Z` is an integral
+  cocharacter of $`\operatorname{SO}(3)`, whereas the half coroot $`H / 2` of
+  $`\operatorname{SU}(2)` is not
+  ({name}`TauCeti.Examples.SpecialUnitaryTwo.coe_lieExp_two_pi_smul_half_torusGenerator`).
+* The kernel of $`\varphi` is the whole center $`\{1, -1\}`
+  ({forward}`TauCeti.Examples.SpecialUnitaryTwo.ker_nativeToSO3_comp_eq_center`), so $`\varphi` is
+  not injective ({forward}`TauCeti.Examples.SpecialUnitaryTwo.not_injective_nativeToSO3`): the
+  kernel bound is attained, and a rank-one homomorphism need not be injective.
+* The element $`\operatorname{diag}(i, -i) = \operatorname{diag}(e^{i\pi/2}, e^{-i\pi/2})` of
+  $`\operatorname{SU}(2)` conjugates $`E_{12}` to $`-E_{12}`
+  ({forward}`TauCeti.Examples.SpecialUnitaryTwo.torusExp_pi_div_two_mul_single_zero_one_mul_inv`);
+  it is not central ({name}`TauCeti.SU2.torusExp_pi_div_two_notMem_center`), so it lies in the
+  kernel of no rank-one homomorphism
+  ({forward}`TauCeti.Examples.SpecialUnitaryTwo.apply_torusExp_pi_div_two_ne_one`).
 
 ## References
 
-* B. Conrad and C. Landesman, *Compact Lie Groups*, Appendix R, Proposition R.2.1, and § 18 (the
+* B. Conrad and C. Landesman, _Compact Lie Groups_, Appendix R, Proposition R.2.1, and § 18 (the
   coroot of a root and the kernel of a rank-one homomorphism).
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, GTM 98, Springer, 1985,
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, GTM 98, Springer, 1985,
   Chapter V, §§ 2 and 7.
 -/
 
@@ -74,12 +84,12 @@ open scoped Matrix.Norms.Operator
 -- topology, as in `TauCeti.RepresentationTheory.SU2.LieGroup`, while `SO(3)` carries the native
 -- structure of `Matrix.specialUnitaryGroup`, built from the entrywise topology. Select the operator
 -- topology for the `2 × 2` complex matrices only, so that both structures are found.
-/-- The `L∞` operator topology on the `2 × 2` complex matrices. -/
+/-- The $`L^\infty` operator topology on the $`2 \times 2` complex matrices. -/
 local instance linftyOpTopologicalSpaceTwo : TopologicalSpace (Matrix (Fin 2) (Fin 2) ℂ) :=
   Matrix.linftyOpTopologicalSpace _ _ _
 
-/-- Conjugate transposition of the `2 × 2` complex matrices is continuous for the `L∞` operator
-topology. -/
+/-- Conjugate transposition of the $`2 \times 2` complex matrices is continuous for the $`L^\infty`
+operator topology. -/
 local instance linftyOpContinuousStarTwo : ContinuousStar (Matrix (Fin 2) (Fin 2) ℂ) :=
   Matrix.linftyOpContinuousStar _ ℂ
 
@@ -109,10 +119,11 @@ local notation "𝔱" => LieSubalgebra.toSubmodule
 local notation "𝔱'" =>
   LieSubalgebra.toSubmodule (lieSubalgebraOfSubgroup (I := I₃) rotationTorusHom.range)
 
-/-! ### The double cover on the Lie group `SU(2)` -/
+/-! ### The double cover on the Lie group $`\operatorname{SU}(2)` -/
 
-/-- The double cover `SU(2) → SO(3)`, `TauCeti.SU2.toSO3`, read on the Lie group `SU(2)` (the
-special unitary subgroup of `GL(2, ℂ)`), as a smooth homomorphism. -/
+/-- The double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)`, {name}`TauCeti.SU2.toSO3`,
+read on the Lie group $`\operatorname{SU}(2)` (the special unitary subgroup of
+$`\operatorname{GL}(2, \mathbb{C})`), as a smooth homomorphism. -/
 def nativeToSO3 : ContMDiffMonoidMorphism 𝓘(ℝ, SU2.lieAlgebra.toSubmodule) I₃ ∞
     (GLSpecialUnitary (Fin 2) ℂ) SO₃ :=
   ContinuousMonoidHom.toContMDiffMonoidMorphism 𝓘(ℝ, SU2.lieAlgebra.toSubmodule) I₃
@@ -130,15 +141,16 @@ theorem lieMap_nativeToSO3_bijective : Function.Bijective (lieMap nativeToSO3) :
   rw [show ⇑nativeToSO3 = toSO3 ∘ ε from funext nativeToSO3_apply]
   exact isCoveringMap_toSO3.isLocalHomeomorph.comp (ε).toHomeomorph.isLocalHomeomorph
 
-/-- The preimage of the circle of rotations about `e₃` is the diagonal torus of `SU(2)`. -/
+/-- The preimage of the circle of rotations about $`e_3` is the diagonal torus of
+$`\operatorname{SU}(2)`. -/
 theorem comap_nativeToSO3_range_rotationTorusHom :
     rotationTorusHom.range.comap nativeToSO3.toMonoidHom = nativeTorus := by
   ext g
   rw [Subgroup.mem_comap, ContMDiffMonoidMorphism.coe_toMonoidHom, nativeToSO3_apply,
     ← Subgroup.mem_comap, comap_toSO3_range_rotationTorusHom, mem_nativeTorus_iff]
 
-/-- The double cover sends `exp(t diag(i, -i))` to the rotation of
-`TauCeti.SU2.rotationTorusHom` at `e^{2it}`. -/
+/-- The double cover sends $`\exp(t \operatorname{diag}(i, -i))` to the rotation of
+{name}`TauCeti.SU2.rotationTorusHom` at $`e^{2it}`. -/
 theorem lieExp_smul_lieMap_nativeToSO3_torusGenerator (t : ℝ) :
     lieExp (t • lieMap nativeToSO3 SU2.torusGenerator) =
       rotationTorusHom (Circle.exp (2 * t)) := by
@@ -146,10 +158,11 @@ theorem lieExp_smul_lieMap_nativeToSO3_torusGenerator (t : ℝ) :
     ContinuousMulEquiv.apply_symm_apply, torusExp_def, toSO3_torusHom]
   simp [← Circle.exp_nsmul]
 
-/-! ### The root data of `SO(3)` -/
+/-! ### The root data of $`\operatorname{SO}(3)` -/
 
-/-- The restriction `𝔱 ≃ 𝔱'` of the differential of the double cover, from the Lie algebra of the
-diagonal torus of `SU(2)` to the Lie algebra of the circle of rotations about `e₃`. -/
+/-- The restriction $`\mathfrak{t} \simeq \mathfrak{t}'` of the differential of the double cover,
+from the Lie algebra of the diagonal torus of $`\operatorname{SU}(2)` to the Lie algebra of the
+circle of rotations about $`e_3`. -/
 def rotationTorusLieEquiv : 𝔱 ≃ₗ[ℝ] 𝔱' :=
   (LinearEquiv.ofEq _ _ (by rw [comap_nativeToSO3_range_rotationTorusHom])).trans
     (lieSubalgebraOfSubgroupComapEquiv nativeToSO3 lieMap_nativeToSO3_bijective
@@ -174,10 +187,11 @@ theorem nativeToSO3LieEquiv_symm_lieMap (X : 𝔤) :
     nativeToSO3LieEquiv.symm (lieMap nativeToSO3 X) = X :=
   nativeToSO3LieEquiv.symm_apply_apply X
 
-/-- The invariant form `B'` on the Lie algebra of `SO(3)` for which the differential of the double
-cover is an isometry from the invariant form `TauCeti.Examples.SpecialUnitaryTwo.form` of `SU(2)`
-(`TauCeti.Examples.SpecialUnitaryTwo.isSymm_rotationForm`,
-`TauCeti.Examples.SpecialUnitaryTwo.lieInvariant_rotationForm`). -/
+/-- The invariant form $`B'` on the Lie algebra of $`\operatorname{SO}(3)` for which the
+differential of the double cover is an isometry from the invariant form
+{name}`TauCeti.Examples.SpecialUnitaryTwo.form` of $`\operatorname{SU}(2)`
+({forward}`TauCeti.Examples.SpecialUnitaryTwo.isSymm_rotationForm`,
+{forward}`TauCeti.Examples.SpecialUnitaryTwo.lieInvariant_rotationForm`). -/
 def rotationForm : LinearMap.BilinForm ℝ 𝔰𝔬₃ :=
   form.compl₁₂ nativeToSO3LieEquiv.symm.toLinearMap nativeToSO3LieEquiv.symm.toLinearMap
 
@@ -187,19 +201,19 @@ theorem rotationForm_lieMap (X Y : 𝔤) :
   rw [rotationForm, LinearMap.compl₁₂_apply, LieHom.coe_toLinearMap, LieEquiv.coe_toLieHom,
     nativeToSO3LieEquiv_symm_lieMap, nativeToSO3LieEquiv_symm_lieMap]
 
-/-- `B'` is symmetric. -/
+/-- $`B'` is symmetric. -/
 theorem isSymm_rotationForm : rotationForm.IsSymm :=
   ⟨fun X Y ↦ by
     rw [rotationForm, LinearMap.compl₁₂_apply, LinearMap.compl₁₂_apply]
     exact isSymm_form.eq _ _⟩
 
-/-- `B'` is invariant. -/
+/-- $`B'` is invariant. -/
 theorem lieInvariant_rotationForm : rotationForm.lieInvariant 𝔰𝔬₃ :=
   lieInvariant_form.compl₁₂ nativeToSO3LieEquiv.symm.toLieHom
 
-/-- The root `α'` of the circle of rotations about `e₃`: the root `α` of the diagonal torus of
-`SU(2)` (`TauCeti.Examples.SpecialUnitaryTwo.root`), carried along the differential of the double
-cover. -/
+/-- The root $`\alpha'` of the circle of rotations about $`e_3`: the root $`\alpha` of the diagonal
+torus of $`\operatorname{SU}(2)` ({name}`TauCeti.Examples.SpecialUnitaryTwo.root`), carried along
+the differential of the double cover. -/
 def rotationRoot : Module.Dual ℝ 𝔱' :=
   root ∘ₗ rotationTorusLieEquiv.symm.toLinearMap
 
@@ -209,9 +223,10 @@ theorem rotationRoot_rotationTorusLieEquiv (X : 𝔱) :
   rw [rotationRoot, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply]
 
-/-- **The double cover `SU(2) → SO(3)` is a rank-one homomorphism** of the root `α'` of the circle
-of rotations about `e₃`, for the invariant form `B'`, with root vectors the images of `e₀ = J e₁`
-and `e₁`. Its coroot is the image of `diag(i, -i)`. -/
+/-- *The double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)` is a rank-one homomorphism*
+of the root $`\alpha'` of the circle of rotations about $`e_3`, for the invariant form $`B'`, with
+root vectors the images of $`e_0 = J e_1` and $`e_1`. Its coroot is the image of
+$`\operatorname{diag}(i, -i)`. -/
 theorem isRankOneMorphism_nativeToSO3 :
     IsRankOneMorphism rotationForm 𝔱' rotationRoot
       (lieMap nativeToSO3 (SU2.nativeLieEquiv.symm (suTwoEquiv (Pi.single 0 1))))
@@ -225,8 +240,10 @@ theorem isRankOneMorphism_nativeToSO3 :
 
 /-! ### The coroot is twice the generator of the rotations -/
 
-/-- Half the coroot of `SO(3)` generates the rotations about `e₃`: `exp(t dφ(diag(i, -i)) / 2)` is
-the rotation of `TauCeti.SU2.rotationTorusHom` at `e^{it}`. -/
+/-- Half the coroot of $`\operatorname{SO}(3)` generates the rotations about $`e_3`:
+$`\exp(t \, d\varphi(\operatorname{diag}(i, -i)) / 2)` is the rotation of
+{name}`TauCeti.SU2.rotationTorusHom` at $`e^{it}`.
+-/
 theorem lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator (t : ℝ) :
     lieExp (t • (1 / 2 : ℝ) • lieMap nativeToSO3 SU2.torusGenerator) =
       rotationTorusHom (Circle.exp t) := by
@@ -234,9 +251,10 @@ theorem lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator (t : ℝ) :
   congr 2
   ring
 
-/-- **The coroot of `SO(3)` is twice the rotation generator.** If `Z` generates the rotations about
-`e₃`, `exp(t Z)` being the rotation of `TauCeti.SU2.rotationTorusHom` at `e^{it}`, then the coroot
-`dφ(diag(i, -i))` of the double cover is `2 Z`. -/
+/-- *The coroot of $`\operatorname{SO}(3)` is twice the rotation generator.* If {lean}`Z` generates
+the rotations about $`e_3`, $`\exp(t Z)` being the rotation of {name}`TauCeti.SU2.rotationTorusHom`
+at $`e^{it}`, then the coroot $`d\varphi(\operatorname{diag}(i, -i))` of the double cover is $`2 Z`.
+-/
 theorem lieMap_nativeToSO3_torusGenerator_eq_two_smul {Z : 𝔰𝔬₃}
     (hZ : ∀ t : ℝ, lieExp (t • Z) = rotationTorusHom (Circle.exp t)) :
     lieMap nativeToSO3 SU2.torusGenerator = (2 : ℝ) • Z := by
@@ -244,8 +262,9 @@ theorem lieMap_nativeToSO3_torusGenerator_eq_two_smul {Z : 𝔰𝔬₃}
   rw [← ofAdd_toAdd t, oneParameterSubgroup_apply, oneParameterSubgroup_apply,
     lieExp_smul_lieMap_nativeToSO3_torusGenerator, smul_smul, hZ, mul_comm]
 
-/-- **The rotation generator has period `2π`**, so half the coroot of `SO(3)` is an integral
-cocharacter: `exp(t dφ(diag(i, -i)) / 2) = 1` exactly when `t ∈ 2πℤ`. -/
+/-- *The rotation generator has period $`2\pi`*, so half the coroot of $`\operatorname{SO}(3)` is an
+integral cocharacter: $`\exp(t \, d\varphi(\operatorname{diag}(i, -i)) / 2) = 1` exactly when
+$`t \in 2\pi\mathbb{Z}`. -/
 theorem lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator_eq_one_iff {t : ℝ} :
     lieExp (t • (1 / 2 : ℝ) • lieMap nativeToSO3 SU2.torusGenerator) = 1 ↔
       ∃ n : ℤ, t = n * (2 * Real.pi) := by
@@ -254,8 +273,9 @@ theorem lieExp_smul_half_smul_lieMap_nativeToSO3_torusGenerator_eq_one_iff {t : 
 
 /-! ### The kernel -/
 
-/-- **The kernel bound is attained.** The kernel of the rank-one homomorphism `SU(2) → SO(3)`, read
-on the matrix group `SU(2)`, is the whole center `{1, -1}`. -/
+/-- *The kernel bound is attained.* The kernel of the rank-one homomorphism
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)`, read on the matrix group $`\operatorname{SU}(2)`,
+is the whole center $`\{1, -1\}`. -/
 theorem ker_nativeToSO3_comp_eq_center :
     (nativeToSO3.toMonoidHom.comp (ε).symm.toMonoidHom).ker = Subgroup.center SU2 := by
   rw [← ker_toSO3]
@@ -263,8 +283,8 @@ theorem ker_nativeToSO3_comp_eq_center :
   ext g
   simp
 
-/-- **A rank-one homomorphism need not be injective**: the double cover `SU(2) → SO(3)` sends `-1`
-to `1`. -/
+/-- *A rank-one homomorphism need not be injective*: the double cover
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)` sends $`-1` to $`1`. -/
 theorem not_injective_nativeToSO3 : ¬Function.Injective nativeToSO3 := fun h ↦ by
   have hmem : torusExp Real.pi ∈ (nativeToSO3.toMonoidHom.comp (ε).symm.toMonoidHom).ker :=
     ker_nativeToSO3_comp_eq_center ▸ mem_center_iff.2 (Or.inr coe_torusExp_pi)
@@ -272,12 +292,12 @@ theorem not_injective_nativeToSO3 : ¬Function.Injective nativeToSO3 := fun h �
   have h₂ := congrFun (congrFun (congrArg (fun g : SU2 ↦ (g : Matrix (Fin 2) (Fin 2) ℂ)) h₁) 0) 0
   norm_num [coe_torusExp_pi] at h₂
 
-/-! ### The element `diag(i, -i)`
+/-! ### The element $`\operatorname{diag}(i, -i)`
 
-The torus element `torusExp (π / 2) = diag(e^{iπ/2}, e^{-iπ/2})` (`TauCeti.SU2.coe_torusExp`) is
-`diag(i, -i)`. -/
+The torus element $`\operatorname{torusExp}(\pi / 2) = \operatorname{diag}(e^{i\pi/2}, e^{-i\pi/2})`
+({name}`TauCeti.SU2.coe_torusExp`) is $`\operatorname{diag}(i, -i)`. -/
 
-/-- **Conjugation by `diag(i, -i)` sends `E₁₂` to `-E₁₂`.** -/
+/-- *Conjugation by $`\operatorname{diag}(i, -i)` sends $`E_{12}` to $`-E_{12}`.* -/
 theorem torusExp_pi_div_two_mul_single_zero_one_mul_inv :
     ((torusExp (Real.pi / 2) : SU2) : Matrix (Fin 2) (Fin 2) ℂ) * Matrix.single 0 1 1 *
         (((torusExp (Real.pi / 2))⁻¹ : SU2) : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -285,8 +305,8 @@ theorem torusExp_pi_div_two_mul_single_zero_one_mul_inv :
   rw [torusExp_mul_single_zero_one_mul_inv, show 2 * (Real.pi / 2 : ℝ) * Complex.I =
     Real.pi * Complex.I by push_cast; ring, Complex.exp_pi_mul_I, neg_one_smul]
 
-/-- **`diag(i, -i)` lies in the kernel of no rank-one homomorphism**, since that kernel is central
-(`TauCeti.IsRankOneMorphism.ker_le_center`). -/
+/-- *$`\operatorname{diag}(i, -i)` lies in the kernel of no rank-one homomorphism*, since that
+kernel is central ({name}`TauCeti.IsRankOneMorphism.ker_le_center`). -/
 theorem apply_torusExp_pi_div_two_ne_one {E H G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace G]
     [ChartedSpace H G] [Group G] [LieGroup I ∞ G]

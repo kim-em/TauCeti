@@ -7,21 +7,24 @@ module
 
 import TauCeti.RingTheory.Etale.Torsor.Basic
 
+set_option doc.verso true
+
 /-!
 # Tests for finite étale torsors
 
-A finite Galois extension is a torsor under its Galois group, and so is its base change along
-any commutative algebra. A field with a faithful action of a finite group is a torsor over its
-fixed field. Over the zero ring the zero algebra is a torsor under every finite group, which then
-does not act faithfully. Over a field the zero algebra has a bijective Galois map but is not a
-torsor, because it is not faithfully flat. For a tower of finite Galois extensions `K ⊆ M ⊆ L`,
-the comparison of torsors along a surjection of groups recovers `L` as a torsor over `M` under the
-kernel of restriction `Gal(L/K) → Gal(M/K)`.
+A finite Galois extension is a torsor under its Galois group, and so is its base change along any
+commutative algebra. A field with a faithful action of a finite group is a torsor over its fixed
+field. Over the zero ring the zero algebra is a torsor under every finite group, which then does not
+act faithfully. Over a field the zero algebra has a bijective Galois map but is not a torsor,
+because it is not faithfully flat. For a tower of finite Galois extensions
+$`K \subseteq M \subseteq L`, the comparison of torsors along a surjection of groups recovers $`L`
+as a torsor over $`M` under the kernel of restriction
+$`\operatorname{Gal}(L/K) \to \operatorname{Gal}(M/K)`.
 -/
 
 namespace TauCeti.Algebra
 
-/-- *test_isGalois*: a finite Galois extension is a torsor under its Galois group, which is then
+/-- _test_isGalois_: a finite Galois extension is a torsor under its Galois group, which is then
 a Galois group in Mathlib's sense. -/
 example (K L : Type*) [Field K] [Field L] [Algebra K L] [IsGalois K L] [FiniteDimensional K L] :
     IsFiniteEtaleTorsor Gal(L/K) K L ∧ IsGaloisGroup Gal(L/K) K L :=
@@ -66,7 +69,7 @@ example [Nontrivial R] : IsGaloisGroup Gal(L/K) R (R ⊗[K] L) :=
 
 end BaseChange
 
-/-- *test_zero_ring*: over the zero ring the zero algebra is a torsor under every finite group,
+/-- _test_zero_ring_: over the zero ring the zero algebra is a torsor under every finite group,
 and a nontrivial group does not act faithfully on it. -/
 example (G A B : Type*) [Group G] [Finite G] [Nontrivial G] [CommRing A] [CommRing B]
     [Algebra A B] [MulSemiringAction G B] [SMulCommClass G A B] [Subsingleton A] :
@@ -76,7 +79,7 @@ example (G A B : Type*) [Group G] [Finite G] [Nontrivial G] [CommRing A] [CommRi
   obtain ⟨g, hg⟩ := exists_ne (1 : G)
   exact hg (h.eq_of_smul_eq_smul fun _ ↦ Subsingleton.elim _ _)
 
-/-- *test_field_zero_algebra*: over a field the zero algebra has a bijective Galois map but is
+/-- _test_field_zero_algebra_: over a field the zero algebra has a bijective Galois map but is
 not a torsor. -/
 example (G K B : Type*) [Group G] [Finite G] [Field K] [CommRing B] [Algebra K B]
     [MulSemiringAction G B] [SMulCommClass G K B] [Subsingleton B] :

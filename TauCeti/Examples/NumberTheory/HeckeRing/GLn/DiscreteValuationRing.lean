@@ -10,21 +10,26 @@ public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Commutati
 public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.Inversion
 public import TauCeti.NumberTheory.HeckeRing.GLn.DiscreteValuationRing.QuadraticRelation
 
-/-!
-# Examples of the local Hecke ring of `GL_n`
+set_option doc.verso true
 
-* The local Hecke pair and the commutative local Hecke ring of `GL_n` over a nonarchimedean local
-  field `L`, for the valuation ring `𝒪[L]`, come from the general results for discrete valuation
-  rings with finite residue field.
-* Coset counts: for `n = 2` and residue field `𝔽₃` (for instance `L = ℚ₃`), `K η₁ K` and
-  `K η₂ K` are unions of `4` and `1` left cosets. For `n = 3` and residue field `𝔽₂`, `K η₁ K`
-  and `K η₂ K` are unions of `7` left cosets each, the points and the lines of the Fano plane.
-* At `j = 0` the double coset is `K` itself.
-* In rank one, `η₁ = π` and `[K π⁻¹ K]` is the inverse of `[K π K]`: the inversion formula gives
-  `T^{(1)} [K η₁⁻¹ K] = T^{(0)} = 1`.
-* The quadratic relation `(T^{(1)})² = [K diag(π², 1, …, 1) K] + (q + 1) T^{(2)}` for `n = 2` and
-  residue field `𝔽₃`, and the coset counts of `K diag(π², 1, …, 1) K` it gives: `12 = 4² - 4 · 1`
-  for `n = 2`, `q = 3`, and `28 = 7² - 3 · 7` for `n = 3`, `q = 2`.
+/-!
+# Examples of the local Hecke ring of $`\operatorname{GL}_n`
+
+* The local Hecke pair and the commutative local Hecke ring of $`\operatorname{GL}_n` over a
+  nonarchimedean local field $`L`, for the valuation ring $`\mathcal{O}[L]`, come from the general
+  results for discrete valuation rings with finite residue field.
+* Coset counts: for $`n = 2` and residue field $`\mathbb{F}_3` (for instance $`L = \mathbb{Q}_3`),
+  $`K \eta_1 K` and $`K \eta_2 K` are unions of $`4` and $`1` left cosets. For $`n = 3` and residue
+  field $`\mathbb{F}_2`, $`K \eta_1 K` and $`K \eta_2 K` are unions of $`7` left cosets each, the
+  points and the lines of the Fano plane.
+* At $`j = 0` the double coset is $`K` itself.
+* In rank one, $`\eta_1 = \pi` and $`[K \pi^{-1} K]` is the inverse of $`[K \pi K]`: the inversion
+  formula gives $`T^{(1)} [K \eta_1^{-1} K] = T^{(0)} = 1`.
+* The quadratic relation
+  $`(T^{(1)})^2 = [K \operatorname{diag}(\pi^2, 1, \ldots, 1) K] + (q + 1) T^{(2)}` for $`n = 2` and
+  residue field $`\mathbb{F}_3`, and the coset counts of
+  $`K \operatorname{diag}(\pi^2, 1, \ldots, 1) K` it gives: $`12 = 4^2 - 4 \cdot 1` for $`n = 2`,
+  $`q = 3`, and $`28 = 7^2 - 3 \cdot 7` for $`n = 3`, $`q = 2`.
 -/
 
 public section

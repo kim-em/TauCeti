@@ -9,15 +9,19 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 
+set_option doc.verso true
+
 /-!
 # Examples for endomorphisms of matrix algebras over a local ring
 
-These are examples for `AlgHom.exists_innerAut_eq_of_isLocalRing` in small dimensions and over
-`ℤ₃`:
+These are examples for {name}`AlgHom.exists_innerAut_eq_of_isLocalRing` in small dimensions and over
+$`\mathbb{Z}_3`:
 
-* for `d = 0` the only endomorphism is conjugation by the only element of `GL₀(R)`;
-* for `d = 1` every endomorphism is the identity, as `M₁(R)` consists of scalars;
-* over `ℤ₃`, conjugation by `!![1, 1; 0, 1]` sends `E₀₀` to `!![1, -1; 0, 0]`.
+* for $`d = 0` the only endomorphism is conjugation by the only element of
+  $`\operatorname{GL}_0(R)`;
+* for $`d = 1` every endomorphism is the identity, as $`M_1(R)` consists of scalars;
+* over $`\mathbb{Z}_3`, conjugation by {lean}`!![1, 1; 0, 1]` sends $`E_{00}` to
+  {lean}`!![1, -1; 0, 0]`.
 -/
 
 public section
