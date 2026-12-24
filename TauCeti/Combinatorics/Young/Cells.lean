@@ -9,38 +9,45 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Order.Monotone.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sets of cells, closed in the row direction
 
-A finite set `D : Finset (ι × κ)` of **cells** has its rows indexed by `ι` and its columns indexed
-by `κ`. This file counts the cells of `D` one row at a time (`TauCeti.CellDiagram.rowLen`), imposes
-closure in the row direction (`TauCeti.CellDiagram.IsRowLowerSet`: with every cell, `D` contains the
-cells above it in its column), and builds the set of cells lying under a prescribed tuple of row
-lengths (`TauCeti.CellDiagram.ofRowLens`).
+A finite set $`D : \operatorname{Finset}(\iota \times \kappa)` of *cells* has its rows indexed by
+$`\iota` and its columns indexed by $`\kappa`. This file counts the cells of $`D` one row at a time
+({forward}`TauCeti.CellDiagram.rowLen`), imposes closure in the row direction
+({forward}`TauCeti.CellDiagram.IsRowLowerSet`: with every cell, $`D` contains the cells above it in
+its column), and builds the set of cells lying under a prescribed tuple of row lengths
+({forward}`TauCeti.CellDiagram.ofRowLens`).
 
 ## Main definitions
 
-* `TauCeti.CellDiagram.rowLen`: the number of cells of a set lying in a given row.
-* `TauCeti.CellDiagram.IsRowLowerSet`: the lower-set property in the row direction.
-* `TauCeti.CellDiagram.ofRowLens`: the cells lying under a tuple of row lengths.
+* {forward}`TauCeti.CellDiagram.rowLen`: the number of cells of a set lying in a given row.
+* {forward}`TauCeti.CellDiagram.IsRowLowerSet`: the lower-set property in the row direction.
+* {forward}`TauCeti.CellDiagram.ofRowLens`: the cells lying under a tuple of row lengths.
 
 ## Main results
 
-* `TauCeti.CellDiagram.isRowLowerSet_ofRowLens`: the cells under a weakly decreasing tuple of
-  row lengths are closed in the row direction.
-* `TauCeti.CellDiagram.rowLen_ofRowLens` and `TauCeti.CellDiagram.card_ofRowLens`: the rows of
-  those cells have lengths `min (a i) m`, and there are `∑ i, min (a i) m` cells in all. When
-  the rows fit in `m` columns, the corresponding `of_le` corollaries give the prescribed row
-  lengths and total.
+* {forward}`TauCeti.CellDiagram.isRowLowerSet_ofRowLens`: the cells under a weakly decreasing tuple
+  of row lengths are closed in the row direction.
+* {forward}`TauCeti.CellDiagram.rowLen_ofRowLens` and {forward}`TauCeti.CellDiagram.card_ofRowLens`:
+  the rows of those cells have lengths $`\min(a(i), m)`, and there are $`\sum_i \min(a(i), m)` cells
+  in all. When the rows fit in $`m` columns, the corollaries
+  {forward}`TauCeti.CellDiagram.rowLen_ofRowLens_of_le` and
+  {forward}`TauCeti.CellDiagram.card_ofRowLens_of_le` give the prescribed row lengths and total.
 
 ## Implementation notes
 
-Mathlib's `YoungDiagram` is a set of cells in `ℕ × ℕ` closed downwards in *both* directions, and
-its rows are indexed by `ℕ`. The rows here are indexed by an abstract type `ι`, and only closure in
-the row direction is imposed, because that is the condition the consumers need: it is exactly what
-makes the raising operators of `gl ι` annihilate the wedge of the basis vectors indexed by the
-cells, in `TauCeti.isGlHighestWeightVector_basisWedge`.
+Mathlib's {name (scope := "Mathlib.Combinatorics.Young.YoungDiagram")}`YoungDiagram` is a set of
+cells in $`\mathbb{N} \times \mathbb{N}` closed downwards in _both_ directions, and its rows are
+indexed by $`\mathbb{N}`. The rows here are indexed by an abstract type $`\iota`, and only closure
+in the row direction is imposed, because that is the condition the consumers need: it is exactly
+what makes the raising operators of $`gl \iota` annihilate the wedge of the basis vectors
+indexed by the cells, in
+{name (scope := "TauCeti.Algebra.Lie.GeneralLinear.YoungWedge")}`TauCeti.isGlHighestWeightVector_basisWedge`.
 -/
 
 public section
@@ -55,17 +62,17 @@ section RowLen
 
 variable [DecidableEq ι]
 
-/-- The number of cells of `D` lying in row `i`. -/
+/-- The number of cells of {lean}`D` lying in row {lean}`i`. -/
 def rowLen (D : Finset (ι × κ)) (i : ι) : ℕ :=
   (D.filter fun p => p.1 = i).card
 
-/-- `TauCeti.CellDiagram.rowLen` unfolded. The definition is not exposed, so this is how the row
-lengths are computed outside this file. -/
+/-- {name}`TauCeti.CellDiagram.rowLen` unfolded. The definition is not exposed, so this is how the
+row lengths are computed outside this file. -/
 theorem rowLen_eq_card_filter (D : Finset (ι × κ)) (i : ι) :
     rowLen D i = (D.filter fun p => p.1 = i).card := by
   rw [rowLen]
 
-/-- The cells of `D` in row `i`, counted by their column index. -/
+/-- The cells of {lean}`D` in row {lean}`i`, counted by their column index. -/
 theorem rowLen_eq_card_filter_mem [Fintype κ] [DecidableEq κ] (D : Finset (ι × κ)) (i : ι) :
     rowLen D i = (Finset.univ.filter fun c : κ => (i, c) ∈ D).card := by
   rw [rowLen_eq_card_filter]
@@ -76,15 +83,15 @@ end RowLen
 
 /-! ### Closure in the row direction -/
 
-/-- A set of cells is a **row lower set** when with every cell it contains all the cells above it
-in its column: if `(j, c)` is a cell and `i < j`, then `(i, c)` is a cell. In other words `D` is a
-lower set in its row index. This is one of the two conditions on the shape of a Young diagram, the
-one in the row direction; closure in the column direction is not imposed. -/
+/-- A set of cells is a *row lower set* when with every cell it contains all the cells above it in
+its column: if $`(j, c)` is a cell and $`i < j`, then $`(i, c)` is a cell. In other words {lean}`D`
+is a lower set in its row index. This is one of the two conditions on the shape of a Young diagram,
+the one in the row direction; closure in the column direction is not imposed. -/
 def IsRowLowerSet [LT ι] (D : Finset (ι × κ)) : Prop :=
   ∀ p ∈ D, ∀ i : ι, i < p.1 → (i, p.2) ∈ D
 
-/-- `TauCeti.CellDiagram.IsRowLowerSet` unfolded. The definition is not exposed, so this is how
-the condition is introduced and eliminated outside this file. -/
+/-- {name}`TauCeti.CellDiagram.IsRowLowerSet` unfolded. The definition is not exposed, so this is
+how the condition is introduced and eliminated outside this file. -/
 theorem isRowLowerSet_iff [LT ι] {D : Finset (ι × κ)} :
     IsRowLowerSet D ↔ ∀ p ∈ D, ∀ i : ι, i < p.1 → (i, p.2) ∈ D :=
   Iff.rfl
@@ -95,9 +102,9 @@ section OfRowLens
 
 variable [Fintype ι]
 
-/-- The cells lying under the row lengths `a`: those cells `(i, c)` whose column index `c` is
-smaller than the `i`-th row length. The columns are drawn from `Fin m`, so a row longer than `m` is
-truncated. -/
+/-- The cells lying under the row lengths {lean}`a`: those cells $`(i, c)` whose column index $`c`
+is smaller than the $`i`-th row length. The columns are drawn from {lean}`Fin m`, so a row longer
+than {lean}`m` is truncated. -/
 def ofRowLens (a : ι → ℕ) (m : ℕ) : Finset (ι × Fin m) :=
   Finset.univ.filter fun p => (p.2 : ℕ) < a p.1
 
@@ -114,21 +121,23 @@ theorem isRowLowerSet_ofRowLens [Preorder ι] {a : ι → ℕ} (ha : Antitone a)
 
 variable [DecidableEq ι]
 
-/-- A row of the cells under `a` has the requested length, truncated to the available width `m`. -/
+/-- A row of the cells under {lean}`a` has the requested length, truncated to the available width
+{lean}`m`. -/
 @[simp]
 theorem rowLen_ofRowLens (a : ι → ℕ) (m : ℕ) (i : ι) :
     rowLen (ofRowLens a m) i = min (a i) m := by
   rw [rowLen_eq_card_filter_mem]
   simpa [mem_ofRowLens_iff, min_comm] using (Fin.card_filter_val_lt (n := m) (m := a i))
 
-/-- The rows of the cells under `a` have the lengths `a` prescribes when there are enough columns
-to hold them. -/
+/-- The rows of the cells under {lean}`a` have the lengths {lean}`a` prescribes when there are
+enough columns to hold them. -/
 theorem rowLen_ofRowLens_of_le {a : ι → ℕ} {m : ℕ} {i : ι} (hi : a i ≤ m) :
     rowLen (ofRowLens a m) i = a i := by
   simp [hi]
 
 omit [DecidableEq ι] in
-/-- The number of cells under `a` is the sum of the row lengths truncated to width `m`. -/
+/-- The number of cells under {lean}`a` is the sum of the row lengths truncated to width {lean}`m`.
+-/
 @[simp]
 theorem card_ofRowLens (a : ι → ℕ) (m : ℕ) :
     (ofRowLens a m).card = ∑ i, min (a i) m := by
@@ -137,8 +146,8 @@ theorem card_ofRowLens (a : ι → ℕ) (m : ℕ) :
   exact Finset.card_eq_sum_card_fiberwise fun _ _ => Finset.mem_univ _
 
 omit [DecidableEq ι] in
-/-- The cells under `a` are one for each unit of each row length when there are enough columns to
-hold them. -/
+/-- The cells under {lean}`a` are one for each unit of each row length when there are enough columns
+to hold them. -/
 theorem card_ofRowLens_of_le {a : ι → ℕ} {m : ℕ} (hm : ∀ i, a i ≤ m) :
     (ofRowLens a m).card = ∑ i, a i := by
   simp [hm]

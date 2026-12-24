@@ -8,52 +8,58 @@ module
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Data.Finset.Sort
 public import TauCeti.Combinatorics.Young.StandardTableau.Reading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-standard Young tableaux
 
-A **row-standard Young tableau** of shape `μ` is a bijective filling of the cells of `μ` by
-`Fin μ.card` whose entries increase strictly from left to right along each row, with no
-monotonicity condition down the columns.
+A *row-standard Young tableau* of shape $`\mu` is a bijective filling of the cells of $`\mu` by
+{forward_lean (ns := TauCeti.YoungTableau)}`Fin (μ : YoungDiagram).card` whose entries increase
+strictly from left to right along each row, with no monotonicity condition down the columns.
 
-Because each row of `μ` has a unique strictly increasing enumeration of any prescribed set of
-labels, a row-standard tableau is determined by the map `YoungTableau.rowIndex` assigning each
-label to its row (`TauCeti.RowStandardTableau.rowIndex_injective`). Conversely, sorting each row
-of an arbitrary `μ`-tableau `t` produces the unique row-standard tableau
-`TauCeti.YoungTableau.rowStandardize t` sharing its row assignment. Row-standard tableaux
-therefore serve as canonical representatives of `μ`-tabloids and index the standard basis of
-Young permutation modules of symmetric groups and type-`A` Iwahori–Hecke algebras.
+Because each row of $`\mu` has a unique strictly increasing enumeration of any prescribed set of
+labels, a row-standard tableau is determined by the map
+{name (full := TauCeti.YoungTableau.rowIndex)}`YoungTableau.rowIndex` assigning each label to its
+row ({forward}`TauCeti.RowStandardTableau.rowIndex_injective`). Conversely, sorting each row of an
+arbitrary $`\mu`-tableau $`t` produces the unique row-standard tableau
+{forward_lean}`TauCeti.YoungTableau.rowStandardize t` sharing its row assignment. Row-standard
+tableaux therefore serve as canonical representatives of $`\mu`-tabloids and index the standard
+basis of Young permutation modules of symmetric groups and type-$`A` Iwahori–Hecke algebras.
 
-Relabeling followed by row-standardization equips `RowStandardTableau μ` with a transitive left
-`Equiv.Perm (Fin μ.card)`-action. When two consecutive labels `a` and `a + 1` lie in distinct
-rows of a row-standard tableau `t`, swapping them leaves every row strictly increasing without
-re-sorting (`TauCeti.RowStandardTableau.toTableau_swap_smul_of_rowIndex_ne`).
+Relabeling followed by row-standardization equips
+{forward_lean (ns := TauCeti.YoungTableau)}`RowStandardTableau μ` with a transitive left
+{forward_lean (ns := TauCeti.YoungTableau)}`Equiv.Perm (Fin (μ : YoungDiagram).card)`-action. When
+two consecutive labels $`a` and $`a + 1` lie in distinct rows of a row-standard tableau $`t`,
+swapping them leaves every row strictly increasing without re-sorting
+({forward}`TauCeti.RowStandardTableau.toTableau_swap_smul_of_rowIndex_ne`).
 
 ## Main definitions
 
-* `TauCeti.RowStandardTableau`: bijective cell fillings of shape `μ` strictly increasing along
-  each row.
-* `TauCeti.StandardYoungTableau.toRowStandard`: the underlying row-standard tableau of a standard
-  Young tableau.
-* `TauCeti.RowStandardTableau.rowSuperstandard`: the row-superstandard tableau viewed as a
+* {forward}`TauCeti.RowStandardTableau`: bijective cell fillings of shape $`\mu` strictly increasing
+  along each row.
+* {forward}`TauCeti.StandardYoungTableau.toRowStandard`: the underlying row-standard tableau of a
+  standard Young tableau.
+* {forward}`TauCeti.RowStandardTableau.rowSuperstandard`: the row-superstandard tableau viewed as a
   row-standard tableau.
-* `TauCeti.YoungTableau.rowStandardize`: the row-standard tableau obtained by sorting each row of
-  a `μ`-tableau.
+* {forward}`TauCeti.YoungTableau.rowStandardize`: the row-standard tableau obtained by sorting each
+  row of a $`\mu`-tableau.
 
 ## Main results
 
-* `TauCeti.RowStandardTableau.rowIndex_injective`: a row-standard tableau is uniquely determined
-  by the row of each label.
-* `TauCeti.YoungTableau.rowIndex_rowStandardize`: row-standardization preserves the row of every
-  label.
-* `TauCeti.RowStandardTableau.toTableau_swap_smul_of_rowIndex_ne`: swapping consecutive labels in
-  distinct rows preserves row-standardness on the nose.
+* {forward}`TauCeti.RowStandardTableau.rowIndex_injective`: a row-standard tableau is uniquely
+  determined by the row of each label.
+* {forward}`TauCeti.YoungTableau.rowIndex_rowStandardize`: row-standardization preserves the row of
+  every label.
+* {forward}`TauCeti.RowStandardTableau.toTableau_swap_smul_of_rowIndex_ne`: swapping consecutive
+  labels in distinct rows preserves row-standardness on the nose.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Section 3.1.
 -/
 
@@ -61,8 +67,9 @@ public section
 
 namespace TauCeti
 
-/-- A row-standard Young tableau of shape `μ` is a bijective labeling of the cells of `μ` by
-`Fin μ.card` whose entries increase strictly from left to right along each row. -/
+/-- A row-standard Young tableau of shape {lean}`μ` is a bijective labeling of the cells of
+{lean}`μ` by {lean}`Fin μ.card` whose entries increase strictly from left to right along each row.
+-/
 structure RowStandardTableau (μ : YoungDiagram) where
   /-- The underlying Young tableau. -/
   toTableau : YoungTableau μ
@@ -74,7 +81,7 @@ namespace RowStandardTableau
 
 variable {μ : YoungDiagram}
 
-/-- A row-standard tableau coerces to its cell-labeling function `↥μ.cells → Fin μ.card`. -/
+/-- A row-standard tableau coerces to its cell-labeling function {lean}`↥μ.cells → Fin μ.card`. -/
 instance instFunLike : FunLike (RowStandardTableau μ) ↥μ.cells (Fin μ.card) where
   coe t := t.toTableau
   coe_injective t u h := by
@@ -134,7 +141,7 @@ noncomputable instance instFintype (μ : YoungDiagram) : Fintype (RowStandardTab
 
 /-! ### Uniqueness from the row assignment -/
 
-/-- **A row-standard tableau is uniquely determined by the row of each label.** -/
+/-- *A row-standard tableau is uniquely determined by the row of each label.* -/
 theorem rowIndex_injective :
     Function.Injective (fun t : RowStandardTableau μ => YoungTableau.rowIndex t.toTableau) := by
   intro t u h
@@ -211,13 +218,13 @@ def toRowStandard (T : StandardYoungTableau μ) : RowStandardTableau μ where
   toTableau := T.toTableau
   row_strict' := T.row_strict'
 
-/-- The underlying tableau of `T.toRowStandard` is `T.toTableau`. -/
+/-- The underlying tableau of {lean}`T.toRowStandard` is {lean}`T.toTableau`. -/
 @[simp]
 theorem toRowStandard_toTableau (T : StandardYoungTableau μ) :
     T.toRowStandard.toTableau = T.toTableau :=
   (rfl)
 
-/-- Evaluating `T.toRowStandard` agrees with evaluating `T`. -/
+/-- Evaluating {lean}`T.toRowStandard` agrees with evaluating {lean}`T`. -/
 @[simp]
 theorem toRowStandard_apply (T : StandardYoungTableau μ) (c : ↥μ.cells) :
     T.toRowStandard c = T c :=
@@ -270,12 +277,12 @@ theorem exists_adjacent_col_inversion (t : RowStandardTableau μ)
   simp only at hc'
   omega
 
-/-- The row-superstandard tableau of shape `μ`, viewed as a row-standard tableau. -/
+/-- The row-superstandard tableau of shape {lean}`μ`, viewed as a row-standard tableau. -/
 noncomputable def rowSuperstandard (μ : YoungDiagram) : RowStandardTableau μ :=
   (StandardYoungTableau.rowSuperstandard μ).toRowStandard
 
-/-- The underlying tableau of `RowStandardTableau.rowSuperstandard` is that of
-`StandardYoungTableau.rowSuperstandard`. -/
+/-- The underlying tableau of {name}`RowStandardTableau.rowSuperstandard` is that of
+{name}`StandardYoungTableau.rowSuperstandard`. -/
 @[simp]
 theorem rowSuperstandard_toTableau (μ : YoungDiagram) :
     (rowSuperstandard μ).toTableau = (StandardYoungTableau.rowSuperstandard μ).toTableau :=
@@ -296,7 +303,7 @@ end RowStandardTableau
 namespace StandardYoungTableau
 
 /-- The standard row-superstandard tableau, viewed as a row-standard tableau, is
-`RowStandardTableau.rowSuperstandard`. -/
+{name}`RowStandardTableau.rowSuperstandard`. -/
 @[simp]
 theorem toRowStandard_rowSuperstandard (μ : YoungDiagram) :
     (rowSuperstandard μ).toRowStandard = RowStandardTableau.rowSuperstandard μ :=
@@ -308,7 +315,7 @@ namespace YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The entry in cell `c` obtained after sorting each row of `t` in increasing order. -/
+/-- The entry in cell {lean}`c` obtained after sorting each row of {lean}`t` in increasing order. -/
 private def rowStandardizeFun (t : YoungTableau μ) (c : ↥μ.cells) : Fin μ.card :=
   (Finset.univ.filter fun y => rowIndex t y = c.val.1).orderEmbOfFin
     (card_filter_rowIndex_eq t c.val.1) ⟨c.val.2, YoungDiagram.mem_iff_lt_rowLen.mp c.property⟩
@@ -323,8 +330,8 @@ private theorem rowStandardizeFun_surjective (t : YoungTableau μ) :
   obtain ⟨j, hj⟩ := hx
   exact ⟨⟨(i, j.val), YoungDiagram.mem_iff_lt_rowLen.mpr j.isLt⟩, hj⟩
 
-/-- **Row-standardization** of a `μ`-tableau `t`: the unique row-standard tableau obtained by
-sorting the labels of each row of `t` into strictly increasing order. -/
+/-- *Row-standardization* of a {lean}`μ`-tableau {lean}`t`: the unique row-standard tableau obtained
+by sorting the labels of each row of {lean}`t` into strictly increasing order. -/
 noncomputable def rowStandardize (t : YoungTableau μ) : RowStandardTableau μ where
   toTableau := Equiv.ofBijective (rowStandardizeFun t)
     ((Fintype.bijective_iff_surjective_and_card _).mpr
@@ -365,26 +372,27 @@ namespace RowStandardTableau
 
 variable {μ : YoungDiagram}
 
-/-- Permutations of `Fin μ.card` act on row-standard `μ`-tableaux by relabeling and sorting each
-row into strictly increasing order. -/
+/-- Permutations of {lean}`Fin μ.card` act on row-standard {lean}`μ`-tableaux by relabeling and
+sorting each row into strictly increasing order. -/
 noncomputable instance instSMul :
     SMul (Equiv.Perm (Fin μ.card)) (RowStandardTableau μ) where
   smul σ t := YoungTableau.rowStandardize (YoungTableau.relabel σ t.toTableau)
 
-/-- Acting by `σ` relabels the underlying tableau and row-standardizes the result. -/
+/-- Acting by {lean}`σ` relabels the underlying tableau and row-standardizes the result. -/
 theorem smul_def (σ : Equiv.Perm (Fin μ.card)) (t : RowStandardTableau μ) :
     σ • t = YoungTableau.rowStandardize (YoungTableau.relabel σ t.toTableau) :=
   (rfl)
 
-/-- Acting by `σ` moves each label `k` to the row occupied by `σ⁻¹ k` in `t`. -/
+/-- Acting by {lean}`σ` moves each label {lean}`k` to the row occupied by {lean}`σ⁻¹ k` in
+{lean}`t`. -/
 @[simp]
 theorem rowIndex_smul (σ : Equiv.Perm (Fin μ.card)) (t : RowStandardTableau μ)
     (k : Fin μ.card) :
     YoungTableau.rowIndex (σ • t).toTableau k = YoungTableau.rowIndex t.toTableau (σ⁻¹ k) := by
   rw [smul_def, YoungTableau.rowIndex_rowStandardize, YoungTableau.rowIndex_relabel]
 
-/-- Relabeling followed by row-standardization is a left `Equiv.Perm (Fin μ.card)`-action on
-row-standard `μ`-tableaux. -/
+/-- Relabeling followed by row-standardization is a left {lean}`Equiv.Perm (Fin μ.card)`-action on
+row-standard {lean}`μ`-tableaux. -/
 noncomputable instance instMulAction :
     MulAction (Equiv.Perm (Fin μ.card)) (RowStandardTableau μ) where
   one_smul t := rowIndex_injective <| by
@@ -426,9 +434,9 @@ theorem swap_smul_eq_self_of_rowIndex_eq {t : RowStandardTableau μ} {a b : Fin 
       · rw [Equiv.swap_apply_right, hrow]
       · rw [Equiv.swap_apply_of_ne_of_ne hka hkb]
 
-/-- **Swapping consecutive labels in distinct rows preserves row-standardness without
-re-sorting.** Since no label lies strictly between `a` and `a + 1` and they occupy distinct
-rows, relabeling `t` by `Equiv.swap a b` already leaves every row strictly increasing. -/
+/-- *Swapping consecutive labels in distinct rows preserves row-standardness without re-sorting.*
+Since no label lies strictly between {lean}`a` and $`a + 1` and they occupy distinct rows,
+relabeling {lean}`t` by {lean}`Equiv.swap a b` already leaves every row strictly increasing. -/
 theorem toTableau_swap_smul_of_rowIndex_ne {t : RowStandardTableau μ} {a b : Fin μ.card}
     (hab : (a : ℕ) + 1 = (b : ℕ))
     (hrow : YoungTableau.rowIndex t.toTableau a ≠ YoungTableau.rowIndex t.toTableau b) :

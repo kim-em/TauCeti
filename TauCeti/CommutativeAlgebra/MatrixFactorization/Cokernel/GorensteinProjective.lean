@@ -9,62 +9,69 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.BaseChange.Projecti
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Stable
 public import TauCeti.Algebra.Homology.GorensteinProjective.Frobenius
 public import TauCeti.Algebra.Homology.Periodic.Unfold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cokernels of matrix factorizations are Gorenstein-projective
 
-Let `X = (X₀ --d₀--> X₁ --d₁--> X₀)` be a finite-projective matrix factorization of a
-non-zero-divisor `w` of a commutative ring `S`, and let `X'` be its reduction modulo `w`, with
-differentials `d₀'` and `d₁'` over the hypersurface ring `R = S/(w)`. Unfolding the reduced
+Let $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` be a finite-projective matrix factorization of a
+non-zero-divisor $`w` of a commutative ring $`S`, and let $`X'` be its reduction modulo $`w`, with
+differentials $`d_0'` and $`d_1'` over the hypersurface ring $`R = S/(w)`. Unfolding the reduced
 two-periodic complex along the integers gives the complex
 
-`⋯ → X₀' --d₀'--> X₁' --d₁'--> X₀' --d₀'--> X₁' → ⋯`
+$`\cdots \to X_0' --d_0'-\to X_1' --d_1'-\to X_0' --d_0'-\to X_1' \to \cdots`
 
-with `X₀'` in even degrees. Its terms are finitely generated projective `R`-modules and it is
-acyclic (`quotientPeriodicComplex_acyclic`). It is also acyclic after applying `Hom_R(-, R)`: a
-functional `φ` on `X₁'` killing the image of `d₀'` lifts to `ϕ : X₁ → S`, and `ϕ ∘ d₀ = w χ`
-with `χ ∘ d₁ = ϕ` (`LinearMap.exact_comp_baseChange_quotient_span_singleton`). So the unfolded
-complex is totally acyclic, a complete resolution of its degree-zero cycles
-`ker d₀' ≅ coker d₀'`. Hence the cokernel of the reduction of `X` is a finitely generated
-Gorenstein-projective `R`-module.
+with $`X_0'` in even degrees. Its terms are finitely generated projective $`R`-modules and it is
+acyclic
+({name (full := TauCeti.MatrixFactorization.quotientPeriodicComplex_acyclic)}`quotientPeriodicComplex_acyclic`).
+It is also acyclic after applying $`\operatorname{Hom}_R(-, R)`: a functional $`\varphi` on $`X_1'`
+killing the image of $`d_0'` lifts to $`\phi : X_1 \to S`, and $`\phi \circ d_0 = w \chi` with
+$`\chi \circ d_1 = \phi` ({name}`LinearMap.exact_comp_baseChange_quotient_span_singleton`). So the
+unfolded complex is totally acyclic, a complete resolution of its degree-zero cycles
+$`\ker d_0' \cong \operatorname{coker}(d_0)'`. Hence the cokernel of the reduction of $`X` is a
+finitely generated Gorenstein-projective $`R`-module.
 
 This lifts the cokernel of the reduction to a functor from matrix factorizations to
-Gorenstein-projective `R`-modules. It sends null-homotopic maps to maps factoring through the
-projective module `X₀'`, so it descends to a functor from the homotopy category `HMF(S,w)` to
-the stable category of Gorenstein-projective `R`-modules. That stable category is the stable
-category of a Frobenius exact category (`GorensteinProjectiveModuleCat.exactStructure_isFrobenius`),
-so it carries Happel's triangulation. In contrast, finitely generated `R`-modules, whose stable
-category is the target of `MatrixFactorization.HomotopyCategory.quotientStableCokernel`, need not
-form a Frobenius exact category.
+Gorenstein-projective $`R`-modules. It sends null-homotopic maps to maps factoring through the
+projective module $`X_0'`, so it descends to a functor from the homotopy category
+$`\operatorname{HMF}(S,w)` to the stable category of Gorenstein-projective $`R`-modules. That stable
+category is the stable category of a Frobenius exact category
+({name (full := TauCeti.GorensteinProjectiveModuleCat.exactStructure_isFrobenius)}`GorensteinProjectiveModuleCat.exactStructure_isFrobenius`),
+so it carries Happel's triangulation. In contrast, finitely generated $`R`-modules, whose stable
+category is the target of
+{name (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernel)}`MatrixFactorization.HomotopyCategory.quotientStableCokernel`,
+need not form a Frobenius exact category.
 
-Only the non-zero-divisor hypothesis on `w` is used. No noetherian or regularity hypothesis is
-needed. When `S` is a regular local ring, `R` is Gorenstein, so its finitely generated
+Only the non-zero-divisor hypothesis on $`w` is used. No noetherian or regularity hypothesis is
+needed. When $`S` is a regular local ring, $`R` is Gorenstein, so its finitely generated
 Gorenstein-projective modules are its maximal Cohen–Macaulay modules (Buchweitz), and the
 cokernel functor is an equivalence onto their stable category (Eisenbud, Buchweitz). Neither
 statement is made here.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel`: the cokernel of the
-  reduction modulo `w`, as a functor to finitely generated Gorenstein-projective
-  `S/(w)`-modules.
-* `TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel`: its
-  descent to a functor from `HMF(S,w)` to the stable category of Gorenstein-projective
-  `S/(w)`-modules.
+* {forward}`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel`: the cokernel of the
+  reduction modulo $`w`, as a functor to finitely generated Gorenstein-projective
+  $`S/(w)`-modules.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel`:
+  its descent to a functor from $`\operatorname{HMF}(S,w)` to the stable category of
+  Gorenstein-projective $`S/(w)`-modules.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.isTotallyAcyclic_unfoldFunctor_obj_quotientPeriodicComplex_obj`:
+* {forward}`TauCeti.MatrixFactorization.isTotallyAcyclic_unfoldFunctor_obj_quotientPeriodicComplex_obj`:
   the unfolded reduction of a matrix factorization is a totally acyclic complex.
-* `TauCeti.MatrixFactorization.isGorensteinProjective_cokernelFunctor_obj_baseChangeFunctor_obj`:
+* {forward}`TauCeti.MatrixFactorization.isGorensteinProjective_cokernelFunctor_obj_baseChangeFunctor_obj`:
   the cokernel of the reduction is Gorenstein-projective.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Sections 5–6.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical Surveys
-  and Monographs **262** (2021), Section 4: complete resolutions and the stable category of
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Sections 5–6.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical Surveys
+  and Monographs *262* (2021), Section 4: complete resolutions and the stable category of
   Gorenstein-projective modules.
 -/
 
@@ -82,10 +89,10 @@ variable {S : Type u} [CommRing S] {w : S}
 
 /-! ### The complete resolution of the cokernel -/
 
-/-- The two-periodic complex over `S/(w)` obtained by reducing a finite-projective matrix
-factorization modulo a non-zero-divisor `w` remains exact after applying `Hom(-, S/(w))`: for
-consecutive parities `a, b, c`, precomposition with the differentials `b ⟶ c` and `a ⟶ b` gives
-an exact pair. -/
+/-- The two-periodic complex over $`S/(w)` obtained by reducing a finite-projective matrix
+factorization modulo a non-zero-divisor {lean}`w` remains exact after applying
+$`\operatorname{Hom}(-, S/(w))`: for consecutive parities $`a, b, c`, precomposition with the
+differentials $`b \longrightarrow c` and $`a \longrightarrow b` gives an exact pair. -/
 theorem exact_lcomp_quotientPeriodicComplex_d (hw : w ∈ nonZeroDivisors S)
     (X : MatrixFactorization S w) (a b c : ZMod 2) (hab : a + 1 = b) (hbc : b + 1 = c) :
     Function.Exact
@@ -111,10 +118,10 @@ theorem exact_lcomp_quotientPeriodicComplex_d (hw : w ∈ nonZeroDivisors S)
     exact LinearMap.exact_comp_baseChange_quotient_span_singleton _ _
       (LinearMap.ext (d₀_comp_d₁_apply X)) (LinearMap.ext (d₁_comp_d₀_apply X)) hr
 
-/-- **The reduction of a matrix factorization is a complete resolution.** For a non-zero-divisor
-`w`, unfolding along the integers the reduction modulo `w` of a finite-projective matrix
+/-- *The reduction of a matrix factorization is a complete resolution.* For a non-zero-divisor
+{lean}`w`, unfolding along the integers the reduction modulo {lean}`w` of a finite-projective matrix
 factorization gives a totally acyclic complex of finitely generated projective
-`S/(w)`-modules. -/
+$`S/(w)`-modules. -/
 theorem isTotallyAcyclic_unfoldFunctor_obj_quotientPeriodicComplex_obj
     (hw : w ∈ nonZeroDivisors S) (X : MatrixFactorization S w) :
     ((PeriodicComplex.unfoldFunctor (ModuleCat.{u} (S ⧸ Ideal.span {w})) 2).obj
@@ -140,11 +147,11 @@ theorem isTotallyAcyclic_unfoldFunctor_obj_quotientPeriodicComplex_obj
     exact exact_lcomp_quotientPeriodicComplex_d hw X _ _ _ (by push_cast; ring)
       (by push_cast; ring)
 
-/-- **Cokernels of matrix factorizations are Gorenstein-projective.** For a non-zero-divisor `w`,
-the cokernel of the reduction modulo `w` of the even-to-odd differential of a finite-projective
-matrix factorization is a Gorenstein-projective `S/(w)`-module. Its complete resolution is the
-unfolded reduction, whose degree-zero cycles `ker d₀'` are identified with `coker d₀'` by
-`d₁'`. -/
+/-- *Cokernels of matrix factorizations are Gorenstein-projective.* For a non-zero-divisor
+{lean}`w`, the cokernel of the reduction modulo {lean}`w` of the even-to-odd differential of a
+finite-projective matrix factorization is a Gorenstein-projective $`S/(w)`-module. Its complete
+resolution is the unfolded reduction, whose degree-zero cycles $`\ker d_0'` are identified with
+$`\operatorname{coker}(d_0)'` by $`d_1'`. -/
 theorem isGorensteinProjective_cokernelFunctor_obj_baseChangeFunctor_obj
     (hw : w ∈ nonZeroDivisors S) (X : MatrixFactorization S w) :
     IsGorensteinProjective (S ⧸ Ideal.span {w})
@@ -179,16 +186,16 @@ theorem isGorensteinProjective_cokernelFunctor_obj_baseChangeFunctor_obj
 
 /-! ### The Gorenstein-projective cokernel functor -/
 
-/-- The cokernel of the reduction modulo a non-zero-divisor `w`, as a functor from
-finite-projective matrix factorizations of `w` to finitely generated Gorenstein-projective
-`S/(w)`-modules. -/
+/-- The cokernel of the reduction modulo a non-zero-divisor {lean}`w`, as a functor from
+finite-projective matrix factorizations of {lean}`w` to finitely generated Gorenstein-projective
+$`S/(w)`-modules. -/
 def quotientGorensteinProjectiveCokernel (hw : w ∈ nonZeroDivisors S) :
     MatrixFactorization S w ⥤ GorensteinProjectiveModuleCat.{u} (S ⧸ Ideal.span {w}) :=
   ObjectProperty.lift _ (baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w})) ⋙
       cokernelFunctor ⋙ forget₂ (FGModuleCat.{u} (S ⧸ Ideal.span {w})) (ModuleCat.{u} _))
     (isGorensteinProjective_cokernelFunctor_obj_baseChangeFunctor_obj hw)
 
-/-- The underlying module of `quotientGorensteinProjectiveCokernel` is the cokernel of the
+/-- The underlying module of {name}`quotientGorensteinProjectiveCokernel` is the cokernel of the
 reduction. -/
 @[simp]
 theorem quotientGorensteinProjectiveCokernel_obj_obj (hw : w ∈ nonZeroDivisors S)
@@ -198,7 +205,7 @@ theorem quotientGorensteinProjectiveCokernel_obj_obj (hw : w ∈ nonZeroDivisors
   (rfl)
 
 /-- Followed by the inclusion into all modules, the Gorenstein-projective cokernel functor is the
-cokernel of the reduction modulo `w`. -/
+cokernel of the reduction modulo {lean}`w`. -/
 theorem quotientGorensteinProjectiveCokernel_comp_ι (hw : w ∈ nonZeroDivisors S) :
     quotientGorensteinProjectiveCokernel hw ⋙ (IsGorensteinProjective (S ⧸ Ideal.span {w})).ι =
       baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w})) ⋙ cokernelFunctor ⋙
@@ -241,11 +248,11 @@ theorem quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal
 
 namespace HomotopyCategory
 
-/-- The **Gorenstein-projective stable cokernel functor** of the hypersurface `S/(w)`, for a
-non-zero-divisor `w`: a finite-projective matrix factorization of `w` goes to the cokernel of its
-even-to-odd differential reduced modulo `w`, in the stable category of finitely generated
-Gorenstein-projective `S/(w)`-modules. Null-homotopic maps are killed, so this is a functor on
-the homotopy category `HMF(S,w)`. -/
+/-- The *Gorenstein-projective stable cokernel functor* of the hypersurface $`S/(w)`, for a
+non-zero-divisor {lean}`w`: a finite-projective matrix factorization of {lean}`w` goes to the
+cokernel of its even-to-odd differential reduced modulo {lean}`w`, in the stable category of
+finitely generated Gorenstein-projective $`S/(w)`-modules. Null-homotopic maps are killed, so this
+is a functor on the homotopy category $`\operatorname{HMF}(S,w)`. -/
 def quotientGorensteinProjectiveStableCokernel (hw : w ∈ nonZeroDivisors S) :
     HomotopyCategory (S := S) (w := w) ⥤
       (GorensteinProjectiveModuleCat.exactStructure.{u}

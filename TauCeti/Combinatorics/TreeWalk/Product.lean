@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.TreeWalk.Leading
 
+set_option doc.verso true
+
 /-!
 # Products along double-traversal tree walks
 
@@ -17,7 +19,7 @@ This is the deterministic factorization underlying the leading terms of Wigner m
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, proof of Lemma 2.1.6.
 -/
 
@@ -68,7 +70,7 @@ namespace TauCeti.TreeWalk
 
 variable {α M : Type*} [DecidableEq α] [CommMonoid M] {m : ℕ}
 
-/-- A product along a closed path with `m + 1` vertices and every edge traversed twice
+/-- A product along a closed path with $`m + 1` vertices and every edge traversed twice
 factors into forward-backward pairs, indexed by first discoveries. Vertices may have arbitrary
 labels. The path of length zero contributes the empty product. -/
 theorem prod_path_eq_prod_up_mul_reverse (v : Fin (2 * m + 1) → α)

@@ -12,18 +12,22 @@ import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+
 /-!
 # Initialization stages and epoch-bounded attention counting
 
-In a priority schedule `action : ℕ → Option ℕ`, an action of `i < e` at stage `s` initializes `e`
-at run index `s + 1 ∈ initializationStages action e = ⋃ i < e, attentionStages action i`. When `e`
-acts at most once per epoch between higher-priority actions, every action of `e` after its first is
-preceded by a distinct initialization stage, giving `(attentionStages action e).ncard ≤
-(initializationStages action e).ncard + 1` and the inductive `2 ^ e` / `2 ^ e - 1` bounds.
+In a priority schedule $`\operatorname{action}` of type {lean}`ℕ → Option ℕ`, an action of $`i < e`
+at stage $`s` initializes $`e` at run index
+$`s + 1 \in \operatorname{initializationStages}(\operatorname{action}, e) = \bigcup_{i < e} \operatorname{attentionStages}(\operatorname{action}, i)`.
+When $`e` acts at most once per epoch between higher-priority actions, every action of $`e` after
+its first is preceded by a distinct initialization stage, giving
+$`\operatorname{ncard}(\operatorname{attentionStages}(\operatorname{action}, e)) \le \operatorname{ncard}(\operatorname{initializationStages}(\operatorname{action}, e)) + 1`
+and the inductive $`2^e` / $`2^e - 1` bounds.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters VII.1 and VII.2.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters VII.1 and VII.2.
 -/
 
 public section
@@ -34,24 +38,24 @@ namespace TauCeti.Priority
 
 variable {action : ℕ → Option ℕ}
 
-/-- The run indices `s + 1` at which some higher-priority `i < e` acted at stage `s`. -/
+/-- The run indices $`s + 1` at which some higher-priority $`i < e` acted at stage $`s`. -/
 def initializationStages (action : ℕ → Option ℕ) (e : ℕ) : Set ℕ :=
   {t | ∃ s i, t = s + 1 ∧ action s = some i ∧ i < e}
 
-/-- Membership in `initializationStages`. -/
+/-- Membership in {name}`initializationStages`. -/
 theorem mem_initializationStages {e t : ℕ} :
     t ∈ initializationStages action e ↔ ∃ s i, t = s + 1 ∧ action s = some i ∧ i < e := Iff.rfl
 
-/-- `s + 1` is an initialization stage of `e` iff some `i < e` acts at stage `s`. -/
+/-- $`s + 1` is an initialization stage of {lean}`e` iff some $`i < e` acts at stage {lean}`s`. -/
 @[simp] theorem succ_mem_initializationStages {e s : ℕ} :
     s + 1 ∈ initializationStages action e ↔ ∃ i < e, action s = some i := by
   simp [initializationStages, and_comm]
 
-/-- Stage `0` is never an initialization stage. -/
+/-- Stage $`0` is never an initialization stage. -/
 @[simp] theorem zero_notMem_initializationStages {e : ℕ} : 0 ∉ initializationStages action e := by
   simp [initializationStages]
 
-/-- Priority `0` has no higher-priority requirements and is never initialized. -/
+/-- Priority $`0` has no higher-priority requirements and is never initialized. -/
 @[simp] theorem initializationStages_zero (action : ℕ → Option ℕ) :
     initializationStages action 0 = ∅ := by ext; simp [mem_initializationStages]
 
@@ -60,7 +64,7 @@ theorem initializationStages_mono (action : ℕ → Option ℕ) :
     Monotone (initializationStages action) :=
   fun _ _ hde _ ⟨s, i, ht, hs, hi⟩ => ⟨s, i, ht, hs, hi.trans_le hde⟩
 
-/-- Stepping from priority `e` to `e + 1` adds the attention stages of `e`. -/
+/-- Stepping from priority {lean}`e` to $`e + 1` adds the attention stages of {lean}`e`. -/
 theorem initializationStages_succ (action : ℕ → Option ℕ) (e : ℕ) :
     initializationStages action (e + 1) =
       initializationStages action e ∪ attentionStages action e := by
@@ -72,7 +76,7 @@ theorem initializationStages_succ (action : ℕ → Option ℕ) (e : ℕ) :
   · exact ⟨s, i, ht, hs, Nat.lt_succ_of_lt hi⟩
   · exact ⟨s, e, ht, hs, Nat.lt_succ_self e⟩
 
-/-- The initialization stages of `e` are the union of the attention stages of `i < e`. -/
+/-- The initialization stages of {lean}`e` are the union of the attention stages of $`i < e`. -/
 theorem initializationStages_eq_biUnion (action : ℕ → Option ℕ) (e : ℕ) :
     initializationStages action e = ⋃ i ∈ Finset.range e, attentionStages action i := by
   ext t
@@ -86,13 +90,13 @@ theorem disjoint_initializationStages_attentionStages (action : ℕ → Option �
   rw [initializationStages_eq_biUnion]
   exact disjoint_iUnion₂_left.mpr fun _ hi => disjoint_attentionStages (Finset.mem_range.mp hi).ne
 
-/-- If every `i < e` receives attention finitely often, `e` is initialized finitely often. -/
+/-- If every $`i < e` receives attention finitely often, {lean}`e` is initialized finitely often. -/
 theorem finite_initializationStages_of_attention {e : ℕ}
     (h : ∀ i < e, (attentionStages action i).Finite) : (initializationStages action e).Finite := by
   rw [initializationStages_eq_biUnion]
   exact (Finset.range e).finite_toSet.biUnion fun i hi => h i (Finset.mem_range.mp hi)
 
-/-- The number of initializations of `e` sums the attention counts of `i < e`. -/
+/-- The number of initializations of {lean}`e` sums the attention counts of $`i < e`. -/
 theorem ncard_initializationStages_eq_sum {e : ℕ}
     (h : ∀ i < e, (attentionStages action i).Finite) :
     (initializationStages action e).ncard =
@@ -106,9 +110,9 @@ theorem ncard_initializationStages_eq_sum {e : ℕ}
       (finite_initializationStages_of_attention hlt) (h e (Nat.lt_succ_self e)),
       ih hlt, Finset.sum_range_succ]
 
-/-- Sending each attention stage `s + 1` after the first (`s₀ + 1`) to the latest initialization
-stage below `s + 1` injects `attentionStages action e \ {s₀ + 1}` into
-`initializationStages action e`. -/
+/-- Sending each attention stage $`s + 1` after the first ($`s_0 + 1`) to the latest initialization
+stage below $`s + 1` injects {lean}`attentionStages action e \ {s₀ + 1}` into
+{lean}`initializationStages action e`. -/
 private theorem exists_mapsTo_injOn_attentionStages_sdiff {e s₀ : ℕ}
     (hs₀ : action s₀ = some e) (hs₀_min : ∀ s, action s = some e → s₀ ≤ s)
     (hepoch : ∀ s₁ s₂, s₁ < s₂ → action s₁ = some e → action s₂ = some e →
@@ -155,9 +159,9 @@ private theorem exists_mapsTo_injOn_attentionStages_sdiff {e s₀ : ℕ}
     · rfl
     · exact absurd heq.symm (hstrict hs₂ hs₁ h₀₂ hgt).ne
 
-/-- **At most one action per epoch.** If `e` is initialized finitely often and some `i < e` acts
-between any two actions of `e`, then `e` acts at most `(initializationStages action e).ncard + 1`
-times. -/
+/-- *At most one action per epoch.* If {lean}`e` is initialized finitely often and some $`i < e`
+acts between any two actions of {lean}`e`, then {lean}`e` acts at most
+{lean}`(initializationStages action e).ncard + 1` times. -/
 theorem finite_attentionStages_and_ncard_le_succ_initializationStages {e : ℕ}
     (hfin : (initializationStages action e).Finite)
     (hepoch : ∀ s₁ s₂, s₁ < s₂ → action s₁ = some e → action s₂ = some e →
@@ -190,8 +194,8 @@ private theorem finite_initializationStages_and_ncard_le_of_lt {e : ℕ}
     exact (Finset.sum_le_sum fun i hi => (h i (Finset.mem_range.mp hi)).2).trans_eq
       ((Nat.geomSum_eq (le_refl 2) e).trans (Nat.div_one _))⟩
 
-/-- **Exponential attention bound.** When every requirement acts at most once per epoch, priority
-`e` receives attention at most `2 ^ e` times. -/
+/-- *Exponential attention bound.* When every requirement acts at most once per epoch, priority
+{lean}`e` receives attention at most $`2^e` times. -/
 theorem finite_attentionStages_and_ncard_le_two_pow
     (hepoch : ∀ e s₁ s₂, s₁ < s₂ → action s₁ = some e → action s₂ = some e →
       ∃ t, s₁ < t ∧ t < s₂ ∧ ∃ i < e, action t = some i) (e : ℕ) :
@@ -204,8 +208,8 @@ theorem finite_attentionStages_and_ncard_le_two_pow
     have hpos : 1 ≤ 2 ^ e := Nat.one_le_two_pow
     exact ⟨hfin, by omega⟩
 
-/-- **Initialization bound `2 ^ e - 1`.** When every requirement acts at most once per epoch,
-priority `e` is initialized at most `2 ^ e - 1` times. -/
+/-- *Initialization bound $`2^e - 1`.* When every requirement acts at most once per epoch,
+priority {lean}`e` is initialized at most $`2^e - 1` times. -/
 theorem finite_initializationStages_and_ncard_le
     (hepoch : ∀ e s₁ s₂, s₁ < s₂ → action s₁ = some e → action s₂ = some e →
       ∃ t, s₁ < t ∧ t < s₂ ∧ ∃ i < e, action t = some i) (e : ℕ) :

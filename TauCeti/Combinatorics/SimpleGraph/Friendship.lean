@@ -11,42 +11,45 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The friendship theorem
 
-A finite graph is a *friendship graph* when any two distinct vertices have exactly one common
+A finite graph is a _friendship graph_ when any two distinct vertices have exactly one common
 neighbour. The friendship theorem of Erdős, Rényi and Sós says that a friendship graph on a
-nonempty vertex set is a *windmill*: some vertex `c` is adjacent to every other vertex, and every
-other vertex has exactly one neighbour besides `c`. The graph is then a family of triangles sharing
-the vertex `c`, so it has an odd number of vertices.
+nonempty vertex set is a _windmill_: some vertex $`c` is adjacent to every other vertex, and every
+other vertex has exactly one neighbour besides $`c`. The graph is then a family of triangles sharing
+the vertex $`c`, so it has an odd number of vertices.
 
 The proof goes through the spectrum of strongly regular graphs. Two nonadjacent vertices of a
 friendship graph have equal degrees: sending a neighbour of the first to its common neighbour with
 the second is injective. If no vertex is adjacent to all others, this makes the graph regular, of
-degree `k` say, hence strongly regular with parameters `(n, k, 1, 1)`. The rationality of the
+degree $`k` say, hence strongly regular with parameters $`(n, k, 1, 1)`. The rationality of the
 eigenvalue multiplicities shows that such a graph is complete
-(`SimpleGraph.IsSRGWith.eq_top_of_one_one`), and then every vertex is adjacent to all others.
+({name}`SimpleGraph.IsSRGWith.eq_top_of_one_one`), and then every vertex is adjacent to all others.
 
 ## Main results
 
-* `SimpleGraph.exists_isUniversal_of_card_commonNeighbors_eq_one`: a friendship graph on a
+* {forward}`SimpleGraph.exists_isUniversal_of_card_commonNeighbors_eq_one`: a friendship graph on a
   nonempty vertex set has a vertex adjacent to every other vertex.
-* `SimpleGraph.friendship_iff_windmill`: on a nonempty vertex set, `G` is a friendship graph if
-  and only if it is a windmill.
-* `SimpleGraph.odd_card_of_card_commonNeighbors_eq_one`: a friendship graph on a nonempty vertex
-  set has an odd number of vertices.
+* {forward}`SimpleGraph.friendship_iff_windmill`: on a nonempty vertex set, $`G` is a friendship
+  graph if and only if it is a windmill.
+* {forward}`SimpleGraph.odd_card_of_card_commonNeighbors_eq_one`: a friendship graph on a nonempty
+  vertex set has an odd number of vertices.
 
 ## References
 
-* P. Erdős, A. Rényi and V. T. Sós, *On a problem of graph theory*, Studia Sci. Math. Hungar. 1
+* P. Erdős, A. Rényi and V. T. Sós, _On a problem of graph theory_, Studia Sci. Math. Hungar. 1
   (1966), 215–235, Theorem 6.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, Proposition 8.21.1.
 
 The reduction of a friendship graph without a universal vertex to a regular graph follows
-`Theorems100.Friendship.isRegularOf_not_existsPolitician` in Mathlib's
-`Archive/Wiedijk100Theorems/FriendshipGraphs.lean` (Aaron Anderson, Jalex Stark and Kyle
+the Archive theorem that a friendship graph without a politician is regular in Mathlib's
+file on friendship graphs in the Wiedijk 100 theorems archive (Aaron Anderson, Jalex Stark and Kyle
 Miller), whose remaining steps argue by traces modulo a prime instead of through the rationality
 of the eigenvalue multiplicities used here.
 -/
@@ -64,9 +67,10 @@ section Friendship
 variable (hG : ∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) = 1)
 include hG
 
-/-- In a friendship graph the degree of `v` is at most that of a vertex `w` not adjacent to it:
-each neighbour of `v` is adjacent to a neighbour of `w`, its common neighbour with `w`, and two
-neighbours of `v` adjacent to the same neighbour `y` of `w` are common neighbours of `v` and `y`. -/
+/-- In a friendship graph the degree of {lean}`v` is at most that of a vertex {lean}`w` not adjacent
+to it: each neighbour of {lean}`v` is adjacent to a neighbour of {lean}`w`, its common neighbour
+with {lean}`w`, and two neighbours of {lean}`v` adjacent to the same neighbour $`y` of {lean}`w` are
+common neighbours of {lean}`v` and $`y`. -/
 private theorem degree_le_of_not_adj {v w : V} (hvw : ¬G.Adj v w) : G.degree v ≤ G.degree w := by
   rw [← card_neighborFinset_eq_degree, ← card_neighborFinset_eq_degree]
   refine card_le_card_of_forall_subsingleton G.Adj (fun x hx ↦ ?_) (fun y hy ↦ ?_)
@@ -90,8 +94,8 @@ private theorem degree_eq_of_not_adj {v w : V} (hvw : ¬G.Adj v w) : G.degree v 
   (degree_le_of_not_adj hG hvw).antisymm (degree_le_of_not_adj hG fun h ↦ hvw h.symm)
 
 /-- A friendship graph in which no vertex is adjacent to all others is regular. Two nonadjacent
-vertices have equal degrees; for adjacent `v` and `x`, pick `w` not adjacent to `v` and `y` not
-adjacent to `x`, and compare degrees along a chain of nonadjacent pairs. -/
+vertices have equal degrees; for adjacent {lean}`v` and $`x`, pick $`w` not adjacent to {lean}`v`
+and $`y` not adjacent to $`x`, and compare degrees along a chain of nonadjacent pairs. -/
 private theorem isRegularOfDegree_of_forall_not_isUniversal (hnu : ∀ c, ¬G.IsUniversal c)
     (v : V) : G.IsRegularOfDegree (G.degree v) := by
   intro x
@@ -114,8 +118,8 @@ private theorem isRegularOfDegree_of_forall_not_isUniversal (hnu : ∀ c, ¬G.Is
   obtain ⟨u, -, hu⟩ := (G.card_commonNeighbors_eq_one_iff v w).1 (hG v w hvw')
   exact (hu x ⟨hvx, hxw.symm⟩).trans (hu y ⟨hvy, hwy.symm⟩).symm
 
-/-- A regular friendship graph of degree `k` is strongly regular with parameters
-`(n, k, 1, 1)`. -/
+/-- A regular friendship graph of degree {lean}`k` is strongly regular with parameters
+$`(n, k, 1, 1)`. -/
 private theorem isSRGWith_of_isRegularOfDegree {k : ℕ} (hk : G.IsRegularOfDegree k) :
     G.IsSRGWith (Fintype.card V) k 1 1 where
   card := rfl
@@ -123,7 +127,7 @@ private theorem isSRGWith_of_isRegularOfDegree {k : ℕ} (hk : G.IsRegularOfDegr
   of_adj v w hvw := hG v w hvw.ne
   of_not_adj v w hne _ := hG v w hne
 
-/-- **The friendship theorem.** A friendship graph on a nonempty vertex set has a vertex adjacent
+/-- *The friendship theorem.* A friendship graph on a nonempty vertex set has a vertex adjacent
 to every other vertex. -/
 theorem exists_isUniversal_of_card_commonNeighbors_eq_one [Nonempty V] :
     ∃ c, G.IsUniversal c := by
@@ -135,8 +139,8 @@ theorem exists_isUniversal_of_card_commonNeighbors_eq_one [Nonempty V] :
     rw [htop]
     exact (top_adj v w).2 hvw
 
-/-- In a friendship graph with a vertex `c` adjacent to every other vertex, each vertex `w ≠ c` has
-exactly one neighbour besides `c`, its common neighbour with `c`. -/
+/-- In a friendship graph with a vertex {lean}`c` adjacent to every other vertex, each vertex
+$`w \ne c` has exactly one neighbour besides {lean}`c`, its common neighbour with {lean}`c`. -/
 private theorem existsUnique_ne_adj_of_isUniversal {c : V} (hc : G.IsUniversal c) {w : V}
     (hw : w ≠ c) : ∃! u, u ≠ c ∧ G.Adj w u := by
   obtain ⟨u, ⟨hwu, hcu⟩, hu⟩ := (G.card_commonNeighbors_eq_one_iff w c).1 (hG w c hw)
@@ -145,16 +149,16 @@ private theorem existsUnique_ne_adj_of_isUniversal {c : V} (hc : G.IsUniversal c
 end Friendship
 
 omit [Fintype V] [DecidableRel G.Adj] in
-/-- In a windmill with centre `c`, a vertex `w` with exactly one neighbour besides `c` has exactly
-one common neighbour with `c`. -/
+/-- In a windmill with centre {lean}`c`, a vertex {lean}`w` with exactly one neighbour besides
+{lean}`c` has exactly one common neighbour with {lean}`c`. -/
 private theorem existsUnique_adj_adj_of_isUniversal {c : V} (hc : G.IsUniversal c) {w : V}
     (hu : ∃! u, u ≠ c ∧ G.Adj w u) : ∃! u, G.Adj c u ∧ G.Adj w u := by
   obtain ⟨u, ⟨huc, hwu⟩, hu⟩ := hu
   exact ⟨u, ⟨hc (Ne.symm huc), hwu⟩, fun x ⟨hcx, hwx⟩ ↦ hu x ⟨hcx.ne.symm, hwx⟩⟩
 
-/-- **The friendship theorem**, in windmill form. On a nonempty finite vertex set, any two distinct
-vertices of `G` have exactly one common neighbour if and only if some vertex `c` is adjacent to
-every other vertex and every vertex other than `c` has exactly one neighbour other than `c`. -/
+/-- *The friendship theorem*, in windmill form. On a nonempty finite vertex set, any two distinct
+vertices of {lean}`G` have exactly one common neighbour if and only if some vertex $`c` is adjacent
+to every other vertex and every vertex other than $`c` has exactly one neighbour other than $`c`. -/
 theorem friendship_iff_windmill [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] :
     (∀ v w : V, v ≠ w → Fintype.card (G.commonNeighbors v w) = 1) ↔
       ∃ c, G.IsUniversal c ∧ ∀ w, w ≠ c → ∃! u, u ≠ c ∧ G.Adj w u := by

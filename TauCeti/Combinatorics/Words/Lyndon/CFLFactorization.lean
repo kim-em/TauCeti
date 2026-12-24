@@ -10,6 +10,9 @@ public import Mathlib.Data.Multiset.Sort
 public import TauCeti.Combinatorics.Words.Lyndon.Basic
 import Mathlib.Data.Fintype.Fin
 import TauCeti.Data.Multiset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chen–Fox–Lyndon factorization
@@ -19,12 +22,12 @@ Lyndon words in nonincreasing lexicographic order. The last factor is the least
 nonempty suffix of the word. This identifies the factors intrinsically and allows
 the factorization to be recovered by successively removing least suffixes.
 Conversely, sorting a multiset of Lyndon words in nonincreasing order gives the
-factorization of its concatenation. For total length `n`, this gives a bijection
-`TauCeti.LyndonMultiset.concatenate` with words indexed by `Fin n`.
+factorization of its concatenation. For total length $`n`, this gives a bijection
+{forward}`TauCeti.LyndonMultiset.concatenate` with words indexed by {forward_lean}`Fin n`.
 
 ## References
 
-* Darij Grinberg and Victor Reiner, *Hopf Algebras in Combinatorics*,
+* Darij Grinberg and Victor Reiner, _Hopf Algebras in Combinatorics_,
   arXiv:1409.8356v7, Definition 6.1.25, Theorem 6.1.27 and Lemma 6.1.28.
 -/
 
@@ -218,7 +221,7 @@ end Multiset
 
 namespace TauCeti
 
-/-- Multisets of Lyndon words over `α` whose lengths sum to `n`. -/
+/-- Multisets of Lyndon words over {lean}`α` whose lengths sum to {lean}`n`. -/
 abbrev LyndonMultiset (α : Type*) [LinearOrder α] (n : ℕ) :=
   {s : Multiset (Σ d, {w : Fin d → α // (List.ofFn w).IsLyndon}) // (s.map Sigma.fst).sum = n}
 
@@ -279,7 +282,7 @@ theorem concatenate_injective : Function.Injective (concatenate (α := α) (n :=
   simpa only [ofFn_concatenate] using congrArg List.ofFn h
 
 /-- Concatenating in nonincreasing order gives a bijection between multisets of Lyndon
-words of total length `n` and words of length `n`. -/
+words of total length {lean}`n` and words of length {lean}`n`. -/
 theorem concatenate_bijective : Function.Bijective (concatenate (α := α) (n := n)) := by
   refine ⟨concatenate_injective, fun i ↦ ?_⟩
   obtain ⟨l, hl, _⟩ := List.existsUnique_isCFLFactorization (List.ofFn i)

@@ -13,45 +13,62 @@ public import Mathlib.InformationTheory.Hamming
 import TauCeti.InformationTheory.Hamming
 import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.ZMod.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamming graphs and the hypercube
 
-The Hamming graph `H(d, |Q|)` has as vertices the words `Fin d → Q` of length `d` over an
-alphabet `Q`, two words being adjacent when they differ in exactly one coordinate. The hypercube
-`Q_d` is `H(d, 2)`, on the words over `Bool`.
+The Hamming graph $`H(d, |Q|)` has as vertices the words {forward_lean}`Fin d → Q` of length $`d`
+over an alphabet $`Q`, two words being adjacent when they differ in exactly one coordinate. The
+hypercube $`Q_d` is $`H(d, 2)`, on the words over {name}`Bool`.
 
 ## Main definitions
 
-* `SimpleGraph.hammingGraph d Q`: the Hamming graph `H(d, |Q|)`.
-* `SimpleGraph.hypercube d`: the hypercube `Q_d = H(d, 2)`.
-* `SimpleGraph.hammingGraphSuccIso d Q`: the isomorphism `H(d + 1, q) ≃g H(d, q) □ K_q` splitting
-  off the first coordinate.
+* {forward (full := SimpleGraph.hammingGraph)}`SimpleGraph.hammingGraph` applied to $`d` and $`Q`:
+  the Hamming graph $`H(d, |Q|)`.
+* {forward_lean}`SimpleGraph.hypercube d`: the hypercube $`Q_d = H(d, 2)`.
+* {forward (full := SimpleGraph.hammingGraphSuccIso)}`SimpleGraph.hammingGraphSuccIso` applied to
+  $`d` and $`Q`: the isomorphism $`H(d + 1, q) \simeq_g H(d, q) \mathbin{\square} K_q` splitting off
+  the first coordinate.
 
 ## Main results
 
-* `SimpleGraph.hammingGraph_isRegularOfDegree`: `H(d, q)` is regular of degree `d (q - 1)`.
-* `SimpleGraph.hammingGraph_connected`: `H(d, q)` is connected for a nonempty alphabet.
-* `SimpleGraph.hammingGraph_dist`: the graph distance of `H(d, q)` is the Hamming distance.
-* `SimpleGraph.hammingGraph_diam`: `H(d, q)` has diameter `d` for `q ≥ 2`.
-* `SimpleGraph.card_hammingGraph_adj_hammingDist_eq_add_one`,
-  `SimpleGraph.ncard_hammingGraph_adj_hammingDist_eq_sub_one`: for words `x`, `y` at Hamming
-  distance `i`, `y` has `(d - i)(q - 1)` neighbours at distance `i + 1` from `x` and `i` neighbours
-  at distance `i - 1`.
-* `SimpleGraph.nonempty_iso_hammingGraph_succ`: `H(d + 1, q) ≅ H(d, q) □ K_q`.
-* `SimpleGraph.hypercube_adj_iff_exists_update_not`: the neighbours are coordinate flips.
-* `SimpleGraph.hypercube_isBipartite`: the hypercube is bipartite.
+* {forward}`SimpleGraph.hammingGraph_isRegularOfDegree`: $`H(d, q)` is regular of degree
+  $`d(q - 1)`.
+* {forward}`SimpleGraph.hammingGraph_connected`: $`H(d, q)` is connected for a nonempty alphabet.
+* {forward}`SimpleGraph.hammingGraph_dist`: the graph distance of $`H(d, q)` is the Hamming
+  distance.
+* {forward}`SimpleGraph.hammingGraph_diam`: $`H(d, q)` has diameter $`d` for $`q \ge 2`.
+* {forward}`SimpleGraph.card_hammingGraph_adj_hammingDist_eq_add_one`,
+  {forward}`SimpleGraph.ncard_hammingGraph_adj_hammingDist_eq_sub_one`: for words $`x`, $`y` at
+  Hamming distance $`i`, $`y` has $`(d - i)(q - 1)` neighbours at distance $`i + 1` from $`x` and
+  $`i` neighbours at distance $`i - 1`.
+* {forward}`SimpleGraph.nonempty_iso_hammingGraph_succ`:
+  $`H(d + 1, q) \cong H(d, q) \mathbin{\square} K_q`.
+* {forward}`SimpleGraph.hypercube_adj_iff_exists_update_not`: the neighbours are coordinate flips.
+* {forward}`SimpleGraph.hypercube_isBipartite`: the hypercube is bipartite.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Springer (2012), §12.4.1, p. 178.
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Springer (2012), §12.4.1, p. 178.
 
 The definitions, statements and proofs are adapted from lean-ASGT,
-<https://github.com/bjbraams/lean-ASGT>, files `ASGT/GraphSpectra/Basic.lean` (`hammingGraph`,
-`hypercube`) and `ASGT/GraphSpectra/Families.lean` (`hammingGraph_isRegularOfDegree`,
-`hammingGraphSuccIso`, `hammingGraph_connected`, `hammingGraph_dist`, `hypercube_isBipartite`);
-`hammingGraph_diam` is adapted from B. Braams, `lean-ASGT`, file
-`ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean` (`diam_hammingGraph`).
+{url}`https://github.com/bjbraams/lean-ASGT`, files
+[ASGT/GraphSpectra/Basic.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/Basic.lean)
+({forward (full := SimpleGraph.hammingGraph)}`hammingGraph`,
+{forward (full := SimpleGraph.hypercube)}`hypercube`) and
+[ASGT/GraphSpectra/Families.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/Families.lean)
+({forward (full := SimpleGraph.hammingGraph_isRegularOfDegree)}`hammingGraph_isRegularOfDegree`,
+{forward (full := SimpleGraph.hammingGraphSuccIso)}`hammingGraphSuccIso`,
+{forward (full := SimpleGraph.hammingGraph_connected)}`hammingGraph_connected`,
+{forward (full := SimpleGraph.hammingGraph_dist)}`hammingGraph_dist`,
+{forward (full := SimpleGraph.hypercube_isBipartite)}`hypercube_isBipartite`);
+{forward (full := SimpleGraph.hammingGraph_diam)}`hammingGraph_diam` is adapted from B. Braams,
+[lean-ASGT](https://github.com/bjbraams/lean-ASGT), file
+[ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean)
+(the source's diameter lemma).
 -/
 
 public section
@@ -60,19 +77,20 @@ open Finset
 
 namespace SimpleGraph
 
-/-- The **Hamming graph** `H(d, |Q|)`: the words of length `d` over `Q`, adjacent when they differ
-in exactly one coordinate. -/
+/-- The *Hamming graph* $`H(d, |Q|)`: the words of length {lean}`d` over {lean}`Q`, adjacent when
+they differ in exactly one coordinate. -/
 def hammingGraph (d : ℕ) (Q : Type*) [DecidableEq Q] : SimpleGraph (Fin d → Q) where
   Adj x y := hammingDist x y = 1
   symm := ⟨fun x y h ↦ by rwa [hammingDist_comm]⟩
   loopless := ⟨fun x h ↦ by simp at h⟩
 
-/-- The `d`-dimensional **hypercube** `Q_d = H(d, 2)`, on the words of length `d` over `Bool`. -/
+/-- The {lean}`d`-dimensional *hypercube* $`Q_d = H(d, 2)`, on the words of length {lean}`d` over
+{name}`Bool`. -/
 abbrev hypercube (d : ℕ) : SimpleGraph (Fin d → Bool) := hammingGraph d Bool
 
 variable {d : ℕ} {Q : Type*} [DecidableEq Q]
 
-/-- Two words are adjacent in the Hamming graph when their Hamming distance is `1`. -/
+/-- Two words are adjacent in the Hamming graph when their Hamming distance is $`1`. -/
 @[simp]
 theorem hammingGraph_adj {x y : Fin d → Q} : (hammingGraph d Q).Adj x y ↔ hammingDist x y = 1 :=
   Iff.rfl
@@ -91,7 +109,8 @@ theorem hypercube_adj_iff_exists_update_not {x y : Fin d → Bool} :
 instance : DecidableRel (hammingGraph d Q).Adj :=
   fun _ _ ↦ decidable_of_iff _ hammingGraph_adj.symm
 
-/-- The isomorphism `H(d + 1, q) ≃g H(d, q) □ K_q` that splits off the first coordinate. -/
+/-- The isomorphism $`H(d + 1, q) \simeq_g H(d, q) \mathbin{\square} K_q` that splits off the first
+coordinate. -/
 def hammingGraphSuccIso (d : ℕ) (Q : Type*) [DecidableEq Q] :
     hammingGraph (d + 1) Q ≃g hammingGraph d Q □ (⊤ : SimpleGraph Q) where
   toEquiv := (Fin.consEquiv fun _ ↦ Q).symm.trans (Equiv.prodComm _ _)
@@ -103,8 +122,8 @@ def hammingGraphSuccIso (d : ℕ) (Q : Type*) [DecidableEq Q] :
       top_adj, TauCeti.hammingDist_eq_hammingDist_tail_add]
     by_cases h : x 0 = y 0 <;> simp [h]
 
-/-- The isomorphism `H(d + 1, q) ≃g H(d, q) □ K_q` sends a word to its tail and its first
-letter. -/
+/-- The isomorphism $`H(d + 1, q) \simeq_g H(d, q) \mathbin{\square} K_q` sends a word to its tail
+and its first letter. -/
 @[simp]
 theorem hammingGraphSuccIso_apply (d : ℕ) (Q : Type*) [DecidableEq Q] (x : Fin (d + 1) → Q) :
     hammingGraphSuccIso d Q x = (Fin.tail x, x 0) := (rfl)
@@ -115,12 +134,13 @@ theorem hammingGraphSuccIso_symm_apply (d : ℕ) (Q : Type*) [DecidableEq Q]
     (p : (Fin d → Q) × Q) :
     (hammingGraphSuccIso d Q).symm p = Fin.cons p.2 p.1 := (rfl)
 
-/-- **`H(d + 1, q) ≅ H(d, q) □ K_q`.** -/
+/-- *$`H(d + 1, q) \cong H(d, q) \mathbin{\square} K_q`.* -/
 theorem nonempty_iso_hammingGraph_succ (d : ℕ) (Q : Type*) [DecidableEq Q] :
     Nonempty (hammingGraph (d + 1) Q ≃g hammingGraph d Q □ (⊤ : SimpleGraph Q)) :=
   ⟨hammingGraphSuccIso d Q⟩
 
-/-- Genuine changes of a coordinate of `y` are in bijection with its Hamming-graph neighbours. -/
+/-- Genuine changes of a coordinate of {lean}`y` are in bijection with its Hamming-graph neighbours.
+-/
 noncomputable def hammingGraphNeighborEquiv (y : Fin d → Q) :
     (Σ j : Fin d, {c : Q // c ≠ y j}) ≃ (hammingGraph d Q).neighborSet y :=
   Equiv.ofBijective
@@ -141,14 +161,14 @@ theorem hammingGraphNeighborEquiv_apply (y : Fin d → Q)
     (p : Σ j : Fin d, {c : Q // c ≠ y j}) :
     (hammingGraphNeighborEquiv y p : Fin d → Q) = Function.update y p.1 p.2 := (rfl)
 
-/-- **`H(d, q)` is connected** for a nonempty alphabet. -/
+/-- *$`H(d, q)` is connected* for a nonempty alphabet. -/
 theorem hammingGraph_connected (d : ℕ) (Q : Type*) [Nonempty Q] [DecidableEq Q] :
     (hammingGraph d Q).Connected := by
   induction d with
   | zero => exact ⟨fun x y ↦ by rw [Subsingleton.elim x y]⟩
   | succ d ih => exact (hammingGraphSuccIso d Q).connected_iff.2 (ih.boxProd connected_top)
 
-/-- The extended graph distance of `H(d, q)` is the Hamming distance. -/
+/-- The extended graph distance of $`H(d, q)` is the Hamming distance. -/
 theorem hammingGraph_edist (x y : Fin d → Q) :
     (hammingGraph d Q).edist x y = hammingDist x y := by
   induction d with
@@ -159,13 +179,13 @@ theorem hammingGraph_edist (x y : Fin d → Q) :
       TauCeti.hammingDist_eq_hammingDist_tail_add]
     by_cases h : x 0 = y 0 <;> simp [h]
 
-/-- **The graph distance of `H(d, q)` is the Hamming distance.** -/
+/-- *The graph distance of $`H(d, q)` is the Hamming distance.* -/
 theorem hammingGraph_dist (x y : Fin d → Q) :
     (hammingGraph d Q).dist x y = hammingDist x y := by
   rw [SimpleGraph.dist, hammingGraph_edist, ENat.toNat_natCast]
 
-/-- **`H(d, q)` has diameter `d`** for an alphabet with at least two letters: two words that
-differ everywhere are at distance `d`. -/
+/-- *$`H(d, q)` has diameter {lean}`d`* for an alphabet with at least two letters: two words that
+differ everywhere are at distance {lean}`d`. -/
 @[simp]
 theorem hammingGraph_diam [Nontrivial Q] : (hammingGraph d Q).diam = d := by
   have hD : (hammingGraph d Q).ediam ≤ (d : ℕ∞) := ediam_le_iff.2 fun x y ↦ by
@@ -180,9 +200,10 @@ theorem hammingGraph_diam [Nontrivial Q] : (hammingGraph d Q).diam = d := by
   rw [hammingGraph_dist] at h
   simpa [hammingDist, hab] using h
 
-/-- **Neighbours one step farther.** For a finite alphabet of size `q`, if `x` and `y` are at
-Hamming distance `i`, then `y` has `(d - i)(q - 1)` neighbours at Hamming distance `i + 1` from `x`:
-they change one of the `d - i` agreeing coordinates to one of the `q - 1` other letters. -/
+/-- *Neighbours one step farther.* For a finite alphabet of size $`q`, if {lean}`x` and {lean}`y`
+are at Hamming distance $`i`, then {lean}`y` has $`(d - i)(q - 1)` neighbours at Hamming distance
+$`i + 1` from {lean}`x`: they change one of the $`d - i` agreeing coordinates to one of the $`q - 1`
+other letters. -/
 theorem card_hammingGraph_adj_hammingDist_eq_add_one [Fintype Q] (x y : Fin d → Q) :
     #{z | (hammingGraph d Q).Adj y z ∧ hammingDist x z = hammingDist x y + 1} =
       (d - hammingDist x y) * (Fintype.card Q - 1) := by
@@ -205,8 +226,8 @@ theorem card_hammingGraph_adj_hammingDist_eq_add_one [Fintype Q] (x y : Fin d �
   simpa only [Fintype.card_sigma, hq, sum_const, card_univ, smul_eq_mul,
     Fintype.card_subtype, hagree] using hcard.symm
 
-/-- **`H(d, q)` is regular of degree `d (q - 1)`.** The neighbours of a word change one of its `d`
-letters to one of the `q - 1` other letters. -/
+/-- *$`H(d, q)` is regular of degree $`d(q - 1)`.* The neighbours of a word change one of its
+{lean}`d` letters to one of the $`q - 1` other letters. -/
 theorem hammingGraph_isRegularOfDegree (d : ℕ) (Q : Type*) [Fintype Q] [DecidableEq Q] :
     (hammingGraph d Q).IsRegularOfDegree (d * (Fintype.card Q - 1)) := by
   intro y
@@ -215,9 +236,9 @@ theorem hammingGraph_isRegularOfDegree (d : ℕ) (Q : Type*) [Fintype Q] [Decida
   simpa only [hammingDist_self, zero_add, Nat.sub_zero, ← hammingGraph_adj, and_self,
     neighborFinset_eq_filter] using h
 
-/-- **Neighbours one step closer.** Over any alphabet, if `x` and `y` are at Hamming distance
-`i`, then `y` has `i` neighbours at Hamming distance `i - 1` from `x`: they copy one of the `i`
-coordinates where the words differ. For `i = 0` there are none. -/
+/-- *Neighbours one step closer.* Over any alphabet, if {lean}`x` and {lean}`y` are at Hamming
+distance $`i`, then {lean}`y` has $`i` neighbours at Hamming distance $`i - 1` from {lean}`x`: they
+copy one of the $`i` coordinates where the words differ. For $`i = 0` there are none. -/
 theorem ncard_hammingGraph_adj_hammingDist_eq_sub_one (x y : Fin d → Q) :
     {z | (hammingGraph d Q).Adj y z ∧ hammingDist x z = hammingDist x y - 1}.ncard =
       hammingDist x y := by
@@ -241,7 +262,8 @@ theorem ncard_hammingGraph_adj_hammingDist_eq_sub_one (x y : Fin d → Q) :
   rw [← Nat.card_coe_set_eq]
   exact hcard.symm.trans hidx
 
-/-- **The hypercube is bipartite**: colour a word by the parity of its number of letters `true`. -/
+/-- *The hypercube is bipartite*: colour a word by the parity of its number of letters {name}`true`.
+-/
 theorem hypercube_isBipartite (d : ℕ) : (hypercube d).IsBipartite := by
   let f : (Fin d → Bool) → ZMod 2 := fun x ↦ ∑ i, if x i then 1 else 0
   -- The colours of two words add up to their Hamming distance modulo `2`.

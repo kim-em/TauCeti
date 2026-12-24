@@ -9,28 +9,34 @@ public import TauCeti.Computability.SacksSplitting.Low
 public import TauCeti.Computability.Join
 public import Mathlib.Order.Comparable
 import TauCeti.Computability.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of Sacks splitting for c.e. degrees
 
-Sacks's splitting theorem with low halves, combined with the reductions of a disjoint c.e.
-splitting `B = A₀ ∪ A₁` (each half reduces to `B`, and `B` has the degree of `A₀ ⊕ A₁`), gives
+Sacks's splitting theorem with low halves, combined with the reductions of a disjoint c.e. splitting
+$`B = A_0 \cup A_1` (each half reduces to $`B`, and $`B` has the degree of $`A_0 \oplus A_1`), gives
 the classical structural facts about c.e. degrees. Degrees are those of Mathlib's quotient
-`TuringDegree`, represented by the oracles of sets.
+{name}`TuringDegree`, represented by the oracles of sets.
 
-* For concrete computable stage enumerations `B` and `C`, each half `splitHalf B C b` reduces to
-  `stageLimit B` and `stageLimit B` is Turing equivalent to the parity join of the two halves; when
-  `B` is monotone with noncomputable `stageLimit B`, self-splitting `splitHalf B B` produces Turing
-  incomparable halves with degrees strictly between `0` and `deg (stageLimit B)`.
-* Splitting a noncomputable c.e. set `B` against itself gives two low c.e. degrees, strictly below
-  the degree of `B` and incomparable with each other, whose supremum is the degree of `B`.
-* Splitting a c.e. set against the halting set `(∅ : Set ℕ).jump` shows that every c.e. degree is
-  the supremum of two low c.e. degrees.
-* Hence no nonzero c.e. degree is minimal among c.e. degrees: a half of the splitting of `B`
-  against itself has nonzero degree strictly below that of `B`.
-* Splitting the halting set against a noncomputable c.e. set `B` gives two halves, neither of
-  which computes `B`. If `B` is incomplete, the halves cannot both reduce to `B`, so at least one
-  of them is incomparable with `B`. Which half has this property is not determined by the
+* For concrete computable stage enumerations $`B` and $`C`, each half
+  {forward_lean (ns := TauCeti.SacksSplitting)}`splitHalf B C b` reduces to
+  $`\operatorname{stageLimit}(B)` and $`\operatorname{stageLimit}(B)` is Turing equivalent to the
+  parity join of the two halves; when $`B` is monotone with noncomputable
+  $`\operatorname{stageLimit}(B)`, self-splitting
+  {forward_lean (ns := TauCeti.SacksSplitting)}`splitHalf B B` produces Turing incomparable halves
+  with degrees strictly between $`0` and $`\deg(\operatorname{stageLimit}(B))`.
+* Splitting a noncomputable c.e. set $`B` against itself gives two low c.e. degrees, strictly below
+  the degree of $`B` and incomparable with each other, whose supremum is the degree of $`B`.
+* Splitting a c.e. set against the halting set {lean}`(∅ : Set ℕ).jump` shows that every c.e. degree
+  is the supremum of two low c.e. degrees.
+* Hence no nonzero c.e. degree is minimal among c.e. degrees: a half of the splitting of $`B`
+  against itself has nonzero degree strictly below that of $`B`.
+* Splitting the halting set against a noncomputable c.e. set $`B` gives two halves, neither of
+  which computes $`B`. If $`B` is incomplete, the halves cannot both reduce to $`B`, so at least one
+  of them is incomparable with $`B`. Which half has this property is not determined by the
   construction; the pair is exported with the disjunction, and the existence of an incomparable
   c.e. degree is derived from it.
 * The halves of a splitting of the halting set are low, but their join has the degree of the
@@ -38,29 +44,30 @@ the classical structural facts about c.e. degrees. Degrees are those of Mathlib'
 
 ## Main results
 
-* `TauCeti.SacksSplitting.turingReducible_splitHalf_stageLimit`,
-  `TauCeti.SacksSplitting.turingEquivalent_stageLimit_join_splitHalf`,
-  `TauCeti.SacksSplitting.degree_stageLimit_eq_sup_splitHalf`,
-  `TauCeti.SacksSplitting.incompRel_splitHalf_self`,
-  `TauCeti.SacksSplitting.degree_splitHalf_self_mem_Ioo`: stage-level split reductions, join
-  equivalence, and self-splitting incomparability for `splitHalf`.
-* `TauCeti.exists_split_low_incomparable`: a noncomputable c.e. set splits into two disjoint,
-  Turing incomparable, low c.e. sets, each strictly Turing below it;
-  `TauCeti.exists_low_incomparable_degrees_sup_eq`: so the degree of a noncomputable c.e. set is
-  the supremum of two incomparable low c.e. degrees strictly below it.
-* `TauCeti.exists_split_low`, `TauCeti.exists_low_degrees_sup_eq`: every c.e. set splits into two
-  low c.e. sets, and every c.e. degree is the supremum of two low c.e. degrees.
-* `TauCeti.exists_low_degree_mem_Ioo`: no nonzero c.e. degree is minimal.
-* `TauCeti.exists_split_jump_empty_incomparable_half`,
-  `TauCeti.exists_low_incomparable_degree`: every nonzero incomplete c.e. degree is incomparable
-  with some low c.e. degree.
-* `TauCeti.exists_low_join_not_low`, `TauCeti.not_forall_jump_join_turingReducible`: the halting
-  set splits into two low c.e. sets whose join is not low, and the jump does not distribute over
-  joins.
+* {forward}`TauCeti.SacksSplitting.turingReducible_splitHalf_stageLimit`,
+  {forward}`TauCeti.SacksSplitting.turingEquivalent_stageLimit_join_splitHalf`,
+  {forward}`TauCeti.SacksSplitting.degree_stageLimit_eq_sup_splitHalf`,
+  {forward}`TauCeti.SacksSplitting.incompRel_splitHalf_self`,
+  {forward}`TauCeti.SacksSplitting.degree_splitHalf_self_mem_Ioo`: stage-level split reductions,
+  join equivalence, and self-splitting incomparability for
+  {forward_lean (ns := TauCeti.SacksSplitting)}`splitHalf`.
+* {forward}`TauCeti.exists_split_low_incomparable`: a noncomputable c.e. set splits into two
+  disjoint, Turing incomparable, low c.e. sets, each strictly Turing below it;
+  {forward}`TauCeti.exists_low_incomparable_degrees_sup_eq`: so the degree of a noncomputable c.e.
+  set is the supremum of two incomparable low c.e. degrees strictly below it.
+* {forward}`TauCeti.exists_split_low`, {forward}`TauCeti.exists_low_degrees_sup_eq`: every c.e. set
+  splits into two low c.e. sets, and every c.e. degree is the supremum of two low c.e. degrees.
+* {forward}`TauCeti.exists_low_degree_mem_Ioo`: no nonzero c.e. degree is minimal.
+* {forward}`TauCeti.exists_split_jump_empty_incomparable_half`,
+  {forward}`TauCeti.exists_low_incomparable_degree`: every nonzero incomplete c.e. degree is
+  incomparable with some low c.e. degree.
+* {forward}`TauCeti.exists_low_join_not_low`,
+  {forward}`TauCeti.not_forall_jump_join_turingReducible`: the halting set splits into two low c.e.
+  sets whose join is not low, and the jump does not distribute over joins.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII, §3,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII, §3,
   the corollaries of the Sacks splitting theorem VII.3.2.
 -/
 
@@ -77,7 +84,7 @@ variable {B C : ℕ → Finset ℕ}
   (hC : Computable fun s => Finset.equivBitIndices.symm (C s))
 include hB hC
 
-/-- Each half of Sacks's splitting is Turing reducible to `stageLimit B` [S, VII.3.3]. -/
+/-- Each half of Sacks's splitting is Turing reducible to {lean}`stageLimit B` \[S, VII.3.3\]. -/
 theorem turingReducible_splitHalf_stageLimit (b : Bool) :
     TuringReducible (splitHalf B C b).oracle (stageLimit B).oracle := by
   rw [← splitHalf_false_union_splitHalf_true B C]
@@ -87,8 +94,8 @@ theorem turingReducible_splitHalf_stageLimit (b : Bool) :
   · exact (disjoint_splitHalf B C).turingReducible_union_right
       (rePred_mem_splitHalf hB hC false) (rePred_mem_splitHalf hB hC true)
 
-/-- `stageLimit B` is Turing equivalent to the parity join of its two Sacks-splitting halves
-[S, VII.3.3]. -/
+/-- {lean}`stageLimit B` is Turing equivalent to the parity join of its two Sacks-splitting halves
+\[S, VII.3.3\]. -/
 theorem turingEquivalent_stageLimit_join_splitHalf :
     TuringEquivalent (stageLimit B).oracle
       ((splitHalf B C false).join (splitHalf B C true)).oracle := by
@@ -96,8 +103,8 @@ theorem turingEquivalent_stageLimit_join_splitHalf :
   exact (disjoint_splitHalf B C).turingEquivalent_union_join
     (rePred_mem_splitHalf hB hC false) (rePred_mem_splitHalf hB hC true)
 
-/-- The Turing degree of `stageLimit B` is the supremum of the degrees of its two Sacks-splitting
-halves. -/
+/-- The Turing degree of {lean}`stageLimit B` is the supremum of the degrees of its two
+Sacks-splitting halves. -/
 theorem degree_stageLimit_eq_sup_splitHalf :
     toAntisymmetrization TuringReducible (stageLimit B).oracle =
       toAntisymmetrization TuringReducible (splitHalf B C false).oracle ⊔
@@ -115,8 +122,8 @@ variable {B : ℕ → Finset ℕ} (hBm : Monotone B)
   (hnc : ¬ComputablePred (· ∈ stageLimit B))
 include hBm hB hnc
 
-/-- When `B` has computable monotone stages and a noncomputable limit, neither half of
-`splitHalf B B` is Turing reducible to the opposite half. -/
+/-- When {lean}`B` has computable monotone stages and a noncomputable limit, neither half of
+{lean}`splitHalf B B` is Turing reducible to the opposite half. -/
 theorem not_turingReducible_splitHalf_self (b : Bool) :
     ¬TuringReducible (splitHalf B B b).oracle (splitHalf B B (!b)).oracle := fun h => by
   -- otherwise `stageLimit B` would reduce to `splitHalf B B (!b)` via the parity join
@@ -128,19 +135,20 @@ theorem not_turingReducible_splitHalf_self (b : Bool) :
   exact not_turingReducible_splitHalf hB hBm hB hnc (!b)
     ((turingEquivalent_stageLimit_join_splitHalf hB hB).1.trans hjoin)
 
-/-- The two halves of `splitHalf B B` are Turing incomparable. -/
+/-- The two halves of {lean}`splitHalf B B` are Turing incomparable. -/
 theorem incompRel_splitHalf_self :
     IncompRel TuringReducible (splitHalf B B false).oracle (splitHalf B B true).oracle :=
   ⟨not_turingReducible_splitHalf_self hBm hB hnc false,
     not_turingReducible_splitHalf_self hBm hB hnc true⟩
 
-/-- Neither half of `splitHalf B B` is computable. -/
+/-- Neither half of {lean}`splitHalf B B` is computable. -/
 theorem not_computablePred_mem_splitHalf_self (b : Bool) :
     ¬ComputablePred (· ∈ splitHalf B B b) := fun h =>
   not_turingReducible_splitHalf_self hBm hB hnc b
     (((Set.turingReducible_empty_iff _).2 h).trans (Set.empty_turingReducible _))
 
-/-- Each half of `splitHalf B B` has Turing degree strictly between `0` and `deg (stageLimit B)`. -/
+/-- Each half of {lean}`splitHalf B B` has Turing degree strictly between $`0` and
+$`\deg(\operatorname{stageLimit}(B))`. -/
 theorem degree_splitHalf_self_mem_Ioo (b : Bool) :
     toAntisymmetrization TuringReducible (splitHalf B B b).oracle ∈
       Set.Ioo (toAntisymmetrization TuringReducible (∅ : Set ℕ).oracle)
@@ -161,9 +169,10 @@ open SacksSplitting
 
 variable {B : Set ℕ}
 
-/-- **Splitting a noncomputable c.e. set into incomparable low halves.** A noncomputable c.e. set
-`B` is the disjoint union of two low c.e. sets `A₀` and `A₁`, each strictly Turing below `B` and
-Turing incomparable with the other, whose join `A₀ ⊕ A₁` is Turing equivalent to `B`. -/
+/-- *Splitting a noncomputable c.e. set into incomparable low halves.* A noncomputable c.e. set
+{lean}`B` is the disjoint union of two low c.e. sets $`A_0` and $`A_1`, each strictly Turing below
+{lean}`B` and Turing incomparable with the other, whose join $`A_0 \oplus A_1` is Turing equivalent
+to {lean}`B`. -/
 theorem exists_split_low_incomparable (hB : REPred (· ∈ B)) (hnc : ¬ComputablePred (· ∈ B)) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = B ∧
       A₀.Low ∧ A₁.Low ∧
@@ -178,8 +187,8 @@ theorem exists_split_low_incomparable (hB : REPred (· ∈ B)) (hnc : ¬Computab
   · exact fun h => hn₁ <| Set.union_turingReducible h (.refl _)
   · exact fun h => hn₀ <| Set.union_turingReducible (.refl _) h
 
-/-- **Splitting a noncomputable c.e. degree.** The degree of a noncomputable c.e. set `B` is the
-supremum of two incomparable low c.e. degrees, each strictly below the degree of `B`. -/
+/-- *Splitting a noncomputable c.e. degree.* The degree of a noncomputable c.e. set {lean}`B` is the
+supremum of two incomparable low c.e. degrees, each strictly below the degree of {lean}`B`. -/
 theorem exists_low_incomparable_degrees_sup_eq (hB : REPred (· ∈ B))
     (hnc : ¬ComputablePred (· ∈ B)) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ A₀.Low ∧ A₁.Low ∧
@@ -203,9 +212,9 @@ theorem exists_low_incomparable_degrees_sup_eq (hB : REPred (· ∈ B))
   · rw [lt_iff_le_not_ge, turingDegree_le_iff, turingDegree_le_iff]
     exact ⟨hr₁, hn₁⟩
 
-/-- **Low splitting of an arbitrary c.e. set.** Every c.e. set `B` (including computable, finite,
-or empty sets) is the disjoint union of two low c.e. sets whose join `A₀ ⊕ A₁` is Turing equivalent
-to `B`. -/
+/-- *Low splitting of an arbitrary c.e. set.* Every c.e. set {lean}`B` (including computable,
+finite, or empty sets) is the disjoint union of two low c.e. sets whose join $`A_0 \oplus A_1` is
+Turing equivalent to {lean}`B`. -/
 theorem exists_split_low (hB : REPred (· ∈ B)) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = B ∧
       A₀.Low ∧ A₁.Low ∧ TuringEquivalent (A₀.join A₁).oracle B.oracle := by
@@ -214,8 +223,8 @@ theorem exists_split_low (hB : REPred (· ∈ B)) :
       (Set.not_computablePred_mem_jump ∅)
   exact ⟨A₀, A₁, h₀, h₁, hd, rfl, hl₀, hl₁, (hd.turingEquivalent_union_join h₀ h₁).symm⟩
 
-/-- **Every c.e. degree is the supremum of two low c.e. degrees.** No noncomputability is assumed
-of the c.e. set `B`; it is split against the halting set `(∅ : Set ℕ).jump`. -/
+/-- *Every c.e. degree is the supremum of two low c.e. degrees.* No noncomputability is assumed
+of the c.e. set {lean}`B`; it is split against the halting set {lean}`(∅ : Set ℕ).jump`. -/
 theorem exists_low_degrees_sup_eq (hB : REPred (· ∈ B)) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ A₀.Low ∧ A₁.Low ∧
       toAntisymmetrization TuringReducible A₀.oracle ⊔
@@ -224,8 +233,8 @@ theorem exists_low_degrees_sup_eq (hB : REPred (· ∈ B)) :
   obtain ⟨A₀, A₁, h₀, h₁, hd, rfl, hl₀, hl₁, -⟩ := exists_split_low hB
   exact ⟨A₀, A₁, h₀, h₁, hl₀, hl₁, (hd.degree_union_eq_sup h₀ h₁).symm⟩
 
-/-- **No nonzero c.e. degree is minimal.** Below the degree of a noncomputable c.e. set `B` lies
-the degree of a low c.e. set, strictly between the computable degree and the degree of `B`. -/
+/-- *No nonzero c.e. degree is minimal.* Below the degree of a noncomputable c.e. set {lean}`B` lies
+the degree of a low c.e. set, strictly between the computable degree and the degree of {lean}`B`. -/
 theorem exists_low_degree_mem_Ioo (hB : REPred (· ∈ B)) (hnc : ¬ComputablePred (· ∈ B)) :
     ∃ A : Set ℕ, REPred (· ∈ A) ∧ A.Low ∧
       toAntisymmetrization TuringReducible A.oracle ∈
@@ -239,10 +248,11 @@ theorem exists_low_degree_mem_Ioo (hB : REPred (· ∈ B)) (hnc : ¬ComputablePr
   exact ⟨Set.empty_turingReducible _,
     fun h => hinc (turingDegree_le_iff.2 (h.trans (Set.empty_turingReducible _)))⟩
 
-/-- **Splitting the halting set against an incomplete c.e. set.** For a noncomputable c.e. set
-`B`, the halting set `(∅ : Set ℕ).jump` is the disjoint union of two low c.e. sets, neither of
-which computes `B`. If `B` does not compute the halting set, at least one of the two halves is not
-computable from `B`, and so is incomparable with `B`. Which half this is is not specified. -/
+/-- *Splitting the halting set against an incomplete c.e. set.* For a noncomputable c.e. set
+{lean}`B`, the halting set {lean}`(∅ : Set ℕ).jump` is the disjoint union of two low c.e. sets,
+neither of which computes {lean}`B`. If {lean}`B` does not compute the halting set, at least one of
+the two halves is not computable from {lean}`B`, and so is incomparable with {lean}`B`. Which half
+this is is not specified. -/
 theorem exists_split_jump_empty_incomparable_half (hB : REPred (· ∈ B))
     (hnc : ¬ComputablePred (· ∈ B)) (hK : ¬TuringReducible (∅ : Set ℕ).jump.oracle B.oracle) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ Disjoint A₀ A₁ ∧
@@ -255,7 +265,7 @@ theorem exists_split_jump_empty_incomparable_half (hB : REPred (· ∈ B))
   rw [← hU]
   exact Set.union_turingReducible h.1 h.2
 
-/-- **Incomparable c.e. degrees.** Every nonzero incomplete c.e. degree is incomparable with some
+/-- *Incomparable c.e. degrees.* Every nonzero incomplete c.e. degree is incomparable with some
 low c.e. degree. -/
 theorem exists_low_incomparable_degree (hB : REPred (· ∈ B)) (hnc : ¬ComputablePred (· ∈ B))
     (hK : ¬TuringReducible (∅ : Set ℕ).jump.oracle B.oracle) :
@@ -269,7 +279,7 @@ theorem exists_low_incomparable_degree (hB : REPred (· ∈ B)) (hnc : ¬Computa
   · exact ⟨A₀, h₀, hl₀, mt turingDegree_le_iff.1 h, mt turingDegree_le_iff.1 hn₀⟩
   · exact ⟨A₁, h₁, hl₁, mt turingDegree_le_iff.1 h, mt turingDegree_le_iff.1 hn₁⟩
 
-/-- **The join of two low c.e. sets need not be low.** The halting set `(∅ : Set ℕ).jump` is the
+/-- *The join of two low c.e. sets need not be low.* The halting set {lean}`(∅ : Set ℕ).jump` is the
 disjoint union of two low c.e. sets whose join has the degree of the halting set, and so is not
 low. -/
 theorem exists_low_join_not_low :
@@ -282,9 +292,9 @@ theorem exists_low_join_not_low :
   rw [← Set.low_congr (hd.turingEquivalent_union_join h₀ h₁), hU]
   exact Set.not_low_jump ∅
 
-/-- **The jump does not distribute over joins.** The jump of `A₀ ⊕ A₁` is not in general Turing
-reducible to `A₀' ⊕ A₁'`: for the low halves of a splitting of the halting set, the latter
-reduces to `(∅ : Set ℕ).jump` while the former does not. -/
+/-- *The jump does not distribute over joins.* The jump of $`A_0 \oplus A_1` is not in general
+Turing reducible to $`A_0' \oplus A_1'`: for the low halves of a splitting of the halting set, the
+latter reduces to {lean}`(∅ : Set ℕ).jump` while the former does not. -/
 theorem not_forall_jump_join_turingReducible :
     ¬∀ A₀ A₁ : Set ℕ,
       TuringReducible (A₀.join A₁).jump.oracle (A₀.jump.join A₁.jump).oracle := by

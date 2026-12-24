@@ -10,54 +10,59 @@ public import Mathlib.Data.List.Chain
 public import Mathlib.Data.List.MinMax
 public import TauCeti.Data.List.GetD
 public import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schensted row insertion into a tableau
 
 A semistandard tableau is recorded here by its list of rows, from top to bottom: every row is
 nonempty and weakly increasing, and each row sits on top of the next one, being at least as long
-and strictly smaller in every column (`List.IsTableauRows`).
+and strictly smaller in every column ({forward}`List.IsTableauRows`).
 
-Row insertion `TauCeti.rowInsert x T` inserts the letter `x` into the first row by
-`TauCeti.rowBump`; the letter bumped out of that row is inserted into the second row, and so on,
-until a letter is appended at the end of a row (possibly a new row at the bottom). This is
-Schensted's insertion `T ← x`, the step iterated by the Robinson--Schensted--Knuth
+Row insertion {name}`TauCeti.rowInsert` applied to $`x` and $`T` inserts the letter $`x` into the
+first row by {name}`TauCeti.rowBump`; the letter bumped out of that row is inserted into the second
+row, and so on, until a letter is appended at the end of a row (possibly a new row at the bottom).
+This is Schensted's insertion $`T \leftarrow x`, the step iterated by the Robinson--Schensted--Knuth
 correspondence. Its basic properties are:
 
-* the result is again a tableau (`List.IsTableauRows.rowInsert`);
-* it has the letters of `T` together with `x` (`TauCeti.flatten_rowInsert_perm`);
-* its shape is that of `T` with one cell added, at the end of the row
-  `TauCeti.rowInsertIndex x T` (`TauCeti.length_getD_rowInsert`), and that cell is a corner
-  (`TauCeti.length_getD_succ_rowInsertIndex_lt`).
-* it commutes with a monotone relabelling `f` of the entries, provided that within each fibre of
-  `f` the entries of lower rows are at most those of higher rows and `x` is at least every entry
-  of its fibre (`TauCeti.rowInsert_map`); row insertion preserves this condition
-  (`TauCeti.pairwise_rowInsert`).
+* the result is again a tableau ({forward}`List.IsTableauRows.rowInsert`);
+* it has the letters of $`T` together with $`x` ({forward}`TauCeti.flatten_rowInsert_perm`);
+* its shape is that of $`T` with one cell added, at the end of the row
+  $`\operatorname{rowInsertIndex}(x, T)` ({forward}`TauCeti.length_getD_rowInsert`), and that cell
+  is a corner ({forward}`TauCeti.length_getD_succ_rowInsertIndex_lt`).
+* it commutes with a monotone relabelling $`f` of the entries, provided that within each fibre of
+  $`f` the entries of lower rows are at most those of higher rows and $`x` is at least every entry
+  of its fibre ({forward}`TauCeti.rowInsert_map`); row insertion preserves this condition
+  ({forward}`TauCeti.pairwise_rowInsert`).
 
-Reverse insertion `TauCeti.reverseRowInsert k T` removes the last entry of row `k` and moves it
-up by `TauCeti.reverseRowBump`, row by row, ejecting a letter from the first row. It undoes
-insertion (`TauCeti.reverseRowInsert_rowInsert`), and conversely, from a corner of a tableau it
-produces a tableau and a letter whose insertion recovers the original tableau with the new cell
-at that corner (`TauCeti.rowInsert_reverseRowInsert`, `List.IsTableauRows.reverseRowInsert`).
-So insertion is a bijection between pairs of a tableau and a letter, and tableaux with a chosen
-corner (`TauCeti.rowInsertEquiv`). Iterating it over the letters of a word, and recording the
-new cells, is the Robinson--Schensted--Knuth correspondence.
+Reverse insertion {forward}`TauCeti.reverseRowInsert` applied to $`k` and $`T` removes the last
+entry of row $`k` and moves it up by {name}`TauCeti.reverseRowBump`, row by row, ejecting a letter
+from the first row. It undoes insertion ({forward}`TauCeti.reverseRowInsert_rowInsert`), and
+conversely, from a corner of a tableau it produces a tableau and a letter whose insertion recovers
+the original tableau with the new cell at that corner
+({forward}`TauCeti.rowInsert_reverseRowInsert`, {forward}`List.IsTableauRows.reverseRowInsert`). So
+insertion is a bijection between pairs of a tableau and a letter, and tableaux with a chosen corner
+({forward}`TauCeti.rowInsertEquiv`). Iterating it over the letters of a word, and recording the new
+cells, is the Robinson--Schensted--Knuth correspondence.
 
 ## Main definitions
 
-* `List.IsRowAbove`: one row can sit directly on top of another in a semistandard tableau.
-* `List.IsTableauRows`: the rows of a semistandard tableau.
-* `TauCeti.appendToRow`: append a letter at the end of a given row of a list of rows.
-* `TauCeti.dropLastOfRow`: remove the last letter of a given row of a list of rows.
-* `TauCeti.rowInsert`: Schensted row insertion of a letter into a tableau.
-* `TauCeti.rowInsertIndex`: the row in which row insertion adds its new cell.
-* `TauCeti.reverseRowInsert`: reverse row insertion from the end of a given row.
-* `TauCeti.rowInsertEquiv`: row insertion as a bijection onto tableaux with a chosen corner.
+* {forward}`List.IsRowAbove`: one row can sit directly on top of another in a semistandard tableau.
+* {forward}`List.IsTableauRows`: the rows of a semistandard tableau.
+* {forward}`TauCeti.appendToRow`: append a letter at the end of a given row of a list of rows.
+* {forward}`TauCeti.dropLastOfRow`: remove the last letter of a given row of a list of rows.
+* {forward}`TauCeti.rowInsert`: Schensted row insertion of a letter into a tableau.
+* {forward}`TauCeti.rowInsertIndex`: the row in which row insertion adds its new cell.
+* {forward}`TauCeti.reverseRowInsert`: reverse row insertion from the end of a given row.
+* {forward}`TauCeti.rowInsertEquiv`: row insertion as a bijection onto tableaux with a chosen
+  corner.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Sections 1.1 and 4.1.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed., Springer GTM 203 (2001), Section 3.1.
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Sections 1.1 and 4.1.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed., Springer GTM 203 (2001), Section 3.1.
 -/
 
 public section
@@ -66,9 +71,9 @@ namespace List
 
 variable {α : Type*}
 
-/-- The row `upper` can sit directly on top of the row `lower` in a semistandard tableau:
-`lower` is no longer than `upper`, and each entry of `lower` is strictly greater than the entry
-of `upper` above it. -/
+/-- The row {lean}`upper` can sit directly on top of the row {lean}`lower` in a semistandard
+tableau: {lean}`lower` is no longer than {lean}`upper`, and each entry of {lean}`lower` is strictly
+greater than the entry of {lean}`upper` above it. -/
 structure IsRowAbove [LT α] (upper lower : List α) : Prop where
   /-- The lower row is no longer than the upper row. -/
   length_le : lower.length ≤ upper.length
@@ -109,9 +114,9 @@ theorem IsRowAbove.trans [LT α] [IsTrans α (· < ·)] {upper middle lower : Li
 instance [LT α] [IsTrans α (· < ·)] : IsTrans (List α) IsRowAbove :=
   ⟨fun _ _ _ => IsRowAbove.trans⟩
 
-/-- The rows, listed from top to bottom, of a semistandard tableau: every row is nonempty and
-weakly increasing, and every row sits on top of the next one in the sense of `List.IsRowAbove`.
-So the row lengths weakly decrease and the columns strictly increase. -/
+/-- The rows, listed from top to bottom, of a semistandard tableau: every row is nonempty and weakly
+increasing, and every row sits on top of the next one in the sense of {name}`List.IsRowAbove`. So
+the row lengths weakly decrease and the columns strictly increase. -/
 structure IsTableauRows [Preorder α] (rows : List (List α)) : Prop where
   /-- No row is empty. -/
   nil_notMem : [] ∉ rows
@@ -211,8 +216,8 @@ theorem IsTableauRows.eq_nil_of_dropLast_eq_nil {row : List α} {rows : List (Li
     simp at hk
     omega
 
-/-- In a nonempty tableau whose largest entry is `a`, the highest row ending in `a` ends in a
-corner: the row below it is strictly shorter. -/
+/-- In a nonempty tableau whose largest entry is {lean}`a`, the highest row ending in {lean}`a` ends
+in a corner: the row below it is strictly shorter. -/
 theorem IsTableauRows.length_getD_succ_lt_of_getLast?_eq_some {rows : List (List α)}
     (h : rows.IsTableauRows) {a : α} (hmax : ∀ x ∈ rows.flatten, x ≤ a) {k : ℕ}
     (hk : (rows.getD k []).getLast? = some a) :
@@ -267,8 +272,8 @@ variable {α : Type*}
 
 /-! ### Appending a letter to a row -/
 
-/-- Append the letter `a` at the end of row `k` of a list of rows. If `k` is at least the number
-of rows, `a` starts a new last row. -/
+/-- Append the letter {lean}`a` at the end of row $`k` of a list of rows. If $`k` is at least the
+number of rows, {lean}`a` starts a new last row. -/
 def appendToRow (a : α) : ℕ → List (List α) → List (List α)
   | _, [] => [[a]]
   | 0, row :: rows => (row ++ [a]) :: rows
@@ -277,12 +282,12 @@ def appendToRow (a : α) : ℕ → List (List α) → List (List α)
 /-- Appending to a row of the empty list of rows starts a new row. -/
 theorem appendToRow_nil (a : α) (k : ℕ) : appendToRow a k [] = [[a]] := by cases k <;> rfl
 
-/-- Appending to row `0` appends the letter to the first row. -/
+/-- Appending to row $`0` appends the letter to the first row. -/
 @[simp]
 theorem appendToRow_zero_cons (a : α) (row : List α) (rows : List (List α)) :
     appendToRow a 0 (row :: rows) = (row ++ [a]) :: rows := (rfl)
 
-/-- Appending to row `k + 1` appends to row `k` of the remaining rows. -/
+/-- Appending to row $`k + 1` appends to row {lean}`k` of the remaining rows. -/
 @[simp]
 theorem appendToRow_succ_cons (a : α) (k : ℕ) (row : List α) (rows : List (List α)) :
     appendToRow a (k + 1) (row :: rows) = row :: appendToRow a k rows := (rfl)
@@ -298,8 +303,8 @@ theorem appendToRow_of_length_le (a : α) {s : ℕ} {rows : List (List α)} (hs 
     | zero => simp at hs
     | succ s => simp [appendToRow_succ_cons, ih (by simpa using hs)]
 
-/-- **The rows of `TauCeti.appendToRow a k`**: row `k` gains the letter `a` at its end, and every
-other row is unchanged. Rows beyond the last one are read as empty. -/
+/-- *The rows of {lean}`TauCeti.appendToRow a k`*: row {lean}`k` gains the letter {lean}`a` at its
+end, and every other row is unchanged. Rows beyond the last one are read as empty. -/
 theorem getD_appendToRow (a : α) {k : ℕ} {rows : List (List α)} (hk : k ≤ rows.length) (i : ℕ) :
     (appendToRow a k rows).getD i [] = if i = k then rows.getD k [] ++ [a] else rows.getD i [] := by
   induction rows generalizing k i with
@@ -314,7 +319,7 @@ theorem getD_appendToRow (a : α) {k : ℕ} {rows : List (List α)} (hk : k ≤ 
       | zero => simp [appendToRow]
       | succ i => simpa [appendToRow] using ih (by simpa using hk) i
 
-/-- Appending to row `k` adds a new row exactly when `k` is the number of rows. -/
+/-- Appending to row {lean}`k` adds a new row exactly when {lean}`k` is the number of rows. -/
 theorem length_appendToRow (a : α) {k : ℕ} {rows : List (List α)} (hk : k ≤ rows.length) :
     (appendToRow a k rows).length = max rows.length (k + 1) := by
   induction rows generalizing k with
@@ -346,7 +351,8 @@ theorem appendToRow_map {β : Type*} (g : α → β) (a : α) (k : ℕ) (rows : 
   | nil => simp
   | cons row rows ih => cases k <;> simp [ih]
 
-/-- Appending `a` to row `s` puts `a` in row `s`, when `a` is not already present. -/
+/-- Appending {lean}`a` to row {lean}`s` puts {lean}`a` in row {lean}`s`, when {lean}`a` is not
+already present. -/
 @[simp]
 theorem findIdx?_mem_appendToRow_self [DecidableEq α] {a : α} {s : ℕ} {rows : List (List α)}
     (ha : ∀ row ∈ rows, a ∉ row) (hs : s ≤ rows.length) :
@@ -362,7 +368,7 @@ theorem findIdx?_mem_appendToRow_self [DecidableEq α] {a : α} {s : ℕ} {rows 
       simp [findIdx?_cons, ha row mem_cons_self,
         ih (fun r hr => ha r (mem_cons_of_mem _ hr)) (by simpa using hs)]
 
-/-- Appending `a` to a row does not move any other letter. -/
+/-- Appending {lean}`a` to a row does not move any other letter. -/
 @[simp]
 theorem findIdx?_mem_appendToRow_of_ne [DecidableEq α] {a b : α} (hab : b ≠ a) (s : ℕ)
     (rows : List (List α)) :
@@ -375,7 +381,7 @@ theorem findIdx?_mem_appendToRow_of_ne [DecidableEq α] {a b : α} (hab : b ≠ 
     | zero => simp [findIdx?_cons, hab]
     | succ s => simp [findIdx?_cons, ih]
 
-/-- **Appending to a row preserves tableaux** when the new cell is a corner of the new shape and
+/-- *Appending to a row preserves tableaux* when the new cell is a corner of the new shape and
 its entry fits: it is at least every entry of its row, and greater than the entry above it. -/
 theorem _root_.List.IsTableauRows.appendToRow [Preorder α] {rows : List (List α)}
     (h : rows.IsTableauRows) {a : α} {k : ℕ}
@@ -418,8 +424,8 @@ theorem _root_.List.IsTableauRows.appendToRow [Preorder α] {rows : List (List �
 
 /-! ### Removing the last letter of a row -/
 
-/-- Remove the last letter of row `k` of a list of rows, deleting the row if it becomes empty.
-At a corner of a tableau this undoes `TauCeti.appendToRow`. -/
+/-- Remove the last letter of row $`k` of a list of rows, deleting the row if it becomes empty.
+At a corner of a tableau this undoes {name}`TauCeti.appendToRow`. -/
 def dropLastOfRow : ℕ → List (List α) → List (List α)
   | _, [] => []
   | 0, row :: rows => if row.dropLast = [] then rows else row.dropLast :: rows
@@ -430,15 +436,15 @@ def dropLastOfRow : ℕ → List (List α) → List (List α)
 theorem dropLastOfRow_nil (k : ℕ) : dropLastOfRow k ([] : List (List α)) = [] := by
   cases k <;> rfl
 
-/-- Removing the last letter of row `0` drops the last letter of the first row, deleting that row
+/-- Removing the last letter of row $`0` drops the last letter of the first row, deleting that row
 if it becomes empty. -/
 @[simp]
 theorem dropLastOfRow_zero_cons (row : List α) (rows : List (List α)) :
     dropLastOfRow 0 (row :: rows) = if row.dropLast = [] then rows else row.dropLast :: rows :=
   (rfl)
 
-/-- Removing the last letter of row `k + 1` removes the last letter of row `k` of the remaining
-rows. -/
+/-- Removing the last letter of row $`k + 1` removes the last letter of row {lean}`k` of the
+remaining rows. -/
 @[simp]
 theorem dropLastOfRow_succ_cons (k : ℕ) (row : List α) (rows : List (List α)) :
     dropLastOfRow (k + 1) (row :: rows) = row :: dropLastOfRow k rows := (rfl)
@@ -459,9 +465,9 @@ theorem dropLastOfRow_appendToRow (a : α) {k : ℕ} {rows : List (List α)}
       simpa [appendToRow, dropLastOfRow] using
         ih (fun h => hne (mem_cons_of_mem _ h)) (by simpa using hk)
 
-/-- **The rows of `TauCeti.dropLastOfRow k`** at a nonempty row: row `k` loses its last letter, and
-every other row is unchanged, provided that deleting row `k` (when it has a single cell) shifts
-only empty rows. Rows beyond the last one are read as empty. -/
+/-- *The rows of {lean}`TauCeti.dropLastOfRow k`* at a nonempty row: row {lean}`k` loses its last
+letter, and every other row is unchanged, provided that deleting row {lean}`k` (when it has a single
+cell) shifts only empty rows. Rows beyond the last one are read as empty. -/
 theorem getD_dropLastOfRow {k : ℕ} {rows : List (List α)} (hk : 0 < (rows.getD k []).length)
     (hz : (rows.getD k []).length = 1 → ∀ i, k < i → (rows.getD i []).length = 0) (i : ℕ) :
     (dropLastOfRow k rows).getD i [] =
@@ -488,8 +494,8 @@ theorem getD_dropLastOfRow {k : ℕ} {rows : List (List α)} (hk : 0 < (rows.get
         simpa [dropLastOfRow] using ih (by simpa using hk)
           (fun h j hj => by simpa using hz (by simpa using h) (j + 1) (by omega)) i
 
-/-- At a corner of a tableau, putting back the last letter of row `k` after removing it recovers
-the tableau. -/
+/-- At a corner of a tableau, putting back the last letter of row {lean}`k` after removing it
+recovers the tableau. -/
 @[simp]
 theorem appendToRow_dropLastOfRow [Preorder α] {k : ℕ} {rows : List (List α)}
     (h : rows.IsTableauRows) (hk : (rows[k + 1]?.getD []).length < (rows[k]?.getD []).length)
@@ -509,7 +515,7 @@ theorem appendToRow_dropLastOfRow [Preorder α] {k : ℕ} {rows : List (List α)
     | succ k =>
       simpa [appendToRow, dropLastOfRow] using ih h.tail (by simpa using hk) (by simpa using ha)
 
-/-- **Removing a corner preserves tableaux**: deleting the last letter of a row that is longer than
+/-- *Removing a corner preserves tableaux*: deleting the last letter of a row that is longer than
 the next one gives a tableau. -/
 theorem _root_.List.IsTableauRows.dropLastOfRow [Preorder α] {k : ℕ}
     {rows : List (List α)} (h : rows.IsTableauRows)
@@ -559,14 +565,16 @@ variable {α : Type*} [LinearOrder α]
 
 /-! ### Row insertion -/
 
-/-- **Schensted row insertion** `T ← x` of a letter `x` into a tableau given by its rows `T`:
-insert `x` into the first row by `TauCeti.rowBump`, insert the bumped letter into the next row,
-and so on, until a letter is appended at the end of a row, possibly a new last row. -/
+/-- *Schensted row insertion* $`T \leftarrow x` of a letter {lean}`x` into a tableau given by its
+rows $`T`: insert {lean}`x` into the first row by {name}`TauCeti.rowBump`, insert the bumped letter
+into the next row, and so on, until a letter is appended at the end of a row, possibly a new last
+row. -/
 def rowInsert (x : α) : List (List α) → List (List α)
   | [] => [[x]]
   | row :: rows => (rowBump x row).1 :: (rowBump x row).2.elim rows (rowInsert · rows)
 
-/-- The index of the row in which `TauCeti.rowInsert x T` adds its new cell. -/
+/-- The index of the row in which {name}`TauCeti.rowInsert` applied to $`x` and $`T` adds its new
+cell. -/
 def rowInsertIndex (x : α) : List (List α) → ℕ
   | [] => 0
   | row :: rows => (rowBump x row).2.elim 0 (rowInsertIndex · rows + 1)
@@ -602,14 +610,16 @@ theorem rowInsertIndex_cons_of_eq_some {x y : α} {row : List α} (rows : List (
     rowInsertIndex x (row :: rows) = rowInsertIndex y rows + 1 := by
   simp [rowInsertIndex, h]
 
-/-- The first row of `T ← x` is the first row of `T` (empty if `T` is) after the first bump. -/
+/-- The first row of $`T \leftarrow x` is the first row of $`T` (empty if $`T` is) after the first
+bump. -/
 theorem headD_rowInsert (x : α) (rows : List (List α)) :
     (rowInsert x rows).headD [] = (rowBump x (rows.headD [])).1 := by
   cases rows with
   | nil => simp
   | cons row rows => cases h : (rowBump x row).2 <;> simp [rowInsert, h]
 
-/-- **Row insertion conserves the letters**: `T ← x` has the letters of `T` together with `x`. -/
+/-- *Row insertion conserves the letters*: $`T \leftarrow x` has the letters of $`T` together with
+{lean}`x`. -/
 theorem flatten_rowInsert_perm (x : α) (rows : List (List α)) :
     (rowInsert x rows).flatten.Perm (x :: rows.flatten) := by
   induction rows generalizing x with
@@ -630,10 +640,10 @@ section Map
 
 variable {β : Type*} {f : α → β}
 
-/-- **Row insertion commutes with a monotone relabelling** `f` of the entries, provided that
-within each fibre of `f` the entries of lower rows are at most those of higher rows, and the
-inserted letter is at least every entry in its fibre. Then `f(T ← x) = f(T) ← f(x)`, and the new
-cell is in the same row. -/
+/-- *Row insertion commutes with a monotone relabelling* {lean}`f` of the entries, provided that
+within each fibre of {lean}`f` the entries of lower rows are at most those of higher rows, and the
+inserted letter is at least every entry in its fibre. Then
+$`f(T \leftarrow x) = f(T) \leftarrow f(x)`, and the new cell is in the same row. -/
 theorem rowInsert_map [LinearOrder β] (hf : Monotone f) {x : α} {rows : List (List α)}
     (hpw : rows.Pairwise fun upper lower => ∀ a ∈ lower, ∀ b ∈ upper, f a = f b → a ≤ b)
     (hx : ∀ row ∈ rows, ∀ a ∈ row, f a = f x → a ≤ x) :
@@ -661,10 +671,11 @@ theorem rowInsert_map [LinearOrder β] (hf : Monotone f) {x : α} {rows : List (
         rowInsert_cons_of_eq_some _ hb, rowInsertIndex_cons_of_eq_some _ hb, hbump, hins, hidx]
       simp
 
-/-- Insertion into weakly increasing rows preserves the hypothesis of `TauCeti.rowInsert_map` on
-the rows: if within each fibre of the monotone map `f` the entries of lower rows of `T` are at most
-those of higher rows, and `x` is at least every entry in its fibre, then within each fibre of `f`
-the entries of lower rows of `T ← x` are at most those of higher rows. -/
+/-- Insertion into weakly increasing rows preserves the hypothesis of {name}`TauCeti.rowInsert_map`
+on the rows: if within each fibre of the monotone map {lean}`f` the entries of lower rows of $`T`
+are at most those of higher rows, and {lean}`x` is at least every entry in its fibre, then within
+each fibre of {lean}`f` the entries of lower rows of $`T \leftarrow x` are at most those of higher
+rows. -/
 theorem pairwise_rowInsert [PartialOrder β] (hf : Monotone f) {x : α} {rows : List (List α)}
     (hsort : ∀ row ∈ rows, row.SortedLE)
     (hpw : rows.Pairwise fun upper lower => ∀ a ∈ lower, ∀ b ∈ upper, f a = f b → a ≤ b)
@@ -723,8 +734,8 @@ theorem rowInsertIndex_le_length (x : α) (rows : List (List α)) :
     | none => simp [rowInsertIndex_cons_of_eq_none rows h]
     | some y => simpa [rowInsertIndex_cons_of_eq_some rows h] using ih y
 
-/-- **The shape of `T ← x`**: the row `TauCeti.rowInsertIndex x T` gains one cell and every
-other row keeps its length. Rows beyond the last one are read as empty. -/
+/-- *The shape of $`T \leftarrow x`*: the row {name}`TauCeti.rowInsertIndex` of $`x` and $`T` gains
+one cell and every other row keeps its length. Rows beyond the last one are read as empty. -/
 theorem length_getD_rowInsert (x : α) (rows : List (List α)) (i : ℕ) :
     ((rowInsert x rows).getD i []).length =
       (rows.getD i []).length + if i = rowInsertIndex x rows then 1 else 0 := by
@@ -744,7 +755,7 @@ theorem length_getD_rowInsert (x : α) (rows : List (List α)) (i : ℕ) :
       | zero => simp_all
       | succ i => simpa using ih y i
 
-/-- `T ← x` has one more row than `T` exactly when the new cell starts a new row. -/
+/-- $`T \leftarrow x` has one more row than $`T` exactly when the new cell starts a new row. -/
 theorem length_rowInsert (x : α) (rows : List (List α)) :
     (rowInsert x rows).length = max rows.length (rowInsertIndex x rows + 1) := by
   induction rows generalizing x with
@@ -757,9 +768,9 @@ theorem length_rowInsert (x : α) (rows : List (List α)) :
         length_cons, ih y]
       omega
 
-/-- The row to which `TauCeti.rowInsert_appendToRow` moves a letter appended to row `s` of `T`
-is a row of `T ← x` or the row just below its last one: it is `s + 1` if the new cell of `T ← x`
-is in row `s`, and `s` otherwise. -/
+/-- The row to which {forward}`TauCeti.rowInsert_appendToRow` moves a letter appended to row
+{lean}`s` of $`T` is a row of $`T \leftarrow x` or the row just below its last one: it is $`s + 1`
+if the new cell of $`T \leftarrow x` is in row {lean}`s`, and {lean}`s` otherwise. -/
 theorem le_length_rowInsert (x : α) {s : ℕ} {rows : List (List α)} (hs : s ≤ rows.length) :
     (if rowInsertIndex x rows = s then s + 1 else s) ≤ (rowInsert x rows).length := by
   have hle := rowInsertIndex_le_length x rows
@@ -830,11 +841,12 @@ private theorem rowInsert_appendToRow_and_rowInsertIndex_appendToRow {x k : α} 
           rowInsertIndex_cons_of_eq_some _ hb, ih₁, ih₂]
         constructor <;> split_ifs <;> simp_all
 
-/-- **Insertion past a larger letter.** Let `k` be strictly larger than `x` and than every entry
-of `rows`, and append `k` to row `s`. Inserting `x` then gives the insertion of `x` into `rows`
-with `k` appended to row `s`, unless the insertion of `x` into `rows` ends in row `s`: in that
-case `x`'s bumping path displaces `k`, which moves to the end of row `s + 1`. A row `s` past the
-last row is read as the row just below it. -/
+/-- *Insertion past a larger letter.* Let {lean}`k` be strictly larger than {lean}`x` and than every
+entry of {lean}`rows`, and append {lean}`k` to row {lean}`s`. Inserting {lean}`x` then gives the
+insertion of {lean}`x` into {lean}`rows` with {lean}`k` appended to row {lean}`s`, unless the
+insertion of {lean}`x` into {lean}`rows` ends in row {lean}`s`: in that case {lean}`x`'s bumping
+path displaces {lean}`k`, which moves to the end of row $`s + 1`. A row {lean}`s` past the last row
+is read as the row just below it. -/
 theorem rowInsert_appendToRow {x k : α} {s : ℕ} {rows : List (List α)} (hx : x < k)
     (h : ∀ z ∈ rows.flatten, z < k) :
     rowInsert x (appendToRow k s rows) =
@@ -857,9 +869,10 @@ theorem rowInsert_appendToRow {x k : α} {s : ℕ} {rows : List (List α)} (hx :
   simp only [hne, ↓reduceIte]
   exact e₁.symm
 
-/-- **The new cell of an insertion past a larger letter.** In the situation of
-`TauCeti.rowInsert_appendToRow`, the new cell is in the same row as for the insertion of `x` into
-`rows`, unless that row is `s`, in which case it is the cell of `k` at the end of row `s + 1`. -/
+/-- *The new cell of an insertion past a larger letter.* In the situation of
+{name}`TauCeti.rowInsert_appendToRow`, the new cell is in the same row as for the insertion of
+{lean}`x` into {lean}`rows`, unless that row is {lean}`s`, in which case it is the cell of {lean}`k`
+at the end of row $`s + 1`. -/
 theorem rowInsertIndex_appendToRow {x k : α} {s : ℕ} {rows : List (List α)} (hx : x < k)
     (h : ∀ z ∈ rows.flatten, z < k) (hs : s ≤ rows.length) :
     rowInsertIndex x (appendToRow k s rows) =
@@ -868,7 +881,8 @@ theorem rowInsertIndex_appendToRow {x k : α} {s : ℕ} {rows : List (List α)} 
 
 /-! ### Insertion preserves tableaux -/
 
-/-- Lowering the entry in column `j` of `upper` keeps `upper` on top of `lower`. -/
+/-- Lowering the entry in column {lean}`j` of {lean}`upper` keeps {lean}`upper` on top of
+{lean}`lower`. -/
 private theorem isRowAbove_set_of_le {x : α} {upper lower : List α} {j : ℕ}
     (h : upper.IsRowAbove lower) (hj : j < upper.length) (hx : x ≤ upper[j]) :
     (upper.set j x).IsRowAbove lower := by
@@ -879,8 +893,8 @@ private theorem isRowAbove_set_of_le {x : α} {upper lower : List α} {j : ℕ}
     exact hx.trans_lt (h.getElem_lt _ hj hl)
   · exact h.getElem_lt c (by simpa using hu) hl
 
-/-- If `upper` sits on top of `lower`, `y = upper[j]`, and the first `k ≤ lower.length` entries of
-`lower` are at most `y`, then `k ≤ j`. -/
+/-- If {lean}`upper` sits on top of {lean}`lower`, {lean}`y = upper[j]`, and the first
+{lean}`k ≤ lower.length` entries of {lean}`lower` are at most {lean}`y`, then $`k \le j`. -/
 private theorem le_of_forall_getElem_le {y : α} {upper lower : List α} {j k : ℕ}
     (h : upper.IsRowAbove lower) (hj : j < upper.length) (hUj : upper[j] = y)
     (hk : k ≤ lower.length) (hle : ∀ (i : ℕ) (hi : i < k), lower[i]'(by omega) ≤ y) : k ≤ j := by
@@ -888,8 +902,9 @@ private theorem le_of_forall_getElem_le {y : α} {upper lower : List α} {j k : 
   have := h.getElem_lt j hj (by omega)
   exact absurd (hle j (by omega)) (not_le.mpr (hUj ▸ this))
 
-/-- If `j` is a column of `upper`, `x < y`, and the entries of `upper` before column `j` are at
-most `x`, then the entry of `upper.set j x` in any column `k ≤ j` is less than `y`. -/
+/-- If {lean}`j` is a column of {lean}`upper`, $`x < y`, and the entries of {lean}`upper` before
+column {lean}`j` are at most {lean}`x`, then the entry of {lean}`upper.set j x` in any column
+$`k \le j` is less than {lean}`y`. -/
 private theorem getElem_set_lt_of_le {x y : α} {upper : List α} {j k : ℕ}
     (hj : j < upper.length) (hpre : ∀ (i : ℕ) (hi : i < j), upper[i] ≤ x) (hxy : x < y)
     (hk : k ≤ j) (hk' : k < (upper.set j x).length) : (upper.set j x)[k] < y := by
@@ -898,10 +913,11 @@ private theorem getElem_set_lt_of_le {x y : α} {upper : List α} {j k : ℕ}
   · exact hxy
   · exact (hpre k (by omega)).trans_lt hxy
 
-/-- The column step of row insertion when the bumped letter `y` is appended to the lower row: if
-`upper` sits on top of `lower`, every entry of `lower` is at most `y`, and `x < y` replaces
-`upper[j] = y` in column `j` of `upper`, the entries of `upper` before column `j` being at most `x`,
-then the new upper row sits on top of `lower` with `y` appended. -/
+/-- The column step of row insertion when the bumped letter {lean}`y` is appended to the lower row:
+if {lean}`upper` sits on top of {lean}`lower`, every entry of {lean}`lower` is at most {lean}`y`,
+and $`x < y` replaces {lean}`upper[j] = y` in column {lean}`j` of {lean}`upper`, the entries of
+{lean}`upper` before column {lean}`j` being at most {lean}`x`, then the new upper row sits on top of
+{lean}`lower` with {lean}`y` appended. -/
 private theorem isRowAbove_set_append_of_forall_le {x y : α} {upper lower : List α} {j : ℕ}
     (h : upper.IsRowAbove lower) (hj : j < upper.length) (hUj : upper[j] = y)
     (hpre : ∀ (i : ℕ) (hi : i < j), upper[i] ≤ x) (hxy : x < y) (hle : ∀ z ∈ lower, z ≤ y) :
@@ -911,11 +927,12 @@ private theorem isRowAbove_set_append_of_forall_le {x y : α} {upper lower : Lis
   exact (isRowAbove_set_of_le h hj (hUj ▸ hxy.le)).append_singleton
     (by simpa using hlen.trans_lt hj) (getElem_set_lt_of_le hj hpre hxy hlen _)
 
-/-- The column step of row insertion when the bumped letter `y` bumps in turn: if `upper` sits on
-top of `lower`, `x < y` replaces `upper[j] = y` in column `j` of `upper` (the entries of `upper`
-before column `j` being at most `x`), and `y` replaces the entry in column `j'` of `lower` (the
-entries of `lower` before column `j'` being at most `y`), then the new upper row sits on top of the
-new lower row. -/
+/-- The column step of row insertion when the bumped letter {lean}`y` bumps in turn: if
+{lean}`upper` sits on top of {lean}`lower`, $`x < y` replaces {lean}`upper[j] = y` in column
+{lean}`j` of {lean}`upper` (the entries of {lean}`upper` before column {lean}`j` being at most
+{lean}`x`), and {lean}`y` replaces the entry in column {lean}`j'` of {lean}`lower` (the entries of
+{lean}`lower` before column {lean}`j'` being at most {lean}`y`), then the new upper row sits on top
+of the new lower row. -/
 private theorem isRowAbove_set_set {x y : α} {upper lower : List α} {j j' : ℕ}
     (h : upper.IsRowAbove lower) (hj : j < upper.length) (hUj : upper[j] = y)
     (hpre : ∀ (i : ℕ) (hi : i < j), upper[i] ≤ x) (hxy : x < y)
@@ -932,9 +949,10 @@ private theorem isRowAbove_set_set {x y : α} {upper lower : List α} {j j' : �
   · rw [getElem_set_ne hc]
     exact hset.getElem_lt c hu (by simpa using hl)
 
-/-- The column step of row insertion: if `upper` sits on top of `lower` and inserting `x` into
-`upper` bumps `y`, then the new upper row sits on top of the result of inserting `y` into
-`lower`. The bumped letter lands weakly to the left of the column it left. -/
+/-- The column step of row insertion: if {lean}`upper` sits on top of {lean}`lower` and inserting
+{lean}`x` into {lean}`upper` bumps {lean}`y`, then the new upper row sits on top of the result of
+inserting {lean}`y` into {lean}`lower`. The bumped letter lands weakly to the left of the column it
+left. -/
 private theorem isRowAbove_rowBump {x y : α} {upper lower : List α}
     (h : upper.IsRowAbove lower) (hbump : (rowBump x upper).2 = some y) :
     (rowBump x upper).1.IsRowAbove (rowBump y lower).1 := by
@@ -951,7 +969,7 @@ private theorem isRowAbove_rowBump {x y : α} {upper lower : List α}
     rw [hL']
     exact isRowAbove_set_set h hj hUj hpre hxy hj' hpre'
 
-/-- **Row insertion preserves tableaux.** -/
+/-- *Row insertion preserves tableaux.* -/
 theorem _root_.List.IsTableauRows.rowInsert {rows : List (List α)} (h : rows.IsTableauRows)
     (x : α) : (rowInsert x rows).IsTableauRows := by
   induction rows generalizing x with
@@ -976,8 +994,8 @@ theorem _root_.List.IsTableauRows.rowInsert {rows : List (List α)} (h : rows.Is
       rw [headD_rowInsert]
       exact isRowAbove_rowBump habove hb
 
-/-- The row below the new cell of `T ← x` is strictly shorter than the row gaining the cell.
-Only weakly decreasing original row lengths are needed. -/
+/-- The row below the new cell of $`T \leftarrow x` is strictly shorter than the row gaining the
+cell. Only weakly decreasing original row lengths are needed. -/
 theorem length_getD_succ_rowInsertIndex_lt {rows : List (List α)}
     (h : (rows.map List.length).SortedGE) (x : α) :
     ((rowInsert x rows).getD (rowInsertIndex x rows + 1) []).length <
@@ -995,8 +1013,8 @@ theorem length_getD_succ_rowInsertIndex_lt {rows : List (List α)}
   · rw [List.getD_eq_default rows [] (Nat.le_of_not_gt hi)]
     simp
 
-/-- **A new cell below the first row sits under a longer row**: if `T ← x` adds its cell in row
-`i + 1`, then row `i + 1` of `T` is strictly shorter than row `i`. -/
+/-- *A new cell below the first row sits under a longer row*: if $`T \leftarrow x` adds its cell in
+row $`i + 1`, then row $`i + 1` of $`T` is strictly shorter than row {lean}`i`. -/
 theorem length_getD_succ_lt_of_rowInsertIndex_eq_succ {rows : List (List α)}
     (h : rows.IsTableauRows) {x : α} {i : ℕ} (hi : rowInsertIndex x rows = i + 1) :
     (rows.getD (i + 1) []).length < (rows.getD i []).length := by
@@ -1006,11 +1024,11 @@ theorem length_getD_succ_lt_of_rowInsertIndex_eq_succ {rows : List (List α)}
 
 /-! ### Reverse insertion -/
 
-/-- **Reverse row insertion** from the end of row `k`: remove the last entry of row `k`
-(deleting the row if it becomes empty), insert it into row `k - 1` by
-`TauCeti.reverseRowBump`, insert the letter returned into row `k - 2`, and so on up to the first
-row. The second component is the letter returned by the first row, or `none` if some step
-fails, which does not happen at a corner of a tableau. -/
+/-- *Reverse row insertion* from the end of row $`k`: remove the last entry of row $`k` (deleting
+the row if it becomes empty), insert it into row $`k - 1` by {name}`TauCeti.reverseRowBump`, insert
+the letter returned into row $`k - 2`, and so on up to the first row. The second component is the
+letter returned by the first row, or {name}`none` if some step fails, which does not happen at a
+corner of a tableau. -/
 def reverseRowInsert : ℕ → List (List α) → List (List α) × Option α
   | _, [] => ([], none)
   | 0, row :: rows => (if row.dropLast = [] then rows else row.dropLast :: rows, row.getLast?)
@@ -1042,8 +1060,9 @@ theorem reverseRowInsert_succ_cons_of_eq_none {k : ℕ} (row : List α) {rows : 
     reverseRowInsert (k + 1) (row :: rows) = (row :: (reverseRowInsert k rows).1, none) := by
   simp [reverseRowInsert, h]
 
-/-- **Reverse insertion undoes insertion**: reverse inserting from the new cell of `T ← x`
-recovers `T` and returns `x`. Only the rows of `T` being nonempty and weakly increasing is used. -/
+/-- *Reverse insertion undoes insertion*: reverse inserting from the new cell of $`T \leftarrow x`
+recovers $`T` and returns {lean}`x`. Only the rows of $`T` being nonempty and weakly increasing is
+used. -/
 theorem reverseRowInsert_rowInsert (x : α) {rows : List (List α)} (hne : [] ∉ rows)
     (hs : ∀ row ∈ rows, row.SortedLE) :
     reverseRowInsert (rowInsertIndex x rows) (rowInsert x rows) = (rows, some x) := by
@@ -1064,17 +1083,18 @@ theorem reverseRowInsert_rowInsert (x : α) {rows : List (List α)} (hne : [] �
         reverseRowInsert_succ_cons_of_eq_some _ (by rw [ih']), ih',
         reverseRowBump_rowBump_of_sortedLE x y (hs row mem_cons_self) hb]
 
-/-- The column relation between an old row `L` and the row `L'` replacing it after reverse
-insertion, when the letter `L[c]` was ejected from column `c`: `L'` is no longer, its entries
-are no smaller, and from column `c` on they exceed the ejected letter. -/
+/-- The column relation between an old row {lean}`L` and the row {lean}`L'` replacing it after
+reverse insertion, when the letter $`L[c]` was ejected from column {lean}`c`: {lean}`L'` is no
+longer, its entries are no smaller, and from column {lean}`c` on they exceed the ejected letter. -/
 private structure ReverseStep (L L' : List α) (c : ℕ) (hc : c < L.length) : Prop where
   length_le : L'.length ≤ L.length
   getElem_le : ∀ (j : ℕ) (h₁ : j < L.length) (h₂ : j < L'.length), L[j] ≤ L'[j]
   getElem_lt : ∀ (j : ℕ) (h₂ : j < L'.length), c ≤ j → L[c] < L'[j]
 
-/-- The column step of reverse insertion: if `U` sits on top of `L` and the letter `L[c]`
-ejected from `L` reverse bumps `x` out of `U`, then the new upper row sits on top of the new
-lower row, and the relation `ReverseStep` passes from `(L, L')` to the upper rows. -/
+/-- The column step of reverse insertion: if {lean}`U` sits on top of {lean}`L` and the letter
+$`L[c]` ejected from {lean}`L` reverse bumps $`x` out of {lean}`U`, then the new upper row sits on
+top of the new lower row, and the relation {name}`ReverseStep` passes from $`(L, L')` to the upper
+rows. -/
 private theorem reverseStep_reverseRowBump {U L L' : List α} {c : ℕ} {hc : c < L.length}
     (hUL : U.IsRowAbove L) (hstep : ReverseStep L L' c hc) :
     ∃ d, ∃ hd : d < U.length, (reverseRowBump L[c] U).2 = some U[d] ∧
@@ -1115,8 +1135,8 @@ private theorem reverseStep_reverseRowBump {U L L' : List α} {c : ℕ} {hc : c 
       · exact hUd ▸ hxy.trans_le (hpost j h₂ (by omega))
 
 /-- The invariant of reverse insertion from a corner: the letter returned was ejected from
-some column `c` of the first row, the result is a tableau, and its first row satisfies
-`ReverseStep`. Reinserting the returned letter recovers the tableau and the chosen corner. -/
+some column $`c` of the first row, the result is a tableau, and its first row satisfies
+{name}`ReverseStep`. Reinserting the returned letter recovers the tableau and the chosen corner. -/
 private theorem exists_reverseRowInsert_of_isTableauRows {k : ℕ} {rows : List (List α)}
     (h : rows.IsTableauRows)
     (hk : (rows.getD (k + 1) []).length < (rows.getD k []).length) :
@@ -1174,8 +1194,8 @@ private theorem exists_reverseRowInsert_of_isTableauRows {k : ℕ} {rows : List 
       · rw [rowInsert_cons_of_eq_some _ (by rw [hb]), hb, hins]
       · rw [rowInsertIndex_cons_of_eq_some _ (by rw [hb]), hidx]
 
-/-- **Reverse insertion preserves tableaux at corners**: reverse inserting from the end of a
-row `k` of a tableau whose next row is strictly shorter yields a tableau. -/
+/-- *Reverse insertion preserves tableaux at corners*: reverse inserting from the end of a
+row {lean}`k` of a tableau whose next row is strictly shorter yields a tableau. -/
 theorem _root_.List.IsTableauRows.reverseRowInsert {k : ℕ} {rows : List (List α)}
     (h : rows.IsTableauRows)
     (hk : (rows.getD (k + 1) []).length < (rows.getD k []).length) :
@@ -1183,9 +1203,10 @@ theorem _root_.List.IsTableauRows.reverseRowInsert {k : ℕ} {rows : List (List 
   obtain ⟨-, -, -, htab, -⟩ := exists_reverseRowInsert_of_isTableauRows h hk
   exact htab
 
-/-- **Insertion undoes reverse insertion at a corner.** If row `k + 1` of a tableau `T` is
-strictly shorter than row `k`, then reverse insertion from the end of row `k` returns a letter
-`x` and a tableau `T'` such that `T' ← x` is `T`, with its new cell in row `k`. -/
+/-- *Insertion undoes reverse insertion at a corner.* If row $`k + 1` of a tableau $`T` is strictly
+shorter than row {lean}`k`, then reverse insertion from the end of row {lean}`k` returns a letter
+$`x` and a tableau $`T'` such that $`T' \leftarrow x` is $`T`, with its new cell in row {lean}`k`.
+-/
 theorem rowInsert_reverseRowInsert {k : ℕ} {rows : List (List α)} (h : rows.IsTableauRows)
     (hk : (rows.getD (k + 1) []).length < (rows.getD k []).length) :
     ∃ x, (reverseRowInsert k rows).2 = some x ∧
@@ -1194,7 +1215,7 @@ theorem rowInsert_reverseRowInsert {k : ℕ} {rows : List (List α)} (h : rows.I
   obtain ⟨c, hc, hret, -, -, hins, hidx⟩ := exists_reverseRowInsert_of_isTableauRows h hk
   exact ⟨_, hret, hins, hidx⟩
 
-/-- A nonempty tableau has a largest entry `a`, and a highest row `k` ending in `a`. -/
+/-- A nonempty tableau has a largest entry $`a`, and a highest row $`k` ending in $`a`. -/
 theorem _root_.List.IsTableauRows.exists_forall_le_getLast?_getD_eq_some {Q : List (List α)}
     (hQ : Q.IsTableauRows) (hQnil : Q ≠ []) :
     ∃ a k, (∀ x ∈ Q.flatten, x ≤ a) ∧ (Q.getD k []).getLast? = some a ∧
@@ -1208,8 +1229,8 @@ theorem _root_.List.IsTableauRows.exists_forall_le_getLast?_getD_eq_some {Q : Li
   have hex := hQ.exists_getLast?_getD_eq_some (List.argmax_mem ha) hmax
   exact ⟨a, Nat.find hex, hmax, Nat.find_spec hex, fun i hi => Nat.find_min hex hi⟩
 
-/-- Reverse insertion from a corner of `P`, and removal of the last letter of the same row of a
-list of rows `Q` of the same shape, give two lists of rows of the same shape. -/
+/-- Reverse insertion from a corner of {lean}`P`, and removal of the last letter of the same row of
+a list of rows {lean}`Q` of the same shape, give two lists of rows of the same shape. -/
 theorem length_getD_reverseRowInsert_fst {α β : Type*} [LinearOrder β]
     {P : List (List β)} {Q : List (List α)} (hP : P.IsTableauRows)
     (hshape : ∀ i, (P.getD i []).length = (Q.getD i []).length) {k : ℕ}
@@ -1231,9 +1252,9 @@ theorem length_getD_reverseRowInsert_fst {α β : Type*} [LinearOrder β]
 
 /-! ### Insertion as a bijection -/
 
-/-- **Row insertion is a bijection** between pairs of a tableau and a letter, and pairs of a
-tableau and a row `k` ending in a corner, that is, whose next row is strictly shorter. It sends
-`(T, x)` to `T ← x` with the row of its new cell; the inverse is reverse row insertion. -/
+/-- *Row insertion is a bijection* between pairs of a tableau and a letter, and pairs of a tableau
+and a row $`k` ending in a corner, that is, whose next row is strictly shorter. It sends $`(T, x)`
+to $`T \leftarrow x` with the row of its new cell; the inverse is reverse row insertion. -/
 def rowInsertEquiv :
     {rows : List (List α) // rows.IsTableauRows} × α ≃
       {p : List (List α) × ℕ //
@@ -1255,20 +1276,20 @@ def rowInsertEquiv :
     · simpa [hx] using hins
     · simpa [hx] using hidx
 
-/-- `rowInsertEquiv` sends `(T, x)` to `T ← x` with the row of its new cell. -/
+/-- {name}`rowInsertEquiv` sends $`(T, x)` to $`T \leftarrow x` with the row of its new cell. -/
 @[simp]
 theorem rowInsertEquiv_apply_coe (rows : {rows : List (List α) // rows.IsTableauRows}) (x : α) :
     (rowInsertEquiv (rows, x) : List (List α) × ℕ) =
       (rowInsert x rows.val, rowInsertIndex x rows.val) := (rfl)
 
-/-- The tableau of `rowInsertEquiv.symm p` is the result of reverse row insertion. -/
+/-- The tableau of {lean}`rowInsertEquiv.symm p` is the result of reverse row insertion. -/
 @[simp]
 theorem rowInsertEquiv_symm_apply_fst_coe
     (p : {p : List (List α) × ℕ //
       p.1.IsTableauRows ∧ (p.1.getD (p.2 + 1) []).length < (p.1.getD p.2 []).length}) :
     ((rowInsertEquiv.symm p).1 : List (List α)) = (reverseRowInsert p.val.2 p.val.1).1 := (rfl)
 
-/-- The letter of `rowInsertEquiv.symm p` is the letter returned by reverse row insertion. -/
+/-- The letter of {lean}`rowInsertEquiv.symm p` is the letter returned by reverse row insertion. -/
 theorem some_rowInsertEquiv_symm_apply_snd
     (p : {p : List (List α) × ℕ //
       p.1.IsTableauRows ∧ (p.1.getD (p.2 + 1) []).length < (p.1.getD p.2 []).length}) :

@@ -6,32 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Computability.Hierarchy.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating quantifier prefixes for arithmetical normal forms
 
-`QuantifierPrefix` represents the alternating number-quantifier prefix of an arithmetical normal
-form: `zero` for the quantifier-free level Δ⁰₀, `sigma n` for Σ⁰ₙ₊₁, and `pi n` for Π⁰ₙ₊₁.
+{forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix)}`QuantifierPrefix` represents the
+alternating number-quantifier prefix of an arithmetical normal form:
+{forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.zero)}`zero` for the
+quantifier-free level Δ⁰₀,
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`sigma n` for Σ⁰ₙ₊₁,
+and {forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`pi n` for Π⁰ₙ₊₁.
 Because level zero is represented by a single constructor, there is no redundant polarity bit at
 depth zero.
 
 This module provides:
-* the hierarchy partial order `p ≤ q ↔ p = q ∨ p.depth < q.depth` with least element `zero`;
-* prefix operations (`depth`, `dual`, `ofSigma`, `ofPi`, `addExists`, `addForall`,
-  `expandExists`, `expandForall`) together with a `Primcodable` instance and
-  primitive-recursiveness certificates;
-* `QuantifierPrefix.Eval`, evaluating a prefix on a matrix predicate of variable lists, along with
-  duality, quantifier addition with same-polarity contraction (`eval_addExists`, `eval_addForall`),
-  simultaneous unpairing of conjunctions and disjunctions (`eval_and_unpair_iff`,
-  `eval_or_unpair_iff`), pulling out bound-variable-independent connectives, and dropping dummy
-  variables;
-* `QuantifierPrefix.IsClass`, matching each prefix to the corresponding arithmetical pointclass
-  `IsSigma` or `IsPi`, together with closure under conjunction, disjunction, `addExists`, and
-  `addForall`.
+* the hierarchy partial order
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix)}`∀ p q : QuantifierPrefix, p ≤ q ↔ p = q ∨ p.depth < q.depth`
+  with least element {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.zero)}`zero`;
+* prefix operations
+  ({forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.depth)}`depth`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.dual)}`dual`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.ofSigma)}`ofSigma`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.ofPi)}`ofPi`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.addExists)}`addExists`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.addForall)}`addForall`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.expandExists)}`expandExists`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.expandForall)}`expandForall`)
+  together with a {name}`Primcodable` instance and primitive-recursiveness certificates;
+* {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.Eval)}`QuantifierPrefix.Eval`,
+  evaluating a prefix on a matrix predicate of variable lists, along with duality, quantifier
+  addition with same-polarity contraction
+  ({forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.eval_addExists)}`eval_addExists`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.eval_addForall)}`eval_addForall`),
+  simultaneous unpairing of conjunctions and disjunctions
+  ({forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.eval_and_unpair_iff)}`eval_and_unpair_iff`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.eval_or_unpair_iff)}`eval_or_unpair_iff`),
+  pulling out bound-variable-independent connectives, and dropping dummy variables;
+* {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`QuantifierPrefix.IsClass`,
+  matching each prefix to the corresponding arithmetical pointclass
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`IsSigma` or
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`IsPi`, together with
+  closure under conjunction, disjunction,
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.addExists)}`addExists`, and
+  {forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.addForall)}`addForall`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.1.
 -/
 
 public section
@@ -41,9 +65,12 @@ open Encodable
 namespace TauCeti.ArithmeticalHierarchy
 
 /-- An alternating number-quantifier prefix for an arithmetical normal form.
-`zero` represents the quantifier-free level Δ⁰₀, `sigma n` represents `n + 1` alternating
-quantifiers starting with `∃` (Σ⁰ₙ₊₁), and `pi n` represents `n + 1` alternating quantifiers
-starting with `∀` (Π⁰ₙ₊₁). -/
+{forward (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.zero)}`zero` represents the
+quantifier-free level Δ⁰₀,
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`sigma n` represents
+$`n + 1` alternating quantifiers starting with $`\exists` (Σ⁰ₙ₊₁), and
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass)}`pi n` represents
+$`n + 1` alternating quantifiers starting with $`\forall` (Π⁰ₙ₊₁). -/
 inductive QuantifierPrefix : Type
   | zero
   | sigma (n : ℕ)
@@ -64,20 +91,20 @@ def depth : QuantifierPrefix → ℕ
 @[simp]
 theorem depth_zero : depth .zero = 0 := (rfl)
 
-/-- An existential prefix `sigma n` has depth `n + 1`. -/
+/-- An existential prefix {lean}`sigma n` has depth $`n + 1`. -/
 @[simp]
 theorem depth_sigma (n : ℕ) : depth (.sigma n) = n + 1 := (rfl)
 
-/-- A universal prefix `pi n` has depth `n + 1`. -/
+/-- A universal prefix {lean}`pi n` has depth $`n + 1`. -/
 @[simp]
 theorem depth_pi (n : ℕ) : depth (.pi n) = n + 1 := (rfl)
 
-/-- A prefix has depth zero if and only if it is `zero`. -/
+/-- A prefix has depth zero if and only if it is {name}`zero`. -/
 @[simp]
 theorem depth_eq_zero {p : QuantifierPrefix} : p.depth = 0 ↔ p = .zero := by
   cases p <;> simp
 
-/-- Dualize a quantifier prefix by exchanging `∃` and `∀` throughout. -/
+/-- Dualize a quantifier prefix by exchanging $`\exists` and $`\forall` throughout. -/
 def dual : QuantifierPrefix → QuantifierPrefix
   | .zero => .zero
   | .sigma n => .pi n
@@ -87,11 +114,11 @@ def dual : QuantifierPrefix → QuantifierPrefix
 @[simp]
 theorem dual_zero : dual .zero = .zero := (rfl)
 
-/-- Dualizing `sigma n` yields `pi n`. -/
+/-- Dualizing {lean}`sigma n` yields {lean}`pi n`. -/
 @[simp]
 theorem dual_sigma (n : ℕ) : dual (.sigma n) = .pi n := (rfl)
 
-/-- Dualizing `pi n` yields `sigma n`. -/
+/-- Dualizing {lean}`pi n` yields {lean}`sigma n`. -/
 @[simp]
 theorem dual_pi (n : ℕ) : dual (.pi n) = .sigma n := (rfl)
 
@@ -109,48 +136,49 @@ theorem depth_dual (p : QuantifierPrefix) : p.dual.depth = p.depth := by
 theorem dual_injective : Function.Injective dual :=
   Function.LeftInverse.injective dual_dual
 
-/-- The prefix representing Σ⁰ₙ (with `0 ↦ zero` and `n + 1 ↦ sigma n`). -/
+/-- The prefix representing Σ⁰ₙ (with $`0 \mapsto` {name}`zero` and
+$`n + 1 \mapsto \operatorname{sigma}(n)`). -/
 def ofSigma : ℕ → QuantifierPrefix
   | 0 => .zero
   | n + 1 => .sigma n
 
-/-- The prefix representing Π⁰ₙ (with `0 ↦ zero` and `n + 1 ↦ pi n`). -/
+/-- The prefix representing Π⁰ₙ (with $`0 \mapsto` {name}`zero` and $`n + 1 \mapsto pi n`). -/
 def ofPi : ℕ → QuantifierPrefix
   | 0 => .zero
   | n + 1 => .pi n
 
-/-- `ofSigma 0` is `zero`. -/
+/-- {lean}`ofSigma 0` is {name}`zero`. -/
 @[simp]
 theorem ofSigma_zero : ofSigma 0 = .zero := (rfl)
 
-/-- `ofSigma (n + 1)` is `sigma n`. -/
+/-- {lean}`ofSigma (n + 1)` is {lean}`sigma n`. -/
 @[simp]
 theorem ofSigma_succ (n : ℕ) : ofSigma (n + 1) = .sigma n := (rfl)
 
-/-- `ofPi 0` is `zero`. -/
+/-- {lean}`ofPi 0` is {name}`zero`. -/
 @[simp]
 theorem ofPi_zero : ofPi 0 = .zero := (rfl)
 
-/-- `ofPi (n + 1)` is `pi n`. -/
+/-- {lean}`ofPi (n + 1)` is {lean}`pi n`. -/
 @[simp]
 theorem ofPi_succ (n : ℕ) : ofPi (n + 1) = .pi n := (rfl)
 
-/-- `ofSigma n` has depth `n`. -/
+/-- {lean}`ofSigma n` has depth {lean}`n`. -/
 @[simp]
 theorem depth_ofSigma (n : ℕ) : (ofSigma n).depth = n := by
   cases n <;> rfl
 
-/-- `ofPi n` has depth `n`. -/
+/-- {lean}`ofPi n` has depth {lean}`n`. -/
 @[simp]
 theorem depth_ofPi (n : ℕ) : (ofPi n).depth = n := by
   cases n <;> rfl
 
-/-- Dualizing `ofSigma n` produces `ofPi n`. -/
+/-- Dualizing {lean}`ofSigma n` produces {lean}`ofPi n`. -/
 @[simp]
 theorem dual_ofSigma (n : ℕ) : (ofSigma n).dual = ofPi n := by
   cases n <;> rfl
 
-/-- Dualizing `ofPi n` produces `ofSigma n`. -/
+/-- Dualizing {lean}`ofPi n` produces {lean}`ofSigma n`. -/
 @[simp]
 theorem dual_ofPi (n : ℕ) : (ofPi n).dual = ofSigma n := by
   cases n <;> rfl
@@ -169,43 +197,43 @@ def addForall : QuantifierPrefix → QuantifierPrefix
   | .sigma n => .pi (n + 1)
   | .pi n => .pi n
 
-/-- Prepending `∃` to `zero` gives `sigma 0`. -/
+/-- Prepending $`\exists` to {name}`zero` gives {lean}`sigma 0`. -/
 @[simp]
 theorem addExists_zero : addExists .zero = .sigma 0 := (rfl)
 
-/-- Prepending `∃` to `sigma n` contracts to `sigma n`. -/
+/-- Prepending $`\exists` to {lean}`sigma n` contracts to {lean}`sigma n`. -/
 @[simp]
 theorem addExists_sigma (n : ℕ) : addExists (.sigma n) = .sigma n := (rfl)
 
-/-- Prepending `∃` to `pi n` alternates to `sigma (n + 1)`. -/
+/-- Prepending $`\exists` to {lean}`pi n` alternates to {lean}`sigma (n + 1)`. -/
 @[simp]
 theorem addExists_pi (n : ℕ) : addExists (.pi n) = .sigma (n + 1) := (rfl)
 
-/-- Prepending `∀` to `zero` gives `pi 0`. -/
+/-- Prepending $`\forall` to {name}`zero` gives {lean}`pi 0`. -/
 @[simp]
 theorem addForall_zero : addForall .zero = .pi 0 := (rfl)
 
-/-- Prepending `∀` to `sigma n` alternates to `pi (n + 1)`. -/
+/-- Prepending $`\forall` to {lean}`sigma n` alternates to {lean}`pi (n + 1)`. -/
 @[simp]
 theorem addForall_sigma (n : ℕ) : addForall (.sigma n) = .pi (n + 1) := (rfl)
 
-/-- Prepending `∀` to `pi n` contracts to `pi n`. -/
+/-- Prepending $`\forall` to {lean}`pi n` contracts to {lean}`pi n`. -/
 @[simp]
 theorem addForall_pi (n : ℕ) : addForall (.pi n) = .pi n := (rfl)
 
-/-- Dualizing `addExists` yields `addForall` on the dual prefix. -/
+/-- Dualizing {name}`addExists` yields {name}`addForall` on the dual prefix. -/
 @[simp]
 theorem dual_addExists (p : QuantifierPrefix) : p.addExists.dual = p.dual.addForall := by
   cases p <;> rfl
 
-/-- Dualizing `addForall` yields `addExists` on the dual prefix. -/
+/-- Dualizing {name}`addForall` yields {name}`addExists` on the dual prefix. -/
 @[simp]
 theorem dual_addForall (p : QuantifierPrefix) : p.addForall.dual = p.dual.addExists := by
   cases p <;> rfl
 
-/-- Adapt a variable list from `p.addExists` to `p` with one extra free variable: when
-`p = .sigma n`, the outermost bound variable (at index `n`) is unpaired into two variables to
-undo same-polarity contraction; otherwise the list is unchanged. -/
+/-- Adapt a variable list from {name}`addExists` of $`p` to $`p` with one extra free variable: when
+$`p = \operatorname{sigma}(n)`, the outermost bound variable (at index $`n`) is unpaired into two
+variables to undo same-polarity contraction; otherwise the list is unchanged. -/
 def expandExists : QuantifierPrefix → List ℕ → List ℕ
   | .zero, l => l
   | .sigma n, l =>
@@ -214,61 +242,64 @@ def expandExists : QuantifierPrefix → List ℕ → List ℕ
     | w :: rest => l.take n ++ w.unpair.1 :: w.unpair.2 :: rest
   | .pi _, l => l
 
-/-- Adapt a variable list from `p.addForall` to `p` with one extra free variable: when
-`p = .pi n`, the outermost bound variable (at index `n`) is unpaired into two variables to undo
-same-polarity contraction; otherwise the list is unchanged. -/
+/-- Adapt a variable list from {lean}`p.addForall` to {lean}`p` with one extra free variable: when
+$`p = \operatorname{pi}(n)`, the outermost bound variable (at index $`n`) is unpaired into two
+variables to undo same-polarity contraction; otherwise the list is unchanged. -/
 def expandForall (p : QuantifierPrefix) (l : List ℕ) : List ℕ :=
   p.dual.expandExists l
 
-/-- `expandExists` leaves variable lists unchanged at depth zero. -/
+/-- {name}`expandExists` leaves variable lists unchanged at depth zero. -/
 @[simp]
 theorem expandExists_zero (l : List ℕ) : expandExists .zero l = l := (rfl)
 
-/-- `expandExists` leaves variable lists unchanged for universal prefixes. -/
+/-- {name}`expandExists` leaves variable lists unchanged for universal prefixes. -/
 @[simp]
 theorem expandExists_pi (n : ℕ) (l : List ℕ) : expandExists (.pi n) l = l := (rfl)
 
-/-- On an existential prefix `sigma n`, `expandExists` unpairs the element at index `n`. -/
+/-- On an existential prefix {lean}`sigma n`, {name}`expandExists` unpairs the element at index
+{lean}`n`. -/
 theorem expandExists_sigma_append {n : ℕ} {bs xs : List ℕ} {w : ℕ} (hbs : bs.length = n) :
     expandExists (.sigma n) (bs ++ w :: xs) = bs ++ w.unpair.1 :: w.unpair.2 :: xs := by
   simp [expandExists, hbs]
 
-/-- On an existential prefix `sigma n`, `expandExists` leaves lists of length at most `n`
-unchanged. -/
+/-- On an existential prefix {lean}`sigma n`, {name}`expandExists` leaves lists of length at most
+{lean}`n` unchanged. -/
 theorem expandExists_sigma_of_length_le {n : ℕ} {l : List ℕ} (hl : l.length ≤ n) :
     expandExists (.sigma n) l = l := by
   simp [expandExists, List.drop_eq_nil_of_le hl]
 
-/-- `expandForall` leaves variable lists unchanged at depth zero. -/
+/-- {name}`expandForall` leaves variable lists unchanged at depth zero. -/
 @[simp]
 theorem expandForall_zero (l : List ℕ) : expandForall .zero l = l := (rfl)
 
-/-- `expandForall` leaves variable lists unchanged for existential prefixes. -/
+/-- {name}`expandForall` leaves variable lists unchanged for existential prefixes. -/
 @[simp]
 theorem expandForall_sigma (n : ℕ) (l : List ℕ) : expandForall (.sigma n) l = l := (rfl)
 
-/-- On a universal prefix `pi n`, `expandForall` unpairs the element at index `n`. -/
+/-- On a universal prefix {lean}`pi n`, {name}`expandForall` unpairs the element at index {lean}`n`.
+-/
 theorem expandForall_pi_append {n : ℕ} {bs xs : List ℕ} {w : ℕ} (hbs : bs.length = n) :
     expandForall (.pi n) (bs ++ w :: xs) = bs ++ w.unpair.1 :: w.unpair.2 :: xs :=
   expandExists_sigma_append hbs
 
-/-- On a universal prefix `pi n`, `expandForall` leaves lists of length at most `n` unchanged. -/
+/-- On a universal prefix {lean}`pi n`, {name}`expandForall` leaves lists of length at most
+{lean}`n` unchanged. -/
 theorem expandForall_pi_of_length_le {n : ℕ} {l : List ℕ} (hl : l.length ≤ n) :
     expandForall (.pi n) l = l :=
   expandExists_sigma_of_length_le hl
 
-/-- Dualizing the prefix exchanges `expandExists` with `expandForall`. -/
+/-- Dualizing the prefix exchanges {name}`expandExists` with {name}`expandForall`. -/
 @[simp]
 theorem expandExists_dual (p : QuantifierPrefix) (l : List ℕ) :
     p.dual.expandExists l = p.expandForall l := (rfl)
 
-/-- Dualizing the prefix exchanges `expandForall` with `expandExists`. -/
+/-- Dualizing the prefix exchanges {name}`expandForall` with {name}`expandExists`. -/
 @[simp]
 theorem expandForall_dual (p : QuantifierPrefix) (l : List ℕ) :
     p.dual.expandForall l = p.expandExists l := by
   cases p <;> rfl
 
-/-- Length relation for `expandExists` on lists containing at least `p.addExists.depth`
+/-- Length relation for {name}`expandExists` on lists containing at least {lean}`p.addExists.depth`
 variables. -/
 theorem length_expandExists {p : QuantifierPrefix} {l : List ℕ}
     (hl : p.addExists.depth ≤ l.length) :
@@ -286,7 +317,7 @@ theorem length_expandExists {p : QuantifierPrefix} {l : List ℕ}
       omega
     omega
 
-/-- Length relation for `expandForall` on lists containing at least `p.addForall.depth`
+/-- Length relation for {name}`expandForall` on lists containing at least {lean}`p.addForall.depth`
 variables. -/
 theorem length_expandForall {p : QuantifierPrefix} {l : List ℕ}
     (hl : p.addForall.depth ≤ l.length) :
@@ -295,8 +326,9 @@ theorem length_expandForall {p : QuantifierPrefix} {l : List ℕ}
     simpa [← dual_addForall] using hl
   simpa [← dual_addForall] using length_expandExists hl'
 
-/-- Hierarchy inclusion order on quantifier prefixes: `p ≤ q` holds when `p = q` or
-`p.depth < q.depth`. At each positive depth `n + 1`, `sigma n` and `pi n` are incomparable. -/
+/-- Hierarchy inclusion order on quantifier prefixes: $`p \le q` holds when $`p = q` or
+$`\operatorname{depth}(p) < \operatorname{depth}(q)`. At each positive depth $`n + 1`,
+{forward_lean}`sigma n` and {forward_lean}`pi n` are incomparable. -/
 instance : PartialOrder QuantifierPrefix where
   le p q := p = q ∨ p.depth < q.depth
   lt p q := p.depth < q.depth
@@ -338,7 +370,7 @@ theorem le_iff {p q : QuantifierPrefix} : p ≤ q ↔ p = q ∨ p.depth < q.dept
 /-- Strict order on prefixes is strict inequality of depth. -/
 theorem lt_iff {p q : QuantifierPrefix} : p < q ↔ p.depth < q.depth := (Iff.rfl)
 
-/-- The quantifier-free prefix `zero` is the least element of the hierarchy order. -/
+/-- The quantifier-free prefix {name}`zero` is the least element of the hierarchy order. -/
 instance : OrderBot QuantifierPrefix where
   bot := .zero
   bot_le p := by
@@ -347,7 +379,7 @@ instance : OrderBot QuantifierPrefix where
     · exact le_iff.2 (Or.inr (Nat.zero_lt_succ _))
     · exact le_iff.2 (Or.inr (Nat.zero_lt_succ _))
 
-/-- The bottom prefix is `zero`. -/
+/-- The bottom prefix is {name}`zero`. -/
 @[simp]
 theorem bot_eq_zero : (⊥ : QuantifierPrefix) = .zero := (rfl)
 
@@ -377,7 +409,7 @@ theorem le_addForall (p : QuantifierPrefix) : p ≤ p.addForall := by
 
 /-! ### Encoding and primitive recursiveness -/
 
-/-- Equivalence encoding quantifier prefixes as `Unit ⊕ (ℕ ⊕ ℕ)`. -/
+/-- Equivalence encoding quantifier prefixes as {lean}`Unit ⊕ (ℕ ⊕ ℕ)`. -/
 def equivSum : QuantifierPrefix ≃ Unit ⊕ (ℕ ⊕ ℕ) where
   toFun
     | .zero => Sum.inl ()
@@ -390,40 +422,40 @@ def equivSum : QuantifierPrefix ≃ Unit ⊕ (ℕ ⊕ ℕ) where
   left_inv p := by cases p <;> rfl
   right_inv s := by rcases s with ⟨⟩ | (n | n) <;> rfl
 
-/-- Quantifier prefixes are primitive-codable via `equivSum`. -/
+/-- Quantifier prefixes are primitive-codable via {name}`equivSum`. -/
 instance : Primcodable QuantifierPrefix :=
   Primcodable.ofEquiv (Unit ⊕ (ℕ ⊕ ℕ)) equivSum
 
-/-- `equivSum` on `zero`. -/
+/-- {name}`equivSum` on {name}`zero`. -/
 @[simp]
 theorem equivSum_zero : equivSum .zero = Sum.inl () := (rfl)
 
-/-- `equivSum` on `sigma n`. -/
+/-- {name}`equivSum` on {lean}`sigma n`. -/
 @[simp]
 theorem equivSum_sigma (n : ℕ) : equivSum (.sigma n) = Sum.inr (Sum.inl n) := (rfl)
 
-/-- `equivSum` on `pi n`. -/
+/-- {name}`equivSum` on {lean}`pi n`. -/
 @[simp]
 theorem equivSum_pi (n : ℕ) : equivSum (.pi n) = Sum.inr (Sum.inr n) := (rfl)
 
-/-- `equivSum.symm` on `Sum.inl ()`. -/
+/-- {lean}`equivSum.symm` on {lean}`Sum.inl ()`. -/
 @[simp]
 theorem equivSum_symm_inl : equivSum.symm (Sum.inl ()) = .zero := (rfl)
 
-/-- `equivSum.symm` on `Sum.inr (Sum.inl n)`. -/
+/-- {lean}`equivSum.symm` on {lean}`Sum.inr (Sum.inl n)`. -/
 @[simp]
 theorem equivSum_symm_inr_inl (n : ℕ) : equivSum.symm (Sum.inr (Sum.inl n)) = .sigma n := (rfl)
 
-/-- `equivSum.symm` on `Sum.inr (Sum.inr n)`. -/
+/-- {lean}`equivSum.symm` on {lean}`Sum.inr (Sum.inr n)`. -/
 @[simp]
 theorem equivSum_symm_inr_inr (n : ℕ) : equivSum.symm (Sum.inr (Sum.inr n)) = .pi n := (rfl)
 
-/-- Constructing `sigma n` is primitive recursive. -/
+/-- Constructing {forward_lean}`sigma n` is primitive recursive. -/
 theorem primrec_sigma : Primrec sigma :=
   (Primrec.of_equiv_symm (e := equivSum)).comp
     (Primrec.sumInr.comp Primrec.sumInl)
 
-/-- Constructing `pi n` is primitive recursive. -/
+/-- Constructing {forward_lean}`pi n` is primitive recursive. -/
 theorem primrec_pi : Primrec pi :=
   (Primrec.of_equiv_symm (e := equivSum)).comp
     (Primrec.sumInr.comp Primrec.sumInr)
@@ -453,33 +485,33 @@ theorem primrec_dual : Primrec dual :=
     (primrec_pi.comp Primrec.snd).to₂ (primrec_sigma.comp Primrec.snd).to₂).of_eq fun p => by
       cases p <;> rfl
 
-/-- `ofSigma` is primitive recursive. -/
+/-- {name}`ofSigma` is primitive recursive. -/
 theorem primrec_ofSigma : Primrec ofSigma :=
   (Primrec.nat_casesOn Primrec.id (Primrec.const .zero)
     (primrec_sigma.comp Primrec.snd).to₂).of_eq fun n => by
       cases n <;> rfl
 
-/-- `ofPi` is primitive recursive. -/
+/-- {name}`ofPi` is primitive recursive. -/
 theorem primrec_ofPi : Primrec ofPi :=
   (Primrec.nat_casesOn Primrec.id (Primrec.const .zero)
     (primrec_pi.comp Primrec.snd).to₂).of_eq fun n => by
       cases n <;> rfl
 
-/-- `addExists` is primitive recursive. -/
+/-- {name}`addExists` is primitive recursive. -/
 theorem primrec_addExists : Primrec addExists :=
   (primrec_casesOn Primrec.id (Primrec.const (.sigma 0))
     (primrec_sigma.comp Primrec.snd).to₂
     (primrec_sigma.comp (Primrec.succ.comp Primrec.snd)).to₂).of_eq fun p => by
       cases p <;> rfl
 
-/-- `addForall` is primitive recursive. -/
+/-- {name}`addForall` is primitive recursive. -/
 theorem primrec_addForall : Primrec addForall :=
   (primrec_casesOn Primrec.id (Primrec.const (.pi 0))
     (primrec_pi.comp (Primrec.succ.comp Primrec.snd)).to₂
     (primrec_pi.comp Primrec.snd).to₂).of_eq fun p => by
       cases p <;> rfl
 
-/-- `expandExists` is primitive recursive. -/
+/-- {name}`expandExists` is primitive recursive. -/
 theorem primrec₂_expandExists : Primrec₂ expandExists := by
   have hsigma :
       Primrec₂ fun (a : QuantifierPrefix × List ℕ) (n : ℕ) =>
@@ -502,16 +534,16 @@ theorem primrec₂_expandExists : Primrec₂ expandExists := by
     (Primrec.snd.comp Primrec.fst).to₂).to₂.of_eq fun p l => by
       cases p <;> rfl
 
-/-- `expandForall` is primitive recursive. -/
+/-- {name}`expandForall` is primitive recursive. -/
 theorem primrec₂_expandForall : Primrec₂ expandForall :=
   (primrec₂_expandExists.comp (primrec_dual.comp Primrec.fst) Primrec.snd).to₂
 
 /-! ### Quantifier evaluation on variable lists -/
 
-/-- Evaluate an alternating quantifier prefix on a matrix predicate `R : List ℕ → Prop` and free
-variable list `xs`. Each quantifier prepends its bound variable to the list, so at depth `d` the
-matrix receives `bs ++ xs` where `bs.length = d` lists the bound variables from innermost to
-outermost. -/
+/-- Evaluate an alternating quantifier prefix on a matrix predicate $`R` of type
+{lean}`List ℕ → Prop` and free variable list $`xs`. Each quantifier prepends its bound variable to
+the list, so at depth $`d` the matrix receives $`bs \mathbin{++} xs` where
+$`\operatorname{length}(bs) = d` lists the bound variables from innermost to outermost. -/
 def Eval : QuantifierPrefix → (List ℕ → Prop) → List ℕ → Prop
   | .zero, R, xs => R xs
   | .sigma 0, R, xs => ∃ y, R (y :: xs)
@@ -519,42 +551,42 @@ def Eval : QuantifierPrefix → (List ℕ → Prop) → List ℕ → Prop
   | .pi 0, R, xs => ∀ y, R (y :: xs)
   | .pi (n + 1), R, xs => ∀ y, Eval (.sigma n) R (y :: xs)
 
-/-- Evaluating `zero` applies the matrix directly. -/
+/-- Evaluating {name}`zero` applies the matrix directly. -/
 @[simp]
 theorem eval_zero (R : List ℕ → Prop) (xs : List ℕ) :
     Eval .zero R xs ↔ R xs := by
   rw [Eval]
 
-/-- Evaluating `sigma 0` adds one existential quantifier. -/
+/-- Evaluating {lean}`sigma 0` adds one existential quantifier. -/
 @[simp]
 theorem eval_sigma_zero (R : List ℕ → Prop) (xs : List ℕ) :
     Eval (.sigma 0) R xs ↔ ∃ y, R (y :: xs) := by
   rw [Eval]
 
-/-- Evaluating `sigma (n + 1)` peels off the leading existential quantifier. -/
+/-- Evaluating {lean}`sigma (n + 1)` peels off the leading existential quantifier. -/
 @[simp]
 theorem eval_sigma_succ (n : ℕ) (R : List ℕ → Prop) (xs : List ℕ) :
     Eval (.sigma (n + 1)) R xs ↔ ∃ y, Eval (.pi n) R (y :: xs) := by
   rw [Eval]
 
-/-- Evaluating `pi 0` adds one universal quantifier. -/
+/-- Evaluating {lean}`pi 0` adds one universal quantifier. -/
 @[simp]
 theorem eval_pi_zero (R : List ℕ → Prop) (xs : List ℕ) :
     Eval (.pi 0) R xs ↔ ∀ y, R (y :: xs) := by
   rw [Eval]
 
-/-- Evaluating `pi (n + 1)` peels off the leading universal quantifier. -/
+/-- Evaluating {lean}`pi (n + 1)` peels off the leading universal quantifier. -/
 @[simp]
 theorem eval_pi_succ (n : ℕ) (R : List ℕ → Prop) (xs : List ℕ) :
     Eval (.pi (n + 1)) R xs ↔ ∀ y, Eval (.sigma n) R (y :: xs) := by
   rw [Eval]
 
-/-- Evaluating `sigma 0` peels off an existential quantifier over `Eval .zero`. -/
+/-- Evaluating {lean}`sigma 0` peels off an existential quantifier over {lean}`Eval .zero`. -/
 theorem eval_sigma_zero_iff_exists_eval_zero (R : List ℕ → Prop) (xs : List ℕ) :
     Eval (.sigma 0) R xs ↔ ∃ y, Eval .zero R (y :: xs) := by
   simp
 
-/-- Evaluating `pi 0` peels off a universal quantifier over `Eval .zero`. -/
+/-- Evaluating {lean}`pi 0` peels off a universal quantifier over {lean}`Eval .zero`. -/
 theorem eval_pi_zero_iff_forall_eval_zero (R : List ℕ → Prop) (xs : List ℕ) :
     Eval (.pi 0) R xs ↔ ∀ y, Eval .zero R (y :: xs) := by
   simp
@@ -570,7 +602,7 @@ private theorem eval_sigma_pi_induction (P : QuantifierPrefix → Prop)
     let ⟨hs, hp⟩ := eval_sigma_pi_induction P hs0 hp0 hss hps n
     ⟨hss n hp, hps n hs⟩
 
-/-- Induction principle following the recursive structure of `Eval`. -/
+/-- Induction principle following the recursive structure of {name}`Eval`. -/
 theorem eval_induction {motive : QuantifierPrefix → Prop}
     (zero : motive .zero) (sigma_zero : motive (.sigma 0)) (pi_zero : motive (.pi 0))
     (sigma_succ : ∀ n, motive (.pi n) → motive (.sigma (n + 1)))
@@ -581,8 +613,9 @@ theorem eval_induction {motive : QuantifierPrefix → Prop}
   | sigma n => exact (eval_sigma_pi_induction motive sigma_zero pi_zero sigma_succ pi_succ n).1
   | pi n => exact (eval_sigma_pi_induction motive sigma_zero pi_zero sigma_succ pi_succ n).2
 
-/-- `Eval p R xs` depends only on the values of `R` on lists `bs ++ xs` with
-`bs.length = p.depth`, even across distinct free-variable tails. -/
+/-- {name}`Eval` applied to {lean}`p`, $`R` and $`xs` depends only on the values of $`R` on lists
+$`bs \mathbin{++} xs` with $`\operatorname{length}(bs) = \operatorname{depth}(p)`, even across
+distinct free-variable tails. -/
 theorem eval_congr_append {p : QuantifierPrefix} {R₁ R₂ : List ℕ → Prop} {xs₁ xs₂ : List ℕ}
     (h : ∀ bs : List ℕ, bs.length = p.depth → (R₁ (bs ++ xs₁) ↔ R₂ (bs ++ xs₂))) :
     p.Eval R₁ xs₁ ↔ p.Eval R₂ xs₂ := by
@@ -603,13 +636,13 @@ theorem eval_congr_append {p : QuantifierPrefix} {R₁ R₂ : List ℕ → Prop}
     refine forall_congr' fun y => ih fun bs hbs => ?_
     simpa [List.append_assoc] using h (bs ++ [y]) (by simp [hbs])
 
-/-- `Eval` is extensional in its matrix predicate. -/
+/-- {name}`Eval` is extensional in its matrix predicate. -/
 theorem eval_congr {p : QuantifierPrefix} {R₁ R₂ : List ℕ → Prop} {xs : List ℕ}
     (h : ∀ l, R₁ l ↔ R₂ l) : p.Eval R₁ xs ↔ p.Eval R₂ xs :=
   eval_congr_append fun bs _ => h (bs ++ xs)
 
-/-- Evaluating a prefix on a constant matrix predicate returns that proposition, since `ℕ` is
-nonempty. -/
+/-- Evaluating a prefix on a constant matrix predicate returns that proposition, since $`\mathbb{N}`
+is nonempty. -/
 @[simp]
 theorem eval_const_iff (p : QuantifierPrefix) (P : Prop) (xs : List ℕ) :
     p.Eval (fun _ => P) xs ↔ P := by
@@ -631,7 +664,7 @@ theorem not_eval_iff (p : QuantifierPrefix) (R : List ℕ → Prop) (xs : List �
   | pi_succ n ih => simp [ih]
 
 /-- A proposition independent of the bound variables pulls out of any quantifier prefix under
-conjunction, since `ℕ` is nonempty. -/
+conjunction, since $`\mathbb{N}` is nonempty. -/
 @[simp]
 theorem eval_and_const_iff (p : QuantifierPrefix) (P : Prop) (R : List ℕ → Prop) (xs : List ℕ) :
     p.Eval (fun l => P ∧ R l) xs ↔ P ∧ p.Eval R xs := by
@@ -665,16 +698,16 @@ theorem eval_imp_const_iff (p : QuantifierPrefix) (P : Prop) (R : List ℕ → P
   classical
   simp [imp_iff_not_or]
 
-/-- Evaluating a prefix on a matrix that drops all `p.depth` bound variables reduces to the
-underlying predicate on `xs`. -/
+/-- Evaluating a prefix on a matrix that drops all {lean}`p.depth` bound variables reduces to the
+underlying predicate on {lean}`xs`. -/
 @[simp]
 theorem eval_drop_iff (p : QuantifierPrefix) (R : List ℕ → Prop) (xs : List ℕ) :
     p.Eval (fun l => R (l.drop p.depth)) xs ↔ R xs :=
   (eval_congr_append fun bs hbs => by simp [hbs]).trans (eval_const_iff p (R xs) xs)
 
-/-- Semantic characterization of `addExists`: evaluating `p.addExists` on a matrix adapted by
-`p.expandExists` prepends an existential quantifier to `p.Eval`, contracting with a leading
-existential block when `p = .sigma n`. -/
+/-- Semantic characterization of {name}`addExists`: evaluating {lean}`p.addExists` on a matrix
+adapted by {lean}`p.expandExists` prepends an existential quantifier to {lean}`p.Eval`, contracting
+with a leading existential block when $`p = \operatorname{sigma}(n)`. -/
 @[simp]
 theorem eval_addExists (p : QuantifierPrefix) (R : List ℕ → Prop) (xs : List ℕ) :
     p.addExists.Eval (fun l => R (p.expandExists l)) xs ↔ ∃ y, p.Eval R (y :: xs) := by
@@ -701,9 +734,9 @@ theorem eval_addExists (p : QuantifierPrefix) (R : List ℕ → Prop) (xs : List
       rw [Nat.pairEquiv.symm.exists_congr_left]
       simpa using (exists_comm (p := fun y₀ y => Eval (.pi n) R (y₀ :: y :: xs)))
 
-/-- Semantic characterization of `addForall`: evaluating `p.addForall` on a matrix adapted by
-`p.expandForall` prepends a universal quantifier to `p.Eval`, contracting with a leading universal
-block when `p = .pi n`. -/
+/-- Semantic characterization of {name}`addForall`: evaluating {lean}`p.addForall` on a matrix
+adapted by {lean}`p.expandForall` prepends a universal quantifier to {lean}`p.Eval`, contracting
+with a leading universal block when $`p = \operatorname{pi}(n)`. -/
 @[simp]
 theorem eval_addForall (p : QuantifierPrefix) (R : List ℕ → Prop) (xs : List ℕ) :
     p.addForall.Eval (fun l => R (p.expandForall l)) xs ↔ ∀ y, p.Eval R (y :: xs) := by
@@ -785,29 +818,31 @@ theorem eval_or_unpair_iff (p : QuantifierPrefix) (R₁ R₂ : List ℕ → Prop
 
 /-! ### Associated arithmetical pointclasses -/
 
-/-- The arithmetical pointclass named by a quantifier prefix relative to `Z`:
-`zero ↦ IsSigma Z 0`, `sigma n ↦ IsSigma Z (n + 1)`, `pi n ↦ IsPi Z (n + 1)`. -/
+/-- The arithmetical pointclass named by a quantifier prefix relative to {lean}`Z`: {name}`zero`
+$`\mapsto` {lean}`IsSigma Z 0 (α := α)`,
+$`\operatorname{sigma}(n) \mapsto \operatorname{IsSigma}(Z, n + 1)`,
+$`\operatorname{pi}(n) \mapsto \operatorname{IsPi}(Z, n + 1)`. -/
 def IsClass (Z : Set ℕ) : QuantifierPrefix → {α : Type*} → [Primcodable α] → (α → Prop) → Prop
   | .zero, _, _, P => IsSigma Z 0 P
   | .sigma n, _, _, P => IsSigma Z (n + 1) P
   | .pi n, _, _, P => IsPi Z (n + 1) P
 
-/-- `zero` names the quantifier-free class Σ⁰₀. -/
+/-- {name}`zero` names the quantifier-free class Σ⁰₀. -/
 @[simp]
 theorem isClass_zero {Z : Set ℕ} {α : Type*} [Primcodable α] {P : α → Prop} :
     IsClass Z .zero P ↔ IsSigma Z 0 P := (Iff.rfl)
 
-/-- `sigma n` names Σ⁰ₙ₊₁. -/
+/-- {lean}`sigma n` names Σ⁰ₙ₊₁. -/
 @[simp]
 theorem isClass_sigma {Z : Set ℕ} {n : ℕ} {α : Type*} [Primcodable α] {P : α → Prop} :
     IsClass Z (.sigma n) P ↔ IsSigma Z (n + 1) P := (Iff.rfl)
 
-/-- `pi n` names Π⁰ₙ₊₁. -/
+/-- {lean}`pi n` names Π⁰ₙ₊₁. -/
 @[simp]
 theorem isClass_pi {Z : Set ℕ} {n : ℕ} {α : Type*} [Primcodable α] {P : α → Prop} :
     IsClass Z (.pi n) P ↔ IsPi Z (n + 1) P := (Iff.rfl)
 
-/-- `ofSigma n` names Σ⁰ₙ for every `n`. -/
+/-- {lean}`ofSigma n` names Σ⁰ₙ for every {lean}`n`. -/
 @[simp]
 theorem isClass_ofSigma {Z : Set ℕ} {n : ℕ} {α : Type*} [Primcodable α] {P : α → Prop} :
     IsClass Z (ofSigma n) P ↔ IsSigma Z n P := by
@@ -815,7 +850,7 @@ theorem isClass_ofSigma {Z : Set ℕ} {n : ℕ} {α : Type*} [Primcodable α] {P
   | zero => rw [ofSigma_zero, isClass_zero]
   | succ n => rw [ofSigma_succ, isClass_sigma]
 
-/-- `ofPi n` names Π⁰ₙ for every `n`. -/
+/-- {lean}`ofPi n` names Π⁰ₙ for every {lean}`n`. -/
 @[simp]
 theorem isClass_ofPi {Z : Set ℕ} {n : ℕ} {α : Type*} [Primcodable α] {P : α → Prop} :
     IsClass Z (ofPi n) P ↔ IsPi Z n P := by
@@ -831,7 +866,7 @@ theorem IsClass.of_eq {Z : Set ℕ} {p : QuantifierPrefix} {α : Type*} [Primcod
   | sigma _ => exact isClass_sigma.2 (IsSigma.of_eq (isClass_sigma.1 h) hPQ)
   | pi _ => exact isClass_pi.2 (IsPi.of_eq (isClass_pi.1 h) hPQ)
 
-/-- Every prefix pointclass is closed under `Z`-computable changes of parameters. -/
+/-- Every prefix pointclass is closed under {lean}`Z`-computable changes of parameters. -/
 theorem IsClass.preimage {Z : Set ℕ} {p : QuantifierPrefix} {α β : Type*}
     [Primcodable α] [Primcodable β] {P : α → Prop} (h : p.IsClass Z P)
     {f : β → α} (hf : ComputableIn {Z.oracle} f) : p.IsClass Z (fun x => P (f x)) := by
@@ -901,8 +936,8 @@ theorem IsClass.mono {Z : Set ℕ} {p q : QuantifierPrefix} {α : Type*} [Primco
         simp only [depth_pi] at hlt
         exact isClass_pi.2 (h.of_le hlt.le)
 
-/-- Adding an existential number quantifier lands in `p.addExists.IsClass Z`, contracting with a
-leading existential block when `p` is already existential. -/
+/-- Adding an existential number quantifier lands in {lean}`p.addExists.IsClass Z (α := α)`,
+contracting with a leading existential block when {lean}`p` is already existential. -/
 theorem IsClass.exists_nat {Z : Set ℕ} {p : QuantifierPrefix} {α : Type*} [Primcodable α]
     {R : α × ℕ → Prop} (h : p.IsClass Z R) :
     p.addExists.IsClass Z (fun x => ∃ y, R (x, y)) := by
@@ -917,8 +952,8 @@ theorem IsClass.exists_nat {Z : Set ℕ} {p : QuantifierPrefix} {α : Type*} [Pr
     rw [addExists_pi, isClass_sigma]
     exact isSigma_succ_iff.2 ⟨R, isClass_pi.1 h, fun _ => Iff.rfl⟩
 
-/-- Adding a universal number quantifier lands in `p.addForall.IsClass Z`, contracting with a
-leading universal block when `p` is already universal. -/
+/-- Adding a universal number quantifier lands in {lean}`p.addForall.IsClass Z (α := α)`,
+contracting with a leading universal block when {lean}`p` is already universal. -/
 theorem IsClass.forall_nat {Z : Set ℕ} {p : QuantifierPrefix} {α : Type*} [Primcodable α]
     {R : α × ℕ → Prop} (h : p.IsClass Z R) :
     p.addForall.IsClass Z (fun x => ∀ y, R (x, y)) := by

@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Young.Partitions
 public import TauCeti.Combinatorics.Young.StandardTableau.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.Order
 
+set_option doc.verso true
+
 /-!
 # Separation of standard tableaux by transformed contents
 
@@ -19,7 +21,7 @@ combinatorial criterion for distinguishing simultaneous tableau eigenvalues.
 
 ## References
 
-* A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric groups*,
+* A. Okounkov and A. Vershik, _A new approach to representation theory of symmetric groups_,
   Selecta Math. (N.S.) 2 (1996), 581–605, §5, DOI: 10.1007/BF02433451, for reconstruction
   from ordinary contents along the Young graph. The criterion here allows transformed contents.
 -/

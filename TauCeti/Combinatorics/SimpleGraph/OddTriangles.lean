@@ -10,36 +10,43 @@ public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.Data.Fintype.BigOperators
 import TauCeti.Combinatorics.SimpleGraph.OddTriple
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three-vertex subsets spanning an odd number of edges
 
-For a finite simple graph `G` on `V`, `G.oddTriangleFinset` is the finset of `3`-element subsets
-of `V` that span an odd number of edges of `G` (one or three edges). When `G` is viewed as the
-support of a binary `1`-cochain on the complete `2`-complex on `V`, `G.oddTriangleFinset` is the
-set of triangles with non-trivial coboundary.
+For a finite simple graph $`G` on $`V`, {forward}`SimpleGraph.oddTriangleFinset` of $`G` is the
+finset of $`3`-element subsets of $`V` that span an odd number of edges of $`G` (one or three
+edges). When $`G` is viewed as the support of a binary $`1`-cochain on the complete $`2`-complex on
+$`V`, {forward}`SimpleGraph.oddTriangleFinset` of $`G` is the set of triangles with non-trivial
+coboundary.
 
-In a triangle-free graph (`G.CliqueFree 3`), no `3`-element vertex subset spans three edges, so
-`G.oddTriangleFinset` consists of the `3`-element subsets spanning a single edge, and its
-cardinality satisfies the degree-square identity
-`#G.oddTriangleFinset + ∑ v, G.degree v ^ 2 = Fintype.card V * #G.edgeFinset`
-(D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136v2, equation (2.5), p. 5).
+In a triangle-free graph ($`G` being {name}`SimpleGraph.CliqueFree` with parameter $`3`), no
+$`3`-element vertex subset spans three edges, so {forward}`SimpleGraph.oddTriangleFinset` of $`G`
+consists of the $`3`-element subsets spanning a single edge, and its cardinality satisfies the
+degree-square identity
+$`\#\operatorname{oddTriangleFinset}(G) + \sum_v \operatorname{degree}_G(v)^2 = |V| \cdot \#\operatorname{edgeFinset}(G)`
+(D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136v2, equation (2.5), p. 5).
 
 ## Main definitions and results
 
-* `SimpleGraph.oddTriangleFinset`: the finset of `3`-element subsets of `V` spanning an odd number
-  of edges of `G`.
-* `SimpleGraph.Iso.map_oddTriangleFinset`, `SimpleGraph.Iso.card_oddTriangleFinset_eq`:
-  invariance of `oddTriangleFinset` under graph isomorphism.
-* `SimpleGraph.triple_mem_oddTriangleFinset_iff`: `{a, b, c}` is an odd triangle exactly when an
-  odd number of the pairs `ab`, `ac`, `bc` are edges.
-* `SimpleGraph.card_oddTriangleFinset_eq_sum`: over a linear order, the odd triangles are counted
-  by their increasing triples `u < v < w`.
-* `SimpleGraph.mem_oddTriangleFinset_iff_of_cliqueFree`: in a `3`-clique-free graph, an odd
-  triangle is a `3`-element vertex set spanning a single edge.
-* `SimpleGraph.card_oddTriangleFinset_add_sum_degree_sq`,
-  `SimpleGraph.card_oddTriangleFinset_eq_of_cliqueFree`: for `G.CliqueFree 3`,
-  `#G.oddTriangleFinset + ∑ v, G.degree v ^ 2 = Fintype.card V * #G.edgeFinset`.
+* {forward}`SimpleGraph.oddTriangleFinset`: the finset of $`3`-element subsets of $`V` spanning an
+  odd number of edges of $`G`.
+* {forward}`SimpleGraph.Iso.map_oddTriangleFinset`,
+  {forward}`SimpleGraph.Iso.card_oddTriangleFinset_eq`: invariance of
+  {forward (full := SimpleGraph.oddTriangleFinset)}`oddTriangleFinset` under graph isomorphism.
+* {forward}`SimpleGraph.triple_mem_oddTriangleFinset_iff`: $`\{a, b, c\}` is an odd triangle exactly
+  when an odd number of the pairs $`ab`, $`ac`, $`bc` are edges.
+* {forward}`SimpleGraph.card_oddTriangleFinset_eq_sum`: over a linear order, the odd triangles are
+  counted by their increasing triples $`u < v < w`.
+* {forward}`SimpleGraph.mem_oddTriangleFinset_iff_of_cliqueFree`: in a $`3`-clique-free graph, an
+  odd triangle is a $`3`-element vertex set spanning a single edge.
+* {forward}`SimpleGraph.card_oddTriangleFinset_add_sum_degree_sq`,
+  {forward}`SimpleGraph.card_oddTriangleFinset_eq_of_cliqueFree`: for $`G` being
+  {name}`SimpleGraph.CliqueFree` with parameter $`3`,
+  $`\#\operatorname{oddTriangleFinset}(G) + \sum_v \operatorname{degree}_G(v)^2 = |V| \cdot \#\operatorname{edgeFinset}(G)`.
 -/
 
 public section
@@ -54,24 +61,24 @@ section Basic
 
 variable [Fintype V] [DecidableEq V]
 
-/-- The finset of `3`-element subsets of `V` spanning an odd number of edges of `G`. -/
+/-- The finset of $`3`-element subsets of {lean}`V` spanning an odd number of edges of {lean}`G`. -/
 def oddTriangleFinset (G : SimpleGraph V) [DecidableRel G.Adj] : Finset (Finset V) :=
   {s ∈ (univ : Finset V).powersetCard 3 | Odd #{e ∈ G.edgeFinset | e.toFinset ⊆ s}}
 
-/-- Unfolding characterization of `SimpleGraph.oddTriangleFinset`. -/
+/-- Unfolding characterization of {name}`SimpleGraph.oddTriangleFinset`. -/
 theorem oddTriangleFinset_def (G : SimpleGraph V) [DecidableRel G.Adj] :
     G.oddTriangleFinset =
       {s ∈ (univ : Finset V).powersetCard 3 | Odd #{e ∈ G.edgeFinset | e.toFinset ⊆ s}} := by
   rfl
 
-/-- A vertex finset belongs to `G.oddTriangleFinset` iff it has cardinality `3` and contains an odd
-number of edges of `G`. -/
+/-- A vertex finset belongs to {lean}`G.oddTriangleFinset` iff it has cardinality $`3` and contains
+an odd number of edges of {lean}`G`. -/
 @[simp]
 theorem mem_oddTriangleFinset {G : SimpleGraph V} [DecidableRel G.Adj] {s : Finset V} :
     s ∈ G.oddTriangleFinset ↔ #s = 3 ∧ Odd #{e ∈ G.edgeFinset | e.toFinset ⊆ s} := by
   simp [oddTriangleFinset, mem_powersetCard]
 
-/-- Membership in `G.oddTriangleFinset` in terms of the induced subgraph on `s`. -/
+/-- Membership in {lean}`G.oddTriangleFinset` in terms of the induced subgraph on {lean}`s`. -/
 theorem mem_oddTriangleFinset_iff_induce {G : SimpleGraph V} [DecidableRel G.Adj] {s : Finset V} :
     s ∈ G.oddTriangleFinset ↔ #s = 3 ∧ Odd #(G.induce (s : Set V)).edgeFinset := by
   rw [mem_oddTriangleFinset, card_filter_edgeFinset_toFinset_subset]
@@ -90,7 +97,8 @@ section Iso
 variable [Fintype W] [DecidableEq W] {G : SimpleGraph V} {H : SimpleGraph W}
   [DecidableRel G.Adj] [DecidableRel H.Adj]
 
-/-- Graph isomorphisms transport `oddTriangleFinset` by mapping each `3`-element vertex subset. -/
+/-- Graph isomorphisms transport {name}`oddTriangleFinset` by mapping each $`3`-element vertex
+subset. -/
 theorem Iso.map_oddTriangleFinset (f : G ≃g H) :
     G.oddTriangleFinset.map (mapEmbedding f.toEquiv.toEmbedding).toEmbedding =
       H.oddTriangleFinset := by
@@ -159,8 +167,8 @@ private theorem subset_triple_pairs {a b c : V} :
     · exact Or.inr (Or.inr Sym2.eq_swap)
     · exact False.elim (huv rfl)
 
-/-- In a `3`-clique-free graph, a vertex subset belongs to `G.oddTriangleFinset` iff it has
-`3` vertices and contains a single edge of `G`. -/
+/-- In a $`3`-clique-free graph, a vertex subset belongs to {lean}`G.oddTriangleFinset` iff it has
+$`3` vertices and contains a single edge of {lean}`G`. -/
 theorem mem_oddTriangleFinset_iff_of_cliqueFree (hG : G.CliqueFree 3) {s : Finset V} :
     s ∈ G.oddTriangleFinset ↔ #s = 3 ∧ #{e ∈ G.edgeFinset | e.toFinset ⊆ s} = 1 := by
   rw [mem_oddTriangleFinset]
@@ -334,9 +342,9 @@ private theorem card_dart_nonadj_fiber (hG : G.CliqueFree 3) {s : Finset V}
   intro h
   exact d₀.symm_ne.symm (Prod.mk.inj h).1
 
-/-- **Kozlov's odd-triangle identity**: in a `3`-clique-free finite graph, the number of `3`-vertex
+/-- *Kozlov's odd-triangle identity*: in a $`3`-clique-free finite graph, the number of $`3`-vertex
 subsets spanning an odd number of edges plus the sum of squared vertex degrees equals
-`Fintype.card V * #G.edgeFinset` (Kozlov, arXiv:1610.07136v2, equation (2.5)). -/
+{lean}`Fintype.card V * #G.edgeFinset` (Kozlov, arXiv:1610.07136v2, equation (2.5)). -/
 theorem card_oddTriangleFinset_add_sum_degree_sq (hG : G.CliqueFree 3) :
     #G.oddTriangleFinset + ∑ v : V, G.degree v ^ 2 = Fintype.card V * #G.edgeFinset := by
   let P : Finset (G.Dart × V) := {p : G.Dart × V | ¬ G.Adj p.1.fst p.2 ∧ ¬ G.Adj p.1.snd p.2}
@@ -371,7 +379,7 @@ theorem card_oddTriangleFinset_add_sum_degree_sq (hG : G.CliqueFree 3) :
   have hmain := sum_dart_nonadj_add_two_mul_sum_degree_sq hG
   omega
 
-/-- Explicit formula for `#G.oddTriangleFinset` in a `3`-clique-free finite graph. -/
+/-- Explicit formula for {lean}`#G.oddTriangleFinset` in a $`3`-clique-free finite graph. -/
 theorem card_oddTriangleFinset_eq_of_cliqueFree (hG : G.CliqueFree 3) :
     #G.oddTriangleFinset = Fintype.card V * #G.edgeFinset - ∑ v : V, G.degree v ^ 2 := by
   have h := G.card_oddTriangleFinset_add_sum_degree_sq hG
@@ -399,8 +407,8 @@ section Order
 
 variable [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- Over a linear order, the odd triangles are counted by their increasing triples `u < v < w`:
-each odd triangle is `{u, v, w}` for exactly one such triple. -/
+/-- Over a linear order, the odd triangles are counted by their increasing triples $`u < v < w`:
+each odd triangle is $`\{u, v, w\}` for exactly one such triple. -/
 theorem card_oddTriangleFinset_eq_sum :
     #G.oddTriangleFinset = ∑ u : V, ∑ v : V, ∑ w : V,
       if u < v ∧ v < w ∧ Xor (G.Adj u v) (Xor (G.Adj u w) (G.Adj v w)) then 1 else 0 := by

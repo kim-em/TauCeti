@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.TuringMachine.Scan
 public import TauCeti.Computability.SAT.Encoding
 
+set_option doc.verso true
+
 /-!
 # Searching a SAT certificate by binary digits
 
@@ -263,7 +265,7 @@ theorem search_encodeClause_eq_true_iff (v : ℕ) (C : List (Literal ℕ)) :
     exact ⟨_, h, rfl⟩
 
 /-!
-### Stack implementation
+## Stack implementation
 
 The witness and the compared prefix are each saved on a work stack. The prefix is restored
 after each comparison and the witness is restored at the end of the scan.
@@ -301,7 +303,7 @@ def stackContents : Stack ⊕ K → List Bool :=
       | .query => key
       | .savedQuery => taken := (rfl)
 
-/-- A caller's stack has the contents specified by `S`. -/
+/-- A caller's stack has the contents specified by {lean}`S`. -/
 @[simp] theorem stackContents_inr (k : K) : stackContents bits saved key taken S (.inr k) = S k :=
   (rfl)
 
@@ -363,9 +365,11 @@ private def reset : Statement (K := K) (ρ := ρ) :=
 private def scanWitness : SearchProgram (K := K) (ρ := ρ) :=
   Program.scan (.inl .witness) (fun s r => (s.1, r)) (fun s => s.2.isSome) step
 
-/-- Search an arbitrary witness for a completed positive entry with the query digits.
-With `savedWitness` and `savedQuery` initially empty, the program restores the witness, query,
-and both empty scratch stacks and preserves the caller's stacks and control state. -/
+/-- Search an arbitrary witness for a completed positive entry with the query digits. With
+{name (full := TauCeti.Propositional.CertificateSearch.Stack.savedWitness)}`savedWitness` and
+{name (full := TauCeti.Propositional.CertificateSearch.Stack.savedQuery)}`savedQuery` initially
+empty, the program restores the witness, query, and both empty scratch stacks and preserves the
+caller's stacks and control state. -/
 def program : Program (fun _ : Stack ⊕ K => Bool) (Registers ρ) :=
   .seq (.instruction reset)
     (.seq scanWitness
@@ -486,9 +490,11 @@ private theorem eval_scanWitness (context : ρ) (bits key : List Bool) (S : K �
   obtain ⟨htrace, r', rfl⟩ := ht
   exact ⟨n, hn, htrace, hrun⟩
 
-/-- With `savedWitness` and `savedQuery` initially empty, the machine computes `search` on
-arbitrary witness bits in polynomial time. It restores both inputs, leaves both scratch stacks
-empty, and preserves the caller's stacks and control state. -/
+/-- With {name (full := TauCeti.Propositional.CertificateSearch.Stack.savedWitness)}`savedWitness`
+and {name (full := TauCeti.Propositional.CertificateSearch.Stack.savedQuery)}`savedQuery` initially
+empty, the machine computes {name}`search` on arbitrary witness bits in polynomial time. It restores
+both inputs, leaves both scratch stacks empty, and preserves the caller's stacks and control state.
+-/
 theorem eval_program (context : ρ) (start : Control) (r : Option Bool)
     (bits key : List Bool) (S : K → List Bool) :
     ∃ n ≤ (3 * key.length + 7) * bits.length + 3 * bits.length + 3 * key.length + 7,

@@ -18,55 +18,62 @@ import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.SimpleGraph.Measurable.Basic
 import TauCeti.ModelTheory.BackAndForth.Graph
 import TauCeti.ModelTheory.Scott.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple graphs as relational configurations
 
-The language of graphs, `FirstOrder.Language.graph`, has a single binary relation symbol `adj`. A
-relational configuration of it is a truth value for every atom `adj(u, v)`, including the diagonal
-atoms `adj(v, v)`. The configurations that are symmetric and false on the diagonal are exactly the
-simple graphs: this file identifies `SimpleGraph V` with them as a measurable equivalence, and
-shows that pulling a graph back along a vertex map corresponds to restricting its configuration.
-Forgetting the simple-graph conditions, a configuration is just its array of truth values on the
-adjacency atoms (`TauCeti.RelationalConfiguration.adjArrayEquiv`), and the array of a simple graph
-is its adjacency array. Because `SimpleGraph.toRelationalConfiguration` is a measurable map whose
-decoded structure is `G.structure`, every infinitary formula or sentence of `L_{ω₁ω}` defines a
-measurable event on `SimpleGraph V` for any countable vertex type `V`. The isomorphism class of a
-countable graph is one of these events, cut out by the graph's Scott sentence.
+The language of graphs, {name}`FirstOrder.Language.graph`, has a single binary relation symbol
+{name (full := FirstOrder.Language.adj)}`adj`. A relational configuration of it is a truth value for
+every atom $`\operatorname{adj}(u, v)`, including the diagonal atoms $`\operatorname{adj}(v, v)`.
+The configurations that are symmetric and false on the diagonal are exactly the simple graphs: this
+file identifies {forward_lean}`SimpleGraph V` with them as a measurable equivalence, and shows that
+pulling a graph back along a vertex map corresponds to restricting its configuration. Forgetting the
+simple-graph conditions, a configuration is just its array of truth values on the adjacency atoms
+({forward}`TauCeti.RelationalConfiguration.adjArrayEquiv`), and the array of a simple graph is its
+adjacency array. Because {forward}`SimpleGraph.toRelationalConfiguration` is a measurable map whose
+decoded structure is {name}`SimpleGraph.structure` of $`G`, every infinitary formula or sentence of
+$`L_{\omega_1\omega}` defines a measurable event on {forward_lean}`SimpleGraph V` for any countable
+vertex type $`V`. The isomorphism class of a countable graph is one of these events, cut out by the
+graph's Scott sentence.
 
 ## Main definitions
 
-* `TauCeti.RelationalConfiguration.IsSimpleGraph` — a configuration of the language of graphs is
-  symmetric and irreflexive;
-* `SimpleGraph.toRelationalConfiguration` — the configuration of a simple graph;
-* `SimpleGraph.relationalConfigurationEquiv` — the measurable equivalence between simple graphs and
-  symmetric irreflexive configurations;
-* `TauCeti.RelationalConfiguration.adjArrayEquiv` — the measurable equivalence between
-  configurations of the language of graphs and `Bool`-valued arrays.
+* {forward}`TauCeti.RelationalConfiguration.IsSimpleGraph` — a configuration of the language of
+  graphs is symmetric and irreflexive;
+* {forward}`SimpleGraph.toRelationalConfiguration` — the configuration of a simple graph;
+* {forward}`SimpleGraph.relationalConfigurationEquiv` — the measurable equivalence between simple
+  graphs and symmetric irreflexive configurations;
+* {forward}`TauCeti.RelationalConfiguration.adjArrayEquiv` — the measurable equivalence between
+  configurations of the language of graphs and {name}`Bool`-valued arrays.
 
 ## Main results
 
-* `SimpleGraph.measurableEmbedding_toRelationalConfiguration` — on a countable vertex type, the
-  encoding is a measurable embedding onto the simple-graph configurations
-  (`SimpleGraph.range_toRelationalConfiguration`), which is closed
-  (`SimpleGraph.isClosed_range_toRelationalConfiguration`, from
-  `TauCeti.RelationalConfiguration.isClosed_setOf_isSimpleGraph`);
-* `SimpleGraph.measurableSet_setOf_realize` and
-  `SimpleGraph.measurableSet_setOf_realize_sentenceInf` — on a countable vertex type, infinitary
-  formulas and sentences with countable branching define measurable events on `SimpleGraph V`;
-* `SimpleGraph.measurableSet_setOf_nonempty_iso` — the isomorphism class of any countable graph
-  is a measurable set of graphs;
-* `SimpleGraph.map_comap_toRelationalConfiguration` — a law on configurations concentrated on
-  simple graphs is the encoding of its pullback to simple graphs;
-* `SimpleGraph.toRelationalConfiguration_comap` — encoding a pulled-back graph is restricting its
-  encoding; for laws, `SimpleGraph.map_comap_comap_toRelationalConfiguration` — pulling back to
-  simple graphs commutes with restriction;
-* `TauCeti.RelationalConfiguration.IsSimpleGraph.restrict` — restriction preserves symmetry and
-  irreflexivity, also along non-injective vertex maps;
-* `SimpleGraph.adjArrayEquiv_toRelationalConfiguration` — the array of the configuration of a
-  simple graph is its adjacency array;
-* `SimpleGraph.relationalConfigurationEquiv_comap` and
-  `SimpleGraph.relationalConfigurationEquiv_symm_restrict` — the equivalence commutes with
+* {forward}`SimpleGraph.measurableEmbedding_toRelationalConfiguration` — on a countable vertex type,
+  the encoding is a measurable embedding onto the simple-graph configurations
+  ({forward}`SimpleGraph.range_toRelationalConfiguration`), which is closed
+  ({forward}`SimpleGraph.isClosed_range_toRelationalConfiguration`, from
+  {forward}`TauCeti.RelationalConfiguration.isClosed_setOf_isSimpleGraph`);
+* {forward}`SimpleGraph.measurableSet_setOf_realize` and
+  {forward}`SimpleGraph.measurableSet_setOf_realize_sentenceInf` — on a countable vertex type,
+  infinitary formulas and sentences with countable branching define measurable events on
+  {forward_lean}`SimpleGraph V`;
+* {forward}`SimpleGraph.measurableSet_setOf_nonempty_iso` — the isomorphism class of any countable
+  graph is a measurable set of graphs;
+* {forward}`SimpleGraph.map_comap_toRelationalConfiguration` — a law on configurations concentrated
+  on simple graphs is the encoding of its pullback to simple graphs;
+* {forward}`SimpleGraph.toRelationalConfiguration_comap` — encoding a pulled-back graph is
+  restricting its encoding; for laws,
+  {forward}`SimpleGraph.map_comap_comap_toRelationalConfiguration` — pulling back to simple graphs
+  commutes with restriction;
+* {forward}`TauCeti.RelationalConfiguration.IsSimpleGraph.restrict` — restriction preserves symmetry
+  and irreflexivity, also along non-injective vertex maps;
+* {forward}`SimpleGraph.adjArrayEquiv_toRelationalConfiguration` — the array of the configuration of
+  a simple graph is its adjacency array;
+* {forward}`SimpleGraph.relationalConfigurationEquiv_comap` and
+  {forward}`SimpleGraph.relationalConfigurationEquiv_symm_restrict` — the equivalence commutes with
   restriction in both directions.
 -/
 
@@ -84,10 +91,12 @@ namespace RelationalConfiguration
 
 variable {V W : Type*}
 
-/-- The adjacency atom `adj(u, v)`. -/
+/-- The adjacency atom $`\operatorname{adj}(u, v)`. -/
 def adjAtom (u v : V) : Atom Language.graph V := atom Language.adj ![u, v]
 
-/-- The adjacency atom `adj(u, v)` is the atom of `adj` at the pair `![u, v]`. -/
+/-- The adjacency atom $`\operatorname{adj}(u, v)` is the atom of
+{name (full := FirstOrder.Language.adj)}`adj` at the pair {lean}`![u, v]`.
+-/
 theorem adjAtom_def (u v : V) : adjAtom u v = atom Language.adj ![u, v] := (rfl)
 
 @[simp]
@@ -110,7 +119,7 @@ theorem Atom.induction_adjAtom {motive : Atom Language.graph V → Prop}
     rw [hx]
     exact h (x 0) (x 1)
 
-/-- A configuration of the language of graphs **is a simple graph** when adjacency is symmetric and
+/-- A configuration of the language of graphs *is a simple graph* when adjacency is symmetric and
 false on the diagonal. -/
 def IsSimpleGraph (c : RelationalConfiguration Language.graph V) : Prop :=
   (∀ u v, c.eval (adjAtom u v) = c.eval (adjAtom v u)) ∧ ∀ v, c.eval (adjAtom v v) = false
@@ -163,18 +172,19 @@ theorem ae_isSimpleGraph_map_restrict [Countable V] (f : V → W)
 
 /-! ### Configurations as arrays -/
 
-/-- The structure of the language of graphs in which `adj(u, v)` holds exactly when the array
-`x` is `true` at `(u, v)`. -/
+/-- The structure of the language of graphs in which $`\operatorname{adj}(u, v)` holds exactly when
+the array {lean}`x` is {name}`true` at $`(u, v)`. -/
 @[instance_reducible]
 private def arrayStructure (x : V × V → Bool) : Language.graph.Structure V where
   RelMap | .adj => fun v => x (v 0, v 1) = true
 
-/-- In the structure of an array, `adj` holds at a pair of vertices exactly when the array is
-`true` there. -/
+/-- In the structure of an array, {name (full := FirstOrder.Language.adj)}`adj` holds at a pair of
+vertices exactly when the array is {name}`true` there. -/
 private theorem relMap_adj_arrayStructure (x : V × V → Bool) (v : Fin 2 → V) :
     (arrayStructure x).RelMap .adj v ↔ x (v 0, v 1) = true := Iff.rfl
 
-/-- The configuration of an array: `adj(u, v)` takes the value of the array at `(u, v)`. -/
+/-- The configuration of an array: $`\operatorname{adj}(u, v)` takes the value of the array at
+$`(u, v)`. -/
 private noncomputable def ofArray (x : V × V → Bool) : RelationalConfiguration Language.graph V :=
   @ofStructure Language.graph V (arrayStructure x)
 
@@ -190,9 +200,9 @@ private theorem measurable_ofArray : Measurable (ofArray : (V × V → Bool) →
       simp only [eval_ofArray_adjAtom]
       exact measurable_pi_apply _
 
-/-- **Configurations of the language of graphs are `Bool`-valued arrays**: a configuration is
-determined by its truth values on the adjacency atoms `adj(u, v)`, one for each ordered pair of
-vertices, and these truth values can be prescribed freely. -/
+/-- *Configurations of the language of graphs are {name}`Bool`-valued arrays*: a configuration is
+determined by its truth values on the adjacency atoms $`\operatorname{adj}(u, v)`, one for each
+ordered pair of vertices, and these truth values can be prescribed freely. -/
 noncomputable def adjArrayEquiv : RelationalConfiguration Language.graph V ≃ᵐ (V × V → Bool) where
   toFun c p := c.eval (adjAtom p.1 p.2)
   invFun := ofArray
@@ -247,7 +257,7 @@ theorem isSimpleGraph_toRelationalConfiguration (G : SimpleGraph V) :
   classical
   refine ⟨fun u v => ?_, fun v => ?_⟩ <;> simp [G.adj_comm]
 
-/-- **Simple graphs are the symmetric irreflexive configurations** of the language of graphs, as a
+/-- *Simple graphs are the symmetric irreflexive configurations* of the language of graphs, as a
 measurable equivalence. -/
 def relationalConfigurationEquiv :
     SimpleGraph V ≃ᵐ {c : RelationalConfiguration Language.graph V // IsSimpleGraph c} where
@@ -369,7 +379,7 @@ theorem adjArrayEquiv_toRelationalConfiguration (G : SimpleGraph V) :
 
 /-! ### Compatibility with restriction -/
 
-/-- **Encoding commutes with restriction**: the configuration of a pulled-back graph is the
+/-- *Encoding commutes with restriction*: the configuration of a pulled-back graph is the
 restriction of the configuration. -/
 theorem toRelationalConfiguration_comap (f : V → W) (G : SimpleGraph W) :
     (G.comap f).toRelationalConfiguration = G.toRelationalConfiguration.restrict f := by
@@ -413,7 +423,7 @@ theorem relationalConfigurationEquiv_symm_restrict (f : V → W)
 
 /-! ### Measurable graph events -/
 
-/-- **Measurability of infinitary graph formulas.** On a countable vertex type (finite and empty
+/-- *Measurability of infinitary graph formulas.* On a countable vertex type (finite and empty
 types included), the simple graphs realizing an infinitary formula with countable branching at
 fixed valuations of its free and bound variables form a measurable set. -/
 theorem measurableSet_setOf_realize {ι α : Type*} {n : ℕ} [Countable ι] [Countable V]
@@ -426,9 +436,9 @@ theorem measurableSet_setOf_realize {ι α : Type*} {n : ℕ} [Countable ι] [Co
   convert h using 3
   rw [toStructure_toRelationalConfiguration]
 
-/-- **Measurability of infinitary graph sentences.** On a countable vertex type (finite and empty
+/-- *Measurability of infinitary graph sentences.* On a countable vertex type (finite and empty
 types included), satisfaction of an infinitary sentence with countable branching (in particular of
-any `L_{ω₁ω}` sentence) is a measurable event on `SimpleGraph V`. -/
+any $`L_{\omega_1\omega}` sentence) is a measurable event on {lean}`SimpleGraph V`. -/
 theorem measurableSet_setOf_realize_sentenceInf {ι : Type*} [Countable ι] [Countable V]
     (φ : Language.graph.SentenceInf ι) :
     MeasurableSet {G : SimpleGraph V |
@@ -436,9 +446,10 @@ theorem measurableSet_setOf_realize_sentenceInf {ι : Type*} [Countable ι] [Cou
   simpa only [Language.SentenceInf.realize_def, Language.FormulaInf.realize_def] using
     measurableSet_setOf_realize φ Empty.elim default
 
-/-- **Isomorphism classes of countable graphs are measurable.** The graphs on `V` isomorphic to a
-fixed graph `H` on a countable vertex type form a measurable set. On a countable `V` they are the
-graphs satisfying the Scott sentence of `H`; on an uncountable `V` there are none. -/
+/-- *Isomorphism classes of countable graphs are measurable.* The graphs on {lean}`V` isomorphic to
+a fixed graph {lean}`H` on a countable vertex type form a measurable set. On a countable {lean}`V`
+they are the graphs satisfying the Scott sentence of {lean}`H`; on an uncountable {lean}`V` there
+are none. -/
 theorem measurableSet_setOf_nonempty_iso {W : Type*} [Countable W] (H : SimpleGraph W) :
     MeasurableSet {G : SimpleGraph V | Nonempty (G ≃g H)} := by
   by_cases hV : Countable V

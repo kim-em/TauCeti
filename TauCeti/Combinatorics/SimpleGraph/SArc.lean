@@ -13,74 +13,85 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.Index
 import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.WalkFrom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `s`-arcs and `s`-arc-transitive graphs
+# $`s`-arcs and $`s`-arc-transitive graphs
 
-An `s`-arc of a simple graph is a sequence `v₀, …, v_s` of vertices in which consecutive vertices
-are adjacent and no vertex equals the vertex two places further along, `v_{i-1} ≠ v_{i+1}`: the
-vertex sequence of a walk of length `s` that does not backtrack. The automorphism group `G ≃g G`
-acts on the `s`-arcs, and a graph is `s`-arc-transitive when this action is transitive. For
-`s = 0` and `s = 1` this is vertex- and arc-transitivity. If every vertex has at least two
-neighbours, every `s`-arc extends to an `(s + 1)`-arc, so `(s + 1)`-arc-transitivity implies
-`s`-arc-transitivity. Without that condition it fails: the star `K_{1,3}` is `2`-arc-transitive
-but not arc-transitive.
+An $`s`-arc of a simple graph is a sequence $`v_0, \ldots, v_s` of vertices in which consecutive
+vertices are adjacent and no vertex equals the vertex two places further along,
+$`v_{i-1} \ne v_{i+1}`: the vertex sequence of a walk of length $`s` that does not backtrack. The
+automorphism group $`G \simeq g G` acts on the $`s`-arcs, and a graph is $`s`-arc-transitive when
+this action is transitive. For $`s = 0` and $`s = 1` this is vertex- and arc-transitivity. If every
+vertex has at least two neighbours, every $`s`-arc extends to an $`(s + 1)`-arc, so
+$`(s + 1)`-arc-transitivity implies $`s`-arc-transitivity. Without that condition it fails: the star
+$`K_{1,3}` is $`2`-arc-transitive but not arc-transitive.
 
 ## Main definitions
 
-* `SimpleGraph.IsSArc`: a vertex sequence `Fin (s + 1) → V` is an `s`-arc.
-* `SimpleGraph.sArcs`: the `s`-arcs, as a set of vertex sequences stable under the automorphism
-  group, which therefore acts on them.
-* `SimpleGraph.IsSArcTransitive`: `G ≃g G` acts transitively on the `s`-arcs.
-* `SimpleGraph.sArcStabilizer`: the pointwise stabilizer of an `s`-arc in `G ≃g G`.
+* {forward}`SimpleGraph.IsSArc`: a vertex sequence {forward_lean}`Fin (s + 1) → V` is an $`s`-arc.
+* {forward}`SimpleGraph.sArcs`: the $`s`-arcs, as a set of vertex sequences stable under the
+  automorphism group, which therefore acts on them.
+* {forward}`SimpleGraph.IsSArcTransitive`: $`G \simeq g G` acts transitively on the $`s`-arcs.
+* {forward}`SimpleGraph.sArcStabilizer`: the pointwise stabilizer of an $`s`-arc in $`G \simeq g G`.
 
 ## Main results
 
-* `SimpleGraph.isSArc_iff`, `SimpleGraph.isSArcTransitive_iff`: the two notions unfolded.
-* `SimpleGraph.isSArc_zero`, `SimpleGraph.isSArc_one_iff`: every vertex is a `0`-arc, and a
-  `1`-arc is a pair of adjacent vertices.
-* `SimpleGraph.isSArc_snoc_iff`: when a vertex sequence extended by one vertex is an arc.
-* `SimpleGraph.IsSArc.init`, `SimpleGraph.IsSArc.tail`, `SimpleGraph.IsSArc.rev`: prefix, suffix,
-  and reversal of an `s`-arc.
-* `SimpleGraph.card_sArcs_zero`, `SimpleGraph.mem_sArcStabilizer`,
-  `SimpleGraph.card_aut_eq_card_sArcs_mul_card_sArcStabilizer`, `SimpleGraph.exists_sArc_from`:
-  `0`-arc cardinality, `s`-arc stabilizer membership, orbit-stabilizer for `s`-arc-transitive
-  graphs, and existence of `s`-arcs from any vertex when every vertex has degree at least `2`.
-* `SimpleGraph.IsSArc.exists_isSArc_snoc`: an `s`-arc whose last vertex has at least two
-  neighbours extends to an `(s + 1)`-arc.
-* `SimpleGraph.Embedding.isSArc_comp_iff`, `SimpleGraph.Iso.isSArc_comp_iff`: graph embeddings
-  and isomorphisms preserve and reflect `s`-arcs; in particular `G.sArcs s` is stable under
-  automorphisms.
-* `SimpleGraph.Iso.isSArcTransitive_iff`: `s`-arc-transitivity is invariant under graph
+* {forward}`SimpleGraph.isSArc_iff`, {forward}`SimpleGraph.isSArcTransitive_iff`: the two notions
+  unfolded.
+* {forward}`SimpleGraph.isSArc_zero`, {forward}`SimpleGraph.isSArc_one_iff`: every vertex is a
+  $`0`-arc, and a $`1`-arc is a pair of adjacent vertices.
+* {forward}`SimpleGraph.isSArc_snoc_iff`: when a vertex sequence extended by one vertex is an arc.
+* {forward}`SimpleGraph.IsSArc.init`, {forward}`SimpleGraph.IsSArc.tail`,
+  {forward}`SimpleGraph.IsSArc.rev`: prefix, suffix, and reversal of an $`s`-arc.
+* {name (scope := "TauCeti.Combinatorics.SimpleGraph.SArc.Card")}`SimpleGraph.card_sArcs_zero`,
+  {forward}`SimpleGraph.mem_sArcStabilizer`,
+  {forward}`SimpleGraph.card_aut_eq_card_sArcs_mul_card_sArcStabilizer`,
+  {forward}`SimpleGraph.exists_sArc_from`: $`0`-arc cardinality, $`s`-arc stabilizer membership,
+  orbit-stabilizer for $`s`-arc-transitive graphs, and existence of $`s`-arcs from any vertex when
+  every vertex has degree at least $`2`.
+* {forward}`SimpleGraph.IsSArc.exists_isSArc_snoc`: an $`s`-arc whose last vertex has at least two
+  neighbours extends to an $`(s + 1)`-arc.
+* {forward}`SimpleGraph.Embedding.isSArc_comp_iff`, {forward}`SimpleGraph.Iso.isSArc_comp_iff`:
+  graph embeddings and isomorphisms preserve and reflect $`s`-arcs; in particular
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).sArcs s` is stable under automorphisms.
+* {forward}`SimpleGraph.Iso.isSArcTransitive_iff`: $`s`-arc-transitivity is invariant under graph
   isomorphism.
-* `SimpleGraph.Walk.isSArc_getVert_iff`: the vertex sequence of a walk is an arc exactly when no
-  two consecutive edges of the walk coincide.
-* `SimpleGraph.isSArc_iff_exists_walk`: the `s`-arcs are exactly the vertex sequences of the walks
-  of length `s` without two coinciding consecutive edges.
-* `SimpleGraph.isSArcTransitive_zero_iff`, `SimpleGraph.isSArcTransitive_one_iff` and their
-  conjunction `SimpleGraph.isSArcTransitive_zero_iff_and_one_iff`: `0`-arc-transitivity is
-  vertex-transitivity and `1`-arc-transitivity is arc-transitivity.
-* `SimpleGraph.IsSArcTransitive.of_succ_of_nontrivial`: if every vertex has at least two
-  neighbours, `(s + 1)`-arc-transitivity implies `s`-arc-transitivity.
-* `SimpleGraph.IsSArcTransitive.of_succ`: the same for a locally finite graph in which every
-  vertex has degree at least `2`.
-* `SimpleGraph.IsSArcTransitive.of_le_of_nontrivial`: if every vertex has at least two
-  neighbours, `s`-arc-transitivity implies `t`-arc-transitivity for every `t ≤ s`.
-* `SimpleGraph.IsSArcTransitive.of_le`: the same for a locally finite graph in which every
-  vertex has degree at least `2`.
-* `SimpleGraph.IsSArcTransitive.le_egirth`: **Tutte's girth bound**: a locally finite
-  `s`-arc-transitive graph in which every vertex has degree at least `3` has `2s - 2 ≤ egirth`.
+* {forward}`SimpleGraph.Walk.isSArc_getVert_iff`: the vertex sequence of a walk is an arc exactly
+  when no two consecutive edges of the walk coincide.
+* {forward}`SimpleGraph.isSArc_iff_exists_walk`: the $`s`-arcs are exactly the vertex sequences of
+  the walks of length $`s` without two coinciding consecutive edges.
+* {forward}`SimpleGraph.isSArcTransitive_zero_iff`, {forward}`SimpleGraph.isSArcTransitive_one_iff`
+  and their conjunction {forward}`SimpleGraph.isSArcTransitive_zero_iff_and_one_iff`:
+  $`0`-arc-transitivity is vertex-transitivity and $`1`-arc-transitivity is arc-transitivity.
+* {forward}`SimpleGraph.IsSArcTransitive.of_succ_of_nontrivial`: if every vertex has at least two
+  neighbours, $`(s + 1)`-arc-transitivity implies $`s`-arc-transitivity.
+* {forward}`SimpleGraph.IsSArcTransitive.of_succ`: the same for a locally finite graph in which
+  every vertex has degree at least $`2`.
+* {forward}`SimpleGraph.IsSArcTransitive.of_le_of_nontrivial`: if every vertex has at least two
+  neighbours, $`s`-arc-transitivity implies $`t`-arc-transitivity for every $`t \le s`.
+* {forward}`SimpleGraph.IsSArcTransitive.of_le`: the same for a locally finite graph in which every
+  vertex has degree at least $`2`.
+* {forward}`SimpleGraph.IsSArcTransitive.le_egirth`: *Tutte's girth bound*: a locally finite
+  $`s`-arc-transitive graph in which every vertex has degree at least $`3` has
+  $`2s - 2 \le \operatorname{egirth}`.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, §4.1 and Lemma 4.1.3, p. 60.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, Proposition 17.2,
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Proposition 17.2,
   pp. 131–132.
 
-Adapted from B. Braams, `lean-ASGT`, file `ASGT/GraphSymmetryAndCayleyGraphs/Connectivity.lean`
-(`IsSArc`, `IsSArcTransitive`, `isSArcTransitive_zero_iff_and_one_iff`,
-`IsSArcTransitive.of_succ`), <https://github.com/bjbraams/lean-ASGT>.
+Adapted from B. Braams, [bjbraams/lean-ASGT](https://github.com/bjbraams/lean-ASGT), file
+[ASGT/GraphSymmetryAndCayleyGraphs/Connectivity.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSymmetryAndCayleyGraphs/Connectivity.lean)
+({forward (full := SimpleGraph.IsSArc)}`IsSArc`,
+{forward (full := SimpleGraph.IsSArcTransitive)}`IsSArcTransitive`,
+{forward (full := SimpleGraph.isSArcTransitive_zero_iff_and_one_iff)}`isSArcTransitive_zero_iff_and_one_iff`,
+{forward (full := SimpleGraph.IsSArcTransitive.of_succ)}`IsSArcTransitive.of_succ`),
+{url}`https://github.com/bjbraams/lean-ASGT`.
 -/
 
 public section
@@ -89,42 +100,43 @@ namespace SimpleGraph
 
 variable {V W : Type*} (G : SimpleGraph V) {G' : SimpleGraph W}
 
-/-- An `s`-arc of `G` is a sequence `v₀, …, v_s` of vertices in which consecutive vertices are
-adjacent and each vertex differs from the vertex two places further along,
-`v_{i-1} ≠ v_{i+1}`. -/
+/-- An {lean}`s`-arc of {lean}`G` is a sequence $`v_0, \ldots, v_s` of vertices in which consecutive
+vertices are adjacent and each vertex differs from the vertex two places further along,
+$`v_{i-1} \ne v_{i+1}`. -/
 def IsSArc (s : ℕ) (a : Fin (s + 1) → V) : Prop :=
   (∀ i : Fin s, G.Adj (a i.castSucc) (a i.succ)) ∧
     ∀ i j : Fin (s + 1), (j : ℕ) = i + 2 → a i ≠ a j
 
 variable {G} {s : ℕ} {a : Fin (s + 1) → V}
 
-/-- Unfolding `SimpleGraph.IsSArc`: consecutive vertices are adjacent, and vertices two places
+/-- Unfolding {name}`SimpleGraph.IsSArc`: consecutive vertices are adjacent, and vertices two places
 apart are different. -/
 theorem isSArc_iff : G.IsSArc s a ↔ (∀ i : Fin s, G.Adj (a i.castSucc) (a i.succ)) ∧
     ∀ i j : Fin (s + 1), (j : ℕ) = i + 2 → a i ≠ a j :=
   Iff.rfl
 
-/-- Consecutive vertices of an `s`-arc are adjacent. -/
+/-- Consecutive vertices of an {lean}`s`-arc are adjacent. -/
 theorem IsSArc.adj (ha : G.IsSArc s a) (i : Fin s) : G.Adj (a i.castSucc) (a i.succ) :=
   ha.1 i
 
-/-- Vertices two places apart in an `s`-arc are different. -/
+/-- Vertices two places apart in an {lean}`s`-arc are different. -/
 theorem IsSArc.ne (ha : G.IsSArc s a) {i j : Fin (s + 1)} (hij : (j : ℕ) = i + 2) : a i ≠ a j :=
   ha.2 i j hij
 
-/-- Every single vertex is a `0`-arc. -/
+/-- Every single vertex is a $`0`-arc. -/
 @[simp]
 theorem isSArc_zero (a : Fin 1 → V) : G.IsSArc 0 a :=
   ⟨fun i => i.elim0, fun _ j hij => absurd j.isLt (by omega)⟩
 
-/-- A `1`-arc is a pair of adjacent vertices. -/
+/-- A $`1`-arc is a pair of adjacent vertices. -/
 @[simp]
 theorem isSArc_one_iff (a : Fin 2 → V) : G.IsSArc 1 a ↔ G.Adj (a 0) (a 1) :=
   ⟨fun h => h.adj 0, fun h => ⟨fun i => by rwa [Fin.fin_one_eq_zero i],
     fun _ j hij => absurd j.isLt (by omega)⟩⟩
 
-/-- A vertex sequence extended by one vertex `v` is an arc exactly when the sequence is an arc,
-`v` is adjacent to its last vertex, and `v` differs from the vertex before the last one. -/
+/-- A vertex sequence extended by one vertex {lean}`v` is an arc exactly when the sequence is an
+arc, {lean}`v` is adjacent to its last vertex, and {lean}`v` differs from the vertex before the last
+one. -/
 theorem isSArc_snoc_iff {v : V} : G.IsSArc (s + 1) (Fin.snoc a v) ↔
     G.IsSArc s a ∧ G.Adj (a (Fin.last s)) v ∧ ∀ i : Fin (s + 1), (i : ℕ) + 1 = s → a i ≠ v := by
   -- The adjacency conditions are those of the walk `Fin.snoc a v` from `a 0`.
@@ -145,44 +157,45 @@ theorem isSArc_snoc_iff {v : V} : G.IsSArc (s + 1) (Fin.snoc a v) ↔
     | last => simpa using hne i (by simp only [Fin.val_last, Fin.val_castSucc] at hij; omega)
     | cast j => simpa using ha.ne (by simpa using hij)
 
-/-- A graph embedding maps a vertex sequence to an `s`-arc exactly when the sequence is an
-`s`-arc. -/
+/-- A graph embedding maps a vertex sequence to an {lean}`s`-arc exactly when the sequence is an
+{lean}`s`-arc. -/
 @[simp]
 theorem Embedding.isSArc_comp_iff (f : G ↪g G') : G'.IsSArc s (f ∘ a) ↔ G.IsSArc s a := by
   simp [isSArc_iff, f.injective.ne_iff]
 
-/-- A graph isomorphism maps a vertex sequence to an `s`-arc exactly when the sequence is an
-`s`-arc. -/
+/-- A graph isomorphism maps a vertex sequence to an {lean}`s`-arc exactly when the sequence is an
+{lean}`s`-arc. -/
 @[simp]
 theorem Iso.isSArc_comp_iff (f : G ≃g G') : G'.IsSArc s (f ∘ a) ↔ G.IsSArc s a :=
   f.toEmbedding.isSArc_comp_iff
 
 variable (G) in
-/-- The `s`-arcs of `G`, as a set of vertex sequences stable under the automorphisms of `G`. The
-automorphism group acts on it by `(φ • a) i = φ (a i)`. -/
+/-- The {lean}`s`-arcs of {lean}`G`, as a set of vertex sequences stable under the automorphisms of
+{lean}`G`. The automorphism group acts on it by
+{lean}`∀ (φ : G ≃g G) (a : Fin (s + 1) → V) (i : Fin (s + 1)), (φ • a) i = φ (a i)`. -/
 def sArcs (s : ℕ) : SubMulAction (G ≃g G) (Fin (s + 1) → V) where
   carrier := {a | G.IsSArc s a}
   smul_mem' φ _ ha := (Iso.isSArc_comp_iff φ).2 ha
 
-/-- A vertex sequence lies in `G.sArcs s` exactly when it is an `s`-arc. -/
+/-- A vertex sequence lies in {lean}`G.sArcs s` exactly when it is an {lean}`s`-arc. -/
 @[simp]
 theorem mem_sArcs : a ∈ G.sArcs s ↔ G.IsSArc s a :=
   Iff.rfl
 
 variable (G) in
-/-- A graph is `s`-arc-transitive when its automorphism group acts transitively on its
-`s`-arcs. -/
+/-- A graph is {lean}`s`-arc-transitive when its automorphism group acts transitively on its
+{lean}`s`-arcs. -/
 def IsSArcTransitive (s : ℕ) : Prop :=
   MulAction.IsPretransitive (G ≃g G) (G.sArcs s)
 
-/-- Unfolding `SimpleGraph.IsSArcTransitive`: the automorphism group acts transitively on the
-`s`-arcs. -/
+/-- Unfolding {name}`SimpleGraph.IsSArcTransitive`: the automorphism group acts transitively on the
+{lean}`s`-arcs. -/
 theorem isSArcTransitive_iff_isPretransitive :
     G.IsSArcTransitive s ↔ MulAction.IsPretransitive (G ≃g G) (G.sArcs s) :=
   Iff.rfl
 
-/-- A graph is `s`-arc-transitive exactly when every `s`-arc is carried to every other by an
-automorphism. -/
+/-- A graph is {lean}`s`-arc-transitive exactly when every {lean}`s`-arc is carried to every other
+by an automorphism. -/
 theorem isSArcTransitive_iff : G.IsSArcTransitive s ↔
     ∀ a b : Fin (s + 1) → V, G.IsSArc s a → G.IsSArc s b → ∃ φ : G ≃g G, ⇑φ ∘ a = b := by
   rw [isSArcTransitive_iff_isPretransitive, MulAction.isPretransitive_iff]
@@ -192,7 +205,7 @@ theorem isSArcTransitive_iff : G.IsSArcTransitive s ↔
   · obtain ⟨φ, hφ⟩ := h x y x.property y.property
     exact ⟨φ, by simpa [Subtype.ext_iff, funext_iff] using hφ⟩
 
-/-- `0`-arc-transitivity is vertex-transitivity. -/
+/-- $`0`-arc-transitivity is vertex-transitivity. -/
 theorem isSArcTransitive_zero_iff : G.IsSArcTransitive 0 ↔ G.IsVertexTransitive := by
   rw [isSArcTransitive_iff, isVertexTransitive_iff]
   refine ⟨fun h x y => ?_, fun h a b _ _ => ?_⟩
@@ -201,7 +214,7 @@ theorem isSArcTransitive_zero_iff : G.IsSArcTransitive 0 ↔ G.IsVertexTransitiv
   · obtain ⟨φ, hφ⟩ := h (a 0) (b 0)
     exact ⟨φ, funext fun i => by rw [Fin.fin_one_eq_zero i]; exact hφ⟩
 
-/-- `1`-arc-transitivity is arc-transitivity. -/
+/-- $`1`-arc-transitivity is arc-transitivity. -/
 theorem isSArcTransitive_one_iff : G.IsSArcTransitive 1 ↔ G.IsArcTransitive := by
   rw [isSArcTransitive_iff, isArcTransitive_iff]
   refine ⟨fun h x y x' y' hxy hxy' => ?_, fun h a b ha hb => ?_⟩
@@ -210,7 +223,7 @@ theorem isSArcTransitive_one_iff : G.IsSArcTransitive 1 ↔ G.IsArcTransitive :=
   · obtain ⟨φ, h₀, h₁⟩ := h ((isSArc_one_iff a).1 ha) ((isSArc_one_iff b).1 hb)
     exact ⟨φ, funext fun i => by fin_cases i; exacts [h₀, h₁]⟩
 
-/-- **Godsil–Royle, §4.1.** `0`-arc-transitivity is vertex-transitivity, and `1`-arc-transitivity
+/-- *Godsil–Royle, §4.1.* $`0`-arc-transitivity is vertex-transitivity, and $`1`-arc-transitivity
 is arc-transitivity. -/
 theorem isSArcTransitive_zero_iff_and_one_iff :
     (G.IsSArcTransitive 0 ↔ G.IsVertexTransitive) ∧
@@ -226,11 +239,11 @@ private theorem IsSArcTransitive.of_iso (e : G ≃g G') (h : G.IsSArcTransitive 
   refine ⟨RelIso.relIsoCongr e e φ, funext fun i => ?_⟩
   simpa using congrArg e (congrFun hφ i)
 
-/-- `s`-arc-transitivity is invariant under graph isomorphism. -/
+/-- {lean}`s`-arc-transitivity is invariant under graph isomorphism. -/
 theorem Iso.isSArcTransitive_iff (e : G ≃g G') : G.IsSArcTransitive s ↔ G'.IsSArcTransitive s :=
   ⟨.of_iso e, .of_iso e.symm⟩
 
-/-- An `s`-arc whose last vertex has at least two neighbours extends to an `(s + 1)`-arc. -/
+/-- An {lean}`s`-arc whose last vertex has at least two neighbours extends to an $`(s + 1)`-arc. -/
 theorem IsSArc.exists_isSArc_snoc (ha : G.IsSArc s a)
     (h : (G.neighborSet (a (Fin.last s))).Nontrivial) :
     ∃ v, G.IsSArc (s + 1) (Fin.snoc a v) := by
@@ -240,8 +253,8 @@ theorem IsSArc.exists_isSArc_snoc (ha : G.IsSArc s a)
   rw [hi']
   exact hne.symm
 
-/-- If every vertex has at least two neighbours, an `(s + 1)`-arc-transitive graph is
-`s`-arc-transitive. -/
+/-- If every vertex has at least two neighbours, an $`(s + 1)`-arc-transitive graph is
+{lean}`s`-arc-transitive. -/
 theorem IsSArcTransitive.of_succ_of_nontrivial (h : G.IsSArcTransitive (s + 1))
     (hG : ∀ v, (G.neighborSet v).Nontrivial) : G.IsSArcTransitive s := by
   rw [isSArcTransitive_iff] at h ⊢
@@ -253,15 +266,15 @@ theorem IsSArcTransitive.of_succ_of_nontrivial (h : G.IsSArcTransitive (s + 1))
   obtain ⟨φ, hφ⟩ := h _ _ hv hw
   exact ⟨φ, funext fun i => by simpa using congrFun hφ i.castSucc⟩
 
-/-- **Godsil–Royle, §4.1.** A locally finite `(s + 1)`-arc-transitive graph in which every vertex
-has degree at least `2` is `s`-arc-transitive. The degree condition cannot be dropped: the star
-`K_{1,3}` is `2`-arc-transitive but not arc-transitive. -/
+/-- *Godsil–Royle, §4.1.* A locally finite $`(s + 1)`-arc-transitive graph in which every vertex has
+degree at least $`2` is {lean}`s`-arc-transitive. The degree condition cannot be dropped: the star
+$`K_{1,3}` is $`2`-arc-transitive but not arc-transitive. -/
 theorem IsSArcTransitive.of_succ [G.LocallyFinite] (h : G.IsSArcTransitive (s + 1))
     (hdeg : ∀ v, 2 ≤ G.degree v) : G.IsSArcTransitive s :=
   h.of_succ_of_nontrivial fun v => (neighborSet_nontrivial_iff_one_lt_degree v).2 (hdeg v)
 
-/-- If every vertex has at least two neighbours, an `s`-arc-transitive graph is
-`t`-arc-transitive for every `t ≤ s`. -/
+/-- If every vertex has at least two neighbours, an {lean}`s`-arc-transitive graph is
+{lean}`t`-arc-transitive for every $`t \le s`. -/
 theorem IsSArcTransitive.of_le_of_nontrivial (h : G.IsSArcTransitive s)
     (hG : ∀ v, (G.neighborSet v).Nontrivial) {t : ℕ} (hts : t ≤ s) : G.IsSArcTransitive t := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hts
@@ -269,8 +282,8 @@ theorem IsSArcTransitive.of_le_of_nontrivial (h : G.IsSArcTransitive s)
   | zero => exact h
   | succ k ih => exact ih (h.of_succ_of_nontrivial hG) (by omega)
 
-/-- A locally finite `s`-arc-transitive graph in which every vertex has degree at least `2` is
-`t`-arc-transitive for every `t ≤ s`. -/
+/-- A locally finite {lean}`s`-arc-transitive graph in which every vertex has degree at least $`2`
+is {lean}`t`-arc-transitive for every $`t \le s`. -/
 theorem IsSArcTransitive.of_le [G.LocallyFinite] (h : G.IsSArcTransitive s)
     (hdeg : ∀ v, 2 ≤ G.degree v) {t : ℕ} (hts : t ≤ s) : G.IsSArcTransitive t :=
   h.of_le_of_nontrivial (fun v => (neighborSet_nontrivial_iff_one_lt_degree v).2 (hdeg v)) hts
@@ -289,8 +302,8 @@ theorem isSArc_getVert_iff {u v : V} (p : G.Walk u v) :
 
 end Walk
 
-/-- The `s`-arcs are exactly the vertex sequences of the walks of length `s` in which no two
-consecutive edges coincide. -/
+/-- The {lean}`s`-arcs are exactly the vertex sequences of the walks of length {lean}`s` in which no
+two consecutive edges coincide. -/
 theorem isSArc_iff_exists_walk : G.IsSArc s a ↔
     ∃ p : G.Walk (a 0) (a (Fin.last s)), p.length = s ∧ (∀ i : Fin (s + 1), p.getVert i = a i) ∧
       p.edges.IsChain (· ≠ ·) := by
@@ -304,16 +317,16 @@ theorem isSArc_iff_exists_walk : G.IsSArc s a ↔
   · rw [← hp i, ← hp j, hij]
     exact (p.isChain_ne_edges_iff_getVert_ne.1 hc) i (by have := j.isLt; omega)
 
-/-! ### The girth of an `s`-arc-transitive graph
+/-! ### The girth of an $`s`-arc-transitive graph
 
-Let `c` be a shortest cycle, of length `g`, and `2 ≤ s ≤ g`. The first `s + 1` vertices of `c`
-form an `s`-arc. Replacing its last vertex by a third neighbour of the vertex before gives another
-`s`-arc, and an automorphism `φ` carries the first to the second. The rest of `c` from position
-`s - 1` on and its image under `φ` are then two different paths of length `g - s + 1` between the
-same two vertices. Their union contains a cycle of length at most `2 (g - s + 1)`, so
-`g ≤ 2 (g - s + 1)`. -/
+Let $`c` be a shortest cycle, of length $`g`, and $`2 \le s \le g`. The first $`s + 1` vertices of
+$`c` form an $`s`-arc. Replacing its last vertex by a third neighbour of the vertex before gives
+another $`s`-arc, and an automorphism $`\varphi` carries the first to the second. The rest of $`c`
+from position $`s - 1` on and its image under $`\varphi` are then two different paths of length
+$`g - s + 1` between the same two vertices. Their union contains a cycle of length at most
+$`2 (g - s + 1)`, so $`g \le 2 (g - s + 1)`. -/
 
-/-- On a cycle of length at least `s`, the first `s + 1` vertices form an `s`-arc. -/
+/-- On a cycle of length at least {lean}`s`, the first $`s + 1` vertices form an {lean}`s`-arc. -/
 private theorem Walk.IsCycle.isSArc_getVert {u : V} {c : G.Walk u u} (hc : c.IsCycle)
     (hsg : s ≤ c.length) : G.IsSArc s fun i ↦ c.getVert i :=
   isSArc_iff.2 ⟨fun i ↦ c.adj_getVert_succ (by have := i.isLt; simp only [Fin.val_castSucc]; omega),
@@ -321,8 +334,9 @@ private theorem Walk.IsCycle.isSArc_getVert {u : V} {c : G.Walk u u} (hc : c.IsC
     rw [hij]
     simpa using hc.getVert_sub_one_ne_getVert_add_one (i := i + 1) (by omega)⟩
 
-/-- On a cycle of length at least `s`, the first `s` vertices followed by a neighbour `w` of
-the vertex at position `s - 1`, other than the vertex at position `s - 2`, form an `s`-arc. -/
+/-- On a cycle of length at least {lean}`s`, the first {lean}`s` vertices followed by a neighbour
+{lean}`w` of the vertex at position $`s - 1`, other than the vertex at position $`s - 2`, form an
+{lean}`s`-arc. -/
 private theorem Walk.IsCycle.isSArc_ite {u w : V} {c : G.Walk u u} (hc : c.IsCycle)
     (hsg : s ≤ c.length) (hw : G.Adj (c.getVert (s - 1)) w)
     (hw' : w ≠ c.getVert (s - 2)) :
@@ -339,8 +353,8 @@ private theorem Walk.IsCycle.isSArc_ite {u w : V} {c : G.Walk u u} (hc : c.IsCyc
       exact fun he ↦ hw' he.symm
     · simpa using hc.getVert_sub_one_ne_getVert_add_one (i := i + 1) (by omega)
 
-/-- The key step: if `G` is `s`-arc-transitive of minimum degree at least `3` and has girth `g`,
-then `2s ≤ g + 2`. -/
+/-- The key step: if {lean}`G` is {lean}`s`-arc-transitive of minimum degree at least $`3` and has
+girth {lean}`g`, then $`2s \le g + 2`. -/
 private theorem two_mul_le_add_two_of_egirth_eq [G.LocallyFinite]
     (hs : G.IsSArcTransitive s) (h3 : ∀ v, 3 ≤ G.degree v) {g : ℕ} (hg : G.egirth = g) :
     2 * s ≤ g + 2 := by
@@ -389,10 +403,10 @@ private theorem two_mul_le_add_two_of_egirth_eq [G.LocallyFinite]
   simp only [Walk.length_copy, Walk.length_map, Walk.drop_length] at hlen
   omega
 
-/-- **Tutte's girth bound** (Godsil–Royle, Lemma 4.1.3; Biggs, Proposition 17.2). A locally
-finite `s`-arc-transitive graph in which every vertex has degree at least `3` has extended girth
-at least `2s - 2`; a graph without cycles has `egirth = ⊤`. The degree condition cannot be
-dropped: a cycle graph is `s`-arc-transitive for every `s`. -/
+/-- *Tutte's girth bound* (Godsil–Royle, Lemma 4.1.3; Biggs, Proposition 17.2). A locally finite
+{lean}`s`-arc-transitive graph in which every vertex has degree at least $`3` has extended girth at
+least $`2s - 2`; a graph without cycles has {lean}`egirth = ⊤`. The degree condition cannot be
+dropped: a cycle graph is {lean}`s`-arc-transitive for every {lean}`s`. -/
 theorem IsSArcTransitive.le_egirth [G.LocallyFinite] (hs : G.IsSArcTransitive s)
     (h3 : ∀ v, 3 ≤ G.degree v) : ((2 * s - 2 : ℕ) : ℕ∞) ≤ G.egirth := by
   rcases eq_or_ne G.egirth ⊤ with hg | hg
@@ -403,21 +417,21 @@ theorem IsSArcTransitive.le_egirth [G.LocallyFinite] (hs : G.IsSArcTransitive s)
   omega
 
 
-/-- Dropping the last vertex of an `(s + 1)`-arc gives an `s`-arc. -/
+/-- Dropping the last vertex of an $`(s + 1)`-arc gives an {lean}`s`-arc. -/
 theorem IsSArc.init {s : ℕ} {a : Fin (s + 2) → V} (ha : G.IsSArc (s + 1) a) :
     G.IsSArc s (Fin.init a) := by
   have h := ha
   rw [← Fin.snoc_init_self a] at h
   exact (isSArc_snoc_iff.1 h).1
 
-/-- Dropping the first vertex of an `(s + 1)`-arc gives an `s`-arc. -/
+/-- Dropping the first vertex of an $`(s + 1)`-arc gives an {lean}`s`-arc. -/
 theorem IsSArc.tail {s : ℕ} {a : Fin (s + 2) → V} (ha : G.IsSArc (s + 1) a) :
     G.IsSArc s (fun i => a i.succ) := by
   rw [isSArc_iff]
   refine ⟨fun i => ha.adj i.succ, fun i j hij => ?_⟩
   exact ha.ne (i := i.succ) (j := j.succ) (by simp; omega)
 
-/-- Reversing an `s`-arc gives an `s`-arc. -/
+/-- Reversing an {lean}`s`-arc gives an {lean}`s`-arc. -/
 theorem IsSArc.rev {s : ℕ} {a : Fin (s + 1) → V} (ha : G.IsSArc s a) :
     G.IsSArc s (fun i => a i.rev) := by
   rw [isSArc_iff]
@@ -429,18 +443,18 @@ theorem IsSArc.rev {s : ℕ} {a : Fin (s + 1) → V} (ha : G.IsSArc s a) :
   · intro heq
     exact ha.ne (i := j.rev) (j := i.rev) (by simp [Fin.rev]; omega) heq.symm
 
-/-- The pointwise stabilizer of an `s`-arc. -/
+/-- The pointwise stabilizer of an {lean}`s`-arc. -/
 def sArcStabilizer (G : SimpleGraph V) {s : ℕ} (a : G.sArcs s) : Subgroup (G ≃g G) :=
   MulAction.stabilizer (G ≃g G) a
 
-/-- An automorphism stabilizes an `s`-arc iff it fixes each of its vertices. -/
+/-- An automorphism stabilizes an {lean}`s`-arc iff it fixes each of its vertices. -/
 @[simp]
 theorem mem_sArcStabilizer {s : ℕ} {a : G.sArcs s} {φ : G ≃g G} :
     φ ∈ G.sArcStabilizer a ↔ ∀ i, φ (a.val i) = a.val i := by
   rw [sArcStabilizer, MulAction.mem_stabilizer_iff]
   simp [Subtype.ext_iff, funext_iff]
 
-/-- Orbit-stabilizer for `s`-arcs of an `s`-arc-transitive graph. -/
+/-- Orbit-stabilizer for {lean}`s`-arcs of an {lean}`s`-arc-transitive graph. -/
 theorem card_aut_eq_card_sArcs_mul_card_sArcStabilizer {s : ℕ}
     (hs : G.IsSArcTransitive s) (a : G.sArcs s) :
     Nat.card (G ≃g G) = Nat.card (G.sArcs s) * Nat.card (G.sArcStabilizer a) := by
@@ -449,8 +463,8 @@ theorem card_aut_eq_card_sArcs_mul_card_sArcStabilizer {s : ℕ}
   rw [sArcStabilizer, ← Subgroup.card_mul_index (MulAction.stabilizer (G ≃g G) a),
     MulAction.index_stabilizer_of_transitive, mul_comm]
 
-/-- In a locally finite graph where every vertex has degree at least `2`, there exists an
-`s`-arc starting at any vertex. -/
+/-- In a locally finite graph where every vertex has degree at least $`2`, there exists an
+{lean}`s`-arc starting at any vertex. -/
 theorem exists_sArc_from [G.LocallyFinite] (hdeg : ∀ v, 2 ≤ G.degree v) (v : V) :
     ∀ s, ∃ a : Fin (s + 1) → V, G.IsSArc s a ∧ a 0 = v := by
   intro s

@@ -6,47 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect matchings of regular bipartite simple graphs
 
-This file proves the classical consequences of Hall's theorem for `k`-regular bipartite simple
+This file proves the classical consequences of Hall's theorem for $`k`-regular bipartite simple
 graphs:
 
-* if `k ≠ 0`, there is a perfect matching, and the two sides of any bipartition are in bijection;
-* for every `k`, the edge set is the disjoint union of `k` perfect matchings.
+* if $`k \ne 0`, there is a perfect matching, and the two sides of any bipartition are in bijection;
+* for every $`k`, the edge set is the disjoint union of $`k` perfect matchings.
 
-When `k = 0` the graph has no edges and the family of perfect matchings is empty; no perfect
+When $`k = 0` the graph has no edges and the family of perfect matchings is empty; no perfect
 matching need exist, since an isolated vertex is matched by none. The vertex type may be
 infinite: the graph only needs to be locally finite, as in Mathlib's Hall theorem for bipartite
 graphs.
 
 ## Main results
 
-* `SimpleGraph.IsRegularOfDegree.ncard_le_ncard_iUnion_neighborSet`: Hall's condition in a
-  `k`-regular graph with `k ≠ 0`.
-* `SimpleGraph.IsRegularOfDegree.exists_isPerfectMatching`: a `k`-regular bipartite graph with
-  `k ≠ 0` has a perfect matching.
-* `SimpleGraph.IsRegularOfDegree.nonempty_equiv_of_isBipartiteWith`: the two sides of a
-  `k`-regular bipartite graph with `k ≠ 0` are in bijection.
-* `SimpleGraph.Subgraph.IsPerfectMatching.isRegularOfDegree_deleteEdges`: deleting a perfect
-  matching from a `(k + 1)`-regular graph leaves a `k`-regular graph.
-* `SimpleGraph.IsRegularOfDegree.exists_perfectMatching_decomposition`: the edge set of a
-  `k`-regular bipartite graph is the disjoint union of `k` perfect matchings.
+* {forward}`SimpleGraph.IsRegularOfDegree.ncard_le_ncard_iUnion_neighborSet`: Hall's condition in a
+  $`k`-regular graph with $`k \ne 0`.
+* {forward}`SimpleGraph.IsRegularOfDegree.exists_isPerfectMatching`: a $`k`-regular bipartite graph
+  with $`k \ne 0` has a perfect matching.
+* {forward}`SimpleGraph.IsRegularOfDegree.nonempty_equiv_of_isBipartiteWith`: the two sides of a
+  $`k`-regular bipartite graph with $`k \ne 0` are in bijection.
+* {forward}`SimpleGraph.Subgraph.IsPerfectMatching.isRegularOfDegree_deleteEdges`: deleting a
+  perfect matching from a $`(k + 1)`-regular graph leaves a $`k`-regular graph.
+* {forward}`SimpleGraph.IsRegularOfDegree.exists_perfectMatching_decomposition`: the edge set of a
+  $`k`-regular bipartite graph is the disjoint union of $`k` perfect matchings.
 
 ## Implementation notes
 
-In a locally finite graph in which every vertex has degree `k ≠ 0`, a finite vertex set `S` has at
-least `|S|` neighbours: the `k * |S|` adjacent pairs with first vertex in `S` are among the
-`k * |N(S)|` adjacent pairs with second vertex in the neighbourhood `N(S)`. Mathlib's
-`SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le` then gives a perfect matching. Deleting
-it lowers every degree by one, which gives the decomposition by induction on `k`.
+In a locally finite graph in which every vertex has degree $`k \ne 0`, a finite vertex set $`S` has
+at least $`|S|` neighbours: the $`k \cdot |S|` adjacent pairs with first vertex in $`S` are among
+the $`k \cdot |N(S)|` adjacent pairs with second vertex in the neighbourhood $`N(S)`. Mathlib's
+{name}`SimpleGraph.exists_isPerfectMatching_of_forall_ncard_le` then gives a perfect matching.
+Deleting it lowers every degree by one, which gives the decomposition by induction on $`k`.
 
 ## References
 
-* D. Kőnig, *Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat. Természett.
+* D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat. Természett.
   Ért. 34 (1916).
-* R. Diestel, *Graph Theory*, 5th ed., Springer, 2017, Section 2.1.
+* R. Diestel, _Graph Theory_, 5th ed., Springer, 2017, Section 2.1.
 -/
 
 public section
@@ -57,9 +60,9 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {k : ℕ}
 
-/-- **Hall's condition in a regular graph.** In a locally finite graph in which every vertex has
-degree `k ≠ 0`, every vertex set `s` has at least as many neighbours as elements. Infinite sets
-satisfy this trivially, since their `ncard` is zero. -/
+/-- *Hall's condition in a regular graph.* In a locally finite graph in which every vertex has
+degree $`k \ne 0`, every vertex set {lean}`s` has at least as many neighbours as elements. Infinite
+sets satisfy this trivially, since their {name}`Set.ncard` is zero. -/
 theorem IsRegularOfDegree.ncard_le_ncard_iUnion_neighborSet [G.LocallyFinite]
     (hG : G.IsRegularOfDegree k) (hk : k ≠ 0) (s : Set V) :
     s.ncard ≤ (⋃ x ∈ s, G.neighborSet x).ncard := by
@@ -79,15 +82,15 @@ theorem IsRegularOfDegree.ncard_le_ncard_iUnion_neighborSet [G.LocallyFinite]
   · rw [← hG.degree_eq b, ← card_neighborFinset_eq_degree]
     exact card_le_card fun x hx ↦ (mem_neighborFinset ..).2 ((mem_bipartiteBelow G.Adj).1 hx).2.symm
 
-/-- A locally finite `k`-regular bipartite graph with `k ≠ 0` has a perfect matching. -/
+/-- A locally finite {lean}`k`-regular bipartite graph with $`k \ne 0` has a perfect matching. -/
 theorem IsRegularOfDegree.exists_isPerfectMatching [G.LocallyFinite]
     (hG : G.IsRegularOfDegree k) (hk : k ≠ 0) (hbip : G.IsBipartite) :
     ∃ M : G.Subgraph, M.IsPerfectMatching :=
   let ⟨_, _, hst⟩ := hbip.exists_isBipartiteWith
   exists_isPerfectMatching_of_forall_ncard_le hst (hG.ncard_le_ncard_iUnion_neighborSet hk)
 
-/-- The two sides of a bipartition of a locally finite `k`-regular graph with `k ≠ 0` are in
-bijection. -/
+/-- The two sides of a bipartition of a locally finite {lean}`k`-regular graph with $`k \ne 0` are
+in bijection. -/
 theorem IsRegularOfDegree.nonempty_equiv_of_isBipartiteWith [G.LocallyFinite]
     (hG : G.IsRegularOfDegree k) (hk : k ≠ 0) {s t : Set V} (hst : G.IsBipartiteWith s t) :
     Nonempty (s ≃ t) :=
@@ -95,8 +98,8 @@ theorem IsRegularOfDegree.nonempty_equiv_of_isBipartiteWith [G.LocallyFinite]
     exists_bijective_of_forall_ncard_le hst (hG.ncard_le_ncard_iUnion_neighborSet hk)
   ⟨.ofBijective f hf⟩
 
-/-- The two sides of a bipartition of a locally finite `k`-regular graph with `k ≠ 0` have the
-same number of elements. -/
+/-- The two sides of a bipartition of a locally finite {lean}`k`-regular graph with $`k \ne 0` have
+the same number of elements. -/
 theorem IsRegularOfDegree.ncard_eq_of_isBipartiteWith [G.LocallyFinite]
     (hG : G.IsRegularOfDegree k) (hk : k ≠ 0) {s t : Set V} (hst : G.IsBipartiteWith s t) :
     s.ncard = t.ncard := by
@@ -120,8 +123,8 @@ theorem degree_deleteEdges_add_one [G.LocallyFinite] [(G.deleteEdges M.edgeSet).
   rw [← ncard_neighborSet, ← ncard_neighborSet, this,
     Set.ncard_sdiff_singleton_add_one (M.adj_sub hw)]
 
-/-- Deleting the edges of a perfect matching from a `(k + 1)`-regular graph leaves a `k`-regular
-graph. -/
+/-- Deleting the edges of a perfect matching from a $`(k + 1)`-regular graph leaves a
+{lean}`k`-regular graph. -/
 theorem isRegularOfDegree_deleteEdges [G.LocallyFinite]
     [(G.deleteEdges M.edgeSet).LocallyFinite] (hG : G.IsRegularOfDegree (k + 1))
     (hM : M.IsPerfectMatching) :
@@ -130,9 +133,9 @@ theorem isRegularOfDegree_deleteEdges [G.LocallyFinite]
 
 end Subgraph.IsPerfectMatching
 
-/-- **Perfect matching decomposition.** The edge set of a locally finite `k`-regular bipartite
-graph is the disjoint union of the edge sets of `k` perfect matchings. When `k = 0` the graph has
-no edges and the family is empty. -/
+/-- *Perfect matching decomposition.* The edge set of a locally finite {lean}`k`-regular bipartite
+graph is the disjoint union of the edge sets of {lean}`k` perfect matchings. When $`k = 0` the graph
+has no edges and the family is empty. -/
 theorem IsRegularOfDegree.exists_perfectMatching_decomposition [G.LocallyFinite]
     (hG : G.IsRegularOfDegree k) (hbip : G.IsBipartite) :
     ∃ M : Fin k → G.Subgraph, (∀ i, (M i).IsPerfectMatching) ∧

@@ -11,46 +11,51 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Rank
 import TauCeti.LinearAlgebra.Matrix.SecularEquation
 import TauCeti.LinearAlgebra.Matrix.Symmetric.PrincipalRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star sets and star complements
 
-Let `G` be a finite simple graph with real adjacency matrix `A`, and let `θ` be a real number of
-multiplicity `k` in the adjacency spectrum. A set `X` of vertices is a *star set* for `θ` if
-`|X| = k` and `θ` is not an eigenvalue of the induced graph `G - X` on the complement of `X`,
-the *star complement*. Write `A_X` for the principal block of `A` on `X`, `B` for the block with
-rows in `X` and columns in `Xᶜ`, and `C` for the principal block on `Xᶜ`.
+Let $`G` be a finite simple graph with real adjacency matrix $`A`, and let $`\theta` be a real
+number of multiplicity $`k` in the adjacency spectrum. A set $`X` of vertices is a _star set_ for
+$`\theta` if $`|X| = k` and $`\theta` is not an eigenvalue of the induced graph $`G - X` on the
+complement of $`X`, the _star complement_. Write $`A_X` for the principal block of $`A` on $`X`,
+$`B` for the block with rows in $`X` and columns in $`X^c`, and $`C` for the principal block on
+$`X^c`.
 
-When `θ I - C` is invertible, `θ I - A` has rank `|Xᶜ|` plus the rank of the Schur complement
-`θ I - A_X - B (θ I - C)⁻¹ Bᵀ`, by Guttman's rank formula; since the multiplicity of `θ` is the
-nullity of `θ I - A`, `X` is a star set exactly when this Schur complement vanishes. Then a
-`θ`-eigenvector is determined by its restriction `x` to `X`, which is arbitrary, and its
-restriction to `Xᶜ` is `(θ I - C)⁻¹ Bᵀ x`; in particular the graph is determined by its star
-complement and by the edges between `X` and `Xᶜ`. Star sets exist for every `θ`: `θ I - A` is
-symmetric, so it has a nonsingular principal submatrix whose order is its rank, and the
-complement of its index set is a star set.
+When $`\theta I - C` is invertible, $`\theta I - A` has rank $`|X^c|` plus the rank of the Schur
+complement $`\theta I - A_X - B (\theta I - C)^{-1} B^T`, by Guttman's rank formula; since the
+multiplicity of $`\theta` is the nullity of $`\theta I - A`, $`X` is a star set exactly when this
+Schur complement vanishes. Then a $`\theta`-eigenvector is determined by its restriction $`x` to
+$`X`, which is arbitrary, and its restriction to $`X^c` is $`(\theta I - C)^{-1} B^T x`; in
+particular the graph is determined by its star complement and by the edges between $`X` and $`X^c`.
+Star sets exist for every $`\theta`: $`\theta I - A` is symmetric, so it has a nonsingular principal
+submatrix whose order is its rank, and the complement of its index set is a star set.
 
 ## Main definitions
 
-* `SimpleGraph.adjBlock`: the block of the real adjacency matrix with rows in `X` and columns in
-  `Y`.
-* `SimpleGraph.IsStarSet`: `X` is a star set for `θ`.
+* {forward}`SimpleGraph.adjBlock`: the block of the real adjacency matrix with rows in $`X` and
+  columns in $`Y`.
+* {forward}`SimpleGraph.IsStarSet`: $`X` is a star set for $`\theta`.
 
 ## Main results
 
-* `SimpleGraph.isStarSet_iff`: the star-complement identity; `X` is a star set for `θ` if and only
-  if `θ` is not an eigenvalue of `C` and `θ I - A_X = B (θ I - C)⁻¹ Bᵀ`.
-* `SimpleGraph.IsStarSet.mulVec_eq_smul_iff`: the `θ`-eigenvectors over a star set.
-* `SimpleGraph.adj_eq_of_isStarSet`: the reconstruction theorem; two graphs with a common star set
-  for `θ`, the same star complement and the same edges between the star set and its complement
-  are equal.
-* `SimpleGraph.exists_isStarSet`: every real number has a star set.
-* `SimpleGraph.isStarSet_empty_iff`: the empty set is a star set for `θ` exactly when `θ` is not
-  an adjacency eigenvalue.
+* {forward}`SimpleGraph.isStarSet_iff`: the star-complement identity; $`X` is a star set for
+  $`\theta` if and only if $`\theta` is not an eigenvalue of $`C` and
+  $`\theta I - A_X = B (\theta I - C)^{-1} B^T`.
+* {forward}`SimpleGraph.IsStarSet.mulVec_eq_smul_iff`: the $`\theta`-eigenvectors over a star set.
+* {forward}`SimpleGraph.adj_eq_of_isStarSet`: the reconstruction theorem; two graphs with a common
+  star set for $`\theta`, the same star complement and the same edges between the star set and its
+  complement are equal.
+* {forward}`SimpleGraph.exists_isStarSet`: every real number has a star set.
+* {forward}`SimpleGraph.isStarSet_empty_iff`: the empty set is a star set for $`\theta` exactly when
+  $`\theta` is not an adjacency eigenvalue.
 
 ## References
 
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   London Mathematical Society Student Texts 75, Cambridge University Press (2010), §5.1,
   Proposition 5.1.1 and Theorem 5.1.7, pp. 136–141.
 -/
@@ -63,8 +68,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The block of the real adjacency matrix of `G` with rows indexed by `X` and columns indexed by
-`Y`. -/
+/-- The block of the real adjacency matrix of {lean}`G` with rows indexed by {lean}`X` and columns
+indexed by {lean}`Y`. -/
 noncomputable def adjBlock (X Y : Finset V) : Matrix X Y ℝ :=
   (G.adjMatrix ℝ).submatrix (↑) (↑)
 
@@ -79,9 +84,9 @@ theorem transpose_adjBlock (X Y : Finset V) : (G.adjBlock X Y)ᵀ = G.adjBlock Y
 
 variable [Fintype V] [DecidableEq V]
 
-/-- `X` is a **star set** for `θ` if its size is the multiplicity of `θ` in the adjacency
-spectrum and `θ` is not an adjacency eigenvalue of the graph induced on the complement of `X`,
-the **star complement**. -/
+/-- {lean}`X` is a *star set* for {lean}`θ` if its size is the multiplicity of {lean}`θ` in the
+adjacency spectrum and {lean}`θ` is not an adjacency eigenvalue of the graph induced on the
+complement of {lean}`X`, the *star complement*. -/
 def IsStarSet (θ : ℝ) (X : Finset V) : Prop :=
   #X = G.adjSpectrum.count θ ∧ θ ∉ (G.induce (↑Xᶜ : Set V)).adjSpectrum
 
@@ -103,7 +108,7 @@ section Blocks
 
 variable {G}
 
-/-- The vertex type split into the complement of `X` and `X`. -/
+/-- The vertex type split into the complement of {lean}`X` and {lean}`X`. -/
 private noncomputable def blockEquiv (X : Finset V) : (↥Xᶜ ⊕ ↥X) ≃ V :=
   (Equiv.sumCongr (Equiv.refl _) (Equiv.subtypeEquivRight fun _ ↦ by simp)).trans
     (Equiv.sumCompl (· ∈ Xᶜ))
@@ -114,7 +119,7 @@ private theorem blockEquiv_inl (X : Finset V) (x : ↥Xᶜ) : blockEquiv X (Sum.
 @[simp]
 private theorem blockEquiv_inr (X : Finset V) (x : X) : blockEquiv X (Sum.inr x) = x := (rfl)
 
-/-- `θ I - A` in block form for the splitting of the vertices into `Xᶜ` and `X`. -/
+/-- $`\theta I - A` in block form for the splitting of the vertices into $`X^c` and {lean}`X`. -/
 private theorem submatrix_blockEquiv (θ : ℝ) (X : Finset V) :
     (θ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ).submatrix (blockEquiv X) (blockEquiv X) =
       fromBlocks (θ • 1 - G.adjBlock Xᶜ Xᶜ) (-G.adjBlock Xᶜ X) (-G.adjBlock X Xᶜ)
@@ -126,9 +131,9 @@ private theorem submatrix_blockEquiv (θ : ℝ) (X : Finset V) :
   · simp [(hne _ _).symm]
   · simp [Matrix.one_apply]
 
-/-- **Guttman's rank formula for `θ I - A`.** If `θ` is not an eigenvalue of the block `C` of the
-complement of `X`, the rank of `θ I - A` is `|Xᶜ|` plus the rank of the Schur complement
-`θ I - A_X - B (θ I - C)⁻¹ Bᵀ`. -/
+/-- *Guttman's rank formula for $`\theta I - A`.* If {lean}`θ` is not an eigenvalue of the block
+$`C` of the complement of {lean}`X`, the rank of $`\theta I - A` is $`|X^c|` plus the rank of the
+Schur complement $`\theta I - A_X - B (\theta I - C)^{-1} B^T`. -/
 private theorem rank_smul_one_sub_adjMatrix {θ : ℝ} {X : Finset V}
     (hC : IsUnit (θ • (1 : Matrix ↥Xᶜ ↥Xᶜ ℝ) - G.adjBlock Xᶜ Xᶜ).det) :
     (θ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ).rank = #Xᶜ +
@@ -141,9 +146,9 @@ private theorem rank_smul_one_sub_adjMatrix {θ : ℝ} {X : Finset V}
     rank_of_isUnit _ ((isUnit_iff_isUnit_det _).2 hC), Fintype.card_coe]
   simp [Matrix.neg_mul, Matrix.mul_neg]
 
-/-- `θ I - A` acting on `v`, in block form: `(θ I - A) v = 0` exactly when
-`(θ I - C) y = Bᵀ x` and `(θ I - A_X) x = B y`, where `x` and `y` are the restrictions of `v` to
-`X` and to `Xᶜ`. -/
+/-- $`\theta I - A` acting on {lean}`v`, in block form: $`(\theta I - A) v = 0` exactly when
+$`(\theta I - C) y = B^T x` and $`(\theta I - A_X) x = B y`, where $`x` and $`y` are the
+restrictions of {lean}`v` to {lean}`X` and to $`X^c`. -/
 private theorem mulVec_eq_smul_iff_blocks {θ : ℝ} {X : Finset V} (v : V → ℝ) :
     G.adjMatrix ℝ *ᵥ v = θ • v ↔
       (θ • 1 - G.adjBlock Xᶜ Xᶜ) *ᵥ (fun x : ↥Xᶜ ↦ v x) =
@@ -166,9 +171,10 @@ private theorem mulVec_eq_smul_iff_blocks {θ : ℝ} {X : Finset V} (v : V → �
 
 end Blocks
 
-/-- **The star-complement identity.** With `A_X`, `B = adjBlock X Xᶜ` and `C = adjBlock Xᶜ Xᶜ` the
-blocks of the adjacency matrix, `X` is a star set for `θ` if and only if `θ` is not an eigenvalue
-of `C` and `θ I - A_X = B (θ I - C)⁻¹ Bᵀ`. -/
+/-- *The star-complement identity.* With $`A_X`, $`B = \operatorname{adjBlock}(X, X^c)` and
+$`C = \operatorname{adjBlock}(X^c, X^c)` the blocks of the adjacency matrix, {lean}`X` is a star set
+for {lean}`θ` if and only if {lean}`θ` is not an eigenvalue of $`C` and
+$`\theta I - A_X = B (\theta I - C)^{-1} B^T`. -/
 theorem isStarSet_iff (θ : ℝ) (X : Finset V) :
     G.IsStarSet θ X ↔
       θ ∉ spectrum ℝ (G.adjBlock Xᶜ Xᶜ) ∧
@@ -187,9 +193,10 @@ theorem isStarSet_iff (θ : ℝ) (X : Finset V) :
 
 variable {G}
 
-/-- **The eigenspace over a star set.** If `X` is a star set for `θ`, a vector `v` is a
-`θ`-eigenvector of the adjacency matrix exactly when its restriction to `Xᶜ` is `(θ I - C)⁻¹ Bᵀ`
-applied to its restriction to `X`; the restriction to `X` is arbitrary. -/
+/-- *The eigenspace over a star set.* If {lean}`X` is a star set for {lean}`θ`, a vector {lean}`v`
+is a {lean}`θ`-eigenvector of the adjacency matrix exactly when its restriction to $`X^c` is
+$`(\theta I - C)^{-1} B^T` applied to its restriction to {lean}`X`; the restriction to {lean}`X` is
+arbitrary. -/
 theorem IsStarSet.mulVec_eq_smul_iff {θ : ℝ} {X : Finset V} (hX : G.IsStarSet θ X)
     (v : V → ℝ) :
     G.adjMatrix ℝ *ᵥ v = θ • v ↔
@@ -207,9 +214,9 @@ theorem IsStarSet.mulVec_eq_smul_iff {θ : ℝ} {X : Finset V} (hX : G.IsStarSet
     rw [hid, h]
     simp only [mulVec_mulVec, Matrix.mul_assoc]
 
-/-- **The reconstruction theorem.** Two graphs on `V` with a common star set `X` for `θ`, the same
-edges inside the star complement `Xᶜ` and the same edges between `X` and `Xᶜ` are equal: the
-edges inside `X` are determined by the star-complement identity. -/
+/-- *The reconstruction theorem.* Two graphs on {lean}`V` with a common star set {lean}`X` for
+{lean}`θ`, the same edges inside the star complement $`X^c` and the same edges between {lean}`X` and
+$`X^c` are equal: the edges inside {lean}`X` are determined by the star-complement identity. -/
 theorem adj_eq_of_isStarSet {G' : SimpleGraph V} [DecidableRel G'.Adj] {θ : ℝ}
     {X : Finset V} (hG : G.IsStarSet θ X) (hG' : G'.IsStarSet θ X)
     (hC : ∀ x y, x ∉ X → y ∉ X → (G.Adj x y ↔ G'.Adj x y))
@@ -236,8 +243,9 @@ theorem adj_eq_of_isStarSet {G' : SimpleGraph V} [DecidableRel G'.Adj] {θ : ℝ
   · exact hC x y hx hy
 
 variable (G) in
-/-- **Star sets exist.** Every real number `θ` has a star set: the complement of the index set of
-a nonsingular principal submatrix of `θ I - A` whose order is the rank of `θ I - A`. -/
+/-- *Star sets exist.* Every real number {lean}`θ` has a star set: the complement of the index set
+of a nonsingular principal submatrix of $`\theta I - A` whose order is the rank of $`\theta I - A`.
+-/
 theorem exists_isStarSet (θ : ℝ) : ∃ X, G.IsStarSet θ X := by
   have hM : (θ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ).IsSymm :=
     (isSymm_one.smul θ).sub G.isSymm_adjMatrix
@@ -250,7 +258,8 @@ theorem exists_isStarSet (θ : ℝ) : ∃ X, G.IsStarSet θ X := by
     simp [Matrix.one_apply]
 
 variable (G) in
-/-- The empty set is a star set for `θ` exactly when `θ` is not an adjacency eigenvalue. -/
+/-- The empty set is a star set for {lean}`θ` exactly when {lean}`θ` is not an adjacency eigenvalue.
+-/
 theorem isStarSet_empty_iff {θ : ℝ} : G.IsStarSet θ ∅ ↔ θ ∉ G.adjSpectrum := by
   -- the star complement of `∅` is a copy of `G`
   let e : G.induce (↑(∅ᶜ : Finset V) : Set V) ≃g G :=
@@ -258,7 +267,7 @@ theorem isStarSet_empty_iff {θ : ℝ} : G.IsStarSet θ ∅ ↔ θ ∉ G.adjSpec
       map_rel_iff' := Iff.rfl }
   rw [isStarSet_def, e.adjSpectrum_eq, card_empty, eq_comm, Multiset.count_eq_zero, and_self]
 
-/-- A star set for `θ` is empty exactly when `θ` is not an adjacency eigenvalue. -/
+/-- A star set for {lean}`θ` is empty exactly when {lean}`θ` is not an adjacency eigenvalue. -/
 theorem IsStarSet.eq_empty_iff {θ : ℝ} {X : Finset V} (hX : G.IsStarSet θ X) :
     X = ∅ ↔ θ ∉ G.adjSpectrum := by
   rw [← card_eq_zero, hX.1, Multiset.count_eq_zero]

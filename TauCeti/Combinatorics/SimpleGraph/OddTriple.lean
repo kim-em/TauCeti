@@ -12,37 +12,41 @@ import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Finset.Sym
 import TauCeti.Order.Hom.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triples spanning an odd number of edges
 
-`G.oddTripleSet` is the set of three-element vertex sets spanning an odd number of edges of `G`;
-on a finite vertex type, `G.oddTripleFinset` enumerates this set. Reading `G` as a binary
+{forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).oddTripleSet` is the set of three-element
+vertex sets spanning an odd number of edges of $`G`; on a finite vertex type,
+{forward}`SimpleGraph.oddTripleFinset` of $`G` enumerates this set. Reading $`G` as a binary
 one-cochain on the full simplex on its vertices, these are the two-dimensional faces on which the
-coboundary is nonzero. Their number is the size of the coboundary of `G`. They need not be triangles
-of `G` in the sense of `G.cliqueFinset 3`: a triple spanning a single edge is odd.
-On a linearly ordered vertex type,
-`SimpleGraph.card_filter_lt_xor_adj_triple_eq_card_powersetCard_three_odd` identifies these
-three-element sets bijectively with the strictly increasing triples `(u, v, w)` satisfying
-`Xor (G.Adj u v) (Xor (G.Adj v w) (G.Adj w u))`.
+coboundary is nonzero. Their number is the size of the coboundary of $`G`. They need not be
+triangles of $`G` in the sense of $`\operatorname{cliqueFinset}(G, 3)`: a triple spanning a single
+edge is odd. On a linearly ordered vertex type,
+{forward}`SimpleGraph.card_filter_lt_xor_adj_triple_eq_card_powersetCard_three_odd` identifies these
+three-element sets bijectively with the strictly increasing triples $`(u, v, w)` satisfying
+$`\operatorname{Adj}_G(u, v) \oplus (\operatorname{Adj}_G(v, w) \oplus \operatorname{Adj}_G(w, u))`.
 
-For any vertex type, `SimpleGraph.sum_powersetCard_ncard_edgeSet_inter_sym2` counts edges
-spanned by the `k`-element subsets of a finite vertex set `s`: each edge spanned by `s` is
-counted `(#s - 2).choose (k - 2)` times. On the whole of a finite vertex type at `k = 3`,
-this gives the factor `card V - 2` for triples.
+For any vertex type, {forward}`SimpleGraph.sum_powersetCard_ncard_edgeSet_inter_sym2` counts edges
+spanned by the $`k`-element subsets of a finite vertex set $`s`: each edge spanned by $`s` is
+counted $`\binom{\#s - 2}{k - 2}` times. On the whole of a finite vertex type at $`k = 3`,
+this gives the factor $`\operatorname{card} V - 2` for triples.
 
-`SimpleGraph.isTwoGraph_oddTripleFinset` proves `Finset.IsTwoGraph` for the odd triples of a graph
-using `SimpleGraph.sum_powersetCard_three_card_edgeFinset_inter_sym2`, a local double count of
-edges spanned by triples.
+{forward}`SimpleGraph.isTwoGraph_oddTripleFinset` proves {name}`Finset.IsTwoGraph` for the odd
+triples of a graph using {forward}`SimpleGraph.sum_powersetCard_three_card_edgeFinset_inter_sym2`, a
+local double count of edges spanned by triples.
 
 The main counting identity expresses the number of these triples in terms of vertex degrees:
-`#G.oddTripleFinset + 2 * ∑ v, (G.degree v).choose 2 = (card V - 2) * #G.edgeFinset +
-4 * #(G.cliqueFinset 3)`. It follows from two double counts over all triples: every edge lies
-in `card V - 2` triples, and every pair of edges at a common vertex spans exactly one triple.
-For a triangle-free graph, such as a bipartite one, the clique term vanishes.
+$`\#\operatorname{oddTripleFinset}(G) + 2 \sum_{v} \binom{\operatorname{degree}(G, v)}{2} = (\operatorname{card} V - 2) \cdot \#\operatorname{edgeFinset}(G) + 4 \cdot \#\operatorname{cliqueFinset}(G, 3)`.
+It follows from two double counts over all triples: every edge lies in $`\operatorname{card} V - 2`
+triples, and every pair of edges at a common vertex spans exactly one triple. For a triangle-free
+graph, such as a bipartite one, the clique term vanishes.
 
 The identity is the general counting step behind the odd-triangle counts of binary cochains
-on a simplex in D. N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136v2,
+on a simplex in D. N. Kozlov, _The first Cheeger constant of a simplex_, arXiv:1610.07136v2,
 cf. (2.5) and Lemma 3.10, where the graphs are bipartite and the clique term is absent.
 -/
 
@@ -52,8 +56,8 @@ open Finset
 
 namespace SimpleGraph
 
-/-- Counting incidences between edges and `k`-element subsets of `s`: each edge spanned by
-`s` lies in `(#s - 2).choose (k - 2)` such subsets when `2 ≤ k`. -/
+/-- Counting incidences between edges and {lean}`k`-element subsets of {lean}`s`: each edge spanned
+by {lean}`s` lies in {lean}`(#s - 2).choose (k - 2)` such subsets when $`2 \le k`. -/
 theorem sum_powersetCard_ncard_edgeSet_inter_sym2 {V : Type*} (G : SimpleGraph V) (s : Finset V)
     {k : ℕ} (hk : 2 ≤ k) :
     ∑ t ∈ s.powersetCard k, (G.edgeSet ∩ (t : Set V).sym2).ncard =
@@ -98,11 +102,11 @@ theorem sum_powersetCard_ncard_edgeSet_inter_sym2 {V : Type*} (G : SimpleGraph V
     _ = #(edges s) * (#s - 2).choose (k - 2) := sum_const _
     _ = (#s - 2).choose (k - 2) * #(edges s) := Nat.mul_comm _ _
 
-/-- The three-element vertex sets spanning an odd number of edges of `G`. -/
+/-- The three-element vertex sets spanning an odd number of edges of {lean}`G`. -/
 def oddTripleSet {V : Type*} (G : SimpleGraph V) : Set (Finset V) :=
   {t | t.card = 3 ∧ Odd (G.edgeSet ∩ (t : Set V).sym2).ncard}
 
-/-- Membership in `G.oddTripleSet` is the size-three and odd edge-count condition. -/
+/-- Membership in {lean}`G.oddTripleSet` is the size-three and odd edge-count condition. -/
 @[simp, grind =]
 theorem mem_oddTripleSet {V : Type*} {G : SimpleGraph V} {t : Finset V} :
     t ∈ G.oddTripleSet ↔ t.card = 3 ∧ Odd (G.edgeSet ∩ (t : Set V).sym2).ncard := Iff.rfl
@@ -160,7 +164,7 @@ theorem triple_mem_oddTripleSet_iff {a b c : V} :
     rw [mem_oddTripleSet, iff_false_intro fun h3 : _ ∧ _ => hlt.ne h3.1]
     rcases h with rfl | rfl | rfl <;> simp [G.adj_comm, xor_def]
 
-/-- The number of edges spanned by `t` can be computed using the finite edge set. -/
+/-- The number of edges spanned by {lean}`t` can be computed using the finite edge set. -/
 @[simp]
 theorem ncard_edgeSet_inter_sym2 (G : SimpleGraph V) [Fintype G.edgeSet] (t : Finset V) :
     (G.edgeSet ∩ (t : Set V).sym2).ncard = #(G.edgeFinset ∩ t.sym2) := by
@@ -178,8 +182,8 @@ theorem card_edgeFinset_inter_sym2_triple [DecidableRel G.Adj] {a b c : V} (hab 
         (if G.Adj b c then 1 else 0) := by
   simpa only [ncard_edgeSet_inter_sym2] using G.ncard_edgeSet_inter_sym2_triple hab hac hbc
 
-/-- Each edge spanned by `s` lies in `#s - 2` triples of `s`, so summing the edge counts over
-these triples counts every edge spanned by `s` that many times. -/
+/-- Each edge spanned by {lean}`s` lies in {lean}`#s - 2` triples of {lean}`s`, so summing the edge
+counts over these triples counts every edge spanned by {lean}`s` that many times. -/
 theorem sum_powersetCard_three_card_edgeFinset_inter_sym2 (G : SimpleGraph V)
     [Fintype G.edgeSet] (s : Finset V) :
     ∑ t ∈ s.powersetCard 3, #(G.edgeFinset ∩ t.sym2) =
@@ -194,8 +198,8 @@ theorem sum_powersetCard_three_card_edgeFinset_inter_sym2 (G : SimpleGraph V)
 variable [Fintype V]
 
 variable (G) in
-/-- Every edge lies in `card V - 2` triples, so the edges spanned by the triples add up to
-`card V - 2` times the number of edges. -/
+/-- Every edge lies in $`\operatorname{card} V - 2` triples, so the edges spanned by the triples add
+up to $`\operatorname{card} V - 2` times the number of edges. -/
 theorem sum_powersetCard_three_card_edgeFinset_inter_sym2_univ :
     ∑ t ∈ univ.powersetCard 3, #(G.edgeFinset ∩ t.sym2) =
       (Fintype.card V - 2) * #G.edgeFinset := by
@@ -206,7 +210,7 @@ end EdgeSet
 
 variable [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The three-element vertex sets spanning an odd number of edges of `G`. -/
+/-- The three-element vertex sets spanning an odd number of edges of {lean}`G`. -/
 def oddTripleFinset : Finset (Finset V) :=
   {t ∈ univ.powersetCard 3 | Odd #(G.edgeFinset ∩ t.sym2)}
 
@@ -219,7 +223,7 @@ theorem mem_oddTripleFinset {t : Finset V} :
     t ∈ G.oddTripleFinset ↔ #t = 3 ∧ Odd #(G.edgeFinset ∩ t.sym2) := by
   simp [oddTripleFinset]
 
-/-- The odd triples of `G` form a two-graph: in any four-element vertex set, each edge is
+/-- The odd triples of {lean}`G` form a two-graph: in any four-element vertex set, each edge is
 counted in two triples, so the number of triples with odd edge count is even. -/
 theorem isTwoGraph_oddTripleFinset (G : SimpleGraph V) [DecidableRel G.Adj] :
     G.oddTripleFinset.IsTwoGraph := by
@@ -240,7 +244,7 @@ theorem coe_oddTripleFinset : (G.oddTripleFinset : Set (Finset V)) = G.oddTriple
   ext t
   simp only [mem_coe, mem_oddTripleFinset, mem_oddTripleSet, ncard_edgeSet_inter_sym2]
 
-/-- Three vertices form a member of `G.oddTripleFinset` exactly when an odd number of the
+/-- Three vertices form a member of {lean}`G.oddTripleFinset` exactly when an odd number of the
 three pairs are adjacent. If two of the vertices coincide, both sides are false. -/
 @[simp 1100, grind =]
 theorem triple_mem_oddTripleFinset_iff {a b c : V} :
@@ -248,8 +252,8 @@ theorem triple_mem_oddTripleFinset_iff {a b c : V} :
   rw [← mem_coe, coe_oddTripleFinset, triple_mem_oddTripleSet_iff]
 
 omit [DecidableEq V] in
-/-- The odd triples containing two distinct vertices `a` and `b` are the triples `{a, b, c}`
-with an odd number of edges, one for each such third vertex `c`. -/
+/-- The odd triples containing two distinct vertices {lean}`a` and {lean}`b` are the triples
+$`\{a, b, c\}` with an odd number of edges, one for each such third vertex $`c`. -/
 theorem ncard_sep_oddTripleSet_mem_and_mem {a b : V} (hab : a ≠ b) :
     {t ∈ G.oddTripleSet | a ∈ t ∧ b ∈ t}.ncard =
       #{c | Xor (G.Adj a b) (Xor (G.Adj a c) (G.Adj b c))} := by
@@ -282,8 +286,8 @@ theorem ncard_sep_oddTripleSet_mem_and_mem {a b : V} (hab : a ≠ b) :
 
 variable (G)
 
-/-- The triples containing `v` whose other two vertices are neighbours of `v` correspond to
-the pairs of neighbours of `v`. -/
+/-- The triples containing {lean}`v` whose other two vertices are neighbours of {lean}`v` correspond
+to the pairs of neighbours of {lean}`v`. -/
 private theorem card_filter_erase_subset_neighborFinset (v : V) :
     #{t ∈ (univ : Finset V).powersetCard 3 | v ∈ t ∧ t.erase v ⊆ G.neighborFinset v} =
       (G.degree v).choose 2 := by
@@ -298,7 +302,7 @@ private theorem card_filter_erase_subset_neighborFinset (v : V) :
     card_neighborFinset_eq_degree]
   simp
 
-/-- In a triple spanning `k` edges, exactly `k.choose 2` vertices are joined to both others. -/
+/-- In a triple spanning $`k` edges, exactly $`\binom{k}{2}` vertices are joined to both others. -/
 private theorem card_filter_erase_subset_neighborFinset_of_card_eq_three {t : Finset V}
     (ht : #t = 3) :
     #{v ∈ t | t.erase v ⊆ G.neighborFinset v} = (#(G.edgeFinset ∩ t.sym2)).choose 2 := by
@@ -313,8 +317,8 @@ private theorem card_filter_erase_subset_neighborFinset_of_card_eq_three {t : Fi
   · simp [hbc]
   · simp [hab, hac]
 
-/-- Summing `k.choose 2` over all triples, where `k` is the number of edges a triple spans,
-gives `∑ v, (G.degree v).choose 2`: both count the pairs of edges that share a vertex. -/
+/-- Summing $`\binom{k}{2}` over all triples, where $`k` is the number of edges a triple spans,
+gives {lean}`∑ v, (G.degree v).choose 2`: both count the pairs of edges that share a vertex. -/
 theorem sum_powersetCard_three_card_edgeFinset_inter_sym2_choose_two :
     ∑ t ∈ univ.powersetCard 3, (#(G.edgeFinset ∩ t.sym2)).choose 2 =
       ∑ v, (G.degree v).choose 2 := by
@@ -329,8 +333,9 @@ theorem sum_powersetCard_three_card_edgeFinset_inter_sym2_choose_two :
   ext v
   simp
 
-/-- The odd-triple count for a single triple: if it spans `k` edges, then
-`[k odd] + 2 * k.choose 2 = k + 4 * [k = 3]`, and `k = 3` exactly when it is a triangle of `G`. -/
+/-- The odd-triple count for a single triple: if it spans $`k` edges, then
+$`[k \text{ odd}] + 2 \binom{k}{2} = k + 4 \, [k = 3]`, and $`k = 3` exactly when it is a triangle
+of {lean}`G`. -/
 private theorem odd_add_two_mul_choose_two_of_card_eq_three {t : Finset V} (ht : #t = 3) :
     (if Odd #(G.edgeFinset ∩ t.sym2) then 1 else 0) + 2 * (#(G.edgeFinset ∩ t.sym2)).choose 2 =
       #(G.edgeFinset ∩ t.sym2) + 4 * (if G.IsNClique 3 t then 1 else 0) := by
@@ -339,9 +344,9 @@ private theorem odd_add_two_mul_choose_two_of_card_eq_three {t : Finset V} (ht :
   by_cases h₁ : G.Adj a b <;> by_cases h₂ : G.Adj a c <;> by_cases h₃ : G.Adj b c <;>
     simp [h₁, h₂, h₃, Nat.odd_iff, is3Clique_triple_iff]
 
-/-- **Odd-triple count.** The number of triples spanning an odd number of edges of `G`,
-plus twice the number of pairs of edges at a common vertex, is `card V - 2` times the number
-of edges plus four times the number of triangles of `G`. -/
+/-- *Odd-triple count.* The number of triples spanning an odd number of edges of {lean}`G`, plus
+twice the number of pairs of edges at a common vertex, is $`\operatorname{card} V - 2` times the
+number of edges plus four times the number of triangles of {lean}`G`. -/
 theorem card_oddTripleFinset_add_two_mul_sum_degree_choose_two :
     #G.oddTripleFinset + 2 * ∑ v, (G.degree v).choose 2 =
       (Fintype.card V - 2) * #G.edgeFinset + 4 * #(G.cliqueFinset 3) := by
@@ -372,9 +377,9 @@ section LinearOrder
 
 variable {V : Type*} [Fintype V] [LinearOrder V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- On a finite linear order, strictly increasing triples `(u, v, w)` with odd edge parity around
-the triangle correspond bijectively to `3`-element subsets of `V` spanning an odd number of edges
-in `G`. -/
+/-- On a finite linear order, strictly increasing triples $`(u, v, w)` with odd edge parity around
+the triangle correspond bijectively to $`3`-element subsets of {lean}`V` spanning an odd number of
+edges in {lean}`G`. -/
 theorem card_filter_lt_xor_adj_triple_eq_card_powersetCard_three_odd :
     #{t : V × V × V | t.1 < t.2.1 ∧ t.2.1 < t.2.2 ∧
         Xor (G.Adj t.1 t.2.1) (Xor (G.Adj t.2.1 t.2.2) (G.Adj t.2.2 t.1))} =

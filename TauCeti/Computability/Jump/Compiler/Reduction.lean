@@ -8,20 +8,24 @@ module
 public import TauCeti.Computability.Jump.Basic
 public import TauCeti.Computability.Jump.Compiler.Basic
 
+set_option doc.verso true
+
 /-!
 # Compiling reductions between finite iterates of the jump
 
-Given a program computing the oracle of `A` in the oracle of `B`, `Code.jumpProgram` compiles
-a program computing the oracle of `A.jump` in the oracle of `B.jump`. It uses the uniform
-diagonal index translation and makes one query at the translated index. Iteration gives
-a primitive-recursive family of reduction programs for all finite jump levels, and a
-primitive-recursive family of one-one maps on indices for the positive levels.
-The reduction programs are defined by iterating the noncomputable `Code.jumpProgram`,
-so Lean cannot execute this definition of the family.
+Given a program computing the oracle of $`A` in the oracle of $`B`,
+{name (full := TauCeti.Oracle.Single.Code.jumpProgram)}`Code.jumpProgram` compiles a program
+computing the oracle of $`\operatorname{jump}(A)` in the oracle of $`\operatorname{jump}(B)`. It
+uses the uniform diagonal index translation and makes one query at the translated index. Iteration
+gives a primitive-recursive family of reduction programs for all finite jump levels, and a
+primitive-recursive family of one-one maps on indices for the positive levels. The reduction
+programs are defined by iterating the noncomputable
+{name (full := TauCeti.Oracle.Single.Code.jumpProgram)}`Code.jumpProgram`, so Lean cannot execute
+this definition of the family.
 
 The only input to the transformation is the program, and its correctness holds for every pair
 of set oracles for which that program is a reduction. The underlying jump monotonicity is from
-R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.2.
+R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.2.
 -/
 
 public section
@@ -30,13 +34,14 @@ namespace TauCeti.Oracle.Single.Code
 
 variable {A B : Set ℕ}
 
-/-- A program computing the oracle of `A` in the oracle of `B` gives a uniform index
-translation from diagonal halting in `A` to diagonal halting in `B`. -/
+/-- A program computing the oracle of {lean}`A` in the oracle of {lean}`B` gives a uniform index
+translation from diagonal halting in {lean}`A` to diagonal halting in {lean}`B`. -/
 theorem jumpIndex_mem_jump_iff (d : Code) (hd : eval B.oracle d = A.oracle) (e : ℕ) :
     d.jumpIndex e ∈ B.jump ↔ e ∈ A.jump := by
   simp [hd]
 
-/-- A reduction program for `A` in `B` compiles to one for `A.jump` in `B.jump`. -/
+/-- A reduction program for {lean}`A` in {lean}`B` compiles to one for {lean}`A.jump` in
+{lean}`B.jump`. -/
 theorem eval_jumpProgram_of_eval_eq_oracle (d : Code) (hd : eval B.oracle d = A.oracle) :
     eval B.jump.oracle d.jumpProgram = A.jump.oracle := by
   have hpre : d.jumpIndex ⁻¹' B.jump = A.jump :=
@@ -44,8 +49,8 @@ theorem eval_jumpProgram_of_eval_eq_oracle (d : Code) (hd : eval B.oracle d = A.
   funext e
   simp only [eval_jumpProgram, Set.oracle_apply, ← Set.indicator_comp_right, hpre, Pi.one_comp]
 
-/-- The iterated compiler sends a reduction program for `A` in `B` to a reduction program
-between their `n`th jumps. -/
+/-- The iterated compiler sends a reduction program for {lean}`A` in {lean}`B` to a reduction
+program between their {lean}`n`th jumps. -/
 theorem eval_iterate_jumpProgram_of_eval_eq_oracle (d : Code) (hd : eval B.oracle d = A.oracle)
     (n : ℕ) : eval (Set.jump^[n] B).oracle (jumpProgram^[n] d) = (Set.jump^[n] A).oracle := by
   induction n with

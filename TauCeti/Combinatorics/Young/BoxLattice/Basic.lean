@@ -14,52 +14,67 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Order.SuccPred.Nat
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Young's lattice in an `m × n` box
+# Young's lattice in an $`m \times n` box
 
-`TauCeti.YoungBox m n` is Young's lattice `L(m, n)`: the partitions with at most `m` parts, each
-at most `n`, ordered by containment of their Young diagrams. A partition is recorded by its
-antitone sequence of parts `λ : Fin m → Fin (n + 1)` (`λ 0 ≥ λ 1 ≥ ⋯`, padded with zeros), and
-containment of diagrams is the pointwise order. This model is a finite type with the pointwise
-order on the nose, its rows are indexed by `Fin m`, and its grade, the number of boxes, is the
-plain sum `∑ r, λ r`. (The diagrams below `YoungDiagram.rect m n` are the same partitions seen as
-`YoungDiagram`s, which are ungraded and have unboundedly many rows.)
+{forward_lean}`TauCeti.YoungBox m n` is Young's lattice $`L(m, n)`: the partitions with at most $`m`
+parts, each at most $`n`, ordered by containment of their Young diagrams. A partition is recorded by
+its antitone sequence of parts $`\lambda : \operatorname{Fin}(m) \to \operatorname{Fin}(n + 1)`
+($`\lambda(0) \ge \lambda(1) \ge \cdots`, padded with zeros), and containment of diagrams is the
+pointwise order. This model is a finite type with the pointwise order on the nose, its rows are
+indexed by {forward_lean}`Fin m`, and its grade, the number of boxes, is the plain sum
+$`\sum_r \lambda(r)`. (The diagrams below the $`m \times n` rectangle diagram are the same
+partitions seen as
+{name (scope := "Mathlib.Combinatorics.Young.YoungDiagram")}`YoungDiagram`s, which are ungraded
+and have unboundedly many rows.)
 
-Row `r` is *addable* when `λ r < n` and every earlier row is strictly longer; then *adding a box
-in row `r`*, which replaces `λ r` by `λ r + 1`, gives a partition in `L(m, n)`. Dually, row `r` is
-*removable* when `λ r > 0` and every later row is strictly shorter; then *removing a box from row
-`r`* replaces `λ r` by `λ r - 1`. The covering relation of `L(m, n)` is exactly "add one box",
-equivalently "remove one box", so `L(m, n)` is graded by its number of boxes, and its total rank is
-`m * n`. (A box here is a single cell of the Young diagram, hence the names `addCell` and
-`removeCell`, as for `YoungDiagram.addCell`.)
+Row $`r` is _addable_ when $`\lambda(r) < n` and every earlier row is strictly longer; then *adding
+a box in row $`r`*, which replaces $`\lambda(r)` by $`\lambda(r) + 1`, gives a partition in
+$`L(m, n)`. Dually, row $`r` is _removable_ when $`\lambda(r) > 0` and every later row is strictly
+shorter; then *removing a box from row $`r`* replaces $`\lambda(r)` by $`\lambda(r) - 1`. The
+covering relation of $`L(m, n)` is exactly "add one box", equivalently "remove one box", so
+$`L(m, n)` is graded by its number of boxes, and its total rank is $`m \cdot n`. (A box here is a
+single cell of the Young diagram, hence the names
+{forward (full := TauCeti.YoungBox.addCell)}`addCell` and
+{forward (full := TauCeti.YoungBox.removeCell)}`removeCell`, as for
+{name (scope := "TauCeti.Combinatorics.Young.Addable")}`YoungDiagram.addCell`.)
 
-These are the combinatorial facts about `L(m, n)` that the linear-algebraic proof of the
+These are the combinatorial facts about $`L(m, n)` that the linear-algebraic proof of the
 unimodality of the Gaussian coefficients works with: explicit raising and lowering operators on
-`L(m, n)` act along its covers, by adding and removing single boxes.
+$`L(m, n)` act along its covers, by adding and removing single boxes.
 
 ## Main definitions
 
-* `TauCeti.YoungBox m n`: Young's lattice `L(m, n)`, with its `Fintype`, `DistribLattice`,
-  `BoundedOrder` and `GradeMinOrder ℕ` instances; the grade is the number of boxes.
-* `TauCeti.YoungBox.IsAddable`, `TauCeti.YoungBox.addCell`: addable rows, and adding a box.
-* `TauCeti.YoungBox.IsRemovable`, `TauCeti.YoungBox.removeCell`: removable rows, and removing a
-  box.
+* {forward_lean}`TauCeti.YoungBox m n`: Young's lattice $`L(m, n)`, with its {name}`Fintype`,
+  {name}`DistribLattice`, {name}`BoundedOrder` and {lean}`GradeMinOrder ℕ` instances; the grade is
+  the number of boxes.
+* {forward}`TauCeti.YoungBox.IsAddable`, {forward}`TauCeti.YoungBox.addCell`: addable rows, and
+  adding a box.
+* {forward}`TauCeti.YoungBox.IsRemovable`, {forward}`TauCeti.YoungBox.removeCell`: removable rows,
+  and removing a box.
 
 ## Main results
 
-* `TauCeti.YoungBox.covBy_iff_exists_addCell`: `λ ⋖ μ` exactly when `μ` is `λ` with one box added.
-* `TauCeti.YoungBox.covBy_iff_exists_removeCell`: `λ ⋖ μ` exactly when `λ` is `μ` with one box
-  removed.
-* `TauCeti.YoungBox.coe_covBy_coe`: covers in `L(m, n)` are covers of the underlying sequences.
-* `TauCeti.YoungBox.grade_eq_sum`, `TauCeti.YoungBox.grade_le`, `TauCeti.YoungBox.grade_top`: the
-  grade of `λ` is `∑ r, λ r`; it is at most `m * n`, the grade of the full box.
-* `TauCeti.YoungBox.oneRowOrderIso`, `TauCeti.YoungBox.oneColumnOrderIso`: `L(1, n)` and `L(m, 1)`
-  are the chains `Fin (n + 1)` and `Fin (m + 1)`.
+* {forward}`TauCeti.YoungBox.covBy_iff_exists_addCell`: $`\lambda \lessdot \mu` exactly when $`\mu`
+  is $`\lambda` with one box added.
+* {forward}`TauCeti.YoungBox.covBy_iff_exists_removeCell`: $`\lambda \lessdot \mu` exactly when
+  $`\lambda` is $`\mu` with one box removed.
+* {forward}`TauCeti.YoungBox.coe_covBy_coe`: covers in $`L(m, n)` are covers of the underlying
+  sequences.
+* {forward}`TauCeti.YoungBox.grade_eq_sum`, {forward}`TauCeti.YoungBox.grade_le`,
+  {forward}`TauCeti.YoungBox.grade_top`: the grade of $`\lambda` is $`\sum_r \lambda(r)`; it is at
+  most $`m \cdot n`, the grade of the full box.
+* {forward}`TauCeti.YoungBox.oneRowOrderIso`, {forward}`TauCeti.YoungBox.oneColumnOrderIso`:
+  $`L(1, n)` and $`L(m, 1)` are the chains {forward_lean}`Fin (n + 1)` and
+  {forward_lean}`Fin (m + 1)`.
 
 ## References
 
-* R. P. Stanley, *Algebraic Combinatorics: Walks, Trees, Tableaux, and More*, Springer, 2013,
+* R. P. Stanley, _Algebraic Combinatorics: Walks, Trees, Tableaux, and More_, Springer, 2013,
   Chapter 6 (Young diagrams and q-binomial coefficients); Proposition 6.2 for the total rank.
 -/
 
@@ -69,10 +84,11 @@ open Finset Function
 
 namespace TauCeti
 
-/-- **Young's lattice** `L(m, n)`: the partitions with at most `m` parts, each at most `n`, as
-antitone sequences of parts `λ : Fin m → Fin (n + 1)`, ordered pointwise (containment of Young
-diagrams). It is an `abbrev`, so the order, decidable equality and finiteness of the subtype are
-inherited. -/
+/-- *Young's lattice* $`L(m, n)`: the partitions with at most {lean}`m` parts, each at most
+{lean}`n`, as antitone sequences of parts
+$`\lambda : \operatorname{Fin}(m) \to \operatorname{Fin}(n + 1)`, ordered pointwise (containment of
+Young diagrams). It is an {kw}`abbrev`, so the order, decidable equality and finiteness of
+the subtype are inherited. -/
 abbrev YoungBox (m n : ℕ) : Type := {l : Fin m → Fin (n + 1) // Antitone l}
 
 namespace YoungBox
@@ -84,7 +100,7 @@ antitone sequences are antitone (union and intersection of Young diagrams). -/
 instance : DistribLattice (YoungBox m n) :=
   Subtype.distribLattice (fun _ _ hs ht ↦ hs.sup ht) (fun _ _ hs ht ↦ hs.inf ht)
 
-/-- The bottom of `L(m, n)` is the empty partition and its top is the full `m × n` box. -/
+/-- The bottom of $`L(m, n)` is the empty partition and its top is the full $`m \times n` box. -/
 instance : BoundedOrder (YoungBox m n) :=
   Subtype.boundedOrder antitone_const antitone_const
 
@@ -96,8 +112,8 @@ theorem top_apply (r : Fin m) : (⊤ : YoungBox m n).val r = Fin.last n := (rfl)
 
 /-! ### Adding and removing a box -/
 
-/-- Row `r` of `l` is *addable* if a box can be added to it inside the `m × n` box: `l r < n`,
-and every earlier row is strictly longer than row `r`. -/
+/-- Row {lean}`r` of {lean}`l` is _addable_ if a box can be added to it inside the $`m \times n`
+box: {lean}`(l.val r : ℕ) < n`, and every earlier row is strictly longer than row {lean}`r`. -/
 def IsAddable (l : YoungBox m n) (r : Fin m) : Prop :=
   (l.val r : ℕ) < n ∧ ∀ s < r, l.val r < l.val s
 
@@ -107,8 +123,8 @@ theorem isAddable_iff {l : YoungBox m n} {r : Fin m} :
 instance (l : YoungBox m n) (r : Fin m) : Decidable (l.IsAddable r) :=
   decidable_of_iff' _ isAddable_iff
 
-/-- Row `r` of `l` is *removable* if a box can be removed from it: `l r > 0`, and every later row
-is strictly shorter than row `r`. -/
+/-- Row {lean}`r` of {lean}`l` is _removable_ if a box can be removed from it:
+{lean}`(l.val r : ℕ) > 0`, and every later row is strictly shorter than row {lean}`r`. -/
 def IsRemovable (l : YoungBox m n) (r : Fin m) : Prop :=
   0 < (l.val r : ℕ) ∧ ∀ s, r < s → l.val s < l.val r
 
@@ -118,13 +134,15 @@ theorem isRemovable_iff {l : YoungBox m n} {r : Fin m} :
 instance (l : YoungBox m n) (r : Fin m) : Decidable (l.IsRemovable r) :=
   decidable_of_iff' _ isRemovable_iff
 
-/-- Add a box to the addable row `r` of `l`: the part `l r` becomes `l r + 1`. -/
+/-- Add a box to the addable row {lean}`r` of {lean}`l`: the part {lean}`l.val r` becomes
+{lean}`(l.val r : ℕ) + 1`. -/
 def addCell (l : YoungBox m n) (r : Fin m) (h : l.IsAddable r) : YoungBox m n :=
   ⟨update l.val r ⟨l.val r + 1, Nat.succ_lt_succ h.1⟩, l.property.update
     (fun s hs ↦ Fin.le_def.2 (h.2 s hs)) fun _ ht ↦ Fin.le_def.2
       (Nat.le_succ_of_le (Fin.le_def.1 (l.property ht.le)))⟩
 
-/-- Remove a box from the removable row `r` of `l`: the part `l r` becomes `l r - 1`. -/
+/-- Remove a box from the removable row {lean}`r` of {lean}`l`: the part {lean}`l.val r` becomes
+{lean}`(l.val r : ℕ) - 1`. -/
 def removeCell (l : YoungBox m n) (r : Fin m) (h : l.IsRemovable r) : YoungBox m n :=
   ⟨update l.val r ⟨l.val r - 1, by omega⟩, l.property.update
     (fun s hs ↦ Fin.le_def.2 ((Nat.sub_le _ 1).trans (Fin.le_def.1 (l.property hs.le))))
@@ -151,13 +169,13 @@ theorem removeCell_apply_of_ne (h : l.IsRemovable r) (hs : s ≠ r) :
     (l.removeCell r h).val s = l.val s := by
   simp [removeCell, hs]
 
-/-- After adding a box to row `r`, that box can be removed again. -/
+/-- After adding a box to row {lean}`r`, that box can be removed again. -/
 theorem isRemovable_addCell (h : l.IsAddable r) : (l.addCell r h).IsRemovable r := by
   refine ⟨by simp, fun s hs ↦ ?_⟩
   rw [addCell_apply_of_ne h hs.ne', Fin.lt_def, addCell_apply_self]
   exact Nat.lt_succ_of_le (l.property hs.le)
 
-/-- After removing a box from row `r`, that box can be added again. -/
+/-- After removing a box from row {lean}`r`, that box can be added again. -/
 theorem isAddable_removeCell (h : l.IsRemovable r) : (l.removeCell r h).IsAddable r := by
   refine ⟨?_, fun s hs ↦ ?_⟩
   · rw [removeCell_apply_self]
@@ -265,8 +283,8 @@ theorem covBy_addCell (h : l.IsAddable r) : l ⋖ l.addCell r h :=
 theorem removeCell_covBy (h : l.IsRemovable r) : l.removeCell r h ⋖ l := by
   simpa using covBy_addCell (isAddable_removeCell h)
 
-/-- **The covers of Young's lattice**: `μ` covers `λ` exactly when `μ` is `λ` with one box
-added. -/
+/-- *The covers of Young's lattice*: {lean}`μ` covers $`\lambda` exactly when {lean}`μ` is
+$`\lambda` with one box added. -/
 theorem covBy_iff_exists_addCell : l ⋖ μ ↔ ∃ r h, l.addCell r h = μ := by
   refine ⟨fun h ↦ ?_, fun ⟨r, hr, he⟩ ↦ he ▸ covBy_addCell hr⟩
   obtain ⟨r, hr, hle⟩ := exists_addCell_le_of_lt h.lt
@@ -274,8 +292,8 @@ theorem covBy_iff_exists_addCell : l ⋖ μ ↔ ∃ r h, l.addCell r h = μ := b
   · exact absurd he (covBy_addCell hr).lt.ne'
   · exact ⟨r, hr, he⟩
 
-/-- **The covers of Young's lattice, from above**: `μ` covers `λ` exactly when `λ` is `μ` with one
-box removed. -/
+/-- *The covers of Young's lattice, from above*: {lean}`μ` covers $`\lambda` exactly when $`\lambda`
+is {lean}`μ` with one box removed. -/
 theorem covBy_iff_exists_removeCell : l ⋖ μ ↔ ∃ r h, μ.removeCell r h = l := by
   refine ⟨fun h ↦ ?_, fun ⟨r, hr, he⟩ ↦ he ▸ removeCell_covBy hr⟩
   obtain ⟨r, hr, hle⟩ := exists_le_removeCell_of_lt h.lt
@@ -283,7 +301,7 @@ theorem covBy_iff_exists_removeCell : l ⋖ μ ↔ ∃ r h, μ.removeCell r h = 
   · exact ⟨r, hr, he⟩
   · exact absurd he (removeCell_covBy hr).lt.ne
 
-/-- Covers in `L(m, n)` are exactly covers of the underlying sequences of parts. -/
+/-- Covers in $`L(m, n)` are exactly covers of the underlying sequences of parts. -/
 @[simp]
 theorem coe_covBy_coe : l.val ⋖ μ.val ↔ l ⋖ μ := by
   refine ⟨fun h ↦ CovBy.of_image (OrderEmbedding.subtype _) h, fun h ↦ ?_⟩
@@ -292,8 +310,8 @@ theorem coe_covBy_coe : l.val ⋖ μ.val ↔ l ⋖ μ := by
 
 /-! ### The grading -/
 
-/-- Young's lattice is graded by the number of boxes, `∑ r, λ r`; the empty partition has grade
-`0`. -/
+/-- Young's lattice is graded by the number of boxes, $`\sum_r \lambda(r)`; the empty partition has
+grade $`0`. -/
 instance : GradeMinOrder ℕ (YoungBox m n) where
   grade l := grade ℕ l.val
   grade_strictMono _ _ h := grade_strictMono (Subtype.coe_lt_coe.2 h)
@@ -302,11 +320,11 @@ instance : GradeMinOrder ℕ (YoungBox m n) where
     rw [hl.eq_bot]
     exact isMin_iff_eq_bot.2 (by simp)
 
-/-- The grade of a partition in `L(m, n)` is the grade of its sequence of parts in the pointwise
+/-- The grade of a partition in $`L(m, n)` is the grade of its sequence of parts in the pointwise
 order. -/
 theorem grade_val (l : YoungBox m n) : grade ℕ l = grade ℕ l.val := rfl
 
-/-- The grade of a partition in `L(m, n)` is its number of boxes, the sum of its parts. -/
+/-- The grade of a partition in $`L(m, n)` is its number of boxes, the sum of its parts. -/
 @[simp]
 theorem grade_eq_sum (l : YoungBox m n) : grade ℕ l = ∑ r, (l.val r : ℕ) := by
   rw [grade_val, TauCeti.grade_piFin]
@@ -319,18 +337,19 @@ theorem grade_addCell (h : l.IsAddable r) : grade ℕ (l.addCell r h) = grade �
 theorem grade_removeCell (h : l.IsRemovable r) : grade ℕ (l.removeCell r h) + 1 = grade ℕ l :=
   (removeCell_covBy h).grade_eq_add_one.symm
 
-/-- Every partition in `L(m, n)` has at most `m * n` boxes. -/
+/-- Every partition in $`L(m, n)` has at most $`m \cdot n` boxes. -/
 theorem grade_le (l : YoungBox m n) : grade ℕ l ≤ m * n := by
   simpa using TauCeti.grade_piFin_le (t := fun _ ↦ n) l.val
 
-/-- The full `m × n` box has `m * n` boxes, so `m * n` is the total rank of `L(m, n)`. -/
+/-- The full $`m \times n` box has $`m \cdot n` boxes, so $`m \cdot n` is the total rank of
+$`L(m, n)`. -/
 theorem grade_top : grade ℕ (⊤ : YoungBox m n) = m * n := by
   simp
 
 /-! ### One row and one column -/
 
-/-- `L(1, n)`, the partitions with at most one part, is the chain `Fin (n + 1)`: a partition is
-its unique part. -/
+/-- $`L(1, n)`, the partitions with at most one part, is the chain {lean}`Fin (n + 1)`: a partition
+is its unique part. -/
 def oneRowOrderIso (n : ℕ) : YoungBox 1 n ≃o Fin (n + 1) where
   toFun l := l.val 0
   invFun i := ⟨fun _ ↦ i, antitone_const⟩
@@ -350,7 +369,7 @@ theorem oneRowOrderIso_apply (l : YoungBox 1 n) : oneRowOrderIso n l = l.val 0 :
 theorem oneRowOrderIso_symm_apply_apply (i : Fin (n + 1)) (r : Fin 1) :
     ((oneRowOrderIso n).symm i).val r = i := (rfl)
 
-/-- Two partitions with parts at most `1` are comparable. -/
+/-- Two partitions with parts at most $`1` are comparable. -/
 private theorem le_total_one (l μ : YoungBox m 1) : l ≤ μ ∨ μ ≤ l := by
   refine or_iff_not_imp_left.2 fun h ↦ ?_
   obtain ⟨r, hr⟩ : ∃ r, μ.val r < l.val r := by
@@ -367,14 +386,14 @@ private theorem le_total_one (l μ : YoungBox m 1) : l ≤ μ ∨ μ ≤ l := by
   · have := Fin.le_def.1 (μ.property hs)
     omega
 
-/-- The partition in `L(m, 1)` with `k` parts equal to `1`. -/
+/-- The partition in $`L(m, 1)` with {lean}`k` parts equal to $`1`. -/
 private def column (k : Fin (m + 1)) : YoungBox m 1 :=
   ⟨fun r ↦ if (r : ℕ) < k then 1 else 0, fun s t hst ↦ by
     rw [Fin.le_def] at hst
     dsimp only
     split_ifs <;> first | exact le_rfl | exact Fin.zero_le _ | omega⟩
 
-/-- The number of boxes of a partition in `L(m, 1)`, as an element of `Fin (m + 1)`. -/
+/-- The number of boxes of a partition in $`L(m, 1)`, as an element of {lean}`Fin (m + 1)`. -/
 private def boxCount (l : YoungBox m 1) : Fin (m + 1) :=
   ⟨grade ℕ l, Nat.lt_succ_of_le (by simpa using grade_le l)⟩
 
@@ -385,8 +404,8 @@ private theorem grade_column (k : Fin (m + 1)) : grade ℕ (column k) = k := by
     Finset.sum_boole, Nat.cast_id, Fin.card_filter_val_lt]
   exact min_eq_right (Nat.le_of_lt_succ k.isLt)
 
-/-- `L(m, 1)`, the partitions with parts at most `1`, is the chain `Fin (m + 1)`: a partition is
-its number of boxes. -/
+/-- $`L(m, 1)`, the partitions with parts at most $`1`, is the chain {lean}`Fin (m + 1)`: a
+partition is its number of boxes. -/
 def oneColumnOrderIso (m : ℕ) : YoungBox m 1 ≃o Fin (m + 1) where
   toFun := boxCount
   invFun := column

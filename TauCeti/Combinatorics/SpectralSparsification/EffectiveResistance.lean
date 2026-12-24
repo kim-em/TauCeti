@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SpectralSparsification.Network
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral approximation preserves effective resistances
 
-Let `H` be an `ε`-approximation of a network `N`. A potential of zero energy in `N` has zero
-energy in `H`, and for `ε < 1` conversely. A potential has zero energy exactly when it is constant
-along every edge, so applying this to the indicator of the vertices reachable from a given vertex
-(`TauCeti.ElectricalNetwork.reachable_of_forall_dirichletEnergy_eq_zero`) shows that two vertices
-joined by a walk in `H` are joined by one in `N`
-(`TauCeti.SpectralSparsification.IsApprox.reachable`), and that for `ε < 1` the two networks have
-the same reachability relation (`TauCeti.SpectralSparsification.IsApprox.reachable_iff`), so `H`
-is preconnected exactly when `N` is (`TauCeti.SpectralSparsification.IsApprox.preconnected_iff`).
+Let $`H` be an $`\varepsilon`-approximation of a network $`N`. A potential of zero energy in $`N`
+has zero energy in $`H`, and for $`\varepsilon < 1` conversely. A potential has zero energy exactly
+when it is constant along every edge, so applying this to the indicator of the vertices reachable
+from a given vertex ({name}`TauCeti.ElectricalNetwork.reachable_of_forall_dirichletEnergy_eq_zero`)
+shows that two vertices joined by a walk in $`H` are joined by one in $`N`
+({forward}`TauCeti.SpectralSparsification.IsApprox.reachable`), and that for $`\varepsilon < 1` the
+two networks have the same reachability relation
+({forward}`TauCeti.SpectralSparsification.IsApprox.reachable_iff`), so $`H` is preconnected exactly
+when $`N` is ({forward}`TauCeti.SpectralSparsification.IsApprox.preconnected_iff`).
 
-By Dirichlet's principle (`TauCeti.ElectricalNetwork.isLeast_dirichletEnergy`) the effective
-conductance `1 / R(a ↔ z)` of a preconnected network is the least energy of a potential equal to
-`1` at `a` and `0` at `z`. Comparing the energies potential by potential gives
-`(1 - ε) / R_N(a ↔ z) ≤ 1 / R_H(a ↔ z) ≤ (1 + ε) / R_N(a ↔ z)`, and inverting gives
-`R_N(a ↔ z) / (1 + ε) ≤ R_H(a ↔ z) ≤ R_N(a ↔ z) / (1 - ε)`
-(`TauCeti.SpectralSparsification.effResistance_le_of_isApprox`). On a network that is not
-preconnected every effective resistance is `0`, so the bounds hold there too, `H` being then not
+By Dirichlet's principle ({name}`TauCeti.ElectricalNetwork.isLeast_dirichletEnergy`) the effective
+conductance $`1 / R(a \leftrightarrow z)` of a preconnected network is the least energy of a
+potential equal to $`1` at $`a` and $`0` at $`z`. Comparing the energies potential by potential
+gives
+$`(1 - \varepsilon) / R_N(a \leftrightarrow z) \le 1 / R_H(a \leftrightarrow z) \le (1 + \varepsilon) / R_N(a \leftrightarrow z)`,
+and inverting gives
+$`R_N(a \leftrightarrow z) / (1 + \varepsilon) \le R_H(a \leftrightarrow z) \le R_N(a \leftrightarrow z) / (1 - \varepsilon)`
+({forward}`TauCeti.SpectralSparsification.effResistance_le_of_isApprox`). On a network that is not
+preconnected every effective resistance is $`0`, so the bounds hold there too, $`H` being then not
 preconnected either.
 
-The hypothesis `ε < 1` is needed: the network without conductances on three vertices is a
-`1`-approximation of the triangle with unit conductances, its effective resistances are `0`, and
-the lower bound would claim `1 / 3 ≤ 0`.
+The hypothesis $`\varepsilon < 1` is needed: the network without conductances on three vertices is a
+$`1`-approximation of the triangle with unit conductances, its effective resistances are $`0`, and
+the lower bound would claim $`1 / 3 \le 0`.
 
 ## References
 
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, 2019, §32.2, item 1, and
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, 2019, §32.2, item 1, and
   Theorem 12.3.1 with its proof.
 -/
 
@@ -46,14 +52,16 @@ open ElectricalNetwork
 
 variable {V : Type*} [Fintype V] {ε : ℝ} {N H : ElectricalNetwork V}
 
-/-- Vertices joined by a walk in an `ε`-approximation `H` of `N` are joined by a walk in `N`. -/
+/-- Vertices joined by a walk in an {lean}`ε`-approximation {lean}`H` of {lean}`N` are joined by a
+walk in {lean}`N`. -/
 theorem IsApprox.reachable (h : IsApprox ε N H) {x y : V} (hxy : H.graph.Reachable x y) :
     N.graph.Reachable x y :=
   N.reachable_of_forall_dirichletEnergy_eq_zero (fun f hf => le_antisymm
     (((isApprox_iff_dirichletEnergy.1 h f).2).trans_eq (by rw [hf, mul_zero]))
     (H.dirichletEnergy_nonneg f)) hxy
 
-/-- For `ε < 1`, an `ε`-approximation `H` of `N` has the same reachability relation as `N`. -/
+/-- For $`\varepsilon < 1`, an {lean}`ε`-approximation {lean}`H` of {lean}`N` has the same
+reachability relation as {lean}`N`. -/
 theorem IsApprox.reachable_iff (h : IsApprox ε N H) (hε : ε < 1) {x y : V} :
     H.graph.Reachable x y ↔ N.graph.Reachable x y := by
   refine ⟨h.reachable, H.reachable_of_forall_dirichletEnergy_eq_zero fun f hf => ?_⟩
@@ -61,15 +69,17 @@ theorem IsApprox.reachable_iff (h : IsApprox ε N H) (hε : ε < 1) {x y : V} :
   rw [hf] at this
   nlinarith [N.dirichletEnergy_nonneg f]
 
-/-- For `ε < 1`, an `ε`-approximation `H` of `N` is preconnected exactly when `N` is. -/
+/-- For $`\varepsilon < 1`, an {lean}`ε`-approximation {lean}`H` of {lean}`N` is preconnected
+exactly when {lean}`N` is. -/
 theorem IsApprox.preconnected_iff (h : IsApprox ε N H) (hε : ε < 1) :
     H.graph.Preconnected ↔ N.graph.Preconnected :=
   forall₂_congr fun _ _ => h.reachable_iff hε
 
-/-- **An `ε`-approximation preserves effective resistances.** If `ε < 1` and `H` is an
-`ε`-approximation of `N`, then for all vertices `a` and `z`,
-`R_N(a ↔ z) / (1 + ε) ≤ R_H(a ↔ z) ≤ R_N(a ↔ z) / (1 - ε)`. When `N` is not preconnected neither
-is `H`, and all these effective resistances are `0`. -/
+/-- *An {lean}`ε`-approximation preserves effective resistances.* If $`\varepsilon < 1` and
+{lean}`H` is an {lean}`ε`-approximation of {lean}`N`, then for all vertices {lean}`a` and {lean}`z`,
+$`R_N(a \leftrightarrow z) / (1 + \varepsilon) \le R_H(a \leftrightarrow z) \le R_N(a \leftrightarrow z) / (1 - \varepsilon)`.
+When {lean}`N` is not preconnected neither is {lean}`H`, and all these effective resistances are
+$`0`. -/
 theorem effResistance_le_of_isApprox [DecidableEq V] (hε : ε < 1) (h : IsApprox ε N H)
     (a z : V) :
     N.effResistance a z / (1 + ε) ≤ H.effResistance a z ∧

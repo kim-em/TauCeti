@@ -8,6 +8,9 @@ module
 public import TauCeti.Computability.Approximation.Modulus
 public import TauCeti.Computability.TuringDegree
 import TauCeti.Computability.RecursiveIn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Instability of an approximation
@@ -20,16 +23,16 @@ This is the common search underlying the Limit Lemma and the c.e.-degree criteri
 
 ## Main results
 
-* `TauCeti.Approximation.exists_recursiveIn_dom_iff_mem_instabilitySet`: instability is a relative
-  c.e. domain.
-* `TauCeti.Approximation.rePred_mem_instabilitySet`: instability of a computable approximation
-  is c.e.
-* `TauCeti.Approximation.Converges.computableIn_of_instabilitySet`: stable-stage search computes
-  the limit from the stages and their instability set.
+* {forward}`TauCeti.Approximation.exists_recursiveIn_dom_iff_mem_instabilitySet`: instability is a
+  relative c.e. domain.
+* {forward}`TauCeti.Approximation.rePred_mem_instabilitySet`: instability of a computable
+  approximation is c.e.
+* {forward}`TauCeti.Approximation.Converges.computableIn_of_instabilitySet`: stable-stage search
+  computes the limit from the stages and their instability set.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.3.3–4.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.3.3–4.
 -/
 
 public section
@@ -40,7 +43,8 @@ namespace TauCeti.Approximation
 
 variable {O : Set (ℕ →. ℕ)} {f : ℕ → ℕ → ℕ} {g m : ℕ → ℕ}
 
-/-- Codes `Nat.pair x s` of coordinate-stage pairs after which the approximation changes. -/
+/-- Codes {forward_lean}`Nat.pair x s` of coordinate-stage pairs after which the approximation
+changes. -/
 def instabilitySet (f : ℕ → ℕ → ℕ) : Set ℕ :=
   {n | ∃ t, f (n.unpair.2 + t) n.unpair.1 ≠ f n.unpair.2 n.unpair.1}
 
@@ -70,8 +74,9 @@ theorem IsModulus.mem_instabilitySet_iff (hm : IsModulus f g m) (x s : ℕ) :
   · rintro ⟨t, -, ht⟩
     exact ⟨t, ht⟩
 
-/-- The stages `s` of a sequence `f` after which the value at `x` changes, coded as
-`Nat.pair x s`, form the domain of a function recursive in `O` when `f` is computable in `O`. -/
+/-- The stages $`s` of a sequence {lean}`f` after which the value at $`x` changes, coded as
+{forward_lean}`Nat.pair x s`, form the domain of a function recursive in {lean}`O` when {lean}`f` is
+computable in {lean}`O`. -/
 theorem exists_recursiveIn_dom_iff_mem_instabilitySet (hf : ComputableIn₂ O f) :
     ∃ F : ℕ →. ℕ, Nat.RecursiveIn O F ∧
       ∀ n, (F n).Dom ↔ n ∈ instabilitySet f := by

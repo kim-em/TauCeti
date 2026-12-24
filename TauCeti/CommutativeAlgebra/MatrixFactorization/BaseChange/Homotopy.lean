@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of matrix factorizations on homotopy categories
 
-Let `f : S →+* T` carry a potential `w` to zero. Extension of scalars then sends a matrix
-factorization of `w` to a square-zero curved duplex over `T`. This functor preserves
-null-homotopic maps, so it descends from the matrix-factorization homotopy category first to the
-homotopy category of curved duplexes and then, through the canonical equivalence, to Mathlib's
-homotopy category of two-periodic complexes.
+Let a ring homomorphism $`f` from $`S` to $`T` carry a potential $`w` to zero. Extension of scalars
+then sends a matrix factorization of $`w` to a square-zero curved duplex over $`T`. This functor
+preserves null-homotopic maps, so it descends from the matrix-factorization homotopy category first
+to the homotopy category of curved duplexes and then, through the canonical equivalence, to
+Mathlib's homotopy category of two-periodic complexes.
 
 Without any condition on the image potential, extension of scalars also carries null-homotopic
-maps of factorizations of `w` to null-homotopic maps of factorizations of `f w`
-(`TauCeti.MatrixFactorization.baseChangeFunctor_map_mem_nullHomotopic`).
+maps of factorizations of $`w` to null-homotopic maps of factorizations of $`f(w)`
+({forward}`TauCeti.MatrixFactorization.baseChangeFunctor_map_mem_nullHomotopic`).
 
-The resulting comparison square with the two quotient functors commutes strictly. Thus the
-object and morphism formulas established for `MatrixFactorization.toPeriodicComplex` also
-describe the descended functor on representatives.
+The resulting comparison square with the two quotient functors commutes strictly. Thus the object
+and morphism formulas established for
+{name (full := TauCeti.MatrixFactorization.toPeriodicComplex)}`MatrixFactorization.toPeriodicComplex`
+also describe the descended functor on representatives.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.HomotopyCategory.baseChangeToCurvedDuplex`: base change into the
-  homotopy category of square-zero curved duplexes.
-* `TauCeti.MatrixFactorization.HomotopyCategory.baseChangeToPeriodicComplex`: base change into
-  the homotopy category of two-periodic complexes.
-* `TauCeti.MatrixFactorization.HomotopyCategory.quotientPeriodicComplex`: the specialization to
-  the hypersurface quotient `S/(w)`.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.baseChangeToCurvedDuplex`: base change into
+  the homotopy category of square-zero curved duplexes.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.baseChangeToPeriodicComplex`: base change
+  into the homotopy category of two-periodic complexes.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.quotientPeriodicComplex`: the
+  specialization to the hypersurface quotient $`S/(w)`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -90,8 +94,8 @@ theorem nullHomotopic_le_comap_baseChangeToCurvedDuplex (f : S →+* T) (hw : f 
   rw [MorphismIdeal.mem_comap_hom]
   exact baseChangeToCurvedDuplex_map_mem_nullHomotopic f hw hg
 
-/-- Extension of scalars carries a null-homotopic map of finite-projective matrix factorizations
-of `w` to a null-homotopic map of factorizations of `f w`: it applies to the odd homotopy
+/-- Extension of scalars carries a null-homotopic map of finite-projective matrix factorizations of
+{lean}`w` to a null-homotopic map of factorizations of {lean}`f w`: it applies to the odd homotopy
 componentwise. No condition on the image potential is needed. -/
 theorem baseChangeFunctor_map_mem_nullHomotopic (f : S →+* T)
     {X Y : MatrixFactorization S w} {g : X ⟶ Y}
@@ -123,8 +127,8 @@ theorem baseChangeFunctor_map_mem_nullHomotopic (f : S →+* T)
   -- unfolded to their scalar extensions.
   exacts [hh₀, hh₁]
 
-/-- Extension of scalars carries the null-homotopy ideal of factorizations of `w` into that of
-factorizations of `f w`. -/
+/-- Extension of scalars carries the null-homotopy ideal of factorizations of {lean}`w` into that of
+factorizations of {lean}`f w`. -/
 theorem nullHomotopic_le_comap_baseChangeFunctor (f : S →+* T) :
     nullHomotopic (S := S) (w := w) ≤
       (nullHomotopic (S := T) (w := f w)).comap (baseChangeFunctor f) := by
@@ -204,7 +208,7 @@ theorem quotientFunctor_comp_baseChangeToPeriodicComplex (f : S →+* T) (hw : f
     CurvedDuplex.HomotopyCategory.quotientFunctor_comp_periodicComplexEquivalence_functor]
   rfl
 
-/-- On a representative, periodic base change applies `toPeriodicComplex` and then passes to
+/-- On a representative, periodic base change applies {name}`toPeriodicComplex` and then passes to
 the periodic homotopy category. -/
 @[simp]
 theorem baseChangeToPeriodicComplex_obj_quotientFunctor_obj (f : S →+* T) (hw : f w = 0)

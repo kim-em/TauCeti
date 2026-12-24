@@ -8,30 +8,33 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.Combinatorics.SimpleGraph.Hamming
 import TauCeti.Combinatorics.DecisionTree.Huang
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sensitivity theorem for induced subgraphs of the hypercube
 
-Huang's theorem: every induced subgraph of the hypercube `Q_d` on more than half of its `2 ^ d`
-vertices has maximum degree at least `√d`. This file translates the form proved for sets of
-Boolean inputs (`TauCeti.exists_sqrt_le_card_flipBlock_mem`) to the graph `hypercube d` and
-`SimpleGraph.maxDegree`: the inputs that differ from `x` in exactly one variable are the
-neighbours of `x` in the hypercube, so their number inside `s` is at most the degree of `x` in the
-subgraph induced on `s`.
+Huang's theorem: every induced subgraph of the hypercube $`Q_d` on more than half of its $`2^d`
+vertices has maximum degree at least $`\sqrt{d}`. This file translates the form proved for sets of
+Boolean inputs ({name}`TauCeti.exists_sqrt_le_card_flipBlock_mem`) to the graph
+{forward_lean (ns := SimpleGraph)}`hypercube d` and {name}`SimpleGraph.maxDegree`: the inputs that
+differ from $`x` in exactly one variable are the neighbours of $`x` in the hypercube, so their
+number inside $`s` is at most the degree of $`x` in the subgraph induced on $`s`.
 
 ## Main results
 
-* `SimpleGraph.sqrt_le_maxDegree_induce_hypercube_of_two_pow_lt`: if `2 ^ d < 2 * #s`, the
-  subgraph of `Q_d` induced on `s` has maximum degree at least `√d`.
-* `SimpleGraph.sqrt_le_maxDegree_induce_hypercube`: every induced subgraph of `Q_d` on
-  `2 ^ (d - 1) + 1` vertices has maximum degree at least `√d`. For `d = 0` there is no such
-  subgraph, since `Q_0` has one vertex.
+* {forward}`SimpleGraph.sqrt_le_maxDegree_induce_hypercube_of_two_pow_lt`: if $`2^d < 2 \cdot \# s`,
+  the subgraph of $`Q_d` induced on $`s` has maximum degree at least $`\sqrt{d}`.
+* {forward}`SimpleGraph.sqrt_le_maxDegree_induce_hypercube`: every induced subgraph of $`Q_d` on
+  $`2^{d - 1} + 1` vertices has maximum degree at least $`\sqrt{d}`. For $`d = 0` there is no such
+  subgraph, since $`Q_0` has one vertex.
 
 ## References
 
-* H. Huang, *Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture*, Annals
+* H. Huang, _Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture_, Annals
   of Mathematics 190 (2019), 949–955; arXiv:1907.00847, Theorem 1.1, p. 1.
-* K. Naderi and K. Pankrashkin, *Introduction to Spectral Graph Theory*, Compact Textbooks in
+* K. Naderi and K. Pankrashkin, _Introduction to Spectral Graph Theory_, Compact Textbooks in
   Mathematics, Birkhäuser, 2025, Exercise 2.4.6, pp. 80–81.
 -/
 
@@ -43,9 +46,9 @@ namespace SimpleGraph
 
 variable {d : ℕ}
 
-/-- **Huang's theorem, graph form.** If `s` contains more than half of the vertices of the
-`d`-cube, that is `2 ^ d < 2 * #s`, then the subgraph of `hypercube d` induced on `s` has maximum
-degree at least `√d`. -/
+/-- *Huang's theorem, graph form.* If {lean}`s` contains more than half of the vertices of the
+{lean}`d`-cube, that is {lean}`2 ^ d < 2 * #s`, then the subgraph of {lean}`hypercube d` induced on
+{lean}`s` has maximum degree at least $`\sqrt{d}`. -/
 theorem sqrt_le_maxDegree_induce_hypercube_of_two_pow_lt (s : Finset (Fin d → Bool))
     (hs : 2 ^ d < 2 * #s) :
     √d ≤ ((hypercube d).induce (s : Set (Fin d → Bool))).maxDegree := by
@@ -64,9 +67,9 @@ theorem sqrt_le_maxDegree_induce_hypercube_of_two_pow_lt (s : Finset (Fin d → 
     rw [TauCeti.bitFlip_apply_self, TauCeti.bitFlip_apply_of_ne hij] at hi
     exact Bool.not_ne_self _ hi
 
-/-- **The sensitivity theorem, graph form.** Every induced subgraph of the `d`-cube on
-`2 ^ (d - 1) + 1` vertices has maximum degree at least `√d`. For `d = 0` the hypothesis is never
-satisfied, since `Q_0` has one vertex. -/
+/-- *The sensitivity theorem, graph form.* Every induced subgraph of the {lean}`d`-cube on
+$`2^{d - 1} + 1` vertices has maximum degree at least $`\sqrt{d}`. For $`d = 0` the hypothesis is
+never satisfied, since $`Q_0` has one vertex. -/
 theorem sqrt_le_maxDegree_induce_hypercube (s : Finset (Fin d → Bool))
     (hs : #s = 2 ^ (d - 1) + 1) :
     √d ≤ ((hypercube d).induce (s : Set (Fin d → Bool))).maxDegree := by

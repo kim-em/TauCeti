@@ -9,35 +9,44 @@ public import TauCeti.Computability.Enumeration.Stage
 public import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injury bookkeeping for finite-stage enumerations
 
-A finite-injury construction enumerates a set in finite stages `A s`, and a requirement `e`
-protects, at each stage `s`, either nothing (`r e s = none`) or the numbers up to a restraint
-`b` (`r e s = some b`, an inclusive bound). A number **injures** `e` in the transition to stage
-`s + 1` when it enters at that transition and lies at or below the active restraint.
+A finite-injury construction enumerates a set in finite stages $`A(s)`, and a requirement $`e`
+protects, at each stage $`s`, either nothing ($`r(e, s) = \operatorname{none}`) or the numbers up to
+a restraint $`b` ($`r(e, s) = \operatorname{some}(b)`, an inclusive bound). A number *injures* $`e`
+in the transition to stage $`s + 1` when it enters at that transition and lies at or below the
+active restraint.
 
-* `injuriesAt A r e s`: the finite batch of numbers injuring `e` in that transition.
-* `injuryEvents A r e`: the pairs `(s, x)` with `x ∈ injuriesAt A r e s`.
-* `injurySet A r e`: the numbers that ever injure `e`, Soare's `I_e`.
-* `injuryStages A r e`: the stages `s + 1` at which some number injures `e`.
-* `injuriesThrough A r e n`: the finite set of numbers injuring `e` in the transitions before
-  stage `n`.
+* {forward_lean (ns := TauCeti.Priority)}`injuriesAt A r e s`: the finite batch of numbers injuring
+  $`e` in that transition.
+* {forward_lean (ns := TauCeti.Priority)}`injuryEvents A r e`: the pairs $`(s, x)` with
+  {forward_lean (ns := TauCeti.Priority)}`x ∈ injuriesAt A r e s`.
+* {forward_lean (ns := TauCeti.Priority)}`injurySet A r e`: the numbers that ever injure $`e`,
+  Soare's $`I_e`.
+* {forward_lean (ns := TauCeti.Priority)}`injuryStages A r e`: the stages $`s + 1` at which some
+  number injures $`e`.
+* {forward_lean (ns := TauCeti.Priority)}`injuriesThrough A r e n`: the finite set of numbers
+  injuring $`e` in the transitions before stage $`n`.
 
-All these objects of `e` depend only on the stages and on the restraint of `e`, not on the
-restraints of other requirements. The injuries through stage `n` increase with `n` and exhaust
-`injurySet A r e`, which is finite exactly when some stage exhausts it.
+All these objects of $`e` depend only on the stages and on the restraint of $`e`, not on the
+restraints of other requirements. The injuries through stage $`n` increase with $`n` and exhaust
+{forward_lean (ns := TauCeti.Priority)}`injurySet A r e`, which is finite exactly when some stage
+exhausts it.
 
 Finitely many injury stages are the same as an eventually injury-free tail, and give finitely many
 injuring numbers. When the stages are monotone, a number enters at most once
-(`TauCeti.Enumeration.unique_entry_stage`), so it injures `e` at most once. Then finitely many
-injuring numbers are equivalent to both, and there are at most as many injury stages as injuring
-numbers. Several numbers
-may injure `e` at one stage, so the inequality can be strict. Without monotonicity a single number
-can leave and re-enter, injuring `e` at infinitely many stages. When at most one number injures
-`e` at each transition, there are at least as many injury stages as injuring numbers, with no
-monotonicity; with monotone stages as well, the two are equinumerous.
+({name}`TauCeti.Enumeration.unique_entry_stage`), so it injures $`e` at most once. Then finitely
+many injuring numbers are equivalent to both, and there are at most as many injury stages as
+injuring numbers. Several numbers may injure $`e` at one stage, so the inequality can be strict.
+Without monotonicity a single number can leave and re-enter, injuring $`e` at infinitely many
+stages. When at most one number injures $`e` at each transition, there are at least as many injury
+stages as injuring numbers, with no monotonicity; with monotone stages as well, the two are
+equinumerous.
 
 A restraint protecting fewer numbers at every stage has fewer injuries, and inclusions of the
 batches pass to the events, numbers and stages. Control of the restraint itself gives finite
@@ -51,45 +60,49 @@ requirements are separate matters, not treated here.
 
 ## Main results
 
-* `TauCeti.Priority.mem_injuriesAt`, `TauCeti.Priority.injuriesAt_eq_empty_of_eq_none`: membership
-  in an injury batch; no restraint, no injury.
-* `TauCeti.Priority.mem_iff_mem_succ_of_injuriesAt_eq_empty`: without injury, a monotone
+* {forward}`TauCeti.Priority.mem_injuriesAt`,
+  {forward}`TauCeti.Priority.injuriesAt_eq_empty_of_eq_none`: membership in an injury batch; no
+  restraint, no injury.
+* {forward}`TauCeti.Priority.mem_iff_mem_succ_of_injuriesAt_eq_empty`: without injury, a monotone
   transition changes no membership at or below the restraint.
-* `TauCeti.Priority.injurySet_eq_image`, `TauCeti.Priority.injuryStages_eq_image`: numbers and
-  stages are the projections of the events.
-* `TauCeti.Priority.mem_injuriesThrough`, `TauCeti.Priority.monotone_injuriesThrough`,
-  `TauCeti.Priority.injurySet_eq_iUnion_injuriesThrough`: the injuries through a stage increase and
-  exhaust the injury set.
-* `TauCeti.Priority.finite_injurySet_iff_exists_eq_injuriesThrough`: a finite injury set is the
-  set of injuries through some stage.
-* `TauCeti.Priority.injuriesAt_congr`, `TauCeti.Priority.injuryEvents_congr`,
-  `TauCeti.Priority.injurySet_congr`, `TauCeti.Priority.injuryStages_congr`,
-  `TauCeti.Priority.injuriesThrough_congr`: the injury objects of a requirement depend only on its
-  own restraint.
-* `TauCeti.Priority.injuriesAt_mono`, `TauCeti.Priority.injuryEvents_mono`,
-  `TauCeti.Priority.injurySet_mono`, `TauCeti.Priority.injuryStages_mono`: a smaller restraint
-  has fewer injuries.
-* `TauCeti.Priority.injOn_snd_injuryEvents`: under monotone stages a number injures at most once.
-* `TauCeti.Priority.finite_injuryStages_iff_eventually_eq_empty`: finitely many injury stages are
-  an eventually injury-free tail, with no monotonicity.
-* `TauCeti.Priority.finite_injurySet_iff_finite_injuryStages`,
-  `TauCeti.Priority.finite_injurySet_iff_eventually_eq_empty`: under monotone stages, finitely
-  many injuring numbers are equivalent to both.
-* `TauCeti.Priority.ncard_injuryStages_le`: under monotone stages, there are at most as many
-  injury stages as injuring numbers (as `ncard`s, which are both `0` in the infinite case).
-* `TauCeti.Priority.encard_injurySet_le_encard_injuryStages`,
-  `TauCeti.Priority.encard_injuryStages_eq_encard_injurySet`,
-  `TauCeti.Priority.ncard_injuryStages_eq_ncard_injurySet`: with at most one injuring number per
-  transition, at least as many injury stages as injuring numbers, and exactly as many under
-  monotone stages.
-* `TauCeti.Priority.finite_injurySet_of_eventually_bounded`: an eventually bounded restraint admits
-  only finitely many injuring numbers.
-* `TauCeti.Priority.exists_forall_injuriesAt_eq_empty_of_eventually_bounded`: under monotone
-  stages, an eventually bounded restraint gives an injury-free tail.
+* {forward}`TauCeti.Priority.injurySet_eq_image`, {forward}`TauCeti.Priority.injuryStages_eq_image`:
+  numbers and stages are the projections of the events.
+* {forward}`TauCeti.Priority.mem_injuriesThrough`,
+  {forward}`TauCeti.Priority.monotone_injuriesThrough`,
+  {forward}`TauCeti.Priority.injurySet_eq_iUnion_injuriesThrough`: the injuries through a stage
+  increase and exhaust the injury set.
+* {forward}`TauCeti.Priority.finite_injurySet_iff_exists_eq_injuriesThrough`: a finite injury set is
+  the set of injuries through some stage.
+* {forward}`TauCeti.Priority.injuriesAt_congr`, {forward}`TauCeti.Priority.injuryEvents_congr`,
+  {forward}`TauCeti.Priority.injurySet_congr`, {forward}`TauCeti.Priority.injuryStages_congr`,
+  {forward}`TauCeti.Priority.injuriesThrough_congr`: the injury objects of a requirement depend only
+  on its own restraint.
+* {forward}`TauCeti.Priority.injuriesAt_mono`, {forward}`TauCeti.Priority.injuryEvents_mono`,
+  {forward}`TauCeti.Priority.injurySet_mono`, {forward}`TauCeti.Priority.injuryStages_mono`: a
+  smaller restraint has fewer injuries.
+* {forward}`TauCeti.Priority.injOn_snd_injuryEvents`: under monotone stages a number injures at most
+  once.
+* {forward}`TauCeti.Priority.finite_injuryStages_iff_eventually_eq_empty`: finitely many injury
+  stages are an eventually injury-free tail, with no monotonicity.
+* {forward}`TauCeti.Priority.finite_injurySet_iff_finite_injuryStages`,
+  {forward}`TauCeti.Priority.finite_injurySet_iff_eventually_eq_empty`: under monotone stages,
+  finitely many injuring numbers are equivalent to both.
+* {forward}`TauCeti.Priority.ncard_injuryStages_le`: under monotone stages, there are at most as
+  many injury stages as injuring numbers (as {name (full := Set.ncard)}`ncard`s, which are both $`0`
+  in the infinite case).
+* {forward}`TauCeti.Priority.encard_injurySet_le_encard_injuryStages`,
+  {forward}`TauCeti.Priority.encard_injuryStages_eq_encard_injurySet`,
+  {forward}`TauCeti.Priority.ncard_injuryStages_eq_ncard_injurySet`: with at most one injuring
+  number per transition, at least as many injury stages as injuring numbers, and exactly as many
+  under monotone stages.
+* {forward}`TauCeti.Priority.finite_injurySet_of_eventually_bounded`: an eventually bounded
+  restraint admits only finitely many injuring numbers.
+* {forward}`TauCeti.Priority.exists_forall_injuriesAt_eq_empty_of_eventually_bounded`: under
+  monotone stages, an eventually bounded restraint gives an injury-free tail.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.1.
 -/
 
 public section
@@ -102,26 +115,26 @@ namespace Priority
 
 variable (A : ℕ → Finset ℕ) (r : ℕ → ℕ → Option ℕ) (e : ℕ)
 
-/-- The numbers injuring requirement `e` in the transition to stage `s + 1`: the fresh entries at
-or below the active restraint. -/
+/-- The numbers injuring requirement {lean}`e` in the transition to stage $`s + 1`: the fresh
+entries at or below the active restraint. -/
 def injuriesAt (s : ℕ) : Finset ℕ :=
   (fresh A s).filter fun x => ∃ b, r e s = some b ∧ x ≤ b
 
-/-- The injury events of requirement `e`: the pairs `(s, x)` with `x` injuring `e` in the
-transition to stage `s + 1`. -/
+/-- The injury events of requirement {lean}`e`: the pairs $`(s, x)` with $`x` injuring {lean}`e` in
+the transition to stage $`s + 1`. -/
 def injuryEvents : Set (ℕ × ℕ) :=
   {p | p.2 ∈ injuriesAt A r e p.1}
 
-/-- The numbers that ever injure requirement `e`, Soare's `I_e`. -/
+/-- The numbers that ever injure requirement {lean}`e`, Soare's $`I_e`. -/
 def injurySet : Set ℕ :=
   {x | ∃ s, x ∈ injuriesAt A r e s}
 
-/-- The stages `s + 1` at which some number injures requirement `e`. -/
+/-- The stages $`s + 1` at which some number injures requirement {lean}`e`. -/
 def injuryStages : Set ℕ :=
   {t | ∃ s, t = s + 1 ∧ (injuriesAt A r e s).Nonempty}
 
-/-- The numbers injuring requirement `e` in the transitions to the stages `1, …, n`: the union of
-the batches `injuriesAt A r e s` for `s < n`. -/
+/-- The numbers injuring requirement {lean}`e` in the transitions to the stages $`1, \ldots, n`: the
+union of the batches {forward_lean}`injuriesAt A r e s` for $`s < n`. -/
 def injuriesThrough (n : ℕ) : Finset ℕ :=
   (Finset.range n).biUnion (injuriesAt A r e)
 
@@ -142,9 +155,9 @@ theorem injuriesAt_eq_empty_of_eq_none {s : ℕ} (h : r e s = none) : injuriesAt
   ext x
   simp [h]
 
-/-- **No injury, no change below the restraint.** If nothing injures `e`, with active restraint
-`b`, in the transition to stage `s + 1`, and `A s ⊆ A (s + 1)`, then `A s` and `A (s + 1)` have
-the same members at and below `b`. -/
+/-- *No injury, no change below the restraint.* If nothing injures {lean}`e`, with active restraint
+{lean}`b`, in the transition to stage $`s + 1`, and {lean}`A s ⊆ A (s + 1)`, then {lean}`A s` and
+{lean}`A (s + 1)` have the same members at and below {lean}`b`. -/
 theorem mem_iff_mem_succ_of_injuriesAt_eq_empty {s b x : ℕ} (hA : A s ⊆ A (s + 1))
     (hr : r e s = some b) (hI : injuriesAt A r e s = ∅) (hx : x ≤ b) :
     x ∈ A s ↔ x ∈ A (s + 1) :=
@@ -152,15 +165,15 @@ theorem mem_iff_mem_succ_of_injuriesAt_eq_empty {s b x : ℕ} (hA : A s ⊆ A (s
     by_contra hxn
     simpa [hI] using mem_injuriesAt.2 ⟨hxs, hxn, b, hr, hx⟩⟩
 
-/-- If nothing injures `e` in the transition to stage `s + 1`, no number at or below the active
-restraint enters in that transition. -/
+/-- If nothing injures {lean}`e` in the transition to stage $`s + 1`, no number at or below the
+active restraint enters in that transition. -/
 theorem notMem_fresh_of_injuriesAt_eq_empty {s b x : ℕ} (h : injuriesAt A r e s = ∅)
     (hb : r e s = some b) (hx : x ≤ b) : x ∉ fresh A s := fun hx' =>
   Finset.notMem_empty x <| h ▸
     mem_injuriesAt.2 ⟨(mem_fresh.1 hx').1, (mem_fresh.1 hx').2, b, hb, hx⟩
 
 /-- A batch is nonempty exactly when it contains a number below the restraint bound, which is
-`b + 1` for an active restraint `some b` and `0` for no restraint. -/
+$`b + 1` for an active restraint {forward_lean}`some b` and $`0` for no restraint. -/
 theorem injuriesAt_nonempty_iff {s : ℕ} :
     (injuriesAt A r e s).Nonempty ↔ ∃ x < (r e s).elim 0 (· + 1), x ∈ injuriesAt A r e s := by
   refine ⟨fun ⟨x, hx⟩ => ⟨x, ?_, hx⟩, fun ⟨x, _, hx⟩ => ⟨x, hx⟩⟩
@@ -183,13 +196,13 @@ theorem mem_injuryStages {t : ℕ} :
     t ∈ injuryStages A r e ↔ ∃ s, t = s + 1 ∧ (injuriesAt A r e s).Nonempty :=
   Iff.rfl
 
-/-- `s + 1` is an injury stage exactly when the batch of the transition to it is nonempty. -/
+/-- $`s + 1` is an injury stage exactly when the batch of the transition to it is nonempty. -/
 @[simp]
 theorem succ_mem_injuryStages {s : ℕ} :
     s + 1 ∈ injuryStages A r e ↔ (injuriesAt A r e s).Nonempty := by
   simp [mem_injuryStages]
 
-/-- Stage `0` is never an injury stage. -/
+/-- Stage $`0` is never an injury stage. -/
 @[simp]
 theorem zero_notMem_injuryStages : 0 ∉ injuryStages A r e := by
   simp [mem_injuryStages]
@@ -212,7 +225,8 @@ theorem injuryStages_eq_image :
 
 /-! ### Injuries through a stage -/
 
-/-- Membership in the injuries through stage `n`: an injury in some transition before `n`. -/
+/-- Membership in the injuries through stage {lean}`n`: an injury in some transition before
+{lean}`n`. -/
 @[simp]
 theorem mem_injuriesThrough {n x : ℕ} :
     x ∈ injuriesThrough A r e n ↔ ∃ s < n, x ∈ injuriesAt A r e s := by
@@ -223,13 +237,13 @@ theorem mem_injuriesThrough {n x : ℕ} :
 theorem injuriesThrough_zero : injuriesThrough A r e 0 = ∅ := by
   simp [injuriesThrough]
 
-/-- The injuries through stage `n + 1` add the batch of the transition to stage `n + 1`. -/
+/-- The injuries through stage $`n + 1` add the batch of the transition to stage $`n + 1`. -/
 theorem injuriesThrough_succ (n : ℕ) :
     injuriesThrough A r e (n + 1) = injuriesThrough A r e n ∪ injuriesAt A r e n := by
   rw [injuriesThrough, injuriesThrough, Finset.range_add_one, Finset.biUnion_insert,
     Finset.union_comm]
 
-/-- The injuries through stage `n` increase with `n`. -/
+/-- The injuries through stage $`n` increase with $`n`. -/
 theorem monotone_injuriesThrough : Monotone (injuriesThrough A r e) :=
   fun _ _ hmn _ hx =>
     let ⟨s, hs, hx⟩ := mem_injuriesThrough.1 hx
@@ -242,7 +256,7 @@ theorem injurySet_eq_iUnion_injuriesThrough :
   simp only [mem_injurySet, mem_iUnion, Finset.mem_coe, mem_injuriesThrough]
   exact ⟨fun ⟨s, hs⟩ => ⟨s + 1, s, s.lt_succ_self, hs⟩, fun ⟨_, s, _, hs⟩ => ⟨s, hs⟩⟩
 
-/-- **A finite injury set is exhausted at a finite stage**: the injury set is finite exactly when
+/-- *A finite injury set is exhausted at a finite stage*: the injury set is finite exactly when
 it is the set of injuries through some stage. -/
 theorem finite_injurySet_iff_exists_eq_injuriesThrough :
     (injurySet A r e).Finite ↔ ∃ n, injurySet A r e = injuriesThrough A r e n := by
@@ -259,7 +273,7 @@ theorem finite_injurySet_iff_exists_eq_injuriesThrough :
 
 /-! ### Extensionality in the restraint -/
 
-/-- **The injury batches of a requirement depend only on its own restraint**: requirements with
+/-- *The injury batches of a requirement depend only on its own restraint*: requirements with
 equal restraints, in possibly different restraint data, have equal batches. -/
 theorem injuriesAt_congr {r' : ℕ → ℕ → Option ℕ} {e' : ℕ} (h : r e = r' e') :
     injuriesAt A r e = injuriesAt A r' e' := by
@@ -292,8 +306,9 @@ theorem injuriesThrough_congr {r' : ℕ → ℕ → Option ℕ} {e' : ℕ} (h : 
 
 /-! ### Comparing restraints -/
 
-/-- **A smaller restraint has fewer injuries**: if every active restraint `c` of `r'` at stage `s`
-is matched by an active restraint of `r` at least `c`, every injury for `r'` is one for `r`. -/
+/-- *A smaller restraint has fewer injuries*: if every active restraint $`c` of {lean}`r'` at stage
+{lean}`s` is matched by an active restraint of {lean}`r` at least $`c`, every injury for {lean}`r'`
+is one for {lean}`r`. -/
 theorem injuriesAt_mono {r' : ℕ → ℕ → Option ℕ} {s : ℕ}
     (h : ∀ c, r' e s = some c → ∃ b, r e s = some b ∧ c ≤ b) :
     injuriesAt A r' e s ⊆ injuriesAt A r e s := by
@@ -322,7 +337,7 @@ theorem injuryStages_mono {r' : ℕ → ℕ → Option ℕ}
 
 /-! ### Finiteness and monotone stages -/
 
-/-- **Under monotone stages a number injures at most once**: it enters the enumeration at most
+/-- *Under monotone stages a number injures at most once*: it enters the enumeration at most
 once. -/
 theorem injOn_snd_injuryEvents (hA : Monotone A) : InjOn Prod.snd (injuryEvents A r e) := by
   rintro ⟨s, x⟩ hsx ⟨t, y⟩ hty (rfl : x = y)
@@ -337,7 +352,7 @@ theorem finite_injurySet_of_finite_injuryStages (h : (injuryStages A r e).Finite
   obtain ⟨s, hs⟩ := mem_injurySet.1 hx
   exact mem_biUnion ⟨s + 1, succ_mem_injuryStages.2 ⟨x, hs⟩, rfl⟩ hs
 
-/-- **Finite injury numbers and finite injury stages agree** under monotone stages. -/
+/-- *Finite injury numbers and finite injury stages agree* under monotone stages. -/
 theorem finite_injurySet_iff_finite_injuryStages (hA : Monotone A) :
     (injurySet A r e).Finite ↔ (injuryStages A r e).Finite := by
   refine ⟨fun h => ?_, finite_injurySet_of_finite_injuryStages⟩
@@ -345,7 +360,7 @@ theorem finite_injurySet_iff_finite_injuryStages (hA : Monotone A) :
   rw [injuryStages_eq_image]
   exact (Finite.of_finite_image h (injOn_snd_injuryEvents hA)).image _
 
-/-- **Finitely many injury stages are an eventually injury-free tail**, with no monotonicity. -/
+/-- *Finitely many injury stages are an eventually injury-free tail*, with no monotonicity. -/
 theorem finite_injuryStages_iff_eventually_eq_empty :
     (injuryStages A r e).Finite ↔ ∃ s₀, ∀ s, s₀ ≤ s → injuriesAt A r e s = ∅ := by
   constructor
@@ -361,15 +376,15 @@ theorem finite_injuryStages_iff_eventually_eq_empty :
     rw [hs₀ s (by simp at hlt; omega)] at hx
     simp at hx
 
-/-- **Finitely many injuring numbers are an eventually injury-free tail**, under monotone
+/-- *Finitely many injuring numbers are an eventually injury-free tail*, under monotone
 stages. -/
 theorem finite_injurySet_iff_eventually_eq_empty (hA : Monotone A) :
     (injurySet A r e).Finite ↔ ∃ s₀, ∀ s, s₀ ≤ s → injuriesAt A r e s = ∅ := by
   rw [finite_injurySet_iff_finite_injuryStages hA, finite_injuryStages_iff_eventually_eq_empty]
 
-/-- **An eventually bounded restraint gives finite injury.** If from stage `s₀` on every active
-restraint of `e` is at most `R`, only finitely many numbers ever injure `e`. Neither monotone
-stages nor a bound on the restraint before `s₀` is needed. -/
+/-- *An eventually bounded restraint gives finite injury.* If from stage {lean}`s₀` on every active
+restraint of {lean}`e` is at most {lean}`R`, only finitely many numbers ever injure {lean}`e`.
+Neither monotone stages nor a bound on the restraint before {lean}`s₀` is needed. -/
 theorem finite_injurySet_of_eventually_bounded {s₀ R : ℕ}
     (h : ∀ s, s₀ ≤ s → ∀ b, r e s = some b → b ≤ R) : (injurySet A r e).Finite := by
   refine (((finite_Iio s₀).biUnion fun s _ => (injuriesAt A r e s).finite_toSet).union
@@ -381,16 +396,16 @@ theorem finite_injurySet_of_eventually_bounded {s₀ R : ℕ}
   · obtain ⟨-, -, b, hb, hxb⟩ := mem_injuriesAt.1 hs
     exact Or.inr (hxb.trans (h s hle b hb))
 
-/-- **Injury-free tail.** Under monotone stages, an eventually bounded restraint is eventually
+/-- *Injury-free tail.* Under monotone stages, an eventually bounded restraint is eventually
 never injured. -/
 theorem exists_forall_injuriesAt_eq_empty_of_eventually_bounded (hA : Monotone A) {s₀ R : ℕ}
     (h : ∀ s, s₀ ≤ s → ∀ b, r e s = some b → b ≤ R) :
     ∃ s₁, ∀ s, s₁ ≤ s → injuriesAt A r e s = ∅ :=
   (finite_injurySet_iff_eventually_eq_empty hA).1 (finite_injurySet_of_eventually_bounded h)
 
-/-- **At most as many injury stages as injuring numbers**, when the stages are monotone. Several
+/-- *At most as many injury stages as injuring numbers*, when the stages are monotone. Several
 numbers may injure at one stage, so the inequality can be strict. When there are infinitely many
-injuring numbers there are infinitely many stages, and both cardinalities are `0`. -/
+injuring numbers there are infinitely many stages, and both cardinalities are $`0`. -/
 theorem ncard_injuryStages_le (hA : Monotone A) :
     (injuryStages A r e).ncard ≤ (injurySet A r e).ncard := by
   by_cases h : (injurySet A r e).Finite
@@ -409,7 +424,7 @@ theorem ncard_injuryStages_le (hA : Monotone A) :
 
 /-! ### One injuring number per transition -/
 
-/-- **With at most one injuring number per transition, the stage determines the event.** -/
+/-- *With at most one injuring number per transition, the stage determines the event.* -/
 theorem injOn_fst_injuryEvents (h : ∀ s, (injuriesAt A r e s).card ≤ 1) :
     InjOn Prod.fst (injuryEvents A r e) := by
   rintro ⟨s, x⟩ hsx ⟨t, y⟩ hty (rfl : s = t)
@@ -422,7 +437,7 @@ private theorem injOn_succ_fst_injuryEvents (h : ∀ s, (injuriesAt A r e s).car
     InjOn (fun p : ℕ × ℕ => p.1 + 1) (injuryEvents A r e) :=
   fun _ hp _ hq hpq => injOn_fst_injuryEvents h hp hq (Nat.succ_injective hpq)
 
-/-- **At most as many injuring numbers as injury stages**, when each transition has at most one
+/-- *At most as many injuring numbers as injury stages*, when each transition has at most one
 injuring number. No monotonicity of the stages is needed: a number re-entering at a later stage
 only adds stages. The cardinalities are extended, so the statement also covers the infinite
 case. -/
@@ -431,7 +446,7 @@ theorem encard_injurySet_le_encard_injuryStages (h : ∀ s, (injuriesAt A r e s)
   rw [injurySet_eq_image, injuryStages_eq_image, (injOn_succ_fst_injuryEvents h).encard_image]
   exact encard_image_le _ _
 
-/-- **As many injury stages as injuring numbers**, when the stages are monotone and each
+/-- *As many injury stages as injuring numbers*, when the stages are monotone and each
 transition has at most one injuring number. The cardinalities are extended, so both sets are
 finite or both infinite. -/
 theorem encard_injuryStages_eq_encard_injurySet (hA : Monotone A)
@@ -440,10 +455,10 @@ theorem encard_injuryStages_eq_encard_injurySet (hA : Monotone A)
   rw [injuryStages_eq_image, injurySet_eq_image, (injOn_succ_fst_injuryEvents h).encard_image,
     (injOn_snd_injuryEvents hA).encard_image]
 
-/-- **As many injury stages as injuring numbers**, as `ncard`s, when the stages are monotone and
+/-- *As many injury stages as injuring numbers*, as {name}`ncard`s, when the stages are monotone and
 each transition has at most one injuring number. Both sets are then finite together
-(`TauCeti.Priority.finite_injurySet_iff_finite_injuryStages`), and in the infinite case both
-cardinalities are `0`. -/
+({name}`TauCeti.Priority.finite_injurySet_iff_finite_injuryStages`), and in the infinite case both
+cardinalities are $`0`. -/
 theorem ncard_injuryStages_eq_ncard_injurySet (hA : Monotone A)
     (h : ∀ s, (injuriesAt A r e s).card ≤ 1) :
     (injuryStages A r e).ncard = (injurySet A r e).ncard := by

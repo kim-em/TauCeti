@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Girth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances below the girth
@@ -17,12 +20,12 @@ are the facts behind the Moore bounds.
 
 ## Main results
 
-* `SimpleGraph.Walk.eq_of_length_eq_dist`: two shortest walks between the same vertices are
+* {forward}`SimpleGraph.Walk.eq_of_length_eq_dist`: two shortest walks between the same vertices are
   equal when twice their length is less than the extended girth.
-* `SimpleGraph.dist_ne_of_adj`: two adjacent vertices reachable from `x` lie at different
-  distances from `x` when twice the first distance plus one is less than the extended girth.
-* `SimpleGraph.eq_of_adj_of_dist_add_one_eq`: a vertex `w` has at most one neighbour one step
-  closer to `x` when twice the distance from `x` to `w` is less than the extended girth.
+* {forward}`SimpleGraph.dist_ne_of_adj`: two adjacent vertices reachable from $`x` lie at different
+  distances from $`x` when twice the first distance plus one is less than the extended girth.
+* {forward}`SimpleGraph.eq_of_adj_of_dist_add_one_eq`: a vertex $`w` has at most one neighbour one
+  step closer to $`x` when twice the distance from $`x` to $`w` is less than the extended girth.
 -/
 
 public section
@@ -31,8 +34,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {u v w x : V}
 
-/-- Two shortest walks from `u` to `v` are equal when twice the distance from `u` to `v` is less
-than the extended girth. -/
+/-- Two shortest walks from {lean}`u` to {lean}`v` are equal when twice the distance from {lean}`u`
+to {lean}`v` is less than the extended girth. -/
 theorem Walk.eq_of_length_eq_dist {p q : G.Walk u v} (hp : p.length = G.dist u v)
     (hq : q.length = G.dist u v) (hg : 2 * (G.dist u v : ℕ∞) < G.egirth) : p = q := by
   by_contra hne
@@ -42,10 +45,10 @@ theorem Walk.eq_of_length_eq_dist {p q : G.Walk u v} (hp : p.length = G.dist u v
   have h2 : (c.length : ℕ∞) ≤ 2 * G.dist u v := by exact_mod_cast (by omega)
   exact lt_irrefl _ ((hc.egirth_le_length.trans h2).trans_lt hg)
 
-/-- Two adjacent vertices `v` and `w`, with `v` reachable from `x`, lie at different distances
-from `x` when twice the distance from `x` to `v`, plus one, is less than the extended girth. This
-generalizes `SimpleGraph.IsAcyclic.dist_ne_of_adj`, since an acyclic graph has extended girth
-`⊤`. -/
+/-- Two adjacent vertices {lean}`v` and {lean}`w`, with {lean}`v` reachable from {lean}`x`, lie at
+different distances from {lean}`x` when twice the distance from {lean}`x` to {lean}`v`, plus one, is
+less than the extended girth. This generalizes {name}`SimpleGraph.IsAcyclic.dist_ne_of_adj`, since
+an acyclic graph has extended girth {lean}`(⊤ : ℕ∞)`. -/
 theorem dist_ne_of_adj (h : G.Adj v w) (hr : G.Reachable x v)
     (hg : 2 * (G.dist x v : ℕ∞) + 1 < G.egirth) : G.dist x v ≠ G.dist x w := by
   classical
@@ -66,8 +69,9 @@ theorem dist_ne_of_adj (h : G.Adj v w) (hr : G.Reachable x v)
     exact_mod_cast (by omega)
   exact lt_irrefl _ ((hc.egirth_le_length.trans h2).trans_lt hg)
 
-/-- If `v` and `v'` are neighbours of `w`, each one step closer to `x` than `w`, and twice the
-distance from `x` to `w` is less than the extended girth, then `v = v'`. -/
+/-- If {lean}`v` and {lean}`v'` are neighbours of {lean}`w`, each one step closer to {lean}`x` than
+{lean}`w`, and twice the distance from {lean}`x` to {lean}`w` is less than the extended girth, then
+$`v = v'`. -/
 theorem eq_of_adj_of_dist_add_one_eq {v' : V} (hv : G.Adj v w) (hv' : G.Adj v' w)
     (hdv : G.dist x v + 1 = G.dist x w) (hdv' : G.dist x v' + 1 = G.dist x w)
     (hg : 2 * (G.dist x w : ℕ∞) < G.egirth) : v = v' := by

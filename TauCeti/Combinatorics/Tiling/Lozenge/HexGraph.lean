@@ -12,6 +12,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import Mathlib.Combinatorics.SimpleGraph.Ends.Defs
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual hexagonal graph of the triangular lattice
@@ -21,45 +24,54 @@ adjacent when they are distinct and share an edge. It is the hexagonal (honeycom
 lozenge tiling of a region of the triangular lattice is a perfect matching of the subgraph of this
 graph induced by the region: a lozenge is the union of the two faces of an edge.
 
-The graph is defined as `hexGraph`, `SimpleGraph.fromRel` of the relation "some edge lies in both
-faces". Its edges are in bijection with the edges of the triangular lattice, an edge `e`
-corresponding to the pair of its white and its black face.
+The graph is defined as {forward (full := TauCeti.hexGraph)}`hexGraph`, {name}`SimpleGraph.fromRel`
+of the relation "some edge lies in both faces". Its edges are in bijection with the edges of the
+triangular lattice, an edge $`e` corresponding to the pair of its white and its black face.
 
 ## Main definitions
 
-* `TauCeti.hexGraph`: the dual hexagonal graph on `TriFace`.
-* `TauCeti.TriEdge.dualEdge`: the edge of `hexGraph` crossing an edge of the lattice.
-* `TauCeti.TriEdge.equivHexGraphEdgeSet`: the bijection from the edges of the lattice onto the
-  edge set of `hexGraph`.
-* `TauCeti.hexGraphTranslation`, `TauCeti.hexGraphRot`: translations and the rotation `ρ` as
-  automorphisms of `hexGraph`.
-* `TauCeti.hexGraphEdgeSetMulAction`: the translations acting on the edges of `hexGraph`.
-* `TauCeti.vertexCycle`: the six faces at a vertex, as a closed walk of `hexGraph`.
+* {forward}`TauCeti.hexGraph`: the dual hexagonal graph on
+  {forward_lean (ns := TauCeti.ReachIn)}`TriFace`.
+* {forward}`TauCeti.TriEdge.dualEdge`: the edge of {forward (full := TauCeti.hexGraph)}`hexGraph`
+  crossing an edge of the lattice.
+* {forward}`TauCeti.TriEdge.equivHexGraphEdgeSet`: the bijection from the edges of the lattice onto
+  the edge set of {forward (full := TauCeti.hexGraph)}`hexGraph`.
+* {forward}`TauCeti.hexGraphTranslation`, {forward}`TauCeti.hexGraphRot`: translations and the
+  rotation $`\rho` as automorphisms of {forward (full := TauCeti.hexGraph)}`hexGraph`.
+* {forward}`TauCeti.hexGraphEdgeSetMulAction`: the translations acting on the edges of
+  {forward (full := TauCeti.hexGraph)}`hexGraph`.
+* {forward}`TauCeti.vertexCycle`: the six faces at a vertex, as a closed walk of
+  {forward (full := TauCeti.hexGraph)}`hexGraph`.
 
 ## Main statements
 
-* `TauCeti.hexGraph_neighborFinset_mk_true`, `TauCeti.hexGraph_neighborFinset_mk_false`: the
-  three neighbours of a white and of a black face.
-* `TauCeti.hexGraph_isRegularOfDegree`: `hexGraph` is `3`-regular.
-* `TauCeti.hexGraph_isBipartiteWith`: `hexGraph` is bipartite, with the white and the black faces
-  as parts.
-* `TauCeti.existsUnique_mem_edges_of_hexGraph_adj`: adjacent faces share a unique edge.
-* `TauCeti.TriEdge.forall_mem_edges_imp_mem_iff_hexGraph`: edges on a common face are, through
-  `TriEdge.equivHexGraphEdgeSet`, the edges of `hexGraph` sharing a vertex.
-* `TauCeti.TriEdge.equivHexGraphEdgeSet_vadd`, `TauCeti.TriEdge.equivHexGraphEdgeSet_rot`: the
-  bijection between the edges of the lattice and of `hexGraph` commutes with translations and `ρ`.
-* `TauCeti.hexGraphEdgeSetMulAction_smul_left_injective`: the translations act freely on the
-  edges of `hexGraph`.
-* `TauCeti.vertexCycle_isCycle`, `TauCeti.toFinset_support_vertexCycle`: the six faces at a vertex
-  form a `6`-cycle of `hexGraph`.
-* `TauCeti.hexGraph_existsUnique_infinite_supp_of_finite`: for finite `R`, exactly one component
-  of the faces outside `R` is infinite.
+* {forward}`TauCeti.hexGraph_neighborFinset_mk_true`,
+  {forward}`TauCeti.hexGraph_neighborFinset_mk_false`: the three neighbours of a white and of a
+  black face.
+* {forward}`TauCeti.hexGraph_isRegularOfDegree`: {forward (full := TauCeti.hexGraph)}`hexGraph` is
+  $`3`-regular.
+* {forward}`TauCeti.hexGraph_isBipartiteWith`: {forward (full := TauCeti.hexGraph)}`hexGraph` is
+  bipartite, with the white and the black faces as parts.
+* {forward}`TauCeti.existsUnique_mem_edges_of_hexGraph_adj`: adjacent faces share a unique edge.
+* {forward}`TauCeti.TriEdge.forall_mem_edges_imp_mem_iff_hexGraph`: edges on a common face are,
+  through {forward (full := TauCeti.TriEdge.equivHexGraphEdgeSet)}`TriEdge.equivHexGraphEdgeSet`,
+  the edges of {forward (full := TauCeti.hexGraph)}`hexGraph` sharing a vertex.
+* {forward}`TauCeti.TriEdge.equivHexGraphEdgeSet_vadd`,
+  {forward}`TauCeti.TriEdge.equivHexGraphEdgeSet_rot`: the bijection between the edges of the
+  lattice and of {forward (full := TauCeti.hexGraph)}`hexGraph` commutes with translations and
+  $`\rho`.
+* {forward}`TauCeti.hexGraphEdgeSetMulAction_smul_left_injective`: the translations act freely on
+  the edges of {forward (full := TauCeti.hexGraph)}`hexGraph`.
+* {forward}`TauCeti.vertexCycle_isCycle`, {forward}`TauCeti.toFinset_support_vertexCycle`: the six
+  faces at a vertex form a $`6`-cycle of {forward (full := TauCeti.hexGraph)}`hexGraph`.
+* {forward}`TauCeti.hexGraph_existsUnique_infinite_supp_of_finite`: for finite $`R`, exactly one
+  component of the faces outside $`R` is infinite.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 2.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Section 1.1.
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Section 1.1.
 -/
 
 public section
@@ -68,8 +80,8 @@ open Pointwise
 
 namespace TauCeti
 
-/-- The dual hexagonal graph `hexGraph`: its vertices are the faces of the triangular lattice, two
-faces being adjacent when they are distinct and share an edge. -/
+/-- The dual hexagonal graph {name}`hexGraph`: its vertices are the faces of the triangular lattice,
+two faces being adjacent when they are distinct and share an edge. -/
 def hexGraph : SimpleGraph TriFace :=
   SimpleGraph.fromRel fun f g => ∃ e, e ∈ f.edges ∧ e ∈ g.edges
 
@@ -95,26 +107,26 @@ theorem existsUnique_mem_edges_of_hexGraph_adj {f g : TriFace} (h : hexGraph.Adj
 
 namespace TriEdge
 
-/-- The white and the black face of an edge are adjacent in `hexGraph`. -/
+/-- The white and the black face of an edge are adjacent in {name}`hexGraph`. -/
 theorem hexGraph_adj_whiteFace_blackFace (e : TriEdge) : hexGraph.Adj e.whiteFace e.blackFace :=
   hexGraph_adj.2 ⟨e.whiteFace_ne_blackFace, e, e.mem_whiteFace_edges, e.mem_blackFace_edges⟩
 
-/-- The edge of `hexGraph` crossing the edge `e` of the triangular lattice: the pair of its white
-and its black face. -/
+/-- The edge of {name}`hexGraph` crossing the edge {lean}`e` of the triangular lattice: the pair of
+its white and its black face. -/
 def dualEdge (e : TriEdge) : Sym2 TriFace := s(e.whiteFace, e.blackFace)
 
 theorem dualEdge_def (e : TriEdge) : e.dualEdge = s(e.whiteFace, e.blackFace) := (rfl)
 
-/-- The faces joined by the edge of `hexGraph` crossing `e` are exactly the faces containing
-`e`. -/
+/-- The faces joined by the edge of {name}`hexGraph` crossing {lean}`e` are exactly the faces
+containing {lean}`e`. -/
 @[simp] theorem mem_dualEdge {e : TriEdge} {f : TriFace} : f ∈ e.dualEdge ↔ e ∈ f.edges := by
   rw [dualEdge, Sym2.mem_iff, TriFace.mem_edges_iff]
 
 theorem dualEdge_mem_edgeSet (e : TriEdge) : e.dualEdge ∈ hexGraph.edgeSet :=
   e.hexGraph_adj_whiteFace_blackFace
 
-/-- The edge of `hexGraph` crossing `e` joins two faces exactly when they are distinct and both
-contain `e`. -/
+/-- The edge of {name}`hexGraph` crossing {lean}`e` joins two faces exactly when they are distinct
+and both contain {lean}`e`. -/
 theorem dualEdge_eq_iff {e : TriEdge} {f g : TriFace} :
     e.dualEdge = s(f, g) ↔ f ≠ g ∧ e ∈ f.edges ∧ e ∈ g.edges := by
   rw [dualEdge, Sym2.eq_iff]
@@ -142,7 +154,8 @@ theorem dualEdge_injective : Function.Injective dualEdge := fun e e' h => by
 
 end TriEdge
 
-/-- The edges of `hexGraph` are exactly the edges crossing the edges of the triangular lattice. -/
+/-- The edges of {name}`hexGraph` are exactly the edges crossing the edges of the triangular
+lattice. -/
 theorem hexGraph_edgeSet : hexGraph.edgeSet = Set.range TriEdge.dualEdge := by
   ext s
   induction s using Sym2.ind with
@@ -151,8 +164,8 @@ theorem hexGraph_edgeSet : hexGraph.edgeSet = Set.range TriEdge.dualEdge := by
     exact ⟨fun ⟨hfg, e, hf, hg⟩ => ⟨e, TriEdge.dualEdge_eq_iff.2 ⟨hfg, hf, hg⟩⟩,
       fun ⟨e, he⟩ => (TriEdge.dualEdge_eq_iff.1 he).imp_right fun h => ⟨e, h⟩⟩
 
-/-- The bijection from the edges of the triangular lattice onto the edges of `hexGraph`, sending
-an edge to the pair of faces containing it. -/
+/-- The bijection from the edges of the triangular lattice onto the edges of {name}`hexGraph`,
+sending an edge to the pair of faces containing it. -/
 noncomputable def TriEdge.equivHexGraphEdgeSet : TriEdge ≃ hexGraph.edgeSet :=
   Equiv.ofBijective (fun e => ⟨e.dualEdge, e.dualEdge_mem_edgeSet⟩)
     ⟨fun _ _ h => TriEdge.dualEdge_injective (congrArg Subtype.val h), fun s => by
@@ -165,16 +178,17 @@ noncomputable def TriEdge.equivHexGraphEdgeSet : TriEdge ≃ hexGraph.edgeSet :=
 @[simp] theorem TriEdge.coe_equivHexGraphEdgeSet (e : TriEdge) :
     (TriEdge.equivHexGraphEdgeSet e : Sym2 TriFace) = e.dualEdge := (rfl)
 
-/-- The inverse of `TriEdge.equivHexGraphEdgeSet` sends an edge of `hexGraph` to the edge of the
-lattice shared by its two faces. -/
+/-- The inverse of {name}`TriEdge.equivHexGraphEdgeSet` sends an edge of {name}`hexGraph` to the
+edge of the lattice shared by its two faces. -/
 theorem TriEdge.equivHexGraphEdgeSet_symm_mem_edges (s : hexGraph.edgeSet) {f : TriFace}
     (hf : f ∈ (s : Sym2 TriFace)) : TriEdge.equivHexGraphEdgeSet.symm s ∈ f.edges := by
   obtain ⟨e, rfl⟩ := TriEdge.equivHexGraphEdgeSet.surjective s
   rw [Equiv.symm_apply_apply]
   rwa [TriEdge.coe_equivHexGraphEdgeSet, TriEdge.mem_dualEdge] at hf
 
-/-- A set `E` of edges contains every edge lying on a common face with an edge of `F` exactly when
-its image in `hexGraph` contains every edge sharing a vertex with an edge of the image of `F`. -/
+/-- A set {lean}`E` of edges contains every edge lying on a common face with an edge of {lean}`F`
+exactly when its image in {name}`hexGraph` contains every edge sharing a vertex with an edge of the
+image of {lean}`F`. -/
 theorem TriEdge.forall_mem_edges_imp_mem_iff_hexGraph (F E : Finset TriEdge) :
     (∀ e ∈ F, ∀ (f : TriFace) (e' : TriEdge), e ∈ f.edges → e' ∈ f.edges → e' ∈ E) ↔
       ∀ s ∈ F.map TriEdge.equivHexGraphEdgeSet.toEmbedding, ∀ s' : hexGraph.edgeSet,
@@ -209,8 +223,8 @@ theorem hexGraph_adj_iff_of_isWhite_eq_false {f g : TriFace} (hf : f.isWhite = f
     rw [TriEdge.eq_blackFace_of_mem_edges he hf]
     exact e.hexGraph_adj_whiteFace_blackFace.symm
 
-/-- The neighbours of the white face `W(v)` are `B(v)`, `B(v - e₂)` and `B(v + e₁)`, across the
-edges `(v, 3)`, `(v, 1)` and `(v + e₁, 2)`. -/
+/-- The neighbours of the white face $`W(v)` are $`B(v)`, $`B(v - e_2)` and $`B(v + e_1)`, across
+the edges $`(v, 3)`, $`(v, 1)` and $`(v + e_1, 2)`. -/
 theorem hexGraph_neighborSet_mk_true (v : ℤ × ℤ) :
     hexGraph.neighborSet ⟨v, true⟩ = {⟨v, false⟩, ⟨v - (0, 1), false⟩, ⟨v + (1, 0), false⟩} := by
   ext g
@@ -218,8 +232,8 @@ theorem hexGraph_neighborSet_mk_true (v : ℤ × ℤ) :
   simp
   tauto
 
-/-- The neighbours of the black face `B(v)` are `W(v)`, `W(v - e₁)` and `W(v + e₂)`, across the
-edges `(v, 3)`, `(v, 2)` and `(v + e₂, 1)`. -/
+/-- The neighbours of the black face $`B(v)` are $`W(v)`, $`W(v - e_1)` and $`W(v + e_2)`, across
+the edges $`(v, 3)`, $`(v, 2)` and $`(v + e_2, 1)`. -/
 theorem hexGraph_neighborSet_mk_false (v : ℤ × ℤ) :
     hexGraph.neighborSet ⟨v, false⟩ = {⟨v, true⟩, ⟨v - (1, 0), true⟩, ⟨v + (0, 1), true⟩} := by
   ext g
@@ -233,16 +247,16 @@ instance : hexGraph.LocallyFinite := fun f =>
     rw [Finset.mem_erase, Finset.mem_biUnion, SimpleGraph.mem_neighborSet, hexGraph_adj, ne_comm]
     simp only [TriEdge.mem_faces]
 
-/-- The neighbours of the white face `W(v)` are `B(v)`, `B(v - e₂)` and `B(v + e₁)`, as a
-`Finset`. -/
+/-- The neighbours of the white face $`W(v)` are $`B(v)`, $`B(v - e_2)` and $`B(v + e_1)`, as a
+{name}`Finset`. -/
 theorem hexGraph_neighborFinset_mk_true (v : ℤ × ℤ) :
     hexGraph.neighborFinset ⟨v, true⟩ = {⟨v, false⟩, ⟨v - (0, 1), false⟩, ⟨v + (1, 0), false⟩} := by
   ext g
   rw [SimpleGraph.mem_neighborFinset, ← SimpleGraph.mem_neighborSet, hexGraph_neighborSet_mk_true]
   simp
 
-/-- The neighbours of the black face `B(v)` are `W(v)`, `W(v - e₁)` and `W(v + e₂)`, as a
-`Finset`. -/
+/-- The neighbours of the black face $`B(v)` are $`W(v)`, $`W(v - e_1)` and $`W(v + e_2)`, as a
+{name}`Finset`. -/
 theorem hexGraph_neighborFinset_mk_false (v : ℤ × ℤ) :
     hexGraph.neighborFinset ⟨v, false⟩ = {⟨v, true⟩, ⟨v - (1, 0), true⟩, ⟨v + (0, 1), true⟩} := by
   ext g
@@ -259,11 +273,11 @@ theorem hexGraph_neighborFinset_mk_false (v : ℤ × ℤ) :
   · rw [hexGraph_neighborFinset_mk_true, Finset.card_eq_three]
     exact ⟨_, _, _, by simp; omega, by simp, by simp, rfl⟩
 
-/-- `hexGraph` is `3`-regular. -/
+/-- {name}`hexGraph` is $`3`-regular. -/
 theorem hexGraph_isRegularOfDegree : hexGraph.IsRegularOfDegree 3 :=
   hexGraph_degree
 
-/-- `hexGraph` is bipartite, with the white and the black faces as parts. -/
+/-- {name}`hexGraph` is bipartite, with the white and the black faces as parts. -/
 theorem hexGraph_isBipartiteWith :
     hexGraph.IsBipartiteWith {f | f.isWhite = true} {f | f.isWhite = false} where
   disjoint := Set.disjoint_left.2 fun f h₁ h₂ => by simp_all
@@ -277,7 +291,7 @@ theorem hexGraph_isBipartite : hexGraph.IsBipartite :=
 /-! ### Symmetries -/
 
 /-- A permutation of the faces that carries the edges of each face onto the edges of its image,
-along a permutation of the edges, preserves adjacency in `hexGraph`. -/
+along a permutation of the edges, preserves adjacency in {name}`hexGraph`. -/
 private theorem hexGraph_adj_apply_iff (σ : Equiv.Perm TriFace) (τ : Equiv.Perm TriEdge)
     (h : ∀ f e, τ e ∈ (σ f).edges ↔ e ∈ f.edges) {f g : TriFace} :
     hexGraph.Adj (σ f) (σ g) ↔ hexGraph.Adj f g := by
@@ -296,9 +310,9 @@ private theorem hexGraph_adj_apply_iff (σ : Equiv.Perm TriFace) (τ : Equiv.Per
     hexGraph.Adj (TriFace.rot f) (TriFace.rot g) ↔ hexGraph.Adj f g :=
   hexGraph_adj_apply_iff _ TriEdge.rot fun _ _ => TriEdge.rot_mem_edges_rot
 
-/-- The translations of `ℤ²` act on `hexGraph` by graph automorphisms. The group `ℤ × ℤ` is
-written multiplicatively, as the automorphisms `hexGraph ≃g hexGraph` form a multiplicative
-group. -/
+/-- The translations of $`\mathbb{Z}^2` act on {name}`hexGraph` by graph automorphisms. The group
+$`\mathbb{Z} \times \mathbb{Z}` is written multiplicatively, as the automorphisms
+{lean}`hexGraph ≃g hexGraph` form a multiplicative group. -/
 def hexGraphTranslation : Multiplicative (ℤ × ℤ) →* (hexGraph ≃g hexGraph) where
   toFun w := ⟨AddAction.toPerm w.toAdd, hexGraph_adj_vadd_iff w.toAdd⟩
   map_one' := RelIso.ext fun f => zero_vadd (ℤ × ℤ) f
@@ -310,8 +324,8 @@ def hexGraphTranslation : Multiplicative (ℤ × ℤ) →* (hexGraph ≃g hexGra
 @[simp] theorem hexGraphTranslation_symm_apply (w : Multiplicative (ℤ × ℤ)) (f : TriFace) :
     (hexGraphTranslation w).symm f = -w.toAdd +ᵥ f := (rfl)
 
-/-- The translations `Multiplicative (ℤ × ℤ)` act on the edges of `hexGraph` through the graph
-automorphisms `hexGraphTranslation`. -/
+/-- The translations {lean}`Multiplicative (ℤ × ℤ)` act on the edges of {name}`hexGraph` through the
+graph automorphisms {name}`hexGraphTranslation`. -/
 abbrev hexGraphEdgeSetMulAction : MulAction (Multiplicative (ℤ × ℤ)) hexGraph.edgeSet :=
   MulAction.compHom _ hexGraphTranslation
 
@@ -320,7 +334,7 @@ theorem hexGraphEdgeSetMulAction_smul (g : Multiplicative (ℤ × ℤ)) (s : hex
     g • s = (hexGraphTranslation g).mapEdgeSet s :=
   (rfl)
 
-/-- The rotation `ρ` acts on `hexGraph` by a graph automorphism. -/
+/-- The rotation $`\rho` acts on {name}`hexGraph` by a graph automorphism. -/
 def hexGraphRot : hexGraph ≃g hexGraph :=
   ⟨TriFace.rot, hexGraph_adj_rot_iff⟩
 
@@ -329,13 +343,13 @@ def hexGraphRot : hexGraph ≃g hexGraph :=
 @[simp] theorem hexGraphRot_symm_apply (f : TriFace) :
     hexGraphRot.symm f = TriFace.rot.symm f := (rfl)
 
-/-- The bijection `TriEdge.equivHexGraphEdgeSet` commutes with translations. -/
+/-- The bijection {name}`TriEdge.equivHexGraphEdgeSet` commutes with translations. -/
 @[simp] theorem TriEdge.equivHexGraphEdgeSet_vadd (w : ℤ × ℤ) (e : TriEdge) :
     TriEdge.equivHexGraphEdgeSet (w +ᵥ e) =
       (hexGraphTranslation (.ofAdd w)).mapEdgeSet (TriEdge.equivHexGraphEdgeSet e) :=
   Subtype.ext (TriEdge.dualEdge_vadd w e)
 
-/-- The translations act freely on the edges of `hexGraph`. -/
+/-- The translations act freely on the edges of {name}`hexGraph`. -/
 theorem hexGraphEdgeSetMulAction_smul_left_injective (s : hexGraph.edgeSet) :
     letI := hexGraphEdgeSetMulAction
     Function.Injective (· • s : Multiplicative (ℤ × ℤ) → hexGraph.edgeSet) := by
@@ -350,7 +364,7 @@ theorem hexGraphEdgeSetMulAction_smul_left_injective (s : hexGraph.edgeSet) :
   simp only [TriEdge.vadd_v, add_left_inj] at this
   exact Multiplicative.toAdd.injective this
 
-/-- The bijection `TriEdge.equivHexGraphEdgeSet` commutes with the rotation `ρ`. -/
+/-- The bijection {name}`TriEdge.equivHexGraphEdgeSet` commutes with the rotation $`\rho`. -/
 @[simp] theorem TriEdge.equivHexGraphEdgeSet_rot (e : TriEdge) :
     TriEdge.equivHexGraphEdgeSet (TriEdge.rot e) =
       hexGraphRot.mapEdgeSet (TriEdge.equivHexGraphEdgeSet e) :=
@@ -363,9 +377,10 @@ theorem hexGraph_adj_of_mem_edges {f g : TriFace} {e : TriEdge} (hfg : f ≠ g)
     (hf : e ∈ f.edges) (hg : e ∈ g.edges) : hexGraph.Adj f g :=
   hexGraph_adj.2 ⟨hfg, e, hf, hg⟩
 
-/-- The six faces at the vertex `v`, traversed as a closed walk of `hexGraph`:
-`W(v) – B(v) – W(v - e₁) – B(v - e₃) – W(v - e₃) – B(v - e₂) – W(v)`, through the edges `(v, 3)`,
-`(v, 2)`, `(v - e₁, 1)`, `(v - e₃, 3)`, `(v - e₂, 2)` and `(v, 1)`. -/
+/-- The six faces at the vertex {lean}`v`, traversed as a closed walk of {name}`hexGraph`:
+$`W(v) \text{ – } B(v) \text{ – } W(v - e_1) \text{ – } B(v - e_3) \text{ – } W(v - e_3) \text{ – } B(v - e_2) \text{ – } W(v)`,
+through the edges $`(v, 3)`, $`(v, 2)`, $`(v - e_1, 1)`, $`(v - e_3, 3)`, $`(v - e_2, 2)` and
+$`(v, 1)`. -/
 def vertexCycle (v : ℤ × ℤ) : hexGraph.Walk ⟨v, true⟩ ⟨v, true⟩ :=
   .cons (v := ⟨v, false⟩)
     (hexGraph_adj_of_mem_edges (e := ⟨v, 2⟩) (by simp) (by simp) (by simp)) <|
@@ -383,13 +398,13 @@ def vertexCycle (v : ℤ × ℤ) : hexGraph.Walk ⟨v, true⟩ ⟨v, true⟩ :=
 
 @[simp] theorem length_vertexCycle (v : ℤ × ℤ) : (vertexCycle v).length = 6 := (rfl)
 
-/-- The six faces at a vertex form a cycle of `hexGraph`. -/
+/-- The six faces at a vertex form a cycle of {name}`hexGraph`. -/
 theorem vertexCycle_isCycle (v : ℤ × ℤ) : (vertexCycle v).IsCycle := by
   obtain ⟨x, y⟩ := v
   simp [vertexCycle, SimpleGraph.Walk.cons_isCycle_iff]
   omega
 
-/-- The cycle `vertexCycle v` passes through exactly the six faces containing `v`. -/
+/-- The cycle {lean}`vertexCycle v` passes through exactly the six faces containing {lean}`v`. -/
 theorem toFinset_support_vertexCycle (v : ℤ × ℤ) :
     (vertexCycle v).support.toFinset = vertexFaces v := by
   obtain ⟨x, y⟩ := v
@@ -398,8 +413,8 @@ theorem toFinset_support_vertexCycle (v : ℤ × ℤ) :
 
 /-! ### Components outside a finite set -/
 
-/-- A finite set of faces lies in a box: there is `N ≥ 0` with `|v.1| ≤ N` and `|v.2| ≤ N` for the
-lower-left vertex `v` of every face of `R`. -/
+/-- A finite set of faces lies in a box: there is $`N \ge 0` with $`|v_1| \le N` and $`|v_2| \le N`
+for the lower-left vertex $`v` of every face of {lean}`R`. -/
 private theorem exists_abs_le_of_finite {R : Set TriFace} (hR : R.Finite) :
     ∃ N : ℤ, 0 ≤ N ∧ ∀ f ∈ R, |f.v.1| ≤ N ∧ |f.v.2| ≤ N := by
   obtain ⟨N, hN⟩ := (hR.image fun f : TriFace => max |f.v.1| |f.v.2|).bddAbove
@@ -407,7 +422,7 @@ private theorem exists_abs_le_of_finite {R : Set TriFace} (hR : R.Finite) :
   have h := (hN ⟨f, hf, rfl⟩).trans (le_max_left N 0)
   exact ⟨(le_max_left _ _).trans h, (le_max_right _ _).trans h⟩
 
-/-- The faces at positions in the box `[-N, N]²` form a finite set. -/
+/-- The faces at positions in the box $`[-N, N]^2` form a finite set. -/
 private theorem finite_setOf_abs_le (N : ℤ) :
     {f : TriFace | |f.v.1| ≤ N ∧ |f.v.2| ≤ N}.Finite := by
   refine (((Set.finite_Icc (-N) N).prod (Set.finite_Icc (-N) N)).prod
@@ -419,7 +434,8 @@ section Far
 
 variable {S : Set TriFace}
 
-/-- Reachability in the graph of faces of `S`, for faces given as elements of `TriFace`. -/
+/-- Reachability in the graph of faces of {lean}`S`, for faces given as elements of {name}`TriFace`.
+-/
 private def ReachIn (S : Set TriFace) (f g : TriFace) : Prop :=
   ∃ (hf : f ∈ S) (hg : g ∈ S), (hexGraph.induce S).Reachable ⟨f, hf⟩ ⟨g, hg⟩
 
@@ -439,7 +455,8 @@ private theorem reachIn_of_adj {f g : TriFace} (hf : f ∈ S) (hg : g ∈ S) (h 
     ReachIn S f g :=
   ⟨hf, hg, (SimpleGraph.induce_adj.2 h).reachable⟩
 
-/-- Faces `g a` and `g b` along a line `g : ℤ → TriFace` are joined when consecutive faces are. -/
+/-- Faces {lean}`g a` and {lean}`g b` along a line {lean}`g : ℤ → TriFace` are joined when
+consecutive faces are. -/
 private theorem reachIn_line {g : ℤ → TriFace} (hg : ∀ k, ReachIn S (g k) (g (k + 1)))
     (a b : ℤ) : ReachIn S (g a) (g b) := by
   have h : ∀ (a : ℤ) (n : ℕ), ReachIn S (g a) (g (a + n)) := fun a n => by
@@ -452,7 +469,7 @@ private theorem reachIn_line {g : ℤ → TriFace} (hg : ∀ k, ReachIn S (g k) 
   · obtain ⟨n, rfl⟩ := Int.le.dest hab
     exact (h b n).symm
 
-/-- `W(x, y)` and `W(x + 1, y)` are joined through `B(x + 1, y)`. -/
+/-- $`W(x, y)` and $`W(x + 1, y)` are joined through $`B(x + 1, y)`. -/
 private theorem reachIn_white_add_one_fst {x y : ℤ} (h : ∀ b, (⟨(x, y), b⟩ : TriFace) ∈ S)
     (h' : ∀ b, (⟨(x + 1, y), b⟩ : TriFace) ∈ S) :
     ReachIn S ⟨(x, y), true⟩ ⟨(x + 1, y), true⟩ := by
@@ -462,7 +479,7 @@ private theorem reachIn_white_add_one_fst {x y : ℤ} (h : ∀ b, (⟨(x, y), b�
   · rw [← SimpleGraph.mem_neighborSet, hexGraph_neighborSet_mk_false]
     simp
 
-/-- `W(x, y)` and `W(x, y + 1)` are joined through `B(x, y)`. -/
+/-- $`W(x, y)` and $`W(x, y + 1)` are joined through $`B(x, y)`. -/
 private theorem reachIn_white_add_one_snd {x y : ℤ} (h : ∀ b, (⟨(x, y), b⟩ : TriFace) ∈ S)
     (h' : ∀ b, (⟨(x, y + 1), b⟩ : TriFace) ∈ S) :
     ReachIn S ⟨(x, y), true⟩ ⟨(x, y + 1), true⟩ := by
@@ -472,8 +489,8 @@ private theorem reachIn_white_add_one_snd {x y : ℤ} (h : ∀ b, (⟨(x, y), b�
   · rw [← SimpleGraph.mem_neighborSet, hexGraph_neighborSet_mk_false]
     simp
 
-/-- Every face at a position outside the box `[-N, N]²` is joined to `W(N + 1, N + 1)` by faces at
-positions outside the box. -/
+/-- Every face at a position outside the box $`[-N, N]^2` is joined to $`W(N + 1, N + 1)` by faces
+at positions outside the box. -/
 private theorem reachIn_far {N : ℤ} (hNN : N < |N + 1|)
     (hS : ∀ u : ℤ × ℤ, (N < |u.1| ∨ N < |u.2|) → ∀ b, (⟨u, b⟩ : TriFace) ∈ S)
     (f : TriFace) (hf : N < |f.v.1| ∨ N < |f.v.2|) :
@@ -500,9 +517,9 @@ private theorem reachIn_far {N : ℤ} (hNN : N < |N + 1|)
 
 end Far
 
-/-- **Exactly one infinite component.** For finite `R`, exactly one component of the graph of faces
-outside `R`, adjacent when they share an edge, is infinite: the one containing every face far from
-`R`. -/
+/-- *Exactly one infinite component.* For finite {lean}`R`, exactly one component of the graph of
+faces outside {lean}`R`, adjacent when they share an edge, is infinite: the one containing every
+face far from {lean}`R`. -/
 theorem hexGraph_existsUnique_infinite_supp_of_finite {R : Set TriFace} (hR : R.Finite) :
     ∃! c : hexGraph.ComponentCompl R, c.supp.Infinite := by
   obtain ⟨N, hN, hRN⟩ := exists_abs_le_of_finite hR

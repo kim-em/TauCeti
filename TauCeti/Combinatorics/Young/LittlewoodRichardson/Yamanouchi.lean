@@ -8,53 +8,61 @@ module
 public import TauCeti.Algebra.BigOperators.Finset.Range
 public import TauCeti.Combinatorics.Young.LittlewoodRichardson.Basic
 public import TauCeti.Combinatorics.Young.Yamanouchi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littlewood–Richardson tableaux and Yamanouchi tableaux
 
-There are two common ways of counting the Littlewood–Richardson coefficient `c^ν_{λ μ}`:
+There are two common ways of counting the Littlewood–Richardson coefficient
+$`c^{\nu}_{\lambda \mu}`:
 
-* the Littlewood–Richardson tableaux `TauCeti.LRTableau λ ν μ`, semistandard tableaux of skew shape
-  `ν / λ` and content `μ` whose row reading word is a lattice word;
-* Stembridge's `λ`-Yamanouchi tableaux (`SemistandardYoungTableau.IsYamanouchi`), semistandard
-  tableaux `T` of straight shape `μ` with `λ + c(T) = ν`.
+* the Littlewood–Richardson tableaux $`\operatorname{LRTableau}(\lambda, \nu, \mu)`, semistandard
+  tableaux of skew shape $`\nu / \lambda` and content $`\mu` whose row reading word is a lattice
+  word;
+* Stembridge's $`\lambda`-Yamanouchi tableaux ({name}`SemistandardYoungTableau.IsYamanouchi`),
+  semistandard tableaux $`T` of straight shape $`\mu` with $`\lambda + c(T) = \nu`.
 
-This file proves that the two sets are in bijection (`TauCeti.lrTableauEquivYamanouchi`). Both
-kinds of tableau are determined by a matrix of natural numbers: a skew tableau `S` by the number
-`S.rowCount i k` of entries `k` in its row `i` (a row is weakly increasing, so it is the sorted list
-of its entries), and a tableau `T` of shape `μ` likewise by the number of entries `i` in its row
-`k`. The bijection transposes this matrix: row `k` of `T` lists, in increasing order, the rows of
-`S` in which the letter `k` occurs, each as often as it occurs there. The four defining conditions
-then match in pairs, all of them inequalities between partial sums of the matrix
-(`TauCeti.SkewSemistandardYoungTableau.rowLen_add_sum_range_rowCount_succ_le`):
+This file proves that the two sets are in bijection ({forward}`TauCeti.lrTableauEquivYamanouchi`).
+Both kinds of tableau are determined by a matrix of natural numbers: a skew tableau $`S` by the
+number $`\operatorname{rowCount}_S(i, k)` of entries $`k` in its row $`i` (a row is weakly
+increasing, so it is the sorted list of its entries), and a tableau $`T` of shape $`\mu` likewise by
+the number of entries $`i` in its row $`k`. The bijection transposes this matrix: row $`k` of $`T`
+lists, in increasing order, the rows of $`S` in which the letter $`k` occurs, each as often as it
+occurs there. The four defining conditions then match in pairs, all of them inequalities between
+partial sums of the matrix
+({name}`TauCeti.SkewSemistandardYoungTableau.rowLen_add_sum_range_rowCount_succ_le`):
 
-* the lattice condition on the reading word of `S` is the column strictness of `T`
-  (`TauCeti.SkewSemistandardYoungTableau.isLatticeWord_readingWord_iff`);
-* for a semistandard `T`, being `λ`-Yamanouchi is the column strictness of `S`
-  (`SemistandardYoungTableau.isYamanouchi_iff_rowCount`).
+* the lattice condition on the reading word of $`S` is the column strictness of $`T`
+  ({name}`TauCeti.SkewSemistandardYoungTableau.isLatticeWord_readingWord_iff`);
+* for a semistandard $`T`, being $`\lambda`-Yamanouchi is the column strictness of $`S`
+  ({forward}`SemistandardYoungTableau.isYamanouchi_iff_rowCount`).
 
 Consequently the Littlewood–Richardson coefficient may be read off either side
-(`TauCeti.natCard_lrTableau_eq_natCard_isYamanouchi`).
+({forward}`TauCeti.natCard_lrTableau_eq_natCard_isYamanouchi`).
 
 ## Main definitions
 
-* `TauCeti.lrTableauEquivYamanouchi`: the bijection between the Littlewood–Richardson tableaux of
-  shape `ν / λ` and content `μ` and the `λ`-Yamanouchi tableaux of shape `μ` and content `ν - λ`.
+* {forward}`TauCeti.lrTableauEquivYamanouchi`: the bijection between the Littlewood–Richardson
+  tableaux of shape $`\nu / \lambda` and content $`\mu` and the $`\lambda`-Yamanouchi tableaux of
+  shape $`\mu` and content $`\nu - \lambda`.
 
 ## Main results
 
-* `SemistandardYoungTableau.isYamanouchi_iff_rowCount`: Stembridge's Yamanouchi condition in terms
-  of row counts.
-* `TauCeti.natCard_lrTableau_eq_natCard_isYamanouchi`,
-  `TauCeti.card_boundedYamanouchi_eq_natCard_lrTableau`: the two counts of `c^ν_{λ μ}` agree, and
-  for `ν` with at most `n` rows the `n`-bounded `λ`-Yamanouchi count matches `Nat.card`.
+* {forward}`SemistandardYoungTableau.isYamanouchi_iff_rowCount`: Stembridge's Yamanouchi condition
+  in terms of row counts.
+* {forward}`TauCeti.natCard_lrTableau_eq_natCard_isYamanouchi`,
+  {forward}`TauCeti.card_boundedYamanouchi_eq_natCard_lrTableau`: the two counts of
+  $`c^{\nu}_{\lambda \mu}` agree, and for $`\nu` with at most $`n` rows the $`n`-bounded
+  $`\lambda`-Yamanouchi count matches {name}`Nat.card`.
 
 ## References
 
-* J. R. Stembridge, *A concise proof of the Littlewood–Richardson rule*, Electron. J. Combin.
-  **9** (2002), Note 5.
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Section 5.2.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* J. R. Stembridge, _A concise proof of the Littlewood–Richardson rule_, Electron. J. Combin.
+  *9* (2002), Note 5.
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Section 5.2.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 9.
 -/
 
@@ -70,17 +78,17 @@ open TauCeti TauCeti.SkewSemistandardYoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The skew tableau of straight shape attached to a tableau `T` holds as many letters below `x` in
-its row `i` as `T` does. -/
+/-- The skew tableau of straight shape attached to a tableau {lean}`T` holds as many letters below
+{lean}`x` in its row {lean}`i` as {lean}`T` does. -/
 theorem sum_range_rowCount_symm_botEquiv (T : SemistandardYoungTableau μ) (i x : ℕ) :
     ∑ k ∈ range x, ((botEquiv μ).symm T).rowCount i k = T.rowCountLt i x := by
   rw [sum_range_rowCount, YoungDiagram.rowLen_bot, ← range_eq_Ico]
   simp only [botEquiv_symm_apply]
   rw [T.filter_lt_eq_range, card_range]
 
-/-- Every letter `i` of a row `r` above row `k` lies in a column at least `j`, when `j` is at most
-the number of letters at most `i` in row `k`: by column strictness, the letter below it is larger
-than `i`. -/
+/-- Every letter {lean}`i` of a row {lean}`r` above row {lean}`k` lies in a column at least
+{lean}`j`, when {lean}`j` is at most the number of letters at most {lean}`i` in row {lean}`k`: by
+column strictness, the letter below it is larger than {lean}`i`. -/
 theorem rowCount_symm_botEquiv_le_card_filter (T : SemistandardYoungTableau μ) {r k j i : ℕ}
     (hr : r < k) (hj : j ≤ T.rowCountLt k (i + 1)) :
     ((botEquiv μ).symm T).rowCount r i ≤ #{c ∈ range (μ.rowLen r) | j ≤ c ∧ T r c = i} := by
@@ -89,10 +97,10 @@ theorem rowCount_symm_botEquiv_le_card_filter (T : SemistandardYoungTableau μ) 
   rw [mem_filter] at hc ⊢
   exact ⟨hc.1, hj.trans (T.rowCountLt_le_of_lt hr hc.2.ge), hc.2⟩
 
-/-- A `λ`-Yamanouchi tableau satisfies the row-count condition at `(i, x)`: it is Stembridge's
-condition at the first column of row `x` not holding a letter at most `i`. Left of that column,
-column strictness keeps the letters `i` and `i + 1` out of the rows above `x`; from it on, it keeps
-them out of the rows below. -/
+/-- A $`\lambda`-Yamanouchi tableau satisfies the row-count condition at $`(i, x)`: it is
+Stembridge's condition at the first column of row {lean}`x` not holding a letter at most {lean}`i`.
+Left of that column, column strictness keeps the letters {lean}`i` and $`i + 1` out of the rows
+above {lean}`x`; from it on, it keeps them out of the rows below. -/
 private theorem rowLen_add_sum_rowCount_le_of_isYamanouchi {lam : YoungDiagram}
     {T : SemistandardYoungTableau μ} (h : T.IsYamanouchi lam) (i x : ℕ) :
       lam.rowLen (i + 1) + ∑ r ∈ range (x + 1), ((botEquiv μ).symm T).rowCount r (i + 1) ≤
@@ -136,11 +144,12 @@ private theorem rowLen_add_sum_rowCount_le_of_isYamanouchi {lam : YoungDiagram}
   have := isYamanouchi_iff.mp h P i
   rwa [h₁, h₂] at this
 
-/-- Stembridge's condition at column `j` and letter `i`, from the row-count condition at `(i, k)`,
-when no row below `k + 1` holds a letter `i + 1` in a column at least `j` and some letter `i` of
-row `k` lies left of column `j`. Row `k` then holds `i` in every column from `j` up to the end of
-its letters at most `i`, and column strictness between rows `k` and `k + 1` bounds the letters
-`i + 1` of row `k + 1` from column `j` on. -/
+/-- Stembridge's condition at column {lean}`j` and letter {lean}`i`, from the row-count condition at
+$`(i, k)`, when no row below $`k + 1` holds a letter $`i + 1` in a column at least {lean}`j` and
+some letter {lean}`i` of row {lean}`k` lies left of column {lean}`j`. Row {lean}`k` then holds
+{lean}`i` in every column from {lean}`j` up to the end of its letters at most {lean}`i`, and column
+strictness between rows {lean}`k` and $`k + 1` bounds the letters $`i + 1` of row $`k + 1` from
+column {lean}`j` on. -/
 private theorem rowLen_add_contentFromCol_le_of_lt {lam : YoungDiagram}
     {T : SemistandardYoungTableau μ} {i j k c₁ : ℕ}
     (h : lam.rowLen (i + 1) + ∑ r ∈ range (k + 1), ((botEquiv μ).symm T).rowCount r (i + 1) ≤
@@ -179,11 +188,11 @@ private theorem rowLen_add_contentFromCol_le_of_lt {lam : YoungDiagram}
     exact mem_filter.mpr ⟨mem_range.mpr hc'k, hc'.1, by omega⟩
   omega
 
-/-- The row-count condition implies Stembridge's condition at every column `j` and letter `i`.
-Let `k` be the lowest row holding a letter `i + 1` in a column at least `j`. If every letter `i`
-in the rows above `k` lies in a column at least `j`, the row-count condition at `(i, k)` suffices.
-Otherwise some letter `i` of row `k - 1` lies left of column `j`, and
-`rowLen_add_contentFromCol_le_of_lt` applies. -/
+/-- The row-count condition implies Stembridge's condition at every column {lean}`j` and letter
+$`i`. Let {lean}`k` be the lowest row holding a letter $`i + 1` in a column at least {lean}`j`. If
+every letter $`i` in the rows above {lean}`k` lies in a column at least {lean}`j`, the row-count
+condition at $`(i, k)` suffices. Otherwise some letter $`i` of row $`k - 1` lies left of column
+{lean}`j`, and {name}`rowLen_add_contentFromCol_le_of_lt` applies. -/
 private theorem isYamanouchi_of_rowLen_add_sum_rowCount_le {lam : YoungDiagram}
     {T : SemistandardYoungTableau μ} (h : ∀ i x,
       lam.rowLen (i + 1) + ∑ r ∈ range (x + 1), ((botEquiv μ).symm T).rowCount r (i + 1) ≤
@@ -238,9 +247,10 @@ private theorem isYamanouchi_of_rowLen_add_sum_rowCount_le {lam : YoungDiagram}
     have := h i (k' + 1)
     omega
 
-/-- **Stembridge's Yamanouchi condition in terms of row counts.** For a semistandard tableau `T`
-of shape `μ`, being `λ`-Yamanouchi says that for every letter `i` and row `x`,
-`λ_{i+1} + #{i + 1 in the rows up to x} ≤ λ_i + #{i in the rows above x}`. -/
+/-- *Stembridge's Yamanouchi condition in terms of row counts.* For a semistandard tableau {lean}`T`
+of shape {lean}`μ`, being $`\lambda`-Yamanouchi says that for every letter $`i` and row $`x`,
+$`\lambda_{i+1} + \#\{i + 1 \text{ in the rows up to } x\} \le \lambda_i + \#\{i \text{ in the rows above } x\}`.
+-/
 theorem isYamanouchi_iff_rowCount (lam : YoungDiagram) (T : SemistandardYoungTableau μ) :
     T.IsYamanouchi lam ↔ ∀ i x,
       lam.rowLen (i + 1) + ∑ r ∈ range (x + 1), ((botEquiv μ).symm T).rowCount r (i + 1) ≤
@@ -257,8 +267,8 @@ open SkewSemistandardYoungTableau
 
 variable {lam ν μ : YoungDiagram}
 
-/-- The `λ`-Yamanouchi tableau of a Littlewood–Richardson tableau: row `k` lists the rows holding
-the letter `k`. -/
+/-- The $`\lambda`-Yamanouchi tableau of a Littlewood–Richardson tableau: row $`k` lists the rows
+holding the letter $`k`. -/
 private def toYamanouchi (S : LRTableau lam ν μ) : SkewSemistandardYoungTableau ⊥ μ :=
   ofRowCount bot_le (ν.colLen 0) (fun k i => S.val.rowCount i k)
     (fun k => by
@@ -272,8 +282,8 @@ private theorem rowCount_toYamanouchi (S : LRTableau lam ν μ) (k i : ℕ) :
     (toYamanouchi S).rowCount k i = S.val.rowCount i k :=
   rowCount_ofRowCount _ _ _ (fun _ _ hi => S.val.rowCount_eq_zero_of_colLen_le hi _) k i
 
-/-- The Littlewood–Richardson tableau of a `λ`-Yamanouchi tableau: row `i` lists the rows holding
-the letter `i`. -/
+/-- The Littlewood–Richardson tableau of a $`\lambda`-Yamanouchi tableau: row $`i` lists the rows
+holding the letter $`i`. -/
 private def ofYamanouchi
     (T : {T : _root_.SemistandardYoungTableau μ //
       T.IsYamanouchi lam ∧ ∀ i, lam.rowLen i + SemistandardYoungTableau.content T i = ν.rowLen i}) :
@@ -293,11 +303,11 @@ private theorem rowCount_ofYamanouchi
   rowCount_ofRowCount _ _ _
     (fun _ _ hk => ((botEquiv μ).symm T.val).rowCount_eq_zero_of_colLen_le hk _) i k
 
-/-- **Littlewood–Richardson tableaux are Yamanouchi tableaux.** The Littlewood–Richardson tableaux
-of skew shape `ν / λ` and content `μ` correspond to Stembridge's `λ`-Yamanouchi tableaux `T` of
-shape `μ` with `λ + c(T) = ν`. A tableau `S` of the first kind corresponds to the tableau whose row
-`k` lists, in increasing order, the rows of `S` in which `k` occurs, each as often as it occurs
-there (`TauCeti.rowCount_lrTableauEquivYamanouchi`). -/
+/-- *Littlewood–Richardson tableaux are Yamanouchi tableaux.* The Littlewood–Richardson tableaux of
+skew shape $`\nu / \lambda` and content {lean}`μ` correspond to Stembridge's $`\lambda`-Yamanouchi
+tableaux $`T` of shape {lean}`μ` with $`\lambda + c(T) = \nu`. A tableau $`S` of the first kind
+corresponds to the tableau whose row $`k` lists, in increasing order, the rows of $`S` in which $`k`
+occurs, each as often as it occurs there ({forward}`TauCeti.rowCount_lrTableauEquivYamanouchi`). -/
 def lrTableauEquivYamanouchi (lam ν μ : YoungDiagram) :
     LRTableau lam ν μ ≃ {T : _root_.SemistandardYoungTableau μ //
       T.IsYamanouchi lam ∧ ∀ i, lam.rowLen i + SemistandardYoungTableau.content T i = ν.rowLen i}
@@ -331,16 +341,18 @@ def lrTableauEquivYamanouchi (lam ν μ : YoungDiagram) :
   right_inv T := Subtype.ext <| (botEquiv μ).symm.injective <| eq_of_rowCount_eq fun k i => by
     simp only [Equiv.symm_apply_apply, rowCount_toYamanouchi, rowCount_ofYamanouchi]
 
-/-- The tableau of shape `μ` attached to a Littlewood–Richardson tableau `S` holds the letter `i`
-in its row `k` as often as `S` holds the letter `k` in its row `i`. -/
+/-- The tableau of shape {lean}`μ` attached to a Littlewood–Richardson tableau {lean}`S` holds the
+letter {lean}`i` in its row {lean}`k` as often as {lean}`S` holds the letter {lean}`k` in its row
+{lean}`i`. -/
 @[simp]
 theorem rowCount_lrTableauEquivYamanouchi (S : LRTableau lam ν μ) (k i : ℕ) :
     ((botEquiv μ).symm (lrTableauEquivYamanouchi lam ν μ S).val).rowCount k i =
       S.val.rowCount i k := by
   simp [lrTableauEquivYamanouchi, rowCount_toYamanouchi]
 
-/-- The Littlewood–Richardson tableau attached to a Yamanouchi tableau `T` holds the letter `k`
-in its row `i` as often as `T` holds the letter `i` in its row `k`. -/
+/-- The Littlewood–Richardson tableau attached to a Yamanouchi tableau {lean}`T` holds the letter
+{lean}`k` in its row {lean}`i` as often as {lean}`T` holds the letter {lean}`i` in its row
+{lean}`k`. -/
 @[simp]
 theorem rowCount_lrTableauEquivYamanouchi_symm
     (T : {T : _root_.SemistandardYoungTableau μ //
@@ -350,16 +362,17 @@ theorem rowCount_lrTableauEquivYamanouchi_symm
       ((botEquiv μ).symm T.val).rowCount k i :=
   rowCount_ofYamanouchi T i k
 
-/-- **The two counts of the Littlewood–Richardson coefficient agree**: `c^ν_{λ μ}` is the number
-of `λ`-Yamanouchi tableaux `T` of shape `μ` with `λ + c(T) = ν`. -/
+/-- *The two counts of the Littlewood–Richardson coefficient agree*: $`c^{\nu}_{\lambda \mu}` is the
+number of $`\lambda`-Yamanouchi tableaux $`T` of shape {lean}`μ` with $`\lambda + c(T) = \nu`. -/
 theorem natCard_lrTableau_eq_natCard_isYamanouchi (lam ν μ : YoungDiagram) :
     Nat.card (LRTableau lam ν μ) = Nat.card {T : _root_.SemistandardYoungTableau μ //
       T.IsYamanouchi lam ∧ ∀ i, lam.rowLen i + SemistandardYoungTableau.content T i = ν.rowLen i} :=
   Nat.card_congr (lrTableauEquivYamanouchi lam ν μ)
 
-/-- When `ν` has at most `n` rows, every `λ`-Yamanouchi tableau `T` of shape `μ` with
-`λ + c(T) = ν` has entries below `n`, so the bounded `λ`-Yamanouchi tableaux in the alphabet
-`{0, …, n - 1}` have cardinality `Nat.card (LRTableau lam ν μ)`. -/
+/-- When {lean}`ν` has at most {lean}`n` rows, every $`\lambda`-Yamanouchi tableau $`T` of shape
+{lean}`μ` with $`\lambda + c(T) = \nu` has entries below {lean}`n`, so the bounded
+$`\lambda`-Yamanouchi tableaux in the alphabet $`\{0, \ldots, n - 1\}` have cardinality
+{lean}`Nat.card (LRTableau lam ν μ)`. -/
 theorem card_boundedYamanouchi_eq_natCard_lrTableau {n : ℕ} {lam μ ν : YoungDiagram}
     (hν : ν.colLen 0 ≤ n) [Fintype {T : BoundedSSYT n μ //
       T.val.IsYamanouchi lam ∧ ∀ i, lam.rowLen i + T.val.content i = ν.rowLen i}] :

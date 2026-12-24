@@ -13,46 +13,49 @@ import TauCeti.Combinatorics.SimpleGraph.Density
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.QuadraticForm
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grone's bound on partial sums of Laplacian eigenvalues
 
-Let `G` be a finite simple graph with Laplacian eigenvalues `ν₁ ≥ ν₂ ≥ ⋯`, and let `Z` be a set of
-`m` vertices. Let `h` be the number of connected components of the subgraph induced on `Z` that
-have an edge leaving `Z` (`SimpleGraph.componentsAdjCompl`). Then
+Let $`G` be a finite simple graph with Laplacian eigenvalues $`\nu_1 \ge \nu_2 \ge \cdots`, and let
+$`Z` be a set of $`m` vertices. Let $`h` be the number of connected components of the subgraph
+induced on $`Z` that have an edge leaving $`Z` ({forward}`SimpleGraph.componentsAdjCompl`). Then
 
-`h + ∑_{z ∈ Z} d(z) ≤ ν₁ + ⋯ + νₘ`
+$`h + \sum_{z \in Z} d(z) \le \nu_1 + \cdots + \nu_m`
 
-(`SimpleGraph.card_add_sum_degree_le`). The components counted by `h` are those that are not
-connected components of `G`. If some edge leaves `Z` then `h ≥ 1`
-(`SimpleGraph.one_add_sum_degree_le_of_adj`); in a connected graph this holds for every nonempty
-proper `Z`, and taking for `Z` the `m` vertices of largest degree gives Grone's inequality
-`1 + d₁ + ⋯ + dₘ ≤ ν₁ + ⋯ + νₘ` for `1 ≤ m < n`
-(`SimpleGraph.Preconnected.one_add_sum_degree_le`). The term `h` cannot be replaced by the number
-of all components of the induced subgraph: for `Z` the whole vertex set both sums are twice the
-number of edges.
+({forward}`SimpleGraph.card_add_sum_degree_le`). The components counted by $`h` are those that are
+not connected components of $`G`. If some edge leaves $`Z` then $`h \ge 1`
+({forward}`SimpleGraph.one_add_sum_degree_le_of_adj`); in a connected graph this holds for every
+nonempty proper $`Z`, and taking for $`Z` the $`m` vertices of largest degree gives Grone's
+inequality $`1 + d_1 + \cdots + d_m \le \nu_1 + \cdots + \nu_m` for $`1 \le m < n`
+({forward}`SimpleGraph.Preconnected.one_add_sum_degree_le`). The term $`h` cannot be replaced by the
+number of all components of the induced subgraph: for $`Z` the whole vertex set both sums are twice
+the number of edges.
 
 ## Proof outline
 
-Let `L` be the Laplacian. Without the term `h` the bound is Schur's inequality for the diagonal
-entries `d(z)` of `L`. The refinement
-`Matrix.PosSemidef.sum_re_diag_add_sum_compl_le_prefixSum_eigenvalues₀` is applied to the indicator
-vectors `1_C` of the components `C` counted by `h`. No edge joins two components, so these vectors
-are orthogonal for the form of `L`. At a vertex `v` outside `Z` the vector `L 1_C` is `-x_v`, where
-`x_v` is the number of neighbours of `v` in `C`, and the form of `L` at `1_C` is the number
-`b = ∑_{v ∉ Z} x_v > 0` of edges leaving `C`. The contribution of `C` is therefore
-`∑_{v ∉ Z} x_v² / b ≥ ∑_{v ∉ Z} x_v / b = 1`.
+Let $`L` be the Laplacian. Without the term $`h` the bound is Schur's inequality for the diagonal
+entries $`d(z)` of $`L`. The refinement
+{name}`Matrix.PosSemidef.sum_re_diag_add_sum_compl_le_prefixSum_eigenvalues₀` is applied to the
+indicator vectors $`1_C` of the components $`C` counted by $`h`. No edge joins two components, so
+these vectors are orthogonal for the form of $`L`. At a vertex $`v` outside $`Z` the vector $`L 1_C`
+is $`-x_v`, where $`x_v` is the number of neighbours of $`v` in $`C`, and the form of $`L` at $`1_C`
+is the number $`b = \sum_{v \notin Z} x_v > 0` of edges leaving $`C`. The contribution of $`C` is
+therefore $`\sum_{v \notin Z} x_v^2 / b \ge \sum_{v \notin Z} x_v / b = 1`.
 
-Brouwer and Haemers factor `L` in blocks and estimate the trace of `B⁻¹ D`, for the principal block
-`B` of `L` on `Z`, after reducing to connected graphs. The projection argument here needs neither
-the reduction nor the inverse. It was first formalized by Vasily Ilin in Tau Ceti pull request
-55462, for the columns of the positive square root of `L`.
+Brouwer and Haemers factor $`L` in blocks and estimate the trace of $`B^{-1} D`, for the principal
+block $`B` of $`L` on $`Z`, after reducing to connected graphs. The projection argument here needs
+neither the reduction nor the inverse. It was first formalized by Vasily Ilin in Tau Ceti pull
+request 55462, for the columns of the positive square root of $`L`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 3.10.1 and its second proof, pp. 58–59.
-* R. Grone, *Eigenvalues and the degree sequences of graphs*, Linear and Multilinear Algebra 39
+* R. Grone, _Eigenvalues and the degree sequences of graphs_, Linear and Multilinear Algebra 39
   (1995), 133–136.
 -/
 
@@ -65,7 +68,8 @@ namespace SimpleGraph
 variable {V : Type*} {G : SimpleGraph V}
 
 variable (G) in
-/-- The components of the subgraph induced on `s` that have an edge to a vertex outside `s`. -/
+/-- The components of the subgraph induced on {lean}`s` that have an edge to a vertex outside
+{lean}`s`. -/
 def componentsAdjCompl (s : Set V) : Set (G.induce s).ConnectedComponent :=
   {c | ∃ v : s, (G.induce s).connectedComponentMk v = c ∧ ∃ w ∉ s, G.Adj v w}
 
@@ -79,7 +83,8 @@ section Finite
 
 variable [Finite V] {Z : Finset V}
 
-/-- A vertex of `Z` outside a component `c` of the induced subgraph has no neighbour in `c`. -/
+/-- A vertex of {lean}`Z` outside a component {lean}`c` of the induced subgraph has no neighbour in
+{lean}`c`. -/
 private theorem card_filter_adj_vertsFinset_eq_zero [DecidableRel G.Adj]
     {c : (G.induce (Z : Set V)).ConnectedComponent} {v : V} (hvZ : v ∈ Z)
     (hv : v ∉ c.vertsFinset) : #{w ∈ c.vertsFinset | G.Adj v w} = 0 :=
@@ -105,7 +110,7 @@ private theorem indicator_vertsFinset_dotProduct_mulVec_eq_zero
     card_filter_adj_vertsFinset_eq_zero (c.vertsFinset_subset hv) hvd, Nat.cast_zero, neg_zero]
 
 /-- The Laplacian form at the indicator vector of a component of the induced subgraph counts the
-edges from outside `Z` to the component. -/
+edges from outside {lean}`Z` to the component. -/
 private theorem indicator_vertsFinset_dotProduct_mulVec_self
     (c : (G.induce (Z : Set V)).ConnectedComponent) :
     (c.vertsFinset : Set V).indicator 1 ⬝ᵥ
@@ -117,7 +122,7 @@ private theorem indicator_vertsFinset_dotProduct_mulVec_self
   rw [card_filter_adj_vertsFinset_eq_zero (by simpa using hvZ) (mem_compl.mp hv),
     Nat.cast_zero]
 
-/-- A component of the induced subgraph with an edge leaving `Z` contributes at least one. -/
+/-- A component of the induced subgraph with an edge leaving {lean}`Z` contributes at least one. -/
 private theorem one_le_sum_compl_sq_div {c : (G.induce (Z : Set V)).ConnectedComponent} {v w : V}
     (hv : v ∈ c.vertsFinset) (hw : w ∉ Z) (hvw : G.Adj v w) :
     1 ≤ ∑ u ∈ Zᶜ, (#{x ∈ c.vertsFinset | G.Adj u x} : ℝ) ^ 2 /
@@ -130,10 +135,10 @@ private theorem one_le_sum_compl_sq_div {c : (G.induce (Z : Set V)).ConnectedCom
 
 variable (G)
 
-/-- **Grone's degree bound**, in the form of Brouwer and Haemers. For a set `Z` of vertices, the
-number of components of the subgraph induced on `Z` that have an edge to a vertex outside `Z`, plus
-the sum of the degrees of the vertices of `Z`, is at most the sum of the `#Z` largest Laplacian
-eigenvalues. -/
+/-- *Grone's degree bound*, in the form of Brouwer and Haemers. For a set {lean}`Z` of vertices, the
+number of components of the subgraph induced on {lean}`Z` that have an edge to a vertex outside
+{lean}`Z`, plus the sum of the degrees of the vertices of {lean}`Z`, is at most the sum of the
+{lean}`#Z` largest Laplacian eigenvalues. -/
 theorem card_add_sum_degree_le (Z : Finset V) :
     ((G.componentsAdjCompl (Z : Set V)).ncard : ℝ) + ∑ z ∈ Z, (G.degree z : ℝ) ≤
       TauCeti.prefixSum #Z G.lapEigenvalues := by
@@ -160,8 +165,9 @@ theorem card_add_sum_degree_le (Z : Finset V) :
 
 variable {G}
 
-/-- If an edge joins a vertex of `Z` to a vertex outside `Z`, then one plus the sum of the degrees
-of the vertices of `Z` is at most the sum of the `#Z` largest Laplacian eigenvalues. -/
+/-- If an edge joins a vertex of {lean}`Z` to a vertex outside {lean}`Z`, then one plus the sum of
+the degrees of the vertices of {lean}`Z` is at most the sum of the {lean}`#Z` largest Laplacian
+eigenvalues. -/
 theorem one_add_sum_degree_le_of_adj {v w : V} (hv : v ∈ Z) (hw : w ∉ Z) (hvw : G.Adj v w) :
     1 + ∑ z ∈ Z, (G.degree z : ℝ) ≤ TauCeti.prefixSum #Z G.lapEigenvalues := by
   refine (add_le_add_left ?_ _).trans (G.card_add_sum_degree_le Z)
@@ -169,10 +175,10 @@ theorem one_add_sum_degree_le_of_adj {v w : V} (hv : v ∈ Z) (hw : w ∉ Z) (hv
     ⟨_, mem_componentsAdjCompl.mpr ⟨⟨v, hv⟩, rfl, w, hw, hvw⟩⟩
   exact mod_cast this.ncard_pos (Set.toFinite _)
 
-/-- **Grone's inequality** for connected graphs: for every nonempty proper set `Z` of vertices, one
-plus the sum of the degrees of the vertices of `Z` is at most the sum of the `#Z` largest Laplacian
-eigenvalues. For `Z` the `m` vertices of largest degree this is
-`1 + d₁ + ⋯ + dₘ ≤ ν₁ + ⋯ + νₘ`. -/
+/-- *Grone's inequality* for connected graphs: for every nonempty proper set {lean}`Z` of vertices,
+one plus the sum of the degrees of the vertices of {lean}`Z` is at most the sum of the {lean}`#Z`
+largest Laplacian eigenvalues. For {lean}`Z` the $`m` vertices of largest degree this is
+$`1 + d_1 + \cdots + d_m \le \nu_1 + \cdots + \nu_m`. -/
 theorem Preconnected.one_add_sum_degree_le (hG : G.Preconnected) (hZ : Z.Nonempty)
     (hZu : Z ≠ univ) :
     1 + ∑ z ∈ Z, (G.degree z : ℝ) ≤ TauCeti.prefixSum #Z G.lapEigenvalues := by

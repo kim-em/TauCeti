@@ -8,33 +8,37 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import TauCeti.Combinatorics.SimpleGraph.Reconstruction.Basic
 import TauCeti.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular graphs are reconstructible
 
-On at least three vertices, every regular graph is vertex-reconstructible. Let `G` be
-`r`-regular and `H` hypomorphic to `G`. Hypomorphic graphs on at least three vertices have the
-same degree at every vertex (`SimpleGraph.IsHypomorphic.degree_eq`), so `H` is `r`-regular too.
-Fix a vertex `v` and an isomorphism `ψ` from `G − v` onto `H − v`. In `G − v` a vertex `x` has
-degree `r - 1` when it is adjacent to `v` in `G` and degree `r` otherwise
-(`SimpleGraph.degree_induce_compl_singleton`), and likewise in `H − v`. Isomorphisms preserve
-degrees, so for `r ≥ 1` the vertex `x` is adjacent to `v` in `G` exactly when `ψ x` is adjacent
-to `v` in `H`; for `r = 0` neither graph has an edge at `v`. Hence `ψ` extends, by fixing `v`, to
-an isomorphism `G ≃g H` (`SimpleGraph.Iso.nonempty_iso_of_iso_induce_compl_singleton`).
+On at least three vertices, every regular graph is vertex-reconstructible. Let $`G` be $`r`-regular
+and $`H` hypomorphic to $`G`. Hypomorphic graphs on at least three vertices have the same degree at
+every vertex ({name}`SimpleGraph.IsHypomorphic.degree_eq`), so $`H` is $`r`-regular too. Fix a
+vertex $`v` and an isomorphism $`\psi` from $`G - v` onto $`H - v`. In $`G - v` a vertex $`x` has
+degree $`r - 1` when it is adjacent to $`v` in $`G` and degree $`r` otherwise
+({name}`SimpleGraph.degree_induce_compl_singleton`), and likewise in $`H - v`. Isomorphisms preserve
+degrees, so for $`r \ge 1` the vertex $`x` is adjacent to $`v` in $`G` exactly when $`\psi x` is
+adjacent to $`v` in $`H`; for $`r = 0` neither graph has an edge at $`v`. Hence $`\psi` extends, by
+fixing $`v`, to an isomorphism $`G \simeq g H`
+({name}`SimpleGraph.Iso.nonempty_iso_of_iso_induce_compl_singleton`).
 
-The bound on the number of vertices cannot be dropped: `K₂` is `1`-regular, and it is hypomorphic
+The bound on the number of vertices cannot be dropped: $`K_2` is $`1`-regular, and it is hypomorphic
 to the edgeless graph on two vertices without being isomorphic to it
-(`SimpleGraph.not_isReconstructible_top_fin_two`).
+({name}`SimpleGraph.not_isReconstructible_top_fin_two`).
 
 ## Main results
 
-* `SimpleGraph.isReconstructible_of_isRegularOfDegree`: on at least three vertices, a regular
-  graph is reconstructible.
-* `SimpleGraph.isReconstructible_cycleGraph`: every cycle is reconstructible.
+* {forward}`SimpleGraph.isReconstructible_of_isRegularOfDegree`: on at least three vertices, a
+  regular graph is reconstructible.
+* {forward}`SimpleGraph.isReconstructible_cycleGraph`: every cycle is reconstructible.
 
 ## References
 
-* J. A. Bondy, U. S. R. Murty, *Graph Theory*, Graduate Texts in Mathematics 244, Springer, 2008,
+* J. A. Bondy, U. S. R. Murty, _Graph Theory_, Graduate Texts in Mathematics 244, Springer, 2008,
   §2.7, Exercise 2.7.5.
 -/
 
@@ -45,7 +49,7 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V]
 
 /-- On a finite vertex type with at least three vertices, a regular graph is reconstructible:
-every graph hypomorphic to it is isomorphic to it (Bondy and Murty, *Graph Theory*,
+every graph hypomorphic to it is isomorphic to it (Bondy and Murty, _Graph Theory_,
 Exercise 2.7.5). -/
 theorem isReconstructible_of_isRegularOfDegree (G : SimpleGraph V) [DecidableRel G.Adj] {r : ℕ}
     (hV : 3 ≤ Fintype.card V) (hG : G.IsRegularOfDegree r) : G.IsReconstructible := by
@@ -73,7 +77,7 @@ theorem isReconstructible_of_isRegularOfDegree (G : SimpleGraph V) [DecidableRel
     omega
   · exact iff_of_false hGx hHx
 
-/-- Every cycle, on `n + 3 ≥ 3` vertices, is reconstructible, since it is `2`-regular. -/
+/-- Every cycle, on $`n + 3 \ge 3` vertices, is reconstructible, since it is $`2`-regular. -/
 theorem isReconstructible_cycleGraph (n : ℕ) : (cycleGraph (n + 3)).IsReconstructible :=
   isReconstructible_of_isRegularOfDegree _ (by simp) fun _ => cycleGraph_degree_three_le
 

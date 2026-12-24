@@ -8,35 +8,39 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplacian eigenvalues under adding edges
 
 Adding edges to a finite simple graph moves its sorted Laplacian eigenvalues
-`SimpleGraph.lapEigenvalues` (listed in nonincreasing order, index `0` the largest) in a
+{name}`SimpleGraph.lapEigenvalues` (listed in nonincreasing order, index $`0` the largest) in a
 controlled way.
 
-* Adding edges lowers no eigenvalue: if `G ≤ H`, the eigenvalue of `G` at index `i` is at most the
-  eigenvalue of `H` at index `i` (`SimpleGraph.lapEigenvalues_le_of_le`).
-* Adding `r` edges raises no eigenvalue above the eigenvalue of the original graph `r` places
-  before it: if `H` has `r` edges not in `G` and `i + r ≤ k`, the eigenvalue of `H` at index `k`
-  is at most the eigenvalue of `G` at index `i`
-  (`SimpleGraph.lapEigenvalues_le_of_add_card_sdiff_le`). This needs no comparison between `G`
-  and `H`.
+* Adding edges lowers no eigenvalue: if $`G \le H`, the eigenvalue of $`G` at index $`i` is at most
+  the eigenvalue of $`H` at index $`i` ({forward}`SimpleGraph.lapEigenvalues_le_of_le`).
+* Adding $`r` edges raises no eigenvalue above the eigenvalue of the original graph $`r` places
+  before it: if $`H` has $`r` edges not in $`G` and $`i + r \le k`, the eigenvalue of $`H` at index
+  $`k` is at most the eigenvalue of $`G` at index $`i`
+  ({forward}`SimpleGraph.lapEigenvalues_le_of_add_card_sdiff_le`). This needs no comparison between
+  $`G` and $`H`.
 
-For one added edge these are the interlacing `ν_(i+1)(H) ≤ νᵢ(G) ≤ νᵢ(H)` of Brouwer and Haemers.
-Both rest on the decomposition `L(H) = L(G) + L(H \ G)` for `G ≤ H`
-(`SimpleGraph.lapMatrix_sdiff_of_le`). The Laplacian `L(H \ G)` is positive semidefinite, so
-Weyl's inequality gives the first statement; its rank is at most the number of edges of `H \ G`
-(`SimpleGraph.rank_lapMatrix_le_card_edgeFinset`), so rank interlacing gives the second.
+For one added edge these are the interlacing $`\nu_{i+1}(H) \le \nu_i(G) \le \nu_i(H)` of Brouwer
+and Haemers. Both rest on the decomposition $`L(H) = L(G) + L(H \setminus G)` for $`G \le H`
+({name}`SimpleGraph.lapMatrix_sdiff_of_le`). The Laplacian $`L(H \setminus G)` is positive
+semidefinite, so Weyl's inequality gives the first statement; its rank is at most the number of
+edges of $`H \setminus G` ({name}`SimpleGraph.rank_lapMatrix_le_card_edgeFinset`), so rank
+interlacing gives the second.
 
 As consequences, the largest eigenvalue and the algebraic connectivity do not decrease when
-edges are added (`SimpleGraph.largestLapEigenvalue_le_of_le`,
-`SimpleGraph.algebraicConnectivity_le_of_le`).
+edges are added ({forward}`SimpleGraph.largestLapEigenvalue_le_of_le`,
+{forward}`SimpleGraph.algebraicConnectivity_le_of_le`).
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 3.2.1 (ii) (interlacing for one added edge) and Theorem 2.8.1 (the Courant–Weyl
   inequalities).
 -/
@@ -50,8 +54,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] {G H : SimpleGraph V} [DecidableRel G.Adj]
   [DecidableRel H.Adj]
 
-/-- Adding edges lowers no Laplacian eigenvalue: if `G ≤ H`, the eigenvalue of `G` at each index
-is at most the eigenvalue of `H` at the same index. -/
+/-- Adding edges lowers no Laplacian eigenvalue: if $`G \le H`, the eigenvalue of {lean}`G` at each
+index is at most the eigenvalue of {lean}`H` at the same index. -/
 theorem lapEigenvalues_le_of_le (h : G ≤ H) (i : Fin (Fintype.card V)) :
     G.lapEigenvalues i ≤ H.lapEigenvalues i := by
   have hn : 0 < Fintype.card V := Fin.pos i
@@ -66,10 +70,10 @@ theorem lapEigenvalues_le_of_le (h : G ≤ H) (i : Fin (Fintype.card V)) :
   simp only [lapEigenvalues_def] at hweyl hj ⊢
   linarith
 
-/-- Adding `r` edges raises no Laplacian eigenvalue above the eigenvalue `r` places before it: if
-`H` has at most `r` edges that are not edges of `G` and `i + r ≤ k`, then the eigenvalue of `H` at
-index `k` is at most the eigenvalue of `G` at index `i`. No comparison between `G` and `H` is
-assumed. -/
+/-- Adding $`r` edges raises no Laplacian eigenvalue above the eigenvalue $`r` places before it: if
+{lean}`H` has at most $`r` edges that are not edges of {lean}`G` and $`i + r \le k`, then the
+eigenvalue of {lean}`H` at index {lean}`k` is at most the eigenvalue of {lean}`G` at index
+{lean}`i`. No comparison between {lean}`G` and {lean}`H` is assumed. -/
 theorem lapEigenvalues_le_of_add_card_sdiff_le {i k : Fin (Fintype.card V)}
     (hk : (i : ℕ) + #(H.edgeFinset \ G.edgeFinset) ≤ k) :
     H.lapEigenvalues k ≤ G.lapEigenvalues i := by

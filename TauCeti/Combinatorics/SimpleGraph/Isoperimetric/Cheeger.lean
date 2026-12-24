@@ -10,42 +10,50 @@ public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.FiedlerValue
 public import TauCeti.Combinatorics.WeightedGraph.Cheeger
 import TauCeti.Combinatorics.SimpleGraph.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cheeger inequality for the isoperimetric constant of a graph
 
-For a finite simple graph `G` on `n` vertices with maximum degree `d`, isoperimetric constant
-`h(G)` (`SimpleGraph.isoperimetricConstant`) and algebraic connectivity `a(G) = ν_{n-1}`
-(`SimpleGraph.algebraicConnectivity`), the Cheeger inequality reads
-`a(G) / 2 ≤ h(G) ≤ √(2 d a(G))`. Connectedness is not needed, and on at most one vertex all three
-quantities are `0`.
+For a finite simple graph $`G` on $`n` vertices with maximum degree $`d`, isoperimetric constant
+$`h(G)` ({name}`SimpleGraph.isoperimetricConstant`) and algebraic connectivity $`a(G) = \nu_{n-1}`
+({name}`SimpleGraph.algebraicConnectivity`), the Cheeger inequality reads
+$`a(G) / 2 \le h(G) \le \sqrt{2 d \, a(G)}`. Connectedness is not needed, and on at most one vertex
+all three quantities are $`0`.
 
-The proof goes through the weighted Cheeger inequality `TauCeti.WeightedGraph.cheeger_inequality`
-for the weight matrix `W = A + diag(d - deg)`, where `A` is the adjacency matrix of `G`. The loops
-`diag(d - deg)` make every weighted degree equal to `d` without changing the Laplacian or any cut
-weight, so the spectral gap of `W` is `a(G) / d`
-(`SimpleGraph.fiedlerValue_eq_algebraicConnectivity_div`) and its Cheeger constant is `h(G) / d`.
+The proof goes through the weighted Cheeger inequality
+{name}`TauCeti.WeightedGraph.cheeger_inequality` for the weight matrix
+$`W = A + \operatorname{diag}(d - \deg)`, where $`A` is the adjacency matrix of $`G`. The loops
+$`\operatorname{diag}(d - \deg)` make every weighted degree equal to $`d` without changing the
+Laplacian or any cut weight, so the spectral gap of $`W` is $`a(G) / d`
+({name}`SimpleGraph.fiedlerValue_eq_algebraicConnectivity_div`) and its Cheeger constant is
+$`h(G) / d`.
 
 ## Main results
 
-* `SimpleGraph.cutWeight_adjMatrix`: the cut weight of `S` for the adjacency matrix is the size
-  `|∂S|` of the edge boundary.
-* `SimpleGraph.cutWeight_adjMatrix_add_diagonal`: for `W = A + diag(c)`, the weighted degree is
-  `deg + c`, the Laplacian is `G.lapMatrix ℝ`, and every cut weight is `|∂S|`.
-* `SimpleGraph.cheegerConstant_eq_isoperimetricConstant_div`: a weight matrix of constant degree
-  `k ≥ 0` whose cut weights are the boundary sizes of `G` has Cheeger constant `h(G) / k`.
-* `SimpleGraph.isoperimetricConstant_bounds`: the Cheeger inequality
-  `a(G) / 2 ≤ h(G) ≤ √(2 d a(G))`.
-* `SimpleGraph.isoperimetricConstant_bounds_of_isRegularOfDegree`: for a `k`-regular graph on a
-  nonempty vertex type, `(k - θ₂) / 2 ≤ h(G) ≤ √(2 k (k - θ₂))`, where `θ₂` is the second largest
-  adjacency eigenvalue.
+* {forward}`SimpleGraph.cutWeight_adjMatrix`: the cut weight of $`S` for the adjacency matrix is the
+  size $`|\partial S|` of the edge boundary.
+* {forward}`SimpleGraph.cutWeight_adjMatrix_add_diagonal`: for $`W = A + \operatorname{diag}(c)`,
+  the weighted degree is $`\deg + c`, the Laplacian is the real Laplacian
+  {name (full := SimpleGraph.lapMatrix)}`lapMatrix` of $`G`, and every cut weight is
+  $`|\partial S|`.
+* {forward}`SimpleGraph.cheegerConstant_eq_isoperimetricConstant_div`: a weight matrix of constant
+  degree $`k \ge 0` whose cut weights are the boundary sizes of $`G` has Cheeger constant
+  $`h(G) / k`.
+* {forward}`SimpleGraph.isoperimetricConstant_bounds`: the Cheeger inequality
+  $`a(G) / 2 \le h(G) \le \sqrt{2 d \, a(G)}`.
+* {forward}`SimpleGraph.isoperimetricConstant_bounds_of_isRegularOfDegree`: for a $`k`-regular graph
+  on a nonempty vertex type, $`(k - \theta_2) / 2 \le h(G) \le \sqrt{2 k (k - \theta_2)}`, where
+  $`\theta_2` is the second largest adjacency eigenvalue.
 
 ## References
 
 * G. Davidoff, P. Sarnak and A. Valette, *Elementary Number Theory, Group Theory, and Ramanujan
   Graphs*, London Mathematical Society Student Texts 55, Cambridge University Press, 2003,
   Definition 1.2.1, p. 12, and Theorem 1.2.3, p. 13.
-* B. Nica, *A Brief Introduction to Spectral Graph Theory*, EMS Textbooks in Mathematics,
+* B. Nica, _A Brief Introduction to Spectral Graph Theory_, EMS Textbooks in Mathematics,
   European Mathematical Society, 2018, Theorem 11.7, p. 116, and Theorem 11.15, p. 118.
 
 The proofs were written with AI assistance (Claude).
@@ -59,8 +67,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The cut weight of a set `S` for the adjacency matrix of `G` is the size `|∂S|` of its edge
-boundary. -/
+/-- The cut weight of a set {lean}`S` for the adjacency matrix of {lean}`G` is the size
+$`|\partial S|` of its edge boundary. -/
 @[simp]
 theorem cutWeight_adjMatrix (S : Finset V) :
     cutWeight (G.adjMatrix ℝ) S = #(G.edgeBoundary S) := by
@@ -68,9 +76,10 @@ theorem cutWeight_adjMatrix (S : Finset V) :
   push_cast
   simp only [adjMatrix_apply]
 
-/-- **The weighted dictionary.** For the weight matrix `A + diag(c)`, where `A` is the adjacency
-matrix of `G`, the weighted degree is `deg + c`, the Laplacian is `G.lapMatrix ℝ`, and the cut
-weight of every set `S` is the size `|∂S|` of its edge boundary. -/
+/-- *The weighted dictionary.* For the weight matrix $`A + \operatorname{diag}(c)`, where $`A` is
+the adjacency matrix of {lean}`G`, the weighted degree is $`\deg + c`, the Laplacian is
+{lean}`G.lapMatrix ℝ`, and the cut weight of every set $`S` is the size $`|\partial S|` of its edge
+boundary. -/
 theorem cutWeight_adjMatrix_add_diagonal (c : V → ℝ) :
     TauCeti.WeightedGraph.degree (G.adjMatrix ℝ + diagonal c) =
         (fun x ↦ (G.degree x : ℝ) + c x) ∧
@@ -80,10 +89,10 @@ theorem cutWeight_adjMatrix_add_diagonal (c : V → ℝ) :
     by rw [laplacian_add_diagonal, laplacian_adjMatrix],
     fun S ↦ by rw [cutWeight_add_diagonal, cutWeight_adjMatrix]⟩
 
-/-- **The Cheeger constant of a weight with constant degree.** If every weighted degree of `W` is
-the same `k ≥ 0` and the cut weights of `W` are the boundary sizes `|∂S|` of `G`, then the Cheeger
-constant of `W` is `h(G) / k`. (For `k = 0` both sides are `0`, and on at most one vertex both
-sides are `0` as well.) -/
+/-- *The Cheeger constant of a weight with constant degree.* If every weighted degree of {lean}`W`
+is the same $`k \ge 0` and the cut weights of {lean}`W` are the boundary sizes $`|\partial S|` of
+{lean}`G`, then the Cheeger constant of {lean}`W` is $`h(G) / k`. (For $`k = 0` both sides are $`0`,
+and on at most one vertex both sides are $`0` as well.) -/
 theorem cheegerConstant_eq_isoperimetricConstant_div {W : Matrix V V ℝ} {k : ℝ} (hk : 0 ≤ k)
     (hD : TauCeti.WeightedGraph.degree W = fun _ ↦ k)
     (hcut : ∀ S, cutWeight W S = #(G.edgeBoundary S)) :
@@ -125,9 +134,9 @@ theorem cheegerConstant_eq_isoperimetricConstant_div {W : Matrix V V ℝ} {k : �
       gcongr
       exact G.isoperimetricConstant_le hSc h2'
 
-/-- **The Cheeger inequality.** A finite simple graph with maximum degree `d`, isoperimetric
-constant `h(G)` and algebraic connectivity `a(G)` satisfies `a(G) / 2 ≤ h(G) ≤ √(2 d a(G))`. The
-graph need not be connected; on at most one vertex all three quantities are `0`. -/
+/-- *The Cheeger inequality.* A finite simple graph with maximum degree $`d`, isoperimetric constant
+$`h(G)` and algebraic connectivity $`a(G)` satisfies $`a(G) / 2 \le h(G) \le \sqrt{2 d \, a(G)}`.
+The graph need not be connected; on at most one vertex all three quantities are $`0`. -/
 theorem isoperimetricConstant_bounds :
     G.algebraicConnectivity / 2 ≤ G.isoperimetricConstant ∧
       G.isoperimetricConstant ≤ √(2 * G.maxDegree * G.algebraicConnectivity) := by
@@ -166,9 +175,10 @@ theorem isoperimetricConstant_bounds :
     linear_combination h2
 
 variable {G} in
-/-- **The Cheeger inequality for regular graphs.** A `k`-regular graph on a nonempty vertex type,
-with second largest adjacency eigenvalue `θ₂`, satisfies
-`(k - θ₂) / 2 ≤ h(G) ≤ √(2 k (k - θ₂))`. (On one vertex, `k = 0` and all quantities are `0`.) -/
+/-- *The Cheeger inequality for regular graphs.* A {lean}`k`-regular graph on a nonempty vertex
+type, with second largest adjacency eigenvalue $`\theta_2`, satisfies
+$`(k - \theta_2) / 2 \le h(G) \le \sqrt{2 k (k - \theta_2)}`. (On one vertex, $`k = 0` and all
+quantities are $`0`.) -/
 theorem isoperimetricConstant_bounds_of_isRegularOfDegree [Nonempty V] {k : ℕ}
     (hG : G.IsRegularOfDegree k) :
     (k - G.secondAdjEigenvalue) / 2 ≤ G.isoperimetricConstant ∧

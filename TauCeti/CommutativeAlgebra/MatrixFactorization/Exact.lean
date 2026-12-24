@@ -9,6 +9,8 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.Biproduct
 public import TauCeti.Algebra.Homology.Curved.Exact
 public import TauCeti.CategoryTheory.Exact.ExtensionClosed
 
+set_option doc.verso true
+
 /-!
 # The componentwise split exact structure on matrix factorizations
 
@@ -19,10 +21,11 @@ differentials. A componentwise split conflation with finite-projective middle te
 finite-projective outer terms. Consequently the disk presentations stay in this subcategory.
 
 This is the exact structure used to identify the stable category with the matrix-factorization
-homotopy category. It follows Frenkel, Khovanov and Schiffmann, *Homological realization of
-Nakajima varieties and Weyl group actions*, Sections 2–3; the finite-projective formulation
-follows Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg
-models*, Sections 1.2 and 3. The construction reuses `ExactStructure.fullSubcategory` and the
+homotopy category. It follows Frenkel, Khovanov and Schiffmann, *Homological realization of Nakajima
+varieties and Weyl group actions*, Sections 2–3; the finite-projective formulation follows Orlov,
+*Triangulated categories of singularities and D-branes in Landau–Ginzburg models*, Sections 1.2 and
+3. The construction reuses
+{name (full := TauCeti.ExactStructure.fullSubcategory)}`ExactStructure.fullSubcategory` and the
 componentwise exact structure on curved duplexes.
 -/
 

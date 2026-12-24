@@ -11,47 +11,50 @@ public import TauCeti.Combinatorics.Young.StandardTableau.Basic
 public import TauCeti.Combinatorics.Young.Sublevel
 public import TauCeti.Combinatorics.Young.Tableau
 import TauCeti.Combinatorics.Young.StandardTableau.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominance lemma for tableaux
 
 Two tableaux of different shapes can be compared by asking how the rows of one meet the columns
-of the other.  The **dominance lemma** says that if the labels of each row of a `μ`-tableau `s`
-land in pairwise distinct columns of a `ν`-tableau `t`, then `ν` dominates `μ`.
+of the other.  The *dominance lemma* says that if the labels of each row of a $`\mu`-tableau $`s`
+land in pairwise distinct columns of a $`\nu`-tableau $`t`, then $`\nu` dominates $`\mu`.
 
-The proof is a double count.  Write the labels of the first `k` rows of `s` as a set `X`; it has
-`μ₁ + ⋯ + μ_k` elements.  Inside a fixed column of `t` each of those `k` rows contributes at most
-one label, so `X` meets that column in at most `k` labels, and of course in at most as many
-labels as the column is long.  Summing over the columns of `t`, the cells of `ν` in its first `k`
-rows -- of which there are exactly `min k (colLen j)` in column `j` -- already accommodate `X`,
-so `μ₁ + ⋯ + μ_k ≤ ν₁ + ⋯ + ν_k`.
+The proof is a double count. Write the labels of the first $`k` rows of $`s` as a set $`X`; it has
+$`\mu_1 + \cdots + \mu_k` elements. Inside a fixed column of $`t` each of those $`k` rows
+contributes at most one label, so $`X` meets that column in at most $`k` labels, and of course in at
+most as many labels as the column is long. Summing over the columns of $`t`, the cells of $`\nu` in
+its first $`k` rows -- of which there are exactly $`\min(k, \operatorname{colLen}(j))` in column
+$`j` -- already accommodate $`X`, so $`\mu_1 + \cdots + \mu_k \le \nu_1 + \cdots + \nu_k`.
 
-The counting itself is `YoungDiagram.card_filter_le_sum_take_rowLens` from
-`TauCeti/Combinatorics/Young/Diagram.lean`, stated for an
-arbitrary finite index type carrying a row function and an injection into the cells: this is what
-the tableau statement, where the index type is the set of labels, unfolds to, and it keeps the
-counting free of any tableau bookkeeping.  The lemma is the combinatorial engine behind the
-triangularity of the Specht modules in the dominance order: a homomorphism from the Specht module
-`S^ν` into the permutation module `M^μ` is nonzero only when `ν` dominates `μ`, because the
-column antisymmetrizer of a `ν`-tableau kills every `μ`-tabloid unless the row/column condition
-below holds.
+The counting itself is {name}`YoungDiagram.card_filter_le_sum_take_rowLens` from
+{module}`TauCeti.Combinatorics.Young.Diagram`, stated for an arbitrary finite index type carrying a
+row function and an injection into the cells: this is what the tableau statement, where the index
+type is the set of labels, unfolds to, and it keeps the counting free of any tableau bookkeeping.
+The lemma is the combinatorial engine behind the triangularity of the Specht modules in the
+dominance order: a homomorphism from the Specht module $`S^{\nu}` into the permutation module
+$`M^{\mu}` is nonzero only when $`\nu` dominates $`\mu`, because the column antisymmetrizer of a
+$`\nu`-tableau kills every $`\mu`-tabloid unless the row/column condition below holds.
 
 ## Main results
 
-* `TauCeti.YoungTableau.sum_take_rowLens_le_of_injective`: the dominance lemma for two tableaux.
-* `TauCeti.YoungTableau.sum_take_rowLens_strictSublevel_eq_rowCount`: the diagram filled by the
-  labels below a cutoff counts those labels row by row.
-* `TauCeti.YoungTableau.rowCount_le_rowCount_of_injective`: the dominance lemma on the labels
-  below each cutoff, when the column tableau is standard; this is the tableau dominance of Murphy's
-  pairing lemma.
-* `TauCeti.dominates_of_rowIndex_colIndex_injective`: the dominance lemma for partitions.
-* `TauCeti.exists_ne_rowIndex_eq_colIndex_eq_of_not_dominates`: its contrapositive, producing two
-  distinct labels sharing a row of `s` and a column of `t` when dominance fails.
+* {forward}`TauCeti.YoungTableau.sum_take_rowLens_le_of_injective`: the dominance lemma for two
+  tableaux.
+* {forward}`TauCeti.YoungTableau.sum_take_rowLens_strictSublevel_eq_rowCount`: the diagram filled by
+  the labels below a cutoff counts those labels row by row.
+* {forward}`TauCeti.YoungTableau.rowCount_le_rowCount_of_injective`: the dominance lemma on the
+  labels below each cutoff, when the column tableau is standard; this is the tableau dominance of
+  Murphy's pairing lemma.
+* {forward}`TauCeti.dominates_of_rowIndex_colIndex_injective`: the dominance lemma for partitions.
+* {forward}`TauCeti.exists_ne_rowIndex_eq_colIndex_eq_of_not_dominates`: its contrapositive,
+  producing two distinct labels sharing a row of $`s` and a column of $`t` when dominance fails.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Lemma 3.15.
-* B. E. Sagan, *The Symmetric Group*, 2nd edition (2001), Lemma 2.2.4.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Lemma 3.15.
+* B. E. Sagan, _The Symmetric Group_, 2nd edition (2001), Lemma 2.2.4.
 -/
 
 public section
@@ -64,13 +67,13 @@ namespace YoungTableau
 
 variable {lam m : YoungDiagram}
 
-/-- **The dominance lemma.** Let `s` be an `m`-tableau and `t` a `lam`-tableau whose labels are
-identified by `σ`.  If the labels of each row of `s` occupy pairwise distinct columns of `t`,
-then every partial sum of the row lengths of `m` is at most the corresponding partial sum for
-`lam`.
+/-- *The dominance lemma.* Let {lean}`s` be an {lean}`m`-tableau and {lean}`t` a {lean}`lam`-tableau
+whose labels are identified by {lean}`σ`. If the labels of each row of {lean}`s` occupy pairwise
+distinct columns of {lean}`t`, then every partial sum of the row lengths of {lean}`m` is at most the
+corresponding partial sum for {lean}`lam`.
 
-The hypothesis says that no row of `s` meets a column of `t` in two distinct labels, once the
-labels are matched up by `σ`. -/
+The hypothesis says that no row of {lean}`s` meets a column of {lean}`t` in two distinct labels,
+once the labels are matched up by {lean}`σ`. -/
 theorem sum_take_rowLens_le_of_injective (t : YoungTableau lam) (s : YoungTableau m)
     (σ : Fin m.card ≃ Fin lam.card)
     (h : ∀ x y, rowIndex s x = rowIndex s y → colIndex t (σ x) = colIndex t (σ y) → x = y)
@@ -87,10 +90,10 @@ theorem sum_take_rowLens_le_of_injective (t : YoungTableau lam) (s : YoungTablea
   simpa only [hcount, card_filter_rowIndex_lt] using
     card_filter_lt_le_card_filter_rowIndex_lt t hp k
 
-/-- **The rows of a strict sublevel diagram count labels.** When the labels of `t` increase along
-the rows and down the columns, the cells carrying the labels below `k` form the Young diagram
-`lam.strictSublevel`, and its first `i + 1` rows hold exactly the labels below `k` that `t` places
-in its first `i + 1` rows. -/
+/-- *The rows of a strict sublevel diagram count labels.* When the labels of {lean}`t` increase
+along the rows and down the columns, the cells carrying the labels below {lean}`k` form the Young
+diagram {lean}`lam.strictSublevel (fun c => (t c : ℕ)) ht k`, and its first $`i + 1` rows hold
+exactly the labels below {lean}`k` that {lean}`t` places in its first $`i + 1` rows. -/
 theorem sum_take_rowLens_strictSublevel_eq_rowCount (t : YoungTableau lam)
     (ht : Monotone fun c : ↥lam.cells => (t c : ℕ)) (k i : ℕ) :
     ((lam.strictSublevel (fun c => (t c : ℕ)) ht k).rowLens.take (i + 1)).sum =
@@ -108,14 +111,14 @@ theorem sum_take_rowLens_strictSublevel_eq_rowCount (t : YoungTableau lam)
   · rintro ⟨a, ⟨hk, hi⟩, rfl⟩
     exact ⟨⟨(t.symm a).property, by simpa using hk⟩, hi⟩
 
-/-- **The dominance lemma on initial segments of the labels.** Let `s` be an `m`-tableau and `t`
-a standard `lam`-tableau, their labels identified along `m.card = lam.card`. If the labels of each
-row of `s` occupy pairwise distinct columns of `t`, then for every `k` and `i`, among the labels
-below `k`, at most as many lie in the first `i + 1` rows of `s` as in the first `i + 1` rows
-of `t`.
+/-- *The dominance lemma on initial segments of the labels.* Let {lean}`s` be an {lean}`m`-tableau
+and {lean}`t` a standard {lean}`lam`-tableau, their labels identified along
+{lean}`m.card = lam.card`. If the labels of each row of {lean}`s` occupy pairwise distinct columns
+of {lean}`t`, then for every {lean}`k` and {lean}`i`, among the labels below {lean}`k`, at most as
+many lie in the first $`i + 1` rows of {lean}`s` as in the first $`i + 1` rows of {lean}`t`.
 
-Thus for every `k` the shape filled by the labels below `k` in `t` dominates the row
-distribution of those labels in `s`. -/
+Thus for every {lean}`k` the shape filled by the labels below {lean}`k` in {lean}`t` dominates the
+row distribution of those labels in {lean}`s`. -/
 theorem rowCount_le_rowCount_of_injective (t : StandardYoungTableau lam) (s : YoungTableau m)
     (h : m.card = lam.card)
     (hst : ∀ x y, rowIndex s x = rowIndex s y →
@@ -145,9 +148,9 @@ theorem rowCount_le_rowCount_of_injective (t : StandardYoungTableau lam) (s : Yo
 end YoungTableau
 
 open YoungTableau in
-/-- **The dominance lemma for partitions.** If the labels of each row of a `μ`-tableau `s` land
-in pairwise distinct columns of a `ν`-tableau `t`, along an identification `σ` of their labels,
-then `ν` dominates `μ`. -/
+/-- *The dominance lemma for partitions.* If the labels of each row of a {lean}`μ`-tableau {lean}`s`
+land in pairwise distinct columns of a {lean}`ν`-tableau {lean}`t`, along an identification
+{lean}`σ` of their labels, then {lean}`ν` dominates {lean}`μ`. -/
 theorem dominates_of_rowIndex_colIndex_injective {n : ℕ} {μ ν : n.Partition}
     (t : YoungTableau (ofPartition ν)) (s : YoungTableau (ofPartition μ))
     (σ : Fin (ofPartition μ).card ≃ Fin (ofPartition ν).card)
@@ -158,8 +161,8 @@ theorem dominates_of_rowIndex_colIndex_injective {n : ℕ} {μ ν : n.Partition}
     sum_take_rowLens_le_of_injective t s σ h k
 
 open YoungTableau in
-/-- **The contrapositive of the dominance lemma.** When `ν` fails to dominate `μ`, every
-`ν`-tableau has a column meeting a row of every `μ`-tableau in two distinct labels. -/
+/-- *The contrapositive of the dominance lemma.* When {lean}`ν` fails to dominate {lean}`μ`, every
+{lean}`ν`-tableau has a column meeting a row of every {lean}`μ`-tableau in two distinct labels. -/
 theorem exists_ne_rowIndex_eq_colIndex_eq_of_not_dominates {n : ℕ} {μ ν : n.Partition}
     (t : YoungTableau (ofPartition ν)) (s : YoungTableau (ofPartition μ))
     (σ : Fin (ofPartition μ).card ≃ Fin (ofPartition ν).card) (h : ¬ν.Dominates μ) :

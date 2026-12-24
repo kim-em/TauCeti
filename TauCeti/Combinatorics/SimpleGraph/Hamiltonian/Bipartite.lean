@@ -8,38 +8,41 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Toughness
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced bipartitions of Hamiltonian graphs
 
 Deleting one part of a bipartite graph isolates every vertex of the other part, so it leaves at
 least as many components as the other part has vertices
-(`SimpleGraph.IsBipartiteWith.ncard_le_card_connectedComponent_induce_compl`). Against the
+({name}`SimpleGraph.IsBipartiteWith.ncard_le_card_connectedComponent_induce_compl`). Against the
 toughness bounds, this shows that the two parts of a Hamiltonian bipartite graph have equal
 cardinality, and that the parts of a bipartite graph with a Hamiltonian path differ in size by at
 most one. Thus an unequal bipartition obstructs Hamiltonicity. Nontriviality of the vertex type
 excludes the singleton graph, which is Hamiltonian by convention.
 
-Mathlib's `SimpleGraph.IsBipartiteWith` only requires the parts to cover the support of the
+Mathlib's {name}`SimpleGraph.IsBipartiteWith` only requires the parts to cover the support of the
 graph. No extra covering hypothesis is needed here: a connected graph on a nontrivial vertex
 type has no isolated vertices.
 
-For complete bipartite graphs this says that `K_(m, n)` is not Hamiltonian when `m ≠ n` and
-`2 ≤ m + n`, and has no Hamiltonian path when `m + 2 ≤ n`.
+For complete bipartite graphs this says that $`K_{m, n}` is not Hamiltonian when $`m \ne n` and
+$`2 \le m + n`, and has no Hamiltonian path when $`m + 2 \le n`.
 
 ## Main results
 
-* `SimpleGraph.IsBipartiteWith.ncard_eq_of_isHamiltonian`: the parts of a Hamiltonian bipartite
-  graph on at least two vertices have equal size.
-* `SimpleGraph.IsBipartiteWith.ncard_le_ncard_add_one_of_isHamiltonian_walk`: the parts of a
-  bipartite graph with a Hamiltonian path differ in size by at most one.
-* `SimpleGraph.not_isHamiltonian_completeBipartiteGraph` and
-  `SimpleGraph.not_exists_isHamiltonian_walk_completeBipartiteGraph`: the corresponding statements
-  for complete bipartite graphs.
+* {forward}`SimpleGraph.IsBipartiteWith.ncard_eq_of_isHamiltonian`: the parts of a Hamiltonian
+  bipartite graph on at least two vertices have equal size.
+* {forward}`SimpleGraph.IsBipartiteWith.ncard_le_ncard_add_one_of_isHamiltonian_walk`: the parts of
+  a bipartite graph with a Hamiltonian path differ in size by at most one.
+* {forward}`SimpleGraph.not_isHamiltonian_completeBipartiteGraph` and
+  {forward}`SimpleGraph.not_exists_isHamiltonian_walk_completeBipartiteGraph`: the corresponding
+  statements for complete bipartite graphs.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Theorem 4.2 and Exercises 4.2.1 (b) and 4.2.3.
 -/
 

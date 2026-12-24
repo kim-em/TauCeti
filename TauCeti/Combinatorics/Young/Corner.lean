@@ -8,51 +8,55 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram
 public import Mathlib.Data.Finset.Max
 public import TauCeti.Combinatorics.Young.Diagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corners of a Young diagram
 
-A *corner* of a Young diagram `μ` is a cell of `μ` with neither the cell to its right nor the cell
-below it in `μ`.  Equivalently, the corners are the maximal cells of `μ`
-(`YoungDiagram.IsCorner.eq_of_le`): they are exactly the cells `c` for which removing `c`
-alone leaves a set of cells that is still a Young diagram.  So they index the ways of building `μ`
-one cell at a time, and hence the recursions that count standard Young tableaux.  The corners are
-also exactly the cells of hook length `1`, which is
-`YoungDiagram.isCorner_iff_hookLength_eq_one` in
-`TauCeti.Combinatorics.Young.HookLength.Basic`, downstream of this file.
+A _corner_ of a Young diagram $`\mu` is a cell of $`\mu` with neither the cell to its right nor the
+cell below it in $`\mu`. Equivalently, the corners are the maximal cells of $`\mu`
+({forward}`YoungDiagram.IsCorner.eq_of_le`): they are exactly the cells $`c` for which removing $`c`
+alone leaves a set of cells that is still a Young diagram. So they index the ways of building $`\mu`
+one cell at a time, and hence the recursions that count standard Young tableaux. The corners are
+also exactly the cells of hook length $`1`, which is
+{name (scope := "TauCeti.Combinatorics.Young.HookLength.Basic")}`YoungDiagram.isCorner_iff_hookLength_eq_one`
+in {module -checked}`TauCeti.Combinatorics.Young.HookLength.Basic`, downstream of this file.
 
-Deletion is `YoungDiagram.erase`.  It is defined without any hypothesis on the cell — it
-removes the whole principal upper set of `c`, that is `c` together with every cell weakly below and
-to the right of it — so that it can be summed over the corners of `μ` with no dependent index.  At a
-corner, and only at a cell of `μ` that is a corner, nothing but `c` itself is removed
-(`YoungDiagram.IsCorner.cells_erase`), and at a cell outside `μ` nothing is removed at all.
+Deletion is {forward}`YoungDiagram.erase`. It is defined without any hypothesis on the cell — it
+removes the whole principal upper set of $`c`, that is $`c` together with every cell weakly below
+and to the right of it — so that it can be summed over the corners of $`\mu` with no dependent
+index. At a corner, and only at a cell of $`\mu` that is a corner, nothing but $`c` itself is
+removed ({forward}`YoungDiagram.IsCorner.cells_erase`), and at a cell outside $`\mu` nothing is
+removed at all.
 
 ## Main definitions
 
-* `YoungDiagram.IsCorner`: the predicate cutting out the corners of a diagram.
-* `YoungDiagram.corners`: the corners of a diagram, as a `Finset`.
-* `YoungDiagram.erase`: the diagram with the principal upper set of a cell removed.
-* `YoungDiagram.cornersEquivPartition`: for a diagram with `n + 1` cells, erasing a corner is
-  a bijection from its corners to the partitions of `n` whose diagrams it contains.
+* {forward}`YoungDiagram.IsCorner`: the predicate cutting out the corners of a diagram.
+* {forward}`YoungDiagram.corners`: the corners of a diagram, as a {name}`Finset`.
+* {forward}`YoungDiagram.erase`: the diagram with the principal upper set of a cell removed.
+* {forward}`YoungDiagram.cornersEquivPartition`: for a diagram with $`n + 1` cells, erasing a corner
+  is a bijection from its corners to the partitions of $`n` whose diagrams it contains.
 
 ## Main results
 
-* `YoungDiagram.IsCorner.cells_erase`: erasing a corner deletes exactly that cell, and
-  `YoungDiagram.IsCorner.card_erase`: it drops the number of cells by one.
-* `YoungDiagram.exists_isCorner`: a nonempty Young diagram has a corner, so the corner
+* {forward}`YoungDiagram.IsCorner.cells_erase`: erasing a corner deletes exactly that cell, and
+  {forward}`YoungDiagram.IsCorner.card_erase`: it drops the number of cells by one.
+* {forward}`YoungDiagram.exists_isCorner`: a nonempty Young diagram has a corner, so the corner
   recursions are not vacuous.
-* `YoungDiagram.exists_isCorner_erase_eq_of_le`: a subdiagram with one cell fewer is the
+* {forward}`YoungDiagram.exists_isCorner_erase_eq_of_le`: a subdiagram with one cell fewer is the
   erasure of a corner.
-* `YoungDiagram.IsCorner.eq_of_fst_eq`: the corners of a diagram sit in distinct rows, and
-  `YoungDiagram.IsCorner.fst_lt_colLen_zero`: those rows are rows of the diagram.
-* `YoungDiagram.corners_transpose` and `YoungDiagram.erase_transpose`: corners and
+* {forward}`YoungDiagram.IsCorner.eq_of_fst_eq`: the corners of a diagram sit in distinct rows, and
+  {forward}`YoungDiagram.IsCorner.fst_lt_colLen_zero`: those rows are rows of the diagram.
+* {forward}`YoungDiagram.corners_transpose` and {forward}`YoungDiagram.erase_transpose`: corners and
   deletion commute with transposition.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 1.1.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 3.10, where the corner recursion for
-  standard Young tableaux is the starting point of the hook-length formula.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 1.1.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 3.10, where the corner recursion
+  for standard Young tableaux is the starting point of the hook-length formula.
 -/
 
 public section
@@ -63,14 +67,14 @@ variable {μ : YoungDiagram} {c d : ℕ × ℕ} {i j : ℕ}
 
 /-! ### Corners -/
 
-/-- A **corner** of a Young diagram: a cell of `μ` with neither the cell to its right nor the cell
-below it in `μ`.  These are exactly the maximal cells of `μ`
-(`YoungDiagram.IsCorner.eq_of_le`), equivalently the cells whose removal on its own leaves a
-set of cells that is still a Young diagram. -/
+/-- A *corner* of a Young diagram: a cell of {lean}`μ` with neither the cell to its right nor the
+cell below it in {lean}`μ`. These are exactly the maximal cells of {lean}`μ`
+({forward}`YoungDiagram.IsCorner.eq_of_le`), equivalently the cells whose removal on its own leaves
+a set of cells that is still a Young diagram. -/
 def IsCorner (μ : YoungDiagram) (c : ℕ × ℕ) : Prop :=
   c ∈ μ ∧ (c.1, c.2 + 1) ∉ μ ∧ (c.1 + 1, c.2) ∉ μ
 
-/-- The defining conjunction of `YoungDiagram.IsCorner`, for introducing and eliminating the
+/-- The defining conjunction of {name}`YoungDiagram.IsCorner`, for introducing and eliminating the
 predicate. -/
 theorem isCorner_def (μ : YoungDiagram) (c : ℕ × ℕ) :
     IsCorner μ c ↔ c ∈ μ ∧ (c.1, c.2 + 1) ∉ μ ∧ (c.1 + 1, c.2) ∉ μ :=
@@ -87,8 +91,8 @@ theorem right_notMem (h : IsCorner μ c) : (c.1, c.2 + 1) ∉ μ := h.2.1
 
 theorem below_notMem (h : IsCorner μ c) : (c.1 + 1, c.2) ∉ μ := h.2.2
 
-/-- A corner is a maximal cell: the only cell of `μ` weakly below and to the right of a corner is
-the corner itself. -/
+/-- A corner is a maximal cell: the only cell of {lean}`μ` weakly below and to the right of a corner
+is the corner itself. -/
 theorem eq_of_le (h : IsCorner μ c) (hd : d ∈ μ) (hcd : c ≤ d) : d = c := by
   obtain ⟨hc1, hc2⟩ := hcd
   have h1 : c.1 = d.1 := by
@@ -116,7 +120,7 @@ theorem mem_corners : c ∈ corners μ ↔ IsCorner μ c := by
 theorem corners_subset_cells (μ : YoungDiagram) : corners μ ⊆ μ.cells :=
   Finset.filter_subset _ _
 
-/-- **A nonempty Young diagram has a corner**: a cell maximizing `i + j` has neither the cell to its
+/-- *A nonempty Young diagram has a corner*: a cell maximizing $`i + j` has neither the cell to its
 right nor the cell below it in the diagram. -/
 theorem exists_isCorner (hμ : 0 < μ.card) : ∃ c, IsCorner μ c := by
   obtain ⟨c, hc, hmax⟩ :=
@@ -133,14 +137,15 @@ theorem corners_nonempty (hμ : 0 < μ.card) : (corners μ).Nonempty := by
 
 /-! ### Deleting a corner -/
 
-/-- The Young diagram obtained from `μ` by deleting the cell `c` together with every cell weakly
-below and to the right of it.
+/-- The Young diagram obtained from {lean}`μ` by deleting the cell {lean}`c` together with every
+cell weakly below and to the right of it.
 
-The definition is total, so that it can be summed over the corners of `μ` without a dependent index.
-It is `Finset.erase` on cells exactly at a corner (`YoungDiagram.IsCorner.cells_erase`), and
-it leaves `μ` unchanged at a cell outside `μ`
-(`YoungDiagram.erase_eq_self_of_notMem`); at a cell of `μ` that is not a corner it deletes
-the entire principal upper set of `c` in `μ`, which is the price of totality. -/
+The definition is total, so that it can be summed over the corners of {lean}`μ` without a dependent
+index. It is {name}`Finset.erase` on cells exactly at a corner
+({forward}`YoungDiagram.IsCorner.cells_erase`), and it leaves {lean}`μ` unchanged at a cell outside
+{lean}`μ` ({forward}`YoungDiagram.erase_eq_self_of_notMem`); at a cell of {lean}`μ` that is not a
+corner it deletes the entire principal upper set of {lean}`c` in {lean}`μ`, which is the price of
+totality. -/
 def erase (μ : YoungDiagram) (c : ℕ × ℕ) : YoungDiagram where
   cells := μ.cells.filter fun d => ¬ c ≤ d
   isLowerSet := by
@@ -161,12 +166,12 @@ theorem notMem_erase : c ∉ erase μ c := fun hc => (mem_erase.mp hc).2 le_rfl
 theorem erase_le (μ : YoungDiagram) (c : ℕ × ℕ) : erase μ c ≤ μ :=
   Finset.filter_subset _ _
 
-/-- Erasing a cell outside a smaller diagram `ν ≤ μ` keeps `ν` inside: a cell of `ν` weakly after
-`c` would put `c` in the lower set `ν`. -/
+/-- Erasing a cell outside a smaller diagram $`\nu \le \mu` keeps {lean}`ν` inside: a cell of
+{lean}`ν` weakly after {lean}`c` would put {lean}`c` in the lower set {lean}`ν`. -/
 theorem le_erase_of_notMem {ν : YoungDiagram} (hνμ : ν ≤ μ) (hc : c ∉ ν) : ν ≤ erase μ c :=
   fun _ hd => mem_erase.mpr ⟨hνμ hd, fun hcd => hc (ν.isLowerSet hcd hd)⟩
 
-/-- A skew cell of `(μ - c) / ν` is a skew cell of `μ / ν`. -/
+/-- A skew cell of $`(\mu - c) / \nu` is a skew cell of $`\mu / \nu`. -/
 theorem mem_sdiff_of_mem_erase_sdiff {ν : YoungDiagram} (hd : d ∈ (erase μ c).cells \ ν.cells) :
     d ∈ μ.cells \ ν.cells :=
   Finset.mem_sdiff.mpr ⟨mem_of_mem_erase (Finset.mem_sdiff.mp hd).1, (Finset.mem_sdiff.mp hd).2⟩
@@ -177,7 +182,7 @@ theorem erase_eq_self_of_notMem (h : c ∉ μ) : erase μ c = μ := by
   refine ⟨fun hd => mem_of_mem_erase hd, fun hd => mem_erase.mpr ⟨hd, fun hcd => h ?_⟩⟩
   exact μ.isLowerSet hcd hd
 
-/-- Erasing a cell `c` of `μ` gives a diagram that no other cell erases to. -/
+/-- Erasing a cell {lean}`c` of {lean}`μ` gives a diagram that no other cell erases to. -/
 theorem erase_inj (hc : c ∈ μ) : erase μ c = erase μ d ↔ c = d := by
   refine ⟨fun h => by_contra fun hne => ?_, fun h => h ▸ rfl⟩
   by_cases hd : d ∈ μ
@@ -207,7 +212,7 @@ theorem card_erase (h : IsCorner μ c) : (erase μ c).card + 1 = μ.card := by
   rw [YoungDiagram.card, h.cells_erase, Finset.card_erase_of_mem h.mem]
   exact Nat.succ_pred_eq_of_pos (Finset.card_pos.mpr ⟨c, h.mem⟩)
 
-/-- Erasing a corner of a diagram with `n + 1` cells leaves `n` cells. -/
+/-- Erasing a corner of a diagram with $`n + 1` cells leaves {lean}`n` cells. -/
 theorem card_erase_eq {n : ℕ} (h : IsCorner μ c) (hμ : μ.card = n + 1) :
     (erase μ c).card = n :=
   Nat.add_right_cancel (h.card_erase.trans hμ)
@@ -215,13 +220,15 @@ theorem card_erase_eq {n : ℕ} (h : IsCorner μ c) (hμ : μ.card = n + 1) :
 theorem card_pos (h : IsCorner μ c) : 0 < μ.card :=
   Finset.card_pos.mpr ⟨c, h.mem⟩
 
-/-- A skew cell of `μ / ν` other than the corner `c` is a skew cell of `(μ - c) / ν`. -/
+/-- A skew cell of $`\mu / \nu` other than the corner {lean}`c` is a skew cell of
+$`(\mu - c) / \nu`. -/
 theorem mem_erase_sdiff (h : IsCorner μ c) {ν : YoungDiagram} (hd : d ∈ μ.cells \ ν.cells)
     (hdc : d ≠ c) : d ∈ (erase μ c).cells \ ν.cells :=
   Finset.mem_sdiff.mpr ⟨h.mem_erase_iff.mpr ⟨(Finset.mem_sdiff.mp hd).1, hdc⟩,
     (Finset.mem_sdiff.mp hd).2⟩
 
-/-- Erasing a corner `c` of `μ` with `ν ≤ μ - c` removes one skew cell of `μ / ν`. -/
+/-- Erasing a corner {lean}`c` of {lean}`μ` with $`\nu \le \mu - c` removes one skew cell of
+$`\mu / \nu`. -/
 theorem card_sub_card_eq_card_erase_sub_card_add_one (h : IsCorner μ c) {ν : YoungDiagram}
     (hle : ν ≤ erase μ c) :
     μ.card - ν.card = (erase μ c).card - ν.card + 1 := by
@@ -313,8 +320,8 @@ theorem fst_lt_colLen_zero (h : IsCorner μ c) : c.1 < μ.colLen 0 :=
 
 end IsCorner
 
-/-- A Young diagram contained in `μ` with exactly one cell fewer is obtained from `μ` by erasing
-a corner: the one cell of `μ` it misses. -/
+/-- A Young diagram contained in {lean}`μ` with exactly one cell fewer is obtained from {lean}`μ` by
+erasing a corner: the one cell of {lean}`μ` it misses. -/
 theorem exists_isCorner_erase_eq_of_le {ν : YoungDiagram} (hνμ : ν ≤ μ)
     (hcard : ν.card + 1 = μ.card) : ∃ c, IsCorner μ c ∧ erase μ c = ν := by
   obtain ⟨c, hc⟩ : ∃ c, μ.cells \ ν.cells = {c} := by
@@ -337,8 +344,9 @@ theorem exists_isCorner_erase_eq_of_le {ν : YoungDiagram} (hνμ : ν ≤ μ)
   exact ⟨fun ⟨hd, hdc⟩ ↦ by_contra fun hdν ↦ hdc (hmem d hd hdν),
     fun hd ↦ ⟨hνμ hd, fun hdc ↦ hcν (hdc ▸ hd)⟩⟩
 
-/-- For a Young diagram `μ` with `n + 1` cells, erasing a corner is a bijection from the corners
-of `μ` to the partitions of `n` whose Young diagrams are contained in `μ`. -/
+/-- For a Young diagram {lean}`μ` with $`n + 1` cells, erasing a corner is a bijection from the
+corners of {lean}`μ` to the partitions of {lean}`n` whose Young diagrams are contained in {lean}`μ`.
+-/
 noncomputable def cornersEquivPartition {n : ℕ} (h : μ.card = n + 1) :
     {c : ℕ × ℕ // c ∈ μ.corners} ≃ {ν : n.Partition // ofPartition ν ≤ μ} :=
   Equiv.ofBijective
@@ -358,8 +366,8 @@ noncomputable def cornersEquivPartition {n : ℕ} (h : μ.card = n + 1) :
         refine ⟨⟨c, mem_corners.mpr hc⟩, Subtype.ext ?_⟩
         simp only [hce, toPartition_ofPartition]⟩
 
-/-- The partition attached to a corner by `YoungDiagram.cornersEquivPartition` is the shape left
-by erasing that corner. -/
+/-- The partition attached to a corner by {name}`YoungDiagram.cornersEquivPartition` is the shape
+left by erasing that corner. -/
 @[simp]
 theorem ofPartition_cornersEquivPartition_apply {n : ℕ} (h : μ.card = n + 1)
     (c : {c : ℕ × ℕ // c ∈ μ.corners}) :
@@ -367,7 +375,7 @@ theorem ofPartition_cornersEquivPartition_apply {n : ℕ} (h : μ.card = n + 1)
   ofPartition_toPartition ((mem_corners.mp c.property).card_erase_eq h)
 
 /-- Erasing the corner attached to a partition by the inverse of
-`YoungDiagram.cornersEquivPartition` leaves the diagram of that partition. -/
+{name}`YoungDiagram.cornersEquivPartition` leaves the diagram of that partition. -/
 @[simp]
 theorem erase_cornersEquivPartition_symm_apply {n : ℕ} (h : μ.card = n + 1)
     (ν : {ν : n.Partition // ofPartition ν ≤ μ}) :

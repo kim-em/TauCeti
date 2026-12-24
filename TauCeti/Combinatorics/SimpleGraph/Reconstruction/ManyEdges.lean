@@ -9,41 +9,46 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import TauCeti.Combinatorics.SimpleGraph.Reconstruction.NashWilliams
 import TauCeti.Combinatorics.SimpleGraph.Counting
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lovász's and Müller's edge reconstruction theorems
 
-A graph `G` on a finite vertex type `V` with `n` vertices and `m = e(G)` edges is
-edge-reconstructible if it has many edges. Both criteria of Nash-Williams apply with `F = ⊥`, the
-edgeless graph on `V`.
+A graph $`G` on a finite vertex type $`V` with $`n` vertices and $`m = e(G)` edges is
+edge-reconstructible if it has many edges. Both criteria of Nash-Williams apply with $`F = \bot`,
+the edgeless graph on $`V`.
 
-*Lovász.* If `n * (n - 1) < 4 * m`, then for every graph `H` with `m` edges and every permutation
-`σ` of `V`, the sum of the edge counts of `G` and `H.comap σ`, with shared edges counted twice,
-exceeds `n.choose 2`, so they share an edge. Hence `arrowCount G H ⊥ = 0` for every graph `H`
-edge-hypomorphic to `G` (`SimpleGraph.arrowCount_eq_zero_of_lt`), and the first criterion applies.
+_Lovász._ If $`n \cdot (n - 1) < 4 \cdot m`, then for every graph $`H` with $`m` edges and every
+permutation $`\sigma` of $`V`, the sum of the edge counts of $`G` and
+$`\operatorname{comap}(\sigma, H)`, with shared edges counted twice, exceeds $`\binom{n}{2}`, so
+they share an edge. Hence {forward_lean (ns := SimpleGraph)}`arrowCount G H ⊥ = 0` for every graph
+$`H` edge-hypomorphic to $`G` ({name}`SimpleGraph.arrowCount_eq_zero_of_lt`), and the first
+criterion applies.
 
-*Müller.* Every permutation of `V` is a labelled copy of `⊥` in `G`, so
-`G.labelledCopyCount ⊥ = n !` (`SimpleGraph.labelledCopyCount_bot`). If `2 * n ! < 2 ^ m`, then
-the second criterion applies, since `G` has at least one automorphism.
+_Müller._ Every permutation of $`V` is a labelled copy of $`\bot` in $`G`, so
+$`\operatorname{labelledCopyCount}(G, \bot) = n!` ({name}`SimpleGraph.labelledCopyCount_bot`). If
+$`2 \cdot n! < 2^m`, then the second criterion applies, since $`G` has at least one automorphism.
 
-*Logarithmic form.* Müller's bound: if `n * logb 2 n < m` and `n ≥ 2`, then `n ^ n < 2 ^ m`, and
-`2 * n ! ≤ n * n ^ (n - 1) = n ^ n` (`Nat.factorial_le_pow_sub_one`), so Müller's condition
-holds. If `n ≤ 1`, then `G` has no edge.
+_Logarithmic form._ Müller's bound: if $`n \cdot \operatorname{logb}(2, n) < m` and $`n \ge 2`, then
+$`n^n < 2^m`, and $`2 \cdot n! \le n \cdot n^{n - 1} = n^n` ({name}`Nat.factorial_le_pow_sub_one`),
+so Müller's condition holds. If $`n \le 1`, then $`G` has no edge.
 
 ## Main statements
 
-* `SimpleGraph.isEdgeReconstructible_of_card_mul_sub_one_lt`: **Lovász's theorem**, a graph with
-  `n * (n - 1) < 4 * e(G)` is edge-reconstructible.
-* `SimpleGraph.isEdgeReconstructible_of_two_mul_factorial_lt`: **Müller's theorem**, a graph with
-  `2 * n ! < 2 ^ e(G)` is edge-reconstructible.
-* `SimpleGraph.isEdgeReconstructible_of_card_mul_logb_lt`: **Müller's bound**, a graph with
-  `n * logb 2 n < e(G)` is edge-reconstructible.
+* {forward}`SimpleGraph.isEdgeReconstructible_of_card_mul_sub_one_lt`: *Lovász's theorem*, a graph
+  with $`n \cdot (n - 1) < 4 \cdot e(G)` is edge-reconstructible.
+* {forward}`SimpleGraph.isEdgeReconstructible_of_two_mul_factorial_lt`: *Müller's theorem*, a graph
+  with $`2 \cdot n! < 2^{e(G)}` is edge-reconstructible.
+* {forward}`SimpleGraph.isEdgeReconstructible_of_card_mul_logb_lt`: *Müller's bound*, a graph with
+  $`n \cdot \operatorname{logb}(2, n) < e(G)` is edge-reconstructible.
 
 ## References
 
-* J. A. Bondy, U. S. R. Murty, *Graph Theory*, Graduate Texts in Mathematics 244, Springer, 2008,
+* J. A. Bondy, U. S. R. Murty, _Graph Theory_, Graduate Texts in Mathematics 244, Springer, 2008,
   §2.7, Corollary 2.28.
-* V. Müller, *The edge reconstruction hypothesis is true for graphs with more than n·log₂n edges*,
+* V. Müller, _The edge reconstruction hypothesis is true for graphs with more than n·log₂n edges_,
   J. Combin. Theory Ser. B 22 (1977) 281-283.
 -/
 
@@ -53,8 +58,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Finite V]
 
-/-- **Lovász's theorem.** A graph `G` with `n` vertices and `e(G)` edges is edge-reconstructible if
-`n * (n - 1) < 4 * e(G)`, that is, if `G` has more than half of the `n.choose 2` possible edges. -/
+/-- *Lovász's theorem.* A graph {lean}`G` with $`n` vertices and $`e(G)` edges is
+edge-reconstructible if $`n \cdot (n - 1) < 4 \cdot e(G)`, that is, if {lean}`G` has more than half
+of the $`\binom{n}{2}` possible edges. -/
 theorem isEdgeReconstructible_of_card_mul_sub_one_lt {G : SimpleGraph V}
     (h : Nat.card V * (Nat.card V - 1) < 4 * G.edgeSet.ncard) :
     G.IsEdgeReconstructible := by
@@ -67,8 +73,8 @@ theorem isEdgeReconstructible_of_card_mul_sub_one_lt {G : SimpleGraph V}
     omega
   rw [arrowCount_eq_zero_of_lt hlt, arrowCount_eq_zero_of_lt (by omega)]
 
-/-- **Müller's theorem.** A graph `G` with `n` vertices and `e(G)` edges is edge-reconstructible if
-`2 * n ! < 2 ^ e(G)`. -/
+/-- *Müller's theorem.* A graph {lean}`G` with $`n` vertices and $`e(G)` edges is
+edge-reconstructible if $`2 \cdot n! < 2^{e(G)}`. -/
 theorem isEdgeReconstructible_of_two_mul_factorial_lt {G : SimpleGraph V}
     (h : 2 * (Nat.card V).factorial < 2 ^ G.edgeSet.ncard) :
     G.IsEdgeReconstructible := by
@@ -77,8 +83,9 @@ theorem isEdgeReconstructible_of_two_mul_factorial_lt {G : SimpleGraph V}
   simpa [Nat.descFactorial_self, Nat.card_eq_fintype_card] using
     h.trans_le (Nat.le_mul_of_pos_right _ (natCard_iso_self_pos G))
 
-/-- **Müller's bound.** A graph `G` with `n` vertices and `e(G)` edges is edge-reconstructible if
-`n * logb 2 n < e(G)`: then `2 * n ! < 2 ^ e(G)`, and Müller's theorem applies. -/
+/-- *Müller's bound.* A graph {lean}`G` with $`n` vertices and $`e(G)` edges is edge-reconstructible
+if $`n \cdot \operatorname{logb}(2, n) < e(G)`: then $`2 \cdot n! < 2^{e(G)}`, and Müller's theorem
+applies. -/
 theorem isEdgeReconstructible_of_card_mul_logb_lt {G : SimpleGraph V}
     (h : (Nat.card V : ℝ) * Real.logb 2 (Nat.card V) < G.edgeSet.ncard) :
     G.IsEdgeReconstructible := by

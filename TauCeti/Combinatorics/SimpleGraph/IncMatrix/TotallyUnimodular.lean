@@ -13,35 +13,41 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.LinearAlgebra.Matrix.Circulant
 import TauCeti.LinearAlgebra.Matrix.Determinant.OneAddCyclicShift
 import TauCeti.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence matrices of bipartite graphs are totally unimodular
 
-A simple graph `G`, on any vertex type, is bipartite exactly when its vertex-edge incidence
-matrix `G.incMatrix ℤ` is totally unimodular. Together with the integrality of the vertices of
-polyhedra cut out by totally unimodular matrices, this is what makes the matching polytope of a
-bipartite graph integral.
+A simple graph $`G`, on any vertex type, is bipartite exactly when its vertex-edge incidence matrix
+{lean}`fun (G : SimpleGraph ℕ) [DecidableRel G.Adj] => G.incMatrix ℤ` is totally unimodular.
+Together with the integrality of the vertices of polyhedra cut out by totally unimodular matrices,
+this is what makes the matching polytope of a bipartite graph integral.
 
-If `G` is bipartite, multiplying the rows of one colour class by `-1` turns every edge column into
-one with a single entry `1` and a single entry `-1`, while the columns outside the edges are zero;
-such a matrix is totally unimodular, and so is `G.incMatrix R` over every commutative ring `R`.
+If $`G` is bipartite, multiplying the rows of one colour class by $`-1` turns every edge column into
+one with a single entry $`1` and a single entry $`-1`, while the columns outside the edges are zero;
+such a matrix is totally unimodular, and so is $`\operatorname{incMatrix}_{R}(G)` over every
+commutative ring $`R`.
 
-Conversely, a graph that is not bipartite has a cycle `v₀, …, v_{k-1}` of odd length `k`. The
-square submatrix of `G.incMatrix ℤ` on the rows `vᵢ` and the columns `s(vᵢ, vᵢ₊₁)` (indices
-modulo `k`) is the identity plus the permutation matrix of a cyclic shift. A vector in its kernel
-changes sign at each step around the cycle, so vanishes as `k` is odd; and each of its columns
-has two entries `1`, so its determinant is even. Hence the determinant is not `0`, `1` or `-1`.
+Conversely, a graph that is not bipartite has a cycle $`v_0, \ldots, v_{k-1}` of odd length $`k`.
+The square submatrix of {lean}`fun (G : SimpleGraph ℕ) [DecidableRel G.Adj] => G.incMatrix ℤ` on the
+rows $`v_i` and the columns $`s(v_i, v_{i+1})` (indices modulo $`k`) is the identity plus the
+permutation matrix of a cyclic shift. A vector in its kernel changes sign at each step around the
+cycle, so vanishes as $`k` is odd; and each of its columns has two entries $`1`, so its determinant
+is even. Hence the determinant is not $`0`, $`1` or $`-1`.
 
 ## Main results
 
-* `SimpleGraph.IsBipartite.isTotallyUnimodular_incMatrix`: the incidence matrix of a bipartite
-  graph is totally unimodular over every commutative ring.
-* `SimpleGraph.isTotallyUnimodular_incMatrix_iff`: `G.incMatrix ℤ` is totally unimodular exactly
-  when `G` is bipartite.
+* {forward}`SimpleGraph.IsBipartite.isTotallyUnimodular_incMatrix`: the incidence matrix of a
+  bipartite graph is totally unimodular over every commutative ring.
+* {forward}`SimpleGraph.isTotallyUnimodular_incMatrix_iff`:
+  {lean}`fun (G : SimpleGraph ℕ) [DecidableRel G.Adj] => G.incMatrix ℤ` is totally unimodular
+  exactly when $`G` is bipartite.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes (2017), Theorem 8.3.
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes (2017), Theorem 8.3.
 -/
 
 public section
@@ -52,7 +58,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- **The incidence matrix of a bipartite graph is totally unimodular**, over every commutative
+/-- *The incidence matrix of a bipartite graph is totally unimodular*, over every commutative
 ring. -/
 theorem IsBipartite.isTotallyUnimodular_incMatrix {R : Type*} [CommRing R]
     (hG : G.IsBipartite) : (G.incMatrix R).IsTotallyUnimodular := by
@@ -78,9 +84,9 @@ theorem IsBipartite.isTotallyUnimodular_incMatrix {R : Type*} [CommRing R]
   ext v e
   rcases hε₁ v with h | h <;> simp [h]
 
-/-- **A graph is bipartite exactly when its incidence matrix is totally unimodular** (over `ℤ`).
-The coefficients matter: over `ZMod 3` every minor of the incidence matrix of a triangle lies in
-`{0, 1, -1}`. -/
+/-- *A graph is bipartite exactly when its incidence matrix is totally unimodular* (over
+$`\mathbb{Z}`). The coefficients matter: over {lean}`ZMod 3` every minor of the incidence matrix of
+a triangle lies in {lean}`({0, 1, -1} : Set (ZMod 3))`. -/
 theorem isTotallyUnimodular_incMatrix_iff :
     (G.incMatrix ℤ).IsTotallyUnimodular ↔ G.IsBipartite := by
   refine ⟨fun hTU ↦ ?_, IsBipartite.isTotallyUnimodular_incMatrix⟩

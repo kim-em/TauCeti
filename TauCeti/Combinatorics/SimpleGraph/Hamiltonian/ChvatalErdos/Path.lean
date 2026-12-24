@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.UniversalVertex
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.UniversalVertex
 
+set_option doc.verso true
+
 /-!
 # The Chvátal–Erdős condition for Hamiltonian paths
 
@@ -23,7 +25,7 @@ one. The cycle theorem then applies, and deleting the new vertex gives the desir
 ## References
 
 * Chvátal and Erdős, 1972, for the independence-connectivity criterion.
-* Diestel, *Graph Theory*, Proposition 10.1.2, p. 325, for the cycle theorem.
+* Diestel, _Graph Theory_, Proposition 10.1.2, p. 325, for the cycle theorem.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [Finite V] [DecidableEq V] [Nonempty V] {G : SimpleGraph V}
 
-/-- **The Chvátal–Erdős condition for a Hamiltonian path.** A nonempty finite graph whose
+/-- *The Chvátal–Erdős condition for a Hamiltonian path.* A nonempty finite graph whose
 independence number is at most its vertex connectivity plus one has a Hamiltonian path. -/
 theorem exists_isHamiltonian_walk_of_indepNum_le
     (h : (G.indepNum : ℕ∞) ≤ G.vertexConnectivity + 1) :

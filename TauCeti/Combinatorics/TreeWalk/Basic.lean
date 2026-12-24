@@ -14,46 +14,51 @@ public import Mathlib.Data.Sym.Sym2
 public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Combinatorics.Enumerative.DyckWord
 public import TauCeti.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed tree walks traversing every edge twice
 
-Closed walks `w₀, …, w_{2k}` whose steps traverse every edge exactly twice and which visit `k + 1`
-distinct vertices are the leading terms in the moment method for Wigner matrices
-(Anderson–Guionnet–Zeitouni, §2.1.3, Lemma 2.1.6). Such a walk lives on a tree with `k` edges and
+Closed walks $`w_0, \ldots, w_{2k}` whose steps traverse every edge exactly twice and which visit
+$`k + 1` distinct vertices are the leading terms in the moment method for Wigner matrices
+(Anderson–Guionnet–Zeitouni, §2.1.3, Lemma 2.1.6). Such a walk lives on a tree with $`k` edges and
 goes once along each edge in each direction.
 
 Up to relabelling of vertices, a walk is recorded by labelling every vertex with the time of its
-first visit. A walk is then a function `w : ℕ → ℕ` with `w t ≤ t` and `w (w t) = w t`, and the
-vertex visited at time `t` is `w t`. A step `t → t + 1` is *up* if it discovers a new vertex
-(`w (t + 1) = t + 1`), and *down* otherwise.
+first visit. A walk is then a function $`w : \mathbb{N} \to \mathbb{N}` with $`w t \le t` and
+$`w(w(t)) = w(t)`, and the vertex visited at time $`t` is $`w(t)`. A step $`t \to t + 1` is _up_ if
+it discovers a new vertex ($`w(t + 1) = t + 1`), and _down_ otherwise.
 
 This file shows that these walks correspond to Dyck words. The walk attached to a pattern of up
-and down steps is defined by the recursion "an up step discovers vertex `t + 1`, a down step
-returns to the parent `w (w t - 1)` of the current vertex"; conversely every walk satisfying the
+and down steps is defined by the recursion "an up step discovers vertex $`t + 1`, a down step
+returns to the parent $`w(w(t) - 1)` of the current vertex"; conversely every walk satisfying the
 conditions is of this form.
 
 The Boolean step-pattern predicate is the recursive construction's internal representation; the
-public counting equivalence is stated using Mathlib's `DyckWord`.
+public counting equivalence is stated using Mathlib's {name}`DyckWord`.
 
 ## Main definitions
 
-* `TauCeti.TreeWalk.walkOf s`: the walk whose up steps are the times at which `s` holds.
-* `TauCeti.TreeWalk.IsTreeWalk k w`: `w` is a closed walk of length `2 * k` in first-visit
-  labelling, visiting `k + 1` vertices and traversing every edge exactly twice.
-* `TauCeti.TreeWalk.IsDyckPattern k s`: a Boolean step sequence representing a Dyck path.
+* {forward_lean}`TauCeti.TreeWalk.walkOf s`: the walk whose up steps are the times at which $`s`
+  holds.
+* {forward_lean}`TauCeti.TreeWalk.IsTreeWalk k w`: $`w` is a closed walk of length $`2 \cdot k` in
+  first-visit labelling, visiting $`k + 1` vertices and traversing every edge exactly twice.
+* {forward_lean}`TauCeti.TreeWalk.IsDyckPattern k s`: a Boolean step sequence representing a Dyck
+  path.
 
 ## Main results
 
-* `TauCeti.TreeWalk.isTreeWalk_walkOf`: the walk of a Dyck pattern is a tree walk.
-* `TauCeti.TreeWalk.IsTreeWalk.up_and_down_of_lt_of_sym2_eq`,
-  `TauCeti.TreeWalk.IsTreeWalk.eq_and_eq_of_ne_of_sym2_eq`: the two steps traversing an unordered
-  edge are an up step and a down step in opposite directions.
-* `TauCeti.TreeWalk.IsTreeWalk.sym2_ne_of_lt_of_lt_of_lt_of_sym2_eq`: equal-edge step pairs do not
-  interleave.
-* `TauCeti.TreeWalk.closedTreeWalkEquiv`: closed tree walks of length `2 * k` (padded by zeros)
-  are in bijection with Dyck words of semilength `k`.
-* `TauCeti.TreeWalk.card_closedTreeWalk`: there are `catalan k` of them.
+* {forward}`TauCeti.TreeWalk.isTreeWalk_walkOf`: the walk of a Dyck pattern is a tree walk.
+* {forward}`TauCeti.TreeWalk.IsTreeWalk.up_and_down_of_lt_of_sym2_eq`,
+  {forward}`TauCeti.TreeWalk.IsTreeWalk.eq_and_eq_of_ne_of_sym2_eq`: the two steps traversing an
+  unordered edge are an up step and a down step in opposite directions.
+* {forward}`TauCeti.TreeWalk.IsTreeWalk.sym2_ne_of_lt_of_lt_of_lt_of_sym2_eq`: equal-edge step pairs
+  do not interleave.
+* {forward}`TauCeti.TreeWalk.closedTreeWalkEquiv`: closed tree walks of length $`2 \cdot k` (padded
+  by zeros) are in bijection with Dyck words of semilength $`k`.
+* {forward}`TauCeti.TreeWalk.card_closedTreeWalk`: there are {forward_lean}`catalan k` of them.
 
 This file does not show that every closed walk is a relabelling of a unique first-visit walk,
 and contains no Wigner matrix content.
@@ -65,15 +70,15 @@ open Finset
 
 namespace TauCeti.TreeWalk
 
-/-- The depth of the vertex labelled `t` in the tree of first visits, where the parent of a
-vertex `t + 1` is `w t`. The `min` only serves to make the recursion well founded. -/
+/-- The depth of the vertex labelled $`t` in the tree of first visits, where the parent of a
+vertex $`t + 1` is $`w(t)`. The {name}`min` only serves to make the recursion well founded. -/
 def depth (w : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | t + 1 => depth w (min (w t) t) + 1
 decreasing_by exact Nat.lt_succ_of_le (min_le_right _ _)
 
-/-- The walk whose up steps (first visits of a new vertex) are the times `t` with `s t = true`,
-and whose other steps return to the parent of the current vertex. -/
+/-- The walk whose up steps (first visits of a new vertex) are the times $`t` with
+$`s(t) = \operatorname{true}`, and whose other steps return to the parent of the current vertex. -/
 def walkOf (s : ℕ → Bool) : ℕ → ℕ
   | 0 => 0
   | j + 1 => if s j then j + 1 else walkOf s (min (walkOf s j - 1) j)
@@ -82,16 +87,16 @@ decreasing_by
     | exact Nat.lt_succ_self _
     | exact Nat.lt_succ_of_le (min_le_right _ _)
 
-/-- The parent of the vertex `v` in the tree of first visits. -/
+/-- The parent of the vertex {lean}`v` in the tree of first visits. -/
 def par (w : ℕ → ℕ) (v : ℕ) : ℕ := w (v - 1)
 
-/-- The number of up steps among the first `n` steps. -/
+/-- The number of up steps among the first {lean}`n` steps. -/
 def ups (s : ℕ → Bool) (n : ℕ) : ℕ := #{i ∈ range n | s i}
 
 /-- There are no up steps in an empty prefix. -/
 @[simp] theorem ups_zero (s : ℕ → Bool) : ups s 0 = 0 := by simp [ups]
 
-/-- The depth of the vertex `t + 1` is one more than the depth of its parent `w t`. -/
+/-- The depth of the vertex $`t + 1` is one more than the depth of its parent {lean}`w t`. -/
 theorem depth_succ_of_le {w : ℕ → ℕ} {t : ℕ} (h : w t ≤ t) :
     depth w (t + 1) = depth w (w t) + 1 := by
   rw [depth, min_eq_left h]
@@ -111,7 +116,7 @@ variable (s : ℕ → Bool)
 @[simp] theorem walkOf_up {j : ℕ} (h : s j = true) : walkOf s (j + 1) = j + 1 := by
   simp [walkOf, h]
 
-/-- The vertex visited at time `j` has label at most `j`. -/
+/-- The vertex visited at time {lean}`j` has label at most {lean}`j`. -/
 theorem walkOf_le : ∀ j, walkOf s j ≤ j := by
   intro j
   induction j using Nat.strong_induction_on with
@@ -167,12 +172,12 @@ theorem ups_succ (s : ℕ → Bool) (n : ℕ) :
   simpa only [Nat.count_eq_card_filter_range, ups] using
     (Nat.count_succ (fun i ↦ s i = true) n)
 
-/-- A prefix of length `n` contains at most `n` up steps. -/
+/-- A prefix of length {lean}`n` contains at most {lean}`n` up steps. -/
 theorem ups_le (s : ℕ → Bool) (n : ℕ) : ups s n ≤ n := by
   simpa only [Nat.count_eq_card_filter_range, ups] using
     (Nat.count_le (p := fun i ↦ s i = true) (n := n))
 
-/-- A Boolean sequence of up and down steps forms a Dyck path of semilength `k`. -/
+/-- A Boolean sequence of up and down steps forms a Dyck path of semilength {lean}`k`. -/
 structure IsDyckPattern (k : ℕ) (s : ℕ → Bool) : Prop where
   ups_eq : ups s (2 * k) = k
   le_two_mul_ups : ∀ n ≤ 2 * k, n ≤ 2 * ups s n
@@ -182,7 +187,8 @@ namespace IsDyckPattern
 
 variable {k : ℕ} {s : ℕ → Bool}
 
-/-- The depth after `n` steps is the number of up steps minus the number of down steps so far. -/
+/-- The depth after {lean}`n` steps is the number of up steps minus the number of down steps so far.
+-/
 theorem depth_walkOf (hs : IsDyckPattern k s) :
     ∀ n ≤ 2 * k, (depth (walkOf s) (walkOf s n) : ℤ) = 2 * ups s n - n := by
   intro n
@@ -221,13 +227,13 @@ private theorem one_le_walkOf (hs : IsDyckPattern k s) {n : ℕ} (hn : n < 2 * k
   have hd : 1 ≤ depth (walkOf s) (walkOf s n) := by omega
   exact Nat.one_le_iff_ne_zero.mpr fun h => by simp [h] at hd
 
-/-- The walk of a Dyck pattern returns to the root at time `2 * k`. -/
+/-- The walk of a Dyck pattern returns to the root at time $`2 \cdot k`. -/
 theorem walkOf_two_mul (hs : IsDyckPattern k s) : walkOf s (2 * k) = 0 := by
   have := hs.depth_walkOf (2 * k) le_rfl
   rw [hs.ups_eq] at this
   exact (depth_eq_zero_iff (w := walkOf s)).mp (by omega)
 
-/-- After the endpoint at time `2 * k`, the walk of a Dyck pattern remains at the root. -/
+/-- After the endpoint at time $`2 \cdot k`, the walk of a Dyck pattern remains at the root. -/
 theorem walkOf_eq_zero (hs : IsDyckPattern k s) {i : ℕ} (hi : 2 * k ≤ i) : walkOf s i = 0 := by
   induction i, hi using Nat.le_induction with
   | base => exact hs.walkOf_two_mul
@@ -267,8 +273,8 @@ private theorem iterate_par_succ_ne {c : ℕ} (hc : 1 ≤ c) (n : ℕ) :
 private theorem iterate_par_zero (n : ℕ) : (par (walkOf s))^[n] 0 = 0 :=
   Function.iterate_fixed (by simp [par, walkOf_zero]) n
 
-/-- Once a vertex `c` has been left by a down step at time `j`, the walk never again visits
-a descendant of `c`. -/
+/-- Once a vertex {lean}`c` has been left by a down step at time {lean}`j`, the walk never again
+visits a descendant of {lean}`c`. -/
 private theorem not_exists_iterate_par_walkOf_eq_of_down {j c : ℕ} (hj : s j = false)
     (hc : walkOf s j = c) (hc1 : 1 ≤ c) :
     ∀ m, j + 1 ≤ m → ¬ ∃ n, (par (walkOf s))^[n] (walkOf s m) = c := by
@@ -293,7 +299,8 @@ private theorem not_exists_iterate_par_walkOf_eq_of_down {j c : ℕ} (hj : s j =
         rw [Function.iterate_succ_apply] at hn
         exact ih ⟨n, by simpa [par] using hn⟩
 
-/-- While no down step leaves `c` on `[c, M)`, the walk remains in the subtree of `c`. -/
+/-- While no down step leaves {lean}`c` on $`[c, M)`, the walk remains in the subtree of {lean}`c`.
+-/
 private theorem exists_iterate_par_walkOf_eq {c M : ℕ} (hcW : walkOf s c = c)
     (hno : ∀ m, c ≤ m → m < M → s m = false → walkOf s m ≠ c) {m : ℕ} (hcm : c ≤ m)
     (hmM : m ≤ M) :
@@ -330,7 +337,7 @@ private theorem exists_down (hs : IsDyckPattern k s) {c : ℕ} (hc1 : 1 ≤ c) (
 
 end IsDyckPattern
 
-/-- The vertex at the lower end of the edge traversed by the step `j`. -/
+/-- The vertex at the lower end of the edge traversed by the step {lean}`j`. -/
 private def child (s : ℕ → Bool) (j : ℕ) : ℕ :=
   if s j then j + 1 else walkOf s j
 
@@ -409,9 +416,9 @@ private theorem card_child_eq_two (hs : IsDyckPattern k s) {c : ℕ} (hc1 : 1 �
 
 end IsDyckPattern
 
-/-- `w` is a closed walk of length `2 * k` in first-visit labelling (the vertex visited at time
-`t` is labelled by the time of its first visit), which visits `k + 1` distinct vertices and
-traverses every edge exactly twice. -/
+/-- {lean}`w` is a closed walk of length $`2 \cdot k` in first-visit labelling (the vertex visited
+at time $`t` is labelled by the time of its first visit), which visits $`k + 1` distinct vertices
+and traverses every edge exactly twice. -/
 structure IsTreeWalk (k : ℕ) (w : ℕ → ℕ) : Prop where
   root : w 0 = 0
   closed : w (2 * k) = 0
@@ -420,7 +427,8 @@ structure IsTreeWalk (k : ℕ) (w : ℕ → ℕ) : Prop where
   card_edge : ∀ i < 2 * k,
     #{j ∈ range (2 * k) | s(w j, w (j + 1)) = s(w i, w (i + 1))} = 2
 
-/-- The walk attached to a Dyck pattern of semilength `k` is a closed tree walk of length `2 * k`.
+/-- The walk attached to a Dyck pattern of semilength {lean}`k` is a closed tree walk of length
+$`2 \cdot k`.
 -/
 theorem isTreeWalk_walkOf {k : ℕ} {s : ℕ → Bool} (hs : IsDyckPattern k s) :
     IsTreeWalk k (walkOf s) where
@@ -435,7 +443,7 @@ theorem isTreeWalk_walkOf {k : ℕ} {s : ℕ → Bool} (hs : IsDyckPattern k s) 
     refine congrArg card (filter_congr fun j hj => ?_)
     exact hs.sym2_eq_iff_child hi (mem_range.mp hj)
 
-/-- The pattern of up steps (steps discovering a new vertex) of a walk of length `2 * k`. -/
+/-- The pattern of up steps (steps discovering a new vertex) of a walk of length $`2 \cdot k`. -/
 def upSteps (k : ℕ) (w : ℕ → ℕ) (j : ℕ) : Bool := decide (j < 2 * k ∧ w (j + 1) = j + 1)
 
 @[simp] theorem upSteps_eq_true_iff {k : ℕ} {w : ℕ → ℕ} {j : ℕ} :
@@ -447,7 +455,7 @@ namespace IsTreeWalk
 variable {k : ℕ} {w : ℕ → ℕ} (hw : IsTreeWalk k w)
 include hw
 
-/-- A tree walk of length `2 * k` discovers a new vertex at exactly `k` steps. -/
+/-- A tree walk of length $`2 \cdot k` discovers a new vertex at exactly {lean}`k` steps. -/
 theorem card_up : #{j ∈ range (2 * k) | w (j + 1) = j + 1} = k := by
   have h := hw.card_vertices
   rw [card_filter, sum_range_succ'] at h
@@ -566,7 +574,7 @@ private theorem reverse_step_of_edge_eq {i j : ℕ} (hi : i < 2 * k) (hj : j < 2
       omega
   · exact ⟨h.1.trans hup, h.2⟩
 
-/-- An edge discovered at step `i` has precisely two occurrences: step `i` and a unique
+/-- An edge discovered at step {lean}`i` has precisely two occurrences: step {lean}`i` and a unique
 return step, with the opposite orientation. -/
 theorem exists_edge_fiber_eq_pair {i : ℕ} (hi : i < 2 * k) (hup : w (i + 1) = i + 1) :
     ∃ j < 2 * k, w j = i + 1 ∧ w (j + 1) = w i ∧
@@ -657,9 +665,9 @@ theorem apply_ne_apply_succ {i : ℕ} (hi : i < 2 * k) : w i ≠ w (i + 1) := by
   rw [h, Sym2.eq_iff] at he
   omega
 
-/-- When two steps `i < j < 2 * k` of a tree walk traverse the same unordered edge, the earlier
-step is the up step discovering vertex `i + 1` and the later step returns along the same edge from
-`i + 1` to `w i`. -/
+/-- When two steps $`i < j < 2 \cdot k` of a tree walk traverse the same unordered edge, the earlier
+step is the up step discovering vertex $`i + 1` and the later step returns along the same edge from
+$`i + 1` to {lean}`w i`. -/
 theorem up_and_down_of_lt_of_sym2_eq {i j : ℕ} (hij : i < j) (hj : j < 2 * k)
     (he : s(w i, w (i + 1)) = s(w j, w (j + 1))) :
     w (i + 1) = i + 1 ∧ w j = i + 1 ∧ w (j + 1) = w i := by
@@ -773,7 +781,7 @@ private theorem count_U_ofFn {k : ℕ} {s : ℕ → Bool} {n : ℕ} (hn : n ≤ 
     simp only [mem_filter, mem_univ, true_and]
     exact ⟨hj.1, by simpa [i] using hj.2⟩
 
-/-- The Dyck word whose `U` steps are the up steps of a Dyck pattern. -/
+/-- The Dyck word whose $`U` steps are the up steps of a Dyck pattern. -/
 private def dyckWordOf {k : ℕ} {s : ℕ → Bool} (hs : IsDyckPattern k s) : DyckWord where
   toList := List.ofFn fun i : Fin (2 * k) => if s i then DyckStep.U else DyckStep.D
   count_U_eq_count_D := by
@@ -839,8 +847,8 @@ private theorem dyckWordOf_congr {k : ℕ} {s s' : ℕ → Bool} (e : s = s') (h
   by_contra hj
   simp [hs.eq_false j (by omega)] at h
 
-/-- Closed walks of length `2 * k` in first-visit labelling that visit `k + 1` vertices and
-traverse every edge exactly twice, padded by zeros after time `2 * k`. -/
+/-- Closed walks of length $`2 \cdot k` in first-visit labelling that visit $`k + 1` vertices and
+traverse every edge exactly twice, padded by zeros after time $`2 \cdot k`. -/
 abbrev ClosedTreeWalk (k : ℕ) : Type := {w : ℕ → ℕ // IsTreeWalk k w ∧ ∀ i, 2 * k < i → w i = 0}
 
 /-- Closed tree walks traversing every edge twice correspond to Dyck words: the Dyck word
@@ -886,12 +894,12 @@ def closedTreeWalkEquiv (k : ℕ) : ClosedTreeWalk k ≃ {p : DyckWord // p.semi
   funext j
   rfl
 
-/-- Closed tree walks of semilength `k` form a finite type via `closedTreeWalkEquiv`. -/
+/-- Closed tree walks of semilength {lean}`k` form a finite type via {name}`closedTreeWalkEquiv`. -/
 instance instFintypeClosedTreeWalk (k : ℕ) : Fintype (ClosedTreeWalk k) :=
   Fintype.ofEquiv _ (closedTreeWalkEquiv k).symm
 
-/-- There are `catalan k` closed walks of length `2 * k` in first-visit labelling that visit
-`k + 1` vertices and traverse every edge exactly twice. -/
+/-- There are {lean}`catalan k` closed walks of length $`2 \cdot k` in first-visit labelling that
+visit $`k + 1` vertices and traverse every edge exactly twice. -/
 theorem card_closedTreeWalk (k : ℕ) : Nat.card (ClosedTreeWalk k) = catalan k := by
   rw [Nat.card_congr (closedTreeWalkEquiv k), Nat.card_eq_fintype_card,
     DyckWord.card_dyckWord_semilength_eq_catalan]

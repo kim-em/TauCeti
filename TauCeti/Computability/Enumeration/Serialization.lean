@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Computability.Enumeration.Code
 import TauCeti.Computability.Primrec.FiniteSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serializing finite-stage enumerations
 
-`TauCeti.Enumeration.serializedStage A` enumerates the union of arbitrary finite stages `A`,
-starting empty and adding at most one number per stage. At transition `s → s + 1`, unpair `s`
-as `(x, t)` and enumerate `x` if it belongs to `A t`. Repeated discoveries cause pauses.
-No decision about whether the limiting set is finite is needed.
+{forward_lean}`TauCeti.Enumeration.serializedStage A` enumerates the union of arbitrary finite
+stages $`A`, starting empty and adding at most one number per stage. At transition $`s \to s + 1`,
+unpair $`s` as $`(x, t)` and enumerate $`x` if it belongs to $`A(t)`. Repeated discoveries cause
+pauses. No decision about whether the limiting set is finite is needed.
 
 The construction preserves the limiting set, with explicit stage comparisons when the original
 stages increase. Its binary finite-set codes are computable (and oracle-computable, via
-`TauCeti.Enumeration.computableIn_serializedStage`) uniformly in any parameters of the original
-enumeration. In particular, applying it to the canonical domain stages gives a uniform serialized
-presentation of every c.e. set. Numbers can also encode pairs or tagged entries: serialization does
-not change their codes or identify distinct entries.
+{forward}`TauCeti.Enumeration.computableIn_serializedStage`) uniformly in any parameters of the
+original enumeration. In particular, applying it to the canonical domain stages gives a uniform
+serialized presentation of every c.e. set. Numbers can also encode pairs or tagged entries:
+serialization does not change their codes or identify distinct entries.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter II.1–2
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter II.1–2
   (effective enumerations), and Chapter VII.3 (single-entry enumerations with pauses).
 -/
 
@@ -33,8 +36,8 @@ public section
 
 namespace TauCeti.Enumeration
 
-/-- Serialize finite stages by inspecting one pair `(number, original stage)` per transition.
-The stages start empty, and repeated discoveries do not add a new entry. -/
+/-- Serialize finite stages by inspecting one pair $`(\text{number}, \text{original stage})` per
+transition. The stages start empty, and repeated discoveries do not add a new entry. -/
 def serializedStage (A : ℕ → Finset ℕ) : ℕ → Finset ℕ
   | 0 => ∅
   | s + 1 =>
@@ -53,8 +56,8 @@ theorem serializedStage_succ (A : ℕ → Finset ℕ) (s : ℕ) :
       else serializedStage A s :=
   (rfl)
 
-/-- A number has appeared by serialized stage `s` exactly when one of its discovery pairs
-has a code smaller than `s`. -/
+/-- A number has appeared by serialized stage {lean}`s` exactly when one of its discovery pairs
+has a code smaller than {lean}`s`. -/
 @[simp]
 theorem mem_serializedStage {A : ℕ → Finset ℕ} {s x : ℕ} :
     x ∈ serializedStage A s ↔ ∃ t, Nat.pair x t < s ∧ x ∈ A t := by
@@ -84,7 +87,7 @@ theorem mem_serializedStage {A : ℕ → Finset ℕ} {s x : ℕ} :
         have hright := congrArg Prod.snd hu
         simp [← hleft, ← hright, hx]
 
-/-- Agreement of the source stages below `s` preserves serialized stage `s`. -/
+/-- Agreement of the source stages below {lean}`s` preserves serialized stage {lean}`s`. -/
 theorem serializedStage_eq_of_eqOn {A B : ℕ → Finset ℕ} {s : ℕ}
     (h : Set.EqOn A B (Set.Iio s)) : serializedStage A s = serializedStage B s := by
   ext x
@@ -98,7 +101,8 @@ theorem monotone_serializedStage (A : ℕ → Finset ℕ) : Monotone (serialized
   obtain ⟨u, hu, hx⟩ := mem_serializedStage.mp hx
   exact mem_serializedStage.mpr ⟨u, hu.trans_le hst, hx⟩
 
-/-- The only possible fresh number at transition `s → s + 1` is the first coordinate of `s`. -/
+/-- The only possible fresh number at transition $`s \to s + 1` is the first coordinate of
+{lean}`s`. -/
 theorem fresh_serializedStage_subset (A : ℕ → Finset ℕ) (s : ℕ) :
     fresh (serializedStage A) s ⊆ {s.unpair.1} := by
   intro x hx

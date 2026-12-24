@@ -9,6 +9,8 @@ public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Matrix.ZMatrix
 
+set_option doc.verso true
+
 /-!
 # Principal submatrices of the graph Laplacian
 
@@ -17,7 +19,7 @@ The diagonal correction to the induced graph Laplacian counts neighbours outside
 The resulting matrix is positive definite exactly when every connected component meets the
 boundary. Its inverse is entrywise nonnegative. These properties of the principal block enter
 the trace estimate in the second proof of Proposition 3.10.1 of Brouwer and Haemers,
-*Spectra of Graphs* (see also their Lemma 2.10.1).
+_Spectra of Graphs_ (see also their Lemma 2.10.1).
 -/
 
 public section

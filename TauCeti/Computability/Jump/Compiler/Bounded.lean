@@ -8,12 +8,14 @@ module
 public import TauCeti.Computability.Jump.Compiler.Basic
 public import TauCeti.Computability.SingleOracle.Evaln
 
+set_option doc.verso true
+
 /-!
 # Bounded use of compiled jump queries
 
-At sufficient fuel, `Code.jumpProgram` returns the answer at the translated index if supplied.
-The fuel threshold is independent of the answer table. Every successful run records use equal
-to the translated index plus one.
+At sufficient fuel, {name (full := TauCeti.Oracle.Single.Code.jumpProgram)}`Code.jumpProgram`
+returns the answer at the translated index if supplied. The fuel threshold is independent of the
+answer table. Every successful run records use equal to the translated index plus one.
 -/
 
 public section
@@ -21,7 +23,7 @@ public section
 namespace TauCeti.Oracle.Single.Code
 
 /-- At sufficiently large fuel, the compiled jump program returns the translated oracle
-answer with use one more than the translated index, or `none` if the answer is missing.
+answer with use one more than the translated index, or {name}`none` if the answer is missing.
 The same fuel threshold works for every answer table. -/
 theorem exists_forall_evaln_jumpProgram_eq_map (d : Code) (e : ℕ) :
     ∃ K, ∀ (σ : ℕ → Option ℕ) (k : ℕ), K ≤ k →

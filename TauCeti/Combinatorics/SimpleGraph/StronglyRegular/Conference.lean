@@ -8,43 +8,47 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Multiplicity
 
 import Mathlib.NumberTheory.Real.Irrational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conference graphs and integral eigenvalues
 
-Let `G` be a strongly regular graph with parameters `(n, k, ℓ, μ)` that is not complete and has
-`0 < μ`, and let `f` and `g` be the multiplicities of its restricted eigenvalues `r > s`. The
-multiplicity formulas say `(f - g) √Δ = -(2k + (n - 1)(ℓ - μ))`, where
-`Δ = (ℓ - μ)² + 4(k - μ)`. This leaves two cases.
+Let $`G` be a strongly regular graph with parameters $`(n, k, \mathcal{l}, \mu)` that is not
+complete and has $`0 < \mu`, and let $`f` and $`g` be the multiplicities of its restricted
+eigenvalues $`r > s`. The multiplicity formulas say
+$`(f - g) \sqrt{\Delta} = -(2k + (n - 1)(\mathcal{l} - \mu))`, where
+$`\Delta = (\mathcal{l} - \mu)^2 + 4(k - \mu)`. This leaves two cases.
 
-* If `f = g`, then `(μ - ℓ)(n - 1) = 2k` with `0 < k < n - 1`, which forces `μ - ℓ = 1` and
-  `n - 1 = 2k`; the parameter relation then gives `k = 2μ`. So `G` is a *conference graph*, with
-  parameters `(4μ + 1, 2μ, μ - 1, μ)`. Conversely these parameters give `f = g`, and then
-  `f = g = 2μ`.
-* If `f ≠ g`, then `√Δ` is rational, so the integer `Δ` is a perfect square and `r`, `s` are
-  integers by `TauCeti.exists_int_eq_srgEigenvalues_iff_isSquare`.
+* If $`f = g`, then $`(\mu - \mathcal{l})(n - 1) = 2k` with $`0 < k < n - 1`, which forces
+  $`\mu - \mathcal{l} = 1` and $`n - 1 = 2k`; the parameter relation then gives $`k = 2\mu`. So $`G`
+  is a _conference graph_, with parameters $`(4\mu + 1, 2\mu, \mu - 1, \mu)`. Conversely these
+  parameters give $`f = g`, and then $`f = g = 2\mu`.
+* If $`f \ne g`, then $`\sqrt{\Delta}` is rational, so the integer $`\Delta` is a perfect square and
+  $`r`, $`s` are integers by {name}`TauCeti.exists_int_eq_srgEigenvalues_iff_isSquare`.
 
-When `μ = 0` (and `G` is not complete) the multiplicity formulas fail, but the parameter relation
-`k (k - ℓ - 1) = 0` gives `k = 0` or `ℓ = k - 1`, so `Δ` is `ℓ²` or `(k + 1)²` and `r`, `s` are
-again integers. So every noncomplete strongly regular graph is a conference graph or has integral
-restricted eigenvalues.
+When $`\mu = 0` (and $`G` is not complete) the multiplicity formulas fail, but the parameter
+relation $`k (k - \mathcal{l} - 1) = 0` gives $`k = 0` or $`\mathcal{l} = k - 1`, so $`\Delta` is
+$`\mathcal{l}^2` or $`(k + 1)^2` and $`r`, $`s` are again integers. So every noncomplete strongly
+regular graph is a conference graph or has integral restricted eigenvalues.
 
 These are the rationality conditions on the parameters of a strongly regular graph. They are the
 input of the Hoffman–Singleton theorem on Moore graphs of diameter two.
 
 ## Main results
 
-* `IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_eq_adjEigenMultiplicity_srgEigenvalueS_iff`
+* {forward (full := SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_eq_adjEigenMultiplicity_srgEigenvalueS_iff)}`IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_eq_adjEigenMultiplicity_srgEigenvalueS_iff`
   (the half case): the two restricted multiplicities agree exactly for conference parameters.
-* `SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_eq_two_mul`,
-  `SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueS_eq_two_mul`: a conference graph
-  has `f = g = 2μ`.
-* `SimpleGraph.IsSRGWith.conference_or_integral`: a noncomplete strongly regular graph is a
+* {forward}`SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_eq_two_mul`,
+  {forward}`SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueS_eq_two_mul`: a conference
+  graph has $`f = g = 2\mu`.
+* {forward}`SimpleGraph.IsSRGWith.conference_or_integral`: a noncomplete strongly regular graph is a
   conference graph, or its restricted eigenvalues are integers.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Theorem 9.1.3 (iv) and §9.1.6, p. 116 of the authors' version.
 -/
 
@@ -56,8 +60,9 @@ open TauCeti
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n k ℓ μ : ℕ}
 
-/-- For a noncomplete strongly regular graph with `0 < μ`, the quantity
-`2k + (n - 1)(ℓ - μ)` vanishes exactly for conference parameters `(4μ + 1, 2μ, μ - 1, μ)`. -/
+/-- For a noncomplete strongly regular graph with $`0 < \mu`, the quantity
+$`2k + (n - 1)(\mathcal{l} - \mu)` vanishes exactly for conference parameters
+$`(4\mu + 1, 2\mu, \mu - 1, \mu)`. -/
 private theorem two_mul_add_eq_zero_iff (h : G.IsSRGWith n k ℓ μ) (hμ : 0 < μ) (htop : G ≠ ⊤) :
     2 * (k : ℤ) + ((n : ℤ) - 1) * ((ℓ : ℤ) - μ) = 0 ↔ n = 4 * μ + 1 ∧ k = 2 * μ ∧ ℓ + 1 = μ := by
   have hμk := h.le_of_ne_top htop
@@ -88,9 +93,9 @@ private theorem two_mul_add_eq_zero_iff (h : G.IsSRGWith n k ℓ μ) (hμ : 0 < 
     push_cast
     ring
 
-/-- **The half case.** For a noncomplete strongly regular graph with `0 < μ`, the two restricted
+/-- *The half case.* For a noncomplete strongly regular graph with $`0 < \mu`, the two restricted
 eigenvalues have the same multiplicity exactly when the graph is a conference graph, that is,
-has parameters `(4μ + 1, 2μ, μ - 1, μ)`. -/
+has parameters $`(4\mu + 1, 2\mu, \mu - 1, \mu)`. -/
 theorem adjEigenMultiplicity_srgEigenvalueR_eq_adjEigenMultiplicity_srgEigenvalueS_iff
     (h : G.IsSRGWith n k ℓ μ) (hμ : 0 < μ) (htop : G ≠ ⊤) :
     G.adjEigenMultiplicity (srgEigenvalueR k ℓ μ) =
@@ -111,9 +116,9 @@ theorem adjEigenMultiplicity_srgEigenvalueR_eq_adjEigenMultiplicity_srgEigenvalu
     rw [hc', neg_zero] at hdiff
     exact_mod_cast sub_eq_zero.1 ((mul_eq_zero.1 hdiff).resolve_right hsqrt.ne')
 
-/-- A conference graph, a strongly regular graph with parameters `(4μ + 1, 2μ, μ - 1, μ)`, has
-both restricted multiplicities equal to `2μ`. Here `n = 4μ + 1` follows from the parameter
-relation on a nonempty vertex type, and the graph is not complete since `2μ < 4μ`. -/
+/-- A conference graph, a strongly regular graph with parameters $`(4\mu + 1, 2\mu, \mu - 1, \mu)`,
+has both restricted multiplicities equal to $`2\mu`. Here $`n = 4\mu + 1` follows from the parameter
+relation on a nonempty vertex type, and the graph is not complete since $`2\mu < 4\mu`. -/
 private theorem adjEigenMultiplicity_eq_two_mul [Nonempty V] (h : G.IsSRGWith n k ℓ μ)
     (hk : k = 2 * μ) (hℓ : ℓ + 1 = μ) :
     G.adjEigenMultiplicity (srgEigenvalueR k ℓ μ) = 2 * μ ∧
@@ -149,25 +154,26 @@ private theorem adjEigenMultiplicity_eq_two_mul [Nonempty V] (h : G.IsSRGWith n 
     exact_mod_cast this
   exact ⟨hfg.trans hg, hg⟩
 
-/-- A conference graph, a strongly regular graph with parameters `(4μ + 1, 2μ, μ - 1, μ)`, has
-larger restricted eigenvalue of multiplicity `2μ`. The vertex count `4μ + 1` is not assumed: it
-follows from the parameter relation on a nonempty vertex type. -/
+/-- A conference graph, a strongly regular graph with parameters $`(4\mu + 1, 2\mu, \mu - 1, \mu)`,
+has larger restricted eigenvalue of multiplicity $`2\mu`. The vertex count $`4\mu + 1` is not
+assumed: it follows from the parameter relation on a nonempty vertex type. -/
 theorem adjEigenMultiplicity_srgEigenvalueR_eq_two_mul [Nonempty V] (h : G.IsSRGWith n k ℓ μ)
     (hk : k = 2 * μ) (hℓ : ℓ + 1 = μ) :
     G.adjEigenMultiplicity (srgEigenvalueR k ℓ μ) = 2 * μ :=
   (h.adjEigenMultiplicity_eq_two_mul hk hℓ).1
 
-/-- A conference graph, a strongly regular graph with parameters `(4μ + 1, 2μ, μ - 1, μ)`, has
-smaller restricted eigenvalue of multiplicity `2μ`. The vertex count `4μ + 1` is not assumed: it
-follows from the parameter relation on a nonempty vertex type. -/
+/-- A conference graph, a strongly regular graph with parameters $`(4\mu + 1, 2\mu, \mu - 1, \mu)`,
+has smaller restricted eigenvalue of multiplicity $`2\mu`. The vertex count $`4\mu + 1` is not
+assumed: it follows from the parameter relation on a nonempty vertex type. -/
 theorem adjEigenMultiplicity_srgEigenvalueS_eq_two_mul [Nonempty V] (h : G.IsSRGWith n k ℓ μ)
     (hk : k = 2 * μ) (hℓ : ℓ + 1 = μ) :
     G.adjEigenMultiplicity (srgEigenvalueS k ℓ μ) = 2 * μ :=
   (h.adjEigenMultiplicity_eq_two_mul hk hℓ).2
 
-/-- A noncomplete strongly regular graph with `μ = 0` has a square integer discriminant
-`(ℓ - μ)² + 4(k - μ)`: it is `ℓ²` if `k = 0`, and otherwise the parameter relation
-`k (k - ℓ - 1) = 0` gives `ℓ = k - 1` and the discriminant `(k + 1)²`. -/
+/-- A noncomplete strongly regular graph with $`\mu = 0` has a square integer discriminant
+$`(\mathcal{l} - \mu)^2 + 4(k - \mu)`: it is $`\mathcal{l}^2` if $`k = 0`, and otherwise the
+parameter relation $`k (k - \mathcal{l} - 1) = 0` gives $`\mathcal{l} = k - 1` and the discriminant
+$`(k + 1)^2`. -/
 private theorem isSquare_of_eq_zero (h : G.IsSRGWith n k ℓ μ) (hμ : μ = 0) (htop : G ≠ ⊤) :
     IsSquare (((ℓ : ℤ) - μ) ^ 2 + 4 * ((k : ℤ) - μ)) := by
   subst hμ
@@ -180,10 +186,10 @@ private theorem isSquare_of_eq_zero (h : G.IsSRGWith n k ℓ μ) (hμ : μ = 0) 
   obtain rfl : k = ℓ + 1 := by omega
   exact ⟨ℓ + 2, by push_cast; ring⟩
 
-/-- **Conference graphs and integral eigenvalues.** A strongly regular graph that is not complete
-is a conference graph, with parameters `(4μ + 1, 2μ, μ - 1, μ)`, or its restricted eigenvalues
-`r = srgEigenvalueR k ℓ μ` and `s = srgEigenvalueS k ℓ μ` are integers. When `μ = 0` the
-restricted eigenvalues are always integers. -/
+/-- *Conference graphs and integral eigenvalues.* A strongly regular graph that is not complete is a
+conference graph, with parameters $`(4\mu + 1, 2\mu, \mu - 1, \mu)`, or its restricted eigenvalues
+{forward_lean}`r = srgEigenvalueR k ℓ μ` and {forward_lean}`s = srgEigenvalueS k ℓ μ` are integers.
+When $`\mu = 0` the restricted eigenvalues are always integers. -/
 theorem conference_or_integral (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤) :
     (n = 4 * μ + 1 ∧ k = 2 * μ ∧ ℓ + 1 = μ) ∨
       ∃ r s : ℤ, (r : ℝ) = srgEigenvalueR k ℓ μ ∧ (s : ℝ) = srgEigenvalueS k ℓ μ := by

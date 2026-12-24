@@ -11,6 +11,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Walk.InducedPath
 import TauCeti.Combinatorics.SimpleGraph.Clique.CliqueCoclique
 import TauCeti.Combinatorics.SimpleGraph.Coloring.IndepNum
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Berge graphs
@@ -25,15 +28,15 @@ induced path of length at least three has a neighbour in its interior.
 The vertex type may be infinite. Every obstruction is witnessed on the finite image of an
 embedded cycle graph.
 
-Odd antiholes are imperfect (`TauCeti.not_isPerfect_compl_cycleGraph_of_odd`). Since odd holes
-are imperfect too, every perfect graph is Berge (`SimpleGraph.IsPerfect.isBerge`). In particular
-every bipartite graph is Berge.
+Odd antiholes are imperfect ({forward}`TauCeti.not_isPerfect_compl_cycleGraph_of_odd`). Since odd
+holes are imperfect too, every perfect graph is Berge ({forward}`SimpleGraph.IsPerfect.isBerge`). In
+particular every bipartite graph is Berge.
 
 ## References
 
-* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, *The strong perfect graph theorem*,
+* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, _The strong perfect graph theorem_,
   Annals of Mathematics 164 (2006), 51–229.
-* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, *Progress on perfect graphs*,
+* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, _Progress on perfect graphs_,
   Mathematical Programming 97 (2003), 405–422, §1, for odd antihole imperfection.
 -/
 
@@ -65,7 +68,7 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-/-- A graph is *Berge* if it and its complement contain no induced odd cycle of length at least
+/-- A graph is _Berge_ if it and its complement contain no induced odd cycle of length at least
 five. -/
 def IsBerge (G : SimpleGraph V) : Prop :=
   ∀ n, 5 ≤ n → Odd n → ¬cycleGraph n ⊴ G ∧ ¬cycleGraph n ⊴ Gᶜ
@@ -133,7 +136,7 @@ theorem IsBerge.even_length_of_isHole (hG : G.IsBerge) {v : V} {c : G.Walk v v}
   have hfive : 5 ≤ c.length := by have := hc.four_le_length; obtain ⟨k, hk⟩ := ho; omega
   exact (hG _ hfive ho).1 hc.cycleGraph_isIndContained
 
-/-- **Parity of paths in a Berge graph.** Two internally disjoint induced paths between distinct
+/-- *Parity of paths in a Berge graph.* Two internally disjoint induced paths between distinct
 nonadjacent vertices, with no edge between the two interiors, have lengths of the same parity. -/
 theorem IsBerge.even_length_iff_of_isInducedPath (hG : G.IsBerge) {u v : V} {p q : G.Walk u v}
     (hp : p.IsInducedPath) (hq : q.IsInducedPath) (huv : u ≠ v) (hadj : ¬G.Adj u v)

@@ -12,33 +12,37 @@ import Mathlib.Analysis.Matrix.PosDef
 import TauCeti.Data.Fintype.Fiber
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint unions of complete graphs are determined by their spectra
 
 A graph is a disjoint union of complete graphs when adjacency is transitive on distinct vertices,
 that is, when its complement is complete multipartite. Two vertices are then adjacent exactly when
-they are distinct and in the same connected component. So `A + I = Nᵀ N`, where `A` is the
-adjacency matrix and `N` is the incidence matrix of components and vertices, and `N Nᵀ` is the
+they are distinct and in the same connected component. So $`A + I = N^T N`, where $`A` is the
+adjacency matrix and $`N` is the incidence matrix of components and vertices, and $`N N^T` is the
 diagonal matrix of the sizes of the components. Two facts follow.
 
-* `A + I` is positive semidefinite. Conversely, if `A + I` is positive semidefinite, then so is
-  its principal submatrix at `u`, `v`, `w` with `u ∼ v ∼ w`, which has determinant `-1` unless
-  `u = w` or `u ∼ w`. So disjoint unions of complete graphs are the graphs with all adjacency
-  eigenvalues at least `-1`.
-* The nonzero eigenvalues of `A + I` are the sizes of the components. So the adjacency spectrum
+* $`A + I` is positive semidefinite. Conversely, if $`A + I` is positive semidefinite, then so is
+  its principal submatrix at $`u`, $`v`, $`w` with $`u \sim v \sim w`, which has determinant $`-1`
+  unless $`u = w` or $`u \sim w`. So disjoint unions of complete graphs are the graphs with all
+  adjacency eigenvalues at least $`-1`.
+* The nonzero eigenvalues of $`A + I` are the sizes of the components. So the adjacency spectrum
   determines these sizes, hence the graph.
 
 ## Main results
 
-* `SimpleGraph.isCompleteMultipartite_compl_iff_forall_neg_one_le_adjEigenvalues`: the complement
-  of `G` is complete multipartite exactly when all adjacency eigenvalues of `G` are at least `-1`.
-* `SimpleGraph.isDeterminedByAdjSpectrum_of_isCompleteMultipartite_compl`: disjoint unions of
-  complete graphs are determined by their adjacency spectra.
+* {forward}`SimpleGraph.isCompleteMultipartite_compl_iff_forall_neg_one_le_adjEigenvalues`: the
+  complement of $`G` is complete multipartite exactly when all adjacency eigenvalues of $`G` are at
+  least $`-1`.
+* {forward}`SimpleGraph.isDeterminedByAdjSpectrum_of_isCompleteMultipartite_compl`: disjoint unions
+  of complete graphs are determined by their adjacency spectra.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 14.4.5, p. 208.
 -/
 
@@ -65,7 +69,7 @@ private theorem componentIncMatrix_apply (c : G.ConnectedComponent) (v : V) :
     componentIncMatrix G c v = if G.connectedComponentMk v = c then 1 else 0 := by
   rw [componentIncMatrix, of_apply]
 
-/-- For a disjoint union of complete graphs, `A + I = Nᵀ N`. -/
+/-- For a disjoint union of complete graphs, $`A + I = N^T N`. -/
 private theorem adjMatrix_add_one_eq (h : Gᶜ.IsCompleteMultipartite) :
     G.adjMatrix ℝ + (1 : ℝ) • 1 = (componentIncMatrix G)ᵀ * componentIncMatrix G := by
   classical
@@ -80,7 +84,7 @@ private theorem adjMatrix_add_one_eq (h : Gᶜ.IsCompleteMultipartite) :
     simp [huv, hadj]
 
 omit [DecidableEq V] in
-/-- The product `N Nᵀ` is the diagonal matrix of the sizes of the components. -/
+/-- The product $`N N^T` is the diagonal matrix of the sizes of the components. -/
 private theorem componentIncMatrix_mul_transpose (G : SimpleGraph V)
     [DecidableEq G.ConnectedComponent] :
     componentIncMatrix G * (componentIncMatrix G)ᵀ =
@@ -95,8 +99,8 @@ private theorem componentIncMatrix_mul_transpose (G : SimpleGraph V)
   · refine sum_eq_zero fun v _ ↦ ?_
     by_cases hv : G.connectedComponentMk v = c <;> simp_all
 
-/-- **Disjoint unions of complete graphs are the graphs with all adjacency eigenvalues at least
-`-1`.** -/
+/-- *Disjoint unions of complete graphs are the graphs with all adjacency eigenvalues at least
+$`-1`.* -/
 theorem isCompleteMultipartite_compl_iff_forall_neg_one_le_adjEigenvalues :
     Gᶜ.IsCompleteMultipartite ↔ ∀ i, -1 ≤ G.adjEigenvalues i := by
   rw [forall_le_adjEigenvalues_iff_posSemidef, neg_smul, sub_neg_eq_add]
@@ -111,7 +115,7 @@ theorem isCompleteMultipartite_compl_iff_forall_neg_one_le_adjEigenvalues :
     norm_num at hdet
 
 /-- For a disjoint union of complete graphs, the sizes of the components are the nonzero
-eigenvalues of `A + I`. -/
+eigenvalues of $`A + I`. -/
 private theorem map_card_component_eq_filter (h : Gᶜ.IsCompleteMultipartite) :
     univ.val.map (fun c : G.ConnectedComponent ↦
         (Nat.card {v // G.connectedComponentMk v = c} : ℝ)) =
@@ -131,7 +135,7 @@ private theorem map_card_component_eq_filter (h : Gᶜ.IsCompleteMultipartite) :
 
 /-! ### Spectral determination -/
 
-/-- **Disjoint unions of complete graphs are determined by their adjacency spectra**: these are
+/-- *Disjoint unions of complete graphs are determined by their adjacency spectra*: these are
 the graphs whose complement is complete multipartite. -/
 theorem isDeterminedByAdjSpectrum_of_isCompleteMultipartite_compl
     (hG : Gᶜ.IsCompleteMultipartite) : G.IsDeterminedByAdjSpectrum := by

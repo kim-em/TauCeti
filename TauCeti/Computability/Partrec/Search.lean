@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Computability.Partrec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Least-success search
 
-`Nat.mem_rfindOpt_iff` characterizes the result of an optional search by its first success.
-`Nat.rfind_mono` says that unbounded search is monotone in the order of `Part` (extension of
-partial values): a search whose tests are extended pointwise finds the same witness.
+{forward}`Nat.mem_rfindOpt_iff` characterizes the result of an optional search by its first success.
+{forward}`Nat.rfind_mono` says that unbounded search is monotone in the order of {name}`Part`
+(extension of partial values): a search whose tests are extended pointwise finds the same witness.
 -/
 
 public section
 
 namespace Nat
 
-/-- Least-option search returns `y` exactly when the first present observation is `some y`. -/
+/-- Least-option search returns {lean}`y` exactly when the first present observation is
+{lean}`some y`. -/
 theorem mem_rfindOpt_iff {α : Type*} {A : ℕ → Option α} {y : α} :
     y ∈ rfindOpt A ↔ ∃ s, A s = some y ∧ ∀ t < s, A t = none := by
   simp only [rfindOpt, Part.mem_bind_iff, Part.mem_coe, Option.mem_def]
@@ -33,7 +37,8 @@ theorem mem_rfindOpt_iff {α : Type*} {A : ℕ → Option α} {y : α} :
     exact ⟨mem_rfind.2 ⟨by simp [hs], fun {t} ht => by simp [hbefore t ht]⟩, hs⟩
 
 /-- Unbounded search is monotone for the extension order on partial values: if every value of
-`p n` is a value of `q n`, then every result of `Nat.rfind p` is a result of `Nat.rfind q`. -/
+$`p(n)` is a value of $`q(n)`, then every result of {lean}`Nat.rfind p` is a result of
+{lean}`Nat.rfind q`. -/
 theorem rfind_mono {p q : ℕ →. Bool} (h : ∀ n, p n ≤ q n) : rfind p ≤ rfind q := fun n hn => by
   obtain ⟨hn, hlt⟩ := mem_rfind.1 hn
   exact mem_rfind.2 ⟨h n _ hn, fun hm => h _ _ (hlt hm)⟩

@@ -9,21 +9,25 @@ public import TauCeti.Computability.AlgebraicCircuit.Basic
 public import TauCeti.LinearAlgebra.Matrix.Permutation
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circuits for the permutation-matrix indicator
 
-The permutation-matrix indicator `Matrix.permIndicator` of a square matrix of polynomials is,
-at a `0`/`1` matrix, `1` at the permutation matrices and `0` elsewhere; witnesses of Valiant's
-class `VNP` that sum over permutations multiply by it. This file bounds its size and degree for
-such witnesses: over `m` indices, with every entry a variable or a constant, it is computed with
-`12 (m + 1) ^ 3` gates (`TauCeti.computes_permIndicator`), and with entries of total degree at
-most one it has total degree at most `2 m (m + 1)` (`Matrix.totalDegree_permIndicator_le`).
+The permutation-matrix indicator {name}`Matrix.permIndicator` of a square matrix of polynomials is,
+at a $`0`/$`1` matrix, $`1` at the permutation matrices and $`0` elsewhere; witnesses of Valiant's
+class $`\mathrm{VNP}` that sum over permutations multiply by it. This file bounds its size and
+degree for such witnesses: over $`m` indices, with every entry a variable or a constant, it is
+computed with $`12 (m + 1)^3` gates ({forward}`TauCeti.computes_permIndicator`), and with entries of
+total degree at most one it has total degree at most $`2 m (m + 1)`
+({forward}`Matrix.totalDegree_permIndicator_le`).
 
 ## Main declarations
 
-* `TauCeti.computes_permIndicator`: a gate count for the permutation-matrix indicator.
-* `Matrix.totalDegree_permIndicator_le`: a total degree bound for the permutation-matrix
+* {forward}`TauCeti.computes_permIndicator`: a gate count for the permutation-matrix indicator.
+* {forward}`Matrix.totalDegree_permIndicator_le`: a total degree bound for the permutation-matrix
   indicator.
 -/
 
@@ -35,8 +39,9 @@ variable {ι V R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
 namespace TauCeti
 
-/-- One row or column factor `∑_t F t ∏_{u ≠ t} (1 - F u)` of `Matrix.permIndicator`, over
-`m` inputs `F t`, is computed with `m (6 m + 4) + 1` gates. -/
+/-- One row or column factor $`\sum_t F t \prod_{u \ne t} (1 - F u)` of
+{name}`Matrix.permIndicator`, over $`m` inputs $`F(t)`, is computed with $`m (6 m + 4) + 1` gates.
+-/
 private theorem computes_sum_mul_prod_erase_one_sub {F : ι → MvPolynomial V R}
     (hF : ∀ t, Computes (F t) 1) :
     Computes (∑ t, F t * ∏ u ∈ univ.erase t, (1 - F u))
@@ -50,8 +55,8 @@ private theorem computes_sum_mul_prod_erase_one_sub {F : ι → MvPolynomial V R
   simp only [sum_const, smul_eq_mul]
   omega
 
-/-- Over `m` indices, the permutation-matrix indicator of a matrix whose entries are variables
-or constants is computed with `12 (m + 1) ^ 3` gates. -/
+/-- Over $`m` indices, the permutation-matrix indicator of a matrix whose entries are variables
+or constants is computed with $`12 (m + 1)^3` gates. -/
 theorem computes_permIndicator {M : Matrix ι ι (MvPolynomial V R)}
     (hM : ∀ a t, Computes (M a t) 1) :
     Computes M.permIndicator (12 * (Fintype.card ι + 1) ^ 3) := by
@@ -70,8 +75,8 @@ end TauCeti
 
 namespace Matrix
 
-/-- A row or column factor of `Matrix.permIndicator` over `m` inputs has total degree at most
-`m + 1` when its inputs have degree at most one. -/
+/-- A row or column factor of {name}`Matrix.permIndicator` over $`m` inputs has total degree at most
+$`m + 1` when its inputs have degree at most one. -/
 private theorem totalDegree_sum_mul_prod_erase_one_sub_le {F : ι → MvPolynomial V R}
     (hF : ∀ t, (F t).totalDegree ≤ 1) :
     (∑ t, F t * ∏ u ∈ univ.erase t, (1 - F u)).totalDegree ≤ Fintype.card ι + 1 := by
@@ -83,8 +88,8 @@ private theorem totalDegree_sum_mul_prod_erase_one_sub_le {F : ι → MvPolynomi
   have := (totalDegree_mul (F t) _).trans (add_le_add (hF t) hprod)
   omega
 
-/-- Over `m` indices, the permutation-matrix indicator of a matrix whose entries have total
-degree at most one has total degree at most `2 m (m + 1)`. -/
+/-- Over $`m` indices, the permutation-matrix indicator of a matrix whose entries have total
+degree at most one has total degree at most $`2 m (m + 1)`. -/
 theorem totalDegree_permIndicator_le {M : Matrix ι ι (MvPolynomial V R)}
     (hM : ∀ a t, (M a t).totalDegree ≤ 1) :
     M.permIndicator.totalDegree ≤ 2 * Fintype.card ι * (Fintype.card ι + 1) := by

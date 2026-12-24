@@ -10,23 +10,29 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.Polynomial.Cokernel
 public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import TauCeti.RingTheory.Polynomial.ExpandBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Singularity equivalence for the polynomial potential `X ^ n`
+# Singularity equivalence for the polynomial potential $`X^n`
 
-Over a regular commutative ring `R` of finite Krull dimension, `R[X]` is regular of Krull dimension
-`dim R + 1` and `Polynomial.expand R n` (`0 < n`) is flat (`TauCeti.Polynomial.flat_expand`), so
-Orlov's affine theorem gives a triangle equivalence `HMF(R[X], X ^ n) ≌ D_sg(mod-(R[X] ⧸ (X ^ n)))`
-(`powerXSingularityCokernelEquivalence`,
-`quotientSingularityCokernel_isEquivalence_X_pow_of_krullDimLE`), sending `powerXOfLE R hi`
-(`i ≤ n`) to `(R[X] ⧸ (X ^ n)) ⧸ (x ^ i)` (`quotientSingularityCokernelPowerXOfLEIso`).
+Over a regular commutative ring $`R` of finite Krull dimension, $`R[X]` is regular of Krull
+dimension $`\dim R + 1` and $`\operatorname{expand}_R(n)` ($`0 < n`) is flat
+({name}`TauCeti.Polynomial.flat_expand`), so Orlov's affine theorem gives a triangle equivalence
+$`\operatorname{HMF}(R[X], X^n) \simeq \operatorname{D_{sg}}(\operatorname{mod}\text{-}(R[X] / (X^n)))`
+({forward (full := TauCeti.MatrixFactorization.HomotopyCategory.powerXSingularityCokernelEquivalence)}`powerXSingularityCokernelEquivalence`,
+{forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientSingularityCokernel_isEquivalence_X_pow_of_krullDimLE)}`quotientSingularityCokernel_isEquivalence_X_pow_of_krullDimLE`),
+sending {name}`TauCeti.MatrixFactorization.powerXOfLE` of $`R` and hi ($`i \le n`) to
+$`(R[X] / (X^n)) / (x^i)`
+({forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientSingularityCokernelPowerXOfLEIso)}`quotientSingularityCokernelPowerXOfLEIso`).
 
 ## References
 
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Section 3.
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Section 3.
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -46,8 +52,8 @@ variable (R : Type u) [CommRing R] [IsRegularRing R]
 section FixedPow
 variable (n : ℕ) [HasDerivedCategory.{v} (FGModuleCat.{u} (R[X] ⧸ Ideal.span {(X ^ n : R[X])}))]
 
-/-- **Singularity equivalence for `X ^ n` over `R[X]`**: `X ^ n` is a non-zero-divisor of the
-regular ring `R[X]` of finite Krull dimension. -/
+/-- *Singularity equivalence for $`X^n` over $`R[X]`*: $`X^n` is a non-zero-divisor of the
+regular ring $`R[X]` of finite Krull dimension. -/
 theorem quotientSingularityCokernel_isEquivalence_X_pow (hdim : ringKrullDim R < ⊤) :
     (quotientSingularityCokernel.{v, u} (S := R[X]) (w := (X ^ n : R[X]))).IsEquivalence := by
   have hdimX : ringKrullDim R[X] < ⊤ := by
@@ -60,7 +66,9 @@ theorem quotientSingularityCokernel_isEquivalence_X_pow (hdim : ringKrullDim R <
   exact quotientSingularityCokernel_isEquivalence_of_isRegularRing hdimX
     (pow_mem Polynomial.X_mem_nonZeroDivisors n)
 
-/-- Equivalence `HMF(R[X], X ^ n) ≌ D_sg(mod-(R[X] ⧸ (X ^ n)))` for `ringKrullDim R < ⊤`. -/
+/-- Equivalence
+$`\operatorname{HMF}(R[X], X^n) \simeq \operatorname{D_{sg}}(\operatorname{mod}\text{-}(R[X] / (X^n)))`
+for {lean}`ringKrullDim R < ⊤`. -/
 def powerXSingularityCokernelEquivalence (hdim : ringKrullDim R < ⊤) :
     HomotopyCategory (S := R[X]) (w := (X ^ n : R[X])) ≌
       SingularityCategory (FGModuleCat.{u} (R[X] ⧸ Ideal.span {(X ^ n : R[X])})) :=
@@ -71,7 +79,7 @@ def powerXSingularityCokernelEquivalence (hdim : ringKrullDim R < ⊤) :
     (powerXSingularityCokernelEquivalence.{v, u} R n hdim).functor =
       quotientSingularityCokernel.{v, u} (S := R[X]) (w := (X ^ n : R[X])) := (rfl)
 
-/-- **The `X ^ n` polynomial singularity equivalence is triangulated.** -/
+/-- *The $`X^n` polynomial singularity equivalence is triangulated.* -/
 theorem powerXSingularityCokernelEquivalence_isTriangulated (hdim : ringKrullDim R < ⊤) :
     letI := quotientSingularityCokernelCommShift.{v, u}
       (pow_mem (Polynomial.X_mem_nonZeroDivisors (R := R)) n)
@@ -87,8 +95,8 @@ theorem powerXSingularityCokernelEquivalence_isTriangulated (hdim : ringKrullDim
 
 end FixedPow
 
-/-- Specialization of `quotientSingularityCokernel_isEquivalence_X_pow` under
-`[Ring.KrullDimLE d R]` (covering fields, PIDs, Dedekind domains, and subsingleton rings). -/
+/-- Specialization of {name}`quotientSingularityCokernel_isEquivalence_X_pow` under
+{lean}`[Ring.KrullDimLE d R]` (covering fields, PIDs, Dedekind domains, and subsingleton rings). -/
 theorem quotientSingularityCokernel_isEquivalence_X_pow_of_krullDimLE (d : ℕ) [Ring.KrullDimLE d R]
     (n : ℕ) [HasDerivedCategory.{v} (FGModuleCat.{u} (R[X] ⧸ Ideal.span {(X ^ n : R[X])}))] :
     (quotientSingularityCokernel.{v, u} (S := R[X]) (w := (X ^ n : R[X]))).IsEquivalence :=
@@ -103,8 +111,9 @@ section PowerXObject
 variable (R : Type u) [CommRing R] [IsNoetherianRing R] {i n : ℕ} (hi : i ≤ n)
   [HasDerivedCategory.{v} (FGModuleCat.{u} (R[X] ⧸ Ideal.span {(X ^ n : R[X])}))]
 
-/-- In `D_sg(mod-(R[X] ⧸ (X ^ n)))`, `quotientSingularityCokernel` sends `powerXOfLE R hi` (`i ≤ n`)
-to the cyclic module `(R[X] ⧸ (X ^ n)) ⧸ (x ^ i)` placed in degree zero. -/
+/-- In $`\operatorname{D_{sg}}(\operatorname{mod}\text{-}(R[X] / (X^n)))`,
+{name}`quotientSingularityCokernel` sends {lean}`powerXOfLE R hi` ($`i \le n`) to the cyclic module
+$`(R[X] / (X^n)) / (x^i)` placed in degree zero. -/
 def quotientSingularityCokernelPowerXOfLEIso :
     (quotientSingularityCokernel.{v, u} (S := R[X]) (w := (X ^ n : R[X]))).obj
         ((nullHomotopic (S := R[X]) (w := (X ^ n : R[X]))).quotientFunctor.obj (powerXOfLE R hi)) ≅

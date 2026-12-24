@@ -9,6 +9,9 @@ public import TauCeti.Computability.AutomaticSequence.BoundedDigits
 import Mathlib.Data.Set.Finite.Range
 import Mathlib.Basic.Finite.Prod
 import TauCeti.Data.Nat.Digits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Most-significant-first automatic sequences
@@ -20,15 +23,16 @@ digits. This includes leading zeros and digits greater than the base. Such all-w
 allows a common suffix to be appended to two prefixes without checking that either extended
 word is a canonical expansion.
 
-* `TauCeti.isAutomatic_iff_exists_dfao_reverse`: the canonical reading-direction equivalence.
-* `TauCeti.isAutomatic_iff_exists_dfao_output_eval_eq_ofDigits_reverse`: the all-word,
+* {forward}`TauCeti.isAutomatic_iff_exists_dfao_reverse`: the canonical reading-direction
+  equivalence.
+* {forward}`TauCeti.isAutomatic_iff_exists_dfao_output_eval_eq_ofDigits_reverse`: the all-word,
   bounded-digit characterization.
 
 ## References
 
-* Andrew Bridy, *Automatic sequences and curves over finite fields*, Algebra & Number Theory
+* Andrew Bridy, _Automatic sequences and curves over finite fields_, Algebra & Number Theory
   11 (2017), Section 2.1.
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem*, 2018,
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_, 2018,
   arXiv:1801.06704, Lemma 5 and Section 3.
 -/
 
@@ -56,8 +60,8 @@ theorem isAutomatic_iff_exists_dfao_reverse :
   · rintro ⟨σ, _, M, hM⟩
     simpa only [DFAO.output_eval_reverse, ← hM] using M.reverse.isAutomatic
 
-/-- For `2 ≤ k` and `k ≤ d + 1`, a sequence is `k`-automatic exactly when a finite automaton
-computes it most significant digit first on **every** word with digits at most `d`.
+/-- For $`2 \le k` and $`k \le d + 1`, a sequence is {lean}`k`-automatic exactly when a finite
+automaton computes it most significant digit first on *every* word with digits at most {lean}`d`.
 Noncanonical digits, leading zeros and the empty word are all allowed. -/
 theorem isAutomatic_iff_exists_dfao_output_eval_eq_ofDigits_reverse (hk : 2 ≤ k)
     (hd : k ≤ d + 1) :

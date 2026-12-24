@@ -9,41 +9,46 @@ public import TauCeti.Combinatorics.Tiling.Lozenge.Tiling
 public import Mathlib.Probability.UniformOn
 import TauCeti.Probability.UniformSampling
 import Mathlib.MeasureTheory.Measure.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cylinder identities of the uniform measure on the tilings of a region
 
-Let `ω`, `ω'` be plane tilings agreeing off a finite window `E`, and let `v` be a translation. Every
-tiling `ζ` of the region `R` agreeing with `ω` on the translated window `v +ᵥ E` can be *reglued*:
-replacing it on `v +ᵥ E` by the translated pattern of `ω'` gives a tiling of `R` agreeing with `ω'`
-on `v +ᵥ E`. On a face where `ω` and `ω'` differ, the edge used by `ω` differs from `ω'`, so it lies
-in `E`; `ζ` uses its translate, so the translated face lies in `R`, and the reglued configuration
-carries there the pattern of the plane tiling `ω'`. On every other face the reglued configuration
-agrees with `ζ`. Regluing back with `ω` undoes it, so regluing is a bijection between the tilings
-of `R` agreeing with `ω` on `v +ᵥ E` and those agreeing with `ω'` there
-(`TauCeti.ncard_setOf_isTiling_inter_cylinder_eq`).
+Let $`\omega`, $`\omega'` be plane tilings agreeing off a finite window $`E`, and let $`v` be a
+translation. Every tiling $`\zeta` of the region $`R` agreeing with $`\omega` on the translated
+window $`v + E` can be _reglued_: replacing it on $`v + E` by the translated pattern of $`\omega'`
+gives a tiling of $`R` agreeing with $`\omega'` on $`v + E`. On a face where $`\omega` and
+$`\omega'` differ, the edge used by $`\omega` differs from $`\omega'`, so it lies in $`E`; $`\zeta`
+uses its translate, so the translated face lies in $`R`, and the reglued configuration carries there
+the pattern of the plane tiling $`\omega'`. On every other face the reglued configuration agrees
+with $`\zeta`. Regluing back with $`\omega` undoes it, so regluing is a bijection between the
+tilings of $`R` agreeing with $`\omega` on {forward_lean (ns := TauCeti)}`v +ᵥ E` and those agreeing
+with $`\omega'` there ({forward}`TauCeti.ncard_setOf_isTiling_inter_cylinder_eq`).
 
-So the uniform measure on the tilings of `R` gives the translated cylinders of `ω` and `ω'` on `E`
-equal mass (`TauCeti.uniformOn_setOf_isTiling_cylinder_eq`): these are the cylinder identities of
-lozenge Gibbs measures, seen from the vertex `v`.
+So the uniform measure on the tilings of $`R` gives the translated cylinders of $`\omega` and
+$`\omega'` on $`E` equal mass ({forward}`TauCeti.uniformOn_setOf_isTiling_cylinder_eq`): these are
+the cylinder identities of lozenge Gibbs measures, seen from the vertex $`v`.
 
 ## Main statements
 
-* `TauCeti.ncard_setOf_isTiling_inter_cylinder_eq`: the tilings of `R` agreeing with `ω` on
-  `v +ᵥ E` are as many as those agreeing with `ω'` on `v +ᵥ E`.
-* `TauCeti.uniformOn_setOf_isTiling_cylinder_eq`: the cylinder identity for the uniform measure on
-  the tilings of `R`.
+* {forward}`TauCeti.ncard_setOf_isTiling_inter_cylinder_eq`: the tilings of $`R` agreeing with
+  $`\omega` on {forward_lean (ns := TauCeti)}`v +ᵥ E` are as many as those agreeing with
+  $`\omega'` on {forward_lean (ns := TauCeti)}`v +ᵥ E`.
+* {forward}`TauCeti.uniformOn_setOf_isTiling_cylinder_eq`: the cylinder identity for the uniform
+  measure on the tilings of $`R`.
 
 ## Implementation notes
 
-The reglued configuration is the `Finset.piecewise` of the translated pattern of `ω'` on `v +ᵥ E`
-and of `ζ` elsewhere.
+The reglued configuration is the {name}`Finset.piecewise` of the translated pattern of $`\omega'` on
+{forward_lean (ns := TauCeti)}`v +ᵥ E` and of $`\zeta` elsewhere.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Section 13.2.
 -/
 
@@ -56,7 +61,8 @@ namespace TauCeti
 
 variable {R : Set TriFace} {E : Finset TriEdge} {ω ω' ζ : TriEdge → Bool} {v : ℤ × ℤ}
 
-/-- Regluing with the pattern that `ζ` already has on `v +ᵥ E` does not change `ζ`. -/
+/-- Regluing with the pattern that {lean}`ζ` already has on {lean}`v +ᵥ E` does not change
+{lean}`ζ`. -/
 private theorem piecewise_vadd_eq_self (hζ : ∀ e ∈ E, ζ (v +ᵥ e) = ω e) :
     (v +ᵥ E).piecewise (fun e => ω (-v +ᵥ e)) ζ = ζ := by
   funext e
@@ -65,9 +71,10 @@ private theorem piecewise_vadd_eq_self (hζ : ∀ e ∈ E, ζ (v +ᵥ e) = ω e)
       vadd_neg_vadd]
   · exact Finset.piecewise_eq_of_notMem _ _ _ he
 
-/-- **The reglued configuration on a face.** On a face `f` whose translate `-v +ᵥ f` carries the
-same pattern under `ω` and `ω'`, the reglued configuration agrees with `ζ`. On any other face `f`,
-the face lies in `R` and the reglued configuration carries the translated pattern of `ω'`. -/
+/-- *The reglued configuration on a face.* On a face {lean}`f` whose translate {lean}`-v +ᵥ f`
+carries the same pattern under {lean}`ω` and {lean}`ω'`, the reglued configuration agrees with
+{lean}`ζ`. On any other face {lean}`f`, the face lies in {lean}`R` and the reglued configuration
+carries the translated pattern of {lean}`ω'`. -/
 private theorem piecewise_vadd_face (hζ : IsTiling R {e | ζ e = true})
     (hω : IsTiling univ {e | ω e = true}) (hω' : IsTiling univ {e | ω' e = true})
     (hζE : ∀ e ∈ E, ζ (v +ᵥ e) = ω e) (hE : ∀ e ∉ E, ω e = ω' e) (f : TriFace) :
@@ -111,7 +118,7 @@ private theorem piecewise_vadd_face (hζ : IsTiling R {e | ζ e = true})
   rw [← hE _ hk', Bool.eq_false_iff.2 fun h => hka (hau k h)]
   exact Bool.eq_false_iff.2 fun h => hka ((hcu k h).trans (hcu a hζa).symm)
 
-/-- **The reglued configuration is a tiling of `R`.** -/
+/-- *The reglued configuration is a tiling of {lean}`R`.* -/
 private theorem isTiling_piecewise_vadd (hζ : IsTiling R {e | ζ e = true})
     (hω : IsTiling univ {e | ω e = true}) (hω' : IsTiling univ {e | ω' e = true})
     (hζE : ∀ e ∈ E, ζ (v +ᵥ e) = ω e) (hE : ∀ e ∉ E, ω e = ω' e) :
@@ -129,8 +136,8 @@ private theorem isTiling_piecewise_vadd (hζ : IsTiling R {e | ζ e = true})
   · simp_rw [mem_ofPred_eq, h]
     simpa using isTiling_univ_setOf_iff.1 hω' (-v +ᵥ f)
 
-/-- Regluing maps the tilings of `R` agreeing with `ω` on `v +ᵥ E` into those agreeing with `ω'` on
-`v +ᵥ E`. -/
+/-- Regluing maps the tilings of {lean}`R` agreeing with {lean}`ω` on {lean}`v +ᵥ E` into those
+agreeing with {lean}`ω'` on {lean}`v +ᵥ E`. -/
 private theorem piecewise_vadd_mem (hω : IsTiling univ {e | ω e = true})
     (hω' : IsTiling univ {e | ω' e = true}) (hE : ∀ e ∉ E, ω e = ω' e)
     (hζ : ζ ∈ {ζ : TriEdge → Bool | IsTiling R {e | ζ e = true}} ∩
@@ -141,9 +148,9 @@ private theorem piecewise_vadd_mem (hω : IsTiling univ {e | ω e = true})
     rw [Finset.piecewise_eq_of_mem _ _ _ ((Finset.vadd_mem_vadd_finset_iff v).2 he),
       neg_vadd_vadd]⟩
 
-/-- **Regluing is a bijection**: if the plane tilings `ω`, `ω'` agree off the window `E`, then the
-tilings of `R` agreeing with `ω` on `v +ᵥ E` are as many as those agreeing with `ω'` on
-`v +ᵥ E`. -/
+/-- *Regluing is a bijection*: if the plane tilings {lean}`ω`, {lean}`ω'` agree off the window
+{lean}`E`, then the tilings of {lean}`R` agreeing with {lean}`ω` on {lean}`v +ᵥ E` are as many as
+those agreeing with {lean}`ω'` on {lean}`v +ᵥ E`. -/
 theorem ncard_setOf_isTiling_inter_cylinder_eq (hω : IsTiling univ {e | ω e = true})
     (hω' : IsTiling univ {e | ω' e = true}) (hE : ∀ e ∉ E, ω e = ω' e) :
     ({ζ : TriEdge → Bool | IsTiling R {e | ζ e = true}} ∩
@@ -161,9 +168,10 @@ theorem ncard_setOf_isTiling_inter_cylinder_eq (hω : IsTiling univ {e | ω e = 
       Finset.piecewise_idem_right]
   · rw [Finset.piecewise_idem_right, piecewise_vadd_eq_self hζ.2]
 
-/-- **The cylinder identities of the uniform measure on the tilings of a region.** If the plane
-tilings `ω`, `ω'` agree off the window `E`, then the uniform measure on the tilings of `R` gives
-the cylinders of `ω` and `ω'` on `v +ᵥ E` equal mass. -/
+/-- *The cylinder identities of the uniform measure on the tilings of a region.* If the plane
+tilings {lean}`ω`, {lean}`ω'` agree off the window {lean}`E`, then the uniform measure on the
+tilings of {lean}`R` gives the cylinders of {lean}`ω` and {lean}`ω'` on {lean}`v +ᵥ E` equal mass.
+-/
 theorem uniformOn_setOf_isTiling_cylinder_eq (hω : IsTiling univ {e | ω e = true})
     (hω' : IsTiling univ {e | ω' e = true}) (hE : ∀ e ∉ E, ω e = ω' e) :
     uniformOn {ζ : TriEdge → Bool | IsTiling R {e | ζ e = true}}

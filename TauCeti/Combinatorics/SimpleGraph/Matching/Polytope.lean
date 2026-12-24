@@ -16,44 +16,48 @@ import TauCeti.Analysis.Convex.Polyhedron.HoffmanKruskal
 import TauCeti.Combinatorics.SimpleGraph.IncMatrix
 import TauCeti.Combinatorics.SimpleGraph.IncMatrix.TotallyUnimodular
 import TauCeti.Combinatorics.SimpleGraph.Matching.IncMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matching polytopes of a bipartite graph
 
-Let `G` be a simple graph on a finite vertex type. An edge vector `x : G.edgeSet → ℝ` has, at a
-vertex `v`, the sum `∑ e, G.incMatrix ℝ v e * x e` of its values on the edges at `v`. The indicator
-vector of a matching has sum `1` at the vertices it covers and `0` elsewhere
-(`SimpleGraph.Subgraph.IsMatching.sum_incMatrix_mul_indicator`, in
-`TauCeti.Combinatorics.SimpleGraph.Matching.IncMatrix`).
+Let $`G` be a simple graph on a finite vertex type. An edge vector $`x` from the edge set of $`G` to
+$`\mathbb{R}` has, at a vertex $`v`, the sum
+$`\sum_e \operatorname{incMatrix}(G, \mathbb{R}, v, e) \cdot x(e)` of its values on the edges at
+$`v`. The indicator vector of a matching has sum $`1` at the vertices it covers and $`0` elsewhere
+({name}`SimpleGraph.Subgraph.IsMatching.sum_incMatrix_mul_indicator`, in
+{module}`TauCeti.Combinatorics.SimpleGraph.Matching.IncMatrix`).
 
 For a bipartite graph the matching vectors describe two polytopes completely:
 
-* the nonnegative edge vectors with sum at most `1` at every vertex are exactly the convex hull of
+* the nonnegative edge vectors with sum at most $`1` at every vertex are exactly the convex hull of
   the indicator vectors of the matchings;
-* the nonnegative edge vectors with sum exactly `1` at every vertex are exactly the convex hull of
+* the nonnegative edge vectors with sum exactly $`1` at every vertex are exactly the convex hull of
   the indicator vectors of the perfect matchings.
 
 Both sets are compact and convex, hence the convex hulls of their extreme points by Minkowski's
-theorem, the finite-dimensional Krein–Milman theorem (`IsCompact.convexHull_extremePoints`).
-They are cut out by the incidence matrix of `G` on the edge columns, which is totally unimodular
-for bipartite `G`, so their extreme points are integral; an integral edge vector with sum at most
-`1` at every vertex is the indicator vector of a matching
-(`SimpleGraph.exists_isMatching_eq_indicator_of_sum_incMatrix_mul_le_one`).
+theorem, the finite-dimensional Krein–Milman theorem ({name}`IsCompact.convexHull_extremePoints`).
+They are cut out by the incidence matrix of $`G` on the edge columns, which is totally unimodular
+for bipartite $`G`, so their extreme points are integral; an integral edge vector with sum at most
+$`1` at every vertex is the indicator vector of a matching
+({name}`SimpleGraph.exists_isMatching_eq_indicator_of_sum_incMatrix_mul_le_one`).
 
-Bipartiteness is needed: on a triangle, the vector with every coordinate `1/2` has sum `1` at
+Bipartiteness is needed: on a triangle, the vector with every coordinate $`1/2` has sum $`1` at
 every vertex, while a triangle has no perfect matching and each of its matchings has at most one
 edge.
 
 ## Main results
 
-* `SimpleGraph.IsBipartite.setOf_incMatrix_le_one_eq_convexHull`: the matching polytope of a
-  bipartite graph.
-* `SimpleGraph.IsBipartite.setOf_incMatrix_eq_one_eq_convexHull`: the perfect matching polytope of
+* {forward}`SimpleGraph.IsBipartite.setOf_incMatrix_le_one_eq_convexHull`: the matching polytope of
   a bipartite graph.
+* {forward}`SimpleGraph.IsBipartite.setOf_incMatrix_eq_one_eq_convexHull`: the perfect matching
+  polytope of a bipartite graph.
 
 ## References
 
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes (2017),
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes (2017),
   Corollaries 8.3d and 8.3e.
 -/
 
@@ -65,7 +69,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- The nonnegative edge vectors with sum at most `1` at every vertex form a compact set. -/
+/-- The nonnegative edge vectors with sum at most $`1` at every vertex form a compact set. -/
 private theorem isCompact_setOf_incMatrix_le_one :
     IsCompact {x : G.edgeSet → ℝ | 0 ≤ x ∧ ∀ v, ∑ e : G.edgeSet, G.incMatrix ℝ v e * x e ≤ 1} := by
   refine (isCompact_Icc (a := (0 : G.edgeSet → ℝ)) (b := 1)).of_isClosed_subset ?_
@@ -75,7 +79,7 @@ private theorem isCompact_setOf_incMatrix_le_one :
     (isClosed_iInter fun v ↦ isClosed_le (by fun_prop) continuous_const)
 
 /-- For a bipartite graph, every extreme point of the set of nonnegative edge vectors with sum at
-most `1` at every vertex is the indicator vector of a matching. -/
+most $`1` at every vertex is the indicator vector of a matching. -/
 private theorem IsBipartite.extremePoints_setOf_incMatrix_le_one_subset (hG : G.IsBipartite) :
     extremePoints ℝ
         {x : G.edgeSet → ℝ | 0 ≤ x ∧ ∀ v, ∑ e : G.edgeSet, G.incMatrix ℝ v e * x e ≤ 1} ⊆
@@ -96,9 +100,9 @@ private theorem IsBipartite.extremePoints_setOf_incMatrix_le_one_subset (hG : G.
   rw [← hP] at hx
   exact exists_isMatching_eq_indicator_of_sum_incMatrix_mul_le_one hx.1.1 hx.1.2 hint
 
-/-- **The matching polytope of a bipartite graph.** For a bipartite graph `G` on a finite vertex
-type, the nonnegative edge vectors with sum at most `1` at every vertex are exactly the convex
-combinations of the indicator vectors of the matchings of `G`. -/
+/-- *The matching polytope of a bipartite graph.* For a bipartite graph {lean}`G` on a finite vertex
+type, the nonnegative edge vectors with sum at most $`1` at every vertex are exactly the convex
+combinations of the indicator vectors of the matchings of {lean}`G`. -/
 theorem IsBipartite.setOf_incMatrix_le_one_eq_convexHull (hG : G.IsBipartite) :
     {x : G.edgeSet → ℝ | 0 ≤ x ∧ ∀ v, ∑ e : G.edgeSet, G.incMatrix ℝ v e * x e ≤ 1} =
       convexHull ℝ {x | ∃ M : G.Subgraph, M.IsMatching ∧
@@ -118,9 +122,9 @@ theorem IsBipartite.setOf_incMatrix_le_one_eq_convexHull (hG : G.IsBipartite) :
     rw [hM.sum_incMatrix_mul_indicator]
     exact indicator_le_self' (fun _ _ ↦ zero_le_one) v
 
-/-- **The perfect matching polytope of a bipartite graph.** For a bipartite graph `G` on a finite
-vertex type, the nonnegative edge vectors with sum exactly `1` at every vertex are exactly the
-convex combinations of the indicator vectors of the perfect matchings of `G`. -/
+/-- *The perfect matching polytope of a bipartite graph.* For a bipartite graph {lean}`G` on a
+finite vertex type, the nonnegative edge vectors with sum exactly $`1` at every vertex are exactly
+the convex combinations of the indicator vectors of the perfect matchings of {lean}`G`. -/
 theorem IsBipartite.setOf_incMatrix_eq_one_eq_convexHull (hG : G.IsBipartite) :
     {x : G.edgeSet → ℝ | 0 ≤ x ∧ ∀ v, ∑ e : G.edgeSet, G.incMatrix ℝ v e * x e = 1} =
       convexHull ℝ {x | ∃ M : G.Subgraph, M.IsPerfectMatching ∧

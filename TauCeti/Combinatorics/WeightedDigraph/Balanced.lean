@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.WeightedDigraph.MatrixTree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arborescence sums of balanced directed weights
@@ -16,14 +19,14 @@ converging to a root is independent of the root and agrees with the sum for the 
 weights. Thus the sums of arborescences converging to and diverging from a root agree.
 Neither connectivity nor positivity is required, and loop weights are arbitrary.
 
-The main identity `TauCeti.arborescenceSum_eq_transpose_of_sum_eq_sum` allows different roots
-on its two sides. `TauCeti.arborescenceSum_eq_of_sum_eq_sum` gives root independence.
-These follow from the adjugate matrix-tree theorem, since the out-degree Laplacian of
-balanced transposed weights is the transpose of the original Laplacian.
+The main identity {forward}`TauCeti.arborescenceSum_eq_transpose_of_sum_eq_sum` allows different
+roots on its two sides. {forward}`TauCeti.arborescenceSum_eq_of_sum_eq_sum` gives root independence.
+These follow from the adjugate matrix-tree theorem, since the out-degree Laplacian of balanced
+transposed weights is the transpose of the original Laplacian.
 
 ## References
 
-* R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft of 1 February 2013,
+* R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft of 1 February 2013,
   Chapter 10, Corollary 10.3, p. 193 (the balanced multidigraph case).
 -/
 

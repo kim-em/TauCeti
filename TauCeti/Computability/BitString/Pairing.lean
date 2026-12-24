@@ -11,6 +11,8 @@ import Mathlib.Data.List.Induction
 import Mathlib.Tactic.DeriveFintype
 import TauCeti.Computability.BitString.ListEncoding
 
+set_option doc.verso true
+
 /-!
 # Self-delimiting encodings of bit strings
 
@@ -23,7 +25,7 @@ public section
 
 namespace TauCeti.BitString
 
-/-- The self-delimiting copy of a bit string, with each bit tagged by `true`. -/
+/-- The self-delimiting copy of a bit string, with each bit tagged by {name}`true`. -/
 def delim (x : List Bool) : List Bool := encodeList (fun b => [b]) x
 
 @[simp]

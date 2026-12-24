@@ -8,45 +8,49 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.QuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree bounds on the largest Laplacian eigenvalue
 
-For a finite simple graph `G` with at least one edge, the largest Laplacian eigenvalue
-`ν₁ = SimpleGraph.largestLapEigenvalue G` is controlled by the degrees on both sides.
+For a finite simple graph $`G` with at least one edge, the largest Laplacian eigenvalue
+$`\nu_1 = \operatorname{largestLapEigenvalue}(G)` is controlled by the degrees on both sides.
 
-* **Anderson–Morley.** Every Laplacian eigenvalue `μ` satisfies `μ ≤ d(x) + d(y)` for some edge
-  `xy` (`SimpleGraph.exists_adj_le_degree_add_degree_of_lapMatrix_mulVec_eq_smul`); in
-  particular `ν₁ ≤ d(x) + d(y)` for some edge `xy`
-  (`SimpleGraph.exists_adj_largestLapEigenvalue_le`).
-* **Grone–Merris.** Every vertex `v` that is not isolated has `d(v) + 1 ≤ ν₁`
-  (`SimpleGraph.degree_add_one_le_largestLapEigenvalue`), so `Δ + 1 ≤ ν₁` for the maximum
-  degree `Δ` (`SimpleGraph.maxDegree_add_one_le`).
+* *Anderson–Morley.* Every Laplacian eigenvalue $`\mu` satisfies $`\mu \le d(x) + d(y)` for some
+  edge $`xy` ({forward}`SimpleGraph.exists_adj_le_degree_add_degree_of_lapMatrix_mulVec_eq_smul`);
+  in particular $`\nu_1 \le d(x) + d(y)` for some edge $`xy`
+  ({forward}`SimpleGraph.exists_adj_largestLapEigenvalue_le`).
+* *Grone–Merris.* Every vertex $`v` that is not isolated has $`d(v) + 1 \le \nu_1`
+  ({forward}`SimpleGraph.degree_add_one_le_largestLapEigenvalue`), so $`\Delta + 1 \le \nu_1` for
+  the maximum degree $`\Delta` ({forward}`SimpleGraph.maxDegree_add_one_le`).
 
 ## Proof outline
 
-For the upper bound, let `Lψ = μψ` with `ψ ≠ 0`, and let the edge `xy` maximize
-`M = |ψ(x) - ψ(y)|` among the edges. The rows of `Lψ = μψ` at `x` and `y` give
-`μ (ψ(x) - ψ(y)) = ∑_{w ~ x} (ψ(x) - ψ(w)) - ∑_{w ~ y} (ψ(y) - ψ(w))`, a sum of `d(x) + d(y)`
-terms of absolute value at most `M`, so `μ M ≤ (d(x) + d(y)) M`. If `M = 0`, then `ψ` is
-constant along the edges, `Lψ = 0` and `μ = 0`. This replaces the passage of Brouwer and
-Haemers through the line graph and the signless Laplacian by the same row estimate applied
-directly to the edge differences of `ψ`.
+For the upper bound, let $`L\psi = \mu\psi` with $`\psi \ne 0`, and let the edge $`xy` maximize
+$`M = |\psi(x) - \psi(y)|` among the edges. The rows of $`L\psi = \mu\psi` at $`x` and $`y` give
+$`\mu (\psi(x) - \psi(y)) = \sum_{w \sim x} (\psi(x) - \psi(w)) - \sum_{w \sim y} (\psi(y) - \psi(w))`,
+a sum of $`d(x) + d(y)` terms of absolute value at most $`M`, so $`\mu M \le (d(x) + d(y)) M`. If
+$`M = 0`, then $`\psi` is constant along the edges, $`L\psi = 0` and $`\mu = 0`. This replaces the
+passage of Brouwer and Haemers through the line graph and the signless Laplacian by the same row
+estimate applied directly to the edge differences of $`\psi`.
 
-For the lower bound, the vector `x` equal to `d(v)` at `v`, to `-1` at the neighbours of `v` and to
-`0` elsewhere has `xᵀx = d(v) (d(v) + 1)` and, from the `d(v)` edges at `v` alone,
-`xᵀLx ≥ d(v) (d(v) + 1)²`; the Rayleigh bound `xᵀLx ≤ ν₁ xᵀx` concludes.
+For the lower bound, the vector $`x` equal to $`d(v)` at $`v`, to $`-1` at the neighbours of $`v`
+and to $`0` elsewhere has $`x^Tx = d(v) (d(v) + 1)` and, from the $`d(v)` edges at $`v` alone,
+$`x^T L x \ge d(v) (d(v) + 1)^2`; the Rayleigh bound $`x^T L x \le \nu_1 x^T x` concludes.
 
-Both bounds need an edge: the graph without edges has `ν₁ = 0` and no edge to choose, and on a
-single vertex `ν₁ = 0 < 1 = Δ + 1`. The star `K_{1,Δ}` attains both, with `ν₁ = Δ + 1`.
+Both bounds need an edge: the graph without edges has $`\nu_1 = 0` and no edge to choose, and on a
+single vertex $`\nu_1 = 0 < 1 = \Delta + 1`. The star $`K_{1,\Delta}` attains both, with
+$`\nu_1 = \Delta + 1`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Corollary 3.9.2 (Anderson and Morley) and Proposition 3.9.3 (Grone and Merris), p. 58.
-* W. N. Anderson and T. D. Morley, *Eigenvalues of the Laplacian of a graph*, Linear and
+* W. N. Anderson and T. D. Morley, _Eigenvalues of the Laplacian of a graph_, Linear and
   Multilinear Algebra 18 (1985), 141–145.
-* R. Grone and R. Merris, *The Laplacian spectrum of a graph II*, SIAM J. Discrete Math. 7
+* R. Grone and R. Merris, _The Laplacian spectrum of a graph II_, SIAM J. Discrete Math. 7
   (1994), 221–229.
 -/
 
@@ -60,8 +64,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 /-! ### The Anderson–Morley bound -/
 
-/-- If every edge difference of `ψ` at `u` is at most `M` in absolute value, then
-`|(Lψ)(u)| ≤ d(u) M`. -/
+/-- If every edge difference of {lean}`ψ` at {lean}`u` is at most {lean}`M` in absolute value, then
+$`|(L\psi)(u)| \le d(u) M`. -/
 private theorem abs_lapMatrix_mulVec_apply_le {ψ : V → ℝ} {M : ℝ} {u : V}
     (hM : ∀ w, G.Adj u w → |ψ u - ψ w| ≤ M) :
     |(G.lapMatrix ℝ *ᵥ ψ) u| ≤ G.degree u * M := by
@@ -69,8 +73,8 @@ private theorem abs_lapMatrix_mulVec_apply_le {ψ : V → ℝ} {M : ℝ} {u : V}
   exact (abs_sum_le_sum_abs _ _).trans
     (sum_le_card_nsmul _ _ _ fun w hw ↦ hM w ((mem_neighborFinset G u w).mp hw))
 
-/-- **The Anderson–Morley bound for every Laplacian eigenvalue.** If `Lψ = μψ` for a nonzero
-`ψ` and `G` has an edge, then `μ ≤ d(x) + d(y)` for some edge `xy`. -/
+/-- *The Anderson–Morley bound for every Laplacian eigenvalue.* If $`L\psi = \mu\psi` for a nonzero
+{lean}`ψ` and {lean}`G` has an edge, then $`\mu \le d(x) + d(y)` for some edge $`xy`. -/
 theorem exists_adj_le_degree_add_degree_of_lapMatrix_mulVec_eq_smul (hG : G ≠ ⊥) {μ : ℝ}
     {ψ : V → ℝ} (hψ : ψ ≠ 0) (hLψ : G.lapMatrix ℝ *ᵥ ψ = μ • ψ) :
     ∃ x y, G.Adj x y ∧ μ ≤ G.degree x + G.degree y := by
@@ -99,8 +103,8 @@ theorem exists_adj_le_degree_add_degree_of_lapMatrix_mulVec_eq_smul (hG : G ≠ 
       exact (abs_sub _ _).trans (add_le_add hx hy)
     exact (le_abs_self μ).trans (le_of_mul_le_mul_right hμ hM)
 
-/-- **The Anderson–Morley bound** (Brouwer–Haemers, Corollary 3.9.2): a graph with an edge has
-an edge `xy` with `ν₁ ≤ d(x) + d(y)`. -/
+/-- *The Anderson–Morley bound* (Brouwer–Haemers, Corollary 3.9.2): a graph with an edge has
+an edge $`xy` with $`\nu_1 \le d(x) + d(y)`. -/
 theorem exists_adj_largestLapEigenvalue_le [Nonempty V] (hG : G ≠ ⊥) :
     ∃ x y, G.Adj x y ∧ G.largestLapEigenvalue ≤ G.degree x + G.degree y := by
   obtain ⟨u, hu⟩ :=
@@ -116,8 +120,8 @@ theorem exists_adj_largestLapEigenvalue_le [Nonempty V] (hG : G ≠ ⊥) :
 
 /-! ### The Grone–Merris bound -/
 
-/-- **The Grone–Merris bound at a vertex**: a vertex `v` that is not isolated has
-`d(v) + 1 ≤ ν₁`. -/
+/-- *The Grone–Merris bound at a vertex*: a vertex {lean}`v` that is not isolated has
+$`d(v) + 1 \le \nu_1`. -/
 theorem degree_add_one_le_largestLapEigenvalue [Nonempty V] {v : V} (hv : 0 < G.degree v) :
     (G.degree v : ℝ) + 1 ≤ G.largestLapEigenvalue := by
   set d : ℝ := (G.degree v : ℝ)
@@ -161,8 +165,8 @@ theorem degree_add_one_le_largestLapEigenvalue [Nonempty V] {v : V} (hv : 0 < G.
   rw [hxx] at hR
   nlinarith [mul_pos hd (by positivity : (0 : ℝ) < d + 1)]
 
-/-- **The Grone–Merris bound** (Brouwer–Haemers, Proposition 3.9.3): a graph with an edge and
-maximum degree `Δ` has `Δ + 1 ≤ ν₁`. -/
+/-- *The Grone–Merris bound* (Brouwer–Haemers, Proposition 3.9.3): a graph with an edge and
+maximum degree $`\Delta` has $`\Delta + 1 \le \nu_1`. -/
 theorem maxDegree_add_one_le [Nonempty V] (hG : G ≠ ⊥) :
     (G.maxDegree : ℝ) + 1 ≤ G.largestLapEigenvalue := by
   obtain ⟨v, hv⟩ := G.exists_maximal_degree_vertex

@@ -8,27 +8,34 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Uniform
 import TauCeti.Algebra.Order.BigOperators.Sum.UnitWeights
 import TauCeti.Combinatorics.SimpleGraph.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform pairs: complements and discrepancy
 
-Between two disjoint vertex sets, every vertex pair is an edge of exactly one of `G` and `Gᶜ`,
-so on nonempty sets the two edge densities sum to one. Consequently an `ε`-uniform pair of
-disjoint sets in `G` is also `ε`-uniform in `Gᶜ`. Disjointness is needed: within a single set the
-diagonal pairs are edges of neither graph.
+Between two disjoint vertex sets, every vertex pair is an edge of exactly one of $`G` and $`G^c`, so
+on nonempty sets the two edge densities sum to one. Consequently an $`\varepsilon`-uniform pair of
+disjoint sets in $`G` is also $`\varepsilon`-uniform in $`G^c`. Disjointness is needed: within a
+single set the diagonal pairs are edges of neither graph.
 
-An `ε`-uniform pair `(s, t)` also has small *rectangle discrepancy*: the number of edges between
-`s' ⊆ s` and `t' ⊆ t` is within `ε |s| |t|` of `d(s, t) |s'| |t'|`. Large rectangles are
-controlled by uniformity itself, and small ones because both counts are then at most
-`|s'| |t'| ≤ ε |s| |t|`. Testing against functions with values in `[0, 1]` instead of indicator
-functions does not increase the discrepancy (`Finset.abs_sum_sum_mul_mul_le_of_forall_subset`).
-Neither bound needs the sets to be disjoint.
+An $`\varepsilon`-uniform pair $`(s, t)` also has small _rectangle discrepancy_: the number of edges
+between $`s' \subseteq s` and $`t' \subseteq t` is within $`\varepsilon |s| |t|` of
+$`d(s, t) |s'| |t'|`. Large rectangles are controlled by uniformity itself, and small ones because
+both counts are then at most $`|s'| |t'| \le \varepsilon |s| |t|`. Testing against functions with
+values in $`[0, 1]` instead of indicator functions does not increase the discrepancy
+({name}`Finset.abs_sum_sum_mul_mul_le_of_forall_subset`). Neither bound needs the sets to be
+disjoint.
 
 ## Main results
 
-* `SimpleGraph.IsUniform.compl`: uniformity of disjoint sets passes to the complement graph.
-* `SimpleGraph.IsUniform.abs_card_interedges_sub_le`: rectangle discrepancy of a uniform pair.
-* `SimpleGraph.IsUniform.abs_sum_sum_mul_sub_le`: the same bound for tests with values in `[0, 1]`.
+* {forward}`SimpleGraph.IsUniform.compl`: uniformity of disjoint sets passes to the complement
+  graph.
+* {forward}`SimpleGraph.IsUniform.abs_card_interedges_sub_le`: rectangle discrepancy of a uniform
+  pair.
+* {forward}`SimpleGraph.IsUniform.abs_sum_sum_mul_sub_le`: the same bound for tests with values in
+  $`[0, 1]`.
 -/
 
 public section
@@ -44,7 +51,8 @@ section DecidableEq
 
 variable [DecidableEq α]
 
-/-- An `ε`-uniform pair of disjoint vertex sets is `ε`-uniform in the complement graph. -/
+/-- An {lean}`ε`-uniform pair of disjoint vertex sets is {lean}`ε`-uniform in the complement graph.
+-/
 theorem IsUniform.compl (h : G.IsUniform ε s t) (hst : Disjoint s t) : Gᶜ.IsUniform ε s t := by
   intro s' hs' t' ht' hs ht
   have hε := h.pos
@@ -66,7 +74,7 @@ theorem IsUniform.compl (h : G.IsUniform ε s t) (hst : Disjoint s t) : Gᶜ.IsU
   rw [hc, hc', sub_sub_sub_cancel_left, abs_sub_comm]
   exact h hs' ht' hs ht
 
-/-- For disjoint vertex sets, uniformity in `G` and in `Gᶜ` coincide. -/
+/-- For disjoint vertex sets, uniformity in {lean}`G` and in $`G^c` coincide. -/
 theorem isUniform_compl_iff (hst : Disjoint s t) : Gᶜ.IsUniform ε s t ↔ G.IsUniform ε s t := by
   refine ⟨fun h => ?_, fun h => h.compl hst⟩
   classical
@@ -74,9 +82,10 @@ theorem isUniform_compl_iff (hst : Disjoint s t) : Gᶜ.IsUniform ε s t ↔ G.I
 
 end DecidableEq
 
-/-- **Rectangle discrepancy of a uniform pair.** If `(s, t)` is `ε`-uniform, then for all `s' ⊆ s`
-and `t' ⊆ t` the number of edges between `s'` and `t'` is within `ε |s| |t|` of the count
-`d(s, t) |s'| |t'|` predicted by the density of `(s, t)`. -/
+/-- *Rectangle discrepancy of a uniform pair.* If $`(s, t)` is {lean}`ε`-uniform, then for all
+$`s' \subseteq s` and $`t' \subseteq t` the number of edges between {lean}`s'` and {lean}`t'` is
+within $`\varepsilon |s| |t|` of the count $`d(s, t) |s'| |t'|` predicted by the density of
+$`(s, t)`. -/
 theorem IsUniform.abs_card_interedges_sub_le (h : G.IsUniform ε s t) (hs' : s' ⊆ s)
     (ht' : t' ⊆ t) :
     |(#(G.interedges s' t') : 𝕜) - G.edgeDensity s t * #s' * #t'| ≤ ε * #s * #t := by
@@ -106,9 +115,10 @@ theorem IsUniform.abs_card_interedges_sub_le (h : G.IsUniform ε s t) (hs' : s' 
     · rw [mul_assoc]
       exact mul_le_of_le_one_left (by positivity) (by exact_mod_cast G.edgeDensity_le_one s t)
 
-/-- **Test-function discrepancy of a uniform pair.** If `(s, t)` is `ε`-uniform, then testing the
-deviation of the adjacency indicator from the density `d(s, t)` against functions `f` on `s` and
-`g` on `t` with values in `[0, 1]` gives at most `ε |s| |t|`. -/
+/-- *Test-function discrepancy of a uniform pair.* If $`(s, t)` is {lean}`ε`-uniform, then testing
+the deviation of the adjacency indicator from the density $`d(s, t)` against functions {lean}`f` on
+{lean}`s` and {lean}`g` on {lean}`t` with values in $`[0, 1]` gives at most $`\varepsilon |s| |t|`.
+-/
 theorem IsUniform.abs_sum_sum_mul_sub_le (h : G.IsUniform ε s t) {f g : α → 𝕜}
     (hf₀ : ∀ x ∈ s, 0 ≤ f x) (hf₁ : ∀ x ∈ s, f x ≤ 1) (hg₀ : ∀ y ∈ t, 0 ≤ g y)
     (hg₁ : ∀ y ∈ t, g y ≤ 1) :

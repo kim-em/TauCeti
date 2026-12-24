@@ -8,13 +8,15 @@ module
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Dual.Basic
 public import Mathlib.CategoryTheory.Preadditive.Opposite
 
+set_option doc.verso true
+
 /-!
 # Duality on the homotopy category of matrix factorizations
 
-The crossed-transpose dual of potential `w` has potential `-w`. An odd homotopy
-`(h₀, h₁)` dualizes to `(-h₁ᵗ, h₀ᵗ)`, whose boundary is the transpose of the original
-boundary. Consequently duality preserves null-homotopic maps and induces an additive
-contravariant functor `HMF(S,w)ᵒᵖ ⥤ HMF(S,-w)`.
+The crossed-transpose dual of potential $`w` has potential $`-w`. An odd homotopy $`(h_0, h_1)`
+dualizes to $`(-h_1^t, h_0^t)`, whose boundary is the transpose of the original boundary.
+Consequently duality preserves null-homotopic maps and induces an additive contravariant functor
+$`\operatorname{HMF}(S,w)^{\mathrm{op}} \rightsquigarrow \operatorname{HMF}(S,-w)`.
 
 The descent uses the existing morphism-ideal quotient, not a separate presentation of
 homotopy classes. Its compatibility with the quotient functor identifies both the objects
@@ -23,8 +25,8 @@ and the action on representatives.
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
-* `TauCeti.Algebra.Homology.Curved.Dual`: the signed dual and its boundary calculation.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
+* {module}`TauCeti.Algebra.Homology.Curved.Dual`: the signed dual and its boundary calculation.
 -/
 
 public section
@@ -61,7 +63,7 @@ private theorem nullHomotopic_le_ker_dualFunctor_rightOp :
   simp
 
 /-- The contravariant additive duality functor on the matrix-factorization homotopy
-categories, sending potential `w` to potential `-w`. -/
+categories, sending potential {lean}`w` to potential $`-w`. -/
 noncomputable def homotopyDualFunctor :
     (HomotopyCategory (S := S) (w := w))ᵒᵖ ⥤ HomotopyCategory (S := S) (w := -w) :=
   ((nullHomotopic (S := S) (w := w)).lift
@@ -95,7 +97,7 @@ theorem homotopyDualFunctor_obj_quotientFunctor_obj (X : MatrixFactorization S w
     Functor.congr_obj quotientFunctor_op_comp_homotopyDualFunctor (op X)
 
 /-- On a representative, the homotopy dual functor applies the crossed-transpose dual map.
-The transports identify the objects using `homotopyDualFunctor_obj_quotientFunctor_obj`. -/
+The transports identify the objects using {name}`homotopyDualFunctor_obj_quotientFunctor_obj`. -/
 @[reassoc (attr := simp), simp]
 theorem homotopyDualFunctor_map_quotientFunctor_map {X Y : MatrixFactorization S w}
     (f : X ⟶ Y) :

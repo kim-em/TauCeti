@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Homology.Curved.Biproduct
 public import TauCeti.Algebra.Category.FGModuleCat.Projective
 public import TauCeti.Algebra.Category.FGModuleCat.Zero
 
+set_option doc.verso true
+
 /-!
 # Direct sums of finite-projective matrix factorizations
 

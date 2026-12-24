@@ -8,45 +8,53 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import TauCeti.Combinatorics.SimpleGraph.Kneser
 import TauCeti.Combinatorics.Tucker.Octahedral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dol'nikov's theorem
 
-Let `𝓕` be a family of nonempty subsets of a finite set `α`. Its *2-colourability defect* is the
-least number of points of `α` whose removal leaves a family that can be 2-coloured: there is a
-map `c : α → Bool` under which no member of `𝓕` avoiding the removed points is monochromatic.
-Dol'nikov's theorem bounds this defect by the chromatic number of the Kneser graph
-`TauCeti.kneserGraphOf 𝓕`: if that graph is `r`-colourable, then removing some `r` points
-suffices. Applied to the `k`-subsets of `α`, it gives Lovász's lower bound `|α| + 2 - 2k` for the
-chromatic number of the Kneser graph `KG(α, k)`, in
-`TauCeti.card_add_two_le_of_colorable_kneserGraph`.
+Let $`\mathcal{F}` be a family of nonempty subsets of a finite set $`\alpha`. Its _2-colourability
+defect_ is the least number of points of $`\alpha` whose removal leaves a family that can be
+2-coloured: there is a map $`c : \alpha \to \operatorname{Bool}` under which no member of
+$`\mathcal{F}` avoiding the removed points is monochromatic. Dol'nikov's theorem bounds this defect
+by the chromatic number of the Kneser graph {forward_lean}`TauCeti.kneserGraphOf 𝓕`: if that graph
+is $`r`-colourable, then removing some $`r` points suffices. Applied to the $`k`-subsets of
+$`\alpha`, it gives Lovász's lower bound $`|\alpha| + 2 - 2k` for the chromatic number of the Kneser
+graph $`\operatorname{KG}(\alpha, k)`, in
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Kneser.ChromaticNumber")}`TauCeti.card_add_two_le_of_colorable_kneserGraph`.
 
-The proof is Ziegler's reduction to the octahedral Tucker lemma `TauCeti.octahedral_tucker`.
-Given an `r`-colouring of the Kneser graph for which the conclusion fails, label each nonzero
-sign vector `σ : α → SignType` (a pair of disjoint sets `σ⁺`, `σ⁻`) as follows. If `σ` has at
-least `|α| - r` nonzero coordinates, removing its zero set leaves a member `S` of `𝓕` inside
-`σ⁺` or inside `σ⁻`; the label is the colour of `S` plus one, with the sign of `σ` on `S`.
-Otherwise the label is `r` plus the number of nonzero coordinates of `σ`, with the sign of `σ` at
-one of them. The choices of `S` and of the coordinate depend on `σ` only up to sign, so the
-labelling is antipodal, and its values lie strictly between `-|α|` and `|α|`. Tucker's lemma then
-gives `A ≠ 0` specializing `B` with opposite labels; comparing the sizes of the labels shows that
-both come from members `S ⊆ A⁺ ⊆ B⁺` and `T ⊆ B⁻` (or the same with the signs exchanged) of the
-same colour, two adjacent vertices of the Kneser graph with the same colour.
+The proof is Ziegler's reduction to the octahedral Tucker lemma {name}`TauCeti.octahedral_tucker`.
+Given an $`r`-colouring of the Kneser graph for which the conclusion fails, label each nonzero sign
+vector $`\sigma : \alpha \to \operatorname{SignType}` (a pair of disjoint sets $`\sigma^+`,
+$`\sigma^-`) as follows. If $`\sigma` has at least $`|\alpha| - r` nonzero coordinates, removing its
+zero set leaves a member $`S` of $`\mathcal{F}` inside $`\sigma^+` or inside $`\sigma^-`; the label
+is the colour of $`S` plus one, with the sign of $`\sigma` on $`S`. Otherwise the label is $`r` plus
+the number of nonzero coordinates of $`\sigma`, with the sign of $`\sigma` at one of them. The
+choices of $`S` and of the coordinate depend on $`\sigma` only up to sign, so the labelling is
+antipodal, and its values lie strictly between $`-|\alpha|` and $`|\alpha|`. Tucker's lemma then
+gives $`A \ne 0` specializing $`B` with opposite labels; comparing the sizes of the labels shows
+that both come from members $`S \subseteq A^+ \subseteq B^+` and $`T \subseteq B^-` (or the same
+with the signs exchanged) of the same colour, two adjacent vertices of the Kneser graph with the
+same colour.
 
-Ziegler chooses `S` as the least candidate in a fixed linear order and the sign of the second
-kind of label by comparing `σ⁺` and `σ⁻` in that order. Any choice that is invariant under
-negation does the same work; this file chooses arbitrarily among the candidates, and takes the
-sign at an arbitrarily chosen point of the support.
+Ziegler chooses $`S` as the least candidate in a fixed linear order and the sign of the second kind
+of label by comparing $`\sigma^+` and $`\sigma^-` in that order. Any choice that is invariant under
+negation does the same work; this file chooses arbitrarily among the candidates, and takes the sign
+at an arbitrarily chosen point of the support.
 
 ## Main results
 
-* `TauCeti.dolnikov`: if `kneserGraphOf 𝓕` is `r`-colourable, then some set `Y` of at most `r`
-  points and some `c : α → Bool` leave no member of `𝓕` that avoids `Y` monochromatic.
+* {forward}`TauCeti.dolnikov`: if {forward_lean (ns := TauCeti.Dolnikov)}`kneserGraphOf 𝓕` is
+  $`r`-colourable, then some set $`Y` of at most $`r` points and some
+  $`c : \alpha \to \operatorname{Bool}` leave no member of $`\mathcal{F}` that avoids $`Y`
+  monochromatic.
 
 ## References
 
-* V. L. Dol'nikov, *A certain combinatorial inequality*, Siberian Math. J. 29 (1988), 375–379.
-* G. M. Ziegler, *Generalized Kneser coloring theorems with combinatorial proofs*, Invent. Math.
+* V. L. Dol'nikov, _A certain combinatorial inequality_, Siberian Math. J. 29 (1988), 375–379.
+* G. M. Ziegler, _Generalized Kneser coloring theorems with combinatorial proofs_, Invent. Math.
   147 (2002), 671–691, arXiv:math/0103146: §2 (the colourability defect, p. 3) and Theorem 4.2
   with its combinatorial proof (p. 5).
 -/
@@ -61,7 +69,8 @@ namespace Dolnikov
 
 variable {σ τ : α → SignType} {s S T : Finset α}
 
-/-- The sign of `σ` at a point of `s` chosen once for all, or `0` when `s` is empty. -/
+/-- The sign of {lean}`σ` at a point of {lean}`s` chosen once for all, or $`0` when {lean}`s` is
+empty. -/
 private noncomputable def sgnAt (s : Finset α) (σ : α → SignType) : SignType :=
   if h : s.Nonempty then σ h.choose else 0
 
@@ -75,8 +84,8 @@ private lemma sgnAt_ne_zero (hs : s.Nonempty) (hsσ : s ⊆ signSupport σ) : sg
   simp only [sgnAt, hs, ↓reduceDIte]
   exact mem_signSupport.1 (hsσ hs.choose_spec)
 
-/-- The nonempty members of `𝓕` on which `σ` is constant and nonzero, that is the members
-contained in `σ⁺` or in `σ⁻`. -/
+/-- The nonempty members of {lean}`𝓕` on which {lean}`σ` is constant and nonzero, that is the
+members contained in $`\sigma^+` or in $`\sigma^-`. -/
 private def cands (𝓕 : Set (Finset α)) (σ : α → SignType) : Set (Finset α) :=
   {S | S ∈ 𝓕 ∧ S.Nonempty ∧ S ⊆ signSupport σ ∧ ∀ a ∈ S, ∀ b ∈ S, σ a = σ b}
 
@@ -88,17 +97,18 @@ private lemma apply_eq_sgnAt (hS : S ∈ cands 𝓕 σ) {a : α} (ha : a ∈ S) 
   simp only [sgnAt, show S.Nonempty from ⟨a, ha⟩, ↓reduceDIte]
   exact hS.2.2.2 _ ha _ (Exists.choose_spec _)
 
-/-- A member of `cands 𝓕 σ`, chosen once for all; it depends on `σ` only up to sign. -/
+/-- A member of {lean}`cands 𝓕 σ`, chosen once for all; it depends on {lean}`σ` only up to sign. -/
 private noncomputable def cand (𝓕 : Set (Finset α)) (σ : α → SignType) : Finset α :=
   Classical.epsilon (· ∈ cands 𝓕 σ)
 
 private lemma cand_mem (h : (cands 𝓕 σ).Nonempty) : cand 𝓕 σ ∈ cands 𝓕 σ :=
   Classical.epsilon_spec h
 
-/-- Ziegler's labelling of the sign vectors on `α`, for a colouring `col` of the members of `𝓕`
-by `r` colours. A sign vector with at least `|α| - r` nonzero coordinates is labelled by the
-colour (plus one) of a member of `𝓕` on which it is constant, with that sign; any other is
-labelled by `r` plus the size of its support, with the sign at a point of its support. -/
+/-- Ziegler's labelling of the sign vectors on {lean}`α`, for a colouring {lean}`col` of the members
+of {lean}`𝓕` by {lean}`r` colours. A sign vector with at least $`|\alpha| - r` nonzero coordinates
+is labelled by the colour (plus one) of a member of {lean}`𝓕` on which it is constant, with that
+sign; any other is labelled by {lean}`r` plus the size of its support, with the sign at a point of
+its support. -/
 private noncomputable def label (𝓕 : Set (Finset α)) (r : ℕ) (col : Finset α → ℕ)
     (σ : α → SignType) : ℤ :=
   if Fintype.card α ≤ r + #(signSupport σ) then
@@ -112,8 +122,8 @@ private lemma label_neg {r : ℕ} {col : Finset α → ℕ} : label 𝓕 r col (
 
 variable {r : ℕ} {col : Finset α → ℕ}
 
-/-- Labels are nonzero and of absolute value below `|α|`, provided every sign vector with at
-least `|α| - r` nonzero coordinates is constant and nonzero on some member of `𝓕`. -/
+/-- Labels are nonzero and of absolute value below $`|\alpha|`, provided every sign vector with at
+least $`|\alpha| - r` nonzero coordinates is constant and nonzero on some member of {lean}`𝓕`. -/
 private lemma label_ne_zero_and_abs_lt (hr : r < Fintype.card α)
     (hcol : ∀ S ∈ 𝓕, col S < r)
     (hcands : ∀ σ : α → SignType, Fintype.card α ≤ r + #(signSupport σ) → (cands 𝓕 σ).Nonempty)
@@ -135,8 +145,8 @@ private lemma label_ne_zero_and_abs_lt (hr : r < Fintype.card α)
     rw [← abs_pos, abs_coe_mul hε, abs_of_pos (by omega)]
     constructor <;> omega
 
-/-- The heart of Ziegler's argument: if `σ ≠ 0` specializes `τ ≠ σ` and their labels are
-opposite, then two disjoint nonempty members of `𝓕` have the same colour. -/
+/-- The heart of Ziegler's argument: if $`\sigma \ne 0` specializes $`\tau \ne \sigma` and their
+labels are opposite, then two disjoint nonempty members of {lean}`𝓕` have the same colour. -/
 private lemma exists_disjoint_col_eq (hcol : ∀ S ∈ 𝓕, col S < r)
     (hcands : ∀ σ : α → SignType, Fintype.card α ≤ r + #(signSupport σ) → (cands 𝓕 σ).Nonempty)
     (hσ : σ ≠ 0) (hστ : SignSpecializes σ τ) (hne : σ ≠ τ)
@@ -194,11 +204,11 @@ namespace TauCeti
 variable {α : Type*}
 
 open Dolnikov in
-/-- **Dol'nikov's theorem.** Let `𝓕` be a family of nonempty subsets of a finite set `α` whose
-Kneser graph `kneserGraphOf 𝓕` is `r`-colourable. Then there are a set `Y` of at most `r` points
-and a 2-colouring `c : α → Bool` such that every member of `𝓕` disjoint from `Y` contains two
-points of different colours. That is, the 2-colourability defect of `𝓕` is at most the chromatic
-number of its Kneser graph. -/
+/-- *Dol'nikov's theorem.* Let {lean}`𝓕` be a family of nonempty subsets of a finite set {lean}`α`
+whose Kneser graph {lean}`kneserGraphOf 𝓕` is {lean}`r`-colourable. Then there are a set $`Y` of at
+most {lean}`r` points and a 2-colouring $`c` of type {lean}`α → Bool` such that every member of
+{lean}`𝓕` disjoint from $`Y` contains two points of different colours. That is, the 2-colourability
+defect of {lean}`𝓕` is at most the chromatic number of its Kneser graph. -/
 theorem dolnikov [Finite α] {𝓕 : Set (Finset α)} (h𝓕 : ∀ S ∈ 𝓕, S.Nonempty) {r : ℕ}
     (hr : (kneserGraphOf 𝓕).Colorable r) :
     ∃ Y : Finset α, #Y ≤ r ∧

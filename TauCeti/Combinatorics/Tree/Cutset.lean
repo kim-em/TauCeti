@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Combinatorics.Tree.LocallyFinite
 import Mathlib.Order.KonigLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays and cutsets of a locally finite plane tree
 
-A *ray* of a locally finite plane tree `T` is a sequence of vertices starting at the root `[]` in
-which each term is a child of the previous one; a *cutset* is a set of non-root vertices that meets
-every ray. Cutsets are the sets over which the branching number of `T` takes its infimum, and
-they are the cuts of the max-flow min-cut theorem for flows from the root to infinity.
+A _ray_ of a locally finite plane tree $`T` is a sequence of vertices starting at the root
+{lean}`[]` in which each term is a child of the previous one; a _cutset_ is a set of non-root
+vertices that meets every ray. Cutsets are the sets over which the branching number of $`T` takes
+its infimum, and they are the cuts of the max-flow min-cut theorem for flows from the root to
+infinity.
 
 The basic fact is compactness of the space of rays, in two forms. König's lemma: a locally finite
 tree has a ray exactly when it is infinite. And a cutset cuts off a whole generation: every vertex
-at some depth `N` has a non-root prefix of length at most `N` in the cutset, so every cutset
+at some depth $`N` has a non-root prefix of length at most $`N` in the cutset, so every cutset
 contains a finite one.
 
 ## Main definitions
 
-* `TauCeti.LocallyFiniteTree.IsRay T r`: `r` is a ray of `T`.
-* `TauCeti.LocallyFiniteTree.IsCutset T C`: `C` is a cutset of `T`.
+* {forward_lean}`TauCeti.LocallyFiniteTree.IsRay T r`: $`r` is a ray of $`T`.
+* {forward_lean}`TauCeti.LocallyFiniteTree.IsCutset T C`: $`C` is a cutset of $`T`.
 
 ## Main statements
 
-* `TauCeti.LocallyFiniteTree.exists_isRay_forall_mem`: an infinite prefix-closed set of vertices
-  contains a ray, by Mathlib's König lemma for inverse systems.
-* `TauCeti.LocallyFiniteTree.exists_isRay_iff`: König's lemma.
-* `TauCeti.LocallyFiniteTree.IsCutset.exists_level`: a cutset cuts off a whole generation.
-* `TauCeti.LocallyFiniteTree.IsCutset.exists_finite_subset`: a cutset contains a finite cutset.
-* `TauCeti.LocallyFiniteTree.isCutset_empty_iff`: the empty set is a cutset exactly when the tree
-  is finite.
+* {forward}`TauCeti.LocallyFiniteTree.exists_isRay_forall_mem`: an infinite prefix-closed set of
+  vertices contains a ray, by Mathlib's König lemma for inverse systems.
+* {forward}`TauCeti.LocallyFiniteTree.exists_isRay_iff`: König's lemma.
+* {forward}`TauCeti.LocallyFiniteTree.IsCutset.exists_level`: a cutset cuts off a whole generation.
+* {forward}`TauCeti.LocallyFiniteTree.IsCutset.exists_finite_subset`: a cutset contains a finite
+  cutset.
+* {forward}`TauCeti.LocallyFiniteTree.isCutset_empty_iff`: the empty set is a cutset exactly when
+  the tree is finite.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press, 2016,
   §1.2 and the proof of Theorem 3.1.
 -/
 
@@ -52,14 +57,14 @@ variable (T : LocallyFiniteTree)
 
 /-! ### Rays -/
 
-/-- A ray of `T`: a sequence of vertices starting at the root `[]`, each term a child of the
-previous one. -/
+/-- A ray of {lean}`T`: a sequence of vertices starting at the root {lean}`[]`, each term a child of
+the previous one. -/
 def IsRay (r : ℕ → List ℕ) : Prop :=
   r 0 = [] ∧ ∀ n, T.IsVertex (r (n + 1)) ∧ ∃ j, r (n + 1) = r n ++ [j]
 
 variable {T} {r : ℕ → List ℕ}
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.IsRay`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.IsRay`. -/
 theorem isRay_iff :
     T.IsRay r ↔ r 0 = [] ∧ ∀ n, T.IsVertex (r (n + 1)) ∧ ∃ j, r (n + 1) = r n ++ [j] := by
   rw [IsRay]
@@ -78,7 +83,7 @@ theorem IsRay.isVertex (hr : T.IsRay r) (n : ℕ) : T.IsVertex (r n) := by
   | zero => rw [hr.apply_zero]; exact isVertex_nil
   | succ n => exact ((isRay_iff.1 hr).2 n).1
 
-/-- The `n`-th term of a ray has length `n`. -/
+/-- The {lean}`n`-th term of a ray has length {lean}`n`. -/
 theorem IsRay.length_apply (hr : T.IsRay r) (n : ℕ) : (r n).length = n := by
   induction n with
   | zero => simp [hr.apply_zero]
@@ -104,9 +109,9 @@ theorem IsRay.injective (hr : T.IsRay r) : Function.Injective r := fun m n h ↦
   rw [← hr.length_apply m, ← hr.length_apply n, h]
 
 variable (T) in
-/-- **König's lemma for prefix-closed sets.** An infinite set of vertices that is closed under
+/-- *König's lemma for prefix-closed sets.* An infinite set of vertices that is closed under
 prefixes contains a ray. This is Mathlib's König lemma for inverse systems
-(`exists_seq_forall_proj_of_forall_finite`), applied to the finite sets of elements of each
+({name}`exists_seq_forall_proj_of_forall_finite`), applied to the finite sets of elements of each
 length, with truncation as the projections. -/
 theorem exists_isRay_forall_mem {U : Set (List ℕ)} (hU : ∀ x ∈ U, T.IsVertex x)
     (hpre : ∀ ⦃x y⦄, x <+: y → y ∈ U → x ∈ U) (hinf : U.Infinite) :
@@ -138,7 +143,7 @@ theorem exists_isRay_forall_mem {U : Set (List ℕ)} (hU : ∀ x ∈ U, T.IsVert
   exact ⟨j, by rw [← hfn n, ← hj, List.take_append_drop]⟩
 
 variable (T) in
-/-- **König's lemma.** A locally finite tree has a ray exactly when it is infinite. -/
+/-- *König's lemma.* A locally finite tree has a ray exactly when it is infinite. -/
 theorem exists_isRay_iff : (∃ r, T.IsRay r) ↔ ¬T.IsFinite := by
   constructor
   · rintro ⟨r, hr⟩ hfin
@@ -152,14 +157,14 @@ theorem exists_isRay_iff : (∃ r, T.IsRay r) ↔ ¬T.IsFinite := by
 /-! ### Cutsets -/
 
 variable (T) in
-/-- A cutset of `T`: a set of non-root vertices that every ray meets. On a finite tree, which has
-no ray, every set of non-root vertices is a cutset. -/
+/-- A cutset of {lean}`T`: a set of non-root vertices that every ray meets. On a finite tree, which
+has no ray, every set of non-root vertices is a cutset. -/
 def IsCutset (C : Set (List ℕ)) : Prop :=
   (∀ x ∈ C, T.IsVertex x ∧ x ≠ []) ∧ ∀ r, T.IsRay r → ∃ n, r n ∈ C
 
 variable {C : Set (List ℕ)}
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.IsCutset`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.IsCutset`. -/
 theorem isCutset_iff :
     T.IsCutset C ↔ (∀ x ∈ C, T.IsVertex x ∧ x ≠ []) ∧ ∀ r, T.IsRay r → ∃ n, r n ∈ C := by
   rw [IsCutset]
@@ -185,7 +190,7 @@ theorem IsCutset.exists_pos_apply_mem (hC : T.IsCutset C) (hr : T.IsRay r) :
   exact hC.ne_nil hn hr.apply_zero
 
 variable (T) in
-/-- For `n ≥ 1` the vertices of depth `n` form a cutset. -/
+/-- For $`n \ge 1` the vertices of depth {lean}`n` form a cutset. -/
 theorem isCutset_setOf_isVertex_length {n : ℕ} (hn : n ≠ 0) :
     T.IsCutset {x | T.IsVertex x ∧ x.length = n} := by
   refine isCutset_iff.2 ⟨fun x hx ↦ ⟨hx.1, ?_⟩, fun r hr ↦ ⟨n, hr.isVertex n, hr.length_apply n⟩⟩
@@ -198,10 +203,10 @@ theorem isCutset_empty_iff : T.IsCutset ∅ ↔ T.IsFinite := by
   rw [isCutset_iff, ← not_not (a := T.IsFinite), ← exists_isRay_iff]
   simp
 
-/-- **A cutset cuts off a whole generation.** For a cutset `C` there is a depth `N` such that every
-vertex of depth `N` has a non-root prefix of length at most `N` in `C`. This is the compactness of
-the space of rays: the vertices with no non-root prefix in `C` form a prefix-closed set containing
-no ray, so they are finitely many. -/
+/-- *A cutset cuts off a whole generation.* For a cutset {lean}`C` there is a depth $`N` such that
+every vertex of depth $`N` has a non-root prefix of length at most $`N` in {lean}`C`. This is the
+compactness of the space of rays: the vertices with no non-root prefix in {lean}`C` form a
+prefix-closed set containing no ray, so they are finitely many. -/
 theorem IsCutset.exists_level (hC : T.IsCutset C) :
     ∃ N, ∀ y, T.IsVertex y → y.length = N → ∃ k, 1 ≤ k ∧ k ≤ N ∧ y.take k ∈ C := by
   -- the vertices with no non-root prefix in `C`
@@ -223,7 +228,7 @@ theorem IsCutset.exists_level (hC : T.IsCutset C) :
   omega
 
 /-- Every cutset contains a finite cutset: its elements of length at most the depth given by
-`TauCeti.LocallyFiniteTree.IsCutset.exists_level`. -/
+{name}`TauCeti.LocallyFiniteTree.IsCutset.exists_level`. -/
 theorem IsCutset.exists_finite_subset (hC : T.IsCutset C) :
     ∃ D ⊆ C, D.Finite ∧ T.IsCutset D := by
   obtain ⟨N, hN⟩ := hC.exists_level

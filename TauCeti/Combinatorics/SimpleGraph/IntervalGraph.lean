@@ -12,42 +12,49 @@ public import TauCeti.Combinatorics.SimpleGraph.Perfect.Comparability
 import Mathlib.SetTheory.Cardinal.Order
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Order.Interval.Set.OrdConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval graphs
 
-The *intersection graph* of a family of sets `I : V → Set α` (`SimpleGraph.intersectionGraph I`,
-defined in `TauCeti.Combinatorics.SimpleGraph.IntersectionGraph`) joins two distinct indices when
-their sets meet. When `α` is a linear order and every `I v` is
-order-connected (`Set.OrdConnected`), for instance a closed, open or half-open interval of `ℝ`, or
-empty, this is an *interval graph*. Interval graphs are chordal, and their complements are
+The _intersection graph_ of a family of sets $`I : V \to \operatorname{Set}(\alpha)`
+({forward_lean}`SimpleGraph.intersectionGraph I`, defined in
+{module}`TauCeti.Combinatorics.SimpleGraph.IntersectionGraph`) joins two distinct indices when their
+sets meet. When $`\alpha` is a linear order and every $`I v` is order-connected
+({name}`Set.OrdConnected`), for instance a closed, open or half-open interval of $`\mathbb{R}`, or
+empty, this is an _interval graph_. Interval graphs are chordal, and their complements are
 comparability graphs, so the complements of interval graphs are perfect.
 
-* Chordality: in an induced cycle `v₀ v₁ ⋯ vₙ₋₁` with `n ≥ 4`, pick points `p` of `I v₀ ∩ I v₁`,
-  `q` of `I v₁ ∩ I v₂` and `t` of `I vₙ₋₁ ∩ I v₀`. As `I v₀` misses `q`, the point `q` does not
-  lie between `p` and `t`, so either `t` lies between `p` and `q`, hence in `I v₁`, or `p` lies
-  between `t` and `q`, hence in the order-connected union of `I v₂, …, I vₙ₋₁`, and then in
-  `I vₙ₋₁`. Either way `I v₁` meets `I vₙ₋₁`, a chord.
+* Chordality: in an induced cycle $`v_0 v_1 \cdots v_{n-1}` with $`n \ge 4`, pick points $`p` of
+  $`I v_0 \cap I v_1`, $`q` of $`I v_1 \cap I v_2` and $`t` of $`I v_{n-1} \cap I v_0`. As $`I v_0`
+  misses $`q`, the point $`q` does not lie between $`p` and $`t`, so either $`t` lies between $`p`
+  and $`q`, hence in $`I v_1`, or $`p` lies between $`t` and $`q`, hence in the order-connected
+  union of $`I v_2, \ldots, I v_{n-1}`, and then in $`I v_{n-1}`. Either way $`I v_1` meets
+  $`I v_{n-1}`, a chord.
 * The complement: two disjoint order-connected sets lie one entirely below the other, so the
-  indices of nonempty sets are strictly ordered by "every point of `I u` lies below every point of
-  `I v`", whose comparable pairs are exactly the disjoint pairs. The indices of empty sets are put
+  indices of nonempty sets are strictly ordered by "every point of $`I u` lies below every point of
+  $`I v`", whose comparable pairs are exactly the disjoint pairs. The indices of empty sets are put
   below all the others and well-ordered among themselves.
 
-Order-connectedness cannot be dropped: the sets `{0, 1}`, `{1, 2}`, `{2, 3}`, `{3, 0}` of `ℕ`
-have the 4-cycle as intersection graph (`SimpleGraph.not_isChordal_intersectionGraph_pair`).
+Order-connectedness cannot be dropped: the sets {lean}`({0, 1} : Set ℕ)`, {lean}`({1, 2} : Set ℕ)`,
+{lean}`({2, 3} : Set ℕ)`, {lean}`({3, 0} : Set ℕ)` of $`\mathbb{N}` have the 4-cycle as intersection
+graph ({forward}`SimpleGraph.not_isChordal_intersectionGraph_pair`).
 
 ## Main results
 
-* `SimpleGraph.isChordal_intersectionGraph`: interval graphs are chordal.
-* `SimpleGraph.not_isChordal_intersectionGraph_pair`: without order-connectedness, the
+* {forward}`SimpleGraph.isChordal_intersectionGraph`: interval graphs are chordal.
+* {forward}`SimpleGraph.not_isChordal_intersectionGraph_pair`: without order-connectedness, the
   intersection graph need not be chordal.
-* `SimpleGraph.isComparabilityGraph_compl_intersectionGraph`: the complement of an interval graph
-  is a comparability graph.
-* `SimpleGraph.isPerfect_compl_intersectionGraph`: the complement of an interval graph is perfect.
+* {forward}`SimpleGraph.isComparabilityGraph_compl_intersectionGraph`: the complement of an interval
+  graph is a comparability graph.
+* {forward}`SimpleGraph.isPerfect_compl_intersectionGraph`: the complement of an interval graph is
+  perfect.
 
 ## References
 
-* R. Diestel, *Graph Theory*, Graduate Texts in Mathematics 173, Springer, Chapter 5,
+* R. Diestel, _Graph Theory_, Graduate Texts in Mathematics 173, Springer, Chapter 5,
   Exercise 44, for families of real intervals.
 -/
 
@@ -57,7 +64,7 @@ namespace SimpleGraph
 
 variable {V α : Type*} {I : V → Set α}
 
-/-- **Interval graphs are chordal**: the intersection graph of a family of order-connected sets in
+/-- *Interval graphs are chordal*: the intersection graph of a family of order-connected sets in
 a linear order has no induced cycle on four or more vertices. -/
 theorem isChordal_intersectionGraph [LinearOrder α] (hI : ∀ v, (I v).OrdConnected) :
     (intersectionGraph I).IsChordal := by
@@ -106,8 +113,10 @@ theorem isChordal_intersectionGraph [LinearOrder α] (hI : ∀ v, (I v).OrdConne
     obtain rfl : i = n - 3 := by lia
     exact hnot ⟨p, hp1, by rwa [show n - 3 + 2 = n - 1 by lia] at hpi⟩
 
-/-- Order-connectedness cannot be dropped from `SimpleGraph.isChordal_intersectionGraph`: the sets
-`{0, 1}`, `{1, 2}`, `{2, 3}`, `{3, 0}` of `ℕ` have the 4-cycle as intersection graph. -/
+/-- Order-connectedness cannot be dropped from {name}`SimpleGraph.isChordal_intersectionGraph`: the
+sets {lean}`({0, 1} : Set ℕ)`, {lean}`({1, 2} : Set ℕ)`, {lean}`({2, 3} : Set ℕ)`,
+{lean}`({3, 0} : Set ℕ)` of $`\mathbb{N}` have the 4-cycle as intersection graph.
+-/
 theorem not_isChordal_intersectionGraph_pair :
     ¬(intersectionGraph fun i : Fin 4 ↦ ({(i : ℕ), ((i + 1 : Fin 4) : ℕ)} : Set ℕ)).IsChordal := by
   have : (intersectionGraph fun i : Fin 4 ↦ ({(i : ℕ), ((i + 1 : Fin 4) : ℕ)} : Set ℕ)) =
@@ -119,7 +128,7 @@ theorem not_isChordal_intersectionGraph_pair :
     decide
   exact this ▸ not_isChordal_cycleGraph le_rfl
 
-/-- **The complement of an interval graph is a comparability graph**: for a family of
+/-- *The complement of an interval graph is a comparability graph*: for a family of
 order-connected sets in a linear order, two indices are adjacent in the complement of the
 intersection graph exactly when they are comparable in a strict order on the indices. -/
 theorem isComparabilityGraph_compl_intersectionGraph [LinearOrder α]
@@ -159,7 +168,7 @@ theorem isComparabilityGraph_compl_intersectionGraph [LinearOrder α]
     · exact Or.inl (Or.inr ⟨hv, h⟩)
     · exact Or.inr (Or.inr ⟨hu, fun x hx y hy ↦ h y hy x hx⟩)
 
-/-- **The complement of an interval graph is perfect.** -/
+/-- *The complement of an interval graph is perfect.* -/
 theorem isPerfect_compl_intersectionGraph [LinearOrder α] (hI : ∀ v, (I v).OrdConnected) :
     (intersectionGraph I)ᶜ.IsPerfect :=
   (isComparabilityGraph_compl_intersectionGraph hI).isPerfect

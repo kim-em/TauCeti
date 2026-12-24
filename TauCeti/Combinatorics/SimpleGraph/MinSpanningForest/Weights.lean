@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Basic
 
 import Mathlib.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge weights of minimum spanning forests
@@ -22,18 +25,19 @@ commutative monoid, including negative weights in an ordered group.
 
 ## Main results
 
-* `SimpleGraph.IsMinSpanningForest.exists_symm_exchange`: symmetric exchanges can preserve
+* {forward}`SimpleGraph.IsMinSpanningForest.exists_symm_exchange`: symmetric exchanges can preserve
   minimality in both forests and exchange edges of equal weight.
-* `SimpleGraph.IsMinSpanningForest.eq_of_injOn`: uniqueness for injective edge weights.
-* `SimpleGraph.IsMinSpanningForest.ncard_weight_eq`: equality of all edge-weight multiplicities.
+* {forward}`SimpleGraph.IsMinSpanningForest.eq_of_injOn`: uniqueness for injective edge weights.
+* {forward}`SimpleGraph.IsMinSpanningForest.ncard_weight_eq`: equality of all edge-weight
+  multiplicities.
 
 ## References
 
-* Jeff Erickson, *Algorithms*, first edition, 2019, Chapter 7, Lemma 7.1, for uniqueness.
+* Jeff Erickson, _Algorithms_, first edition, 2019, Chapter 7, Lemma 7.1, for uniqueness.
 
 The exchange induction also occurs for matroid bases in
-`TauCeti.Combinatorics.Matroid.MaxWeightBase`. Here it is applied directly to graph edges using
-`SimpleGraph.IsSpanningForest.exists_symm_exchange`.
+{module -checked}`TauCeti.Combinatorics.Matroid.MaxWeightBase`. Here it is applied directly to graph
+edges using {name}`SimpleGraph.IsSpanningForest.exists_symm_exchange`.
 -/
 
 public section
@@ -60,9 +64,11 @@ private theorem le_of_exchange (hF : IsMinSpanningForest w F G) {e f : Sym2 V}
       ← totalWeight_deleteEdges_add w hf] at hle
     exact le_of_add_le_add_left hle
 
-/-- For minimum spanning forests `F`, `F'` and an edge `e` of `F'` not in `F`, there is an edge
-`f` of `F` not in `F'` with `w e = w f` such that replacing `f` by `e` in `F`, and `e` by `f`
-in `F'`, gives minimum spanning forests. -/
+/-- For minimum spanning forests {lean}`F`, {lean}`F'` and an edge {lean}`e` of {lean}`F'` not in
+{lean}`F`, there is an edge $`f` of {lean}`F` not in {lean}`F'` with $`w(e) = w(f)` such that
+replacing $`f` by {lean}`e` in {lean}`F`, and {lean}`e` by $`f` in {lean}`F'`, gives minimum
+spanning forests.
+-/
 theorem exists_symm_exchange (hF : IsMinSpanningForest w F G)
     (hF' : IsMinSpanningForest w F' G) {e : Sym2 V}
     (he : e ∈ F'.edgeSet) (heF : e ∉ F.edgeSet) :

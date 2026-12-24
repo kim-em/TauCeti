@@ -7,63 +7,74 @@ module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Height.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive steps of walks in the edge graph of a region
 
-A step from `u` to `u'` of the triangular lattice is positive when `u' = u + e_k` for one of the
-three positive directions `e₁ = (1, 0)`, `e₂ = (0, 1)`, `e₃ = (1, 1)`. Every dart of the edge graph
-`regionGraph R` of a region goes from some `u` to `u + e_k` or to `u − e_k`, and exactly one of a
-dart and its reverse is positive. The number of positive steps of a walk, `positiveSteps p`, is
-additive under concatenation, and a walk and its reverse together have as many positive steps as
-the walk has darts. The least number of positive steps of a walk from `u` to `v` is the oriented
-distance `ρ_R(u, v)` of Thurston's tileability criterion. A height function on `R` rises by at most
-one along a positive step and does not rise along the other steps, so along a walk from `u` to `v`
-it rises by at most the number of positive steps: `H(v) − H(u) ≤ positiveSteps p`.
+A step from $`u` to $`u'` of the triangular lattice is positive when $`u' = u + e_k` for one of the
+three positive directions $`e_1 = (1, 0)`, $`e_2 = (0, 1)`, $`e_3 = (1, 1)`. Every dart of the edge
+graph {forward_lean (ns := TauCeti.IsHeightFunctionOn)}`regionGraph R` of a region goes from some
+$`u` to $`u + e_k` or to $`u - e_k`, and exactly one of a dart and its reverse is positive. The
+number of positive steps of a walk,
+{forward_lean (ns := TauCeti.IsHeightFunctionOn)}`positiveSteps p`, is additive under concatenation,
+and a walk and its reverse together have as many positive steps as the walk has darts. The least
+number of positive steps of a walk from $`u` to $`v` is the oriented distance $`\rho_R(u, v)` of
+Thurston's tileability criterion. A height function on $`R` rises by at most one along a positive
+step and does not rise along the other steps, so along a walk from $`u` to $`v` it rises by at most
+the number of positive steps: $`H(v) - H(u) \le \operatorname{positiveSteps}(p)`.
 
 ## Main definitions
 
-* `TauCeti.IsPositiveStep u u'`: `u' = u + e_k` for some direction `k`.
-* `TauCeti.positiveSteps p`: the number of darts of a walk `p` in `regionGraph R` that are
-  positive steps.
+* {forward_lean}`TauCeti.IsPositiveStep u u'`: $`u' = u + e_k` for some direction $`k`.
+* {forward_lean}`TauCeti.positiveSteps p`: the number of darts of a walk $`p` in
+  {forward_lean (ns := TauCeti.IsHeightFunctionOn)}`regionGraph R` that are positive steps.
 
 ## Main statements
 
-* `TauCeti.isPositiveStep_add_latticeDir`, `TauCeti.not_isPositiveStep_sub_latticeDir`: every step
-  `u → u + e_k` is positive and no step `u → u − e_k` is.
-* `TauCeti.exists_eq_add_or_eq_sub_of_regionGraph_adj`: every dart of `regionGraph R` goes from
-  some `u` to `u + e_k` or to `u − e_k`.
-* `TauCeti.isPositiveStep_iff_not_isPositiveStep_of_regionGraph_adj`: exactly one of a dart and
-  its reverse is a positive step.
-* `TauCeti.ite_isPositiveStep_add_ite_isPositiveStep_of_regionGraph_adj`: a dart and its reverse
-  together contribute exactly one positive step.
-* `TauCeti.positiveSteps_nil`, `TauCeti.positiveSteps_cons`, `TauCeti.positiveSteps_append`,
-  `TauCeti.positiveSteps_concat`: `positiveSteps` vanishes on the empty walk and is additive under
-  concatenation.
-* `TauCeti.positiveSteps_add_positiveSteps_reverse`: `positiveSteps p` plus `positiveSteps` of
-  the reversed walk is the length of `p`.
-* `TauCeti.IsHeightFunctionOn.sub_le_ite_isPositiveStep`: along a dart of `regionGraph R`, a
-  height function on `R` rises by at most `1` if the dart is a positive step and by at most `0`
-  otherwise.
-* `TauCeti.IsHeightFunctionOn.sub_le_positiveSteps`: along a walk `p` from `u` to `v`,
-  `H(v) − H(u) ≤ positiveSteps p`; `TauCeti.IsHeightFunctionOn.neg_positiveSteps_reverse_le_sub`
-  bounds the drop by the positive steps of the reversed walk.
+* {forward}`TauCeti.isPositiveStep_add_latticeDir`,
+  {forward}`TauCeti.not_isPositiveStep_sub_latticeDir`: every step $`u \to u + e_k` is positive and
+  no step $`u \to u - e_k` is.
+* {forward}`TauCeti.exists_eq_add_or_eq_sub_of_regionGraph_adj`: every dart of
+  {forward_lean (ns := TauCeti.IsHeightFunctionOn)}`regionGraph R` goes from some $`u` to $`u + e_k`
+  or to $`u - e_k`.
+* {forward}`TauCeti.isPositiveStep_iff_not_isPositiveStep_of_regionGraph_adj`: exactly one of a dart
+  and its reverse is a positive step.
+* {forward}`TauCeti.ite_isPositiveStep_add_ite_isPositiveStep_of_regionGraph_adj`: a dart and its
+  reverse together contribute exactly one positive step.
+* {forward}`TauCeti.positiveSteps_nil`, {forward}`TauCeti.positiveSteps_cons`,
+  {forward}`TauCeti.positiveSteps_append`, {forward}`TauCeti.positiveSteps_concat`:
+  {forward (full := TauCeti.positiveSteps)}`positiveSteps` vanishes on the empty walk and is
+  additive under concatenation.
+* {forward}`TauCeti.positiveSteps_add_positiveSteps_reverse`:
+  {forward_lean (ns := TauCeti.IsHeightFunctionOn)}`positiveSteps p` plus
+  {forward (full := TauCeti.positiveSteps)}`positiveSteps` of the reversed walk is the length of
+  $`p`.
+* {forward}`TauCeti.IsHeightFunctionOn.sub_le_ite_isPositiveStep`: along a dart of
+  {forward_lean (ns := TauCeti.IsHeightFunctionOn)}`regionGraph R`, a height function on $`R` rises
+  by at most $`1` if the dart is a positive step and by at most $`0` otherwise.
+* {forward}`TauCeti.IsHeightFunctionOn.sub_le_positiveSteps`: along a walk $`p` from $`u` to $`v`,
+  $`H(v) - H(u) \le \operatorname{positiveSteps}(p)`;
+  {forward}`TauCeti.IsHeightFunctionOn.neg_positiveSteps_reverse_le_sub` bounds the drop by the
+  positive steps of the reversed walk.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
-  Theorem 1.4. Gorin states the criterion for the height `x + y − 3H` and the oriented distance
-  along the directions `(1, 0)`, `(0, 1)`, `(−1, −1)`; here the positive directions are `e₁`, `e₂`,
-  `e₃`. Both forms characterise tileability of simply connected regions.
-* W. P. Thurston, *Conway's tiling groups*, Amer. Math. Monthly 97 (1990), 757–773.
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021), Theorem
+  1.4. Gorin states the criterion for the height $`x + y - 3H` and the oriented distance along the
+  directions $`(1, 0)`, $`(0, 1)`, $`(-1, -1)`; here the positive directions are $`e_1`, $`e_2`,
+  $`e_3`. Both forms characterise tileability of simply connected regions.
+* W. P. Thurston, _Conway's tiling groups_, Amer. Math. Monthly 97 (1990), 757–773.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A step from `u` to `u'` is positive when `u' = u + e_k` for one of the three positive
-directions `e₁ = (1, 0)`, `e₂ = (0, 1)`, `e₃ = (1, 1)`. -/
+/-- A step from {lean}`u` to {lean}`u'` is positive when $`u' = u + e_k` for one of the three
+positive directions $`e_1 = (1, 0)`, $`e_2 = (0, 1)`, $`e_3 = (1, 1)`. -/
 def IsPositiveStep (u u' : ℤ × ℤ) : Prop :=
   ∃ k : Fin 3, u' = u + latticeDir k
 
@@ -71,18 +82,18 @@ variable {R : Set TriFace} {u u' v w : ℤ × ℤ}
 
 theorem isPositiveStep_def : IsPositiveStep u u' ↔ ∃ k : Fin 3, u' = u + latticeDir k := Iff.rfl
 
-/-- A step is positive when its displacement is `(1, 0)`, `(0, 1)` or `(1, 1)`. -/
+/-- A step is positive when its displacement is $`(1, 0)`, $`(0, 1)` or $`(1, 1)`. -/
 theorem isPositiveStep_iff :
     IsPositiveStep u u' ↔ u' - u = (1, 0) ∨ u' - u = (0, 1) ∨ u' - u = (1, 1) := by
   simp only [isPositiveStep_def, Fin.exists_fin_succ, Fin.exists_fin_zero, sub_eq_iff_eq_add']
   simp
 
-/-- Every step `u → u + e_k` is positive. -/
+/-- Every step $`u \to u + e_k` is positive. -/
 @[simp] theorem isPositiveStep_add_latticeDir (u : ℤ × ℤ) (k : Fin 3) :
     IsPositiveStep u (u + latticeDir k) :=
   ⟨k, rfl⟩
 
-/-- No step `u → u − e_k` is positive. -/
+/-- No step $`u \to u - e_k` is positive. -/
 @[simp] theorem not_isPositiveStep_sub_latticeDir (u : ℤ × ℤ) (k : Fin 3) :
     ¬ IsPositiveStep u (u - latticeDir k) := by
   rw [isPositiveStep_iff, sub_sub_cancel_left]
@@ -92,7 +103,7 @@ theorem isPositiveStep_iff :
 instance instDecidableRelIsPositiveStep : DecidableRel IsPositiveStep := fun _ _ =>
   decidable_of_iff _ isPositiveStep_iff.symm
 
-/-- A positive step reversed is not a positive step: the coordinates of `e_k + e_j` are not both
+/-- A positive step reversed is not a positive step: the coordinates of $`e_k + e_j` are not both
 zero. -/
 theorem IsPositiveStep.asymm (h : IsPositiveStep u u') : ¬ IsPositiveStep u' u := by
   rw [isPositiveStep_iff] at h ⊢
@@ -101,8 +112,8 @@ theorem IsPositiveStep.asymm (h : IsPositiveStep u u') : ¬ IsPositiveStep u' u 
   simp only [Prod.mk_sub_mk, Prod.mk.injEq] at h ⊢
   omega
 
-/-- **Darts of the edge graph.** Every dart of `regionGraph R` goes from some `u` to `u + e_k` or
-to `u − e_k`. -/
+/-- *Darts of the edge graph.* Every dart of {lean}`regionGraph R` goes from some {lean}`u` to
+$`u + e_k` or to $`u - e_k`. -/
 theorem exists_eq_add_or_eq_sub_of_regionGraph_adj (h : (regionGraph R).Adj u u') :
     ∃ k : Fin 3, u' = u + latticeDir k ∨ u' = u - latticeDir k := by
   obtain ⟨⟨v, k⟩, -, he⟩ := regionGraph_adj.1 h
@@ -111,7 +122,7 @@ theorem exists_eq_add_or_eq_sub_of_regionGraph_adj (h : (regionGraph R).Adj u u'
   · exact ⟨k, Or.inl rfl⟩
   · exact ⟨k, Or.inr (add_sub_cancel_right _ _).symm⟩
 
-/-- Exactly one of a dart of `regionGraph R` and its reverse is a positive step. -/
+/-- Exactly one of a dart of {lean}`regionGraph R` and its reverse is a positive step. -/
 theorem isPositiveStep_iff_not_isPositiveStep_of_regionGraph_adj
     (h : (regionGraph R).Adj u u') :
     IsPositiveStep u u' ↔ ¬ IsPositiveStep u' u := by
@@ -119,7 +130,7 @@ theorem isPositiveStep_iff_not_isPositiveStep_of_regionGraph_adj
   · simpa using IsPositiveStep.asymm (isPositiveStep_add_latticeDir u k)
   · simpa using isPositiveStep_add_latticeDir (u - latticeDir k) k
 
-/-- For a dart of `regionGraph R`, the dart and its reverse together contribute exactly one
+/-- For a dart of {lean}`regionGraph R`, the dart and its reverse together contribute exactly one
 positive step. -/
 theorem ite_isPositiveStep_add_ite_isPositiveStep_of_regionGraph_adj
     (h : (regionGraph R).Adj u u') :
@@ -127,8 +138,8 @@ theorem ite_isPositiveStep_add_ite_isPositiveStep_of_regionGraph_adj
   have := isPositiveStep_iff_not_isPositiveStep_of_regionGraph_adj h
   split_ifs <;> simp_all
 
-/-- The number of positive steps of a walk in the edge graph of a region: its darts from some `u`
-to `u + e_k`. -/
+/-- The number of positive steps of a walk in the edge graph of a region: its darts from some
+{lean}`u` to $`u + e_k`. -/
 def positiveSteps {u v : ℤ × ℤ} (p : (regionGraph R).Walk u v) : ℕ :=
   p.darts.countP fun d => IsPositiveStep d.fst d.snd
 
@@ -145,7 +156,7 @@ theorem positiveSteps_def {u v : ℤ × ℤ} (p : (regionGraph R).Walk u v) :
   simp only [positiveSteps_def, SimpleGraph.Walk.darts_cons, List.countP_cons,
     decide_eq_true_eq]
 
-/-- **Additivity.** The positive steps of a concatenation are those of the two walks. -/
+/-- *Additivity.* The positive steps of a concatenation are those of the two walks. -/
 @[simp] theorem positiveSteps_append (p : (regionGraph R).Walk u v) (q : (regionGraph R).Walk v w) :
     positiveSteps (p.append q) = positiveSteps p + positiveSteps q := by
   simp only [positiveSteps_def, SimpleGraph.Walk.darts_append, List.countP_append]
@@ -161,8 +172,8 @@ theorem positiveSteps_le_length (p : (regionGraph R).Walk u v) : positiveSteps p
   rw [positiveSteps_def, ← SimpleGraph.Walk.length_darts]
   exact List.countP_le_length
 
-/-- **A walk and its reverse.** `positiveSteps p` plus the positive steps of the reversed walk is
-the length of `p`: every dart of `p` is positive in exactly one direction. -/
+/-- *A walk and its reverse.* {lean}`positiveSteps p` plus the positive steps of the reversed walk
+is the length of {lean}`p`: every dart of {lean}`p` is positive in exactly one direction. -/
 theorem positiveSteps_add_positiveSteps_reverse (p : (regionGraph R).Walk u v) :
     positiveSteps p + positiveSteps p.reverse = p.length := by
   induction p with
@@ -178,8 +189,8 @@ namespace IsHeightFunctionOn
 
 variable {H : ℤ × ℤ → ℤ}
 
-/-- **Heights along a dart.** Along a dart `u → u'` of `regionGraph R`, a height function on `R`
-rises by at most `1` if the dart is a positive step and by at most `0` otherwise. -/
+/-- *Heights along a dart.* Along a dart $`u \to u'` of {lean}`regionGraph R`, a height function on
+{lean}`R` rises by at most $`1` if the dart is a positive step and by at most $`0` otherwise. -/
 theorem sub_le_ite_isPositiveStep (hH : IsHeightFunctionOn R H) (h : (regionGraph R).Adj u u') :
     H u' - H u ≤ if IsPositiveStep u u' then 1 else 0 := by
   obtain ⟨e, he, hend⟩ := regionGraph_adj.1 h
@@ -191,8 +202,9 @@ theorem sub_le_ite_isPositiveStep (hH : IsHeightFunctionOn R H) (h : (regionGrap
     omega
   · split_ifs <;> omega
 
-/-- **Heights along a walk.** Along a walk `p` from `u` to `v` in `regionGraph R`, a height
-function on `R` rises by at most the number of positive steps of `p`. -/
+/-- *Heights along a walk.* Along a walk {lean}`p` from {lean}`u` to {lean}`v` in
+{lean}`regionGraph R`, a height function on {lean}`R` rises by at most the number of positive steps
+of {lean}`p`. -/
 theorem sub_le_positiveSteps (hH : IsHeightFunctionOn R H) (p : (regionGraph R).Walk u v) :
     H v - H u ≤ positiveSteps p := by
   induction p with
@@ -203,8 +215,8 @@ theorem sub_le_positiveSteps (hH : IsHeightFunctionOn R H) (p : (regionGraph R).
     push_cast
     split_ifs at this ⊢ <;> omega
 
-/-- Along a walk `p` from `u` to `v` in `regionGraph R`, a height function on `R` drops by at most
-the number of positive steps of the reversed walk. -/
+/-- Along a walk {lean}`p` from {lean}`u` to {lean}`v` in {lean}`regionGraph R`, a height function
+on {lean}`R` drops by at most the number of positive steps of the reversed walk. -/
 theorem neg_positiveSteps_reverse_le_sub (hH : IsHeightFunctionOn R H)
     (p : (regionGraph R).Walk u v) : -(positiveSteps p.reverse : ℤ) ≤ H v - H u := by
   have := hH.sub_le_positiveSteps p.reverse

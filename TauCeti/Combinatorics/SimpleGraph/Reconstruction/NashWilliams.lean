@@ -9,65 +9,83 @@ public import TauCeti.Combinatorics.SimpleGraph.Moebius
 public import TauCeti.Combinatorics.SimpleGraph.Reconstruction.Edge
 import Mathlib.Data.Fintype.Perm
 import TauCeti.Combinatorics.SimpleGraph.Counting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrow counts and Nash-Williams' lemma
 
-For graphs `G`, `H` and `F` on a finite vertex type `V`, the *arrow count* `arrowCount G H F` is the
-number `|G → H|_F` of permutations `σ` of `V` that carry exactly the edges of `F` of the graph `G`
-onto edges of `H`: the edges `uv` of `G` with `σ u σ v` an edge of `H` are exactly the edges of
-`F`, that is, `G ⊓ H.comap σ = F`. It vanishes unless `F ≤ G`.
+For graphs $`G`, $`H` and $`F` on a finite vertex type $`V`, the _arrow count_
+{forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H F` is the number $`|G \to H|_F`
+of permutations $`\sigma` of $`V` that carry exactly the edges of $`F` of the graph $`G` onto edges
+of $`H`: the edges $`uv` of $`G` with $`\sigma u \sigma v` an edge of $`H` are exactly the edges of
+$`F`, that is, $`G \sqcap \operatorname{comap}(\sigma, H) = F`. It vanishes unless $`F \le G`.
 
-For `F ≤ G`, every permutation `σ` with `F ≤ H.comap σ` is counted by exactly one arrow count
-`arrowCount G H X` with `F ≤ X ≤ G`, namely at `X = G ⊓ H.comap σ`. Since the labelled copies of
-`F` in `H` are these permutations, the labelled copy count `H.labelledCopyCount F` is the sum of the
-arrow counts `arrowCount G H X` over the interval `F ≤ X ≤ G`. Möbius inversion in the Boolean
-lattice of graphs on `V` (`SimpleGraph.sum_neg_one_pow_ncard_edgeSet_sub_left`) inverts this:
-`arrowCount G H F` is the signed sum of the labelled copy counts `H.labelledCopyCount X` over the
-same interval, with sign `(-1) ^ (e(X) - e(F))`.
+For $`F \le G`, every permutation $`\sigma` with $`F \le \operatorname{comap}(\sigma, H)` is counted
+by exactly one arrow count {forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H X`
+with $`F \le X \le G`, namely at $`X = G \sqcap \operatorname{comap}(\sigma, H)`. Since the labelled
+copies of $`F` in $`H` are these permutations, the labelled copy count
+{name}`SimpleGraph.labelledCopyCount` of $`H` and $`F` is the sum of the arrow counts
+{forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H X` over the interval
+$`F \le X \le G`. Möbius inversion in the Boolean lattice of graphs on $`V`
+({name}`SimpleGraph.sum_neg_one_pow_ncard_edgeSet_sub_left`) inverts this:
+{forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H F` is the signed sum of the
+labelled copy counts {name}`SimpleGraph.labelledCopyCount` of $`H` and $`X` over the same interval,
+with sign $`(-1)^{e(X) - e(F)}`.
 
-*Nash-Williams' lemma* compares these expansions for `H` and for `G` itself. If `G` and `H` are
-edge-hypomorphic, Kelly's lemma for edges (`SimpleGraph.IsEdgeHypomorphic.labelledCopyCount_eq`)
-makes the labelled copy counts of every `X < G` in `G` and in `H` equal, so only the term `X = G`
-survives. There `G` has `aut(G)` labelled copies of itself, while `H` has none unless `G` and `H`
-are isomorphic, since `H` has as many edges as `G`. Hence, when `G` and `H` are not isomorphic,
-`arrowCount G G F - arrowCount G H F = (-1) ^ (e(G) - e(F)) * aut(G)` for every `F ≤ G`.
+_Nash-Williams' lemma_ compares these expansions for $`H` and for $`G` itself. If $`G` and $`H` are
+edge-hypomorphic, Kelly's lemma for edges
+({name}`SimpleGraph.IsEdgeHypomorphic.labelledCopyCount_eq`) makes the labelled copy counts of every
+$`X < G` in $`G` and in $`H` equal, so only the term $`X = G` survives. There $`G` has
+$`\operatorname{aut}(G)` labelled copies of itself, while $`H` has none unless $`G` and $`H` are
+isomorphic, since $`H` has as many edges as $`G`. Hence, when $`G` and $`H` are not isomorphic,
+$`\operatorname{arrowCount}(G, G, F) - \operatorname{arrowCount}(G, H, F) = (-1)^{e(G) - e(F)} \cdot \operatorname{aut}(G)`
+for every $`F \le G`.
 
-Nash-Williams' criteria follow. Fix `F ≤ G`. If `arrowCount G H F` is the same for every `H`
-edge-hypomorphic to `G`, the difference above vanishes, so no such `H` is non-isomorphic to `G`.
-Otherwise, for a non-isomorphic `H`, the lemma applied to every `F ≤ X ≤ G` with `e(G) - e(X)` even
-gives `arrowCount G G X ≥ aut(G)`; these are half of the `2 ^ (e(G) - e(F))` graphs of the interval
-when `F ≠ G`, and the arrow counts over the interval sum to `G.labelledCopyCount F`. So
-`2 * G.labelledCopyCount F < 2 ^ (e(G) - e(F)) * aut(G)` also forces `G` to be edge-reconstructible.
-These criteria are the route to the theorems of Lovász and Müller on graphs with many edges.
+Nash-Williams' criteria follow. Fix $`F \le G`. If
+{forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H F` is the same for every $`H`
+edge-hypomorphic to $`G`, the difference above vanishes, so no such $`H` is non-isomorphic to $`G`.
+Otherwise, for a non-isomorphic $`H`, the lemma applied to every $`F \le X \le G` with
+$`e(G) - e(X)` even gives $`\operatorname{arrowCount}(G, G, X) \ge \operatorname{aut}(G)`; these are
+half of the $`2^{e(G) - e(F)}` graphs of the interval when $`F \ne G`, and the arrow counts over the
+interval sum to {name}`SimpleGraph.labelledCopyCount` of $`G` and $`F`. So
+$`2 \cdot \operatorname{labelledCopyCount}(G, F) < 2^{e(G) - e(F)} \cdot \operatorname{aut}(G)` also
+forces $`G` to be edge-reconstructible. These criteria are the route to the theorems of Lovász and
+Müller on graphs with many edges.
 
 ## Main definitions
 
-* `SimpleGraph.arrowCount G H F`: the number of permutations `σ` of the vertices with
-  `G ⊓ H.comap σ = F`.
+* {forward_lean}`SimpleGraph.arrowCount G H F`: the number of permutations $`\sigma` of the vertices
+  with $`G \sqcap \operatorname{comap}(\sigma, H) = F`.
 
 ## Main results
 
-* `SimpleGraph.arrowCount_eq_zero_iff` and `SimpleGraph.arrowCount_pos_iff`: `arrowCount G H F`
-  vanishes exactly when no permutation `σ` has `G ⊓ H.comap σ = F`.
-* `SimpleGraph.arrowCount_eq_zero_of_lt`: `arrowCount G H F = 0` when the sum of the edge counts of
-  `G` and `H` exceeds `n.choose 2 + e(F)`.
-* `SimpleGraph.sum_arrowCount_eq_labelledCopyCount`: for `F ≤ G`, the arrow counts
-  `arrowCount G H X` over `F ≤ X ≤ G` sum to `H.labelledCopyCount F`.
-* `SimpleGraph.arrowCount_eq_sum_labelledCopyCount`: the inverse expansion of `arrowCount G H F` as
-  a signed sum of labelled copy counts.
-* `SimpleGraph.arrowCount_eq_labelledCopyCount` and `SimpleGraph.arrowCount_self`:
-  `arrowCount G H G = H.labelledCopyCount G` and `arrowCount G G G = aut(G)`.
-* `SimpleGraph.IsEdgeHypomorphic.arrowCount_sub_arrowCount`: **Nash-Williams' lemma**.
-* `SimpleGraph.isEdgeReconstructible_of_forall_arrowCount_eq` and
-  `SimpleGraph.isEdgeReconstructible_of_two_mul_labelledCopyCount_lt`: **Nash-Williams' criteria**
-  for edge reconstruction.
+* {forward}`SimpleGraph.arrowCount_eq_zero_iff` and {forward}`SimpleGraph.arrowCount_pos_iff`:
+  {forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H F` vanishes exactly when no
+  permutation $`\sigma` has $`G \sqcap \operatorname{comap}(\sigma, H) = F`.
+* {forward}`SimpleGraph.arrowCount_eq_zero_of_lt`:
+  {forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H F = 0` when the sum of the
+  edge counts of $`G` and $`H` exceeds $`\binom{n}{2} + e(F)`.
+* {forward}`SimpleGraph.sum_arrowCount_eq_labelledCopyCount`: for $`F \le G`, the arrow counts
+  {forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H X` over $`F \le X \le G` sum
+  to {name}`SimpleGraph.labelledCopyCount` of $`H` and $`F`.
+* {forward}`SimpleGraph.arrowCount_eq_sum_labelledCopyCount`: the inverse expansion of
+  {forward_lean (ns := SimpleGraph.IsEdgeHypomorphic)}`arrowCount G H F` as a signed sum of labelled
+  copy counts.
+* {forward}`SimpleGraph.arrowCount_eq_labelledCopyCount` and {forward}`SimpleGraph.arrowCount_self`:
+  $`\operatorname{arrowCount}(G, H, G) = \operatorname{labelledCopyCount}(H, G)` and
+  $`\operatorname{arrowCount}(G, G, G) = \operatorname{aut}(G)`.
+* {forward}`SimpleGraph.IsEdgeHypomorphic.arrowCount_sub_arrowCount`: *Nash-Williams' lemma*.
+* {forward}`SimpleGraph.isEdgeReconstructible_of_forall_arrowCount_eq` and
+  {forward}`SimpleGraph.isEdgeReconstructible_of_two_mul_labelledCopyCount_lt`: *Nash-Williams'
+  criteria* for edge reconstruction.
 
 ## References
 
-* C. St. J. A. Nash-Williams, *The reconstruction problem*, in L. W. Beineke, R. J. Wilson (eds.),
-  *Selected Topics in Graph Theory*, Academic Press, 1978, 205–236.
-* J. A. Bondy, U. S. R. Murty, *Graph Theory*, Graduate Texts in Mathematics 244, Springer, 2008,
+* C. St. J. A. Nash-Williams, _The reconstruction problem_, in L. W. Beineke, R. J. Wilson (eds.),
+  _Selected Topics in Graph Theory_, Academic Press, 1978, 205–236.
+* J. A. Bondy, U. S. R. Murty, _Graph Theory_, Graduate Texts in Mathematics 244, Springer, 2008,
   §2.7, Lemma 2.26 and Theorem 2.27.
 -/
 
@@ -79,43 +97,44 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- The *arrow count* `|G → H|_F`: the number of permutations `σ` of the vertices that carry
-exactly the edges of `F` of the graph `G` onto edges of `H`, that is, with `G ⊓ H.comap σ = F`. It
-vanishes unless `F ≤ G`. -/
+/-- The _arrow count_ $`|G \to H|_F`: the number of permutations $`\sigma` of the vertices that
+carry exactly the edges of {lean}`F` of the graph {lean}`G` onto edges of {lean}`H`, that is, with
+$`G \sqcap \operatorname{comap}(\sigma, H) = F`. It vanishes unless $`F \le G`. -/
 noncomputable def arrowCount (G H F : SimpleGraph V) : ℕ :=
   Nat.card {σ : Equiv.Perm V // G ⊓ H.comap σ = F}
 
-/-- The arrow count `arrowCount G H F` is the number of permutations `σ` with
-`G ⊓ H.comap σ = F`. -/
+/-- The arrow count {lean}`arrowCount G H F` is the number of permutations $`\sigma` with
+$`G \sqcap \operatorname{comap}(\sigma, H) = F`. -/
 theorem arrowCount_def (G H F : SimpleGraph V) :
     arrowCount G H F = Nat.card {σ : Equiv.Perm V // G ⊓ H.comap σ = F} :=
   (rfl)
 
-/-- The arrow count `arrowCount G H F` vanishes unless `F ≤ G`. -/
+/-- The arrow count {lean}`arrowCount G H F` vanishes unless $`F \le G`. -/
 @[simp]
 theorem arrowCount_eq_zero_of_not_le {G H F : SimpleGraph V} (h : ¬F ≤ G) :
     arrowCount G H F = 0 := by
   rw [arrowCount_def, Nat.card_eq_zero]
   exact Or.inl ⟨fun σ => h (σ.property ▸ inf_le_left)⟩
 
-/-- On a finite vertex type, the arrow count `arrowCount G H F` vanishes exactly when no
-permutation `σ` of the vertices has `G ⊓ H.comap σ = F`. -/
+/-- On a finite vertex type, the arrow count {lean}`arrowCount G H F` vanishes exactly when no
+permutation $`\sigma` of the vertices has $`G \sqcap \operatorname{comap}(\sigma, H) = F`. -/
 theorem arrowCount_eq_zero_iff [Finite V] {G H F : SimpleGraph V} :
     arrowCount G H F = 0 ↔ ∀ σ : Equiv.Perm V, G ⊓ H.comap σ ≠ F := by
   rw [arrowCount_def, Nat.card_eq_zero, or_iff_left (not_infinite_iff_finite.2 inferInstance),
     isEmpty_subtype]
 
-/-- On a finite vertex type, the arrow count `arrowCount G H F` is positive exactly when some
-permutation `σ` of the vertices has `G ⊓ H.comap σ = F`. -/
+/-- On a finite vertex type, the arrow count {lean}`arrowCount G H F` is positive exactly when some
+permutation $`\sigma` of the vertices has $`G \sqcap \operatorname{comap}(\sigma, H) = F`. -/
 theorem arrowCount_pos_iff [Finite V] {G H F : SimpleGraph V} :
     0 < arrowCount G H F ↔ ∃ σ : Equiv.Perm V, G ⊓ H.comap σ = F := by
   rw [arrowCount_def, Nat.card_pos_iff, and_iff_left (Finite.of_injective _ Subtype.val_injective),
     nonempty_subtype]
 
-/-- On `n` vertices, the arrow count `arrowCount G H F` vanishes if the sum of the edge counts of
-`G` and `H`, with shared edges counted twice, exceeds `n.choose 2 + e(F)`: for every permutation
-`σ`, the union of `G` and `H.comap σ` has at most `n.choose 2` edges, so `G ⊓ H.comap σ` has more
-than `e(F)` edges. -/
+/-- On $`n` vertices, the arrow count {lean}`arrowCount G H F` vanishes if the sum of the edge
+counts of {lean}`G` and {lean}`H`, with shared edges counted twice, exceeds $`\binom{n}{2} + e(F)`:
+for every permutation $`\sigma`, the union of {lean}`G` and $`\operatorname{comap}(\sigma, H)` has
+at most $`\binom{n}{2}` edges, so $`G \sqcap \operatorname{comap}(\sigma, H)` has more than $`e(F)`
+edges. -/
 theorem arrowCount_eq_zero_of_lt [Finite V] {G H F : SimpleGraph V}
     (h : (Nat.card V).choose 2 + F.edgeSet.ncard < G.edgeSet.ncard + H.edgeSet.ncard) :
     arrowCount G H F = 0 := by
@@ -133,24 +152,26 @@ theorem arrowCount_eq_zero_of_lt [Finite V] {G H F : SimpleGraph V}
 
 variable [Fintype V]
 
-/-- The permutations `σ` with `G ⊓ H.comap σ = G` are those with `G ≤ H.comap σ`, so
-`arrowCount G H G` is the number of labelled copies of `G` in `H`. -/
+/-- The permutations $`\sigma` with $`G \sqcap \operatorname{comap}(\sigma, H) = G` are those with
+$`G \le \operatorname{comap}(\sigma, H)`, so {lean}`arrowCount G H G` is the number of labelled
+copies of {lean}`G` in {lean}`H`. -/
 @[simp]
 theorem arrowCount_eq_labelledCopyCount (G H : SimpleGraph V) :
     arrowCount G H G = H.labelledCopyCount G := by
   simp_rw [arrowCount_def, labelledCopyCount_eq_natCard_perm, inf_eq_left]
 
 omit [Fintype V] in
-/-- The arrow count `arrowCount G G G` is the number of automorphisms of `G`. -/
+/-- The arrow count {lean}`arrowCount G G G` is the number of automorphisms of {lean}`G`. -/
 theorem arrowCount_self [Finite V] (G : SimpleGraph V) : arrowCount G G G = Nat.card (G ≃g G) := by
   have := Fintype.ofFinite V
   rw [arrowCount_eq_labelledCopyCount, labelledCopyCount_self]
 
 variable [DecidableEq V]
 
-/-- For `F ≤ G`, the labelled copies of `F` in `H` are counted by the arrow counts
-`arrowCount G H X` over the interval `F ≤ X ≤ G`: a permutation `σ` with `F ≤ H.comap σ` is counted
-exactly at `X = G ⊓ H.comap σ`. -/
+/-- For $`F \le G`, the labelled copies of {lean}`F` in {lean}`H` are counted by the arrow counts
+{forward_lean}`arrowCount G H X` over the interval $`F \le X \le G`: a permutation $`\sigma` with
+$`F \le \operatorname{comap}(\sigma, H)` is counted exactly at
+$`X = G \sqcap \operatorname{comap}(\sigma, H)`. -/
 theorem sum_arrowCount_eq_labelledCopyCount {F G : SimpleGraph V} (H : SimpleGraph V) (hF : F ≤ G)
     [DecidablePred fun X : SimpleGraph V => F ≤ X ∧ X ≤ G] :
     ∑ X with F ≤ X ∧ X ≤ G, arrowCount G H X = H.labelledCopyCount F := by
@@ -166,9 +187,9 @@ theorem sum_arrowCount_eq_labelledCopyCount {F G : SimpleGraph V} (H : SimpleGra
   refine congrArg card (filter_congr fun σ _ => ⟨fun h => ⟨?_, h⟩, And.right⟩)
   exact (mem_filter.1 hX).2.1.trans (h ▸ inf_le_right)
 
-/-- **Möbius inversion for arrow counts.** The arrow count `arrowCount G H F` is the signed sum
-of the labelled copy counts `H.labelledCopyCount X` over the interval `F ≤ X ≤ G`, with sign
-`(-1) ^ (e(X) - e(F))`. -/
+/-- *Möbius inversion for arrow counts.* The arrow count {lean}`arrowCount G H F` is the signed sum
+of the labelled copy counts {name}`SimpleGraph.labelledCopyCount` of $`H` and $`X` over the interval
+$`F \le X \le G`, with sign $`(-1)^{e(X) - e(F)}`. -/
 theorem arrowCount_eq_sum_labelledCopyCount {R : Type*} [Ring R] (G H F : SimpleGraph V)
     [DecidablePred fun X : SimpleGraph V => F ≤ X ∧ X ≤ G] :
     (arrowCount G H F : R) = ∑ X with F ≤ X ∧ X ≤ G,
@@ -198,9 +219,9 @@ theorem arrowCount_eq_sum_labelledCopyCount {R : Type*} [Ring R] (G H F : Simple
         exact ((Commute.neg_one_left _).pow_left _).eq.symm
 
 omit [Fintype V] [DecidableEq V] in
-/-- **Nash-Williams' lemma.** If `H` is edge-hypomorphic but not isomorphic to `G`, then for every
-spanning subgraph `F` of `G`, the arrow counts satisfy
-`|G → G|_F - |G → H|_F = (-1) ^ (e(G) - e(F)) * aut(G)`. -/
+/-- *Nash-Williams' lemma.* If {lean}`H` is edge-hypomorphic but not isomorphic to {lean}`G`, then
+for every spanning subgraph {lean}`F` of {lean}`G`, the arrow counts satisfy
+$`|G \to G|_F - |G \to H|_F = (-1)^{e(G) - e(F)} \cdot \operatorname{aut}(G)`. -/
 theorem IsEdgeHypomorphic.arrowCount_sub_arrowCount [Finite V] {G H F : SimpleGraph V}
     (h : G.IsEdgeHypomorphic H) (hGH : IsEmpty (G ≃g H)) (hF : F ≤ G) :
     (arrowCount G G F : ℤ) - arrowCount G H F =
@@ -221,9 +242,9 @@ theorem IsEdgeHypomorphic.arrowCount_sub_arrowCount [Finite V] {G H F : SimpleGr
 /-! ### Nash-Williams' criteria -/
 
 omit [Fintype V] [DecidableEq V] in
-/-- **Nash-Williams' first criterion.** If, for some spanning subgraph `F` of `G`, every graph `H`
-edge-hypomorphic to `G` has the arrow count `arrowCount G H F` of `G` itself, then `G` is
-edge-reconstructible. -/
+/-- *Nash-Williams' first criterion.* If, for some spanning subgraph {lean}`F` of {lean}`G`, every
+graph {lean}`H` edge-hypomorphic to {lean}`G` has the arrow count {lean}`arrowCount G H F` of
+{lean}`G` itself, then {lean}`G` is edge-reconstructible. -/
 theorem isEdgeReconstructible_of_forall_arrowCount_eq [Finite V] {G F : SimpleGraph V} (hF : F ≤ G)
     (h : ∀ H, G.IsEdgeHypomorphic H → arrowCount G H F = arrowCount G G F) :
     G.IsEdgeReconstructible := by
@@ -234,10 +255,12 @@ theorem isEdgeReconstructible_of_forall_arrowCount_eq [Finite V] {G F : SimpleGr
     (Nat.cast_ne_zero.2 (natCard_iso_self_pos G).ne') hNW.symm
 
 omit [DecidableEq V] in
-/-- If `H` is edge-hypomorphic but not isomorphic to `G`, then for every spanning subgraph `F` of
-`G` with `k = e(G) - e(F)`, `2 ^ k * aut(G) ≤ 2 * |F → G|`. By Nash-Williams' lemma,
-`arrowCount G G X ≥ aut(G)` for each of the `2 ^ (k - 1)` graphs `F ≤ X ≤ G` with `e(G) - e(X)`
-even, and the arrow counts over `F ≤ X ≤ G` sum to `G.labelledCopyCount F`. -/
+/-- If {lean}`H` is edge-hypomorphic but not isomorphic to {lean}`G`, then for every spanning
+subgraph {lean}`F` of {lean}`G` with $`k = e(G) - e(F)`,
+$`2^k \cdot \operatorname{aut}(G) \le 2 \cdot |F \to G|`. By Nash-Williams' lemma,
+$`\operatorname{arrowCount}(G, G, X) \ge \operatorname{aut}(G)` for each of the $`2^{k - 1}` graphs
+$`F \le X \le G` with $`e(G) - e(X)` even, and the arrow counts over $`F \le X \le G` sum to
+{lean}`G.labelledCopyCount F`. -/
 private theorem IsEdgeHypomorphic.two_pow_mul_le {G H F : SimpleGraph V}
     (hH : G.IsEdgeHypomorphic H) (hGH : IsEmpty (G ≃g H)) (hF : F ≤ G) (hFG : F ≠ G) :
     (2 ^ (G.edgeSet.ncard - F.edgeSet.ncard) * Nat.card (G ≃g G) : ℤ) ≤
@@ -264,8 +287,9 @@ private theorem IsEdgeHypomorphic.two_pow_mul_le {G H F : SimpleGraph V}
         rw [← mul_sum, ← Nat.cast_sum, sum_arrowCount_eq_labelledCopyCount G hF]
 
 omit [DecidableEq V] in
-/-- **Nash-Williams' second criterion.** If, for some spanning subgraph `F` of `G`, the labelled
-copy count `|F → G|` satisfies `2 * |F → G| < 2 ^ (e(G) - e(F)) * aut(G)`, then `G` is
+/-- *Nash-Williams' second criterion.* If, for some spanning subgraph {lean}`F` of {lean}`G`, the
+labelled copy count $`|F \to G|` satisfies
+$`2 \cdot |F \to G| < 2^{e(G) - e(F)} \cdot \operatorname{aut}(G)`, then {lean}`G` is
 edge-reconstructible. -/
 theorem isEdgeReconstructible_of_two_mul_labelledCopyCount_lt {G F : SimpleGraph V} (hF : F ≤ G)
     (h : 2 * G.labelledCopyCount F < 2 ^ (G.edgeSet.ncard - F.edgeSet.ncard) * Nat.card (G ≃g G)) :

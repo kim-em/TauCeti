@@ -10,48 +10,53 @@ public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Spectrum
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Eigenspace.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted eigenvalues and strongly regular graphs
 
-A restricted eigenvalue of a graph is an eigenvalue of its adjacency matrix `A` with an
-eigenvector whose entries sum to zero. For a regular graph of degree `k` these are the eigenvalues
-of `A` on the orthogonal complement of the all-ones vector, and the spectrum of `A` consists of
-`k` and the restricted eigenvalues.
+A restricted eigenvalue of a graph is an eigenvalue of its adjacency matrix $`A` with an
+eigenvector whose entries sum to zero. For a regular graph of degree $`k` these are the eigenvalues
+of $`A` on the orthogonal complement of the all-ones vector, and the spectrum of $`A` consists of
+$`k` and the restricted eigenvalues.
 
-For a regular graph, all restricted eigenvalues lie in `{r, s}` exactly when `(A - r I)(A - s I)`
-is a multiple of the all-ones matrix `J`, which is the strongly regular equation. If moreover the
-graph is neither complete nor edgeless, then both `r` and `s` are restricted eigenvalues: some
-vertex `z` is adjacent to a vertex `x` and not to a vertex `y ≠ z`, so `(A - s I)(e_x - e_y)` has
-the entry `1` at `z`, and it is an eigenvector for `r` whose entries sum to zero.
+For a regular graph, all restricted eigenvalues lie in $`\{r, s\}` exactly when
+$`(A - r I)(A - s I)` is a multiple of the all-ones matrix $`J`, which is the strongly regular
+equation. If moreover the graph is neither complete nor edgeless, then both $`r` and $`s` are
+restricted eigenvalues: some vertex $`z` is adjacent to a vertex $`x` and not to a vertex
+$`y \ne z`, so $`(A - s I)(e_x - e_y)` has the entry $`1` at $`z`, and it is an eigenvector for $`r`
+whose entries sum to zero.
 
 ## Main results
 
-* `SimpleGraph.IsRegularOfDegree.restrictedEigenvalues_subset_pair_iff`: the restricted
-  eigenvalues lie in `{r, s}` exactly when `(A - r I)(A - s I)` is a multiple of `J`.
-* `SimpleGraph.restrictedEigenvalues_eq_pair_of_mul_eq_smul`: in that case, if the graph is
-  neither complete nor edgeless, the restricted eigenvalues are exactly `r` and `s`.
-* `SimpleGraph.IsSRGWith.restrictedEigenvalues_eq`: the restricted eigenvalues of a strongly
-  regular graph that is neither complete nor edgeless are the two roots of
-  `x² - (ℓ - μ) x - (k - μ)`.
-* `SimpleGraph.IsSRGWith.spectrum_adjMatrix`: a strongly regular graph that is neither complete
-  nor edgeless has spectrum exactly `{k, r, s}`.
-* `SimpleGraph.exists_isSRGWith_iff_ncard_restrictedEigenvalues`: a regular graph that is neither
-  complete nor edgeless is strongly regular exactly when it has two restricted eigenvalues.
-* `SimpleGraph.exists_isSRGWith_of_card_toFinset_adjSpectrum`: a connected regular graph with
-  exactly three distinct eigenvalues is strongly regular.
+* {forward}`SimpleGraph.IsRegularOfDegree.restrictedEigenvalues_subset_pair_iff`: the restricted
+  eigenvalues lie in $`\{r, s\}` exactly when $`(A - r I)(A - s I)` is a multiple of $`J`.
+* {forward}`SimpleGraph.restrictedEigenvalues_eq_pair_of_mul_eq_smul`: in that case, if the graph is
+  neither complete nor edgeless, the restricted eigenvalues are exactly $`r` and $`s`.
+* {forward}`SimpleGraph.IsSRGWith.restrictedEigenvalues_eq`: the restricted eigenvalues of a
+  strongly regular graph that is neither complete nor edgeless are the two roots of
+  $`x^2 - (\mathcal{l} - \mu) x - (k - \mu)`.
+* {forward}`SimpleGraph.IsSRGWith.spectrum_adjMatrix`: a strongly regular graph that is neither
+  complete nor edgeless has spectrum exactly $`\{k, r, s\}`.
+* {forward}`SimpleGraph.exists_isSRGWith_iff_ncard_restrictedEigenvalues`: a regular graph that is
+  neither complete nor edgeless is strongly regular exactly when it has two restricted eigenvalues.
+* {forward}`SimpleGraph.exists_isSRGWith_of_card_toFinset_adjSpectrum`: a connected regular graph
+  with exactly three distinct eigenvalues is strongly regular.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Theorem 9.1.2 and § 9.1.3, p. 117.
-* B. Nica, *A Brief Introduction to Spectral Graph Theory*, EMS Textbooks in Mathematics (2018),
+* B. Nica, _A Brief Introduction to Spectral Graph Theory_, EMS Textbooks in Mathematics (2018),
   Theorem 8.11, pp. 76–77.
 
-The proof that restricted eigenvalues in `{r, s}` give the strongly regular equation, and the
-proof for three eigenvalues, are adapted from B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>),
-`ASGT/StronglyRegularGraphsAndDesigns/ProjectionSpectrum.lean` and `Basic.lean`.
+The proof that restricted eigenvalues in $`\{r, s\}` give the strongly regular equation, and the
+proof for three eigenvalues, are adapted from B. Braams, lean-ASGT
+({url}`https://github.com/bjbraams/lean-ASGT`),
+[ASGT/StronglyRegularGraphsAndDesigns/ProjectionSpectrum.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/StronglyRegularGraphsAndDesigns/ProjectionSpectrum.lean)
+and {module}`TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Basic`.
 -/
 
 public section
@@ -66,8 +71,8 @@ variable [DecidableEq V]
 
 /-! ### Two restricted eigenvalues -/
 
-/-- If the restricted eigenvalues of a regular graph lie in `{r, s}`, then `(A - r I)(A - s I)`
-vanishes on the vectors `n u - J u`. -/
+/-- If the restricted eigenvalues of a regular graph lie in $`\{r, s\}`, then $`(A - r I)(A - s I)`
+vanishes on the vectors $`n u - J u`. -/
 private theorem IsRegularOfDegree.sub_mul_sub_mul_eq_zero (hk : G.IsRegularOfDegree k)
     (h : G.restrictedEigenvalues ⊆ {r, s}) :
     ((G.adjMatrix ℝ - r • 1) * (G.adjMatrix ℝ - s • 1)) *
@@ -98,8 +103,8 @@ private theorem IsRegularOfDegree.sub_mul_sub_mul_eq_zero (hk : G.IsRegularOfDeg
       · rw [Set.mem_singleton_iff.1 h, sub_self, mul_zero, zero_smul]
   exact congrFun hzero x
 
-/-- **The restricted eigenvalues of a regular graph lie in `{r, s}` exactly when
-`(A - r I)(A - s I)` is a multiple of the all-ones matrix.** -/
+/-- *The restricted eigenvalues of a regular graph lie in $`\{r, s\}` exactly when
+$`(A - r I)(A - s I)` is a multiple of the all-ones matrix.* -/
 theorem IsRegularOfDegree.restrictedEigenvalues_subset_pair_iff (hk : G.IsRegularOfDegree k) :
     G.restrictedEigenvalues ⊆ {r, s} ↔ ∃ c : ℝ,
       (G.adjMatrix ℝ - r • 1) * (G.adjMatrix ℝ - s • 1) =
@@ -125,8 +130,10 @@ theorem IsRegularOfDegree.restrictedEigenvalues_subset_pair_iff (hk : G.IsRegula
       simp
     simpa [hu, sub_eq_zero] using h0
 
-/-- If `(A - r I)(A - s I)` is a multiple of `J`, then `A²` is a linear combination of `A`, `I` and
-`J`, so the graph is strongly regular. -/
+/-- If $`(A - r I)(A - s I)` is a multiple of
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, then $`A^2` is a linear
+combination of $`A`, $`I` and {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`,
+so the graph is strongly regular. -/
 private theorem exists_isSRGWith_of_mul_eq_smul {c : ℝ}
     (h : (G.adjMatrix ℝ - r • 1) * (G.adjMatrix ℝ - s • 1) = c • Matrix.of (fun _ _ ↦ (1 : ℝ))) :
     ∃ k ℓ μ : ℕ, G.IsSRGWith (Fintype.card V) k ℓ μ := by
@@ -134,8 +141,9 @@ private theorem exists_isSRGWith_of_mul_eq_smul {c : ℝ}
   rw [← h, sq, sub_smul_one_mul_sub_smul_one]
   module
 
-/-- If `(A - r I)(A - s I)` is a multiple of `J` for a graph that is neither complete nor edgeless,
-then `r` is a restricted eigenvalue. -/
+/-- If $`(A - r I)(A - s I)` is a multiple of
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` for a graph that is neither
+complete nor edgeless, then {lean}`r` is a restricted eigenvalue. -/
 private theorem mem_restrictedEigenvalues_of_mul_eq_smul (htop : G ≠ ⊤) (hbot : G ≠ ⊥) {c : ℝ}
     (h : (G.adjMatrix ℝ - r • 1) * (G.adjMatrix ℝ - s • 1) = c • Matrix.of (fun _ _ ↦ (1 : ℝ))) :
     r ∈ G.restrictedEigenvalues := by
@@ -163,9 +171,9 @@ private theorem mem_restrictedEigenvalues_of_mul_eq_smul (htop : G ≠ ⊤) (hbo
     ext
     simp
 
-/-- If `(A - r I)(A - s I)` is a multiple of the all-ones matrix for a graph that is neither
-complete nor edgeless, then its restricted eigenvalues are exactly `r` and `s`. Such a graph is
-regular. -/
+/-- If $`(A - r I)(A - s I)` is a multiple of the all-ones matrix for a graph that is neither
+complete nor edgeless, then its restricted eigenvalues are exactly {lean}`r` and {lean}`s`. Such a
+graph is regular. -/
 theorem restrictedEigenvalues_eq_pair_of_mul_eq_smul (htop : G ≠ ⊤) (hbot : G ≠ ⊥) {c : ℝ}
     (h : (G.adjMatrix ℝ - r • 1) * (G.adjMatrix ℝ - s • 1) = c • Matrix.of (fun _ _ ↦ (1 : ℝ))) :
     G.restrictedEigenvalues = {r, s} := by
@@ -179,9 +187,9 @@ theorem restrictedEigenvalues_eq_pair_of_mul_eq_smul (htop : G ≠ ⊤) (hbot : 
 /-! ### Strongly regular graphs -/
 
 omit [DecidableEq V] in
-/-- **The restricted eigenvalues of a strongly regular graph** that is neither complete nor
-edgeless are the two roots `r > s` of `x² - (ℓ - μ) x - (k - μ)`
-(`SimpleGraph.IsSRGWith.srgEigenvalueS_lt_srgEigenvalueR`). -/
+/-- *The restricted eigenvalues of a strongly regular graph* that is neither complete nor
+edgeless are the two roots $`r > s` of $`x^2 - (\mathcal{l} - \mu) x - (k - \mu)`
+({name}`SimpleGraph.IsSRGWith.srgEigenvalueS_lt_srgEigenvalueR`). -/
 theorem IsSRGWith.restrictedEigenvalues_eq (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤)
     (hbot : G ≠ ⊥) :
     G.restrictedEigenvalues = {srgEigenvalueR k ℓ μ, srgEigenvalueS k ℓ μ} := by
@@ -190,11 +198,11 @@ theorem IsSRGWith.restrictedEigenvalues_eq (h : G.IsSRGWith n k ℓ μ) (htop : 
     h.adjMatrix_sub_srgEigenvalueR_mul_sub_srgEigenvalueS
       (srgDiscriminant_nonneg (h.le_of_ne_top htop))
 
-/-- **The spectrum of a strongly regular graph.** A strongly regular graph with parameters
-`(n, k, ℓ, μ)` that is neither complete nor edgeless has exactly the eigenvalues `k`,
-`r = srgEigenvalueR k ℓ μ` and `s = srgEigenvalueS k ℓ μ`. When moreover `0 < μ`, these three
-eigenvalues are distinct: `s < r < k` (`IsSRGWith.srgEigenvalueS_lt_srgEigenvalueR`,
-`IsSRGWith.srgEigenvalueR_lt`). -/
+/-- *The spectrum of a strongly regular graph.* A strongly regular graph with parameters
+$`(n, k, \mathcal{l}, \mu)` that is neither complete nor edgeless has exactly the eigenvalues
+{lean}`k`, {forward_lean}`r = srgEigenvalueR k ℓ μ` and {forward_lean}`s = srgEigenvalueS k ℓ μ`.
+When moreover $`0 < \mu`, these three eigenvalues are distinct: $`s < r < k`
+({name}`IsSRGWith.srgEigenvalueS_lt_srgEigenvalueR`, {name}`IsSRGWith.srgEigenvalueR_lt`). -/
 theorem IsSRGWith.spectrum_adjMatrix (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤) (hbot : G ≠ ⊥) :
     spectrum ℝ (G.adjMatrix ℝ) = {(k : ℝ), srgEigenvalueR k ℓ μ, srgEigenvalueS k ℓ μ} := by
   obtain ⟨v, -, -⟩ := ne_bot_iff_exists_adj.1 hbot
@@ -215,7 +223,7 @@ theorem IsRegularOfDegree.exists_isSRGWith_of_restrictedEigenvalues_subset
   exact ⟨ℓ, μ, hG⟩
 
 omit [DecidableEq V] in
-/-- **The spectral characterization of strongly regular graphs.** A regular graph that is neither
+/-- *The spectral characterization of strongly regular graphs.* A regular graph that is neither
 complete nor edgeless is strongly regular exactly when it has two restricted eigenvalues. -/
 theorem exists_isSRGWith_iff_ncard_restrictedEigenvalues (hk : G.IsRegularOfDegree k)
     (htop : G ≠ ⊤) (hbot : G ≠ ⊥) :
@@ -226,7 +234,7 @@ theorem exists_isSRGWith_iff_ncard_restrictedEigenvalues (hk : G.IsRegularOfDegr
   · obtain ⟨r, s, -, hrs⟩ := Set.ncard_eq_two.1 h
     exact hk.exists_isSRGWith_of_restrictedEigenvalues_subset hrs.subset
 
-/-- **Three eigenvalues.** A connected regular graph with exactly three distinct adjacency
+/-- *Three eigenvalues.* A connected regular graph with exactly three distinct adjacency
 eigenvalues is strongly regular. -/
 theorem exists_isSRGWith_of_card_toFinset_adjSpectrum (hc : G.Connected)
     (hk : G.IsRegularOfDegree k) (h3 : G.adjSpectrum.toFinset.card = 3) :

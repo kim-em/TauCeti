@@ -8,36 +8,41 @@ module
 public import TauCeti.Computability.Priority.Injury.Basic
 public import TauCeti.Computability.RE
 import Mathlib.Computability.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effectivity of the injury objects
 
-Let a finite-injury construction enumerate `A` in finite stages, with restraints `r e s`. When
-membership `x ∈ A s` is decidable by a computable procedure, uniformly in `s` and `x`, and the
-restraint `r e s` is computable from `e` and `s`, the injury objects of
-`TauCeti.Computability.Priority.Injury.Basic` are effective, uniformly in the requirement `e`:
+Let a finite-injury construction enumerate $`A` in finite stages, with restraints $`r(e, s)`. When
+membership $`x \in A s` is decidable by a computable procedure, uniformly in $`s` and $`x`, and the
+restraint $`r(e, s)` is computable from $`e` and $`s`, the injury objects of
+{module}`TauCeti.Computability.Priority.Injury.Basic` are effective, uniformly in the requirement
+$`e`:
 
 * the injury events, and hence the membership relation of each injury batch, are computable;
 * whether an injury batch is nonempty is computable: an injuring number lies at or below the
   active restraint, so a bounded search suffices;
 * the injury stages are therefore computable;
-* the injury set `I_e` is c.e.: a number is in it when it injures `e` at some stage.
+* the injury set $`I_e` is c.e.: a number is in it when it injures $`e` at some stage.
 
-The injury set is in general not computable uniformly in `e`: for a computable enumeration of the
-halting set and the constant restraint `r e s = some e`, the injury set of `e` is the halting set
-cut off at `e`, and the diagonal query `e ∈ I_e` would decide the halting set.
+The injury set is in general not computable uniformly in $`e`: for a computable enumeration of the
+halting set and the constant restraint $`r(e, s) = \operatorname{some}(e)`, the injury set of $`e`
+is the halting set cut off at $`e`, and the diagonal query $`e \in I_e` would decide the halting
+set.
 
 ## Main results
 
-* `TauCeti.Priority.computablePred_mem_injuryEvents`: the injury events are computable.
-* `TauCeti.Priority.computablePred_injuriesAt_nonempty`: nonemptiness of injury batches is
+* {forward}`TauCeti.Priority.computablePred_mem_injuryEvents`: the injury events are computable.
+* {forward}`TauCeti.Priority.computablePred_injuriesAt_nonempty`: nonemptiness of injury batches is
   computable.
-* `TauCeti.Priority.computablePred_mem_injuryStages`: the injury stages are computable.
-* `TauCeti.Priority.rePred_mem_injurySet`: the injury sets are c.e.
+* {forward}`TauCeti.Priority.computablePred_mem_injuryStages`: the injury stages are computable.
+* {forward}`TauCeti.Priority.rePred_mem_injurySet`: the injury sets are c.e.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.1.
 -/
 
 public section
@@ -50,7 +55,7 @@ namespace Priority
 
 variable {A : ℕ → Finset ℕ} {r : ℕ → ℕ → Option ℕ}
 
-/-- **The injury events are computable**, uniformly in the requirement, when membership in the
+/-- *The injury events are computable*, uniformly in the requirement, when membership in the
 stages and the restraints are computable. -/
 theorem computablePred_mem_injuryEvents (hA : ComputablePred fun p : ℕ × ℕ => p.2 ∈ A p.1)
     (hr : Computable₂ r) : ComputablePred fun p : ℕ × ℕ × ℕ => p.2 ∈ injuryEvents A r p.1 := by
@@ -66,7 +71,7 @@ theorem computablePred_mem_injuryEvents (hA : ComputablePred fun p : ℕ × ℕ 
         (Primrec.nat_le.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst)) Primrec.snd))
   exact (hnew.and (hold.not.and hle)).of_eq fun p => by simp
 
-/-- **Nonemptiness of the injury batches is computable**, uniformly in the requirement and the
+/-- *Nonemptiness of the injury batches is computable*, uniformly in the requirement and the
 stage, when membership in the stages and the restraints are computable. -/
 theorem computablePred_injuriesAt_nonempty (hA : ComputablePred fun p : ℕ × ℕ => p.2 ∈ A p.1)
     (hr : Computable₂ r) : ComputablePred fun p : ℕ × ℕ => (injuriesAt A r p.1 p.2).Nonempty := by
@@ -82,7 +87,7 @@ theorem computablePred_injuriesAt_nonempty (hA : ComputablePred fun p : ℕ × �
     ⟨fun p : ℕ × ℕ => (p, (r p.1 p.2).elim 0 (· + 1)), Computable.id.pair hbound,
       fun _ => injuriesAt_nonempty_iff⟩ hsearch)
 
-/-- **The injury stages are computable**, uniformly in the requirement, when membership in the
+/-- *The injury stages are computable*, uniformly in the requirement, when membership in the
 stages and the restraints are computable. -/
 theorem computablePred_mem_injuryStages (hA : ComputablePred fun p : ℕ × ℕ => p.2 ∈ A p.1)
     (hr : Computable₂ r) : ComputablePred fun p : ℕ × ℕ => p.2 ∈ injuryStages A r p.1 := by
@@ -95,7 +100,7 @@ theorem computablePred_mem_injuryStages (hA : ComputablePred fun p : ℕ × ℕ 
   refine (hpos.and hprev).of_eq fun ⟨e, t⟩ => ?_
   cases t <;> simp
 
-/-- **The injury sets are c.e.**, uniformly in the requirement, when membership in the stages and
+/-- *The injury sets are c.e.*, uniformly in the requirement, when membership in the stages and
 the restraints are computable. They need not be computable uniformly in the requirement. -/
 theorem rePred_mem_injurySet (hA : ComputablePred fun p : ℕ × ℕ => p.2 ∈ A p.1)
     (hr : Computable₂ r) : REPred fun p : ℕ × ℕ => p.2 ∈ injurySet A r p.1 :=

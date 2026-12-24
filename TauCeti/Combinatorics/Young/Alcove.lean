@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Combinatorics.Young.StandardTableau.Initial
 
+set_option doc.verso true
+
 /-!
 # Admissible Young paths in a Hecke alcove
 
-The `(k, l)` Young alcove consists of diagrams with at most `k` rows and first-to-last
-row difference at most `l - k`. An admissible standard tableau records a path that stays
+The $`(k, l)` Young alcove consists of diagrams with at most $`k` rows and first-to-last
+row difference at most $`l - k`. An admissible standard tableau records a path that stays
 in this alcove at every stage, including its endpoint. An admissible endpoint alone does
 not make every tableau admissible.
 
-For `k < l`, every alcove diagram has an admissible path: read its columns in order.
+For $`k < l`, every alcove diagram has an admissible path: read its columns in order.
 During the full-height columns a prefix has row difference at most one; afterwards its
 last row already has its final length. This gives occurrence of every reduced alcove
 label as well, without using generic Hecke projectors at a root of unity.
 
 ## References
 
-* H. Wenzl, *Hecke algebras of type A_n and subfactors*, Invent. Math. 92 (1988),
+* H. Wenzl, _Hecke algebras of type $`A_n` and subfactors_, Invent. Math. 92 (1988),
   349–383, Section 3, for the admissible Young paths.
 -/
 
@@ -30,8 +32,8 @@ public section
 
 namespace YoungDiagram
 
-/-- Membership in the `(k, l)` Young alcove for the root-of-unity Hecke path model.
-Rows are numbered from zero, so the last of the `k` rows has index `k - 1`. -/
+/-- Membership in the $`(k, l)` Young alcove for the root-of-unity Hecke path model.
+Rows are numbered from zero, so the last of the {lean}`k` rows has index $`k - 1`. -/
 def IsHeckeAdmissible (μ : YoungDiagram) (k l : ℕ) : Prop :=
   μ.colLen 0 ≤ k ∧ μ.rowLen 0 ≤ μ.rowLen (k - 1) + (l - k)
 
@@ -46,9 +48,9 @@ theorem isHeckeAdmissible_iff (μ : YoungDiagram) (k l : ℕ) :
 theorem isHeckeAdmissible_bot (k l : ℕ) : (⊥ : YoungDiagram).IsHeckeAdmissible k l := by
   simp [isHeckeAdmissible_iff]
 
-/-- If `μ` and `ν` have at most `k` rows and `ν` is obtained from `μ` by adding `d` columns
-of height `k` (`ν.rowLen i = μ.rowLen i + d` for `i < k`), then `ν` lies in the `(k, l)`
-alcove exactly when `μ` does. -/
+/-- If {lean}`μ` and {lean}`ν` have at most {lean}`k` rows and {lean}`ν` is obtained from {lean}`μ`
+by adding {lean}`d` columns of height {lean}`k` ({lean}`∀ i < k, ν.rowLen i = μ.rowLen i + d` for
+$`i < k`), then {lean}`ν` lies in the $`(k, l)` alcove exactly when {lean}`μ` does. -/
 theorem isHeckeAdmissible_iff_of_rowLen_eq_add {μ ν : YoungDiagram} {k l d : ℕ}
     (hμ : μ.colLen 0 ≤ k) (hν : ν.colLen 0 ≤ k)
     (h : ∀ i < k, ν.rowLen i = μ.rowLen i + d) :
@@ -67,7 +69,7 @@ namespace TauCeti.StandardYoungTableau
 variable {μ : YoungDiagram} {k l : ℕ}
 
 /-- A standard tableau is an admissible Hecke path when its endpoint and every strict
-initial diagram belong to the `(k, l)` Young alcove. -/
+initial diagram belong to the $`(k, l)` Young alcove. -/
 def IsHeckeAdmissible (T : StandardYoungTableau μ) (k l : ℕ) : Prop :=
   μ.IsHeckeAdmissible k l ∧ ∀ i : Fin μ.card, (T.initialDiagram i).IsHeckeAdmissible k l
 

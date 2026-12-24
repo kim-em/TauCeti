@@ -8,16 +8,19 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplacian eigenvalues of the complement
 
-On a graph with `n > 0` vertices, the decreasing Laplacian spectrum of the complement is
-`n - νₙ₋₁, …, n - ν₁, 0`, where the `νᵢ` are the decreasing Laplacian eigenvalues of the
-original graph (`SimpleGraph.lapEigenvalues_compl`); as a multiset, it is `0` together with
-`n - ν` for the Laplacian eigenvalues `ν` of the original graph with one `0` removed
-(`SimpleGraph.lapSpectrum_compl`). The largest Laplacian eigenvalue of the original graph is
-bounded by `n`, with equality exactly when its complement is disconnected.
+On a graph with $`n > 0` vertices, the decreasing Laplacian spectrum of the complement is
+$`n - \nu_{n-1}, \ldots, n - \nu_1, 0`, where the $`\nu_i` are the decreasing Laplacian eigenvalues
+of the original graph ({forward}`SimpleGraph.lapEigenvalues_compl`); as a multiset, it is $`0`
+together with $`n - \nu` for the Laplacian eigenvalues $`\nu` of the original graph with one $`0`
+removed ({forward}`SimpleGraph.lapSpectrum_compl`). The largest Laplacian eigenvalue of the original
+graph is bounded by $`n`, with equality exactly when its complement is disconnected.
 
 The proof adds the all-ones matrix to the complement Laplacian, then uses rank-one interlacing
 and equality of the sums of the corresponding eigenvalues after removing one entry from each
@@ -25,7 +28,7 @@ list.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   §1.3.2 and §3.9.
 -/
 
@@ -37,8 +40,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The Laplacian spectrum of the complement without its final zero, indexed by
-`castSucc` into the complement's spectrum and by reversed `succ` into the original spectrum. -/
+/-- The Laplacian spectrum of the complement without its final zero, indexed by {name}`Fin.castSucc`
+into the complement's spectrum and by reversed {name}`Fin.succ` into the original spectrum. -/
 private theorem lapEigenvalues_compl_castSucc {m : ℕ} (hm : Fintype.card V = m + 1)
     (k : Fin m) :
     Gᶜ.lapEigenvalues (k.castSucc.cast hm.symm) =
@@ -136,8 +139,8 @@ theorem largestLapEigenvalue_eq_card_iff_not_connected_compl [Nonempty V] :
     simp [(G.largestLapEigenvalue_lt_card_of_lt_two (by omega)).ne,
       Connected.of_subsingleton (G := Gᶜ)]
 
-/-- On a nonempty vertex type, the Laplacian spectrum of the complement consists of `0` and of
-`n - ν` for the Laplacian eigenvalues `ν` of `G` with one `0` removed (Brouwer–Haemers,
+/-- On a nonempty vertex type, the Laplacian spectrum of the complement consists of $`0` and of
+$`n - \nu` for the Laplacian eigenvalues $`\nu` of {lean}`G` with one $`0` removed (Brouwer–Haemers,
 §1.3.2). -/
 theorem lapSpectrum_compl [Nonempty V] :
     Gᶜ.lapSpectrum = 0 ::ₘ (G.lapSpectrum.erase 0).map (fun ν : ℝ ↦ Fintype.card V - ν) := by

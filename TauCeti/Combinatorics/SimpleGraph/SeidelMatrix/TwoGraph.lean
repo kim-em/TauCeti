@@ -13,46 +13,55 @@ import Mathlib.Algebra.Module.Torsion.Pi
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Eigenspace.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular two-graphs and the Seidel matrix
 
-The square of the Seidel matrix `S` of a graph `G` on `n` vertices counts odd triples. Its
-diagonal entries are `n - 1`. For distinct vertices `u` and `v`, a third vertex `w` contributes
-the product `S u w * S w v`, which is `S u v` or `-S u v` according as `{u, v, w}` spans an even or
-an odd number of edges. Hence `(S * S) u v = (n - 2 - 2 a(u, v)) * S u v`, where `a(u, v)` is the
-number of odd triples containing `u` and `v`.
+The square of the Seidel matrix $`S` of a graph $`G` on $`n` vertices counts odd triples. Its
+diagonal entries are $`n - 1`. For distinct vertices $`u` and $`v`, a third vertex $`w` contributes
+the product $`S(u, w) \cdot S(w, v)`, which is $`S(u, v)` or $`-S(u, v)` according as $`\{u, v, w\}`
+spans an even or an odd number of edges. Hence
+$`(S \cdot S)(u, v) = (n - 2 - 2 a(u, v)) \cdot S(u, v)`, where $`a(u, v)` is the number of odd
+triples containing $`u` and $`v`.
 
-Consequently the two-graph of odd triples of `G` is regular of degree `a`, every pair of distinct
-vertices lying in exactly `a` odd triples, exactly when `S * S = (n - 1) I + (n - 2 - 2a) S`. The
-two-graph is regular of some degree exactly when the real Seidel matrix is annihilated by a
-quadratic `(S - ρ₁ I) (S - ρ₂ I)`. For `n ≥ 2` the two numbers `ρ₁` and `ρ₂` are then exactly
-the eigenvalues of `S`, with `ρ₁ + ρ₂ = n - 2 - 2a` and `ρ₁ ρ₂ = 1 - n`. Since `1 - n < 0`, over
-`ℝ` (or any ordered ring) they are distinct, so `S` has exactly two eigenvalues.
+Consequently the two-graph of odd triples of $`G` is regular of degree $`a`, every pair of distinct
+vertices lying in exactly $`a` odd triples, exactly when
+$`S \cdot S = (n - 1)(I) + (n - 2 - 2a)(S)`. The two-graph is regular of some degree exactly when
+the real Seidel matrix is annihilated by a quadratic $`(S - \rho_1 I) (S - \rho_2 I)`. For
+$`n \ge 2` the two numbers $`\rho_1` and $`\rho_2` are then exactly the eigenvalues of $`S`, with
+$`\rho_1 + \rho_2 = n - 2 - 2a` and $`\rho_1 \rho_2 = 1 - n`. Since $`1 - n < 0`, over $`\mathbb{R}`
+(or any ordered ring) they are distinct, so $`S` has exactly two eigenvalues.
 
 ## Main results
 
-* `SimpleGraph.seidelMatrix_mul_self_apply_self`, `SimpleGraph.seidelMatrix_mul_self_apply_of_ne`:
-  the entries of `S * S` in terms of `n` and the numbers of odd triples through pairs.
-* `SimpleGraph.seidelMatrix_mul_self_apply_eq_mul_iff`: for distinct `u` and `v`,
-  `(S * S) u v = c * S u v` exactly when `c = n - 2 - 2 a(u, v)`.
-* `SimpleGraph.isRegularTwoGraph_oddTripleSet_iff_seidelMatrix_mul_self_eq`: the two-graph of `G`
-  is regular of degree `a` exactly when `S * S = (n - 1) I + (n - 2 - 2a) S`.
-* `SimpleGraph.add_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero`,
-  `SimpleGraph.mul_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero`: if
-  `(S - ρ₁ I) (S - ρ₂ I) = 0`, then `ρ₁ + ρ₂ = n - 2 - 2 a(u, v)` for all distinct `u`, `v`, and
-  `ρ₁ ρ₂ = 1 - n` when there is a vertex.
-* `SimpleGraph.seidelMatrix_ne_smul_one`: for `n ≥ 2`, `S` is not a multiple of the identity.
-* `SimpleGraph.hasEigenvalue_mulVecLin_seidelMatrix_iff`: for `n ≥ 2`, the eigenvalues of a Seidel
-  matrix annihilated by `(S - ρ₁ I) (S - ρ₂ I)` are exactly `ρ₁` and `ρ₂`.
-* `SimpleGraph.ne_of_seidelMatrix_sub_smul_one_mul_eq_zero`: over an ordered ring, for `n ≥ 2`,
-  `ρ₁ ≠ ρ₂`, so these are two distinct eigenvalues.
-* `SimpleGraph.exists_isRegularTwoGraph_oddTripleSet_iff`: the two-graph of `G` is regular of some
-  degree exactly when `(S - ρ₁ I) (S - ρ₂ I) = 0` for some real numbers `ρ₁`, `ρ₂`.
+* {forward}`SimpleGraph.seidelMatrix_mul_self_apply_self`,
+  {forward}`SimpleGraph.seidelMatrix_mul_self_apply_of_ne`: the entries of $`S \cdot S` in terms of
+  $`n` and the numbers of odd triples through pairs.
+* {forward}`SimpleGraph.seidelMatrix_mul_self_apply_eq_mul_iff`: for distinct $`u` and $`v`,
+  $`(S \cdot S)(u, v) = c \cdot S(u, v)` exactly when $`c = n - 2 - 2 a(u, v)`.
+* {forward}`SimpleGraph.isRegularTwoGraph_oddTripleSet_iff_seidelMatrix_mul_self_eq`: the two-graph
+  of $`G` is regular of degree $`a` exactly when $`S \cdot S = (n - 1)(I) + (n - 2 - 2a)(S)`.
+* {forward}`SimpleGraph.add_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero`,
+  {forward}`SimpleGraph.mul_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero`: if
+  $`(S - \rho_1 I) (S - \rho_2 I) = 0`, then $`\rho_1 + \rho_2 = n - 2 - 2 a(u, v)` for all distinct
+  $`u`, $`v`, and $`\rho_1 \rho_2 = 1 - n` when there is a vertex.
+* {forward}`SimpleGraph.seidelMatrix_ne_smul_one`: for $`n \ge 2`, $`S` is not a multiple of the
+  identity.
+* {forward}`SimpleGraph.hasEigenvalue_mulVecLin_seidelMatrix_iff`: for $`n \ge 2`, the eigenvalues
+  of a Seidel matrix annihilated by $`(S - \rho_1 I) (S - \rho_2 I)` are exactly $`\rho_1` and
+  $`\rho_2`.
+* {forward}`SimpleGraph.ne_of_seidelMatrix_sub_smul_one_mul_eq_zero`: over an ordered ring, for
+  $`n \ge 2`, $`\rho_1 \ne \rho_2`, so these are two distinct eigenvalues.
+* {forward}`SimpleGraph.exists_isRegularTwoGraph_oddTripleSet_iff`: the two-graph of $`G` is regular
+  of some degree exactly when $`(S - \rho_1 I) (S - \rho_2 I) = 0` for some real numbers $`\rho_1`,
+  $`\rho_2`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of graphs*, Springer, 2012, §10.2, Theorem 10.3.1 (i)
+* A. E. Brouwer, W. H. Haemers, _Spectra of graphs_, Springer, 2012, §10.2, Theorem 10.3.1 (i)
   and (ii), and the remark after Proposition 10.1.1.
 -/
 
@@ -69,8 +78,8 @@ section Ring
 
 variable [Ring R]
 
-/-- The diagonal entries of the square of the Seidel matrix of a graph on `n` vertices are
-`n - 1`. -/
+/-- The diagonal entries of the square of the Seidel matrix of a graph on $`n` vertices are
+$`n - 1`. -/
 @[simp]
 theorem seidelMatrix_mul_self_apply_self (v : V) :
     (G.seidelMatrix R * G.seidelMatrix R) v v = Fintype.card V - 1 := by
@@ -83,8 +92,9 @@ theorem seidelMatrix_mul_self_apply_self (v : V) :
   simp [Finset.filter_ne', Nat.cast_sub (Fintype.card_pos_iff.mpr ⟨v⟩)]
 
 omit [Fintype V] in
-/-- For a third vertex `w`, the product `S u w * S w v` is `S u v` or `-S u v` according as
-`{u, v, w}` spans an even or an odd number of edges, and it is `0` when `w` is `u` or `v`. -/
+/-- For a third vertex {lean}`w`, the product $`S(u, w) \cdot S(w, v)` is $`S(u, v)` or $`-S(u, v)`
+according as $`\{u, v, w\}` spans an even or an odd number of edges, and it is $`0` when {lean}`w`
+is {lean}`u` or {lean}`v`. -/
 private theorem seidelMatrix_apply_mul_seidelMatrix_apply {u v : V} (huv : u ≠ v) (w : V) :
     G.seidelMatrix R u w * G.seidelMatrix R w v =
       ((if w ≠ u ∧ w ≠ v then 1 else 0) -
@@ -101,9 +111,9 @@ private theorem seidelMatrix_apply_mul_seidelMatrix_apply {u v : V} (huv : u ≠
     simp [huv, hwu, hwv, hwu', h₁, h₂, h₃, G.adj_comm w v, xor_def] <;>
     norm_num
 
-/-- For distinct vertices `u` and `v` of a graph on `n` vertices, the entry of the square of the
-Seidel matrix at `(u, v)` is `(n - 2 - 2 a) S u v`, where `a` is the number of odd triples
-containing `u` and `v`. -/
+/-- For distinct vertices {lean}`u` and {lean}`v` of a graph on $`n` vertices, the entry of the
+square of the Seidel matrix at $`(u, v)` is $`(n - 2 - 2 a) S(u, v)`, where $`a` is the number of
+odd triples containing {lean}`u` and {lean}`v`. -/
 theorem seidelMatrix_mul_self_apply_of_ne {u v : V} (huv : u ≠ v) :
     (G.seidelMatrix R * G.seidelMatrix R) u v =
       ((Fintype.card V : R) - 2 - 2 * {t ∈ G.oddTripleSet | u ∈ t ∧ v ∈ t}.ncard) *
@@ -119,9 +129,9 @@ theorem seidelMatrix_mul_self_apply_of_ne {u v : V} (huv : u ≠ v) :
     ← Finset.sum_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_boole, hcard,
     G.ncard_sep_oddTripleSet_mem_and_mem huv, Nat.cast_sub hn, Nat.cast_ofNat]
 
-/-- For distinct vertices `u` and `v` of a graph on `n` vertices, the entry of the square of the
-Seidel matrix at `(u, v)` is `c * S u v` exactly when `c = n - 2 - 2 a`, where `a` is the number of
-odd triples containing `u` and `v`. -/
+/-- For distinct vertices {lean}`u` and {lean}`v` of a graph on $`n` vertices, the entry of the
+square of the Seidel matrix at $`(u, v)` is $`c \cdot S(u, v)` exactly when $`c = n - 2 - 2 a`,
+where $`a` is the number of odd triples containing {lean}`u` and {lean}`v`. -/
 theorem seidelMatrix_mul_self_apply_eq_mul_iff {u v : V} (huv : u ≠ v) {c : R} :
     (G.seidelMatrix R * G.seidelMatrix R) u v = c * G.seidelMatrix R u v ↔
       c = (Fintype.card V : R) - 2 - 2 * {t ∈ G.oddTripleSet | u ∈ t ∧ v ∈ t}.ncard := by
@@ -140,8 +150,8 @@ theorem seidelMatrix_ne_smul_one [Nontrivial R] (hn : 1 < Fintype.card V) (ρ : 
   rw [Matrix.smul_apply, Matrix.one_apply_ne huv, smul_zero] at huv'
   exact (G.isUnit_seidelMatrix_apply_of_ne R huv).ne_zero huv'
 
-/-- If the two-graph of a graph on `n` vertices is regular of degree `a`, then its Seidel matrix
-satisfies `S * S = (n - 1) I + (n - 2 - 2a) S`. -/
+/-- If the two-graph of a graph on $`n` vertices is regular of degree {lean}`a`, then its Seidel
+matrix satisfies $`S \cdot S = (n - 1)(I) + (n - 2 - 2a)(S)`. -/
 theorem seidelMatrix_mul_self_eq_of_isRegularTwoGraph {a : ℕ}
     (ha : TauCeti.IsRegularTwoGraph G.oddTripleSet a) :
     G.seidelMatrix R * G.seidelMatrix R =
@@ -153,8 +163,8 @@ theorem seidelMatrix_mul_self_eq_of_isRegularTwoGraph {a : ℕ}
   · rw [seidelMatrix_mul_self_apply_of_ne R G huv, TauCeti.isRegularTwoGraph_iff.mp ha u v huv]
     simp [Matrix.one_apply_ne huv]
 
-/-- The two-graph of odd triples of a graph on `n` vertices is regular of degree `a` exactly when
-its Seidel matrix satisfies `S * S = (n - 1) I + (n - 2 - 2a) S`, over any ring of
+/-- The two-graph of odd triples of a graph on $`n` vertices is regular of degree {lean}`a` exactly
+when its Seidel matrix satisfies $`S \cdot S = (n - 1)(I) + (n - 2 - 2a)(S)`, over any ring of
 characteristic zero. -/
 theorem isRegularTwoGraph_oddTripleSet_iff_seidelMatrix_mul_self_eq [CharZero R] {a : ℕ} :
     TauCeti.IsRegularTwoGraph G.oddTripleSet a ↔
@@ -174,10 +184,11 @@ section CommRing
 
 variable {R G} [CommRing R] {ρ₁ ρ₂ : R}
 
-/-- If the Seidel matrix of a graph on `n` vertices is annihilated by `(S - ρ₁ I) (S - ρ₂ I)`, then
-`ρ₁ + ρ₂ = n - 2 - 2 a` for any two distinct vertices `u` and `v`, where `a` is the number of odd
-triples containing them. When `R` has characteristic zero, as `ℝ` does, it follows that the
-two-graph of odd triples is regular; see `exists_isRegularTwoGraph_oddTripleSet_iff`. -/
+/-- If the Seidel matrix of a graph on $`n` vertices is annihilated by
+$`(S - \rho_1 I) (S - \rho_2 I)`, then $`\rho_1 + \rho_2 = n - 2 - 2 a` for any two distinct
+vertices {lean}`u` and {lean}`v`, where $`a` is the number of odd triples containing them. When
+{lean}`R` has characteristic zero, as $`\mathbb{R}` does, it follows that the two-graph of odd
+triples is regular; see {forward}`exists_isRegularTwoGraph_oddTripleSet_iff`. -/
 theorem add_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero
     (h : (G.seidelMatrix R - ρ₁ • 1) * (G.seidelMatrix R - ρ₂ • 1) = 0) {u v : V} (huv : u ≠ v) :
     ρ₁ + ρ₂ = (Fintype.card V : R) - 2 - 2 * {t ∈ G.oddTripleSet | u ∈ t ∧ v ∈ t}.ncard := by
@@ -185,8 +196,8 @@ theorem add_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero
   simpa only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_ne huv, smul_eq_mul,
     mul_zero, sub_zero, seidelMatrix_mul_self_apply_eq_mul_iff R G huv] using huv'
 
-/-- If the Seidel matrix of a graph on `n ≥ 1` vertices is annihilated by
-`(S - ρ₁ I) (S - ρ₂ I)`, then `ρ₁ ρ₂ = 1 - n`. -/
+/-- If the Seidel matrix of a graph on $`n \ge 1` vertices is annihilated by
+$`(S - \rho_1 I) (S - \rho_2 I)`, then $`\rho_1 \rho_2 = 1 - n`. -/
 theorem mul_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero [Nonempty V]
     (h : (G.seidelMatrix R - ρ₁ • 1) * (G.seidelMatrix R - ρ₂ • 1) = 0) :
     ρ₁ * ρ₂ = 1 - Fintype.card V := by
@@ -197,8 +208,8 @@ theorem mul_eq_of_seidelMatrix_sub_smul_one_mul_eq_zero [Nonempty V]
   linear_combination hv
 
 /-- On at least two vertices, the eigenvalues of a Seidel matrix annihilated by
-`(S - ρ₁ I) (S - ρ₂ I)` are exactly `ρ₁` and `ρ₂`: a Seidel matrix on two or more vertices is not a
-multiple of the identity. -/
+$`(S - \rho_1 I) (S - \rho_2 I)` are exactly {lean}`ρ₁` and {lean}`ρ₂`: a Seidel matrix on two or
+more vertices is not a multiple of the identity. -/
 theorem hasEigenvalue_mulVecLin_seidelMatrix_iff [IsDomain R] (hn : 1 < Fintype.card V)
     (h : (G.seidelMatrix R - ρ₁ • 1) * (G.seidelMatrix R - ρ₂ • 1) = 0) {θ : R} :
     Module.End.HasEigenvalue (G.seidelMatrix R).mulVecLin θ ↔ θ = ρ₁ ∨ θ = ρ₂ := by
@@ -209,8 +220,9 @@ theorem hasEigenvalue_mulVecLin_seidelMatrix_iff [IsDomain R] (hn : 1 < Fintype.
   simpa [Module.End.one_eq_id, Module.End.mul_eq_comp] using congr(mulVecLin $h)
 
 /-- Over an ordered ring, a Seidel matrix on at least two vertices annihilated by
-`(S - ρ₁ I) (S - ρ₂ I)` has `ρ₁ ≠ ρ₂`, since `ρ₁ ρ₂ = 1 - n < 0`. Together with
-`hasEigenvalue_mulVecLin_seidelMatrix_iff`, it then has exactly two distinct eigenvalues. -/
+$`(S - \rho_1 I) (S - \rho_2 I)` has $`\rho_1 \ne \rho_2`, since $`\rho_1 \rho_2 = 1 - n < 0`.
+Together with {name}`hasEigenvalue_mulVecLin_seidelMatrix_iff`, it then has exactly two distinct
+eigenvalues. -/
 theorem ne_of_seidelMatrix_sub_smul_one_mul_eq_zero [LinearOrder R] [IsStrictOrderedRing R]
     (hn : 1 < Fintype.card V)
     (h : (G.seidelMatrix R - ρ₁ • 1) * (G.seidelMatrix R - ρ₂ • 1) = 0) : ρ₁ ≠ ρ₂ := by
@@ -223,9 +235,10 @@ theorem ne_of_seidelMatrix_sub_smul_one_mul_eq_zero [LinearOrder R] [IsStrictOrd
 end CommRing
 
 /-- The two-graph of odd triples of a graph is regular of some degree exactly when its real Seidel
-matrix `S` satisfies `(S - ρ₁ I) (S - ρ₂ I) = 0` for some real numbers `ρ₁` and `ρ₂`. For at
-least two vertices, `ρ₁` and `ρ₂` are then the two distinct eigenvalues of `S`; see
-`hasEigenvalue_mulVecLin_seidelMatrix_iff` and `ne_of_seidelMatrix_sub_smul_one_mul_eq_zero`. -/
+matrix $`S` satisfies $`(S - \rho_1 I) (S - \rho_2 I) = 0` for some real numbers $`\rho_1` and
+$`\rho_2`. For at least two vertices, $`\rho_1` and $`\rho_2` are then the two distinct eigenvalues
+of $`S`; see {name}`hasEigenvalue_mulVecLin_seidelMatrix_iff` and
+{name}`ne_of_seidelMatrix_sub_smul_one_mul_eq_zero`. -/
 theorem exists_isRegularTwoGraph_oddTripleSet_iff :
     (∃ a, TauCeti.IsRegularTwoGraph G.oddTripleSet a) ↔
       ∃ ρ₁ ρ₂ : ℝ, (G.seidelMatrix ℝ - ρ₁ • 1) * (G.seidelMatrix ℝ - ρ₂ • 1) = 0 := by

@@ -12,29 +12,33 @@ import TauCeti.Computability.SingleOracle.Combinators
 import TauCeti.Computability.SingleOracle.Domain
 import TauCeti.Computability.SingleOracle.Relative
 import TauCeti.Computability.SingleOracle.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first existential level of the arithmetical hierarchy
 
-A predicate on any primitive-codable type is Σ⁰₁ relative to `Z` exactly when it is the domain
-of a partial function recursive in `Z`. The forward implication searches the total Boolean matrix;
+A predicate on any primitive-codable type is Σ⁰₁ relative to $`Z` exactly when it is the domain
+of a partial function recursive in $`Z`. The forward implication searches the total Boolean matrix;
 the reverse implication uses finite successful computations of an oracle program. Totality of the
 oracle is essential to computing bounded simulation.
 
-This gives the ordinary characterization by `REPred` at the empty oracle, the index and
-partial-range presentations (`TauCeti.ArithmeticalHierarchy.isSigma_one_iff_exists_code`,
-`TauCeti.ArithmeticalHierarchy.isSigma_one_iff_exists_recursiveIn_ran`), the arithmetic-trace
-presentation (`TauCeti.ArithmeticalHierarchy.isSigma_one_iff_exists_validTrace`), closure of
-relative `Σ⁰₁` sets under partial preimages (`RecursiveIn.isSigma_one_mem_preimage`), ranges
-(`RecursiveIn.isSigma_one_mem_ran`, `ComputableIn.isSigma_one_mem_range`), and partial and total
-images (`RecursiveIn.isSigma_one_mem_image`, `ComputableIn.isSigma_one_mem_image`), and one-one
-and many-one completeness of the relative jump `Z'` and its complement `(Z')ᶜ` for `Σ⁰₁` and
-`Π⁰₁` predicates. No program index is extracted computably from a semantic pointclass-membership
-proof.
+This gives the ordinary characterization by {name}`REPred` at the empty oracle, the index and
+partial-range presentations ({forward}`TauCeti.ArithmeticalHierarchy.isSigma_one_iff_exists_code`,
+{forward}`TauCeti.ArithmeticalHierarchy.isSigma_one_iff_exists_recursiveIn_ran`), the
+arithmetic-trace presentation
+({forward}`TauCeti.ArithmeticalHierarchy.isSigma_one_iff_exists_validTrace`), closure of relative
+$`\Sigma^0_1` sets under partial preimages ({forward}`RecursiveIn.isSigma_one_mem_preimage`), ranges
+({forward}`RecursiveIn.isSigma_one_mem_ran`, {forward}`ComputableIn.isSigma_one_mem_range`), and
+partial and total images ({forward}`RecursiveIn.isSigma_one_mem_image`,
+{forward}`ComputableIn.isSigma_one_mem_image`), and one-one and many-one completeness of the
+relative jump $`Z'` and its complement $`(Z')^c` for $`\Sigma^0_1` and $`\Pi^0_1` predicates. No
+program index is extracted computably from a semantic pointclass-membership proof.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters III.2 and IV.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters III.2 and IV.1.
 -/
 
 public section
@@ -45,8 +49,8 @@ namespace TauCeti.ArithmeticalHierarchy
 
 variable {Z : Set ℕ} {α : Type*} [Primcodable α] {p : α → Prop}
 
-/-- An existential number quantifier over a total `Z`-computable matrix defines the domain
-of a partial function recursive in `Z`, by least-witness search. -/
+/-- An existential number quantifier over a total {lean}`Z`-computable matrix defines the domain
+of a partial function recursive in {lean}`Z`, by least-witness search. -/
 theorem IsSigma.exists_recursiveIn_domain (h : IsSigma Z 1 p) :
     ∃ f : α →. ℕ, RecursiveIn {Z.oracle} f ∧ ∀ x, p x ↔ (f x).Dom := by
   obtain ⟨b, hb, heq⟩ := isSigma_one_iff.1 h
@@ -79,7 +83,7 @@ theorem isSigma_one_dom_eval (c : Code) :
   exact ⟨fun ⟨_, k, d, hd, _⟩ => ⟨k, d, hd⟩,
     fun ⟨k, d, hd⟩ => ⟨d.output, k, d, hd, rfl⟩⟩
 
-/-- The domain of a partial function recursive in `Z` is Σ⁰₁ relative to `Z`. -/
+/-- The domain of a partial function recursive in {lean}`Z` is Σ⁰₁ relative to {lean}`Z`. -/
 theorem _root_.RecursiveIn.isSigma_one_mem_dom {β : Type*} [Primcodable β] {f : α →. β}
     (hf : RecursiveIn {Z.oracle} f) : IsSigma Z 1 (· ∈ f.Dom) := by
   unfold RecursiveIn at hf
@@ -87,7 +91,7 @@ theorem _root_.RecursiveIn.isSigma_one_mem_dom {β : Type*} [Primcodable β] {f 
   exact ((isSigma_one_dom_eval c).preimage Primrec.encode.computableIn).of_eq fun x => by
     simp [PFun.Dom, hc, encodek]
 
-/-- Halting of an oracle program with a Boolean output (`0` or `1`) is Σ⁰₁ uniformly in the
+/-- Halting of an oracle program with a Boolean output ($`0` or $`1`) is Σ⁰₁ uniformly in the
 program and input. -/
 theorem isSigma_one_eval_bool :
     IsSigma Z 1 (fun p : Code × ℕ =>
@@ -119,14 +123,14 @@ theorem isSigma_one_eval_bool :
   · rintro ⟨b, hb⟩
     exact ⟨0, encode b, hb, by cases b <;> decide, rfl⟩
 
-/-- **The first relativized Post equivalence.** Σ⁰₁ predicates relative to `Z` are exactly the
-domains of partial functions recursive in `Z`. -/
+/-- *The first relativized Post equivalence.* Σ⁰₁ predicates relative to {lean}`Z` are exactly the
+domains of partial functions recursive in {lean}`Z`. -/
 theorem isSigma_one_iff_exists_recursiveIn_domain : IsSigma Z 1 p ↔
     ∃ f : α →. ℕ, RecursiveIn {Z.oracle} f ∧ ∀ x, p x ↔ (f x).Dom :=
   ⟨IsSigma.exists_recursiveIn_domain,
     fun ⟨_, hf, heq⟩ => hf.isSigma_one_mem_dom.of_eq fun x => (heq x).symm⟩
 
-/-- Σ⁰₁ predicates relative to `Z` are exactly oracle-program domains on encoded inputs. -/
+/-- Σ⁰₁ predicates relative to {lean}`Z` are exactly oracle-program domains on encoded inputs. -/
 theorem isSigma_one_iff_exists_code : IsSigma Z 1 p ↔
     ∃ c : Code, ∀ x, p x ↔ (Code.eval Z.oracle c (encode x)).Dom := by
   constructor
@@ -139,9 +143,10 @@ theorem isSigma_one_iff_exists_code : IsSigma Z 1 p ↔
     exact ((isSigma_one_dom_eval c).preimage Primrec.encode.computableIn).of_eq
       fun x => (heq x).symm
 
-/-- **Arithmetic trace characterization of `Σ⁰₁` predicates.** A predicate on a primitive-codable
-type is `Σ⁰₁` relative to `Z` if and only if some program number admits a valid arithmetic
-computation trace relative to `Z.oracle` on encoded inputs precisely where the predicate holds. -/
+/-- *Arithmetic trace characterization of $`\Sigma^0_1` predicates.* A predicate on a
+primitive-codable type is $`\Sigma^0_1` relative to {lean}`Z` if and only if some program number
+admits a valid arithmetic computation trace relative to {lean}`Z.oracle` on encoded inputs precisely
+where the predicate holds. -/
 theorem isSigma_one_iff_exists_validTrace :
     IsSigma Z 1 p ↔ ∃ e : ℕ, ∀ x, p x ↔
       ∃ (l : ℕ) (τ : Fin (l + 1) → Code.TraceEntry),
@@ -155,8 +160,8 @@ theorem isSigma_one_iff_exists_validTrace :
     refine ⟨Denumerable.ofNat Code e, fun x => (he x).trans ?_⟩
     rw [Code.dom_eval_iff_exists_validTrace_last, Denumerable.encode_ofNat]
 
-/-- The preimage of a relative Σ⁰₁ set under a partial function recursive in `Z` is Σ⁰₁ relative
-to `Z`. -/
+/-- The preimage of a relative Σ⁰₁ set under a partial function recursive in {lean}`Z` is Σ⁰₁
+relative to {lean}`Z`. -/
 theorem _root_.RecursiveIn.isSigma_one_mem_preimage {β : Type*} [Primcodable β] {f : α →. β}
     {S : Set β} (hf : RecursiveIn {Z.oracle} f) (hS : IsSigma Z 1 (· ∈ S)) :
     IsSigma Z 1 (· ∈ f.preimage S) := by
@@ -177,7 +182,7 @@ theorem _root_.RecursiveIn.isSigma_one_mem_preimage {β : Type*} [Primcodable β
   exact ((isSigma_one_dom_eval (Z := Z) (Code.comp cS cf)).preimage
     Primrec.encode.computableIn).of_eq heq
 
-/-- The range of a partial function recursive in `Z` is Σ⁰₁ relative to `Z`. -/
+/-- The range of a partial function recursive in {lean}`Z` is Σ⁰₁ relative to {lean}`Z`. -/
 theorem _root_.RecursiveIn.isSigma_one_mem_ran {β : Type*} [Primcodable β] {f : α →. β}
     (hf : RecursiveIn {Z.oracle} f) : IsSigma Z 1 (· ∈ f.ran) := by
   unfold RecursiveIn at hf
@@ -194,8 +199,8 @@ theorem _root_.RecursiveIn.isSigma_one_mem_ran {β : Type*} [Primcodable β] {f 
   exact ((isSigma_one_dom_eval (Z := Z) (Code.rangeDom c)).preimage
     Primrec.encode.computableIn).of_eq heq
 
-/-- The image of a relative Σ⁰₁ set under a partial function recursive in `Z` is Σ⁰₁ relative to
-`Z`. -/
+/-- The image of a relative Σ⁰₁ set under a partial function recursive in {lean}`Z` is Σ⁰₁ relative
+to {lean}`Z`. -/
 theorem _root_.RecursiveIn.isSigma_one_mem_image {β : Type*} [Primcodable β] {f : α →. β}
     {S : Set α} (hf : RecursiveIn {Z.oracle} f) (hS : IsSigma Z 1 (· ∈ S)) :
     IsSigma Z 1 (· ∈ f.image S) := by
@@ -222,14 +227,14 @@ theorem _root_.RecursiveIn.isSigma_one_mem_image {β : Type*} [Primcodable β] {
   exact ((isSigma_one_dom_eval (Z := Z) (Code.imageDom cf cg)).preimage
     Primrec.encode.computableIn).of_eq heq
 
-/-- The range of a total function computable in `Z` is Σ⁰₁ relative to `Z`. -/
+/-- The range of a total function computable in {lean}`Z` is Σ⁰₁ relative to {lean}`Z`. -/
 theorem _root_.ComputableIn.isSigma_one_mem_range {β : Type*} [Primcodable β] {f : α → β}
     (hf : ComputableIn {Z.oracle} f) : IsSigma Z 1 (· ∈ Set.range f) := by
   have hf' : RecursiveIn {Z.oracle} (f : α →. β) := hf
   simpa only [PFun.ran_coe] using hf'.isSigma_one_mem_ran
 
-/-- The image of a relative Σ⁰₁ set under a total function computable in `Z` is Σ⁰₁ relative to
-`Z`. -/
+/-- The image of a relative Σ⁰₁ set under a total function computable in {lean}`Z` is Σ⁰₁ relative
+to {lean}`Z`. -/
 theorem _root_.ComputableIn.isSigma_one_mem_image {β : Type*} [Primcodable β] {f : α → β}
     {S : Set α} (hf : ComputableIn {Z.oracle} f) (hS : IsSigma Z 1 (· ∈ S)) :
     IsSigma Z 1 (· ∈ f '' S) := by
@@ -237,9 +242,9 @@ theorem _root_.ComputableIn.isSigma_one_mem_image {β : Type*} [Primcodable β] 
   exact (hf'.isSigma_one_mem_image hS).of_eq fun y => by
     simp [PFun.mem_image, PFun.coe_val, eq_comm]
 
-/-- A set in any primitive-codable type is Σ⁰₁ relative to `Z` if and only if it is the range of a
-partial function `ℕ →. α` recursive in `Z`. Unlike total range presentations, this holds for the
-empty set as well. -/
+/-- A set in any primitive-codable type is Σ⁰₁ relative to {lean}`Z` if and only if it is the range
+of a partial function {lean}`ℕ →. α` recursive in {lean}`Z`. Unlike total range presentations, this
+holds for the empty set as well. -/
 theorem isSigma_one_iff_exists_recursiveIn_ran {S : Set α} :
     IsSigma Z 1 (· ∈ S) ↔ ∃ f : ℕ →. α, RecursiveIn {Z.oracle} f ∧ f.ran = S := by
   refine ⟨fun hS => ?_, fun ⟨f, hf, hran⟩ => hran ▸ hf.isSigma_one_mem_ran⟩
@@ -254,7 +259,7 @@ theorem isSigma_one_iff_exists_recursiveIn_ran {S : Set α} :
     exact ⟨encode y, y, encodek y, w, hw, rfl⟩
 
 /-- At the empty oracle, the quantifier definition of Σ⁰₁ agrees with Mathlib's c.e.
-predicate `REPred`. -/
+predicate {name}`REPred`. -/
 theorem isSigma_one_empty_iff_rePred : IsSigma ∅ 1 p ↔ REPred p := by
   rw [isSigma_one_iff_exists_recursiveIn_domain]
   constructor
@@ -266,7 +271,7 @@ theorem isSigma_one_empty_iff_rePred : IsSigma ∅ 1 p ↔ REPred p := by
       (hp.map (Computable.const 0).to₂).recursiveIn, fun x => ?_⟩
     simp [Part.assert]
 
-/-- The diagonal halting set relative to `Z` is Σ⁰₁ relative to `Z`. -/
+/-- The diagonal halting set relative to {lean}`Z` is Σ⁰₁ relative to {lean}`Z`. -/
 theorem isSigma_one_jump : IsSigma Z 1 (· ∈ Z.jump) :=
   isSigma_one_iff_exists_recursiveIn_domain.2
     ⟨_, RecursiveIn.iff_nat.2 Z.recursiveIn_eval_diag, fun _ => Set.mem_jump⟩
@@ -281,33 +286,37 @@ theorem IsSigma.oneOneReducible_jump (h : IsSigma Z 1 p) :
     ⟨encode, Computable.encode, encode_injective, fun x => by simpa using heq x⟩
   exact hred.trans (Z.oneOneReducible_jump_of_recursiveIn hf)
 
-/-- A predicate is `Σ⁰₁` relative to `Z` if and only if it reduces one-one to `Z'`. -/
+/-- A predicate is $`\Sigma^0_1` relative to {lean}`Z` if and only if it reduces one-one to $`Z'`.
+-/
 theorem isSigma_one_iff_oneOneReducible_jump :
     IsSigma Z 1 p ↔ OneOneReducible p (· ∈ Z.jump) :=
   ⟨IsSigma.oneOneReducible_jump, isSigma_one_jump.of_oneOneReducible⟩
 
-/-- A predicate is `Σ⁰₁` relative to `Z` if and only if it reduces many-one to `Z'`. -/
+/-- A predicate is $`\Sigma^0_1` relative to {lean}`Z` if and only if it reduces many-one to $`Z'`.
+-/
 theorem isSigma_one_iff_manyOneReducible_jump :
     IsSigma Z 1 p ↔ ManyOneReducible p (· ∈ Z.jump) :=
   ⟨fun h => h.oneOneReducible_jump.to_many_one, isSigma_one_jump.of_manyOneReducible⟩
 
-/-- The complement `(Z')ᶜ` is `Π⁰₁` relative to `Z`. -/
+/-- The complement $`(Z')^c` is $`\Pi^0_1` relative to {lean}`Z`. -/
 theorem isPi_one_compl_jump : IsPi Z 1 (· ∈ Z.jumpᶜ) :=
   (isPi_not_iff.2 isSigma_one_jump).of_eq fun _ => Iff.rfl
 
-/-- Every `Π⁰₁(Z)` predicate reduces one-one to `(Z')ᶜ`. -/
+/-- Every $`\Pi^0_1(Z)` predicate reduces one-one to $`(Z')^c`. -/
 theorem IsPi.oneOneReducible_compl_jump (h : IsPi Z 1 p) :
     OneOneReducible p (· ∈ Z.jumpᶜ) := by
   classical
   obtain ⟨f, hf, hinj, heq⟩ := (isSigma_not_iff.2 h).oneOneReducible_jump
   exact ⟨f, hf, hinj, fun x => (not_iff_comm.1 (heq x)).symm⟩
 
-/-- A predicate is `Π⁰₁` relative to `Z` if and only if it reduces one-one to `(Z')ᶜ`. -/
+/-- A predicate is $`\Pi^0_1` relative to {lean}`Z` if and only if it reduces one-one to $`(Z')^c`.
+-/
 theorem isPi_one_iff_oneOneReducible_compl_jump :
     IsPi Z 1 p ↔ OneOneReducible p (· ∈ Z.jumpᶜ) :=
   ⟨IsPi.oneOneReducible_compl_jump, isPi_one_compl_jump.of_oneOneReducible⟩
 
-/-- A predicate is `Π⁰₁` relative to `Z` if and only if it reduces many-one to `(Z')ᶜ`. -/
+/-- A predicate is $`\Pi^0_1` relative to {lean}`Z` if and only if it reduces many-one to $`(Z')^c`.
+-/
 theorem isPi_one_iff_manyOneReducible_compl_jump :
     IsPi Z 1 p ↔ ManyOneReducible p (· ∈ Z.jumpᶜ) :=
   ⟨fun h => h.oneOneReducible_compl_jump.to_many_one, isPi_one_compl_jump.of_manyOneReducible⟩

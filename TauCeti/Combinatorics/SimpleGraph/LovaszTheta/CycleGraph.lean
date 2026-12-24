@@ -14,48 +14,55 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.RootsOfUnity
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Combinatorics.SimpleGraph.LovaszTheta.ThreeForms
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lovász theta function of odd cycles
 
-For odd `n ≥ 3`, the Lovász theta function of the cycle `Cₙ = SimpleGraph.cycleGraph n` is
+For odd $`n \ge 3`, the Lovász theta function of the cycle $`C_n = \operatorname{cycleGraph}(n)` is
 
-`ϑ(Cₙ) = n cos (π / n) / (1 + cos (π / n))`.
+$`\vartheta(C_n) = n \cos (\pi / n) / (1 + \cos (\pi / n))`.
 
-For `n = 5` this is `√5`, the value that with the strong square of the pentagon determines the
-Shannon capacity of `C₅`; for `n = 3` it is `ϑ(K₃) = 1`. Both hypotheses are needed: `C₄` is
-bipartite with `ϑ(C₄) = 2`, while the formula gives `4 cos (π / 4) / (1 + cos (π / 4)) < 2`;
-and `cycleGraph 1` is a single vertex with `ϑ = 1`, while the formula gives `0` through
-division by `1 + cos π = 0`.
+For $`n = 5` this is $`\sqrt{5}`, the value that with the strong square of the pentagon determines
+the Shannon capacity of $`C_5`; for $`n = 3` it is $`\vartheta(K_3) = 1`. Both hypotheses are
+needed: $`C_4` is bipartite with $`\vartheta(C_4) = 2`, while the formula gives
+$`4 \cos (\pi / 4) / (1 + \cos (\pi / 4)) < 2`; and {forward_lean (ns := SimpleGraph)}`cycleGraph 1`
+is a single vertex with $`\vartheta = 1`, while the formula gives $`0` through division by
+$`1 + \cos \pi = 0`.
 
 ## Main results
 
-* `SimpleGraph.lovaszTheta_cycleGraph`: `ϑ(Cₙ) = n cos (π / n) / (1 + cos (π / n))` for odd
-  `n ≥ 3`.
-* `SimpleGraph.lovaszTheta_cycleGraph_five`: `ϑ(C₅) = √5`.
+* {forward}`SimpleGraph.lovaszTheta_cycleGraph`:
+  $`\vartheta(C_n) = n \cos (\pi / n) / (1 + \cos (\pi / n))` for odd $`n \ge 3`.
+* {forward}`SimpleGraph.lovaszTheta_cycleGraph_five`: $`\vartheta(C_5) = \sqrt{5}`.
 
 ## Implementation notes
 
-Write `c = cos (π / n)` and, for `0 ≤ k < n`, `Cₖ` and `Sₖ` for the vectors
-`v ↦ cos (2π k v / n)` and `v ↦ sin (2π k v / n)` on the vertices.
+Write $`c = \cos (\pi / n)` and, for $`0 \le k < n`, $`C_k` and $`S_k` for the vectors
+$`v \mapsto \cos (2\pi k v / n)` and $`v \mapsto \sin (2\pi k v / n)` on the vertices.
 
-* *Upper bound* (Knuth, (22.14)–(22.17)). The matrix `A = J + x · adj` with
-  `x = -n / (2 (1 + c))` equals `1` at the nonadjacent pairs. By the discrete orthogonality of
-  cosines, `(1 + c) (t • 1 - A) = ∑_{0 < k < n} (c + cos (2π k / n)) (Cₖ Cₖᵀ + Sₖ Sₖᵀ)` for
-  `t = n c / (1 + c)`; this is the spectral decomposition of the circulant `t • 1 - A`. For odd
-  `n` every `cos (2π k / n)` is at least `-c`, so `t • 1 - A` is positive semidefinite and
-  `ϑ(Cₙ) ≤ t` by the eigenvalue form of `ϑ`.
-* *Lower bound* (Knuth, (22.2)–(22.5)). With `n = 2m + 1`, the Gram matrix `c J + Cₘ Cₘᵀ + Sₘ Sₘᵀ`
-  of the vectors `(√c, cos (2π m v / n), sin (2π m v / n))` has entries
-  `c + cos (2π m (u - v) / n)`, which vanish on the edges since `2π m / n = π - π / n`. It has
-  trace `n (1 + c)` and, since `∑ v, Cₘ v = ∑ v, Sₘ v = 0`, entry sum `n² c`; normalized to trace
-  `1` it is admissible in the semidefinite form of `ϑ` with value `t`.
+* _Upper bound_ (Knuth, (22.14)–(22.17)). The matrix $`A = J + x \cdot \operatorname{adj}` with
+  $`x = -n / (2 (1 + c))` equals $`1` at the nonadjacent pairs. By the discrete orthogonality of
+  cosines,
+  $`(1 + c) (t \cdot 1 - A) = \sum_{0 < k < n} (c + \cos (2\pi k / n)) (C_k C_k^T + S_k S_k^T)` for
+  $`t = n c / (1 + c)`; this is the spectral decomposition of the circulant $`t \cdot 1 - A`. For
+  odd $`n` every $`\cos (2\pi k / n)` is at least $`-c`, so $`t \cdot 1 - A` is positive
+  semidefinite and $`\vartheta(C_n) \le t` by the eigenvalue form of $`\vartheta`.
+* _Lower bound_ (Knuth, (22.2)–(22.5)). With $`n = 2m + 1`, the Gram matrix
+  $`c J + C_m C_m^T + S_m S_m^T` of the vectors
+  $`(\sqrt{c}, \cos (2\pi m v / n), \sin (2\pi m v / n))` has entries
+  $`c + \cos (2\pi m (u - v) / n)`, which vanish on the edges since $`2\pi m / n = \pi - \pi / n`.
+  It has trace $`n(1 + c)` and, since $`\sum_v C_m(v) = \sum_v S_m(v) = 0`, entry sum $`n^2 c`;
+  normalized to trace $`1` it is admissible in the semidefinite form of $`\vartheta` with value
+  $`t`.
 
 ## References
 
-* D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1, §22, (22.2)–(22.17),
+* D. E. Knuth, _The sandwich theorem_, Electron. J. Combin. 1 (1994), #A1, §22, (22.2)–(22.17),
   pp. 24–27.
-* L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979), 1–7.
+* L. Lovász, _On the Shannon capacity of a graph_, IEEE Trans. Inform. Theory 25 (1979), 1–7.
 -/
 
 public section
@@ -66,9 +73,9 @@ namespace SimpleGraph
 
 variable {n : ℕ}
 
-/-- The **spectral identity** behind the upper bound: for `c = cos (π / n)`, the sum
-`∑_{k < n} (c + cos (2π k / n)) cos (2π k (i - j) / n)` is `n c` on the diagonal, `n / 2` at the
-edges of `Cₙ`, and `0` elsewhere. -/
+/-- The *spectral identity* behind the upper bound: for $`c = \cos (\pi / n)`, the sum
+$`\sum_{k < n} (c + \cos (2\pi k / n)) \cos (2\pi k (i - j) / n)` is $`n c` on the diagonal,
+$`n / 2` at the edges of $`C_n`, and $`0` elsewhere. -/
 private theorem sum_cos_add_cos_mul (h₃ : 3 ≤ n) (i j : Fin n) :
     ∑ k ∈ range n, (cos (π / n) + cos (2 * π * k / n)) *
         (cos (2 * π * k * i / n) * cos (2 * π * k * j / n) +
@@ -107,9 +114,10 @@ private theorem sum_cos_add_cos_mul (h₃ : 3 ≤ n) (i j : Fin n) :
     TauCeti.cycleGraph_adj_iff_val (show n ≠ 1 by omega), Fin.ext_iff]
   split_ifs <;> first | (exfalso; omega) | ring
 
-/-- **The upper bound for odd cycles.** For odd `n ≥ 3`,
-`ϑ(Cₙ) ≤ n cos (π / n) / (1 + cos (π / n))`, certified by the circulant `A = J + x · adj` with
-`x = -n / (2 (1 + cos (π / n)))`, which equals `1` at the nonadjacent pairs. -/
+/-- *The upper bound for odd cycles.* For odd $`n \ge 3`,
+$`\vartheta(C_n) \le n \cos (\pi / n) / (1 + \cos (\pi / n))`, certified by the circulant
+$`A = J + x \cdot \operatorname{adj}` with $`x = -n / (2 (1 + \cos (\pi / n)))`, which equals $`1`
+at the nonadjacent pairs. -/
 private theorem lovaszTheta_cycleGraph_le (hn : Odd n) (h₃ : 3 ≤ n) :
     (cycleGraph n).lovaszTheta ≤ n * cos (π / n) / (1 + cos (π / n)) := by
   have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
@@ -155,8 +163,9 @@ private theorem lovaszTheta_cycleGraph_le (hn : Odd n) (h₃ : 3 ≤ n) :
   push_cast at this
   linarith
 
-/-- For `n = 2m + 1` and adjacent vertices `u`, `v` of `Cₙ`, `cos (2π (u - v) m / n) =
--cos (π / n)`: the difference `u - v` is `±1` or `±2m`, and `2π m / n = π - π / n`. -/
+/-- For $`n = 2m + 1` and adjacent vertices {lean}`u`, {lean}`v` of $`C_n`,
+$`\cos (2\pi (u - v) m / n) = -\cos (\pi / n)`: the difference $`u - v` is $`\pm1` or $`\pm2m`, and
+$`2\pi m / n = \pi - \pi / n`. -/
 private theorem cos_two_pi_mul_sub_mul_div_of_cycleGraph_adj {m : ℕ} (hm : n = 2 * m + 1)
     {u v : Fin n} (huv : (cycleGraph n).Adj u v) :
     cos (2 * π * (((u : ℤ) - v : ℤ) : ℝ) * m / n) = -cos (π / n) := by
@@ -179,9 +188,10 @@ private theorem cos_two_pi_mul_sub_mul_div_of_cycleGraph_adj {m : ℕ} (hm : n =
   · rw [show 2 * π * -(2 * m) * (m : ℝ) / n = -(m * (2 * π) - 2 * π * m / n) by
       rw [hnm]; field_simp; ring, cos_neg, cos_nat_mul_two_pi_sub, hcm]
 
-/-- **The lower bound for odd cycles.** For odd `n ≥ 3`,
-`n cos (π / n) / (1 + cos (π / n)) ≤ ϑ(Cₙ)`, certified by the normalized Gram matrix of the
-vectors `(√(cos (π / n)), cos (2π m v / n), sin (2π m v / n))` with `n = 2m + 1`. -/
+/-- *The lower bound for odd cycles.* For odd $`n \ge 3`,
+$`n \cos (\pi / n) / (1 + \cos (\pi / n)) \le \vartheta(C_n)`, certified by the normalized Gram
+matrix of the vectors $`(\sqrt{\cos (\pi / n)}, \cos (2\pi m v / n), \sin (2\pi m v / n))` with
+$`n = 2m + 1`. -/
 private theorem le_lovaszTheta_cycleGraph (hn : Odd n) (h₃ : 3 ≤ n) :
     n * cos (π / n) / (1 + cos (π / n)) ≤ (cycleGraph n).lovaszTheta := by
   obtain ⟨m, hm⟩ := hn
@@ -232,13 +242,13 @@ private theorem le_lovaszTheta_cycleGraph (hn : Odd n) (h₃ : 3 ≤ n) :
   rw [← hsum]
   exact sum_le_lovaszTheta hBpsd htr hG
 
-/-- **The Lovász theta function of an odd cycle.** For odd `n ≥ 3`, the Lovász theta function
-of the cycle `Cₙ` is `ϑ(Cₙ) = n cos (π / n) / (1 + cos (π / n))`. -/
+/-- *The Lovász theta function of an odd cycle.* For odd $`n \ge 3`, the Lovász theta function
+of the cycle $`C_n` is $`\vartheta(C_n) = n \cos (\pi / n) / (1 + \cos (\pi / n))`. -/
 theorem lovaszTheta_cycleGraph (hn : Odd n) (h₃ : 3 ≤ n) :
     (cycleGraph n).lovaszTheta = n * cos (π / n) / (1 + cos (π / n)) :=
   (lovaszTheta_cycleGraph_le hn h₃).antisymm (le_lovaszTheta_cycleGraph hn h₃)
 
-/-- **The Lovász theta function of the pentagon.** `ϑ(C₅) = √5`. -/
+/-- *The Lovász theta function of the pentagon.* $`\vartheta(C_5) = \sqrt{5}`. -/
 theorem lovaszTheta_cycleGraph_five : (cycleGraph 5).lovaszTheta = √5 := by
   have h5 : √5 * √5 = 5 := Real.mul_self_sqrt (by norm_num)
   rw [lovaszTheta_cycleGraph (by decide) (by norm_num), Nat.cast_ofNat, cos_pi_div_five]

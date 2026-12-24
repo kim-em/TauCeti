@@ -13,33 +13,38 @@ import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Combinatorics.SimpleGraph.LovaszTheta.Sandwich
 import TauCeti.Combinatorics.SimpleGraph.LovaszTheta.ThreeForms
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lovász theta function of vertex-transitive graphs
 
 This file proves Lovász's complement equality for vertex-transitive graphs.
 
-For every finite simple graph `G` on `n` vertices, `n ≤ ϑ(G) * ϑ(Gᶜ)`
-(`SimpleGraph.card_le_lovaszTheta_mul_compl`). When `G` is vertex-transitive, both sides vanish on
-an empty vertex type (`ϑ(G) = ϑ(Gᶜ) = 0 = n`); on a nonempty vertex type, averaging a semidefinite
-maximizer of `ϑ(G)` over the automorphism group `G ≃g G` produces an automorphism-invariant
-maximizer with constant diagonal `1 / n` and constant column sum `ϑ(G) / n`. Factoring this
-maximizer as a Gram matrix yields an orthonormal representation of `Gᶜ` with handle cost
-`n / ϑ(G)`, giving the matching upper bound `ϑ(G) * ϑ(Gᶜ) = n`. In particular, every
-self-complementary vertex-transitive graph satisfies `ϑ(G) = √n`.
+For every finite simple graph $`G` on $`n` vertices, $`n \le \vartheta(G) \cdot \vartheta(G^c)`
+({name}`SimpleGraph.card_le_lovaszTheta_mul_compl`). When $`G` is vertex-transitive, both sides
+vanish on an empty vertex type ($`\vartheta(G) = \vartheta(G^c) = 0 = n`); on a nonempty vertex
+type, averaging a semidefinite maximizer of $`\vartheta(G)` over the automorphism group
+$`G \simeq g G` produces an automorphism-invariant maximizer with constant diagonal $`1 / n` and
+constant column sum $`\vartheta(G) / n`. Factoring this maximizer as a Gram matrix yields an
+orthonormal representation of $`G^c` with handle cost $`n / \vartheta(G)`, giving the matching upper
+bound $`\vartheta(G) \cdot \vartheta(G^c) = n`. In particular, every self-complementary
+vertex-transitive graph satisfies $`\vartheta(G) = \sqrt{n}`.
 
 ## Main results
 
-* `SimpleGraph.IsVertexTransitive.lovaszTheta_mul_compl`: for a vertex-transitive graph `G` on `n`
-  vertices, `G.lovaszTheta * Gᶜ.lovaszTheta = n`.
-* `SimpleGraph.IsVertexTransitive.lovaszTheta_eq_sqrt_card`: for a self-complementary
-  vertex-transitive graph `G` on `n` vertices, `G.lovaszTheta = √n`.
+* {forward}`SimpleGraph.IsVertexTransitive.lovaszTheta_mul_compl`: for a vertex-transitive graph
+  $`G` on $`n` vertices,
+  $`\operatorname{lovaszTheta}(G) \cdot \operatorname{lovaszTheta}(G^{c}) = n`.
+* {forward}`SimpleGraph.IsVertexTransitive.lovaszTheta_eq_sqrt_card`: for a self-complementary
+  vertex-transitive graph $`G` on $`n` vertices, $`\operatorname{lovaszTheta}(G) = \sqrt{n}`.
 
 ## References
 
-* L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979), 1–7,
+* L. Lovász, _On the Shannon capacity of a graph_, IEEE Trans. Inform. Theory 25 (1979), 1–7,
   Theorem 8.
-* D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1, Theorem 25,
+* D. E. Knuth, _The sandwich theorem_, Electron. J. Combin. 1 (1994), #A1, Theorem 25,
   pp. 29–30.
 -/
 
@@ -53,8 +58,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] {G : SimpleGraph V}
 
 -- proof-specific: single-caller averaging step for the Lovász theta complement bound
-/-- Averaging a semidefinite maximizer of `ϑ(G)` over the automorphism group `G ≃g G` produces an
-automorphism-invariant semidefinite maximizer. -/
+/-- Averaging a semidefinite maximizer of $`\vartheta(G)` over the automorphism group
+$`G \simeq g G` produces an automorphism-invariant semidefinite maximizer. -/
 private lemma exists_invariant_lovaszTheta_maximizer [Nonempty V] (G : SimpleGraph V) :
     ∃ M : Matrix V V ℝ, M.PosSemidef ∧ M.trace = 1 ∧ (∀ i j, G.Adj i j → M i j = 0) ∧
       (∑ i, ∑ j, M i j = G.lovaszTheta) ∧ ∀ (ψ : G ≃g G) (i j : V), M (ψ i) (ψ j) = M i j := by
@@ -97,8 +102,8 @@ private lemma exists_invariant_lovaszTheta_maximizer [Nonempty V] (G : SimpleGra
   exact ⟨M, hMpsd, hMtr, hMadj, hMsum, hMinv⟩
 
 -- proof-specific: single-caller diagonal and column-sum extraction for the complement bound
-/-- For an automorphism-invariant maximizer `M` of a vertex-transitive graph `G` on `n` vertices,
-every diagonal entry equals `1 / n` and every column sum equals `ϑ(G) / n`. -/
+/-- For an automorphism-invariant maximizer {lean}`M` of a vertex-transitive graph {lean}`G` on $`n`
+vertices, every diagonal entry equals $`1 / n` and every column sum equals $`\vartheta(G) / n`. -/
 private lemma diag_and_colSum_of_invariant (hG : G.IsVertexTransitive)
     {M : Matrix V V ℝ} (hMtr : M.trace = 1) (hMsum : ∑ i, ∑ j, M i j = G.lovaszTheta)
     (hMinv : ∀ (ψ : G ≃g G) (i j : V), M (ψ i) (ψ j) = M i j) :
@@ -129,8 +134,8 @@ private lemma diag_and_colSum_of_invariant (hG : G.IsVertexTransitive)
     exact h2
 
 -- proof-specific: single-caller upper bound stage for IsVertexTransitive.lovaszTheta_mul_compl
-/-- Upper bound `ϑ(G) * ϑ(Gᶜ) ≤ n` for a vertex-transitive graph, via the Gram factorization of an
-automorphism-invariant maximizer on a nonempty vertex type. -/
+/-- Upper bound $`\vartheta(G) \cdot \vartheta(G^c) \le n` for a vertex-transitive graph, via the
+Gram factorization of an automorphism-invariant maximizer on a nonempty vertex type. -/
 private lemma lovaszTheta_mul_compl_le (hG : G.IsVertexTransitive) :
     G.lovaszTheta * Gᶜ.lovaszTheta ≤ Fintype.card V := by
   rcases isEmpty_or_nonempty V with hE | hN
@@ -177,14 +182,14 @@ private lemma lovaszTheta_mul_compl_le (hG : G.IsVertexTransitive) :
   rw [le_div_iff₀ hθ, mul_comm] at hle
   exact hle
 
-/-- **Lovász's complement equality for vertex-transitive graphs.** If the automorphism group of
-`G` acts transitively on its `n` vertices, then `ϑ(G) * ϑ(Gᶜ) = n`. -/
+/-- *Lovász's complement equality for vertex-transitive graphs.* If the automorphism group of
+{lean}`G` acts transitively on its $`n` vertices, then $`\vartheta(G) \cdot \vartheta(G^c) = n`. -/
 theorem IsVertexTransitive.lovaszTheta_mul_compl (hG : G.IsVertexTransitive) :
     G.lovaszTheta * Gᶜ.lovaszTheta = Fintype.card V :=
   (lovaszTheta_mul_compl_le hG).antisymm (card_le_lovaszTheta_mul_compl G)
 
-/-- **Self-complementary vertex-transitive graphs.** If `G` is vertex-transitive and isomorphic to
-its complement `Gᶜ`, then `ϑ(G) = √n`. -/
+/-- *Self-complementary vertex-transitive graphs.* If {lean}`G` is vertex-transitive and isomorphic
+to its complement $`G^c`, then $`\vartheta(G) = \sqrt{n}`. -/
 theorem IsVertexTransitive.lovaszTheta_eq_sqrt_card (hG : G.IsVertexTransitive)
     (e : G ≃g Gᶜ) : G.lovaszTheta = √(Fintype.card V) := by
   have hsq : G.lovaszTheta ^ 2 = Fintype.card V := by

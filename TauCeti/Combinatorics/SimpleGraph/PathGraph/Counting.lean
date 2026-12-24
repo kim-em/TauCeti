@@ -11,33 +11,37 @@ public import TauCeti.Combinatorics.PlanarMatching.Counting
 public import TauCeti.Combinatorics.SimpleGraph.EndpointWalk
 public import TauCeti.Combinatorics.SimpleGraph.WalkFrom
 import TauCeti.Combinatorics.SimpleGraph.PathGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walk counts on a path graph
 
-On the path graph with vertices `0, …, N`, the number of `n`-step walks from `0` to `k`
-is the ballot number `TauCeti.halfCount n k`, provided `n ≤ N`. Thus the sum of the
-squares of the endpoint multiplicities is `catalan n`. These are the block sizes and
+On the path graph with vertices $`0, \ldots, N`, the number of $`n`-step walks from $`0` to $`k`
+is the ballot number {forward_lean}`TauCeti.halfCount n k`, provided $`n \le N`. Thus the sum of the
+squares of the endpoint multiplicities is {forward_lean}`catalan n`. These are the block sizes and
 total dimension of the path algebra used in the Temperley–Lieb half-line model: a
-cutoff at least `n` does not affect walks of length `n` starting at zero.
+cutoff at least $`n` does not affect walks of length $`n` starting at zero.
 
 The proof uses the adjacency-matrix walk-counting theorem and the existing ballot
 recurrence, including the vanishing of the upper boundary term.
 
 ## Main results
 
-* `TauCeti.card_walk_length_pathGraph`: the `n`-step walks from `0` to `v` are counted by a ballot
-  number.
-* `TauCeti.sum_sq_card_walk_length_pathGraph`: the squared endpoint multiplicities of `n`-step
-  walks from `0` sum to `catalan n`.
-* `SimpleGraph.card_endpointWalk_pathGraph_two`: enumeration of `n`-step walks on `pathGraph 2`.
-* `SimpleGraph.IsWalkFrom.exists_isWalkFrom_pathGraph_of_val_eq_add_one`: if a walk from `0`
-  recorded by its vertex sequence, with `m + 1` steps, ends at `v + 1`, then some walk from `0`
-  with `m` steps ends at `v`.
+* {forward}`TauCeti.card_walk_length_pathGraph`: the $`n`-step walks from $`0` to $`v` are counted
+  by a ballot number.
+* {forward}`TauCeti.sum_sq_card_walk_length_pathGraph`: the squared endpoint multiplicities of
+  $`n`-step walks from $`0` sum to {forward_lean}`catalan n`.
+* {forward}`SimpleGraph.card_endpointWalk_pathGraph_two`: enumeration of $`n`-step walks on
+  {forward_lean (ns := SimpleGraph.IsWalkFrom)}`pathGraph 2`.
+* {forward}`SimpleGraph.IsWalkFrom.exists_isWalkFrom_pathGraph_of_val_eq_add_one`: if a walk from
+  $`0` recorded by its vertex sequence, with $`m + 1` steps, ends at $`v + 1`, then some walk from
+  $`0` with $`m` steps ends at $`v`.
 
 ## References
 
-* D. Penneys, *Unitary Quantum Symmetries Lite*, Part I, Chapter 4, §4.4.
+* D. Penneys, _Unitary Quantum Symmetries Lite_, Part I, Chapter 4, §4.4.
 * F. M. Goodman, P. de la Harpe and V. F. R. Jones, *Coxeter graphs and towers of
   algebras*, MSRI Publications 14, Springer, 1989.
 -/
@@ -49,7 +53,7 @@ namespace TauCeti
 open Finset SimpleGraph
 
 /-- The ballot vector evolves under the path adjacency matrix by one step, before
-the upper boundary can affect the count at `v`. -/
+the upper boundary can affect the count at {lean}`v`. -/
 private theorem sum_neighborFinset_pathGraph_halfCount {N n : ℕ}
     (v : Fin (N + 1)) (hn : n + v < 2 * N + 1) :
     ∑ u ∈ (pathGraph (N + 1)).neighborFinset v, halfCount n u = halfCount (n + 1) v := by
@@ -80,7 +84,7 @@ private theorem sum_neighborFinset_pathGraph_halfCount {N n : ℕ}
     simpa only [Nat.add_assoc, Nat.reduceAdd] using add_comm (halfCount n (k + 2)) (halfCount n k)
 
 /-- The ballot formula for the entries of a path adjacency-matrix power starting at zero.
-The bound ensures that a walk cannot cross the upper boundary and return to `v`. -/
+The bound ensures that a walk cannot cross the upper boundary and return to {lean}`v`. -/
 theorem pathGraph_adjMatrix_pow_apply_zero_eq_halfCount {N n : ℕ} {v : Fin (N + 1)}
     (hn : n + v ≤ 2 * N + 1) :
     ((pathGraph (N + 1)).adjMatrix ℕ ^ n) 0 v = halfCount n v := by
@@ -97,8 +101,8 @@ theorem pathGraph_adjMatrix_pow_apply_zero_eq_halfCount {N n : ℕ} {v : Fin (N 
       omega)]
     exact sum_neighborFinset_pathGraph_halfCount v (by omega)
 
-/-- The number of length-`n` walks from the end vertex of a path graph to `v` is a
-ballot number, as long as no walk can cross the upper boundary and return to `v`. -/
+/-- The number of length-{lean}`n` walks from the end vertex of a path graph to {lean}`v` is a
+ballot number, as long as no walk can cross the upper boundary and return to {lean}`v`. -/
 theorem card_walk_length_pathGraph {N n : ℕ} {v : Fin (N + 1)}
     (hn : n + v ≤ 2 * N + 1) :
     Fintype.card {p : (pathGraph (N + 1)).Walk 0 v | p.length = n} = halfCount n v := by
@@ -108,8 +112,8 @@ theorem card_walk_length_pathGraph {N n : ℕ} {v : Fin (N + 1)}
         (adjMatrix_pow_apply_eq_card_walk (G := pathGraph (N + 1)) n 0 v (α := ℕ)).symm
     _ = halfCount n v := pathGraph_adjMatrix_pow_apply_zero_eq_halfCount hn
 
-/-- The sum of the squared endpoint multiplicities of `n`-step walks on a path graph
-with at least `n + 1` vertices is the Catalan number `catalan n`. In the half-line
+/-- The sum of the squared endpoint multiplicities of {lean}`n`-step walks on a path graph
+with at least $`n + 1` vertices is the Catalan number {lean}`catalan n`. In the half-line
 path algebra these are precisely the dimensions of its matrix blocks. -/
 theorem sum_sq_card_walk_length_pathGraph {N n : ℕ} (hn : n ≤ N) :
     ∑ v : Fin (N + 1),
@@ -131,8 +135,8 @@ end TauCeti
 
 namespace SimpleGraph
 
-/-- On the path graph, if a walk from `0` with `m + 1` steps ends at `v + 1`, then some walk from
-`0` with `m` steps ends at `v`. -/
+/-- On the path graph, if a walk from $`0` with $`m + 1` steps ends at $`v + 1`, then some walk from
+$`0` with {lean}`m` steps ends at {lean}`v`. -/
 theorem IsWalkFrom.exists_isWalkFrom_pathGraph_of_val_eq_add_one {k : ℕ} :
     ∀ {m : ℕ} {s : Fin (m + 2) → Fin (k + 1)}, (pathGraph (k + 1)).IsWalkFrom 0 s →
       ∀ {v : Fin (k + 1)}, (s (Fin.last (m + 1))).val = v.val + 1 →
@@ -155,8 +159,8 @@ theorem IsWalkFrom.exists_isWalkFrom_pathGraph_of_val_eq_add_one {k : ℕ} :
       rw [hpv, pathGraph_adj]
       exact Or.inr rfl
 
-/-- On the two-vertex path `pathGraph 2`, there is one `n`-step walk from `0` to `v` iff
-`v.val = n % 2`. -/
+/-- On the two-vertex path {lean}`pathGraph 2`, there is one {lean}`n`-step walk from $`0` to
+{lean}`v` iff {lean}`v.val = n % 2`. -/
 theorem card_endpointWalk_pathGraph_two (n : ℕ) (v : Fin 2) :
     Fintype.card ((pathGraph 2).EndpointWalk 0 n v) = if v.val = n % 2 then 1 else 0 := by
   induction n generalizing v with

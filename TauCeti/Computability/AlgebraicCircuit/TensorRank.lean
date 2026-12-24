@@ -7,30 +7,34 @@ module
 
 public import TauCeti.Computability.AlgebraicCircuit.MulComplexity
 public import TauCeti.LinearAlgebra.CoordTensor.OfArray3
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative complexity and tensor rank
 
-For an array `T : Fin a → Fin b → Fin c → R` over a commutative semiring, let `L` be the
-multiplicative complexity of its bilinear forms `∑ i, ∑ j, T i j l x_i y_j` (the least number of
-nonscalar multiplications of a circuit without divisions computing all of them) and `R` the
-tensor rank of the three-party tensor `ofArray3 R a b c T`. Then `L ≤ R ≤ 2 L`.
+For an array $`T : \operatorname{Fin}(a) \to \operatorname{Fin}(b) \to \operatorname{Fin}(c) \to R`
+over a commutative semiring, let $`L` be the multiplicative complexity of its bilinear forms
+$`\sum_i \sum_j T(i, j, l)\, x_i y_j` (the least number of nonscalar multiplications of a circuit
+without divisions computing all of them) and $`R` the tensor rank of the three-party tensor
+$`\operatorname{ofArray3}(R, a, b, c, T)`. Then $`L \le R \le 2 L`.
 
-The lower bound computes the bilinear forms from a decomposition with `R` terms: the products of
+The lower bound computes the bilinear forms from a decomposition with $`R` terms: the products of
 the linear forms given by the first two factor matrices, combined linearly with the coefficients
-of the third. The upper bound reads a decomposition with `2 L` terms off the degree-two parts of
-the values of a circuit. Neither direction divides, so no hypothesis on `R` is needed: the
+of the third. The upper bound reads a decomposition with $`2 L` terms off the degree-two parts of
+the values of a circuit. Neither direction divides, so no hypothesis on $`R` is needed: the
 elimination of divisions, which needs an infinite field, is not used, since the circuits have no
 division gates.
 
 ## Main results
 
-* `TauCeti.mulComplexity_bilinearForms_le_tensorRank`: `L ≤ R`.
-* `TauCeti.tensorRank_ofArray3_le_two_mul_mulComplexity`: `R ≤ 2 L`.
+* {forward}`TauCeti.mulComplexity_bilinearForms_le_tensorRank`: $`L \le R`.
+* {forward}`TauCeti.tensorRank_ofArray3_le_two_mul_mulComplexity`: $`R \le 2 L`.
 
 ## References
 
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys 5
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys 5
   (2013), Theorem 4.7, p. 17, in Ostrowski's measure for circuits with divisions.
 -/
 
@@ -44,7 +48,7 @@ open CoordTensor
 
 variable {R : Type*} [CommSemiring R] {a b c : ℕ}
 
-/-- **Multiplications are bounded by rank.** The bilinear forms of an array are computed with
+/-- *Multiplications are bounded by rank.* The bilinear forms of an array are computed with
 at most as many nonscalar multiplications as the tensor rank of its three-party tensor. -/
 theorem mulComplexity_bilinearForms_le_tensorRank (T : Fin a → Fin b → Fin c → R) :
     mulComplexity (bilinearForms T) ≤ (ofArray3 R a b c T).tensorRank := by
@@ -52,7 +56,7 @@ theorem mulComplexity_bilinearForms_le_tensorRank (T : Fin a → Fin b → Fin c
     ((tensorRank_le_iff (t := ofArray3 R a b c T)).mp le_rfl)
   exact mulComplexity_bilinearForms_le h
 
-/-- **Rank is bounded by twice the multiplications.** The tensor rank of the three-party tensor
+/-- *Rank is bounded by twice the multiplications.* The tensor rank of the three-party tensor
 of an array is at most twice the multiplicative complexity of its bilinear forms. -/
 theorem tensorRank_ofArray3_le_two_mul_mulComplexity (T : Fin a → Fin b → Fin c → R) :
     (ofArray3 R a b c T).tensorRank ≤ 2 * mulComplexity (bilinearForms T) :=

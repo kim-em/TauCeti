@@ -15,16 +15,19 @@ public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.MetricSpace.Polish
 import TauCeti.Data.Set.Card
 import TauCeti.Topology.Algebra.InfiniteSum.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite plane trees
 
-A locally finite plane tree is described in the Ulam–Harris way by its degree function
-`d : List ℕ → ℕ`. Vertices are words of positive integers: the root is `[]` and the children of
-the vertex `u` are `u ++ [j]` for `1 ≤ j ≤ d u`. The degree function is *canonical*
-(`TauCeti.IsCanonical`) when `d (u ++ [j]) = 0` unless `1 ≤ j ≤ d u`; the canonical degree
-functions are the type `TauCeti.LocallyFiniteTree`. This is the encoding of Neveu (1986, §2)
-and of Janson (2012, (6.5)), restricted to finite degrees.
+A locally finite plane tree is described in the Ulam–Harris way by its degree function $`d` of type
+{lean}`List ℕ → ℕ`. Vertices are words of positive integers: the root is {lean}`[]` and the children
+of the vertex $`u` are $`u ++ [j]` for $`1 \le j \le d u`. The degree function is _canonical_
+({forward}`TauCeti.IsCanonical`) when $`d(u ++ [j]) = 0` unless $`1 \le j \le d u`; the canonical
+degree functions are the type {forward}`TauCeti.LocallyFiniteTree`. This is the encoding of Neveu
+(1986, §2) and of Janson (2012, (6.5)), restricted to finite degrees.
 
 These trees, with the topology of pointwise convergence of degrees, are the state space of the
 Bienaymé–Galton–Watson tree: an independent number of children at every address, pruned to the
@@ -32,44 +35,52 @@ vertices that are actually reached, is a random locally finite tree.
 
 ## Main definitions
 
-* `TauCeti.IsAddress d u`: every letter `j` of `u` lies between `1` and the degree of the prefix
-  before it.
-* `TauCeti.prune d`: the canonical degree function that agrees with `d` on the addresses of `d`
-  and vanishes elsewhere (Neveu's map from offspring fields to trees).
-* `TauCeti.LocallyFiniteTree.IsVertex`, `rootDegree`, `child`, `vertexCount`, `IsFinite` and
-  `generationSize`.
+* {forward_lean}`TauCeti.IsAddress d u`: every letter $`j` of $`u` lies between $`1` and the degree
+  of the prefix before it.
+* {forward_lean}`TauCeti.prune d`: the canonical degree function that agrees with $`d` on the
+  addresses of $`d` and vanishes elsewhere (Neveu's map from offspring fields to trees).
+* {forward}`TauCeti.LocallyFiniteTree.IsVertex`,
+  {forward (full := TauCeti.LocallyFiniteTree.rootDegree)}`rootDegree`,
+  {forward (full := TauCeti.LocallyFiniteTree.child)}`child`,
+  {forward (full := TauCeti.LocallyFiniteTree.vertexCount)}`vertexCount`,
+  {forward (full := TauCeti.LocallyFiniteTree.IsFinite)}`IsFinite` and
+  {forward (full := TauCeti.LocallyFiniteTree.generationSize)}`generationSize`.
 
 ## Main statements
 
-* `TauCeti.isAddress_append`: the vertex set is prefix-closed, and `u ++ [j]` is a vertex exactly
-  when `u` is one and `1 ≤ j ≤ d u` (`TauCeti.isAddress_append_singleton`).
-* `TauCeti.isAddress_prune` and `TauCeti.prune_eq_self`: `prune` preserves addresses and is the
-  identity on canonical degree functions.
-* `TauCeti.LocallyFiniteTree.finite_setOf_isVertex_length`: every generation is finite.
-* `TauCeti.LocallyFiniteTree.generationSize_succ`: the generation sizes satisfy the branching
-  recursion over the children of the root.
-* `TauCeti.LocallyFiniteTree.isFinite_iff_exists_generationSize_eq_zero`: a tree is finite
+* {forward}`TauCeti.isAddress_append`: the vertex set is prefix-closed, and $`u ++ [j]` is a vertex
+  exactly when $`u` is one and $`1 \le j \le d u` ({forward}`TauCeti.isAddress_append_singleton`).
+* {forward}`TauCeti.isAddress_prune` and {forward}`TauCeti.prune_eq_self`:
+  {forward (full := TauCeti.prune)}`prune` preserves addresses and is the identity on canonical
+  degree functions.
+* {forward}`TauCeti.LocallyFiniteTree.finite_setOf_isVertex_length`: every generation is finite.
+* {forward}`TauCeti.LocallyFiniteTree.generationSize_succ`: the generation sizes satisfy the
+  branching recursion over the children of the root.
+* {forward}`TauCeti.LocallyFiniteTree.isFinite_iff_exists_generationSize_eq_zero`: a tree is finite
   exactly when some generation is empty.
-* `TauCeti.LocallyFiniteTree.vertexCount_eq_tsum_generationSize`: the number of vertices is the
-  sum of the generation sizes.
+* {forward}`TauCeti.LocallyFiniteTree.vertexCount_eq_tsum_generationSize`: the number of vertices is
+  the sum of the generation sizes.
 * The space of locally finite plane trees is Polish (Abraham–Delmas, Lemma 2.1).
-* `TauCeti.LocallyFiniteTree.tendsto_nhds_iff_val`: convergence along an arbitrary filter is
-  coordinatewise eventual agreement of the degree functions.
-* `TauCeti.measurable_prune`: for the σ-algebras induced by the product σ-algebra on
-  `List ℕ → ℕ`, pruning is measurable, since whether `u` is an address of `d` depends only on the
-  values of `d` at the strict prefixes of `u` (`TauCeti.measurableSet_setOf_isAddress`); the
-  number of children of the root is measurable (`TauCeti.LocallyFiniteTree.measurable_rootDegree`).
+* {forward}`TauCeti.LocallyFiniteTree.tendsto_nhds_iff_val`: convergence along an arbitrary filter
+  is coordinatewise eventual agreement of the degree functions.
+* {forward}`TauCeti.measurable_prune`: for the σ-algebras induced by the product σ-algebra on
+  {lean}`List ℕ → ℕ`, pruning is measurable, since whether $`u` is an address of $`d` depends only
+  on the values of $`d` at the strict prefixes of $`u`
+  ({forward}`TauCeti.measurableSet_setOf_isAddress`); the number of children of the root is
+  measurable ({forward}`TauCeti.LocallyFiniteTree.measurable_rootDegree`).
 
 ## References
 
-* J. Neveu, *Arbres et processus de Galton–Watson*, Ann. Inst. H. Poincaré Probab. Statist. 22
+* J. Neveu, _Arbres et processus de Galton–Watson_, Ann. Inst. H. Poincaré Probab. Statist. 22
   (1986), 199–207.
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, Probab. Surveys 9 (2012), 103–252.
-* R. Abraham, J.-F. Delmas, *An introduction to Galton–Watson trees and their local limits*,
+* R. Abraham, J.-F. Delmas, _An introduction to Galton–Watson trees and their local limits_,
   arXiv:1506.05571.
-* I. Kortchemski, *random-trees-lean* v1.0.1, `BGW/LocallyFinite/Topology.lean`, for the reduction
-  of convergence in the subtype topology to coordinatewise convergence.
+* I. Kortchemski, _random-trees-lean_ v1.0.1, [BGW/LocallyFinite/Topology.lean][RTL-Topology],
+  for the reduction of convergence in the subtype topology to coordinatewise convergence.
+
+[RTL-Topology]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/LocallyFinite/Topology.lean
 -/
 
 public section
@@ -78,34 +89,34 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A degree function `d : List ℕ → ℕ` is canonical when a word that is not a child of a vertex
-has no children: `d (u ++ [j]) = 0` unless `1 ≤ j ≤ d u`. -/
+/-- A degree function {lean}`d : List ℕ → ℕ` is canonical when a word that is not a child of a
+vertex has no children: $`d(u ++ [j]) = 0` unless $`1 \le j \le d u`. -/
 def IsCanonical (d : List ℕ → ℕ) : Prop :=
   ∀ (u : List ℕ) (j : ℕ), ¬(1 ≤ j ∧ j ≤ d u) → d (u ++ [j]) = 0
 
-/-- Unfolding `TauCeti.IsCanonical`. -/
+/-- Unfolding {name}`TauCeti.IsCanonical`. -/
 theorem isCanonical_iff {d : List ℕ → ℕ} :
     IsCanonical d ↔ ∀ (u : List ℕ) (j : ℕ), ¬(1 ≤ j ∧ j ≤ d u) → d (u ++ [j]) = 0 := by
   rw [IsCanonical]
 
-/-- Locally finite plane trees, as canonical Ulam–Harris degree functions. The vertex `u` has the
-children `u ++ [j]`, `1 ≤ j ≤ d u`, and `d` vanishes off the vertices. The topology is that of
-pointwise convergence of degrees, each `ℕ` being discrete (the local topology). -/
+/-- Locally finite plane trees, as canonical Ulam–Harris degree functions. The vertex $`u` has the
+children $`u ++ [j]`, $`1 \le j \le d u`, and $`d` vanishes off the vertices. The topology is that
+of pointwise convergence of degrees, each $`\mathbb{N}` being discrete (the local topology). -/
 abbrev LocallyFiniteTree : Type := {d : List ℕ → ℕ // IsCanonical d}
 
-/-- `u` is the address of a vertex for the degree function `d`: every letter `j` of `u` lies
-between `1` and the degree of the prefix before it. -/
+/-- $`u` is the address of a vertex for the degree function {lean}`d`: every letter $`j` of $`u`
+lies between $`1` and the degree of the prefix before it. -/
 def IsAddress (d : List ℕ → ℕ) : List ℕ → Prop
   | [] => True
   | j :: u => 1 ≤ j ∧ j ≤ d [] ∧ IsAddress (fun v ↦ d (j :: v)) u
 
-/-- The root `[]` is an address of every degree function. -/
+/-- The root {lean}`[]` is an address of every degree function. -/
 @[simp] theorem isAddress_nil (d : List ℕ → ℕ) : IsAddress d [] := by
   rw [IsAddress]
   trivial
 
-/-- `j :: u` is an address of `d` when `1 ≤ j ≤ d []` and `u` is an address of the degree
-function of the subtree at `[j]`. -/
+/-- $`j :: u` is an address of {lean}`d` when $`1 \le j \le d []` and {lean}`u` is an address of the
+degree function of the subtree at $`[j]`. -/
 @[simp] theorem isAddress_cons (d : List ℕ → ℕ) (j : ℕ) (u : List ℕ) :
     IsAddress d (j :: u) ↔ 1 ≤ j ∧ j ≤ d [] ∧ IsAddress (fun v ↦ d (j :: v)) u := by
   rw [IsAddress]
@@ -116,8 +127,8 @@ instance (d : List ℕ → ℕ) : ∀ u, Decidable (IsAddress d u)
     have : Decidable (IsAddress (fun v ↦ d (j :: v)) u) := instDecidableIsAddress _ u
     decidable_of_iff' _ (isAddress_cons d j u)
 
-/-- `u ++ v` is an address of `d` exactly when `u` is an address of `d` and `v` is an address of
-the degree function of the subtree at `u`. -/
+/-- $`u ++ v` is an address of {lean}`d` exactly when {lean}`u` is an address of {lean}`d` and
+{lean}`v` is an address of the degree function of the subtree at {lean}`u`. -/
 theorem isAddress_append (d : List ℕ → ℕ) (u v : List ℕ) :
     IsAddress d (u ++ v) ↔ IsAddress d u ∧ IsAddress (fun w ↦ d (u ++ w)) v := by
   induction u generalizing d with
@@ -131,8 +142,8 @@ theorem IsAddress.of_append {d : List ℕ → ℕ} {u v : List ℕ} (h : IsAddre
     IsAddress d u :=
   ((isAddress_append d u v).1 h).1
 
-/-- `u ++ [j]` is an address of `d` exactly when `u` is one and `1 ≤ j ≤ d u`: the last letter is
-checked against the degree of the prefix before it. -/
+/-- $`u ++ [j]` is an address of {lean}`d` exactly when {lean}`u` is one and $`1 \le j \le d u`: the
+last letter is checked against the degree of the prefix before it. -/
 @[simp] theorem isAddress_append_singleton (d : List ℕ → ℕ) (u : List ℕ) (j : ℕ) :
     IsAddress d (u ++ [j]) ↔ IsAddress d u ∧ 1 ≤ j ∧ j ≤ d u := by
   simp [isAddress_append]
@@ -149,8 +160,8 @@ theorem IsCanonical.eq_zero_of_not_isAddress {d : List ℕ → ℕ} (hd : IsCano
     · rw [ih hu'] at hj
       omega
 
-/-- Keeping the values of `d` on its addresses and setting it to `0` elsewhere gives a canonical
-degree function. -/
+/-- Keeping the values of {lean}`d` on its addresses and setting it to $`0` elsewhere gives a
+canonical degree function. -/
 theorem isCanonical_ite_isAddress (d : List ℕ → ℕ) :
     IsCanonical (fun u ↦ if IsAddress d u then d u else 0) := by
   intro u j hj
@@ -160,19 +171,20 @@ theorem isCanonical_ite_isAddress (d : List ℕ → ℕ) :
     exact hj ⟨h1, by simpa [hu] using h2⟩
   simp [h]
 
-/-- The tree of the addresses of `d`, with the degrees that `d` gives them: the canonical degree
-function that agrees with `d` on the addresses of `d` and vanishes elsewhere. Applied to an
-independent offspring number at every address, this is Neveu's construction of the
-Bienaymé–Galton–Watson tree. -/
+/-- The tree of the addresses of {lean}`d`, with the degrees that {lean}`d` gives them: the
+canonical degree function that agrees with {lean}`d` on the addresses of {lean}`d` and vanishes
+elsewhere. Applied to an independent offspring number at every address, this is Neveu's construction
+of the Bienaymé–Galton–Watson tree. -/
 def prune (d : List ℕ → ℕ) : LocallyFiniteTree :=
   ⟨fun u ↦ if IsAddress d u then d u else 0, isCanonical_ite_isAddress d⟩
 
-/-- The degrees of `prune d` are those of `d` on the addresses of `d`, and `0` elsewhere. -/
+/-- The degrees of {lean}`prune d` are those of {lean}`d` on the addresses of {lean}`d`, and $`0`
+elsewhere. -/
 @[simp] theorem val_prune_apply (d : List ℕ → ℕ) (u : List ℕ) :
     (prune d).val u = if IsAddress d u then d u else 0 := by
   rw [prune]
 
-/-- `prune d` has the same addresses as `d`. -/
+/-- {lean}`prune d` has the same addresses as {lean}`d`. -/
 @[simp] theorem isAddress_prune (d : List ℕ → ℕ) (u : List ℕ) :
     IsAddress (prune d).val u ↔ IsAddress d u := by
   induction u using List.reverseRecOn with
@@ -181,7 +193,7 @@ def prune (d : List ℕ → ℕ) : LocallyFiniteTree :=
     rw [isAddress_append_singleton, isAddress_append_singleton, ih, val_prune_apply]
     by_cases hu : IsAddress d u <;> simp [hu]
 
-/-- `prune` is the identity on canonical degree functions. -/
+/-- {name}`prune` is the identity on canonical degree functions. -/
 @[simp] theorem IsCanonical.val_prune {d : List ℕ → ℕ} (hd : IsCanonical d) :
     (prune d).val = d := by
   funext u
@@ -194,8 +206,8 @@ def prune (d : List ℕ → ℕ) : LocallyFiniteTree :=
 @[simp] theorem prune_eq_self (T : LocallyFiniteTree) : prune T.val = T :=
   Subtype.ext T.property.val_prune
 
-/-- Being an address of `d` is a measurable condition on `d`: it constrains only the values of `d`
-at the strict prefixes of the address. -/
+/-- Being an address of $`d` is a measurable condition on $`d`: it constrains only the values of
+$`d` at the strict prefixes of the address. -/
 theorem measurableSet_setOf_isAddress (u : List ℕ) :
     MeasurableSet {d : List ℕ → ℕ | IsAddress d u} := by
   induction u using List.reverseRecOn with
@@ -217,7 +229,7 @@ theorem measurable_prune : Measurable prune := by
   exact h.subtype_mk
 
 /-- The set of canonical degree functions is closed for the topology of pointwise convergence:
-each condition `d (u ++ [j]) = 0` for `j ∉ [1, d u]` involves two coordinates only. -/
+each condition $`d(u ++ [j]) = 0` for $`j \notin [1, d u]` involves two coordinates only. -/
 theorem isClosed_setOf_isCanonical : IsClosed {d : List ℕ → ℕ | IsCanonical d} := by
   simp only [isCanonical_iff, Set.ofPred_forall]
   exact isClosed_iInter fun u ↦ isClosed_iInter fun j ↦
@@ -227,7 +239,7 @@ theorem isClosed_setOf_isCanonical : IsClosed {d : List ℕ → ℕ | IsCanonica
 namespace LocallyFiniteTree
 
 /-- The space of locally finite plane trees with the local topology is Polish: it is a closed
-subset of the countable product `List ℕ → ℕ` of discrete spaces. -/
+subset of the countable product {lean}`List ℕ → ℕ` of discrete spaces. -/
 instance polishSpace : PolishSpace LocallyFiniteTree :=
   isClosed_setOf_isCanonical.polishSpace
 
@@ -251,41 +263,41 @@ instance (u : List ℕ) : Decidable (T.IsVertex u) :=
 /-- The number of children of the root. -/
 def rootDegree : ℕ := T.val []
 
-/-- The subtree rooted at the child `[j]` of the root; its degree function is zero when `[j]` is
+/-- The subtree rooted at the child $`[j]` of the root; its degree function is zero when $`[j]` is
 not a vertex, so that it is then the one-vertex tree. -/
 def child (j : ℕ) : LocallyFiniteTree :=
   ⟨fun u ↦ T.val (j :: u), fun u k hk ↦ T.property (j :: u) k hk⟩
 
-/-- The number of vertices, in `ℕ∞`. -/
+/-- The number of vertices, in {lean}`ℕ∞`. -/
 noncomputable def vertexCount : ℕ∞ := {u : List ℕ | T.IsVertex u}.encard
 
 /-- The tree has finitely many vertices. -/
 def IsFinite : Prop := {u : List ℕ | T.IsVertex u}.Finite
 
-/-- The number of vertices at depth `n`. -/
+/-- The number of vertices at depth {lean}`n`. -/
 noncomputable def generationSize (n : ℕ) : ℕ :=
   {u : List ℕ | T.IsVertex u ∧ u.length = n}.ncard
 
 variable {T}
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.IsVertex`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.IsVertex`. -/
 theorem isVertex_iff {u : List ℕ} : T.IsVertex u ↔ IsAddress T.val u := by
   rw [IsVertex]
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.vertexCount`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.vertexCount`. -/
 theorem vertexCount_eq_encard : T.vertexCount = {u : List ℕ | T.IsVertex u}.encard := by
   rw [vertexCount]
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.IsFinite`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.IsFinite`. -/
 theorem isFinite_iff : T.IsFinite ↔ {u : List ℕ | T.IsVertex u}.Finite := by
   rw [IsFinite]
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.generationSize`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.generationSize`. -/
 theorem generationSize_eq_ncard (n : ℕ) :
     T.generationSize n = {u : List ℕ | T.IsVertex u ∧ u.length = n}.ncard := by
   rw [generationSize]
 
-/-- The degree of the root is the value of the degree function at `[]`. -/
+/-- The degree of the root is the value of the degree function at {lean}`[]`. -/
 theorem rootDegree_eq : T.rootDegree = T.val [] := by
   rw [rootDegree]
 
@@ -296,12 +308,12 @@ theorem measurable_rootDegree : Measurable rootDegree := by
   rw [h]
   exact (measurable_pi_apply []).comp measurable_subtypeVal
 
-/-- The degree function of the subtree at `[j]` is that of the tree on the words beginning with
-`j`. -/
+/-- The degree function of the subtree at $`[j]` is that of the tree on the words beginning with
+{lean}`j`. -/
 @[simp] theorem val_child_apply (j : ℕ) (u : List ℕ) : (T.child j).val u = T.val (j :: u) := by
   rw [child]
 
-/-- The root degree of the subtree at `[j]` is the degree of the vertex `[j]`. -/
+/-- The root degree of the subtree at $`[j]` is the degree of the vertex $`[j]`. -/
 @[simp] theorem rootDegree_child (j : ℕ) : (T.child j).rootDegree = T.val [j] := by
   rw [rootDegree_eq, val_child_apply]
 
@@ -318,19 +330,19 @@ theorem IsVertex.of_prefix {u v : List ℕ} (huv : u <+: v) (hv : T.IsVertex v) 
   obtain ⟨w, rfl⟩ := huv
   exact hv.of_append
 
-/-- `u ++ [j]` is a vertex exactly when `u` is one and `1 ≤ j ≤ T.val u`. -/
+/-- $`u ++ [j]` is a vertex exactly when {lean}`u` is one and {lean}`1 ≤ j ∧ j ≤ T.val u`. -/
 @[simp] theorem isVertex_append_singleton {u : List ℕ} {j : ℕ} :
     T.IsVertex (u ++ [j]) ↔ T.IsVertex u ∧ 1 ≤ j ∧ j ≤ T.val u := by
   simp only [isVertex_iff, isAddress_append_singleton]
 
-/-- `j :: u` is a vertex exactly when `[j]` is a child of the root and `u` is a vertex of the
-subtree at `[j]`. -/
+/-- $`j :: u` is a vertex exactly when $`[j]` is a child of the root and {lean}`u` is a vertex of
+the subtree at $`[j]`. -/
 @[simp] theorem isVertex_cons {j : ℕ} {u : List ℕ} :
     T.IsVertex (j :: u) ↔ 1 ≤ j ∧ j ≤ T.rootDegree ∧ (T.child j).IsVertex u := by
   have h : (T.child j).val = fun v ↦ T.val (j :: v) := funext (val_child_apply j)
   rw [isVertex_iff, isAddress_cons, rootDegree_eq, isVertex_iff, h]
 
-/-- `[j]` is a vertex exactly when it is a child of the root: `1 ≤ j ≤ T.rootDegree`. -/
+/-- $`[j]` is a vertex exactly when it is a child of the root: {lean}`1 ≤ j ∧ j ≤ T.rootDegree`. -/
 theorem isVertex_singleton {j : ℕ} : T.IsVertex [j] ↔ 1 ≤ j ∧ j ≤ T.rootDegree := by
   simp
 
@@ -342,28 +354,28 @@ theorem val_eq_zero_of_not_isVertex {u : List ℕ} (hu : ¬T.IsVertex u) : T.val
 theorem isVertex_of_val_ne_zero {u : List ℕ} (hu : T.val u ≠ 0) : T.IsVertex u :=
   not_not.1 fun h ↦ hu (val_eq_zero_of_not_isVertex h)
 
-/-- The index `0` is never a child: `u ++ [0]` is not a vertex. -/
+/-- The index $`0` is never a child: $`u ++ [0]` is not a vertex. -/
 theorem not_isVertex_append_zero (u : List ℕ) : ¬T.IsVertex (u ++ [0]) := by
   simp
 
-/-- When `[j]` is not a vertex, the subtree at `[j]` has the zero degree function: it is the
+/-- When $`[j]` is not a vertex, the subtree at $`[j]` has the zero degree function: it is the
 one-vertex tree. -/
 theorem val_child_eq_zero {j : ℕ} (hj : ¬T.IsVertex [j]) : (T.child j).val = 0 := by
   funext u
   rw [val_child_apply, Pi.zero_apply]
   exact val_eq_zero_of_not_isVertex fun h ↦ hj (IsVertex.of_append (u := [j]) (v := u) h)
 
-/-- The vertices of `prune d` are the addresses of `d`. -/
+/-- The vertices of {lean}`prune d` are the addresses of {lean}`d`. -/
 @[simp] theorem isVertex_prune {d : List ℕ → ℕ} {u : List ℕ} :
     (prune d).IsVertex u ↔ IsAddress d u := by
   rw [isVertex_iff, isAddress_prune]
 
-/-- The root of `prune d` has the degree `d []`. -/
+/-- The root of {lean}`prune d` has the degree {lean}`d []`. -/
 @[simp] theorem rootDegree_prune (d : List ℕ → ℕ) : (prune d).rootDegree = d [] := by
   simp [rootDegree_eq]
 
-/-- The subtree of `prune d` at a child `[j]` of the root is the pruning of the degree function
-of the subtree of `d` at `[j]`. -/
+/-- The subtree of {lean}`prune d` at a child $`[j]` of the root is the pruning of the degree
+function of the subtree of {lean}`d` at $`[j]`. -/
 theorem child_prune {d : List ℕ → ℕ} {j : ℕ} (hj : 1 ≤ j ∧ j ≤ d []) :
     (prune d).child j = prune fun v ↦ d (j :: v) := by
   ext u
@@ -376,7 +388,7 @@ private theorem pairwiseDisjoint_setOf_isVertex_length (T : LocallyFiniteTree) (
     s.PairwiseDisjoint fun n ↦ {u : List ℕ | T.IsVertex u ∧ u.length = n} :=
   fun _ _ _ _ hmn ↦ Set.disjoint_left.2 fun _ hu hu' ↦ hmn (hu.2.symm.trans hu'.2)
 
-/-- The only vertex at depth `0` is the root. -/
+/-- The only vertex at depth $`0` is the root. -/
 theorem setOf_isVertex_length_zero : {u : List ℕ | T.IsVertex u ∧ u.length = 0} = {[]} := by
   ext u
   simp only [Set.mem_ofPred_eq, List.length_eq_zero_iff, Set.mem_singleton_iff]
@@ -385,8 +397,8 @@ theorem setOf_isVertex_length_zero : {u : List ℕ | T.IsVertex u ∧ u.length =
   · rintro rfl
     exact ⟨isVertex_nil, rfl⟩
 
-/-- The vertices at depth `n + 1` are the vertices at depth `n` of the subtrees of the children
-of the root, each prefixed by the index of its child. -/
+/-- The vertices at depth $`n + 1` are the vertices at depth {lean}`n` of the subtrees of the
+children of the root, each prefixed by the index of its child. -/
 theorem setOf_isVertex_length_succ (n : ℕ) :
     {u : List ℕ | T.IsVertex u ∧ u.length = n + 1} =
       ⋃ j ∈ Finset.Icc 1 T.rootDegree,
@@ -412,7 +424,7 @@ theorem finite_setOf_isVertex_length (T : LocallyFiniteTree) (n : ℕ) :
     rw [setOf_isVertex_length_succ]
     exact (Finset.Icc 1 T.rootDegree).finite_toSet.biUnion fun j _ ↦ (ih (T.child j)).image _
 
-/-- There are finitely many vertices of depth at most `n`. -/
+/-- There are finitely many vertices of depth at most {lean}`n`. -/
 theorem finite_setOf_isVertex_length_le (T : LocallyFiniteTree) (n : ℕ) :
     {u : List ℕ | T.IsVertex u ∧ u.length ≤ n}.Finite := by
   refine ((Finset.range (n + 1)).finite_toSet.biUnion
@@ -420,17 +432,17 @@ theorem finite_setOf_isVertex_length_le (T : LocallyFiniteTree) (n : ℕ) :
   simp only [Finset.coe_range, Set.mem_Iio, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
   exact ⟨u.length, Nat.lt_succ_of_le hu.2, hu.1, rfl⟩
 
-/-- The generation size counts the vertices at depth `n`, in `ℕ∞`. -/
+/-- The generation size counts the vertices at depth {lean}`n`, in {lean}`ℕ∞`. -/
 theorem natCast_generationSize (n : ℕ) :
     (T.generationSize n : ℕ∞) = {u : List ℕ | T.IsVertex u ∧ u.length = n}.encard := by
   rw [generationSize, (finite_setOf_isVertex_length T n).cast_ncard_eq]
 
-/-- The root is the only vertex at depth `0`. -/
+/-- The root is the only vertex at depth $`0`. -/
 @[simp] theorem generationSize_zero : T.generationSize 0 = 1 := by
   rw [generationSize, setOf_isVertex_length_zero, Set.ncard_singleton]
 
-/-- **Branching recursion for generation sizes.** The size of generation `n + 1` is the sum over
-the children of the root of the sizes of generation `n` of their subtrees. -/
+/-- *Branching recursion for generation sizes.* The size of generation $`n + 1` is the sum over
+the children of the root of the sizes of generation {lean}`n` of their subtrees. -/
 theorem generationSize_succ (n : ℕ) :
     T.generationSize (n + 1) =
       ∑ j ∈ Finset.Icc 1 T.rootDegree, (T.child j).generationSize n := by
@@ -443,15 +455,15 @@ theorem generationSize_succ (n : ℕ) :
     rintro _ ⟨v, -, rfl⟩ ⟨w, -, hw⟩
     exact hij (List.cons_eq_cons.1 hw).1.symm
 
-/-- A sum over the generation `n + 1` of `T` is the sum over the children `[j]` of the root of the
-sums over the generation `n` of their subtrees. -/
+/-- A sum over the generation $`n + 1` of {lean}`T` is the sum over the children $`[j]` of the root
+of the sums over the generation {lean}`n` of their subtrees. -/
 theorem tsum_setOf_isVertex_length_succ (f : List ℕ → ℝ≥0∞) (n : ℕ) :
     ∑' x : {x | T.IsVertex x ∧ x.length = n + 1}, f x =
       ∑ j ∈ Finset.Icc 1 T.rootDegree,
         ∑' u : {u | (T.child j).IsVertex u ∧ u.length = n}, f (j :: u) := by
   rw [setOf_isVertex_length_succ, tsum_biUnion_image_cons]
 
-/-- A generation is empty exactly when its size is `0`. -/
+/-- A generation is empty exactly when its size is $`0`. -/
 theorem generationSize_eq_zero_iff {n : ℕ} :
     T.generationSize n = 0 ↔ ∀ u, T.IsVertex u → u.length ≠ n := by
   rw [generationSize, Set.ncard_eq_zero (finite_setOf_isVertex_length T n),
@@ -466,7 +478,7 @@ theorem generationSize_eq_zero_of_le {m n : ℕ} (hmn : m ≤ n) (hm : T.generat
   refine hm (u.take m) (IsVertex.of_append (v := u.drop m) ?_) (by simp [hlen, hmn])
   rwa [List.take_append_drop]
 
-/-- If generation `n` is empty, every vertex lies in one of the generations before it. -/
+/-- If generation {lean}`n` is empty, every vertex lies in one of the generations before it. -/
 private theorem setOf_isVertex_eq_biUnion {n : ℕ} (hn : T.generationSize n = 0) :
     {u : List ℕ | T.IsVertex u} =
       ⋃ m ∈ Finset.range n, {u : List ℕ | T.IsVertex u ∧ u.length = m} := by
@@ -513,7 +525,7 @@ theorem vertexCount_eq_tsum_generationSize :
       _ ≤ ∑' n, (T.generationSize n : ℕ∞) :=
         sum_le_tsum _
 
-/-- **Branching recursion for the number of vertices.** A tree has one vertex more than the
+/-- *Branching recursion for the number of vertices.* A tree has one vertex more than the
 subtrees of the children of its root together. -/
 theorem vertexCount_eq_one_add_sum :
     T.vertexCount = 1 + ∑ j ∈ Finset.Icc 1 T.rootDegree, (T.child j).vertexCount := by
@@ -522,15 +534,15 @@ theorem vertexCount_eq_one_add_sum :
     ← Summable.tsum_finsetSum fun _ _ ↦ CompleteLattice.summable]
   simp_rw [generationSize_succ, Nat.cast_sum]
 
-/-! ### Complete `b`-ary trees -/
+/-! ### Complete $`b`-ary trees -/
 
-/-- The subtrees of the children of the root of the complete `b`-ary tree `prune fun _ ↦ b` are
-complete `b`-ary trees. -/
+/-- The subtrees of the children of the root of the complete {lean}`b`-ary tree
+{lean}`prune fun _ ↦ b` are complete {lean}`b`-ary trees. -/
 @[simp] theorem child_prune_const {b j : ℕ} (hj : 1 ≤ j ∧ j ≤ b) :
     (prune fun _ ↦ b).child j = prune fun _ ↦ b :=
   child_prune hj
 
-/-- The complete `b`-ary tree has `b ^ n` vertices in generation `n`. -/
+/-- The complete {lean}`b`-ary tree has $`b^n` vertices in generation {lean}`n`. -/
 @[simp] theorem generationSize_prune_const (b n : ℕ) :
     (prune fun _ ↦ b).generationSize n = b ^ n := by
   induction n with
@@ -540,7 +552,7 @@ complete `b`-ary trees. -/
       Finset.sum_congr rfl fun j hj ↦ by rw [child_prune_const (Finset.mem_Icc.1 hj), ih]]
     simp [pow_succ']
 
-/-- The complete `b`-ary tree is finite exactly when `b = 0`; for `b = 1` it is the ray. -/
+/-- The complete {lean}`b`-ary tree is finite exactly when $`b = 0`; for $`b = 1` it is the ray. -/
 @[simp] theorem isFinite_prune_const_iff {b : ℕ} : (prune fun _ ↦ b).IsFinite ↔ b = 0 := by
   rw [isFinite_iff_exists_generationSize_eq_zero]
   simp only [generationSize_prune_const]

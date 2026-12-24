@@ -8,37 +8,39 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic identities for graph Laplacians
 
 For a regular graph, the Laplacian is the degree times the identity minus adjacency
-(`SimpleGraph.IsRegularOfDegree.lapMatrix_eq`), using Mathlib's `IsRegularOfDegree.degMatrix_eq`.
-Off the diagonal, the Laplacian is the negated adjacency matrix
-(`SimpleGraph.lapMatrix_apply_of_ne`).
-The Laplacian of an edge-disjoint union is the sum of the two Laplacians. In particular,
-the Laplacians of a graph and its complement sum to the Laplacian of the complete graph, so the
-Laplacian of the complement is `nI - J - L` (`SimpleGraph.lapMatrix_compl`).
-For a regular graph, the kernel of the Laplacian is the adjacency eigenspace at the degree.
-For a connected graph, the real Laplacian kernel is the line spanned by the all-ones vector
-(`SimpleGraph.Connected.ker_mulVecLin_lapMatrix_eq_span`); so for a connected `k`-regular graph
-the adjacency eigenspace at `k` is that line
-(`SimpleGraph.Connected.eigenspace_adjMatrix_eq_span`).
-For a preconnected graph, a symmetric real matrix `M` with `L M = 0` has all entries equal
-(`SimpleGraph.Preconnected.eq_of_lapMatrix_mul_eq_zero`).
-The trace of the Laplacian is twice the number of edges
-(`SimpleGraph.trace_lapMatrix_eq_twice_card_edges`), which feeds the Laplacian eigenvalue sum.
-The per-edge matrix `Sym2.edgeLapMatrix` is the outer product of the difference of the endpoint
-coordinate vectors by `Sym2.edgeLapMatrix_mk`, and is positive semidefinite by
-`Sym2.posSemidef_edgeLapMatrix`.
+({forward}`SimpleGraph.IsRegularOfDegree.lapMatrix_eq`), using Mathlib's
+{name (full := SimpleGraph.IsRegularOfDegree.degMatrix_eq)}`IsRegularOfDegree.degMatrix_eq`. Off the
+diagonal, the Laplacian is the negated adjacency matrix
+({forward}`SimpleGraph.lapMatrix_apply_of_ne`). The Laplacian of an edge-disjoint union is the sum
+of the two Laplacians. In particular, the Laplacians of a graph and its complement sum to the
+Laplacian of the complete graph, so the Laplacian of the complement is $`nI - J - L`
+({forward}`SimpleGraph.lapMatrix_compl`). For a regular graph, the kernel of the Laplacian is the
+adjacency eigenspace at the degree. For a connected graph, the real Laplacian kernel is the line
+spanned by the all-ones vector ({forward}`SimpleGraph.Connected.ker_mulVecLin_lapMatrix_eq_span`);
+so for a connected $`k`-regular graph the adjacency eigenspace at $`k` is that line
+({forward}`SimpleGraph.Connected.eigenspace_adjMatrix_eq_span`). For a preconnected graph, a
+symmetric real matrix $`M` with $`L M = 0` has all entries equal
+({forward}`SimpleGraph.Preconnected.eq_of_lapMatrix_mul_eq_zero`). The trace of the Laplacian is
+twice the number of edges ({forward}`SimpleGraph.trace_lapMatrix_eq_twice_card_edges`), which feeds
+the Laplacian eigenvalue sum. The per-edge matrix {forward}`Sym2.edgeLapMatrix` is the outer product
+of the difference of the endpoint coordinate vectors by {forward}`Sym2.edgeLapMatrix_mk`, and is
+positive semidefinite by {forward}`Sym2.posSemidef_edgeLapMatrix`.
 
-The trace identity for `(D + bA)²` is adapted from
-`ASGT/LineSystemsAndSwitching/SpectralDetermination.lean` of the project `lean-ASGT`
+The trace identity for $`(D + bA)^2` is adapted from the file SpectralDetermination.lean in the
+directory ASGT/LineSystemsAndSwitching of the project lean-ASGT
 (https://github.com/bjbraams/lean-ASGT).
 
-Since the Laplacian is symmetric with `L 𝟙 = 0`, the all-ones vector is orthogonal to its range.
-If `L f = θ f` and `f` vanishes at a vertex `z`, then `f` sums to `0` over the neighbours of `z`
-(`SimpleGraph.sum_neighborFinset_eq_zero_of_lapMatrix_mulVec_eq_smul`).
+Since the Laplacian is symmetric with $`L \mathbf{1} = 0`, the all-ones vector is orthogonal to its
+range. If $`L f = \theta f` and $`f` vanishes at a vertex $`z`, then $`f` sums to $`0` over the
+neighbours of $`z` ({forward}`SimpleGraph.sum_neighborFinset_eq_zero_of_lapMatrix_mulVec_eq_smul`).
 -/
 
 public section
@@ -50,7 +52,7 @@ namespace Sym2
 variable {V : Type*}
 
 /-- The ordinary edge contribution is zero on diagonal pairs or outside the endpoints;
-on a nondiagonal pair its supported entries are `1` on the diagonal and `-1` elsewhere. -/
+on a nondiagonal pair its supported entries are $`1` on the diagonal and $`-1` elsewhere. -/
 noncomputable def edgeLapMatrix (e : Sym2 V) (R : Type*) [Zero R] [One R] [Neg R] : Matrix V V R :=
   open scoped Classical in
   Matrix.of fun i j ↦ if ¬ e.IsDiag ∧ i ∈ e ∧ j ∈ e then
@@ -69,7 +71,7 @@ theorem edgeLapMatrix_of_isDiag {e : Sym2 V} (R : Type*) [Zero R] [One R] [Neg R
     (he : e.IsDiag) : e.edgeLapMatrix R = 0 :=
   Matrix.ext fun i j ↦ by simp [he]
 
-/-- The edge Laplacian of `s(x, y)` is the outer product of `eₓ - eᵧ` with itself. -/
+/-- The edge Laplacian of $`s(x, y)` is the outer product of $`e_x - e_y` with itself. -/
 @[simp]
 theorem edgeLapMatrix_mk [DecidableEq V] (R : Type*) [AddGroup R] [MulOneClass R]
     [RightDistribClass R] (x y : V) :
@@ -133,8 +135,8 @@ theorem Connected.ker_mulVecLin_lapMatrix_eq_span {G : SimpleGraph V} [Decidable
     simp
 
 omit [DecidableEq V] in
-/-- In a connected `k`-regular graph, the real adjacency eigenspace at `k` is the line spanned
-by the all-ones vector. -/
+/-- In a connected {lean}`k`-regular graph, the real adjacency eigenspace at {lean}`k` is the line
+spanned by the all-ones vector. -/
 theorem Connected.eigenspace_adjMatrix_eq_span {G : SimpleGraph V} [DecidableRel G.Adj]
     (hG : G.Connected) {k : ℕ} (hk : G.IsRegularOfDegree k) :
     Module.End.eigenspace (G.adjMatrix ℝ).mulVecLin (k : ℝ) = ℝ ∙ (1 : V → ℝ) := by
@@ -154,7 +156,7 @@ theorem Preconnected.eq_of_lapMatrix_mul_eq_zero {G : SimpleGraph V} [DecidableR
       (lapMatrix_mulVec_eq_zero_iff_forall_reachable G).1 hw i j (hG i j)
   rw [hcol u x v, ← hM.apply x v, hcol v y x, hM.apply]
 
-/-- For a `d`-regular graph, the Laplacian is `d` times the identity minus adjacency. -/
+/-- For a {lean}`d`-regular graph, the Laplacian is {lean}`d` times the identity minus adjacency. -/
 theorem IsRegularOfDegree.lapMatrix_eq (R : Type*) [AddGroupWithOne R]
     {G : SimpleGraph V} [DecidableRel G.Adj] {d : ℕ} (hd : G.IsRegularOfDegree d) :
     G.lapMatrix R = (d : Matrix V V R) - G.adjMatrix R := by
@@ -181,8 +183,8 @@ theorem trace_lapMatrix_eq_twice_card_edges (R : Type*) [NonAssocRing R]
   simpa only [Nat.cast_mul, Nat.cast_ofNat] using
     congrArg (fun n : ℕ => (n : R)) G.sum_degrees_eq_twice_card_edges
 
-/-- The trace of `(D + bA)²`, for the degree matrix `D` and the adjacency matrix `A`, is
-`∑ᵥ dᵥ² + 2b²m`, where `m` is the number of edges. -/
+/-- The trace of $`(D + bA)^2`, for the degree matrix $`D` and the adjacency matrix $`A`, is
+$`\sum_v d_v^2 + 2b^2m`, where $`m` is the number of edges. -/
 theorem trace_sq_degMatrix_add_smul_adjMatrix (R : Type*) [CommSemiring R]
     (G : SimpleGraph V) [DecidableRel G.Adj] (b : R) :
     ((G.degMatrix R + b • G.adjMatrix R) ^ 2).trace =
@@ -211,8 +213,8 @@ theorem lapMatrix_add_lapMatrix_compl (R : Type*) [AddGroupWithOne R] (G : Simpl
     exact sup_compl_eq_top
   rw [← lapMatrix_sup_of_disjoint R disjoint_compl_right, htop, lapMatrix_top]
 
-/-- The Laplacian of the complement is `nI - J - L`, where `n` is the number of vertices, `J` the
-all-ones matrix and `L` the Laplacian of the graph. -/
+/-- The Laplacian of the complement is $`nI - J - L`, where $`n` is the number of vertices, $`J` the
+all-ones matrix and $`L` the Laplacian of the graph. -/
 theorem lapMatrix_compl (G : SimpleGraph V) [DecidableRel G.Adj] (R : Type*) [NonAssocRing R] :
     Gᶜ.lapMatrix R = (Fintype.card V : R) • (1 : Matrix V V R) - Matrix.of (fun _ _ ↦ 1) -
       G.lapMatrix R := by
@@ -220,7 +222,8 @@ theorem lapMatrix_compl (G : SimpleGraph V) [DecidableRel G.Adj] (R : Type*) [No
   ext i j
   by_cases h : i = j <;> simp [h, Matrix.natCast_apply]
 
-/-- The all-ones vector is orthogonal to the range of the Laplacian: `𝟙 ⬝ᵥ (L *ᵥ y) = 0`. -/
+/-- The all-ones vector is orthogonal to the range of the Laplacian: $`\mathbf{1} \cdot (L y) = 0`.
+-/
 theorem one_dotProduct_mulVec_lapMatrix (G : SimpleGraph V) [DecidableRel G.Adj] {R : Type*}
     [NonAssocRing R] (y : V → R) : 1 ⬝ᵥ (G.lapMatrix R *ᵥ y) = 0 := by
   -- Exchange the sums; each column of `L` sums to `0` since `L` is symmetric and `L 𝟙 = 0`.
@@ -233,7 +236,8 @@ theorem one_dotProduct_mulVec_lapMatrix (G : SimpleGraph V) [DecidableRel G.Adj]
   rw [← Finset.sum_mul, Finset.sum_congr rfl fun x _ ↦ (isSymm_lapMatrix R G).apply z x, h,
     zero_mul]
 
-/-- If `L f = θ f` and `f` vanishes at `z`, then `f` sums to `0` over the neighbours of `z`. -/
+/-- If $`L f = \theta f` and {lean}`f` vanishes at {lean}`z`, then {lean}`f` sums to $`0` over the
+neighbours of {lean}`z`. -/
 theorem sum_neighborFinset_eq_zero_of_lapMatrix_mulVec_eq_smul {G : SimpleGraph V}
     [DecidableRel G.Adj] {R : Type*} [NonAssocRing R] {θ : R} {f : V → R}
     (hf : G.lapMatrix R *ᵥ f = θ • f) {z : V} (hz : f z = 0) :
@@ -260,8 +264,8 @@ theorem Iso.reindex_lapMatrix {R : Type*} [AddGroupWithOne R] (e : G ≃g H) :
   ext i j
   simp
 
-/-- Along an isomorphism `e`, the Laplacian of `H` applied to `v ∘ e.symm` is the Laplacian of `G`
-applied to `v`, composed with `e.symm`. -/
+/-- Along an isomorphism {lean}`e`, the Laplacian of {lean}`H` applied to {lean}`v ∘ e.symm` is the
+Laplacian of {lean}`G` applied to {lean}`v`, composed with {lean}`e.symm`. -/
 theorem Iso.lapMatrix_mulVec_comp_symm {R : Type*} [NonAssocRing R] (e : G ≃g H) (v : V → R) :
     H.lapMatrix R *ᵥ (v ∘ e.symm) = (G.lapMatrix R *ᵥ v) ∘ e.symm := by
   rw [← e.reindex_lapMatrix, reindex_apply, submatrix_mulVec_equiv]

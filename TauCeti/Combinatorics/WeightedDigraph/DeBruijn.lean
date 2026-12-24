@@ -9,36 +9,39 @@ public import TauCeti.Combinatorics.Digraph.DeBruijn.Basic
 public import TauCeti.Combinatorics.WeightedDigraph.MatrixTree
 import TauCeti.Combinatorics.WeightedDigraph.Balanced
 import TauCeti.LinearAlgebra.Matrix.Determinant.AllOnes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning arborescences of de Bruijn graphs
 
-The de Bruijn multidigraph on the words of length `n` over a finite alphabet with `k` letters has
-`k ^ n` vertices and one arrow out of every vertex for each letter. Weighting each pair of
-vertices by the number of arrows between them, the arborescence sum at any root counts the
-spanning arborescences converging to it, as sets of arrows. This file proves that there are
-`k ^ (k ^ n - n - 1)` of them (`TauCeti.DeBruijn.arborescenceSum_adjacency`), and so, by the
+The de Bruijn multidigraph on the words of length $`n` over a finite alphabet with $`k` letters has
+$`k^n` vertices and one arrow out of every vertex for each letter. Weighting each pair of vertices
+by the number of arrows between them, the arborescence sum at any root counts the spanning
+arborescences converging to it, as sets of arrows. This file proves that there are
+$`k^{k^n - n - 1}` of them ({forward}`TauCeti.DeBruijn.arborescenceSum_adjacency`), and so, by the
 directed matrix-tree theorem, that the out-degree Laplacian with the row and the column of any
-vertex deleted has determinant `k ^ (k ^ n - n - 1)`
-(`TauCeti.DeBruijn.det_submatrix_outLaplacian_adjacency`). Together with the BEST theorem this
-count gives the number of de Bruijn sequences.
+vertex deleted has determinant $`k^{k^n - n - 1}`
+({forward}`TauCeti.DeBruijn.det_submatrix_outLaplacian_adjacency`). Together with the BEST theorem
+this count gives the number of de Bruijn sequences.
 
 ## Implementation notes
 
-The proof is linear algebra over `ℚ`. Write `A` for the adjacency matrix, `J` for the all-ones
-matrix and `N = k ^ n`. Every row and every column of `A` sums to `k`, and `A ^ n = J`
-(`TauCeti.DeBruijn.adjacency_pow_length`). So `B = A - (k / N) • J` is nilpotent
-(`Matrix.isNilpotent_sub_div_smul`), and the Laplacian `k • 1 - A` plus `J` factors as
-`(k • 1 - B) * (1 + (1 / k - 1 / N) • J)`. The first factor has determinant `k ^ N`, and the
-second has determinant `N / k` by the matrix determinant lemma, so the Laplacian plus `J` has
-determinant `N * k ^ (N - 1)` (`Matrix.det_smul_one_sub_add_of_one`). On the other hand, the
-determinant of the Laplacian plus `J` is `N` times the sum of the arborescence sums over all
-roots (`TauCeti.det_outLaplacian_add_const`), and these all agree, since the de Bruijn graph is
-balanced. Hence `N ^ 2` times the arborescence sum is `N * k ^ (N - 1)`.
+The proof is linear algebra over $`\mathbb{Q}`. Write $`A` for the adjacency matrix, $`J` for the
+all-ones matrix and $`N = k^n`. Every row and every column of $`A` sums to $`k`, and $`A^n = J`
+({name}`TauCeti.DeBruijn.adjacency_pow_length`). So $`B = A - (k / N) \cdot J` is nilpotent
+({name}`Matrix.isNilpotent_sub_div_smul`), and the Laplacian $`k \cdot 1 - A` plus $`J` factors as
+$`(k \cdot 1 - B) \cdot (1 + (1 / k - 1 / N) \cdot J)`. The first factor has determinant $`k^N`, and
+the second has determinant $`N / k` by the matrix determinant lemma, so the Laplacian plus $`J` has
+determinant $`N \cdot k^{N - 1}` ({name}`Matrix.det_smul_one_sub_add_of_one`). On the other hand,
+the determinant of the Laplacian plus $`J` is $`N` times the sum of the arborescence sums over all
+roots ({name}`TauCeti.det_outLaplacian_add_const`), and these all agree, since the de Bruijn graph
+is balanced. Hence $`N^2` times the arborescence sum is $`N \cdot k^{N - 1}`.
 
 ## References
 
-* R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft of 1 February 2013,
+* R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft of 1 February 2013,
   Chapter 10, Theorem 10.10, p. 197 (the reduced determinant for two letters, through the
   eigenvalues of the Laplacian), with Lemma 9.9, p. 177.
 -/
@@ -51,7 +54,8 @@ namespace TauCeti.DeBruijn
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {n : ℕ}
 
-/-- `N * τ = k ^ (N - 1)` for the de Bruijn graph on `N = k ^ n` words over `k ≠ 0` letters. -/
+/-- $`N \cdot \tau = k^{N - 1}` for the de Bruijn graph on $`N = k^n` words over $`k \ne 0` letters.
+-/
 private theorem card_pow_mul_arborescenceSum_adjacency (hα : Fintype.card α ≠ 0)
     (r : Fin n → α) :
     Fintype.card α ^ n * arborescenceSum (fun u v ↦ adjacency (α := α) n u v) r =
@@ -79,9 +83,9 @@ private theorem card_pow_mul_arborescenceSum_adjacency (hα : Fintype.card α �
   have hN : ((Fintype.card α ^ n : ℕ) : ℚ) ≠ 0 := by exact_mod_cast pow_ne_zero n hα
   exact_mod_cast mul_left_cancel₀ hN hdet
 
-/-- **Spanning arborescences of the de Bruijn graph.** On the words of length `n` over an alphabet
-with `k` letters, weighting each pair of words by the number of arrows of the de Bruijn graph
-between them, the arborescence sum at every root is `k ^ (k ^ n - n - 1)`: this is the number of
+/-- *Spanning arborescences of the de Bruijn graph.* On the words of length {lean}`n` over an
+alphabet with $`k` letters, weighting each pair of words by the number of arrows of the de Bruijn
+graph between them, the arborescence sum at every root is $`k^{k^n - n - 1}`: this is the number of
 spanning arborescences of the de Bruijn graph converging to any vertex. -/
 theorem arborescenceSum_adjacency (r : Fin n → α) :
     arborescenceSum (fun u v ↦ adjacency (α := α) n u v) r =
@@ -102,9 +106,9 @@ theorem arborescenceSum_adjacency (r : Fin n → α) :
     rw [show Fintype.card α ^ n - 1 = n + (Fintype.card α ^ n - n - 1) by omega, pow_add] at h
     exact Nat.eq_of_mul_eq_mul_left (by positivity) h
 
-/-- **The reduced Laplacian of the de Bruijn graph.** Over a commutative ring, the out-degree
-Laplacian of the de Bruijn graph on the words of length `n` over `k` letters, with the row and the
-column of any vertex deleted, has determinant `k ^ (k ^ n - n - 1)`. -/
+/-- *The reduced Laplacian of the de Bruijn graph.* Over a commutative ring, the out-degree
+Laplacian of the de Bruijn graph on the words of length {lean}`n` over $`k` letters, with the row
+and the column of any vertex deleted, has determinant $`k^{k^n - n - 1}`. -/
 theorem det_submatrix_outLaplacian_adjacency {R : Type*} [CommRing R] (r : Fin n → α) :
     ((outLaplacian fun u v ↦ (adjacency (α := α) n u v : R)).submatrix
       ((↑) : {v // v ≠ r} → Fin n → α) (↑)).det =

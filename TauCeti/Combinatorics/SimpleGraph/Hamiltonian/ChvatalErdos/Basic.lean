@@ -11,6 +11,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Data.List.Chain
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chvátal-Erdős theorem
@@ -19,32 +22,33 @@ A graph on at least three vertices whose independence number is at most its vert
 is Hamiltonian.
 
 The proof follows the proof of Diestel, Proposition 10.1.2. A cycle is written as a closed list
-`L`: a list without duplicates such that `L ++ L` is a chain of adjacent vertices. The successor
-of an entry `a` of `L` on the cycle is `L.formPerm a`. Take a longest closed list `L`, and suppose
-that a vertex `v` is not on it. Let `D` be the set of vertices that `v` reaches by a walk that
-avoids `L`, and let `N` be the set of entries of `L` with a neighbour in `D`.
+$`L`: a list without duplicates such that $`L ++ L` is a chain of adjacent vertices. The successor
+of an entry $`a` of $`L` on the cycle is {name}`List.formPerm` of $`L` applied to $`a`. Take a
+longest closed list $`L`, and suppose that a vertex $`v` is not on it. Let $`D` be the set of
+vertices that $`v` reaches by a walk that avoids $`L`, and let $`N` be the set of entries of $`L`
+with a neighbour in $`D`.
 
-* The successor of an entry of `N` is not in `N`, and the successors of two distinct entries of
-  `N` are not adjacent: otherwise a walk through `D` makes the closed list longer.
-* The set `N` separates `v` from the entries of `L` outside `N`, so it has at least as many
+* The successor of an entry of $`N` is not in $`N`, and the successors of two distinct entries of
+  $`N` are not adjacent: otherwise a walk through $`D` makes the closed list longer.
+* The set $`N` separates $`v` from the entries of $`L` outside $`N`, so it has at least as many
   elements as the vertex connectivity, which is at least the independence number.
-* The successors of the entries of `N`, together with `v`, form an independent set with one more
-  element than `N`. This is a contradiction.
+* The successors of the entries of $`N`, together with $`v`, form an independent set with one more
+  element than $`N`. This is a contradiction.
 
 So a longest closed list contains each vertex, and it gives a Hamilton cycle. An edge is a closed
 list of length two, so the argument needs no separate proof that a cycle exists.
 
-The hypothesis `3 ≤ Fintype.card V` is necessary: the graph on two adjacent vertices has
-independence number `1` and vertex connectivity `1`, but it is not Hamiltonian.
+The hypothesis $`3 \le \operatorname{card}(V)` is necessary: the graph on two adjacent vertices has
+independence number $`1` and vertex connectivity $`1`, but it is not Hamiltonian.
 
 ## Main statements
 
-* `SimpleGraph.isHamiltonian_of_indepNum_le_vertexConnectivity`: the Chvátal-Erdős theorem.
+* {forward}`SimpleGraph.isHamiltonian_of_indepNum_le_vertexConnectivity`: the Chvátal-Erdős theorem.
 
 ## References
 
 * Chvátal and Erdős, 1972.
-* Diestel, *Graph Theory*, Proposition 10.1.2, p. 325.
+* Diestel, _Graph Theory_, Proposition 10.1.2, p. 325.
 -/
 
 public section
@@ -56,8 +60,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
 
 omit [Fintype V] [DecidableEq V] in
-/-- A chain `Q` with the entries of a longest closed list `L`, closed up through a walk `p0` that
-avoids `L`, gives a longer closed list. So no such chain and walk exist. -/
+/-- A chain {lean}`Q` with the entries of a longest closed list {lean}`L`, closed up through a walk
+{lean}`p0` that avoids {lean}`L`, gives a longer closed list. So no such chain and walk exist. -/
 private theorem false_of_perm {L Q : List V} {d d' : V} (hL : L.Nodup)
     (hmax : ∀ L' : List V, (L' ++ L').IsChain G.Adj → L'.Nodup → L'.length ≤ L.length)
     (hQ : Q.Perm L) (hQc : Q.IsChain G.Adj) (hQ0 : Q ≠ []) (p0 : G.Walk d d')
@@ -85,8 +89,8 @@ private theorem false_of_perm {L Q : List V} {d d' : V} (hL : L.Nodup)
   exact (List.length_pos_of_ne_nil p.support_ne_nil).ne' (by omega)
 
 omit [Fintype V] in
-/-- **First crossover.** If an entry `a` of a longest closed list `L` and its successor are joined
-by a walk `p` through vertices outside `L`, then `L` is not longest. -/
+/-- *First crossover.* If an entry {lean}`a` of a longest closed list {lean}`L` and its successor
+are joined by a walk {lean}`p` through vertices outside {lean}`L`, then {lean}`L` is not longest. -/
 private theorem false_of_adj_formPerm {L : List V} (hLc : (L ++ L).IsChain G.Adj) (hL : L.Nodup)
     (hmax : ∀ L' : List V, (L' ++ L').IsChain G.Adj → L'.Nodup → L'.length ≤ L.length)
     {a d d' : V} (ha : a ∈ L) (p : G.Walk d d') (hpL : ∀ x ∈ p.support, x ∉ L)
@@ -102,9 +106,9 @@ private theorem false_of_adj_formPerm {L : List V} (hLc : (L ++ L).IsChain G.Adj
   cases l <;> simpa using hd'
 
 omit [Fintype V] in
-/-- **Second crossover.** If an entry `a` of a longest closed list `L` and a vertex `b` are
-joined by a walk `p` through vertices outside `L`, then the successors of `a` and `b` are not
-adjacent. -/
+/-- *Second crossover.* If an entry {lean}`a` of a longest closed list {lean}`L` and a vertex
+{lean}`b` are joined by a walk {lean}`p` through vertices outside {lean}`L`, then the successors of
+{lean}`a` and {lean}`b` are not adjacent. -/
 private theorem false_of_adj_formPerm_formPerm {L : List V} (hLc : (L ++ L).IsChain G.Adj)
     (hL : L.Nodup)
     (hmax : ∀ L' : List V, (L' ++ L').IsChain G.Adj → L'.Nodup → L'.length ≤ L.length)
@@ -207,8 +211,8 @@ private theorem mem_of_forall_length_le [Finite V] (hk : G.IsVertexConnected G.i
   · exact mt mem_image.1 fun ⟨a, haN, h⟩ ↦ hv (h ▸ List.formPerm_apply_mem_of_mem ((hN a).1 haN).1)
   · exact hA a haN ((hN _).2 ⟨List.formPerm_apply_mem_of_mem ((hN a).1 haN).1, v, hvD, hadj.symm⟩)
 
-/-- **The Chvátal-Erdős theorem.** A graph on at least three vertices whose independence number
-is at most its vertex connectivity is Hamiltonian. The hypothesis `3 ≤ Fintype.card V` is
+/-- *The Chvátal-Erdős theorem.* A graph on at least three vertices whose independence number
+is at most its vertex connectivity is Hamiltonian. The hypothesis {lean}`3 ≤ Fintype.card V` is
 necessary: the graph on two adjacent vertices satisfies the other hypothesis. -/
 theorem isHamiltonian_of_indepNum_le_vertexConnectivity (hn : 3 ≤ Fintype.card V)
     (h : (G.indepNum : ℕ∞) ≤ G.vertexConnectivity) : G.IsHamiltonian := by

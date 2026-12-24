@@ -13,42 +13,48 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.TriangleFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the pentagon and the Petersen graph
 
-Every strongly regular graph with parameters `(5, 2, 0, 1)` is isomorphic to the pentagon `C₅`
-(Mathlib's `SimpleGraph.cycleGraph 5`), and every strongly regular graph with parameters
-`(10, 3, 0, 1)` is isomorphic to the Petersen graph `KG(5, 2)` (`TauCeti.petersenGraph`).
-Together with `TauCeti.cycleGraph_five_isSRGWith` and `TauCeti.petersenGraph_isSRGWith`, this
-says that these parameter sets determine their graphs up to isomorphism.
+Every strongly regular graph with parameters $`(5, 2, 0, 1)` is isomorphic to the pentagon $`C_5`
+(Mathlib's {lean}`SimpleGraph.cycleGraph 5`), and every strongly regular graph with parameters
+$`(10, 3, 0, 1)` is isomorphic to the Petersen graph $`KG(5, 2)` ({name}`TauCeti.petersenGraph`).
+Together with
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Moore")}`TauCeti.cycleGraph_five_isSRGWith`
+and
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Moore")}`TauCeti.petersenGraph_isSRGWith`,
+this says that these parameter sets determine their graphs up to isomorphism.
 
 ## Main results
 
-* `SimpleGraph.IsSRGWith.nonempty_iso_cycleGraph_five`: a strongly regular graph with parameters
-  `(5, 2, 0, 1)` is isomorphic to the pentagon.
-* `SimpleGraph.IsSRGWith.nonempty_iso_petersenGraph`: a strongly regular graph with parameters
-  `(10, 3, 0, 1)` is isomorphic to the Petersen graph.
+* {forward}`SimpleGraph.IsSRGWith.nonempty_iso_cycleGraph_five`: a strongly regular graph with
+  parameters $`(5, 2, 0, 1)` is isomorphic to the pentagon.
+* {forward}`SimpleGraph.IsSRGWith.nonempty_iso_petersenGraph`: a strongly regular graph with
+  parameters $`(10, 3, 0, 1)` is isomorphic to the Petersen graph.
 
 ## Implementation notes
 
-A strongly regular graph with `ℓ = 0` and `μ = 1` has no triangle, and two distinct vertices have
-at most one common neighbour. Fix a vertex `x`. For `(10, 3, 0, 1)`, let `a₀`, `a₁`, `a₂` be the
-neighbours of `x` and `p`, `p'` the neighbours of `a₀` other than `x`. For `i = 1, 2`, let `uᵢ`
-and `uᵢ'` be the common neighbours of `aᵢ` with `p` and with `p'`. The edges `u₁ u₂'` and
-`u₁' u₂` are forced, because the common neighbour of `u₁` and `a₂` is a neighbour of `a₂` other
-than `x` and not adjacent to `p`. This labels ten vertices of `G` so that every edge of the
-Petersen graph joins two labelled vertices that are adjacent in `G`. Since `G` has no triangle,
-the resulting homomorphism from the Petersen graph is an isomorphism
-(`SimpleGraph.Hom.nonempty_iso_of_cliqueFree_three`): any two distinct vertices of the Petersen
-graph are joined by a walk of length three, and any two distinct nonadjacent ones have a common
-neighbour. The pentagon is the same argument with two neighbours of `x`.
+A strongly regular graph with $`\mathcal{l} = 0` and $`\mu = 1` has no triangle, and two distinct
+vertices have at most one common neighbour. Fix a vertex $`x`. For $`(10, 3, 0, 1)`, let $`a_0`,
+$`a_1`, $`a_2` be the neighbours of $`x` and $`p`, $`p'` the neighbours of $`a_0` other than $`x`.
+For $`i = 1, 2`, let $`u_i` and $`u_i'` be the common neighbours of $`a_i` with $`p` and with $`p'`.
+The edges $`u_1 u_2'` and $`u_1' u_2` are forced, because the common neighbour of $`u_1` and $`a_2`
+is a neighbour of $`a_2` other than $`x` and not adjacent to $`p`. This labels ten vertices of $`G`
+so that every edge of the Petersen graph joins two labelled vertices that are adjacent in $`G`.
+Since $`G` has no triangle, the resulting homomorphism from the Petersen graph is an isomorphism
+({name}`SimpleGraph.Hom.nonempty_iso_of_cliqueFree_three`): any two distinct vertices of the
+Petersen graph are joined by a walk of length three, and any two distinct nonadjacent ones have a
+common neighbour. The pentagon is the same argument with two neighbours of $`x`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   §9.1.1, p. 115, and the remark after Theorem 9.1.5, p. 119.
-* B. Nica, *A Brief Introduction to Spectral Graph Theory*, EMS Textbooks in Mathematics,
+* B. Nica, _A Brief Introduction to Spectral Graph Theory_, EMS Textbooks in Mathematics,
   European Mathematical Society, 2018, the remark after Theorem 8.15, pp. 78–79.
 -/
 
@@ -60,30 +66,31 @@ open TauCeti
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n k ℓ μ : ℕ}
 
-/-- The neighbours of a vertex `a` of a graph with parameters `(n, k, ℓ, μ)` other than a fixed
-neighbour `x` are `k - 1` in number. -/
+/-- The neighbours of a vertex {lean}`a` of a graph with parameters $`(n, k, \mathcal{l}, \mu)`
+other than a fixed neighbour {lean}`x` are $`k - 1` in number. -/
 private theorem IsSRGWith.card_erase_neighborFinset [DecidableEq V] (h : G.IsSRGWith n k ℓ μ)
     {a x : V} (hax : G.Adj a x) : ((G.neighborFinset a).erase x).card = k - 1 := by
   rw [Finset.card_erase_of_mem (G.mem_neighborFinset a x |>.2 hax),
     card_neighborFinset_eq_degree, h.regular a]
 
-/-- The neighbours of `a` are its neighbour `x` and the other neighbours `s`. -/
+/-- The neighbours of {lean}`a` are its neighbour {lean}`x` and the other neighbours {lean}`s`. -/
 private theorem adj_iff_of_erase_neighborFinset_eq [DecidableEq V] {a x : V} {s : Finset V}
     (hax : G.Adj a x) (hs : (G.neighborFinset a).erase x = s) (z : V) :
     G.Adj a z ↔ z = x ∨ z ∈ s := by
   rw [← mem_neighborFinset, ← Finset.insert_erase (G.mem_neighborFinset a x |>.2 hax), hs,
     Finset.mem_insert]
 
-/-- In a strongly regular graph with parameters `(n, k, 0, 1)`, if `c` and `d` are both common
-neighbours of the distinct vertices `v` and `w`, then `c = d`. -/
+/-- In a strongly regular graph with parameters $`(n, k, 0, 1)`, if {lean}`c` and {lean}`d` are both
+common neighbours of the distinct vertices {lean}`v` and {lean}`w`, then $`c = d`. -/
 private theorem IsSRGWith.eq_of_adj_of_adj (h : G.IsSRGWith n k 0 1) {v w c d : V}
     (hvw : v ≠ w) (hvc : G.Adj v c) (hcw : G.Adj c w) (hvd : G.Adj v d) (hdw : G.Adj d w) :
     c = d :=
   h.commonNeighbors_subsingleton zero_le_one le_rfl hvw (G.mem_commonNeighbors.2 ⟨hvc, hcw.symm⟩)
     (G.mem_commonNeighbors.2 ⟨hvd, hdw.symm⟩)
 
-/-- In a strongly regular graph with parameters `(n, k, 0, 1)`, let `a₀ ≠ a` be neighbours of `x`
-and let `q ≠ x` be a neighbour of `a₀`. Then `a` and `q` have a common neighbour. -/
+/-- In a strongly regular graph with parameters $`(n, k, 0, 1)`, let $`a_0 \ne a` be neighbours of
+{lean}`x` and let $`q \ne x` be a neighbour of {lean}`a₀`. Then {lean}`a` and {lean}`q` have a
+common neighbour. -/
 private theorem IsSRGWith.exists_adj_adj_of_adj_of_adj (h : G.IsSRGWith n k 0 1)
     {x a₀ a q : V} (hxa₀ : G.Adj x a₀) (hxa : G.Adj x a) (ha : a₀ ≠ a) (ha₀q : G.Adj a₀ q)
     (hqx : q ≠ x) : ∃ u, G.Adj a u ∧ G.Adj u q := by
@@ -96,8 +103,8 @@ private theorem IsSRGWith.exists_adj_adj_of_adj_of_adj (h : G.IsSRGWith n k 0 1)
   obtain ⟨hau, hqu⟩ := G.mem_commonNeighbors.1 hu
   exact ⟨u, hau, hqu.symm⟩
 
-/-- **Uniqueness of the pentagon.** A strongly regular graph with parameters `(5, 2, 0, 1)` is
-isomorphic to the pentagon `C₅`. -/
+/-- *Uniqueness of the pentagon.* A strongly regular graph with parameters $`(5, 2, 0, 1)` is
+isomorphic to the pentagon $`C_5`. -/
 theorem IsSRGWith.nonempty_iso_cycleGraph_five (h : G.IsSRGWith 5 2 0 1) :
     Nonempty (G ≃g cycleGraph 5) := by
   classical
@@ -135,10 +142,10 @@ theorem IsSRGWith.nonempty_iso_cycleGraph_five (h : G.IsSRGWith 5 2 0 1) :
   exact (Hom.nonempty_iso_of_cliqueFree_three ⟨ψ, @hom⟩ h.cliqueFree_three (by simp [h.card])
     (by decide) (by decide)).map Iso.symm
 
-/-- The labelling of the Petersen graph used to recognize it: `x = {3, 4}`, its neighbours
-`a₀ = {1, 2}`, `a₁ = {0, 2}`, `a₂ = {0, 1}`, the further neighbours `p = {0, 3}` and
-`p' = {0, 4}` of `a₀`, and the common neighbours `u₁ = {1, 4}`, `u₁' = {1, 3}`, `u₂ = {2, 4}` and
-`u₂' = {2, 3}` of `a₁` and `a₂` with `p` and `p'`. -/
+/-- The labelling of the Petersen graph used to recognize it: $`x = \{3, 4\}`, its neighbours
+$`a_0 = \{1, 2\}`, $`a_1 = \{0, 2\}`, $`a_2 = \{0, 1\}`, the further neighbours $`p = \{0, 3\}` and
+$`p' = \{0, 4\}` of $`a_0`, and the common neighbours $`u_1 = \{1, 4\}`, $`u_1' = \{1, 3\}`,
+$`u_2 = \{2, 4\}` and $`u_2' = \{2, 3\}` of $`a_1` and $`a_2` with $`p` and $`p'`. -/
 private def petersenLabel (i : Fin 10) : {s : Finset (Fin 5) | s.card = 2} :=
   ⟨![{3, 4}, {1, 2}, {0, 2}, {0, 1}, {0, 3}, {0, 4}, {1, 4}, {1, 3}, {2, 4}, {2, 3}] i, by
     revert i
@@ -149,10 +156,11 @@ private theorem bijective_petersenLabel : Function.Bijective petersenLabel :=
   (Fintype.bijective_iff_injective_and_card _).2
     ⟨by decide, by rw [Fintype.card_fin, petersenGraph_card.1]⟩
 
-/-- In a strongly regular graph with parameters `(n, 3, 0, 1)`, let `a₁` and `a₂` be distinct
-neighbours of `x`, let `q` and `q'` be vertices not adjacent to `x`, let `u` be a common
-neighbour of `a₁` and `q`, and let `v ≠ v'` be common neighbours of `a₂` with `q` and with `q'`.
-Then `u` is adjacent to `v'`: this is the hexagon edge in the labelling of the Petersen graph. -/
+/-- In a strongly regular graph with parameters $`(n, 3, 0, 1)`, let {lean}`a₁` and {lean}`a₂` be
+distinct neighbours of {lean}`x`, let {lean}`q` and {lean}`q'` be vertices not adjacent to
+{lean}`x`, let {lean}`u` be a common neighbour of {lean}`a₁` and {lean}`q`, and let $`v \ne v'` be
+common neighbours of {lean}`a₂` with {lean}`q` and with {lean}`q'`. Then {lean}`u` is adjacent to
+{lean}`v'`: this is the hexagon edge in the labelling of the Petersen graph. -/
 private theorem IsSRGWith.adj_of_hexagon (h : G.IsSRGWith n 3 0 1)
     {x a₁ a₂ q q' u v v' : V} (hxa₁ : G.Adj x a₁) (hxa₂ : G.Adj x a₂) (ha : a₁ ≠ a₂)
     (hxq : ¬G.Adj x q) (hxq' : ¬G.Adj x q') (ha₁u : G.Adj a₁ u) (huq : G.Adj u q)
@@ -182,8 +190,8 @@ private theorem IsSRGWith.adj_of_hexagon (h : G.IsSRGWith n 3 0 1)
   · exact absurd hvq (hT u w huw q huq)
   · exact huw
 
-/-- **Uniqueness of the Petersen graph.** A strongly regular graph with parameters
-`(10, 3, 0, 1)` is isomorphic to the Petersen graph. -/
+/-- *Uniqueness of the Petersen graph.* A strongly regular graph with parameters
+$`(10, 3, 0, 1)` is isomorphic to the Petersen graph. -/
 theorem IsSRGWith.nonempty_iso_petersenGraph (h : G.IsSRGWith 10 3 0 1) :
     Nonempty (G ≃g petersenGraph) := by
   classical

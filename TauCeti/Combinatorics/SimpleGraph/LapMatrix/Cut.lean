@@ -11,32 +11,38 @@ import TauCeti.Combinatorics.SimpleGraph.LapMatrix.AlgebraicConnectivity
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.QuadraticForm
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplacian bounds on cuts
 
-For a set `S` of vertices of a finite simple graph `G`, the quadratic form of the Laplacian `L` at
-the indicator vector `𝟙_S` counts the edges leaving `S`: `𝟙_Sᵀ L 𝟙_S = #(G.interedges S Sᶜ)`
-(`SimpleGraph.dotProduct_mulVec_lapMatrix_indicator`, in `LapMatrix/QuadraticForm.lean`). On
-`n ≥ 1` vertices the vector `𝟙_S - (|S|/n) 𝟙` is orthogonal to `𝟙`, has the same quadratic form
-and squared norm `|S| (n - |S|) / n`; comparing its Rayleigh quotient with the algebraic
-connectivity `ν_{n-1}` and the largest Laplacian eigenvalue `ν₁` gives
-`ν_{n-1} |S| (n - |S|) / n ≤ #(G.interedges S Sᶜ) ≤ ν₁ |S| (n - |S|) / n`.
+For a set $`S` of vertices of a finite simple graph $`G`, the quadratic form of the Laplacian $`L`
+at the indicator vector $`𝟙_S` counts the edges leaving $`S`:
+$`\mathbb{1}_S^{T} L \mathbb{1}_S = \#(\operatorname{interedges}(G, S, S^c))`
+({name}`SimpleGraph.dotProduct_mulVec_lapMatrix_indicator`, in
+{module}`TauCeti.Combinatorics.SimpleGraph.LapMatrix.QuadraticForm`). On $`n \ge 1` vertices the
+vector $`𝟙_S - (|S|/n) 𝟙` is orthogonal to $`𝟙`, has the same quadratic form and squared norm
+$`|S| (n - |S|) / n`; comparing its Rayleigh quotient with the algebraic connectivity $`\nu_{n-1}`
+and the largest Laplacian eigenvalue $`\nu_1` gives
+$`\nu_{n-1} |S| (n - |S|) / n \le \#(\operatorname{interedges}(G, S, S^c)) \le \nu_1 |S| (n - |S|) / n`.
 
 ## Main results
 
-* `SimpleGraph.cut_bounds`: the number of edges leaving `S` lies between
-  `ν_{n-1} |S| (n - |S|) / n` and `ν₁ |S| (n - |S|) / n`.
+* {forward}`SimpleGraph.cut_bounds`: the number of edges leaving $`S` lies between
+  $`\nu_{n-1} |S| (n - |S|) / n` and $`\nu_1 |S| (n - |S|) / n`.
 
 ## References
 
-* D. Cvetkovic, P. Rowlinson, S. Simic, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetkovic, P. Rowlinson, S. Simic, _An Introduction to the Theory of Graph Spectra_,
   Cambridge University Press (2010), Theorem 7.5.1, p. 200.
-* B. Mohar, *Graph Laplacians*, Chapter 4 of L. W. Beineke, R. J. Wilson (eds.), *Topics in
+* B. Mohar, _Graph Laplacians_, Chapter 4 of L. W. Beineke, R. J. Wilson (eds.), *Topics in
   Algebraic Graph Theory*, Cambridge University Press (2005), Lemma 4.1, p. 123.
 
-The cut bounds and their proof are adapted from lean-ASGT, `ASGT/LaplacianSpectra/Bounds.lean`
-(`cut_bounds`, stated there with the row sums `∑ x ∈ S, #{y ∈ Sᶜ | G.Adj x y}`).
+The cut bounds and their proof are adapted from lean-ASGT, file ASGT/LaplacianSpectra/Bounds.lean
+({forward (full := SimpleGraph.cut_bounds)}`cut_bounds`, stated there with the row sums
+$`\sum_{x \in S} \#\{y \in S^c \mid \operatorname{Adj}_G(x, y)\}`).
 -/
 
 public section
@@ -47,10 +53,10 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **Spectral bounds on cuts.** On a nonempty vertex type with `n` vertices, for every set `S` of
-vertices, the number of edges from `S` to its complement lies between `ν_{n-1} |S| (n - |S|) / n`
-and `ν₁ |S| (n - |S|) / n`, where `ν_{n-1}` is the algebraic connectivity and `ν₁` the largest
-Laplacian eigenvalue. -/
+/-- *Spectral bounds on cuts.* On a nonempty vertex type with $`n` vertices, for every set {lean}`S`
+of vertices, the number of edges from {lean}`S` to its complement lies between
+$`\nu_{n-1} |S| (n - |S|) / n` and $`\nu_1 |S| (n - |S|) / n`, where $`\nu_{n-1}` is the algebraic
+connectivity and $`\nu_1` the largest Laplacian eigenvalue. -/
 theorem cut_bounds [Nonempty V] (S : Finset V) :
     G.algebraicConnectivity * #S * (Fintype.card V - #S) / Fintype.card V ≤
       (#(G.interedges S Sᶜ) : ℝ) ∧

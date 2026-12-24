@@ -8,30 +8,35 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.AlgebraicConnectivity
 public import TauCeti.Combinatorics.WeightedGraph.SpectralGap
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral gap of a weight with constant degree
 
-The spectral gap `TauCeti.WeightedGraph.fiedlerValue W` of a weight matrix `W` is the infimum of
-the Rayleigh quotient `gᵀ L g / ∑ᵢ dᵢ gᵢ²` of its Laplacian `L` over the nonzero `g` with
-`∑ᵢ dᵢ gᵢ = 0`. When every degree `dᵢ` equals the same `k > 0`, the constraint says that `g` is
-orthogonal to the all-ones vector and the denominator is `k ‖g‖²`. If moreover `L` is the
-Laplacian `G.lapMatrix ℝ` of a simple graph `G`, the infimum is therefore `1 / k` times the least
-Rayleigh quotient of `G.lapMatrix ℝ` on the vectors orthogonal to the all-ones vector, which is the
-algebraic connectivity `a(G)` by its variational form.
+The spectral gap $`\operatorname{fiedlerValue}(W)` of a weight matrix $`W` is the infimum of the
+Rayleigh quotient $`g^T L g / \sum_i d_i g_i^2` of its Laplacian $`L` over the nonzero $`g` with
+$`\sum_i d_i g_i = 0`. When every degree $`d_i` equals the same $`k > 0`, the constraint says that
+$`g` is orthogonal to the all-ones vector and the denominator is $`k \|g\|^2`. If moreover $`L` is
+the Laplacian $`\operatorname{lapMatrix}(G, \mathbb{R})` of a simple graph $`G`, the infimum is
+therefore $`1 / k` times the least Rayleigh quotient of $`\operatorname{lapMatrix}(G, \mathbb{R})`
+on the vectors orthogonal to the all-ones vector, which is the algebraic connectivity $`a(G)` by its
+variational form.
 
 ## Main results
 
-* `SimpleGraph.fiedlerValue_eq_algebraicConnectivity_div`: if `W` has constant degree `k ≥ 0` and
-  Laplacian `G.lapMatrix ℝ`, then `fiedlerValue W = a(G) / k`. For `k = 0` both sides are `0`,
-  and on fewer than two vertices both sides are `0` as well.
-* `SimpleGraph.IsRegularOfDegree.fiedlerValue_adjMatrix`: for a `d`-regular graph `G`,
-  `fiedlerValue (G.adjMatrix ℝ) = a(G) / d`.
+* {forward}`SimpleGraph.fiedlerValue_eq_algebraicConnectivity_div`: if $`W` has constant degree
+  $`k \ge 0` and Laplacian {name}`SimpleGraph.lapMatrix` of $`G` over ℝ, then
+  $`\operatorname{fiedlerValue}(W) = a(G) / k`. For $`k = 0` both sides are $`0`, and on fewer than
+  two vertices both sides are $`0` as well.
+* {forward}`SimpleGraph.IsRegularOfDegree.fiedlerValue_adjMatrix`: for a $`d`-regular graph $`G`,
+  $`\operatorname{fiedlerValue}(\operatorname{adjMatrix}(G, \mathbb{R})) = a(G) / d`.
 
 ## References
 
-* M. Fiedler, *Algebraic connectivity of graphs*, Czechoslovak Math. J. 23 (1973), 298–305.
-* F. R. K. Chung, *Spectral Graph Theory*, CBMS Regional Conference Series in Mathematics 92,
+* M. Fiedler, _Algebraic connectivity of graphs_, Czechoslovak Math. J. 23 (1973), 298–305.
+* F. R. K. Chung, _Spectral Graph Theory_, CBMS Regional Conference Series in Mathematics 92,
   American Mathematical Society, 1997, Lemma 1.7, pp. 6–7 (the spectral gap as an infimum of
   Rayleigh quotients).
 -/
@@ -44,9 +49,10 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **The spectral gap of a weight with constant degree.** If every degree of the weight matrix
-`W` is the same `k ≥ 0` and the Laplacian of `W` is `G.lapMatrix ℝ`, then the spectral gap of `W`
-is the algebraic connectivity of `G` divided by `k`. (For `k = 0` both sides are `0`.) -/
+/-- *The spectral gap of a weight with constant degree.* If every degree of the weight matrix
+{lean}`W` is the same $`k \ge 0` and the Laplacian of {lean}`W` is {lean}`G.lapMatrix ℝ`, then the
+spectral gap of {lean}`W` is the algebraic connectivity of {lean}`G` divided by {lean}`k`. (For
+$`k = 0` both sides are $`0`.) -/
 theorem fiedlerValue_eq_algebraicConnectivity_div {W : Matrix V V ℝ} {k : ℝ} (hk : 0 ≤ k)
     (hD : TauCeti.WeightedGraph.degree W = fun _ ↦ k) (hL : laplacian W = G.lapMatrix ℝ) :
     fiedlerValue W = G.algebraicConnectivity / k := by
@@ -82,8 +88,8 @@ theorem fiedlerValue_eq_algebraicConnectivity_div {W : Matrix V V ℝ} {k : ℝ}
     zero_div]
 
 variable {G} in
-/-- For a `d`-regular graph `G`, the spectral gap of the adjacency matrix is the algebraic
-connectivity divided by `d`. (For `d = 0` both sides are `0`.) -/
+/-- For a {lean}`d`-regular graph {lean}`G`, the spectral gap of the adjacency matrix is the
+algebraic connectivity divided by {lean}`d`. (For $`d = 0` both sides are $`0`.) -/
 theorem IsRegularOfDegree.fiedlerValue_adjMatrix {d : ℕ} (hG : G.IsRegularOfDegree d) :
     fiedlerValue (G.adjMatrix ℝ) = G.algebraicConnectivity / d :=
   G.fiedlerValue_eq_algebraicConnectivity_div d.cast_nonneg

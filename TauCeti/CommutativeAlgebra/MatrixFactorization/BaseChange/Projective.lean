@@ -7,13 +7,16 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.BaseChange.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of the reduced two-periodic complex
 
-The terms of the reduction modulo `w` of a finite-projective matrix factorization of `w` are
-projective modules over `S/(w)`
-(`TauCeti.MatrixFactorization.projective_quotientPeriodicComplex_obj_X`).
+The terms of the reduction modulo $`w` of a finite-projective matrix factorization of $`w` are
+projective modules over $`S/(w)`
+({forward}`TauCeti.MatrixFactorization.projective_quotientPeriodicComplex_obj_X`).
 -/
 
 public section
@@ -26,8 +29,8 @@ open CategoryTheory
 
 variable {S : Type u} [CommRing S] {w : S}
 
-/-- The terms of the reduction modulo `w` of a finite-projective matrix factorization are
-projective `S/(w)`-modules. -/
+/-- The terms of the reduction modulo {lean}`w` of a finite-projective matrix factorization are
+projective $`S/(w)`-modules. -/
 instance projective_quotientPeriodicComplex_obj_X (X : MatrixFactorization S w) (i : ZMod 2) :
     Projective ((quotientPeriodicComplex.obj X).X i) := by
   rcases (by decide : ∀ j : ZMod 2, j = 0 ∨ j = 1) i with rfl | rfl

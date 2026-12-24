@@ -10,6 +10,9 @@ public import Mathlib.Data.Sym.Sym2
 public import TauCeti.Data.List.FindIdx
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-visit canonical labeling of walks
@@ -21,15 +24,21 @@ representative of its relabeling class.
 
 ## Main results
 
-* `firstVisitCanonical`: replace each vertex by its first occurrence index.
-* `firstVisitCanonical_map`: the canonical labeling is invariant under injective relabeling.
-* `firstVisitCanonical_getElem_eq_iff`: canonical labels preserve and reflect equality of
-  visited vertices.
-* `firstVisitCanonical_closed_iff`: canonicalization preserves closedness of a nonempty walk.
-* `firstVisitCanonical_idempotent`: canonicalization is already normalized.
-* `eq_firstVisitCanonical_of_isFirstVisitLabeled`: the normalized representative is unique.
-* `TauCeti.TreeWalk.canonicalWalk`: first-visit labels of a finite path, padded by zero.
-* `TauCeti.TreeWalk.card_fixed_canonicalWalk`: fixed labels count the distinct visited vertices.
+* {forward (full := List.firstVisitCanonical)}`firstVisitCanonical`: replace each vertex by its
+  first occurrence index.
+* {forward (full := List.firstVisitCanonical_map)}`firstVisitCanonical_map`: the canonical labeling
+  is invariant under injective relabeling.
+* {forward (full := List.firstVisitCanonical_getElem_eq_iff)}`firstVisitCanonical_getElem_eq_iff`:
+  canonical labels preserve and reflect equality of visited vertices.
+* {forward (full := List.firstVisitCanonical_closed_iff)}`firstVisitCanonical_closed_iff`:
+  canonicalization preserves closedness of a nonempty walk.
+* {forward (full := List.firstVisitCanonical_idempotent)}`firstVisitCanonical_idempotent`:
+  canonicalization is already normalized.
+* {forward (full := List.eq_firstVisitCanonical_of_isFirstVisitLabeled)}`eq_firstVisitCanonical_of_isFirstVisitLabeled`:
+  the normalized representative is unique.
+* {forward}`TauCeti.TreeWalk.canonicalWalk`: first-visit labels of a finite path, padded by zero.
+* {forward}`TauCeti.TreeWalk.card_fixed_canonicalWalk`: fixed labels count the distinct visited
+  vertices.
 
 This is the finite combinatorial prerequisite used by the Wigner moment method to group closed
 walks by their vertex-relabeled shapes.

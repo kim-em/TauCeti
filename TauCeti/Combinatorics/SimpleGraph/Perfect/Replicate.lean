@@ -9,51 +9,59 @@ public import TauCeti.Combinatorics.SimpleGraph.Perfect.Basic
 
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The replication lemma
 
-Replicating a vertex `x` of a graph `G` adds a new vertex `x'` that is joined to `x` and to
-every neighbour of `x`. We realise this as the graph `SimpleGraph.replicate G x` on `Option V`:
-the old vertices `some v` keep their adjacencies, and the new vertex is `none`.
+Replicating a vertex $`x` of a graph $`G` adds a new vertex $`x'` that is joined to $`x` and to
+every neighbour of $`x`. We realise this as the graph {forward_lean}`SimpleGraph.replicate G x` on
+{forward_lean}`Option V`: the old vertices {forward_lean}`some v` keep their adjacencies, and the
+new vertex is {name}`none`.
 
-Lovász's replication lemma (`SimpleGraph.IsPerfect.replicate`) says that replicating a vertex of a
-perfect graph gives a perfect graph. It is the step from which Lovász derived the perfect graph
-theorem, that the complement of a perfect graph is perfect.
+Lovász's replication lemma ({forward}`SimpleGraph.IsPerfect.replicate`) says that replicating a
+vertex of a perfect graph gives a perfect graph. It is the step from which Lovász derived the
+perfect graph theorem, that the complement of a perfect graph is perfect.
 
-The proof follows Diestel. A finite induced subgraph of `G.replicate x` either misses one of `x`
-and `x'`, and is then a copy of an induced subgraph of `G`, or contains both, and is then
-obtained by replicating `x` in a finite induced subgraph of `G`. So it suffices to colour the
-replication `G'` of a vertex `x` of a finite perfect graph `G` with `ω(G')` colours.
+The proof follows Diestel. A finite induced subgraph of {name}`SimpleGraph.replicate` applied to
+$`G` and $`x` either misses one of $`x` and $`x'`, and is then a copy of an induced subgraph of
+$`G`, or contains both, and is then obtained by replicating $`x` in a finite induced subgraph of
+$`G`. So it suffices to colour the replication $`G'` of a vertex $`x` of a finite perfect graph $`G`
+with $`\omega(G')` colours.
 
-* If `x` lies in a maximum clique of `G`, adding `x'` to that clique shows `ω(G') = ω(G) + 1`,
-  and `x'` takes a new colour in a colouring of `G` with `ω(G)` colours.
-* Otherwise fix a colouring of `G` with `ω(G)` colours, and let `D` be the set of vertices other
-  than `x` with the colour of `x`. Every maximum clique of `G` meets every colour class, but avoids
-  `x`, so it meets `D`; hence `G - D` has clique number less than `ω(G)` and, being perfect, can
-  be coloured with `ω(G) - 1` colours. The set `D ∪ {x'}` is independent in `G'`, and takes one
-  further colour.
+* If $`x` lies in a maximum clique of $`G`, adding $`x'` to that clique shows
+  $`\omega(G') = \omega(G) + 1`, and $`x'` takes a new colour in a colouring of $`G` with
+  $`\omega(G)` colours.
+* Otherwise fix a colouring of $`G` with $`\omega(G)` colours, and let $`D` be the set of vertices
+  other than $`x` with the colour of $`x`. Every maximum clique of $`G` meets every colour class,
+  but avoids $`x`, so it meets $`D`; hence $`G - D` has clique number less than $`\omega(G)` and,
+  being perfect, can be coloured with $`\omega(G) - 1` colours. The set $`D \cup \{x'\}` is
+  independent in $`G'`, and takes one further colour.
 
 ## Main definitions
 
-* `SimpleGraph.replicate G x`: the graph obtained from `G` by replicating the vertex `x`.
+* {forward_lean}`SimpleGraph.replicate G x`: the graph obtained from $`G` by replicating the vertex
+  $`x`.
 
 ## Main results
 
-* `SimpleGraph.IsPerfect.replicate`: replicating a vertex of a perfect graph gives a perfect
-  graph.
-* `SimpleGraph.Embedding.replicate`: an embedding of graphs extends to an embedding of the graphs
-  obtained by replicating a vertex and its image.
-* `SimpleGraph.replicateIsoComplComapCompl`: if `f a = f b` for distinct `a` and `b`, then the
-  graph `(Gᶜ.comap f)ᶜ` is the replication of `a` in the same graph on the vertices other than `b`.
-* `SimpleGraph.IsPerfect.compl_comap_compl`: replacing the vertices of a perfect graph by cliques
-  gives a perfect graph.
+* {forward}`SimpleGraph.IsPerfect.replicate`: replicating a vertex of a perfect graph gives a
+  perfect graph.
+* {forward}`SimpleGraph.Embedding.replicate`: an embedding of graphs extends to an embedding of the
+  graphs obtained by replicating a vertex and its image.
+* {forward}`SimpleGraph.replicateIsoComplComapCompl`: if $`f(a) = f(b)` for distinct $`a` and $`b`,
+  then the graph $`(\operatorname{comap}_f(G^{c}))^{c}` is the replication of $`a` in the same graph
+  on the vertices other than $`b`.
+* {forward}`SimpleGraph.IsPerfect.compl_comap_compl`: replacing the vertices of a perfect graph by
+  cliques gives a perfect graph.
 
 ## References
 
-* L. Lovász, *Normal hypergraphs and the perfect graph conjecture*, Discrete Math. **2** (1972),
+* L. Lovász, _Normal hypergraphs and the perfect graph conjecture_, Discrete Math. *2* (1972),
   253–267.
-* R. Diestel, *Graph Theory*, Graduate Texts in Mathematics 173, Springer, Section 5.5,
+* R. Diestel, _Graph Theory_, Graduate Texts in Mathematics 173, Springer, Section 5.5,
   Lemma 5.5.5.
 -/
 
@@ -63,9 +71,9 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-/-- The graph obtained from `G` by replicating the vertex `x`: on `Option V`, the old vertices
-`some v` keep their adjacencies, and the new vertex `none` is joined to `some x` and to `some w`
-for every neighbour `w` of `x`. -/
+/-- The graph obtained from {lean}`G` by replicating the vertex {lean}`x`: on {lean}`Option V`, the
+old vertices {forward_lean}`some v` keep their adjacencies, and the new vertex {name}`none` is
+joined to {lean}`some x` and to {forward_lean}`some w` for every neighbour $`w` of {lean}`x`. -/
 def replicate (G : SimpleGraph V) (x : V) : SimpleGraph (Option V) :=
   fromRel fun a b ↦
     match a, b with
@@ -91,7 +99,7 @@ theorem replicate_adj_some_none {v : V} :
     (G.replicate x).Adj (some v) none ↔ v = x ∨ G.Adj x v := by
   rw [adj_comm, replicate_adj_none_some]
 
-/-- The old vertices of `G.replicate x` span a copy of `G`. -/
+/-- The old vertices of {lean}`G.replicate x` span a copy of {lean}`G`. -/
 def Embedding.replicateSome (G : SimpleGraph V) (x : V) : G ↪g G.replicate x where
   toFun := some
   inj' := Option.some_injective V
@@ -101,8 +109,8 @@ def Embedding.replicateSome (G : SimpleGraph V) (x : V) : G ↪g G.replicate x w
 theorem Embedding.replicateSome_apply (v : V) : Embedding.replicateSome G x v = some v :=
   (rfl)
 
-/-- An embedding `f` of graphs extends to an embedding of the graphs obtained by replicating a
-vertex `y` and its image `f y`, sending the new vertex to the new vertex. -/
+/-- An embedding {lean}`f` of graphs extends to an embedding of the graphs obtained by replicating a
+vertex {lean}`y` and its image {lean}`f y`, sending the new vertex to the new vertex. -/
 def Embedding.replicate (f : H ↪g G) (y : W) : H.replicate y ↪g G.replicate (f y) where
   toFun := Option.map f
   inj' := Option.map_injective f.injective
@@ -114,22 +122,22 @@ theorem Embedding.replicate_apply (f : H ↪g G) (y : W) (a : Option W) :
     Embedding.replicate f y a = a.map f :=
   (rfl)
 
-/-- The image of the embedding `Embedding.replicate f y` consists of the new vertex and the old
-vertices in the image of `f`. -/
+/-- The image of the embedding {lean}`Embedding.replicate f y` consists of the new vertex and the
+old vertices in the image of {lean}`f`. -/
 theorem Embedding.range_replicate (f : H ↪g G) (y : W) :
     Set.range (Embedding.replicate f y) = insert none (some '' Set.range f) := by
   ext a
   cases a <;> simp [eq_comm]
 
-/-- Away from the pair formed by `x` and the new vertex, adjacency in `G.replicate x` is adjacency
-in `G` after sending the new vertex to `x`. -/
+/-- Away from the pair formed by {lean}`x` and the new vertex, adjacency in {lean}`G.replicate x` is
+adjacency in {lean}`G` after sending the new vertex to {lean}`x`. -/
 private theorem replicate_adj_iff_adj_getD {a b : Option V} (ha : a = none → b ≠ some x)
     (hb : b = none → a ≠ some x) : (G.replicate x).Adj a b ↔ G.Adj (a.getD x) (b.getD x) := by
   cases a <;> cases b <;> simp_all [adj_comm]
 
-/-- A set of vertices of `G.replicate x` that does not contain both `x` and the new vertex spans a
-copy of a subgraph of `G` induced on a set of vertices, through the map sending the new vertex to
-`x`. -/
+/-- A set of vertices of {lean}`G.replicate x` that does not contain both {lean}`x` and the new
+vertex spans a copy of a subgraph of {lean}`G` induced on a set of vertices, through the map sending
+the new vertex to {lean}`x`. -/
 private def induceEmbeddingGetD {s : Set (Option V)} (h : ¬(none ∈ s ∧ some x ∈ s)) :
     (G.replicate x).induce s ↪g G where
   toFun a := a.val.getD x
@@ -147,8 +155,8 @@ private def induceEmbeddingGetD {s : Set (Option V)} (h : ¬(none ∈ s ∧ some
     (replicate_adj_iff_adj_getD (fun ha hb ↦ h ⟨ha ▸ a.property, hb ▸ b.property⟩)
       fun hb ha ↦ h ⟨hb ▸ b.property, ha ▸ a.property⟩).symm
 
-/-- If `x` lies in a maximum clique of a finite perfect graph `G`, then `G.replicate x` can be
-coloured with as many colours as its clique number. -/
+/-- If {lean}`x` lies in a maximum clique of a finite perfect graph {lean}`G`, then
+{lean}`G.replicate x` can be coloured with as many colours as its clique number. -/
 private theorem IsPerfect.colorable_cliqueNum_replicate_of_mem [Finite V] (hG : G.IsPerfect)
     {s : Finset V} (hs : G.IsNClique G.cliqueNum s) (hx : x ∈ s) :
     (G.replicate x).Colorable (G.replicate x).cliqueNum := by
@@ -177,8 +185,8 @@ private theorem IsPerfect.colorable_cliqueNum_replicate_of_mem [Finite V] (hG : 
   have hsingle : (G.replicate x).IsIndepSet {none} := Set.pairwise_singleton _ _
   exact (hsingle.colorable_succ hcol).mono hω
 
-/-- If `x` lies in no maximum clique of a finite perfect graph `G`, then `G.replicate x` can be
-coloured with as many colours as its clique number. -/
+/-- If {lean}`x` lies in no maximum clique of a finite perfect graph {lean}`G`, then
+{lean}`G.replicate x` can be coloured with as many colours as its clique number. -/
 private theorem IsPerfect.colorable_cliqueNum_replicate_of_notMem [Finite V] (hG : G.IsPerfect)
     (hx : ∀ s : Finset V, G.IsNClique G.cliqueNum s → x ∉ s) :
     (G.replicate x).Colorable (G.replicate x).cliqueNum := by
@@ -244,7 +252,7 @@ private theorem IsPerfect.colorable_cliqueNum_replicate [Finite V] (hG : G.IsPer
   · push Not at h
     exact hG.colorable_cliqueNum_replicate_of_notMem h
 
-/-- *Lovász's replication lemma*: replicating a vertex of a perfect graph gives a perfect graph. -/
+/-- _Lovász's replication lemma_: replicating a vertex of a perfect graph gives a perfect graph. -/
 theorem IsPerfect.replicate (hG : G.IsPerfect) (x : V) : (G.replicate x).IsPerfect := by
   refine isPerfect_iff_forall_colorable.2 fun s ↦ ?_
   by_cases h : none ∈ s ∧ some x ∈ s
@@ -272,8 +280,9 @@ theorem IsPerfect.replicate (hG : G.IsPerfect) (x : V) : (G.replicate x).IsPerfe
 
 section ComplComapCompl
 
-/-- If `f a = f b` for distinct `a` and `b`, then `(Gᶜ.comap f)ᶜ` is obtained by replicating the
-vertex `a` of the same graph on the vertices other than `b`; the new vertex is `b`. -/
+/-- If {lean}`f a = f b` for distinct {lean}`a` and {lean}`b`, then {lean}`(Gᶜ.comap f)ᶜ` is
+obtained by replicating the vertex {lean}`a` of the same graph on the vertices other than {lean}`b`;
+the new vertex is {lean}`b`. -/
 def replicateIsoComplComapCompl [DecidableEq W] {f : W → V} {a b : W} (hab : a ≠ b)
     (hf : f a = f b) :
     (Gᶜ.comap (f ∘ Subtype.val : {w // w ≠ b} → V))ᶜ.replicate ⟨a, hab⟩ ≃g (Gᶜ.comap f)ᶜ where
@@ -297,21 +306,21 @@ def replicateIsoComplComapCompl [DecidableEq W] {f : W → V} {a b : W} (hab : a
         simp only [Equiv.optionSubtypeNe_some, compl_comap_compl_adj, replicate_adj_some_some,
           Function.comp_apply, ne_eq, Subtype.ext_iff]
 
-/-- The underlying equivalence of `SimpleGraph.replicateIsoComplComapCompl` is
-`Equiv.optionSubtypeNe b`. -/
+/-- The underlying equivalence of {name}`SimpleGraph.replicateIsoComplComapCompl` is
+{lean}`Equiv.optionSubtypeNe b`. -/
 @[simp]
 theorem replicateIsoComplComapCompl_toEquiv [DecidableEq W] {f : W → V} {a b : W} (hab : a ≠ b)
     (hf : f a = f b) :
     (replicateIsoComplComapCompl (G := G) hab hf).toEquiv = Equiv.optionSubtypeNe b :=
   (rfl)
 
-/-- `SimpleGraph.replicateIsoComplComapCompl` sends the new vertex to `b`. -/
+/-- {name}`SimpleGraph.replicateIsoComplComapCompl` sends the new vertex to {lean}`b`. -/
 @[simp]
 theorem replicateIsoComplComapCompl_apply_none [DecidableEq W] {f : W → V} {a b : W}
     (hab : a ≠ b) (hf : f a = f b) : replicateIsoComplComapCompl (G := G) hab hf none = b :=
   (rfl)
 
-/-- `SimpleGraph.replicateIsoComplComapCompl` sends each old vertex to itself. -/
+/-- {name}`SimpleGraph.replicateIsoComplComapCompl` sends each old vertex to itself. -/
 @[simp]
 theorem replicateIsoComplComapCompl_apply_some [DecidableEq W] {f : W → V} {a b : W}
     (hab : a ≠ b) (hf : f a = f b) (v : {w // w ≠ b}) :
@@ -319,7 +328,7 @@ theorem replicateIsoComplComapCompl_apply_some [DecidableEq W] {f : W → V} {a 
   (rfl)
 
 /-- Pulling a perfect graph back along an injective map gives a perfect graph; in this case
-`(Gᶜ.comap f)ᶜ` is `G.comap f`. -/
+{lean}`(Gᶜ.comap f)ᶜ` is {lean}`G.comap f`. -/
 private theorem IsPerfect.compl_comap_compl_of_injective (hG : G.IsPerfect) {f : W → V}
     (hf : f.Injective) : (Gᶜ.comap f)ᶜ.IsPerfect := by
   rw [comap_compl _ hf, compl_compl]
@@ -343,7 +352,7 @@ private theorem IsPerfect.compl_comap_compl_of_finite [Finite W] (hG : G.IsPerfe
       (f ∘ Subtype.val)).replicate _)
 
 /-- Replacing the vertices of a perfect graph by cliques gives a perfect graph: for every map
-`f : W → V`, the graph `(Gᶜ.comap f)ᶜ` is perfect. -/
+$`f : W \to V`, the graph {lean}`(Gᶜ.comap f)ᶜ` is perfect. -/
 theorem IsPerfect.compl_comap_compl (hG : G.IsPerfect) (f : W → V) :
     (Gᶜ.comap f)ᶜ.IsPerfect := by
   refine isPerfect_def.2 fun s ↦ ?_

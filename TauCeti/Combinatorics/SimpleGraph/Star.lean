@@ -7,25 +7,31 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Star
 public import Mathlib.Data.Fintype.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Star graphs and the complete bipartite graph `K_{1,n}`
+# Star graphs and the complete bipartite graph $`K_{1,n}`
 
-Mathlib has two descriptions of a star: the graph `SimpleGraph.starGraph c` on a vertex type `V`,
-in which the centre `c` is adjacent to every other vertex and there are no other edges, and the
-complete bipartite graph `completeBipartiteGraph Unit W` on `Unit ⊕ W`. This file identifies the
-graphs isomorphic to the second with the graphs of the first form, so that a statement about
-graphs isomorphic to `K_{1,n}` can be proved or used with a centre on the vertex type at hand.
+Mathlib has two descriptions of a star: the graph {forward_lean}`SimpleGraph.starGraph c` on a
+vertex type $`V`, in which the centre $`c` is adjacent to every other vertex and there are no other
+edges, and the complete bipartite graph {forward_lean}`completeBipartiteGraph Unit W` on
+{forward_lean}`Unit ⊕ W`. This file identifies the graphs isomorphic to the second with the graphs
+of the first form, so that a statement about graphs isomorphic to $`K_{1,n}` can be proved or used
+with a centre on the vertex type at hand.
 
 ## Main statements
 
-* `SimpleGraph.Iso.eq_starGraph`: a graph isomorphic to `completeBipartiteGraph Unit W` is the
-  star centred at the vertex sent to `Sum.inl ()`.
-* `SimpleGraph.nonempty_iso_completeBipartiteGraph_unit_iff_exists_eq_starGraph`: on a finite
-  vertex type with one vertex more than `W`, a graph is isomorphic to
-  `completeBipartiteGraph Unit W` if and only if it is `starGraph c` for some vertex `c`.
-* `SimpleGraph.Connected.exists_eq_starGraph_or_eq_top`: a connected graph in which each vertex
-  that is not adjacent to some other vertex has degree `1` is a star or a complete graph.
+* {forward}`SimpleGraph.Iso.eq_starGraph`: a graph isomorphic to
+  {forward_lean}`completeBipartiteGraph Unit W` is the star centred at the vertex sent to
+  {lean}`Sum.inl ()`.
+* {forward}`SimpleGraph.nonempty_iso_completeBipartiteGraph_unit_iff_exists_eq_starGraph`: on a
+  finite vertex type with one vertex more than $`W`, a graph is isomorphic to
+  {forward_lean}`completeBipartiteGraph Unit W` if and only if it is
+  {forward_lean (ns := SimpleGraph.Iso)}`starGraph c` for some vertex $`c`.
+* {forward}`SimpleGraph.Connected.exists_eq_starGraph_or_eq_top`: a connected graph in which each
+  vertex that is not adjacent to some other vertex has degree $`1` is a star or a complete graph.
 -/
 
 public section
@@ -34,14 +40,14 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V}
 
-/-- Adjacency in `completeBipartiteGraph Unit W`, read as the star centred at `Sum.inl ()`
-(`SimpleGraph.starGraph_inl_unitMk`). -/
+/-- Adjacency in {lean}`completeBipartiteGraph Unit W`, read as the star centred at
+{lean}`Sum.inl ()` ({name}`SimpleGraph.starGraph_inl_unitMk`). -/
 theorem completeBipartiteGraph_unit_adj {x y : Unit ⊕ W} :
     (completeBipartiteGraph Unit W).Adj x y ↔ x ≠ y ∧ (x = .inl () ∨ y = .inl ()) := by
   rw [← starGraph_inl_unitMk, starGraph_adj]
 
-/-- A graph isomorphic to the complete bipartite graph `completeBipartiteGraph Unit W` is the
-star centred at the vertex that the isomorphism sends to `Sum.inl ()`. -/
+/-- A graph isomorphic to the complete bipartite graph {lean}`completeBipartiteGraph Unit W` is the
+star centred at the vertex that the isomorphism sends to {lean}`Sum.inl ()`. -/
 theorem Iso.eq_starGraph (φ : G ≃g completeBipartiteGraph Unit W) :
     G = starGraph (φ.symm (.inl ())) := by
   have h (a : V) : φ a = .inl () ↔ a = φ.symm (.inl ()) :=
@@ -50,9 +56,9 @@ theorem Iso.eq_starGraph (φ : G ≃g completeBipartiteGraph Unit W) :
   rw [← φ.map_rel_iff, completeBipartiteGraph_unit_adj, starGraph_adj]
   simp [h]
 
-/-- On a finite vertex type `V` with one vertex more than `W`, a graph is isomorphic to the
-complete bipartite graph `completeBipartiteGraph Unit W` if and only if it is the star
-`starGraph c` centred at some vertex `c`. -/
+/-- On a finite vertex type {lean}`V` with one vertex more than {lean}`W`, a graph is isomorphic to
+the complete bipartite graph {lean}`completeBipartiteGraph Unit W` if and only if it is the star
+{forward_lean}`starGraph c` centred at some vertex $`c`. -/
 theorem nonempty_iso_completeBipartiteGraph_unit_iff_exists_eq_starGraph [Fintype V] [Fintype W]
     (h : Fintype.card V = Fintype.card W + 1) :
     Nonempty (G ≃g completeBipartiteGraph Unit W) ↔ ∃ c, G = starGraph c := by
@@ -70,7 +76,7 @@ theorem nonempty_iso_completeBipartiteGraph_unit_iff_exists_eq_starGraph [Fintyp
   simp
 
 /-- A connected graph in which each vertex that is not adjacent to some other vertex has degree
-`1` is a star or a complete graph. -/
+$`1` is a star or a complete graph. -/
 theorem Connected.exists_eq_starGraph_or_eq_top [G.LocallyFinite] (hG : G.Connected)
     (h : ∀ u v, u ≠ v → ¬G.Adj u v → G.degree u = 1) : (∃ c, G = starGraph c) ∨ G = ⊤ := by
   refine or_iff_not_imp_right.2 fun htop ↦ ?_

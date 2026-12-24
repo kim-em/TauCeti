@@ -18,37 +18,41 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Data.Pi.Interval
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The closed dual graph of a configuration on `ℤ²`
+# The closed dual graph of a configuration on $`\mathbb{Z}^2`
 
-The dual lattice of `ℤ²` is the lattice translated by `(1/2, 1/2)`; we label its point
-`u + (1/2, 1/2)` by `u`, so that the dual lattice is again `TauCeti.latticeGraph 2`. Every dual
-edge crosses exactly one primal edge, at their common midpoint: the dual edge from `u` to
-`u + eᵢ` crosses the primal edge from `u + eᵢ` to `u + (1, 1)`. This primal edge is
-`Sym2.latticeDualCrossedEdge`, and `Sym2.bijOn_latticeDualCrossedEdge` says that crossing is a
-bijection from the edges of the lattice onto themselves.
+The dual lattice of $`\mathbb{Z}^2` is the lattice translated by $`(1/2, 1/2)`; we label its point
+$`u + (1/2, 1/2)` by $`u`, so that the dual lattice is again {lean}`TauCeti.latticeGraph 2`. Every
+dual edge crosses exactly one primal edge, at their common midpoint: the dual edge from $`u` to
+$`u + e_i` crosses the primal edge from $`u + e_i` to $`u + (1, 1)`. This primal edge is
+{forward}`Sym2.latticeDualCrossedEdge`, and {forward}`Sym2.bijOn_latticeDualCrossedEdge` says that
+crossing is a bijection from the edges of the lattice onto themselves.
 
-For a configuration `G`, a graph on `ℤ²` whose edges are the open ones, the closed dual graph
-`SimpleGraph.closedDualGraph G` has the dual edges whose crossed primal edge is closed, that is,
-not an edge of `G`. Closing more primal edges opens more dual edges, so it is antitone in `G`.
+For a configuration $`G`, a graph on $`\mathbb{Z}^2` whose edges are the open ones, the closed dual
+graph {forward_lean}`SimpleGraph.closedDualGraph G` has the dual edges whose crossed primal edge is
+closed, that is, not an edge of $`G`. Closing more primal edges opens more dual edges, so it is
+antitone in $`G`.
 
-The ray edges `TauCeti.rayEdges` are the dual edges from `(k, -1)` to `(k, 0)` for `k ≥ 0`: they
-cross the primal edges from `(k, 0)` to `(k + 1, 0)`, which cover the half-line
-`{(t, 0) : t > 0}`. A closed walk `c` in a graph on `ℤ²` surrounds the origin,
-`SimpleGraph.Walk.Surrounds c`, when it uses an odd number of ray edges, counted with
-multiplicity. For a cycle, a simple closed polygon of the plane around the dual points, this is
-the parity test for the origin to lie inside: the half-line from the origin meets the polygon an
-odd number of times. The definition is combinatorial and invariant under reversing, rotating and
+The ray edges {forward}`TauCeti.rayEdges` are the dual edges from $`(k, -1)` to $`(k, 0)` for
+$`k \ge 0`: they cross the primal edges from $`(k, 0)` to $`(k + 1, 0)`, which cover the half-line
+$`\{(t, 0) : t > 0\}`. A closed walk $`c` in a graph on $`\mathbb{Z}^2` surrounds the origin,
+{forward_lean}`SimpleGraph.Walk.Surrounds c`, when it uses an odd number of ray edges, counted with
+multiplicity. For a cycle, a simple closed polygon of the plane around the dual points, this is the
+parity test for the origin to lie inside: the half-line from the origin meets the polygon an odd
+number of times. The definition is combinatorial and invariant under reversing, rotating and
 transferring the walk.
 
-The boundary of the unit square centred at a point `x` is the closed dual walk
-`TauCeti.dualSquare x`. It is a cycle, it surrounds the origin exactly when `x = 0`, and it lies
-in the closed dual graph of `G` exactly when no edge of `G` joins `x` to a lattice neighbour. In
-particular, if no open lattice edge leaves the origin, a cycle of the closed dual graph surrounds
-the origin.
+The boundary of the unit square centred at a point $`x` is the closed dual walk
+{forward_lean}`TauCeti.dualSquare x`. It is a cycle, it surrounds the origin exactly when $`x = 0`,
+and it lies in the closed dual graph of $`G` exactly when no edge of $`G` joins $`x` to a lattice
+neighbour. In particular, if no open lattice edge leaves the origin, a cycle of the closed dual
+graph surrounds the origin.
 
-More generally, whenever the connected component of the origin in `G` is finite, a cycle of the
+More generally, whenever the connected component of the origin in $`G` is finite, a cycle of the
 closed dual graph surrounds the origin. The dual edges crossing a lattice edge with exactly one
 endpoint in the component form the boundary of the union of the closed unit squares centred at
 its points. The crossed primal edges are closed, so these dual edges belong to the closed dual
@@ -56,36 +60,42 @@ graph; every dual point meets an even number of them, and an odd number of them 
 since along the positive horizontal axis membership in the component starts true and ends false.
 Splitting them into cycles, one of these cycles uses an odd number of ray edges. This is the
 planar duality behind Peierls's argument, which bounds the critical probability of bond
-percolation on `ℤ²`.
+percolation on $`\mathbb{Z}^2`.
 
 ## Main definitions
 
-* `Sym2.latticeDualCrossedEdge` — the primal edge crossed by a dual edge of `ℤ²`;
-* `SimpleGraph.closedDualGraph G` — the closed dual graph of a configuration `G` on `ℤ²`;
-* `TauCeti.rayEdges` — the dual edges crossing the positive horizontal half-line;
-* `SimpleGraph.Walk.Surrounds` — a closed walk uses an odd number of ray edges;
-* `TauCeti.dualSquare x` — the boundary of the unit square centred at `x`, as a closed dual walk.
+* {forward}`Sym2.latticeDualCrossedEdge` — the primal edge crossed by a dual edge of
+  $`\mathbb{Z}^2`;
+* {forward_lean}`SimpleGraph.closedDualGraph G` — the closed dual graph of a configuration $`G` on
+  $`\mathbb{Z}^2`;
+* {forward}`TauCeti.rayEdges` — the dual edges crossing the positive horizontal half-line;
+* {forward}`SimpleGraph.Walk.Surrounds` — a closed walk uses an odd number of ray edges;
+* {forward_lean}`TauCeti.dualSquare x` — the boundary of the unit square centred at $`x`, as a
+  closed dual walk.
 
 ## Main results
 
-* `Sym2.bijOn_latticeDualCrossedEdge` — every edge of `ℤ²` is crossed by exactly one dual edge;
-* `SimpleGraph.closedDualGraph_bot`, `SimpleGraph.closedDualGraph_latticeGraph` — when every edge
-  is closed the closed dual graph is the whole lattice, and when every edge is open it is empty;
-* `SimpleGraph.closedDualGraph_anti` — the closed dual graph is antitone in the configuration;
-* `TauCeti.isCycle_dualSquare`, `TauCeti.surrounds_dualSquare_iff` — the square around `x` is a
-  cycle, and it surrounds the origin exactly when `x = 0`;
-* `TauCeti.forall_mem_edges_dualSquare_mem_edgeSet_closedDualGraph_iff` — the square around `x`
-  lies in the closed dual graph of `G` iff no edge of `G` joins `x` to a lattice neighbour;
-* `TauCeti.exists_isCycle_surrounds_of_forall_not_adj` — if no edge of `G` joins the origin to a
-  lattice neighbour, some cycle of the closed dual graph of `G` surrounds the origin;
-* `SimpleGraph.exists_isCycle_surrounds_of_finite` — if the connected component of the origin in `G`
-  is finite, some cycle of the closed dual graph of `G` surrounds the origin.
+* {forward}`Sym2.bijOn_latticeDualCrossedEdge` — every edge of $`\mathbb{Z}^2` is crossed by exactly
+  one dual edge;
+* {forward}`SimpleGraph.closedDualGraph_bot`, {forward}`SimpleGraph.closedDualGraph_latticeGraph` —
+  when every edge is closed the closed dual graph is the whole lattice, and when every edge is open
+  it is empty;
+* {forward}`SimpleGraph.closedDualGraph_anti` — the closed dual graph is antitone in the
+  configuration;
+* {forward}`TauCeti.isCycle_dualSquare`, {forward}`TauCeti.surrounds_dualSquare_iff` — the square
+  around $`x` is a cycle, and it surrounds the origin exactly when $`x = 0`;
+* {forward}`TauCeti.forall_mem_edges_dualSquare_mem_edgeSet_closedDualGraph_iff` — the square around
+  $`x` lies in the closed dual graph of $`G` iff no edge of $`G` joins $`x` to a lattice neighbour;
+* {forward}`TauCeti.exists_isCycle_surrounds_of_forall_not_adj` — if no edge of $`G` joins the
+  origin to a lattice neighbour, some cycle of the closed dual graph of $`G` surrounds the origin;
+* {forward}`SimpleGraph.exists_isCycle_surrounds_of_finite` — if the connected component of the
+  origin in $`G` is finite, some cycle of the closed dual graph of $`G` surrounds the origin.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, p. 41 and
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, p. 41 and
   Figure 3.1, p. 42.
-* H. Duminil-Copin, *Introduction to Bernoulli percolation*, lecture notes, IHÉS, 2018, p. 3 and
+* H. Duminil-Copin, _Introduction to Bernoulli percolation_, lecture notes, IHÉS, 2018, p. 3 and
   Figure 2.
 -/
 
@@ -109,11 +119,11 @@ private theorem exists_one_sub_single (i : Fin 2) :
 
 namespace Sym2
 
-/-- The primal edge crossed by a dual edge of `ℤ²`. The dual edge from `u` to `u + eᵢ`, that is
-from `u + (1/2, 1/2)` to `u + eᵢ + (1/2, 1/2)` in the plane, crosses the primal edge from
-`u + eᵢ` to `u + (1, 1)` at its midpoint. In terms of the coordinatewise maximum and minimum of
-the endpoints, the dual edge from `u` to `v` crosses the edge from `u ⊔ v` to `u ⊓ v + (1, 1)`;
-the value on pairs that are not lattice edges is irrelevant. -/
+/-- The primal edge crossed by a dual edge of $`\mathbb{Z}^2`. The dual edge from $`u` to
+$`u + e_i`, that is from $`u + (1/2, 1/2)` to $`u + e_i + (1/2, 1/2)` in the plane, crosses the
+primal edge from $`u + e_i` to $`u + (1, 1)` at its midpoint. In terms of the coordinatewise maximum
+and minimum of the endpoints, the dual edge from $`u` to $`v` crosses the edge from $`u \sqcup v` to
+$`u \sqcap v + (1, 1)`; the value on pairs that are not lattice edges is irrelevant. -/
 def latticeDualCrossedEdge : Sym2 (Fin 2 → ℤ) → Sym2 (Fin 2 → ℤ) :=
   Sym2.lift ⟨fun u v => s(u ⊔ v, u ⊓ v + 1), fun u v => by dsimp only; rw [sup_comm, inf_comm]⟩
 
@@ -121,15 +131,16 @@ theorem latticeDualCrossedEdge_mk (u v : Fin 2 → ℤ) :
     latticeDualCrossedEdge s(u, v) = s(u ⊔ v, u ⊓ v + 1) :=
   lift_mk _ u v
 
-/-- The dual edge from `u` to `u + eᵢ` crosses the primal edge from `u + eᵢ` to `u + (1, 1)`. -/
+/-- The dual edge from {lean}`u` to $`u + e_i` crosses the primal edge from $`u + e_i` to
+$`u + (1, 1)`. -/
 @[simp]
 theorem latticeDualCrossedEdge_mk_add_single (u : Fin 2 → ℤ) (i : Fin 2) :
     latticeDualCrossedEdge s(u, u + Pi.single i 1) = s(u + Pi.single i 1, u + 1) := by
   have h : u ≤ u + Pi.single i 1 := le_add_of_nonneg_right (Pi.single_nonneg.2 zero_le_one)
   rw [latticeDualCrossedEdge_mk, sup_eq_right.2 h, inf_eq_left.2 h]
 
-/-- The inverse of `Sym2.latticeDualCrossedEdge` on the edges of the lattice: the primal edge
-from `a` to `b` is crossed by the dual edge from `a ⊔ b - (1, 1)` to `a ⊓ b`. -/
+/-- The inverse of {name}`Sym2.latticeDualCrossedEdge` on the edges of the lattice: the primal edge
+from $`a` to $`b` is crossed by the dual edge from $`a \sqcup b - (1, 1)` to $`a \sqcap b`. -/
 private def uncrossedEdge : Sym2 (Fin 2 → ℤ) → Sym2 (Fin 2 → ℤ) :=
   Sym2.lift ⟨fun a b => s(a ⊔ b - 1, a ⊓ b), fun a b => by dsimp only; rw [sup_comm, inf_comm]⟩
 
@@ -138,15 +149,15 @@ private theorem uncrossedEdge_mk_add_single (u : Fin 2 → ℤ) (i : Fin 2) :
   have h : u ≤ u + Pi.single i 1 := le_add_of_nonneg_right (Pi.single_nonneg.2 zero_le_one)
   simp only [uncrossedEdge, lift_mk, sup_eq_right.2 h, inf_eq_left.2 h]
 
-/-- Each edge from `u` to `u + eᵢ` of `ℤ²` is also the edge from `u + eᵢ - (1, 1)` to
-`u + eᵢ - (1, 1) + eⱼ`, where `j ≠ i`. -/
+/-- Each edge from {lean}`u` to $`u + e_i` of $`\mathbb{Z}^2` is also the edge from
+$`u + e_i - (1, 1)` to $`u + e_i - (1, 1) + e_j`, where $`j \ne i`. -/
 private theorem exists_add_single_sub_one (u : Fin 2 → ℤ) (i : Fin 2) :
     ∃ j, u = u + Pi.single i 1 - 1 + Pi.single j 1 := by
   obtain ⟨j, hj⟩ := exists_one_sub_single i
   exact ⟨j, by rw [← hj]; abel⟩
 
-/-- Crossing maps the edges of `ℤ²` bijectively onto themselves: every edge of the lattice is
-crossed by exactly one dual edge. -/
+/-- Crossing maps the edges of $`\mathbb{Z}^2` bijectively onto themselves: every edge of the
+lattice is crossed by exactly one dual edge. -/
 theorem bijOn_latticeDualCrossedEdge :
     Set.BijOn latticeDualCrossedEdge (latticeGraph 2).edgeSet (latticeGraph 2).edgeSet := by
   have hmaps :
@@ -178,10 +189,10 @@ namespace SimpleGraph
 
 variable {G H : SimpleGraph (Fin 2 → ℤ)} {u v : Fin 2 → ℤ}
 
-/-- The closed dual graph of a configuration `G` on `ℤ²`: its edges are the dual edges whose
-crossed primal edge `Sym2.latticeDualCrossedEdge` is not an edge of `G`. Labelling the dual point
-`u + (1/2, 1/2)` by `u`, the points `u` and `u + eᵢ` are adjacent when `G` has no edge from
-`u + eᵢ` to `u + (1, 1)`. -/
+/-- The closed dual graph of a configuration {lean}`G` on $`\mathbb{Z}^2`: its edges are the dual
+edges whose crossed primal edge {name}`Sym2.latticeDualCrossedEdge` is not an edge of {lean}`G`.
+Labelling the dual point $`u + (1/2, 1/2)` by $`u`, the points $`u` and $`u + e_i` are adjacent when
+{lean}`G` has no edge from $`u + e_i` to $`u + (1, 1)`. -/
 def closedDualGraph (G : SimpleGraph (Fin 2 → ℤ)) : SimpleGraph (Fin 2 → ℤ) :=
   (latticeGraph 2).deleteEdges (Sym2.latticeDualCrossedEdge ⁻¹' G.edgeSet)
 
@@ -189,8 +200,8 @@ theorem closedDualGraph_adj :
     (closedDualGraph G).Adj u v ↔ (latticeGraph 2).Adj u v ∧ ¬G.Adj (u ⊔ v) (u ⊓ v + 1) := by
   simp [closedDualGraph, Sym2.latticeDualCrossedEdge_mk]
 
-/-- The dual points `u` and `u + eᵢ` are adjacent in the closed dual graph of `G` exactly when
-the primal edge from `u + eᵢ` to `u + (1, 1)` is closed. -/
+/-- The dual points {lean}`u` and $`u + e_i` are adjacent in the closed dual graph of {lean}`G`
+exactly when the primal edge from $`u + e_i` to $`u + (1, 1)` is closed. -/
 @[simp]
 theorem closedDualGraph_adj_add_single (i : Fin 2) :
     (closedDualGraph G).Adj u (u + Pi.single i 1) ↔ ¬G.Adj (u + Pi.single i 1) (u + 1) := by
@@ -237,9 +248,9 @@ end SimpleGraph
 
 namespace TauCeti
 
-/-- The ray edges: the dual edges from `(k, -1)` to `(k, 0)` for `k ≥ 0`. In the plane they cross
-the primal edges from `(k, 0)` to `(k + 1, 0)`, which together cover the half-line
-`{(t, 0) : t > 0}`. -/
+/-- The ray edges: the dual edges from $`(k, -1)` to $`(k, 0)` for $`k \ge 0`. In the plane they
+cross the primal edges from $`(k, 0)` to $`(k + 1, 0)`, which together cover the half-line
+$`\{(t, 0) : t > 0\}`. -/
 def rayEdges : Set (Sym2 (Fin 2 → ℤ)) :=
   Set.range fun k : ℕ => s(![(k : ℤ), -1], ![(k : ℤ), 0])
 
@@ -247,8 +258,8 @@ theorem mem_rayEdges {e : Sym2 (Fin 2 → ℤ)} :
     e ∈ rayEdges ↔ ∃ k : ℕ, s(![(k : ℤ), -1], ![(k : ℤ), 0]) = e :=
   Iff.rfl
 
-/-- The dual edge from `u` to `v` is a ray edge iff `u` and `v` lie in the same column `k ≥ 0`, in
-the rows `-1` and `0`. -/
+/-- The dual edge from {lean}`u` to {lean}`v` is a ray edge iff {lean}`u` and {lean}`v` lie in the
+same column $`k \ge 0`, in the rows $`-1` and $`0`. -/
 @[simp]
 theorem mk_mem_rayEdges_iff {u v : Fin 2 → ℤ} :
     s(u, v) ∈ rayEdges ↔
@@ -269,8 +280,8 @@ theorem mk_mem_rayEdges_iff {u v : Fin 2 → ℤ} :
 instance : DecidablePred (· ∈ rayEdges) := fun e =>
   Sym2.recOnSubsingleton e fun _ _ => decidable_of_iff _ mk_mem_rayEdges_iff.symm
 
-/-- The dual edge from `(k, -1)` to `(k, 0)`, a ray edge when `k ≥ 0`, crosses the primal edge
-from `(k, 0)` to `(k + 1, 0)`. -/
+/-- The dual edge from $`(k, -1)` to $`(k, 0)`, a ray edge when $`k \ge 0`, crosses the primal edge
+from $`(k, 0)` to $`(k + 1, 0)`. -/
 theorem latticeDualCrossedEdge_mk_rayEdge (k : ℤ) :
     Sym2.latticeDualCrossedEdge s(![k, -1], ![k, 0]) = s(![k, 0], ![k + 1, 0]) := by
   rw [Sym2.latticeDualCrossedEdge_mk]
@@ -289,10 +300,10 @@ namespace SimpleGraph.Walk
 
 variable {G H : SimpleGraph (Fin 2 → ℤ)} {u : Fin 2 → ℤ}
 
-/-- A closed walk in a graph on `ℤ²` surrounds the origin when it uses an odd number of the ray
-edges `TauCeti.rayEdges`, counted with multiplicity. For a cycle of the dual lattice, a simple
-closed polygon of the plane, this says that the half-line `{(t, 0) : t > 0}` from the origin
-meets the polygon an odd number of times. -/
+/-- A closed walk in a graph on $`\mathbb{Z}^2` surrounds the origin when it uses an odd number of
+the ray edges {name}`TauCeti.rayEdges`, counted with multiplicity. For a cycle of the dual lattice,
+a simple closed polygon of the plane, this says that the half-line $`\{(t, 0) : t > 0\}` from the
+origin meets the polygon an odd number of times. -/
 def Surrounds (c : G.Walk u u) : Prop :=
   Odd (c.edges.countP (· ∈ rayEdges))
 
@@ -329,10 +340,10 @@ namespace TauCeti
 
 variable {G : SimpleGraph (Fin 2 → ℤ)} {x : Fin 2 → ℤ}
 
-/-- The boundary of the unit square of the plane centred at `x`, as a closed walk of the dual
-lattice. It runs through the dual points `x - (1, 1)`, `x - e₁`, `x` and `x - e₀`, that is,
-through the corners `x - (1/2, 1/2)`, `x + (1/2, -1/2)`, `x + (1/2, 1/2)` and `x + (-1/2, 1/2)` of
-the square. -/
+/-- The boundary of the unit square of the plane centred at {lean}`x`, as a closed walk of the dual
+lattice. It runs through the dual points $`x - (1, 1)`, $`x - e_1`, {lean}`x` and $`x - e_0`, that
+is, through the corners $`x - (1/2, 1/2)`, $`x + (1/2, -1/2)`, $`x + (1/2, 1/2)` and
+$`x + (-1/2, 1/2)` of the square. -/
 def dualSquare (x : Fin 2 → ℤ) : (latticeGraph 2).Walk (x - 1) (x - 1) :=
   .cons (v := x - Pi.single 1 1)
     (latticeGraph_adj_iff_exists.2 ⟨0, .inl (by rw [one_eq_single_add_single]; abel)⟩) <|
@@ -358,7 +369,7 @@ theorem isCycle_dualSquare (x : Fin 2 → ℤ) : (dualSquare x).IsCycle := by
   simp [funext_iff, Fin.forall_fin_two]
   omega
 
-/-- The square around `x` surrounds the origin exactly when `x` is the origin. -/
+/-- The square around {lean}`x` surrounds the origin exactly when {lean}`x` is the origin. -/
 theorem surrounds_dualSquare_iff : (dualSquare x).Surrounds ↔ x = 0 := by
   rw [Walk.surrounds_iff, edges_dualSquare, funext_iff, Fin.forall_fin_two]
   by_cases h1 : x 1 = 0
@@ -369,7 +380,8 @@ theorem surrounds_dualSquare_iff : (dualSquare x).Surrounds ↔ x = 0 := by
   · simp [h1, show ¬(x 1 = -1 ∧ x 1 - 1 = 0) by omega,
       show ¬(x 1 - 1 = 0 ∧ x 1 = -1) by omega]
 
-/-- The edges of the square around `x` cross the four edges of `ℤ²` at `x`. -/
+/-- The edges of the square around {lean}`x` cross the four edges of $`\mathbb{Z}^2` at {lean}`x`.
+-/
 private theorem map_latticeDualCrossedEdge_edges_dualSquare (x : Fin 2 → ℤ) :
     (dualSquare x).edges.map Sym2.latticeDualCrossedEdge =
       [s(x - Pi.single 1 1, x), s(x, x + Pi.single 0 1), s(x, x + Pi.single 1 1),
@@ -378,9 +390,9 @@ private theorem map_latticeDualCrossedEdge_edges_dualSquare (x : Fin 2 → ℤ) 
     List.cons.injEq, and_true]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> congr 1 <;> ext i <;> fin_cases i <;> simp
 
-/-- The square around `x` lies in the closed dual graph of `G` exactly when no edge of `G` joins
-`x` to a lattice neighbour, that is, when the open cluster of `x` among the lattice edges of `G`
-is `{x}`. -/
+/-- The square around {lean}`x` lies in the closed dual graph of {lean}`G` exactly when no edge of
+{lean}`G` joins {lean}`x` to a lattice neighbour, that is, when the open cluster of {lean}`x` among
+the lattice edges of {lean}`G` is {lean}`({x} : Set (Fin 2 → ℤ))`. -/
 theorem forall_mem_edges_dualSquare_mem_edgeSet_closedDualGraph_iff :
     (∀ e ∈ (dualSquare x).edges, e ∈ (closedDualGraph G).edgeSet) ↔
       ∀ y, (latticeGraph 2).Adj x y → ¬G.Adj x y := by
@@ -394,8 +406,8 @@ theorem forall_mem_edges_dualSquare_mem_edgeSet_closedDualGraph_iff :
   rw [G.adj_comm (x - Pi.single 1 1), G.adj_comm (x - Pi.single 0 1)]
   tauto
 
-/-- If no edge of `G` joins the origin to a lattice neighbour, then some cycle of the closed dual
-graph of `G` surrounds the origin: the square around the origin. -/
+/-- If no edge of {lean}`G` joins the origin to a lattice neighbour, then some cycle of the closed
+dual graph of {lean}`G` surrounds the origin: the square around the origin. -/
 theorem exists_isCycle_surrounds_of_forall_not_adj
     (h : ∀ y, (latticeGraph 2).Adj 0 y → ¬G.Adj 0 y) :
     ∃ (u : Fin 2 → ℤ) (c : (closedDualGraph G).Walk u u), c.IsCycle ∧ c.Surrounds := by
@@ -405,10 +417,10 @@ theorem exists_isCycle_surrounds_of_forall_not_adj
 
 /-! ### Finite clusters are enclosed by closed dual cycles -/
 
-/-- The dual boundary of a set `s` of points of `ℤ²`: the closed dual graph of the configuration
-whose open edges are those that do not leave `s`. Its edges are the dual edges crossing a lattice
-edge with exactly one endpoint in `s`; in the plane they form the boundary of the union of the
-closed unit squares centred at the points of `s`. -/
+/-- The dual boundary of a set {lean}`s` of points of $`\mathbb{Z}^2`: the closed dual graph of the
+configuration whose open edges are those that do not leave {lean}`s`. Its edges are the dual edges
+crossing a lattice edge with exactly one endpoint in {lean}`s`; in the plane they form the boundary
+of the union of the closed unit squares centred at the points of {lean}`s`. -/
 private def dualBoundary (s : Set (Fin 2 → ℤ)) : SimpleGraph (Fin 2 → ℤ) :=
   closedDualGraph (fromRel fun a b => a ∈ s ↔ b ∈ s)
 
@@ -426,8 +438,8 @@ private theorem dualBoundary_adj_sub_single (s : Set (Fin 2 → ℤ)) (u : Fin 2
   have h := dualBoundary_adj_add_single s (u - Pi.single i 1) i
   rwa [sub_add_cancel, adj_comm] at h
 
-/-- The dual boundary of a finite set has finitely many edges: every endpoint `v` of one of its
-edges satisfies `y - (1, 1) ≤ v ≤ y` for some `y ∈ s`. -/
+/-- The dual boundary of a finite set has finitely many edges: every endpoint $`v` of one of its
+edges satisfies $`y - (1, 1) \le v \le y` for some $`y \in s`. -/
 private theorem finite_edgeSet_dualBoundary {s : Set (Fin 2 → ℤ)} (hs : s.Finite) :
     (dualBoundary s).edgeSet.Finite := by
   refine finite_edgeSet_iff_finite_support.2
@@ -446,9 +458,9 @@ private theorem finite_edgeSet_dualBoundary {s : Set (Fin 2 → ℤ)} (hs : s.Fi
     · refine Set.mem_biUnion (x := v - Pi.single i 1 + 1) (by tauto) ⟨by simp, ?_⟩
       simpa [sub_add_eq_add_sub, le_sub_iff_add_le] using single_le_one i
 
-/-- Every degree of the dual boundary is even: the four dual edges at `u` cross the four sides of
-the unit square of `ℤ²` with corners `u` and `u + (1, 1)`, and going around the square one leaves
-and enters `s` equally often. -/
+/-- Every degree of the dual boundary is even: the four dual edges at {lean}`u` cross the four sides
+of the unit square of $`\mathbb{Z}^2` with corners {lean}`u` and $`u + (1, 1)`, and going around the
+square one leaves and enters {lean}`s` equally often. -/
 private theorem even_degree_dualBoundary (s : Set (Fin 2 → ℤ)) (u : Fin 2 → ℤ)
     [Fintype ((dualBoundary s).neighborSet u)] : Even ((dualBoundary s).degree u) := by
   classical
@@ -467,8 +479,8 @@ private theorem even_degree_dualBoundary (s : Set (Fin 2 → ℤ)) (u : Fin 2 �
     by_cases hc : u + 1 ∈ s <;> by_cases hd : u + Pi.single 1 1 ∈ s <;>
     simp [ha, hb, hc, hd, Nat.even_iff]
 
-/-- The ray edge with index `k` lies in the dual boundary of `s` exactly when one of the points
-`(k, 0)` and `(k + 1, 0)` lies in `s` and the other does not. -/
+/-- The ray edge with index {lean}`k` lies in the dual boundary of {lean}`s` exactly when one of the
+points $`(k, 0)` and $`(k + 1, 0)` lies in {lean}`s` and the other does not. -/
 private theorem mk_mem_edgeSet_dualBoundary_iff (s : Set (Fin 2 → ℤ)) (k : ℤ) :
     s(![k, -1], ![k, 0]) ∈ (dualBoundary s).edgeSet ↔ ¬(![k, 0] ∈ s ↔ ![k + 1, 0] ∈ s) := by
   have h1 : ![k, 0] = ![k, -1] + Pi.single 1 1 := by
@@ -480,8 +492,8 @@ private theorem mk_mem_edgeSet_dualBoundary_iff (s : Set (Fin 2 → ℤ)) (k : �
   rw [h1, h2, mem_edgeSet, dualBoundary_adj_add_single]
 
 /-- The dual boundary of a finite set containing the origin has an odd number of ray edges: along
-the points `(k, 0)`, `k ≥ 0`, membership in `s` starts true and ends false, so it changes an odd
-number of times. -/
+the points $`(k, 0)`, $`k \ge 0`, membership in {lean}`s` starts true and ends false, so it changes
+an odd number of times. -/
 private theorem odd_ncard_edgeSet_dualBoundary_inter_rayEdges {s : Set (Fin 2 → ℤ)}
     (hs : s.Finite) (h0 : 0 ∈ s) : Odd ((dualBoundary s).edgeSet ∩ rayEdges).ncard := by
   classical
@@ -527,9 +539,9 @@ end TauCeti
 
 namespace SimpleGraph
 
-/-- **Finite clusters are enclosed by closed dual cycles.** If the connected component of the
-origin in a graph `G` on `ℤ²` is finite, some cycle of the closed dual graph of `G` surrounds the
-origin. -/
+/-- *Finite clusters are enclosed by closed dual cycles.* If the connected component of the origin
+in a graph {lean}`G` on $`\mathbb{Z}^2` is finite, some cycle of the closed dual graph of {lean}`G`
+surrounds the origin. -/
 theorem exists_isCycle_surrounds_of_finite (G : SimpleGraph (Fin 2 → ℤ))
     (h : (G.connectedComponentMk 0).supp.Finite) :
     ∃ (u : Fin 2 → ℤ) (c : (closedDualGraph G).Walk u u), c.IsCycle ∧ c.Surrounds := by

@@ -12,50 +12,59 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge counts of non-Hamiltonian graphs
 
-A non-Hamiltonian graph on `n` vertices has at most `binom(n - 1, 2) + 1` edges, so a graph
-on `n` vertices with at least `binom(n - 1, 2) + 2` edges is Hamiltonian (Ore, 1961); this
-edge-count hypothesis already excludes graphs on fewer than three vertices. The
-bound is attained exactly by Chvátal's graph `C(1, n)`, a complete graph on `n - 1` vertices with
-a pendant edge, and, for `n = 5`, by `C(2, 5)` (Bondy, 1972).
+A non-Hamiltonian graph on $`n` vertices has at most $`\operatorname{binom}(n - 1, 2) + 1` edges, so
+a graph on $`n` vertices with at least $`\operatorname{binom}(n - 1, 2) + 2` edges is Hamiltonian
+(Ore, 1961); this edge-count hypothesis already excludes graphs on fewer than three vertices. The
+bound is attained exactly by Chvátal's graph $`C(1, n)`, a complete graph on $`n - 1` vertices with
+a pendant edge, and, for $`n = 5`, by $`C(2, 5)` (Bondy, 1972).
 
 Both statements follow from Chvátal's majorisation theorem
-`SimpleGraph.exists_chvatalGraph_degree_majorizes`: the degrees of a non-Hamiltonian graph are
-bounded, vertex by vertex under a bijection, by those of some `C(m, n)` with `1 ≤ m` and
-`2 * m < n`, so by the degree-sum formula it has at most as many edges as `C(m, n)`. The graph
-`C(m, n)` has `binom(n - 1, 2) + 1 - binom(m - 1, 2) - (m - 1) * (n - 2 * m - 1)` edges, which is
-largest exactly for `m = 1` and, when `n = 5`, also for `m = 2`. In the case of equality the
-degrees agree with those of `C(m, n)`, and `C(m, n)` is determined by its degrees.
+{name}`SimpleGraph.exists_chvatalGraph_degree_majorizes`: the degrees of a non-Hamiltonian graph are
+bounded, vertex by vertex under a bijection, by those of some $`C(m, n)` with $`1 \le m` and
+$`2 \cdot m < n`, so by the degree-sum formula it has at most as many edges as $`C(m, n)`. The graph
+$`C(m, n)` has
+$`\operatorname{binom}(n - 1, 2) + 1 - \operatorname{binom}(m - 1, 2) - (m - 1) \cdot (n - 2 \cdot m - 1)`
+edges, which is largest exactly for $`m = 1` and, when $`n = 5`, also for $`m = 2`. In the case of
+equality the degrees agree with those of $`C(m, n)`, and $`C(m, n)` is determined by its degrees.
 
 ## Main results
 
-* `TauCeti.card_edgeFinset_chvatalGraph`: `C(m, n)` has
-  `binom(m, 2) + m * (n - m) + binom(n - 2 * m, 2)` edges when `m ≤ n`.
-* `TauCeti.card_edgeFinset_chvatalGraph_add`: for `1 ≤ m` and `2 * m < n`, `C(m, n)` has
-  `binom(n - 1, 2) + 1 - binom(m - 1, 2) - (m - 1) * (n - 2 * m - 1)` edges.
-* `TauCeti.card_edgeFinset_chvatalGraph_le`, `TauCeti.card_edgeFinset_chvatalGraph_eq_iff`: for
-  `1 ≤ m` and `2 * m < n`, `C(m, n)` has at most `binom(n - 1, 2) + 1` edges, with equality
-  exactly for `m = 1` and for `m = 2`, `n = 5`.
-* `TauCeti.eq_chvatalGraph_of_forall_degree_eq`: a graph on `Fin n` with the degrees of `C(m, n)`
-  at every vertex is `C(m, n)`; `SimpleGraph.nonempty_iso_chvatalGraph_of_forall_degree_eq` is the
-  form for a graph whose degrees match those of `C(m, n)` under a bijection.
-* `SimpleGraph.card_edgeFinset_le_of_not_isHamiltonian`: a non-Hamiltonian graph on `n`
-  vertices has at most `binom(n - 1, 2) + 1` edges.
-* `SimpleGraph.isHamiltonian_of_choose_add_two_le_card_edgeFinset`: a graph on `n` vertices
-  with at least `binom(n - 1, 2) + 2` edges is Hamiltonian.
-* `SimpleGraph.not_isHamiltonian_iff_of_card_edgeFinset_eq`: a graph on `n ≥ 3` vertices with
-  exactly `binom(n - 1, 2) + 1` edges is non-Hamiltonian if and only if it is isomorphic to
-  `C(1, n)`, or `n = 5` and it is isomorphic to `C(2, 5)`.
+* {forward}`TauCeti.card_edgeFinset_chvatalGraph`: $`C(m, n)` has
+  $`\operatorname{binom}(m, 2) + m \cdot (n - m) + \operatorname{binom}(n - 2 \cdot m, 2)` edges
+  when $`m \le n`.
+* {forward}`TauCeti.card_edgeFinset_chvatalGraph_add`: for $`1 \le m` and $`2 \cdot m < n`,
+  $`C(m, n)` has
+  $`\operatorname{binom}(n - 1, 2) + 1 - \operatorname{binom}(m - 1, 2) - (m - 1) \cdot (n - 2 \cdot m - 1)`
+  edges.
+* {forward}`TauCeti.card_edgeFinset_chvatalGraph_le`,
+  {forward}`TauCeti.card_edgeFinset_chvatalGraph_eq_iff`: for $`1 \le m` and $`2 \cdot m < n`,
+  $`C(m, n)` has at most $`\operatorname{binom}(n - 1, 2) + 1` edges, with equality exactly for
+  $`m = 1` and for $`m = 2`, $`n = 5`.
+* {forward}`TauCeti.eq_chvatalGraph_of_forall_degree_eq`: a graph on {forward_lean}`Fin n` with the
+  degrees of $`C(m, n)` at every vertex is $`C(m, n)`;
+  {forward}`SimpleGraph.nonempty_iso_chvatalGraph_of_forall_degree_eq` is the form for a graph whose
+  degrees match those of $`C(m, n)` under a bijection.
+* {forward}`SimpleGraph.card_edgeFinset_le_of_not_isHamiltonian`: a non-Hamiltonian graph on $`n`
+  vertices has at most $`\operatorname{binom}(n - 1, 2) + 1` edges.
+* {forward}`SimpleGraph.isHamiltonian_of_choose_add_two_le_card_edgeFinset`: a graph on $`n`
+  vertices with at least $`\operatorname{binom}(n - 1, 2) + 2` edges is Hamiltonian.
+* {forward}`SimpleGraph.not_isHamiltonian_iff_of_card_edgeFinset_eq`: a graph on $`n \ge 3` vertices
+  with exactly $`\operatorname{binom}(n - 1, 2) + 1` edges is non-Hamiltonian if and only if it is
+  isomorphic to $`C(1, n)`, or $`n = 5` and it is isomorphic to $`C(2, 5)`.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Corollary 4.6, p. 60.
-* O. Ore, *Arc coverings of graphs*, Annali di Matematica Pura ed Applicata 55 (1961), 315–321.
-* J. A. Bondy, *Variations on the Hamiltonian theme*, Canadian Mathematical Bulletin 15 (1972),
+* O. Ore, _Arc coverings of graphs_, Annali di Matematica Pura ed Applicata 55 (1961), 315–321.
+* J. A. Bondy, _Variations on the Hamiltonian theme_, Canadian Mathematical Bulletin 15 (1972),
   57–62.
 -/
 
@@ -67,10 +76,11 @@ namespace TauCeti
 
 variable {m n : ℕ}
 
-/-- **The edge count of Chvátal's graph.** For `m ≤ n`, the graph `C(m, n)` has
-`binom(m, 2) + m * (n - m) + binom(n - 2 * m, 2)` edges: those of the complete graph on its last
-`m` vertices, those joining these to the other `n - m` vertices, and those of the complete graph
-on the vertices `i` with `m ≤ i < n - m`, of which there are none when `n ≤ 2 * m`. -/
+/-- *The edge count of Chvátal's graph.* For $`m \le n`, the graph $`C(m, n)` has
+$`\operatorname{binom}(m, 2) + m \cdot (n - m) + \operatorname{binom}(n - 2 \cdot m, 2)` edges:
+those of the complete graph on its last {lean}`m` vertices, those joining these to the other
+$`n - m` vertices, and those of the complete graph on the vertices $`i` with $`m \le i < n - m`, of
+which there are none when $`n \le 2 \cdot m`. -/
 theorem card_edgeFinset_chvatalGraph (h : m ≤ n) :
     #(chvatalGraph m n).edgeFinset = m.choose 2 + m * (n - m) + (n - 2 * m).choose 2 := by
   -- Split the vertices into the first `a = min m (n - m)` vertices, of degree `m`, the next `k`,
@@ -118,9 +128,11 @@ theorem card_edgeFinset_chvatalGraph (h : m ≤ n) :
     push_cast [Nat.cast_choose_two, Nat.cast_sub (show 1 ≤ a + 0 + m by omega)]
     ring
 
-/-- For `1 ≤ m` and `2 * m < n`, the graph `C(m, n)` has `binom(n - 1, 2) + 1` edges less
-`binom(m - 1, 2) + (m - 1) * (n - 2 * m - 1)`. So it has at most `binom(n - 1, 2) + 1` edges, with
-equality exactly for `m = 1` and for `m = 2`, `n = 5`. -/
+/-- For $`1 \le m` and $`2 \cdot m < n`, the graph $`C(m, n)` has
+$`\operatorname{binom}(n - 1, 2) + 1` edges less
+$`\operatorname{binom}(m - 1, 2) + (m - 1) \cdot (n - 2 \cdot m - 1)`. So it has at most
+$`\operatorname{binom}(n - 1, 2) + 1` edges, with equality exactly for $`m = 1` and for $`m = 2`,
+$`n = 5`. -/
 theorem card_edgeFinset_chvatalGraph_add (hm : 1 ≤ m) (hmn : 2 * m < n) :
     #(chvatalGraph m n).edgeFinset + (m - 1).choose 2 + (m - 1) * (n - 2 * m - 1) =
       (n - 1).choose 2 + 1 := by
@@ -134,14 +146,14 @@ theorem card_edgeFinset_chvatalGraph_add (hm : 1 ≤ m) (hmn : 2 * m < n) :
   push_cast [Nat.cast_choose_two]
   ring
 
-/-- No Chvátal extremal graph `C(m, n)` with `1 ≤ m` and `2 * m < n` has more than
-`binom(n - 1, 2) + 1` edges. -/
+/-- No Chvátal extremal graph $`C(m, n)` with $`1 \le m` and $`2 \cdot m < n` has more than
+$`\operatorname{binom}(n - 1, 2) + 1` edges. -/
 theorem card_edgeFinset_chvatalGraph_le (hm : 1 ≤ m) (hmn : 2 * m < n) :
     #(chvatalGraph m n).edgeFinset ≤ (n - 1).choose 2 + 1 := by
   have := card_edgeFinset_chvatalGraph_add hm hmn
   omega
 
-/-- The largest Chvátal extremal graphs are `C(1, n)` and the exceptional graph `C(2, 5)`. -/
+/-- The largest Chvátal extremal graphs are $`C(1, n)` and the exceptional graph $`C(2, 5)`. -/
 theorem card_edgeFinset_chvatalGraph_eq_iff (hm : 1 ≤ m) (hmn : 2 * m < n) :
     #(chvatalGraph m n).edgeFinset = (n - 1).choose 2 + 1 ↔ m = 1 ∨ m = 2 ∧ n = 5 := by
   have hC := card_edgeFinset_chvatalGraph_add hm hmn
@@ -153,9 +165,9 @@ theorem card_edgeFinset_chvatalGraph_eq_iff (hm : 1 ≤ m) (hmn : 2 * m < n) :
     rcases Nat.mul_eq_zero.mp h₂ with h₂ | h₂ <;> omega
   · rintro (rfl | ⟨rfl, rfl⟩) <;> simp_all
 
-/-- The neighbourhoods in a graph on `Fin n` with the degrees of `C(m, n)` are those of
-`C(m, n)`: every other vertex for the last `m` vertices, the last `m` vertices for the first `m`
-vertices, and the vertices from `m` on for the others. -/
+/-- The neighbourhoods in a graph on {lean}`Fin n` with the degrees of $`C(m, n)` are those of
+$`C(m, n)`: every other vertex for the last {lean}`m` vertices, the last {lean}`m` vertices for the
+first {lean}`m` vertices, and the vertices from {lean}`m` on for the others. -/
 private theorem neighborFinset_eq_of_forall_degree_eq {H : SimpleGraph (Fin n)}
     [DecidableRel H.Adj] (h : ∀ i, H.degree i = (chvatalGraph m n).degree i) (i : Fin n) :
     H.neighborFinset i = if n ≤ (i : ℕ) + m then univ.erase i
@@ -193,8 +205,8 @@ private theorem neighborFinset_eq_of_forall_degree_eq {H : SimpleGraph (Fin n)}
         Fin.card_filter_le_val]
   · exact hL (by omega) (by omega)
 
-/-- **Chvátal's graph is determined by its degrees.** A graph on `Fin n` whose degree at every
-vertex is that of `C(m, n)` is `C(m, n)`. -/
+/-- *Chvátal's graph is determined by its degrees.* A graph on {lean}`Fin n` whose degree at every
+vertex is that of $`C(m, n)` is $`C(m, n)`. -/
 theorem eq_chvatalGraph_of_forall_degree_eq {H : SimpleGraph (Fin n)} [DecidableRel H.Adj]
     (h : ∀ i, H.degree i = (chvatalGraph m n).degree i) : H = chvatalGraph m n := by
   ext i j
@@ -209,8 +221,8 @@ open TauCeti
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- A graph whose degrees match those of `C(m, n)` under a bijection `e` of its vertices with
-`Fin n` is isomorphic to `C(m, n)`. -/
+/-- A graph whose degrees match those of $`C(m, n)` under a bijection {lean}`e` of its vertices with
+{lean}`Fin n` is isomorphic to $`C(m, n)`. -/
 theorem nonempty_iso_chvatalGraph_of_forall_degree_eq {m n : ℕ} (e : V ≃ Fin n)
     (h : ∀ v, G.degree v = (chvatalGraph m n).degree (e v)) :
     Nonempty (G ≃g chvatalGraph m n) := by
@@ -224,8 +236,8 @@ theorem nonempty_iso_chvatalGraph_of_forall_degree_eq {m n : ℕ} (e : V ≃ Fin
 
 variable [DecidableEq V]
 
-/-- **Edge count of non-Hamiltonian graphs.** A non-Hamiltonian graph on `n` vertices has at most
-`binom(n - 1, 2) + 1` edges. -/
+/-- *Edge count of non-Hamiltonian graphs.* A non-Hamiltonian graph on $`n` vertices has at most
+$`\operatorname{binom}(n - 1, 2) + 1` edges. -/
 theorem card_edgeFinset_le_of_not_isHamiltonian (hG : ¬G.IsHamiltonian) :
     #G.edgeFinset ≤ (Fintype.card V - 1).choose 2 + 1 := by
   by_cases hn : 3 ≤ Fintype.card V
@@ -235,17 +247,17 @@ theorem card_edgeFinset_le_of_not_isHamiltonian (hG : ¬G.IsHamiltonian) :
     refine G.card_edgeFinset_le_card_choose_two.trans ?_
     interval_cases Fintype.card V <;> decide
 
-/-- **Ore's edge-count theorem.** A graph on `n` vertices with at least `binom(n - 1, 2) + 2`
-edges is Hamiltonian. -/
+/-- *Ore's edge-count theorem.* A graph on $`n` vertices with at least
+$`\operatorname{binom}(n - 1, 2) + 2` edges is Hamiltonian. -/
 theorem isHamiltonian_of_choose_add_two_le_card_edgeFinset
     (hG : (Fintype.card V - 1).choose 2 + 2 ≤ #G.edgeFinset) : G.IsHamiltonian := by
   by_contra h
   have := card_edgeFinset_le_of_not_isHamiltonian h
   omega
 
-/-- **The extremal non-Hamiltonian graphs.** A graph on `n ≥ 3` vertices with exactly
-`binom(n - 1, 2) + 1` edges is non-Hamiltonian if and only if it is isomorphic to `C(1, n)`, or
-`n = 5` and it is isomorphic to `C(2, 5)`. -/
+/-- *The extremal non-Hamiltonian graphs.* A graph on $`n \ge 3` vertices with exactly
+$`\operatorname{binom}(n - 1, 2) + 1` edges is non-Hamiltonian if and only if it is isomorphic to
+$`C(1, n)`, or $`n = 5` and it is isomorphic to $`C(2, 5)`. -/
 theorem not_isHamiltonian_iff_of_card_edgeFinset_eq (hn : 3 ≤ Fintype.card V)
     (hG : #G.edgeFinset = (Fintype.card V - 1).choose 2 + 1) :
     ¬G.IsHamiltonian ↔ Nonempty (G ≃g chvatalGraph 1 (Fintype.card V)) ∨

@@ -12,30 +12,43 @@ public import TauCeti.Computability.Priority.Preservation
 import TauCeti.Computability.Priority.Injury.Causes
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Verification of the original Friedberg–Muchnik theorem
 
 This file verifies the finite-injury stage construction of
-`TauCeti.Computability.FriedbergMuchnik.Construction` [S, VII.2.1] and proves the Friedberg–Muchnik
-theorem (`friedberg_muchnik`) and its Turing-degree corollaries strictly between `0` and `0'`:
+{module}`TauCeti.Computability.FriedbergMuchnik.Construction` \[S, VII.2.1\] and proves the
+Friedberg–Muchnik theorem ({forward (full := TauCeti.friedberg_muchnik)}`friedberg_muchnik`) and its
+Turing-degree corollaries strictly between $`0` and $`0'`:
 
-1. `restraint_lt_witness_of_notMem` and `exists_lt_of_mem_injuriesAt`: active higher-priority
-   restraints lie strictly below unenumerated lower-priority witnesses, so only `k < e` can injure
-   requirement `e`.
-2. `exists_lt_action_between` and the `2 ^ k` / `2 ^ e - 1` bounds on `attentionStages`,
-   `enumeratedBy`, `initializationStages`, `injurySet`, `injuryStages`, and
-   `monitoredInjuryEvents`.
-3. `zero_mem_eval_of_mem_set`, `zero_notMem_eval_of_notMem_set`, and `eval_ne_oracle`: requirement
+1. {forward (full := TauCeti.FriedbergMuchnik.restraint_lt_witness_of_notMem)}`restraint_lt_witness_of_notMem`
+   and
+   {forward (full := TauCeti.FriedbergMuchnik.exists_lt_of_mem_injuriesAt)}`exists_lt_of_mem_injuriesAt`:
+   active higher-priority restraints lie strictly below unenumerated lower-priority witnesses, so
+   only $`k < e` can injure requirement $`e`.
+2. {forward (full := TauCeti.FriedbergMuchnik.exists_lt_action_between)}`exists_lt_action_between`
+   and the $`2^k` / $`2^e - 1` bounds on
+   {name (full := TauCeti.Priority.attentionStages)}`attentionStages`,
+   {forward_lean (ns := TauCeti.FriedbergMuchnik)}`enumeratedBy`,
+   {name (full := TauCeti.Priority.initializationStages)}`initializationStages`,
+   {name (full := TauCeti.Priority.injurySet)}`injurySet`,
+   {name (full := TauCeti.Priority.injuryStages)}`injuryStages`, and
+   {name (full := TauCeti.Priority.monitoredInjuryEvents)}`monitoredInjuryEvents`.
+3. {forward (full := TauCeti.FriedbergMuchnik.zero_mem_eval_of_mem_set)}`zero_mem_eval_of_mem_set`,
+   {forward (full := TauCeti.FriedbergMuchnik.zero_notMem_eval_of_notMem_set)}`zero_notMem_eval_of_notMem_set`,
+   and {forward (full := TauCeti.FriedbergMuchnik.eval_ne_oracle)}`eval_ne_oracle`: requirement
    satisfaction in both stabilization regimes.
 
 ## References
 
-* R. M. Friedberg, *Two recursively enumerable sets of incomparable degrees of unsolvability*,
-  Proc. Nat. Acad. Sci. U.S.A. **43** (1957), 236–238.
-* A. A. Muchnik, *On the unsolvability of the problem of reducibility in the theory of algorithms*,
-  Dokl. Akad. Nauk SSSR **108** (1956), 194–197.
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.2.1.
+* R. M. Friedberg, _Two recursively enumerable sets of incomparable degrees of unsolvability_,
+  Proc. Nat. Acad. Sci. U.S.A. *43* (1957), 236–238.
+* A. A. Muchnik, _On the unsolvability of the problem of reducibility in the theory of algorithms_,
+  Dokl. Akad. Nauk SSSR *108* (1956), 194–197.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.2.1.
 -/
 
 public section
@@ -50,8 +63,9 @@ open Oracle.Single
 
 /-! ### Stage invariant and injury attribution -/
 
-/-- **Restraint–witness invariant.** An active higher-priority restraint `restraint i s = some b`
-(`i < j`) lies strictly below any unenumerated lower-priority witness `witness j s`. -/
+/-- *Restraint–witness invariant.* An active higher-priority restraint
+{lean}`restraint i s = some b` ($`i < j`) lies strictly below any unenumerated lower-priority
+witness {lean}`witness j s`. -/
 theorem restraint_lt_witness_of_notMem {i j s b : ℕ} (hij : i < j)
     (hb : restraint i s = some b) (hw : witness j s ∉ stage (side j) s) :
     b < witness j s := by
@@ -78,8 +92,9 @@ theorem restraint_lt_witness_of_notMem {i j s b : ℕ} (hij : i < j)
         · rw [restraint_succ_of_attention_eq_some_self h] at hb
           exact Option.some.inj hb ▸ (lt_nextFloor_use (state s) s i d).trans_le hfl
 
-/-- **Injury attribution.** Every `x ∈ injuriesAt (stage (monitoredSide e)) restraint e s` was
-enumerated by an action of some `k < e` with `side k = monitoredSide e` and `witness k s = x`. -/
+/-- *Injury attribution.* Every {lean}`x ∈ injuriesAt (stage (monitoredSide e)) restraint e s` was
+enumerated by an action of some $`k < e` with {forward_lean}`side k = monitoredSide e` and
+{forward_lean}`witness k s = x`. -/
 theorem exists_lt_of_mem_injuriesAt {e s x : ℕ}
     (hx : x ∈ injuriesAt (stage (monitoredSide e)) restraint e s) :
     ∃ k < e, side k = monitoredSide e ∧ action s = some k ∧ witness k s = x := by
@@ -93,7 +108,8 @@ theorem exists_lt_of_mem_injuriesAt {e s x : ℕ}
   · exact absurd hside.symm (monitoredSide_ne_side k)
   · have := restraint_lt_witness_of_notMem hgt hb hnotMem; omega
 
-/-- Every labelled injury event in `monitoredInjuryEvents` comes from an action of some `k < e`. -/
+/-- Every labelled injury event in {name}`monitoredInjuryEvents` comes from an action of some
+$`k < e`. -/
 theorem exists_lt_of_mem_monitoredInjuryEvents {e s x : ℕ} {b : Bool}
     (h : (b, s, x) ∈ monitoredInjuryEvents stage monitoredSide restraint e) :
     b = monitoredSide e ∧ ∃ k < e, side k = b ∧ action s = some k ∧ witness k s = x := by
@@ -102,7 +118,8 @@ theorem exists_lt_of_mem_monitoredInjuryEvents {e s x : ℕ} {b : Bool}
 
 /-! ### Epochs, stabilization, and quantitative bounds -/
 
-/-- If no `i < k` acts in `[s₁, s₂)`, then `witness k` stays constant from `s₁` to `s₂`. -/
+/-- If no $`i < k` acts in $`[s_1, s_2)`, then {lean}`witness k` stays constant from {lean}`s₁` to
+{lean}`s₂`. -/
 theorem witness_eq_of_forall_lt_action_ne {k s₁ s₂ : ℕ} (hs : s₁ ≤ s₂)
     (hno : ∀ t, s₁ ≤ t → t < s₂ → ∀ i < k, action t ≠ some i) :
     witness k s₂ = witness k s₁ := by
@@ -115,7 +132,8 @@ theorem witness_eq_of_forall_lt_action_ne {k s₁ s₂ : ℕ} (hs : s₁ ≤ s�
     rw [witness_succ_eq_of_notMem_appointmentStages hnot,
       ih fun u hu₁ hu₂ => hno u hu₁ (Nat.lt_succ_of_lt hu₂)]
 
-/-- If no `i ≤ k` acts in `[s₁, s₂)`, then `restraint k` stays constant from `s₁` to `s₂`. -/
+/-- If no $`i \le k` acts in $`[s_1, s_2)`, then {lean}`restraint k` stays constant from {lean}`s₁`
+to {lean}`s₂`. -/
 theorem restraint_eq_of_forall_le_action_ne {k s₁ s₂ : ℕ} (hs : s₁ ≤ s₂)
     (hno : ∀ t, s₁ ≤ t → t < s₂ → ∀ i ≤ k, action t ≠ some i) :
     restraint k s₂ = restraint k s₁ := by
@@ -130,7 +148,7 @@ theorem restraint_eq_of_forall_le_action_ne {k s₁ s₂ : ℕ} (hs : s₁ ≤ s
       rw [restraint_succ_of_attention_eq_some_of_lt hatt hkm,
         ih fun u hu₁ hu₂ => hno u hu₁ (Nat.lt_succ_of_lt hu₂)]
 
-/-- **At most one action per epoch.** Between any two actions of `k`, some `i < k` acts. -/
+/-- *At most one action per epoch.* Between any two actions of {lean}`k`, some $`i < k` acts. -/
 theorem exists_lt_action_between (k : ℕ) {s₁ s₂ : ℕ} (hlt : s₁ < s₂)
     (hs₁ : action s₁ = some k) (hs₂ : action s₂ = some k) :
     ∃ t, s₁ < t ∧ t < s₂ ∧ ∃ i < k, action t = some i := by
@@ -146,13 +164,13 @@ theorem exists_lt_action_between (k : ℕ) {s₁ s₂ : ℕ} (hlt : s₁ < s₂)
     monotone_stage (side k) (Nat.succ_le_of_lt hlt)
       (witness_mem_stage_side_succ_of_attention_eq_some hd₁)
 
-/-- **Quantitative attention bound `2 ^ k`.** -/
+/-- *Quantitative attention bound $`2^k`.* -/
 theorem finite_attentionStages_and_ncard_le (k : ℕ) :
     (attentionStages action k).Finite ∧ (attentionStages action k).ncard ≤ 2 ^ k :=
   Priority.finite_attentionStages_and_ncard_le_two_pow
     (fun e _ _ => exists_lt_action_between e) k
 
-/-- Requirement `k` enumerates finitely many numbers, at most `2 ^ k`. -/
+/-- Requirement {lean}`k` enumerates finitely many numbers, at most $`2^k`. -/
 theorem finite_enumeratedBy_and_ncard_le (k : ℕ) :
     (enumeratedBy k).Finite ∧ (enumeratedBy k).ncard ≤ 2 ^ k := by
   have hatt := finite_attentionStages_and_ncard_le k
@@ -162,12 +180,12 @@ theorem finite_enumeratedBy_and_ncard_le (k : ℕ) :
   exact ⟨(hatt.1.image _).subset hsub,
     (Set.ncard_le_ncard hsub (hatt.1.image _)).trans ((Set.ncard_image_le hatt.1).trans hatt.2)⟩
 
-/-- **Quantitative initialization bound `2 ^ e - 1`.** -/
+/-- *Quantitative initialization bound $`2^e - 1`.* -/
 theorem finite_initializationStages_and_ncard_le (e : ℕ) :
     (initializationStages action e).Finite ∧ (initializationStages action e).ncard ≤ 2 ^ e - 1 :=
   Priority.finite_initializationStages_and_ncard_le (fun k _ _ => exists_lt_action_between k) e
 
-/-- **Quantitative injury-set bound `2 ^ e - 1`.** -/
+/-- *Quantitative injury-set bound $`2^e - 1`.* -/
 theorem finite_injurySet_and_ncard_le (e : ℕ) :
     (injurySet (stage (monitoredSide e)) restraint e).Finite ∧
       (injurySet (stage (monitoredSide e)) restraint e).ncard ≤ 2 ^ e - 1 := by
@@ -179,12 +197,12 @@ theorem finite_injurySet_and_ncard_le (e : ℕ) :
     (fun k _ => finite_enumeratedBy_and_ncard_le k) hcauses
   exact ⟨hfin, hle.trans_eq ((Nat.geomSum_eq (le_refl 2) e).trans (Nat.div_one _))⟩
 
-/-- Priority `0` is never injured on its monitored oracle. -/
+/-- Priority $`0` is never injured on its monitored oracle. -/
 theorem injurySet_zero_eq_empty : injurySet (stage (monitoredSide 0)) restraint 0 = ∅ := by
   obtain ⟨hfin, hle⟩ := finite_injurySet_and_ncard_le 0
   exact (Set.ncard_eq_zero hfin).mp (Nat.le_zero.mp hle)
 
-/-- **Quantitative injury-stages bound `2 ^ e - 1`.** -/
+/-- *Quantitative injury-stages bound $`2^e - 1`.* -/
 theorem finite_injuryStages_and_ncard_le (e : ℕ) :
     (injuryStages (stage (monitoredSide e)) restraint e).Finite ∧
       (injuryStages (stage (monitoredSide e)) restraint e).ncard ≤ 2 ^ e - 1 := by
@@ -192,7 +210,7 @@ theorem finite_injuryStages_and_ncard_le (e : ℕ) :
   exact ⟨(finite_injurySet_iff_finite_injuryStages (monotone_stage _)).mp hfin,
     (ncard_injuryStages_le (monotone_stage _)).trans hle⟩
 
-/-- **Quantitative bound on labelled `monitoredInjuryEvents`.** -/
+/-- *Quantitative bound on labelled {name}`monitoredInjuryEvents`.* -/
 theorem finite_monitoredInjuryEvents_and_ncard_le (e : ℕ) :
     (monitoredInjuryEvents stage monitoredSide restraint e).Finite ∧
       (monitoredInjuryEvents stage monitoredSide restraint e).ncard ≤ 2 ^ e - 1 := by
@@ -208,8 +226,8 @@ theorem finite_monitoredInjuryEvents_and_ncard_le (e : ℕ) :
   rw [← hinj.ncard_image, image_number_monitoredInjuryEvents]
   exact hle_set
 
-/-- **Stabilization and permanent witness.** From some stage `s₀` onward, no `i < k` acts,
-`witness k` stays at `witness k s₀`, and `k` acts at most once. -/
+/-- *Stabilization and permanent witness.* From some stage $`s_0` onward, no $`i < k` acts,
+{lean}`witness k` stays at {forward_lean}`witness k s₀`, and {lean}`k` acts at most once. -/
 theorem exists_stabilization_stage (k : ℕ) :
     ∃ s₀, (∀ s ≥ s₀, ∀ i < k, action s ≠ some i) ∧
       (∀ s ≥ s₀, witness k s = witness k s₀) ∧
@@ -229,7 +247,7 @@ theorem exists_stabilization_stage (k : ℕ) :
   · obtain ⟨t, hs₂t, -, i, hik, hti⟩ := exists_lt_action_between k hgt hs₂ hs₁
     exact absurd hti (hno t (hs₂₀.trans hs₂t.le) i hik)
 
-/-- Every requirement `k` eventually holds a permanent witness in `k.pairColumn`. -/
+/-- Every requirement {lean}`k` eventually holds a permanent witness in {lean}`k.pairColumn`. -/
 theorem exists_eventually_witness_eq (k : ℕ) :
     ∃ x ∈ k.pairColumn, ∀ᶠ s in atTop, witness k s = x := by
   obtain ⟨s₀, -, hw, -⟩ := exists_stabilization_stage k
@@ -237,7 +255,7 @@ theorem exists_eventually_witness_eq (k : ℕ) :
 
 /-! ### Satisfaction of requirements and Turing incomparability -/
 
-/-- **Satisfaction when the permanent witness enters `set (side k)`.** -/
+/-- *Satisfaction when the permanent witness enters {lean}`set (side k)`.* -/
 theorem zero_mem_eval_of_mem_set {k s₀ : ℕ}
     (hno : ∀ s ≥ s₀, ∀ i < k, action s ≠ some i) (hx : witness k s₀ ∈ set (side k)) :
     0 ∈ Code.eval (set (monitoredSide k)).oracle (ofNat Code (k / 2)) (witness k s₀) := by
@@ -284,7 +302,7 @@ theorem zero_mem_eval_of_mem_set {k s₀ : ℕ}
   rw [← hout₀]
   exact Code.evaln_sound hlim (by simp)
 
-/-- **Satisfaction when the permanent witness stays outside `set (side k)`.** -/
+/-- *Satisfaction when the permanent witness stays outside {lean}`set (side k)`.* -/
 theorem zero_notMem_eval_of_notMem_set {k s₀ : ℕ}
     (hno : ∀ s ≥ s₀, ∀ i < k, action s ≠ some i) (hx : witness k s₀ ∉ set (side k)) :
     0 ∉ Code.eval (set (monitoredSide k)).oracle (ofNat Code (k / 2)) (witness k s₀) := by
@@ -315,7 +333,7 @@ theorem zero_notMem_eval_of_notMem_set {k s₀ : ℕ}
   exact hx <| hws ▸ mem_set_iff_exists_stage.mpr
     ⟨s + 1, witness_mem_stage_side_succ_of_attention_eq_some hmd⟩
 
-/-- **Every requirement `R_k` is satisfied.** -/
+/-- *Every requirement $`R_k` is satisfied.* -/
 theorem eval_ne_oracle (k : ℕ) :
     Code.eval (set (monitoredSide k)).oracle (ofNat Code (k / 2)) ≠ (set (side k)).oracle := by
   obtain ⟨s₀, hno, -, -⟩ := exists_stabilization_stage k
@@ -328,7 +346,7 @@ end FriedbergMuchnik
 
 /-! ### Main theorems and Turing degree corollaries -/
 
-/-- `friedbergMuchnikSetA` is not Turing reducible to `friedbergMuchnikSetB`. -/
+/-- {name}`friedbergMuchnikSetA` is not Turing reducible to {name}`friedbergMuchnikSetB`. -/
 theorem not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB :
     ¬TuringReducible friedbergMuchnikSetA.oracle friedbergMuchnikSetB.oracle := fun h => by
   obtain ⟨c, hc⟩ := Oracle.Single.Code.turingReducible_iff_exists_code.mp h
@@ -338,7 +356,7 @@ theorem not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB :
     Nat.mul_div_right _ Nat.zero_lt_two, ofNat_encode] at h2e
   exact h2e hc
 
-/-- `friedbergMuchnikSetB` is not Turing reducible to `friedbergMuchnikSetA`. -/
+/-- {name}`friedbergMuchnikSetB` is not Turing reducible to {name}`friedbergMuchnikSetA`. -/
 theorem not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA :
     ¬TuringReducible friedbergMuchnikSetB.oracle friedbergMuchnikSetA.oracle := fun h => by
   obtain ⟨c, hc⟩ := Oracle.Single.Code.turingReducible_iff_exists_code.mp h
@@ -348,19 +366,19 @@ theorem not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA :
     FriedbergMuchnik.set_false_eq, FriedbergMuchnik.set_true_eq, hodd, ofNat_encode] at h2e1
   exact h2e1 hc
 
-/-- `friedbergMuchnikSetA` is not computable. -/
+/-- {name}`friedbergMuchnikSetA` is not computable. -/
 theorem not_computablePred_mem_friedbergMuchnikSetA :
     ¬ComputablePred (· ∈ friedbergMuchnikSetA) := fun h =>
   not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB <|
     ((Set.turingReducible_empty_iff _).mpr h).trans (Set.empty_turingReducible _)
 
-/-- `friedbergMuchnikSetB` is not computable. -/
+/-- {name}`friedbergMuchnikSetB` is not computable. -/
 theorem not_computablePred_mem_friedbergMuchnikSetB :
     ¬ComputablePred (· ∈ friedbergMuchnikSetB) := fun h =>
   not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA <|
     ((Set.turingReducible_empty_iff _).mpr h).trans (Set.empty_turingReducible _)
 
-/-- **The Friedberg–Muchnik theorem [S, VII.2.1].** -/
+/-- *The Friedberg–Muchnik theorem \[S, VII.2.1\].* -/
 theorem friedberg_muchnik :
     ∃ A B : Set ℕ, REPred (· ∈ A) ∧ REPred (· ∈ B) ∧
       ¬TuringReducible A.oracle B.oracle ∧ ¬TuringReducible B.oracle A.oracle :=
@@ -369,7 +387,7 @@ theorem friedberg_muchnik :
     not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB,
     not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA⟩
 
-/-- The Turing degree of `friedbergMuchnikSetA` lies strictly between `0` and `0'`. -/
+/-- The Turing degree of {name}`friedbergMuchnikSetA` lies strictly between $`0` and $`0'`. -/
 theorem degree_friedbergMuchnikSetA_mem_Ioo :
     toAntisymmetrization TuringReducible friedbergMuchnikSetA.oracle ∈
       Set.Ioo (toAntisymmetrization TuringReducible (∅ : Set ℕ).oracle)
@@ -380,7 +398,7 @@ theorem degree_friedbergMuchnikSetA_mem_Ioo :
     not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB
     not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA
 
-/-- The Turing degree of `friedbergMuchnikSetB` lies strictly between `0` and `0'`. -/
+/-- The Turing degree of {name}`friedbergMuchnikSetB` lies strictly between $`0` and $`0'`. -/
 theorem degree_friedbergMuchnikSetB_mem_Ioo :
     toAntisymmetrization TuringReducible friedbergMuchnikSetB.oracle ∈
       Set.Ioo (toAntisymmetrization TuringReducible (∅ : Set ℕ).oracle)
@@ -391,7 +409,8 @@ theorem degree_friedbergMuchnikSetB_mem_Ioo :
     not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA
     not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB
 
-/-- The Turing degrees of `friedbergMuchnikSetA` and `friedbergMuchnikSetB` are incomparable. -/
+/-- The Turing degrees of {name}`friedbergMuchnikSetA` and {name}`friedbergMuchnikSetB` are
+incomparable. -/
 theorem incomparable_degree_friedbergMuchnikSetA_friedbergMuchnikSetB :
     ¬(toAntisymmetrization TuringReducible friedbergMuchnikSetA.oracle ≤
         toAntisymmetrization TuringReducible friedbergMuchnikSetB.oracle) ∧
@@ -401,7 +420,7 @@ theorem incomparable_degree_friedbergMuchnikSetA_friedbergMuchnikSetB :
   exact ⟨not_turingReducible_friedbergMuchnikSetA_friedbergMuchnikSetB,
     not_turingReducible_friedbergMuchnikSetB_friedbergMuchnikSetA⟩
 
-/-- **Degree form of the Friedberg–Muchnik theorem.** -/
+/-- *Degree form of the Friedberg–Muchnik theorem.* -/
 theorem exists_incomparable_ce_turingDegrees_mem_Ioo :
     ∃ A B : Set ℕ, REPred (· ∈ A) ∧ REPred (· ∈ B) ∧
       toAntisymmetrization TuringReducible A.oracle ∈

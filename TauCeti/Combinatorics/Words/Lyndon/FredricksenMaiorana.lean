@@ -19,42 +19,48 @@ import TauCeti.Data.Finset.Sort
 import TauCeti.Data.List.Infix
 import TauCeti.Data.List.Lex
 import TauCeti.Data.List.TakeDrop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredricksen–Maiorana word
 
-The Fredricksen–Maiorana word of order `n` on a finite linearly ordered alphabet `α` is the
-concatenation, in increasing lexicographic order, of the Lyndon words on `α` whose length
-divides `n`. We prove that it has length `|α|ⁿ` and that every word of length `n` occurs in it
-as a cyclic factor, so that over `Fin k` it is a de Bruijn sequence of order `n`.
+The Fredricksen–Maiorana word of order $`n` on a finite linearly ordered alphabet $`\alpha` is the
+concatenation, in increasing lexicographic order, of the Lyndon words on $`\alpha` whose length
+divides $`n`. We prove that it has length $`|\alpha|^n` and that every word of length $`n` occurs in
+it as a cyclic factor, so that over {forward_lean}`Fin k` it is a de Bruijn sequence of order $`n`.
 
 ## Main definitions
 
-* `List.lyndonDivisors α n`: for `n ≠ 0`, the Lyndon words on `α` whose length divides `n`.
-* `List.fkmWord α n`: the Fredricksen–Maiorana word of order `n` on `α`.
+* {forward}`List.lyndonDivisors` $`\alpha` $`n`: for $`n \ne 0`, the Lyndon words on $`\alpha`
+  whose length divides $`n`.
+* {forward}`List.fkmWord` $`\alpha` $`n`: the Fredricksen–Maiorana word of order $`n` on $`\alpha`.
 
 ## Main results
 
-* `List.length_fkmWord`: for `n ≠ 0` the word has length `|α|ⁿ`.
-* `List.infix_replicate_top_append_fkmWord`: every word of length `n` occurs in `⊤ⁿ⁻¹`
-  followed by the Fredricksen–Maiorana word.
-* `List.exists_getElem?_fkmWord_eq`: every word of length `n ≠ 0` is a cyclic factor of the
-  Fredricksen–Maiorana word.
-* `TauCeti.isDeBruijn_fkmWord`: **the Fredricksen–Maiorana theorem**, for `n ≥ 1` the word
-  over `Fin k` has length `kⁿ` and is a de Bruijn sequence of order `n`.
+* {forward}`List.length_fkmWord`: for $`n \ne 0` the word has length $`|\alpha|^n`.
+* {forward}`List.infix_replicate_top_append_fkmWord`: every word of length $`n` occurs in
+  $`\top^{n-1}` followed by the Fredricksen–Maiorana word.
+* {forward}`List.exists_getElem?_fkmWord_eq`: every word of length $`n \ne 0` is a cyclic factor of
+  the Fredricksen–Maiorana word.
+* {forward}`TauCeti.isDeBruijn_fkmWord`: *the Fredricksen–Maiorana theorem*, for $`n \ge 1` the word
+  over {forward_lean}`Fin k` has length $`k^n` and is a de Bruijn sequence of order $`n`.
 
 ## Proof outline
 
-The proof follows Sawada, Williams and Wong. The necklace of a Lyndon word `ℓ` with `|ℓ| ∣ n` is
-its power `ℓ^(n/|ℓ|)` of length `n`, and necklaces compare as their roots do. Write the
-necklace of `ℓ ≠ [⊤]` as `P x ⊤ʲ` with `x < ⊤`. Then the necklace of the next Lyndon word is
-`P y R` with `y > x`; if `ℓ` is periodic the next Lyndon word has length `n`; and the part of the
-word from the block of `ℓ` on begins with the necklace of `ℓ` followed by its first `|ℓ| - j - 1`
-letters. Over an alphabet with at least two letters the word ends with `⊤ⁿ`. A word of length
-`n` is a rotation of a necklace; it is found either inside the necklace followed by its
-beginning, or as the tail `⊤ʳ` of the Lyndon word just before the least Lyndon word whose
-necklace begins with the rest of the word. Counting positions against words gives uniqueness.
-Over a one-letter alphabet the word is `[⊤]`, of length `1 = |α|ⁿ`, and every position works.
+The proof follows Sawada, Williams and Wong. The necklace of a Lyndon word $`\mathcal{l}` with
+$`|\mathcal{l}| \mid n` is its power $`\mathcal{l}^{n/|\mathcal{l}|}` of length $`n`, and necklaces
+compare as their roots do. Write the necklace of $`\mathcal{l} \ne [\top]` as $`P\,x\,\top^j` with
+$`x < \top`. Then the necklace of the next Lyndon word is $`P\,y\,R` with $`y > x`; if
+$`\mathcal{l}` is periodic the next Lyndon word has length $`n`; and the part of the word from the
+block of $`\mathcal{l}` on begins with the necklace of $`\mathcal{l}` followed by its first
+$`|\mathcal{l}| - j - 1` letters. Over an alphabet with at least two letters the word ends with
+$`\top^n`. A word of length $`n` is a rotation of a necklace; it is found either inside the necklace
+followed by its beginning, or as the tail $`\top^r` of the Lyndon word just before the least Lyndon
+word whose necklace begins with the rest of the word. Counting positions against words gives
+uniqueness. Over a one-letter alphabet the word is $`[\top]`, of length $`1 = |\alpha|^n`, and every
+position works.
 
 ## References
 
@@ -73,15 +79,15 @@ section Power
 
 variable {α : Type*}
 
-/-- The power `ℓ ^ (n / |ℓ|)` of `ℓ` of length `n`: for a Lyndon word `ℓ` with `|ℓ| ∣ n`, the
-necklace with primitive root `ℓ`. -/
+/-- The power $`\mathcal{l}^{n / |\mathcal{l}|}` of {lean}`ℓ` of length {lean}`n`: for a Lyndon word
+{lean}`ℓ` with $`|\mathcal{l}| \mid n`, the necklace with primitive root {lean}`ℓ`. -/
 private def neck (n : ℕ) (ℓ : List α) : List α :=
   (replicate (n / ℓ.length) ℓ).flatten
 
 private theorem neck_eq {n : ℕ} {ℓ : List α} : neck n ℓ = (replicate (n / ℓ.length) ℓ).flatten :=
   rfl
 
-/-- A root no longer than `n` fits into `n` at least once. -/
+/-- A root no longer than {lean}`n` fits into {lean}`n` at least once. -/
 private theorem exists_div_length_eq_succ {n : ℕ} {ℓ : List α} (hpn : ℓ.length ≤ n)
     (hℓ : ℓ ≠ []) : ∃ e, n / ℓ.length = e + 1 :=
   ⟨n / ℓ.length - 1, by
@@ -102,8 +108,8 @@ private theorem suffix_neck {n : ℕ} {ℓ : List α} (hℓ : ℓ.length ∣ n) 
   rw [neck, hq, replicate_succ', flatten_append]
   simp
 
-/-- A necklace followed by its first `k ≤ |ℓ|` letters is `ℓ` followed by the first
-`n - |ℓ| + k` letters of the necklace: the necklace has period `|ℓ|`. -/
+/-- A necklace followed by its first $`k \le |\mathcal{l}|` letters is {lean}`ℓ` followed by the
+first $`n - |\mathcal{l}| + k` letters of the necklace: the necklace has period $`|\mathcal{l}|`. -/
 private theorem neck_append_take_eq {n k : ℕ} {ℓ : List α} (hdvd : ℓ.length ∣ n) (hn : n ≠ 0)
     (hk : k ≤ ℓ.length) :
     neck n ℓ ++ (neck n ℓ).take k = ℓ ++ (neck n ℓ).take (n - ℓ.length + k) := by
@@ -135,8 +141,9 @@ section OrderTop
 
 variable {α : Type*} [LinearOrder α] [OrderTop α]
 
-/-- Rotating the necklace of `ℓ`, which ends with `⊤ʲ`, at a position `s` among the last `j`
-letters of `ℓ` gives `⊤^(|ℓ| - s)` followed by a prefix of the necklace. -/
+/-- Rotating the necklace of {lean}`ℓ`, which ends with $`\top^j`, at a position {lean}`s` among the
+last {lean}`j` letters of {lean}`ℓ` gives $`\top^{|\mathcal{l}| - s}` followed by a prefix of the
+necklace. -/
 private theorem exists_rotate_neck_eq {n j s : ℕ} {ℓ : List α} (hpn : ℓ.length ≤ n)
     (hsuf : replicate j ⊤ <:+ ℓ) (hsj : ℓ.length - j ≤ s) (hs : s < ℓ.length) :
     ∃ Q, Q <+: neck n ℓ ∧ (neck n ℓ).rotate s = replicate (ℓ.length - s) ⊤ ++ Q := by
@@ -156,7 +163,7 @@ private theorem exists_rotate_neck_eq {n j s : ℕ} {ℓ : List α} (hpn : ℓ.l
 private theorem neck_top {n : ℕ} : neck n [(⊤ : α)] = replicate n ⊤ := by
   simp [neck]
 
-/-- The length of a necklace written as `P x ⊤ʲ`. -/
+/-- The length of a necklace written as $`P\,x\,\top^j`. -/
 private theorem length_add_eq_of_neck_eq {n j : ℕ} {ℓ P : List α} {x : α}
     (hdvd : ℓ.length ∣ n) (h : neck n ℓ = P ++ x :: replicate j ⊤) : P.length + (j + 1) = n := by
   have := length_neck hdvd
@@ -172,7 +179,8 @@ section FredricksenMaiorana
 variable {α : Type*} [LinearOrder α] [Fintype α]
 
 variable (α) in
-/-- For `n ≠ 0`, the Lyndon words on `α` whose length divides `n`; it is empty for `n = 0`. -/
+/-- For $`n \ne 0`, the Lyndon words on {lean}`α` whose length divides {lean}`n`; it is empty for
+$`n = 0`. -/
 def lyndonDivisors (n : ℕ) : Finset (List α) :=
   (n.divisors.biUnion fun d ↦ (Finset.univ : Finset (Fin d → α)).image ofFn).filter IsLyndon
 
@@ -181,8 +189,8 @@ variable (α) in
 theorem lyndonDivisors_zero : lyndonDivisors α 0 = ∅ := by
   simp [lyndonDivisors]
 
-/-- For `n ≠ 0`, the elements of `lyndonDivisors α n` are the Lyndon words whose length
-divides `n`. -/
+/-- For $`n \ne 0`, the elements of {lean}`lyndonDivisors α n` are the Lyndon words whose length
+divides {lean}`n`. -/
 @[simp]
 theorem mem_lyndonDivisors {n : ℕ} (hn : n ≠ 0) {ℓ : List α} :
     ℓ ∈ lyndonDivisors α n ↔ ℓ.IsLyndon ∧ ℓ.length ∣ n := by
@@ -195,9 +203,9 @@ theorem mem_lyndonDivisors {n : ℕ} (hn : n ≠ 0) {ℓ : List α} :
     exact ⟨⟨ℓ.length, ⟨hd, hn⟩, fun i ↦ ℓ[i], ofFn_getElem⟩, hl⟩
 
 variable (α) in
-/-- The Fredricksen–Maiorana word of order `n ≠ 0` on the alphabet `α`: the concatenation, in
-increasing lexicographic order, of the Lyndon words on `α` whose length divides `n`. It is empty
-for `n = 0`. -/
+/-- The Fredricksen–Maiorana word of order $`n \ne 0` on the alphabet {lean}`α`: the concatenation,
+in increasing lexicographic order, of the Lyndon words on {lean}`α` whose length divides {lean}`n`.
+It is empty for $`n = 0`. -/
 def fkmWord (n : ℕ) : List α :=
   (lyndonDivisors α n).sort.flatten
 
@@ -210,7 +218,7 @@ variable (α) in
 theorem fkmWord_zero : fkmWord α 0 = [] := by
   simp [fkmWord_eq]
 
-/-- The part of the Fredricksen–Maiorana word from the block of `ℓ` on. -/
+/-- The part of the Fredricksen–Maiorana word from the block of {lean}`ℓ` on. -/
 private def fkmTail (n : ℕ) (ℓ : List α) : List α :=
   ((lyndonDivisors α n).filter (ℓ ≤ ·)).sort.flatten
 
@@ -245,7 +253,7 @@ private theorem neck_lt_neck_iff {ℓ u : List α} (hℓ : ℓ ∈ lyndonDivisor
   rw [mem_lyndonDivisors hn] at hℓ hu
   exact hℓ.1.flatten_replicate_div_length_lt_iff hu.1 hn hℓ.2 hu.2
 
-/-- The Fredricksen–Maiorana word of order `n ≠ 0` has length `|α|ⁿ`. -/
+/-- The Fredricksen–Maiorana word of order $`n \ne 0` has length $`|\alpha|^n`. -/
 theorem length_fkmWord (hn : n ≠ 0) : (fkmWord α n).length = Fintype.card α ^ n := by
   have hsum : (fkmWord α n).length = ∑ ℓ ∈ lyndonDivisors α n, ℓ.length := by
     rw [fkmWord_eq, length_flatten, Finset.sum_eq_multiset_sum,
@@ -280,7 +288,8 @@ private theorem le_top_of_mem {u : List α} (hu : u ∈ lyndonDivisors α n) :
   · exact absurd rfl hu.1.ne_nil
   exact (cons_lt_cons_of_lt h₀).le
 
-/-- The necklace of a Lyndon word other than `[⊤]` is `P ++ x :: ⊤ʲ` with `x < ⊤`. -/
+/-- The necklace of a Lyndon word other than $`[\top]` is $`P \mathbin{+\!\!+} x :: \top^j` with
+$`x < \top`. -/
 private theorem exists_neck_eq {ℓ : List α} (hℓ : ℓ ∈ lyndonDivisors α n)
     (hne : ℓ ≠ [⊤]) : ∃ P x j, x < ⊤ ∧ neck n ℓ = P ++ x :: replicate j ⊤ := by
   have hn := ne_zero_of_mem_lyndonDivisors hℓ
@@ -288,8 +297,8 @@ private theorem exists_neck_eq {ℓ : List α} (hℓ : ℓ ∈ lyndonDivisors α
   refine exists_eq_append_cons_replicate_top ⟨_, ?_, (hℓ.1.getElem_zero_lt_top hne).ne⟩
   exact (suffix_neck hℓ.2 hn hℓ.1.ne_nil).subset (getElem_mem _)
 
-/-- In the decomposition `P x ⊤ʲ` of the necklace of `ℓ`, the root `ℓ` ends with `⊤ʲ` and
-is longer than `j`. -/
+/-- In the decomposition $`P\,x\,\top^j` of the necklace of {lean}`ℓ`, the root {lean}`ℓ` ends with
+$`\top^j` and is longer than {lean}`j`. -/
 private theorem lt_length_and_suffix {ℓ P : List α} {x : α} {j : ℕ}
     (hℓ : ℓ ∈ lyndonDivisors α n) (hx : x < ⊤) (h : neck n ℓ = P ++ x :: replicate j ⊤) :
     j < ℓ.length ∧ replicate j ⊤ <:+ ℓ := by
@@ -314,8 +323,8 @@ private theorem lt_length_and_suffix {ℓ P : List α} {x : α} {j : ℕ}
   rw [hneck] at hxmem
   exact hx.ne (eq_of_mem_replicate hxmem)
 
-/-- **The extension step.** If the necklace of `ℓ` is `P x ⊤ʲ`, then `P y` is a Lyndon word
-for every letter `y > x`. -/
+/-- *The extension step.* If the necklace of {lean}`ℓ` is $`P\,x\,\top^j`, then $`P\,y` is a Lyndon
+word for every letter $`y > x`. -/
 private theorem isLyndon_append_singleton {ℓ P : List α} {x y : α} {j : ℕ}
     (hℓ : ℓ ∈ lyndonDivisors α n) (h : neck n ℓ = P ++ x :: replicate j ⊤) (hxy : x < y) :
     (P ++ [y]).IsLyndon := by
@@ -345,15 +354,16 @@ private theorem isLyndon_append_singleton {ℓ P : List α} {x y : α} {j : ℕ}
   have := hℓ.1.flatten_replicate_append_take_append_singleton (m / ℓ.length) hr (hx ▸ hxy)
   rwa [← append_assoc, ← hP] at this
 
-/-- The tail from the block of the largest Lyndon word `[⊤]` is `[⊤]`. -/
+/-- The tail from the block of the largest Lyndon word $`[\top]` is $`[\top]`. -/
 private theorem fkmTail_top (hn : n ≠ 0) : fkmTail n [(⊤ : α)] = [⊤] := by
   unfold fkmTail
   -- no Lyndon word in `lyndonDivisors α n` lies above `[⊤]`
   rw [Finset.sort_filter_le_eq_cons _ (top_mem_lyndonDivisors hn)]
   simp [Finset.filter_false_of_mem fun _ hu ↦ not_lt.mpr (le_top_of_mem hu)]
 
-/-- **The necklace after a given one.** If the necklace of `ℓ` is `P x ⊤ʲ` and `ℓ'` is
-the next Lyndon word after `ℓ`, then the necklace of `ℓ'` is `P y R` with `y > x`. -/
+/-- *The necklace after a given one.* If the necklace of {lean}`ℓ` is $`P\,x\,\top^j` and {lean}`ℓ'`
+is the next Lyndon word after {lean}`ℓ`, then the necklace of {lean}`ℓ'` is $`P\,y\,R` with
+$`y > x`. -/
 private theorem exists_neck_succ_eq {ℓ ℓ' P : List α} {x : α} {j : ℕ}
     (hℓ : ℓ ∈ lyndonDivisors α n) (hℓ' : ℓ' ∈ lyndonDivisors α n) (hlt : ℓ < ℓ')
     (hnext : ∀ u ∈ lyndonDivisors α n, ℓ < u → ℓ' ≤ u)
@@ -387,7 +397,7 @@ private theorem exists_neck_succ_eq {ℓ ℓ' P : List α} {x : α} {j : ℕ}
   refine exists_eq_append_cons_of_lt_of_le ?_ hlt' hle
   rw [length_neck ((mem_lyndonDivisors hn).mp hℓ').2, hlen]
 
-/-- The Lyndon word after one of length smaller than `n` has length `n`. -/
+/-- The Lyndon word after one of length smaller than {lean}`n` has length {lean}`n`. -/
 private theorem length_succ_eq {ℓ ℓ' : List α}
     (hℓ : ℓ ∈ lyndonDivisors α n) (hℓ' : ℓ' ∈ lyndonDivisors α n) (hlt : ℓ < ℓ')
     (hnext : ∀ u ∈ lyndonDivisors α n, ℓ < u → ℓ' ≤ u) (hℓn : ℓ.length < n) :
@@ -423,13 +433,13 @@ private theorem length_succ_eq {ℓ ℓ' : List α}
   simp at this
   omega
 
-/-- Every Lyndon divisor other than `[⊤]` has a next Lyndon divisor. -/
+/-- Every Lyndon divisor other than $`[\top]` has a next Lyndon divisor. -/
 private theorem exists_next {ℓ : List α} (hℓ : ℓ ∈ lyndonDivisors α n) (hne : ℓ ≠ [⊤]) :
     ∃ ℓ' ∈ lyndonDivisors α n, ℓ < ℓ' ∧ ∀ u ∈ lyndonDivisors α n, ℓ < u → ℓ' ≤ u :=
   Finset.exists_next_right ⟨[⊤], top_mem_lyndonDivisors (ne_zero_of_mem_lyndonDivisors hℓ),
     lt_of_le_of_ne (le_top_of_mem hℓ) hne⟩
 
-/-- The tail from the block of `ℓ ≠ [⊤]` begins with the necklace of `ℓ`. -/
+/-- The tail from the block of $`\mathcal{l} \ne [\top]` begins with the necklace of {lean}`ℓ`. -/
 private theorem neck_prefix_fkmTail {ℓ : List α} (hℓ : ℓ ∈ lyndonDivisors α n)
     (hne : ℓ ≠ [⊤]) : neck n ℓ <+: fkmTail n ℓ := by
   have hn := ne_zero_of_mem_lyndonDivisors hℓ
@@ -462,8 +472,8 @@ private theorem neck_prefix_fkmTail {ℓ : List α} (hℓ : ℓ ∈ lyndonDiviso
   exact (prefix_append_right_inj ℓ).mpr
     (hpre.trans ((h' ▸ prefix_append P (y :: R)).trans (prefix_fkmTail hℓ')))
 
-/-- The tail from the block of `ℓ`, whose necklace is `P x ⊤ʲ`, begins with that necklace
-followed by its first `|ℓ| - j - 1` letters. -/
+/-- The tail from the block of {lean}`ℓ`, whose necklace is $`P\,x\,\top^j`, begins with that
+necklace followed by its first $`|\mathcal{l}| - j - 1` letters. -/
 private theorem neck_append_take_prefix_fkmTail {ℓ P : List α} {x : α} {j : ℕ}
     (hℓ : ℓ ∈ lyndonDivisors α n) (hx : x < ⊤) (h : neck n ℓ = P ++ x :: replicate j ⊤) :
     neck n ℓ ++ (neck n ℓ).take (ℓ.length - j - 1) <+: fkmTail n ℓ := by
@@ -511,7 +521,7 @@ private theorem neck_append_take_prefix_fkmTail {ℓ P : List α} {x : α} {j : 
     rw [key]
     exact (prefix_append_right_inj ℓ).mpr (prefix_append _ _)
 
-/-- The Fredricksen–Maiorana word ends with `⊤ⁿ`. -/
+/-- The Fredricksen–Maiorana word ends with $`\top^n`. -/
 private theorem replicate_top_suffix_fkmWord [Nontrivial α] :
     replicate n ⊤ <:+ fkmWord α n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -557,7 +567,7 @@ private theorem length_fkmWord_pos (hn : n ≠ 0) : 0 < (fkmWord α n).length :=
   rw [fkmTail_top hn] at h
   exact h.length_le
 
-/-- The word `⊤ⁿ` occurs in `⊤ⁿ⁻¹` followed by the Fredricksen–Maiorana word. -/
+/-- The word $`\top^n` occurs in $`\top^{n-1}` followed by the Fredricksen–Maiorana word. -/
 private theorem replicate_top_infix :
     replicate n ⊤ <:+: replicate (n - 1) ⊤ ++ fkmWord α n := by
   rcases subsingleton_or_nontrivial α with hα | hα
@@ -574,8 +584,8 @@ private theorem replicate_top_infix :
       n - 1 + (fkmWord α n).length by omega]
   · exact replicate_top_suffix_fkmWord.isInfix.trans (suffix_append _ _).isInfix
 
-/-- If the necklace of `γ` begins with `Q` but that of the Lyndon word `γ'` just before `γ`
-does not, then `γ'` ends with `⊤ⁿ⁻|Q|`. -/
+/-- If the necklace of {lean}`γ` begins with {lean}`Q` but that of the Lyndon word {lean}`γ'` just
+before {lean}`γ` does not, then {lean}`γ'` ends with $`\top^{n-|Q|}`. -/
 private theorem replicate_top_suffix_of_prefix_neck {γ γ' Q : List α}
     (hγ : γ ∈ lyndonDivisors α n) (hγ' : γ' ∈ lyndonDivisors α n) (hlt : γ' < γ)
     (hnext : ∀ u ∈ lyndonDivisors α n, γ' < u → γ ≤ u) (hQγ : Q <+: neck n γ)
@@ -596,8 +606,8 @@ private theorem replicate_top_suffix_of_prefix_neck {γ γ' Q : List α}
   refine IsSuffix.trans ⟨replicate (j' - (n - Q.length)) ⊤, ?_⟩ hsuf'
   rw [← replicate_add, Nat.sub_add_cancel hrj]
 
-/-- A word `⊤ʳ Q` with `Q` a prefix of a necklace and `r + |Q| = n` occurs in `⊤ⁿ⁻¹` followed by the
-Fredricksen–Maiorana word. -/
+/-- A word $`\top^r\,Q` with {lean}`Q` a prefix of a necklace and $`r + |Q| = n` occurs in
+$`\top^{n-1}` followed by the Fredricksen–Maiorana word. -/
 private theorem replicate_append_infix {ℓ Q : List α} {r : ℕ}
     (hℓ : ℓ ∈ lyndonDivisors α n) (hQ : Q <+: neck n ℓ) (hr : r + Q.length = n) :
     replicate r ⊤ ++ Q <:+: replicate (n - 1) ⊤ ++ fkmWord α n := by
@@ -647,8 +657,8 @@ private theorem replicate_append_infix {ℓ Q : List α} {r : ℕ}
     rw [hrep, ← hB]
     exact ⟨replicate (n - 1 - r) ⊤, B, by simp only [append_assoc]⟩
 
-/-- Every word of length `n` occurs in `⊤ⁿ⁻¹` followed by the Fredricksen–Maiorana
-word of order `n`. -/
+/-- Every word of length {lean}`n` occurs in $`\top^{n-1}` followed by the Fredricksen–Maiorana
+word of order {lean}`n`. -/
 theorem infix_replicate_top_append_fkmWord {w : List α} (hw : w.length = n) :
     w <:+: replicate (n - 1) ⊤ ++ fkmWord α n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -692,8 +702,8 @@ theorem infix_replicate_top_append_fkmWord {w : List α} (hw : w.length = n) :
     rw [hwℓ, hrot]
     exact replicate_append_infix hℓ hQ hr
 
-/-- Every word of length `n ≠ 0` is a cyclic factor of the Fredricksen–Maiorana word of
-order `n`. -/
+/-- Every word of length $`n \ne 0` is a cyclic factor of the Fredricksen–Maiorana word of
+order {lean}`n`. -/
 theorem exists_getElem?_fkmWord_eq (hn : n ≠ 0) {w : List α}
     (hw : w.length = n) : ∃ i < (fkmWord α n).length, ∀ j < w.length,
       (fkmWord α n)[(i + j) % (fkmWord α n).length]? = w[j]? := by
@@ -734,8 +744,8 @@ namespace TauCeti
 
 open List
 
-/-- **The Fredricksen–Maiorana theorem.** For `n ≥ 1` the Fredricksen–Maiorana word of order
-`n` on `k` letters has length `kⁿ` and is a de Bruijn sequence of order `n`. -/
+/-- *The Fredricksen–Maiorana theorem.* For $`n \ge 1` the Fredricksen–Maiorana word of order
+{lean}`n` on {lean}`k` letters has length $`k^n` and is a de Bruijn sequence of order {lean}`n`. -/
 theorem isDeBruijn_fkmWord (k n : ℕ) (hn : 1 ≤ n) :
     ∃ h : (fkmWord (Fin k) n).length = k ^ n,
       IsDeBruijn k n (fun i ↦ (fkmWord (Fin k) n).get (Fin.cast h.symm i)) := by

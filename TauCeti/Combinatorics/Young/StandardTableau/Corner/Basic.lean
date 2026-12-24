@@ -8,47 +8,51 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import TauCeti.Combinatorics.Young.Corner
 public import TauCeti.Combinatorics.Young.RowStandardTableau.Corner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corner recursion for standard Young tableaux
 
-The largest label of a standard Young tableau of shape `μ` sits at a corner of `μ`
-(`TauCeti.StandardYoungTableau.isCorner_maxCell`), and deleting that cell leaves a standard Young
-tableau of the smaller shape.  This is a bijection, and summing it over the corners gives the
-**corner recursion**
+The largest label of a standard Young tableau of shape $`\mu` sits at a corner of $`\mu`
+({forward}`TauCeti.StandardYoungTableau.isCorner_maxCell`), and deleting that cell leaves a standard
+Young tableau of the smaller shape. This is a bijection, and summing it over the corners gives the
+*corner recursion*
 
-`standardCount μ = ∑ c ∈ corners μ, standardCount (erase μ c)`
+{forward_lean (ns := TauCeti.StandardYoungTableau)}`standardCount μ = ∑ c ∈ YoungDiagram.corners μ, standardCount (YoungDiagram.erase μ c)`
 
-for a nonempty diagram `μ` (`TauCeti.standardCount_eq_sum_corners`).  It is the recursion the
-hook-length formula is proved by, and the one that makes `standardCount` computable from the shape
-alone.
+for a nonempty diagram $`\mu` ({forward}`TauCeti.standardCount_eq_sum_corners`). It is the recursion
+the hook-length formula is proved by, and the one that makes
+{forward_lean (ns := TauCeti.StandardYoungTableau)}`standardCount` computable from the shape alone.
 
 The bijection is stated fibrewise, as an equivalence between the tableaux whose largest label sits
-at a *given* corner `c` and the tableaux of shape `erase μ c`, so that no type in this file depends
-on a tableau and no transport along an equality of shapes is needed; that is why
-`TauCeti.StandardYoungTableau.restrict` takes the corner and the equation naming it as parameters
-rather than reading them off its argument.
+at a _given_ corner $`c` and the tableaux of shape {forward_lean (ns := YoungDiagram)}`erase μ c`,
+so that no type in this file depends on a tableau and no transport along an equality of shapes is
+needed; that is why {forward}`TauCeti.StandardYoungTableau.restrict` takes the corner and the
+equation naming it as parameters rather than reading them off its argument.
 
 ## Main definitions
 
-* `TauCeti.StandardYoungTableau.maxCell`: the cell carrying the largest label.
-* `TauCeti.StandardYoungTableau.restrict`: delete the corner carrying the largest label.
-* `TauCeti.StandardYoungTableau.extend`: the inverse, labelling a corner with the largest label.
-* `TauCeti.StandardYoungTableau.cornerFiberEquiv`: the two as an equivalence.
-* `TauCeti.StandardYoungTableau.sigmaCornerEquiv`: the decomposition of all the standard Young
-  tableaux of a nonempty shape over the corners carrying their largest label.
+* {forward}`TauCeti.StandardYoungTableau.maxCell`: the cell carrying the largest label.
+* {forward}`TauCeti.StandardYoungTableau.restrict`: delete the corner carrying the largest label.
+* {forward}`TauCeti.StandardYoungTableau.extend`: the inverse, labelling a corner with the largest
+  label.
+* {forward}`TauCeti.StandardYoungTableau.cornerFiberEquiv`: the two as an equivalence.
+* {forward}`TauCeti.StandardYoungTableau.sigmaCornerEquiv`: the decomposition of all the standard
+  Young tableaux of a nonempty shape over the corners carrying their largest label.
 
 ## Main results
 
-* `TauCeti.StandardYoungTableau.isCorner_maxCell`: the largest label of a standard Young tableau
-  sits at a corner.
-* `TauCeti.standardCount_eq_sum_corners`: the corner recursion.
+* {forward}`TauCeti.StandardYoungTableau.isCorner_maxCell`: the largest label of a standard Young
+  tableau sits at a corner.
+* {forward}`TauCeti.standardCount_eq_sum_corners`: the corner recursion.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 1.1.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 3.10, where the corner recursion opens
-  the proof of the hook-length formula.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 1.1.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 3.10, where the corner recursion
+  opens the proof of the hook-length formula.
 -/
 
 public section
@@ -62,14 +66,14 @@ variable {μ : YoungDiagram} {c : ℕ × ℕ}
 /-! ### The cell carrying the largest label -/
 
 /-- The cell of a standard Young tableau of a nonempty shape that carries the largest label,
-`μ.card - 1`. -/
+{lean}`μ.card - 1`. -/
 def maxCell (hμ : 0 < μ.card) (T : StandardYoungTableau μ) : ℕ × ℕ :=
   (T.toTableau.symm ⟨μ.card - 1, Nat.sub_lt hμ Nat.one_pos⟩ : ↥μ.cells)
 
 theorem maxCell_mem (hμ : 0 < μ.card) (T : StandardYoungTableau μ) : maxCell hμ T ∈ μ :=
   (T.toTableau.symm ⟨μ.card - 1, Nat.sub_lt hμ Nat.one_pos⟩).property
 
-/-- The label at `TauCeti.StandardYoungTableau.maxCell` is the largest one. -/
+/-- The label at {name}`TauCeti.StandardYoungTableau.maxCell` is the largest one. -/
 theorem apply_maxCell (hμ : 0 < μ.card) (T : StandardYoungTableau μ) :
     (T ⟨maxCell hμ T, maxCell_mem hμ T⟩).val + 1 = μ.card := by
   have h : T ⟨maxCell hμ T, maxCell_mem hμ T⟩ = ⟨μ.card - 1, Nat.sub_lt hμ Nat.one_pos⟩ :=
@@ -78,7 +82,7 @@ theorem apply_maxCell (hμ : 0 < μ.card) (T : StandardYoungTableau μ) :
   rw [h]
   omega
 
-/-- **The largest label of a standard Young tableau sits at a corner.**  Neither the cell to its
+/-- *The largest label of a standard Young tableau sits at a corner.*  Neither the cell to its
 right nor the cell below it can be in the diagram, since either would carry a strictly larger
 label. -/
 theorem isCorner_maxCell (hμ : 0 < μ.card) (T : StandardYoungTableau μ) :
@@ -97,7 +101,7 @@ theorem isCorner_maxCell (hμ : 0 < μ.card) (T : StandardYoungTableau μ) :
     omega
 
 /-- A cell carries the largest label exactly when it is the cell
-`TauCeti.StandardYoungTableau.maxCell`. -/
+{name}`TauCeti.StandardYoungTableau.maxCell`. -/
 theorem maxCell_eq_iff (hμ : 0 < μ.card) (T : StandardYoungTableau μ) (hc : c ∈ μ) :
     maxCell hμ T = c ↔ (T ⟨c, hc⟩).val + 1 = μ.card := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -110,9 +114,9 @@ theorem maxCell_eq_iff (hμ : 0 < μ.card) (T : StandardYoungTableau μ) (hc : c
 
 /-! ### Deleting the corner carrying the largest label -/
 
-/-- **Deleting the corner carrying the largest label** from a standard Young tableau.  The corner
-`c` and the fact that it carries the largest label are parameters rather than being read off `T`,
-so that the shape of the result does not depend on `T`. -/
+/-- *Deleting the corner carrying the largest label* from a standard Young tableau. The corner
+{lean}`c` and the fact that it carries the largest label are parameters rather than being read off
+{lean}`T`, so that the shape of the result does not depend on {lean}`T`. -/
 noncomputable def restrict (hc : YoungDiagram.IsCorner μ c) (T : StandardYoungTableau μ)
     (hT : (T ⟨c, hc.mem⟩).val + 1 = μ.card) :
     StandardYoungTableau (YoungDiagram.erase μ c) where
@@ -174,8 +178,9 @@ private theorem extend_col (hc : YoungDiagram.IsCorner μ c)
     simpa only [toRowStandard_apply] using
       (Fin.lt_def.mp (T.col_strict h (hc.mem_erase_iff.mpr ⟨hcell, h2⟩)))
 
-/-- **Restoring a deleted corner**: extend a standard Young tableau of shape `erase μ c` to one of
-shape `μ` by giving the corner `c` the largest label. -/
+/-- *Restoring a deleted corner*: extend a standard Young tableau of shape
+{lean}`YoungDiagram.erase μ c` to one of shape {lean}`μ` by giving the corner {lean}`c` the largest
+label. -/
 noncomputable def extend (hc : YoungDiagram.IsCorner μ c)
     (T : StandardYoungTableau (YoungDiagram.erase μ c)) : StandardYoungTableau μ where
   toTableau := (RowStandardTableau.extend hc T.toRowStandard).toTableau
@@ -210,10 +215,11 @@ theorem extend_apply_val_of_ne (hc : YoungDiagram.IsCorner μ c)
     RowStandardTableau.extend_apply_val_of_ne hc _ d h, toRowStandard_apply]
 
 /-- The extended tableau does carry its largest label at the restored corner, so it lies in the
-fibre that `TauCeti.StandardYoungTableau.restrict` is defined on.
+fibre that {name}`TauCeti.StandardYoungTableau.restrict` is defined on.
 
-This is deliberately not a `simp` lemma: `TauCeti.StandardYoungTableau.extend_apply_val_of_eq`
-rewrites its left-hand side to `μ.card - 1 + 1`, so its statement is not in simp-normal form. -/
+This is deliberately not a {tactic}`simp` lemma:
+{name}`TauCeti.StandardYoungTableau.extend_apply_val_of_eq` rewrites its left-hand side to
+{lean}`μ.card - 1 + 1`, so its statement is not in simp-normal form. -/
 theorem extend_apply_self (hc : YoungDiagram.IsCorner μ c)
     (T : StandardYoungTableau (YoungDiagram.erase μ c)) :
     ((extend hc T) ⟨c, hc.mem⟩).val + 1 = μ.card := by
@@ -238,8 +244,8 @@ theorem extend_restrict (hc : YoungDiagram.IsCorner μ c) (T : StandardYoungTabl
     omega
   · rw [extend_apply_val_of_ne hc _ d h, restrict_apply_val]
 
-/-- **The corner bijection**: the standard Young tableaux of shape `μ` whose largest label sits at
-the corner `c` are the standard Young tableaux of shape `erase μ c`. -/
+/-- *The corner bijection*: the standard Young tableaux of shape {lean}`μ` whose largest label sits
+at the corner {lean}`c` are the standard Young tableaux of shape {lean}`YoungDiagram.erase μ c`. -/
 noncomputable def cornerFiberEquiv (hc : YoungDiagram.IsCorner μ c) :
     {T : StandardYoungTableau μ // (T ⟨c, hc.mem⟩).val + 1 = μ.card} ≃
       StandardYoungTableau (YoungDiagram.erase μ c) where
@@ -252,15 +258,15 @@ noncomputable def cornerFiberEquiv (hc : YoungDiagram.IsCorner μ c) :
 theorem extend_injective (hc : YoungDiagram.IsCorner μ c) : Function.Injective (extend hc) :=
   fun _ _ h => (cornerFiberEquiv hc).symm.injective (Subtype.ext h)
 
-/-- The tableaux obtained by restoring the corner `c` are those carrying their largest label
-at `c`. -/
+/-- The tableaux obtained by restoring the corner {lean}`c` are those carrying their largest label
+at {lean}`c`. -/
 theorem mem_range_extend_iff (hc : YoungDiagram.IsCorner μ c) (T : StandardYoungTableau μ) :
     T ∈ Set.range (extend hc) ↔ (T ⟨c, hc.mem⟩).val + 1 = μ.card :=
   ⟨by rintro ⟨U, rfl⟩; exact extend_apply_self hc U,
     fun hT => ⟨restrict hc T hT, extend_restrict hc T hT⟩⟩
 
-/-- Restoring the corner `c'` lands among the tableaux obtained by restoring the corner `c` only
-when the two corners agree. -/
+/-- Restoring the corner {lean}`c'` lands among the tableaux obtained by restoring the corner
+{lean}`c` only when the two corners agree. -/
 theorem extend_mem_range_extend_iff {c' : ℕ × ℕ} (hc : YoungDiagram.IsCorner μ c)
     (hc' : YoungDiagram.IsCorner μ c') (V : StandardYoungTableau (YoungDiagram.erase μ c')) :
     extend hc' V ∈ Set.range (extend hc) ↔ c' = c := by
@@ -275,12 +281,13 @@ private noncomputable def maxCorner (hμ : 0 < μ.card) (T : StandardYoungTablea
     {c : ℕ × ℕ // c ∈ YoungDiagram.corners μ} :=
   ⟨maxCell hμ T, YoungDiagram.mem_corners.mpr (isCorner_maxCell hμ T)⟩
 
-/-- **The corner decomposition** of the standard Young tableaux of a nonempty shape `μ`. The
-forward map sends a corner `c` and a tableau of shape `erase μ c` to the tableau of shape `μ`
-obtained by restoring `c` with the largest label
-(`TauCeti.StandardYoungTableau.sigmaCornerEquiv_apply`). Its inverse reads off the corner
+/-- *The corner decomposition* of the standard Young tableaux of a nonempty shape {lean}`μ`. The
+forward map sends a corner $`c` and a tableau of shape
+{forward_lean (ns := YoungDiagram)}`erase μ c` to the tableau of shape {lean}`μ` obtained by
+restoring $`c` with the largest label
+({forward}`TauCeti.StandardYoungTableau.sigmaCornerEquiv_apply`). Its inverse reads off the corner
 carrying the largest label and deletes it
-(`TauCeti.StandardYoungTableau.sigmaCornerEquiv_symm_apply`). -/
+({forward}`TauCeti.StandardYoungTableau.sigmaCornerEquiv_symm_apply`). -/
 noncomputable def sigmaCornerEquiv (hμ : 0 < μ.card) :
     (Σ c : {c : ℕ × ℕ // c ∈ YoungDiagram.corners μ},
       StandardYoungTableau (YoungDiagram.erase μ c.val)) ≃ StandardYoungTableau μ :=
@@ -308,9 +315,9 @@ theorem sigmaCornerEquiv_symm_apply (hμ : 0 < μ.card) (T : StandardYoungTablea
 
 end StandardYoungTableau
 
-/-- **The corner recursion for standard Young tableaux**: the standard Young tableaux of a nonempty
-shape `μ` are counted by their corners, a tableau being recorded by the corner carrying its largest
-label together with what is left after deleting that corner. -/
+/-- *The corner recursion for standard Young tableaux*: the standard Young tableaux of a nonempty
+shape {lean}`μ` are counted by their corners, a tableau being recorded by the corner carrying its
+largest label together with what is left after deleting that corner. -/
 theorem standardCount_eq_sum_corners {μ : YoungDiagram} (hμ : 0 < μ.card) :
     standardCount μ = ∑ c ∈ YoungDiagram.corners μ, standardCount (YoungDiagram.erase μ c) := by
   rw [standardCount_def, ← Fintype.card_congr (StandardYoungTableau.sigmaCornerEquiv hμ),

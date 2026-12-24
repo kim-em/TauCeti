@@ -11,41 +11,44 @@ import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.Ihara.Bass
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hashimoto matrix of a regular graph
 
-Let `G` be a finite `(q + 1)`-regular simple graph with `q ≥ 1`, with `n` vertices, `e` edges and
-adjacency eigenvalues `λ_v` (counted with multiplicity, indexed by the vertices). Its Hashimoto
-(non-backtracking edge) matrix `B` has characteristic polynomial
+Let $`G` be a finite $`(q + 1)`-regular simple graph with $`q \ge 1`, with $`n` vertices, $`e` edges
+and adjacency eigenvalues $`\lambda_v` (counted with multiplicity, indexed by the vertices). Its
+Hashimoto (non-backtracking edge) matrix $`B` has characteristic polynomial
 
-`det (X - B) = (X² - 1) ^ (e - n) ∏ᵥ (X² - λ_v X + q)`.
+$`\det(X - B) = (X^2 - 1)^{e - n} \prod_v (X^2 - \lambda_v X + q)`.
 
-So the eigenvalues of `B` are `1` and `-1`, each at least `e - n = n (q - 1) / 2` times, and for
-each adjacency eigenvalue `λ` the two roots of `μ² - λ μ + q`, whose product is `q`. This is the
-starting point of the equivalence between the Ramanujan property and the Riemann hypothesis for
-the Ihara zeta function of a regular graph.
+So the eigenvalues of $`B` are $`1` and $`-1`, each at least $`e - n = n(q - 1) / 2` times, and for
+each adjacency eigenvalue $`\lambda` the two roots of $`\mu^2 - \lambda \mu + q`, whose product is
+$`q`. This is the starting point of the equivalence between the Ramanujan property and the Riemann
+hypothesis for the Ihara zeta function of a regular graph.
 
-For a regular graph `D - 1 = q`, so Bass's three-term formula reads
-`det (1 - X B) = (1 - X²) ^ (e - n) det ((1 + q X²) - X A)`
-(`SimpleGraph.charpolyRev_hashimotoMatrix_eq_pow_mul_det_of_isRegularOfDegree`), and the spectral
-theorem factors the vertex side as `∏ᵥ (1 - λ_v X + q X²)`. Reversing, at the dimension `2e` of
-`B`, gives the characteristic polynomial. Connectivity is not used. The hypothesis `q ≥ 1` gives
-`n ≤ e`, which makes the natural subtraction `e - n` the true difference; for `q = 0` (a perfect
-matching, for instance `K₂`) `B = 0` and the formulas fail.
+For a regular graph $`D - 1 = q`, so Bass's three-term formula reads
+$`\det (1 - X B) = (1 - X^2)^{e - n} \det ((1 + q X^2) - X A)`
+({name}`SimpleGraph.charpolyRev_hashimotoMatrix_eq_pow_mul_det_of_isRegularOfDegree`), and the
+spectral theorem factors the vertex side as $`\prod_v (1 - \lambda_v X + q X^2)`. Reversing, at the
+dimension $`2e` of $`B`, gives the characteristic polynomial. Connectivity is not used. The
+hypothesis $`q \ge 1` gives $`n \le e`, which makes the natural subtraction $`e - n` the true
+difference; for $`q = 0` (a perfect matching, for instance $`K_2`) $`B = 0` and the formulas fail.
 
 ## Main results
 
-* `SimpleGraph.charpolyRev_hashimotoMatrix_of_isRegularOfDegree`:
-  `det (1 - X B) = (1 - X²) ^ (e - n) ∏ᵥ (1 - λ_v X + q X²)`.
-* `SimpleGraph.det_one_sub_smul_hashimotoMatrix_eq_prod_of_isRegularOfDegree`: its evaluation at
-  any `u` in a commutative `ℝ`-algebra.
-* `SimpleGraph.charpoly_hashimotoMatrix_of_isRegularOfDegree`:
-  `det (X - B) = (X² - 1) ^ (e - n) ∏ᵥ (X² - λ_v X + q)`.
+* {forward}`SimpleGraph.charpolyRev_hashimotoMatrix_of_isRegularOfDegree`:
+  $`\det(1 - X B) = (1 - X^2)^{e - n} \prod_v (1 - \lambda_v X + q X^2)`.
+* {forward}`SimpleGraph.det_one_sub_smul_hashimotoMatrix_eq_prod_of_isRegularOfDegree`: its
+  evaluation at any $`u` in a commutative $`\mathbb{R}`-algebra.
+* {forward}`SimpleGraph.charpoly_hashimotoMatrix_of_isRegularOfDegree`:
+  $`\det(X - B) = (X^2 - 1)^{e - n} \prod_v (X^2 - \lambda_v X + q)`.
 
 ## References
 
-* A. Terras, *A Stroll Through the Garden of Graph Zeta Functions*, draft of 29 December 2009: the
+* A. Terras, _A Stroll Through the Garden of Graph Zeta Functions_, draft of 29 December 2009: the
   proof of Theorem 3 in §7, for connected regular graphs. The book *Zeta Functions of Graphs: A
   Stroll through the Garden* (Cambridge University Press, 2011) grew from this draft.
 -/
@@ -58,10 +61,10 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} [Fintype V] [DecidableEq V] [DecidableRel G.Adj] {q : ℕ}
 
-/-- **The reversed characteristic polynomial of the Hashimoto matrix of a regular graph.** If `G`
-is `(q + 1)`-regular with `q ≥ 1`, then `det (1 - X B) = (1 - X²) ^ (e - n) ∏ᵥ (1 - λ_v X + q X²)`,
-where `n` is the number of vertices, `e` the number of edges and `λ_v` the adjacency
-eigenvalues. -/
+/-- *The reversed characteristic polynomial of the Hashimoto matrix of a regular graph.* If
+{lean}`G` is $`(q + 1)`-regular with $`q \ge 1`, then
+$`\det(1 - X B) = (1 - X^2)^{e - n} \prod_v (1 - \lambda_v X + q X^2)`, where $`n` is the number of
+vertices, $`e` the number of edges and $`\lambda_v` the adjacency eigenvalues. -/
 theorem charpolyRev_hashimotoMatrix_of_isRegularOfDegree (hG : G.IsRegularOfDegree (q + 1))
     (hq : 1 ≤ q) :
     (G.hashimotoMatrix ℝ).charpolyRev = (1 - X ^ 2) ^ (#G.edgeFinset - Fintype.card V) *
@@ -87,11 +90,12 @@ theorem charpolyRev_hashimotoMatrix_of_isRegularOfDegree (hG : G.IsRegularOfDegr
         field_simp
         ring
 
-/-- **The characteristic polynomial of the Hashimoto matrix of a regular graph.** If `G` is
-`(q + 1)`-regular with `q ≥ 1`, then `det (X - B) = (X² - 1) ^ (e - n) ∏ᵥ (X² - λ_v X + q)`,
-where `n` is the number of vertices, `e` the number of edges and `λ_v` the adjacency eigenvalues.
-So the eigenvalues of `B` are `±1`, each at least `e - n` times, and the roots of `μ² - λ_v μ + q`
-for each vertex `v`. -/
+/-- *The characteristic polynomial of the Hashimoto matrix of a regular graph.* If {lean}`G` is
+$`(q + 1)`-regular with $`q \ge 1`, then
+$`\det(X - B) = (X^2 - 1)^{e - n} \prod_v (X^2 - \lambda_v X + q)`, where $`n` is the number of
+vertices, $`e` the number of edges and $`\lambda_v` the adjacency eigenvalues. So the eigenvalues of
+$`B` are $`\pm1`, each at least $`e - n` times, and the roots of $`\mu^2 - \lambda_v \mu + q` for
+each vertex $`v`. -/
 theorem charpoly_hashimotoMatrix_of_isRegularOfDegree (hG : G.IsRegularOfDegree (q + 1))
     (hq : 1 ≤ q) :
     (G.hashimotoMatrix ℝ).charpoly = (X ^ 2 - 1) ^ (#G.edgeFinset - Fintype.card V) *
@@ -121,8 +125,8 @@ theorem charpoly_hashimotoMatrix_of_isRegularOfDegree (hG : G.IsRegularOfDegree 
       eval_pow, inv_pow]
     field_simp
 
-/-- If `G` is `(q + 1)`-regular with `1 ≤ q`, then for every `u` in a commutative `ℝ`-algebra,
-`det (1 - u B) = (1 - u²) ^ (e - n) ∏ᵥ (1 - λ_v u + q u²)`. -/
+/-- If {lean}`G` is $`(q + 1)`-regular with $`1 \le q`, then for every {lean}`u` in a commutative
+$`\mathbb{R}`-algebra, $`\det(1 - u B) = (1 - u^2)^{e - n} \prod_v (1 - \lambda_v u + q u^2)`. -/
 theorem det_one_sub_smul_hashimotoMatrix_eq_prod_of_isRegularOfDegree {R : Type*} [CommRing R]
     [Algebra ℝ R] (hG : G.IsRegularOfDegree (q + 1)) (hq : 1 ≤ q) (u : R) :
     (1 - u • G.hashimotoMatrix R).det = (1 - u ^ 2) ^ (#G.edgeFinset - Fintype.card V) *
@@ -132,8 +136,8 @@ theorem det_one_sub_smul_hashimotoMatrix_eq_prod_of_isRegularOfDegree {R : Type*
   simpa only [map_mul, map_pow, map_prod, map_add, map_sub, map_one, aeval_C, aeval_X,
     map_natCast] using h
 
-/-- For a `1`-regular graph, `det (1 - u B) = 1` for every `u` in a commutative ring: `B = 0`,
-since no dart has a non-backtracking successor. -/
+/-- For a $`1`-regular graph, $`\det(1 - u(B)) = 1` for every {lean}`u` in a commutative ring:
+$`B = 0`, since no dart has a non-backtracking successor. -/
 theorem det_one_sub_smul_hashimotoMatrix_eq_one_of_isRegularOfDegree_one {R : Type*} [CommRing R]
     (hG : G.IsRegularOfDegree 1) (u : R) : (1 - u • G.hashimotoMatrix R).det = 1 := by
   -- a non-backtracking successor of a dart `a` needs a second neighbour of `a.snd`

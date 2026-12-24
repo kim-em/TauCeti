@@ -15,56 +15,63 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fin.Tuple.Finset
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Füredi–Komlós coding of trace words
 
 The moment method for the largest eigenvalue of a Wigner matrix needs the number of closed walks of
-growing length `L` that traverse each of their edges at least twice. Such a walk visits at most
-`L / 2 + 1` vertices. When `L = 2 * m > 0`, the walks visiting `m + 1` vertices, that is with
-`2 * t = L + 2` for `t` vertices, are the double traversals of trees. They number at most
-`n ^ (m + 1) * 2 ^ L` on `n` vertices. Each vertex fewer costs only a factor polynomial in `L`.
+growing length $`L` that traverse each of their edges at least twice. Such a walk visits at most
+$`L / 2 + 1` vertices. When $`L = 2 \cdot m > 0`, the walks visiting $`m + 1` vertices, that is with
+$`2 \cdot t = L + 2` for $`t` vertices, are the double traversals of trees. They number at most
+$`n^{m + 1} \cdot 2^L` on $`n` vertices. Each vertex fewer costs only a factor polynomial in $`L`.
 
-This file proves the weighted form of this enumeration. For `0 ≤ γ ≤ 1`, a finite type `α` of
-cardinality `n`, and the closed walks `w : Fin L → α` traversing each edge at least twice,
-`∑ γ ^ (2 * (L + 2 - 2 * t w)) / n ^ (t w) ≤ (2 + L * γ) ^ L`, where `t w` is the number of
-vertices `w` visits. The left side weights each walk by `n⁻ᵗ`, damped by the factor
-`γ ^ (2 * (L + 2 - 2 * t))`. For `0 ≤ γ < 1` this factor is `1` exactly for the walks attaining
-the tree bound `2 * t = L + 2`. At `γ = 1` every walk has damping factor `1`.
+This file proves the weighted form of this enumeration. For $`0 \le \gamma \le 1`, a finite type
+$`\alpha` of cardinality $`n`, and the closed walks
+{forward_lean (ns := TauCeti)}`fun (w : Fin L → α) ↦ w` traversing each edge at least twice,
+$`\sum \gamma^{2 \cdot (L + 2 - 2 \cdot t(w))} / n^{t(w)} \le (2 + L \cdot \gamma)^L`, where $`t(w)`
+is the number of vertices $`w` visits. The left side weights each walk by $`n^{-t}`, damped by the
+factor $`\gamma^{2 \cdot (L + 2 - 2 \cdot t)}`. For $`0 \le \gamma < 1` this factor is $`1` exactly
+for the walks attaining the tree bound $`2 \cdot t = L + 2`. At $`\gamma = 1` every walk has damping
+factor $`1`.
 
 The proof codes a walk by its first vertex and one symbol per step. Each step goes to a new vertex,
-or closes the only open discovery edge at the current vertex, or *jumps*. A step is a discovery
+or closes the only open discovery edge at the current vertex, or _jumps_. A step is a discovery
 when it goes to a new vertex. A discovery edge is open while it has been traversed only once. A
 discovery step records its new vertex, a closing step records nothing, and a jump records an
 earlier time at which its target was visited. The walk is recovered step by step from the code.
 
-A walk traversing each edge at least twice closes every discovery edge. So with `N` discoveries,
-at most `L - 2 * N` steps neither discover nor close. A degree potential on the open discovery
+A walk traversing each edge at least twice closes every discovery edge. So with $`N` discoveries, at
+most $`L - 2 \cdot N` steps neither discover nor close. A degree potential on the open discovery
 edges shows that the remaining jumps, which close an edge at a vertex carrying at least two open
-discovery edges, are no more numerous. Hence at most `2 * (L - 2 * N)` steps jump, and
-`t = N + 1`. Weighting a discovery by `n⁻¹`, a closing step by `1`, and a jump to each of the `L`
-times by `γ` bounds the left side by the total weight `(2 + L * γ) ^ L` of all codes.
+discovery edges, are no more numerous. Hence at most $`2 \cdot (L - 2 \cdot N)` steps jump, and
+$`t = N + 1`. Weighting a discovery by $`n^{-1}`, a closing step by $`1`, and a jump to each of the
+$`L` times by $`\gamma` bounds the left side by the total weight $`(2 + L \cdot \gamma)^L` of all
+codes.
 
-The same coding bounds the walks that visit a prescribed set `A t` of vertices at each time `t`,
-with any weight `m ≥ 0` in place of `n`: a discovery at step `t` then chooses among the
-`#(A (t + 1))` vertices allowed next. The closed bipartite words of sample covariance matrices are
+The same coding bounds the walks that visit a prescribed set $`A(t)` of vertices at each time $`t`,
+with any weight $`m \ge 0` in place of $`n`: a discovery at step $`t` then chooses among the
+$`\#(A(t + 1))` vertices allowed next. The closed bipartite words of sample covariance matrices are
 such walks, alternating between rows and columns.
 
 ## Main results
 
-* `TauCeti.sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge`: the weighted enumeration
-  bound for walks with prescribed vertex sets, `#(A 0) / m * ∏ t, (#(A (t + 1)) / m + 1 + L * γ)`.
-* `TauCeti.sum_pow_div_pow_card_image_le_of_no_singleton_edge`: the weighted enumeration bound
-  `(2 + L * γ) ^ L` for all closed walks on `n` vertices.
-* `TauCeti.sum_piFinset_pow_div_pow_card_image_le_of_nonbacktracking`: the weighted bound for
-  walks that are non-backtracking within prescribed blocks, with each discovery weight bounded
+* {forward}`TauCeti.sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge`: the weighted
+  enumeration bound for walks with prescribed vertex sets,
+  $`\#(A(0)) / m \cdot \prod_t (\#(A(t + 1)) / m + 1 + L \cdot \gamma)`.
+* {forward}`TauCeti.sum_pow_div_pow_card_image_le_of_no_singleton_edge`: the weighted enumeration
+  bound $`(2 + L \cdot \gamma)^L` for all closed walks on $`n` vertices.
+* {forward}`TauCeti.sum_piFinset_pow_div_pow_card_image_le_of_nonbacktracking`: the weighted bound
+  for walks that are non-backtracking within prescribed blocks, with each discovery weight bounded
   by a ratio of successive values of a bounded scale.
 
 ## References
 
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.6, the Füredi–Komlós enumeration (Lemma 2.1.23).
 -/
 
@@ -78,35 +85,36 @@ variable {α : Type*}
 
 section Path
 
-/-- The edge traversed by step `s` of the path `p`. -/
+/-- The edge traversed by step {lean}`s` of the path {lean}`p`. -/
 private def edge (p : ℕ → α) (s : ℕ) : Sym2 α := s(p s, p (s + 1))
 
-/-- Paths agreeing up to time `l` traverse the same edges before time `l`. -/
+/-- Paths agreeing up to time {lean}`l` traverse the same edges before time {lean}`l`. -/
 private theorem edge_congr {p q : ℕ → α} {l t : ℕ} (h : ∀ j ≤ l, p j = q j) (ht : t < l) :
     edge p t = edge q t := by
   rw [edge, edge, h t ht.le, h (t + 1) ht]
 
 variable [DecidableEq α]
 
-/-- Step `i` of the path `p` discovers a vertex not visited at the times `0, …, i`. -/
+/-- Step {lean}`i` of the path {lean}`p` discovers a vertex not visited at the times
+$`0, \ldots, i`. -/
 private def IsNew (p : ℕ → α) (i : ℕ) : Prop :=
   p (i + 1) ∉ (range (i + 1)).image p
 
-/-- At time `l`, the discovery step `s` is *open*: it happened before `l`, and no other step
-before `l` traverses its edge. -/
+/-- At time {lean}`l`, the discovery step {lean}`s` is _open_: it happened before {lean}`l`, and no
+other step before {lean}`l` traverses its edge. -/
 private def IsOpen (p : ℕ → α) (l s : ℕ) : Prop :=
   s < l ∧ IsNew p s ∧ ∀ s' < l, edge p s' = edge p s → s' = s
 
 open Classical in
-/-- The number of open discovery edges at time `l` containing the vertex `x`. -/
+/-- The number of open discovery edges at time {lean}`l` containing the vertex {lean}`x`. -/
 private noncomputable def openDeg (p : ℕ → α) (l : ℕ) (x : α) : ℕ :=
   #{s ∈ range l | IsOpen p l s ∧ x ∈ edge p s}
 
-/-- Step `l` traverses an open discovery edge, for the second time. -/
+/-- Step {lean}`l` traverses an open discovery edge, for the second time. -/
 private def Closes (p : ℕ → α) (l : ℕ) : Prop :=
   ∃ s, IsOpen p l s ∧ edge p s = edge p l
 
-/-- Step `l` closes the only open discovery edge at its starting vertex. -/
+/-- Step {lean}`l` closes the only open discovery edge at its starting vertex. -/
 private def Forced (p : ℕ → α) (l : ℕ) : Prop :=
   Closes p l ∧ openDeg p l (p l) = 1
 
@@ -170,7 +178,7 @@ private theorem isOpen_succ_iff {l s : ℕ} :
       · rfl
 
 open Classical in
-/-- The open discovery edges at a vertex, counted before and after step `l`: a closing step
+/-- The open discovery edges at a vertex, counted before and after step {lean}`l`: a closing step
 removes its edge, and a discovery adds its edge. -/
 private theorem openDeg_succ_add (l : ℕ) (x : α) :
     openDeg p (l + 1) x + (if Closes p l ∧ x ∈ edge p l then 1 else 0) =
@@ -208,11 +216,11 @@ private theorem openDeg_succ_add (l : ℕ) (x : α) :
   rw [sum_congr rfl hsplit, sum_add_distrib, hcloses]
   ring
 
-/-- The degree of `x` in the open discovery edges, together with the two ends of the path. -/
+/-- The degree of {lean}`x` in the open discovery edges, together with the two ends of the path. -/
 private noncomputable def potentialDeg (p : ℕ → α) (l : ℕ) (x : α) : ℕ :=
   openDeg p l x + (if x = p 0 then 1 else 0) + (if x = p l then 1 else 0)
 
-/-- The excess of the degrees `potentialDeg` over `2`. It starts at `0`, is unchanged by
+/-- The excess of the degrees {name}`potentialDeg` over $`2`. It starts at $`0`, is unchanged by
 discoveries, drops at a closing step whose vertex carries another open edge, and rises by at most
 one at any other step. -/
 private noncomputable def potential [Fintype α] (p : ℕ → α) (l : ℕ) : ℕ :=
@@ -369,7 +377,7 @@ private theorem card_closes_two_le_openDeg_le [Finite α] (m : ℕ) :
     omega
 
 open Classical in
-/-- A path of `m` steps visits one vertex more than its number of discoveries. -/
+/-- A path of {lean}`m` steps visits one vertex more than its number of discoveries. -/
 private theorem card_image_range_eq (m : ℕ) :
     #((range (m + 1)).image p) = #{i ∈ range m | IsNew p i} + 1 := by
   induction m with
@@ -387,8 +395,8 @@ private theorem card_image_range_eq (m : ℕ) :
       rw [insert_eq_of_mem hm', ih, ite_eq_right hm]
 
 open Classical in
-/-- If every step of a path of `L` steps shares its edge with another step, every discovery edge
-is closed later, so there are at least as many closing steps as discoveries. -/
+/-- If every step of a path of {lean}`L` steps shares its edge with another step, every discovery
+edge is closed later, so there are at least as many closing steps as discoveries. -/
 private theorem card_isNew_le_card_closes {L : ℕ}
     (hSF : ∀ i < L, ∃ j < L, j ≠ i ∧ edge p j = edge p i) :
     #{i ∈ range L | IsNew p i} ≤ #{l ∈ range L | Closes p l} := by
@@ -426,9 +434,9 @@ private theorem card_isNew_le_card_closes {L : ℕ}
     · exact absurd he.symm (edge_ne_of_isNew hnew h)
 
 open Classical in
-/-- If every step of a path of `L` steps shares its edge with another step, the steps that neither
-discover a vertex nor are forced number at most twice the excess `L - 2 * N` of the `N`
-discoveries. -/
+/-- If every step of a path of {lean}`L` steps shares its edge with another step, the steps that
+neither discover a vertex nor are forced number at most twice the excess $`L - 2 \cdot N` of the
+$`N` discoveries. -/
 private theorem card_jump_add_four_mul_card_isNew_le [Finite α] {L : ℕ}
     (hSF : ∀ i < L, ∃ j < L, j ≠ i ∧ edge p j = edge p i) :
     #{l ∈ range L | ¬ IsNew p l ∧ ¬ Forced p l} + 4 * #{i ∈ range L | IsNew p i} ≤ 2 * L := by
@@ -460,7 +468,7 @@ private theorem card_jump_add_four_mul_card_isNew_le [Finite α] {L : ℕ}
     · exact mem_union_left _ (mem_filter.mpr ⟨hl, hnew, hc⟩)
   omega
 
-/-- Paths agreeing up to time `l` have the same open discovery steps at time `l`. -/
+/-- Paths agreeing up to time {lean}`l` have the same open discovery steps at time {lean}`l`. -/
 private theorem isOpen_congr {l s : ℕ} (h : ∀ j ≤ l, p j = q j) :
     IsOpen p l s ↔ IsOpen q l s := by
   have hnew {s' : ℕ} (hs' : s' < l) : IsNew p s' ↔ IsNew q s' := by
@@ -503,8 +511,8 @@ section Weight
 
 variable {L : ℕ}
 
-/-- The weight of a code symbol: `n⁻¹` for a discovery, `1` for a forced step, and `γ` for a
-jump. -/
+/-- The weight of a code symbol: $`n^{-1}` for a discovery, $`1` for a forced step, and {lean}`γ`
+for a jump. -/
 private noncomputable def symbolWeight (n γ : ℝ) : Option (α ⊕ Fin L) → ℝ
   | none => 1
   | some (.inl _) => n⁻¹
@@ -517,8 +525,8 @@ private theorem symbolWeight_nonneg {n γ : ℝ} (hn : 0 ≤ n) (hγ : 0 ≤ γ)
   · exact inv_nonneg.mpr hn
   · exact hγ
 
-/-- The code symbols allowed at a step whose target lies in `B`: a forced step, the discovery of a
-vertex of `B`, or a jump to one of the `L` times. -/
+/-- The code symbols allowed at a step whose target lies in {lean}`B`: a forced step, the discovery
+of a vertex of {lean}`B`, or a jump to one of the {lean}`L` times. -/
 private def allowedSymbols (B : Finset α) : Finset (Option (α ⊕ Fin L)) :=
   insertNone (B.disjSum univ)
 
@@ -605,8 +613,8 @@ private theorem blockWeight_succ {k : ℕ} (A : Fin (k + 1) → Finset α) (d : 
       ring
 
 /-- Inductive bounds for a suffix of a block. The discovery weight at a step is bounded by
-the ratio of consecutive values of `q`. Multiplying the restricted weight by the current
-value of `q` makes these ratios cancel. -/
+the ratio of consecutive values of {lean}`q`. Multiplying the restricted weight by the current
+value of {lean}`q` makes these ratios cancel. -/
 private theorem blockWeight_le {M k : ℕ} (hk : k ≤ M) (A : Fin k → Finset α)
     {m γ R : ℝ} (hm : 0 < m) (hγ : 0 ≤ γ) (q : Fin (k + 1) → ℝ)
     (hq : ∀ i, 1 ≤ q i ∧ q i ≤ R) (hA : ∀ i : Fin k, #(A i) / m ≤ q i.succ / q i.castSucc) :
@@ -666,7 +674,7 @@ section Code
 
 variable {L : ℕ} [NeZero L]
 
-/-- The path running through a cyclic word `w : Fin L → α` and returning to its start. -/
+/-- The path running through a cyclic word {lean}`w : Fin L → α` and returning to its start. -/
 private def cyclicPath (w : Fin L → α) (i : ℕ) : α := w (Fin.ofNat L i)
 
 private theorem cyclicPath_val (w : Fin L → α) (t : Fin L) : cyclicPath w t.val = w t := by
@@ -680,7 +688,7 @@ private theorem edge_cyclicPath (w : Fin L → α) (i : ℕ) :
 variable [DecidableEq α]
 
 open Classical in
-/-- The symbol coding step `l` of a path: the new vertex for a discovery, nothing for a forced
+/-- The symbol coding step {lean}`l` of a path: the new vertex for a discovery, nothing for a forced
 step, and otherwise the first time its target was visited. -/
 private noncomputable def symbol (p : ℕ → α) (L l : ℕ) [NeZero L] : Option (α ⊕ Fin L) :=
   if IsNew p l then some (.inl (p (l + 1)))
@@ -754,8 +762,9 @@ private theorem image_range_cyclicPath (w : Fin L → α) :
   Fin.image_range_ofNat_eq_image_univ w (Nat.le_succ L)
 
 open Classical in
-/-- A cyclic word traversing each edge at least twice is bounded by `n⁻¹` times the weight of its
-code, for every `n > 0`: it has `t - 1` discoveries and at most `2 * (L + 2 - 2 * t)` jumps. -/
+/-- A cyclic word traversing each edge at least twice is bounded by $`n^{-1}` times the weight of
+its code, for every $`n > 0`: it has $`t - 1` discoveries and at most $`2 \cdot (L + 2 - 2 \cdot t)`
+jumps. -/
 private theorem pow_div_pow_card_image_le_inv_mul_prod_symbolWeight [Finite α] {n γ : ℝ}
     (hn : 0 < n) (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) (w : Fin L → α)
     (hw : ∀ t, ∃ s ≠ t, s(w s, w (finRotate L s)) = s(w t, w (finRotate L t))) :
@@ -779,8 +788,8 @@ private theorem pow_div_pow_card_image_le_inv_mul_prod_symbolWeight [Finite α] 
         div_le_div_of_nonneg_right (pow_le_pow_of_le_one hγ₀ hγ₁ hexp) (pow_pos hn _).le
     _ = n⁻¹ * (n⁻¹ ^ N * γ ^ J) := by rw [div_eq_mul_inv, ← inv_pow, pow_succ]; ring
 
-/-- The code of a walk visiting `A t` at each time `t` starts in `A 0`, and its symbol at step `t`
-is allowed for the target set `A (finRotate L t)`. -/
+/-- The code of a walk visiting $`A(t)` at each time $`t` starts in {lean}`A 0`, and its symbol at
+step $`t` is allowed for the target set $`A(\operatorname{finRotate}(L, t))`. -/
 private theorem code_mem_of_mem_piFinset {A : Fin L → Finset α} {w : Fin L → α}
     (hw : w ∈ Fintype.piFinset A) :
     code w ∈ A 0 ×ˢ Fintype.piFinset fun t ↦ allowedSymbols (A (finRotate L t)) := by
@@ -832,8 +841,8 @@ private theorem code_mem_blockCodes [DecidableEq α] {B M : ℕ} [NeZero (B * M)
   simpa only [finProdFinEquiv_apply_val, Nat.add_right_comm] using
     congrArg (· + M * b.val) hij
 
-/-- The weighted enumeration of `sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge`
-for a finite vertex type. -/
+/-- The weighted enumeration of
+{forward}`sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge` for a finite vertex type. -/
 private theorem sum_piFinset_pow_div_pow_card_image_le_of_finite [DecidableEq α] [Finite α]
     {L : ℕ} [NeZero L] {γ m : ℝ} (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) (hm : 0 ≤ m)
     (A : Fin L → Finset α) :
@@ -900,17 +909,18 @@ private theorem exists_sum_piFinset_traceWord_weight_eq_subtype [DecidableEq α]
   · -- The projected walk visits as many vertices as the walk itself.
     rw [← image_image, card_image_of_injective _ Subtype.val_injective]
 
-/-- **Weighted Füredi–Komlós enumeration with prescribed vertex sets.** Let `L ≠ 0`, `m ≥ 0`
-and `0 ≤ γ ≤ 1`, and prescribe a finite set `A t` of vertices for each time `t` of a closed walk
-of length `L`. Over the closed walks `w` with `w t ∈ A t` for every `t` that traverse each of their
-edges `s(w t, w (t + 1))` at least twice, the sum of `γ ^ (2 * (L + 2 - 2 * t)) / m ^ t`, where `t`
-is the number of vertices visited by `w`, is at most
-`#(A 0) / m * ∏ t, (#(A (t + 1)) / m + 1 + L * γ)`, the times `t + 1` being read cyclically.
+/-- *Weighted Füredi–Komlós enumeration with prescribed vertex sets.* Let $`L \ne 0`, $`m \ge 0` and
+$`0 \le \gamma \le 1`, and prescribe a finite set $`A(t)` of vertices for each time $`t` of a closed
+walk of length {lean}`L`. Over the closed walks $`w` with $`w t \in A t` for every $`t` that
+traverse each of their edges $`s(w(t), w(t + 1))` at least twice, the sum of
+$`\gamma^{2 \cdot (L + 2 - 2 \cdot t)} / m^t`, where $`t` is the number of vertices visited by $`w`,
+is at most {lean}`#(A 0) / m * ∏ t, (#(A (t + 1)) / m + 1 + L * γ)`, the times $`t + 1` being read
+cyclically.
 
-The factor of step `t` is the total weight of its possible code symbols: a discovery of one of the
-`#(A (t + 1))` vertices allowed next, weighted `m⁻¹`, a forced step, or a jump to one of the `L`
-times, weighted `γ`. For the closed bipartite words of sample covariance matrices, the sets
-`A t` alternate between rows and columns. -/
+The factor of step $`t` is the total weight of its possible code symbols: a discovery of one of the
+$`\#(A(t + 1))` vertices allowed next, weighted $`m^{-1}`, a forced step, or a jump to one of the
+{lean}`L` times, weighted {lean}`γ`. For the closed bipartite words of sample covariance matrices,
+the sets $`A(t)` alternate between rows and columns. -/
 theorem sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge [DecidableEq α] {L : ℕ}
     [NeZero L] {γ m : ℝ} (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) (hm : 0 ≤ m) (A : Fin L → Finset α) :
     ∑ w ∈ Fintype.piFinset A with
@@ -925,14 +935,17 @@ theorem sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge [DecidableEq
   have key := sum_piFinset_pow_div_pow_card_image_le_of_finite hγ₀ hγ₁ hm A'
   simpa only [hcard] using key
 
-/-- **Weighted Füredi–Komlós enumeration.** Let `α` be a finite type of cardinality `n` and let
-`0 ≤ γ ≤ 1`. Over the closed walks `w : Fin L → α` traversing each of their edges
-`s(w t, w (t + 1))` at least twice, the sum of `γ ^ (2 * (L + 2 - 2 * t)) / n ^ t`, where `t` is
-the number of vertices visited by `w`, is at most `(2 + L * γ) ^ L`.
+/-- *Weighted Füredi–Komlós enumeration.* Let {lean}`α` be a finite type of cardinality $`n` and let
+$`0 \le \gamma \le 1`. Over the closed walks {forward_lean (ns := TauCeti)}`fun (w : Fin L → α) ↦ w`
+traversing each of their edges $`s(w(t), w(t + 1))` at least twice, the sum of
+$`\gamma^{2 \cdot (L + 2 - 2 \cdot t)} / n^t`, where $`t` is the number of vertices visited by $`w`,
+is at most $`(2 + L \cdot \gamma)^L`.
 
-When `L = 2 * m > 0`, the walks visiting `m + 1` vertices, the most possible, have weight `n⁻ᵗ`,
-and every vertex fewer adds the factor `γ ^ 4`. In particular, for `0 < γ ≤ 1` there are at most
-`n ^ t * (2 + L * γ) ^ L / γ ^ (2 * (L + 2 - 2 * t))` such walks visiting `t` vertices. -/
+When $`L = 2 \cdot m > 0`, the walks visiting $`m + 1` vertices, the most possible, have weight
+$`n^{-t}`, and every vertex fewer adds the factor $`\gamma^4`. In particular, for
+$`0 < \gamma \le 1` there are at most
+$`n^t \cdot (2 + L \cdot \gamma)^L / \gamma^{2 \cdot (L + 2 - 2 \cdot t)}` such walks visiting $`t`
+vertices. -/
 theorem sum_pow_div_pow_card_image_le_of_no_singleton_edge [DecidableEq α] [Fintype α] {L : ℕ}
     {γ : ℝ}
     (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) :
@@ -1017,17 +1030,17 @@ private theorem sum_piFinset_pow_div_pow_card_image_le_of_nonbacktracking_of_fin
           (fun b _ ↦ blockWeight_nonneg (L := B * M) (S b) false hm.le hγ₀)
           (fun b _ ↦ (blockWeight_le le_rfl (S b) hm hγ₀ (q b) (hq b) (hA b)).1))
 
-/-- **Weighted enumeration of closed words that are non-backtracking within each block.**
-Split the `B * M` steps into `B` successive blocks of length `M`. Consecutive steps within a
-block use different edges. A reversal is allowed at any join. Restrict the vertex at time `t`
-to the finite set `A t` and require each edge to occur at least twice.
+/-- *Weighted enumeration of closed words that are non-backtracking within each block.* Split the
+$`B \cdot M` steps into {lean}`B` successive blocks of length {lean}`M`. Consecutive steps within a
+block use different edges. A reversal is allowed at any join. Restrict the vertex at time $`t` to
+the finite set $`A(t)` and require each edge to occur at least twice.
 
-For `0 ≤ γ ≤ 1` and `m ≥ 0`, the weight of a word visiting `v` vertices is
-`γ ^ (2 * (B * M + 2 - 2 * v)) / m ^ v`.
-If each discovery weight `#(A (t + 1)) / m` is bounded by the ratio of successive values of
-`q` in the block, with `1 ≤ q ≤ R`, the total weight is bounded by `#(A 0) / m` times
-`((M + 1) * R * (1 + (M + 1) * R * (B * M * γ)) ^ M) ^ B`.
-The ratios allow the two alternating discovery weights of bipartite words to cancel. -/
+For $`0 \le \gamma \le 1` and $`m \ge 0`, the weight of a word visiting $`v` vertices is
+$`\gamma^{2 \cdot (B \cdot M + 2 - 2 \cdot v)} / m^v`. If each discovery weight $`\#(A(t + 1)) / m`
+is bounded by the ratio of successive values of {lean}`q` in the block, with $`1 \le q \le R`, the
+total weight is bounded by {lean}`#(A 0) / m` times
+$`((M + 1) \cdot R \cdot (1 + (M + 1) \cdot R \cdot (B \cdot M \cdot \gamma))^M)^B`. The ratios
+allow the two alternating discovery weights of bipartite words to cancel. -/
 theorem sum_piFinset_pow_div_pow_card_image_le_of_nonbacktracking [DecidableEq α]
     {B M : ℕ} [NeZero (B * M)] {γ m R : ℝ} (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) (hm : 0 ≤ m)
     (A : Fin (B * M) → Finset α) (q : Fin B → Fin (M + 1) → ℝ)

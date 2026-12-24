@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric.Cheeger
 public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric.ExpanderFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral characterization of expander families
 
-The spectral gap of a `k`-regular finite graph is `k - θ₂`, where `θ₂` is its second largest
-adjacency eigenvalue (`SimpleGraph.secondAdjEigenvalue`). By the Cheeger inequality
-`(k - θ₂) / 2 ≤ h(G) ≤ √(2 k (k - θ₂))`, a family of `k`-regular graphs on nonempty vertex types
-whose orders tend to infinity is an expander family exactly when the spectral gaps of its members
-are bounded below by one positive constant. Connectedness of the members need not be assumed: on
-at least two vertices a positive spectral gap implies it.
+The spectral gap of a $`k`-regular finite graph is $`k - \theta_2`, where $`\theta_2` is its second
+largest adjacency eigenvalue ({name}`SimpleGraph.secondAdjEigenvalue`). By the Cheeger inequality
+$`\frac{k - \theta_2}{2} \le h(G) \le \sqrt{2k(k - \theta_2)}`, a family of $`k`-regular graphs on
+nonempty vertex types whose orders tend to infinity is an expander family exactly when the spectral
+gaps of its members are bounded below by one positive constant. Connectedness of the members need
+not be assumed: on at least two vertices a positive spectral gap implies it.
 
 ## Main results
 
-* `SimpleGraph.IsExpanderFamily.exists_le_sub_secondAdjEigenvalue`: the spectral gaps of an
+* {forward}`SimpleGraph.IsExpanderFamily.exists_le_sub_secondAdjEigenvalue`: the spectral gaps of an
   expander family are bounded below by one positive constant.
-* `SimpleGraph.isExpanderFamily_iff_spectralGap`: the characterization of expander families by
-  their spectral gaps.
+* {forward}`SimpleGraph.isExpanderFamily_iff_spectralGap`: the characterization of expander families
+  by their spectral gaps.
 
 ## References
 
@@ -40,9 +43,9 @@ namespace SimpleGraph
 
 variable {k : ℕ} {V : ℕ → Type*} [∀ m, Fintype (V m)] [∀ m, DecidableEq (V m)]
 
-/-- The spectral gaps `k - θ₂` of the members of an expander family of degree `k` are bounded
-below by one positive constant. If the isoperimetric constants are at least `ε`, then the
-spectral gaps are at least `ε² / (2k)`. -/
+/-- The spectral gaps $`k - \theta_2` of the members of an expander family of degree {lean}`k` are
+bounded below by one positive constant. If the isoperimetric constants are at least $`\varepsilon`,
+then the spectral gaps are at least $`\varepsilon^2 / (2k)`. -/
 theorem IsExpanderFamily.exists_le_sub_secondAdjEigenvalue {X : ∀ m, SimpleGraph (V m)}
     [∀ m, DecidableRel (X m).Adj] (hX : IsExpanderFamily k X) :
     ∃ ε > 0, ∀ m, ε ≤ k - (X m).secondAdjEigenvalue := by
@@ -55,10 +58,10 @@ theorem IsExpanderFamily.exists_le_sub_secondAdjEigenvalue {X : ∀ m, SimpleGra
   rw [div_le_iff₀' hk]
   exact (Real.le_sqrt' hε).1 hle
 
-/-- **Expander families are characterized by their spectral gaps** (Davidoff–Sarnak–Valette,
-Corollary 1.2.4). A family of `k`-regular graphs on nonempty vertex types, with orders tending to
-infinity, is an expander family exactly when the spectral gaps `k - θ₂` of the members with at
-least two vertices are bounded below by one positive constant. -/
+/-- *Expander families are characterized by their spectral gaps* (Davidoff–Sarnak–Valette, Corollary
+1.2.4). A family of {lean}`k`-regular graphs on nonempty vertex types, with orders tending to
+infinity, is an expander family exactly when the spectral gaps $`k - \theta_2` of the members with
+at least two vertices are bounded below by one positive constant. -/
 theorem isExpanderFamily_iff_spectralGap (X : ∀ m, SimpleGraph (V m))
     [∀ m, DecidableRel (X m).Adj] (hne : ∀ m, Nonempty (V m))
     (hr : ∀ m, (X m).IsRegularOfDegree k)

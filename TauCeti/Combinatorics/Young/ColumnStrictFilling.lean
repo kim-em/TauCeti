@@ -11,50 +11,62 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Combinatorics.Young.Diagram
 import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Column-strict fillings of a Young diagram
 
-A *column-strict filling* of a Young diagram `μ` by the letters `0, …, N - 1`
-(`TauCeti.ColumnStrictFilling N μ`) is a filling whose entries increase strictly down each column.
-It is recorded by its columns: the set `S j` of the `μ.colLen j` letters of each column `j`, listed
-in increasing order down the column. No condition links different columns. These fillings index the
-basis tensors of the tensor product over the columns `j` of the exterior powers
-`⋀^{μ.colLen j} R^N`.
+A _column-strict filling_ of a Young diagram $`\mu` by the letters $`0, \ldots, N - 1`
+({forward_lean}`TauCeti.ColumnStrictFilling N μ`) is a filling whose entries increase strictly down
+each column. It is recorded by its columns: the set $`S(j)` of the $`\operatorname{colLen}_\mu(j)`
+letters of each column $`j`, listed in increasing order down the column. No condition links
+different columns. These fillings index the basis tensors of the tensor product over the columns
+$`j` of the exterior powers $`\bigwedge^{\operatorname{colLen}_\mu(j)} R^N`.
 
 ## Main definitions
 
-* `TauCeti.ColumnStrictFilling N μ`: the column-strict fillings of `μ` in `N` letters.
-* `TauCeti.ColumnStrictFilling.filling`: the filling itself, cell by cell.
-* `TauCeti.ColumnStrictFilling.ofFilling`: the column-strict filling with given cell values.
-* `TauCeti.ColumnStrictFilling.ofBoundedSSYT`: the column-strict filling of a semistandard
+* {forward_lean}`TauCeti.ColumnStrictFilling N μ`: the column-strict fillings of $`\mu` in $`N`
+  letters.
+* {forward}`TauCeti.ColumnStrictFilling.filling`: the filling itself, cell by cell.
+* {forward}`TauCeti.ColumnStrictFilling.ofFilling`: the column-strict filling with given cell
+  values.
+* {forward}`TauCeti.ColumnStrictFilling.ofBoundedSSYT`: the column-strict filling of a semistandard
   tableau.
-* `TauCeti.ColumnStrictFilling.leadingWedge`: prepending the leading letters `0, …, q - 1`
-  (truncated to `0, …, μ.colLen j - 1` in columns of height `< q`) to a column-strict filling of
-  `μ.dropRows q`.
-* `TauCeti.ColumnStrictFilling.complEquiv`: the equivalence taking complementary row sets
+* {forward}`TauCeti.ColumnStrictFilling.leadingWedge`: prepending the leading letters
+  $`0, \ldots, q - 1` (truncated to $`0, \ldots, \operatorname{colLen}_\mu(j) - 1` in columns of
+  height $`< q`) to a column-strict filling of $`\operatorname{dropRows}(\mu, q)`.
+* {forward}`TauCeti.ColumnStrictFilling.complEquiv`: the equivalence taking complementary row sets
   along a matching of columns with complementary heights.
-* `TauCeti.ColumnStrictFilling.sign`: the product of the column shuffle signs.
+* {forward}`TauCeti.ColumnStrictFilling.sign`: the product of the column shuffle signs.
 
 ## Main results
 
-* `TauCeti.ColumnStrictFilling.filling_col_strict` and
-  `TauCeti.ColumnStrictFilling.le_val_filling`: the entries increase strictly down each column,
-  so the entry in row `i` is at least `i`.
-* `TauCeti.ColumnStrictFilling.filling_ofFilling` and
-  `TauCeti.ColumnStrictFilling.ofFilling_filling`: `ofFilling` has the given cell values, and
-  rebuilds a column-strict filling from its cells.
-* `TauCeti.ColumnStrictFilling.ext`: column-strict fillings with the same cell values are equal.
-* `TauCeti.ColumnStrictFilling.leadingWedge_injective` and
-  `TauCeti.ColumnStrictFilling.mem_range_leadingWedge_iff`: injectivity and image characterization
-  of `leadingWedge`.
-* `TauCeti.ColumnStrictFilling.prod_le_prod_pow_rowLen`: for a non-negative antitone tuple `ρ`,
-  the product of `ρ` over all entries of a column-strict filling `S` is at most
-  `∏ i : Fin N, ρ i ^ μ.rowLen i`.
+* {forward}`TauCeti.ColumnStrictFilling.filling_col_strict` and
+  {forward}`TauCeti.ColumnStrictFilling.le_val_filling`: the entries increase strictly down each
+  column, so the entry in row $`i` is at least $`i`.
+* {forward}`TauCeti.ColumnStrictFilling.filling_ofFilling` and
+  {forward}`TauCeti.ColumnStrictFilling.ofFilling_filling`:
+  {forward (full := TauCeti.ColumnStrictFilling.ofFilling)}`ofFilling` has the given cell values,
+  and rebuilds a column-strict filling from its cells.
+* {forward}`TauCeti.ColumnStrictFilling.ext`: column-strict fillings with the same cell values are
+  equal.
+* {forward}`TauCeti.ColumnStrictFilling.leadingWedge_injective` and
+  {forward}`TauCeti.ColumnStrictFilling.mem_range_leadingWedge_iff`: injectivity and image
+  characterization of {forward (full := TauCeti.ColumnStrictFilling.leadingWedge)}`leadingWedge`.
+* {forward}`TauCeti.ColumnStrictFilling.prod_le_prod_pow_rowLen`: for a non-negative antitone tuple
+  $`\rho`, the product of $`\rho` over all entries of a column-strict filling $`S` is at most
+  $`\prod_{i : \operatorname{Fin} N} \rho(i)^{\operatorname{rowLen}_\mu(i)}`.
 
-The leading-row lift `leadingWedge` and its properties are adapted from `New.leadingWedge` in
-`src/Lib/GLn/SchurModule/LeadingRows.lean` of `grh-lean` (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic PBC, revision `72fead1`).
+The leading-row lift {forward (full := TauCeti.ColumnStrictFilling.leadingWedge)}`leadingWedge` and
+its properties are adapted from the source's definition New.leadingWedge in
+[src/Lib/GLn/SchurModule/LeadingRows.lean][LeadingRows] of the grh-lean project
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC, revision
+[72fead1][grhlean-72fead1]).
+
+[LeadingRows]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/SchurModule/LeadingRows.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,10 +75,10 @@ open Set.powersetCard
 
 namespace TauCeti
 
-/-- A **column-strict filling** of the Young diagram `μ` by the letters `0, …, N - 1`, recorded by
-its columns: the set `S j` of the `μ.colLen j` letters of each column `j` of `μ`. Listed in
-increasing order down each column, they give a filling whose columns increase strictly
-(`TauCeti.ColumnStrictFilling.filling`). -/
+/-- A *column-strict filling* of the Young diagram {lean}`μ` by the letters $`0, \ldots, N - 1`,
+recorded by its columns: the set $`S(j)` of the $`\operatorname{colLen}_\mu(j)` letters of each
+column $`j` of {lean}`μ`. Listed in increasing order down each column, they give a filling whose
+columns increase strictly ({forward}`TauCeti.ColumnStrictFilling.filling`). -/
 abbrev ColumnStrictFilling (N : ℕ) (μ : YoungDiagram) : Type :=
   ∀ j : Fin (μ.rowLen 0), Set.powersetCard (Fin N) (μ.colLen j)
 
@@ -74,7 +86,7 @@ namespace ColumnStrictFilling
 
 variable {N : ℕ} {μ : YoungDiagram}
 
-/-- Complement the row set in each column, reordering columns according to `e`. The heights
+/-- Complement the row set in each column, reordering columns according to {lean}`e`. The heights
 of corresponding columns must add to the number of available rows. -/
 noncomputable def complEquiv {ν : YoungDiagram} (e : Fin (μ.rowLen 0) ≃ Fin (ν.rowLen 0))
     (h : ∀ j, ν.colLen (e j) + μ.colLen j = N) :
@@ -116,8 +128,8 @@ noncomputable def sign (S : ColumnStrictFilling N μ) : ℤˣ :=
 theorem sign_eq_prod (S : ColumnStrictFilling N μ) :
     S.sign = ∏ j, Set.powersetCard.sign (S j) := (rfl)
 
-/-- The filling of `μ` by letters of a column-strict filling: the cell `(i, j)` holds the `i`-th
-smallest letter of the column set `S j`. -/
+/-- The filling of {lean}`μ` by letters of a column-strict filling: the cell $`(i, j)` holds the
+{lean}`i`-th smallest letter of the column set $`S(j)`. -/
 def filling (S : ColumnStrictFilling N μ) (i j : ℕ) (h : (i, j) ∈ μ) : Fin N :=
   ofFinEmbEquiv.symm
     (S ⟨j, (YoungDiagram.mem_iff_lt_rowLen.mp h).trans_le (μ.rowLen_anti 0 i (Nat.zero_le i))⟩)
@@ -129,7 +141,7 @@ theorem filling_apply (S : ColumnStrictFilling N μ) (j : Fin (μ.rowLen 0))
     S.filling a j h = ofFinEmbEquiv.symm (S j) a :=
   (rfl)
 
-/-- **Column-strict fillings are determined by their cell values.** -/
+/-- *Column-strict fillings are determined by their cell values.* -/
 theorem ext {S T : ColumnStrictFilling N μ}
     (h : ∀ i j (hij : (i, j) ∈ μ), S.filling i j hij = T.filling i j hij) : S = T := by
   funext j
@@ -137,20 +149,21 @@ theorem ext {S T : ColumnStrictFilling N μ}
   have hj := h a j (YoungDiagram.mem_iff_lt_colLen.mpr a.isLt)
   rwa [filling_apply, filling_apply] at hj
 
-/-- **The entries of a column-strict filling increase strictly down each column.** -/
+/-- *The entries of a column-strict filling increase strictly down each column.* -/
 theorem filling_col_strict (S : ColumnStrictFilling N μ) {i₁ i₂ j : ℕ} (h₁ : (i₁, j) ∈ μ)
     (h₂ : (i₂, j) ∈ μ) (hlt : i₁ < i₂) : S.filling i₁ j h₁ < S.filling i₂ j h₂ := by
   rw [filling, filling]
   exact (ofFinEmbEquiv.symm _).lt_iff_lt.mpr (Fin.mk_lt_mk.mpr hlt)
 
-/-- The cell values `f`, read down a column `j`, increase strictly when they do in every column. -/
+/-- The cell values {lean}`f`, read down a column {lean}`j`, increase strictly when they do in every
+column. -/
 private theorem strictMono_column (f : ∀ i j : ℕ, (i, j) ∈ μ → Fin N)
     (hf : ∀ {i₁ i₂ j : ℕ} (h₁ : (i₁, j) ∈ μ) (h₂ : (i₂, j) ∈ μ), i₁ < i₂ →
       f i₁ j h₁ < f i₂ j h₂) (j : Fin (μ.rowLen 0)) :
     StrictMono fun a : Fin (μ.colLen j) ↦ f a j (YoungDiagram.mem_iff_lt_colLen.mpr a.isLt) :=
   fun _ _ hab ↦ hf _ _ hab
 
-/-- The column-strict filling with the cell values `f`, whose columns increase strictly. -/
+/-- The column-strict filling with the cell values {lean}`f`, whose columns increase strictly. -/
 def ofFilling (f : ∀ i j : ℕ, (i, j) ∈ μ → Fin N)
     (hf : ∀ {i₁ i₂ j : ℕ} (h₁ : (i₁, j) ∈ μ) (h₂ : (i₂, j) ∈ μ), i₁ < i₂ →
       f i₁ j h₁ < f i₂ j h₂) :
@@ -159,7 +172,7 @@ def ofFilling (f : ∀ i j : ℕ, (i, j) ∈ μ → Fin N)
     (fun a : Fin (μ.colLen j) ↦ f a j (YoungDiagram.mem_iff_lt_colLen.mpr a.isLt))
     (strictMono_column f hf j))
 
-/-- The column-strict filling with the cell values `f` has the cell values `f`. -/
+/-- The column-strict filling with the cell values {lean}`f` has the cell values {lean}`f`. -/
 @[simp]
 theorem filling_ofFilling (f : ∀ i j : ℕ, (i, j) ∈ μ → Fin N)
     (hf : ∀ {i₁ i₂ j : ℕ} (h₁ : (i₁, j) ∈ μ) (h₂ : (i₂, j) ∈ μ), i₁ < i₂ →
@@ -180,8 +193,12 @@ def ofBoundedSSYT (U : BoundedSSYT N μ) : ColumnStrictFilling N μ :=
 
 /-- The column-strict filling of a semistandard tableau has the entries of the tableau.
 
-This is not a `simp` lemma: the `simp` normal form of `(ofBoundedSSYT U).filling` is
-`TauCeti.DualWeylModule.ssytFilling U`, given by `TauCeti.DualWeylModule.filling_ofBoundedSSYT`. -/
+This is not a {tactic}`simp` lemma: the {tactic}`simp` normal form of
+{lean}`(ofBoundedSSYT U).filling` is
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basis")}`TauCeti.DualWeylModule.ssytFilling`
+applied to {lean}`U`, given by
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Basis")}`TauCeti.DualWeylModule.filling_ofBoundedSSYT`.
+-/
 theorem filling_ofBoundedSSYT_apply (U : BoundedSSYT N μ) (i j : ℕ) (h : (i, j) ∈ μ) :
     (ofBoundedSSYT U).filling i j h = ⟨U.val i j, U.entry_lt h⟩ := by
   -- `filling_ofFilling` leaves the column strictness of the tableau entries as a side goal.
@@ -189,7 +206,7 @@ theorem filling_ofBoundedSSYT_apply (U : BoundedSSYT N μ) (i j : ℕ) (h : (i, 
   exact fun _ h₂ hlt ↦ Fin.mk_lt_mk.mpr (U.val.col_strict hlt h₂)
 
 /-- Because the entries of a column-strict filling increase strictly down each column, the entry
-at cell `(i, j)` is at least `i`. -/
+at cell $`(i, j)` is at least {lean}`i`. -/
 theorem le_val_filling (S : ColumnStrictFilling N μ) {i j : ℕ} (h : (i, j) ∈ μ) :
     i ≤ (S.filling i j h).val := by
   induction i with
@@ -215,9 +232,10 @@ private theorem leadingWedge_strict {q M : ℕ} (T₀ : ColumnStrictFilling M (�
   · simp only [hi₁, ↓reduceDIte, hi₂, Fin.lt_def, Fin.val_natAdd, add_lt_add_iff_left]
     exact T₀.filling_col_strict _ _ (by omega)
 
-/-- Prepending the leading letters `0, …, q - 1` (truncated to `0, …, μ.colLen j - 1` in columns
-of height `< q`) to a column-strict filling `T₀` of `μ.dropRows q` in `M` letters, and shifting
-the entries of `T₀` by `q`, gives a column-strict filling of `μ` in `q + M` letters. -/
+/-- Prepending the leading letters $`0, \ldots, q - 1` (truncated to
+$`0, \ldots, \operatorname{colLen}_\mu(j) - 1` in columns of height $`< q`) to a column-strict
+filling {lean}`T₀` of {lean}`μ.dropRows q` in {lean}`M` letters, and shifting the entries of
+{lean}`T₀` by {lean}`q`, gives a column-strict filling of {lean}`μ` in $`q + M` letters. -/
 def leadingWedge {M : ℕ} (q : ℕ) (T₀ : ColumnStrictFilling M (μ.dropRows q)) :
     ColumnStrictFilling (q + M) μ :=
   ofFilling (leadingWedgeFn T₀) (leadingWedge_strict T₀)
@@ -246,7 +264,7 @@ theorem filling_leadingWedge_add {q M : ℕ} (T₀ : ColumnStrictFilling M (μ.d
   rw [filling_leadingWedge]
   simp [hnot]
 
-/-- `leadingWedge q` is injective on column-strict fillings. -/
+/-- {lean}`leadingWedge q` is injective on column-strict fillings. -/
 theorem leadingWedge_injective {q M : ℕ} :
     Function.Injective (leadingWedge (M := M) (μ := μ) q) := by
   intro T₁ T₂ h
@@ -272,9 +290,9 @@ private theorem dropLeading_strict {q M : ℕ} (S : ColumnStrictFilling (q + M) 
     S.filling_col_strict _ _ (by omega)
   exact Fin.mk_lt_mk.mpr (by omega)
 
-/-- Removing the first `q` rows from a column-strict filling `S` of `μ` in `q + M` letters and
-shifting its remaining entries down by `q` yields a column-strict filling of `μ.dropRows q` in
-`M` letters. -/
+/-- Removing the first {lean}`q` rows from a column-strict filling {lean}`S` of {lean}`μ` in
+$`q + M` letters and shifting its remaining entries down by {lean}`q` yields a column-strict filling
+of {lean}`μ.dropRows q` in {lean}`M` letters. -/
 private def dropLeading {M : ℕ} (q : ℕ) (S : ColumnStrictFilling (q + M) μ) :
     ColumnStrictFilling M (μ.dropRows q) :=
   ofFilling (dropLeadingFn S) (dropLeading_strict S)
@@ -299,8 +317,9 @@ private theorem leadingWedge_dropLeading {q M : ℕ} {S : ColumnStrictFilling (q
     have := S.le_val_filling hij
     exact Fin.ext (by simp only [Fin.val_natAdd, dropLeadingFn, heq]; omega)
 
-/-- A column-strict filling `S` of `μ` in `q + M` letters lies in the range of `leadingWedge q`
-if and only if every cell in the first `q` rows holds its own row index. -/
+/-- A column-strict filling {lean}`S` of {lean}`μ` in $`q + M` letters lies in the range of
+{lean}`leadingWedge q` if and only if every cell in the first {lean}`q` rows holds its own row
+index. -/
 theorem mem_range_leadingWedge_iff {q M : ℕ} {S : ColumnStrictFilling (q + M) μ} :
     S ∈ Set.range (leadingWedge (M := M) (μ := μ) q) ↔
       ∀ (i j : ℕ) (hij : (i, j) ∈ μ), i < q → (S.filling i j hij).val = i := by
@@ -308,8 +327,9 @@ theorem mem_range_leadingWedge_iff {q M : ℕ} {S : ColumnStrictFilling (q + M) 
   rintro ⟨T₀, rfl⟩ i j hij hi
   simp [filling_leadingWedge_of_lt T₀ hij hi]
 
-/-- For a non-negative antitone tuple `ρ : Fin N → R` and any column-strict filling `S` of `μ`,
-the product of `ρ` over all entries of `S` is at most `∏ i : Fin N, ρ i ^ μ.rowLen i`. -/
+/-- For a non-negative antitone tuple {lean}`ρ : Fin N → R` and any column-strict filling {lean}`S`
+of {lean}`μ`, the product of {lean}`ρ` over all entries of {lean}`S` is at most
+{lean}`∏ i : Fin N, ρ i ^ μ.rowLen i`. -/
 theorem prod_le_prod_pow_rowLen {R : Type*} [CommSemiring R] [PartialOrder R] [IsOrderedRing R]
     {ρ : Fin N → R} (hρ_nn : ∀ i, 0 ≤ ρ i) (hρ_anti : Antitone ρ) (S : ColumnStrictFilling N μ) :
     ∏ j : Fin (μ.rowLen 0), ∏ i ∈ (S j : Finset (Fin N)), ρ i ≤

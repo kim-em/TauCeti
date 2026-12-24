@@ -10,41 +10,44 @@ public import TauCeti.Combinatorics.SimpleGraph.Perfect.Basic
 import Mathlib.Tactic.TFAE
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent sets meeting every maximum clique
 
 A finite graph is perfect exactly when each of its nonempty induced subgraphs has an independent
 set that meets every maximum clique of that subgraph, and then such an independent set can be
-chosen through any given vertex (`SimpleGraph.isPerfect_tfae_exists_isIndepSet`).
+chosen through any given vertex ({forward}`SimpleGraph.isPerfect_tfae_exists_isIndepSet`).
 
-In one direction, a colour class of a colouring of `G` with `ω(G)` colours meets every clique with
-`ω(G)` vertices, since such a clique uses every colour. In the other, deleting an independent set
-that meets every maximum clique lowers the clique number, and induction on the clique number
-colours each finite induced subgraph with as many colours as its clique number.
+In one direction, a colour class of a colouring of $`G` with $`\omega(G)` colours meets every clique
+with $`\omega(G)` vertices, since such a clique uses every colour. In the other, deleting an
+independent set that meets every maximum clique lowers the clique number, and induction on the
+clique number colours each finite induced subgraph with as many colours as its clique number.
 
-Here a maximum clique of the subgraph `G[s]` induced on a set `s` is a clique `K ⊆ s` of `G` with
-`ω(G[s])` vertices, and an independent set of `G[s]` is an independent set `S ⊆ s` of `G`, so that
-the statements are about sets of vertices of `G`. This is the form in which the result is applied
-to induced subgraphs of a graph that is not itself perfect, as in Chvátal's star cutset lemma for
-minimal imperfect graphs.
+Here a maximum clique of the subgraph $`G[s]` induced on a set $`s` is a clique $`K \subseteq s` of
+$`G` with $`\omega(G[s])` vertices, and an independent set of $`G[s]` is an independent set
+$`S \subseteq s` of $`G`, so that the statements are about sets of vertices of $`G`. This is the
+form in which the result is applied to induced subgraphs of a graph that is not itself perfect, as
+in Chvátal's star cutset lemma for minimal imperfect graphs.
 
 ## Main results
 
-* `SimpleGraph.Colorable.exists_isIndepSet_forall_isNClique_cliqueNum_not_disjoint`: if `G` can be
-  coloured with `ω(G)` colours, then every vertex lies in an independent set meeting every clique
-  with `ω(G)` vertices.
-* `SimpleGraph.Colorable.exists_isIndepSet_subset_forall_isNClique_cliqueNum_not_disjoint`: the
-  same for the subgraph induced on a set of vertices, stated with sets of vertices of `G`.
-* `SimpleGraph.isPerfect_of_forall_exists_isIndepSet`: if for every nonempty finite set `s` of
-  vertices some independent set meets every maximum clique of `G[s]`, then `G` is perfect.
-* `SimpleGraph.isPerfect_tfae_exists_isIndepSet`: for a finite graph, perfection, the existence of
-  such independent sets through every vertex of every induced subgraph, and their existence in
-  every nonempty induced subgraph are equivalent.
+* {forward}`SimpleGraph.Colorable.exists_isIndepSet_forall_isNClique_cliqueNum_not_disjoint`: if
+  $`G` can be coloured with $`\omega(G)` colours, then every vertex lies in an independent set
+  meeting every clique with $`\omega(G)` vertices.
+* {forward}`SimpleGraph.Colorable.exists_isIndepSet_subset_forall_isNClique_cliqueNum_not_disjoint`:
+  the same for the subgraph induced on a set of vertices, stated with sets of vertices of $`G`.
+* {forward}`SimpleGraph.isPerfect_of_forall_exists_isIndepSet`: if for every nonempty finite set
+  $`s` of vertices some independent set meets every maximum clique of $`G[s]`, then $`G` is perfect.
+* {forward}`SimpleGraph.isPerfect_tfae_exists_isIndepSet`: for a finite graph, perfection, the
+  existence of such independent sets through every vertex of every induced subgraph, and their
+  existence in every nonempty induced subgraph are equivalent.
 
 ## References
 
-* N. Trotignon, *Perfect graphs: a survey*, arXiv:1301.5149, 2013, Lemma 2.1 and its proof.
+* N. Trotignon, _Perfect graphs: a survey_, arXiv:1301.5149, 2013, Lemma 2.1 and its proof.
 -/
 
 public section
@@ -53,9 +56,9 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- If a graph can be coloured with as many colours as its clique number `ω(G)`, then every vertex
-lies in an independent set that meets every clique with `ω(G)` vertices: its colour class in such
-a colouring. -/
+/-- If a graph can be coloured with as many colours as its clique number $`\omega(G)`, then every
+vertex lies in an independent set that meets every clique with $`\omega(G)` vertices: its colour
+class in such a colouring. -/
 theorem Colorable.exists_isIndepSet_forall_isNClique_cliqueNum_not_disjoint
     (h : G.Colorable G.cliqueNum) (v : V) : ∃ S : Set V, v ∈ S ∧ G.IsIndepSet S ∧
       ∀ K : Finset V, G.IsNClique G.cliqueNum K → ¬Disjoint (K : Set V) S := by
@@ -66,9 +69,9 @@ theorem Colorable.exists_isIndepSet_forall_isNClique_cliqueNum_not_disjoint
     (by rw [hK.card_eq, Fintype.card_fin]) (Set.mem_univ (C v))
   exact Set.not_disjoint_iff.2 ⟨w, hw, hwv⟩
 
-/-- If the subgraph `G[s]` induced on a set `s` can be coloured with as many colours as its clique
-number, then every vertex `v ∈ s` lies in an independent set `S ⊆ s` that meets every clique
-`K ⊆ s` with `ω(G[s])` vertices. -/
+/-- If the subgraph $`G[s]` induced on a set {lean}`s` can be coloured with as many colours as its
+clique number, then every vertex $`v \in s` lies in an independent set $`S \subseteq s` that meets
+every clique $`K \subseteq s` with $`\omega(G[s])` vertices. -/
 theorem Colorable.exists_isIndepSet_subset_forall_isNClique_cliqueNum_not_disjoint {s : Set V}
     (h : (G.induce s).Colorable (G.induce s).cliqueNum) {v : V} (hv : v ∈ s) :
     ∃ S ⊆ s, v ∈ S ∧ G.IsIndepSet S ∧ ∀ K : Finset V, (K : Set V) ⊆ s →
@@ -85,9 +88,9 @@ theorem Colorable.exists_isIndepSet_subset_forall_isNClique_cliqueNum_not_disjoi
   obtain ⟨w, hwK, hwS⟩ := Set.not_disjoint_iff.1 (hK _ hKn')
   exact Set.not_disjoint_iff.2 ⟨w, Finset.mem_subtype.1 hwK, w, hwS, rfl⟩
 
-/-- If for every nonempty finite set `s` of vertices some independent set meets every clique
-`K ⊆ s` with `ω(G[s])` vertices, then the subgraph induced on a finite set `s` with
-`ω(G[s]) ≤ n` can be coloured with `n` colours. -/
+/-- If for every nonempty finite set {lean}`s` of vertices some independent set meets every clique
+$`K \subseteq s` with $`\omega(G[s])` vertices, then the subgraph induced on a finite set {lean}`s`
+with $`\omega(G[s]) \le n` can be coloured with {lean}`n` colours. -/
 private theorem colorable_induce_of_forall_exists_isIndepSet
     (h : ∀ s : Set V, s.Finite → s.Nonempty → ∃ S, G.IsIndepSet S ∧
       ∀ K : Finset V, (K : Set V) ⊆ s → G.IsNClique (G.induce s).cliqueNum K →
@@ -129,10 +132,10 @@ private theorem colorable_induce_of_forall_exists_isIndepSet
         map_rel' h := induce_adj.2 (induce_adj.1 (induce_adj.1 h)) }
     exact hS'.colorable_succ (hct.of_hom g)
 
-/-- If for every nonempty finite set `s` of vertices some independent set meets every clique
-`K ⊆ s` with `ω(G[s])` vertices, then `G` is perfect. Such an independent set may be replaced by
-its intersection with `s`, which is an independent set of `G[s]` meeting every maximum clique of
-`G[s]`. -/
+/-- If for every nonempty finite set {lean}`s` of vertices some independent set meets every clique
+$`K \subseteq s` with $`\omega(G[s])` vertices, then {lean}`G` is perfect. Such an independent set
+may be replaced by its intersection with {lean}`s`, which is an independent set of $`G[s]` meeting
+every maximum clique of $`G[s]`. -/
 theorem isPerfect_of_forall_exists_isIndepSet
     (h : ∀ s : Set V, s.Finite → s.Nonempty → ∃ S, G.IsIndepSet S ∧
       ∀ K : Finset V, (K : Set V) ⊆ s → G.IsNClique (G.induce s).cliqueNum K →
@@ -141,13 +144,13 @@ theorem isPerfect_of_forall_exists_isIndepSet
   isPerfect_iff_forall_colorable.2 fun s ↦
     colorable_induce_of_forall_exists_isIndepSet h s.finite_toSet le_rfl
 
-/-- For a finite graph `G` the following are equivalent (Trotignon, Lemma 2.1):
+/-- For a finite graph {lean}`G` the following are equivalent (Trotignon, Lemma 2.1):
 
-1. `G` is perfect;
-2. for every set `s` of vertices and every `v ∈ s`, some independent set `S ⊆ s` containing `v`
-   meets every clique `K ⊆ s` with `ω(G[s])` vertices;
-3. every nonempty set `s` of vertices contains an independent set that meets every clique
-   `K ⊆ s` with `ω(G[s])` vertices. -/
+1. {lean}`G` is perfect;
+2. for every set $`s` of vertices and every $`v \in s`, some independent set $`S \subseteq s`
+   containing $`v` meets every clique $`K \subseteq s` with $`\omega(G[s])` vertices;
+3. every nonempty set $`s` of vertices contains an independent set that meets every clique
+   $`K \subseteq s` with $`\omega(G[s])` vertices. -/
 theorem isPerfect_tfae_exists_isIndepSet [Finite V] : List.TFAE
     [G.IsPerfect,
       ∀ s : Set V, ∀ v ∈ s, ∃ S ⊆ s, v ∈ S ∧ G.IsIndepSet S ∧ ∀ K : Finset V,

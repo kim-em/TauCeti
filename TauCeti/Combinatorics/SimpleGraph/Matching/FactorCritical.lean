@@ -8,15 +8,18 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import TauCeti.Combinatorics.SimpleGraph.Matching.Berge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factor-critical sets and Gallai's lemma
 
-A set `S` of vertices of a simple graph `G` is *factor-critical* if it is nonempty and, for every
-`v ∈ S`, some matching of `G` has vertex set exactly `S \ {v}`. Such a matching only uses edges of
-`G` with both ends in `S`, so this says that the subgraph induced on `S` is factor-critical in the
-usual sense: it is nonempty, and deleting any one of its vertices leaves a graph with a perfect
-matching. The graph `G` itself is factor-critical when `Set.univ` is.
+A set $`S` of vertices of a simple graph $`G` is _factor-critical_ if it is nonempty and, for every
+$`v \in S`, some matching of $`G` has vertex set exactly $`S \setminus \{v\}`. Such a matching only
+uses edges of $`G` with both ends in $`S`, so this says that the subgraph induced on $`S` is
+factor-critical in the usual sense: it is nonempty, and deleting any one of its vertices leaves a
+graph with a perfect matching. The graph $`G` itself is factor-critical when {name}`Set.univ` is.
 
 Factor-critical graphs are the building blocks of the Gallai–Edmonds structure theorem: the
 components of the subgraph on the vertices missed by some maximum matching are factor-critical.
@@ -26,39 +29,42 @@ matching.
 
 ## Main definitions
 
-* `SimpleGraph.IsFactorCriticalOn G S`: the set `S` of vertices of `G` is factor-critical.
+* {forward_lean}`SimpleGraph.IsFactorCriticalOn G S`: the set $`S` of vertices of $`G` is
+  factor-critical.
 
 ## Main results
 
-* `SimpleGraph.isFactorCriticalOn_univ_induce_iff`: `S` is factor-critical in `G` exactly when the
-  induced graph `G.induce S` is factor-critical.
-* `SimpleGraph.IsFactorCriticalOn.odd_ncard` and `SimpleGraph.IsFactorCriticalOn.connected_induce`:
-  a finite factor-critical set has odd size and induces a connected subgraph.
-* `SimpleGraph.IsClique.isFactorCriticalOn_iff`: a finite clique is factor-critical exactly when it
-  has odd size.
-* `SimpleGraph.Subgraph.IsMaximumMatching.eq_of_notMem_verts`: in a finite connected graph in
-  which every vertex is missed by some maximum matching, every maximum matching misses at most one
-  vertex.
-* `SimpleGraph.isFactorCriticalOn_univ_iff`: **Gallai's lemma**.
+* {forward}`SimpleGraph.isFactorCriticalOn_univ_induce_iff`: $`S` is factor-critical in $`G` exactly
+  when the induced graph {name}`SimpleGraph.induce` of $`S` in $`G` is factor-critical.
+* {forward}`SimpleGraph.IsFactorCriticalOn.odd_ncard` and
+  {forward}`SimpleGraph.IsFactorCriticalOn.connected_induce`: a finite factor-critical set has odd
+  size and induces a connected subgraph.
+* {forward}`SimpleGraph.IsClique.isFactorCriticalOn_iff`: a finite clique is factor-critical exactly
+  when it has odd size.
+* {forward}`SimpleGraph.Subgraph.IsMaximumMatching.eq_of_notMem_verts`: in a finite connected graph
+  in which every vertex is missed by some maximum matching, every maximum matching misses at most
+  one vertex.
+* {forward}`SimpleGraph.isFactorCriticalOn_univ_iff`: *Gallai's lemma*.
 
 ## Implementation notes
 
-For the converse half of Gallai's lemma, suppose a maximum matching `M` misses two vertices `a` and
-`b`, chosen with `G.dist a b` least. They are not adjacent, as `M` cannot be enlarged, so the
-neighbour `t` of `a` on a shortest path to `b` is closer to both. Some maximum matching `N` misses
-`t`. While `M` matches a vertex `x ≠ t` that `N` misses, the `M`-partner `y` of `x` is matched by
-`N`, to `z` say, and trading the edge `yz` for `xy` gives a maximum matching that still misses `t`
-and shares one more edge with `M`. The process ends with a maximum matching that misses `t` and
-matches every vertex of `M` other than `t`; having as many vertices as `M`, it misses `a` or `b`,
-which contradicts the choice of `a` and `b`.
+For the converse half of Gallai's lemma, suppose a maximum matching $`M` misses two vertices $`a`
+and $`b`, chosen with {name}`SimpleGraph.dist` from $`a` to $`b` in $`G` least. They are not
+adjacent, as $`M` cannot be enlarged, so the neighbour $`t` of $`a` on a shortest path to $`b` is
+closer to both. Some maximum matching $`N` misses $`t`. While $`M` matches a vertex $`x \ne t` that
+$`N` misses, the $`M`-partner $`y` of $`x` is matched by $`N`, to $`z` say, and trading the edge
+$`yz` for $`xy` gives a maximum matching that still misses $`t` and shares one more edge with $`M`.
+The process ends with a maximum matching that misses $`t` and matches every vertex of $`M` other
+than $`t`; having as many vertices as $`M`, it misses $`a` or $`b`, which contradicts the choice of
+$`a` and $`b`.
 
 ## References
 
-* T. Gallai, *Neuer Beweis eines Tutte'schen Satzes*, Magyar Tud. Akad. Mat. Kutató Int. Közl. 8
+* T. Gallai, _Neuer Beweis eines Tutte'schen Satzes_, Magyar Tud. Akad. Mat. Kutató Int. Közl. 8
   (1963), 135–139.
-* R. Diestel, *Graph Theory*, 6th ed., Springer, 2025, Chapter 2, p. 45 (definition of
+* R. Diestel, _Graph Theory_, 6th ed., Springer, 2025, Chapter 2, p. 45 (definition of
   factor-critical graphs).
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes (2017), second half of the
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes (2017), second half of the
   proof of Theorem 5.1, p. 79.
 -/
 
@@ -72,14 +78,14 @@ variable {V : Type*} {G : SimpleGraph V} {S : Set V}
 
 /-! ### Factor-critical sets -/
 
-/-- A set `S` of vertices of `G` is *factor-critical* if it is nonempty and, for every `v ∈ S`,
-some matching of `G` has vertex set exactly `S \ {v}`; equivalently
-(`SimpleGraph.isFactorCriticalOn_univ_induce_iff`), the induced graph `G.induce S` is nonempty and
-deleting any one of its vertices leaves a graph with a perfect matching. -/
+/-- A set {lean}`S` of vertices of {lean}`G` is _factor-critical_ if it is nonempty and, for every
+$`v \in S`, some matching of {lean}`G` has vertex set exactly $`S \setminus \{v\}`; equivalently
+({forward}`SimpleGraph.isFactorCriticalOn_univ_induce_iff`), the induced graph {lean}`G.induce S` is
+nonempty and deleting any one of its vertices leaves a graph with a perfect matching. -/
 def IsFactorCriticalOn (G : SimpleGraph V) (S : Set V) : Prop :=
   S.Nonempty ∧ ∀ v ∈ S, ∃ M : G.Subgraph, M.IsMatching ∧ M.verts = S \ {v}
 
-/-- Unfolds `SimpleGraph.IsFactorCriticalOn`. -/
+/-- Unfolds {name}`SimpleGraph.IsFactorCriticalOn`. -/
 theorem isFactorCriticalOn_iff :
     G.IsFactorCriticalOn S ↔
       S.Nonempty ∧ ∀ v ∈ S, ∃ M : G.Subgraph, M.IsMatching ∧ M.verts = S \ {v} :=
@@ -89,7 +95,8 @@ theorem isFactorCriticalOn_iff :
 theorem IsFactorCriticalOn.nonempty (h : G.IsFactorCriticalOn S) : S.Nonempty :=
   h.1
 
-/-- For every vertex `v` of a factor-critical set `S`, some matching has vertex set `S \ {v}`. -/
+/-- For every vertex {lean}`v` of a factor-critical set {lean}`S`, some matching has vertex set
+{lean}`S \ {v}`. -/
 theorem IsFactorCriticalOn.exists_isMatching (h : G.IsFactorCriticalOn S) {v : V} (hv : v ∈ S) :
     ∃ M : G.Subgraph, M.IsMatching ∧ M.verts = S \ {v} :=
   h.2 v hv
@@ -104,8 +111,8 @@ theorem not_isFactorCriticalOn_empty : ¬G.IsFactorCriticalOn ∅ :=
 theorem isFactorCriticalOn_singleton (v : V) : G.IsFactorCriticalOn {v} :=
   ⟨singleton_nonempty v, fun w hw ↦ ⟨⊥, Subgraph.isMatching_bot, by simp [eq_of_mem_singleton hw]⟩⟩
 
-/-- A set `S` is factor-critical in `G` if and only if the graph `G.induce S` induced on it is
-factor-critical. -/
+/-- A set {lean}`S` is factor-critical in {lean}`G` if and only if the graph {lean}`G.induce S`
+induced on it is factor-critical. -/
 @[simp]
 theorem isFactorCriticalOn_univ_induce_iff :
     (G.induce S).IsFactorCriticalOn univ ↔ G.IsFactorCriticalOn S := by
@@ -212,7 +219,7 @@ theorem IsMaximumMatching.eq_of_notMem_verts (hconn : G.Connected)
 
 end Subgraph
 
-/-- **Gallai's lemma.** A finite graph is factor-critical if and only if it is connected and each
+/-- *Gallai's lemma.* A finite graph is factor-critical if and only if it is connected and each
 of its vertices is missed by some maximum matching. -/
 theorem isFactorCriticalOn_univ_iff [Finite V] :
     G.IsFactorCriticalOn univ ↔

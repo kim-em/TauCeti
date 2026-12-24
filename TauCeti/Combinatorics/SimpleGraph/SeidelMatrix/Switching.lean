@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.OddTriple
 public import TauCeti.Combinatorics.SimpleGraph.SeidelMatrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Odd triples and Seidel switching
 
@@ -17,7 +19,7 @@ switching set.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, §10.2, pp. 148–149.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, §10.2, pp. 148–149.
 -/
 
 public section

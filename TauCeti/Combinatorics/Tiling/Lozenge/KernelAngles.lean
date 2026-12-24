@@ -10,57 +10,66 @@ import TauCeti.Analysis.Fourier.InvAddMulExp
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Angles of the lozenge kernel
 
-For positive type weights `w = (w₁, w₂, w₃)` with `1 / P_w` integrable on the torus, in
-particular for liquid weights (`TauCeti.IsLiquidWeights.integrableOn_inv_lozengeCharFun`), the
+For positive type weights $`w = (w_1, w_2, w_3)` with $`1 / P_w` integrable on the torus, in
+particular for liquid weights ({name}`TauCeti.IsLiquidWeights.integrableOn_inv_lozengeCharFun`), the
 kernel
-`G_w(d) = (4π²)⁻¹ ∫∫_{[0,2π]²} e^{i(d₁θ + d₂φ)} / P_w(θ, φ) dθ dφ` (`TauCeti.lozengeKernel`)
-takes explicit values along the row `d₂ = −1` and the column `d₁ = 1`, given by the angles
-`θ₁`, `θ₂`, `θ₃` opposite `w₁`, `w₂`, `w₃` in the triangle with these sides
-(`TauCeti.lozengeTriangleAngle`):
+$`G_w(d) = (4\pi^2)^{-1} \iint_{[0,2\pi]^2} e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi) \, d\theta \, d\varphi`
+({name}`TauCeti.lozengeKernel`) takes explicit values along the row $`d_2 = -1` and the column
+$`d_1 = 1`, given by the angles $`\theta_1`, $`\theta_2`, $`\theta_3` opposite $`w_1`, $`w_2`,
+$`w_3` in the triangle with these sides ({forward}`TauCeti.lozengeTriangleAngle`):
 
-* `w₁ G_w(−e₂) = θ₁ / π`, `w₂ G_w(e₁) = θ₂ / π` and `w₃ G_w(0) = θ₃ / π`
-  (`TauCeti.mul_lozengeKernel_zero_neg_one`, `TauCeti.mul_lozengeKernel_one_zero`,
-  `TauCeti.mul_lozengeKernel_zero`);
-* for `m ≠ 0`, `w₁ G_w((m, −1)) = (−1)^m sin(θ₁ m) / (π m)` and
-  `w₂ G_w((1, m)) = (−1)^m sin(θ₂ m) / (π m)` (`TauCeti.mul_lozengeKernel_row_of_ne_zero`,
-  `TauCeti.mul_lozengeKernel_column_of_ne_zero`).
+* $`w_1 G_w(-e_2) = \theta_1 / \pi`, $`w_2 G_w(e_1) = \theta_2 / \pi` and
+  $`w_3 G_w(0) = \theta_3 / \pi` ({forward}`TauCeti.mul_lozengeKernel_zero_neg_one`,
+  {forward}`TauCeti.mul_lozengeKernel_one_zero`, {forward}`TauCeti.mul_lozengeKernel_zero`);
+* for $`m \ne 0`, $`w_1 G_w((m, -1)) = (-1)^m \sin(\theta_1 m) / (\pi m)` and
+  $`w_2 G_w((1, m)) = (-1)^m \sin(\theta_2 m) / (\pi m)`
+  ({forward}`TauCeti.mul_lozengeKernel_row_of_ne_zero`,
+  {forward}`TauCeti.mul_lozengeKernel_column_of_ne_zero`).
 
-Each angle lies in `[0, π]` (`TauCeti.lozengeTriangleAngle_mem_Icc`), in `(0, π)` for a
-nondegenerate triangle (`TauCeti.lozengeTriangleAngle_mem_Ioo`), and satisfies the law of cosines
-(`TauCeti.cos_lozengeTriangleAngle`). The angles sum to `π`
-(`TauCeti.lozengeTriangleAngle_add_add_eq_pi`), and `θ₁ = π − θ₀`,
-`θ₂ = π − φ₀` for the zero angles `θ₀`, `φ₀` (`TauCeti.lozengeZeroAngleFst`,
-`TauCeti.lozengeZeroAngleSnd`). When one weight is at least the sum of the other two, the angle
-opposite it is `π` and the other two are `0`, matching the frozen value `w₃ G_w(0) = 1` of the
-weights `(1, 1, 3)`.
+Each angle lies in $`[0, \pi]` ({forward}`TauCeti.lozengeTriangleAngle_mem_Icc`), in $`(0, \pi)` for
+a nondegenerate triangle ({forward}`TauCeti.lozengeTriangleAngle_mem_Ioo`), and satisfies the law of
+cosines ({forward}`TauCeti.cos_lozengeTriangleAngle`). The angles sum to $`\pi`
+({forward}`TauCeti.lozengeTriangleAngle_add_add_eq_pi`), and $`\theta_1 = \pi - \theta_0`,
+$`\theta_2 = \pi - \varphi_0` for the zero angles $`\theta_0`, $`\varphi_0`
+({name}`TauCeti.lozengeZeroAngleFst`, {name}`TauCeti.lozengeZeroAngleSnd`). When one weight is at
+least the sum of the other two, the angle opposite it is $`\pi` and the other two are $`0`, matching
+the frozen value $`w_3 G_w(0) = 1` of the weights $`(1, 1, 3)`.
 
 ## Proof
 
-By Fubini (`TauCeti.lozengeKernel_eq_integral_integral`,
-`TauCeti.lozengeKernel_eq_integral_integral_swap`) `G_w(d)` is an iterated integral. For
-`d = (m, −1)`, integrate `φ` first: the integrand is `e^{imθ}` times `1 / (w₁ + a e^{iφ})` with
-`a = w₃ + w₂ e^{iθ}`, whose integral over a period is `2π / w₁` when `|a| < w₁` and `0` when
-`|a| > w₁` (`TauCeti.integral_exp_div_add_of_norm_lt_of_nonpos`,
-`TauCeti.integral_exp_div_add_of_lt_norm_of_nonpos`;
-`TauCeti.integral_lozengeKernel_integrand_row`). Since `|a|² = w₂² + w₃² + 2 w₂ w₃ cos θ`
-(`Complex.sq_norm_ofReal_add_mul_exp`), the condition `|a| < w₁` says `cos θ < cos θ₀`, that
-is `θ ∈ (θ₀, 2π − θ₀)` (`Real.cos_lt_cos_iff_mem_Ioo`), an arc of length `2θ₁`, and the
-boundary case `cos θ = cos θ₀` is a null set (`Real.volume_setOf_cos_eq`;
-`TauCeti.setIntegral_Ioc_eq_intervalIntegral_arc`). Hence
-`w₁ G_w((m, −1)) = (2π)⁻¹ ∫_{θ₀}^{2π−θ₀} e^{imθ} dθ` (`TauCeti.mul_lozengeKernel_row`). The column
-`d = (1, m)` is the same with `θ` integrated first (`TauCeti.mul_lozengeKernel_column`). The value
-at `d = 0` follows from the three-term identity `w₃ G_w(0) + w₂ G_w(e₁) + w₁ G_w(−e₂) = 1`
-(`TauCeti.lozengeKernel_three_term_of_integrableOn`) and `θ₁ + θ₂ + θ₃ = π`.
+By Fubini ({name}`TauCeti.lozengeKernel_eq_integral_integral`,
+{name}`TauCeti.lozengeKernel_eq_integral_integral_swap`) $`G_w(d)` is an iterated integral. For
+$`d = (m, -1)`, integrate $`\varphi` first: the integrand is $`e^{im\theta}` times
+$`1 / (w_1 + a e^{i\varphi})` with $`a = w_3 + w_2 e^{i\theta}`, whose integral over a period is
+$`2\pi / w_1` when $`|a| < w_1` and $`0` when $`|a| > w_1`
+({name}`TauCeti.integral_exp_div_add_of_norm_lt_of_nonpos`,
+{name}`TauCeti.integral_exp_div_add_of_lt_norm_of_nonpos`;
+{forward}`TauCeti.integral_lozengeKernel_integrand_row`). Since
+$`|a|^2 = w_2^2 + w_3^2 + 2 w_2 w_3 \cos \theta` ({name}`Complex.sq_norm_ofReal_add_mul_exp`), the
+condition $`|a| < w_1` says $`\cos \theta < \cos \theta_0`, that is
+$`\theta \in (\theta_0, 2\pi - \theta_0)` ({name}`Real.cos_lt_cos_iff_mem_Ioo`), an arc of length
+$`2\theta_1`, and the boundary case $`\cos \theta = \cos \theta_0` is a null set
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Trigonometric.LevelSet")}`Real.volume_setOf_cos_eq`;
+{name}`TauCeti.setIntegral_Ioc_eq_intervalIntegral_arc`). Hence
+$`w_1 G_w((m, -1)) = (2\pi)^{-1} \int_{\theta_0}^{2\pi-\theta_0} e^{im\theta} \, d\theta`
+({forward}`TauCeti.mul_lozengeKernel_row`). The column $`d = (1, m)` is the same with $`\theta`
+integrated first ({forward}`TauCeti.mul_lozengeKernel_column`). The value at $`d = 0` follows from
+the three-term identity $`w_3 G_w(0) + w_2 G_w(e_1) + w_1 G_w(-e_2) = 1`
+({name}`TauCeti.lozengeKernel_three_term_of_integrableOn`) and
+$`\theta_1 + \theta_2 + \theta_3 = \pi`.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Theorem 6.1.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009),
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009),
   Section 6.1.
 -/
 
@@ -73,13 +82,14 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The angle `arccos ((b² + c² − a²) / (2 b c))` opposite the side `a` in a triangle with sides
-`a`, `b`, `c`; `arccos` clamps its argument to `[−1, 1]`, so for positive `a`, `b`, `c`, when
-`a ≥ b + c` the angle is `π` (`TauCeti.lozengeTriangleAngle_eq_pi`), and when `b ≥ a + c` or
-`c ≥ a + b` it is `0` (`TauCeti.lozengeTriangleAngle_eq_zero`). For type weights
-`w = (w₁, w₂, w₃)` the angles `θ₁`, `θ₂`, `θ₃` opposite `w₁`, `w₂`, `w₃` are
-`lozengeTriangleAngle w₁ w₂ w₃`, `lozengeTriangleAngle w₂ w₁ w₃` and
-`lozengeTriangleAngle w₃ w₁ w₂`. -/
+/-- The angle $`\operatorname{arccos}((b^2 + c^2 - a^2) / (2 b c))` opposite the side {lean}`a` in a
+triangle with sides {lean}`a`, {lean}`b`, {lean}`c`; {name}`Real.arccos` clamps its argument to
+$`[-1, 1]`, so for positive {lean}`a`, {lean}`b`, {lean}`c`, when $`a \ge b + c` the angle is $`\pi`
+({forward}`TauCeti.lozengeTriangleAngle_eq_pi`), and when $`b \ge a + c` or $`c \ge a + b` it is
+$`0` ({forward}`TauCeti.lozengeTriangleAngle_eq_zero`). For type weights $`w = (w_1, w_2, w_3)` the
+angles $`\theta_1`, $`\theta_2`, $`\theta_3` opposite $`w_1`, $`w_2`, $`w_3` are
+{forward_lean}`lozengeTriangleAngle w₁ w₂ w₃`, {forward_lean}`lozengeTriangleAngle w₂ w₁ w₃` and
+{forward_lean}`lozengeTriangleAngle w₃ w₁ w₂`. -/
 def lozengeTriangleAngle (a b c : ℝ) : ℝ :=
   Real.arccos ((b ^ 2 + c ^ 2 - a ^ 2) / (2 * b * c))
 
@@ -95,12 +105,12 @@ theorem lozengeTriangleAngle_comm (a b c : ℝ) :
   congr 1
   ring
 
-/-- The triangle angle lies in `[0, π]`. -/
+/-- The triangle angle lies in $`[0, \pi]`. -/
 theorem lozengeTriangleAngle_mem_Icc (a b c : ℝ) : lozengeTriangleAngle a b c ∈ Icc 0 π :=
   ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
 
-/-- **Law of cosines**: if `b, c > 0` and `a, b, c` satisfy the triangle inequalities, the
-cosine of the angle opposite `a` is `(b² + c² − a²) / (2 b c)`. -/
+/-- *Law of cosines*: if $`b, c > 0` and $`a, b, c` satisfy the triangle inequalities, the
+cosine of the angle opposite {lean}`a` is $`(b^2 + c^2 - a^2) / (2 b c)`. -/
 theorem cos_lozengeTriangleAngle {a b c : ℝ} (hb : 0 < b) (hc : 0 < c) (ha : a ≤ b + c)
     (hb' : b ≤ a + c) (hc' : c ≤ a + b) :
     Real.cos (lozengeTriangleAngle a b c) = (b ^ 2 + c ^ 2 - a ^ 2) / (2 * b * c) := by
@@ -112,7 +122,7 @@ theorem cos_lozengeTriangleAngle {a b c : ℝ} (hb : 0 < b) (hc : 0 < c) (ha : a
     nlinarith
 
 /-- For a nondegenerate triangle, with all three triangle inequalities strict, the angle lies in
-`(0, π)`. -/
+$`(0, \pi)`. -/
 theorem lozengeTriangleAngle_mem_Ioo {a b c : ℝ} (hb : 0 < b) (hc : 0 < c) (ha : a < b + c)
     (hb' : b < a + c) (hc' : c < a + b) : lozengeTriangleAngle a b c ∈ Ioo 0 π := by
   have hbc : 0 < 2 * b * c := by positivity
@@ -125,36 +135,38 @@ theorem lozengeTriangleAngle_mem_Ioo {a b c : ℝ} (hb : 0 < b) (hc : 0 < c) (ha
 
 variable {w₁ w₂ w₃ : ℝ}
 
-/-- `θ₁ = π − θ₀`: the angle opposite `w₁` is the exterior angle at the first zero angle. -/
+/-- $`\theta_1 = \pi - \theta_0`: the angle opposite {lean}`w₁` is the exterior angle at the first
+zero angle. -/
 theorem lozengeTriangleAngle_eq_pi_sub_lozengeZeroAngleFst (w₁ w₂ w₃ : ℝ) :
     lozengeTriangleAngle w₁ w₂ w₃ = π - lozengeZeroAngleFst w₁ w₂ w₃ := by
   rw [lozengeTriangleAngle_def, lozengeZeroAngleFst_def, ← Real.arccos_neg]
   congr 1
   ring
 
-/-- `θ₂ = π − φ₀`: the angle opposite `w₂` is the exterior angle at the second zero angle. -/
+/-- $`\theta_2 = \pi - \varphi_0`: the angle opposite {lean}`w₂` is the exterior angle at the second
+zero angle. -/
 theorem lozengeTriangleAngle_eq_pi_sub_lozengeZeroAngleSnd (w₁ w₂ w₃ : ℝ) :
     lozengeTriangleAngle w₂ w₁ w₃ = π - lozengeZeroAngleSnd w₁ w₂ w₃ := by
   rw [lozengeTriangleAngle_def, lozengeZeroAngleSnd_def, ← Real.arccos_neg]
   congr 1
   ring
 
-/-- The angle opposite a side at least the sum of the other two is `π`. -/
+/-- The angle opposite a side at least the sum of the other two is $`\pi`. -/
 theorem lozengeTriangleAngle_eq_pi {a b c : ℝ} (hb : 0 < b) (hc : 0 < c) (h : b + c ≤ a) :
     lozengeTriangleAngle a b c = π := by
   rw [lozengeTriangleAngle_def, Real.arccos_of_le_neg_one]
   rw [div_le_iff₀ (by positivity)]
   nlinarith
 
-/-- The angle adjacent to a side `b` at least the sum of the other two is `0`. -/
+/-- The angle adjacent to a side {lean}`b` at least the sum of the other two is $`0`. -/
 theorem lozengeTriangleAngle_eq_zero {a b c : ℝ} (ha : 0 < a) (hc : 0 < c)
     (h : a + c ≤ b) : lozengeTriangleAngle a b c = 0 := by
   rw [lozengeTriangleAngle_def, Real.arccos_of_one_le]
   rw [le_div_iff₀ (by nlinarith)]
   nlinarith
 
-/-- For liquid weights, `θ₃ = θ₀ + φ₀ − π` at the zero `(θ₀, φ₀)` of `P_w`, so the angles sum
-to `π`. -/
+/-- For liquid weights, $`\theta_3 = \theta_0 + \varphi_0 - \pi` at the zero
+$`(\theta_0, \varphi_0)` of $`P_w`, so the angles sum to $`\pi`. -/
 private theorem lozengeTriangleAngle_add_add_eq_pi_of_isLiquidWeights
     (hw : IsLiquidWeights w₁ w₂ w₃) :
     lozengeTriangleAngle w₁ w₂ w₃ + lozengeTriangleAngle w₂ w₁ w₃ +
@@ -187,10 +199,11 @@ private theorem lozengeTriangleAngle_add_add_eq_pi_of_isLiquidWeights
     lozengeTriangleAngle_eq_pi_sub_lozengeZeroAngleSnd, h3]
   ring
 
-/-- **The angles of the triangle with sides `w₁, w₂, w₃` sum to `π`**:
-`θ₁ + θ₂ + θ₃ = π`, where `θ_k` is the angle opposite `w_k`. For liquid weights this is the
-angle sum of a genuine triangle, with `θ₃ = θ₀ + φ₀ − π` for the zero `(θ₀, φ₀)` of `P_w`;
-otherwise one side is at least the sum of the other two, and the clamped angles are `π`, `0`, `0`.
+/-- *The angles of the triangle with sides $`w_1, w_2, w_3` sum to $`\pi`*:
+$`\theta_1 + \theta_2 + \theta_3 = \pi`, where $`\theta_k` is the angle opposite $`w_k`. For liquid
+weights this is the angle sum of a genuine triangle, with $`\theta_3 = \theta_0 + \varphi_0 - \pi`
+for the zero $`(\theta_0, \varphi_0)` of $`P_w`; otherwise one side is at least the sum of the other
+two, and the clamped angles are $`\pi`, $`0`, $`0`.
 -/
 theorem lozengeTriangleAngle_add_add_eq_pi (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃) :
     lozengeTriangleAngle w₁ w₂ w₃ + lozengeTriangleAngle w₂ w₁ w₃ +
@@ -212,8 +225,9 @@ theorem lozengeTriangleAngle_add_add_eq_pi (h₁ : 0 < w₁) (h₂ : 0 < w₂) (
 
 /-! ### The inner integrals along a row and a column -/
 
-/-- The `φ`-integral of the integrand of `G_w((m, −1))` at `θ`: it is `2π e^{imθ} / w₁` when
-`|w₃ + w₂ e^{iθ}| < w₁`, that is `cos θ < cos θ₀`, and `0` when `cos θ > cos θ₀`. -/
+/-- The $`\varphi`-integral of the integrand of $`G_w((m, -1))` at {lean}`θ`: it is
+$`2\pi e^{im\theta} / w_1` when $`|w_3 + w_2 e^{i\theta}| < w_1`, that is
+$`\cos \theta < \cos \theta_0`, and $`0` when $`\cos \theta > \cos \theta_0`. -/
 theorem integral_lozengeKernel_integrand_row (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃) (m : ℤ)
     {θ : ℝ} (hθ : Real.cos θ ≠ Real.cos (lozengeZeroAngleFst w₁ w₂ w₃)) :
     ∫ φ in Ioc 0 (2 * π), exp ((m * θ + ((-1 : ℤ) : ℝ) * φ : ℝ) * I) /
@@ -249,8 +263,9 @@ theorem integral_lozengeKernel_integrand_row (h₁ : 0 < w₁) (h₂ : 0 < w₂)
       exact (Real.lt_iff_cos_arccos_lt hθ' hθ).2 (lt_of_le_of_ne (not_lt.1 hlt) (Ne.symm hθ))
     rw [integral_exp_div_add_of_lt_norm_of_nonpos hn le_rfl, mul_zero]
 
-/-- The `θ`-integral of the integrand of `G_w((1, m))` at `φ`: it is `2π e^{imφ} / w₂` when
-`|w₃ + w₁ e^{−iφ}| < w₂`, that is `cos φ < cos φ₀`, and `0` when `cos φ > cos φ₀`. -/
+/-- The $`\theta`-integral of the integrand of $`G_w((1, m))` at {lean}`φ`: it is
+$`2\pi e^{im\varphi} / w_2` when $`|w_3 + w_1 e^{-i\varphi}| < w_2`, that is
+$`\cos \varphi < \cos \varphi_0`, and $`0` when $`\cos \varphi > \cos \varphi_0`. -/
 theorem integral_lozengeKernel_integrand_column (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (m : ℤ) {φ : ℝ} (hφ : Real.cos φ ≠ Real.cos (lozengeZeroAngleSnd w₁ w₂ w₃)) :
     ∫ θ in Ioc 0 (2 * π), exp ((((1 : ℤ) : ℝ) * θ + m * φ : ℝ) * I) /
@@ -287,10 +302,10 @@ theorem integral_lozengeKernel_integrand_column (h₁ : 0 < w₁) (h₂ : 0 < w�
 
 /-! ### The kernel along a row and a column, and the angles -/
 
-/-- **The kernel along the row `d₂ = −1`.** For positive weights with `1 / P_w` integrable on
-the torus and `m ∈ ℤ`,
-`w₁ G_w((m, −1)) = (2π)⁻¹ ∫_{θ₀}^{2π−θ₀} e^{imθ} dθ`, where
-`θ₀ = lozengeZeroAngleFst w₁ w₂ w₃`. -/
+/-- *The kernel along the row $`d_2 = -1`.* For positive weights with $`1 / P_w` integrable on
+the torus and $`m \in \mathbb{Z}`,
+$`w_1 G_w((m, -1)) = (2\pi)^{-1} \int_{\theta_0}^{2\pi-\theta_0} e^{im\theta} \, d\theta`, where
+{forward_lean}`θ₀ = lozengeZeroAngleFst w₁ w₂ w₃`. -/
 theorem mul_lozengeKernel_row (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π))) (m : ℤ) :
@@ -309,10 +324,10 @@ theorem mul_lozengeKernel_row (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w�
   field_simp
   ring
 
-/-- **The kernel along the column `d₁ = 1`.** For positive weights with `1 / P_w` integrable on
-the torus and `m ∈ ℤ`,
-`w₂ G_w((1, m)) = (2π)⁻¹ ∫_{φ₀}^{2π−φ₀} e^{imφ} dφ`, where
-`φ₀ = lozengeZeroAngleSnd w₁ w₂ w₃`. -/
+/-- *The kernel along the column $`d_1 = 1`.* For positive weights with $`1 / P_w` integrable on
+the torus and $`m \in \mathbb{Z}`,
+$`w_2 G_w((1, m)) = (2\pi)^{-1} \int_{\varphi_0}^{2\pi-\varphi_0} e^{im\varphi} \, d\varphi`, where
+{forward_lean}`φ₀ = lozengeZeroAngleSnd w₁ w₂ w₃`. -/
 theorem mul_lozengeKernel_column (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π))) (m : ℤ) :
@@ -331,9 +346,9 @@ theorem mul_lozengeKernel_column (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 <
   field_simp
   ring
 
-/-- **The angle `θ₁`**: for positive weights with `1 / P_w` integrable on the torus,
-`w₁ G_w(−e₂) = θ₁ / π`, where `θ₁` is the angle
-opposite `w₁` in the triangle with sides `w₁, w₂, w₃`. -/
+/-- *The angle $`\theta_1`*: for positive weights with $`1 / P_w` integrable on the torus,
+$`w_1 G_w(-e_2) = \theta_1 / \pi`, where $`\theta_1` is the angle
+opposite {lean}`w₁` in the triangle with sides $`w_1, w_2, w_3`. -/
 theorem mul_lozengeKernel_zero_neg_one (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π))) :
@@ -343,9 +358,9 @@ theorem mul_lozengeKernel_zero_neg_one (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃
   rw [h, inv_mul_integral_cexp_zero_mul_mul_I_arc,
     lozengeTriangleAngle_eq_pi_sub_lozengeZeroAngleFst]
 
-/-- **The angle `θ₂`**: for positive weights with `1 / P_w` integrable on the torus,
-`w₂ G_w(e₁) = θ₂ / π`, where `θ₂` is the angle
-opposite `w₂` in the triangle with sides `w₁, w₂, w₃`. -/
+/-- *The angle $`\theta_2`*: for positive weights with $`1 / P_w` integrable on the torus,
+$`w_2 G_w(e_1) = \theta_2 / \pi`, where $`\theta_2` is the angle
+opposite {lean}`w₂` in the triangle with sides $`w_1, w_2, w_3`. -/
 theorem mul_lozengeKernel_one_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π))) :
@@ -355,9 +370,9 @@ theorem mul_lozengeKernel_one_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0
   rw [h, inv_mul_integral_cexp_zero_mul_mul_I_arc,
     lozengeTriangleAngle_eq_pi_sub_lozengeZeroAngleSnd]
 
-/-- **The angle `θ₃`**: for positive weights with `1 / P_w` integrable on the torus,
-`w₃ G_w(0) = θ₃ / π`, where `θ₃` is the angle
-opposite `w₃` in the triangle with sides `w₁, w₂, w₃`. -/
+/-- *The angle $`\theta_3`*: for positive weights with $`1 / P_w` integrable on the torus,
+$`w_3 G_w(0) = \theta_3 / \pi`, where $`\theta_3` is the angle
+opposite {lean}`w₃` in the triangle with sides $`w_1, w_2, w_3`. -/
 theorem mul_lozengeKernel_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π))) :
@@ -377,9 +392,9 @@ theorem mul_lozengeKernel_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w
   rw [eq_div_iff hπ] at e₁ e₂ ⊢
   linear_combination π * h - e₁ - e₂
 
-/-- **The kernel along the row `d₂ = −1`, explicitly.** For positive weights with `1 / P_w`
-integrable on the torus and `m ≠ 0`,
-`w₁ G_w((m, −1)) = (−1)^m sin(θ₁ m) / (π m)`, where `θ₁` is the angle opposite `w₁`. -/
+/-- *The kernel along the row $`d_2 = -1`, explicitly.* For positive weights with $`1 / P_w`
+integrable on the torus and $`m \ne 0`, $`w_1 G_w((m, -1)) = (-1)^m \sin(\theta_1 m) / (\pi m)`,
+where $`\theta_1` is the angle opposite {lean}`w₁`. -/
 theorem mul_lozengeKernel_row_of_ne_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π)))
@@ -389,9 +404,9 @@ theorem mul_lozengeKernel_row_of_ne_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h�
   rw [mul_lozengeKernel_row h₁ h₂ h₃ hP, inv_mul_integral_cexp_intCast_mul_mul_I_arc _ hm,
     lozengeTriangleAngle_eq_pi_sub_lozengeZeroAngleFst]
 
-/-- **The kernel along the column `d₁ = 1`, explicitly.** For positive weights with `1 / P_w`
-integrable on the torus and `m ≠ 0`,
-`w₂ G_w((1, m)) = (−1)^m sin(θ₂ m) / (π m)`, where `θ₂` is the angle opposite `w₂`. -/
+/-- *The kernel along the column $`d_1 = 1`, explicitly.* For positive weights with $`1 / P_w`
+integrable on the torus and $`m \ne 0`, $`w_2 G_w((1, m)) = (-1)^m \sin(\theta_2 m) / (\pi m)`,
+where $`\theta_2` is the angle opposite {lean}`w₂`. -/
 theorem mul_lozengeKernel_column_of_ne_zero (h₁ : 0 < w₁) (h₂ : 0 < w₂) (h₃ : 0 < w₃)
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * π) ×ˢ Ioc 0 (2 * π)))

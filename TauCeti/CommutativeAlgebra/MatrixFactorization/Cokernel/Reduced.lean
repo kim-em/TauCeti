@@ -12,71 +12,79 @@ import TauCeti.Algebra.Module.LinearMap.EndQuotient
 import TauCeti.RingTheory.LocalRing.Module
 import TauCeti.CategoryTheory.EpiMono
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced matrix factorizations and modules without free summands
 
-Let `(S, 𝔪)` be a local ring, `w ∈ 𝔪` a non-zero-divisor and `R = S/(w)`. A finite-projective
-matrix factorization `X = (X₀ --d₀--> X₁ --d₁--> X₀)` of `w` is *reduced*
-(`TauCeti.MatrixFactorization.IsReduced`) when both differentials take values in `𝔪` times their
-targets; for finite free components this says that both matrices have entries in `𝔪`.
+Let $`(S, \mathfrak{m})` be a local ring, $`w \in \mathfrak{m}` a non-zero-divisor and $`R = S/(w)`.
+A finite-projective matrix factorization $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` of $`w` is
+_reduced_ ({forward}`TauCeti.MatrixFactorization.IsReduced`) when both differentials take values in
+$`\mathfrak{m}` times their targets; for finite free components this says that both matrices have
+entries in $`\mathfrak{m}`.
 
-This file proves Eisenbud's minimality clause: through the cokernel of the reduction modulo `w`,
-reduced matrix factorizations correspond bijectively, up to isomorphism, to the `R`-modules
+This file proves Eisenbud's minimality clause: through the cokernel of the reduction modulo $`w`,
+reduced matrix factorizations correspond bijectively, up to isomorphism, to the $`R`-modules
 without a nonzero free direct summand among the cokernels of all matrix factorizations. Over a
-regular local ring these cokernels are the maximal Cohen–Macaulay `R`-modules.
+regular local ring these cokernels are the maximal Cohen–Macaulay $`R`-modules.
 
-A free direct summand of an `R`-module `M` is spanned by a unimodular element, one sent to `1` by
-some linear functional `M → R` (`Module.IsUnimodular`), and conversely such an element spans a
-summand isomorphic to `R`. So `M` has no nonzero free summand exactly when no element of `M` is
-unimodular.
+A free direct summand of an $`R`-module $`M` is spanned by a unimodular element, one sent to $`1` by
+some linear functional $`M \to R` ({name}`Module.IsUnimodular`), and conversely such an element
+spans a summand isomorphic to $`R`. So $`M` has no nonzero free summand exactly when no element of
+$`M` is unimodular.
 
-* **The odd differential.** The odd differential `d₁` takes values in `𝔪 X₀` exactly when the
-  cokernel `M` of the reduction has no unimodular element
-  (`TauCeti.MatrixFactorization.range_d₁_le_iff_forall_not_isUnimodular`). A functional
-  `φ : M → R` lifts to `ψ : X₁ → S` with `ψ ∘ d₀` divisible by `w`. If `d₁` is reduced, then
-  `w ψ(y) = ψ(d₀ d₁ y)` lies in `w 𝔪`, so `ψ` and hence `φ` take values in the maximal ideal.
-  Conversely, if `d₁ y ∉ 𝔪 X₀`, a functional `χ` on `X₀` with `χ(d₁ y) = 1` gives
-  `χ ∘ d₁ : X₁ → S`, which sends the image of `d₀` into `(w)` and so descends to `M → R`, sending
-  the class of `y` to `1`.
-* **Existence.** If `M` is finitely presented over `S` with projective dimension at most one, a
-  minimal cover `Sⁿ → M`, with kernel `K ≤ 𝔪 Sⁿ`, has projective kernel. Eisenbud's factorization
-  `K --⊆--> Sⁿ --d₁--> K` has cokernel `M` and reduced `d₀`; when `M` has no free summand, `d₁`
-  is reduced too.
-* **Uniqueness.** Isomorphic cokernels lift to maps `f : X ⟶ Y` and `g : Y ⟶ X` such that
-  `g ∘ f` and `f ∘ g` are the identity up to homotopy. For reduced factorizations the boundary
-  `d h + h d` takes values in `𝔪` times the target, so by Nakayama's lemma `g ∘ f` and `f ∘ g` are
-  isomorphisms, and so is `f`.
+* *The odd differential.* The odd differential $`d_1` takes values in $`\mathfrak{m} X_0` exactly
+  when the cokernel $`M` of the reduction has no unimodular element
+  ({forward}`TauCeti.MatrixFactorization.range_d₁_le_iff_forall_not_isUnimodular`). A functional
+  $`\varphi : M \to R` lifts to $`\psi : X_1 \to S` with $`\psi \circ d_0` divisible by $`w`. If
+  $`d_1` is reduced, then $`w \psi(y) = \psi(d_0 d_1 y)` lies in $`w \mathfrak{m}`, so $`\psi` and
+  hence $`\varphi` take values in the maximal ideal. Conversely, if
+  $`d_1 y \notin \mathfrak{m} X_0`, a functional $`\chi` on $`X_0` with $`\chi(d_1 y) = 1` gives
+  $`\chi \circ d_1 : X_1 \to S`, which sends the image of $`d_0` into $`(w)` and so descends to
+  $`M \to R`, sending the class of $`y` to $`1`.
+* *Existence.* If $`M` is finitely presented over $`S` with projective dimension at most one, a
+  minimal cover $`S^n \to M`, with kernel $`K \le \mathfrak{m} S^n`, has projective kernel.
+  Eisenbud's factorization $`K --\subseteq-\to S^n --d_1-\to K` has cokernel $`M` and reduced
+  $`d_0`; when $`M` has no free summand, $`d_1` is reduced too.
+* *Uniqueness.* Isomorphic cokernels lift to maps $`f : X \longrightarrow Y` and
+  $`g : Y \longrightarrow X` such that $`g \circ f` and $`f \circ g` are the identity up to
+  homotopy. For reduced factorizations the boundary $`d h + h d` takes values in $`\mathfrak{m}`
+  times the target, so by Nakayama's lemma $`g \circ f` and $`f \circ g` are isomorphisms, and so is
+  $`f`.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.IsReduced`: both differentials take values in `𝔪` times their
-  targets. It is invariant under isomorphism (`TauCeti.MatrixFactorization.IsReduced.of_iso`), and
-  in bases of the components it says that both matrices have entries in `𝔪`
-  (`TauCeti.MatrixFactorization.isReduced_iff_forall_toMatrix_mem`).
+* {forward}`TauCeti.MatrixFactorization.IsReduced`: both differentials take values in
+  $`\mathfrak{m}` times their targets. It is invariant under isomorphism
+  ({forward}`TauCeti.MatrixFactorization.IsReduced.of_iso`), and in bases of the components it says
+  that both matrices have entries in $`\mathfrak{m}`
+  ({forward}`TauCeti.MatrixFactorization.isReduced_iff_forall_toMatrix_mem`).
 
 ## Main results
 
-In the namespace `TauCeti.MatrixFactorization`:
+In the namespace {name}`TauCeti.MatrixFactorization`:
 
-* `range_d₁_le_iff_forall_not_isUnimodular`: `d₁` takes values in `𝔪 X₀` exactly when the
-  cokernel of the reduction has no nonzero free summand; in particular
-  `IsReduced.forall_not_isUnimodular`.
-* `exists_isReduced_quotientCokernel_iso_iff_forall_not_isUnimodular`: among the `R`-modules
-  that are finitely presented of projective dimension at most one over `S`, the cokernels of
-  reduced matrix factorizations are those without a nonzero free summand.
-* `IsReduced.nonempty_iso_of_quotientCokernel_iso`: reduced matrix factorizations with
-  isomorphic cokernels are isomorphic.
-* `exists_isReduced_quotientCokernel_iso_iff_ringKrullDim_le_depth_and_forall_not_isUnimodular`:
+* {forward (full := TauCeti.MatrixFactorization.range_d₁_le_iff_forall_not_isUnimodular)}`range_d₁_le_iff_forall_not_isUnimodular`:
+  $`d_1` takes values in $`\mathfrak{m} X_0` exactly when the cokernel of the reduction has no
+  nonzero free summand; in particular
+  {forward (full := TauCeti.MatrixFactorization.IsReduced.forall_not_isUnimodular)}`IsReduced.forall_not_isUnimodular`.
+* {forward (full := TauCeti.MatrixFactorization.exists_isReduced_quotientCokernel_iso_iff_forall_not_isUnimodular)}`exists_isReduced_quotientCokernel_iso_iff_forall_not_isUnimodular`:
+  among the $`R`-modules that are finitely presented of projective dimension at most one over $`S`,
+  the cokernels of reduced matrix factorizations are those without a nonzero free summand.
+* {forward (full := TauCeti.MatrixFactorization.IsReduced.nonempty_iso_of_quotientCokernel_iso)}`IsReduced.nonempty_iso_of_quotientCokernel_iso`:
+  reduced matrix factorizations with isomorphic cokernels are isomorphic.
+* {forward (full := TauCeti.MatrixFactorization.exists_isReduced_quotientCokernel_iso_iff_ringKrullDim_le_depth_and_forall_not_isUnimodular)}`exists_isReduced_quotientCokernel_iso_iff_ringKrullDim_le_depth_and_forall_not_isUnimodular`:
   over a regular local ring, the cokernels of reduced matrix factorizations are the maximal
-  Cohen–Macaulay `R`-modules without a nonzero free summand.
+  Cohen–Macaulay $`R`-modules without a nonzero free summand.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 6 and Corollary 6.3.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical Surveys
-  and Monographs **262** (2021), Section 4.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 6 and Corollary 6.3.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical Surveys
+  and Monographs *262* (2021), Section 4.
 -/
 
 public section
@@ -98,13 +106,13 @@ section IsLocalRing
 variable [IsLocalRing S]
 
 variable (X : MatrixFactorization S w) in
-/-- A matrix factorization over a local ring is *reduced* when both differentials take values in
+/-- A matrix factorization over a local ring is _reduced_ when both differentials take values in
 the maximal ideal times their targets. For finite free components this says that the matrices of
-`d₀` and `d₁` have all their entries in the maximal ideal. -/
+$`d_0` and $`d_1` have all their entries in the maximal ideal. -/
 structure IsReduced : Prop where
-  /-- The even-to-odd differential takes values in `𝔪 X₁`. -/
+  /-- The even-to-odd differential takes values in $`\mathfrak{m} X_1`. -/
   range_d₀_le : LinearMap.range X.obj.d₀.hom.hom ≤ maximalIdeal S • (⊤ : Submodule S X.obj.X₁)
-  /-- The odd-to-even differential takes values in `𝔪 X₀`. -/
+  /-- The odd-to-even differential takes values in $`\mathfrak{m} X_0`. -/
   range_d₁_le : LinearMap.range X.obj.d₁.hom.hom ≤ maximalIdeal S • (⊤ : Submodule S X.obj.X₀)
 
 /-- Reducedness is invariant under isomorphisms of matrix factorizations. -/
@@ -125,8 +133,9 @@ theorem IsReduced.of_iso {X Y : MatrixFactorization S w} (hX : X.IsReduced) (e :
     rw [comm₁_apply]
     exact Submodule.smul_top_le_comap_smul_top _ _ (hX.range_d₁_le ⟨x, rfl⟩)
 
-/-- **Reducedness in bases.** For bases `b₀` of `X₀` and `b₁` of `X₁`, a matrix factorization is
-reduced exactly when the matrices of `d₀` and `d₁` have all their entries in the maximal ideal. -/
+/-- *Reducedness in bases.* For bases {lean}`b₀` of $`X_0` and {lean}`b₁` of $`X_1`, a matrix
+factorization is reduced exactly when the matrices of $`d_0` and $`d_1` have all their entries in
+the maximal ideal. -/
 theorem isReduced_iff_forall_toMatrix_mem {X : MatrixFactorization S w} {ι₀ ι₁ : Type*}
     [Fintype ι₀] [DecidableEq ι₀] [Fintype ι₁] [DecidableEq ι₁] (b₀ : Module.Basis ι₀ S X.obj.X₀)
     (b₁ : Module.Basis ι₁ S X.obj.X₁) :
@@ -136,9 +145,9 @@ theorem isReduced_iff_forall_toMatrix_mem {X : MatrixFactorization S w} {ι₀ �
     ← LinearMap.range_le_smul_top_iff_forall_toMatrix_mem]
   exact ⟨fun h ↦ ⟨h.range_d₀_le, h.range_d₁_le⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
-/-- If the cokernel of the reduction modulo `w` of a matrix factorization has no unimodular
-element, that is, no nonzero free direct summand over `S/(w)`, then the odd differential `d₁` takes
-values in `𝔪 X₀`. -/
+/-- If the cokernel of the reduction modulo {lean}`w` of a matrix factorization has no unimodular
+element, that is, no nonzero free direct summand over $`S/(w)`, then the odd differential $`d_1`
+takes values in $`\mathfrak{m} X_0`. -/
 theorem range_d₁_le_of_forall_not_isUnimodular (X : MatrixFactorization S w)
     (h : ∀ m : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
       X)).obj, ¬ Module.IsUnimodular (S ⧸ Ideal.span {w}) m) :
@@ -158,10 +167,10 @@ theorem range_d₁_le_of_forall_not_isUnimodular (X : MatrixFactorization S w)
     (Module.isUnimodular_of_apply_eq_one (f := quotientCokernelLift X g hg) ?_)
   simp [g, hχ]
 
-/-- **The odd differential and free summands.** Let `w ∈ 𝔪` be a non-zero-divisor. The odd
-differential `d₁` of a matrix factorization takes values in `𝔪 X₀` exactly when no element of the
-cokernel of the reduction modulo `w` is unimodular, that is, when this cokernel has no nonzero free
-direct summand over `S/(w)`. -/
+/-- *The odd differential and free summands.* Let $`w \in \mathfrak{m}` be a non-zero-divisor. The
+odd differential $`d_1` of a matrix factorization takes values in $`\mathfrak{m} X_0` exactly when
+no element of the cokernel of the reduction modulo {lean}`w` is unimodular, that is, when this
+cokernel has no nonzero free direct summand over $`S/(w)`. -/
 theorem range_d₁_le_iff_forall_not_isUnimodular (hw : w ∈ nonZeroDivisors S)
     (hwm : w ∈ maximalIdeal S) (X : MatrixFactorization S w) :
     LinearMap.range X.obj.d₁.hom.hom ≤ maximalIdeal S • (⊤ : Submodule S X.obj.X₀) ↔
@@ -204,9 +213,9 @@ theorem range_d₁_le_iff_forall_not_isUnimodular (hw : w ∈ nonZeroDivisors S)
     exact (maximalIdeal.isMaximal S).ne_top ((Ideal.eq_top_iff_one _).2 h1')
   · exact range_d₁_le_of_forall_not_isUnimodular X
 
-/-- **Reduced factorizations have no free summand.** For a non-zero-divisor `w ∈ 𝔪`, the cokernel
-of the reduction modulo `w` of a reduced matrix factorization has no unimodular element, that is,
-no nonzero free direct summand over `S/(w)`. -/
+/-- *Reduced factorizations have no free summand.* For a non-zero-divisor $`w \in \mathfrak{m}`, the
+cokernel of the reduction modulo {lean}`w` of a reduced matrix factorization has no unimodular
+element, that is, no nonzero free direct summand over $`S/(w)`. -/
 theorem IsReduced.forall_not_isUnimodular (hw : w ∈ nonZeroDivisors S)
     (hwm : w ∈ maximalIdeal S) {X : MatrixFactorization S w} (hX : X.IsReduced) :
     ∀ m : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -215,11 +224,11 @@ theorem IsReduced.forall_not_isUnimodular (hw : w ∈ nonZeroDivisors S)
 
 /-! ### Existence -/
 
-/-- **Cokernels of reduced matrix factorizations.** Let `w ∈ 𝔪` be a non-zero-divisor and `M` an
-`S/(w)`-module that is finitely presented over `S` with projective dimension at most one over `S`.
-Then `M` is isomorphic to the cokernel of the reduction modulo `w` of a reduced matrix
-factorization exactly when `M` has no unimodular element, that is, no nonzero free direct summand
-over `S/(w)`. -/
+/-- *Cokernels of reduced matrix factorizations.* Let $`w \in \mathfrak{m}` be a non-zero-divisor
+and {lean}`M` an $`S/(w)`-module that is finitely presented over {lean}`S` with projective dimension
+at most one over {lean}`S`. Then {lean}`M` is isomorphic to the cokernel of the reduction modulo
+{lean}`w` of a reduced matrix factorization exactly when {lean}`M` has no unimodular element, that
+is, no nonzero free direct summand over $`S/(w)`. -/
 theorem exists_isReduced_quotientCokernel_iso_iff_forall_not_isUnimodular
     (hw : w ∈ nonZeroDivisors S) (hwm : w ∈ maximalIdeal S) (M : ModuleCat.{u} (S ⧸ Ideal.span {w}))
     [Module.FinitePresentation S
@@ -260,7 +269,7 @@ theorem exists_isReduced_quotientCokernel_iso_iff_forall_not_isUnimodular
 
 /-- A self-map of a reduced matrix factorization inducing the identity on the cokernel of the
 reduction is an isomorphism: it is the identity up to homotopy, and on a reduced factorization
-the boundary `d h + h d` of an odd map takes values in `𝔪` times the target. -/
+the boundary $`d h + h d` of an odd map takes values in $`\mathfrak{m}` times the target. -/
 private theorem IsReduced.isIso_of_cokernelFunctor_map_eq_id (hw : w ∈ nonZeroDivisors S)
     {X : MatrixFactorization S w} (hX : X.IsReduced) (φ : X ⟶ X)
     (hφ : cokernelFunctor.map ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).map φ) =
@@ -286,8 +295,8 @@ private theorem IsReduced.isIso_of_cokernelFunctor_map_eq_id (hw : w ∈ nonZero
   · simpa [Module.End.one_eq_id] using
       congrArg (fun k ↦ k.hom.hom) (congrArg CurvedDuplex.Hom.f₁ hh).symm
 
-/-- **Uniqueness of reduced matrix factorizations.** For a non-zero-divisor `w`, two reduced matrix
-factorizations whose reductions modulo `w` have isomorphic cokernels are isomorphic. -/
+/-- *Uniqueness of reduced matrix factorizations.* For a non-zero-divisor {lean}`w`, two reduced
+matrix factorizations whose reductions modulo {lean}`w` have isomorphic cokernels are isomorphic. -/
 theorem IsReduced.nonempty_iso_of_quotientCokernel_iso (hw : w ∈ nonZeroDivisors S)
     {X Y : MatrixFactorization S w} (hX : X.IsReduced) (hY : Y.IsReduced)
     (e : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -313,12 +322,13 @@ end IsLocalRing
 
 /-! ### Regular local rings -/
 
-/-- **Eisenbud's minimality clause.** Let `S` be a regular local ring, `w` a non-zero-divisor such
-that `R = S/(w)` is local, so that `w ∈ 𝔪`. A finitely generated `R`-module `M` is isomorphic to
-the cokernel of the reduction modulo `w` of a reduced matrix factorization of `w` exactly when `M`
-is maximal Cohen–Macaulay, `dim R ≤ depth M`, and has no unimodular element, that is, no nonzero
-free direct summand. The reduced factorization is then unique up to isomorphism
-(`TauCeti.MatrixFactorization.IsReduced.nonempty_iso_of_quotientCokernel_iso`). -/
+/-- *Eisenbud's minimality clause.* Let {lean}`S` be a regular local ring, {lean}`w` a
+non-zero-divisor such that $`R = S/(w)` is local, so that $`w \in \mathfrak{m}`. A finitely
+generated $`R`-module {lean}`M` is isomorphic to the cokernel of the reduction modulo {lean}`w` of a
+reduced matrix factorization of {lean}`w` exactly when {lean}`M` is maximal Cohen–Macaulay,
+$`\dim R \le \operatorname{depth}(M)`, and has no unimodular element, that is, no nonzero free
+direct summand. The reduced factorization is then unique up to isomorphism
+({name}`TauCeti.MatrixFactorization.IsReduced.nonempty_iso_of_quotientCokernel_iso`). -/
 theorem exists_isReduced_quotientCokernel_iso_iff_ringKrullDim_le_depth_and_forall_not_isUnimodular
     {S : Type u} [CommRing S] [IsRegularLocalRing S] {w : S} [IsLocalRing (S ⧸ Ideal.span {w})]
     (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{u} (S ⧸ Ideal.span {w}))

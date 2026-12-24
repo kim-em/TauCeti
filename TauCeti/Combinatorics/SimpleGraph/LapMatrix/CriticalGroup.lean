@@ -12,42 +12,51 @@ public import TauCeti.InformationTheory.Coding.Equivalence
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.MatrixTree
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical group of a graph
 
-For a finite simple graph `G` on a vertex type `V`, the Laplacian `L` over `ℤ` maps `ℤ^V` into
-the lattice `TauCeti.singleParityCheckCode ℤ V` of integer vectors with coordinate sum `0`. The
-critical group `K(G)` is the quotient of this lattice by the image of `L`.
+For a finite simple graph $`G` on a vertex type $`V`, the Laplacian $`L` over $`\mathbb{Z}` maps
+$`\mathbb{Z}^V` into the lattice $`\operatorname{singleParityCheckCode}(\mathbb{Z}, V)` of integer
+vectors with coordinate sum $`0`. The critical group $`K(G)` is the quotient of this lattice by the
+image of $`L`.
 
-For a vertex `q`, restriction to `V ∖ {q}` is an isomorphism of `singleParityCheckCode ℤ V` onto
-`ℤ^{V ∖ {q}}`, and it carries the image of `L` onto the image of the reduced Laplacian
-`L[V ∖ {q}]`, the matrix `L` with the row and the column of `q` deleted. So
-`K(G) ≅ ℤ^{V ∖ {q}} / L[V ∖ {q}] ℤ^{V ∖ {q}}`. The cokernel of a square integer matrix has
-`|det|` elements, with `Nat.card = 0` for an infinite group, and `det L[V ∖ {q}]` is the number
-of spanning trees by the matrix-tree theorem. Thus for a nonempty `V` the order of `K(G)` is the
-number of spanning trees of `G`. For a disconnected graph both sides are `0`.
+For a vertex $`q`, restriction to $`V \setminus \{q\}` is an isomorphism of
+$`\operatorname{singleParityCheckCode}(\mathbb{Z}, V)` onto $`\mathbb{Z}^{V \setminus \{q\}}`, and
+it carries the image of $`L` onto the image of the reduced Laplacian $`L[V \setminus \{q\}]`, the
+matrix $`L` with the row and the column of $`q` deleted. So
+$`K(G) \cong \mathbb{Z}^{V \setminus \{q\}} / L[V \setminus \{q\}] \mathbb{Z}^{V \setminus \{q\}}`.
+The cokernel of a square integer matrix has $`|\det|` elements, with {lean}`Nat.card = 0` for an
+infinite group, and $`\det L[V \setminus \{q\}]` is the number of spanning trees by the matrix-tree
+theorem. Thus for a nonempty $`V` the order of $`K(G)` is the number of spanning trees of $`G`. For
+a disconnected graph both sides are $`0`.
 
 ## Main definitions
 
-* `SimpleGraph.criticalGroup`: the critical group `singleParityCheckCode ℤ V / L ℤ^V`.
-* `SimpleGraph.reducedLapMatrix`: the Laplacian with the row and the column of `q` deleted.
-* `SimpleGraph.criticalGroupEquivReduced`: the reduced-Laplacian presentation as a linear
+* {forward}`SimpleGraph.criticalGroup`: the critical group
+  $`\operatorname{singleParityCheckCode}(\mathbb{Z}, V) / L(\mathbb{Z})^V`.
+* {forward}`SimpleGraph.reducedLapMatrix`: the Laplacian with the row and the column of $`q`
+  deleted.
+* {forward}`SimpleGraph.criticalGroupEquivReduced`: the reduced-Laplacian presentation as a linear
   equivalence.
-* `SimpleGraph.Iso.criticalGroupEquiv`: isomorphic graphs have isomorphic critical groups.
+* {forward}`SimpleGraph.Iso.criticalGroupEquiv`: isomorphic graphs have isomorphic critical groups.
 
 ## Main statements
 
-* `SimpleGraph.range_mulVecLin_lapMatrix_le_singleParityCheckCode`: the image of `L` lies in
-  `singleParityCheckCode ℤ V`.
-* `SimpleGraph.nonempty_criticalGroup_addEquiv_reduced`: `K(G) ≅ ℤ^{V ∖ {q}} / L[V ∖ {q}]`.
-* `SimpleGraph.natCard_criticalGroup`: for a nonempty `V`, `Nat.card K(G)` is the number of
-  spanning trees.
-* `SimpleGraph.IsTree.subsingleton_criticalGroup`: the critical group of a tree is trivial.
+* {forward}`SimpleGraph.range_mulVecLin_lapMatrix_le_singleParityCheckCode`: the image of $`L` lies
+  in $`\operatorname{singleParityCheckCode}(\mathbb{Z}, V)`.
+* {forward}`SimpleGraph.nonempty_criticalGroup_addEquiv_reduced`:
+  $`K(G) \cong \mathbb{Z}^{V \setminus \{q\}} / L[V \setminus \{q\}]`.
+* {forward}`SimpleGraph.natCard_criticalGroup`: for a nonempty $`V`, {name}`Nat.card` $`K(G)` is the
+  number of spanning trees.
+* {forward}`SimpleGraph.IsTree.subsingleton_criticalGroup`: the critical group of a tree is trivial.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001: Theorem 14.13.3 and the count after it, p. 329, for connected graphs.
 -/
 
@@ -59,14 +68,15 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The **critical group** `(ℤ^V ∩ 𝟙^⊥) / L ℤ^V` of `G`: the lattice of integer vectors with
-coordinate sum `0`, modulo the image of the Laplacian over `ℤ`. -/
+/-- The *critical group* $`(\mathbb{Z}^V \cap \mathbf{1}^\perp) / L \mathbb{Z}^V` of {lean}`G`: the
+lattice of integer vectors with coordinate sum $`0`, modulo the image of the Laplacian over
+$`\mathbb{Z}`. -/
 abbrev criticalGroup : Type _ :=
   singleParityCheckCode ℤ V ⧸
     (LinearMap.range (G.lapMatrix ℤ).mulVecLin).comap (singleParityCheckCode ℤ V).subtype
 
-/-- The reduced Laplacian at `q`: the Laplacian over `ℤ` with the row and the column of `q`
-deleted. -/
+/-- The reduced Laplacian at {lean}`q`: the Laplacian over $`\mathbb{Z}` with the row and the column
+of {lean}`q` deleted. -/
 def reducedLapMatrix (q : V) : Matrix {x // x ≠ q} {x // x ≠ q} ℤ :=
   (G.lapMatrix ℤ).submatrix Subtype.val Subtype.val
 
@@ -83,15 +93,16 @@ theorem det_reducedLapMatrix (q : V) : (G.reducedLapMatrix q).det = G.numSpannin
   -- the matrix-tree theorem writes `Subtype.val` in the eta-expanded form `fun x => x.val`
   exact G.det_submatrix_lapMatrix_eq_numSpanningTrees ℤ q
 
-/-- The image of the Laplacian over `ℤ` lies in the lattice of vectors with coordinate sum `0`. -/
+/-- The image of the Laplacian over $`\mathbb{Z}` lies in the lattice of vectors with coordinate sum
+$`0`. -/
 theorem range_mulVecLin_lapMatrix_le_singleParityCheckCode :
     LinearMap.range (G.lapMatrix ℤ).mulVecLin ≤ singleParityCheckCode ℤ V := by
   rintro _ ⟨v, rfl⟩
   rw [mulVecLin_apply, mem_singleParityCheckCode]
   simpa [one_dotProduct] using G.one_dotProduct_mulVec_lapMatrix v
 
-/-- Off `q`, the Laplacian applied to `v` is the reduced Laplacian applied to `v - v q`
-restricted to `V ∖ {q}`. -/
+/-- Off {lean}`q`, the Laplacian applied to {lean}`v` is the reduced Laplacian applied to
+{lean}`v - v q` restricted to $`V \setminus \{q\}`. -/
 theorem reducedLapMatrix_mulVec_sub_apply (q : V) (v : V → ℤ) (x : {x // x ≠ q}) :
     (G.reducedLapMatrix q *ᵥ fun y ↦ v y - v q) x = (G.lapMatrix ℤ *ᵥ v) x := by
   -- the constant vector `v q • 1` lies in the kernel of the Laplacian
@@ -102,8 +113,8 @@ theorem reducedLapMatrix_mulVec_sub_apply (q : V) (v : V → ℤ) (x : {x // x �
   rw [Fintype.sum_eq_add_sum_subtype_ne _ q]
   simp
 
-/-- Restriction to `V ∖ {q}` carries the image of the Laplacian in `singleParityCheckCode ℤ V`
-onto the image of the reduced Laplacian. -/
+/-- Restriction to $`V \setminus \{q\}` carries the image of the Laplacian in
+{lean}`singleParityCheckCode ℤ V` onto the image of the reduced Laplacian. -/
 private theorem map_singleParityCheckCodeEquiv_comap_range_lapMatrix (q : V) :
     ((LinearMap.range (G.lapMatrix ℤ).mulVecLin).comap (singleParityCheckCode ℤ V).subtype).map
         (singleParityCheckCodeEquiv ℤ q : singleParityCheckCode ℤ V →ₗ[ℤ] {x // x ≠ q} → ℤ) =
@@ -124,31 +135,33 @@ private theorem map_singleParityCheckCodeEquiv_comap_range_lapMatrix (q : V) :
     have hu : (fun y : {x // x ≠ q} ↦ w y - w q) = u := funext fun y ↦ by simp [w, y.property]
     simpa [hu] using (G.reducedLapMatrix_mulVec_sub_apply q w x).symm
 
-/-- The **reduced-Laplacian presentation** of the critical group, as a linear equivalence:
-`K(G) ≅ ℤ^{V ∖ {q}} / L[V ∖ {q}] ℤ^{V ∖ {q}}`, induced by restriction to `V ∖ {q}`. -/
+/-- The *reduced-Laplacian presentation* of the critical group, as a linear equivalence:
+$`K(G) \cong \mathbb{Z}^{V \setminus \{q\}} / L[V \setminus \{q\}] \mathbb{Z}^{V \setminus \{q\}}`,
+induced by restriction to $`V \setminus \{q\}`. -/
 noncomputable def criticalGroupEquivReduced (q : V) :
     G.criticalGroup ≃ₗ[ℤ]
       (({x // x ≠ q} → ℤ) ⧸ LinearMap.range (G.reducedLapMatrix q).mulVecLin) :=
   Submodule.Quotient.equiv _ _ (singleParityCheckCodeEquiv ℤ q)
     (G.map_singleParityCheckCodeEquiv_comap_range_lapMatrix q)
 
-/-- `criticalGroupEquivReduced q` sends the class of `z` to the class of its restriction to
-`V ∖ {q}`. -/
+/-- {lean}`G.criticalGroupEquivReduced q` sends the class of {lean}`z` to the class of its
+restriction to $`V \setminus \{q\}`. -/
 @[simp]
 theorem criticalGroupEquivReduced_mk (q : V) (z : singleParityCheckCode ℤ V) :
     G.criticalGroupEquivReduced q (Submodule.Quotient.mk z) =
       Submodule.Quotient.mk (singleParityCheckCodeEquiv ℤ q z) := by
   simp [criticalGroupEquivReduced]
 
-/-- **The reduced-Laplacian presentation** of the critical group:
-`K(G) ≅ ℤ^{V ∖ {q}} / L[V ∖ {q}] ℤ^{V ∖ {q}}` for every vertex `q`. -/
+/-- *The reduced-Laplacian presentation* of the critical group:
+$`K(G) \cong \mathbb{Z}^{V \setminus \{q\}} / L[V \setminus \{q\}] \mathbb{Z}^{V \setminus \{q\}}`
+for every vertex {lean}`q`. -/
 theorem nonempty_criticalGroup_addEquiv_reduced (q : V) :
     Nonempty (G.criticalGroup ≃+
       (({x // x ≠ q} → ℤ) ⧸ LinearMap.range (G.reducedLapMatrix q).mulVecLin)) :=
   ⟨(G.criticalGroupEquivReduced q).toAddEquiv⟩
 
-/-- For a nonempty vertex type, **the order of the critical group** is the number of spanning
-trees, with `Nat.card = 0` for an infinite group; for a disconnected graph both sides are `0`. -/
+/-- For a nonempty vertex type, *the order of the critical group* is the number of spanning trees,
+with {lean}`Nat.card = 0` for an infinite group; for a disconnected graph both sides are $`0`. -/
 theorem natCard_criticalGroup [Nonempty V] : Nat.card G.criticalGroup = G.numSpanningTrees := by
   obtain ⟨q⟩ := ‹Nonempty V›
   rw [Nat.card_congr (G.criticalGroupEquivReduced q).toEquiv,
@@ -166,8 +179,8 @@ section Iso
 variable {W : Type*} [Fintype W] [DecidableEq W] {G} {H : SimpleGraph W} [DecidableRel H.Adj]
 
 /-- Relabelling the coordinates along a graph isomorphism carries the image of the Laplacian of
-`G` in `singleParityCheckCode ℤ V` onto the image of the Laplacian of `H` in
-`singleParityCheckCode ℤ W`. -/
+{lean}`G` in {lean}`singleParityCheckCode ℤ V` onto the image of the Laplacian of {lean}`H` in
+{lean}`singleParityCheckCode ℤ W`. -/
 private theorem Iso.map_comap_range_lapMatrix (e : G ≃g H) :
     ((LinearMap.range (G.lapMatrix ℤ).mulVecLin).comap (singleParityCheckCode ℤ V).subtype).map
         (permutationCodeEquiv e.toEquiv (map_funCongrLeft_singleParityCheckCode ℤ e.toEquiv) :
@@ -192,7 +205,7 @@ private theorem Iso.map_comap_range_lapMatrix (e : G ≃g H) :
     simpa [LinearEquiv.funCongrLeft_symm, LinearEquiv.funCongrLeft_apply] using
       (congrFun h (e x)).symm
 
-/-- **Isomorphic graphs have isomorphic critical groups**, by relabelling the coordinates along
+/-- *Isomorphic graphs have isomorphic critical groups*, by relabelling the coordinates along
 the isomorphism. -/
 noncomputable def Iso.criticalGroupEquiv (e : G ≃g H) :
     G.criticalGroup ≃ₗ[ℤ] H.criticalGroup :=
@@ -200,7 +213,8 @@ noncomputable def Iso.criticalGroupEquiv (e : G ≃g H) :
     (permutationCodeEquiv e.toEquiv (map_funCongrLeft_singleParityCheckCode ℤ e.toEquiv))
     e.map_comap_range_lapMatrix
 
-/-- `e.criticalGroupEquiv` sends the class of `z` to the class of `z ∘ e.symm`. -/
+/-- {lean}`e.criticalGroupEquiv` sends the class of {lean}`z` to the class of
+{lean}`(z : V → ℤ) ∘ e.symm`. -/
 @[simp]
 theorem Iso.criticalGroupEquiv_mk (e : G ≃g H) (z : singleParityCheckCode ℤ V) :
     e.criticalGroupEquiv (Submodule.Quotient.mk z) =

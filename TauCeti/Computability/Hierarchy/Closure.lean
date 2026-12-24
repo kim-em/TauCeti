@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Computability.Hierarchy.Basic
 
+set_option doc.verso true
+
 /-!
 # Closure and quantifier contraction for arithmetical pointclasses
 
-Both existential and universal arithmetical pointclasses are closed under finite conjunction
-and disjunction, and under implication with the antecedent in the dual class. An additional
-existential quantifier over `ℕ` — or over any primitive-codable type — at a positive existential
-level can be contracted with the leading quantifier, using Mathlib's pairing of natural numbers;
-the dual statements hold for universal levels. Bounded existential and universal number quantifiers
-with oracle-computable bounds preserve every pointclass: at positive existential levels, universal
+Both existential and universal arithmetical pointclasses are closed under finite conjunction and
+disjunction, and under implication with the antecedent in the dual class. An additional existential
+quantifier over $`\mathbb{N}` — or over any primitive-codable type — at a positive existential level
+can be contracted with the leading quantifier, using Mathlib's pairing of natural numbers; the dual
+statements hold for universal levels. Bounded existential and universal number quantifiers with
+oracle-computable bounds preserve every pointclass: at positive existential levels, universal
 bounded quantification collects a uniform numerical upper bound on the existential witnesses.
 
 The classes are increasing in the level, and either class at one level is contained in the
@@ -24,7 +26,7 @@ free parameters. No jump characterization is used.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.1.
 -/
 
 public section

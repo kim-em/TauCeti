@@ -8,14 +8,17 @@ module
 public import TauCeti.Combinatorics.Tree.Plane.Basic
 public import TauCeti.Combinatorics.ButcherTree.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-labelled plane trees as ordered trees
 
-`TauCeti.PlaneTree.equivOrderedTree` identifies unit-labelled plane trees with ordered trees.
-It preserves the position of every root child and the number of vertices. The forward map drops
-the trivial `Unit` label; the inverse supplies it and lists each `Fin`-indexed child family in
-increasing index order. No quotient by child permutations is involved.
+{forward}`TauCeti.PlaneTree.equivOrderedTree` identifies unit-labelled plane trees with ordered
+trees. It preserves the position of every root child and the number of vertices. The forward map
+drops the trivial {name}`Unit` label; the inverse supplies it and lists each {name}`Fin`-indexed
+child family in increasing index order. No quotient by child permutations is involved.
 -/
 
 public section
@@ -72,13 +75,13 @@ def equivOrderedTree : PlaneTree Unit ≃ OrderedTree where
       simpa only [Fin.getElem_fin, List.getElem_ofFn, Fin.cast_mk] using
         ih (Fin.cast List.length_ofFn ⟨i, hi⟩)
 
-/-- The forward map sends the ordered child list to the family with the same `Fin` indices. -/
+/-- The forward map sends the ordered child list to the family with the same {name}`Fin` indices. -/
 @[simp] theorem equivOrderedTree_node (ts : List (PlaneTree Unit)) :
     equivOrderedTree (.node () ts) =
       OrderedTree.node ts.length (fun i => equivOrderedTree ts[i]) :=
   toOrderedTree_node ts
 
-/-- The inverse lists the child family in increasing `Fin` order. -/
+/-- The inverse lists the child family in increasing {name}`Fin` order. -/
 @[simp] theorem equivOrderedTree_symm_node (m : ℕ) (ch : Fin m → OrderedTree) :
     equivOrderedTree.symm (.node m ch) =
       .node () (List.ofFn fun i => equivOrderedTree.symm (ch i)) :=

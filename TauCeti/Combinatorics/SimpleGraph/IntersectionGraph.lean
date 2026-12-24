@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersection graphs
 
-The *intersection graph* of a family of sets `I : V → Set α` joins two distinct indices when their
-sets meet.
+The _intersection graph_ of a family of sets {forward_lean}`(I : V → Set α)` joins two distinct
+indices when their sets meet.
 
 ## Main definitions
 
-* `SimpleGraph.intersectionGraph I`: the intersection graph of a family of sets.
+* {forward_lean}`SimpleGraph.intersectionGraph I`: the intersection graph of a family of sets.
 
 ## Main results
 
-* `SimpleGraph.intersectionGraph_adj`: adjacency in the intersection graph.
-* `SimpleGraph.compl_intersectionGraph_adj`: adjacency in its complement, by disjoint sets.
+* {forward}`SimpleGraph.intersectionGraph_adj`: adjacency in the intersection graph.
+* {forward}`SimpleGraph.compl_intersectionGraph_adj`: adjacency in its complement, by disjoint sets.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace SimpleGraph
 
 variable {V α : Type*} {I : V → Set α}
 
-/-- The *intersection graph* of a family of sets `I : V → Set α`: two distinct indices are adjacent
-when their sets meet. -/
+/-- The _intersection graph_ of a family of sets {lean}`I : V → Set α`: two distinct indices are
+adjacent when their sets meet. -/
 def intersectionGraph (I : V → Set α) : SimpleGraph V :=
   fromRel fun u v ↦ (I u ∩ I v).Nonempty
 

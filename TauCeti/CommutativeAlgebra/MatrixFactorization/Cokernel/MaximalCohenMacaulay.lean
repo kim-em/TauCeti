@@ -8,30 +8,35 @@ module
 public import TauCeti.Algebra.Homology.GorensteinProjective.Hypersurface
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Resolution
 public import TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Hypersurface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal Cohen–Macaulay modules and matrix factorizations over a local hypersurface
 
-Over a commutative ring `S` of bounded projective dimension with `w ∈ nonZeroDivisors S`, a
-finitely presented `S ⧸ (w)`-module is Gorenstein-projective iff `pd_S M ≤ 1`
-(`TauCeti.isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`). Over a local hypersurface
-`R = S ⧸ (w)` in a regular local ring `S`, combining this with
-`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_iff_ringKrullDim_le_depth` yields the
-Buchweitz–Eisenbud four-way equivalence (`TauCeti.isGorensteinProjective_quotient_tfae`). Since
-Gorenstein-projective modules are finitely generated, the Gorenstein-projective `S ⧸ (w)`-modules
-are exactly the finitely generated maximal Cohen–Macaulay ones, with no finiteness hypothesis on
-the module (`TauCeti.isGorensteinProjective_quotient_iff_finite_and_ringKrullDim_le_depth`).
+Over a commutative ring $`S` of bounded projective dimension with
+$`w \in \operatorname{nonZeroDivisors}(S)`, a finitely presented $`S / (w)`-module is
+Gorenstein-projective iff $`pd_S M \le 1`
+({forward}`TauCeti.isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`). Over a local
+hypersurface $`R = S / (w)` in a regular local ring $`S`, combining this with
+{name}`TauCeti.hasProjectiveDimensionLE_restrictScalars_quotient_iff_ringKrullDim_le_depth` yields
+the Buchweitz–Eisenbud four-way equivalence
+({forward}`TauCeti.isGorensteinProjective_quotient_tfae`). Since Gorenstein-projective modules are
+finitely generated, the Gorenstein-projective $`S / (w)`-modules are exactly the finitely generated
+maximal Cohen–Macaulay ones, with no finiteness hypothesis on the module
+({forward}`TauCeti.isGorensteinProjective_quotient_iff_finite_and_ringKrullDim_le_depth`).
 
-Over a Cohen–Macaulay local ring `S`, the cokernel of the reduction modulo `w` of a
-finite-projective matrix factorization of `w` is already maximal Cohen–Macaulay
-(`TauCeti.MatrixFactorization.ringKrullDim_quotient_le_depth_quotientCokernel`).
+Over a Cohen–Macaulay local ring $`S`, the cokernel of the reduction modulo $`w` of a
+finite-projective matrix factorization of $`w` is already maximal Cohen–Macaulay
+({forward}`TauCeti.MatrixFactorization.ringKrullDim_quotient_le_depth_quotientCokernel`).
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Corollary 6.3.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, AMS (2021), Lemma 4.2.2.
-* W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, Section 3.3.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Corollary 6.3.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, AMS (2021), Lemma 4.2.2.
+* W. Bruns and J. Herzog, _Cohen–Macaulay Rings_, Section 3.3.
 -/
 
 public section
@@ -46,8 +51,9 @@ section FiniteGlobalDimension
 
 variable {S : Type u} [CommRing S] {w : S}
 
-/-- Over a commutative ring `S` of projective dimension bounded by `d`, a finitely presented
-`S ⧸ (w)`-module (`w ∈ nonZeroDivisors S`) is Gorenstein-projective iff `pd_S M ≤ 1`. -/
+/-- Over a commutative ring {lean}`S` of projective dimension bounded by {lean}`d`, a finitely
+presented $`S / (w)`-module ({lean}`w ∈ nonZeroDivisors S`) is Gorenstein-projective iff
+$`pd_S M \le 1`. -/
 theorem isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE
     (hw : w ∈ nonZeroDivisors S) (d : ℕ) (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d)
     (M : ModuleCat.{u} (S ⧸ span {w})) [Module.FinitePresentation (S ⧸ span {w}) M] :
@@ -66,7 +72,8 @@ theorem isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE
   exact ⟨fun hM ↦ hM.hasProjectiveDimensionLE_restrictScalars_quotient hw d hd,
     MatrixFactorization.isGorensteinProjective_of_hasProjectiveDimensionLE hw M⟩
 
-/-- Noetherian specialization of `isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`. -/
+/-- Noetherian specialization of
+{name}`isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`. -/
 theorem isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE_of_isNoetherianRing
     [IsNoetherianRing (S ⧸ span {w})] (hw : w ∈ nonZeroDivisors S) (d : ℕ)
     (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d)
@@ -81,10 +88,10 @@ end FiniteGlobalDimension
 
 namespace MatrixFactorization
 
-/-- **Cokernels of matrix factorizations are maximal Cohen–Macaulay.** Let `S` be a
-Cohen–Macaulay Noetherian local ring and `w` a non-zero-divisor with `S ⧸ (w)` local. The cokernel
-of the reduction modulo `w` of a finite-projective matrix factorization of `w` has depth at least
-`dim S ⧸ (w)`. -/
+/-- *Cokernels of matrix factorizations are maximal Cohen–Macaulay.* Let {lean}`S` be a
+Cohen–Macaulay Noetherian local ring and {lean}`w` a non-zero-divisor with $`S / (w)` local. The
+cokernel of the reduction modulo {lean}`w` of a finite-projective matrix factorization of {lean}`w`
+has depth at least $`\dim S / (w)`. -/
 theorem ringKrullDim_quotient_le_depth_quotientCokernel {S : Type u} [CommRing S]
     [_root_.IsLocalRing S] [IsNoetherianRing S] {w : S} [_root_.IsLocalRing (S ⧸ span {w})]
     (hS : Module.IsCohenMacaulay S S) (hw : w ∈ nonZeroDivisors S) (X : MatrixFactorization S w) :
@@ -102,8 +109,8 @@ namespace IsRegularRing
 
 variable {S : Type u} [CommRing S] [IsRegularRing S] {w : S}
 
-/-- Regular-ring specialization (`ringKrullDim S < ⊤`) of
-`isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`. -/
+/-- Regular-ring specialization ({lean}`ringKrullDim S < ⊤`) of
+{name}`isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`. -/
 theorem isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE_of_ringKrullDim_lt_top
     (hdim : ringKrullDim S < ⊤) (hw : w ∈ nonZeroDivisors S)
     (M : ModuleCat.{u} (S ⧸ span {w})) [Module.Finite (S ⧸ span {w}) M] :
@@ -123,7 +130,8 @@ section RegularLocalRing
 
 variable {S : Type u} [CommRing S] [IsRegularLocalRing S] {w : S}
 
-/-- Regular-local specialization of `isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`.
+/-- Regular-local specialization of
+{name}`isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE`.
 -/
 theorem isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE_of_isRegularLocalRing
     (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{u} (S ⧸ span {w}))
@@ -136,9 +144,9 @@ theorem isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE_of_isRegula
 
 variable [_root_.IsLocalRing (S ⧸ span {w})]
 
-/-- **Buchweitz–Eisenbud characterization:** over the local hypersurface `S ⧸ (w)` in a regular
-local ring `S`, a finitely generated module `M` is Gorenstein-projective iff
-`dim (S ⧸ (w)) ≤ depth M`. -/
+/-- *Buchweitz–Eisenbud characterization:* over the local hypersurface $`S / (w)` in a regular
+local ring {lean}`S`, a finitely generated module {lean}`M` is Gorenstein-projective iff
+$`\dim(S / (w)) \le \operatorname{depth}(M)`. -/
 theorem isGorensteinProjective_quotient_iff_ringKrullDim_le_depth
     (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{u} (S ⧸ span {w}))
     [Module.Finite (S ⧸ span {w}) M] :
@@ -147,9 +155,10 @@ theorem isGorensteinProjective_quotient_iff_ringKrullDim_le_depth
   (isGorensteinProjective_quotient_iff_hasProjectiveDimensionLE_of_isRegularLocalRing hw M).trans
     (hasProjectiveDimensionLE_restrictScalars_quotient_iff_ringKrullDim_le_depth hw M)
 
-/-- Over the local hypersurface `S ⧸ (w)` in a regular local ring `S`, an `S ⧸ (w)`-module is
-Gorenstein-projective iff it is finitely generated and `dim (S ⧸ (w)) ≤ depth M`. Unlike
-`isGorensteinProjective_quotient_iff_ringKrullDim_le_depth`, no finiteness is assumed. -/
+/-- Over the local hypersurface $`S / (w)` in a regular local ring {lean}`S`, an $`S / (w)`-module
+is Gorenstein-projective iff it is finitely generated and
+$`\dim(S / (w)) \le \operatorname{depth}(M)`. Unlike
+{name}`isGorensteinProjective_quotient_iff_ringKrullDim_le_depth`, no finiteness is assumed. -/
 theorem isGorensteinProjective_quotient_iff_finite_and_ringKrullDim_le_depth
     (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{u} (S ⧸ span {w})) :
     IsGorensteinProjective (S ⧸ span {w}) M ↔
@@ -160,7 +169,7 @@ theorem isGorensteinProjective_quotient_iff_finite_and_ringKrullDim_le_depth
     exact ⟨this, (isGorensteinProjective_quotient_iff_ringKrullDim_le_depth hw M).1 hM⟩
   · exact (isGorensteinProjective_quotient_iff_ringKrullDim_le_depth hw M).2 hM
 
-/-- **Four-way characterization of maximal Cohen–Macaulay modules over a local hypersurface**
+/-- *Four-way characterization of maximal Cohen–Macaulay modules over a local hypersurface*
 (Eisenbud, Corollary 6.3; Buchweitz, Lemma 4.2.2). -/
 theorem isGorensteinProjective_quotient_tfae
     (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{u} (S ⧸ span {w}))

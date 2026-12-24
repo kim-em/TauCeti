@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Combinatorics.TraceWord.Counting
 public import TauCeti.Data.Fintype.SmallRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected pairs of trace words
 
-In the moment expansion of the covariance of two matrix traces `trace (H ^ k₁)` and
-`trace (H ^ k₂)` with independent coordinates and centered off-diagonal entries, pairs of closed
-walks `(w₁, w₂)` whose unordered cyclic edge sets are disjoint cancel by independence, while pairs
-whose combined edge multiset contains a singleton nonloop edge vanish by off-diagonal centering.
-Every remaining pair shares at least one unordered cyclic edge and traverses each nonloop unordered
-cyclic edge at least twice across the pair (loop edges may occur once).
+In the moment expansion of the covariance of two matrix traces {tactic}`trace (H ^ k₁)` and
+{tactic}`trace (H ^ k₂)` with independent coordinates and centered off-diagonal entries, pairs of
+closed walks $`(w_1, w_2)` whose unordered cyclic edge sets are disjoint cancel by independence,
+while pairs whose combined edge multiset contains a singleton nonloop edge vanish by off-diagonal
+centering. Every remaining pair shares at least one unordered cyclic edge and traverses each nonloop
+unordered cyclic edge at least twice across the pair (loop edges may occur once).
 
-This file bounds the combined vertex set and cardinality of such connected pairs `(w₁, w₂)` of
-lengths `k₁` and `k₂`: their union visits at most `(k₁ + k₂) / 2` vertices, so over a finite
-alphabet `β` there are at most `|β| ^ ((k₁ + k₂) / 2) * ((k₁ + k₂) / 2) ^ (k₁ + k₂)` such pairs.
-For `n × n` Wigner matrices with `n⁻¹/²`-scaled entries, the factor `n ^ ((k₁ + k₂) / 2)` is
-absorbed by the entry scaling `((√n)⁻¹) ^ (k₁ + k₂)`, leaving `O(n⁻²)` after the two `n⁻¹` trace
-normalizations, without requiring diagonal entries to be centered.
+This file bounds the combined vertex set and cardinality of such connected pairs $`(w_1, w_2)` of
+lengths $`k_1` and $`k_2`: their union visits at most $`(k_1 + k_2) / 2` vertices, so over a finite
+alphabet $`\beta` there are at most $`|\beta|^{(k_1 + k_2) / 2} \cdot ((k_1 + k_2) / 2)^{k_1 + k_2}`
+such pairs. For $`n \times n` Wigner matrices with $`n^{-1/2}`-scaled entries, the factor
+$`n^{(k_1 + k_2) / 2}` is absorbed by the entry scaling $`((\sqrt{n})^{-1})^{k_1 + k_2}`, leaving
+$`O(n^{-2})` after the two $`n^{-1}` trace normalizations, without requiring diagonal entries to be
+centered.
 
 ## Main results
 
-* `TauCeti.two_mul_card_sum_cyclic_edges_le_of_no_singleton_edge`: a pair of cyclic words with no
-  singleton unordered edge across `Fin k₁ ⊕ Fin k₂` uses at most `(k₁ + k₂) / 2` distinct
-  unordered edges.
-* `TauCeti.card_image_union_le_add_div_two_of_shared_edge_of_no_singleton_nonloop_edge`: if two
-  cyclic words of lengths `k₁` and `k₂` share an unordered cyclic edge and have no singleton
-  nonloop unordered edge across `Fin k₁ ⊕ Fin k₂`, their union visits at most `(k₁ + k₂) / 2`
-  vertices.
-* `TauCeti.card_filter_shared_edge_and_no_singleton_nonloop_edge_le`: over a finite alphabet `β`,
-  at most `|β|^((k₁ + k₂) / 2) * ((k₁ + k₂) / 2)^(k₁ + k₂)` word pairs share an unordered cyclic
-  edge and have no singleton nonloop unordered edge across the pair.
+* {forward}`TauCeti.two_mul_card_sum_cyclic_edges_le_of_no_singleton_edge`: a pair of cyclic words
+  with no singleton unordered edge across {forward_lean}`Fin k₁ ⊕ Fin k₂` uses at most
+  $`(k_1 + k_2) / 2` distinct unordered edges.
+* {forward}`TauCeti.card_image_union_le_add_div_two_of_shared_edge_of_no_singleton_nonloop_edge`: if
+  two cyclic words of lengths $`k_1` and $`k_2` share an unordered cyclic edge and have no singleton
+  nonloop unordered edge across {forward_lean}`Fin k₁ ⊕ Fin k₂`, their union visits at most
+  $`(k_1 + k_2) / 2` vertices.
+* {forward}`TauCeti.card_filter_shared_edge_and_no_singleton_nonloop_edge_le`: over a finite
+  alphabet $`\beta`, at most $`|\beta|^{(k_1 + k_2) / 2} \cdot ((k_1 + k_2) / 2)^{k_1 + k_2}` word
+  pairs share an unordered cyclic edge and have no singleton nonloop unordered edge across the pair.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.4, proof of Lemma 2.1.7.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.3.4.
 -/
 
@@ -54,9 +58,9 @@ namespace TauCeti
 
 variable {α : Type*} [DecidableEq α]
 
-/-- Two cyclic walks sharing a vertex `w₁ a₀ = w₂ b₀` concatenate into a walk of `k₁ + k₂` steps
-whose visited vertices are `image w₁ ∪ image w₂` and whose steps cover all cyclic steps of `w₁`
-and `w₂` without introducing any new nonloop edges. -/
+/-- Two cyclic walks sharing a vertex {lean}`w₁ a₀ = w₂ b₀` concatenate into a walk of $`k_1 + k_2`
+steps whose visited vertices are {lean}`univ.image w₁ ∪ univ.image w₂` and whose steps cover all
+cyclic steps of {lean}`w₁` and {lean}`w₂` without introducing any new nonloop edges. -/
 private theorem exists_concat_path_of_eq {k₁ k₂ : ℕ} (w₁ : Fin k₁ → α) (w₂ : Fin k₂ → α)
     (a₀ : Fin k₁) (b₀ : Fin k₂) (hab : w₁ a₀ = w₂ b₀) :
     ∃ p : ℕ → α,
@@ -113,8 +117,8 @@ private theorem exists_concat_path_of_eq {k₁ k₂ : ℕ} (w₁ : Fin k₁ → 
       · exact ⟨(i - a₀).val, by omega, by simpa only [hhit] using hstep₁ (i - a₀).isLt⟩
       · exact ⟨k₁ + 1 + (j - b₀).val, by omega, by simpa only [hhit] using hstep₂ (j - b₀).val⟩
 
-/-- A pair of cyclic words with no singleton unordered cyclic edge across `Fin k₁ ⊕ Fin k₂`
-traverses at most `(k₁ + k₂) / 2` distinct unordered edges in total. Loops count as edges. -/
+/-- A pair of cyclic words with no singleton unordered cyclic edge across {lean}`Fin k₁ ⊕ Fin k₂`
+traverses at most $`(k_1 + k_2) / 2` distinct unordered edges in total. Loops count as edges. -/
 theorem two_mul_card_sum_cyclic_edges_le_of_no_singleton_edge {k₁ k₂ : ℕ}
     (w₁ : Fin k₁ → α) (w₂ : Fin k₂ → α)
     (h : ∀ t : Fin k₁ ⊕ Fin k₂, ∃ t' ≠ t,
@@ -165,10 +169,11 @@ private theorem card_nonloop_sum_steps_add_two_le_of_isDiag {k₁ k₂ : ℕ}
     card_univ, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin] at hle
   omega
 
-/-- **Connected two-trace vertex bound.** If two cyclic words `w₁` and `w₂` of lengths `k₁` and
-`k₂` share at least one unordered cyclic edge and have no singleton nonloop unordered cyclic edge
-across `Fin k₁ ⊕ Fin k₂`, then their union visits at most `(k₁ + k₂) / 2` vertices. Both even and
-odd total lengths `k₁ + k₂`, as well as singleton loops, are allowed. -/
+/-- *Connected two-trace vertex bound.* If two cyclic words {lean}`w₁` and {lean}`w₂` of lengths
+{lean}`k₁` and {lean}`k₂` share at least one unordered cyclic edge and have no singleton nonloop
+unordered cyclic edge across {lean}`Fin k₁ ⊕ Fin k₂`, then their union visits at most
+$`(k_1 + k_2) / 2` vertices. Both even and odd total lengths $`k_1 + k_2`, as well as singleton
+loops, are allowed. -/
 theorem card_image_union_le_add_div_two_of_shared_edge_of_no_singleton_nonloop_edge {k₁ k₂ : ℕ}
     (w₁ : Fin k₁ → α) (w₂ : Fin k₂ → α)
     (hshare : ∃ i j, s(w₁ i, w₁ (finRotate k₁ i)) = s(w₂ j, w₂ (finRotate k₂ j)))
@@ -230,9 +235,10 @@ theorem card_image_union_le_add_div_two_of_shared_edge_of_no_singleton_nonloop_e
     have : 1 ≤ #E := card_pos.mpr ⟨e₀, he₀E⟩
     omega
 
-/-- Over a finite alphabet `β`, at most `|β|^((k₁ + k₂) / 2) * ((k₁ + k₂) / 2)^(k₁ + k₂)`
-pairs of cyclic words of lengths `k₁` and `k₂` share an unordered cyclic edge and have no
-singleton nonloop unordered cyclic edge across `Fin k₁ ⊕ Fin k₂`. -/
+/-- Over a finite alphabet {lean}`β`, at most
+$`|\beta|^{(k_1 + k_2) / 2} \cdot ((k_1 + k_2) / 2)^{k_1 + k_2}` pairs of cyclic words of lengths
+{lean}`k₁` and {lean}`k₂` share an unordered cyclic edge and have no singleton nonloop unordered
+cyclic edge across {lean}`Fin k₁ ⊕ Fin k₂`. -/
 theorem card_filter_shared_edge_and_no_singleton_nonloop_edge_le {β : Type*} [Fintype β]
     [DecidableEq β] (k₁ k₂ : ℕ) :
     #{p : (Fin k₁ → β) × (Fin k₂ → β) |

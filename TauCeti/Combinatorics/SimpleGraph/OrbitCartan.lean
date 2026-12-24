@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Degree
 public import TauCeti.Combinatorics.SimpleGraph.AdditiveFunction
 
+set_option doc.verso true
+
 
 /-!
 # Cartan column sums on orbits in a forest

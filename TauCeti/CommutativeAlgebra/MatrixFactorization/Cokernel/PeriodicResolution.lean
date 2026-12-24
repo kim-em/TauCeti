@@ -8,32 +8,35 @@ module
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.BaseChange.Projective
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Basic
 public import TauCeti.Algebra.Homology.Periodic.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The periodic resolution of the cokernel of a matrix factorization
 
-Let `X = (X₀ --d₀--> X₁ --d₁--> X₀)` be a finite-projective matrix factorization of a
-non-zero-divisor `w` of a commutative ring `S`, and let `X'` be its reduction modulo `w`, with
-differentials `d₀'` and `d₁'` over the hypersurface ring `R = S/(w)`. The reduced two-periodic
-complex is acyclic (`TauCeti.MatrixFactorization.quotientPeriodicComplex_acyclic`), so
+Let $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` be a finite-projective matrix factorization of a
+non-zero-divisor $`w` of a commutative ring $`S`, and let $`X'` be its reduction modulo $`w`, with
+differentials $`d_0'` and $`d_1'` over the hypersurface ring $`R = S/(w)`. The reduced two-periodic
+complex is acyclic ({name}`TauCeti.MatrixFactorization.quotientPeriodicComplex_acyclic`), so
 
-`⋯ ⟶ X₀' --d₀'--> X₁' --d₁'--> X₀' --d₀'--> X₁' ⟶ coker d₀' ⟶ 0`
+$`\cdots \longrightarrow X_0' --d_0'-\to X_1' --d_1'-\to X_0' --d_0'-\to X_1' \longrightarrow \operatorname{coker}(d_0)' \longrightarrow 0`
 
-is a projective resolution of the cokernel of `d₀'`, periodic of period two from the start
-(`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution`). This is Eisenbud's
+is a projective resolution of the cokernel of $`d_0'`, periodic of period two from the start
+({forward}`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution`). This is Eisenbud's
 periodic resolution attached to a matrix factorization. Its complex is
-`TauCeti.PeriodicComplex.resolutionComplex` of the reduced complex, so it has a periodic tail
+{name}`TauCeti.PeriodicComplex.resolutionComplex` of the reduced complex, so it has a periodic tail
 of period two with empty preperiod
-(`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution_complex_hasPeriodicTail`).
+({forward}`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution_complex_hasPeriodicTail`).
 
-Only the non-zero-divisor hypothesis on `w` is used. Eisenbud's theorem that every finitely
+Only the non-zero-divisor hypothesis on $`w` is used. Eisenbud's theorem that every finitely
 generated module over a hypersurface has an eventually two-periodic minimal resolution of this
-form needs a regular local ring `S` and is not stated here.
+form needs a regular local ring $`S` and is not stated here.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -48,10 +51,10 @@ open CategoryTheory Limits
 
 variable {S : Type u} [CommRing S] {w : S}
 
-/-- **The periodic resolution of a matrix factorization.** For a non-zero-divisor `w`, the
-reduction modulo `w` of a finite-projective matrix factorization `X` is a two-periodic
+/-- *The periodic resolution of a matrix factorization.* For a non-zero-divisor {lean}`w`, the
+reduction modulo {lean}`w` of a finite-projective matrix factorization {lean}`X` is a two-periodic
 projective resolution
-`⋯ ⟶ X₀' --d₀'--> X₁' --d₁'--> X₀' --d₀'--> X₁' ⟶ coker d₀'`
+$`\cdots \longrightarrow X_0' --d_0'-\to X_1' --d_1'-\to X_0' --d_0'-\to X_1' \longrightarrow \operatorname{coker}(d_0)'`
 of the cokernel of its reduced even-to-odd differential, augmented by the cokernel projection. -/
 @[expose]
 def quotientCokernelProjectiveResolution (hw : w ∈ nonZeroDivisors S)
@@ -63,8 +66,8 @@ def quotientCokernelProjectiveResolution (hw : w ∈ nonZeroDivisors S)
     (cokernelπ ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj X))
     (d₀_cokernelπ _) (isColimitCokernelπ _)
 
-/-- The complex of `TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution` unfolds
-the reduced two-periodic complex, with the odd component `X₁'` in degree `0`. -/
+/-- The complex of {name}`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution` unfolds
+the reduced two-periodic complex, with the odd component $`X_1'` in degree $`0`. -/
 @[simp]
 theorem quotientCokernelProjectiveResolution_complex (hw : w ∈ nonZeroDivisors S)
     (X : MatrixFactorization S w) :
@@ -72,7 +75,7 @@ theorem quotientCokernelProjectiveResolution_complex (hw : w ∈ nonZeroDivisors
       PeriodicComplex.resolutionComplex (quotientPeriodicComplex.obj X) 1 :=
   (rfl)
 
-/-- The augmentation of `TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution` is
+/-- The augmentation of {name}`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution` is
 the cokernel projection. -/
 @[simp]
 theorem quotientCokernelProjectiveResolution_π_f_zero (hw : w ∈ nonZeroDivisors S)
@@ -83,7 +86,7 @@ theorem quotientCokernelProjectiveResolution_π_f_zero (hw : w ∈ nonZeroDiviso
         cokernelπ ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj X) :=
   PeriodicComplex.projectiveResolution_π_f_zero ..
 
-/-- The resolution `TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution` is
+/-- The resolution {name}`TauCeti.MatrixFactorization.quotientCokernelProjectiveResolution` is
 two-periodic from the start: it has a periodic tail of period two with empty preperiod. -/
 theorem quotientCokernelProjectiveResolution_complex_hasPeriodicTail
     (hw : w ∈ nonZeroDivisors S) (X : MatrixFactorization S w) :

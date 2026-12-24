@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector partitions
 
-For an integer matrix `A` with rows indexed by `κ` and columns by a finite type `ι`, a *vector
-partition* of an integer vector `b` is a vector `c` of natural numbers with `A *ᵥ c = b`: a way
-of writing `b` as a sum of columns of `A`, the column `j` used `c j` times. This file defines
-the set of vector partitions with its membership lemma and imports only matrix multiplication,
-so that files which use the set without the counting theory need no heavy import. The vector
-partition function and its properties are in `TauCeti.Combinatorics.VectorPartition.Basic`.
+For an integer matrix $`A` with rows indexed by $`\kappa` and columns by a finite type $`\iota`, a
+*vector partition* of an integer vector $`b` is a vector $`c` of natural numbers with $`A c = b`:
+a way of writing $`b` as a sum of columns of $`A`, the column $`j` used $`c(j)` times. This file
+defines the set of vector partitions with its membership lemma and imports only matrix
+multiplication, so that files which use the set without the counting theory need no heavy import.
+The vector partition function and its properties are in
+{module -checked}`TauCeti.Combinatorics.VectorPartition.Basic`.
 
 ## Main definitions
 
-* `Matrix.vectorPartitions A b`: the vector partitions of `b` with parts the columns of `A`.
+* {forward}`Matrix.vectorPartitions` of $`A` and $`b`: the vector partitions of $`b` with parts the
+  columns of $`A`.
 
 ## Main statements
 
-* `Matrix.mem_vectorPartitions`: `c` is a vector partition of `b` exactly when `A *ᵥ c = b`.
+* {forward}`Matrix.mem_vectorPartitions`: $`c` is a vector partition of $`b` exactly when
+  $`A c = b`.
 
 ## References
 
-* B. Sturmfels, *On vector partition functions*, J. Combin. Theory Ser. A **72** (1995), 302–309.
+* B. Sturmfels, _On vector partition functions_, J. Combin. Theory Ser. A *72* (1995), 302–309.
 -/
 
 public section
@@ -36,8 +42,8 @@ namespace Matrix
 
 variable {κ ι : Type*} [Fintype ι]
 
-/-- The *vector partitions* of `b` with parts the columns of the integer matrix `A`: the vectors
-`c` of natural numbers with `A *ᵥ c = b`. -/
+/-- The _vector partitions_ of {lean}`b` with parts the columns of the integer matrix {lean}`A`: the
+vectors $`c` of natural numbers with $`A c = b`. -/
 def vectorPartitions (A : Matrix κ ι ℤ) (b : κ → ℤ) : Set (ι → ℕ) :=
   {c | A *ᵥ (fun j => (c j : ℤ)) = b}
 

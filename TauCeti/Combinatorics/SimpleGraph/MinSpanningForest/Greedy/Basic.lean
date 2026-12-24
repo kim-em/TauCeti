@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Greedy edge colouring for minimum spanning forests
 
-`SimpleGraph.GreedyColoring` records the blue cut rule and red cycle rule of Tarjan,
-*Data Structures and Network Algorithms* (1983), Chapter 6, §6.2.
-`SimpleGraph.GreedyColoring.isAcyclic_fromEdgeSet` shows that the blue edges form a forest.
-`SimpleGraph.GreedyColoring.subset_edgeSet` and
-`SimpleGraph.GreedyColoring.red_subset_edgeSet` place both colours in the graph, and
-`SimpleGraph.GreedyColoring.disjoint` says that no blue edge is red.
-`SimpleGraph.GreedyColoring.red_of_reachable` permits colouring an edge that is not blue
+{forward}`SimpleGraph.GreedyColoring` records the blue cut rule and red cycle rule of Tarjan,
+_Data Structures and Network Algorithms_ (1983), Chapter 6, §6.2.
+{forward}`SimpleGraph.GreedyColoring.isAcyclic_fromEdgeSet` shows that the blue edges form a forest.
+{forward}`SimpleGraph.GreedyColoring.subset_edgeSet` and
+{forward}`SimpleGraph.GreedyColoring.red_subset_edgeSet` place both colours in the graph, and
+{forward}`SimpleGraph.GreedyColoring.disjoint` says that no blue edge is red.
+{forward}`SimpleGraph.GreedyColoring.red_of_reachable` permits colouring an edge that is not blue
 red when blue edges already connect its ends.
 -/
 
@@ -47,7 +50,7 @@ namespace GreedyColoring
 
 variable {B D : Set (Sym2 V)}
 
-/-- In a greedy colouring, the blue edges form an acyclic subgraph of `G`
+/-- In a greedy colouring, the blue edges form an acyclic subgraph of {lean}`G`
 and no blue edge is red. -/
 private theorem blue_invariants (h : GreedyColoring w G B D) :
     (fromEdgeSet B).IsAcyclic ∧ B ⊆ G.edgeSet ∧ Disjoint B D := by
@@ -74,11 +77,11 @@ private theorem blue_invariants (h : GreedyColoring w G B D) :
 theorem isAcyclic_fromEdgeSet (h : GreedyColoring w G B D) : (fromEdgeSet B).IsAcyclic :=
   h.blue_invariants.1
 
-/-- In a greedy colouring of `G`, every blue edge is an edge of `G`. -/
+/-- In a greedy colouring of {lean}`G`, every blue edge is an edge of {lean}`G`. -/
 theorem subset_edgeSet (h : GreedyColoring w G B D) : B ⊆ G.edgeSet :=
   h.blue_invariants.2.1
 
-/-- In a greedy colouring of `G`, every red edge is an edge of `G`. -/
+/-- In a greedy colouring of {lean}`G`, every red edge is an edge of {lean}`G`. -/
 theorem red_subset_edgeSet (h : GreedyColoring w G B D) : D ⊆ G.edgeSet := by
   induction h with
   | init => exact Set.empty_subset _
@@ -90,7 +93,7 @@ theorem red_subset_edgeSet (h : GreedyColoring w G B D) : D ⊆ G.edgeSet := by
 theorem disjoint (h : GreedyColoring w G B D) : Disjoint B D :=
   h.blue_invariants.2.2
 
-/-- An edge `uv` that is not blue may be coloured red if blue edges join its ends. -/
+/-- An edge $`uv` that is not blue may be coloured red if blue edges join its ends. -/
 theorem red_of_reachable [Std.Refl (α := R) (· ≤ ·)] (h : GreedyColoring w G B D)
     {u v : V} (huv : G.Adj u v) (hnB : s(u, v) ∉ B) (hr : (fromEdgeSet B).Reachable u v) :
     GreedyColoring w G B (insert s(u, v) D) := by

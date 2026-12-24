@@ -10,54 +10,65 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Combinatorics.SimpleGraph.Backtracking
 public import TauCeti.Combinatorics.SimpleGraph.Dart.Matrix
 import Mathlib.Data.Set.Finite.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hashimoto matrix of a simple graph
 
 The Hashimoto matrix, or non-backtracking edge matrix, of a simple graph is indexed by its darts:
-the entry at `(a, b)` is `1` when `a` ends where `b` starts and `b` is not the reverse of `a`, and
-`0` otherwise. Its powers count the walks that never step straight back along the dart they
-arrived on. In particular, for `m ≥ 1`, the trace of its `m`-th power is the number `N_m` of
-closed non-backtracking walks of length `m` that do not backtrack across their closing step either,
+the entry at $`(a, b)` is $`1` when $`a` ends where $`b` starts and $`b` is not the reverse of $`a`,
+and $`0` otherwise. Its powers count the walks that never step straight back along the dart they
+arrived on. In particular, for $`m \ge 1`, the trace of its $`m`-th power is the number $`N_m` of
+closed non-backtracking walks of length $`m` that do not backtrack across their closing step either,
 each counted with its starting vertex. These numbers are the coefficients of the logarithmic
 derivative of the Ihara zeta function of the graph, which is how the trace formula below turns into
-the determinant formula `ζ(u) = det(1 - u B)⁻¹`.
+the determinant formula $`\zeta(u) = \det(1 - u B)^{-1}`.
 
 ## Main definitions
 
-* `SimpleGraph.hashimotoMatrix R G`: the Hashimoto matrix of `G` with entries in `R`.
-* `SimpleGraph.NonBacktrackingDartSeq k a b`: the sequences `a = d₀, d₁, …, d_k = b` of
-  non-backtracking adjacent darts.
-* `SimpleGraph.closedNonBacktrackingCount G m`: the number `N_m` of closed non-backtracking walks
-  of length `m` (`SimpleGraph.Walk.IsNonBacktrackingCycle`), each counted with its starting vertex.
+* {forward}`SimpleGraph.hashimotoMatrix` of $`R` and $`G`: the Hashimoto matrix of $`G` with entries
+  in $`R`.
+* {forward_lean}`SimpleGraph.NonBacktrackingDartSeq k a b`: the sequences
+  $`a = d_0, d_1, \ldots, d_k = b` of non-backtracking adjacent darts.
+* {forward_lean}`SimpleGraph.closedNonBacktrackingCount G m`: the number $`N_m` of closed
+  non-backtracking walks of length $`m` ({name}`SimpleGraph.Walk.IsNonBacktrackingCycle`), each
+  counted with its starting vertex.
 
 ## Main results
 
-* `SimpleGraph.hashimotoMatrix_map`: the Hashimoto matrix is preserved by maps of the entries that
-  send `0` to `0` and `1` to `1`.
-* `SimpleGraph.hashimotoMatrix_pow_map`: ring homomorphisms preserve Hashimoto matrix powers.
-* `SimpleGraph.sum_row_hashimotoMatrix`, `SimpleGraph.sum_col_hashimotoMatrix`: the row of a dart
-  `a` sums to `deg a.snd - 1` and the column of a dart `b` sums to `deg b.fst - 1`.
-* `SimpleGraph.hashimotoMatrix_add_dartSymmMatrix`: `B + J = Tᵀ S` for the dart start, end and
-  reversal matrices `S`, `T`, `J`, the form in which Bass's three-term determinant formula
-  (`SimpleGraph.bass_determinant_formula_of_add_dartSymmMatrix_eq`) applies to `B`.
-* `SimpleGraph.closedNonBacktrackingCount_pos_iff`: positivity detects a walk at positive lengths
-  when the dart type is finite.
-* `SimpleGraph.IsAcyclic.closedNonBacktrackingCount_eq_zero`: positive counts vanish in a forest.
-* `SimpleGraph.isAcyclic_iff_closedNonBacktrackingCount_eq_zero`: the converse for finitely many
-  darts.
-* `SimpleGraph.hashimotoMatrix_pow_apply`: the entry `(Bᵏ) a b` is the number of sequences of darts
-  `a = d₀, d₁, …, d_k = b` in which each dart ends where the next starts and is not followed by its
-  reverse.
-* `SimpleGraph.trace_hashimotoMatrix_pow`: for `m ≠ 0`, `tr Bᵐ = N_m`. For `m = 0` the trace is
-  the number of darts, while `N₀` is the number of vertices (`closedNonBacktrackingCount_zero`).
+* {forward}`SimpleGraph.hashimotoMatrix_map`: the Hashimoto matrix is preserved by maps of the
+  entries that send $`0` to $`0` and $`1` to $`1`.
+* {forward}`SimpleGraph.hashimotoMatrix_pow_map`: ring homomorphisms preserve Hashimoto matrix
+  powers.
+* {forward}`SimpleGraph.sum_row_hashimotoMatrix`, {forward}`SimpleGraph.sum_col_hashimotoMatrix`:
+  the row of a dart $`a` sums to $`\deg(v) - 1` for $`v` the end of $`a` and the column of a dart
+  $`b` sums to $`\deg(u) - 1` for $`u` the start of $`b`.
+* {forward}`SimpleGraph.hashimotoMatrix_add_dartSymmMatrix`: $`B + J = T^T S` for the dart start,
+  end and reversal matrices $`S`, $`T`, $`J`, the form in which Bass's three-term determinant
+  formula
+  ({name (scope := "TauCeti.Combinatorics.SimpleGraph.Ihara.Bass")}`SimpleGraph.bass_determinant_formula_of_add_dartSymmMatrix_eq`)
+  applies to $`B`.
+* {forward}`SimpleGraph.closedNonBacktrackingCount_pos_iff`: positivity detects a walk at positive
+  lengths when the dart type is finite.
+* {forward}`SimpleGraph.IsAcyclic.closedNonBacktrackingCount_eq_zero`: positive counts vanish in a
+  forest.
+* {forward}`SimpleGraph.isAcyclic_iff_closedNonBacktrackingCount_eq_zero`: the converse for finitely
+  many darts.
+* {forward}`SimpleGraph.hashimotoMatrix_pow_apply`: the entry $`(B^k) a b` is the number of
+  sequences of darts $`a = d_0, d_1, \ldots, d_k = b` in which each dart ends where the next starts
+  and is not followed by its reverse.
+* {forward}`SimpleGraph.trace_hashimotoMatrix_pow`: for $`m \ne 0`, $`tr B^m = N_m`. For $`m = 0`
+  the trace is the number of darts, while $`N_0` is the number of vertices
+  ({forward (full := SimpleGraph.closedNonBacktrackingCount_zero)}`closedNonBacktrackingCount_zero`).
 
 ## References
 
-* K. Hashimoto, *Zeta functions of finite graphs and representations of p-adic groups*, in
+* K. Hashimoto, _Zeta functions of finite graphs and representations of p-adic groups_, in
   Automorphic Forms and Geometry of Arithmetic Varieties, Adv. Stud. Pure Math. 15 (1989), 211–280.
-* A. Terras, *Zeta Functions of Graphs: A Stroll through the Garden*, Cambridge Studies in Advanced
-  Mathematics 128, Cambridge University Press, 2011: the edge adjacency matrix `W₁` and the trace
+* A. Terras, _Zeta Functions of Graphs: A Stroll through the Garden_, Cambridge Studies in Advanced
+  Mathematics 128, Cambridge University Press, 2011: the edge adjacency matrix $`W_1` and the trace
   formula for its powers.
 -/
 
@@ -69,28 +80,29 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The sequences of darts `a = d₀, d₁, …, d_k = b` in which each dart ends where the next starts
-and is not followed by its reverse (`SimpleGraph.NonBacktrackingDartAdj`), recorded as the list `l`
-of the `k` darts after `a`. -/
+/-- The sequences of darts $`a = d_0, d_1, \ldots, d_k = b` in which each dart ends where the next
+starts and is not followed by its reverse ({name}`SimpleGraph.NonBacktrackingDartAdj`), recorded as
+the list $`l` of the {lean}`k` darts after {lean}`a`. -/
 abbrev NonBacktrackingDartSeq (k : ℕ) (a b : G.Dart) : Type _ :=
   {l : List G.Dart // l.length = k ∧ (a :: l).IsChain G.NonBacktrackingDartAdj ∧
     (a :: l).getLast (List.cons_ne_nil a l) = b}
 
-/-- The number `N_m` of closed non-backtracking walks of length `m`
-(`SimpleGraph.Walk.IsNonBacktrackingCycle`), each counted with its starting vertex: a primitive
-cycle of length `m ≥ 1` traversed in one direction contributes `m` walks, one for each starting
-point. -/
+/-- The number $`N_m` of closed non-backtracking walks of length {lean}`m`
+({name}`SimpleGraph.Walk.IsNonBacktrackingCycle`), each counted with its starting vertex: a
+primitive cycle of length $`m \ge 1` traversed in one direction contributes {lean}`m` walks, one for
+each starting point. -/
 noncomputable def closedNonBacktrackingCount (G : SimpleGraph V) (m : ℕ) : ℕ :=
   Nat.card {c : Σ u : V, G.Walk u u // c.2.length = m ∧ c.2.IsNonBacktrackingCycle}
 
-/-- `N_m` is the number of closed non-backtracking walks of length `m`, each with its starting
-vertex. -/
+/-- $`N_m` is the number of closed non-backtracking walks of length {lean}`m`, each with its
+starting vertex. -/
 theorem closedNonBacktrackingCount_def (G : SimpleGraph V) (m : ℕ) :
     G.closedNonBacktrackingCount m =
       Nat.card {c : Σ u : V, G.Walk u u // c.2.length = m ∧ c.2.IsNonBacktrackingCycle} :=
   (rfl)
 
-/-- The closed walks of length zero are the walks `nil`, one at each vertex. -/
+/-- The closed walks of length zero are the walks {name (full := SimpleGraph.Walk.nil)}`nil`, one at
+each vertex. -/
 theorem closedNonBacktrackingCount_zero (G : SimpleGraph V) :
     G.closedNonBacktrackingCount 0 = Nat.card V :=
   Nat.card_congr
@@ -149,9 +161,9 @@ theorem isAcyclic_iff_closedNonBacktrackingCount_eq_zero (G : SimpleGraph V) [Fi
 
 variable [DecidableEq V] (R : Type*) (G)
 
-/-- The *Hashimoto matrix* (non-backtracking edge matrix) of a simple graph, indexed by its darts:
-the entry at `(a, b)` is `1` if `a` ends where `b` starts and `b` is not the reverse of `a`, and `0`
-otherwise. -/
+/-- The _Hashimoto matrix_ (non-backtracking edge matrix) of a simple graph, indexed by its darts:
+the entry at $`(a, b)` is $`1` if $`a` ends where $`b` starts and $`b` is not the reverse of $`a`,
+and $`0` otherwise. -/
 def hashimotoMatrix [Zero R] [One R] : Matrix G.Dart G.Dart R :=
   of fun a b => if a.snd = b.fst ∧ b ≠ a.symm then 1 else 0
 
@@ -187,8 +199,8 @@ theorem hashimotoMatrix_apply_symm_symm [Zero R] [One R] (a b : G.Dart) :
   simp only [hashimotoMatrix_apply, Dart.symm_toProd, Prod.snd_swap, Dart.symm_symm]
   grind [Dart.symm_symm, Dart.fst_symm]
 
-/-- The Hashimoto matrix is preserved by every map of the entries sending `0` to `0` and `1`
-to `1`, such as a ring homomorphism. -/
+/-- The Hashimoto matrix is preserved by every map of the entries sending $`0` to $`0` and $`1`
+to $`1`, such as a ring homomorphism. -/
 @[simp]
 theorem hashimotoMatrix_map [Zero R] [One R] {S : Type*} [Zero S] [One S] (f : R → S)
     (h₀ : f 0 = 0) (h₁ : f 1 = 1) : (G.hashimotoMatrix R).map f = G.hashimotoMatrix S := by
@@ -205,7 +217,8 @@ theorem hashimotoMatrix_pow_map (G : SimpleGraph V) [Fintype G.Dart]
   rw [Matrix.map_pow, hashimotoMatrix_map f (map_zero f) (map_one f)]
 
 /-- Adding the backtracking steps back to the Hashimoto matrix gives all steps between adjacent
-darts: `B + J = Tᵀ S`, for `S`, `T` the dart start and end matrices and `J` the reversal matrix. -/
+darts: $`B + J = T^T S`, for $`S`, $`T` the dart start and end matrices and $`J` the reversal
+matrix. -/
 theorem hashimotoMatrix_add_dartSymmMatrix [Fintype V] [NonAssocSemiring R] :
     G.hashimotoMatrix R + G.dartSymmMatrix R = (G.dartSndMatrix R)ᵀ * G.dartFstMatrix R := by
   ext a b
@@ -215,8 +228,8 @@ theorem hashimotoMatrix_add_dartSymmMatrix [Fintype V] [NonAssocSemiring R] :
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- The row of a dart `a` sums to `deg a.snd - 1`: it is followed by every dart leaving its end
-except its reverse. -/
+/-- The row of a dart {lean}`a` sums to $`\deg(v) - 1` for $`v` the end of $`a`: it is followed by
+every dart leaving its end except its reverse. -/
 theorem sum_row_hashimotoMatrix [AddCommMonoidWithOne R] (a : G.Dart) :
     ∑ b, G.hashimotoMatrix R a b = (G.degree a.snd - 1 : ℕ) := by
   simp only [hashimotoMatrix_apply, sum_boole]
@@ -226,8 +239,8 @@ theorem sum_row_hashimotoMatrix [AddCommMonoidWithOne R] (a : G.Dart) :
   ext b
   simp [eq_comm, and_comm]
 
-/-- The column of a dart `b` sums to `deg b.fst - 1`: it follows every dart entering its start
-except its reverse. -/
+/-- The column of a dart {lean}`b` sums to $`\deg(u) - 1` for $`u` the start of $`b`: it follows
+every dart entering its start except its reverse. -/
 theorem sum_col_hashimotoMatrix [AddCommMonoidWithOne R] (b : G.Dart) :
     ∑ a, G.hashimotoMatrix R a b = (G.degree b.fst - 1 : ℕ) := by
   have h (a : G.Dart) : G.hashimotoMatrix R a.symm b = G.hashimotoMatrix R b.symm a := by
@@ -237,16 +250,16 @@ theorem sum_col_hashimotoMatrix [AddCommMonoidWithOne R] (b : G.Dart) :
   rw [← Dart.fst_symm b.symm, Dart.symm_symm]
 
 omit [DecidableEq V] [Fintype V] [DecidableRel G.Adj] in
-/-- There are finitely many sequences of `k` darts after a given dart, as there are finitely many
-lists of darts of length `k`. -/
+/-- There are finitely many sequences of {lean}`k` darts after a given dart, as there are finitely
+many lists of darts of length {lean}`k`. -/
 instance [Finite G.Dart] (k : ℕ) (a b : G.Dart) : Finite (NonBacktrackingDartSeq k a b) :=
   have := (List.finite_length_eq G.Dart k).to_subtype
   Finite.of_injective (fun l => (⟨l.val, l.property.1⟩ : {l : List G.Dart | l.length = k}))
     fun _ _ h => Subtype.ext (by simpa using h)
 
-/-- The entry `(Bᵏ) a b` of a power of the Hashimoto matrix is the number of sequences of darts
-`a = d₀, d₁, …, d_k = b` in which each dart ends where the next starts and is not followed by its
-reverse, here written `a :: l`. -/
+/-- The entry $`(B^k) a b` of a power of the Hashimoto matrix is the number of sequences of darts
+$`a = d_0, d_1, \ldots, d_k = b` in which each dart ends where the next starts and is not followed
+by its reverse, here written $`a :: l`. -/
 theorem hashimotoMatrix_pow_apply [Semiring R] (k : ℕ) (a b : G.Dart) :
     (G.hashimotoMatrix R ^ k) a b = Nat.card (NonBacktrackingDartSeq k a b) := by
   induction k generalizing a with
@@ -279,9 +292,9 @@ theorem hashimotoMatrix_pow_apply [Semiring R] (k : ℕ) (a b : G.Dart) :
         exact ⟨⟨⟨c, hc.1⟩, ⟨l, by simpa using hl, hc.2, by simpa using hb⟩⟩, rfl⟩
 
 omit [DecidableEq V] [Fintype V] [DecidableRel G.Adj] in
-/-- A sequence `a, d₁, …, d_k, a` of darts in which each dart ends where the next starts and is not
-followed by its reverse lists the darts of a closed non-backtracking walk at the start of `a`,
-followed by `a` again. -/
+/-- A sequence $`a, d_1, \ldots, d_k, a` of darts in which each dart ends where the next starts and
+is not followed by its reverse lists the darts of a closed non-backtracking walk at the start of
+{lean}`a`, followed by {lean}`a` again. -/
 private theorem exists_isNonBacktrackingCycle_darts {a : G.Dart} {l : List G.Dart} (hl : l ≠ [])
     (hc : (a :: l).IsChain G.NonBacktrackingDartAdj)
     (hb : (a :: l).getLast (List.cons_ne_nil a l) = a) :
@@ -302,9 +315,9 @@ private theorem exists_isNonBacktrackingCycle_darts {a : G.Dart} {l : List G.Dar
   exact ⟨p, (Walk.isNonBacktrackingCycle_iff_isChain p).mpr (hpd ▸ hc), hpd⟩
 
 omit [DecidableEq V] [Fintype V] [DecidableRel G.Adj] in
-/-- The closed non-backtracking walks of length `k + 1` correspond to the sequences
-`a, d₁, …, d_k, a` of darts in which each dart ends where the next starts and is not followed by
-its reverse: a walk is sent to its darts followed by its first dart again. -/
+/-- The closed non-backtracking walks of length $`k + 1` correspond to the sequences
+$`a, d_1, \ldots, d_k, a` of darts in which each dart ends where the next starts and is not followed
+by its reverse: a walk is sent to its darts followed by its first dart again. -/
 private theorem closedNonBacktrackingCount_add_one (k : ℕ) :
     G.closedNonBacktrackingCount (k + 1) =
       Nat.card (Σ a : G.Dart, NonBacktrackingDartSeq (k + 1) a a) := by
@@ -351,10 +364,10 @@ private theorem closedNonBacktrackingCount_add_one (k : ℕ) :
       grind [Walk.length_darts, List.length_append, List.length_take]
     exact ⟨⟨⟨a.fst, p⟩, hlen, hp⟩, hψ ((hψφ hlen hp).trans hpd)⟩
 
-/-- **The trace formula.** For `m ≠ 0` the trace of the `m`-th power of the Hashimoto matrix is the
-number `N_m` of closed non-backtracking walks of length `m`, each counted with its starting
-vertex. For `m = 0` the trace is the number of darts, while `N₀` is the number of vertices
-(`SimpleGraph.closedNonBacktrackingCount_zero`). -/
+/-- *The trace formula.* For $`m \ne 0` the trace of the {lean}`m`-th power of the Hashimoto matrix
+is the number $`N_m` of closed non-backtracking walks of length {lean}`m`, each counted with its
+starting vertex. For $`m = 0` the trace is the number of darts, while $`N_0` is the number of
+vertices ({name}`SimpleGraph.closedNonBacktrackingCount_zero`). -/
 theorem trace_hashimotoMatrix_pow [Semiring R] {m : ℕ} (hm : m ≠ 0) :
     (G.hashimotoMatrix R ^ m).trace = G.closedNonBacktrackingCount m := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm

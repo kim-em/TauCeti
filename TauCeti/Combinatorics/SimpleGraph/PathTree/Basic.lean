@@ -8,23 +8,26 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 public import TauCeti.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Godsil's path tree
 
-The vertices of `SimpleGraph.pathTree G u` are the paths of `G` starting at `u`, with their
-endpoints retained. Two vertices are adjacent when one path extends the other by one edge.
-The zero-length path is the root. The resulting graph is a tree, even when `G` is infinite
-or disconnected. For finite `G` it is finite, and its degrees are bounded by the degrees at
-the corresponding endpoints in `G`.
+The vertices of {forward_lean}`SimpleGraph.pathTree G u` are the paths of $`G` starting at $`u`,
+with their endpoints retained. Two vertices are adjacent when one path extends the other by one
+edge. The zero-length path is the root. The resulting graph is a tree, even when $`G` is infinite or
+disconnected. For finite $`G` it is finite, and its degrees are bounded by the degrees at the
+corresponding endpoints in $`G`.
 
 Path trees turn identities for the matching polynomial of a general graph into identities
 for trees, where adjacency characteristic polynomials can be used instead.
 
 ## References
 
-* C. D. Godsil, *Algebraic matching theory*, Electron. J. Combin. 2 (1995), #R8, §2.
-* D. A. Spielman, *Spectral Graph Theory*, Lecture 26 (2018), §26.5.
+* C. D. Godsil, _Algebraic matching theory_, Electron. J. Combin. 2 (1995), #R8, §2.
+* D. A. Spielman, _Spectral Graph Theory_, Lecture 26 (2018), §26.5.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) (u : V)
 
-/-- Godsil's path tree rooted at `u`: vertices are paths starting at `u`, and an edge
+/-- Godsil's path tree rooted at {lean}`u`: vertices are paths starting at {lean}`u`, and an edge
 adds or removes the last edge of a path. -/
 def pathTree : SimpleGraph (Σ v, G.Path u v) :=
   .fromRel fun p q ↦ ∃ h : G.Adj p.1 q.1, p.2.val.concat h = q.2.val
@@ -41,7 +44,7 @@ def pathTree : SimpleGraph (Σ v, G.Path u v) :=
 /-- The root of the path tree, represented by the zero-length path. -/
 def pathTreeRoot : Σ v, G.Path u v := ⟨u, Path.nil⟩
 
-/-- The root is the vertex represented by the zero-length path at `u`. -/
+/-- The root is the vertex represented by the zero-length path at {lean}`u`. -/
 theorem pathTreeRoot_def : G.pathTreeRoot u = ⟨u, Path.nil⟩ := (rfl)
 
 variable {G u}
@@ -102,7 +105,8 @@ theorem pathTree_reachable_root (G : SimpleGraph V) (u : V) (p : Σ v, G.Path u 
     have hp' := (Walk.isPath_concat h).1 hp
     exact (ih hp'.1).trans ((pathTree_adj.2 (Or.inl ⟨h, rfl⟩)).reachable)
 
-/-- Godsil's path tree is a tree, without any finiteness or connectedness assumption on `G`. -/
+/-- Godsil's path tree is a tree, without any finiteness or connectedness assumption on {lean}`G`.
+-/
 theorem pathTree_isTree (G : SimpleGraph V) (u : V) : (G.pathTree u).IsTree := by
   refine ⟨(connected_iff_exists_forall_reachable _).2 ⟨G.pathTreeRoot u, ?_⟩, ?_⟩
   · exact G.pathTree_reachable_root u
@@ -111,7 +115,7 @@ theorem pathTree_isTree (G : SimpleGraph V) (u : V) : (G.pathTree u).IsTree := b
         intro p q r hq hr hlq hlr
         exact pathTree_eq_of_adj_of_length_le hq hr hlq hlr)
 
-/-- The root has endpoint `u`. -/
+/-- The root has endpoint {lean}`u`. -/
 @[simp]
 theorem pathTreeRoot_fst (G : SimpleGraph V) (u : V) : (G.pathTreeRoot u).1 = u := (rfl)
 
@@ -133,7 +137,7 @@ theorem eq_pathTreeRoot_iff {p : Σ v, G.Path u v} :
     | nil => rfl
     | cons h' p => simp at h
 
-/-- The neighbours of the root are precisely the one-edge paths starting at `u`. -/
+/-- The neighbours of the root are precisely the one-edge paths starting at {lean}`u`. -/
 @[simp↓]
 theorem pathTree_adj_root {p : Σ v, G.Path u v} :
     (G.pathTree u).Adj (G.pathTreeRoot u) p ↔
@@ -142,14 +146,14 @@ theorem pathTree_adj_root {p : Σ v, G.Path u v} :
     Walk.concat_ne_nil, exists_false, or_false]
   exact exists_congr fun _ ↦ eq_comm
 
-/-- The neighbours of the root are precisely the one-edge paths starting at `u`. -/
+/-- The neighbours of the root are precisely the one-edge paths starting at {lean}`u`. -/
 @[simp↓]
 theorem pathTree_adj_root_right {p : Σ v, G.Path u v} :
     (G.pathTree u).Adj p (G.pathTreeRoot u) ↔
       ∃ h : G.Adj u p.1, p.2.val = Walk.cons h Walk.nil := by
   rw [adj_comm, pathTree_adj_root]
 
-/-- Distinct neighbours of a path-tree vertex have distinct endpoints in `G`. -/
+/-- Distinct neighbours of a path-tree vertex have distinct endpoints in {lean}`G`. -/
 theorem pathTree_neighbor_end_injective (G : SimpleGraph V) (u : V) (p : Σ v, G.Path u v) :
     Function.Injective (fun q : (G.pathTree u).neighborSet p ↦ q.val.1) := by
   intro q r he
@@ -167,7 +171,7 @@ theorem pathTree_neighbor_end_injective (G : SimpleGraph V) (u : V) (p : Σ v, G
   · exact (Walk.IsPath.end_ne_of_concat_eq (her.symm ▸ r.val.2.property) heq he.symm).elim
   · exact Path.sigma_eq_of_concat_eq q.val.2 r.val.2 (heq.trans her.symm)
 
-/-- A path-tree vertex has degree at most the degree of its endpoint in `G`.
+/-- A path-tree vertex has degree at most the degree of its endpoint in {lean}`G`.
 Only the two neighbour sets need to be finite. -/
 theorem degree_pathTree_le (G : SimpleGraph V) (u : V) (p : Σ v, G.Path u v)
     [Fintype ((G.pathTree u).neighborSet p)] [Fintype (G.neighborSet p.1)] :
@@ -179,8 +183,8 @@ theorem degree_pathTree_le (G : SimpleGraph V) (u : V) (p : Σ v, G.Path u v)
   intro q r hqr
   exact G.pathTree_neighbor_end_injective u p (congrArg Subtype.val hqr)
 
-/-- When `G` is a tree, taking endpoints identifies its path tree at `u` with `G`.
-The inverse selects the unique path from `u` to each vertex. -/
+/-- When {lean}`G` is a tree, taking endpoints identifies its path tree at {lean}`u` with {lean}`G`.
+The inverse selects the unique path from {lean}`u` to each vertex. -/
 noncomputable def IsTree.pathTreeIso (hG : G.IsTree) (u : V) : G.pathTree u ≃g G := by
   classical
   exact {

@@ -8,40 +8,45 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.IncMatrix.Oriented
 public import TauCeti.Combinatorics.WeightedGraph.Laplacian.Basic
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian of edge weights on a simple graph
 
-Real edge weights `w : Sym2 V → ℝ` on a simple graph `G` give the weight matrix
-`W = G.weightMatrix w`, with entry `w s(x, y)` at adjacent `x`, `y` and `0` elsewhere; the weights
-are read only on the edges of `G`. Its combinatorial Laplacian `L_w = D_w - W`, in the sense of
-`TauCeti.WeightedGraph.laplacian`, is the weighted Laplacian of `G`. Unit weights give the
-adjacency matrix, and hence Mathlib's `SimpleGraph.lapMatrix`.
+Real edge weights $`w : \operatorname{Sym2}(V) \to \mathbb{R}` on a simple graph $`G` give the
+weight matrix $`W` = {forward_lean (ns := SimpleGraph)}`weightMatrix G w`, with entry $`w(s(x, y))`
+at adjacent $`x`, $`y` and $`0` elsewhere; the weights are read only on the edges of $`G`. Its
+combinatorial Laplacian $`L_w = D_w - W`, in the sense of {name}`TauCeti.WeightedGraph.laplacian`,
+is the weighted Laplacian of $`G`. Unit weights give the adjacency matrix, and hence Mathlib's
+{name}`SimpleGraph.lapMatrix`.
 
-For every orientation `O` of `G` the weighted Laplacian factors through the oriented incidence
-matrix `B = G.orientedIncMatrix O ℝ` as `L_w = B diag(w) Bᵀ`, where the diagonal matrix carries the
-weight of the edge under each chosen dart. No sign condition on the weights is needed for the
-factorization; for nonnegative weights it shows that `L_w` is positive semidefinite. The
-factorization is the form in which the matrix-tree theorems expand the minors of `L_w` by the
-Cauchy–Binet formula.
+For every orientation $`O` of $`G` the weighted Laplacian factors through the oriented incidence
+matrix $`B` = {name}`SimpleGraph.orientedIncMatrix` of $`G`, $`O` and $`\mathbb{R}` as
+$`L_w = B \operatorname{diag}(w) B^{\top}`, where the diagonal matrix carries the weight of the edge
+under each chosen dart. No sign condition on the weights is needed for the factorization; for
+nonnegative weights it shows that $`L_w` is positive semidefinite. The factorization is the form in
+which the matrix-tree theorems expand the minors of $`L_w` by the Cauchy–Binet formula.
 
 ## Main definitions
 
-* `SimpleGraph.weightMatrix`: the weight matrix of edge weights.
+* {forward}`SimpleGraph.weightMatrix`: the weight matrix of edge weights.
 
 ## Main results
 
-* `SimpleGraph.weightMatrix_one`: unit weights give the adjacency matrix.
-* `SimpleGraph.degree_weightMatrix`: the weighted degree of a vertex is the sum of the weights of
-  the edges at it.
-* `SimpleGraph.orientedIncMatrix_mul_diagonal_mul_transpose`: `B diag(w) Bᵀ = L_w`.
-* `SimpleGraph.posSemidef_laplacian_weightMatrix`: for nonnegative weights, `L_w` is positive
-  semidefinite.
+* {forward}`SimpleGraph.weightMatrix_one`: unit weights give the adjacency matrix.
+* {forward}`SimpleGraph.degree_weightMatrix`: the weighted degree of a vertex is the sum of the
+  weights of the edges at it.
+* {forward}`SimpleGraph.orientedIncMatrix_mul_diagonal_mul_transpose`:
+  $`B \operatorname{diag}(w) B^{\top} = L_w`.
+* {forward}`SimpleGraph.posSemidef_laplacian_weightMatrix`: for nonnegative weights, $`L_w` is
+  positive semidefinite.
 
 ## References
 
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer, 2014, introduction to Chapter 4.
-* M. Fiedler, *Matrices and Graphs in Geometry*, Encyclopedia of Mathematics and its
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer, 2014, introduction to Chapter 4.
+* M. Fiedler, _Matrices and Graphs in Geometry_, Encyclopedia of Mathematics and its
   Applications 139, Cambridge University Press, 2011, §6.1.
 -/
 
@@ -53,15 +58,15 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The weight matrix of edge weights `w` on `G`: the entry at adjacent vertices `x`, `y` is the
-weight `w s(x, y)` of their edge, and every other entry is `0`. -/
+/-- The weight matrix of edge weights {lean}`w` on {lean}`G`: the entry at adjacent vertices $`x`,
+$`y` is the weight $`w(s(x, y))` of their edge, and every other entry is $`0`. -/
 def weightMatrix (w : Sym2 V → ℝ) : Matrix V V ℝ :=
   of fun x y => if G.Adj x y then w s(x, y) else 0
 
 variable {G} {w : Sym2 V → ℝ}
 
-/-- The entry of the weight matrix at `x`, `y` is `w s(x, y)` if `x` and `y` are adjacent and `0`
-otherwise. -/
+/-- The entry of the weight matrix at {lean}`x`, {lean}`y` is {lean}`w s(x, y)` if {lean}`x` and
+{lean}`y` are adjacent and $`0` otherwise. -/
 theorem weightMatrix_apply (w : Sym2 V → ℝ) (x y : V) :
     G.weightMatrix w x y = if G.Adj x y then w s(x, y) else 0 :=
   (rfl)
@@ -71,7 +76,7 @@ theorem weightMatrix_apply (w : Sym2 V → ℝ) (x y : V) :
 theorem weightMatrix_apply_of_adj {x y : V} (h : G.Adj x y) : G.weightMatrix w x y = w s(x, y) := by
   simp [weightMatrix_apply, h]
 
-/-- The entry of the weight matrix at nonadjacent vertices is `0`. -/
+/-- The entry of the weight matrix at nonadjacent vertices is $`0`. -/
 @[simp]
 theorem weightMatrix_apply_of_not_adj {x y : V} (h : ¬G.Adj x y) : G.weightMatrix w x y = 0 := by
   simp [weightMatrix_apply, h]
@@ -119,8 +124,9 @@ section Orientation
 
 variable [DecidableEq V] [Fintype V]
 
-/-- The weight summed over the darts from `x` to `y` is the entry of the weight matrix at
-`x`, `y`: there is one such dart if `x` and `y` are adjacent and none otherwise. -/
+/-- The weight summed over the darts from {lean}`x` to {lean}`y` is the entry of the weight matrix
+at {lean}`x`, {lean}`y`: there is one such dart if {lean}`x` and {lean}`y` are adjacent and none
+otherwise. -/
 private theorem sum_dart_fst_snd (w : Sym2 V → ℝ) (x y : V) :
     ∑ a : G.Dart with a.fst = x ∧ a.snd = y, w a.edge = G.weightMatrix w x y := by
   by_cases h : G.Adj x y
@@ -134,15 +140,15 @@ private theorem sum_dart_fst_snd (w : Sym2 V → ℝ) (x y : V) :
     simp only [mem_filter, mem_univ, true_and] at ha
     exact absurd (ha.1 ▸ ha.2 ▸ a.adj) h
 
-/-- The weight summed over the darts starting at `x` is the weighted degree of `x`. -/
+/-- The weight summed over the darts starting at {lean}`x` is the weighted degree of {lean}`x`. -/
 private theorem sum_dart_fst (w : Sym2 V → ℝ) (x : V) :
     ∑ a : G.Dart with a.fst = x, w a.edge = WeightedGraph.degree (G.weightMatrix w) x := by
   rw [degree_def, ← sum_fiberwise _ (fun a : G.Dart => a.snd)]
   simp only [filter_filter, sum_dart_fst_snd]
 
-/-- **The weighted Laplacian factors through the oriented incidence matrix**:
-`B diag(w) Bᵀ = L_w` for every orientation, where the diagonal matrix carries the weight of the
-edge under each chosen dart. -/
+/-- *The weighted Laplacian factors through the oriented incidence matrix*:
+$`B \operatorname{diag}(w) B^{\top} = L_w` for every orientation, where the diagonal matrix carries
+the weight of the edge under each chosen dart. -/
 theorem orientedIncMatrix_mul_diagonal_mul_transpose (O : DoubledQuiver.Orientation G)
     [Fintype O.carrier] (w : Sym2 V → ℝ) :
     G.orientedIncMatrix O ℝ * diagonal (fun d : O.carrier => w d.val.edge) *
@@ -171,7 +177,7 @@ theorem orientedIncMatrix_mul_diagonal_mul_transpose (O : DoubledQuiver.Orientat
     · simp only [mem_filter, mem_univ, true_and] at ha
       grind
 
-/-- **Nonnegative edge weights give a positive semidefinite Laplacian.** -/
+/-- *Nonnegative edge weights give a positive semidefinite Laplacian.* -/
 theorem posSemidef_laplacian_weightMatrix (hw : ∀ e ∈ G.edgeSet, 0 ≤ w e) :
     (laplacian (G.weightMatrix w)).PosSemidef := by
   classical

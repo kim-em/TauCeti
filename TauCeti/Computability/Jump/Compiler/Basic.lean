@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Computability.Jump.Compiler.Index
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A compiler for querying translated diagonal indices
 
-`Code.jumpProgram` queries its oracle at the index produced by `Code.jumpIndex`. The compiler
-chooses its translator code noncomputably. The resulting map and its iteration are primitive
-recursive. A program computing the characteristic-function oracle of `A` in that of `B` compiles
-to a reduction from `A.jump` to `B.jump`. Iteration lifts the supplied reduction to matching
-finite jump levels.
+{forward (full := TauCeti.Oracle.Single.Code.jumpProgram)}`Code.jumpProgram` queries its oracle at
+the index produced by {name (full := TauCeti.Oracle.Single.Code.jumpIndex)}`Code.jumpIndex`. The
+compiler chooses its translator code noncomputably. The resulting map and its iteration are
+primitive recursive. A program computing the characteristic-function oracle of $`A` in that of $`B`
+compiles to a reduction from the jump of $`A` to the jump of $`B`. Iteration lifts the supplied
+reduction to matching finite jump levels.
 -/
 
 public section
@@ -30,9 +34,9 @@ private theorem exists_jumpIndexCode : ∃ c : Code, ∀ O n,
     primrec₂_jumpIndex.comp ((Primrec.ofNat Code).comp (Primrec.fst.comp Primrec.unpair))
       (Primrec.snd.comp Primrec.unpair)
 
-/-- Compile a program that translates a halting index using `d` and queries its oracle at the
-translated index. The translator code is chosen noncomputably and fixed for all `d`.
-`primrec_jumpProgram` proves primitive recursiveness of the resulting map. -/
+/-- Compile a program that translates a halting index using {lean}`d` and queries its oracle at the
+translated index. The translator code is chosen noncomputably and fixed for all {lean}`d`.
+{forward}`primrec_jumpProgram` proves primitive recursiveness of the resulting map. -/
 noncomputable def jumpProgram (d : Code) : Code :=
   comp oracle (exists_jumpIndexCode.choose.curry (encode d))
 

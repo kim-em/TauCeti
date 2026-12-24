@@ -8,30 +8,34 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 public import TauCeti.Combinatorics.SimpleGraph.CompleteMultipartite
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete equipartite graphs are strongly regular
 
-The complete equipartite graph `K_{m × a}` (Mathlib's `SimpleGraph.completeEquipartiteGraph m a`)
-has the vertex set `Fin m × Fin a`, and two vertices are adjacent when they lie in different
-parts, that is, when their first coordinates differ. Its complement `m K_a` is the disjoint union
-of `m` complete graphs on `a` vertices. This file proves that both graphs are strongly regular,
-from the counts of common neighbours in `TauCeti.Combinatorics.SimpleGraph.CompleteMultipartite`.
+The complete equipartite graph $`K_{m \times a}` (Mathlib's
+{forward_lean}`SimpleGraph.completeEquipartiteGraph m a`) has the vertex set
+{forward_lean}`Fin m × Fin a`, and two vertices are adjacent when they lie in different parts, that
+is, when their first coordinates differ. Its complement $`m K_a` is the disjoint union of $`m`
+complete graphs on $`a` vertices. This file proves that both graphs are strongly regular, from the
+counts of common neighbours in {module}`TauCeti.Combinatorics.SimpleGraph.CompleteMultipartite`.
 
-The parameters use truncated subtraction and hold for all `m` and `a`. For `m = 1` the graph
-`K_{1 × a}` is edgeless with parameters `(a, 0, 0, 0)`, and its complement is the complete graph
-`K_a` with parameters `(a, a - 1, a - 2, 0)`.
+The parameters use truncated subtraction and hold for all $`m` and $`a`. For $`m = 1` the graph
+$`K_{1 \times a}` is edgeless with parameters $`(a, 0, 0, 0)`, and its complement is the complete
+graph $`K_a` with parameters $`(a, a - 1, a - 2, 0)`.
 
 ## Main results
 
-* `TauCeti.completeEquipartiteGraph_isSRGWith`: `K_{m × a}` is strongly regular with
-  parameters `(m a, (m - 1) a, (m - 2) a, (m - 1) a)`.
-* `TauCeti.compl_completeEquipartiteGraph_isSRGWith`: `m K_a` is strongly regular with
-  parameters `(m a, a - 1, a - 2, 0)`.
+* {forward}`TauCeti.completeEquipartiteGraph_isSRGWith`: $`K_{m \times a}` is strongly regular with
+  parameters $`(ma, (m - 1)a, (m - 2)a, (m - 1)a)`.
+* {forward}`TauCeti.compl_completeEquipartiteGraph_isSRGWith`: $`m K_a` is strongly regular with
+  parameters $`(ma, a - 1, a - 2, 0)`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Section 9.1.1 (vii) and (ix), p. 116.
 -/
 
@@ -41,8 +45,8 @@ namespace TauCeti
 
 open SimpleGraph
 
-/-- **Complete equipartite graphs.** `K_{m × a}` is strongly regular with parameters
-`(m a, (m - 1) a, (m - 2) a, (m - 1) a)`. -/
+/-- *Complete equipartite graphs.* $`K_{m \times a}` is strongly regular with parameters
+$`(ma, (m - 1)a, (m - 2)a, (m - 1)a)`. -/
 theorem completeEquipartiteGraph_isSRGWith (m a : ℕ) :
     (completeEquipartiteGraph m a).IsSRGWith (m * a) ((m - 1) * a) ((m - 2) * a)
       ((m - 1) * a) := by
@@ -57,8 +61,8 @@ theorem completeEquipartiteGraph_isSRGWith (m a : ℕ) :
   · rw [hcard, not_not.1 (completeEquipartiteGraph_adj.not.1 h), Set.pair_eq_singleton,
       Set.ncard_singleton]
 
-/-- **Disjoint unions of complete graphs.** The complement `m K_a` of `K_{m × a}` is strongly
-regular with parameters `(m a, a - 1, a - 2, 0)`. -/
+/-- *Disjoint unions of complete graphs.* The complement $`m K_a` of $`K_{m \times a}` is strongly
+regular with parameters $`(ma, a - 1, a - 2, 0)`. -/
 theorem compl_completeEquipartiteGraph_isSRGWith (m a : ℕ) :
     (completeEquipartiteGraph m a)ᶜ.IsSRGWith (m * a) (a - 1) (a - 2) 0 where
   card := by simp

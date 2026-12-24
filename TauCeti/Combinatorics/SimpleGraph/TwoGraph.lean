@@ -9,19 +9,21 @@ public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Data.Set.Card
 import Mathlib.Algebra.BigOperators.Ring.Nat
 public import TauCeti.Combinatorics.SimpleGraph.OddTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-graphs
 
-`TauCeti.IsTwoGraph` is the four-point parity condition on a set of triples, and
-`TauCeti.IsRegularTwoGraph Δ a` says that every pair of distinct points lies in exactly `a`
-members of `Δ`.
-`SimpleGraph.isTwoGraph_oddTripleSet` applies the edge-incidence count in
-`SimpleGraph.sum_powersetCard_ncard_edgeSet_inter_sym2` to show that the odd triples of any graph
-form a two-graph (Brouwer–Haemers, *Spectra of Graphs*, §10.2). The four-point condition
-determines all coherent triples from those through any fixed vertex. Conversely, every two-graph
-is realized by a graph. Prescribing an isolated vertex gives a unique realization whose edges
-correspond to the coherent triples through that vertex (ibid., pp. 148–149).
+{forward}`TauCeti.IsTwoGraph` is the four-point parity condition on a set of triples, and
+{forward_lean}`TauCeti.IsRegularTwoGraph Δ a` says that every pair of distinct points lies in
+exactly $`a` members of $`\Delta`. {forward}`SimpleGraph.isTwoGraph_oddTripleSet` applies the
+edge-incidence count in {name}`SimpleGraph.sum_powersetCard_ncard_edgeSet_inter_sym2` to show that
+the odd triples of any graph form a two-graph (Brouwer–Haemers, _Spectra of Graphs_, §10.2). The
+four-point condition determines all coherent triples from those through any fixed vertex.
+Conversely, every two-graph is realized by a graph. Prescribing an isolated vertex gives a unique
+realization whose edges correspond to the coherent triples through that vertex (ibid., pp. 148–149).
 -/
 
 public section
@@ -30,28 +32,29 @@ namespace TauCeti
 
 variable {V : Type*}
 
-/-- A two-graph is a set `Δ` of three-element vertex sets such that every four-element vertex
-set contains an even number of members of `Δ`. -/
+/-- A two-graph is a set {lean}`Δ` of three-element vertex sets such that every four-element vertex
+set contains an even number of members of {lean}`Δ`. -/
 def IsTwoGraph (Δ : Set (Finset V)) : Prop :=
   (∀ t ∈ Δ, t.card = 3) ∧
     ∀ s : Finset V, s.card = 4 → Even {t | t ⊆ s ∧ t ∈ Δ}.ncard
 
-/-- A set `Δ` is a two-graph exactly when all its members are triples and every
-four-element set contains an even number of members of `Δ`. -/
+/-- A set {lean}`Δ` is a two-graph exactly when all its members are triples and every
+four-element set contains an even number of members of {lean}`Δ`. -/
 @[simp]
 theorem isTwoGraph_iff {Δ : Set (Finset V)} :
     IsTwoGraph Δ ↔ (∀ t ∈ Δ, t.card = 3) ∧
       ∀ s : Finset V, s.card = 4 → Even {t | t ⊆ s ∧ t ∈ Δ}.ncard :=
   Iff.rfl
 
-/-- A set `Δ` of vertex sets is **regular of degree `a`** when every pair of distinct points lies
-in exactly `a` members of `Δ`. For a two-graph `Δ` this is a regular two-graph. The condition is
-meant for a finite vertex type: `Set.ncard` is `0` on an infinite set. -/
+/-- A set {lean}`Δ` of vertex sets is *regular of degree {lean}`a`* when every pair of distinct
+points lies in exactly {lean}`a` members of {lean}`Δ`. For a two-graph {lean}`Δ` this is a regular
+two-graph. The condition is meant for a finite vertex type: {name}`Set.ncard` is $`0` on an infinite
+set. -/
 def IsRegularTwoGraph (Δ : Set (Finset V)) (a : ℕ) : Prop :=
   ∀ x y : V, x ≠ y → {t ∈ Δ | x ∈ t ∧ y ∈ t}.ncard = a
 
-/-- A set `Δ` is regular of degree `a` exactly when every pair of distinct points lies in
-exactly `a` members of `Δ`. -/
+/-- A set {lean}`Δ` is regular of degree {lean}`a` exactly when every pair of distinct points lies
+in exactly {lean}`a` members of {lean}`Δ`. -/
 theorem isRegularTwoGraph_iff {Δ : Set (Finset V)} {a : ℕ} :
     IsRegularTwoGraph Δ a ↔ ∀ x y : V, x ≠ y → {t ∈ Δ | x ∈ t ∧ y ∈ t}.ncard = a :=
   Iff.rfl
@@ -120,7 +123,7 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- The odd triples of `G` form a two-graph. -/
+/-- The odd triples of {lean}`G` form a two-graph. -/
 theorem isTwoGraph_oddTripleSet (G : SimpleGraph V) : TauCeti.IsTwoGraph G.oddTripleSet := by
   classical
   refine TauCeti.isTwoGraph_iff.mpr ⟨fun _ ht => (mem_oddTripleSet.mp ht).1, ?_⟩

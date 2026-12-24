@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew Kostka numbers
 
-The **skew Kostka number** `K_(λ/μ, w)` of a skew shape `λ/μ` and a weight function `w : ℕ → ℕ`
-counts the semistandard tableaux of shape `λ/μ` whose content is `w`, that is, which use each
-letter `k` exactly `w k` times. These are the coefficients of the monomial expansion of the skew
-Schur functions, as the Kostka numbers `TauCeti.diagramKostkaNumber` of straight shapes are those
-of the Schur functions.
+The *skew Kostka number* $`K_{\lambda/\mu, w}` of a skew shape $`\lambda/\mu` and a weight function
+$`w : \mathbb{N} \to \mathbb{N}` counts the semistandard tableaux of shape $`\lambda/\mu` whose
+content is $`w`, that is, which use each letter $`k` exactly $`w(k)` times. These are the
+coefficients of the monomial expansion of the skew Schur functions, as the Kostka numbers
+{name}`TauCeti.diagramKostkaNumber` of straight shapes are those of the Schur functions.
 
 ## Main definitions
 
-* `TauCeti.skewKostkaNumber`: the number of semistandard tableaux of a skew shape with a given
-  content.
+* {forward}`TauCeti.skewKostkaNumber`: the number of semistandard tableaux of a skew shape with a
+  given content.
 
 ## Main results
 
-* `TauCeti.skewKostkaNumber_ne_zero_iff`: it is nonzero exactly when such a tableau exists.
-* `TauCeti.skewKostkaNumber_bot`: on a straight shape `λ/∅` it is the Kostka number of `λ`.
-* `TauCeti.skewKostkaNumber_eq_zero_of_not_le`: it vanishes unless `μ ≤ λ`.
+* {forward}`TauCeti.skewKostkaNumber_ne_zero_iff`: it is nonzero exactly when such a tableau exists.
+* {forward}`TauCeti.skewKostkaNumber_bot`: on a straight shape $`\lambda/\emptyset` it is the Kostka
+  number of $`\lambda`.
+* {forward}`TauCeti.skewKostkaNumber_eq_zero_of_not_le`: it vanishes unless $`\mu \le \lambda`.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   Section 7.10.
 -/
 
@@ -39,8 +43,11 @@ namespace TauCeti
 
 open SkewSemistandardYoungTableau
 
-/-- The **skew Kostka number** `K_(λ/μ, w)` of the skew shape `outer / inner` and a weight
-function `w`: the number of semistandard tableaux of shape `outer / inner` whose content is `w`. -/
+/-- The *skew Kostka number* $`K_{\lambda/\mu, w}` of the skew shape
+$`\operatorname{outer} / \operatorname{inner}` and a weight function {lean}`w`: the number of
+semistandard tableaux of shape $`\operatorname{outer} / \operatorname{inner}` whose content is
+{lean}`w`.
+-/
 noncomputable def skewKostkaNumber (inner outer : YoungDiagram) (w : ℕ → ℕ) : ℕ :=
   Nat.card {T : SkewSemistandardYoungTableau inner outer // ⇑T.content = w}
 
@@ -80,16 +87,16 @@ theorem skewKostkaNumber_ne_zero_iff {inner outer : YoungDiagram} {w : ℕ → �
   rw [skewKostkaNumber_def, Nat.card_ne_zero]
   exact ⟨fun h => h.1.elim fun T => ⟨T.val, T.property⟩, fun ⟨T, hT⟩ => ⟨⟨⟨T, hT⟩⟩, inferInstance⟩⟩
 
-/-- **On a straight shape the skew Kostka number is the Kostka number**: the skew tableaux of shape
-`λ/∅` are the semistandard tableaux of shape `λ`, with the same content. -/
+/-- *On a straight shape the skew Kostka number is the Kostka number*: the skew tableaux of shape
+$`\lambda/\emptyset` are the semistandard tableaux of shape $`\lambda`, with the same content. -/
 @[simp]
 theorem skewKostkaNumber_bot (outer : YoungDiagram) (w : ℕ → ℕ) :
     skewKostkaNumber ⊥ outer w = diagramKostkaNumber outer w := by
   rw [skewKostkaNumber_def, diagramKostkaNumber_def]
   exact Nat.card_congr <| (botEquiv outer).subtypeEquiv fun T => by rw [content_botEquiv]
 
-/-- **A skew Kostka number vanishes unless the inner diagram is contained in the outer one**: there
-are no skew tableaux of shape `λ/μ` otherwise. -/
+/-- *A skew Kostka number vanishes unless the inner diagram is contained in the outer one*: there
+are no skew tableaux of shape $`\lambda/\mu` otherwise. -/
 theorem skewKostkaNumber_eq_zero_of_not_le {inner outer : YoungDiagram} (h : ¬inner ≤ outer)
     (w : ℕ → ℕ) : skewKostkaNumber inner outer w = 0 :=
   haveI : IsEmpty {T : SkewSemistandardYoungTableau inner outer // ⇑T.content = w} :=

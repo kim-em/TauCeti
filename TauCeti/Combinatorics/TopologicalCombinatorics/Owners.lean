@@ -9,19 +9,22 @@ public import TauCeti.Combinatorics.TopologicalCombinatorics.Basic
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Owners of Kuhn staircase vertices
 
 The owner of an integer barycentric vector is its coordinate sum weighted by
-`n, n - 1, …, 0`, reduced modulo `n + 1`. Every staircase step increases this sum by one,
+$`n, n - 1, \ldots, 0`, reduced modulo $`n + 1`. Every staircase step increases this sum by one,
 so each owner occurs exactly once among the vertices of a Kuhn staircase.
 
-`kuhnVertexByOwner` indexes the same vertices by their owners. This allows a family of
-labellings, one for each owner, to be read at the vertex belonging to that owner; bijectivity
-of the resulting labels is equivalent to full labelling in the original staircase order.
-This is the owner-colouring device of F. E. Su, *Rental harmony: Sperner's lemma in fair
-division*, Amer. Math. Monthly 106 (1999), 930–942, §§3–4.
+{forward (full := TauCeti.TopologicalCombinatorics.kuhnVertexByOwner)}`kuhnVertexByOwner` indexes
+the same vertices by their owners. This allows a family of labellings, one for each owner, to be
+read at the vertex belonging to that owner; bijectivity of the resulting labels is equivalent to
+full labelling in the original staircase order. This is the owner-colouring device of F. E. Su,
+*Rental harmony: Sperner's lemma in fair division*, Amer. Math. Monthly 106 (1999), 930–942, §§3–4.
 -/
 
 public section
@@ -30,7 +33,7 @@ open scoped BigOperators
 
 namespace TauCeti.TopologicalCombinatorics
 
-/-- The owner of `x` is its sum with weights `n, n - 1, …, 0`, modulo `n + 1`.
+/-- The owner of {lean}`x` is its sum with weights $`n, n - 1, \ldots, 0`, modulo $`n + 1`.
 The formula applies to every integer vector, without a nonnegativity requirement. -/
 def kuhnOwner {n : ℕ} (x : Fin (n + 1) → ℤ) : Fin (n + 1) :=
   (ZMod.finEquiv (n + 1)).symm ((∑ i, ((n : ℤ) - i.val) * x i : ℤ) : ZMod (n + 1))
@@ -67,18 +70,18 @@ theorem kuhnOwner_kuhnVertex_bijective {n : ℕ} (v : Fin (n + 1) → ℤ)
   simpa only [kuhnOwner_kuhnVertex, Equiv.coe_addLeft] using
     (Equiv.addLeft (kuhnOwner v)).bijective
 
-/-- The vertex owned by `p`, obtained by translating the staircase index cyclically.
+/-- The vertex owned by {lean}`p`, obtained by translating the staircase index cyclically.
 No choice is needed to select this vertex. -/
 def kuhnVertexByOwner {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
     (p : Fin (n + 1)) : Fin (n + 1) → ℤ :=
   kuhnVertex v σ (p - kuhnOwner v)
 
-/-- An explicit staircase index for the vertex owned by `p`. -/
+/-- An explicit staircase index for the vertex owned by {lean}`p`. -/
 theorem kuhnVertexByOwner_eq {n : ℕ} (v : Fin (n + 1) → ℤ)
     (σ : Equiv.Perm (Fin n)) (p : Fin (n + 1)) :
     kuhnVertexByOwner v σ p = kuhnVertex v σ (p - kuhnOwner v) := (rfl)
 
-/-- The vertex selected for `p` has owner `p`. -/
+/-- The vertex selected for {lean}`p` has owner {lean}`p`. -/
 @[simp] theorem kuhnOwner_kuhnVertexByOwner {n : ℕ} (v : Fin (n + 1) → ℤ)
     (σ : Equiv.Perm (Fin n)) (p : Fin (n + 1)) :
     kuhnOwner (kuhnVertexByOwner v σ p) = p := by
@@ -101,7 +104,7 @@ theorem kuhnVertexByOwner_injective {n : ℕ} (v : Fin (n + 1) → ℤ)
     kuhnVertexByOwner v σ (kuhnOwner v + t) = kuhnVertex v σ t := by
   simp [kuhnVertexByOwner]
 
-/-- The vertex owned by `p` is the unique vertex of the staircase with that owner. -/
+/-- The vertex owned by {lean}`p` is the unique vertex of the staircase with that owner. -/
 @[simp] theorem kuhnVertex_eq_kuhnVertexByOwner_iff {n : ℕ} (v : Fin (n + 1) → ℤ)
     (σ : Equiv.Perm (Fin n)) (t p : Fin (n + 1)) :
     kuhnVertex v σ t = kuhnVertexByOwner v σ p ↔ kuhnOwner (kuhnVertex v σ t) = p := by

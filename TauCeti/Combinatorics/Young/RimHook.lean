@@ -15,90 +15,103 @@ import TauCeti.Combinatorics.Young.OfRowLens
 import TauCeti.Combinatorics.Young.Partitions
 import TauCeti.Data.Finset.Card
 import TauCeti.Data.Finset.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rim hooks of a Young diagram
 
-A **rim hook** (border strip, ribbon) of a Young diagram `μ` is a skew shape `μ / ν` that is
-edge-connected and contains no `2 × 2` block.  Removing rim hooks is the recursion behind the
+A *rim hook* (border strip, ribbon) of a Young diagram $`\mu` is a skew shape $`\mu / \nu` that is
+edge-connected and contains no $`2 \times 2` block.  Removing rim hooks is the recursion behind the
 Murnaghan--Nakayama rule for the characters of the symmetric group, and the same move read on
 beta-numbers is the abacus.
 
 ## The definition, and why it is the geometric one
 
-The rows of a skew shape are intervals: row `i` of `μ / ν` is the set of columns
-`[ν.rowLen i, μ.rowLen i)`.  So `μ / ν` is edge-connected exactly when the rows it meets form an
-interval and two consecutive such rows overlap in a column, `ν.rowLen i < μ.rowLen (i + 1)`; and
-it contains no `2 × 2` block exactly when two consecutive such rows overlap in at most one column,
-`μ.rowLen (i + 1) ≤ ν.rowLen i + 1`.  `YoungDiagram.IsRimHook` therefore asks for `ν ≤ μ` with
-`ν ≠ μ`, for the rows met by `μ / ν` to be `Set.OrdConnected`, and for
-`μ.rowLen (i + 1) = ν.rowLen i + 1` at two consecutive rows the shape meets.
+The rows of a skew shape are intervals: row $`i` of $`\mu / \nu` is the set of columns
+$`[\operatorname{rowLen}(\nu, i), \operatorname{rowLen}(\mu, i))`. So $`\mu / \nu` is edge-connected
+exactly when the rows it meets form an interval and two consecutive such rows overlap in a column,
+$`\operatorname{rowLen}(\nu, i) < \operatorname{rowLen}(\mu, i + 1)`; and it contains no
+$`2 \times 2` block exactly when two consecutive such rows overlap in at most one column,
+$`\operatorname{rowLen}(\mu, i + 1) \le \operatorname{rowLen}(\nu, i) + 1`.
+{forward}`YoungDiagram.IsRimHook` therefore asks for $`\nu \le \mu` with $`\nu \ne \mu`, for the
+rows met by $`\mu / \nu` to be {name}`Set.OrdConnected`, and for
+$`\operatorname{rowLen}(\mu, i + 1) = \operatorname{rowLen}(\nu, i) + 1` at two consecutive rows the
+shape meets.
 
-That the definition really says "connected, and no `2 × 2` block" is not left to the prose.  The
-two geometric conditions are proved from it in `YoungDiagram.IsRimHook.mem_succ_succ_of_notMem` (no
-cell of `μ / ν` has its diagonal neighbour in `μ / ν`, which for a skew shape is exactly
-`2 × 2`-freeness, since a `2 × 2` block contains such a pair) and
-`YoungDiagram.IsRimHook.mem_succ_rowLen` (consecutive rows met by the shape share a column, so the
-shape is connected), and `YoungDiagram.isRimHook_of_forall` recovers the definition from them.
+That the definition really says "connected, and no $`2 \times 2` block" is not left to the prose.
+The two geometric conditions are proved from it in
+{forward}`YoungDiagram.IsRimHook.mem_succ_succ_of_notMem` (no cell of $`\mu / \nu` has its diagonal
+neighbour in $`\mu / \nu`, which for a skew shape is exactly $`2 \times 2`-freeness, since a
+$`2 \times 2` block contains such a pair) and {forward}`YoungDiagram.IsRimHook.mem_succ_rowLen`
+(consecutive rows met by the shape share a column, so the shape is connected), and
+{forward}`YoungDiagram.isRimHook_of_forall` recovers the definition from them.
 
 ## Removing a rim hook is a move of one beta-number
 
-Let `μ / ν` be a rim hook occupying the rows `a ≤ i ≤ b`.  Its row lengths satisfy
-`ν.rowLen i = μ.rowLen (i + 1) - 1` for `a ≤ i < b`, so the beta-numbers of `ν` relative to a
-bound `r > b` are those of `μ` with the value at `a` deleted, the values between shifted up by one
-index, and the single new value
+Let $`\mu / \nu` be a rim hook occupying the rows $`a \le i \le b`. Its row lengths satisfy
+$`\operatorname{rowLen}(\nu, i) = \operatorname{rowLen}(\mu, i + 1) - 1` for $`a \le i < b`, so the
+beta-numbers of $`\nu` relative to a bound $`r > b` are those of $`\mu` with the value at $`a`
+deleted, the values between shifted up by one index, and the single new value
 
-`ν.betaNumber r b = μ.betaNumber r a - (μ.card - ν.card)`.
+$`\operatorname{betaNumber}(\nu, r, b) = \operatorname{betaNumber}(\mu, r, a) - (\operatorname{card}(\mu) - \operatorname{card}(\nu))`.
 
-Removing a rim hook of size `s` is thus exactly the move of one bead down `s` places on the
-abacus, and the **height** `b - a` of the rim hook, one less than the number of rows it meets,
+Removing a rim hook of size $`s` is thus exactly the move of one bead down $`s` places on the
+abacus, and the *height* $`b - a` of the rim hook, one less than the number of rows it meets,
 counts the beads the moving bead jumps over.  Both statements are proved here:
-`YoungDiagram.IsRimHook.card_add_betaNumber` and
-`YoungDiagram.IsRimHook.card_filter_betaNumber`.
+{forward}`YoungDiagram.IsRimHook.card_add_betaNumber` and
+{forward}`YoungDiagram.IsRimHook.card_filter_betaNumber`.
 
 ## Main definitions
 
-* `YoungDiagram.IsRimHook`: the skew shape `μ / ν` is a rim hook.  As in
-  `YoungDiagram.InterlacedBy`, the ambient shape is written first.
-* `YoungDiagram.RemovesHook`: removal of a rim hook of a specified size.
-* `YoungDiagram.rimHookRows`: the rows met by `μ / ν`.
-* `YoungDiagram.rimHookHeight`: one less than the number of rows met by `μ / ν`.
+* {forward}`YoungDiagram.IsRimHook`: the skew shape $`\mu / \nu` is a rim hook. As in
+  {name (scope := "TauCeti.Combinatorics.Young.Interlacing")}`YoungDiagram.InterlacedBy`, the
+  ambient shape is written first.
+* {forward}`YoungDiagram.RemovesHook`: removal of a rim hook of a specified size.
+* {forward}`YoungDiagram.rimHookRows`: the rows met by $`\mu / \nu`.
+* {forward}`YoungDiagram.rimHookHeight`: one less than the number of rows met by $`\mu / \nu`.
 
 ## Main results
 
-* `YoungDiagram.IsCorner.isRimHook_erase` and
-  `YoungDiagram.IsRimHook.exists_isCorner_of_card_succ`: the rim hooks with one cell are exactly
-  the erasures of corners, of height `0` (`YoungDiagram.IsCorner.rimHookHeight_erase`), and
-  `YoungDiagram.sum_isRimHook_ofPartition_eq_sum_corners` turns a sum over them into a sum over
-  the corners.
-* `YoungDiagram.IsRimHook.mem_succ_succ_of_notMem`, `YoungDiagram.IsRimHook.mem_succ_rowLen` and
-  `YoungDiagram.isRimHook_of_forall`: the geometric reading of the definition.
-* `YoungDiagram.IsRimHook.exists_rimHookRows_eq_Icc`: a rim hook meets a contiguous block of rows.
-* `YoungDiagram.IsRimHook.card_add_rowLen`: the number of cells of a rim hook is
-  `μ.rowLen a - ν.rowLen b` plus its height, stated without truncated subtraction.
-* `YoungDiagram.IsRimHook.card_add_betaNumber`: removing a rim hook lowers one beta-number by the
-  number of cells removed, with `YoungDiagram.betaNumber_eq_of_notMem_rimHookRows` and
-  `YoungDiagram.IsRimHook.betaNumber_eq_betaNumber_succ` describing the other beta-numbers.
-* `YoungDiagram.IsRimHook.card_filter_betaNumber`: the height of a rim hook is the number of
-  beta-numbers of `μ` that the moved bead jumps over.
-* `YoungDiagram.removesHook_iff_betaSet`: removing a rim hook of size `p` moves one bead
-  from `x + p` to a gap at `x` when the display covers the rows of the outer diagram.
-* `YoungDiagram.IsRimHook.update_betaNumber_eq_comp_cycleIcc`: the beta-numbers of `ν` with the
-  bead of the bottom row raised are those of `μ`, rearranged by the cycle of the rows the hook
-  meets, whose sign is `(-1)` to the height.
-* `YoungDiagram.exists_isRimHook_rimHookRows_eq_Icc`,
-  `YoungDiagram.IsRimHook.betaNumber_ne_betaNumber_add` and
-  `YoungDiagram.IsRimHook.eq_of_card_eq_of_rimHookRows_eq_Icc`: conversely, raising a bead of `ν`
-  to a free position adds a rim hook with that bottom row, every rim hook arises this way, and it is
-  determined by its bottom row and size.  So the rim hooks of size `s` that can be added to `ν`
-  correspond to the beads of `ν` that can move up `s` places.
+* {forward}`YoungDiagram.IsCorner.isRimHook_erase` and
+  {forward}`YoungDiagram.IsRimHook.exists_isCorner_of_card_succ`: the rim hooks with one cell are
+  exactly the erasures of corners, of height $`0`
+  ({forward}`YoungDiagram.IsCorner.rimHookHeight_erase`), and
+  {forward}`YoungDiagram.sum_isRimHook_ofPartition_eq_sum_corners` turns a sum over them into a sum
+  over the corners.
+* {forward}`YoungDiagram.IsRimHook.mem_succ_succ_of_notMem`,
+  {forward}`YoungDiagram.IsRimHook.mem_succ_rowLen` and {forward}`YoungDiagram.isRimHook_of_forall`:
+  the geometric reading of the definition.
+* {forward}`YoungDiagram.IsRimHook.exists_rimHookRows_eq_Icc`: a rim hook meets a contiguous block
+  of rows.
+* {forward}`YoungDiagram.IsRimHook.card_add_rowLen`: the number of cells of a rim hook is
+  $`\operatorname{rowLen}(\mu, a) - \operatorname{rowLen}(\nu, b)` plus its height, stated without
+  truncated subtraction.
+* {forward}`YoungDiagram.IsRimHook.card_add_betaNumber`: removing a rim hook lowers one beta-number
+  by the number of cells removed, with {forward}`YoungDiagram.betaNumber_eq_of_notMem_rimHookRows`
+  and {forward}`YoungDiagram.IsRimHook.betaNumber_eq_betaNumber_succ` describing the other
+  beta-numbers.
+* {forward}`YoungDiagram.IsRimHook.card_filter_betaNumber`: the height of a rim hook is the number
+  of beta-numbers of $`\mu` that the moved bead jumps over.
+* {forward}`YoungDiagram.removesHook_iff_betaSet`: removing a rim hook of size $`p` moves one bead
+  from $`x + p` to a gap at $`x` when the display covers the rows of the outer diagram.
+* {forward}`YoungDiagram.IsRimHook.update_betaNumber_eq_comp_cycleIcc`: the beta-numbers of $`\nu`
+  with the bead of the bottom row raised are those of $`\mu`, rearranged by the cycle of the rows
+  the hook meets, whose sign is $`(-1)` to the height.
+* {forward}`YoungDiagram.exists_isRimHook_rimHookRows_eq_Icc`,
+  {forward}`YoungDiagram.IsRimHook.betaNumber_ne_betaNumber_add` and
+  {forward}`YoungDiagram.IsRimHook.eq_of_card_eq_of_rimHookRows_eq_Icc`: conversely, raising a bead
+  of $`\nu` to a free position adds a rim hook with that bottom row, every rim hook arises this way,
+  and it is determined by its bottom row and size. So the rim hooks of size $`s` that can be added
+  to $`\nu` correspond to the beads of $`\nu` that can move up $`s` places.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I, Section
-  1, Example 8, for border strips and their description by beta-numbers.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 4.10, for rim hooks, their heights and
-  the Murnaghan--Nakayama rule.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 1, Example 8, for border strips and their description by beta-numbers.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 4.10, for rim hooks, their heights
+  and the Murnaghan--Nakayama rule.
 -/
 
 public section
@@ -109,12 +122,13 @@ variable {μ ν : YoungDiagram} {a b i j r : ℕ} {c : ℕ × ℕ}
 
 /-! ### The definition -/
 
-/-- The skew shape `μ / ν` is a **rim hook** (border strip): it is nonempty, edge-connected, and
-contains no `2 × 2` block.  The conditions are recorded on row lengths, which is where the
-geometry lands for a skew shape; see `YoungDiagram.IsRimHook.mem_succ_succ_of_notMem`,
-`YoungDiagram.IsRimHook.mem_succ_rowLen` and `YoungDiagram.isRimHook_of_forall` for the
-equivalence with the geometric conditions.  As in `YoungDiagram.InterlacedBy`, the ambient shape
-is written first. -/
+/-- The skew shape $`\mu / \nu` is a *rim hook* (border strip): it is nonempty, edge-connected, and
+contains no $`2 \times 2` block. The conditions are recorded on row lengths, which is where the
+geometry lands for a skew shape; see {forward}`YoungDiagram.IsRimHook.mem_succ_succ_of_notMem`,
+{forward}`YoungDiagram.IsRimHook.mem_succ_rowLen` and {forward}`YoungDiagram.isRimHook_of_forall`
+for the equivalence with the geometric conditions. As in
+{name (scope := "TauCeti.Combinatorics.Young.Interlacing")}`YoungDiagram.InterlacedBy`, the ambient
+shape is written first. -/
 structure IsRimHook (μ ν : YoungDiagram) : Prop where
   /-- The removed shape is a sub-diagram. -/
   le : ν ≤ μ
@@ -134,12 +148,12 @@ theorem card_lt (h : IsRimHook μ ν) : ν.card < μ.card :=
 
 end IsRimHook
 
-/-! ### The geometry: connected, and no `2 × 2` block -/
+/-! ### The geometry: connected, and no $`2 \times 2` block -/
 
-/-- **A rim hook contains no `2 × 2` block**: the diagonal neighbour of a cell of `μ / ν` is never
-a cell of `μ / ν`.  For a skew shape that is exactly `2 × 2`-freeness, because `μ` and `ν` are
-lower sets, so a `2 × 2` block of `μ / ν` contains such a pair as its top-left and bottom-right
-cells. -/
+/-- *A rim hook contains no $`2 \times 2` block*: the diagonal neighbour of a cell of $`\mu / \nu`
+is never a cell of $`\mu / \nu`. For a skew shape that is exactly $`2 \times 2`-freeness, because
+{lean}`μ` and {lean}`ν` are lower sets, so a $`2 \times 2` block of $`\mu / \nu` contains such a
+pair as its top-left and bottom-right cells. -/
 theorem IsRimHook.mem_succ_succ_of_notMem (h : IsRimHook μ ν) (hμ : (i, j) ∈ μ) (hν : (i, j) ∉ ν)
     (hμ' : (i + 1, j + 1) ∈ μ) : (i + 1, j + 1) ∈ ν := by
   rw [mem_iff_lt_rowLen] at hμ hν hμ' ⊢
@@ -147,9 +161,10 @@ theorem IsRimHook.mem_succ_succ_of_notMem (h : IsRimHook μ ν) (hμ : (i, j) �
   have := h.rowLen_succ i (by omega) (by omega)
   omega
 
-/-- **A rim hook is connected across rows**: if the rows `i` and `i + 1` both meet `μ / ν`, then
-the cell `(i + 1, ν.rowLen i)` lies in `μ / ν`, directly below the cell `(i, ν.rowLen i)` of
-`μ / ν`.  So consecutive rows met by the shape share a column. -/
+/-- *A rim hook is connected across rows*: if the rows {lean}`i` and $`i + 1` both meet
+$`\mu / \nu`, then the cell {lean}`(i + 1, ν.rowLen i)` lies in $`\mu / \nu`, directly below the
+cell {lean}`(i, ν.rowLen i)` of $`\mu / \nu`. So consecutive rows met by the shape share a column.
+-/
 theorem IsRimHook.mem_succ_rowLen (h : IsRimHook μ ν) (hi : ν.rowLen i < μ.rowLen i)
     (hi' : ν.rowLen (i + 1) < μ.rowLen (i + 1)) :
     (i + 1, ν.rowLen i) ∈ μ ∧ (i + 1, ν.rowLen i) ∉ ν := by
@@ -158,10 +173,10 @@ theorem IsRimHook.mem_succ_rowLen (h : IsRimHook μ ν) (hi : ν.rowLen i < μ.r
   simp only [mem_iff_lt_rowLen]
   omega
 
-/-- The two geometric conditions characterize rim hooks: a nonempty skew shape `μ / ν` whose rows
-form an interval, which contains no `2 × 2` block and whose consecutive rows overlap, is a rim
-hook.  This is the converse of `YoungDiagram.IsRimHook.mem_succ_succ_of_notMem` and
-`YoungDiagram.IsRimHook.mem_succ_rowLen`. -/
+/-- The two geometric conditions characterize rim hooks: a nonempty skew shape $`\mu / \nu` whose
+rows form an interval, which contains no $`2 \times 2` block and whose consecutive rows overlap, is
+a rim hook. This is the converse of {name}`YoungDiagram.IsRimHook.mem_succ_succ_of_notMem` and
+{name}`YoungDiagram.IsRimHook.mem_succ_rowLen`. -/
 theorem isRimHook_of_forall (hle : ν ≤ μ) (hne : ν ≠ μ)
     (hoc : {i | ν.rowLen i < μ.rowLen i}.OrdConnected)
     (hblock : ∀ i j, (i, j) ∈ μ → (i, j) ∉ ν → (i + 1, j + 1) ∈ μ → (i + 1, j + 1) ∈ ν)
@@ -184,7 +199,8 @@ theorem isRimHook_of_forall (hle : ν ≤ μ) (hne : ν ≠ μ)
 
 /-! ### The rows a rim hook meets -/
 
-/-- The rows met by the skew shape `μ / ν`: the rows in which `ν` is strictly shorter than `μ`. -/
+/-- The rows met by the skew shape $`\mu / \nu`: the rows in which {lean}`ν` is strictly shorter
+than {lean}`μ`. -/
 def rimHookRows (μ ν : YoungDiagram) : Finset ℕ :=
   (Finset.range (μ.colLen 0)).filter fun i => ν.rowLen i < μ.rowLen i
 
@@ -193,16 +209,17 @@ theorem mem_rimHookRows : i ∈ μ.rimHookRows ν ↔ ν.rowLen i < μ.rowLen i 
   simp only [rimHookRows, Finset.mem_filter, Finset.mem_range]
   exact ⟨fun h => h.2, fun h => ⟨rowLen_pos_iff.mp (by omega), h⟩⟩
 
-/-- Outside the rows it meets, the skew shape `μ / ν` is empty, so `ν` and `μ` agree there. -/
+/-- Outside the rows it meets, the skew shape $`\mu / \nu` is empty, so {lean}`ν` and {lean}`μ`
+agree there. -/
 theorem rowLen_eq_of_notMem_rimHookRows (hle : ν ≤ μ) (hi : i ∉ μ.rimHookRows ν) :
     ν.rowLen i = μ.rowLen i :=
   le_antisymm (rowLen_le_of_le hle i) (Nat.not_lt.mp (mt mem_rimHookRows.mpr hi))
 
-/-- One less than the number of rows the skew shape `μ / ν` meets.  For a rim hook this is its
-**height**, the sign exponent in the Murnaghan--Nakayama rule. -/
+/-- One less than the number of rows the skew shape $`\mu / \nu` meets.  For a rim hook this is its
+*height*, the sign exponent in the Murnaghan--Nakayama rule. -/
 def rimHookHeight (μ ν : YoungDiagram) : ℕ := (μ.rimHookRows ν).card - 1
 
-/-- The height of a rim hook occupying the rows `a ≤ i ≤ b` is `b - a`. -/
+/-- The height of a rim hook occupying the rows $`a \le i \le b` is $`b - a`. -/
 theorem rimHookHeight_eq_sub (hab : μ.rimHookRows ν = Finset.Icc a b) :
     μ.rimHookHeight ν = b - a := by
   rw [rimHookHeight, hab, Nat.card_Icc]
@@ -217,7 +234,7 @@ theorem rimHookRows_nonempty (h : IsRimHook μ ν) : (μ.rimHookRows ν).Nonempt
   refine h.ne (rowLen_injective (funext fun i => ?_))
   exact rowLen_eq_of_notMem_rimHookRows h.le (by rw [hc]; simp)
 
-/-- **A rim hook meets a contiguous block of rows.** -/
+/-- *A rim hook meets a contiguous block of rows.* -/
 theorem exists_rimHookRows_eq_Icc (h : IsRimHook μ ν) :
     ∃ a b, a ≤ b ∧ μ.rimHookRows ν = Finset.Icc a b := by
   have hne := h.rimHookRows_nonempty
@@ -245,10 +262,10 @@ theorem rowLen_lt_of_rimHookRows_eq_Icc (hab : μ.rimHookRows ν = Finset.Icc a 
 
 /-! ### The number of cells of a rim hook -/
 
-/-- The telescoping computation behind `YoungDiagram.IsRimHook.card_add_rowLen`, isolated from
-Young diagrams: if `f (i + 1) = g i + 1` throughout `[a, b)`, then the sums of `f` and of `g` over
-`[a, b]` differ by `f a - g b` plus `b - a`.  Both sides are written additively, so that no
-truncated subtraction appears. -/
+/-- The telescoping computation behind {forward}`YoungDiagram.IsRimHook.card_add_rowLen`, isolated
+from Young diagrams: if {lean}`∀ i, f (i + 1) = g i + 1` throughout $`[a, b)`, then the sums of
+{lean}`f` and of {lean}`g` over $`[a, b]` differ by {lean}`f a - g b` plus $`b - a`. Both sides are
+written additively, so that no truncated subtraction appears. -/
 private theorem sum_Icc_add_eq (f g : ℕ → ℕ) (hab : a ≤ b)
     (hstep : ∀ i, a ≤ i → i < b → f (i + 1) = g i + 1) :
     (∑ i ∈ Finset.Icc a b, f i) + g b + a = (∑ i ∈ Finset.Icc a b, g i) + f a + b := by
@@ -274,9 +291,9 @@ private theorem sum_Icc_add_eq (f g : ℕ → ℕ) (hab : a ≤ b)
 
 namespace IsRimHook
 
-/-- **The number of cells of a rim hook.**  A rim hook meeting the rows `a ≤ i ≤ b` has
-`(μ.rowLen a - ν.rowLen b) + (b - a)` cells: the rows contribute the drop in row length from the
-top row of the hook to its bottom row, plus one extra cell for each step down.  The statement is
+/-- *The number of cells of a rim hook.* A rim hook meeting the rows $`a \le i \le b` has
+{lean}`(μ.rowLen a - ν.rowLen b) + (b - a)` cells: the rows contribute the drop in row length from
+the top row of the hook to its bottom row, plus one extra cell for each step down. The statement is
 additive, so that no truncated subtraction appears. -/
 theorem card_add_rowLen (h : IsRimHook μ ν) (hab : μ.rimHookRows ν = Finset.Icc a b) :
     μ.card + ν.rowLen b + a = ν.card + μ.rowLen a + b := by
@@ -300,8 +317,8 @@ theorem card_add_rowLen (h : IsRimHook μ ν) (hab : μ.rimHookRows ν = Finset.
       (rowLen_lt_of_rimHookRows_eq_Icc hab (by omega) (by omega))
   omega
 
-/-- The height of a rim hook is smaller than its number of cells: a rim hook with `s` cells meets
-at most `s` rows. -/
+/-- The height of a rim hook is smaller than its number of cells: a rim hook with $`s` cells meets
+at most $`s` rows. -/
 theorem card_add_rimHookHeight_lt (h : IsRimHook μ ν) : ν.card + μ.rimHookHeight ν < μ.card := by
   obtain ⟨a, b, hle, hab⟩ := h.exists_rimHookRows_eq_Icc
   have hcard := h.card_add_rowLen hab
@@ -314,8 +331,8 @@ end IsRimHook
 
 /-! ### Rim hooks with one cell are the erasures of corners -/
 
-/-- Erasing a corner of `μ` leaves a rim hook.  This is the nontrivial witness that
-`YoungDiagram.IsRimHook` is satisfiable, and the size-one case of the Murnaghan--Nakayama
+/-- Erasing a corner of {lean}`μ` leaves a rim hook.  This is the nontrivial witness that
+{name}`YoungDiagram.IsRimHook` is satisfiable, and the size-one case of the Murnaghan--Nakayama
 recursion. -/
 theorem IsCorner.isRimHook_erase (hc : IsCorner μ c) : IsRimHook μ (erase μ c) := by
   have hpos : 0 < μ.rowLen c.1 := by rw [hc.rowLen_eq_snd_add_one]; omega
@@ -374,7 +391,7 @@ theorem IsRimHook.exists_isCorner_of_card_succ (h : IsRimHook μ ν) (hcard : ν
     exact rowLen_eq_of_notMem_rimHookRows h.le
       (by rw [hab]; simp only [Finset.mem_Icc, not_and, not_le]; omega)
 
-/-- A rim hook with one cell meets one row, so its height is `0`. -/
+/-- A rim hook with one cell meets one row, so its height is $`0`. -/
 @[simp]
 theorem IsCorner.rimHookHeight_erase (hc : IsCorner μ c) : μ.rimHookHeight (erase μ c) = 0 := by
   have hlt := hc.isRimHook_erase.card_add_rimHookHeight_lt
@@ -382,10 +399,10 @@ theorem IsCorner.rimHookHeight_erase (hc : IsCorner μ c) : μ.rimHookHeight (er
   omega
 
 open scoped Classical in
-/-- **Summing over the rim hooks with one cell.**  For a diagram `μ` with `m + 1` cells, a sum over
-the partitions `τ` of `m` whose diagram leaves a rim hook in `μ` is a sum over the corners of `μ`,
-the diagram of `τ` being `μ` with that corner erased.  This is the form of the size-one case of the
-Murnaghan--Nakayama recursion. -/
+/-- *Summing over the rim hooks with one cell.* For a diagram {lean}`μ` with $`m + 1` cells, a sum
+over the partitions $`\tau` of {lean}`m` whose diagram leaves a rim hook in {lean}`μ` is a sum over
+the corners of {lean}`μ`, the diagram of $`\tau` being {lean}`μ` with that corner erased. This is
+the form of the size-one case of the Murnaghan--Nakayama recursion. -/
 theorem sum_isRimHook_ofPartition_eq_sum_corners {M : Type*} [AddCommMonoid M] {m : ℕ}
     (hμ : μ.card = m + 1) (g : YoungDiagram → M) :
     ∑ τ : m.Partition with IsRimHook μ (ofPartition τ), g (ofPartition τ)
@@ -405,16 +422,16 @@ theorem sum_isRimHook_ofPartition_eq_sum_corners {M : Type*} [AddCommMonoid M] {
 
 /-! ### Removing a rim hook moves one beta-number -/
 
-/-- Outside the rows the skew shape `μ / ν` meets, the beta-numbers are unchanged. -/
+/-- Outside the rows the skew shape $`\mu / \nu` meets, the beta-numbers are unchanged. -/
 theorem betaNumber_eq_of_notMem_rimHookRows (hle : ν ≤ μ) (hi : i ∉ μ.rimHookRows ν) :
     ν.betaNumber r i = μ.betaNumber r i := by
   rw [betaNumber_def, betaNumber_def, rowLen_eq_of_notMem_rimHookRows hle hi]
 
 namespace IsRimHook
 
-/-- Inside the block of rows a rim hook meets, and above its bottom row, the beta-numbers of `ν`
-are those of `μ` shifted up by one index: the moving bead has vacated position `a`, and the beads
-it passes keep their values. -/
+/-- Inside the block of rows a rim hook meets, and above its bottom row, the beta-numbers of
+{lean}`ν` are those of {lean}`μ` shifted up by one index: the moving bead has vacated position
+{lean}`a`, and the beads it passes keep their values. -/
 theorem betaNumber_eq_betaNumber_succ (h : IsRimHook μ ν)
     (hab : μ.rimHookRows ν = Finset.Icc a b) (hai : a ≤ i) (hib : i < b) (hbr : b < r) :
     ν.betaNumber r i = μ.betaNumber r (i + 1) := by
@@ -423,9 +440,9 @@ theorem betaNumber_eq_betaNumber_succ (h : IsRimHook μ ν)
   rw [betaNumber_def, betaNumber_def, hstep]
   omega
 
-/-- **Removing a rim hook lowers one beta-number by the number of cells removed.**  The bead at
-position `a` moves down `μ.card - ν.card` places, landing at position `b`.  The statement is
-additive, so that no truncated subtraction appears. -/
+/-- *Removing a rim hook lowers one beta-number by the number of cells removed.* The bead at
+position {lean}`a` moves down {lean}`μ.card - ν.card` places, landing at position {lean}`b`. The
+statement is additive, so that no truncated subtraction appears. -/
 theorem card_add_betaNumber (h : IsRimHook μ ν) (hab : μ.rimHookRows ν = Finset.Icc a b)
     (hbr : b < r) : ν.card + μ.betaNumber r a = μ.card + ν.betaNumber r b := by
   have hle := h.le_of_rimHookRows_eq_Icc hab
@@ -433,9 +450,10 @@ theorem card_add_betaNumber (h : IsRimHook μ ν) (hab : μ.rimHookRows ν = Fin
   rw [betaNumber_def, betaNumber_def]
   omega
 
-/-- **The height of a rim hook counts the beads the moving bead jumps over.**  The beta-numbers of
-`μ` lying strictly between the new value `ν.betaNumber r b` and the old value `μ.betaNumber r a`
-are exactly those of the rows `a < i ≤ b`, so there are `μ.rimHookHeight ν` of them. -/
+/-- *The height of a rim hook counts the beads the moving bead jumps over.* The beta-numbers of
+{lean}`μ` lying strictly between the new value {lean}`ν.betaNumber r b` and the old value
+{lean}`μ.betaNumber r a` are exactly those of the rows $`a < i \le b`, so there are
+{lean}`μ.rimHookHeight ν` of them. -/
 theorem card_filter_betaNumber (h : IsRimHook μ ν) (hab : μ.rimHookRows ν = Finset.Icc a b)
     (hbr : b < r) :
     ((Finset.range r).filter fun i => ν.betaNumber r b < μ.betaNumber r i ∧
@@ -480,11 +498,11 @@ end IsRimHook
 
 namespace IsRimHook
 
-/-- **Adding a rim hook, read on all the beta-numbers at once.**  Let `μ / ν` be a rim hook
-meeting the rows `a ≤ i ≤ b`.  Raising the beta-number of `ν` at the bottom row `b` by the number
-of cells of the hook gives the beta-numbers of `μ`, rearranged by the cycle
-`a ↦ a + 1 ↦ ⋯ ↦ b ↦ a` of the rows the hook meets.  That cycle has sign `(-1) ^ (b - a)`, the
-sign of the height of the hook (`Fin.sign_cycleIcc_of_le`). -/
+/-- *Adding a rim hook, read on all the beta-numbers at once.* Let $`\mu / \nu` be a rim hook
+meeting the rows $`a \le i \le b`. Raising the beta-number of {lean}`ν` at the bottom row {lean}`b`
+by the number of cells of the hook gives the beta-numbers of {lean}`μ`, rearranged by the cycle
+$`a \mapsto a + 1 \mapsto \cdots \mapsto b \mapsto a` of the rows the hook meets. That cycle has
+sign $`(-1)^{b - a}`, the sign of the height of the hook ({name}`Fin.sign_cycleIcc_of_le`). -/
 theorem update_betaNumber_eq_comp_cycleIcc (h : IsRimHook μ ν)
     (hab : μ.rimHookRows ν = Finset.Icc a b) (hbr : b < r) :
     Function.update (fun i : Fin r => ν.betaNumber r i) ⟨b, hbr⟩
@@ -521,11 +539,11 @@ theorem lt_colLen_of_rimHookRows_eq_Icc (h : IsRimHook μ ν)
   have hb := rowLen_lt_of_rimHookRows_eq_Icc hab (h.le_of_rimHookRows_eq_Icc hab) le_rfl
   exact rowLen_pos_iff.mp (by omega)
 
-/-- **A rim hook is determined by its size and its bottom row.**  Two rim hooks `μ₁ / ν` and
-`μ₂ / ν` with the same number of cells and the same bottom row have the same larger diagram: by
-`YoungDiagram.IsRimHook.update_betaNumber_eq_comp_cycleIcc` the beta-numbers of `μ₁` and of `μ₂`
-are rearrangements of the same family, and a strictly decreasing family is determined by its set
-of values. -/
+/-- *A rim hook is determined by its size and its bottom row.* Two rim hooks $`\mu_1 / \nu` and
+$`\mu_2 / \nu` with the same number of cells and the same bottom row have the same larger diagram:
+by {name}`YoungDiagram.IsRimHook.update_betaNumber_eq_comp_cycleIcc` the beta-numbers of {lean}`μ₁`
+and of {lean}`μ₂` are rearrangements of the same family, and a strictly decreasing family is
+determined by its set of values. -/
 theorem eq_of_card_eq_of_rimHookRows_eq_Icc {μ₁ μ₂ : YoungDiagram} {a₁ a₂ : ℕ} (h₁ : IsRimHook μ₁ ν)
     (h₂ : IsRimHook μ₂ ν) (hcard : μ₁.card = μ₂.card)
     (hab₁ : μ₁.rimHookRows ν = Finset.Icc a₁ b) (hab₂ : μ₂.rimHookRows ν = Finset.Icc a₂ b) :
@@ -542,10 +560,10 @@ theorem eq_of_card_eq_of_rimHookRows_eq_Icc {μ₁ μ₂ : YoungDiagram} {a₁ a
   exact eq_of_betaNumber_eq (le_max_left _ _) (le_max_right _ _)
     fun i hi => congrFun hrange ⟨i, hi⟩
 
-/-- **The bead moved by a rim hook lands on a free position**: raising the beta-number of `ν` at
-the bottom row of a rim hook `μ / ν` by the number of cells of the hook gives a value that is not
-a beta-number of `ν`.  This is the converse of
-`YoungDiagram.exists_isRimHook_rimHookRows_eq_Icc`. -/
+/-- *The bead moved by a rim hook lands on a free position*: raising the beta-number of {lean}`ν` at
+the bottom row of a rim hook $`\mu / \nu` by the number of cells of the hook gives a value that is
+not a beta-number of {lean}`ν`. This is the converse of
+{forward}`YoungDiagram.exists_isRimHook_rimHookRows_eq_Icc`. -/
 theorem betaNumber_ne_betaNumber_add (h : IsRimHook μ ν)
     (hab : μ.rimHookRows ν = Finset.Icc a b) (hir : i < r) (hbr : b < r) :
     ν.betaNumber r i ≠ ν.betaNumber r b + (μ.card - ν.card) := by
@@ -567,10 +585,10 @@ theorem betaNumber_ne_betaNumber_add (h : IsRimHook μ ν)
 
 end IsRimHook
 
-/-- The row lengths of the diagram obtained by moving the bead at row `j` up to the first row `a`
-whose beta-number is below the new value `v`: the rows `a < i ≤ j` are shifted down by one, the row
-`a` receives the new bead, and the rows `i < a` and `j < i` are unchanged.  This sequence is
-antitone, and it exceeds the old row lengths exactly on `[a, j]`. -/
+/-- The row lengths of the diagram obtained by moving the bead at row {lean}`j` up to the first row
+{lean}`a` whose beta-number is below the new value {lean}`v`: the rows $`a < i \le j` are shifted
+down by one, the row {lean}`a` receives the new bead, and the rows $`i < a` and $`j < i` are
+unchanged. This sequence is antitone, and it exceeds the old row lengths exactly on $`[a, j]`. -/
 private theorem exists_antitone_rowLen_moveBead {v : ℕ} (haj : a ≤ j)
     (hav : ν.rowLen a + (r - 1 - a) < v) (hbefore : ∀ i < a, v < ν.rowLen i + (r - 1 - i)) :
     ∃ g : ℕ → ℕ, Antitone g ∧ g a = v - (r - 1 - a) ∧
@@ -623,12 +641,13 @@ private theorem exists_antitone_rowLen_moveBead {v : ℕ} (haj : a ≤ j)
       exact h1.trans (hrows i).2
   exact ⟨g, hgmono, hg_a, hg_mid, hg_gt, hrows⟩
 
-/-- **Adding a rim hook moves one bead up.**  Let `ν` have at most `r` rows, and suppose that
-raising its beta-number at the row `j < r` by `s` produces a value that is not already a
-beta-number of `ν` (which forces `s > 0`).  Then there is a rim hook `μ / ν` with `s` cells whose
-bottom row is `j`, and `μ` still has at most `r` rows.  This is the converse of
-`YoungDiagram.IsRimHook.card_add_betaNumber`: the moved bead lands at the first row `a` whose
-beta-number falls below the new value, and the rows `a < i ≤ j` are the beads it jumps over. -/
+/-- *Adding a rim hook moves one bead up.* Let {lean}`ν` have at most {lean}`r` rows, and suppose
+that raising its beta-number at the row $`j < r` by {lean}`s` produces a value that is not already a
+beta-number of {lean}`ν` (which forces $`s > 0`). Then there is a rim hook $`\mu / \nu` with
+{lean}`s` cells whose bottom row is {lean}`j`, and $`\mu` still has at most {lean}`r` rows. This is
+the converse of {name}`YoungDiagram.IsRimHook.card_add_betaNumber`: the moved bead lands at the
+first row $`a` whose beta-number falls below the new value, and the rows $`a < i \le j` are the
+beads it jumps over. -/
 theorem exists_isRimHook_rimHookRows_eq_Icc {s : ℕ} (hν : ν.colLen 0 ≤ r) (hjr : j < r)
     (hfree : ∀ i < r, ν.betaNumber r i ≠ ν.betaNumber r j + s) :
     ∃ μ, IsRimHook μ ν ∧ μ.colLen 0 ≤ r ∧ μ.card = ν.card + s ∧
@@ -684,18 +703,18 @@ open Finset Relation
 
 variable {p x : ℕ}
 
-/-- A single removal of a rim hook of size `p`, from `μ` to `ν`. -/
+/-- A single removal of a rim hook of size {lean}`p`, from {lean}`μ` to {lean}`ν`. -/
 structure RemovesHook (p : ℕ) (μ ν : YoungDiagram) : Prop where
   /-- The removed cells form a rim hook. -/
   isRimHook : μ.IsRimHook ν
-  /-- The hook has size `p`. -/
+  /-- The hook has size {lean}`p`. -/
   card_eq : μ.card = ν.card + p
 
 /-- A rim hook is nonempty, so there is no removal of size zero. -/
 @[simp] theorem not_removesHook_zero : ¬ RemovesHook 0 μ ν := fun h ↦
   h.isRimHook.card_lt.ne' (h.card_eq.trans (Nat.add_zero _))
 
-/-- Adding the rim hook with bottom row `b < r` raises the bead of that row by the hook size. -/
+/-- Adding the rim hook with bottom row $`b < r` raises the bead of that row by the hook size. -/
 theorem IsRimHook.betaSet_eq_insert_erase (h : μ.IsRimHook ν)
     (hab : μ.rimHookRows ν = Icc a b) (hb : b < r) :
     μ.betaSet r = insert (ν.betaNumber r b + (μ.card - ν.card))
@@ -705,8 +724,9 @@ theorem IsRimHook.betaSet_eq_insert_erase (h : μ.IsRimHook ν)
   simpa only [betaSet_def, ← image_image, image_univ_equiv,
     image_univ_update _ _ (ν.strictAnti_betaNumber r).injective] using heq.symm
 
-/-- If `r` covers every row of `μ`, removing a rim hook of size `p` gives exactly the diagrams
-`ν` with at most `r` rows obtained by moving a bead from `x + p` to a gap at `x`. -/
+/-- If {lean}`r` covers every row of {lean}`μ`, removing a rim hook of size {lean}`p` gives exactly
+the diagrams {lean}`ν` with at most {lean}`r` rows obtained by moving a bead from $`x + p` to a gap
+at $`x`. -/
 theorem removesHook_iff_betaSet (hμ : μ.colLen 0 ≤ r) :
     RemovesHook p μ ν ↔ ν.colLen 0 ≤ r ∧ ∃ x ∈ ν.betaSet r, x + p ∉ ν.betaSet r ∧
       μ.betaSet r = insert (x + p) ((ν.betaSet r).erase x) := by
@@ -729,7 +749,7 @@ theorem removesHook_iff_betaSet (hμ : μ.colLen 0 ≤ r) :
       rw [heq, h.betaSet_eq_insert_erase hab j.isLt, hc, Nat.add_sub_cancel_left])
     exact he.symm ▸ (⟨h, hc⟩ : RemovesHook p τ ν)
 
-/-- When `r` covers all rows of `μ`, every bead with a gap one level below it can be
+/-- When {lean}`r` covers all rows of {lean}`μ`, every bead with a gap one level below it can be
 lowered by removing a rim hook. -/
 theorem exists_removesHook_of_mem_betaSet (hμ : μ.colLen 0 ≤ r) (hx : x + p ∈ μ.betaSet r)
     (hgap : x ∉ μ.betaSet r) : ∃ ν, RemovesHook p μ ν ∧

@@ -7,43 +7,49 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance matrices and the distance recurrence
 
-The *distance matrix* `A_i` of a graph is the `0`–`1` matrix of distance `i`: its entry at
-`(x, y)` is `1` when `dist x y = i` and `0` otherwise. On a connected graph `A_0 = I`, `A_1` is the
-adjacency matrix `A`, `A_i = 0` beyond the diameter `d`, and `A_0 + ⋯ + A_d = J`, the all-ones
-matrix.
+The _distance matrix_ $`A_i` of a graph is the $`0`–$`1` matrix of distance $`i`: its entry at
+$`(x, y)` is $`1` when {forward_lean (ns := SimpleGraph.IsDistanceRegular)}`dist x y = i` and $`0`
+otherwise. On a connected graph $`A_0 = I`, $`A_1` is the adjacency matrix $`A`, $`A_i = 0` beyond
+the diameter $`d`, and $`A_0 + \cdots + A_d = J`, the all-ones matrix.
 
-On a distance-regular graph with intersection numbers `b_i`, `a_i`, `c_i` the distance matrices
-satisfy the *three-term recurrence*
+On a distance-regular graph with intersection numbers $`b_i`, $`a_i`, $`c_i` the distance matrices
+satisfy the _three-term recurrence_
 
-  `A A_(i+1) = b_i A_i + a_(i+1) A_(i+1) + c_(i+2) A_(i+2)`,
+  $`A A_{i+1} = b_i A_i + a_{i+1} A_{i+1} + c_{i+2} A_{i+2}`,
 
-so by induction each `A_i` is a polynomial of degree `i` in `A`. The recurrence is what ties the
+so by induction each $`A_i` is a polynomial of degree $`i` in $`A`. The recurrence is what ties the
 spectrum of a distance-regular graph to the tridiagonal intersection matrix with subdiagonal
-`c_i`, diagonal `a_i` and superdiagonal `b_i`.
+$`c_i`, diagonal $`a_i` and superdiagonal $`b_i`.
 
 ## Main definitions
 
-* `SimpleGraph.distAdjMatrix`: the distance matrix `A_i`.
+* {forward}`SimpleGraph.distAdjMatrix`: the distance matrix $`A_i`.
 
 ## Main results
 
-* `SimpleGraph.Preconnected.distAdjMatrix_zero`, `SimpleGraph.distAdjMatrix_one`: `A_0 = I` on a
-  preconnected graph and `A_1 = A`.
-* `SimpleGraph.distAdjMatrix_eq_zero`: `A_i = 0` for `i > diam` on a graph of finite diameter.
-* `SimpleGraph.sum_distAdjMatrix`: `A_0 + ⋯ + A_d = J` on a graph of finite diameter `d`.
-* `SimpleGraph.IsDistanceRegular.adjMatrix_mul_distAdjMatrix_apply`: on a distance-regular graph
-  the entry of `A A_j` at `(x, y)` is the intersection number `intersectionCount (dist x y) j`.
-* `SimpleGraph.IsDistanceRegular.adjMatrix_mul_distAdjMatrix`: **the distance recurrence**.
+* {forward}`SimpleGraph.Preconnected.distAdjMatrix_zero`, {forward}`SimpleGraph.distAdjMatrix_one`:
+  $`A_0 = I` on a preconnected graph and $`A_1 = A`.
+* {forward}`SimpleGraph.distAdjMatrix_eq_zero`: $`A_i = 0` for $`i > \operatorname{diam}` on a graph
+  of finite diameter.
+* {forward}`SimpleGraph.sum_distAdjMatrix`: $`A_0 + \cdots + A_d = J` on a graph of finite diameter
+  $`d`.
+* {forward}`SimpleGraph.IsDistanceRegular.adjMatrix_mul_distAdjMatrix_apply`: on a distance-regular
+  graph the entry of $`A A_j` at $`(x, y)` is the intersection number
+  $`\operatorname{intersectionCount}(\operatorname{dist}(x, y), j)`.
+* {forward}`SimpleGraph.IsDistanceRegular.adjMatrix_mul_distAdjMatrix`: *the distance recurrence*.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §12.1,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §12.1,
   p. 177.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, §1.2, p. 18.
 -/
 
@@ -55,10 +61,10 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) (R : Type*)
 
-/-- The **distance matrix** `A_i` of a graph: the `0`–`1` matrix whose entry at `(x, y)` is `1`
-exactly when `dist x y = i`. Since `SimpleGraph.dist` is `0` between vertices in different
-components, `A_0` also marks those pairs; on a preconnected graph `A_0 = 1`
-(`SimpleGraph.Preconnected.distAdjMatrix_zero`). -/
+/-- The *distance matrix* $`A_i` of a graph: the $`0`–$`1` matrix whose entry at $`(x, y)` is $`1`
+exactly when {forward_lean}`dist x y = i`. Since {name}`SimpleGraph.dist` is $`0` between vertices
+in different components, $`A_0` also marks those pairs; on a preconnected graph $`A_0 = 1`
+({forward}`SimpleGraph.Preconnected.distAdjMatrix_zero`). -/
 noncomputable def distAdjMatrix [Zero R] [One R] (i : ℕ) : Matrix V V R :=
   Matrix.of fun x y ↦ if G.dist x y = i then 1 else 0
 
@@ -77,13 +83,13 @@ theorem transpose_distAdjMatrix [Zero R] [One R] (i : ℕ) :
 theorem isSymm_distAdjMatrix [Zero R] [One R] (i : ℕ) : (G.distAdjMatrix R i).IsSymm :=
   transpose_distAdjMatrix i
 
-/-- On a preconnected graph the distance-`0` matrix is the identity. -/
+/-- On a preconnected graph the distance-$`0` matrix is the identity. -/
 theorem Preconnected.distAdjMatrix_zero [DecidableEq V] [Zero R] [One R] (hG : G.Preconnected) :
     G.distAdjMatrix R 0 = 1 := by
   ext x y
   simp [Matrix.one_apply, (hG x y).dist_eq_zero_iff]
 
-/-- The distance-`1` matrix is the adjacency matrix. -/
+/-- The distance-$`1` matrix is the adjacency matrix. -/
 @[simp]
 theorem distAdjMatrix_one [DecidableRel G.Adj] [Zero R] [One R] :
     G.distAdjMatrix R 1 = G.adjMatrix R := by
@@ -98,8 +104,8 @@ theorem distAdjMatrix_eq_zero [Zero R] [One R] (hG : G.ediam ≠ ⊤) {i : ℕ} 
   have := dist_le_diam hG (u := x) (v := y)
   simp [show G.dist x y ≠ i by omega]
 
-/-- On a graph of finite extended diameter `d` the distance matrices `A_0, …, A_d` sum to the
-all-ones matrix: each pair of vertices is at exactly one distance at most `d`. -/
+/-- On a graph of finite extended diameter $`d` the distance matrices $`A_0, \ldots, A_d` sum to the
+all-ones matrix: each pair of vertices is at exactly one distance at most $`d`. -/
 theorem sum_distAdjMatrix [AddCommMonoidWithOne R] (hG : G.ediam ≠ ⊤) :
     ∑ i ∈ range (G.diam + 1), G.distAdjMatrix R i = Matrix.of fun _ _ ↦ 1 := by
   ext x y
@@ -110,16 +116,17 @@ namespace IsDistanceRegular
 variable [Fintype V] [DecidableRel G.Adj] (hG : G.IsDistanceRegular)
 include hG
 
-/-- On a distance-regular graph the entry of `A A_j` at `(x, y)`, the number of neighbours of `x`
-at distance `j` from `y`, is the intersection number `intersectionCount (dist x y) j`. -/
+/-- On a distance-regular graph the entry of $`A A_j` at $`(x, y)`, the number of neighbours of
+{lean}`x` at distance {lean}`j` from {lean}`y`, is the intersection number
+$`\operatorname{intersectionCount}(\operatorname{dist}(x, y), j)`. -/
 theorem adjMatrix_mul_distAdjMatrix_apply [NonAssocSemiring R] (j : ℕ) (x y : V) :
     (G.adjMatrix R * G.distAdjMatrix R j) x y = G.intersectionCount (G.dist x y) j := by
   rw [adjMatrix_mul_apply, dist_comm, ← hG.card_adj_dist_eq_intersectionCount y x j]
   simp [sum_boole, neighborFinset_eq_filter, filter_filter, dist_comm]
 
-/-- **The distance recurrence.** On a distance-regular graph with intersection numbers `b_i`,
-`a_i`, `c_i`, the distance matrices satisfy
-`A A_(i+1) = b_i A_i + a_(i+1) A_(i+1) + c_(i+2) A_(i+2)` for every `i`. -/
+/-- *The distance recurrence.* On a distance-regular graph with intersection numbers $`b_i`,
+$`a_i`, $`c_i`, the distance matrices satisfy
+$`A A_{i+1} = b_i A_i + a_{i+1} A_{i+1} + c_{i+2} A_{i+2}` for every {lean}`i`. -/
 theorem adjMatrix_mul_distAdjMatrix [NonAssocSemiring R] (i : ℕ) :
     G.adjMatrix R * G.distAdjMatrix R (i + 1) =
       (G.intersectionB i : R) • G.distAdjMatrix R i +

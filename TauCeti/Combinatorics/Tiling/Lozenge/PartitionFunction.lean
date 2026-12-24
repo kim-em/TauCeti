@@ -9,48 +9,55 @@ public import TauCeti.Combinatorics.Tiling.Lozenge.Tiling
 public import Mathlib.Algebra.BigOperators.Finprod
 public import TauCeti.Data.Set.BoolIndicator
 public import TauCeti.MeasureTheory.Measure.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partition functions and Boltzmann measures of lozenge tilings
 
-Let `w : TriEdge → ℝ` be an edge weight. A tiling `M` of a region `R` has the weight
-`∏_{e ∈ M} w(e)`, and the partition function `Z_R(w)` of `R` is the sum of the weights of its
-tilings. A finite region has finitely many tilings, each a finite set of edges, so these are finite
-sums and products; they are written with `finsum` and `finprod` so that `partitionFunction` is
-defined for every region. The Boltzmann measure of a finite region is the measure on configurations
-`TriEdge → Bool` giving each tiling, read as its indicator configuration, the mass
-`ENNReal.ofReal (∏_{e ∈ M} w(e) / Z_R(w))`. When `w` is nonnegative and `Z_R(w)` is positive, this
-mass is `∏_{e ∈ M} w(e) / Z_R(w)` and the Boltzmann measure is a probability measure. With unit
-weights it is the uniform measure on the tilings of `R`. It is an instance of the finite Boltzmann
-measure `TauCeti.finiteBoltzmannMeasure` of a finite set of configurations, with masses
-proportional to a weight on configurations, which also underlies the Boltzmann measures of torus
-tilings.
+Let {forward_lean (ns := TauCeti)}`(w : TriEdge → ℝ)` be an edge weight. A tiling $`M` of a region
+$`R` has the weight $`\prod_{e \in M} w(e)`, and the partition function $`Z_R(w)` of $`R` is the sum
+of the weights of its tilings. A finite region has finitely many tilings, each a finite set of
+edges, so these are finite sums and products; they are written with {name}`finsum` and
+{name}`finprod` so that {forward (full := TauCeti.partitionFunction)}`partitionFunction` is defined
+for every region. The Boltzmann measure of a finite region is the measure on configurations
+{forward_lean (ns := TauCeti)}`TriEdge → Bool` giving each tiling, read as its indicator
+configuration, the mass {name}`ENNReal.ofReal` of $`\prod_{e \in M} w(e) / Z_R(w)`. When $`w` is
+nonnegative and $`Z_R(w)` is positive, this mass is $`\prod_{e \in M} w(e) / Z_R(w)` and the
+Boltzmann measure is a probability measure. With unit weights it is the uniform measure on the
+tilings of $`R`. It is an instance of the finite Boltzmann measure
+{name}`TauCeti.finiteBoltzmannMeasure` of a finite set of configurations, with masses proportional
+to a weight on configurations, which also underlies the Boltzmann measures of torus tilings.
 
-The Kasteleyn matrix of `TauCeti.Combinatorics.Tiling.Lozenge.Kasteleyn` computes `Z_R(w)`.
+The Kasteleyn matrix of {module -checked}`TauCeti.Combinatorics.Tiling.Lozenge.Kasteleyn` computes
+$`Z_R(w)`.
 
 ## Main definitions
 
-* `TauCeti.partitionFunction`: the partition function `Z_R(w) = Σ_{M tiling of R} ∏_{e ∈ M} w(e)`.
-* `TauCeti.boltzmannMeasure`: the Boltzmann measure of a finite region on `TriEdge → Bool`.
+* {forward}`TauCeti.partitionFunction`: the partition function
+  $`Z_R(w) = \sum_{M \text{ tiling of } R} \prod_{e \in M} w(e)`.
+* {forward}`TauCeti.boltzmannMeasure`: the Boltzmann measure of a finite region on
+  {forward_lean (ns := TauCeti)}`TriEdge → Bool`.
 
 ## Main statements
 
-* `TauCeti.finite_setOf_isTiling`: a finite region has finitely many tilings.
-* `TauCeti.partitionFunction_pos`: for a positive weight, a finite tileable region has positive
-  partition function.
-* `TauCeti.partitionFunction_vadd`, `TauCeti.partitionFunction_rot`: translations and the rotation
-  `ρ` preserve the partition function, with translated or rotated weights.
-* `TauCeti.boltzmannMeasure_singleton`, `TauCeti.boltzmannMeasure_setOf_not_isTiling`: the
-  Boltzmann measure gives a tiling the mass `ENNReal.ofReal (∏_{e ∈ M} w(e) / Z_R(w))` and is
-  carried by tilings.
-* `TauCeti.isProbabilityMeasure_boltzmannMeasure`: for a nonnegative weight with positive partition
-  function, it is a probability measure.
+* {forward}`TauCeti.finite_setOf_isTiling`: a finite region has finitely many tilings.
+* {forward}`TauCeti.partitionFunction_pos`: for a positive weight, a finite tileable region has
+  positive partition function.
+* {forward}`TauCeti.partitionFunction_vadd`, {forward}`TauCeti.partitionFunction_rot`: translations
+  and the rotation $`\rho` preserve the partition function, with translated or rotated weights.
+* {forward}`TauCeti.boltzmannMeasure_singleton`,
+  {forward}`TauCeti.boltzmannMeasure_setOf_not_isTiling`: the Boltzmann measure gives a tiling the
+  mass {name}`ENNReal.ofReal` of $`\prod_{e \in M} w(e) / Z_R(w)` and is carried by tilings.
+* {forward}`TauCeti.isProbabilityMeasure_boltzmannMeasure`: for a nonnegative weight with positive
+  partition function, it is a probability measure.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 3.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Sections 3.1 and 3.4.
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Sections 3.1 and 3.4.
 -/
 
 public section
@@ -64,9 +71,10 @@ namespace TauCeti
 
 /-! ### The partition function -/
 
-/-- The partition function `Z_R(w)` of a region `R` for an edge weight `w`: the sum, over the
-tilings `M` of `R`, of the weights `∏_{e ∈ M} w(e)`. For a finite region these are finite sums of
-finite products (`TauCeti.finite_setOf_isTiling`, `TauCeti.IsTiling.finite`). -/
+/-- The partition function $`Z_R(w)` of a region {lean}`R` for an edge weight {lean}`w`: the sum,
+over the tilings $`M` of {lean}`R`, of the weights $`\prod_{e \in M} w(e)`. For a finite region
+these are finite sums of finite products ({forward}`TauCeti.finite_setOf_isTiling`,
+{name}`TauCeti.IsTiling.finite`). -/
 def partitionFunction (R : Set TriFace) (w : TriEdge → ℝ) : ℝ :=
   ∑ᶠ M ∈ {M | IsTiling R M}, ∏ᶠ e ∈ M, w e
 
@@ -78,14 +86,14 @@ theorem partitionFunction_def (R : Set TriFace) (w : TriEdge → ℝ) :
 theorem finite_setOf_isTiling (R : Finset TriFace) : {M | IsTiling (R : Set TriFace) M}.Finite :=
   (finite_regionEdges R).finite_subsets.subset fun _ hM => hM.isFreeTiling.subset_regionEdges
 
-/-- The empty region has exactly one tiling, the empty one, of weight `1`. -/
+/-- The empty region has exactly one tiling, the empty one, of weight $`1`. -/
 @[simp] theorem partitionFunction_empty (w : TriEdge → ℝ) : partitionFunction ∅ w = 1 := by
   have h : {M : Set TriEdge | IsTiling ∅ M} = {∅} := by
     ext M
     simp
   rw [partitionFunction_def, h, finsum_mem_singleton, finprod_mem_empty]
 
-/-- A region without tilings has partition function `0`. -/
+/-- A region without tilings has partition function $`0`. -/
 theorem partitionFunction_eq_zero (R : Set TriFace) (w : TriEdge → ℝ)
     (h : ∀ M, ¬IsTiling R M) : partitionFunction R w = 0 := by
   rw [partitionFunction_def, finsum_mem_eq_zero_of_forall_eq_zero]
@@ -105,8 +113,8 @@ theorem partitionFunction_pos (R : Finset TriFace) {w : TriEdge → ℝ} (hw : �
 
 /-! ### Symmetries -/
 
-/-- Transport of the partition function along a permutation `ψ` of the edges mapping the tilings
-of `R` exactly onto those of `R'`. -/
+/-- Transport of the partition function along a permutation {lean}`ψ` of the edges mapping the
+tilings of {lean}`R` exactly onto those of {lean}`R'`. -/
 private theorem partitionFunction_image (ψ : Equiv.Perm TriEdge) {R R' : Set TriFace}
     (h : ∀ M, IsTiling R' (ψ '' M) ↔ IsTiling R M) (w : TriEdge → ℝ) :
     partitionFunction R' w = partitionFunction R (fun e => w (ψ e)) := by
@@ -122,15 +130,15 @@ theorem partitionFunction_vadd (u : ℤ × ℤ) (R : Set TriFace) (w : TriEdge �
     partitionFunction (u +ᵥ R) w = partitionFunction R (fun e => w (u +ᵥ e)) :=
   partitionFunction_image (AddAction.toPerm u) (fun _ => isTiling_vadd_iff u) w
 
-/-- Rotating a region by `ρ` and the weight together preserves the partition function. -/
+/-- Rotating a region by $`\rho` and the weight together preserves the partition function. -/
 theorem partitionFunction_rot (R : Set TriFace) (w : TriEdge → ℝ) :
     partitionFunction (TriFace.rot '' R) w = partitionFunction R (fun e => w (TriEdge.rot e)) :=
   partitionFunction_image TriEdge.rot (fun _ => isTiling_rot_iff) w
 
 /-! ### The Boltzmann measure -/
 
-/-- The configurations `ω : TriEdge → Bool` whose edge sets `{e | ω e = true}` tile a finite
-region form a finite set. -/
+/-- The configurations $`\omega` : {lean}`TriEdge → Bool` whose edge sets
+$`\{e \mid \omega(e) = \mathrm{true}\}` tile a finite region form a finite set. -/
 theorem finite_setOf_isTiling_setOf_eq_true (R : Finset TriFace) :
     {ω : TriEdge → Bool | IsTiling (R : Set TriFace) {e | ω e = true}}.Finite :=
   finite_setOf_setOf_eq_true (finite_setOf_isTiling R)
@@ -142,12 +150,13 @@ private theorem partitionFunction_eq_sum_setOf_eq_true (R : Finset TriFace) (w :
       ∏ᶠ e ∈ {e | ω e = true}, w e :=
   finsum_mem_setOf_eq_sum_setOf_eq_true (finite_setOf_isTiling R) _
 
-/-- The Boltzmann measure of a finite region `R` for an edge weight `w`: the measure on
-configurations giving the indicator configuration of each tiling `M` of `R` the mass
-`ENNReal.ofReal (∏_{e ∈ M} w(e) / Z_R(w))`, which truncates a negative ratio to `0`. When `w` is
-nonnegative and `Z_R(w) > 0`, this mass is `∏_{e ∈ M} w(e) / Z_R(w)` and the measure is a
-probability measure (`TauCeti.isProbabilityMeasure_boltzmannMeasure`); for `w ≡ 1` it is the uniform
-measure on the tilings of `R`. -/
+/-- The Boltzmann measure of a finite region {lean}`R` for an edge weight {lean}`w`: the measure on
+configurations giving the indicator configuration of each tiling $`M` of {lean}`R` the mass
+{name}`ENNReal.ofReal` of $`\prod_{e \in M} w(e) / Z_R(w)`, which truncates a negative ratio to
+$`0`. When {lean}`w` is nonnegative and $`Z_R(w) > 0`, this mass is
+$`\prod_{e \in M} w(e) / Z_R(w)` and the measure is a probability measure
+({forward}`TauCeti.isProbabilityMeasure_boltzmannMeasure`); for $`w \equiv 1` it is the uniform
+measure on the tilings of {lean}`R`. -/
 def boltzmannMeasure (R : Finset TriFace) (w : TriEdge → ℝ) : Measure (TriEdge → Bool) :=
   finiteBoltzmannMeasure (finite_setOf_isTiling_setOf_eq_true R) fun ω =>
     ∏ᶠ e ∈ {e | ω e = true}, w e
@@ -157,16 +166,17 @@ theorem boltzmannMeasure_def (R : Finset TriFace) (w : TriEdge → ℝ) :
       fun ω => ∏ᶠ e ∈ {e | ω e = true}, w e :=
   (rfl)
 
-/-- The mass of a set `A` of configurations under the Boltzmann measure is the sum, over the
-tilings `M` in `A`, of `ENNReal.ofReal (∏_{e ∈ M} w(e) / Z_R(w))`. -/
+/-- The mass of a set {lean}`A` of configurations under the Boltzmann measure is the sum, over the
+tilings $`M` in {lean}`A`, of {name}`ENNReal.ofReal` of $`\prod_{e \in M} w(e) / Z_R(w)`. -/
 theorem boltzmannMeasure_apply (R : Finset TriFace) (w : TriEdge → ℝ) (A : Set (TriEdge → Bool)) :
     boltzmannMeasure R w A = ∑ ω ∈ (finite_setOf_isTiling_setOf_eq_true R).toFinset,
       A.indicator (fun ω =>
         ENNReal.ofReal ((∏ᶠ e ∈ {e | ω e = true}, w e) / partitionFunction R w)) ω := by
   rw [boltzmannMeasure_def, finiteBoltzmannMeasure_apply, partitionFunction_eq_sum_setOf_eq_true]
 
-/-- The Boltzmann measure gives a tiling `M` of `R`, read as the configuration `ω` with
-`{e | ω e = true} = M`, the mass `ENNReal.ofReal (∏_{e ∈ M} w(e) / Z_R(w))`. -/
+/-- The Boltzmann measure gives a tiling $`M` of {lean}`R`, read as the configuration {lean}`ω` with
+{lean}`{e | ω e = true}` $`= M`, the mass {name}`ENNReal.ofReal` of
+$`\prod_{e \in M} w(e) / Z_R(w)`. -/
 theorem boltzmannMeasure_singleton (R : Finset TriFace) (w : TriEdge → ℝ) {ω : TriEdge → Bool}
     (hω : IsTiling (R : Set TriFace) {e | ω e = true}) :
     boltzmannMeasure R w {ω} =
@@ -174,7 +184,7 @@ theorem boltzmannMeasure_singleton (R : Finset TriFace) (w : TriEdge → ℝ) {�
   rw [boltzmannMeasure_def, finiteBoltzmannMeasure_singleton _ _ hω,
     partitionFunction_eq_sum_setOf_eq_true]
 
-/-- The Boltzmann measure is carried by the tilings of `R`. -/
+/-- The Boltzmann measure is carried by the tilings of {lean}`R`. -/
 theorem boltzmannMeasure_setOf_not_isTiling (R : Finset TriFace) (w : TriEdge → ℝ) :
     boltzmannMeasure R w {ω | ¬IsTiling (R : Set TriFace) {e | ω e = true}} = 0 :=
   finiteBoltzmannMeasure_compl_eq_zero _ _

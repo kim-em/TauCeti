@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Petersen.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Connectivity
 
+set_option doc.verso true
+
 /-!
 # Vertex connectivity of the Petersen graph
 
@@ -21,7 +23,7 @@ three of each vertex and Whitney's inequality.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Chapter 4, the Petersen graph example following Theorem 4.2.
 -/
 

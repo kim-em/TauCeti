@@ -11,6 +11,8 @@ import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Toughness
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
 # Hamiltonian vertex deletions and toughness of the Petersen graph
 
@@ -20,7 +22,7 @@ vertex set leaves at most as many components as deleted vertices.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Theorem 4.2 and Exercise 4.2.12.
 -/
 

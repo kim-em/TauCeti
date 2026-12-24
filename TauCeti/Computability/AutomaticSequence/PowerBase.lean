@@ -10,21 +10,23 @@ import Mathlib.Data.Set.Finite.Range
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Basic.Finite.Sigma
 
+set_option doc.verso true
+
 /-!
 # Automaticity in a power of the base
 
-For `k ≥ 2` and `m > 0`, a sequence is `k ^ m`-automatic if and only if it is
-`k`-automatic. This allows automaticity over a finite field to be expressed either in
+For $`k \ge 2` and $`m > 0`, a sequence is $`k^m`-automatic if and only if it is
+$`k`-automatic. This allows automaticity over a finite field to be expressed either in
 its characteristic or in its cardinality.
 
-The comparison is made at the level of kernels. The `k ^ m`-kernel is contained in
-the `k`-kernel. In the other direction, every element of the `k`-kernel is obtained
-from an element of the `k ^ m`-kernel by taking a subsequence with exponent less
-than `m`. There are only finitely many such subsequence operations.
+The comparison is made at the level of kernels. The $`k^m`-kernel is contained in
+the $`k`-kernel. In the other direction, every element of the $`k`-kernel is obtained
+from an element of the $`k^m`-kernel by taking a subsequence with exponent less
+than $`m`. There are only finitely many such subsequence operations.
 
 ## References
 
-* Andrew Bridy, *Automatic sequences and curves over finite fields*,
+* Andrew Bridy, _Automatic sequences and curves over finite fields_,
   Algebra & Number Theory 11 (2017), Section 2.3, before Proposition 2.16.
 -/
 
@@ -40,8 +42,8 @@ theorem kernel_pow_subset (k m : ℕ) (a : ℕ → Δ) : kernel (k ^ m) a ⊆ ke
   obtain ⟨e, r, hr, rfl⟩ := mem_kernel.1 hb
   exact mem_kernel.2 ⟨m * e, r, by simpa [pow_mul] using hr, by simp [pow_mul]⟩
 
-/-- Every element of the `k`-kernel is a subsequence of an element of the
-`k ^ m`-kernel, with the remaining exponent strictly less than `m`. -/
+/-- Every element of the {lean}`k`-kernel is a subsequence of an element of the
+$`k^m`-kernel, with the remaining exponent strictly less than {lean}`m`. -/
 theorem mem_kernel_iff_exists_mem_kernel_pow [NeZero k] (hm : 0 < m) :
     b ∈ kernel k a ↔ ∃ c ∈ kernel (k ^ m) a, ∃ j < m, ∃ r < k ^ j,
       b = fun n ↦ c (k ^ j * n + r) := by
@@ -86,8 +88,8 @@ theorem finite_kernel_pow_iff [NeZero k] (hm : 0 < m) :
   · intro h
     exact h.subset (kernel_pow_subset k m a)
 
-/-- A sequence is automatic in a positive power of a base `k ≥ 2` if and only if
-it is automatic in base `k`. The output alphabet is arbitrary. -/
+/-- A sequence is automatic in a positive power of a base $`k \ge 2` if and only if
+it is automatic in base {lean}`k`. The output alphabet is arbitrary. -/
 theorem isAutomatic_pow_iff [NeZero k] (hk : 2 ≤ k) (hm : 0 < m) :
     IsAutomatic (k ^ m) a ↔ IsAutomatic k a := by
   have hkm : 2 ≤ k ^ m := hk.trans (Nat.le_self_pow (by omega) k)

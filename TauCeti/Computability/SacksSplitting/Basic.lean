@@ -9,62 +9,71 @@ public import TauCeti.Computability.SacksSplitting.Routing
 public import TauCeti.Computability.Priority.Agreement.Stabilization
 public import TauCeti.Computability.Enumeration.Domain
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sacks splitting: the stage machine and non-reduction of both halves
 
-Given finite stages `B s` and `C s`, this file builds Sacks's splitting of the limit of `B` into two
-disjoint halves `A₀` and `A₁`, neither of which computes the limit of `C` when that limit is
-noncomputable [S, VII.3.2]. The requirements are `N_(e,i) : C ≠ Φ_e^{A_i}`, ordered by
-`k = 2 * e + i`: requirement `k` protects the half `k.bodd` and runs the oracle program numbered
-`k.div2`.
+Given finite stages `B s` and `C s`, this file builds Sacks's splitting of the limit of $`B` into
+two disjoint halves $`A_0` and $`A_1`, neither of which computes the limit of $`C` when that limit
+is noncomputable \[S, VII.3.2\]. The requirements are $`N_{e,i} : C \ne \Phi_e^{A_i}`, ordered by
+$`k = 2 \cdot e + i`: requirement $`k` protects the half `k.bodd` and runs the oracle program
+numbered `k.div2`.
 
-At stage `s` requirement `k` holds Soare's restraint `r^i(e, s)`: the agreement restraint of its
-program against the answers of the current half `A_{i,s}`, with fuel `s` and target the
-characteristic function of `C s` (`TauCeti.SacksSplitting.agreementRestraint`). The restraints of
-the requirements `k < 2 * s` are recorded in a list, and the transition to stage `s + 1` routes
-every fresh element of the batch `B s` with `TauCeti.SacksSplitting.step`: to the side opposite the
-least requirement it threatens, inclusively, and to side zero otherwise. The batch is arbitrary, so
-no serialization of `B` is needed and empty or finite limits need no separate case.
+At stage $`s` requirement $`k` holds Soare's restraint $`r^i(e, s)`: the agreement restraint of its
+program against the answers of the current half $`A_{i,s}`, with fuel $`s` and target the
+characteristic function of `C s` ({forward}`TauCeti.SacksSplitting.agreementRestraint`). The
+restraints of the requirements $`k < 2 \cdot s` are recorded in a list, and the transition to stage
+$`s + 1` routes every fresh element of the batch `B s` with {name}`TauCeti.SacksSplitting.step`: to
+the side opposite the least requirement it threatens, inclusively, and to side zero otherwise. The
+batch is arbitrary, so no serialization of $`B` is needed and empty or finite limits need no
+separate case.
 
-The halves are disjoint at every stage and their union at stage `s` is the union of the batches
-`B t` for `t < s`, so the limits split the limit of `B`, with no hypothesis on `B`. When the
-binary codes of the stages of `B` and `C` are computable (respectively primitive recursive), so
+The halves are disjoint at every stage and their union at stage $`s` is the union of the batches
+`B t` for $`t < s`, so the limits split the limit of $`B`, with no hypothesis on $`B`. When the
+binary codes of the stages of $`B` and $`C` are computable (respectively primitive recursive), so
 are the codes of the stage pairs, and both halves are c.e.
 
-The priority induction of [S, p.125] follows. Suppose `C` has monotone stages with computable
-codes and a noncomputable limit. By strong induction on `k`:
+The priority induction of \[S, p.125\] follows. Suppose $`C` has monotone stages with computable
+codes and a noncomputable limit. By strong induction on $`k`:
 
-* the higher-priority restraints are eventually bounded, so by the routing rule requirement `k` is
-  injured only finitely often (`TauCeti.SacksSplitting.finite_injurySet`);
-* Soare's Lemma 1 then gives `C ≠ Φ_e^{A_i}` (`TauCeti.SacksSplitting.eval_ne_oracle`);
+* the higher-priority restraints are eventually bounded, so by the routing rule requirement $`k` is
+  injured only finitely often ({forward}`TauCeti.SacksSplitting.finite_injurySet`);
+* Soare's Lemma 1 then gives $`C \ne \Phi_e^{A_i}`
+  ({forward}`TauCeti.SacksSplitting.eval_ne_oracle`);
 * finite injury and the limiting disagreement make the length of agreement and the restraint of
-  requirement `k` eventually constant
-  (`TauCeti.SacksSplitting.exists_eventually_agreementLength_eq_and_agreementRestraint_eq`).
+  requirement $`k` eventually constant
+  ({forward}`TauCeti.SacksSplitting.exists_eventually_agreementLength_eq_and_agreementRestraint_eq`).
 
 No computable bound on the number of injuries is used or claimed.
 
 ## Main definitions
 
-* `TauCeti.SacksSplitting.agreementRestraint`: the restraint of requirement `k` at stage `s`.
-* `TauCeti.SacksSplitting.stage`: the pair of finite halves at stage `s`.
-* `TauCeti.SacksSplitting.splitHalf`: the limit of the half on side `b`.
+* {forward}`TauCeti.SacksSplitting.agreementRestraint`: the restraint of requirement $`k` at stage
+  $`s`.
+* {forward}`TauCeti.SacksSplitting.stage`: the pair of finite halves at stage $`s`.
+* {forward}`TauCeti.SacksSplitting.splitHalf`: the limit of the half on side $`b`.
 
 ## Main results
 
-* `TauCeti.SacksSplitting.disjoint_splitHalf`,
-  `TauCeti.SacksSplitting.splitHalf_false_union_splitHalf_true`: the halves split the limit of `B`.
-* `TauCeti.SacksSplitting.primrec₂_stage`, `TauCeti.SacksSplitting.computable₂_stage`:
-  uniform primitive recursiveness and computability of the stage pairs in a parameter.
-* `TauCeti.SacksSplitting.rePred_mem_splitHalf`: both halves are c.e.
-* `TauCeti.SacksSplitting.not_turingReducible_splitHalf`: neither half computes the limit of `C`.
-* `TauCeti.SacksSplitting.exists_split_not_turingReducible`: **Sacks's splitting theorem without
-  the lowness clause**. For c.e. sets `B` and `C` with `C` noncomputable, `B` is the disjoint union
-  of two c.e. sets neither of which computes `C`.
+* {forward}`TauCeti.SacksSplitting.disjoint_splitHalf`,
+  {forward}`TauCeti.SacksSplitting.splitHalf_false_union_splitHalf_true`: the halves split the limit
+  of $`B`.
+* {forward}`TauCeti.SacksSplitting.primrec₂_stage`,
+  {forward}`TauCeti.SacksSplitting.computable₂_stage`: uniform primitive recursiveness and
+  computability of the stage pairs in a parameter.
+* {forward}`TauCeti.SacksSplitting.rePred_mem_splitHalf`: both halves are c.e.
+* {forward}`TauCeti.SacksSplitting.not_turingReducible_splitHalf`: neither half computes the limit
+  of $`C`.
+* {forward}`TauCeti.SacksSplitting.exists_split_not_turingReducible`: *Sacks's splitting theorem
+  without the lowness clause*. For c.e. sets $`B` and $`C` with $`C` noncomputable, $`B` is the
+  disjoint union of two c.e. sets neither of which computes $`C`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.3.2 and its
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.3.2 and its
   proof on pp. 124–126.
 -/
 
@@ -76,15 +85,16 @@ namespace TauCeti.SacksSplitting
 
 /-! ### Restraints -/
 
-/-- The length of agreement `ℓ^i(e, s)` of requirement `k = 2 * e + i` at stage `s` when the
-current halves are `A`: that of the oracle program numbered `k.div2` against the answers of the
-half on side `k.bodd`, with fuel `s` and the characteristic function of `C s` as target. -/
+/-- The length of agreement $`\mathcal{l}^i(e, s)` of requirement $`k = 2 \cdot e + i` at stage
+{lean}`s` when the current halves are {lean}`A`: that of the oracle program numbered {lean}`k.div2`
+against the answers of the half on side {lean}`k.bodd`, with fuel {lean}`s` and the characteristic
+function of {lean}`C s` as target. -/
 noncomputable def agreementLength (C : ℕ → Finset ℕ) (A : Finset ℕ × Finset ℕ) (s k : ℕ) : ℕ :=
   Oracle.Single.Code.agreementLength
     (Oracle.Single.Code.setAnswers (bif k.bodd then A.2 else A.1)) s
     (Denumerable.ofNat Oracle.Single.Code k.div2) ((C s : Set ℕ).indicator 1)
 
-/-- Unfolding `SacksSplitting.agreementLength`. -/
+/-- Unfolding {name}`SacksSplitting.agreementLength`. -/
 theorem agreementLength_def (C : ℕ → Finset ℕ) (A : Finset ℕ × Finset ℕ) (s k : ℕ) :
     agreementLength C A s k =
       Oracle.Single.Code.agreementLength
@@ -92,15 +102,16 @@ theorem agreementLength_def (C : ℕ → Finset ℕ) (A : Finset ℕ × Finset �
         (Denumerable.ofNat Oracle.Single.Code k.div2) ((C s : Set ℕ).indicator 1) :=
   (rfl)
 
-/-- The restraint `r^i(e, s)` of requirement `k = 2 * e + i` at stage `s` when the current halves
-are `A`: the agreement restraint of the oracle program numbered `k.div2` against the answers of the
-half on side `k.bodd`, with fuel `s` and the characteristic function of `C s` as target. -/
+/-- The restraint $`r^i(e, s)` of requirement $`k = 2 \cdot e + i` at stage {lean}`s` when the
+current halves are {lean}`A`: the agreement restraint of the oracle program numbered {lean}`k.div2`
+against the answers of the half on side {lean}`k.bodd`, with fuel {lean}`s` and the characteristic
+function of {lean}`C s` as target. -/
 noncomputable def agreementRestraint (C : ℕ → Finset ℕ) (A : Finset ℕ × Finset ℕ) (s k : ℕ) : ℕ :=
   Oracle.Single.Code.agreementRestraint
     (Oracle.Single.Code.setAnswers (bif k.bodd then A.2 else A.1)) s
     (Denumerable.ofNat Oracle.Single.Code k.div2) ((C s : Set ℕ).indicator 1)
 
-/-- Unfolding `SacksSplitting.agreementRestraint`. -/
+/-- Unfolding {name}`SacksSplitting.agreementRestraint`. -/
 theorem agreementRestraint_def (C : ℕ → Finset ℕ) (A : Finset ℕ × Finset ℕ) (s k : ℕ) :
     agreementRestraint C A s k =
       Oracle.Single.Code.agreementRestraint
@@ -108,8 +119,8 @@ theorem agreementRestraint_def (C : ℕ → Finset ℕ) (A : Finset ℕ × Finse
         (Denumerable.ofNat Oracle.Single.Code k.div2) ((C s : Set ℕ).indicator 1) :=
   (rfl)
 
-/-- The list of the restraints of the requirements `k < 2 * s`, those with program index below `s`,
-read by the routing transition at stage `s`. -/
+/-- The list of the restraints of the requirements $`k < 2 \cdot s`, those with program index below
+{lean}`s`, read by the routing transition at stage {lean}`s`. -/
 noncomputable def restraints (C : ℕ → Finset ℕ) (A : Finset ℕ × Finset ℕ) (s : ℕ) : List ℕ :=
   (List.range (2 * s)).map (agreementRestraint C A s)
 
@@ -130,8 +141,8 @@ theorem getD_restraints_le : (restraints C A s)[k]?.getD 0 ≤ agreementRestrain
 /-! ### The stage machine -/
 
 variable (B C) in
-/-- **The stages of Sacks splitting.** Both halves start empty, and the transition to stage
-`s + 1` routes the fresh elements of the batch `B s` against the restraints at stage `s`. -/
+/-- *The stages of Sacks splitting.* Both halves start empty, and the transition to stage
+$`s + 1` routes the fresh elements of the batch `B s` against the restraints at stage $`s`. -/
 noncomputable def stage : ℕ → Finset ℕ × Finset ℕ
   | 0 => (∅, ∅)
   | s + 1 => step (restraints C (stage s) s) (stage s) (B s)
@@ -141,13 +152,14 @@ noncomputable def stage : ℕ → Finset ℕ × Finset ℕ
 theorem stage_zero : stage B C 0 = (∅, ∅) := by
   rw [stage]
 
-/-- The transition to stage `s + 1` routes the batch `B s` against the restraints at stage `s`. -/
+/-- The transition to stage $`s + 1` routes the batch {lean}`B s` against the restraints at stage
+{lean}`s`. -/
 theorem stage_succ (s : ℕ) :
     stage B C (s + 1) = step (restraints C (stage B C s) s) (stage B C s) (B s) := by
   rw [stage]
 
 variable (B C) in
-/-- The half on side `b` at stage `s`, Soare's `A_{i,s}`. -/
+/-- The half on side {lean}`b` at stage {lean}`s`, Soare's $`A_{i,s}`. -/
 noncomputable def halfStage (b : Bool) (s : ℕ) : Finset ℕ :=
   bif b then (stage B C s).2 else (stage B C s).1
 
@@ -159,12 +171,12 @@ theorem halfStage_false (s : ℕ) : halfStage B C false s = (stage B C s).1 :=
 theorem halfStage_true (s : ℕ) : halfStage B C true s = (stage B C s).2 :=
   (rfl)
 
-/-- The first half at stage `s + 1` is the first output of the routing transition. -/
+/-- The first half at stage $`s + 1` is the first output of the routing transition. -/
 theorem halfStage_false_succ (s : ℕ) :
     halfStage B C false (s + 1) = (step (restraints C (stage B C s) s) (stage B C s) (B s)).1 := by
   rw [halfStage_false, stage_succ]
 
-/-- The second half at stage `s + 1` is the second output of the routing transition. -/
+/-- The second half at stage $`s + 1` is the second output of the routing transition. -/
 theorem halfStage_true_succ (s : ℕ) :
     halfStage B C true (s + 1) = (step (restraints C (stage B C s) s) (stage B C s) (B s)).2 := by
   rw [halfStage_true, stage_succ]
@@ -180,8 +192,8 @@ theorem step_halfStage (s : ℕ) :
       (halfStage B C false (s + 1), halfStage B C true (s + 1)) := by
   rw [halfStage_false_true, halfStage_false_true, stage_succ]
 
-/-- At stage `s` requirement `k` holds exactly the agreement restraint of its program against its
-half. -/
+/-- At stage {lean}`s` requirement {lean}`k` holds exactly the agreement restraint of its program
+against its half. -/
 theorem agreementRestraint_stage (s k : ℕ) :
     agreementRestraint C (stage B C s) s k =
       Oracle.Single.Code.agreementRestraint
@@ -190,8 +202,8 @@ theorem agreementRestraint_stage (s k : ℕ) :
   rw [agreementRestraint_def]
   cases k.bodd <;> simp
 
-/-- At stage `s` requirement `k` has exactly the length of agreement of its program against its
-half. -/
+/-- At stage {lean}`s` requirement {lean}`k` has exactly the length of agreement of its program
+against its half. -/
 theorem agreementLength_stage (s k : ℕ) :
     agreementLength C (stage B C s) s k =
       Oracle.Single.Code.agreementLength
@@ -220,7 +232,7 @@ theorem disjoint_halfStage (s : ℕ) : Disjoint (halfStage B C false s) (halfSta
     exact disjoint_step (by simpa using ih)
 
 variable (B C) in
-/-- The union of the halves at stage `s` is the union of the batches `B t` with `t < s`. -/
+/-- The union of the halves at stage {lean}`s` is the union of the batches `B t` with $`t < s`. -/
 theorem halfStage_false_union_halfStage_true (s : ℕ) :
     halfStage B C false s ∪ halfStage B C true s = (Finset.range s).biUnion B := by
   induction s with
@@ -233,15 +245,15 @@ theorem halfStage_false_union_halfStage_true (s : ℕ) :
 /-! ### The halves -/
 
 variable (B C) in
-/-- **The half on side `b` of Sacks's splitting** of the limit of `B`, protecting against
-computations of the limit of `C`: the limit of the stages `halfStage B C b`. -/
+/-- *The half on side {lean}`b` of Sacks's splitting* of the limit of {lean}`B`, protecting against
+computations of the limit of {lean}`C`: the limit of the stages {lean}`halfStage B C b`. -/
 noncomputable def splitHalf (b : Bool) : Set ℕ :=
   stageLimit (halfStage B C b)
 
 theorem splitHalf_def (b : Bool) : splitHalf B C b = stageLimit (halfStage B C b) :=
   (rfl)
 
-/-- A number is in the half on side `b` exactly when it enters that half at some stage. -/
+/-- A number is in the half on side {lean}`b` exactly when it enters that half at some stage. -/
 @[simp]
 theorem mem_splitHalf {b : Bool} {x : ℕ} : x ∈ splitHalf B C b ↔ ∃ s, x ∈ halfStage B C b s :=
   mem_stageLimit
@@ -257,7 +269,7 @@ theorem disjoint_splitHalf : Disjoint (splitHalf B C false) (splitHalf B C true)
     (monotone_halfStage B C true (le_max_right s t) ht)
 
 variable (B C) in
-/-- The two halves together are exactly the limit of `B`. -/
+/-- The two halves together are exactly the limit of {lean}`B`. -/
 theorem splitHalf_false_union_splitHalf_true :
     splitHalf B C false ∪ splitHalf B C true = stageLimit B := by
   ext x
@@ -267,7 +279,8 @@ theorem splitHalf_false_union_splitHalf_true :
   simp only [Set.mem_union, splitHalf_def, mem_stageLimit, ← exists_or, hmem]
   exact ⟨fun ⟨_, t, _, ht⟩ => ⟨t, ht⟩, fun ⟨t, ht⟩ => ⟨t + 1, t, t.lt_succ_self, ht⟩⟩
 
-/-- When every input batch is empty, both halves stay empty at every stage regardless of `C`. -/
+/-- When every input batch is empty, both halves stay empty at every stage regardless of {lean}`C`.
+-/
 @[simp]
 theorem stage_empty_left (C : ℕ → Finset ℕ) (s : ℕ) : stage (fun _ => ∅) C s = (∅, ∅) := by
   have h : (stage (fun _ => ∅) C s).1 ∪ (stage (fun _ => ∅) C s).2 = ∅ := by
@@ -281,7 +294,7 @@ theorem halfStage_empty_left (C : ℕ → Finset ℕ) (b : Bool) (s : ℕ) :
     halfStage (fun _ => ∅) C b s = ∅ := by
   cases b <;> simp
 
-/-- Splitting the empty stage sequence against any target sequence `C` produces `∅` on both
+/-- Splitting the empty stage sequence against any target sequence {lean}`C` produces `∅` on both
 sides. -/
 @[simp]
 theorem splitHalf_empty_left (C : ℕ → Finset ℕ) (b : Bool) : splitHalf (fun _ => ∅) C b = ∅ := by
@@ -295,7 +308,7 @@ section Effectivity
 
 open Primrec
 
-/-- The list of recorded restraints at stage `s` reads `C` only through `C s`, and it is primitive
+/-- The list of recorded restraints at stage $`s` reads $`C` only through `C s`, and it is primitive
 recursive in the stage, the binary codes of the halves, and the binary code of `C s`. -/
 private theorem primrec_restraints_equivBitIndices :
     Primrec fun p : (ℕ × ℕ × ℕ) × ℕ =>
@@ -316,7 +329,7 @@ private theorem primrec_restraints_equivBitIndices :
   cases k.bodd <;> simp
 
 /-- The list of recorded restraints is primitive recursive in the stage and the binary codes of the
-halves, when the binary codes of the stages of `C` are primitive recursive. -/
+halves, when the binary codes of the stages of {lean}`C` are primitive recursive. -/
 theorem primrec_restraints (hC : Primrec fun s => Finset.equivBitIndices.symm (C s)) :
     Primrec fun p : ℕ × ℕ × ℕ =>
       restraints C (Finset.equivBitIndices p.2.1, Finset.equivBitIndices p.2.2) p.1 :=
@@ -325,7 +338,7 @@ theorem primrec_restraints (hC : Primrec fun s => Finset.equivBitIndices.symm (C
     rfl
 
 /-- The list of recorded restraints is computable in the stage and the binary codes of the
-halves, when the binary codes of the stages of `C` are computable. -/
+halves, when the binary codes of the stages of {lean}`C` are computable. -/
 theorem computable_restraints (hC : Computable fun s => Finset.equivBitIndices.symm (C s)) :
     Computable fun p : ℕ × ℕ × ℕ =>
       restraints C (Finset.equivBitIndices p.2.1, Finset.equivBitIndices p.2.2) p.1 :=
@@ -335,7 +348,7 @@ theorem computable_restraints (hC : Computable fun s => Finset.equivBitIndices.s
     rfl
 
 /-- The binary codes of the stage pairs are primitive recursive uniformly in a parameter and the
-stage, when those of the stages of `B` and `C` are. -/
+stage, when those of the stages of {lean}`B` and {lean}`C` are. -/
 theorem primrec₂_stage {α : Type*} [Primcodable α] {B C : α → ℕ → Finset ℕ}
     (hB : Primrec₂ fun a s => Finset.equivBitIndices.symm (B a s))
     (hC : Primrec₂ fun a s => Finset.equivBitIndices.symm (C a s)) :
@@ -381,8 +394,8 @@ variable (hB : Primrec fun s => Finset.equivBitIndices.symm (B s))
   (hC : Primrec fun s => Finset.equivBitIndices.symm (C s))
 include hB hC
 
-/-- The binary codes of the stage pairs are primitive recursive, when those of the stages of `B`
-and `C` are. -/
+/-- The binary codes of the stage pairs are primitive recursive, when those of the stages of
+{lean}`B` and {lean}`C` are. -/
 theorem primrec_stage : Primrec fun s =>
     (Finset.equivBitIndices.symm (stage B C s).1, Finset.equivBitIndices.symm (stage B C s).2) :=
   (primrec₂_stage (B := fun _ : Unit => B) (C := fun _ : Unit => C)
@@ -397,7 +410,7 @@ theorem primrec_halfStage (b : Bool) :
 end Primrec
 
 /-- The binary codes of the stage pairs are computable uniformly in a parameter and the stage,
-when those of the stages of `B` and `C` are. -/
+when those of the stages of {lean}`B` and {lean}`C` are. -/
 theorem computable₂_stage {α : Type*} [Primcodable α] {B C : α → ℕ → Finset ℕ}
     (hB : Computable₂ fun a s => Finset.equivBitIndices.symm (B a s))
     (hC : Computable₂ fun a s => Finset.equivBitIndices.symm (C a s)) :
@@ -450,8 +463,8 @@ variable (hB : Computable fun s => Finset.equivBitIndices.symm (B s))
   (hC : Computable fun s => Finset.equivBitIndices.symm (C s))
 include hB hC
 
-/-- The binary codes of the stage pairs are computable, when those of the stages of `B` and `C`
-are. -/
+/-- The binary codes of the stage pairs are computable, when those of the stages of {lean}`B` and
+{lean}`C` are. -/
 theorem computable_stage : Computable fun s =>
     (Finset.equivBitIndices.symm (stage B C s).1, Finset.equivBitIndices.symm (stage B C s).2) :=
   (computable₂_stage (B := fun _ : Unit => B) (C := fun _ : Unit => C)
@@ -465,7 +478,8 @@ theorem computable_halfStage (b : Bool) :
     (hB.comp Computable.snd).to₂ (hC.comp Computable.snd).to₂).comp
     (Computable.const ((), b)) Computable.id
 
-/-- Both halves are c.e. when the binary codes of the stages of `B` and `C` are computable. -/
+/-- Both halves are c.e. when the binary codes of the stages of {lean}`B` and {lean}`C` are
+computable. -/
 theorem rePred_mem_splitHalf (b : Bool) : REPred (· ∈ splitHalf B C b) :=
   rePred_mem_stageLimit (computablePred_mem_of_computable_equivBitIndices
     (computable_halfStage hB hC b))
@@ -477,8 +491,8 @@ end Effectivity
 /-! ### Finite injury -/
 
 variable (B C) in
-/-- The restraint of requirement `k` at stage `s`, as an always active restraint for the injury
-API. It protects the numbers at and below `agreementRestraint C (stage B C s) s k`. -/
+/-- The restraint of requirement {lean}`k` at stage {lean}`s`, as an always active restraint for the
+injury API. It protects the numbers at and below {lean}`agreementRestraint C (stage B C s) s k`. -/
 noncomputable def restraint (k s : ℕ) : Option ℕ :=
   some (agreementRestraint C (stage B C s) s k)
 
@@ -486,10 +500,10 @@ theorem restraint_def (k s : ℕ) :
     restraint B C k s = some (agreementRestraint C (stage B C s) s k) :=
   (rfl)
 
-/-- **Finite injury from bounded higher-priority restraints.** If from some stage on the restraints
-of all requirements `j < k` are at most `R`, then only finitely many numbers ever injure
-requirement `k` in its half. No effectivity is assumed, and no bound on the number of injuries is
-claimed. -/
+/-- *Finite injury from bounded higher-priority restraints.* If from some stage on the restraints of
+all requirements $`j < k` are at most {lean}`R`, then only finitely many numbers ever injure
+requirement {lean}`k` in its half. No effectivity is assumed, and no bound on the number of injuries
+is claimed. -/
 theorem finite_injurySet_of_eventually_le {R : ℕ}
     (h : ∀ᶠ s in atTop, ∀ j < k, agreementRestraint C (stage B C s) s j ≤ R) :
     (injurySet (halfStage B C k.bodd) (restraint B C) k).Finite := by
@@ -508,7 +522,7 @@ theorem finite_injurySet_of_eventually_le {R : ℕ}
 
 /-! ### The priority induction -/
 
-/-- At every stage requirement `k` holds a restraint covering its agreement restraint. -/
+/-- At every stage requirement {lean}`k` holds a restraint covering its agreement restraint. -/
 private theorem exists_restraint_eq_some_and_le (s : ℕ) :
     ∃ b, restraint B C k s = some b ∧
       Oracle.Single.Code.agreementRestraint
@@ -522,7 +536,7 @@ variable (hB : Computable fun s => Finset.equivBitIndices.symm (B s)) (hCm : Mon
 include hB hCm hC hnc
 
 /-- A finitely injured requirement is met: by Soare's Lemma 1, a reduction of the noncomputable
-limit of `C` to the half would make that limit computable. -/
+limit of {lean}`C` to the half would make that limit computable. -/
 private theorem eval_ne_oracle_of_finite_injurySet
     (hI : (injurySet (halfStage B C k.bodd) (restraint B C) k).Finite) :
     Oracle.Single.Code.eval (splitHalf B C k.bodd).oracle
@@ -531,7 +545,7 @@ private theorem eval_ne_oracle_of_finite_injurySet
     (monotone_halfStage B C k.bodd) hCm (computable_halfStage hB hC k.bodd) hC
     (exists_restraint_eq_some_and_le (k := k)) hI heval
 
-/-- The three statements of the priority induction for requirement `k`: finite injury, and
+/-- The three statements of the priority induction for requirement {lean}`k`: finite injury, and
 eventual constancy of the length of agreement and of the restraint. -/
 private theorem finite_injurySet_and_exists_eventually_eq (k : ℕ) :
     (injurySet (halfStage B C k.bodd) (restraint B C) k).Finite ∧
@@ -558,20 +572,20 @@ private theorem finite_injurySet_and_exists_eventually_eq (k : ℕ) :
       (eval_ne_oracle_of_finite_injurySet hB hCm hC hnc hI)
   exact ⟨n, b, hnb.mono fun s hs => by rwa [agreementLength_stage, agreementRestraint_stage]⟩
 
-/-- **Every requirement is injured only finitely often**, when `C` has monotone stages with
-computable codes and a noncomputable limit, and the stages of `B` have computable codes. -/
+/-- *Every requirement is injured only finitely often*, when {lean}`C` has monotone stages with
+computable codes and a noncomputable limit, and the stages of {lean}`B` have computable codes. -/
 theorem finite_injurySet (k : ℕ) : (injurySet (halfStage B C k.bodd) (restraint B C) k).Finite :=
   (finite_injurySet_and_exists_eventually_eq hB hCm hC hnc k).1
 
-/-- **The length of agreement and the restraint of every requirement are eventually constant**,
-under the hypotheses of `SacksSplitting.finite_injurySet`. -/
+/-- *The length of agreement and the restraint of every requirement are eventually constant*,
+under the hypotheses of {name}`SacksSplitting.finite_injurySet`. -/
 theorem exists_eventually_agreementLength_eq_and_agreementRestraint_eq (k : ℕ) :
     ∃ n b, ∀ᶠ s in atTop,
       agreementLength C (stage B C s) s k = n ∧ agreementRestraint C (stage B C s) s k = b :=
   (finite_injurySet_and_exists_eventually_eq hB hCm hC hnc k).2
 
-/-- **Every requirement is met**: under the hypotheses of `SacksSplitting.finite_injurySet`, no
-oracle program computes the limit of `C` relative to either half. -/
+/-- *Every requirement is met*: under the hypotheses of {name}`SacksSplitting.finite_injurySet`, no
+oracle program computes the limit of {lean}`C` relative to either half. -/
 theorem eval_ne_oracle (e : ℕ) (b : Bool) :
     Oracle.Single.Code.eval (splitHalf B C b).oracle (Denumerable.ofNat Oracle.Single.Code e) ≠
       (stageLimit C).oracle := by
@@ -579,8 +593,8 @@ theorem eval_ne_oracle (e : ℕ) (b : Bool) :
     (finite_injurySet hB hCm hC hnc (Nat.bit b e))
   rwa [Nat.bodd_bit, Nat.div2_bit] at h
 
-/-- **Neither half computes the limit of `C`**, under the hypotheses of
-`SacksSplitting.finite_injurySet`. -/
+/-- *Neither half computes the limit of {lean}`C`*, under the hypotheses of
+{name}`SacksSplitting.finite_injurySet`. -/
 theorem not_turingReducible_splitHalf (b : Bool) :
     ¬TuringReducible (stageLimit C).oracle (splitHalf B C b).oracle := fun h => by
   obtain ⟨c, hc⟩ := Oracle.Single.Code.turingReducible_iff_exists_code.1 h
@@ -590,7 +604,7 @@ omit hB hCm hC hnc
 
 /-! ### Main result -/
 
-/-- **Sacks's splitting theorem without the lowness clause** [S, VII.3.2]: for c.e. sets `B` and `C`
+/-- *Sacks's splitting theorem without the lowness clause* [S, VII.3.2]: for c.e. sets `B` and `C`
 with `C` noncomputable, `B` is the union of two disjoint c.e. sets neither of which computes `C`.
 There is no infinitude hypothesis on `B`. -/
 theorem exists_split_not_turingReducible {B C : Set ℕ} (hB : REPred (· ∈ B))

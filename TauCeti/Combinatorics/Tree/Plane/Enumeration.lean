@@ -14,67 +14,75 @@ import TauCeti.Combinatorics.Tree.Plane.Vervaat
 import TauCeti.Data.Nat.Choose.Multinomial
 import TauCeti.SetTheory.Cardinal.Finite
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enumeration of plane trees and forests
 
 This module counts finite rooted plane trees and forests with ordered children by their numbers of
 vertices and, for forests, their numbers of trees. It also counts forests by type, meaning the
-number of vertices with each number of children. Labels do not create additional shapes: the
-counts are stated for `PlaneTree Unit` and `PlaneForest Unit`. For trees, positivity of the size
-is essential, since there are no trees of size zero whereas `catalan 0 = 1`.
+number of vertices with each number of children. Labels do not create additional shapes: the counts
+are stated for {forward_lean (ns := TauCeti.PlaneForest)}`PlaneTree Unit` and
+{forward_lean (ns := TauCeti.PlaneForest)}`PlaneForest Unit`. For trees, positivity of the size is
+essential, since there are no trees of size zero whereas {lean}`catalan 0 = 1`.
 
-The tree count uses the marked-word bijection `PlaneTree.markedTreeEquivRotatedDegrees` and the
-stars-and-bars count `List.card_length_sum_eq_choose` for the resulting degree words.
+The tree count uses the marked-word bijection
+{name (full := TauCeti.PlaneTree.markedTreeEquivRotatedDegrees)}`PlaneTree.markedTreeEquivRotatedDegrees`
+and the stars-and-bars count {name}`List.card_length_sum_eq_choose` for the resulting degree words.
 Multiplication by the positive size is cancelled after applying the originating Mathlib result
-`succ_mul_catalan_eq_centralBinom`.
+{name}`succ_mul_catalan_eq_centralBinom`.
 
 Plane forests are counted by the number of trees and of vertices
-(`TauCeti.PlaneForest.mul_card_planeForest_size`): for `r ≤ n`, `n` times the number of forests of
-`r` trees with `n` vertices is `r * Nat.choose (2 * n - r - 1) (n - 1)`. The proof is a double
-count of the pairs `(w, i)` of a word `w` of length `n` with `w.sum + r = n` and an index `i < n`
-such that `w.rotate i` is a forest code for `r`. The cycle lemma
-`List.card_filter_isForestCode_rotate` gives `r` such indices for each word; it counts indices, not
-distinct rotated words. Rotating back identifies the pairs with the pairs (forest code, index), so
-each code is counted `n` times, and codes are the degree words of forests by
-`List.isForestCode_iff_existsUnique`. The double count holds for words restricted by any predicate
-closed under rotation, such as a prescribed number of vertices with each number of children.
-Taking this predicate to be equality of every letter count with a finitely supported degree type
-`m` gives `Finsupp.mul_card_planeForest_count_degrees`: the words are then the
-orderings of the multiset of degrees, whose number is `m.multinomial`
-(`Multiset.natCard_coe_eq_countPerms`).
+({forward}`TauCeti.PlaneForest.mul_card_planeForest_size`): for $`r \le n`, $`n` times the number of
+forests of $`r` trees with $`n` vertices is {forward_lean}`r * Nat.choose (2 * n - r - 1) (n - 1)`.
+The proof is a double count of the pairs $`(w, i)` of a word $`w` of length $`n` with
+{forward_lean}`(w : List ℕ).sum + r = n` and an index $`i < n` such that
+{forward_lean}`(w : List ℕ).rotate i` is a forest code for $`r`. The cycle lemma
+{name}`List.card_filter_isForestCode_rotate` gives $`r` such indices for each word; it counts
+indices, not distinct rotated words. Rotating back identifies the pairs with the pairs (forest code,
+index), so each code is counted $`n` times, and codes are the degree words of forests by
+{name}`List.isForestCode_iff_existsUnique`. The double count holds for words restricted by any
+predicate closed under rotation, such as a prescribed number of vertices with each number of
+children. Taking this predicate to be equality of every letter count with a finitely supported
+degree type $`m` gives {forward}`Finsupp.mul_card_planeForest_count_degrees`: the words are then the
+orderings of the multiset of degrees, whose number is {name}`Finsupp.multinomial` of $`m`
+({name}`Multiset.natCard_coe_eq_countPerms`).
 
 ## Main results
 
-* `TauCeti.PlaneTree.card_planeTree_size`: the number of plane trees with `n` vertices.
-* `TauCeti.PlaneForest.mul_card_planeForest_size_eq_mul_card_length_sum_of_forall_rotate`: for
-  rotation-closed `P`, `n` times the number of forests of `r` trees with `n` vertices whose
-  degrees satisfy `P` equals `r` times the number of words `w` of length `n` with `w.sum + r = n`
-  and `P w`.
-* `TauCeti.PlaneForest.mul_card_planeForest_size_eq_mul_card_length_sum`: `n` times the number of
-  forests of `r` trees with `n` vertices equals `r` times the number of words `w` of length `n`
-  with `w.sum + r = n`.
-* `TauCeti.PlaneForest.mul_card_planeForest_size`: for `r ≤ n`, `n` times the number of forests of
-  `r` trees with `n` vertices is `r * Nat.choose (2 * n - r - 1) (n - 1)`; for `n ≥ 1`, this gives
-  the number of such forests by division.
-* `Finsupp.mul_card_planeForest_count_degrees`: for a type `m` with `n` vertices
-  whose degree sum plus `r` is `n`, `n` times the number of forests of `r` trees with `n` vertices
-  having `m k` vertices with `k` children for every `k` is `r * m.multinomial`; for `n ≥ 1`, this
-  gives the number of such forests by division.
+* {forward}`TauCeti.PlaneTree.card_planeTree_size`: the number of plane trees with $`n` vertices.
+* {forward}`TauCeti.PlaneForest.mul_card_planeForest_size_eq_mul_card_length_sum_of_forall_rotate`:
+  for rotation-closed $`P`, $`n` times the number of forests of $`r` trees with $`n` vertices whose
+  degrees satisfy $`P` equals $`r` times the number of words $`w` of length $`n` with
+  {forward_lean}`(w : List ℕ).sum + r = n` and {forward_lean}`(P : List ℕ → Prop) (w : List ℕ)`.
+* {forward}`TauCeti.PlaneForest.mul_card_planeForest_size_eq_mul_card_length_sum`: $`n` times the
+  number of forests of $`r` trees with $`n` vertices equals $`r` times the number of words $`w` of
+  length $`n` with {forward_lean}`(w : List ℕ).sum + r = n`.
+* {forward}`TauCeti.PlaneForest.mul_card_planeForest_size`: for $`r \le n`, $`n` times the number of
+  forests of $`r` trees with $`n` vertices is
+  {forward_lean}`r * Nat.choose (2 * n - r - 1) (n - 1)`; for $`n \ge 1`, this gives the number of
+  such forests by division.
+* {forward}`Finsupp.mul_card_planeForest_count_degrees`: for a type $`m` with $`n` vertices whose
+  degree sum plus $`r` is $`n`, $`n` times the number of forests of $`r` trees with $`n` vertices
+  having {forward_lean}`(m : ℕ →₀ ℕ) k` vertices with $`k` children for every $`k` is
+  {forward_lean}`r * (m : ℕ →₀ ℕ).multinomial`; for $`n \ge 1`, this gives the number of such
+  forests by division.
 
 ## References
 
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, arXiv:1112.0510v1 (2011), Remark 2.2, p. 5, and the marked-word argument in the
   proof of Theorem 14.5, pp. 63–64.
-* J. Pitman, *Combinatorial stochastic processes*, Lecture Notes in Math. 1875, Springer (2006):
+* J. Pitman, _Combinatorial stochastic processes_, Lecture Notes in Math. 1875, Springer (2006):
   the cycle lemma, Lemma 6.1, and Kemperman's formula, (6.3), p. 123, which Takács derives from it
   by this double count; the coding of forests by walks, Lemma 6.3, p. 128; the
-  number of plane forests of `k` trees with `n` vertices, (6.27), p. 131; and Exercise 6.2.1,
+  number of plane forests of $`k` trees with $`n` vertices, (6.27), p. 131; and Exercise 6.2.1,
   (6.18)–(6.19), p. 129, the enumeration of plane forests by type.
-* I. Kortchemski, *random-trees-lean*, github.com/igor-kortchemski/random-trees-lean, v1.0.1,
-  module `BGW.Tree.ForestCycle`, theorem
-  `BGW.natCast_mul_forestWeight`: an earlier Lean formalization, in a different encoding of plane
+* I. Kortchemski, _random-trees-lean_, github.com/igor-kortchemski/random-trees-lean, v1.0.1,
+  module BGW.Tree.ForestCycle, theorem
+  BGW.natCast\_mul\_forestWeight: an earlier Lean formalization, in a different encoding of plane
   trees, of this double count in weighted form (Kemperman's formula for forests); the proofs here
   are not adapted from it.
 -/
@@ -83,8 +91,8 @@ public section
 
 namespace TauCeti.PlaneTree
 
-/-- There are `catalan (n - 1)` plane trees with `n` vertices when `1 ≤ n`.
-The `Unit` labels record that only ordered tree shapes are counted. -/
+/-- There are {lean}`catalan (n - 1)` plane trees with {lean}`n` vertices when $`1 \le n`.
+The {name}`Unit` labels record that only ordered tree shapes are counted. -/
 theorem card_planeTree_size {n : ℕ} (hn : 1 ≤ n) :
     Nat.card {t : PlaneTree Unit // t.size = n} = catalan (n - 1) := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
@@ -165,12 +173,12 @@ private def forestCountCodeEquiv {r n : ℕ} (P : List ℕ → Prop) :
   left_inv c := Subtype.ext c.property.2.1.degrees_toPlaneForest
   right_inv f := Subtype.ext (PlaneForest.toPlaneForest_degrees f.val)
 
-/-- For a predicate `P` on words closed under rotation, `n` times the number of plane forests
-of `r` trees with `n` vertices whose degree word satisfies `P` equals `r` times the number of words
-`w` of length `n` with `w.sum + r = n` and `P w`:
-`n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n ∧ P f.degrees} =
-  r * Nat.card {w : List ℕ // w.length = n ∧ w.sum + r = n ∧ P w}`
-holds without positivity or size hypotheses. At `n = 0` both sides vanish. -/
+/-- For a predicate {lean}`P` on words closed under rotation, {lean}`n` times the number of plane
+forests of {lean}`r` trees with {lean}`n` vertices whose degree word satisfies {lean}`P` equals
+{lean}`r` times the number of words $`w` of length {lean}`n` with
+{forward_lean}`(w : List ℕ).sum + r = n` and {forward_lean}`(P : List ℕ → Prop) (w : List ℕ)`:
+{lean}`n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n ∧ P f.degrees} = r * Nat.card {w : List ℕ // w.length = n ∧ w.sum + r = n ∧ P w}`
+holds without positivity or size hypotheses. At $`n = 0` both sides vanish. -/
 theorem mul_card_planeForest_size_eq_mul_card_length_sum_of_forall_rotate (r n : ℕ)
     (P : List ℕ → Prop) (hP : ∀ w i, P w → P (w.rotate i)) :
     n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n ∧ P f.degrees} =
@@ -204,11 +212,11 @@ theorem mul_card_planeForest_size_eq_mul_card_length_sum_of_forall_rotate (r n :
   rw [← hforest, ← hrot]
   exact hcycle
 
-/-- `n` times the number of plane forests of `r` trees with `n` vertices equals `r` times the
-number of words `w` of length `n` with `w.sum + r = n`:
-`n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n} =
-  r * Nat.card {w : List ℕ // w.length = n ∧ w.sum + r = n}`
-holds without hypotheses. At `n = 0` both sides vanish. -/
+/-- {lean}`n` times the number of plane forests of {lean}`r` trees with {lean}`n` vertices equals
+{lean}`r` times the number of words $`w` of length {lean}`n` with
+{forward_lean}`(w : List ℕ).sum + r = n`:
+{lean}`n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n} = r * Nat.card {w : List ℕ // w.length = n ∧ w.sum + r = n}`
+holds without hypotheses. At $`n = 0` both sides vanish. -/
 theorem mul_card_planeForest_size_eq_mul_card_length_sum (r n : ℕ) :
     n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n} =
       r * Nat.card {w : List ℕ // w.length = n ∧ w.sum + r = n} := by
@@ -216,12 +224,12 @@ theorem mul_card_planeForest_size_eq_mul_card_length_sum (r n : ℕ) :
     mul_card_planeForest_size_eq_mul_card_length_sum_of_forall_rotate r n
       (fun _ ↦ True) (fun _ _ h ↦ h)
 
-/-- The number of plane forests of `r` trees with `n` vertices, in multiplied form: for `r ≤ n`,
-`n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n} =
-  r * Nat.choose (2 * n - r - 1) (n - 1)`
-holds. So for `n ≥ 1` the number of such forests is
-`r * Nat.choose (2 * n - r - 1) (n - 1) / n`, the division being exact. Without `r ≤ n` the
-identity can fail, as at `(n, r) = (1, 2)`. -/
+/-- The number of plane forests of {lean}`r` trees with {lean}`n` vertices, in multiplied form: for
+$`r \le n`,
+{lean}`n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n} = r * Nat.choose (2 * n - r - 1) (n - 1)`
+holds. So for $`n \ge 1` the number of such forests is
+{lean}`r * Nat.choose (2 * n - r - 1) (n - 1) / n`, the division being exact. Without $`r \le n` the
+identity can fail, as at $`(n, r) = (1, 2)`. -/
 theorem mul_card_planeForest_size {r n : ℕ} (hrn : r ≤ n) :
     n * Nat.card {f : PlaneForest Unit // f.length = r ∧ f.size = n} =
       r * Nat.choose (2 * n - r - 1) (n - 1) := by
@@ -242,15 +250,18 @@ namespace Finsupp
 
 open TauCeti TauCeti.PlaneForest
 
-/-- The number of plane forests by type, in multiplied form. Let `m : ℕ →₀ ℕ` be a type with `n`
-vertices (`hcard`) and degree sum plus `r` equal to `n` (`hdeg`). Then `n` times the number of
-plane forests of `r` trees with `n` vertices having exactly `m k` vertices with `k` children for
-every `k` is `r * m.multinomial`. For `n ≥ 1` the number of such forests is
-`r * m.multinomial / n`, the division being exact; at `n = 0` both sides vanish. The conditions
-`f.length = r` and `f.size = n` on the forests follow from the type and the hypotheses. Neither
-hypothesis can be dropped: two leaves with `r = 1`, `n = 2` satisfy `hcard` but not `hdeg`, and
-one leaf with `r = n = 2` satisfies `hdeg` but not `hcard`; in both cases no forest of `r` trees
-with `n` vertices has the type, while the right-hand side is positive. -/
+/-- The number of plane forests by type, in multiplied form. Let {lean}`m : ℕ →₀ ℕ` be a type with
+{lean}`n` vertices ({lean}`hcard`) and degree sum plus {lean}`r` equal to {lean}`n` ({lean}`hdeg`).
+Then {lean}`n` times the number of plane forests of {lean}`r` trees with {lean}`n` vertices having
+exactly {forward_lean}`(m : ℕ →₀ ℕ) k` vertices with $`k` children for every $`k` is
+{lean}`r * m.multinomial`. For $`n \ge 1` the number of such forests is
+{lean}`r * m.multinomial / n`, the division being exact; at $`n = 0` both sides vanish. The
+conditions {forward_lean}`(f : TauCeti.PlaneForest Unit).length = r` and
+{forward_lean}`(f : TauCeti.PlaneForest Unit).size = n` on the forests follow from the type and the
+hypotheses. Neither hypothesis can be dropped: two leaves with $`r = 1`, $`n = 2` satisfy
+{lean}`hcard` but not {lean}`hdeg`, and one leaf with $`r = n = 2` satisfies {lean}`hdeg` but not
+{lean}`hcard`; in both cases no forest of {lean}`r` trees with {lean}`n` vertices has the type,
+while the right-hand side is positive. -/
 theorem mul_card_planeForest_count_degrees {r n : ℕ} (m : ℕ →₀ ℕ)
     (hcard : (m.sum fun _ c ↦ c) = n) (hdeg : (m.sum fun k c ↦ k * c) + r = n) :
     n * Nat.card {f : PlaneForest Unit //

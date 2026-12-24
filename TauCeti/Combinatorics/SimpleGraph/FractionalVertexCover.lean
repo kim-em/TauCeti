@@ -12,53 +12,56 @@ import Mathlib.Algebra.CharP.Invertible
 import TauCeti.Analysis.Convex.KreinMilman
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.Topology.Algebra.Module.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fractional vertex covers: half-integrality and persistency
 
-A *fractional vertex cover* of a simple graph `G` is a function `x : V → ℝ` that is nonnegative
-at every vertex and satisfies `1 ≤ x u + x v` along every edge `uv`. These functions form the
-convex set `G.fractionalVertexCovers`, the feasible region of the linear programming relaxation
-of the minimum weight vertex cover problem. The indicator function of a set of vertices lies in
-it exactly when the set is a vertex cover.
+A _fractional vertex cover_ of a simple graph $`G` is a function $`x : V \to \mathbb{R}` that is
+nonnegative at every vertex and satisfies $`1 \le x u + x v` along every edge $`uv`. These functions
+form the convex set {forward}`SimpleGraph.fractionalVertexCovers` of $`G`, the feasible region of
+the linear programming relaxation of the minimum weight vertex cover problem. The indicator function
+of a set of vertices lies in it exactly when the set is a vertex cover.
 
-The extreme points of this set take only the values `0`, `1/2` and `1` (Nemhauser and Trotter).
+The extreme points of this set take only the values $`0`, $`1/2` and $`1` (Nemhauser and Trotter).
 No finiteness of the graph is needed.
 
 For a finite graph and nonnegative vertex weights, the least weight of a fractional vertex cover
-is attained at one with values in `{0, 1/2, 1}`. Such a minimizer `x` is a lower bound for the
-weight of every vertex cover, and *persistency* (Nemhauser and Trotter) says how it guides the
+is attained at one with values in $`\{0, 1/2, 1\}`. Such a minimizer $`x` is a lower bound for the
+weight of every vertex cover, and _persistency_ (Nemhauser and Trotter) says how it guides the
 search for an optimal one: some vertex cover of least weight contains every vertex with
-`1/2 < x v` and no vertex with `x v < 1/2`. This holds for every minimizer, extreme or not.
+$`1/2 < x(v)` and no vertex with $`x(v) < 1/2`. This holds for every minimizer, extreme or not.
 
 ## Main definitions
 
-* `SimpleGraph.fractionalVertexCovers G`: the fractional vertex covers of `G`.
+* {forward_lean}`SimpleGraph.fractionalVertexCovers G`: the fractional vertex covers of $`G`.
 
 ## Main statements
 
-* `SimpleGraph.indicator_one_mem_fractionalVertexCovers_iff`: the indicator function of a set of
-  vertices is a fractional vertex cover if and only if the set is a vertex cover.
-* `SimpleGraph.eq_zero_or_half_or_one_of_mem_extremePoints`: half-integrality of the extreme
-  points.
-* `SimpleGraph.exists_half_integral_minimizer`: for a finite graph and nonnegative weights, a
-  fractional vertex cover of least weight with values in `{0, 1/2, 1}` exists.
-* `SimpleGraph.exists_isVertexCover_between`: persistency.
+* {forward}`SimpleGraph.indicator_one_mem_fractionalVertexCovers_iff`: the indicator function of a
+  set of vertices is a fractional vertex cover if and only if the set is a vertex cover.
+* {forward}`SimpleGraph.eq_zero_or_half_or_one_of_mem_extremePoints`: half-integrality of the
+  extreme points.
+* {forward}`SimpleGraph.exists_half_integral_minimizer`: for a finite graph and nonnegative weights,
+  a fractional vertex cover of least weight with values in $`\{0, 1/2, 1\}` exists.
+* {forward}`SimpleGraph.exists_isVertexCover_between`: persistency.
 
 ## Implementation notes
 
 For half-integrality on an infinite graph there need not be a uniform step by which every value
-strictly between `0` and `1/2`, or between `1/2` and `1`, can be moved. Instead each value `t` is
-moved by its distance `δ(t)` to the set `{0, 1/2, 1}`, upwards for `t > 1/2` and downwards for
-`t < 1/2`; both the result and its reflection through `x` are fractional vertex covers. An edge
-with ends on both sides of `1/2` stays covered because `δ` is `1`-Lipschitz and
-`δ(1 - t) = δ(t)`.
+strictly between $`0` and $`1/2`, or between $`1/2` and $`1`, can be moved. Instead each value $`t`
+is moved by its distance $`\delta(t)` to the set $`\{0, 1/2, 1\}`, upwards for $`t > 1/2` and
+downwards for $`t < 1/2`; both the result and its reflection through $`x` are fractional vertex
+covers. An edge with ends on both sides of $`1/2` stays covered because $`\delta` is $`1`-Lipschitz
+and $`\delta(1 - t) = \delta(t)`.
 
 ## References
 
 * G. L. Nemhauser and L. E. Trotter, Jr., *Vertex packings: structural properties and
   algorithms*, Math. Programming 8 (1975), 232–248.
-* D. P. Williamson and D. B. Shmoys, *The Design of Approximation Algorithms*, Exercise 1.5(a),
+* D. P. Williamson and D. B. Shmoys, _The Design of Approximation Algorithms_, Exercise 1.5(a),
   p. 32 (half-integrality for finite graphs).
 -/
 
@@ -70,8 +73,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- The fractional vertex covers of `G`: the nonnegative real functions on the vertices whose
-values at the two ends of every edge sum to at least `1`. -/
+/-- The fractional vertex covers of {lean}`G`: the nonnegative real functions on the vertices whose
+values at the two ends of every edge sum to at least $`1`. -/
 def fractionalVertexCovers : Set (V → ℝ) :=
   {x | (∀ v, 0 ≤ x v) ∧ ∀ ⦃u v⦄, G.Adj u v → 1 ≤ x u + x v}
 
@@ -114,8 +117,8 @@ theorem isClosed_fractionalVertexCovers : IsClosed G.fractionalVertexCovers := b
 set is a vertex cover. So a bound against all fractional vertex covers is a bound against all
 vertex covers.
 
-It has high priority so that `simp` uses it before unfolding membership with
-`mem_fractionalVertexCovers`. -/
+It has high priority so that {tactic}`simp` uses it before unfolding membership with
+{name}`mem_fractionalVertexCovers`. -/
 @[simp high]
 theorem indicator_one_mem_fractionalVertexCovers_iff {C : Set V} :
     C.indicator 1 ∈ G.fractionalVertexCovers ↔ G.IsVertexCover C := by
@@ -129,7 +132,7 @@ theorem indicator_one_mem_fractionalVertexCovers_iff {C : Set V} :
     norm_num at this
   · rcases h huv with hu | hv <;> split_ifs <;> norm_num
 
-/-- Lowering every value above `1` to `1` keeps a fractional vertex cover. -/
+/-- Lowering every value above $`1` to $`1` keeps a fractional vertex cover. -/
 theorem inf_one_mem_fractionalVertexCovers (hx : x ∈ G.fractionalVertexCovers) :
     x ⊓ 1 ∈ G.fractionalVertexCovers := by
   refine ⟨fun v ↦ le_min (hx.1 v) zero_le_one, fun u v huv ↦ ?_⟩
@@ -142,7 +145,7 @@ theorem inf_one_mem_fractionalVertexCovers (hx : x ∈ G.fractionalVertexCovers)
 
 /-! ### The perturbation -/
 
-/-- The distance from `t` to the set `{0, 1/2, 1}`. -/
+/-- The distance from {lean}`t` to the set $`\{0, 1/2, 1\}`. -/
 private noncomputable def defect (t : ℝ) : ℝ :=
   min |t| (min |t - 1 / 2| |t - 1|)
 
@@ -183,7 +186,8 @@ private theorem defect_eq_zero_iff {t : ℝ} : defect t = 0 ↔ t = 0 ∨ t = 1 
 private theorem defect_nonneg (t : ℝ) : 0 ≤ defect t :=
   le_min (abs_nonneg _) (le_min (abs_nonneg _) (abs_nonneg _))
 
-/-- The signed move of a value `t`: by `defect t` upwards when `1/2 < t`, downwards otherwise. -/
+/-- The signed move of a value {lean}`t`: by {lean}`defect t` upwards when $`1/2 < t`, downwards
+otherwise. -/
 private noncomputable def shift (t : ℝ) : ℝ :=
   if 1 / 2 < t then defect t else -defect t
 
@@ -215,7 +219,7 @@ private theorem half_le_add_mul_shift {s : ℝ} (hs : |s| ≤ 1) {t : ℝ} (ht :
   rw [abs_of_nonneg (sub_nonneg.2 ht)] at h₂
   linarith [neg_abs_le (s * shift t)]
 
-/-- An edge with one end below `1/2` stays covered: the two ends move in opposite directions,
+/-- An edge with one end below $`1/2` stays covered: the two ends move in opposite directions,
 by amounts that differ by at most the slack of the edge. -/
 private theorem one_le_add_mul_shift_of_lt_half {s : ℝ} (hs : |s| ≤ 1) {a b : ℝ}
     (ha : a < 1 / 2) (hab : 1 ≤ a + b) : 1 ≤ a + s * shift a + (b + s * shift b) := by
@@ -240,8 +244,8 @@ private theorem one_le_add_mul_shift {s : ℝ} (hs : |s| ≤ 1) {a b : ℝ} (hab
     exact one_le_add_mul_shift_of_lt_half hs hb (by linarith)
   · linarith [half_le_add_mul_shift hs ha, half_le_add_mul_shift hs hb]
 
-/-- Moving every value of `x` by `shift` and scaling the move by `s` with `|s| ≤ 1` keeps a
-fractional vertex cover. -/
+/-- Moving every value of {lean}`x` by {name}`shift` and scaling the move by {lean}`s` with
+$`|s| \le 1` keeps a fractional vertex cover. -/
 private theorem add_smul_shift_mem (hx : x ∈ G.fractionalVertexCovers) {s : ℝ} (hs : |s| ≤ 1) :
     x + s • (shift ∘ x) ∈ G.fractionalVertexCovers :=
   ⟨fun v ↦ add_mul_shift_nonneg hs (hx.1 v), fun _ _ huv ↦ one_le_add_mul_shift hs (hx.2 huv)⟩
@@ -250,8 +254,8 @@ private theorem add_smul_shift_le_one (hx : x ≤ 1) {s : ℝ} (hs : |s| ≤ 1) 
     x + s • (shift ∘ x) ≤ 1 :=
   fun v ↦ add_mul_shift_le_one hs (hx v)
 
-/-- If `x ± shift ∘ x` both lie in a set of which `x` is an extreme point, then `x` takes only
-the values `0`, `1/2` and `1`. -/
+/-- If {lean}`x + shift ∘ x` and {lean}`x - shift ∘ x` both lie in a set of which {lean}`x` is an
+extreme point, then {lean}`x` takes only the values $`0`, $`1/2` and $`1`. -/
 private theorem eq_zero_or_half_or_one_of_add_sub_mem {A : Set (V → ℝ)}
     (hx : x ∈ A.extremePoints ℝ) (h₁ : x + shift ∘ x ∈ A) (h₂ : x - shift ∘ x ∈ A) (v : V) :
     x v = 0 ∨ x v = 1 / 2 ∨ x v = 1 := by
@@ -267,8 +271,8 @@ private theorem sub_shift_eq (x : V → ℝ) : x - shift ∘ x = x + (-1 : ℝ) 
 
 /-! ### Half-integrality -/
 
-/-- **Half-integrality** (Nemhauser and Trotter): an extreme point of the fractional vertex covers
-of a graph takes only the values `0`, `1/2` and `1`. No finiteness is assumed. -/
+/-- *Half-integrality* (Nemhauser and Trotter): an extreme point of the fractional vertex covers
+of a graph takes only the values $`0`, $`1/2` and $`1`. No finiteness is assumed. -/
 theorem eq_zero_or_half_or_one_of_mem_extremePoints
     (hx : x ∈ G.fractionalVertexCovers.extremePoints ℝ) (v : V) :
     x v = 0 ∨ x v = 1 / 2 ∨ x v = 1 :=
@@ -278,7 +282,7 @@ theorem eq_zero_or_half_or_one_of_mem_extremePoints
 
 variable (G) in
 /-- For a finite graph and nonnegative vertex weights, the least weight of a fractional vertex
-cover is attained at one with values in `{0, 1/2, 1}`. -/
+cover is attained at one with values in $`\{0, 1/2, 1\}`. -/
 theorem exists_half_integral_minimizer [Finite V] {w : V → ℝ} (hw : ∀ v, 0 ≤ w v) :
     ∃ x ∈ G.fractionalVertexCovers, (∀ v, x v = 0 ∨ x v = 1 / 2 ∨ x v = 1) ∧
       ∀ y ∈ G.fractionalVertexCovers, ∑ᶠ v, w v * x v ≤ ∑ᶠ v, w v * y v := by
@@ -308,10 +312,10 @@ theorem exists_half_integral_minimizer [Finite V] {w : V → ℝ} (hw : ∀ v, 0
 
 /-! ### Persistency -/
 
-/-- The step of persistency: lowering `x` by `ε` on the vertices of value above `1/2`
-outside a vertex cover `D`, and raising it by `ε` on the vertices of value below `1/2` in `D`,
-gives a fractional vertex cover, as long as `ε` is at most the excess of `x` over `1/2` on the
-lowered vertices. -/
+/-- The step of persistency: lowering {lean}`x` by {lean}`ε` on the vertices of value above $`1/2`
+outside a vertex cover {lean}`D`, and raising it by {lean}`ε` on the vertices of value below $`1/2`
+in {lean}`D`, gives a fractional vertex cover, as long as {lean}`ε` is at most the excess of
+{lean}`x` over $`1/2` on the lowered vertices. -/
 private theorem add_smul_indicator_sub_indicator_mem {D : Set V} (hD : G.IsVertexCover D)
     (hx : x ∈ G.fractionalVertexCovers) {ε : ℝ} (hε₀ : 0 ≤ ε)
     (hε : ∀ v, 1 / 2 < x v → ε ≤ x v - 1 / 2) :
@@ -355,9 +359,10 @@ private theorem add_smul_indicator_sub_indicator_mem {D : Set V} (hD : G.IsVerte
     rw [not_and_or, not_lt, not_not] at hu hv
     linarith [hge hu.symm, hge hv.symm, hx.2 huv]
 
-/-- For a minimizer `x` and a vertex cover `D`, the vertices of value above `1/2` outside `D`
-weigh at most as much as the vertices of value below `1/2` in `D`: otherwise moving `x` slightly
-towards the indicator function of `D` on these vertices would lower its weight. -/
+/-- For a minimizer {lean}`x` and a vertex cover {lean}`D`, the vertices of value above $`1/2`
+outside {lean}`D` weigh at most as much as the vertices of value below $`1/2` in {lean}`D`:
+otherwise moving {lean}`x` slightly towards the indicator function of {lean}`D` on these vertices
+would lower its weight. -/
 private theorem dotProduct_indicator_le_of_forall_le [Fintype V] {w : V → ℝ} {D : Set V}
     (hD : G.IsVertexCover D) (hx : x ∈ G.fractionalVertexCovers)
     (hopt : ∀ y ∈ G.fractionalVertexCovers, w ⬝ᵥ x ≤ w ⬝ᵥ y) :
@@ -377,8 +382,8 @@ private theorem dotProduct_indicator_le_of_forall_le [Fintype V] {w : V → ℝ}
   rw [dotProduct_add, dotProduct_smul, dotProduct_sub, smul_eq_mul] at hle
   linarith [mul_neg_of_pos_of_neg hε₀ (sub_neg.2 hlt)]
 
-/-- Replacing the vertices of value below `1/2` of a vertex cover `D` by the vertices of value
-above `1/2` gives a vertex cover. -/
+/-- Replacing the vertices of value below $`1/2` of a vertex cover {lean}`D` by the vertices of
+value above $`1/2` gives a vertex cover. -/
 private theorem isVertexCover_diff_union {D : Set V} (hD : G.IsVertexCover D)
     (hx : x ∈ G.fractionalVertexCovers) :
     G.IsVertexCover ((D \ {v | x v < 1 / 2}) ∪ {v | 1 / 2 < x v}) := by
@@ -397,10 +402,10 @@ private theorem isVertexCover_diff_union {D : Set V} (hD : G.IsVertexCover D)
     · exact .inr (.inl ⟨hv, hvR⟩)
 
 variable (G) in
-/-- **Persistency** (Nemhauser and Trotter): if `x` is a fractional vertex cover of least weight
-of a finite graph, some vertex cover of least weight contains every vertex with `1/2 < x v` and
-no vertex with `x v < 1/2`. The minimizer `x` need not be an extreme point. No sign condition is
-needed on `w`, since a minimizer exists only for nonnegative weights. -/
+/-- *Persistency* (Nemhauser and Trotter): if {lean}`x` is a fractional vertex cover of least weight
+of a finite graph, some vertex cover of least weight contains every vertex with $`1/2 < x(v)` and no
+vertex with $`x(v) < 1/2`. The minimizer {lean}`x` need not be an extreme point. No sign condition
+is needed on {lean}`w`, since a minimizer exists only for nonnegative weights. -/
 theorem exists_isVertexCover_between [Finite V] (w : V → ℝ)
     (hx : x ∈ G.fractionalVertexCovers)
     (hopt : ∀ y ∈ G.fractionalVertexCovers, ∑ᶠ v, w v * x v ≤ ∑ᶠ v, w v * y v) :

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Combinatorics.Young.Schensted.Basic
 
+set_option doc.verso true
+
 /-!
 # The row-insertion bumping lemma
 
-If `x ≤ y`, inserting `x` and then `y` into a semistandard tableau places the second new
-cell weakly above and strictly to the right of the first. If `y < x`, the second cell is
+If $`x \le y`, inserting $`x` and then $`y` into a semistandard tableau places the second new
+cell weakly above and strictly to the right of the first. If $`y < x`, the second cell is
 strictly below and weakly to the left. Thus the order of two incoming letters is detected
 by either the rows or the columns of their new cells.
 
-The column of the cell added by inserting `x` into `rows` is the original length of row
-`rowInsertIndex x rows`. These comparisons ensure that a weakly increasing block of letters
-adds cells in distinct columns. This is the horizontal-strip property needed for the
-semistandard recording tableau in the matrix Robinson--Schensted--Knuth correspondence.
+The column of the cell added by inserting $`x` into $`\mathit{rows}` is the original length of row
+$`\operatorname{rowInsertIndex}(x, \mathit{rows})`. These comparisons ensure that a weakly
+increasing block of letters adds cells in distinct columns. This is the horizontal-strip property
+needed for the semistandard recording tableau in the matrix Robinson--Schensted--Knuth
+correspondence.
 
 The row comparisons require less: weakly increasing rows suffice for the weak comparison,
 and the strict comparison holds even without any tableau hypothesis. The descending column
@@ -26,8 +29,8 @@ comparison requires only weakly decreasing row lengths, with no ordering of the 
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Section 4.1.
-* B. E. Sagan, *The Symmetric Group*, second edition, Springer GTM 203 (2001), Section 3.2.
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Section 4.1.
+* B. E. Sagan, _The Symmetric Group_, second edition, Springer GTM 203 (2001), Section 3.2.
 -/
 
 public section
@@ -92,8 +95,8 @@ theorem rowInsertIndex_lt_of_lt {rows : List (List α)} {x y : α} (hyx : y < x)
       exact Nat.add_lt_add_right (ih (hbx.trans_lt (lt_of_rowBump_snd_eq_some hx))) 1
 
 /-- For weakly increasing rows, the second insertion ends weakly higher exactly when the
-second incoming letter is at least the first. Supply `hrows` explicitly when using this
-characterization with `simp`: its discharger does not solve the universally quantified
+second incoming letter is at least the first. Supply {lean}`hrows` explicitly when using this
+characterization with {tactic}`simp`: its discharger does not solve the universally quantified
 row-sortedness premise. -/
 theorem rowInsertIndex_le_iff {rows : List (List α)}
     (hrows : ∀ row ∈ rows, row.SortedLE) (x y : α) :

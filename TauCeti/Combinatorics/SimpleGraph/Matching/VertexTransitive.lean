@@ -10,6 +10,9 @@ public import TauCeti.Combinatorics.SimpleGraph.Matching.FactorCritical
 public import TauCeti.Combinatorics.SimpleGraph.Matching.GallaiEdmonds.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Transitive.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Transitive.EdgeConnectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matchings in vertex-transitive graphs
@@ -17,48 +20,49 @@ public import TauCeti.Combinatorics.SimpleGraph.Transitive.EdgeConnectivity
 In a graph of odd order, every maximum matching misses at least one vertex because a matching
 covers an even number of vertices. If the graph is vertex-transitive, an automorphism carries
 such a matching to a maximum matching missing any prescribed vertex. If the graph is also
-connected, Gallai's lemma (`SimpleGraph.isFactorCriticalOn_univ_iff`) implies that it is
+connected, Gallai's lemma ({name}`SimpleGraph.isFactorCriticalOn_univ_iff`) implies that it is
 factor-critical. Thus for each vertex there is a matching covering exactly the other vertices.
 
 Every edge of a finite connected vertex-transitive graph lies in a maximum matching. By Mader's
-theorem (`SimpleGraph.IsVertexTransitive.degree_le_card_edgeBoundary`) every nonempty proper
-vertex set has at least `deg v` boundary edges, so for even order every edge lies in a perfect
-matching (`SimpleGraph.exists_isPerfectMatching_adj_of_maxDegree_le_card_edgeBoundary`). If
-instead some maximum matching misses a vertex, the graph is factor-critical: for an edge `uv` some
-maximum matching misses exactly `u`, and trading the edge at `v` for `uv`
-(`SimpleGraph.Subgraph.IsMaximumMatching.exists_exchange`) gives a maximum matching through `uv`.
+theorem ({name}`SimpleGraph.IsVertexTransitive.degree_le_card_edgeBoundary`) every nonempty proper
+vertex set has at least $`\deg v` boundary edges, so for even order every edge lies in a perfect
+matching ({name}`SimpleGraph.exists_isPerfectMatching_adj_of_maxDegree_le_card_edgeBoundary`). If
+instead some maximum matching misses a vertex, the graph is factor-critical: for an edge $`uv` some
+maximum matching misses exactly $`u`, and trading the edge at $`v` for $`uv`
+({name}`SimpleGraph.Subgraph.IsMaximumMatching.exists_exchange`) gives a maximum matching through
+$`uv`.
 
-Moreover, the set `D(G)` of vertices missed by some maximum matching is empty or the whole
+Moreover, the set $`D(G)` of vertices missed by some maximum matching is empty or the whole
 vertex set of a vertex-transitive graph. If it is the whole vertex set of a finite connected graph,
 the graph is factor-critical and so has odd order. Hence a finite connected vertex-transitive graph
 of even order has a perfect matching.
 
 ## Main results
 
-* `SimpleGraph.IsVertexTransitive.exists_isMaximumMatching_notMem_verts`: in a vertex-transitive
-  graph in which some maximum matching misses a vertex, every vertex is missed by some maximum
-  matching.
-* `SimpleGraph.IsVertexTransitive.isFactorCriticalOn_univ`: a finite connected vertex-transitive
-  graph in which some maximum matching misses a vertex is factor-critical.
-* `SimpleGraph.exists_isMatching_verts_eq_compl_singleton`: in a finite connected
+* {forward}`SimpleGraph.IsVertexTransitive.exists_isMaximumMatching_notMem_verts`: in a
+  vertex-transitive graph in which some maximum matching misses a vertex, every vertex is missed by
+  some maximum matching.
+* {forward}`SimpleGraph.IsVertexTransitive.isFactorCriticalOn_univ`: a finite connected
+  vertex-transitive graph in which some maximum matching misses a vertex is factor-critical.
+* {forward}`SimpleGraph.exists_isMatching_verts_eq_compl_singleton`: in a finite connected
   vertex-transitive graph with an odd number of vertices, every vertex is missed by a matching
   covering all the other vertices.
-* `SimpleGraph.IsVertexTransitive.exists_isPerfectMatching_adj`: in a finite connected
+* {forward}`SimpleGraph.IsVertexTransitive.exists_isPerfectMatching_adj`: in a finite connected
   vertex-transitive graph of even order, every edge lies in a perfect matching.
-* `SimpleGraph.exists_maximum_matching_mem_edgeSet`: in a finite connected vertex-transitive graph,
-  every edge lies in a maximum matching.
-* `SimpleGraph.IsVertexTransitive.gallaiEdmondsD_eq_empty_or_eq_univ`: in a vertex-transitive
-  graph, `D(G)` is empty or the whole vertex set.
-* `SimpleGraph.IsVertexTransitive.isFactorCriticalOn_univ_or_exists_isPerfectMatching`: a finite
-  connected vertex-transitive graph is factor-critical or has a perfect matching.
-* `SimpleGraph.exists_isPerfectMatching_of_isVertexTransitive`: a finite connected
+* {forward}`SimpleGraph.exists_maximum_matching_mem_edgeSet`: in a finite connected
+  vertex-transitive graph, every edge lies in a maximum matching.
+* {forward}`SimpleGraph.IsVertexTransitive.gallaiEdmondsD_eq_empty_or_eq_univ`: in a
+  vertex-transitive graph, $`D(G)` is empty or the whole vertex set.
+* {forward}`SimpleGraph.IsVertexTransitive.isFactorCriticalOn_univ_or_exists_isPerfectMatching`: a
+  finite connected vertex-transitive graph is factor-critical or has a perfect matching.
+* {forward}`SimpleGraph.exists_isPerfectMatching_of_isVertexTransitive`: a finite connected
   vertex-transitive graph with an even number of vertices has a perfect matching.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, §3.5, p. 43 (the remark before Theorem 3.5.1) and Theorem 3.5.1.
-* R. Diestel, *Graph Theory*, sixth edition (2025), Chapter 2, Exercise 19, p. 58.
+* R. Diestel, _Graph Theory_, sixth edition (2025), Chapter 2, Exercise 19, p. 58.
 
 The proofs were written with AI assistance (Claude).
 -/
@@ -89,8 +93,8 @@ theorem IsVertexTransitive.isFactorCriticalOn_univ [Finite V] (hvt : G.IsVertexT
   isFactorCriticalOn_univ_iff.2 ⟨hG, hvt.exists_isMaximumMatching_notMem_verts hM hu⟩
 
 variable (G) in
-/-- **Matchings in vertex-transitive graphs of odd order** (Godsil–Royle, §3.5). In a finite
-connected vertex-transitive graph with an odd number of vertices, every vertex `v` is missed by a
+/-- *Matchings in vertex-transitive graphs of odd order* (Godsil–Royle, §3.5). In a finite connected
+vertex-transitive graph with an odd number of vertices, every vertex {lean}`v` is missed by a
 matching that covers all the other vertices. -/
 theorem exists_isMatching_verts_eq_compl_singleton (hG : G.Connected)
     (hvt : IsVertexTransitive G) (hodd : Odd (Nat.card V)) (v : V) :
@@ -108,7 +112,7 @@ theorem exists_isMatching_verts_eq_compl_singleton (hG : G.Connected)
   exact ⟨N, hN, hNv.trans (compl_eq_univ_sdiff _).symm⟩
 
 /-- In a finite preconnected (for instance connected) vertex-transitive graph of even order,
-every edge `uv` lies in a perfect matching. -/
+every edge $`uv` lies in a perfect matching. -/
 theorem IsVertexTransitive.exists_isPerfectMatching_adj [Finite V] {G : SimpleGraph V}
     (hvt : G.IsVertexTransitive) (hG : G.Preconnected) (heven : Even (Nat.card V)) {u v : V}
     (huv : G.Adj u v) : ∃ M : G.Subgraph, M.IsPerfectMatching ∧ M.Adj u v := by
@@ -122,9 +126,9 @@ theorem IsVertexTransitive.exists_isPerfectMatching_adj [Finite V] {G : SimpleGr
   rw [hw]
   exact hvt.degree_le_card_edgeBoundary hG hS hS' w
 
-/-- **Every edge lies in a maximum matching** (Godsil–Royle, Theorem 3.5.1). In a finite
-connected vertex-transitive graph, every edge `e` lies in a matching with the largest number of
-edges. -/
+/-- *Every edge lies in a maximum matching* (Godsil–Royle, Theorem 3.5.1). In a finite connected
+vertex-transitive graph, every edge {lean}`e` lies in a matching with the largest number of edges.
+-/
 theorem exists_maximum_matching_mem_edgeSet [Finite V] {G : SimpleGraph V} (hG : G.Connected)
     (hvt : IsVertexTransitive G) {e : Sym2 V} (he : e ∈ G.edgeSet) :
     ∃ M : G.Subgraph, M.IsMatching ∧ e ∈ M.edgeSet ∧
@@ -162,7 +166,7 @@ theorem exists_maximum_matching_mem_edgeSet [Finite V] {G : SimpleGraph V} (hG :
     obtain ⟨M, hM, huv⟩ := hvt.exists_isPerfectMatching_adj hG.preconnected heven he
     exact ⟨M, hM.isMaximumMatching, huv⟩
 
-/-- In a vertex-transitive graph, the set `D(G)` of vertices missed by some maximum matching is
+/-- In a vertex-transitive graph, the set $`D(G)` of vertices missed by some maximum matching is
 either empty or the whole vertex set. -/
 theorem IsVertexTransitive.gallaiEdmondsD_eq_empty_or_eq_univ (hvt : G.IsVertexTransitive) :
     G.gallaiEdmondsD = ∅ ∨ G.gallaiEdmondsD = univ := by

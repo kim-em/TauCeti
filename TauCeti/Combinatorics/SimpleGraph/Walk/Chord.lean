@@ -11,46 +11,53 @@ public import Mathlib.Combinatorics.SimpleGraph.Metric
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Chord
 
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chordless paths and chordless cycles
 
-A walk is chordless (`SimpleGraph.Walk.IsChordless`) when every edge of the graph between two of
-its vertices is an edge of the walk. This file relates chordless walks to shortest walks and to
+A walk is chordless ({name}`SimpleGraph.Walk.IsChordless`) when every edge of the graph between two
+of its vertices is an edge of the walk. This file relates chordless walks to shortest walks and to
 induced cycle graphs.
 
 * A shortest walk between two vertices is chordless, so two reachable vertices are joined by a
   chordless path, and a walk inside a set of vertices can be replaced by a chordless path inside
   the same set.
-* A chordless cycle of length `n` spans an induced copy of `cycleGraph n`: its vertices, in order,
-  give an embedding of `cycleGraph n` that preserves and reflects adjacency. Conversely, for
-  `n ≥ 3` every induced copy carries a cycle of length `n` whose walk spans an induced subgraph.
+* A chordless cycle of length $`n` spans an induced copy of
+  {forward_lean (ns := SimpleGraph.Walk.IsChordless)}`cycleGraph n`: its vertices, in order, give an
+  embedding of {forward_lean (ns := SimpleGraph.Walk.IsChordless)}`cycleGraph n` that preserves and
+  reflects adjacency. Conversely, for $`n \ge 3` every induced copy carries a cycle of length $`n`
+  whose walk spans an induced subgraph.
 
 These are the two facts that turn chordless cycles built from paths into induced cycle graphs, as
 in the theory of chordal graphs.
 
 ## Main results
 
-* `SimpleGraph.Walk.le_add_one_of_length_eq_dist`: on a shortest walk, a vertex adjacent to the
-  vertex at position `i` lies at a position at most `i + 1`.
-* `SimpleGraph.Walk.isChordless_of_length_eq_dist`: a shortest walk is chordless.
-* `SimpleGraph.Reachable.exists_isPath_isChordless`: reachable vertices are joined by a chordless
-  path.
-* `SimpleGraph.Walk.exists_isPath_isChordless_of_forall_mem_support`: the same inside a vertex set.
-* `SimpleGraph.Walk.IsChordless.of_isSubwalk`: a contiguous subwalk of a chordless path is
+* {forward}`SimpleGraph.Walk.le_add_one_of_length_eq_dist`: on a shortest walk, a vertex adjacent to
+  the vertex at position $`i` lies at a position at most $`i + 1`.
+* {forward}`SimpleGraph.Walk.isChordless_of_length_eq_dist`: a shortest walk is chordless.
+* {forward}`SimpleGraph.Reachable.exists_isPath_isChordless`: reachable vertices are joined by a
+  chordless path.
+* {forward}`SimpleGraph.Walk.exists_isPath_isChordless_of_forall_mem_support`: the same inside a
+  vertex set.
+* {forward}`SimpleGraph.Walk.IsChordless.of_isSubwalk`: a contiguous subwalk of a chordless path is
   chordless.
-* `SimpleGraph.Walk.IsChordless.append_of_forall_mem_support`: two chordless walks with no edges
-  between their private parts append to a chordless walk.
-* `SimpleGraph.Walk.IsChordless.cycleGraph_isIndContained`: a chordless cycle of length `n` gives an
-  induced copy of `cycleGraph n`.
-* `SimpleGraph.cycleGraph_isIndContained_iff` shows that for `n ≥ 3`, a graph contains an induced
-  copy of `cycleGraph n` exactly when it has a cycle of length `n` that spans an induced subgraph.
+* {forward}`SimpleGraph.Walk.IsChordless.append_of_forall_mem_support`: two chordless walks with no
+  edges between their private parts append to a chordless walk.
+* {forward}`SimpleGraph.Walk.IsChordless.cycleGraph_isIndContained`: a chordless cycle of length
+  $`n` gives an induced copy of {forward_lean (ns := SimpleGraph.Walk.IsChordless)}`cycleGraph n`.
+* {forward}`SimpleGraph.cycleGraph_isIndContained_iff` shows that for $`n \ge 3`, a graph contains
+  an induced copy of {forward_lean (ns := SimpleGraph.Walk.IsChordless)}`cycleGraph n` exactly when
+  it has a cycle of length $`n` that spans an induced subgraph.
 
 ## Implementation notes
 
-The embedding in `SimpleGraph.Walk.IsChordless.cycleGraph_isIndContained` is the one Mathlib's
-`SimpleGraph.cycleGraph_isContained_iff` builds for a cycle, and the proof that it preserves
-adjacency follows that proof; chordlessness is what makes it reflect adjacency as well.
+The embedding in {forward}`SimpleGraph.Walk.IsChordless.cycleGraph_isIndContained` is the one
+Mathlib's {name}`SimpleGraph.cycleGraph_isContained_iff` builds for a cycle, and the proof that it
+preserves adjacency follows that proof; chordlessness is what makes it reflect adjacency as well.
 -/
 
 public section
@@ -61,8 +68,8 @@ variable {V : Type*} {G : SimpleGraph V} {u v : V}
 
 namespace Walk
 
-/-- In a shortest walk, a vertex adjacent to the vertex at position `i` lies at a position at most
-`i + 1`: otherwise the edge would shortcut the walk. -/
+/-- In a shortest walk, a vertex adjacent to the vertex at position {lean}`i` lies at a position at
+most $`i + 1`: otherwise the edge would shortcut the walk. -/
 theorem le_add_one_of_length_eq_dist {p : G.Walk u v} (hp : p.length = G.dist u v)
     {i j : ℕ} (hj : j ≤ p.length) (h : G.Adj (p.getVert i) (p.getVert j)) : j ≤ i + 1 := by
   have := G.dist_le ((p.take i).append (cons h (p.drop j)))
@@ -93,8 +100,8 @@ theorem Reachable.exists_isPath_isChordless (h : G.Reachable u v) :
 
 namespace Walk
 
-/-- Two vertices joined by a walk inside a set `s` of vertices are joined by a chordless path inside
-`s`. -/
+/-- Two vertices joined by a walk inside a set {lean}`s` of vertices are joined by a chordless path
+inside {lean}`s`. -/
 theorem exists_isPath_isChordless_of_forall_mem_support (p : G.Walk u v) {s : Set V}
     (hp : ∀ w ∈ p.support, w ∈ s) :
     ∃ q : G.Walk u v, q.IsPath ∧ q.IsChordless ∧ ∀ w ∈ q.support, w ∈ s := by
@@ -116,7 +123,7 @@ theorem IsChordless.reverse {p : G.Walk u v} (hp : p.IsChordless) : p.reverse.Is
 theorem isChordless_reverse {p : G.Walk u v} : p.reverse.IsChordless ↔ p.IsChordless :=
   ⟨fun h ↦ by simpa using h.reverse, IsChordless.reverse⟩
 
-/-- If `p` followed by `q` is a chordless path, then `p` is chordless. -/
+/-- If {lean}`p` followed by {lean}`q` is a chordless path, then {lean}`p` is chordless. -/
 theorem IsChordless.of_append_left {w : V} {p : G.Walk u v} {q : G.Walk v w}
     (hpq : (p.append q).IsPath) (hc : (p.append q).IsChordless) : p.IsChordless := by
   rw [isChordless_iff_forall_mem_edges] at hc ⊢
@@ -132,7 +139,7 @@ theorem IsChordless.of_append_left {w : V} {p : G.Walk u v} {q : G.Walk v w}
     have hbv := hjunction hb (q.snd_mem_support_of_mem_edges h)
     exact absurd (hav.trans hbv.symm) hab.ne
 
-/-- If `p` followed by `q` is a chordless path, then `q` is chordless. -/
+/-- If {lean}`p` followed by {lean}`q` is a chordless path, then {lean}`q` is chordless. -/
 theorem IsChordless.of_append_right {w : V} {p : G.Walk u v} {q : G.Walk v w}
     (hpq : (p.append q).IsPath) (hc : (p.append q).IsChordless) : q.IsChordless := by
   rw [← isChordless_reverse]
@@ -146,9 +153,10 @@ theorem IsChordless.of_isSubwalk {u' v' : V} {p : G.Walk u v} {q : G.Walk u' v'}
   obtain ⟨ru, rv, rfl⟩ := h
   exact (hc.of_append_left hq).of_append_right hq.of_append_left
 
-/-- Two chordless walks `P` from `x` to `y` and `Q` from `y` to `z` append to a chordless walk
-when each vertex of `P` lies on `Q` or in `A`, each vertex of `Q` lies on `P` or in `B`, and no
-edge joins `A` to `B`. -/
+/-- Two chordless walks {lean}`P` from {lean}`x` to {lean}`y` and {lean}`Q` from {lean}`y` to
+{lean}`z` append to a chordless walk when each vertex of {lean}`P` lies on {lean}`Q` or in
+{lean}`A`, each vertex of {lean}`Q` lies on {lean}`P` or in {lean}`B`, and no edge joins {lean}`A`
+to {lean}`B`. -/
 theorem IsChordless.append_of_forall_mem_support {A B : Set V} {x y z : V} {P : G.Walk x y}
     {Q : G.Walk y z} (hPc : P.IsChordless) (hQc : Q.IsChordless)
     (hAB : ∀ u ∈ A, ∀ w ∈ B, ¬G.Adj u w) (hPA : ∀ v ∈ P.support, v ∈ Q.support ∨ v ∈ A)
@@ -171,8 +179,9 @@ theorem IsChordless.append_of_forall_mem_support {A B : Set V} {x y z : V} {P : 
       · exact absurd huw.symm (hAB w hw' u hu')
   · exact .inr (hQc.mem_edges hu hw huw)
 
-/-- **A chordless cycle is an induced cycle graph.** If `p` is a chordless cycle of length `n`,
-then listing its vertices in order embeds `cycleGraph n` into `G` as an induced subgraph. -/
+/-- *A chordless cycle is an induced cycle graph.* If {lean}`p` is a chordless cycle of length $`n`,
+then listing its vertices in order embeds {forward_lean}`cycleGraph n` into {lean}`G` as an induced
+subgraph. -/
 theorem IsChordless.cycleGraph_isIndContained {p : G.Walk u u} (hc : p.IsChordless)
     (hp : p.IsCycle) : cycleGraph p.length ⊴ G := by
   have hinj := hp.getVert_injOn'
@@ -208,7 +217,7 @@ theorem IsChordless.cycleGraph_isIndContained {p : G.Walk u u} (hc : p.IsChordle
 
 end Walk
 
-/-- For `n ≥ 3`, an induced copy of the cycle graph is equivalent to a cycle of length `n`
+/-- For $`n \ge 3`, an induced copy of the cycle graph is equivalent to a cycle of length {lean}`n`
 whose walk spans an induced subgraph. This includes triangles. -/
 theorem cycleGraph_isIndContained_iff {n : ℕ} (hn : 3 ≤ n) :
     cycleGraph n ⊴ G ↔ ∃ (u : V) (p : G.Walk u u),

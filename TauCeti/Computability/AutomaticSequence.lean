@@ -11,50 +11,54 @@ public import TauCeti.Computability.DFAO
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.ZMod.Basic
 import TauCeti.Data.Nat.Periodic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic sequences
 
-For a base `k`, a sequence `a : ℕ → Δ` is `k`-automatic if some deterministic automaton with
-output (`TauCeti.DFAO`) with finitely many states and input alphabet `Fin k` computes `a n` from
-the base-`k` digits of `n`. The digits are Mathlib's `Nat.digits k n`, read least significant
-digit first and without padding zeros. Reading the least significant digit first is the
-convention that Bridy (Section 2.1) calls reverse reading and that Christol, Kamae, Mendès France
-and Rauzy (Section 4) call *lecture inverse*. Automatic sequences are the subject of
-Christol's theorem, which identifies the `p`-automatic sequences with values in `𝔽_p`, for a
-prime `p`, with the coefficient sequences of the power series over `𝔽_p` algebraic over
-`𝔽_p(X)`, and of Cobham's theorem, which identifies the
-sequences automatic in two multiplicatively independent bases with the eventually periodic ones.
+For a base $`k`, a sequence $`a : \mathbb{N} \to \Delta` is $`k`-automatic if some deterministic
+automaton with output ({name}`TauCeti.DFAO`) with finitely many states and input alphabet
+{forward_lean}`Fin k` computes $`a(n)` from the base-$`k` digits of $`n`. The digits are Mathlib's
+{forward_lean}`Nat.digits k n`, read least significant digit first and without padding zeros.
+Reading the least significant digit first is the convention that Bridy (Section 2.1) calls reverse
+reading and that Christol, Kamae, Mendès France and Rauzy (Section 4) call _lecture inverse_.
+Automatic sequences are the subject of Christol's theorem, which identifies the $`p`-automatic
+sequences with values in $`\mathbb{F}_p`, for a prime $`p`, with the coefficient sequences of the
+power series over $`\mathbb{F}_p` algebraic over $`\mathbb{F}_p(X)`, and of Cobham's theorem, which
+identifies the sequences automatic in two multiplicatively independent bases with the eventually
+periodic ones.
 
 The output alphabet is arbitrary; automaticity forces the range of the sequence to be finite. The
-definition is made for every `k ≠ 0`. For `k = 1`, `Nat.digits 1 n` is the unary word of length
-`n`, and the constructions below cover this case too.
+definition is made for every $`k \ne 0`. For $`k = 1`, {forward_lean}`Nat.digits 1 n` is the unary
+word of length $`n`, and the constructions below cover this case too.
 
 ## Main definitions and results
 
-* `TauCeti.IsAutomatic k a`: the sequence `a` is `k`-automatic.
-* `TauCeti.DFAO.isAutomatic`: a finite automaton computes a `k`-automatic sequence.
-* `TauCeti.IsAutomatic.map`, `TauCeti.IsAutomatic.prodMk`: closure under changing the values and
-  under pairing.
-* `TauCeti.IsAutomatic.finite_range`: an automatic sequence takes finitely many values.
-* `TauCeti.isAutomatic_const`: constant sequences are automatic.
-* `TauCeti.isAutomatic_of_eventually_periodic`: eventually periodic sequences are automatic in
-  every base.
+* {forward}`TauCeti.IsAutomatic` applied to $`k` and $`a`: the sequence $`a` is $`k`-automatic.
+* {forward}`TauCeti.DFAO.isAutomatic`: a finite automaton computes a $`k`-automatic sequence.
+* {forward}`TauCeti.IsAutomatic.map`, {forward}`TauCeti.IsAutomatic.prodMk`: closure under changing
+  the values and under pairing.
+* {forward}`TauCeti.IsAutomatic.finite_range`: an automatic sequence takes finitely many values.
+* {forward}`TauCeti.isAutomatic_const`: constant sequences are automatic.
+* {forward}`TauCeti.isAutomatic_of_eventually_periodic`: eventually periodic sequences are automatic
+  in every base.
 
 ## Implementation notes
 
-For an eventually periodic sequence with preperiod `N` and period `p`, the automaton keeps the
-value of the digits read so far and the current place value `k ^ i`, each only through its
-truncation `min · N` and its residue modulo `p`. Both are compatible with addition and with
+For an eventually periodic sequence with preperiod $`N` and period $`p`, the automaton keeps the
+value of the digits read so far and the current place value $`k^i`, each only through its
+truncation $`\min \cdot N` and its residue modulo $`p`. Both are compatible with addition and with
 multiplication by a natural number, and together they determine the value of the sequence.
 
 ## References
 
-* Andrew Bridy, *Automatic sequences and curves over finite fields*, Algebra & Number Theory
+* Andrew Bridy, _Automatic sequences and curves over finite fields_, Algebra & Number Theory
   11 (2017), Section 2.1.
 * G. Christol, T. Kamae, M. Mendès France, G. Rauzy, *Suites algébriques, automates et
   substitutions*, Bull. Soc. Math. France 108 (1980), Section 4.
-* Jakub Byszewski, Jakub Konieczny, *Automatic sequences and generalised polynomials*,
+* Jakub Byszewski, Jakub Konieczny, _Automatic sequences and generalised polynomials_,
   Canad. J. Math. 72 (2020), Section 1.
 -/
 
@@ -64,48 +68,51 @@ universe u v
 
 namespace TauCeti
 
-/-- A sequence `a : ℕ → Δ` is **`k`-automatic** if a deterministic automaton with output, with
-finitely many states and input alphabet `Fin k`, outputs `a n` on the base-`k` digits of `n`, read
-least significant digit first (Mathlib's `Nat.digits k n`, so `0` is the empty word). -/
+/-- A sequence $`a : \mathbb{N} \to \Delta` is *{lean}`k`-automatic* if a deterministic automaton
+with output, with finitely many states and input alphabet {lean}`Fin k`, outputs $`a(n)` on the
+base-{lean}`k` digits of $`n`, read least significant digit first (Mathlib's
+{forward_lean}`Nat.digits k n`, so $`0` is the empty word). -/
 def IsAutomatic (k : ℕ) [NeZero k] {Δ : Type u} (a : ℕ → Δ) : Prop :=
   ∃ (σ : Type) (_ : Fintype σ) (M : DFAO (Fin k) σ Δ),
     ∀ n, a n = M.output (M.eval ((Nat.digits k n).map (Fin.ofNat k)))
 
 variable {k : ℕ} [NeZero k] {Δ : Type u} {Δ' : Type v} {a : ℕ → Δ}
 
-/-- Unfolding `IsAutomatic`: the introduction and elimination rule. -/
+/-- Unfolding {name}`IsAutomatic`: the introduction and elimination rule. -/
 theorem isAutomatic_iff :
     IsAutomatic k a ↔ ∃ (σ : Type) (_ : Fintype σ) (M : DFAO (Fin k) σ Δ),
       ∀ n, a n = M.output (M.eval ((Nat.digits k n).map (Fin.ofNat k))) :=
   Iff.rfl
 
-/-- The sequence computed by an automaton with finitely many states on base-`k` digits is
-`k`-automatic. The states may live in any universe: they are relabelled by a `Fin` type. -/
+/-- The sequence computed by an automaton with finitely many states on base-{lean}`k` digits is
+{lean}`k`-automatic. The states may live in any universe: they are relabelled by a {name}`Fin` type.
+-/
 theorem DFAO.isAutomatic {σ : Type*} [Finite σ] (M : DFAO (Fin k) σ Δ) :
     IsAutomatic k fun n ↦ M.output (M.eval ((Nat.digits k n).map (Fin.ofNat k))) := by
   obtain ⟨m, ⟨g⟩⟩ := Finite.exists_equiv_fin σ
   exact ⟨Fin m, inferInstance, DFAO.reindex g M, fun _ ↦ (M.output_eval_reindex g _).symm⟩
 
-/-- Changing the values of a `k`-automatic sequence along any map keeps it `k`-automatic. -/
+/-- Changing the values of a {lean}`k`-automatic sequence along any map keeps it
+{lean}`k`-automatic. -/
 theorem IsAutomatic.map (ha : IsAutomatic k a) (f : Δ → Δ') : IsAutomatic k fun n ↦ f (a n) := by
   obtain ⟨σ, _, M, hM⟩ := ha
   simpa [hM] using (M.mapOutput f).isAutomatic
 
-/-- The pairing of two `k`-automatic sequences is `k`-automatic. -/
+/-- The pairing of two {lean}`k`-automatic sequences is {lean}`k`-automatic. -/
 theorem IsAutomatic.prodMk {b : ℕ → Δ'} (ha : IsAutomatic k a) (hb : IsAutomatic k b) :
     IsAutomatic k fun n ↦ (a n, b n) := by
   obtain ⟨σ, _, M, hM⟩ := ha
   obtain ⟨τ, _, N, hN⟩ := hb
   simpa [hM, hN] using (M.prod N).isAutomatic
 
-/-- A `k`-automatic sequence takes only finitely many values. -/
+/-- A {lean}`k`-automatic sequence takes only finitely many values. -/
 theorem IsAutomatic.finite_range (ha : IsAutomatic k a) : (Set.range a).Finite := by
   obtain ⟨σ, _, M, hM⟩ := ha
   refine (Set.finite_range M.output).subset ?_
   rintro _ ⟨n, rfl⟩
   exact ⟨_, (hM n).symm⟩
 
-/-- Constant sequences are `k`-automatic, computed by a one-state automaton. -/
+/-- Constant sequences are {lean}`k`-automatic, computed by a one-state automaton. -/
 theorem isAutomatic_const (c : Δ) : IsAutomatic k fun _ : ℕ ↦ c :=
   (⟨fun _ _ ↦ (), (), fun _ ↦ c⟩ : DFAO (Fin k) Unit Δ).isAutomatic
 
@@ -115,16 +122,19 @@ section EventuallyPeriodic
 
 variable {N p : ℕ}
 
-/-- The truncation `min n N` and the residue of `n` modulo `p`, the finite data from which the
-value at `n` of a sequence with preperiod `N` and period `p` is read off. -/
+/-- The truncation {lean}`min n N` and the residue of {lean}`n` modulo {lean}`p`, the finite data
+from which the value at {lean}`n` of a sequence with preperiod {lean}`N` and period {lean}`p` is
+read off. -/
 private def trunc (N p n : ℕ) : Fin (N + 1) × ZMod p :=
   (⟨min n N, by omega⟩, n)
 
-/-- Addition on truncations, compatible with `trunc` (`trunc_add`). -/
+/-- Addition on truncations, compatible with {name}`trunc` ({forward}`TauCeti.trunc_add`). -/
 private def truncAdd (x y : Fin (N + 1) × ZMod p) : Fin (N + 1) × ZMod p :=
   (⟨min (x.1 + y.1) N, by omega⟩, x.2 + y.2)
 
-/-- Multiplication of a truncation by a natural number, compatible with `trunc` (`trunc_mul`). -/
+/-- Multiplication of a truncation by a natural number, compatible with {name}`trunc`
+({forward}`TauCeti.trunc_mul`).
+-/
 private def truncMul (c : ℕ) (x : Fin (N + 1) × ZMod p) : Fin (N + 1) × ZMod p :=
   (⟨min (c * x.1) N, by omega⟩, c * x.2)
 
@@ -161,8 +171,8 @@ private theorem truncOut_trunc (h : ∀ n, N ≤ n → a (n + p) = a n) (n : ℕ
     rw [← Nat.cast_sub (by omega), ZMod.val_natCast]
     exact (Nat.apply_eq_apply_add_sub_mod h (by omega)).symm
 
-/-- For `2 ≤ k`, the automaton reading base-`k` digits that keeps the truncations of the value
-read so far and of the current place value. -/
+/-- For $`2 \le k`, the automaton reading base-{lean}`k` digits that keeps the truncations of the
+value read so far and of the current place value. -/
 @[simps]
 private def periodicDFAO (k : ℕ) (a : ℕ → Δ) (N p : ℕ) :
     DFAO (Fin k) ((Fin (N + 1) × ZMod p) × (Fin (N + 1) × ZMod p)) Δ where
@@ -205,8 +215,8 @@ private theorem evalFrom_unaryPeriodicDFAO (m v : ℕ) (d : Fin 1) :
     congr 1
     omega
 
-/-- **Eventually periodic sequences are automatic.** A sequence `a` with `a (n + p) = a n` for all
-`n ≥ N`, for some period `p > 0`, is `k`-automatic in every base `k`. -/
+/-- *Eventually periodic sequences are automatic.* A sequence {lean}`a` with $`a(n + p) = a(n)` for
+all $`n \ge N`, for some period $`p > 0`, is {lean}`k`-automatic in every base {lean}`k`. -/
 theorem isAutomatic_of_eventually_periodic (hp : 0 < p) (h : ∀ n, N ≤ n → a (n + p) = a n) :
     IsAutomatic k a := by
   have : NeZero p := ⟨hp.ne'⟩

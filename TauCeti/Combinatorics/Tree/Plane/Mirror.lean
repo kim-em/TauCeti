@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Tree.Plane.Contour
 public import TauCeti.Combinatorics.Tree.Plane.Lukasiewicz
 import Mathlib.Data.List.Flatten
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mirror images of plane trees and forests
@@ -18,30 +21,44 @@ permutes the depth-first degree word, and reverses the contour. The correspondin
 operation reverses the order of the trees as well as mirroring each tree.
 
 The permutation of degrees implies invariance of product weights in
-`TauCeti.Combinatorics.Tree.Plane.Weight`, and hence of simply generated laws in
-`TauCeti.Combinatorics.Tree.Plane.SimplyGenerated`.
+{module -checked}`TauCeti.Combinatorics.Tree.Plane.Weight`, and hence of simply generated laws in
+{module -checked}`TauCeti.Combinatorics.Tree.Plane.SimplyGenerated`.
 
 ## Main results
 
-* `PlaneTree.mirror_node`, `PlaneTree.mirror_leaf`, `PlaneTree.label_mirror`,
-  `PlaneTree.children_mirror`, `PlaneForest.mirror_nil`, `PlaneForest.mirror_cons` and
-  `PlaneForest.mirror_append` are the characteristic equations;
-  `PlaneForest.mirror_eq_reverse_map` expresses forest mirroring using `List.reverse`, and
-  `PlaneForest.mem_mirror` characterizes membership in a mirrored forest.
-* `mirror_mirror` and `mirror_involutive` show that both mirror operations are involutions.
-* `size_mirror` and `PlaneForest.length_mirror` give preservation of size and forest length;
-  `degrees_mirror_perm` gives the permutation of depth-first degrees, and `contour_mirror`
-  the reversal of the contour, for both trees and forests.
+* {forward (full := TauCeti.PlaneTree.mirror_node)}`PlaneTree.mirror_node`,
+  {forward (full := TauCeti.PlaneTree.mirror_leaf)}`PlaneTree.mirror_leaf`,
+  {forward (full := TauCeti.PlaneTree.label_mirror)}`PlaneTree.label_mirror`,
+  {forward (full := TauCeti.PlaneTree.children_mirror)}`PlaneTree.children_mirror`,
+  {forward (full := TauCeti.PlaneForest.mirror_nil)}`PlaneForest.mirror_nil`,
+  {forward (full := TauCeti.PlaneForest.mirror_cons)}`PlaneForest.mirror_cons` and
+  {forward (full := TauCeti.PlaneForest.mirror_append)}`PlaneForest.mirror_append` are the
+  characteristic equations;
+  {forward (full := TauCeti.PlaneForest.mirror_eq_reverse_map)}`PlaneForest.mirror_eq_reverse_map`
+  expresses forest mirroring using {name}`List.reverse`, and
+  {forward (full := TauCeti.PlaneForest.mem_mirror)}`PlaneForest.mem_mirror` characterizes
+  membership in a mirrored forest.
+* {forward_lean (ns := TauCeti.PlaneForest)}`mirror_mirror` and
+  {forward_lean (ns := TauCeti.PlaneForest)}`mirror_involutive` show that both mirror operations are
+  involutions.
+* {forward_lean (ns := TauCeti.PlaneForest)}`size_mirror` and
+  {forward (full := TauCeti.PlaneForest.length_mirror)}`PlaneForest.length_mirror` give preservation
+  of size and forest length; {forward_lean (ns := TauCeti.PlaneForest)}`degrees_mirror_perm` gives
+  the permutation of depth-first degrees, and
+  {forward_lean (ns := TauCeti.PlaneForest)}`contour_mirror` the reversal of the contour, for both
+  trees and forests.
 
 ## References
 
-* J.-F. Le Gall, *Random trees and applications*, Probab. Surveys 2 (2005), §1.1, p. 249, for
+* J.-F. Le Gall, _Random trees and applications_, Probab. Surveys 2 (2005), §1.1, p. 249, for
   the contour of a plane tree.
-* I. Kortchemski, *random-trees-lean* v1.0.1, module `BGW.Tree.Mirror`, declarations
-  `BGW.PlaneTree.mirror`, `BGW.PlaneTree.mirror_mirror` and `BGW.PlaneTree.size_mirror`, and module
-  `BGW.StableTrees.ExactContourMirror`, theorem `BGW.PlaneTree.contour_mirror`: an earlier Lean
-  formalization of the mirror image in a W-type encoding; the definitions and proofs here are not
-  adapted from it.
+* I. Kortchemski, _random-trees-lean_ v1.0.1, module BGW.Tree.Mirror, declarations
+  BGW.PlaneTree.mirror, BGW.PlaneTree.mirror_mirror and BGW.PlaneTree.size_mirror, and module
+  BGW.StableTrees.ExactContourMirror, theorem
+  [BGW.PlaneTree.contour\_mirror][ExactContourMirror-38]: an earlier Lean formalization of the
+  mirror image in a W-type encoding; the definitions and proofs here are not adapted from it.
+
+[ExactContourMirror-38]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/StableTrees/ExactContourMirror.lean#L38
 -/
 
 public section

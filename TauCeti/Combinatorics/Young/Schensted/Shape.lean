@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Combinatorics.Young.Schensted.Basic
 public import Mathlib.Combinatorics.Young.YoungDiagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shape of a list of tableau rows
 
-A list of rows satisfying `List.IsTableauRows` has weakly decreasing positive row lengths, so it
-determines a Young diagram `List.tableauShape`. Its row lengths are the lengths of the rows
-(`List.rowLens_tableauShape`) and its number of cells is the number of entries
-(`List.card_tableauShape`).
+A list of rows satisfying {name}`List.IsTableauRows` has weakly decreasing positive row lengths, so
+it determines a Young diagram {forward}`List.tableauShape`. Its row lengths are the lengths of the
+rows ({forward}`List.rowLens_tableauShape`) and its number of cells is the number of entries
+({forward}`List.card_tableauShape`).
 -/
 
 public section

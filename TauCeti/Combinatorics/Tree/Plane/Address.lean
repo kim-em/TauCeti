@@ -12,42 +12,48 @@ public import Mathlib.Data.List.MinMax
 public import Mathlib.Order.Nat
 import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Data.List.Modify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ulam–Harris addresses in plane trees
 
-The vertices of a plane tree `t : TauCeti.PlaneTree α` are addressed in the Ulam–Harris way by
-words of positive integers: the root is `[]`, and the `j`-th child of the vertex `u` is
-`u ++ [j]`, for `1 ≤ j`. This file defines
+The vertices of a plane tree $`t` in {name}`TauCeti.PlaneTree` $`\alpha` are addressed in the
+Ulam–Harris way by words of positive integers: the root is {lean}`[]`, and the $`j`-th child of the
+vertex $`u` is $`u ++ [j]`, for $`1 \le j`. This file defines
 
-* `TauCeti.PlaneTree.vertices`, the list of addresses of the vertices in depth-first order,
-  together with `TauCeti.PlaneForest.verticesFrom` for a forest whose trees are numbered from a
-  given index;
-* `TauCeti.PlaneTree.fringe?`, the fringe subtree rooted at an address (`none` off the vertices),
-  and `TauCeti.PlaneTree.degreeAt`, the number of children of a vertex (`0` off the vertices);
-* `TauCeti.PlaneTree.graft`, which replaces the fringe subtree at a vertex by another tree;
-* `TauCeti.PlaneTree.height` and `TauCeti.PlaneTree.generationSize`, the largest depth of a vertex
-  and the number of vertices at a given depth.
+* {forward}`TauCeti.PlaneTree.vertices`, the list of addresses of the vertices in depth-first order,
+  together with {forward}`TauCeti.PlaneForest.verticesFrom` for a forest whose trees are numbered
+  from a given index;
+* {forward}`TauCeti.PlaneTree.fringe?`, the fringe subtree rooted at an address ({name}`none` off
+  the vertices), and {forward}`TauCeti.PlaneTree.degreeAt`, the number of children of a vertex ($`0`
+  off the vertices);
+* {forward}`TauCeti.PlaneTree.graft`, which replaces the fringe subtree at a vertex by another tree;
+* {forward}`TauCeti.PlaneTree.height` and {forward}`TauCeti.PlaneTree.generationSize`, the largest
+  depth of a vertex and the number of vertices at a given depth.
 
 The main results are that the vertex set satisfies the three conditions of Neveu: the root is a
-vertex, the vertices are closed under prefixes, and `u ++ [j]` is a vertex exactly when
-`1 ≤ j ≤ t.degreeAt u` (`TauCeti.PlaneTree.append_singleton_mem_vertices_iff`); that `vertices`
-lists `t.size` addresses in strictly increasing lexicographic order; the identity
-`∑_{v ∈ t} k_v(t) + 1 = |t|` between degrees and size, with its forest form; the recursions
-of the generation sizes and the height over the children of the root; and the behaviour of
-fringe subtrees and grafting under concatenation of addresses and on sizes.
+vertex, the vertices are closed under prefixes, and $`u ++ [j]` is a vertex exactly when
+$`1 \le j \le \operatorname{degreeAt}(t, u)`
+({forward}`TauCeti.PlaneTree.append_singleton_mem_vertices_iff`); that
+{forward (full := TauCeti.PlaneTree.vertices)}`vertices` lists {name}`TauCeti.PlaneTree.size` of
+$`t` addresses in strictly increasing lexicographic order; the identity
+$`\sum_{v \in t} k_v(t) + 1 = |t|` between degrees and size, with its forest form; the recursions of
+the generation sizes and the height over the children of the root; and the behaviour of fringe
+subtrees and grafting under concatenation of addresses and on sizes.
 
-Labels play no role in addresses, degrees, heights or generation sizes, so all definitions are
-made for arbitrary labels; unlabelled plane trees are the case `α = Unit`. These are the finite
-trees underlying the coding of trees by their depth-first data and the Bienaymé–Galton–Watson
+Labels play no role in addresses, degrees, heights or generation sizes, so all definitions are made
+for arbitrary labels; unlabelled plane trees are the case {forward_lean}`α = Unit`. These are the
+finite trees underlying the coding of trees by their depth-first data and the Bienaymé–Galton–Watson
 tree.
 
 ## References
 
-* J. Neveu, *Arbres et processus de Galton–Watson*, Ann. Inst. H. Poincaré Probab. Statist. 22
+* J. Neveu, _Arbres et processus de Galton–Watson_, Ann. Inst. H. Poincaré Probab. Statist. 22
   (1986), §2.
-* J.-F. Le Gall, *Random trees and applications*, Probab. Surveys 2 (2005), §1.1.
-* R. Abraham and J.-F. Delmas, *An introduction to Galton–Watson trees and their local limits*,
+* J.-F. Le Gall, _Random trees and applications_, Probab. Surveys 2 (2005), §1.1.
+* R. Abraham and J.-F. Delmas, _An introduction to Galton–Watson trees and their local limits_,
   §2.1 and §3.1.2 (grafting).
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, Probab. Surveys 9 (2012), (2.2).
@@ -61,11 +67,12 @@ variable {α : Type*}
 
 mutual
 /-- The Ulam–Harris addresses of the vertices of a plane tree, in depth-first order: the root is
-`[]`, and the `j`-th child of the vertex `u` is `u ++ [j]`, numbering children from `1`. -/
+{lean}`[]`, and the $`j`-th child of the vertex $`u` is $`u ++ [j]`, numbering children from $`1`.
+-/
 def PlaneTree.vertices : PlaneTree α → List (List ℕ)
   | .node _ ts => [] :: PlaneForest.verticesFrom ts 1
-/-- The Ulam–Harris addresses of the vertices of a forest whose trees are numbered `i, i + 1, …`:
-the root of the tree numbered `k` has the address `[k]`. -/
+/-- The Ulam–Harris addresses of the vertices of a forest whose trees are numbered
+$`i, i + 1, \ldots`: the root of the tree numbered $`k` has the address $`[k]`. -/
 def PlaneForest.verticesFrom : PlaneForest α → ℕ → List (List ℕ)
   | [], _ => []
   | t :: ts, i => t.vertices.map (i :: ·) ++ PlaneForest.verticesFrom ts (i + 1)
@@ -80,8 +87,8 @@ namespace PlaneForest
     verticesFrom (t :: ts) i = t.vertices.map (i :: ·) ++ verticesFrom ts (i + 1) := by
   rw [verticesFrom]
 
-/-- The addresses of a forest numbered from `i` are the words `(i + k) :: v` with `v` an address
-of the tree at position `k`. -/
+/-- The addresses of a forest numbered from {lean}`i` are the words $`(i + k) :: v` with $`v` an
+address of the tree at position $`k`. -/
 theorem mem_verticesFrom {ts : PlaneForest α} {i : ℕ} {u : List ℕ} :
     u ∈ verticesFrom ts i ↔ ∃ k, ∃ t ∈ ts[k]?, ∃ v ∈ t.vertices, u = (i + k) :: v := by
   induction ts generalizing i with
@@ -121,12 +128,12 @@ namespace PlaneTree
 @[simp] theorem vertices_leaf (a : α) : (leaf a).vertices = [[]] := by
   simp [leaf_def]
 
-/-- The root `[]` is a vertex. -/
+/-- The root {lean}`[]` is a vertex. -/
 @[simp] theorem nil_mem_vertices (t : PlaneTree α) : [] ∈ t.vertices := by
   cases t
   simp
 
-/-- Children are numbered from `1`, so no address contains the letter `0` in first position. -/
+/-- Children are numbered from $`1`, so no address contains the letter $`0` in first position. -/
 @[simp] theorem zero_cons_notMem_vertices (t : PlaneTree α) (u : List ℕ) :
     0 :: u ∉ t.vertices := by
   cases t
@@ -134,8 +141,8 @@ namespace PlaneTree
     List.cons.injEq, not_exists, not_and]
   omega
 
-/-- `(j + 1) :: u` is a vertex of `node a ts` exactly when `u` is a vertex of the `j`-th child
-`ts[j]`, counting from `0`. -/
+/-- $`(j + 1) :: u` is a vertex of {lean}`node a ts` exactly when {lean}`u` is a vertex of the
+{lean}`j`-th child {lean}`ts[j]?`, counting from $`0`. -/
 theorem succ_cons_mem_vertices_node {a : α} {ts : PlaneForest α} {j : ℕ} {u : List ℕ} :
     (j + 1) :: u ∈ (node a ts).vertices ↔ ∃ t ∈ ts[j]?, u ∈ t.vertices := by
   simp only [vertices_node, List.mem_cons, reduceCtorEq, false_or,
@@ -147,7 +154,7 @@ theorem succ_cons_mem_vertices_node {a : α} {ts : PlaneForest α} {j : ℕ} {u 
   · rintro ⟨t, ht, hu⟩
     exact ⟨j, t, ht, u, hu, by omega, rfl⟩
 
-/-- A plane tree has `t.size` vertices. -/
+/-- A plane tree has {lean}`t.size` vertices. -/
 theorem length_vertices (t : PlaneTree α) : t.vertices.length = t.size := by
   induction t with
   | step a ts ih =>
@@ -158,8 +165,8 @@ theorem length_vertices (t : PlaneTree α) : t.vertices.length = t.size := by
 
 /-! ### Fringe subtrees -/
 
-/-- The fringe subtree of `t` rooted at the address `u`: the subtree formed by `u` and its
-descendants, or `none` when `u` is not a vertex of `t`. -/
+/-- The fringe subtree of $`t` rooted at the address $`u`: the subtree formed by $`u` and its
+descendants, or {name}`none` when $`u` is not a vertex of $`t`. -/
 def fringe? : PlaneTree α → List ℕ → Option (PlaneTree α)
   | t, [] => some t
   | node _ _, 0 :: _ => none
@@ -177,7 +184,8 @@ def fringe? : PlaneTree α → List ℕ → Option (PlaneTree α)
     (node a ts).fringe? ((j + 1) :: u) = ts[j]?.bind fun s ↦ s.fringe? u := by
   rw [fringe?]
 
-/-- The fringe subtree at `u ++ v` is the fringe subtree at `v` of the fringe subtree at `u`. -/
+/-- The fringe subtree at $`u ++ v` is the fringe subtree at {lean}`v` of the fringe subtree at
+{lean}`u`. -/
 theorem fringe?_append (t : PlaneTree α) (u v : List ℕ) :
     t.fringe? (u ++ v) = (t.fringe? u).bind fun s ↦ s.fringe? v := by
   induction u generalizing t with
@@ -244,8 +252,8 @@ theorem size_le_size_of_fringe?_eq_some {t s : PlaneTree α} {u : List ℕ}
       obtain ⟨t', ht', hs⟩ := h
       exact (ih hs).trans (size_lt_size_of_mem (List.mem_of_getElem? ht')).le
 
-/-- Reading the fringe subtrees of `node a ts` at the addresses of the forest `ts`, which are
-numbered from `1`, gives the fringe subtrees of its trees, one tree after another. -/
+/-- Reading the fringe subtrees of {lean}`node a ts` at the addresses of the forest {lean}`ts`,
+which are numbered from $`1`, gives the fringe subtrees of its trees, one tree after another. -/
 theorem map_fringe?_verticesFrom (a : α) (ts : PlaneForest α) :
     (PlaneForest.verticesFrom ts 1).map (node a ts).fringe? =
       ts.flatMap fun t ↦ t.vertices.map t.fringe? := by
@@ -266,7 +274,7 @@ theorem map_fringe?_verticesFrom (a : α) (ts : PlaneForest α) :
 
 /-! ### Degrees -/
 
-/-- The number of children of the vertex at the address `u`, and `0` when `u` is not a
+/-- The number of children of the vertex at the address {lean}`u`, and $`0` when {lean}`u` is not a
 vertex. -/
 def degreeAt (t : PlaneTree α) (u : List ℕ) : ℕ :=
   ((t.fringe? u).map fun s ↦ s.children.length).getD 0
@@ -292,8 +300,9 @@ theorem degreeAt_eq_zero_of_notMem {t : PlaneTree α} {u : List ℕ} (h : u ∉ 
   simp only [degreeAt, fringe?_node_succ_cons]
   cases ts[j]? <;> simp
 
-/-- The children of a vertex `u` are the addresses `u ++ [j]` with `1 ≤ j ≤ t.degreeAt u`; when
-`u` is not a vertex, both sides are false. -/
+/-- The children of a vertex {lean}`u` are the addresses $`u ++ [j]` with
+$`1 \le j \le \operatorname{degreeAt}(t, u)`; when {lean}`u` is not a vertex, both sides are false.
+-/
 theorem append_singleton_mem_vertices_iff {t : PlaneTree α} {u : List ℕ} {j : ℕ} :
     u ++ [j] ∈ t.vertices ↔ 1 ≤ j ∧ j ≤ t.degreeAt u := by
   rw [mem_vertices_iff_isSome_fringe?, fringe?_append, degreeAt]
@@ -304,7 +313,7 @@ theorem append_singleton_mem_vertices_iff {t : PlaneTree α} {u : List ℕ} {j :
     | zero => simp
     | succ j => simp [Nat.lt_iff_add_one_le]
 
-/-- The depth-first list of degrees of `node a ts` is the number of children of the root,
+/-- The depth-first list of degrees of {lean}`node a ts` is the number of children of the root,
 followed by the depth-first lists of degrees of its children. -/
 theorem map_degreeAt_vertices_node (a : α) (ts : PlaneForest α) :
     (node a ts).vertices.map (node a ts).degreeAt =
@@ -347,7 +356,7 @@ private theorem sum_flatMap_degreeAt_add_length_of_forall {f : PlaneForest α}
     omega
 
 /-- The degrees of a plane tree add up to its number of vertices minus one:
-`∑_{v ∈ t} k_v(t) + 1 = |t|`. -/
+$`\sum_{v \in t} k_v(t) + 1 = |t|`. -/
 theorem sum_map_degreeAt_vertices_add_one (t : PlaneTree α) :
     (t.vertices.map t.degreeAt).sum + 1 = t.size := by
   induction t with
@@ -359,12 +368,12 @@ theorem sum_map_degreeAt_vertices_add_one (t : PlaneTree α) :
 /-! ### Height and generation sizes -/
 
 /-- The height of a plane tree: the largest depth of a vertex, counting edges, so that a leaf
-has height `0`. -/
+has height $`0`. -/
 def height : PlaneTree α → ℕ
   | node _ ts => (ts.map fun t ↦ t.height + 1).foldr max 0
 
-/-- The height of `node a ts` is the largest value of `height t + 1` over its children `t`,
-and `0` when there are none. -/
+/-- The height of {lean}`node a ts` is the largest value of {forward_lean}`height t + 1` over its
+children $`t`, and $`0` when there are none. -/
 @[simp] theorem height_node (a : α) (ts : PlaneForest α) :
     (node a ts).height = (ts.map fun t ↦ t.height + 1).foldr max 0 := by
   rw [height]
@@ -428,15 +437,15 @@ theorem degreeAt_eq_zero_of_height_le_length {t : PlaneTree α} {u : List ℕ}
   simp only [List.length_append, List.length_singleton] at this
   omega
 
-/-- The number of vertices at depth `h`. -/
+/-- The number of vertices at depth {lean}`h`. -/
 def generationSize (t : PlaneTree α) (h : ℕ) : ℕ := t.vertices.countP (·.length = h)
 
-/-- Unfolding `TauCeti.PlaneTree.generationSize`. -/
+/-- Unfolding {name}`TauCeti.PlaneTree.generationSize`. -/
 theorem generationSize_eq_countP (t : PlaneTree α) (h : ℕ) :
     t.generationSize h = t.vertices.countP (·.length = h) := by
   rw [generationSize]
 
-/-- The root is the only vertex at depth `0`. -/
+/-- The root is the only vertex at depth $`0`. -/
 @[simp] theorem generationSize_zero (t : PlaneTree α) : t.generationSize 0 = 1 := by
   obtain ⟨a, ts⟩ := t
   rw [generationSize, vertices_node, List.countP_cons, List.countP_eq_zero.2]
@@ -448,7 +457,7 @@ theorem generationSize_eq_countP (t : PlaneTree α) (h : ℕ) :
 end PlaneTree
 
 /-- Prefixing a vertex address with the number of its tree raises its depth by one, so the
-addresses of depth `h + 1` of a forest are those of depth `h` of its trees. -/
+addresses of depth $`h + 1` of a forest are those of depth {lean}`h` of its trees. -/
 theorem PlaneForest.countP_length_verticesFrom (ts : PlaneForest α) (i h : ℕ) :
     (PlaneForest.verticesFrom ts i).countP (·.length = h + 1) =
       (ts.map fun t ↦ t.generationSize h).sum := by
@@ -458,7 +467,8 @@ theorem PlaneForest.countP_length_verticesFrom (ts : PlaneForest α) (i h : ℕ)
 
 namespace PlaneTree
 
-/-- The vertices at depth `h + 1` of `node a ts` are those at depth `h` of its children. -/
+/-- The vertices at depth $`h + 1` of {lean}`node a ts` are those at depth {lean}`h` of its
+children. -/
 @[simp] theorem generationSize_node_succ (a : α) (ts : PlaneForest α) (h : ℕ) :
     (node a ts).generationSize (h + 1) = (ts.map fun t ↦ t.generationSize h).sum := by
   rw [generationSize, vertices_node]
@@ -515,8 +525,9 @@ theorem nodup_vertices (t : PlaneTree α) : t.vertices.Nodup :=
 
 /-! ### Grafting -/
 
-/-- `t.graft u s` replaces the fringe subtree of `t` at the vertex `u` by `s`; it is `t` when
-`u` is not a vertex. At a leaf `u` this is the grafting `t ⊛_u s` of Abraham–Delmas. -/
+/-- {name}`graft` applied to $`t`, $`u` and $`s` replaces the fringe subtree of $`t` at the vertex
+$`u` by $`s`; it is $`t` when $`u` is not a vertex. At a leaf $`u` this is the grafting
+$`t \circledast_u s` of Abraham–Delmas. -/
 def graft : PlaneTree α → List ℕ → PlaneTree α → PlaneTree α
   | _, [], s => s
   | node a ts, 0 :: _, _ => node a ts
@@ -535,7 +546,7 @@ def graft : PlaneTree α → List ℕ → PlaneTree α → PlaneTree α
     (node a ts).graft ((j + 1) :: u) s = node a (ts.modify j fun t ↦ t.graft u s) := by
   rw [graft]
 
-/-- After grafting `s` at a vertex `u`, the fringe subtree at `u` is `s`. -/
+/-- After grafting {lean}`s` at a vertex {lean}`u`, the fringe subtree at {lean}`u` is {lean}`s`. -/
 theorem fringe?_graft_self {t : PlaneTree α} {u : List ℕ} (hu : u ∈ t.vertices)
     (s : PlaneTree α) : (t.graft u s).fringe? u = some s := by
   induction u generalizing t with
@@ -549,7 +560,7 @@ theorem fringe?_graft_self {t : PlaneTree α} {u : List ℕ} (hu : u ∈ t.verti
       rw [Option.mem_def] at ht'
       simp [ht', ih hu']
 
-/-- Grafting at `u` the fringe subtree that is already there changes nothing. -/
+/-- Grafting at {lean}`u` the fringe subtree that is already there changes nothing. -/
 theorem graft_eq_self_of_fringe?_eq_some {t s : PlaneTree α} {u : List ℕ}
     (h : t.fringe? u = some s) : t.graft u s = t := by
   induction u generalizing t with
@@ -578,8 +589,8 @@ theorem graft_eq_self_of_notMem {t : PlaneTree α} {u : List ℕ} (h : u ∉ t.v
       rw [graft_node_succ_cons, List.modify_eq_self_of_getElem? fun t' ht ↦
         ih fun hu ↦ h (succ_cons_mem_vertices_node.2 ⟨t', ht, hu⟩)]
 
-/-- Grafting `s` in place of the fringe subtree `r` at `u` changes the number of vertices by
-`|s| - |r|`. -/
+/-- Grafting {lean}`s` in place of the fringe subtree {lean}`r` at {lean}`u` changes the number of
+vertices by $`|s| - |r|`. -/
 theorem size_graft_add_size {t r : PlaneTree α} {u : List ℕ} (h : t.fringe? u = some r)
     (s : PlaneTree α) : (t.graft u s).size + r.size = t.size + s.size := by
   induction u generalizing t with
@@ -598,7 +609,8 @@ theorem size_graft_add_size {t r : PlaneTree α} {u : List ℕ} (h : t.fringe? u
       simp only [graft_node_succ_cons, size_node]
       omega
 
-/-- Grafting `s` at a leaf `u` of `t` gives a tree with `|t| + |s| - 1` vertices. -/
+/-- Grafting {lean}`s` at a leaf {lean}`u` of {lean}`t` gives a tree with $`|t| + |s| - 1` vertices.
+-/
 theorem size_graft_add_one {t : PlaneTree α} {u : List ℕ} (hu : u ∈ t.vertices)
     (h0 : t.degreeAt u = 0) (s : PlaneTree α) : (t.graft u s).size + 1 = t.size + s.size := by
   obtain ⟨r, hr⟩ := Option.isSome_iff_exists.1 (mem_vertices_iff_isSome_fringe?.1 hu)
@@ -612,8 +624,8 @@ end PlaneTree
 
 namespace PlaneForest
 
-/-- The forest form of the degree identity: in a forest of `r` trees with `n` vertices, the
-degrees, listed tree after tree, add up to `n - r`. -/
+/-- The forest form of the degree identity: in a forest of $`r` trees with $`n` vertices, the
+degrees, listed tree after tree, add up to $`n - r`. -/
 theorem sum_flatMap_degreeAt_add_length (f : PlaneForest α) :
     (f.flatMap fun t ↦ t.vertices.map t.degreeAt).sum + f.length = f.size := by
   rw [size_def]
@@ -624,8 +636,9 @@ end PlaneForest
 
 /-! ### Checks
 
-The unlabelled tree `node () [node () [leaf ()], leaf ()]`, written out with
-`leaf () = node () []`: its root has two children, the first of which has one child. -/
+The unlabelled tree {forward_lean (ns := TauCeti.PlaneTree)}`node () [node () [leaf ()], leaf ()]`,
+written out with {forward_lean (ns := TauCeti.PlaneTree)}`leaf () = node () []`: its root has two
+children, the first of which has one child. -/
 
 section Checks
 

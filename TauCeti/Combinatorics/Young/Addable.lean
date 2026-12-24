@@ -6,62 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Young.HookLength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Addable cells of a Young diagram and their contents
 
-A cell `c` is *addable* to a Young diagram `μ` if `c ∉ μ` while every cell strictly below `c` in
-the product order lies in `μ`; equivalently, adding `c` alone to `μ` gives a Young diagram, in
-which `c` is a corner. Addable cells are the dual of the corners of `YoungDiagram.IsCorner`: they
-index the edges `μ ⊂ μ + c` of the Young graph leaving `μ`, and hence the one-box branching rules
-for symmetric groups and Hecke algebras.
+A cell $`c` is _addable_ to a Young diagram $`\mu` if $`c \notin \mu` while every cell strictly
+below $`c` in the product order lies in $`\mu`; equivalently, adding $`c` alone to $`\mu` gives a
+Young diagram, in which $`c` is a corner. Addable cells are the dual of the corners of
+{name}`YoungDiagram.IsCorner`: they index the edges $`\mu \subset \mu + c` of the Young graph
+leaving $`\mu`, and hence the one-box branching rules for symmetric groups and Hecke algebras.
 
-The *content* of the cell `(i, j)` is `j - i`, its column index minus its row index. On a fixed
-Young diagram the contents of the addable cells are well separated: two distinct addable cells
-of `μ` have contents differing by at least `2` and by at most `μ.card + 1`. The upper bound is
-sharp: for every `d ≥ 2`, some diagram `μ` with `μ.card + 1 = d` has two addable cells whose
-contents differ by exactly `d` (for `d = 2` this also attains the lower bound). On the semisimple
-Hecke algebra `Hₙ(q)` with `Q = q²` the Jucys–Murphy elements act on the new box of a one-box
-branching `μ ⊂ μ + c` by the eigenvalue `Q ^ content c`. The bounds above therefore say exactly
-when those eigenvalues separate the branches: for every diagram of size less than `n` the map
-`c ↦ Q ^ content c` is injective on addable cells if and only if `Q ^ d ≠ 1` for `2 ≤ d ≤ n`.
+The _content_ of the cell $`(i, j)` is $`j - i`, its column index minus its row index. On a fixed
+Young diagram the contents of the addable cells are well separated: two distinct addable cells of
+$`\mu` have contents differing by at least $`2` and by at most $`\operatorname{card}(\mu) + 1`. The
+upper bound is sharp: for every $`d \ge 2`, some diagram $`\mu` with
+$`\operatorname{card}(\mu) + 1 = d` has two addable cells whose contents differ by exactly $`d` (for
+$`d = 2` this also attains the lower bound). On the semisimple Hecke algebra $`H_n(q)` with
+$`Q = q^2` the Jucys–Murphy elements act on the new box of a one-box branching
+$`\mu \subset \mu + c` by the eigenvalue $`Q^{\operatorname{content}(c)}`. The bounds above
+therefore say exactly when those eigenvalues separate the branches: for every diagram of size less
+than $`n` the map $`c \mapsto Q^{\operatorname{content}(c)}` is injective on addable cells if and
+only if $`Q^d \ne 1` for $`2 \le d \le n`.
 
 ## Main definitions
 
-* `YoungDiagram.IsAddable`: the predicate cutting out the addable cells of a diagram.
-* `YoungDiagram.addables`: the addable cells of a diagram, as a finite set of cells.
-* `YoungDiagram.addCell`: the diagram with the principal lower set of a cell added; at an addable
-  cell exactly that cell is added.
+* {forward}`YoungDiagram.IsAddable`: the predicate cutting out the addable cells of a diagram.
+* {forward}`YoungDiagram.addables`: the addable cells of a diagram, as a finite set of cells.
+* {forward}`YoungDiagram.addCell`: the diagram with the principal lower set of a cell added; at an
+  addable cell exactly that cell is added.
 
-The content `YoungDiagram.cellContent` of a cell is defined in
-`TauCeti.Combinatorics.Young.Diagram`.
+The content {name}`YoungDiagram.cellContent` of a cell is defined in
+{module}`TauCeti.Combinatorics.Young.Diagram`.
 
 ## Main results
 
-* `YoungDiagram.isAddable_iff_isLowerSet`: a cell outside `μ` is addable exactly when adding it
-  to `μ` gives a Young diagram.
-* `YoungDiagram.addCell_le_iff`: `addCell μ c` is the least diagram containing `μ` and `c`.
-* `YoungDiagram.IsAddable.rowLen_addCell` and `YoungDiagram.IsAddable.colLen_addCell`: adding an
-  addable cell lengthens its row and its column by one and leaves the others unchanged.
-* `YoungDiagram.isAddable_iff_rowLen`: the cell `(i, j)` is addable exactly when `j` is the
-  length of row `i` and, unless `i = 0`, row `i` is shorter than row `i - 1`.
-* `YoungDiagram.IsAddable.isCorner_addCell` and `YoungDiagram.IsCorner.isAddable_erase`, with
-  `YoungDiagram.IsAddable.erase_addCell` and `YoungDiagram.IsCorner.addCell_erase`: adding an
-  addable cell and removing a corner are mutually inverse.
-* `YoungDiagram.IsAddable.two_le_cellContent_sub` and
-  `YoungDiagram.IsAddable.cellContent_sub_le`: contents of distinct addable cells differ by at
-  least `2` and at most `μ.card + 1`.
-* `YoungDiagram.injOn_zpow_cellContent_iff`: the powers `Q ^ content c` separate the addable
-  cells of every diagram of size less than `n` if and only if `Q ^ d ≠ 1` for `2 ≤ d ≤ n`.
+* {forward}`YoungDiagram.isAddable_iff_isLowerSet`: a cell outside $`\mu` is addable exactly when
+  adding it to $`\mu` gives a Young diagram.
+* {forward}`YoungDiagram.addCell_le_iff`: {forward_lean (ns := YoungDiagram.IsAddable)}`addCell μ c`
+  is the least diagram containing $`\mu` and $`c`.
+* {forward}`YoungDiagram.IsAddable.rowLen_addCell` and
+  {forward}`YoungDiagram.IsAddable.colLen_addCell`: adding an addable cell lengthens its row and its
+  column by one and leaves the others unchanged.
+* {forward}`YoungDiagram.isAddable_iff_rowLen`: the cell $`(i, j)` is addable exactly when $`j` is
+  the length of row $`i` and, unless $`i = 0`, row $`i` is shorter than row $`i - 1`.
+* {forward}`YoungDiagram.IsAddable.isCorner_addCell` and
+  {forward}`YoungDiagram.IsCorner.isAddable_erase`, with
+  {forward}`YoungDiagram.IsAddable.erase_addCell` and
+  {forward}`YoungDiagram.IsCorner.addCell_erase`: adding an addable cell and removing a corner are
+  mutually inverse.
+* {forward}`YoungDiagram.IsAddable.two_le_cellContent_sub` and
+  {forward}`YoungDiagram.IsAddable.cellContent_sub_le`: contents of distinct addable cells differ by
+  at least $`2` and at most $`\operatorname{card}(\mu) + 1`.
+* {forward}`YoungDiagram.injOn_zpow_cellContent_iff`: the powers $`Q^{\operatorname{content}(c)}`
+  separate the addable cells of every diagram of size less than $`n` if and only if $`Q^d \ne 1` for
+  $`2 \le d \le n`.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 1.1.
-* A. Okounkov, A. Vershik, *A new approach to representation theory of symmetric groups*,
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 1.1.
+* A. Okounkov, A. Vershik, _A new approach to representation theory of symmetric groups_,
   Selecta Math. 2 (1996), 581–605, Section 5, where contents of addable cells give the spectrum of
   the Jucys–Murphy elements.
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
-  Math. Soc. 75 (1997), 99–133, for the Hecke eigenvalues `Q ^ content`.
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
+  Math. Soc. 75 (1997), 99–133, for the Hecke eigenvalues $`Q^{\operatorname{content}}`.
 -/
 
 public section
@@ -72,13 +82,14 @@ variable {μ : YoungDiagram} {c d : ℕ × ℕ}
 
 /-! ### Addable cells -/
 
-/-- A cell `c` is **addable** to `μ` if it is not a cell of `μ` while every cell strictly below
-it in the product order is. These are exactly the cells outside `μ` whose addition on its own to
-`μ` gives a Young diagram (`YoungDiagram.isAddable_iff_isLowerSet`). -/
+/-- A cell {lean}`c` is *addable* to {lean}`μ` if it is not a cell of {lean}`μ` while every cell
+strictly below it in the product order is. These are exactly the cells outside {lean}`μ` whose
+addition on its own to {lean}`μ` gives a Young diagram
+({forward}`YoungDiagram.isAddable_iff_isLowerSet`). -/
 def IsAddable (μ : YoungDiagram) (c : ℕ × ℕ) : Prop :=
   c ∉ μ ∧ ∀ d < c, d ∈ μ
 
-/-- The defining conjunction of `YoungDiagram.IsAddable`, for introducing and eliminating the
+/-- The defining conjunction of {name}`YoungDiagram.IsAddable`, for introducing and eliminating the
 predicate. -/
 theorem isAddable_def (μ : YoungDiagram) (c : ℕ × ℕ) :
     IsAddable μ c ↔ c ∉ μ ∧ ∀ d < c, d ∈ μ :=
@@ -128,7 +139,7 @@ theorem fst_le_colLen_zero (h : IsAddable μ c) : c.1 ≤ μ.colLen 0 :=
 end IsAddable
 
 /-- The addable cells of a Young diagram, as a finite set of cells: each is the cell just past the
-end of one of the rows `0, …, μ.colLen 0`. -/
+end of one of the rows $`0`, …, {lean}`μ.colLen 0`. -/
 def addables (μ : YoungDiagram) : Finset (ℕ × ℕ) :=
   ((Finset.range (μ.colLen 0 + 1)).image fun i ↦ (i, μ.rowLen i)).filter (IsAddable μ)
 
@@ -138,12 +149,13 @@ theorem mem_addables : c ∈ addables μ ↔ IsAddable μ c := by
     and_iff_right_iff_imp]
   exact fun h ↦ ⟨c.1, Nat.lt_succ_of_le h.fst_le_colLen_zero, Prod.ext rfl h.snd_eq_rowLen.symm⟩
 
-/-- The addable cells form a finite type, enumerated by `YoungDiagram.addables`. -/
+/-- The addable cells form a finite type, enumerated by {name}`YoungDiagram.addables`. -/
 instance instFintypeIsAddable (μ : YoungDiagram) : Fintype {c // IsAddable μ c} :=
   Fintype.ofFinset (p := {c | IsAddable μ c}) μ.addables fun _ => mem_addables
 
-/-- **Addable cells by row lengths.** The cell `(i, j)` is addable to `μ` exactly when `j` is the
-length of row `i` and, unless `i = 0`, row `i` is strictly shorter than row `i - 1`. -/
+/-- *Addable cells by row lengths.* The cell $`(i, j)` is addable to {lean}`μ` exactly when
+{lean}`j` is the length of row {lean}`i` and, unless $`i = 0`, row {lean}`i` is strictly shorter
+than row $`i - 1`. -/
 theorem isAddable_iff_rowLen {i j : ℕ} :
     IsAddable μ (i, j) ↔ j = μ.rowLen i ∧ ∀ i', i = i' + 1 → j < μ.rowLen i' := by
   refine ⟨fun h ↦ ⟨h.snd_eq_rowLen, fun i' hi' ↦ mem_iff_lt_rowLen.mp (h.mem_above hi')⟩, ?_⟩
@@ -156,7 +168,7 @@ theorem isAddable_iff_rowLen {i j : ℕ} :
     exact hj.trans_lt ((hrow i' rfl).trans_le (μ.rowLen_anti _ _ (by simp only at hi; omega)))
   · exact hj.trans_le (μ.rowLen_anti _ _ hi)
 
-/-- Transposition exchanges the addable cells of `μ` and `μ.transpose`. -/
+/-- Transposition exchanges the addable cells of {lean}`μ` and {lean}`μ.transpose`. -/
 @[simp]
 theorem isAddable_transpose : IsAddable μ.transpose c ↔ IsAddable μ c.swap := by
   simp only [isAddable_def, mem_transpose]
@@ -165,9 +177,10 @@ theorem isAddable_transpose : IsAddable μ.transpose c ↔ IsAddable μ c.swap :
 
 /-! ### Adding a cell -/
 
-/-- The Young diagram obtained from `μ` by adding the cell `c` together with every cell below it in
-the product order. It is defined without a hypothesis on `c`, dually to `YoungDiagram.erase`; at
-an addable cell exactly the cell `c` is added (`YoungDiagram.IsAddable.cells_addCell_eq_insert`). -/
+/-- The Young diagram obtained from {lean}`μ` by adding the cell {lean}`c` together with every cell
+below it in the product order. It is defined without a hypothesis on {lean}`c`, dually to
+{name}`YoungDiagram.erase`; at an addable cell exactly the cell {lean}`c` is added
+({forward}`YoungDiagram.IsAddable.cells_addCell_eq_insert`). -/
 def addCell (μ : YoungDiagram) (c : ℕ × ℕ) : YoungDiagram where
   cells := μ.cells ∪ Finset.range (c.1 + 1) ×ˢ Finset.range (c.2 + 1)
   isLowerSet := by
@@ -193,7 +206,7 @@ theorem le_addCell (μ : YoungDiagram) (c : ℕ × ℕ) : μ ≤ addCell μ c :=
 theorem mem_addCell_self (μ : YoungDiagram) (c : ℕ × ℕ) : c ∈ addCell μ c :=
   mem_addCell.mpr (.inr le_rfl)
 
-/-- `addCell μ c` is the least Young diagram containing `μ` and the cell `c`. -/
+/-- {lean}`addCell μ c` is the least Young diagram containing {lean}`μ` and the cell {lean}`c`. -/
 @[simp]
 theorem addCell_le_iff {ν : YoungDiagram} : addCell μ c ≤ ν ↔ μ ≤ ν ∧ c ∈ ν := by
   refine ⟨fun h ↦ ⟨(le_addCell μ c).trans h, h (mem_addCell_self μ c)⟩, fun ⟨hμ, hc⟩ d hd ↦ ?_⟩
@@ -269,8 +282,8 @@ theorem erase_addCell (h : IsAddable μ c) : erase (addCell μ c) c = μ := by
 
 end IsAddable
 
-/-- A cell is addable to `μ` exactly when it lies outside `μ` and adding it to the cells of `μ`
-gives a lower set, that is, the cells of a Young diagram. -/
+/-- A cell is addable to {lean}`μ` exactly when it lies outside {lean}`μ` and adding it to the cells
+of {lean}`μ` gives a lower set, that is, the cells of a Young diagram. -/
 theorem isAddable_iff_isLowerSet :
     IsAddable μ c ↔ c ∉ μ ∧ IsLowerSet (insert c (μ.cells : Set (ℕ × ℕ))) := by
   refine ⟨fun h ↦ ⟨h.notMem, ?_⟩, fun ⟨hc, hl⟩ ↦ ⟨hc, fun d hd ↦ ?_⟩⟩
@@ -282,7 +295,7 @@ theorem isAddable_iff_isLowerSet :
 
 namespace IsCorner
 
-/-- A corner of `μ` is addable to the diagram obtained by removing it. -/
+/-- A corner of {lean}`μ` is addable to the diagram obtained by removing it. -/
 theorem isAddable_erase (h : IsCorner μ c) : IsAddable (erase μ c) c := by
   refine ⟨notMem_erase, fun d hd ↦ ?_⟩
   rw [h.mem_erase_iff]
@@ -310,8 +323,9 @@ theorem addCell_transpose (μ : YoungDiagram) (c : ℕ × ℕ) :
 
 namespace IsAddable
 
-/-- **Addable contents are `2`-separated.** If the addable cell `c` lies in a higher row than the
-addable cell `d`, then the content of `c` exceeds that of `d` by at least `2`. -/
+/-- *Addable contents are $`2`-separated.* If the addable cell {lean}`c` lies in a higher row than
+the addable cell {lean}`d`, then the content of {lean}`c` exceeds that of {lean}`d` by at least
+$`2`. -/
 theorem two_le_cellContent_sub (hc : IsAddable μ c) (hd : IsAddable μ d) (h : c.1 < d.1) :
     2 ≤ cellContent c - cellContent d := by
   obtain ⟨i, hi⟩ : ∃ i, d.1 = i + 1 := ⟨d.1 - 1, by omega⟩
@@ -320,8 +334,8 @@ theorem two_le_cellContent_sub (hc : IsAddable μ c) (hd : IsAddable μ d) (h : 
   simp only [cellContent_def]
   omega
 
-/-- **Addable contents are bounded.** The contents of two addable cells of `μ` differ by at most
-`μ.card + 1`. -/
+/-- *Addable contents are bounded.* The contents of two addable cells of {lean}`μ` differ by at most
+{lean}`μ.card + 1`. -/
 theorem cellContent_sub_le (hc : IsAddable μ c) (hd : IsAddable μ d) :
     cellContent c - cellContent d ≤ μ.card + 1 := by
   have hrow : c.2 ≤ μ.rowLen 0 := hc.snd_eq_rowLen ▸ μ.rowLen_anti _ _ (Nat.zero_le _)
@@ -330,7 +344,8 @@ theorem cellContent_sub_le (hc : IsAddable μ c) (hd : IsAddable μ d) :
   simp only [cellContent_def]
   omega
 
-/-- Distinct addable cells of `μ` have contents at distance between `2` and `μ.card + 1`. -/
+/-- Distinct addable cells of {lean}`μ` have contents at distance between $`2` and
+{lean}`μ.card + 1`. -/
 theorem natAbs_cellContent_sub_mem (hc : IsAddable μ c) (hd : IsAddable μ d) (hne : c ≠ d) :
     (cellContent c - cellContent d).natAbs ∈ Finset.Icc 2 (μ.card + 1) := by
   rw [Finset.mem_Icc]
@@ -353,9 +368,9 @@ theorem injOn_cellContent (μ : YoungDiagram) : Set.InjOn cellContent {c | IsAdd
   rw [h, sub_self] at this
   simp at this
 
-/-- **The upper content bound is sharp.** For `2 ≤ d`, some diagram of size `d - 1` has two
-addable cells whose contents differ by exactly `d`: the one-row diagram with `d - 1` cells has the
-addable cells `(0, d - 1)` and `(1, 0)`. -/
+/-- *The upper content bound is sharp.* For $`2 \le d`, some diagram of size $`d - 1` has two
+addable cells whose contents differ by exactly {lean}`d`: the one-row diagram with $`d - 1` cells
+has the addable cells $`(0, d - 1)` and $`(1, 0)`. -/
 theorem exists_isAddable_cellContent_sub_eq {d : ℕ} (hd : 2 ≤ d) :
     ∃ μ : YoungDiagram, μ.card + 1 = d ∧ ∃ c c', IsAddable μ c ∧ IsAddable μ c' ∧
       cellContent c - cellContent c' = d := by
@@ -372,8 +387,9 @@ theorem exists_isAddable_cellContent_sub_eq {d : ℕ} (hd : 2 ≤ d) :
 
 /-! ### Separation by the powers of a parameter -/
 
-/-- **Separation of `Q`-contents.** If `Q ^ d ≠ 1` for `2 ≤ d ≤ n`, then on every Young diagram of
-size less than `n` the powers `Q ^ content c` of distinct addable cells are distinct. -/
+/-- *Separation of {lean}`Q`-contents.* If $`Q^d \ne 1` for $`2 \le d \le n`, then on every Young
+diagram of size less than {lean}`n` the powers $`Q^{\operatorname{content}(c)}` of distinct addable
+cells are distinct. -/
 theorem injOn_zpow_cellContent {G : Type*} [Group G] {Q : G} {n : ℕ}
     (hQ : ∀ d : ℕ, 2 ≤ d → d ≤ n → Q ^ d ≠ 1) (hμ : μ.card < n) :
     Set.InjOn (fun c ↦ Q ^ cellContent c) {c | IsAddable μ c} := by
@@ -384,8 +400,9 @@ theorem injOn_zpow_cellContent {G : Type*} [Group G] {Q : G} {n : ℕ}
   rw [pow_natAbs_eq_one, zpow_sub, mul_inv_eq_one]
   exact h
 
-/-- **The separation criterion is sharp.** The powers `Q ^ content c` separate the addable cells
-of every Young diagram of size less than `n` if and only if `Q ^ d ≠ 1` for `2 ≤ d ≤ n`. -/
+/-- *The separation criterion is sharp.* The powers $`Q^{\operatorname{content}(c)}` separate the
+addable cells of every Young diagram of size less than {lean}`n` if and only if $`Q^d \ne 1` for
+$`2 \le d \le n`. -/
 theorem injOn_zpow_cellContent_iff {G : Type*} [Group G] {Q : G} {n : ℕ} :
     (∀ μ : YoungDiagram, μ.card < n →
         Set.InjOn (fun c ↦ Q ^ cellContent c) {c | IsAddable μ c}) ↔

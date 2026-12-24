@@ -8,44 +8,49 @@ module
 public import TauCeti.Combinatorics.Enumerative.Descent
 public import TauCeti.Combinatorics.Young.SkewTableau.Basic
 public import TauCeti.Combinatorics.Young.StandardTableau.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard skew Young tableaux
 
-A standard tableau of skew shape `outer / inner` labels its cells bijectively by
-`Fin (outer.card - inner.card)`, increasingly along rows and columns. These are the
-standard tableaux used in standardisation and jeu de taquin. The containment of diagrams
-is part of the data; no comparisons are imposed across cells removed by the inner shape.
+A standard tableau of skew shape $`\mathit{outer} / \mathit{inner}` labels its cells bijectively by
+$`\operatorname{Fin}(|\mathit{outer}| - |\mathit{inner}|)`, increasingly along rows and columns.
+These are the standard tableaux used in standardisation and jeu de taquin. The containment of
+diagrams is part of the data; no comparisons are imposed across cells removed by the inner shape.
 
-This file supplies the finite carrier, its embedding into semistandard skew tableaux,
-transposition, and the entry-preserving equivalence with `StandardYoungTableau` when the
-inner diagram is empty. Transposition preserves the numeric labels and exchanges the
-row and column conditions.
+This file supplies the finite carrier, its embedding into semistandard skew tableaux, transposition,
+and the entry-preserving equivalence with
+{forward_lean (ns := TauCeti.SkewStandardYoungTableau)}`StandardYoungTableau` when the inner diagram
+is empty. Transposition preserves the numeric labels and exchanges the row and column conditions.
 
 A standard skew tableau is strictly monotone for the componentwise order on the skew cells
-(`TauCeti.SkewStandardYoungTableau.strictMono`). Its zero-indexed **descents** are the labels `i`
-such that the cell labelled `i + 1` lies in a row strictly below the row of the cell labelled `i`
-(`TauCeti.SkewStandardYoungTableau.descents`). For an empty inner diagram these are the descents
-of the corresponding standard Young tableau (`TauCeti.SkewStandardYoungTableau.descents_botEquiv`).
+({forward}`TauCeti.SkewStandardYoungTableau.strictMono`). Its zero-indexed *descents* are the labels
+$`i` such that the cell labelled $`i + 1` lies in a row strictly below the row of the cell labelled
+$`i` ({forward}`TauCeti.SkewStandardYoungTableau.descents`). For an empty inner diagram these are
+the descents of the corresponding standard Young tableau
+({forward}`TauCeti.SkewStandardYoungTableau.descents_botEquiv`).
 
-The embedding into semistandard skew tableaux identifies the standard tableaux with the
-semistandard ones of *standard content*, using each of the letters `0, …, |outer| - |inner| - 1`
-once and no other letter (`TauCeti.SkewStandardYoungTableau.toSemistandardEquiv`): such a
-tableau labels the skew cells bijectively, and a row in which no letter repeats increases
-strictly. For a straight shape `μ` with `n` cells this says that the Kostka number
-`K_{μ (1ⁿ)}` is the number of standard tableaux of shape `μ` (`TauCeti.kostkaNumber_ones`).
+The embedding into semistandard skew tableaux identifies the standard tableaux with the semistandard
+ones of _standard content_, using each of the letters
+$`0, \ldots, |\mathit{outer}| - |\mathit{inner}| - 1` once and no other letter
+({forward}`TauCeti.SkewStandardYoungTableau.toSemistandardEquiv`): such a tableau labels the skew
+cells bijectively, and a row in which no letter repeats increases strictly. For a straight shape
+$`\mu` with $`n` cells this says that the Kostka number $`K_{\mu (1^n)}` is the number of standard
+tableaux of shape $`\mu` ({forward}`TauCeti.kostkaNumber_ones`).
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Sections 1.1 and 2.1.
+* W. Fulton, _Young Tableaux_, Sections 1.1 and 2.1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A standard tableau of skew shape `outer / inner`: a bijective labeling of the skew
-cells by consecutive labels starting at zero, strictly increasing in rows and columns. -/
+/-- A standard tableau of skew shape $`\mathit{outer} / \mathit{inner}`: a bijective labeling of the
+skew cells by consecutive labels starting at zero, strictly increasing in rows and columns. -/
 structure SkewStandardYoungTableau (inner outer : YoungDiagram) where
   /-- The inner diagram is contained in the outer diagram. -/
   le : inner ≤ outer
@@ -98,7 +103,7 @@ theorem col_strict (T : SkewStandardYoungTableau inner outer)
     T a < T b :=
   T.col_strict' a b hj hi
 
-/-- **A standard skew tableau is strictly monotone** on the skew cells, ordered componentwise:
+/-- *A standard skew tableau is strictly monotone* on the skew cells, ordered componentwise:
 its labels increase from a cell to every cell weakly below and weakly to the right of it. -/
 theorem strictMono (T : SkewStandardYoungTableau inner outer) : StrictMono T := by
   intro a b hab
@@ -107,23 +112,24 @@ theorem strictMono (T : SkewStandardYoungTableau inner outer) : StrictMono T := 
       T.col_strict hab.le).2 h
   · exact T.row_strict a b h ((Prod.lt_iff.mp hab).resolve_left fun h' => h'.1.ne h).2
 
-/-- The zero-indexed **descents** of a standard skew tableau `T`: the labels `i` such that the
-cell labelled `i + 1` lies in a row strictly below the row of the cell labelled `i`. This is the
-descent set `TauCeti.descentSet` of the word of rows of the cells labelled `0, 1, …`, read in the
-dual order. -/
+/-- The zero-indexed *descents* of a standard skew tableau {lean}`T`: the labels $`i` such that the
+cell labelled $`i + 1` lies in a row strictly below the row of the cell labelled $`i`. This is the
+descent set {name}`TauCeti.descentSet` of the word of rows of the cells labelled $`0, 1, \ldots`,
+read in the dual order. -/
 def descents (T : SkewStandardYoungTableau inner outer) : Finset ℕ :=
   descentSet fun k => OrderDual.toDual (T.labeling.symm k).val.1
 
-/-- A label `i` is a descent of `T` exactly when `i + 1` is a label and the cell labelled `i + 1`
-lies in a row strictly below the row of the cell labelled `i`. -/
+/-- A label {lean}`i` is a descent of {lean}`T` exactly when $`i + 1` is a label and the cell
+labelled $`i + 1` lies in a row strictly below the row of the cell labelled {lean}`i`. -/
 @[simp]
 theorem mem_descents {T : SkewStandardYoungTableau inner outer} {i : ℕ} :
     i ∈ T.descents ↔ ∃ h : i + 1 < outer.card - inner.card,
       (T.labeling.symm ⟨i, by omega⟩).val.1 < (T.labeling.symm ⟨i + 1, h⟩).val.1 := by
   simp only [descents, mem_descentSet, OrderDual.toDual_lt_toDual]
 
-/-- For consecutive labels `i` and `j = i + 1`, `i` is a descent of `T` exactly when the cell
-labelled `j` lies in a row strictly below the row of the cell labelled `i`. -/
+/-- For consecutive labels {lean}`i` and $`j = i + 1`, {lean}`i` is a descent of {lean}`T` exactly
+when the cell labelled {lean}`j` lies in a row strictly below the row of the cell labelled
+{lean}`i`. -/
 theorem mem_descents_iff_labeling_symm (T : SkewStandardYoungTableau inner outer)
     {i j : Fin (outer.card - inner.card)} (hij : (j : ℕ) = i + 1) :
     (i : ℕ) ∈ T.descents ↔ (T.labeling.symm i).val.1 < (T.labeling.symm j).val.1 := by
@@ -219,9 +225,9 @@ private theorem injective_of_content_eq {T : SkewSemistandardYoungTableau inner 
   exact Subtype.ext (Finset.card_le_one.mp ha.le _ (Finset.mem_filter.mpr ⟨a.property, rfl⟩) _
     (Finset.mem_filter.mpr ⟨b.property, hab.symm⟩))
 
-/-- **A semistandard skew tableau of standard content is standard**: a skew tableau using each of
-the letters `0, …, |outer| - |inner| - 1` once, and no other letter, labels the skew cells
-bijectively by these letters, strictly increasing along rows as well as down columns. -/
+/-- *A semistandard skew tableau of standard content is standard*: a skew tableau using each of the
+letters $`0, \ldots, |\mathit{outer}| - |\mathit{inner}| - 1` once, and no other letter, labels the
+skew cells bijectively by these letters, strictly increasing along rows as well as down columns. -/
 noncomputable def ofSemistandard (T : SkewSemistandardYoungTableau inner outer)
     (hT : ⇑T.content = fun k => if k < outer.card - inner.card then 1 else 0) :
     SkewStandardYoungTableau inner outer where
@@ -252,8 +258,9 @@ theorem ofSemistandard_apply (T : SkewSemistandardYoungTableau inner outer)
 end OfSemistandard
 
 variable (inner outer) in
-/-- **The standard skew tableaux are the semistandard skew tableaux of standard content**: those
-using each of the letters `0, …, |outer| - |inner| - 1` once, and no other letter. -/
+/-- *The standard skew tableaux are the semistandard skew tableaux of standard content*: those using
+each of the letters $`0, \ldots, |\mathit{outer}| - |\mathit{inner}| - 1` once, and no other letter.
+-/
 noncomputable def toSemistandardEquiv : SkewStandardYoungTableau inner outer ≃
     {T : SkewSemistandardYoungTableau inner outer //
       ⇑T.content = fun k => if k < outer.card - inner.card then 1 else 0} where
@@ -427,8 +434,8 @@ theorem toSemistandard_botEquiv_symm_apply (T : StandardYoungTableau outer)
     ((botEquiv outer).symm T).toSemistandard c.val.1 c.val.2 = (T c).val := by
   rw [toSemistandard_apply _ ⟨c.val, by simp [c.property]⟩, botEquiv_symm_apply_val]
 
-/-- The row of a label in the straight tableau of `T` is the row of the cell of `T` with that
-label. -/
+/-- The row of a label in the straight tableau of {lean}`T` is the row of the cell of {lean}`T` with
+that label. -/
 private theorem rowIndex_botEquiv (T : SkewStandardYoungTableau ⊥ outer) (k : Fin outer.card)
     (k' : Fin (outer.card - (⊥ : YoungDiagram).card)) (hk : (k : ℕ) = k') :
     YoungTableau.rowIndex (botEquiv outer T).toTableau k = (T.labeling.symm k').val.1 := by
@@ -437,7 +444,7 @@ private theorem rowIndex_botEquiv (T : SkewStandardYoungTableau ⊥ outer) (k : 
   rw [YoungTableau.rowIndex_def]
   rfl
 
-/-- **The straight-shape comparison preserves the descents.** -/
+/-- *The straight-shape comparison preserves the descents.* -/
 @[simp]
 theorem descents_botEquiv (T : SkewStandardYoungTableau ⊥ outer) :
     (botEquiv outer T).descents = T.descents := by
@@ -449,7 +456,7 @@ theorem descents_botEquiv (T : SkewStandardYoungTableau ⊥ outer) :
     fun ⟨h, hlt⟩ => ⟨by omega, by rwa [rowIndex_botEquiv T _ _ rfl,
       rowIndex_botEquiv T _ _ rfl]⟩⟩
 
-/-- **The inverse straight-shape comparison preserves the descents.** -/
+/-- *The inverse straight-shape comparison preserves the descents.* -/
 @[simp]
 theorem descents_botEquiv_symm (T : StandardYoungTableau outer) :
     ((botEquiv outer).symm T).descents = T.descents := by
@@ -474,9 +481,9 @@ instance (μ : YoungDiagram) : Unique (SkewStandardYoungTableau μ μ) where
 
 end SkewStandardYoungTableau
 
-/-- **The Kostka number of standard content counts the standard tableaux**: the semistandard
-tableaux of shape `μ` using each of the letters `0, …, |μ| - 1` once, and no other letter, are the
-standard tableaux of shape `μ`. -/
+/-- *The Kostka number of standard content counts the standard tableaux*: the semistandard tableaux
+of shape {lean}`μ` using each of the letters $`0, \ldots, |\mu| - 1` once, and no other letter, are
+the standard tableaux of shape {lean}`μ`. -/
 theorem diagramKostkaNumber_eq_standardCount (μ : YoungDiagram) :
     diagramKostkaNumber μ (fun k => if k < μ.card then 1 else 0) = standardCount μ := by
   have hcard : μ.card - (⊥ : YoungDiagram).card = μ.card := by
@@ -493,8 +500,8 @@ theorem diagramKostkaNumber_eq_standardCount (μ : YoungDiagram) :
     (e.symm.trans (SkewStandardYoungTableau.toSemistandardEquiv ⊥ μ).symm).trans
       (SkewStandardYoungTableau.botEquiv μ)
 
-/-- **The Kostka number at the partition `(1ⁿ)` counts the standard tableaux**: `K_{μ (1ⁿ)}` is the
-number of standard Young tableaux of the shape of `μ`. -/
+/-- *The Kostka number at the partition $`(1^n)` counts the standard tableaux*: $`K_{\mu (1^n)}` is
+the number of standard Young tableaux of the shape of {lean}`μ`. -/
 @[simp]
 theorem kostkaNumber_ones {n : ℕ} (μ : n.Partition) :
     kostkaNumber μ (Nat.Partition.ones n) = standardCount (YoungDiagram.ofPartition μ) := by

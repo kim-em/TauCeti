@@ -9,27 +9,31 @@ public import TauCeti.Computability.Enumeration.Serialization
 public import TauCeti.Computability.RecursiveIn
 public import TauCeti.Data.Nat.Bit.Indices
 import TauCeti.Computability.Primrec.FiniteSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removing pauses from serialized enumerations
 
-The cardinality clock of a finite-stage enumeration sends `n` to the first stage containing
-at least `n` elements, if there is one. For increasing stages the clock is total precisely
+The cardinality clock of a finite-stage enumeration sends $`n` to the first stage containing
+at least $`n` elements, if there is one. For increasing stages the clock is total precisely
 when the limit is infinite. When the source starts empty and has at most one entry per
 transition, reading it at the cardinality clock removes pauses without dropping any stage
 contents or changing the order of entry.
 
-The partial cardinality search is computable in any oracles that compute the binary stage
-codes. Every infinite c.e. set has a computable presentation with exactly one new element
-per transition (`exists_unpaused_stages`).
+The partial cardinality search is computable in any oracles that compute the binary stage codes.
+Every infinite c.e. set has a computable presentation with exactly one new element per transition
+({forward (full := TauCeti.Enumeration.exists_unpaused_stages)}`exists_unpaused_stages`).
 
-For an empty-start serialized enumeration, `entryAt` returns each element at its unique
-discovery position and diverges at positions beyond the entries of a finite limit.
-A primitive-recursive compiler turns an ordinary c.e. index into a program for this search.
+For an empty-start serialized enumeration, {forward (full := TauCeti.Enumeration.entryAt)}`entryAt`
+returns each element at its unique discovery position and diverges at positions beyond the entries
+of a finite limit. A primitive-recursive compiler turns an ordinary c.e. index into a program for
+this search.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter II.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter II.1.
 -/
 
 public section
@@ -38,7 +42,7 @@ namespace TauCeti.Enumeration
 
 variable {α : Type*}
 
-/-- The first stage with at least `n` elements, undefined if no stage reaches that size. -/
+/-- The first stage with at least {lean}`n` elements, undefined if no stage reaches that size. -/
 def stageAtCard (A : ℕ → Finset α) (n : ℕ) : Part ℕ :=
   Nat.rfind fun s => Part.some (decide (n ≤ (A s).card))
 
@@ -70,8 +74,8 @@ theorem cardClock_mem_stageAtCard {A : ℕ → Finset α} (hA : Monotone A)
   let H := (stageLimit_infinite_iff hA).mp hInf n
   exact ⟨Nat.find_spec H, fun _ ht => Nat.lt_of_not_ge (Nat.find_min H ht)⟩
 
-/-- By stage `s` the cardinality clock for `n` has rung exactly when the source has at least
-`n` elements. -/
+/-- By stage {lean}`s` the cardinality clock for {lean}`n` has rung exactly when the source has at
+least {lean}`n` elements. -/
 theorem cardClock_le_iff {A : ℕ → Finset α} (hA : Monotone A)
     (hInf : (stageLimit A).Infinite) {n s : ℕ} :
     cardClock A hA hInf n ≤ s ↔ n ≤ (A s).card := by
@@ -131,7 +135,7 @@ theorem monotone_unpausedStage {A : ℕ → Finset α} (hA : Monotone A)
     (hInf : (stageLimit A).Infinite) : Monotone (unpausedStage A hA hInf) :=
   hA.comp (monotone_cardClock hA hInf)
 
-/-- At unpaused stage `n` exactly `n` elements have entered. -/
+/-- At unpaused stage {lean}`n` exactly {lean}`n` elements have entered. -/
 theorem card_unpausedStage [DecidableEq α] {A : ℕ → Finset α} (hA : Monotone A)
     (hzero : A 0 = ∅) (hstep : ∀ s, (fresh A s).card ≤ 1)
     (hInf : (stageLimit A).Infinite) (n : ℕ) : (unpausedStage A hA hInf n).card = n :=
@@ -215,8 +219,8 @@ theorem computableIn_unpausedStage {ι : Type*} [Primcodable ι] {O : Set (ℕ �
     ComputableIn₂ O fun i n => Finset.equivBitIndices.symm (unpausedStage (A i) (hm i) (hi i) n) :=
   hA.comp (ComputableIn.fst.pair (computableIn_cardClock hA hm hi))
 
-/-- The entry at position `n` (counted from zero) of an empty-start serialized enumeration.
-Wait for an entry at a transition with exactly `n` elements already present. -/
+/-- The entry at position {lean}`n` (counted from zero) of an empty-start serialized enumeration.
+Wait for an entry at a transition with exactly {lean}`n` elements already present. -/
 def entryAt (A : ℕ → Finset ℕ) (n : ℕ) : Part ℕ :=
   Nat.rfindOpt fun s =>
     if (A s).card = n then
@@ -238,7 +242,7 @@ private theorem leastBitIndex_fresh_eq_some {A : ℕ → Finset ℕ} {s x : ℕ}
   rw [Nat.leastBitIndex_eq_some_iff, Equiv.apply_symm_apply]
   exact ⟨And.left, fun hx => ⟨hx, fun _ hy => (Finset.card_le_one_iff.mp hstep hx hy).le⟩⟩
 
-/-- An entry is the `n`th discovery exactly when it enters with `n` elements already
+/-- An entry is the {lean}`n`th discovery exactly when it enters with {lean}`n` elements already
 present. A transition can have an empty fresh set, in which case the search continues. -/
 theorem mem_entryAt {A : ℕ → Finset ℕ} (hA : Monotone A)
     (hstep : ∀ s, (fresh A s).card ≤ 1) {n x : ℕ} :
@@ -275,8 +279,8 @@ theorem mem_entryAt {A : ℕ → Finset ℕ} (hA : Monotone A)
         ((leastBitIndex_fresh_eq_some (hstep s)).mpr hx))
     exact hyx ▸ hy
 
-/-- The search for entry `n` halts exactly when the source reaches a size greater than
-`n`. In particular, there is no result at or above the size of a finite limit. -/
+/-- The search for entry {lean}`n` halts exactly when the source reaches a size greater than
+{lean}`n`. In particular, there is no result at or above the size of a finite limit. -/
 theorem entryAt_dom {A : ℕ → Finset ℕ} (hA : Monotone A) (hzero : A 0 = ∅)
     (hstep : ∀ s, (fresh A s).card ≤ 1) (n : ℕ) :
     (entryAt A n).Dom ↔ ∃ s, n < (A s).card := by
@@ -318,8 +322,8 @@ theorem existsUnique_mem_entryAt_iff {A : ℕ → Finset ℕ} (hA : Monotone A) 
     rw [unique_entry_stage hA hxt hs] at ht
     exact ht.symm
 
-/-- Searching for the `n`th entry is relatively computable, uniformly in the cardinality
-and the source parameter. Termination is governed by `entryAt_dom`. -/
+/-- Searching for the $`n`th entry is relatively computable, uniformly in the cardinality
+and the source parameter. Termination is governed by {name}`entryAt_dom`. -/
 theorem recursiveIn_entryAt {ι : Type*} [Primcodable ι] {O : Set (ℕ →. ℕ)}
     {A : ι → ℕ → Finset ℕ}
     (hA : ComputableIn₂ O fun i s => Finset.equivBitIndices.symm (A i s)) :

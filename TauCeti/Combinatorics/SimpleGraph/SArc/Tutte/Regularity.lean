@@ -8,24 +8,28 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.SArc
 import TauCeti.Combinatorics.SimpleGraph.SArc.Card
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `s`-arc-regularity of connected cubic graphs
+# $`s`-arc-regularity of connected cubic graphs
 
-For a connected cubic graph that is `s`-arc-transitive for `s ≥ 1` and not `(s + 1)`-arc-transitive,
-the pointwise stabilizer of every `s`-arc is trivial (`s`-arc-regularity). In particular, at the
-maximal `t` given by `SimpleGraph.exists_maximal_isSArcTransitive`, the stabilizer of every
-`t`-arc in a connected cubic graph is trivial when `t ≥ 1`.
+For a connected cubic graph that is $`s`-arc-transitive for $`s \ge 1` and not
+$`(s + 1)`-arc-transitive, the pointwise stabilizer of every $`s`-arc is trivial
+($`s`-arc-regularity). In particular, at the maximal $`t` given by
+{name}`SimpleGraph.exists_maximal_isSArcTransitive`, the stabilizer of every $`t`-arc in a connected
+cubic graph is trivial when $`t \ge 1`.
 
 ## Main results
 
-* `SimpleGraph.sArcStabilizer_eq_bot`: a connected cubic `s`-arc-transitive graph that is not
-  `(s + 1)`-arc-transitive is `s`-arc-regular for `s ≥ 1`.
+* {forward}`SimpleGraph.sArcStabilizer_eq_bot`: a connected cubic $`s`-arc-transitive graph that is
+  not $`(s + 1)`-arc-transitive is $`s`-arc-regular for $`s \ge 1`.
 
 ## References
 
-* W. T. Tutte, *A family of cubical graphs*, Proc. Cambridge Philos. Soc. 43 (1947), 459–474.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, Chapter 18
+* W. T. Tutte, _A family of cubical graphs_, Proc. Cambridge Philos. Soc. 43 (1947), 459–474.
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Chapter 18
   (Propositions 18.1–18.2, pp. 139–141).
 -/
 
@@ -134,8 +138,8 @@ private theorem step_arc_fixed [G.LocallyFinite] (h3 : G.IsRegularOfDegree 3) {s
       (motive := fun k => φ (Fin.snoc (α := fun _ => V) b v k) = Fin.snoc (α := fun _ => V) b v k)
       (by simp [hφv]) (fun j => by simp [hφb]) i.succ
 
-/-- A connected cubic `s`-arc-transitive graph that is not `(s + 1)`-arc-transitive is
-`s`-arc-regular for `s ≥ 1`. -/
+/-- A connected cubic {lean}`s`-arc-transitive graph that is not $`(s + 1)`-arc-transitive is
+{lean}`s`-arc-regular for $`s \ge 1`. -/
 theorem sArcStabilizer_eq_bot [G.LocallyFinite] (hG : G.Connected)
     (h3 : G.IsRegularOfDegree 3) {s : ℕ} (hs1 : 1 ≤ s) (hs : G.IsSArcTransitive s)
     (hns : ¬ G.IsSArcTransitive (s + 1)) (a : G.sArcs s) : G.sArcStabilizer a = ⊥ := by

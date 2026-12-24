@@ -17,24 +17,27 @@ import TauCeti.Combinatorics.SimpleGraph.Degree
 import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 import Mathlib.GroupTheory.PGroup
 import Mathlib.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tutte's 5-arc theorem
 
-A finite connected cubic `s`-arc-transitive simple graph has `s ≤ 5`.
+A finite connected cubic $`s`-arc-transitive simple graph has $`s \le 5`.
 
 ## Main results
 
-* `SimpleGraph.le_five_of_isSArcTransitive`: **Tutte's 5-arc theorem**.
+* {forward}`SimpleGraph.le_five_of_isSArcTransitive`: *Tutte's 5-arc theorem*.
 
 ## References
 
-* W. T. Tutte, *A family of cubical graphs*, Proc. Cambridge Philos. Soc. 43 (1947), 459–474.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, Theorem 18.6,
+* W. T. Tutte, _A family of cubical graphs_, Proc. Cambridge Philos. Soc. 43 (1947), 459–474.
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Theorem 18.6,
   p. 143.
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Theorem 4.3.3, p. 64.
-* C. E. Praeger, *Finite symmetric graphs*, in L. W. Beineke, R. J. Wilson (eds.), *Topics in
+* C. E. Praeger, _Finite symmetric graphs_, in L. W. Beineke, R. J. Wilson (eds.), *Topics in
   Algebraic Graph Theory*, Cambridge University Press, 2004, Theorem 2.3, p. 182.
 -/
 
@@ -371,7 +374,7 @@ private theorem segStab_two_normal_in_vertex [G.LocallyFinite] (h3 : G.IsRegular
     rw [RelIso.mul_apply, RelIso.mul_apply, hfix_all _ hadj']
     exact g.apply_symm_apply _
 
-/-! ### Involution generators and the `m = 4, s = 7` obstruction -/
+/-! ### Involution generators and the $`m = 4, s = 7` obstruction -/
 
 private theorem segStab_eq_closure_base [Finite V] [G.LocallyFinite]
     (hG : G.Connected) (h3 : G.IsRegularOfDegree 3) {s : ℕ} (hs6 : 6 ≤ s)
@@ -1111,8 +1114,8 @@ end ShuntData
 
 public section
 
-/-- **Tutte's 5-arc theorem** (Biggs, Theorem 18.6; Godsil–Royle, Theorem 4.3.3; Praeger,
-Theorem 2.3). A finite connected cubic `s`-arc-transitive simple graph has `s ≤ 5`. -/
+/-- *Tutte's 5-arc theorem* (Biggs, Theorem 18.6; Godsil–Royle, Theorem 4.3.3; Praeger,
+Theorem 2.3). A finite connected cubic {lean}`s`-arc-transitive simple graph has $`s \le 5`. -/
 theorem le_five_of_isSArcTransitive [Finite V] [G.LocallyFinite] (hG : G.Connected)
     (h3 : G.IsRegularOfDegree 3) {s : ℕ} (hs : G.IsSArcTransitive s) : s ≤ 5 := by
   have : Nonempty V := hG.nonempty

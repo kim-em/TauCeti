@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clusters of marks in a cyclic word
 
-A set of marked positions in `ZMod N` has clusters of depth `j` if a mark either has no mark
-within the preceding `j` positions, or has one at distance `e ≤ j` and no other within the
-preceding `e + j` positions. When `2 * j < N`, all the backwards distances tested are shorter
-than a full turn. We give a criterion in terms of the number of marks in each window of the
+A set of marked positions in {forward_lean}`ZMod N` has clusters of depth $`j` if a mark either has
+no mark within the preceding $`j` positions, or has one at distance $`e \le j` and no other within
+the preceding $`e + j` positions. When $`2 \cdot j < N`, all the backwards distances tested are
+shorter than a full turn. We give a criterion in terms of the number of marks in each window of the
 integer lift of the word; it applies without choosing a cut in the cycle.
 -/
 
@@ -24,20 +27,20 @@ namespace Set
 
 variable {N j L : ℕ} {S T : Set (ZMod N)}
 
-/-- If a mark at `i` has a preceding mark at distance `e` with `0 < e ≤ j`, any mark at a
-positive backwards distance at most `e + j` must be that same predecessor. -/
+/-- If a mark at $`i` has a preceding mark at distance $`e` with $`0 < e \le j`, any mark at a
+positive backwards distance at most $`e + j` must be that same predecessor. -/
 def HasMarkClusters (S : Set (ZMod N)) (j : ℕ) : Prop :=
   ∀ i ∈ S, ∀ e : ℕ, 0 < e → e ≤ j → i - e ∈ S →
     ∀ d : ℕ, 0 < d → d ≤ e + j → i - d ∈ S → d = e
 
-/-- Unfolds `Set.HasMarkClusters` to its defining condition. -/
+/-- Unfolds {name}`Set.HasMarkClusters` to its defining condition. -/
 theorem hasMarkClusters_def : S.HasMarkClusters j ↔
     ∀ i ∈ S, ∀ e : ℕ, 0 < e → e ≤ j → i - e ∈ S →
       ∀ d : ℕ, 0 < d → d ≤ e + j → i - d ∈ S → d = e :=
   Iff.rfl
 
-/-- Uses a mark at `i` and a marked predecessor at distance `e ≤ j` to identify any marked
-predecessor within distance `e + j`. -/
+/-- Uses a mark at {lean}`i` and a marked predecessor at distance $`e \le j` to identify any marked
+predecessor within distance $`e + j`. -/
 theorem HasMarkClusters.eq (h : S.HasMarkClusters j) {i : ZMod N} (hi : i ∈ S) {d e : ℕ}
     (he : 0 < e) (hej : e ≤ j) (hem : i - e ∈ S) (hd : 0 < d) (hdj : d ≤ e + j)
     (hdm : i - d ∈ S) : d = e :=
@@ -49,7 +52,7 @@ theorem hasMarkClusters_empty : (∅ : Set (ZMod N)).HasMarkClusters j :=
   fun _ hi ↦ hi.elim
 
 /-- At most one mark gives clusters of every depth below the period. The bound on the depth is
-needed: for `N = 1` a single mark is its own predecessor at every distance. -/
+needed: for $`N = 1` a single mark is its own predecessor at every distance. -/
 theorem HasMarkClusters.of_subsingleton (hS : S.Subsingleton) (hj : j < N) :
     S.HasMarkClusters j := by
   intro i hi e he hej hem
@@ -57,7 +60,7 @@ theorem HasMarkClusters.of_subsingleton (hS : S.Subsingleton) (hj : j < N) :
   have hdvd : N ∣ e := (ZMod.natCast_eq_zero_iff e N).1 h0
   exact absurd (Nat.le_of_dvd he hdvd) (by omega)
 
-/-- Each marked position is either isolated from its preceding `j` positions or has a unique
+/-- Each marked position is either isolated from its preceding {lean}`j` positions or has a unique
 marked predecessor within the enlarged window. -/
 theorem hasMarkClusters_iff : S.HasMarkClusters j ↔
     ∀ i ∈ S, (∀ e : ℕ, 0 < e → e ≤ j → i - e ∉ S) ∨
@@ -80,8 +83,8 @@ theorem hasMarkClusters_iff : S.HasMarkClusters j ↔
 theorem HasMarkClusters.mono (h : S.HasMarkClusters j) (hTS : T ⊆ S) : T.HasMarkClusters j :=
   fun i hi e he hej hem d hd hdj hdm ↦ h i (hTS hi) e he hej (hTS hem) d hd hdj (hTS hdm)
 
-/-- If every window of `L` consecutive integer positions contains at most two marks, a marked
-position cannot have two distinct marked predecessors at positive distances less than `L`. -/
+/-- If every window of {lean}`L` consecutive integer positions contains at most two marks, a marked
+position cannot have two distinct marked predecessors at positive distances less than {lean}`L`. -/
 theorem eq_of_sub_mem_of_encard_window_le_two
     (h : ∀ k : ℤ, {i ∈ Ico k (k + L) | (i : ZMod N) ∈ S}.encard ≤ 2)
     {i : ZMod N} (hi : i ∈ S) {d e : ℕ} (hd : 0 < d) (he : 0 < e) (hdL : d < L) (heL : e < L)
@@ -103,8 +106,8 @@ theorem eq_of_sub_mem_of_encard_window_le_two
   have hbad : (3 : ℕ∞) ≤ 2 := hthree ▸ hle.trans (h k)
   exact (by decide : ¬ (3 : ℕ∞) ≤ 2) hbad
 
-/-- At most two marks in every `L`-position window gives clusters of depth `j` if the current
-position and its preceding `2 * j` positions fit in a window. -/
+/-- At most two marks in every {lean}`L`-position window gives clusters of depth {lean}`j` if the
+current position and its preceding $`2 \cdot j` positions fit in a window. -/
 theorem HasMarkClusters.of_encard_window_le_two
     (h : ∀ k : ℤ, {i ∈ Ico k (k + L) | (i : ZMod N) ∈ S}.encard ≤ 2) (hj : 2 * j < L) :
     S.HasMarkClusters j :=

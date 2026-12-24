@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Computability.Jump.Basic
 import TauCeti.Computability.RecursiveIn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totalizing partial oracle computations in the Turing jump
 
-Let `f : α →. β` be a partial function between primitive-codable types that is recursive in the
-set oracle `Z.oracle`. The jump `Z.jump` decides the halting domain `{a | (f a).Dom}`, while `Z`
-itself reduces to `Z.jump`. Combining a `Z.jump`-computable guard with `Nat.RecursiveIn.cond`,
-which evaluates only the selected branch, totalizes `f` relative to `Z.jump` as the option-valued
-function `fun a => (f a).toOption`: it returns `some y` when `y ∈ f a` and `none` when `f a`
-diverges.
+Let $`f : \alpha \rightharpoonup \beta` be a partial function between primitive-codable types that
+is recursive in the set oracle {name}`Set.oracle` of $`Z`. The jump {name}`Set.jump` of $`Z` decides
+the halting domain $`\{a \mid \operatorname{Dom}(f(a))\}`, while $`Z` itself reduces to
+{name}`Set.jump` of $`Z`. Combining a {name}`Set.jump` of $`Z`-computable guard with
+{name}`Nat.RecursiveIn.cond`, which evaluates only the selected branch, totalizes $`f` relative to
+{name}`Set.jump` of $`Z` as the option-valued function $`a \mapsto \operatorname{toOption}(f(a))`:
+it returns {forward_lean}`some y` when $`y \in f a` and {name}`none` when $`f(a)` diverges.
 
 Specializing to unrelativized partial recursive functions and c.e. predicates shows that every jump
-`Z.jump` (in particular `(∅ : Set ℕ).jump`) computes `(f a).toOption` for `Partrec f` and decides
-every `REPred` predicate. This is the effective search-and-branch primitive used in `∅'`-computable
-finite-extension constructions.
+{name}`Set.jump` of $`Z` (in particular {lean}`(∅ : Set ℕ).jump`) computes {name}`Part.toOption` of
+$`f(a)` for {name}`Partrec` $`f` and decides every {name}`REPred` predicate. This is the effective
+search-and-branch primitive used in $`\emptyset'`-computable finite-extension constructions.
 
 ## Main results
 
-* `RecursiveIn.computableIn_jump_toOption`: if `f` is recursive in `Z.oracle`, then
-  `fun a => (f a).toOption` is total computable in `Z.jump.oracle`.
-* `RecursiveIn.computableIn_jump_dom`: if `f` is recursive in `Z.oracle`, then `Z.jump.oracle`
-  decides `(f a).Dom`.
-* `Partrec.computableIn_jump_toOption`, `Partrec.computableIn_jump_dom`: unrelativized forms for
-  partial recursive functions relative to any jump `Z.jump`.
-* `REPred.computableIn_jump`: every jump `Z.jump` decides every c.e. predicate on a
-  primitive-codable type.
+* {forward}`RecursiveIn.computableIn_jump_toOption`: if $`f` is recursive in {name}`Set.oracle` of
+  $`Z`, then the function sending $`a` to {name}`Part.toOption` of $`f(a)` is total computable in
+  {name}`Set.oracle` of {name}`Set.jump` of $`Z`.
+* {forward}`RecursiveIn.computableIn_jump_dom`: if $`f` is recursive in {name}`Set.oracle` of $`Z`,
+  then {name}`Set.oracle` of {name}`Set.jump` of $`Z` decides {name}`Part.Dom` of $`f(a)`.
+* {forward}`Partrec.computableIn_jump_toOption`, {forward}`Partrec.computableIn_jump_dom`:
+  unrelativized forms for partial recursive functions relative to any jump {name}`Set.jump` of $`Z`.
+* {forward}`REPred.computableIn_jump`: every jump {name}`Set.jump` of $`Z` decides every c.e.
+  predicate on a primitive-codable type.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.2.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.2.
 -/
 
 public section
@@ -45,9 +50,9 @@ open Encodable
 
 namespace RecursiveIn
 
-/-- **Totalizing in the jump.** If `f : α →. β` is recursive in `Z.oracle`, then its option-valued
-totalization `fun a => (f a).toOption` is computable in `Z.jump.oracle`: query `Z.jump` to decide
-whether `f a` halts, and evaluate `f a` only when it does. -/
+/-- *Totalizing in the jump.* If {lean}`f : α →. β` is recursive in {lean}`Z.oracle`, then its
+option-valued totalization {lean}`fun a => (f a).toOption` is computable in {lean}`Z.jump.oracle`:
+query {lean}`Z.jump` to decide whether $`f(a)` halts, and evaluate $`f(a)` only when it does. -/
 theorem computableIn_jump_toOption {α β : Type*} [Primcodable α] [Primcodable β]
     {Z : Set ℕ} {f : α →. β} [∀ a, Decidable (f a).Dom] (hf : RecursiveIn {Z.oracle} f) :
     ComputableIn {Z.jump.oracle} fun a => (f a).toOption := by
@@ -87,8 +92,8 @@ theorem computableIn_jump_toOption {α β : Type*} [Primcodable α] [Primcodable
       have hto : (f a).toOption = none := Part.toOption_eq_none_iff.2 ha
       simp [hFn, hto]
 
-/-- **Deciding relative halting domains in the jump.** If `f : α →. β` is recursive in `Z.oracle`,
-then `Z.jump.oracle` computes `fun a => decide (f a).Dom`. -/
+/-- *Deciding relative halting domains in the jump.* If {lean}`f : α →. β` is recursive in
+{lean}`Z.oracle`, then {lean}`Z.jump.oracle` computes {lean}`fun a => decide (f a).Dom`. -/
 theorem computableIn_jump_dom {α β : Type*} [Primcodable α] [Primcodable β]
     {Z : Set ℕ} {f : α →. β} [DecidablePred fun a => (f a).Dom]
     (hf : RecursiveIn {Z.oracle} f) :
@@ -100,14 +105,15 @@ end RecursiveIn
 
 namespace Partrec
 
-/-- Every jump `Z.jump` computes the option-valued totalization `fun a => (f a).toOption` of a
-partial recursive function `f`. -/
+/-- Every jump {lean}`Z.jump` computes the option-valued totalization
+{lean}`fun a => (f a).toOption` of a partial recursive function {lean}`f`. -/
 theorem computableIn_jump_toOption {α β : Type*} [Primcodable α] [Primcodable β]
     {f : α →. β} [∀ a, Decidable (f a).Dom] (hf : Partrec f) (Z : Set ℕ) :
     ComputableIn {Z.jump.oracle} fun a => (f a).toOption :=
   hf.recursiveIn.computableIn_jump_toOption
 
-/-- Every jump `Z.jump` decides the halting domain of a partial recursive function `f`. -/
+/-- Every jump {lean}`Z.jump` decides the halting domain of a partial recursive function {lean}`f`.
+-/
 theorem computableIn_jump_dom {α β : Type*} [Primcodable α] [Primcodable β]
     {f : α →. β} [DecidablePred fun a => (f a).Dom] (hf : Partrec f) (Z : Set ℕ) :
     ComputableIn {Z.jump.oracle} fun a => decide (f a).Dom :=
@@ -117,7 +123,7 @@ end Partrec
 
 namespace REPred
 
-/-- Every jump `Z.jump` decides every c.e. predicate on a primitive-codable type. -/
+/-- Every jump {lean}`Z.jump` decides every c.e. predicate on a primitive-codable type. -/
 theorem computableIn_jump {α : Type*} [Primcodable α] {p : α → Prop} [DecidablePred p]
     (hp : REPred p) (Z : Set ℕ) :
     ComputableIn {Z.jump.oracle} fun a => decide (p a) := by

@@ -8,55 +8,62 @@ module
 public import Mathlib.MeasureTheory.Constructions.SimpleGraph
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import TauCeti.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of individual simple graphs and of relabelling
 
-Mathlib equips `SimpleGraph V` with the sigma-algebra induced by all adjacency coordinates. When
-`V` is countable, an individual graph is measurable because its edge set is a measurable point in
-the countable product space. This supplies the discrete integration API for finite random graphs.
+Mathlib equips {forward_lean}`SimpleGraph V` with the sigma-algebra induced by all adjacency
+coordinates. When $`V` is countable, an individual graph is measurable because its edge set is a
+measurable point in the countable product space. This supplies the discrete integration API for
+finite random graphs.
 
 Each adjacency coordinate of a graph pulled back along a map of vertex types is a single
 adjacency coordinate of the source graph, so the pullback is measurable with no hypothesis on
 either vertex type. This is what lets a random graph be restricted to a window of labels: the
-window `SimpleGraph.restrictFin` is the special case along `Fin.val`.
+window {name}`SimpleGraph.restrictFin` is the special case along {name}`Fin.val`.
 
-For graphs on `ℕ` the windows carve out the *window cylinders*, the events that a prescribed
-finite window occurs. Two cylinders meet in a cylinder, and every adjacency coordinate is read
-off a long enough window, so the cylinders are a π-system generating the sigma-algebra. That is
-the test family for the two standard reductions on infinite graphs: a finite measure is
-determined by its values on cylinders, and a family of probability measures is measurable once
-its cylinder masses are.
+For graphs on $`\mathbb{N}` the windows carve out the _window cylinders_, the events that a
+prescribed finite window occurs. Two cylinders meet in a cylinder, and every adjacency coordinate is
+read off a long enough window, so the cylinders are a π-system generating the sigma-algebra. That is
+the test family for the two standard reductions on infinite graphs: a finite measure is determined
+by its values on cylinders, and a family of probability measures is measurable once its cylinder
+masses are.
 
 ## Main definitions
 
-* `SimpleGraph.restrictFinCylinders` — the window cylinders of graphs on `ℕ`.
+* {forward}`SimpleGraph.restrictFinCylinders` — the window cylinders of graphs on $`\mathbb{N}`.
 
 ## Main results
 
-* `SimpleGraph.instMeasurableSingletonClass` — singletons of graphs on a countable vertex type are
-  measurable;
-* `SimpleGraph.measurableSet_Iic` — on a countable vertex type, the subgraphs of a fixed graph
-  form a measurable set;
-* `SimpleGraph.measurable_comap` — pulling back along a map of vertex types is measurable;
-* `SimpleGraph.measurable_restrictFin` — taking a window is measurable;
-* `SimpleGraph.measurable_compl` — taking the complement is measurable;
-* `SimpleGraph.measurable_mem_edgeSet_apply` and `SimpleGraph.measurable_mem_edgeSet` — reading
-  the edge indicator of one pair, or of all pairs, is measurable;
-* `SimpleGraph.measurable_fromEdgeSet_setOf` — the graph spanned by a family of truth values
-  indexed by the pairs depends measurably on the family;
-* `SimpleGraph.isPiSystem_restrictFinCylinders` and
-  `SimpleGraph.generateFrom_restrictFinCylinders` — the window cylinders are a π-system
-  generating the sigma-algebra on `SimpleGraph ℕ`;
-* `SimpleGraph.measure_ext_of_map_restrictFin` — a finite measure on `SimpleGraph ℕ` is
-  determined by the laws of its finite windows.
+* {forward}`SimpleGraph.instMeasurableSingletonClass` — singletons of graphs on a countable vertex
+  type are measurable;
+* {forward}`SimpleGraph.measurableSet_Iic` — on a countable vertex type, the subgraphs of a fixed
+  graph form a measurable set;
+* {forward}`SimpleGraph.measurable_comap` — pulling back along a map of vertex types is measurable;
+* {forward}`SimpleGraph.measurable_restrictFin` — taking a window is measurable;
+* {forward}`SimpleGraph.measurable_compl` — taking the complement is measurable;
+* {forward}`SimpleGraph.measurable_mem_edgeSet_apply` and
+  {forward}`SimpleGraph.measurable_mem_edgeSet` — reading the edge indicator of one pair, or of all
+  pairs, is measurable;
+* {forward}`SimpleGraph.measurable_fromEdgeSet_setOf` — the graph spanned by a family of truth
+  values indexed by the pairs depends measurably on the family;
+* {forward}`SimpleGraph.isPiSystem_restrictFinCylinders` and
+  {forward}`SimpleGraph.generateFrom_restrictFinCylinders` — the window cylinders are a π-system
+  generating the sigma-algebra on {lean}`SimpleGraph ℕ`;
+* {forward}`SimpleGraph.measure_ext_of_map_restrictFin` — a finite measure on {lean}`SimpleGraph ℕ`
+  is determined by the laws of its finite windows.
 
 ## Reference
 
-* C. Freer, `cameronfreer/graphon` at commit
-  `6eccca5bbe5c9df46d7129bf59575b8b9b1d6699`, Apache-2.0, `Graphon/SamplingLaw.lean`. The
-  instance is adapted from its measurable singleton instance; the proof here goes through
-  Mathlib's `SimpleGraph.measurableEmbedding_edgeSet`.
+* C. Freer, [cameronfreer/graphon](https://github.com/cameronfreer/graphon) at commit
+  [6eccca5bbe5c9df46d7129bf59575b8b9b1d6699](https://github.com/cameronfreer/graphon/tree/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699),
+  Apache-2.0,
+  [Graphon/SamplingLaw.lean](https://github.com/cameronfreer/graphon/blob/6eccca5bbe5c9df46d7129bf59575b8b9b1d6699/Graphon/SamplingLaw.lean).
+  The instance is adapted from its measurable singleton instance; the proof here goes through
+  Mathlib's {name}`SimpleGraph.measurableEmbedding_edgeSet`.
 -/
 
 public section
@@ -76,7 +83,7 @@ instance instMeasurableSingletonClass [Countable V] :
     exact MeasurableSet.singleton _
 
 /-- On a countable vertex type, the subgraphs of a fixed graph form a measurable set: a graph lies
-below `H` when none of the countably many non-edges of `H` is one of its edges. -/
+below {lean}`H` when none of the countably many non-edges of {lean}`H` is one of its edges. -/
 theorem measurableSet_Iic [Countable V] (H : SimpleGraph V) : MeasurableSet (Set.Iic H) := by
   have : Set.Iic H = {G | ∀ v w, G.Adj v w → H.Adj v w} := by
     ext G
@@ -143,8 +150,8 @@ theorem measurable_adjArray {V : Type*} :
 
 /-! ### Window cylinders -/
 
-/-- The **window cylinders** of graphs on `ℕ`: the events that the window spanned by the first
-`n` labels is a prescribed finite graph. -/
+/-- The *window cylinders* of graphs on $`\mathbb{N}`: the events that the window spanned by the
+first $`n` labels is a prescribed finite graph. -/
 def restrictFinCylinders : Set (Set (SimpleGraph ℕ)) :=
   {s | ∃ (n : ℕ) (H : SimpleGraph (Fin n)),
     s = (fun G : SimpleGraph ℕ => G.restrictFin n) ⁻¹' {H}}
@@ -154,7 +161,7 @@ theorem mem_restrictFinCylinders {s : Set (SimpleGraph ℕ)} :
     s ∈ restrictFinCylinders ↔ ∃ (n : ℕ) (H : SimpleGraph (Fin n)),
       s = (fun G : SimpleGraph ℕ => G.restrictFin n) ⁻¹' {H} := Iff.rfl
 
-/-- The event that the length-`n` window is `H` is a window cylinder. -/
+/-- The event that the length-{lean}`n` window is {lean}`H` is a window cylinder. -/
 theorem preimage_restrictFin_mem_restrictFinCylinders (n : ℕ) (H : SimpleGraph (Fin n)) :
     (fun G : SimpleGraph ℕ => G.restrictFin n) ⁻¹' {H} ∈ restrictFinCylinders := ⟨n, H, rfl⟩
 
@@ -165,7 +172,7 @@ theorem measurableSet_of_mem_restrictFinCylinders {s : Set (SimpleGraph ℕ)}
   obtain ⟨n, H, rfl⟩ := hs
   exact measurable_restrictFin n (measurableSet_singleton H)
 
-/-- **The window cylinders are a π-system.** Of two cylinders that meet, the one at the longer
+/-- *The window cylinders are a π-system.* Of two cylinders that meet, the one at the longer
 window is contained in the other, because the shorter window is a window of the longer one. -/
 theorem isPiSystem_restrictFinCylinders : IsPiSystem restrictFinCylinders := by
   -- The ordered case; the general case follows by symmetry.
@@ -188,9 +195,9 @@ theorem isPiSystem_restrictFinCylinders : IsPiSystem restrictFinCylinders := by
     rw [key hnm H' H hne]
     exact ⟨m, H, rfl⟩
 
-/-- **The window cylinders generate the sigma-algebra on infinite graphs.** Every adjacency
-coordinate is read off the window spanned by the first `max u v + 1` labels, and that window takes
-countably many values. -/
+/-- *The window cylinders generate the sigma-algebra on infinite graphs.* Every adjacency coordinate
+is read off the window spanned by the first {forward_lean}`max u v + 1` labels, and that window
+takes countably many values. -/
 theorem generateFrom_restrictFinCylinders :
     MeasurableSpace.generateFrom restrictFinCylinders =
       (inferInstance : MeasurableSpace (SimpleGraph ℕ)) := by
@@ -212,8 +219,9 @@ theorem generateFrom_restrictFinCylinders :
     simpa using measurable_iff_adj.1 hwin ⟨u, hu⟩ ⟨v, hv⟩
   simpa using measurable_iff_comap_le.1 hid
 
-/-- **A finite measure on the graphs on `ℕ` is determined by its windows**: two measures, the first
-finite, with the same law of the window on the first `n` labels for every `n`, are equal. -/
+/-- *A finite measure on the graphs on $`\mathbb{N}` is determined by its windows*: two measures,
+the first finite, with the same law of the window on the first $`n` labels for every $`n`, are
+equal. -/
 theorem measure_ext_of_map_restrictFin {μ ν : Measure (SimpleGraph ℕ)} [IsFiniteMeasure μ]
     (h : ∀ n, μ.map (·.restrictFin n) = ν.map (·.restrictFin n)) : μ = ν := by
   have hmass (n : ℕ) {s : Set (SimpleGraph (Fin n))} (hs : MeasurableSet s) :

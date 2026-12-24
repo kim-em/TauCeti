@@ -8,39 +8,47 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Quasirandom.Basic
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.CycleHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # C4 and EIG
 
-For a finite graph `G` on `n` vertices and a density `p ∈ [0, 1]`, this file proves the two
-implications between the `4`-cycle condition C4 and the eigenvalue condition EIG
-(`SimpleGraph.IsEig`) of Chung, Graham and Wilson, with explicit tolerances and with no regularity
-assumption on `G`. Both rest on the trace formula `hom(C₄, G) = ∑ᵢ λᵢ⁴`
-(`SimpleGraph.card_hom_cycleGraph_eq_sum_pow`) for the sorted adjacency eigenvalues
-`λ₁ ≥ ⋯ ≥ λₙ`.
+For a finite graph $`G` on $`n` vertices and a density $`p \in [0, 1]`, this file proves the two
+implications between the $`4`-cycle condition C4 and the eigenvalue condition EIG
+({name}`SimpleGraph.IsEig`) of Chung, Graham and Wilson, with explicit tolerances and with no
+regularity assumption on $`G`. Both rest on the trace formula
+$`\operatorname{hom}(C_4, G) = \sum_i \lambda_i^4`
+({name}`SimpleGraph.card_hom_cycleGraph_eq_sum_pow`) for the sorted adjacency eigenvalues
+$`\lambda_1 \ge \cdots \ge \lambda_n`.
 
-* EIG implies C4: the largest eigenvalue contributes at most `(p + δ)⁴ n⁴` to `∑ᵢ λᵢ⁴`, and the
-  others at most `δ² n² ∑ᵢ λᵢ² = δ² n² · 2|E| ≤ δ² n⁴`.
-* C4 implies EIG, under the standing edge-density hypothesis `p - δ ≤ t(K₂, G)`, where
-  `t(K₂, G) = homDensityFin ⊤ G = 2|E| / n²`: the largest eigenvalue is at least the average
-  degree `t(K₂, G) n` (`SimpleGraph.two_mul_card_edgeFinset_le_card_mul_largestEigenvalue`), so
-  `λ₁⁴ ≥ max(p - δ, 0)⁴ n⁴`, which is within `4δ n⁴` of `p⁴ n⁴`. Since `∑ᵢ λᵢ⁴ ≤ (p⁴ + δ) n⁴`,
-  every other eigenvalue has `λᵢ⁴ ≤ 5δ n⁴`, and `λ₁` itself lies within `(5δ)^(1/4) n` of `p n`.
-  The hypotheses force `δ ≥ 0` on a nonempty vertex type, so the junk value `0` of `Real.sqrt` at
-  a negative number never enters.
+* EIG implies C4: the largest eigenvalue contributes at most $`(p + \delta)^4 n^4` to
+  $`\sum_i \lambda_i^4`, and the others at most
+  $`\delta^2 n^2 \sum_i \lambda_i^2 = \delta^2 n^2 \cdot 2|E| \le \delta^2 n^4`.
+* C4 implies EIG, under the standing edge-density hypothesis $`p - \delta \le t(K_2, G)`, where
+  $`t(K_2, G) = \operatorname{homDensityFin}(\top, G) = 2|E| / n^2`: the largest eigenvalue is at
+  least the average degree $`t(K_2, G) n`
+  ({name}`SimpleGraph.two_mul_card_edgeFinset_le_card_mul_largestEigenvalue`), so
+  $`\lambda_1^4 \ge \max(p - \delta, 0)^4 n^4`, which is within $`4\delta n^4` of $`p^4 n^4`. Since
+  $`\sum_i \lambda_i^4 \le (p^4 + \delta) n^4`, every other eigenvalue has
+  $`\lambda_i^4 \le 5\delta n^4`, and $`\lambda_1` itself lies within $`(5\delta)^{1/4} n` of
+  $`p n`. The hypotheses force $`\delta \ge 0` on a nonempty vertex type, so the junk value $`0` of
+  {name}`Real.sqrt` at a negative number never enters.
 
 ## Main results
 
-* `SimpleGraph.homDensityFin_cycleGraph_four_le_of_isEig`: EIG with tolerance `δ` implies
-  `t(C₄, G) ≤ (p + δ)⁴ + δ²`.
-* `SimpleGraph.isEig_of_cycleGraph_four`: if `p - δ ≤ t(K₂, G)` and `t(C₄, G) ≤ p⁴ + δ`, then
-  `G` satisfies EIG with tolerance `(5δ)^(1/4)`, written `√(√(5δ))`.
+* {forward}`SimpleGraph.homDensityFin_cycleGraph_four_le_of_isEig`: EIG with tolerance $`\delta`
+  implies $`t(C_4, G) \le (p + \delta)^4 + \delta^2`.
+* {forward}`SimpleGraph.isEig_of_cycleGraph_four`: if $`p - \delta \le t(K_2, G)` and
+  $`t(C_4, G) \le p^4 + \delta`, then $`G` satisfies EIG with tolerance $`(5\delta)^{1/4}`, written
+  $`\sqrt{\sqrt{5\delta}}`.
 
 ## References
 
-* F. R. K. Chung, R. L. Graham and R. M. Wilson, *Quasi-random graphs*, Combinatorica **9**
+* F. R. K. Chung, R. L. Graham and R. M. Wilson, _Quasi-random graphs_, Combinatorica *9*
   (1989), 345–362.
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, proof of Theorem 3.1.1 (EIG implies C4, C4 implies EIG),
   pp. 98–99, Remark 3.1.19 and Lemma 3.1.20, p. 99.
 -/
@@ -54,9 +62,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- **EIG implies C4.** If `G` satisfies EIG with density `p` and tolerance `δ`, then the
-`4`-cycle homomorphism density satisfies `t(C₄, G) ≤ (p + δ)⁴ + δ²`. On the empty vertex type
-`t(C₄, G) = 0`. -/
+/-- *EIG implies C4.* If {lean}`G` satisfies EIG with density {lean}`p` and tolerance {lean}`δ`,
+then the $`4`-cycle homomorphism density satisfies $`t(C_4, G) \le (p + \delta)^4 + \delta^2`. On
+the empty vertex type $`t(C_4, G) = 0`. -/
 theorem homDensityFin_cycleGraph_four_le_of_isEig (G : SimpleGraph V) [DecidableRel G.Adj]
     {p : I} {δ : ℝ} (h : G.IsEig p δ) :
     homDensityFin (cycleGraph 4) G ≤ ((p : ℝ) + δ) ^ 4 + δ ^ 2 := by
@@ -99,19 +107,19 @@ theorem homDensityFin_cycleGraph_four_le_of_isEig (G : SimpleGraph V) [Decidable
 
 /-! ### C4 implies EIG
 
-The arithmetic of the tolerance is done for the eigenvalues scaled by `1 / n`: the largest one,
-`l`, satisfies `p - δ ≤ l` and `0 ≤ l` (it is at least the edge density), and the scaled fourth
-powers sum to at most `p⁴ + δ`. -/
+The arithmetic of the tolerance is done for the eigenvalues scaled by $`1 / n`: the largest one,
+$`l`, satisfies $`p - \delta \le l` and $`0 \le l` (it is at least the edge density), and the scaled
+fourth powers sum to at most $`p^4 + \delta`. -/
 
-/-- If `0 ≤ p`, `p - δ ≤ l` and `l⁴ ≤ p⁴ + δ`, then `δ ≥ 0`. -/
+/-- If $`0 \le p`, $`p - \delta \le l` and $`l^4 \le p^4 + \delta`, then $`\delta \ge 0`. -/
 private theorem nonneg_of_sub_le_of_pow_four_le {p δ l : ℝ} (hp₀ : 0 ≤ p) (hlp : p - δ ≤ l)
     (hl₄ : l ^ 4 ≤ p ^ 4 + δ) : 0 ≤ δ := by
   by_contra! hδ
   have := pow_lt_pow_left₀ (show p < l by linarith) hp₀ (by norm_num : 4 ≠ 0)
   linarith
 
-/-- The scaled largest eigenvalue: if `0 ≤ p ≤ 1`, `0 ≤ l`, `p - δ ≤ l` and `l⁴ ≤ p⁴ + δ`, then
-`|l - p| ≤ (5δ)^(1/4)`. -/
+/-- The scaled largest eigenvalue: if $`0 \le p \le 1`, $`0 \le l`, $`p - \delta \le l` and
+$`l^4 \le p^4 + \delta`, then $`|l - p| \le (5\delta)^{1/4}`. -/
 private theorem abs_sub_le_sqrt_sqrt {p δ l : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (hl₀ : 0 ≤ l)
     (hlp : p - δ ≤ l) (hl₄ : l ^ 4 ≤ p ^ 4 + δ) : |l - p| ≤ √(√(5 * δ)) := by
   have hδ := nonneg_of_sub_le_of_pow_four_le hp₀ hlp hl₄
@@ -129,8 +137,8 @@ private theorem abs_sub_le_sqrt_sqrt {p δ l : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p
     · have : ε ^ 4 ≤ ε := pow_le_of_le_one hε (by linarith) (by norm_num)
       linarith
 
-/-- A scaled nontrivial eigenvalue: if `0 ≤ p ≤ 1`, `p - δ ≤ l` and `l⁴ + x⁴ ≤ p⁴ + δ`, then
-`|x| ≤ (5δ)^(1/4)`. -/
+/-- A scaled nontrivial eigenvalue: if $`0 \le p \le 1`, $`p - \delta \le l` and
+$`l^4 + x^4 \le p^4 + \delta`, then $`|x| \le (5\delta)^{1/4}`. -/
 private theorem abs_le_sqrt_sqrt {p δ l x : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (hlp : p - δ ≤ l)
     (h : l ^ 4 + x ^ 4 ≤ p ^ 4 + δ) : |x| ≤ √(√(5 * δ)) := by
   have hδ := nonneg_of_sub_le_of_pow_four_le hp₀ hlp (by nlinarith [pow_two_nonneg (x ^ 2)])
@@ -152,11 +160,11 @@ private theorem abs_le_sqrt_sqrt {p δ l x : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p �
         mul_le_mul_of_nonneg_left (pow_le_one₀ (n := 3) hp₀ hp₁) (sub_nonneg.2 hle)]
   linarith
 
-/-- **C4 implies EIG.** If the edge density satisfies `p - δ ≤ t(K₂, G)` and the `4`-cycle
-homomorphism density satisfies `t(C₄, G) ≤ p⁴ + δ`, then `G` satisfies EIG with tolerance
-`(5δ)^(1/4)`, written `√(√(5δ))`: the largest adjacency eigenvalue is within `(5δ)^(1/4) n` of
-`p n` and every other eigenvalue has absolute value at most `(5δ)^(1/4) n`. For `δ < 0` the
-hypotheses force the vertex type to be empty. -/
+/-- *C4 implies EIG.* If the edge density satisfies $`p - \delta \le t(K_2, G)` and the $`4`-cycle
+homomorphism density satisfies $`t(C_4, G) \le p^4 + \delta`, then {lean}`G` satisfies EIG with
+tolerance $`(5\delta)^{1/4}`, written $`\sqrt{\sqrt{5\delta}}`: the largest adjacency eigenvalue is
+within $`(5\delta)^{1/4} n` of $`p n` and every other eigenvalue has absolute value at most
+$`(5\delta)^{1/4} n`. For $`\delta < 0` the hypotheses force the vertex type to be empty. -/
 theorem isEig_of_cycleGraph_four (G : SimpleGraph V) [DecidableRel G.Adj] {p : I} {δ : ℝ}
     (h₂ : (p : ℝ) - δ ≤ homDensityFin (⊤ : SimpleGraph (Fin 2)) G)
     (h₄ : homDensityFin (cycleGraph 4) G ≤ (p : ℝ) ^ 4 + δ) :

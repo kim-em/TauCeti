@@ -7,55 +7,67 @@ module
 
 public import TauCeti.Combinatorics.Young.RobinsonSchensted
 public import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littlewood–Richardson tableaux
 
-A **Littlewood–Richardson tableau** of shape `ν / λ` and content `μ` is a semistandard tableau of
-skew shape `ν / λ` containing each letter `k` exactly `μ_k` times, whose reading word (the rows
-from top to bottom, each from right to left) is a lattice word: every prefix contains the letter
-`k` at least as often as `k + 1`. Their number is the **Littlewood–Richardson coefficient**
-`c^ν_{λ μ} = Nat.card (LRTableau λ ν μ)`. The Littlewood–Richardson rule, which is not proved
-here, identifies it with the multiplicity of the Schur polynomial `s_ν` in the product `s_λ s_μ`,
-and so with the multiplicity of the irreducible polynomial representation of `GLₙ` of highest
-weight `ν` in the tensor product of those of highest weights `λ` and `μ`.
+A *Littlewood–Richardson tableau* of shape $`\nu / \lambda` and content $`\mu` is a semistandard
+tableau of skew shape $`\nu / \lambda` containing each letter $`k` exactly $`\mu_k` times, whose
+reading word (the rows from top to bottom, each from right to left) is a lattice word: every prefix
+contains the letter $`k` at least as often as $`k + 1`. Their number is the *Littlewood–Richardson
+coefficient* $`c^{\nu}_{\lambda \mu}` = {name}`Nat.card` ({forward}`TauCeti.LRTableau` λ ν μ). The
+Littlewood–Richardson rule, which is not proved here, identifies it with the multiplicity of the
+Schur polynomial $`s_{\nu}` in the product $`s_{\lambda} s_{\mu}`, and so with the multiplicity of
+the irreducible polynomial representation of $`\operatorname{GL}_n` of highest weight $`\nu` in the
+tensor product of those of highest weights $`\lambda` and $`\mu`.
 
-This file defines the tableaux and proves the elementary facts about them that need no insertion
-or rectification. The key observation is that the lattice condition bounds the entries
-(`TauCeti.LRTableau.entry_le`): reading row `i` from the right, its first letter is the largest
-entry of the row, and the rows above it contain only letters smaller than `i` by induction, so a
-first letter `m > i` would be read before any `m - 1`. Consequently
+This file defines the tableaux and proves the elementary facts about them that need no insertion or
+rectification. The key observation is that the lattice condition bounds the entries
+({forward}`TauCeti.LRTableau.entry_le`): reading row $`i` from the right, its first letter is the
+largest entry of the row, and the rows above it contain only letters smaller than $`i` by induction,
+so a first letter $`m > i` would be read before any $`m - 1`. Consequently
 
 * a Littlewood–Richardson tableau is determined by its entries in the alphabet
-  `{0, …, ℓ(ν) - 1}`, so there are finitely many and the coefficient counts them faithfully;
-* the sizes add up, `|ν| = |λ| + |μ|`, since the content of a skew tableau counts its cells;
-* for the straight shape `ν / ⊥`, where the entries in row `i` are also at least `i`, the only
-  Littlewood–Richardson tableau is the highest-weight tableau, so `c^ν_{∅ μ} = δ_{ν μ}`; and the
-  empty content forces the empty skew shape, so `c^ν_{λ ∅} = δ_{ν λ}`. These are the identities
-  `s_∅ s_μ = s_μ` and `s_λ s_∅ = s_λ` that the rule specializes to.
+  $`\{0, \ldots, \ell(\nu) - 1\}`, so there are finitely many and the coefficient counts them
+  faithfully;
+* the sizes add up, $`|\nu| = |\lambda| + |\mu|`, since the content of a skew tableau counts its
+  cells;
+* for the straight shape $`\nu / \bot`, where the entries in row $`i` are also at least $`i`, the
+  only Littlewood–Richardson tableau is the highest-weight tableau, so
+  $`c^{\nu}_{\emptyset \mu} = \delta_{\nu \mu}`; and the empty content forces the empty skew shape,
+  so $`c^{\nu}_{\lambda \emptyset} = \delta_{\nu \lambda}`. These are the identities
+  $`s_{\emptyset} s_{\mu} = s_{\mu}` and $`s_{\lambda} s_{\emptyset} = s_{\lambda}` that the rule
+  specializes to.
 
 ## Main definitions
 
-* `TauCeti.LRTableau λ ν μ`: the Littlewood–Richardson tableaux of shape `ν / λ` and content `μ`.
-* `TauCeti.LRTableau.highestWeight μ`: the highest-weight tableau, the Littlewood–Richardson
-  tableau of straight shape `μ / ⊥` and content `μ`.
+* {forward}`TauCeti.LRTableau` λ ν μ: the Littlewood–Richardson tableaux of shape $`\nu / \lambda`
+  and content $`\mu`.
+* {forward_lean}`TauCeti.LRTableau.highestWeight μ`: the highest-weight tableau, the
+  Littlewood–Richardson tableau of straight shape $`\mu / \bot` and content $`\mu`.
 
 ## Main results
 
-* `TauCeti.SkewSemistandardYoungTableau.isLatticeWord_readingWord_iff`: the lattice condition in
-  terms of row counts.
-* `TauCeti.LRTableau.entry_le`: the entries in row `i` are at most `i`.
-* `TauCeti.LRTableau.rowCount_eq_zero_of_lt`, `TauCeti.LRTableau.sum_range_rowCount_of_lt`: row
-  `r` holds no letter above `r`, so the letters below `x > r` fill it.
-* `TauCeti.LRTableau.card_eq`: a Littlewood–Richardson tableau of shape `ν / λ` and content `μ`
-  forces `|ν| = |λ| + |μ|`.
-* `TauCeti.natCard_lrTableau_bot_left`: `c^ν_{∅ μ}` is `1` if `ν = μ` and `0` otherwise.
-* `TauCeti.natCard_lrTableau_bot_right`: `c^ν_{λ ∅}` is `1` if `ν = λ` and `0` otherwise.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.isLatticeWord_readingWord_iff`: the lattice
+  condition in terms of row counts.
+* {forward}`TauCeti.LRTableau.entry_le`: the entries in row $`i` are at most $`i`.
+* {forward}`TauCeti.LRTableau.rowCount_eq_zero_of_lt`,
+  {forward}`TauCeti.LRTableau.sum_range_rowCount_of_lt`: row $`r` holds no letter above $`r`, so the
+  letters below $`x > r` fill it.
+* {forward}`TauCeti.LRTableau.card_eq`: a Littlewood–Richardson tableau of shape $`\nu / \lambda`
+  and content $`\mu` forces $`|\nu| = |\lambda| + |\mu|`.
+* {forward}`TauCeti.natCard_lrTableau_bot_left`: $`c^{\nu}_{\emptyset \mu}` is $`1` if $`\nu = \mu`
+  and $`0` otherwise.
+* {forward}`TauCeti.natCard_lrTableau_bot_right`: $`c^{\nu}_{\lambda \emptyset}` is $`1` if
+  $`\nu = \lambda` and $`0` otherwise.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Section 5.2.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Section 5.2.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   Appendix 1, Section A1.3.
 -/
 
@@ -65,11 +77,12 @@ namespace TauCeti
 
 open SkewSemistandardYoungTableau
 
-/-- A **Littlewood–Richardson tableau** of shape `outer / inner` and content `μ`: a semistandard
-tableau of skew shape `outer / inner` containing each letter `k` exactly `μ.rowLen k` times, whose
-reading word `TauCeti.SkewSemistandardYoungTableau.readingWord` (rows from the top, each from right
-to left) is a lattice word. The Littlewood–Richardson coefficient `c^ν_{λ μ}` is
-`Nat.card (LRTableau λ ν μ)`. -/
+/-- A *Littlewood–Richardson tableau* of shape {lean}`outer` / {lean}`inner` and content {lean}`μ`:
+a semistandard tableau of skew shape {lean}`outer` / {lean}`inner` containing each letter $`k`
+exactly {lean}`μ.rowLen` $`k` times, whose reading word
+{name}`TauCeti.SkewSemistandardYoungTableau.readingWord` (rows from the top, each from right to
+left) is a lattice word. The Littlewood–Richardson coefficient $`c^{\nu}_{\lambda \mu}` is
+{name}`Nat.card` ({name}`LRTableau` λ ν μ). -/
 abbrev LRTableau (inner outer μ : YoungDiagram) : Type :=
   {T : SkewSemistandardYoungTableau inner outer //
     ⇑T.content = μ.rowLen ∧ T.readingWord.IsLatticeWord}
@@ -84,9 +97,9 @@ namespace SkewSemistandardYoungTableau
 
 variable {inner outer : YoungDiagram}
 
-/-- **The lattice condition in terms of row counts**: the reading word of a skew tableau is a
-lattice word exactly when, for every row `x` and letter `k`, the rows up to `x` contain `k + 1`
-at most as often as the rows above `x` contain `k`. -/
+/-- *The lattice condition in terms of row counts*: the reading word of a skew tableau is a
+lattice word exactly when, for every row $`x` and letter $`k`, the rows up to $`x` contain $`k + 1`
+at most as often as the rows above $`x` contain $`k`. -/
 theorem isLatticeWord_readingWord_iff (T : SkewSemistandardYoungTableau inner outer) :
     T.readingWord.IsLatticeWord ↔
       ∀ k x, ∑ r ∈ range (x + 1), T.rowCount r (k + 1) ≤ ∑ r ∈ range x, T.rowCount r k := by
@@ -120,9 +133,10 @@ namespace LRTableau
 
 variable {inner outer μ : YoungDiagram}
 
-/-- **The entries in row `i` of a Littlewood–Richardson tableau are at most `i`.** Row `i` is read
-from the right, so its first letter is its largest entry; the rows above contain only smaller
-letters, so a first letter `m > i` would occur in the reading word before any `m - 1`. -/
+/-- *The entries in row {lean}`i` of a Littlewood–Richardson tableau are at most {lean}`i`.* Row
+{lean}`i` is read from the right, so its first letter is its largest entry; the rows above contain
+only smaller letters, so a first letter $`m > i` would occur in the reading word before any
+$`m - 1`. -/
 theorem entry_le (T : LRTableau inner outer μ) (i j : ℕ) : T.val i j ≤ i := by
   induction i using Nat.strong_induction_on generalizing j with
   | _ i ih =>
@@ -153,19 +167,19 @@ theorem entry_le (T : LRTableau inner outer μ) (i j : ℕ) : T.val i j ≤ i :=
     List.count_eq_zero_of_not_mem (by simp; omega)] at hpre
   omega
 
-/-- A row `r` of a Littlewood–Richardson tableau contains no letter `k > r`. -/
+/-- A row {lean}`r` of a Littlewood–Richardson tableau contains no letter $`k > r`. -/
 theorem rowCount_eq_zero_of_lt (T : LRTableau inner outer μ) {r k : ℕ} (h : r < k) :
     T.val.rowCount r k = 0 := by
   rw [rowCount_def, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   exact fun j _ hj => (T.entry_le r j).not_gt (hj ▸ h)
 
-/-- The letters below `x` fill every row `r < x` of a Littlewood–Richardson tableau. -/
+/-- The letters below {lean}`x` fill every row $`r < x` of a Littlewood–Richardson tableau. -/
 theorem sum_range_rowCount_of_lt (T : LRTableau inner outer μ) {r x : ℕ} (h : r < x) :
     ∑ k ∈ Finset.range x, T.val.rowCount r k = outer.rowLen r - inner.rowLen r :=
   T.val.sum_range_rowCount_of_forall_lt fun j _ _ => (T.entry_le r j).trans_lt h
 
-/-- **The sizes of the shapes of a Littlewood–Richardson tableau add up**: a tableau of shape
-`ν / λ` and content `μ` forces `|ν| = |λ| + |μ|`. -/
+/-- *The sizes of the shapes of a Littlewood–Richardson tableau add up*: a tableau of shape
+$`\nu / \lambda` and content {lean}`μ` forces $`|\nu| = |\lambda| + |\mu|`. -/
 theorem card_eq (T : LRTableau inner outer μ) : outer.card = inner.card + μ.card := by
   have hle : inner.card ≤ outer.card :=
     Finset.card_le_card (YoungDiagram.cells_subset_iff.mpr T.val.le)
@@ -179,8 +193,8 @@ theorem card_eq (T : LRTableau inner outer μ) : outer.card = inner.card + μ.ca
   have := T.val.sum_content
   omega
 
-/-- The highest-weight tableau, whose `i`-th row consists of `i`s, is a Littlewood–Richardson
-tableau of straight shape `μ / ⊥` and content `μ`. -/
+/-- The highest-weight tableau, whose $`i`-th row consists of $`i`s, is a Littlewood–Richardson
+tableau of straight shape $`\mu / \bot` and content {lean}`μ`. -/
 def highestWeight (μ : YoungDiagram) : LRTableau ⊥ μ μ :=
   ⟨(botEquiv μ).symm (SemistandardYoungTableau.highestWeight μ), by
     rw [← content_botEquiv, Equiv.apply_symm_apply,
@@ -202,15 +216,16 @@ def highestWeight (μ : YoungDiagram) : LRTableau ⊥ μ μ :=
         SemistandardYoungTableau.content_highestWeight]
       exact μ.rowLen_anti _ _ (Nat.le_succ i)⟩
 
-/-- The entries of `TauCeti.LRTableau.highestWeight μ`: `i` on the cells of row `i` of `μ`, and
-`0` off `μ`. -/
+/-- The entries of {lean}`TauCeti.LRTableau.highestWeight μ`: {lean}`i` on the cells of row
+{lean}`i` of {lean}`μ`, and $`0` off {lean}`μ`. -/
 @[simp]
 theorem highestWeight_apply (μ : YoungDiagram) (i j : ℕ) :
     (highestWeight μ).val i j = if (i, j) ∈ μ then i else 0 := by
   simp [highestWeight]
 
-/-- A Littlewood–Richardson tableau of straight shape `outer / ⊥` is the highest-weight tableau of
-shape `outer`: its entries in row `i` are at least `i`, columns being strict, and at most `i`. -/
+/-- A Littlewood–Richardson tableau of straight shape {lean}`outer` / {lean}`(⊥ : YoungDiagram)` is
+the highest-weight tableau of shape {lean}`outer`: its entries in row $`i` are at least $`i`,
+columns being strict, and at most $`i`. -/
 theorem botEquiv_eq_highestWeight (T : LRTableau ⊥ outer μ) :
     botEquiv outer T.val = SemistandardYoungTableau.highestWeight outer := by
   ext i j
@@ -220,22 +235,23 @@ theorem botEquiv_eq_highestWeight (T : LRTableau ⊥ outer μ) :
       (by simpa using SemistandardYoungTableau.le_entry (botEquiv outer T.val) h)
   · exact T.val.zeros h
 
-/-- **A Littlewood–Richardson tableau of straight shape has its shape as content**: there is one
-of shape `outer / ⊥` and content `μ` only if `outer = μ`. -/
+/-- *A Littlewood–Richardson tableau of straight shape has its shape as content*: there is one of
+shape {lean}`outer` / {lean}`(⊥ : YoungDiagram)` and content {lean}`μ` only if {lean}`outer = μ`. -/
 theorem outer_eq_content (T : LRTableau ⊥ outer μ) : outer = μ := by
   refine YoungDiagram.rowLen_injective ?_
   rw [← T.property.1, ← content_botEquiv, botEquiv_eq_highestWeight,
     SemistandardYoungTableau.content_highestWeight]
 
 /-- The highest-weight tableau is the only Littlewood–Richardson tableau of straight shape
-`μ / ⊥` and content `μ`. -/
+$`\mu / \bot` and content {lean}`μ`. -/
 instance (μ : YoungDiagram) : Unique (LRTableau ⊥ μ μ) where
   default := highestWeight μ
   uniq T := Subtype.ext <| (botEquiv μ).injective <| by
     rw [botEquiv_eq_highestWeight, ← botEquiv_eq_highestWeight (highestWeight μ)]
 
-/-- **A Littlewood–Richardson tableau with empty content has an empty skew shape**: there is one of
-shape `outer / inner` and content `⊥` only if `outer = inner`. -/
+/-- *A Littlewood–Richardson tableau with empty content has an empty skew shape*: there is one of
+shape {lean}`outer` / {lean}`inner` and content {lean}`(⊥ : YoungDiagram)` only if
+{lean}`outer = inner`. -/
 theorem outer_eq_inner (T : LRTableau inner outer ⊥) : outer = inner := by
   have hcard := T.card_eq
   simp only [YoungDiagram.card, YoungDiagram.cells_bot, Finset.card_empty, add_zero] at hcard
@@ -243,8 +259,8 @@ theorem outer_eq_inner (T : LRTableau inner outer ⊥) : outer = inner := by
   refine le_antisymm (YoungDiagram.cells_subset_iff.mp ?_) T.val.le
   rw [Finset.eq_of_subset_of_card_le hsub hcard.le]
 
-/-- The empty tableau is the only Littlewood–Richardson tableau of shape `μ / μ` and content
-`⊥`. -/
+/-- The empty tableau is the only Littlewood–Richardson tableau of shape $`\mu / \mu` and content
+{lean}`(⊥ : YoungDiagram)`. -/
 instance (μ : YoungDiagram) : Unique (LRTableau μ μ ⊥) where
   default :=
     ⟨{ entry := fun _ _ => 0
@@ -265,21 +281,21 @@ instance (μ : YoungDiagram) : Unique (LRTableau μ μ ⊥) where
 
 end LRTableau
 
-/-- There are no Littlewood–Richardson tableaux of shape `outer / inner` unless
-`inner ≤ outer`. -/
+/-- There are no Littlewood–Richardson tableaux of shape {lean}`outer` / {lean}`inner` unless
+{lean}`inner ≤ outer`. -/
 theorem isEmpty_lrTableau_of_not_le {inner outer μ : YoungDiagram} (h : ¬inner ≤ outer) :
     IsEmpty (LRTableau inner outer μ) :=
   ⟨fun T => h T.val.le⟩
 
-/-- There are no Littlewood–Richardson tableaux of shape `outer / inner` and content `μ` unless
-`|outer| = |inner| + |μ|`. -/
+/-- There are no Littlewood–Richardson tableaux of shape {lean}`outer` / {lean}`inner` and content
+{lean}`μ` unless {lean}`outer.card = inner.card + μ.card`. -/
 theorem isEmpty_lrTableau_of_card_ne {inner outer μ : YoungDiagram}
     (h : outer.card ≠ inner.card + μ.card) : IsEmpty (LRTableau inner outer μ) :=
   ⟨fun T => h T.card_eq⟩
 
-/-- **There are finitely many Littlewood–Richardson tableaux of a given shape and content**: by
-`TauCeti.LRTableau.entry_le`, such a tableau is a function on the cells of `outer` with values in
-the alphabet `{0, …, ℓ(outer) - 1}`. -/
+/-- *There are finitely many Littlewood–Richardson tableaux of a given shape and content*: by
+{name}`TauCeti.LRTableau.entry_le`, such a tableau is a function on the cells of {lean}`outer` with
+values in the alphabet $`\{0, \ldots, \ell(\mathit{outer}) - 1\}`. -/
 instance (inner outer μ : YoungDiagram) : Finite (LRTableau inner outer μ) := by
   refine Finite.of_injective (β := outer.cells → Fin (outer.colLen 0))
     (fun T c => ⟨T.val c.val.1 c.val.2, (T.entry_le _ _).trans_lt
@@ -291,8 +307,8 @@ instance (inner outer μ : YoungDiagram) : Finite (LRTableau inner outer μ) := 
   · rw [T.val.zeros hc, T'.val.zeros hc]
 
 open scoped Classical in
-/-- **The Littlewood–Richardson coefficient `c^ν_{∅ μ}`** is `1` if `ν = μ` and `0` otherwise, as
-`s_∅ s_μ = s_μ` requires. -/
+/-- *The Littlewood–Richardson coefficient $`c^{\nu}_{\emptyset \mu}`* is $`1` if $`\nu = \mu` and
+$`0` otherwise, as $`s_{\emptyset} s_{\mu} = s_{\mu}` requires. -/
 theorem natCard_lrTableau_bot_left (ν μ : YoungDiagram) :
     Nat.card (LRTableau ⊥ ν μ) = if ν = μ then 1 else 0 := by
   split_ifs with h
@@ -301,8 +317,8 @@ theorem natCard_lrTableau_bot_left (ν μ : YoungDiagram) :
   · exact @Nat.card_of_isEmpty _ ⟨fun T => h T.outer_eq_content⟩
 
 open scoped Classical in
-/-- **The Littlewood–Richardson coefficient `c^ν_{λ ∅}`** is `1` if `ν = λ` and `0` otherwise, as
-`s_λ s_∅ = s_λ` requires. -/
+/-- *The Littlewood–Richardson coefficient $`c^{\nu}_{\lambda \emptyset}`* is $`1` if
+$`\nu = \lambda` and $`0` otherwise, as $`s_{\lambda} s_{\emptyset} = s_{\lambda}` requires. -/
 theorem natCard_lrTableau_bot_right (lam ν : YoungDiagram) :
     Nat.card (LRTableau lam ν ⊥) = if ν = lam then 1 else 0 := by
   split_ifs with h

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Tensor.Basic
 public import TauCeti.CategoryTheory.Preadditive.MorphismIdeal.Bifunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products on the homotopy category of matrix factorizations
 
-The tensor product of a matrix factorization of `v` with one of `w` is a matrix factorization
-of `v + w`, and tensoring with a null-homotopic map on either side gives a null-homotopic map.
-Hence the tensor product descends to an `S`-bilinear bifunctor
+The tensor product of a matrix factorization of $`v` with one of $`w` is a matrix factorization
+of $`v + w`, and tensoring with a null-homotopic map on either side gives a null-homotopic map.
+Hence the tensor product descends to an $`S`-bilinear bifunctor
 
-```text
+```
 HMF(S,v) ⥤ HMF(S,w) ⥤ HMF(S,v+w)
 ```
 
@@ -23,22 +26,22 @@ on the homotopy categories, given on classes of factorizations and of closed map
 of their tensor product. Tensoring with the class of a fixed factorization, on either side, is
 the functor induced on homotopy categories by tensoring with that factorization. In particular,
 a homotopy equivalence in either variable induces an isomorphism of tensor products in
-`HMF(S,v+w)`.
+$`\operatorname{HMF}(S,v+w)`.
 
 The descent is the general one for bifunctors on morphism-ideal quotients,
-`TauCeti.MorphismIdeal.map₂`, applied to the null-homotopic ideals.
+{name}`TauCeti.MorphismIdeal.map₂`, applied to the null-homotopic ideals.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.homotopyTensor`: the tensor-product bifunctor on homotopy
+* {forward}`TauCeti.MatrixFactorization.homotopyTensor`: the tensor-product bifunctor on homotopy
   categories of matrix factorizations.
 
 ## References
 
-* H. Knörrer, *Cohen–Macaulay modules on hypersurface singularities I*, Invent. Math. **88**
+* H. Knörrer, _Cohen–Macaulay modules on hypersurface singularities I_, Invent. Math. *88*
   (1987), 153–164, Section 2.
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Sections 1.2 and 3.
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Sections 1.2 and 3.
 -/
 
 public section
@@ -51,9 +54,9 @@ open CategoryTheory
 
 variable (S : Type u) [CommRing S] (v w : S)
 
-/-- The **tensor-product bifunctor** on homotopy categories of matrix factorizations, from
-`HMF(S,v)` and `HMF(S,w)` to `HMF(S,v+w)`. On classes of factorizations and of closed maps it
-is the class of their tensor product. -/
+/-- The *tensor-product bifunctor* on homotopy categories of matrix factorizations, from
+$`\operatorname{HMF}(S,v)` and $`\operatorname{HMF}(S,w)` to $`\operatorname{HMF}(S,v+w)`. On
+classes of factorizations and of closed maps it is the class of their tensor product. -/
 -- Exposed so that its values on classes of factorizations have computed types.
 @[expose]
 noncomputable def homotopyTensor :
@@ -64,16 +67,16 @@ noncomputable def homotopyTensor :
 
 variable {S v w}
 
-/-- Tensoring on the left with the class of a fixed factorization `X` is the functor induced on
-homotopy categories by tensoring on the left with `X`. -/
+/-- Tensoring on the left with the class of a fixed factorization {lean}`X` is the functor induced
+on homotopy categories by tensoring on the left with {lean}`X`. -/
 theorem homotopyTensor_obj_quotientFunctor_obj (X : MatrixFactorization S v) :
     (homotopyTensor S v w).obj ((nullHomotopic (S := S) (w := v)).quotientFunctor.obj X) =
       (nullHomotopic (S := S) (w := w)).map _ ((tensor S v w).obj X)
         (nullHomotopic_le_comap_tensor_obj X) :=
   MorphismIdeal.map₂_obj_quotientFunctor_obj ..
 
-/-- Tensoring on the right with the class of a fixed factorization `Y` is the functor induced on
-homotopy categories by tensoring on the right with `Y`. -/
+/-- Tensoring on the right with the class of a fixed factorization {lean}`Y` is the functor induced
+on homotopy categories by tensoring on the right with {lean}`Y`. -/
 theorem homotopyTensor_flip_obj_quotientFunctor_obj (Y : MatrixFactorization S w) :
     (homotopyTensor S v w).flip.obj ((nullHomotopic (S := S) (w := w)).quotientFunctor.obj Y) =
       (nullHomotopic (S := S) (w := v)).map _ ((tensor S v w).flip.obj Y)

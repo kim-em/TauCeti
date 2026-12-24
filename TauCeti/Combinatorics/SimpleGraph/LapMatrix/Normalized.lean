@@ -7,33 +7,41 @@ module
 
 public import TauCeti.Combinatorics.WeightedGraph.SpectralGap
 import TauCeti.Combinatorics.WeightedGraph.Laplacian.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Laplacian of a simple graph: trace and extreme eigenvalues
 
-For a simple graph `G` on `n` vertices, the normalized Laplacian is
-`𝓛 = TauCeti.WeightedGraph.normalizedLaplacian (G.adjMatrix ℝ)`. When every degree is positive
-and `n ≥ 2`, its second smallest eigenvalue is the spectral gap
-`λ₁ = TauCeti.WeightedGraph.fiedlerValue (G.adjMatrix ℝ)`. For `n < 2`, the spectral gap is `0`.
+For a simple graph $`G` on $`n` vertices, the normalized Laplacian is
+$`\mathcal{L} = \operatorname{normalizedLaplacian}(\operatorname{adjMatrix}_{\mathbb{R}}(G))`. When
+every degree is positive and $`n \ge 2`, its second smallest eigenvalue is the spectral gap
+$`\lambda_1 = \operatorname{fiedlerValue}(\operatorname{adjMatrix}_{\mathbb{R}}(G))`. For $`n < 2`,
+the spectral gap is $`0`.
 
 ## Main results
 
-* `SimpleGraph.fiedlerValue_adjMatrix_le_one`: a graph that is not complete has `λ₁ ≤ 1`.
-* `SimpleGraph.fiedlerValue_adjMatrix_top`: the complete graph on `n` vertices has
-  `λ₁ = n / (n - 1)`.
-* `SimpleGraph.normalizedLaplacian_bounds`: for a graph without isolated vertices on `n`
-  vertices, `tr 𝓛 = n`; `λ₁ = n / (n - 1)` exactly for the complete graph; `λ₁ ≤ 1` otherwise;
-  and the largest eigenvalue of `𝓛` is at least `n / (n - 1)`.
+* {forward}`SimpleGraph.fiedlerValue_adjMatrix_le_one`: a graph that is not complete has
+  $`\lambda_1 \le 1`.
+* {forward}`SimpleGraph.fiedlerValue_adjMatrix_top`: the complete graph on $`n` vertices has
+  $`\lambda_1 = n / (n - 1)`.
+* {forward}`SimpleGraph.normalizedLaplacian_bounds`: for a graph without isolated vertices on $`n`
+  vertices, $`tr \mathcal{L} = n`; $`\lambda_1 = n / (n - 1)` exactly for the complete graph;
+  $`\lambda_1 \le 1` otherwise; and the largest eigenvalue of $`\mathcal{L}` is at least
+  $`n / (n - 1)`.
 
-The statement of `SimpleGraph.normalizedLaplacian_bounds` is adapted from B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>), `ASGT/SpanningTreesAndResistance/RandomWalk.lean`
-(`normalizedLaplacian_bounds`).
+The statement of {forward}`SimpleGraph.normalizedLaplacian_bounds` is adapted from B. Braams,
+[bjbraams/lean-ASGT](https://github.com/bjbraams/lean-ASGT)
+({url}`https://github.com/bjbraams/lean-ASGT`),
+[ASGT/SpanningTreesAndResistance/RandomWalk.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/SpanningTreesAndResistance/RandomWalk.lean)
+({forward (full := SimpleGraph.normalizedLaplacian_bounds)}`normalizedLaplacian_bounds`).
 
 ## References
 
-* F. R. K. Chung, *Spectral Graph Theory*, CBMS Regional Conference Series in Mathematics 92,
+* F. R. K. Chung, _Spectral Graph Theory_, CBMS Regional Conference Series in Mathematics 92,
   American Mathematical Society, 1997: Lemma 1.7(i)–(iii), pp. 6–7.
-* D. Cvetković, P. Rowlinson, S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson, S. Simić, _An Introduction to the Theory of Graph Spectra_,
   London Mathematical Society Student Texts 75, Cambridge University Press, 2010: Theorem 7.7.2,
   pp. 213–214.
 -/
@@ -46,15 +54,15 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- A simple graph that is not complete has spectral gap at most `1`
+/-- A simple graph that is not complete has spectral gap at most $`1`
 (Chung, Lemma 1.7(iii)). -/
 theorem fiedlerValue_adjMatrix_le_one (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G ≠ ⊤) :
     fiedlerValue (G.adjMatrix ℝ) ≤ 1 := by
   obtain ⟨s, t, hst, hadj⟩ := ne_top_iff_exists_not_adj.1 hG
   exact fiedlerValue_le_one G.isWeightedGraph_adjMatrix hst (by simp [hadj])
 
-/-- The complete graph on `n` vertices has spectral gap `n / (n - 1)`
-(Chung, Lemma 1.7(ii)); for `n ≤ 1` both sides are `0`. -/
+/-- The complete graph on $`n` vertices has spectral gap $`n / (n - 1)`
+(Chung, Lemma 1.7(ii)); for $`n \le 1` both sides are $`0`. -/
 @[simp↓] theorem fiedlerValue_adjMatrix_top :
     fiedlerValue ((⊤ : SimpleGraph V).adjMatrix ℝ) =
       Fintype.card V / ((Fintype.card V : ℝ) - 1) := by
@@ -100,20 +108,21 @@ theorem fiedlerValue_adjMatrix_le_one (G : SimpleGraph V) [DecidableRel G.Adj] (
     ((fiedlerValue_le (isWeightedGraph_adjMatrix _) hg0 hgd0).trans_eq (hray _ hg0 hgd0))
     (le_fiedlerValue hg0 hgd0 fun g hg hgd ↦ (hray g hg hgd).ge)
 
-/-- A complete graph on `n` vertices has spectral gap `n / (n - 1)`, for every decidability
+/-- A complete graph on $`n` vertices has spectral gap $`n / (n - 1)`, for every decidability
 instance on its adjacency relation. -/
 theorem fiedlerValue_adjMatrix_of_eq_top {G : SimpleGraph V} [DecidableRel G.Adj] (hG : G = ⊤) :
     fiedlerValue (G.adjMatrix ℝ) = Fintype.card V / ((Fintype.card V : ℝ) - 1) := by
   subst hG
   convert @fiedlerValue_adjMatrix_top V _ ‹DecidableEq V›
 
-/-- **The trace and the extreme normalized eigenvalues** (Chung, Lemma 1.7(i)–(iii);
-Cvetković–Rowlinson–Simić, Theorem 7.7.2). For a simple graph `G` without isolated vertices on
-`n` vertices, with normalized Laplacian `𝓛` and spectral gap `λ₁`: the trace of `𝓛` is `n`;
-`λ₁ = n / (n - 1)` exactly when `G` is complete; `λ₁ ≤ 1` when `G` is not complete; and the
-largest eigenvalue of `𝓛` is at least `n / (n - 1)`. A graph without isolated vertices has
-`n = 0` or `n ≥ 2`. For `n = 0`, the graph is complete, the spectral gap, trace and
-supremum are `0`, and the assertion for noncomplete graphs holds vacuously. -/
+/-- *The trace and the extreme normalized eigenvalues* (Chung, Lemma 1.7(i)–(iii);
+Cvetković–Rowlinson–Simić, Theorem 7.7.2). For a simple graph {lean}`G` without isolated vertices on
+$`n` vertices, with normalized Laplacian $`\mathcal{L}` and spectral gap $`\lambda_1`: the trace of
+$`\mathcal{L}` is $`n`; $`\lambda_1 = n / (n - 1)` exactly when {lean}`G` is complete;
+$`\lambda_1 \le 1` when {lean}`G` is not complete; and the largest eigenvalue of $`\mathcal{L}` is
+at least $`n / (n - 1)`. A graph without isolated vertices has $`n = 0` or $`n \ge 2`. For $`n = 0`,
+the graph is complete, the spectral gap, trace and supremum are $`0`, and the assertion for
+noncomplete graphs holds vacuously. -/
 theorem normalizedLaplacian_bounds (G : SimpleGraph V) [DecidableRel G.Adj]
     (h : ∀ v, 0 < G.degree v) :
     (normalizedLaplacian (G.adjMatrix ℝ)).trace = Fintype.card V ∧

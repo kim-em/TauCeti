@@ -9,6 +9,8 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.Basic
 public import TauCeti.Algebra.Homology.Curved.Cone.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.Projective
 
+set_option doc.verso true
+
 /-!
 # Mapping cones of finite-projective matrix factorizations
 
@@ -18,7 +20,7 @@ matrix factorization. The usual inclusion and projection give the cone sequence 
 matrix-factorization category, and the cone of an isomorphism is contractible.
 
 The block-matrix cone convention follows I. Frenkel, M. Khovanov, and O. Schiffmann,
-*Homological realization of Nakajima varieties and Weyl group actions*, Compositio
+_Homological realization of Nakajima varieties and Weyl group actions_, Compositio
 Mathematica 141 (2005), Sections 2–3.
 -/
 

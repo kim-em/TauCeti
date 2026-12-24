@@ -9,21 +9,24 @@ public import TauCeti.Combinatorics.Young.Rect.Basic
 public import TauCeti.Combinatorics.Young.BetaNumbers
 import TauCeti.Combinatorics.Young.OfRowLens
 import Mathlib.Data.Fintype.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions in a rectangle
 
-The Young diagrams contained in a rectangle with `d` rows and `m` columns are in bijection
-with the `d`-element subsets of `Fin (d + m)`: take the beta-numbers relative to `d` rows.
-Consequently there are `(d + m).choose d` such diagrams. These are the indices of the
+The Young diagrams contained in a rectangle with $`d` rows and $`m` columns are in bijection with
+the $`d`-element subsets of {forward_lean}`Fin (d + m)`: take the beta-numbers relative to $`d`
+rows. Consequently there are $`\binom{d + m}{d}` such diagrams. These are the indices of the
 rectangular Schur basis in Grassmannian presentations.
 
 The rotated complement in the rectangle is again a Young diagram. It reverses containment,
-is involutive, and takes a diagram of size `k` to one of size `d * m - k`. This is the
+is involutive, and takes a diagram of size $`k` to one of size $`d \cdot m - k`. This is the
 complement operation used to index complementary Schur classes.
 
 The beta-number convention is that of I. G. Macdonald, *Symmetric Functions and Hall
-Polynomials*, Chapter I, §1, Example 1, as in `YoungDiagram.betaNumber`.
+Polynomials*, Chapter I, §1, Example 1, as in {name}`YoungDiagram.betaNumber`.
 -/
 
 public section
@@ -34,8 +37,8 @@ open Finset
 
 variable {d m : ℕ}
 
-/-- The beta-numbers of a diagram in a `d × m` rectangle, viewed as elements of
-`Fin (d + m)`. The row index is read from top to bottom, so this family decreases. -/
+/-- The beta-numbers of a diagram in a $`d \times m` rectangle, viewed as elements of
+{lean}`Fin (d + m)`. The row index is read from top to bottom, so this family decreases. -/
 def rectBeta (μ : Set.Iic (rect d m)) (i : Fin d) : Fin (d + m) :=
   ⟨μ.val.betaNumber d i, by
     have hm := (le_rect_iff.mp μ.property).2
@@ -55,7 +58,7 @@ theorem strictAnti_rectBeta (μ : Set.Iic (rect d m)) : StrictAnti (rectBeta μ)
 def rectBetaSet (μ : Set.Iic (rect d m)) : Finset (Fin (d + m)) :=
   univ.image (rectBeta μ)
 
-/-- Forgetting the rectangular bound gives the ordinary `d`-bead display. -/
+/-- Forgetting the rectangular bound gives the ordinary {lean}`d`-bead display. -/
 @[simp] theorem map_valEmbedding_rectBetaSet (μ : Set.Iic (rect d m)) :
     (rectBetaSet μ).map Fin.valEmbedding = μ.val.betaSet d := by
   simp only [rectBetaSet, map_eq_image, image_image, Function.comp_def, Fin.valEmbedding_apply,
@@ -129,13 +132,13 @@ noncomputable def rectEquivFinset (d m : ℕ) :
 noncomputable instance (d m : ℕ) : Fintype (Set.Iic (rect d m)) :=
   Fintype.ofEquiv _ (rectEquivFinset d m).symm
 
-/-- The number of Young diagrams in a `d × m` rectangle is a binomial coefficient. -/
+/-- The number of Young diagrams in a $`d \times m` rectangle is a binomial coefficient. -/
 theorem natCard_le_rect (d m : ℕ) : Nat.card (Set.Iic (rect d m)) = (d + m).choose d := by
   rw [Nat.card_congr (rectEquivFinset d m), Nat.card_eq_fintype_card, Fintype.card_finset_len,
     Fintype.card_fin]
 
 /-- The complement of a diagram, rotated by a half-turn inside its bounding rectangle.
-Its row lengths are `m - μ.rowLen (d - 1 - i)`. -/
+Its row lengths are {lean}`fun i : ℕ => m - μ.val.rowLen (d - 1 - i)`. -/
 def rectComplement (μ : Set.Iic (rect d m)) : Set.Iic (rect d m) := by
   let f : Fin d → ℕ := fun i ↦ m - μ.val.rowLen i.rev
   have hf : Antitone f := by
@@ -212,7 +215,7 @@ def rectComplementOrderIso (d m : ℕ) : Set.Iic (rect d m) ≃o (Set.Iic (rect 
 @[simp] theorem rectComplementOrderIso_symm_apply (μ : (Set.Iic (rect d m))ᵒᵈ) :
     (rectComplementOrderIso d m).symm μ = rectComplement (OrderDual.ofDual μ) := (rfl)
 
-/-- Complementary diagrams fill the rectangle: their sizes add to `d * m`. -/
+/-- Complementary diagrams fill the rectangle: their sizes add to $`d \cdot m`. -/
 theorem card_rectComplement_add_card (μ : Set.Iic (rect d m)) :
     (rectComplement μ).val.card + μ.val.card = d * m := by
   have hsum : ∑ i : Fin d, μ.val.rowLen i.rev = μ.val.card := by

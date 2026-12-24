@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.Tiling.Tile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free actions on placed tiles
 
-The group `G` acts freely on the placed tiles of a protoset exactly when every prototile has
-trivial symmetries: a symmetry `s` of the prototile `i` fixes the placed tile of index `i` at `1`,
-and conversely `g` fixes the placed tile of index `i` at `h` only when `h⁻¹ * g * h` is a symmetry
-of the prototile `i`.
+The group $`G` acts freely on the placed tiles of a protoset exactly when every prototile has
+trivial symmetries: a symmetry $`s` of the prototile $`i` fixes the placed tile of index $`i` at
+$`1`, and conversely $`g` fixes the placed tile of index $`i` at $`h` only when
+$`h^{-1} \cdot g \cdot h` is a symmetry of the prototile $`i`.
 
 ## Main results
 
-* `DiscreteTiling.PlacedTile.isCancelSMul_iff`: `G` acts freely on `PlacedTile ps` if and only if
-  every prototile of `ps` has trivial symmetries.
+* {forward}`DiscreteTiling.PlacedTile.isCancelSMul_iff`: $`G` acts freely on
+  {name}`DiscreteTiling.PlacedTile` $`ps` if and only if every prototile of $`ps` has trivial
+  symmetries.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace DiscreteTiling.PlacedTile
 
 variable {G X ιₚ : Type*} [Group G] [MulAction G X] {ps : Protoset G X ιₚ}
 
-/-- `G` acts freely on the placed tiles of `ps` exactly when every prototile of `ps` has trivial
-symmetries. -/
+/-- {lean}`G` acts freely on the placed tiles of {lean}`ps` exactly when every prototile of
+{lean}`ps` has trivial symmetries. -/
 theorem isCancelSMul_iff : IsCancelSMul G (PlacedTile ps) ↔ ∀ i, (ps i).symmetries = ⊥ := by
   rw [isCancelSMul_iff_eq_one_of_smul_eq]
   refine ⟨fun h i => (Subgroup.eq_bot_iff_forall _).2 fun s hs => ?_, fun h g pt hg => ?_⟩

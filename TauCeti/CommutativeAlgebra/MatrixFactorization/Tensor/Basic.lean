@@ -8,38 +8,41 @@ module
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Basic
 public import TauCeti.Algebra.Homology.Curved.Tensor
 public import TauCeti.Algebra.Category.FGModuleCat.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of matrix factorizations
 
-For matrix factorizations `X` of `v` and `Y` of `w` over a commutative ring `S`, the tensor
-product of their underlying curved duplexes has components `X₀ ⊗ Y₀ ⊕ X₁ ⊗ Y₁` and
-`X₁ ⊗ Y₀ ⊕ X₀ ⊗ Y₁`, which are again finitely generated and projective. It is therefore a
-matrix factorization of the summed potential `v + w`. Closed maps tensor componentwise, which
-gives a bifunctor `S`-linear in each variable, and tensoring with any map preserves
-null-homotopic maps on either side.
+For matrix factorizations $`X` of $`v` and $`Y` of $`w` over a commutative ring $`S`, the tensor
+product of their underlying curved duplexes has components $`X_0 \otimes Y_0 \oplus X_1 \otimes Y_1`
+and $`X_1 \otimes Y_0 \oplus X_0 \otimes Y_1`, which are again finitely generated and projective. It
+is therefore a matrix factorization of the summed potential $`v + w`. Closed maps tensor
+componentwise, which gives a bifunctor $`S`-linear in each variable, and tensoring with any map
+preserves null-homotopic maps on either side.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.tensorObj`: the tensor product of matrix factorizations, a
+* {forward}`TauCeti.MatrixFactorization.tensorObj`: the tensor product of matrix factorizations, a
   matrix factorization of the summed potential.
-* `TauCeti.MatrixFactorization.tensor`: the tensor-product bifunctor.
+* {forward}`TauCeti.MatrixFactorization.tensor`: the tensor-product bifunctor.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.tensorHom_mem_nullHomotopic_left` and
-  `TauCeti.MatrixFactorization.tensorHom_mem_nullHomotopic_right`: the tensor product of a
+* {forward}`TauCeti.MatrixFactorization.tensorHom_mem_nullHomotopic_left` and
+  {forward}`TauCeti.MatrixFactorization.tensorHom_mem_nullHomotopic_right`: the tensor product of a
   null-homotopic map with any closed map, on either side, is null-homotopic.
-* `TauCeti.MatrixFactorization.nullHomotopic_le_comap_tensor_obj` and
-  `TauCeti.MatrixFactorization.nullHomotopic_le_comap_tensor_flip_obj`: tensoring with a fixed
-  factorization, on either side, preserves null-homotopic maps.
+* {forward}`TauCeti.MatrixFactorization.nullHomotopic_le_comap_tensor_obj` and
+  {forward}`TauCeti.MatrixFactorization.nullHomotopic_le_comap_tensor_flip_obj`: tensoring with a
+  fixed factorization, on either side, preserves null-homotopic maps.
 
 ## References
 
-* H. Knörrer, *Cohen–Macaulay modules on hypersurface singularities I*, Invent. Math. **88**
+* H. Knörrer, _Cohen–Macaulay modules on hypersurface singularities I_, Invent. Math. *88*
   (1987), 153–164, Section 2.
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Sections 1.2 and 3.
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Sections 1.2 and 3.
 -/
 
 public section
@@ -54,9 +57,9 @@ variable {S : Type u} [CommRing S] {v w : S}
 
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryCoproducts
 
-/-- The **tensor product** of a matrix factorization of `v` and a matrix factorization of `w`: the
-matrix factorization of `v + w` whose underlying curved duplex is the tensor product of curved
-duplexes. -/
+/-- The *tensor product* of a matrix factorization of {lean}`v` and a matrix factorization of
+{lean}`w`: the matrix factorization of $`v + w` whose underlying curved duplex is the tensor product
+of curved duplexes. -/
 -- The constructor is exposed so that the underlying curved duplex unfolds to the tensor product
 -- of curved duplexes, whose components occur in the types of the morphism formulas.
 @[expose] noncomputable def tensorObj (X : MatrixFactorization S v)
@@ -122,8 +125,8 @@ theorem tensorHom_comp_tensorHom (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y')
   exact CurvedDuplex.tensorHom_smul r f.hom g.hom
 
 variable (S v w) in
-/-- The **tensor-product bifunctor** from matrix factorizations of `v` and of `w` to matrix
-factorizations of `v + w`. -/
+/-- The *tensor-product bifunctor* from matrix factorizations of {lean}`v` and of {lean}`w` to
+matrix factorizations of $`v + w`. -/
 -- Exposed so that its objects and maps unfold to `tensorObj` and `tensorHom`.
 @[expose, simps]
 noncomputable def tensor :

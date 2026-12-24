@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Combinatorics.MoveStep
 public import TauCeti.Combinatorics.VectorPartition.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov bases of an integer matrix
 
-Let `A` be an integer matrix with rows indexed by a type `κ` and columns indexed by a finite type
-`ι`. The fibre of `A` over `b : κ → ℤ` is the set `A.vectorPartitions b` of nonnegative integer
-solutions `c : ι → ℕ` of `A c = b`; it may be empty or infinite. A set `M` of integer vectors
-acts on `ℕ^ι` by the steps `Set.IsMoveStep M` (`x ↦ x ± m`, in
-`TauCeti.Combinatorics.MoveStep`), and `M` is a *Markov basis* of `A` if these steps join any
-two points of each fibre inside that fibre. For moves in the kernel of `A`, a step never leaves
-a fibre, so a Markov basis is the same as a set of moves whose steps join any two points of
-`ℕ^ι` with the same image under `A`.
+Let $`A` be an integer matrix with rows indexed by a type $`\kappa` and columns indexed by a finite
+type $`\iota`. The fibre of $`A` over $`b : \kappa \to \mathbb{Z}` is the set
+$`\operatorname{vectorPartitions}(A, b)` of nonnegative integer solutions
+$`c : \iota \to \mathbb{N}` of $`A c = b`; it may be empty or infinite. A set $`M` of integer
+vectors acts on $`\mathbb{N}^{\iota}` by the steps {forward_lean}`Set.IsMoveStep M`
+($`x \mapsto x \pm m`, in {module}`TauCeti.Combinatorics.MoveStep`), and $`M` is a _Markov basis_ of
+$`A` if these steps join any two points of each fibre inside that fibre. For moves in the kernel of
+$`A`, a step never leaves a fibre, so a Markov basis is the same as a set of moves whose steps join
+any two points of $`\mathbb{N}^{\iota}` with the same image under $`A`.
 
 The fundamental theorem of Markov bases, which characterizes Markov bases by the toric ideal of
-`A`, is in `TauCeti.RingTheory.MvPolynomial.ToricIdeal.MarkovBasis`.
+$`A`, is in {module -checked}`TauCeti.RingTheory.MvPolynomial.ToricIdeal.MarkovBasis`.
 
 ## Main definitions
 
-* `Matrix.IsMarkovBasis A M`: any two points of a fibre `A.vectorPartitions b` are joined by
-  steps of `Set.IsMoveStep M` inside the fibre.
+* {forward}`Matrix.IsMarkovBasis` of $`A` and $`M`: any two points of a fibre
+  {name}`Matrix.vectorPartitions` of $`A` over $`b` are joined by steps of
+  {forward_lean}`Set.IsMoveStep M` inside the fibre.
 
 ## Main statements
 
-* `Set.IsMoveStep.mulVec_eq`: if every vector of `M` lies in the kernel of `A`, then a step of
-  `M` does not change `A x`.
-* `Matrix.IsMarkovBasis.reflTransGen`: steps of a Markov basis of `A` join any two
-  `x y : ι → ℕ` with `A x = A y` in `ℕ^ι`.
-* `Matrix.isMarkovBasis_iff_reflTransGen`: for moves in the kernel of `A`, `M` is a Markov basis
-  exactly when any two `x y : ι → ℕ` with `A x = A y` are joined by steps of `M` in `ℕ^ι`.
+* {forward}`Set.IsMoveStep.mulVec_eq`: if every vector of $`M` lies in the kernel of $`A`, then a
+  step of $`M` does not change $`A x`.
+* {forward}`Matrix.IsMarkovBasis.reflTransGen`: steps of a Markov basis of $`A` join any two
+  $`x y : \iota \to \mathbb{N}` with $`A x = A y` in $`\mathbb{N}^{\iota}`.
+* {forward}`Matrix.isMarkovBasis_iff_reflTransGen`: for moves in the kernel of $`A`, $`M` is a
+  Markov basis exactly when any two $`x y : \iota \to \mathbb{N}` with $`A x = A y` are joined by
+  steps of $`M` in $`\mathbb{N}^{\iota}`.
 
 ## References
 
@@ -52,8 +58,8 @@ namespace Set
 
 variable {M : Set (ι → ℤ)} {x y : ι → ℕ}
 
-/-- If every vector of `M` lies in the kernel of `A`, then a step of `M` does not change the
-value `A x`. -/
+/-- If every vector of {lean}`M` lies in the kernel of {lean}`A`, then a step of {lean}`M` does not
+change the value $`A x`. -/
 theorem IsMoveStep.mulVec_eq [Fintype ι] {A : Matrix κ ι ℤ} (hM : ∀ m ∈ M, A *ᵥ m = 0)
     (h : M.IsMoveStep x y) :
     A *ᵥ (fun j => (x j : ℤ)) = A *ᵥ (fun j => (y j : ℤ)) := by
@@ -72,23 +78,24 @@ namespace Matrix
 
 variable [Fintype ι] {A : Matrix κ ι ℤ} {b : κ → ℤ}
 
-/-- A *Markov basis* of `A`: for every `b`, any two points of the fibre `A.vectorPartitions b`
-are joined by a finite sequence of points of the fibre, each obtained from the previous one by
-adding or subtracting a vector of `M`. -/
+/-- A _Markov basis_ of {lean}`A`: for every $`b`, any two points of the fibre
+{name}`Matrix.vectorPartitions` of $`A` over $`b` are joined by a finite sequence of points of the
+fibre, each obtained from the previous one by adding or subtracting a vector of {lean}`M`. -/
 def IsMarkovBasis (A : Matrix κ ι ℤ) (M : Set (ι → ℤ)) : Prop :=
   ∀ (b : κ → ℤ) (x y : A.vectorPartitions b),
     Relation.ReflTransGen (fun u v : A.vectorPartitions b => M.IsMoveStep u.val v.val) x y
 
 variable {M : Set (ι → ℤ)}
 
-/-- `M` is a Markov basis of `A` exactly when, for every `b`, any two points of the fibre
-`A.vectorPartitions b` are joined by steps of `M` inside the fibre. -/
+/-- {lean}`M` is a Markov basis of {lean}`A` exactly when, for every $`b`, any two points of the
+fibre {name}`Matrix.vectorPartitions` of $`A` over $`b` are joined by steps of {lean}`M` inside the
+fibre. -/
 theorem isMarkovBasis_iff : A.IsMarkovBasis M ↔ ∀ (b : κ → ℤ) (x y : A.vectorPartitions b),
     Relation.ReflTransGen (fun u v : A.vectorPartitions b => M.IsMoveStep u.val v.val) x y :=
   Iff.rfl
 
-/-- Steps of a Markov basis `M` of `A` join any two vectors `x y : ι → ℕ` with `A x = A y` in
-`ℕ^ι`. -/
+/-- Steps of a Markov basis {lean}`M` of {lean}`A` join any two vectors
+$`x y : \iota \to \mathbb{N}` with $`A x = A y` in $`\mathbb{N}^{\iota}`. -/
 theorem IsMarkovBasis.reflTransGen (h : A.IsMarkovBasis M) {x y : ι → ℕ}
     (hxy : A *ᵥ (fun j => (x j : ℤ)) = A *ᵥ (fun j => (y j : ℤ))) :
     Relation.ReflTransGen M.IsMoveStep x y :=
@@ -96,8 +103,8 @@ theorem IsMarkovBasis.reflTransGen (h : A.IsMarkovBasis M) {x y : ι → ℕ}
   (isMarkovBasis_iff.1 h _ ⟨x, mem_vectorPartitions.mpr rfl⟩
     ⟨y, mem_vectorPartitions.mpr hxy.symm⟩).lift Subtype.val fun _ _ h => h
 
-/-- For moves in the kernel of `A`, a sequence of steps of `M` in `ℕ^ι` that starts at a point
-of a fibre stays in that fibre. -/
+/-- For moves in the kernel of {lean}`A`, a sequence of steps of {lean}`M` in $`\mathbb{N}^{\iota}`
+that starts at a point of a fibre stays in that fibre. -/
 private theorem reflTransGen_vectorPartitions (hM : ∀ m ∈ M, A *ᵥ m = 0)
     {x y : A.vectorPartitions b} (h : Relation.ReflTransGen M.IsMoveStep x.val y.val) :
     Relation.ReflTransGen (fun u v : A.vectorPartitions b => M.IsMoveStep u.val v.val) x y := by
@@ -114,8 +121,9 @@ private theorem reflTransGen_vectorPartitions (hM : ∀ m ∈ M, A *ᵥ m = 0)
     exact ⟨mem_vectorPartitions.mpr
       ((Set.IsMoveStep.mulVec_eq hM hzw).symm.trans (mem_vectorPartitions.mp hz)), ih.tail hzw⟩
 
-/-- For moves in the kernel of `A`, `M` is a Markov basis of `A` exactly when any two vectors
-`x y : ι → ℕ` with `A x = A y` are joined by steps of `M` in `ℕ^ι`. -/
+/-- For moves in the kernel of {lean}`A`, {lean}`M` is a Markov basis of {lean}`A` exactly when any
+two vectors $`x y : \iota \to \mathbb{N}` with $`A x = A y` are joined by steps of {lean}`M` in
+$`\mathbb{N}^{\iota}`. -/
 theorem isMarkovBasis_iff_reflTransGen (hM : ∀ m ∈ M, A *ᵥ m = 0) :
     A.IsMarkovBasis M ↔ ∀ x y : ι → ℕ,
       A *ᵥ (fun j => (x j : ℤ)) = A *ᵥ (fun j => (y j : ℤ)) →

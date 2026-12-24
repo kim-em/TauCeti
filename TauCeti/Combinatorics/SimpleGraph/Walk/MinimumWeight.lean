@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum edge weight of a walk
@@ -22,14 +25,15 @@ instead of carrying a minimizing edge and a lower-bound property separately.
 
 ## Main definitions and results
 
-* `SimpleGraph.Walk.minEdgeWeight`: the minimum edge weight along a nonempty walk.
-* `SimpleGraph.Walk.exists_weight_eq_minEdgeWeight`: some traversed edge attains the minimum.
-* `SimpleGraph.Walk.le_minEdgeWeight_iff`: the universal property of the minimum.
-* `SimpleGraph.Adj.minEdgeWeight_toWalk`: the minimum on a one-edge walk.
-* `SimpleGraph.Walk.minEdgeWeight_reverse`: reversal does not change the minimum.
-* `SimpleGraph.Walk.minEdgeWeight_map`: mapping a walk pulls the edge weights back.
-* `SimpleGraph.Walk.minEdgeWeight_cons`: the minimum after prepending an edge.
-* `SimpleGraph.Walk.minEdgeWeight_append`: the minimum after appending two nonempty walks.
+* {forward}`SimpleGraph.Walk.minEdgeWeight`: the minimum edge weight along a nonempty walk.
+* {forward}`SimpleGraph.Walk.exists_weight_eq_minEdgeWeight`: some traversed edge attains the
+  minimum.
+* {forward}`SimpleGraph.Walk.le_minEdgeWeight_iff`: the universal property of the minimum.
+* {forward}`SimpleGraph.Adj.minEdgeWeight_toWalk`: the minimum on a one-edge walk.
+* {forward}`SimpleGraph.Walk.minEdgeWeight_reverse`: reversal does not change the minimum.
+* {forward}`SimpleGraph.Walk.minEdgeWeight_map`: mapping a walk pulls the edge weights back.
+* {forward}`SimpleGraph.Walk.minEdgeWeight_cons`: the minimum after prepending an edge.
+* {forward}`SimpleGraph.Walk.minEdgeWeight_append`: the minimum after appending two nonempty walks.
 -/
 
 public section

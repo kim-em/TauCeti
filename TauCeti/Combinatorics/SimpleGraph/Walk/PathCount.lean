@@ -9,27 +9,30 @@ public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import TauCeti.Combinatorics.SimpleGraph.Walk.Counting
 
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting paths in a graph of bounded degree
 
-Let `G` be a graph whose vertices all have at most `k` neighbours. A path of length
-`n ≥ 1` starting at `x` has at most `k` choices for its first step, and each later step must avoid
-the vertex just left, which leaves at most `k - 1` choices. So at most `k (k - 1) ^ (n - 1)` paths
-of length `n` start at `x`, and at most `(k - 1) ^ (n - 1)` of them have a prescribed second vertex.
-The subtraction `k - 1` is the truncated subtraction of `ℕ`. A path starting at `x` is recorded as
-an element of `Σ y, G.Walk x y`.
+Let $`G` be a graph whose vertices all have at most $`k` neighbours. A path of length $`n \ge 1`
+starting at $`x` has at most $`k` choices for its first step, and each later step must avoid the
+vertex just left, which leaves at most $`k - 1` choices. So at most $`k (k - 1)^{n - 1}` paths of
+length $`n` start at $`x`, and at most $`(k - 1)^{n - 1}` of them have a prescribed second vertex.
+The subtraction $`k - 1` is the truncated subtraction of $`\mathbb{N}`. A path starting at $`x` is
+recorded as an element of $`\Sigma_{y}\, \operatorname{Walk}_G(x, y)`.
 
 ## Main results
 
-* `SimpleGraph.encard_setOfPred_isPath_length_getVert_one_le`: at most `(k - 1) ^ (n - 1)` paths of
-  length `n` start at `x` and have second vertex `y`.
-* `SimpleGraph.encard_setOfPred_isPath_length_le`: for `n ≠ 0`, at most `k (k - 1) ^ (n - 1)` paths
-  of length `n` start at `x`.
+* {forward}`SimpleGraph.encard_setOfPred_isPath_length_getVert_one_le`: at most $`(k - 1)^{n - 1}`
+  paths of length $`n` start at $`x` and have second vertex $`y`.
+* {forward}`SimpleGraph.encard_setOfPred_isPath_length_le`: for $`n \ne 0`, at most
+  $`k (k - 1)^{n - 1}` paths of length $`n` start at $`x`.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, inequality
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, inequality
   (3.5), p. 41.
 -/
 
@@ -41,9 +44,9 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- A path of length `n + 1` from `x` with second vertex `y` is the step from `x` to `y` followed
-by a path of length `n` from `y` that avoids `x`, so there are at most as many of the first kind as
-of the second. -/
+/-- A path of length $`n + 1` from {lean}`x` with second vertex {lean}`y` is the step from {lean}`x`
+to {lean}`y` followed by a path of length {lean}`n` from {lean}`y` that avoids {lean}`x`, so there
+are at most as many of the first kind as of the second. -/
 private theorem encard_setOfPred_isPath_getVert_one_le_encard (x y : V) (n : ℕ) :
     {q : Σ z, G.Walk x z | q.2.IsPath ∧ q.2.length = n + 1 ∧ q.2.getVert 1 = y}.encard ≤
       {q : Σ z, G.Walk y z | q.2.IsPath ∧ q.2.length = n ∧ x ∉ q.2.support}.encard := by
@@ -59,8 +62,8 @@ private theorem encard_setOfPred_isPath_getVert_one_le_encard (x y : V) (n : ℕ
     rw [Walk.cons_isPath_iff] at hp
     exact ⟨⟨z, q⟩, ⟨hp.1, by simpa using hlen, hp.2⟩, rfl⟩
 
-/-- If all vertices have at most `k` neighbours, then at most `(k - 1) ^ n` paths of length
-`n + 1` start at `x` and have second vertex `y`. -/
+/-- If all vertices have at most {lean}`k` neighbours, then at most $`(k - 1)^n` paths of length
+$`n + 1` start at {lean}`x` and have second vertex {lean}`y`. -/
 private theorem encard_setOfPred_isPath_length_succ_getVert_one_le {k : ℕ}
     (hdeg : ∀ v, (G.neighborSet v).encard ≤ k) (n : ℕ) (x y : V) :
     {q : Σ z, G.Walk x z | q.2.IsPath ∧ q.2.length = n + 1 ∧ q.2.getVert 1 = y}.encard ≤
@@ -97,9 +100,9 @@ private theorem encard_setOfPred_isPath_length_succ_getVert_one_le {k : ℕ}
     exact (encard_setOfPred_isPath_getVert_one_le_encard x y (n + 1)).trans <|
       (Set.encard_le_encard hsub).trans <| set_encard_biUnion_le_mul hcard fun z _ => ih y z
 
-/-- If all vertices have at most `k` neighbours, then at most `(k - 1) ^ (n - 1)` paths of length
-`n` start at `x` and have second vertex `y`. For `n = 0` the only such path is the empty walk,
-whose vertex number `1` is `x`. -/
+/-- If all vertices have at most {lean}`k` neighbours, then at most $`(k - 1)^{n - 1}` paths of
+length {lean}`n` start at {lean}`x` and have second vertex {lean}`y`. For $`n = 0` the only such
+path is the empty walk, whose vertex number $`1` is {lean}`x`. -/
 theorem encard_setOfPred_isPath_length_getVert_one_le {k : ℕ}
     (hdeg : ∀ v, (G.neighborSet v).encard ≤ k) (x y : V) (n : ℕ) :
     {q : Σ z, G.Walk x z | q.2.IsPath ∧ q.2.length = n ∧ q.2.getVert 1 = y}.encard ≤
@@ -111,8 +114,8 @@ theorem encard_setOfPred_isPath_length_getVert_one_le {k : ℕ}
     exact (Set.encard_le_encard hsub).trans (by simp)
   | succ n => exact encard_setOfPred_isPath_length_succ_getVert_one_le hdeg n x y
 
-/-- If all vertices have at most `k` neighbours, then for `n ≠ 0` at most `k (k - 1) ^ (n - 1)`
-paths of length `n` start at `x`. -/
+/-- If all vertices have at most {lean}`k` neighbours, then for $`n \ne 0` at most
+$`k (k - 1)^{n - 1}` paths of length {lean}`n` start at {lean}`x`. -/
 theorem encard_setOfPred_isPath_length_le {k : ℕ} (hdeg : ∀ v, (G.neighborSet v).encard ≤ k)
     (x : V) {n : ℕ} (hn : n ≠ 0) :
     {q : Σ z, G.Walk x z | q.2.IsPath ∧ q.2.length = n}.encard ≤ (k * (k - 1) ^ (n - 1) : ℕ) := by

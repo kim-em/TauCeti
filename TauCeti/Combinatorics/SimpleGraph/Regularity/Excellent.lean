@@ -13,59 +13,68 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good, excellent and uniform sets of vertices
 
-These are the notions of Malliaris and Shelah's stable regularity lemma. For a finite set `P` of
-vertices, a vertex `b` and `v : Bool`, `disagree G P b v` is the set of `a ∈ P` whose adjacency to
-`b` differs from `v`. A **vote** of `b` on `P` at tolerance `η` is a `v` with fewer than `η · #P`
-disagreements.
+These are the notions of Malliaris and Shelah's stable regularity lemma. For a finite set $`P` of
+vertices, a vertex $`b` and {forward_lean (ns := SimpleGraph)}`(v : Bool)`,
+{forward}`SimpleGraph.disagree` applied to $`G`, $`P`, $`b`, $`v` is the set of $`a \in P` whose
+adjacency to $`b` differs from $`v`. A *vote* of $`b` on $`P` at tolerance $`\eta` is a $`v` with
+fewer than $`\eta \cdot \#P` disagreements.
 
-* `P` is `η`-**good** when every vertex of the graph has a vote on `P` at tolerance `η`.
-* `A` and `B` form an `ε`-**uniform pair** when, for some `σ`, fewer than `ε · #A` vertices of `A`
-  fail to have the vote `σ` on `B` at tolerance `ε`.
-* `A` is `ε`-**excellent** when it is `ε`-good and forms an `ε`-uniform pair with every `ε`-good
-  set.
+* $`P` is $`\eta`-*good* when every vertex of the graph has a vote on $`P` at tolerance $`\eta`.
+* $`A` and $`B` form an $`\varepsilon`-*uniform pair* when, for some $`\sigma`, fewer than
+  $`\varepsilon \cdot \#A` vertices of $`A` fail to have the vote $`\sigma` on $`B` at tolerance
+  $`\varepsilon`.
+* $`A` is $`\varepsilon`-*excellent* when it is $`\varepsilon`-good and forms an
+  $`\varepsilon`-uniform pair with every $`\varepsilon`-good set.
 
 A singleton is excellent at every positive tolerance. On a nonempty vertex type a good set is
-nonempty, so its tolerance is positive. The **bridge** from goodness to excellence: on a nonempty
-vertex type, for `η ≤ δ (1 - 2 δ)`, every `η`-good set is `δ`-excellent. The tolerance `η` is
-then positive, which forces `0 < δ < 1/2`.
+nonempty, so its tolerance is positive. The *bridge* from goodness to excellence: on a nonempty
+vertex type, for $`\eta \le \delta (1 - 2 \delta)`, every $`\eta`-good set is $`\delta`-excellent.
+The tolerance $`\eta` is then positive, which forces $`0 < \delta < 1/2`.
 
-Given a `δ`-good test set `B`, let `B₀` be the larger class of `B` by vote on `A`, with common
-vote `σ`. A vertex of `A` failing the vote `σ` on `B` has the vote `!σ` on `B`, so it disagrees
-with `σ` on more than a `1 - 2 δ` fraction of `B₀`, while each vertex of `B₀` has fewer than
-`η · #A` disagreements on `A`. Double counting the disagreeing pairs in `A × B₀` bounds the failing
-vertices by `η · #A / (1 - 2 δ) ≤ δ · #A`.
+Given a $`\delta`-good test set $`B`, let $`B_0` be the larger class of $`B` by vote on $`A`, with
+common vote $`\sigma`. A vertex of $`A` failing the vote $`\sigma` on $`B` has the vote
+{forward_lean}`!σ` on $`B`, so it disagrees with $`\sigma` on more than a $`1 - 2 \delta` fraction
+of $`B_0`, while each vertex of $`B_0` has fewer than $`\eta \cdot \#A` disagreements on $`A`.
+Double counting the disagreeing pairs in $`A \times B_0` bounds the failing vertices by
+$`\eta \cdot \#A / (1 - 2 \delta) \le \delta \cdot \#A`.
 
 On an empty vertex type the empty set is good at every tolerance, and it forms no uniform pair with
 itself, so the bridge needs a vertex.
 
 ## Main definitions
 
-* `SimpleGraph.disagree G P b v`: the vertices of `P` whose adjacency to `b` differs from `v`.
-* `SimpleGraph.IsGood G η P`: every vertex has a vote on `P` at tolerance `η`.
-* `SimpleGraph.IsUniformPair G ε A B`: for some `σ`, fewer than `ε · #A` vertices of `A` fail to
-  have the vote `σ` on `B`.
-* `SimpleGraph.IsExcellent G ε A`: `A` is `ε`-good and forms an `ε`-uniform pair with every
-  `ε`-good set.
+* {forward}`SimpleGraph.disagree` applied to $`G`, $`P`, $`b`, $`v`: the vertices of $`P` whose
+  adjacency to $`b` differs from $`v`.
+* {forward_lean}`SimpleGraph.IsGood G η P`: every vertex has a vote on $`P` at tolerance $`\eta`.
+* {forward_lean}`SimpleGraph.IsUniformPair G ε A B`: for some $`\sigma`, fewer than
+  $`\varepsilon \cdot \#A` vertices of $`A` fail to have the vote $`\sigma` on $`B`.
+* {forward_lean}`SimpleGraph.IsExcellent G ε A`: $`A` is $`\varepsilon`-good and forms an
+  $`\varepsilon`-uniform pair with every $`\varepsilon`-good set.
 
 ## Main results
 
-* `SimpleGraph.card_disagree_add_card_disagree_not` and `SimpleGraph.eq_of_card_disagree_lt`:
-  each vertex of `P` disagrees with exactly one vote, so votes at tolerance at most `1/2` are
-  unique.
-* `SimpleGraph.IsExcellent.isGood` and `SimpleGraph.IsExcellent.isUniformPair`: an excellent set is
-  good, and forms a uniform pair with every good set.
-* `SimpleGraph.isExcellent_singleton`: a singleton is excellent at every positive tolerance.
-* `SimpleGraph.IsGood.pos`: on a nonempty vertex type the tolerance of a good set is positive.
-* `SimpleGraph.IsGood.isExcellent`: on a nonempty vertex type, for `η ≤ δ (1 - 2 δ)`, every
-  `η`-good set is `δ`-excellent.
+* {forward}`SimpleGraph.card_disagree_add_card_disagree_not` and
+  {forward}`SimpleGraph.eq_of_card_disagree_lt`: each vertex of $`P` disagrees with exactly one
+  vote, so votes at tolerance at most $`1/2` are unique.
+* {forward}`SimpleGraph.IsExcellent.isGood` and {forward}`SimpleGraph.IsExcellent.isUniformPair`: an
+  excellent set is good, and forms a uniform pair with every good set.
+* {forward}`SimpleGraph.isExcellent_singleton`: a singleton is excellent at every positive
+  tolerance.
+* {forward}`SimpleGraph.IsGood.pos`: on a nonempty vertex type the tolerance of a good set is
+  positive.
+* {forward}`SimpleGraph.IsGood.isExcellent`: on a nonempty vertex type, for
+  $`\eta \le \delta (1 - 2 \delta)`, every $`\eta`-good set is $`\delta`-excellent.
 
 ## References
 
-* M. Malliaris and S. Shelah, *Regularity lemmas for stable graphs*, Trans. Amer. Math. Soc. 366
+* M. Malliaris and S. Shelah, _Regularity lemmas for stable graphs_, Trans. Amer. Math. Soc. 366
   (2014), no. 3, 1551–1585, Definition 5.2, Remark 5.3 and Claim 5.6.
 -/
 
@@ -77,23 +86,23 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The vertices of `P` whose adjacency to `b` differs from the vote `v`. -/
+/-- The vertices of {lean}`P` whose adjacency to {lean}`b` differs from the vote {lean}`v`. -/
 def disagree (P : Finset V) (b : V) (v : Bool) : Finset V :=
   P.filter fun a => decide (G.Adj a b) ≠ v
 
-/-- `P` is `η`-**good** (Malliaris–Shelah, Definition 5.2(1)): every vertex `b` has a vote on `P`
-at tolerance `η`, a `v` with fewer than `η · #P` disagreements. -/
+/-- {lean}`P` is {lean}`η`-*good* (Malliaris–Shelah, Definition 5.2(1)): every vertex $`b` has a
+vote on {lean}`P` at tolerance {lean}`η`, a $`v` with fewer than $`\eta \cdot \#P` disagreements. -/
 def IsGood (η : ℝ) (P : Finset V) : Prop :=
   ∀ b : V, ∃ v : Bool, (#(G.disagree P b v) : ℝ) < η * #P
 
-/-- `A` and `B` form an `ε`-**uniform pair** (Malliaris–Shelah, Claim 5.6 with equal tolerances):
-for some `σ`, fewer than `ε · #A` vertices of `A` fail to have the vote `σ` on `B` at tolerance
-`ε`. -/
+/-- {lean}`A` and {lean}`B` form an {lean}`ε`-*uniform pair* (Malliaris–Shelah, Claim 5.6 with equal
+tolerances): for some $`\sigma`, fewer than $`\varepsilon \cdot \#A` vertices of {lean}`A` fail to
+have the vote $`\sigma` on {lean}`B` at tolerance {lean}`ε`. -/
 def IsUniformPair (ε : ℝ) (A B : Finset V) : Prop :=
   ∃ σ : Bool, (#(A.filter fun a => ¬ ((#(G.disagree B a σ) : ℝ) < ε * #B)) : ℝ) < ε * #A
 
-/-- `A` is `ε`-**excellent** (Malliaris–Shelah, Definition 5.2(2) with equal tolerances): it is
-`ε`-good and forms an `ε`-uniform pair with every `ε`-good set. -/
+/-- {lean}`A` is {lean}`ε`-*excellent* (Malliaris–Shelah, Definition 5.2(2) with equal tolerances):
+it is {lean}`ε`-good and forms an {lean}`ε`-uniform pair with every {lean}`ε`-good set. -/
 def IsExcellent (ε : ℝ) (A : Finset V) : Prop :=
   G.IsGood ε A ∧ ∀ B : Finset V, G.IsGood ε B → G.IsUniformPair ε A B
 
@@ -124,7 +133,7 @@ theorem disagree_union [DecidableEq V] (P Q : Finset V) (b : V) (v : Bool) :
     G.disagree (P ∪ Q) b v = G.disagree P b v ∪ G.disagree Q b v :=
   filter_union _ _ _
 
-/-- Each vertex of `P` disagrees with exactly one of the two votes. -/
+/-- Each vertex of {lean}`P` disagrees with exactly one of the two votes. -/
 theorem card_disagree_add_card_disagree_not (P : Finset V) (b : V) (v : Bool) :
     #(G.disagree P b v) + #(G.disagree P b !v) = #P := by
   rw [← card_filter_add_card_filter_not (s := P) fun a => decide (G.Adj a b) ≠ v]
@@ -132,8 +141,8 @@ theorem card_disagree_add_card_disagree_not (P : Finset V) (b : V) (v : Bool) :
   congr 2
   exact filter_congr fun a _ => by cases v <;> simp
 
-/-- **Votes are unique** at a tolerance of at most `1/2`: the two votes have disagreement sets
-partitioning `P`, so they cannot both have fewer than `#P / 2` disagreements. -/
+/-- *Votes are unique* at a tolerance of at most $`1/2`: the two votes have disagreement sets
+partitioning {lean}`P`, so they cannot both have fewer than {lean}`#P / 2` disagreements. -/
 theorem eq_of_card_disagree_lt {η : ℝ} (hη : η ≤ 1 / 2) {P : Finset V} {b : V} {v w : Bool}
     (hv : (#(G.disagree P b v) : ℝ) < η * #P) (hw : (#(G.disagree P b w) : ℝ) < η * #P) :
     v = w := by
@@ -165,7 +174,7 @@ theorem IsGood.mono {η η' : ℝ} {P : Finset V} (h : G.IsGood η P) (hη : η 
   fun b => (h b).imp fun _ hv => hv.trans_le (mul_le_mul_of_nonneg_right hη (by positivity))
 
 /-- On a nonempty vertex type a good set is nonempty: a vote on the empty set would need fewer than
-`0` disagreements. -/
+$`0` disagreements. -/
 theorem IsGood.nonempty [Nonempty V] {η : ℝ} {P : Finset V} (h : G.IsGood η P) : P.Nonempty := by
   rcases P.eq_empty_or_nonempty with rfl | hP
   · obtain ⟨v, hv⟩ := h (Classical.arbitrary V)
@@ -174,7 +183,7 @@ theorem IsGood.nonempty [Nonempty V] {η : ℝ} {P : Finset V} (h : G.IsGood η 
   · exact hP
 
 /-- On a nonempty vertex type the tolerance of a good set is positive: a vote on the nonempty set
-has fewer than `η · #P` disagreements. -/
+has fewer than $`\eta \cdot \#P` disagreements. -/
 theorem IsGood.pos [Nonempty V] {η : ℝ} {P : Finset V} (h : G.IsGood η P) : 0 < η := by
   obtain ⟨v, hv⟩ := h (Classical.arbitrary V)
   have hP : (0 : ℝ) < #P := by exact_mod_cast h.nonempty.card_pos
@@ -204,8 +213,9 @@ theorem isExcellent_singleton {ε : ℝ} (hε : 0 < ε) (a : V) : G.IsExcellent 
   have hσ' : ¬ ε * #B ≤ #(G.disagree B a σ) := not_le.2 hσ
   exact ⟨σ, by simpa [filter_singleton, hσ'] using hε⟩
 
-/-- A vertex `a` without the vote `σ` on a `δ`-good set `B` has the vote `!σ`, so on any `B₀ ⊆ B`
-it disagrees with `σ` at all but at most `δ · #B` vertices. -/
+/-- A vertex {lean}`a` without the vote {lean}`σ` on a {lean}`δ`-good set {lean}`B` has the vote
+{lean}`!σ`, so on any $`B_0 \subseteq B` it disagrees with {lean}`σ` at all but at most
+{lean}`δ * #B` vertices. -/
 private theorem sub_le_card_disagree_of_not_vote {δ : ℝ} {B B₀ : Finset V} (hB : G.IsGood δ B)
     (hB₀ : B₀ ⊆ B) {a : V} {σ : Bool} (ha : ¬ (#(G.disagree B a σ) : ℝ) < δ * #B) :
     (#B₀ : ℝ) - δ * #B ≤ #(G.disagree B₀ a σ) := by
@@ -217,9 +227,10 @@ private theorem sub_le_card_disagree_of_not_vote {δ : ℝ} {B B₀ : Finset V} 
     exact_mod_cast card_disagree_add_card_disagree_not B₀ a σ
   linarith
 
-/-- **The bridge from goodness to excellence.** On a nonempty vertex type, for `η ≤ δ (1 - 2 δ)`,
-every `η`-good set is `δ`-excellent. The usual restrictions on the tolerances follow from the
-hypotheses: goodness makes `η` positive, which forces `0 < δ < 1/2`. -/
+/-- *The bridge from goodness to excellence.* On a nonempty vertex type, for
+$`\eta \le \delta (1 - 2 \delta)`, every {lean}`η`-good set is {lean}`δ`-excellent. The usual
+restrictions on the tolerances follow from the hypotheses: goodness makes {lean}`η` positive, which
+forces $`0 < \delta < 1/2`. -/
 theorem IsGood.isExcellent [Nonempty V] {δ η : ℝ} (hη : η ≤ δ * (1 - 2 * δ)) {A : Finset V}
     (hA : G.IsGood η A) : G.IsExcellent δ A := by
   have hpos : 0 < δ * (1 - 2 * δ) := hA.pos.trans_le hη

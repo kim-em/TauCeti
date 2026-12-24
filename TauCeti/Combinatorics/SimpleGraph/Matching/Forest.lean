@@ -13,25 +13,29 @@ public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matchings in forests
 
-- `SimpleGraph.IsAcyclic.eq_bot_of_isCycles`: a finite acyclic graph satisfying `IsCycles`
-  has no edges.
-- `SimpleGraph.IsAcyclic.eq_of_isPerfectMatching`: a finite forest has at most one perfect
+- {forward}`SimpleGraph.IsAcyclic.eq_bot_of_isCycles`: a finite acyclic graph satisfying
+  {forward_lean (ns := SimpleGraph.IsAcyclic)}`IsCycles` has no edges.
+- {forward}`SimpleGraph.IsAcyclic.eq_of_isPerfectMatching`: a finite forest has at most one perfect
   matching.
-- `SimpleGraph.IsAcyclic.charpoly_adjMatrix_eq_matchingPolynomial`: for a finite forest, the
-  characteristic polynomial of the adjacency matrix equals its matching polynomial.
-- `SimpleGraph.charpoly_adjMatrix_eq_matchingPolynomial_iff`: conversely, equality holds only for
-  forests.
-- `SimpleGraph.IsAcyclic.count_zero_adjSpectrum`: for a forest, `0` has multiplicity `n - 2ν` in
-  the adjacency spectrum, stated as `count 0 + 2ν = n` in `ℕ∞`.
-- `SimpleGraph.IsAcyclic.det_adjMatrix`: for a forest, `det A = (-1)^(n/2)` if it has a perfect
-  matching and `det A = 0` otherwise, over every commutative ring.
-- `SimpleGraph.IsAcyclic.norm_le_of_isRoot_matchingPolynomial`: if every vertex of a forest has
-  degree at most `d` and `d ≥ 2`, every root `x` of its matching polynomial, in any normed field,
-  satisfies `‖x‖ ≤ 2 √(d - 1)`.
+- {forward}`SimpleGraph.IsAcyclic.charpoly_adjMatrix_eq_matchingPolynomial`: for a finite forest,
+  the characteristic polynomial of the adjacency matrix equals its matching polynomial.
+- {forward}`SimpleGraph.charpoly_adjMatrix_eq_matchingPolynomial_iff`: conversely, equality holds
+  only for forests.
+- {forward}`SimpleGraph.IsAcyclic.count_zero_adjSpectrum`: for a forest, $`0` has multiplicity
+  $`n - 2\nu` in the adjacency spectrum, stated as $`\operatorname{count}(0) + 2\nu = n` in
+  {lean}`ℕ∞`.
+- {forward}`SimpleGraph.IsAcyclic.det_adjMatrix`: for a forest, $`\det A = (-1)^{n/2}` if it has a
+  perfect matching and $`\det A = 0` otherwise, over every commutative ring.
+- {forward}`SimpleGraph.IsAcyclic.norm_le_of_isRoot_matchingPolynomial`: if every vertex of a forest
+  has degree at most $`d` and $`d \ge 2`, every root $`x` of its matching polynomial, in any normed
+  field, satisfies $`\|x\| \le 2 \sqrt{d - 1}`.
 
 Consequently identities about the matching polynomial of a tree can be studied using its
 adjacency eigenvalues. No connectedness or nonemptiness is required.
@@ -41,15 +45,16 @@ average is already the unsigned characteristic polynomial.
 
 ## References
 
-* C. D. Godsil, *Algebraic matching theory*, Electron. J. Combin. 2 (1995), #R8, §1.
-* D. A. Spielman, *Spectral Graph Theory*, Lecture 26 (2018), Theorem 26.3.2.
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer 2014, Lemma 3.32, p. 42.
+* C. D. Godsil, _Algebraic matching theory_, Electron. J. Combin. 2 (1995), #R8, §1.
+* D. A. Spielman, _Spectral Graph Theory_, Lecture 26 (2018), Theorem 26.3.2.
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer 2014, Lemma 3.32, p. 42.
 * A. W. Marcus, D. A. Spielman, N. Srivastava, *Interlacing families I: bipartite Ramanujan graphs
-  of all degrees*, Ann. of Math. 182 (2015), Theorem 3.2, for the root bound `2 √(d - 1)`.
+  of all degrees*, Ann. of Math. 182 (2015), Theorem 3.2, for the root bound $`2 \sqrt{d - 1}`.
 
-The nullity is adapted from lean-ASGT, <https://github.com/bjbraams/lean-ASGT>,
-file `ASGT/GraphPolynomials/Matching.lean` (`IsAcyclic.count_zero_adjSpectrum`), where
-the matching number is a natural number defined through finsets of edges.
+The nullity is adapted from lean-ASGT, {url}`https://github.com/bjbraams/lean-ASGT`, file
+[ASGT/GraphPolynomials/Matching.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphPolynomials/Matching.lean)
+({forward (full := SimpleGraph.IsAcyclic.count_zero_adjSpectrum)}`IsAcyclic.count_zero_adjSpectrum`),
+where the matching number is a natural number defined through finsets of edges.
 -/
 
 public section
@@ -62,7 +67,7 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- A finite acyclic graph satisfying `IsCycles` has no edges. -/
+/-- A finite acyclic graph satisfying {name}`IsCycles` has no edges. -/
 theorem IsAcyclic.eq_bot_of_isCycles [Finite V] (hG : G.IsAcyclic)
     (hCycles : G.IsCycles) : G = ⊥ := by
   apply eq_bot_iff_forall_not_adj.mpr
@@ -70,8 +75,8 @@ theorem IsAcyclic.eq_bot_of_isCycles [Finite V] (hG : G.IsAcyclic)
   exact isBridge_iff.mp (isAcyclic_iff_forall_adj_isBridge.mp hG hadj)
     (hCycles.reachable_deleteEdges hadj)
 
-/-- If `G` is a finite acyclic graph and `M` and `N` are perfect matchings of `G`, then
-`M = N`. -/
+/-- If {lean}`G` is a finite acyclic graph and {lean}`M` and {lean}`N` are perfect matchings of
+{lean}`G`, then $`M = N`. -/
 theorem IsAcyclic.eq_of_isPerfectMatching [Finite V] (hG : G.IsAcyclic)
     {M N : G.Subgraph} (hM : M.IsPerfectMatching) (hN : N.IsPerfectMatching) : M = N := by
   let D := M.spanningCoe ∆ N.spanningCoe
@@ -96,15 +101,15 @@ theorem IsAcyclic.charpoly_adjMatrix_eq_matchingPolynomial (hG : G.IsAcyclic) :
   apply mul_left_cancel₀ hn
   simpa [Polynomial.smul_eq_C_mul] using h
 
-/-- **The forest theorem.** The adjacency characteristic polynomial of a finite graph is its
+/-- *The forest theorem.* The adjacency characteristic polynomial of a finite graph is its
 matching polynomial exactly when the graph is a forest. -/
 theorem charpoly_adjMatrix_eq_matchingPolynomial_iff :
     (G.adjMatrix ℤ).charpoly = G.matchingPolynomial ↔ G.IsAcyclic :=
   ⟨fun h ↦ not_not.1 fun hG ↦ charpoly_adjMatrix_ne_matchingPolynomial hG h,
     IsAcyclic.charpoly_adjMatrix_eq_matchingPolynomial⟩
 
-/-- **The nullity of a forest.** For a forest on `n` vertices with matching number `ν`, the
-eigenvalue `0` has multiplicity `n - 2ν` in the adjacency spectrum; stated in `ℕ∞` without
+/-- *The nullity of a forest.* For a forest on $`n` vertices with matching number $`\nu`, the
+eigenvalue $`0` has multiplicity $`n - 2\nu` in the adjacency spectrum; stated in {lean}`ℕ∞` without
 subtraction. -/
 theorem IsAcyclic.count_zero_adjSpectrum (hG : G.IsAcyclic) :
     (G.adjSpectrum.count 0 : ℕ∞) + 2 * G.matchingNum = Fintype.card V := by
@@ -114,9 +119,9 @@ theorem IsAcyclic.count_zero_adjSpectrum (hG : G.IsAcyclic) :
     Nat.card_eq_fintype_card]
 
 open Classical in
-/-- **The determinant of a forest.** For a forest on `n` vertices, the determinant of the
-adjacency matrix over any commutative ring is `(-1)^(n/2)` if the forest has a perfect matching,
-and `0` otherwise. -/
+/-- *The determinant of a forest.* For a forest on $`n` vertices, the determinant of the
+adjacency matrix over any commutative ring is $`(-1)^{n/2}` if the forest has a perfect matching,
+and $`0` otherwise. -/
 theorem IsAcyclic.det_adjMatrix {R : Type*} [CommRing R] (hG : G.IsAcyclic) :
     (G.adjMatrix R).det =
       if ∃ M : G.Subgraph, M.IsPerfectMatching then (-1) ^ (Fintype.card V / 2) else 0 := by
@@ -137,10 +142,10 @@ theorem IsAcyclic.det_adjMatrix {R : Type*} [CommRing R] (hG : G.IsAcyclic) :
   split_ifs <;> simp
 
 omit [DecidableEq V] in
-/-- **The root bound for forests.** If every vertex of a finite forest has degree at most `d` and
-`d ≥ 2`, every root `x` of its matching polynomial in a normed field satisfies
-`‖x‖ ≤ 2 √(d - 1)`. The roots are the adjacency eigenvalues, which
-`SimpleGraph.IsAcyclic.norm_le_of_adjMatrix_mulVec_eq_smul` bounds. -/
+/-- *The root bound for forests.* If every vertex of a finite forest has degree at most {lean}`d`
+and $`d \ge 2`, every root {lean}`x` of its matching polynomial in a normed field satisfies
+$`\|x\| \le 2 \sqrt{d - 1}`. The roots are the adjacency eigenvalues, which
+{name}`SimpleGraph.IsAcyclic.norm_le_of_adjMatrix_mulVec_eq_smul` bounds. -/
 theorem IsAcyclic.norm_le_of_isRoot_matchingPolynomial {𝕜 : Type*} [NormedField 𝕜]
     (hG : G.IsAcyclic) {d : ℕ} (hd : 2 ≤ d) (hdeg : ∀ v, G.degree v ≤ d) {x : 𝕜}
     (hx : (G.matchingPolynomial.map (Int.castRingHom 𝕜)).IsRoot x) :

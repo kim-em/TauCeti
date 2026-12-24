@@ -8,6 +8,9 @@ module
 public import TauCeti.Computability.Priority.Agreement.Basic
 public import TauCeti.Computability.SingleOracle.Limit
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of the length of agreement and its restraint
@@ -28,17 +31,18 @@ cone avoidance and Sacks splitting.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.exists_eventually_evaln_eq_of_le_agreementLength`: at any argument
-  eventually covered by the agreement length, the stage run stabilizes with its output and use.
-* `TauCeti.Oracle.Single.Code.eventually_agreementLength_eq_of_first_disagreement`: the length
-  eventually equals a specified first limiting disagreement, including when that computation
+* {forward}`TauCeti.Oracle.Single.Code.exists_eventually_evaln_eq_of_le_agreementLength`: at any
+  argument eventually covered by the agreement length, the stage run stabilizes with its output and
+  use.
+* {forward}`TauCeti.Oracle.Single.Code.eventually_agreementLength_eq_of_first_disagreement`: the
+  length eventually equals a specified first limiting disagreement, including when that computation
   diverges.
-* `TauCeti.Oracle.Single.Code.exists_eventually_agreementLength_eq_and_agreementRestraint_eq`:
+* {forward}`TauCeti.Oracle.Single.Code.exists_eventually_agreementLength_eq_and_agreementRestraint_eq`:
   limiting disagreement implies stabilization of both the length and the restraint.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII.3,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.3,
   the restraint convergence arguments in the proofs of Theorems VII.3.1 and VII.3.2.
 -/
 

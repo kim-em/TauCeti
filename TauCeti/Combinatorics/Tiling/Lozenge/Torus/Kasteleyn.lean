@@ -17,71 +17,82 @@ import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Set.Card
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted Kasteleyn matrices and the torus partition function
 
-For `n₁, n₂ ≥ 1` the torus tilings are the plane tilings invariant under `L = n₁ℤ × n₂ℤ`
-(`TauCeti.IsTorusTiling`). A torus lozenge is an `L`-orbit of plane edges; the three torus lozenges
-at the white face `W(v)` are the orbits of `(v, 3)`, `(v, 1)` and `(v + e₁, 2)`, joining `W(v)` to
-`B(v)`, `B(v − e₂)` and `B(v + e₁)` modulo `L`.
+For $`n_1, n_2 \ge 1` the torus tilings are the plane tilings invariant under
+$`L = n_1\mathbb{Z} \times n_2\mathbb{Z}` ({name}`TauCeti.IsTorusTiling`). A torus lozenge is an
+$`L`-orbit of plane edges; the three torus lozenges at the white face $`W(v)` are the orbits of
+$`(v, 3)`, $`(v, 1)` and $`(v + e_1, 2)`, joining $`W(v)` to $`B(v)`, $`B(v - e_2)` and
+$`B(v + e_1)` modulo $`L`.
 
-For an edge weight `w` and `a, b ∈ {0, 1}`, the twisted Kasteleyn matrix `K_{ab}` has rows the
-white faces and columns the black faces of the fundamental domain `[0, n₁) × [0, n₂)`, both indexed
-by `Fin n₁ × Fin n₂`. Its entry at `(W(u), B(u'))` is the sum of the signed weights of the torus
-lozenges joining `W(u)` to `B(u')`: the weight `w(u, 3)` of the type-3 lozenge at the column `u`,
-the weight `w(u, 1)` of the type-1 lozenge at the column `u − e₂`, multiplied by `(−1)^b` when it
-crosses the horizontal seam (`u` in the first row), and the weight `w(u + e₁, 2)` of the type-2
-lozenge at the column `u + e₁`, multiplied by `(−1)^a` when it crosses the vertical seam (`u` in
-the last column). For `n₁ = 1` or `n₂ = 1` different lozenges share an entry, and on the `1 × 1`
-torus all three do.
+For an edge weight $`w` and $`a, b \in \{0, 1\}`, the twisted Kasteleyn matrix $`K_{ab}` has rows
+the white faces and columns the black faces of the fundamental domain $`[0, n_1) \times [0, n_2)`,
+both indexed by {forward_lean}`Fin n₁ × Fin n₂`. Its entry at $`(W(u), B(u'))` is the sum of the
+signed weights of the torus lozenges joining $`W(u)` to $`B(u')`: the weight $`w(u, 3)` of the
+type-3 lozenge at the column $`u`, the weight $`w(u, 1)` of the type-1 lozenge at the column
+$`u - e_2`, multiplied by $`(-1)^b` when it crosses the horizontal seam ($`u` in the first row), and
+the weight $`w(u + e_1, 2)` of the type-2 lozenge at the column $`u + e_1`, multiplied by $`(-1)^a`
+when it crosses the vertical seam ($`u` in the last column). For $`n_1 = 1` or $`n_2 = 1` different
+lozenges share an entry, and on the $`1 \times 1` torus all three do.
 
-The definitions accept any `w : TriEdge → ℝ`, but `w` is meant to be `L`-periodic, so that it is a
-weight on torus lozenges: only then is the entry `w(u + e₁, 2)` for `u` in the last column the
-weight `w(u + e₁ − (n₁, 0), 2)` that the partition function gives the same lozenge at its
-representative in the fundamental domain.
+The definitions accept any {forward_lean (ns := TauCeti)}`(w : TriEdge → ℝ)`, but $`w` is meant to
+be $`L`-periodic, so that it is a weight on torus lozenges: only then is the entry $`w(u + e_1, 2)`
+for $`u` in the last column the weight $`w(u + e_1 - (n_1, 0), 2)` that the partition function gives
+the same lozenge at its representative in the fundamental domain.
 
-The torus partition function is the sum, over the torus tilings, of the product of `w` over their
-edges `(v, k)` with `v` in the fundamental domain. A torus tiling is determined by those edges
-(`TauCeti.IsTorusTiling.eq_of_inter_eq`), so there are finitely many torus tilings, the sum is
-finite, and at `w ≡ 1` it counts the torus tilings.
+The torus partition function is the sum, over the torus tilings, of the product of $`w` over their
+edges $`(v, k)` with $`v` in the fundamental domain. A torus tiling is determined by those edges
+({name}`TauCeti.IsTorusTiling.eq_of_inter_eq`), so there are finitely many torus tilings, the sum is
+finite, and at $`w \equiv 1` it counts the torus tilings.
 
-The twisted translations of the torus are the signed shifts `S₁`, `S₂` of `Fin n₁ × Fin n₂`
-by `e₁` and `e₂`, picking up the sign `(−1)^a`, respectively `(−1)^b`, when they wrap around the
-seam: `(S₁ f)(u) = ±f(u + e₁)` and `(S₂ f)(u) = ±f(u + e₂)`. They commute, `S₂` is orthogonal,
-and for type weights `(w₁, w₂, w₃)` the matrix `K_{ab}` is `w₃ + w₁ S₂ᵀ + w₂ S₁`; hence `K_{ab}`
-commutes with both twisted translations.
+The twisted translations of the torus are the signed shifts $`S_1`, $`S_2` of
+{forward_lean}`Fin n₁ × Fin n₂` by $`e_1` and $`e_2`, picking up the sign $`(-1)^a`, respectively
+$`(-1)^b`, when they wrap around the seam: $`(S_1 f)(u) = \pm f(u + e_1)` and
+$`(S_2 f)(u) = \pm f(u + e_2)`. They commute, $`S_2` is orthogonal, and for type weights
+$`(w_1, w_2, w_3)` the matrix $`K_{ab}` is $`w_3 + w_1 S_2^T + w_2 S_1`; hence $`K_{ab}` commutes
+with both twisted translations.
 
 ## Main definitions
 
-* `TauCeti.torusPoint u`: the point of the fundamental domain with coordinates
-  `u : Fin n₁ × Fin n₂`.
-* `TauCeti.torusIndex n₁ n₂ p`: the class of `p ∈ ℤ²` modulo `L` in `Fin n₁ × Fin n₂`, an
-  additive homomorphism with kernel `L` (`TauCeti.torusIndex_eq_zero_iff`).
-* `TauCeti.twistedKasteleyn n₁ n₂ w a b`: the twisted Kasteleyn matrix `K_{ab}`.
-* `TauCeti.torusPartitionFunction n₁ n₂ w`: the torus partition function.
-* `TauCeti.twistSign n c i`: the sign `(−1)^c` at the last index of `Fin n`, and `1` elsewhere.
-* `TauCeti.twistedShiftFst n₁ n₂ a`, `TauCeti.twistedShiftSnd n₁ n₂ b`: the twisted translations
-  `S₁`, `S₂`.
+* {forward_lean}`TauCeti.torusPoint u`: the point of the fundamental domain with coordinates
+  {forward_lean}`(u : Fin n₁ × Fin n₂)`.
+* {forward}`TauCeti.torusIndex`, applied to $`n_1`, $`n_2` and $`p`: the class of
+  $`p \in \mathbb{Z}^2` modulo $`L` in {forward_lean}`Fin n₁ × Fin n₂`, an additive homomorphism
+  with kernel $`L` ({forward}`TauCeti.torusIndex_eq_zero_iff`).
+* {forward}`TauCeti.twistedKasteleyn`, applied to $`n_1`, $`n_2`, $`w`, $`a` and $`b`: the twisted
+  Kasteleyn matrix $`K_{ab}`.
+* {forward_lean}`TauCeti.torusPartitionFunction n₁ n₂ w`: the torus partition function.
+* {forward_lean}`TauCeti.twistSign n c i`: the sign $`(-1)^c` at the last index of
+  {forward_lean}`Fin n`, and $`1` elsewhere.
+* {forward}`TauCeti.twistedShiftFst` and {forward}`TauCeti.twistedShiftSnd`, applied to $`n_1`,
+  $`n_2` and to $`a` and $`b` respectively: the twisted translations $`S_1`, $`S_2`.
 
 ## Main statements
 
-* `TauCeti.torusPartitionFunction_eq_sum`: the torus partition function is a finite sum of
-  finite products of values of `w` on edges with initial vertex in the fundamental domain.
-* `TauCeti.torusPartitionFunction_one`: at `w ≡ 1` it is the number of torus tilings.
-* `TauCeti.torusPartitionFunction_pos`: for a positive weight it is positive.
-* `TauCeti.twistedKasteleyn_typeWeight`: for type weights, `K_{ab} = w₃ + w₁ S₂ᵀ + w₂ S₁`.
-* `TauCeti.commute_twistedShiftFst_twistedShiftSnd`, `TauCeti.twistedShiftFst_mul_transpose`,
-  `TauCeti.twistedShiftSnd_mul_transpose`: the twisted translations commute and are orthogonal.
-* `TauCeti.commute_twistedKasteleyn_twistedShiftFst`,
-  `TauCeti.commute_twistedKasteleyn_twistedShiftSnd`: for type weights `K_{ab}` commutes with the
-  twisted translations.
+* {forward}`TauCeti.torusPartitionFunction_eq_sum`: the torus partition function is a finite sum of
+  finite products of values of $`w` on edges with initial vertex in the fundamental domain.
+* {forward}`TauCeti.torusPartitionFunction_one`: at $`w \equiv 1` it is the number of torus tilings.
+* {forward}`TauCeti.torusPartitionFunction_pos`: for a positive weight it is positive.
+* {forward}`TauCeti.twistedKasteleyn_typeWeight`: for type weights,
+  $`K_{ab} = w_3 + w_1 S_2^T + w_2 S_1`.
+* {forward}`TauCeti.commute_twistedShiftFst_twistedShiftSnd`,
+  {forward}`TauCeti.twistedShiftFst_mul_transpose`,
+  {forward}`TauCeti.twistedShiftSnd_mul_transpose`: the twisted translations commute and are
+  orthogonal.
+* {forward}`TauCeti.commute_twistedKasteleyn_twistedShiftFst`,
+  {forward}`TauCeti.commute_twistedKasteleyn_twistedShiftSnd`: for type weights $`K_{ab}` commutes
+  with the twisted translations.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Definition 3.9.
-* R. Kenyon, *Local statistics of lattice dimers*, Ann. Inst. H. Poincaré Probab. Statist. 33
+* R. Kenyon, _Local statistics of lattice dimers_, Ann. Inst. H. Poincaré Probab. Statist. 33
   (1997), Section 4.1.
 -/
 
@@ -91,7 +102,7 @@ namespace TauCeti
 
 variable {n₁ n₂ : ℕ}
 
-/-- The point of the fundamental domain `[0, n₁) × [0, n₂)` with coordinates `u`. -/
+/-- The point of the fundamental domain $`[0, n_1) \times [0, n_2)` with coordinates {lean}`u`. -/
 def torusPoint (u : Fin n₁ × Fin n₂) : ℤ × ℤ :=
   (((u.1 : ℕ) : ℤ), ((u.2 : ℕ) : ℤ))
 
@@ -103,7 +114,7 @@ theorem torusPoint_mem_torusDomain (u : Fin n₁ × Fin n₂) :
     torusPoint u ∈ torusDomain n₁ n₂ := by
   simp [torusPoint_def]
 
-/-! ### Reduction modulo `L` -/
+/-! ### Reduction modulo $`L` -/
 
 section torusIndex
 
@@ -112,8 +123,8 @@ open Fin.CommRing
 variable [NeZero n₁] [NeZero n₂]
 
 variable (n₁ n₂) in
-/-- The reduction of `p ∈ ℤ²` modulo `L = n₁ℤ × n₂ℤ` onto the fundamental domain
-`Fin n₁ × Fin n₂`, as an additive homomorphism. -/
+/-- The reduction of $`p \in \mathbb{Z}^2` modulo $`L = n_1\mathbb{Z} \times n_2\mathbb{Z}` onto the
+fundamental domain {lean}`Fin n₁ × Fin n₂`, as an additive homomorphism. -/
 def torusIndex : ℤ × ℤ →+ Fin n₁ × Fin n₂ :=
   (Int.castAddHom (Fin n₁)).prodMap (Int.castAddHom (Fin n₂))
 
@@ -124,7 +135,7 @@ theorem torusIndex_def (p : ℤ × ℤ) : torusIndex n₁ n₂ p = ((p.1 : Fin n
     torusIndex n₁ n₂ (torusPoint u) = u := by
   simp [torusIndex_def, torusPoint_def]
 
-/-- The kernel of `torusIndex` is `L`. -/
+/-- The kernel of {name}`torusIndex` is $`L`. -/
 theorem torusIndex_eq_zero_iff {p : ℤ × ℤ} :
     torusIndex n₁ n₂ p = 0 ↔ ∃ m₁ m₂ : ℤ, p = (m₁ * n₁, m₂ * n₂) := by
   rw [torusIndex_def, Prod.mk_eq_zero, CharP.intCast_eq_zero_iff (Fin n₁) n₁,
@@ -139,7 +150,7 @@ theorem torusIndex_eq_zero_iff {p : ℤ × ℤ} :
     torusIndex n₁ n₂ ((m₁ * n₁, m₂ * n₂) : ℤ × ℤ) = 0 :=
   torusIndex_eq_zero_iff.2 ⟨m₁, m₂, rfl⟩
 
-/-- `p` and `q` have the same class exactly when they differ by an element of `L`. -/
+/-- {lean}`p` and {lean}`q` have the same class exactly when they differ by an element of $`L`. -/
 theorem torusIndex_eq_torusIndex_iff {p q : ℤ × ℤ} :
     torusIndex n₁ n₂ p = torusIndex n₁ n₂ q ↔ ∃ m₁ m₂ : ℤ, p = (m₁ * n₁, m₂ * n₂) + q := by
   simp_rw [← sub_eq_zero (a := torusIndex n₁ n₂ p), ← map_sub, torusIndex_eq_zero_iff,
@@ -160,15 +171,15 @@ theorem IsTorusTiling.mem_iff_of_torusIndex_eq {M : Set TriEdge} (h : IsTorusTil
 
 end torusIndex
 
-/-- The twisted Kasteleyn matrix `K_{ab}` of the `n₁ × n₂` torus for the edge weight `w`: rows the
-white faces, columns the black faces of the fundamental domain, both indexed by
-`Fin n₁ × Fin n₂`. The row of `W(u)` receives the weight `w(u, 3)` at the column `u`, the weight
-`w(u, 1)` at the column `u − e₂`, multiplied by `(−1)^b` for `u` in the first row, and the weight
-`w(u + e₁, 2)` at the column `u + e₁`, multiplied by `(−1)^a` for `u` in the last column;
-contributions at the same column are added. The weight `w` is meant to be `L`-periodic: for `u` in
-the last column, `w(u + e₁, 2)` is then the weight of the torus lozenge `(u + e₁ − (n₁, 0), 2)`
-that `torusPartitionFunction` uses; for other `w` the entry is `w` at the plane edge
-`(u + e₁, 2)`. -/
+/-- The twisted Kasteleyn matrix $`K_{ab}` of the $`n_1 \times n_2` torus for the edge weight
+{lean}`w`: rows the white faces, columns the black faces of the fundamental domain, both indexed by
+{lean}`Fin n₁ × Fin n₂`. The row of $`W(u)` receives the weight $`w(u, 3)` at the column $`u`, the
+weight $`w(u, 1)` at the column $`u - e_2`, multiplied by $`(-1)^b` for $`u` in the first row, and
+the weight $`w(u + e_1, 2)` at the column $`u + e_1`, multiplied by $`(-1)^a` for $`u` in the last
+column; contributions at the same column are added. The weight {lean}`w` is meant to be
+$`L`-periodic: for $`u` in the last column, $`w(u + e_1, 2)` is then the weight of the torus lozenge
+$`(u + e_1 - (n_1, 0), 2)` that {forward}`torusPartitionFunction` uses; for other {lean}`w` the
+entry is {lean}`w` at the plane edge $`(u + e_1, 2)`. -/
 def twistedKasteleyn (n₁ n₂ : ℕ) [NeZero n₁] [NeZero n₂] (w : TriEdge → ℝ) (a b : Fin 2) :
     Matrix (Fin n₁ × Fin n₂) (Fin n₁ × Fin n₂) ℝ :=
   Matrix.of fun u u' =>
@@ -189,16 +200,16 @@ theorem twistedKasteleyn_apply [NeZero n₁] [NeZero n₂] (w : TriEdge → ℝ)
         else 0) :=
   (rfl)
 
-/-- The entry of `K_{ab}` at a column that is none of `u`, `u − e₂`, `u + e₁` is `0`. -/
+/-- The entry of $`K_{ab}` at a column that is none of {lean}`u`, $`u - e_2`, $`u + e_1` is $`0`. -/
 theorem twistedKasteleyn_apply_eq_zero [NeZero n₁] [NeZero n₂] (w : TriEdge → ℝ) (a b : Fin 2)
     {u u' : Fin n₁ × Fin n₂} (h₃ : u' ≠ u) (h₁ : u' ≠ (u.1, u.2 - 1))
     (h₂ : u' ≠ (u.1 + 1, u.2)) : twistedKasteleyn n₁ n₂ w a b u u' = 0 := by
   simp [twistedKasteleyn_apply, h₁, h₂, h₃]
 
 open Classical in
-/-- The torus partition function of the `n₁ × n₂` torus for the edge weight `w`: the sum, over the
-torus tilings `M`, of the product of `w` over the edges of `M` with initial vertex in the
-fundamental domain `[0, n₁) × [0, n₂)`. -/
+/-- The torus partition function of the $`n_1 \times n_2` torus for the edge weight {lean}`w`: the
+sum, over the torus tilings $`M`, of the product of {lean}`w` over the edges of $`M` with initial
+vertex in the fundamental domain $`[0, n_1) \times [0, n_2)`. -/
 noncomputable def torusPartitionFunction (n₁ n₂ : ℕ) (w : TriEdge → ℝ) : ℝ :=
   ∑ᶠ M ∈ {M : Set TriEdge | IsTorusTiling n₁ n₂ M}, ∏ᶠ e ∈ M ∩ {e | e.v ∈ torusDomain n₁ n₂}, w e
 
@@ -209,8 +220,8 @@ theorem torusPartitionFunction_def (n₁ n₂ : ℕ) (w : TriEdge → ℝ) :
         ∏ᶠ e ∈ M ∩ {e | e.v ∈ torusDomain n₁ n₂}, w e :=
   (rfl)
 
-/-- The product of `w` over the edges of `M` with initial vertex in the fundamental domain, as a
-finite product. -/
+/-- The product of {lean}`w` over the edges of {lean}`M` with initial vertex in the fundamental
+domain, as a finite product. -/
 theorem finprod_mem_inter_torusDomain_eq_prod {α : Type*} [CommMonoid α] (n₁ n₂ : ℕ)
     (M : Set TriEdge) [DecidablePred (· ∈ M)] (w : TriEdge → α) :
     ∏ᶠ e ∈ M ∩ {e | e.v ∈ torusDomain n₁ n₂}, w e =
@@ -221,8 +232,8 @@ theorem finprod_mem_inter_torusDomain_eq_prod {α : Type*} [CommMonoid α] (n₁
   simp [and_comm]
 
 open Classical in
-/-- **The torus partition function is a finite sum**, over the finitely many torus tilings, of
-finite products of values of `w` on edges with initial vertex in the fundamental domain; in
+/-- *The torus partition function is a finite sum*, over the finitely many torus tilings, of
+finite products of values of {lean}`w` on edges with initial vertex in the fundamental domain; in
 particular it is a polynomial in those values. -/
 theorem torusPartitionFunction_eq_sum (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) (w : TriEdge → ℝ) :
     torusPartitionFunction n₁ n₂ w =
@@ -233,15 +244,15 @@ theorem torusPartitionFunction_eq_sum (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) (w :
   simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
   exact finsum_congr fun _ => finprod_mem_inter_torusDomain_eq_prod n₁ n₂ M w
 
-/-- **At `w ≡ 1` the torus partition function is the number of torus tilings.** -/
+/-- *At $`w \equiv 1` the torus partition function is the number of torus tilings.* -/
 theorem torusPartitionFunction_one (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) :
     torusPartitionFunction n₁ n₂ (fun _ => 1) =
       {M : Set TriEdge | IsTorusTiling n₁ n₂ M}.ncard := by
   rw [torusPartitionFunction_eq_sum hn₁ hn₂]
   simp [Set.ncard_eq_toFinset_card _ (finite_setOf_isTorusTiling hn₁ hn₂)]
 
-/-- For a positive weight the torus partition function is positive, for `n₁, n₂ ≥ 1`: the torus
-has a tiling (the tiling by lozenges of type `3`). -/
+/-- For a positive weight the torus partition function is positive, for $`n_1, n_2 \ge 1`: the torus
+has a tiling (the tiling by lozenges of type $`3`). -/
 theorem torusPartitionFunction_pos (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) {w : TriEdge → ℝ}
     (hw : ∀ e, 0 < w e) : 0 < torusPartitionFunction n₁ n₂ w := by
   classical
@@ -253,8 +264,8 @@ theorem torusPartitionFunction_pos (hn₁ : 0 < n₁) (hn₂ : 0 < n₂) {w : Tr
 
 /-! ### Twisted translations -/
 
-/-- The sign picked up by the twisted translation of `Fin n` at `i`: `(−1)^c` at the last index
-`n − 1`, where the translation wraps around, and `1` elsewhere. -/
+/-- The sign picked up by the twisted translation of {lean}`Fin n` at {lean}`i`: $`(-1)^c` at the
+last index $`n - 1`, where the translation wraps around, and $`1` elsewhere. -/
 def twistSign (n : ℕ) (c : Fin 2) (i : Fin n) : ℝ :=
   if (i : ℕ) + 1 = n then (-1) ^ (c : ℕ) else 1
 
@@ -270,16 +281,16 @@ theorem twistSign_def (n : ℕ) (c : Fin 2) (i : Fin n) :
 variable [NeZero n₁] [NeZero n₂]
 
 variable (n₁ n₂) in
-/-- The twisted translation `S₁` of the `n₁ × n₂` torus by `e₁`: `(S₁ f)(u) = f(u + e₁)`,
-multiplied by `(−1)^a` for `u` in the last column, where the translation crosses the vertical
-seam. -/
+/-- The twisted translation $`S_1` of the $`n_1 \times n_2` torus by $`e_1`:
+$`(S_1 f)(u) = f(u + e_1)`, multiplied by $`(-1)^a` for $`u` in the last column, where the
+translation crosses the vertical seam. -/
 def twistedShiftFst (a : Fin 2) : Matrix (Fin n₁ × Fin n₂) (Fin n₁ × Fin n₂) ℝ :=
   Matrix.of fun u u' => if u' = (u.1 + 1, u.2) then twistSign n₁ a u.1 else 0
 
 variable (n₁ n₂) in
-/-- The twisted translation `S₂` of the `n₁ × n₂` torus by `e₂`: `(S₂ f)(u) = f(u + e₂)`,
-multiplied by `(−1)^b` for `u` in the last row, where the translation crosses the horizontal
-seam. -/
+/-- The twisted translation $`S_2` of the $`n_1 \times n_2` torus by $`e_2`:
+$`(S_2 f)(u) = f(u + e_2)`, multiplied by $`(-1)^b` for $`u` in the last row, where the translation
+crosses the horizontal seam. -/
 def twistedShiftSnd (b : Fin 2) : Matrix (Fin n₁ × Fin n₂) (Fin n₁ × Fin n₂) ℝ :=
   Matrix.of fun u u' => if u' = (u.1, u.2 + 1) then twistSign n₂ b u.2 else 0
 
@@ -293,7 +304,7 @@ theorem twistedShiftSnd_apply (b : Fin 2) (u u' : Fin n₁ × Fin n₂) :
     twistedShiftSnd n₁ n₂ b u u' = if u' = (u.1, u.2 + 1) then twistSign n₂ b u.2 else 0 :=
   (rfl)
 
-/-- **The twisted translations commute.** -/
+/-- *The twisted translations commute.* -/
 theorem commute_twistedShiftFst_twistedShiftSnd (a b : Fin 2) :
     Commute (twistedShiftFst n₁ n₂ a) (twistedShiftSnd n₁ n₂ b) := by
   ext u u''
@@ -302,7 +313,7 @@ theorem commute_twistedShiftFst_twistedShiftSnd (a b : Fin 2) :
   by_cases h : u'' = (u.1 + 1, u.2 + 1) <;> simp [h, mul_comm]
 
 omit [NeZero n₂] in
-/-- **`S₁` is orthogonal**: `S₁ S₁ᵀ = 1`. -/
+/-- *$`S_1` is orthogonal*: $`S_1 S_1^T = 1`. -/
 theorem twistedShiftFst_mul_transpose (a : Fin 2) :
     twistedShiftFst n₁ n₂ a * (twistedShiftFst n₁ n₂ a).transpose = 1 := by
   ext u u''
@@ -315,7 +326,7 @@ theorem twistedShiftFst_mul_transpose (a : Fin 2) :
     simp [h, this]
 
 omit [NeZero n₁] in
-/-- **`S₂` is orthogonal**: `S₂ S₂ᵀ = 1`. -/
+/-- *$`S_2` is orthogonal*: $`S_2 S_2^T = 1`. -/
 theorem twistedShiftSnd_mul_transpose (b : Fin 2) :
     twistedShiftSnd n₁ n₂ b * (twistedShiftSnd n₁ n₂ b).transpose = 1 := by
   ext u u''
@@ -327,8 +338,9 @@ theorem twistedShiftSnd_mul_transpose (b : Fin 2) :
   · have : ¬ (u.1, u.2 + 1) = (u''.1, u''.2 + 1) := by simpa [Prod.ext_iff] using h
     simp [h, this]
 
-/-- **`K_{ab}` for type weights**: for the edge weight `w₁, w₂, w₃` on the edges of directions
-`e₁, e₂, e₃` (the Lean `w 0`, `w 1`, `w 2`), `K_{ab} = w₃ + w₁ S₂ᵀ + w₂ S₁`. -/
+/-- *$`K_{ab}` for type weights*: for the edge weight $`w_1, w_2, w_3` on the edges of directions
+$`e_1, e_2, e_3` (the Lean {lean}`w 0`, {lean}`w 1`, {lean}`w 2`),
+$`K_{ab} = w_3 + w_1 S_2^T + w_2 S_1`. -/
 theorem twistedKasteleyn_typeWeight (w : Fin 3 → ℝ) (a b : Fin 2) :
     twistedKasteleyn n₁ n₂ (fun e => w e.k) a b =
       w 2 • 1 + w 0 • (twistedShiftSnd n₁ n₂ b).transpose + w 1 • twistedShiftFst n₁ n₂ a := by
@@ -354,7 +366,7 @@ theorem twistedKasteleyn_typeWeight (w : Fin 3 → ℝ) (a b : Fin 2) :
   simp only [mul_ite, mul_one, mul_zero]
   split_ifs <;> ring
 
-/-- **For type weights `K_{ab}` commutes with the twisted translation `S₁`.** -/
+/-- *For type weights $`K_{ab}` commutes with the twisted translation $`S_1`.* -/
 theorem commute_twistedKasteleyn_twistedShiftFst (w : Fin 3 → ℝ) (a b : Fin 2) :
     Commute (twistedKasteleyn n₁ n₂ (fun e => w e.k) a b) (twistedShiftFst n₁ n₂ a) := by
   have h₀ : Commute (twistedShiftFst n₁ n₂ a) (twistedShiftSnd n₁ n₂ b) :=
@@ -367,7 +379,7 @@ theorem commute_twistedKasteleyn_twistedShiftFst (w : Fin 3 → ℝ) (a b : Fin 
   exact (((Commute.one_left _).smul_left _).add_left (h₂.smul_left _)).add_left
     ((Commute.refl _).smul_left _)
 
-/-- **For type weights `K_{ab}` commutes with the twisted translation `S₂`.** -/
+/-- *For type weights $`K_{ab}` commutes with the twisted translation $`S_2`.* -/
 theorem commute_twistedKasteleyn_twistedShiftSnd (w : Fin 3 → ℝ) (a b : Fin 2) :
     Commute (twistedKasteleyn n₁ n₂ (fun e => w e.k) a b) (twistedShiftSnd n₁ n₂ b) := by
   have hB := twistedShiftSnd_mul_transpose (n₁ := n₁) (n₂ := n₂) b

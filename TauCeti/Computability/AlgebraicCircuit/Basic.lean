@@ -7,56 +7,61 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Degrees
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic circuits
 
-An arithmetic circuit computes multivariate polynomials over a commutative semiring `R` from
-variables and constants by additions and multiplications. Here a circuit with `s` gates has, at
-each position `k < s`, a `Gate V R k`: an input reading a variable `X v` or a constant `C a`, or
-the sum or product of the values at two positions below `k` (possibly the same one). Its size is
-its number of gates, inputs included; there is no subtraction and no division (over a ring the
-constant `-1` supplies subtraction).
+An arithmetic circuit computes multivariate polynomials over a commutative semiring $`R` from
+variables and constants by additions and multiplications. Here a circuit with $`s` gates has, at
+each position $`k < s`, a {forward_lean (ns := TauCeti.IsSLPStep)}`Gate V R k`: an input reading a
+variable {name}`MvPolynomial.X` $`v` or a constant {name}`MvPolynomial.C` $`a`, or the sum or
+product of the values at two positions below $`k` (possibly the same one). Its size is its number of
+gates, inputs included; there is no subtraction and no division (over a ring the constant $`-1`
+supplies subtraction).
 
-`Computes f s` says that some circuit with exactly `s` gates has `f` among its values, and
-`ComputesAll f s` that one circuit with `s` gates has every member of a family `f` among its
-values. These are the size measures of algebraic complexity theory: Valiant's classes and the
-structure theorems on homogenization and partial derivatives are stated in terms of them.
+{forward}`TauCeti.Computes` $`f` $`s` says that some circuit with exactly $`s` gates has $`f` among
+its values, and {forward}`TauCeti.ComputesAll` $`f` $`s` that one circuit with $`s` gates has every
+member of a family $`f` among its values. These are the size measures of algebraic complexity
+theory: Valiant's classes and the structure theorems on homogenization and partial derivatives are
+stated in terms of them.
 
 ## Main declarations
 
-* `TauCeti.Gate`, `TauCeti.Circuit`, `TauCeti.Circuit.val`: gates, circuits and the polynomial
-  at each position of a circuit.
-* `TauCeti.Computes`, `TauCeti.ComputesAll`: computability of a polynomial, or of a family of
-  polynomials, with a given number of gates.
-* `TauCeti.IsProjEntry`: a polynomial that is a variable or a constant.
-* `TauCeti.IsSLPStep`: an entry of a sequence of polynomials that is a variable, a constant, or
-  the sum or product of two earlier entries.
-* `TauCeti.Circuit.exists_val_eq_iff`: a sequence of polynomials is the sequence of values of a
-  circuit exactly when each entry is such a step of a straight-line program.
-* `TauCeti.Circuit.exists_val_extend`: extending a circuit by further steps of a straight-line
-  program.
-* `TauCeti.Circuit.snoc`: appending one gate to a circuit, keeping its gates and values.
-* `TauCeti.Circuit.exists_val_append`: concatenating two circuits.
-* `TauCeti.Computes.mono`, `TauCeti.Computes.gate₂`, `TauCeti.Computes.add`,
-  `TauCeti.Computes.mul`, `TauCeti.Computes.aeval`: padding, a binary gate applied to two
-  computed polynomials, sums and products, and substitution of variables and constants for the
-  variables.
-* `TauCeti.Computes.neg`, `TauCeti.Computes.sub`: over a commutative ring, negations and
-  differences, by way of the constant `-1`.
-* `Finset.computes_sum`, `Finset.computes_prod`: gate counts for finite sums and
+* {forward}`TauCeti.Gate`, {forward}`TauCeti.Circuit`, {forward}`TauCeti.Circuit.val`: gates,
+  circuits and the polynomial at each position of a circuit.
+* {forward}`TauCeti.Computes`, {forward}`TauCeti.ComputesAll`: computability of a polynomial, or of
+  a family of polynomials, with a given number of gates.
+* {forward}`TauCeti.IsProjEntry`: a polynomial that is a variable or a constant.
+* {forward}`TauCeti.IsSLPStep`: an entry of a sequence of polynomials that is a variable, a
+  constant, or the sum or product of two earlier entries.
+* {forward}`TauCeti.Circuit.exists_val_eq_iff`: a sequence of polynomials is the sequence of values
+  of a circuit exactly when each entry is such a step of a straight-line program.
+* {forward}`TauCeti.Circuit.exists_val_extend`: extending a circuit by further steps of a
+  straight-line program.
+* {forward}`TauCeti.Circuit.snoc`: appending one gate to a circuit, keeping its gates and values.
+* {forward}`TauCeti.Circuit.exists_val_append`: concatenating two circuits.
+* {forward}`TauCeti.Computes.mono`, {forward}`TauCeti.Computes.gate₂`,
+  {forward}`TauCeti.Computes.add`, {forward}`TauCeti.Computes.mul`,
+  {forward}`TauCeti.Computes.aeval`: padding, a binary gate applied to two computed polynomials,
+  sums and products, and substitution of variables and constants for the variables.
+* {forward}`TauCeti.Computes.neg`, {forward}`TauCeti.Computes.sub`: over a commutative ring,
+  negations and differences, by way of the constant $`-1`.
+* {forward}`Finset.computes_sum`, {forward}`Finset.computes_prod`: gate counts for finite sums and
   products of computed polynomials.
-* `TauCeti.exists_computes`, `TauCeti.exists_computesAll`: every polynomial, and every finite
-  family of polynomials, is computed by some circuit.
-* `TauCeti.Computes.totalDegree_le`: a polynomial computed with `s` gates has total degree at
-  most `2 ^ (s - 1)`.
+* {forward}`TauCeti.exists_computes`, {forward}`TauCeti.exists_computesAll`: every polynomial, and
+  every finite family of polynomials, is computed by some circuit.
+* {forward}`TauCeti.Computes.totalDegree_le`: a polynomial computed with $`s` gates has total degree
+  at most $`2^{s - 1}`.
 
 ## References
 
-* P. Bürgisser, *Completeness classes in algebraic complexity theory*, arXiv:2406.06217v1
+* P. Bürgisser, _Completeness classes in algebraic complexity theory_, arXiv:2406.06217v1
   (2024), Def. 2.1, p. 4, and Ex. 2.1, p. 5; there the size counts only the addition and
   multiplication gates, while here the inputs count too.
-* R. Saptharishi, *A survey of lower bounds in arithmetic circuit complexity*, version 9.0.3.
+* R. Saptharishi, _A survey of lower bounds in arithmetic circuit complexity_, version 9.0.3.
 -/
 
 public section
@@ -69,19 +74,19 @@ namespace TauCeti
 
 universe u v w
 
-/-- The gate at position `k` of a circuit: an input reading a variable or a constant, or an
-addition or multiplication whose two arguments are positions `i, j < k` (`i = j` allowed). -/
+/-- The gate at position {lean}`k` of a circuit: an input reading a variable or a constant, or an
+addition or multiplication whose two arguments are positions $`i, j < k` ($`i = j` allowed). -/
 inductive Gate (V : Type u) (R : Type v) (k : ℕ) : Type (max u v) where
-  /-- The input reading the variable `v`. -/
+  /-- The input reading the variable $`v`. -/
   | var : V → Gate V R k
-  /-- The input reading the constant `a`. -/
+  /-- The input reading the constant $`a`. -/
   | const : R → Gate V R k
   /-- The sum of the values at two earlier positions. -/
   | add : Fin k → Fin k → Gate V R k
   /-- The product of the values at two earlier positions. -/
   | mul : Fin k → Fin k → Gate V R k
 
-/-- A circuit with `s` gates, inputs included: one gate at each position `k < s`. -/
+/-- A circuit with {lean}`s` gates, inputs included: one gate at each position $`k < s`. -/
 abbrev Circuit (V : Type u) (R : Type v) (s : ℕ) : Type (max u v) := (k : Fin s) → Gate V R k
 
 variable {V : Type u} {W : Type w} {R : Type v} [CommSemiring R]
@@ -90,8 +95,8 @@ variable {V : Type u} {W : Type w} {R : Type v} [CommSemiring R]
 def IsProjEntry (p : MvPolynomial V R) : Prop :=
   (∃ v, p = X v) ∨ ∃ a, p = C a
 
-/-- A step of a straight-line program: the entry `l k` of a sequence of polynomials is a
-variable, a constant, or the sum or product of two entries before `k`. -/
+/-- A step of a straight-line program: the entry {lean}`l k` of a sequence of polynomials is a
+variable, a constant, or the sum or product of two entries before {lean}`k`. -/
 def IsSLPStep (l : ℕ → MvPolynomial V R) (k : ℕ) : Prop :=
   (∃ v, X v = l k) ∨ (∃ a, C a = l k) ∨ (∃ i < k, ∃ j < k, l i + l j = l k) ∨
     ∃ i < k, ∃ j < k, l i * l j = l k
@@ -104,8 +109,8 @@ theorem isSLPStep_iff : IsSLPStep l k ↔ (∃ v, X v = l k) ∨ (∃ a, C a = l
     (∃ i < k, ∃ j < k, l i + l j = l k) ∨ ∃ i < k, ∃ j < k, l i * l j = l k :=
   Iff.rfl
 
-/-- A step of a straight-line program stays one when the entries up to `k` are moved, in order,
-to other positions of another sequence. -/
+/-- A step of a straight-line program stays one when the entries up to {lean}`k` are moved, in
+order, to other positions of another sequence. -/
 theorem IsSLPStep.reindex (h : IsSLPStep l k) {e : ℕ → ℕ} (he : StrictMono e)
     (hl : ∀ i ≤ k, l' (e i) = l i) : IsSLPStep l' (e k) := by
   rw [IsSLPStep, hl k le_rfl]
@@ -133,7 +138,8 @@ namespace Gate
 
 variable {k : ℕ}
 
-/-- The value of a gate at position `k`, given the values `l` at the positions below `k`. -/
+/-- The value of a gate at position {lean}`k`, given the values $`l` at the positions below
+{lean}`k`. -/
 def eval : Gate V R k → (Fin k → MvPolynomial V R) → MvPolynomial V R
   | var v, _ => X v
   | const a, _ => C a
@@ -159,8 +165,8 @@ theorem eval_mul (i j : Fin k) (l : Fin k → MvPolynomial V R) :
     (mul i j : Gate V R k).eval l = l i * l j :=
   (rfl)
 
-/-- The entry `l k` of a sequence is the value of some gate at position `k` on the entries
-below `k` exactly when it is a step of a straight-line program. -/
+/-- The entry {lean}`l k` of a sequence is the value of some gate at position {lean}`k` on the
+entries below {lean}`k` exactly when it is a step of a straight-line program. -/
 theorem exists_eval_eq_iff {l : ℕ → MvPolynomial V R} :
     (∃ g : Gate V R k, g.eval (fun i ↦ l i) = l k) ↔ IsSLPStep l k := by
   constructor
@@ -177,19 +183,19 @@ namespace Circuit
 
 variable {s t : ℕ}
 
-/-- The polynomial at position `k` of the circuit `c`: the value of the gate `c k` at the values
-of `c` at the positions below `k`. -/
+/-- The polynomial at position {lean}`k` of the circuit {lean}`c`: the value of the gate {lean}`c k`
+at the values of {lean}`c` at the positions below {lean}`k`. -/
 def val (c : Circuit V R s) (k : Fin s) : MvPolynomial V R :=
   (c k).eval fun i ↦ c.val (Fin.castLT i (i.isLt.trans k.isLt))
 termination_by k.val
 decreasing_by exact i.isLt
 
-/-- The defining equation of `Circuit.val`. -/
+/-- The defining equation of {name}`Circuit.val`. -/
 theorem val_apply (c : Circuit V R s) (k : Fin s) :
     c.val k = (c k).eval fun i ↦ c.val (Fin.castLT i (i.isLt.trans k.isLt)) := by
   rw [val]
 
-/-- The values of a circuit, extended by `0` to all of `ℕ`. -/
+/-- The values of a circuit, extended by $`0` to all of $`\mathbb{N}`. -/
 private def seq (c : Circuit V R s) (k : ℕ) : MvPolynomial V R :=
   if h : k < s then c.val ⟨k, h⟩ else 0
 
@@ -199,9 +205,9 @@ private theorem seq_lt (c : Circuit V R s) (k : Fin s) : c.seq k = c.val k := by
 private theorem seq_of_le (c : Circuit V R s) {k : ℕ} (hk : s ≤ k) : c.seq k = 0 := by
   simp [seq, hk.not_gt]
 
-/-- **Straight-line programs.** A sequence `l` of polynomials agrees below `s` with the values
-of a circuit with `s` gates exactly when each of its entries below `s` is a variable, a constant,
-or the sum or product of two earlier entries. -/
+/-- *Straight-line programs.* A sequence {lean}`l` of polynomials agrees below {lean}`s` with the
+values of a circuit with {lean}`s` gates exactly when each of its entries below {lean}`s` is a
+variable, a constant, or the sum or product of two earlier entries. -/
 theorem exists_val_eq_iff {l : ℕ → MvPolynomial V R} :
     (∃ c : Circuit V R s, ∀ k, c.val k = l k) ↔ ∀ k < s, IsSLPStep l k := by
   constructor
@@ -220,13 +226,13 @@ theorem exists_val_eq_iff {l : ℕ → MvPolynomial V R} :
       funext i
       exact ih _ i.isLt
 
-/-- The values of a circuit satisfy the description of `exists_val_eq_iff`. -/
+/-- The values of a circuit satisfy the description of {name}`exists_val_eq_iff`. -/
 private theorem seq_spec (c : Circuit V R s) : ∀ k < s, IsSLPStep c.seq k :=
   exists_val_eq_iff.mp ⟨c, fun k ↦ (seq_lt c k).symm⟩
 
-/-- Extending a circuit: a sequence `l` that agrees below `s` with the values of a circuit with
-`s` gates, and whose entries from `s` to `t` are steps of a straight-line program, agrees below
-`t` with the values of a circuit with `t` gates. -/
+/-- Extending a circuit: a sequence {lean}`l` that agrees below {lean}`s` with the values of a
+circuit with {lean}`s` gates, and whose entries from {lean}`s` to {lean}`t` are steps of a
+straight-line program, agrees below {lean}`t` with the values of a circuit with {lean}`t` gates. -/
 theorem exists_val_extend (c : Circuit V R s) {l : ℕ → MvPolynomial V R}
     (hl : ∀ k : Fin s, l k = c.val k) (hstep : ∀ k, s ≤ k → k < t → IsSLPStep l k) :
     ∃ c' : Circuit V R t, ∀ k, c'.val k = l k :=
@@ -236,8 +242,8 @@ theorem exists_val_extend (c : Circuit V R s) {l : ℕ → MvPolynomial V R}
         (hl ⟨i, hi.trans_lt hks⟩).trans (seq_lt c ⟨i, hi.trans_lt hks⟩).symm
     · exact hstep k hks hk
 
-/-- Padding: a circuit with `s` gates extends to one with `t ≥ s` gates with the same values at
-the positions below `s`. -/
+/-- Padding: a circuit with {lean}`s` gates extends to one with $`t \ge s` gates with the same
+values at the positions below {lean}`s`. -/
 theorem exists_val_castLE (c : Circuit V R s) (h : s ≤ t) :
     ∃ c' : Circuit V R t, ∀ k, c'.val (Fin.castLE h k) = c.val k := by
   -- The new gates are the constant `0`.
@@ -253,8 +259,8 @@ theorem exists_val_eq_aeval (c : Circuit V R s) {σ : V → MvPolynomial W R}
     fun k hk ↦ (seq_spec c k hk).aeval hσ
   exact ⟨c', fun k ↦ by simp [hc', seq_lt]⟩
 
-/-- Concatenation: circuits with `s` and `t` gates combine into one with `s + t` gates whose
-values are those of the first circuit followed by those of the second. -/
+/-- Concatenation: circuits with {lean}`s` and {lean}`t` gates combine into one with $`s + t` gates
+whose values are those of the first circuit followed by those of the second. -/
 theorem exists_val_append (c₁ : Circuit V R s) (c₂ : Circuit V R t) :
     ∃ c : Circuit V R (s + t), (∀ k, c.val (Fin.castAdd t k) = c₁.val k) ∧
       ∀ k, c.val (Fin.natAdd s k) = c₂.val k := by
@@ -269,8 +275,8 @@ theorem exists_val_append (c₁ : Circuit V R s) (c₂ : Circuit V R t) :
   · rw [hc, Fin.val_castAdd, hl₁]
   · rw [hc, Fin.val_natAdd, hl₂, seq_lt]
 
-/-- The circuit with `s + 1` gates obtained by appending the gate `g` to a circuit with `s`
-gates: its gate at `Fin.castSucc k` is `c k`, and its last gate is `g`. -/
+/-- The circuit with $`s + 1` gates obtained by appending the gate {lean}`g` to a circuit with
+{lean}`s` gates: its gate at {lean}`Fin.castSucc k` is $`c(k)`, and its last gate is {lean}`g`. -/
 def snoc (c : Circuit V R s) (g : Gate V R s) : Circuit V R (s + 1) :=
   Fin.snoc (α := fun k ↦ Gate V R k) c g
 
@@ -308,7 +314,7 @@ theorem range_val_subset_range_val_snoc (c : Circuit V R s) (g : Gate V R s) :
   rintro _ ⟨k, rfl⟩
   exact ⟨k.castSucc, c.val_snoc_castSucc g k⟩
 
-/-- The value at position `k` of a circuit has total degree at most `2 ^ k`. -/
+/-- The value at position {lean}`k` of a circuit has total degree at most $`2^k`. -/
 theorem totalDegree_val_le (c : Circuit V R s) (k : Fin s) :
     (c.val k).totalDegree ≤ 2 ^ (k : ℕ) := by
   induction k using WellFoundedLT.induction with
@@ -331,12 +337,14 @@ theorem totalDegree_val_le (c : Circuit V R s) (k : Fin s) :
 
 end Circuit
 
-/-- `Computes f s`: some circuit with exactly `s` gates has `f` as the value at one of its
-positions. -/
+/-- {lean}`Computes f s`: some circuit with exactly {lean}`s` gates has {lean}`f` as the value at
+one of its positions. -/
 def Computes (f : MvPolynomial V R) (s : ℕ) : Prop :=
   ∃ c : Circuit V R s, ∃ k, c.val k = f
 
-/-- `ComputesAll f s`: a single circuit with `s` gates has every `f i` among its values. -/
+/-- {lean}`ComputesAll f s`: a single circuit with {lean}`s` gates has every $`f(i)` among its
+values.
+-/
 def ComputesAll {ι : Type*} (f : ι → MvPolynomial V R) (s : ℕ) : Prop :=
   ∃ c : Circuit V R s, ∀ i, ∃ k, c.val k = f i
 
@@ -379,9 +387,9 @@ theorem computesAll_iff {ι : Type*} {f : ι → MvPolynomial V R} :
     ComputesAll f s ↔ ∃ c : Circuit V R s, ∀ i, ∃ k, c.val k = f i :=
   Iff.rfl
 
-/-- A polynomial is computed with `s` gates exactly when it is an entry below `s` of a sequence
-each of whose entries below `s` is a variable, a constant, or the sum or product of two earlier
-entries. -/
+/-- A polynomial is computed with {lean}`s` gates exactly when it is an entry below {lean}`s` of a
+sequence each of whose entries below {lean}`s` is a variable, a constant, or the sum or product of
+two earlier entries. -/
 theorem computes_iff_exists_seq : Computes f s ↔ ∃ l : ℕ → MvPolynomial V R,
     (∀ k < s, IsSLPStep l k) ∧ ∃ k < s, l k = f := by
   constructor
@@ -391,7 +399,7 @@ theorem computes_iff_exists_seq : Computes f s ↔ ∃ l : ℕ → MvPolynomial 
     obtain ⟨c, hc⟩ := Circuit.exists_val_eq_iff.mpr hl
     exact ⟨c, ⟨k, hk⟩, hc _⟩
 
-/-- No polynomial is computed with `0` gates. -/
+/-- No polynomial is computed with $`0` gates. -/
 @[simp]
 theorem not_computes_zero : ¬ Computes f 0 := by
   rintro ⟨_, k, _⟩
@@ -425,13 +433,13 @@ theorem ComputesAll.computes {ι : Type*} {f : ι → MvPolynomial V R} (hf : Co
   let ⟨k, hk⟩ := hc i
   ⟨c, k, hk⟩
 
-/-- `Computes` is monotone in the number of gates. -/
+/-- {name}`Computes` is monotone in the number of gates. -/
 theorem Computes.mono (hf : Computes f s) (h : s ≤ t) : Computes f t := by
   obtain ⟨c, k, rfl⟩ := hf
   obtain ⟨c', hc'⟩ := c.exists_val_castLE h
   exact ⟨c', _, hc' k⟩
 
-/-- `ComputesAll` is monotone in the number of gates. -/
+/-- {name}`ComputesAll` is monotone in the number of gates. -/
 theorem ComputesAll.mono {ι : Type*} {f : ι → MvPolynomial V R} (hf : ComputesAll f s)
     (h : s ≤ t) : ComputesAll f t := by
   obtain ⟨c, hc⟩ := hf
@@ -440,7 +448,8 @@ theorem ComputesAll.mono {ι : Type*} {f : ι → MvPolynomial V R} (hf : Comput
   obtain ⟨k, hk⟩ := hc i
   exact ⟨_, (hc' k).trans hk⟩
 
-/-- `ComputesAll` of a family with no members holds for every number of gates, `0` included. -/
+/-- {name}`ComputesAll` of a family with no members holds for every number of gates, $`0` included.
+-/
 theorem computesAll_of_isEmpty {ι : Type*} [IsEmpty ι] (f : ι → MvPolynomial V R) (s : ℕ) :
     ComputesAll f s :=
   ⟨fun _ ↦ .const 0, isEmptyElim⟩
@@ -453,9 +462,9 @@ theorem computesAll_const_iff {ι : Type*} [Nonempty ι] :
   · rintro ⟨c, k, hk⟩
     exact ⟨c, fun _ ↦ ⟨k, hk⟩⟩
 
-/-- If `f` is computed with `s` gates and `g` with `t` gates, and the binary gate `op i j`
-evaluates to `F (l i) (l j)`, then `F f g` is computed with `s + t + 1` gates: concatenate the
-two circuits and append `op`. -/
+/-- If {lean}`f` is computed with {lean}`s` gates and {lean}`g` with {lean}`t` gates, and the binary
+gate $`\operatorname{op}(i, j)` evaluates to $`F(l(i), l(j))`, then {lean}`F f g` is computed with
+$`s + t + 1` gates: concatenate the two circuits and append {lean}`op`. -/
 theorem Computes.gate₂ (hf : Computes f s) (hg : Computes g t)
     (op : Fin (s + t) → Fin (s + t) → Gate V R (s + t))
     (F : MvPolynomial V R → MvPolynomial V R → MvPolynomial V R)
@@ -466,20 +475,21 @@ theorem Computes.gate₂ (hf : Computes f s) (hg : Computes g t)
   exact ⟨c.snoc (op (Fin.castAdd t k₁) (Fin.natAdd s k₂)), Fin.last _,
     by rw [Circuit.val_snoc_last, hop, hc₁, hc₂]⟩
 
-/-- If `f` is computed with `s` gates and `g` with `t` gates, then `f + g` is computed with
-`s + t + 1` gates. -/
+/-- If {lean}`f` is computed with {lean}`s` gates and {lean}`g` with {lean}`t` gates, then $`f + g`
+is computed with $`s + t + 1` gates. -/
 theorem Computes.add (hf : Computes f s) (hg : Computes g t) :
     Computes (f + g) (s + t + 1) :=
   hf.gate₂ hg .add (· + ·) Gate.eval_add
 
-/-- If `f` is computed with `s` gates and `g` with `t` gates, then `f * g` is computed with
-`s + t + 1` gates. -/
+/-- If {lean}`f` is computed with {lean}`s` gates and {lean}`g` with {lean}`t` gates, then
+$`f \cdot g` is computed with $`s + t + 1` gates. -/
 theorem Computes.mul (hf : Computes f s) (hg : Computes g t) :
     Computes (f * g) (s + t + 1) :=
   hf.gate₂ hg .mul (· * ·) Gate.eval_mul
 
-/-- If each `f i`, `i ∈ s`, is computed with `t i` gates, then `∑ i ∈ s, f i` is computed with
-`∑ i ∈ s, (t i + 1) + 1` gates: the constant `0`, then one addition per member. -/
+/-- If each $`f(i)`, $`i \in s`, is computed with $`t(i)` gates, then {lean}`∑ i ∈ s, f i` is
+computed with {lean}`∑ i ∈ s, (t i + 1) + 1` gates: the constant $`0`, then one addition per member.
+-/
 theorem _root_.Finset.computes_sum {ι : Type*} (s : Finset ι) {f : ι → MvPolynomial V R}
     {t : ι → ℕ} (h : ∀ i ∈ s, Computes (f i) (t i)) :
     Computes (∑ i ∈ s, f i) (∑ i ∈ s, (t i + 1) + 1) := by
@@ -491,8 +501,9 @@ theorem _root_.Finset.computes_sum {ι : Type*} (s : Finset ι) {f : ι → MvPo
     exact ((h a (s.mem_insert_self a)).add (ih fun i hi ↦ h i (Finset.mem_insert_of_mem hi))).mono
       (by omega)
 
-/-- If each `f i`, `i ∈ s`, is computed with `t i` gates, then `∏ i ∈ s, f i` is computed with
-`∑ i ∈ s, (t i + 1) + 1` gates: the constant `1`, then one multiplication per member. -/
+/-- If each $`f(i)`, $`i \in s`, is computed with $`t(i)` gates, then {lean}`∏ i ∈ s, f i` is
+computed with {lean}`∑ i ∈ s, (t i + 1) + 1` gates: the constant $`1`, then one multiplication per
+member. -/
 theorem _root_.Finset.computes_prod {ι : Type*} (s : Finset ι) {f : ι → MvPolynomial V R}
     {t : ι → ℕ} (h : ∀ i ∈ s, Computes (f i) (t i)) :
     Computes (∏ i ∈ s, f i) (∑ i ∈ s, (t i + 1) + 1) := by
@@ -557,7 +568,7 @@ theorem ComputesAll.aeval {ι : Type*} {f : ι → MvPolynomial V R} (hf : Compu
   obtain ⟨k, hk⟩ := hc i
   exact ⟨k, by rw [hc', hk]⟩
 
-/-- A polynomial computed with `s` gates has total degree at most `2 ^ (s - 1)`. -/
+/-- A polynomial computed with {lean}`s` gates has total degree at most $`2^{s - 1}`. -/
 theorem Computes.totalDegree_le (hf : Computes f s) : f.totalDegree ≤ 2 ^ (s - 1) := by
   obtain ⟨c, k, rfl⟩ := hf
   exact (c.totalDegree_val_le k).trans (Nat.pow_le_pow_right two_pos (by omega))
@@ -568,14 +579,15 @@ section CommRing
 
 variable {V : Type u} {R : Type v} [CommRing R] {f g : MvPolynomial V R} {s t : ℕ}
 
-/-- If `f` is computed with `s` gates, then `-f` is computed with `s + 2` gates: multiply by the
-constant `-1`. -/
+/-- If {lean}`f` is computed with {lean}`s` gates, then $`-f` is computed with $`s + 2` gates:
+multiply by the constant $`-1`. -/
 theorem Computes.neg (hf : Computes f s) : Computes (-f) (s + 2) := by
   have h := (computes_C (V := V) (-1 : R)).mul hf
   rwa [map_neg, map_one, neg_one_mul, add_comm 1 s] at h
 
-/-- If `f` is computed with `s` gates and `g` with `t` gates, then `f - g` is computed with
-`s + t + 3` gates: add `f` to the product of `g` by the constant `-1`. -/
+/-- If {lean}`f` is computed with {lean}`s` gates and {lean}`g` with {lean}`t` gates, then $`f - g`
+is computed with $`s + t + 3` gates: add {lean}`f` to the product of {lean}`g` by the constant
+$`-1`. -/
 theorem Computes.sub (hf : Computes f s) (hg : Computes g t) : Computes (f - g) (s + t + 3) := by
   rw [sub_eq_add_neg]
   exact hf.add hg.neg

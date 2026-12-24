@@ -9,44 +9,50 @@ public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.IntersectionMatr
 public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.DistinctEigenvalues
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The eigenvalues of a distance-regular graph
 
-A distance-regular graph of diameter `d` has exactly `d + 1` distinct adjacency eigenvalues, and
-they are the roots of the characteristic polynomial of its tridiagonal intersection matrix `T`;
-in fact `χ_T = ∏_θ (X - θ)` over the distinct eigenvalues `θ`, so the roots of `χ_T` are real
-and simple.
+A distance-regular graph of diameter $`d` has exactly $`d + 1` distinct adjacency eigenvalues, and
+they are the roots of the characteristic polynomial of its tridiagonal intersection matrix $`T`; in
+fact $`\chi_T = \prod_{\theta} (X - \theta)` over the distinct eigenvalues $`\theta`, so the roots
+of $`\chi_T` are real and simple.
 
-The two inclusions come from the matrix form `A A_j = ∑_i T_(ij) A_i` of the distance recurrence:
+The two inclusions come from the matrix form $`A A_j = \sum_i T_{ij} A_i` of the distance
+recurrence:
 
-* if `A w = θ w`, then for every vertex `x` the vector `u_j = (A_j w)_x` satisfies `u T = θ u`,
-  and `u_0 = w_x`, so `u` is a left eigenvector of `T` once `w_x ≠ 0`;
-* if `T u = θ u`, then `M = ∑_j u_j A_j` satisfies `A M = θ M`, and `M` has the entry `u_j` at
-  every pair at distance `j`, so a nonzero column of `M` is an eigenvector of `A`.
+* if $`A w = \theta w`, then for every vertex $`x` the vector $`u_j = (A_j w)_x` satisfies
+  $`u T = \theta u`, and $`u_0 = w_x`, so $`u` is a left eigenvector of $`T` once $`w_x \ne 0`;
+* if $`T u = \theta u`, then $`M = \sum_j u_j A_j` satisfies $`A M = \theta M`, and $`M` has the
+  entry $`u_j` at every pair at distance $`j`, so a nonzero column of $`M` is an eigenvector of
+  $`A`.
 
-Hence the distinct eigenvalues of `A` are among the at most `d + 1` roots of `χ_T`, and there are
-at least `d + 1` of them by the diameter bound
-(`SimpleGraph.diam_add_one_le_card_adjSpectrum_toFinset`).
+Hence the distinct eigenvalues of $`A` are among the at most $`d + 1` roots of $`\chi_T`, and there
+are at least $`d + 1` of them by the diameter bound
+({name}`SimpleGraph.diam_add_one_le_card_adjSpectrum_toFinset`).
 
 ## Main results
 
-* `SimpleGraph.IsDistanceRegular.vecMul_intersectionMatrix_eq_smul`: if `A w = θ w`, then
-  `u_j = (A_j w)_x` satisfies `u T = θ u`, so it is a left eigenvector of `T` once `w_x ≠ 0`.
-* `SimpleGraph.IsDistanceRegular.adjMatrix_mul_sum_smul_distAdjMatrix_eq_smul`: if `T u = θ u`,
-  then `A (∑_j u_j A_j) = θ ∑_j u_j A_j`.
-* `SimpleGraph.IsDistanceRegular.mem_adjSpectrum_iff_isRoot_charpoly`: `θ` is an adjacency
-  eigenvalue exactly when it is a root of the characteristic polynomial of `T`.
-* `SimpleGraph.IsDistanceRegular.card_adjSpectrum_toFinset`: there are exactly `diam + 1` distinct
-  adjacency eigenvalues.
-* `SimpleGraph.IsDistanceRegular.charpoly_intersectionMatrix_eq_prod`: `χ_T` is the product of
-  `X - θ` over the distinct adjacency eigenvalues `θ`.
+* {forward}`SimpleGraph.IsDistanceRegular.vecMul_intersectionMatrix_eq_smul`: if $`A w = \theta w`,
+  then $`u_j = (A_j w)_x` satisfies $`u T = \theta u`, so it is a left eigenvector of $`T` once
+  $`w_x \ne 0`.
+* {forward}`SimpleGraph.IsDistanceRegular.adjMatrix_mul_sum_smul_distAdjMatrix_eq_smul`: if
+  $`T u = \theta u`, then $`A \left(\sum_j u_j A_j\right) = \theta \sum_j u_j A_j`.
+* {forward}`SimpleGraph.IsDistanceRegular.mem_adjSpectrum_iff_isRoot_charpoly`: $`\theta` is an
+  adjacency eigenvalue exactly when it is a root of the characteristic polynomial of $`T`.
+* {forward}`SimpleGraph.IsDistanceRegular.card_adjSpectrum_toFinset`: there are exactly
+  $`\operatorname{diam} + 1` distinct adjacency eigenvalues.
+* {forward}`SimpleGraph.IsDistanceRegular.charpoly_intersectionMatrix_eq_prod`: $`\chi_T` is the
+  product of $`X - \theta` over the distinct adjacency eigenvalues $`\theta`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §12.2,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §12.2,
   p. 178.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, §1.2, p. 18.
 -/
 
@@ -62,9 +68,10 @@ variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {R : T
   (hG : G.IsDistanceRegular)
 include hG
 
-/-- If `A w = θ w`, then for every vertex `x` the vector `u_j = (A_j w)_x` of the entries at `x`
-of the distance matrices applied to `w` satisfies `u T = θ u` for the intersection matrix `T`.
-Since `u_0 = w_x`, it is a left eigenvector of `T` once `w_x ≠ 0`. -/
+/-- If $`A w = \theta w`, then for every vertex {lean}`x` the vector $`u_j = (A_j w)_x` of the
+entries at {lean}`x` of the distance matrices applied to {lean}`w` satisfies $`u T = \theta u` for
+the intersection matrix $`T`. Since $`u_0 = w_x`, it is a left eigenvector of $`T` once
+$`w_x \ne 0`. -/
 theorem vecMul_intersectionMatrix_eq_smul [CommSemiring R] {w : V → R} {θ : R}
     (hw : G.adjMatrix R *ᵥ w = θ • w) (x : V) :
     (fun j : Fin (G.diam + 1) ↦ (G.distAdjMatrix R j *ᵥ w) x) ᵥ* G.intersectionMatrix R =
@@ -80,8 +87,8 @@ theorem vecMul_intersectionMatrix_eq_smul [CommSemiring R] {w : V → R} {θ : R
     Pi.smul_apply, smul_eq_mul] at h'
   simp only [vecMul, dotProduct, Pi.smul_apply, smul_eq_mul, h', mul_comm]
 
-/-- If `T u = θ u`, the combination `M = ∑_j u_j A_j` of the distance matrices satisfies
-`A M = θ M`. -/
+/-- If $`T u = \theta u`, the combination $`M = \sum_j u_j A_j` of the distance matrices satisfies
+$`A M = \theta M`. -/
 theorem adjMatrix_mul_sum_smul_distAdjMatrix_eq_smul [CommSemiring R]
     {u : Fin (G.diam + 1) → R} {θ : R} (hu : G.intersectionMatrix R *ᵥ u = θ • u) :
     G.adjMatrix R * ∑ j, u j • G.distAdjMatrix R j = θ • ∑ j, u j • G.distAdjMatrix R j := by
@@ -98,7 +105,7 @@ theorem adjMatrix_mul_sum_smul_distAdjMatrix_eq_smul [CommSemiring R]
 
 variable [DecidableEq V]
 
-/-- **The eigenvalues of a distance-regular graph are the eigenvalues of `T`.** A real number is
+/-- *The eigenvalues of a distance-regular graph are the eigenvalues of $`T`.* A real number is
 an adjacency eigenvalue of a distance-regular graph exactly when it is a root of the
 characteristic polynomial of the intersection matrix. -/
 theorem mem_adjSpectrum_iff_isRoot_charpoly {θ : ℝ} :
@@ -126,7 +133,7 @@ theorem mem_adjSpectrum_iff_isRoot_charpoly {θ : ℝ} :
       rwa [mulVec_single_one, col_apply, hM] at this
     · rw [mulVec_mulVec, hG.adjMatrix_mul_sum_smul_distAdjMatrix_eq_smul hu, smul_mulVec]
 
-/-- **A distance-regular graph of diameter `d` has exactly `d + 1` distinct eigenvalues.** -/
+/-- *A distance-regular graph of diameter $`d` has exactly $`d + 1` distinct eigenvalues.* -/
 theorem card_adjSpectrum_toFinset : G.adjSpectrum.toFinset.card = G.diam + 1 := by
   have := hG.connected.nonempty
   refine le_antisymm ?_ G.diam_add_one_le_card_adjSpectrum_toFinset
@@ -136,9 +143,9 @@ theorem card_adjSpectrum_toFinset : G.adjSpectrum.toFinset.card = G.diam + 1 := 
   rw [mem_roots hT, ← hG.mem_adjSpectrum_iff_isRoot_charpoly]
   exact Multiset.mem_toFinset.1 hθ
 
-/-- **The characteristic polynomial of `T`.** On a distance-regular graph, the characteristic
-polynomial of the intersection matrix is `∏_θ (X - θ)` over the distinct adjacency eigenvalues
-`θ`; in particular its roots are real and simple. -/
+/-- *The characteristic polynomial of $`T`.* On a distance-regular graph, the characteristic
+polynomial of the intersection matrix is $`\prod_{\theta} (X - \theta)` over the distinct adjacency
+eigenvalues $`\theta`; in particular its roots are real and simple. -/
 theorem charpoly_intersectionMatrix_eq_prod :
     (G.intersectionMatrix ℝ).charpoly = ∏ θ ∈ G.adjSpectrum.toFinset, (X - C θ) := by
   have hT := (G.intersectionMatrix ℝ).charpoly_monic

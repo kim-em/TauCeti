@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Tree.Plane.Weight
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simply generated plane trees
@@ -16,41 +19,43 @@ to each tree mass proportional to its product weight. It is normalized by the pa
 and is the zero measure when that normalizer is zero or infinite. Every set of unlabelled plane
 trees is measurable for the discrete measurable-space structure used here.
 
-The tilt `w k ↦ a * b ^ k * w k` multiplies the weight of every tree of size `n` by
-`a ^ n * b ^ (n - 1)` (`TauCeti.PlaneTree.weight_tilt`) and the partition function by the same
-factor (`TauCeti.PlaneTree.partitionFunction_tilt`), hence leaves the normalized law unchanged
-when `a` and `b` are finite and nonzero. The constant weight sequence one gives the uniform law on
-trees of each positive size. Every simply generated law is invariant under the mirror image.
+The tilt $`w(k) \mapsto a \cdot b^k \cdot w(k)` multiplies the weight of every tree of size $`n` by
+$`a^n \cdot b^{n - 1}` ({name}`TauCeti.PlaneTree.weight_tilt`) and the partition function by the
+same factor ({name}`TauCeti.PlaneTree.partitionFunction_tilt`), hence leaves the normalized law
+unchanged when $`a` and $`b` are finite and nonzero. The constant weight sequence one gives the
+uniform law on trees of each positive size. Every simply generated law is invariant under the mirror
+image.
 
 ## Main definitions
 
-* `TauCeti.PlaneTree.simplyGeneratedLaw w n`: the normalized sum of weighted Dirac masses at the
-  unlabelled plane trees with `n` vertices.
-* `TauCeti.PlaneTree.simplyGeneratedLaw_def`: its defining formula.
+* {forward_lean}`TauCeti.PlaneTree.simplyGeneratedLaw w n`: the normalized sum of weighted Dirac
+  masses at the unlabelled plane trees with $`n` vertices.
+* {forward}`TauCeti.PlaneTree.simplyGeneratedLaw_def`: its defining formula.
 
 ## Main results
 
-* `TauCeti.PlaneTree.simplyGeneratedLaw_apply` and
-  `TauCeti.PlaneTree.simplyGeneratedLaw_singleton`: evaluation on sets and at a tree.
-* `TauCeti.PlaneTree.isProbabilityMeasure_simplyGeneratedLaw`: the law is a probability measure
-  when its normalizer is nonzero and finite.
-* `TauCeti.PlaneTree.simplyGeneratedLaw_eq_zero_iff`: the law is the zero measure exactly when
-  its normalizer is zero or infinite.
-* `TauCeti.PlaneTree.isZeroOrProbabilityMeasure_simplyGeneratedLaw`: every simply generated law
-  is zero or a probability measure.
-* `TauCeti.PlaneTree.map_mirror_simplyGeneratedLaw`: invariance of the law under mirroring.
-* `TauCeti.PlaneTree.simplyGeneratedLaw_tilt`: invariance of the law under a tilt.
-* `TauCeti.PlaneTree.simplyGeneratedLaw_one_singleton`: uniform point masses for the constant
-  weight one, using the Catalan normalizer from `Weight.lean`.
+* {forward}`TauCeti.PlaneTree.simplyGeneratedLaw_apply` and
+  {forward}`TauCeti.PlaneTree.simplyGeneratedLaw_singleton`: evaluation on sets and at a tree.
+* {forward}`TauCeti.PlaneTree.isProbabilityMeasure_simplyGeneratedLaw`: the law is a probability
+  measure when its normalizer is nonzero and finite.
+* {forward}`TauCeti.PlaneTree.simplyGeneratedLaw_eq_zero_iff`: the law is the zero measure exactly
+  when its normalizer is zero or infinite.
+* {forward}`TauCeti.PlaneTree.isZeroOrProbabilityMeasure_simplyGeneratedLaw`: every simply generated
+  law is zero or a probability measure.
+* {forward}`TauCeti.PlaneTree.map_mirror_simplyGeneratedLaw`: invariance of the law under mirroring.
+* {forward}`TauCeti.PlaneTree.simplyGeneratedLaw_tilt`: invariance of the law under a tilt.
+* {forward}`TauCeti.PlaneTree.simplyGeneratedLaw_one_singleton`: uniform point masses for the
+  constant weight one, using the Catalan normalizer from
+  {module}`TauCeti.Combinatorics.Tree.Plane.Weight`.
 
 ## References
 
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, arXiv:1112.0510v1 (2011), equations (2.3)–(2.5), p. 6, (4.1)–(4.3), p. 9,
   and Example 9.1, p. 26.
-* I. Kortchemski, *random-trees-lean* v1.0.1, module `BGW.Tree.SimplyGenerated`, definition
-  `BGW.PlaneTree.simplyGeneratedPMF`: an earlier Lean formalization of simply generated laws, as
-  a `PMF` on the trees of a fixed size in a W-type encoding of plane trees.
+* I. Kortchemski, _random-trees-lean_ v1.0.1, module BGW.Tree.SimplyGenerated, definition
+  BGW.PlaneTree.simplyGeneratedPMF: an earlier Lean formalization of simply generated laws, as
+  a probability mass function on the trees of a fixed size in a W-type encoding of plane trees.
 -/
 
 public section
@@ -65,15 +70,15 @@ namespace TauCeti.PlaneTree
 /-- The discrete measurable-space structure on unlabelled plane trees. -/
 instance instMeasurableSpace : MeasurableSpace (PlaneTree Unit) := ⊤
 
-/-- The simply generated law on unlabelled plane trees with `n` vertices, with mass
-`t.weight w / partitionFunction w n` at each such tree `t`. It is the zero measure when
-`partitionFunction w n` is zero or infinite. -/
+/-- The simply generated law on unlabelled plane trees with {lean}`n` vertices, with mass
+$`\operatorname{weight}_w(t) / \operatorname{partitionFunction}(w, n)` at each such tree $`t`. It is
+the zero measure when {lean}`partitionFunction w n` is zero or infinite. -/
 def simplyGeneratedLaw (w : ℕ → ℝ≥0∞) (n : ℕ) : Measure (PlaneTree Unit) :=
   (partitionFunction w n)⁻¹ •
     Measure.sum fun t : {t : PlaneTree Unit // t.size = n} ↦
       t.val.weight w • Measure.dirac t.val
 
-/-- The defining formula of `simplyGeneratedLaw`. -/
+/-- The defining formula of {name}`simplyGeneratedLaw`. -/
 theorem simplyGeneratedLaw_def (w : ℕ → ℝ≥0∞) (n : ℕ) :
     simplyGeneratedLaw w n =
       (partitionFunction w n)⁻¹ •
@@ -81,7 +86,7 @@ theorem simplyGeneratedLaw_def (w : ℕ → ℝ≥0∞) (n : ℕ) :
           t.val.weight w • Measure.dirac t.val := (rfl)
 
 /-- The mass of a set under a simply generated law is the normalized sum of the weights of its
-size-`n` trees. Every set is measurable for the discrete measurable-space structure. -/
+size-{lean}`n` trees. Every set is measurable for the discrete measurable-space structure. -/
 theorem simplyGeneratedLaw_apply (w : ℕ → ℝ≥0∞) (n : ℕ) (s : Set (PlaneTree Unit)) :
     simplyGeneratedLaw w n s =
       (∑' t : {t : PlaneTree Unit // t.size = n}, s.indicator (weight w) t.val) /
@@ -153,7 +158,7 @@ instance isZeroOrProbabilityMeasure_simplyGeneratedLaw (w : ℕ → ℝ≥0∞) 
   simp
 
 /-- Finite nonzero tilt parameters do not change a simply generated law (Janson, (4.1)–(4.3)):
-the weights `a * b ^ k * w k` and `w k` give the same law at every size. -/
+the weights $`a \cdot b^k \cdot w(k)` and $`w(k)` give the same law at every size. -/
 theorem simplyGeneratedLaw_tilt (w : ℕ → ℝ≥0∞) {a b : ℝ≥0∞} (ha : a ≠ 0) (ha' : a ≠ ⊤)
     (hb : b ≠ 0) (hb' : b ≠ ⊤) (n : ℕ) :
     simplyGeneratedLaw (fun k ↦ a * b ^ k * w k) n = simplyGeneratedLaw w n := by
@@ -169,8 +174,8 @@ theorem simplyGeneratedLaw_tilt (w : ℕ → ℝ≥0∞) {a b : ℝ≥0∞} (ha 
     exact ENNReal.mul_div_mul_left _ _ hc hc'
   · rfl
 
-/-- The constant weight one gives the same mass `(catalan (n - 1))⁻¹` to every tree with `n`
-vertices: the law is uniform. -/
+/-- The constant weight one gives the same mass {lean}`(catalan (n - 1) : ℝ≥0∞)⁻¹` to every tree
+with {lean}`n` vertices: the law is uniform. -/
 theorem simplyGeneratedLaw_one_singleton {n : ℕ} (t : PlaneTree Unit)
     (ht : t.size = n) :
     simplyGeneratedLaw (fun _ ↦ 1) n {t} = (catalan (n - 1) : ℝ≥0∞)⁻¹ := by

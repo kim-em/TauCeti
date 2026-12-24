@@ -11,24 +11,29 @@ import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 import Mathlib.Order.KrullDimension
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Order.Dilworth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparability graphs are perfect
 
-A *comparability graph* (`SimpleGraph.IsComparabilityGraph`) is a graph whose edges join exactly
-the pairs of distinct vertices that are comparable in some strict partial order on the vertices;
-equivalently, `G = SimpleGraph.fromRel r` for a strict order `r`, which is then a transitive
-orientation of `G`. In such a graph the cliques are the chains of `r` and the independent sets are
-its antichains (`SimpleGraph.isClique_fromRel_iff`, `SimpleGraph.isIndepSet_fromRel_iff`).
+A _comparability graph_ ({forward}`SimpleGraph.IsComparabilityGraph`) is a graph whose edges join
+exactly the pairs of distinct vertices that are comparable in some strict partial order on the
+vertices; equivalently, {forward_lean}`G = SimpleGraph.fromRel r` for a strict order $`r`, which is
+then a transitive orientation of $`G`. In such a graph the cliques are the chains of $`r` and the
+independent sets are its antichains ({name}`SimpleGraph.isClique_fromRel_iff`,
+{name}`SimpleGraph.isIndepSet_fromRel_iff`).
 
 Both a comparability graph and its complement are perfect.
 
-* For the graph itself, colour each vertex by its height (Mathlib's `Order.height` for the
-  partial order `partialOrderOfSO r`), the length of a longest strictly increasing series ending
-  there, as in Mirsky's dual of Dilworth's theorem. Comparable vertices have different heights,
-  and a series ending at a vertex is a clique, so the heights are smaller than the clique number.
+* For the graph itself, colour each vertex by its height (Mathlib's {name}`Order.height` for the
+  partial order $`\operatorname{partialOrderOfSO}(r)`), the length of a longest strictly increasing
+  series ending there, as in Mirsky's dual of Dilworth's theorem. Comparable vertices have different
+  heights, and a series ending at a vertex is a clique, so the heights are smaller than the clique
+  number.
 * For the complement, cliques are antichains and independent sets are chains. Dilworth's theorem
-  (`Finset.exists_isAntichain_chainPartition`) covers the vertices by as many chains as some
+  ({name}`Finset.exists_isAntichain_chainPartition`) covers the vertices by as many chains as some
   antichain has elements, so colouring each vertex by a chain containing it uses no more colours
   than the clique number of the complement.
 
@@ -38,27 +43,31 @@ when it is perfect.
 
 ## Main definitions
 
-* `SimpleGraph.IsComparabilityGraph G`: `G = SimpleGraph.fromRel r` for a strict order `r`.
+* {forward_lean}`SimpleGraph.IsComparabilityGraph G`: {forward_lean}`G = SimpleGraph.fromRel r` for
+  a strict order $`r`.
 
 ## Main results
 
-* `SimpleGraph.IsComparabilityGraph.isPerfect`: every comparability graph is perfect.
-* `SimpleGraph.IsComparabilityGraph.isPerfect_compl`: the complement of every comparability graph
-  is perfect.
-* `SimpleGraph.IsComparabilityGraph.of_isIndContained`, `SimpleGraph.IsComparabilityGraph.induce`,
-  `SimpleGraph.Iso.isComparabilityGraph_iff`: the class is closed under induced subgraphs and
-  isomorphism.
-* `SimpleGraph.IsBipartite.isComparabilityGraph`, `SimpleGraph.isComparabilityGraph_top`,
-  `SimpleGraph.isComparabilityGraph_cycleGraph_iff`: bipartite and complete graphs are comparability
-  graphs, and `cycleGraph n` is one exactly when `n` is even or `n ≤ 3`.
+* {forward}`SimpleGraph.IsComparabilityGraph.isPerfect`: every comparability graph is perfect.
+* {forward}`SimpleGraph.IsComparabilityGraph.isPerfect_compl`: the complement of every comparability
+  graph is perfect.
+* {forward}`SimpleGraph.IsComparabilityGraph.of_isIndContained`,
+  {forward}`SimpleGraph.IsComparabilityGraph.induce`,
+  {forward}`SimpleGraph.Iso.isComparabilityGraph_iff`: the class is closed under induced subgraphs
+  and isomorphism.
+* {forward}`SimpleGraph.IsBipartite.isComparabilityGraph`,
+  {forward}`SimpleGraph.isComparabilityGraph_top`,
+  {forward}`SimpleGraph.isComparabilityGraph_cycleGraph_iff`: bipartite and complete graphs are
+  comparability graphs, and {forward_lean (ns := SimpleGraph.IsComparabilityGraph)}`cycleGraph n` is
+  one exactly when $`n` is even or $`n \le 3`.
 
 ## References
 
-* R. Diestel, *Graph Theory*, Graduate Texts in Mathematics 173, Springer, Section 5.5 and
+* R. Diestel, _Graph Theory_, Graduate Texts in Mathematics 173, Springer, Section 5.5 and
   Chapter 5, Exercise 43.
-* L. Mirsky, *A dual of Dilworth's decomposition theorem*, Amer. Math. Monthly **78** (1971),
+* L. Mirsky, _A dual of Dilworth's decomposition theorem_, Amer. Math. Monthly *78* (1971),
   876–877.
-* R. P. Dilworth, *A decomposition theorem for partially ordered sets*, Ann. of Math. **51**
+* R. P. Dilworth, _A decomposition theorem for partially ordered sets_, Ann. of Math. *51*
   (1950), 161–166.
 -/
 
@@ -68,7 +77,7 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-/-- A graph is a *comparability graph* when two distinct vertices are adjacent exactly when they
+/-- A graph is a _comparability graph_ when two distinct vertices are adjacent exactly when they
 are comparable in some strict partial order on the vertices, that is, when the graph has a
 transitive orientation. -/
 def IsComparabilityGraph (G : SimpleGraph V) : Prop :=

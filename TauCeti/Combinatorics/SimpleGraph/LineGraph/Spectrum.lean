@@ -10,41 +10,46 @@ public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.RootRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of a line graph
 
-For a finite simple graph `G` with unsigned vertex-edge incidence matrix `U`, the product `UᵀU`
-is `2I + A(L(G))`, where `L(G)` is the line graph: two distinct edges share either one endpoint
-or none. As a Gram matrix, `UᵀU` is positive semidefinite, so every adjacency eigenvalue of a line
-graph is at least `-2`. For a `k`-regular graph `G` on `n` vertices, `UUᵀ = Q = kI + A`, and the
-nonzero eigenvalues of `UᵀU` and `UUᵀ` agree; hence `L(G)` is `(2k - 2)`-regular and, for `k ≥ 2`,
-its spectrum consists of the values `θ + k - 2` for the eigenvalues `θ` of `G` together with `-2`
-of multiplicity `kn/2 - n`.
+For a finite simple graph $`G` with unsigned vertex-edge incidence matrix $`U`, the product $`U^TU`
+is $`2I + A(L(G))`, where $`L(G)` is the line graph: two distinct edges share either one endpoint or
+none. As a Gram matrix, $`U^TU` is positive semidefinite, so every adjacency eigenvalue of a line
+graph is at least $`-2`. For a $`k`-regular graph $`G` on $`n` vertices, $`UU^T = Q = kI + A`, and
+the nonzero eigenvalues of $`U^TU` and $`UU^T` agree; hence $`L(G)` is $`(2k - 2)`-regular and, for
+$`k \ge 2`, its spectrum consists of the values $`\theta + k - 2` for the eigenvalues $`\theta` of
+$`G` together with $`-2` of multiplicity $`kn/2 - n`.
 
 ## Main results
 
-* `SimpleGraph.transpose_mul_unsignedIncMatrix`: `UᵀU = 2I + A(L(G))` over every
+* {forward}`SimpleGraph.transpose_mul_unsignedIncMatrix`: $`U^TU = 2I + A(L(G))` over every
   non-associative semiring.
-* `SimpleGraph.neg_two_le_adjEigenvalues_lineGraph`: every adjacency eigenvalue of a line graph
-  is at least `-2`.
-* `SimpleGraph.IsRegularOfDegree.lineGraph`: the line graph of a `k`-regular graph is
-  `(2k - 2)`-regular.
-* `SimpleGraph.adjSpectrum_lineGraph_of_isRegular`: the adjacency spectrum of the line graph of
-  a `k`-regular graph with `k ≥ 2`.
+* {forward}`SimpleGraph.neg_two_le_adjEigenvalues_lineGraph`: every adjacency eigenvalue of a line
+  graph is at least $`-2`.
+* {forward}`SimpleGraph.IsRegularOfDegree.lineGraph`: the line graph of a $`k`-regular graph is
+  $`(2k - 2)`-regular.
+* {forward}`SimpleGraph.adjSpectrum_lineGraph_of_isRegular`: the adjacency spectrum of the line
+  graph of a $`k`-regular graph with $`k \ge 2`.
 
-The proofs are adapted from `ASGT/GraphSpectra/Families.lean` (`transpose_mul_unsignedIncMatrix`,
-`neg_two_le_adjEigenvalue_lineGraph`, `IsRegularOfDegree.lineGraph` and
-`adjSpectrum_lineGraph_of_isRegular`) of the project `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT).
+The proofs are adapted from the file ASGT/GraphSpectra/Families.lean
+({forward (full := SimpleGraph.transpose_mul_unsignedIncMatrix)}`transpose_mul_unsignedIncMatrix`,
+{forward}`SimpleGraph.neg_two_le_adjEigenvalue_lineGraph`,
+{forward (full := SimpleGraph.IsRegularOfDegree.lineGraph)}`IsRegularOfDegree.lineGraph` and
+{forward (full := SimpleGraph.adjSpectrum_lineGraph_of_isRegular)}`adjSpectrum_lineGraph_of_isRegular`)
+of the project [lean-ASGT](https://github.com/bjbraams/lean-ASGT).
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.5,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.4.5,
   pp. 9–10, and Corollary 1.4.2, p. 10.
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer Universitext (2014), introduction to
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer Universitext (2014), introduction to
   Chapter 7, p. 87.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993), Theorem 3.8,
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993), Theorem 3.8,
   p. 19.
 -/
 
@@ -57,8 +62,8 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
   [DecidableRel G.lineGraph.Adj]
 
-/-- **`UᵀU = 2I + A(L(G))`.** For the unsigned incidence matrix `U`, the diagonal entries of
-`UᵀU` count the two endpoints of an edge, and an off-diagonal entry is `1` exactly when the two
+/-- *$`U^TU = 2I + A(L(G))`.* For the unsigned incidence matrix $`U`, the diagonal entries of
+$`U^TU` count the two endpoints of an edge, and an off-diagonal entry is $`1` exactly when the two
 edges share an endpoint, that is, when they are adjacent in the line graph. -/
 theorem transpose_mul_unsignedIncMatrix (R : Type*) [NonAssocSemiring R] :
     (G.unsignedIncMatrix R)ᵀ * G.unsignedIncMatrix R =
@@ -90,9 +95,9 @@ theorem transpose_mul_unsignedIncMatrix (R : Type*) [NonAssocSemiring R] :
   · rw [card_eq_zero.2 (filter_eq_empty_iff.2 fun w _ hw ↦ h ⟨w, hw⟩), Nat.cast_zero]
 
 omit [Fintype V] [DecidableRel G.Adj] in
-/-- The matrix `A(L(G)) + 2I` of a line graph, on any vertex type, is positive semidefinite.
+/-- The matrix $`A(L(G)) + 2I` of a line graph, on any vertex type, is positive semidefinite.
 Each finite principal submatrix is that of the line graph of a finite induced subgraph, where
-`A(L) + 2I` is the Gram matrix `UᵀU` of the columns of the unsigned incidence matrix. -/
+$`A(L) + 2I` is the Gram matrix $`U^TU` of the columns of the unsigned incidence matrix. -/
 theorem posSemidef_adjMatrix_lineGraph_add_two : (G.lineGraph.adjMatrix ℝ + 2).PosSemidef := by
   classical
   refine (posSemidef_iff_submatrix_of_forall_finset
@@ -117,16 +122,16 @@ theorem posSemidef_adjMatrix_lineGraph_add_two : (G.lineGraph.adjMatrix ℝ + 2)
       ← conjTranspose_eq_transpose_of_trivial]
     exact posSemidef_conjTranspose_mul_self _
 
-/-- **Line graph eigenvalues are at least `-2`.** Every adjacency eigenvalue of the line graph of
-a finite simple graph is at least `-2`. -/
+/-- *Line graph eigenvalues are at least $`-2`.* Every adjacency eigenvalue of the line graph of
+a finite simple graph is at least $`-2`. -/
 theorem neg_two_le_adjEigenvalues_lineGraph (i : Fin (Fintype.card G.edgeSet)) :
     -2 ≤ adjEigenvalues G.lineGraph i :=
   G.lineGraph.forall_neg_two_le_adjEigenvalues_iff_posSemidef.mpr
     G.posSemidef_adjMatrix_lineGraph_add_two i
 
 omit [DecidableEq V] in
-/-- The line graph of a `k`-regular graph is `(2k - 2)`-regular: an edge `xy` is adjacent to the
-`k - 1` other edges at `x` and the `k - 1` other edges at `y`. -/
+/-- The line graph of a {lean}`k`-regular graph is $`(2k - 2)`-regular: an edge $`xy` is adjacent to
+the $`k - 1` other edges at $`x` and the $`k - 1` other edges at $`y`. -/
 theorem IsRegularOfDegree.lineGraph {k : ℕ} (hG : G.IsRegularOfDegree k) :
     G.lineGraph.IsRegularOfDegree (2 * k - 2) := by
   classical
@@ -163,10 +168,10 @@ theorem IsRegularOfDegree.lineGraph {k : ℕ} (hG : G.IsRegularOfDegree k) :
   have := Nat.cast_injective he
   omega
 
-/-- **The spectrum of the line graph of a regular graph.** If `G` is `k`-regular on `n`
-vertices with `k ≥ 2`, the adjacency spectrum of the line graph consists of the values
-`θ + k - 2` for the adjacency eigenvalues `θ` of `G`, together with `-2` of multiplicity
-`kn/2 - n`. -/
+/-- *The spectrum of the line graph of a regular graph.* If {lean}`G` is {lean}`k`-regular on $`n`
+vertices with $`k \ge 2`, the adjacency spectrum of the line graph consists of the values
+$`\theta + k - 2` for the adjacency eigenvalues $`\theta` of {lean}`G`, together with $`-2` of
+multiplicity $`kn/2 - n`. -/
 theorem adjSpectrum_lineGraph_of_isRegular {k : ℕ} (hG : G.IsRegularOfDegree k) (hk : 2 ≤ k) :
     G.lineGraph.adjSpectrum = G.adjSpectrum.map (fun θ : ℝ ↦ θ + k - 2) +
       Multiset.replicate (k * Fintype.card V / 2 - Fintype.card V) (-2 : ℝ) := by

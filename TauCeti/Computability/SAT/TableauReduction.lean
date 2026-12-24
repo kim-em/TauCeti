@@ -12,6 +12,8 @@ import Mathlib.Basic.Finite.Sigma
 import Mathlib.Basic.Finite.Sum
 import TauCeti.Algebra.Polynomial.Eval.Monotone
 
+set_option doc.verso true
+
 /-!
 # SAT formulas for polynomial-time verifiers
 
@@ -98,8 +100,8 @@ noncomputable def encode (tm : FinTM2) [Finite (tm.Γ tm.k₁)]
     (x : List (tm.Γ tm.k₀)) (bound time : ℕ) (y : List (tm.Γ tm.k₁)) : List Bool :=
   encodeCNF ((clauses tm x bound time y).map fun C => C.map (Prod.map atomNumber id))
 
-/-- The encoded tableau is satisfiable exactly when some witness of length at most `bound`
-makes the machine halt with output `y` within `time` steps. -/
+/-- The encoded tableau is satisfiable exactly when some witness of length at most {lean}`bound`
+makes the machine halt with output {lean}`y` within {lean}`time` steps. -/
 @[simp]
 theorem encode_mem_satLang_iff (tm : FinTM2) [Finite (tm.Γ tm.k₁)]
     (x : List (tm.Γ tm.k₀)) (bound time : ℕ) (y : List (tm.Γ tm.k₁)) :

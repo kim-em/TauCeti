@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Combinatorics.Design.IncidenceGraph
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incidence graphs of symmetric designs are distance-regular
 
-In the incidence graph of a `2`-`(v, k, ℓ)` design, two distinct points are at distance `2`, since
-they lie on `ℓ > 0` common blocks, and a point and a block not through it are at distance `3`. For
-a symmetric design the dual design has the same parameters, so two distinct blocks are at
-distance `2` as well. Counting the neighbours of a vertex by their distance to another vertex then
-shows that the incidence graph of a symmetric `2`-`(v, k, ℓ)` design is distance-regular of
-diameter `3`, with intersection array `{k, k - 1, k - ℓ; 1, ℓ, k}`.
+In the incidence graph of a $`2`-$`(v, k, \mathcal{l})` design, two distinct points are at distance
+$`2`, since they lie on $`\mathcal{l} > 0` common blocks, and a point and a block not through it are
+at distance $`3`. For a symmetric design the dual design has the same parameters, so two distinct
+blocks are at distance $`2` as well. Counting the neighbours of a vertex by their distance to
+another vertex then shows that the incidence graph of a symmetric $`2`-$`(v, k, \mathcal{l})` design
+is distance-regular of diameter $`3`, with intersection array $`\{k, k - 1, k - \ell; 1, \ell, k\}`.
 
 ## Main results
 
-* `TauCeti.Design.IsSymmetricDesign.isDistanceRegular_incidenceGraph`: the incidence graph of a
-  symmetric design is distance-regular of diameter `3` with intersection array
-  `{k, k - 1, k - ℓ; 1, ℓ, k}`.
+* {forward}`TauCeti.Design.IsSymmetricDesign.isDistanceRegular_incidenceGraph`: the incidence graph
+  of a symmetric design is distance-regular of diameter $`3` with intersection array
+  $`\{k, k - 1, k - \ell; 1, \ell, k\}`.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Theorem 5.10.3, p. 96.
 
-The statement is that of B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>), file
-`ASGT/AssociationSchemesAndDistanceRegularGraphs/GeneralizedPolygons.lean`, where it is not
-proved.
+The statement is that of B. Braams, lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`), file
+[ASGT/AssociationSchemesAndDistanceRegularGraphs/GeneralizedPolygons.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/AssociationSchemesAndDistanceRegularGraphs/GeneralizedPolygons.lean),
+where it is not proved.
 -/
 
 public section
@@ -42,14 +45,15 @@ namespace TauCeti.Design
 
 variable {P L : Type*} {inc : P → L → Prop} {v k ℓ : ℕ}
 
-/-- Every point of a symmetric design lies on `k` blocks. -/
+/-- Every point of a symmetric design lies on {lean}`k` blocks. -/
 private theorem IsSymmetricDesign.card_filter_inc [Fintype L] [DecidableRel inc]
     (h : IsSymmetricDesign inc v k ℓ) (q : P) :
     #{l | inc q l} = k := by
   have := h.toIsTwoDesign.card_blocks_through_eq_replication q
   rwa [h.replication_eq, Nat.card_eq_fintype_card, Fintype.card_subtype] at this
 
-/-- The distance from a point `p` to a block `l` in the incidence graph of a `2`-design. -/
+/-- The distance from a point {lean}`p` to a block {lean}`l` in the incidence graph of a
+$`2`-design. -/
 private theorem IsTwoDesign.dist_incidenceGraph_inl_inr_eq_ite [DecidableRel inc]
     (h : IsTwoDesign inc v k ℓ) (p : P) (l : L) :
     (incidenceGraph inc).dist (.inl p) (.inr l) = if inc p l then 1 else 3 := by
@@ -69,9 +73,9 @@ private theorem card_adj_inl_filter (q : P) (f : P ⊕ L → Prop) [DecidablePre
   congr 1
   ext (p | l) <;> simp
 
-/-- The intersection numbers `{k, k - 1, k - ℓ; 1, ℓ, k}` of the incidence graph of a symmetric
-`2`-`(v, k, ℓ)` design: `arrayCount k ℓ d j` neighbours at distance `j` from `x` of a vertex at
-distance `d` from `x`. -/
+/-- The intersection numbers $`\{k, k - 1, k - \ell; 1, \ell, k\}` of the incidence graph of a
+symmetric $`2`-$`(v, k, \mathcal{l})` design: $`\operatorname{arrayCount}(k, \ell, d, j)` neighbours
+at distance $`j` from $`x` of a vertex at distance $`d` from $`x`. -/
 private def arrayCount (k ℓ : ℕ) : ℕ → ℕ → ℕ
   | 0, 1 => k
   | 1, 0 => 1
@@ -81,7 +85,7 @@ private def arrayCount (k ℓ : ℕ) : ℕ → ℕ → ℕ
   | 3, 2 => k
   | _, _ => 0
 
-/-- The counts from a point `q` with respect to a point `p`. -/
+/-- The counts from a point {lean}`q` with respect to a point {lean}`p`. -/
 private theorem IsSymmetricDesign.card_adj_inl_dist_inl (h : IsSymmetricDesign inc v k ℓ)
     (p q : P) (j : ℕ) :
     #{z | (incidenceGraph inc).Adj (.inl q) z ∧ (incidenceGraph inc).dist (.inl p) z = j} =
@@ -102,7 +106,7 @@ private theorem IsSymmetricDesign.card_adj_inl_dist_inl (h : IsSymmetricDesign i
     omega
   rcases j with _ | _ | _ | _ | j <;> simp +contextual [arrayCount, h1, h3, ite_eq_iff]
 
-/-- The counts from a point `q` with respect to a block `m`. -/
+/-- The counts from a point {lean}`q` with respect to a block {lean}`m`. -/
 private theorem IsSymmetricDesign.card_adj_inl_dist_inr (h : IsSymmetricDesign inc v k ℓ)
     (m : L) (q : P) (j : ℕ) :
     #{z | (incidenceGraph inc).Adj (.inl q) z ∧ (incidenceGraph inc).dist (.inr m) z = j} =
@@ -132,7 +136,7 @@ private theorem IsSymmetricDesign.card_adj_inl_dist_inr (h : IsSymmetricDesign i
     have hne (l : L) (hl : inc q l) : m ≠ l := fun e ↦ hqm (e ▸ hl)
     rcases j with _ | _ | _ | j <;> simp +contextual [arrayCount, hqm, ite_eq_iff, h2, hne]
 
-/-- The counts from a point `q`. -/
+/-- The counts from a point {lean}`q`. -/
 private theorem IsSymmetricDesign.card_adj_inl_dist (h : IsSymmetricDesign inc v k ℓ)
     (x : P ⊕ L) (q : P) (j : ℕ) :
     #{z | (incidenceGraph inc).Adj (.inl q) z ∧ (incidenceGraph inc).dist x z = j} =
@@ -141,8 +145,8 @@ private theorem IsSymmetricDesign.card_adj_inl_dist (h : IsSymmetricDesign inc v
   · exact h.card_adj_inl_dist_inl p q j
   · exact h.card_adj_inl_dist_inr m q j
 
-/-- The number of neighbours of `y` at distance `j` from `x` depends only on `j` and on the
-distance from `x` to `y`. -/
+/-- The number of neighbours of {lean}`y` at distance {lean}`j` from {lean}`x` depends only on
+{lean}`j` and on the distance from {lean}`x` to {lean}`y`. -/
 private theorem IsSymmetricDesign.card_adj_dist (h : IsSymmetricDesign inc v k ℓ)
     (x y : P ⊕ L) (j : ℕ) :
     #{z | (incidenceGraph inc).Adj y z ∧ (incidenceGraph inc).dist x z = j} =
@@ -161,7 +165,7 @@ private theorem IsSymmetricDesign.card_adj_dist (h : IsSymmetricDesign inc v k �
 
 end Counts
 
-/-- In the incidence graph of a symmetric design, any two vertices are at distance at most `3`. -/
+/-- In the incidence graph of a symmetric design, any two vertices are at distance at most $`3`. -/
 private theorem IsSymmetricDesign.dist_incidenceGraph_le (h : IsSymmetricDesign inc v k ℓ)
     (x y : P ⊕ L) : (incidenceGraph inc).dist x y ≤ 3 := by
   classical
@@ -178,9 +182,9 @@ private theorem IsSymmetricDesign.dist_incidenceGraph_le (h : IsSymmetricDesign 
     · simp
     · rw [h.dist_incidenceGraph_inr_inr hlm]; omega
 
-/-- **Incidence graphs of symmetric designs.** The incidence graph of a symmetric
-`2`-`(v, k, ℓ)` design is distance-regular of diameter `3`, with intersection array
-`{k, k - 1, k - ℓ; 1, ℓ, k}`. -/
+/-- *Incidence graphs of symmetric designs.* The incidence graph of a symmetric
+$`2`-$`(v, k, \mathcal{l})` design is distance-regular of diameter $`3`, with intersection array
+$`\{k, k - 1, k - \ell; 1, \ell, k\}`. -/
 theorem IsSymmetricDesign.isDistanceRegular_incidenceGraph [Fintype P] [Fintype L]
     [DecidableRel inc] (h : IsSymmetricDesign inc v k ℓ) :
     IsDistanceRegular (incidenceGraph inc) ∧ (incidenceGraph inc).diam = 3 ∧

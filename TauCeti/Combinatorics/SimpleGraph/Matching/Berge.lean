@@ -10,67 +10,72 @@ public import TauCeti.Combinatorics.SimpleGraph.Matching.Basic
 import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.SimpleGraph.Basic
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmenting paths and Berge's theorem
 
-An *augmenting path* for a matching `M` of a simple graph `G` is a path between two distinct
-vertices that `M` leaves unmatched, whose edges lie alternately outside and inside `M`. Exchanging
-the edges of such a path in and out of `M` gives a matching with one more edge. Berge's theorem
+An _augmenting path_ for a matching $`M` of a simple graph $`G` is a path between two distinct
+vertices that $`M` leaves unmatched, whose edges lie alternately outside and inside $`M`. Exchanging
+the edges of such a path in and out of $`M` gives a matching with one more edge. Berge's theorem
 says that on a finite vertex type this is the only obstruction: a matching is a maximum matching
 exactly when it has no augmenting path.
 
-The exchange is the *edge symmetric difference* `M.symmDiffEdges N` of two subgraphs, whose edges
-are those lying in exactly one of `M` and `N`, and whose vertices are the vertices of those edges.
-If `M` is a matching, `N` alternates with respect to `M` (Mathlib's `SimpleGraph.IsAlternating`),
-and every vertex of `M` with an `N`-edge outside `M` has a second `N`-edge, then
-`M.symmDiffEdges N` is again a matching. In particular exchanging a path that alternates with
-respect to `M` gives a matching when each end of the path is missed by `M` or joined to the path by
-an edge of `M`; the ends of the first kind are added to the vertices of the matching, and those of
-the second kind are removed.
+The exchange is the _edge symmetric difference_ $`M \mathbin{\triangle} N` of two subgraphs, whose
+edges are those lying in exactly one of $`M` and $`N`, and whose vertices are the vertices of those
+edges. If $`M` is a matching, $`N` alternates with respect to $`M` (Mathlib's
+{name}`SimpleGraph.IsAlternating`), and every vertex of $`M` with an $`N`-edge outside $`M` has a
+second $`N`-edge, then {forward}`SimpleGraph.Subgraph.symmDiffEdges` of $`M` and $`N` is again a
+matching. In particular exchanging a path that alternates with respect to $`M` gives a matching when
+each end of the path is missed by $`M` or joined to the path by an edge of $`M`; the ends of the
+first kind are added to the vertices of the matching, and those of the second kind are removed.
 
-For the converse half of Berge's theorem, let `M'` be a matching with more vertices than `M`, and
-let `x` be a vertex of `M'` missed by `M`. In the edge symmetric difference of `M` and `M'` every
-vertex has at most one edge of each matching, so a path in it ending at `x` that cannot be
-extended at its other end alternates between the two matchings. Its other end `z` is either
-missed by `M`, and the path is augmenting for `M`, or matched by `M` and missed by `M'`. In the
-second case exchanging the path in `M'` gives a matching with as many vertices as `M'` that shares
-one more vertex with `M`, and an induction on the number of vertices of `M'` missed by `M`
-concludes.
+For the converse half of Berge's theorem, let $`M'` be a matching with more vertices than $`M`, and
+let $`x` be a vertex of $`M'` missed by $`M`. In the edge symmetric difference of $`M` and $`M'`
+every vertex has at most one edge of each matching, so a path in it ending at $`x` that cannot be
+extended at its other end alternates between the two matchings. Its other end $`z` is either missed
+by $`M`, and the path is augmenting for $`M`, or matched by $`M` and missed by $`M'`. In the second
+case exchanging the path in $`M'` gives a matching with as many vertices as $`M'` that shares one
+more vertex with $`M`, and an induction on the number of vertices of $`M'` missed by $`M` concludes.
 
 ## Main definitions
 
-* `SimpleGraph.Subgraph.IsAugmentingPath M p`: the walk `p` is an augmenting path for `M`.
+* {forward_lean}`SimpleGraph.Subgraph.IsAugmentingPath M p`: the walk $`p` is an augmenting path for
+  $`M`.
 
 ## Main results
 
-* `SimpleGraph.Subgraph.IsMatching.symmDiffEdges`: exchanging an alternating subgraph in a
+* {forward}`SimpleGraph.Subgraph.IsMatching.symmDiffEdges`: exchanging an alternating subgraph in a
   matching gives a matching.
-* `SimpleGraph.Subgraph.IsMatching.symmDiffEdges_toSubgraph`: exchanging an alternating path whose
-  ends are each missed by the matching or joined to the path by a matching edge gives a matching;
-  `SimpleGraph.Subgraph.IsMatching.verts_symmDiffEdges_toSubgraph` computes its vertices when one
-  end is missed and the other is joined to the path by a matching edge.
-* `SimpleGraph.Subgraph.isAugmentingPath_iff_isAlternating`: a path between distinct unmatched
-  vertices is augmenting exactly when its edges alternate with respect to `M`.
-* `SimpleGraph.Subgraph.IsAugmentingPath.verts_symmDiffEdges` and
-  `SimpleGraph.Subgraph.IsAugmentingPath.encard_edgeSet_symmDiffEdges`: exchanging an augmenting
-  path adds its two ends to the matched vertices and one edge to the matching.
-* `SimpleGraph.Subgraph.IsMatching.exists_isAugmentingPath_or_exists_isMatching`: on a finite
-  vertex type, for matchings `M` and `N` and a vertex `x` of `N` missed by `M`, either `M` has an
-  augmenting path ending at `x`, or `x` can be exchanged in `N` for a vertex of `M` missed by `N`.
-* `SimpleGraph.Subgraph.IsMatching.exists_isAugmentingPath_of_ncard_verts_lt`: on a finite vertex
-  type, a matching with fewer vertices than another matching has an augmenting path.
-* `SimpleGraph.Subgraph.isMaximumMatching_iff_forall_not_isAugmentingPath`: **Berge's theorem**.
-* `SimpleGraph.Subgraph.IsMaximumMatching.exists_exchange` and
-  `SimpleGraph.Subgraph.IsMaximumMatching.exists_sdiff_subset`: in a finite graph, trading an edge
-  of a maximum matching `N` for an adjacent edge at a vertex missed by `N` gives a maximum matching;
-  repeating this, for any maximum matching `M` and vertex `t` missed by `N`, some maximum matching
-  misses `t` and matches every other vertex of `M`.
+* {forward}`SimpleGraph.Subgraph.IsMatching.symmDiffEdges_toSubgraph`: exchanging an alternating
+  path whose ends are each missed by the matching or joined to the path by a matching edge gives a
+  matching; {forward}`SimpleGraph.Subgraph.IsMatching.verts_symmDiffEdges_toSubgraph` computes its
+  vertices when one end is missed and the other is joined to the path by a matching edge.
+* {forward}`SimpleGraph.Subgraph.isAugmentingPath_iff_isAlternating`: a path between distinct
+  unmatched vertices is augmenting exactly when its edges alternate with respect to $`M`.
+* {forward}`SimpleGraph.Subgraph.IsAugmentingPath.verts_symmDiffEdges` and
+  {forward}`SimpleGraph.Subgraph.IsAugmentingPath.encard_edgeSet_symmDiffEdges`: exchanging an
+  augmenting path adds its two ends to the matched vertices and one edge to the matching.
+* {forward}`SimpleGraph.Subgraph.IsMatching.exists_isAugmentingPath_or_exists_isMatching`: on a
+  finite vertex type, for matchings $`M` and $`N` and a vertex $`x` of $`N` missed by $`M`, either
+  $`M` has an augmenting path ending at $`x`, or $`x` can be exchanged in $`N` for a vertex of $`M`
+  missed by $`N`.
+* {forward}`SimpleGraph.Subgraph.IsMatching.exists_isAugmentingPath_of_ncard_verts_lt`: on a finite
+  vertex type, a matching with fewer vertices than another matching has an augmenting path.
+* {forward}`SimpleGraph.Subgraph.isMaximumMatching_iff_forall_not_isAugmentingPath`: *Berge's
+  theorem*.
+* {forward}`SimpleGraph.Subgraph.IsMaximumMatching.exists_exchange` and
+  {forward}`SimpleGraph.Subgraph.IsMaximumMatching.exists_sdiff_subset`: in a finite graph, trading
+  an edge of a maximum matching $`N` for an adjacent edge at a vertex missed by $`N` gives a maximum
+  matching; repeating this, for any maximum matching $`M` and vertex $`t` missed by $`N`, some
+  maximum matching misses $`t` and matches every other vertex of $`M`.
 
 ## References
 
-* C. Berge, *Two theorems in graph theory*, Proc. Natl. Acad. Sci. USA 43 (1957), 842–844.
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes (2017), §3.2, (6) and (7),
+* C. Berge, _Two theorems in graph theory_, Proc. Natl. Acad. Sci. USA 43 (1957), 842–844.
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes (2017), §3.2, (6) and (7),
   and Theorem 3.2, pp. 40–41.
 -/
 
@@ -99,9 +104,10 @@ theorem IsMatching.isAlternating_symmDiffEdges (hM : M.IsMatching) (hN : N.IsMat
   by_contra h'
   exact hww' (hN.eq_of_adj_left (by tauto) (by tauto))
 
-/-- **The exchange lemma.** If `M` is a matching, `N` alternates with respect to `M`, and every
-vertex of `M` with an edge of `N` outside `M` lies on a second edge of `N`, then the edge symmetric
-difference of `M` and `N` is a matching. -/
+/-- *The exchange lemma.* If {lean}`M` is a matching, {lean}`N` alternates with respect to
+{lean}`M`, and every vertex of {lean}`M` with an edge of {lean}`N` outside {lean}`M` lies on a
+second edge of {lean}`N`, then the edge symmetric difference of {lean}`M` and {lean}`N` is a
+matching. -/
 theorem IsMatching.symmDiffEdges (hM : M.IsMatching)
     (halt : N.spanningCoe.IsAlternating M.spanningCoe)
     (hend : ∀ ⦃v w⦄, N.Adj v w → ¬M.Adj v w → v ∈ M.verts → ∃ w', w' ≠ w ∧ N.Adj v w') :
@@ -125,8 +131,8 @@ theorem IsMatching.symmDiffEdges (hM : M.IsMatching)
     have := halt.subgraph_adj_iff_not_adj hne hNw' hNw
     tauto
 
-/-- A vertex lying on no edge of `N` is a vertex of the edge symmetric difference of a matching `M`
-and `N` exactly when it is a vertex of `M`. -/
+/-- A vertex lying on no edge of {lean}`N` is a vertex of the edge symmetric difference of a
+matching {lean}`M` and {lean}`N` exactly when it is a vertex of {lean}`M`. -/
 theorem IsMatching.mem_verts_symmDiffEdges_of_forall_not_adj (hM : M.IsMatching)
     (hv : ∀ w, ¬N.Adj v w) : v ∈ (M.symmDiffEdges N).verts ↔ v ∈ M.verts := by
   simp only [mem_verts_symmDiffEdges, xor_def]
@@ -137,8 +143,9 @@ theorem IsMatching.mem_verts_symmDiffEdges_of_forall_not_adj (hM : M.IsMatching)
   · obtain ⟨w, hw, _⟩ := hM h
     exact ⟨w, .inl ⟨hw, hv w⟩⟩
 
-/-- A vertex with two distinct neighbours in a subgraph `N` alternating with respect to `M` is a
-vertex of `M` and of the edge symmetric difference of `M` and `N`. -/
+/-- A vertex with two distinct neighbours in a subgraph {lean}`N` alternating with respect to
+{lean}`M` is a vertex of {lean}`M` and of the edge symmetric difference of {lean}`M` and {lean}`N`.
+-/
 theorem mem_verts_and_mem_verts_symmDiffEdges_of_isAlternating
     (halt : N.spanningCoe.IsAlternating M.spanningCoe) {a b : V} (hab : a ≠ b) (ha : N.Adj v a)
     (hb : N.Adj v b) : v ∈ M.verts ∧ v ∈ (M.symmDiffEdges N).verts := by
@@ -148,9 +155,10 @@ theorem mem_verts_and_mem_verts_symmDiffEdges_of_isAlternating
   · exact ⟨(not_not.mp (mt this.mpr hMa)).fst_mem,
       mem_verts_symmDiffEdges.mpr ⟨a, xor_def.mpr (.inr ⟨ha, hMa⟩)⟩⟩
 
-/-- **Exchanging an alternating path.** If `M` is a matching and `p` is a path alternating with
-respect to `M` whose ends are each either missed by `M` or joined to the path by an edge of `M`,
-then exchanging the edges of `p` in and out of `M` gives a matching. -/
+/-- *Exchanging an alternating path.* If {lean}`M` is a matching and {lean}`p` is a path alternating
+with respect to {lean}`M` whose ends are each either missed by {lean}`M` or joined to the path by an
+edge of {lean}`M`, then exchanging the edges of {lean}`p` in and out of {lean}`M` gives a matching.
+-/
 theorem IsMatching.symmDiffEdges_toSubgraph (hM : M.IsMatching) {p : G.Walk u v} (hp : p.IsPath)
     (halt : p.toSubgraph.spanningCoe.IsAlternating M.spanningCoe)
     (hu : u ∈ M.verts → M.Adj u p.snd) (hv : v ∈ M.verts → M.Adj v p.penultimate) :
@@ -167,8 +175,9 @@ theorem IsMatching.symmDiffEdges_toSubgraph (hM : M.IsMatching) {p : G.Walk u v}
     hp.exists_toSubgraph_adj_ne (p.mem_support_of_adj_toSubgraph hxw) hxu hxv w
   exact ⟨w', hne, hw'⟩
 
-/-- A vertex other than the ends of a path alternating with respect to a matching `M` is a vertex
-of the edge symmetric difference of `M` and the path exactly when it is a vertex of `M`. -/
+/-- A vertex other than the ends of a path alternating with respect to a matching {lean}`M` is a
+vertex of the edge symmetric difference of {lean}`M` and the path exactly when it is a vertex of
+{lean}`M`. -/
 theorem IsMatching.mem_verts_symmDiffEdges_toSubgraph_iff (hM : M.IsMatching) {p : G.Walk u v}
     (hp : p.IsPath) (halt : p.toSubgraph.spanningCoe.IsAlternating M.spanningCoe) (hxu : x ≠ u)
     (hxv : x ≠ v) : x ∈ (M.symmDiffEdges p.toSubgraph).verts ↔ x ∈ M.verts := by
@@ -180,7 +189,7 @@ theorem IsMatching.mem_verts_symmDiffEdges_toSubgraph_iff (hM : M.IsMatching) {p
       fun w hw ↦ hx (p.mem_support_of_adj_toSubgraph hw)
 
 /-- The start of a path between distinct vertices is a vertex of the edge symmetric difference of a
-matching `M` and the path exactly when the first edge of the path lies outside `M`. -/
+matching {lean}`M` and the path exactly when the first edge of the path lies outside {lean}`M`. -/
 theorem IsMatching.start_mem_verts_symmDiffEdges_toSubgraph_iff (hM : M.IsMatching)
     {p : G.Walk u v} (hp : p.IsPath) (huv : u ≠ v) :
     u ∈ (M.symmDiffEdges p.toSubgraph).verts ↔ ¬M.Adj u p.snd := by
@@ -192,16 +201,16 @@ theorem IsMatching.start_mem_verts_symmDiffEdges_toSubgraph_iff (hM : M.IsMatchi
   · exact hMw (hp.snd_of_toSubgraph_adj hpw ▸ hMs)
 
 /-- The end of a path between distinct vertices is a vertex of the edge symmetric difference of a
-matching `M` and the path exactly when the last edge of the path lies outside `M`. -/
+matching {lean}`M` and the path exactly when the last edge of the path lies outside {lean}`M`. -/
 theorem IsMatching.end_mem_verts_symmDiffEdges_toSubgraph_iff (hM : M.IsMatching)
     {p : G.Walk u v} (hp : p.IsPath) (huv : u ≠ v) :
     v ∈ (M.symmDiffEdges p.toSubgraph).verts ↔ ¬M.Adj v p.penultimate := by
   simpa [Walk.snd_reverse] using
     hM.start_mem_verts_symmDiffEdges_toSubgraph_iff hp.reverse huv.symm
 
-/-- Exchanging in a matching `M` a path from `u` to `v ≠ u` that alternates with respect to `M`,
-where `u` is missed by `M` and the last edge of the path lies in `M`, replaces `v` by `u` in the
-vertices of `M`. -/
+/-- Exchanging in a matching {lean}`M` a path from {lean}`u` to $`v \ne u` that alternates with
+respect to {lean}`M`, where {lean}`u` is missed by {lean}`M` and the last edge of the path lies in
+{lean}`M`, replaces {lean}`v` by {lean}`u` in the vertices of {lean}`M`. -/
 theorem IsMatching.verts_symmDiffEdges_toSubgraph (hM : M.IsMatching) {p : G.Walk u v}
     (hp : p.IsPath) (huv : u ≠ v) (halt : p.toSubgraph.spanningCoe.IsAlternating M.spanningCoe)
     (hu : u ∉ M.verts) (hv : M.Adj v p.penultimate) :
@@ -215,8 +224,9 @@ theorem IsMatching.verts_symmDiffEdges_toSubgraph (hM : M.IsMatching) {p : G.Wal
     simp [hM.end_mem_verts_symmDiffEdges_toSubgraph_iff hp huv, hv, hxu]
   simp [hM.mem_verts_symmDiffEdges_toSubgraph_iff hp halt hxu hxv, hxu, hxv]
 
-/-- Exchanging in a matching `M` a path from `u` to `v` that alternates with respect to `M`, whose
-first and last edges lie in `M`, removes `u` and `v` from the vertices of `M`. -/
+/-- Exchanging in a matching {lean}`M` a path from {lean}`u` to {lean}`v` that alternates with
+respect to {lean}`M`, whose first and last edges lie in {lean}`M`, removes {lean}`u` and {lean}`v`
+from the vertices of {lean}`M`. -/
 theorem IsMatching.verts_symmDiffEdges_toSubgraph_of_adj (hM : M.IsMatching) {p : G.Walk u v}
     (hp : p.IsPath) (halt : p.toSubgraph.spanningCoe.IsAlternating M.spanningCoe)
     (hu : M.Adj u p.snd) (hv : M.Adj v p.penultimate) :
@@ -237,10 +247,10 @@ theorem IsMatching.verts_symmDiffEdges_toSubgraph_of_adj (hM : M.IsMatching) {p 
 
 /-! ### Augmenting paths -/
 
-/-- A walk `p` from `u` to `v` is an *augmenting path* for `M` if it is a path, its ends are
-distinct vertices that `M` leaves unmatched, and for every index `i` its `i`-th edge lies in `M`
-exactly when `i` is odd. The first and last edges then lie outside `M`, and the length of `p` is
-odd. -/
+/-- A walk {lean}`p` from {lean}`u` to {lean}`v` is an _augmenting path_ for {lean}`M` if it is a
+path, its ends are distinct vertices that {lean}`M` leaves unmatched, and for every index $`i` its
+$`i`-th edge lies in {lean}`M` exactly when $`i` is odd. The first and last edges then lie outside
+{lean}`M`, and the length of {lean}`p` is odd. -/
 structure IsAugmentingPath (M : G.Subgraph) {u v : V} (p : G.Walk u v) : Prop where
   isPath : p.IsPath
   ne : u ≠ v
@@ -248,8 +258,8 @@ structure IsAugmentingPath (M : G.Subgraph) {u v : V} (p : G.Walk u v) : Prop wh
   end_notMem : v ∉ M.verts
   adj_getVert_iff : ∀ i < p.length, M.Adj (p.getVert i) (p.getVert (i + 1)) ↔ Odd i
 
-/-- The edges of an augmenting path alternate with respect to `M`: at a vertex with two
-neighbours along the path, exactly one of the two edges lies in `M`. -/
+/-- The edges of an augmenting path alternate with respect to {lean}`M`: at a vertex with two
+neighbours along the path, exactly one of the two edges lies in {lean}`M`. -/
 theorem IsAugmentingPath.isAlternating {p : G.Walk u v} (h : M.IsAugmentingPath p) :
     p.toSubgraph.spanningCoe.IsAlternating M.spanningCoe := by
   intro x a b hab ha hb
@@ -284,8 +294,8 @@ theorem IsAugmentingPath.isAlternating {p : G.Walk u v} (h : M.IsAugmentingPath 
   · rw [hprev, hnext, hpar, not_not]
   · exact (hab rfl).elim
 
-/-- A path between distinct vertices that `M` leaves unmatched is an augmenting path for `M`
-exactly when its edges alternate with respect to `M`. -/
+/-- A path between distinct vertices that {lean}`M` leaves unmatched is an augmenting path for
+{lean}`M` exactly when its edges alternate with respect to {lean}`M`. -/
 theorem isAugmentingPath_iff_isAlternating {p : G.Walk u v} :
     M.IsAugmentingPath p ↔ p.IsPath ∧ u ≠ v ∧ u ∉ M.verts ∧ v ∉ M.verts ∧
       p.toSubgraph.spanningCoe.IsAlternating M.spanningCoe := by
@@ -348,7 +358,7 @@ theorem IsAugmentingPath.verts_symmDiffEdges {p : G.Walk u v} (hM : M.IsMatching
       fun h ↦ hp.end_notMem h.fst_mem
   simp [hM.mem_verts_symmDiffEdges_toSubgraph_iff hp.isPath hp.isAlternating hxu hxv, hxu, hxv]
 
-/-- **Augmentation.** Exchanging the edges of an augmenting path in and out of a matching gives a
+/-- *Augmentation.* Exchanging the edges of an augmenting path in and out of a matching gives a
 matching with one more edge. -/
 theorem IsAugmentingPath.encard_edgeSet_symmDiffEdges {p : G.Walk u v} (hM : M.IsMatching)
     (hp : M.IsAugmentingPath p) :
@@ -370,17 +380,18 @@ theorem IsAugmentingPath.not_isMaximumMatching {p : G.Walk u v} (hp : M.IsAugmen
 
 /-! ### Berge's theorem -/
 
-/-- A vertex missed by `M` has exactly one neighbour in the edge symmetric difference of `M` and a
-matching `N`: its partner in `N`. -/
+/-- A vertex missed by {lean}`M` has exactly one neighbour in the edge symmetric difference of
+{lean}`M` and a matching {lean}`N`: its partner in {lean}`N`. -/
 theorem IsMatching.symmDiffEdges_adj_iff_of_notMem (hN : N.IsMatching) (hxM : x ∉ M.verts)
     {y : V} (hxy : N.Adj x y) : (M.symmDiffEdges N).Adj x w ↔ w = y := by
   have hMx : ¬M.Adj x w := fun h ↦ hxM h.fst_mem
   simp only [symmDiffEdges_adj, xor_def, hMx, false_and, not_false_eq_true, and_true, false_or]
   exact ⟨fun h ↦ hN.eq_of_adj_left h hxy, by rintro rfl; exact hxy⟩
 
-/-- Let `q` be a path from `z` to `x ≠ z` with edges in the edge symmetric difference of two
-matchings `M` and `N`, where `x` is missed by `M` and the path cannot be extended at `z`. Then the
-only neighbour of `z` in the edge symmetric difference is the second vertex of `q`. -/
+/-- Let {lean}`q` be a path from {lean}`z` to $`x \ne z` with edges in the edge symmetric difference
+of two matchings {lean}`M` and {lean}`N`, where {lean}`x` is missed by {lean}`M` and the path cannot
+be extended at {lean}`z`. Then the only neighbour of {lean}`z` in the edge symmetric difference is
+the second vertex of {lean}`q`. -/
 private lemma eq_snd_of_symmDiffEdges_adj (hM : M.IsMatching) (hN : N.IsMatching)
     (hxM : x ∉ M.verts) {y : V} (hxy : N.Adj x y) {z : V} {q : G.Walk z x} (hq : q.IsPath)
     (hqH : ∀ ⦃a b⦄, q.toSubgraph.Adj a b → (M.symmDiffEdges N).Adj a b)
@@ -403,9 +414,9 @@ private lemma eq_snd_of_symmDiffEdges_adj (hM : M.IsMatching) (hN : N.IsMatching
     have hqwz : q.toSubgraph.Adj w z := by rcases hza with rfl | rfl <;> assumption
     exact (hq.snd_of_toSubgraph_adj hqwz.symm).symm
 
-/-- If the edge from `z` to `s` lies in `M` but not in the matching `N`, and `s` is the only
-neighbour of `z` in the edge symmetric difference of the matching `M` and `N`, then `z` is missed
-by `N`. -/
+/-- If the edge from {lean}`z` to {lean}`s` lies in {lean}`M` but not in the matching {lean}`N`, and
+{lean}`s` is the only neighbour of {lean}`z` in the edge symmetric difference of the matching
+{lean}`M` and {lean}`N`, then {lean}`z` is missed by {lean}`N`. -/
 private lemma notMem_verts_of_forall_symmDiffEdges_adj (hM : M.IsMatching) (hN : N.IsMatching)
     {z s : V} (hMz : M.Adj z s) (hNz : ¬N.Adj z s)
     (huniq : ∀ w, (M.symmDiffEdges N).Adj z w → w = s) : z ∉ N.verts := by
@@ -417,10 +428,11 @@ private lemma notMem_verts_of_forall_symmDiffEdges_adj (hM : M.IsMatching) (hN :
 
 variable [Finite V]
 
-/-- Let `M` and `N` be matchings of a finite graph and `x` a vertex matched by `N` and missed by
-`M`. Either some vertex `z` matched by `N` is joined to `x` by an augmenting path for `M`, and some
-matching has the vertices of `N` other than `z` and `x`; or some vertex `z` is matched by `M` and
-missed by `N`, and some matching has the vertices of `N` with `x` replaced by `z`. -/
+/-- Let {lean}`M` and {lean}`N` be matchings of a finite graph and {lean}`x` a vertex matched by
+{lean}`N` and missed by {lean}`M`. Either some vertex $`z` matched by {lean}`N` is joined to
+{lean}`x` by an augmenting path for {lean}`M`, and some matching has the vertices of {lean}`N` other
+than $`z` and {lean}`x`; or some vertex $`z` is matched by {lean}`M` and missed by {lean}`N`, and
+some matching has the vertices of {lean}`N` with {lean}`x` replaced by $`z`. -/
 theorem IsMatching.exists_isAugmentingPath_or_exists_isMatching (hM : M.IsMatching)
     (hN : N.IsMatching) (hxN : x ∈ N.verts) (hxM : x ∉ M.verts) :
     (∃ z ∈ N.verts, ∃ p : G.Walk z x, M.IsAugmentingPath p ∧
@@ -465,8 +477,8 @@ theorem IsMatching.exists_isAugmentingPath_or_exists_isMatching (hM : M.IsMatchi
       hN.symmDiffEdges_toSubgraph hq haltq (fun _ ↦ hNz) fun _ ↦ hx,
       hN.verts_symmDiffEdges_toSubgraph_of_adj hq haltq hNz hx⟩
 
-/-- If a matching `N` of a finite graph has more vertices than a matching `M`, then `M` has an
-augmenting path. -/
+/-- If a matching {lean}`N` of a finite graph has more vertices than a matching {lean}`M`, then
+{lean}`M` has an augmenting path. -/
 theorem IsMatching.exists_isAugmentingPath_of_ncard_verts_lt (hM : M.IsMatching)
     (hN : N.IsMatching) (h : M.verts.ncard < N.verts.ncard) :
     ∃ (u v : V) (p : G.Walk u v), M.IsAugmentingPath p := by
@@ -488,7 +500,7 @@ theorem IsMatching.exists_isAugmentingPath_of_ncard_verts_lt (hM : M.IsMatching)
     rw [hverts, ncard_insert_of_notMem hz, ncard_sdiff_singleton_of_mem hxN]
     omega
 
-/-- **Berge's theorem.** On a finite vertex type, a matching is a maximum matching if and only if
+/-- *Berge's theorem.* On a finite vertex type, a matching is a maximum matching if and only if
 it has no augmenting path. -/
 theorem isMaximumMatching_iff_forall_not_isAugmentingPath (hM : M.IsMatching) :
     M.IsMaximumMatching ↔ ∀ ⦃u v : V⦄ (p : G.Walk u v), ¬M.IsAugmentingPath p := by
@@ -503,9 +515,10 @@ theorem isMaximumMatching_iff_forall_not_isAugmentingPath (hM : M.IsMatching) :
 
 /-! ### Exchanging edges of maximum matchings -/
 
-/-- In a maximum matching `N` of a finite graph, let `x` be a vertex missed by `N`, adjacent to a
-vertex `y` that `N` matches to `z`. Trading the edge `yz` for `xy` gives a maximum matching, whose
-vertices are those of `N` with `z` replaced by `x`. -/
+/-- In a maximum matching {lean}`N` of a finite graph, let {lean}`x` be a vertex missed by
+{lean}`N`, adjacent to a vertex {lean}`y` that {lean}`N` matches to {lean}`z`. Trading the edge
+$`yz` for $`xy` gives a maximum matching, whose vertices are those of {lean}`N` with {lean}`z`
+replaced by {lean}`x`. -/
 theorem IsMaximumMatching.exists_exchange (hN : N.IsMaximumMatching) {x y z : V}
     (hxN : x ∉ N.verts) (hxy : G.Adj x y) (hyz : N.Adj y z) :
     ∃ N' : G.Subgraph, N'.IsMaximumMatching ∧ N'.verts = insert x (N.verts \ {z}) ∧
@@ -533,8 +546,9 @@ theorem IsMaximumMatching.exists_exchange (hN : N.IsMaximumMatching) {x y z : V}
     ext e
     simp [p, Walk.edgeSet]
 
-/-- Let `M` and `N` be maximum matchings of a finite graph, and `t` a vertex missed by `N`. Some
-maximum matching misses `t` and matches every vertex of `M` other than `t`. -/
+/-- Let {lean}`M` and {lean}`N` be maximum matchings of a finite graph, and {lean}`t` a vertex
+missed by {lean}`N`. Some maximum matching misses {lean}`t` and matches every vertex of {lean}`M`
+other than {lean}`t`. -/
 theorem IsMaximumMatching.exists_sdiff_subset (hM : M.IsMaximumMatching)
     (hN : N.IsMaximumMatching) {t : V} (ht : t ∉ N.verts) :
     ∃ N' : G.Subgraph, N'.IsMaximumMatching ∧ t ∉ N'.verts ∧ M.verts \ {t} ⊆ N'.verts := by

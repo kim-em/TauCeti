@@ -10,31 +10,35 @@ public import Mathlib.Combinatorics.SimpleGraph.LineGraph
 public import TauCeti.Combinatorics.SimpleGraph.RootRepresentation
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.CoordinateRoots
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root representations in `Aₙ` are line graphs of bipartite graphs
+# Root representations in $`A_n` are line graphs of bipartite graphs
 
-A graph `G` has a root representation in the coordinate root system
-`TauCeti.rootsA n = {eᵢ - eⱼ : i ≠ j} ⊆ ℚ^{n+1}` exactly when it is isomorphic to the line graph
-of a bipartite graph on `n + 1` vertices.
+A graph $`G` has a root representation in the coordinate root system
+$`\operatorname{rootsA}(n) = \{e_i - e_j : i \ne j\} \subseteq \mathbb{Q}^{n+1}` exactly when it is
+isomorphic to the line graph of a bipartite graph on $`n + 1` vertices.
 
-Write the vector of a vertex `x` as `e_{p x} - e_{q x}`. The dot product of the vectors of `x`
-and `y` is `[p x = p y] - [p x = q y] - [q x = p y] + [q x = q y]`. Two distinct vertices have dot
-product `0` or `1`, never `-1`, so no coordinate occurs as the head `p x` of one vector and the
-tail `q y` of another. The heads and the tails are then the two colour classes of the graph on
-`Fin (n + 1)` whose edges are the supports `{p x, q x}`, and the dot product of distinct vertices
-counts the common endpoints of their supports, which is the adjacency of the line graph.
-Conversely, orienting each edge of a bipartite graph from one colour class to the other and
-sending it to `e_head - e_tail` represents its line graph.
+Write the vector of a vertex $`x` as $`e_{p x} - e_{q x}`. The dot product of the vectors of $`x`
+and $`y` is $`[p(x) = p(y)] - [p(x) = q(y)] - [q(x) = p(y)] + [q(x) = q(y)]`. Two distinct vertices
+have dot product $`0` or $`1`, never $`-1`, so no coordinate occurs as the head $`p(x)` of one
+vector and the tail $`q(y)` of another. The heads and the tails are then the two colour classes of
+the graph on {forward_lean}`Fin (n + 1)` whose edges are the supports $`\{p(x), q(x)\}`, and the dot
+product of distinct vertices counts the common endpoints of their supports, which is the adjacency
+of the line graph. Conversely, orienting each edge of a bipartite graph from one colour class to the
+other and sending it to $`e_{\mathrm{head}} - e_{\mathrm{tail}}` represents its line graph.
 
 ## Main results
 
-* `SimpleGraph.nonempty_rootRepresentation_rootsA_iff`: `G` has a root representation in
-  `rootsA n` iff it is isomorphic to the line graph of a bipartite graph on `Fin (n + 1)`.
+* {forward}`SimpleGraph.nonempty_rootRepresentation_rootsA_iff`: $`G` has a root representation in
+  $`\operatorname{rootsA}(n)` iff it is isomorphic to the line graph of a bipartite graph on
+  {forward_lean}`Fin (n + 1)`.
 
 ## References
 
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   London Mathematical Society Student Texts 75, Cambridge University Press, 2010,
   Theorem 3.4.4, p. 62.
 * P. J. Cameron, J.-M. Goethals, J. J. Seidel and E. E. Shult, *Line graphs, root systems, and
@@ -49,10 +53,11 @@ namespace SimpleGraph
 
 variable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {n : ℕ}
 
-/-- Let `z` send each vertex to an edge `{p x, q x}` of `H`, where no head `p x` is a tail `q y`.
-The vectors `e_{p x} - e_{q x}` have the dot products of a root representation of `G` at `x, y`
-exactly when `z` separates `x` from `y` (unless they are equal) and `z` carries adjacency of `G`
-at `x, y` to adjacency of the line graph of `H`. -/
+/-- Let {lean}`z` send each vertex to an edge $`\{p(x), q(x)\}` of {lean}`H`, where no head
+{lean}`p x` is a tail {lean}`q y`. The vectors $`e_{p x} - e_{q x}` have the dot products of a root
+representation of {lean}`G` at $`x, y` exactly when {lean}`z` separates {lean}`x` from {lean}`y`
+(unless they are equal) and {lean}`z` carries adjacency of {lean}`G` at $`x, y` to adjacency of the
+line graph of {lean}`H`. -/
 private theorem dotProduct_eq_iff_lineGraph_adj {m : ℕ} {H : SimpleGraph (Fin m)}
     {z : V → H.edgeSet} {p q : V → Fin m} (hz : ∀ x, (z x : Sym2 (Fin m)) = s(p x, q x))
     (hpq : ∀ x y, p x ≠ q y) (x y : V) :
@@ -67,9 +72,9 @@ private theorem dotProduct_eq_iff_lineGraph_adj {m : ℕ} {H : SimpleGraph (Fin 
   have hloop : G.Adj x y → x ≠ y := G.ne_of_adj
   split_ifs <;> norm_num <;> grind
 
-/-- **A root representation in `Aₙ` is a line graph of a bipartite graph.** The supports of the
-vectors are the edges of a bipartite graph on `Fin (n + 1)`, whose colour classes are the
-coordinates occurring with sign `1` and with sign `-1`. -/
+/-- *A root representation in $`A_n` is a line graph of a bipartite graph.* The supports of the
+vectors are the edges of a bipartite graph on {lean}`Fin (n + 1)`, whose colour classes are the
+coordinates occurring with sign $`1` and with sign $`-1`. -/
 private theorem RootRepresentation.exists_isBipartite_and_nonempty_iso_lineGraph
     (r : G.RootRepresentation (rootsA n)) :
     ∃ H : SimpleGraph (Fin (n + 1)), H.IsBipartite ∧ Nonempty (G ≃g H.lineGraph) := by
@@ -102,8 +107,8 @@ private theorem RootRepresentation.exists_isBipartite_and_nonempty_iso_lineGraph
     exact ⟨x, rfl⟩
   exact ⟨⟨Equiv.ofBijective f hbij, fun {x y} ↦ (hf x y).2.symm⟩⟩
 
-/-- **The line graph of a bipartite graph has a root representation in `Aₙ`**: orient each edge
-from one colour class to the other and send it to `e_head - e_tail`. -/
+/-- *The line graph of a bipartite graph has a root representation in $`A_n`*: orient each edge
+from one colour class to the other and send it to $`e_{\mathrm{head}} - e_{\mathrm{tail}}`. -/
 private theorem nonempty_rootRepresentation_rootsA_of_iso {H : SimpleGraph (Fin (n + 1))}
     (hH : H.IsBipartite) (e : G ≃g H.lineGraph) : Nonempty (G.RootRepresentation (rootsA n)) := by
   obtain ⟨s, t, hst⟩ := hH.exists_isBipartiteWith
@@ -120,9 +125,9 @@ private theorem nonempty_rootRepresentation_rootsA_of_iso {H : SimpleGraph (Fin 
     fun x y ↦ (dotProduct_eq_iff_lineGraph_adj hz hpq x y).mpr
       ⟨fun h ↦ e.injective h, e.map_adj_iff.symm⟩⟩⟩
 
-/-- **Root representations in `Aₙ` are line graphs of bipartite graphs.** A graph has a root
-representation in `rootsA n ⊆ ℚ^{n+1}` exactly when it is isomorphic to the line graph of a
-bipartite graph on `n + 1` vertices. -/
+/-- *Root representations in $`A_n` are line graphs of bipartite graphs.* A graph has a root
+representation in $`\operatorname{rootsA}(n) \subseteq \mathbb{Q}^{n+1}` exactly when it is
+isomorphic to the line graph of a bipartite graph on $`n + 1` vertices. -/
 theorem nonempty_rootRepresentation_rootsA_iff :
     Nonempty (G.RootRepresentation (rootsA n)) ↔
       ∃ H : SimpleGraph (Fin (n + 1)), H.IsBipartite ∧ Nonempty (G ≃g H.lineGraph) :=

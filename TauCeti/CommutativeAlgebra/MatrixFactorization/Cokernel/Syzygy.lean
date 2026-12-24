@@ -8,58 +8,71 @@ module
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Stable
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Shift
 public import TauCeti.CategoryTheory.Exact.Stable.Loop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity shift and syzygy of matrix-factorization cokernels
 
-Let `X = (X₀ --d₀--> X₁ --d₁--> X₀)` be a finite-projective matrix factorization of a
-non-zero-divisor `w` of a Noetherian commutative ring `S`, and let `X'` be its reduction modulo
-`w`, a factorization of the zero potential over the hypersurface ring `S/(w)`. The reduced
-complex is exact in both parities (`exact_quotient_d₁_d₀`, `exact_quotient_d₀_d₁`). Exactness at
-`X₀'` makes
+Let $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` be a finite-projective matrix factorization of a
+non-zero-divisor $`w` of a Noetherian commutative ring $`S`, and let $`X'` be its reduction modulo
+$`w`, a factorization of the zero potential over the hypersurface ring $`S/(w)`. The reduced complex
+is exact in both parities
+({name (full := TauCeti.MatrixFactorization.exact_quotient_d₁_d₀)}`exact_quotient_d₁_d₀`,
+{name (full := TauCeti.MatrixFactorization.exact_quotient_d₀_d₁)}`exact_quotient_d₀_d₁`). Exactness
+at $`X_0'` makes
 
-`0 ⟶ coker d₁' ⟶ X₁' ⟶ coker d₀' ⟶ 0`
+$`0 \longrightarrow \operatorname{coker}(d_1)' \longrightarrow X_1' \longrightarrow \operatorname{coker}(d_0)' \longrightarrow 0`
 
-short exact, with first map induced by `-d₀'` (`shortExact_cokernelDesc_parityShift`). Its
-middle term is projective, so it is a projective presentation of `coker d₀'` whose kernel term is
-the cokernel of the parity shift `X'[1]` (`cokernelPresentation`). Hence the syzygy `Ω` of the
-stable module category of `S/(w)` sends the cokernel of `X` to the cokernel of `X[1]`.
+short exact, with first map induced by $`-d_0'`
+({forward (full := TauCeti.MatrixFactorization.shortExact_cokernelDesc_parityShift)}`shortExact_cokernelDesc_parityShift`).
+Its middle term is projective, so it is a projective presentation of $`\operatorname{coker}(d_0)'`
+whose kernel term is the cokernel of the parity shift $`X'[1]`
+({forward (full := TauCeti.MatrixFactorization.cokernelPresentation)}`cokernelPresentation`). Hence
+the syzygy $`\Omega` of the stable module category of $`S/(w)` sends the cokernel of $`X` to the
+cokernel of $`X[1]`.
 
-These identifications are natural, and they descend to the homotopy category `HMF(S,w)`: the
-stable cokernel functor intertwines the parity shift, which is the shift by `1` of the
-triangulated category `HMF(S,w)`, with `Ω`
-(`HomotopyCategory.quotientStableCokernelCompStableLoopIso`,
-`HomotopyCategory.shiftFunctorOneCompQuotientStableCokernelIso`). Since the parity shift squares
-to the identity, every cokernel is periodic of period at most two for `Ω`
-(`HomotopyCategory.quotientStableCokernelCompStableLoopCompStableLoopIso`).
+These identifications are natural, and they descend to the homotopy category
+$`\operatorname{HMF}(S,w)`: the stable cokernel functor intertwines the parity shift, which is the
+shift by $`1` of the triangulated category $`\operatorname{HMF}(S,w)`, with $`\Omega`
+({forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernelCompStableLoopIso)}`HomotopyCategory.quotientStableCokernelCompStableLoopIso`,
+{forward (full := TauCeti.MatrixFactorization.HomotopyCategory.shiftFunctorOneCompQuotientStableCokernelIso)}`HomotopyCategory.shiftFunctorOneCompQuotientStableCokernelIso`).
+Since the parity shift squares to the identity, every cokernel is periodic of period at most two for
+$`\Omega`
+({forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernelCompStableLoopCompStableLoopIso)}`HomotopyCategory.quotientStableCokernelCompStableLoopCompStableLoopIso`).
 
-Only the non-zero-divisor hypothesis on `w` is used. Under Eisenbud's further hypotheses
-(`S` regular local) the cokernels are maximal Cohen–Macaulay modules and the cokernel functor is
+Only the non-zero-divisor hypothesis on $`w` is used. Under Eisenbud's further hypotheses
+($`S` regular local) the cokernels are maximal Cohen–Macaulay modules and the cokernel functor is
 an equivalence onto their stable category; neither statement is made here.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.cokernelPresentation`: for a factorization of the zero potential
-  exact at its even component, the projective presentation `coker d₁ ⟶ X₁ ⟶ coker d₀`.
-* `TauCeti.MatrixFactorization.quotientCokernelStableLoopIso`: `Ω` of the cokernel of the
-  reduction of `X` is the cokernel of the reduction of `X[1]`, naturally in `X`.
-* `TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernelCompStableLoopIso`: its
-  descent to `HMF(S,w)`.
-* `HomotopyCategory.quotientStableCokernelCompStableLoopCompStableLoopIso`, in the same
-  namespace: `Ω² ∘ coker ≅ coker` on `HMF(S,w)`.
+* {forward}`TauCeti.MatrixFactorization.cokernelPresentation`: for a factorization of the zero
+  potential exact at its even component, the projective presentation
+  $`\operatorname{coker}(d_1) \longrightarrow X_1 \longrightarrow \operatorname{coker}(d_0)`.
+* {forward}`TauCeti.MatrixFactorization.quotientCokernelStableLoopIso`: $`\Omega` of the cokernel of
+  the reduction of $`X` is the cokernel of the reduction of $`X[1]`, naturally in $`X`.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernelCompStableLoopIso`:
+  its descent to $`\operatorname{HMF}(S,w)`.
+* {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernelCompStableLoopCompStableLoopIso)}`HomotopyCategory.quotientStableCokernelCompStableLoopCompStableLoopIso`,
+  in the same namespace: $`\Omega^2 \circ \operatorname{coker} \cong \operatorname{coker}` on
+  $`\operatorname{HMF}(S,w)`.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.shortExact_cokernelDesc_parityShift`: the short exact sequence
-  `0 ⟶ coker d₁ ⟶ X₁ ⟶ coker d₀ ⟶ 0` of a factorization of the zero potential exact at `X₀`.
+* {forward}`TauCeti.MatrixFactorization.shortExact_cokernelDesc_parityShift`: the short exact
+  sequence
+  $`0 \longrightarrow \operatorname{coker}(d_1) \longrightarrow X_1 \longrightarrow \operatorname{coker}(d_0) \longrightarrow 0`
+  of a factorization of the zero potential exact at $`X_0`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Sections 5–6: exactness of the
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Sections 5–6: exactness of the
   reduced periodic complex and the two-periodic resolution of the cokernel.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical Surveys
-  and Monographs **262** (2021), Section 4: the syzygy as the inverse suspension of the stable
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical Surveys
+  and Monographs *262* (2021), Section 4: the syzygy as the inverse suspension of the stable
   category.
 -/
 
@@ -85,8 +98,9 @@ variable {T : Type u} [CommRing T] {v : T}
 variable [IsNoetherianRing T]
 
 /-- For a factorization of the zero potential that is exact at its even component, the sequence
-`0 ⟶ coker d₁ ⟶ X₁ ⟶ coker d₀ ⟶ 0`, whose first map is induced by `-d₀` and whose second map is
-the projection, is short exact. Here `coker d₁` is the cokernel of the parity shift. -/
+$`0 \longrightarrow \operatorname{coker}(d_1) \longrightarrow X_1 \longrightarrow \operatorname{coker}(d_0) \longrightarrow 0`,
+whose first map is induced by $`-d_0` and whose second map is the projection, is short exact. Here
+$`\operatorname{coker}(d_1)` is the cokernel of the parity shift. -/
 theorem shortExact_cokernelDesc_parityShift (hv : v = 0) (X : MatrixFactorization T v)
     (hX : Function.Exact X.obj.d₁.hom.hom X.obj.d₀.hom.hom) :
     (ShortComplex.mk (cokernelDesc hv (parityShift.obj X)) (ObjectProperty.homMk (cokernelπ X))
@@ -119,8 +133,10 @@ theorem shortExact_cokernelDesc_parityShift (hv : v = 0) (X : MatrixFactorizatio
   · exact ConcreteCategory.epi_of_surjective _ (cokernelπ_surjective X)
 
 /-- For a factorization of the zero potential that is exact at its even component, the projective
-presentation `coker d₁ ⟶ X₁ ⟶ coker d₀` of `coker d₀` in finitely generated modules. Its kernel
-term is the cokernel of the parity shift, and its middle term is the projective odd component. -/
+presentation
+$`\operatorname{coker}(d_1) \longrightarrow X_1 \longrightarrow \operatorname{coker}(d_0)` of
+$`\operatorname{coker}(d_0)` in finitely generated modules. Its kernel term is the cokernel of the
+parity shift, and its middle term is the projective odd component. -/
 -- Reducible, so that its kernel term is syntactically the cokernel of the parity shift when
 -- stable loop objects are compared with that cokernel.
 abbrev cokernelPresentation (hv : v = 0) (X : MatrixFactorization T v)
@@ -137,8 +153,8 @@ abbrev cokernelPresentation (hv : v = 0) (X : MatrixFactorization T v)
   isProjective := (ExactStructure.abelian_isProjective_iff _).2
     (FGModuleCat.projective_of_moduleProjective T X.obj.X₁)
 
-/-- In the stable category, the map induced by a closed even map `g` between the kernel terms of
-`cokernelPresentation` is the cokernel of the parity shift of `g`. -/
+/-- In the stable category, the map induced by a closed even map {lean}`g` between the kernel terms
+of {name}`cokernelPresentation` is the cokernel of the parity shift of {lean}`g`. -/
 theorem projectiveStableFunctor_map_cokernelPresentation_kernelMap (hv : v = 0)
     {X Y : MatrixFactorization T v} (hX : Function.Exact X.obj.d₁.hom.hom X.obj.d₀.hom.hom)
     (hY : Function.Exact Y.obj.d₁.hom.hom Y.obj.d₀.hom.hom) (g : X ⟶ Y) :
@@ -165,10 +181,10 @@ variable {S : Type u} [CommRing S] {w : S}
 
 variable [IsNoetherianRing S]
 
-/-- **Syzygy of a matrix-factorization cokernel.** For a non-zero-divisor potential `w`, the
-syzygy `Ω`, in the stable category of finitely generated `S/(w)`-modules, of the cokernel of the
-reduction of `X` modulo `w` is the cokernel of the reduction of its parity shift `X[1]`,
-naturally in `X`. -/
+/-- *Syzygy of a matrix-factorization cokernel.* For a non-zero-divisor potential {lean}`w`, the
+syzygy $`\Omega`, in the stable category of finitely generated $`S/(w)`-modules, of the cokernel of
+the reduction of $`X` modulo {lean}`w` is the cokernel of the reduction of its parity shift $`X[1]`,
+naturally in $`X`. -/
 def quotientCokernelStableLoopIso (hw : w ∈ nonZeroDivisors S) :
     baseChangeFunctor (w := w) (Ideal.Quotient.mk (Ideal.span {w})) ⋙ cokernelFunctor ⋙
         (ExactStructure.abelian (FGModuleCat.{u} (S ⧸ Ideal.span {w}))).projectiveStableFunctor ⋙
@@ -195,8 +211,8 @@ def quotientCokernelStableLoopIso (hw : w ∈ nonZeroDivisors S) :
       -- What remains is naturality of the comparison of base change with the parity shift.
       simp only [Category.assoc, ← Functor.map_comp, h])
 
-/-- A component of `quotientCokernelStableLoopIso` is the comparison of the stable loop object
-with the kernel term of `cokernelPresentation`, followed by the cokernel of the comparison
+/-- A component of {name}`quotientCokernelStableLoopIso` is the comparison of the stable loop object
+with the kernel term of {name}`cokernelPresentation`, followed by the cokernel of the comparison
 between base change and parity shift. -/
 @[simp]
 theorem quotientCokernelStableLoopIso_hom_app (hw : w ∈ nonZeroDivisors S)
@@ -210,9 +226,10 @@ theorem quotientCokernelStableLoopIso_hom_app (hw : w ∈ nonZeroDivisors S)
           (cokernelFunctor.map ((parityShiftCompBaseChangeFunctorIso _).inv.app X)) :=
   (rfl)
 
-/-- **Cokernels of matrix factorizations are `Ω`-periodic.** For a non-zero-divisor potential,
-applying the syzygy `Ω` twice to the cokernel of the reduction of `X` modulo `w` returns that
-cokernel, naturally in `X`: `Ω` corresponds to the parity shift, which squares to the identity. -/
+/-- *Cokernels of matrix factorizations are $`\Omega`-periodic.* For a non-zero-divisor potential,
+applying the syzygy $`\Omega` twice to the cokernel of the reduction of $`X` modulo {lean}`w`
+returns that cokernel, naturally in $`X`: $`\Omega` corresponds to the parity shift, which squares
+to the identity. -/
 def quotientCokernelStableLoopStableLoopIso (hw : w ∈ nonZeroDivisors S) :
     baseChangeFunctor (w := w) (Ideal.Quotient.mk (Ideal.span {w})) ⋙ cokernelFunctor ⋙
         (ExactStructure.abelian (FGModuleCat.{u} (S ⧸ Ideal.span {w}))).projectiveStableFunctor ⋙
@@ -231,9 +248,9 @@ def quotientCokernelStableLoopStableLoopIso (hw : w ∈ nonZeroDivisors S) :
         (ExactStructure.abelian (FGModuleCat.{u} (S ⧸ Ideal.span {w}))).projectiveStableFunctor) ≪≫
     Functor.leftUnitor _
 
-/-- A component of `quotientCokernelStableLoopStableLoopIso` is `Ω` applied to the component of
-`quotientCokernelStableLoopIso` at `X`, followed by its component at `X[1]` and the cokernel of
-the identification of `X[1][1]` with `X`. -/
+/-- A component of {name}`quotientCokernelStableLoopStableLoopIso` is $`\Omega` applied to the
+component of {name}`quotientCokernelStableLoopIso` at {lean}`X`, followed by its component at
+$`X[1]` and the cokernel of the identification of $`X[1][1]` with {lean}`X`. -/
 @[simp]
 theorem quotientCokernelStableLoopStableLoopIso_hom_app (hw : w ∈ nonZeroDivisors S)
     (X : MatrixFactorization S w) :
@@ -251,9 +268,10 @@ theorem quotientCokernelStableLoopStableLoopIso_hom_app (hw : w ∈ nonZeroDivis
 
 namespace HomotopyCategory
 
-/-- **The stable cokernel functor intertwines parity shift and syzygy.** For a non-zero-divisor
-potential `w`, the syzygy `Ω` of the cokernel of the reduction modulo `w` of a matrix
-factorization is the cokernel of its parity shift, naturally on `HMF(S,w)`. -/
+/-- *The stable cokernel functor intertwines parity shift and syzygy.* For a non-zero-divisor
+potential {lean}`w`, the syzygy $`\Omega` of the cokernel of the reduction modulo {lean}`w` of a
+matrix factorization is the cokernel of its parity shift, naturally on $`\operatorname{HMF}(S,w)`.
+-/
 def quotientStableCokernelCompStableLoopIso (hw : w ∈ nonZeroDivisors S) :
     quotientStableCokernel (S := S) (w := w) ⋙
         (ExactStructure.abelian_enoughProjectives
@@ -270,8 +288,8 @@ def quotientStableCokernelCompStableLoopIso (hw : w ∈ nonZeroDivisors S) :
         (eqToIso quotientFunctor_comp_parityShiftEquivalence_functor.symm) _ ≪≫
       Functor.associator _ _ _)
 
-/-- Precomposed with the quotient functor, the stable cokernel functor followed by `Ω` is base
-change, cokernel, the stable quotient and `Ω`. -/
+/-- Precomposed with the quotient functor, the stable cokernel functor followed by $`\Omega` is base
+change, cokernel, the stable quotient and $`\Omega`. -/
 theorem quotientFunctor_comp_quotientStableCokernel_comp_stableLoop :
     (nullHomotopic (S := S) (w := w)).quotientFunctor ⋙ quotientStableCokernel ⋙
         (ExactStructure.abelian_enoughProjectives
@@ -293,8 +311,9 @@ theorem quotientFunctor_comp_parityShiftEquivalence_functor_comp_quotientStableC
   by rw [← Functor.assoc, quotientFunctor_comp_parityShiftEquivalence_functor, Functor.assoc,
     quotientFunctor_comp_quotientStableCokernel]
 
-/-- On a representative, `quotientStableCokernelCompStableLoopIso` is
-`quotientCokernelStableLoopIso`, up to the identifications of the functors on representatives. -/
+/-- On a representative, {name}`quotientStableCokernelCompStableLoopIso` is
+{name}`quotientCokernelStableLoopIso`, up to the identifications of the functors on representatives.
+-/
 theorem quotientStableCokernelCompStableLoopIso_hom_app (hw : w ∈ nonZeroDivisors S)
     (X : MatrixFactorization S w) :
     (quotientStableCokernelCompStableLoopIso hw).hom.app
@@ -306,8 +325,8 @@ theorem quotientStableCokernelCompStableLoopIso_hom_app (hw : w ∈ nonZeroDivis
             X).symm := by
   simp [quotientStableCokernelCompStableLoopIso, eqToHom_map]
 
-/-- For a non-zero-divisor potential, the stable cokernel functor carries the shift by `1` of the
-triangulated category `HMF(S,w)` to the syzygy `Ω`. -/
+/-- For a non-zero-divisor potential, the stable cokernel functor carries the shift by $`1` of the
+triangulated category $`\operatorname{HMF}(S,w)` to the syzygy $`\Omega`. -/
 def shiftFunctorOneCompQuotientStableCokernelIso (hw : w ∈ nonZeroDivisors S) :
     shiftFunctor (HomotopyCategory (S := S) (w := w)) (1 : ℤ) ⋙ quotientStableCokernel ≅
       quotientStableCokernel ⋙
@@ -316,9 +335,9 @@ def shiftFunctorOneCompQuotientStableCokernelIso (hw : w ∈ nonZeroDivisors S) 
   Functor.isoWhiskerRight (shiftFunctorOneIso S w) _ ≪≫
     (quotientStableCokernelCompStableLoopIso hw).symm
 
-/-- On a representative, `shiftFunctorOneCompQuotientStableCokernelIso` is the stable cokernel of
-`shiftFunctorOneIso` followed by the inverse of `quotientCokernelStableLoopIso`, up to the
-identifications of the functors on representatives. -/
+/-- On a representative, {name}`shiftFunctorOneCompQuotientStableCokernelIso` is the stable cokernel
+of {name}`shiftFunctorOneIso` followed by the inverse of {name}`quotientCokernelStableLoopIso`, up
+to the identifications of the functors on representatives. -/
 theorem shiftFunctorOneCompQuotientStableCokernelIso_hom_app (hw : w ∈ nonZeroDivisors S)
     (X : MatrixFactorization S w) :
     (shiftFunctorOneCompQuotientStableCokernelIso hw).hom.app
@@ -334,8 +353,9 @@ theorem shiftFunctorOneCompQuotientStableCokernelIso_hom_app (hw : w ∈ nonZero
   simp [shiftFunctorOneCompQuotientStableCokernelIso, quotientStableCokernelCompStableLoopIso,
     eqToHom_map]
 
-/-- **Cokernels of matrix factorizations are `Ω`-periodic on `HMF(S,w)`.** For a non-zero-divisor
-potential, `Ω² ∘ coker ≅ coker` as functors on the homotopy category. -/
+/-- *Cokernels of matrix factorizations are $`\Omega`-periodic on $`\operatorname{HMF}(S,w)`.* For a
+non-zero-divisor potential, $`\Omega^2 \circ \operatorname{coker} \cong \operatorname{coker}` as
+functors on the homotopy category. -/
 def quotientStableCokernelCompStableLoopCompStableLoopIso (hw : w ∈ nonZeroDivisors S) :
     quotientStableCokernel (S := S) (w := w) ⋙
         (ExactStructure.abelian_enoughProjectives
@@ -350,8 +370,8 @@ def quotientStableCokernelCompStableLoopCompStableLoopIso (hw : w ∈ nonZeroDiv
       quotientCokernelStableLoopStableLoopIso hw ≪≫
       eqToIso quotientFunctor_comp_quotientStableCokernel.symm)
 
-/-- On a representative, `quotientStableCokernelCompStableLoopCompStableLoopIso` is
-`quotientCokernelStableLoopStableLoopIso`, up to the identifications of the functors on
+/-- On a representative, {name}`quotientStableCokernelCompStableLoopCompStableLoopIso` is
+{name}`quotientCokernelStableLoopStableLoopIso`, up to the identifications of the functors on
 representatives. -/
 theorem quotientStableCokernelCompStableLoopCompStableLoopIso_hom_app
     (hw : w ∈ nonZeroDivisors S) (X : MatrixFactorization S w) :

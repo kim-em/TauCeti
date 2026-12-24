@@ -8,43 +8,47 @@ module
 public import TauCeti.Analysis.Matrix.GramFactorization
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Eigenvalues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean representation and root representations of a graph
 
-For a finite simple graph with real adjacency matrix `A`, every adjacency eigenvalue is at least
-`-2` exactly when `A + 2I` is positive semidefinite, and exactly when `A + 2I` is the Gram matrix
-of a family of vectors in `ℝ^r`, where `r` is the rank of `A + 2I`.
+For a finite simple graph with real adjacency matrix $`A`, every adjacency eigenvalue is at least
+$`-2` exactly when $`A + 2I` is positive semidefinite, and exactly when $`A + 2I` is the Gram matrix
+of a family of vectors in $`\mathbb{R}^r`, where $`r` is the rank of $`A + 2I`.
 
-A *root representation* of a graph `G` in a set `Φ ⊆ ℚ^N` (`SimpleGraph.RootRepresentation`)
-attaches to each vertex a vector of `Φ` so that the dot products are `2`, `1` and `0` at equal,
-adjacent and distinct nonadjacent pairs: the Gram matrix of the vectors is `A + 2I`. Hence a graph
-with a root representation has all its adjacency eigenvalues at least `-2`. A root representation
-is injective, pulls back along graph embeddings (in particular, it restricts to induced
-subgraphs), and transports along graph isomorphisms.
+A _root representation_ of a graph $`G` in a set $`\Phi \subseteq \mathbb{Q}^N`
+({forward}`SimpleGraph.RootRepresentation`) attaches to each vertex a vector of $`\Phi` so that the
+dot products are $`2`, $`1` and $`0` at equal, adjacent and distinct nonadjacent pairs: the Gram
+matrix of the vectors is $`A + 2I`. Hence a graph with a root representation has all its adjacency
+eigenvalues at least $`-2`. A root representation is injective, pulls back along graph embeddings
+(in particular, it restricts to induced subgraphs), and transports along graph isomorphisms.
 
 ## Main results
 
-* `SimpleGraph.forall_neg_two_le_adjEigenvalues_iff`: all adjacency eigenvalues are at least `-2`
-  iff `A + 2I` is positive semidefinite, iff `A + 2I` is the Gram matrix of vectors in
-  `EuclideanSpace ℝ (Fin (rank (A + 2I)))`.
-* `SimpleGraph.RootRepresentation`: root representations in a set `Φ` of rational vectors.
-* `SimpleGraph.RootRepresentation.neg_two_le_adjEigenvalues`: a graph with a root representation
-  has all its adjacency eigenvalues at least `-2`.
-* `SimpleGraph.RootRepresentation.injective`: a root representation is injective.
-* `SimpleGraph.RootRepresentation.comap`, `SimpleGraph.RootRepresentation.induce`,
-  `SimpleGraph.RootRepresentation.equivOfIso`: pullback along an embedding, restriction to an
-  induced subgraph, and transport along an isomorphism.
+* {forward}`SimpleGraph.forall_neg_two_le_adjEigenvalues_iff`: all adjacency eigenvalues are at
+  least $`-2` iff $`A + 2I` is positive semidefinite, iff $`A + 2I` is the Gram matrix of vectors in
+  $`\operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(\operatorname{rank}(A + 2I)))`.
+* {forward}`SimpleGraph.RootRepresentation`: root representations in a set $`\Phi` of rational
+  vectors.
+* {forward}`SimpleGraph.RootRepresentation.neg_two_le_adjEigenvalues`: a graph with a root
+  representation has all its adjacency eigenvalues at least $`-2`.
+* {forward}`SimpleGraph.RootRepresentation.injective`: a root representation is injective.
+* {forward}`SimpleGraph.RootRepresentation.comap`, {forward}`SimpleGraph.RootRepresentation.induce`,
+  {forward}`SimpleGraph.RootRepresentation.equivOfIso`: pullback along an embedding, restriction to
+  an induced subgraph, and transport along an isomorphism.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §8.2, p. 105.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §8.2, p. 105.
 * P. J. Cameron, J.-M. Goethals, J. J. Seidel and E. E. Shult, *Line graphs, root systems, and
   elliptic geometry*, J. Algebra 43 (1976), 305–327.
 
 The definition of root representations and the proof of the eigenvalue bound are adapted from
-`ASGT/LineSystemsAndSwitching/RootSystems.lean` of the project
-[lean-ASGT](https://github.com/bjbraams/lean-ASGT).
+[ASGT/LineSystemsAndSwitching/RootSystems.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/LineSystemsAndSwitching/RootSystems.lean)
+of the project [lean-ASGT](https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -61,16 +65,16 @@ section Euclidean
 
 variable [Fintype V]
 
-/-- All adjacency eigenvalues are at least `-2` exactly when `A + 2I` is positive
+/-- All adjacency eigenvalues are at least $`-2` exactly when $`A + 2I` is positive
 semidefinite. -/
 theorem forall_neg_two_le_adjEigenvalues_iff_posSemidef :
     (∀ i, -2 ≤ G.adjEigenvalues i) ↔ (G.adjMatrix ℝ + 2).PosSemidef := by
   rw [forall_le_adjEigenvalues_iff_posSemidef, neg_smul, sub_neg_eq_add, two_smul,
     ← one_add_one_eq_two]
 
-/-- **The Euclidean representation.** All adjacency eigenvalues are at least `-2` exactly when
-`A + 2I` is positive semidefinite, and exactly when `A + 2I` is the Gram matrix of a family of
-vectors in `ℝ^r` for `r` the rank of `A + 2I`. -/
+/-- *The Euclidean representation.* All adjacency eigenvalues are at least $`-2` exactly when
+$`A + 2I` is positive semidefinite, and exactly when $`A + 2I` is the Gram matrix of a family of
+vectors in $`\mathbb{R}^r` for $`r` the rank of $`A + 2I`. -/
 theorem forall_neg_two_le_adjEigenvalues_iff :
     ((∀ i, -2 ≤ adjEigenvalues G i) ↔ (G.adjMatrix ℝ + 2).PosSemidef) ∧
       ((∀ i, -2 ≤ adjEigenvalues G i) ↔
@@ -96,14 +100,14 @@ end Euclidean
 
 /-! ### Root representations -/
 
-/-- A **root representation** of `G` in a set `Φ` of coordinate vectors: a vertex map into `Φ`
-whose dot products are the entries of `A + 2I`. -/
+/-- A *root representation* of {lean}`G` in a set {lean}`Φ` of coordinate vectors: a vertex map into
+{lean}`Φ` whose dot products are the entries of $`A + 2I`. -/
 structure RootRepresentation {N : ℕ} (Φ : Set (Fin N → ℚ)) where
   /-- The vector attached to a vertex. -/
   toFun : V → Fin N → ℚ
-  /-- Every vector lies in `Φ`. -/
+  /-- Every vector lies in {lean}`Φ`. -/
   mem : ∀ x, toFun x ∈ Φ
-  /-- The dot products are `2`, `1`, `0` at equal, adjacent, and distinct nonadjacent pairs. -/
+  /-- The dot products are $`2`, $`1`, $`0` at equal, adjacent, and distinct nonadjacent pairs. -/
   dotProduct_eq : ∀ x y, toFun x ⬝ᵥ toFun y = if x = y then 2 else if G.Adj x y then 1 else 0
 
 namespace RootRepresentation
@@ -117,7 +121,7 @@ instance : FunLike (G.RootRepresentation Φ) V (Fin N → ℚ) where
     cases s
     congr
 
-/-- The structure field `toFun` is the coercion to a function. -/
+/-- The structure field {name}`toFun` is the coercion to a function. -/
 @[simp]
 theorem toFun_eq_coe (r : G.RootRepresentation Φ) : r.toFun = ⇑r := (rfl)
 
@@ -132,22 +136,22 @@ theorem coe_mk (f : V → Fin N → ℚ) (hmem : ∀ x, f x ∈ Φ)
 theorem ext {r s : G.RootRepresentation Φ} (h : ∀ x, r x = s x) : r = s :=
   DFunLike.ext _ _ h
 
-/-- Every vector of a root representation lies in `Φ`. -/
+/-- Every vector of a root representation lies in {lean}`Φ`. -/
 theorem coe_mem (r : G.RootRepresentation Φ) (x : V) : r x ∈ Φ :=
   r.mem x
 
-/-- The dot products of a root representation are `2`, `1`, `0` at equal, adjacent, and distinct
+/-- The dot products of a root representation are $`2`, $`1`, $`0` at equal, adjacent, and distinct
 nonadjacent pairs. -/
 theorem dotProduct_apply (r : G.RootRepresentation Φ) (x y : V) :
     r x ⬝ᵥ r y = if x = y then 2 else if G.Adj x y then 1 else 0 :=
   r.dotProduct_eq x y
 
-/-- Every vector of a root representation has squared length `2`. -/
+/-- Every vector of a root representation has squared length $`2`. -/
 @[simp]
 theorem dotProduct_self (r : G.RootRepresentation Φ) (x : V) : r x ⬝ᵥ r x = 2 := by
   simp [r.dotProduct_apply]
 
-/-- The vectors of adjacent vertices have dot product `1`. -/
+/-- The vectors of adjacent vertices have dot product $`1`. -/
 theorem dotProduct_of_adj (r : G.RootRepresentation Φ) {x y : V} (h : G.Adj x y) :
     r x ⬝ᵥ r y = 1 := by
   simp [r.dotProduct_apply, h.ne, h]
@@ -157,8 +161,8 @@ theorem dotProduct_of_ne_of_not_adj (r : G.RootRepresentation Φ) {x y : V} (hne
     (h : ¬G.Adj x y) : r x ⬝ᵥ r y = 0 := by
   simp [r.dotProduct_apply, hne, h]
 
-/-- A root representation is injective: distinct vertices have dot product `1` or `0`, never the
-squared length `2`. -/
+/-- A root representation is injective: distinct vertices have dot product $`1` or $`0`, never the
+squared length $`2`. -/
 theorem injective (r : G.RootRepresentation Φ) : Function.Injective r := by
   intro x y hxy
   by_contra hne
@@ -175,7 +179,7 @@ def comap (r : G.RootRepresentation Φ) (f : H ↪g G) : H.RootRepresentation Φ
   dotProduct_eq x y := by
     simp only [Function.comp_apply, r.dotProduct_apply, f.injective.eq_iff, f.map_adj_iff]
 
-/-- The vectors of the pullback along `f` are those of the images under `f`. -/
+/-- The vectors of the pullback along {lean}`f` are those of the images under {lean}`f`. -/
 @[simp]
 theorem coe_comap (r : G.RootRepresentation Φ) (f : H ↪g G) : ⇑(r.comap f) = r ∘ f := (rfl)
 
@@ -203,8 +207,8 @@ theorem equivOfIso_symm_apply (e : G ≃g H) (r : H.RootRepresentation Φ) :
 
 /-! ### The eigenvalue bound -/
 
-/-- The real matrix `A + 2I` is the Gram matrix of the vectors of a root representation, viewed
-in `EuclideanSpace ℝ (Fin N)`. -/
+/-- The real matrix $`A + 2I` is the Gram matrix of the vectors of a root representation, viewed
+in {lean}`EuclideanSpace ℝ (Fin N)`. -/
 theorem adjMatrix_add_two_eq_gram (r : G.RootRepresentation Φ) :
     G.adjMatrix ℝ + 2 = gram ℝ fun x ↦ WithLp.toLp 2 fun k ↦ (r x k : ℝ) := by
   ext x y
@@ -215,12 +219,12 @@ theorem adjMatrix_add_two_eq_gram (r : G.RootRepresentation Φ) :
     simpa only [dotProduct, Rat.cast_sum, Rat.cast_mul, Rat.cast_ofNat, Rat.cast_one, Rat.cast_zero]
       using h.symm
 
-/-- If `G` has a root representation, then `A + 2I` is positive semidefinite. -/
+/-- If {lean}`G` has a root representation, then $`A + 2I` is positive semidefinite. -/
 theorem posSemidef_adjMatrix_add_two (r : G.RootRepresentation Φ) :
     (G.adjMatrix ℝ + 2).PosSemidef :=
   r.adjMatrix_add_two_eq_gram ▸ posSemidef_gram ℝ _
 
-/-- **A root representation forces all adjacency eigenvalues to be at least `-2`.** -/
+/-- *A root representation forces all adjacency eigenvalues to be at least $`-2`.* -/
 theorem neg_two_le_adjEigenvalues [Fintype V] (r : G.RootRepresentation Φ)
     (i : Fin (Fintype.card V)) :
     -2 ≤ G.adjEigenvalues i :=

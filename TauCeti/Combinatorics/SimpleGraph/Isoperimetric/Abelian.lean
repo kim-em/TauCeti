@@ -8,37 +8,41 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Log.Asymptotics
 public import TauCeti.Combinatorics.SimpleGraph.Cayley.Diameter
 public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric.Diameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelian obstruction to expansion
 
-Cayley graphs of commutative groups with connection sets of bounded size are not expanders.
-In a commutative group the order of the steps of a walk does not matter, so the ball of radius
-`D` in the Cayley graph of a symmetric set `S` of `d` elements consists of the products
-`∏ s ^ c s` over `s ∈ S` with exponents `c s ≤ D`. A connected such graph of diameter `D`
-therefore has at most `(D + 1) ^ d` vertices: its diameter is at least `|G| ^ (1 / d) - 1`, a
-power of the number of vertices. A graph of bounded degree with isoperimetric constant at
-least `ε > 0` has diameter logarithmic in the number of vertices, so it cannot be a large
-abelian Cayley graph.
+Cayley graphs of commutative groups with connection sets of bounded size are not expanders. In a
+commutative group the order of the steps of a walk does not matter, so the ball of radius $`D` in
+the Cayley graph of a symmetric set $`S` of $`d` elements consists of the products $`\prod s^{c(s)}`
+over $`s \in S` with exponents $`c s \le D`. A connected such graph of diameter $`D` therefore has
+at most $`(D + 1)^d` vertices: its diameter is at least $`|G|^{1 / d} - 1`, a power of the number of
+vertices. A graph of bounded degree with isoperimetric constant at least $`\varepsilon > 0` has
+diameter logarithmic in the number of vertices, so it cannot be a large abelian Cayley graph.
 
-The statements are given for `SimpleGraph.mulCayley` on commutative groups and, through
-`to_additive`, for `SimpleGraph.addCayley` on additive commutative groups.
+The statements are given for {name}`SimpleGraph.mulCayley` on commutative groups and, through
+{name (full := Mathlib.Tactic.ToAdditive.to_additive)}`to_additive`, for
+{name}`SimpleGraph.addCayley` on additive commutative groups.
 
 ## Main results
 
-* `TauCeti.card_le_of_le_isoperimetricConstant_mulCayley`: if the Cayley graph of a finite
-  commutative group `G` with a connection set of at most `k` elements has isoperimetric constant
-  at least `ε > 0`, then `|G| ≤ (2 log |G| / log (1 + ε / (2 k)) + 1) ^ (2 k)`.
-* `TauCeti.exists_forall_isoperimetricConstant_mulCayley_lt`,
-  `TauCeti.exists_forall_isoperimetricConstant_addCayley_lt`: for every `k` and `ε > 0`, every
-  Cayley graph of a large enough finite commutative group with a connection set of at most `k`
-  elements has isoperimetric constant below `ε`.
+* {forward}`TauCeti.card_le_of_le_isoperimetricConstant_mulCayley`: if the Cayley graph of a finite
+  commutative group $`G` with a connection set of at most $`k` elements has isoperimetric constant
+  at least $`\varepsilon > 0`, then
+  $`|G| \le (2 \log |G| / \log (1 + \varepsilon / (2 k)) + 1)^{2 k}`.
+* {forward}`TauCeti.exists_forall_isoperimetricConstant_mulCayley_lt`,
+  {forward}`TauCeti.exists_forall_isoperimetricConstant_addCayley_lt`: for every $`k` and
+  $`\varepsilon > 0`, every Cayley graph of a large enough finite commutative group with a
+  connection set of at most $`k` elements has isoperimetric constant below $`\varepsilon`.
 
 ## References
 
-* M. Krebs and A. Shaheen, *Expander Families and Cayley Graphs: A Beginner's Guide*, Oxford
+* M. Krebs and A. Shaheen, _Expander Families and Cayley Graphs: A Beginner's Guide_, Oxford
   University Press (2011), Proposition 4.25 and Corollary 4.26, p. 104.
-* A. Lubotzky, *Discrete Groups, Expanding Graphs and Invariant Measures*, Progress in
+* A. Lubotzky, _Discrete Groups, Expanding Graphs and Invariant Measures_, Progress in
   Mathematics 125, Birkhäuser (1994), Proposition 3.3.7, p. 33.
 -/
 
@@ -51,12 +55,13 @@ namespace TauCeti
 
 variable {G : Type*} [CommGroup G] [Fintype G] [DecidableEq G]
 
-/-- **Expanding abelian Cayley graphs are small.** If the Cayley graph of a finite commutative
-group `G` with a connection set of at most `k` elements has isoperimetric constant at least
-`ε > 0`, then `|G| ≤ (2 log |G| / log (1 + ε / (2 k)) + 1) ^ (2 k)`. -/
-@[to_additive /-- **Expanding abelian Cayley graphs are small.** If the additive Cayley graph of
-a finite commutative group `A` with a connection set of at most `k` elements has isoperimetric
-constant at least `ε > 0`, then `|A| ≤ (2 log |A| / log (1 + ε / (2 k)) + 1) ^ (2 k)`. -/]
+/-- *Expanding abelian Cayley graphs are small.* If the Cayley graph of a finite commutative group
+{lean}`G` with a connection set of at most {lean}`k` elements has isoperimetric constant at least
+$`\varepsilon > 0`, then $`|G| \le (2 \log |G| / \log (1 + \varepsilon / (2 k)) + 1)^{2 k}`. -/
+@[to_additive /-- *Expanding abelian Cayley graphs are small.* If the additive Cayley graph of a
+finite commutative group $`A` with a connection set of at most {lean}`k` elements has isoperimetric
+constant at least $`\varepsilon > 0`, then
+$`|A| \le (2 \log |A| / \log (1 + \varepsilon / (2 k)) + 1)^{2 k}`. -/]
 theorem card_le_of_le_isoperimetricConstant_mulCayley (S : Finset G)
     [DecidableRel (mulCayley (S : Set G)).Adj] {k : ℕ} (hk : #S ≤ k) {ε : ℝ} (hε : 0 < ε)
     (hh : ε ≤ (mulCayley (S : Set G)).isoperimetricConstant) :
@@ -94,14 +99,14 @@ theorem card_le_of_le_isoperimetricConstant_mulCayley (S : Finset G)
         pow_le_pow_right₀ (by linarith [Nat.cast_nonneg (α := ℝ) (mulCayley (S : Set G)).diam]) hT
     _ ≤ _ := pow_le_pow_left₀ (by positivity) (by linarith) _
 
-/-- **No abelian expanders.** For every `k` and `ε > 0`, every Cayley graph of a large enough
-finite commutative group with a connection set of at most `k` elements has isoperimetric
-constant below `ε`. No symmetry or connectedness is assumed: a disconnected graph has
-isoperimetric constant `0`. -/
-@[to_additive /-- **No abelian expanders.** For every `k` and `ε > 0`, every additive Cayley
-graph of a large enough finite commutative group with a connection set of at most `k` elements
-has isoperimetric constant below `ε`. No symmetry or connectedness is assumed: a disconnected
-graph has isoperimetric constant `0`. -/]
+/-- *No abelian expanders.* For every {lean}`k` and $`\varepsilon > 0`, every Cayley graph of a
+large enough finite commutative group with a connection set of at most {lean}`k` elements has
+isoperimetric constant below {lean}`ε`. No symmetry or connectedness is assumed: a disconnected
+graph has isoperimetric constant $`0`. -/
+@[to_additive /-- *No abelian expanders.* For every {lean}`k` and $`\varepsilon > 0`, every additive
+Cayley graph of a large enough finite commutative group with a connection set of at most {lean}`k`
+elements has isoperimetric constant below {lean}`ε`. No symmetry or connectedness is assumed: a
+disconnected graph has isoperimetric constant $`0`. -/]
 theorem exists_forall_isoperimetricConstant_mulCayley_lt (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ N : ℕ, ∀ (G : Type*) [CommGroup G] [Fintype G] [DecidableEq G] (S : Finset G)
       [DecidableRel (mulCayley (S : Set G)).Adj], #S ≤ k → N ≤ Fintype.card G →

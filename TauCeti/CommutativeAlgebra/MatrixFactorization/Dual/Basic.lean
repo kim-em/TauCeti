@@ -7,64 +7,79 @@ module
 
 public import TauCeti.Algebra.Homology.Curved.Dual
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality for matrix factorizations
 
-The dual of a finite-projective matrix factorization `P` of `w` is the factorization
+The dual of a finite-projective matrix factorization $`P` of $`w` is the factorization
 ```
 (Pᵛ)₀ = P₀ᵛ                    (Pᵛ)₁ = P₁ᵛ
 d₀ᵛ = (d₁)ᵗ : P₀ᵛ ⟶ P₁ᵛ        d₁ᵛ = -(d₀)ᵗ : P₁ᵛ ⟶ P₀ᵛ
 ```
-of `-w`: the two composites are multiplication by `-w`, because a crossed pair of transposes is
-the transpose of the original composite and the single minus sign turns `w` into `-w`.
-`TauCeti.Algebra.Homology.Curved.Dual` proves the same statement for curved duplexes of
+of $`-w`: the two composites are multiplication by $`-w`, because a crossed pair of transposes is
+the transpose of the original composite and the single minus sign turns $`w` into $`-w`.
+{module}`TauCeti.Algebra.Homology.Curved.Dual` proves the same statement for curved duplexes of
 projective modules, and the crossed transposes are exactly the convention used there.
 
-Duality is **contravariant**: a morphism `f : X ⟶ Y` of matrix factorizations dualizes to a
-morphism `dualMap f : Yᵛ ⟶ Xᵛ`, whose two components are the transposes of the components of
-`f`, and whose commutativity conditions are the commutativity conditions of `f` with the two
-differentials exchanged. The two are packaged together as the contravariant functor
-`MatrixFactorization.dualFunctor` from the opposite category of matrix factorizations of `w` to
-the category of matrix factorizations of `-w`, so duality is available through the category
-API.
-The object-level double dual is also here, and is isomorphic to the original: dualizing twice
-lands back at the potential `w` and at an isomorphic factorization.
+Duality is *contravariant*: a morphism $`f : X \longrightarrow Y` of matrix factorizations dualizes
+to a morphism $`\operatorname{dualMap}(f) : Y^\vee \longrightarrow X^\vee`, whose two components are
+the transposes of the components of $`f`, and whose commutativity conditions are the commutativity
+conditions of $`f` with the two differentials exchanged. The two are packaged together as the
+contravariant functor
+{forward (full := TauCeti.MatrixFactorization.dualFunctor)}`MatrixFactorization.dualFunctor` from
+the opposite category of matrix factorizations of $`w` to the category of matrix factorizations of
+$`-w`, so duality is available through the category API. The object-level double dual is also here,
+and is isomorphic to the original: dualizing twice lands back at the potential $`w` and at an
+isomorphic factorization.
 
 ## Main definitions
 
-* `MatrixFactorization.dual`: the dual of a matrix factorization of `w`, of potential `-w`.
-* `MatrixFactorization.dualMap`: the dual of a morphism, contravariantly.
-* `MatrixFactorization.dualFunctor`: duality as the contravariant functor
-  `(MatrixFactorization S w)ᵒᵖ ⥤ MatrixFactorization S (-w)`.
-* `MatrixFactorization.doubleDual`, `MatrixFactorization.doubleDualIso`: the double dual, of the
-  original potential, and its isomorphism with the original factorization.
+* {forward (full := TauCeti.MatrixFactorization.dual)}`MatrixFactorization.dual`: the dual of a
+  matrix factorization of $`w`, of potential $`-w`.
+* {forward (full := TauCeti.MatrixFactorization.dualMap)}`MatrixFactorization.dualMap`: the dual of
+  a morphism, contravariantly.
+* {forward (full := TauCeti.MatrixFactorization.dualFunctor)}`MatrixFactorization.dualFunctor`:
+  duality as the contravariant functor
+  $`(\operatorname{MatrixFactorization}(S, w))^{\mathrm{op}} \longrightarrow \operatorname{MatrixFactorization}(S, -w)`.
+* {forward (full := TauCeti.MatrixFactorization.doubleDual)}`MatrixFactorization.doubleDual`,
+  {forward (full := TauCeti.MatrixFactorization.doubleDualIso)}`MatrixFactorization.doubleDualIso`:
+  the double dual, of the original potential, and its isomorphism with the original factorization.
 
 ## Main results
 
-* `MatrixFactorization.dualMap_f₀`, `MatrixFactorization.dualMap_f₁`: the components of a dual
-  morphism.
-* `MatrixFactorization.dualMap_id`, `MatrixFactorization.dualMap_comp`,
-  `MatrixFactorization.dualMap_zero`, `MatrixFactorization.dualMap_add`: the dual of a morphism
-  reverses identity and composition and is additive, which is what makes duality contravariant.
-* `MatrixFactorization.dualFunctor_obj`, `MatrixFactorization.dualFunctor_map`: the object and
-  morphism maps of the contravariant duality functor, and the instance saying that it is an
-  additive functor.
-* `MatrixFactorization.doubleDualIso`, `MatrixFactorization.doubleDualIso_f₀`,
-  `MatrixFactorization.doubleDualIso_f₁`, `MatrixFactorization.doubleDualIso_inv_f₀`,
-  `MatrixFactorization.doubleDualIso_inv_f₁`: a double dual is isomorphic to the original
-  matrix factorization, by the evaluation pairing with the single minus sign on the even
-  component, and its two components and the two components of its inverse are the evaluation
-  isomorphisms.
+* {forward (full := TauCeti.MatrixFactorization.dualMap_f₀)}`MatrixFactorization.dualMap_f₀`,
+  {forward (full := TauCeti.MatrixFactorization.dualMap_f₁)}`MatrixFactorization.dualMap_f₁`: the
+  components of a dual morphism.
+* {forward (full := TauCeti.MatrixFactorization.dualMap_id)}`MatrixFactorization.dualMap_id`,
+  {forward (full := TauCeti.MatrixFactorization.dualMap_comp)}`MatrixFactorization.dualMap_comp`,
+  {forward (full := TauCeti.MatrixFactorization.dualMap_zero)}`MatrixFactorization.dualMap_zero`,
+  {forward (full := TauCeti.MatrixFactorization.dualMap_add)}`MatrixFactorization.dualMap_add`: the
+  dual of a morphism reverses identity and composition and is additive, which is what makes duality
+  contravariant.
+* {forward (full := TauCeti.MatrixFactorization.dualFunctor_obj)}`MatrixFactorization.dualFunctor_obj`,
+  {forward (full := TauCeti.MatrixFactorization.dualFunctor_map)}`MatrixFactorization.dualFunctor_map`:
+  the object and morphism maps of the contravariant duality functor, and the instance saying that it
+  is an additive functor.
+* {forward (full := TauCeti.MatrixFactorization.doubleDualIso)}`MatrixFactorization.doubleDualIso`,
+  {forward (full := TauCeti.MatrixFactorization.doubleDualIso_f₀)}`MatrixFactorization.doubleDualIso_f₀`,
+  {forward (full := TauCeti.MatrixFactorization.doubleDualIso_f₁)}`MatrixFactorization.doubleDualIso_f₁`,
+  {forward (full := TauCeti.MatrixFactorization.doubleDualIso_inv_f₀)}`MatrixFactorization.doubleDualIso_inv_f₀`,
+  {forward (full := TauCeti.MatrixFactorization.doubleDualIso_inv_f₁)}`MatrixFactorization.doubleDualIso_inv_f₁`:
+  a double dual is isomorphic to the original matrix factorization, by the evaluation pairing with
+  the single minus sign on the even component, and its two components and the two components of its
+  inverse are the evaluation isomorphisms.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5, for duality of matrix
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5, for duality of matrix
   factorizations of finite free modules.
 * The finite-projective formulation and the ambient curved-duplex convention follow
-  `TauCeti.CommutativeAlgebra.MatrixFactorization.Basic` and
-  `TauCeti.Algebra.Homology.Curved.Duplex`.
+  {module}`TauCeti.CommutativeAlgebra.MatrixFactorization.Basic` and
+  {module}`TauCeti.Algebra.Homology.Curved.Duplex`.
 -/
 
 public section
@@ -81,8 +96,8 @@ namespace MatrixFactorization
 
 variable {S w}
 
-/-- The dual of a finite-projective matrix factorization of `w` is a finite-projective matrix
-factorization of `-w` whose differentials are the crossed transposes. -/
+/-- The dual of a finite-projective matrix factorization of {lean}`w` is a finite-projective matrix
+factorization of $`-w` whose differentials are the crossed transposes. -/
 abbrev dual (X : MatrixFactorization S w) : MatrixFactorization S (-w) :=
   ofCurvedDuplex X.obj.dual inferInstance inferInstance
 
@@ -98,13 +113,13 @@ abbrev dual (X : MatrixFactorization S w) : MatrixFactorization S (-w) :=
 @[simp] theorem dual_obj_X₁ (X : MatrixFactorization S w) :
     (dual (S := S) (w := w) X).obj.X₁ = FGModuleCat.dual S X.obj.X₁ := rfl
 
-/-- The even differential of a dual matrix factorization is the transpose of the *odd*
+/-- The even differential of a dual matrix factorization is the transpose of the _odd_
 differential of the original. -/
 @[simp] theorem dual_obj_d₀ (X : MatrixFactorization S w) :
     (dual (S := S) (w := w) X).obj.d₀ = FGModuleCat.dualMap X.obj.d₁ := rfl
 
 /-- The odd differential of a dual matrix factorization is the negated transpose of the even
-differential of the original, the sign that turns the potential `w` into `-w`. -/
+differential of the original, the sign that turns the potential {lean}`w` into $`-w`. -/
 @[simp] theorem dual_obj_d₁ (X : MatrixFactorization S w) :
     (dual (S := S) (w := w) X).obj.d₁ = -FGModuleCat.dualMap X.obj.d₀ := rfl
 
@@ -154,28 +169,28 @@ matrix factorizations is the sum of the duals. -/
     dualMap (f + g) = dualMap f + dualMap g :=
   InducedCategory.hom_ext (CurvedDuplex.dualMap_add _ _)
 
-/-- **Duality of matrix factorizations is contravariant**: a morphism of matrix factorizations of
-`w` dualizes to a morphism of matrix factorizations of `-w` from the dual of its target to the
-dual of its source, and duality reverses identity and composition. The morphism map is
-`MatrixFactorization.dualMap` and the two functor laws are `MatrixFactorization.dualMap_id` and
-`MatrixFactorization.dualMap_comp`, so the dual is available through the category API rather than
-only as a pair of separate functions. -/
+/-- *Duality of matrix factorizations is contravariant*: a morphism of matrix factorizations of
+{lean}`w` dualizes to a morphism of matrix factorizations of $`-w` from the dual of its target to
+the dual of its source, and duality reverses identity and composition. The morphism map is
+{name}`MatrixFactorization.dualMap` and the two functor laws are
+{name}`MatrixFactorization.dualMap_id` and {name}`MatrixFactorization.dualMap_comp`, so the dual is
+available through the category API rather than only as a pair of separate functions. -/
 def dualFunctor : (MatrixFactorization S w)ᵒᵖ ⥤ MatrixFactorization S (-w) where
   obj X := MatrixFactorization.dual (S := S) (w := w) X.unop
   map f := MatrixFactorization.dualMap f.unop
   map_id X := MatrixFactorization.dualMap_id X.unop
   map_comp f g := MatrixFactorization.dualMap_comp g.unop f.unop
 
-/-- The object map of the contravariant duality functor is `MatrixFactorization.dual`, applied
+/-- The object map of the contravariant duality functor is {name}`MatrixFactorization.dual`, applied
 to the matrix factorization underlying the object of the opposite category. -/
 @[simp] theorem dualFunctor_obj (X : (MatrixFactorization S w)ᵒᵖ) :
     (dualFunctor (S := S) (w := w)).obj X = MatrixFactorization.dual (S := S) (w := w) X.unop := by
   unfold dualFunctor
   rfl
 
-/-- The morphism part of `dualFunctor` is the transpose `MatrixFactorization.dualMap` of the
-morphism of the opposite category, carried along the two canonical identifications that
-`MatrixFactorization.dualFunctor_obj` exhibits between the duals of the two objects and the
+/-- The morphism part of {name}`dualFunctor` is the transpose {name}`MatrixFactorization.dualMap` of
+the morphism of the opposite category, carried along the two canonical identifications that
+{name}`MatrixFactorization.dualFunctor_obj` exhibits between the duals of the two objects and the
 matrix factorizations the morphism map is stated at. -/
 @[simp] theorem dualFunctor_map {X Y : (MatrixFactorization S w)ᵒᵖ} (f : X ⟶ Y) :
     (dualFunctor (S := S) (w := w)).map f =
@@ -184,18 +199,18 @@ matrix factorizations the morphism map is stated at. -/
   unfold dualFunctor
   rfl
 
-/-- Duality of matrix factorizations is an **additive functor**, as the transpose of a linear
-map is: the morphism map of the contravariant duality functor `MatrixFactorization.dualFunctor`
-preserves addition, by `MatrixFactorization.dualMap_add`, and so is a morphism of abelian groups,
-which also sends the zero morphism to the zero morphism. -/
+/-- Duality of matrix factorizations is an *additive functor*, as the transpose of a linear map is:
+the morphism map of the contravariant duality functor {name}`MatrixFactorization.dualFunctor`
+preserves addition, by {name}`MatrixFactorization.dualMap_add`, and so is a morphism of abelian
+groups, which also sends the zero morphism to the zero morphism. -/
 instance : (MatrixFactorization.dualFunctor (S := S) (w := w)).Additive where
   map_add := by
     intro _ _ f g
     exact MatrixFactorization.dualMap_add f.unop g.unop
 
-/-- The double dual of a matrix factorization is a matrix factorization of the *same* potential
-`w`: each of its differentials is the negated double transpose of the corresponding differential
-of the original, and the two minus signs cancel when the differentials are composed. -/
+/-- The double dual of a matrix factorization is a matrix factorization of the _same_ potential
+{lean}`w`: each of its differentials is the negated double transpose of the corresponding
+differential of the original, and the two minus signs cancel when the differentials are composed. -/
 abbrev doubleDual (X : MatrixFactorization S w) : MatrixFactorization S w :=
   ofCurvedDuplex X.obj.doubleDual inferInstance inferInstance
 

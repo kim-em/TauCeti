@@ -10,66 +10,74 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Resolution
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Triangulated
 public import TauCeti.Algebra.Homology.GorensteinProjective.Hypersurface
 import TauCeti.CategoryTheory.Triangulated.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix factorizations and stable Gorenstein-projective modules over a hypersurface
 
-Let `w` be a non-zero-divisor of a commutative ring `S` and put `R = S/(w)`. Reducing a
-finite-projective matrix factorization `X = (X₀ --d₀--> X₁ --d₁--> X₀)` of `w` modulo `w` and
-taking the cokernel of `d₀'` gives a fully faithful triangle functor
-`HMF(S,w) ⥤ stable(Gproj-R)`
-(`TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel`).
-This file shows that, when `S` moreover has finite global dimension, this functor is a triangle
-equivalence. This covers Eisenbud's case of a regular local ring `S`; there the finitely generated
+Let $`w` be a non-zero-divisor of a commutative ring $`S` and put $`R = S/(w)`. Reducing a
+finite-projective matrix factorization $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` of $`w` modulo $`w`
+and taking the cokernel of $`d_0'` gives a fully faithful triangle functor
+$`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}R)`
+({name}`TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel`).
+This file shows that, when $`S` moreover has finite global dimension, this functor is a triangle
+equivalence. This covers Eisenbud's case of a regular local ring $`S`; there the finitely generated
 projective modules are free, so the factorizations are the finite free ones.
 
-The essential image of the cokernel functor consists of the `R`-modules with a resolution of
-length one by finitely generated projective `S`-modules
-(`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essImage_iff`). A
-Gorenstein-projective `R`-module is finitely presented over `R`, hence over `S`, so it has such a
-resolution exactly when its projective dimension over `S` is at most one
-(`quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE`). When `S` has
-finite global dimension, every finitely generated Gorenstein-projective `R`-module has projective
-dimension at most one over `S`
-(`TauCeti.IsGorensteinProjective.hasProjectiveDimensionLE_restrictScalars_quotient`), so the
-cokernel functor is essentially surjective, already before passing to stable categories.
-Together with full faithfulness this makes the stable cokernel functor an equivalence, and an
-equivalence whose functor is a triangle functor is a triangulated equivalence.
+The essential image of the cokernel functor consists of the $`R`-modules with a resolution of length
+one by finitely generated projective $`S`-modules
+({name}`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essImage_iff`). A
+Gorenstein-projective $`R`-module is finitely presented over $`R`, hence over $`S`, so it has such a
+resolution exactly when its projective dimension over $`S` is at most one
+({forward (full := TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE)}`quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE`).
+When $`S` has finite global dimension, every finitely generated Gorenstein-projective $`R`-module
+has projective dimension at most one over $`S`
+({name}`TauCeti.IsGorensteinProjective.hasProjectiveDimensionLE_restrictScalars_quotient`), so the
+cokernel functor is essentially surjective, already before passing to stable categories. Together
+with full faithfulness this makes the stable cokernel functor an equivalence, and an equivalence
+whose functor is a triangle functor is a triangulated equivalence.
 
-The non-zero-divisor hypothesis is the only one on `w`: if `w` is a unit both categories are
-trivial. Identifying the finitely generated Gorenstein-projective `R`-modules with the maximal
+The non-zero-divisor hypothesis is the only one on $`w`: if $`w` is a unit both categories are
+trivial. Identifying the finitely generated Gorenstein-projective $`R`-modules with the maximal
 Cohen–Macaulay ones is a separate statement, not made here.
 
 ## Main results
 
-In the namespace `TauCeti.MatrixFactorization`:
+In the namespace {name}`TauCeti.MatrixFactorization`:
 
-* `quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE`: a
-  Gorenstein-projective `S/(w)`-module is the cokernel of the reduction of a matrix factorization
-  exactly when its projective dimension over `S` is at most one.
-* `quotientGorensteinProjectiveCokernel_essSurj`: in finite global dimension, every finitely
-  generated Gorenstein-projective `S/(w)`-module is such a cokernel.
+* {forward (full := TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE)}`quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE`:
+  a Gorenstein-projective $`S/(w)`-module is the cokernel of the reduction of a matrix factorization
+  exactly when its projective dimension over $`S` is at most one.
+* {forward (full := TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essSurj)}`quotientGorensteinProjectiveCokernel_essSurj`:
+  in finite global dimension, every finitely generated Gorenstein-projective $`S/(w)`-module is such
+  a cokernel.
 
-In the namespace `TauCeti.MatrixFactorization.HomotopyCategory`:
+In the namespace {name}`TauCeti.MatrixFactorization.HomotopyCategory`:
 
-* `quotientGorensteinProjectiveStableCokernel_isEquivalence`: in finite global dimension, the
-  cokernel functor `HMF(S,w) ⥤ stable(Gproj-S/(w))` is an equivalence;
-  `quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularLocalRing` and
-  `quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularRing` are the cases of a
-  regular local ring and of a regular ring of finite Krull dimension.
-* `quotientGorensteinProjectiveStableCokernelEquivalence`: the equivalence
-  `HMF(S,w) ≌ stable(Gproj-S/(w))`, and
-  `quotientGorensteinProjectiveStableCokernelEquivalence_isTriangulated`: it is a triangulated
-  equivalence.
+* {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel_isEquivalence)}`quotientGorensteinProjectiveStableCokernel_isEquivalence`:
+  in finite global dimension, the cokernel functor
+  $`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))` is an
+  equivalence;
+  {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularLocalRing)}`quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularLocalRing`
+  and
+  {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularRing)}`quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularRing`
+  are the cases of a regular local ring and of a regular ring of finite Krull dimension.
+* {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernelEquivalence)}`quotientGorensteinProjectiveStableCokernelEquivalence`:
+  the equivalence
+  $`\operatorname{HMF}(S,w) \simeq \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))`, and
+  {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernelEquivalence_isTriangulated)}`quotientGorensteinProjectiveStableCokernelEquivalence_isTriangulated`:
+  it is a triangulated equivalence.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Sections 5–6: the equivalence between
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Sections 5–6: the equivalence between
   matrix factorizations and stable maximal Cohen–Macaulay modules over a hypersurface in a regular
   local ring.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical Surveys
-  and Monographs **262**, American Mathematical Society (2021), Section 4.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical Surveys
+  and Monographs *262*, American Mathematical Society (2021), Section 4.
 -/
 
 public section
@@ -86,10 +94,10 @@ variable {S : Type u} [CommRing S] {w : S}
 
 /-! ### Essential surjectivity of the cokernel functor -/
 
-/-- **The essential image of the cokernel functor by projective dimension.** For a
-non-zero-divisor `w`, a Gorenstein-projective `S/(w)`-module is isomorphic to the cokernel of the
-reduction of a finite-projective matrix factorization of `w` exactly when its projective dimension
-over `S` is at most one. -/
+/-- *The essential image of the cokernel functor by projective dimension.* For a non-zero-divisor
+{lean}`w`, a Gorenstein-projective $`S/(w)`-module is isomorphic to the cokernel of the reduction of
+a finite-projective matrix factorization of {lean}`w` exactly when its projective dimension over
+{lean}`S` is at most one. -/
 theorem quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimensionLE
     (hw : w ∈ nonZeroDivisors S) (M : GorensteinProjectiveModuleCat.{u} (S ⧸ Ideal.span {w})) :
     (quotientGorensteinProjectiveCokernel hw).essImage M ↔
@@ -111,11 +119,11 @@ theorem quotientGorensteinProjectiveCokernel_essImage_iff_hasProjectiveDimension
   rw [quotientGorensteinProjectiveCokernel_essImage_iff hw, ← exists_quotientCokernel_iso_iff hw,
     exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE hw]
 
-/-- **Essential surjectivity of the cokernel functor.** For a non-zero-divisor `w` of a
-ring `S` of finite global dimension, every finitely generated Gorenstein-projective
-`S/(w)`-module is isomorphic to the cokernel of the reduction modulo `w` of a finite-projective
-matrix factorization of `w`. The global-dimension hypothesis ranges over all `S`-modules in the
-universe of `S`. -/
+/-- *Essential surjectivity of the cokernel functor.* For a non-zero-divisor {lean}`w` of a ring
+{lean}`S` of finite global dimension, every finitely generated Gorenstein-projective $`S/(w)`-module
+is isomorphic to the cokernel of the reduction modulo {lean}`w` of a finite-projective matrix
+factorization of {lean}`w`. The global-dimension hypothesis ranges over all {lean}`S`-modules in the
+universe of {lean}`S`. -/
 theorem quotientGorensteinProjectiveCokernel_essSurj
     (hw : w ∈ nonZeroDivisors S) (d : ℕ)
     (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d) :
@@ -126,10 +134,10 @@ theorem quotientGorensteinProjectiveCokernel_essSurj
 
 namespace HomotopyCategory
 
-/-- **Essential surjectivity of the stable cokernel functor.** For a non-zero-divisor `w` of a
-ring `S` of finite global dimension, every object of the stable category of finitely
-generated Gorenstein-projective `S/(w)`-modules is isomorphic to the cokernel of the reduction of
-a finite-projective matrix factorization of `w`. -/
+/-- *Essential surjectivity of the stable cokernel functor.* For a non-zero-divisor {lean}`w` of a
+ring {lean}`S` of finite global dimension, every object of the stable category of finitely
+generated Gorenstein-projective $`S/(w)`-modules is isomorphic to the cokernel of the reduction of
+a finite-projective matrix factorization of {lean}`w`. -/
 theorem quotientGorensteinProjectiveStableCokernel_essSurj
     (hw : w ∈ nonZeroDivisors S) (d : ℕ)
     (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d) :
@@ -142,10 +150,11 @@ theorem quotientGorensteinProjectiveStableCokernel_essSurj
   exact ⟨fun Y ↦ ⟨_, ⟨((nullHomotopic (S := S) (w := w)).quotientFunctor ⋙
     quotientGorensteinProjectiveStableCokernel hw).objObjPreimageIso Y⟩⟩⟩
 
-/-- **The stable cokernel functor is an equivalence in finite global dimension.** For a
-non-zero-divisor `w` of a ring `S` of finite global dimension, the functor
-`HMF(S,w) ⥤ stable(Gproj-S/(w))` sending a finite-projective matrix factorization to the cokernel
-of its reduction modulo `w` is an equivalence of categories. -/
+/-- *The stable cokernel functor is an equivalence in finite global dimension.* For a
+non-zero-divisor {lean}`w` of a ring {lean}`S` of finite global dimension, the functor
+$`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))` sending a
+finite-projective matrix factorization to the cokernel of its reduction modulo {lean}`w` is an
+equivalence of categories. -/
 theorem quotientGorensteinProjectiveStableCokernel_isEquivalence
     (hw : w ∈ nonZeroDivisors S) (d : ℕ)
     (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d) :
@@ -154,28 +163,31 @@ theorem quotientGorensteinProjectiveStableCokernel_isEquivalence
   full := quotientGorensteinProjectiveStableCokernel_full hw
   essSurj := quotientGorensteinProjectiveStableCokernel_essSurj hw d hd
 
-/-- **Eisenbud's equivalence.** For a non-zero-divisor `w` of a regular local ring `S`, the
-functor `HMF(S,w) ⥤ stable(Gproj-S/(w))` sending a finite free matrix factorization to the
-cokernel of its reduction modulo `w` is an equivalence of categories. -/
+/-- *Eisenbud's equivalence.* For a non-zero-divisor {lean}`w` of a regular local ring {lean}`S`,
+the functor $`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))`
+sending a finite free matrix factorization to the cokernel of its reduction modulo {lean}`w` is an
+equivalence of categories. -/
 theorem quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularLocalRing
     [IsRegularLocalRing S] (hw : w ∈ nonZeroDivisors S) :
     (quotientGorensteinProjectiveStableCokernel hw).IsEquivalence :=
   quotientGorensteinProjectiveStableCokernel_isEquivalence hw _
     IsRegularLocalRing.hasProjectiveDimensionLE_spanFinrank_maximalIdeal
 
-/-- For a non-zero-divisor `w` of a regular ring `S` of finite Krull dimension, the functor
-`HMF(S,w) ⥤ stable(Gproj-S/(w))` sending a finite-projective matrix factorization to the cokernel
-of its reduction modulo `w` is an equivalence of categories. -/
+/-- For a non-zero-divisor {lean}`w` of a regular ring {lean}`S` of finite Krull dimension, the
+functor $`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))`
+sending a finite-projective matrix factorization to the cokernel of its reduction modulo {lean}`w`
+is an equivalence of categories. -/
 theorem quotientGorensteinProjectiveStableCokernel_isEquivalence_of_isRegularRing
     [IsRegularRing S] (hdim : ringKrullDim S < ⊤) (hw : w ∈ nonZeroDivisors S) :
     (quotientGorensteinProjectiveStableCokernel hw).IsEquivalence :=
   let ⟨d, hd⟩ := IsRegularRing.exists_hasProjectiveDimensionLE.{u} hdim
   quotientGorensteinProjectiveStableCokernel_isEquivalence hw d hd
 
-/-- The equivalence `HMF(S,w) ≌ stable(Gproj-S/(w))` given by the cokernel of the reduction
-modulo `w`, for a non-zero-divisor `w` of a ring `S` of finite global dimension.
-Its functor is the cokernel functor
-(`quotientGorensteinProjectiveStableCokernelEquivalence_functor`). -/
+/-- The equivalence
+$`\operatorname{HMF}(S,w) \simeq \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))` given by
+the cokernel of the reduction modulo {lean}`w`, for a non-zero-divisor {lean}`w` of a ring {lean}`S`
+of finite global dimension. Its functor is the cokernel functor
+({forward}`quotientGorensteinProjectiveStableCokernelEquivalence_functor`). -/
 def quotientGorensteinProjectiveStableCokernelEquivalence
     (hw : w ∈ nonZeroDivisors S) (d : ℕ)
     (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d) :
@@ -194,11 +206,12 @@ theorem quotientGorensteinProjectiveStableCokernelEquivalence_functor
       quotientGorensteinProjectiveStableCokernel hw :=
   (rfl)
 
-/-- **The cokernel equivalence is triangulated.** For a non-zero-divisor `w` of a ring `S` of
-finite global dimension, the equivalence `HMF(S,w) ≌ stable(Gproj-S/(w))` is a
-triangulated equivalence, for the triangulation of `HMF(S,w)` by the parity shift and Happel's
-triangulation of the stable category of Gorenstein-projective `S/(w)`-modules: both it and its
-inverse are triangle functors. -/
+/-- *The cokernel equivalence is triangulated.* For a non-zero-divisor {lean}`w` of a ring {lean}`S`
+of finite global dimension, the equivalence
+$`\operatorname{HMF}(S,w) \simeq \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))` is a
+triangulated equivalence, for the triangulation of $`\operatorname{HMF}(S,w)` by the parity shift
+and Happel's triangulation of the stable category of Gorenstein-projective $`S/(w)`-modules: both it
+and its inverse are triangle functors. -/
 theorem quotientGorensteinProjectiveStableCokernelEquivalence_isTriangulated
     (hw : w ∈ nonZeroDivisors S) (d : ℕ)
     (hd : ∀ N : ModuleCat.{u} S, HasProjectiveDimensionLE N d) :

@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Combinatorics.Tree.Plane.Basic
 import TauCeti.Data.List.Forall2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homeomorphic embedding of plane trees
 
-For a relation `r` on labels, `TauCeti.PlaneTree.Embeds r s t` says that the plane tree `s` embeds
-homeomorphically into `t`: the nodes of `s` map injectively to nodes of `t` with `r`-larger labels,
-respecting ancestors, branching points and the order of siblings. It is defined inductively by two
-rules. A tree that embeds into a child of `node b ts` embeds into `node b ts`; and `node a ss`
-embeds into `node b ts` when `r a b` holds and `ss` embeds entry by entry into a sublist of `ts`,
-in the sense of `List.SublistForall₂`, the relation of Higman's lemma.
+For a relation $`r` on labels, {forward_lean}`TauCeti.PlaneTree.Embeds r s t` says that the plane
+tree $`s` embeds homeomorphically into $`t`: the nodes of $`s` map injectively to nodes of $`t` with
+$`r`-larger labels, respecting ancestors, branching points and the order of siblings. It is defined
+inductively by two rules. A tree that embeds into a child of $`\operatorname{node}(b, ts)` embeds
+into $`\operatorname{node}(b, ts)`; and $`\operatorname{node}(a, ss)` embeds into
+$`\operatorname{node}(b, ts)` when $`r(a, b)` holds and $`ss` embeds entry by entry into a sublist
+of $`ts`, in the sense of {name}`List.SublistForall₂`, the relation of Higman's lemma.
 
-This is the relation of Kruskal's tree theorem, which says that it is a well-quasi-order when `r`
+This is the relation of Kruskal's tree theorem, which says that it is a well-quasi-order when $`r`
 is one. The file proves the order-theoretic API that the theorem rests on:
 
-* `Embeds r` is reflexive, transitive, a preorder or a partial order when `r` is
-  (`TauCeti.PlaneTree.Embeds.refl`, `TauCeti.PlaneTree.Embeds.trans`,
-  `TauCeti.PlaneTree.Embeds.antisymm`, and the corresponding instances);
-* an embedding does not increase the number of nodes (`TauCeti.PlaneTree.Embeds.size_le`);
+* {forward_lean (ns := TauCeti.PlaneTree.Embeds)}`Embeds r` is reflexive, transitive, a preorder or
+  a partial order when $`r` is ({forward}`TauCeti.PlaneTree.Embeds.refl`,
+  {forward}`TauCeti.PlaneTree.Embeds.trans`, {forward}`TauCeti.PlaneTree.Embeds.antisymm`, and the
+  corresponding instances);
+* an embedding does not increase the number of nodes ({forward}`TauCeti.PlaneTree.Embeds.size_le`);
 * embedding is monotone in the relation on labels, compared only on the labels of the two trees
-  (`TauCeti.PlaneTree.Embeds.imp_of_mem_labels`);
-* the characterisation of embeddings into a `node` (`TauCeti.PlaneTree.embeds_node_iff`), and of
-  embeddings of a leaf, into a tree with a node whose label is `r`-above the leaf's
-  (`TauCeti.PlaneTree.embeds_node_nil_iff`).
+  ({forward}`TauCeti.PlaneTree.Embeds.imp_of_mem_labels`);
+* the characterisation of embeddings into a {forward (full := TauCeti.PlaneTree.Embeds.node)}`node`
+  ({forward}`TauCeti.PlaneTree.embeds_node_iff`), and of embeddings of a leaf, into a tree with a
+  node whose label is $`r`-above the leaf's ({forward}`TauCeti.PlaneTree.embeds_node_nil_iff`).
 
 ## References
 
@@ -46,20 +51,23 @@ namespace PlaneTree
 
 variable {α : Type*} {r : α → α → Prop}
 
-/-- Homeomorphic embedding of plane trees, for a relation `r` on labels: `Embeds r s t` says that
-`s` embeds into `t`, mapping nodes injectively to nodes with `r`-larger labels and respecting
-ancestors, branching points and the order of siblings (Gallier (1991), Definition 4.4). -/
+/-- Homeomorphic embedding of plane trees, for a relation {lean}`r` on labels:
+{forward_lean}`Embeds r s t` says that $`s` embeds into $`t`, mapping nodes injectively to nodes
+with {lean}`r`-larger labels and respecting ancestors, branching points and the order of siblings
+(Gallier (1991), Definition 4.4). -/
 inductive Embeds (r : α → α → Prop) : PlaneTree α → PlaneTree α → Prop
-  /-- A tree that embeds into one of the children of `node b ts` embeds into `node b ts`. -/
+  /-- A tree that embeds into one of the children of {lean}`node b ts` embeds into
+  {lean}`node b ts`. -/
   | child {s t : PlaneTree α} {b : α} {ts : List (PlaneTree α)} :
       t ∈ ts → Embeds r s t → Embeds r s (node b ts)
-  /-- `node a ss` embeds into `node b ts` when `r a b` and the children `ss` embed, entry by entry
-  and in order, into a sublist of the children `ts`. -/
+  /-- {lean}`node a ss` embeds into {lean}`node b ts` when {lean}`r a b` and the children {lean}`ss`
+  embed, entry by entry and in order, into a sublist of the children {lean}`ts`. -/
   | node {a b : α} {ss ts : List (PlaneTree α)} :
       r a b → List.SublistForall₂ (Embeds r) ss ts → Embeds r (node a ss) (node b ts)
 
-/-- A tree embeds into `node b ts` exactly when it embeds into one of the children `ts`, or its
-root label is `r`-below `b` and its children embed entry by entry into a sublist of `ts`. -/
+/-- A tree embeds into {lean}`node b ts` exactly when it embeds into one of the children {lean}`ts`,
+or its root label is {lean}`r`-below {lean}`b` and its children embed entry by entry into a sublist
+of {lean}`ts`. -/
 theorem embeds_node_iff {s : PlaneTree α} {b : α} {ts : List (PlaneTree α)} :
     Embeds r s (node b ts) ↔
       (∃ t ∈ ts, Embeds r s t) ∨ r s.label b ∧ List.SublistForall₂ (Embeds r) s.children ts := by
@@ -74,7 +82,7 @@ theorem embeds_node_iff {s : PlaneTree α} {b : α} {ts : List (PlaneTree α)} :
     · rw [← node_label_children s]
       exact .node hab h
 
-/-- A tree that embeds into a child of `t` embeds into `t`. -/
+/-- A tree that embeds into a child of {lean}`t` embeds into {lean}`t`. -/
 theorem Embeds.of_mem_children {s t' t : PlaneTree α} (ht : t' ∈ t.children)
     (h : Embeds r s t') : Embeds r s t := by
   rw [← node_label_children t]
@@ -95,7 +103,7 @@ theorem Embeds.imp_of_mem_labels {r' : α → α → Prop} {s t : PlaneTree α}
       refine .node (H a (.inl rfl) b (.inl rfl) hab) (h.imp_of_mem fun s hs t ht hst ↦ ?_)
       exact ih t ht (fun a' ha' c hc ↦ H a' (.inr ⟨s, hs, ha'⟩) c (.inr ⟨t, ht, hc⟩)) hst
 
-/-- Every tree embeds into itself when `r` is reflexive. -/
+/-- Every tree embeds into itself when {lean}`r` is reflexive. -/
 @[refl] theorem Embeds.refl [Std.Refl r] (t : PlaneTree α) : Embeds r t t := by
   induction t with
   | step a ts ih =>
@@ -105,7 +113,7 @@ theorem Embeds.imp_of_mem_labels {r' : α → α → Prop} {s t : PlaneTree α}
 instance [Std.Refl r] : Std.Refl (Embeds r) :=
   ⟨Embeds.refl⟩
 
-/-- Embedding is transitive when `r` is. -/
+/-- Embedding is transitive when {lean}`r` is. -/
 @[trans] theorem Embeds.trans [IsTrans α r] {s t u : PlaneTree α} (hst : Embeds r s t)
     (htu : Embeds r t u) : Embeds r s u := by
   induction u generalizing s t with
@@ -126,7 +134,7 @@ instance [IsTrans α r] : IsTrans (PlaneTree α) (Embeds r) :=
 
 instance [IsPreorder α r] : IsPreorder (PlaneTree α) (Embeds r) where
 
-/-- If `s` embeds into `t`, then `s` has at most as many nodes as `t`. -/
+/-- If {lean}`s` embeds into {lean}`t`, then {lean}`s` has at most as many nodes as {lean}`t`. -/
 theorem Embeds.size_le {s t : PlaneTree α} (h : Embeds r s t) : s.size ≤ t.size := by
   induction t generalizing s with
   | step b ts ih =>
@@ -139,8 +147,8 @@ theorem Embeds.size_le {s t : PlaneTree α} (h : Embeds r s t) : s.size ≤ t.si
       rw [size_node, size_node]
       exact Nat.add_le_add_left (h.sum_le_sum fun _ _ ↦ Nat.zero_le _) 1
 
-/-- Two trees that embed into each other are equal when `r` is antisymmetric (Gallier (1991), the
-remark after Definition 4.4). -/
+/-- Two trees that embed into each other are equal when {lean}`r` is antisymmetric (Gallier (1991),
+the remark after Definition 4.4). -/
 theorem Embeds.antisymm [Std.Antisymm r] {s t : PlaneTree α} (hst : Embeds r s t)
     (hts : Embeds r t s) : s = t := by
   induction t generalizing s with
@@ -163,8 +171,8 @@ instance [Std.Antisymm r] : Std.Antisymm (Embeds r) :=
 
 instance [IsPartialOrder α r] : IsPartialOrder (PlaneTree α) (Embeds r) where
 
-/-- The leaf `node a []` embeds into `t` exactly when `r a b` for the label `b` of some node of
-`t`. -/
+/-- The leaf {lean}`node a []` embeds into {lean}`t` exactly when $`r(a, b)` for the label $`b` of
+some node of {lean}`t`. -/
 theorem embeds_node_nil_iff {a : α} {t : PlaneTree α} :
     Embeds r (node a []) t ↔ ∃ b ∈ t.labels, r a b := by
   induction t with

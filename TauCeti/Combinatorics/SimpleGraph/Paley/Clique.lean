@@ -16,42 +16,51 @@ import TauCeti.Data.Nat.Cast.Field
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.FieldTheory.Finite.RootsOfUnity
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cliques and independent sets of the Paley graph
 
-For a finite field `F` with `q ≡ 1 (mod 4)` elements, the clique number `ω` and the independence
-number `α` of the Paley graph are at most `√q`, with equality when `q` is a square.
+For a finite field $`F` with $`q \equiv 1 (\operatorname{mod}(4))` elements, the clique number
+$`\omega` and the independence number $`\alpha` of the Paley graph are at most $`\sqrt{q}`, with
+equality when $`q` is a square.
 
 Multiplication by a non-square is an isomorphism from the Paley graph onto its complement
-(`TauCeti.exists_iso_compl_mul`), so `ω = α`. The graph is `(q - 1)/2`-regular with smallest
-adjacency eigenvalue `-(√q + 1)/2` (`TauCeti.adjEigenvalues_paleyGraph`), and Hoffman's ratio bound
-`SimpleGraph.indepNum_mul_le` reads `α √q (√q + 1)/2 ≤ q (√q + 1)/2`, that is `α ≤ √q`.
+({name}`TauCeti.exists_iso_compl_mul`), so $`\omega = \alpha`. The graph is $`(q - 1)/2`-regular
+with smallest adjacency eigenvalue $`-(\sqrt{q} + 1)/2` ({name}`TauCeti.adjEigenvalues_paleyGraph`),
+and Hoffman's ratio bound {name}`SimpleGraph.indepNum_mul_le` reads
+$`\alpha \sqrt{q} (\sqrt{q} + 1)/2 \le q (\sqrt{q} + 1)/2`, that is $`\alpha \le \sqrt{q}`.
 
-When `q = m²`, the integer `m` is a power of the characteristic, so `x ↦ x ^ m` is additive. Its
-fixed points, `0` and the `m - 1` roots of unity of order dividing `m - 1`, form the subfield with
-`m` elements. A nonzero difference `d` of two of them satisfies `d ^ (m - 1) = 1`, and `m - 1`
-divides `(q - 1)/2 = (m - 1)(m + 1)/2`, so `d` is a square by Euler's criterion. This subfield is
-therefore a clique with `m` elements, and the bound `√q = m` is attained.
+When $`q = m^2`, the integer $`m` is a power of the characteristic, so $`x \mapsto x^m` is additive.
+Its fixed points, $`0` and the $`m - 1` roots of unity of order dividing $`m - 1`, form the subfield
+with $`m` elements. A nonzero difference $`d` of two of them satisfies $`d^{m - 1} = 1`, and
+$`m - 1` divides $`(q - 1)/2 = (m - 1)(m + 1)/2`, so $`d` is a square by Euler's criterion. This
+subfield is therefore a clique with $`m` elements, and the bound $`\sqrt{q} = m` is attained.
 
 ## Main results
 
-* `TauCeti.cliqueNum_paleyGraph_eq_indepNum`: for `q ≡ 1 (mod 4)`, `ω = α`.
-* `TauCeti.indepNum_le_sqrt_and_cliqueNum_le_sqrt`: for `q ≡ 1 (mod 4)`, `α ≤ √q` and `ω ≤ √q`.
-* `TauCeti.indepNum_eq_and_cliqueNum_eq_of_sq`: for `q ≡ 1 (mod 4)` and `q = m²`, `α = ω = m`.
-* `TauCeti.isClique_paleyGraph_iff`: a set is a clique when one of the differences of any two
-  distinct elements is a square.
-* `TauCeti.indepNum_eq_and_cliqueNum_eq_of_isClique`: for `q ≡ 1 (mod 4)`, a clique with `m`
-  vertices and `√q < m + 1` give `α = ω = m`.
-* `TauCeti.cliqueNum_paleyGraph_le_three`: when `-1` is a square, `ω ≤ 3` follows from the absence
-  of cliques `{0, 1, c, d}`.
+* {forward}`TauCeti.cliqueNum_paleyGraph_eq_indepNum`: for $`q \equiv 1 (\operatorname{mod}(4))`,
+  $`\omega = \alpha`.
+* {forward}`TauCeti.indepNum_le_sqrt_and_cliqueNum_le_sqrt`: for
+  $`q \equiv 1 (\operatorname{mod}(4))`, $`\alpha \le \sqrt{q}` and $`\omega \le \sqrt{q}`.
+* {forward}`TauCeti.indepNum_eq_and_cliqueNum_eq_of_sq`: for $`q \equiv 1 (\operatorname{mod}(4))`
+  and $`q = m^2`, $`\alpha = \omega = m`.
+* {forward}`TauCeti.isClique_paleyGraph_iff`: a set is a clique when one of the differences of any
+  two distinct elements is a square.
+* {forward}`TauCeti.indepNum_eq_and_cliqueNum_eq_of_isClique`: for
+  $`q \equiv 1 (\operatorname{mod}(4))`, a clique with $`m` vertices and $`\sqrt{q} < m + 1` give
+  $`\alpha = \omega = m`.
+* {forward}`TauCeti.cliqueNum_paleyGraph_le_three`: when $`-1` is a square, $`\omega \le 3` follows
+  from the absence of cliques $`\{0, 1, c, d\}`.
 
 ## References
 
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, draft, 2019, §19.4, pp. 166–167.
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press, 2023,
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, draft, 2019, §19.4, pp. 166–167.
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press, 2023,
   Exercise 3.3.17, p. 111.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Theorem 3.5.2, p. 39, and §9.1, pp. 113–114.
 -/
 
@@ -71,9 +80,9 @@ variable {F : Type*} [Field F] [Finite F]
 
 attribute [local instance] Fintype.ofFinite
 
-/-- For a finite field with `q ≡ 1 (mod 4)` elements, the clique number of the Paley graph equals
-its independence number, since multiplication by a non-square is an isomorphism onto the
-complement. -/
+/-- For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements, the clique number of the
+Paley graph equals its independence number, since multiplication by a non-square is an isomorphism
+onto the complement. -/
 theorem cliqueNum_paleyGraph_eq_indepNum (hF : Nat.card F % 4 = 1) :
     (paleyGraph F).cliqueNum = (paleyGraph F).indepNum := by
   obtain ⟨c, hc⟩ := FiniteField.exists_nonsquare
@@ -81,8 +90,8 @@ theorem cliqueNum_paleyGraph_eq_indepNum (hF : Nat.card F % 4 = 1) :
   obtain ⟨e, -⟩ := exists_iso_compl_mul hF hc
   rw [cliqueNum_congr e, cliqueNum_compl]
 
-/-- **The square-root bound.** For a finite field with `q ≡ 1 (mod 4)` elements, the independence
-number and the clique number of the Paley graph are at most `√q`. -/
+/-- *The square-root bound.* For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements,
+the independence number and the clique number of the Paley graph are at most $`\sqrt{q}`. -/
 theorem indepNum_le_sqrt_and_cliqueNum_le_sqrt (hF : Nat.card F % 4 = 1) :
     ((paleyGraph F).indepNum : ℝ) ≤ √(Nat.card F) ∧
       ((paleyGraph F).cliqueNum : ℝ) ≤ √(Nat.card F) := by
@@ -100,10 +109,10 @@ theorem indepNum_le_sqrt_and_cliqueNum_le_sqrt (hF : Nat.card F % 4 = 1) :
   refine le_of_mul_le_mul_right ?_ hpos
   linear_combination h + (((paleyGraph F).indepNum : ℝ) - √(q : ℝ) - 1) / 2 * hs
 
-/-- In a finite field with `q = m²` elements, `m` odd, the fixed points of `x ↦ x ^ m` form a
-clique of the Paley graph. Since `m` divides `q`, it is a power of the characteristic, so a
-difference `d` of two fixed points is fixed too; when `d ≠ 0` this gives `d ^ (m - 1) = 1`, and
-`m - 1` divides `q / 2 = (m - 1)(m + 1)/2`, so `d` is a square by Euler's criterion. -/
+/-- In a finite field with $`q = m^2` elements, $`m` odd, the fixed points of $`x \mapsto x^m` form
+a clique of the Paley graph. Since $`m` divides $`q`, it is a power of the characteristic, so a
+difference $`d` of two fixed points is fixed too; when $`d \ne 0` this gives $`d^{m - 1} = 1`, and
+$`m - 1` divides $`q / 2 = (m - 1)(m + 1)/2`, so $`d` is a square by Euler's criterion. -/
 private theorem isClique_paleyGraph_setOf_pow_eq_self {t : ℕ}
     (hm : Nat.card F = (2 * t + 1) ^ 2) :
     (paleyGraph F).IsClique {x : F | x ^ (2 * t + 1) = x} := by
@@ -129,9 +138,9 @@ private theorem isClique_paleyGraph_setOf_pow_eq_self {t : ℕ}
     rw [← pow_succ, hk, sub_pow_char_pow, ← hk, hx, hy]
   rw [FiniteField.isSquare_iff hF2 hd, hexp, pow_mul, (mul_eq_right₀ hd).1 hdm, one_pow]
 
-/-- In a finite field with `q = m²` elements and `q ≡ 1 (mod 4)`, the Paley graph has a clique
-with `m` elements: `0` and the `m - 1` roots of unity of order dividing `m - 1 ∣ q - 1` are fixed
-by `x ↦ x ^ m`. -/
+/-- In a finite field with $`q = m^2` elements and $`q \equiv 1 (\operatorname{mod}(4))`, the Paley
+graph has a clique with {lean}`m` elements: $`0` and the $`m - 1` roots of unity of order dividing
+$`m - 1 \mid q - 1` are fixed by $`x \mapsto x^m`. -/
 private theorem exists_isClique_paleyGraph_card_eq (hF : Nat.card F % 4 = 1) {m : ℕ}
     (hm : Nat.card F = m ^ 2) : ∃ s : Finset F, (paleyGraph F).IsClique (s : Set F) ∧ #s = m := by
   classical
@@ -161,9 +170,9 @@ private theorem exists_isClique_paleyGraph_card_eq (hF : Nat.card F % 4 = 1) {m 
   · rw [card_insert_of_notMem (by simp [Polynomial.mem_nthRootsFinset hj, hj.ne']),
       hζ.card_nthRootsFinset]
 
-/-- **Square orders.** For a finite field with `q ≡ 1 (mod 4)` elements and `q = m²`, the
-independence number and the clique number of the Paley graph are both `m`: the subfield with `m`
-elements is a clique, and the square-root bound is attained. -/
+/-- *Square orders.* For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements and
+$`q = m^2`, the independence number and the clique number of the Paley graph are both {lean}`m`: the
+subfield with {lean}`m` elements is a clique, and the square-root bound is attained. -/
 theorem indepNum_eq_and_cliqueNum_eq_of_sq (hF : Nat.card F % 4 = 1) {m : ℕ}
     (hm : m ^ 2 = Nat.card F) :
     (paleyGraph F).indepNum = m ∧ (paleyGraph F).cliqueNum = m := by
@@ -175,8 +184,9 @@ theorem indepNum_eq_and_cliqueNum_eq_of_sq (hF : Nat.card F % 4 = 1) {m : ℕ}
   · obtain ⟨s, hs, hcard⟩ := exists_isClique_paleyGraph_card_eq hF hm.symm
     exact hcard ▸ hs.card_le_cliqueNum
 
-/-- For a finite field with `q ≡ 1 (mod 4)` elements, if the square-root bound gives `ω ≤ m`,
-that is `√q < m + 1`, and the Paley graph has a clique with `m` vertices, then `α = ω = m`. -/
+/-- For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements, if the square-root bound
+gives $`\omega \le m`, that is $`\sqrt{q} < m + 1`, and the Paley graph has a clique with {lean}`m`
+vertices, then $`\alpha = \omega = m`. -/
 theorem indepNum_eq_and_cliqueNum_eq_of_isClique (hF : Nat.card F % 4 = 1) {m : ℕ}
     (hq : √(Nat.card F) < m + 1) {s : Finset F} (hs : (paleyGraph F).IsClique (s : Set F))
     (hsm : #s = m) : (paleyGraph F).indepNum = m ∧ (paleyGraph F).cliqueNum = m := by
@@ -185,10 +195,10 @@ theorem indepNum_eq_and_cliqueNum_eq_of_isClique (hF : Nat.card F % 4 = 1) {m : 
   have h := (indepNum_le_sqrt_and_cliqueNum_le_sqrt hF).2
   exact Nat.lt_succ_iff.mp (by exact_mod_cast h.trans_lt hq)
 
-/-- In a finite field in which `-1` is a square, if there are no distinct `c`, `d` outside
-`{0, 1}` with `c`, `d`, `c - 1`, `d - 1` and `c - d` all squares, that is, no clique `{0, 1, c, d}`
-of the Paley graph, then the Paley graph has no clique with `4` vertices: by arc-transitivity, an
-edge of such a clique can be moved to `{0, 1}`. -/
+/-- In a finite field in which $`-1` is a square, if there are no distinct $`c`, $`d` outside
+{lean}`({0, 1} : Set F)` with $`c`, $`d`, $`c - 1`, $`d - 1` and $`c - d` all squares, that is, no
+clique $`\{0, 1, c, d\}` of the Paley graph, then the Paley graph has no clique with $`4` vertices:
+by arc-transitivity, an edge of such a clique can be moved to {lean}`({0, 1} : Set F)`. -/
 theorem cliqueNum_paleyGraph_le_three (hsq : IsSquare (-1 : F))
     (h : ∀ c d : F, c ≠ 0 → d ≠ 0 → c ≠ 1 → d ≠ 1 → c ≠ d → IsSquare c → IsSquare d →
       IsSquare (c - 1) → IsSquare (d - 1) → ¬IsSquare (c - d)) :

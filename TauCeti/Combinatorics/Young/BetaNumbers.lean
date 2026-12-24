@@ -12,54 +12,63 @@ public import Mathlib.Data.Finset.Sort
 import TauCeti.Combinatorics.Young.Diagram
 import TauCeti.Combinatorics.Young.OfRowLens
 import TauCeti.Data.Fin.StrictAnti
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beta-numbers of a Young diagram
 
-Fix a Young diagram `μ` and a bound `r` on its number of rows. The `i`-th **beta-number**
-`YoungDiagram.betaNumber μ r i = μ.rowLen i + (r - 1 - i)` is the length of row `i` plus the number
-`r - 1 - i` of rows of the bounding `r`-row strip that lie below it. Adding that shift to the weakly
-decreasing row lengths makes the beta-numbers strictly decrease across the indices `i < j < r`
-inside the bound, so those `r` numbers are pairwise distinct; that is the whole point of the
-construction.  This file also records that the natural-number product of their differences casts
-to the corresponding integer product.
+Fix a Young diagram $`\mu` and a bound $`r` on its number of rows. The $`i`-th *beta-number*
+{forward_lean}`YoungDiagram.betaNumber μ r i = μ.rowLen i + (r - 1 - i)` is the length of row $`i`
+plus the number $`r - 1 - i` of rows of the bounding $`r`-row strip that lie below it. Adding that
+shift to the weakly decreasing row lengths makes the beta-numbers strictly decrease across the
+indices $`i < j < r` inside the bound, so those $`r` numbers are pairwise distinct; that is the
+whole point of the construction. This file also records that the natural-number product of their
+differences casts to the corresponding integer product.
 
 Beta-numbers are the bookkeeping device behind the Frobenius determinant formula and the
 Frame-Robinson-Thrall route to the hook-length formula. Their relation to hook lengths --- for the
-exact row count `r = μ.colLen 0` the beta-numbers of the nonempty rows `i < μ.colLen 0` are the
-hook lengths of the first column, and in general they describe a row of hook lengths --- needs the
-hook-length API and is developed in `TauCeti/Combinatorics/Young/HookLength/BetaNumbers.lean`.
+exact row count $`r = \operatorname{colLen}(\mu, 0)` the beta-numbers of the nonempty rows
+$`i < \operatorname{colLen}(\mu, 0)` are the hook lengths of the first column, and in general they
+describe a row of hook lengths --- needs the hook-length API and is developed in
+{module -checked}`TauCeti.Combinatorics.Young.HookLength.BetaNumbers`.
 
 ## Main definitions
 
-* `YoungDiagram.betaNumber`: the beta-numbers of `μ` relative to a bound `r` on its number of rows.
-* `YoungDiagram.betaSet`: the set of occupied positions on the `r`-bead abacus.
+* {forward}`YoungDiagram.betaNumber`: the beta-numbers of $`\mu` relative to a bound $`r` on its
+  number of rows.
+* {forward}`YoungDiagram.betaSet`: the set of occupied positions on the $`r`-bead abacus.
 
 ## Main results
 
-* `YoungDiagram.betaNumber_bot`: the beta-numbers of the empty diagram are the staircase
-  `r - 1 - i`.
-* `YoungDiagram.betaNumber_lt_betaNumber`: the beta-numbers strictly decrease across the indices
-  `i < j < r` inside the bound.
-* `YoungDiagram.injOn_betaNumber`: the beta-numbers of the indices `i < r` are pairwise distinct.
-* `YoungDiagram.strictAnti_betaNumber`: the beta-numbers relative to `r` are strictly antitone on
-  `Fin r`, and `YoungDiagram.exists_eq_betaNumber_of_strictAnti`: conversely every strictly antitone
-  `Fin r → ℕ` is the sequence of beta-numbers of a diagram with at most `r` rows.
-* `YoungDiagram.eq_of_betaNumber_eq`: a Young diagram with at most `r` rows is determined by its
-  beta-numbers of the indices `i < r`.
-* `YoungDiagram.orderEmbOfFin_betaSet`: sorting the positions reads the rows in reverse order.
-* `Finset.exists_youngDiagram_betaSet_eq`: every finite set of positions arises this way.
-* `YoungDiagram.sum_betaNumber`: the beta-numbers of a diagram with at most `r` rows total its
-  number of cells plus the staircase `∑_j (r - 1 - j)`.
-* `YoungDiagram.prod_cells_apply_add_sub_mul_prod_range_eq_prod_range_betaNumber`: the shifted
-  contents `r + j - i` of the cells of row `i` are the numbers from `r - i` to `βᵢ`.
-* `YoungDiagram.cast_prod_betaNumber_sub`: casts the product of beta-number differences from
-  `ℕ` to `ℤ`.
+* {forward}`YoungDiagram.betaNumber_bot`: the beta-numbers of the empty diagram are the staircase
+  $`r - 1 - i`.
+* {forward}`YoungDiagram.betaNumber_lt_betaNumber`: the beta-numbers strictly decrease across the
+  indices $`i < j < r` inside the bound.
+* {forward}`YoungDiagram.injOn_betaNumber`: the beta-numbers of the indices $`i < r` are pairwise
+  distinct.
+* {forward}`YoungDiagram.strictAnti_betaNumber`: the beta-numbers relative to $`r` are strictly
+  antitone on {forward_lean}`Fin r`, and {forward}`YoungDiagram.exists_eq_betaNumber_of_strictAnti`:
+  conversely every strictly antitone {forward_lean}`Fin r → ℕ` is the sequence of beta-numbers of a
+  diagram with at most $`r` rows.
+* {forward}`YoungDiagram.eq_of_betaNumber_eq`: a Young diagram with at most $`r` rows is determined
+  by its beta-numbers of the indices $`i < r`.
+* {forward}`YoungDiagram.orderEmbOfFin_betaSet`: sorting the positions reads the rows in reverse
+  order.
+* {forward}`Finset.exists_youngDiagram_betaSet_eq`: every finite set of positions arises this way.
+* {forward}`YoungDiagram.sum_betaNumber`: the beta-numbers of a diagram with at most $`r` rows total
+  its number of cells plus the staircase $`\sum_j (r - 1 - j)`.
+* {forward}`YoungDiagram.prod_cells_apply_add_sub_mul_prod_range_eq_prod_range_betaNumber`: the
+  shifted contents $`r + j - i` of the cells of row $`i` are the numbers from $`r - i` to
+  $`\beta_i`.
+* {forward}`YoungDiagram.cast_prod_betaNumber_sub`: casts the product of beta-number differences
+  from $`\mathbb{N}` to $`\mathbb{Z}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I, Section
-  1, Example 1, for beta-numbers and the description of a row of hook lengths by them.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 1, Example 1, for beta-numbers and the description of a row of hook lengths by them.
 -/
 
 public section
@@ -68,22 +77,24 @@ namespace YoungDiagram
 
 variable {μ : YoungDiagram} {r i j : ℕ}
 
-/-- The `i`-th **beta-number** of a Young diagram `μ`, relative to a bound `r` on its number of
-rows: the length of row `i` plus the number `r - 1 - i` of rows of the bounding `r`-row strip that
-lie below it. For `r = μ.colLen 0` and a nonempty row `i < μ.colLen 0` this is the hook length of
-the first cell of row `i`; see `YoungDiagram.betaNumber_eq_hookLength`. -/
+/-- The {lean}`i`-th *beta-number* of a Young diagram {lean}`μ`, relative to a bound {lean}`r` on
+its number of rows: the length of row {lean}`i` plus the number $`r - 1 - i` of rows of the bounding
+{lean}`r`-row strip that lie below it. For {lean}`r = μ.colLen 0` and a nonempty row
+{lean}`i < μ.colLen 0` this is the hook length of the first cell of row {lean}`i`; see
+{name (scope := "TauCeti.Combinatorics.Young.HookLength.BetaNumbers")}`YoungDiagram.betaNumber_eq_hookLength`.
+-/
 def betaNumber (μ : YoungDiagram) (r i : ℕ) : ℕ := μ.rowLen i + (r - 1 - i)
 
 theorem betaNumber_def (μ : YoungDiagram) (r i : ℕ) :
     μ.betaNumber r i = μ.rowLen i + (r - 1 - i) := (rfl)
 
-/-- The beta-numbers of the empty diagram are the staircase `r - 1 - i`. -/
+/-- The beta-numbers of the empty diagram are the staircase $`r - 1 - i`. -/
 @[simp]
 theorem betaNumber_bot (r i : ℕ) : (⊥ : YoungDiagram).betaNumber r i = r - 1 - i := by
   rw [betaNumber_def, rowLen_bot, zero_add]
 
 /-- The beta-numbers strictly decrease along the rows, because the row lengths are weakly
-decreasing while the shifts `r - 1 - i` strictly decrease. -/
+decreasing while the shifts $`r - 1 - i` strictly decrease. -/
 theorem betaNumber_lt_betaNumber (μ : YoungDiagram) (hij : i < j) (hj : j < r) :
     μ.betaNumber r j < μ.betaNumber r i := by
   have := μ.rowLen_anti i j hij.le
@@ -105,10 +116,10 @@ theorem injOn_betaNumber (μ : YoungDiagram) (r : ℕ) :
     Set.InjOn (μ.betaNumber r) (Set.Iio r) :=
   (μ.strictAntiOn_betaNumber r).injOn
 
-/-- **A Young diagram is determined by its beta-numbers**: two diagrams with at most `r` rows whose
-beta-numbers relative to `r` agree at every index `i < r` are equal.  Inside the bound the row
-lengths are recovered by subtracting the common shift `r - 1 - i`, and outside it both diagrams
-have empty rows. -/
+/-- *A Young diagram is determined by its beta-numbers*: two diagrams with at most {lean}`r` rows
+whose beta-numbers relative to {lean}`r` agree at every index $`i < r` are equal. Inside the bound
+the row lengths are recovered by subtracting the common shift $`r - 1 - i`, and outside it both
+diagrams have empty rows. -/
 theorem eq_of_betaNumber_eq {ν : YoungDiagram} (hμ : μ.colLen 0 ≤ r) (hν : ν.colLen 0 ≤ r)
     (h : ∀ i < r, μ.betaNumber r i = ν.betaNumber r i) : μ = ν := by
   refine rowLen_injective (funext fun i => ?_)
@@ -119,15 +130,17 @@ theorem eq_of_betaNumber_eq {ν : YoungDiagram} (hμ : μ.colLen 0 ≤ r) (hν :
   · rw [rowLen_eq_zero_iff.mpr (hμ.trans (Nat.not_lt.mp hi)),
       rowLen_eq_zero_iff.mpr (hν.trans (Nat.not_lt.mp hi))]
 
-/-- The beta-numbers relative to a bound `r` strictly decrease along the indices `Fin r`. -/
+/-- The beta-numbers relative to a bound {lean}`r` strictly decrease along the indices
+{lean}`Fin r`. -/
 theorem strictAnti_betaNumber (μ : YoungDiagram) (r : ℕ) :
     StrictAnti fun j : Fin r => μ.betaNumber r j :=
   fun _ j hij => μ.betaNumber_lt_betaNumber (Fin.lt_def.mp hij) j.isLt
 
-/-- **A strictly decreasing sequence of naturals is a sequence of beta-numbers.**  Every strictly
-antitone `η : Fin r → ℕ` is the sequence of beta-numbers relative to `r` of a Young diagram with at
-most `r` rows, unique by `YoungDiagram.eq_of_betaNumber_eq`.  Strict decrease is exactly what makes
-the differences `η j - (r - 1 - j)` weakly decreasing and nonnegative, hence row lengths. -/
+/-- *A strictly decreasing sequence of naturals is a sequence of beta-numbers.* Every strictly
+antitone {lean}`η : Fin r → ℕ` is the sequence of beta-numbers relative to {lean}`r` of a Young
+diagram with at most {lean}`r` rows, unique by {name}`YoungDiagram.eq_of_betaNumber_eq`. Strict
+decrease is exactly what makes the differences $`\eta j - (r - 1 - j)` weakly decreasing and
+nonnegative, hence row lengths. -/
 theorem exists_eq_betaNumber_of_strictAnti {r : ℕ} {η : Fin r → ℕ} (hη : StrictAnti η) :
     ∃ μ : YoungDiagram, μ.colLen 0 ≤ r ∧ ∀ j : Fin r, μ.betaNumber r j = η j := by
   have hshift : ∀ j : Fin r, r - 1 - (j : ℕ) ≤ η j := by
@@ -155,7 +168,8 @@ theorem exists_eq_betaNumber_of_strictAnti {r : ℕ} {η : Fin r → ℕ} (hη :
 
 open Finset
 
-/-- The `r` positions occupied by beads, using the first `r` rows and padding with zeros. -/
+/-- The {lean}`r` positions occupied by beads, using the first {lean}`r` rows and padding with
+zeros. -/
 def betaSet (μ : YoungDiagram) (r : ℕ) : Finset ℕ :=
   univ.image fun i : Fin r ↦ μ.betaNumber r i
 
@@ -163,7 +177,7 @@ def betaSet (μ : YoungDiagram) (r : ℕ) : Finset ℕ :=
 theorem betaSet_def (μ : YoungDiagram) (r : ℕ) :
     μ.betaSet r = univ.image fun i : Fin r ↦ μ.betaNumber r i := (rfl)
 
-/-- A bead position is the beta-number of one of the first `r` rows. -/
+/-- A bead position is the beta-number of one of the first {lean}`r` rows. -/
 @[simp] theorem mem_betaSet {x : ℕ} : x ∈ μ.betaSet r ↔ ∃ i : Fin r, μ.betaNumber r i = x := by
   simp [betaSet]
 
@@ -171,7 +185,7 @@ theorem betaSet_def (μ : YoungDiagram) (r : ℕ) :
 @[simp] theorem card_betaSet (μ : YoungDiagram) (r : ℕ) : (μ.betaSet r).card = r := by
   simp [betaSet, card_image_of_injective _ (μ.strictAnti_betaNumber r).injective]
 
-/-- Sorting the occupied positions in increasing order reads the first `r` rows in reverse. -/
+/-- Sorting the occupied positions in increasing order reads the first {lean}`r` rows in reverse. -/
 @[simp] theorem orderEmbOfFin_betaSet (μ : YoungDiagram) (r : ℕ) (i : Fin r) :
     (μ.betaSet r).orderEmbOfFin (card_betaSet μ r) i = μ.betaNumber r i.rev := by
   have h := orderEmbOfFin_unique (card_betaSet μ r)
@@ -179,7 +193,7 @@ theorem betaSet_def (μ : YoungDiagram) (r : ℕ) :
     ((μ.strictAnti_betaNumber r).comp Fin.rev_strictAnti)
   exact (congrFun h i).symm
 
-/-- The occupied positions determine a diagram with at most `r` rows. -/
+/-- The occupied positions determine a diagram with at most {lean}`r` rows. -/
 theorem eq_of_betaSet_eq {ν : YoungDiagram} (hμ : μ.colLen 0 ≤ r) (hν : ν.colLen 0 ≤ r)
     (h : μ.betaSet r = ν.betaSet r) : μ = ν := by
   have heq := congrArg (fun s : Finset ℕ ↦ (s : Set ℕ)) h
@@ -196,8 +210,8 @@ theorem _root_.Finset.exists_youngDiagram_betaSet_eq (s : Finset ℕ) :
   rw [betaSet, funext h, ← image_image, image_univ_of_surjective Fin.rev_involutive.surjective,
     image_orderEmbOfFin_univ]
 
-/-- **The beta-numbers of a diagram total its size plus the staircase.**  For a diagram with at most
-`r` rows the row lengths add up to the number of cells, and the shifts add up separately. -/
+/-- *The beta-numbers of a diagram total its size plus the staircase.*  For a diagram with at most
+{lean}`r` rows the row lengths add up to the number of cells, and the shifts add up separately. -/
 theorem sum_betaNumber (μ : YoungDiagram) {r : ℕ} (hμ : μ.colLen 0 ≤ r) :
     ∑ j : Fin r, μ.betaNumber r j = μ.card + ∑ j : Fin r, (r - 1 - (j : ℕ)) := by
   simp only [betaNumber_def]
@@ -205,7 +219,7 @@ theorem sum_betaNumber (μ : YoungDiagram) {r : ℕ} (hμ : μ.colLen 0 ≤ r) :
     Fin.sum_univ_eq_sum_range (fun i => μ.rowLen i) r]
 
 /-- The Vandermonde-style product of the differences of the beta-numbers is computed by the same
-formula over `ℤ`, the differences being nonnegative. -/
+formula over $`\mathbb{Z}`, the differences being nonnegative. -/
 theorem cast_prod_betaNumber_sub (μ : YoungDiagram) (r : ℕ) :
     ((∏ k ∈ range r, ∏ l ∈ Ico (k + 1) r, (μ.betaNumber r k - μ.betaNumber r l) : ℕ) : ℤ)
       = ∏ k ∈ range r, ∏ l ∈ Ico (k + 1) r,
@@ -217,11 +231,12 @@ theorem cast_prod_betaNumber_sub (μ : YoungDiagram) (r : ℕ) :
   rw [mem_Ico] at hl
   exact Nat.cast_sub (μ.betaNumber_lt_betaNumber (by omega) hl.2).le
 
-/-- **Contents through beta-numbers.** Row `i < r` of a Young diagram `μ` with at most `r` rows
-has the cells `(i, c)` for `c < μ.rowLen i`, at which `r + c - i` runs through the consecutive
-numbers `r - i, …, βᵢ`. So for any `f : ℕ → M`, the values of `f` at the shifted contents
-`r + c₂ - c₁` of the cells of `μ`, together with `f 1 * ⋯ * f (r - 1 - i)` for each row `i < r`,
-multiply to `∏_{i < r} (f 1 * ⋯ * f βᵢ)`. -/
+/-- *Contents through beta-numbers.* Row $`i < r` of a Young diagram {lean}`μ` with at most
+{lean}`r` rows has the cells $`(i, c)` for $`c < \operatorname{rowLen}(\mu, i)`, at which
+$`r + c - i` runs through the consecutive numbers $`r - i, \ldots, \beta_i`. So for any
+$`f : \mathbb{N} \to M`, the values of {lean}`f` at the shifted contents $`r + c_2 - c_1` of the
+cells of {lean}`μ`, together with $`f(1) \cdot \cdots \cdot f(r - 1 - i)` for each row $`i < r`,
+multiply to $`\prod_{i < r} (f(1) \cdot \cdots \cdot f(\beta_i))`. -/
 theorem prod_cells_apply_add_sub_mul_prod_range_eq_prod_range_betaNumber {M : Type*}
     [CommMonoid M] (μ : YoungDiagram) {r : ℕ} (hμ : μ.colLen 0 ≤ r) (f : ℕ → M) :
     (∏ c ∈ μ.cells, f (r + c.2 - c.1)) * ∏ i ∈ Finset.range r, ∏ m ∈ Finset.range (r - 1 - i),

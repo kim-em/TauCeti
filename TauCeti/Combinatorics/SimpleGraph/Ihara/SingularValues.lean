@@ -8,25 +8,27 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Dart.Matrix
 public import TauCeti.Combinatorics.SimpleGraph.Hashimoto
 
+set_option doc.verso true
+
 /-!
 # Singular values of the Hashimoto matrix
 
-For a finite simple graph, write `B` for its Hashimoto matrix, `S` for the start incidence
-matrix and `D` for the diagonal degree matrix. Then `Bᵀ B = 1 + Sᵀ (D - 2) S`. The
-characteristic polynomial of `Bᵀ B`, multiplied by `(X - 1) ^ |V|`, factors into
-`(X - 1) ^ |Dart|` and one factor `X - (deg v - 1)²` per vertex. An isolated vertex contributes
-a factor of `X - 1` on each side.
+For a finite simple graph, write $`B` for its Hashimoto matrix, $`S` for the start incidence matrix
+and $`D` for the diagonal degree matrix. Then $`B^T B = 1 + S^T (D - 2) S`. The characteristic
+polynomial of $`B^T B`, multiplied by $`(X - 1)^{|V|}`, factors into
+$`(X - 1)^{|\operatorname{Dart}|}` and one factor $`X - (\deg v - 1)^2` per vertex. An isolated
+vertex contributes a factor of $`X - 1` on each side.
 
 The rectangular characteristic polynomial identity moves the product from the dart index type
-to the vertex index type. There it uses `S Sᵀ = D` and `1 + D (D - 2) = (D - 1)²`.
+to the vertex index type. There it uses $`S S^T = D` and $`1 + D (D - 2) = (D - 1)^2`.
 
-Over the reals this gives Horton's singular-value formula. Each nonisolated vertex contributes
-a singular value `deg v - 1`, and the remaining `|Dart| - n₊` singular values are `1`,
-where `n₊` is the number of nonisolated vertices.
+Over the reals this gives Horton's singular-value formula. Each nonisolated vertex contributes a
+singular value $`\deg v - 1`, and the remaining $`|\operatorname{Dart}| - n_+` singular values are
+$`1`, where $`n_+` is the number of nonisolated vertices.
 
 ## References
 
-* A. Terras, *Zeta Functions of Graphs: A Stroll through the Garden*, Cambridge University
+* A. Terras, _Zeta Functions of Graphs: A Stroll through the Garden_, Cambridge University
   Press, 2010, Theorem 11.10(2), which credits M. D. Horton.
 -/
 
@@ -39,8 +41,8 @@ namespace SimpleGraph
 variable {V R : Type*} (G : SimpleGraph V) [DecidableEq V] [Fintype V] [DecidableRel G.Adj]
   [CommRing R]
 
-/-- The Gram matrix of the columns of the Hashimoto matrix is `1 + Sᵀ (D - 2) S`, where
-`S` is the start incidence matrix and `D` is the diagonal degree matrix. -/
+/-- The Gram matrix of the columns of the Hashimoto matrix is $`1 + S^T (D - 2) S`, where
+$`S` is the start incidence matrix and $`D` is the diagonal degree matrix. -/
 theorem transpose_mul_hashimotoMatrix :
     (G.hashimotoMatrix R)ᵀ * G.hashimotoMatrix R =
       1 + (G.dartFstMatrix R)ᵀ * (G.degMatrix R - 2) * G.dartFstMatrix R := by
@@ -69,8 +71,8 @@ theorem transpose_mul_hashimotoMatrix :
       simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one]
       abel
 
-/-- Horton's formula for the characteristic polynomial of `Bᵀ B`, where `B` is the Hashimoto
-matrix. The factor `(X - 1) ^ |V|` keeps the identity valid for graphs with isolated vertices. -/
+/-- Horton's formula for the characteristic polynomial of $`B^T B`, where $`B` is the Hashimoto
+matrix. The factor $`(X - 1)^{|V|}` keeps the identity valid for graphs with isolated vertices. -/
 theorem charpoly_transpose_mul_hashimotoMatrix :
     (X - 1 : R[X]) ^ Fintype.card V *
         ((G.hashimotoMatrix R)ᵀ * G.hashimotoMatrix R).charpoly =
@@ -93,10 +95,10 @@ theorem charpoly_transpose_mul_hashimotoMatrix :
   rw [transpose_mul_hashimotoMatrix, add_comm]
   simpa only [C_neg, C_1, ← sub_eq_add_neg, map_neg, map_one, sub_neg_eq_add, S, D] using h
 
-/-- The squares of the singular values of the Hashimoto matrix over the reals are
-`(deg v - 1)²` for the nonisolated vertices, together with `|Dart| - n₊` copies of `1`,
-where `n₊` is the number of nonisolated vertices. The characteristic polynomial identity
-holds over any commutative ring. -/
+/-- The squares of the singular values of the Hashimoto matrix over the reals are $`(\deg v - 1)^2`
+for the nonisolated vertices, together with $`|\operatorname{Dart}| - n_+` copies of $`1`, where
+$`n_+` is the number of nonisolated vertices. The characteristic polynomial identity holds over any
+commutative ring. -/
 theorem charpoly_transpose_mul_hashimotoMatrix_eq_prod :
     ((G.hashimotoMatrix R)ᵀ * G.hashimotoMatrix R).charpoly =
       (X - 1 : R[X]) ^ (Fintype.card G.Dart - #{v | 0 < G.degree v}) *

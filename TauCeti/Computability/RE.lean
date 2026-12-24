@@ -10,37 +10,43 @@ public import TauCeti.Data.Nat.Pairing
 import TauCeti.Computability.Enumeration.Domain
 import TauCeti.Computability.Primrec.FiniteSet
 import TauCeti.Computability.Primrec.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties of computable and c.e. predicates
 
-Mathlib's `ComputablePred` and `REPred` come with complementation and Post's theorem. This file
-adds the closure properties needed to read off the effectivity of predicates assembled from
-computable pieces:
+Mathlib's {name}`ComputablePred` and {name}`REPred` come with complementation and Post's theorem.
+This file adds the closure properties needed to read off the effectivity of predicates assembled
+from computable pieces:
 
-* `ComputablePred.and`: computable predicates are closed under conjunction;
-* `ComputablePred.exists_eq_some_and`: testing a computable predicate on the value of a computable
-  optional function, when that value is present, is computable;
-* `ComputablePred.exists_lt`: a bounded existential quantifier over a computable predicate is
-  computable, uniformly in the bound;
-* `ComputablePred.rePred_exists`: an unbounded existential quantifier over a computable predicate
-  is c.e., by unbounded search;
-* `REPred.and`, `REPred.or`, `REPred.forall_mem_finset`, `REPred.exists_mem_finset`,
-  `REPred.exists`: closure of c.e. predicates under binary and finite conjunction/disjunction and
-  existential quantification over any primitive-codable type;
-* `Partrec.rePred_mem_graph`, `Partrec.rePred_mem_ran`, `Partrec.rePred_mem_image`,
-  `Partrec.rePred_mem_preimage`, `Computable.rePred_mem_range`, `Computable.rePred_mem_image`:
-  graphs, ranges, partial images, and partial preimages of c.e. sets are c.e.;
-* `Computable.partrec_res_iff`: the restriction of a computable function to a set is partial
-  computable exactly when the set is c.e.;
-* `Set.Finite.computablePred`, `Set.Infinite.of_not_computablePred`: membership in a finite set is
-  computable, so every noncomputable set is infinite;
-* `Set.computablePred_mem_setOf_even`: the set of even numbers is computable;
-* `Nat.computablePred_mem_pairColumn`: membership in a fixed column `e.pairColumn` is computable.
+* {forward}`ComputablePred.and`: computable predicates are closed under conjunction;
+* {forward}`ComputablePred.exists_eq_some_and`: testing a computable predicate on the value of a
+  computable optional function, when that value is present, is computable;
+* {forward}`ComputablePred.exists_lt`: a bounded existential quantifier over a computable predicate
+  is computable, uniformly in the bound;
+* {forward}`ComputablePred.rePred_exists`: an unbounded existential quantifier over a computable
+  predicate is c.e., by unbounded search;
+* {forward}`REPred.and`, {forward}`REPred.or`, {forward}`REPred.forall_mem_finset`,
+  {forward}`REPred.exists_mem_finset`, {forward}`REPred.exists`: closure of c.e. predicates under
+  binary and finite conjunction/disjunction and existential quantification over any
+  primitive-codable type;
+* {forward}`Partrec.rePred_mem_graph`, {forward}`Partrec.rePred_mem_ran`,
+  {forward}`Partrec.rePred_mem_image`, {forward}`Partrec.rePred_mem_preimage`,
+  {forward}`Computable.rePred_mem_range`, {forward}`Computable.rePred_mem_image`: graphs, ranges,
+  partial images, and partial preimages of c.e. sets are c.e.;
+* {forward}`Computable.partrec_res_iff`: the restriction of a computable function to a set is
+  partial computable exactly when the set is c.e.;
+* {forward}`Set.Finite.computablePred`, {forward}`Set.Infinite.of_not_computablePred`: membership in
+  a finite set is computable, so every noncomputable set is infinite;
+* {forward}`Set.computablePred_mem_setOf_even`: the set of even numbers is computable;
+* {forward}`Nat.computablePred_mem_pairColumn`: membership in a fixed column {name}`Nat.pairColumn` of $`e` is
+  computable.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter II.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter II.1.
 -/
 
 public section
@@ -172,7 +178,7 @@ end REPred
 
 namespace Partrec
 
-/-- Membership in the graph `f.graph` of a partial computable function is c.e. -/
+/-- Membership in the graph {lean}`f.graph` of a partial computable function is c.e. -/
 theorem rePred_mem_graph {β : Type*} [Primcodable β] {f : α →. β} (hf : Partrec f) :
     REPred (· ∈ f.graph) := by
   let : DecidableEq β := Encodable.decidableEqOfEncodable β
@@ -220,9 +226,9 @@ theorem rePred_mem_image {β : Type*} [Primcodable β] {f : α → β} {S : Set 
   (hf.partrec.rePred_mem_image hS).of_eq fun y => by
     simp [PFun.mem_image, Set.mem_image, PFun.coe_val, eq_comm]
 
-/-- The restriction `PFun.res f S` of a computable function to a set `S` is partial computable
-exactly when `S` is c.e.: its domain is `S`, and on `S` it can wait for `a ∈ S` to be confirmed
-before returning `f a`. -/
+/-- The restriction {lean}`PFun.res f S` of a computable function to a set {lean}`S` is partial
+computable exactly when {lean}`S` is c.e.: its domain is {lean}`S`, and on {lean}`S` it can wait for
+$`a \in S` to be confirmed before returning {lean}`f` applied to $`a`. -/
 theorem partrec_res_iff {β : Type*} [Primcodable β] {f : α → β} (hf : Computable f)
     {S : Set α} : Partrec (PFun.res f S) ↔ REPred (· ∈ S) := by
   refine ⟨fun h => h.dom_re.of_eq fun a => ?_, fun h => (Partrec.map h (hf.comp
@@ -250,6 +256,6 @@ theorem computablePred_mem_setOf_even : ComputablePred (· ∈ {n : ℕ | Even n
 
 end Set
 
-/-- Membership in a fixed column `e.pairColumn` is computable. -/
+/-- Membership in a fixed column {lean}`e.pairColumn` is computable. -/
 theorem Nat.computablePred_mem_pairColumn (e : ℕ) : ComputablePred (· ∈ e.pairColumn) :=
   (Primrec.mem_pairColumn.comp (.const e) .id).computablePred

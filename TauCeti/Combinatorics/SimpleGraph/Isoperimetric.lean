@@ -14,61 +14,71 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 import Mathlib.Algebra.BigOperators.Ring.Nat
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge boundary and the isoperimetric constant of a finite simple graph
 
-For a finite simple graph `G` and a vertex set `S`, the edge boundary `G.edgeBoundary S` is the
-finset `G.interedges S Sᶜ` of ordered adjacent pairs `(x, y)` with `x ∈ S` and `y ∉ S`; it is in
-bijection with the edges leaving `S`. (It is the finite, ordered-pair counterpart for simple
-graphs of the edge set `Graph.edgeCut` of Mathlib's multigraphs.) The isoperimetric constant (or
-edge expansion) is `h(G) = min |∂S| / |S|`, the minimum over the nonempty vertex sets `S` with
-`2|S| ≤ n`, where `n` is the number of vertices. A family of sparse graphs
-whose isoperimetric constants are bounded away from `0` is a family of expanders.
+For a finite simple graph $`G` and a vertex set $`S`, the edge boundary
+{forward}`SimpleGraph.edgeBoundary` of $`G` and $`S` is the finset
+{name}`SimpleGraph.interedges` of $`G`, $`S` and $`S^c`, of ordered adjacent pairs $`(x, y)` with
+$`x \in S` and $`y \notin S`; it is in bijection with the edges leaving $`S`. (It is the finite,
+ordered-pair counterpart for simple graphs of the edge set
+{name (scope := "Mathlib.Combinatorics.Graph.Connected.EdgeCut")}`Graph.edgeCut` of Mathlib's
+multigraphs.) The isoperimetric constant (or edge expansion) is $`h(G) = \min |\partial S| / |S|`,
+the minimum over the nonempty vertex sets $`S` with $`2|S| \le n`, where $`n` is the number of
+vertices. A family of sparse graphs whose isoperimetric constants are bounded away from $`0` is a
+family of expanders.
 
 ## Main definitions
 
-* `SimpleGraph.edgeBoundary G S`: the edge boundary `∂S`.
-* `SimpleGraph.isoperimetricConstant G`: the isoperimetric constant `h(G)`. It is a real infimum
-  over a finite index set, which is empty when `n ≤ 1`; the value is then `0`.
+* {forward}`SimpleGraph.edgeBoundary` of $`G` and $`S`: the edge boundary $`\partial S`.
+* {forward}`SimpleGraph.isoperimetricConstant` of $`G`: the isoperimetric constant $`h(G)`. It is a
+  real infimum over a finite index set, which is empty when $`n \le 1`; the value is then $`0`.
 
 ## Main results
 
-* `SimpleGraph.card_edgeBoundary_compl`: `|∂Sᶜ| = |∂S|`.
-* `SimpleGraph.card_edgeBoundary_eq_unitCutCapacity`: `|∂S|` is the number
-  `SimpleGraph.unitCutCapacity G S` of edges of `G` crossing the cut `(S, Sᶜ)`.
-* `SimpleGraph.sum_degree_eq_card_interedges_add_card_edgeBoundary`: the degrees in `S` add up
-  to the ordered adjacent pairs inside `S` plus `|∂S|`; the former number is even
-  (`SimpleGraph.even_card_interedges_self`). Hence in a preconnected graph every nonempty proper
-  set whose vertices have even degrees has at least two boundary edges
-  (`SimpleGraph.Preconnected.two_le_card_edgeBoundary_of_even_degree`). If every vertex of `S` has
-  odd degree, then `|∂S|` and `|S|` have the same parity
-  (`SimpleGraph.odd_card_edgeBoundary_iff_odd_card_of_odd_degree`). If moreover `|S|` is odd and
-  no edge is a bridge, then `∂S` has at least three pairs
-  (`SimpleGraph.three_le_card_edgeBoundary_of_odd_degree`).
-* `SimpleGraph.le_card_edgeBoundary_of_forall_exists`: if every vertex of a nonempty set `A` has
-  degree at least `k` and a neighbour outside `A`, then `|∂A| ≥ k`.
-* `SimpleGraph.sum_card_edgeBoundary_le`: if every boundary pair of each of some pairwise disjoint
-  sets ends in `U` or lies in `F`, their boundaries have at most `Δ(G) |U| + |F|` pairs in total.
-* `SimpleGraph.isBridge_of_edgeBoundary_eq_singleton`: if `(u, v)` is the only pair of `∂S`,
-  then `s(u, v)` is a bridge.
-* `SimpleGraph.exists_isoperimetricConstant_eq` and `SimpleGraph.isoperimetricConstant_le`: for
-  `n ≥ 2` the infimum is attained and bounds every admissible set.
-* `SimpleGraph.isoperimetricConstant_pos_iff_connected`: for `n ≥ 2`, `h(G) > 0` exactly when `G`
-  is connected.
-* `SimpleGraph.isoperimetricConstant_le_minDegree`: `h(G) ≤ δ(G)`.
-* `SimpleGraph.isoperimetricConstant_mono`: adding edges does not decrease `h`.
-* `SimpleGraph.card_edgeBoundary_le_maxDegree_mul`: if every edge leaving `S` ends in `T`, then
-  `|∂S| ≤ Δ(G) |T|`.
-* `SimpleGraph.isoperimetricConstant_top`: `h(Kₙ) = ⌈n/2⌉` for `n ≥ 2`.
-* `SimpleGraph.isoperimetricConstant_cycleGraph`: `h(Cₙ) = 2/⌊n/2⌋` for `n ≥ 3`.
+* {forward}`SimpleGraph.card_edgeBoundary_compl`: $`|\partial S^c| = |\partial S|`.
+* {forward}`SimpleGraph.card_edgeBoundary_eq_unitCutCapacity`: $`|\partial S|` is
+  {name}`SimpleGraph.unitCutCapacity` of $`G` and $`S`, the number of edges of $`G` crossing the
+  cut $`(S, S^c)`.
+* {forward}`SimpleGraph.sum_degree_eq_card_interedges_add_card_edgeBoundary`: the degrees in $`S`
+  add up to the ordered adjacent pairs inside $`S` plus $`|\partial S|`; the former number is even
+  ({name}`SimpleGraph.even_card_interedges_self`). Hence in a preconnected graph every nonempty
+  proper set whose vertices have even degrees has at least two boundary edges
+  ({forward}`SimpleGraph.Preconnected.two_le_card_edgeBoundary_of_even_degree`). If every vertex of
+  $`S` has odd degree, then $`|\partial S|` and $`|S|` have the same parity
+  ({forward}`SimpleGraph.odd_card_edgeBoundary_iff_odd_card_of_odd_degree`). If moreover $`|S|` is
+  odd and no edge is a bridge, then $`\partial S` has at least three pairs
+  ({forward}`SimpleGraph.three_le_card_edgeBoundary_of_odd_degree`).
+* {forward}`SimpleGraph.le_card_edgeBoundary_of_forall_exists`: if every vertex of a nonempty set
+  $`A` has degree at least $`k` and a neighbour outside $`A`, then $`|\partial A| \ge k`.
+* {forward}`SimpleGraph.sum_card_edgeBoundary_le`: if every boundary pair of each of some pairwise
+  disjoint sets ends in $`U` or lies in $`F`, their boundaries have at most $`\Delta(G) |U| + |F|`
+  pairs in total.
+* {forward}`SimpleGraph.isBridge_of_edgeBoundary_eq_singleton`: if $`(u, v)` is the only pair of
+  $`\partial S`, then $`s(u, v)` is a bridge.
+* {forward}`SimpleGraph.exists_isoperimetricConstant_eq` and
+  {forward}`SimpleGraph.isoperimetricConstant_le`: for $`n \ge 2` the infimum is attained and bounds
+  every admissible set.
+* {forward}`SimpleGraph.isoperimetricConstant_pos_iff_connected`: for $`n \ge 2`, $`h(G) > 0`
+  exactly when $`G` is connected.
+* {forward}`SimpleGraph.isoperimetricConstant_le_minDegree`: $`h(G) \le \delta(G)`.
+* {forward}`SimpleGraph.isoperimetricConstant_mono`: adding edges does not decrease $`h`.
+* {forward}`SimpleGraph.card_edgeBoundary_le_maxDegree_mul`: if every edge leaving $`S` ends in
+  $`T`, then $`|\partial S| \le \Delta(G) |T|`.
+* {forward}`SimpleGraph.isoperimetricConstant_top`: $`h(K_n) = \lceil n/2\rceil` for $`n \ge 2`.
+* {forward}`SimpleGraph.isoperimetricConstant_cycleGraph`: $`h(C_n) = 2/\lfloor n/2\rfloor` for
+  $`n \ge 3`.
 
 ## References
 
 * G. Davidoff, P. Sarnak and A. Valette, *Elementary Number Theory, Group Theory and Ramanujan
   Graphs*, London Math. Soc. Student Texts 55, Cambridge University Press (2003),
   Definition 1.2.1.
-* B. Nica, *A Brief Introduction to Spectral Graph Theory*, EMS Textbooks in Mathematics (2018),
+* B. Nica, _A Brief Introduction to Spectral Graph Theory_, EMS Textbooks in Mathematics (2018),
   §2.3.
 -/
 
@@ -82,8 +92,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 /-! ### The edge boundary -/
 
-/-- The edge boundary `∂S` of a vertex set `S`: the ordered adjacent pairs `(x, y)` with `x ∈ S`
-and `y ∉ S`. It is in bijection with the edges of `G` leaving `S`. -/
+/-- The edge boundary $`\partial S` of a vertex set {lean}`S`: the ordered adjacent pairs $`(x, y)`
+with $`x \in S` and $`y \notin S`. It is in bijection with the edges of {lean}`G` leaving {lean}`S`.
+-/
 def edgeBoundary (S : Finset V) : Finset (V × V) :=
   G.interedges S Sᶜ
 
@@ -123,8 +134,8 @@ theorem edgeBoundary_mono {H : SimpleGraph V} [DecidableRel H.Adj] (h : G ≤ H)
   exact ⟨hx.1, hx.2.1, h hx.2.2⟩
 
 variable {G} in
-/-- A graph isomorphism carries the edge boundary of `S` to the edge boundary of the image
-of `S`. -/
+/-- A graph isomorphism carries the edge boundary of {lean}`S` to the edge boundary of the image
+of {lean}`S`. -/
 theorem Iso.edgeBoundary_map {W : Type*} [Fintype W] [DecidableEq W] {G' : SimpleGraph W}
     [DecidableRel G'.Adj] (φ : G ≃g G') (S : Finset V) :
     G'.edgeBoundary (S.map φ.toEquiv.toEmbedding) =
@@ -134,8 +145,8 @@ theorem Iso.edgeBoundary_map {W : Type*} [Fintype W] [DecidableEq W] {G' : Simpl
   obtain ⟨y, rfl⟩ := φ.surjective b
   simp [-mem_map_equiv, Finset.mem_map, φ.injective.eq_iff, φ.map_adj_iff]
 
-/-- The edge boundary of a single vertex consists of the pairs `(v, w)` with `w` a neighbour
-of `v`. -/
+/-- The edge boundary of a single vertex consists of the pairs $`(v, w)` with $`w` a neighbour
+of {lean}`v`. -/
 theorem edgeBoundary_singleton (v : V) :
     G.edgeBoundary {v} = (G.neighborFinset v).map ⟨Prod.mk v, Prod.mk_right_injective v⟩ := by
   ext ⟨a, b⟩
@@ -151,8 +162,9 @@ theorem edgeBoundary_singleton (v : V) :
 theorem card_edgeBoundary_singleton (v : V) : #(G.edgeBoundary {v}) = G.degree v := by
   rw [edgeBoundary_singleton, card_map, card_neighborFinset_eq_degree]
 
-/-- If every edge leaving `S` ends in `T`, then `|∂S| ≤ Δ(G) |T|`, where `Δ(G)` is the maximum
-degree: each vertex of `T` is the end of at most `Δ(G)` pairs of `∂S`. -/
+/-- If every edge leaving {lean}`S` ends in {lean}`T`, then $`|\partial S| \le \Delta(G) |T|`, where
+$`\Delta(G)` is the maximum degree: each vertex of {lean}`T` is the end of at most $`\Delta(G)`
+pairs of $`\partial S`. -/
 theorem card_edgeBoundary_le_maxDegree_mul {S T : Finset V}
     (h : ∀ a b, a ∈ S → b ∉ S → G.Adj a b → b ∈ T) :
     #(G.edgeBoundary S) ≤ G.maxDegree * #T := by
@@ -169,8 +181,8 @@ theorem card_edgeBoundary_le_maxDegree_mul {S T : Finset V}
     _ = G.degree b := card_neighborFinset_eq_degree G b
     _ ≤ G.maxDegree := G.degree_le_maxDegree b
 
-/-- The size of the edge boundary of `S` is the unit cut capacity of `S`: the number of edges
-of `G` crossing the cut. -/
+/-- The size of the edge boundary of {lean}`S` is the unit cut capacity of {lean}`S`: the number of
+edges of {lean}`G` crossing the cut. -/
 theorem card_edgeBoundary_eq_unitCutCapacity (S : Finset V) :
     #(G.edgeBoundary S) = G.unitCutCapacity S := by
   rw [unitCutCapacity_eq_ncard, ← Set.ncard_coe_finset]
@@ -193,7 +205,7 @@ theorem card_edgeBoundary_eq_unitCutCapacity (S : Finset V) :
           Sym2.eq_swap⟩
 
 variable {G} in
-/-- If `u ∈ S` can reach `v ∉ S`, then the edge boundary of `S` is nonempty. -/
+/-- If $`u \in S` can reach $`v \notin S`, then the edge boundary of {lean}`S` is nonempty. -/
 theorem Reachable.edgeBoundary_nonempty {S : Finset V} {u v : V} (h : G.Reachable u v)
     (hu : u ∈ S) (hv : v ∉ S) : (G.edgeBoundary S).Nonempty := by
   obtain ⟨p⟩ := h
@@ -201,7 +213,7 @@ theorem Reachable.edgeBoundary_nonempty {S : Finset V} {u v : V} (h : G.Reachabl
   exact ⟨(d.fst, d.snd), mk_mem_edgeBoundary.2 ⟨mod_cast hd₁, mod_cast hd₂, d.adj⟩⟩
 
 variable {G} in
-/-- If `(u, v)` is the only pair in the edge boundary of `S`, then `s(u, v)` is a bridge. -/
+/-- If $`(u, v)` is the only pair in the edge boundary of {lean}`S`, then $`s(u, v)` is a bridge. -/
 theorem isBridge_of_edgeBoundary_eq_singleton {S : Finset V} {u v : V}
     (h : G.edgeBoundary S = {(u, v)}) : G.IsBridge s(u, v) := by
   classical
@@ -223,8 +235,8 @@ theorem Preconnected.edgeBoundary_nonempty (hG : G.Preconnected) {S : Finset V}
   obtain ⟨v, -, hv⟩ := exists_of_ssubset (ssubset_univ_iff.2 hS')
   exact (hG u v).edgeBoundary_nonempty hu hv
 
-/-- The degrees of the vertices of `S` add up to the number of ordered adjacent pairs inside `S`
-plus the size of the edge boundary of `S`. -/
+/-- The degrees of the vertices of {lean}`S` add up to the number of ordered adjacent pairs inside
+{lean}`S` plus the size of the edge boundary of {lean}`S`. -/
 theorem sum_degree_eq_card_interedges_add_card_edgeBoundary (S : Finset V) :
     ∑ x ∈ S, G.degree x = #(G.interedges S S) + #(G.edgeBoundary S) := by
   rw [edgeBoundary_def, card_interedges_eq_sum, card_interedges_eq_sum, ← sum_add_distrib]
@@ -233,8 +245,8 @@ theorem sum_degree_eq_card_interedges_add_card_edgeBoundary (S : Finset V) :
     union_compl, ← neighborFinset_eq_filter, card_neighborFinset_eq_degree]
 
 variable {G} in
-/-- If every vertex of a nonempty set `A` has degree at least `k` and a neighbour outside `A`,
-then `A` has at least `k` boundary pairs. -/
+/-- If every vertex of a nonempty set {lean}`A` has degree at least {lean}`k` and a neighbour
+outside {lean}`A`, then {lean}`A` has at least {lean}`k` boundary pairs. -/
 theorem le_card_edgeBoundary_of_forall_exists {A : Finset V} {k : ℕ} (hA : A.Nonempty)
     (hdeg : ∀ x ∈ A, k ≤ G.degree x) (hout : ∀ x ∈ A, ∃ y, (x, y) ∈ G.edgeBoundary A) :
     k ≤ #(G.edgeBoundary A) := by
@@ -261,9 +273,9 @@ theorem le_card_edgeBoundary_of_forall_exists {A : Finset V} {k : ℕ} (hA : A.N
   nlinarith
 
 variable {G} in
-/-- Let `S i` be pairwise disjoint vertex sets such that every boundary pair of each `S i`
-either ends in `U` or lies in `F`. Then their boundaries have at most `Δ(G) |U| + |F|` pairs in
-total. -/
+/-- Let $`S_i` be pairwise disjoint vertex sets such that every boundary pair of each $`S_i` either
+ends in {lean}`U` or lies in {lean}`F`. Then their boundaries have at most $`\Delta(G) |U| + |F|`
+pairs in total. -/
 theorem sum_card_edgeBoundary_le {ι : Type*} (O : Finset ι) (S : ι → Finset V)
     (hdisj : (O : Set ι).PairwiseDisjoint S) (U : Finset V) (F : Finset (V × V))
     (hF : ∀ i ∈ O, ∀ x y, x ∈ S i → y ∉ S i → G.Adj x y → y ∉ U → (x, y) ∈ F) :
@@ -290,8 +302,8 @@ theorem sum_card_edgeBoundary_le {ι : Type*} (O : Finset ι) (S : ι → Finset
   · exact mem_union_right _ (hF i hi _ _ hx hy hxy hyU)
 
 variable {G} in
-/-- In a `k`-regular graph, `k |S|` is the number of ordered adjacent pairs inside `S` plus the
-size of the edge boundary of `S`. -/
+/-- In a {lean}`k`-regular graph, $`k |S|` is the number of ordered adjacent pairs inside {lean}`S`
+plus the size of the edge boundary of {lean}`S`. -/
 theorem IsRegularOfDegree.mul_card_eq_card_interedges_add_card_edgeBoundary {k : ℕ}
     (hG : G.IsRegularOfDegree k) (S : Finset V) :
     k * #S = #(G.interedges S S) + #(G.edgeBoundary S) := by
@@ -299,8 +311,8 @@ theorem IsRegularOfDegree.mul_card_eq_card_interedges_add_card_edgeBoundary {k :
     sum_const, smul_eq_mul, mul_comm]
 
 variable {G} in
-/-- If every vertex of `S` has odd degree, then the edge boundary of `S` has odd size exactly when
-`S` has odd size. -/
+/-- If every vertex of {lean}`S` has odd degree, then the edge boundary of {lean}`S` has odd size
+exactly when {lean}`S` has odd size. -/
 theorem odd_card_edgeBoundary_iff_odd_card_of_odd_degree {S : Finset V}
     (hdeg : ∀ v ∈ S, Odd (G.degree v)) : Odd #(G.edgeBoundary S) ↔ Odd #S := by
   have h : Odd (∑ v ∈ S, G.degree v) ↔ Odd #S := by
@@ -309,8 +321,8 @@ theorem odd_card_edgeBoundary_iff_odd_card_of_odd_degree {S : Finset V}
   simp only [Nat.odd_add', G.even_card_interedges_self S, iff_true]
 
 variable {G} in
-/-- If every vertex of a set `S` of odd size has odd degree and no edge is a bridge, then the edge
-boundary of `S` has at least three pairs. -/
+/-- If every vertex of a set {lean}`S` of odd size has odd degree and no edge is a bridge, then the
+edge boundary of {lean}`S` has at least three pairs. -/
 theorem three_le_card_edgeBoundary_of_odd_degree {S : Finset V}
     (hdeg : ∀ v ∈ S, Odd (G.degree v)) (hb : ∀ e ∈ G.edgeSet, ¬G.IsBridge e) (hS : Odd #S) :
     3 ≤ #(G.edgeBoundary S) := by
@@ -322,9 +334,9 @@ theorem three_le_card_edgeBoundary_of_odd_degree {S : Finset V}
     (isBridge_of_edgeBoundary_eq_singleton huv)
 
 variable {G} in
-/-- In a preconnected graph, every nonempty proper vertex set `S` whose vertices all have even
+/-- In a preconnected graph, every nonempty proper vertex set {lean}`S` whose vertices all have even
 degree has at least two boundary edges: the boundary is nonempty by preconnectedness, and of even
-size because the degrees in `S` add up to an even number. -/
+size because the degrees in {lean}`S` add up to an even number. -/
 theorem Preconnected.two_le_card_edgeBoundary_of_even_degree (hG : G.Preconnected) {S : Finset V}
     (hdeg : ∀ v ∈ S, Even (G.degree v)) (hS : S.Nonempty) (hS' : S ≠ univ) :
     2 ≤ #(G.edgeBoundary S) := by
@@ -337,8 +349,9 @@ theorem Preconnected.two_le_card_edgeBoundary_of_even_degree (hG : G.Preconnecte
 
 /-! ### The isoperimetric constant -/
 
-/-- The isoperimetric constant `h(G)`: the infimum of `|∂S| / |S|` over the nonempty vertex sets
-`S` with `2|S| ≤ n`. The index set is finite, and empty when `n ≤ 1`, where the value is `0`. -/
+/-- The isoperimetric constant $`h(G)`: the infimum of $`|\partial S| / |S|` over the nonempty
+vertex sets $`S` with $`2|S| \le n`. The index set is finite, and empty when $`n \le 1`, where the
+value is $`0`. -/
 noncomputable def isoperimetricConstant : ℝ :=
   ⨅ S : {S : Finset V // S.Nonempty ∧ 2 * #S ≤ Fintype.card V},
     (#(G.edgeBoundary S.val) : ℝ) / #S.val
@@ -357,14 +370,14 @@ private theorem nonempty_admissible (hV : 2 ≤ Fintype.card V) :
   obtain ⟨v⟩ := Fintype.card_pos_iff.1 (by omega : 0 < Fintype.card V)
   exact ⟨⟨{v}, singleton_nonempty v, by simpa using hV⟩⟩
 
-/-- The isoperimetric constant bounds `|∂S| / |S|` for every admissible set `S`. -/
+/-- The isoperimetric constant bounds $`|\partial S| / |S|` for every admissible set {lean}`S`. -/
 theorem isoperimetricConstant_le {S : Finset V} (hS : S.Nonempty)
     (hS' : 2 * #S ≤ Fintype.card V) :
     G.isoperimetricConstant ≤ #(G.edgeBoundary S) / #S :=
   Finite.ciInf_le_of_le ⟨S, hS, hS'⟩ le_rfl
 
-/-- On at least two vertices, a lower bound for `|∂S| / |S|` on every admissible set `S` is a
-lower bound for the isoperimetric constant. -/
+/-- On at least two vertices, a lower bound for $`|\partial S| / |S|` on every admissible set $`S`
+is a lower bound for the isoperimetric constant. -/
 theorem le_isoperimetricConstant (hV : 2 ≤ Fintype.card V) {c : ℝ}
     (h : ∀ S : Finset V, S.Nonempty → 2 * #S ≤ Fintype.card V → c ≤ #(G.edgeBoundary S) / #S) :
     c ≤ G.isoperimetricConstant := by
@@ -382,14 +395,14 @@ theorem exists_isoperimetricConstant_eq (hV : 2 ≤ Fintype.card V) :
   exact ⟨S.val, S.property.1, S.property.2,
     le_antisymm (G.isoperimetricConstant_le S.property.1 S.property.2) (le_ciInf hS)⟩
 
-/-- On at most one vertex there is no admissible set, and the isoperimetric constant is `0`. -/
+/-- On at most one vertex there is no admissible set, and the isoperimetric constant is $`0`. -/
 theorem isoperimetricConstant_of_card_lt_two (hV : Fintype.card V < 2) :
     G.isoperimetricConstant = 0 := by
   have : IsEmpty {S : Finset V // S.Nonempty ∧ 2 * #S ≤ Fintype.card V} :=
     ⟨fun S ↦ by have := S.property.1.card_pos; omega⟩
   exact Real.iInf_of_isEmpty _
 
-/-- A disconnected graph has isoperimetric constant `0`: a connected component, or its
+/-- A disconnected graph has isoperimetric constant $`0`: a connected component, or its
 complement, is an admissible set with empty edge boundary. -/
 theorem isoperimetricConstant_eq_zero_of_not_connected (hG : ¬G.Connected) :
     G.isoperimetricConstant = 0 := by
@@ -432,7 +445,7 @@ theorem isoperimetricConstant_pos_iff_connected (hV : 2 ≤ Fintype.card V) :
   positivity
 
 /-- The isoperimetric constant is at most the degree of any vertex: on at least two vertices take
-`S` to be that vertex; on one vertex the constant is `0`. -/
+$`S` to be that vertex; on one vertex the constant is $`0`. -/
 theorem isoperimetricConstant_le_degree (v : V) : G.isoperimetricConstant ≤ G.degree v := by
   rcases lt_or_ge (Fintype.card V) 2 with hV | hV
   · rw [G.isoperimetricConstant_of_card_lt_two hV]
@@ -455,7 +468,7 @@ theorem isoperimetricConstant_mono {H : SimpleGraph V} [DecidableRel H.Adj] (h :
 
 /-! ### Complete graphs and cycles -/
 
-/-- In the complete graph the edge boundary of `S` is all of `S ×ˢ Sᶜ`. -/
+/-- In the complete graph the edge boundary of {lean}`S` is all of {lean}`S ×ˢ Sᶜ`. -/
 theorem edgeBoundary_top (S : Finset V) : (⊤ : SimpleGraph V).edgeBoundary S = S ×ˢ Sᶜ := by
   ext ⟨a, b⟩
   simp only [mk_mem_edgeBoundary, top_adj, mem_product, mem_compl]
@@ -465,8 +478,9 @@ theorem edgeBoundary_top (S : Finset V) : (⊤ : SimpleGraph V).edgeBoundary S =
   · rintro ⟨ha, hb⟩
     exact ⟨ha, hb, fun h ↦ hb (h ▸ ha)⟩
 
-/-- The complete graph on `n ≥ 2` vertices has isoperimetric constant `⌈n/2⌉ = (n + 1) / 2`: a
-set `S` has `|∂S| / |S| = n - |S|`, least when `|S| = ⌊n/2⌋`. -/
+/-- The complete graph on $`n \ge 2` vertices has isoperimetric constant
+$`\lceil n/2\rceil = (n + 1) / 2`: a set $`S` has $`|\partial S| / |S| = n - |S|`, least when
+$`|S| = \lfloor n/2\rfloor`. -/
 theorem isoperimetricConstant_top (hV : 2 ≤ Fintype.card V) :
     (⊤ : SimpleGraph V).isoperimetricConstant = ((Fintype.card V + 1) / 2 : ℕ) := by
   have hratio : ∀ S : Finset V, S.Nonempty →
@@ -489,10 +503,10 @@ theorem isoperimetricConstant_top (hV : 2 ≤ Fintype.card V) :
   · rw [hratio S hS]
     exact_mod_cast (by omega : (Fintype.card V + 1) / 2 ≤ Fintype.card V - #S)
 
-/-- The cycle `Cₙ` on `n ≥ 3` vertices has isoperimetric constant `2/⌊n/2⌋`: every admissible
-set has at least two boundary edges (the cycle is connected and `2`-regular) and at most `⌊n/2⌋`
-vertices, and an arc of `⌊n/2⌋`
-consecutive vertices has exactly two boundary edges. -/
+/-- The cycle $`C_n` on $`n \ge 3` vertices has isoperimetric constant $`2/\lfloor n/2\rfloor`:
+every admissible set has at least two boundary edges (the cycle is connected and $`2`-regular) and
+at most $`\lfloor n/2\rfloor` vertices, and an arc of $`\lfloor n/2\rfloor` consecutive vertices has
+exactly two boundary edges. -/
 theorem isoperimetricConstant_cycleGraph {n : ℕ} (hn : 3 ≤ n) :
     (cycleGraph n).isoperimetricConstant = 2 / (n / 2 : ℕ) := by
   have hV : 2 ≤ Fintype.card (Fin n) := by rw [Fintype.card_fin]; omega
@@ -540,7 +554,7 @@ theorem isoperimetricConstant_cycleGraph {n : ℕ} (hn : 3 ≤ n) :
 
 /-- The basic properties of the isoperimetric constant on at least two vertices: it is attained
 by an admissible set and bounds every admissible set; the edge boundaries of a set and of its
-complement have the same size; and `h(G) > 0` exactly when `G` is connected. -/
+complement have the same size; and $`h(G) > 0` exactly when {lean}`G` is connected. -/
 theorem isoperimetricConstant_spec (hV : 2 ≤ Fintype.card V) :
     (∃ S : Finset V, S.Nonempty ∧ 2 * #S ≤ Fintype.card V ∧
       G.isoperimetricConstant = #(G.edgeBoundary S) / #S) ∧

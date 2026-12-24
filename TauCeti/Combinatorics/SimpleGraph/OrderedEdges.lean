@@ -9,24 +9,29 @@ public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 public import Mathlib.Order.Sym2
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered edge enumerations of simple graphs
 
-On a linearly ordered finite vertex type `V`, every edge `e ∈ G.edgeFinset` has a unique strictly
-increasing orientation `(e.inf, e.sup)` with `e.inf < e.sup`. This file establishes the bijections
-identifying edge products, sums, counts, and cut-toggled edge counts with products, sums, and
-filters over strictly increasing vertex pairs.
+On a linearly ordered finite vertex type $`V`, every edge $`e \in \operatorname{edgeFinset}(G)` has
+a unique strictly increasing orientation $`(\operatorname{inf}(e), \operatorname{sup}(e))` with
+$`\operatorname{inf}(e) < \operatorname{sup}(e)`. This file establishes the bijections identifying
+edge products, sums, counts, and cut-toggled edge counts with products, sums, and filters over
+strictly increasing vertex pairs.
 
 ## Main results
 
-* `SimpleGraph.prod_edgeFinset_eq_prod_filter_lt`, `SimpleGraph.sum_edgeFinset_eq_sum_filter_lt`,
-  `SimpleGraph.prod_filter_lt_adj_eq_prod_edgeFinset`,
-  `SimpleGraph.sum_filter_lt_adj_eq_sum_edgeFinset`: products and sums of unordered or oriented edge
-  weights enumerated by strictly increasing adjacent pairs `p.1 < p.2`.
-* `SimpleGraph.card_filter_lt_adj_eq_card_edgeFinset` and
-  `SimpleGraph.card_filter_lt_xor_adj_eq_card_symmDiff_edgeFinset`: cardinalities of edges and
-  cut-toggled edges enumerated by strictly increasing pairs `p.1 < p.2`.
+* {forward}`SimpleGraph.prod_edgeFinset_eq_prod_filter_lt`,
+  {forward}`SimpleGraph.sum_edgeFinset_eq_sum_filter_lt`,
+  {forward}`SimpleGraph.prod_filter_lt_adj_eq_prod_edgeFinset`,
+  {forward}`SimpleGraph.sum_filter_lt_adj_eq_sum_edgeFinset`: products and sums of unordered or
+  oriented edge weights enumerated by strictly increasing adjacent pairs $`p_1 < p_2`.
+* {forward}`SimpleGraph.card_filter_lt_adj_eq_card_edgeFinset` and
+  {forward}`SimpleGraph.card_filter_lt_xor_adj_eq_card_symmDiff_edgeFinset`: cardinalities of edges
+  and cut-toggled edges enumerated by strictly increasing pairs $`p_1 < p_2`.
 -/
 
 public section
@@ -38,10 +43,10 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [LinearOrder V]
 
-/-- Multiplying a function of unordered edges over `G.edgeFinset` is multiplying over the strictly
-increasing adjacent pairs `p.1 < p.2`. -/
-@[to_additive /-- Summing a function of unordered edges over `G.edgeFinset` is summing over the
-strictly increasing adjacent pairs `p.1 < p.2`. -/]
+/-- Multiplying a function of unordered edges over {lean}`G.edgeFinset` is multiplying over the
+strictly increasing adjacent pairs $`p_1 < p_2`. -/
+@[to_additive /-- Summing a function of unordered edges over {lean}`G.edgeFinset` is summing over
+the strictly increasing adjacent pairs $`p_1 < p_2`. -/]
 theorem prod_edgeFinset_eq_prod_filter_lt {M : Type*} [CommMonoid M] (G : SimpleGraph V)
     [DecidableRel G.Adj] (f : Sym2 V → M) :
     ∏ e ∈ G.edgeFinset, f e = ∏ p : V × V with p.1 < p.2 ∧ G.Adj p.1 p.2, f s(p.1, p.2) := by
@@ -61,10 +66,10 @@ theorem prod_edgeFinset_eq_prod_filter_lt {M : Type*} [CommMonoid M] (G : Simple
     exact Prod.ext (inf_eq_left.mpr hp.1.le) (sup_eq_right.mpr hp.1.le)
   · exact congrArg f (Sym2.sortEquiv.left_inv e).symm
 
-/-- Multiplying a binary vertex function over the strictly increasing adjacent pairs `p.1 < p.2` is
-multiplying `f e.inf e.sup` over `G.edgeFinset`. -/
+/-- Multiplying a binary vertex function over the strictly increasing adjacent pairs $`p_1 < p_2` is
+multiplying {lean}`fun e : Sym2 V => f e.inf e.sup` over {lean}`G.edgeFinset`. -/
 @[to_additive /-- Summing a binary vertex function over the strictly increasing adjacent pairs
-`p.1 < p.2` is summing `f e.inf e.sup` over `G.edgeFinset`. -/]
+$`p_1 < p_2` is summing {lean}`fun e : Sym2 V => f e.inf e.sup` over {lean}`G.edgeFinset`. -/]
 theorem prod_filter_lt_adj_eq_prod_edgeFinset {M : Type*} [CommMonoid M] (G : SimpleGraph V)
     [DecidableRel G.Adj] (f : V → V → M) :
     (∏ p : V × V with p.1 < p.2 ∧ G.Adj p.1 p.2, f p.1 p.2) =
@@ -75,14 +80,14 @@ theorem prod_filter_lt_adj_eq_prod_edgeFinset {M : Type*} [CommMonoid M] (G : Si
   simp [inf_eq_left.mpr hlt.le, sup_eq_right.mpr hlt.le]
 
 /-- On a finite linear order, the number of strictly increasing adjacent pairs equals
-`#G.edgeFinset`. -/
+{lean}`#G.edgeFinset`. -/
 theorem card_filter_lt_adj_eq_card_edgeFinset (G : SimpleGraph V) [DecidableRel G.Adj] :
     #{p : V × V | p.1 < p.2 ∧ G.Adj p.1 p.2} = #G.edgeFinset := by
   simpa using (G.sum_edgeFinset_eq_sum_filter_lt fun _ => (1 : ℕ)).symm
 
-/-- On a finite linear order, the number of strictly increasing pairs whose adjacency in `G`
-differs from membership across `S` equals the size of `G.edgeFinset ∆ ((⊤ : SimpleGraph V).between
-S Sᶜ).edgeFinset`. -/
+/-- On a finite linear order, the number of strictly increasing pairs whose adjacency in {lean}`G`
+differs from membership across {lean}`S` equals the size of
+{lean}`G.edgeFinset ∆ ((⊤ : SimpleGraph V).between S Sᶜ).edgeFinset`. -/
 theorem card_filter_lt_xor_adj_eq_card_symmDiff_edgeFinset (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Set V) [DecidablePred (· ∈ S)] :
     #{p : V × V | p.1 < p.2 ∧ Xor (G.Adj p.1 p.2) (Xor (p.1 ∈ S) (p.2 ∈ S))} =

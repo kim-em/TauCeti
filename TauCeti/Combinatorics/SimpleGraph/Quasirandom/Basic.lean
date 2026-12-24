@@ -10,46 +10,53 @@ public import Mathlib.Topology.UnitInterval
 public import TauCeti.Combinatorics.DenseGraphLimits.HomDensity.Finite
 public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Eigenvalues
 import TauCeti.Combinatorics.SimpleGraph.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasirandom properties of a finite graph
 
-A finite graph `G` on `n` vertices is quasirandom with density `p ∈ [0, 1]` if it looks like a
-typical binomial random graph `G(n, p)`. Chung, Graham and Wilson showed that several such
+A finite graph $`G` on $`n` vertices is quasirandom with density $`p \in [0, 1]` if it looks like a
+typical binomial random graph $`G(n, p)`. Chung, Graham and Wilson showed that several such
 properties are equivalent. This file defines four of them for a single graph, each as an explicit
-inequality with a real tolerance `ε` (no sequence of graphs and no `o(1)` term):
+inequality with a real tolerance $`\varepsilon` (no sequence of graphs and no $`o(1)` term):
 
-* `SimpleGraph.IsDisc G p ε` (DISC): for all finsets `X`, `Y` of vertices, the number `e(X, Y)` of
-  ordered pairs `(x, y) ∈ X × Y` with `x ~ y` is within `ε n²` of `p |X| |Y|`. Here `e(X, Y)` is the
-  cardinality of Mathlib's `G.interedges X Y`; `X` and `Y` may overlap, and `e(V, V)` is twice the
-  number of edges.
-* `SimpleGraph.IsDiscSelf G p ε` (DISC′): the same inequality for `X = Y`.
-* `SimpleGraph.IsCodeg G p ε` (CODEG): the codegrees `codeg(u, v) = |N(u) ∩ N(v)|` satisfy
-  `∑ u, ∑ v, |codeg(u, v) - p² n| ≤ ε n³`, the sum over all ordered pairs, `u = v` included.
-* `SimpleGraph.IsEig G p ε` (EIG): the largest adjacency eigenvalue is within `ε n` of `p n` and
-  every other entry of the sorted adjacency spectrum has absolute value at most `ε n`. No
-  regularity is assumed.
+* {forward}`SimpleGraph.IsDisc` G p ε (DISC): for all finsets $`X`, $`Y` of vertices, the number
+  $`e(X, Y)` of ordered pairs $`(x, y) \in X \times Y` with $`x \sim y` is within $`\varepsilon n^2`
+  of $`p |X| |Y|`. Here $`e(X, Y)` is the cardinality of Mathlib's {name}`SimpleGraph.interedges` G
+  X Y; $`X` and $`Y` may overlap, and $`e(V, V)` is twice the number of edges.
+* {forward}`SimpleGraph.IsDiscSelf` G p ε (DISC′): the same inequality for $`X = Y`.
+* {forward}`SimpleGraph.IsCodeg` G p ε (CODEG): the codegrees
+  $`\operatorname{codeg}(u, v) = |N(u) \cap N(v)|` satisfy
+  $`\sum_u \sum_v |\operatorname{codeg}(u, v) - p^2 n| \le \varepsilon n^3`, the sum over all
+  ordered pairs, $`u = v` included.
+* {forward}`SimpleGraph.IsEig` G p ε (EIG): the largest adjacency eigenvalue is within
+  $`\varepsilon n` of $`p n` and every other entry of the sorted adjacency spectrum has absolute
+  value at most $`\varepsilon n`. No regularity is assumed.
 
-The remaining property of the equivalence, C4, bounds the `4`-cycle homomorphism density
-`TauCeti.DenseGraphLimits.homDensityFin (cycleGraph 4) G` and needs no definition.
+The remaining property of the equivalence, C4, bounds the $`4`-cycle homomorphism density
+$`t(C_4, G)`, given by {name}`TauCeti.DenseGraphLimits.homDensityFin` applied to
+{name}`SimpleGraph.cycleGraph` $`4` and $`G`, and needs no definition.
 
 Each property is monotone in the tolerance and forces a nonnegative tolerance on a nonempty vertex
 type. DISC implies DISC′ with the same tolerance, DISC′ implies DISC with twice the tolerance
-(`SimpleGraph.IsDiscSelf.isDisc`, by polarization), and DISC fixes the edge density
-`t(K₂, G) = homDensityFin ⊤ G` within the tolerance of `p`
-(`SimpleGraph.IsDisc.abs_homDensityFin_top_sub_le`). `SimpleGraph.isEig_iff_largestEigenvalue`
-restates EIG through `SimpleGraph.largestEigenvalue` and `SimpleGraph.nontrivialSpectralRadius`.
+({forward}`SimpleGraph.IsDiscSelf.isDisc`, by polarization), and DISC fixes the edge density
+$`t(K_2, G)`, given by {name}`TauCeti.DenseGraphLimits.homDensityFin` applied to $`\top` and $`G`
+within the tolerance of $`p` ({forward}`SimpleGraph.IsDisc.abs_homDensityFin_top_sub_le`).
+{forward}`SimpleGraph.isEig_iff_largestEigenvalue` restates EIG through
+{name}`SimpleGraph.largestEigenvalue` and {name}`SimpleGraph.nontrivialSpectralRadius`.
 
-The complete graph on `n` vertices at `p = 1` has least tolerance `1 / n` for DISC, DISC′ and EIG,
-and `(2n - 1) / n²` for CODEG (`SimpleGraph.isDisc_top_one_iff` and its companions): the diagonal
-pairs `(x, x)`, which are never edges, count in `p |X| |Y|`, and for small `n` this is not
-negligible.
+The complete graph on $`n` vertices at $`p = 1` has least tolerance $`1 / n` for DISC, DISC′ and
+EIG, and $`(2n - 1) / n^2` for CODEG ({forward}`SimpleGraph.isDisc_top_one_iff` and its companions):
+the diagonal pairs $`(x, x)`, which are never edges, count in $`p |X| |Y|`, and for small $`n` this
+is not negligible.
 
 ## References
 
-* F. R. K. Chung, R. L. Graham and R. M. Wilson, *Quasi-random graphs*, Combinatorica **9**
+* F. R. K. Chung, R. L. Graham and R. M. Wilson, _Quasi-random graphs_, Combinatorica *9*
   (1989), 345–362.
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Theorem 3.1.1.
 -/
 
@@ -64,30 +71,34 @@ variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 /-! ### The definitions -/
 
-/-- **DISC** with density `p` and tolerance `ε`: for all finsets `X` and `Y` of vertices,
-`|e(X, Y) - p |X| |Y|| ≤ ε n²`, where `e(X, Y) = #(G.interedges X Y)` counts the ordered pairs
-`(x, y) ∈ X × Y` with `x ~ y` and `n` is the number of vertices. -/
+/-- *DISC* with density {lean}`p` and tolerance {lean}`ε`: for all finsets $`X` and $`Y` of
+vertices, $`|e(X, Y) - p |X| |Y|| \le \varepsilon n^2`, where $`e(X, Y)`, given by
+{lean}`fun X Y : Finset V => #(G.interedges X Y)`, counts the ordered pairs $`(x, y) \in X \times Y`
+with $`x \sim y` and $`n` is the number of vertices. -/
 def IsDisc (p : I) (ε : ℝ) : Prop :=
   ∀ X Y : Finset V,
     |(#(G.interedges X Y) : ℝ) - p * #X * #Y| ≤ ε * (Fintype.card V : ℝ) ^ 2
 
-/-- **DISC′** with density `p` and tolerance `ε`: for every finset `X` of vertices,
-`|e(X, X) - p |X|²| ≤ ε n²`, where `e(X, X) = #(G.interedges X X)` counts ordered adjacent pairs
-in `X`, so twice the number of edges inside `X`. -/
+/-- *DISC′* with density {lean}`p` and tolerance {lean}`ε`: for every finset $`X` of vertices,
+$`|e(X, X) - p |X|^2| \le \varepsilon n^2`, where $`e(X, X)`, given by
+{lean}`fun X : Finset V => #(G.interedges X X)`, counts ordered adjacent pairs in $`X`, so twice the
+number of edges inside $`X`. -/
 def IsDiscSelf (p : I) (ε : ℝ) : Prop :=
   ∀ X : Finset V, |(#(G.interedges X X) : ℝ) - p * #X ^ 2| ≤ ε * (Fintype.card V : ℝ) ^ 2
 
-/-- **CODEG** with density `p` and tolerance `ε`: the codegrees
-`codeg(u, v) = #(G.neighborFinset u ∩ G.neighborFinset v)` satisfy
-`∑ u, ∑ v, |codeg(u, v) - p² n| ≤ ε n³`, the sum running over all ordered pairs of vertices,
-`u = v` included (where the codegree is the degree). -/
+/-- *CODEG* with density {lean}`p` and tolerance {lean}`ε`: the codegrees
+$`\operatorname{codeg}(u, v)`, given by
+{lean}`fun u v : V => #(G.neighborFinset u ∩ G.neighborFinset v)`, satisfy
+$`\sum_u \sum_v |\operatorname{codeg}(u, v) - p^2 n| \le \varepsilon n^3`, the sum running over all
+ordered pairs of vertices, $`u = v` included (where the codegree is the degree). -/
 def IsCodeg [DecidableEq V] (p : I) (ε : ℝ) : Prop :=
   ∑ u, ∑ v, |(#(G.neighborFinset u ∩ G.neighborFinset v) : ℝ) - (p : ℝ) ^ 2 * Fintype.card V|
     ≤ ε * (Fintype.card V : ℝ) ^ 3
 
-/-- **EIG** with density `p` and tolerance `ε`: in the sorted adjacency spectrum
-`SimpleGraph.adjEigenvalues`, the first (largest) entry is within `ε n` of `p n`, and every other
-entry has absolute value at most `ε n`. No regularity of `G` is assumed. -/
+/-- *EIG* with density {lean}`p` and tolerance {lean}`ε`: in the sorted adjacency spectrum
+{name}`SimpleGraph.adjEigenvalues`, the first (largest) entry is within $`\varepsilon n` of $`p n`,
+and every other entry has absolute value at most $`\varepsilon n`. No regularity of {lean}`G` is
+assumed. -/
 def IsEig [DecidableEq V] (p : I) (ε : ℝ) : Prop :=
   ∀ i : Fin (Fintype.card V),
     |G.adjEigenvalues i - (if (i : ℕ) = 0 then (p : ℝ) * Fintype.card V else 0)| ≤
@@ -95,26 +106,26 @@ def IsEig [DecidableEq V] (p : I) (ε : ℝ) : Prop :=
 
 variable {G} {p : I} {ε ε' : ℝ}
 
-/-- The defining inequality of `SimpleGraph.IsDisc`. -/
+/-- The defining inequality of {name}`SimpleGraph.IsDisc`. -/
 theorem isDisc_iff : G.IsDisc p ε ↔ ∀ X Y : Finset V,
     |(#(G.interedges X Y) : ℝ) - p * #X * #Y| ≤ ε * (Fintype.card V : ℝ) ^ 2 := Iff.rfl
 
-/-- The defining inequality of `SimpleGraph.IsDiscSelf`. -/
+/-- The defining inequality of {name}`SimpleGraph.IsDiscSelf`. -/
 theorem isDiscSelf_iff : G.IsDiscSelf p ε ↔ ∀ X : Finset V,
     |(#(G.interedges X X) : ℝ) - p * #X ^ 2| ≤ ε * (Fintype.card V : ℝ) ^ 2 := Iff.rfl
 
-/-- The defining inequality of `SimpleGraph.IsCodeg`. -/
+/-- The defining inequality of {name}`SimpleGraph.IsCodeg`. -/
 theorem isCodeg_iff [DecidableEq V] : G.IsCodeg p ε ↔
     ∑ u, ∑ v, |(#(G.neighborFinset u ∩ G.neighborFinset v) : ℝ) - (p : ℝ) ^ 2 * Fintype.card V|
       ≤ ε * (Fintype.card V : ℝ) ^ 3 := Iff.rfl
 
-/-- The defining inequality of `SimpleGraph.IsEig`. -/
+/-- The defining inequality of {name}`SimpleGraph.IsEig`. -/
 theorem isEig_iff [DecidableEq V] : G.IsEig p ε ↔ ∀ i : Fin (Fintype.card V),
     |G.adjEigenvalues i - (if (i : ℕ) = 0 then (p : ℝ) * Fintype.card V else 0)| ≤
       ε * Fintype.card V := Iff.rfl
 
-/-- On a nonempty vertex type, EIG says that the largest adjacency eigenvalue is within `ε n` of
-`p n` and that the nontrivial spectral radius is at most `ε n`. -/
+/-- On a nonempty vertex type, EIG says that the largest adjacency eigenvalue is within
+$`\varepsilon n` of $`p n` and that the nontrivial spectral radius is at most $`\varepsilon n`. -/
 theorem isEig_iff_largestEigenvalue [DecidableEq V] [Nonempty V] :
     G.IsEig p ε ↔ |G.largestEigenvalue - p * Fintype.card V| ≤ ε * Fintype.card V ∧
       G.nontrivialSpectralRadius ≤ ε * Fintype.card V := by
@@ -171,8 +182,8 @@ theorem IsEig.nonneg [DecidableEq V] [Nonempty V] (h : G.IsEig p ε) : 0 ≤ ε 
 theorem IsDisc.isDiscSelf (h : G.IsDisc p ε) : G.IsDiscSelf p ε := fun X ↦ by
   simpa only [mul_assoc, sq] using h X X
 
-/-- **DISC′ implies DISC**: if `G` satisfies DISC′ with density `p` and tolerance `ε`, then it
-satisfies DISC with density `p` and tolerance `2ε`. -/
+/-- *DISC′ implies DISC*: if {lean}`G` satisfies DISC′ with density {lean}`p` and tolerance
+{lean}`ε`, then it satisfies DISC with density {lean}`p` and tolerance $`2\varepsilon`. -/
 theorem IsDiscSelf.isDisc (h : G.IsDiscSelf p ε) : G.IsDisc p (2 * ε) := by
   classical
   intro X Y
@@ -204,9 +215,10 @@ theorem IsDiscSelf.isDisc (h : G.IsDiscSelf p ε) : G.IsDisc p (2 * ε) := by
   rw [abs_le]
   constructor <;> linarith
 
-/-- DISC fixes the edge density: if `G` satisfies DISC with density `p` and tolerance `ε` on a
-nonempty vertex type, then the edge density `t(K₂, G) = homDensityFin ⊤ G` satisfies
-`|t(K₂, G) - p| ≤ ε`. -/
+/-- DISC fixes the edge density: if {lean}`G` satisfies DISC with density {lean}`p` and tolerance
+{lean}`ε` on a nonempty vertex type, then the edge density $`t(K_2, G)`, given by
+{name}`TauCeti.DenseGraphLimits.homDensityFin` applied to $`\top` and $`G` satisfies
+$`|t(K_2, G) - p| \le \varepsilon`. -/
 theorem IsDisc.abs_homDensityFin_top_sub_le [Nonempty V] (h : G.IsDisc p ε) :
     |homDensityFin (⊤ : SimpleGraph (Fin 2)) G - p| ≤ ε := by
   have hn : (0 : ℝ) < (Fintype.card V : ℝ) ^ 2 := by positivity
@@ -221,7 +233,7 @@ theorem IsDisc.abs_homDensityFin_top_sub_le [Nonempty V] (h : G.IsDisc p ε) :
 
 section Top
 
-/-- For a positive `n`, the inequality `n ≤ ε n²` says `1 / n ≤ ε`. -/
+/-- For a positive $`n`, the inequality $`n \le \varepsilon n^2` says $`1 / n \le \varepsilon`. -/
 private theorem le_mul_sq_iff_inv_le [Nonempty V] :
     (Fintype.card V : ℝ) ≤ ε * (Fintype.card V : ℝ) ^ 2 ↔ (Fintype.card V : ℝ)⁻¹ ≤ ε := by
   have hn : (0 : ℝ) < Fintype.card V := Nat.cast_pos.2 Fintype.card_pos
@@ -230,15 +242,15 @@ private theorem le_mul_sq_iff_inv_le [Nonempty V] :
 variable [DecidableEq V]
 
 omit [Fintype V] in
-/-- In the complete graph at density `1`, the DISC deviation of `(X, Y)` is `|X ∩ Y|`. -/
+/-- In the complete graph at density $`1`, the DISC deviation of $`(X, Y)` is $`|X \cap Y|`. -/
 private theorem abs_card_interedges_top_sub (X Y : Finset V) :
     |(#((⊤ : SimpleGraph V).interedges X Y) : ℝ) - ((1 : I) : ℝ) * #X * #Y| = #(X ∩ Y) := by
   have h : (#((⊤ : SimpleGraph V).interedges X Y) : ℝ) + #(X ∩ Y) = #X * #Y := by
     exact_mod_cast card_interedges_top_add_card_inter X Y
   rw [Set.Icc.coe_one, one_mul, ← h, sub_add_cancel_left, abs_neg, Nat.abs_cast]
 
-/-- The complete graph on `n ≥ 1` vertices satisfies DISC with density `1` exactly for the
-tolerances `ε ≥ 1 / n`, the deviation at `X = Y = V`. -/
+/-- The complete graph on $`n \ge 1` vertices satisfies DISC with density $`1` exactly for the
+tolerances $`\varepsilon \ge 1 / n`, the deviation at $`X = Y = V`. -/
 theorem isDisc_top_one_iff [Nonempty V] :
     (⊤ : SimpleGraph V).IsDisc 1 ε ↔ (Fintype.card V : ℝ)⁻¹ ≤ ε := by
   rw [← le_mul_sq_iff_inv_le]
@@ -248,8 +260,8 @@ theorem isDisc_top_one_iff [Nonempty V] :
   · rw [abs_card_interedges_top_sub]
     exact (Nat.cast_le.2 (card_le_univ _)).trans h
 
-/-- The complete graph on `n ≥ 1` vertices satisfies DISC′ with density `1` exactly for the
-tolerances `ε ≥ 1 / n`, the deviation at `X = V`. -/
+/-- The complete graph on $`n \ge 1` vertices satisfies DISC′ with density $`1` exactly for the
+tolerances $`\varepsilon \ge 1 / n`, the deviation at $`X = V`. -/
 theorem isDiscSelf_top_one_iff [Nonempty V] :
     (⊤ : SimpleGraph V).IsDiscSelf 1 ε ↔ (Fintype.card V : ℝ)⁻¹ ≤ ε := by
   have hX (X : Finset V) :
@@ -262,8 +274,8 @@ theorem isDiscSelf_top_one_iff [Nonempty V] :
   · rw [hX]
     exact (Nat.cast_le.2 (card_le_univ _)).trans h
 
-/-- In the complete graph at density `1`, the codegree deviations sum to `n (2n - 1)`: the
-codegree of `u` and `v` is `n - |{u, v}|`. -/
+/-- In the complete graph at density $`1`, the codegree deviations sum to $`n(2n - 1)`: the
+codegree of $`u` and $`v` is $`n - |\{u, v\}|`. -/
 private theorem sum_sum_abs_card_inter_neighborFinset_top :
     ∑ u, ∑ v, |(#((⊤ : SimpleGraph V).neighborFinset u ∩ (⊤ : SimpleGraph V).neighborFinset v) :
       ℝ) - ((1 : I) : ℝ) ^ 2 * Fintype.card V| =
@@ -288,8 +300,9 @@ private theorem sum_sum_abs_card_inter_neighborFinset_top :
   simp [sum_sub_distrib]
   ring
 
-/-- The complete graph on `n ≥ 1` vertices satisfies CODEG with density `1` exactly for the
-tolerances `ε ≥ (2n - 1) / n²`: each diagonal pair deviates by `1`, each other pair by `2`. -/
+/-- The complete graph on $`n \ge 1` vertices satisfies CODEG with density $`1` exactly for the
+tolerances $`\varepsilon \ge (2n - 1) / n^2`: each diagonal pair deviates by $`1`, each other pair
+by $`2`. -/
 theorem isCodeg_top_one_iff [Nonempty V] :
     (⊤ : SimpleGraph V).IsCodeg 1 ε ↔
       (2 * Fintype.card V - 1) / (Fintype.card V : ℝ) ^ 2 ≤ ε := by
@@ -298,8 +311,8 @@ theorem isCodeg_top_one_iff [Nonempty V] :
     show ε * (Fintype.card V : ℝ) ^ 3 = Fintype.card V * (ε * Fintype.card V ^ 2) by ring,
     mul_le_mul_iff_right₀ hn]
 
-/-- The complete graph on `n ≥ 1` vertices satisfies EIG with density `1` exactly for the
-tolerances `ε ≥ 1 / n`: its sorted adjacency spectrum is `n - 1, -1, …, -1`. -/
+/-- The complete graph on $`n \ge 1` vertices satisfies EIG with density $`1` exactly for the
+tolerances $`\varepsilon \ge 1 / n`: its sorted adjacency spectrum is $`n - 1, -1, \ldots, -1`. -/
 theorem isEig_top_one_iff [Nonempty V] :
     (⊤ : SimpleGraph V).IsEig 1 ε ↔ (Fintype.card V : ℝ)⁻¹ ≤ ε := by
   have hn : (0 : ℝ) < Fintype.card V := Nat.cast_pos.2 Fintype.card_pos

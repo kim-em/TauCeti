@@ -6,35 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension witnesses and witness counts
 
-An *extension request* in a simple graph `G` is a pair `(s, t)` of finite vertex sets; a vertex
-`x` witnesses it when `x ∉ t`, `x` is adjacent to every vertex of `s` and to no vertex of `t`.
-Since `G` is loopless, such a vertex also lies outside `s`. This is the witness condition in
-`SimpleGraph.HasExtensionProperty` and `SimpleGraph.HasExtensionPropertyUpTo`, which say that
-every disjoint request (of bounded size, for the latter) has a witness.
+An _extension request_ in a simple graph $`G` is a pair $`(s, t)` of finite vertex sets; a vertex
+$`x` witnesses it when $`x \notin t`, $`x` is adjacent to every vertex of $`s` and to no vertex of
+$`t`. Since $`G` is loopless, such a vertex also lies outside $`s`. This is the witness condition in
+{name}`SimpleGraph.HasExtensionProperty` and {name}`SimpleGraph.HasExtensionPropertyUpTo`, which say
+that every disjoint request (of bounded size, for the latter) has a witness.
 
-For a finite candidate set `c`, `SimpleGraph.witnessCount G s t c` counts the witnesses in `c`.
-In the binomial random graph, the witness indicators of the vertices of a candidate set disjoint
-from `s ∪ t` read disjoint sets of pairs, so this count has a binomial law; that law bounds the
-probability that a random graph fails a bounded extension property.
+For a finite candidate set $`c`, {forward_lean}`SimpleGraph.witnessCount G s t c` counts the
+witnesses in $`c`. In the binomial random graph, the witness indicators of the vertices of a
+candidate set disjoint from $`s \cup t` read disjoint sets of pairs, so this count has a binomial
+law; that law bounds the probability that a random graph fails a bounded extension property.
 
 ## Main definitions
 
-* `SimpleGraph.IsExtensionWitness G s t x`: the vertex `x` witnesses the request `(s, t)` in `G`.
-* `SimpleGraph.witnessCount G s t c`: the number of witnesses of `(s, t)` in the finite set `c`.
+* {forward_lean}`SimpleGraph.IsExtensionWitness G s t x`: the vertex $`x` witnesses the request
+  $`(s, t)` in $`G`.
+* {forward_lean}`SimpleGraph.witnessCount G s t c`: the number of witnesses of $`(s, t)` in the
+  finite set $`c`.
 
 ## Main results
 
-* `SimpleGraph.hasExtensionPropertyUpTo_iff_exists_isExtensionWitness` and
-  `SimpleGraph.hasExtensionProperty_iff_exists_isExtensionWitness`: the (bounded) extension
+* {forward}`SimpleGraph.hasExtensionPropertyUpTo_iff_exists_isExtensionWitness` and
+  {forward}`SimpleGraph.hasExtensionProperty_iff_exists_isExtensionWitness`: the (bounded) extension
   property asks for a witness of every disjoint request.
-* `SimpleGraph.witnessCount_eq_zero_iff`: the count vanishes exactly when no candidate is a
+* {forward}`SimpleGraph.witnessCount_eq_zero_iff`: the count vanishes exactly when no candidate is a
   witness.
-* `SimpleGraph.witnessCount_mono` and `SimpleGraph.witnessCount_union_of_disjoint`: the count is
-  monotone in the candidate set and additive over disjoint candidate sets.
+* {forward}`SimpleGraph.witnessCount_mono` and
+  {forward}`SimpleGraph.witnessCount_union_of_disjoint`: the count is monotone in the candidate set
+  and additive over disjoint candidate sets.
 -/
 
 public section
@@ -45,9 +51,10 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {s t c c' : Finset V} {x : V}
 
-/-- The vertex `x` is an *extension witness* for the request `(s, t)` in `G` when it lies outside
-`t`, is adjacent to every vertex of `s` and to no vertex of `t`. It then also lies outside `s`
-(`SimpleGraph.IsExtensionWitness.notMem_left`), as `G` has no loops. -/
+/-- The vertex {lean}`x` is an _extension witness_ for the request $`(s, t)` in {lean}`G` when it
+lies outside {lean}`t`, is adjacent to every vertex of {lean}`s` and to no vertex of {lean}`t`. It
+then also lies outside {lean}`s` ({forward}`SimpleGraph.IsExtensionWitness.notMem_left`), as
+{lean}`G` has no loops. -/
 def IsExtensionWitness (G : SimpleGraph V) (s t : Finset V) (x : V) : Prop :=
   x ∉ t ∧ (∀ u ∈ s, G.Adj x u) ∧ ∀ w ∈ t, ¬ G.Adj x w
 
@@ -91,16 +98,16 @@ end IsExtensionWitness
 theorem isExtensionWitness_empty_empty : G.IsExtensionWitness ∅ ∅ x := by
   simp [isExtensionWitness_def]
 
-/-- A vertex of `t` witnesses no request with negative part `t`. -/
+/-- A vertex of {lean}`t` witnesses no request with negative part {lean}`t`. -/
 theorem not_isExtensionWitness_of_mem_right (hx : x ∈ t) : ¬ G.IsExtensionWitness s t x :=
   fun h => h.notMem_right hx
 
-/-- A vertex of `s` witnesses no request with positive part `s`. -/
+/-- A vertex of {lean}`s` witnesses no request with positive part {lean}`s`. -/
 theorem not_isExtensionWitness_of_mem_left (hx : x ∈ s) : ¬ G.IsExtensionWitness s t x :=
   fun h => h.notMem_left hx
 
 /-- The bounded extension property asks for a witness of every disjoint request of size at most
-`d`. -/
+{lean}`d`. -/
 theorem hasExtensionPropertyUpTo_iff_exists_isExtensionWitness (d : ℕ) :
     G.HasExtensionPropertyUpTo d ↔
       ∀ s t : Finset V, Disjoint s t → #s + #t ≤ d → ∃ x, G.IsExtensionWitness s t x := by
@@ -112,7 +119,8 @@ theorem hasExtensionProperty_iff_exists_isExtensionWitness :
   simp only [hasExtensionProperty_def, isExtensionWitness_def]
 
 open Classical in
-/-- The number of witnesses of the request `(s, t)` in `G` among the vertices of `c`. -/
+/-- The number of witnesses of the request $`(s, t)` in {lean}`G` among the vertices of {lean}`c`.
+-/
 noncomputable def witnessCount (G : SimpleGraph V) (s t c : Finset V) : ℕ :=
   #{x ∈ c | G.IsExtensionWitness s t x}
 
@@ -140,7 +148,7 @@ theorem witnessCount_eq_zero_iff :
   classical
   rw [witnessCount_eq_card_filter, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
 
-/-- Every candidate of `c` is a witness exactly when the witness count is `#c`. -/
+/-- Every candidate of {lean}`c` is a witness exactly when the witness count is {lean}`#c`. -/
 theorem witnessCount_eq_card_iff :
     G.witnessCount s t c = #c ↔ ∀ x ∈ c, G.IsExtensionWitness s t x := by
   classical

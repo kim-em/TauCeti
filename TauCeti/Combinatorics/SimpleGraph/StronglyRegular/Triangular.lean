@@ -10,42 +10,46 @@ public import TauCeti.Combinatorics.SimpleGraph.Johnson.Basic
 import Mathlib.Tactic.Module
 import TauCeti.Combinatorics.Design.StronglyRegular
 import TauCeti.Data.Set.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular graphs are strongly regular
 
-The triangular graph `T(m)` is the Johnson graph `J(m, 2)` (`TauCeti.johnsonGraph α 2` with
-`|α| = m`): its vertices are the `2`-subsets of an `m`-set, two of them adjacent when they share a
-point. This file proves that it is strongly regular with parameters
-`(m(m - 1)/2, 2(m - 2), m - 2, 4)`.
+The triangular graph $`T(m)` is the Johnson graph $`J(m, 2)` ({name}`TauCeti.johnsonGraph`
+applied to $`\alpha` and $`2`, with $`|\alpha| = m`): its vertices are the $`2`-subsets of an
+$`m`-set, two of them adjacent when they share a point. This file proves that it is strongly
+regular with parameters
+$`(m(m - 1)/2, 2(m - 2), m - 2, 4)`.
 
-A `2`-subset `{a, b}` has the `2(m - 2)` neighbours `{a, z}` and `{b, z}` with `z ∉ {a, b}`; two
-adjacent vertices `{a, b}` and `{a, c}` have the `m - 2` common neighbours `{a, z}` with
-`z ∉ {a, b, c}` and `{b, c}`; two disjoint `2`-subsets have the `4` common neighbours that take one
-point from each.
+A $`2`-subset $`\{a, b\}` has the $`2(m - 2)` neighbours $`\{a, z\}` and $`\{b, z\}` with
+$`z \notin \{a, b\}`; two adjacent vertices $`\{a, b\}` and $`\{a, c\}` have the $`m - 2` common
+neighbours $`\{a, z\}` with $`z \notin \{a, b, c\}` and $`\{b, c\}`; two disjoint $`2`-subsets have
+the $`4` common neighbours that take one point from each.
 
-The parameters use truncated subtraction and hold for every finite `α`. For `m ≤ 3` the graph is
-complete (it has at most three vertices), and the value `μ = 4` is vacuous.
+The parameters use truncated subtraction and hold for every finite $`\alpha`. For $`m \le 3` the
+graph is complete (it has at most three vertices), and the value $`\mu = 4` is vacuous.
 
 ## Main results
 
-* `TauCeti.johnsonGraph_two_isSRGWith`: `T(m)` is strongly regular with parameters
-  `(m(m - 1)/2, 2(m - 2), m - 2, 4)`.
+* {forward}`TauCeti.johnsonGraph_two_isSRGWith`: $`T(m)` is strongly regular with parameters
+  $`(m(m - 1)/2, 2(m - 2), m - 2, 4)`.
 
 ## Implementation notes
 
-Instead of counting common neighbours, the proof views the `2`-subsets of `α` as the blocks of a
-`2`-`(m, 2, 1)` design (`TauCeti.Design.IsTwoDesign`) for `m ≥ 3`. Two distinct blocks meet in
-`0` or `1` points, and `T(m)` is the block graph for intersection size `1`. With `N` the
-incidence matrix and `A` the adjacency matrix, `Nᵀ N = 2 I + A` and the Gram identity give
-`(Nᵀ N)² = (m - 2) Nᵀ N + 4 J`, so `A² = (m - 6) A + (2m - 8) I + 4 J`, the strongly regular
-equation `SimpleGraph.isSRGWith_iff_adjMatrix_sq_eq` for these parameters.
+Instead of counting common neighbours, the proof views the $`2`-subsets of $`\alpha` as the blocks
+of a $`2`-$`(m, 2, 1)` design ({name}`TauCeti.Design.IsTwoDesign`) for $`m \ge 3`. Two distinct
+blocks meet in $`0` or $`1` points, and $`T(m)` is the block graph for intersection size $`1`. With
+$`N` the incidence matrix and $`A` the adjacency matrix, $`N^T N = 2 I + A` and the Gram identity
+give $`(N^T N)^2 = (m - 2) N^T N + 4 J`, so $`A^2 = (m - 6) A + (2m - 8) I + 4 J`, the strongly
+regular equation {name}`SimpleGraph.isSRGWith_iff_adjMatrix_sq_eq` for these parameters.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Section 9.1.1 (x), p. 116.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, Section 1.1.7, p. 4.
 -/
 
@@ -58,8 +62,8 @@ namespace TauCeti
 variable {α : Type*} [DecidableEq α]
 
 omit [DecidableEq α] in
-/-- For `|α| ≥ 3`, the `2`-subsets of `α` are the blocks of a `2`-`(|α|, 2, 1)` design: two
-distinct points lie together in exactly one `2`-subset. -/
+/-- For $`|\alpha| \ge 3`, the $`2`-subsets of {lean}`α` are the blocks of a
+$`2`-$`(|\alpha|, 2, 1)` design: two distinct points lie together in exactly one $`2`-subset. -/
 private theorem isTwoDesign_mem [Fintype α] (hm : 2 < Fintype.card α) :
     Design.IsTwoDesign (fun (p : α) (s : {s : Finset α | s.card = 2}) ↦ p ∈ (s : Finset α))
       (Fintype.card α) 2 1 where
@@ -79,8 +83,9 @@ private theorem isTwoDesign_mem [Fintype α] (hm : 2 < Fintype.card α) :
   lt_card := hm
   pos := one_pos
 
-/-- For `|α| ≥ 3`, the adjacency matrix `A` of `T(m) = J(m, 2)` satisfies the strongly regular
-equation `A² = (ℓ - μ) A + (k - μ) I + μ J` for `(k, ℓ, μ) = (2(m - 2), m - 2, 4)`. -/
+/-- For $`|\alpha| \ge 3`, the adjacency matrix $`A` of $`T(m) = J(m, 2)` satisfies the strongly
+regular equation $`A^2 = (\mathcal{l} - \mu) A + (k - \mu) I + \mu J` for
+$`(k, \mathcal{l}, \mu) = (2(m - 2), m - 2, 4)`. -/
 private theorem adjMatrix_johnsonGraph_two_sq [Fintype α] (hm : 2 < Fintype.card α) :
     (johnsonGraph α 2).adjMatrix ℤ ^ 2 =
       (((Fintype.card α - 2 : ℕ) : ℤ) - (4 : ℕ)) • (johnsonGraph α 2).adjMatrix ℤ +
@@ -119,9 +124,9 @@ private theorem adjMatrix_johnsonGraph_two_sq [Fintype α] (hm : 2 < Fintype.car
   push_cast [Nat.cast_sub (by omega : 2 ≤ Fintype.card α)]
   module
 
-/-- **Triangular graphs.** The triangular graph `T(m) = J(m, 2)` on the `2`-subsets of an
-`m`-set is strongly regular with parameters `(m(m - 1)/2, 2(m - 2), m - 2, 4)`, with truncated
-subtraction. For `m ≤ 3` it is complete and `μ = 4` is vacuous. -/
+/-- *Triangular graphs.* The triangular graph $`T(m) = J(m, 2)` on the $`2`-subsets of an
+$`m`-set is strongly regular with parameters $`(m(m - 1)/2, 2(m - 2), m - 2, 4)`, with truncated
+subtraction. For $`m \le 3` it is complete and $`\mu = 4` is vacuous. -/
 theorem johnsonGraph_two_isSRGWith (α : Type*) [Fintype α] [DecidableEq α] :
     (johnsonGraph α 2).IsSRGWith ((Fintype.card α).choose 2) (2 * (Fintype.card α - 2))
       (Fintype.card α - 2) 4 := by

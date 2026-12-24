@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Young.StandardTableau.Order
 public import TauCeti.Combinatorics.Young.StandardTableau.Reading
 
+set_option doc.verso true
+
 /-!
 # Initial diagrams of column-reading tableaux
 

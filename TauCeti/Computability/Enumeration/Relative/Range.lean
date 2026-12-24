@@ -11,6 +11,8 @@ public import TauCeti.Computability.Hierarchy.One
 import TauCeti.Computability.SingleOracle.Staged.Search
 import TauCeti.Data.PFun.Basic
 
+set_option doc.verso true
+
 /-!
 # Total and injective ranges relative to an oracle
 
@@ -19,7 +21,7 @@ The range program tests a single bounded computation on each input, using the
 known member when that test fails.
 
 For an injective enumeration, we serialize the domain stages and compile
-the search `TauCeti.Enumeration.entryAt` for an element at a specified discovery
+the search {name}`TauCeti.Enumeration.entryAt` for an element at a specified discovery
 position. The search works also for finite domains, where it is undefined after
 the final entry. Both index transformations are primitive recursive and work
 uniformly for every total oracle.
@@ -29,7 +31,7 @@ This gives the total-range and injective total-range characterizations of relati
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter II.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter II.1.
 -/
 
 public section
@@ -208,8 +210,8 @@ theorem ran_eval_entryCode_oracle (Z : Set ℕ) (c : Code) :
     (eval Z.oracle c.entryCode).ran = (eval Z.oracle c).Dom := by
   simp only [Set.oracle_eq_indicator, ran_eval_entryCode]
 
-/-- The entry program halts at position `n` exactly when some serialized stage has more than
-`n` entries. -/
+/-- The entry program halts at position {lean}`n` exactly when some serialized stage has more than
+{lean}`n` entries. -/
 theorem dom_eval_entryCode_iff (O : ℕ → ℕ) (c : Code) (n : ℕ) :
     (eval (O : ℕ →. ℕ) c.entryCode n).Dom ↔
       ∃ s, n < (serializedStage (c.domStage fun z => some (O z)) s).card := by

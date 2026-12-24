@@ -13,27 +13,32 @@ import TauCeti.Combinatorics.Words.Necklace
 import TauCeti.Data.List.Commutation
 import TauCeti.Data.List.Rotate
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of Lyndon words
 
-For `n ≥ 1`, the words of length `n` over a finite linearly ordered alphabet are exactly the
-rotations `(ℓ ^ (n / |ℓ|)).rotate i`, over the Lyndon words `ℓ` whose length divides `n` and the
-positions `0 ≤ i < |ℓ|`, each word arising once. Counting both sides gives
+For $`n \ge 1`, the words of length $`n` over a finite linearly ordered alphabet are exactly the
+rotations $`\operatorname{rotate}(\mathcal{l}^{n / |\mathcal{l}|}, i)`, over the Lyndon words
+$`\mathcal{l}` whose length divides $`n` and the positions $`0 \le i < |\mathcal{l}|`, each word
+arising once. Counting both sides gives
 
-`∑_{d ∣ n} d · L(d) = |α| ^ n`,
+$`\sum_{d \mid n} d \cdot L(d) = |\alpha|^n`,
 
-where `L(d)` is the number of Lyndon words of length `d`.
+where $`L(d)` is the number of Lyndon words of length $`d`.
 
 ## Main results
 
-* `List.lyndonRotationEquiv`: the bijection between pairs of a Lyndon word whose length divides
-  `n` and a position in it, and the words of length `n`.
-* `List.sum_divisors_mul_card_isLyndon`: `∑_{d ∣ n} d · L(d) = |α| ^ n` for `n ≥ 1`.
+* {forward}`List.lyndonRotationEquiv`: the bijection between pairs of a Lyndon word whose length
+  divides $`n` and a position in it, and the words of length $`n`.
+* {forward}`List.sum_divisors_mul_card_isLyndon`: $`\sum_{d \mid n} d \cdot L(d) = |\alpha|^n` for
+  $`n \ge 1`.
 
 ## References
 
-* Darij Grinberg and Victor Reiner, *Hopf Algebras in Combinatorics*,
+* Darij Grinberg and Victor Reiner, _Hopf Algebras in Combinatorics_,
   arXiv:1409.8356v7, Exercise 6.1.34(c), (e).
 -/
 
@@ -43,19 +48,20 @@ namespace List
 
 variable {α : Type*} [LinearOrder α]
 
-/-- The Lyndon words of length `d`. -/
+/-- The Lyndon words of length {lean}`d`. -/
 abbrev LyndonOfLength (α : Type*) [LinearOrder α] (d : ℕ) : Type _ :=
   {l : List α // l.length = d ∧ l.IsLyndon}
 
-/-- The power `(ℓ ^ (n / d)).rotate i` of a Lyndon word `ℓ` of length `d ∣ n`, rotated by `i`,
-as a word of length `n`. -/
+/-- The power $`\operatorname{rotate}(\mathcal{l}^{n / d}, i)` of a Lyndon word $`\mathcal{l}` of
+length $`d \mid n`, rotated by $`i`, as a word of length {lean}`n`. -/
 def lyndonRotation (n : ℕ) (p : Σ d : n.divisors, LyndonOfLength α d × Fin d) :
     {w : List α // w.length = n} :=
   ⟨((replicate (n / p.fst) p.snd.fst.val).flatten).rotate p.snd.snd, by
     obtain ⟨⟨d, hd⟩, ⟨l, hl, -⟩, i⟩ := p
     simp [hl, Nat.div_mul_cancel (Nat.dvd_of_mem_divisors hd)]⟩
 
-/-- The word `lyndonRotation n (d, ℓ, i)` is the power `ℓ ^ (n / d)` rotated by `i`. -/
+/-- The word $`\operatorname{lyndonRotation}(n, (d, \mathcal{l}, i))` is the power
+$`\mathcal{l}^{n / d}` rotated by $`i`. -/
 @[simp]
 theorem coe_lyndonRotation (n : ℕ) (p : Σ d : n.divisors, LyndonOfLength α d × Fin d) :
     (lyndonRotation n p : List α) =
@@ -87,7 +93,7 @@ theorem lyndonRotation_injective (n : ℕ) :
     exact Nat.ModEq.eq_of_lt_of_lt hii i.isLt i'.isLt
   rw [Fin.ext hi]
 
-/-- For `n ≠ 0`, every word of length `n` is a rotation of a power of a Lyndon word. -/
+/-- For $`n \ne 0`, every word of length {lean}`n` is a rotation of a power of a Lyndon word. -/
 theorem lyndonRotation_surjective {n : ℕ} (hn : n ≠ 0) :
     Function.Surjective (lyndonRotation (α := α) n) := by
   rintro ⟨w, rfl⟩
@@ -96,22 +102,23 @@ theorem lyndonRotation_surjective {n : ℕ} (hn : n ≠ 0) :
   exact ⟨⟨⟨l.length, Nat.mem_divisors.mpr ⟨hdvd, hn⟩⟩, ⟨l, rfl, hl⟩, ⟨i, hi⟩⟩,
     Subtype.ext hwl.symm⟩
 
-/-- **Words as rotations of powers of Lyndon words.** For `n ≠ 0`, the pairs of a Lyndon word `ℓ`
-whose length `d` divides `n` and a position `i < d` correspond bijectively to the words of
-length `n`, via `(ℓ, i) ↦ (ℓ ^ (n / d)).rotate i`. -/
+/-- *Words as rotations of powers of Lyndon words.* For $`n \ne 0`, the pairs of a Lyndon word
+$`\mathcal{l}` whose length $`d` divides {lean}`n` and a position $`i < d` correspond bijectively to
+the words of length {lean}`n`, via
+$`(\mathcal{l}, i) \mapsto \operatorname{rotate}(\mathcal{l}^{n / d}, i)`. -/
 noncomputable def lyndonRotationEquiv {n : ℕ} (hn : n ≠ 0) :
     (Σ d : n.divisors, LyndonOfLength α d × Fin d) ≃ {w : List α // w.length = n} :=
   Equiv.ofBijective _ ⟨lyndonRotation_injective n, lyndonRotation_surjective hn⟩
 
-/-- The bijection `lyndonRotationEquiv` acts as `lyndonRotation`. -/
+/-- The bijection {name}`lyndonRotationEquiv` acts as {name}`lyndonRotation`. -/
 @[simp]
 theorem lyndonRotationEquiv_apply {n : ℕ} (hn : n ≠ 0)
     (p : Σ d : n.divisors, LyndonOfLength α d × Fin d) :
     lyndonRotationEquiv hn p = lyndonRotation n p :=
   (rfl)
 
-/-- Words of length `d` given as functions `Fin d → α` that are Lyndon words correspond to
-Lyndon words of length `d`. -/
+/-- Words of length {lean}`d` given as functions {lean}`Fin d → α` that are Lyndon words correspond
+to Lyndon words of length {lean}`d`. -/
 def lyndonOfLengthEquivFun (d : ℕ) :
     {w : Fin d → α // (ofFn w).IsLyndon} ≃ LyndonOfLength α d where
   toFun w := ⟨ofFn w.val, length_ofFn, w.property⟩
@@ -123,13 +130,13 @@ def lyndonOfLengthEquivFun (d : ℕ) :
     simp
   right_inv l := Subtype.ext <| ext_getElem (by simp [l.property.1]) (by simp)
 
-/-- The Lyndon word corresponding to `w : Fin d → α` is `List.ofFn w`. -/
+/-- The Lyndon word corresponding to {lean}`w : Fin d → α` is {forward_lean}`List.ofFn w`. -/
 @[simp]
 theorem coe_lyndonOfLengthEquivFun_apply {d : ℕ} (w : {w : Fin d → α // (ofFn w).IsLyndon}) :
     (lyndonOfLengthEquivFun d w : List α) = ofFn w.val :=
   (rfl)
 
-/-- The function `Fin d → α` corresponding to a Lyndon word of length `d` reads off its
+/-- The function {lean}`Fin d → α` corresponding to a Lyndon word of length {lean}`d` reads off its
 letters. -/
 @[simp]
 theorem lyndonOfLengthEquivFun_symm_apply_apply {d : ℕ} (l : LyndonOfLength α d) (i : Fin d) :
@@ -138,9 +145,9 @@ theorem lyndonOfLengthEquivFun_symm_apply_apply {d : ℕ} (l : LyndonOfLength α
   (rfl)
 
 /-- Over an infinite alphabet there are infinitely many Lyndon words of each positive length.
-In length one every letter is a Lyndon word. In length `m + 1`, fix a letter `a`: either
-infinitely many letters `b > a` give the distinct Lyndon words `aᵐb`, or infinitely many letters
-`b < a` give the Lyndon words `bᵐa`, which are distinct when `m ≥ 1`. -/
+In length one every letter is a Lyndon word. In length $`m + 1`, fix a letter $`a`: either
+infinitely many letters $`b > a` give the distinct Lyndon words $`a^mb`, or infinitely many letters
+$`b < a` give the Lyndon words $`b^ma`, which are distinct when $`m \ge 1`. -/
 theorem infinite_lyndonOfLength [Infinite α] {d : ℕ} (hd : 0 < d) :
     Infinite (LyndonOfLength α d) := by
   obtain ⟨m, rfl⟩ : ∃ m, d = m + 1 := ⟨d - 1, by lia⟩
@@ -170,10 +177,10 @@ theorem infinite_lyndonOfLength [Infinite α] {d : ℕ} (hd : 0 < d) :
         (⟨replicate m a ++ [b.val], by simp, hA b.property m⟩ : LyndonOfLength α (m + 1)))
       fun b b' h ↦ Subtype.ext (by simpa using congrArg Subtype.val h)
 
-/-- **The number of Lyndon words.** For `n ≥ 1`, over a linearly ordered alphabet `α`,
-the numbers `L(d)` of Lyndon words of length `d` satisfy `∑_{d ∣ n} d · L(d) = |α| ^ n`.
-By Möbius inversion this is equivalent to `n · L(n) = ∑_{d ∣ n} μ(d) |α| ^ (n / d)`.
-For an infinite alphabet both sides are `0`, as `Nat.card` is `0` on infinite types. -/
+/-- *The number of Lyndon words.* For $`n \ge 1`, over a linearly ordered alphabet {lean}`α`, the
+numbers $`L(d)` of Lyndon words of length $`d` satisfy $`\sum_{d \mid n} d \cdot L(d) = |\alpha|^n`.
+By Möbius inversion this is equivalent to $`n \cdot L(n) = \sum_{d \mid n} \mu(d) |\alpha|^{n / d}`.
+For an infinite alphabet both sides are $`0`, as {name}`Nat.card` is $`0` on infinite types. -/
 theorem sum_divisors_mul_card_isLyndon {n : ℕ} (hn : 0 < n) :
     ∑ d ∈ n.divisors, d * Nat.card {w : Fin d → α // (ofFn w).IsLyndon} =
       Nat.card α ^ n := by

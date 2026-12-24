@@ -7,58 +7,65 @@ module
 
 public import TauCeti.Combinatorics.Tree.LocallyFinite
 public import TauCeti.Combinatorics.Tree.Plane.Address
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite plane trees as locally finite trees, and truncations
 
-A finite plane tree `t` is a locally finite plane tree through its degree function
-`t.degreeAt`, which is canonical. Conversely, a locally finite tree `T` is cut down to a finite
-plane tree by keeping its vertices of depth at most `h`: this is the truncation
-`T.truncate h`, the restriction `r_h` of Abraham–Delmas. The truncations describe the local
-topology of `TauCeti.LocallyFiniteTree` and give the cylinder events of the
-Bienaymé–Galton–Watson tree: whether two trees have the same truncation at height `h` depends only
-on their degrees at the addresses of length less than `h`.
+A finite plane tree $`t` is a locally finite plane tree through its degree function
+{name}`TauCeti.PlaneTree.degreeAt` of $`t`, which is canonical. Conversely, a locally finite tree
+$`T` is cut down to a finite plane tree by keeping its vertices of depth at most $`h`: this is the
+truncation {forward_lean (ns := TauCeti)}`LocallyFiniteTree.truncate h T`, the restriction $`r_h` of
+Abraham–Delmas. The truncations describe the local topology of {name}`TauCeti.LocallyFiniteTree` and
+give the cylinder events of the Bienaymé–Galton–Watson tree: whether two trees have the same
+truncation at height $`h` depends only on their degrees at the addresses of length less than $`h`.
 
 ## Main definitions
 
-* `TauCeti.PlaneTree.toLocallyFinite`: a plane tree, with its labels forgotten, as the locally
-  finite tree with degree function `t.degreeAt`.
-* `TauCeti.LocallyFiniteTree.truncate h T`: the unlabelled plane tree of the vertices of `T` of
-  depth at most `h`.
-* `TauCeti.LocallyFiniteTree.toPlaneTree?`: the partial inverse of `toLocallyFinite`, defined on
-  the finite trees.
+* {forward}`TauCeti.PlaneTree.toLocallyFinite`: a plane tree, with its labels forgotten, as the
+  locally finite tree with degree function {name}`TauCeti.PlaneTree.degreeAt` of $`t`.
+* {forward_lean}`TauCeti.LocallyFiniteTree.truncate h T`: the unlabelled plane tree of the vertices
+  of $`T` of depth at most $`h`.
+* {forward}`TauCeti.LocallyFiniteTree.toPlaneTree?`: the partial inverse of
+  {forward (full := TauCeti.PlaneTree.toLocallyFinite)}`toLocallyFinite`, defined on the finite
+  trees.
 
 ## Main statements
 
-* `TauCeti.PlaneTree.toLocallyFinite_injective` and `TauCeti.PlaneTree.range_toLocallyFinite`:
-  on unlabelled trees `toLocallyFinite` is injective with range the finite locally finite trees.
-  It preserves vertices, degrees, the number of vertices and the generation sizes.
-* `TauCeti.LocallyFiniteTree.degreeAt_truncate`: the truncation at height `h` has the degrees of
-  `T` at the addresses of length less than `h`, and no other children; its vertices are those of
-  `T` of depth at most `h` (`TauCeti.LocallyFiniteTree.mem_vertices_truncate`).
-* `TauCeti.LocallyFiniteTree.truncate_eq_truncate_iff`: two trees have the same truncation at
-  height `h` exactly when they have the same degrees at the addresses of length less than `h`;
-  `TauCeti.LocallyFiniteTree.truncate_eq_truncate_of_le` lowers the finite cutoff at which two
-  trees have equal truncations;
-  `TauCeti.LocallyFiniteTree.truncate_eq_of_val_eq_on_isVertex` shows that agreement at the
+* {forward}`TauCeti.PlaneTree.toLocallyFinite_injective` and
+  {forward}`TauCeti.PlaneTree.range_toLocallyFinite`: on unlabelled trees
+  {forward (full := TauCeti.PlaneTree.toLocallyFinite)}`toLocallyFinite` is injective with range the
+  finite locally finite trees. It preserves vertices, degrees, the number of vertices and the
+  generation sizes.
+* {forward}`TauCeti.LocallyFiniteTree.degreeAt_truncate`: the truncation at height $`h` has the
+  degrees of $`T` at the addresses of length less than $`h`, and no other children; its vertices are
+  those of $`T` of depth at most $`h` ({forward}`TauCeti.LocallyFiniteTree.mem_vertices_truncate`).
+* {forward}`TauCeti.LocallyFiniteTree.truncate_eq_truncate_iff`: two trees have the same truncation
+  at height $`h` exactly when they have the same degrees at the addresses of length less than $`h`;
+  {forward}`TauCeti.LocallyFiniteTree.truncate_eq_truncate_of_le` lowers the finite cutoff at which
+  two trees have equal truncations;
+  {forward}`TauCeti.LocallyFiniteTree.truncate_eq_of_val_eq_on_isVertex` shows that agreement at the
   reached vertices suffices. Trees with the same truncations at every height are equal
-  (`TauCeti.LocallyFiniteTree.eq_of_forall_truncate_eq`), and
-  `TauCeti.LocallyFiniteTree.truncate_eq_iff` describes the trees with a given truncation.
-  Pruning a degree function `d` gives truncation `t` at height `h` exactly when `t` has height
-  at most `h` and `d` has the degrees of `t` at the vertices of `t` of depth less than `h`
-  (`TauCeti.LocallyFiniteTree.truncate_prune_eq_iff`), and the truncation at height
-  `t.height + 1` is `t` only for `t` itself
-  (`TauCeti.LocallyFiniteTree.truncate_height_add_one_eq_iff`).
-* `TauCeti.LocallyFiniteTree.truncate_toLocallyFinite`: truncating a finite plane tree at a
+  ({forward}`TauCeti.LocallyFiniteTree.eq_of_forall_truncate_eq`), and
+  {forward}`TauCeti.LocallyFiniteTree.truncate_eq_iff` describes the trees with a given truncation.
+  Pruning a degree function $`d` gives truncation $`t` at height $`h` exactly when $`t` has height
+  at most $`h` and $`d` has the degrees of $`t` at the vertices of $`t` of depth less than $`h`
+  ({forward}`TauCeti.LocallyFiniteTree.truncate_prune_eq_iff`), and the truncation at height
+  {forward_lean (ns := TauCeti)}`PlaneTree.height t + 1` is $`t` only for $`t` itself
+  ({forward}`TauCeti.LocallyFiniteTree.truncate_height_add_one_eq_iff`).
+* {forward}`TauCeti.LocallyFiniteTree.truncate_toLocallyFinite`: truncating a finite plane tree at a
   height at least its own gives it back.
-* `TauCeti.LocallyFiniteTree.toPlaneTree?_eq_some_iff`: `toPlaneTree?` inverts
-  `toLocallyFinite`.
+* {forward}`TauCeti.LocallyFiniteTree.toPlaneTree?_eq_some_iff`:
+  {forward (full := TauCeti.LocallyFiniteTree.toPlaneTree?)}`toPlaneTree?` inverts
+  {forward (full := TauCeti.PlaneTree.toLocallyFinite)}`toLocallyFinite`.
 
 ## References
 
-* J. Neveu, *Arbres et processus de Galton–Watson*, Ann. Inst. H. Poincaré Probab. Statist. 22
+* J. Neveu, _Arbres et processus de Galton–Watson_, Ann. Inst. H. Poincaré Probab. Statist. 22
   (1986), §2.
-* R. Abraham, J.-F. Delmas, *An introduction to Galton–Watson trees and their local limits*,
+* R. Abraham, J.-F. Delmas, _An introduction to Galton–Watson trees and their local limits_,
   arXiv:1506.05571, §2.1, (8), p. 5.
 -/
 
@@ -89,48 +96,48 @@ theorem isCanonical_degreeAt (t : PlaneTree α) : IsCanonical t.degreeAt :=
       ⟨mem_vertices_of_append_mem (append_singleton_mem_vertices_iff.2 h), h⟩⟩
 
 /-- A finite plane tree, with its labels forgotten, as a locally finite plane tree: its degree
-function `t.degreeAt`. -/
+function {lean}`t.degreeAt`. -/
 def toLocallyFinite (t : PlaneTree α) : LocallyFiniteTree :=
   ⟨t.degreeAt, t.isCanonical_degreeAt⟩
 
-/-- The degree function of `t.toLocallyFinite` is `t.degreeAt`. -/
+/-- The degree function of {lean}`t.toLocallyFinite` is {lean}`t.degreeAt`. -/
 @[simp] theorem val_toLocallyFinite (t : PlaneTree α) : t.toLocallyFinite.val = t.degreeAt := by
   rw [toLocallyFinite]
 
-/-- `t.toLocallyFinite` is the pruning of the degree function of `t`. -/
+/-- {lean}`t.toLocallyFinite` is the pruning of the degree function of {lean}`t`. -/
 theorem prune_degreeAt (t : PlaneTree α) : prune t.degreeAt = t.toLocallyFinite :=
   Subtype.ext (by rw [t.isCanonical_degreeAt.val_prune, val_toLocallyFinite])
 
-/-- The vertices of `t.toLocallyFinite` are the vertices of `t`. -/
+/-- The vertices of {lean}`t.toLocallyFinite` are the vertices of {lean}`t`. -/
 @[simp] theorem isVertex_toLocallyFinite {t : PlaneTree α} {u : List ℕ} :
     t.toLocallyFinite.IsVertex u ↔ u ∈ t.vertices := by
   rw [LocallyFiniteTree.isVertex_iff, val_toLocallyFinite, isAddress_degreeAt]
 
-/-- The root of `t.toLocallyFinite` has as many children as the root of `t`. -/
+/-- The root of {lean}`t.toLocallyFinite` has as many children as the root of {lean}`t`. -/
 @[simp] theorem rootDegree_toLocallyFinite (t : PlaneTree α) :
     t.toLocallyFinite.rootDegree = t.children.length := by
   rw [LocallyFiniteTree.rootDegree_eq, val_toLocallyFinite, degreeAt_nil]
 
-/-- The subtree of `(node a ts).toLocallyFinite` at the child `[j + 1]` of the root is the
-`j`-th tree of `ts`, counting from `0`. -/
+/-- The subtree of {lean}`(node a ts).toLocallyFinite` at the child $`[j + 1]` of the root is the
+{lean}`j`-th tree of {lean}`ts`, counting from $`0`. -/
 theorem child_toLocallyFinite_node (a : α) {ts : PlaneForest α} {j : ℕ} (hj : j < ts.length) :
     (node a ts).toLocallyFinite.child (j + 1) = ts[j].toLocallyFinite := by
   refine Subtype.ext (funext fun u ↦ ?_)
   simp [List.getElem?_eq_getElem hj]
 
-/-- `t.toLocallyFinite` has `t.size` vertices. -/
+/-- {lean}`t.toLocallyFinite` has {lean}`t.size` vertices. -/
 @[simp] theorem vertexCount_toLocallyFinite (t : PlaneTree α) :
     t.toLocallyFinite.vertexCount = t.size := by
   simp only [LocallyFiniteTree.vertexCount_eq_encard, isVertex_toLocallyFinite]
   rw [← List.coe_toFinset, Set.encard_coe_eq_coe_finsetCard,
     List.toFinset_card_of_nodup t.nodup_vertices, length_vertices]
 
-/-- `t.toLocallyFinite` is a finite tree. -/
+/-- {lean}`t.toLocallyFinite` is a finite tree. -/
 @[simp] theorem isFinite_toLocallyFinite (t : PlaneTree α) : t.toLocallyFinite.IsFinite := by
   rw [← LocallyFiniteTree.vertexCount_ne_top_iff, vertexCount_toLocallyFinite]
   exact ENat.natCast_ne_top _
 
-/-- `t.toLocallyFinite` has the generation sizes of `t`. -/
+/-- {lean}`t.toLocallyFinite` has the generation sizes of {lean}`t`. -/
 @[simp] theorem generationSize_toLocallyFinite (t : PlaneTree α) (n : ℕ) :
     t.toLocallyFinite.generationSize n = t.generationSize n := by
   have h : {u : List ℕ | u ∈ t.vertices ∧ u.length = n} =
@@ -140,7 +147,7 @@ theorem child_toLocallyFinite_node (a : α) {ts : PlaneForest α} {j : ℕ} (hj 
   simp only [LocallyFiniteTree.generationSize_eq_ncard, isVertex_toLocallyFinite]
   rw [h, Set.ncard_coe_finset, t.nodup_vertices.card_eq_countP, generationSize_eq_countP]
 
-/-- On unlabelled trees, `toLocallyFinite` is injective. -/
+/-- On unlabelled trees, {name}`toLocallyFinite` is injective. -/
 theorem toLocallyFinite_injective :
     Function.Injective (toLocallyFinite : PlaneTree Unit → LocallyFiniteTree) := by
   intro t s h
@@ -158,26 +165,26 @@ namespace LocallyFiniteTree
 
 /-! ### Truncations -/
 
-/-- The truncation of a locally finite tree at height `h`: the unlabelled plane tree of its
-vertices of depth at most `h`. At height `0` it is the one-vertex tree; at height `h + 1` it is
-the root with the truncations at height `h` of the subtrees of its `rootDegree` children. -/
+/-- The truncation of a locally finite tree at height $`h`: the unlabelled plane tree of its
+vertices of depth at most $`h`. At height $`0` it is the one-vertex tree; at height $`h + 1` it is
+the root with the truncations at height $`h` of the subtrees of its {name}`rootDegree` children. -/
 def truncate : ℕ → LocallyFiniteTree → PlaneTree Unit
   | 0, _ => .leaf ()
   | h + 1, T => .node () (List.ofFn fun j : Fin T.rootDegree ↦ truncate h (T.child ((j : ℕ) + 1)))
 
-/-- The truncation at height `0` is the one-vertex tree. -/
+/-- The truncation at height $`0` is the one-vertex tree. -/
 @[simp] theorem truncate_zero (T : LocallyFiniteTree) : T.truncate 0 = .leaf () := by
   rw [truncate]
 
-/-- The truncation at height `h + 1` is the root with the truncations at height `h` of the
+/-- The truncation at height $`h + 1` is the root with the truncations at height {lean}`h` of the
 subtrees of its children. -/
 theorem truncate_succ (h : ℕ) (T : LocallyFiniteTree) :
     T.truncate (h + 1) =
       .node () (List.ofFn fun j : Fin T.rootDegree ↦ (T.child ((j : ℕ) + 1)).truncate h) := by
   rw [truncate]
 
-/-- The truncation at height `h` has the degrees of `T` at the addresses of length less than `h`,
-and no children elsewhere. -/
+/-- The truncation at height {lean}`h` has the degrees of {lean}`T` at the addresses of length less
+than {lean}`h`, and no children elsewhere. -/
 @[simp] theorem degreeAt_truncate (h : ℕ) (T : LocallyFiniteTree) (u : List ℕ) :
     (T.truncate h).degreeAt u = if u.length < h then T.val u else 0 := by
   induction h generalizing T u with
@@ -192,8 +199,8 @@ and no children elsewhere. -/
       · have : ¬T.IsVertex ((j + 1) :: v) := fun hv ↦ hj (isVertex_cons.1 hv).2.1
         simp [hj, val_eq_zero_of_not_isVertex this]
 
-/-- The vertices of the truncation at height `h` are the vertices of `T` of depth at most
-`h`. -/
+/-- The vertices of the truncation at height {lean}`h` are the vertices of {lean}`T` of depth at
+most {lean}`h`. -/
 @[simp] theorem mem_vertices_truncate {h : ℕ} {T : LocallyFiniteTree} {u : List ℕ} :
     u ∈ (T.truncate h).vertices ↔ T.IsVertex u ∧ u.length ≤ h := by
   induction u using List.reverseRecOn with
@@ -208,13 +215,13 @@ and no children elsewhere. -/
     · simp only [hu, ite_false]
       omega
 
-/-- The truncation at height `h` has height at most `h`. -/
+/-- The truncation at height {lean}`h` has height at most {lean}`h`. -/
 theorem height_truncate_le (h : ℕ) (T : LocallyFiniteTree) : (T.truncate h).height ≤ h := by
   obtain ⟨u, hu, hlen⟩ := (T.truncate h).exists_mem_vertices_length_eq_height
   exact hlen ▸ (mem_vertices_truncate.1 hu).2
 
-/-- The truncation at height `h` has the generation sizes of `T` up to depth `h`, and no vertices
-below. -/
+/-- The truncation at height {lean}`h` has the generation sizes of {lean}`T` up to depth {lean}`h`,
+and no vertices below. -/
 theorem generationSize_truncate (h : ℕ) (T : LocallyFiniteTree) (n : ℕ) :
     (T.truncate h).generationSize n = if n ≤ h then T.generationSize n else 0 := by
   rw [← PlaneTree.generationSize_toLocallyFinite, generationSize_eq_ncard,
@@ -231,8 +238,8 @@ theorem generationSize_truncate (h : ℕ) (T : LocallyFiniteTree) (n : ℕ) :
     simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     grind
 
-/-- Two trees have the same truncation at height `h` exactly when they have the same degrees at
-the addresses of length less than `h`. -/
+/-- Two trees have the same truncation at height {lean}`h` exactly when they have the same degrees
+at the addresses of length less than {lean}`h`. -/
 theorem truncate_eq_truncate_iff {h : ℕ} {T T' : LocallyFiniteTree} :
     T.truncate h = T'.truncate h ↔ ∀ u : List ℕ, u.length < h → T.val u = T'.val u := by
   constructor
@@ -245,16 +252,16 @@ theorem truncate_eq_truncate_iff {h : ℕ} {T T' : LocallyFiniteTree} :
     · exact heq u hu
     · rfl
 
-/-- If `T.truncate k = S.truncate k` (`he`) and `h ≤ k` (`hk`), then the truncations of `T` and
-`S` also agree at the lower finite cutoff `h`. -/
+/-- If {lean}`T.truncate k = S.truncate k` ({lean}`he`) and $`h \le k` ({lean}`hk`), then the
+truncations of {lean}`T` and {lean}`S` also agree at the lower finite cutoff {lean}`h`. -/
 theorem truncate_eq_truncate_of_le {T S : LocallyFiniteTree} {h k : ℕ}
     (hk : h ≤ k) (he : T.truncate k = S.truncate k) : T.truncate h = S.truncate h := by
   rw [truncate_eq_truncate_iff] at he ⊢
   exact fun u hu ↦ he u (lt_of_lt_of_le hu hk)
 
-/-- If `T` and `S` assign the same degree to every vertex of `S` of depth less than `h`, then
-their truncations at height `h` agree. Thus only values at reached addresses of depth below the
-cutoff matter; values at unreached addresses are irrelevant. -/
+/-- If {lean}`T` and {lean}`S` assign the same degree to every vertex of {lean}`S` of depth less
+than {lean}`h`, then their truncations at height {lean}`h` agree. Thus only values at reached
+addresses of depth below the cutoff matter; values at unreached addresses are irrelevant. -/
 theorem truncate_eq_of_val_eq_on_isVertex {T S : LocallyFiniteTree} {h : ℕ}
     (heq : ∀ u, S.IsVertex u → u.length < h → T.val u = S.val u) :
     T.truncate h = S.truncate h := by
@@ -283,8 +290,8 @@ theorem eq_of_forall_truncate_eq {T T' : LocallyFiniteTree}
     (h : ∀ n, T.truncate n = T'.truncate n) : T = T' :=
   Subtype.ext (funext fun u ↦ truncate_eq_truncate_iff.1 (h (u.length + 1)) u (Nat.lt_succ_self _))
 
-/-- Truncating the truncation at height `k` at height `h` gives the truncation at height
-`min h k`. -/
+/-- Truncating the truncation at height {lean}`k` at height {lean}`h` gives the truncation at height
+{lean}`min h k`. -/
 @[simp] theorem truncate_toLocallyFinite_truncate (h k : ℕ) (T : LocallyFiniteTree) :
     (T.truncate k).toLocallyFinite.truncate h = T.truncate (min h k) := by
   refine PlaneTree.degreeAt_injective (funext fun u ↦ ?_)
@@ -300,8 +307,9 @@ theorem truncate_toLocallyFinite {t : PlaneTree Unit} {h : ℕ} (ht : t.height �
   · rfl
   · exact (PlaneTree.degreeAt_eq_zero_of_height_le_length (by omega)).symm
 
-/-- A tree has truncation `t` at height `h` exactly when `t` has height at most `h` and the degrees
-of `T` and `t` agree at the addresses of length less than `h`. -/
+/-- A tree has truncation {lean}`t` at height {lean}`h` exactly when {lean}`t` has height at most
+{lean}`h` and the degrees of {lean}`T` and {lean}`t` agree at the addresses of length less than
+{lean}`h`. -/
 theorem truncate_eq_iff {h : ℕ} {T : LocallyFiniteTree} {t : PlaneTree Unit} :
     T.truncate h = t ↔ t.height ≤ h ∧ ∀ u : List ℕ, u.length < h → T.val u = t.degreeAt u := by
   constructor
@@ -311,10 +319,10 @@ theorem truncate_eq_iff {h : ℕ} {T : LocallyFiniteTree} {t : PlaneTree Unit} :
     rw [← truncate_toLocallyFinite ht, truncate_eq_truncate_iff]
     simpa using hu
 
-/-- Pruning `d` gives a tree with truncation `t` at height `h` exactly when `t` has height at most
-`h` and `d` gives the degrees of `t` at the vertices of `t` of depth less than `h`. The values of
-`d` at all other addresses are irrelevant, so the event is a cylinder over finitely many
-coordinates of `d`. -/
+/-- Pruning {lean}`d` gives a tree with truncation {lean}`t` at height {lean}`h` exactly when
+{lean}`t` has height at most {lean}`h` and {lean}`d` gives the degrees of {lean}`t` at the vertices
+of {lean}`t` of depth less than {lean}`h`. The values of {lean}`d` at all other addresses are
+irrelevant, so the event is a cylinder over finitely many coordinates of {lean}`d`. -/
 theorem truncate_prune_eq_iff {d : List ℕ → ℕ} {h : ℕ} {t : PlaneTree Unit} :
     (prune d).truncate h = t ↔
       t.height ≤ h ∧ ∀ u ∈ t.vertices, u.length < h → d u = t.degreeAt u := by
@@ -339,8 +347,8 @@ theorem truncate_prune_eq_iff {d : List ℕ → ℕ} {h : ℕ} {t : PlaneTree Un
     rw [PlaneTree.isVertex_toLocallyFinite] at hu
     simp [hadd u hu hlen.le, hd u hu hlen]
 
-/-- If generation `n` of `T` is empty, the truncation at height `n` is `T` itself, as a finite
-plane tree. -/
+/-- If generation {lean}`n` of {lean}`T` is empty, the truncation at height {lean}`n` is {lean}`T`
+itself, as a finite plane tree. -/
 theorem toLocallyFinite_truncate_of_generationSize_eq_zero {T : LocallyFiniteTree} {n : ℕ}
     (hn : T.generationSize n = 0) : (T.truncate n).toLocallyFinite = T := by
   refine Subtype.ext (funext fun u ↦ ?_)
@@ -350,9 +358,10 @@ theorem toLocallyFinite_truncate_of_generationSize_eq_zero {T : LocallyFiniteTre
   · refine (val_eq_zero_of_not_isVertex fun hv ↦ ?_).symm
     exact generationSize_eq_zero_iff.1 (generationSize_eq_zero_of_le (not_lt.1 hu) hn) u hv rfl
 
-/-- A tree has truncation `t` at the height `t.height + 1` exactly when it is `t`: the degrees at
-depth `t.height` are then those of `t`, all zero, so no vertex lies deeper. The height `t.height`
-itself does not suffice, since it leaves the degrees at depth `t.height` free. -/
+/-- A tree has truncation {lean}`t` at the height {lean}`t.height + 1` exactly when it is {lean}`t`:
+the degrees at depth {lean}`t.height` are then those of {lean}`t`, all zero, so no vertex lies
+deeper. The height {lean}`t.height` itself does not suffice, since it leaves the degrees at depth
+{lean}`t.height` free. -/
 @[simp]
 theorem truncate_height_add_one_eq_iff {T : LocallyFiniteTree} {t : PlaneTree Unit} :
     T.truncate (t.height + 1) = t ↔ T = t.toLocallyFinite := by
@@ -381,20 +390,23 @@ theorem PlaneTree.range_toLocallyFinite :
 
 namespace LocallyFiniteTree
 
-/-! ### The partial inverse of `toLocallyFinite` -/
+/-! ### The partial inverse of
+{forward (full := TauCeti.PlaneTree.toLocallyFinite)}`toLocallyFinite` -/
 
-/-- The finite plane tree of a locally finite tree, when the tree is finite, and `none` for an
-infinite tree: the partial inverse `Function.partialInv` of the injective map
-`PlaneTree.toLocallyFinite`. -/
+/-- The finite plane tree of a locally finite tree, when the tree is finite, and {name}`none` for an
+infinite tree: the partial inverse {name}`Function.partialInv` of the injective map
+{name}`PlaneTree.toLocallyFinite`. -/
 noncomputable def toPlaneTree? : LocallyFiniteTree → Option (PlaneTree Unit) :=
   Function.partialInv PlaneTree.toLocallyFinite
 
-/-- `toPlaneTree?` inverts `toLocallyFinite`: it returns `t` exactly on `t.toLocallyFinite`. -/
+/-- {name}`toPlaneTree?` inverts
+{name (full := TauCeti.PlaneTree.toLocallyFinite)}`toLocallyFinite`: it returns {lean}`t` exactly on
+{lean}`t.toLocallyFinite`. -/
 theorem toPlaneTree?_eq_some_iff {T : LocallyFiniteTree} {t : PlaneTree Unit} :
     T.toPlaneTree? = some t ↔ t.toLocallyFinite = T :=
   PlaneTree.toLocallyFinite_injective.isPartialInv t T
 
-/-- `toPlaneTree?` is `none` exactly on the infinite trees. -/
+/-- {name}`toPlaneTree?` is {name}`none` exactly on the infinite trees. -/
 theorem toPlaneTree?_eq_none_iff {T : LocallyFiniteTree} :
     T.toPlaneTree? = none ↔ ¬T.IsFinite := by
   rw [← not_iff_not, ← ne_eq, Option.ne_none_iff_exists', not_not]

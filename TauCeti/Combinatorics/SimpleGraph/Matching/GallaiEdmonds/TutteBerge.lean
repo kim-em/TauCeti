@@ -12,41 +12,45 @@ import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.Combinatorics.SimpleGraph.Maps
 import TauCeti.Combinatorics.SimpleGraph.Matching.GallaiEdmonds.FactorCritical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gallai–Edmonds set `A` attains the Tutte–Berge formula
+# The Gallai–Edmonds set $`A` attains the Tutte–Berge formula
 
-For a finite graph `G` on `n` vertices, the Tutte–Berge formula bounds the matching number by
-`2 ν(G) + o(G − U) ≤ n + |U|` for every set `U` of vertices, where `o(G − U)` is the number of odd
-components left when `U` is deleted, and some `U` attains equality. The Gallai–Edmonds
-decomposition names such a set: `U = A(G)`, the vertices outside `D(G)` with a neighbour in `D(G)`
-(`SimpleGraph.two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA`). This is the
-Tutte–Berge part of the Gallai–Edmonds structure theorem; the factor-critical components of `D(G)`
-and the matching on `C(G)` are in the sibling files `GallaiEdmonds/FactorCritical.lean` and
-`GallaiEdmonds/PerfectMatching.lean`.
+For a finite graph $`G` on $`n` vertices, the Tutte–Berge formula bounds the matching number by
+$`2 \nu(G) + o(G - U) \le n + |U|` for every set $`U` of vertices, where $`o(G - U)` is the number
+of odd components left when $`U` is deleted, and some $`U` attains equality. The Gallai–Edmonds
+decomposition names such a set: $`U = A(G)`, the vertices outside $`D(G)` with a neighbour in
+$`D(G)` ({forward}`SimpleGraph.two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA`). This is
+the Tutte–Berge part of the Gallai–Edmonds structure theorem; the factor-critical components of
+$`D(G)` and the matching on $`C(G)` are in the sibling files
+{module}`TauCeti.Combinatorics.SimpleGraph.Matching.GallaiEdmonds.FactorCritical` and
+{module -checked}`TauCeti.Combinatorics.SimpleGraph.Matching.GallaiEdmonds.PerfectMatching`.
 
-The proof is by induction on `|A(G)|`, deleting the edges at one vertex `a ∈ A(G)` at a time.
+The proof is by induction on $`|A(G)|`, deleting the edges at one vertex $`a \in A(G)` at a time.
 
-* By the stability lemma, deleting the edges at `a` lowers `ν` by one and removes `a` from `A`,
-  while the isolated vertex `a` becomes a new odd component
-  (`SimpleGraph.numOddComponents_deleteIncidenceSet_sdiff_singleton`). Both sides of the equality
-  drop by one.
-* When `A(G)` is empty, no edge leaves `D(G)`, so each component meeting `D(G)` lies in `D(G)`. By
-  Gallai's lemma such a component is factor-critical, hence odd, and a maximum matching misses at
-  most one of its vertices. So a maximum matching misses at most `o(G)` vertices, which is the
-  missing inequality `n ≤ 2 ν(G) + o(G)`.
+* By the stability lemma, deleting the edges at $`a` lowers $`\nu` by one and removes $`a` from
+  $`A`, while the isolated vertex $`a` becomes a new odd component
+  ({name}`SimpleGraph.numOddComponents_deleteIncidenceSet_sdiff_singleton`). Both sides of the
+  equality drop by one.
+* When $`A(G)` is empty, no edge leaves $`D(G)`, so each component meeting $`D(G)` lies in $`D(G)`.
+  By Gallai's lemma such a component is factor-critical, hence odd, and a maximum matching misses at
+  most one of its vertices. So a maximum matching misses at most $`o(G)` vertices, which is the
+  missing inequality $`n \le 2 \nu(G) + o(G)`.
 
 ## Main results
 
-* `SimpleGraph.two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA`: on a finite vertex type,
-  `2 ν(G) + o(G − A(G)) = n + |A(G)|`.
+* {forward}`SimpleGraph.two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA`: on a finite vertex
+  type, $`2 \nu(G) + o(G - A(G)) = n + |A(G)|`.
 
 ## References
 
-* T. Gallai, *Maximale Systeme unabhängiger Kanten*, Magyar Tud. Akad. Mat. Kutató Int. Közl. 9
+* T. Gallai, _Maximale Systeme unabhängiger Kanten_, Magyar Tud. Akad. Mat. Kutató Int. Közl. 9
   (1964), 401–413.
-* J. Edmonds, *Paths, trees, and flowers*, Canad. J. Math. 17 (1965), 449–467.
-* M. X. Goemans, *Advanced Combinatorial Optimization*, MIT course 18.438, Lecture 3 (2009),
+* J. Edmonds, _Paths, trees, and flowers_, Canad. J. Math. 17 (1965), 449–467.
+* M. X. Goemans, _Advanced Combinatorial Optimization_, MIT course 18.438, Lecture 3 (2009),
   Theorem 2, p. 3-2, for the statement.
 -/
 
@@ -58,18 +62,18 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {u v w : V}
 
-/-! ### Graphs with `A(G)` empty -/
+/-! ### Graphs with $`A(G)` empty -/
 
 section EmptyA
 
-/-- If `A(G)` is empty, every neighbour of a vertex of `D(G)` lies in `D(G)`. -/
+/-- If $`A(G)` is empty, every neighbour of a vertex of $`D(G)` lies in $`D(G)`. -/
 private lemma mem_gallaiEdmondsD_of_adj (hA : G.gallaiEdmondsA = ∅) (hv : v ∈ G.gallaiEdmondsD)
     (hvw : G.Adj v w) : w ∈ G.gallaiEdmondsD := by
   by_contra hw
   have hwA : w ∈ G.gallaiEdmondsA := mem_gallaiEdmondsA_iff.mpr ⟨hw, v, hv, hvw.symm⟩
   simp [hA] at hwA
 
-/-- If `A(G)` is empty, the component of a vertex of `D(G)` lies in `D(G)`. -/
+/-- If $`A(G)` is empty, the component of a vertex of $`D(G)` lies in $`D(G)`. -/
 private lemma supp_subset_gallaiEdmondsD (hA : G.gallaiEdmondsA = ∅)
     (hv : v ∈ G.gallaiEdmondsD) : (G.connectedComponentMk v).supp ⊆ G.gallaiEdmondsD := by
   intro x hx
@@ -80,14 +84,14 @@ private lemma supp_subset_gallaiEdmondsD (hA : G.gallaiEdmondsA = ∅)
 
 variable [Finite V]
 
-/-- If `A(G)` is empty, the component of a vertex of `D(G)` is factor-critical. -/
+/-- If $`A(G)` is empty, the component of a vertex of $`D(G)` is factor-critical. -/
 private lemma isFactorCriticalOn_supp (hA : G.gallaiEdmondsA = ∅) (hv : v ∈ G.gallaiEdmondsD) :
     G.IsFactorCriticalOn (G.connectedComponentMk v).supp :=
   isFactorCriticalOn_of_subset_gallaiEdmondsD (supp_subset_gallaiEdmondsD hA hv)
     (G.connectedComponentMk v).maximal_connected_induce_supp.prop
     fun _ _ hx _ hxy ↦ (ConnectedComponent.mem_supp_congr_adj _ hxy).mp hx
 
-/-- If `A(G)` is empty, a maximum matching misses at most one vertex of each component. -/
+/-- If $`A(G)` is empty, a maximum matching misses at most one vertex of each component. -/
 private lemma eq_of_notMem_verts (hA : G.gallaiEdmondsA = ∅) {M : G.Subgraph}
     (hM : M.IsMaximumMatching) (hu : u ∉ M.verts) (hw : w ∉ M.verts)
     (h : G.connectedComponentMk u = G.connectedComponentMk w) : u = w := by
@@ -104,8 +108,8 @@ private lemma eq_of_notMem_verts (hA : G.gallaiEdmondsA = ∅) {M : G.Subgraph}
     (a := ⟨u, rfl⟩) (b := ⟨w, h.symm⟩) (by simpa using hu) (by simpa using hw)
   exact congrArg Subtype.val this
 
-/-- If `A(G)` is empty, `n ≤ 2 ν(G) + o(G)`: a maximum matching misses at most one vertex of each
-component, and every component it misses a vertex of is odd. -/
+/-- If $`A(G)` is empty, $`n \le 2 \nu(G) + o(G)`: a maximum matching misses at most one vertex of
+each component, and every component it misses a vertex of is odd. -/
 private lemma card_le_two_mul_matchingNum_add_ncard_oddComponents
     (hA : G.gallaiEdmondsA = ∅) :
     ENat.card V ≤ 2 * G.matchingNum + G.oddComponents.ncard := by
@@ -121,11 +125,11 @@ private lemma card_le_two_mul_matchingNum_add_ncard_oddComponents
 
 end EmptyA
 
-/-! ### The Tutte–Berge formula at `A(G)` -/
+/-! ### The Tutte–Berge formula at $`A(G)` -/
 
-/-- **The Gallai–Edmonds set `A` attains the Tutte–Berge formula.** On a finite vertex type with
-`n` vertices, `2 ν(G) + o(G − A(G)) = n + |A(G)|`, where `o(G − A(G))` is the number of odd
-components left when `A(G)` is deleted. -/
+/-- *The Gallai–Edmonds set $`A` attains the Tutte–Berge formula.* On a finite vertex type with
+$`n` vertices, $`2 \nu(G) + o(G - A(G)) = n + |A(G)|`, where $`o(G - A(G))` is the number of odd
+components left when $`A(G)` is deleted. -/
 theorem two_mul_matchingNum_add_numOddComponents_gallaiEdmondsA [Finite V]
     (G : SimpleGraph V) :
     2 * G.matchingNum + G.numOddComponents G.gallaiEdmondsA =

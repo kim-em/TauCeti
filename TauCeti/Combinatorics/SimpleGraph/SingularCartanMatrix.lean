@@ -11,37 +11,40 @@ public import TauCeti.LinearAlgebra.Matrix.ZMatrix
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.Algebra.Order.Star.Int
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular positive semidefinite graph Cartan matrices
 
-For a finite preconnected simple graph `G`, the matrix `2I - A` over a linearly ordered field is
-positive semidefinite and singular exactly when `G` carries a nonzero natural-valued additive
-function, that is a nonzero `a : V → ℕ` with `∑_{j ∼ i} a j = 2 * a i` at every vertex. In the
-language of the coefficient game this says that a nonzero stuck position without precarious
-vertices exists exactly when `2I - A` is positive semidefinite and singular.
+For a finite preconnected simple graph $`G`, the matrix $`2I - A` over a linearly ordered field is
+positive semidefinite and singular exactly when $`G` carries a nonzero natural-valued additive
+function, that is a nonzero $`a : V \to \mathbb{N}` with $`\sum_{j \sim i} a(j) = 2 a(i)` at every
+vertex. In the language of the coefficient game this says that a nonzero stuck position without
+precarious vertices exists exactly when $`2I - A` is positive semidefinite and singular.
 
-One direction is the positive-additive-function theory: such an `a` is positive, so
-`2I - A` is positive semidefinite (`SimpleGraph.posSemidef_graphCartanMatrix`), and `a` is a
-nonzero null vector. For the converse, the off-diagonal entries of `2I - A` are nonpositive, so
-for a positive semidefinite `2I - A` the coordinatewise absolute value of a null vector is again a
-null vector (`Matrix.PosSemidef.mulVec_abs_eq_zero`). Singularity of `2I - A` over the field
-gives an integer null vector, since the determinant is computed over `ℤ`, and its absolute value
-is the required natural-valued additive function. It is strictly positive by zero propagation
-(`SimpleGraph.Preconnected.pos_of_sum_eq_two_mul`).
+One direction is the positive-additive-function theory: such an $`a` is positive, so $`2I - A` is
+positive semidefinite ({name}`SimpleGraph.posSemidef_graphCartanMatrix`), and $`a` is a nonzero null
+vector. For the converse, the off-diagonal entries of $`2I - A` are nonpositive, so for a positive
+semidefinite $`2I - A` the coordinatewise absolute value of a null vector is again a null vector
+({name}`Matrix.PosSemidef.mulVec_abs_eq_zero`). Singularity of $`2I - A` over the field gives an
+integer null vector, since the determinant is computed over $`\mathbb{Z}`, and its absolute value is
+the required natural-valued additive function. It is strictly positive by zero propagation
+({name}`SimpleGraph.Preconnected.pos_of_sum_eq_two_mul`).
 
 ## Main results
 
-* `SimpleGraph.Preconnected.exists_sum_eq_two_mul_iff_posSemidef_and_det_eq_zero`: a nonzero
-  natural-valued additive function exists exactly when `2I - A` is positive semidefinite and
-  singular.
-* `Preconnected.exists_isStuck_and_forall_not_isPrecarious_iff_posSemidef_and_det_eq_zero`:
+* {forward}`SimpleGraph.Preconnected.exists_sum_eq_two_mul_iff_posSemidef_and_det_eq_zero`: a
+  nonzero natural-valued additive function exists exactly when $`2I - A` is positive semidefinite
+  and singular.
+* {forward (full := SimpleGraph.Preconnected.exists_isStuck_and_forall_not_isPrecarious_iff_posSemidef_and_det_eq_zero)}`Preconnected.exists_isStuck_and_forall_not_isPrecarious_iff_posSemidef_and_det_eq_zero`:
   the same criterion for nonzero stuck positions without precarious vertices.
 
 ## References
 
-* V. G. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Chapter 4, Theorem 4.3.
-* P. Etingof et al., *Introduction to representation theory*, Problem 5.3, for the semidefinite
+* V. G. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Chapter 4, Theorem 4.3.
+* P. Etingof et al., _Introduction to representation theory_, Problem 5.3, for the semidefinite
   description of the affine diagrams.
 -/
 
@@ -56,10 +59,10 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableR
   [TrivialStar R]
 
 variable (R) in
-/-- **Singular positive semidefinite graph Cartan matrices.** On a finite preconnected simple
-graph, a nonzero weight `a : V → ℕ` with `∑_{j ∼ i} a j = 2 * a i` at every vertex exists exactly
-when `2I - A`, over any linearly ordered field, is positive semidefinite and singular. Such a
-weight is then strictly positive (`SimpleGraph.Preconnected.pos_of_sum_eq_two_mul`). -/
+/-- *Singular positive semidefinite graph Cartan matrices.* On a finite preconnected simple graph, a
+nonzero weight $`a : V \to \mathbb{N}` with $`\sum_{j \sim i} a(j) = 2 a(i)` at every vertex exists
+exactly when $`2I - A`, over any linearly ordered field, is positive semidefinite and singular. Such
+a weight is then strictly positive ({name}`SimpleGraph.Preconnected.pos_of_sum_eq_two_mul`). -/
 theorem Preconnected.exists_sum_eq_two_mul_iff_posSemidef_and_det_eq_zero (hG : G.Preconnected) :
     (∃ a : V → ℕ, a ≠ 0 ∧ ∀ i, ∑ j ∈ G.neighborFinset i, a j = 2 * a i) ↔
       (G.graphCartanMatrix R).PosSemidef ∧ (G.graphCartanMatrix R).det = 0 := by
@@ -100,10 +103,10 @@ theorem Preconnected.exists_sum_eq_two_mul_iff_posSemidef_and_det_eq_zero (hG : 
       simpa only [Int.natCast_natAbs] using hi.symm
 
 variable (R) in
-/-- **The coefficient-game form of the semidefinite criterion.** On a finite preconnected simple
-graph, a nonzero position `a : V → ℕ`, read in `ℤ`, which is stuck and has no precarious vertex
-exists exactly when `2I - A`, over any linearly ordered field, is positive semidefinite and
-singular. -/
+/-- *The coefficient-game form of the semidefinite criterion.* On a finite preconnected simple
+graph, a nonzero position $`a : V \to \mathbb{N}`, read in $`\mathbb{Z}`, which is stuck and has no
+precarious vertex exists exactly when $`2I - A`, over any linearly ordered field, is positive
+semidefinite and singular. -/
 theorem Preconnected.exists_isStuck_and_forall_not_isPrecarious_iff_posSemidef_and_det_eq_zero
     (hG : G.Preconnected) :
     (∃ a : V → ℕ, a ≠ 0 ∧ G.IsStuck (fun i ↦ (a i : ℤ)) ∧

@@ -14,60 +14,68 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Orientation
 import TauCeti.LinearAlgebra.Matrix.Determinant.TotallyUnimodular
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented incidence matrix of a simple graph
 
-An orientation `O` of a simple graph `G` chooses one dart over each edge. The oriented incidence
-matrix `B = G.orientedIncMatrix O R` has a row for each vertex and a column for each chosen dart:
-the column of a dart `d` from `d.fst` to `d.snd` is `e_{d.fst} - e_{d.snd}`. It is the difference
-of the start and end matrices of the darts (`SimpleGraph.dartFstMatrix`,
-`SimpleGraph.dartSndMatrix`), restricted to the chosen darts.
+An orientation $`O` of a simple graph $`G` chooses one dart over each edge. The oriented incidence
+matrix $`B` = {forward_lean (ns := SimpleGraph)}`SimpleGraph.orientedIncMatrix G O R` has a row for
+each vertex and a column for each chosen dart: the column of a dart $`d` from
+$`\operatorname{fst}(d)` to $`\operatorname{snd}(d)` is
+$`e_{\operatorname{fst}(d)} - e_{\operatorname{snd}(d)}`. It is the difference of the start and end
+matrices of the darts ({name}`SimpleGraph.dartFstMatrix`, {name}`SimpleGraph.dartSndMatrix`),
+restricted to the chosen darts.
 
-The Laplacian factors as `L = B Bᵀ` over every ring, whatever the orientation. Each column of `B`
-has one entry `1`, one entry `-1` and zeros elsewhere, so `B` is totally unimodular: its square
-minors are `0`, `1` or `-1`. The transpose
-`Bᵀ` sends a vertex function `f` to its differences `f d.fst - f d.snd` along the chosen darts;
-on the indicator of a vertex set `S` this is the cut vector of `S`, which is `1` on the chosen
-darts leaving `S` and `-1` on those entering it.
+The Laplacian factors as $`L = B B^T` over every ring, whatever the orientation. Each column of $`B`
+has one entry $`1`, one entry $`-1` and zeros elsewhere, so $`B` is totally unimodular: its square
+minors are $`0`, $`1` or $`-1`. The transpose $`B^T` sends a vertex function $`f` to its differences
+$`f(\operatorname{fst}(d)) - f(\operatorname{snd}(d))` along the chosen darts; on the indicator of a
+vertex set $`S` this is the cut vector of $`S`, which is $`1` on the chosen darts leaving $`S` and
+$`-1` on those entering it.
 
-Up to sign, `B` is Tau Ceti's incidence boundary `TauCeti.SerreGraph.incidenceBoundary` of the
-Serre graph `G.toSerreGraph` on the chosen darts, which sends a dart to `e_{d.snd} - e_{d.fst}`.
-Through this identification the cycle rank of Serre graphs computes the kernel of `B`, the cycle
-space: its dimension plus the number `n` of vertices is the number `m` of edges plus the number
-`c` of connected components. Over a field the rank of `B` is therefore `n - c`. Over a field the
-range of `Bᵀ`, the cut space, is the orthogonal complement of the cycle space for the dot product;
-this is `Matrix.mem_range_mulVecLin_transpose_iff` applied to `B`. The cut vectors `Bᵀ 𝟙_S` lie
-in the cut space (`LinearMap.mem_range_self`), so they are orthogonal to the cycle space.
+Up to sign, $`B` is Tau Ceti's incidence boundary {name}`TauCeti.SerreGraph.incidenceBoundary` of
+the Serre graph
+{name (scope := "TauCeti.Combinatorics.Graph.Serre.Basic")}`SimpleGraph.toSerreGraph` of $`G` on the
+chosen darts, which sends a dart to $`e_{\operatorname{snd}(d)} - e_{\operatorname{fst}(d)}`.
+Through this identification the cycle rank of Serre graphs computes the kernel of $`B`, the cycle
+space: its dimension plus the number $`n` of vertices is the number $`m` of edges plus the number
+$`c` of connected components. Over a field the rank of $`B` is therefore $`n - c`. Over a field the
+range of $`B^T`, the cut space, is the orthogonal complement of the cycle space for the dot product;
+this is {name}`Matrix.mem_range_mulVecLin_transpose_iff` applied to $`B`. The cut vectors $`B^T 𝟙_S`
+lie in the cut space ({name}`LinearMap.mem_range_self`), so they are orthogonal to the cycle space.
 
 ## Main definitions
 
-* `SimpleGraph.orientedIncMatrix`: the oriented incidence matrix of an orientation.
+* {forward}`SimpleGraph.orientedIncMatrix`: the oriented incidence matrix of an orientation.
 
 ## Main results
 
-* `SimpleGraph.orientedIncMatrix_mul_transpose`: `B Bᵀ = L`.
-* `SimpleGraph.isTotallyUnimodular_orientedIncMatrix`: `B` is totally unimodular.
-* `SimpleGraph.lapMatrix_eq_sum_edgeLapMatrix`: the ordinary Laplacian over an additive
+* {forward}`SimpleGraph.orientedIncMatrix_mul_transpose`: $`B B^T = L`.
+* {forward}`SimpleGraph.isTotallyUnimodular_orientedIncMatrix`: $`B` is totally unimodular.
+* {forward}`SimpleGraph.lapMatrix_eq_sum_edgeLapMatrix`: the ordinary Laplacian over an additive
   commutative group with one is the sum of its edge contributions.
-* `SimpleGraph.transpose_orientedIncMatrix_mulVec_apply`: `(Bᵀ f) d = f d.fst - f d.snd`.
-* `Set.transpose_orientedIncMatrix_mulVec_indicator_apply_eq_ite`: the entries of the cut
-  vector `Bᵀ 𝟙_S` are given by membership of the two ends of each chosen dart in `S`.
-* `SimpleGraph.incidenceBoundary_eq_neg_mulVec`: the incidence boundary of the Serre graph of `G`
-  on the chosen darts is `-B`.
-* `SimpleGraph.ker_incidenceBoundary_eq_comap`: the cycle module of the Serre graph of `G` on the
-  chosen darts is the kernel of `B`.
-* `SimpleGraph.finrank_ker_mulVecLin_orientedIncMatrix_add_card`: `dim ker B + n = m + c` over
-  every nontrivial commutative ring.
-* `SimpleGraph.rank_orientedIncMatrix`: over a field, `B` has rank `n - c`.
-* `SimpleGraph.mem_range_transpose_orientedIncMatrix_iff`: over a field, the range of `Bᵀ` (the
-  cut space) consists of the vectors orthogonal to the kernel of `B` (the cycle space).
+* {forward}`SimpleGraph.transpose_orientedIncMatrix_mulVec_apply`:
+  $`(B^T f)(d) = f(\operatorname{fst}(d)) - f(\operatorname{snd}(d))`.
+* {forward}`Set.transpose_orientedIncMatrix_mulVec_indicator_apply_eq_ite`: the entries of the cut
+  vector $`B^T 𝟙_S` are given by membership of the two ends of each chosen dart in $`S`.
+* {forward}`SimpleGraph.incidenceBoundary_eq_neg_mulVec`: the incidence boundary of the Serre graph
+  of $`G` on the chosen darts is $`-B`.
+* {forward}`SimpleGraph.ker_incidenceBoundary_eq_comap`: the cycle module of the Serre graph of $`G`
+  on the chosen darts is the kernel of $`B`.
+* {forward}`SimpleGraph.finrank_ker_mulVecLin_orientedIncMatrix_add_card`:
+  $`\dim \ker B + n = m + c` over every nontrivial commutative ring.
+* {forward}`SimpleGraph.rank_orientedIncMatrix`: over a field, $`B` has rank $`n - c`.
+* {forward}`SimpleGraph.mem_range_transpose_orientedIncMatrix_iff`: over a field, the range of
+  $`B^T` (the cut space) consists of the vectors orthogonal to the kernel of $`B` (the cycle space).
 
 ## References
 
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer, 2014: the introduction to Chapter 2
-  (the incidence matrix), Theorem 2.3 (its rank) and the introduction to Chapter 4 (`L = QQᵀ`).
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Springer, 2001, §8.3, Theorem 14.1.1 and §14.2.
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer, 2014: the introduction to Chapter 2
+  (the incidence matrix), Theorem 2.3 (its rank) and the introduction to Chapter 4 ($`L = QQ^T`).
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Springer, 2001, §8.3, Theorem 14.1.1 and §14.2.
 -/
 
 public section
@@ -78,8 +86,8 @@ namespace TauCeti.DoubledQuiver.Orientation
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The chosen darts of an orientation of `G`, as edges of the Serre graph of `G`, join exactly
-the adjacent vertices of `G`. -/
+/-- The chosen darts of an orientation of {lean}`G`, as edges of the Serre graph of {lean}`G`, join
+exactly the adjacent vertices of {lean}`G`. -/
 @[simp]
 theorem supportGraph_toSerreGraph (O : Orientation G) :
     G.toSerreGraph.supportGraph O.carrier = G := by
@@ -101,9 +109,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [DecidableEq V] (G : SimpleGraph V) (O : DoubledQuiver.Orientation G)
 
-/-- The oriented incidence matrix of an orientation `O` of `G`: the column of a chosen dart `d`
-is `e_{d.fst} - e_{d.snd}`. It is the difference of the start and end matrices of the darts,
-restricted to the chosen darts. -/
+/-- The oriented incidence matrix of an orientation {lean}`O` of {lean}`G`: the column of a chosen
+dart $`d` is $`e_{\operatorname{fst}(d)} - e_{\operatorname{snd}(d)}`. It is the difference of the
+start and end matrices of the darts, restricted to the chosen darts. -/
 def orientedIncMatrix (R : Type*) [AddGroupWithOne R] : Matrix V O.carrier R :=
   (G.dartFstMatrix R - G.dartSndMatrix R).submatrix id Subtype.val
 
@@ -119,26 +127,26 @@ theorem orientedIncMatrix_def :
     G.orientedIncMatrix O R = (G.dartFstMatrix R - G.dartSndMatrix R).submatrix id Subtype.val :=
   (rfl)
 
-/-- The entry of the oriented incidence matrix at a vertex `x` and a chosen dart `d` is `1` if
-`d` starts at `x`, `-1` if `d` ends at `x`, and `0` otherwise. -/
+/-- The entry of the oriented incidence matrix at a vertex {lean}`x` and a chosen dart {lean}`d` is
+$`1` if {lean}`d` starts at {lean}`x`, $`-1` if {lean}`d` ends at {lean}`x`, and $`0` otherwise. -/
 theorem orientedIncMatrix_apply (x : V) (d : O.carrier) :
     G.orientedIncMatrix O R x d =
       (if d.val.fst = x then 1 else 0) - (if d.val.snd = x then 1 else 0) := by
   simp [orientedIncMatrix]
 
-/-- A chosen dart has entry `1` at the vertex where it starts. -/
+/-- A chosen dart has entry $`1` at the vertex where it starts. -/
 @[simp]
 theorem orientedIncMatrix_apply_fst (d : O.carrier) :
     G.orientedIncMatrix O R d.val.fst d = 1 := by
   simp [orientedIncMatrix_apply, d.val.adj.ne.symm]
 
-/-- A chosen dart has entry `-1` at the vertex where it ends. -/
+/-- A chosen dart has entry $`-1` at the vertex where it ends. -/
 @[simp]
 theorem orientedIncMatrix_apply_snd (d : O.carrier) :
     G.orientedIncMatrix O R d.val.snd d = -1 := by
   simp [orientedIncMatrix_apply, d.val.adj.ne]
 
-/-- A chosen dart has entry `0` at every vertex other than its two ends. -/
+/-- A chosen dart has entry $`0` at every vertex other than its two ends. -/
 theorem orientedIncMatrix_apply_of_ne {x : V} {d : O.carrier} (hfst : d.val.fst ≠ x)
     (hsnd : d.val.snd ≠ x) : G.orientedIncMatrix O R x d = 0 := by
   simp [orientedIncMatrix_apply, hfst, hsnd]
@@ -151,7 +159,7 @@ theorem orientedIncMatrix_apply_eq_zero_iff [NeZero (1 : R)] {x : V} {d : O.carr
   · exact one_ne_zero (h ▸ orientedIncMatrix_apply_fst d).symm
   · exact neg_ne_zero.2 one_ne_zero (h ▸ orientedIncMatrix_apply_snd d).symm
 
-/-- The oriented incidence matrix is preserved by any additive map sending `1` to `1`. -/
+/-- The oriented incidence matrix is preserved by any additive map sending $`1` to $`1`. -/
 @[simp]
 theorem orientedIncMatrix_map {S F : Type*} [AddGroupWithOne S] [FunLike F R S]
     [AddMonoidHomClass F R S] [OneHomClass F R S] (f : F) :
@@ -167,9 +175,9 @@ theorem sum_orientedIncMatrix_apply [Fintype V] {R : Type*} [AddCommGroupWithOne
     (d : O.carrier) : ∑ x, G.orientedIncMatrix O R x d = 0 := by
   simp [orientedIncMatrix_apply, sum_sub_distrib]
 
-/-- **The oriented incidence matrix is totally unimodular**, over every commutative ring: each
-column has one entry `1`, one entry `-1` and zeros elsewhere, so every square minor is `0`, `1`
-or `-1`. -/
+/-- *The oriented incidence matrix is totally unimodular*, over every commutative ring: each
+column has one entry $`1`, one entry $`-1` and zeros elsewhere, so every square minor is $`0`, $`1`
+or $`-1`. -/
 theorem isTotallyUnimodular_orientedIncMatrix (R : Type*) [CommRing R] :
     (G.orientedIncMatrix O R).IsTotallyUnimodular :=
   isTotallyUnimodular_of_col_eq_indicator_sub_indicator fun d =>
@@ -181,15 +189,16 @@ section NonAssocRing
 variable {R : Type*} [NonAssocRing R]
 
 /-- The transposed oriented incidence matrix sends a vertex function to its differences along
-the chosen darts. On the indicator of a vertex set `S`, this is the cut vector of `S`: `1` on the
-chosen darts leaving `S`, `-1` on those entering `S` and `0` on the others. -/
+the chosen darts. On the indicator of a vertex set $`S`, this is the cut vector of $`S`: $`1` on the
+chosen darts leaving $`S`, $`-1` on those entering $`S` and $`0` on the others. -/
 @[simp]
 theorem transpose_orientedIncMatrix_mulVec_apply [Fintype V] (f : V → R) (d : O.carrier) :
     ((G.orientedIncMatrix O R)ᵀ *ᵥ f) d = f d.val.fst - f d.val.snd := by
   simp [mulVec, dotProduct, orientedIncMatrix_apply, sub_mul, sum_sub_distrib]
 
-/-- The transpose of the oriented incidence matrix sends the indicator of `S` to its cut vector:
-a chosen dart contributes `1` when it leaves `S`, `-1` when it enters `S`, and `0` otherwise. -/
+/-- The transpose of the oriented incidence matrix sends the indicator of {lean}`S` to its cut
+vector: a chosen dart contributes $`1` when it leaves {lean}`S`, $`-1` when it enters {lean}`S`, and
+$`0` otherwise. -/
 theorem _root_.Set.transpose_orientedIncMatrix_mulVec_indicator_apply_eq_ite [Fintype V]
     (S : Set V) [DecidablePred (· ∈ S)] (d : O.carrier) :
     ((G.orientedIncMatrix O R)ᵀ *ᵥ S.indicator (1 : V → R)) d =
@@ -199,7 +208,7 @@ theorem _root_.Set.transpose_orientedIncMatrix_mulVec_indicator_apply_eq_ite [Fi
   by_cases hfst : d.val.fst ∈ S <;> by_cases hsnd : d.val.snd ∈ S <;>
     simp [hfst, hsnd]
 
-/-- The constant vertex function has no differences: `Bᵀ 𝟙 = 0`. -/
+/-- The constant vertex function has no differences: $`B^T 𝟙 = 0`. -/
 @[simp]
 theorem transpose_orientedIncMatrix_mulVec_one [Fintype V] :
     (G.orientedIncMatrix O R)ᵀ *ᵥ 1 = 0 := by
@@ -213,7 +222,7 @@ theorem orientedIncMatrix_mulVec_apply [Fintype O.carrier] (c : O.carrier → R)
       ∑ d with d.val.fst = x, c d - ∑ d with d.val.snd = x, c d := by
   simp [mulVec, dotProduct, orientedIncMatrix_apply, sub_mul, sum_sub_distrib, sum_filter]
 
-/-- **The Laplacian factors through the oriented incidence matrix**: `B Bᵀ = L`, for every
+/-- *The Laplacian factors through the oriented incidence matrix*: $`B B^T = L`, for every
 orientation. -/
 theorem orientedIncMatrix_mul_transpose [Fintype V] [DecidableRel G.Adj] [Fintype O.carrier] :
     G.orientedIncMatrix O R * (G.orientedIncMatrix O R)ᵀ = G.lapMatrix R := by
@@ -232,8 +241,8 @@ theorem orientedIncMatrix_mul_transpose [Fintype V] [DecidableRel G.Adj] [Fintyp
 
 end NonAssocRing
 
-/-- Over an additive commutative group with one, the Laplacian `G.lapMatrix R` is the sum of
-`e.edgeLapMatrix R` over `e ∈ G.edgeFinset`. -/
+/-- Over an additive commutative group with one, the Laplacian {lean}`G.lapMatrix R` is the sum of
+$`\operatorname{edgeLapMatrix}(e, R)` over $`e \in` {lean}`G.edgeFinset`. -/
 theorem lapMatrix_eq_sum_edgeLapMatrix [Fintype V] [DecidableRel G.Adj]
     (R : Type*) [AddCommGroupWithOne R] :
     G.lapMatrix R = ∑ e ∈ G.edgeFinset, e.edgeLapMatrix R := by
@@ -260,8 +269,9 @@ theorem lapMatrix_eq_sum_edgeLapMatrix [Fintype V] [DecidableRel G.Adj]
       by_cases he : ¬ e.IsDiag ∧ i ∈ e ∧ j ∈ e <;> by_cases hij : i = j <;>
         simp [he, hij]
 
-/-- **The bridge to the incidence boundary of Serre graphs.** The incidence boundary of the Serre
-graph of `G` on the chosen darts of `O` is `-B`: it sends a dart `d` to `e_{d.snd} - e_{d.fst}`. -/
+/-- *The bridge to the incidence boundary of Serre graphs.* The incidence boundary of the Serre
+graph of {lean}`G` on the chosen darts of {lean}`O` is $`-B`: it sends a dart $`d` to
+$`e_{\operatorname{snd}(d)} - e_{\operatorname{fst}(d)}`. -/
 theorem incidenceBoundary_eq_neg_mulVec [Fintype O.carrier] {R : Type*} [Ring R]
     (c : O.carrier → R) :
     ⇑(G.toSerreGraph.incidenceBoundary O.carrier R (Finsupp.equivFunOnFinite.symm c)) =
@@ -274,8 +284,8 @@ theorem incidenceBoundary_eq_neg_mulVec [Fintype O.carrier] {R : Type*} [Ring R]
   refine sum_congr rfl fun d _ => ?_
   split_ifs <;> simp
 
-/-- The cycle module of the Serre graph of `G` on the chosen darts of `O` is the kernel of the
-oriented incidence matrix, read on finitely supported functions on the chosen darts. -/
+/-- The cycle module of the Serre graph of {lean}`G` on the chosen darts of {lean}`O` is the kernel
+of the oriented incidence matrix, read on finitely supported functions on the chosen darts. -/
 theorem ker_incidenceBoundary_eq_comap [Fintype O.carrier] (R : Type*) [CommRing R] :
     (G.toSerreGraph.incidenceBoundary O.carrier R).ker =
       (LinearMap.ker (G.orientedIncMatrix O R).mulVecLin).comap
@@ -291,8 +301,8 @@ theorem ker_incidenceBoundary_eq_comap [Fintype O.carrier] (R : Type*) [CommRing
   -- of darts, and these types agree only after unfolding `toSerreGraph`.
   exact Iff.rfl
 
-/-- **The dimension of the cycle space.** Over a nontrivial commutative ring, the kernel of the
-oriented incidence matrix has dimension `m - n + c`, stated additively: its dimension plus the
+/-- *The dimension of the cycle space.* Over a nontrivial commutative ring, the kernel of the
+oriented incidence matrix has dimension $`m - n + c`, stated additively: its dimension plus the
 number of vertices is the number of edges plus the number of connected components. -/
 theorem finrank_ker_mulVecLin_orientedIncMatrix_add_card [Fintype V] [DecidableRel G.Adj]
     [Fintype O.carrier] (R : Type*) [CommRing R] [Nontrivial R] :
@@ -307,8 +317,8 @@ theorem finrank_ker_mulVecLin_orientedIncMatrix_add_card [Fintype V] [DecidableR
     Nat.card_eq_fintype_card (α := O.carrier), O.card_carrier] at h
   exact h
 
-/-- **The rank of the oriented incidence matrix.** Over a field, the oriented incidence matrix of
-a graph with `n` vertices and `c` connected components has rank `n - c`. -/
+/-- *The rank of the oriented incidence matrix.* Over a field, the oriented incidence matrix of
+a graph with $`n` vertices and $`c` connected components has rank $`n - c`. -/
 theorem rank_orientedIncMatrix [Fintype V] (K : Type*) [Field K] :
     (G.orientedIncMatrix O K).rank = Fintype.card V - Nat.card G.ConnectedComponent := by
   classical
@@ -319,9 +329,9 @@ theorem rank_orientedIncMatrix [Fintype V] (K : Type*) [Field K] :
   rw [O.card_carrier] at hrank hle
   omega
 
-/-- **The cut space is the orthogonal complement of the cycle space.** Over a field, a function
-on the chosen darts lies in the range of `Bᵀ` exactly when its dot product with every vector of
-the kernel of `B` vanishes. -/
+/-- *The cut space is the orthogonal complement of the cycle space.* Over a field, a function
+on the chosen darts lies in the range of $`B^T` exactly when its dot product with every vector of
+the kernel of $`B` vanishes. -/
 theorem mem_range_transpose_orientedIncMatrix_iff [Fintype V] [Fintype O.carrier] {K : Type*}
     [Field K] (f : O.carrier → K) :
     f ∈ LinearMap.range (G.orientedIncMatrix O K)ᵀ.mulVecLin ↔

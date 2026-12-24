@@ -8,34 +8,37 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.StronglyRegular
 public import TauCeti.Combinatorics.SimpleGraph.Prod
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice graphs are strongly regular
 
-The lattice graph `K_m □ K_m` is the box product (`SimpleGraph.boxProd`) of two complete graphs
-on an `m`-set `α`: its vertices are the cells `(a, b)` of an `m × m` grid, two of them adjacent
-when they are distinct and lie in a common row or a common column. It is the rook's graph of an
-`m × m` board, and is isomorphic to the Hamming graph `H(2, m)`. This file proves that it is
-strongly regular with parameters `(m², 2(m - 1), m - 2, 2)`.
+The lattice graph $`K_m \square K_m` is the box product ({name}`SimpleGraph.boxProd`) of two
+complete graphs on an $`m`-set $`\alpha`: its vertices are the cells $`(a, b)` of an $`m \times m`
+grid, two of them adjacent when they are distinct and lie in a common row or a common column. It is
+the rook's graph of an $`m \times m` board, and is isomorphic to the Hamming graph $`H(2, m)`. This
+file proves that it is strongly regular with parameters $`(m^2, 2(m - 1), m - 2, 2)`.
 
-A cell has the `m - 1` other cells of its row and the `m - 1` other cells of its column as
-neighbours. Two cells of one row (or column) have the other `m - 2` cells of that row (or column)
+A cell has the $`m - 1` other cells of its row and the $`m - 1` other cells of its column as
+neighbours. Two cells of one row (or column) have the other $`m - 2` cells of that row (or column)
 as common neighbours, and two cells in different rows and columns have the two other corners of
 their rectangle.
 
-The parameters use truncated subtraction and hold for every finite `α`. For `m = 1` the graph
-has one vertex, and `ℓ = m - 2` truncates to `0`.
+The parameters use truncated subtraction and hold for every finite $`\alpha`. For $`m = 1` the graph
+has one vertex, and $`\mathcal{l} = m - 2` truncates to $`0`.
 
 ## Main results
 
-* `TauCeti.top_boxProd_top_isSRGWith`: `K_m □ K_m` is strongly regular with parameters
-  `(m², 2(m - 1), m - 2, 2)`.
+* {forward}`TauCeti.top_boxProd_top_isSRGWith`: $`K_m \square K_m` is strongly regular with
+  parameters $`(m^2, 2(m - 1), m - 2, 2)`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Section 9.1.1 (vi), p. 116.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, Section 1.1.8, p. 5.
 -/
 
@@ -47,8 +50,8 @@ namespace TauCeti
 
 variable (α : Type*) [Fintype α] [DecidableEq α]
 
-/-- **Lattice graphs.** The lattice graph `K_m □ K_m` on an `m × m` grid is strongly regular with
-parameters `(m², 2(m - 1), m - 2, 2)`, with truncated subtraction. -/
+/-- *Lattice graphs.* The lattice graph $`K_m \square K_m` on an $`m \times m` grid is strongly
+regular with parameters $`(m^2, 2(m - 1), m - 2, 2)`, with truncated subtraction. -/
 theorem top_boxProd_top_isSRGWith :
     ((⊤ : SimpleGraph α) □ (⊤ : SimpleGraph α)).IsSRGWith (Fintype.card α ^ 2)
       (2 * (Fintype.card α - 1)) (Fintype.card α - 2) 2 where

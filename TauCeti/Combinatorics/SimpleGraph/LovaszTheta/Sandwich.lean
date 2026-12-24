@@ -13,58 +13,65 @@ public import TauCeti.Combinatorics.SimpleGraph.LovaszTheta.Basic
 import TauCeti.Combinatorics.SimpleGraph.LovaszTheta.ThreeForms
 import TauCeti.LinearAlgebra.BilinearForm.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sandwich theorem for the Lovász theta function
 
-For a finite simple graph `G`, the Lovász theta function `ϑ(G)` lies between the independence
-number of `G` and the least number of cliques covering the vertices of `G`:
-`α(G) ≤ ϑ(G) ≤ χ(Gᶜ)`. Applied to the strong powers of `G`, the lower bound is what lets `ϑ`
-bound the Shannon capacity of `G`. This file also proves the complement inequality
-`n ≤ ϑ(G) * ϑ(Gᶜ)` for a graph on `n` vertices.
+For a finite simple graph $`G`, the Lovász theta function $`\vartheta(G)` lies between the
+independence number of $`G` and the least number of cliques covering the vertices of $`G`:
+$`\alpha(G) \le \vartheta(G) \le \chi(G^c)`. Applied to the strong powers of $`G`, the lower bound
+is what lets $`\vartheta` bound the Shannon capacity of $`G`. This file also proves the complement
+inequality $`n \le \vartheta(G) \cdot \vartheta(G^c)` for a graph on $`n` vertices.
 
-A cover of the vertices of `G` by `k` cliques is the same thing as a colouring of the complement
-`Gᶜ` with `k` colours, and we state the upper bound in that form. This avoids the `ℕ∞`-valued
-chromatic number: the bound holds for every `k` for which `Gᶜ` is `k`-colourable.
+A cover of the vertices of $`G` by $`k` cliques is the same thing as a colouring of the complement
+$`G^c` with $`k` colours, and we state the upper bound in that form. This avoids the
+{lean}`ℕ∞`-valued chromatic number: the bound holds for every $`k` for which $`G^c` is
+$`k`-colourable.
 
 ## Main results
 
-* `SimpleGraph.IsIndepSet.card_le_lovaszTheta`: an independent set has at most `ϑ(G)` vertices.
-* `SimpleGraph.indepNum_le_lovaszTheta`: `α(G) ≤ ϑ(G)`.
-* `SimpleGraph.sum_sum_le_card_mul_trace_of_coloring_compl`: a colouring of `Gᶜ` with colours
-  in `α` bounds the entry sum of a positive semidefinite matrix vanishing on the edges of `G` by
-  `card α` times its trace.
-* `SimpleGraph.lovaszTheta_le_card_of_coloring_compl`,
-  `SimpleGraph.lovaszTheta_le_of_colorable_compl`: if `Gᶜ` is `k`-colourable, then `ϑ(G) ≤ k`.
-* `SimpleGraph.sum_inner_sq_le_lovaszTheta`: an orthonormal representation `u` of `Gᶜ` with a
-  handle `c` gives the lower bound `∑ i, ⟪c, u i⟫ ^ 2 ≤ ϑ(G)`.
-* `SimpleGraph.card_le_lovaszTheta_mul_compl`: `n ≤ ϑ(G) * ϑ(Gᶜ)`.
+* {forward}`SimpleGraph.IsIndepSet.card_le_lovaszTheta`: an independent set has at most
+  $`\vartheta(G)` vertices.
+* {forward}`SimpleGraph.indepNum_le_lovaszTheta`: $`\alpha(G) \le \vartheta(G)`.
+* {forward}`SimpleGraph.sum_sum_le_card_mul_trace_of_coloring_compl`: a colouring of $`G^c` with
+  colours in $`\alpha` bounds the entry sum of a positive semidefinite matrix vanishing on the edges
+  of $`G` by $`\operatorname{card} \alpha` times its trace.
+* {forward}`SimpleGraph.lovaszTheta_le_card_of_coloring_compl`,
+  {forward}`SimpleGraph.lovaszTheta_le_of_colorable_compl`: if $`G^c` is $`k`-colourable, then
+  $`\vartheta(G) \le k`.
+* {forward}`SimpleGraph.sum_inner_sq_le_lovaszTheta`: an orthonormal representation $`u` of $`G^c`
+  with a handle $`c` gives the lower bound $`\sum_i \langle c, u(i) \rangle^2 \le \vartheta(G)`.
+* {forward}`SimpleGraph.card_le_lovaszTheta_mul_compl`: $`n \le \vartheta(G) \cdot \vartheta(G^c)`.
 
 ## Implementation notes
 
-All bounds are proved from the semidefinite form of `ϑ(G)`, in its homogeneous version
-`SimpleGraph.sum_sum_le_lovaszTheta_mul_trace`, by exhibiting or bounding positive semidefinite
-matrices `B` that vanish on the edges of `G`.
+All bounds are proved from the semidefinite form of $`\vartheta(G)`, in its homogeneous version
+{name}`SimpleGraph.sum_sum_le_lovaszTheta_mul_trace`, by exhibiting or bounding positive
+semidefinite matrices $`B` that vanish on the edges of $`G`.
 
-* For an independent set `s`, the outer product `𝟙ₛ 𝟙ₛᵀ` of its indicator vector is such a
-  matrix, with entry sum `#s ^ 2` and trace `#s`.
-* For a colouring of `Gᶜ` with colour classes `Q₁, …, Qₖ` (cliques of `G`), write `xₐ` for the
-  indicator vector of `Qₐ`. Then `∑ i, ∑ j, B i j = B(∑ₐ xₐ, ∑ₐ xₐ) ≤ k ∑ₐ B(xₐ, xₐ)`, and
-  `B(xₐ, xₐ)` is the sum of the diagonal entries of `B` over `Qₐ`, since distinct vertices of a
-  clique are adjacent; so `∑ i, ∑ j, B i j ≤ k * trace B`. Knuth reaches the same bound through
-  his convex body `TH(G)`.
-* For an orthonormal representation `u` of `Gᶜ` with handle `c`, the Gram matrix of the vectors
-  `⟪c, u i⟫ • u i` is such a matrix, with trace at most `T = ∑ i, ⟪c, u i⟫ ^ 2` and, by
-  Cauchy–Schwarz against `c`, entry sum at least `T ^ 2`; so `T ≤ ϑ(G)`. Applied to an
-  orthonormal representation of `Gᶜ` attaining `ϑ(Gᶜ)`, for which `T = n / ϑ(Gᶜ)`, this gives the
-  complement inequality.
+* For an independent set $`s`, the outer product $`𝟙_s 𝟙_s^T` of its indicator vector is such a
+  matrix, with entry sum $`\#s^2` and trace $`\#s`.
+* For a colouring of $`G^c` with colour classes $`Q_1, \ldots, Q_k` (cliques of $`G`), write $`x_a`
+  for the indicator vector of $`Q_a`. Then
+  $`\sum_i \sum_j B(i, j) = B\left(\sum_a x_a, \sum_a x_a\right) \le k \sum_a B(x_a, x_a)`, and
+  $`B(x_a, x_a)` is the sum of the diagonal entries of $`B` over $`Q_a`, since distinct vertices of
+  a clique are adjacent; so $`\sum_i \sum_j B(i, j) \le k \cdot \operatorname{trace}(B)`. Knuth
+  reaches the same bound through his convex body $`\operatorname{TH}(G)`.
+* For an orthonormal representation $`u` of $`G^c` with handle $`c`, the Gram matrix of the vectors
+  $`\langle c, u(i) \rangle \cdot u(i)` is such a matrix, with trace at most
+  $`T = \sum_i \langle c, u(i) \rangle^2` and, by Cauchy–Schwarz against $`c`, entry sum at least
+  $`T^2`; so $`T \le \vartheta(G)`. Applied to an orthonormal representation of $`G^c` attaining
+  $`\vartheta(G^c)`, for which $`T = n / \vartheta(G^c)`, this gives the complement inequality.
 
 ## References
 
-* D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1: (4.9), p. 7, with
+* D. E. Knuth, _The sandwich theorem_, Electron. J. Combin. 1 (1994), #A1: (4.9), p. 7, with
   Lemma 2, (2.1), p. 5, for the sandwich theorem; Lemma 23, (23.2)–(23.4), p. 27, for the
   complement inequality.
-* L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979), 1–7.
+* L. Lovász, _On the Shannon capacity of a graph_, IEEE Trans. Inform. Theory 25 (1979), 1–7.
 -/
 
 public section
@@ -76,8 +83,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V}
 
-/-- **An independent set has at most `ϑ(G)` vertices.** If `s` is an independent set of `G`, then
-`#s ≤ ϑ(G)`. -/
+/-- *An independent set has at most $`\vartheta(G)` vertices.* If {lean}`s` is an independent set of
+{lean}`G`, then $`\#s \le \vartheta(G)`. -/
 theorem IsIndepSet.card_le_lovaszTheta {s : Finset V} (hs : G.IsIndepSet s) :
     (#s : ℝ) ≤ G.lovaszTheta := by
   classical
@@ -101,17 +108,17 @@ theorem IsIndepSet.card_le_lovaszTheta {s : Finset V} (hs : G.IsIndepSet s) :
     exact G.lovaszTheta_nonneg
   · exact le_of_mul_le_mul_right h h0
 
-/-- **The lower half of the sandwich theorem.** The independence number of a finite simple graph
-`G` is at most its Lovász theta function: `α(G) ≤ ϑ(G)`. -/
+/-- *The lower half of the sandwich theorem.* The independence number of a finite simple graph
+{lean}`G` is at most its Lovász theta function: $`\alpha(G) \le \vartheta(G)`. -/
 theorem indepNum_le_lovaszTheta (G : SimpleGraph V) : (G.indepNum : ℝ) ≤ G.lovaszTheta := by
   obtain ⟨s, hs⟩ := G.exists_isNIndepSet_indepNum
   rw [← hs.card_eq]
   exact hs.isIndepSet.card_le_lovaszTheta
 
-/-- **A clique cover bounds the semidefinite form.** If `C` colours the complement `Gᶜ` with
-colours in a finite type `α`, so that its colour classes are cliques of `G` covering the
-vertices, then every positive semidefinite real matrix `B` vanishing on the edges of `G` satisfies
-`∑ i, ∑ j, B i j ≤ card α * trace B`. -/
+/-- *A clique cover bounds the semidefinite form.* If {lean}`C` colours the complement $`G^c` with
+colours in a finite type {lean}`α`, so that its colour classes are cliques of {lean}`G` covering the
+vertices, then every positive semidefinite real matrix {lean}`B` vanishing on the edges of {lean}`G`
+satisfies {lean}`∑ i, ∑ j, B i j ≤ Fintype.card α * B.trace`. -/
 theorem sum_sum_le_card_mul_trace_of_coloring_compl {α : Type*} [Fintype α]
     (C : Gᶜ.Coloring α) {B : Matrix V V ℝ} (hB : B.PosSemidef)
     (hBG : ∀ i j, G.Adj i j → B i j = 0) :
@@ -147,9 +154,9 @@ theorem sum_sum_le_card_mul_trace_of_coloring_compl {α : Type*} [Fintype α]
   rw [hsum, htr, card_univ] at h
   simpa [toBilin'_apply', dotProduct, mulVec, Finset.mul_sum] using h
 
-/-- **A clique cover bounds `ϑ`.** If the complement `Gᶜ` has a colouring with colours in a finite
-type `α`, that is, if the vertices of `G` are covered by `card α` cliques, then
-`ϑ(G) ≤ card α`. -/
+/-- *A clique cover bounds $`\vartheta`.* If the complement $`G^c` has a colouring with colours in a
+finite type {lean}`α`, that is, if the vertices of {lean}`G` are covered by
+$`\operatorname{card} \alpha` cliques, then $`\vartheta(G) \le \operatorname{card} \alpha`. -/
 theorem lovaszTheta_le_card_of_coloring_compl {α : Type*} [Fintype α] (C : Gᶜ.Coloring α) :
     G.lovaszTheta ≤ Fintype.card α := by
   rcases isEmpty_or_nonempty V with hV | hV
@@ -157,17 +164,18 @@ theorem lovaszTheta_le_card_of_coloring_compl {α : Type*} [Fintype α] (C : G�
   obtain ⟨B, hB, htr, hBG, hsum⟩ := (isGreatest_lovaszTheta G).1
   simpa [hsum, htr] using sum_sum_le_card_mul_trace_of_coloring_compl C hB hBG
 
-/-- **The upper half of the sandwich theorem.** If the complement `Gᶜ` is `k`-colourable, that
-is, if the vertices of `G` are covered by `k` cliques, then `ϑ(G) ≤ k`. Together with
-`SimpleGraph.indepNum_le_lovaszTheta` this is `α(G) ≤ ϑ(G) ≤ χ(Gᶜ)`. -/
+/-- *The upper half of the sandwich theorem.* If the complement $`G^c` is {lean}`k`-colourable, that
+is, if the vertices of {lean}`G` are covered by {lean}`k` cliques, then $`\vartheta(G) \le k`.
+Together with {name}`SimpleGraph.indepNum_le_lovaszTheta` this is
+$`\alpha(G) \le \vartheta(G) \le \chi(G^c)`. -/
 theorem lovaszTheta_le_of_colorable_compl {k : ℕ} (h : Gᶜ.Colorable k) : G.lovaszTheta ≤ k := by
   obtain ⟨C⟩ := h
   simpa using lovaszTheta_le_card_of_coloring_compl C
 
-/-- **An orthonormal representation of the complement bounds `ϑ` from below.** Let `u i` be
-vectors of norm at most `1` with `⟪u i, u j⟫ = 0` whenever `i` and `j` are adjacent in `G` (for
-unit vectors, an orthonormal representation of `Gᶜ`), and let `c` be a vector of norm at most `1`.
-Then `∑ i, ⟪c, u i⟫ ^ 2 ≤ ϑ(G)`. -/
+/-- *An orthonormal representation of the complement bounds $`\vartheta` from below.* Let $`u(i)` be
+vectors of norm at most $`1` with $`\langle u(i), u(j) \rangle = 0` whenever $`i` and $`j` are
+adjacent in {lean}`G` (for unit vectors, an orthonormal representation of $`G^c`), and let {lean}`c`
+be a vector of norm at most $`1`. Then $`\sum_i \langle c, u(i) \rangle^2 \le \vartheta(G)`. -/
 theorem sum_inner_sq_le_lovaszTheta {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (G : SimpleGraph V) {u : V → E} {c : E} (hu : ∀ i, ‖u i‖ ≤ 1)
     (huG : ∀ i j, G.Adj i j → ⟪u i, u j⟫_ℝ = 0) (hc : ‖c‖ ≤ 1) :
@@ -208,8 +216,8 @@ theorem sum_inner_sq_le_lovaszTheta {E : Type*} [NormedAddCommGroup E] [InnerPro
     exact hθ
   · exact le_of_mul_le_mul_right key h0
 
-/-- **The complement inequality.** For every finite simple graph `G` on `n` vertices,
-`n ≤ ϑ(G) * ϑ(Gᶜ)`. -/
+/-- *The complement inequality.* For every finite simple graph {lean}`G` on $`n` vertices,
+$`n \le \vartheta(G) \cdot \vartheta(G^c)`. -/
 theorem card_le_lovaszTheta_mul_compl (G : SimpleGraph V) :
     (Fintype.card V : ℝ) ≤ G.lovaszTheta * Gᶜ.lovaszTheta := by
   -- An orthonormal representation of `Gᶜ` attaining `ϑ(Gᶜ)` has `⟪c, u i⟫ ^ 2 = 1 / ϑ(Gᶜ)` for

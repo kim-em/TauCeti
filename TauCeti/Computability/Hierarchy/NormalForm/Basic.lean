@@ -10,52 +10,73 @@ public import TauCeti.Computability.Hierarchy.Totality
 public import TauCeti.Computability.SingleOracle.Combinators
 import TauCeti.Computability.Primrec.List
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Displayed arithmetical normal-form codes
 
-A displayed normal-form code (`NormalFormCode`) pairs an alternating number-quantifier prefix
-(`QuantifierPrefix`), a free-variable tuple arity `k`, and a single-oracle program (`Code`) for its
-Boolean matrix. Its semantics evaluates the alternating quantifiers over the list of bound and free
-variables, where `1` represents truth and `0` represents falsity.
+A displayed normal-form code
+({forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode)}`NormalFormCode`) pairs an
+alternating number-quantifier prefix
+({forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`QuantifierPrefix`), a
+free-variable tuple arity $`k`, and a single-oracle program
+({name (full := TauCeti.Oracle.Single.Code)}`Code`) for its Boolean matrix. Its semantics evaluates
+the alternating quantifiers over the list of bound and free variables, where $`1` represents truth
+and $`0` represents falsity.
 
-Unlike the semantic pointclass predicates `IsSigma` and `IsPi`, a `NormalFormCode` is concrete
+Unlike the semantic pointclass predicates
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`IsSigma` and
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`IsPi`, a
+{forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode)}`NormalFormCode` is concrete
 primitive-codable data that effective code transformations can manipulate directly, without
 extracting programs from semantic existence proofs.
 
-Validity (`NormalFormCode.IsValid Z nf`) is the semantic promise that the matrix program halts
-with a Boolean output (`0` or `1`) relative to `Z` on every variable list of the expected length
-`nf.quantifiers.depth + nf.arity`. Valid normal-form codes characterize the arithmetical
-pointclasses `IsSigma` and `IsPi` on tuples `Fin k → ℕ` and on arbitrary primitive-codable types.
-Conversely, `NormalFormCode.IsValid Z` is itself Π⁰₂-complete relative to `Z` under ordinary
-computable one-one reductions, so validity is neither Σ⁰₂, computably enumerable, nor decidable.
+Validity
+({forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode.IsValid`
+applied to $`Z` and a code $`nf`) is the semantic promise that the matrix program halts with a
+Boolean output ($`0` or $`1`) relative to $`Z` on every variable list of the expected length the
+depth of the quantifier prefix of $`nf` plus the arity of $`nf`. Valid normal-form codes
+characterize the arithmetical pointclasses
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`IsSigma` and
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`IsPi` on tuples
+{forward_lean}`Fin k → ℕ` and on arbitrary primitive-codable types. Conversely,
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode.IsValid Z`
+is itself Π⁰₂-complete relative to $`Z` under ordinary computable one-one reductions, so validity is
+neither Σ⁰₂, computably enumerable, nor decidable.
 
 ## Main definitions
 
-* `TauCeti.ArithmeticalHierarchy.NormalFormCode`: a displayed normal-form code consisting of a
-  quantifier prefix, a tuple arity, and a matrix program.
-* `TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid`: semantic totality and Boolean-valuedness
-  of the matrix on lists of length `quantifiers.depth + arity`.
-* `TauCeti.ArithmeticalHierarchy.NormalFormCode.Holds`: the `k`-ary predicate defined by a
-  normal-form code relative to an oracle `Z`.
+* {forward}`TauCeti.ArithmeticalHierarchy.NormalFormCode`: a displayed normal-form code consisting
+  of a quantifier prefix, a tuple arity, and a matrix program.
+* {forward}`TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid`: semantic totality and
+  Boolean-valuedness of the matrix on lists of length
+  $`\operatorname{depth}(\mathrm{quantifiers}) + \mathrm{arity}`.
+* {forward}`TauCeti.ArithmeticalHierarchy.NormalFormCode.Holds`: the $`k`-ary predicate defined by a
+  normal-form code relative to an oracle $`Z`.
 
 ## Main results
 
-* `TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid.isClass_holds`: soundness of valid
+* {forward}`TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid.isClass_holds`: soundness of valid
   normal-form codes.
-* `TauCeti.ArithmeticalHierarchy.isClass_iff_exists_normalFormCode`: completeness for predicates
-  on `Fin k → ℕ`, together with `isSigma_iff_exists_normalFormCode`,
-  `isPi_iff_exists_normalFormCode`, and `isClass_iff_exists_normalFormCode_unary`.
-* `TauCeti.ArithmeticalHierarchy.isPi_two_isValid`,
-  `TauCeti.ArithmeticalHierarchy.exists_primrec_totality_iff_isValid`,
-  `TauCeti.ArithmeticalHierarchy.oneOneReducible_totality_isValid`,
-  `TauCeti.ArithmeticalHierarchy.not_isSigma_two_isValid`,
-  `TauCeti.ArithmeticalHierarchy.not_computablePred_isValid`: exact Π⁰₂-completeness and
-  undecidability of `NormalFormCode.IsValid Z`.
+* {forward}`TauCeti.ArithmeticalHierarchy.isClass_iff_exists_normalFormCode`: completeness for
+  predicates on {forward_lean}`Fin k → ℕ`, together with
+  {forward (full := TauCeti.ArithmeticalHierarchy.isSigma_iff_exists_normalFormCode)}`isSigma_iff_exists_normalFormCode`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.isPi_iff_exists_normalFormCode)}`isPi_iff_exists_normalFormCode`,
+  and
+  {forward (full := TauCeti.ArithmeticalHierarchy.isClass_iff_exists_normalFormCode_unary)}`isClass_iff_exists_normalFormCode_unary`.
+* {forward}`TauCeti.ArithmeticalHierarchy.isPi_two_isValid`,
+  {forward}`TauCeti.ArithmeticalHierarchy.exists_primrec_totality_iff_isValid`,
+  {forward}`TauCeti.ArithmeticalHierarchy.oneOneReducible_totality_isValid`,
+  {forward}`TauCeti.ArithmeticalHierarchy.not_isSigma_two_isValid`,
+  {forward}`TauCeti.ArithmeticalHierarchy.not_computablePred_isValid`: exact Π⁰₂-completeness and
+  undecidability of
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode.IsValid Z`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters IV.1 and IV.3.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters IV.1 and IV.3.
 -/
 
 public section
@@ -67,9 +88,13 @@ namespace TauCeti.ArithmeticalHierarchy
 /-! ### Displayed normal-form codes -/
 
 /-- A displayed arithmetical normal-form code: an alternating number-quantifier prefix, a free
-variable arity `arity`, and a single-oracle program `matrix` intended to compute a Boolean value
-(`0` for `false`, `1` for `true`) on encoded variable lists `bs ++ xs` of length
-`quantifiers.depth + arity`. -/
+variable arity {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.arity)}`arity`, and a
+single-oracle program
+{forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.matrix)}`matrix` intended to compute
+a Boolean value ($`0` for {name}`false`, $`1` for {name}`true`) on encoded variable lists
+$`bs \mathbin{+\!\!+} xs` of length the depth of
+{forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.quantifiers)}`quantifiers` plus
+{forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.arity)}`arity`. -/
 @[ext]
 structure NormalFormCode : Type where
   /-- The alternating number-quantifier prefix. -/
@@ -82,7 +107,7 @@ structure NormalFormCode : Type where
 
 namespace NormalFormCode
 
-/-- Equivalence between `NormalFormCode` and `QuantifierPrefix × ℕ × Code`. -/
+/-- Equivalence between {name}`NormalFormCode` and {lean}`QuantifierPrefix × ℕ × Code`. -/
 def equivProd : NormalFormCode ≃ QuantifierPrefix × ℕ × Code where
   toFun nf := (nf.quantifiers, nf.arity, nf.matrix)
   invFun p := ⟨p.1, p.2.1, p.2.2⟩
@@ -93,12 +118,12 @@ def equivProd : NormalFormCode ≃ QuantifierPrefix × ℕ × Code where
 instance : Primcodable NormalFormCode :=
   Primcodable.ofEquiv (QuantifierPrefix × ℕ × Code) equivProd
 
-/-- `equivProd` on a normal-form code. -/
+/-- {name}`equivProd` on a normal-form code. -/
 @[simp]
 theorem equivProd_apply (nf : NormalFormCode) :
     equivProd nf = (nf.quantifiers, nf.arity, nf.matrix) := (rfl)
 
-/-- `equivProd.symm` on a triple. -/
+/-- {lean}`equivProd.symm` on a triple. -/
 @[simp]
 theorem equivProd_symm_apply (p : QuantifierPrefix × ℕ × Code) :
     equivProd.symm p = ⟨p.1, p.2.1, p.2.2⟩ := (rfl)
@@ -121,63 +146,65 @@ theorem primrec_mk : Primrec fun p : QuantifierPrefix × ℕ × Code =>
     NormalFormCode.mk p.1 p.2.1 p.2.2 :=
   (Primrec.of_equiv_symm (e := equivProd)).of_eq fun _ => rfl
 
-/-- The matrix of `nf` accepts variable list `l` relative to `Z` when `nf.matrix` evaluates to
-`1` (`encode true`) on `encode l`. -/
+/-- The matrix of {lean}`nf` accepts variable list {lean}`l` relative to {lean}`Z` when
+{lean}`nf.matrix` evaluates to $`1` ({lean}`encode true`) on {lean}`encode l`. -/
 def MatrixHolds (Z : Set ℕ) (nf : NormalFormCode) (l : List ℕ) : Prop :=
   1 ∈ Code.eval Z.oracle nf.matrix (encode l)
 
-/-- Evaluation of a normal-form code on an explicit list of free variables relative to `Z`. -/
+/-- Evaluation of a normal-form code on an explicit list of free variables relative to {lean}`Z`. -/
 def EvalList (Z : Set ℕ) (nf : NormalFormCode) (xs : List ℕ) : Prop :=
   nf.quantifiers.Eval (nf.MatrixHolds Z) xs
 
-/-- The `nf.arity`-ary predicate on tuples `Fin nf.arity → ℕ` defined by `nf` relative to `Z`. -/
+/-- The {lean}`nf.arity`-ary predicate on tuples {lean}`Fin nf.arity → ℕ` defined by {lean}`nf`
+relative to {lean}`Z`. -/
 def Holds (Z : Set ℕ) (nf : NormalFormCode) (x : Fin nf.arity → ℕ) : Prop :=
   nf.EvalList Z (List.ofFn x)
 
-/-- Semantic validity of a normal-form code relative to `Z`: on every variable list of length
-`nf.quantifiers.depth + nf.arity`, the matrix program halts with a Boolean value (`0` or `1`). -/
+/-- Semantic validity of a normal-form code relative to {lean}`Z`: on every variable list of length
+{lean}`nf.quantifiers.depth + nf.arity`, the matrix program halts with a Boolean value ($`0` or
+$`1`). -/
 def IsValid (Z : Set ℕ) (nf : NormalFormCode) : Prop :=
   ∀ l : List ℕ, l.length = nf.quantifiers.depth + nf.arity →
     ∃ b : Bool, encode b ∈ Code.eval Z.oracle nf.matrix (encode l)
 
-/-- Definition of `MatrixHolds` unfolded. -/
+/-- Definition of {name}`MatrixHolds` unfolded. -/
 theorem matrixHolds_iff {Z : Set ℕ} {nf : NormalFormCode} {l : List ℕ} :
     nf.MatrixHolds Z l ↔ 1 ∈ Code.eval Z.oracle nf.matrix (encode l) := (Iff.rfl)
 
-/-- Definition of `EvalList` unfolded. -/
+/-- Definition of {name}`EvalList` unfolded. -/
 theorem evalList_iff {Z : Set ℕ} {nf : NormalFormCode} {xs : List ℕ} :
     nf.EvalList Z xs ↔ nf.quantifiers.Eval (nf.MatrixHolds Z) xs := (Iff.rfl)
 
-/-- Definition of `Holds` in terms of `EvalList`. -/
+/-- Definition of {name}`Holds` in terms of {name}`EvalList`. -/
 theorem holds_iff {Z : Set ℕ} {nf : NormalFormCode} {x : Fin nf.arity → ℕ} :
     nf.Holds Z x ↔ nf.EvalList Z (List.ofFn x) := (Iff.rfl)
 
-/-- Definition of `IsValid` unfolded. -/
+/-- Definition of {name}`IsValid` unfolded. -/
 theorem isValid_iff {Z : Set ℕ} {nf : NormalFormCode} :
     nf.IsValid Z ↔ ∀ l : List ℕ, l.length = nf.quantifiers.depth + nf.arity →
       ∃ b : Bool, encode b ∈ Code.eval Z.oracle nf.matrix (encode l) := (Iff.rfl)
 
-/-- `MatrixHolds` on a literal `NormalFormCode.mk` simplifies to matrix evaluation. -/
+/-- {name}`MatrixHolds` on a literal {name}`NormalFormCode.mk` simplifies to matrix evaluation. -/
 @[simp]
 theorem matrixHolds_mk (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (c : Code) (l : List ℕ) :
     (NormalFormCode.mk p k c).MatrixHolds Z l ↔ 1 ∈ Code.eval Z.oracle c (encode l) := (Iff.rfl)
 
-/-- `EvalList` on a literal `NormalFormCode.mk` simplifies to quantifier-prefix evaluation of the
-matrix. -/
+/-- {name}`EvalList` on a literal {name}`NormalFormCode.mk` simplifies to quantifier-prefix
+evaluation of the matrix. -/
 @[simp]
 theorem evalList_mk (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (c : Code) (xs : List ℕ) :
     (NormalFormCode.mk p k c).EvalList Z xs ↔
       p.Eval (fun l => 1 ∈ Code.eval Z.oracle c (encode l)) xs := (Iff.rfl)
 
-/-- `Holds` on a literal `NormalFormCode.mk` simplifies to quantifier-prefix evaluation of the
-matrix on `List.ofFn x`. -/
+/-- {name}`Holds` on a literal {name}`NormalFormCode.mk` simplifies to quantifier-prefix evaluation
+of the matrix on {lean}`List.ofFn x`. -/
 @[simp]
 theorem holds_mk (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (c : Code) (x : Fin k → ℕ) :
     (NormalFormCode.mk p k c).Holds Z x ↔
       p.Eval (fun l => 1 ∈ Code.eval Z.oracle c (encode l)) (List.ofFn x) := (Iff.rfl)
 
-/-- `IsValid` on a literal `NormalFormCode.mk` simplifies to totality and Boolean-valuedness of
-the matrix on variable lists of length `p.depth + k`. -/
+/-- {name}`IsValid` on a literal {name}`NormalFormCode.mk` simplifies to totality and
+Boolean-valuedness of the matrix on variable lists of length {lean}`p.depth + k`. -/
 @[simp]
 theorem isValid_mk (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (c : Code) :
     (NormalFormCode.mk p k c).IsValid Z ↔
@@ -185,7 +212,7 @@ theorem isValid_mk (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (c : Code) :
         ∃ b : Bool, encode b ∈ Code.eval Z.oracle c (encode l) := (Iff.rfl)
 
 /-- For a valid normal-form code and a list of the expected length, the matrix program halts with
-output `0` exactly when `MatrixHolds` fails. -/
+output $`0` exactly when {name}`MatrixHolds` fails. -/
 theorem IsValid.zero_mem_eval_iff {Z : Set ℕ} {nf : NormalFormCode} (h : nf.IsValid Z)
     {l : List ℕ} (hl : l.length = nf.quantifiers.depth + nf.arity) :
     0 ∈ Code.eval Z.oracle nf.matrix (encode l) ↔ ¬nf.MatrixHolds Z l := by
@@ -205,38 +232,38 @@ theorem IsValid.zero_mem_eval_iff {Z : Set ℕ} {nf : NormalFormCode} (h : nf.Is
 def falseCode (p : QuantifierPrefix) (k : ℕ) : NormalFormCode :=
   ⟨p, k, Code.zero⟩
 
-/-- The quantifier prefix of `falseCode p k` is `p`. -/
+/-- The quantifier prefix of {lean}`falseCode p k` is {lean}`p`. -/
 @[simp]
 theorem quantifiers_falseCode (p : QuantifierPrefix) (k : ℕ) :
     (falseCode p k).quantifiers = p := (rfl)
 
-/-- The arity of `falseCode p k` is `k`. -/
+/-- The arity of {lean}`falseCode p k` is {lean}`k`. -/
 @[simp]
 theorem arity_falseCode (p : QuantifierPrefix) (k : ℕ) :
     (falseCode p k).arity = k := (rfl)
 
-/-- The matrix program of `falseCode p k` is `Code.zero`. -/
+/-- The matrix program of {lean}`falseCode p k` is {name}`Code.zero`. -/
 @[simp]
 theorem matrix_falseCode (p : QuantifierPrefix) (k : ℕ) :
     (falseCode p k).matrix = Code.zero := (rfl)
 
-/-- Constructing `falseCode` is primitive recursive in the quantifier prefix and arity. -/
+/-- Constructing {name}`falseCode` is primitive recursive in the quantifier prefix and arity. -/
 theorem primrec₂_falseCode : Primrec₂ falseCode :=
   (primrec_mk.comp (Primrec.fst.pair (Primrec.snd.pair (Primrec.const Code.zero)))).to₂
 
-/-- The matrix of `falseCode` never holds. -/
+/-- The matrix of {name}`falseCode` never holds. -/
 @[simp]
 theorem matrixHolds_falseCode (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (l : List ℕ) :
     ¬(falseCode p k).MatrixHolds Z l := by
   simp [matrixHolds_iff]
 
-/-- `falseCode` is valid relative to every oracle. -/
+/-- {name}`falseCode` is valid relative to every oracle. -/
 @[simp]
 theorem isValid_falseCode (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) :
     (falseCode p k).IsValid Z :=
   isValid_iff.2 fun _ _ => ⟨false, by simp [falseCode]⟩
 
-/-- `falseCode` defines the identically false predicate on lists. -/
+/-- {name}`falseCode` defines the identically false predicate on lists. -/
 @[simp]
 theorem evalList_falseCode (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (xs : List ℕ) :
     ¬(falseCode p k).EvalList Z xs := by
@@ -246,7 +273,7 @@ theorem evalList_falseCode (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ) (xs : 
   rw [h]
   simp
 
-/-- `falseCode` defines the identically false tuple predicate. -/
+/-- {name}`falseCode` defines the identically false tuple predicate. -/
 @[simp]
 theorem holds_falseCode (Z : Set ℕ) (p : QuantifierPrefix) (k : ℕ)
     (x : Fin (falseCode p k).arity → ℕ) :
@@ -362,8 +389,8 @@ private theorem isClass_eval_of_valid {Z : Set ℕ} {p : QuantifierPrefix} {k : 
       (QuantifierPrefix.eval_pi_succ n) <|
       ih (isValid_of_depth_eq (by simp; omega) hc)
 
-/-- **Soundness of displayed normal-form codes.** A valid normal-form code relative to `Z` defines
-a predicate in the arithmetical pointclass named by its quantifier prefix. -/
+/-- *Soundness of displayed normal-form codes.* A valid normal-form code relative to {lean}`Z`
+defines a predicate in the arithmetical pointclass named by its quantifier prefix. -/
 theorem NormalFormCode.IsValid.isClass_holds {Z : Set ℕ} {nf : NormalFormCode}
     (h : nf.IsValid Z) : nf.quantifiers.IsClass Z (nf.Holds Z) :=
   isClass_eval_of_valid h
@@ -432,9 +459,10 @@ private theorem exists_code_of_isClass {Z : Set ℕ} {p : QuantifierPrefix} {k :
     exact exists_code_step forall_congr' (by simp) (QuantifierPrefix.eval_pi_succ n)
       (QuantifierPrefix.isClass_sigma.2 hq) heq (ih (k := k + 1))
 
-/-- **Normal-form representation theorem for tuple predicates.** A predicate on `Fin k → ℕ` belongs
-to the pointclass `p.IsClass Z` if and only if it is realized by a valid `NormalFormCode` with
-prefix `p` and arity `k`. -/
+/-- *Normal-form representation theorem for tuple predicates.* A predicate on {lean}`Fin k → ℕ`
+belongs to the pointclass {name}`TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass` of
+{lean}`p` relative to {lean}`Z` if and only if it is realized by a valid {name}`NormalFormCode` with
+prefix {lean}`p` and arity {lean}`k`. -/
 theorem isClass_iff_exists_normalFormCode {Z : Set ℕ} {p : QuantifierPrefix} {k : ℕ}
     {P : (Fin k → ℕ) → Prop} :
     p.IsClass Z P ↔
@@ -447,8 +475,8 @@ theorem isClass_iff_exists_normalFormCode {Z : Set ℕ} {p : QuantifierPrefix} {
   · rintro ⟨nf, rfl, rfl, hval, hsem⟩
     exact hval.isClass_holds.of_eq fun x => NormalFormCode.holds_iff.trans (hsem x)
 
-/-- A `k`-ary predicate is Σ⁰ₙ relative to `Z` if and only if it is defined by a valid displayed
-normal-form code with prefix `QuantifierPrefix.ofSigma n` and arity `k`. -/
+/-- A {lean}`k`-ary predicate is Σ⁰ₙ relative to {lean}`Z` if and only if it is defined by a valid
+displayed normal-form code with prefix {lean}`QuantifierPrefix.ofSigma n` and arity {lean}`k`. -/
 theorem isSigma_iff_exists_normalFormCode {Z : Set ℕ} {n k : ℕ} {P : (Fin k → ℕ) → Prop} :
     IsSigma Z n P ↔
       ∃ nf : NormalFormCode, nf.quantifiers = QuantifierPrefix.ofSigma n ∧ nf.arity = k ∧
@@ -456,8 +484,8 @@ theorem isSigma_iff_exists_normalFormCode {Z : Set ℕ} {n k : ℕ} {P : (Fin k 
   rw [← QuantifierPrefix.isClass_ofSigma]
   exact isClass_iff_exists_normalFormCode
 
-/-- A `k`-ary predicate is Π⁰ₙ relative to `Z` if and only if it is defined by a valid displayed
-normal-form code with prefix `QuantifierPrefix.ofPi n` and arity `k`. -/
+/-- A {lean}`k`-ary predicate is Π⁰ₙ relative to {lean}`Z` if and only if it is defined by a valid
+displayed normal-form code with prefix {lean}`QuantifierPrefix.ofPi n` and arity {lean}`k`. -/
 theorem isPi_iff_exists_normalFormCode {Z : Set ℕ} {n k : ℕ} {P : (Fin k → ℕ) → Prop} :
     IsPi Z n P ↔
       ∃ nf : NormalFormCode, nf.quantifiers = QuantifierPrefix.ofPi n ∧ nf.arity = k ∧
@@ -465,8 +493,9 @@ theorem isPi_iff_exists_normalFormCode {Z : Set ℕ} {n k : ℕ} {P : (Fin k →
   rw [← QuantifierPrefix.isClass_ofPi]
   exact isClass_iff_exists_normalFormCode
 
-/-- A predicate on any primitive-codable type `α` belongs to `p.IsClass Z` if and only if it is
-defined on singleton encoded inputs `[encode x]` by a valid unary normal-form code of prefix `p`. -/
+/-- A predicate on any primitive-codable type {lean}`α` belongs to
+{lean}`QuantifierPrefix.IsClass Z p (α := α)` if and only if it is defined on singleton encoded
+inputs $`[\operatorname{encode}(x)]` by a valid unary normal-form code of prefix {lean}`p`. -/
 theorem isClass_iff_exists_normalFormCode_unary {Z : Set ℕ} {p : QuantifierPrefix}
     {α : Type*} [Primcodable α] {P : α → Prop} :
     p.IsClass Z P ↔
@@ -497,7 +526,7 @@ theorem isClass_iff_exists_normalFormCode_unary {Z : Set ℕ} {p : QuantifierPre
     refine hclass.of_eq fun x => ?_
     simpa [NormalFormCode.holds_iff, List.ofFn_succ] using hsem x
 
-/-! ### Exact Π⁰₂-completeness and undecidability of `NormalFormCode.IsValid` -/
+/-! ### Exact Π⁰₂-completeness and undecidability of {forward}`NormalFormCode.IsValid` -/
 
 /-- Validity of normal-form codes is Π⁰₂ relative to the oracle. -/
 theorem isPi_two_isValid {Z : Set ℕ} : IsPi Z 2 (NormalFormCode.IsValid Z) := by
@@ -530,9 +559,9 @@ theorem isPi_two_isValid {Z : Set ℕ} : IsPi Z 2 (NormalFormCode.IsValid Z) := 
       exact (hne hl).elim
     · exact hb
 
-/-- There is an injective primitive recursive map sending each single-oracle program index `e` to a
-normal-form code that is valid relative to `Z` if and only if `e` is total relative to `Z`,
-uniformly for every oracle `Z`. -/
+/-- There is an injective primitive recursive map sending each single-oracle program index $`e` to a
+normal-form code that is valid relative to $`Z` if and only if $`e` is total relative to $`Z`,
+uniformly for every oracle $`Z`. -/
 theorem exists_primrec_totality_iff_isValid :
     ∃ f : ℕ → NormalFormCode, Primrec f ∧ Function.Injective f ∧
       ∀ (Z : Set ℕ) (e : ℕ), e ∈ totality Z ↔ (f e).IsValid Z := by
@@ -565,20 +594,20 @@ theorem exists_primrec_totality_iff_isValid :
       obtain ⟨b, hb⟩ := h [x] rfl
       exact ((hmem x (encode b)).1 hb).1
 
-/-- Totality relative to `Z` one-one reduces to `NormalFormCode.IsValid Z`. -/
+/-- Totality relative to {lean}`Z` one-one reduces to {lean}`NormalFormCode.IsValid Z`. -/
 theorem oneOneReducible_totality_isValid {Z : Set ℕ} :
     OneOneReducible (· ∈ totality Z) (NormalFormCode.IsValid Z) := by
   obtain ⟨f, hf, hinj, hiff⟩ := exists_primrec_totality_iff_isValid
   exact ⟨f, hf.to_comp, hinj, hiff Z⟩
 
-/-- Every Π⁰₂ predicate relative to `Z` one-one reduces to `NormalFormCode.IsValid Z` by an
-ordinary computable function. -/
+/-- Every Π⁰₂ predicate relative to {lean}`Z` one-one reduces to {lean}`NormalFormCode.IsValid Z` by
+an ordinary computable function. -/
 theorem IsPi.oneOneReducible_isValid {Z : Set ℕ} {α : Type*} [Primcodable α] {p : α → Prop}
     (hp : IsPi Z 2 p) : OneOneReducible p (NormalFormCode.IsValid Z) :=
   hp.oneOneReducible_totality.trans oneOneReducible_totality_isValid
 
-/-- A predicate is Π⁰₂ relative to `Z` if and only if it one-one reduces to normal-form validity
-relative to `Z`. -/
+/-- A predicate is Π⁰₂ relative to {lean}`Z` if and only if it one-one reduces to normal-form
+validity relative to {lean}`Z`. -/
 theorem isPi_two_iff_oneOneReducible_isValid {Z : Set ℕ} {α : Type*} [Primcodable α]
     {p : α → Prop} : IsPi Z 2 p ↔ OneOneReducible p (NormalFormCode.IsValid Z) :=
   ⟨IsPi.oneOneReducible_isValid, fun h => isPi_two_isValid.of_oneOneReducible h⟩

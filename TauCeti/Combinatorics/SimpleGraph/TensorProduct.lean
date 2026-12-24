@@ -8,43 +8,51 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of simple graphs
 
-The tensor product (also called the direct, categorical or Kronecker product) of graphs `G` on
-`V` and `H` on `W` is the graph on `V × W` in which `(a, b)` and `(a', b')` are adjacent when
-`a ~ a'` in `G` and `b ~ b'` in `H`. Its neighbourhoods are the products of the neighbourhoods of
-the factors, so degrees multiply, and its adjacency matrix is the Kronecker product
-`A_G ⊗ₖ A_H`. Hence, for finite graphs, the adjacency spectrum of the tensor product is the
-multiset of the products `θ η` of an adjacency eigenvalue `θ` of `G` and an adjacency eigenvalue
-`η` of `H`.
+The tensor product (also called the direct, categorical or Kronecker product) of graphs $`G` on $`V`
+and $`H` on $`W` is the graph on $`V \times W` in which $`(a, b)` and $`(a', b')` are adjacent when
+$`a \sim a'` in $`G` and $`b \sim b'` in $`H`. Its neighbourhoods are the products of the
+neighbourhoods of the factors, so degrees multiply, and its adjacency matrix is the Kronecker
+product $`A_G \otimes_k A_H`. Hence, for finite graphs, the adjacency spectrum of the tensor product
+is the multiset of the products $`\theta \eta` of an adjacency eigenvalue $`\theta` of $`G` and an
+adjacency eigenvalue $`\eta` of $`H`.
 
 ## Main definitions
 
-* `SimpleGraph.tensorProd G H`: the tensor product, on `V × W`.
-* `SimpleGraph.Hom.tensorProdFst`, `SimpleGraph.Hom.tensorProdSnd`,
-  `SimpleGraph.Hom.tensorProdLift`: projections and pairing for its universal property.
+* {forward_lean}`SimpleGraph.tensorProd G H`: the tensor product, on $`V \times W`.
+* {forward}`SimpleGraph.Hom.tensorProdFst`, {forward}`SimpleGraph.Hom.tensorProdSnd`,
+  {forward}`SimpleGraph.Hom.tensorProdLift`: projections and pairing for its universal property.
 
 ## Main results
 
-* `SimpleGraph.tensorProd_adj`: the adjacency relation.
-* `SimpleGraph.tensorProd_bot`, `SimpleGraph.bot_tensorProd`, `SimpleGraph.tensorProd_mono`: a
-  tensor product with an edgeless graph is edgeless, and the tensor product is monotone.
-* `SimpleGraph.neighborSet_tensorProd`, `SimpleGraph.neighborFinset_tensorProd`,
-  `SimpleGraph.degree_tensorProd`, `SimpleGraph.IsRegularOfDegree.tensorProd`: neighbourhoods are
-  products of neighbourhoods and degrees multiply.
-* `SimpleGraph.adjMatrix_tensorProd`: `A(G × H) = A_G ⊗ₖ A_H`.
-* `SimpleGraph.adjSpectrum_tensorProd`: the adjacency spectrum is the multiset of pairwise
+* {forward}`SimpleGraph.tensorProd_adj`: the adjacency relation.
+* {forward}`SimpleGraph.tensorProd_bot`, {forward}`SimpleGraph.bot_tensorProd`,
+  {forward}`SimpleGraph.tensorProd_mono`: a tensor product with an edgeless graph is edgeless, and
+  the tensor product is monotone.
+* {forward}`SimpleGraph.neighborSet_tensorProd`, {forward}`SimpleGraph.neighborFinset_tensorProd`,
+  {forward}`SimpleGraph.degree_tensorProd`, {forward}`SimpleGraph.IsRegularOfDegree.tensorProd`:
+  neighbourhoods are products of neighbourhoods and degrees multiply.
+* {forward}`SimpleGraph.adjMatrix_tensorProd`: $`A(G \times H) = A_G \otimes_k A_H`.
+* {forward}`SimpleGraph.adjSpectrum_tensorProd`: the adjacency spectrum is the multiset of pairwise
   products.
 
-The definition, the degree formula and the adjacency matrix are adapted from `tensorProd`,
-`degree_tensorProd` and `adjMatrix_tensorProd` in `ASGT/GraphSpectra/Families.lean` of B. Braams,
-`lean-ASGT`, <https://github.com/bjbraams/lean-ASGT>.
+The definition, the degree formula and the adjacency matrix are adapted from
+{forward_lean (ns := SimpleGraph.Hom)}`tensorProd`,
+{forward (full := SimpleGraph.degree_tensorProd)}`degree_tensorProd` and
+{forward (full := SimpleGraph.adjMatrix_tensorProd)}`adjMatrix_tensorProd` in
+[ASGT/GraphSpectra/Families.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/Families.lean)
+of B. Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT),
+{url}`https://github.com/bjbraams/lean-ASGT`.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §1.4.7,
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §1.4.7,
   p. 10.
 -/
 
@@ -57,9 +65,9 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G G₂ : SimpleGraph V} {H H₂ : SimpleGraph W}
 
-/-- The **tensor product** (direct, categorical or Kronecker product) of two simple graphs: the
-graph on `V × W` in which `(a, b)` and `(a', b')` are adjacent when `a` and `a'` are adjacent in
-`G` and `b` and `b'` are adjacent in `H`. -/
+/-- The *tensor product* (direct, categorical or Kronecker product) of two simple graphs: the graph
+on $`V \times W` in which $`(a, b)` and $`(a', b')` are adjacent when $`a` and $`a'` are adjacent in
+{lean}`G` and $`b` and $`b'` are adjacent in {lean}`H`. -/
 def tensorProd (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V × W) where
   Adj p q := G.Adj p.1 q.1 ∧ H.Adj p.2 q.2
   symm.symm _ _ h := ⟨h.1.symm, h.2.symm⟩
@@ -150,8 +158,8 @@ theorem Hom.tensorProdLift_unique (f : K →g G) (g : K →g H) (k : K →g G.te
 
 /-! ### Neighbourhoods and degrees -/
 
-/-- The neighbours of `p` in the tensor product are the pairs of a neighbour of `p.1` and a
-neighbour of `p.2`. -/
+/-- The neighbours of {lean}`p` in the tensor product are the pairs of a neighbour of {lean}`p.1`
+and a neighbour of {lean}`p.2`. -/
 theorem neighborSet_tensorProd (p : V × W) :
     (G.tensorProd H).neighborSet p = G.neighborSet p.1 ×ˢ H.neighborSet p.2 := by
   ext q
@@ -162,8 +170,8 @@ instance tensorProdFintypeNeighborSet (p : V × W) [Fintype (G.neighborSet p.1)]
   Fintype.ofFinset (G.neighborFinset p.1 ×ˢ H.neighborFinset p.2) fun q => by
     simp only [mem_product, mem_neighborFinset, mem_neighborSet, tensorProd_adj]
 
-/-- The neighbours of `p` in the tensor product form the product of the neighbour finsets of its
-coordinates. -/
+/-- The neighbours of {lean}`p` in the tensor product form the product of the neighbour finsets of
+its coordinates. -/
 theorem neighborFinset_tensorProd (p : V × W) [Fintype (G.neighborSet p.1)]
     [Fintype (H.neighborSet p.2)] [Fintype ((G.tensorProd H).neighborSet p)] :
     (G.tensorProd H).neighborFinset p = G.neighborFinset p.1 ×ˢ H.neighborFinset p.2 := by
@@ -175,7 +183,8 @@ theorem degree_tensorProd (p : V × W) [Fintype (G.neighborSet p.1)]
     (G.tensorProd H).degree p = G.degree p.1 * H.degree p.2 := by
   simp only [← card_neighborFinset_eq_degree, neighborFinset_tensorProd, card_product]
 
-/-- If `G` is `r`-regular and `H` is `s`-regular, then their tensor product is `r s`-regular. -/
+/-- If {lean}`G` is {lean}`r`-regular and {lean}`H` is {lean}`s`-regular, then their tensor product
+is {lean}`r * s`-regular. -/
 theorem IsRegularOfDegree.tensorProd [LocallyFinite G] [LocallyFinite H]
     [LocallyFinite (G.tensorProd H)] {r s : ℕ} (hG : G.IsRegularOfDegree r)
     (hH : H.IsRegularOfDegree s) : (G.tensorProd H).IsRegularOfDegree (r * s) := fun p => by
@@ -184,7 +193,7 @@ theorem IsRegularOfDegree.tensorProd [LocallyFinite G] [LocallyFinite H]
 /-! ### The adjacency matrix and its spectrum -/
 
 /-- The adjacency matrix of the tensor product is the Kronecker product of the adjacency
-matrices of the factors: `A(G × H) = A_G ⊗ₖ A_H`. -/
+matrices of the factors: $`A(G \times H) = A_G \otimes_k A_H`. -/
 theorem adjMatrix_tensorProd (R : Type*) [MulZeroOneClass R] [DecidableRel G.Adj]
     [DecidableRel H.Adj] :
     (G.tensorProd H).adjMatrix R = G.adjMatrix R ⊗ₖ H.adjMatrix R := by
@@ -192,9 +201,9 @@ theorem adjMatrix_tensorProd (R : Type*) [MulZeroOneClass R] [DecidableRel G.Adj
   simp only [kroneckerMap_apply, adjMatrix_apply, tensorProd_adj, ite_and, ite_mul, one_mul,
     zero_mul]
 
-/-- **Spectrum of the tensor product.** The adjacency spectrum of the tensor product of two
-finite graphs is the multiset of the products of an adjacency eigenvalue of `G` and an adjacency
-eigenvalue of `H`. -/
+/-- *Spectrum of the tensor product.* The adjacency spectrum of the tensor product of two finite
+graphs is the multiset of the products of an adjacency eigenvalue of {lean}`G` and an adjacency
+eigenvalue of {lean}`H`. -/
 theorem adjSpectrum_tensorProd [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
     [DecidableRel G.Adj] [DecidableRel H.Adj] :
     (G.tensorProd H).adjSpectrum =

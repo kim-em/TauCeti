@@ -9,6 +9,9 @@ public import TauCeti.Computability.SingleOracle.Limit
 public import TauCeti.Computability.Enumeration.Code
 import TauCeti.Computability.Approximation.Limit
 import TauCeti.Computability.SingleOracle.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Modulus Lemma for c.e. oracles
@@ -25,14 +28,14 @@ unbounded search using the oracle, not by choosing an unspecified stabilization 
 
 ## Main results
 
-* `TauCeti.Approximation.exists_computable_isModulus_of_stages`: the presentation-level
+* {forward}`TauCeti.Approximation.exists_computable_isModulus_of_stages`: the presentation-level
   statement, for any increasing computable finite-stage enumeration.
-* `TauCeti.Approximation.computableIn_iff_exists_isModulus_of_rePred`: the Modulus Lemma,
+* {forward}`TauCeti.Approximation.computableIn_iff_exists_isModulus_of_rePred`: the Modulus Lemma,
   including its converse, for total natural-valued functions.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987,
   Modulus Lemma III.3.2.
 -/
 
@@ -123,7 +126,7 @@ private theorem evaln_eq_some_of_certifiedStage (hA : Monotone A)
   intro z hz
   exact ⟨fun hz' => hA hst hz', fun hz' => (hprefix z hz).2 (subset_stageLimit A t hz')⟩
 
-/-- **Modulus Lemma for a specified enumeration.** A total function computable in the limit of
+/-- *Modulus Lemma for a specified enumeration.* A total function computable in the limit of
 increasing computable finite stages has a computable approximation with a modulus computable
 in that limit set. The enumeration need not start empty or enumerate one element at a time. -/
 theorem exists_computable_isModulus_of_stages (hA : Monotone A)
@@ -149,9 +152,9 @@ theorem exists_computable_isModulus_of_stages (hA : Monotone A)
     have heq : d.output = g x := by simpa [hc] using hout
     simp [f, hd, heq]
 
-/-- **Modulus Lemma.** For a c.e. oracle `Z`, a total natural-valued function is computable in
-`Z` exactly when it has a computable approximation with a `Z`-computable modulus. In particular,
-no computable modulus is asserted when `Z` itself is noncomputable. -/
+/-- *Modulus Lemma.* For a c.e. oracle {lean}`Z`, a total natural-valued function is computable in
+{lean}`Z` exactly when it has a computable approximation with a {lean}`Z`-computable modulus. In
+particular, no computable modulus is asserted when {lean}`Z` itself is noncomputable. -/
 theorem computableIn_iff_exists_isModulus_of_rePred {Z : Set ℕ}
     (hZ : REPred (· ∈ Z)) :
     ComputableIn {Z.oracle} g ↔

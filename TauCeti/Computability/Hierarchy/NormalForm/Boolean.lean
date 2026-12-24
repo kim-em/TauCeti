@@ -8,28 +8,37 @@ module
 public import TauCeti.Computability.Hierarchy.NormalForm.Basic
 import TauCeti.Data.List.TakeDrop
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective Boolean transformations of arithmetical normal-form codes
 
 This file implements primitive recursive, oracle-independent Boolean connectives on displayed
-arithmetical normal forms (`NormalFormCode`):
+arithmetical normal forms
+({forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode`):
 
-* `NormalFormCode.neg`: complementation, dualizing the quantifier prefix and negating the matrix.
-* `NormalFormCode.and` and `NormalFormCode.or`: finite conjunction and disjunction at a common
-  quantifier prefix and arity, unpairing all bound variables simultaneously and returning `none`
-  when the operands' quantifier prefixes or arities differ.
+* {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.neg)}`NormalFormCode.neg`:
+  complementation, dualizing the quantifier prefix and negating the matrix.
+* {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.and)}`NormalFormCode.and` and
+  {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.or)}`NormalFormCode.or`: finite
+  conjunction and disjunction at a common quantifier prefix and arity, unpairing all bound variables
+  simultaneously and returning {name}`none` when the operands' quantifier prefixes or arities
+  differ.
 
-Every transformation is proved primitive recursive on `NormalFormCode` without depending on the
-oracle. For valid operands — and, in the case of `and` and `or`, when the operation succeeds
-(`= some nf`, meaning the operands have matching quantifier prefixes and arities) — each
-transformation preserves semantic validity (`NormalFormCode.IsValid Z`) and satisfies its exact
-semantic equation relative to every oracle `Z` (on tuples of the declared arity and on variable
-lists of that length).
+Every transformation is proved primitive recursive on
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode` without
+depending on the oracle. For valid operands — and, in the case of {name}`and` and {name}`or`, when
+the operation succeeds ($`= \operatorname{some}(\mathit{nf})`, meaning the operands have matching
+quantifier prefixes and arities) — each transformation preserves semantic validity
+({forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode.IsValid Z`)
+and satisfies its exact semantic equation relative to every oracle $`Z` (on tuples of the declared
+arity and on variable lists of that length).
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.1.
 -/
 
 public section
@@ -55,7 +64,7 @@ theorem quantifiers_neg (nf : NormalFormCode) : nf.neg.quantifiers = nf.quantifi
 @[simp]
 theorem arity_neg (nf : NormalFormCode) : nf.neg.arity = nf.arity := (rfl)
 
-/-- Complementation negates the matrix program via `Code.boolNot`. -/
+/-- Complementation negates the matrix program via {name}`Code.boolNot`. -/
 @[simp]
 theorem matrix_neg (nf : NormalFormCode) : nf.neg.matrix = Code.boolNot nf.matrix := (rfl)
 
@@ -354,18 +363,18 @@ private theorem holds_binop {op : Code → Code → Code} {P : Prop → Prop →
   exact heval h₁ h₂ h (by simp [arity_binop h])
 
 /-- Effective conjunction of two normal-form codes at a common quantifier prefix and arity,
-unpairing the first `nf₁.quantifiers.depth` bound variables and returning `none` when the
-quantifier prefixes or arities differ. -/
+unpairing the first {lean}`nf₁.quantifiers.depth` bound variables and returning {name}`none` when
+the quantifier prefixes or arities differ. -/
 noncomputable def and (nf₁ nf₂ : NormalFormCode) : Option NormalFormCode :=
   binop Code.boolAnd nf₁ nf₂
 
 /-- Effective disjunction of two normal-form codes at a common quantifier prefix and arity,
-unpairing the first `nf₁.quantifiers.depth` bound variables and returning `none` when the
-quantifier prefixes or arities differ. -/
+unpairing the first {lean}`nf₁.quantifiers.depth` bound variables and returning {name}`none` when
+the quantifier prefixes or arities differ. -/
 noncomputable def or (nf₁ nf₂ : NormalFormCode) : Option NormalFormCode :=
   binop Code.boolOr nf₁ nf₂
 
-/-- Conjunction returns `none` if and only if the quantifier prefixes or arities differ. -/
+/-- Conjunction returns {name}`none` if and only if the quantifier prefixes or arities differ. -/
 @[simp]
 theorem and_eq_none_iff (nf₁ nf₂ : NormalFormCode) :
     nf₁.and nf₂ = none ↔ nf₁.quantifiers ≠ nf₂.quantifiers ∨ nf₁.arity ≠ nf₂.arity :=
@@ -383,7 +392,7 @@ theorem exists_and_iff (nf₁ nf₂ : NormalFormCode) :
     (∃ nf, nf₁.and nf₂ = some nf) ↔ nf₁.quantifiers = nf₂.quantifiers ∧ nf₁.arity = nf₂.arity :=
   exists_binop_iff Code.boolAnd nf₁ nf₂
 
-/-- Disjunction returns `none` if and only if the quantifier prefixes or arities differ. -/
+/-- Disjunction returns {name}`none` if and only if the quantifier prefixes or arities differ. -/
 @[simp]
 theorem or_eq_none_iff (nf₁ nf₂ : NormalFormCode) :
     nf₁.or nf₂ = none ↔ nf₁.quantifiers ≠ nf₂.quantifiers ∨ nf₁.arity ≠ nf₂.arity :=
@@ -401,10 +410,10 @@ theorem exists_or_iff (nf₁ nf₂ : NormalFormCode) :
     (∃ nf, nf₁.or nf₂ = some nf) ↔ nf₁.quantifiers = nf₂.quantifiers ∧ nf₁.arity = nf₂.arity :=
   exists_binop_iff Code.boolOr nf₁ nf₂
 
-/-- When the quantifier prefixes and arities agree, `and` returns `some` of a normal-form code
-whose matrix applies `Code.boolAnd` to `nf₁.matrix` and `nf₂.matrix` composed with
-oracle-independent unpairing preprocessors on the first `nf₁.quantifiers.depth` bound
-variables. -/
+/-- When the quantifier prefixes and arities agree, {name}`and` returns {name}`some` of a
+normal-form code whose matrix applies {name}`Code.boolAnd` to {lean}`nf₁.matrix` and
+{lean}`nf₂.matrix` composed with oracle-independent unpairing preprocessors on the first
+{lean}`nf₁.quantifiers.depth` bound variables. -/
 theorem exists_and_eq_some {nf₁ nf₂ : NormalFormCode}
     (hq : nf₁.quantifiers = nf₂.quantifiers) (ha : nf₁.arity = nf₂.arity) :
     ∃ c₁ c₂ : Code,
@@ -420,9 +429,10 @@ theorem exists_and_eq_some {nf₁ nf₂ : NormalFormCode}
   simp only [← unpairFst_eq, ← unpairSnd_eq]
   exact exists_binop_eq_some hq ha
 
-/-- When the quantifier prefixes and arities agree, `or` returns `some` of a normal-form code
-whose matrix applies `Code.boolOr` to `nf₁.matrix` and `nf₂.matrix` composed with oracle-independent
-unpairing preprocessors on the first `nf₁.quantifiers.depth` bound variables. -/
+/-- When the quantifier prefixes and arities agree, {name}`or` returns {name}`some` of a normal-form
+code whose matrix applies {name}`Code.boolOr` to {lean}`nf₁.matrix` and {lean}`nf₂.matrix` composed
+with oracle-independent unpairing preprocessors on the first {lean}`nf₁.quantifiers.depth` bound
+variables. -/
 theorem exists_or_eq_some {nf₁ nf₂ : NormalFormCode}
     (hq : nf₁.quantifiers = nf₂.quantifiers) (ha : nf₁.arity = nf₂.arity) :
     ∃ c₁ c₂ : Code,
@@ -458,7 +468,7 @@ theorem arity_and {nf₁ nf₂ nf : NormalFormCode} (h : nf₁.and nf₂ = some 
     nf.arity = nf₁.arity :=
   arity_binop h
 
-/-- A successful conjunction builds its matrix program from `Code.boolAnd` composed with two
+/-- A successful conjunction builds its matrix program from {name}`Code.boolAnd` composed with two
 oracle-independent unpairing preprocessors. -/
 theorem exists_matrix_and {nf₁ nf₂ nf : NormalFormCode} (h : nf₁.and nf₂ = some nf) :
     ∃ c₁ c₂ : Code,
@@ -492,7 +502,7 @@ theorem arity_or {nf₁ nf₂ nf : NormalFormCode} (h : nf₁.or nf₂ = some nf
     nf.arity = nf₁.arity :=
   arity_binop h
 
-/-- A successful disjunction builds its matrix program from `Code.boolOr` composed with two
+/-- A successful disjunction builds its matrix program from {name}`Code.boolOr` composed with two
 oracle-independent unpairing preprocessors. -/
 theorem exists_matrix_or {nf₁ nf₂ nf : NormalFormCode} (h : nf₁.or nf₂ = some nf) :
     ∃ c₁ c₂ : Code,
@@ -527,8 +537,8 @@ theorem IsValid.or {Z : Set ℕ} {nf₁ nf₂ nf : NormalFormCode}
   isValid_binop Code.eval_boolOr h₁ h₂ h
 
 /-- Matrix semantics for a successful conjunction on variable lists of the expected length: the
-bound prefix of length `nf₁.quantifiers.depth` is unpaired coordinatewise while the free variables
-are kept. -/
+bound prefix of length {lean}`nf₁.quantifiers.depth` is unpaired coordinatewise while the free
+variables are kept. -/
 theorem matrixHolds_and {Z : Set ℕ} {nf₁ nf₂ nf : NormalFormCode}
     (h₁ : nf₁.IsValid Z) (h₂ : nf₂.IsValid Z) (h : nf₁.and nf₂ = some nf)
     {l : List ℕ} (hl : l.length = nf₁.quantifiers.depth + nf₁.arity) :
@@ -541,8 +551,8 @@ theorem matrixHolds_and {Z : Set ℕ} {nf₁ nf₂ nf : NormalFormCode}
     matrixHolds_binop Code.eval_boolAnd (fun _ _ => Iff.of_eq (Bool.and_eq_true _ _)) h₁ h₂ h hl
 
 /-- Matrix semantics for a successful disjunction on variable lists of the expected length: the
-bound prefix of length `nf₁.quantifiers.depth` is unpaired coordinatewise while the free variables
-are kept. -/
+bound prefix of length {lean}`nf₁.quantifiers.depth` is unpaired coordinatewise while the free
+variables are kept. -/
 theorem matrixHolds_or {Z : Set ℕ} {nf₁ nf₂ nf : NormalFormCode}
     (h₁ : nf₁.IsValid Z) (h₂ : nf₂.IsValid Z) (h : nf₁.or nf₂ = some nf)
     {l : List ℕ} (hl : l.length = nf₁.quantifiers.depth + nf₁.arity) :

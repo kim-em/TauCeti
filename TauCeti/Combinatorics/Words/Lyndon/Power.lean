@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Words.Lyndon.Basic
 
+set_option doc.verso true
+
 /-!
 # Lexicographic comparison of powers of Lyndon words
 
@@ -17,7 +19,7 @@ lengths preserves and reflects strict order. This identifies the increasing orde
 Lyndon roots with the increasing order of the corresponding periodic necklaces.
 
 The argument uses the Lyndon suffix comparison, in the form
-`List.IsLyndon.append_lt_iff`, from Grinberg–Reiner, *Hopf Algebras in Combinatorics*,
+{name}`List.IsLyndon.append_lt_iff`, from Grinberg–Reiner, _Hopf Algebras in Combinatorics_,
 arXiv:1409.8356v7, Proposition 6.1.14.
 -/
 

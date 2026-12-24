@@ -7,51 +7,61 @@ module
 
 public import TauCeti.Combinatorics.Young.Interlacing
 public import TauCeti.Combinatorics.Young.OfRowLens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertical strips of Young diagrams
 
-A skew shape `μ / ν` is a **vertical strip** when it has at most one cell in each *row*: `ν` is
-contained in `μ`, and no row of `μ` is longer than the corresponding row of `ν` by more than one
-cell.  This file defines that relation, `YoungDiagram.IsVerticalStrip`, and identifies the vertical
-strips over a fixed `ν` inside `N` rows with the sets of rows that grow.
+A skew shape $`\mu / \nu` is a *vertical strip* when it has at most one cell in each _row_: $`\nu`
+is contained in $`\mu`, and no row of $`\mu` is longer than the corresponding row of $`\nu` by more
+than one cell. This file defines that relation, {forward}`YoungDiagram.IsVerticalStrip`, and
+identifies the vertical strips over a fixed $`\nu` inside $`N` rows with the sets of rows that grow.
 
 Vertical strips are the shapes added by multiplying a Schur polynomial by an elementary symmetric
-polynomial, just as the horizontal strips of `YoungDiagram.InterlacedBy` — at most one cell in each
-*column* — are those added by a complete homogeneous one.  Row lengths are the convenient
-coordinates: one inequality `ν.rowLen i ≤ μ.rowLen i ≤ ν.rowLen i + 1` per row, so a vertical strip
-over `ν` is exactly a shift of the row lengths of `ν` by the indicator of a set of rows.  The two
-directions of that correspondence are `YoungDiagram.isVerticalStrip_ofRowLensFin` and
-`YoungDiagram.IsVerticalStrip.ofRowLensFin_lengthenedRows`.
+polynomial, just as the horizontal strips of {name}`YoungDiagram.InterlacedBy` — at most one cell in
+each _column_ — are those added by a complete homogeneous one. Row lengths are the convenient
+coordinates: one inequality
+$`\operatorname{rowLen}_\nu(i) \le \operatorname{rowLen}_\mu(i) \le \operatorname{rowLen}_\nu(i) + 1`
+per row, so a vertical strip over $`\nu` is exactly a shift of the row lengths of $`\nu` by the
+indicator of a set of rows. The two directions of that correspondence are
+{forward}`YoungDiagram.isVerticalStrip_ofRowLensFin` and
+{forward}`YoungDiagram.IsVerticalStrip.ofRowLensFin_lengthenedRows`.
 
 ## Main definitions
 
-* `YoungDiagram.IsVerticalStrip`: `IsVerticalStrip μ ν` says that `μ / ν` is a vertical strip.  The
-  larger shape is written first, as in `YoungDiagram.IsRimHook`.
-* `YoungDiagram.lengthenedRows`: the rows below `N` on which `μ` is longer than `ν`.
+* {forward}`YoungDiagram.IsVerticalStrip`:
+  {forward_lean (ns := YoungDiagram.IsVerticalStrip)}`IsVerticalStrip μ ν` says that $`\mu / \nu` is
+  a vertical strip. The larger shape is written first, as in
+  {name (scope := "TauCeti.Combinatorics.Young.RimHook")}`YoungDiagram.IsRimHook`.
+* {forward}`YoungDiagram.lengthenedRows`: the rows below $`N` on which $`\mu` is longer than $`\nu`.
 
 ## Main results
 
-* `YoungDiagram.IsVerticalStrip.le`: the shape below a vertical strip is a sub-diagram.
-* `YoungDiagram.isVerticalStrip_iff_interlacedBy_transpose`: a vertical strip is a transposed
-  horizontal strip, so the relation is the transpose of `YoungDiagram.InterlacedBy`.
-* `YoungDiagram.existsUnique_isVerticalStrip_forall_even_rowLen`: every shape contains exactly one
-  shape with all rows of even length below a vertical strip.
-* `YoungDiagram.isVerticalStrip_ofRowLensFin` and `YoungDiagram.card_ofRowLensFin_add_ite`: adding
-  one cell to each row in a set `T` gives a vertical strip whenever the resulting row lengths are
-  still weakly decreasing, and it has `T.card` more cells.
-* `YoungDiagram.antitone_rowLen_add_ite_of_injective`: raising by one the beta-numbers
-  (`YoungDiagram.betaNumber`) indexed by a set `T` keeps the row lengths weakly decreasing as soon
-  as it keeps the beta-numbers pairwise distinct.
-* `YoungDiagram.IsVerticalStrip.ofRowLensFin_lengthenedRows`: conversely, a vertical strip over `ν`
-  with at most `N` rows is obtained in this way from `YoungDiagram.lengthenedRows`, whose size is
-  computed by `YoungDiagram.IsVerticalStrip.card_eq_add_card_lengthenedRows`.
-* `YoungDiagram.IsVerticalStrip.injective_betaNumber_add_ite`: the rows a vertical strip lengthens
-  do keep the beta-numbers pairwise distinct, so they are one of the sets above.
+* {forward}`YoungDiagram.IsVerticalStrip.le`: the shape below a vertical strip is a sub-diagram.
+* {forward}`YoungDiagram.isVerticalStrip_iff_interlacedBy_transpose`: a vertical strip is a
+  transposed horizontal strip, so the relation is the transpose of
+  {name}`YoungDiagram.InterlacedBy`.
+* {forward}`YoungDiagram.existsUnique_isVerticalStrip_forall_even_rowLen`: every shape contains
+  exactly one shape with all rows of even length below a vertical strip.
+* {forward}`YoungDiagram.isVerticalStrip_ofRowLensFin` and
+  {forward}`YoungDiagram.card_ofRowLensFin_add_ite`: adding one cell to each row in a set $`T` gives
+  a vertical strip whenever the resulting row lengths are still weakly decreasing, and it has
+  {name}`Finset.card` of $`T` more cells.
+* {forward}`YoungDiagram.antitone_rowLen_add_ite_of_injective`: raising by one the beta-numbers
+  ({name}`YoungDiagram.betaNumber`) indexed by a set $`T` keeps the row lengths weakly decreasing as
+  soon as it keeps the beta-numbers pairwise distinct.
+* {forward}`YoungDiagram.IsVerticalStrip.ofRowLensFin_lengthenedRows`: conversely, a vertical strip
+  over $`\nu` with at most $`N` rows is obtained in this way from
+  {forward}`YoungDiagram.lengthenedRows`, whose size is computed by
+  {forward}`YoungDiagram.IsVerticalStrip.card_eq_add_card_lengthenedRows`.
+* {forward}`YoungDiagram.IsVerticalStrip.injective_betaNumber_add_ite`: the rows a vertical strip
+  lengthens do keep the beta-numbers pairwise distinct, so they are one of the sets above.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, where horizontal and vertical strips index the two Pieri rules; Example 5(a)–(b) uses
   the unique shape with even rows below a vertical strip.
 -/
@@ -64,16 +74,18 @@ namespace YoungDiagram
 
 variable {μ ν : YoungDiagram}
 
-/-- `μ / ν` is a **vertical strip**: every row of `μ` is at least as long as the corresponding row
-of `ν` and at most one cell longer, so the skew shape has at most one cell in each row.
+/-- $`\mu / \nu` is a *vertical strip*: every row of {lean}`μ` is at least as long as the
+corresponding row of {lean}`ν` and at most one cell longer, so the skew shape has at most one cell
+in each row.
 
-As for the horizontal strips of `YoungDiagram.InterlacedBy`, the two shapes are compared row by
-row; the larger one is written first, as in `YoungDiagram.IsRimHook`. -/
+As for the horizontal strips of {name}`YoungDiagram.InterlacedBy`, the two shapes are compared row
+by row; the larger one is written first, as in
+{name (scope := "TauCeti.Combinatorics.Young.RimHook")}`YoungDiagram.IsRimHook`. -/
 def IsVerticalStrip (μ ν : YoungDiagram) : Prop :=
   ∀ i, ν.rowLen i ≤ μ.rowLen i ∧ μ.rowLen i ≤ ν.rowLen i + 1
 
 /-- Being a vertical strip unfolded: the pair of inequalities at each row.  This is the
-introduction and elimination rule for `YoungDiagram.IsVerticalStrip`, whose body is not
+introduction and elimination rule for {name}`YoungDiagram.IsVerticalStrip`, whose body is not
 exposed. -/
 @[simp]
 theorem isVerticalStrip_iff :
@@ -93,7 +105,7 @@ theorem IsVerticalStrip.rowLen_le_succ (h : IsVerticalStrip μ ν) (i : ℕ) :
 theorem IsVerticalStrip.le (h : IsVerticalStrip μ ν) : ν ≤ μ :=
   le_of_forall_rowLen_le h.rowLen_le
 
-/-- In every row, a vertical strip is the shape below it lengthened by `0` or `1` cell, according
+/-- In every row, a vertical strip is the shape below it lengthened by $`0` or $`1` cell, according
 to whether that row grows. -/
 theorem IsVerticalStrip.rowLen_eq_add_ite (h : IsVerticalStrip μ ν) (i : ℕ) :
     μ.rowLen i = ν.rowLen i + if ν.rowLen i < μ.rowLen i then 1 else 0 := by
@@ -101,15 +113,16 @@ theorem IsVerticalStrip.rowLen_eq_add_ite (h : IsVerticalStrip μ ν) (i : ℕ) 
   have := h.rowLen_le_succ i
   split_ifs with hlt <;> omega
 
-/-- **Vertical strips are the transposes of horizontal strips.**  A skew shape has at most one cell
-in each row exactly when its transpose has at most one cell in each column, which is the interlacing
-condition `YoungDiagram.InterlacedBy`.  So the two relations determine each other, and the reason to
-carry both is one of coordinates.  `YoungDiagram.InterlacedBy` is stated on the adjacent row lengths
-of the two shapes it is given, `μ.rowLen (i + 1) ≤ ν.rowLen i ≤ μ.rowLen i`, and characterizes
-horizontal strips; applied to the transposes, as here, those row lengths are the column lengths of
-`μ` and `ν`.  `YoungDiagram.IsVerticalStrip` compares the row lengths of `μ` and `ν` themselves
-instead, and those are what exhibit a vertical strip as an indicator shift of row lengths, the form
-the Pieri rule is computed in. -/
+/-- *Vertical strips are the transposes of horizontal strips.* A skew shape has at most one cell in
+each row exactly when its transpose has at most one cell in each column, which is the interlacing
+condition {name}`YoungDiagram.InterlacedBy`. So the two relations determine each other, and the
+reason to carry both is one of coordinates. {name}`YoungDiagram.InterlacedBy` is stated on the
+adjacent row lengths of the two shapes it is given,
+{lean}`∀ i, μ.rowLen (i + 1) ≤ ν.rowLen i ∧ ν.rowLen i ≤ μ.rowLen i`, and characterizes horizontal
+strips; applied to the transposes, as here, those row lengths are the column lengths of {lean}`μ`
+and {lean}`ν`. {name}`YoungDiagram.IsVerticalStrip` compares the row lengths of {lean}`μ` and
+{lean}`ν` themselves instead, and those are what exhibit a vertical strip as an indicator shift of
+row lengths, the form the Pieri rule is computed in. -/
 theorem isVerticalStrip_iff_interlacedBy_transpose :
     IsVerticalStrip μ ν ↔ InterlacedBy μ.transpose ν.transpose := by
   rw [isVerticalStrip_iff, interlacedBy_iff]
@@ -139,10 +152,10 @@ theorem isVerticalStrip_iff_interlacedBy_transpose :
     have h2 : ((i, ν.rowLen i) : ℕ × ℕ) ∈ ν := mem_transpose.mp h1
     exact absurd (_root_.YoungDiagram.mem_iff_lt_rowLen.mp h2) (lt_irrefl _)
 
-/-- **Every Young diagram contains exactly one diagram with all rows of even length below a
-vertical strip**: for every `μ` there is exactly one `ν`, with all rows of even length, such that
-`μ / ν` is a vertical strip. This is the transpose of
-`YoungDiagram.existsUnique_interlacedBy_forall_even_colLen`. -/
+/-- *Every Young diagram contains exactly one diagram with all rows of even length below a vertical
+strip*: for every {lean}`μ` there is exactly one $`\nu`, with all rows of even length, such that
+$`\mu / \nu` is a vertical strip. This is the transpose of
+{name}`YoungDiagram.existsUnique_interlacedBy_forall_even_colLen`. -/
 theorem existsUnique_isVerticalStrip_forall_even_rowLen (μ : YoungDiagram) :
     ∃! ν, IsVerticalStrip μ ν ∧ ∀ i, Even (ν.rowLen i) := by
   have hiff : ∀ ν, (IsVerticalStrip μ ν ∧ ∀ i, Even (ν.rowLen i)) ↔
@@ -151,10 +164,11 @@ theorem existsUnique_isVerticalStrip_forall_even_rowLen (μ : YoungDiagram) :
   exact (transposeOrderIso.toEquiv.existsUnique_congr hiff).mpr
     (existsUnique_interlacedBy_forall_even_colLen μ.transpose)
 
-/-- **An injective indicator shift of the beta-numbers is a shape.**  The beta-numbers of `ν`
-relative to `N` strictly decrease, so raising by one those indexed by a set `T` leaves them pairwise
-distinct only if the shifted row lengths `ν_j + 1_T(j)` are still weakly decreasing: two adjacent
-beta-numbers differ, and the indicator can move them by at most the single step that separates them.
+/-- *An injective indicator shift of the beta-numbers is a shape.* The beta-numbers of {lean}`ν`
+relative to {lean}`N` strictly decrease, so raising by one those indexed by a set {lean}`T` leaves
+them pairwise distinct only if the shifted row lengths $`\nu_j + 1_T(j)` are still weakly
+decreasing: two adjacent beta-numbers differ, and the indicator can move them by at most the single
+step that separates them.
 
 This is the criterion under which such a shift describes a shape at all; only this implication is
 used, the sets whose shifted beta-numbers repeat being discarded downstream because their alternant
@@ -187,7 +201,7 @@ variable {N : ℕ} {T : Finset (Fin N)}
 
 include hT
 
-/-- **Lengthening a set of rows by one cell each gives a vertical strip**, provided the resulting
+/-- *Lengthening a set of rows by one cell each gives a vertical strip*, provided the resulting
 row lengths are still weakly decreasing. -/
 theorem isVerticalStrip_ofRowLensFin (hν : ν.colLen 0 ≤ N) :
     IsVerticalStrip (ofRowLensFin _ hT) ν := by
@@ -202,7 +216,7 @@ theorem isVerticalStrip_ofRowLensFin (hν : ν.colLen 0 ≤ N) :
       rowLen_eq_zero_iff.mpr (hν.trans (Nat.not_lt.mp hi))]
     omega
 
-/-- Lengthening a set of rows by one cell each adds `T.card` cells. -/
+/-- Lengthening a set of rows by one cell each adds {lean}`T.card` cells. -/
 theorem card_ofRowLensFin_add_ite (hν : ν.colLen 0 ≤ N) :
     (ofRowLensFin _ hT).card = ν.card + T.card := by
   rw [card_ofRowLensFin, card_eq_sum_range_rowLen ν hν,
@@ -216,8 +230,8 @@ section Lengthened
 variable (N : ℕ) (μ ν : YoungDiagram)
 
 open scoped Classical in
-/-- **The rows a vertical strip lengthens**: the indices `j < N` at which `μ` has a longer row than
-`ν`.  For a vertical strip these are exactly the rows carrying a cell of `μ / ν`. -/
+/-- *The rows a vertical strip lengthens*: the indices $`j < N` at which {lean}`μ` has a longer row
+than {lean}`ν`. For a vertical strip these are exactly the rows carrying a cell of $`\mu / \nu`. -/
 noncomputable def lengthenedRows : Finset (Fin N) :=
   {j : Fin N | ν.rowLen j < μ.rowLen j}
 
@@ -241,10 +255,10 @@ theorem IsVerticalStrip.antitone_rowLen_add_ite :
     simp only [mem_lengthenedRows, ← h.rowLen_eq_add_ite]
     exact μ.rowLen_anti _ _ hab
 
-/-- **A vertical strip shifts the beta-numbers injectively.**  Raising by one the beta-numbers
-(`YoungDiagram.betaNumber`) of `ν` in the rows that `μ` lengthens gives those of `μ`, which are
-pairwise distinct.  This is the converse of
-`YoungDiagram.antitone_rowLen_add_ite_of_injective` for the set of rows a strip lengthens. -/
+/-- *A vertical strip shifts the beta-numbers injectively.* Raising by one the beta-numbers
+({name}`YoungDiagram.betaNumber`) of {lean}`ν` in the rows that {lean}`μ` lengthens gives those of
+{lean}`μ`, which are pairwise distinct. This is the converse of
+{name}`YoungDiagram.antitone_rowLen_add_ite_of_injective` for the set of rows a strip lengthens. -/
 theorem IsVerticalStrip.injective_betaNumber_add_ite : Function.Injective
     fun j : Fin N => ν.betaNumber N j + if j ∈ lengthenedRows N μ ν then 1 else 0 := by
   have hfun : (fun j : Fin N => ν.betaNumber N j + if j ∈ lengthenedRows N μ ν then 1 else 0)
@@ -259,8 +273,8 @@ theorem IsVerticalStrip.injective_betaNumber_add_ite : Function.Injective
 
 include hμ
 
-/-- **A vertical strip is recovered from the rows it lengthens**: within `N` rows, `μ` is `ν` with
-one cell added to each row of `YoungDiagram.lengthenedRows`. -/
+/-- *A vertical strip is recovered from the rows it lengthens*: within {lean}`N` rows, {lean}`μ` is
+{lean}`ν` with one cell added to each row of {name}`YoungDiagram.lengthenedRows`. -/
 theorem IsVerticalStrip.ofRowLensFin_lengthenedRows :
     ofRowLensFin _ (h.antitone_rowLen_add_ite (N := N)) = μ := by
   refine rowLen_injective (funext fun i => ?_)

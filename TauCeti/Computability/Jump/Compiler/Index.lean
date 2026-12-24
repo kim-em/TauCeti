@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Computability.SingleOracle.Substitution.Basic
 
+set_option doc.verso true
+
 /-!
 # Translating indices of diagonal halting questions
 
@@ -22,8 +24,9 @@ open Denumerable
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- Translate a diagonal halting question using a program `d` that supplies the source oracle.
-The target program has the queries in program `e` replaced by `d` and fixes its input to `e`. -/
+/-- Translate a diagonal halting question using a program {lean}`d` that supplies the source oracle.
+The target program has the queries in program {lean}`e` replaced by {lean}`d` and fixes its input to
+{lean}`e`. -/
 def jumpIndex (d : Code) (e : ℕ) : ℕ :=
   ((ofNat Code e).subst d).haltingIndex e
 

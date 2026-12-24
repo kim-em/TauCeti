@@ -10,6 +10,8 @@ public import TauCeti.Data.List.SortedSublist
 
 import Mathlib.Data.List.MinMax
 
+set_option doc.verso true
+
 /-!
 # Schensted's longest increasing subsequence theorem
 
@@ -17,16 +19,17 @@ The first row of the insertion tableau has the length of a longest weakly increa
 subsequence of the input word. For words without repeated letters, this is also the length
 of a longest strictly increasing subsequence, in particular for permutations.
 
-The proof follows the minimal-tail recurrence for first-row insertion: appending `x` can
-extend exactly the increasing subsequences whose final letters are at most `x`. It uses
-`TauCeti.rowBump` and `TauCeti.robinsonSchensted` from the existing row-insertion development.
+The proof follows the minimal-tail recurrence for first-row insertion: appending $`x` can extend
+exactly the increasing subsequences whose final letters are at most $`x`. It uses
+{name}`TauCeti.rowBump` and {name}`TauCeti.robinsonSchensted` from the existing row-insertion
+development.
 
 The more precise bounded version counts first-row entries at most a given letter. It
 characterizes which lengths occur among weakly increasing subsequences bounded by that letter.
 
 ## References
 
-* C. Schensted, *Longest increasing and decreasing subsequences*,
+* C. Schensted, _Longest increasing and decreasing subsequences_,
   Canadian Journal of Mathematics 13 (1961), 179–191.
 -/
 
@@ -79,8 +82,9 @@ private theorem countP_le_rowBump_iff (x a : α) {row : List α} (hrow : row.Sor
       · have hxa : ¬ x ≤ a := fun h => hya ((not_lt.mp hxy).trans h)
         simpa [hya, hxa] using hi n
 
-/-- There is a weakly increasing subsequence of length `n`, with all letters at most `a`,
-exactly when the first row of the insertion tableau has at least `n` entries at most `a`. -/
+/-- There is a weakly increasing subsequence of length {lean}`n`, with all letters at most
+{lean}`a`, exactly when the first row of the insertion tableau has at least {lean}`n` entries at
+most {lean}`a`. -/
 theorem exists_sortedLE_sublist_length_bounded_iff_le_countP_headD_robinsonSchensted_fst
     (w : List α) (n : ℕ) (a : α) :
     (∃ s, s <+ w ∧ s.SortedLE ∧ s.length = n ∧ ∀ y ∈ s, y ≤ a) ↔
@@ -101,8 +105,8 @@ theorem exists_sortedLE_sublist_length_bounded_iff_le_countP_headD_robinsonSchen
         countP_le_rowBump_iff x a hrow]
       simp only [Nat.add_le_add_iff_right]
 
-/-- Schensted's theorem for words: there is a weakly increasing subsequence of length `n`
-exactly when `n` is at most the length of the first row of the insertion tableau. Thus this
+/-- Schensted's theorem for words: there is a weakly increasing subsequence of length {lean}`n`
+exactly when {lean}`n` is at most the length of the first row of the insertion tableau. Thus this
 length is attained by an increasing subsequence, and bounds the length of every such subsequence. -/
 theorem exists_sortedLE_sublist_length_iff_le_length_headD_robinsonSchensted_fst
     (w : List α) (n : ℕ) :
@@ -133,7 +137,7 @@ theorem exists_sortedLE_sublist_length_iff_le_length_headD_robinsonSchensted_fst
       exact ⟨s, hs, hsort, hslen⟩
 
 /-- Schensted's theorem for words without repeated letters, including permutation words:
-there is a strictly increasing subsequence of length `n` exactly when `n` is at most the
+there is a strictly increasing subsequence of length {lean}`n` exactly when {lean}`n` is at most the
 length of the first row of the insertion tableau. -/
 theorem exists_sortedLT_sublist_length_iff_le_length_headD_robinsonSchensted_fst
     (w : List α) (hw : w.Nodup) (n : ℕ) :

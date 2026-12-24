@@ -14,26 +14,34 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kozlov's staircase graphs
 
-For natural numbers `c` and `t`, `SimpleGraph.staircase c t` is the bipartite graph on
-`Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c` that joins `Sum.inl i` to `Sum.inr (Sum.inl j)` whenever
-`(i : ℕ) < c * (t - (j : ℕ) / c)` and has no other edges, leaving the `c` vertices of `Fin c`
-isolated. When `c, t ≥ 1` and `n = c * (2 * t + 1)`, this realizes the `c`-fold blow-up of the
-staircase Ferrers graph `G_n(t, t - 1, …, 1)` of D. N. Kozlov, *The first Cheeger constant of a
-simplex*, arXiv:1610.07136v2, Definition 3.2, which serves as the extremal binary witness on
-`n` vertices whenever `n ≥ 3` is not a power of two.
+For natural numbers $`c` and $`t`, {forward_lean}`SimpleGraph.staircase c t` is the bipartite graph
+on {forward_lean}`Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c` that joins {forward_lean}`Sum.inl i` to
+{forward_lean}`Sum.inr (Sum.inl j)` whenever
+$`(i : \mathbb{N}) < c \cdot (t - (j : \mathbb{N}) / c)` and has no other edges, leaving the $`c`
+vertices of {forward_lean}`Fin c` isolated. When $`c, t \ge 1` and $`n = c \cdot (2 \cdot t + 1)`,
+this realizes the $`c`-fold blow-up of the staircase Ferrers graph $`G_n(t, t - 1, \ldots, 1)` of D.
+N. Kozlov, *The first Cheeger constant of a simplex*, arXiv:1610.07136v2, Definition 3.2, which
+serves as the extremal binary witness on $`n` vertices whenever $`n \ge 3` is not a power of two.
 
 ## Main definitions and results
 
-* `SimpleGraph.staircase`: Kozlov's staircase graph on `Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c`.
-* `SimpleGraph.card_edgeFinset_staircase`: `#(staircase c t).edgeFinset = c ^ 2 * t * (t + 1) / 2`.
-* `SimpleGraph.isCutMinimal_staircase`: `(staircase c t).IsCutMinimal`
-  (Kozlov, Lemma 3.8 and Corollary 3.13).
-* `SimpleGraph.card_oddTriangleFinset_staircase`: the odd-triangle count over `ℝ` is
-  `((c * (2 * t + 1) : ℝ) / 3) * #(staircase c t).edgeFinset`
+* {forward}`SimpleGraph.staircase`: Kozlov's staircase graph on
+  {forward_lean}`Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c`.
+* {forward}`SimpleGraph.card_edgeFinset_staircase`:
+  {forward_lean (ns := SimpleGraph)}`(staircase c t).edgeFinset.card = c ^ 2 * t * (t + 1) / 2`.
+* {forward}`SimpleGraph.isCutMinimal_staircase`:
+  {forward_lean (ns := SimpleGraph)}`(staircase c t).IsCutMinimal` (Kozlov, Lemma 3.8 and Corollary
+  3.13).
+* {forward}`SimpleGraph.card_oddTriangleFinset_staircase`: the odd-triangle count over $`\mathbb{R}`
+  is
+  {forward_lean (ns := SimpleGraph)}`(((c : ℕ) * (2 * (t : ℕ) + 1) : ℝ) / 3) * ((staircase c t).edgeFinset.card : ℝ)`
   (Kozlov, equation (2.5) and Lemma 3.10).
 -/
 
@@ -50,52 +58,55 @@ private def staircaseRel (c t : ℕ) :
   | .inl i, .inr (.inl j) => (i : ℕ) < c * (t - (j : ℕ) / c)
   | _, _ => False
 
-/-- **Kozlov's staircase graph** on `Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c` joins `Sum.inl i` to
-`Sum.inr (Sum.inl j)` iff `(i : ℕ) < c * (t - (j : ℕ) / c)` and has no other edges, leaving the
-`Fin c` summand isolated (Kozlov, arXiv:1610.07136v2, Definition 3.2). -/
+/-- *Kozlov's staircase graph* on {lean}`Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c` joins
+{forward_lean}`Sum.inl i` to {forward_lean}`Sum.inr (Sum.inl j)` iff
+$`(i : \mathbb{N}) < c \cdot (t - (j : \mathbb{N}) / c)` and has no other edges, leaving the
+{lean}`Fin c` summand isolated (Kozlov, arXiv:1610.07136v2, Definition 3.2). -/
 def staircase (c t : ℕ) : SimpleGraph (Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c) :=
   SimpleGraph.fromRel (staircaseRel c t)
 
-/-- Adjacency from the left part `Fin (c * t)` to the middle part `Fin (c * t)` in
-`staircase c t`. -/
+/-- Adjacency from the left part {lean}`Fin (c * t)` to the middle part {lean}`Fin (c * t)` in
+{lean}`staircase c t`. -/
 @[simp]
 theorem staircase_adj_inl_inr_inl {c t : ℕ} (i j : Fin (c * t)) :
     (staircase c t).Adj (.inl i) (.inr (.inl j)) ↔ (i : ℕ) < c * (t - (j : ℕ) / c) := by
   simp [staircase, staircaseRel]
 
-/-- Adjacency from the middle part `Fin (c * t)` to the left part `Fin (c * t)` in
-`staircase c t`. -/
+/-- Adjacency from the middle part {lean}`Fin (c * t)` to the left part {lean}`Fin (c * t)` in
+{lean}`staircase c t`. -/
 @[simp]
 theorem staircase_adj_inr_inl_inl {c t : ℕ} (j i : Fin (c * t)) :
     (staircase c t).Adj (.inr (.inl j)) (.inl i) ↔ (i : ℕ) < c * (t - (j : ℕ) / c) := by
   simp [staircase, staircaseRel]
 
-/-- No two vertices in the left part of `staircase c t` are adjacent. -/
+/-- No two vertices in the left part of {lean}`staircase c t` are adjacent. -/
 @[simp]
 theorem not_staircase_adj_inl_inl {c t : ℕ} (i j : Fin (c * t)) :
     ¬ (staircase c t).Adj (.inl i) (.inl j) := by
   simp [staircase, staircaseRel]
 
-/-- No two vertices in the right sum `Fin (c * t) ⊕ Fin c` of `staircase c t` are adjacent. -/
+/-- No two vertices in the right sum {lean}`Fin (c * t) ⊕ Fin c` of {lean}`staircase c t` are
+adjacent. -/
 @[simp]
 theorem not_staircase_adj_inr_inr {c t : ℕ} (u v : Fin (c * t) ⊕ Fin c) :
     ¬ (staircase c t).Adj (.inr u) (.inr v) := by
   simp [staircase, staircaseRel]
 
-/-- Vertices in the `Fin c` summand of `staircase c t` have no neighbours on the left. -/
+/-- Vertices in the {lean}`Fin c` summand of {lean}`staircase c t` have no neighbours on the left.
+-/
 @[simp]
 theorem not_staircase_adj_inl_inr_inr {c t : ℕ} (i : Fin (c * t)) (k : Fin c) :
     ¬ (staircase c t).Adj (.inl i) (.inr (.inr k)) := by
   simp [staircase, staircaseRel]
 
-/-- Vertices in the `Fin c` summand of `staircase c t` have no neighbours on the left (symmetric
-orientation). -/
+/-- Vertices in the {lean}`Fin c` summand of {lean}`staircase c t` have no neighbours on the left
+(symmetric orientation). -/
 @[simp]
 theorem not_staircase_adj_inr_inr_inl {c t : ℕ} (k : Fin c) (i : Fin (c * t)) :
     ¬ (staircase c t).Adj (.inr (.inr k)) (.inl i) := by
   simp [staircase, staircaseRel]
 
-/-- Adjacency in `staircase c t` is decidable. -/
+/-- Adjacency in {lean}`staircase c t` is decidable. -/
 instance instDecidableRelStaircaseAdj (c t : ℕ) : DecidableRel (staircase c t).Adj
   | .inl i, .inr (.inl j) => decidable_of_iff' _ (staircase_adj_inl_inr_inl i j)
   | .inr (.inl j), .inl i => decidable_of_iff' _ (staircase_adj_inr_inl_inl j i)
@@ -104,8 +115,9 @@ instance instDecidableRelStaircaseAdj (c t : ℕ) : DecidableRel (staircase c t)
   | .inl i, .inr (.inr k) => isFalse (not_staircase_adj_inl_inr_inr i k)
   | .inr (.inr k), .inl i => isFalse (not_staircase_adj_inr_inr_inl k i)
 
-/-- Block-index characterization of adjacency in `staircase c t`: `Sum.inl i` and
-`Sum.inr (Sum.inl j)` are adjacent iff their `c`-block indices have sum strictly below `t`. -/
+/-- Block-index characterization of adjacency in {lean}`staircase c t`: {lean}`Sum.inl i` and
+{lean}`Sum.inr (Sum.inl j)` are adjacent iff their {lean}`c`-block indices have sum strictly below
+{lean}`t`. -/
 theorem staircase_adj_inl_inr_inl_iff_add_lt {c t : ℕ} (i j : Fin (c * t)) :
     (staircase c t).Adj (.inl i) (.inr (.inl j)) ↔ (i : ℕ) / c + (j : ℕ) / c < t := by
   have hc : 0 < c := Nat.pos_of_ne_zero fun h ↦ by
@@ -115,7 +127,7 @@ theorem staircase_adj_inl_inr_inl_iff_add_lt {c t : ℕ} (i j : Fin (c * t)) :
   rw [staircase_adj_inl_inr_inl, mul_comm c (t - (j : ℕ) / c), ← Nat.div_lt_iff_lt_mul hc]
   omega
 
-/-- At blow-up parameter `0`, `staircase 0 t` is the empty graph. -/
+/-- At blow-up parameter $`0`, {lean}`staircase 0 t` is the empty graph. -/
 @[simp]
 theorem staircase_zero_left (t : ℕ) : staircase 0 t = ⊥ := by
   ext u v
@@ -126,7 +138,7 @@ theorem staircase_zero_left (t : ℕ) : staircase 0 t = ⊥ := by
     · simp
   · exact Fin.elim0 k
 
-/-- At step parameter `0`, `staircase c 0` is the empty graph. -/
+/-- At step parameter $`0`, {lean}`staircase c 0` is the empty graph. -/
 @[simp]
 theorem staircase_zero_right (c : ℕ) : staircase c 0 = ⊥ := by
   ext u v
@@ -137,22 +149,23 @@ theorem staircase_zero_right (c : ℕ) : staircase c 0 = ⊥ := by
     · exact Fin.elim0 i
     · simp [not_staircase_adj_inr_inr (.inr k) w]
 
-/-- `staircase c t` is bipartite, with `Fin (c * t)` on one side and `Fin (c * t) ⊕ Fin c` on the
-other. -/
+/-- {lean}`staircase c t` is bipartite, with {lean}`Fin (c * t)` on one side and
+{lean}`Fin (c * t) ⊕ Fin c` on the other. -/
 theorem isBipartite_staircase (c t : ℕ) : (staircase c t).IsBipartite := by
   refine ⟨Coloring.mk (Sum.elim (fun _ ↦ (0 : Fin 2)) (fun _ ↦ 1)) ?_⟩
   intro u v huv
   rcases u with i | u <;> rcases v with j | v <;> simp_all
 
-/-- `staircase c t` is bipartite with the rows `Sum.inl i` on one side and the columns
-`Sum.inr (Sum.inl j)` on the other; the vertices of the `Fin c` summand lie on neither side. -/
+/-- {lean}`staircase c t` is bipartite with the rows {forward_lean}`Sum.inl i` on one side and the
+columns {forward_lean}`Sum.inr (Sum.inl j)` on the other; the vertices of the {lean}`Fin c` summand
+lie on neither side. -/
 theorem isBipartiteWith_staircase (c t : ℕ) :
     (staircase c t).IsBipartiteWith (Set.range Sum.inl) (Set.range fun j ↦ .inr (.inl j)) where
   disjoint := Set.disjoint_left.mpr <| by rintro _ ⟨i, rfl⟩ ⟨j, hj⟩; cases hj
   mem_of_adj u v h := by
     rcases u with i | (j | k) <;> rcases v with i' | (j' | k') <;> simp_all
 
-/-- `staircase c t` contains no `3`-cliques. -/
+/-- {forward_lean}`staircase c t` contains no $`3`-cliques. -/
 theorem cliqueFree_staircase (c t : ℕ) : (staircase c t).CliqueFree 3 :=
   (isBipartite_staircase c t).cliqueFree (by decide)
 
@@ -174,7 +187,7 @@ private theorem blockEquiv_symm_fst (c t : ℕ) (i : Fin (c * t)) :
     (((blockEquiv c t).symm i).1 : ℕ) = (i : ℕ) / c := by
   simpa using (blockEquiv_div c t ((blockEquiv c t).symm i)).symm
 
-/-- Degree of a left-part vertex `Sum.inl i` in `staircase c t`. -/
+/-- Degree of a left-part vertex {lean}`Sum.inl i` in {lean}`staircase c t`. -/
 @[simp]
 theorem degree_staircase_inl {c t : ℕ} (i : Fin (c * t)) :
     (staircase c t).degree (.inl i) = c * (t - (i : ℕ) / c) := by
@@ -196,7 +209,7 @@ theorem degree_staircase_inl {c t : ℕ} (i : Fin (c * t)) :
     · simp [emb]
   rw [hnbhd, card_map, card_attachFin, card_range]
 
-/-- Degree of a middle-part vertex `Sum.inr (Sum.inl j)` in `staircase c t`. -/
+/-- Degree of a middle-part vertex {lean}`Sum.inr (Sum.inl j)` in {lean}`staircase c t`. -/
 @[simp]
 theorem degree_staircase_inr_inl {c t : ℕ} (j : Fin (c * t)) :
     (staircase c t).degree (.inr (.inl j)) = c * (t - (j : ℕ) / c) := by
@@ -210,7 +223,7 @@ theorem degree_staircase_inr_inl {c t : ℕ} (j : Fin (c * t)) :
     rcases v with i | _ <;> simp
   rw [hnbhd, card_map, card_attachFin, card_range]
 
-/-- Every vertex in the `Fin c` summand of `staircase c t` is isolated. -/
+/-- Every vertex in the {lean}`Fin c` summand of {lean}`staircase c t` is isolated. -/
 @[simp]
 theorem degree_staircase_inr_inr {c t : ℕ} (k : Fin c) :
     (staircase c t).degree (.inr (.inr k)) = 0 := by
@@ -218,7 +231,7 @@ theorem degree_staircase_inr_inr {c t : ℕ} (k : Fin c) :
   ext v
   rcases v with _ | _ <;> simp
 
-/-- Twice the edge count of `staircase c t` is `c ^ 2 * t * (t + 1)`. -/
+/-- Twice the edge count of {lean}`staircase c t` is $`c^2 \cdot t \cdot (t + 1)`. -/
 theorem two_mul_card_edgeFinset_staircase (c t : ℕ) :
     2 * #(staircase c t).edgeFinset = c ^ 2 * t * (t + 1) := by
   rw [← sum_degrees_eq_twice_card_edges, Fintype.sum_sum_type, Fintype.sum_sum_type]
@@ -244,7 +257,7 @@ theorem two_mul_card_edgeFinset_staircase (c t : ℕ) :
       = c ^ 2 * (2 * ∑ a ∈ range t, (t - a)) := by rw [hblocks]; ring
     _ = c ^ 2 * t * (t + 1) := by rw [hsum]; ring
 
-/-- `staircase c t` has `c ^ 2 * t * (t + 1) / 2` edges. -/
+/-- {lean}`staircase c t` has $`c^2 \cdot t \cdot (t + 1) / 2` edges. -/
 theorem card_edgeFinset_staircase (c t : ℕ) :
     #(staircase c t).edgeFinset = c ^ 2 * t * (t + 1) / 2 := by
   rw [← two_mul_card_edgeFinset_staircase, Nat.mul_div_right _ (by decide)]
@@ -578,8 +591,8 @@ private theorem two_mul_sum_blocks_le {c t : ℕ} {x y : ℕ → ℕ} {z m₁ m�
     linarith [hcoeff]
   exact Nat.cast_le.mp hineq
 
-/-- **Kozlov's staircase cut-minimality theorem**: for all `c t : ℕ`, `staircase c t` is
-cut-minimal (Kozlov, arXiv:1610.07136v2, Lemma 3.8 and Corollary 3.13). -/
+/-- *Kozlov's staircase cut-minimality theorem*: for all $`c t : \mathbb{N}`, {lean}`staircase c t`
+is cut-minimal (Kozlov, arXiv:1610.07136v2, Lemma 3.8 and Corollary 3.13). -/
 @[simp]
 theorem isCutMinimal_staircase (c t : ℕ) : (staircase c t).IsCutMinimal := by
   rw [isCutMinimal_iff_two_mul_card_between_le]
@@ -627,8 +640,8 @@ theorem isCutMinimal_staircase (c t : ℕ) : (staircase c t).IsCutMinimal := by
 
 /-! ### Odd-triangle count -/
 
-/-- Three times the sum of squared vertex degrees of `staircase c t` is
-`2 * (c * (2 * t + 1)) * #(staircase c t).edgeFinset`. -/
+/-- Three times the sum of squared vertex degrees of {lean}`staircase c t` is
+{lean}`2 * (c * (2 * t + 1)) * #(staircase c t).edgeFinset`. -/
 theorem three_mul_sum_degree_sq_staircase (c t : ℕ) :
     3 * ∑ v, (staircase c t).degree v ^ 2 =
       2 * (c * (2 * t + 1)) * #(staircase c t).edgeFinset := by
@@ -670,8 +683,8 @@ theorem three_mul_sum_degree_sq_staircase (c t : ℕ) :
         rw [← hedge]
         ring
 
-/-- Exact natural-number form of Kozlov's odd-triangle formula for `staircase c t`:
-`3 * #(staircase c t).oddTriangleFinset = c * (2 * t + 1) * #(staircase c t).edgeFinset`
+/-- Exact natural-number form of Kozlov's odd-triangle formula for {lean}`staircase c t`:
+{lean}`3 * #(staircase c t).oddTriangleFinset = c * (2 * t + 1) * #(staircase c t).edgeFinset`
 (Kozlov, arXiv:1610.07136v2, Lemma 3.10). It holds for any decidable equality on the vertices,
 such as the one of a linear order chosen on them. -/
 theorem three_mul_card_oddTriangleFinset_staircase (c t : ℕ)
@@ -688,11 +701,11 @@ theorem three_mul_card_oddTriangleFinset_staircase (c t : ℕ)
   rw [mul_add, hdeg] at h3
   linarith
 
-/-- **Kozlov's staircase odd-triangle formula**: in `staircase c t` on `n = c * (2 * t + 1)`
-vertices, the number of `3`-vertex subsets spanning an odd number of edges is
-`(n / 3) * #(staircase c t).edgeFinset` over `ℝ`
-(Kozlov, arXiv:1610.07136v2, equation (2.5) and Lemma 3.10). It holds for any decidable equality
-on the vertices. -/
+/-- *Kozlov's staircase odd-triangle formula*: in {lean}`staircase c t` on
+$`n = c \cdot (2 \cdot t + 1)` vertices, the number of $`3`-vertex subsets spanning an odd number of
+edges is {forward_lean}`(n / 3) * #(staircase c t).edgeFinset` over $`\mathbb{R}` (Kozlov,
+arXiv:1610.07136v2, equation (2.5) and Lemma 3.10). It holds for any decidable equality on the
+vertices. -/
 theorem card_oddTriangleFinset_staircase (c t : ℕ)
     [DecidableEq (Fin (c * t) ⊕ Fin (c * t) ⊕ Fin c)] :
     (#(staircase c t).oddTriangleFinset : ℝ) =

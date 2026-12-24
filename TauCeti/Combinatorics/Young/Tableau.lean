@@ -14,78 +14,102 @@ public import TauCeti.Combinatorics.Young.Diagram
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young tableaux
 
-A `μ`-tableau is a bijective filling `t : ↥μ.cells ≃ Fin μ.card` of the cells of a Young diagram
-`μ` by the labels `Fin μ.card`.  This file defines `YoungTableau`, the row, the column and the
-content of a label, and identifies the labels lying in a given row, respectively column, with
-the cells of that row, respectively column, of `μ`; counting those labels recovers the row
-lengths of `μ` (`YoungTableau.card_filter_rowIndex_eq`) and their partial sums
-(`YoungTableau.card_filter_rowIndex_lt`), and the column lengths
-(`YoungTableau.card_filter_colIndex_eq`). The latter gives the pigeonhole lemma
-`YoungTableau.exists_ne_and_apply_eq_of_lt_colLen`: a filling by fewer values than the length of a
-column repeats a value on that column. On top of that it proves the counting lemma
-`YoungTableau.colIndex_lt_rowLen_of_injective`: if the row of a label together with the column of
-its image under a permutation `u` of the labels determine the label, then that pair of indices is
-again a cell of `μ`.  A second counting lemma,
-`YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt`, bounds a filling of the labels that is
-injective on columns: it takes small values no more often than the row index does, the row filling
-`YoungTableau.rowFilling` being the extreme case.  It also defines `YoungTableau.relabel`, the
+A $`\mu`-tableau is a bijective filling
+{forward_lean}`(t : ↥(μ : YoungDiagram).cells ≃ Fin μ.card)` of the cells of a Young diagram
+$`\mu` by the labels {forward_lean}`Fin (μ : YoungDiagram).card`. This file defines
+{forward (full := TauCeti.YoungTableau)}`YoungTableau`, the row, the column and the content of a
+label, and identifies the labels lying in a given row, respectively column, with the cells of that
+row, respectively column, of $`\mu`; counting those labels recovers the row lengths of $`\mu`
+({forward (full := TauCeti.YoungTableau.card_filter_rowIndex_eq)}`YoungTableau.card_filter_rowIndex_eq`)
+and their partial sums
+({forward (full := TauCeti.YoungTableau.card_filter_rowIndex_lt)}`YoungTableau.card_filter_rowIndex_lt`),
+and the column lengths
+({forward (full := TauCeti.YoungTableau.card_filter_colIndex_eq)}`YoungTableau.card_filter_colIndex_eq`).
+The latter gives the pigeonhole lemma
+{forward (full := TauCeti.YoungTableau.exists_ne_and_apply_eq_of_lt_colLen)}`YoungTableau.exists_ne_and_apply_eq_of_lt_colLen`:
+a filling by fewer values than the length of a column repeats a value on that column. On top of that
+it proves the counting lemma
+{forward (full := TauCeti.YoungTableau.colIndex_lt_rowLen_of_injective)}`YoungTableau.colIndex_lt_rowLen_of_injective`:
+if the row of a label together with the column of its image under a permutation $`u` of the labels
+determine the label, then that pair of indices is again a cell of $`\mu`. A second counting lemma,
+{forward (full := TauCeti.YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt)}`YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt`,
+bounds a filling of the labels that is injective on columns: it takes small values no more often
+than the row index does, the row filling
+{forward (full := TauCeti.YoungTableau.rowFilling)}`YoungTableau.rowFilling` being the extreme case.
+It also defines {forward (full := TauCeti.YoungTableau.relabel)}`YoungTableau.relabel`, the
 transitive action of the permutations of the labels on the tableaux of a fixed shape, which is how
-two tableaux of the same shape are compared.  Counting the labels below a cutoff `m` that lie in
-the first `i + 1` rows (`YoungTableau.rowCount`) recovers the rows of the labels
-(`YoungTableau.rowIndex_eq_of_rowCount_eq`) and defines the dominance of tableaux through their
-tabloids, `YoungTableau.TabloidDominates`, which exchanging two consecutive labels in increasing
-rows can only lower (`YoungTableau.tabloidDominates_relabel_swap`).  Finally it defines
-`YoungTableau.transpose`, the `μᵗ`-tableau obtained by reflecting `t` in the diagonal: rows and
-columns are exchanged (`YoungTableau.rowIndex_transpose`, `YoungTableau.colIndex_transpose`), and
-transposition commutes with relabeling (`YoungTableau.transpose_relabel`).
+two tableaux of the same shape are compared. Counting the labels below a cutoff $`m` that lie in the
+first $`i + 1` rows ({forward (full := TauCeti.YoungTableau.rowCount)}`YoungTableau.rowCount`)
+recovers the rows of the labels
+({forward (full := TauCeti.YoungTableau.rowIndex_eq_of_rowCount_eq)}`YoungTableau.rowIndex_eq_of_rowCount_eq`)
+and defines the dominance of tableaux through their tabloids,
+{forward (full := TauCeti.YoungTableau.TabloidDominates)}`YoungTableau.TabloidDominates`, which
+exchanging two consecutive labels in increasing rows can only lower
+({forward (full := TauCeti.YoungTableau.tabloidDominates_relabel_swap)}`YoungTableau.tabloidDominates_relabel_swap`).
+Finally it defines {forward (full := TauCeti.YoungTableau.transpose)}`YoungTableau.transpose`, the
+$`\mu^t`-tableau obtained by reflecting $`t` in the diagonal: rows and columns are exchanged
+({forward (full := TauCeti.YoungTableau.rowIndex_transpose)}`YoungTableau.rowIndex_transpose`,
+{forward (full := TauCeti.YoungTableau.colIndex_transpose)}`YoungTableau.colIndex_transpose`), and
+transposition commutes with relabeling
+({forward (full := TauCeti.YoungTableau.transpose_relabel)}`YoungTableau.transpose_relabel`).
 
-Note that `YoungTableau μ` is an abbreviation, so that the whole `Equiv` API applies to a tableau
-directly.  As a consequence dot notation on a tableau resolves in the `Equiv` namespace, and the
-declarations below are to be spelled out, as in `YoungTableau.rowIndex t`.
+Note that {forward_lean (ns := TauCeti.YoungTableau.TabloidDominates)}`YoungTableau μ` is an
+abbreviation, so that the whole {name}`Equiv` API applies to a tableau directly. As a consequence
+dot notation on a tableau resolves in the {name}`Equiv` namespace, and the declarations below are to
+be spelled out, as in
+{forward_lean (ns := TauCeti.YoungTableau.TabloidDominates)}`YoungTableau.rowIndex t`.
 
-A `μ`-tableau is not required to be row- or column-increasing.  The strictly row- and
-column-increasing ones are `TauCeti.StandardYoungTableau`, whose `toTableau` field is a `μ`-tableau
-in the present sense; Mathlib's `SemistandardYoungTableau` is a different notion again, a filling
-of `μ` by natural numbers that is weakly increasing along each row and strictly increasing down
-each column (represented as a function `ℕ → ℕ → ℕ` vanishing outside `μ`), with no bijectivity
-requirement.  The three notions are kept distinct.
+A $`\mu`-tableau is not required to be row- or column-increasing. The strictly row- and
+column-increasing ones are
+{name (scope := "TauCeti.Combinatorics.Young.StandardTableau.Basic")}`TauCeti.StandardYoungTableau`,
+whose
+{name (scope := "TauCeti.Combinatorics.Young.StandardTableau.Basic") (full := TauCeti.StandardYoungTableau.toTableau)}`toTableau`
+field is a $`\mu`-tableau in the present sense; Mathlib's
+{name (scope := "Mathlib.Combinatorics.Young.SemistandardTableau")}`SemistandardYoungTableau` is a
+different notion again, a filling of $`\mu` by natural numbers that is weakly increasing along each
+row and strictly increasing down each column (represented as a function
+$`\mathbb{N} \to \mathbb{N} \to \mathbb{N}` vanishing outside $`\mu`), with no bijectivity
+requirement. The three notions are kept distinct.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 7.1.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 7.1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A `μ`-tableau: a bijective filling of the cells of the Young diagram `μ` by the labels
-`Fin μ.card`. -/
+/-- A {lean}`μ`-tableau: a bijective filling of the cells of the Young diagram {lean}`μ` by the
+labels {lean}`Fin μ.card`. -/
 abbrev YoungTableau (μ : YoungDiagram) : Type := ↥μ.cells ≃ Fin μ.card
 
 namespace YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The row of the cell of `μ` carrying the label `k` in the tableau `t`. -/
+/-- The row of the cell of {lean}`μ` carrying the label {lean}`k` in the tableau {lean}`t`. -/
 def rowIndex (t : YoungTableau μ) (k : Fin μ.card) : ℕ := (t.symm k : ℕ × ℕ).1
 
-/-- The column of the cell of `μ` carrying the label `k` in the tableau `t`. -/
+/-- The column of the cell of {lean}`μ` carrying the label {lean}`k` in the tableau {lean}`t`. -/
 def colIndex (t : YoungTableau μ) (k : Fin μ.card) : ℕ := (t.symm k : ℕ × ℕ).2
 
-/-- The row of a label is the first coordinate of the cell carrying it.  This is not a `simp`
-lemma: `rowIndex` is the normal form, and `rowIndex_apply` computes it on a label presented as
-the value of `t`. -/
+/-- The row of a label is the first coordinate of the cell carrying it. This is not a {tactic}`simp`
+lemma: {name}`rowIndex` is the normal form, and {forward}`rowIndex_apply` computes it on a label
+presented as the value of {lean}`t`. -/
 theorem rowIndex_def (t : YoungTableau μ) (k : Fin μ.card) :
     rowIndex t k = (t.symm k : ℕ × ℕ).1 := by
   rw [rowIndex]
 
 /-- The column of a label is the second coordinate of the cell carrying it.  As for
-`rowIndex_def`, this is not a `simp` lemma. -/
+{name}`rowIndex_def`, this is not a {tactic}`simp` lemma. -/
 theorem colIndex_def (t : YoungTableau μ) (k : Fin μ.card) :
     colIndex t k = (t.symm k : ℕ × ℕ).2 := by
   rw [colIndex]
@@ -100,13 +124,13 @@ theorem colIndex_apply (t : YoungTableau μ) (c : ↥μ.cells) :
     colIndex t (t c) = (c : ℕ × ℕ).2 := by
   rw [colIndex_def, Equiv.symm_apply_apply]
 
-/-- The content of the cell of `μ` carrying the label `k` in the tableau `t`: its column minus
-its row, `YoungDiagram.cellContent`. -/
+/-- The content of the cell of {lean}`μ` carrying the label {lean}`k` in the tableau {lean}`t`: its
+column minus its row, {name}`YoungDiagram.cellContent`. -/
 def labelContent (t : YoungTableau μ) (k : Fin μ.card) : ℤ :=
   YoungDiagram.cellContent (t.symm k)
 
-/-- The content of a label is the content of the cell carrying it.  As for `rowIndex_def`, this
-is not a `simp` lemma. -/
+/-- The content of a label is the content of the cell carrying it. As for {name}`rowIndex_def`, this
+is not a {tactic}`simp` lemma. -/
 theorem labelContent_def (t : YoungTableau μ) (k : Fin μ.card) :
     labelContent t k = YoungDiagram.cellContent (t.symm k) := by
   rw [labelContent]
@@ -129,7 +153,8 @@ theorem rowIndex_colIndex_injective (t : YoungTableau μ) :
   simp only [rowIndex_def, colIndex_def, Prod.mk.injEq] at h
   exact t.symm.injective (Subtype.ext (Prod.ext h.1 h.2))
 
-/-- The labels lying in row `i` of a `μ`-tableau are the cells of the `i`-th row of `μ`. -/
+/-- The labels lying in row {lean}`i` of a {lean}`μ`-tableau are the cells of the {lean}`i`-th row
+of {lean}`μ`. -/
 def rowFiberEquiv (t : YoungTableau μ) (i : ℕ) :
     {k : Fin μ.card // rowIndex t k = i} ≃ ↥(μ.row i) :=
   -- the two predicates are given explicitly: inferring them from `Iff.rfl` would state the source
@@ -140,7 +165,8 @@ def rowFiberEquiv (t : YoungTableau μ) (i : ℕ) :
       Equiv.subtypeEquivRight fun _ => by
         rw [YoungDiagram.mem_row_iff, YoungDiagram.mem_cells]
 
-/-- The labels lying in column `j` of a `μ`-tableau are the cells of the `j`-th column of `μ`. -/
+/-- The labels lying in column {lean}`j` of a {lean}`μ`-tableau are the cells of the {lean}`j`-th
+column of {lean}`μ`. -/
 def colFiberEquiv (t : YoungTableau μ) (j : ℕ) :
     {k : Fin μ.card // colIndex t k = j} ≃ ↥(μ.col j) :=
   -- as for `rowFiberEquiv`, the two predicates are given explicitly
@@ -167,7 +193,7 @@ theorem colFiberEquiv_apply_coe (t : YoungTableau μ) (j : ℕ)
     (k : {k : Fin μ.card // colIndex t k = j}) :
     (colFiberEquiv t j k : ℕ × ℕ) = (t.symm k.val : ℕ × ℕ) := (rfl)
 
-/-- The label attached to a cell of row `i` is the label of that cell in the tableau. -/
+/-- The label attached to a cell of row {lean}`i` is the label of that cell in the tableau. -/
 @[simp]
 theorem rowFiberEquiv_symm_apply_coe (t : YoungTableau μ) (i : ℕ) (c : ↥(μ.row i)) :
     ((rowFiberEquiv t i).symm c : Fin μ.card) =
@@ -178,7 +204,7 @@ theorem rowFiberEquiv_symm_apply_coe (t : YoungTableau μ) (i : ℕ) (c : ↥(μ
   refine Subtype.ext ?_
   rw [← rowFiberEquiv_apply_coe, Equiv.apply_symm_apply]
 
-/-- The label attached to a cell of column `j` is the label of that cell in the tableau. -/
+/-- The label attached to a cell of column {lean}`j` is the label of that cell in the tableau. -/
 @[simp]
 theorem colFiberEquiv_symm_apply_coe (t : YoungTableau μ) (j : ℕ) (c : ↥(μ.col j)) :
     ((colFiberEquiv t j).symm c : Fin μ.card) =
@@ -191,7 +217,7 @@ theorem colFiberEquiv_symm_apply_coe (t : YoungTableau μ) (j : ℕ) (c : ↥(μ
 
 /-! ## Cells and labels -/
 
-/-- The row and the column of a label are the coordinates of a cell of `μ`. -/
+/-- The row and the column of a label are the coordinates of a cell of {lean}`μ`. -/
 theorem rowIndex_colIndex_mem (t : YoungTableau μ) (x : Fin μ.card) :
     (rowIndex t x, colIndex t x) ∈ μ := by
   rw [rowIndex_def, colIndex_def]
@@ -202,31 +228,31 @@ theorem colIndex_lt_rowLen (t : YoungTableau μ) (x : Fin μ.card) :
     colIndex t x < μ.rowLen (rowIndex t x) :=
   YoungDiagram.mem_iff_lt_rowLen.mp (rowIndex_colIndex_mem t x)
 
-/-- **The row of a label is below the number of rows.** The label lies in its own column, which is
+/-- *The row of a label is below the number of rows.* The label lies in its own column, which is
 no longer than the zeroth one. -/
 theorem rowIndex_lt_colLen_zero (t : YoungTableau μ) (x : Fin μ.card) :
     rowIndex t x < μ.colLen 0 :=
   (YoungDiagram.mem_iff_lt_colLen.mp (rowIndex_colIndex_mem t x)).trans_le
     (μ.colLen_anti 0 _ (Nat.zero_le _))
 
-/-- Every cell of `μ` carries a label. -/
+/-- Every cell of {lean}`μ` carries a label. -/
 theorem exists_rowIndex_colIndex (t : YoungTableau μ) {i j : ℕ} (h : (i, j) ∈ μ) :
     ∃ x, rowIndex t x = i ∧ colIndex t x = j :=
   ⟨t ⟨(i, j), (YoungDiagram.mem_cells _).mpr h⟩, by simp, by simp⟩
 
-/-- Row `i` of a `μ`-tableau carries `μ.rowLen i` labels. -/
+/-- Row {lean}`i` of a {lean}`μ`-tableau carries {lean}`μ.rowLen i` labels. -/
 theorem card_filter_rowIndex_eq (t : YoungTableau μ) (i : ℕ) :
     (Finset.univ.filter fun y => rowIndex t y = i).card = μ.rowLen i := by
   rw [← Fintype.card_subtype, Fintype.card_congr (rowFiberEquiv t i), Fintype.card_coe]
   exact (YoungDiagram.rowLen_eq_card μ).symm
 
-/-- Column `j` of a `μ`-tableau carries `μ.colLen j` labels. -/
+/-- Column {lean}`j` of a {lean}`μ`-tableau carries {lean}`μ.colLen j` labels. -/
 theorem card_filter_colIndex_eq (t : YoungTableau μ) (j : ℕ) :
     (Finset.univ.filter fun y => colIndex t y = j).card = μ.colLen j := by
   rw [← Fintype.card_subtype, Fintype.card_congr (colFiberEquiv t j), Fintype.card_coe]
   exact (YoungDiagram.colLen_eq_card μ).symm
 
-/-- A filling with fewer values than the length of column `j` repeats a value on that column:
+/-- A filling with fewer values than the length of column {lean}`j` repeats a value on that column:
 two distinct labels of the column have the same image. -/
 theorem exists_ne_and_apply_eq_of_lt_colLen (t : YoungTableau μ) {α : Type*} [Fintype α]
     {j : ℕ} (hn : Fintype.card α < μ.colLen j) (p : Fin μ.card → α) :
@@ -240,8 +266,8 @@ theorem exists_ne_and_apply_eq_of_lt_colLen (t : YoungTableau μ) {α : Type*} [
       (by rw [hcard]; exact hn)
   exact ⟨a, b, a.property, b.property, fun h => hab (Subtype.ext h), hpab⟩
 
-/-- The labels of a tableau lying in one of its first `k` rows are as many as the cells of the
-shape in its first `k` rows. -/
+/-- The labels of a tableau lying in one of its first {lean}`k` rows are as many as the cells of the
+shape in its first {lean}`k` rows. -/
 theorem card_filter_rowIndex_lt (t : YoungTableau μ) (k : ℕ) :
     (Finset.univ.filter fun x => rowIndex t x < k).card = (μ.rowLens.take k).sum := by
   classical
@@ -257,7 +283,8 @@ theorem card_filter_rowIndex_lt (t : YoungTableau μ) (k : ℕ) :
 
 /-! ## The counting lemma -/
 
-/-- **Row `i` meets the first `k` columns in exactly `min (μ.rowLen i) k` labels.** -/
+/-- *Row {lean}`i` meets the first {lean}`k` columns in exactly {lean}`min (μ.rowLen i) k` labels.*
+-/
 theorem card_filter_colIndex_lt_and_rowIndex_eq (t : YoungTableau μ) (i k : ℕ) :
     (Finset.univ.filter fun y => colIndex t y < k ∧ rowIndex t y = i).card
       = min (μ.rowLen i) k := by
@@ -283,9 +310,10 @@ theorem card_filter_colIndex_lt_and_rowIndex_eq (t : YoungTableau μ) (i k : ℕ
     simp
   rw [← Finset.card_image_of_injOn hinj, himg, hrange, Finset.card_range]
 
-/-- **Row `i` meets the first `k` columns of the `u`-image in at most `min (μ.rowLen i) k`
-labels**, when the row of a label together with the column of its `u`-image determines the label.
-Only injectivity of that pairing is used, so `u` need not be a permutation. -/
+/-- *Row {lean}`i` meets the first {lean}`k` columns of the {lean}`u`-image in at most
+{lean}`min (μ.rowLen i) k` labels*, when the row of a label together with the column of its
+{lean}`u`-image determines the label. Only injectivity of that pairing is used, so {lean}`u` need
+not be a permutation. -/
 private theorem card_filter_colIndex_comp_lt_and_rowIndex_eq_le (t : YoungTableau μ)
     {u : Fin μ.card → Fin μ.card}
     (hu : Function.Injective fun x => (rowIndex t x, colIndex t (u x))) (i k : ℕ) :
@@ -311,8 +339,8 @@ private theorem card_filter_colIndex_comp_lt_and_rowIndex_eq_le (t : YoungTablea
             exact Finset.mem_range.mpr hy1
       _ = k := Finset.card_range k
 
-/-- **Summed over the rows, the labels whose `u`-image lies in the first `k` columns number
-`∑ᵢ min (μ.rowLen i) k`.** No injectivity hypothesis is needed. -/
+/-- *Summed over the rows, the labels whose {lean}`u`-image lies in the first {lean}`k` columns
+number $`\sum_i \min(\operatorname{rowLen}(\mu, i), k)`.* No injectivity hypothesis is needed. -/
 private theorem sum_card_filter_colIndex_comp_lt_and_rowIndex_eq (t : YoungTableau μ)
     (u : Equiv.Perm (Fin μ.card)) (k : ℕ) :
     ∑ i ∈ Finset.image (rowIndex t) Finset.univ,
@@ -338,14 +366,15 @@ private theorem sum_card_filter_colIndex_comp_lt_and_rowIndex_eq (t : YoungTable
   rw [← h1, h3, h2]
   exact Finset.sum_congr rfl fun i _ => card_filter_colIndex_lt_and_rowIndex_eq t i k
 
-/-- **The counting lemma for rows and columns along a permutation.**  If the row of a label
-together with the column of its `u`-image determine the label, then that pair is again a cell of
-`μ`.
+/-- *The counting lemma for rows and columns along a permutation.* If the row of a label together
+with the column of its {lean}`u`-image determine the label, then that pair is again a cell of
+{lean}`μ`.
 
-Both halves of the count are over the rows of `μ`: the labels whose `u`-image lies in one of the
-first `k` columns number `∑ᵢ min (μ.rowLen i) k`, while row `i` can contribute at most
-`min (μ.rowLen i) k` of them.  Upper bounds that add up to the total are equalities, and the case
-`k = μ.rowLen i` of the resulting equality is the statement. -/
+Both halves of the count are over the rows of {lean}`μ`: the labels whose {lean}`u`-image lies in
+one of the first $`k` columns number $`\sum_i \min(\operatorname{rowLen}(\mu, i), k)`, while row
+$`i` can contribute at most $`\min(\operatorname{rowLen}(\mu, i), k)` of them. Upper bounds that add
+up to the total are equalities, and the case $`k = \operatorname{rowLen}(\mu, i)` of the resulting
+equality is the statement. -/
 theorem colIndex_lt_rowLen_of_injective (t : YoungTableau μ) (u : Equiv.Perm (Fin μ.card))
     (hu : Function.Injective fun x => (rowIndex t x, colIndex t (u x))) (x : Fin μ.card) :
     colIndex t (u x) < μ.rowLen (rowIndex t x) := by
@@ -375,25 +404,27 @@ theorem colIndex_lt_rowLen_of_injective (t : YoungTableau μ) (u : Equiv.Perm (F
 
 /-! ## Fillings injective on columns
 
-A filling `p : Fin μ.card → ℕ` of the labels of a `μ`-tableau is *injective on columns* when the
-value `p x` together with the column of `x` determines `x`.  The counting lemma
-`TauCeti.YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt` is that such a filling takes
-small values no more often than the row index does: for every `m`, at most as many labels satisfy
-`p x < m` as satisfy `rowIndex t x < m`.  The row index is itself injective on columns
-(`TauCeti.YoungTableau.rowIndex_colIndex_injective`), so the bound is sharp.
+A filling $`p : \operatorname{Fin}(\operatorname{card}(\mu)) \to \mathbb{N}` of the labels of a
+$`\mu`-tableau is _injective on columns_ when the value $`p(x)` together with the column of $`x`
+determines $`x`. The counting lemma
+{forward}`TauCeti.YoungTableau.card_filter_lt_le_card_filter_rowIndex_lt` is that such a filling
+takes small values no more often than the row index does: for every $`m`, at most as many labels
+satisfy $`p(x) < m` as satisfy {forward_lean}`rowIndex t x < m`. The row index is itself injective
+on columns ({forward}`TauCeti.YoungTableau.rowIndex_colIndex_injective`), so the bound is sharp.
 
 Reading the labels as the cells carrying them, the filling plays the role of a row function and
 the tableau that of an injection into the cells, so the lemma is the counting core
-`YoungDiagram.card_filter_le_sum_take_rowLens` with the right-hand side counted back by
-`TauCeti.YoungTableau.card_filter_rowIndex_lt`.
+{name}`YoungDiagram.card_filter_le_sum_take_rowLens` with the right-hand side counted back by
+{forward}`TauCeti.YoungTableau.card_filter_rowIndex_lt`.
 -/
 
-/-- **A filling injective on columns takes small values no more often than the row index does.**
-For every `m`, at most as many labels of a `μ`-tableau satisfy `p x < m` as lie in one of the
-first `m` rows.
+/-- *A filling injective on columns takes small values no more often than the row index does.* For
+every {lean}`m`, at most as many labels of a {lean}`μ`-tableau satisfy $`p(x) < m` as lie in one of
+the first {lean}`m` rows.
 
-As `m` varies, this gives the dominance bound on the content of such a filling: the content is
-dominated by the sequence of row lengths of `μ`, which is the content of the row index itself. -/
+As {lean}`m` varies, this gives the dominance bound on the content of such a filling: the content is
+dominated by the sequence of row lengths of {lean}`μ`, which is the content of the row index itself.
+-/
 theorem card_filter_lt_le_card_filter_rowIndex_lt (t : YoungTableau μ) {p : Fin μ.card → ℕ}
     (hp : Function.Injective fun x => (p x, colIndex t x)) (m : ℕ) :
     (Finset.univ.filter fun x => p x < m).card ≤
@@ -408,10 +439,10 @@ theorem card_filter_lt_le_card_filter_rowIndex_lt (t : YoungTableau μ) {p : Fin
 
 variable {n : ℕ}
 
-/-- **The row filling** of a `μ`-tableau whose shape has at most `n` rows: the row index of a
-label, read as an element of `Fin n`.  It is injective on the columns of `t`
-(`TauCeti.YoungTableau.rowIndex_colIndex_injective`), and the extreme case of the counting lemma
-above: its content is the sequence of row lengths of `μ`. -/
+/-- *The row filling* of a {lean}`μ`-tableau whose shape has at most {lean}`n` rows: the row index
+of a label, read as an element of {lean}`Fin n`. It is injective on the columns of {lean}`t`
+({name}`TauCeti.YoungTableau.rowIndex_colIndex_injective`), and the extreme case of the counting
+lemma above: its content is the sequence of row lengths of {lean}`μ`. -/
 def rowFilling (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) (x : Fin μ.card) : Fin n :=
   ⟨rowIndex t x, (rowIndex_lt_colLen_zero t x).trans_le hn⟩
 
@@ -427,14 +458,15 @@ theorem rowFilling_eq_iff (t : YoungTableau μ) (hn : μ.colLen 0 ≤ n) (x : Fi
 
 /-! ## Relabeling -/
 
-/-- The tableau `t` with its labels permuted by `σ`: the cell that `t` labels `k` is labelled
-`σ k` by `relabel σ t`.
+/-- The tableau {lean}`t` with its labels permuted by {lean}`σ`: the cell that {lean}`t` labels $`k`
+is labelled $`\sigma k` by {lean}`relabel σ t`.
 
-Relabeling is the left action of `Equiv.Perm (Fin μ.card)` on `YoungTableau μ` recorded by
-`relabel_one` and `relabel_relabel`, and it is transitive by `exists_relabel_eq`.  It is not
-registered as a `MulAction` instance because `YoungTableau μ` is an abbreviation for a type of
-equivalences, so such an instance would fire on equivalences at large, far outside the tableaux
-it is meant for. -/
+Relabeling is the left action of {lean}`Equiv.Perm (Fin μ.card)` on {lean}`YoungTableau μ` recorded
+by {forward}`relabel_one` and {forward}`relabel_relabel`, and it is transitive by
+{forward}`exists_relabel_eq`. It is not registered as a
+{name (scope := "Mathlib.Algebra.Group.Action.Defs")}`MulAction` instance because
+{lean}`YoungTableau μ` is an abbreviation for a type of equivalences, so such an instance would fire
+on equivalences at large, far outside the tableaux it is meant for. -/
 def relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) : YoungTableau μ :=
   t.trans σ
 
@@ -448,19 +480,21 @@ theorem relabel_symm_apply (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ)
     (relabel σ t).symm k = t.symm (σ⁻¹ k) := by
   rw [relabel, Equiv.symm_trans_apply, Equiv.Perm.inv_def]
 
-/-- Relabeling by `σ` moves the label `k` to the row that `t` gives to `σ⁻¹ k`. -/
+/-- Relabeling by {lean}`σ` moves the label {lean}`k` to the row that {lean}`t` gives to
+{lean}`σ⁻¹ k`. -/
 @[simp]
 theorem rowIndex_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) (k : Fin μ.card) :
     rowIndex (relabel σ t) k = rowIndex t (σ⁻¹ k) := by
   rw [rowIndex_def, rowIndex_def, relabel_symm_apply]
 
-/-- Relabeling by `σ` moves the label `k` to the column that `t` gives to `σ⁻¹ k`. -/
+/-- Relabeling by {lean}`σ` moves the label {lean}`k` to the column that {lean}`t` gives to
+{lean}`σ⁻¹ k`. -/
 @[simp]
 theorem colIndex_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) (k : Fin μ.card) :
     colIndex (relabel σ t) k = colIndex t (σ⁻¹ k) := by
   rw [colIndex_def, colIndex_def, relabel_symm_apply]
 
-/-- Relabeling by `σ` moves the content of the label `σ⁻¹ k` to the label `k`. -/
+/-- Relabeling by {lean}`σ` moves the content of the label {lean}`σ⁻¹ k` to the label {lean}`k`. -/
 @[simp]
 theorem labelContent_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ)
     (k : Fin μ.card) :
@@ -476,13 +510,13 @@ theorem relabel_relabel (σ τ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ)
     relabel σ (relabel τ t) = relabel (σ * τ) t := by
   rw [relabel, relabel, relabel, Equiv.trans_assoc, Equiv.Perm.mul_def]
 
-/-- The permutation of the labels carrying the tableau `t` to the tableau `t'` of the same
-shape. -/
+/-- The permutation of the labels carrying the tableau {lean}`t` to the tableau {lean}`t'` of the
+same shape. -/
 def relabelPerm (t t' : YoungTableau μ) : Equiv.Perm (Fin μ.card) :=
   t.symm.trans t'
 
-/-- The permutation carrying `t` to `t'` sends the label `k` to the label that `t'` gives to the
-cell that `t` labels `k`. -/
+/-- The permutation carrying {lean}`t` to {lean}`t'` sends the label {lean}`k` to the label that
+{lean}`t'` gives to the cell that {lean}`t` labels {lean}`k`. -/
 @[simp]
 theorem relabelPerm_apply (t t' : YoungTableau μ) (k : Fin μ.card) :
     relabelPerm t t' k = t' (t.symm k) := by
@@ -502,8 +536,8 @@ theorem relabelPerm_inv (t t' : YoungTableau μ) : (relabelPerm t t')⁻¹ = rel
     Equiv.apply_symm_apply, Equiv.Perm.one_apply]
 
 -- Not a `simp` lemma: `relabelPerm_apply` rewrites its left-hand side first.
-/-- The relabeling carrying `t` to `t'` sends each label to a label in the same row of `t'` as
-the original label occupies in `t`. -/
+/-- The relabeling carrying {lean}`t` to {lean}`t'` sends each label to a label in the same row of
+{lean}`t'` as the original label occupies in {lean}`t`. -/
 theorem rowIndex_relabelPerm (t t' : YoungTableau μ) (k : Fin μ.card) :
     rowIndex t' (relabelPerm t t' k) = rowIndex t k := by
   rw [relabelPerm_apply, rowIndex_apply, rowIndex_def]
@@ -518,9 +552,9 @@ section RowCount
 
 open Finset
 
-/-- The number of labels below `m` that the `μ`-tableau `t` places in one of its first `i + 1`
-rows.  It depends on `t` only through the rows of its labels (`rowCount_congr`), that is, through
-its tabloid. -/
+/-- The number of labels below {lean}`m` that the {lean}`μ`-tableau {lean}`t` places in one of its
+first $`i + 1` rows. It depends on {lean}`t` only through the rows of its labels
+({forward}`rowCount_congr`), that is, through its tabloid. -/
 def rowCount (t : YoungTableau μ) (m i : ℕ) : ℕ :=
   (Finset.univ.filter fun k : Fin μ.card ↦ (k : ℕ) < m ∧ rowIndex t k ≤ i).card
 
@@ -533,7 +567,8 @@ theorem rowCount_congr {t u : YoungTableau μ} (h : rowIndex t = rowIndex u) (m 
     rowCount t m i = rowCount u m i := by
   rw [rowCount, rowCount, h]
 
-/-- Passing from the labels below `k` to the labels below `k + 1` adds the label `k` itself. -/
+/-- Passing from the labels below {lean}`k` to the labels below $`k + 1` adds the label {lean}`k`
+itself. -/
 theorem rowCount_succ (t : YoungTableau μ) (k : Fin μ.card) (i : ℕ) :
     rowCount t ((k : ℕ) + 1) i = rowCount t (k : ℕ) i + if rowIndex t k ≤ i then 1 else 0 := by
   classical
@@ -552,7 +587,7 @@ theorem rowCount_succ (t : YoungTableau μ) (k : Fin μ.card) (i : ℕ) :
   · have hx : x ≠ k := fun he ↦ absurd (congrArg Fin.val he) h.ne'
     simp [Nat.not_lt.mpr h.le, Nat.not_lt.mpr h, hx]
 
-/-- **The counts determine the rows.**  A tableau puts a label in the first row for which the
+/-- *The counts determine the rows.*  A tableau puts a label in the first row for which the
 count jumps. -/
 theorem rowIndex_eq_of_rowCount_eq {t u : YoungTableau μ}
     (h : ∀ m ≤ μ.card, ∀ i < μ.colLen 0, rowCount t m i = rowCount u m i) :
@@ -578,9 +613,9 @@ theorem rowIndex_eq_of_rowCount_eq {t u : YoungTableau μ}
 
 /-! ## The dominance order on tabloids -/
 
-/-- **The dominance order on tabloids.** The tabloid of `t` dominates the tabloid of `u` when, for
-every `m` and `i`, the labels below `m` that `t` puts in its first `i + 1` rows are at least as
-many as those that `u` does. -/
+/-- *The dominance order on tabloids.* The tabloid of {lean}`t` dominates the tabloid of {lean}`u`
+when, for every $`m` and $`i`, the labels below $`m` that {lean}`t` puts in its first $`i + 1` rows
+are at least as many as those that {lean}`u` does. -/
 def TabloidDominates (t u : YoungTableau μ) : Prop :=
   ∀ m i : ℕ, rowCount u m i ≤ rowCount t m i
 
@@ -593,7 +628,8 @@ theorem tabloidDominates_refl (t : YoungTableau μ) : TabloidDominates t t := fu
 theorem TabloidDominates.trans {t u v : YoungTableau μ} (h : TabloidDominates t u)
     (h' : TabloidDominates u v) : TabloidDominates t v := fun m i ↦ (h' m i).trans (h m i)
 
-/-- At most `m` labels lie below `m`, and at most `μ₀ + ⋯ + μᵢ` lie in the first `i + 1` rows. -/
+/-- At most {lean}`m` labels lie below {lean}`m`, and at most $`\mu_0 + \cdots + \mu_i` lie in the
+first $`i + 1` rows. -/
 theorem rowCount_le_min (t : YoungTableau μ) (m i : ℕ) :
     rowCount t m i ≤ min m (μ.rowLens.take (i + 1)).sum := by
   rw [rowCount_def]
@@ -609,9 +645,9 @@ theorem rowCount_le_min (t : YoungTableau μ) (m i : ℕ) :
       simp only [mem_filter, mem_univ, true_and] at hx ⊢
       exact Nat.lt_succ_of_le hx.2
 
-/-- When the rows of the labels of `t` increase with the labels, the first `i + 1` rows of `t`
-carry exactly the labels below `μ₀ + ⋯ + μᵢ`, so `t` has as many labels below `m` in its first
-`i + 1` rows as possible. -/
+/-- When the rows of the labels of {lean}`t` increase with the labels, the first $`i + 1` rows of
+{lean}`t` carry exactly the labels below $`\mu_0 + \cdots + \mu_i`, so {lean}`t` has as many labels
+below {lean}`m` in its first $`i + 1` rows as possible. -/
 theorem rowCount_eq_min_of_monotone {t : YoungTableau μ} (ht : Monotone (rowIndex t)) (m i : ℕ) :
     rowCount t m i = min m (μ.rowLens.take (i + 1)).sum := by
   have hcard := card_filter_rowIndex_lt t (i + 1)
@@ -642,8 +678,8 @@ theorem rowCount_eq_min_of_monotone {t : YoungTableau μ} (ht : Monotone (rowInd
   rw [Fin.card_filter_val_lt]
   omega
 
-/-- Relabelling by the transposition of `a` and `a + 1` does not change the counts below any
-cutoff other than `a + 1`. -/
+/-- Relabelling by the transposition of {lean}`a` and $`a + 1` does not change the counts below any
+cutoff other than $`a + 1`. -/
 theorem rowCount_relabel_swap_of_ne (t : YoungTableau μ) {a : ℕ} (ha : a + 1 < μ.card) {m : ℕ}
     (hm : m ≠ a + 1) (i : ℕ) :
     rowCount (relabel (Equiv.swap ⟨a, by omega⟩ ⟨a + 1, ha⟩) t) m i = rowCount t m i := by
@@ -661,8 +697,8 @@ theorem rowCount_relabel_swap_of_ne (t : YoungTableau μ) {a : ℕ} (ha : a + 1 
     omega
   · rw [Equiv.swap_apply_of_ne_of_ne hx hx']
 
-/-- If the label `a` lies in a row weakly above the label `a + 1`, exchanging them does not
-increase any row count: `t` dominates the exchanged tableau. -/
+/-- If the label {lean}`a` lies in a row weakly above the label $`a + 1`, exchanging them does not
+increase any row count: {lean}`t` dominates the exchanged tableau. -/
 theorem tabloidDominates_relabel_swap (t : YoungTableau μ) {a : ℕ} (ha : a + 1 < μ.card)
     (h : rowIndex t ⟨a, by omega⟩ ≤ rowIndex t ⟨a + 1, ha⟩) :
     TabloidDominates t (relabel (Equiv.swap ⟨a, by omega⟩ ⟨a + 1, ha⟩) t) := by
@@ -677,7 +713,7 @@ theorem tabloidDominates_relabel_swap (t : YoungTableau μ) {a : ℕ} (ha : a + 
   · exact (rowCount_relabel_swap_of_ne t ha hm i).le
 
 /-- Two tableaux of the same shape whose rows both increase with the labels have the same rows:
-both put the labels below `μ₀ + ⋯ + μᵢ` in their first `i + 1` rows. -/
+both put the labels below $`\mu_0 + \cdots + \mu_i` in their first $`i + 1` rows. -/
 theorem rowIndex_eq_of_monotone {t u : YoungTableau μ} (ht : Monotone (rowIndex t))
     (hu : Monotone (rowIndex u)) : rowIndex t = rowIndex u :=
   rowIndex_eq_of_rowCount_eq fun m _ i _ => by
@@ -687,11 +723,11 @@ end RowCount
 
 /-! ## Transposition -/
 
-/-- The **transpose** of a `μ`-tableau: the `μᵗ`-tableau giving the cell `(j, i)` the label
-that `t` gives to the cell `(i, j)`, read in `Fin μᵗ.card` through
-`YoungDiagram.card_transpose`.  Rows and columns are exchanged: the label `k` lies in row `i` of
-`transpose t` exactly when it lies in column `i` of `t` (`rowIndex_transpose`,
-`colIndex_transpose`). -/
+/-- The *transpose* of a {lean}`μ`-tableau: the $`\mu^t`-tableau giving the cell $`(j, i)` the label
+that {lean}`t` gives to the cell $`(i, j)`, read in
+$`\operatorname{Fin}(\operatorname{card}(\mu^t))` through {name}`YoungDiagram.card_transpose`. Rows
+and columns are exchanged: the label $`k` lies in row $`i` of {lean}`transpose t` exactly when it
+lies in column $`i` of {lean}`t` ({forward}`rowIndex_transpose`, {forward}`colIndex_transpose`). -/
 def transpose (t : YoungTableau μ) : YoungTableau μ.transpose :=
   μ.transposeCellsEquiv.trans (t.trans (finCongr (YoungDiagram.card_transpose μ).symm))
 
@@ -735,8 +771,8 @@ theorem labelContent_transpose (t : YoungTableau μ) (k : Fin μ.transpose.card)
   rw [labelContent_def, labelContent_def, transpose_symm_apply,
     YoungDiagram.transposeCellsEquiv_symm_apply, YoungDiagram.cellContent_swap]
 
-/-- Transposing a tableau twice gives back its labels: the cell `c` of `μᵗᵗ = μ` carries the
-label that `t` gives it. -/
+/-- Transposing a tableau twice gives back its labels: the cell {lean}`c` of $`\mu^{tt} = \mu`
+carries the label that {lean}`t` gives it. -/
 theorem transpose_transpose_apply_val (t : YoungTableau μ) (c : ↥μ.transpose.transpose.cells) :
     (transpose (transpose t) c : ℕ) = t ⟨c, by simpa using c.property⟩ := by
   simp only [transpose_apply, YoungDiagram.transposeCellsEquiv_apply, Prod.swap_swap,
@@ -748,7 +784,7 @@ theorem transpose_injective : Function.Injective (transpose (μ := μ)) := fun t
     simpa using congr($h (μ.transposeCellsEquiv.symm c))
 
 /-- Transposition commutes with relabeling, the permutation of the labels being read in
-`Fin μᵗ.card`. -/
+$`\operatorname{Fin}(\operatorname{card}(\mu^t))`. -/
 theorem transpose_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) :
     transpose (relabel σ t) =
       relabel ((finCongr (YoungDiagram.card_transpose μ).symm).permCongr σ) (transpose t) :=
@@ -756,8 +792,8 @@ theorem transpose_relabel (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau μ) 
 
 /-- Every Young diagram carries a tableau: enumerating its cells is one.
 
-This is a theorem rather than a `Nonempty` instance because `YoungTableau μ` is an abbreviation
-for a type of equivalences, so an instance would fire on equivalences at large. -/
+This is a theorem rather than a {name}`Nonempty` instance because {lean}`YoungTableau μ` is an
+abbreviation for a type of equivalences, so an instance would fire on equivalences at large. -/
 theorem nonempty (μ : YoungDiagram) : Nonempty (YoungTableau μ) :=
   ⟨μ.cells.equivFin⟩
 

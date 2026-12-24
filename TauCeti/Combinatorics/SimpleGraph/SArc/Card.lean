@@ -8,27 +8,30 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.SArc
 import Mathlib.Data.Fin.VecNotation
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Counting `s`-arcs and maximal arc-transitivity
+# Counting $`s`-arcs and maximal arc-transitivity
 
-This file counts `s`-arcs in finite regular graphs and deduces the existence of a maximal
-arc-transitivity degree for finite nonempty graphs of minimum degree at least `3`.
+This file counts $`s`-arcs in finite regular graphs and deduces the existence of a maximal
+arc-transitivity degree for finite nonempty graphs of minimum degree at least $`3`.
 
 ## Main results
 
-* `SimpleGraph.card_sArcs_zero`: every graph has `|V|` `0`-arcs.
-* `SimpleGraph.ncard_isSArc_snoc`: in a `k`-regular graph, every `s`-arc (`s ≥ 1`) has `k - 1`
-  extensions to an `(s + 1)`-arc.
-* `SimpleGraph.card_sArcs`: a finite `k`-regular graph has `|V| * k * (k - 1) ^ (s - 1)`
-  `s`-arcs for `s ≥ 1`.
-* `SimpleGraph.exists_maximal_isSArcTransitive`: existence of a maximal `t ≥ s` for which a
-  finite nonempty graph of minimum degree at least `3` is `t`-arc-transitive.
+* {forward}`SimpleGraph.card_sArcs_zero`: every graph has $`|V|` $`0`-arcs.
+* {forward}`SimpleGraph.ncard_isSArc_snoc`: in a $`k`-regular graph, every $`s`-arc ($`s \ge 1`) has
+  $`k - 1` extensions to an $`(s + 1)`-arc.
+* {forward}`SimpleGraph.card_sArcs`: a finite $`k`-regular graph has
+  $`|V| \cdot k \cdot (k - 1)^{s - 1}` $`s`-arcs for $`s \ge 1`.
+* {forward}`SimpleGraph.exists_maximal_isSArcTransitive`: existence of a maximal $`t \ge s` for
+  which a finite nonempty graph of minimum degree at least $`3` is $`t`-arc-transitive.
 
 ## References
 
-* W. T. Tutte, *A family of cubical graphs*, Proc. Cambridge Philos. Soc. 43 (1947), 459–474.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, Chapter 18
+* W. T. Tutte, _A family of cubical graphs_, Proc. Cambridge Philos. Soc. 43 (1947), 459–474.
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, Chapter 18
   (Propositions 18.1–18.2, pp. 139–141).
 -/
 
@@ -38,7 +41,7 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The number of `0`-arcs equals the number of vertices. -/
+/-- The number of $`0`-arcs equals the number of vertices. -/
 theorem card_sArcs_zero : Nat.card (G.sArcs 0) = Nat.card V := by
   let e : G.sArcs 0 ≃ V :=
     { toFun := fun a => a.val 0
@@ -70,8 +73,8 @@ private theorem adj_last_prev {s : ℕ} {a : Fin (s + 1) → V} (hs : 1 ≤ s) (
   have e2 : (⟨s - 1, by omega⟩ : Fin s).castSucc = ⟨s - 1, by omega⟩ := Fin.ext (by simp)
   rwa [e1, e2] at h
 
-/-- In a `k`-regular graph, every `s`-arc with `s ≥ 1` has `k - 1` extensions to an
-`(s + 1)`-arc. -/
+/-- In a {lean}`k`-regular graph, every {lean}`s`-arc with $`s \ge 1` has $`k - 1` extensions to an
+$`(s + 1)`-arc. -/
 theorem ncard_isSArc_snoc [G.LocallyFinite] {k : ℕ} (hk : G.IsRegularOfDegree k) {s : ℕ}
     (hs : 1 ≤ s) {a : Fin (s + 1) → V} (ha : G.IsSArc s a) :
     {v | G.IsSArc (s + 1) (Fin.snoc a v)}.ncard = k - 1 := by
@@ -155,8 +158,8 @@ private theorem ncard_sArcsFrom [Finite V] [G.LocallyFinite] {k : ℕ}
       simp [pow_succ]
       ac_rfl
 
-/-- In a finite `k`-regular graph, there are `|V| * k * (k - 1) ^ (s - 1)` `s`-arcs for
-`s ≥ 1`. -/
+/-- In a finite {lean}`k`-regular graph, there are $`|V| \cdot k \cdot (k - 1)^{s - 1}`
+{lean}`s`-arcs for $`s \ge 1`. -/
 theorem card_sArcs [Finite V] [G.LocallyFinite] {k : ℕ} (hk : G.IsRegularOfDegree k) {s : ℕ}
     (hs : 1 ≤ s) : Nat.card (G.sArcs s) = Nat.card V * (k * (k - 1) ^ (s - 1)) := by
   classical
@@ -209,8 +212,8 @@ private theorem two_pow_le_ncard_sArcsFrom [Finite V] [G.LocallyFinite]
             Nat.mul_le_mul_left 2 (by simpa [Nat.add_sub_cancel] using hih)
         _ ≤ (G.sArcsFrom (t + 1 + 1) v).ncard := hfib
 
-/-- Every finite nonempty `s`-arc-transitive graph of minimum degree at least `3` has a maximal
-`t ≥ s` for which it is `t`-arc-transitive. -/
+/-- Every finite nonempty {lean}`s`-arc-transitive graph of minimum degree at least $`3` has a
+maximal $`t \ge s` for which it is $`t`-arc-transitive. -/
 theorem exists_maximal_isSArcTransitive [Finite V] [Nonempty V] [G.LocallyFinite]
     (hdeg : ∀ v, 3 ≤ G.degree v) {s : ℕ} (hs : G.IsSArcTransitive s) :
     ∃ t, s ≤ t ∧ G.IsSArcTransitive t ∧ ¬ G.IsSArcTransitive (t + 1) := by

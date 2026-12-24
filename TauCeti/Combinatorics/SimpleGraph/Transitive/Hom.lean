@@ -11,45 +11,51 @@ public import TauCeti.Combinatorics.SimpleGraph.Core
 public import TauCeti.Combinatorics.SimpleGraph.Transitive.Basic
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.GroupTheory.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms and vertex-transitive graphs
 
 Averaging over the automorphism group of a finite vertex-transitive graph controls the graph
 homomorphisms into it and out of it. The averaging is the counting lemma
-`TauCeti.sum_card_filter_smul_mem_mul_natCard`: when a finite group acts transitively on `n`
-points, a proportion `#t / n` of the group elements carries a fixed point into a set `t`.
+{name}`TauCeti.sum_card_filter_smul_mem_mul_natCard`: when a finite group acts transitively on $`n`
+points, a proportion $`\#t / n` of the group elements carries a fixed point into a set $`t`.
 
-* **The no-homomorphism lemma.** If `G → H` and `H` is vertex-transitive, then
-  `|V(G)| / α(G) ≤ |V(H)| / α(H)`. For a coclique `t` of `H` and an automorphism `φ` of `H`, the
-  vertices of `G` that `φ ∘ f` sends into `t` form a coclique of `G`, so there are at most `α(G)`
-  of them; on average over `φ` there are `|V(G)| #t / |V(H)|`.
-* **Cores of vertex-transitive graphs.** If `G` is vertex-transitive and `K` is a core with
-  homomorphisms `ι : K → G` and `r : G → K`, then `K` is vertex-transitive and every fibre of `r`
-  has `|V(G)| / |V(K)|` vertices; in particular `|V(K)|` divides `|V(G)|`. For every automorphism
-  `φ` of `G`, the endomorphism `r ∘ φ ∘ ι` of the core `K` is bijective, so `φ ∘ ι` meets each
-  fibre of `r` exactly once.
+* *The no-homomorphism lemma.* If $`G \to H` and $`H` is vertex-transitive, then
+  $`|V(G)| / \alpha(G) \le |V(H)| / \alpha(H)`. For a coclique $`t` of $`H` and an automorphism
+  $`\varphi` of $`H`, the vertices of $`G` that $`\varphi \circ f` sends into $`t` form a coclique
+  of $`G`, so there are at most $`\alpha(G)` of them; on average over $`\varphi` there are
+  $`|V(G)| \, \#t / |V(H)|`.
+* *Cores of vertex-transitive graphs.* If $`G` is vertex-transitive and $`K` is a core with
+  homomorphisms $`\iota : K \to G` and $`r : G \to K`, then $`K` is vertex-transitive and every
+  fibre of $`r` has $`|V(G)| / |V(K)|` vertices; in particular $`|V(K)|` divides $`|V(G)|`. For
+  every automorphism $`\varphi` of $`G`, the endomorphism $`r \circ \varphi \circ \iota` of the core
+  $`K` is bijective, so $`\varphi \circ \iota` meets each fibre of $`r` exactly once.
 
-Taking `G` complete in the no-homomorphism lemma recovers the clique–coclique bound
-`SimpleGraph.card_mul_card_le_of_isPretransitive`.
+Taking $`G` complete in the no-homomorphism lemma recovers the clique–coclique bound
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Clique.CliqueCoclique")}`SimpleGraph.card_mul_card_le_of_isPretransitive`.
 
 ## Main results
 
-* `SimpleGraph.card_mul_card_le_indepNum_mul_card_of_hom`: for a homomorphism `G → H` into a
-  vertex-transitive graph and a coclique `t` of `H`, `|V(G)| #t ≤ α(G) |V(H)|`.
-* `SimpleGraph.card_mul_indepNum_le_indepNum_mul_card_of_hom` and
-  `SimpleGraph.card_div_indepNum_le_of_hom`: the no-homomorphism lemma,
-  `|V(G)| α(H) ≤ α(G) |V(H)|`, and its quotient form `|V(G)| / α(G) ≤ |V(H)| / α(H)`.
-* `SimpleGraph.IsCore.card_mul_card_fiber_eq`, `SimpleGraph.IsCore.card_dvd_card` and
-  `SimpleGraph.IsCore.isVertexTransitive`: for a core `K` homomorphically equivalent to a
-  vertex-transitive graph `G`, every homomorphism `G → K` has fibres of the same size
-  `|V(G)| / |V(K)|`, so `|V(K)|` divides `|V(G)|`, and `K` is vertex-transitive.
-* `SimpleGraph.IsCoreRetract.isVertexTransitive` and `SimpleGraph.IsCoreRetract.card_dvd_card`:
-  the same for a core retract.
+* {forward}`SimpleGraph.card_mul_card_le_indepNum_mul_card_of_hom`: for a homomorphism $`G \to H`
+  into a vertex-transitive graph and a coclique $`t` of $`H`,
+  $`|V(G)| \, \#t \le \alpha(G) \, |V(H)|`.
+* {forward}`SimpleGraph.card_mul_indepNum_le_indepNum_mul_card_of_hom` and
+  {forward}`SimpleGraph.card_div_indepNum_le_of_hom`: the no-homomorphism lemma,
+  $`|V(G)| \alpha(H) \le \alpha(G) |V(H)|`, and its quotient form
+  $`|V(G)| / \alpha(G) \le |V(H)| / \alpha(H)`.
+* {forward}`SimpleGraph.IsCore.card_mul_card_fiber_eq`, {forward}`SimpleGraph.IsCore.card_dvd_card`
+  and {forward}`SimpleGraph.IsCore.isVertexTransitive`: for a core $`K` homomorphically equivalent
+  to a vertex-transitive graph $`G`, every homomorphism $`G \to K` has fibres of the same size
+  $`|V(G)| / |V(K)|`, so $`|V(K)|` divides $`|V(G)|`, and $`K` is vertex-transitive.
+* {forward}`SimpleGraph.IsCoreRetract.isVertexTransitive` and
+  {forward}`SimpleGraph.IsCoreRetract.card_dvd_card`: the same for a core retract.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Theorems 6.13.1 and 6.13.2, p. 123, and Lemma 7.14.2, p. 154.
 -/
 
@@ -65,8 +71,9 @@ section NoHom
 
 variable [Fintype V] [Fintype W]
 
-/-- **Godsil and Royle, Lemma 7.14.2, per coclique.** For a homomorphism `f : G → H` into a
-vertex-transitive graph and a coclique `t` of `H`, `|V(G)| #t ≤ α(G) |V(H)|`. -/
+/-- *Godsil and Royle, Lemma 7.14.2, per coclique.* For a homomorphism $`f : G \to H` into a
+vertex-transitive graph and a coclique {lean}`t` of {lean}`H`,
+$`|V(G)| \, \#t \le \alpha(G) \, |V(H)|`. -/
 theorem card_mul_card_le_indepNum_mul_card_of_hom (hH : H.IsVertexTransitive) (f : G →g H)
     {t : Finset W} (ht : H.IsIndepSet (t : Set W)) :
     Fintype.card V * #t ≤ G.indepNum * Fintype.card W := by
@@ -90,17 +97,17 @@ theorem card_mul_card_le_indepNum_mul_card_of_hom (hH : H.IsVertexTransitive) (f
           rw [sum_const, card_univ, smul_eq_mul, mul_comm]
   exact Nat.le_of_mul_le_mul_right hbound Fintype.card_pos
 
-/-- **The no-homomorphism lemma** (Godsil and Royle, Lemma 7.14.2). If `G → H` and `H` is
-vertex-transitive, then `|V(G)| α(H) ≤ α(G) |V(H)|`. -/
+/-- *The no-homomorphism lemma* (Godsil and Royle, Lemma 7.14.2). If $`G \to H` and {lean}`H` is
+vertex-transitive, then $`|V(G)| \alpha(H) \le \alpha(G) |V(H)|`. -/
 theorem card_mul_indepNum_le_indepNum_mul_card_of_hom (hH : H.IsVertexTransitive)
     (f : G →g H) : Fintype.card V * H.indepNum ≤ G.indepNum * Fintype.card W := by
   obtain ⟨t, ht⟩ := H.exists_isNIndepSet_indepNum
   rw [← ht.card_eq]
   exact card_mul_card_le_indepNum_mul_card_of_hom hH f ht.isIndepSet
 
-/-- **The no-homomorphism lemma** (Godsil and Royle, Lemma 7.14.2). If `G → H` and `H` is
-vertex-transitive, then `|V(G)| / α(G) ≤ |V(H)| / α(H)`. On the empty vertex type of `G` the
-left side is `0 / 0 = 0`. -/
+/-- *The no-homomorphism lemma* (Godsil and Royle, Lemma 7.14.2). If $`G \to H` and {lean}`H` is
+vertex-transitive, then $`|V(G)| / \alpha(G) \le |V(H)| / \alpha(H)`. On the empty vertex type of
+{lean}`G` the left side is $`0 / 0 = 0`. -/
 theorem card_div_indepNum_le_of_hom (hH : H.IsVertexTransitive) (f : G →g H) :
     (Fintype.card V : ℝ) / G.indepNum ≤ Fintype.card W / H.indepNum := by
   have h := card_mul_indepNum_le_indepNum_mul_card_of_hom hH f
@@ -119,9 +126,9 @@ end NoHom
 
 section Core
 
-/-- **Godsil and Royle, Theorem 6.13.2.** Let `G` be vertex-transitive and let `K` be a core
-with homomorphisms `ι : K → G` and `r : G → K`. Then every fibre of `r` has `|V(G)| / |V(K)|`
-vertices. -/
+/-- *Godsil and Royle, Theorem 6.13.2.* Let {lean}`G` be vertex-transitive and let {lean}`K` be a
+core with homomorphisms $`\iota : K \to G` and $`r : G \to K`. Then every fibre of {lean}`r` has
+$`|V(G)| / |V(K)|` vertices. -/
 theorem IsCore.card_mul_card_fiber_eq [Fintype U] [Fintype V] [DecidableEq U] (hK : K.IsCore)
     (hG : G.IsVertexTransitive) (ι : K →g G) (r : G →g K) (z : U) :
     Fintype.card U * #{x : V | r x = z} = Fintype.card V := by
@@ -140,8 +147,8 @@ theorem IsCore.card_mul_card_fiber_eq [Fintype U] [Fintype V] [DecidableEq U] (h
   -- Averaging gives `|Aut G| |V(G)| = |V(K)| #(r⁻¹ z) |Aut G|`.
   exact Nat.eq_of_mul_eq_mul_right Fintype.card_pos (hsum.symm.trans (mul_comm _ _))
 
-/-- **Godsil and Royle, Theorem 6.13.2.** If `G` is vertex-transitive and `K` is a core with
-homomorphisms `K → G` and `G → K`, then `|V(K)|` divides `|V(G)|`. -/
+/-- *Godsil and Royle, Theorem 6.13.2.* If {lean}`G` is vertex-transitive and {lean}`K` is a core
+with homomorphisms $`K \to G` and $`G \to K`, then $`|V(K)|` divides $`|V(G)|`. -/
 theorem IsCore.card_dvd_card [Fintype U] [Fintype V] (hK : K.IsCore) (hG : G.IsVertexTransitive)
     (ι : K →g G) (r : G →g K) : Fintype.card U ∣ Fintype.card V := by
   classical
@@ -151,8 +158,8 @@ theorem IsCore.card_dvd_card [Fintype U] [Fintype V] (hK : K.IsCore) (hG : G.IsV
     simp
   · exact ⟨_, (hK.card_mul_card_fiber_eq hG ι r z).symm⟩
 
-/-- **Godsil and Royle, Theorem 6.13.1.** If `G` is vertex-transitive and `K` is a core with
-homomorphisms `K → G` and `G → K`, then `K` is vertex-transitive. -/
+/-- *Godsil and Royle, Theorem 6.13.1.* If {lean}`G` is vertex-transitive and {lean}`K` is a core
+with homomorphisms $`K \to G` and $`G \to K`, then {lean}`K` is vertex-transitive. -/
 theorem IsCore.isVertexTransitive [Finite K.edgeSet] (hK : K.IsCore) (hG : G.IsVertexTransitive)
     (ι : K →g G) (r : G →g K) : K.IsVertexTransitive := by
   rw [isVertexTransitive_iff] at hG ⊢
@@ -169,14 +176,14 @@ end Core
 
 section CoreRetract
 
-/-- **Godsil and Royle, Theorem 6.13.1.** A core retract of a vertex-transitive graph is
+/-- *Godsil and Royle, Theorem 6.13.1.* A core retract of a vertex-transitive graph is
 vertex-transitive. -/
 theorem IsCoreRetract.isVertexTransitive {s : Finset V} (hs : G.IsCoreRetract s)
     (hG : G.IsVertexTransitive) : (G.induce (s : Set V)).IsVertexTransitive :=
   let ⟨r⟩ := hs.nonempty_hom
   hs.isCore.isVertexTransitive hG (Embedding.induce (s : Set V)).toHom r
 
-/-- **Godsil and Royle, Theorem 6.13.2.** The order of a core retract of a vertex-transitive graph
+/-- *Godsil and Royle, Theorem 6.13.2.* The order of a core retract of a vertex-transitive graph
 divides the order of the graph. -/
 theorem IsCoreRetract.card_dvd_card [Fintype V] {s : Finset V} (hs : G.IsCoreRetract s)
     (hG : G.IsVertexTransitive) : #s ∣ Fintype.card V := by

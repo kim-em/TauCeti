@@ -9,44 +9,50 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import TauCeti.Data.Fintype.Fin
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Chvatal
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Toughness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chvátal's extremal non-Hamiltonian graphs
 
-For `1 ≤ m` and `2 * m < n`, Chvátal's graph `C(m, n)` on `Fin n` is the join of a complete
-graph on the `m` vertices `n - m, …, n - 1` with the disjoint union of the `m` isolated vertices
-`0, …, m - 1` and a complete graph on the `n - 2 * m` vertices `m, …, n - m - 1`. Its degrees are
-`m` on the first block, `n - m - 1` on the middle block and `n - 1` on the last block.
+For $`1 \le m` and $`2 \cdot m < n`, Chvátal's graph $`C(m, n)` on {forward_lean}`Fin n` is the join
+of a complete graph on the $`m` vertices $`n - m, \ldots, n - 1` with the disjoint union of the $`m`
+isolated vertices $`0, \ldots, m - 1` and a complete graph on the $`n - 2 \cdot m` vertices
+$`m, \ldots, n - m - 1`. Its degrees are $`m` on the first block, $`n - m - 1` on the middle block
+and $`n - 1` on the last block.
 
-Deleting the last block leaves `m + 1` components, so `C(m, n)` is not Hamiltonian by the
-toughness bound. Conversely, these graphs are the only obstructions to Chvátal's degree condition
-up to degree majorisation: a degree function on `n` vertices with values below `n` fails
-Chvátal's condition exactly when it is bounded, vertex by vertex under some bijection with
-`Fin n`, by the degrees of some `C(m, n)` with `1 ≤ m` and `2 * m < n`. With Chvátal's theorem
-this shows that every non-Hamiltonian graph on at least three vertices is degree-majorised by
-some `C(m, n)`.
+Deleting the last block leaves $`m + 1` components, so $`C(m, n)` is not Hamiltonian by the
+toughness bound. Conversely, these graphs are the only obstructions to Chvátal's degree condition up
+to degree majorisation: a degree function on $`n` vertices with values below $`n` fails Chvátal's
+condition exactly when it is bounded, vertex by vertex under some bijection with
+{forward_lean}`Fin n`, by the degrees of some $`C(m, n)` with $`1 \le m` and $`2 \cdot m < n`. With
+Chvátal's theorem this shows that every non-Hamiltonian graph on at least three vertices is
+degree-majorised by some $`C(m, n)`.
 
 ## Main definitions
 
-* `TauCeti.chvatalGraph m n`: the graph `C(m, n)` on `Fin n`, in which distinct `i` and `j` are
-  adjacent when one of them is at least `n - m` or both are at least `m`.
+* {forward_lean}`TauCeti.chvatalGraph m n`: the graph $`C(m, n)` on {forward_lean}`Fin n`, in which
+  distinct $`i` and $`j` are adjacent when one of them is at least $`n - m` or both are at least
+  $`m`.
 
 ## Main results
 
-* `TauCeti.chvatalGraph_degree`: the degrees of `C(m, n)`.
-* `TauCeti.not_isHamiltonian_chvatalGraph`: `C(m, n)` is not Hamiltonian for `1 ≤ m` and
-  `2 * m < n`.
-* `TauCeti.not_chvatalCondition_iff_exists_chvatalGraph`: a degree function with values below
-  `n` fails Chvátal's condition if and only if it is majorised by the degrees of some `C(m, n)`.
-* `SimpleGraph.exists_chvatalGraph_degree_majorizes`: every non-Hamiltonian graph on `n ≥ 3`
-  vertices is degree-majorised by some `C(m, n)` with `1 ≤ m` and `2 * m < n`.
+* {forward}`TauCeti.chvatalGraph_degree`: the degrees of $`C(m, n)`.
+* {forward}`TauCeti.not_isHamiltonian_chvatalGraph`: $`C(m, n)` is not Hamiltonian for $`1 \le m`
+  and $`2 \cdot m < n`.
+* {forward}`TauCeti.not_chvatalCondition_iff_exists_chvatalGraph`: a degree function with values
+  below $`n` fails Chvátal's condition if and only if it is majorised by the degrees of some
+  $`C(m, n)`.
+* {forward}`SimpleGraph.exists_chvatalGraph_degree_majorizes`: every non-Hamiltonian graph on
+  $`n \ge 3` vertices is degree-majorised by some $`C(m, n)` with $`1 \le m` and $`2 \cdot m < n`.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Theorem 4.6, pp. 58–59.
-* R. Diestel, *Graph Theory*, sixth edition, proof of Theorem 10.2.1 and Figure 10.2.1.
-* V. Chvátal, *On Hamilton's ideals*, Journal of Combinatorial Theory, Series B 12 (1972),
+* R. Diestel, _Graph Theory_, sixth edition, proof of Theorem 10.2.1 and Figure 10.2.1.
+* V. Chvátal, _On Hamilton's ideals_, Journal of Combinatorial Theory, Series B 12 (1972),
   163–168.
 -/
 
@@ -56,10 +62,10 @@ open Finset
 
 namespace TauCeti
 
-/-- Chvátal's graph `C(m, n)` on `Fin n`: distinct vertices `i` and `j` are adjacent when one of
-them is at least `n - m` (written `n ≤ i + m`) or both are at least `m`. For `1 ≤ m` and
-`2 * m < n` it is the join of a complete graph on `m` vertices with the disjoint union of `m`
-isolated vertices and a complete graph on `n - 2 * m` vertices. -/
+/-- Chvátal's graph $`C(m, n)` on {lean}`Fin n`: distinct vertices $`i` and $`j` are adjacent when
+one of them is at least $`n - m` (written $`n \le i + m`) or both are at least {lean}`m`. For
+$`1 \le m` and $`2 \cdot m < n` it is the join of a complete graph on {lean}`m` vertices with the
+disjoint union of {lean}`m` isolated vertices and a complete graph on $`n - 2 \cdot m` vertices. -/
 def chvatalGraph (m n : ℕ) : SimpleGraph (Fin n) :=
   SimpleGraph.fromRel fun i j => n ≤ (i : ℕ) + m ∨ (m ≤ (i : ℕ) ∧ m ≤ (j : ℕ))
 
@@ -76,14 +82,14 @@ theorem chvatalGraph_adj {i j : Fin n} :
 instance : DecidableRel (chvatalGraph m n).Adj :=
   fun _ _ => decidable_of_iff' _ chvatalGraph_adj
 
-/-- `C(0, n)` is the complete graph. -/
+/-- $`C(0, n)` is the complete graph. -/
 @[simp]
 theorem chvatalGraph_zero : chvatalGraph 0 n = ⊤ := by
   ext i j
   simp
 
-/-- The degrees of Chvátal's graph: `n - 1` on the vertices `i` with `n ≤ i + m`, `n - m - 1` on
-the remaining vertices with `m ≤ i`, and `m` on the others. -/
+/-- The degrees of Chvátal's graph: $`n - 1` on the vertices {lean}`i` with $`n \le i + m`,
+$`n - m - 1` on the remaining vertices with $`m \le i`, and {lean}`m` on the others. -/
 theorem chvatalGraph_degree (i : Fin n) :
     (chvatalGraph m n).degree i =
       if n ≤ (i : ℕ) + m then n - 1 else if m ≤ (i : ℕ) then n - m - 1 else m := by
@@ -109,25 +115,29 @@ theorem chvatalGraph_degree (i : Fin n) :
     rw [this, Fin.card_filter_le_val_add]
     omega
 
-/-- The vertices `i` with `i < m` and `i + m < n` of Chvátal's graph have degree `m`. -/
+/-- The vertices {lean}`i` with $`i < m` and $`i + m < n` of Chvátal's graph have degree {lean}`m`.
+-/
 theorem chvatalGraph_degree_of_lt {i : Fin n} (hi : (i : ℕ) < m) (hin : (i : ℕ) + m < n) :
     (chvatalGraph m n).degree i = m := by
   rw [chvatalGraph_degree]
   split_ifs <;> omega
 
-/-- The vertices `i` with `m ≤ i` and `i + m < n` of Chvátal's graph have degree `n - m - 1`. -/
+/-- The vertices {lean}`i` with $`m \le i` and $`i + m < n` of Chvátal's graph have degree
+$`n - m - 1`. -/
 theorem chvatalGraph_degree_of_le_of_lt {i : Fin n} (hi : m ≤ (i : ℕ)) (hin : (i : ℕ) + m < n) :
     (chvatalGraph m n).degree i = n - m - 1 := by
   rw [chvatalGraph_degree]
   split_ifs <;> omega
 
-/-- The vertices `i` with `n ≤ i + m` of Chvátal's graph are adjacent to every other vertex. -/
+/-- The vertices {lean}`i` with $`n \le i + m` of Chvátal's graph are adjacent to every other
+vertex. -/
 theorem chvatalGraph_degree_of_le {i : Fin n} (hi : n ≤ (i : ℕ) + m) :
     (chvatalGraph m n).degree i = n - 1 := by
   simp [chvatalGraph_degree, hi]
 
-/-- **Chvátal's graphs are not Hamiltonian.** For `1 ≤ m` and `2 * m < n`, the graph `C(m, n)`
-is not Hamiltonian: deleting its `m` vertices of degree `n - 1` leaves `m + 1` components. -/
+/-- *Chvátal's graphs are not Hamiltonian.* For $`1 \le m` and $`2 \cdot m < n`, the graph
+$`C(m, n)` is not Hamiltonian: deleting its {lean}`m` vertices of degree $`n - 1` leaves $`m + 1`
+components. -/
 theorem not_isHamiltonian_chvatalGraph (hm : 1 ≤ m) (hmn : 2 * m < n) :
     ¬(chvatalGraph m n).IsHamiltonian := by
   intro hG
@@ -161,9 +171,9 @@ theorem not_isHamiltonian_chvatalGraph (hm : 1 ≤ m) (hmn : 2 * m < n) :
   simp only [Nat.card_eq_fintype_card, Fintype.card_fin] at this
   omega
 
-/-- For `1 ≤ m` and `2 * m < n`, the degrees of `C(m, n)` fail Chvátal's condition at the index
-`m`: the `m` vertices below `m` have degree `m`, and only the `m` vertices `i` with `n ≤ i + m`
-have degree at least `n - m`. -/
+/-- For $`1 \le m` and $`2 \cdot m < n`, the degrees of $`C(m, n)` fail Chvátal's condition at the
+index {lean}`m`: the {lean}`m` vertices below {lean}`m` have degree {lean}`m`, and only the
+{lean}`m` vertices $`i` with $`n \le i + m` have degree at least $`n - m`. -/
 theorem not_chvatalCondition_degree_chvatalGraph (hm : 1 ≤ m) (hmn : 2 * m < n) :
     ¬ChvatalCondition fun i => (chvatalGraph m n).degree i := by
   rw [not_chvatalCondition_iff]
@@ -179,9 +189,9 @@ theorem not_chvatalCondition_degree_chvatalGraph (hm : 1 ≤ m) (hmn : 2 * m < n
 
 variable {V : Type*} [Fintype V]
 
-/-- A degree function with values below `n = Fintype.card V` that fails Chvátal's condition is
-majorised by the degrees of some `C(m, n)` with `1 ≤ m` and `2 * m < n`, under some bijection of
-the vertices with `Fin n`. -/
+/-- A degree function with values below {forward_lean}`n = Fintype.card V` that fails Chvátal's
+condition is majorised by the degrees of some $`C(m, n)` with $`1 \le m` and $`2 \cdot m < n`,
+under some bijection of the vertices with {forward_lean}`Fin n`. -/
 theorem exists_chvatalGraph_of_not_chvatalCondition {d : V → ℕ}
     (hdn : ∀ v, d v < Fintype.card V) (hd : ¬ChvatalCondition d) :
     ∃ m, 1 ≤ m ∧ 2 * m < Fintype.card V ∧ ∃ e : V ≃ Fin (Fintype.card V),
@@ -214,10 +224,10 @@ theorem exists_chvatalGraph_of_not_chvatalCondition {d : V → ℕ}
     omega
   · exact (Tuple.lt_card_le_iff_apply_le_of_monotone hg).mp (by omega)
 
-/-- **The graphs `C(m, n)` are the obstructions to Chvátal's condition.** A degree function with
-values below `n = Fintype.card V` fails Chvátal's condition if and only if, under some bijection
-with `Fin n`, it is bounded vertex by vertex by the degrees of some `C(m, n)` with `1 ≤ m` and
-`2 * m < n`. -/
+/-- *The graphs $`C(m, n)` are the obstructions to Chvátal's condition.* A degree function with
+values below {forward_lean}`n = Fintype.card V` fails Chvátal's condition if and only if, under
+some bijection with {forward_lean}`Fin n`, it is bounded vertex by vertex by the degrees of some
+$`C(m, n)` with $`1 \le m` and $`2 \cdot m < n`. -/
 theorem not_chvatalCondition_iff_exists_chvatalGraph {d : V → ℕ}
     (hdn : ∀ v, d v < Fintype.card V) :
     ¬ChvatalCondition d ↔ ∃ m, 1 ≤ m ∧ 2 * m < Fintype.card V ∧
@@ -236,9 +246,11 @@ open TauCeti
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- **Chvátal's majorisation theorem.** Every non-Hamiltonian graph on `n ≥ 3` vertices is
-degree-majorised by some `C(m, n)` with `1 ≤ m` and `2 * m < n`: some bijection `e` from its
-vertices to `Fin n` has `G.degree v ≤ (chvatalGraph m n).degree (e v)` for every `v`. -/
+/-- *Chvátal's majorisation theorem.* Every non-Hamiltonian graph on $`n \ge 3` vertices is
+degree-majorised by some $`C(m, n)` with $`1 \le m` and $`2 \cdot m < n`: some bijection $`e` from
+its vertices to {forward_lean}`Fin n` has
+$`\operatorname{degree}_G(v) \le \operatorname{degree}_{\operatorname{chvatalGraph}(m, n)}(e(v))`
+for every $`v`. -/
 theorem exists_chvatalGraph_degree_majorizes (hn : 3 ≤ Fintype.card V)
     (hG : ¬G.IsHamiltonian) :
     ∃ m, 1 ≤ m ∧ 2 * m < Fintype.card V ∧ ∃ e : V ≃ Fin (Fintype.card V),

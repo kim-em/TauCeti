@@ -9,19 +9,21 @@ public import TauCeti.Combinatorics.ButcherTree.Height
 public import TauCeti.Combinatorics.Tree.Plane.OrderedTree
 public import TauCeti.Combinatorics.Tree.Plane.LocallyFinite
 public import TauCeti.Combinatorics.Tree.Plane.Lukasiewicz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the order of a plane tree
 
-The projection `TauCeti.PlaneTree.forgetPlane` retains each occurrence of a child,
+The projection {forward}`TauCeti.PlaneTree.forgetPlane` retains each occurrence of a child,
 including repeated isomorphic branches. For unit labels it agrees with passing through
-`TauCeti.PlaneTree.equivOrderedTree` and taking the quotient by sibling permutations.
+{name}`TauCeti.PlaneTree.equivOrderedTree` and taking the quotient by sibling permutations.
 
-The projection preserves vertex and leaf counts, so it respects both size conventions
-for random rooted trees. It also preserves height and commutes with taking finite balls
-in the sense of C. Pagnard,
-[*Local limits of Markov Branching trees and their volume growth*](https://arxiv.org/abs/1608.06968),
-§2.1.
+The projection preserves vertex and leaf counts, so it respects both size conventions for random
+rooted trees. It also preserves height and commutes with taking finite balls in the sense of C.
+Pagnard, [_Local limits of Markov Branching trees and their volume
+growth_](https://arxiv.org/abs/1608.06968), §2.1.
 -/
 
 public section

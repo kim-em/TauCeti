@@ -8,12 +8,16 @@ module
 public import TauCeti.Computability.Enumeration.Domain
 import Mathlib.Data.Set.Finite.Basic
 import TauCeti.Computability.RE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total, partial-range, and injective enumerations of c.e. sets
 
-A c.e. set in any primitive-codable type is the range of a partial computable function `ℕ →. α`
-(`TauCeti.Enumeration.rePred_iff_exists_partrec_ran`), including the empty set.
+A c.e. set in any primitive-codable type is the range of a partial computable function
+{forward_lean}`ℕ →. α` ({forward}`TauCeti.Enumeration.rePred_iff_exists_partrec_ran`), including the
+empty set.
 
 A nonempty c.e. set is the range of a total computable function. The enumeration
 runs bounded computations in dovetailed order and uses a fixed member of the set
@@ -28,7 +32,7 @@ procedure for membership in the limiting set.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987,
   Chapter II.1.
 -/
 
@@ -187,8 +191,8 @@ end REPred
 namespace TauCeti.Enumeration
 
 /-- A set in any primitive-codable type is c.e. if and only if it is the range of a partial
-computable function `ℕ →. α`. Unlike `REPred.exists_computable_range`, this holds for the empty
-set as well. -/
+computable function {lean}`ℕ →. α`. Unlike {name}`REPred.exists_computable_range`, this holds for
+the empty set as well. -/
 theorem rePred_iff_exists_partrec_ran {α : Type*} [Primcodable α] {S : Set α} :
     REPred (· ∈ S) ↔ ∃ f : ℕ →. α, Partrec f ∧ f.ran = S := by
   refine ⟨fun hS => ?_, fun ⟨f, hf, hran⟩ => hran ▸ hf.rePred_mem_ran⟩

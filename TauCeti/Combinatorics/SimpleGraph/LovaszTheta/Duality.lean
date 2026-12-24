@@ -15,73 +15,81 @@ import TauCeti.Data.Matrix.Basis
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.Instances.Matrix.LocallyConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The three forms of the Lovász theta function
 
-Let `G` be a finite simple graph. The Lovász theta function `ϑ(G)` has three descriptions:
+Let $`G` be a finite simple graph. The Lovász theta function $`\vartheta(G)` has three descriptions:
 
-* the *semidefinite form*: the largest value of `∑ i, ∑ j, B i j` over positive semidefinite real
-  matrices `B` of trace `1` with `B i j = 0` whenever `i` and `j` are adjacent;
-* the *orthonormal representation form*: the least `t` such that there are unit vectors `u i`,
-  with `⟪u i, u j⟫ = 0` for distinct nonadjacent `i` and `j`, and a unit vector `c` (a handle) with
-  `1 ≤ t * ⟪c, u i⟫ ^ 2` for every `i`;
-* the *eigenvalue form*: the least largest eigenvalue of a real symmetric matrix `A` with
-  `A i j = 1` whenever `i` and `j` are not adjacent (in particular on the diagonal).
+* the _semidefinite form_: the largest value of $`\sum_i \sum_j B(i, j)` over positive semidefinite
+  real matrices $`B` of trace $`1` with $`B(i, j) = 0` whenever $`i` and $`j` are adjacent;
+* the _orthonormal representation form_: the least $`t` such that there are unit vectors $`u(i)`,
+  with $`\langle u(i), u(j) \rangle = 0` for distinct nonadjacent $`i` and $`j`, and a unit vector
+  $`c` (a handle) with $`1 \le t \cdot \langle c, u(i) \rangle^2` for every $`i`;
+* the _eigenvalue form_: the least largest eigenvalue of a real symmetric matrix $`A` with
+  $`A(i, j) = 1` whenever $`i` and $`j` are not adjacent (in particular on the diagonal).
 
-This file proves the comparisons between these forms from which their equality follows, each
-stated for a bound `t` rather than for `ϑ` itself. Call `B` *admissible* if it is positive
-semidefinite and vanishes on the edges of `G`.
+This file proves the comparisons between these forms from which their equality follows, each stated
+for a bound $`t` rather than for $`\vartheta` itself. Call $`B` _admissible_ if it is positive
+semidefinite and vanishes on the edges of $`G`.
 
-* An orthonormal representation of `G` with handle `c` and `1 ≤ t * ⟪c, u i⟫ ^ 2` for all `i`
-  bounds every admissible `B` by `∑ i, ∑ j, B i j ≤ t * trace B` (Knuth, Lemmas 10 and 11).
-* A real matrix `A` that is `1` at every nonadjacent pair, with `t • 1 - A` positive
-  semidefinite (for symmetric `A`, with every eigenvalue at most `t`), bounds every admissible
-  `B` in the same way, and gives an orthonormal representation of `G` with
-  `t * ⟪c, u i⟫ ^ 2 = 1` for all `i` (Knuth, Lemma 6).
-* Conversely, if every admissible `B` satisfies `∑ i, ∑ j, B i j ≤ s * trace B`, then some such
-  `A` has `s • 1 - A` positive semidefinite (Knuth, Lemma 7).
+* An orthonormal representation of $`G` with handle $`c` and
+  $`1 \le t \cdot \langle c, u(i) \rangle^2` for all $`i` bounds every admissible $`B` by
+  $`\sum_i \sum_j B(i, j) \le t \cdot \operatorname{trace}(B)` (Knuth, Lemmas 10 and 11).
+* A real matrix $`A` that is $`1` at every nonadjacent pair, with $`t \cdot 1 - A` positive
+  semidefinite (for symmetric $`A`, with every eigenvalue at most $`t`), bounds every admissible
+  $`B` in the same way, and gives an orthonormal representation of $`G` with
+  $`t \cdot \langle c, u(i) \rangle^2 = 1` for all $`i` (Knuth, Lemma 6).
+* Conversely, if every admissible $`B` satisfies
+  $`\sum_i \sum_j B(i, j) \le s \cdot \operatorname{trace}(B)`, then some such $`A` has
+  $`s \cdot 1 - A` positive semidefinite (Knuth, Lemma 7).
 
-Writing `S`, `O` and `E` for the semidefinite maximum, the orthonormal representation minimum and
-the eigenvalue minimum, the first two items give `S ≤ O ≤ E` and the last gives a matrix `A`
-whose largest eigenvalue is at most `S`, so all three are equal and the two minima are attained.
+Writing $`S`, $`O` and $`E` for the semidefinite maximum, the orthonormal representation minimum and
+the eigenvalue minimum, the first two items give $`S \le O \le E` and the last gives a matrix $`A`
+whose largest eigenvalue is at most $`S`, so all three are equal and the two minima are attained.
 
 ## Main results
 
-* `SimpleGraph.sum_sum_le_mul_trace_of_orthonormalRepresentation`: an orthonormal representation
-  with `1 ≤ t * ⟪c, u i⟫ ^ 2` gives `∑ i, ∑ j, B i j ≤ t * B.trace` for admissible `B`.
-* `SimpleGraph.sum_sum_le_mul_trace_of_posSemidef_smul_one_sub` and
-  `SimpleGraph.sum_sum_le_eigenvalues₀_mul_trace`: the same bound for any `t` with `t • 1 - A`
-  positive semidefinite, and in particular for the largest eigenvalue of a symmetric `A`.
-* `SimpleGraph.exists_orthonormalRepresentation_of_posSemidef_smul_one_sub`: such an `A` yields
-  an orthonormal representation of `G` in `EuclideanSpace ℝ (Fin N)` with
-  `t * ⟪c, u i⟫ ^ 2 = 1` for every vertex `i`.
-* `SimpleGraph.exists_posSemidef_smul_one_sub_of_sum_sum_le`: a bound `s` on the semidefinite
-  form gives an `A` that is `1` at every nonadjacent pair with `s • 1 - A` positive
-  semidefinite.
+* {forward}`SimpleGraph.sum_sum_le_mul_trace_of_orthonormalRepresentation`: an orthonormal
+  representation with $`1 \le t \cdot \langle c, u(i) \rangle^2` gives
+  $`\sum_i \sum_j B(i, j) \le t \cdot \operatorname{trace}(B)` for admissible $`B`.
+* {forward}`SimpleGraph.sum_sum_le_mul_trace_of_posSemidef_smul_one_sub` and
+  {forward}`SimpleGraph.sum_sum_le_eigenvalues₀_mul_trace`: the same bound for any $`t` with
+  $`t \cdot 1 - A` positive semidefinite, and in particular for the largest eigenvalue of a
+  symmetric $`A`.
+* {forward}`SimpleGraph.exists_orthonormalRepresentation_of_posSemidef_smul_one_sub`: such an $`A`
+  yields an orthonormal representation of $`G` in {forward_lean}`EuclideanSpace ℝ (Fin N)` with
+  $`t \cdot \langle c, u(i) \rangle^2 = 1` for every vertex $`i`.
+* {forward}`SimpleGraph.exists_posSemidef_smul_one_sub_of_sum_sum_le`: a bound $`s` on the
+  semidefinite form gives an $`A` that is $`1` at every nonadjacent pair with $`s \cdot 1 - A`
+  positive semidefinite.
 
 ## Implementation notes
 
 The positivity behind the first two bounds is the Schur product theorem, in the form
-`Matrix.PosSemidef.sum_sum_mul_nonneg`: for positive semidefinite `P` and `B`,
-`0 ≤ ∑ i, ∑ j, P i j * B i j`. For the orthonormal representation, `P` is the Gram matrix of the
-vectors `⟪c, u i⟫⁻¹ • u i - c`; Knuth phrases the same computation through tensor products of
-the vectors `u i` with the Gram vectors of `B`. The handle and the vectors `u i` are only required
-to have norm at most `1`, which is what the bound uses. The bound from `t • 1 - A` then follows
-by applying it to the orthonormal representation that `A` yields.
+{name}`Matrix.PosSemidef.sum_sum_mul_nonneg`: for positive semidefinite $`P` and $`B`,
+$`0 \le \sum_i \sum_j P(i, j) \cdot B(i, j)`. For the orthonormal representation, $`P` is the Gram
+matrix of the vectors $`\langle c, u(i) \rangle^{-1} \cdot u(i) - c`; Knuth phrases the same
+computation through tensor products of the vectors $`u(i)` with the Gram vectors of $`B`. The handle
+and the vectors $`u(i)` are only required to have norm at most $`1`, which is what the bound uses.
+The bound from $`t \cdot 1 - A` then follows by applying it to the orthonormal representation that
+$`A` yields.
 
-The converse separates `s • 1 - J`, for the all-ones matrix `J`, from the cone of sums `X + Y`
-of a positive semidefinite `X` and a matrix `Y` vanishing at the nonadjacent pairs, by Mathlib's
-`ProperCone.hyperplane_separation_point`. That cone is closed: along a convergent sequence
-`X k + Y k`, the diagonals of the `X k` converge, which bounds the positive semidefinite `X k`. A
-separating functional is the entrywise pairing with a matrix `B`, and `B + Bᵀ` is then
+The converse separates $`s \cdot 1 - J`, for the all-ones matrix $`J`, from the cone of sums
+$`X + Y` of a positive semidefinite $`X` and a matrix $`Y` vanishing at the nonadjacent pairs, by
+Mathlib's {name}`ProperCone.hyperplane_separation_point`. That cone is closed: along a convergent
+sequence $`X_k + Y_k`, the diagonals of the $`X_k` converge, which bounds the positive semidefinite
+$`X_k`. A separating functional is the entrywise pairing with a matrix $`B`, and $`B + B^T` is then
 admissible; this replaces Knuth's appeal to the dual of a sum of cones, whose closedness is the
 point of the argument.
 
 ## References
 
-* D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1, §§5–7 and §§9–11.
-* L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979), 1–7.
+* D. E. Knuth, _The sandwich theorem_, Electron. J. Combin. 1 (1994), #A1, §§5–7 and §§9–11.
+* L. Lovász, _On the Shannon capacity of a graph_, IEEE Trans. Inform. Theory 25 (1979), 1–7.
 -/
 public section
 
@@ -92,11 +100,12 @@ namespace SimpleGraph
 
 variable {V E : Type*} [Fintype V] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **An orthonormal representation bounds the semidefinite form.** Let `u i` be vectors of norm
-at most `1` with `⟪u i, u j⟫ = 0` for distinct nonadjacent `i` and `j` (for unit vectors, an
-orthonormal representation of `G`), and let `c` be a vector of norm at most `1` with
-`1 ≤ t * ⟪c, u i⟫ ^ 2` for every `i`. Then every positive semidefinite real matrix `B` that
-vanishes on the edges of `G` satisfies `∑ i, ∑ j, B i j ≤ t * trace B`. -/
+/-- *An orthonormal representation bounds the semidefinite form.* Let $`u(i)` be vectors of norm at
+most $`1` with $`\langle u(i), u(j) \rangle = 0` for distinct nonadjacent $`i` and $`j` (for unit
+vectors, an orthonormal representation of {lean}`G`), and let {lean}`c` be a vector of norm at most
+$`1` with $`1 \le t \cdot \langle c, u(i) \rangle^2` for every $`i`. Then every positive
+semidefinite real matrix {lean}`B` that vanishes on the edges of {lean}`G` satisfies
+{lean}`∑ i, ∑ j, B i j ≤ t * trace B`. -/
 theorem sum_sum_le_mul_trace_of_orthonormalRepresentation (G : SimpleGraph V) {u : V → E}
     {c : E} {t : ℝ} (hu : ∀ i, ‖u i‖ ≤ 1) (huG : ∀ i j, i ≠ j → ¬G.Adj i j → ⟪u i, u j⟫_ℝ = 0)
     (hc : ‖c‖ ≤ 1) (ht : ∀ i, 1 ≤ t * ⟪c, u i⟫_ℝ ^ 2) {B : Matrix V V ℝ} (hB : B.PosSemidef)
@@ -149,11 +158,12 @@ theorem sum_sum_le_mul_trace_of_orthonormalRepresentation (G : SimpleGraph V) {u
     _ = t * B.trace := by rw [← Finset.mul_sum]; simp [trace]
 
 omit [Fintype V] in
-/-- **From the eigenvalue form to an orthonormal representation.** If `A` is a real matrix with
-`A i j = 1` whenever `i` and `j` are not adjacent and `t • 1 - A` is positive semidefinite (for a
-symmetric `A`: `t` is at least its largest eigenvalue), then `G` has an orthonormal
-representation in some `ℝ^N`: unit vectors `u i` with `⟪u i, u j⟫ = 0` for distinct nonadjacent
-`i` and `j`, and a unit vector `c` with `t * ⟪c, u i⟫ ^ 2 = 1` for every `i`. -/
+/-- *From the eigenvalue form to an orthonormal representation.* If {lean}`A` is a real matrix with
+$`A(i, j) = 1` whenever $`i` and $`j` are not adjacent and $`t \cdot 1 - A` is positive semidefinite
+(for a symmetric {lean}`A`: {lean}`t` is at least its largest eigenvalue), then {lean}`G` has an
+orthonormal representation in some $`\mathbb{R}^N`: unit vectors $`u(i)` with
+$`\langle u(i), u(j) \rangle = 0` for distinct nonadjacent $`i` and $`j`, and a unit vector $`c`
+with $`t \cdot \langle c, u(i) \rangle^2 = 1` for every $`i`. -/
 theorem exists_orthonormalRepresentation_of_posSemidef_smul_one_sub [DecidableEq V]
     [Finite V] (G : SimpleGraph V) {A : Matrix V V ℝ} {t : ℝ} (hAG : ∀ i j, ¬G.Adj i j → A i j = 1)
     (hA : (t • 1 - A).PosSemidef) :
@@ -199,10 +209,10 @@ theorem exists_orthonormalRepresentation_of_posSemidef_smul_one_sub [DecidableEq
   · rw [inner_smul_right, hca, mul_one, inv_pow, Real.sq_sqrt (ht i).le,
       mul_inv_cancel₀ (ht i).ne']
 
-/-- **A matrix that is `1` at the nonadjacent pairs bounds the semidefinite form.** If `A` is a
-real matrix with `A i j = 1` whenever `i` and `j` are not adjacent and `t • 1 - A` is positive
-semidefinite, then every positive semidefinite real matrix `B` that vanishes on the edges of `G`
-satisfies `∑ i, ∑ j, B i j ≤ t * trace B`. -/
+/-- *A matrix that is $`1` at the nonadjacent pairs bounds the semidefinite form.* If {lean}`A` is a
+real matrix with $`A(i, j) = 1` whenever $`i` and $`j` are not adjacent and $`t \cdot 1 - A` is
+positive semidefinite, then every positive semidefinite real matrix {lean}`B` that vanishes on the
+edges of {lean}`G` satisfies {lean}`∑ i, ∑ j, B i j ≤ t * trace B`. -/
 theorem sum_sum_le_mul_trace_of_posSemidef_smul_one_sub [DecidableEq V] (G : SimpleGraph V)
     {A : Matrix V V ℝ} {t : ℝ} (hAG : ∀ i j, ¬G.Adj i j → A i j = 1)
     (hA : (t • 1 - A).PosSemidef) {B : Matrix V V ℝ} (hB : B.PosSemidef)
@@ -213,9 +223,10 @@ theorem sum_sum_le_mul_trace_of_posSemidef_smul_one_sub [DecidableEq V] (G : Sim
   exact G.sum_sum_le_mul_trace_of_orthonormalRepresentation (fun i => (hu i).le) huG hc.le
     (fun i => (ht i).ge) hB hBG
 
-/-- **The largest eigenvalue bounds the semidefinite form.** If `A` is a real symmetric matrix with
-`A i j = 1` whenever `i` and `j` are not adjacent, then every positive semidefinite real matrix
-`B` that vanishes on the edges of `G` satisfies `∑ i, ∑ j, B i j ≤ λ_max(A) * trace B`. -/
+/-- *The largest eigenvalue bounds the semidefinite form.* If {lean}`A` is a real symmetric matrix
+with $`A(i, j) = 1` whenever $`i` and $`j` are not adjacent, then every positive semidefinite real
+matrix {lean}`B` that vanishes on the edges of {lean}`G` satisfies
+$`\sum_i \sum_j B(i, j) \le \lambda_{\max}(A) \cdot \operatorname{trace}(B)`. -/
 theorem sum_sum_le_eigenvalues₀_mul_trace [Nonempty V] [DecidableEq V] (G : SimpleGraph V)
     {A : Matrix V V ℝ} (hA : A.IsHermitian) (hAG : ∀ i j, ¬G.Adj i j → A i j = 1)
     {B : Matrix V V ℝ} (hB : B.PosSemidef) (hBG : ∀ i j, G.Adj i j → B i j = 0) :
@@ -227,7 +238,7 @@ theorem sum_sum_le_eigenvalues₀_mul_trace [Nonempty V] [DecidableEq V] (G : Si
 /-! ### From the semidefinite form to the eigenvalue form -/
 
 omit [Fintype V] in
-/-- The cone of matrices `X + Y` with `X` positive semidefinite and `Y` vanishing at every
+/-- The cone of matrices $`X + Y` with $`X` positive semidefinite and $`Y` vanishing at every
 nonadjacent pair of vertices (in particular on the diagonal). -/
 private def psdAddEdge (G : SimpleGraph V) : Set (Matrix V V ℝ) :=
   {M | ∃ X Y : Matrix V V ℝ, X.PosSemidef ∧ (∀ i j, ¬G.Adj i j → Y i j = 0) ∧ X + Y = M}
@@ -247,9 +258,9 @@ private theorem add_mem_psdAddEdge {G : SimpleGraph V} {M M' : Matrix V V ℝ}
     add_add_add_comm X X' Y Y'⟩
 
 omit [Fintype V] in
-/-- The cone `psdAddEdge G` is closed. If `X k + Y k → M₀`, the diagonals of the `X k` converge,
-since those of the `Y k` vanish; this bounds every entry of the positive semidefinite `X k`, so a
-subsequence of the `X k` converges, and so does the same subsequence of the `Y k`. -/
+/-- The cone {lean}`psdAddEdge G` is closed. If $`X k + Y k \to M_0`, the diagonals of the $`X_k`
+converge, since those of the $`Y_k` vanish; this bounds every entry of the positive semidefinite
+$`X_k`, so a subsequence of the $`X_k` converges, and so does the same subsequence of the $`Y_k`. -/
 private theorem isClosed_psdAddEdge [Finite V] (G : SimpleGraph V) :
     IsClosed (psdAddEdge G) := by
   have := Fintype.ofFinite V
@@ -279,7 +290,7 @@ private theorem isClosed_psdAddEdge [Finite V] (G : SimpleGraph V) :
   exact tendsto_nhds_unique ((((continuous_apply j).comp (continuous_apply i)).tendsto _).comp
     hYlim) (tendsto_const_nhds.congr fun k => (h0 k).symm)
 
-/-- The cone `psdAddEdge G`, as a closed cone. -/
+/-- The cone {lean}`psdAddEdge G`, as a closed cone. -/
 private def psdAddEdgeCone [Finite V] (G : SimpleGraph V) : ProperCone ℝ (Matrix V V ℝ) where
   carrier := psdAddEdge G
   add_mem' := add_mem_psdAddEdge
@@ -287,8 +298,8 @@ private def psdAddEdgeCone [Finite V] (G : SimpleGraph V) : ProperCone ℝ (Matr
   smul_mem' c _ hM := smul_mem_psdAddEdge hM c.val_nonneg
   isClosed' := isClosed_psdAddEdge G
 
-/-- A matrix outside the cone `psdAddEdge G` is separated from it by the entrywise pairing with
-some matrix `B`. -/
+/-- A matrix outside the cone {lean}`psdAddEdge G` is separated from it by the entrywise pairing
+with some matrix $`B`. -/
 private theorem exists_sum_sum_mul_neg_of_notMem_psdAddEdge {G : SimpleGraph V}
     {M₀ : Matrix V V ℝ} (hM₀ : M₀ ∉ psdAddEdge G) :
     ∃ B : Matrix V V ℝ, (∀ M ∈ psdAddEdge G, 0 ≤ ∑ i, ∑ j, M i j * B i j) ∧
@@ -303,8 +314,8 @@ private theorem exists_sum_sum_mul_neg_of_notMem_psdAddEdge {G : SimpleGraph V}
   · simpa only [of_apply, ← hf] using hfK M hM
   · simpa only [of_apply, ← hf] using hfu
 
-/-- A matrix `B` pairing nonnegatively with the cone `psdAddEdge G` has `B + Bᵀ` positive
-semidefinite: the cone contains every positive semidefinite matrix `v vᵀ`. -/
+/-- A matrix {lean}`B` pairing nonnegatively with the cone {lean}`psdAddEdge G` has $`B + B^T`
+positive semidefinite: the cone contains every positive semidefinite matrix $`v v^T`. -/
 private theorem posSemidef_add_transpose_of_forall_mem_psdAddEdge
     {G : SimpleGraph V} {B : Matrix V V ℝ}
     (hB : ∀ M ∈ psdAddEdge G, 0 ≤ ∑ i, ∑ j, M i j * B i j) : (B + Bᵀ).PosSemidef := by
@@ -318,8 +329,10 @@ private theorem posSemidef_add_transpose_of_forall_mem_psdAddEdge
     rw [star_trivial, add_mulVec, dotProduct_add, dotProduct_transpose_mulVec, hq]
     linarith
 
-/-- A matrix `B` pairing nonnegatively with the cone `psdAddEdge G` vanishes on the edges of `G`:
-the cone contains both `single i j 1` and `single i j (-1)` for an edge `i ~ j`. -/
+/-- A matrix {lean}`B` pairing nonnegatively with the cone {lean}`psdAddEdge G` vanishes on the
+edges of {lean}`G`: the cone contains both {name}`Matrix.single` $`i`, $`j`, $`1` and
+{name}`Matrix.single` $`i`, $`j`, $`-1` for an edge {lean}`G.Adj i j`.
+-/
 private theorem apply_eq_zero_of_forall_mem_psdAddEdge {G : SimpleGraph V}
     {B : Matrix V V ℝ} (hB : ∀ M ∈ psdAddEdge G, 0 ≤ ∑ i, ∑ j, M i j * B i j) {i j : V}
     (hij : G.Adj i j) : B i j = 0 := by
@@ -336,10 +349,11 @@ private theorem apply_eq_zero_of_forall_mem_psdAddEdge {G : SimpleGraph V}
   rw [hpair] at h₁ h₂
   linarith
 
-/-- **From the semidefinite form to the eigenvalue form.** If every positive semidefinite real
-matrix `B` that vanishes on the edges of `G` satisfies `∑ i, ∑ j, B i j ≤ s * trace B`, then some
-real matrix `A` with `A i j = 1` whenever `i` and `j` are not adjacent has `s • 1 - A` positive
-semidefinite; for a nonempty vertex type, every eigenvalue of `A` is then at most `s`. -/
+/-- *From the semidefinite form to the eigenvalue form.* If every positive semidefinite real matrix
+$`B` that vanishes on the edges of {lean}`G` satisfies
+$`\sum_i \sum_j B(i, j) \le s \cdot \operatorname{trace}(B)`, then some real matrix $`A` with
+$`A(i, j) = 1` whenever $`i` and $`j` are not adjacent has $`s \cdot 1 - A` positive semidefinite;
+for a nonempty vertex type, every eigenvalue of $`A` is then at most {lean}`s`. -/
 theorem exists_posSemidef_smul_one_sub_of_sum_sum_le [DecidableEq V] (G : SimpleGraph V)
     {s : ℝ} (hs : ∀ B : Matrix V V ℝ, B.PosSemidef → (∀ i j, G.Adj i j → B i j = 0) →
       ∑ i, ∑ j, B i j ≤ s * B.trace) :

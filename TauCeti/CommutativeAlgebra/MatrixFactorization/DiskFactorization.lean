@@ -7,6 +7,9 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Biproduct
 public import TauCeti.Algebra.Homology.Curved.DiskFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factoring matrix-factorization homotopies through disks
@@ -17,12 +20,16 @@ and every map factoring through it is null-homotopic. A contractible factorizati
 therefore a retract of such a sum. These facts are the factorization input for comparing
 the homotopy category with the stable category of the componentwise split exact structure.
 
-The disk sum is functorial (`diskSumMap`), and the projection `diskSumToParityShift` onto the
-parity shift completes the inclusion `toDiskSum` to a componentwise split short complex
-`X ⟶ diskSum X ⟶ X[1]`, which presents the stable suspension of `X`.
+The disk sum is functorial ({forward (full := TauCeti.MatrixFactorization.diskSumMap)}`diskSumMap`),
+and the projection
+{forward (full := TauCeti.MatrixFactorization.diskSumToParityShift)}`diskSumToParityShift` onto the
+parity shift completes the inclusion
+{forward (full := TauCeti.MatrixFactorization.toDiskSum)}`toDiskSum` to a componentwise split short
+complex $`X \longrightarrow \operatorname{diskSum}(X) \longrightarrow X[1]`, which presents the
+stable suspension of $`X`.
 
 The disk construction follows Frenkel, Khovanov and Schiffmann,
-*Homological realization of Nakajima varieties and Weyl group actions*, Sections 2–3.
+_Homological realization of Nakajima varieties and Weyl group actions_, Sections 2–3.
 -/
 
 public section
@@ -38,7 +45,7 @@ variable {S : Type u} [CommRing S] {w : S} {X Y : MatrixFactorization S w}
 attribute [local instance] HasBinaryBiproducts.of_hasBinaryCoproducts
 
 /-- The direct sum of the odd disk and the parity-shifted even disk of a matrix factorization.
-Both components are the finite projective module `X₁ ⊞ X₀`. -/
+Both components are the finite projective module {lean}`(X.obj.X₁ ⊞ X.obj.X₀ : FGModuleCat S)`. -/
 -- The component types in the public map formulas require this constructor to be exposed.
 @[expose] noncomputable def diskSum (X : MatrixFactorization S w) : MatrixFactorization S w :=
   ofCurvedDuplex (CurvedDuplex.diskSum X.obj)
@@ -99,8 +106,9 @@ noncomputable def fromDiskSum (h₀ : X.obj.X₀ ⟶ Y.obj.X₁)
     exact CurvedDuplex.toDiskSum_comp_fromDiskSum h₀ h₁
 
 /-- The projection from the disk sum of a factorization onto its parity shift. Together with
-`toDiskSum X` it forms a short complex `X ⟶ diskSum X ⟶ X[1]` which splits in both
-components. -/
+{lean}`toDiskSum X` it forms a short complex
+$`X \longrightarrow \operatorname{diskSum}(X) \longrightarrow X[1]` which splits in both components.
+-/
 noncomputable def diskSumToParityShift (X : MatrixFactorization S w) :
     diskSum X ⟶ parityShift.obj X :=
   ⟨CurvedDuplex.diskSumToParityShift X.obj⟩

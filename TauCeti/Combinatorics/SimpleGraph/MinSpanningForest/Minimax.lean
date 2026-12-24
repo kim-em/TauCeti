@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Optimality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimax paths in minimum spanning forests
 
-`SimpleGraph.IsMinSpanningForest.exists_le_of_mem_edges` states that each edge of a path in a
-finite-edge minimum spanning forest weighs at most as much as some edge of any ambient walk
+{forward}`SimpleGraph.IsMinSpanningForest.exists_le_of_mem_edges` states that each edge of a path in
+a finite-edge minimum spanning forest weighs at most as much as some edge of any ambient walk
 between the same ends, provided addition reflects weight comparisons. If the weights are also
 linearly ordered, a nonempty forest path thus minimizes the maximum edge weight among such walks.
 
 ## References
 
-* Alexander Schrijver, *A Course in Combinatorial Optimization*, lecture notes, 2017,
+* Alexander Schrijver, _A Course in Combinatorial Optimization_, lecture notes, 2017,
   Application 1.7, equation (24), p. 21, for the dual maximum-spanning-tree formulation,
   which maximizes the smallest edge weight along a path.
 -/
@@ -29,8 +32,8 @@ namespace SimpleGraph
 variable {V R : Type*} {F G : SimpleGraph V} {w : Sym2 V → R}
 
 /-- If the forest has finitely many edges and weight comparisons are reflected by addition, each
-edge `f` of a path `p` in a minimum spanning forest weighs at most as much as some edge of any
-ambient walk `q` between the same endpoints. -/
+edge {lean}`f` of a path {lean}`p` in a minimum spanning forest weighs at most as much as some edge
+of any ambient walk {lean}`q` between the same endpoints. -/
 theorem IsMinSpanningForest.exists_le_of_mem_edges [Finite F.edgeSet] [AddCommMonoid R]
     [LE R] [AddLeftReflectLE R] (hF : IsMinSpanningForest w F G) {u v : V}
     {p : F.Walk u v} (hp : p.IsPath) (q : G.Walk u v) {f : Sym2 V} (hf : f ∈ p.edges) :

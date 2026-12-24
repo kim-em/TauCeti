@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Young.HookLength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hook lengths after erasing a corner
 
-Erasing a corner `c` from a Young diagram shortens precisely the hooks based strictly to the left
-of `c` in its row and strictly above `c` in its column. The row- and column-length comparisons
-live with the erasure API in `TauCeti.Combinatorics.Young.Corner`; this file applies them to hook
-lengths, proves the three pointwise cases, and packages them as a single conditional formula.
+Erasing a corner $`c` from a Young diagram shortens precisely the hooks based strictly to the left
+of $`c` in its row and strictly above $`c` in its column. The row- and column-length comparisons
+live with the erasure API in {module}`TauCeti.Combinatorics.Young.Corner`; this file applies them to
+hook lengths, proves the three pointwise cases, and packages them as a single conditional formula.
 
-The final product identity rewrites the hook product of the smaller diagram entirely in terms of
-the hooks of the original diagram. It is the local input needed to combine the corner recursion
-for `standardCount` with the hook-product recurrence in the multiplicative hook-length formula.
+The final product identity rewrites the hook product of the smaller diagram entirely in terms of the
+hooks of the original diagram. It is the local input needed to combine the corner recursion for the
+count of standard Young tableaux with the hook-product recurrence in the multiplicative hook-length
+formula.
 
 ## Main results
 
-* `YoungDiagram.IsCorner.rowLen_erase` and `YoungDiagram.IsCorner.colLen_erase` describe the row and
-  column lengths after a corner is erased.
-* `YoungDiagram.IsCorner.hookLength_erase_of_same_row` and
-  `YoungDiagram.IsCorner.hookLength_erase_of_same_col` say that the affected hooks drop by one.
-* `YoungDiagram.IsCorner.hookLength_erase` is the combined pointwise comparison.
-* `YoungDiagram.IsCorner.prod_hookLength_erase` compares the complete hook products.
+* {name}`YoungDiagram.IsCorner.rowLen_erase` and {name}`YoungDiagram.IsCorner.colLen_erase` describe
+  the row and column lengths after a corner is erased.
+* {forward}`YoungDiagram.IsCorner.hookLength_erase_of_same_row` and
+  {forward}`YoungDiagram.IsCorner.hookLength_erase_of_same_col` say that the affected hooks drop by
+  one.
+* {forward}`YoungDiagram.IsCorner.hookLength_erase` is the combined pointwise comparison.
+* {forward}`YoungDiagram.IsCorner.prod_hookLength_erase` compares the complete hook products.
 
 ## References
 
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 3.10.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 3.10.
 -/
 
 public section
@@ -80,7 +85,7 @@ theorem hookLength_erase_of_ne_row_of_ne_col (h : IsCorner μ c)
   simp only [hookLength_def, armLength_def, legLength_def, h.rowLen_erase, h.colLen_erase,
     ite_eq_right hrow.symm, ite_eq_right hcol.symm]
 
-/-- **Hook lengths under corner erasure.** A surviving hook drops by one exactly when its base cell
+/-- *Hook lengths under corner erasure.* A surviving hook drops by one exactly when its base cell
 lies in the erased corner's row or column; every other hook is unchanged. -/
 @[simp]
 theorem hookLength_erase (h : IsCorner μ c) (hd : d ∈ erase μ c) :
@@ -99,7 +104,7 @@ theorem hookLength_erase (h : IsCorner μ c) (hd : d ∈ erase μ c) :
 
 /-! ### The hook product after erasure -/
 
-/-- **The hook product after erasing a corner**, expressed using only the original diagram: remove
+/-- *The hook product after erasing a corner*, expressed using only the original diagram: remove
 the corner's own factor, subtract one from the hooks based in its row or column, and leave all
 other factors unchanged. -/
 theorem prod_hookLength_erase (h : IsCorner μ c) :

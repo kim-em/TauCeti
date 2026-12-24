@@ -8,53 +8,57 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Height.Lattice
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Height.Boundary
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.BoundaryConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flip connectivity of lozenge tilings
 
-Let `R` be a finite region and `H`, `H'` height functions on `R` that agree on the boundary
-vertices `∂R`, the free tiling of `H` being a tiling of `R`. Then so is the free tiling of `H'`,
-and the two tilings are joined by finitely many flips. In particular they have the same number of
-lozenges of each type.
+Let $`R` be a finite region and $`H`, $`H'` height functions on $`R` that agree on the boundary
+vertices $`\partial R`, the free tiling of $`H` being a tiling of $`R`. Then so is the free tiling
+of $`H'`, and the two tilings are joined by finitely many flips. In particular they have the same
+number of lozenges of each type.
 
-The proof descends. Suppose first that `H' ≤ H` on the vertices of `R`. If `H ≠ H'` there, choose
-a vertex `v` at which `H − H'` is maximal, among those one at which `3 H(v) − (v₁ + v₂)` is
-maximal. Then `H(v) > H'(v)`, so `v` is not a boundary vertex and the six faces round `v` lie in
-`R`. Along a positive direction `e_k`, if `H` rose by one from `v` to `v + e_k`, then `H − H'`
-would not drop (`H'` rises by at most one), so by maximality it would stay the same, and `v + e_k`
-would have a larger value of `3 H − (x + y)`; and if `H` did not drop from `v` to `v − e_k`, then
-neither would `H − H'` (`H'` does not rise), and `v − e_k` would again have a larger value of
-`3 H − (x + y)`. Hence
-`H(v + e_k) = H(v) = H(v − e_k) + 1` for `k = 1, 2, 3`: the free tiling of `H` contains the three
-edges `(v,3)`, `(v−e₁,1)`, `(v−e₂,2)`, and the flip at `v` lowers `H(v)` by one, keeping
-`H' ≤ H`. The sum of `H − H'` over the vertices of `R` drops by one, so finitely many flips reach
-`H'`. In general, both tilings descend by flips to the tiling of the pointwise minimum `H ⊓ H'`,
-which agrees with both on `∂R`, and flips of tilings can be undone.
+The proof descends. Suppose first that $`H' \le H` on the vertices of $`R`. If $`H \ne H'` there,
+choose a vertex $`v` at which $`H - H'` is maximal, among those one at which $`3 H(v) - (v_1 + v_2)`
+is maximal. Then $`H(v) > H'(v)`, so $`v` is not a boundary vertex and the six faces round $`v` lie
+in $`R`. Along a positive direction $`e_k`, if $`H` rose by one from $`v` to $`v + e_k`, then
+$`H - H'` would not drop ($`H'` rises by at most one), so by maximality it would stay the same, and
+$`v + e_k` would have a larger value of $`3 H - (x + y)`; and if $`H` did not drop from $`v` to
+$`v - e_k`, then neither would $`H - H'` ($`H'` does not rise), and $`v - e_k` would again have a
+larger value of $`3 H - (x + y)`. Hence $`H(v + e_k) = H(v) = H(v - e_k) + 1` for $`k = 1, 2, 3`:
+the free tiling of $`H` contains the three edges $`(v,3)`, $`(v-e_1,1)`, $`(v-e_2,2)`, and the flip
+at $`v` lowers $`H(v)` by one, keeping $`H' \le H`. The sum of $`H - H'` over the vertices of $`R`
+drops by one, so finitely many flips reach $`H'`. In general, both tilings descend by flips to the
+tiling of the pointwise minimum $`H \sqcap H'`, which agrees with both on $`\partial R`, and flips
+of tilings can be undone.
 
-The hypothesis that the two height functions agree on `∂R` is where the shape of `R` enters. For
-a finite simply connected region the boundary graph is connected and every tiling has a height
-function on `R`, whose values on `∂R` are then fixed by `R` up to an additive constant. So any two
-tilings of a finite simply connected region are joined by finitely many flips. Simple connectivity
-cannot be dropped: the ring of twelve faces round a missing face has two tilings, and neither
-admits a flip, since no vertex has all six faces in the ring.
+The hypothesis that the two height functions agree on $`\partial R` is where the shape of $`R`
+enters. For a finite simply connected region the boundary graph is connected and every tiling has a
+height function on $`R`, whose values on $`\partial R` are then fixed by $`R` up to an additive
+constant. So any two tilings of a finite simply connected region are joined by finitely many flips.
+Simple connectivity cannot be dropped: the ring of twelve faces round a missing face has two
+tilings, and neither admits a flip, since no vertex has all six faces in the ring.
 
 ## Main statements
 
-* `TauCeti.IsHeightFunctionOn.exists_highFlipEdges_subset_tilingOfHeightOn`: if `H ≤ H'` on the
-  boundary of a finite region and `H' < H` somewhere, a flip lowering `H` is available at a vertex
-  where `H' < H` whose six faces lie in the region.
-* `TauCeti.IsHeightFunctionOn.reflTransGen_isFlip`: **flip connectivity**, the tilings of two
-  height functions on a finite region agreeing on `∂R` are joined by finitely many flips.
-* `TauCeti.IsHeightFunctionOn.ncard_tilingOfHeightOn_inter_edgesOfDir_eq`: these two tilings have
-  the same number of lozenges of each type.
-* `TauCeti.IsSimplyConnectedRegion.reflTransGen_isFlip`: **flip connectivity of simply connected
-  regions**, any two tilings of a finite simply connected region are joined by finitely many flips.
+* {forward}`TauCeti.IsHeightFunctionOn.exists_highFlipEdges_subset_tilingOfHeightOn`: if $`H \le H'`
+  on the boundary of a finite region and $`H' < H` somewhere, a flip lowering $`H` is available at a
+  vertex where $`H' < H` whose six faces lie in the region.
+* {forward}`TauCeti.IsHeightFunctionOn.reflTransGen_isFlip`: *flip connectivity*, the tilings of two
+  height functions on a finite region agreeing on $`\partial R` are joined by finitely many flips.
+* {forward}`TauCeti.IsHeightFunctionOn.ncard_tilingOfHeightOn_inter_edgesOfDir_eq`: these two
+  tilings have the same number of lozenges of each type.
+* {forward}`TauCeti.IsSimplyConnectedRegion.reflTransGen_isFlip`: *flip connectivity of simply
+  connected regions*, any two tilings of a finite simply connected region are joined by finitely
+  many flips.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 2, Theorem 2.1 and its proof.
-* W. P. Thurston, *Conway's tiling groups*, Amer. Math. Monthly 97 (1990), 757–773.
+* W. P. Thurston, _Conway's tiling groups_, Amer. Math. Monthly 97 (1990), 757–773.
 -/
 
 public section
@@ -67,15 +71,16 @@ variable {R : Set TriFace} {H H' : ℤ × ℤ → ℤ}
 
 namespace IsHeightFunctionOn
 
-/-- Every positive direction has coordinate sum `1` or `2`. -/
+/-- Every positive direction has coordinate sum $`1` or $`2`. -/
 private theorem latticeDir_fst_add_snd_mem (k : Fin 3) :
     1 ≤ (latticeDir k).1 + (latticeDir k).2 ∧ (latticeDir k).1 + (latticeDir k).2 ≤ 2 := by
   fin_cases k <;> simp
 
-/-- **A flip lowering `H` towards `H'`.** Let `R` be finite and `H`, `H'` height functions on `R`
-with `H ≤ H'` on the boundary vertices. If `H'(u₀) < H(u₀)` at some vertex `u₀` of `R`, there is a
-vertex `v` whose six faces lie in `R`, with `H'(v) < H(v)`, at which the free tiling of `H`
-contains `highFlipEdges v`, so that a flip at `v` lowers `H(v)` by one. -/
+/-- *A flip lowering {lean}`H` towards {lean}`H'`.* Let {lean}`R` be finite and {lean}`H`,
+{lean}`H'` height functions on {lean}`R` with $`H \le H'` on the boundary vertices. If
+$`H'(u_0) < H(u_0)` at some vertex {lean}`u₀` of {lean}`R`, there is a vertex $`v` whose six faces
+lie in {lean}`R`, with $`H'(v) < H(v)`, at which the free tiling of {lean}`H` contains
+{forward_lean}`highFlipEdges v`, so that a flip at $`v` lowers $`H(v)` by one. -/
 theorem exists_highFlipEdges_subset_tilingOfHeightOn (hR : R.Finite)
     (hH : IsHeightFunctionOn R H) (hH' : IsHeightFunctionOn R H')
     (hbd : ∀ u ∈ boundaryVertices R, H u ≤ H' u) {u₀ : ℤ × ℤ} (hu₀ : u₀ ∈ regionVertices R)
@@ -121,9 +126,10 @@ theorem exists_highFlipEdges_subset_tilingOfHeightOn (hR : R.Finite)
   simp only [latticeDir_zero, latticeDir_one, latticeDir_two] at h₁ h₂ h₃ h₄ h₅ h₆
   exact ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩
 
-/-- **Descent by flips.** Let `R` be finite and `H`, `H'` height functions on `R` with `H' ≤ H` on
-the vertices of `R` and `H = H'` on the boundary vertices, the free tiling of `H` being a tiling of
-`R`. Then finitely many flips lead from the free tiling of `H` to that of `H'`. -/
+/-- *Descent by flips.* Let {lean}`R` be finite and {lean}`H`, {lean}`H'` height functions on
+{lean}`R` with $`H' \le H` on the vertices of {lean}`R` and $`H = H'` on the boundary vertices, the
+free tiling of {lean}`H` being a tiling of {lean}`R`. Then finitely many flips lead from the free
+tiling of {lean}`H` to that of {lean}`H'`. -/
 private theorem reflTransGen_isFlip_of_le (hR : R.Finite) (hH : IsHeightFunctionOn R H)
     (hH' : IsHeightFunctionOn R H') (hM : IsTiling R (tilingOfHeightOn R H))
     (hle : ∀ u ∈ regionVertices R, H' u ≤ H u) (hbd : Set.EqOn H H' (boundaryVertices R)) :
@@ -169,9 +175,9 @@ private theorem reflTransGen_isFlip_of_le (hR : R.Finite) (hH : IsHeightFunction
       push_cast at hn ⊢
       omega
 
-/-- **Flip connectivity.** Let `R` be finite and `H`, `H'` height functions on `R` agreeing on the
-boundary vertices, the free tiling of `H` being a tiling of `R`. Then finitely many flips lead from
-the free tiling of `H` to that of `H'`. -/
+/-- *Flip connectivity.* Let {lean}`R` be finite and {lean}`H`, {lean}`H'` height functions on
+{lean}`R` agreeing on the boundary vertices, the free tiling of {lean}`H` being a tiling of
+{lean}`R`. Then finitely many flips lead from the free tiling of {lean}`H` to that of {lean}`H'`. -/
 theorem reflTransGen_isFlip (hR : R.Finite) (hH : IsHeightFunctionOn R H)
     (hH' : IsHeightFunctionOn R H') (hM : IsTiling R (tilingOfHeightOn R H))
     (hbd : Set.EqOn H H' (boundaryVertices R)) :
@@ -184,9 +190,10 @@ theorem reflTransGen_isFlip (hR : R.Finite) (hH : IsHeightFunctionOn R H)
   exact (hH.reflTransGen_isFlip_of_le hR hm hM (fun _ _ => inf_le_left) hbd₁).trans
     (hM'.reflTransGen_isFlip_symm hdown)
 
-/-- **Equal lozenge counts.** Let `R` be finite and `H`, `H'` height functions on `R` agreeing on
-the boundary vertices, the free tiling of `H` being a tiling of `R`. Then for each direction `k`,
-the free tilings of `H` and `H'` have equally many edges of direction `k`. -/
+/-- *Equal lozenge counts.* Let {lean}`R` be finite and {lean}`H`, {lean}`H'` height functions on
+{lean}`R` agreeing on the boundary vertices, the free tiling of {lean}`H` being a tiling of
+{lean}`R`. Then for each direction {lean}`k`, the free tilings of {lean}`H` and {lean}`H'` have
+equally many edges of direction {lean}`k`. -/
 theorem ncard_tilingOfHeightOn_inter_edgesOfDir_eq (hR : R.Finite) (hH : IsHeightFunctionOn R H)
     (hH' : IsHeightFunctionOn R H') (hM : IsTiling R (tilingOfHeightOn R H))
     (hbd : Set.EqOn H H' (boundaryVertices R)) (k : Fin 3) :
@@ -195,7 +202,7 @@ theorem ncard_tilingOfHeightOn_inter_edgesOfDir_eq (hR : R.Finite) (hH : IsHeigh
 
 end IsHeightFunctionOn
 
-/-- **Flip connectivity of simply connected regions.** Any two tilings of a finite simply connected
+/-- *Flip connectivity of simply connected regions.* Any two tilings of a finite simply connected
 region are joined by finitely many flips. -/
 theorem IsSimplyConnectedRegion.reflTransGen_isFlip (hR : IsSimplyConnectedRegion R)
     (hfin : R.Finite) {M M' : Set TriEdge} (hM : IsTiling R M) (hM' : IsTiling R M') :

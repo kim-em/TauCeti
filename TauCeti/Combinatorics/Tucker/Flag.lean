@@ -14,32 +14,35 @@ import Mathlib.Algebra.Ring.CharZero
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import Mathlib.Data.Int.Interval
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tucker's lemma for a flag of hemispheres
 
-This file proves `TauCeti.flag_tucker`, the combinatorial form of Tucker's lemma from which the
-octahedral and lattice forms of Tucker's lemma, Kneser's conjecture and the Borsuk–Ulam theorem
-are derived. The data are a type of vertices with an involution `ι`, playing the antipodal map,
-finite families `H 0, H 1, …` of finite sets of vertices, playing the simplices that lie in the
-hemispheres of a flag on a centrally symmetric triangulation of a sphere, and an integer
-labelling. The four hypotheses on the families are the facts about such a flag that the proof
-uses; no ambient sphere appears.
+This file proves {forward}`TauCeti.flag_tucker`, the combinatorial form of Tucker's lemma from which
+the octahedral and lattice forms of Tucker's lemma, Kneser's conjecture and the Borsuk–Ulam theorem
+are derived. The data are a type of vertices with an involution $`\iota`, playing the antipodal map,
+finite families $`H 0, H 1, \ldots` of finite sets of vertices, playing the simplices that lie in
+the hemispheres of a flag on a centrally symmetric triangulation of a sphere, and an integer
+labelling. The four hypotheses on the families are the facts about such a flag that the proof uses;
+no ambient sphere appears.
 
 The proof is the counting form of the path-following argument of Prescott and Su. A finite set of
 nonzero integers is alternating when its elements have distinct absolute values and, listed by
-increasing absolute value, alternate in sign. Assuming that no member of `H n` carries two
-opposite labels, the number of `d`-simplices of `H d` whose labels form an alternating set is odd
-for `d = 0` and zero for `d = n`, while a double count of the alternating facets shows that its
-parity does not depend on `d`.
+increasing absolute value, alternate in sign. Assuming that no member of $`H(n)` carries two
+opposite labels, the number of $`d`-simplices of $`H(d)` whose labels form an alternating set is odd
+for $`d = 0` and zero for $`d = n`, while a double count of the alternating facets shows that its
+parity does not depend on $`d`.
 
 ## Main results
 
-* `TauCeti.flag_tucker`: Tucker's lemma for a flag of hemispheres.
+* {forward}`TauCeti.flag_tucker`: Tucker's lemma for a flag of hemispheres.
 
 ## References
 
-* T. Prescott and F. E. Su, *A constructive proof of Ky Fan's generalization of Tucker's lemma*,
+* T. Prescott and F. E. Su, _A constructive proof of Ky Fan's generalization of Tucker's lemma_,
   J. Combin. Theory Ser. A 111 (2005), 257–265, arXiv:math/0310444: Theorem 1 and its proof
   (pp. 3–5), and Theorem 2 (p. 6).
 -/
@@ -52,9 +55,10 @@ namespace TauCeti
 
 section Alternating
 
-/-- A finite set `S` of integers is alternating of sign `ε` when its elements have distinct
-absolute values and, listed by increasing absolute value, have the signs `ε, -ε, ε, …`: the
-element preceded by `k` elements of smaller absolute value has sign `ε * (-1) ^ k`. -/
+/-- A finite set {lean}`S` of integers is alternating of sign {lean}`ε` when its elements have
+distinct absolute values and, listed by increasing absolute value, have the signs
+$`\varepsilon, -\varepsilon, \varepsilon, \ldots`: the element preceded by $`k` elements of smaller
+absolute value has sign $`\varepsilon \cdot (-1)^k`. -/
 private def IsAlternating (ε : ℤˣ) (S : Finset ℤ) : Prop :=
   Set.InjOn (|·|) (S : Set ℤ) ∧ ∀ x ∈ S, x.sign * (-1) ^ #{y ∈ S | |y| < |x|} = ε
 
@@ -102,9 +106,9 @@ private lemma isAlternating_image_neg {ε : ℤˣ} {S : Finset ℤ} :
   refine and_congr Iff.rfl (forall₂_congr fun x _ => ?_)
   rw [neg_mul, neg_eq_iff_eq_neg]
 
-/-- The set `S` with `x` removed is alternating of sign `ε` exactly when the other elements `y`
-with `y.sign * (-1) ^ k = ε`, where `k` counts the elements of `S` of smaller absolute value, are
-those of absolute value below `|x|`. -/
+/-- The set {lean}`S` with {lean}`x` removed is alternating of sign {lean}`ε` exactly when the other
+elements $`y` with $`\operatorname{sign}(y) \cdot (-1)^k = \varepsilon`, where $`k` counts the
+elements of {lean}`S` of smaller absolute value, are those of absolute value below $`|x|`. -/
 private lemma isAlternating_erase_iff {ε : ℤˣ} {S : Finset ℤ}
     (hinj : Set.InjOn (|·|) (S : Set ℤ)) (h0 : (0 : ℤ) ∉ S) {x : ℤ} (hx : x ∈ S) :
     IsAlternating ε (S.erase x) ↔
@@ -137,7 +141,7 @@ section Split
 variable {β α : Type*} [DecidableEq β] [LinearOrder α] {T : Finset β} {f : β → α}
   (p : β → Prop) [DecidablePred p]
 
-/-- If `p` holds on all of `T`, only the largest element of `T` splits it. -/
+/-- If {lean}`p` holds on all of {lean}`T`, only the largest element of {lean}`T` splits it. -/
 private lemma card_filter_split_eq_one_of_forall (hT : T.Nonempty) (hf : Set.InjOn f T)
     (hp : ∀ y ∈ T, p y) : #{x ∈ T | ∀ y ∈ T, y ≠ x → (p y ↔ f y < f x)} = 1 := by
   obtain ⟨m, hm, hmax⟩ := T.exists_max_image f hT
@@ -150,7 +154,7 @@ private lemma card_filter_split_eq_one_of_forall (hT : T.Nonempty) (hf : Set.Inj
   exact ⟨hm, fun y hy hym => iff_of_true (hp y hy)
     ((hmax y hy).lt_of_ne fun h => hym (hf hy hm h))⟩
 
-/-- If `p` holds nowhere on `T`, only the smallest element of `T` splits it. -/
+/-- If {lean}`p` holds nowhere on {lean}`T`, only the smallest element of {lean}`T` splits it. -/
 private lemma card_filter_split_eq_one_of_forall_not (hT : T.Nonempty) (hf : Set.InjOn f T)
     (hp : ∀ y ∈ T, ¬p y) : #{x ∈ T | ∀ y ∈ T, y ≠ x → (p y ↔ f y < f x)} = 1 := by
   obtain ⟨m, hm, hmin⟩ := T.exists_min_image f hT
@@ -162,9 +166,9 @@ private lemma card_filter_split_eq_one_of_forall_not (hT : T.Nonempty) (hf : Set
   rintro rfl
   exact ⟨hm, fun y hy _ => iff_of_false (hp y hy) (not_lt.2 (hmin y hy))⟩
 
-/-- If `p` holds somewhere but not everywhere on `T`, then `T` is split either by none of its
-elements or by exactly two: the largest element `a` satisfying `p` and the smallest element `b`
-violating it, when `a` lies below `b`. -/
+/-- If {lean}`p` holds somewhere but not everywhere on {lean}`T`, then {lean}`T` is split either by
+none of its elements or by exactly two: the largest element $`a` satisfying {lean}`p` and the
+smallest element $`b` violating it, when $`a` lies below $`b`. -/
 private lemma even_card_filter_split (hf : Set.InjOn f T) (ha₀ : ∃ y ∈ T, p y)
     (hb₀ : ∃ y ∈ T, ¬p y) : Even #{x ∈ T | ∀ y ∈ T, y ≠ x → (p y ↔ f y < f x)} := by
   obtain ⟨a₀, ha₀, hpa₀⟩ := ha₀
@@ -197,9 +201,10 @@ private lemma even_card_filter_split (hf : Set.InjOn f T) (ha₀ : ∃ y ∈ T, 
     · exact iff_of_false hpy (not_lt.2 (hb' y hy hpy))
   exact even_card_of_subset_pair hab hD (haD.trans hbD.symm)
 
-/-- In a nonempty finite set `T` ordered injectively by a key `f`, say that `x` splits `T` when
-the elements of `T` below `x` are exactly the elements other than `x` satisfying `p`. There is an
-odd number of such `x` exactly when `p` holds everywhere or nowhere on `T`. -/
+/-- In a nonempty finite set {lean}`T` ordered injectively by a key {lean}`f`, say that $`x` splits
+{lean}`T` when the elements of {lean}`T` below $`x` are exactly the elements other than $`x`
+satisfying {lean}`p`. There is an odd number of such $`x` exactly when {lean}`p` holds everywhere or
+nowhere on {lean}`T`. -/
 private lemma odd_card_filter_split_iff (hT : T.Nonempty) (hf : Set.InjOn f T) :
     Odd #{x ∈ T | ∀ y ∈ T, y ≠ x → (p y ↔ f y < f x)} ↔ (∀ y ∈ T, p y) ∨ (∀ y ∈ T, ¬p y) := by
   by_cases hA : ∀ y ∈ T, p y
@@ -211,7 +216,7 @@ private lemma odd_card_filter_split_iff (hT : T.Nonempty) (hf : Set.InjOn f T) :
 
 end Split
 
-/-- The number of elements whose removal leaves an alternating set of sign `ε` is odd exactly
+/-- The number of elements whose removal leaves an alternating set of sign {lean}`ε` is odd exactly
 when the set itself is alternating. -/
 private lemma odd_card_filter_isAlternating_erase_iff (ε : ℤˣ) {S : Finset ℤ} (hS : S.Nonempty)
     (hinj : Set.InjOn (|·|) (S : Set ℤ)) (h0 : (0 : ℤ) ∉ S) :
@@ -239,8 +244,8 @@ section Simplex
 
 variable {V : Type*}
 
-/-- A finite set of vertices is alternating of sign `ε` for the labelling `lab` when its labels
-are distinct and form an alternating set of sign `ε`. -/
+/-- A finite set of vertices is alternating of sign {lean}`ε` for the labelling {lean}`lab` when its
+labels are distinct and form an alternating set of sign {lean}`ε`. -/
 private def IsAlternatingSimplex (lab : V → ℤ) (ε : ℤˣ) (s : Finset V) : Prop :=
   #(s.image lab) = #s ∧ IsAlternating ε (s.image lab)
 
@@ -260,8 +265,8 @@ private lemma IsAlternatingSimplex.card_le {lab : V → ℤ} {ε : ℤˣ} {s : F
     (h : IsAlternatingSimplex lab ε s) {n : ℕ} (hn : ∀ v ∈ s, |lab v| ≤ n) : #s ≤ n :=
   h.1 ▸ h.2.card_le (forall_mem_image.2 hn)
 
-/-- An injective map that negates the labels of `s` carries the alternating sets of sign `-ε`
-to those of sign `ε`. -/
+/-- An injective map that negates the labels of {lean}`s` carries the alternating sets of sign
+$`-\varepsilon` to those of sign {lean}`ε`. -/
 private lemma isAlternatingSimplex_image [DecidableEq V] {lab : V → ℤ} {ι : V → V}
     (hι : Function.Injective ι) {ε : ℤˣ} {s : Finset V} (h : ∀ v ∈ s, lab (ι v) = -lab v) :
     IsAlternatingSimplex lab ε (s.image ι) ↔ IsAlternatingSimplex lab (-ε) s := by
@@ -350,8 +355,8 @@ section Flag
 
 variable {V : Type*} [DecidableEq V]
 
-/-- The facets of `τ` in `X` with a property `P` correspond to the vertices whose removal from
-`τ` gives a set with property `P`. -/
+/-- The facets of {lean}`τ` in {lean}`X` with a property {lean}`P` correspond to the vertices whose
+removal from {lean}`τ` gives a set with property {lean}`P`. -/
 private lemma card_filter_subset_eq_card_filter_erase {X : Finset (Finset V)} {τ : Finset V}
     {d : ℕ} (hτ : #τ = d + 2) (herase : ∀ v ∈ τ, τ.erase v ∈ X) (P : Finset V → Prop)
     [DecidablePred P] :
@@ -370,8 +375,9 @@ private lemma card_filter_subset_eq_card_filter_erase {X : Finset (Finset V)} {�
       (by rw [card_erase_of_mem hv]; omega)
     exact ⟨v, mem_filter.2 ⟨hv, this ▸ hP⟩, this.symm⟩
 
-/-- The facets of the members of `X` that are alternating of sign `1` and lie in `Y` or in its
-image under `ι` are counted, through `ι`, by the alternating members of `Y` of both signs. -/
+/-- The facets of the members of {lean}`X` that are alternating of sign $`1` and lie in {lean}`Y` or
+in its image under {lean}`ι` are counted, through {lean}`ι`, by the alternating members of {lean}`Y`
+of both signs. -/
 private lemma card_filter_isAlternatingSimplex_boundary {ι : V → V} (hι : Function.Involutive ι)
     {lab : V → ℤ} {X Y : Finset (Finset V)} {d : ℕ} (hmono : ∀ s ∈ Y, s ∈ X ∧ s.image ι ∈ X)
     (hnoanti : ∀ s ∈ Y, #s = d + 1 → s.image ι ∉ Y)
@@ -419,8 +425,8 @@ private lemma card_filter_isAlternatingSimplex_boundary {ι : V → V} (hι : Fu
   exact disjoint_filter.2 fun ρ hρ hY hY' =>
     hnoanti ρ hY (mem_filter.1 hρ).2.1 hY'
 
-/-- One step of the parity count: the members of size `d + 2` of `X` that are alternating and
-the members of size `d + 1` of `Y` that are alternating are equal in number modulo `2`. -/
+/-- One step of the parity count: the members of size $`d + 2` of {lean}`X` that are alternating and
+the members of size $`d + 1` of {lean}`Y` that are alternating are equal in number modulo $`2`. -/
 private lemma odd_card_filter_isAlternatingSimplex_iff {ι : V → V} (hι : Function.Involutive ι)
     {lab : V → ℤ} {X Y : Finset (Finset V)} {d : ℕ} (h0 : ∀ s ∈ X, ∀ v ∈ s, lab v ≠ 0)
     (habs : ∀ s ∈ X, ∀ u ∈ s, ∀ w ∈ s, |lab u| = |lab w| → lab u = lab w)
@@ -454,23 +460,24 @@ private lemma odd_card_filter_isAlternatingSimplex_iff {ι : V → V} (hι : Fun
 
 end Flag
 
-/-- **Tucker's lemma for a flag of hemispheres.** Let `ι` be an involution of a type `V` of
-vertices and `H 0, H 1, …` finite families of finite sets of vertices; a member of `H d` with
-`k + 1` elements is a `k`-simplex of `H d`. Assume that for every `d < n`:
+/-- *Tucker's lemma for a flag of hemispheres.* Let {lean}`ι` be an involution of a type {lean}`V`
+of vertices and $`H 0, H 1, \ldots` finite families of finite sets of vertices; a member of $`H(d)`
+with $`k + 1` elements is a $`k`-simplex of $`H(d)`. Assume that for every $`d < n`:
 
-* deleting one vertex of a member of `H (d + 1)` gives a member of `H (d + 1)`;
-* every member `s` of `H d` lies in `H (d + 1)`, and so does its image `ι s`;
-* no `d`-simplex `s` of `H d` has `ι s` in `H d`;
-* every `d`-simplex `ρ` of `H (d + 1)` lies in exactly one `(d + 1)`-simplex of `H (d + 1)` when
-  `ρ` or `ι ρ` is in `H d`, and in exactly two otherwise;
+* deleting one vertex of a member of $`H(d + 1)` gives a member of $`H(d + 1)`;
+* every member $`s` of $`H(d)` lies in $`H(d + 1)`, and so does its image $`\iota s`;
+* no $`d`-simplex $`s` of $`H(d)` has $`\iota s` in $`H(d)`;
+* every $`d`-simplex $`\rho` of $`H(d + 1)` lies in exactly one $`(d + 1)`-simplex of $`H(d + 1)`
+  when $`\rho` or $`\iota \rho` is in $`H(d)`, and in exactly two otherwise;
 
-and that `H 0` has exactly one `0`-simplex. If every vertex of a member of `H n` has a nonzero
-label of absolute value at most `n`, and the labelling is antipodal, `lab (ι v) = -lab v`, at the
-vertices of the members of the `H d` with `d < n`, then some member of `H n` has two distinct
-vertices with opposite labels.
+and that {lean}`H 0` has exactly one $`0`-simplex. If every vertex of a member of {lean}`H n` has a
+nonzero label of absolute value at most {lean}`n`, and the labelling is antipodal,
+$`\operatorname{lab}(\iota(v)) = -\operatorname{lab}(v)`, at the vertices of the members of the
+$`H(d)` with $`d < n`, then some member of {lean}`H n` has two distinct vertices with opposite
+labels.
 
-Think of `H d` as the simplices of a centrally symmetric triangulation of the sphere `Sⁿ` that
-lie in the `d`-th hemisphere of a flag of hemispheres; the hypotheses are the combinatorial facts
+Think of $`H(d)` as the simplices of a centrally symmetric triangulation of the sphere $`S^n` that
+lie in the $`d`-th hemisphere of a flag of hemispheres; the hypotheses are the combinatorial facts
 about such a flag used in the proof of Prescott and Su. -/
 theorem flag_tucker {V : Type*} [DecidableEq V] {ι : V → V} (hι : Function.Involutive ι)
     {n : ℕ} {H : ℕ → Finset (Finset V)} {lab : V → ℤ}

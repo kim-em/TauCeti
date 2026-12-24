@@ -13,53 +13,62 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge cochains and simply connected regions of the triangular lattice
 
-An edge cochain is a function `c : TriEdge → ℤ`, read as the increment of a function on `ℤ²` from
-`v` to `v + e_k` along the edge `(v, k)`. It is closed on a region `R` when it sums to zero around
-every face of `R`, that is `c(f, e₁) + c(f, e₂) = c(f, e₃)` for the edges `f.edge k` of every face
-`f ∈ R`; it is exact on `R` when it is the coboundary `g(v + e_k) − g(v)` of some `g : ℤ² → ℤ` on
-every edge of `R`. A region is simply connected when it is nonempty, connected, and every cochain
-closed on it is exact on it. This is the combinatorial form of the simple connectivity of the union
-of the faces of `R`, which makes the local height rules of a tiling consistent.
+An edge cochain is a function $`c : \operatorname{TriEdge} \to \mathbb{Z}`, read as the increment of
+a function on $`\mathbb{Z}^2` from $`v` to $`v + e_k` along the edge $`(v, k)`. It is closed on a
+region $`R` when it sums to zero around every face of $`R`, that is
+$`c(f, e_1) + c(f, e_2) = c(f, e_3)` for the edges
+{forward_lean (ns := TauCeti)}`fun (f : TriFace) k => f.edge k` of every face $`f \in R`; it is
+exact on $`R` when it is the coboundary $`g(v + e_k) - g(v)` of some
+$`g : \mathbb{Z}^2 \to \mathbb{Z}` on every edge of $`R`. A region is simply connected when it is
+nonempty, connected, and every cochain closed on it is exact on it. This is the combinatorial form
+of the simple connectivity of the union of the faces of $`R`, which makes the local height rules of
+a tiling consistent.
 
 ## Main definitions
 
-* `TauCeti.IsClosedCochainOn R c`: the cochain `c` is closed on the region `R`.
-* `TauCeti.IsExactCochainOn R c`: the cochain `c` is exact on the region `R`.
-* `TauCeti.IsSimplyConnectedRegion R`: `R` is nonempty and connected, and every cochain closed on
-  `R` is exact on `R`.
-* `TauCeti.neutralIncrement`: the neutral increment `c₀`, `0` along `e₁` and `e₂` and `1` along
-  `e₃`.
-* `TauCeti.faceSum c f`: the sum `c(f, e₁) + c(f, e₂) − c(f, e₃)` of a cochain round a face, so
-  that `c` is closed on `R` when it vanishes on every face of `R`.
-* `TauCeti.faceSign f`: `1` on white faces and `−1` on black ones, the orientation making
-  `faceSign f * faceSum c f` the counterclockwise circulation of `c` round `f`.
+* {forward_lean}`TauCeti.IsClosedCochainOn R c`: the cochain $`c` is closed on the region $`R`.
+* {forward_lean}`TauCeti.IsExactCochainOn R c`: the cochain $`c` is exact on the region $`R`.
+* {forward_lean}`TauCeti.IsSimplyConnectedRegion R`: $`R` is nonempty and connected, and every
+  cochain closed on $`R` is exact on $`R`.
+* {forward}`TauCeti.neutralIncrement`: the neutral increment $`c_0`, $`0` along $`e_1` and $`e_2`
+  and $`1` along $`e_3`.
+* {forward_lean}`TauCeti.faceSum c f`: the sum $`c(f, e_1) + c(f, e_2) - c(f, e_3)` of a cochain
+  round a face, so that $`c` is closed on $`R` when it vanishes on every face of $`R`.
+* {forward_lean}`TauCeti.faceSign f`: $`1` on white faces and $`-1` on black ones, the orientation
+  making {forward_lean (ns := TauCeti.IsConnectedRegion)}`faceSign f * faceSum c f` the
+  counterclockwise circulation of $`c` round $`f`.
 
 ## Main statements
 
-* `TauCeti.IsExactCochainOn.isClosedCochainOn`: exact cochains are closed.
-* `TauCeti.IsConnectedRegion.sub_eq_sub_of_isCochainPrimitiveOn`: on a connected region a
+* {forward}`TauCeti.IsExactCochainOn.isClosedCochainOn`: exact cochains are closed.
+* {forward}`TauCeti.IsConnectedRegion.sub_eq_sub_of_isCochainPrimitiveOn`: on a connected region a
   primitive is unique up to an additive constant.
-* `TauCeti.isSimplyConnectedRegion_vadd_iff` and `TauCeti.isSimplyConnectedRegion_rot_iff`:
-  simple connectivity is invariant under translations and the rotation `ρ`.
-* `TauCeti.IsCochainPrimitiveOn.insert_of_isClosedCochainOn`: if `g` is a primitive on `R` of a
-  cochain `c` closed on the face `f`, and `g` is correct on two edges of `f`, then `g` is a
-  primitive of `c` on `insert f R`.
-* `TauCeti.isSimplyConnectedRegion_singleton`: a single face is simply connected.
-* `TauCeti.IsSimplyConnectedRegion.insert_of_notMem_regionVertices` and
-  `TauCeti.IsSimplyConnectedRegion.insert_of_two_edges` (shelling): adding a face that meets the
-  region in one edge, whose opposite vertex is new, or in two edges, keeps it simply connected.
-* `TauCeti.IsClosedCochainOn.isExactCochainOn_univ` and `TauCeti.isSimplyConnectedRegion_univ`:
-  the plane is simply connected.
+* {forward}`TauCeti.isSimplyConnectedRegion_vadd_iff` and
+  {forward}`TauCeti.isSimplyConnectedRegion_rot_iff`: simple connectivity is invariant under
+  translations and the rotation $`\rho`.
+* {forward}`TauCeti.IsCochainPrimitiveOn.insert_of_isClosedCochainOn`: if $`g` is a primitive on
+  $`R` of a cochain $`c` closed on the face $`f`, and $`g` is correct on two edges of $`f`, then
+  $`g` is a primitive of $`c` on {forward_lean (ns := TauCeti)}`(insert f R : Set TriFace)`.
+* {forward}`TauCeti.isSimplyConnectedRegion_singleton`: a single face is simply connected.
+* {forward}`TauCeti.IsSimplyConnectedRegion.insert_of_notMem_regionVertices` and
+  {forward}`TauCeti.IsSimplyConnectedRegion.insert_of_two_edges` (shelling): adding a face that
+  meets the region in one edge, whose opposite vertex is new, or in two edges, keeps it simply
+  connected.
+* {forward}`TauCeti.IsClosedCochainOn.isExactCochainOn_univ` and
+  {forward}`TauCeti.isSimplyConnectedRegion_univ`: the plane is simply connected.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 1.
 -/
 
@@ -69,19 +78,22 @@ open Pointwise
 
 namespace TauCeti
 
-/-- A cochain `c : TriEdge → ℤ` is closed on a region `R` when it sums to zero around every face
-of `R`: `c(v,1) + c(v+e₁,2) = c(v,3)` for `W(v)` and `c(v,2) + c(v+e₂,1) = c(v,3)` for `B(v)`,
-uniformly `c (f.edge 0) + c (f.edge 1) = c (f.edge 2)`. -/
+/-- A cochain {lean}`c : TriEdge → ℤ` is closed on a region {lean}`R` when it sums to zero around
+every face of {lean}`R`: $`c(v,1) + c(v+e_1,2) = c(v,3)` for $`W(v)` and
+$`c(v,2) + c(v+e_2,1) = c(v,3)` for $`B(v)`, uniformly
+{lean}`∀ f ∈ R, c (f.edge 0) + c (f.edge 1) = c (f.edge 2)`.
+-/
 def IsClosedCochainOn (R : Set TriFace) (c : TriEdge → ℤ) : Prop :=
   ∀ f ∈ R, c (f.edge 0) + c (f.edge 1) = c (f.edge 2)
 
-/-- A function `g : ℤ × ℤ → ℤ` is a primitive of the cochain `c` on the region `R` when
-`c(u, k) = g(u + e_k) − g(u)` for every edge `(u, k)` of `R`. -/
+/-- A function $`g : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}` is a primitive of the cochain
+{lean}`c` on the region {lean}`R` when $`c(u, k) = g(u + e_k) - g(u)` for every edge $`(u, k)` of
+{lean}`R`. -/
 def IsCochainPrimitiveOn (R : Set TriFace) (c : TriEdge → ℤ) (g : ℤ × ℤ → ℤ) : Prop :=
   ∀ e ∈ regionEdges R, c e = g e.target - g e.v
 
-/-- A cochain is exact on a region `R` when it has a primitive on `R`; only the values of the
-primitive on the vertices of `R` matter. -/
+/-- A cochain is exact on a region {lean}`R` when it has a primitive on {lean}`R`; only the values
+of the primitive on the vertices of {lean}`R` matter. -/
 def IsExactCochainOn (R : Set TriFace) (c : TriEdge → ℤ) : Prop :=
   ∃ g : ℤ × ℤ → ℤ, IsCochainPrimitiveOn R c g
 
@@ -95,7 +107,7 @@ structure IsSimplyConnectedRegion (R : Set TriFace) : Prop where
   /-- Every cochain closed on a simply connected region is exact on it. -/
   isExactCochainOn_of_isClosedCochainOn : ∀ c, IsClosedCochainOn R c → IsExactCochainOn R c
 
-/-- The neutral increment `c₀`: `0` along `e₁` and `e₂`, `1` along `e₃`. -/
+/-- The neutral increment $`c_0`: $`0` along $`e_1` and $`e_2`, $`1` along $`e_3`. -/
 def neutralIncrement (e : TriEdge) : ℤ :=
   if e.k = 2 then 1 else 0
 
@@ -104,13 +116,13 @@ variable {R S : Set TriFace} {c d : TriEdge → ℤ} {g g' : ℤ × ℤ → ℤ}
 theorem isClosedCochainOn_def :
     IsClosedCochainOn R c ↔ ∀ f ∈ R, c (f.edge 0) + c (f.edge 1) = c (f.edge 2) := Iff.rfl
 
-/-- The sum `c(f, e₁) + c(f, e₂) − c(f, e₃)` of a cochain round a face `f`. A cochain is closed on
-a region when this vanishes on every face of the region. -/
+/-- The sum $`c(f, e_1) + c(f, e_2) - c(f, e_3)` of a cochain round a face {lean}`f`. A cochain is
+closed on a region when this vanishes on every face of the region. -/
 def faceSum (c : TriEdge → ℤ) (f : TriFace) : ℤ :=
   c (f.edge 0) + c (f.edge 1) - c (f.edge 2)
 
-/-- The orientation sign of a face: `1` for white faces and `−1` for black ones. Round a white face
-`faceSum` runs counterclockwise and round a black face clockwise. -/
+/-- The orientation sign of a face: $`1` for white faces and $`-1` for black ones. Round a white
+face {name}`faceSum` runs counterclockwise and round a black face clockwise. -/
 def faceSign (f : TriFace) : ℤ :=
   if f.isWhite then 1 else -1
 
@@ -164,7 +176,8 @@ theorem neutralIncrement_def (e : TriEdge) :
 
 @[simp] theorem neutralIncrement_mk_two (v : ℤ × ℤ) : neutralIncrement ⟨v, 2⟩ = 1 := (rfl)
 
-/-- The edge of direction `k` of a face has neutral increment `1` if `k = 2` and `0` otherwise. -/
+/-- The edge of direction {lean}`k` of a face has neutral increment $`1` if $`k = 2` and $`0`
+otherwise. -/
 theorem TriFace.neutralIncrement_edge (f : TriFace) (k : Fin 3) :
     neutralIncrement (f.edge k) = if k = 2 then 1 else 0 := by
   rw [neutralIncrement_def, TriFace.edge_k]
@@ -174,8 +187,8 @@ theorem neutralIncrement_eq_zero_or_eq_one (e : TriEdge) :
   rw [neutralIncrement_def]
   split_ifs <;> simp
 
-/-- An increment in `{0, 1}` differs from `1 - neutralIncrement e` exactly when it is the neutral
-increment. -/
+/-- An increment in $`\{0, 1\}` differs from {lean}`1 - neutralIncrement e` exactly when it is the
+neutral increment. -/
 theorem ne_one_sub_neutralIncrement_iff {d : ℤ} {e : TriEdge} (hd : d = 0 ∨ d = 1) :
     d ≠ 1 - neutralIncrement e ↔ d = neutralIncrement e := by
   rcases neutralIncrement_eq_zero_or_eq_one e with h | h <;> rw [h] <;> omega
@@ -279,7 +292,8 @@ theorem IsExactCochainOn.sub (hc : IsExactCochainOn R c) (hd : IsExactCochainOn 
     IsExactCochainOn R (c - d) :=
   let ⟨_, hg⟩ := hc; let ⟨_, hg'⟩ := hd; ⟨_, hg.sub hg'⟩
 
-/-- The coboundary `g(u + e_k) − g(u)` of any `g : ℤ × ℤ → ℤ` is closed on every region. -/
+/-- The coboundary $`g(u + e_k) - g(u)` of any $`g : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}` is
+closed on every region. -/
 theorem isClosedCochainOn_coboundary (R : Set TriFace) (g : ℤ × ℤ → ℤ) :
     IsClosedCochainOn R fun e => g e.target - g e.v := by
   rintro ⟨v, _ | _⟩ -
@@ -295,18 +309,19 @@ theorem faceSum_coboundary (g : ℤ × ℤ → ℤ) (f : TriFace) :
     faceSum (fun e => g e.target - g e.v) f = 0 :=
   isClosedCochainOn_iff_faceSum.1 (isClosedCochainOn_coboundary Set.univ g) f (Set.mem_univ f)
 
-/-- Every `g : ℤ × ℤ → ℤ` is a primitive of its coboundary `g(u + e_k) − g(u)` on every
-region. -/
+/-- Every $`g : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}` is a primitive of its coboundary
+$`g(u + e_k) - g(u)` on every region. -/
 theorem isCochainPrimitiveOn_coboundary (R : Set TriFace) (g : ℤ × ℤ → ℤ) :
     IsCochainPrimitiveOn R (fun e => g e.target - g e.v) g :=
   fun _ _ => rfl
 
-/-- The coboundary `g(u + e_k) − g(u)` of any `g : ℤ × ℤ → ℤ` is exact on every region. -/
+/-- The coboundary $`g(u + e_k) - g(u)` of any $`g : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}` is
+exact on every region. -/
 theorem isExactCochainOn_coboundary (R : Set TriFace) (g : ℤ × ℤ → ℤ) :
     IsExactCochainOn R fun e => g e.target - g e.v :=
   ⟨g, isCochainPrimitiveOn_coboundary R g⟩
 
-/-- **Exact cochains are closed.** -/
+/-- *Exact cochains are closed.* -/
 theorem IsExactCochainOn.isClosedCochainOn (h : IsExactCochainOn R c) :
     IsClosedCochainOn R c := by
   obtain ⟨g, hg⟩ := h
@@ -317,9 +332,9 @@ theorem IsExactCochainOn.isClosedCochainOn (h : IsExactCochainOn R c) :
     hg _ (edges_subset_regionEdges hf (f.edge_mem_edges 2))]
   exact this
 
-/-- **Primitives are unique up to a constant on a connected region.** Two primitives `g`, `g'` of
-the same cochain on a connected region differ by the same constant at every vertex of the
-region. -/
+/-- *Primitives are unique up to a constant on a connected region.* Two primitives {lean}`g`,
+{lean}`g'` of the same cochain on a connected region differ by the same constant at every vertex of
+the region. -/
 theorem IsConnectedRegion.sub_eq_sub_of_isCochainPrimitiveOn (hR : IsConnectedRegion R)
     (hg : IsCochainPrimitiveOn R c g) (hg' : IsCochainPrimitiveOn R c g') {u u' : ℤ × ℤ}
     (hu : u ∈ regionVertices R) (hu' : u' ∈ regionVertices R) :
@@ -369,7 +384,7 @@ variable (w : ℤ × ℤ)
     ⟨fun u => g (-w + u), (isCochainPrimitiveOn_vadd_iff w).2 ?_⟩⟩
   simpa only [neg_add_cancel_left] using hg
 
-/-- **Simple connectivity is invariant under translations.** -/
+/-- *Simple connectivity is invariant under translations.* -/
 @[simp] theorem isSimplyConnectedRegion_vadd_iff :
     IsSimplyConnectedRegion (w +ᵥ R) ↔ IsSimplyConnectedRegion R := by
   have key : ∀ (w : ℤ × ℤ) (R : Set TriFace), IsSimplyConnectedRegion R →
@@ -385,18 +400,18 @@ end Translation
 
 section Rotation
 
-/-- The neutral increment of `ρ e` is that of `e` for `e` of direction `e₁`, and its complement
-`1 − c₀(e)` for the other two directions. -/
+/-- The neutral increment of $`\rho e` is that of {lean}`e` for {lean}`e` of direction $`e_1`, and
+its complement $`1 - c_0(e)` for the other two directions. -/
 theorem neutralIncrement_rot (e : TriEdge) :
     neutralIncrement (TriEdge.rot e) =
       if e.k = 0 then neutralIncrement e else 1 - neutralIncrement e := by
   obtain ⟨v, k⟩ := e
   fin_cases k <;> simp [neutralIncrement_def]
 
-/-- **Closedness under the rotation.** `ρ` preserves the orientation of the edges of direction
-`1` and reverses those of directions `2` and `3` (`ρ e₂ = -e₃` and `ρ e₃ = -e₁`), so a cochain `c`
-is closed on `ρ R` exactly when its signed pullback, `c ∘ ρ` along `e₁` and `-c ∘ ρ` along `e₂`
-and `e₃`, is closed on `R`. -/
+/-- *Closedness under the rotation.* $`\rho` preserves the orientation of the edges of direction
+$`1` and reverses those of directions $`2` and $`3` ($`\rho e_2 = -e_3` and $`\rho e_3 = -e_1`), so
+a cochain {lean}`c` is closed on $`\rho R` exactly when its signed pullback, $`c \circ \rho` along
+$`e_1` and $`-c \circ \rho` along $`e_2` and $`e_3`, is closed on {lean}`R`. -/
 @[simp] theorem isClosedCochainOn_rot_iff :
     IsClosedCochainOn (TriFace.rot '' R) c ↔
       IsClosedCochainOn R fun e => if e.k = 0 then c (TriEdge.rot e) else -c (TriEdge.rot e) := by
@@ -405,8 +420,9 @@ and `e₃`, is closed on `R`. -/
   simp only [Fin.reduceSub, Fin.reduceEq, ↓reduceIte]
   constructor <;> intro h <;> linarith
 
-/-- A function `g` is a primitive of `c` on `ρ R` exactly when `g ∘ ρ` is a primitive on `R` of
-the signed pullback of `c` (see `isClosedCochainOn_rot_iff`). -/
+/-- A function {lean}`g` is a primitive of {lean}`c` on $`\rho R` exactly when $`g \circ \rho` is a
+primitive on {lean}`R` of the signed pullback of {lean}`c` (see {name}`isClosedCochainOn_rot_iff`).
+-/
 @[simp] theorem isCochainPrimitiveOn_rot_iff :
     IsCochainPrimitiveOn (TriFace.rot '' R) c g ↔
       IsCochainPrimitiveOn R (fun e => if e.k = 0 then c (TriEdge.rot e) else -c (TriEdge.rot e))
@@ -423,7 +439,7 @@ the signed pullback of `c` (see `isClosedCochainOn_rot_iff`). -/
     ⟨fun u => g (latticeRot.symm u), isCochainPrimitiveOn_rot_iff.2 ?_⟩⟩
   simpa only [AddEquiv.symm_apply_apply] using hg
 
-/-- **Simple connectivity is invariant under the rotation `ρ`.** -/
+/-- *Simple connectivity is invariant under the rotation $`\rho`.* -/
 @[simp] theorem isSimplyConnectedRegion_rot_iff (R : Set TriFace) :
     IsSimplyConnectedRegion (TriFace.rot '' R) ↔ IsSimplyConnectedRegion R := by
   have key : ∀ R : Set TriFace, IsSimplyConnectedRegion R →
@@ -449,9 +465,9 @@ private theorem edge_eq_zero_of_closed {f : TriFace}
     (hi : d (f.edge i) = 0) (hj : d (f.edge j) = 0) (k : Fin 3) : d (f.edge k) = 0 := by
   fin_cases i <;> fin_cases j <;> fin_cases k <;> simp_all
 
-/-- **Extending a primitive across a face.** If `g` is a primitive on `R` of a cochain `c` closed
-on the face `f`, and `g` is also a primitive of `c` along two distinct edges of `f`, then `g` is a
-primitive of `c` on `insert f R`. -/
+/-- *Extending a primitive across a face.* If {lean}`g` is a primitive on {lean}`R` of a cochain
+{lean}`c` closed on the face {lean}`f`, and {lean}`g` is also a primitive of {lean}`c` along two
+distinct edges of {lean}`f`, then {lean}`g` is a primitive of {lean}`c` on {lean}`insert f R`. -/
 theorem IsCochainPrimitiveOn.insert_of_isClosedCochainOn {f : TriFace}
     (hg : IsCochainPrimitiveOn R c g) (hc : IsClosedCochainOn {f} c) {i j : Fin 3}
     (hij : i ≠ j)
@@ -469,7 +485,7 @@ theorem IsCochainPrimitiveOn.insert_of_isClosedCochainOn {f : TriFace}
     exact sub_eq_zero.1 this
   · exact hg e (mem_regionEdges.2 ⟨f', hf', hef'⟩)
 
-/-- **A single face is simply connected.** -/
+/-- *A single face is simply connected.* -/
 theorem isSimplyConnectedRegion_singleton (f : TriFace) : IsSimplyConnectedRegion {f} := by
   refine ⟨Set.singleton_nonempty f, isConnectedRegion_singleton f, fun c hc => ?_⟩
   -- The primitive vanishes at `f.v`, takes `c (f.edge 2)` at the top vertex `f.v + e₃`, and is
@@ -482,9 +498,9 @@ theorem isSimplyConnectedRegion_singleton (f : TriFace) : IsSimplyConnectedRegio
   refine ⟨g, isCochainPrimitiveOn_singleton.2 ?_⟩
   cases col <;> simp [g, i, m, Prod.ext_iff] at hc ⊢ <;> omega
 
-/-- **Shelling across one edge.** If `R` is simply connected and a face `f` meets the edges of
-`R` in an edge `f.edge i` whose opposite vertex `p` is not a vertex of `R`, then `R ∪ {f}` is
-simply connected. -/
+/-- *Shelling across one edge.* If {lean}`R` is simply connected and a face {lean}`f` meets the
+edges of {lean}`R` in an edge {lean}`f.edge i` whose opposite vertex {lean}`p` is not a vertex of
+{lean}`R`, then {lean}`R ∪ {f}` is simply connected. -/
 theorem IsSimplyConnectedRegion.insert_of_notMem_regionVertices (hR : IsSimplyConnectedRegion R)
     {f : TriFace} {i : Fin 3} (hi : f.edge i ∈ regionEdges R) {p : ℤ × ℤ}
     (hp : p ∈ f.vertices) (hpR : p ∉ regionVertices R) :
@@ -522,8 +538,8 @@ theorem IsSimplyConnectedRegion.insert_of_notMem_regionVertices (hR : IsSimplyCo
     simp only [t, h, ↓reduceIte]
     ring
 
-/-- **Shelling across two edges.** If `R` is simply connected and two distinct edges of a face
-`f` are edges of `R`, then `R ∪ {f}` is simply connected. -/
+/-- *Shelling across two edges.* If {lean}`R` is simply connected and two distinct edges of a face
+{lean}`f` are edges of {lean}`R`, then {lean}`R ∪ {f}` is simply connected. -/
 theorem IsSimplyConnectedRegion.insert_of_two_edges (hR : IsSimplyConnectedRegion R)
     {f : TriFace} {i j : Fin 3} (hij : i ≠ j) (hi : f.edge i ∈ regionEdges R)
     (hj : f.edge j ∈ regionEdges R) : IsSimplyConnectedRegion (insert f R) := by
@@ -538,7 +554,7 @@ theorem IsSimplyConnectedRegion.insert_of_two_edges (hR : IsSimplyConnectedRegio
 
 /-! ### The plane -/
 
-/-- **The plane is simply connected, the exactness part.** A cochain closed on every face of the
+/-- *The plane is simply connected, the exactness part.* A cochain closed on every face of the
 plane is exact on the plane. -/
 theorem IsClosedCochainOn.isExactCochainOn_univ (hc : IsClosedCochainOn Set.univ c) :
     IsExactCochainOn Set.univ c := by
@@ -594,7 +610,7 @@ theorem IsClosedCochainOn.isExactCochainOn_univ (hc : IsClosedCochainOn Set.univ
     simp only [Fin.reduceFinMk, Fin.isValue, TriEdge.target_mk, latticeDir_two]
     linarith
 
-/-- **The plane is simply connected.** -/
+/-- *The plane is simply connected.* -/
 theorem isSimplyConnectedRegion_univ : IsSimplyConnectedRegion Set.univ :=
   ⟨⟨⟨0, true⟩, Set.mem_univ _⟩, isConnectedRegion_univ, fun _ hc => hc.isExactCochainOn_univ⟩
 
@@ -604,7 +620,7 @@ theorem isCochainPrimitiveOn_univ_iff :
   rw [isCochainPrimitiveOn_def]
   exact ⟨fun h e => h e (mem_regionEdges_iff.2 (Or.inl (Set.mem_univ _))), fun h e _ => h e⟩
 
-/-- Two primitives on the plane of the same cochain that agree at `0` are equal. -/
+/-- Two primitives on the plane of the same cochain that agree at $`0` are equal. -/
 theorem eq_of_isCochainPrimitiveOn_univ (hg : IsCochainPrimitiveOn Set.univ c g)
     (hg' : IsCochainPrimitiveOn Set.univ c g') (h0 : g 0 = g' 0) : g = g' := by
   funext u

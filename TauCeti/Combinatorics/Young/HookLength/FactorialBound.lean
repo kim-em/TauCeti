@@ -8,17 +8,20 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.Combinatorics.Young.HookLength.Basic
 import TauCeti.Combinatorics.Young.HookLength.BetaNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excess of the hook product over the row factorials
 
-For a Young diagram of width `w` with at most `r` rows, the ratio of the hook product to
-the product of the row factorials is between `1` and `(w + r - 1) ^ (r.choose 2)`.
+For a Young diagram of width $`w` with at most $`r` rows, the ratio of the hook product to
+the product of the row factorials is between $`1` and {forward_lean}`(w + r - 1) ^ (r.choose 2)`.
 The logarithm of this ratio is the normalization term in the slope bounds for integral
 Weyl lattices with the Fischer metric.
 
 The bound is the hook-product comparison in Levent Alpöge's
-[`HookBound.lean`][hook-bound], here with the base `w + r - 1` from the beta-number formula.
+[`HookBound.lean`][hook-bound], here with the base $`w + r - 1` from the beta-number formula.
 
 [hook-bound]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/PeriodIntegrals/HookBound.lean
 -/
@@ -29,8 +32,8 @@ namespace YoungDiagram
 
 open Finset
 
-/-- For at most `r` rows, the hook product exceeds the product of the row factorials
-by a factor of at most `(μ.rowLen 0 + r - 1) ^ (r.choose 2)`. Empty rows are allowed. -/
+/-- For at most {lean}`r` rows, the hook product exceeds the product of the row factorials
+by a factor of at most {lean}`(μ.rowLen 0 + r - 1) ^ (r.choose 2)`. Empty rows are allowed. -/
 theorem prod_hookLength_le_prod_factorial_rowLen_mul (μ : YoungDiagram) {r : ℕ}
     (hr : μ.colLen 0 ≤ r) :
     (∏ c ∈ μ.cells, μ.hookLength c) ≤
@@ -61,8 +64,8 @@ theorem prod_hookLength_le_prod_factorial_rowLen_mul (μ : YoungDiagram) {r : �
     _ = _ := by rw [prod_pow_eq_pow_sum, hsum]
 
 /-- In logarithmic form, the excess over the row factorials is nonnegative and is at most
-`r.choose 2 * log (μ.rowLen 0 + r - 1)`. This is the cost of replacing row factorials by
-hook lengths in the normalization of the Fischer form. -/
+{lean}`r.choose 2 * Real.log ((μ.rowLen 0 + r - 1 : ℕ) : ℝ)`. This is the cost of replacing row
+factorials by hook lengths in the normalization of the Fischer form. -/
 theorem log_prod_hookLength_sub_sum_log_factorial_rowLen_mem_Icc (μ : YoungDiagram) {r : ℕ}
     (hr : μ.colLen 0 ≤ r) :
     Real.log (∏ c ∈ μ.cells, (μ.hookLength c : ℝ)) -

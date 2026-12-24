@@ -8,20 +8,22 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Quasirandom.Convergence
 public import TauCeti.Probability.Combinatorics.BinomialRandomGraph.HomDensity
 
+set_option doc.verso true
+
 /-!
 # Binomial random graphs are almost surely quasirandom
 
-For any sequence of random graphs with marginal laws `G(n, p)`, almost surely every positive
-DISC tolerance holds for all sufficiently large `n`. The sequence may have arbitrary dependence
+For any sequence of random graphs with marginal laws $`G(n, p)`, almost surely every positive
+DISC tolerance holds for all sufficiently large $`n`. The sequence may have arbitrary dependence
 across sizes. The conclusion holds simultaneously for all positive real tolerances, including
-at the endpoint densities `p = 0` and `p = 1`.
+at the endpoint densities $`p = 0` and $`p = 1`.
 
 Almost-sure convergence of the edge and 4-cycle densities, obtained from summable marginal
 tails and Borel--Cantelli, gives the conclusion through C4 implies CODEG implies DISC.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Corollary 3.1.9, p. 94, and Theorem 3.1.1, pp. 96–97.
 -/
 
@@ -33,8 +35,8 @@ open scoped Topology unitInterval
 namespace TauCeti
 
 open Classical in
-/-- **Binomial random graphs are almost surely quasirandom.** For any coupling of graphs with
-laws `G(n, p)`, almost surely DISC holds eventually for every positive tolerance. No independence
+/-- *Binomial random graphs are almost surely quasirandom.* For any coupling of graphs with
+laws $`G(n, p)`, almost surely DISC holds eventually for every positive tolerance. No independence
 between different sizes is required. -/
 theorem ae_eventually_isDisc_of_hasLaw_binomialRandom
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : I}

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Computability.SAT.WitnessSearch
 public import TauCeti.Computability.PolyTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Checking a CNF under a certificate assignment
@@ -16,9 +19,12 @@ true when the witness search finds a completed positive entry for its binary num
 the first list terminator. Any witness string defines an assignment, including an unfinished
 encoding.
 
-On paired input, the TM2 program separates the formula and witness into two stacks and
-checks the formula one literal at a time. `checkPair_eq_true_iff` characterizes all accepted
-strings. `isPolyTime_checkPair` gives the polynomial-time verifier for SAT certificates.
+On paired input, the TM2 program separates the formula and witness into two stacks and checks the
+formula one literal at a time.
+{forward (full := TauCeti.Propositional.CNFCertificateVerifier.checkPair_eq_true_iff)}`checkPair_eq_true_iff`
+characterizes all accepted strings.
+{forward (full := TauCeti.Propositional.CNFCertificateVerifier.isPolyTime_checkPair)}`isPolyTime_checkPair`
+gives the polynomial-time verifier for SAT certificates.
 -/
 
 public section
@@ -207,7 +213,7 @@ theorem check_eq_true_iff (x w : List Bool) :
     exact (check_encodeCNF_eq_true_iff F w).mpr h
 
 /-!
-### TM2 verification
+## TM2 verification
 
 The formula is consumed once. The machine collects each variable's digits in reverse,
 restores their order, and calls the certificate search before continuing the formula scan.

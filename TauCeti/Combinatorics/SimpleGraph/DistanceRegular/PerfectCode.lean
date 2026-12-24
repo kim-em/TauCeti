@@ -10,43 +10,50 @@ public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.AssociationSchem
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic
 
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect codes in graphs
 
-A set `C` of vertices of a graph is an `e`-perfect code (`SimpleGraph.IsPerfectCode`) when every
-vertex is within extended distance `e` of exactly one element of `C`, so that the balls of radius
-`e` about the elements of `C` partition the vertex set. In a distance-regular graph every ball of
-radius `e` has `∑_(i ≤ e) k_i` vertices, which gives the sphere-packing identity.
+A set $`C` of vertices of a graph is an $`e`-perfect code ({forward}`SimpleGraph.IsPerfectCode`)
+when every vertex is within extended distance $`e` of exactly one element of $`C`, so that the balls
+of radius $`e` about the elements of $`C` partition the vertex set. In a distance-regular graph
+every ball of radius $`e` has $`\sum_{i \le e} k_i` vertices, which gives the sphere-packing
+identity.
 
-On a graph of finite extended diameter `d`, the distance classes `SimpleGraph.distRel` record the
-distance of two vertices as an element of `Fin (d + 1)`. An `e`-perfect code is then exactly a
-`{0, …, e}`-perfect set of `distRel` (`TauCeti.IsPerfectSet`), where `{0, …, e}` is read in
-`Fin (d + 1)`. In particular this holds in every distance-regular graph, whose distance classes
-form an association scheme. For `e ≥ d` the set `{0, …, e}` is all of `Fin (d + 1)`, and an
-`e`-perfect code of a nonempty graph is a single vertex.
+On a graph of finite extended diameter $`d`, the distance classes {name}`SimpleGraph.distRel` record
+the distance of two vertices as an element of {forward_lean}`Fin (d + 1)`. An $`e`-perfect code is
+then exactly a $`\{0, \ldots, e\}`-perfect set of
+{forward_lean (ns := SimpleGraph.IsPerfectCode)}`distRel` ({name}`TauCeti.IsPerfectSet`), where
+$`\{0, \ldots, e\}` is read in {forward_lean}`Fin (d + 1)`. In particular this holds in every
+distance-regular graph, whose distance classes form an association scheme. For $`e \ge d` the set
+$`\{0, \ldots, e\}` is all of {forward_lean}`Fin (d + 1)`, and an $`e`-perfect code of a nonempty
+graph is a single vertex.
 
 ## Main definitions
 
-* `SimpleGraph.IsPerfectCode`: `C` is an `e`-perfect code of `G`.
+* {forward}`SimpleGraph.IsPerfectCode`: $`C` is an $`e`-perfect code of $`G`.
 
 ## Main results
 
-* `SimpleGraph.IsDistanceRegular.card_mul_sum_sphereCount`: an `e`-perfect code `C` of a
-  distance-regular graph has `|C| ∑_(i ≤ e) k_i = |V|`.
-* `SimpleGraph.isPerfectCode_iff_isPerfectSet_distRel`: on a graph of finite extended diameter,
-  `e`-perfect codes are the `{0, …, e}`-perfect sets of `distRel`.
-* `SimpleGraph.IsDistanceRegular.isPerfectCode_iff`: the same in a distance-regular graph.
-* `SimpleGraph.IsPerfectCode.card_eq_one_of_diam_le`: when `e` is at least the diameter, an
-  `e`-perfect code of a nonempty graph of finite extended diameter is a single vertex.
+* {forward}`SimpleGraph.IsDistanceRegular.card_mul_sum_sphereCount`: an $`e`-perfect code $`C` of a
+  distance-regular graph has $`|C| \sum_{i \le e} k_i = |V|`.
+* {forward}`SimpleGraph.isPerfectCode_iff_isPerfectSet_distRel`: on a graph of finite extended
+  diameter, $`e`-perfect codes are the $`\{0, \ldots, e\}`-perfect sets of
+  {forward_lean (ns := SimpleGraph.IsPerfectCode)}`distRel`.
+* {forward}`SimpleGraph.IsDistanceRegular.isPerfectCode_iff`: the same in a distance-regular graph.
+* {forward}`SimpleGraph.IsPerfectCode.card_eq_one_of_diam_le`: when $`e` is at least the diameter,
+  an $`e`-perfect code of a nonempty graph of finite extended diameter is a single vertex.
 
 ## References
 
-* A. E. Brouwer, A. M. Cohen, A. Neumaier, *Distance-Regular Graphs*, Ergebnisse der Mathematik
+* A. E. Brouwer, A. M. Cohen, A. Neumaier, _Distance-Regular Graphs_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete (3) 18, Springer, 1989, §2.5, p. 56.
 
-The definition is adapted from `SimpleGraph.IsPerfectCode` in
-`ASGT/AssociationSchemesAndDistanceRegularGraphs/PerfectCodes.lean` of lean-ASGT
+The definition is adapted from {forward}`SimpleGraph.IsPerfectCode` in
+the file ASGT/AssociationSchemesAndDistanceRegularGraphs/PerfectCodes.lean of lean-ASGT
 (https://github.com/bjbraams/lean-ASGT).
 -/
 
@@ -58,22 +65,24 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- A set `C` of vertices is an **`e`-perfect code** of `G` when every vertex is within extended
-distance `e` of exactly one element of `C`. Vertices in different components are at extended
-distance `⊤`, so on a disconnected graph every component meets `C`. -/
+/-- A set {lean}`C` of vertices is an *{lean}`e`-perfect code* of {lean}`G` when every vertex is
+within extended distance {lean}`e` of exactly one element of {lean}`C`. Vertices in different
+components are at extended distance {lean}`(⊤ : ℕ∞)`, so on a disconnected graph every component
+meets {lean}`C`.
+-/
 def IsPerfectCode (e : ℕ) (C : Finset V) : Prop :=
   ∀ x, ∃! c, c ∈ C ∧ G.edist c x ≤ e
 
 variable {G}
 
-/-- Unfolds `IsPerfectCode`: every vertex is within extended distance `e` of exactly one element
-of `C`. -/
+/-- Unfolds {name}`IsPerfectCode`: every vertex is within extended distance {lean}`e` of exactly one
+element of {lean}`C`. -/
 theorem isPerfectCode_iff {e : ℕ} {C : Finset V} :
     G.IsPerfectCode e C ↔ ∀ x, ∃! c, c ∈ C ∧ G.edist c x ≤ e :=
   Iff.rfl
 
-/-- **Sphere packing in a distance-regular graph.** An `e`-perfect code `C` of a distance-regular
-graph with sphere sizes `k_i` has `|C| ∑_(i ≤ e) k_i = |V|`. -/
+/-- *Sphere packing in a distance-regular graph.* An {lean}`e`-perfect code {lean}`C` of a
+distance-regular graph with sphere sizes $`k_i` has $`|C| \sum_{i \le e} k_i = |V|`. -/
 theorem IsDistanceRegular.card_mul_sum_sphereCount [Fintype V] [DecidableRel G.Adj]
     (hG : G.IsDistanceRegular) {e : ℕ} {C : Finset V} (hC : G.IsPerfectCode e C) :
     #C * ∑ i ∈ range (e + 1), G.sphereCount i = Fintype.card V := by
@@ -89,22 +98,23 @@ theorem IsDistanceRegular.card_mul_sum_sphereCount [Fintype V] [DecidableRel G.A
     (fun c _ ↦ hball c) fun x _ ↦ card_eq_one_iff_existsUnique.2 (by
       simpa only [mem_bipartiteBelow] using hC x)
 
-/-- On a graph of finite extended diameter, an `e`-perfect code is exactly a `{0, …, e}`-perfect
-set of the distance classes `distRel`, with `{0, …, e}` read in `Fin (G.diam + 1)`. -/
+/-- On a graph of finite extended diameter, an {lean}`e`-perfect code is exactly a
+$`\{0, \ldots, e\}`-perfect set of the distance classes {name}`distRel`, with $`\{0, \ldots, e\}`
+read in {lean}`Fin (G.diam + 1)`. -/
 theorem isPerfectCode_iff_isPerfectSet_distRel (hG : G.ediam ≠ ⊤) {e : ℕ} {C : Finset V} :
     G.IsPerfectCode e C ↔ IsPerfectSet G.distRel {i | (i : ℕ) ≤ e} C := by
   simp only [isPerfectCode_iff, isPerfectSet_iff, mem_filter_univ,
     edist_le_iff_val_distRel_le hG]
 
-/-- **Perfect codes in distance-regular graphs.** In a distance-regular graph an `e`-perfect code
-is exactly a `{0, …, e}`-perfect set of the distance scheme `distRel`. -/
+/-- *Perfect codes in distance-regular graphs.* In a distance-regular graph an {lean}`e`-perfect
+code is exactly a $`\{0, \ldots, e\}`-perfect set of the distance scheme {name}`distRel`. -/
 theorem IsDistanceRegular.isPerfectCode_iff [Fintype V] [DecidableRel G.Adj]
     (hG : G.IsDistanceRegular) {e : ℕ} {C : Finset V} :
     G.IsPerfectCode e C ↔ IsPerfectSet G.distRel {i | (i : ℕ) ≤ e} C :=
   isPerfectCode_iff_isPerfectSet_distRel hG.ediam_ne_top
 
-/-- When `e` is at least the diameter, an `e`-perfect code of a nonempty graph of finite extended
-diameter is a single vertex: every vertex is within distance `e` of every other. -/
+/-- When {lean}`e` is at least the diameter, an {lean}`e`-perfect code of a nonempty graph of finite
+extended diameter is a single vertex: every vertex is within distance {lean}`e` of every other. -/
 theorem IsPerfectCode.card_eq_one_of_diam_le [Nonempty V] (hG : G.ediam ≠ ⊤) {e : ℕ}
     (he : G.diam ≤ e) {C : Finset V} (hC : G.IsPerfectCode e C) : #C = 1 := by
   obtain ⟨c, ⟨hc, -⟩, huniq⟩ := isPerfectCode_iff.1 hC (Classical.arbitrary V)

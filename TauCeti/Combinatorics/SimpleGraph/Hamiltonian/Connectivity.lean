@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Toughness
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 import Mathlib.SetTheory.Cardinal.NatCard
 
+set_option doc.verso true
+
 /-!
 # Vertex connectivity from Hamiltonicity
 
@@ -24,7 +26,7 @@ three-vertex-connected.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Exercise 4.2.1 (a).
 -/
 

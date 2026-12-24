@@ -11,35 +11,39 @@ public import TauCeti.Combinatorics.SimpleGraph.Threshold
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Complement
 import TauCeti.Combinatorics.SimpleGraph.Spectrum.Sum
 import TauCeti.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian spectrum of a threshold graph
 
-The Laplacian eigenvalues `ν₁ ≥ ⋯ ≥ νₙ` of a threshold graph are its conjugate degrees:
-`νⱼ = d*ⱼ`, the number of vertices of degree at least `j` (Merris). In the indexing of
-`SimpleGraph.lapEigenvalues`, which starts at `0`, this reads
-`G.lapEigenvalues j = G.conjDegree (j + 1)`.
+The Laplacian eigenvalues $`\nu_1 \ge \cdots \ge \nu_n` of a threshold graph are its conjugate
+degrees: $`\nu_j = d^*_j`, the number of vertices of degree at least $`j` (Merris). In the indexing
+of {name}`SimpleGraph.lapEigenvalues`, which starts at $`0`, this reads
+$`\operatorname{lapEigenvalues}(G, j) = \operatorname{conjDegree}(G, j + 1)`.
 
-The proof is by induction on the number of vertices. A threshold graph has a vertex `x` that is
-isolated or dominating (`SimpleGraph.IsThreshold.exists_isolated_or_universal`), and deleting it
-leaves a threshold graph. If `x` is isolated, both the Laplacian spectrum
-(`SimpleGraph.lapSpectrum_eq_cons_of_isIsolated`) and the list of conjugate degrees
-(`SimpleGraph.conjDegree_induce_compl_singleton_of_isIsolated`) gain a final `0`, and the sorted
-eigenvalues are read off the spectrum (`SimpleGraph.lapEigenvalues_eq_of_lapSpectrum_eq`). If `x`
-is dominating, it is isolated in the complement, which is again a threshold graph; the Laplacian
-eigenvalues (`SimpleGraph.lapEigenvalues_compl`) and the conjugate degrees
-(`SimpleGraph.conjDegree_compl_add`) of the complement are obtained from those of `G` by the same
-rule `k ↦ n - k` with the order reversed.
+The proof is by induction on the number of vertices. A threshold graph has a vertex $`x` that is
+isolated or dominating ({name}`SimpleGraph.IsThreshold.exists_isolated_or_universal`), and deleting
+it leaves a threshold graph. If $`x` is isolated, both the Laplacian spectrum
+({name}`SimpleGraph.lapSpectrum_eq_cons_of_isIsolated`) and the list of conjugate degrees
+({name}`SimpleGraph.conjDegree_induce_compl_singleton_of_isIsolated`) gain a final $`0`, and the
+sorted eigenvalues are read off the spectrum
+({name}`SimpleGraph.lapEigenvalues_eq_of_lapSpectrum_eq`). If $`x` is dominating, it is isolated in
+the complement, which is again a threshold graph; the Laplacian eigenvalues
+({name}`SimpleGraph.lapEigenvalues_compl`) and the conjugate degrees
+({name}`SimpleGraph.conjDegree_compl_add`) of the complement are obtained from those of $`G` by the
+same rule $`k \mapsto n - k` with the order reversed.
 
 ## Main results
 
-* `SimpleGraph.IsThreshold.lapEigenvalues_eq`: `νⱼ = d*ⱼ` for a threshold graph.
+* {forward}`SimpleGraph.IsThreshold.lapEigenvalues_eq`: $`\nu_j = d^*_j` for a threshold graph.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext, 2012,
   Proposition 3.11.1, p. 53.
-* R. Merris, *Degree maximal graphs are Laplacian integral*, Linear Algebra Appl. 199 (1994),
+* R. Merris, _Degree maximal graphs are Laplacian integral_, Linear Algebra Appl. 199 (1994),
   381–389.
 
 The proofs were written with AI assistance (Claude).
@@ -55,8 +59,8 @@ universe u
 
 variable {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- Adding an isolated vertex `x` to a graph whose Laplacian eigenvalues are its conjugate
-degrees gives a graph with the same property: both lists gain a final `0`. -/
+/-- Adding an isolated vertex {lean}`x` to a graph whose Laplacian eigenvalues are its conjugate
+degrees gives a graph with the same property: both lists gain a final $`0`. -/
 private theorem lapEigenvalues_eq_conjDegree_of_isIsolated {x : V} (hx : G.IsIsolated x)
     (h : ∀ j, (G.induce {x}ᶜ).lapEigenvalues j = (G.induce {x}ᶜ).conjDegree (j + 1))
     (j : Fin (Fintype.card V)) : G.lapEigenvalues j = G.conjDegree (j + 1) := by
@@ -73,8 +77,8 @@ private theorem lapEigenvalues_eq_conjDegree_of_isIsolated {x : V} (hx : G.IsIso
   refine Multiset.map_congr rfl fun k _ ↦ ?_
   rw [h, G.conjDegree_induce_compl_singleton_of_isIsolated hx]
 
-/-- If the Laplacian eigenvalues of `Gᶜ` are its conjugate degrees, so are those of `G`: both lists
-transform by `k ↦ n - k` with the order reversed. -/
+/-- If the Laplacian eigenvalues of $`G^c` are its conjugate degrees, so are those of {lean}`G`:
+both lists transform by $`k \mapsto n - k` with the order reversed. -/
 private theorem lapEigenvalues_eq_conjDegree_of_compl
     (h : ∀ i, Gᶜ.lapEigenvalues i = Gᶜ.conjDegree (i + 1)) (j : Fin (Fintype.card V)) :
     G.lapEigenvalues j = G.conjDegree (j + 1) := by
@@ -89,9 +93,9 @@ private theorem lapEigenvalues_eq_conjDegree_of_compl
   · rw [G.lapEigenvalues_eq_zero_of_add_one_eq (by omega),
       G.conjDegree_eq_zero_of_card_le (by omega), Nat.cast_zero]
 
-/-- The theorem `SimpleGraph.IsThreshold.lapEigenvalues_eq`, by induction on the number `n` of
-vertices: a threshold graph has an isolated vertex, or a dominating vertex, which is isolated in
-the complement. -/
+/-- The theorem {forward}`SimpleGraph.IsThreshold.lapEigenvalues_eq`, by induction on the number
+{lean}`n` of vertices: a threshold graph has an isolated vertex, or a dominating vertex, which is
+isolated in the complement. -/
 private theorem lapEigenvalues_eq_conjDegree_of_card_eq (n : ℕ) :
     ∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],
       Fintype.card V = n → G.IsThreshold →
@@ -115,9 +119,9 @@ private theorem lapEigenvalues_eq_conjDegree_of_card_eq (n : ℕ) :
           (isIsolated_compl_iff_isUniversal.2 fun y hxy ↦ hx y (mem_univ y) hxy.symm)
           (ih _ hcard (hG.compl.induce _)))
 
-/-- **Merris's theorem.** The Laplacian eigenvalues of a threshold graph are its conjugate degrees:
-`νⱼ = d*ⱼ` for every `j`, where `ν₁ ≥ ⋯ ≥ νₙ` and `d*ⱼ` is the number of vertices of degree at
-least `j` (here at the index `j - 1`). -/
+/-- *Merris's theorem.* The Laplacian eigenvalues of a threshold graph are its conjugate degrees:
+$`\nu_j = d^*_j` for every {lean}`j`, where $`\nu_1 \ge \cdots \ge \nu_n` and $`d^*_j` is the number
+of vertices of degree at least {lean}`j` (here at the index $`j - 1`). -/
 theorem IsThreshold.lapEigenvalues_eq (hG : G.IsThreshold) (j : Fin (Fintype.card V)) :
     G.lapEigenvalues j = G.conjDegree (j.val + 1) :=
   lapEigenvalues_eq_conjDegree_of_card_eq _ G rfl hG j

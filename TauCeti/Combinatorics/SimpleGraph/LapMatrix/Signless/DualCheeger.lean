@@ -9,62 +9,67 @@ public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Signless.Basic
 import TauCeti.Algebra.Order.Ring.Abs
 import TauCeti.Basic.Real.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual Cheeger inequality
 
-For a finite simple graph `G` with degree matrix `D` and adjacency matrix `A`, the *signless
-bottom* `σ(G)` is the infimum of the signless Rayleigh quotient `xᵀ (D + A) x / xᵀ D x` over the
-real vectors with `xᵀ D x > 0`, and the *bipartiteness ratio* `β(G)` is the infimum, over the
-vectors `y` with entries in `{-1, 0, 1}` and `∑ᵥ d(v) |y v| > 0`, of
-`∑_{uv ∈ E} |y u + y v| / ∑ᵥ d(v) |y v|`. Writing `y` as a set `S = {y ≠ 0}` split into
-`{y = 1}` and `{y = -1}`, the numerator counts twice each edge inside one part and once each edge
-leaving `S`, so `β(G)` is small when `G` has a set of vertices that is nearly bipartite and has few
-edges leaving it. Isolated vertices contribute to neither side of either quotient, and without
-edges both quantities are `0`.
+For a finite simple graph $`G` with degree matrix $`D` and adjacency matrix $`A`, the *signless
+bottom* $`\sigma(G)` is the infimum of the signless Rayleigh quotient $`x^T (D + A) x / x^T D x`
+over the real vectors with $`x^T D x > 0`, and the _bipartiteness ratio_ $`\beta(G)` is the infimum,
+over the vectors $`y` with entries in $`\{-1, 0, 1\}` and $`\sum_v d(v) |y(v)| > 0`, of
+$`\sum_{uv \in E} |y(u) + y(v)| / \sum_v d(v) |y(v)|`. Writing $`y` as a set $`S = \{y \ne 0\}`
+split into $`\{y = 1\}` and $`\{y = -1\}`, the numerator counts twice each edge inside one part and
+once each edge leaving $`S`, so $`\beta(G)` is small when $`G` has a set of vertices that is nearly
+bipartite and has few edges leaving it. Isolated vertices contribute to neither side of either
+quotient, and without edges both quantities are $`0`.
 
-The *dual Cheeger inequality* of Trevisan bounds each quantity by the other:
-`σ(G) / 2 ≤ β(G) ≤ √(2 σ(G))`. In particular `σ(G) = 0` exactly when `β(G) = 0`.
+The _dual Cheeger inequality_ of Trevisan bounds each quantity by the other:
+$`\sigma(G) / 2 \le \beta(G) \le \sqrt{2 \sigma(G)}`. In particular $`\sigma(G) = 0` exactly when
+$`\beta(G) = 0`.
 
 ## Main definitions
 
-* `SimpleGraph.signlessBottom`: the bottom `σ(G)` of the signless Rayleigh quotient.
-* `SimpleGraph.bipartitenessRatio`: the bipartiteness ratio `β(G)`.
+* {forward}`SimpleGraph.signlessBottom`: the bottom $`\sigma(G)` of the signless Rayleigh quotient.
+* {forward}`SimpleGraph.bipartitenessRatio`: the bipartiteness ratio $`\beta(G)`.
 
 ## Main results
 
-* `SimpleGraph.signlessBottom_nonneg`, `SimpleGraph.bipartitenessRatio_nonneg`: both are
-  nonnegative.
-* `SimpleGraph.signlessBottom_le_div`, `SimpleGraph.signlessBottom_mul_le`,
-  `SimpleGraph.le_signlessBottom`: `σ(G)` is the largest `c` with `c xᵀ D x ≤ xᵀ (D + A) x` for
-  all real vectors `x`, for a graph with an edge.
-* `SimpleGraph.bipartitenessRatio_mul_le`, `SimpleGraph.le_bipartitenessRatio`: `β(G)` is the
-  largest `c` with `2 c ∑ᵥ d(v) |y v| ≤ ∑_{u ~ v} |y u + y v|` (the sum running over the ordered
-  pairs of adjacent vertices) for all `y` with entries in `{-1, 0, 1}`, for a graph with an edge;
-  the bound then holds for every real vector, so `β(G)` is also the infimum of its ratio over
-  all real vectors (`SimpleGraph.bipartitenessRatio_le_div`).
-* `SimpleGraph.signlessBottom_bot`, `SimpleGraph.bipartitenessRatio_bot`: both are `0` for the
-  graph without edges.
-* `SimpleGraph.signlessBottom_div_two_le_bipartitenessRatio`: the dual Cheeger inequality
-  `σ(G) / 2 ≤ β(G) ≤ √(2 σ(G))`.
+* {forward}`SimpleGraph.signlessBottom_nonneg`, {forward}`SimpleGraph.bipartitenessRatio_nonneg`:
+  both are nonnegative.
+* {forward}`SimpleGraph.signlessBottom_le_div`, {forward}`SimpleGraph.signlessBottom_mul_le`,
+  {forward}`SimpleGraph.le_signlessBottom`: $`\sigma(G)` is the largest $`c` with
+  $`c x^T D x \le x^T (D + A) x` for all real vectors $`x`, for a graph with an edge.
+* {forward}`SimpleGraph.bipartitenessRatio_mul_le`, {forward}`SimpleGraph.le_bipartitenessRatio`:
+  $`\beta(G)` is the largest $`c` with $`2 c \sum_v d(v) |y(v)| \le \sum_{u \sim v} |y(u) + y(v)|`
+  (the sum running over the ordered pairs of adjacent vertices) for all $`y` with entries in
+  $`\{-1, 0, 1\}`, for a graph with an edge; the bound then holds for every real vector, so
+  $`\beta(G)` is also the infimum of its ratio over all real vectors
+  ({forward}`SimpleGraph.bipartitenessRatio_le_div`).
+* {forward}`SimpleGraph.signlessBottom_bot`, {forward}`SimpleGraph.bipartitenessRatio_bot`: both are
+  $`0` for the graph without edges.
+* {forward}`SimpleGraph.signlessBottom_div_two_le_bipartitenessRatio`: the dual Cheeger inequality
+  $`\sigma(G) / 2 \le \beta(G) \le \sqrt{2 \sigma(G)}`.
 
 ## Implementation notes
 
-The lower bound holds since a vector with entries in `{-1, 0, 1}` is admissible for `σ(G)`. For
-the upper bound, Trevisan rounds a vector `x` at a random threshold. We replace the random
-threshold by a discrete co-area argument: peeling off the smallest nonzero value of `|z|` shows
-`2 β(G) ∑ᵥ d(v) |z v| ≤ ∑_{u ~ v} |z u + z v|` for every real vector `z`. This peeling induction
-follows the co-area proof of the weighted Cheeger inequality,
-`TauCeti.WeightedGraph.two_mul_cheegerConstant_mul_sum_le_sum_sum_mul_abs_sub`, adapted from the
-positive values of a vector to `|z|` and sign vectors. Applied to
-`z v = x v |x v|`, together with `|z u + z v| ≤ |x u + x v| (|x u| + |x v|)` and the
-Cauchy–Schwarz inequality, it gives `β(G)² xᵀ D x ≤ 2 xᵀ (D + A) x`.
+The lower bound holds since a vector with entries in $`\{-1, 0, 1\}` is admissible for $`\sigma(G)`.
+For the upper bound, Trevisan rounds a vector $`x` at a random threshold. We replace the random
+threshold by a discrete co-area argument: peeling off the smallest nonzero value of $`|z|` shows
+$`2 \beta(G) \sum_v d(v) |z(v)| \le \sum_{u \sim v} |z(u) + z(v)|` for every real vector $`z`. This
+peeling induction follows the co-area proof of the weighted Cheeger inequality,
+{name (scope := "TauCeti.Combinatorics.WeightedGraph.Cheeger")}`TauCeti.WeightedGraph.two_mul_cheegerConstant_mul_sum_le_sum_sum_mul_abs_sub`,
+adapted from the positive values of a vector to $`|z|` and sign vectors. Applied to
+$`z(v) = x(v) |x(v)|`, together with $`|z u + z v| \le |x u + x v| (|x u| + |x v|)` and the
+Cauchy–Schwarz inequality, it gives $`\beta(G)^2 x^T D x \le 2 x^T (D + A) x`.
 
 ## References
 
-* L. Trevisan, *Lecture Notes on Graph Partitioning, Expanders and Spectral Methods*,
+* L. Trevisan, _Lecture Notes on Graph Partitioning, Expanders and Spectral Methods_,
   §6.1 and Lemma 6.1, pp. 28–31.
-* L. Trevisan, *Max cut and the smallest eigenvalue*, SIAM J. Comput. 41 (2012), 1769–1786;
+* L. Trevisan, _Max cut and the smallest eigenvalue_, SIAM J. Comput. 41 (2012), 1769–1786;
   arXiv:0806.1978, Lemma 3 and §5.
 -/
 
@@ -78,16 +83,16 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 /-! ### The signless bottom -/
 
-/-- The bottom `σ(G)` of the signless Rayleigh quotient: the infimum of
-`xᵀ (D + A) x / xᵀ D x` over the real vectors with `xᵀ D x > 0`, where `D` is the degree matrix
-and `D + A = G.signlessLapMatrix ℝ` the signless Laplacian; `0` for a graph without edges, where
-no such vector exists. -/
+/-- The bottom $`\sigma(G)` of the signless Rayleigh quotient: the infimum of
+$`x^T (D + A) x / x^T D x` over the real vectors with $`x^T D x > 0`, where $`D` is the degree
+matrix and $`D + A` = {lean}`G.signlessLapMatrix ℝ` the signless Laplacian; $`0` for a graph without
+edges, where no such vector exists. -/
 noncomputable def signlessBottom : ℝ :=
   ⨅ x : {x : V → ℝ // 0 < x ⬝ᵥ (G.degMatrix ℝ *ᵥ x)},
     (x : V → ℝ) ⬝ᵥ (G.signlessLapMatrix ℝ *ᵥ (x : V → ℝ)) /
       (x : V → ℝ) ⬝ᵥ (G.degMatrix ℝ *ᵥ (x : V → ℝ))
 
-/-- The defining formula of `SimpleGraph.signlessBottom`. -/
+/-- The defining formula of {name}`SimpleGraph.signlessBottom`. -/
 theorem signlessBottom_def : G.signlessBottom =
     ⨅ x : {x : V → ℝ // 0 < x ⬝ᵥ (G.degMatrix ℝ *ᵥ x)},
       (x : V → ℝ) ⬝ᵥ (G.signlessLapMatrix ℝ *ᵥ (x : V → ℝ)) /
@@ -108,8 +113,8 @@ theorem signlessBottom_nonneg : 0 ≤ G.signlessBottom := by
   rw [signlessBottom_def]
   exact Real.sInf_nonneg G.zero_mem_lowerBounds_range_signlessQuotient
 
-/-- The signless bottom is at most the signless Rayleigh quotient of every vector `x` with
-`xᵀ D x > 0`. -/
+/-- The signless bottom is at most the signless Rayleigh quotient of every vector {lean}`x` with
+$`x^T D x > 0`. -/
 theorem signlessBottom_le_div (x : V → ℝ) (hx : 0 < x ⬝ᵥ (G.degMatrix ℝ *ᵥ x)) :
     G.signlessBottom ≤
       x ⬝ᵥ (G.signlessLapMatrix ℝ *ᵥ x) / x ⬝ᵥ (G.degMatrix ℝ *ᵥ x) := by
@@ -117,7 +122,7 @@ theorem signlessBottom_le_div (x : V → ℝ) (hx : 0 < x ⬝ᵥ (G.degMatrix �
   exact ciInf_le ⟨0, G.zero_mem_lowerBounds_range_signlessQuotient⟩
     (⟨x, hx⟩ : {x : V → ℝ // 0 < x ⬝ᵥ (G.degMatrix ℝ *ᵥ x)})
 
-/-- Every real vector `x` satisfies `σ(G) xᵀ D x ≤ xᵀ (D + A) x`. -/
+/-- Every real vector {lean}`x` satisfies $`\sigma(G) x^T D x \le x^T (D + A) x`. -/
 theorem signlessBottom_mul_le (x : V → ℝ) :
     G.signlessBottom * x ⬝ᵥ (G.degMatrix ℝ *ᵥ x) ≤ x ⬝ᵥ (G.signlessLapMatrix ℝ *ᵥ x) := by
   rcases (G.dotProduct_mulVec_degMatrix_nonneg x).eq_or_lt with h | h
@@ -126,8 +131,8 @@ theorem signlessBottom_mul_le (x : V → ℝ) :
   · exact (le_div_iff₀ h).1 (G.signlessBottom_le_div x h)
 
 variable {G} in
-/-- For a graph with an edge, every `c` with `c xᵀ D x ≤ xᵀ (D + A) x` for all real vectors `x` is
-at most the signless bottom. -/
+/-- For a graph with an edge, every {lean}`c` with $`c x^T D x \le x^T (D + A) x` for all real
+vectors $`x` is at most the signless bottom. -/
 theorem le_signlessBottom (hG : G ≠ ⊥) {c : ℝ}
     (h : ∀ x : V → ℝ, c * x ⬝ᵥ (G.degMatrix ℝ *ᵥ x) ≤ x ⬝ᵥ (G.signlessLapMatrix ℝ *ᵥ x)) :
     c ≤ G.signlessBottom := by
@@ -136,7 +141,7 @@ theorem le_signlessBottom (hG : G ≠ ⊥) {c : ℝ}
   rw [signlessBottom_def]
   exact le_ciInf fun x ↦ (le_div_iff₀ x.property).2 (h x)
 
-/-- The signless bottom of the graph without edges is `0`. -/
+/-- The signless bottom of the graph without edges is $`0`. -/
 @[simp]
 theorem signlessBottom_bot [DecidableRel (⊥ : SimpleGraph V).Adj] :
     (⊥ : SimpleGraph V).signlessBottom = 0 := by
@@ -148,16 +153,17 @@ theorem signlessBottom_bot [DecidableRel (⊥ : SimpleGraph V).Adj] :
 /-! ### The bipartiteness ratio -/
 
 omit [DecidableEq V] in
-/-- The bipartiteness ratio `β(G)`: the infimum, over the vectors `y` with entries in
-`{-1, 0, 1}` and `∑ v, deg v |y v| > 0`, of `∑_{uv ∈ E} |y u + y v| / ∑ v, deg v |y v|`; the sum
-over edges is half the sum over ordered adjacent pairs. It is `0` for a graph without edges. -/
+/-- The bipartiteness ratio $`\beta(G)`: the infimum, over the vectors $`y` with entries in
+$`\{-1, 0, 1\}` and $`\sum_v \deg(v) |y(v)| > 0`, of
+$`\sum_{uv \in E} |y(u) + y(v)| / \sum_v \deg(v) |y(v)|`; the sum over edges is half the sum over
+ordered adjacent pairs. It is $`0` for a graph without edges. -/
 noncomputable def bipartitenessRatio : ℝ :=
   ⨅ y : {y : V → ℝ // (∀ v, y v = -1 ∨ y v = 0 ∨ y v = 1) ∧ 0 < ∑ v, (G.degree v : ℝ) * |y v|},
     (∑ u, ∑ v, if G.Adj u v then |(y : V → ℝ) u + (y : V → ℝ) v| else 0) /
       (2 * ∑ v, (G.degree v : ℝ) * |(y : V → ℝ) v|)
 
 omit [DecidableEq V] in
-/-- The defining formula of `SimpleGraph.bipartitenessRatio`. -/
+/-- The defining formula of {name}`SimpleGraph.bipartitenessRatio`. -/
 theorem bipartitenessRatio_def : G.bipartitenessRatio =
     ⨅ y : {y : V → ℝ //
         (∀ v, y v = -1 ∨ y v = 0 ∨ y v = 1) ∧ 0 < ∑ v, (G.degree v : ℝ) * |y v|},
@@ -191,9 +197,9 @@ theorem bipartitenessRatio_nonneg : 0 ≤ G.bipartitenessRatio := by
   exact Real.sInf_nonneg G.zero_mem_lowerBounds_range_bipartitenessQuotient
 
 omit [DecidableEq V] in
-/-- The bound `2 β(G) ∑ v, deg v |y v| ≤ ∑_{u ~ v} |y u + y v|` for the sign vector
-`y = sign ∘ z` of a real vector `z`, whose entries lie in `{-1, 0, 1}`;
-`SimpleGraph.bipartitenessRatio_mul_le` extends it to all real vectors. -/
+/-- The bound $`2 \beta(G) \sum_v \deg(v) |y(v)| \le \sum_{u \sim v} |y(u) + y(v)|` for the sign
+vector $`y = \operatorname{sign} \circ z` of a real vector {lean}`z`, whose entries lie in
+$`\{-1, 0, 1\}`; {forward}`SimpleGraph.bipartitenessRatio_mul_le` extends it to all real vectors. -/
 private theorem bipartitenessRatio_mul_le_sign (z : V → ℝ) :
     G.bipartitenessRatio * (2 * ∑ v, (G.degree v : ℝ) * |Real.sign (z v)|) ≤
       ∑ u, ∑ v, if G.Adj u v then |Real.sign (z u) + Real.sign (z v)| else 0 := by
@@ -210,8 +216,9 @@ private theorem bipartitenessRatio_mul_le_sign (z : V → ℝ) :
 
 omit [DecidableEq V] in
 variable {G} in
-/-- For a graph with an edge, every `c` with `2 c ∑ v, deg v |y v| ≤ ∑_{u ~ v} |y u + y v|` for
-all vectors `y` with entries in `{-1, 0, 1}` is at most the bipartiteness ratio. -/
+/-- For a graph with an edge, every {lean}`c` with
+$`2 c \sum_v \deg(v) |y(v)| \le \sum_{u \sim v} |y(u) + y(v)|` for all vectors $`y` with entries in
+$`\{-1, 0, 1\}` is at most the bipartiteness ratio. -/
 theorem le_bipartitenessRatio (hG : G ≠ ⊥) {c : ℝ}
     (h : ∀ y : V → ℝ, (∀ v, y v = -1 ∨ y v = 0 ∨ y v = 1) →
       c * (2 * ∑ v, (G.degree v : ℝ) * |y v|) ≤
@@ -226,7 +233,7 @@ theorem le_bipartitenessRatio (hG : G ≠ ⊥) {c : ℝ}
   exact le_ciInf fun y ↦ (le_div_iff₀ (mul_pos two_pos y.property.2)).2 (h y y.property.1)
 
 omit [DecidableEq V] in
-/-- The bipartiteness ratio of the graph without edges is `0`. -/
+/-- The bipartiteness ratio of the graph without edges is $`0`. -/
 @[simp]
 theorem bipartitenessRatio_bot [DecidableRel (⊥ : SimpleGraph V).Adj] :
     (⊥ : SimpleGraph V).bipartitenessRatio = 0 := by
@@ -237,10 +244,10 @@ theorem bipartitenessRatio_bot [DecidableRel (⊥ : SimpleGraph V).Adj] :
   exact Real.iInf_of_isEmpty _
 
 omit [DecidableEq V] in
-/-- **The co-area bound for the bipartiteness ratio.** Every real vector `z` satisfies
-`2 β(G) ∑ v, deg v |z v| ≤ ∑_{u ~ v} |z u + z v|`, the sum running over the ordered pairs of
-adjacent vertices. Thus `β(G)` is also the infimum of this ratio over all real vectors with
-`∑ v, deg v |z v| > 0`. -/
+/-- *The co-area bound for the bipartiteness ratio.* Every real vector {lean}`z` satisfies
+$`2 \beta(G) \sum_v \deg(v) |z(v)| \le \sum_{u \sim v} |z(u) + z(v)|`, the sum running over the
+ordered pairs of adjacent vertices. Thus $`\beta(G)` is also the infimum of this ratio over all real
+vectors with $`\sum_v \deg(v) |z(v)| > 0`. -/
 theorem bipartitenessRatio_mul_le (z : V → ℝ) :
     G.bipartitenessRatio * (2 * ∑ v, (G.degree v : ℝ) * |z v|) ≤
       ∑ u, ∑ v, if G.Adj u v then |z u + z v| else 0 := by
@@ -286,9 +293,9 @@ theorem bipartitenessRatio_mul_le (z : V → ℝ) :
   linear_combination hIH + m * hs
 
 omit [DecidableEq V] in
-/-- The bipartiteness ratio is at most `∑_{u ~ v} |z u + z v| / (2 ∑ v, deg v |z v|)` for every
-real vector `z` with `∑ v, deg v |z v| > 0`; for `z` with entries in `{-1, 0, 1}` this is the
-ratio in the definition. -/
+/-- The bipartiteness ratio is at most $`\sum_{u \sim v} |z(u) + z(v)| / (2 \sum_v \deg(v) |z(v)|)`
+for every real vector {lean}`z` with $`\sum_v \deg(v) |z(v)| > 0`; for {lean}`z` with entries in
+$`\{-1, 0, 1\}` this is the ratio in the definition. -/
 theorem bipartitenessRatio_le_div (z : V → ℝ) (hpos : 0 < ∑ v, (G.degree v : ℝ) * |z v|) :
     G.bipartitenessRatio ≤
       (∑ u, ∑ v, if G.Adj u v then |z u + z v| else 0) / (2 * ∑ v, (G.degree v : ℝ) * |z v|) :=
@@ -296,8 +303,8 @@ theorem bipartitenessRatio_le_div (z : V → ℝ) (hpos : 0 < ∑ v, (G.degree v
 
 /-! ### The dual Cheeger inequality -/
 
-/-- The upper bound of the dual Cheeger inequality in squared form: every real vector `x`
-satisfies `β(G)² xᵀ D x ≤ 2 xᵀ (D + A) x`. -/
+/-- The upper bound of the dual Cheeger inequality in squared form: every real vector {lean}`x`
+satisfies $`\beta(G)^2 x^T D x \le 2 x^T (D + A) x`. -/
 private theorem bipartitenessRatio_sq_mul_le (x : V → ℝ) :
     G.bipartitenessRatio ^ 2 * x ⬝ᵥ (G.degMatrix ℝ *ᵥ x) ≤
       2 * x ⬝ᵥ (G.signlessLapMatrix ℝ *ᵥ x) := by
@@ -338,9 +345,10 @@ private theorem bipartitenessRatio_sq_mul_le (x : V → ℝ) :
   refine le_of_mul_le_mul_right ?_ hD
   nlinarith [hsq.trans hCS]
 
-/-- **The dual Cheeger inequality** (Trevisan). The signless bottom `σ(G)` and the bipartiteness
-ratio `β(G)` of a finite simple graph satisfy `σ(G) / 2 ≤ β(G) ≤ √(2 σ(G))`. Without edges all
-three quantities are `0`. -/
+/-- *The dual Cheeger inequality* (Trevisan). The signless bottom $`\sigma(G)` and the bipartiteness
+ratio $`\beta(G)` of a finite simple graph satisfy
+$`\sigma(G) / 2 \le \beta(G) \le \sqrt{2 \sigma(G)}`. Without edges all three quantities are $`0`.
+-/
 theorem signlessBottom_div_two_le_bipartitenessRatio :
     G.signlessBottom / 2 ≤ G.bipartitenessRatio ∧
       G.bipartitenessRatio ≤ Real.sqrt (2 * G.signlessBottom) := by

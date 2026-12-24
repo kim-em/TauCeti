@@ -12,40 +12,43 @@ import TauCeti.Combinatorics.SimpleGraph.Coloring.Constructions
 import TauCeti.Combinatorics.SimpleGraph.Coloring.IndepNum
 import TauCeti.Combinatorics.SimpleGraph.Perfect.Replicate
 import Mathlib.Combinatorics.SimpleGraph.Finsubgraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The perfect graph theorem
 
-Lovász's perfect graph theorem (`SimpleGraph.isPerfect_compl_iff`) says that the complement of a
-graph `G` is perfect exactly when `G` is perfect.
+Lovász's perfect graph theorem ({forward}`SimpleGraph.isPerfect_compl_iff`) says that the complement
+of a graph $`G` is perfect exactly when $`G` is perfect.
 
-The subgraph of `Gᶜ` induced on a set `s` is the complement of the subgraph of `G` induced on
-`s`, so it suffices to cover a finite perfect graph `G` by `α(G)` cliques, where `α(G)` is the
-independence number. The empty graph needs zero cliques. A nonempty finite perfect graph has a
-clique that meets every independent set with `α(G)` vertices
-(`SimpleGraph.IsPerfect.exists_isClique_forall_isNIndepSet_indepNum_not_disjoint`). The removal
-of this clique lowers the independence number, and induction gives the cover. The clique comes
-from the replication lemma in the form `SimpleGraph.IsPerfect.compl_comap_compl`: replacing the
-vertices of a perfect graph by cliques gives a perfect graph.
+The subgraph of $`G^c` induced on a set $`s` is the complement of the subgraph of $`G` induced on
+$`s`, so it suffices to cover a finite perfect graph $`G` by $`\alpha(G)` cliques, where
+$`\alpha(G)` is the independence number. The empty graph needs zero cliques. A nonempty finite
+perfect graph has a clique that meets every independent set with $`\alpha(G)` vertices
+({forward}`SimpleGraph.IsPerfect.exists_isClique_forall_isNIndepSet_indepNum_not_disjoint`). The
+removal of this clique lowers the independence number, and induction gives the cover. The clique
+comes from the replication lemma in the form {name}`SimpleGraph.IsPerfect.compl_comap_compl`:
+replacing the vertices of a perfect graph by cliques gives a perfect graph.
 
 ## Main statements
 
-* `SimpleGraph.IsPerfect.exists_isClique_forall_isNIndepSet_indepNum_not_disjoint`: a nonempty
-  finite perfect graph has a clique that meets every independent set with as many vertices as the
-  independence number.
-* `SimpleGraph.IsPerfect.colorable_compl_indepNum`: the complement of a finite perfect graph can be
-  coloured with as many colours as the independence number of the graph.
-* `SimpleGraph.isPerfect_compl_iff`: the perfect graph theorem.
+* {forward}`SimpleGraph.IsPerfect.exists_isClique_forall_isNIndepSet_indepNum_not_disjoint`: a
+  nonempty finite perfect graph has a clique that meets every independent set with as many vertices
+  as the independence number.
+* {forward}`SimpleGraph.IsPerfect.colorable_compl_indepNum`: the complement of a finite perfect
+  graph can be coloured with as many colours as the independence number of the graph.
+* {forward}`SimpleGraph.isPerfect_compl_iff`: the perfect graph theorem.
 
 ## References
 
-* L. Lovász, *Normal hypergraphs and the perfect graph conjecture*, Discrete Math. **2** (1972),
+* L. Lovász, _Normal hypergraphs and the perfect graph conjecture_, Discrete Math. *2* (1972),
   253–267.
-* R. Diestel, *Graph Theory*, sixth edition, Graduate Texts in Mathematics 173, Springer, 2025,
+* R. Diestel, _Graph Theory_, sixth edition, Graduate Texts in Mathematics 173, Springer, 2025,
   Section 5.5, Theorem 5.5.4, p. 142. The notes to Chapter 5 say that this proof is taken from
   the chapter of M. Preissmann and A. Sebő below.
-* M. Preissmann, A. Sebő, *Some aspects of minimal imperfect graphs*, in J. L. Ramírez Alfonsín,
-  B. Reed (eds.), *Perfect Graphs*, Wiley, Chichester, 2001, pp. 185-214.
+* M. Preissmann, A. Sebő, _Some aspects of minimal imperfect graphs_, in J. L. Ramírez Alfonsín,
+  B. Reed (eds.), _Perfect Graphs_, Wiley, Chichester, 2001, pp. 185-214.
 -/
 
 public section
@@ -103,7 +106,8 @@ theorem IsPerfect.exists_isClique_forall_isNIndepSet_indepNum_not_disjoint [Fini
     obtain rfl : A' = A := congrArg Subtype.val hpA
     exact ⟨x, x.property, Finset.mem_image_of_mem f hp⟩
 
-/-- A finite perfect graph with independence number at most `n` is covered by `n` cliques. -/
+/-- A finite perfect graph with independence number at most {lean}`n` is covered by {lean}`n`
+cliques. -/
 private theorem IsPerfect.colorable_compl_of_indepNum_le [Finite V] (hG : G.IsPerfect) {n : ℕ}
     (hn : G.indepNum ≤ n) : Gᶜ.Colorable n := by
   induction n generalizing V with
@@ -131,8 +135,8 @@ private theorem IsPerfect.colorable_compl_of_indepNum_le [Finite V] (hG : G.IsPe
     rw [← induce_compl] at h
     exact ((isIndepSet_compl G).2 hK).colorable_succ h
 
-/-- The complement of a perfect graph without independent sets of `n + 1` vertices can be
-coloured with `n` colours. The graph can be infinite. -/
+/-- The complement of a perfect graph without independent sets of $`n + 1` vertices can be
+coloured with {lean}`n` colours. The graph can be infinite. -/
 theorem IsPerfect.colorable_compl_of_indepSetFree (hG : G.IsPerfect) {n : ℕ}
     (h : G.IndepSetFree (n + 1)) : Gᶜ.Colorable n := by
   -- each finite subgraph of the complement is coloured by the finite case, and compactness
@@ -151,7 +155,7 @@ theorem IsPerfect.colorable_compl_of_indepSetFree (hG : G.IsPerfect) {n : ℕ}
   exact Hom.comp hc.some ⟨id, fun h ↦ G'.adj_sub h⟩
 
 /-- The complement of a finite perfect graph can be coloured with as many colours as the
-independence number of the graph: a finite perfect graph is covered by `α(G)` cliques. -/
+independence number of the graph: a finite perfect graph is covered by $`\alpha(G)` cliques. -/
 theorem IsPerfect.colorable_compl_indepNum [Finite V] (hG : G.IsPerfect) :
     Gᶜ.Colorable G.indepNum :=
   hG.colorable_compl_of_indepNum_le le_rfl
@@ -162,7 +166,7 @@ theorem IsPerfect.compl (hG : G.IsPerfect) : Gᶜ.IsPerfect := by
   rw [induce_compl, cliqueNum_compl]
   exact (hG.induce _).colorable_compl_indepNum
 
-/-- *Lovász's perfect graph theorem*: the complement of a graph is perfect exactly when the graph
+/-- _Lovász's perfect graph theorem_: the complement of a graph is perfect exactly when the graph
 is perfect. -/
 @[simp]
 theorem isPerfect_compl_iff : Gᶜ.IsPerfect ↔ G.IsPerfect :=

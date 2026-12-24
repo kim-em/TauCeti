@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.List.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row bumping and its inverse
@@ -15,20 +18,20 @@ that entry to the next row. If there is no such entry, it appends the letter and
 The strict comparison is essential: repeated letters remain in the row, as required for
 semistandard tableaux with weakly increasing rows and strictly increasing columns.
 
-`TauCeti.rowBump` performs this local step on a list over any linearly ordered alphabet.
+{forward}`TauCeti.rowBump` performs this local step on a list over any linearly ordered alphabet.
 Its split characterization specifies both the changed row and the bumped letter. It preserves
 weak row order and the combined content of the row and the travelling letter.
 
 Reverse insertion replaces the rightmost entry strictly smaller than the incoming letter.
 This is the same operation on the reversed row over the order-dual alphabet.
-`TauCeti.reverseRowBump` exposes this step in the original row orientation.
+{forward}`TauCeti.reverseRowBump` exposes this step in the original row orientation.
 The recovery theorems prove both inverse directions for bumps in weakly increasing rows,
 including when a row has repeated entries. These local inverse steps are iterated along the
 bumping route in the Robinson--Schensted--Knuth correspondence.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), for row insertion and
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), for row insertion and
   reverse row insertion.
 -/
 
@@ -75,7 +78,8 @@ theorem rowBump_append (x : α) (before row : List α)
   | nil => simp
   | cons z before ih => simp_all
 
-/-- If the letter `x` bumps an entry of `row`, letters after the end of `row` are untouched. -/
+/-- If the letter {lean}`x` bumps an entry of {lean}`row`, letters after the end of {lean}`row` are
+untouched. -/
 theorem rowBump_append_of_snd_eq_some {x y : α} {row : List α} (h : (rowBump x row).2 = some y)
     (t : List α) : rowBump x (row ++ t) = ((rowBump x row).1 ++ t, some y) := by
   induction row with
@@ -99,8 +103,8 @@ theorem rowBump_of_forall_le (x : α) (row : List α) (h : ∀ z ∈ row, z ≤ 
     rowBump x row = (row ++ [x], none) := by
   simpa using rowBump_append x row [] h
 
-/-- The full characterization of a bump: a prefix at most `x` is followed by the first entry
-`y > x`, and only that entry is replaced. No ordering hypothesis on the row is needed. -/
+/-- The full characterization of a bump: a prefix at most {lean}`x` is followed by the first entry
+$`y > x`, and only that entry is replaced. No ordering hypothesis on the row is needed. -/
 theorem rowBump_eq_some_iff (x y : α) (row result : List α) :
     rowBump x row = (result, some y) ↔
       ∃ before after, row = before ++ y :: after ∧ result = before ++ x :: after ∧
@@ -135,8 +139,8 @@ theorem lt_of_rowBump_snd_eq_some {x y : α} {row : List α}
     (rowBump_eq_some_iff x y row (rowBump x row).1).mp (Prod.ext rfl h)
   exact hxy
 
-/-- **Bumping commutes with relabelling** by a map `f` such that, for every entry `z` of the row,
-the inserted letter satisfies `x < z` exactly when `f x < f z`. -/
+/-- *Bumping commutes with relabelling* by a map {lean}`f` such that, for every entry $`z` of the
+row, the inserted letter satisfies $`x < z` exactly when $`f(x) < f(z)`. -/
 theorem rowBump_map {β : Type*} [LinearOrder β] {f : α → β} {x : α} {row : List α}
     (h : ∀ z ∈ row, x < z ↔ f x < f z) :
     rowBump (f x) (row.map f) = ((rowBump x row).1.map f, (rowBump x row).2.map f) := by
@@ -150,8 +154,8 @@ theorem rowBump_map {β : Type*} [LinearOrder β] {f : α → β} {x : α} {row 
         ih fun z hz => h z (List.mem_cons_of_mem _ hz), rowBump_cons_of_le row (not_lt.mp hxy)]
       simp
 
-/-- Index form of a bump: it replaces the entry at some position `j` by `x`, where every earlier
-entry is at most `x` and the replaced entry is strictly greater. -/
+/-- Index form of a bump: it replaces the entry at some position $`j` by {lean}`x`, where every
+earlier entry is at most {lean}`x` and the replaced entry is strictly greater. -/
 theorem exists_set_of_rowBump_snd_eq_some {x y : α} {row : List α}
     (h : (rowBump x row).2 = some y) :
     ∃ j, ∃ hj : j < row.length, (rowBump x row).1 = row.set j x ∧ row[j] = y ∧
@@ -220,7 +224,7 @@ theorem rowBump_bumped_le_of_le {x x' y y' : α} {row : List α} (hrow : row.Sor
       ⟨fun z hz => (hle z hz).trans hxx', by simpa⟩)] at hsecond
   exact hrow.2.1.1 y' (mem_of_rowBump_snd_eq_some hsecond)
 
-/-- Inserting a strictly smaller letter after `x` always bumps a letter at most `x`.
+/-- Inserting a strictly smaller letter after {lean}`x` always bumps a letter at most {lean}`x`.
 No ordering hypothesis on the original row is needed. -/
 theorem exists_rowBump_snd_eq_some_le_of_lt {x x' : α} (hxx' : x' < x)
     (row : List α) :
@@ -237,7 +241,7 @@ theorem exists_rowBump_snd_eq_some_le_of_lt {x x' : α} (hxx' : x' < x)
       · simpa only [rowBump_cons_of_le _ (not_lt.mp hx'z)] using ih
 
 /-- Reverse insert a letter by replacing and returning the rightmost strictly smaller entry.
-If no entry is smaller, prepend the letter and return `none`. The row is returned in its
+If no entry is smaller, prepend the letter and return {name}`none`. The row is returned in its
 original orientation. -/
 def reverseRowBump (y : α) (row : List α) : List α × Option α :=
   let result := rowBump (α := OrderDual α) (OrderDual.toDual y) (row.reverse.map OrderDual.toDual)
@@ -287,8 +291,8 @@ theorem reverseRowBump_of_forall_le (y : α) (row : List α) (h : ∀ z ∈ row,
   rw [rowBump_of_forall_le _ _ hd]
   simp [List.map_reverse]
 
-/-- Reverse insertion replaces the rightmost entry `x < y`, passing a suffix of entries at
-least `y`. No ordering hypothesis on the row is needed. -/
+/-- Reverse insertion replaces the rightmost entry $`x < y`, passing a suffix of entries at
+least {lean}`y`. No ordering hypothesis on the row is needed. -/
 theorem reverseRowBump_eq_some_iff (x y : α) (row result : List α) :
     reverseRowBump y row = (result, some x) ↔
       ∃ before after, row = before ++ x :: after ∧ result = before ++ y :: after ∧
@@ -335,8 +339,8 @@ theorem lt_of_reverseRowBump_snd_eq_some {x y : α} {row : List α}
     (reverseRowBump_eq_some_iff x y row (reverseRowBump y row).1).mp (Prod.ext rfl h)
   exact hxy
 
-/-- Index form of a reverse bump: it replaces the entry at some position `d` by `y`, where every
-later entry is at least `y` and the replaced entry is strictly smaller. -/
+/-- Index form of a reverse bump: it replaces the entry at some position $`d` by {lean}`y`, where
+every later entry is at least {lean}`y` and the replaced entry is strictly smaller. -/
 theorem exists_set_of_reverseRowBump_snd_eq_some {x y : α} {row : List α}
     (h : (reverseRowBump y row).2 = some x) :
     ∃ d, ∃ hd : d < row.length, (reverseRowBump y row).1 = row.set d y ∧ row[d] = x ∧

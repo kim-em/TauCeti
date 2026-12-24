@@ -9,6 +9,8 @@ public import TauCeti.Computability.Enumeration.Serialization
 import Mathlib.Data.Finset.Option
 import TauCeti.Computability.Primrec.FiniteSet
 
+set_option doc.verso true
+
 /-!
 # Serialization of coded finite-stage enumerations
 

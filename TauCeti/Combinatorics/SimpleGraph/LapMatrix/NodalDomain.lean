@@ -13,6 +13,9 @@ import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.QuadraticForm
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nodal domain theorems for graph Laplacians
@@ -23,78 +26,84 @@ Stadler, and Fiedler's nodal domain theorem.
 
 ## The strong nodal domain theorem
 
-Let `ψ : V → ℝ` be an eigenvector of the Laplacian `L` of a finite simple graph `G`, so
-`L ψ = θ ψ`. Its *strong nodal domains* are the maximal connected vertex sets on which `ψ` has one
-strict sign: the connected components of the subgraphs induced on `{ψ > 0}` and on `{ψ < 0}`.
-The strong nodal domain theorem of Davies, Leydold and Stadler bounds their number by the number
-of Laplacian eigenvalues at most `θ`, counted with multiplicity
-(`SimpleGraph.card_strongNodalDomains_le`). Neither connectedness of `G` nor `ψ ≠ 0` is needed.
+Let $`\psi : V \to \mathbb{R}` be an eigenvector of the Laplacian $`L` of a finite simple graph
+$`G`, so $`L \psi = \theta \psi`. Its _strong nodal domains_ are the maximal connected vertex sets
+on which $`\psi` has one strict sign: the connected components of the subgraphs induced on
+$`\{\psi > 0\}` and on $`\{\psi < 0\}`. The strong nodal domain theorem of Davies, Leydold and
+Stadler bounds their number by the number of Laplacian eigenvalues at most $`\theta`, counted with
+multiplicity ({forward}`SimpleGraph.card_strongNodalDomains_le`). Neither connectedness of $`G` nor
+$`\psi \ne 0` is needed.
 
-The restrictions of `ψ` to the strong nodal domains have disjoint supports, so they span a space
-of dimension the number of domains. A vector of that space is `a ψ` with `a` constant on each
-domain and `0` where `ψ` vanishes, and its Laplacian form is `θ ‖a ψ‖²` plus the remainder
-`∑_{xy ∈ E} (a_x - a_y)² ψ_x ψ_y` (`SimpleGraph.mul_dotProduct_mulVec_lapMatrix_mul`). Adjacent
-vertices where `ψ` has the same strict sign lie in one domain, so every nonzero term of the
-remainder has `ψ_x ψ_y < 0` and the remainder is nonpositive. The form is therefore at most `θ`
-times the squared norm on the whole space, and by Courant–Fischer at least as many eigenvalues are
-at most `θ` (`Matrix.IsHermitian.finrank_le_card_eigenvalues₀_le`).
+The restrictions of $`\psi` to the strong nodal domains have disjoint supports, so they span a space
+of dimension the number of domains. A vector of that space is $`a \psi` with $`a` constant on each
+domain and $`0` where $`\psi` vanishes, and its Laplacian form is $`\theta \|a \psi\|^2` plus the
+remainder $`\sum_{xy \in E} (a_x - a_y)^2 \psi_x \psi_y`
+({name}`SimpleGraph.mul_dotProduct_mulVec_lapMatrix_mul`). Adjacent vertices where $`\psi` has the
+same strict sign lie in one domain, so every nonzero term of the remainder has $`\psi_x \psi_y < 0`
+and the remainder is nonpositive. The form is therefore at most $`\theta` times the squared norm on
+the whole space, and by Courant–Fischer at least as many eigenvalues are at most $`\theta`
+({name}`Matrix.IsHermitian.finrank_le_card_eigenvalues₀_le`).
 
 ## Fiedler's nodal domain theorem
 
-Let `ψ : V → ℝ` satisfy `L ψ = θ ψ` for the Laplacian `L` of a finite simple graph `G` and a real
-`θ > 0`, and let `t ≤ 0`. Fiedler's nodal domain theorem bounds the number of connected components
-of the subgraph induced on `{v | t ≤ ψ v}` by the number of Laplacian eigenvalues below `θ`,
-counted with multiplicity (`SimpleGraph.card_connectedComponent_induce_le`). If `θ` is the `k`-th
-smallest eigenvalue, that number is at most `k - 1`. Neither connectedness of `G` nor `ψ ≠ 0` is
-assumed, and the eigenvalue `θ` may be repeated.
+Let $`\psi : V \to \mathbb{R}` satisfy $`L \psi = \theta \psi` for the Laplacian $`L` of a finite
+simple graph $`G` and a real $`\theta > 0`, and let $`t \le 0`. Fiedler's nodal domain theorem
+bounds the number of connected components of the subgraph induced on $`\{v \mid t \le \psi(v)\}` by
+the number of Laplacian eigenvalues below $`\theta`, counted with multiplicity
+({forward}`SimpleGraph.card_connectedComponent_induce_le`). If $`\theta` is the $`k`-th smallest
+eigenvalue, that number is at most $`k - 1`. Neither connectedness of $`G` nor $`\psi \ne 0` is
+assumed, and the eigenvalue $`\theta` may be repeated.
 
-For every component `C` of the induced subgraph there is a vector `f_C` supported on `C` whose
-Laplacian form is less than `θ` times its squared norm.
+For every component $`C` of the induced subgraph there is a vector $`f_C` supported on $`C` whose
+Laplacian form is less than $`\theta` times its squared norm.
 
-* If no edge leaves `C`, then `C` is a component of `G` and its indicator vector has form `0`.
-* Otherwise let `z` be `ψ - t` on `C` and `0` elsewhere. The equation `L ψ = θ ψ` and `t ≤ 0` give
-  `(L z)(u) ≤ θ z(u)` at every vertex `u` of `C`, strictly at a vertex with a neighbour outside the
-  set `{v | t ≤ ψ v}`. As `z ≥ 0`, the form of `z` is at most `θ` times its squared norm, and a
-  small push of `z` at such a vertex makes the inequality strict.
+* If no edge leaves $`C`, then $`C` is a component of $`G` and its indicator vector has form $`0`.
+* Otherwise let $`z` be $`\psi - t` on $`C` and $`0` elsewhere. The equation $`L \psi = \theta \psi`
+  and $`t \le 0` give $`(L z)(u) \le \theta z(u)` at every vertex $`u` of $`C`, strictly at a vertex
+  with a neighbour outside the set $`\{v \mid t \le \psi(v)\}`. As $`z \ge 0`, the form of $`z` is
+  at most $`\theta` times its squared norm, and a small push of $`z` at such a vertex makes the
+  inequality strict.
 
-No edge joins two distinct components, so the vectors `f_C` are orthogonal for both the Laplacian
-form and the inner product. On their span the form is less than `θ` times the squared norm at every
-nonzero vector, and by Courant–Fischer
-(`Matrix.IsHermitian.finrank_le_card_eigenvalues₀_lt`) at least as many eigenvalues as there are
-components are below `θ`.
+No edge joins two distinct components, so the vectors $`f_C` are orthogonal for both the Laplacian
+form and the inner product. On their span the form is less than $`\theta` times the squared norm at
+every nonzero vector, and by Courant–Fischer
+({name}`Matrix.IsHermitian.finrank_le_card_eigenvalues₀_lt`) at least as many eigenvalues as there
+are components are below $`\theta`.
 
 ## The weak nodal domain theorem
 
-A *weak nodal domain* of `ψ` is a vertex set that is maximal among the sets inducing a connected
-subgraph on which `ψ x ψ y ≥ 0` for all `x` and `y` (`SimpleGraph.IsWeakNodalDomain`). Two weak
-nodal domains meet only at vertices where `ψ` vanishes, and on a connected graph every weak nodal
-domain of a nonzero `ψ` contains a vertex where `ψ` does not vanish. The weak nodal domain theorem
-of Davies, Leydold and Stadler says that if `L ψ = θ ψ` on a connected graph, then `ψ` has at
-most `1 + m` weak nodal domains, where `m` is the number of Laplacian eigenvalues less than `θ`,
-counted with multiplicity (`SimpleGraph.ncard_weakNodalDomains_le`). Connectedness is needed: on
-two disjoint copies of `K₂`, the vector `(1, -1, 1, -1)` is an eigenvector for `2` with four weak
-nodal domains, while only two eigenvalues are less than `2`.
+A _weak nodal domain_ of $`\psi` is a vertex set that is maximal among the sets inducing a connected
+subgraph on which $`\psi x \psi y \ge 0` for all $`x` and $`y`
+({forward}`SimpleGraph.IsWeakNodalDomain`). Two weak nodal domains meet only at vertices where
+$`\psi` vanishes, and on a connected graph every weak nodal domain of a nonzero $`\psi` contains a
+vertex where $`\psi` does not vanish. The weak nodal domain theorem of Davies, Leydold and Stadler
+says that if $`L \psi = \theta \psi` on a connected graph, then $`\psi` has at most $`1 + m` weak
+nodal domains, where $`m` is the number of Laplacian eigenvalues less than $`\theta`, counted with
+multiplicity ({forward}`SimpleGraph.ncard_weakNodalDomains_le`). Connectedness is needed: on two
+disjoint copies of $`K_2`, the vector $`(1, -1, 1, -1)` is an eigenvector for $`2` with four weak
+nodal domains, while only two eigenvalues are less than $`2`.
 
-For `ψ ≠ 0` the restrictions of `ψ` to its weak nodal domains span a space `W` whose dimension is
-their number, and as for strong nodal domains the Laplacian form is at most `θ` times the squared
-norm on `W`. Hence the dimension of `W` is at most `m` plus the dimension of the eigenvectors for
-`θ` in `W` (`Matrix.IsHermitian.finrank_le_card_eigenvalues₀_lt_add_finrank_inf_eigenspace`). An
-eigenvector `a ψ` for `θ` in `W`, with `a` constant on each domain, makes the remainder of the
-form vanish, so `a` agrees at the ends of every edge along which `ψ` changes sign. At a vertex `z`
-where `ψ` vanishes, the neighbours where `ψ` is positive lie in one domain and those where it is
-negative lie in another, and comparing the equations of `ψ` and of `a ψ` at `z` shows that the two
-domains carry the same coefficient (Lemma 2 of Davies, Leydold and Stadler). On a connected graph
-`a` is therefore constant, the eigenvectors for `θ` in `W` are the multiples of `ψ`, and the
-dimension of `W` is at most `1 + m`.
+For $`\psi \ne 0` the restrictions of $`\psi` to its weak nodal domains span a space $`W` whose
+dimension is their number, and as for strong nodal domains the Laplacian form is at most $`\theta`
+times the squared norm on $`W`. Hence the dimension of $`W` is at most $`m` plus the dimension of
+the eigenvectors for $`\theta` in $`W`
+({name}`Matrix.IsHermitian.finrank_le_card_eigenvalues₀_lt_add_finrank_inf_eigenspace`). An
+eigenvector $`a \psi` for $`\theta` in $`W`, with $`a` constant on each domain, makes the remainder
+of the form vanish, so $`a` agrees at the ends of every edge along which $`\psi` changes sign. At a
+vertex $`z` where $`\psi` vanishes, the neighbours where $`\psi` is positive lie in one domain and
+those where it is negative lie in another, and comparing the equations of $`\psi` and of $`a \psi`
+at $`z` shows that the two domains carry the same coefficient (Lemma 2 of Davies, Leydold and
+Stadler). On a connected graph $`a` is therefore constant, the eigenvectors for $`\theta` in $`W`
+are the multiples of $`\psi`, and the dimension of $`W` is at most $`1 + m`.
 
 ## References
 
-* E. B. Davies, J. Leydold and P. F. Stadler, *Discrete nodal domain theorems*, Linear Algebra
+* E. B. Davies, J. Leydold and P. F. Stadler, _Discrete nodal domain theorems_, Linear Algebra
   Appl. 336 (2001), 51–60, Definition 1, Theorem 2 and Lemmas 1 and 2.
 * M. Fiedler, *A property of eigenvectors of nonnegative symmetric matrices and its application
   to graph theory*, Czechoslovak Math. J. 25 (1975), 619–633.
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, draft of April 2, 2025, Theorem 24.5.1
-  (the case `t ≤ 0` for connected graphs, proved there by a block argument with
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, draft of April 2, 2025, Theorem 24.5.1
+  (the case $`t \le 0` for connected graphs, proved there by a block argument with
   Perron–Frobenius theory, which the strict inequality above replaces).
 -/
 
@@ -106,31 +115,31 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- The strong nodal domains of `ψ`: the components of the subgraphs induced on `{ψ > 0}` and on
-`{ψ < 0}`. -/
+/-- The strong nodal domains of {lean}`ψ`: the components of the subgraphs induced on
+$`\{\psi > 0\}` and on $`\{\psi < 0\}`. -/
 private abbrev StrongNodalDomain (ψ : V → ℝ) : Type _ :=
   (G.induce {v | 0 < ψ v}).ConnectedComponent ⊕ (G.induce {v | ψ v < 0}).ConnectedComponent
 
-/-- The coefficient vector that is `α d` on the strong nodal domain `d` and `0` where `ψ`
-vanishes. -/
+/-- The coefficient vector that is $`\alpha d` on the strong nodal domain $`d` and $`0` where
+{lean}`ψ` vanishes. -/
 private noncomputable def domainCoeff (ψ : V → ℝ) (α : G.StrongNodalDomain ψ → ℝ) (v : V) : ℝ :=
   if h : 0 < ψ v then α (.inl ((G.induce _).connectedComponentMk ⟨v, h⟩))
   else if h' : ψ v < 0 then α (.inr ((G.induce _).connectedComponentMk ⟨v, h'⟩))
   else 0
 
-/-- Where `ψ` is positive, the coefficient is that of the positive domain of the vertex. -/
+/-- Where {lean}`ψ` is positive, the coefficient is that of the positive domain of the vertex. -/
 private theorem domainCoeff_of_pos {ψ : V → ℝ} (α : G.StrongNodalDomain ψ → ℝ) {v : V}
     (h : 0 < ψ v) :
     G.domainCoeff ψ α v = α (.inl ((G.induce _).connectedComponentMk ⟨v, h⟩)) :=
   dite_eq_left h
 
-/-- Where `ψ` is negative, the coefficient is that of the negative domain of the vertex. -/
+/-- Where {lean}`ψ` is negative, the coefficient is that of the negative domain of the vertex. -/
 private theorem domainCoeff_of_neg {ψ : V → ℝ} (α : G.StrongNodalDomain ψ → ℝ) {v : V}
     (h : ψ v < 0) :
     G.domainCoeff ψ α v = α (.inr ((G.induce _).connectedComponentMk ⟨v, h⟩)) :=
   (dite_eq_right h.not_gt).trans (dite_eq_left h)
 
-/-- The span of the restrictions of `ψ` to its strong nodal domains, as the image of the
+/-- The span of the restrictions of {lean}`ψ` to its strong nodal domains, as the image of the
 coefficients of the domains. -/
 private noncomputable def domainSpan (ψ : V → ℝ) : (G.StrongNodalDomain ψ → ℝ) →ₗ[ℝ] V → ℝ where
   toFun α := G.domainCoeff ψ α * ψ
@@ -146,7 +155,7 @@ private noncomputable def domainSpan (ψ : V → ℝ) : (G.StrongNodalDomain ψ 
 private theorem domainSpan_apply (ψ : V → ℝ) (α : G.StrongNodalDomain ψ → ℝ) :
     G.domainSpan ψ α = G.domainCoeff ψ α * ψ := (rfl)
 
-/-- Adjacent vertices at which `ψ` has the same strict sign lie in one strong nodal domain, so
+/-- Adjacent vertices at which {lean}`ψ` has the same strict sign lie in one strong nodal domain, so
 every coefficient vector takes the same value at them. -/
 private theorem domainCoeff_eq_of_adj {ψ : V → ℝ} (α : G.StrongNodalDomain ψ → ℝ) {x y : V}
     (hxy : G.Adj x y) (hψ : 0 < ψ x * ψ y) : G.domainCoeff ψ α x = G.domainCoeff ψ α y := by
@@ -160,7 +169,7 @@ private theorem domainCoeff_eq_of_adj {ψ : V → ℝ} (α : G.StrongNodalDomain
       ConnectedComponent.eq.mpr (induce_adj.mpr hxy).reachable
     rw [domainCoeff_of_neg G α hx, domainCoeff_of_neg G α hy, hc]
 
-/-- A strong nodal domain contains a vertex where `ψ` does not vanish, so the coefficients are
+/-- A strong nodal domain contains a vertex where {lean}`ψ` does not vanish, so the coefficients are
 determined by the vector they span. -/
 private theorem domainSpan_injective (ψ : V → ℝ) : Function.Injective (G.domainSpan ψ) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -186,8 +195,8 @@ variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 
 omit [DecidableEq V] in
 variable {G} in
-/-- If `a` takes equal values at adjacent vertices where `ψ` has the same strict sign, then every
-term `(a_x - a_y)² ψ_x ψ_y` of the remainder is nonpositive. -/
+/-- If {lean}`a` takes equal values at adjacent vertices where {lean}`ψ` has the same strict sign,
+then every term $`(a_x - a_y)^2 \psi_x \psi_y` of the remainder is nonpositive. -/
 private theorem lift_sq_mul_nonpos {ψ a : V → ℝ}
     (ha : ∀ ⦃x y⦄, G.Adj x y → 0 < ψ x * ψ y → a x = a y) {e : Sym2 V} (he : e ∈ G.edgeFinset) :
     Sym2.lift ⟨fun x y ↦ (a x - a y) ^ 2 * (ψ x * ψ y), fun _ _ ↦ by dsimp only; ring⟩ e ≤ 0 := by
@@ -198,8 +207,9 @@ private theorem lift_sq_mul_nonpos {ψ a : V → ℝ}
   · exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (not_lt.mp hp)
 
 variable {G} in
-/-- If `ψ` is an eigenvector for `θ` and `a` takes equal values at adjacent vertices where `ψ` has
-the same strict sign, then the Laplacian form at `a ψ` is at most `θ` times its squared norm. -/
+/-- If {lean}`ψ` is an eigenvector for {lean}`θ` and {lean}`a` takes equal values at adjacent
+vertices where {lean}`ψ` has the same strict sign, then the Laplacian form at $`a \psi` is at most
+{lean}`θ` times its squared norm. -/
 private theorem dotProduct_mulVec_lapMatrix_mul_le {ψ a : V → ℝ} {θ : ℝ}
     (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) (ha : ∀ ⦃x y⦄, G.Adj x y → 0 < ψ x * ψ y → a x = a y) :
     (a * ψ) ⬝ᵥ (G.lapMatrix ℝ *ᵥ (a * ψ)) ≤ θ * ((a * ψ) ⬝ᵥ (a * ψ)) := by
@@ -207,8 +217,9 @@ private theorem dotProduct_mulVec_lapMatrix_mul_le {ψ a : V → ℝ} {θ : ℝ}
   linarith [sum_nonpos fun e he ↦ lift_sq_mul_nonpos ha he]
 
 variable {G} in
-/-- If moreover the form at `a ψ` equals `θ` times its squared norm, then every term of the
-remainder vanishes, so `a` also takes equal values at adjacent vertices where `ψ` changes sign. -/
+/-- If moreover the form at $`a \psi` equals {lean}`θ` times its squared norm, then every term of
+the remainder vanishes, so {lean}`a` also takes equal values at adjacent vertices where {lean}`ψ`
+changes sign. -/
 private theorem eq_of_adj_of_mul_neg {ψ a : V → ℝ} {θ : ℝ} (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ)
     (ha : ∀ ⦃x y⦄, G.Adj x y → 0 < ψ x * ψ y → a x = a y)
     (heq : (a * ψ) ⬝ᵥ (G.lapMatrix ℝ *ᵥ (a * ψ)) = θ * ((a * ψ) ⬝ᵥ (a * ψ))) {x y : V}
@@ -220,8 +231,8 @@ private theorem eq_of_adj_of_mul_neg {ψ a : V → ℝ} {θ : ℝ} (hψ : G.lapM
     sub_eq_zero] at h
   exact h
 
-/-- On the span of the restrictions of an eigenvector `ψ` for `θ` to its strong nodal domains,
-the Laplacian form is at most `θ` times the squared norm. -/
+/-- On the span of the restrictions of an eigenvector {lean}`ψ` for {lean}`θ` to its strong nodal
+domains, the Laplacian form is at most {lean}`θ` times the squared norm. -/
 private theorem dotProduct_mulVec_lapMatrix_domainSpan_le {ψ : V → ℝ} {θ : ℝ}
     (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) (α : G.StrongNodalDomain ψ → ℝ) :
     G.domainSpan ψ α ⬝ᵥ (G.lapMatrix ℝ *ᵥ G.domainSpan ψ α) ≤
@@ -229,10 +240,10 @@ private theorem dotProduct_mulVec_lapMatrix_domainSpan_le {ψ : V → ℝ} {θ :
   rw [domainSpan_apply]
   exact dotProduct_mulVec_lapMatrix_mul_le hψ fun _ _ hxy hp ↦ G.domainCoeff_eq_of_adj α hxy hp
 
-/-- **The strong nodal domain theorem** (Davies, Leydold and Stadler). If `L ψ = θ ψ` for the
-Laplacian `L` of `G`, then the number of strong nodal domains of `ψ`, the connected components of
-the subgraphs induced on `{ψ > 0}` and on `{ψ < 0}`, is at most the number of Laplacian
-eigenvalues at most `θ`, counted with multiplicity. -/
+/-- *The strong nodal domain theorem* (Davies, Leydold and Stadler). If $`L \psi = \theta \psi` for
+the Laplacian $`L` of {lean}`G`, then the number of strong nodal domains of {lean}`ψ`, the connected
+components of the subgraphs induced on $`\{\psi > 0\}` and on $`\{\psi < 0\}`, is at most the number
+of Laplacian eigenvalues at most {lean}`θ`, counted with multiplicity. -/
 theorem card_strongNodalDomains_le {ψ : V → ℝ} {θ : ℝ} (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) :
     Nat.card (G.induce {v | 0 < ψ v}).ConnectedComponent +
         Nat.card (G.induce {v | ψ v < 0}).ConnectedComponent ≤
@@ -251,7 +262,7 @@ section Fiedler
 
 variable {G}
 
-/-- Vectors supported on two distinct components of the subgraph induced on `s` are orthogonal
+/-- Vectors supported on two distinct components of the subgraph induced on {lean}`s` are orthogonal
 for the Laplacian form shifted by any multiple of the identity. -/
 private theorem dotProduct_mulVec_eq_zero_of_ne {s : Set V}
     {c d : (G.induce s).ConnectedComponent} (hcd : c ≠ d) {f g : V → ℝ}
@@ -275,7 +286,7 @@ private theorem dotProduct_mulVec_eq_zero_of_ne {s : Set V}
 
 variable {ψ : V → ℝ} {θ t : ℝ}
 
-/-- A component of `{v | t ≤ ψ v}` with no edge leaving it carries the indicator vector, whose
+/-- A component of {lean}`{v | t ≤ ψ v}` with no edge leaving it carries the indicator vector, whose
 Laplacian form vanishes. -/
 private theorem exists_dotProduct_mulVec_neg_of_forall_le
     (hθ : 0 < θ) (c : (G.induce {v | t ≤ ψ v}).ConnectedComponent)
@@ -305,8 +316,9 @@ private theorem exists_dotProduct_mulVec_neg_of_forall_le
     ⟨v₀, mem_univ _, by rw [hf₁ v₀ hv₀c, mul_one]; exact one_pos⟩
   linarith [mul_pos hθ hff]
 
-/-- Let `z` be `ψ - t` on a component `c` of `{v | t ≤ ψ v}` and `0` elsewhere. At a vertex of `c`,
-`(L - θ) z` is `θ t` plus the sum of `ψ x - t - z x` over the neighbours `x`. -/
+/-- Let {lean}`z` be $`\psi - t` on a component {lean}`c` of {lean}`{v | t ≤ ψ v}` and $`0`
+elsewhere. At a vertex of {lean}`c`, $`(L - \theta) z` is $`\theta t` plus the sum of
+$`\psi x - t - z x` over the neighbours $`x`. -/
 private theorem mulVec_apply_eq_of_mem_image_val_supp (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ)
     {c : (G.induce {v | t ≤ ψ v}).ConnectedComponent} {z : V → ℝ}
     (hz₁ : ∀ v ∈ Subtype.val '' c.supp, z v = ψ v - t) {v : V} (hv : v ∈ Subtype.val '' c.supp) :
@@ -323,9 +335,9 @@ private theorem mulVec_apply_eq_of_mem_image_val_supp (hψ : G.lapMatrix ℝ *�
   ring
 
 omit [Fintype V] [DecidableEq V] [DecidableRel G.Adj] in
-/-- With `z` as in `mulVec_apply_eq_of_mem_image_val_supp`, each term `ψ x - t - z x` at a
-neighbour `x` of a vertex of `c` is `0` if `x` lies in `{v | t ≤ ψ v}`, hence in `c`, and is
-negative otherwise. -/
+/-- With {lean}`z` as in {name}`mulVec_apply_eq_of_mem_image_val_supp`, each term
+{lean}`ψ x - t - z x` at a neighbour {lean}`x` of a vertex of {lean}`c` is $`0` if {lean}`x` lies in
+{lean}`{v | t ≤ ψ v}`, hence in {lean}`c`, and is negative otherwise. -/
 private theorem sub_sub_nonpos_of_mem_image_val_supp
     {c : (G.induce {v | t ≤ ψ v}).ConnectedComponent} {z : V → ℝ}
     (hz₁ : ∀ v ∈ Subtype.val '' c.supp, z v = ψ v - t)
@@ -336,8 +348,8 @@ private theorem sub_sub_nonpos_of_mem_image_val_supp
   · rw [hz₀ x fun h ↦ hxt (Subtype.coe_image_subset _ _ h)]
     linarith
 
-/-- A component of `{v | t ≤ ψ v}` from which an edge leaves carries a vector whose shifted
-Laplacian form is negative: `ψ - t` on the component, pushed slightly at the end of such an
+/-- A component of {lean}`{v | t ≤ ψ v}` from which an edge leaves carries a vector whose shifted
+Laplacian form is negative: $`\psi - t` on the component, pushed slightly at the end of such an
 edge. -/
 private theorem exists_dotProduct_mulVec_neg_of_exists_lt
     (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) (hθ : 0 ≤ θ) (ht : t ≤ 0)
@@ -378,8 +390,8 @@ private theorem exists_dotProduct_mulVec_neg_of_exists_lt
   rw [Pi.add_apply, hz₀ v h, Pi.smul_apply, Pi.single_eq_of_ne (by rintro rfl; exact h hu),
     smul_zero, add_zero]
 
-/-- Every component of `{v | t ≤ ψ v}` carries a vector supported on it whose Laplacian form is
-less than `θ` times its squared norm. -/
+/-- Every component of {lean}`{v | t ≤ ψ v}` carries a vector supported on it whose Laplacian form
+is less than {lean}`θ` times its squared norm. -/
 private theorem exists_dotProduct_mulVec_neg
     (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) (hθ : 0 < θ) (ht : t ≤ 0)
     (c : (G.induce {v | t ≤ ψ v}).ConnectedComponent) :
@@ -391,9 +403,10 @@ private theorem exists_dotProduct_mulVec_neg
   · simp only [not_exists, not_and, not_lt] at h
     exact exists_dotProduct_mulVec_neg_of_forall_le hθ c h
 
-/-- **Fiedler's nodal domain theorem.** If `L ψ = θ ψ` for the Laplacian `L` of `G`, with
-`θ > 0`, and `t ≤ 0`, then the subgraph induced on `{v | t ≤ ψ v}` has at most as many connected
-components as there are Laplacian eigenvalues below `θ`, counted with multiplicity. -/
+/-- *Fiedler's nodal domain theorem.* If $`L \psi = \theta \psi` for the Laplacian $`L` of
+{lean}`G`, with $`\theta > 0`, and $`t \le 0`, then the subgraph induced on {lean}`{v | t ≤ ψ v}`
+has at most as many connected components as there are Laplacian eigenvalues below {lean}`θ`, counted
+with multiplicity. -/
 theorem card_connectedComponent_induce_le (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) (hθ : 0 < θ)
     (ht : t ≤ 0) :
     Nat.card (G.induce {v | t ≤ ψ v}).ConnectedComponent ≤ #{i | G.lapEigenvalues i < θ} := by
@@ -434,10 +447,10 @@ end Spectral
 
 section Weak
 
-/-- **A weak nodal domain of `ψ`** (Davies, Leydold and Stadler, Definition 1): a set of
-vertices maximal among those that induce a connected subgraph and on which `ψ` takes no two
+/-- *A weak nodal domain of {lean}`ψ`* (Davies, Leydold and Stadler, Definition 1): a set of
+vertices maximal among those that induce a connected subgraph and on which {lean}`ψ` takes no two
 values of opposite strict signs. Unlike a strong nodal domain, a weak nodal domain may contain
-vertices where `ψ` vanishes, and two weak nodal domains may meet at such vertices. -/
+vertices where {lean}`ψ` vanishes, and two weak nodal domains may meet at such vertices. -/
 def IsWeakNodalDomain (ψ : V → ℝ) (D : Set V) : Prop :=
   Maximal (fun D : Set V => (G.induce D).Connected ∧ ∀ x ∈ D, ∀ y ∈ D, 0 ≤ ψ x * ψ y) D
 
@@ -447,21 +460,21 @@ variable {G} {ψ : V → ℝ} {D D' E : Set V}
 theorem IsWeakNodalDomain.connected (hD : G.IsWeakNodalDomain ψ D) : (G.induce D).Connected :=
   hD.1.1
 
-/-- On a weak nodal domain, `ψ` takes no two values of opposite strict signs. -/
+/-- On a weak nodal domain, {lean}`ψ` takes no two values of opposite strict signs. -/
 theorem IsWeakNodalDomain.mul_nonneg_of_mem (hD : G.IsWeakNodalDomain ψ D) {x y : V}
     (hx : x ∈ D) (hy : y ∈ D) : 0 ≤ ψ x * ψ y :=
   hD.1.2 x hx y hy
 
-/-- **Maximality of a weak nodal domain**: a connected, sign-consistent set containing a weak
+/-- *Maximality of a weak nodal domain*: a connected, sign-consistent set containing a weak
 nodal domain is that domain. -/
 theorem IsWeakNodalDomain.eq_of_subset (hD : G.IsWeakNodalDomain ψ D)
     (hEconn : (G.induce E).Connected) (hEsign : ∀ x ∈ E, ∀ y ∈ E, 0 ≤ ψ x * ψ y)
     (hsub : D ⊆ E) : E = D :=
   Set.Subset.antisymm (hD.2 ⟨hEconn, hEsign⟩ hsub) hsub
 
-/-- **Characterization of weak nodal domains**: `D` is a weak nodal domain of `ψ` if and only
-if it induces a connected subgraph, `ψ` takes no two values of opposite strict signs on it,
-and it is maximal with these two properties. -/
+/-- *Characterization of weak nodal domains*: {lean}`D` is a weak nodal domain of {lean}`ψ` if and
+only if it induces a connected subgraph, {lean}`ψ` takes no two values of opposite strict signs on
+it, and it is maximal with these two properties. -/
 theorem isWeakNodalDomain_iff :
     G.IsWeakNodalDomain ψ D ↔
       (G.induce D).Connected ∧ (∀ x ∈ D, ∀ y ∈ D, 0 ≤ ψ x * ψ y) ∧
@@ -476,16 +489,16 @@ theorem isWeakNodalDomain_iff :
     intro E hE hsub
     exact hmax E hE.1 hE.2 hsub
 
-/-- A weak nodal domain `D` contains every vertex set `T` that meets it and induces a connected
-subgraph, provided `ψ` does not change sign on `D ∪ T`. -/
+/-- A weak nodal domain {lean}`D` contains every vertex set {lean}`T` that meets it and induces a
+connected subgraph, provided {lean}`ψ` does not change sign on $`D \cup T`. -/
 theorem IsWeakNodalDomain.subset_of_connected (hD : G.IsWeakNodalDomain ψ D) {T : Set V}
     (hT : (G.induce T).Connected) (hDT : (D ∩ T).Nonempty)
     (hψ : ∀ x ∈ D ∪ T, ∀ y ∈ D ∪ T, 0 ≤ ψ x * ψ y) : T ⊆ D :=
   (Set.union_subset_iff.mp (hD.2 ⟨induce_union_connected hD.connected.preconnected
     hT.preconnected hDT, hψ⟩ Set.subset_union_left)).2
 
-/-- A neighbour `w` of a vertex of a weak nodal domain `D` lies in `D` if `ψ w` has the sign of
-`ψ` on `D`. -/
+/-- A neighbour {lean}`w` of a vertex of a weak nodal domain {lean}`D` lies in {lean}`D` if
+{lean}`ψ w` has the sign of {lean}`ψ` on {lean}`D`. -/
 theorem IsWeakNodalDomain.mem_of_adj (hD : G.IsWeakNodalDomain ψ D) {u w : V} (hu : u ∈ D)
     (huw : G.Adj u w) (hw : ∀ x ∈ D, 0 ≤ ψ x * ψ w) : w ∈ D := by
   refine hD.subset_of_connected (T := {u, w}) (induce_pair_connected_of_adj huw)
@@ -501,7 +514,7 @@ theorem IsWeakNodalDomain.mem_of_adj (hD : G.IsWeakNodalDomain ψ D) {u w : V} (
   · exact mul_comm (ψ y) (ψ x) ▸ hw y hyD
   · exact mul_self_nonneg _
 
-/-- Two weak nodal domains that share a vertex where `ψ` does not vanish are equal. -/
+/-- Two weak nodal domains that share a vertex where {lean}`ψ` does not vanish are equal. -/
 theorem IsWeakNodalDomain.eq_of_mem (hD : G.IsWeakNodalDomain ψ D)
     (hD' : G.IsWeakNodalDomain ψ D') {x : V} (hx : x ∈ D) (hx' : x ∈ D') (hψx : ψ x ≠ 0) :
     D = D' := by
@@ -515,8 +528,8 @@ theorem IsWeakNodalDomain.eq_of_mem (hD : G.IsWeakNodalDomain ψ D)
   exact (hD'.subset_of_connected hD.connected ⟨x, hx', hx⟩ (Set.union_comm D D' ▸ h)).antisymm
     (hD.subset_of_connected hD'.connected ⟨x, hx, hx'⟩ h)
 
-/-- If two distinct weak nodal domains `D` and `D'` meet, then `ψ` has opposite signs on them:
-`ψ x ψ w ≤ 0` for `x ∈ D'` and `w ∈ D`. -/
+/-- If two distinct weak nodal domains {lean}`D` and {lean}`D'` meet, then {lean}`ψ` has opposite
+signs on them: $`\psi x \psi w \le 0` for $`x \in D'` and $`w \in D`. -/
 theorem IsWeakNodalDomain.mul_nonpos_of_ne (hD : G.IsWeakNodalDomain ψ D)
     (hD' : G.IsWeakNodalDomain ψ D') (hDD' : D ≠ D') {z w : V} (hzD : z ∈ D) (hzD' : z ∈ D')
     (hwD : w ∈ D) {x : V} (hx : x ∈ D') : ψ x * ψ w ≤ 0 := by
@@ -533,8 +546,8 @@ theorem IsWeakNodalDomain.mul_nonpos_of_ne (hD : G.IsWeakNodalDomain ψ D)
       (mul_comm (ψ y') (ψ w) ▸ hsgn y' hy') hw) hx
   exact hDD' (hD.eq_of_mem hD' hxD hx (left_ne_zero_of_mul hxw.ne'))
 
-/-- Every vertex set that induces a connected subgraph and on which `ψ` does not change sign lies
-in a weak nodal domain of `ψ`. -/
+/-- Every vertex set that induces a connected subgraph and on which {lean}`ψ` does not change sign
+lies in a weak nodal domain of {lean}`ψ`. -/
 theorem exists_isWeakNodalDomain_superset {S : Set V} (hS : (G.induce S).Connected)
     (hψ : ∀ x ∈ S, ∀ y ∈ S, 0 ≤ ψ x * ψ y) : ∃ D, G.IsWeakNodalDomain ψ D ∧ S ⊆ D := by
   -- By Zorn's lemma: the union of a nonempty chain of such sets is again one.
@@ -554,7 +567,7 @@ theorem exists_isWeakNodalDomain_superset {S : Set V} (hS : (G.induce S).Connect
     · exact (hc hs).2 x hxs y (h hyt)
 
 variable (G ψ) in
-/-- Every vertex lies in a weak nodal domain of `ψ`. -/
+/-- Every vertex lies in a weak nodal domain of {lean}`ψ`. -/
 theorem exists_isWeakNodalDomain_mem (v : V) : ∃ D, G.IsWeakNodalDomain ψ D ∧ v ∈ D :=
   let ⟨D, hD, hvD⟩ := exists_isWeakNodalDomain_superset (G := G) (ψ := ψ) (S := {v})
     (by rw [induce_singleton_eq_top]; exact connected_top)
@@ -583,7 +596,7 @@ theorem IsWeakNodalDomain.eq_univ_of_eq_zero (hD : G.IsWeakNodalDomain ψ D) (hG
   simp [hψ]
 
 variable (G ψ) in
-/-- The weak nodal domains of `ψ`. -/
+/-- The weak nodal domains of {lean}`ψ`. -/
 private abbrev WeakNodalDomain : Type _ := {D : Set V | G.IsWeakNodalDomain ψ D}
 
 variable (G ψ) in
@@ -594,12 +607,12 @@ private noncomputable def weakDomainOf (v : V) : G.WeakNodalDomain ψ :=
 private theorem mem_weakDomainOf (v : V) : v ∈ (G.weakDomainOf ψ v : Set V) :=
   (G.exists_isWeakNodalDomain_mem ψ v).choose_spec.2
 
-/-- A vertex where `ψ` does not vanish lies in only one weak nodal domain. -/
+/-- A vertex where {lean}`ψ` does not vanish lies in only one weak nodal domain. -/
 private theorem weakDomainOf_eq {D : G.WeakNodalDomain ψ} {v : V} (hv : v ∈ (D : Set V))
     (hψv : ψ v ≠ 0) : G.weakDomainOf ψ v = D :=
   Subtype.ext ((G.weakDomainOf ψ v).property.eq_of_mem D.property (mem_weakDomainOf v) hv hψv)
 
-/-- Adjacent vertices where `ψ` has the same strict sign lie in one weak nodal domain. -/
+/-- Adjacent vertices where {lean}`ψ` has the same strict sign lie in one weak nodal domain. -/
 private theorem weakDomainOf_eq_of_adj {x y : V} (hxy : G.Adj x y) (hψ : 0 < ψ x * ψ y) :
     G.weakDomainOf ψ x = G.weakDomainOf ψ y := by
   have hy := (G.weakDomainOf ψ x).property.mem_of_adj (mem_weakDomainOf x) hxy fun z hz ↦
@@ -609,16 +622,16 @@ private theorem weakDomainOf_eq_of_adj {x y : V} (hxy : G.Adj x y) (hψ : 0 < ψ
   exact (weakDomainOf_eq hy (right_ne_zero_of_mul hψ.ne')).symm
 
 variable (G ψ) in
-/-- The span of the restrictions of `ψ` to its weak nodal domains, as the image of the
-coefficients of the domains: the vector `a ψ`, where `a` is the coefficient of the chosen weak
-nodal domain of each vertex. Where `ψ` does not vanish, the choice is forced. -/
+/-- The span of the restrictions of {lean}`ψ` to its weak nodal domains, as the image of the
+coefficients of the domains: the vector $`a \psi`, where $`a` is the coefficient of the chosen weak
+nodal domain of each vertex. Where {lean}`ψ` does not vanish, the choice is forced. -/
 private noncomputable def weakDomainSpan : (G.WeakNodalDomain ψ → ℝ) →ₗ[ℝ] V → ℝ :=
   LinearMap.mulRight ℝ ψ ∘ₗ LinearMap.funLeft ℝ ℝ (G.weakDomainOf ψ)
 
 private theorem weakDomainSpan_apply (α : G.WeakNodalDomain ψ → ℝ) :
     G.weakDomainSpan ψ α = (α ∘ G.weakDomainOf ψ) * ψ := (rfl)
 
-/-- On a connected graph, the coefficients of the weak nodal domains of a nonzero `ψ` are
+/-- On a connected graph, the coefficients of the weak nodal domains of a nonzero {lean}`ψ` are
 determined by the vector they span. -/
 private theorem weakDomainSpan_injective (hG : G.Connected) (hψ : ψ ≠ 0) :
     Function.Injective (G.weakDomainSpan ψ) := by
@@ -633,8 +646,8 @@ private theorem weakDomainSpan_injective (hG : G.Connected) (hψ : ψ ≠ 0) :
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj] {θ : ℝ}
 
-/-- On the span of the restrictions of an eigenvector `ψ` for `θ` to its weak nodal domains, the
-Laplacian form is at most `θ` times the squared norm. -/
+/-- On the span of the restrictions of an eigenvector {lean}`ψ` for {lean}`θ` to its weak nodal
+domains, the Laplacian form is at most {lean}`θ` times the squared norm. -/
 private theorem dotProduct_mulVec_lapMatrix_weakDomainSpan_le (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ)
     (α : G.WeakNodalDomain ψ → ℝ) :
     G.weakDomainSpan ψ α ⬝ᵥ (G.lapMatrix ℝ *ᵥ G.weakDomainSpan ψ α) ≤
@@ -643,10 +656,11 @@ private theorem dotProduct_mulVec_lapMatrix_weakDomainSpan_le (hψ : G.lapMatrix
   exact dotProduct_mulVec_lapMatrix_mul_le hψ fun _ _ hxy hp ↦ by
     simp only [Function.comp_apply, weakDomainOf_eq_of_adj hxy hp]
 
-/-- **Lemma 2 of Davies, Leydold and Stadler, at a vertex.** Let `a ψ`, with `a` the coefficients
-of the weak nodal domains, be an eigenvector for `θ` like `ψ`, and let `z`, with `ψ z = 0`, lie in
-two distinct weak nodal domains `D` and `D'`. If `z` has a neighbour `w` in `D` with `ψ w ≠ 0`,
-then `D` and `D'` carry the same coefficient. -/
+/-- *Lemma 2 of Davies, Leydold and Stadler, at a vertex.* Let $`a \psi`, with $`a` the coefficients
+of the weak nodal domains, be an eigenvector for {lean}`θ` like {lean}`ψ`, and let {lean}`z`, with
+{lean}`ψ z = 0`, lie in two distinct weak nodal domains {lean}`D` and {lean}`D'`. If {lean}`z` has a
+neighbour {lean}`w` in {lean}`D` with {lean}`ψ w ≠ 0`, then {lean}`D` and {lean}`D'` carry the same
+coefficient. -/
 private theorem eq_of_mem_of_adj (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) {α : G.WeakNodalDomain ψ → ℝ}
     (hα : G.lapMatrix ℝ *ᵥ G.weakDomainSpan ψ α = θ • G.weakDomainSpan ψ α)
     {D D' : G.WeakNodalDomain ψ} (hDD' : D ≠ D') {z w : V} (hzD : z ∈ (D : Set V))
@@ -687,9 +701,9 @@ private theorem eq_of_mem_of_adj (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) {α
     · simp only [mul_self_pos.mpr hw, ↓reduceIte]
   linarith [(mul_eq_zero.mp hsum).resolve_right fun h ↦ by simp [h] at hpos]
 
-/-- **Lemma 2 of Davies, Leydold and Stadler.** On a connected graph, if `a ψ`, with `a` the
-coefficients of the weak nodal domains of a nonzero `ψ`, is an eigenvector for `θ` like `ψ`, then
-two weak nodal domains that meet carry the same coefficient. -/
+/-- *Lemma 2 of Davies, Leydold and Stadler.* On a connected graph, if $`a \psi`, with $`a` the
+coefficients of the weak nodal domains of a nonzero {lean}`ψ`, is an eigenvector for {lean}`θ` like
+{lean}`ψ`, then two weak nodal domains that meet carry the same coefficient. -/
 private theorem eq_of_mem_of_mem (hG : G.Connected) (hψ0 : ψ ≠ 0)
     (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) {α : G.WeakNodalDomain ψ → ℝ}
     (hα : G.lapMatrix ℝ *ᵥ G.weakDomainSpan ψ α = θ • G.weakDomainSpan ψ α)
@@ -708,9 +722,9 @@ private theorem eq_of_mem_of_mem (hG : G.Connected) (hψ0 : ψ ≠ 0)
   refine eq_of_mem_of_adj hψ hα hDD' d.fst.property hzD' hz d.snd.property hzw fun hw ↦ hd₂ ⟨hw, ?_⟩
   exact D'.property.mem_of_adj hzD' hzw fun x _ ↦ by rw [hw, mul_zero]
 
-/-- On a connected graph, if `a ψ`, with `a` the coefficients of the weak nodal domains of a
-nonzero `ψ`, is an eigenvector for `θ` like `ψ`, then `a` is constant, so `a ψ` is a multiple
-of `ψ`. -/
+/-- On a connected graph, if $`a \psi`, with $`a` the coefficients of the weak nodal domains of a
+nonzero {lean}`ψ`, is an eigenvector for {lean}`θ` like {lean}`ψ`, then $`a` is constant, so
+$`a \psi` is a multiple of {lean}`ψ`. -/
 private theorem weakDomainSpan_mem_span (hG : G.Connected) (hψ0 : ψ ≠ 0)
     (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) {α : G.WeakNodalDomain ψ → ℝ}
     (hα : G.lapMatrix ℝ *ᵥ G.weakDomainSpan ψ α = θ • G.weakDomainSpan ψ α) :
@@ -739,9 +753,10 @@ private theorem weakDomainSpan_mem_span (hG : G.Connected) (hψ0 : ψ ≠ 0)
   rw [weakDomainSpan_apply, Pi.smul_apply, smul_eq_mul, Pi.mul_apply,
     ← Reachable.apply_eq_apply hedge (hG.preconnected v v₀)]
 
-/-- **The weak nodal domain theorem** (Davies, Leydold and Stadler). If `L ψ = θ ψ` for the
-Laplacian `L` of a connected graph `G`, then `ψ` has at most `1 + m` weak nodal domains, where `m`
-is the number of Laplacian eigenvalues less than `θ`, counted with multiplicity. -/
+/-- *The weak nodal domain theorem* (Davies, Leydold and Stadler). If $`L \psi = \theta \psi` for
+the Laplacian $`L` of a connected graph {lean}`G`, then {lean}`ψ` has at most $`1 + m` weak nodal
+domains, where $`m` is the number of Laplacian eigenvalues less than {lean}`θ`, counted with
+multiplicity. -/
 theorem ncard_weakNodalDomains_le (hG : G.Connected) (hψ : G.lapMatrix ℝ *ᵥ ψ = θ • ψ) :
     {D | G.IsWeakNodalDomain ψ D}.ncard ≤ 1 + #{i | G.lapEigenvalues i < θ} := by
   by_cases hψ0 : ψ = 0

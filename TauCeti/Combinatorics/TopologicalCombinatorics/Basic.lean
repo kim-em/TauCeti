@@ -17,27 +17,38 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Algebra.Order.Group.Int
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplex grids and staircase vertices
 
-`simplexGrid` enumerates the integer barycentric coordinates of the scaled simplex, using
-`Fintype.piFinset` for the coordinate box; by `cons_zero_mem_simplexGrid_iff` its points on the
-facet `x₀ = 0` are those of the grid of one dimension less. `kuhnVertex` adds successive
-differences of the unit vectors `Pi.single i 1` in the order specified by a permutation.
-`sum_kuhnVertex` shows that this operation preserves the coordinate sum. `kuhnVertex_injective`
+{forward (full := TauCeti.TopologicalCombinatorics.simplexGrid)}`simplexGrid` enumerates the integer
+barycentric coordinates of the scaled simplex, using {name}`Fintype.piFinset` for the coordinate
+box; by
+{forward (full := TauCeti.TopologicalCombinatorics.cons_zero_mem_simplexGrid_iff)}`cons_zero_mem_simplexGrid_iff`
+its points on the facet $`x_0 = 0` are those of the grid of one dimension less.
+{forward (full := TauCeti.TopologicalCombinatorics.kuhnVertex)}`kuhnVertex` adds successive
+differences of the unit vectors
+{forward_lean (ns := TauCeti.TopologicalCombinatorics)}`(Pi.single i 1 : Fin (n + 1) → ℤ)` in the
+order specified by a permutation.
+{forward (full := TauCeti.TopologicalCombinatorics.sum_kuhnVertex)}`sum_kuhnVertex` shows that this
+operation preserves the coordinate sum.
+{forward (full := TauCeti.TopologicalCombinatorics.kuhnVertex_injective)}`kuhnVertex_injective`
 distinguishes the vertices by the sum of their coordinates weighted by the coordinate indices.
 
-`kuhnVertex_apply` computes a coordinate of a staircase vertex by counting the steps taken
-so far that raise and that lower it.
+{forward (full := TauCeti.TopologicalCombinatorics.kuhnVertex_apply)}`kuhnVertex_apply` computes a
+coordinate of a staircase vertex by counting the steps taken so far that raise and that lower it.
 
-For `N > 0`, `simplexGrid` is the vertex set of the Kuhn triangulation of the scaled
-simplex. The staircase chains that stay in `simplexGrid` span its maximal simplices.
-Cumulative-coordinate formulas describe each step and show that any two vertices are
+For $`N > 0`, {forward (full := TauCeti.TopologicalCombinatorics.simplexGrid)}`simplexGrid` is the
+vertex set of the Kuhn triangulation of the scaled simplex. The staircase chains that stay in
+{forward (full := TauCeti.TopologicalCombinatorics.simplexGrid)}`simplexGrid` span its maximal
+simplices. Cumulative-coordinate formulas describe each step and show that any two vertices are
 coordinatewise within one, even when the staircase leaves the grid.
 
 This triangulation provides the cells for Sperner labellings; see H. W. Kuhn,
-*Some combinatorial lemmas in topology* (1960).
+_Some combinatorial lemmas in topology_ (1960).
 -/
 
 -- Cumulative-coordinate and distance proofs adapted from TauCetiProject/TauCeti#58337.
@@ -50,12 +61,12 @@ open Finset
 
 namespace TauCeti.TopologicalCombinatorics
 
-/-- The nonnegative integer coordinate vectors of length `n + 1` with total `N`. -/
+/-- The nonnegative integer coordinate vectors of length $`n + 1` with total {lean}`N`. -/
 def simplexGrid (n N : ℕ) : Finset (Fin (n + 1) → ℤ) :=
   (Fintype.piFinset fun _ : Fin (n + 1) => Finset.Icc (0 : ℤ) N).filter
     fun x => ∑ i, x i = (N : ℤ)
 
-/-- Membership in `simplexGrid n N` is equivalent to nonnegativity and total `N`. -/
+/-- Membership in {lean}`simplexGrid n N` is equivalent to nonnegativity and total {lean}`N`. -/
 @[simp] theorem mem_simplexGrid {n N : ℕ} {x : Fin (n + 1) → ℤ} :
     x ∈ simplexGrid n N ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = (N : ℤ) := by
   rw [simplexGrid, Finset.mem_filter, Fintype.mem_piFinset]
@@ -68,14 +79,14 @@ def simplexGrid (n N : ℕ) : Finset (Fin (n + 1) → ℤ) :=
     have hi : x i ≤ ∑ j, x j := Finset.single_le_sum (fun j _ => hx j) (Finset.mem_univ i)
     exact hi.trans_eq hsum
 
-/-- The grid points on the facet `x₀ = 0` are the grid points of dimension one less with a zero
+/-- The grid points on the facet $`x_0 = 0` are the grid points of dimension one less with a zero
 prepended. -/
 theorem cons_zero_mem_simplexGrid_iff {n N : ℕ} {y : Fin (n + 1) → ℤ} :
     (Fin.cons 0 y : Fin (n + 2) → ℤ) ∈ simplexGrid (n + 1) N ↔ y ∈ simplexGrid n N := by
   simp [mem_simplexGrid, Fin.sum_cons, Fin.forall_fin_succ]
 
-/-- Grid membership is equivalent to having total `N` and weakly increasing partial sums
-between zero and `N`. -/
+/-- Grid membership is equivalent to having total {lean}`N` and weakly increasing partial sums
+between zero and {lean}`N`. -/
 theorem mem_simplexGrid_iff_prefixSum {n N : ℕ} {x : Fin (n + 1) → ℤ} :
     x ∈ simplexGrid n N ↔ (∑ j, x j = (N : ℤ)) ∧
       (∀ i : Fin n, 0 ≤ prefixSum (i.val + 1) x ∧ prefixSum (i.val + 1) x ≤ (N : ℤ)) ∧
@@ -109,20 +120,21 @@ theorem mem_simplexGrid_iff_prefixSum {n N : ℕ} {x : Fin (n + 1) → ℤ} :
         have hi : (⟨i.val + 1, by omega⟩ : Fin (n + 2)) = i.succ.castSucc := Fin.ext rfl
         simpa only [hi, le_add_iff_nonneg_right] using h
 
-/-- Starting at `v`, take the first `t` steps in the order `σ`. At position `j : Fin n`,
-the step indexed by `σ j` adds one at `(σ j).castSucc` and subtracts one at `(σ j).succ`.
-The result need not be nonnegative. -/
+/-- Starting at {lean}`v`, take the first {lean}`t` steps in the order {lean}`σ`. At position $`j`
+in {lean}`Fin n`, the step indexed by $`\sigma j` adds one at $`\operatorname{castSucc}(\sigma(j))`
+and subtracts one at $`\operatorname{succ}(\sigma(j))`. The result need not be nonnegative. -/
 def kuhnVertex {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
     (t : Fin (n + 1)) : Fin (n + 1) → ℤ :=
   v + ∑ j ∈ Finset.univ.filter (fun j : Fin n => j.castSucc < t),
     (Pi.single (σ j).castSucc 1 - Pi.single (σ j).succ 1)
 
-/-- The staircase vertex at position `0` is the base vector `v`. -/
+/-- The staircase vertex at position $`0` is the base vector {lean}`v`. -/
 @[simp] theorem kuhnVertex_zero {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n)) :
     kuhnVertex v σ 0 = v := by
   simp [kuhnVertex]
 
-/-- The vertex at position `t.succ` is obtained by taking the next step indexed by `σ t`. -/
+/-- The vertex at position {lean}`t.succ` is obtained by taking the next step indexed by
+{lean}`σ t`. -/
 @[simp] theorem kuhnVertex_succ {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
     (t : Fin n) :
     kuhnVertex v σ t.succ = kuhnVertex v σ t.castSucc +
@@ -138,7 +150,7 @@ def kuhnVertex {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
   simp only [kuhnVertex, hfilter, Finset.sum_insert ht, ← add_assoc]
   rw [add_right_comm]
 
-/-- Every staircase vertex has the same coordinate sum as its base vector `v`. -/
+/-- Every staircase vertex has the same coordinate sum as its base vector {lean}`v`. -/
 @[simp] theorem sum_kuhnVertex {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
     (t : Fin (n + 1)) : ∑ i, kuhnVertex v σ t i = ∑ i, v i := by
   have hstep (j : Fin n) :
@@ -166,8 +178,8 @@ theorem weighted_sum_kuhnVertex {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.
         Fin.val_succ, Nat.cast_add, Nat.cast_one]
       omega
 
-/-- For a fixed base vector `v` and permutation `σ`, the vertices `kuhnVertex v σ t`
-are distinct as `t` varies. -/
+/-- For a fixed base vector {lean}`v` and permutation {lean}`σ`, the vertices
+{forward_lean}`kuhnVertex v σ t` are distinct as $`t` varies. -/
 theorem kuhnVertex_injective {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n)) :
     Function.Injective (kuhnVertex v σ) := by
   intro s t h
@@ -182,8 +194,8 @@ theorem kuhnVertex_injective {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Per
     {s t : Fin (n + 1)} : kuhnVertex v σ s = kuhnVertex v σ t ↔ s = t :=
   (kuhnVertex_injective v σ).eq_iff
 
-/-- The `i`-th coordinate of a staircase vertex: the base coordinate, plus one for each step so far
-that raises coordinate `i`, minus one for each step so far that lowers it. -/
+/-- The {lean}`i`-th coordinate of a staircase vertex: the base coordinate, plus one for each step
+so far that raises coordinate {lean}`i`, minus one for each step so far that lowers it. -/
 theorem kuhnVertex_apply {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
     (t i : Fin (n + 1)) :
     kuhnVertex v σ t i = v i + #{k | k.castSucc < t ∧ i = (σ k).castSucc} -
@@ -191,8 +203,8 @@ theorem kuhnVertex_apply {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (F
   simp [kuhnVertex, Finset.sum_apply, Pi.single_apply, Finset.sum_sub_distrib, Finset.sum_boole,
     Finset.filter_filter, add_sub_assoc]
 
-/-- In cumulative coordinates the step at position `σ.symm j` is the only one that changes
-the sum up to the coordinate `j.castSucc`, and it increments that sum by one. -/
+/-- In cumulative coordinates the step at position {lean}`σ.symm j` is the only one that changes
+the sum up to the coordinate {lean}`j.castSucc`, and it increments that sum by one. -/
 theorem sum_Iic_kuhnVertex_castSucc {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equiv.Perm (Fin n))
     (t : Fin (n + 1)) (j : Fin n) :
     ∑ i ∈ Iic j.castSucc, kuhnVertex v σ t i =
@@ -252,7 +264,7 @@ theorem abs_kuhnVertex_sub_le_one {n : ℕ} (v : Fin (n + 1) → ℤ) (σ : Equi
   rw [abs_le]
   omega
 
-/-- The last coordinate drops by one when the chain takes the step indexed by `Fin.last n`. -/
+/-- The last coordinate drops by one when the chain takes the step indexed by {lean}`Fin.last n`. -/
 theorem kuhnVertex_apply_last {n : ℕ} (v : Fin (n + 2) → ℤ) (σ : Equiv.Perm (Fin (n + 1)))
     (t : Fin (n + 2)) :
     kuhnVertex v σ t (Fin.last (n + 1)) =

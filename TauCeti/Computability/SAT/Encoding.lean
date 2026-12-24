@@ -11,15 +11,21 @@ public import TauCeti.Computability.BitString.ListEncoding
 public import TauCeti.Logic.Propositional.Clause
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Tactic.DeriveFintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary encodings of conjunctive normal forms
 
 The input to SAT is a binary code for a list of lists of literals. A literal is encoded by its sign
 and the delimited binary numeral of its variable. The same list delimiters mark the boundaries of
-literals and clauses, so both empty formulas and empty clauses have unambiguous encodings.
-A scan following the canonical CNF transitions from `clause` reaches `done` exactly on the words
-`encodeCNF F` for clause presentations `F`.
+literals and clauses, so both empty formulas and empty clauses have unambiguous encodings. A scan
+following the canonical CNF transitions from
+{forward (full := TauCeti.Propositional.CNFParseState.clause)}`clause` reaches
+{forward (full := TauCeti.Propositional.CNFParseState.done)}`done` exactly on the words
+{forward_lean (ns := TauCeti.Propositional.instDecidableEqCNFParseState)}`encodeCNF F` for clause
+presentations $`F`.
 -/
 
 public section
@@ -284,7 +290,7 @@ theorem foldl_encodeCNF (F : List (List (Literal ℕ))) :
   | nil => simp
   | cons C F ih => simp [List.foldl_append, foldl_encodeClause, ih]
 
-/-- A scanner whose state projects to the CNF transitions finishes in `done` precisely on
+/-- A scanner whose state projects to the CNF transitions finishes in {name}`done` precisely on
 canonical formula codes. -/
 theorem phase_foldl_eq_done_iff {α : Type*} (phase : α → CNFParseState)
     (step : α → Bool → α) (advance : ∀ s b, phase (step s b) = (phase s).next b)

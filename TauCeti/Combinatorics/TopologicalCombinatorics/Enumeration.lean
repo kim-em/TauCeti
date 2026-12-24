@@ -8,22 +8,27 @@ module
 public import TauCeti.Combinatorics.TopologicalCombinatorics.Cells
 import TauCeti.Data.Fin.Tuple.Spacing
 import Mathlib.Data.Fin.Tuple.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting Kuhn cells
 
-The `N`-th staircase subdivision of the `n`-simplex has `N ^ n` cells. In cumulative
-coordinates, a cell is a weakly increasing vector in `[0, N)` together with a step order
-that visits tied coordinates in decreasing coordinate order. Recording these coordinates
-in reverse step order gives a word of length `n` on `N` letters. Stable sorting recovers
-the cumulative coordinates and the step order, proving `card_kuhnCells`.
+The $`N`-th staircase subdivision of the $`n`-simplex has $`N^n` cells. In cumulative coordinates, a
+cell is a weakly increasing vector in $`[0, N)` together with a step order that visits tied
+coordinates in decreasing coordinate order. Recording these coordinates in reverse step order gives
+a word of length $`n` on $`N` letters. Stable sorting recovers the cumulative coordinates and the
+step order, proving
+{forward (full := TauCeti.TopologicalCombinatorics.card_kuhnCells)}`card_kuhnCells`.
 
-The membership criterion `mem_kuhnCells_iff_prefixSum` also tests whether a proposed
-staircase extension of a face stays inside the simplex.
+The membership criterion
+{name (full := TauCeti.TopologicalCombinatorics.mem_kuhnCells_iff_prefixSum)}`mem_kuhnCells_iff_prefixSum`
+also tests whether a proposed staircase extension of a face stays inside the simplex.
 
-The subdivision is due to H. W. Kuhn, *Some combinatorial lemmas in topology* (1960).
+The subdivision is due to H. W. Kuhn, _Some combinatorial lemmas in topology_ (1960).
 The counting argument is adapted from the unmerged TauCetiProject/TauCeti#56844, using
-Mathlib's `Tuple.sort` and its characterization by monotonicity and stability.
+Mathlib's {name}`Tuple.sort` and its characterization by monotonicity and stability.
 -/
 
 public section
@@ -113,7 +118,7 @@ private theorem kuhnCellOfWord_kuhnCellWord {n N : ℕ}
   · ext i
     simp [kuhnCellOfWord, ← hπ, π]
 
-/-- The `N`-th subdivision of the `n`-simplex has `N ^ n` Kuhn cells. -/
+/-- The {lean}`N`-th subdivision of the {lean}`n`-simplex has $`N^n` Kuhn cells. -/
 @[simp] theorem card_kuhnCells (n N : ℕ) : (kuhnCells n N).card = N ^ n := by
   calc
     _ = (Fintype.piFinset (fun _ : Fin n ↦ Ico (0 : ℤ) (N : ℤ))).card :=

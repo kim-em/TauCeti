@@ -9,36 +9,40 @@ public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.Data.Multiset.Sort
 public import Mathlib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.Order.Prod.Lex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-line arrays and matrices of natural numbers
 
-A **two-line array** over linear orders `α` and `β` is a list of pairs `(u₁, v₁), …, (uₙ, vₙ)`
-which is weakly increasing in the lexicographic order; these are the inputs of the
-Robinson--Schensted--Knuth correspondence (`TauCeti.robinsonSchenstedKnuthEquiv`). When `α` and `β`
-are finite, a two-line array is the same thing as a matrix of natural numbers indexed by `α` and
-`β`: the entry at `(i, j)` is the number of occurrences of the pair `(i, j)`
-(`TauCeti.twoLineArrayEquivMatrix`). Under this correspondence the bottom letters of the array
-are counted by the column sums of the matrix, and the array is unchanged, up to order, by
-swapping its two lines exactly when the matrix is symmetric.
+A *two-line array* over linear orders $`\alpha` and $`\beta` is a list of pairs
+$`(u_1, v_1), \ldots, (u_n, v_n)` which is weakly increasing in the lexicographic order; these are
+the inputs of the Robinson--Schensted--Knuth correspondence
+({name (scope := "TauCeti.Combinatorics.Young.KnuthCorrespondence")}`TauCeti.robinsonSchenstedKnuthEquiv`).
+When $`\alpha` and $`\beta` are finite, a two-line array is the same thing as a matrix of natural
+numbers indexed by $`\alpha` and $`\beta`: the entry at $`(i, j)` is the number of occurrences of
+the pair $`(i, j)` ({forward}`TauCeti.twoLineArrayEquivMatrix`). Under this correspondence the
+bottom letters of the array are counted by the column sums of the matrix, and the array is
+unchanged, up to order, by swapping its two lines exactly when the matrix is symmetric.
 
 ## Main definitions
 
-* `TauCeti.twoLineArrayEquivMatrix`: two-line arrays over finite linear orders correspond to
-  matrices of natural numbers.
+* {forward}`TauCeti.twoLineArrayEquivMatrix`: two-line arrays over finite linear orders correspond
+  to matrices of natural numbers.
 
 ## Main statements
 
-* `TauCeti.count_map_snd_eq_sum_twoLineArrayEquivMatrix`: the number of occurrences of a bottom
-  letter is the corresponding column sum.
-* `TauCeti.perm_map_swap_iff_isSymm_twoLineArrayEquivMatrix`: symmetric two-line arrays
+* {forward}`TauCeti.count_map_snd_eq_sum_twoLineArrayEquivMatrix`: the number of occurrences of a
+  bottom letter is the corresponding column sum.
+* {forward}`TauCeti.perm_map_swap_iff_isSymm_twoLineArrayEquivMatrix`: symmetric two-line arrays
   correspond to symmetric matrices.
 
 ## References
 
-* D. E. Knuth, *Permutations, matrices, and generalized Young tableaux*, Pacific J. Math. 34
+* D. E. Knuth, _Permutations, matrices, and generalized Young tableaux_, Pacific J. Math. 34
   (1970), 709--727.
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Cambridge University Press (1999),
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, Cambridge University Press (1999),
   Section 7.11.
 -/
 
@@ -50,8 +54,8 @@ open List
 
 variable {α β : Type*} [LinearOrder α] [LinearOrder β] [Fintype α] [Fintype β]
 
-/-- **Two-line arrays are matrices of natural numbers**: a two-line array over `α` and `β`
-corresponds to the matrix whose entry at `(i, j)` counts the occurrences of the pair `(i, j)`. -/
+/-- *Two-line arrays are matrices of natural numbers*: a two-line array over {lean}`α` and {lean}`β`
+corresponds to the matrix whose entry at $`(i, j)` counts the occurrences of the pair $`(i, j)`. -/
 noncomputable def twoLineArrayEquivMatrix :
     {ws : List (α × β) // (ws.map toLex).SortedLE} ≃ Matrix α β ℕ :=
   Equiv.ofBijective (fun ws => Matrix.of fun i j => ws.val.count (i, j))
@@ -70,20 +74,21 @@ noncomputable def twoLineArrayEquivMatrix :
           exact (Multiset.pairwise_sort s (· ≤ ·)).sortedLE
         · simp [← Multiset.coe_count, ← Multiset.map_coe, s, Function.comp_def]⟩
 
-/-- The entry of the matrix of a two-line array at `(i, j)` counts the occurrences of `(i, j)`. -/
+/-- The entry of the matrix of a two-line array at $`(i, j)` counts the occurrences of $`(i, j)`. -/
 @[simp]
 theorem twoLineArrayEquivMatrix_apply (ws : {ws : List (α × β) // (ws.map toLex).SortedLE})
     (i : α) (j : β) : twoLineArrayEquivMatrix ws i j = ws.val.count (i, j) :=
   (rfl)
 
-/-- The two-line array of a matrix `A` contains the pair `(i, j)` exactly `A i j` times. -/
+/-- The two-line array of a matrix {lean}`A` contains the pair $`(i, j)` exactly {lean}`A i j`
+times. -/
 @[simp]
 theorem _root_.Matrix.count_twoLineArrayEquivMatrix_symm (A : Matrix α β ℕ) (i : α) (j : β) :
     (twoLineArrayEquivMatrix.symm A).val.count (i, j) = A i j := by
   rw [← twoLineArrayEquivMatrix_apply, Equiv.apply_symm_apply]
 
-/-- The number of occurrences of `j` among the bottom letters of a two-line array is the `j`-th
-column sum of its matrix. -/
+/-- The number of occurrences of {lean}`j` among the bottom letters of a two-line array is the
+{lean}`j`-th column sum of its matrix. -/
 theorem count_map_snd_eq_sum_twoLineArrayEquivMatrix
     (ws : {ws : List (α × β) // (ws.map toLex).SortedLE}) (j : β) :
     (ws.val.map Prod.snd).count j = ∑ i, twoLineArrayEquivMatrix ws i j := by

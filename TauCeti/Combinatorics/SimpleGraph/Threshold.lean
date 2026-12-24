@@ -12,12 +12,15 @@ import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Data.Finset.Max
 import Mathlib.Order.Interval.Set.IsoIoo
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Threshold graphs
 
-A graph is a *threshold graph* if there are real vertex weights `w` and a threshold `t` such
-that distinct vertices `x` and `y` are adjacent exactly when `t < w x + w y`.
+A graph is a _threshold graph_ if there are real vertex weights $`w` and a threshold $`t` such
+that distinct vertices $`x` and $`y` are adjacent exactly when $`t < w(x) + w(y)`.
 
 The theorem of Chvátal and Hammer characterises the threshold graphs on a finite vertex set
 without weights: a graph is threshold exactly when every nonempty set of vertices contains a
@@ -27,31 +30,32 @@ vertices one at a time and assigns the weights in the reverse order.
 
 ## Main definitions
 
-* `SimpleGraph.IsThreshold G`: adjacency of distinct vertices is `t < w x + w y` for some
-  weights `w` and threshold `t`.
+* {forward_lean}`SimpleGraph.IsThreshold G`: adjacency of distinct vertices is $`t < w(x) + w(y)`
+  for some weights $`w` and threshold $`t`.
 
 ## Main results
 
-* `SimpleGraph.isThreshold_iff`: on a finite vertex type, a graph is threshold exactly when
+* {forward}`SimpleGraph.isThreshold_iff`: on a finite vertex type, a graph is threshold exactly when
   every nonempty finite set of vertices contains a vertex isolated or universal in it.
-* `SimpleGraph.isThreshold_induce_iff`, `SimpleGraph.IsThreshold.induce`,
-  `SimpleGraph.IsThreshold.comap`, `SimpleGraph.Iso.isThreshold_iff`,
-  `SimpleGraph.isThreshold_compl_iff`: threshold graphs are closed under induced subgraphs,
+* {forward}`SimpleGraph.isThreshold_induce_iff`, {forward}`SimpleGraph.IsThreshold.induce`,
+  {forward}`SimpleGraph.IsThreshold.comap`, {forward}`SimpleGraph.Iso.isThreshold_iff`,
+  {forward}`SimpleGraph.isThreshold_compl_iff`: threshold graphs are closed under induced subgraphs,
   isomorphism and, on a finite vertex type, complement.
-* `SimpleGraph.IsThreshold.exists_abs_lt_one`: a threshold graph has a description with
-  threshold `0` and weights in `(-1, 1)`.
-* `SimpleGraph.IsThreshold.of_induce_compl_singleton`: adding an isolated or a universal vertex
-  to a threshold graph gives a threshold graph.
+* {forward}`SimpleGraph.IsThreshold.exists_abs_lt_one`: a threshold graph has a description with
+  threshold $`0` and weights in $`(-1, 1)`.
+* {forward}`SimpleGraph.IsThreshold.of_induce_compl_singleton`: adding an isolated or a universal
+  vertex to a threshold graph gives a threshold graph.
 
 ## References
 
-The definition of `SimpleGraph.IsThreshold` and the statement of `SimpleGraph.isThreshold_iff`
-follow B. Braams's [lean-ASGT](https://github.com/bjbraams/lean-ASGT),
-`ASGT/LaplacianSpectra/Bounds.lean`. The proofs here are new.
+The definition of {forward}`SimpleGraph.IsThreshold` and the statement of
+{forward}`SimpleGraph.isThreshold_iff` follow B. Braams's
+[lean-ASGT](https://github.com/bjbraams/lean-ASGT), file ASGT/LaplacianSpectra/Bounds.lean. The proofs
+here are new.
 
-* V. Chvátal, P. L. Hammer, *Aggregation of inequalities in integer programming*, Annals of
+* V. Chvátal, P. L. Hammer, _Aggregation of inequalities in integer programming_, Annals of
   Discrete Mathematics 1 (1977), 145–162.
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Springer, 2012, §3.11.1, p. 53.
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Springer, 2012, §3.11.1, p. 53.
 -/
 
 public section
@@ -64,8 +68,8 @@ variable {V W : Type*} (G : SimpleGraph V)
 
 /-! ### Threshold graphs -/
 
-/-- A threshold graph: there are real vertex weights `w` and a threshold `t` such that distinct
-vertices `x` and `y` are adjacent exactly when `t < w x + w y`. -/
+/-- A threshold graph: there are real vertex weights $`w` and a threshold $`t` such that distinct
+vertices $`x` and $`y` are adjacent exactly when $`t < w(x) + w(y)`. -/
 def IsThreshold : Prop :=
   ∃ (w : V → ℝ) (t : ℝ), ∀ x y, x ≠ y → (G.Adj x y ↔ t < w x + w y)
 
@@ -104,9 +108,9 @@ theorem IsThreshold.induce (h : G.IsThreshold) (s : Set V) : (G.induce s).IsThre
 theorem Iso.isThreshold_iff {H : SimpleGraph W} (e : G ≃g H) : G.IsThreshold ↔ H.IsThreshold :=
   ⟨fun h ↦ h.of_embedding e.symm.toEmbedding, fun h ↦ h.of_embedding e.toEmbedding⟩
 
-/-- Weights `w` on `s` describing the adjacency of the subgraph induced on `s` extend to weights
-`w'` on all vertices, equal to `w` on `s`, that describe the adjacency of distinct vertices of
-`s`. -/
+/-- Weights {lean}`w` on {lean}`s` describing the adjacency of the subgraph induced on {lean}`s`
+extend to weights $`w'` on all vertices, equal to {lean}`w` on {lean}`s`, that describe the
+adjacency of distinct vertices of {lean}`s`. -/
 private theorem exists_extend_of_induce {s : Set V} {w : s → ℝ} {t : ℝ}
     (hw : ∀ x y : s, x ≠ y → ((G.induce s).Adj x y ↔ t < w x + w y)) :
     ∃ w' : V → ℝ, (∀ x (hx : x ∈ s), w' x = w ⟨x, hx⟩) ∧
@@ -117,8 +121,8 @@ private theorem exists_extend_of_induce {s : Set V} {w : s → ℝ} {t : ℝ}
   rw [he x hx, he y hy]
   exact induce_adj.symm.trans (hw ⟨x, hx⟩ ⟨y, hy⟩ fun h ↦ hxy (congrArg Subtype.val h))
 
-/-- The subgraph induced on `s` is a threshold graph exactly when there are weights on all
-vertices and a threshold that describe the adjacency of distinct vertices of `s`. -/
+/-- The subgraph induced on {lean}`s` is a threshold graph exactly when there are weights on all
+vertices and a threshold that describe the adjacency of distinct vertices of {lean}`s`. -/
 theorem isThreshold_induce_iff {s : Set V} :
     (G.induce s).IsThreshold ↔ ∃ (w : V → ℝ) (t : ℝ),
       ∀ x ∈ s, ∀ y ∈ s, x ≠ y → (G.Adj x y ↔ t < w x + w y) := by
@@ -130,8 +134,9 @@ theorem isThreshold_induce_iff {s : Set V} :
     exact ⟨fun x ↦ w x, t, fun x y hxy ↦
       induce_adj.trans (hw x x.property y y.property fun h ↦ hxy (Subtype.ext h))⟩
 
-/-- If weights and a threshold describe the adjacency of distinct vertices of a nonempty finite
-set `S`, then `S` contains a vertex adjacent to no other vertex of `S`, or to all of them. -/
+/-- If weights and a threshold describe the adjacency of distinct vertices of a nonempty finite set
+{lean}`S`, then {lean}`S` contains a vertex adjacent to no other vertex of {lean}`S`, or to all of
+them. -/
 private theorem exists_isolated_or_universal_of_weights {w : V → ℝ} {t : ℝ} {S : Finset V}
     (hS : S.Nonempty) (hw : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → (G.Adj x y ↔ t < w x + w y)) :
     ∃ x ∈ S, (∀ y ∈ S, y ≠ x → ¬ G.Adj x y) ∨ (∀ y ∈ S, y ≠ x → G.Adj x y) := by
@@ -162,9 +167,10 @@ private theorem adj_iff_lt_update_add [DecidableEq V] {w : V → ℝ} {t c : ℝ
   · rw [Function.update_of_ne hax, Function.update_of_ne hbx]
     exact hw a ⟨ha, hax⟩ b ⟨hb, hbx⟩ hab
 
-/-- If weights and a threshold describe the adjacency of distinct vertices of `S \ {x}`, and `x`
-is adjacent to no other vertex of the finite set `S` or to all of them, then the weight of `x`
-can be changed so that the weights describe the adjacency of distinct vertices of `S`. -/
+/-- If weights and a threshold describe the adjacency of distinct vertices of {lean}`S \ {x}`, and
+{lean}`x` is adjacent to no other vertex of the finite set {lean}`S` or to all of them, then the
+weight of {lean}`x` can be changed so that the weights describe the adjacency of distinct vertices
+of {lean}`S`. -/
 private theorem exists_weights_of_erase [DecidableEq V] {w : V → ℝ} {t : ℝ} {S : Finset V} {x : V}
     (hw : ∀ a ∈ S.erase x, ∀ b ∈ S.erase x, a ≠ b → (G.Adj a b ↔ t < w a + w b))
     (hx : (∀ y ∈ S, y ≠ x → ¬ G.Adj x y) ∨ (∀ y ∈ S, y ≠ x → G.Adj x y)) :
@@ -207,7 +213,7 @@ theorem IsThreshold.exists_isolated_or_universal (h : G.IsThreshold) {S : Finset
   obtain ⟨w, t, hw⟩ := h
   exact exists_isolated_or_universal_of_weights hS fun x _ y _ hxy ↦ hw x y hxy
 
-/-- **Threshold graphs, recursively** (Chvátal–Hammer): a graph on a finite vertex type is a
+/-- *Threshold graphs, recursively* (Chvátal–Hammer): a graph on a finite vertex type is a
 threshold graph exactly when every nonempty set of vertices contains a vertex that is adjacent
 to no other vertex of the set, or to all of them. -/
 theorem isThreshold_iff [Finite V] :
@@ -231,8 +237,8 @@ theorem IsThreshold.compl [Finite V] (h : G.IsThreshold) : Gᶜ.IsThreshold := b
 theorem isThreshold_compl_iff [Finite V] : Gᶜ.IsThreshold ↔ G.IsThreshold :=
   ⟨fun h ↦ by simpa only [compl_compl] using h.compl, IsThreshold.compl⟩
 
-/-- A threshold graph has a description with threshold `0` and weights of absolute value less
-than `1`: the weights are transformed by an odd increasing bounded function. -/
+/-- A threshold graph has a description with threshold $`0` and weights of absolute value less
+than $`1`: the weights are transformed by an odd increasing bounded function. -/
 theorem IsThreshold.exists_abs_lt_one (h : G.IsThreshold) :
     ∃ w : V → ℝ, (∀ x, |w x| < 1) ∧ ∀ x y, x ≠ y → (G.Adj x y ↔ 0 < w x + w y) := by
   obtain ⟨w, t, hw⟩ := h
@@ -255,8 +261,8 @@ theorem IsThreshold.exists_abs_lt_one (h : G.IsThreshold) :
   · rw [hw x y hxy, he]
     constructor <;> intro h <;> linarith
 
-/-- **Adding an isolated or a universal vertex**: if the graph induced on the complement of a
-vertex `x` is a threshold graph and `x` is adjacent to no other vertex or to all of them, then
+/-- *Adding an isolated or a universal vertex*: if the graph induced on the complement of a vertex
+{lean}`x` is a threshold graph and {lean}`x` is adjacent to no other vertex or to all of them, then
 the graph is a threshold graph. -/
 theorem IsThreshold.of_induce_compl_singleton {x : V} (h : (G.induce {x}ᶜ).IsThreshold)
     (hx : (∀ y, y ≠ x → ¬ G.Adj x y) ∨ (∀ y, y ≠ x → G.Adj x y)) : G.IsThreshold := by

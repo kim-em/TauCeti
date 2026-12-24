@@ -12,57 +12,64 @@ public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 public import TauCeti.Combinatorics.Young.SemistandardTableau
 import Mathlib.Algebra.BigOperators.Intervals
 import TauCeti.Combinatorics.Young.Diagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kostka numbers
 
-The *content* of a semistandard Young tableau records how often each natural number is used as an
-entry, and the *Kostka number* `K_{μ w}` counts the semistandard tableaux of shape `μ` and content
-`w`.  This file defines both, proves that the tableaux of a given content are finite, and
+The _content_ of a semistandard Young tableau records how often each natural number is used as an
+entry, and the _Kostka number_ $`K_{\mu w}` counts the semistandard tableaux of shape $`\mu` and
+content $`w`. This file defines both, proves that the tableaux of a given content are finite, and
 establishes the two facts that make the Kostka numbers a triangular array for the dominance order:
-the tableau of shape `μ` whose `i`-th row consists of `i`s is the only one of content
-`μ.rowLen` (so `K_{μ μ} = 1`), and a tableau of shape `μ` and content `w` forces every partial sum
-`∑_{i < k} w i` to be at most the corresponding partial sum of the row lengths of `μ` (so, for
-partitions, `K_{μ ν} = 0` unless `μ` dominates `ν`).
+the tableau of shape $`\mu` whose $`i`-th row consists of $`i`s is the only one of content
+$`\operatorname{rowLen}(\mu)` (so $`K_{\mu \mu} = 1`), and a tableau of shape $`\mu` and content
+$`w` forces every partial sum $`\sum_{i < k} w i` to be at most the corresponding partial sum of the
+row lengths of $`\mu` (so, for partitions, $`K_{\mu \nu} = 0` unless $`\mu` dominates $`\nu`).
 
-The mechanism behind both is a single observation, `SemistandardYoungTableau.le_entry`: the
-entries of a semistandard tableau strictly increase down each column, so the entry in row `i` is at
-least `i`, and therefore the cells carrying an entry smaller than `k` all lie in the first `k`
+The mechanism behind both is a single observation, {name}`SemistandardYoungTableau.le_entry`: the
+entries of a semistandard tableau strictly increase down each column, so the entry in row $`i` is at
+least $`i`, and therefore the cells carrying an entry smaller than $`k` all lie in the first $`k`
 rows.
 
-Mathlib's `SemistandardYoungTableau` fills the cells with natural numbers starting at `0`, so the
-alphabet here is `0, 1, 2, …` rather than the classical `1, 2, 3, …` and the content of the
-highest-weight tableau `SemistandardYoungTableau.highestWeight μ` is `μ.rowLen` on the nose.
+Mathlib's {name}`SemistandardYoungTableau` fills the cells with natural numbers starting at $`0`, so
+the alphabet here is $`0, 1, 2, \ldots` rather than the classical $`1, 2, 3, \ldots` and the content
+of the highest-weight tableau {forward_lean}`SemistandardYoungTableau.highestWeight μ` is
+$`\operatorname{rowLen}(\mu)` on the nose.
 
 ## Main definitions
 
-* `SemistandardYoungTableau.content`: the content (or weight) of a semistandard Young
-  tableau, `content T i` being the number of cells filled with `i`.
-* `TauCeti.diagramKostkaNumber`: the number of semistandard Young tableaux of a given shape and
-  content.
-* `TauCeti.kostkaNumber`: the Kostka number of two partitions of the same natural number, the
-  shape and the content being read off their Young diagrams.
+* {forward}`SemistandardYoungTableau.content`: the content (or weight) of a semistandard Young
+  tableau, {forward_lean (ns := SemistandardYoungTableau)}`content T i` being the number of cells
+  filled with $`i`.
+* {forward}`TauCeti.diagramKostkaNumber`: the number of semistandard Young tableaux of a given shape
+  and content.
+* {forward}`TauCeti.kostkaNumber`: the Kostka number of two partitions of the same natural number,
+  the shape and the content being read off their Young diagrams.
 
 ## Main results
 
-* `SemistandardYoungTableau.content_le_rowLen_zero`: each letter occurs at most `μ.rowLen 0` times
-  in a semistandard tableau of shape `μ`.
-* `SemistandardYoungTableau.sum_content_le_sum_take_rowLens`: the partial sums of the
-  content of a tableau of shape `μ` are bounded by those of the row lengths of `μ`.
-* `SemistandardYoungTableau.sum_content_sub_le_sum_take_rowLens`: for a tableau with entries
-  smaller than `N`, the multiplicities of the `k` largest letters `N - 1, …, N - k` also sum to at
-  most the first `k` row lengths of `μ`.
-* `SemistandardYoungTableau.eq_highestWeight_of_content_eq_rowLen`: a tableau of shape `μ`
-  and content `μ.rowLen` is the highest-weight tableau.
-* `SemistandardYoungTableau.finite_content_eq`: the tableaux of a fixed shape and content
+* {forward}`SemistandardYoungTableau.content_le_rowLen_zero`: each letter occurs at most
+  $`\operatorname{rowLen}(\mu, 0)` times in a semistandard tableau of shape $`\mu`.
+* {forward}`SemistandardYoungTableau.sum_content_le_sum_take_rowLens`: the partial sums of the
+  content of a tableau of shape $`\mu` are bounded by those of the row lengths of $`\mu`.
+* {forward}`SemistandardYoungTableau.sum_content_sub_le_sum_take_rowLens`: for a tableau with
+  entries smaller than $`N`, the multiplicities of the $`k` largest letters $`N - 1, \ldots, N - k`
+  also sum to at most the first $`k` row lengths of $`\mu`.
+* {forward}`SemistandardYoungTableau.eq_highestWeight_of_content_eq_rowLen`: a tableau of shape
+  $`\mu` and content $`\operatorname{rowLen}(\mu)` is the highest-weight tableau.
+* {forward}`SemistandardYoungTableau.finite_content_eq`: the tableaux of a fixed shape and content
   are finite, so the Kostka number counts them faithfully.
-* `TauCeti.BoundedSSYT.content_eq_zero`: a tableau in a finite alphabet uses no other letter.
-* `TauCeti.kostkaNumber_self`: `K_{μ μ} = 1`.
-* `TauCeti.kostkaNumber_eq_zero_of_not_dominates`: `K_{μ ν} = 0` unless `μ` dominates `ν`.
+* {forward}`TauCeti.BoundedSSYT.content_eq_zero`: a tableau in a finite alphabet uses no other
+  letter.
+* {forward}`TauCeti.kostkaNumber_self`: $`K_{\mu \mu} = 1`.
+* {forward}`TauCeti.kostkaNumber_eq_zero_of_not_dominates`: $`K_{\mu \nu} = 0` unless $`\mu`
+  dominates $`\nu`.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
 -/
 
 public section
@@ -71,9 +78,9 @@ namespace SemistandardYoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The content, or weight, of a semistandard Young tableau: the multiset of its entries, read as
-a finitely supported multiplicity function, so `content T i` is the number of cells of the shape
-whose entry is `i`. -/
+/-- The content, or weight, of a semistandard Young tableau: the multiset of its entries, read as a
+finitely supported multiplicity function, so {forward_lean}`content T i` is the number of cells of
+the shape whose entry is $`i`. -/
 noncomputable def content (T : _root_.SemistandardYoungTableau μ) : ℕ →₀ ℕ :=
   (μ.cells.val.map fun c => T c.1 c.2).toFinsupp
 
@@ -83,8 +90,8 @@ theorem content_apply (T : _root_.SemistandardYoungTableau μ) (i : ℕ) :
   rw [content, Multiset.toFinsupp_apply, Multiset.count_map]
   simp [Finset.card, Finset.filter_val, eq_comm]
 
-/-- Each letter occurs at most `μ.rowLen 0` times in a semistandard tableau of shape `μ` (at most
-once in each column). -/
+/-- Each letter occurs at most {lean}`μ.rowLen 0` times in a semistandard tableau of shape {lean}`μ`
+(at most once in each column). -/
 theorem content_le_rowLen_zero (T : _root_.SemistandardYoungTableau μ) (i : ℕ) :
     content T i ≤ μ.rowLen 0 := by
   rw [content_apply, ← Finset.card_range (μ.rowLen 0)]
@@ -109,15 +116,15 @@ theorem support_content (T : _root_.SemistandardYoungTableau μ) :
     (content T).support = μ.cells.image fun c => T c.1 c.2 := by
   rw [content, Multiset.toFinsupp_support, Multiset.toFinset_map, Finset.val_toFinset]
 
-/-- The cells carrying an entry smaller than `k` all lie in the first `k` rows. -/
+/-- The cells carrying an entry smaller than {lean}`k` all lie in the first {lean}`k` rows. -/
 theorem filter_entry_lt_subset_filter_fst_lt (T : _root_.SemistandardYoungTableau μ) (k : ℕ) :
     (μ.cells.filter fun c => T c.1 c.2 < k) ⊆ μ.cells.filter fun c => c.1 < k := by
   intro c hc
   rw [Finset.mem_filter] at hc ⊢
   exact ⟨hc.1, lt_of_le_of_lt (le_entry T (by simpa using hc.1)) hc.2⟩
 
-/-- The first `k` values of the content of a tableau count the cells carrying an entry smaller
-than `k`. -/
+/-- The first {lean}`k` values of the content of a tableau count the cells carrying an entry smaller
+than {lean}`k`. -/
 theorem sum_content_eq_card_filter (T : _root_.SemistandardYoungTableau μ) (k : ℕ) :
     ∑ i ∈ Finset.range k, content T i = (μ.cells.filter fun c => T c.1 c.2 < k).card := by
   symm
@@ -136,22 +143,23 @@ theorem sum_content_eq_card_filter (T : _root_.SemistandardYoungTableau μ) (k :
       simp only [Finset.mem_filter, and_assoc]
       exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, h.2 ▸ hik, h.2⟩⟩
 
-/-- The content of a tableau of shape `μ` is a composition of the number of cells of `μ`, once the
-range of summation covers all the entries. -/
+/-- The content of a tableau of shape {lean}`μ` is a composition of the number of cells of
+{lean}`μ`, once the range of summation covers all the entries. -/
 theorem sum_content_eq_card {T : _root_.SemistandardYoungTableau μ} {N : ℕ}
     (hN : ∀ c ∈ μ.cells, T c.1 c.2 < N) :
     ∑ i ∈ Finset.range N, content T i = μ.card := by
   rw [sum_content_eq_card_filter, Finset.filter_true_of_mem hN]
 
-/-- **Dominance bound for the content of a tableau**: the partial sums of the content of a
-semistandard tableau of shape `μ` never exceed the partial sums of the row lengths of `μ`. -/
+/-- *Dominance bound for the content of a tableau*: the partial sums of the content of a
+semistandard tableau of shape {lean}`μ` never exceed the partial sums of the row lengths of
+{lean}`μ`. -/
 theorem sum_content_le_sum_take_rowLens (T : _root_.SemistandardYoungTableau μ) (k : ℕ) :
     ∑ i ∈ Finset.range k, content T i ≤ (μ.rowLens.take k).sum := by
   rw [sum_content_eq_card_filter, YoungDiagram.sum_take_rowLens_eq_card_filter_fst]
   exact Finset.card_le_card (filter_entry_lt_subset_filter_fst_lt T k)
 
-/-- In a semistandard tableau of shape `μ` with entries smaller than `N`, the cells carrying an
-entry at least `N - k` are at most as many as the cells in the first `k` rows. -/
+/-- In a semistandard tableau of shape {lean}`μ` with entries smaller than {lean}`N`, the cells
+carrying an entry at least $`N - k` are at most as many as the cells in the first {lean}`k` rows. -/
 theorem card_filter_sub_le_entry_le_sum_take_rowLens (T : _root_.SemistandardYoungTableau μ)
     {N : ℕ} (hN : ∀ c ∈ μ.cells, T c.1 c.2 < N) (k : ℕ) :
     (μ.cells.filter fun c => N - k ≤ T c.1 c.2).card ≤ (μ.rowLens.take k).sum := by
@@ -177,9 +185,9 @@ theorem card_filter_sub_le_entry_le_sum_take_rowLens (T : _root_.SemistandardYou
     rw [h₂] at h₁ hlt
     exact Prod.ext (by omega) h₂
 
-/-- **Lowest-weight dominance bound for the content of a tableau**: in a semistandard tableau of
-shape `μ` with entries smaller than `N`, the multiplicities of the `k` largest letters
-`N - 1, …, N - k` sum to at most the first `k` row lengths of `μ`. -/
+/-- *Lowest-weight dominance bound for the content of a tableau*: in a semistandard tableau of shape
+{lean}`μ` with entries smaller than {lean}`N`, the multiplicities of the {lean}`k` largest letters
+$`N - 1, \ldots, N - k` sum to at most the first {lean}`k` row lengths of {lean}`μ`. -/
 theorem sum_content_sub_le_sum_take_rowLens (T : _root_.SemistandardYoungTableau μ)
     {N : ℕ} (hN : ∀ c ∈ μ.cells, T c.1 c.2 < N) {k : ℕ} (hk : k ≤ N) :
     ∑ i ∈ Finset.range k, content T (N - 1 - i) ≤ (μ.rowLens.take k).sum := by
@@ -200,7 +208,7 @@ theorem sum_content_sub_le_sum_take_rowLens (T : _root_.SemistandardYoungTableau
   rw [hrefl, YoungDiagram.card] at hsplit
   omega
 
-/-- The highest-weight tableau, whose `i`-th row consists of `i`s, has content the row lengths of
+/-- The highest-weight tableau, whose $`i`-th row consists of $`i`s, has content the row lengths of
 its shape. -/
 @[simp]
 theorem content_highestWeight (μ : YoungDiagram) :
@@ -212,9 +220,9 @@ theorem content_highestWeight (μ : YoungDiagram) :
     _root_.SemistandardYoungTableau.highestWeight_apply]
   aesop
 
-/-- **Uniqueness of the highest-weight tableau**: a semistandard tableau of shape `μ` whose content
-is the row lengths of `μ` has an `i` in every cell of row `i`, so it is
-`SemistandardYoungTableau.highestWeight μ`. -/
+/-- *Uniqueness of the highest-weight tableau*: a semistandard tableau of shape {lean}`μ` whose
+content is the row lengths of {lean}`μ` has an $`i` in every cell of row $`i`, so it is
+{lean}`SemistandardYoungTableau.highestWeight μ`. -/
 theorem eq_highestWeight_of_content_eq_rowLen {T : _root_.SemistandardYoungTableau μ}
     (h : ⇑(content T) = μ.rowLen) : T = _root_.SemistandardYoungTableau.highestWeight μ := by
   have key : ∀ i j : ℕ, (i, j) ∈ μ → T i j = i := by
@@ -266,7 +274,8 @@ namespace BoundedSSYT
 
 variable {n : ℕ} {μ : YoungDiagram}
 
-/-- A tableau written in the alphabet `{0, …, n - 1}` uses no letter outside that alphabet. -/
+/-- A tableau written in the alphabet $`\{0, \ldots, n - 1\}` uses no letter outside that alphabet.
+-/
 theorem content_eq_zero (T : BoundedSSYT n μ) {i : ℕ} (hi : n ≤ i) :
     T.val.content i = 0 := by
   rw [SemistandardYoungTableau.content_apply, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
@@ -276,8 +285,8 @@ theorem content_eq_zero (T : BoundedSSYT n μ) {i : ℕ} (hi : n ≤ i) :
 
 end BoundedSSYT
 
-/-- The **Kostka number** `K_{μ w}` of a shape and a weight function: the number of semistandard
-Young tableaux of shape `μ` whose content is `w`. -/
+/-- The *Kostka number* $`K_{\mu w}` of a shape and a weight function: the number of semistandard
+Young tableaux of shape {lean}`μ` whose content is {lean}`w`. -/
 noncomputable def diagramKostkaNumber (μ : YoungDiagram) (w : ℕ → ℕ) : ℕ :=
   Nat.card {T : _root_.SemistandardYoungTableau μ // ⇑(SemistandardYoungTableau.content T) = w}
 
@@ -297,8 +306,8 @@ theorem diagramKostkaNumber_ne_zero_iff {μ : YoungDiagram} {w : ℕ → ℕ} :
   rw [diagramKostkaNumber_def, Nat.card_ne_zero]
   exact ⟨fun h => h.1.elim fun T => ⟨T.val, T.property⟩, fun ⟨T, hT⟩ => ⟨⟨⟨T, hT⟩⟩, inferInstance⟩⟩
 
-/-- **The diagonal Kostka number is `1`**: the highest-weight tableau is the only semistandard
-tableau of shape `μ` whose content is the row lengths of `μ`. -/
+/-- *The diagonal Kostka number is $`1`*: the highest-weight tableau is the only semistandard
+tableau of shape {lean}`μ` whose content is the row lengths of {lean}`μ`. -/
 @[simp]
 theorem diagramKostkaNumber_rowLen (μ : YoungDiagram) : diagramKostkaNumber μ μ.rowLen = 1 := by
   rw [diagramKostkaNumber_def, Nat.card_eq_one_iff_unique]
@@ -308,9 +317,10 @@ theorem diagramKostkaNumber_rowLen (μ : YoungDiagram) : diagramKostkaNumber μ 
   rw [SemistandardYoungTableau.eq_highestWeight_of_content_eq_rowLen T.property,
     SemistandardYoungTableau.eq_highestWeight_of_content_eq_rowLen T'.property]
 
-/-- **Partial-sum bound for a nonzero Kostka number**: if `K_{μ w} ≠ 0` then every partial sum of
-`w` is bounded by the corresponding partial sum of the row lengths of `μ`.  For partitions this
-becomes the dominance statement `TauCeti.dominates_of_kostkaNumber_ne_zero`. -/
+/-- *Partial-sum bound for a nonzero Kostka number*: if $`K_{\mu w} \ne 0` then every partial sum of
+{lean}`w` is bounded by the corresponding partial sum of the row lengths of {lean}`μ`. For
+partitions this becomes the dominance statement
+{forward}`TauCeti.dominates_of_kostkaNumber_ne_zero`. -/
 theorem sum_le_sum_take_rowLens_of_diagramKostkaNumber_ne_zero {μ : YoungDiagram} {w : ℕ → ℕ}
     (h : diagramKostkaNumber μ w ≠ 0) (k : ℕ) :
     ∑ i ∈ Finset.range k, w i ≤ (μ.rowLens.take k).sum := by
@@ -320,20 +330,20 @@ theorem sum_le_sum_take_rowLens_of_diagramKostkaNumber_ne_zero {μ : YoungDiagra
       Finset.sum_congr rfl fun i _ => (congrFun hT i).symm
     _ ≤ (μ.rowLens.take k).sum := SemistandardYoungTableau.sum_content_le_sum_take_rowLens T k
 
-/-- The **Kostka number** `K_{μ ν}` of two partitions of the same natural number: the number of
-semistandard tableaux of the shape of `μ` whose content is the row lengths of the diagram of `ν`,
-that is (by `YoungDiagram.rowLen_ofPartition`), the tableaux using the entry `i` exactly as often as
-the `i`-th largest part of `ν` prescribes. -/
+/-- The *Kostka number* $`K_{\mu \nu}` of two partitions of the same natural number: the number of
+semistandard tableaux of the shape of {lean}`μ` whose content is the row lengths of the diagram of
+{lean}`ν`, that is (by {name}`YoungDiagram.rowLen_ofPartition`), the tableaux using the entry $`i`
+exactly as often as the $`i`-th largest part of {lean}`ν` prescribes. -/
 noncomputable def kostkaNumber {n : ℕ} (μ ν : n.Partition) : ℕ :=
   diagramKostkaNumber (ofPartition μ) (ofPartition ν).rowLen
 
-/-- The Kostka number of two partitions is the Kostka number of the diagram of `μ` together with
-the row lengths of the diagram of `ν`. -/
+/-- The Kostka number of two partitions is the Kostka number of the diagram of {lean}`μ` together
+with the row lengths of the diagram of {lean}`ν`. -/
 theorem kostkaNumber_def {n : ℕ} (μ ν : n.Partition) :
     kostkaNumber μ ν = diagramKostkaNumber (ofPartition μ) (ofPartition ν).rowLen := (rfl)
 
-/-- A Kostka number of two partitions is nonzero exactly when a tableau of shape `μ` and content
-`ν` exists. -/
+/-- A Kostka number of two partitions is nonzero exactly when a tableau of shape {lean}`μ` and
+content {lean}`ν` exists. -/
 theorem kostkaNumber_ne_zero_iff {n : ℕ} {μ ν : n.Partition} :
     kostkaNumber μ ν ≠ 0 ↔ ∃ T : _root_.SemistandardYoungTableau (ofPartition μ),
       ⇑(SemistandardYoungTableau.content T) = (ofPartition ν).rowLen := by
@@ -344,8 +354,8 @@ theorem kostkaNumber_ne_zero_iff {n : ℕ} {μ ν : n.Partition} :
 theorem kostkaNumber_self {n : ℕ} (μ : n.Partition) : kostkaNumber μ μ = 1 :=
   (kostkaNumber_def μ μ).trans (diagramKostkaNumber_rowLen _)
 
-/-- **The Kostka numbers are triangular for the dominance order**: `K_{μ ν} ≠ 0` forces `μ` to
-dominate `ν`. -/
+/-- *The Kostka numbers are triangular for the dominance order*: $`K_{\mu \nu} \ne 0` forces
+{lean}`μ` to dominate {lean}`ν`. -/
 theorem dominates_of_kostkaNumber_ne_zero {n : ℕ} {μ ν : n.Partition}
     (h : kostkaNumber μ ν ≠ 0) : μ.Dominates ν := by
   refine Nat.Partition.dominates_iff.mpr fun k => ?_
@@ -356,8 +366,8 @@ theorem dominates_of_kostkaNumber_ne_zero {n : ℕ} {μ ν : n.Partition}
     YoungDiagram.rowLens_ofPartition_eq_sort_parts,
     YoungDiagram.rowLens_ofPartition_eq_sort_parts] at hk
 
-/-- **The Kostka numbers vanish off the dominance order**: there is no semistandard tableau of
-shape `μ` and content `ν` unless `μ` dominates `ν`. -/
+/-- *The Kostka numbers vanish off the dominance order*: there is no semistandard tableau of
+shape {lean}`μ` and content {lean}`ν` unless {lean}`μ` dominates {lean}`ν`. -/
 theorem kostkaNumber_eq_zero_of_not_dominates {n : ℕ} {μ ν : n.Partition}
     (h : ¬ μ.Dominates ν) : kostkaNumber μ ν = 0 :=
   not_not.mp fun h' => h (dominates_of_kostkaNumber_ne_zero h')

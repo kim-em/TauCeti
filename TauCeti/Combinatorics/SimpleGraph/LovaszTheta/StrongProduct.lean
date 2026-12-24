@@ -12,28 +12,35 @@ import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib.Analysis.Matrix.Order
 import TauCeti.Combinatorics.SimpleGraph.LovaszTheta.ThreeForms
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lovász theta function of a strong product
 
 The Lovász theta function is multiplicative for the strong product of finite simple graphs:
-`ϑ(G ⊠ H) = ϑ(G) ϑ(H)`, and so `ϑ(G^⊠k) = ϑ(G)^k` for the strong powers.
+$`\vartheta(G \boxtimes H) = \vartheta(G) \vartheta(H)`, and so
+$`\vartheta(G^{\boxtimes k}) = \vartheta(G)^k` for the strong powers.
 
-The lower bound comes from the semidefinite form of `ϑ`: for maximizers `B` of `G` and `B'` of
-`H`, the Kronecker product `B ⊗ₖ B'` is positive semidefinite, has trace `1` and entry sum
-`ϑ(G) ϑ(H)`, and vanishes on the edges of `G ⊠ H`. The upper bound comes from the orthonormal
-representation form: the tensor products `u i ⊗ₜ v k` of optimal orthonormal representations of
-`G` and `H`, with the handle `c ⊗ₜ d`, form an orthonormal representation of `G ⊠ H` that
-certifies the bound `ϑ(G) ϑ(H)`. If a vertex type is empty, both sides are `0`.
+The lower bound comes from the semidefinite form of $`\vartheta`: for maximizers $`B` of $`G` and
+$`B'` of $`H`, the Kronecker product $`B \otimes B'` is positive semidefinite, has trace $`1` and
+entry sum $`\vartheta(G) \vartheta(H)`, and vanishes on the edges of $`G \boxtimes H`. The upper
+bound comes from the orthonormal representation form: the tensor products $`u(i) \otimes v(k)` of
+optimal orthonormal representations of $`G` and $`H`, with the handle $`c \otimes d`, form an
+orthonormal representation of $`G \boxtimes H` that certifies the bound
+$`\vartheta(G) \vartheta(H)`. If a vertex type is empty, both sides are $`0`.
 
 ## Main statements
 
-* `SimpleGraph.lovaszTheta_strongProd`: `ϑ(G ⊠ H) = ϑ(G) ϑ(H)`.
-* `SimpleGraph.lovaszTheta_strongPow`: `ϑ(G^⊠k) = ϑ(G)^k` for every `k`, including `k = 0`.
+* {forward}`SimpleGraph.lovaszTheta_strongProd`:
+  $`\vartheta(G \boxtimes H) = \vartheta(G) \vartheta(H)`.
+* {forward}`SimpleGraph.lovaszTheta_strongPow`: $`\vartheta(G^{\boxtimes k}) = \vartheta(G)^k` for
+  every $`k`, including $`k = 0`.
 
 ## References
 
-* D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1, §20, Lemma (20.5)
+* D. E. Knuth, _The sandwich theorem_, Electron. J. Combin. 1 (1994), #A1, §20, Lemma (20.5)
   and (20.6) to (20.8), p. 22.
 -/
 
@@ -46,7 +53,7 @@ namespace SimpleGraph
 
 variable {V W : Type*} [Fintype V] [Fintype W]
 
-/-- The upper bound `ϑ(G ⊠ H) ≤ ϑ(G) ϑ(H)`. -/
+/-- The upper bound $`\vartheta(G \boxtimes H) \le \vartheta(G) \vartheta(H)`. -/
 private theorem lovaszTheta_strongProd_le (G : SimpleGraph V) (H : SimpleGraph W) :
     (G ⊠ H).lovaszTheta ≤ G.lovaszTheta * H.lovaszTheta := by
   rcases isEmpty_or_nonempty V with hV | hV
@@ -70,7 +77,7 @@ private theorem lovaszTheta_strongProd_le (G : SimpleGraph V) (H : SimpleGraph W
       rw [huG i j hij.1 hij.2, zero_mul]
   · rw [TensorProduct.inner_tmul, mul_pow, mul_mul_mul_comm, hcu, hdv, one_mul]
 
-/-- The lower bound `ϑ(G) ϑ(H) ≤ ϑ(G ⊠ H)`. -/
+/-- The lower bound $`\vartheta(G) \vartheta(H) \le \vartheta(G \boxtimes H)`. -/
 private theorem lovaszTheta_mul_le_lovaszTheta_strongProd (G : SimpleGraph V)
     (H : SimpleGraph W) :
     G.lovaszTheta * H.lovaszTheta ≤ (G ⊠ H).lovaszTheta := by
@@ -93,15 +100,15 @@ private theorem lovaszTheta_mul_le_lovaszTheta_strongProd (G : SimpleGraph V)
     subst hij
     rw [hBH k l (hkl.resolve_left fun h ↦ hne (congrArg (Prod.mk i) h)), mul_zero]
 
-/-- **Lovász's multiplicativity.** The Lovász theta function of the strong product is the
-product of the theta functions: `ϑ(G ⊠ H) = ϑ(G) ϑ(H)`. -/
+/-- *Lovász's multiplicativity.* The Lovász theta function of the strong product is the
+product of the theta functions: $`\vartheta(G \boxtimes H) = \vartheta(G) \vartheta(H)`. -/
 @[simp]
 theorem lovaszTheta_strongProd (G : SimpleGraph V) (H : SimpleGraph W) :
     (G ⊠ H).lovaszTheta = G.lovaszTheta * H.lovaszTheta :=
   (lovaszTheta_strongProd_le G H).antisymm (lovaszTheta_mul_le_lovaszTheta_strongProd G H)
 
-/-- The Lovász theta function of the `k`-th strong power is the `k`-th power:
-`ϑ(G^⊠k) = ϑ(G)^k`, for every `k` including `0`. -/
+/-- The Lovász theta function of the {lean}`k`-th strong power is the {lean}`k`-th power:
+$`\vartheta(G^{\boxtimes k}) = \vartheta(G)^k`, for every {lean}`k` including $`0`. -/
 @[simp]
 theorem lovaszTheta_strongPow (G : SimpleGraph V) (k : ℕ) :
     (G.strongPow k).lovaszTheta = G.lovaszTheta ^ k := by

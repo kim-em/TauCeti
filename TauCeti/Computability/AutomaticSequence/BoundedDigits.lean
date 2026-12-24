@@ -8,34 +8,39 @@ module
 public import TauCeti.Computability.AutomaticSequence.Kernel
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic sequences read with bounded digits
 
-Let `k ≥ 2` and `d : ℕ`. A word `w` on the alphabet `Fin (d + 1)` has the value
-`Nat.ofDigits k (w.map Fin.val)` in base `k`, read least significant digit first; its digits may
-exceed `k - 1`, so a natural number has many such representations. If `a` is `k`-automatic, then
-some automaton with finitely many states outputs `a` at the value of every word on `Fin (d + 1)`
-(`TauCeti.IsAutomatic.exists_dfao_output_eval_eq_ofDigits`). This normalisation lets automata
-read noncanonical radix words, as in Krebs's proof of Cobham's theorem, where words with digits
-up to `2 k` cover the doubled interval `[0, 2 k ^ n]`.
+Let $`k \ge 2` and $`d : \mathbb{N}`. A word $`w` on the alphabet {forward_lean}`Fin (d + 1)` has
+the value {name}`Nat.ofDigits` $`k` applied to $`w` under {name}`List.map` of {name}`Fin.val` in
+base $`k`, read least significant digit first; its digits may exceed $`k - 1`, so a natural number
+has many such representations. If $`a` is $`k`-automatic, then some automaton with finitely many
+states outputs $`a` at the value of every word on {forward_lean}`Fin (d + 1)`
+({forward}`TauCeti.IsAutomatic.exists_dfao_output_eval_eq_ofDigits`). This normalisation lets
+automata read noncanonical radix words, as in Krebs's proof of Cobham's theorem, where words with
+digits up to $`2 k` cover the doubled interval $`[0, 2 k^n]`.
 
-The automaton keeps a state `g` of the `k`-kernel of `a`, which is finite by Eilenberg's theorem,
-together with a pending carry `c ≤ d`, and outputs `g c`. On the digit `e` it writes
-`c + e = k c' + r` with `r < k`, moves to the kernel element `n ↦ g (k * n + r)` and to the carry
-`c'`, which is again at most `d` because `c + e ≤ 2 d ≤ k d`. After reading a word of length `L`
-and value `V` from the initial state `(a, 0)`, the state `(g, c)` satisfies
-`g (n + c) = a (k ^ L * n + V)` for every `n`; at `n = 0` the output is `a V`, including the
+The automaton keeps a state $`g` of the $`k`-kernel of $`a`, which is finite by Eilenberg's theorem,
+together with a pending carry $`c \le d`, and outputs $`g(c)`. On the digit $`e` it writes
+$`c + e = k c' + r` with $`r < k`, moves to the kernel element $`n \mapsto g(k \cdot n + r)` and to
+the carry $`c'`, which is again at most $`d` because $`c + e \le 2 d \le k d`. After reading a word
+of length $`L` and value $`V` from the initial state $`(a, 0)`, the state $`(g, c)` satisfies
+$`g(n + c) = a(k^L \cdot n + V)` for every $`n`; at $`n = 0` the output is $`a(V)`, including the
 contribution of a carry that has not yet been written out.
 
 ## Main results
 
-* `TauCeti.IsAutomatic.exists_dfao_output_eval_eq_ofDigits`: a `k`-automatic sequence is computed
-  by a finite automaton on every word of digits at most `d`, read least significant digit first.
+* {forward}`TauCeti.IsAutomatic.exists_dfao_output_eval_eq_ofDigits`: a $`k`-automatic sequence is
+  computed by a finite automaton on every word of digits at most $`d`, read least significant digit
+  first.
 
 ## References
 
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem*, 2018,
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_, 2018,
   arXiv:1801.06704, Lemma 5 and Section 3.
 -/
 
@@ -47,9 +52,10 @@ namespace TauCeti
 
 variable {k d : ℕ} {Δ : Type u} {a : ℕ → Δ}
 
-/-- The carry automaton on digits at most `d`: its states are pairs of an element `g` of the
-`k`-kernel of `a` and a carry `c ≤ d`, it starts at `(a, 0)` and outputs `g c`. On the digit `e`
-it moves to the kernel element `n ↦ g (k * n + (c + e) % k)` and to the carry `(c + e) / k`. -/
+/-- The carry automaton on digits at most {lean}`d`: its states are pairs of an element $`g` of the
+{lean}`k`-kernel of {lean}`a` and a carry $`c \le d`, it starts at $`(a, 0)` and outputs $`g(c)`. On
+the digit $`e` it moves to the kernel element $`n \mapsto g(k \cdot n + (c + e) \bmod k)` and to the
+carry $`(c + e) / k`. -/
 private def carryDFAO (hk : 2 ≤ k) (a : ℕ → Δ) (d : ℕ) :
     DFAO (Fin (d + 1)) (kernel k a × Fin (d + 1)) Δ where
   step q e :=
@@ -61,8 +67,9 @@ private def carryDFAO (hk : 2 ≤ k) (a : ℕ → Δ) (d : ℕ) :
   start := (⟨a, self_mem_kernel k a⟩, 0)
   output q := q.1.val q.2
 
-/-- From the state `(g, c)`, after reading the word `w` of length `L` and value `V` the carry
-automaton is in a state `(g', c')` with `g' (n + c') = g (k ^ L * n + V + c)` for every `n`. -/
+/-- From the state $`(g, c)`, after reading the word {lean}`w` of length $`L` and value $`V` the
+carry automaton is in a state $`(g', c')` with $`g'(n + c') = g(k^L \cdot n + V + c)` for every
+{lean}`n`. -/
 private theorem carryDFAO_evalFrom (hk : 2 ≤ k) (g : kernel k a) (c : Fin (d + 1))
     (w : List (Fin (d + 1))) (n : ℕ) :
     ((carryDFAO hk a d).evalFrom (g, c) w).1.val (n + ((carryDFAO hk a d).evalFrom (g, c) w).2) =
@@ -76,10 +83,10 @@ private theorem carryDFAO_evalFrom (hk : 2 ≤ k) (g : kernel k a) (c : Fin (d +
     rw [pow_succ]
     linear_combination Nat.div_add_mod (c + e : ℕ) k
 
-/-- **Automaticity with bounded digits.** For `2 ≤ k`, a `k`-automatic sequence `a` is computed
-by a finite automaton on the alphabet `Fin (d + 1)`: on every word `w`, read least significant
-digit first, it outputs `a` at the base-`k` value of `w`. The digits may exceed `k - 1`, and
-the word may have trailing zeros. -/
+/-- *Automaticity with bounded digits.* For $`2 \le k`, a {lean}`k`-automatic sequence {lean}`a` is
+computed by a finite automaton on the alphabet {lean}`Fin (d + 1)`: on every word $`w`, read least
+significant digit first, it outputs {lean}`a` at the base-{lean}`k` value of $`w`. The digits may
+exceed $`k - 1`, and the word may have trailing zeros. -/
 theorem IsAutomatic.exists_dfao_output_eval_eq_ofDigits [NeZero k] (hk : 2 ≤ k)
     (ha : IsAutomatic k a) (d : ℕ) :
     ∃ (σ : Type) (_ : Fintype σ) (M : DFAO (Fin (d + 1)) σ Δ),

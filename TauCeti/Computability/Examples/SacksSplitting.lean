@@ -8,35 +8,42 @@ module
 public import TauCeti.Computability.SacksSplitting.Code
 public import TauCeti.Computability.SacksSplitting.Degree
 public import TauCeti.Computability.Simple.Lowness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete instances and cross-construction consequences of Sacks splitting
 
 This module instantiates Sacks's splitting machine and its degree corollaries across boundary cases
-and across the low-simple-set construction of `TauCeti.Computability.Simple.Lowness`:
+and across the low-simple-set construction of {module}`TauCeti.Computability.Simple.Lowness`:
 
-* **Empty and singleton inputs:** on empty batches `fun _ => ∅` the stage machine stays at `(∅, ∅)`
-  at every stage; on `{0}` against `(∅ : Set ℕ).jump` one half equals `{0}` and the other equals
-  `∅`, illustrating why no infinitude hypothesis on `B` is needed.
-* **Infinite computable input:** splitting `{n : ℕ | Even n}` against `(∅ : Set ℕ).jump` yields
-  disjoint computable (and low) halves whose union is `{n : ℕ | Even n}`, at least one of which is
-  infinite; unlike the noncomputable case, the split reductions `A_i ≤_T B` force both halves to be
-  computable.
-* **Self-splitting `TauCeti.lowSimpleSet`:** Soare's low simple set splits into two disjoint,
-  infinite, noncomputable, low, Turing incomparable c.e. subsets strictly below `lowSimpleSet`
-  whose degrees join to `deg(lowSimpleSet)`, **neither of which is simple** (each lies in the
-  complement of the other).
-* **Splitting with distinct input and target (`B ≠ C`):** splitting `lowSimpleSet` against the
-  distinct complete target `(∅ : Set ℕ).jump`, and conversely splitting `(∅ : Set ℕ).jump` against
-  the incomplete target `lowSimpleSet` to obtain a low c.e. degree Turing incomparable with
-  `lowSimpleSet`.
-* **Numerical index-level split of `(∅ : Set ℕ).jump`:** running `splitIndex` on an index `e` of
-  `(∅ : Set ℕ).jump` produces two numerical c.e. indices whose domains partition
-  `(∅ : Set ℕ).jump` into low incomparable halves whose join has degree `0'` and is not low.
+* *Empty and singleton inputs:* on empty batches {lean}`fun (_ : ℕ) => (∅ : Set ℕ)` the stage
+  machine stays at {lean}`((∅ : Set ℕ), (∅ : Set ℕ))` at every stage; on {lean}`({0} : Set ℕ)`
+  against {lean}`(∅ : Set ℕ).jump` one half equals {lean}`({0} : Set ℕ)` and the other equals
+  {lean}`(∅ : Set ℕ)`, illustrating why no infinitude hypothesis on $`B` is needed.
+* *Infinite computable input:* splitting {lean}`{n : ℕ | Even n}` against {lean}`(∅ : Set ℕ).jump`
+  yields disjoint computable (and low) halves whose union is {lean}`{n : ℕ | Even n}`, at least one
+  of which is infinite; unlike the noncomputable case, the split reductions $`A_i \le_T B` force
+  both halves to be computable.
+* *Self-splitting {name}`TauCeti.lowSimpleSet`:* Soare's low simple set splits into two disjoint,
+  infinite, noncomputable, low, Turing incomparable c.e. subsets strictly below
+  {forward_lean (ns := TauCeti.Examples)}`lowSimpleSet` whose degrees join to
+  $`\deg(\mathrm{lowSimpleSet})`, *neither of which is simple* (each lies in the complement of the
+  other).
+* *Splitting with distinct input and target ($`B \ne C`):* splitting
+  {forward_lean (ns := TauCeti.Examples)}`lowSimpleSet` against the distinct complete target
+  {lean}`(∅ : Set ℕ).jump`, and conversely splitting {lean}`(∅ : Set ℕ).jump` against the incomplete
+  target {forward_lean (ns := TauCeti.Examples)}`lowSimpleSet` to obtain a low c.e. degree Turing
+  incomparable with {forward_lean (ns := TauCeti.Examples)}`lowSimpleSet`.
+* *Numerical index-level split of {lean}`(∅ : Set ℕ).jump`:* running
+  {name (full := TauCeti.SacksSplitting.splitIndex)}`splitIndex` on an index $`e` of
+  {lean}`(∅ : Set ℕ).jump` produces two numerical c.e. indices whose domains partition
+  {lean}`(∅ : Set ℕ).jump` into low incomparable halves whose join has degree $`0'` and is not low.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorems VII.1.1 and
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorems VII.1.1 and
   VII.3.2, Corollaries VII.3.4–VII.3.7.
 -/
 
@@ -48,8 +55,8 @@ namespace TauCeti.Examples
 
 /-! ### Empty, singleton, and infinite computable inputs -/
 
-/-- Splitting `(∅ : Set ℕ)` against `(∅ : Set ℕ).jump` produces two empty low c.e. halves neither
-of which computes `(∅ : Set ℕ).jump`. -/
+/-- Splitting {lean}`(∅ : Set ℕ)` against {lean}`(∅ : Set ℕ).jump` produces two empty low c.e.
+halves neither of which computes {lean}`(∅ : Set ℕ).jump`. -/
 theorem exists_split_empty_avoiding_jump_empty :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ A₀ = ∅ ∧ A₁ = ∅ ∧
       A₀.Low ∧ A₁.Low ∧ ¬TuringReducible (∅ : Set ℕ).jump.oracle A₀.oracle ∧
@@ -60,8 +67,9 @@ theorem exists_split_empty_avoiding_jump_empty :
   obtain ⟨rfl, rfl⟩ := Set.union_empty_iff.1 hunion
   exact ⟨∅, ∅, hA₀, hA₁, rfl, rfl, hL₀, hL₁, hnc₀, hnc₁⟩
 
-/-- Splitting the singleton `{0}` against `(∅ : Set ℕ).jump` yields disjoint low c.e. halves with
-union `{0}` (so one half is `{0}` and the other is `∅`), neither computing `(∅ : Set ℕ).jump`. -/
+/-- Splitting the singleton {lean}`({0} : Set ℕ)` against {lean}`(∅ : Set ℕ).jump` yields disjoint
+low c.e. halves with union {lean}`({0} : Set ℕ)` (so one half is {lean}`({0} : Set ℕ)` and the other
+is {lean}`(∅ : Set ℕ)`), neither computing {lean}`(∅ : Set ℕ).jump`. -/
 theorem exists_split_singleton_zero_avoiding_jump_empty :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = {0} ∧
       ((A₀ = {0} ∧ A₁ = ∅) ∨ (A₀ = ∅ ∧ A₁ = {0})) ∧
@@ -84,9 +92,9 @@ theorem exists_split_singleton_zero_avoiding_jump_empty :
       exact Set.disjoint_left.1 hd hx h0₁
   exact ⟨A₀, A₁, hA₀, hA₁, hd, hunion, hcases, hL₀, hL₁, hnc₀, hnc₁⟩
 
-/-- Splitting the infinite computable set `{n : ℕ | Even n}` against `(∅ : Set ℕ).jump` produces
-disjoint low **computable** halves whose union is `{n : ℕ | Even n}`, at least one of which is
-infinite, with neither half computing `(∅ : Set ℕ).jump`. -/
+/-- Splitting the infinite computable set {lean}`{n : ℕ | Even n}` against {lean}`(∅ : Set ℕ).jump`
+produces disjoint low *computable* halves whose union is {lean}`{n : ℕ | Even n}`, at least one of
+which is infinite, with neither half computing {lean}`(∅ : Set ℕ).jump`. -/
 theorem exists_split_even_avoiding_jump_empty :
     ∃ A₀ A₁ : Set ℕ, ComputablePred (· ∈ A₀) ∧ ComputablePred (· ∈ A₁) ∧
       Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = {n : ℕ | Even n} ∧ (A₀.Infinite ∨ A₁.Infinite) ∧
@@ -127,9 +135,10 @@ private theorem not_simple_splitHalf_self {B : ℕ → Finset ℕ} (hBm : Monoto
     · exact disjoint_splitHalf B B
   exact Set.disjoint_left.1 hd hx' hx
 
-/-- **Self-splitting `lowSimpleSet`:** Soare's low simple set is the disjoint union of two low,
-infinite, noncomputable, Turing incomparable c.e. sets `A₀` and `A₁` strictly between `0` and
-`deg(lowSimpleSet)` whose degrees join to `deg(lowSimpleSet)`, **neither of which is simple**. -/
+/-- *Self-splitting {name}`lowSimpleSet`:* Soare's low simple set is the disjoint union of two low,
+infinite, noncomputable, Turing incomparable c.e. sets $`A_0` and $`A_1` strictly between $`0` and
+$`\deg(\mathrm{lowSimpleSet})` whose degrees join to $`\deg(\mathrm{lowSimpleSet})`, *neither of
+which is simple*. -/
 theorem exists_split_lowSimpleSet_not_simple :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧
       A₀.Low ∧ A₁.Low ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = lowSimpleSet ∧
@@ -166,9 +175,9 @@ theorem exists_split_lowSimpleSet_not_simple :
     degree_splitHalf_self_mem_Ioo hbm hbs hnc true,
     (degree_stageLimit_eq_sup_splitHalf hbs hbs).symm⟩
 
-/-- **Splitting `lowSimpleSet` against the distinct complete target `(∅ : Set ℕ).jump`:**
-`lowSimpleSet` splits into two disjoint low c.e. sets whose join is Turing equivalent to
-`lowSimpleSet` and neither of which computes `(∅ : Set ℕ).jump`. -/
+/-- *Splitting {name}`lowSimpleSet` against the distinct complete target {lean}`(∅ : Set ℕ).jump`:*
+{name}`lowSimpleSet` splits into two disjoint low c.e. sets whose join is Turing equivalent to
+{name}`lowSimpleSet` and neither of which computes {lean}`(∅ : Set ℕ).jump`. -/
 theorem exists_split_lowSimpleSet_avoiding_jump_empty :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧
       A₀.Low ∧ A₁.Low ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = lowSimpleSet ∧
@@ -181,9 +190,9 @@ theorem exists_split_lowSimpleSet_avoiding_jump_empty :
   exact ⟨A₀, A₁, hA₀, hA₁, hL₀, hL₁, hd, hunion,
     hunion ▸ hd.turingEquivalent_union_join hA₀ hA₁, hnc₀, hnc₁⟩
 
-/-- **Incomparable low c.e. partner for `lowSimpleSet`:** splitting `(∅ : Set ℕ).jump` against the
-incomplete target `lowSimpleSet` yields a low c.e. set strictly between `0` and `0'` whose Turing
-degree is incomparable with `deg(lowSimpleSet)`. -/
+/-- *Incomparable low c.e. partner for {name}`lowSimpleSet`:* splitting {lean}`(∅ : Set ℕ).jump`
+against the incomplete target {name}`lowSimpleSet` yields a low c.e. set strictly between $`0` and
+$`0'` whose Turing degree is incomparable with $`\deg(\mathrm{lowSimpleSet})`. -/
 theorem exists_low_ce_degree_incompRel_lowSimpleSet :
     ∃ A : Set ℕ, REPred (· ∈ A) ∧ A.Low ∧
       toAntisymmetrization TuringReducible A.oracle ∈
@@ -203,10 +212,10 @@ theorem exists_low_ce_degree_incompRel_lowSimpleSet :
 
 /-! ### Index-level splitting of the halting set -/
 
-/-- Running the numerical splitting operator `splitIndex` on an index `e` of `(∅ : Set ℕ).jump`
-produces two c.e. indices `splitIndex false e e` and `splitIndex true e e` whose domains partition
-`(∅ : Set ℕ).jump` into low, Turing incomparable halves whose parity join has degree `0'` and is
-not low. -/
+/-- Running the numerical splitting operator {name}`splitIndex` on an index $`e` of
+{lean}`(∅ : Set ℕ).jump` produces two c.e. indices {forward_lean}`splitIndex false e e` and
+{forward_lean}`splitIndex true e e` whose domains partition {lean}`(∅ : Set ℕ).jump` into low,
+Turing incomparable halves whose parity join has degree $`0'` and is not low. -/
 theorem exists_splitIndex_jump_empty :
     ∃ e : ℕ, {x | ((Denumerable.ofNat Nat.Partrec.Code e).eval x).Dom} = (∅ : Set ℕ).jump ∧
       let A₀ := {x | ((Denumerable.ofNat Nat.Partrec.Code (splitIndex false e e)).eval x).Dom}

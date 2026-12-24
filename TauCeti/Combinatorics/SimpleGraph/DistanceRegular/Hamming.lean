@@ -9,40 +9,45 @@ public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.DistanceTransiti
 public import TauCeti.Combinatorics.SimpleGraph.Hamming
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamming graphs are distance-regular
 
-The Hamming graph `H(d, q)` (`SimpleGraph.hammingGraph d Q`, on the words `Fin d → Q`) is
-distance-transitive for every nonempty alphabet `Q`. For a finite alphabet of size `q`, it is
-therefore distance-regular. Its graph distance is the Hamming distance. The proof constructs its
-automorphism witness by permuting the coordinates and then permuting the letters at each
-coordinate. For a finite alphabet with `q ≥ 2` letters its diameter is `d` and its intersection
-array is `b_i = (d - i)(q - 1)`, `c_i = i` for `i ≤ d`: a neighbour of `y` farther from `x` changes
-one of the `d - i` coordinates where `x` and `y` agree to one of the `q - 1` other letters, and a
-neighbour closer to `x` copies one of the `i` coordinates where they differ.
+The Hamming graph $`H(d, q)` ({forward}`SimpleGraph.hammingGraph` applied to $`d` and $`Q`, on the
+words {forward_lean}`Fin d → Q`) is distance-transitive for every nonempty alphabet $`Q`. For a
+finite alphabet of size $`q`, it is therefore distance-regular. Its graph distance is the Hamming
+distance. The proof constructs its automorphism witness by permuting the coordinates and then
+permuting the letters at each coordinate. For a finite alphabet with $`q \ge 2` letters its diameter
+is $`d` and its intersection array is $`b_i = (d - i)(q - 1)`, $`c_i = i` for $`i \le d`: a
+neighbour of $`y` farther from $`x` changes one of the $`d - i` coordinates where $`x` and $`y`
+agree to one of the $`q - 1` other letters, and a neighbour closer to $`x` copies one of the $`i`
+coordinates where they differ.
 
 ## Main results
 
-* `SimpleGraph.hammingGraph_isDistanceTransitive_of_nonempty`: distance-transitivity for any
-  nonempty alphabet.
-* `SimpleGraph.hammingGraph_isDistanceTransitive`: for a finite nonempty alphabet, `H(d, q)` is
-  distance-transitive and distance-regular.
-* `SimpleGraph.intersection_hammingGraph`: for `q ≥ 2`, the diameter is `d`, and
-  `b_i = (d - i)(q - 1)`, `c_i = i` for `i ≤ d`.
-* `SimpleGraph.hammingGraph_isVertexTransitive`, `SimpleGraph.hammingGraph_isArcTransitive`:
-  `H(d, q)` is vertex- and arc-transitive for every alphabet.
-* `TauCeti.exists_equiv_hammingDist_eq`: for words indexed by any finite type, two pairs at the
-  same Hamming distance are related by a bijection preserving Hamming distances.
+* {forward}`SimpleGraph.hammingGraph_isDistanceTransitive_of_nonempty`: distance-transitivity for
+  any nonempty alphabet.
+* {forward}`SimpleGraph.hammingGraph_isDistanceTransitive`: for a finite nonempty alphabet,
+  $`H(d, q)` is distance-transitive and distance-regular.
+* {forward}`SimpleGraph.intersection_hammingGraph`: for $`q \ge 2`, the diameter is $`d`, and
+  $`b_i = (d - i)(q - 1)`, $`c_i = i` for $`i \le d`.
+* {forward}`SimpleGraph.hammingGraph_isVertexTransitive`,
+  {forward}`SimpleGraph.hammingGraph_isArcTransitive`: $`H(d, q)` is vertex- and arc-transitive for
+  every alphabet.
+* {forward}`TauCeti.exists_equiv_hammingDist_eq`: for words indexed by any finite type, two pairs at
+  the same Hamming distance are related by a bijection preserving Hamming distances.
 
 ## References
 
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Springer (2012), §12.4.1, p. 178.
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Springer (2012), §12.4.1, p. 178.
 
-The proof of distance-transitivity is adapted from B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>), file
-`ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean`
-(`hammingGraph_isDistanceTransitive`).
+The proof of distance-transitivity is adapted from B. Braams, lean-ASGT
+({url}`https://github.com/bjbraams/lean-ASGT`), file
+[ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean)
+({forward (full := SimpleGraph.hammingGraph_isDistanceTransitive)}`hammingGraph_isDistanceTransitive`).
 -/
 
 public section
@@ -90,8 +95,8 @@ theorem hammingGraph_isDistanceTransitive [Fintype Q] [Nonempty Q] :
   have ht := hammingGraph_isDistanceTransitive_of_nonempty (d := d) (Q := Q)
   exact ⟨ht, ht.isDistanceRegular⟩
 
-/-- **The intersection array of `H(d, q)`.** For a finite alphabet with at least two letters the
-diameter is `d`, and `b_i = (d - i)(q - 1)` and `c_i = i` for `i ≤ d`. -/
+/-- *The intersection array of $`H(d, q)`.* For a finite alphabet with at least two letters the
+diameter is {lean}`d`, and $`b_i = (d - i)(q - 1)` and $`c_i = i` for $`i \le d`. -/
 theorem intersection_hammingGraph [Fintype Q] [Nontrivial Q] :
     (hammingGraph d Q).diam = d ∧ ∀ i ≤ d,
       (hammingGraph d Q).intersectionB i = (d - i) * (Fintype.card Q - 1) ∧
@@ -112,8 +117,8 @@ theorem intersection_hammingGraph [Fintype Q] [Nontrivial Q] :
   exact ⟨hB.symm, hC.symm⟩
 
 variable (d Q) in
-/-- **Hamming graphs are vertex-transitive**: `H(d, q)` is vertex-transitive for every alphabet
-`Q`, including the empty one. -/
+/-- *Hamming graphs are vertex-transitive*: $`H(d, q)` is vertex-transitive for every alphabet
+{lean}`Q`, including the empty one. -/
 theorem hammingGraph_isVertexTransitive : (hammingGraph d Q).IsVertexTransitive := by
   -- A nonempty alphabet follows from distance-transitivity; for the empty one, `H(d, 0)` has at
   -- most one vertex.
@@ -122,7 +127,7 @@ theorem hammingGraph_isVertexTransitive : (hammingGraph d Q).IsVertexTransitive 
   · exact hammingGraph_isDistanceTransitive_of_nonempty.isVertexTransitive
 
 variable (d Q) in
-/-- **Hamming graphs are arc-transitive**: `H(d, q)` is arc-transitive for every alphabet `Q`,
+/-- *Hamming graphs are arc-transitive*: $`H(d, q)` is arc-transitive for every alphabet {lean}`Q`,
 including the empty one. -/
 theorem hammingGraph_isArcTransitive : (hammingGraph d Q).IsArcTransitive := by
   -- A nonempty alphabet follows from distance-transitivity; for the empty one, `H(d, 0)` has no
@@ -137,7 +142,7 @@ namespace TauCeti
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq α]
 
-/-- **Hamming space is two-point homogeneous.** Two pairs of words at the same Hamming distance are
+/-- *Hamming space is two-point homogeneous.* Two pairs of words at the same Hamming distance are
 related by a bijection of the words that preserves Hamming distances. The coordinates may be
 indexed by any finite type, and the alphabet may be infinite. -/
 theorem exists_equiv_hammingDist_eq {x y x' y' : ι → α}

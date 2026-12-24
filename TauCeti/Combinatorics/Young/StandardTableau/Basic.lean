@@ -7,23 +7,29 @@ module
 
 public import Mathlib.Data.FunLike.Fintype
 public import TauCeti.Combinatorics.Young.Tableau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard Young tableaux
 
-A standard Young tableau of shape `μ` is a bijective labeling of the cells of `μ` by
-`Fin μ.card` that increases strictly from left to right and from top to bottom. This file
-defines standard Young tableaux, their finite cardinality `standardCount`, and transposition. Its
-underlying labeling is the existing `YoungTableau μ` type, so the general tableau API applies
-without converting between parallel representations.
+A standard Young tableau of shape $`\mu` is a bijective labeling of the cells of $`\mu` by
+{forward_lean (ns := TauCeti.StandardYoungTableau)}`Fin (μ : YoungDiagram).card` that increases
+strictly from left to right and from top to bottom. This file defines standard Young tableaux, their
+finite cardinality {forward (full := TauCeti.standardCount)}`standardCount`, and transposition. Its
+underlying labeling is the existing
+{forward_lean (ns := TauCeti.StandardYoungTableau)}`YoungTableau μ` type, so the general tableau API
+applies without converting between parallel representations.
 
-The labels are the elements of `Fin μ.card`, so they start at zero rather than at one as in the
-classical convention.
+The labels are the elements of
+{forward_lean (ns := TauCeti.StandardYoungTableau)}`Fin (μ : YoungDiagram).card`, so they start at
+zero rather than at one as in the classical convention.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 1.1.
-* Mathlib's `Mathlib.Combinatorics.Young.YoungDiagram`, for Young diagrams and their
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 1.1.
+* Mathlib's {module}`Mathlib.Combinatorics.Young.YoungDiagram`, for Young diagrams and their
   transposition.
 -/
 
@@ -31,8 +37,8 @@ public section
 
 namespace TauCeti
 
-/-- A standard Young tableau of shape `μ` is a bijective labeling of its cells by
-`Fin μ.card`, strictly increasing along rows and columns. -/
+/-- A standard Young tableau of shape {lean}`μ` is a bijective labeling of its cells by
+{lean}`Fin μ.card`, strictly increasing along rows and columns. -/
 structure StandardYoungTableau (μ : YoungDiagram) where
   /-- The underlying Young tableau. -/
   toTableau : YoungTableau μ
@@ -114,7 +120,7 @@ theorem col_strict {μ : YoungDiagram} (T : StandardYoungTableau μ)
   T.col_strict' h hcell
 
 /-- Transpose a standard Young tableau by swapping its rows and columns while preserving its
-labels: its underlying tableau is `YoungTableau.transpose`. -/
+labels: its underlying tableau is {name}`YoungTableau.transpose`. -/
 def transpose {μ : YoungDiagram} (T : StandardYoungTableau μ) :
     StandardYoungTableau μ.transpose where
   toTableau := YoungTableau.transpose T.toTableau
@@ -186,7 +192,7 @@ def transposeEquiv (μ : YoungDiagram) :
     apply Fin.ext
     simp only [transpose_apply_val, untranspose_apply_val, Prod.swap_swap]
 
-/-- The forward map of `transposeEquiv` is tableau transposition. -/
+/-- The forward map of {name}`transposeEquiv` is tableau transposition. -/
 @[simp]
 theorem transposeEquiv_apply {μ : YoungDiagram} (T : StandardYoungTableau μ) :
     transposeEquiv μ T = T.transpose :=
@@ -206,7 +212,7 @@ noncomputable instance instFintype (μ : YoungDiagram) :
 
 end StandardYoungTableau
 
-/-- The number of standard Young tableaux of shape `μ`. -/
+/-- The number of standard Young tableaux of shape {lean}`μ`. -/
 noncomputable def standardCount (μ : YoungDiagram) : ℕ :=
   Fintype.card (StandardYoungTableau μ)
 

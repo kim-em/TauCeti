@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Data.List.Basic
 
+set_option doc.verso true
+
 /-!
 # Lists of tagged bit strings
 
-A list code has a `true` tag before each encoded entry and a final `false` tag. For the list
-to be self-delimiting, the entry decoder must consume exactly one entry and return the untouched
-suffix. Under this contract, a list followed by any suffix decodes to that list and suffix.
+A list code has a {name}`true` tag before each encoded entry and a final {name}`false` tag. For the
+list to be self-delimiting, the entry decoder must consume exactly one entry and return the
+untouched suffix. Under this contract, a list followed by any suffix decodes to that list and
+suffix.
 -/
 
 public section
 
 namespace TauCeti.BitString
 
-/-- Encode a list using `true` before each entry code and `false` at the end. -/
+/-- Encode a list using {name}`true` before each entry code and {name}`false` at the end. -/
 def encodeList {α : Type*} (encode : α → List Bool) : List α → List Bool
   | [] => [false]
   | a :: as => true :: (encode a ++ encodeList encode as)

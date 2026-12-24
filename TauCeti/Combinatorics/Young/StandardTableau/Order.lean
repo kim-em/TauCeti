@@ -11,57 +11,65 @@ public import TauCeti.Combinatorics.Young.Tableau
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Combinatorics.Young.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The labels of a standard Young tableau, ordered by their cells
 
 A standard Young tableau increases along its rows and down its columns, so the order of two of its
 labels is decided by their cells as soon as those cells share a row or a column: two labels in one
-column are ordered as their rows are (`TauCeti.StandardYoungTableau.lt_iff_rowIndex_lt`), and two
-labels in one row are ordered as their columns are
-(`TauCeti.StandardYoungTableau.lt_iff_colIndex_lt`).
+column are ordered as their rows are ({forward}`TauCeti.StandardYoungTableau.lt_iff_rowIndex_lt`),
+and two labels in one row are ordered as their columns are
+({forward}`TauCeti.StandardYoungTableau.lt_iff_colIndex_lt`).
 
 More generally, the labelling is strictly monotone for the product order on cells
-(`TauCeti.StandardYoungTableau.strictMono_toTableau`). The cells whose labels are below a cutoff
-`i` form an initial Young diagram (`TauCeti.StandardYoungTableau.initialDiagram`) of size `i.val`,
-and the cell carrying `i` is addable to this diagram. These results support the separation of
-standard tableaux by transformed label contents in
-`TauCeti/Combinatorics/Young/StandardTableau/Separation.lean`.
+({forward}`TauCeti.StandardYoungTableau.strictMono_toTableau`). The cells whose labels are below a
+cutoff $`i` form an initial Young diagram ({forward}`TauCeti.StandardYoungTableau.initialDiagram`)
+of size {lean}`∀ {n : ℕ} (i : Fin n), i.val = i.val`, and the cell carrying $`i` is addable to this
+diagram. These results support the separation of standard tableaux by transformed label contents in
+{module -checked}`TauCeti.Combinatorics.Young.StandardTableau.Separation`.
 
 A standard Young tableau is also determined by the row of each of its labels
-(`TauCeti.StandardYoungTableau.rowIndex_injective`): the labels of a row are placed there in
-increasing order, so nothing is left to choose once the rows are known.
+({forward}`TauCeti.StandardYoungTableau.rowIndex_injective`): the labels of a row are placed there
+in increasing order, so nothing is left to choose once the rows are known.
 
 In the language of the Specht modules, the injectivity says that distinct standard tableaux have
 distinct tabloids, and that is how
-`TauCeti/RepresentationTheory/Symmetric/Specht/StandardBasis.lean` uses it.
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.StandardBasis` uses it.
 
 ## Main results
 
-* `TauCeti.StandardYoungTableau.lt_iff_rowIndex_lt`: labels in one column are ordered by row.
-* `TauCeti.StandardYoungTableau.lt_iff_colIndex_lt`: labels in one row are ordered by column.
-* `TauCeti.StandardYoungTableau.apply_lt_apply_of_le`: more generally, labels increase strictly
-  along the product order of the cells; `TauCeti.StandardYoungTableau.apply_lt_apply_of_mem` is
-  its form for cells given by their coordinates.
-* `TauCeti.StandardYoungTableau.strictMono_toTableau`: the labelling is strictly monotone for the
-  product order on cells.
-* `TauCeti.StandardYoungTableau.initialDiagram`: the Young diagram filled by labels below a cutoff.
-* `TauCeti.StandardYoungTableau.initialDiagram_le`: an initial diagram lies inside the shape.
-* `TauCeti.StandardYoungTableau.card_initialDiagram`: the initial diagram at cutoff `i` has `i.val`
-  cells.
-* `TauCeti.StandardYoungTableau.isAddable_initialDiagram`: the cutoff cell is addable to its initial
-  diagram.
-* `TauCeti.StandardYoungTableau.addCell_initialDiagram_eq_of_last`: adding the largest-label
-  cell to its initial diagram recovers the whole shape.
-* `TauCeti.exists_standardYoungTableau_toTableau_eq_iff`: conversely, a tableau whose labels
-  increase down each column and along each row is standard.
-* `TauCeti.StandardYoungTableau.rowIndex_injective`: a standard Young tableau is determined by the
-  rows of its labels.
+* {forward}`TauCeti.StandardYoungTableau.lt_iff_rowIndex_lt`: labels in one column are ordered by
+  row.
+* {forward}`TauCeti.StandardYoungTableau.lt_iff_colIndex_lt`: labels in one row are ordered by
+  column.
+* {forward}`TauCeti.StandardYoungTableau.apply_lt_apply_of_le`: more generally, labels increase
+  strictly along the product order of the cells;
+  {forward}`TauCeti.StandardYoungTableau.apply_lt_apply_of_mem` is its form for cells given by their
+  coordinates.
+* {forward}`TauCeti.StandardYoungTableau.strictMono_toTableau`: the labelling is strictly monotone
+  for the product order on cells.
+* {forward}`TauCeti.StandardYoungTableau.initialDiagram`: the Young diagram filled by labels below a
+  cutoff.
+* {forward}`TauCeti.StandardYoungTableau.initialDiagram_le`: an initial diagram lies inside the
+  shape.
+* {forward}`TauCeti.StandardYoungTableau.card_initialDiagram`: the initial diagram at cutoff $`i`
+  has {lean}`∀ {n : ℕ} (i : Fin n), i.val = i.val` cells.
+* {forward}`TauCeti.StandardYoungTableau.isAddable_initialDiagram`: the cutoff cell is addable to
+  its initial diagram.
+* {forward}`TauCeti.StandardYoungTableau.addCell_initialDiagram_eq_of_last`: adding the
+  largest-label cell to its initial diagram recovers the whole shape.
+* {forward}`TauCeti.exists_standardYoungTableau_toTableau_eq_iff`: conversely, a tableau whose
+  labels increase down each column and along each row is standard.
+* {forward}`TauCeti.StandardYoungTableau.rowIndex_injective`: a standard Young tableau is determined
+  by the rows of its labels.
 
 ## References
 
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 2.5, where the standard tableaux are
-  ordered by their tabloids.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 2.5, where the standard tableaux
+  are ordered by their tabloids.
 -/
 
 public section
@@ -125,7 +133,7 @@ theorem lt_of_colIndex_lt (T : StandardYoungTableau μ) {x y : Fin μ.card}
   have hlt := T.row_strict hcol (rowIndex_colIndex_mem T.toTableau y)
   rwa [apply_eq_of_coe_eq T x (by simp [hrow]), apply_eq_of_coe_eq T y rfl] at hlt
 
-/-- **Two labels of a standard Young tableau in a common column are ordered as their rows are.** -/
+/-- *Two labels of a standard Young tableau in a common column are ordered as their rows are.* -/
 theorem lt_iff_rowIndex_lt (T : StandardYoungTableau μ) {x y : Fin μ.card}
     (hcol : colIndex T.toTableau x = colIndex T.toTableau y) :
     x < y ↔ rowIndex T.toTableau x < rowIndex T.toTableau y := by
@@ -135,7 +143,7 @@ theorem lt_iff_rowIndex_lt (T : StandardYoungTableau μ) {x y : Fin μ.card}
   · exact absurd (rowIndex_colIndex_injective T.toTableau (Prod.ext hr hcol)) hxy.ne
   · exact absurd (lt_of_rowIndex_lt T hcol.symm hr) (asymm hxy)
 
-/-- **Two labels of a standard Young tableau in a common row are ordered as their columns are.** -/
+/-- *Two labels of a standard Young tableau in a common row are ordered as their columns are.* -/
 theorem lt_iff_colIndex_lt (T : StandardYoungTableau μ) {x y : Fin μ.card}
     (hrow : rowIndex T.toTableau x = rowIndex T.toTableau y) :
     x < y ↔ colIndex T.toTableau x < colIndex T.toTableau y := by
@@ -168,9 +176,9 @@ theorem apply_lt_apply_of_le (T : StandardYoungTableau μ) {c d : ↥μ.cells} (
   refine lt_of_le_of_ne (hrow.trans hcol) fun h => hne ?_
   exact T.injective h
 
-/-- Coordinate form of `TauCeti.StandardYoungTableau.apply_lt_apply_of_le`: the label of the cell
-`(i₁, j₁)` is smaller than that of a different cell `(i₂, j₂)` weakly below and to the right of
-it. -/
+/-- Coordinate form of {name}`TauCeti.StandardYoungTableau.apply_lt_apply_of_le`: the label of the
+cell $`(i_1, j_1)` is smaller than that of a different cell $`(i_2, j_2)` weakly below and to the
+right of it. -/
 theorem apply_lt_apply_of_mem (T : StandardYoungTableau μ) {i₁ j₁ i₂ j₂ : ℕ}
     (hc : (i₁, j₁) ∈ μ) (hd : (i₂, j₂) ∈ μ) (h₁ : i₁ ≤ i₂) (h₂ : j₁ ≤ j₂)
     (hne : i₁ < i₂ ∨ j₁ < j₂) : T ⟨(i₁, j₁), hc⟩ < T ⟨(i₂, j₂), hd⟩ :=
@@ -182,7 +190,7 @@ theorem apply_lt_apply_of_mem (T : StandardYoungTableau μ) {i₁ j₁ i₂ j₂
 theorem strictMono_toTableau (T : StandardYoungTableau μ) : StrictMono T.toTableau :=
   fun _ _ h => T.apply_lt_apply_of_le h.le.1 h.le.2 h.ne
 
-/-- The diagram of the cells labelled strictly below `i` in a standard Young tableau. -/
+/-- The diagram of the cells labelled strictly below {lean}`i` in a standard Young tableau. -/
 def initialDiagram (T : StandardYoungTableau μ) (i : Fin μ.card) : YoungDiagram :=
   μ.strictSublevel T.toTableau T.strictMono_toTableau.monotone i
 
@@ -260,10 +268,10 @@ end StandardYoungTableau
 
 /-! ### Recognising a standard Young tableau -/
 
-/-- **A tableau is standard exactly when its labels increase down each column and along each
-row**, read on the row and the column of a label rather than on the cells.  This is the converse of
-`TauCeti.StandardYoungTableau.lt_of_rowIndex_lt` and
-`TauCeti.StandardYoungTableau.lt_of_colIndex_lt`, and it is how a tableau produced by the
+/-- *A tableau is standard exactly when its labels increase down each column and along each
+row*, read on the row and the column of a label rather than on the cells.  This is the converse of
+{name}`TauCeti.StandardYoungTableau.lt_of_rowIndex_lt` and
+{name}`TauCeti.StandardYoungTableau.lt_of_colIndex_lt`, and it is how a tableau produced by the
 straightening algorithm is recognised as standard. -/
 theorem exists_standardYoungTableau_toTableau_eq_iff {μ : YoungDiagram} (t : YoungTableau μ) :
     (∃ T : StandardYoungTableau μ, T.toTableau = t) ↔
@@ -280,7 +288,7 @@ theorem exists_standardYoungTableau_toTableau_eq_iff {μ : YoungDiagram} (t : Yo
 
 /-! ### A standard Young tableau is determined by the rows of its labels -/
 
-/-- **A standard Young tableau is determined by the rows of its labels.** -/
+/-- *A standard Young tableau is determined by the rows of its labels.* -/
 theorem StandardYoungTableau.rowIndex_injective (μ : YoungDiagram) :
     Function.Injective fun T : StandardYoungTableau μ => rowIndex T.toTableau := by
   classical

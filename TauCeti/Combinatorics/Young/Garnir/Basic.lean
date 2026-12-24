@@ -8,38 +8,43 @@ module
 public import Mathlib.Order.PiLex
 public import TauCeti.Combinatorics.Young.RowStandardTableau.Dominance
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row Garnir belts and termination of tableau straightening
 
-The row Garnir belt at `(i, j)` consists of the suffix of row `i` starting at column `j`
-and the prefix of row `i + 1` ending at column `j`. For a row-standard tableau with a column
+The row Garnir belt at $`(i, j)` consists of the suffix of row $`i` starting at column $`j`
+and the prefix of row $`i + 1` ending at column $`j`. For a row-standard tableau with a column
 inversion there, every label in the lower part is smaller than every label in the upper part.
 A permutation supported in this belt either preserves every row, or, after sorting the rows,
 strictly decreases the row word in lexicographic order. The row word records the row of each
 label, in increasing label order.
 
 The same separation makes every belt permutation move the tableau up in the dominance order of
-tableaux (`YoungTableau.tabloidDominates_relabel_of_rowGarnirBelt`,
-`RowStandardTableau.le_smul_of_rowGarnirBelt`): it can only trade labels of the upper part for
-smaller labels of the lower part, so afterwards at least as many labels below each threshold lie
-in each initial segment of the rows. Hence straightening only produces tableaux dominating the
-tableau it starts from.
+tableaux
+({forward (full := TauCeti.YoungTableau.tabloidDominates_relabel_of_rowGarnirBelt)}`YoungTableau.tabloidDominates_relabel_of_rowGarnirBelt`,
+{forward (full := TauCeti.RowStandardTableau.le_smul_of_rowGarnirBelt)}`RowStandardTableau.le_smul_of_rowGarnirBelt`):
+it can only trade labels of the upper part for smaller labels of the lower part, so afterwards at
+least as many labels below each threshold lie in each initial segment of the rows. Hence
+straightening only produces tableaux dominating the tableau it starts from.
 
-`RowStandardTableau.garnir_induction` packages this descent as an induction principle: to
-establish a property of all row-standard tableaux, it suffices to establish it for standard
-tableaux and to reduce at each column inversion to the nontrivial belt permutations. This is
-the combinatorial termination argument for straightening Murphy elements; the algebraic
-Garnir relation supplies the reduction step, separately.
+{forward (full := TauCeti.RowStandardTableau.garnir_induction)}`RowStandardTableau.garnir_induction`
+packages this descent as an induction principle: to establish a property of all row-standard
+tableaux, it suffices to establish it for standard tableaux and to reduce at each column inversion
+to the nontrivial belt permutations. This is the combinatorial termination argument for
+straightening Murphy elements; the algebraic Garnir relation supplies the reduction step,
+separately.
 
-These are row belts for symmetrizer straightening. The column belts for polytabloid
-straightening are defined in `TauCeti.RepresentationTheory.Symmetric.Specht.Garnir`.
+These are row belts for symmetrizer straightening. The column belts for polytabloid straightening
+are defined in {module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.Garnir`.
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Sections 3.1–3.3.
 -/
 
@@ -51,16 +56,17 @@ namespace YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The upper part of the row Garnir belt: the suffix of row `i` starting at column `j`. -/
+/-- The upper part of the row Garnir belt: the suffix of row {lean}`i` starting at column {lean}`j`.
+-/
 def rowGarnirUpper (t : YoungTableau μ) (i j : ℕ) : Finset (Fin μ.card) :=
   {k | rowIndex t k = i ∧ j ≤ colIndex t k}
 
-/-- The lower part of the row Garnir belt: the prefix of row `i + 1` ending at column `j`. -/
+/-- The lower part of the row Garnir belt: the prefix of row $`i + 1` ending at column {lean}`j`. -/
 def rowGarnirLower (t : YoungTableau μ) (i j : ℕ) : Finset (Fin μ.card) :=
   {k | rowIndex t k = i + 1 ∧ colIndex t k ≤ j}
 
-/-- The row Garnir belt: a suffix of row `i` and a prefix of row `i + 1`, both including
-column `j`. -/
+/-- The row Garnir belt: a suffix of row {lean}`i` and a prefix of row $`i + 1`, both including
+column {lean}`j`. -/
 def rowGarnirBelt (t : YoungTableau μ) (i j : ℕ) : Finset (Fin μ.card) :=
   rowGarnirUpper t i j ∪ rowGarnirLower t i j
 
@@ -93,7 +99,7 @@ theorem mem_rowGarnirBelt_sdiff_rowGarnirUpper {t : YoungTableau μ} {i j : ℕ}
   simp only [Finset.mem_sdiff, mem_rowGarnirBelt, mem_rowGarnirUpper, mem_rowGarnirLower]
   omega
 
-/-- The upper part contains the cells left over after the first `j` cells of row `i`. -/
+/-- The upper part contains the cells left over after the first {lean}`j` cells of row {lean}`i`. -/
 @[simp]
 theorem card_rowGarnirUpper (t : YoungTableau μ) (i j : ℕ) :
     (t.rowGarnirUpper i j).card = μ.rowLen i - j := by
@@ -105,7 +111,7 @@ theorem card_rowGarnirUpper (t : YoungTableau μ) (i j : ℕ) :
   simp only [rowGarnirUpper, and_comm]
   omega
 
-/-- The lower part has one label for each column up to and including `j`. -/
+/-- The lower part has one label for each column up to and including {lean}`j`. -/
 @[simp]
 theorem card_rowGarnirLower (t : YoungTableau μ) {i j : ℕ} (hc : (i + 1, j) ∈ μ) :
     (t.rowGarnirLower i j).card = j + 1 := by
@@ -131,7 +137,7 @@ theorem card_rowGarnirBelt (t : YoungTableau μ) {i j : ℕ} (hc : (i + 1, j) �
   omega
 
 /-- The row Garnir belt of the row-reading tableau is the interval between its two cells
-in column `j`. -/
+in column {lean}`j`. -/
 theorem mem_rowGarnirBelt_rowSuperstandard_iff {μ : YoungDiagram} {i j : ℕ}
     (hc : (i + 1, j) ∈ μ) (k : Fin μ.card) :
     k ∈ (StandardYoungTableau.rowSuperstandard μ).toTableau.rowGarnirBelt i j ↔
@@ -182,7 +188,7 @@ private theorem inv_apply_of_not_mem_rowGarnirBelt (t : YoungTableau μ) {i j : 
     {k : Fin μ.card} (hk : k ∉ t.rowGarnirBelt i j) : σ⁻¹ k = k :=
   Equiv.Perm.inv_eq_iff_eq.mpr (hfix k hk).symm
 
-/-- For a permutation supported in the belt, a belt label ends up in row `i` exactly when it
+/-- For a permutation supported in the belt, a belt label ends up in row {lean}`i` exactly when it
 is in the image of the upper part. -/
 private theorem rowIndex_relabel_eq_iff_mem_image_rowGarnirUpper (t : YoungTableau μ) {i j : ℕ}
     {σ : Equiv.Perm (Fin μ.card)} (hfix : ∀ k ∉ t.rowGarnirBelt i j, σ k = k)
@@ -245,7 +251,7 @@ private theorem toLex_rowIndex_relabel_lt_of_image_rowGarnirUpper_ne (t : YoungT
   · have he : σ⁻¹ l = l := inv_apply_of_not_mem_rowGarnirBelt t hfix hlX
     simp [rowIndex_relabel, he]
 
-/-- Every label of the belt lies in row `i` or row `i + 1`, before and after a permutation
+/-- Every label of the belt lies in row {lean}`i` or row $`i + 1`, before and after a permutation
 supported in the belt. -/
 private theorem rowIndex_relabel_mem_rowGarnirBelt (t : YoungTableau μ) {i j : ℕ}
     {σ : Equiv.Perm (Fin μ.card)} (hfix : ∀ k ∉ t.rowGarnirBelt i j, σ k = k)

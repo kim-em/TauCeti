@@ -14,49 +14,56 @@ import TauCeti.Data.Nat.ModEq
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.GaussSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive characters are eigenvectors of the Paley graph
 
-Let `F` be a finite field in which `-1` is a square, for instance one with `q ≡ 1 (mod 4)`
-elements, and `η` its quadratic character. The Paley graph of `F` is the Cayley graph of the
-additive group of `F` with respect to the set `Q` of nonzero squares, which is symmetric because
-`-1` is a square. So every additive character `ψ` of
-`F` is an eigenvector of its adjacency matrix, with eigenvalue `∑_{s ∈ Q} ψ(s)`. For nontrivial `ψ`
-this quadratic Gauss period is `(g(η, ψ) - 1)/2`, where `g(η, ψ) = ∑_x η(x) ψ(x)` is the quadratic
-Gauss sum.
+Let $`F` be a finite field in which $`-1` is a square, for instance one with
+$`q \equiv 1 (\operatorname{mod}(4))` elements, and $`\eta` its quadratic character. The Paley graph
+of $`F` is the Cayley graph of the additive group of $`F` with respect to the set $`Q` of nonzero
+squares, which is symmetric because $`-1` is a square. So every additive character $`\psi` of $`F`
+is an eigenvector of its adjacency matrix, with eigenvalue $`\sum_{s \in Q} \psi(s)`. For nontrivial
+$`\psi` this quadratic Gauss period is $`(g(\eta, \psi) - 1)/2`, where
+$`g(\eta, \psi) = \sum_x \eta(x) \psi(x)` is the quadratic Gauss sum.
 
-For the canonical additive character `ψ_F(x) = exp(2πi Tr(x)/p)` and `a ≠ 0`, the character
-`x ↦ ψ_F(a x)` has Gauss sum `η(a) g`, with `g` the canonical quadratic Gauss sum of `F`. When
-`q = p ^ f` with `p` prime, the evaluation of `g` (`TauCeti.gauss_quadraticChar`) gives
-`g = σ √q` with an explicit sign `σ = TauCeti.paleySign p f`: `(-1) ^ (f - 1)` when
-`p ≡ 1 (mod 4)`, and `(-1) ^ (f/2 + 1)` when `p ≡ 3 (mod 4)`, where `q ≡ 1 (mod 4)` forces `f` to
-be even. Hence `x ↦ ψ_F(a x)` has eigenvalue `(η(a) σ √q - 1)/2`.
+For the canonical additive character $`\psi_F(x) = \exp(2\pi i \operatorname{Tr}(x)/p)` and
+$`a \ne 0`, the character $`x \mapsto \psi_F(a x)` has Gauss sum $`\eta(a) g`, with $`g` the
+canonical quadratic Gauss sum of $`F`. When $`q = p^f` with $`p` prime, the evaluation of $`g`
+({name}`TauCeti.gauss_quadraticChar`) gives $`g = \sigma \sqrt{q}` with an explicit sign
+{forward_lean}`σ = TauCeti.paleySign p f`: $`(-1)^{f - 1}` when
+$`p \equiv 1 (\operatorname{mod}(4))`, and $`(-1)^{f/2 + 1}` when
+$`p \equiv 3 (\operatorname{mod}(4))`, where $`q \equiv 1 (\operatorname{mod}(4))` forces $`f` to be
+even. Hence $`x \mapsto \psi_F(a x)` has eigenvalue $`(\eta(a) \sigma \sqrt{q} - 1)/2`.
 
 ## Main definitions
 
-* `TauCeti.paleySign`: the sign `σ` of the quadratic Gauss sum of a field with `p ^ f` elements.
+* {forward}`TauCeti.paleySign`: the sign $`\sigma` of the quadratic Gauss sum of a field with $`p^f`
+  elements.
 
 ## Main results
 
-* `TauCeti.adjMatrix_paleyGraph_mulVec_addChar_eq_sum`: when `-1` is a square, every additive
-  character `ψ` satisfies the eigenvector equation for the Paley graph with eigenvalue
-  `∑_{s ∈ Q} ψ(s)`.
-* `TauCeti.adjMatrix_paleyGraph_mulVec_addChar`: when `-1` is a square, a nontrivial additive
-  character `ψ` with values in a field of characteristic other than `2` is an eigenvector of the
-  adjacency matrix of the Paley graph, with eigenvalue `(g(η, ψ) - 1)/2`.
-* `TauCeti.gauss_quadraticChar_eq_paleySign_mul_sqrt`: for `q = p ^ f ≡ 1 (mod 4)`, the canonical
-  quadratic Gauss sum is `σ √q`.
-* `TauCeti.adjMatrix_mulVec_stdAddChar`: for `q = p ^ f ≡ 1 (mod 4)` and `a ≠ 0`, the function
-  `x ↦ ψ_F(a x)` is an eigenvector of the complex adjacency matrix of the Paley graph, with
-  eigenvalue `(η(a) σ √q - 1)/2`.
+* {forward}`TauCeti.adjMatrix_paleyGraph_mulVec_addChar_eq_sum`: when $`-1` is a square, every
+  additive character $`\psi` satisfies the eigenvector equation for the Paley graph with eigenvalue
+  $`\sum_{s \in Q} \psi(s)`.
+* {forward}`TauCeti.adjMatrix_paleyGraph_mulVec_addChar`: when $`-1` is a square, a nontrivial
+  additive character $`\psi` with values in a field of characteristic other than $`2` is an
+  eigenvector of the adjacency matrix of the Paley graph, with eigenvalue $`(g(\eta, \psi) - 1)/2`.
+* {forward}`TauCeti.gauss_quadraticChar_eq_paleySign_mul_sqrt`: for
+  $`q = p^f \equiv 1 (\operatorname{mod}(4))`, the canonical quadratic Gauss sum is
+  $`\sigma \sqrt{q}`.
+* {forward}`TauCeti.adjMatrix_mulVec_stdAddChar`: for $`q = p^f \equiv 1 (\operatorname{mod}(4))`
+  and $`a \ne 0`, the function $`x \mapsto \psi_F(a x)` is an eigenvector of the complex adjacency
+  matrix of the Paley graph, with eigenvalue $`(\eta(a) \sigma \sqrt{q} - 1)/2`.
 
 ## References
 
-* C. Godsil, *Association Schemes*, lecture notes, 2010, §10.2, pp. 100–101.
-* Y. Zhao, *Graph Theory and Additive Combinatorics*, Cambridge University Press, 2023,
+* C. Godsil, _Association Schemes_, lecture notes, 2010, §10.2, pp. 100–101.
+* Y. Zhao, _Graph Theory and Additive Combinatorics_, Cambridge University Press, 2023,
   Theorem 3.3.8, p. 108, Theorem 3.3.12, p. 110, and Remark 3.3.15, p. 111.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §1.4.9,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §1.4.9,
   p. 11, and §9.1, p. 114.
 -/
 
@@ -67,9 +74,10 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- The sign `σ` of the quadratic Gauss sum `g = σ √q` of a finite field with `q = p ^ f` elements,
-`p` prime and `q ≡ 1 (mod 4)`: `(-1) ^ (f - 1)` when `p ≡ 1 (mod 4)`, and `(-1) ^ (f/2 + 1)`
-otherwise (then `f` is even). See `TauCeti.gauss_quadraticChar_eq_paleySign_mul_sqrt`. -/
+/-- The sign $`\sigma` of the quadratic Gauss sum $`g = \sigma \sqrt{q}` of a finite field with
+$`q = p^f` elements, {lean}`p` prime and $`q \equiv 1 (\operatorname{mod}(4))`: $`(-1)^{f - 1}` when
+$`p \equiv 1 (\operatorname{mod}(4))`, and $`(-1)^{f/2 + 1}` otherwise (then {lean}`f` is even). See
+{forward}`TauCeti.gauss_quadraticChar_eq_paleySign_mul_sqrt`. -/
 def paleySign (p f : ℕ) : ℤ :=
   if p % 4 = 1 then (-1) ^ (f - 1) else (-1) ^ (f / 2 + 1)
 
@@ -81,10 +89,10 @@ variable {F : Type*} [Field F] [Finite F] [DecidableEq F]
 
 attribute [local instance] Fintype.ofFinite
 
-/-- In a finite field in which `-1` is a square, every additive character `ψ` with values in a
-commutative semiring satisfies the eigenvector equation for the adjacency matrix of the Paley
-graph, with eigenvalue the sum of `ψ` over the elements `s` with `η(s) = 1`, the nonzero squares:
-the Paley graph is the Cayley graph of the nonzero squares. -/
+/-- In a finite field in which $`-1` is a square, every additive character {lean}`ψ` with values in
+a commutative semiring satisfies the eigenvector equation for the adjacency matrix of the Paley
+graph, with eigenvalue the sum of {lean}`ψ` over the elements $`s` with $`\eta(s) = 1`, the nonzero
+squares: the Paley graph is the Cayley graph of the nonzero squares. -/
 theorem adjMatrix_paleyGraph_mulVec_addChar_eq_sum {R : Type*} [CommSemiring R]
     (hsq : IsSquare (-1 : F)) (ψ : AddChar F R) :
     (paleyGraph F).adjMatrix R *ᵥ ⇑ψ = (∑ s with quadraticChar F s = 1, ψ s) • ⇑ψ := by
@@ -104,11 +112,12 @@ theorem adjMatrix_paleyGraph_mulVec_addChar_eq_sum {R : Type*} [CommSemiring R]
     quadraticChar_sub_comm hsq]
   simp [S, neg_add_eq_sub]
 
-/-- **Additive characters are eigenvectors of the Paley graph.** For a finite field in which `-1`
-is a square, for instance one with `q ≡ 1 (mod 4)` elements, a nontrivial additive character `ψ`
-with values in a field `K` of characteristic other than `2` is an eigenvector of the adjacency
-matrix of the Paley graph over `K`, with eigenvalue `(g(η, ψ) - 1)/2`, where `g(η, ψ)` is the Gauss
-sum of the quadratic character `η` read in `K`. -/
+/-- *Additive characters are eigenvectors of the Paley graph.* For a finite field in which $`-1` is
+a square, for instance one with $`q \equiv 1 (\operatorname{mod}(4))` elements, a nontrivial
+additive character {lean}`ψ` with values in a field {lean}`K` of characteristic other than $`2` is
+an eigenvector of the adjacency matrix of the Paley graph over {lean}`K`, with eigenvalue
+$`(g(\eta, \psi) - 1)/2`, where $`g(\eta, \psi)` is the Gauss sum of the quadratic character $`\eta`
+read in {lean}`K`. -/
 theorem adjMatrix_paleyGraph_mulVec_addChar (hsq : IsSquare (-1 : F)) {K : Type*} [Field K]
     [NeZero (2 : K)] {ψ : AddChar F K} (hψ : ψ ≠ 1) :
     (paleyGraph F).adjMatrix K *ᵥ ⇑ψ =
@@ -116,9 +125,9 @@ theorem adjMatrix_paleyGraph_mulVec_addChar (hsq : IsSquare (-1 : F)) {K : Type*
   rw [adjMatrix_paleyGraph_mulVec_addChar_eq_sum hsq,
     ← two_mul_sum_filter_quadraticChar_eq_one_addChar hψ, mul_div_cancel_left₀ _ two_ne_zero]
 
-/-- **The sign of the quadratic Gauss sum.** For a finite field with `q = p ^ f` elements, `p`
-prime and `q ≡ 1 (mod 4)`, the canonical Gauss sum of the quadratic character is `σ √q` with
-`σ = paleySign p f`. -/
+/-- *The sign of the quadratic Gauss sum.* For a finite field with $`q = p^f` elements, {lean}`p`
+prime and $`q \equiv 1 (\operatorname{mod}(4))`, the canonical Gauss sum of the quadratic character
+is $`\sigma \sqrt{q}` with {forward_lean}`σ = paleySign p f`. -/
 theorem gauss_quadraticChar_eq_paleySign_mul_sqrt (hF : Nat.card F % 4 = 1) {p f : ℕ}
     [Fact p.Prime] (hq : Nat.card F = p ^ f) :
     ((quadraticChar F).ringHomComp (Int.castRingHom ℂ)).gauss =
@@ -152,11 +161,12 @@ theorem gauss_quadraticChar_eq_paleySign_mul_sqrt (hF : Nat.card F % 4 = 1) {p f
   push_cast
   ring
 
-/-- **The characters of `F` are eigenvectors of the Paley graph.** For a finite field with
-`q = p ^ f` elements, `p` prime and `q ≡ 1 (mod 4)`, and `a ≠ 0`, the function `x ↦ ψ_F(a x)`,
-for the canonical additive character `ψ_F`, is an eigenvector of the complex adjacency matrix of
-the Paley graph, with eigenvalue `(η(a) σ √q - 1)/2`, where `η` is the quadratic character and
-`σ = paleySign p f`. -/
+/-- *The characters of {lean}`F` are eigenvectors of the Paley graph.* For a finite field with
+$`q = p^f` elements, {lean}`p` prime and $`q \equiv 1 (\operatorname{mod}(4))`, and $`a \ne 0`, the
+function $`x \mapsto \psi_F(a x)`, for the canonical additive character $`\psi_F`, is an eigenvector
+of the complex adjacency matrix of the Paley graph, with eigenvalue
+$`(\eta(a) \sigma \sqrt{q} - 1)/2`, where $`\eta` is the quadratic character and
+{forward_lean}`σ = paleySign p f`. -/
 theorem adjMatrix_mulVec_stdAddChar (hF : Nat.card F % 4 = 1) {p f : ℕ} [Fact p.Prime]
     (hq : Nat.card F = p ^ f) {a : F} (ha : a ≠ 0) :
     ((paleyGraph F).adjMatrix ℂ).mulVec (fun x => stdAddChar F (a * x)) =

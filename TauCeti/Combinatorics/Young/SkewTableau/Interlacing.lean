@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Combinatorics.Young.Interlacing
 public import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew tableaux in one letter
 
-A skew tableau of shape `outer / inner` in the single letter `0` exists exactly when
-`outer / inner` is a horizontal strip, that is when `inner` interlaces `outer`
-(`TauCeti.BoundedSkewSSYT.nonempty_one_iff`), and it is then unique: every entry is `0`.
+A skew tableau of shape $`\mathit{outer} / \mathit{inner}` in the single letter $`0` exists exactly
+when $`\mathit{outer} / \mathit{inner}` is a horizontal strip, that is when $`\mathit{inner}`
+interlaces $`\mathit{outer}` ({forward}`TauCeti.BoundedSkewSSYT.nonempty_one_iff`), and it is then
+unique: every entry is $`0`.
 
-Combined with the splitting of the alphabet `TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc` at `e = 1`,
-this is the skew form of the branching of tableaux: erasing the largest letter of a skew tableau
-of shape `outer / inner` leaves a skew tableau of shape `ν / inner` with `outer / ν` a horizontal
-strip.
+Combined with the splitting of the alphabet {name}`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc` at
+$`e = 1`, this is the skew form of the branching of tableaux: erasing the largest letter of a skew
+tableau of shape $`\mathit{outer} / \mathit{inner}` leaves a skew tableau of shape
+$`\nu / \mathit{inner}` with $`\mathit{outer} / \nu` a horizontal strip.
 
 ## Main results
 
-* `TauCeti.BoundedSkewSSYT.nonempty_one_iff`, `TauCeti.BoundedSkewSSYT.card_one`: the skew
-  tableaux in one letter are the horizontal strips, each with exactly one filling.
+* {forward}`TauCeti.BoundedSkewSSYT.nonempty_one_iff`, {forward}`TauCeti.BoundedSkewSSYT.card_one`:
+  the skew tableaux in one letter are the horizontal strips, each with exactly one filling.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Sections 5.1 and 5.2.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Sections 5.1 and 5.2.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   Section 7.10.
 -/
 
@@ -40,7 +44,7 @@ namespace BoundedSkewSSYT
 
 variable {inner outer : YoungDiagram}
 
-/-- In a single letter every entry of a skew tableau is `0`. -/
+/-- In a single letter every entry of a skew tableau is $`0`. -/
 @[simp]
 theorem val_apply_eq_zero (T : BoundedSkewSSYT 1 inner outer) (i j : ℕ) : T.val i j = 0 := by
   by_cases hc : (i, j) ∈ outer.cells \ inner.cells
@@ -51,10 +55,10 @@ theorem val_apply_eq_zero (T : BoundedSkewSSYT 1 inner outer) (i j : ℕ) : T.va
 instance (inner outer : YoungDiagram) : Subsingleton (BoundedSkewSSYT 1 inner outer) :=
   ⟨fun T U => ext fun i j _ => by rw [val_apply_eq_zero, val_apply_eq_zero]⟩
 
-/-- **A skew tableau in one letter is a horizontal strip.** A skew tableau of shape
-`outer / inner` in a single letter exists exactly when `inner` interlaces `outer`: column
-strictness forbids two skew cells in one column, and conversely the all-zero filling of a
-horizontal strip is a tableau. -/
+/-- *A skew tableau in one letter is a horizontal strip.* A skew tableau of shape
+$`\mathit{outer} / \mathit{inner}` in a single letter exists exactly when {lean}`inner` interlaces
+{lean}`outer`: column strictness forbids two skew cells in one column, and conversely the all-zero
+filling of a horizontal strip is a tableau. -/
 theorem nonempty_one_iff :
     Nonempty (BoundedSkewSSYT 1 inner outer) ↔ YoungDiagram.InterlacedBy outer inner := by
   refine ⟨fun ⟨T⟩ => YoungDiagram.interlacedBy_iff.mpr fun i =>
@@ -74,8 +78,8 @@ theorem nonempty_one_iff :
   exact lt_irrefl 0 hlt
 
 open scoped Classical in
-/-- **Counting skew tableaux in one letter**: there is exactly one when `inner` interlaces
-`outer`, and none otherwise. -/
+/-- *Counting skew tableaux in one letter*: there is exactly one when {lean}`inner` interlaces
+{lean}`outer`, and none otherwise. -/
 theorem card_one :
     Fintype.card (BoundedSkewSSYT 1 inner outer) =
       if YoungDiagram.InterlacedBy outer inner then 1 else 0 := by

@@ -6,42 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Clique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quotients of the two-skeleton of the flag complex of a simple graph
 
-The *flag complex* of a simple graph `Γ` is the simplicial complex whose simplices are the finite
-cliques of `Γ`; its two-skeleton consists of the vertices, edges and triangles of `Γ`. For `G`
-with a scalar action on the vertices, `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` asks for a
-finite set of vertices containing a `G`-translate of every vertex, of every edge and of every
-triangle of `Γ`. When `G` is a group acting on `Γ` by automorphisms, this says that the quotient
-of the two-skeleton of the flag complex by `G` is finite.
+The _flag complex_ of a simple graph $`\Gamma` is the simplicial complex whose simplices are the
+finite cliques of $`\Gamma`; its two-skeleton consists of the vertices, edges and triangles of
+$`\Gamma`. For $`G` with a scalar action on the vertices,
+{forward}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` asks for a finite set of vertices containing
+a $`G`-translate of every vertex, of every edge and of every triangle of $`\Gamma`. When $`G` is a
+group acting on $`\Gamma` by automorphisms, this says that the quotient of the two-skeleton of the
+flag complex by $`G` is finite.
 
 ## Main definitions
 
-* `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient`: a finite set of vertices contains a translate
-  of every vertex, edge and triangle.
+* {forward}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient`: a finite set of vertices contains a
+  translate of every vertex, edge and triangle.
 
 ## Main results
 
-* `SimpleGraph.hasFiniteFlagTwoSkeletonQuotient_iff_adj`: the same condition, with edges and
-  triangles given by adjacency.
-* `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient.of_finite`: it holds on finitely many vertices,
-  for the scalar action of any nonempty type.
-* `SimpleGraph.hasFiniteFlagTwoSkeletonQuotient_iff_of_finite_neighborSet`: for a locally finite
-  graph on which `G` acts by graph homomorphisms, it holds exactly when a finite set of vertices
-  contains a translate of every vertex.
-* `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient.finite_neighborSet`: for a left-cancellative scalar
-  action, it forces every vertex whose orbit map has finite fibres to have finitely many
-  neighbours.
-* `SimpleGraph.not_hasFiniteFlagTwoSkeletonQuotient_top`: it fails for the complete graph on an
-  infinite set with a cancellative scalar action, for instance a free action of a group.
+* {forward}`SimpleGraph.hasFiniteFlagTwoSkeletonQuotient_iff_adj`: the same condition, with edges
+  and triangles given by adjacency.
+* {forward}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient.of_finite`: it holds on finitely many
+  vertices, for the scalar action of any nonempty type.
+* {forward}`SimpleGraph.hasFiniteFlagTwoSkeletonQuotient_iff_of_finite_neighborSet`: for a locally
+  finite graph on which $`G` acts by graph homomorphisms, it holds exactly when a finite set of
+  vertices contains a translate of every vertex.
+* {forward}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient.finite_neighborSet`: for a
+  left-cancellative scalar action, it forces every vertex whose orbit map has finite fibres to have
+  finitely many neighbours.
+* {forward}`SimpleGraph.not_hasFiniteFlagTwoSkeletonQuotient_top`: it fails for the complete graph
+  on an infinite set with a cancellative scalar action, for instance a free action of a group.
 
 ## References
 
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   449–457, §1 (almost finitely presented groups).
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017),
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017),
   Proposition 2.24 and its proof.
 -/
 
@@ -51,25 +55,25 @@ namespace SimpleGraph
 
 variable {V : Type*} (Γ : SimpleGraph V) (G : Type*) [SMul G V]
 
-/-- There is a finite set `A` of vertices such that every vertex, every edge and every triangle
-of `Γ` has a `G`-translate all of whose vertices lie in `A`. For a group `G` acting on `Γ` by
-graph automorphisms, this says that the quotient by `G` of the two-skeleton of the flag complex of
-`Γ` is finite. -/
+/-- There is a finite set $`A` of vertices such that every vertex, every edge and every triangle of
+{lean}`Γ` has a {lean}`G`-translate all of whose vertices lie in $`A`. For a group {lean}`G` acting
+on {lean}`Γ` by graph automorphisms, this says that the quotient by {lean}`G` of the two-skeleton of
+the flag complex of {lean}`Γ` is finite. -/
 def HasFiniteFlagTwoSkeletonQuotient : Prop :=
   ∃ A : Set V, A.Finite ∧ ∀ a b c : V, Γ.IsClique {a, b, c} →
     ∃ g : G, g • a ∈ A ∧ g • b ∈ A ∧ g • c ∈ A
 
 variable {Γ G}
 
-/-- Unfolding `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient`: a finite set of vertices contains
-a translate of every vertex, edge and triangle. -/
+/-- Unfolding {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient`: a finite set of vertices
+contains a translate of every vertex, edge and triangle. -/
 theorem hasFiniteFlagTwoSkeletonQuotient_iff : Γ.HasFiniteFlagTwoSkeletonQuotient G ↔
     ∃ A : Set V, A.Finite ∧ ∀ a b c : V, Γ.IsClique {a, b, c} →
       ∃ g : G, g • a ∈ A ∧ g • b ∈ A ∧ g • c ∈ A := Iff.rfl
 
-/-- `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` with edges and triangles given by adjacency:
-a finite set of vertices contains a translate of every vertex, of the two ends of every edge and
-of the three vertices of every triangle. -/
+/-- {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` with edges and triangles given by
+adjacency: a finite set of vertices contains a translate of every vertex, of the two ends of every
+edge and of the three vertices of every triangle. -/
 theorem hasFiniteFlagTwoSkeletonQuotient_iff_adj : Γ.HasFiniteFlagTwoSkeletonQuotient G ↔
     ∃ A : Set V, A.Finite ∧ (∀ a, ∃ g : G, g • a ∈ A) ∧
       (∀ a b, Γ.Adj a b → ∃ g : G, g • a ∈ A ∧ g • b ∈ A) ∧
@@ -92,36 +96,36 @@ theorem hasFiniteFlagTwoSkeletonQuotient_iff_adj : Γ.HasFiniteFlagTwoSkeletonQu
     · exact (h₂ a b (hab' hab)).imp fun _ h ↦ ⟨h.1, h.2, h.1⟩
     · exact h₃ a b c (hab' hab) (hbc' hbc) (hac' hac)
 
-/-- On a finite vertex type, `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for the scalar
-action of any nonempty type. -/
+/-- On a finite vertex type, {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for the
+scalar action of any nonempty type. -/
 @[simp]
 theorem HasFiniteFlagTwoSkeletonQuotient.of_finite [Nonempty G] [Finite V] :
     Γ.HasFiniteFlagTwoSkeletonQuotient G :=
   ⟨Set.univ, Set.finite_univ, fun _ _ _ _ ↦ ⟨Classical.arbitrary G, by simp⟩⟩
 
-/-- On the empty vertex type, `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for every
+/-- On the empty vertex type, {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for every
 scalar action. -/
 @[simp]
 theorem HasFiniteFlagTwoSkeletonQuotient.of_isEmpty [IsEmpty V] :
     Γ.HasFiniteFlagTwoSkeletonQuotient G :=
   ⟨∅, Set.finite_empty, fun a ↦ isEmptyElim a⟩
 
-/-- If `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds, then some finite set of vertices
-contains a `G`-translate of every vertex. -/
+/-- If {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds, then some finite set of vertices
+contains a {lean}`G`-translate of every vertex. -/
 theorem HasFiniteFlagTwoSkeletonQuotient.exists_finite_forall_exists_smul_mem
     (h : Γ.HasFiniteFlagTwoSkeletonQuotient G) :
     ∃ A : Set V, A.Finite ∧ ∀ a : V, ∃ g : G, g • a ∈ A :=
   h.imp fun _ ↦ And.imp_right fun hA a ↦ (hA a a a (by simp)).imp fun _ ↦ And.left
 
-/-- `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` passes from a graph to its subgraphs. -/
+/-- {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` passes from a graph to its subgraphs. -/
 @[gcongr]
 theorem HasFiniteFlagTwoSkeletonQuotient.anti {Γ₁ Γ₂ : SimpleGraph V} (hle : Γ₁ ≤ Γ₂)
     (h : Γ₂.HasFiniteFlagTwoSkeletonQuotient G) : Γ₁.HasFiniteFlagTwoSkeletonQuotient G :=
   h.imp fun _ ↦ And.imp_right fun hA a b c habc ↦ hA a b c (habc.mono hle)
 
-/-- For a locally finite graph on whose vertices every element of `G` acts by a graph
-homomorphism, some finite set of vertices contains a `G`-translate of every vertex, edge and
-triangle exactly when some finite set of vertices contains a `G`-translate of every vertex. -/
+/-- For a locally finite graph on whose vertices every element of {lean}`G` acts by a graph
+homomorphism, some finite set of vertices contains a {lean}`G`-translate of every vertex, edge and
+triangle exactly when some finite set of vertices contains a {lean}`G`-translate of every vertex. -/
 theorem hasFiniteFlagTwoSkeletonQuotient_iff_of_finite_neighborSet
     (hfin : ∀ a, (Γ.neighborSet a).Finite)
     (hΓ : ∀ (g : G) (a b : V), Γ.Adj a b → Γ.Adj (g • a) (g • b)) :
@@ -137,16 +141,16 @@ theorem hasFiniteFlagTwoSkeletonQuotient_iff_of_finite_neighborSet
     · exact Or.inr (Set.mem_biUnion hg (hΓ g a x (habc (by simp) hx hne)))
   exact ⟨g, key a (by simp), key b (by simp), key c (by simp)⟩
 
-/-- For a graph without edges, `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds exactly
-when a finite set of vertices contains a `G`-translate of every vertex. -/
+/-- For a graph without edges, {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds exactly
+when a finite set of vertices contains a {lean}`G`-translate of every vertex. -/
 theorem hasFiniteFlagTwoSkeletonQuotient_bot_iff :
     (⊥ : SimpleGraph V).HasFiniteFlagTwoSkeletonQuotient G ↔
       ∃ A : Set V, A.Finite ∧ ∀ a : V, ∃ g : G, g • a ∈ A :=
   hasFiniteFlagTwoSkeletonQuotient_iff_of_finite_neighborSet (by simp) fun _ _ _ h ↦ h.elim
 
-/-- If `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for a left-cancellative scalar action,
-then a vertex `a₀` for which every fibre of the orbit map `g ↦ g • a₀` is finite has finitely many
-neighbours. -/
+/-- If {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for a left-cancellative scalar
+action, then a vertex {lean}`a₀` for which every fibre of the orbit map $`g \mapsto g \cdot a_0` is
+finite has finitely many neighbours. -/
 theorem HasFiniteFlagTwoSkeletonQuotient.finite_neighborSet [IsLeftCancelSMul G V]
     (h : Γ.HasFiniteFlagTwoSkeletonQuotient G) {a₀ : V}
     (ha₀ : ∀ y : V, ((· • a₀ : G → V) ⁻¹' {y}).Finite) : (Γ.neighborSet a₀).Finite := by
@@ -157,24 +161,25 @@ theorem HasFiniteFlagTwoSkeletonQuotient.finite_neighborSet [IsLeftCancelSMul G 
   obtain ⟨g, hg₀, hgb, -⟩ := h a₀ b b (by simp [(mem_neighborSet ..).1 hb])
   exact Set.mem_biUnion hg₀ hgb
 
-/-- If `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for a cancellative scalar action, such
-as a free action of a group, then every vertex has finitely many neighbours. -/
+/-- If {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` holds for a cancellative scalar action,
+such as a free action of a group, then every vertex has finitely many neighbours. -/
 theorem HasFiniteFlagTwoSkeletonQuotient.finite_neighborSet_of_isCancelSMul [IsCancelSMul G V]
     (h : Γ.HasFiniteFlagTwoSkeletonQuotient G) (a : V) : (Γ.neighborSet a).Finite :=
   h.finite_neighborSet fun _ ↦ Set.Subsingleton.finite fun _ hg _ hg' ↦
     IsCancelSMul.right_cancel _ _ _ (hg.trans hg'.symm)
 
-/-- `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` fails for the complete graph on an infinite
-vertex type with a left-cancellative scalar action of `G` for which every fibre of `g ↦ g • a₀` is
-finite for some vertex `a₀`. -/
+/-- {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` fails for the complete graph on an infinite
+vertex type with a left-cancellative scalar action of {lean}`G` for which every fibre of
+$`g \mapsto g \cdot a_0` is finite for some vertex {lean}`a₀`. -/
 theorem not_hasFiniteFlagTwoSkeletonQuotient_top_of_finite_preimage_singleton
     [IsLeftCancelSMul G V] [Infinite V] {a₀ : V}
     (ha₀ : ∀ y : V, ((· • a₀ : G → V) ⁻¹' {y}).Finite) :
     ¬(⊤ : SimpleGraph V).HasFiniteFlagTwoSkeletonQuotient G := fun h ↦
   (Set.finite_singleton a₀).infinite_compl <| by simpa using h.finite_neighborSet ha₀
 
-/-- `SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` fails for the complete graph on an infinite
-vertex type with a cancellative scalar action of `G`, for instance a free action of a group. -/
+/-- {name}`SimpleGraph.HasFiniteFlagTwoSkeletonQuotient` fails for the complete graph on an infinite
+vertex type with a cancellative scalar action of {lean}`G`, for instance a free action of a group.
+-/
 theorem not_hasFiniteFlagTwoSkeletonQuotient_top [IsCancelSMul G V] [Infinite V] :
     ¬(⊤ : SimpleGraph V).HasFiniteFlagTwoSkeletonQuotient G := fun h ↦
   (Set.finite_singleton (Classical.arbitrary V)).infinite_compl <| by

@@ -9,28 +9,35 @@ public import TauCeti.Combinatorics.Tree.Plane.Address
 import Mathlib.Algebra.BigOperators.Ring.List
 import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.List.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete contour of a plane tree or forest
 
 The contour records heights during the complete depth-first traversal, starting and ending at the
 root. Each child contributes its own contour raised by one, followed by a return to height zero. A
-forest contour concatenates its component contours; it does not add a root. Labels do not affect
-the traversal. The root-only tree has contour `[0]`, and a tree with `n` vertices has contour length
-`2 * n - 1`. The padded traversal `paddedForestContour` adds one zero after each tree,
+forest contour concatenates its component contours; it does not add a root. Labels do not affect the
+traversal. The root-only tree has contour $`[0]`, and a tree with $`n` vertices has contour length
+$`2 \cdot n - 1`. The padded traversal
+{forward (full := TauCeti.paddedForestContour)}`paddedForestContour` adds one zero after each tree,
 so each vertex accounts for two ticks.
 
 The main results give the defining equations, the two zero endpoints and unit steps, and identify
-the maximum contour height with `PlaneTree.height`. This file contains only the discrete sequence,
-not interpolation, address-valued walks, first visits, mirrors or the Dyck bijection.
+the maximum contour height with {name (full := TauCeti.PlaneTree.height)}`PlaneTree.height`. This
+file contains only the discrete sequence, not interpolation, address-valued walks, first visits,
+mirrors or the Dyck bijection.
 
 ## References
 
-* J.-F. Le Gall, *Random trees and applications*, Probab. Surveys 2 (2005), §1.1, p. 249.
-* I. Kortchemski, *random-trees-lean*, github.com/igor-kortchemski/random-trees-lean,
-  revision `3fe0ebb65a83f140bcdc288df6a00d659476cba3`, module `BGW.Tree.Contour`: the source
-  of the contour recursion and of the endpoint, chain and addition-only length arguments adapted
-  here to `TauCeti.PlaneTree` and `List.flatMap`.
+* J.-F. Le Gall, _Random trees and applications_, Probab. Surveys 2 (2005), §1.1, p. 249.
+* I. Kortchemski, _random-trees-lean_, github.com/igor-kortchemski/random-trees-lean, revision
+  [3fe0ebb65a83f140bcdc288df6a00d659476cba3][randomtreeslean-3fe0ebb], module BGW.Tree.Contour:
+  the source of the contour recursion and of the endpoint, chain and addition-only length arguments
+  adapted here to {name}`TauCeti.PlaneTree` and {name}`List.flatMap`.
+
+[randomtreeslean-3fe0ebb]: https://github.com/igor-kortchemski/random-trees-lean/tree/3fe0ebb65a83f140bcdc288df6a00d659476cba3
 -/
 
 public section
@@ -89,7 +96,7 @@ private theorem length_contour_add_one (t : PlaneTree α) :
     rw [hmap, List.sum_map_mul_left (l := ts) (f := size) (r := (2 : ℕ)), size_node]
     omega
 
-/-- A tree with `n` vertices has `2 * n - 1` contour visits. -/
+/-- A tree with $`n` vertices has $`2 \cdot n - 1` contour visits. -/
 @[simp] theorem length_contour (t : PlaneTree α) :
     t.contour.length = 2 * t.size - 1 := by
   have hlength := length_contour_add_one t
@@ -212,7 +219,7 @@ end PlaneForest
 /-! ## The padded forest contour -/
 
 /-- Concatenate the contours of the trees, inserting one extra zero after each tree.
-A tree of size `n` occupies `2 * n` ticks, including the return and the extra zero. -/
+A tree of size $`n` occupies $`2 \cdot n` ticks, including the return and the extra zero. -/
 def paddedForestContour (f : PlaneForest α) : List ℕ :=
   f.flatMap fun t ↦ t.contour ++ [0]
 

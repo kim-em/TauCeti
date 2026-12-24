@@ -9,15 +9,19 @@ public import Mathlib.Computability.Partrec
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Order.PartialSups
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limit approximations and their moduli
 
-A sequence of total functions `f : ℕ → α → β`, read as the stages `f s`, **converges** to
-`g : α → β` when it agrees with `g` at every point from some stage on:
-`∀ x, ∀ᶠ s in atTop, f s x = g x`. The stage after which the value at `x` is correct depends on
-`x` and is not part of the data. A **modulus** of convergence is a function `m : α → ℕ` supplying
-such stages: `f s x = g x` whenever `m x ≤ s`.
+A sequence of total functions $`f : \mathbb{N} \to \alpha \to \beta`, read as the stages $`f(s)`,
+*converges* to $`g : \alpha \to \beta` when it agrees with $`g` at every point from some stage on:
+$`\forall x, \forall^{\mathrm{f}} s \text{ in } \operatorname{atTop}, f(s, x) = g(x)`. The stage
+after which the value at $`x` is correct depends on $`x` and is not part of the data. A *modulus* of
+convergence is a function $`m : \alpha \to \mathbb{N}` supplying such stages: $`f(s, x) = g(x)`
+whenever $`m x \le s`.
 
 These are the notions of the Limit Lemma, by which the functions computable relative to the
 halting problem are exactly the limits of uniformly computable sequences, and of the Modulus
@@ -30,35 +34,38 @@ computable modulus.
 
 ## Main definitions
 
-* `TauCeti.Approximation.Converges f g`: the stages `f s` agree with `g` at every point from some
-  stage on.
-* `TauCeti.Approximation.IsModulus f g m`: `m x` is a stage after which `f s x = g x`.
+* {forward_lean}`TauCeti.Approximation.Converges f g`: the stages $`f(s)` agree with $`g` at every
+  point from some stage on.
+* {forward_lean}`TauCeti.Approximation.IsModulus f g m`: $`m(x)` is a stage after which
+  $`f(s, x) = g(x)`.
 
 ## Main results
 
-* `TauCeti.Approximation.converges_iff_exists_isModulus`: a sequence converges exactly when it has
-  a modulus.
-* `TauCeti.Approximation.Converges.unique`: limits are unique.
-* `TauCeti.Approximation.Converges.eventually_forall_mem`,
-  `TauCeti.Approximation.IsModulus.forall_mem_of_sup_le`: finite-coordinate aggregation. Finitely
-  many coordinates are simultaneously correct from some stage on, and from the largest of their
-  moduli on.
-* `TauCeti.Approximation.Converges.exists_monotone_isModulus`: a convergent sequence on `ℕ`, or on
-  any locally finite order with a bottom, has a monotone modulus.
-* `TauCeti.Approximation.converges_shift_iff`, `TauCeti.Approximation.IsModulus.shift`,
-  `TauCeti.Approximation.IsModulus.of_shift`: shifting the stages preserves the limit, and moves
-  the modulus by the shift.
-* `TauCeti.Approximation.Converges.comp_tendsto`, `TauCeti.Approximation.IsModulus.comp`:
-  reindexing the stages by a clock tending to infinity preserves the limit; a modulus for the
-  clock turns a modulus of the sequence into one of the reindexed sequence.
-* `TauCeti.Approximation.IsModulus.computable`: a uniformly computable sequence with a computable
-  modulus has a computable limit.
-* `TauCeti.Approximation.computable_iff_exists_isModulus`: a function is computable exactly when
-  it is the limit of a uniformly computable sequence with a computable modulus.
+* {forward}`TauCeti.Approximation.converges_iff_exists_isModulus`: a sequence converges exactly when
+  it has a modulus.
+* {forward}`TauCeti.Approximation.Converges.unique`: limits are unique.
+* {forward}`TauCeti.Approximation.Converges.eventually_forall_mem`,
+  {forward}`TauCeti.Approximation.IsModulus.forall_mem_of_sup_le`: finite-coordinate aggregation.
+  Finitely many coordinates are simultaneously correct from some stage on, and from the largest of
+  their moduli on.
+* {forward}`TauCeti.Approximation.Converges.exists_monotone_isModulus`: a convergent sequence on
+  $`\mathbb{N}`, or on any locally finite order with a bottom, has a monotone modulus.
+* {forward}`TauCeti.Approximation.converges_shift_iff`,
+  {forward}`TauCeti.Approximation.IsModulus.shift`,
+  {forward}`TauCeti.Approximation.IsModulus.of_shift`: shifting the stages preserves the limit, and
+  moves the modulus by the shift.
+* {forward}`TauCeti.Approximation.Converges.comp_tendsto`,
+  {forward}`TauCeti.Approximation.IsModulus.comp`: reindexing the stages by a clock tending to
+  infinity preserves the limit; a modulus for the clock turns a modulus of the sequence into one of
+  the reindexed sequence.
+* {forward}`TauCeti.Approximation.IsModulus.computable`: a uniformly computable sequence with a
+  computable modulus has a computable limit.
+* {forward}`TauCeti.Approximation.computable_iff_exists_isModulus`: a function is computable exactly
+  when it is the limit of a uniformly computable sequence with a computable modulus.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.3.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.3.
 -/
 
 public section
@@ -73,12 +80,12 @@ variable {α β : Type*} {f : ℕ → α → β} {g g' : α → β} {m m' : α �
 
 /-! ### Convergence -/
 
-/-- The stages `f s` **converge** to `g`: at every point `x`, the value `f s x` equals `g x` from
-some stage on. The stage may depend on `x`. -/
+/-- The stages $`f(s)` *converge* to {lean}`g`: at every point $`x`, the value $`f(s, x)` equals
+$`g(x)` from some stage on. The stage may depend on $`x`. -/
 def Converges (f : ℕ → α → β) (g : α → β) : Prop :=
   ∀ x, ∀ᶠ s in atTop, f s x = g x
 
-/-- Unfolding `TauCeti.Approximation.Converges`. -/
+/-- Unfolding {name}`TauCeti.Approximation.Converges`. -/
 theorem converges_iff_eventually : Converges f g ↔ ∀ x, ∀ᶠ s in atTop, f s x = g x :=
   Iff.rfl
 
@@ -87,17 +94,18 @@ theorem converges_iff_forall_exists :
     Converges f g ↔ ∀ x, ∃ s₀, ∀ s, s₀ ≤ s → f s x = g x := by
   simp [converges_iff_eventually, eventually_atTop]
 
-/-- Convergence is pointwise convergence to `g` in the discrete sense: each sequence of values
+/-- Convergence is pointwise convergence to {lean}`g` in the discrete sense: each sequence of values
 tends to the principal filter of its limit. -/
 theorem converges_iff_tendsto :
     Converges f g ↔ ∀ x, Tendsto (fun s => f s x) atTop (pure (g x)) := by
   simp [converges_iff_eventually]
 
-/-- **Uniqueness of limits.** -/
+/-- *Uniqueness of limits.* -/
 theorem Converges.unique (h : Converges f g) (h' : Converges f g') : g = g' :=
   funext fun x => ((h x).and (h' x)).exists.elim fun _ hs => hs.1.symm.trans hs.2
 
-/-- If the value at `x` no longer changes from stage `s` on, it is the limit at `x`. -/
+/-- If the value at {lean}`x` no longer changes from stage {lean}`s` on, it is the limit at
+{lean}`x`. -/
 theorem Converges.apply_eq_of_forall_le (h : Converges f g) {x : α} {s : ℕ}
     (hs : ∀ t, s ≤ t → f t x = f s x) : f s x = g x :=
   ((h x).and (eventually_ge_atTop s)).exists.elim fun _ ht => (hs _ ht.2).symm.trans ht.1
@@ -107,7 +115,7 @@ theorem Converges.apply_eq_of_forall_le (h : Converges f g) {x : α} {s : ℕ}
 theorem converges_const (g : α → β) : Converges (fun _ => g) g :=
   fun _ => Eventually.of_forall fun _ => rfl
 
-/-- **Finite-coordinate aggregation.** Finitely many coordinates of a convergent sequence are
+/-- *Finite-coordinate aggregation.* Finitely many coordinates of a convergent sequence are
 simultaneously correct from some stage on. -/
 theorem Converges.eventually_forall_mem (h : Converges f g) (F : Finset α) :
     ∀ᶠ s in atTop, ∀ x ∈ F, f s x = g x :=
@@ -115,12 +123,12 @@ theorem Converges.eventually_forall_mem (h : Converges f g) (F : Finset α) :
 
 /-! ### Moduli -/
 
-/-- `m` is a **modulus** of the convergence of `f` to `g`: from stage `m x` on, the value at `x`
-is `g x`. -/
+/-- {lean}`m` is a *modulus* of the convergence of {lean}`f` to {lean}`g`: from stage $`m(x)` on,
+the value at $`x` is $`g(x)`. -/
 def IsModulus (f : ℕ → α → β) (g : α → β) (m : α → ℕ) : Prop :=
   ∀ x s, m x ≤ s → f s x = g x
 
-/-- Unfolding `TauCeti.Approximation.IsModulus`. -/
+/-- Unfolding {name}`TauCeti.Approximation.IsModulus`. -/
 theorem isModulus_iff : IsModulus f g m ↔ ∀ x s, m x ≤ s → f s x = g x :=
   Iff.rfl
 
@@ -150,20 +158,21 @@ theorem IsModulus.mono (hm : IsModulus f g m) (h : m ≤ m') : IsModulus f g m' 
 theorem isModulus_const (g : α → β) (m : α → ℕ) : IsModulus (fun _ => g) g m :=
   fun _ _ _ => rfl
 
-/-- **Finite-coordinate aggregation for a modulus.** From the largest modulus of finitely many
+/-- *Finite-coordinate aggregation for a modulus.* From the largest modulus of finitely many
 coordinates on, all of them are correct. -/
 theorem IsModulus.forall_mem_of_sup_le (hm : IsModulus f g m) {F : Finset α} {s : ℕ}
     (hs : F.sup m ≤ s) : ∀ x ∈ F, f s x = g x :=
   fun x hx => hm x s ((Finset.le_sup hx).trans hs)
 
-/-- A modulus can be replaced by its partial suprema `x ↦ max_{y ≤ x} m y`, which are monotone
-(`partialSups_monotone`). From that stage on, every coordinate up to `x` is correct. -/
+/-- A modulus can be replaced by its partial suprema $`x \mapsto \max_{y \le x} m y`, which are
+monotone ({name}`partialSups_monotone`). From that stage on, every coordinate up to {lean}`x` is
+correct. -/
 theorem IsModulus.partialSups [Preorder α] [LocallyFiniteOrderBot α] (hm : IsModulus f g m) :
     IsModulus f g (partialSups m) :=
   hm.mono (le_partialSups m)
 
-/-- A convergent sequence on a locally finite order with a bottom, such as `ℕ`, has a monotone
-modulus. -/
+/-- A convergent sequence on a locally finite order with a bottom, such as $`\mathbb{N}`, has a
+monotone modulus. -/
 theorem Converges.exists_monotone_isModulus [Preorder α] [LocallyFiniteOrderBot α]
     (h : Converges f g) : ∃ m : α → ℕ, Monotone m ∧ IsModulus f g m := by
   obtain ⟨m, hm⟩ := h.exists_isModulus
@@ -171,33 +180,33 @@ theorem Converges.exists_monotone_isModulus [Preorder α] [LocallyFiniteOrderBot
 
 /-! ### Shifts and reindexing -/
 
-/-- **Stage shifts.** Dropping the first `k` stages does not change convergence or the limit. -/
+/-- *Stage shifts.* Dropping the first {lean}`k` stages does not change convergence or the limit. -/
 @[simp]
 theorem converges_shift_iff (k : ℕ) : Converges (fun s => f (s + k)) g ↔ Converges f g := by
   simp only [converges_iff_tendsto]
   exact forall_congr' fun x => tendsto_add_atTop_iff_nat (f := fun s => f s x) k
 
-/-- After dropping the first `k` stages, a modulus decreases by `k`. -/
+/-- After dropping the first {lean}`k` stages, a modulus decreases by {lean}`k`. -/
 theorem IsModulus.shift (hm : IsModulus f g m) (k : ℕ) :
     IsModulus (fun s => f (s + k)) g fun x => m x - k :=
   fun x s (hs : m x - k ≤ s) => hm x (s + k) (by omega)
 
-/-- A modulus of the sequence with the first `k` stages dropped, increased by `k`, is a modulus of
-the original sequence. -/
+/-- A modulus of the sequence with the first {lean}`k` stages dropped, increased by {lean}`k`, is a
+modulus of the original sequence. -/
 theorem IsModulus.of_shift {k : ℕ} (hm : IsModulus (fun s => f (s + k)) g m) :
     IsModulus f g fun x => m x + k :=
   fun x s (hs : m x + k ≤ s) => by
     simpa [Nat.sub_add_cancel (le_of_add_le_right hs)] using hm x (s - k) (by omega)
 
-/-- **Reindexing by a clock.** Reading the stages along a clock `t` tending to infinity preserves
-the limit. The clock need not be monotone. -/
+/-- *Reindexing by a clock.* Reading the stages along a clock {lean}`t` tending to infinity
+preserves the limit. The clock need not be monotone. -/
 theorem Converges.comp_tendsto (h : Converges f g) {t : ℕ → ℕ} (ht : Tendsto t atTop atTop) :
     Converges (fun s => f (t s)) g :=
   fun x => ht.eventually (h x)
 
-/-- **Effective reindexing.** If `n k` is a stage after which the clock `t` stays at least `k`,
-then `n ∘ m` is a modulus of the reindexed sequence. For a computable clock modulus `n` and a
-computable modulus `m`, this modulus is computable. -/
+/-- *Effective reindexing.* If $`n(k)` is a stage after which the clock {lean}`t` stays at least
+$`k`, then $`n \circ m` is a modulus of the reindexed sequence. For a computable clock modulus
+{lean}`n` and a computable modulus {lean}`m`, this modulus is computable. -/
 theorem IsModulus.comp (hm : IsModulus f g m) {t n : ℕ → ℕ} (ht : ∀ k s, n k ≤ s → k ≤ t s) :
     IsModulus (fun s => f (t s)) g fun x => n (m x) :=
   fun x s hs => hm x (t s) (ht _ s hs)
@@ -206,7 +215,7 @@ theorem IsModulus.comp (hm : IsModulus f g m) {t n : ℕ → ℕ} (ht : ∀ k s,
 
 variable [Primcodable α] [Primcodable β]
 
-/-- **Computable modulus, computable limit.** A uniformly computable sequence with a computable
+/-- *Computable modulus, computable limit.* A uniformly computable sequence with a computable
 modulus has a computable limit: evaluate the sequence at the stage given by the modulus. -/
 theorem IsModulus.computable (hm : IsModulus f g m) (hf : Computable₂ f) (hmc : Computable m) :
     Computable g :=

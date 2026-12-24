@@ -12,40 +12,45 @@ import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.CompleteMultipartite
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Idempotents
 import TauCeti.LinearAlgebra.Trace.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectra of complete bipartite and complete equipartite graphs
 
-The adjacency spectrum of the complete bipartite graph `K_{a,b}`, for `a, b ≥ 1`, is
-`√(ab)`, `-√(ab)` and `0` with multiplicity `a + b - 2`; that of the complete equipartite graph
-`K_{r × t}` (`r` parts of size `t`, Mathlib's `completeEquipartiteGraph r t`), for `r, t ≥ 1`, is
-`t(r - 1)`, `0` with multiplicity `r(t - 1)` and `-t` with multiplicity `r - 1`.
+The adjacency spectrum of the complete bipartite graph $`K_{a,b}`, for $`a, b \ge 1`, is
+$`\sqrt{ab}`, $`-\sqrt{ab}` and $`0` with multiplicity $`a + b - 2`; that of the complete
+equipartite graph $`K_{r \times t}` ($`r` parts of size $`t`, Mathlib's
+{forward_lean (ns := SimpleGraph)}`completeEquipartiteGraph r t`), for $`r, t \ge 1`, is
+$`t(r - 1)`, $`0` with multiplicity $`r(t - 1)` and $`-t` with multiplicity $`r - 1`.
 
-Both are read off from a decomposition `A = ∑ θᵢ Eᵢ` of the adjacency matrix along a complete family
-of orthogonal idempotents (`SimpleGraph.adjSpectrum_eq_sum_replicate_rank`): the multiplicity of
-`θᵢ` is the rank of `Eᵢ`, which for an idempotent is its trace. For `K_{a,b}` with parts `X` and
-`Y`, the `Eᵢ` are the orthogonal projections onto the eigenvectors `√b 𝟙_X ± √a 𝟙_Y`, with
-eigenvalues `±√(ab)`, and onto their orthogonal complement, which `A` maps to `0`. For `K_{r × t}`
-on `Fin r × Fin t`, the adjacency matrix is the Kronecker product `A(K_r) ⊗ₖ J_t`
-(`TauCeti.adjMatrix_completeEquipartiteGraph`). With the averaging matrix `P = J / n`
-(`TauCeti.Matrix.averaging`), `A(K_r) = (r - 1) P_r - (1 - P_r)` and `J_t = t P_t`, so the Kronecker
-products of the idempotents `P, 1 - P` of the two factors
-(`CompleteOrthogonalIdempotents.kronecker`) decompose `A` with the eigenvalues `t(r - 1)`, `0`, `-t`
-and `0`; the rank of each product is the product of the ranks
-(`Matrix.IsIdempotentElem.rank_kronecker`).
+Both are read off from a decomposition $`A = \sum \theta_i E_i` of the adjacency matrix along a
+complete family of orthogonal idempotents ({name}`SimpleGraph.adjSpectrum_eq_sum_replicate_rank`):
+the multiplicity of $`\theta_i` is the rank of $`E_i`, which for an idempotent is its trace. For
+$`K_{a,b}` with parts $`X` and $`Y`, the $`E_i` are the orthogonal projections onto the eigenvectors
+$`\sqrt{b} 𝟙_X \pm \sqrt{a} 𝟙_Y`, with eigenvalues $`\pm\sqrt{ab}`, and onto their orthogonal
+complement, which $`A` maps to $`0`. For $`K_{r \times t}` on {forward_lean}`Fin r × Fin t`, the
+adjacency matrix is the Kronecker product $`A(K_r) \otimes_k J_t`
+({name}`TauCeti.adjMatrix_completeEquipartiteGraph`). With the averaging matrix $`P = J / n`
+({name}`TauCeti.Matrix.averaging`), $`A(K_r) = (r - 1) P_r - (1 - P_r)` and $`J_t = t P_t`, so the
+Kronecker products of the idempotents $`P, 1 - P` of the two factors
+({name}`CompleteOrthogonalIdempotents.kronecker`) decompose $`A` with the eigenvalues $`t(r - 1)`,
+$`0`, $`-t` and $`0`; the rank of each product is the product of the ranks
+({name}`Matrix.IsIdempotentElem.rank_kronecker`).
 
 ## Main results
 
-* `SimpleGraph.adjMatrix_top_eq_averaging`: the decomposition `A(Kₙ) = (n - 1) P - (1 - P)` along
-  the averaging matrix `P = J / n`.
-* `SimpleGraph.adjSpectrum_completeBipartiteGraph`: the spectrum of `K_{a,b}`.
-* `SimpleGraph.largestEigenvalue_completeBipartiteGraph`: the largest adjacency eigenvalue of
-  `K_{a,b}` is `√(ab)`.
-* `SimpleGraph.adjSpectrum_completeEquipartiteGraph`: the spectrum of `K_{r × t}`.
+* {forward}`SimpleGraph.adjMatrix_top_eq_averaging`: the decomposition
+  $`A(K_n) = (n - 1) P - (1 - P)` along the averaging matrix $`P = J / n`.
+* {forward}`SimpleGraph.adjSpectrum_completeBipartiteGraph`: the spectrum of $`K_{a,b}`.
+* {forward}`SimpleGraph.largestEigenvalue_completeBipartiteGraph`: the largest adjacency eigenvalue
+  of $`K_{a,b}` is $`\sqrt{ab}`.
+* {forward}`SimpleGraph.adjSpectrum_completeEquipartiteGraph`: the spectrum of $`K_{r \times t}`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.2,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.4.2,
   p. 8.
 -/
 
@@ -59,13 +64,15 @@ namespace SimpleGraph
 variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
 
 omit [DecidableEq V] [DecidableEq W] in
-/-- The eigenvector `√b 𝟙_X + √a 𝟙_Y` (for `i = true`) or `√b 𝟙_X - √a 𝟙_Y` (for `i = false`) of
-`K_{a,b}`, where `a = |V|` and `b = |W|`. -/
+/-- The eigenvector $`\sqrt{b} 𝟙_X + \sqrt{a} 𝟙_Y` (for {lean}`i = true`) or
+$`\sqrt{b} 𝟙_X - \sqrt{a} 𝟙_Y` (for {lean}`i = false`) of $`K_{a,b}`, where $`a = |V|` and
+$`b = |W|`. -/
 private noncomputable def bipartiteVec (i : Bool) : V ⊕ W → ℝ :=
   Sum.elim (fun _ ↦ √(Fintype.card W)) fun _ ↦ if i then √(Fintype.card V) else -√(Fintype.card V)
 
 omit [DecidableEq V] [DecidableEq W] in
-/-- The Gram matrix of the eigenvectors: `uᵢ ⬝ᵥ uⱼ` is `2ab` if `i = j` and `0` otherwise. -/
+/-- The Gram matrix of the eigenvectors: $`u_i \cdot u_j` is $`2ab` if $`i = j` and $`0` otherwise.
+-/
 private theorem bipartiteVec_dotProduct (i j : Bool) :
     bipartiteVec (V := V) (W := W) i ⬝ᵥ bipartiteVec j =
       if i = j then 2 * (Fintype.card V : ℝ) * Fintype.card W else 0 := by
@@ -76,8 +83,8 @@ private theorem bipartiteVec_dotProduct (i j : Bool) :
   cases i <;> cases j <;> simp only [↓reduceIte, Bool.false_eq_true, Bool.true_eq_false, mul_neg,
     neg_mul, neg_neg, hV, hW] <;> ring
 
-/-- The rank-one projectors onto the two eigenvectors of `K_{a,b}` are orthogonal idempotents of
-trace `1`. -/
+/-- The rank-one projectors onto the two eigenvectors of $`K_{a,b}` are orthogonal idempotents of
+trace $`1`. -/
 private theorem bipartiteProj_spec [Nonempty V] [Nonempty W] :
     OrthogonalIdempotents (fun i ↦ rankOneProjector (bipartiteVec (V := V) (W := W) i)) ∧
       ∀ i, (rankOneProjector (bipartiteVec (V := V) (W := W) i)).trace = 1 := by
@@ -90,7 +97,8 @@ private theorem bipartiteProj_spec [Nonempty V] [Nonempty W] :
     (by simp [bipartiteVec_dotProduct, hij])
 
 omit [DecidableEq V] [DecidableEq W] in
-/-- The adjacency matrix of `K_{a,b}` is `√(ab)` times the difference of the two projectors. -/
+/-- The adjacency matrix of $`K_{a,b}` is $`\sqrt{ab}` times the difference of the two projectors.
+-/
 private theorem adjMatrix_completeBipartiteGraph_eq :
     (completeBipartiteGraph V W).adjMatrix ℝ =
       √(Fintype.card V * Fintype.card W) • rankOneProjector (bipartiteVec true) -
@@ -116,8 +124,9 @@ private theorem adjMatrix_completeBipartiteGraph_eq :
   · linear_combination -2 * hab y x
   · ring
 
-/-- **The complete bipartite graph.** If both parts are nonempty, of sizes `a` and `b`, the
-adjacency spectrum of `K_{a,b}` is `√(ab)`, `-√(ab)` and `0` with multiplicity `a + b - 2`. -/
+/-- *The complete bipartite graph.* If both parts are nonempty, of sizes $`a` and $`b`, the
+adjacency spectrum of $`K_{a,b}` is $`\sqrt{ab}`, $`-\sqrt{ab}` and $`0` with multiplicity
+$`a + b - 2`. -/
 theorem adjSpectrum_completeBipartiteGraph [Nonempty V] [Nonempty W] :
     (completeBipartiteGraph V W).adjSpectrum =
       Real.sqrt (Fintype.card V * Fintype.card W) ::ₘ
@@ -148,8 +157,8 @@ theorem adjSpectrum_completeBipartiteGraph [Nonempty V] [Nonempty W] :
     ite_true, Bool.false_eq_true, ite_false, Multiset.replicate_one]
   rw [add_comm, Multiset.singleton_add, Multiset.cons_add, Multiset.singleton_add]
 
-/-- The largest adjacency eigenvalue of the complete bipartite graph `K_{a,b}` (for `a, b ≥ 1`)
-is `√(ab)`. -/
+/-- The largest adjacency eigenvalue of the complete bipartite graph $`K_{a,b}` (for $`a, b \ge 1`)
+is $`\sqrt{ab}`. -/
 @[simp]
 theorem largestEigenvalue_completeBipartiteGraph [Nonempty V] [Nonempty W] :
     (completeBipartiteGraph V W).largestEigenvalue =
@@ -163,8 +172,8 @@ theorem largestEigenvalue_completeBipartiteGraph [Nonempty V] [Nonempty W] :
   simp only [Multiset.mem_cons, Multiset.mem_replicate] at hmem
   rcases hmem with h | h | ⟨-, h⟩ <;> linarith
 
-/-- The adjacency matrix `J - I` of the complete graph on `n` vertices is `(n - 1) P - (I - P)`,
-for the averaging matrix `P = J / n`. -/
+/-- The adjacency matrix $`J - I` of the complete graph on $`n` vertices is $`(n - 1) P - (I - P)`,
+for the averaging matrix $`P = J / n`. -/
 theorem adjMatrix_top_eq_averaging {K ι : Type*} [Field K] [CharZero K] [Fintype ι]
     [DecidableEq ι] :
     (⊤ : SimpleGraph ι).adjMatrix K =
@@ -175,9 +184,9 @@ theorem adjMatrix_top_eq_averaging {K ι : Type*} [Field K] [CharZero K] [Fintyp
   ext i j
   by_cases h : i = j <;> simp [h, sub_mul, hn]
 
-/-- **The complete equipartite graph.** For `r, t ≥ 1`, the adjacency spectrum of `K_{r × t}`
-(`r` parts of size `t`) is `t(r - 1)`, `0` with multiplicity `r(t - 1)` and `-t` with
-multiplicity `r - 1`. -/
+/-- *The complete equipartite graph.* For $`r, t \ge 1`, the adjacency spectrum of $`K_{r \times t}`
+({lean}`r` parts of size {lean}`t`) is $`t(r - 1)`, $`0` with multiplicity $`r(t - 1)` and $`-t`
+with multiplicity $`r - 1`. -/
 theorem adjSpectrum_completeEquipartiteGraph {r t : ℕ} (hr : 1 ≤ r) (ht : 1 ≤ t) :
     (completeEquipartiteGraph r t).adjSpectrum =
       ((t : ℝ) * (r - 1)) ::ₘ Multiset.replicate (r * (t - 1)) 0 +

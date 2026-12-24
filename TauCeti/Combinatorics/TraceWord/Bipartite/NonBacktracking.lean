@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Combinatorics.TraceWord.Bipartite.Coding
 import TauCeti.Combinatorics.TraceWord.Coding
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted counts for bipartite non-backtracking walks
@@ -26,15 +29,16 @@ the correction tends to one for each fixed walk length.
 
 ## Main declarations
 
-* `TauCeti.bipartiteNonbacktrackingWords` indexes the words that contribute to the trace moment.
-* `TauCeti.sum_pow_card_bipartiteEdge_mul_pow_le_of_nonbacktracking` bounds the weighted sum
-  that occurs in trace moments of bipartite non-backtracking walk matrices.
+* {forward}`TauCeti.bipartiteNonbacktrackingWords` indexes the words that contribute to the trace
+  moment.
+* {forward}`TauCeti.sum_pow_card_bipartiteEdge_mul_pow_le_of_nonbacktracking` bounds the weighted
+  sum that occurs in trace moments of bipartite non-backtracking walk matrices.
 
 ## References
 
 * Z. D. Bai and Y. Q. Yin, *Limit of the smallest eigenvalue of a large dimensional sample
   covariance matrix*, Ann. Probab. 21 (1993), 1275–1294.
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
 -/
 
@@ -46,7 +50,7 @@ namespace TauCeti
 
 variable {α β : Type*}
 
-/-- Within each block of length `2 * k`, the parity selects the interleaving side and division
+/-- Within each block of length $`2 \cdot k`, the parity selects the interleaving side and division
 by two gives the index within that side of the block. -/
 private theorem finCongr_finProdFinEquiv_eq_interleave {r k : ℕ}
     (b : Fin r) (i : Fin (2 * k)) :
@@ -242,15 +246,17 @@ private theorem sum_pow_div_sqrt_mul_pow_le_of_nonbacktracking [Nonempty α] [No
         simp
       simpa only [weight, Fin.val_zero, hA₀, hlength] using hbound
 
-/-- **Weighted enumeration of bipartite non-backtracking words.** For `p` row labels and
-`n` column labels put `d = √(p * n)` and `a = max 1 (max (p / d) (n / d))`. Consider
-closed words formed by joining `r > 0` alternating walks of length `l = 2 * (k + 1)` that
-start and end on the row side. Each walk is non-backtracking internally, and each distinct
-edge of the closed word is traversed at least twice.
+/-- *Weighted enumeration of bipartite non-backtracking words.* For $`p` row labels and $`n` column
+labels put $`d = \sqrt{p \cdot n}` and {forward_lean}`a = max 1 (max (p / d) (n / d))`. Consider
+closed words formed by joining $`r > 0` alternating walks of length $`l = 2 \cdot (k + 1)` that
+start and end on the row side. Each walk is non-backtracking internally, and each distinct edge of
+the closed word is traversed at least twice.
 
-If `0 ≤ γ ≤ 1`, `0 ≤ c` and `b² ≤ c * d * γ⁴`, the sum of the entry moment bounds
-`(min c (b²))^e * b^(r*l - 2*e)`, where `e` is the number of distinct edges, is at most
-`p * (c*d)^(r*(k+1)) * ((l+1)*a * (1 + (l+1)*a*r*l*γ)^l)^r`. -/
+If $`0 \le \gamma \le 1`, $`0 \le c` and $`b^2 \le c \cdot d \cdot \gamma^4`, the sum of the entry
+moment bounds $`(\min(c, b^2))^e \cdot b^{r\cdot l - 2\cdot e}`, where $`e` is the number of
+distinct edges, is at most
+$`p \cdot (c\cdot d)^{r\cdot(k+1)} \cdot ((l+1)\cdot a \cdot (1 + (l+1)\cdot a\cdot r\cdot l\cdot\gamma)^l)^r`.
+-/
 theorem sum_pow_card_bipartiteEdge_mul_pow_le_of_nonbacktracking {r : ℕ} (hr : r ≠ 0) (k : ℕ)
     {γ b c : ℝ} (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) (hc : 0 ≤ c)
     (hbc : b ^ 2 ≤ c * √(Fintype.card α * Fintype.card β) * γ ^ 4) :

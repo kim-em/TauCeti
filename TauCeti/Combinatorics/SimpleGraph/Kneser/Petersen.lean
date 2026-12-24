@@ -10,39 +10,45 @@ public import TauCeti.Combinatorics.SimpleGraph.Kneser.ErdosKoRado
 import TauCeti.Combinatorics.SimpleGraph.Cayley.Sabidussi
 import Mathlib.Data.Finite.Perm
 import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of the Petersen graph
 
-The Petersen graph `KG(5, 2)` has as vertices the `2`-subsets of `Fin 5`, two of them adjacent
-when they are disjoint. Every permutation `σ` of `Fin 5` induces an automorphism
-`σ.kneserGraphIso 2`, and these are all of them: the map `σ ↦ σ.kneserGraphIso 2` is a bijection
-from `Sym(5)` onto the automorphism group, which therefore has order `120`. Injectivity holds
-because distinct points have distinct stars; surjectivity because an automorphism permutes the
-cocliques of size four, which are the five stars `TauCeti.kneserStar 2 a`
-(`TauCeti.exists_subset_kneserStar_two`), and the induced permutation of `Fin 5` gives the
-automorphism back.
+The Petersen graph $`\operatorname{KG}(5, 2)` has as vertices the $`2`-subsets of {lean}`Fin 5`, two
+of them adjacent when they are disjoint. Every permutation $`\sigma` of {lean}`Fin 5` induces an
+automorphism ({name}`Equiv.kneserGraphIso`), and these are all of them: the map
+{lean}`fun σ : Equiv.Perm (Fin 5) => σ.kneserGraphIso 2` is a bijection from
+$`\operatorname{Sym}(5)` onto the automorphism group, which therefore has order $`120`. Injectivity
+holds because distinct points have distinct stars; surjectivity because an automorphism permutes the
+cocliques of size four, which are the five stars {lean}`fun a : Fin 5 => TauCeti.kneserStar 2 a`
+({name}`TauCeti.exists_subset_kneserStar_two`), and the induced permutation of {lean}`Fin 5` gives
+the automorphism back.
 
-Consequently the Petersen graph is not a Cayley graph: a group of order `10` has an element of
-order `2`, whose left multiplication would be a fixed-point-free automorphism of order `2`, while
-every involution `σ` of `Fin 5` fixes the vertex `{a, σ a}` for a point `a` it moves.
+Consequently the Petersen graph is not a Cayley graph: a group of order $`10` has an element of
+order $`2`, whose left multiplication would be a fixed-point-free automorphism of order $`2`, while
+every involution $`\sigma` of {lean}`Fin 5` fixes the vertex $`\{a, \sigma(a)\}` for a point $`a` it
+moves.
 
 ## Main results
 
-* `TauCeti.exists_eq_kneserStar_of_isIndepSet_petersenGraph`: the cocliques of size four of the
-  Petersen graph are the stars.
-* `TauCeti.card_aut_petersenGraph`: the automorphism group of the Petersen graph has order `120`,
-  and `σ ↦ σ.kneserGraphIso 2` is a bijection from the permutations of `Fin 5` onto it.
-* `TauCeti.not_exists_iso_mulCayley_petersenGraph`: the Petersen graph is not isomorphic to a
-  Cayley graph of any group.
+* {forward}`TauCeti.exists_eq_kneserStar_of_isIndepSet_petersenGraph`: the cocliques of size four of
+  the Petersen graph are the stars.
+* {forward}`TauCeti.card_aut_petersenGraph`: the automorphism group of the Petersen graph has order
+  $`120`, and {lean}`fun σ : Equiv.Perm (Fin 5) => σ.kneserGraphIso 2` is a bijection from the
+  permutations of {lean}`Fin 5` onto it.
+* {forward}`TauCeti.not_exists_iso_mulCayley_petersenGraph`: the Petersen graph is not isomorphic to
+  a Cayley graph of any group.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Lemma 3.1.3, p. 35, and §4.4, pp. 64–65.
 
-The proofs follow B. Braams, `lean-ASGT`, `ASGT/GraphSymmetryAndCayleyGraphs/Cayley.lean`
-(<https://github.com/bjbraams/lean-ASGT>).
+The proofs follow B. Braams, [bjbraams/lean-ASGT](https://github.com/bjbraams/lean-ASGT), the file
+ASGT/GraphSymmetryAndCayleyGraphs/Cayley.lean ({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -52,7 +58,7 @@ open Finset SimpleGraph
 namespace TauCeti
 
 /-- The cocliques of size four of the Petersen graph are the five stars: four pairwise
-intersecting `2`-subsets of `Fin 5` share a point. -/
+intersecting $`2`-subsets of {lean}`Fin 5` share a point. -/
 theorem exists_eq_kneserStar_of_isIndepSet_petersenGraph
     {S : Finset {s : Finset (Fin 5) | s.card = 2}} (hS : petersenGraph.IsIndepSet (S : Set _))
     (hcard : #S = 4) : ∃ a, S = kneserStar 2 a := by
@@ -70,8 +76,8 @@ private theorem exists_map_kneserStar_eq (e : petersenGraph ≃g petersenGraph) 
   obtain ⟨y, hy, rfl⟩ := hy
   exact hS hx hy (fun h ↦ hxy (congrArg e h)) (e.map_adj_iff.mp hadj)
 
-/-- The automorphisms induced by permutations of `Fin 5` are pairwise distinct: the
-automorphism induced by `σ` maps the star of `a` onto the star of `σ a`. -/
+/-- The automorphisms induced by permutations of {lean}`Fin 5` are pairwise distinct: the
+automorphism induced by $`\sigma` maps the star of $`a` onto the star of $`\sigma a`. -/
 private theorem injective_kneserGraphIso :
     Function.Injective (fun σ : Equiv.Perm (Fin 5) ↦ σ.kneserGraphIso 2) := by
   intro σ τ h
@@ -84,7 +90,7 @@ private theorem injective_kneserGraphIso :
   have hτ : τ.kneserGraphIso 2 y ∈ kneserStar 2 (τ a) ↔ y ∈ kneserStar 2 a := by simp
   rw [hσ, h, hτ]
 
-/-- Every automorphism of the Petersen graph is induced by a permutation of `Fin 5`. -/
+/-- Every automorphism of the Petersen graph is induced by a permutation of {lean}`Fin 5`. -/
 private theorem surjective_kneserGraphIso :
     Function.Surjective (fun σ : Equiv.Perm (Fin 5) ↦ σ.kneserGraphIso 2) := by
   intro e
@@ -102,8 +108,8 @@ private theorem surjective_kneserGraphIso :
   rw [mem_kneserStar] at h1 h2
   exact h1.trans h2.symm
 
-/-- **The automorphism group of the Petersen graph** has order `120`, and every automorphism is
-induced by a unique permutation of `Fin 5` (Godsil–Royle, §4.4). -/
+/-- *The automorphism group of the Petersen graph* has order $`120`, and every automorphism is
+induced by a unique permutation of {lean}`Fin 5` (Godsil–Royle, §4.4). -/
 theorem card_aut_petersenGraph : Nat.card (petersenGraph ≃g petersenGraph) = 120 ∧
     Function.Bijective (fun σ : Equiv.Perm (Fin 5) ↦ σ.kneserGraphIso 2) := by
   have hb : Function.Bijective (fun σ : Equiv.Perm (Fin 5) ↦ σ.kneserGraphIso 2) :=
@@ -129,8 +135,8 @@ private theorem exists_apply_eq_self_of_mul_self_eq_one (e : petersenGraph ≃g 
     refine ⟨⟨{a, σ a}, card_pair ha.symm⟩, Subtype.ext ?_⟩
     simp [haa, pair_comm]
 
-/-- **The Petersen graph is not a Cayley graph** (Godsil–Royle, Lemma 3.1.3): it is not
-isomorphic to the Cayley graph `mulCayley S` of any group with respect to any subset `S`. -/
+/-- *The Petersen graph is not a Cayley graph* (Godsil–Royle, Lemma 3.1.3): it is not isomorphic to
+the Cayley graph $`\operatorname{mulCayley}(S)` of any group with respect to any subset $`S`. -/
 theorem not_exists_iso_mulCayley_petersenGraph :
     ¬ ∃ (Γ' : Type*) (_ : Group Γ') (S : Set Γ'), Nonempty (mulCayley S ≃g petersenGraph) := by
   rintro ⟨Γ', _, S, ⟨f⟩⟩

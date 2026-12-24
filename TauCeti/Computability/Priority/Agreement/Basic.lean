@@ -9,44 +9,46 @@ public import TauCeti.Computability.SingleOracle.Agreement
 public import TauCeti.Computability.Priority.Injury.Basic
 public import TauCeti.Computability.Enumeration.Code
 public import TauCeti.Computability.RE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preservation of agreement along a stage enumeration
 
-In Sacks's constructions a set is enumerated in finite stages `A s`, and the requirement
-`C ≠ Φ_e^A` holds a restraint at least the agreement restraint of `Φ_e` against the answers of
-`A s` (`TauCeti.Oracle.Single.Code.setAnswers`) with fuel `s` and the target `C s`, Soare's
-`r(e, s)`.
-This file specializes the preservation theorems of
-`TauCeti.Computability.SingleOracle.Agreement` to that setting: a transition that does not injure
-the requirement keeps the answers at and below the restraint, hence the computations up to and
-including the length of agreement, and the agreements where the target bit does not change.
+In Sacks's constructions a set is enumerated in finite stages $`A(s)`, and the requirement
+$`C \ne \Phi_e^A` holds a restraint at least the agreement restraint of $`\Phi_e` against the
+answers of $`A(s)` ({name}`TauCeti.Oracle.Single.Code.setAnswers`) with fuel $`s` and the target
+$`C(s)`, Soare's $`r(e, s)`. This file specializes the preservation theorems of
+{module}`TauCeti.Computability.SingleOracle.Agreement` to that setting: a transition that does not
+injure the requirement keeps the answers at and below the restraint, hence the computations up to
+and including the length of agreement, and the agreements where the target bit does not change.
 
 It then proves the key step of Sacks's constructions, Soare's Lemma 1 in the proof of Theorem
-VII.3.1: when the requirement is injured only finitely often, `Φ_e^A = C` forces `C` to be
-computable. If `Φ_e^A` computes `C`, the length of agreement eventually exceeds every bound. After
-the last injury, the computation at `x` is never lost while `C` does not change below `x`, so its
-output is the value of `Φ_e^A` at `x`; by induction on `x`, the stage `C s` is then already correct
-at `x`. Hence membership in `C` is decided by searching for a stage after the last injury whose
-length of agreement exceeds the argument. In a construction, this turns noncomputability of `C`
-into the inequality `C ≠ Φ_e^A`.
+VII.3.1: when the requirement is injured only finitely often, $`\Phi_e^A = C` forces $`C` to be
+computable. If $`\Phi_e^A` computes $`C`, the length of agreement eventually exceeds every bound.
+After the last injury, the computation at $`x` is never lost while $`C` does not change below $`x`,
+so its output is the value of $`\Phi_e^A` at $`x`; by induction on $`x`, the stage $`C(s)` is then
+already correct at $`x`. Hence membership in $`C` is decided by searching for a stage after the last
+injury whose length of agreement exceeds the argument. In a construction, this turns
+noncomputability of $`C` into the inequality $`C \ne \Phi_e^A`.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.eqOn_setAnswers_of_injuriesAt_eq_empty`: without injury, the answers
-  of `A s` and `A (s + 1)` agree at and below the restraint.
-* `TauCeti.Oracle.Single.Code.evaln_succ_eq_some_of_injuriesAt_eq_empty`: **one-step preservation
-  of computations**, with no hypothesis on the target.
-* `TauCeti.Oracle.Single.Code.agreesAt_succ_of_injuriesAt_eq_empty`: **one-step preservation of
-  agreement** where the target bit does not change.
-* `TauCeti.Oracle.Single.Code.mem_stageLimit_iff_of_lt_agreementLength`: after the last injury,
-  the stage `C s` is correct below the length of agreement at stage `s`.
-* `TauCeti.Oracle.Single.Code.computablePred_mem_stageLimit_of_eval_eq`: **Soare's Lemma 1**, a
-  finitely injured requirement with `Φ_e^A = C` makes `C` computable.
+* {forward}`TauCeti.Oracle.Single.Code.eqOn_setAnswers_of_injuriesAt_eq_empty`: without injury, the
+  answers of $`A(s)` and $`A(s + 1)` agree at and below the restraint.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_succ_eq_some_of_injuriesAt_eq_empty`: *one-step
+  preservation of computations*, with no hypothesis on the target.
+* {forward}`TauCeti.Oracle.Single.Code.agreesAt_succ_of_injuriesAt_eq_empty`: *one-step preservation
+  of agreement* where the target bit does not change.
+* {forward}`TauCeti.Oracle.Single.Code.mem_stageLimit_iff_of_lt_agreementLength`: after the last
+  injury, the stage $`C(s)` is correct below the length of agreement at stage $`s`.
+* {forward}`TauCeti.Oracle.Single.Code.computablePred_mem_stageLimit_of_eval_eq`: *Soare's Lemma 1*,
+  a finitely injured requirement with $`\Phi_e^A = C` makes $`C` computable.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII.3, in
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.3, in
   particular the Remark on p. 122 and Lemma 1 in the proof of Theorem VII.3.1.
 -/
 
@@ -58,20 +60,20 @@ namespace TauCeti.Oracle.Single.Code
 
 variable {A C : ℕ → Finset ℕ} {r : ℕ → ℕ → Option ℕ} {e s b x : ℕ} {c : Code} {d : Halt}
 
-/-- If nothing injures requirement `e`, with active restraint `b`, in the transition to stage
-`s + 1`, and `A s ⊆ A (s + 1)`, then the oracle answers of `A s` and `A (s + 1)` agree at and
-below `b`. -/
+/-- If nothing injures requirement {lean}`e`, with active restraint {lean}`b`, in the transition to
+stage $`s + 1`, and {lean}`A s ⊆ A (s + 1)`, then the oracle answers of {lean}`A s` and
+{lean}`A (s + 1)` agree at and below {lean}`b`. -/
 theorem eqOn_setAnswers_of_injuriesAt_eq_empty (hA : A s ⊆ A (s + 1)) (hr : r e s = some b)
     (hI : injuriesAt A r e s = ∅) :
     EqOn (setAnswers (A s)) (setAnswers (A (s + 1))) (Iic b) :=
   eqOn_setAnswers_iff.2 fun _ hz => mem_iff_mem_succ_of_injuriesAt_eq_empty hA hr hI hz
 
-/-- **One-step preservation of computations.** Let requirement `e` hold, at stage `s`, a restraint
-`b` at least the agreement restraint of `c` against the answers of `A s` with fuel `s` and the
-target `C s`. If no number injures `e` in the transition to stage `s + 1`, and
-`A s ⊆ A (s + 1)`, then every successful stage-`s` run at an argument up to and including the
-length of agreement is a successful stage-`s + 1` run, with the same output and use. The target
-`C` may change. -/
+/-- *One-step preservation of computations.* Let requirement {lean}`e` hold, at stage {lean}`s`, a
+restraint {lean}`b` at least the agreement restraint of {lean}`c` against the answers of {lean}`A s`
+with fuel {lean}`s` and the target {lean}`C s`. If no number injures {lean}`e` in the transition to
+stage $`s + 1`, and {lean}`A s ⊆ A (s + 1)`, then every successful stage-{lean}`s` run at an
+argument up to and including the length of agreement is a successful stage-$`s + 1` run, with the
+same output and use. The target {lean}`C` may change. -/
 theorem evaln_succ_eq_some_of_injuriesAt_eq_empty (hA : A s ⊆ A (s + 1))
     (hr : r e s = some b)
     (hb : agreementRestraint (setAnswers (A s)) s c ((C s : Set ℕ).indicator 1) ≤ b)
@@ -82,9 +84,10 @@ theorem evaln_succ_eq_some_of_injuriesAt_eq_empty (hA : A s ⊆ A (s + 1))
   evaln_eq_some_of_eqOn_agreementRestraint s.le_succ
     ((eqOn_setAnswers_of_injuriesAt_eq_empty hA hr hI).mono (Iic_subset_Iic.2 hb)) hx hd
 
-/-- **One-step preservation of agreement.** Under the hypotheses of
-`evaln_succ_eq_some_of_injuriesAt_eq_empty`, agreement at an argument below the length of agreement
-persists to stage `s + 1` when membership of that argument in `C` does not change. -/
+/-- *One-step preservation of agreement.* Under the hypotheses of
+{name}`evaln_succ_eq_some_of_injuriesAt_eq_empty`, agreement at an argument below the length of
+agreement persists to stage $`s + 1` when membership of that argument in {lean}`C` does not change.
+-/
 theorem agreesAt_succ_of_injuriesAt_eq_empty (hA : A s ⊆ A (s + 1))
     (hr : r e s = some b)
     (hb : agreementRestraint (setAnswers (A s)) s c ((C s : Set ℕ).indicator 1) ≤ b)
@@ -104,12 +107,13 @@ open Filter TauCeti.Enumeration
 
 variable {s₀ : ℕ}
 
-/-- **Soare's Lemma 1, correctness of late agreement.** Let the program `c`, relative to the limit
-of monotone stages `A`, compute the characteristic function of the limit of monotone stages `C` at
-every argument up to and including `x`. Suppose that from stage `s₀` on, requirement `e` holds a
-restraint at least the agreement restraint of `c` against `A s` with target `C s` and fuel `s`, and
-is never injured. Then at every stage `s ≥ s₀` at which `x` is below the length of agreement,
-membership of `x` in `C` is already decided by `C s`. -/
+/-- *Soare's Lemma 1, correctness of late agreement.* Let the program {lean}`c`, relative to the
+limit of monotone stages {lean}`A`, compute the characteristic function of the limit of monotone
+stages {lean}`C` at every argument up to and including {lean}`x`. Suppose that from stage {lean}`s₀`
+on, requirement {lean}`e` holds a restraint at least the agreement restraint of {lean}`c` against
+{lean}`A s` with target {lean}`C s` and fuel {lean}`s`, and is never injured. Then at every stage
+$`s \ge s_0` at which {lean}`x` is below the length of agreement, membership of {lean}`x` in
+{lean}`C` is already decided by {lean}`C s`. -/
 theorem mem_stageLimit_iff_of_lt_agreementLength (hA : Monotone A) (hC : Monotone C)
     (hr : ∀ s, s₀ ≤ s → ∃ b, r e s = some b ∧
       agreementRestraint (setAnswers (A s)) s c ((C s : Set ℕ).indicator 1) ≤ b)
@@ -144,11 +148,12 @@ theorem mem_stageLimit_iff_of_lt_agreementLength (hA : Monotone A) (hC : Monoton
   by_cases hxC : x ∈ stageLimit C <;> by_cases hxs : x ∈ C s <;>
     simp [hxC, hxs] at hmem ⊢
 
-/-- **Soare's Lemma 1.** Let `A` and `C` be the limits of monotone stages whose binary codes are
-computable, and let requirement `e` hold, at every stage `s`, a restraint at least the agreement
-restraint of the program `c` against `A s` with target `C s` and fuel `s`. If only finitely many
-numbers injure `e`, and `c` relative to the limit of `A` computes the characteristic function of
-the limit of `C`, then the limit of `C` is computable. -/
+/-- *Soare's Lemma 1.* Let {lean}`A` and {lean}`C` be the limits of monotone stages whose binary
+codes are computable, and let requirement {lean}`e` hold, at every stage $`s`, a restraint at least
+the agreement restraint of the program {lean}`c` against $`A(s)` with target $`C(s)` and fuel $`s`.
+If only finitely many numbers injure {lean}`e`, and {lean}`c` relative to the limit of {lean}`A`
+computes the characteristic function of the limit of {lean}`C`, then the limit of {lean}`C` is
+computable. -/
 theorem computablePred_mem_stageLimit_of_eval_eq (hA : Monotone A) (hC : Monotone C)
     (hAc : Computable fun s => Finset.equivBitIndices.symm (A s))
     (hCc : Computable fun s => Finset.equivBitIndices.symm (C s))

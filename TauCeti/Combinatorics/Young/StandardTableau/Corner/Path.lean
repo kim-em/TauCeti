@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Young.StandardTableau.Content
 public import TauCeti.Combinatorics.Young.StandardTableau.Separation
 
+set_option doc.verso true
+
 /-!
 # Extending tableau paths at addable cells
 
@@ -18,7 +20,7 @@ contents. This permits spectral branching tests to be reindexed by actual addabl
 
 ## References
 
-* A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric groups*,
+* A. Okounkov and A. Vershik, _A new approach to representation theory of symmetric groups_,
   Selecta Math. (N.S.) 2 (1996), 581–605, Section 5.
 -/
 

@@ -9,62 +9,68 @@ public import TauCeti.Combinatorics.Young.KnuthCorrespondence
 public import TauCeti.Combinatorics.Young.RSK
 public import TauCeti.Data.Fin.Tuple.Sort
 public import TauCeti.Data.List.FindIdx
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetry of the Robinson--Schensted correspondence
 
 Schützenberger's symmetry theorem: the Robinson--Schensted correspondence of the inverse
-permutation `σ⁻¹` is that of `σ` with the insertion and recording tableaux exchanged,
-`Equiv.Perm.rsk_inv`.
+permutation $`\sigma^{-1}` is that of $`\sigma` with the insertion and recording tableaux exchanged,
+{forward}`Equiv.Perm.rsk_inv`.
 
-The proof is Fomin's growth-diagram argument. For a word `w` of distinct letters, consider the
-insertion tableaux `G(i, k)` of the subwords formed by those of the first `i` letters whose value
-is below `k`. Passing from `G(i, k)` to `G(i + 1, k)` adds at most one cell, in the row where the
-`i`-th letter is inserted; passing from `G(i, k)` to `G(i, k + 1)` adds at most one cell, the cell
-of the letter `k`. Label each edge of the `(i, k)` grid by the row of the added cell, if any.
-The comparison `TauCeti.rowInsert_appendToRow` of inserting a letter into a tableau with and
-without a strictly larger letter at the end of one of its rows shows that the labels of the top
-and right edges of each unit square are given by Fomin's local rule from the labels of its bottom
-and left edges, and this rule is symmetric under exchanging the two. Exchanging positions and
-values transposes the grid, so the recording word of `σ⁻¹`, read off the top edge of the
-transposed grid, lists the rows of the labels of the insertion tableau of `σ`, read off the right
-edge of the original grid.
+The proof is Fomin's growth-diagram argument. For a word $`w` of distinct letters, consider the
+insertion tableaux $`G(i, k)` of the subwords formed by those of the first $`i` letters whose value
+is below $`k`. Passing from $`G(i, k)` to $`G(i + 1, k)` adds at most one cell, in the row where the
+$`i`-th letter is inserted; passing from $`G(i, k)` to $`G(i, k + 1)` adds at most one cell, the
+cell of the letter $`k`. Label each edge of the $`(i, k)` grid by the row of the added cell, if any.
+The comparison {name}`TauCeti.rowInsert_appendToRow` of inserting a letter into a tableau with and
+without a strictly larger letter at the end of one of its rows shows that the labels of the top and
+right edges of each unit square are given by Fomin's local rule from the labels of its bottom and
+left edges, and this rule is symmetric under exchanging the two. Exchanging positions and values
+transposes the grid, so the recording word of $`\sigma^{-1}`, read off the top edge of the
+transposed grid, lists the rows of the labels of the insertion tableau of $`\sigma`, read off the
+right edge of the original grid.
 
 The symmetry extends to the Robinson--Schensted--Knuth correspondence of two-line arrays:
 transposing a two-line array exchanges its insertion and recording tableaux
-(`TauCeti.robinsonSchenstedKnuth_eq_swap_of_perm`), which for the matrices of natural numbers
-that two-line arrays encode reads `RSK(Aᵀ) = (Q(A), P(A))`. The proof standardizes. Sorting the
-bottom letters of a two-line array stably by a permutation `τ` writes it as the image of the
-two-line array `(k, τ⁻¹ k)` of the standardization `τ⁻¹` of the bottom word
-(`Tuple.standardize`) under relabelling maps, monotone on the bottom letters, and writes its
-transpose as the image of the two-line array of `τ`. Insertion commutes with such relabellings
-when bottom letters with the same image occur in weakly increasing order
-(`TauCeti.robinsonSchenstedKnuth_map`), and for the two-line arrays of `τ` and `τ⁻¹` the symmetry
-is the one for permutations. In particular, a two-line array is symmetric exactly when its two
-tableaux are equal, and symmetric two-line arrays correspond to single tableaux.
+({forward}`TauCeti.robinsonSchenstedKnuth_eq_swap_of_perm`), which for the matrices of natural
+numbers that two-line arrays encode reads $`\operatorname{RSK}(A^{T}) = (Q(A), P(A))`. The proof
+standardizes. Sorting the bottom letters of a two-line array stably by a permutation $`\tau` writes
+it as the image of the two-line array $`(k, \tau^{-1} k)` of the standardization $`\tau^{-1}` of the
+bottom word ({name (scope := "TauCeti.Data.Fin.Tuple.Standardize")}`TauCeti.Tuple.standardize`)
+under relabelling maps, monotone on the bottom letters, and writes its transpose as the image of the
+two-line array of $`\tau`. Insertion commutes with such relabellings when bottom letters with the
+same image occur in weakly increasing order ({name}`TauCeti.robinsonSchenstedKnuth_map`), and for
+the two-line arrays of $`\tau` and $`\tau^{-1}` the symmetry is the one for permutations. In
+particular, a two-line array is symmetric exactly when its two tableaux are equal, and symmetric
+two-line arrays correspond to single tableaux.
 
 ## Main results
 
-* `Equiv.Perm.findIdx?_robinsonSchensted_ofFn_eq_some`: the label `k` lies in row `r` of the
-  insertion tableau of `σ`, where `r` is the `k`-th letter of the recording word of `σ⁻¹`.
-* `Equiv.Perm.rowWord_snd_fst_rsk_apply`: the row word of the insertion tableau of `σ` is the
-  recording word of `σ⁻¹`.
-* `Equiv.Perm.rsk_inv`: `rsk n σ⁻¹` exchanges the two tableaux of `rsk n σ`.
-* `TauCeti.robinsonSchenstedKnuth_eq_swap_of_perm`: the transpose of a two-line array has the
-  recording and insertion tableaux of the array as its insertion and recording tableaux.
-* `TauCeti.robinsonSchenstedKnuth_fst_eq_snd_iff`: a two-line array is symmetric exactly when its
-  insertion and recording tableaux are equal.
-* `TauCeti.robinsonSchenstedKnuthSymmetricEquiv`: symmetric two-line arrays correspond to
+* {forward}`Equiv.Perm.findIdx?_robinsonSchensted_ofFn_eq_some`: the label $`k` lies in row $`r` of
+  the insertion tableau of $`\sigma`, where $`r` is the $`k`-th letter of the recording word of
+  $`\sigma^{-1}`.
+* {forward}`Equiv.Perm.rowWord_snd_fst_rsk_apply`: the row word of the insertion tableau of
+  $`\sigma` is the recording word of $`\sigma^{-1}`.
+* {forward}`Equiv.Perm.rsk_inv`: {forward_lean (ns := TauCeti)}`rsk n σ⁻¹` exchanges the two
+  tableaux of {forward_lean (ns := TauCeti)}`rsk n σ`.
+* {forward}`TauCeti.robinsonSchenstedKnuth_eq_swap_of_perm`: the transpose of a two-line array has
+  the recording and insertion tableaux of the array as its insertion and recording tableaux.
+* {forward}`TauCeti.robinsonSchenstedKnuth_fst_eq_snd_iff`: a two-line array is symmetric exactly
+  when its insertion and recording tableaux are equal.
+* {forward}`TauCeti.robinsonSchenstedKnuthSymmetricEquiv`: symmetric two-line arrays correspond to
   tableaux.
 
 ## References
 
-* M.-P. Schützenberger, *Quelques remarques sur une construction de Schensted*, Math. Scand. 12
+* M.-P. Schützenberger, _Quelques remarques sur une construction de Schensted_, Math. Scand. 12
   (1963), 117--128.
-* D. E. Knuth, *Permutations, matrices, and generalized Young tableaux*, Pacific J. Math. 34
+* D. E. Knuth, _Permutations, matrices, and generalized Young tableaux_, Pacific J. Math. 34
   (1970), 709--727.
-* S. Fomin, *Schensted algorithms for dual graded graphs*, J. Algebraic Combin. 4 (1995), 5--45.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* S. Fomin, _Schensted algorithms for dual graded graphs_, J. Algebraic Combin. 4 (1995), 5--45.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   Sections 7.11 and 7.13.
 -/
 
@@ -80,18 +86,18 @@ section GrowthDiagram
 
 variable {n : ℕ}
 
-/-- The insertion tableau of the letters with value below `k` among the first `i` letters of
-`w`. -/
+/-- The insertion tableau of the letters with value below {lean}`k` among the first {lean}`i`
+letters of {lean}`w`. -/
 private def growth (w : List (Fin n)) (i k : ℕ) : List (List (Fin n)) :=
   (robinsonSchensted ((w.take i).filter fun x : Fin n => (x : ℕ) < k)).1
 
-/-- The horizontal edge label of the growth diagram: the row of the cell that the `i`-th letter
-adds to `growth w i k`, if that letter has value below `k`. -/
+/-- The horizontal edge label of the growth diagram: the row of the cell that the {lean}`i`-th
+letter adds to {lean}`growth w i k`, if that letter has value below {lean}`k`. -/
 private def hLabel (w : List (Fin n)) (i k : ℕ) : Option ℕ :=
   (w[i]?.filter fun x : Fin n => (x : ℕ) < k).map fun x => rowInsertIndex x (growth w i k)
 
-/-- The vertical edge label of the growth diagram: the row of `growth w i (k + 1)` containing
-the letter `k`, if any. -/
+/-- The vertical edge label of the growth diagram: the row of {lean}`growth w i (k + 1)` containing
+the letter {lean}`k`, if any. -/
 private def vLabel (w : List (Fin n)) (i : ℕ) (k : Fin n) : Option ℕ :=
   (growth w i (k + 1)).findIdx? fun row => k ∈ row
 
@@ -119,12 +125,12 @@ private theorem mem_flatten_growth_iff {w : List (Fin n)} {i k : ℕ} {x : Fin n
 private theorem growth_zero_left (w : List (Fin n)) (k : ℕ) : growth w 0 k = [] := by
   simp [growth]
 
-/-- At the full threshold `n`, the growth diagram is the insertion tableau of a prefix. -/
+/-- At the full threshold {lean}`n`, the growth diagram is the insertion tableau of a prefix. -/
 private theorem growth_n (w : List (Fin n)) (i : ℕ) :
     growth w i n = (robinsonSchensted (w.take i)).1 := by
   rw [growth, filter_eq_self.mpr fun x _ => by simp]
 
-/-- Adding the `i`-th letter inserts it, if its value is below the threshold. -/
+/-- Adding the {lean}`i`-th letter inserts it, if its value is below the threshold. -/
 private theorem growth_succ_left (w : List (Fin n)) {i : ℕ} (hi : i < w.length) (k : ℕ) :
     growth w (i + 1) k =
       if (w[i] : ℕ) < k then rowInsert w[i] (growth w i k) else growth w i k := by
@@ -145,8 +151,8 @@ private theorem forall_mem_headD_growth_le (w : List (Fin n)) (i : ℕ) (k : Fin
     ∀ z ∈ (growth w i k).headD [], z ≤ k := fun z hz =>
   (forall_mem_flatten_growth_lt w i k z (by cases h : growth w i k <;> simp_all)).le
 
-/-- Raising the threshold from `k` to `k + 1` adds the letter `k` at the end of some row, when
-the letter `k` occurs. -/
+/-- Raising the threshold from {lean}`k` to $`k + 1` adds the letter {lean}`k` at the end of some
+row, when the letter {lean}`k` occurs. -/
 private theorem growth_succ (w : List (Fin n)) (hw : w.Nodup) (i : ℕ) (k : Fin n) :
     (k ∉ w.take i → growth w i (k + 1) = growth w i k) ∧
       (k ∈ w.take i → ∃ s ≤ (growth w i k).length,
@@ -217,7 +223,7 @@ private theorem hLabel_n (w : List (Fin n)) {i : ℕ} (hi : i < w.length) :
     hLabel w i n = some ((robinsonSchensted w).2[i]'(by simpa using hi)) := by
   simp only [hLabel_eq w hi, w[i].isLt, ↓reduceIte, growth_n, getElem_robinsonSchensted_snd]
 
-/-- Raising the threshold past `k` does not move the letter `k`. -/
+/-- Raising the threshold past {lean}`k` does not move the letter {lean}`k`. -/
 private theorem findIdx?_growth_eq_vLabel (w : List (Fin n)) (hw : w.Nodup) (i : ℕ) (k : Fin n)
     (d : ℕ) (hd : k + 1 + d ≤ n) :
     (growth w i (k + 1 + d)).findIdx? (fun row => k ∈ row) = vLabel w i k := by
@@ -243,7 +249,7 @@ private theorem vLabel_length (w : List (Fin n)) (hw : w.Nodup) (k : Fin n) :
   rw [← findIdx?_growth_eq_vLabel w hw w.length k (n - (k + 1)) (by omega),
     show (k : ℕ) + 1 + (n - (k + 1)) = n by omega, growth_n, take_length]
 
-/-- **Fomin's local rule** holds in the growth diagram of a word of distinct letters. -/
+/-- *Fomin's local rule* holds in the growth diagram of a word of distinct letters. -/
 private theorem growthRule_hLabel_vLabel (w : List (Fin n)) (hw : w.Nodup) {i : ℕ}
     (hi : i < w.length) (k : Fin n) :
     (hLabel w i (k + 1), vLabel w (i + 1) k) =
@@ -293,9 +299,10 @@ private theorem growthRule_hLabel_vLabel (w : List (Fin n)) (hw : w.Nodup) {i : 
       hne, decide_false, vLabel, hB']
     simp [growthRule]
 
-/-- One column of the transposed growth diagram: if the horizontal labels at threshold `k` of
-`w` are the vertical labels at position `k` of `w'`, then so are the vertical labels of `w` at
-value `k` and the horizontal labels of `w'` at position `k`. -/
+/-- One column of the transposed growth diagram: if the horizontal labels at threshold {lean}`k` of
+{lean}`w` are the vertical labels at position {lean}`k` of {lean}`w'`, then so are the vertical
+labels of {lean}`w` at value {lean}`k` and the horizontal labels of {lean}`w'` at position
+{lean}`k`. -/
 private theorem vLabel_eq_hLabel_of_forall {w w' : List (Fin n)} (hw : w.Nodup)
     (hw' : w'.Nodup) (hl : w.length = n) (hl' : w'.length = n)
     (hww' : ∀ i k : Fin n, w[(i : ℕ)]'(by omega) = k ↔ w'[(k : ℕ)]'(by omega) = i) (k : Fin n)
@@ -316,8 +323,9 @@ private theorem vLabel_eq_hLabel_of_forall {w w' : List (Fin n)} (hw : w.Nodup)
           rw [he]
           exact (congrArg Prod.fst (growthRule_hLabel_vLabel w' hw' (by omega) ⟨i, hi'⟩)).symm
 
-/-- **Transposing the growth diagram.** If exchanging positions and values takes `w` to `w'`,
-the horizontal labels of the growth diagram of `w` are the vertical labels of that of `w'`. -/
+/-- *Transposing the growth diagram.* If exchanging positions and values takes {lean}`w` to
+{lean}`w'`, the horizontal labels of the growth diagram of {lean}`w` are the vertical labels of that
+of {lean}`w'`. -/
 private theorem hLabel_eq_vLabel_of_forall {w w' : List (Fin n)} (hw : w.Nodup)
     (hw' : w'.Nodup) (hl : w.length = n) (hl' : w'.length = n)
     (hww' : ∀ i k : Fin n, w[(i : ℕ)]'(by omega) = k ↔ w'[(k : ℕ)]'(by omega) = i) (k : ℕ)
@@ -351,9 +359,9 @@ open List TauCeti
 
 variable {n : ℕ}
 
-/-- **The symmetry of the Robinson--Schensted correspondence**, at the level of words: the label
-`k` lies in the row of the insertion tableau of `σ` given by the `k`-th letter of the recording
-word of `σ⁻¹`. -/
+/-- *The symmetry of the Robinson--Schensted correspondence*, at the level of words: the label
+{lean}`k` lies in the row of the insertion tableau of {lean}`σ` given by the {lean}`k`-th letter of
+the recording word of $`\sigma^{-1}`. -/
 theorem findIdx?_robinsonSchensted_ofFn_eq_some (σ : Equiv.Perm (Fin n)) (k : Fin n) :
     (robinsonSchensted (ofFn σ)).1.findIdx? (fun row => k ∈ row) =
       some ((robinsonSchensted (ofFn ⇑σ⁻¹)).2[(k : ℕ)]'(by simp)) := by
@@ -369,7 +377,7 @@ theorem findIdx?_robinsonSchensted_ofFn_eq_some (σ : Equiv.Perm (Fin n)) (k : F
       n le_rfl,
     hLabel_n _ (by simp)]
 
-/-- The insertion tableau of `σ` has the recording word of `σ⁻¹` as its row word. -/
+/-- The insertion tableau of {lean}`σ` has the recording word of $`\sigma^{-1}` as its row word. -/
 theorem rowWord_snd_fst_rsk_apply (σ : Equiv.Perm (Fin n)) :
     (rsk n σ).2.1.rowWord = (robinsonSchensted (ofFn ⇑σ⁻¹)).2 := by
   have hcard : (YoungDiagram.ofPartition (rsk n σ).1).card = n :=
@@ -384,7 +392,7 @@ theorem rowWord_snd_fst_rsk_apply (σ : Equiv.Perm (Fin n)) :
   rw [← findIdx?_mem_map_map Fin.val_injective] at this
   exact this
 
-/-- **Schützenberger's symmetry theorem.** The Robinson--Schensted correspondence of the
+/-- *Schützenberger's symmetry theorem.* The Robinson--Schensted correspondence of the
 inverse permutation exchanges the insertion and recording tableaux. -/
 theorem rsk_inv (σ : Equiv.Perm (Fin n)) :
     rsk n σ⁻¹ = ⟨(rsk n σ).1, (rsk n σ).2.2, (rsk n σ).2.1⟩ := by
@@ -415,8 +423,8 @@ open List
 
 section TwoLineArray
 
-/-- The recording tableau of the two-line array `(k, σ k)` of a permutation `σ` is the insertion
-tableau of `σ⁻¹`. -/
+/-- The recording tableau of the two-line array $`(k, \sigma k)` of a permutation {lean}`σ` is the
+insertion tableau of $`\sigma^{-1}`. -/
 private theorem robinsonSchenstedKnuth_ofFn_snd {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (robinsonSchenstedKnuth (ofFn fun k => (k, σ k))).2 = (robinsonSchensted (ofFn ⇑σ⁻¹)).1 := by
   have htop : ((ofFn fun k => (k, σ k)).map Prod.fst).Nodup := by
@@ -448,8 +456,9 @@ private theorem robinsonSchenstedKnuth_ofFn_snd {n : ℕ} (σ : Equiv.Perm (Fin 
   simp only [inv_inv]
   rw [getElem?_eq_getElem]
 
-/-- **Schützenberger's symmetry for two-line arrays of permutations**: the two-line array of `σ⁻¹`
-has the insertion and recording tableaux of the two-line array of `σ`, exchanged. -/
+/-- *Schützenberger's symmetry for two-line arrays of permutations*: the two-line array of
+$`\sigma^{-1}` has the insertion and recording tableaux of the two-line array of {lean}`σ`,
+exchanged. -/
 private theorem robinsonSchenstedKnuth_ofFn_inv {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     robinsonSchenstedKnuth (ofFn fun k => (k, σ⁻¹ k)) =
       (robinsonSchenstedKnuth (ofFn fun k => (k, σ k))).swap := by
@@ -460,16 +469,17 @@ private theorem robinsonSchenstedKnuth_ofFn_inv {n : ℕ} (σ : Equiv.Perm (Fin 
 
 variable {α β : Type*} [LinearOrder α] [LinearOrder β]
 
-/-! The standardization of a two-line array `(u k, v k)`, sorted lexicographically: `τ` sorts the
-bottom letters `v` stably, so that the array is the image of the two-line array of `τ⁻¹`, the
-standardization of `v`, under `u` on top and the monotone `v ∘ τ` at the bottom, and its transpose
-is the image of the two-line array of `τ` under `v ∘ τ` on top and `u` at the bottom. -/
+/-! The standardization of a two-line array $`(u(k), v(k))`, sorted lexicographically: $`\tau` sorts
+the bottom letters $`v` stably, so that the array is the image of the two-line array of
+$`\tau^{-1}`, the standardization of $`v`, under $`u` on top and the monotone $`v \circ \tau` at the
+bottom, and its transpose is the image of the two-line array of $`\tau` under $`v \circ \tau` on top
+and $`u` at the bottom. -/
 
 section Standardization
 
 variable {n : ℕ} {u : Fin n → α} {v : Fin n → β}
 
-/-- The symmetry for a two-line array listed as `(u k, v k)`. -/
+/-- The symmetry for a two-line array listed as $`(u(k), v(k))`. -/
 private theorem robinsonSchenstedKnuth_ofFn_eq_swap (hlex : Monotone fun k => toLex (u k, v k))
     {vs : List (β × α)} (hvs : (vs.map toLex).SortedLE)
     (hperm : vs.Perm (ofFn fun k => (v k, u k))) :
@@ -509,11 +519,11 @@ private theorem robinsonSchenstedKnuth_ofFn_eq_swap (hlex : Monotone fun k => to
 
 end Standardization
 
-/-- **The symmetry of the Robinson--Schensted--Knuth correspondence**: transposing a two-line array
-exchanges its insertion and recording tableaux. Here `vs` is the transpose of the two-line array
-`ws`: it has the pairs of `ws` with their two letters exchanged, listed in lexicographic order.
-For the matrices of natural numbers that two-line arrays encode, this says
-`RSK(Aᵀ) = (Q(A), P(A))`. -/
+/-- *The symmetry of the Robinson--Schensted--Knuth correspondence*: transposing a two-line array
+exchanges its insertion and recording tableaux. Here {lean}`vs` is the transpose of the two-line
+array {lean}`ws`: it has the pairs of {lean}`ws` with their two letters exchanged, listed in
+lexicographic order. For the matrices of natural numbers that two-line arrays encode, this says
+$`\operatorname{RSK}(A^{T}) = (Q(A), P(A))`. -/
 theorem robinsonSchenstedKnuth_eq_swap_of_perm {ws : List (α × β)} {vs : List (β × α)}
     (hws : (ws.map toLex).SortedLE) (hvs : (vs.map toLex).SortedLE)
     (hperm : vs.Perm (ws.map Prod.swap)) :
@@ -527,9 +537,9 @@ theorem robinsonSchenstedKnuth_eq_swap_of_perm {ws : List (α × β)} {vs : List
   exact robinsonSchenstedKnuth_ofFn_eq_swap hlex hvs
     (hperm.trans (Perm.of_eq (ofFn_getElem_eq_map ws Prod.swap).symm))
 
-/-- **A two-line array is symmetric exactly when its insertion and recording tableaux are equal.**
-Here `ws` is symmetric when it has the same pairs as its transpose; for the matrices of natural
-numbers that two-line arrays encode, these are the symmetric matrices. -/
+/-- *A two-line array is symmetric exactly when its insertion and recording tableaux are equal.*
+Here {lean}`ws` is symmetric when it has the same pairs as its transpose; for the matrices of
+natural numbers that two-line arrays encode, these are the symmetric matrices. -/
 theorem robinsonSchenstedKnuth_fst_eq_snd_iff {ws : List (α × α)}
     (hws : (ws.map toLex).SortedLE) :
     (robinsonSchenstedKnuth ws).1 = (robinsonSchenstedKnuth ws).2 ↔
@@ -542,7 +552,7 @@ theorem robinsonSchenstedKnuth_fst_eq_snd_iff {ws : List (α × α)}
     exact Prod.ext h.symm h
   rwa [robinsonSchenstedKnuth_injOn hvs hws hrsk] at hperm
 
-/-- **Symmetric two-line arrays correspond to tableaux**: the Robinson--Schensted--Knuth
+/-- *Symmetric two-line arrays correspond to tableaux*: the Robinson--Schensted--Knuth
 correspondence restricts to a bijection from the symmetric two-line arrays onto the tableaux, by
 sending a symmetric array to its insertion tableau, which is also its recording tableau. For
 matrices of natural numbers, symmetric matrices correspond to single semistandard tableaux. -/
@@ -563,7 +573,7 @@ noncomputable def robinsonSchenstedKnuthSymmetricEquiv :
         exact ⟨⟨ws, hws, (robinsonSchenstedKnuth_fst_eq_snd_iff hws).mp (by rw [hrsk])⟩,
           Subtype.ext (congrArg Prod.fst hrsk)⟩⟩
 
-/-- `TauCeti.robinsonSchenstedKnuthSymmetricEquiv` sends a symmetric two-line array to its
+/-- {name}`TauCeti.robinsonSchenstedKnuthSymmetricEquiv` sends a symmetric two-line array to its
 insertion tableau. -/
 @[simp]
 theorem robinsonSchenstedKnuthSymmetricEquiv_apply_coe
@@ -571,8 +581,8 @@ theorem robinsonSchenstedKnuthSymmetricEquiv_apply_coe
     (robinsonSchenstedKnuthSymmetricEquiv ws : List (List α)) = (robinsonSchenstedKnuth ws.val).1 :=
   (rfl)
 
-/-- The symmetric two-line array that `TauCeti.robinsonSchenstedKnuthSymmetricEquiv` assigns to a
-tableau `P` has `P` as both its insertion and its recording tableau. -/
+/-- The symmetric two-line array that {name}`TauCeti.robinsonSchenstedKnuthSymmetricEquiv` assigns
+to a tableau {lean}`P` has {lean}`P` as both its insertion and its recording tableau. -/
 @[simp]
 theorem robinsonSchenstedKnuth_robinsonSchenstedKnuthSymmetricEquiv_symm_apply
     (P : {P : List (List α) // P.IsTableauRows}) :

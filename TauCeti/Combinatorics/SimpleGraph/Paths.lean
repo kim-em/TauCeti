@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Paths
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting and closing up paths and cycles
 
 This file collects general facts about paths and cycles in a simple graph, complementing Mathlib's
-`Mathlib/Combinatorics/SimpleGraph/Paths.lean`.
+{module}`Mathlib.Combinatorics.SimpleGraph.Paths`.
 
 ## Main results
 
-* `SimpleGraph.Walk.InternallyDisjoint`: walks sharing only their common endpoints.
-* `SimpleGraph.Walk.interior`: the vertices of a walk other than its two ends, with
-  `SimpleGraph.Walk.internallyDisjoint_iff_disjoint_interior` relating it to internal disjointness.
-* `SimpleGraph.Walk.exists_mem_support_ne_ne`: a walk between distinct nonadjacent vertices
+* {forward}`SimpleGraph.Walk.InternallyDisjoint`: walks sharing only their common endpoints.
+* {forward}`SimpleGraph.Walk.interior`: the vertices of a walk other than its two ends, with
+  {forward}`SimpleGraph.Walk.internallyDisjoint_iff_disjoint_interior` relating it to internal
+  disjointness.
+* {forward}`SimpleGraph.Walk.exists_mem_support_ne_ne`: a walk between distinct nonadjacent vertices
   visits an internal vertex.
-* `SimpleGraph.Walk.IsPath.start_notMem_tail_support`: a path does not return to its start.
-* `SimpleGraph.Walk.IsPath.exists_support_eq_cons_append`: the support of a path between distinct
-  endpoints splits as `a :: (I ++ [b])` with duplicate-free internal vertices and adjacent
+* {forward}`SimpleGraph.Walk.IsPath.start_notMem_tail_support`: a path does not return to its start.
+* {forward}`SimpleGraph.Walk.IsPath.exists_support_eq_cons_append`: the support of a path between
+  distinct endpoints splits as $`a :: (I ++ [b])` with duplicate-free internal vertices and adjacent
   predecessor and successor sublists.
-* `SimpleGraph.Walk.IsCycle.isPath_append_of_append_append`: cutting an arc of positive length
-  out of a cycle leaves a path.
-* `SimpleGraph.Walk.mem_support_append_of_mem_support_append_append`: the vertices of a closed
-  walk outside the interior of such an arc lie on the remaining path.
-* `SimpleGraph.Walk.IsPath.cons_mapLe_isCycle`: an ambient edge outside a subgraph closes
+* {forward}`SimpleGraph.Walk.IsCycle.isPath_append_of_append_append`: cutting an arc of positive
+  length out of a cycle leaves a path.
+* {forward}`SimpleGraph.Walk.mem_support_append_of_mem_support_append_append`: the vertices of a
+  closed walk outside the interior of such an arc lie on the remaining path.
+* {forward}`SimpleGraph.Walk.IsPath.cons_mapLe_isCycle`: an ambient edge outside a subgraph closes
   a subgraph path into a cycle.
-* `SimpleGraph.Walk.IsPath.isCycle_append_append_reverse`: two paths from a common vertex close
-  up with a third path into a cycle.
-* `SimpleGraph.Walk.IsPath.isCycle_cons_append_cons_reverse`: two vertex-disjoint paths joined at
-  both ends by distinct edges form a cycle.
-* `SimpleGraph.Walk.exists_eq_append_of_exists_mem_support`: a walk meeting a finset splits at
-  its first vertex in it.
-* `SimpleGraph.Walk.exists_eq_append_append_of_countP_lt`: a walk starting in `F` with fewer
-  vertices of `T \ F` than of `F` has an arc between consecutive vertices of `F` whose interior
-  avoids `T`.
-* `SimpleGraph.Walk.IsCycle.exists_eq_append_append`: a cycle with fewer vertices of `T` outside
-  `F` than in `F` has an arc between two distinct vertices of `F` whose interior avoids `T`.
-* `SimpleGraph.exists_isPath_notMem_support_iff`: every walk avoiding one vertex can be shortened
-  to a path avoiding it.
+* {forward}`SimpleGraph.Walk.IsPath.isCycle_append_append_reverse`: two paths from a common vertex
+  close up with a third path into a cycle.
+* {forward}`SimpleGraph.Walk.IsPath.isCycle_cons_append_cons_reverse`: two vertex-disjoint paths
+  joined at both ends by distinct edges form a cycle.
+* {forward}`SimpleGraph.Walk.exists_eq_append_of_exists_mem_support`: a walk meeting a finset splits
+  at its first vertex in it.
+* {forward}`SimpleGraph.Walk.exists_eq_append_append_of_countP_lt`: a walk starting in $`F` with
+  fewer vertices of $`T \setminus F` than of $`F` has an arc between consecutive vertices of $`F`
+  whose interior avoids $`T`.
+* {forward}`SimpleGraph.Walk.IsCycle.exists_eq_append_append`: a cycle with fewer vertices of $`T`
+  outside $`F` than in $`F` has an arc between two distinct vertices of $`F` whose interior avoids
+  $`T`.
+* {forward}`SimpleGraph.exists_isPath_notMem_support_iff`: every walk avoiding one vertex can be
+  shortened to a path avoiding it.
 -/
 
 public section
@@ -63,7 +68,8 @@ theorem IsPath.start_notMem_tail_support {u v : V} {p : G.Walk u v} (hp : p.IsPa
   rw [← cons_tail_support] at h
   exact (List.nodup_cons.1 h).1
 
-/-- An edge of `G` outside a subgraph `F` closes a path in `F` into a cycle in `G`. -/
+/-- An edge of {lean}`G` outside a subgraph {lean}`F` closes a path in {lean}`F` into a cycle in
+{lean}`G`. -/
 theorem IsPath.cons_mapLe_isCycle {F : SimpleGraph V} {u v : V} {p : F.Walk v u}
     (hp : p.IsPath) (hle : F ≤ G) (huv : G.Adj u v) (hnot : ¬ F.Adj u v) :
     (Walk.cons huv (p.mapLe hle)).IsCycle := by
@@ -75,8 +81,8 @@ section InternallyDisjoint
 
 variable {s t : V} {p q : G.Walk s t}
 
-/-- Two walks from `s` to `t` are *internally disjoint* when they share no vertex other than `s`
-and `t`. -/
+/-- Two walks from {lean}`s` to {lean}`t` are _internally disjoint_ when they share no vertex other
+than {lean}`s` and {lean}`t`. -/
 def InternallyDisjoint (p q : G.Walk s t) : Prop :=
   ∀ v ∈ p.support, v ∈ q.support → v = s ∨ v = t
 
@@ -151,7 +157,8 @@ section Interior
 
 variable {W : Type*} {H : SimpleGraph W} {x : V}
 
-/-- The *interior* of a walk from `s` to `t` is the set of its vertices other than `s` and `t`. -/
+/-- The _interior_ of a walk from {lean}`s` to {lean}`t` is the set of its vertices other than
+{lean}`s` and {lean}`t`. -/
 def interior (p : G.Walk s t) : Set V :=
   {y | y ∈ p.support ∧ y ≠ s ∧ y ≠ t}
 
@@ -207,10 +214,10 @@ end Interior
 
 end InternallyDisjoint
 
-/-- Decompose the support of a path `R : G.Walk a b` between distinct endpoints `a ≠ b` as
-`a :: (I ++ [b])`, where the internal-vertex list `I` is duplicate-free, contains neither endpoint,
-and gives every vertex in `I` both an adjacent predecessor and an adjacent successor in
-`R.support`. -/
+/-- Decompose the support of a path {lean}`R : G.Walk a b` between distinct endpoints $`a \ne b` as
+$`a :: (I ++ [b])`, where the internal-vertex list $`I` is duplicate-free, contains neither
+endpoint, and gives every vertex in $`I` both an adjacent predecessor and an adjacent successor in
+{lean}`R.support`. -/
 theorem IsPath.exists_support_eq_cons_append {a b : V} {R : G.Walk a b} (hR : R.IsPath)
     (hab : a ≠ b) :
     ∃ I : List V, R.support = a :: (I ++ [b]) ∧ I.Nodup ∧ (∀ v ∈ I, v ≠ a ∧ v ≠ b) ∧
@@ -247,8 +254,9 @@ theorem IsPath.exists_support_eq_cons_append {a b : V} {R : G.Walk a b} (hR : R.
       simpa only [List.cons_append, List.nil_append, List.append_assoc] using
         (by simp : [v] <+ (a :: I₁) ++ [v]).append hs₂
 
-/-- Removing a subwalk of positive length from a cycle leaves a path: if `W₁`, `A`, `W₂` traverse
-a cycle in turn and `A` is not trivial, then `W₂` followed by `W₁` is a path. -/
+/-- Removing a subwalk of positive length from a cycle leaves a path: if {lean}`W₁`, {lean}`A`,
+{lean}`W₂` traverse a cycle in turn and {lean}`A` is not trivial, then {lean}`W₂` followed by
+{lean}`W₁` is a path. -/
 theorem IsCycle.isPath_append_of_append_append {u a b : V} {W₁ : G.Walk u a} {A : G.Walk a b}
     {W₂ : G.Walk b u} (hc : (W₁.append (A.append W₂)).IsCycle) (hA : ¬A.Nil) :
     (W₂.append W₁).IsPath := by
@@ -259,8 +267,8 @@ theorem IsCycle.isPath_append_of_append_append {u a b : V} {W₁ : G.Walk u a} {
   simp only [List.nodup_append, List.nodup_cons, List.cons_append, List.mem_append] at hnd ⊢
   grind
 
-/-- If `W₁`, `A`, `W₂` traverse a closed walk in turn, then every vertex of it that is not an
-interior vertex of `A` lies on `W₂` followed by `W₁`. -/
+/-- If {lean}`W₁`, {lean}`A`, {lean}`W₂` traverse a closed walk in turn, then every vertex of it
+that is not an interior vertex of {lean}`A` lies on {lean}`W₂` followed by {lean}`W₁`. -/
 theorem mem_support_append_of_mem_support_append_append {u a b v : V} {W₁ : G.Walk u a}
     {A : G.Walk a b} {W₂ : G.Walk b u} (hv : v ∈ (W₁.append (A.append W₂)).support)
     (hA : v ∈ A.support → v = a ∨ v = b) : v ∈ (W₂.append W₁).support := by
@@ -272,8 +280,9 @@ theorem mem_support_append_of_mem_support_append_append {u a b v : V} {W₁ : G.
     exacts [.inr W₁.end_mem_support, .inl W₂.start_mem_support]
   · exact .inl hv
 
-/-- Two paths `P` and `Q` from `x` to distinct vertices `a` and `b`, sharing only `x`, close up
-with a path `R` from `b` to `a` meeting them only at `a` and `b` into a cycle. -/
+/-- Two paths {lean}`P` and {lean}`Q` from {lean}`x` to distinct vertices {lean}`a` and {lean}`b`,
+sharing only {lean}`x`, close up with a path {lean}`R` from {lean}`b` to {lean}`a` meeting them only
+at {lean}`a` and {lean}`b` into a cycle. -/
 theorem IsPath.isCycle_append_append_reverse {x a b : V} {P : G.Walk x a} {Q : G.Walk x b}
     {R : G.Walk b a} (hP : P.IsPath) (hQ : Q.IsPath) (hR : R.IsPath) (hab : a ≠ b)
     (hPQ : ∀ v ∈ P.support, v ∈ Q.support → v = x)
@@ -297,8 +306,9 @@ theorem IsPath.isCycle_append_append_reverse {x a b : V} {P : G.Walk x a} {Q : G
     rw [length_append]
     omega
 
-/-- Two vertex-disjoint paths `P` from `x` to `y` and `Q` from `x'` to `y'`, joined by distinct
-edges `s(x, x')` and `s(y', y)`, close up into a cycle through both edges. -/
+/-- Two vertex-disjoint paths {lean}`P` from {lean}`x` to {lean}`y` and {lean}`Q` from {lean}`x'` to
+{lean}`y'`, joined by distinct edges $`s(x, x')` and $`s(y', y)`, close up into a cycle through both
+edges. -/
 theorem IsPath.isCycle_cons_append_cons_reverse {x x' y y' : V} {P : G.Walk x y}
     {Q : G.Walk x' y'} (hP : P.IsPath) (hQ : Q.IsPath) (hPQ : P.support.Disjoint Q.support)
     (hx : G.Adj x x') (hy : G.Adj y' y) (hxy : s(x, x') ≠ s(y', y)) :
@@ -311,8 +321,8 @@ theorem IsPath.isCycle_cons_append_cons_reverse {x x' y y' : V} {P : G.Walk x y}
   · exact hxy h
   · exact hPQ (P.snd_mem_support_of_mem_edges h) Q.start_mem_support
 
-/-- A walk meeting a set `F` splits at its first vertex `b` in `F`: the first part has `b` as its
-only vertex in `F`, occurring once. -/
+/-- A walk meeting a set {lean}`F` splits at its first vertex $`b` in {lean}`F`: the first part has
+$`b` as its only vertex in {lean}`F`, occurring once. -/
 theorem exists_eq_append_of_exists_mem_support [DecidableEq V] (F : Finset V) {v w : V}
     (W : G.Walk v w) (h : ∃ y ∈ W.support, y ∈ F) :
     ∃ (b : V) (B : G.Walk v b) (W₂ : G.Walk b w), W = B.append W₂ ∧ b ∈ F ∧
@@ -335,10 +345,10 @@ theorem exists_eq_append_of_exists_mem_support [DecidableEq V] (F : Finset V) {v
     obtain rfl | hy := hy
     exacts [hv, hBF y hy hyb]
 
-/-- Let `W` be a walk starting in `F`, with fewer vertices of `T \ F` than of `F` after its start,
-counted with multiplicity. Then some subwalk `A` of `W` of positive length runs between two
-vertices of `F`, has its end as its only vertex in `F` after its start, and has no vertex of `T`
-other than its ends. -/
+/-- Let {lean}`W` be a walk starting in {lean}`F`, with fewer vertices of {lean}`T \ F` than of
+{lean}`F` after its start, counted with multiplicity. Then some subwalk $`A` of {lean}`W` of
+positive length runs between two vertices of {lean}`F`, has its end as its only vertex in {lean}`F`
+after its start, and has no vertex of {lean}`T` other than its ends. -/
 theorem exists_eq_append_append_of_countP_lt [DecidableEq V] (F T : Finset V) {u w : V}
     (W : G.Walk u w) (hu : u ∈ F)
     (hW : W.support.tail.countP (· ∈ T \ F) < W.support.tail.countP (· ∈ F)) :
@@ -369,9 +379,9 @@ theorem exists_eq_append_append_of_countP_lt [DecidableEq V] (F T : Finset V) {u
       rw [support_cons, List.mem_cons] at hy
       exact hT y (hy.resolve_left hyu) hyb
 
-/-- Let `F` be a set of at least two vertices of a cycle `c` starting in `F`, with fewer vertices
-of `T` outside `F` than vertices in `F`. Then `c` has an arc between two distinct vertices of `F`
-whose interior avoids `T`. -/
+/-- Let {lean}`F` be a set of at least two vertices of a cycle {lean}`c` starting in {lean}`F`, with
+fewer vertices of {lean}`T` outside {lean}`F` than vertices in {lean}`F`. Then {lean}`c` has an arc
+between two distinct vertices of {lean}`F` whose interior avoids {lean}`T`. -/
 theorem IsCycle.exists_eq_append_append [DecidableEq V] {F T : Finset V} {r : V}
     {c : G.Walk r r} (hc : c.IsCycle) (hr : r ∈ F) (hF : ∀ v ∈ F, v ∈ c.support)
     (hF2 : 2 ≤ #F) (hTF : #(T \ F) < #F) :

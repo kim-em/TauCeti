@@ -8,42 +8,51 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import TauCeti.Combinatorics.Young.Corner
 public import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corner recursion for standard skew tableaux
 
-The largest label of a standard tableau of a nonempty skew shape `outer / inner` sits at a corner
-of `outer` (`TauCeti.SkewStandardYoungTableau.isCorner_maxCell`): a cell of `outer` to its right
-or below it would be a skew cell carrying a larger label. Deleting that corner leaves a standard
-tableau of the skew shape `(outer - c) / inner`, and labelling a corner `c` of `outer` with the
-new largest label inverts this. Summing over the corners gives the **corner recursion**
+The largest label of a standard tableau of a nonempty skew shape $`\mathrm{outer} / \mathrm{inner}`
+sits at a corner of $`\mathrm{outer}`
+({forward}`TauCeti.SkewStandardYoungTableau.isCorner_maxCell`): a cell of $`\mathrm{outer}` to its
+right or below it would be a skew cell carrying a larger label. Deleting that corner leaves a
+standard tableau of the skew shape $`(\mathrm{outer} - c) / \mathrm{inner}`, and labelling a corner
+$`c` of $`\mathrm{outer}` with the new largest label inverts this. Summing over the corners gives
+the *corner recursion*
 
-`#SYT(outer / inner) = ∑ c ∈ corners outer, #SYT((outer - c) / inner)`
+$`\#\mathrm{SYT}(\mathrm{outer} / \mathrm{inner}) = \sum_{c \in \operatorname{corners}(\mathrm{outer})} \#\mathrm{SYT}((\mathrm{outer} - c) / \mathrm{inner})`
 
-when `outer` has more cells than `inner` (`TauCeti.SkewStandardYoungTableau.card_eq_sum_corners`).
-A corner of `outer` lying in `inner` contributes nothing, since `inner` is then not contained in
-`outer - c`. For `inner = ∅` this is the corner recursion `TauCeti.standardCount_eq_sum_corners`
-of straight shapes. It is the combinatorial side of the branching rule `h₁^⊥ s_(λ/μ) =
-∑_c s_((λ - c)/μ)`, by which `⟨s_(λ/μ), h₁ⁿ⟩` counts the standard tableaux of shape `λ/μ`.
+when $`\mathrm{outer}` has more cells than $`\mathrm{inner}`
+({forward}`TauCeti.SkewStandardYoungTableau.card_eq_sum_corners`). A corner of $`\mathrm{outer}`
+lying in $`\mathrm{inner}` contributes nothing, since $`\mathrm{inner}` is then not contained in
+$`\mathrm{outer} - c`. For $`\mathrm{inner} = \emptyset` this is the corner recursion
+{name (scope := "TauCeti.Combinatorics.Young.StandardTableau.Corner.Basic")}`TauCeti.standardCount_eq_sum_corners`
+of straight shapes. It is the combinatorial side of the
+branching rule $`h_1^{\perp} s_{\lambda/\mu} = \sum_c s_{(\lambda - c)/\mu}`, by which
+$`\langle s_{\lambda/\mu}, h_1^n \rangle` counts the standard tableaux of shape $`\lambda/\mu`.
 
 ## Main definitions
 
-* `TauCeti.SkewStandardYoungTableau.maxCell`: the cell carrying the largest label.
-* `TauCeti.SkewStandardYoungTableau.restrict`: delete the corner carrying the largest label.
-* `TauCeti.SkewStandardYoungTableau.extend`: the inverse, labelling a corner of the outer diagram
-  with the largest label.
-* `TauCeti.SkewStandardYoungTableau.sigmaCornerEquiv`: the decomposition of the standard tableaux
-  of a nonempty skew shape over the corners carrying their largest label.
+* {forward}`TauCeti.SkewStandardYoungTableau.maxCell`: the cell carrying the largest label.
+* {forward}`TauCeti.SkewStandardYoungTableau.restrict`: delete the corner carrying the largest
+  label.
+* {forward}`TauCeti.SkewStandardYoungTableau.extend`: the inverse, labelling a corner of the outer
+  diagram with the largest label.
+* {forward}`TauCeti.SkewStandardYoungTableau.sigmaCornerEquiv`: the decomposition of the standard
+  tableaux of a nonempty skew shape over the corners carrying their largest label.
 
 ## Main results
 
-* `TauCeti.SkewStandardYoungTableau.isCorner_maxCell`: the largest label sits at a corner of the
-  outer diagram.
-* `TauCeti.SkewStandardYoungTableau.card_eq_sum_corners`: the corner recursion.
+* {forward}`TauCeti.SkewStandardYoungTableau.isCorner_maxCell`: the largest label sits at a corner
+  of the outer diagram.
+* {forward}`TauCeti.SkewStandardYoungTableau.card_eq_sum_corners`: the corner recursion.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Sections 1.1 and 2.1.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Sections 1.1 and 2.1.
 -/
 
 public section
@@ -56,10 +65,10 @@ open YoungDiagram
 
 variable {inner outer : YoungDiagram} {c : ℕ × ℕ}
 
-/-! ### The cell carrying the largest label -/
+/-! # The cell carrying the largest label -/
 
-/-- The cell of a standard tableau of a nonempty skew shape `outer / inner` that carries the
-largest label, `|outer| - |inner| - 1`. -/
+/-- The cell of a standard tableau of a nonempty skew shape $`\mathrm{outer} / \mathrm{inner}` that
+carries the largest label, $`|\mathrm{outer}| - |\mathrm{inner}| - 1`. -/
 def maxCell (h : inner.card < outer.card) (T : SkewStandardYoungTableau inner outer) : ℕ × ℕ :=
   (T.labeling.symm ⟨outer.card - inner.card - 1, by omega⟩ : ↥(outer.cells \ inner.cells))
 
@@ -68,7 +77,7 @@ theorem maxCell_mem_sdiff (h : inner.card < outer.card) (T : SkewStandardYoungTa
     maxCell h T ∈ outer.cells \ inner.cells :=
   (T.labeling.symm _).property
 
-/-- The label at `TauCeti.SkewStandardYoungTableau.maxCell` is the largest one. -/
+/-- The label at {name}`TauCeti.SkewStandardYoungTableau.maxCell` is the largest one. -/
 theorem apply_maxCell (h : inner.card < outer.card) (T : SkewStandardYoungTableau inner outer) :
     (T ⟨maxCell h T, maxCell_mem_sdiff h T⟩).val + 1 = outer.card - inner.card := by
   have hT : T ⟨maxCell h T, maxCell_mem_sdiff h T⟩ = ⟨outer.card - inner.card - 1, by omega⟩ :=
@@ -77,7 +86,7 @@ theorem apply_maxCell (h : inner.card < outer.card) (T : SkewStandardYoungTablea
   omega
 
 /-- A cell carries the largest label exactly when it is the cell
-`TauCeti.SkewStandardYoungTableau.maxCell`. -/
+{name}`TauCeti.SkewStandardYoungTableau.maxCell`. -/
 theorem maxCell_eq_iff (h : inner.card < outer.card) (T : SkewStandardYoungTableau inner outer)
     (hc : c ∈ outer.cells \ inner.cells) :
     maxCell h T = c ↔ (T ⟨c, hc⟩).val + 1 = outer.card - inner.card := by
@@ -88,7 +97,7 @@ theorem maxCell_eq_iff (h : inner.card < outer.card) (T : SkewStandardYoungTable
       Fin.ext (by have := apply_maxCell h T; omega)
     exact (congrArg Subtype.val (T.bijective.injective hval)).symm
 
-/-- **The largest label of a standard skew tableau sits at a corner of the outer diagram.** A cell
+/-- *The largest label of a standard skew tableau sits at a corner of the outer diagram.* A cell
 of the outer diagram weakly after it is not in the inner diagram, which is a lower set, so the
 cell to its right or below it would be a skew cell carrying a strictly larger label. -/
 theorem isCorner_maxCell (h : inner.card < outer.card) (T : SkewStandardYoungTableau inner outer) :
@@ -108,10 +117,10 @@ theorem isCorner_maxCell (h : inner.card < outer.card) (T : SkewStandardYoungTab
   · exact hbig _ (hskew _ hd (Prod.le_def.mpr ⟨Nat.le_succ _, le_rfl⟩))
       (T.col_strict _ _ rfl (Nat.lt_succ_self _))
 
-/-! ### Deleting the corner carrying the largest label -/
+/-! # Deleting the corner carrying the largest label -/
 
-/-- Once the corner `c` carries the largest label, every other skew cell carries a label below
-the number of cells of `(outer - c) / inner`. -/
+/-- Once the corner {lean}`c` carries the largest label, every other skew cell carries a label below
+the number of cells of $`(\mathrm{outer} - c) / \mathrm{inner}`. -/
 private theorem restrict_lt (hc : outer.IsCorner c) (T : SkewStandardYoungTableau inner outer)
     (hci : c ∉ inner)
     (hT : (T ⟨c, Finset.mem_sdiff.mpr ⟨hc.mem, hci⟩⟩).val + 1 = outer.card - inner.card)
@@ -127,9 +136,9 @@ private theorem restrict_lt (hc : outer.IsCorner c) (T : SkewStandardYoungTablea
   have := hc.card_sub_card_eq_card_erase_sub_card_add_one (le_erase_of_notMem T.le hci)
   omega
 
-/-- **Deleting the corner carrying the largest label** from a standard skew tableau. The corner
-`c` and the fact that it carries the largest label are parameters rather than being read off `T`,
-so that the shape of the result does not depend on `T`. -/
+/-- *Deleting the corner carrying the largest label* from a standard skew tableau. The corner
+{lean}`c` and the fact that it carries the largest label are parameters rather than being read off
+{lean}`T`, so that the shape of the result does not depend on {lean}`T`. -/
 noncomputable def restrict (hc : outer.IsCorner c) (T : SkewStandardYoungTableau inner outer)
     (hci : c ∉ inner)
     (hT : (T ⟨c, Finset.mem_sdiff.mpr ⟨hc.mem, hci⟩⟩).val + 1 = outer.card - inner.card) :
@@ -159,14 +168,14 @@ theorem restrict_apply_val (hc : outer.IsCorner c) (T : SkewStandardYoungTableau
     (restrict hc T hci hT d).val = (T ⟨d.val, mem_sdiff_of_mem_erase_sdiff d.property⟩).val :=
   (rfl)
 
-/-! ### Restoring a corner with the largest label -/
+/-! # Restoring a corner with the largest label -/
 
-/-- The corner `c` erased from the outer diagram lies outside the inner diagram. -/
+/-- The corner {lean}`c` erased from the outer diagram lies outside the inner diagram. -/
 private theorem notMem_inner (U : SkewStandardYoungTableau inner (outer.erase c)) : c ∉ inner :=
   fun h => notMem_erase (U.le h)
 
-/-- The labelling underlying `TauCeti.SkewStandardYoungTableau.extend`: the corner `c` gets the
-largest label and every other skew cell keeps its label. -/
+/-- The labelling underlying {forward}`TauCeti.SkewStandardYoungTableau.extend`: the corner
+{lean}`c` gets the largest label and every other skew cell keeps its label. -/
 private def extendLabel (hc : outer.IsCorner c)
     (U : SkewStandardYoungTableau inner (outer.erase c)) (d : ↥(outer.cells \ inner.cells)) :
     Fin (outer.card - inner.card) :=
@@ -210,7 +219,7 @@ private theorem extendLabel_injective (hc : outer.IsCorner c)
     exact Subtype.ext hv'
 
 /-- Restoring the corner keeps the labels strictly increasing from a skew cell to a distinct skew
-cell weakly after it, provided `U` does so on the cells other than the corner. Every skew cell
+cell weakly after it, provided {lean}`U` does so on the cells other than the corner. Every skew cell
 weakly after the corner is the corner itself, which carries the largest label. -/
 private theorem extendLabel_lt (hc : outer.IsCorner c)
     (U : SkewStandardYoungTableau inner (outer.erase c)) (a b : ↥(outer.cells \ inner.cells))
@@ -227,9 +236,10 @@ private theorem extendLabel_lt (hc : outer.IsCorner c)
   · rw [extendLabel_of_ne hc U b hb]
     exact Fin.lt_def.mp (hU ha hb)
 
-/-- **Restoring a corner with the largest label**: the standard skew tableau of shape
-`outer / inner` obtained from one of shape `(outer - c) / inner` by labelling the corner `c` with
-`|outer - c| - |inner|`. -/
+/-- *Restoring a corner with the largest label*: the standard skew tableau of shape
+$`\mathrm{outer} / \mathrm{inner}` obtained from one of shape
+$`(\mathrm{outer} - c) / \mathrm{inner}` by labelling the corner {lean}`c` with
+$`|\mathrm{outer} - c| - |\mathrm{inner}|`. -/
 noncomputable def extend (hc : outer.IsCorner c)
     (U : SkewStandardYoungTableau inner (outer.erase c)) :
     SkewStandardYoungTableau inner outer where
@@ -285,15 +295,15 @@ theorem extend_restrict (hc : outer.IsCorner c) (T : SkewStandardYoungTableau in
     omega
   · rw [extend_apply_val_of_ne _ _ _ hd, restrict_apply_val]
 
-/-! ### The corner decomposition -/
+/-! # The corner decomposition -/
 
 /-- The corner of the outer diagram carrying the largest label. -/
 private def maxCorner (h : inner.card < outer.card) (T : SkewStandardYoungTableau inner outer) :
     {c : ℕ × ℕ // c ∈ outer.corners} :=
   ⟨maxCell h T, mem_corners.mpr (isCorner_maxCell h T)⟩
 
-/-- The standard skew tableaux carrying their largest label at the corner `c` are the standard
-tableaux of shape `(outer - c) / inner`. -/
+/-- The standard skew tableaux carrying their largest label at the corner {lean}`c` are the standard
+tableaux of shape $`(\mathrm{outer} - c) / \mathrm{inner}`. -/
 private noncomputable def cornerFiberEquiv (h : inner.card < outer.card)
     (c : {c : ℕ × ℕ // c ∈ outer.corners}) :
     {T : SkewStandardYoungTableau inner outer // maxCorner h T = c} ≃
@@ -311,12 +321,13 @@ private noncomputable def cornerFiberEquiv (h : inner.card < outer.card)
   left_inv T := Subtype.ext (extend_restrict _ _ _ _)
   right_inv U := restrict_extend _ _ _ _
 
-/-- **The corner decomposition** of the standard tableaux of a nonempty skew shape `outer / inner`.
-The forward map sends a corner `c` of `outer` and a standard tableau of shape `(outer - c) / inner`
-to the tableau obtained by restoring `c` with the largest label
-(`TauCeti.SkewStandardYoungTableau.sigmaCornerEquiv_apply`). Its inverse reads off the corner
-carrying the largest label and deletes it
-(`TauCeti.SkewStandardYoungTableau.sigmaCornerEquiv_symm_apply`). -/
+/-- *The corner decomposition* of the standard tableaux of a nonempty skew shape
+$`\mathrm{outer} / \mathrm{inner}`. The forward map sends a corner $`c` of {lean}`outer` and a
+standard tableau of shape $`(\mathrm{outer} - c) / \mathrm{inner}` to the tableau obtained by
+restoring $`c` with the largest label
+({forward}`TauCeti.SkewStandardYoungTableau.sigmaCornerEquiv_apply`). Its inverse reads off the
+corner carrying the largest label and deletes it
+({forward}`TauCeti.SkewStandardYoungTableau.sigmaCornerEquiv_symm_apply`). -/
 noncomputable def sigmaCornerEquiv (h : inner.card < outer.card) :
     (Σ c : {c : ℕ × ℕ // c ∈ outer.corners},
       SkewStandardYoungTableau inner (outer.erase c.val)) ≃
@@ -342,9 +353,10 @@ theorem sigmaCornerEquiv_symm_apply (h : inner.card < outer.card)
           (apply_maxCell h T)⟩ := by
   rw [Equiv.symm_apply_eq, sigmaCornerEquiv_apply, extend_restrict]
 
-/-- **The corner recursion for standard skew tableaux**: when `outer` has more cells than `inner`,
-the standard tableaux of shape `outer / inner` are counted by the corner `c` of `outer` carrying
-their largest label, together with what is left of shape `(outer - c) / inner` after deleting it.
+/-- *The corner recursion for standard skew tableaux*: when {lean}`outer` has more cells than
+{lean}`inner`, the standard tableaux of shape $`\mathrm{outer} / \mathrm{inner}` are counted by the
+corner $`c` of {lean}`outer` carrying their largest label, together with what is left of shape
+$`(\mathrm{outer} - c) / \mathrm{inner}` after deleting it.
 -/
 theorem card_eq_sum_corners (h : inner.card < outer.card) :
     Fintype.card (SkewStandardYoungTableau inner outer) =

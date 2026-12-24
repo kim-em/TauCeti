@@ -11,67 +11,73 @@ import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Godsil–McKay switching
 
-Godsil–McKay switching changes a finite simple graph `G` into a graph with the same adjacency
+Godsil–McKay switching changes a finite simple graph $`G` into a graph with the same adjacency
 characteristic polynomial, and whose complement has the same characteristic polynomial as the
-complement of `G`. It is the standard source of cospectral mates with cospectral complements.
+complement of $`G`. It is the standard source of cospectral mates with cospectral complements.
 
-The data is a *Godsil–McKay partition*: a map `cell : V → Option ι` whose cells
-`X_i = cell⁻¹ (some i)` are equitable in the subgraph they induce (each vertex of `X_i` has the
-same number `b_ij` of neighbours in `X_j`), and such that each vertex of `Y = cell⁻¹ none` has
-none, exactly half, or all of each `X_i` as neighbours. Switching complements the adjacency
-between `y ∈ Y` and `X_i` whenever `y` has exactly half of `X_i` as neighbours.
+The data is a _Godsil–McKay partition_: a map
+$`\operatorname{cell} : V \to \operatorname{Option}(\iota)` whose cells
+$`X_i = \operatorname{cell}^{-1}(\operatorname{some}(i))` are equitable in the subgraph they induce
+(each vertex of $`X_i` has the same number $`b_{ij}` of neighbours in $`X_j`), and such that each
+vertex of $`Y = \operatorname{cell}^{-1}(\operatorname{none})` has none, exactly half, or all of
+each $`X_i` as neighbours. Switching complements the adjacency between $`y \in Y` and $`X_i`
+whenever $`y` has exactly half of $`X_i` as neighbours.
 
-The switched adjacency matrix is conjugate to the original one by the block-diagonal matrix `Q`
-with blocks `(2 / |X_i|) J - I` on the cells `X_i` and the identity on `Y`. This matrix is
-symmetric, is an involution and fixes the all-ones matrix `J`. Each block of the adjacency matrix
+The switched adjacency matrix is conjugate to the original one by the block-diagonal matrix $`Q`
+with blocks $`(2 / |X_i|) J - I` on the cells $`X_i` and the identity on $`Y`. This matrix is
+symmetric, is an involution and fixes the all-ones matrix $`J`. Each block of the adjacency matrix
 between two cells has constant row and column sums, by equitability and double counting, so it
-commutes with the blocks of `Q`. A column of the block between `X_i` and a vertex of `Y` is zero,
-all ones, or has exactly half its entries equal to one, and `(2 / |X_i|) J - I` fixes the first
+commutes with the blocks of $`Q`. A column of the block between $`X_i` and a vertex of $`Y` is zero,
+all ones, or has exactly half its entries equal to one, and $`(2 / |X_i|) J - I` fixes the first
 two and complements the third.
 
 Cells are allowed to be empty: an empty cell has no vertices and plays no role.
 
 ## Main definitions
 
-* `SimpleGraph.GodsilMcKayPartition G ι`: the data of a Godsil–McKay switching of `G`.
-* `SimpleGraph.GodsilMcKayPartition.Flips`: the pairs `(y, x)` with `y ∈ Y` and `x ∈ X_i`
-  where `y` has exactly half of `X_i` as neighbours.
-* `SimpleGraph.GodsilMcKayPartition.switch`: the switched graph.
-* `SimpleGraph.GodsilMcKayPartition.conjMatrix`: the conjugating matrix `Q`.
-* `SimpleGraph.GodsilMcKayPartition.switchPartition`: the same cells, as a Godsil–McKay partition
-  of the switched graph.
+* {forward}`SimpleGraph.GodsilMcKayPartition` (applied to $`G` and an index type $`ι`): the data of
+  a Godsil–McKay switching of $`G`.
+* {forward}`SimpleGraph.GodsilMcKayPartition.Flips`: the pairs $`(y, x)` with $`y \in Y` and
+  $`x \in X_i` where $`y` has exactly half of $`X_i` as neighbours.
+* {forward}`SimpleGraph.GodsilMcKayPartition.switch`: the switched graph.
+* {forward}`SimpleGraph.GodsilMcKayPartition.conjMatrix`: the conjugating matrix $`Q`.
+* {forward}`SimpleGraph.GodsilMcKayPartition.switchPartition`: the same cells, as a Godsil–McKay
+  partition of the switched graph.
 
 ## Main results
 
-* `SimpleGraph.GodsilMcKayPartition.switch_switchPartition`: switching twice returns `G`.
-* `SimpleGraph.GodsilMcKayPartition.isSymm_conjMatrix`,
-  `SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_self`,
-  `SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_of_one` and
-  `SimpleGraph.GodsilMcKayPartition.of_one_mul_conjMatrix`: `Q` is symmetric, `Q² = I` and
-  `QJ = JQ = J`. Since `Q² = I`, conjugating by `Q` preserves characteristic polynomials
-  (`SimpleGraph.GodsilMcKayPartition.charpoly_conjMatrix_mul_mul_conjMatrix`).
-* `SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_adjMatrix_mul_conjMatrix`: **`Q` conjugates
-  the adjacency matrix of `G` to that of the switched graph**, and
-  `SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_adjMatrix_compl_mul_conjMatrix` does the same
-  for the complements.
-* `SimpleGraph.GodsilMcKayPartition.charpoly_adjMatrix_switch` and
-  `SimpleGraph.GodsilMcKayPartition.charpoly_adjMatrix_compl_switch`: switching preserves the
-  characteristic polynomial of the adjacency matrix and of the adjacency matrix of the complement,
-  over every commutative ring.
+* {forward}`SimpleGraph.GodsilMcKayPartition.switch_switchPartition`: switching twice returns $`G`.
+* {forward}`SimpleGraph.GodsilMcKayPartition.isSymm_conjMatrix`,
+  {forward}`SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_self`,
+  {forward}`SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_of_one` and
+  {forward}`SimpleGraph.GodsilMcKayPartition.of_one_mul_conjMatrix`: $`Q` is symmetric, $`Q^2 = I`
+  and $`QJ = JQ = J`. Since $`Q^2 = I`, conjugating by $`Q` preserves characteristic polynomials
+  ({forward}`SimpleGraph.GodsilMcKayPartition.charpoly_conjMatrix_mul_mul_conjMatrix`).
+* {forward}`SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_adjMatrix_mul_conjMatrix`: *$`Q`
+  conjugates the adjacency matrix of $`G` to that of the switched graph*, and
+  {forward}`SimpleGraph.GodsilMcKayPartition.conjMatrix_mul_adjMatrix_compl_mul_conjMatrix` does the
+  same for the complements.
+* {forward}`SimpleGraph.GodsilMcKayPartition.charpoly_adjMatrix_switch` and
+  {forward}`SimpleGraph.GodsilMcKayPartition.charpoly_adjMatrix_compl_switch`: switching preserves
+  the characteristic polynomial of the adjacency matrix and of the adjacency matrix of the
+  complement, over every commutative ring.
 
-The matrix identities are stated over a field `K`; `Q² = I` holds in every field, while `QJ = J`
+The matrix identities are stated over a field $`K`; $`Q^2 = I` holds in every field, while $`QJ = J`
 and the conjugation identities need the cell sizes to be invertible, so they assume
 characteristic zero.
 
 ## References
 
-* C. D. Godsil and B. D. McKay, *Constructing cospectral graphs*, Aequationes Math. 25 (1982),
+* C. D. Godsil and B. D. McKay, _Constructing cospectral graphs_, Aequationes Math. 25 (1982),
   257–268.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §1.8.3.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §1.8.3.
 -/
 
 public section
@@ -82,19 +88,20 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The data of a **Godsil–McKay switching** of `G`: the cell of each vertex, `some i` for the
-cell `X_i` and `none` for the remaining set `Y`, such that the partition of the union of the `X_i`
-is equitable in the subgraph it induces, and every vertex of `Y` has none, exactly half, or all of
-each `X_i` as neighbours. -/
+/-- The data of a *Godsil–McKay switching* of {lean}`G`: the cell of each vertex,
+{forward_lean}`some i` for the cell $`X_i` and {name}`none` for the remaining set $`Y`, such that
+the partition of the union of the $`X_i` is equitable in the subgraph it induces, and every vertex
+of $`Y` has none, exactly half, or all of each $`X_i` as neighbours. -/
 @[ext]
 structure GodsilMcKayPartition (ι : Type*) [DecidableEq ι] where
-  /-- The cell of a vertex: `some i` for the cell `X_i`, and `none` for `Y`. -/
+  /-- The cell of a vertex: {forward_lean}`some i` for the cell $`X_i`, and {name}`none` for $`Y`.
+-/
   cell : V → Option ι
-  /-- The partition into the cells `X_i` is equitable: two vertices of one cell have the same
+  /-- The partition into the cells $`X_i` is equitable: two vertices of one cell have the same
   number of neighbours in each cell. -/
   equitable ⦃x x' : V⦄ ⦃i : ι⦄ (hx : cell x = some i) (hx' : cell x' = some i) (j : ι) :
     #{z ∈ G.neighborFinset x | cell z = some j} = #{z ∈ G.neighborFinset x' | cell z = some j}
-  /-- Each vertex of `Y` has none, exactly half, or all of each cell `X_i` as neighbours. -/
+  /-- Each vertex of $`Y` has none, exactly half, or all of each cell $`X_i` as neighbours. -/
   outside ⦃y : V⦄ (hy : cell y = none) (i : ι) :
     #{z ∈ G.neighborFinset y | cell z = some i} = 0 ∨
       2 * #{z ∈ G.neighborFinset y | cell z = some i} = #{z | cell z = some i} ∨
@@ -104,10 +111,10 @@ namespace GodsilMcKayPartition
 
 variable {G} {ι : Type*} [DecidableEq ι] (P : G.GodsilMcKayPartition ι)
 
-/-- **Double counting in an equitable partition.** If `u ∈ X_i` and `w ∈ X_j`, the number of
-ordered pairs `(a, b)` of adjacent vertices with `a ∈ X_i` and `b ∈ X_j` is both `|X_j|` times the
-number of neighbours of `w` in `X_i`, and `|X_i|` times the number of neighbours of `u` in `X_j`.
-For `i = j` this is twice the number of edges inside `X_i`. -/
+/-- *Double counting in an equitable partition.* If $`u \in X_i` and $`w \in X_j`, the number of
+ordered pairs $`(a, b)` of adjacent vertices with $`a \in X_i` and $`b \in X_j` is both $`|X_j|`
+times the number of neighbours of {lean}`w` in $`X_i`, and $`|X_i|` times the number of neighbours
+of {lean}`u` in $`X_j`. For $`i = j` this is twice the number of edges inside $`X_i`. -/
 theorem card_mul_card_neighborFinset_filter {u w : V} {i j : ι} (hu : P.cell u = some i)
     (hw : P.cell w = some j) :
     #{z | P.cell z = some j} * #{z ∈ G.neighborFinset w | P.cell z = some i} =
@@ -122,8 +129,8 @@ theorem card_mul_card_neighborFinset_filter {u w : V} {i j : ι} (hu : P.cell u 
   exact (sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (r := G.Adj)).trans
     (sum_congr rfl fun b _ ↦ congrArg card (filter_congr fun a _ ↦ G.adj_comm a b))
 
-/-- The pairs whose adjacency the switching complements: `Flips y x` holds when `y ∈ Y`,
-`x ∈ X_i`, and `y` has exactly half of `X_i` as neighbours. -/
+/-- The pairs whose adjacency the switching complements: {lean}`P.Flips y x` holds when $`y \in Y`,
+$`x \in X_i`, and {lean}`y` has exactly half of $`X_i` as neighbours. -/
 def Flips (y x : V) : Prop :=
   P.cell y = none ∧ ∃ i, P.cell x = some i ∧
     2 * #{z ∈ G.neighborFinset y | P.cell z = some i} = #{z | P.cell z = some i}
@@ -132,22 +139,22 @@ instance : DecidableRel P.Flips := fun y x ↦
   inferInstanceAs (Decidable (P.cell y = none ∧ ∃ i, P.cell x = some i ∧
     2 * #{z ∈ G.neighborFinset y | P.cell z = some i} = #{z | P.cell z = some i}))
 
-/-- For `y ∈ Y` and `x ∈ X_i`, `y` flips `x` exactly when `y` has exactly half of `X_i` as
-neighbours. -/
+/-- For $`y \in Y` and $`x \in X_i`, {lean}`y` flips {lean}`x` exactly when {lean}`y` has exactly
+half of $`X_i` as neighbours. -/
 theorem flips_iff {y x : V} {i : ι} (hy : P.cell y = none) (hx : P.cell x = some i) :
     P.Flips y x ↔
       2 * #{z ∈ G.neighborFinset y | P.cell z = some i} = #{z | P.cell z = some i} := by
   simp [Flips, hy, hx]
 
-/-- Only vertices of `Y` flip. -/
+/-- Only vertices of $`Y` flip. -/
 theorem not_flips_of_ne_none {y x : V} (hy : P.cell y ≠ none) : ¬P.Flips y x :=
   fun h ↦ hy h.1
 
-/-- No vertex of `Y` is flipped. -/
+/-- No vertex of $`Y` is flipped. -/
 theorem not_flips_of_eq_none {y x : V} (hx : P.cell x = none) : ¬P.Flips y x := by
   simp [Flips, hx]
 
-/-- **The Godsil–McKay switched graph**: the adjacency of `x` and `y` is complemented exactly
+/-- *The Godsil–McKay switched graph*: the adjacency of $`x` and $`y` is complemented exactly
 when one of them flips the other. -/
 def switch : SimpleGraph V where
   Adj x y := Xor (G.Adj x y) (P.Flips x y ∨ P.Flips y x)
@@ -164,23 +171,23 @@ theorem switch_adj {x y : V} :
     P.switch.Adj x y ↔ Xor (G.Adj x y) (P.Flips x y ∨ P.Flips y x) :=
   Iff.rfl
 
-/-- Away from flipped pairs, the switched graph agrees with `G`. -/
+/-- Away from flipped pairs, the switched graph agrees with {lean}`G`. -/
 theorem switch_adj_of_not_flips {x y : V} (hxy : ¬P.Flips x y) (hyx : ¬P.Flips y x) :
     P.switch.Adj x y ↔ G.Adj x y := by
   simp [xor_def, hxy, hyx]
 
-/-- Inside `Y`, the switched graph agrees with `G`. -/
+/-- Inside $`Y`, the switched graph agrees with {lean}`G`. -/
 theorem switch_adj_of_eq_none {x y : V} (hx : P.cell x = none) (hy : P.cell y = none) :
     P.switch.Adj x y ↔ G.Adj x y :=
   P.switch_adj_of_not_flips (P.not_flips_of_eq_none hy) (P.not_flips_of_eq_none hx)
 
-/-- Inside the union of the cells `X_i`, the switched graph agrees with `G`. -/
+/-- Inside the union of the cells $`X_i`, the switched graph agrees with {lean}`G`. -/
 theorem switch_adj_of_ne_none {x y : V} (hx : P.cell x ≠ none) (hy : P.cell y ≠ none) :
     P.switch.Adj x y ↔ G.Adj x y :=
   P.switch_adj_of_not_flips (P.not_flips_of_ne_none hx) (P.not_flips_of_ne_none hy)
 
-/-- Between `y ∈ Y` and `x ∈ X_i`, the switched graph complements the adjacency of `G` exactly
-when `y` has exactly half of `X_i` as neighbours. -/
+/-- Between $`y \in Y` and $`x \in X_i`, the switched graph complements the adjacency of {lean}`G`
+exactly when {lean}`y` has exactly half of $`X_i` as neighbours. -/
 theorem switch_adj_of_eq_none_of_eq_some {y x : V} {i : ι} (hy : P.cell y = none)
     (hx : P.cell x = some i) :
     P.switch.Adj y x ↔
@@ -188,7 +195,7 @@ theorem switch_adj_of_eq_none_of_eq_some {y x : V} {i : ι} (hy : P.cell y = non
         #{z | P.cell z = some i}) := by
   rw [switch_adj, ← P.flips_iff hy hx, or_iff_left (P.not_flips_of_ne_none (by simp [hx]))]
 
-/-- **Switching keeps the number of neighbours in each cell.** -/
+/-- *Switching keeps the number of neighbours in each cell.* -/
 theorem card_switch_neighborFinset_filter (y : V) (i : ι) :
     #{z ∈ P.switch.neighborFinset y | P.cell z = some i} =
       #{z ∈ G.neighborFinset y | P.cell z = some i} := by
@@ -212,7 +219,7 @@ theorem card_switch_neighborFinset_filter (y : V) (i : ι) :
   · refine congrArg card (filter_congr fun z hz ↦ P.switch_adj_of_ne_none hy ?_)
     simp [(mem_filter.mp hz).2]
 
-/-- The cells of a Godsil–McKay partition of `G` form a Godsil–McKay partition of the switched
+/-- The cells of a Godsil–McKay partition of {lean}`G` form a Godsil–McKay partition of the switched
 graph. -/
 def switchPartition : P.switch.GodsilMcKayPartition ι where
   cell := P.cell
@@ -234,7 +241,7 @@ theorem flips_switchPartition : P.switchPartition.Flips = P.Flips := by
   ext y x
   simp only [Flips, switchPartition_cell, P.card_switch_neighborFinset_filter]
 
-/-- **Switching twice returns the original graph.** -/
+/-- *Switching twice returns the original graph.* -/
 @[simp]
 theorem switch_switchPartition : P.switchPartition.switch = G := by
   ext x y
@@ -245,8 +252,8 @@ theorem switch_switchPartition : P.switchPartition.switch = G := by
 
 variable [DecidableEq V] (K : Type*) [Field K]
 
-/-- The **conjugating matrix** of a Godsil–McKay switching: the block-diagonal matrix with block
-`(2 / |X_i|) J - I` on each cell `X_i`, the identity on `Y`, and `0` elsewhere. -/
+/-- The *conjugating matrix* of a Godsil–McKay switching: the block-diagonal matrix with block
+$`(2 / |X_i|) J - I` on each cell $`X_i`, the identity on $`Y`, and $`0` elsewhere. -/
 def conjMatrix : Matrix V V K :=
   of fun x y ↦
     match P.cell x with
@@ -257,13 +264,13 @@ def conjMatrix : Matrix V V K :=
 
 variable {K}
 
-/-- The rows of `Q` at vertices of `Y` are those of the identity. -/
+/-- The rows of $`Q` at vertices of $`Y` are those of the identity. -/
 theorem conjMatrix_apply_of_eq_none {x : V} (hx : P.cell x = none) (y : V) :
     P.conjMatrix K x y = (1 : Matrix V V K) x y := by
   simp [conjMatrix, hx, Matrix.one_apply]
 
-/-- The row of `Q` at a vertex of `X_i` is that of `(2 / |X_i|) J - I` on `X_i`, and zero off
-`X_i`. -/
+/-- The row of $`Q` at a vertex of $`X_i` is that of $`(2 / |X_i|) J - I` on $`X_i`, and zero off
+$`X_i`. -/
 theorem conjMatrix_apply_of_eq_some {x : V} {i : ι} (hx : P.cell x = some i) (y : V) :
     P.conjMatrix K x y =
       (if P.cell y = some i then 2 / (#{z | P.cell z = some i} : K) else 0) -
@@ -275,7 +282,7 @@ theorem conjMatrix_apply_of_eq_some {x : V} {i : ι} (hx : P.cell x = some i) (y
 theorem conjMatrix_switchPartition : P.switchPartition.conjMatrix K = P.conjMatrix K :=
   (rfl)
 
-/-- `Q` is symmetric, as a transpose identity. -/
+/-- $`Q` is symmetric, as a transpose identity. -/
 @[simp]
 theorem transpose_conjMatrix : (P.conjMatrix K)ᵀ = P.conjMatrix K := by
   ext x y
@@ -296,18 +303,18 @@ theorem transpose_conjMatrix : (P.conjMatrix K)ᵀ = P.conjMatrix K := by
     · have hxy : x ≠ y := by rintro rfl; simp_all
       simp [hx, hy, hij, Ne.symm hij, hxy, hxy.symm]
 
-/-- **`Q` is symmetric.** -/
+/-- *$`Q` is symmetric.* -/
 @[simp]
 theorem isSymm_conjMatrix : (P.conjMatrix K).IsSymm :=
   P.transpose_conjMatrix
 
-/-- Multiplying by `Q` on the left leaves the rows of `Y` alone. -/
+/-- Multiplying by $`Q` on the left leaves the rows of $`Y` alone. -/
 theorem conjMatrix_mul_apply_of_eq_none (M : Matrix V V K) {u : V} (hu : P.cell u = none)
     (w : V) : (P.conjMatrix K * M) u w = M u w := by
   simp [Matrix.mul_apply, P.conjMatrix_apply_of_eq_none hu, Matrix.one_apply]
 
-/-- Multiplying by `Q` on the left replaces a row of `X_i` by `2 / |X_i|` times the sum of the
-rows of `X_i`, minus itself. -/
+/-- Multiplying by $`Q` on the left replaces a row of $`X_i` by $`2 / |X_i|` times the sum of the
+rows of $`X_i`, minus itself. -/
 theorem conjMatrix_mul_apply_of_eq_some (M : Matrix V V K) {u : V} {i : ι}
     (hu : P.cell u = some i) (w : V) :
     (P.conjMatrix K * M) u w =
@@ -316,14 +323,14 @@ theorem conjMatrix_mul_apply_of_eq_some (M : Matrix V V K) {u : V} {i : ι}
   simp [P.conjMatrix_apply_of_eq_some hu, sub_mul, sum_sub_distrib, sum_filter, mul_sum,
     Matrix.one_apply]
 
-/-- Multiplying by `Q` on the right leaves the columns of `Y` alone. -/
+/-- Multiplying by $`Q` on the right leaves the columns of $`Y` alone. -/
 theorem mul_conjMatrix_apply_of_eq_none (M : Matrix V V K) (u : V) {w : V}
     (hw : P.cell w = none) : (M * P.conjMatrix K) u w = M u w := by
   rw [← transpose_transpose (M * _), transpose_apply, transpose_mul, transpose_conjMatrix,
     P.conjMatrix_mul_apply_of_eq_none _ hw, transpose_apply]
 
-/-- Multiplying by `Q` on the right replaces a column of `X_j` by `2 / |X_j|` times the sum of the
-columns of `X_j`, minus itself. -/
+/-- Multiplying by $`Q` on the right replaces a column of $`X_j` by $`2 / |X_j|` times the sum of
+the columns of $`X_j`, minus itself. -/
 theorem mul_conjMatrix_apply_of_eq_some (M : Matrix V V K) (u : V) {w : V} {j : ι}
     (hw : P.cell w = some j) :
     (M * P.conjMatrix K) u w =
@@ -332,7 +339,7 @@ theorem mul_conjMatrix_apply_of_eq_some (M : Matrix V V K) (u : V) {w : V} {j : 
     P.conjMatrix_mul_apply_of_eq_some _ hw]
   simp
 
-/-- The sum of the entries of `Q` in a column over a cell `X_i`. -/
+/-- The sum of the entries of $`Q` in a column over a cell $`X_i`. -/
 private theorem sum_conjMatrix_apply (i : ι) (w : V) :
     ∑ z with P.cell z = some i, P.conjMatrix K z w =
       if P.cell w = some i then (#{z | P.cell z = some i} : K) *
@@ -342,7 +349,7 @@ private theorem sum_conjMatrix_apply (i : ι) (w : V) :
   simp only [Matrix.one_apply, sum_ite_eq', mem_filter, mem_univ, true_and]
   split_ifs <;> simp
 
-/-- **`Q` is an involution.** -/
+/-- *$`Q` is an involution.* -/
 @[simp]
 theorem conjMatrix_mul_self : P.conjMatrix K * P.conjMatrix K = 1 := by
   ext u w
@@ -358,7 +365,7 @@ theorem conjMatrix_mul_self : P.conjMatrix K * P.conjMatrix K = 1 := by
         ring
     · ring
 
-/-- **Conjugating by `Q` preserves the characteristic polynomial**, since `Q` is an involution. -/
+/-- *Conjugating by $`Q` preserves the characteristic polynomial*, since $`Q` is an involution. -/
 theorem charpoly_conjMatrix_mul_mul_conjMatrix (M : Matrix V V K) :
     (P.conjMatrix K * M * P.conjMatrix K).charpoly = M.charpoly := by
   rw [charpoly_mul_comm, ← Matrix.mul_assoc, conjMatrix_mul_self, Matrix.one_mul]
@@ -372,7 +379,7 @@ private theorem card_cell_ne_zero {x : V} {i : ι} (hx : P.cell x = some i) :
     (#{z | P.cell z = some i} : K) ≠ 0 :=
   Nat.cast_ne_zero.mpr (card_ne_zero.mpr ⟨x, by simp [hx]⟩)
 
-/-- **`Q` fixes the all-ones matrix**, on the left. -/
+/-- *$`Q` fixes the all-ones matrix*, on the left. -/
 @[simp]
 theorem conjMatrix_mul_of_one : P.conjMatrix K * of 1 = of 1 := by
   ext u w
@@ -383,7 +390,7 @@ theorem conjMatrix_mul_of_one : P.conjMatrix K * of 1 = of 1 := by
     field_simp [P.card_cell_ne_zero (K := K) hu]
     ring
 
-/-- **`Q` fixes the all-ones matrix**, on the right. -/
+/-- *$`Q` fixes the all-ones matrix*, on the right. -/
 @[simp]
 theorem of_one_mul_conjMatrix : of 1 * P.conjMatrix K = of 1 := by
   have hJ : (of 1 : Matrix V V K)ᵀ = of 1 := by
@@ -393,8 +400,8 @@ theorem of_one_mul_conjMatrix : of 1 * P.conjMatrix K = of 1 := by
     conjMatrix_mul_of_one, hJ]
 
 omit [DecidableEq V] in
-/-- The entry of the switched adjacency matrix between `y ∈ Y` and `x ∈ X_i`, in the form in which
-it enters the conjugation by `Q`. -/
+/-- The entry of the switched adjacency matrix between $`y \in Y` and $`x \in X_i`, in the form in
+which it enters the conjugation by $`Q`. -/
 private theorem adjMatrix_switch_apply_of_eq_none_of_eq_some {y x : V} {i : ι}
     (hy : P.cell y = none) (hx : P.cell x = some i) :
     P.switch.adjMatrix K y x =
@@ -431,7 +438,7 @@ private theorem adjMatrix_switch_apply_of_eq_none_of_eq_some {y x : V} {i : ι}
     norm_num [hadj, show 2 * #{z | P.cell z = some i} ≠ #{z | P.cell z = some i} by omega,
       div_mul_cancel₀ _ hm]
 
-/-- **`Q` intertwines the adjacency matrices of `G` and of the switched graph.** -/
+/-- *$`Q` intertwines the adjacency matrices of {lean}`G` and of the switched graph.* -/
 theorem conjMatrix_mul_adjMatrix :
     P.conjMatrix K * G.adjMatrix K = P.switch.adjMatrix K * P.conjMatrix K := by
   ext u w
@@ -462,15 +469,15 @@ theorem conjMatrix_mul_adjMatrix :
     field_simp
     linear_combination hcount
 
-/-- **The conjugating matrix conjugates the adjacency matrix of `G` to that of the switched
-graph.** -/
+/-- *The conjugating matrix conjugates the adjacency matrix of {lean}`G` to that of the switched
+graph.* -/
 @[simp]
 theorem conjMatrix_mul_adjMatrix_mul_conjMatrix :
     P.conjMatrix K * G.adjMatrix K * P.conjMatrix K = P.switch.adjMatrix K := by
   rw [conjMatrix_mul_adjMatrix, Matrix.mul_assoc, conjMatrix_mul_self, Matrix.mul_one]
 
-/-- **The conjugating matrix conjugates the adjacency matrix of the complement of `G` to that of
-the complement of the switched graph.** -/
+/-- *The conjugating matrix conjugates the adjacency matrix of the complement of {lean}`G` to that
+of the complement of the switched graph.* -/
 @[simp]
 theorem conjMatrix_mul_adjMatrix_compl_mul_conjMatrix :
     P.conjMatrix K * Gᶜ.adjMatrix K * P.conjMatrix K = P.switchᶜ.adjMatrix K := by
@@ -479,7 +486,7 @@ theorem conjMatrix_mul_adjMatrix_compl_mul_conjMatrix :
   simp [Matrix.mul_sub, Matrix.sub_mul]
 
 omit [CharZero K] in
-/-- **Godsil–McKay switching preserves the characteristic polynomial of the adjacency matrix**,
+/-- *Godsil–McKay switching preserves the characteristic polynomial of the adjacency matrix*,
 over every commutative ring. -/
 theorem charpoly_adjMatrix_switch (R : Type*) [CommRing R] :
     (P.switch.adjMatrix R).charpoly = (G.adjMatrix R).charpoly := by
@@ -487,8 +494,8 @@ theorem charpoly_adjMatrix_switch (R : Type*) [CommRing R] :
   rw [← P.conjMatrix_mul_adjMatrix_mul_conjMatrix (K := ℚ), charpoly_conjMatrix_mul_mul_conjMatrix]
 
 omit [CharZero K] in
-/-- **Godsil–McKay switching preserves the characteristic polynomial of the adjacency matrix of the
-complement**, over every commutative ring. -/
+/-- *Godsil–McKay switching preserves the characteristic polynomial of the adjacency matrix of the
+complement*, over every commutative ring. -/
 theorem charpoly_adjMatrix_compl_switch (R : Type*) [CommRing R] :
     (P.switchᶜ.adjMatrix R).charpoly = (Gᶜ.adjMatrix R).charpoly := by
   refine charpoly_adjMatrix_eq_of_rat R ?_

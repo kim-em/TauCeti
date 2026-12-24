@@ -7,35 +7,40 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good torus sizes
 
-For a real `θ`, the good torus sizes `W_θ` are the integers `n ≥ 1` such that `θ` is at distance
-more than `n^{-3/2}` from every point `πj/n`, `j ∈ ℤ`. On an `n₁ × n₂` torus with liquid type
-weights, the twisted Riemann sums of the dimer model avoid the zeros of the characteristic function
-when `n₁ ∈ W_{θ₀}`, so these are the torus sizes along which the torus measures converge to the
-determinantal Gibbs measure.
+For a real $`\theta`, the good torus sizes $`W_{\theta}` are the integers $`n \ge 1` such that
+$`\theta` is at distance more than $`n^{-3/2}` from every point $`\pi j/n`, $`j \in \mathbb{Z}`. On
+an $`n_1 \times n_2` torus with liquid type weights, the twisted Riemann sums of the dimer model
+avoid the zeros of the characteristic function when $`n_1 \in W_{\theta_0}`, so these are the torus
+sizes along which the torus measures converge to the determinantal Gibbs measure.
 
-The main result is that if `θ ∉ πℤ` then, for all large `n`, `n ∈ W_θ` or `n + 1 ∈ W_θ`
-(`TauCeti.eventually_mem_goodTorusSizes_or_add_one`). The proof: if `n` and `n + 1` both fail,
-with witnesses `j` and `j'`, then `θ - π(j' - j) = (n + 1)(θ - πj'/(n + 1)) - n(θ - πj/n)` has
-absolute value at most `(2n + 1) n^{-3/2} ≤ 3/√n`, which is smaller than the distance from `θ` to
-`πℤ` once `n` is large.
+The main result is that if $`\theta \notin \pi\mathbb{Z}` then, for all large $`n`,
+$`n \in W_{\theta}` or $`n + 1 \in W_{\theta}`
+({forward}`TauCeti.eventually_mem_goodTorusSizes_or_add_one`). The proof: if $`n` and $`n + 1` both
+fail, with witnesses $`j` and $`j'`, then
+$`\theta - \pi(j' - j) = (n + 1)(\theta - \pi j'/(n + 1)) - n(\theta - \pi j/n)` has absolute value
+at most $`(2n + 1) n^{-3/2} \le 3/\sqrt{n}`, which is smaller than the distance from $`\theta` to
+$`\pi\mathbb{Z}` once $`n` is large.
 
-`n + 1` cannot be replaced by `n + 2`: for `θ = π/2` no even `n` is good.
+$`n + 1` cannot be replaced by $`n + 2`: for $`\theta = \pi/2` no even $`n` is good.
 
 ## Main definitions and results
 
-* `TauCeti.goodTorusSizes θ`: the set `W_θ`.
-* `TauCeti.eventually_mem_goodTorusSizes_or_add_one`: for `θ ∉ πℤ`, eventually `n ∈ W_θ` or
-  `n + 1 ∈ W_θ`.
+* {forward_lean}`TauCeti.goodTorusSizes θ`: the set $`W_{\theta}`.
+* {forward}`TauCeti.eventually_mem_goodTorusSizes_or_add_one`: for $`\theta \notin \pi\mathbb{Z}`,
+  eventually $`n \in W_{\theta}` or $`n + 1 \in W_{\theta}`.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
-  Lemma 4.7, whose conclusion `n` or `n + 2` is corrected here to `n` or `n + 1`.
-* R. Kenyon, A. Okounkov, S. Sheffield, *Dimers and amoebae*, Ann. of Math. 163 (2006),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
+  Lemma 4.7, whose conclusion $`n` or $`n + 2` is corrected here to $`n` or $`n + 1`.
+* R. Kenyon, A. Okounkov, S. Sheffield, _Dimers and amoebae_, Ann. of Math. 163 (2006),
   for the convergence of the torus measures.
 -/
 
@@ -45,19 +50,20 @@ open Filter Real
 
 namespace TauCeti
 
-/-- The good torus sizes `W_θ = {n ≥ 1 : |θ - πj/n| > n^{-3/2} for every j ∈ ℤ}`, with
-`n^{-3/2}` written `(n √n)⁻¹`. -/
+/-- The good torus sizes
+$`W_{\theta} = \{n \ge 1 : |\theta - \pi j/n| > n^{-3/2} \text{ for every } j \in \mathbb{Z}\}`,
+with $`n^{-3/2}` written $`(n \sqrt{n})^{-1}`. -/
 def goodTorusSizes (θ : ℝ) : Set ℕ :=
   {n | 1 ≤ n ∧ ∀ j : ℤ, ((n : ℝ) * √n)⁻¹ < |θ - π * j / n|}
 
-/-- Membership in `goodTorusSizes θ`. -/
+/-- Membership in {lean}`goodTorusSizes θ`. -/
 @[simp]
 theorem mem_goodTorusSizes {θ : ℝ} {n : ℕ} :
     n ∈ goodTorusSizes θ ↔ 1 ≤ n ∧ ∀ j : ℤ, ((n : ℝ) * √n)⁻¹ < |θ - π * j / n| :=
   Iff.rfl
 
-/-- If neither `n` nor `n + 1` is a good torus size, with `n ≥ 1`, then `θ` is within `3/√n` of a
-point of `πℤ`. -/
+/-- If neither {lean}`n` nor $`n + 1` is a good torus size, with $`n \ge 1`, then {lean}`θ` is
+within $`3/\sqrt{n}` of a point of $`\pi\mathbb{Z}`. -/
 theorem exists_abs_sub_mul_le_of_notMem_goodTorusSizes {θ : ℝ} {n : ℕ} (hn : 1 ≤ n)
     (h₀ : n ∉ goodTorusSizes θ) (h₁ : n + 1 ∉ goodTorusSizes θ) :
     ∃ k : ℤ, |θ - π * k| ≤ 3 / √n := by
@@ -90,8 +96,8 @@ theorem exists_abs_sub_mul_le_of_notMem_goodTorusSizes {θ : ℝ} {n : ℕ} (hn 
         push_cast
         nlinarith [mul_nonneg (sub_nonneg.2 this) hs0.le]
 
-/-- **Good torus sizes.** If `θ ∉ πℤ` then, for all large `n`, `n` or `n + 1` is a good torus
-size. -/
+/-- *Good torus sizes.* If $`\theta \notin \pi\mathbb{Z}` then, for all large $`n`, $`n` or $`n + 1`
+is a good torus size. -/
 theorem eventually_mem_goodTorusSizes_or_add_one {θ : ℝ} (hθ : ∀ k : ℤ, θ ≠ π * k) :
     ∀ᶠ n in atTop, n ∈ goodTorusSizes θ ∨ n + 1 ∈ goodTorusSizes θ := by
   set δ := |θ / π - round (θ / π)| with hδ

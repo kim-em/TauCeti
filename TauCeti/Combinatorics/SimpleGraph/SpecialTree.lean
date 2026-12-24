@@ -10,64 +10,71 @@ public import TauCeti.Statistics.Learning.Online.Littlestone
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Data.List.OfFn
 import TauCeti.Statistics.Learning.Online.LittlestoneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special trees and the tree bound
 
-A special tree of height `t` in a graph `G` consists of leaves `a η`, indexed by the branches
-`η : Fin t → Bool`, and internal nodes `b ν`, indexed by the prefixes `ν` of these branches, such
-that the leaf on the branch `η` is adjacent to the node at level `i` of that branch exactly when
-`η i = true`. Prefixes are encoded as lists, `ν = (List.ofFn η).take i`. The nodes are vertices of
-the whole graph; `SimpleGraph.HasSpecialTreeIn G X t` asks in addition that every leaf lies in
-the set `X`.
+A special tree of height $`t` in a graph $`G` consists of leaves $`a \eta`, indexed by the branches
+{forward_lean}`(η : Fin t → Bool)`, and internal nodes $`b \nu`, indexed by the prefixes $`\nu` of
+these branches, such that the leaf on the branch $`\eta` is adjacent to the node at level $`i` of
+that branch exactly when $`\eta(i) = \operatorname{true}`. Prefixes are encoded as lists,
+{forward_lean}`ν = (List.ofFn η).take i`. The nodes are vertices of the whole graph;
+{forward_lean}`SimpleGraph.HasSpecialTreeIn G X t` asks in addition that every leaf lies in the set
+$`X`.
 
-Special trees are shattered trees, in the sense of `Set.IsShatteredTree`, of the class of
-adjacency classifiers `fun y ↦ decide (G.Adj x y)` of the leaves `x ∈ X`; the recursive
-description and the truncation of special trees are transported from that development.
+Special trees are shattered trees, in the sense of {name}`Set.IsShatteredTree`, of the class of
+adjacency classifiers $`y \mapsto \operatorname{decide}(\operatorname{Adj}_G(x, y))` of the leaves
+$`x \in X`; the recursive description and the truncation of special trees are transported from that
+development.
 
 The tree bound says that special trees are short in graphs without the order property: a special
-tree of height `2 ^ k - 1` gives the `k`-order property. A graph without the `k`-order property
-therefore has no special tree of any height `t ≥ 2 ^ k - 1`; this bounds the heights of the trees
+tree of height $`2^k - 1` gives the $`k`-order property. A graph without the $`k`-order property
+therefore has no special tree of any height $`t \ge 2^k - 1`; this bounds the heights of the trees
 that occur in the extraction of good sets for the stable regularity lemma.
 
 ## Main definitions
 
-* `SimpleGraph.HasSpecialTreeIn G X t`: `G` has a special tree of height `t` with leaves in `X`.
-* `SimpleGraph.HasSpecialTree G t`: `G` has a special tree of height `t`.
+* {forward_lean}`SimpleGraph.HasSpecialTreeIn G X t`: $`G` has a special tree of height $`t` with
+  leaves in $`X`.
+* {forward_lean}`SimpleGraph.HasSpecialTree G t`: $`G` has a special tree of height $`t`.
 
 ## Main statements
 
-* `SimpleGraph.hasSpecialTreeIn_iff_exists_isShatteredTree`: special trees with leaves in `X`
-  are the shattered trees of the adjacency classifiers of the vertices of `X`.
-* `SimpleGraph.hasSpecialTreeIn_zero`, `SimpleGraph.hasSpecialTreeIn_succ`: the recursive
-  description of special trees. A tree of height `0` is a leaf; a tree of height `t + 1` is a root
-  `y` together with two trees of height `t`, whose leaves are the non-neighbours and the
-  neighbours of `y`.
-* `SimpleGraph.hasSpecialTree_zero`, `SimpleGraph.hasSpecialTree_one`: a graph has a special tree
-  of height `0` exactly when it has a vertex, and one of height `1` exactly when it has an edge.
-* `SimpleGraph.HasSpecialTree.hasOrderProperty`: a special tree of height `2 ^ k - 1` gives the
-  `k`-order property.
-* `SimpleGraph.not_hasSpecialTree_of_not_hasOrderProperty`: the tree bound. A graph without the
-  `k`-order property has no special tree of height `t ≥ 2 ^ k - 1`.
+* {forward}`SimpleGraph.hasSpecialTreeIn_iff_exists_isShatteredTree`: special trees with leaves in
+  $`X` are the shattered trees of the adjacency classifiers of the vertices of $`X`.
+* {forward}`SimpleGraph.hasSpecialTreeIn_zero`, {forward}`SimpleGraph.hasSpecialTreeIn_succ`: the
+  recursive description of special trees. A tree of height $`0` is a leaf; a tree of height $`t + 1`
+  is a root $`y` together with two trees of height $`t`, whose leaves are the non-neighbours and the
+  neighbours of $`y`.
+* {forward}`SimpleGraph.hasSpecialTree_zero`, {forward}`SimpleGraph.hasSpecialTree_one`: a graph has
+  a special tree of height $`0` exactly when it has a vertex, and one of height $`1` exactly when it
+  has an edge.
+* {forward}`SimpleGraph.HasSpecialTree.hasOrderProperty`: a special tree of height $`2^k - 1` gives
+  the $`k`-order property.
+* {forward}`SimpleGraph.not_hasSpecialTree_of_not_hasOrderProperty`: the tree bound. A graph without
+  the $`k`-order property has no special tree of height $`t \ge 2^k - 1`.
 
 ## Implementation notes
 
 The tree bound is proved through a recursive description of special trees whose internal nodes
-are also restricted, to a set `Y`. The order property is extracted one pair at a time. Fix a leaf
-`x` and colour each internal node by its adjacency to `x`. A tree of height `2 ^ (k + 1) - 1`
-contains a tree of height `2 ^ k` with all its nodes of the same colour, by a Ramsey argument on
-the two subtrees of the root. Let `y` be the root of this tree. If all its nodes are adjacent to
-`x`, the order property of length `k` found in the left subtree of `y` extends by the pair
-`(x, y)` at the front; otherwise the one found in the right subtree extends by `(x, y)` at the
+are also restricted, to a set $`Y`. The order property is extracted one pair at a time. Fix a leaf
+$`x` and colour each internal node by its adjacency to $`x`. A tree of height $`2^{k + 1} - 1`
+contains a tree of height $`2^k` with all its nodes of the same colour, by a Ramsey argument on
+the two subtrees of the root. Let $`y` be the root of this tree. If all its nodes are adjacent to
+$`x`, the order property of length $`k` found in the left subtree of $`y` extends by the pair
+$`(x, y)` at the front; otherwise the one found in the right subtree extends by $`(x, y)` at the
 back.
 
 ## References
 
-* M. Malliaris and S. Shelah, *Regularity lemmas for stable graphs*, Trans. Amer. Math. Soc. 366
+* M. Malliaris and S. Shelah, _Regularity lemmas for stable graphs_, Trans. Amer. Math. Soc. 366
   (2014), no. 3, 1551-1585, Definition 2.11 (special trees).
-* M. Malliaris and S. Shelah, *Notes on the stable regularity lemma*, Bull. Symb. Log. 27 (2021),
-  no. 4, 415-425, Fact 1.7(1) (the tree bound, with height `2 ^ (k + 2) - 2`).
-* W. Hodges, *Model theory*, Cambridge University Press, 1993, Lemma 6.7.9 (binary trees give
+* M. Malliaris and S. Shelah, _Notes on the stable regularity lemma_, Bull. Symb. Log. 27 (2021),
+  no. 4, 415-425, Fact 1.7(1) (the tree bound, with height $`2^{k + 2} - 2`).
+* W. Hodges, _Model theory_, Cambridge University Press, 1993, Lemma 6.7.9 (binary trees give
   ladders).
 -/
 
@@ -77,31 +84,32 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- `G` has a special tree of height `t` with leaves in `X`: there are leaves `a η ∈ X`, indexed by
-the branches `η : Fin t → Bool`, and internal nodes `b ν`, indexed by the prefixes
-`ν = (List.ofFn η).take i` of the branches, such that `a η` is adjacent to the node at level `i` of
-its branch exactly when `η i = true`. The internal nodes are arbitrary vertices of `G`. -/
+/-- {lean}`G` has a special tree of height {lean}`t` with leaves in {lean}`X`: there are leaves
+$`a \eta \in X`, indexed by the branches {forward_lean}`(η : Fin t → Bool)`, and internal nodes
+$`b \nu`, indexed by the prefixes {forward_lean}`ν = (List.ofFn η).take i` of the branches, such
+that $`a \eta` is adjacent to the node at level $`i` of its branch exactly when
+$`\eta(i) = \operatorname{true}`. The internal nodes are arbitrary vertices of {lean}`G`. -/
 def HasSpecialTreeIn (X : Set V) (t : ℕ) : Prop :=
   ∃ (a : (Fin t → Bool) → V) (b : List Bool → V), (∀ η, a η ∈ X) ∧
     ∀ η (i : Fin t), G.Adj (a η) (b ((List.ofFn η).take i)) ↔ η i = true
 
-/-- `G` has a special tree of height `t`: there are leaves `a η`, indexed by the branches
-`η : Fin t → Bool`, and internal nodes `b ν`, indexed by the prefixes `ν = (List.ofFn η).take i`
-of the branches, such that `a η` is adjacent to the node at level `i` of its branch exactly when
-`η i = true`. -/
+/-- {lean}`G` has a special tree of height {lean}`t`: there are leaves $`a \eta`, indexed by the
+branches {forward_lean}`(η : Fin t → Bool)`, and internal nodes $`b \nu`, indexed by the prefixes
+{forward_lean}`ν = (List.ofFn η).take i` of the branches, such that $`a \eta` is adjacent to the
+node at level $`i` of its branch exactly when $`\eta(i) = \operatorname{true}`. -/
 def HasSpecialTree (t : ℕ) : Prop :=
   ∃ (a : (Fin t → Bool) → V) (b : List Bool → V),
     ∀ η (i : Fin t), G.Adj (a η) (b ((List.ofFn η).take i)) ↔ η i = true
 
 variable {G} in
-/-- The defining property of `SimpleGraph.HasSpecialTreeIn`. -/
+/-- The defining property of {name}`SimpleGraph.HasSpecialTreeIn`. -/
 theorem hasSpecialTreeIn_iff {X : Set V} {t : ℕ} : G.HasSpecialTreeIn X t ↔
     ∃ (a : (Fin t → Bool) → V) (b : List Bool → V), (∀ η, a η ∈ X) ∧
       ∀ η (i : Fin t), G.Adj (a η) (b ((List.ofFn η).take i)) ↔ η i = true :=
   Iff.rfl
 
 variable {G} in
-/-- The defining property of `SimpleGraph.HasSpecialTree`. -/
+/-- The defining property of {name}`SimpleGraph.HasSpecialTree`. -/
 theorem hasSpecialTree_iff {t : ℕ} : G.HasSpecialTree t ↔
     ∃ (a : (Fin t → Bool) → V) (b : List Bool → V),
       ∀ η (i : Fin t), G.Adj (a η) (b ((List.ofFn η).take i)) ↔ η i = true :=
@@ -119,13 +127,14 @@ theorem HasSpecialTreeIn.hasSpecialTree (h : G.HasSpecialTreeIn X t) : G.HasSpec
   obtain ⟨a, b, -, hab⟩ := h
   exact ⟨a, b, hab⟩
 
-/-- Special trees with leaves in `X` have their leaves in every superset of `X`. -/
+/-- Special trees with leaves in {lean}`X` have their leaves in every superset of {lean}`X`. -/
 theorem HasSpecialTreeIn.mono (h : G.HasSpecialTreeIn X t) (hXY : X ⊆ Y) :
     G.HasSpecialTreeIn Y t := by
   obtain ⟨a, b, ha, hab⟩ := h
   exact ⟨a, b, fun η ↦ hXY (ha η), hab⟩
 
-/-- A special tree of height `0` with leaves in `X` is a single leaf, a point of `X`. -/
+/-- A special tree of height $`0` with leaves in {lean}`X` is a single leaf, a point of {lean}`X`.
+-/
 @[simp]
 theorem hasSpecialTreeIn_zero : G.HasSpecialTreeIn X 0 ↔ X.Nonempty := by
   constructor
@@ -134,9 +143,10 @@ theorem hasSpecialTreeIn_zero : G.HasSpecialTreeIn X 0 ↔ X.Nonempty := by
   · rintro ⟨x, hx⟩
     exact ⟨fun _ ↦ x, fun _ ↦ x, fun _ ↦ hx, fun _ i ↦ i.elim0⟩
 
-/-- A special tree of height `t` with leaves in `X` is a tree `b` shattered to depth `t` by the
-adjacency classifiers `fun y ↦ decide (G.Adj x y)` of the vertices `x ∈ X`: the leaf on the
-branch `η` is a vertex whose classifier follows `η` along `b`. -/
+/-- A special tree of height {lean}`t` with leaves in {lean}`X` is a tree $`b` shattered to depth
+{lean}`t` by the adjacency classifiers
+$`y \mapsto \operatorname{decide}(\operatorname{Adj}_G(x, y))` of the vertices $`x \in X`: the leaf
+on the branch $`\eta` is a vertex whose classifier follows $`\eta` along $`b`. -/
 theorem hasSpecialTreeIn_iff_exists_isShatteredTree [DecidableRel G.Adj] :
     G.HasSpecialTreeIn X t ↔
       ∃ b, ((fun x y ↦ decide (G.Adj x y)) '' X).IsShatteredTree t b := by
@@ -150,9 +160,9 @@ theorem hasSpecialTreeIn_iff_exists_isShatteredTree [DecidableRel G.Adj] :
     choose a ha hab using hb
     exact ⟨a, b, ha, hab⟩
 
-/-- A special tree of height `t + 1` with leaves in `X` is a root `y` together with two special
-trees of height `t`: the left one with leaves in `X` not adjacent to `y`, the right one with leaves
-in `X` adjacent to `y`. -/
+/-- A special tree of height $`t + 1` with leaves in {lean}`X` is a root $`y` together with two
+special trees of height {lean}`t`: the left one with leaves in {lean}`X` not adjacent to $`y`, the
+right one with leaves in {lean}`X` adjacent to $`y`. -/
 theorem hasSpecialTreeIn_succ : G.HasSpecialTreeIn X (t + 1) ↔
     ∃ y, G.HasSpecialTreeIn (X \ G.neighborSet y) t ∧
       G.HasSpecialTreeIn (X ∩ G.neighborSet y) t := by
@@ -185,13 +195,13 @@ theorem HasSpecialTreeIn.anti (h : G.HasSpecialTreeIn X t) (hst : s ≤ t) :
 theorem HasSpecialTree.anti (h : G.HasSpecialTree t) (hst : s ≤ t) : G.HasSpecialTree s :=
   hasSpecialTreeIn_univ.1 ((hasSpecialTreeIn_univ.2 h).anti hst)
 
-/-- A graph has a special tree of height `0` exactly when it has a vertex. -/
+/-- A graph has a special tree of height $`0` exactly when it has a vertex. -/
 @[simp]
 theorem hasSpecialTree_zero : G.HasSpecialTree 0 ↔ Nonempty V := by
   rw [← hasSpecialTreeIn_univ, hasSpecialTreeIn_zero, Set.nonempty_iff_univ_nonempty]
 
-/-- A graph has a special tree of height `1` exactly when it has an edge `y ~ z`: the root `y`,
-the left leaf `y` (as `¬ y ~ y`) and the right leaf `z`. -/
+/-- A graph has a special tree of height $`1` exactly when it has an edge $`y \sim z`: the root
+$`y`, the left leaf $`y` (as $`\lnot (y \sim y)`) and the right leaf $`z`. -/
 @[simp]
 theorem hasSpecialTree_one : G.HasSpecialTree 1 ↔ G ≠ ⊥ := by
   rw [← hasSpecialTreeIn_univ, hasSpecialTreeIn_succ, ne_bot_iff_exists_adj]
@@ -205,8 +215,8 @@ theorem hasSpecialTree_one : G.HasSpecialTree 1 ↔ G ≠ ⊥ := by
 /-! ### The tree bound -/
 
 variable (G) in
-/-- A special tree of height `n` with leaves in `X` and internal nodes in `Y`, described
-recursively as in `SimpleGraph.hasSpecialTreeIn_succ`. -/
+/-- A special tree of height $`n` with leaves in $`X` and internal nodes in $`Y`, described
+recursively as in {name}`SimpleGraph.hasSpecialTreeIn_succ`. -/
 private def SpecialTreeOn : ℕ → Set V → Set V → Prop
   | 0, X, _ => X.Nonempty
   | n + 1, X, Y => ∃ y ∈ Y, SpecialTreeOn n (X \ G.neighborSet y) Y ∧
@@ -230,7 +240,8 @@ private theorem SpecialTreeOn.mono {n : ℕ} {X' Y' : Set V} (h : SpecialTreeOn 
     exact ⟨y, hY hy, ih h₀ (Set.sdiff_subset_sdiff_left hX),
       ih h₁ (Set.inter_subset_inter_left _ hX)⟩
 
-/-- A special tree with leaves in `X` is a special tree with leaves in `X` and nodes anywhere. -/
+/-- A special tree with leaves in {lean}`X` is a special tree with leaves in {lean}`X` and nodes
+anywhere. -/
 private theorem HasSpecialTreeIn.specialTreeOn (h : G.HasSpecialTreeIn X t) :
     SpecialTreeOn G t X Set.univ := by
   induction t generalizing X with
@@ -239,9 +250,10 @@ private theorem HasSpecialTreeIn.specialTreeOn (h : G.HasSpecialTreeIn X t) :
     obtain ⟨y, h₀, h₁⟩ := hasSpecialTreeIn_succ.1 h
     exact ⟨y, Set.mem_univ y, ih h₀, ih h₁⟩
 
-/-- The Ramsey step: colour the internal nodes of a special tree of height `n` by their adjacency
-to `x`. If `p + q ≤ n + 1`, there is a special tree of height `p` with leaves in `X` and all nodes
-adjacent to `x`, or one of height `q` with leaves in `X` and no node adjacent to `x`. -/
+/-- The Ramsey step: colour the internal nodes of a special tree of height {lean}`n` by their
+adjacency to {lean}`x`. If $`p + q \le n + 1`, there is a special tree of height {lean}`p` with
+leaves in {lean}`X` and all nodes adjacent to {lean}`x`, or one of height {lean}`q` with leaves in
+{lean}`X` and no node adjacent to {lean}`x`. -/
 private theorem SpecialTreeOn.ramsey (x : V) {n : ℕ} (h : SpecialTreeOn G n X Y) {p q : ℕ}
     (hpq : p + q ≤ n + 1) :
     SpecialTreeOn G p X (Y ∩ G.neighborSet x) ∨ SpecialTreeOn G q X (Y \ G.neighborSet x) := by
@@ -270,8 +282,8 @@ private theorem SpecialTreeOn.ramsey (x : V) {n : ℕ} (h : SpecialTreeOn G n X 
         · exact Or.inl (h₁.mono Set.inter_subset_left subset_rfl)
         · exact Or.inr ⟨y, ⟨hy, hxy⟩, h₀, h₁⟩
 
-/-- A special tree of height `2 ^ k - 1` with leaves in `X` and nodes in `Y` gives the `k`-order
-property with the vertices `a i` in `X` and `b j` in `Y`. -/
+/-- A special tree of height $`2^k - 1` with leaves in {lean}`X` and nodes in {lean}`Y` gives the
+{lean}`k`-order property with the vertices $`a(i)` in {lean}`X` and $`b(j)` in {lean}`Y`. -/
 private theorem SpecialTreeOn.exists_orderProperty (h : SpecialTreeOn G (2 ^ k - 1) X Y) :
     ∃ a b : Fin k → V, (∀ i, a i ∈ X) ∧ (∀ j, b j ∈ Y) ∧
       ∀ i j, i < j → G.Adj (a i) (b j) ∧ ¬ G.Adj (a j) (b i) := by
@@ -312,14 +324,14 @@ private theorem SpecialTreeOn.exists_orderProperty (h : SpecialTreeOn G (2 ^ k -
         | last => exact absurd hij (not_lt.2 (Fin.le_last _))
         | cast i => simpa using hab i j (Fin.castSucc_lt_castSucc_iff.1 hij)
 
-/-- A special tree of height `2 ^ k - 1` gives the `k`-order property. -/
+/-- A special tree of height $`2^k - 1` gives the {lean}`k`-order property. -/
 theorem HasSpecialTree.hasOrderProperty (h : G.HasSpecialTree (2 ^ k - 1)) :
     G.HasOrderProperty k := by
   obtain ⟨a, b, -, -, hab⟩ := (hasSpecialTreeIn_univ.2 h).specialTreeOn.exists_orderProperty
   exact (hasOrderProperty_iff G).2 ⟨a, b, hab⟩
 
-/-- The tree bound: a graph without the `k`-order property has no special tree of height
-`t ≥ 2 ^ k - 1`. -/
+/-- The tree bound: a graph without the {lean}`k`-order property has no special tree of height
+$`t \ge 2^k - 1`. -/
 theorem not_hasSpecialTree_of_not_hasOrderProperty (h : ¬ G.HasOrderProperty k)
     (ht : 2 ^ k - 1 ≤ t) : ¬ G.HasSpecialTree t :=
   fun hT ↦ h (hT.anti ht).hasOrderProperty

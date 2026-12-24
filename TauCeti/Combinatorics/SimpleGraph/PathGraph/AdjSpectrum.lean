@@ -14,45 +14,50 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.NumberTheory.Real.GoldenRatio
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjacency spectrum of the path
 
-The adjacency matrix of the path `Pₙ = pathGraph n` has the `n` simple eigenvalues
-`2 cos (π j / (n + 1))`, `j = 1, …, n` (Brouwer–Haemers, *Spectra of Graphs*, §1.4.4, p. 9).
+The adjacency matrix of the path $`P_n = \operatorname{pathGraph}(n)` has the $`n` simple
+eigenvalues $`2 \cos (\pi j / (n + 1))`, $`j = 1, \ldots, n` (Brouwer–Haemers, _Spectra of Graphs_,
+§1.4.4, p. 9).
 
-For every `j` the vector `x ↦ sin (π j (x + 1) / (n + 1))` satisfies
-`A(Pₙ) v = 2 cos (π j / (n + 1)) v`: at an interior vertex this is the product formula
-`sin (a - b) + sin (a + b) = 2 sin a cos b`, and at the two ends the missing neighbours would
-carry the values at `-1` and at `n`, where the sine vanishes. For `1 ≤ j ≤ n` the vector is
-nonzero and the `n` eigenvalues are distinct, because `cos` is injective on `[0, π]`; so they
+For every $`j` the vector $`x \mapsto \sin (\pi j (x + 1) / (n + 1))` satisfies
+$`A(P_n) v = 2 \cos (\pi j / (n + 1)) v`: at an interior vertex this is the product formula
+$`\sin(a - b) + \sin(a + b) = 2 \sin a \cos b`, and at the two ends the missing neighbours would
+carry the values at $`-1` and at $`n`, where the sine vanishes. For $`1 \le j \le n` the vector is
+nonzero and the $`n` eigenvalues are distinct, because $`\cos` is injective on $`[0, \pi]`; so they
 exhaust the spectrum.
 
 ## Main results
 
-- `TauCeti.pathSinVec` : the `j`-th sine vector of `pathGraph n`.
-- `TauCeti.strictAntiOn_two_mul_cos_pi_mul_add_one_div` : the eigenvalue parametrization
-  `j ↦ 2 cos (π (j + 1) / (n + 1))` is strictly antitone on its index range.
-- `SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` : the sine vectors are eigenvectors.
-- `SimpleGraph.adjSpectrum_pathGraph` :
-  `A(Pₙ)` has spectrum `{2 cos (π (j + 1) / (n + 1)) | j < n}`.
-- `SimpleGraph.largestEigenvalue_pathGraph` : the largest eigenvalue of `Pₙ` is
-  `2 cos (π / (n + 1))`.
-- `SimpleGraph.largestEigenvalue_pathGraph_four` : the largest eigenvalue of `P₄` is the golden
-  ratio.
-- `SimpleGraph.le_two_mul_cos_two_pi_div_pathGraph_of_mem_adjSpectrum_of_lt_largestEigenvalue` :
-  for `[Nonempty (Fin N)]`, every eigenvalue of `A(P_N)` strictly below `λ₁(P_N)` is at most
-  `2 cos (2π / (N + 1))`.
-- `SimpleGraph.two_mul_cos_two_pi_div_mem_adjSpectrum_pathGraph` : for `2 ≤ N`, that bound is
-  attained: `2 cos (2π / (N + 1))` is the `j = 1` eigenvalue of `A(P_N)`.
+- {forward}`TauCeti.pathSinVec` : the $`j`-th sine vector of
+  {forward_lean (ns := SimpleGraph)}`pathGraph n`.
+- {forward}`TauCeti.strictAntiOn_two_mul_cos_pi_mul_add_one_div` : the eigenvalue parametrization
+  $`j \mapsto 2 \cos (\pi (j + 1) / (n + 1))` is strictly antitone on its index range.
+- {forward}`SimpleGraph.adjMatrix_pathGraph_mulVec_pathSinVec` : the sine vectors are eigenvectors.
+- {forward}`SimpleGraph.adjSpectrum_pathGraph` :
+  $`A(P_n)` has spectrum $`\{2 \cos (\pi (j + 1) / (n + 1)) \mid j < n\}`.
+- {forward}`SimpleGraph.largestEigenvalue_pathGraph` : the largest eigenvalue of $`P_n` is
+  $`2 \cos (\pi / (n + 1))`.
+- {forward}`SimpleGraph.largestEigenvalue_pathGraph_four` : the largest eigenvalue of $`P_4` is the
+  golden ratio.
+- {forward}`SimpleGraph.le_two_mul_cos_two_pi_div_pathGraph_of_mem_adjSpectrum_of_lt_largestEigenvalue`:
+  for {forward_lean}`[Nonempty (Fin N)]`, every eigenvalue of $`A(P_N)` strictly below
+  $`\lambda_1(P_N)` is at most $`2 \cos (2\pi / (N + 1))`.
+- {forward}`SimpleGraph.two_mul_cos_two_pi_div_mem_adjSpectrum_pathGraph` : for $`2 \le N`, that
+  bound is attained: $`2 \cos (2\pi / (N + 1))` is the $`j = 1` eigenvalue of $`A(P_N)`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.4, p. 9.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.4.4, p. 9.
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   Cambridge University Press (2010), §2.6, p. 47.
 * The spectrum of the path graph adjacency matrix was previously formalised in
-  `leanprover-community/physlib` (PRs #1708, #1901).
+  [leanprover-community/physlib](https://github.com/leanprover-community/physlib) (PRs #1708, #1901).
 -/
 
 public section
@@ -61,18 +66,19 @@ open Finset Matrix Real
 
 namespace TauCeti
 
-/-- The `j`-th sine vector of the path on `n` vertices, `x ↦ sin (π j (x + 1) / (n + 1))`. -/
+/-- The {lean}`j`-th sine vector of the path on {lean}`n` vertices,
+$`x \mapsto \sin (\pi j (x + 1) / (n + 1))`. -/
 noncomputable def pathSinVec (n j : ℕ) (x : Fin n) : ℝ :=
   sin (π * j / (n + 1) * (x + 1))
 
-/-- Evaluation of `pathSinVec n j` at vertex `x`. -/
+/-- Evaluation of {lean}`pathSinVec n j` at vertex {lean}`x`. -/
 @[simp]
 theorem pathSinVec_apply (n j : ℕ) (x : Fin n) :
     pathSinVec n j x = sin (π * j / (n + 1) * (x + 1)) := by
   rfl
 
-/-- For `1 ≤ j ≤ n`, the sine vector `pathSinVec n j` is nonzero: its value at vertex `0` is
-`sin (π j / (n + 1)) > 0`. -/
+/-- For $`1 \le j \le n`, the sine vector {lean}`pathSinVec n j` is nonzero: its value at vertex
+$`0` is $`\sin (\pi j / (n + 1)) > 0`. -/
 theorem pathSinVec_ne_zero {n j : ℕ} (hj0 : 1 ≤ j) (hjn : j ≤ n) : pathSinVec n j ≠ 0 := by
   intro h
   have h0 := congrFun h ⟨0, by omega⟩
@@ -88,10 +94,10 @@ theorem pathSinVec_ne_zero {n j : ℕ} (hj0 : 1 ≤ j) (hjn : j ≤ n) : pathSin
   linarith [sin_pos_of_pos_of_lt_pi hpos hlt]
 
 /-- The eigenvalue parametrization of the path is strictly antitone on its index range:
-`j ↦ 2 cos (π (j + 1) / (n + 1))` decreases strictly for `j ≤ n`. The angles are the
-Chebyshev nodes `Polynomial.Chebyshev.node (n + 1) (j + 1)`, whose ordering is
-`Polynomial.Chebyshev.node_lt`. This is the ordering step behind
-`SimpleGraph.largestEigenvalue_pathGraph`. -/
+$`j \mapsto 2 \cos (\pi (j + 1) / (n + 1))` decreases strictly for $`j \le n`. The angles are the
+Chebyshev nodes {forward_lean}`Polynomial.Chebyshev.node (n + 1) (j + 1)`, whose ordering is
+{name}`Polynomial.Chebyshev.node_lt`. This is the ordering step behind
+{forward}`SimpleGraph.largestEigenvalue_pathGraph`. -/
 theorem strictAntiOn_two_mul_cos_pi_mul_add_one_div (n : ℕ) :
     StrictAntiOn (fun j : ℕ => 2 * cos (π * ((j : ℝ) + 1) / (n + 1))) {j | j ≤ n} := by
   intro a _ha b hb hab
@@ -122,9 +128,9 @@ private lemma sin_vanish_right (n j : ℕ) :
   have hn : ((n : ℝ) + 1) ≠ 0 := by positivity
   rw [div_mul_cancel₀ _ hn, mul_comm, sin_nat_mul_pi]
 
-/-- **The sine vectors are eigenvectors of the adjacency matrix of the path**: for every `j`, the
-vector `pathSinVec n j` satisfies `A(Pₙ) v = 2 cos (π j / (n + 1)) v`; it is nonzero for
-`1 ≤ j ≤ n` (`TauCeti.pathSinVec_ne_zero`). -/
+/-- *The sine vectors are eigenvectors of the adjacency matrix of the path*: for every {lean}`j`,
+the vector {lean}`pathSinVec n j` satisfies $`A(P_n) v = 2 \cos (\pi j / (n + 1)) v`; it is nonzero
+for $`1 \le j \le n` ({name}`TauCeti.pathSinVec_ne_zero`). -/
 theorem adjMatrix_pathGraph_mulVec_pathSinVec (n j : ℕ) :
     (pathGraph n).adjMatrix ℝ *ᵥ pathSinVec n j =
       (2 * cos (π * j / (n + 1))) • pathSinVec n j := by
@@ -146,8 +152,9 @@ theorem adjMatrix_pathGraph_mulVec_pathSinVec (n j : ℕ) :
     smul_eq_mul, pathSinVec_apply, ← hβ]
   exact (sin_three_term_recurrence β x).trans (by ring)
 
-/-- **The adjacency spectrum of the path** (Brouwer–Haemers, §1.4.4; Cvetković–Rowlinson–Simić,
-§2.6): `A(Pₙ)` has the `n` simple eigenvalues `2 cos (π (j + 1) / (n + 1))` for `j = 0, …, n - 1`.
+/-- *The adjacency spectrum of the path* (Brouwer–Haemers, §1.4.4; Cvetković–Rowlinson–Simić, §2.6):
+$`A(P_n)` has the {lean}`n` simple eigenvalues $`2 \cos (\pi (j + 1) / (n + 1))` for
+$`j = 0, \ldots, n - 1`.
 -/
 theorem adjSpectrum_pathGraph (n : ℕ) :
     (pathGraph n).adjSpectrum =
@@ -168,7 +175,8 @@ theorem adjSpectrum_pathGraph (n : ℕ) :
   obtain ⟨j, hj, rfl⟩ := Multiset.mem_map.1 hθ
   exact hmem (Multiset.mem_range.1 hj)
 
-/-- **The largest eigenvalue of the path** is `2 cos (π / (n + 1))`, the eigenvalue at `j = 1`. -/
+/-- *The largest eigenvalue of the path* is $`2 \cos (\pi / (n + 1))`, the eigenvalue at $`j = 1`.
+-/
 theorem largestEigenvalue_pathGraph (n : ℕ) [Nonempty (Fin n)] :
     (pathGraph n).largestEigenvalue = 2 * cos (π / (n + 1)) := by
   have h0 : 0 < n := Fin.pos_iff_nonempty.2 inferInstance
@@ -184,14 +192,15 @@ theorem largestEigenvalue_pathGraph (n : ℕ) [Nonempty (Fin n)] :
     rw [adjSpectrum_pathGraph]
     exact Multiset.mem_map.2 ⟨0, Multiset.mem_range.2 h0, by simp⟩
 
-/-- **The largest eigenvalue of `P₄` is the golden ratio**: `2 cos (π / 5) = (1 + √5) / 2`. -/
+/-- *The largest eigenvalue of $`P_4` is the golden ratio*:
+$`2 \cos (\pi / 5) = (1 + \sqrt{5}) / 2`. -/
 theorem largestEigenvalue_pathGraph_four : (pathGraph 4).largestEigenvalue = Real.goldenRatio := by
   rw [largestEigenvalue_pathGraph]
   norm_num only
   exact TauCeti.two_mul_cos_pi_div_five_eq_goldenRatio
 
-/-- Every eigenvalue of `A(P_N)` strictly below `λ₁(P_N)` is at most
-`2 cos (2π / (N + 1))`. -/
+/-- Every eigenvalue of $`A(P_N)` strictly below $`\lambda_1(P_N)` is at most
+$`2 \cos (2\pi / (N + 1))`. -/
 theorem le_two_mul_cos_two_pi_div_pathGraph_of_mem_adjSpectrum_of_lt_largestEigenvalue {N : ℕ}
     [Nonempty (Fin N)] {μ : ℝ} (hμ : μ ∈ (pathGraph N).adjSpectrum)
     (hlt : μ < (pathGraph N).largestEigenvalue) :
@@ -214,8 +223,8 @@ theorem le_two_mul_cos_two_pi_div_pathGraph_of_mem_adjSpectrum_of_lt_largestEige
     rw [e] at hle
     exact hle
 
-/-- For `2 ≤ N`, the second-level bound is attained: `2 cos (2π / (N + 1))` is the `j = 1`
-eigenvalue of `A(P_N)`. -/
+/-- For $`2 \le N`, the second-level bound is attained: $`2 \cos (2\pi / (N + 1))` is the $`j = 1`
+eigenvalue of $`A(P_N)`. -/
 theorem two_mul_cos_two_pi_div_mem_adjSpectrum_pathGraph {N : ℕ} (hN : 2 ≤ N) :
     2 * cos (2 * π / ((N : ℝ) + 1)) ∈ (pathGraph N).adjSpectrum := by
   rw [adjSpectrum_pathGraph]

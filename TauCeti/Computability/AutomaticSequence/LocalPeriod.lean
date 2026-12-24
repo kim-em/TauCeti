@@ -8,35 +8,38 @@ module
 public import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A local period from two close radix scales
 
-This file isolates the arithmetic heart of Krebs's proof of Cobham's theorem. Suppose a
-sequence `f : ℕ → Δ` satisfies three block comparisons: the block of `f` of length `2B + 1`
-starting at `xB` agrees with the blocks starting at `uB` and at `vB`, and the block of length
-`2A + 1` starting at `uA` agrees with the one starting at `vA`. If `u, v < ξ` and the scales
-are close, `6ξ|A - B| ≤ B`, then `p = |(u - v)(A - B)|` is a period of `f` on the integer
-window `[xB + B/3, xB + 5B/3]`, and `6p ≤ B`. When `u ≠ v` and `A ≠ B` the period is
-positive.
+This file isolates the arithmetic heart of Krebs's proof of Cobham's theorem. Suppose a sequence
+$`f : \mathbb{N} \to \Delta` satisfies three block comparisons: the block of $`f` of length
+$`2B + 1` starting at $`xB` agrees with the blocks starting at $`uB` and at $`vB`, and the block of
+length $`2A + 1` starting at $`uA` agrees with the one starting at $`vA`. If $`u, v < \xi` and the
+scales are close, $`6\xi|A - B| \le B`, then $`p = |(u - v)(A - B)|` is a period of $`f` on the
+integer window $`[xB + B/3, xB + 5B/3]`, and $`6p \le B`. When $`u \ne v` and $`A \ne B` the period
+is positive.
 
-In Cobham's theorem `A` and `B` are close powers of two multiplicatively independent bases,
-so `A ≠ B`, and the block comparisons come from finitely many automaton states. The windows
-`[xB + B/3, xB + 5B/3]` for consecutive `x` overlap by at least `B/3`, enough to glue the
+In Cobham's theorem $`A` and $`B` are close powers of two multiplicatively independent bases,
+so $`A \ne B`, and the block comparisons come from finitely many automaton states. The windows
+$`[xB + B/3, xB + 5B/3]` for consecutive $`x` overlap by at least $`B/3`, enough to glue the
 local periods into a period of a whole tail.
 
-All differences are taken in `ℤ`. The window is stated with the inequalities
-`3xB + B ≤ 3t` and `3(t + p) ≤ 3xB + 5B`, so that no rounding is involved.
+All differences are taken in $`\mathbb{Z}`. The window is stated with the inequalities
+$`3xB + B \le 3t` and $`3(t + p) \le 3xB + 5B`, so that no rounding is involved.
 
 ## Main results
 
-* `TauCeti.natAbs_sub_mul_sub_period_on_radix_window`: the period `|(u - v)(A - B)|` is
-  positive, at most `B/6`, and a period of `f` on the window `[xB + B/3, xB + 5B/3]`.
+* {forward}`TauCeti.natAbs_sub_mul_sub_period_on_radix_window`: the period $`|(u - v)(A - B)|` is
+  positive, at most $`B/6`, and a period of $`f` on the window $`[xB + B/3, xB + 5B/3]`.
 
 ## References
 
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem* (2018), §3, the
-  definition of `p_st` and the three uses of equation (1) in the proof of Theorem 1.
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_ (2018), §3, the
+  definition of $`p_{st}` and the three uses of equation (1) in the proof of Theorem 1.
 -/
 
 public section
@@ -45,9 +48,9 @@ namespace TauCeti
 
 variable {Δ : Type*} {f : ℕ → Δ} {A B ξ x u v p : ℕ}
 
-/-- The period step when `(u - v)(A - B)` is nonnegative, so that it equals the period. Write
-`t = xB + z` and `w = z - v(A - B)`. Then `vA + w = vB + z` and `uA + w = uB + z + p`, and
-closeness of `A` and `B` keeps `w` in `[0, 2A]`. -/
+/-- The period step when $`(u - v)(A - B)` is nonnegative, so that it equals the period. Write
+$`t = xB + z` and $`w = z - v(A - B)`. Then $`vA + w = vB + z` and $`uA + w = uB + z + p`, and
+closeness of {lean}`A` and {lean}`B` keeps $`w` in $`[0, 2A]`. -/
 private theorem apply_add_eq_of_radix_blocks (hv : v < ξ)
     (hclose : 6 * ξ * |(A : ℤ) - B| ≤ B) (hp : (p : ℤ) = (u - v) * (A - B))
     (hxu : ∀ z ≤ 2 * B, f (x * B + z) = f (u * B + z))
@@ -92,11 +95,11 @@ private theorem apply_add_eq_of_radix_blocks (hv : v < ξ)
     _ = f (v * B + z) := by rw [hidx₁]
     _ = f (x * B + z) := (hxv z (by omega)).symm
 
-/-- **The local period from two close radix scales.** Let `u, v < ξ` be distinct and `A ≠ B`
-with `6ξ|A - B| ≤ B`. Suppose the blocks of `f` of length `2B + 1` starting at `xB`, `uB` and
-`vB` agree, and the blocks of length `2A + 1` starting at `uA` and `vA` agree. Then
-`p = |(u - v)(A - B)|` satisfies `0 < p` and `6p ≤ B`, and `f (t + p) = f t` whenever `t` and
-`t + p` lie in the integer window `[xB + B/3, xB + 5B/3]`. -/
+/-- *The local period from two close radix scales.* Let $`u, v < \xi` be distinct and $`A \ne B`
+with $`6\xi|A - B| \le B`. Suppose the blocks of {lean}`f` of length $`2B + 1` starting at $`xB`,
+$`uB` and $`vB` agree, and the blocks of length $`2A + 1` starting at $`uA` and $`vA` agree. Then
+$`p = |(u - v)(A - B)|` satisfies $`0 < p` and $`6p \le B`, and $`f(t + p) = f(t)` whenever $`t` and
+$`t + p` lie in the integer window $`[xB + B/3, xB + 5B/3]`. -/
 theorem natAbs_sub_mul_sub_period_on_radix_window (hu : u < ξ) (hv : v < ξ) (huv : u ≠ v)
     (hAB : A ≠ B) (hclose : 6 * ξ * |(A : ℤ) - B| ≤ B)
     (hp : p = ((u - v : ℤ) * (A - B)).natAbs)

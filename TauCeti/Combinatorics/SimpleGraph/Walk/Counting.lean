@@ -6,24 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks from a vertex, sorted by length and second vertex
 
-A walk that starts at `x` and ends anywhere is an element of `Σ z, G.Walk x z`. These lemmas
-describe sets of such walks: the walks of length `0`, and the walks of length `n + 1` sorted by
-their second vertex `q.2.getVert 1`, which is a neighbour of `x`. They are the versions for a free
-end point of `SimpleGraph.Walk.setOfPred_length_eq_zero` and
-`SimpleGraph.Walk.setOfPred_length_eq_add_one` of Mathlib.
+A walk that starts at $`x` and ends anywhere is an element of
+$`\Sigma_{z}\, \operatorname{Walk}_G(x, z)`. These lemmas describe sets of such walks: the walks of
+length $`0`, and the walks of length $`n + 1` sorted by their second vertex
+{name}`SimpleGraph.Walk.getVert` at $`1` of the second component of $`q`, which is a neighbour of
+$`x`. They are the versions for a free end point of
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Counting")}`SimpleGraph.Walk.setOfPred_length_eq_zero`
+and
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Walk.Counting")}`SimpleGraph.Walk.setOfPred_length_eq_add_one`
+of Mathlib.
 
 ## Main results
 
-* `SimpleGraph.Walk.setOfPred_sigma_length_eq_zero`: the only walk of length `0` from `x` is the
-  empty walk at `x`.
-* `SimpleGraph.Walk.setOfPred_sigma_getVert_one_eq_empty_of_not_adj`: no walk of length `n + 1`
-  from `x` has a second vertex `y` that is not a neighbour of `x`.
-* `SimpleGraph.Walk.setOfPred_sigma_length_eq_add_one`: the walks of length `n + 1` from `y` are
-  the union, over the neighbours `z` of `y`, of the walks with second vertex `z`.
+* {forward}`SimpleGraph.Walk.setOfPred_sigma_length_eq_zero`: the only walk of length $`0` from $`x`
+  is the empty walk at $`x`.
+* {forward}`SimpleGraph.Walk.setOfPred_sigma_getVert_one_eq_empty_of_not_adj`: no walk of length
+  $`n + 1` from $`x` has a second vertex $`y` that is not a neighbour of $`x`.
+* {forward}`SimpleGraph.Walk.setOfPred_sigma_length_eq_add_one`: the walks of length $`n + 1` from
+  $`y` are the union, over the neighbours $`z` of $`y`, of the walks with second vertex $`z`.
 -/
 
 public section
@@ -32,7 +39,7 @@ namespace SimpleGraph.Walk
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The only walk of length `0` from `x` is the empty walk at `x`. -/
+/-- The only walk of length $`0` from {lean}`x` is the empty walk at {lean}`x`. -/
 theorem setOfPred_sigma_length_eq_zero (x : V) :
     {q : Σ z, G.Walk x z | q.2.length = 0} = {⟨x, .nil⟩} := by
   refine Set.Subset.antisymm ?_ ?_
@@ -42,7 +49,8 @@ theorem setOfPred_sigma_length_eq_zero (x : V) :
   · rintro _ rfl
     exact Walk.length_nil
 
-/-- No walk of length `n + 1` from `x` has a second vertex `y` that is not a neighbour of `x`. -/
+/-- No walk of length $`n + 1` from {lean}`x` has a second vertex {lean}`y` that is not a neighbour
+of {lean}`x`. -/
 theorem setOfPred_sigma_getVert_one_eq_empty_of_not_adj {x y : V} (h : ¬G.Adj x y)
     (P : (Σ z, G.Walk x z) → Prop) (n : ℕ) :
     {q : Σ z, G.Walk x z | P q ∧ q.2.length = n + 1 ∧ q.2.getVert 1 = y} = ∅ := by
@@ -50,8 +58,8 @@ theorem setOfPred_sigma_getVert_one_eq_empty_of_not_adj {x y : V} (h : ¬G.Adj x
   rintro ⟨z, p⟩ ⟨-, hlen, hy⟩
   exact hy ▸ h <| p.adj_snd <| Walk.not_nil_iff_lt_length.2 (hlen ▸ n.succ_pos)
 
-/-- The walks of length `n + 1` from `y` that satisfy `P` are the union, over the neighbours `z`
-of `y`, of those walks with second vertex `z`. -/
+/-- The walks of length $`n + 1` from {lean}`y` that satisfy {lean}`P` are the union, over the
+neighbours $`z` of {lean}`y`, of those walks with second vertex $`z`. -/
 theorem setOfPred_sigma_length_eq_add_one (y : V) (P : (Σ z, G.Walk y z) → Prop) (n : ℕ) :
     {q : Σ z, G.Walk y z | P q ∧ q.2.length = n + 1} =
       ⋃ (z) (_ : G.Adj y z), {q | P q ∧ q.2.length = n + 1 ∧ q.2.getVert 1 = z} := by

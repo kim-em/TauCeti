@@ -10,33 +10,37 @@ public import TauCeti.Combinatorics.SimpleGraph.Quasirandom.Basic
 import TauCeti.Combinatorics.DenseGraphLimits.Counting
 import TauCeti.Combinatorics.DenseGraphLimits.StepGraphon.FiniteGraph.Basic
 import TauCeti.Combinatorics.SimpleGraph.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrepancy controls the homomorphism densities
 
-If a finite graph `G` on a nonempty vertex type satisfies DISC with density `p` and tolerance `δ`
-(`SimpleGraph.IsDisc`), then every finite graph `F` with `e(F)` edges occurs in `G` with
-homomorphism density close to its density `p ^ e(F)` in the binomial random graph `G(n, p)`:
+If a finite graph $`G` on a nonempty vertex type satisfies DISC with density $`p` and tolerance
+$`\delta` ({name}`SimpleGraph.IsDisc`), then every finite graph $`F` with $`e(F)` edges occurs in
+$`G` with homomorphism density close to its density $`p^e(F)` in the binomial random graph
+$`G(n, p)`:
 
-`|t(F, G) - p ^ e(F)| ≤ e(F) δ` (`SimpleGraph.IsDisc.abs_homDensityFin_sub_pow_le`).
+$`|t(F, G) - p^e(F)| \le e(F) \delta` ({forward}`SimpleGraph.IsDisc.abs_homDensityFin_sub_pow_le`).
 
 This is the implication DISC ⇒ COUNT of the theorem of Chung, Graham and Wilson. The density is the
-homomorphism density `TauCeti.DenseGraphLimits.homDensityFin`, so the bound is exact, with no error
-term of order `1 / n` from non-injective maps. Its case `F = C₄` bounds the `4`-cycle density by
-`p ^ 4 + 4δ` (`SimpleGraph.IsDisc.homDensityFin_cycleGraph_four_le`), the hypothesis C4 of the
-equivalence.
+homomorphism density {name}`TauCeti.DenseGraphLimits.homDensityFin`, so the bound is exact, with no
+error term of order $`1 / n` from non-injective maps. Its case $`F = C_4` bounds the $`4`-cycle
+density by $`p^4 + 4\delta` ({forward}`SimpleGraph.IsDisc.homDensityFin_cycleGraph_four_le`), the
+hypothesis C4 of the equivalence.
 
-The bound is the counting lemma `TauCeti.DenseGraphLimits.counting_lemma` applied on the uniform
-probability space of the vertices to the adjacency indicator of `G` and the constant graphon `p`:
-there the integral of their difference over a rectangle `X × Y` is
-`(e(X, Y) - p |X| |Y|) / n²`, so DISC says exactly that the cut norm of the difference is at
-most `δ`.
+The bound is the counting lemma {name}`TauCeti.DenseGraphLimits.counting_lemma` applied on the
+uniform probability space of the vertices to the adjacency indicator of $`G` and the constant
+graphon $`p`: there the integral of their difference over a rectangle $`X \times Y` is
+$`(e(X, Y) - p |X| |Y|) / n^2`, so DISC says exactly that the cut norm of the difference is at most
+$`\delta`.
 
 ## References
 
-* F. R. K. Chung, R. L. Graham and R. M. Wilson, *Quasi-random graphs*, Combinatorica **9**
+* F. R. K. Chung, R. L. Graham and R. M. Wilson, _Quasi-random graphs_, Combinatorica *9*
   (1989), 345–362.
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Theorem 3.1.1 (DISC ⇒ COUNT) and Theorem 4.5.1.
 -/
 
@@ -50,9 +54,9 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [Nonempty V] {G : SimpleGraph V} [DecidableRel G.Adj] {p : I}
   {δ : ℝ}
 
-/-- **DISC implies COUNT.** If `G` satisfies DISC with density `p` and tolerance `δ` on a nonempty
-vertex type, then every finite graph `F` with `e(F)` edges has homomorphism density
-`t(F, G) = homDensityFin F G` within `e(F) δ` of `p ^ e(F)`. -/
+/-- *DISC implies COUNT.* If {lean}`G` satisfies DISC with density {lean}`p` and tolerance {lean}`δ`
+on a nonempty vertex type, then every finite graph {lean}`F` with $`e(F)` edges has homomorphism
+density $`t(F, G) = \operatorname{homDensityFin}(F, G)` within $`e(F) \delta` of $`p^e(F)`. -/
 theorem IsDisc.abs_homDensityFin_sub_pow_le (h : G.IsDisc p δ) {U : Type*} [Fintype U]
     (F : SimpleGraph U) [DecidableRel F.Adj] :
     |homDensityFin F G - (p : ℝ) ^ #F.edgeFinset| ≤ #F.edgeFinset * δ := by
@@ -79,8 +83,8 @@ theorem IsDisc.abs_homDensityFin_sub_pow_le (h : G.IsDisc p δ) {U : Type*} [Fin
   rw [homDensity_eq_homDensityFin_of_apply_eq_ite F hW, homDensity_const] at hcount
   exact hcount.trans (mul_le_mul_of_nonneg_left hcut (Nat.cast_nonneg _))
 
-/-- **DISC implies C4.** If `G` satisfies DISC with density `p` and tolerance `δ` on a nonempty
-vertex type, then its `4`-cycle homomorphism density is at most `p ^ 4 + 4δ`. -/
+/-- *DISC implies C4.* If {lean}`G` satisfies DISC with density {lean}`p` and tolerance {lean}`δ` on
+a nonempty vertex type, then its $`4`-cycle homomorphism density is at most $`p^4 + 4\delta`. -/
 theorem IsDisc.homDensityFin_cycleGraph_four_le (h : G.IsDisc p δ) :
     homDensityFin (cycleGraph 4) G ≤ (p : ℝ) ^ 4 + 4 * δ := by
   have hcard : #(cycleGraph 4).edgeFinset = 4 := by decide

@@ -9,24 +9,27 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Basic
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Polynomial.Augmentation
 public import TauCeti.Algebra.Category.FGModuleCat.Cyclic
 
+set_option doc.verso true
+
 /-!
 # The cyclic cokernel of a polynomial matrix factorization
 
-Put `A = R[X]/(X ^ n)` and let `x` be the class of `X`. Reduction of the factorization with
-maps `X ^ i` and `X ^ (n - i)` has cokernel `A/(x ^ i)`. The comparison is compatible with the
+Put $`A = R[X]/(X^n)` and let $`x` be the class of $`X`. Reduction of the factorization with
+maps $`X^i` and $`X^{n - i}` has cokernel $`A/(x^i)`. The comparison is compatible with the
 projection from its odd free module, so it supplies the augmentation of the alternating periodic
 complex. It applies over every commutative coefficient ring, including the boundary indices
-`i = 0` and `i = n`.
+$`i = 0` and $`i = n`.
 
-The final comparison uses the existing right module `FGModuleCat.cyclicModule (x ^ i)`.
-Commutativity identifies left `A`-modules with right `A`-modules by restriction along
-`RingEquiv.toOpposite A`; the comparison is stated in `ModuleCat A` with that explicit
-restriction, rather than identifying their scalar carriers definitionally.
+The final comparison uses the existing right module
+{name (full := TauCeti.FGModuleCat.cyclicModule)}`FGModuleCat.cyclicModule` applied to $`x^i`.
+Commutativity identifies left $`A`-modules with right $`A`-modules by restriction along
+{name}`RingEquiv.toOpposite` for $`A`; the comparison is stated in {name}`ModuleCat` $`A` with that
+explicit restriction, rather than identifying their scalar carriers definitionally.
 
-The quotient comparison uses Mathlib's `ModuleCat.cokernelIsoRangeQuotient` and
-`Ideal.quotientEquivAlg`. The matrix factorization and its cokernel follow D. Eisenbud,
-*Homological algebra on a complete intersection, with an application to group representations*,
-Trans. Amer. Math. Soc. **260** (1980), Section 5. No MCM or stable-equivalence assertion is
+The quotient comparison uses Mathlib's {name}`ModuleCat.cokernelIsoRangeQuotient` and
+{name}`Ideal.quotientEquivAlg`. The matrix factorization and its cokernel follow D. Eisenbud,
+_Homological algebra on a complete intersection, with an application to group representations_,
+Trans. Amer. Math. Soc. *260* (1980), Section 5. No MCM or stable-equivalence assertion is
 made here.
 -/
 
@@ -42,7 +45,7 @@ open CategoryTheory Limits Polynomial MulOpposite
 
 variable (R : Type u) [CommRing R] {i n : ℕ}
 
-/-- The reduction of `powerXOfLE` has cokernel `A/(x ^ i)`. -/
+/-- The reduction of {name}`powerXOfLE` has cokernel $`A/(x^i)`. -/
 def powerXOfLECokernelQuotientIso (hi : i ≤ n) :
     ((baseChangeFunctor (AdjoinRoot.mk (X ^ n : R[X])) ⋙ cokernelFunctor).obj
       (powerXOfLE R hi)).obj ≅
@@ -89,8 +92,8 @@ theorem cokernelπ_comp_powerXOfLECokernelQuotientIso_hom (hi : i ≤ n) :
       (ModuleCat.extendScalars (AdjoinRoot.mk (X ^ n : R[X]))) ≫ ·)
       ((cokernel_π_comp_rootPowHom_cokernelIso_hom R n i).trans hAug))
 
-/-- In `FGModuleCat (AdjoinRoot (X ^ n : R[X]))`, the reduced cokernel of `powerXOfLE R hi`
-(`i ≤ n`) is isomorphic to the cyclic quotient `A ⧸ (x ^ i)`. -/
+/-- In {lean}`FGModuleCat (AdjoinRoot (X ^ n : R[X]))`, the reduced cokernel of
+{lean}`powerXOfLE R hi` ($`i \le n`) is isomorphic to the cyclic quotient $`A / (x^i)`. -/
 def powerXOfLEFGModuleCokernelIso (hi : i ≤ n) :
     cokernelFunctor.obj
       ((baseChangeFunctor (AdjoinRoot.mk (X ^ n : R[X]))).obj (powerXOfLE R hi)) ≅
@@ -108,8 +111,8 @@ theorem powerXOfLEFGModuleCokernelIso_inv_hom (hi : i ≤ n) :
     (powerXOfLEFGModuleCokernelIso R hi).inv.hom = (powerXOfLECokernelQuotientIso R hi).inv :=
   (rfl)
 
-/-- Forgetting finite generation on `powerXOfLEFGModuleCokernelIso` recovers
-`powerXOfLECokernelQuotientIso`. -/
+/-- Forgetting finite generation on {name}`powerXOfLEFGModuleCokernelIso` recovers
+{name}`powerXOfLECokernelQuotientIso`. -/
 @[simp]
 theorem forget₂_mapIso_powerXOfLEFGModuleCokernelIso (hi : i ≤ n) :
     (forget₂ (FGModuleCat.{u} (AdjoinRoot (X ^ n : R[X])))
@@ -118,8 +121,8 @@ theorem forget₂_mapIso_powerXOfLEFGModuleCokernelIso (hi : i ≤ n) :
       powerXOfLECokernelQuotientIso R hi :=
   (rfl)
 
-/-- The reduced polynomial factorization has the cyclic right-module cokernel `A/(x ^ i)`,
-viewed as a left module through the commutativity isomorphism `A ≃ Aᵐᵒᵖ`. -/
+/-- The reduced polynomial factorization has the cyclic right-module cokernel $`A/(x^i)`,
+viewed as a left module through the commutativity isomorphism $`A \simeq A^{mop}`. -/
 def powerXOfLECokernelIso (hi : i ≤ n) :
     ((baseChangeFunctor (AdjoinRoot.mk (X ^ n : R[X])) ⋙ cokernelFunctor).obj
       (powerXOfLE R hi)).obj ≅

@@ -12,63 +12,72 @@ import Mathlib.Order.SuccPred.Fin
 import Mathlib.Order.SuccPred.LinearLocallyFinite
 import Mathlib.Order.SuccPred.Nat
 import TauCeti.Combinatorics.Young.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominance order on tableaux
 
-For a `μ`-tableau `t`, let `rowCount t m i` be the number of labels below `m` lying in the first
-`i + 1` rows of `t` (`TauCeti.YoungTableau.rowCount`). The tableau `t` **dominates** a tableau `u`
-of the same shape (`TauCeti.YoungTableau.TabloidDominates t u`) when
-`rowCount u m i ≤ rowCount t m i` for every `m` and `i`: for every `m`, the composition formed by
-the numbers of labels below `m` in the rows of `t` dominates the one for `u`. This depends only on
-the rows of the labels, that is, on the tabloids of `t` and `u`.
+For a $`\mu`-tableau $`t`, let $`\operatorname{rowCount}(t, m, i)` be the number of labels below
+$`m` lying in the first $`i + 1` rows of $`t` ({name}`TauCeti.YoungTableau.rowCount`). The tableau
+$`t` *dominates* a tableau $`u` of the same shape
+({forward_lean}`TauCeti.YoungTableau.TabloidDominates t u`) when
+$`\operatorname{rowCount}(u, m, i) \le \operatorname{rowCount}(t, m, i)` for every $`m` and $`i`:
+for every $`m`, the composition formed by the numbers of labels below $`m` in the rows of $`t`
+dominates the one for $`u`. This depends only on the rows of the labels, that is, on the tabloids of
+$`t` and $`u`.
 
 A row-standard tableau is determined by the rows of its labels, and these are recovered from the
-counts (`TauCeti.YoungTableau.rowIndex_eq_of_rowCount_eq`), so dominance is a partial order on
-row-standard tableaux and on standard tableaux. It is oriented as the dominance order on
-partitions `TauCeti.DominanceOrder`: `s ≤ t` means that `t` dominates `s`. For a standard tableau
-`T` and a cutoff `m < |μ|`, the numbers of labels below `m` in the rows of `T` are the row lengths
-of the diagram `T↓m` of those labels
-(`TauCeti.StandardYoungTableau.rowCount_eq_sum_take_rowLens_initialDiagram`), so on standard
-tableaux this is the dominance order of Murphy and Mathas, in which `S ⊴ T` when
-`Shape(S↓m) ⊴ Shape(T↓m)` for all `m`.
+counts ({name}`TauCeti.YoungTableau.rowIndex_eq_of_rowCount_eq`), so dominance is a partial order on
+row-standard tableaux and on standard tableaux. It is oriented as the dominance order on partitions
+{name}`TauCeti.DominanceOrder.partitionPartialOrder`: $`s \le t` means that $`t` dominates $`s`. For
+a standard tableau $`T` and a cutoff $`m < |\mu|`, the numbers of labels below $`m` in the rows of
+$`T` are the row lengths of the diagram $`T{\downarrow}m` of those labels
+({forward}`TauCeti.StandardYoungTableau.rowCount_eq_sum_take_rowLens_initialDiagram`), so on
+standard tableaux this is the dominance order of Murphy and Mathas, in which $`S \trianglelefteq T`
+when $`\operatorname{Shape}(S{\downarrow}m) \trianglelefteq \operatorname{Shape}(T{\downarrow}m)`
+for all $`m`.
 
-This order indexes the triangularity of Murphy's basis of the type-`A` Hecke algebras: by Murphy's
-theorem, the Jucys–Murphy elements act on the basis vector of a standard tableau `S` by a scalar
-plus a combination of basis vectors of tableaux strictly above `S`, which is the triangularity
-hypothesis of `TauCeti.CellularBasis.IsJucysMurphyFamily`. That theorem is proved by induction from
-the row-reading tableau along exchanges of consecutive labels, and this file supplies the
-combinatorics of that induction:
+This order indexes the triangularity of Murphy's basis of the type-$`A` Hecke algebras: by Murphy's
+theorem, the Jucys–Murphy elements act on the basis vector of a standard tableau $`S` by a scalar
+plus a combination of basis vectors of tableaux strictly above $`S`, which is the triangularity
+hypothesis of
+{name (scope := "TauCeti.Algebra.Cellular.JucysMurphy")}`TauCeti.CellularBasis.IsJucysMurphyFamily`.
+That theorem is proved by induction from the row-reading tableau along exchanges of consecutive
+labels, and this file supplies the combinatorics of that induction:
 
 * the row-reading tableau is the greatest standard and the greatest row-standard tableau
-  (`TauCeti.StandardYoungTableau.le_rowSuperstandard`,
-  `TauCeti.RowStandardTableau.le_rowSuperstandard`);
-* exchanging the labels `k` and `k + 1` of a standard tableau moves strictly down exactly when
-  `k` lies in a higher row than `k + 1` (`TauCeti.StandardYoungTableau.swap_lt_iff`), and
-  likewise for row-standard tableaux (`TauCeti.RowStandardTableau.swap_smul_lt_of_rowIndex_lt`);
+  ({forward}`TauCeti.StandardYoungTableau.le_rowSuperstandard`,
+  {forward}`TauCeti.RowStandardTableau.le_rowSuperstandard`);
+* exchanging the labels $`k` and $`k + 1` of a standard tableau moves strictly down exactly when
+  $`k` lies in a higher row than $`k + 1` ({forward}`TauCeti.StandardYoungTableau.swap_lt_iff`), and
+  likewise for row-standard tableaux
+  ({forward}`TauCeti.RowStandardTableau.swap_smul_lt_of_rowIndex_lt`);
 * every row-standard, and so every standard, tableau other than the row-reading one has two
-  consecutive labels `k`, `k + 1` with `k + 1` in a higher row
-  (`TauCeti.RowStandardTableau.exists_rowIndex_succ_lt`,
-  `TauCeti.StandardYoungTableau.exists_rowIndex_succ_lt`), and exchanging them moves strictly up
-  (`TauCeti.StandardYoungTableau.lt_swap_iff`);
+  consecutive labels $`k`, $`k + 1` with $`k + 1` in a higher row
+  ({forward}`TauCeti.RowStandardTableau.exists_rowIndex_succ_lt`,
+  {forward}`TauCeti.StandardYoungTableau.exists_rowIndex_succ_lt`), and exchanging them moves
+  strictly up ({forward}`TauCeti.StandardYoungTableau.lt_swap_iff`);
 * hence a property of standard tableaux holding at the row-reading tableau and passing down along
-  these exchanges holds everywhere (`TauCeti.StandardYoungTableau.induction_swap`).
+  these exchanges holds everywhere ({forward}`TauCeti.StandardYoungTableau.induction_swap`).
 
-The counts `TauCeti.YoungTableau.rowCount` and the dominance `TauCeti.YoungTableau.TabloidDominates`
-of arbitrary tableaux are defined in `TauCeti.Combinatorics.Young.Tableau`.
+The counts {name}`TauCeti.YoungTableau.rowCount` and the dominance
+{name}`TauCeti.YoungTableau.TabloidDominates` of arbitrary tableaux are defined in
+{module}`TauCeti.Combinatorics.Young.Tableau`.
 
 ## Main definitions
 
-* The `PartialOrder` instances on `TauCeti.RowStandardTableau μ` and on
-  `TauCeti.StandardYoungTableau μ`: the dominance order.
+* The {name}`PartialOrder` instances on {forward_lean}`TauCeti.RowStandardTableau μ` and on
+  {forward_lean}`TauCeti.StandardYoungTableau μ`: the dominance order.
 
 ## References
 
-* G. D. James, *The Representation Theory of the Symmetric Groups*, Lecture Notes in Math. 682,
+* G. D. James, _The Representation Theory of the Symmetric Groups_, Lecture Notes in Math. 682,
   Springer (1978), Section 3.
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -84,9 +93,9 @@ open YoungTableau
 
 namespace RowStandardTableau
 
-/-- The **dominance order** on row-standard tableaux: `s ≤ t` when `t` dominates `s`, that is,
-when for every `m` and `i` the tableau `t` has at least as many labels below `m` in its first
-`i + 1` rows as `s`. -/
+/-- The *dominance order* on row-standard tableaux: $`s \le t` when $`t` dominates $`s`, that is,
+when for every $`m` and $`i` the tableau $`t` has at least as many labels below $`m` in its first
+$`i + 1` rows as $`s`. -/
 instance : PartialOrder (RowStandardTableau μ) where
   le s t := TabloidDominates t.toTableau s.toTableau
   le_refl t := tabloidDominates_refl t.toTableau
@@ -106,8 +115,8 @@ theorem le_rowSuperstandard (t : RowStandardTableau μ) : t ≤ rowSuperstandard
     rowCount_eq_min_of_monotone StandardYoungTableau.monotone_rowIndex_rowSuperstandard]
   exact rowCount_le_min t.toTableau m i
 
-/-- Exchanging the labels `a` and `a + 1` of a row-standard tableau with `a` in a higher row than
-`a + 1` gives a strictly smaller row-standard tableau. -/
+/-- Exchanging the labels {lean}`a` and $`a + 1` of a row-standard tableau with {lean}`a` in a
+higher row than $`a + 1` gives a strictly smaller row-standard tableau. -/
 theorem swap_smul_lt_of_rowIndex_lt (t : RowStandardTableau μ) {a : ℕ} (ha : a + 1 < μ.card)
     (h : rowIndex t.toTableau ⟨a, by omega⟩ < rowIndex t.toTableau ⟨a + 1, ha⟩) :
     Equiv.swap (⟨a, by omega⟩ : Fin μ.card) ⟨a + 1, ha⟩ • t < t := by
@@ -120,8 +129,8 @@ theorem swap_smul_lt_of_rowIndex_lt (t : RowStandardTableau μ) {a : ℕ} (ha : 
     simp only [rowIndex_smul, Equiv.swap_inv, Equiv.swap_apply_left] at this
     omega
 
-/-- Exchanging the labels `a` and `a + 1` of a row-standard tableau with `a + 1` in a higher row
-than `a` gives a strictly larger row-standard tableau. -/
+/-- Exchanging the labels {lean}`a` and $`a + 1` of a row-standard tableau with $`a + 1` in a higher
+row than {lean}`a` gives a strictly larger row-standard tableau. -/
 theorem lt_swap_smul_of_rowIndex_lt (t : RowStandardTableau μ) {a : ℕ} (ha : a + 1 < μ.card)
     (h : rowIndex t.toTableau ⟨a + 1, ha⟩ < rowIndex t.toTableau ⟨a, by omega⟩) :
     t < Equiv.swap (⟨a, by omega⟩ : Fin μ.card) ⟨a + 1, ha⟩ • t := by
@@ -130,8 +139,8 @@ theorem lt_swap_smul_of_rowIndex_lt (t : RowStandardTableau μ) {a : ℕ} (ha : 
       Equiv.swap_apply_right] using h)
   rwa [smul_smul, Equiv.swap_mul_self, one_smul] at this
 
-/-- Every row-standard tableau other than the row-reading one has two consecutive labels `k` and
-`k + 1` with `k + 1` in a higher row than `k`. -/
+/-- Every row-standard tableau other than the row-reading one has two consecutive labels $`k` and
+$`k + 1` with $`k + 1` in a higher row than $`k`. -/
 theorem exists_rowIndex_succ_lt {t : RowStandardTableau μ} (ht : t ≠ rowSuperstandard μ) :
     ∃ (k : ℕ) (hk : k + 1 < μ.card),
       rowIndex t.toTableau ⟨k + 1, hk⟩ < rowIndex t.toTableau ⟨k, by omega⟩ := by
@@ -152,8 +161,8 @@ end RowStandardTableau
 
 namespace StandardYoungTableau
 
-/-- The **dominance order** on standard tableaux, restricted from row-standard tableaux: `S ≤ T`
-when `T` dominates `S`. -/
+/-- The *dominance order* on standard tableaux, restricted from row-standard tableaux: $`S \le T`
+when $`T` dominates $`S`. -/
 instance : PartialOrder (StandardYoungTableau μ) :=
   PartialOrder.lift toRowStandard toRowStandard_injective
 
@@ -172,9 +181,9 @@ theorem le_iff_tabloidDominates {S T : StandardYoungTableau μ} :
   rw [← toRowStandard_le_toRowStandard, RowStandardTableau.le_iff_tabloidDominates,
     toRowStandard_toTableau, toRowStandard_toTableau]
 
-/-- Below a cutoff `m < |μ|`, the row counts of a standard tableau are the partial sums of the row
-lengths of the diagram of its labels below `m`, so the dominance order compares these diagrams
-for every cutoff. -/
+/-- Below a cutoff $`m < |\mu|`, the row counts of a standard tableau are the partial sums of the
+row lengths of the diagram of its labels below {lean}`m`, so the dominance order compares these
+diagrams for every cutoff. -/
 theorem rowCount_eq_sum_take_rowLens_initialDiagram (T : StandardYoungTableau μ) (m : Fin μ.card)
     (i : ℕ) : rowCount T.toTableau m i = ((T.initialDiagram m).rowLens.take (i + 1)).sum := by
   have h : T.initialDiagram m = μ.strictSublevel (fun c => (T.toTableau c : ℕ))
@@ -211,8 +220,8 @@ theorem abs_axialDistance_ne_one_of_rowIndex_lt (T : StandardYoungTableau μ) {k
   have := (T.lt_iff_rowIndex_lt hcol.symm).mp (Fin.mk_lt_mk.mpr (Nat.lt_add_one k))
   omega
 
-/-- Exchanging the labels `k` and `k + 1` of a standard tableau gives a strictly smaller standard
-tableau exactly when `k` lies in a higher row than `k + 1`. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` of a standard tableau gives a strictly smaller
+standard tableau exactly when {lean}`k` lies in a higher row than $`k + 1`. -/
 theorem swap_lt_iff (T : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card) (h) :
     T.swap k hk h < T ↔
       rowIndex T.toTableau ⟨k, by omega⟩ < rowIndex T.toTableau ⟨k + 1, hk⟩ := by
@@ -225,8 +234,8 @@ theorem swap_lt_iff (T : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.car
   exact lt_asymm hlt (T.toRowStandard.lt_swap_smul_of_rowIndex_lt hk
     (by rwa [toRowStandard_toTableau]))
 
-/-- Exchanging the labels `k` and `k + 1` of a standard tableau gives a strictly larger standard
-tableau exactly when `k + 1` lies in a higher row than `k`. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` of a standard tableau gives a strictly larger
+standard tableau exactly when $`k + 1` lies in a higher row than {lean}`k`. -/
 theorem lt_swap_iff (T : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card) (h) :
     T < T.swap k hk h ↔
       rowIndex T.toTableau ⟨k + 1, hk⟩ < rowIndex T.toTableau ⟨k, by omega⟩ := by
@@ -237,8 +246,8 @@ theorem lt_swap_iff (T : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.car
   simpa only [toTableau_swap, rowIndex_relabel, Equiv.swap_inv, Equiv.swap_apply_left,
     Equiv.swap_apply_right] using this
 
-/-- Every standard tableau other than the row-reading one has two consecutive labels `k` and
-`k + 1` with `k + 1` in a higher row than `k`. -/
+/-- Every standard tableau other than the row-reading one has two consecutive labels $`k` and
+$`k + 1` with $`k + 1` in a higher row than $`k`. -/
 theorem exists_rowIndex_succ_lt {T : StandardYoungTableau μ} (hT : T ≠ rowSuperstandard μ) :
     ∃ (k : ℕ) (hk : k + 1 < μ.card),
       rowIndex T.toTableau ⟨k + 1, hk⟩ < rowIndex T.toTableau ⟨k, by omega⟩ := by
@@ -246,10 +255,10 @@ theorem exists_rowIndex_succ_lt {T : StandardYoungTableau μ} (hT : T ≠ rowSup
   refine RowStandardTableau.exists_rowIndex_succ_lt fun he => hT (toRowStandard_injective ?_)
   rw [he, toRowStandard_rowSuperstandard]
 
-/-- **Induction along exchanges of consecutive labels.** A property of standard tableaux that holds
-at the row-reading tableau, and holds at `T` whenever it holds at the larger tableau obtained by
-exchanging two consecutive labels `k` and `k + 1` of `T` with `k + 1` in a higher row, holds at
-every standard tableau. -/
+/-- *Induction along exchanges of consecutive labels.* A property of standard tableaux that holds at
+the row-reading tableau, and holds at {lean}`T` whenever it holds at the larger tableau obtained by
+exchanging two consecutive labels $`k` and $`k + 1` of {lean}`T` with $`k + 1` in a higher row,
+holds at every standard tableau. -/
 theorem induction_swap {P : StandardYoungTableau μ → Prop} (top : P (rowSuperstandard μ))
     (swap : ∀ (T : StandardYoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card)
       (h : rowIndex T.toTableau ⟨k + 1, hk⟩ < rowIndex T.toTableau ⟨k, by omega⟩),

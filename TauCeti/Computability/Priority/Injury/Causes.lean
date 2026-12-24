@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Computability.Priority.Injury.Basic
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the causes of injury
 
 An injury budget counts distinct numbers, rather than actions or stages. If every actual
-injuring entry is supplied by a higher-priority contributor, and contributor `i` supplies at
-most `b i` distinct numbers, the total injury budget is at most the sum of these bounds.
-In particular, contributors supplying at most one number each give a budget of `e` for
-requirement `e`.
+injuring entry is supplied by a higher-priority contributor, and contributor $`i` supplies at
+most $`b(i)` distinct numbers, the total injury budget is at most the sum of these bounds.
+In particular, contributors supplying at most one number each give a budget of $`e` for
+requirement $`e`.
 
 The contribution sets may overlap and the stages may enumerate several numbers at once.
 Neither theorem assumes monotone stages: repeated entry of the same number does not enlarge
 the injury-number set. Monotonicity is needed separately to bound injury stages or obtain an
-injury-free tail, using the results of `TauCeti.Computability.Priority.Injury.Basic`.
+injury-free tail, using the results of {module}`TauCeti.Computability.Priority.Injury.Basic`.
 
-The covering hypothesis concerns every entry in `injuriesAt`, so a contribution ledger alone
-does not establish the bound. Each conclusion includes finiteness, since `Set.ncard` by itself
-does not distinguish an infinite set from an empty one.
+The covering hypothesis concerns every entry in {forward_lean (ns := TauCeti.Priority)}`injuriesAt`,
+so a contribution ledger alone does not establish the bound. Each conclusion includes finiteness,
+since {name}`Set.ncard` by itself does not distinguish an infinite set from an empty one.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.1.
 -/
 
 public section
@@ -39,8 +42,8 @@ open Set
 
 variable {A : ℕ → Finset ℕ} {r : ℕ → ℕ → Option ℕ} {e : ℕ}
 
-/-- Distinct numbers injuring `e` are bounded by the sum of the higher-priority contribution
-budgets. The hypothesis `hcover` accounts for actual injuring entries, not just a ledger of
+/-- Distinct numbers injuring {lean}`e` are bounded by the sum of the higher-priority contribution
+budgets. The hypothesis {lean}`hcover` accounts for actual injuring entries, not just a ledger of
 possible contributions. Neither disjoint contributions nor monotone stages are required. -/
 theorem finite_injurySet_and_ncard_le_sum_of_causes (C : ℕ → Set ℕ) (b : ℕ → ℕ)
     (hbudget : ∀ i < e, (C i).Finite ∧ (C i).ncard ≤ b i)
@@ -53,7 +56,7 @@ theorem finite_injurySet_and_ncard_le_sum_of_causes (C : ℕ → Set ℕ) (b : �
   exact mem_iUnion₂.mpr ⟨i, Finset.mem_range.mpr hi, hxi⟩
 
 /-- If every higher-priority contributor supplies at most one distinct number, there are at
-most `e` distinct numbers injuring `e`. Empty contribution sets are allowed. This counts
+most {lean}`e` distinct numbers injuring {lean}`e`. Empty contribution sets are allowed. This counts
 numbers even when they enter together or the same number enters repeatedly. -/
 theorem finite_injurySet_and_ncard_le_of_subsingleton_causes (C : ℕ → Set ℕ)
     (hunique : ∀ i < e, (C i).Subsingleton)

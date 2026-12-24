@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Computability.Encoding
 
+set_option doc.verso true
+
 /-!
 # Canonical binary numerals
 

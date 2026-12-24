@@ -12,6 +12,9 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.List.GetD
 import TauCeti.Combinatorics.Enumerative.CycleLemma
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Łukasiewicz coding of plane forests
@@ -19,35 +22,42 @@ import TauCeti.Data.List.Rotate
 A plane forest is coded by the word of the numbers of children of its vertices, listed in
 depth-first order, tree after tree. This file defines
 
-* `TauCeti.PlaneTree.degrees` and `TauCeti.PlaneForest.degrees`, these words of numbers of
-  children;
-* `List.lukasiewiczPath`, the Łukasiewicz path `W_j = (k_1 - 1) + ⋯ + (k_j - 1)` of a word
-  `(k_1, …, k_n)` of natural numbers, an integer with `W_0 = 0`;
-* `TauCeti.forestWalk`, the Łukasiewicz path of successive prefixes of an offspring sequence;
-* `TauCeti.forestHeight`, the number of backward weak records of this walk before a vertex;
-* `List.IsForestCode w r`, the property that the path of `w` stays above `-r` before time
-  `w.length` and equals `-r` at time `w.length`;
-* `List.toPlaneForest`, the decoder from words to unlabelled plane forests.
+* {forward}`TauCeti.PlaneTree.degrees` and {forward}`TauCeti.PlaneForest.degrees`, these words of
+  numbers of children;
+* {forward}`List.lukasiewiczPath`, the Łukasiewicz path $`W_j = (k_1 - 1) + \cdots + (k_j - 1)` of a
+  word $`(k_1, \ldots, k_n)` of natural numbers, an integer with $`W_0 = 0`;
+* {forward}`TauCeti.forestWalk`, the Łukasiewicz path of successive prefixes of an offspring
+  sequence;
+* {forward}`TauCeti.forestHeight`, the number of backward weak records of this walk before a vertex;
+* {forward_lean}`List.IsForestCode w r`, the property that the path of $`w` stays above $`-r` before
+  time {forward_lean (ns := List)}`(w : List ℕ).length` and equals $`-r` at time
+  {forward_lean (ns := List)}`(w : List ℕ).length`;
+* {forward}`List.toPlaneForest`, the decoder from words to unlabelled plane forests.
 
-The main result is `List.isForestCode_iff_existsUnique`: a word is a forest code for `r` exactly
-when it is the word of numbers of children of a unique unlabelled plane forest of `r` trees. The
-decoder inverts the coding on both sides (`TauCeti.PlaneForest.toPlaneForest_degrees` and
-`List.IsForestCode.degrees_toPlaneForest`), so `TauCeti.PlaneTree.degrees` is injective on
-unlabelled trees, with image the forest codes for `1` (`TauCeti.PlaneTree.range_degrees`).
-Moreover, for `i ≤ f.length`, the path of a forest `f` first reaches `-i` at the time
-`(f.take i).size`, the number of vertices of its first `i` trees, and the forest codes for `r + s`
-are the concatenations of a forest code for `r` and one for `s` (`List.IsForestCode.append` and
-`List.isForestCode_add_iff`).
+The main result is {forward}`List.isForestCode_iff_existsUnique`: a word is a forest code for $`r`
+exactly when it is the word of numbers of children of a unique unlabelled plane forest of $`r`
+trees. The decoder inverts the coding on both sides
+({forward}`TauCeti.PlaneForest.toPlaneForest_degrees` and
+{forward}`List.IsForestCode.degrees_toPlaneForest`), so {forward}`TauCeti.PlaneTree.degrees` is
+injective on unlabelled trees, with image the forest codes for $`1`
+({forward}`TauCeti.PlaneTree.range_degrees`). Moreover, for
+{forward_lean (ns := TauCeti)}`i ≤ (f : List (TauCeti.PlaneTree α)).length`, the path of a forest
+$`f` first reaches $`-i` at the time $`\operatorname{size}(\operatorname{take}(f, i))`, the number
+of vertices of its first $`i` trees, and the forest codes for $`r + s` are the concatenations of a
+forest code for $`r` and one for $`s` ({forward}`List.IsForestCode.append` and
+{forward}`List.isForestCode_add_iff`).
 
-The second main result is the cycle lemma, `List.card_filter_isForestCode_rotate`: if a word `w`
-satisfies `w.sum + r = w.length`, exactly `r` of the indices `i < w.length` make the rotation
-`w.rotate i` a forest code for `r`. It is the cycle lemma `TauCeti.card_filter_forall_pos_rotate_eq`
-for the steps `k_i - 1` of the path, since the path of a rotation sums these steps cyclically
-(`List.lukasiewiczPath_rotate_eq_sum`).
+The second main result is the cycle lemma, {forward}`List.card_filter_isForestCode_rotate`: if a
+word $`w` satisfies {forward_lean (ns := List)}`(w : List ℕ).sum + r = w.length`, exactly $`r` of
+the indices {forward_lean (ns := List)}`i < (w : List ℕ).length` make the rotation
+{forward_lean (ns := List)}`(w : List ℕ).rotate i` a forest code for $`r`. It is the cycle lemma
+{name}`TauCeti.card_filter_forall_pos_rotate_eq` for the steps $`k_i - 1` of the path, since the
+path of a rotation sums these steps cyclically ({forward}`List.lukasiewiczPath_rotate_eq_sum`).
 
-For explicit times before and after the wrap, `List.lukasiewiczPath_rotate_of_le` expresses the
-path of a rotation directly in terms of the original path. The separate suffix identity
-`List.lukasiewiczPath_add_eq_drop` relates the path at `m + j` to the path of `w.drop m` at `j`.
+For explicit times before and after the wrap, {forward}`List.lukasiewiczPath_rotate_of_le` expresses
+the path of a rotation directly in terms of the original path. The separate suffix identity
+{forward}`List.lukasiewiczPath_add_eq_drop` relates the path at $`m + j` to the path of
+{forward_lean (ns := List)}`(w : List ℕ).drop m` at $`j`.
 
 These codings turn statements about plane trees into statements about integer paths: through
 the cycle lemma, the enumeration of plane trees and forests, and, for the Bienaymé–Galton–Watson
@@ -56,34 +66,35 @@ zero.
 
 ## Implementation notes
 
-The coding is computed from the trees themselves, by a mutual recursion over trees and forests,
-and agrees with the degrees listed along `TauCeti.PlaneTree.vertices`
-(`TauCeti.PlaneTree.degrees_eq_map_degreeAt`). The decoder reads a word from the left: the forest
-of `k :: w` is the tree whose root has the first `k` trees of the forest of `w` as children,
-followed by the remaining trees. A forest code for `r + 1` starting with `k` is exactly `k`
-followed by a forest code for `r + k` (`List.isForestCode_cons_succ_iff`). This recursion drives
-`TauCeti.PlaneForest.isForestCode_degrees` and `List.IsForestCode.degrees_toPlaneForest`, while
-`TauCeti.PlaneForest.toPlaneForest_degrees` is proved by strong induction on the size of the
-forest.
+The coding is computed from the trees themselves, by a mutual recursion over trees and forests, and
+agrees with the degrees listed along {name}`TauCeti.PlaneTree.vertices`
+({forward}`TauCeti.PlaneTree.degrees_eq_map_degreeAt`). The decoder reads a word from the left: the
+forest of $`k :: w` is the tree whose root has the first $`k` trees of the forest of $`w` as
+children, followed by the remaining trees. A forest code for $`r + 1` starting with $`k` is exactly
+$`k` followed by a forest code for $`r + k` ({forward}`List.isForestCode_cons_succ_iff`). This
+recursion drives {forward}`TauCeti.PlaneForest.isForestCode_degrees` and
+{forward}`List.IsForestCode.degrees_toPlaneForest`, while
+{forward}`TauCeti.PlaneForest.toPlaneForest_degrees` is proved by strong induction on the size of
+the forest.
 
 ## References
 
 * T. Duquesne and J.-F. Le Gall, *Random trees, Lévy processes and spatial branching
   processes*, Astérisque 281 (2002), (2.4).
-* J.-F. Le Gall, *Random trees and applications*, Probab. Surveys 2 (2005), §1.1,
+* J.-F. Le Gall, _Random trees and applications_, Probab. Surveys 2 (2005), §1.1,
   Proposition 1.1, p. 249.
-* J. Pitman, *Combinatorial stochastic processes*, Lecture Notes in Math. 1875, Springer (2006),
+* J. Pitman, _Combinatorial stochastic processes_, Lecture Notes in Math. 1875, Springer (2006),
   §6.1, Lemma 6.1, p. 123, and §6.2, Lemma 6.3, p. 128.
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, arXiv:1112.0510v1 (2011), Lemma 14.3, p. 62.
-* I. Kortchemski, *random-trees-lean*, github.com/igor-kortchemski/random-trees-lean, v1.0.1,
-  module `BGW.Tree.ForestCycle`: an earlier Lean formalization, in a different encoding of plane
-  trees, of the coding theorem (`BGW.PlaneForest.isForestCode_iff_existsUnique`) and of the cycle
-  lemma for forest codes (`BGW.ncard_rotate_isForestCode`).
-* I. Kortchemski, *random-trees-lean* v1.0.1, module `BGW.Tree.CycleLemma`, theorem
-  `BGW.sum_take_rotate`: the source of the explicit rotation formula
-  `List.lukasiewiczPath_rotate_of_le`, adapted to degree words; its proof here uses
-  `List.sum_take_add_sum_take_rotate` from `TauCeti.Data.List.Rotate`.
+* I. Kortchemski, _random-trees-lean_, github.com/igor-kortchemski/random-trees-lean, v1.0.1, module
+  BGW.Tree.ForestCycle: an earlier Lean formalization, in a different encoding of plane trees, of
+  the coding theorem (the source's counterpart of {forward}`List.isForestCode_iff_existsUnique`) and
+  of the cycle lemma for forest codes (the source's theorem BGW.ncard_rotate_isForestCode).
+* I. Kortchemski, _random-trees-lean_ v1.0.1, module BGW.Tree.CycleLemma, theorem
+  BGW.sum_take_rotate: the source of the explicit rotation formula
+  {forward}`List.lukasiewiczPath_rotate_of_le`, adapted to degree words; its proof here uses
+  {name}`List.sum_take_add_sum_take_rotate` from {module}`TauCeti.Data.List.Rotate`.
 -/
 
 public section
@@ -137,7 +148,7 @@ namespace PlaneTree
 @[simp] theorem degrees_leaf (a : α) : (leaf a).degrees = [0] := by
   simp [leaf_def]
 
-/-- The word of a tree lists the degrees of its vertices along `PlaneTree.vertices`. -/
+/-- The word of a tree lists the degrees of its vertices along {name}`PlaneTree.vertices`. -/
 theorem degrees_eq_map_degreeAt (t : PlaneTree α) : t.degrees = t.vertices.map t.degreeAt := by
   induction t with
   | step a ts ih =>
@@ -172,7 +183,7 @@ namespace PlaneForest
   | nil => simp
   | cons t f ih => simp [ih]
 
-/-- In a forest of `r` trees with `n` vertices, the letters of the word add up to `n - r`. -/
+/-- In a forest of $`r` trees with $`n` vertices, the letters of the word add up to $`n - r`. -/
 theorem sum_degrees_add_length (f : PlaneForest α) : (degrees f).sum + f.length = f.size := by
   rw [degrees_eq_flatMap, List.flatMap_congr fun t _ ↦ t.degrees_eq_map_degreeAt]
   exact sum_flatMap_degreeAt_add_length f
@@ -180,8 +191,8 @@ theorem sum_degrees_add_length (f : PlaneForest α) : (degrees f).sum + f.length
 @[simp] theorem degrees_eq_nil_iff {f : PlaneForest α} : degrees f = [] ↔ f = [] := by
   cases f <;> simp [PlaneTree.degrees_ne_nil]
 
-/-- The word of a forest whose first tree has the children `ts` is the number of children of
-its root followed by the word of the forest `ts ++ f`. -/
+/-- The word of a forest whose first tree has the children {lean}`ts` is the number of children of
+its root followed by the word of the forest {lean}`ts ++ f`. -/
 theorem degrees_node_cons (a : α) (ts f : PlaneForest α) :
     degrees (.node a ts :: f) = ts.length :: degrees (ts ++ f) := by
   simp
@@ -194,8 +205,9 @@ namespace List
 
 /-! ### The Łukasiewicz path -/
 
-/-- The Łukasiewicz path of a word `w = (k_1, …, k_n)` of natural numbers at time `j`: the integer
-`W_j = (k_1 - 1) + ⋯ + (k_j - 1)`, with `W_0 = 0`; for `j ≥ n` it is the final value `W_n`. -/
+/-- The Łukasiewicz path of a word $`w = (k_1, \ldots, k_n)` of natural numbers at time {lean}`j`:
+the integer $`W_j = (k_1 - 1) + \cdots + (k_j - 1)`, with $`W_0 = 0`; for $`j \ge n` it is the final
+value $`W_n`. -/
 def lukasiewiczPath (w : List ℕ) (j : ℕ) : ℤ :=
   ((w.take j).map fun k : ℕ ↦ (k : ℤ) - 1).sum
 
@@ -213,7 +225,7 @@ theorem lukasiewiczPath_def (w : List ℕ) (j : ℕ) :
     (k :: w).lukasiewiczPath (j + 1) = (k : ℤ) - 1 + w.lukasiewiczPath j := by
   simp [lukasiewiczPath_def]
 
-/-- The path moves by `k_{j+1} - 1` from time `j` to time `j + 1`. -/
+/-- The path moves by $`k_{j+1} - 1` from time {lean}`j` to time $`j + 1`. -/
 theorem lukasiewiczPath_succ {w : List ℕ} {j : ℕ} (hj : j < w.length) :
     w.lukasiewiczPath (j + 1) = w.lukasiewiczPath j + ((w[j] : ℤ) - 1) := by
   simp only [lukasiewiczPath_def, take_add_one]
@@ -229,33 +241,34 @@ theorem lukasiewiczPath_length (w : List ℕ) :
     push_cast [sum_cons]
     omega
 
-/-- After time `w.length` the path stays at its final value. -/
+/-- After time {lean}`w.length` the path stays at its final value. -/
 theorem lukasiewiczPath_of_length_le {w : List ℕ} {j : ℕ} (hj : w.length ≤ j) :
     w.lukasiewiczPath j = w.lukasiewiczPath w.length := by
   simp [lukasiewiczPath_def, List.take_of_length_le hj]
 
-/-- Up to time `u.length`, the path of `u ++ v` is that of `u`. -/
+/-- Up to time {lean}`u.length`, the path of $`u ++ v` is that of {lean}`u`. -/
 theorem lukasiewiczPath_append_of_le_length {u v : List ℕ} {j : ℕ} (hj : j ≤ u.length) :
     (u ++ v).lukasiewiczPath j = u.lukasiewiczPath j := by
   simp [lukasiewiczPath_def, List.take_append_of_le_length hj]
 
-/-- After time `u.length`, the path of `u ++ v` is the final value of the path of `u` plus the
-path of `v`. -/
+/-- After time {lean}`u.length`, the path of $`u ++ v` is the final value of the path of {lean}`u`
+plus the path of {lean}`v`. -/
 theorem lukasiewiczPath_length_add_append (u v : List ℕ) (j : ℕ) :
     (u ++ v).lukasiewiczPath (u.length + j) = u.lukasiewiczPath u.length + v.lukasiewiczPath j := by
   simp [lukasiewiczPath_def, List.take_length_add_append]
 
-/-- For all `m` and `j`, the path at time `m + j` is the path at time `m` plus the path of the
-suffix starting at `m`, evaluated at time `j`. If `m ≥ w.length`, both sides stabilize because
-the suffix is empty. -/
+/-- For all {lean}`m` and {lean}`j`, the path at time $`m + j` is the path at time {lean}`m` plus
+the path of the suffix starting at {lean}`m`, evaluated at time {lean}`j`. If {lean}`m ≥ w.length`,
+both sides stabilize because the suffix is empty. -/
 theorem lukasiewiczPath_add_eq_drop (w : List ℕ) (m j : ℕ) :
     w.lukasiewiczPath (m + j) = w.lukasiewiczPath m + (w.drop m).lukasiewiczPath j := by
   simp only [lukasiewiczPath_def, List.take_add, List.map_append, List.sum_append]
 
 /-! ### Forest codes -/
 
-/-- A word `w` is a forest code for `r` when its Łukasiewicz path stays above `-r` before time
-`w.length` and equals `-r` at time `w.length`, the first passage of the path at `-r`. -/
+/-- A word {lean}`w` is a forest code for {lean}`r` when its Łukasiewicz path stays above $`-r`
+before time {lean}`w.length` and equals $`-r` at time {lean}`w.length`, the first passage of the
+path at $`-r`. -/
 def IsForestCode (w : List ℕ) (r : ℕ) : Prop :=
   (∀ j < w.length, -(r : ℤ) < w.lukasiewiczPath j) ∧ w.lukasiewiczPath w.length = -r
 
@@ -271,14 +284,15 @@ instance (w : List ℕ) (r : ℕ) : Decidable (w.IsForestCode r) :=
 @[simp] theorem isForestCode_nil_iff {r : ℕ} : ([] : List ℕ).IsForestCode r ↔ r = 0 := by
   simp [isForestCode_iff, eq_comm]
 
-/-- A nonempty word is no forest code for `0`: its path starts at `0 = -0`. -/
+/-- A nonempty word is no forest code for $`0`: its path starts at $`0 = -0`. -/
 @[simp] theorem not_isForestCode_cons_zero (k : ℕ) (w : List ℕ) : ¬(k :: w).IsForestCode 0 := by
   rw [isForestCode_iff]
   rintro ⟨h, -⟩
   simpa using h 0 (by simp)
 
-/-- A word starting with `k` is a forest code for `r + 1` exactly when the rest of the word is a
-forest code for `r + k`: the first root contributes `k` trees to the remaining forest. -/
+/-- A word starting with {lean}`k` is a forest code for $`r + 1` exactly when the rest of the word
+is a forest code for $`r + k`: the first root contributes {lean}`k` trees to the remaining forest.
+-/
 @[simp] theorem isForestCode_cons_succ_iff {k r : ℕ} {w : List ℕ} :
     (k :: w).IsForestCode (r + 1) ↔ w.IsForestCode (r + k) := by
   simp only [isForestCode_iff, length_cons, lukasiewiczPath_cons_succ]
@@ -297,14 +311,15 @@ forest code for `r + k`: the first root contributes `k` trees to the remaining f
       rw [lukasiewiczPath_cons_succ]
       omega
 
-/-- In a forest code for `r`, the letters add up to the length of the word minus `r`. -/
+/-- In a forest code for {lean}`r`, the letters add up to the length of the word minus {lean}`r`. -/
 theorem IsForestCode.sum_add_eq_length {w : List ℕ} {r : ℕ} (h : w.IsForestCode r) :
     w.sum + r = w.length := by
   have := (isForestCode_iff.1 h).2
   rw [lukasiewiczPath_length] at this
   omega
 
-/-- A forest code for `r` followed by a forest code for `s` is a forest code for `r + s`. -/
+/-- A forest code for {lean}`r` followed by a forest code for {lean}`s` is a forest code for
+$`r + s`. -/
 theorem IsForestCode.append {u v : List ℕ} {r s : ℕ} (hu : u.IsForestCode r)
     (hv : v.IsForestCode s) : (u ++ v).IsForestCode (r + s) := by
   rw [isForestCode_iff] at hu hv ⊢
@@ -322,8 +337,8 @@ theorem IsForestCode.append {u v : List ℕ} {r s : ℕ} (hu : u.IsForestCode r)
 
 /-! ### The cycle lemma -/
 
-/-- Up to time `w.length`, the path at time `j` is the sum of the steps `w.getD i 0 - 1` over the
-indices `i < j`. -/
+/-- Up to time {lean}`w.length`, the path at time {lean}`j` is the sum of the steps
+$`\operatorname{getD}(w, i, 0) - 1` over the indices $`i < j`. -/
 theorem lukasiewiczPath_eq_sum_range {w : List ℕ} {j : ℕ} (hj : j ≤ w.length) :
     w.lukasiewiczPath j = ∑ i ∈ Finset.range j, ((w.getD i 0 : ℤ) - 1) := by
   induction j with
@@ -331,9 +346,9 @@ theorem lukasiewiczPath_eq_sum_range {w : List ℕ} {j : ℕ} (hj : j ≤ w.leng
   | succ j ih =>
     rw [lukasiewiczPath_succ hj, ih (by omega), Finset.sum_range_succ, getD_eq_getElem _ _ hj]
 
-/-- Up to time `w.length`, the path of the rotation `w.rotate i` at time `s` is the sum of the
-steps `w.getD m 0 - 1` of `w` over the indices `m = (i + j) % w.length` for `j < s`, read
-cyclically from `i`. -/
+/-- Up to time {lean}`w.length`, the path of the rotation {lean}`w.rotate i` at time {lean}`s` is
+the sum of the steps $`\operatorname{getD}(w, m, 0) - 1` of {lean}`w` over the indices
+$`m = (i + j) \bmod \operatorname{length}(w)` for $`j < s`, read cyclically from {lean}`i`. -/
 theorem lukasiewiczPath_rotate_eq_sum {w : List ℕ} {i s : ℕ} (hs : s ≤ w.length) :
     (w.rotate i).lukasiewiczPath s =
       ∑ j ∈ Finset.range s, ((w.getD ((i + j) % w.length) 0 : ℤ) - 1) := by
@@ -343,10 +358,10 @@ theorem lukasiewiczPath_rotate_eq_sum {w : List ℕ} {i s : ℕ} (hs : s ≤ w.l
   rw [getD_eq_getElem _ _ (by rwa [length_rotate]), getElem_rotate, Nat.add_comm j,
     getD_eq_getElem _ _ (Nat.mod_lt _ (by omega))]
 
-/-- Suppose `m ≤ w.length` and `k ≤ w.length`. For `k ≤ w.length - m`, the path of
-`w.rotate m` at time `k` equals `w.lukasiewiczPath (m + k) - w.lukasiewiczPath m`.
-For `w.length - m < k`, it equals the final value of the original path minus its value
-at `m`, plus its value at `k - (w.length - m)`. -/
+/-- Suppose {lean}`m ≤ w.length` and {lean}`k ≤ w.length`. For {lean}`k ≤ w.length - m`, the path of
+{lean}`w.rotate m` at time {lean}`k` equals {lean}`w.lukasiewiczPath (m + k) - w.lukasiewiczPath m`.
+For {lean}`w.length - m < k`, it equals the final value of the original path minus its value
+at {lean}`m`, plus its value at {lean}`k - (w.length - m)`. -/
 theorem lukasiewiczPath_rotate_of_le {w : List ℕ} {m k : ℕ}
     (hm : m ≤ w.length) (hk : k ≤ w.length) :
     (w.rotate m).lukasiewiczPath k = if k ≤ w.length - m then
@@ -367,10 +382,11 @@ theorem lukasiewiczPath_rotate_of_le {w : List ℕ} {m k : ℕ}
     rw [heq] at hrot
     omega
 
-/-- **The cycle lemma.** If a word `w` satisfies `w.sum + r = w.length`, exactly `r` of the
-indices `i < w.length` make the rotation `w.rotate i` a forest code for `r`. The count is of
-indices, not of distinct rotated words. For `r = 0` both sides vanish: a nonempty word is no
-forest code for `0`. -/
+/-- *The cycle lemma.* If a word {lean}`w` satisfies {lean}`w.sum + r = w.length`, exactly {lean}`r`
+of the indices {forward_lean (ns := List)}`i < (w : List ℕ).length` make the rotation
+{forward_lean (ns := List)}`(w : List ℕ).rotate i` a forest code for {lean}`r`. The count is of
+indices, not of distinct rotated words. For $`r = 0` both sides vanish: a nonempty word is no forest
+code for $`0`. -/
 theorem card_filter_isForestCode_rotate {w : List ℕ} {r : ℕ} (hw : w.sum + r = w.length) :
     ((Finset.range w.length).filter fun i ↦ (w.rotate i).IsForestCode r).card = r := by
   -- Every rotation has the sum of `w`, so its path ends at `-r`.
@@ -400,7 +416,7 @@ variable {α : Type*}
 
 namespace PlaneForest
 
-/-- The word of a forest of `r` trees is a forest code for `r`. -/
+/-- The word of a forest of $`r` trees is a forest code for $`r`. -/
 theorem isForestCode_degrees (f : PlaneForest α) : (degrees f).IsForestCode f.length := by
   induction hn : f.size using Nat.strong_induction_on generalizing f with
   | _ n ih =>
@@ -410,22 +426,24 @@ theorem isForestCode_degrees (f : PlaneForest α) : (degrees f).IsForestCode f.l
       rw [degrees_node_cons, List.length_cons, List.isForestCode_cons_succ_iff]
       rwa [List.length_append, add_comm] at this
 
-/-- The word of a forest is the word of its first `i` trees followed by the word of the others. -/
+/-- The word of a forest is the word of its first {lean}`i` trees followed by the word of the
+others. -/
 theorem degrees_eq_take_append_drop (f : PlaneForest α) (i : ℕ) :
     degrees f = degrees (f.take i) ++ degrees (f.drop i) := by
   rw [← degrees_append, List.take_append_drop]
 
-/-- In the Łukasiewicz path of the word of a forest, the first `i` trees end at the time
-`(f.take i).size`, where the path equals `-i`. -/
+/-- In the Łukasiewicz path of the word of a forest, the first {lean}`i` trees end at the time
+{lean}`TauCeti.PlaneForest.size (f.take i)`, where the path equals $`-i`. -/
 theorem lukasiewiczPath_degrees_size_take (f : PlaneForest α) {i : ℕ} (hi : i ≤ f.length) :
     (degrees f).lukasiewiczPath (size (f.take i)) = -i := by
   have h := (List.isForestCode_iff.1 (isForestCode_degrees (f.take i))).2
   rw [degrees_eq_take_append_drop f i, List.lukasiewiczPath_append_of_le_length (by simp),
     ← length_degrees, h, List.length_take_of_le hi]
 
-/-- Before the end of its first `i` trees, the Łukasiewicz path of the word of a forest stays
-above `-i`. Together with `PlaneForest.lukasiewiczPath_degrees_size_take`, for `i ≤ f.length` the
-path first reaches `-i` at the time `(f.take i).size`. -/
+/-- Before the end of its first {lean}`i` trees, the Łukasiewicz path of the word of a forest stays
+above $`-i`. Together with {name}`PlaneForest.lukasiewiczPath_degrees_size_take`, for
+{lean}`i ≤ f.length` the path first reaches $`-i` at the time
+{lean}`TauCeti.PlaneForest.size (f.take i)`. -/
 theorem neg_lt_lukasiewiczPath_degrees (f : PlaneForest α) {i j : ℕ}
     (hj : j < size (f.take i)) : -(i : ℤ) < (degrees f).lukasiewiczPath j := by
   have h := (List.isForestCode_iff.1 (isForestCode_degrees (f.take i))).1 j (by simpa using hj)
@@ -435,8 +453,8 @@ theorem neg_lt_lukasiewiczPath_degrees (f : PlaneForest α) {i j : ℕ}
 
 end PlaneForest
 
-/-- The word of a tree is a forest code for `1`: its Łukasiewicz path stays nonnegative before
-time `t.size` and equals `-1` at time `t.size`. -/
+/-- The word of a tree is a forest code for $`1`: its Łukasiewicz path stays nonnegative before
+time {lean}`t.size` and equals $`-1` at time {lean}`t.size`. -/
 theorem PlaneTree.isForestCode_degrees (t : PlaneTree α) : t.degrees.IsForestCode 1 := by
   simpa using PlaneForest.isForestCode_degrees [t]
 
@@ -446,7 +464,7 @@ section
 
 open Finset
 
-/-- The Łukasiewicz walk after reading the first `k` offspring counts of `x`. -/
+/-- The Łukasiewicz walk after reading the first {lean}`k` offspring counts of {lean}`x`. -/
 def forestWalk (x : ℕ → ℕ) (k : ℕ) : ℤ :=
   ((List.range k).map x).lukasiewiczPath k
 
@@ -468,7 +486,8 @@ theorem forestWalk_succ (x : ℕ → ℕ) (k : ℕ) :
     forestWalk x (k + 1) = forestWalk x k + ((x k : ℤ) - 1) := by
   simp only [forestWalk_eq_sum, sum_range_succ]
 
-/-- Reading a word starting at index `i` adds its Łukasiewicz path to the walk at `i`. -/
+/-- Reading a word starting at index {lean}`i` adds its Łukasiewicz path to the walk at {lean}`i`.
+-/
 theorem forestWalk_add_eq_lukasiewiczPath {x : ℕ → ℕ} {i k : ℕ} {w : List ℕ}
     (hx : ∀ j < k, x (i + j) = w.getD j 0) (hk : k ≤ w.length) :
     forestWalk x (i + k) = forestWalk x i + w.lukasiewiczPath k := by
@@ -476,7 +495,8 @@ theorem forestWalk_add_eq_lukasiewiczPath {x : ℕ → ℕ} {i k : ℕ} {w : Lis
   congr 1
   exact sum_congr rfl fun j hj ↦ by rw [hx j (mem_range.mp hj)]
 
-/-- A tree word starting at `i` ends at the first strict descent below the walk at `i`. -/
+/-- A tree word starting at {lean}`i` ends at the first strict descent below the walk at {lean}`i`.
+-/
 theorem forestWalk_of_tree_degrees {x : ℕ → ℕ} {i : ℕ} {t : PlaneTree α}
     (hx : ∀ j < t.size, x (i + j) = t.degrees.getD j 0) :
     (∀ k, i ≤ k → k < i + t.size → forestWalk x i ≤ forestWalk x k) ∧
@@ -494,8 +514,8 @@ theorem forestWalk_of_tree_degrees {x : ℕ → ℕ} {i : ℕ} {t : PlaneTree α
   · rw [forestWalk_add_eq_lukasiewiczPath hx (by simp), hend]
     omega
 
-/-- The height of vertex `k` in depth-first order. An earlier vertex `j` is an ancestor
-exactly when the walk stays at or above its value at `j` through time `k`. -/
+/-- The height of vertex {lean}`k` in depth-first order. An earlier vertex $`j` is an ancestor
+exactly when the walk stays at or above its value at $`j` through time {lean}`k`. -/
 def forestHeight (x : ℕ → ℕ) (k : ℕ) : ℕ :=
   ((range k).filter fun j ↦ ∀ l ∈ Icc j k, forestWalk x j ≤ forestWalk x l).card
 
@@ -503,8 +523,8 @@ theorem forestHeight_def (x : ℕ → ℕ) (k : ℕ) :
     forestHeight x k =
       ((range k).filter fun j ↦ ∀ l ∈ Icc j k, forestWalk x j ≤ forestWalk x l).card := (rfl)
 
-/-- On any word agreeing with the first `k` letters, the forest height is the backward
-weak-record count of the finite Łukasiewicz path through time `k`. -/
+/-- On any word agreeing with the first {lean}`k` letters, the forest height is the backward
+weak-record count of the finite Łukasiewicz path through time {lean}`k`. -/
 theorem forestHeight_eq_card_filter_lukasiewiczPath {x : ℕ → ℕ} {k : ℕ} {w : List ℕ}
     (hx : ∀ j < k, x j = w.getD j 0) (hk : k ≤ w.length) :
     forestHeight x k =
@@ -556,9 +576,9 @@ end
 /-! ### Decoding -/
 
 /-- The unlabelled plane forest decoded from a word of numbers of children: the empty word decodes
-to the empty forest, and `k :: w` to the tree whose root has the first `k` trees of the forest
-decoded from `w` as children, followed by the remaining trees of that forest. On forest codes
-this inverts `PlaneForest.degrees`. -/
+to the empty forest, and $`k :: w` to the tree whose root has the first $`k` trees of the forest
+decoded from $`w` as children, followed by the remaining trees of that forest. On forest codes
+this inverts {name}`PlaneForest.degrees`. -/
 def _root_.List.toPlaneForest : List ℕ → PlaneForest Unit
   | [] => []
   | k :: w => .node () (w.toPlaneForest.take k) :: w.toPlaneForest.drop k
@@ -588,7 +608,8 @@ theorem degrees_injective : Function.Injective (degrees : PlaneForest Unit → L
 
 end PlaneForest
 
-/-- The decoder applied to a forest code for `r` gives a forest of `r` trees with that word. -/
+/-- The decoder applied to a forest code for {lean}`r` gives a forest of {lean}`r` trees with that
+word. -/
 private theorem degrees_toPlaneForest_and_length_toPlaneForest {w : List ℕ} {r : ℕ}
     (h : w.IsForestCode r) :
     PlaneForest.degrees w.toPlaneForest = w ∧ w.toPlaneForest.length = r := by
@@ -607,16 +628,16 @@ theorem _root_.List.IsForestCode.degrees_toPlaneForest {w : List ℕ} {r : ℕ}
     (h : w.IsForestCode r) : PlaneForest.degrees w.toPlaneForest = w :=
   (degrees_toPlaneForest_and_length_toPlaneForest h).1
 
-/-- The decoder applied to a forest code for `r` gives a forest of `r` trees. -/
+/-- The decoder applied to a forest code for {lean}`r` gives a forest of {lean}`r` trees. -/
 theorem _root_.List.IsForestCode.length_toPlaneForest {w : List ℕ} {r : ℕ}
     (h : w.IsForestCode r) : w.toPlaneForest.length = r :=
   (degrees_toPlaneForest_and_length_toPlaneForest h).2
 
 /-! ### The coding theorem -/
 
-/-- **The Łukasiewicz coding of plane forests.** A word is a forest code for `r` exactly when it is
-the word of numbers of children, in depth-first order, of a unique unlabelled plane forest of `r`
-trees. -/
+/-- *The Łukasiewicz coding of plane forests.* A word is a forest code for {lean}`r` exactly when it
+is the word of numbers of children, in depth-first order, of a unique unlabelled plane forest of
+{lean}`r` trees. -/
 theorem _root_.List.isForestCode_iff_existsUnique {w : List ℕ} {r : ℕ} :
     w.IsForestCode r ↔ ∃! f : PlaneForest Unit, f.length = r ∧ PlaneForest.degrees f = w := by
   constructor
@@ -627,8 +648,8 @@ theorem _root_.List.isForestCode_iff_existsUnique {w : List ℕ} {r : ℕ} :
   · rintro ⟨f, ⟨rfl, rfl⟩, -⟩
     exact f.isForestCode_degrees
 
-/-- A word is a forest code for `r + s` exactly when it is a forest code for `r` followed by a
-forest code for `s`. -/
+/-- A word is a forest code for $`r + s` exactly when it is a forest code for {lean}`r` followed by
+a forest code for {lean}`s`. -/
 theorem _root_.List.isForestCode_add_iff {w : List ℕ} {r s : ℕ} :
     w.IsForestCode (r + s) ↔ ∃ u v, w = u ++ v ∧ u.IsForestCode r ∧ v.IsForestCode s := by
   constructor
@@ -654,7 +675,7 @@ theorem degrees_injective : Function.Injective (degrees : PlaneTree Unit → Lis
 instance : Countable (PlaneTree Unit) :=
   Function.Injective.countable PlaneTree.degrees_injective
 
-/-- The words of unlabelled plane trees are exactly the forest codes for `1`. -/
+/-- The words of unlabelled plane trees are exactly the forest codes for $`1`. -/
 theorem range_degrees : Set.range (degrees : PlaneTree Unit → List ℕ) = {w | w.IsForestCode 1} := by
   ext w
   refine ⟨?_, fun h ↦ ?_⟩

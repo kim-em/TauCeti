@@ -10,42 +10,50 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 public import Mathlib.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite tree of maximum degree two is a path graph
 
 A finite connected graph in which every vertex has at most two neighbours is a path or a cycle, and
 acyclicity leaves the path. This file proves that identification in the form a consumer wants: a
-finite tree of maximum degree two is isomorphic to Mathlib's `SimpleGraph.pathGraph` on as many
-vertices as it has, so its vertices can be numbered `0, …, n - 1` with two of them adjacent exactly
-when their numbers are consecutive.
+finite tree of maximum degree two is isomorphic to Mathlib's {name}`SimpleGraph.pathGraph` on as
+many vertices as it has, so its vertices can be numbered $`0, \ldots, n - 1` with two of them
+adjacent exactly when their numbers are consecutive.
 
-The proof takes a path `p` of greatest length in the graph, which Mathlib's
-`SimpleGraph.exists_isPath_forall_isPath_length_le_length` supplies. Every neighbour of a vertex of
-`p` again lies on `p`: at an interior vertex because the two neighbours along `p` already exhaust
-the degree bound, and at an endpoint because a neighbour off `p` could be prepended, contradicting
-maximality. The vertices of `p` therefore admit no boundary edge, so connectedness makes them all of
-the vertices, and a count of edges finishes the argument: a tree has one edge fewer than it has
-vertices, `p` already supplies that many distinct edges, and so every edge of the graph is an edge
-of `p`. The subgraph spanned by `p` is therefore all of `G`, and Mathlib's
-`SimpleGraph.Walk.IsPath.pathGraphIsoToSubgraph` identifies it with a path graph.
+The proof takes a path $`p` of greatest length in the graph, which Mathlib's
+{name (scope := "Mathlib.Combinatorics.SimpleGraph.Paths")}`SimpleGraph.exists_isPath_forall_isPath_length_le_length`
+supplies. Every neighbour of a vertex of $`p` again lies on $`p`: at an interior vertex because the
+two neighbours along $`p` already exhaust the degree bound, and at an endpoint because a neighbour
+off $`p` could be prepended, contradicting maximality. The vertices of $`p` therefore admit no
+boundary edge, so connectedness makes them all of the vertices, and a count of edges finishes the
+argument: a tree has one edge fewer than it has vertices, $`p` already supplies that many distinct
+edges, and so every edge of the graph is an edge of $`p`. The subgraph spanned by $`p` is therefore
+all of $`G`, and Mathlib's {name}`SimpleGraph.Walk.IsPath.pathGraphIsoToSubgraph` identifies it with
+a path graph.
 
 ## Main results
 
-* `SimpleGraph.neighborFinset_pathGraph`, `SimpleGraph.prod_neighborFinset_pathGraph`,
-  `SimpleGraph.sum_neighborFinset_pathGraph`, `SimpleGraph.degree_pathGraph`: the neighbour finset
-  of a vertex of `pathGraph n`, products or sums over it, and its degree.
-* `SimpleGraph.reachable_induce_pathGraph`: two vertices of an induced subgraph of a path graph
-  are reachable when the whole interval between them lies in the vertex set.
-* `SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`: a finite tree of maximum degree two
-  is isomorphic to the path graph on its vertices.
-* `SimpleGraph.Iso.adj_iff_of_pathGraph`: adjacency read through such a numbering is
+* {forward}`SimpleGraph.neighborFinset_pathGraph`,
+  {forward}`SimpleGraph.prod_neighborFinset_pathGraph`,
+  {forward}`SimpleGraph.sum_neighborFinset_pathGraph`, {forward}`SimpleGraph.degree_pathGraph`: the
+  neighbour finset of a vertex of
+  {forward_lean (ns := SimpleGraph.neighborFinset_pathGraph._proof_1)}`pathGraph n`, products or
+  sums over it, and its degree.
+* {forward}`SimpleGraph.reachable_induce_pathGraph`: two vertices of an induced subgraph of a path
+  graph are reachable when the whole interval between them lies in the vertex set.
+* {forward}`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`: a finite tree of maximum
+  degree two is isomorphic to the path graph on its vertices.
+* {forward}`SimpleGraph.Iso.adj_iff_of_pathGraph`: adjacency read through such a numbering is
   consecutiveness of the numbers.
-* `TauCeti.pathGraphRevIso`: the reversal automorphism of a path graph, which reverses a numbering.
+* {forward}`TauCeti.pathGraphRevIso`: the reversal automorphism of a path graph, which reverses a
+  numbering.
 
 ## References
 
-The argument is the standard one; see R. Diestel, *Graph Theory*, 5th ed., Ch. 1.5, for trees and
+The argument is the standard one; see R. Diestel, _Graph Theory_, 5th ed., Ch. 1.5, for trees and
 their edge count.
 -/
 
@@ -57,8 +65,8 @@ open SimpleGraph
 
 /-! ## Reversing a path graph -/
 
-/-- **Reversal is an automorphism of a path graph.** Composing with it reverses a numbering of a
-graph as a path. The body is exported unexposed, so `pathGraphRevIso_apply` is the interface an
+/-- *Reversal is an automorphism of a path graph.* Composing with it reverses a numbering of a graph
+as a path. The body is exported unexposed, so {forward}`pathGraphRevIso_apply` is the interface an
 importing module computes with. -/
 def pathGraphRevIso (n : ℕ) : pathGraph n ≃g pathGraph n where
   toEquiv := Fin.revPerm
@@ -75,8 +83,8 @@ namespace SimpleGraph
 
 /-! ## Neighbours in a path graph -/
 
-/-- **Neighbours of a vertex in a path graph**: `v` is joined to `v - 1` when `0 < v` and to
-`v + 1` when `v + 1 < n`. -/
+/-- *Neighbours of a vertex in a path graph*: {lean}`v` is joined to $`v - 1` when $`0 < v` and to
+$`v + 1` when $`v + 1 < n`. -/
 theorem neighborFinset_pathGraph {n : ℕ} (v : Fin n) [Fintype ((pathGraph n).neighborSet v)] :
     (pathGraph n).neighborFinset v =
       (if h : 0 < (v : ℕ) then {⟨(v : ℕ) - 1, by omega⟩} else ∅) ∪
@@ -85,12 +93,12 @@ theorem neighborFinset_pathGraph {n : ℕ} (v : Fin n) [Fintype ((pathGraph n).n
   simp only [mem_neighborFinset, pathGraph_adj, Finset.mem_union]
   split_ifs <;> simp [Fin.ext_iff] <;> omega
 
-/-- **Product over the neighbours of a vertex in a path graph**: the product over the neighbours of
-`v` in `pathGraph n` splits into the predecessor factor (when `0 < v`) and the successor factor
-(when `v + 1 < n`). -/
-@[to_additive /-- **Sum over the neighbours of a vertex in a path graph**: the sum over the
-neighbours of `v` in `pathGraph n` splits into the predecessor term (when `0 < v`) and the
-successor term (when `v + 1 < n`). -/]
+/-- *Product over the neighbours of a vertex in a path graph*: the product over the neighbours of
+{lean}`v` in {lean}`pathGraph n` splits into the predecessor factor (when $`0 < v`) and the
+successor factor (when $`v + 1 < n`). -/
+@[to_additive /-- *Sum over the neighbours of a vertex in a path graph*: the sum over the neighbours
+of {lean}`v` in {lean}`pathGraph n` splits into the predecessor term (when $`0 < v`) and the
+successor term (when $`v + 1 < n`). -/]
 theorem prod_neighborFinset_pathGraph {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin n → M)
     (v : Fin n) [Fintype ((pathGraph n).neighborSet v)] :
     ∏ u ∈ (pathGraph n).neighborFinset v, f u =
@@ -100,8 +108,8 @@ theorem prod_neighborFinset_pathGraph {M : Type*} [CommMonoid M] {n : ℕ} (f : 
   · congr 1 <;> split_ifs <;> simp
   · split_ifs <;> simp [Fin.ext_iff]
 
-/-- **Degree of a vertex in a path graph**: one for the predecessor (when `0 < v`) plus one for
-the successor (when `v + 1 < n`). -/
+/-- *Degree of a vertex in a path graph*: one for the predecessor (when $`0 < v`) plus one for
+the successor (when $`v + 1 < n`). -/
 theorem degree_pathGraph {n : ℕ} (v : Fin n) [Fintype ((pathGraph n).neighborSet v)] :
     (pathGraph n).degree v =
       (if 0 < (v : ℕ) then 1 else 0) + (if (v : ℕ) + 1 < n then 1 else 0) := by
@@ -110,8 +118,8 @@ theorem degree_pathGraph {n : ℕ} (v : Fin n) [Fintype ((pathGraph n).neighborS
 
 /-! ## Reachability in induced subgraphs of a path graph -/
 
-/-- Walking right along the path from `a` to `m` stays inside an induced subgraph when every
-intermediate vertex lies in its vertex set. -/
+/-- Walking right along the path from {lean}`a` to {lean}`m` stays inside an induced subgraph when
+every intermediate vertex lies in its vertex set. -/
 private lemma reachable_induce_pathGraph_of_le {n : ℕ} {D : Set (Fin n)} {a : Fin n}
     (ha : a ∈ D) :
     ∀ (m : ℕ) (ham : (a : ℕ) ≤ m) (hm : m < n)
@@ -133,9 +141,9 @@ private lemma reachable_induce_pathGraph_of_le {n : ℕ} {D : Set (Fin n)} {a : 
       exact Or.inl (by simp)
     exact hstep.trans hadj.reachable
 
-/-- **Reachability in an induced subgraph of a path graph**: if the whole interval between two
-vertices `a` and `b` of `pathGraph n` lies in `D`, then `a` and `b` are reachable in the induced
-subgraph on `D`, by walking along the path. -/
+/-- *Reachability in an induced subgraph of a path graph*: if the whole interval between two
+vertices {lean}`a` and {lean}`b` of {lean}`pathGraph n` lies in {lean}`D`, then {lean}`a` and
+{lean}`b` are reachable in the induced subgraph on {lean}`D`, by walking along the path. -/
 theorem reachable_induce_pathGraph {n : ℕ} {D : Set (Fin n)} {a b : Fin n}
     (ha : a ∈ D) (hb : b ∈ D) (hseg : Set.uIcc a b ⊆ D) :
     ((pathGraph n).induce D).Reachable ⟨a, ha⟩ ⟨b, hb⟩ := by
@@ -146,9 +154,9 @@ theorem reachable_induce_pathGraph {n : ℕ} {D : Set (Fin n)} {a b : Fin n}
   · exact (reachable_induce_pathGraph_of_le hb (a : ℕ) hab a.isLt
       (fun k hk1 hk2 hk => hseg (Set.mem_uIcc.2 (Or.inr ⟨hk1, hk2⟩)))).symm
 
-/-- **An order-connected induced subgraph of a path graph is connected**: a nonempty
-`OrdConnected` set of vertices of `pathGraph n` induces a connected subgraph, since
-the whole interval between any two of its vertices lies in the set. -/
+/-- *An order-connected induced subgraph of a path graph is connected*: a nonempty
+{name (full := Set.OrdConnected)}`OrdConnected` set of vertices of {lean}`pathGraph n` induces a
+connected subgraph, since the whole interval between any two of its vertices lies in the set. -/
 theorem connected_induce_pathGraph_of_ordConnected {n : ℕ} {D : Set (Fin n)}
     (hD : D.OrdConnected) (hne : D.Nonempty) :
     ((pathGraph n).induce D).Connected := by
@@ -165,7 +173,7 @@ variable {V : Type*} {G : SimpleGraph V}
 
 /-! ## Numbering a graph as a path -/
 
-/-- **Adjacency read through a numbering of a graph as a path**: two vertices are adjacent exactly
+/-- *Adjacency read through a numbering of a graph as a path*: two vertices are adjacent exactly
 when their numbers are consecutive. -/
 theorem Iso.adj_iff_of_pathGraph {n : ℕ} (f : G ≃g pathGraph n) (i j : V) :
     G.Adj i j ↔ (f i : ℕ) + 1 = (f j : ℕ) ∨ (f j : ℕ) + 1 = (f i : ℕ) := by
@@ -173,7 +181,7 @@ theorem Iso.adj_iff_of_pathGraph {n : ℕ} (f : G ≃g pathGraph n) (i j : V) :
 
 /-! ## A finite tree of maximum degree two -/
 
-/-- **A neighbour of the first vertex of a longest path lies on that path**: otherwise it could be
+/-- *A neighbour of the first vertex of a longest path lies on that path*: otherwise it could be
 prepended, and the path was not longest. -/
 private lemma mem_support_of_adj_start {u v x : V} {p : G.Walk u v} (hp : p.IsPath)
     (hmax : ∀ (a b : V) (q : G.Walk a b), q.IsPath → q.length ≤ p.length) (hadj : G.Adj x u) :
@@ -183,7 +191,7 @@ private lemma mem_support_of_adj_start {u v x : V} {p : G.Walk u v} (hp : p.IsPa
   rw [Walk.length_cons] at hle
   omega
 
-/-- **Every vertex of a connected graph of maximum degree two lies on a longest path.** An interior
+/-- *Every vertex of a connected graph of maximum degree two lies on a longest path.* An interior
 vertex of the path already has two neighbours on it, an endpoint has all of its neighbours on it by
 maximality, so the vertices of the path admit no boundary edge and connectedness forces them to be
 all of the vertices. -/
@@ -222,8 +230,8 @@ private lemma forall_mem_support_of_degree_le_two [G.LocallyFinite] (hconn : G.C
   have := hdeg a
   omega
 
-/-- **A finite tree of maximum degree two is a path graph.** Its vertices can be numbered
-`0, …, n - 1` so that two of them are adjacent exactly when their numbers are consecutive.
+/-- *A finite tree of maximum degree two is a path graph.* Its vertices can be numbered
+$`0, \ldots, n - 1` so that two of them are adjacent exactly when their numbers are consecutive.
 
 Both hypotheses are needed: a cycle graph is connected with every degree two and is not a path, and
 a star with three arms is a tree that is not one. -/

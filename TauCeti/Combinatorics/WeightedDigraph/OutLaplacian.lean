@@ -9,48 +9,53 @@ public import Mathlib.Combinatorics.SimpleGraph.LapMatrix
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.Stochastic
 import Mathlib.LinearAlgebra.Matrix.Adjugate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The out-degree Laplacian of a weighted digraph
 
-A weighted digraph on a finite vertex type `V` is a weight function `w : V → V → R`: `w u v` is
-the weight of the arcs from `u` to `v`, and `w v v` is the weight of the loops at `v`. Its
-out-degree Laplacian is the diagonal matrix of out-weights `∑ u, w v u` minus the matrix of
-weights. The loop weight `w v v` cancels on the diagonal, so the diagonal entry at `v` is
-`∑_(u ≠ v) w v u`, and every row sums to `0`. This is the matrix of the directed matrix-tree
-theorem: over a commutative ring, delete the row and the column of a vertex `r`; the determinant
-of the remaining matrix is the sum, over the spanning arborescences converging to `r`, of the
-products of the weights of their arcs. This file does not prove that theorem.
+A weighted digraph on a finite vertex type $`V` is a weight function $`w : V \to V \to R`:
+$`w(u, v)` is the weight of the arcs from $`u` to $`v`, and $`w(v, v)` is the weight of the loops at
+$`v`. Its out-degree Laplacian is the diagonal matrix of out-weights $`\sum_u w(v, u)` minus the
+matrix of weights. The loop weight $`w(v, v)` cancels on the diagonal, so the diagonal entry at $`v`
+is $`\sum_{u \ne v} w v u`, and every row sums to $`0`. This is the matrix of the directed
+matrix-tree theorem: over a commutative ring, delete the row and the column of a vertex $`r`; the
+determinant of the remaining matrix is the sum, over the spanning arborescences converging to $`r`,
+of the products of the weights of their arcs. This file does not prove that theorem.
 
 ## Main definitions
 
-* `TauCeti.outLaplacian`: the out-degree Laplacian `diagonal (fun v => ∑ u, w v u) - of w`.
+* {forward}`TauCeti.outLaplacian`: the out-degree Laplacian
+  $`\operatorname{diagonal}(v \mapsto \sum_u w(v, u)) - \operatorname{of}(w)`.
 
 ## Main results
 
-* `TauCeti.outLaplacian_apply_self`, `TauCeti.outLaplacian_apply_of_ne`: the entries.
-* `TauCeti.sum_outLaplacian_apply`, `TauCeti.outLaplacian_mulVec_one_eq_zero`: every row sums
-  to `0`.
-* `TauCeti.det_outLaplacian_eq_zero`: over a commutative ring the determinant is `0` when `V` is
-  nonempty.
-* `TauCeti.outLaplacian_eq_outLaplacian_iff`: two weight functions have the same Laplacian
+* {forward}`TauCeti.outLaplacian_apply_self`, {forward}`TauCeti.outLaplacian_apply_of_ne`: the
+  entries.
+* {forward}`TauCeti.sum_outLaplacian_apply`, {forward}`TauCeti.outLaplacian_mulVec_one_eq_zero`:
+  every row sums to $`0`.
+* {forward}`TauCeti.det_outLaplacian_eq_zero`: over a commutative ring the determinant is $`0` when
+  $`V` is nonempty.
+* {forward}`TauCeti.outLaplacian_eq_outLaplacian_iff`: two weight functions have the same Laplacian
   exactly when they agree off the diagonal, so the loop weights do not matter.
-* `TauCeti.transpose_outLaplacian_swap`: the transpose of the out-degree Laplacian of the
-  transposed weights `fun u v ↦ w v u` is the in-degree Laplacian
-  `diagonal (fun v => ∑ u, w u v) - of w` of `w`.
-* `TauCeti.outLaplacian_transpose_of_sum_eq_sum`: transposing balanced weights transposes
+* {forward}`TauCeti.transpose_outLaplacian_swap`: the transpose of the out-degree Laplacian of the
+  transposed weights $`(u, v) \mapsto w(v, u)` is the in-degree Laplacian
+  $`\operatorname{diagonal}(v \mapsto \sum_u w(u, v)) - \operatorname{of}(w)` of $`w`.
+* {forward}`TauCeti.outLaplacian_transpose_of_sum_eq_sum`: transposing balanced weights transposes
   their out-degree Laplacian.
-* `TauCeti.outLaplacian_of_mem_rowStochastic`: for a stochastic matrix `P` the Laplacian is
-  `1 - P`; `TauCeti.outLaplacian_of_sum_eq_zero`: for a matrix whose rows sum to `0` it is the
-  negative of the matrix.
-* `TauCeti.outLaplacian_mulVec_apply`, `TauCeti.vecMul_outLaplacian_apply`: the action on
-  column and row vectors.
-* `TauCeti.outLaplacian_adjMatrix`: for the adjacency matrix of a simple graph it is the
-  Laplacian `SimpleGraph.lapMatrix`.
+* {forward}`TauCeti.outLaplacian_of_mem_rowStochastic`: for a stochastic matrix $`P` the Laplacian
+  is $`1 - P`; {forward}`TauCeti.outLaplacian_of_sum_eq_zero`: for a matrix whose rows sum to $`0`
+  it is the negative of the matrix.
+* {forward}`TauCeti.outLaplacian_mulVec_apply`, {forward}`TauCeti.vecMul_outLaplacian_apply`: the
+  action on column and row vectors.
+* {forward}`TauCeti.outLaplacian_adjMatrix`: for the adjacency matrix of a simple graph it is the
+  Laplacian {name}`SimpleGraph.lapMatrix`.
 
 ## References
 
-* R. P. Stanley, *Topics in Algebraic Combinatorics*, author's draft, version of 1 February
+* R. P. Stanley, _Topics in Algebraic Combinatorics_, author's draft, version of 1 February
   2013, Chapter 10, Theorem 10.4, p. 193.
 -/
 
@@ -66,9 +71,9 @@ section AddCommGroup
 
 variable {R : Type*} [AddCommGroup R]
 
-/-- The out-degree Laplacian of a weight function `w : V → V → R`: the diagonal matrix of the
-out-weights `∑ u, w v u` minus the matrix of the weights. A loop weight `w v v` cancels on the
-diagonal. -/
+/-- The out-degree Laplacian of a weight function $`w : V \to V \to R`: the diagonal matrix of the
+out-weights $`\sum_u w(v, u)` minus the matrix of the weights. A loop weight $`w(v, v)` cancels on
+the diagonal. -/
 def outLaplacian (w : V → V → R) : Matrix V V R :=
   diagonal (fun v => ∑ u, w v u) - of w
 
@@ -77,14 +82,14 @@ theorem outLaplacian_def (w : V → V → R) :
     outLaplacian w = diagonal (fun v => ∑ u, w v u) - of w :=
   (rfl)
 
-/-- An entry of the out-degree Laplacian: the out-weight of `u` on the diagonal, minus the
-weight `w u v`. -/
+/-- An entry of the out-degree Laplacian: the out-weight of {lean}`u` on the diagonal, minus the
+weight {lean}`w u v`. -/
 theorem outLaplacian_apply (w : V → V → R) (u v : V) :
     outLaplacian w u v = (if u = v then ∑ x, w u x else 0) - w u v := by
   simp [outLaplacian, diagonal_apply]
 
-/-- The diagonal entry of the out-degree Laplacian at `v` is the total weight of the arcs from
-`v` to the other vertices. -/
+/-- The diagonal entry of the out-degree Laplacian at {lean}`v` is the total weight of the arcs from
+{lean}`v` to the other vertices. -/
 @[simp]
 theorem outLaplacian_apply_self (w : V → V → R) (v : V) :
     outLaplacian w v v = ∑ u ∈ univ.erase v, w v u := by
@@ -96,13 +101,13 @@ theorem outLaplacian_apply_of_ne (w : V → V → R) {u v : V} (h : u ≠ v) :
     outLaplacian w u v = -w u v := by
   simp [outLaplacian_apply, h]
 
-/-- Every row of the out-degree Laplacian sums to `0`. -/
+/-- Every row of the out-degree Laplacian sums to $`0`. -/
 @[simp]
 theorem sum_outLaplacian_apply (w : V → V → R) (v : V) : ∑ u, outLaplacian w v u = 0 := by
   simp [outLaplacian_apply, sum_sub_distrib]
 
 /-- Two weight functions have the same out-degree Laplacian exactly when they agree off the
-diagonal. In particular the loop weights `w v v` do not change the Laplacian. -/
+diagonal. In particular the loop weights $`w(v, v)` do not change the Laplacian. -/
 theorem outLaplacian_eq_outLaplacian_iff {w w' : V → V → R} :
     outLaplacian w = outLaplacian w' ↔ ∀ u v, u ≠ v → w u v = w' u v := by
   refine ⟨fun h u v huv => ?_, fun h => ?_⟩
@@ -113,9 +118,9 @@ theorem outLaplacian_eq_outLaplacian_iff {w w' : V → V → R} :
       exact sum_congr rfl fun x hx => h u x (ne_of_mem_erase hx).symm
     · simp [huv, h u v huv]
 
-/-- The transpose of the out-degree Laplacian of the transposed weights `fun u v ↦ w v u` is the
-in-degree Laplacian of `w`: the diagonal matrix of the in-weights `∑ u, w u v` minus the matrix
-of the weights. -/
+/-- The transpose of the out-degree Laplacian of the transposed weights {lean}`fun u v ↦ w v u` is
+the in-degree Laplacian of {lean}`w`: the diagonal matrix of the in-weights $`\sum_u w(u, v)` minus
+the matrix of the weights. -/
 theorem transpose_outLaplacian_swap (w : V → V → R) :
     (outLaplacian (fun u v ↦ w v u))ᵀ = diagonal (fun v => ∑ u, w u v) - of w := by
   ext u v
@@ -134,13 +139,13 @@ theorem outLaplacian_transpose_of_sum_eq_sum {w : V → V → R}
     simp [h]
   · simp [huv, Ne.symm huv]
 
-/-- For a weight function whose rows sum to `0`, such as the generator of a continuous-time
+/-- For a weight function whose rows sum to $`0`, such as the generator of a continuous-time
 Markov chain, the out-degree Laplacian is the negative of the matrix of weights. -/
 theorem outLaplacian_of_sum_eq_zero {w : V → V → R} (h : ∀ v, ∑ u, w v u = 0) :
     outLaplacian w = -of w := by
   simp [outLaplacian_def, h]
 
-/-- The out-degree Laplacian of the zero weight function is `0`. -/
+/-- The out-degree Laplacian of the zero weight function is $`0`. -/
 @[simp]
 theorem outLaplacian_zero : outLaplacian (0 : V → V → R) = 0 := by
   ext u v
@@ -182,19 +187,19 @@ end AddCommGroup
 
 section Ring
 
-/-- The out-degree Laplacian applied to a vector `x` at `v` is the weighted sum of the
-differences `x v - x u`. -/
+/-- The out-degree Laplacian applied to a vector {lean}`x` at {lean}`v` is the weighted sum of the
+differences $`x(v) - x(u)`. -/
 theorem outLaplacian_mulVec_apply {R : Type*} [NonUnitalNonAssocRing R] (w : V → V → R)
     (x : V → R) (v : V) : (outLaplacian w *ᵥ x) v = ∑ u, w v u * (x v - x u) := by
   simp [mulVec, dotProduct, outLaplacian_apply, sub_mul, ite_mul, mul_sub, sum_mul]
 
-/-- A row vector `x` times the out-degree Laplacian at `v` is the outflow `∑ u, x v * w v u`
-minus the inflow `∑ u, x u * w u v`. -/
+/-- A row vector {lean}`x` times the out-degree Laplacian at {lean}`v` is the outflow
+{lean}`∑ u, x v * w v u` minus the inflow {lean}`∑ u, x u * w u v`. -/
 theorem vecMul_outLaplacian_apply {R : Type*} [NonUnitalNonAssocRing R] (w : V → V → R)
     (x : V → R) (v : V) : (x ᵥ* outLaplacian w) v = ∑ u, (x v * w v u - x u * w u v) := by
   simp [vecMul, dotProduct, outLaplacian_apply, mul_sub, mul_ite, mul_sum, sum_sub_distrib]
 
-/-- The out-degree Laplacian sends the all-ones vector to `0`. -/
+/-- The out-degree Laplacian sends the all-ones vector to $`0`. -/
 @[simp]
 theorem outLaplacian_mulVec_one_eq_zero {R : Type*} [NonAssocRing R] (w : V → V → R) :
     outLaplacian w *ᵥ 1 = 0 := by
@@ -202,19 +207,19 @@ theorem outLaplacian_mulVec_one_eq_zero {R : Type*} [NonAssocRing R] (w : V → 
   simp [outLaplacian_mulVec_apply]
 
 /-- Over a commutative ring, the out-degree Laplacian on a nonempty vertex type has
-determinant `0`. -/
+determinant $`0`. -/
 @[simp]
 theorem det_outLaplacian_eq_zero {R : Type*} [CommRing R] [Nonempty V] (w : V → V → R) :
     (outLaplacian w).det = 0 :=
   det_eq_zero_of_mulVec_eq_zero_of_mem_nonZeroDivisors (outLaplacian_mulVec_one_eq_zero w)
     (i := Classical.arbitrary V) (one_mem _)
 
-/-- For a weight function whose rows sum to `1` the out-degree Laplacian is `1 - of w`. -/
+/-- For a weight function whose rows sum to $`1` the out-degree Laplacian is {lean}`1 - of w`. -/
 theorem outLaplacian_of_sum_eq_one {R : Type*} [AddCommGroupWithOne R] {w : V → V → R}
     (h : ∀ v, ∑ u, w v u = 1) : outLaplacian w = 1 - of w := by
   simp [outLaplacian_def, h, diagonal_one]
 
-/-- For a row-stochastic matrix `P` the out-degree Laplacian is `1 - P`. -/
+/-- For a row-stochastic matrix {lean}`P` the out-degree Laplacian is $`1 - P`. -/
 theorem outLaplacian_of_mem_rowStochastic {R : Type*} [Ring R] [PartialOrder R]
     [IsOrderedRing R] {P : Matrix V V R} (hP : P ∈ rowStochastic R V) :
     outLaplacian P = 1 - P :=

@@ -12,60 +12,64 @@ public import TauCeti.Combinatorics.SimpleGraph.Matching.Polynomial
 
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import TauCeti.Combinatorics.SimpleGraph.Matching.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matching polynomial and characteristic polynomials of signings
 
-A signing `s : G.edgeSet → ℤˣ` of a finite simple graph `G` has the signed adjacency matrix
-`G.signedAdjMatrix s`. Godsil and Gutman's theorem says that the characteristic polynomials of the
-`2^|E|` signed adjacency matrices sum to `2^|E|` times the matching polynomial `μ(G)`: the
-expected characteristic polynomial of a uniformly random signing is `μ(G)`. This is the identity
-through which Marcus, Spielman and Srivastava compare the eigenvalues of a good signing, and hence
-of a 2-lift, with the roots of the matching polynomial.
+A signing $`s : E(G) \to \mathbb{Z}^\times` of a finite simple graph $`G` has the signed adjacency
+matrix {name}`SimpleGraph.signedAdjMatrix` of $`G` and $`s`. Godsil and Gutman's theorem says that
+the characteristic polynomials of the $`2^{|E|}` signed adjacency matrices sum to $`2^{|E|}` times
+the matching polynomial $`\mu(G)`: the expected characteristic polynomial of a uniformly random
+signing is $`\mu(G)`. This is the identity through which Marcus, Spielman and Srivastava compare the
+eigenvalues of a good signing, and hence of a 2-lift, with the roots of the matching polynomial.
 
 ## Main results
 
-* `SimpleGraph.sum_charpoly_signedAdjMatrix`: `Σ_s det(x I - A_s) = 2^|E| μ(G)`.
-* `SimpleGraph.IsAcyclic.charpoly_signedAdjMatrix`: every signing of a forest has the same
+* {forward}`SimpleGraph.sum_charpoly_signedAdjMatrix`: $`\sum_s \det(x I - A_s) = 2^{|E|} \mu(G)`.
+* {forward}`SimpleGraph.IsAcyclic.charpoly_signedAdjMatrix`: every signing of a forest has the same
   characteristic polynomial as its unsigned adjacency matrix.
-* `SimpleGraph.charpoly_adjMatrix_ne_matchingPolynomial`: for a graph with a cycle, the
+* {forward}`SimpleGraph.charpoly_adjMatrix_ne_matchingPolynomial`: for a graph with a cycle, the
   characteristic polynomial of the adjacency matrix is not the matching polynomial.
 
 ## Implementation notes
 
-Expanding `det(x I - A_s)` over permutations `σ` of the vertices, the term of `σ` is
-`sign σ` times the product of `x` over the fixed points of `σ` and of `-A_s(σ i, i)` over the
-points `i` it moves. For each `σ` the sum over the signings `s` of the product of the signs
-`A_s(σ i, i)` is computed:
+Expanding $`\det(x I - A_s)` over permutations $`\sigma` of the vertices, the term of $`\sigma` is
+$`\operatorname{sign}(\sigma)` times the product of $`x` over the fixed points of $`\sigma` and of
+$`-A_s(\sigma i, i)` over the points $`i` it moves. For each $`\sigma` the sum over the signings
+$`s` of the product of the signs $`A_s(\sigma i, i)` is computed:
 
-* it vanishes if some moved point `i` is not adjacent to `σ i`, since then every product vanishes;
-* it vanishes if every moved point is adjacent to its image but some `i` has `σ (σ i) ≠ i`:
-  reversing the sign of the edge `{σ i, i}`, which occurs once among the edges `{σ j, j}`, negates
-  every product;
-* otherwise `σ` swaps the two ends of the edges of a matching, each edge occurs twice, every
-  product is `1`, and the sum is `2^|E|`.
+* it vanishes if some moved point $`i` is not adjacent to $`\sigma i`, since then every product
+  vanishes;
+* it vanishes if every moved point is adjacent to its image but some $`i` has
+  $`\sigma(\sigma(i)) \ne i`: reversing the sign of the edge $`\{\sigma(i), i\}`, which occurs once
+  among the edges $`\{\sigma(j), j\}`, negates every product;
+* otherwise $`\sigma` swaps the two ends of the edges of a matching, each edge occurs twice, every
+  product is $`1`, and the sum is $`2^{|E|}`.
 
-The surviving permutations correspond to the matchings of `G`. A permutation swapping the ends of
-the `k` edges of a matching has sign `(-1)^k` and contributes `(-1)^k x^(n - 2k)`, the term of the
-matching in `SimpleGraph.matchingPolynomial_eq_finsum`.
+The surviving permutations correspond to the matchings of $`G`. A permutation swapping the ends of
+the $`k` edges of a matching has sign $`(-1)^k` and contributes $`(-1)^k x^{n - 2k}`, the term of
+the matching in {name}`SimpleGraph.matchingPolynomial_eq_finsum`.
 
-For the unsigned adjacency matrix `A`, `det(x I - A) - μ(G)` is the sum of the terms
-`sign σ (-1)^m x^(n - m)` of the permutations `σ` that move `m` points, each to a neighbour, without
-swapping the ends of the edges of a matching. A graph with a cycle has such a permutation, which
-rotates the cycle. Among them, one moving the fewest points, `k` say, is a single cycle of length
-`k`, since its cycle through a point not swapped with its image is again one of them. A cycle of
-length `k` has sign `-(-1)^k`, so the coefficient of `x^(n - k)` in the difference is minus the
-number of these cycles, which is not zero. Here `k` is the length of a shortest cycle of `G`, but
-the argument minimises over permutations and never needs the girth.
+For the unsigned adjacency matrix $`A`, $`\det(x I - A) - \mu(G)` is the sum of the terms
+$`\operatorname{sign}(\sigma) (-1)^m x^{n - m}` of the permutations $`\sigma` that move $`m` points,
+each to a neighbour, without swapping the ends of the edges of a matching. A graph with a cycle has
+such a permutation, which rotates the cycle. Among them, one moving the fewest points, $`k` say, is
+a single cycle of length $`k`, since its cycle through a point not swapped with its image is again
+one of them. A cycle of length $`k` has sign $`-(-1)^k`, so the coefficient of $`x^{n - k}` in the
+difference is minus the number of these cycles, which is not zero. Here $`k` is the length of a
+shortest cycle of $`G`, but the argument minimises over permutations and never needs the girth.
 
 ## References
 
-* C. D. Godsil, I. Gutman, *On the matching polynomial of a graph*, in *Algebraic methods in graph
+* C. D. Godsil, I. Gutman, _On the matching polynomial of a graph_, in *Algebraic methods in graph
   theory*, Colloq. Math. Soc. János Bolyai 25 (1981), 241–249.
 * A. W. Marcus, D. A. Spielman, N. Srivastava, *Interlacing families I: bipartite Ramanujan
   graphs of all degrees*, Ann. of Math. 182 (2015), Theorem 3.6 and Appendix A.
-* C. D. Godsil, *Algebraic matching theory*, Electron. J. Combin. 2 (1995), #R8, §1.
-* D. A. Spielman, *Spectral and Algebraic Graph Theory*, Lemma 26.3.1 and Theorem 26.3.2.
+* C. D. Godsil, _Algebraic matching theory_, Electron. J. Combin. 2 (1995), #R8, §1.
+* D. A. Spielman, _Spectral and Algebraic Graph Theory_, Lemma 26.3.1 and Theorem 26.3.2.
 -/
 
 public section
@@ -78,8 +82,8 @@ variable {V : Type*} {G : SimpleGraph V}
 
 /-! ### Permutations along matchings -/
 
-/-- A permutation runs along a matching of `G` when it swaps every point it moves with an adjacent
-point. -/
+/-- A permutation runs along a matching of {lean}`G` when it swaps every point it moves with an
+adjacent point. -/
 private def IsMatchingPerm (G : SimpleGraph V) (σ : Perm V) : Prop :=
   ∀ i, σ i ≠ i → G.Adj (σ i) i ∧ σ (σ i) = i
 
@@ -89,8 +93,8 @@ private theorem IsMatchingPerm.apply_apply {σ : Perm V} (hσ : IsMatchingPerm G
   · rw [h, h]
   · exact (hσ i h).2
 
-/-- The subgraph of `G` whose vertices are the points moved by `σ` and whose edges are the edges
-`{i, j}` of `G` with `σ i = j` and `σ j = i`. -/
+/-- The subgraph of {lean}`G` whose vertices are the points moved by {lean}`σ` and whose edges are
+the edges $`\{i, j\}` of {lean}`G` with $`\sigma i = j` and $`\sigma j = i`. -/
 private def matchingOfPerm (G : SimpleGraph V) (σ : Perm V) : G.Subgraph where
   verts := {i | σ i ≠ i}
   Adj i j := G.Adj i j ∧ σ i = j ∧ σ j = i
@@ -166,8 +170,10 @@ private theorem card_supportFinset_of_isMatchingPerm {σ : Perm V} (hσ : IsMatc
   ext i
   simp [mem_verts_matchingOfPerm]
 
-/-- The term of a permutation `σ` in the expansion of a determinant, once every factor at a point
-moved by `σ` is `-1`, is `sign σ (-1)^m x^(n - m)`, where `σ` moves `m` points. -/
+/-- The term of a permutation {lean}`σ` in the expansion of a determinant, once every factor at a
+point moved by {lean}`σ` is $`-1`, is $`\operatorname{sign}(\sigma) (-1)^m x^{n - m}`, where
+{lean}`σ` moves $`m` points.
+-/
 private theorem sign_smul_prod_ite (σ : Perm V) :
     sign σ • ∏ i, (if σ i = i then (X : ℤ[X]) else -1) =
       C ((sign σ : ℤ) * (-1) ^ #σ.supportFinset) * X ^ (Fintype.card V - #σ.supportFinset) := by
@@ -182,8 +188,8 @@ private theorem sign_smul_prod_ite (σ : Perm V) :
   simp [Units.smul_def, smul_eq_C_mul]
   ring
 
-/-- The term of a permutation running along a matching with `k` edges in the expansion of the
-determinant is `(-1)^k x^(n - 2k)`. -/
+/-- The term of a permutation running along a matching with $`k` edges in the expansion of the
+determinant is $`(-1)^k x^{n - 2k}`. -/
 private theorem sign_smul_prod_of_isMatchingPerm {σ : Perm V} (hσ : IsMatchingPerm G σ) :
     sign σ • ∏ i, (if σ i = i then (X : ℤ[X]) else -1) =
       C ((-1) ^ (matchingOfPerm G σ).edgeSet.ncard) *
@@ -221,8 +227,8 @@ private theorem matchingPolynomial_eq_sum_isMatchingPerm [DecidablePred (IsMatch
 
 variable [DecidableRel G.Adj]
 
-/-- The term of `σ` in the expansion of `det(x I - A_s)`, split into the factor that does not
-depend on the signing and the product of the signs `A_s(σ i, i)` over the moved points. -/
+/-- The term of {lean}`σ` in the expansion of $`\det(x I - A_s)`, split into the factor that does
+not depend on the signing and the product of the signs $`A_s(\sigma i, i)` over the moved points. -/
 private theorem prod_charmatrix_signedAdjMatrix (s : G.edgeSet → ℤˣ) (σ : Perm V) :
     ∏ i, charmatrix (G.signedAdjMatrix s) (σ i) i =
       (∏ i, if σ i = i then (X : ℤ[X]) else -1) *
@@ -234,8 +240,8 @@ private theorem prod_charmatrix_signedAdjMatrix (s : G.edgeSet → ℤˣ) (σ : 
     simp
   · simp [charmatrix_apply_ne _ _ _ h]
 
-/-- For a permutation running along a matching, every product of signs is `1`: the edge
-`{σ i, i}` occurs for both of its ends. -/
+/-- For a permutation running along a matching, every product of signs is $`1`: the edge
+$`\{\sigma(i), i\}` occurs for both of its ends. -/
 private theorem prod_signedAdjMatrix_of_isMatchingPerm {σ : Perm V} (hσ : IsMatchingPerm G σ)
     (s : G.edgeSet → ℤˣ) :
     ∏ i, (if σ i = i then 1 else G.signedAdjMatrix s (σ i) i) = 1 := by
@@ -248,8 +254,9 @@ private theorem prod_signedAdjMatrix_of_isMatchingPerm {σ : Perm V} (hσ : IsMa
       signedAdjMatrix_apply_of_adj s (hσ i h).1.symm]
     exact Int.units_coe_mul_self _
 
-/-- If every point moved by `σ` is adjacent to its image but `σ (σ i) ≠ i`, the products of signs
-sum to zero over the signings: reversing the sign of the edge `{σ i, i}` negates each of them. -/
+/-- If every point moved by {lean}`σ` is adjacent to its image but {lean}`σ (σ i) ≠ i`, the products
+of signs sum to zero over the signings: reversing the sign of the edge $`\{\sigma(i), i\}` negates
+each of them. -/
 private theorem sum_prod_signedAdjMatrix_of_apply_apply_ne {σ : Perm V}
     (hadj : ∀ j, σ j ≠ j → G.Adj (σ j) j) {i : V} (hi : σ i ≠ i) (hσ : σ (σ i) ≠ i) :
     ∑ s : G.edgeSet → ℤˣ, ∏ j, (if σ j = j then 1 else G.signedAdjMatrix s (σ j) j) = 0 := by
@@ -284,8 +291,8 @@ private theorem sum_prod_signedAdjMatrix_of_apply_apply_ne {σ : Perm V}
   simp only [Equiv.coe_mulLeft, hmul, sum_neg_distrib] at hsum
   omega
 
-/-- The products of signs sum to `2^|E|` over the signings for a permutation running along a
-matching, and to `0` for every other permutation. -/
+/-- The products of signs sum to $`2^{|E|}` over the signings for a permutation running along a
+matching, and to $`0` for every other permutation. -/
 private theorem sum_prod_signedAdjMatrix (σ : Perm V) [Decidable (IsMatchingPerm G σ)] :
     ∑ s : G.edgeSet → ℤˣ, ∏ i, (if σ i = i then 1 else G.signedAdjMatrix s (σ i) i) =
       if IsMatchingPerm G σ then 2 ^ Fintype.card G.edgeSet else 0 := by
@@ -327,9 +334,9 @@ theorem IsAcyclic.charpoly_signedAdjMatrix (hG : G.IsAcyclic) (s : G.edgeSet →
     rw [hz, hz]
 
 variable (G) in
-/-- **Godsil–Gutman.** The characteristic polynomials of the `2^|E|` signed adjacency matrices of
-`G` sum to `2^|E|` times the matching polynomial; that is, the expected characteristic polynomial
-of a uniformly random signing is `μ(G)`. -/
+/-- *Godsil–Gutman.* The characteristic polynomials of the $`2^{|E|}` signed adjacency matrices of
+{lean}`G` sum to $`2^{|E|}` times the matching polynomial; that is, the expected characteristic
+polynomial of a uniformly random signing is $`\mu(G)`. -/
 theorem sum_charpoly_signedAdjMatrix :
     ∑ s : G.edgeSet → ℤˣ, (G.signedAdjMatrix s).charpoly =
       C ((2 : ℤ) ^ Fintype.card G.edgeSet) * G.matchingPolynomial := by
@@ -370,9 +377,10 @@ private theorem charpoly_adjMatrix_eq_sum
     rw [hprod, map_zero, mul_zero, smul_zero]
 
 omit [DecidableRel G.Adj] in
-/-- If `σ` sends every moved point to a neighbour without running along a matching, and no such
-permutation moves fewer points, then `σ` is a cycle: the cycle of `σ` through a point `i` with
-`σ (σ i) ≠ i` is again such a permutation, and it moves no point that `σ` fixes. -/
+/-- If {lean}`σ` sends every moved point to a neighbour without running along a matching, and no
+such permutation moves fewer points, then {lean}`σ` is a cycle: the cycle of {lean}`σ` through a
+point $`i` with $`\sigma(\sigma(i)) \ne i` is again such a permutation, and it moves no point that
+{lean}`σ` fixes. -/
 private theorem isCycle_of_forall_card_supportFinset_le {σ : Perm V}
     (hadj : ∀ i, σ i ≠ i → G.Adj (σ i) i) (hσ : ¬IsMatchingPerm G σ)
     (hmin : ∀ τ : Perm V, (∀ i, τ i ≠ i → G.Adj (τ i) i) → ¬IsMatchingPerm G τ →

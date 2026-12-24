@@ -11,27 +11,41 @@ public import TauCeti.Computability.Priority.Initialization
 public import TauCeti.Computability.SingleOracle.Stage
 import TauCeti.Computability.Primrec.Bitwise
 import Mathlib.Data.List.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stage machine of the original Friedberg–Muchnik construction
 
-This file constructs the finite-stage state machine of the original Friedberg–Muchnik theorem
-[S, VII.2.1], building two c.e. sets `A = friedbergMuchnikSetA` and `B = friedbergMuchnikSetB`
-against the interleaved negative requirements `R_{2e} : A ≠ Φ_e^B` and `R_{2e+1} : B ≠ Φ_e^A`.
+This file constructs the finite-stage state machine of the original Friedberg–Muchnik theorem \[S,
+VII.2.1\], building two c.e. sets
+{forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`A = friedbergMuchnikSetA` and
+{forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`B = friedbergMuchnikSetB`
+against the interleaved negative requirements $`R_{2e} : A \ne \Phi_e^B` and
+$`R_{2e+1} : B \ne \Phi_e^A`.
 
-At stage `s`, `state s` stores `A_s`, `B_s`, an active prefix of `(witness, restraint)` records,
-and a freshness floor `floor`; priorities beyond `records.length` default to
-`(j.leastInPairColumn floor, none)` (`witness_restraint_eq_soareMarkers`). The least priority `k`
-requiring attention enumerates `witness k s` into `side k`, protects `monitoredSide k`, installs
-`some d.use` at `k`, and resets all `j > k` above `nextFloor`.
+At stage $`s`, {forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`state s` stores
+$`A_s`, $`B_s`, an active prefix of
+{forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`(witness, restraint)` records,
+and a freshness floor {forward (full := TauCeti.FriedbergMuchnik.State.floor)}`floor`; priorities
+beyond the length of {forward}`TauCeti.FriedbergMuchnik.State.records` default to
+$`(\operatorname{leastInPairColumn}(j, \mathrm{floor}), \mathrm{none})`
+({forward (full := TauCeti.FriedbergMuchnik.witness_restraint_eq_soareMarkers)}`witness_restraint_eq_soareMarkers`).
+The least priority $`k` requiring attention enumerates
+{forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`witness k s` into
+{forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`side k`, protects
+{forward_lean (ns := TauCeti.FriedbergMuchnik.instDecidableEqState)}`monitoredSide k`, installs
+{lean}`some` applied to the use of $`d` at $`k`, and resets all $`j > k` above
+{forward (full := TauCeti.FriedbergMuchnik.nextFloor)}`nextFloor`.
 
 ## References
 
-* R. M. Friedberg, *Two recursively enumerable sets of incomparable degrees of unsolvability*,
-  Proc. Nat. Acad. Sci. U.S.A. **43** (1957), 236–238.
-* A. A. Muchnik, *On the unsolvability of the problem of reducibility in the theory of algorithms*,
-  Dokl. Akad. Nauk SSSR **108** (1956), 194–197.
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.2.1.
+* R. M. Friedberg, _Two recursively enumerable sets of incomparable degrees of unsolvability_,
+  Proc. Nat. Acad. Sci. U.S.A. *43* (1957), 236–238.
+* A. A. Muchnik, _On the unsolvability of the problem of reducibility in the theory of algorithms_,
+  Dokl. Akad. Nauk SSSR *108* (1956), 194–197.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.2.1.
 -/
 
 public section
@@ -44,27 +58,28 @@ namespace FriedbergMuchnik
 
 open Oracle.Single
 
-/-- Side enumerated by requirement `k`: `false` (`A`) for `2e`, `true` (`B`) for `2e + 1`. -/
+/-- Side enumerated by requirement {lean}`k`: {name}`false` ($`A`) for $`2e`, {name}`true` ($`B`)
+for $`2e + 1`. -/
 def side (k : ℕ) : Bool := k.bodd
 
-/-- Side monitored and protected by requirement `k`: the opposite side `!k.bodd`. -/
+/-- Side monitored and protected by requirement {lean}`k`: the opposite side {lean}`!k.bodd`. -/
 def monitoredSide (k : ℕ) : Bool := !k.bodd
 
-/-- Even priorities `2 * e` enumerate into `false` (`A`). -/
+/-- Even priorities $`2 \cdot e` enumerate into {name}`false` ($`A`). -/
 @[simp] theorem side_two_mul (e : ℕ) : side (2 * e) = false := by simp [side, Nat.bodd_mul]
 
-/-- Odd priorities `2 * e + 1` enumerate into `true` (`B`). -/
+/-- Odd priorities $`2 \cdot e + 1` enumerate into {name}`true` ($`B`). -/
 @[simp] theorem side_two_mul_add_one (e : ℕ) : side (2 * e + 1) = true := by
   simp [side, Nat.bodd_mul]
 
 /-- The monitored side is the negation of the enumerated side. -/
 theorem monitoredSide_eq_not_side (k : ℕ) : monitoredSide k = !side k := (rfl)
 
-/-- Even priorities `2 * e` monitor `true` (`B`). -/
+/-- Even priorities $`2 \cdot e` monitor {name}`true` ($`B`). -/
 @[simp] theorem monitoredSide_two_mul (e : ℕ) : monitoredSide (2 * e) = true := by
   simp [monitoredSide, Nat.bodd_mul]
 
-/-- Odd priorities `2 * e + 1` monitor `false` (`A`). -/
+/-- Odd priorities $`2 \cdot e + 1` monitor {name}`false` ($`A`). -/
 @[simp] theorem monitoredSide_two_mul_add_one (e : ℕ) : monitoredSide (2 * e + 1) = false := by
   simp [monitoredSide, Nat.bodd_mul]
 
@@ -77,57 +92,65 @@ private theorem eq_monitoredSide_of_ne {b : Bool} {k : ℕ} (h : b ≠ side k) :
 
 /-! ### Finite active state and uniform column defaults -/
 
-/-- Finite state at the end of a stage: finite approximations `setA` and `setB`, active
-`(witness, restraint)` records for `< records.length`, and freshness floor `floor`. -/
+/-- Finite state at the end of a stage: finite approximations
+{forward (full := TauCeti.FriedbergMuchnik.State.setA)}`setA` and
+{forward (full := TauCeti.FriedbergMuchnik.State.setB)}`setB`, active {lean}`(witness, restraint)`
+records for priorities below the length of {forward}`TauCeti.FriedbergMuchnik.State.records`, and
+freshness floor {forward (full := TauCeti.FriedbergMuchnik.State.floor)}`floor`. -/
 @[ext]
 structure State where
-  /-- Current finite approximation to `A` (`false`). -/
+  /-- Current finite approximation to $`A` ({name}`false`). -/
   setA : Finset ℕ
-  /-- Current finite approximation to `B` (`true`). -/
+  /-- Current finite approximation to $`B` ({name}`true`). -/
   setB : Finset ℕ
-  /-- Active `(witness, restraint)` records indexed by priority. -/
+  /-- Active {lean}`(witness, restraint)` records indexed by priority. -/
   records : List (ℕ × Option ℕ)
-  /-- Lower bound for default witness selection in `j.pairColumn` beyond `records.length`. -/
+  /-- Lower bound for default witness selection in {name}`Nat.pairColumn` of $`j` beyond the length
+  of {forward}`TauCeti.FriedbergMuchnik.State.records`. -/
   floor : ℕ
   deriving DecidableEq
 
 namespace State
 
-/-- The initial empty state at stage `0`: empty sets, no active records, and floor `0`. -/
+/-- The initial empty state at stage $`0`: empty sets, no active records, and floor $`0`. -/
 def init : State := ⟨∅, ∅, [], 0⟩
 
-/-- Select `setA` for `false` and `setB` for `true`. -/
+/-- Select {name}`setA` for {name}`false` and {name}`setB` for {name}`true`. -/
 def set (st : State) : Bool → Finset ℕ
   | false => st.setA
   | true => st.setB
 
-/-- `st.set false` is `st.setA`. -/
+/-- {lean}`st.set false` is {lean}`st.setA`. -/
 @[simp] theorem set_false (st : State) : st.set false = st.setA := (rfl)
 
-/-- `st.set true` is `st.setB`. -/
+/-- {lean}`st.set true` is {lean}`st.setB`. -/
 @[simp] theorem set_true (st : State) : st.set true = st.setB := (rfl)
 
-/-- Witness of `j` in `st` (`j.leastInPairColumn st.floor` when `st.records.length ≤ j`). -/
+/-- Witness of {lean}`j` in {lean}`st` ({lean}`j.leastInPairColumn st.floor` when
+{lean}`st.records.length ≤ j`). -/
 def witness (st : State) (j : ℕ) : ℕ :=
   ((st.records[j]?).map Prod.fst).getD (j.leastInPairColumn st.floor)
 
-/-- Beyond `st.records.length`, `st.witness j` defaults to `j.leastInPairColumn st.floor`. -/
+/-- Beyond {lean}`st.records.length`, {lean}`st.witness j` defaults to
+{lean}`j.leastInPairColumn st.floor`. -/
 theorem witness_of_length_le {st : State} {j : ℕ} (hj : st.records.length ≤ j) :
     st.witness j = j.leastInPairColumn st.floor := by simp [witness, List.getElem?_eq_none hj]
 
-/-- Restraint of `j` in `st`: recorded restraint if `j < st.records.length`, else `none`. -/
+/-- Restraint of {lean}`j` in {lean}`st`: recorded restraint if {lean}`j < st.records.length`, else
+{name}`none`. -/
 def restraint (st : State) (j : ℕ) : Option ℕ := (st.records[j]?).bind Prod.snd
 
-/-- Both approximations in `State.init` are empty. -/
+/-- Both approximations in {name}`State.init` are empty. -/
 @[simp] theorem init_set (b : Bool) : init.set b = ∅ := by cases b <;> rfl
 
-/-- In `State.init`, requirement `j` holds the initial witness `Nat.pair 0 j`. -/
+/-- In {name}`State.init`, requirement {lean}`j` holds the initial witness {lean}`Nat.pair 0 j`. -/
 @[simp] theorem init_witness (j : ℕ) : init.witness j = Nat.pair 0 j := by simp [init, witness]
 
-/-- In `State.init`, every restraint is inactive (`none`). -/
+/-- In {name}`State.init`, every restraint is inactive ({name}`none`). -/
 @[simp] theorem init_restraint (j : ℕ) : init.restraint j = none := (rfl)
 
-/-- Equivalence between `State` and primitive-codable data via `Finset.equivBitIndices`. -/
+/-- Equivalence between {name}`State` and primitive-codable data via {name}`Finset.equivBitIndices`.
+-/
 def equivCode : State ≃ (ℕ × ℕ) × List (ℕ × Option ℕ) × ℕ where
   toFun st := ((Finset.equivBitIndices.symm st.setA, Finset.equivBitIndices.symm st.setB),
     st.records, st.floor)
@@ -135,39 +158,41 @@ def equivCode : State ≃ (ℕ × ℕ) × List (ℕ × Option ℕ) × ℕ where
   left_inv st := by cases st; simp
   right_inv c := by rcases c with ⟨⟨_, _⟩, _, _⟩; simp
 
-/-- Finite states are primitive codable via `State.equivCode`. -/
+/-- Finite states are primitive codable via {name}`State.equivCode`. -/
 instance instPrimcodable : Primcodable State := Primcodable.ofEquiv _ equivCode
 
 end State
 
 /-! ### Stage evaluation, eligibility, and least-priority attention -/
 
-/-- Normalized stage computation `Φ_{e, s}^D(x)` against the binary answers of a finite set `D`. -/
+/-- Normalized stage computation $`\Phi_{e, s}^D(x)` against the binary answers of a finite set
+{lean}`D`. -/
 def stageRun (D : Finset ℕ) (s e x : ℕ) : Option Code.Halt :=
   Code.evalStage (fun z => some (if z ∈ D then 1 else 0)) s (ofNat Code e) x
 
-/-- Unfolding `stageRun`. -/
+/-- Unfolding {name}`stageRun`. -/
 theorem stageRun_def (D : Finset ℕ) (s e x : ℕ) : stageRun D s e x =
     Code.evalStage (fun z => some (if z ∈ D then 1 else 0)) s (ofNat Code e) x := (rfl)
 
-/-- `stageRun` agrees with `Code.evalStage` on `Code.setAnswers D`. -/
+/-- {name}`stageRun` agrees with {name}`Code.evalStage` on {lean}`Code.setAnswers D`. -/
 theorem stageRun_eq_evalStage_setAnswers (D : Finset ℕ) (s e x : ℕ) :
     stageRun D s e x = Code.evalStage (Code.setAnswers D) s (ofNat Code e) x := by
   rw [stageRun]; congr 1; ext z; simp [Set.indicator_apply]
 
-/-- `k` **requires attention** in `st` at stage `s` with halting record `d` when `st.witness k` lies
-in `k.pairColumn \ st.set (side k)` and `Φ_{k / 2, s}` halts there with output `0`. -/
+/-- {lean}`k` *requires attention* in {lean}`st` at stage {lean}`s` with halting record {lean}`d`
+when {lean}`st.witness k` lies in {lean}`k.pairColumn \ st.set (side k)` and $`\Phi_{k / 2, s}`
+halts there with output $`0`. -/
 structure RequiresAttention (st : State) (s k : ℕ) (d : Code.Halt) : Prop where
-  /-- The witness has not yet entered the enumerated side of `k`. -/
+  /-- The witness has not yet entered the enumerated side of {lean}`k`. -/
   witness_notMem : st.witness k ∉ st.set (side k)
-  /-- The witness belongs to `k`'s column. -/
+  /-- The witness belongs to {lean}`k`'s column. -/
   witness_mem_pairColumn : st.witness k ∈ k.pairColumn
-  /-- The opposite-oracle stage computation halts at the witness with record `d`. -/
+  /-- The opposite-oracle stage computation halts at the witness with record {lean}`d`. -/
   stageRun_eq_some : stageRun (st.set (monitoredSide k)) s (k / 2) (st.witness k) = some d
-  /-- The stage computation outputs `0`. -/
+  /-- The stage computation outputs $`0`. -/
   output_eq_zero : d.output = 0
 
-/-- Unfolding `RequiresAttention` into its four clauses. -/
+/-- Unfolding {name}`RequiresAttention` into its four clauses. -/
 theorem requiresAttention_iff {st : State} {s k : ℕ} {d : Code.Halt} :
     RequiresAttention st s k d ↔
       st.witness k ∉ st.set (side k) ∧ st.witness k ∈ k.pairColumn ∧
@@ -175,13 +200,14 @@ theorem requiresAttention_iff {st : State} {s k : ℕ} {d : Code.Halt} :
   ⟨fun h => ⟨h.witness_notMem, h.witness_mem_pairColumn, h.stageRun_eq_some, h.output_eq_zero⟩, fun
       ⟨h₁, h₂, h₃, h₄⟩ => ⟨h₁, h₂, h₃, h₄⟩⟩
 
-/-- Any requirement requiring attention at stage `s` has priority `k < s`. -/
+/-- Any requirement requiring attention at stage {lean}`s` has priority $`k < s`. -/
 theorem RequiresAttention.lt_stage {st : State} {s k : ℕ} {d : Code.Halt}
     (h : RequiresAttention st s k d) : k < s :=
   (Nat.le_of_mem_pairColumn h.witness_mem_pairColumn).trans_lt
     (Code.evalStage_input_lt h.stageRun_eq_some)
 
-/-- At fixed `st`, `s`, and `k`, the halting record witnessing `RequiresAttention` is unique. -/
+/-- At fixed {lean}`st`, {lean}`s`, and {lean}`k`, the halting record witnessing
+{name}`RequiresAttention` is unique. -/
 theorem RequiresAttention.unique {st : State} {s k : ℕ} {d d' : Code.Halt}
     (h : RequiresAttention st s k d) (h' : RequiresAttention st s k d') : d = d' :=
   Option.some.inj (h.stageRun_eq_some.symm.trans h'.stageRun_eq_some)
@@ -204,12 +230,13 @@ private theorem candRun_eq_some_iff {st : State} {s k : ℕ} {d : Code.Halt} :
     exact Option.some.inj h0 ▸ ⟨hd', hd0⟩
   · exact ⟨fun hnone => (by cases hnone), fun ⟨hnot, hcol, _⟩ => absurd ⟨hnot, hcol⟩ h⟩
 
-/-- **Least-priority attention.** Search `k < s` for the least priority requiring attention. -/
+/-- *Least-priority attention.* Search $`k < s` for the least priority requiring attention. -/
 def attention (st : State) (s : ℕ) : Option (ℕ × Code.Halt) :=
   ((List.range s).find? fun k => (candRun st s k).isSome).bind fun k =>
     (candRun st s k).map (k, ·)
 
-/-- `attention st s = some (k, d)` iff `k` is the least priority requiring attention at `s`. -/
+/-- {lean}`attention st s = some (k, d)` iff {lean}`k` is the least priority requiring attention at
+{lean}`s`. -/
 theorem attention_eq_some_iff {st : State} {s k : ℕ} {d : Code.Halt} :
     attention st s = some (k, d) ↔
       RequiresAttention st s k d ∧ ∀ j < k, ∀ d', ¬RequiresAttention st s j d' := by
@@ -225,7 +252,7 @@ theorem attention_eq_some_iff {st : State} {s k : ℕ} {d : Code.Halt} :
       Option.eq_none_iff_forall_not_mem.mpr fun d' hd' =>
         hmin j hj d' (candRun_eq_some_iff.mp hd')⟩, d, hck, rfl, rfl⟩
 
-/-- `attention st s = none` holds iff no priority requires attention. -/
+/-- {lean}`attention st s = none` holds iff no priority requires attention. -/
 theorem attention_eq_none_iff {st : State} {s : ℕ} :
     attention st s = none ↔ ∀ k d, ¬RequiresAttention st s k d := by
   refine ⟨fun h k d hk => ?_, fun h => Option.bind_eq_none_iff.mpr fun k hk => ?_⟩
@@ -238,32 +265,33 @@ theorem attention_eq_none_iff {st : State} {s : ℕ} :
   · obtain ⟨d, hd⟩ := Option.isSome_iff_exists.mp (List.find?_range_eq_some.mp hk).1
     exact absurd (candRun_eq_some_iff.mp hd) (h k d)
 
-/-- No requirement can receive attention at stage `0`. -/
+/-- No requirement can receive attention at stage $`0`. -/
 @[simp] theorem attention_zero (st : State) : attention st 0 = none := by simp [attention]
 
 /-! ### Stage transition and semantic correspondence -/
 
-/-- Freshness floor installed when `k` acts with `d` at stage `s`: strictly exceeds `st.floor`, `s`,
-`d.use`, `st.setA ∪ st.setB`, and all witnesses and active restraints of priority `≤ k`. -/
+/-- Freshness floor installed when {lean}`k` acts with {lean}`d` at stage {lean}`s`: strictly
+exceeds {lean}`st.floor`, {lean}`s`, {lean}`d.use`, {lean}`st.setA ∪ st.setB`, and all witnesses and
+active restraints of priority $`\le k`. -/
 def nextFloor (st : State) (s k : ℕ) (d : Code.Halt) : ℕ :=
   max (max st.floor (max s d.use) + 1)
     (max ((st.setA ∪ st.setB).sup (· + 1))
       (((List.range (k + 1)).map fun i =>
         max (st.witness i + 1) (((st.restraint i).map (· + 1)).getD 0)).foldr max 0))
 
-/-- `nextFloor` strictly exceeds the previous floor `st.floor`. -/
+/-- {name}`nextFloor` strictly exceeds the previous floor {lean}`st.floor`. -/
 theorem lt_nextFloor_floor (st : State) (s k : ℕ) (d : Code.Halt) :
     st.floor < nextFloor st s k d := by simp only [nextFloor]; omega
 
-/-- `nextFloor` strictly exceeds the current stage `s`. -/
+/-- {name}`nextFloor` strictly exceeds the current stage {lean}`s`. -/
 theorem lt_nextFloor_stage (st : State) (s k : ℕ) (d : Code.Halt) :
     s < nextFloor st s k d := by simp only [nextFloor]; omega
 
-/-- `nextFloor` strictly exceeds the halting use `d.use`. -/
+/-- {name}`nextFloor` strictly exceeds the halting use {lean}`d.use`. -/
 theorem lt_nextFloor_use (st : State) (s k : ℕ) (d : Code.Halt) :
     d.use < nextFloor st s k d := by simp only [nextFloor]; omega
 
-/-- `nextFloor` strictly exceeds every element already in `st.setA ∪ st.setB`. -/
+/-- {name}`nextFloor` strictly exceeds every element already in {lean}`st.setA ∪ st.setB`. -/
 theorem lt_nextFloor_of_mem_union {st : State} {s k x : ℕ} {d : Code.Halt}
     (hx : x ∈ st.setA ∪ st.setB) : x < nextFloor st s k d :=
   (Finset.le_sup (f := (· + 1)) hx).trans ((le_max_left _ _).trans (le_max_right _ _))
@@ -275,12 +303,13 @@ private theorem le_nextFloor_record {st : State} {s k i : ℕ} {d : Code.Halt} (
     (List.mem_map_of_mem (f := f) (List.mem_range.mpr (Nat.lt_succ_of_le hi)))
     le_rfl).trans ((le_max_right _ _).trans (le_max_right _ _))
 
-/-- `nextFloor` strictly exceeds `st.witness i` for every priority `i ≤ k`. -/
+/-- {name}`nextFloor` strictly exceeds {lean}`st.witness i` for every priority $`i \le k`. -/
 theorem witness_lt_nextFloor {st : State} {s k i : ℕ} {d : Code.Halt} (hi : i ≤ k) :
     st.witness i < nextFloor st s k d :=
   (le_max_left _ _).trans (le_nextFloor_record hi)
 
-/-- `nextFloor` strictly exceeds any active restraint `st.restraint i = some b` with `i ≤ k`. -/
+/-- {name}`nextFloor` strictly exceeds any active restraint {lean}`st.restraint i = some b` with
+$`i \le k`. -/
 theorem restraint_lt_nextFloor {st : State} {s k i b : ℕ} {d : Code.Halt} (hi : i ≤ k)
     (hb : st.restraint i = some b) : b < nextFloor st s k d := by
   have h1 : b + 1 ≤ max (st.witness i + 1) (((st.restraint i).map (· + 1)).getD 0) := by simp [hb]
@@ -297,86 +326,89 @@ private def applyAction (st : State) (s k : ℕ) (d : Code.Halt) : State where
 def step (st : State) (s : ℕ) : State :=
   match attention st s with | none => st | some p => applyAction st s p.1 p.2
 
-/-- The finite state at the end of stage `s`. -/
+/-- The finite state at the end of stage $`s`. -/
 def state : ℕ → State | 0 => State.init | s + 1 => step (state s) s
 
-/-- The priority receiving attention at stage `s`, if any. -/
+/-- The priority receiving attention at stage {lean}`s`, if any. -/
 def action (s : ℕ) : Option ℕ := (attention (state s) s).map Prod.fst
 
-/-- Finite stage `s` of side `b` (`A_s` for `false`, `B_s` for `true`). -/
+/-- Finite stage {lean}`s` of side {lean}`b` ($`A_s` for {name}`false`, $`B_s` for {name}`true`). -/
 def stage (b : Bool) (s : ℕ) : Finset ℕ := (state s).set b
 
-/-- Witness `x_j^s` of requirement `j` at stage `s`. -/
+/-- Witness $`x_j^s` of requirement {lean}`j` at stage {lean}`s`. -/
 def witness (j s : ℕ) : ℕ := (state s).witness j
 
-/-- Restraint `r_j^s` of requirement `j` at stage `s` (`none` when inactive). -/
+/-- Restraint $`r_j^s` of requirement {lean}`j` at stage {lean}`s` ({name}`none` when inactive). -/
 def restraint (j s : ℕ) : Option ℕ := (state s).restraint j
 
-/-- Stage `0` starts in `State.init`. -/
+/-- Stage $`0` starts in {name}`State.init`. -/
 @[simp] theorem state_zero : state 0 = State.init := (rfl)
 
-/-- Stage `s + 1` applies `step` to `state s`. -/
+/-- Stage $`s + 1` applies {name}`step` to {lean}`state s`. -/
 theorem state_succ (s : ℕ) : state (s + 1) = step (state s) s := (rfl)
 
-/-- `stage b s` is `(state s).set b`. -/
+/-- {lean}`stage b s` is {lean}`(state s).set b`. -/
 theorem stage_def (b : Bool) (s : ℕ) : stage b s = (state s).set b := (rfl)
 
-/-- `witness j s` is `(state s).witness j`. -/
+/-- {lean}`witness j s` is {lean}`(state s).witness j`. -/
 theorem witness_def (j s : ℕ) : witness j s = (state s).witness j := (rfl)
 
-/-- `restraint j s` is `(state s).restraint j`. -/
+/-- {lean}`restraint j s` is {lean}`(state s).restraint j`. -/
 theorem restraint_def (j s : ℕ) : restraint j s = (state s).restraint j := (rfl)
 
-/-- Both stage approximations start empty at stage `0`. -/
+/-- Both stage approximations start empty at stage $`0`. -/
 @[simp] theorem stage_zero (b : Bool) : stage b 0 = ∅ := by simp [stage]
 
-/-- At stage `0`, requirement `j` holds the initial column witness `Nat.pair 0 j`. -/
+/-- At stage $`0`, requirement {lean}`j` holds the initial column witness {lean}`Nat.pair 0 j`. -/
 @[simp] theorem witness_zero (j : ℕ) : witness j 0 = Nat.pair 0 j := by simp [witness]
 
-/-- At stage `0`, every restraint is inactive (`none`). -/
+/-- At stage $`0`, every restraint is inactive ({name}`none`). -/
 @[simp] theorem restraint_zero (j : ℕ) : restraint j 0 = none := (rfl)
 
-/-- No requirement acts at stage `0`. -/
+/-- No requirement acts at stage $`0`. -/
 @[simp] theorem action_zero : action 0 = none := by simp [action]
 
-/-- `action s = some k` iff `attention (state s) s = some (k, d)` for some halting record `d`. -/
+/-- {lean}`action s = some k` iff {forward_lean}`attention (state s) s = some (k, d)` for some
+halting record $`d`. -/
 theorem action_eq_some_iff {s k : ℕ} :
     action s = some k ↔ ∃ d, attention (state s) s = some (k, d) := by simp [action]
 
-/-- `action s = none` iff `attention (state s) s = none`. -/
+/-- {lean}`action s = none` iff {lean}`attention (state s) s = none`. -/
 theorem action_eq_none_iff {s : ℕ} : action s = none ↔ attention (state s) s = none := by
   simp [action]
 
 /-! ### Action, locality, initialization, and opposite-oracle protection equations -/
 
-/-- When no priority receives attention, `step` leaves `st` unchanged. -/
+/-- When no priority receives attention, {name}`step` leaves {lean}`st` unchanged. -/
 @[simp] theorem step_of_attention_eq_none {st : State} {s : ℕ} (h : attention st s = none) :
     step st s = st := by simp [step, h]
 
-/-- When `k` acts in `st`, `step` inserts `st.witness k` into `(step st s).set (side k)`. -/
+/-- When {lean}`k` acts in {lean}`st`, {name}`step` inserts {lean}`st.witness k` into
+{lean}`(step st s).set (side k)`. -/
 theorem step_set_side_of_attention_eq_some {st : State} {s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) :
     (step st s).set (side k) = insert (st.witness k) (st.set (side k)) := by
   cases hside : side k <;> simp [step, h, applyAction, State.set, hside]
 
-/-- When `k` acts in `st`, `step` leaves `(step st s).set (monitoredSide k)` unchanged. -/
+/-- When {lean}`k` acts in {lean}`st`, {name}`step` leaves {lean}`(step st s).set (monitoredSide k)`
+unchanged. -/
 theorem step_set_monitoredSide_of_attention_eq_some {st : State} {s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) :
     (step st s).set (monitoredSide k) = st.set (monitoredSide k) := by
   cases hside : side k <;> simp [step, h, applyAction, State.set, monitoredSide_eq_not_side, hside]
 
-/-- Active records installed by `step` when `k` acts with `d`. -/
+/-- Active records installed by {name}`step` when {lean}`k` acts with {lean}`d`. -/
 theorem step_records_of_attention_eq_some {st : State} {s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) : (step st s).records = (List.range k).map
       (fun i => (st.witness i, st.restraint i)) ++ [(st.witness k, some d.use)] := by
   simp [step, h, applyAction]
 
-/-- Freshness floor installed by `step` when `k` acts with `d`. -/
+/-- Freshness floor installed by {name}`step` when {lean}`k` acts with {lean}`d`. -/
 theorem step_floor_of_attention_eq_some {st : State} {s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) : (step st s).floor = nextFloor st s k d := by
   simp [step, h, applyAction]
 
-/-- An action at `k` in `st` preserves `witness j` for `j ≤ k`. -/
+/-- An action at {lean}`k` in {lean}`st` preserves {lean}`witness j` for $`j \le k`. -/
 theorem step_witness_of_attention_eq_some_of_le {st : State} {j s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) (hjk : j ≤ k) : (step st s).witness j = st.witness j := by
   rw [State.witness, step_records_of_attention_eq_some h]
@@ -384,91 +416,99 @@ theorem step_witness_of_attention_eq_some_of_le {st : State} {j s k : ℕ} {d : 
   · rw [List.getElem?_append_left (by simp [hlt])]; simp [hlt]
   · simp
 
-/-- An action at `k` in `st` resets `witness j` for `j > k` above `nextFloor st s k d`. -/
+/-- An action at {lean}`k` in {lean}`st` resets {lean}`witness j` for $`j > k` above
+{lean}`nextFloor st s k d`. -/
 theorem step_witness_of_attention_eq_some_of_gt {st : State} {j s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) (hkj : k < j) :
     (step st s).witness j = j.leastInPairColumn (nextFloor st s k d) := by
   rw [State.witness_of_length_le (by simp [step_records_of_attention_eq_some h]; omega),
     step_floor_of_attention_eq_some h]
 
-/-- An action at `k` in `st` preserves `restraint j` for `j < k`. -/
+/-- An action at {lean}`k` in {lean}`st` preserves {lean}`restraint j` for $`j < k`. -/
 theorem step_restraint_of_attention_eq_some_of_lt {st : State} {j s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) (hjk : j < k) :
     (step st s).restraint j = st.restraint j := by
   rw [State.restraint, step_records_of_attention_eq_some h,
     List.getElem?_append_left (by simp [hjk])]; simp [hjk]
 
-/-- An action at `k` with `d` in `st` activates restraint `some d.use` at `k`. -/
+/-- An action at {lean}`k` with {lean}`d` in {lean}`st` activates restraint {lean}`some d.use` at
+{lean}`k`. -/
 theorem step_restraint_of_attention_eq_some_self {st : State} {s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) : (step st s).restraint k = some d.use := by
   simp [State.restraint, step_records_of_attention_eq_some h]
 
-/-- An action at `k` in `st` clears `restraint j` to `none` for `j > k`. -/
+/-- An action at {lean}`k` in {lean}`st` clears {lean}`restraint j` to {name}`none` for $`j > k`. -/
 theorem step_restraint_of_attention_eq_some_of_gt {st : State} {j s k : ℕ} {d : Code.Halt}
     (h : attention st s = some (k, d)) (hkj : k < j) : (step st s).restraint j = none := by
   rw [State.restraint, List.getElem?_eq_none
     (by simp [step_records_of_attention_eq_some h]; omega)]; rfl
 
-/-- If no requirement receives attention at stage `s`, `stage b` is unchanged. -/
+/-- If no requirement receives attention at stage {lean}`s`, {lean}`stage b` is unchanged. -/
 theorem stage_succ_of_attention_eq_none {b : Bool} {s : ℕ} (h : attention (state s) s = none) :
     stage b (s + 1) = stage b s := by
   rw [stage_def, state_succ, step_of_attention_eq_none h, ← stage_def]
 
-/-- An action of `k` enumerates `witness k s` into `stage (side k)`. -/
+/-- An action of {lean}`k` enumerates {lean}`witness k s` into {lean}`stage (side k)`. -/
 theorem stage_side_succ_of_attention_eq_some {s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) :
     stage (side k) (s + 1) = insert (witness k s) (stage (side k) s) := by
   rw [stage_def, state_succ, step_set_side_of_attention_eq_some h, ← stage_def, ← witness_def]
 
-/-- When `k` acts at stage `s`, `witness k s` belongs to `stage (side k) (s + 1)`. -/
+/-- When {lean}`k` acts at stage {lean}`s`, {lean}`witness k s` belongs to
+{lean}`stage (side k) (s + 1)`. -/
 theorem witness_mem_stage_side_succ_of_attention_eq_some {s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) : witness k s ∈ stage (side k) (s + 1) :=
   stage_side_succ_of_attention_eq_some h ▸ Finset.mem_insert_self _ _
 
-/-- **Protection of the opposite oracle.** Action at `k` leaves `stage (monitoredSide k)` fixed. -/
+/-- *Protection of the opposite oracle.* Action at {lean}`k` leaves {lean}`stage (monitoredSide k)`
+fixed. -/
 theorem stage_monitoredSide_succ_of_attention_eq_some {s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) :
     stage (monitoredSide k) (s + 1) = stage (monitoredSide k) s := by
   rw [stage_def, state_succ, step_set_monitoredSide_of_attention_eq_some h, ← stage_def]
 
-/-- If no requirement receives attention at stage `s`, `witness j` is unchanged. -/
+/-- If no requirement receives attention at stage {lean}`s`, {lean}`witness j` is unchanged. -/
 theorem witness_succ_of_attention_eq_none {j s : ℕ} (h : attention (state s) s = none) :
     witness j (s + 1) = witness j s := by
   rw [witness_def, state_succ, step_of_attention_eq_none h, ← witness_def]
 
-/-- If no requirement receives attention at stage `s`, `restraint j` is unchanged. -/
+/-- If no requirement receives attention at stage {lean}`s`, {lean}`restraint j` is unchanged. -/
 theorem restraint_succ_of_attention_eq_none {j s : ℕ} (h : attention (state s) s = none) :
     restraint j (s + 1) = restraint j s := by
   rw [restraint_def, state_succ, step_of_attention_eq_none h, ← restraint_def]
 
-/-- **Higher-priority witness locality.** An action at `k` preserves `witness j` for `j ≤ k`. -/
+/-- *Higher-priority witness locality.* An action at {lean}`k` preserves {lean}`witness j` for
+$`j \le k`. -/
 theorem witness_succ_of_attention_eq_some_of_le {j s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) (hjk : j ≤ k) : witness j (s + 1) = witness j s := by
   rw [witness_def, state_succ, step_witness_of_attention_eq_some_of_le h hjk, ← witness_def]
 
-/-- **Higher-priority restraint locality.** An action at `k` preserves `restraint j` for `j < k`. -/
+/-- *Higher-priority restraint locality.* An action at {lean}`k` preserves {lean}`restraint j` for
+$`j < k`. -/
 theorem restraint_succ_of_attention_eq_some_of_lt {j s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) (hjk : j < k) :
     restraint j (s + 1) = restraint j s := by
   rw [restraint_def, state_succ, step_restraint_of_attention_eq_some_of_lt h hjk, ← restraint_def]
 
-/-- **Self restraint activation.** When `k` acts with `d`, `restraint k (s + 1) = some d.use`. -/
+/-- *Self restraint activation.* When {lean}`k` acts with {lean}`d`,
+{lean}`restraint k (s + 1) = some d.use`. -/
 theorem restraint_succ_of_attention_eq_some_self {s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) : restraint k (s + 1) = some d.use := by
   rw [restraint_def, state_succ, step_restraint_of_attention_eq_some_self h]
 
-/-- **Lower-priority witness initialization.** When `k` acts, `j > k` gets a fresh witness. -/
+/-- *Lower-priority witness initialization.* When {lean}`k` acts, $`j > k` gets a fresh witness. -/
 theorem witness_succ_of_attention_eq_some_of_gt {j s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) (hkj : k < j) :
     witness j (s + 1) = j.leastInPairColumn (nextFloor (state s) s k d) := by
   rw [witness_def, state_succ, step_witness_of_attention_eq_some_of_gt h hkj]
 
-/-- **Lower-priority restraint initialization.** When `k` acts, `j > k` has restraint `none`. -/
+/-- *Lower-priority restraint initialization.* When {lean}`k` acts, $`j > k` has restraint
+{name}`none`. -/
 theorem restraint_succ_of_attention_eq_some_of_gt {j s k : ℕ} {d : Code.Halt}
     (h : attention (state s) s = some (k, d)) (hkj : k < j) : restraint j (s + 1) = none := by
   rw [restraint_def, state_succ, step_restraint_of_attention_eq_some_of_gt h hkj]
 
-/-- **Soare's infinite marker recurrence.** -/
+/-- *Soare's infinite marker recurrence.* -/
 def soareMarkers : ℕ → ℕ → ℕ × Option ℕ
   | 0, j => (Nat.pair 0 j, none)
   | s + 1, j =>
@@ -479,7 +519,8 @@ def soareMarkers : ℕ → ℕ → ℕ × Option ℕ
       else if j = p.1 then ((soareMarkers s j).1, some p.2.use)
       else (j.leastInPairColumn (nextFloor (state s) s p.1 p.2), none)
 
-/-- **Semantic correspondence.** `(witness j s, restraint j s)` agrees with `soareMarkers s j`. -/
+/-- *Semantic correspondence.* {lean}`(witness j s, restraint j s)` agrees with
+{lean}`soareMarkers s j`. -/
 theorem witness_restraint_eq_soareMarkers (s j : ℕ) :
     (witness j s, restraint j s) = soareMarkers s j := by
   induction s generalizing j with
@@ -500,7 +541,7 @@ theorem witness_restraint_eq_soareMarkers (s j : ℕ) :
 
 /-! ### Monotonicity, witness ownership, and appointment vs. attention -/
 
-/-- Both stage sequences `stage false` and `stage true` are monotone. -/
+/-- Both stage sequences {lean}`stage false` and {lean}`stage true` are monotone. -/
 theorem monotone_stage (b : Bool) : Monotone (stage b) :=
   monotone_nat_of_le_succ fun s => by
     rcases h : attention (state s) s with _ | ⟨k, d⟩
@@ -509,7 +550,7 @@ theorem monotone_stage (b : Bool) : Monotone (stage b) :=
       · rw [hb, stage_side_succ_of_attention_eq_some h]; exact Finset.subset_insert _ _
       · rw [eq_monitoredSide_of_ne hb, stage_monitoredSide_succ_of_attention_eq_some h]
 
-/-- Every witness `witness j s` belongs to `j`'s pairing column `j.pairColumn`. -/
+/-- Every witness {lean}`witness j s` belongs to {lean}`j`'s pairing column {lean}`j.pairColumn`. -/
 theorem witness_mem_pairColumn (j s : ℕ) : witness j s ∈ j.pairColumn := by
   induction s generalizing j with
   | zero => simp [witness_zero]
@@ -521,11 +562,12 @@ theorem witness_mem_pairColumn (j s : ℕ) : witness j s ∈ j.pairColumn := by
       · exact witness_succ_of_attention_eq_some_of_gt h hgt ▸
           Nat.leastInPairColumn_mem_pairColumn j _
 
-/-- The second `Nat.unpair` coordinate of `witness j s` is `j`. -/
+/-- The second {name}`Nat.unpair` coordinate of {lean}`witness j s` is {lean}`j`. -/
 @[simp] theorem unpair_witness_snd (j s : ℕ) : (witness j s).unpair.2 = j :=
   Nat.mem_pairColumn.mp (witness_mem_pairColumn j s)
 
-/-- On a reachable state `state s`, `RequiresAttention` drops the automatic column clause. -/
+/-- On a reachable state {lean}`state s`, {name}`RequiresAttention` drops the automatic column
+clause. -/
 theorem requiresAttention_state_iff {s k : ℕ} {d : Code.Halt} :
     RequiresAttention (state s) s k d ↔ witness k s ∉ stage (side k) s ∧
       stageRun (stage (monitoredSide k) s) s (k / 2) (witness k s) = some d ∧ d.output = 0 := by
@@ -548,7 +590,8 @@ private theorem witness_lt_floor_of_lt_length (s : ℕ) :
         step_floor_of_attention_eq_some h, witness_def]
       exact witness_lt_nextFloor hjk
 
-/-- For each requirement `j`, the witness sequence `s ↦ witness j s` is monotone. -/
+/-- For each requirement {lean}`j`, the witness sequence {lean}`fun s => witness j s` is monotone.
+-/
 theorem monotone_witness (j : ℕ) : Monotone (witness j) :=
   monotone_nat_of_le_succ fun s => by
     rcases h : attention (state s) s with _ | ⟨k, d⟩
@@ -562,24 +605,25 @@ theorem monotone_witness (j : ℕ) : Monotone (witness j) :=
         · rw [witness_def, (state s).witness_of_length_le hjlen]
           exact Nat.monotone_leastInPairColumn j (lt_nextFloor_floor (state s) s k d).le
 
-/-- Stages at which `j` is appointed or reappointed a witness: `0` and `initializationStages`. -/
+/-- Stages at which {lean}`j` is appointed or reappointed a witness: $`0` and
+{name}`initializationStages`. -/
 def appointmentStages (j : ℕ) : Set ℕ := insert 0 (initializationStages action j)
 
-/-- Stage `0` is an appointment stage for every requirement. -/
+/-- Stage $`0` is an appointment stage for every requirement. -/
 @[simp] theorem zero_mem_appointmentStages (j : ℕ) : 0 ∈ appointmentStages j := Set.mem_insert 0 _
 
-/-- A positive stage `s + 1` is an appointment stage for `j` iff it initializes `j`. -/
+/-- A positive stage $`s + 1` is an appointment stage for {lean}`j` iff it initializes {lean}`j`. -/
 @[simp] theorem succ_mem_appointmentStages {j s : ℕ} :
     s + 1 ∈ appointmentStages j ↔ s + 1 ∈ initializationStages action j := by
   simp [appointmentStages]
 
-/-- **Appointment and attention stages are disjoint.** -/
+/-- *Appointment and attention stages are disjoint.* -/
 theorem disjoint_appointmentStages_attentionStages (j : ℕ) :
     Disjoint (appointmentStages j) (attentionStages action j) :=
   Set.disjoint_insert_left.mpr ⟨fun h0 => by obtain ⟨s, hs, -⟩ := mem_attentionStages.mp h0; omega,
     disjoint_initializationStages_attentionStages action j⟩
 
-/-- Outside `appointmentStages j`, `witness j` does not change in `s ↦ s + 1`. -/
+/-- Outside {lean}`appointmentStages j`, {lean}`witness j` does not change in $`s \mapsto s + 1`. -/
 theorem witness_succ_eq_of_notMem_appointmentStages {j s : ℕ}
     (h : s + 1 ∉ appointmentStages j) : witness j (s + 1) = witness j s := by
   rcases hatt : attention (state s) s with _ | ⟨k, d⟩
@@ -588,13 +632,13 @@ theorem witness_succ_eq_of_notMem_appointmentStages {j s : ℕ}
       h <| succ_mem_appointmentStages.mpr <|
         succ_mem_initializationStages.mpr ⟨k, hkj, by simp [action, hatt]⟩
 
-/-- `nextFloor (state s) s k d` strictly exceeds every element of `stage b s`. -/
+/-- {lean}`nextFloor (state s) s k d` strictly exceeds every element of {lean}`stage b s`. -/
 theorem lt_nextFloor_of_mem_stage {b : Bool} {s k x : ℕ} {d : Code.Halt}
     (hx : x ∈ stage b s) : x < nextFloor (state s) s k d :=
   lt_nextFloor_of_mem_union (by cases b <;> simp_all [stage])
 
-/-- At every reappointment stage `s + 1 ∈ initializationStages action j`, the new witness of `j`
-lies outside `stage b (s + 1)`. -/
+/-- At every reappointment stage {lean}`s + 1 ∈ initializationStages action j`, the new witness of
+{lean}`j` lies outside {lean}`stage b (s + 1)`. -/
 theorem witness_notMem_stage_of_mem_initializationStages {j s : ℕ} (b : Bool)
     (h : s + 1 ∈ initializationStages action j) : witness j (s + 1) ∉ stage b (s + 1) := by
   obtain ⟨k, hkj, hk⟩ := succ_mem_initializationStages.mp h
@@ -610,14 +654,14 @@ theorem witness_notMem_stage_of_mem_initializationStages {j s : ℕ} (b : Bool)
       exact lt_nextFloor_of_mem_stage hmem
   omega
 
-/-- Numbers enumerated by requirement `k` across all stages. -/
+/-- Numbers enumerated by requirement {lean}`k` across all stages. -/
 def enumeratedBy (k : ℕ) : Set ℕ := {x | ∃ s, action s = some k ∧ witness k s = x}
 
-/-- Membership in `enumeratedBy k`. -/
+/-- Membership in {lean}`enumeratedBy k`. -/
 @[simp] theorem mem_enumeratedBy {k x : ℕ} :
     x ∈ enumeratedBy k ↔ ∃ s, action s = some k ∧ witness k s = x := Iff.rfl
 
-/-- Every number enumerated by requirement `k` belongs to `k.pairColumn`. -/
+/-- Every number enumerated by requirement {lean}`k` belongs to {lean}`k.pairColumn`. -/
 theorem enumeratedBy_subset_pairColumn (k : ℕ) : enumeratedBy k ⊆ k.pairColumn := by
   rintro _ ⟨s, -, rfl⟩; exact witness_mem_pairColumn k s
 
@@ -626,8 +670,8 @@ theorem disjoint_enumeratedBy {j k : ℕ} (h : j ≠ k) : Disjoint (enumeratedBy
   (Nat.disjoint_pairColumn h).mono (enumeratedBy_subset_pairColumn j)
     (enumeratedBy_subset_pairColumn k)
 
-/-- **Fresh entries.** `x ∈ fresh (stage b) s` iff the acting `k` has `side k = b` and
-`witness k s = x`. -/
+/-- *Fresh entries.* {lean}`x ∈ fresh (stage b) s` iff the acting $`k` has
+{forward_lean}`side k = b` and {forward_lean}`witness k s = x`. -/
 theorem mem_fresh_stage {b : Bool} {s x : ℕ} :
     x ∈ fresh (stage b) s ↔ ∃ k, side k = b ∧ action s = some k ∧ witness k s = x := by
   rw [mem_fresh]
@@ -647,35 +691,36 @@ theorem mem_fresh_stage {b : Bool} {s x : ℕ} :
 
 /-! ### Limit sets, disjointness, and effectivity -/
 
-/-- The limit set of side `b`: `A` for `false` and `B` for `true`. -/
+/-- The limit set of side {lean}`b`: $`A` for {name}`false` and $`B` for {name}`true`. -/
 def set (b : Bool) : Set ℕ := stageLimit (stage b)
 
 end FriedbergMuchnik
 
-/-- The first c.e. set `A` constructed by the original Friedberg–Muchnik theorem. -/
+/-- The first c.e. set $`A` constructed by the original Friedberg–Muchnik theorem. -/
 def friedbergMuchnikSetA : Set ℕ := FriedbergMuchnik.set false
 
-/-- The second c.e. set `B` constructed by the original Friedberg–Muchnik theorem. -/
+/-- The second c.e. set $`B` constructed by the original Friedberg–Muchnik theorem. -/
 def friedbergMuchnikSetB : Set ℕ := FriedbergMuchnik.set true
 
 namespace FriedbergMuchnik
 
 open Oracle.Single
 
-/-- `set b` is the stage limit `stageLimit (stage b)`. -/
+/-- {lean}`set b` is the stage limit {lean}`stageLimit (stage b)`. -/
 theorem set_eq_stageLimit (b : Bool) : set b = stageLimit (stage b) := (rfl)
 
-/-- `set false` is `friedbergMuchnikSetA`. -/
+/-- {lean}`set false` is {name}`friedbergMuchnikSetA`. -/
 theorem set_false_eq : set false = friedbergMuchnikSetA := (rfl)
 
-/-- `set true` is `friedbergMuchnikSetB`. -/
+/-- {lean}`set true` is {name}`friedbergMuchnikSetB`. -/
 theorem set_true_eq : set true = friedbergMuchnikSetB := (rfl)
 
-/-- Membership in `set b` is eventual membership in `stage b`. -/
+/-- Membership in {lean}`set b` is eventual membership in {lean}`stage b`. -/
 theorem mem_set_iff_exists_stage {b : Bool} {x : ℕ} : x ∈ set b ↔ ∃ s, x ∈ stage b s :=
   mem_stageLimit
 
-/-- **Witness ownership.** `x ∈ set b` iff some `k` with `side k = b` enumerates `x`. -/
+/-- *Witness ownership.* {lean}`x ∈ set b` iff some $`k` with {forward_lean}`side k = b` enumerates
+{lean}`x`. -/
 theorem mem_set_iff_enumeratedBy {b : Bool} {x : ℕ} :
     x ∈ set b ↔ ∃ k, side k = b ∧ x ∈ enumeratedBy k :=
   ⟨fun hx => by
@@ -685,7 +730,7 @@ theorem mem_set_iff_enumeratedBy {b : Bool} {x : ℕ} :
     fun ⟨k, hb, s, hk, hw⟩ =>
       hb ▸ mem_stageLimit_of_mem_fresh (mem_fresh_stage.mpr ⟨k, rfl, hk, hw⟩)⟩
 
-/-- Every element `x ∈ set b` has `side x.unpair.2 = b`. -/
+/-- Every element {lean}`x ∈ set b` has {lean}`side x.unpair.2 = b`. -/
 theorem side_unpair_snd_of_mem_set {b : Bool} {x : ℕ} (hx : x ∈ set b) :
     side x.unpair.2 = b := by
   obtain ⟨k, rfl, hk⟩ := mem_set_iff_enumeratedBy.mp hx
@@ -693,7 +738,7 @@ theorem side_unpair_snd_of_mem_set {b : Bool} {x : ℕ} (hx : x ∈ set b) :
 
 end FriedbergMuchnik
 
-/-- `friedbergMuchnikSetA` and `friedbergMuchnikSetB` are disjoint. -/
+/-- {name}`friedbergMuchnikSetA` and {name}`friedbergMuchnikSetB` are disjoint. -/
 theorem disjoint_friedbergMuchnikSetA_friedbergMuchnikSetB :
     Disjoint friedbergMuchnikSetA friedbergMuchnikSetB :=
   Set.disjoint_left.mpr fun _ hxA hxB => Bool.false_ne_true <|
@@ -828,7 +873,7 @@ private theorem primrec_applyAction :
       ↓reduceIte, Equiv.coe_fn_symm_mk, ← Finset.equivBitIndices_symm_insert,
       Equiv.apply_symm_apply]
 
-/-- The stage transition `step` is primitive recursive. -/
+/-- The stage transition {name}`step` is primitive recursive. -/
 theorem primrec_step : Primrec₂ step := by
   have hsome : Primrec₂ fun (p : State × ℕ) (kd : ℕ × Code.Halt) =>
       applyAction p.1 p.2 kd.1 kd.2 :=
@@ -837,45 +882,47 @@ theorem primrec_step : Primrec₂ step := by
   exact (option_casesOn primrec_attention fst hsome).to₂.of_eq fun st s => by
     dsimp only; cases h : attention st s <;> simp [step, h]
 
-/-- The finite state `state s` is primitive recursive in the stage `s`. -/
+/-- The finite state {forward_lean}`state s` is primitive recursive in the stage $`s`. -/
 theorem primrec_state : Primrec state :=
   (nat_rec₁ State.init (primrec_step.comp snd fst).to₂).of_eq fun s => by
     induction s <;> simp_all [state]
 
-/-- The acting priority `action s` is primitive recursive in the stage `s`. -/
+/-- The acting priority {forward_lean}`action s` is primitive recursive in the stage $`s`. -/
 theorem primrec_action : Primrec action :=
   option_map (primrec_attention.comp primrec_state Primrec.id) (fst.comp snd).to₂
 
-/-- The witness `witness j s` is primitive recursive uniformly in `(j, s)`. -/
+/-- The witness {forward_lean}`witness j s` is primitive recursive uniformly in $`(j, s)`. -/
 theorem primrec₂_witness : Primrec₂ witness :=
   (primrec_witness_state.comp (primrec_state.comp snd) fst).to₂
 
-/-- The restraint `restraint j s` is primitive recursive uniformly in `(j, s)`. -/
+/-- The restraint {forward_lean}`restraint j s` is primitive recursive uniformly in $`(j, s)`. -/
 theorem primrec₂_restraint : Primrec₂ restraint :=
   (primrec_restraint_state.comp (primrec_state.comp snd) fst).to₂
 
-/-- The binary finite-set codes of `stage b s` are primitive recursive uniformly in `(b, s)`. -/
+/-- The binary finite-set codes of {forward_lean}`stage b s` are primitive recursive uniformly in
+$`(b, s)`. -/
 theorem primrec₂_stage :
     Primrec₂ fun (b : Bool) (s : ℕ) => Finset.equivBitIndices.symm (stage b s) :=
   (primrec_set_state.comp (primrec_state.comp snd) fst).to₂
 
-/-- For each side `b`, the binary finite-set codes of `stage b s` are primitive recursive in `s`. -/
+/-- For each side {lean}`b`, the binary finite-set codes of {forward_lean}`stage b s` are primitive
+recursive in $`s`. -/
 theorem primrec_stage (b : Bool) : Primrec fun s => Finset.equivBitIndices.symm (stage b s) :=
   primrec₂_stage.comp (const b) Primrec.id
 
 end Effectivity
 
-/-- Both constructed limit sets `set false` and `set true` are c.e. -/
+/-- Both constructed limit sets {lean}`set false` and {lean}`set true` are c.e. -/
 theorem rePred_mem_set (b : Bool) : REPred (· ∈ set b) := rePred_iff_exists_stages.mpr
   ⟨stage b, monotone_stage b, stage_zero b, (primrec_stage b).to_comp, rfl⟩
 
 end FriedbergMuchnik
 
-/-- `friedbergMuchnikSetA` is c.e. -/
+/-- {name}`friedbergMuchnikSetA` is c.e. -/
 theorem rePred_mem_friedbergMuchnikSetA : REPred (· ∈ friedbergMuchnikSetA) :=
   FriedbergMuchnik.rePred_mem_set false
 
-/-- `friedbergMuchnikSetB` is c.e. -/
+/-- {name}`friedbergMuchnikSetB` is c.e. -/
 theorem rePred_mem_friedbergMuchnikSetB : REPred (· ∈ friedbergMuchnikSetB) :=
   FriedbergMuchnik.rePred_mem_set true
 

@@ -8,43 +8,48 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Hashimoto
 import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.Ihara.Bass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional equation of the Ihara zeta function of a regular graph
 
-Let `G` be a finite `(q + 1)`-regular simple graph with `q ≥ 1`, with `n` vertices, `e` edges,
-adjacency matrix `A` and Hashimoto matrix `B`. The Ihara zeta function of `G` is the formal power
-series `ζ = det (1 - X B)⁻¹` (`SimpleGraph.iharaZeta_eq_inv_charpolyRev`, an identity in `ℚ⟦X⟧`),
-so it is the rational function `ζ(u) = det (1 - u B)⁻¹`. With
-`ξ(u) = (1 + u) ^ (e - n) (1 - u) ^ e (1 - q u) ^ n ζ(u)`, the functional equation is the identity
-of rational functions `ξ(u) = ξ(1 / (q u))`. This file proves it cross-multiplied, at every `u`,
-so that no determinant is inverted:
+Let $`G` be a finite $`(q + 1)`-regular simple graph with $`q \ge 1`, with $`n` vertices, $`e`
+edges, adjacency matrix $`A` and Hashimoto matrix $`B`. The Ihara zeta function of $`G` is the
+formal power series $`\zeta = \det (1 - X B)^{-1}`
+({name (scope := "TauCeti.Combinatorics.SimpleGraph.Ihara.Zeta")}`SimpleGraph.iharaZeta_eq_inv_charpolyRev`,
+an identity in $`\mathbb{Q}[[X]]`), so it is the rational function
+$`\zeta(u) = \det (1 - u B)^{-1}`. With $`\xi(u) = (1 + u)^{e - n} (1 - u)^e (1 - q u)^n \zeta(u)`,
+the functional equation is the identity of rational functions $`\xi(u) = \xi(1 / (q u))`. This file
+proves it cross-multiplied, at every $`u`, so that no determinant is inverted:
 
-`(1 + u) ^ (e - n) (1 - u) ^ e (1 - q u) ^ n det (1 - w B)`
-`  = (1 + w) ^ (e - n) (1 - w) ^ e (1 - u⁻¹) ^ n det (1 - u B)` for `w = (q u)⁻¹`.
+$`(1 + u)^{e - n} (1 - u)^e (1 - q u)^n \det (1 - w B)`
+$`= (1 + w)^{e - n} (1 - w)^e (1 - u^{-1})^n \det (1 - u B)` for $`w = (q u)^{-1}`.
 
-If `u ≠ 0`, `det (1 - u B) ≠ 0` and `det (1 - w B) ≠ 0`, division by both determinants gives the
-pointwise equality `ξ(u) = ξ(w)`. At `u = 0` both sides of the cross-multiplied identity are `1`,
-by the convention `0⁻¹ = 0`.
+If $`u \ne 0`, $`\det(1 - u(B)) \ne 0` and $`\det(1 - w(B)) \ne 0`, division by both determinants
+gives the pointwise equality $`\xi(u) = \xi(w)`. At $`u = 0` both sides of the cross-multiplied
+identity are $`1`, by the convention $`0^{-1} = 0`.
 
-The identity holds over every field in which `q` is nonzero. Bass's formula for a regular graph
-gives `det (1 - u B) = (1 - u²) ^ (e - n) det ((1 + q u²) - u A)` over every commutative ring
-(`SimpleGraph.det_one_sub_smul_hashimotoMatrix_of_isRegularOfDegree`). For `u ≠ 0`, the vertex
-matrix at `w` is `(1 + q w²) - w A = (q u²)⁻¹ ((1 + q u²) - u A)`, and
-`(1 - w) (1 - q w) = (1 - u) (1 - q u) / (q u²)`; these two facts give the identity for `u ≠ 0`.
-Connectivity is not used. The hypothesis on `q` is needed: for `K₂` (`q = 0`) at `u = 2` the left
-side is `-1` and the right side is `1 / 4`.
+The identity holds over every field in which $`q` is nonzero. Bass's formula for a regular graph
+gives $`\det (1 - u B) = (1 - u^2)^{e - n} \det ((1 + q u^2) - u A)` over every commutative ring
+({name}`SimpleGraph.det_one_sub_smul_hashimotoMatrix_of_isRegularOfDegree`). For $`u \ne 0`, the
+vertex matrix at $`w` is $`(1 + q w^2) - w A = (q u^2)^{-1} ((1 + q u^2) - u A)`, and
+$`(1 - w) (1 - q w) = (1 - u) (1 - q u) / (q u^2)`; these two facts give the identity for
+$`u \ne 0`. Connectivity is not used. The hypothesis on $`q` is needed: for $`K_2` ($`q = 0`) at
+$`u = 2` the left side is $`-1` and the right side is $`1 / 4`.
 
 ## Main results
 
-* `SimpleGraph.det_one_sub_smul_hashimotoMatrix_functional_equation_of_isRegularOfDegree`: the
-  functional equation, over every field in which `q` is nonzero, for instance over `ℂ` for `q ≥ 1`.
+* {forward}`SimpleGraph.det_one_sub_smul_hashimotoMatrix_functional_equation_of_isRegularOfDegree`:
+  the functional equation, over every field in which $`q` is nonzero, for instance over
+  $`\mathbb{C}` for $`q \ge 1`.
 
 ## References
 
-* A. Terras, *A Stroll Through the Garden of Graph Zeta Functions*, draft of 29 December 2009:
+* A. Terras, _A Stroll Through the Garden of Graph Zeta Functions_, draft of 29 December 2009:
   Proposition 3 (2), p. 28, for connected regular graphs, with its proof as Exercise 21, p. 29.
-  The book *Zeta Functions of Graphs: A Stroll through the Garden* (Cambridge University Press,
+  The book _Zeta Functions of Graphs: A Stroll through the Garden_ (Cambridge University Press,
   2011) grew from this draft.
 -/
 
@@ -56,16 +61,16 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} [Fintype V] [DecidableEq V] [DecidableRel G.Adj] {q : ℕ}
 
-/-- **The functional equation of the Ihara zeta function of a regular graph.** If `G` is
-`(q + 1)`-regular and `q` is nonzero in the field `K`, then for every `u : K`, with
-`w = (q u)⁻¹`, `n` vertices and `e` edges,
-`(1 + u) ^ (e - n) (1 - u) ^ e (1 - q u) ^ n det (1 - w B)`
-`  = (1 + w) ^ (e - n) (1 - w) ^ e (1 - u⁻¹) ^ n det (1 - u B)`.
-This is the functional equation `ξ(u) = ξ(w)` of the rational function
-`ξ(u) = (1 + u) ^ (e - n) (1 - u) ^ e (1 - q u) ^ n det (1 - u B)⁻¹`, cross-multiplied. If `u ≠ 0`
-and both determinants are nonzero, it gives the pointwise equality `ξ(u) = ξ(w)`. At `u = 0` both
-sides are `1`, since `0⁻¹ = 0`. Over `ℂ`, or any field of characteristic zero, the hypothesis on
-`q` is `1 ≤ q`. -/
+/-- *The functional equation of the Ihara zeta function of a regular graph.* If {lean}`G` is
+$`(q + 1)`-regular and {lean}`q` is nonzero in the field {lean}`K`, then for every $`u : K`, with
+$`w = (q u)^{-1}`, $`n` vertices and $`e` edges,
+$`(1 + u)^{e - n} (1 - u)^e (1 - q u)^n \det (1 - w B)`
+$`= (1 + w)^{e - n} (1 - w)^e (1 - u^{-1})^n \det (1 - u B)`. This is the functional equation
+$`\xi(u) = \xi(w)` of the rational function
+$`\xi(u) = (1 + u)^{e - n} (1 - u)^e (1 - q u)^n \det (1 - u B)^{-1}`, cross-multiplied. If
+$`u \ne 0` and both determinants are nonzero, it gives the pointwise equality $`\xi(u) = \xi(w)`. At
+$`u = 0` both sides are $`1`, since $`0^{-1} = 0`. Over $`\mathbb{C}`, or any field of
+characteristic zero, the hypothesis on {lean}`q` is $`1 \le q`. -/
 theorem det_one_sub_smul_hashimotoMatrix_functional_equation_of_isRegularOfDegree
     {K : Type*} [Field K] (hq : (q : K) ≠ 0) (hG : G.IsRegularOfDegree (q + 1)) (u : K) :
     (1 + u) ^ (#G.edgeFinset - Fintype.card V) * (1 - u) ^ #G.edgeFinset *

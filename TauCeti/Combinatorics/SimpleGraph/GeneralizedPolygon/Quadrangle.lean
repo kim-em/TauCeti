@@ -16,46 +16,49 @@ import Mathlib.Tactic.Ring
 import TauCeti.Combinatorics.SimpleGraph.Girth
 import TauCeti.Combinatorics.SimpleGraph.Metric
 import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized quadrangles
 
-A generalized quadrangle is a generalized `4`-gon: its incidence graph `G` is connected,
-bipartite, of diameter `4` and girth `8`. Two distinct points are at distance `2` (collinear) or
-`4`, and a point not on a line is collinear with exactly one point of the line. Counting with these
-two facts shows that the point graph of a generalized quadrangle of order `(s, t)` is strongly
+A generalized quadrangle is a generalized $`4`-gon: its incidence graph $`G` is connected,
+bipartite, of diameter $`4` and girth $`8`. Two distinct points are at distance $`2` (collinear) or
+$`4`, and a point not on a line is collinear with exactly one point of the line. Counting with these
+two facts shows that the point graph of a generalized quadrangle of order $`(s, t)` is strongly
 regular, which determines its spectrum, and Cameron's count of the points collinear with three
 given points gives Higman's inequality.
 
 ## Main results
 
-* `SimpleGraph.IsGeneralizedPolygon.isSRGWith_pointGraph`: the point graph of a generalized
-  quadrangle of order `(s, t)` is strongly regular with parameters
-  `((s + 1)(st + 1), s(t + 1), s − 1, t + 1)`.
-* `SimpleGraph.IsGeneralizedPolygon.adjSpectrum_pointGraph`: `s + t` divides `st(s + 1)(t + 1)`
-  and `s²(st + 1)`, and the point graph has spectrum `s(t + 1)` once, `s − 1`
-  with multiplicity `st(s + 1)(t + 1)/(s + t)` and `−t − 1` with multiplicity
-  `s²(st + 1)/(s + t)`.
-* `SimpleGraph.IsGeneralizedPolygon.le_sq`: a generalized quadrangle of order `(s, t)` with
-  `s > 1` has `t ≤ s²`.
-* `SimpleGraph.IsGeneralizedPolygon.higman`: **Higman's inequality**, `t ≤ s²` and `s ≤ t²` for a
-  generalized quadrangle of order `(s, t)` with `s, t > 1`.
+* {forward}`SimpleGraph.IsGeneralizedPolygon.isSRGWith_pointGraph`: the point graph of a generalized
+  quadrangle of order $`(s, t)` is strongly regular with parameters
+  $`((s + 1)(st + 1), s(t + 1), s - 1, t + 1)`.
+* {forward}`SimpleGraph.IsGeneralizedPolygon.adjSpectrum_pointGraph`: $`s + t` divides
+  $`\operatorname{st}(s + 1)(t + 1)` and $`s^2(st + 1)`, and the point graph has spectrum
+  $`s(t + 1)` once, $`s - 1` with multiplicity $`\operatorname{st}(s + 1)(t + 1)/(s + t)` and
+  $`-t - 1` with multiplicity $`s^2(st + 1)/(s + t)`.
+* {forward}`SimpleGraph.IsGeneralizedPolygon.le_sq`: a generalized quadrangle of order $`(s, t)`
+  with $`s > 1` has $`t \le s^2`.
+* {forward}`SimpleGraph.IsGeneralizedPolygon.higman`: *Higman's inequality*, $`t \le s^2` and
+  $`s \le t^2` for a generalized quadrangle of order $`(s, t)` with $`s, t > 1`.
 
 ## Implementation notes
 
-Higman's inequality is proved by Cameron's argument: for two noncollinear points `x` and `y`, let
-`T` be the `t + 1` points collinear with both and `W` the points collinear with neither. The
-numbers `t_z` of points of `T` collinear with `z ∈ W` have sum `(t + 1) s (t - 1)` and sum of
-squares `(t + 1) (t - 1) (s + t)`, and the Cauchy–Schwarz inequality between them reduces to
-`t (t + 1) (t - 1) (s - 1) (s² - t) ≥ 0`. The inequality `s ≤ t²` is the same statement for the
-dual quadrangle, whose colouring exchanges points and lines.
+Higman's inequality is proved by Cameron's argument: for two noncollinear points $`x` and $`y`, let
+$`T` be the $`t + 1` points collinear with both and $`W` the points collinear with neither. The
+numbers $`t_z` of points of $`T` collinear with $`z \in W` have sum $`(t + 1) s (t - 1)` and sum of
+squares $`(t + 1) (t - 1) (s + t)`, and the Cauchy–Schwarz inequality between them reduces to
+$`t (t + 1) (t - 1) (s - 1) (s^2 - t) \ge 0`. The inequality $`s \le t^2` is the same statement for
+the dual quadrangle, whose colouring exchanges points and lines.
 
 ## References
 
-* S. E. Payne and J. A. Thas, *Finite Generalized Quadrangles*, 2nd ed., EMS, 2009, 1.2.1–1.2.3
+* S. E. Payne and J. A. Thas, _Finite Generalized Quadrangles_, 2nd ed., EMS, 2009, 1.2.1–1.2.3
   (Cameron's proof of Higman's inequality).
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, Theorem 9.6.2.
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, Theorem 9.6.2.
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Lemmas 10.8.1–10.8.3.
 -/
 
@@ -69,13 +72,13 @@ variable {V : Type*} {G : SimpleGraph V} {c : G.Coloring Bool} {p q a b L M : V}
 
 /-! ### Distances in a generalized quadrangle -/
 
-/-- Twice `3` is less than the girth `8` of a generalized quadrangle. -/
+/-- Twice $`3` is less than the girth $`8` of a generalized quadrangle. -/
 private lemma two_mul_lt_egirth (hP : G.IsGeneralizedPolygon 4) {n : ℕ} (hn : n ≤ 3) :
     2 * (n : ℕ∞) < G.egirth := by
   rw [hP.egirth_eq]
   exact_mod_cast (by omega : 2 * n < 2 * 4)
 
-/-- A point and a line of a generalized quadrangle that are not incident are at distance `3`. -/
+/-- A point and a line of a generalized quadrangle that are not incident are at distance $`3`. -/
 private lemma dist_eq_three (hP : G.IsGeneralizedPolygon 4) (hc : c p ≠ c L) (h : ¬G.Adj p L) :
     G.dist p L = 3 := by
   have hodd : ¬Even (G.dist p L) := by
@@ -86,8 +89,8 @@ private lemma dist_eq_three (hP : G.IsGeneralizedPolygon 4) (hc : c p ≠ c L) (
   rw [Nat.even_iff] at hodd
   omega
 
-/-- **The axiom of generalized quadrangles.** A point `p` not on a line `L` is at distance `2`
-from at most one point of `L`. -/
+/-- *The axiom of generalized quadrangles.* A point {lean}`p` not on a line {lean}`L` is at distance
+$`2` from at most one point of {lean}`L`. -/
 private lemma eq_of_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : c p ≠ c L)
     (hpL : ¬G.Adj p L) (ha : G.Adj a L) (hb : G.Adj b L) (hpa : G.dist p a = 2)
     (hpb : G.dist p b = 2) : a = b := by
@@ -95,7 +98,7 @@ private lemma eq_of_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : c p ≠ c 
   exact eq_of_adj_of_dist_add_one_eq ha hb (by omega) (by omega)
     (h3 ▸ two_mul_lt_egirth hP le_rfl)
 
-/-- Two vertices at distance `2` in a generalized quadrangle have exactly one common
+/-- Two vertices at distance $`2` in a generalized quadrangle have exactly one common
 neighbour. -/
 private lemma eq_of_adj_of_adj (hP : G.IsGeneralizedPolygon 4) (hpq : G.dist p q = 2)
     (hpL : G.Adj p L) (hqL : G.Adj q L) (hpM : G.Adj p M) (hqM : G.Adj q M) : L = M :=
@@ -104,8 +107,8 @@ private lemma eq_of_adj_of_adj (hP : G.IsGeneralizedPolygon 4) (hpq : G.dist p q
     (hpq ▸ two_mul_lt_egirth hP (by omega))
 
 
-/-- Two distinct vertices of the same colour in a generalized quadrangle are at distance `2`
-or `4`. -/
+/-- Two distinct vertices of the same colour in a generalized quadrangle are at distance $`2`
+or $`4`. -/
 private lemma dist_eq_two_or_four (hP : G.IsGeneralizedPolygon 4) (hc : c p = c q)
     (hpq : p ≠ q) : G.dist p q = 2 ∨ G.dist p q = 4 := by
   have heven : Even (G.dist p q) := by
@@ -116,7 +119,8 @@ private lemma dist_eq_two_or_four (hP : G.IsGeneralizedPolygon 4) (hc : c p = c 
   rw [Nat.even_iff] at heven
   omega
 
-/-- A vertex at distance `2` from two distinct points `a` and `b` of a line `L` lies on `L`. -/
+/-- A vertex at distance $`2` from two distinct points {lean}`a` and {lean}`b` of a line {lean}`L`
+lies on {lean}`L`. -/
 private lemma adj_of_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (c : G.Coloring Bool)
     (hab : a ≠ b) (ha : G.Adj a L) (hb : G.Adj b L) (hpa : G.dist p a = 2) (hpb : G.dist p b = 2) :
     G.Adj p L := by
@@ -125,8 +129,9 @@ private lemma adj_of_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (c : G.Coloring
   rw [c.eq_of_dist_eq_two hpa]
   exact c.valid ha
 
-/-- If `a`, `b` and `q` are pairwise collinear and `p` is collinear with `a` and `b`, then `p` is
-`q` or collinear with `q`: the points `a`, `b`, `q` and `p` lie on one line. -/
+/-- If {lean}`a`, {lean}`b` and {lean}`q` are pairwise collinear and {lean}`p` is collinear with
+{lean}`a` and {lean}`b`, then {lean}`p` is {lean}`q` or collinear with {lean}`q`: the points
+{lean}`a`, {lean}`b`, {lean}`q` and {lean}`p` lie on one line. -/
 private lemma eq_or_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (c : G.Coloring Bool)
     (hab : G.dist a b = 2) (hqa : G.dist q a = 2) (hqb : G.dist q b = 2) (hpa : G.dist p a = 2)
     (hpb : G.dist p b = 2) : p = q ∨ G.dist p q = 2 := by
@@ -138,7 +143,8 @@ private lemma eq_or_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (c : G.Coloring 
   · exact Or.inl hpq
   · exact Or.inr (c.dist_eq_two_of_adj hpq hpL hqL)
 
-/-- Two points collinear with both of two noncollinear points `a` and `b` are not collinear. -/
+/-- Two points collinear with both of two noncollinear points {lean}`a` and {lean}`b` are not
+collinear. -/
 private lemma dist_ne_two (hP : G.IsGeneralizedPolygon 4) (c : G.Coloring Bool)
     (hab : G.dist a b = 4) (hpa : G.dist p a = 2) (hpb : G.dist p b = 2) (hqa : G.dist q a = 2)
     (hqb : G.dist q b = 2) : G.dist p q ≠ 2 := by
@@ -168,8 +174,8 @@ section Count
 
 variable [Fintype V] [DecidableRel G.Adj] {s t : ℕ}
 
-/-- A generalized quadrangle of order `(s, t)` has `s, t ≥ 1`: on a shortest path between two
-vertices at distance `4`, the second and the third vertex each have two distinct neighbours. -/
+/-- A generalized quadrangle of order $`(s, t)` has $`s, t \ge 1`: on a shortest path between two
+vertices at distance $`4`, the second and the third vertex each have two distinct neighbours. -/
 private lemma one_le_order (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t) :
     1 ≤ s ∧ 1 ≤ t := by
   classical
@@ -201,7 +207,7 @@ private lemma one_le_order (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s 
     rw [hc.degree_of_false (by simpa [h] using hcol.symm)] at h2'
     omega
 
-/-- A point of a generalized quadrangle of order `(s, t)` is collinear with `s (t + 1)` further
+/-- A point of a generalized quadrangle of order $`(s, t)` is collinear with $`s(t + 1)` further
 points. -/
 private lemma card_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hp : c p = false) : #{v | G.dist p v = 2} = s * (t + 1) := by
@@ -232,8 +238,8 @@ private lemma card_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder 
     exact eq_of_adj_of_adj hP (c.dist_eq_two_of_adj (Ne.symm hvL.1) hL hvL.2.symm) hL hvL.2.symm
       hM hvM.2.symm
 
-/-- Two collinear points of a generalized quadrangle of order `(s, t)` are both collinear with
-exactly `s - 1` further points: the other points of the line joining them. -/
+/-- Two collinear points of a generalized quadrangle of order $`(s, t)` are both collinear with
+exactly $`s - 1` further points: the other points of the line joining them. -/
 private lemma card_inter_of_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hp : c p = false) (hpq : G.dist p q = 2) :
     #{v | G.dist p v = 2 ∧ G.dist q v = 2} = s - 1 := by
@@ -257,8 +263,8 @@ private lemma card_inter_of_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : G.
     hc.degree_of_true (by simpa [hp] using (c.valid hpL).symm)]
   omega
 
-/-- Two noncollinear points of a generalized quadrangle of order `(s, t)` are both collinear with
-exactly `t + 1` points: one on each line through either of them. -/
+/-- Two noncollinear points of a generalized quadrangle of order $`(s, t)` are both collinear with
+exactly $`t + 1` points: one on each line through either of them. -/
 private lemma card_inter_of_dist_eq_four (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hq : c q = false) (hpq : G.dist p q = 4) :
     #{v | G.dist p v = 2 ∧ G.dist q v = 2} = t + 1 := by
@@ -294,8 +300,8 @@ private lemma card_inter_of_dist_eq_four (hP : G.IsGeneralizedPolygon 4) (hc : G
     · rintro rfl
       exact ⟨⟨hpu2, c.dist_eq_two_of_adj huq.symm hL huL⟩, huL⟩
 
-/-- Every point `p` of a generalized quadrangle has exactly one nearest point `a` on a line `L`:
-either `p` itself, or the point of `L` collinear with `p`. -/
+/-- Every point {lean}`p` of a generalized quadrangle has exactly one nearest point $`a` on a line
+{lean}`L`: either {lean}`p` itself, or the point of {lean}`L` collinear with {lean}`p`. -/
 private lemma card_nearest_eq_one [DecidableEq V] (hP : G.IsGeneralizedPolygon 4)
     (hL : c L = true) (hp : c p = false) :
     #{a ∈ G.neighborFinset L | a = p ∨ (G.dist a p = 2 ∧ ¬G.Adj p L)} = 1 := by
@@ -322,8 +328,9 @@ private lemma card_nearest_eq_one [DecidableEq V] (hP : G.IsGeneralizedPolygon 4
     · rintro rfl
       exact ⟨huL.symm, Or.inr ⟨by rw [dist_comm]; omega, hpL⟩⟩
 
-/-- In a generalized quadrangle of order `(s, t)`, the points whose nearest point on a line `L`
-is a given point `a` of `L` are `a` and the `st` points collinear with `a` off `L`. -/
+/-- In a generalized quadrangle of order $`(s, t)`, the points whose nearest point on a line
+{lean}`L` is a given point {lean}`a` of {lean}`L` are {lean}`a` and the $`st` points collinear with
+{lean}`a` off {lean}`L`. -/
 private lemma card_nearest_preimage [DecidableEq V] (hP : G.IsGeneralizedPolygon 4)
     (hc : G.HasOrder c s t) (hL : c L = true) (ha : G.Adj L a) :
     #{p ∈ ({v | c v = false} : Finset V) | a = p ∨ (G.dist a p = 2 ∧ ¬G.Adj p L)} =
@@ -350,7 +357,7 @@ private lemma card_nearest_preimage [DecidableEq V] (hP : G.IsGeneralizedPolygon
     card_neighborFinset_eq_degree, hc.degree_of_true hL, mul_add, mul_one]
   omega
 
-/-- A generalized quadrangle of order `(s, t)` has `(s + 1)(st + 1)` points. -/
+/-- A generalized quadrangle of order $`(s, t)` has $`(s + 1)(st + 1)` points. -/
 private lemma card_points (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t) :
     #{v | c v = false} = (s + 1) * (s * t + 1) := by
   classical
@@ -369,8 +376,8 @@ end Count
 
 variable [Fintype V] [DecidableRel G.Adj] {s t : ℕ}
 
-/-- **Generalized quadrangles.** The point graph of a generalized quadrangle of order `(s, t)` is
-strongly regular with parameters `((s + 1)(st + 1), s(t + 1), s − 1, t + 1)`. -/
+/-- *Generalized quadrangles.* The point graph of a generalized quadrangle of order $`(s, t)` is
+strongly regular with parameters $`((s + 1)(st + 1), s(t + 1), s - 1, t + 1)`. -/
 theorem isSRGWith_pointGraph (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t) :
     (G.pointGraph c false).IsSRGWith ((s + 1) * (s * t + 1)) (s * (t + 1)) (s - 1) (t + 1) where
   card := by rw [Fintype.card_subtype]; exact card_points hP hc
@@ -392,8 +399,8 @@ section Higman
 
 variable {x y w w' : V}
 
-/-- The points collinear with `w` and at distance at most `2` from a point `x` collinear with `w`
-are the `s` points other than `w` on the line `wx`. -/
+/-- The points collinear with {lean}`w` and at distance at most $`2` from a point {lean}`x`
+collinear with {lean}`w` are the {lean}`s` points other than {lean}`w` on the line $`wx`. -/
 private lemma card_dist_le_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hw : c w = false) (hwx : G.dist w x = 2) : #{z | G.dist w z = 2 ∧ G.dist x z ≤ 2} = s := by
   classical
@@ -422,8 +429,8 @@ private lemma card_dist_le_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder 
   simp
 
 omit [DecidableRel G.Adj] in
-/-- If `w` is collinear with two noncollinear points `x` and `y`, no point collinear with `w` is
-at distance at most `2` from both `x` and `y`. -/
+/-- If {lean}`w` is collinear with two noncollinear points {lean}`x` and {lean}`y`, no point
+collinear with {lean}`w` is at distance at most $`2` from both {lean}`x` and {lean}`y`. -/
 private lemma disjoint_dist_le_two (hP : G.IsGeneralizedPolygon 4) (hx : c x = false)
     (hxy : G.dist x y = 4) (hxw : G.dist x w = 2) (hyw : G.dist y w = 2) :
     Disjoint ({z | G.dist w z = 2 ∧ G.dist x z ≤ 2} : Finset V)
@@ -443,8 +450,9 @@ private lemma disjoint_dist_le_two (hP : G.IsGeneralizedPolygon 4) (hx : c x = f
   exact dist_ne_two hP c hxy (by rwa [dist_comm]) (by rwa [dist_comm])
     (by rw [dist_comm]; omega) (by rw [dist_comm]; omega) hwz
 
-/-- In Cameron's count, a point `w` collinear with both of two noncollinear points `x` and `y` is
-collinear with `s (t - 1)` points collinear with neither `x` nor `y`. -/
+/-- In Cameron's count, a point {lean}`w` collinear with both of two noncollinear points {lean}`x`
+and {lean}`y` is collinear with $`s(t - 1)` points collinear with neither {lean}`x` nor {lean}`y`.
+-/
 private lemma card_far_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hx : c x = false) (hxy : G.dist x y = 4) (hxw : G.dist x w = 2) (hyw : G.dist y w = 2) :
     #{z | (G.dist x z = 4 ∧ G.dist y z = 4) ∧ G.dist w z = 2} = s * (t - 1) := by
@@ -487,8 +495,9 @@ private lemma card_far_dist_eq_two (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOr
     rw [mul_add, mul_add, mul_one] at hsplit
     omega
 
-/-- In Cameron's count, two distinct points `w` and `w'` collinear with both of two noncollinear
-points `x` and `y` are both collinear with `t - 1` points collinear with neither `x` nor `y`. -/
+/-- In Cameron's count, two distinct points {lean}`w` and {lean}`w'` collinear with both of two
+noncollinear points {lean}`x` and {lean}`y` are both collinear with $`t - 1` points collinear with
+neither {lean}`x` nor {lean}`y`. -/
 private lemma card_far_dist_eq_two_and_dist_eq_two (hP : G.IsGeneralizedPolygon 4)
     (hc : G.HasOrder c s t) (hx : c x = false) (hxy : G.dist x y = 4) (hxw : G.dist x w = 2)
     (hyw : G.dist y w = 2) (hxw' : G.dist x w' = 2) (hyw' : G.dist y w' = 2) (hne : w ≠ w') :
@@ -537,8 +546,8 @@ private lemma card_far_dist_eq_two_and_dist_eq_two (hP : G.IsGeneralizedPolygon 
   omega
 
 omit [DecidableRel G.Adj] in
-/-- A point that is not at distance `4` from both `x` and `y` is one of them or collinear with one
-of them. -/
+/-- A point that is not at distance $`4` from both {lean}`x` and {lean}`y` is one of them or
+collinear with one of them. -/
 private lemma filter_not_far [DecidableEq V] (hP : G.IsGeneralizedPolygon 4) (hx : c x = false)
     (hy : c y = false) :
     ({v | c v = false} : Finset V).filter (fun z ↦ ¬(G.dist x z = 4 ∧ G.dist y z = 4)) =
@@ -563,7 +572,7 @@ private lemma filter_not_far [DecidableEq V] (hP : G.IsGeneralizedPolygon 4) (hx
     · exact ⟨(c.eq_of_dist_eq_two h).symm.trans hy, fun h' ↦ absurd h'.2 (by omega)⟩
 
 /-- In Cameron's count, the number of points collinear with neither of two noncollinear points
-`x` and `y`. -/
+{lean}`x` and {lean}`y`. -/
 private lemma card_far (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hx : c x = false) (hxy : G.dist x y = 4) :
     #{z | G.dist x z = 4 ∧ G.dist y z = 4} + 2 * (s * (t + 1) + 1) =
@@ -625,8 +634,9 @@ private lemma exists_dist_eq_four (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrd
   have hpos : 0 < s * t * s := Nat.mul_pos (Nat.mul_pos (by omega) (by omega)) (by omega)
   nlinarith
 
-/-- The first moment in Cameron's count: summed over the points `z` collinear with neither of two
-noncollinear points `x` and `y`, the number of points collinear with `x`, `y` and `z`. -/
+/-- The first moment in Cameron's count: summed over the points $`z` collinear with neither of two
+noncollinear points {lean}`x` and {lean}`y`, the number of points collinear with {lean}`x`,
+{lean}`y` and $`z`. -/
 private lemma sum_card_far (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t)
     (hx : c x = false) (hy : c y = false) (hxy : G.dist x y = 4) :
     ∑ z ∈ ({z | G.dist x z = 4 ∧ G.dist y z = 4} : Finset V),
@@ -686,7 +696,8 @@ private lemma pointGraph_ne_top (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder
 end Higman
 
 /-- The discriminant and the restricted eigenvalues of the strongly regular parameters
-`((s + 1)(st + 1), s(t + 1), s − 1, t + 1)`: `√Δ = s + t`, `r = s - 1` and `s' = -t - 1`. -/
+$`((s + 1)(st + 1), s(t + 1), s - 1, t + 1)`: $`\sqrt{\Delta} = s + t`, $`r = s - 1` and
+$`s' = -t - 1`. -/
 private lemma srgEigenvalues_quadrangle (hs : 1 ≤ s) :
     √(srgDiscriminant (s * (t + 1)) (s - 1) (t + 1)) = s + t ∧
       srgEigenvalueR (s * (t + 1)) (s - 1) (t + 1) = s - 1 ∧
@@ -705,8 +716,8 @@ private lemma srgEigenvalues_quadrangle (hs : 1 ≤ s) :
     ring
 
 /-- The multiplicities of the eigenvalues of the point graph of a generalized quadrangle of
-order `(s, t)`: `s (t + 1)` is simple, and the multiplicities of `s - 1` and `-t - 1` times
-`s + t` are `st(s + 1)(t + 1)` and `s²(st + 1)`. -/
+order $`(s, t)`: $`s(t + 1)` is simple, and the multiplicities of $`s - 1` and $`-t - 1` times
+$`s + t` are $`\operatorname{st}(s + 1)(t + 1)` and $`s^2(st + 1)`. -/
 private lemma adjEigenMultiplicity_pointGraph (hP : G.IsGeneralizedPolygon 4)
     (hc : G.HasOrder c s t) :
     (G.pointGraph c false).adjEigenMultiplicity ((s : ℝ) * (t + 1)) = 1 ∧
@@ -730,10 +741,11 @@ private lemma adjEigenMultiplicity_pointGraph (hP : G.IsGeneralizedPolygon 4)
         s ^ 2 * (s * t + 1) := by linear_combination hg / 2
     exact_mod_cast this
 
-/-- **The spectrum of a generalized quadrangle.** For order `(s, t)` (where necessarily
-`s, t ≥ 1`): `s + t` divides `st(s + 1)(t + 1)` and `s²(st + 1)`, and the point graph has spectrum
-`s(t + 1)` once, `s − 1` with multiplicity `st(s + 1)(t + 1)/(s + t)` and `−t − 1` with
-multiplicity `s²(st + 1)/(s + t)`. -/
+/-- *The spectrum of a generalized quadrangle.* For order $`(s, t)` (where necessarily
+$`s, t \ge 1`): $`s + t` divides $`\operatorname{st}(s + 1)(t + 1)` and $`s^2(st + 1)`, and the
+point graph has spectrum $`s(t + 1)` once, $`s - 1` with multiplicity
+$`\operatorname{st}(s + 1)(t + 1)/(s + t)` and $`-t - 1` with multiplicity $`s^2(st + 1)/(s + t)`.
+-/
 theorem adjSpectrum_pointGraph [DecidableEq V] (hP : G.IsGeneralizedPolygon 4)
     (hc : G.HasOrder c s t) :
     (s + t) ∣ s * t * (s + 1) * (t + 1) ∧ (s + t) ∣ s ^ 2 * (s * t + 1) ∧
@@ -776,7 +788,7 @@ theorem adjSpectrum_pointGraph [DecidableEq V] (hP : G.IsGeneralizedPolygon 4)
   omega
 
 /-- The arithmetic of Cameron's count: the Cauchy–Schwarz inequality between its two moments
-reads `t (t + 1) (t - 1) (s - 1) (s² - t) ≥ 0`. -/
+reads $`t (t + 1) (t - 1) (s - 1) (s^2 - t) \ge 0`. -/
 private lemma le_sq_of_sq_le {d : ℕ} (hs : 1 < s) (ht : 2 ≤ t)
     (hd : d + 2 * (s * (t + 1) + 1) = (s + 1) * (s * t + 1) + (t + 1))
     (cs : ((t + 1) * (s * (t - 1))) ^ 2 ≤ d * ((t + 1) * (s * (t - 1) + t * (t - 1)))) :
@@ -801,8 +813,8 @@ private lemma le_sq_of_sq_le {d : ℕ} (hs : 1 < s) (ht : 2 ≤ t)
   have hlt' : (s : ℤ) ^ 2 < t := by exact_mod_cast hlt
   nlinarith [mul_lt_mul_of_pos_left hlt' hX]
 
-/-- **Higman's inequality**, first half. A generalized quadrangle of order `(s, t)` with `s > 1`
-has `t ≤ s²`. -/
+/-- *Higman's inequality*, first half. A generalized quadrangle of order $`(s, t)` with $`s > 1`
+has $`t \le s^2`. -/
 theorem le_sq (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t) (hs : 1 < s) :
     t ≤ s ^ 2 := by
   obtain ht | ht := Nat.lt_or_ge t 2
@@ -817,8 +829,8 @@ theorem le_sq (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t) (hs : 1 < 
   rw [sum_card_far hP hc hx hy hxy, sum_sq_card_far hP hc hx hy hxy] at cs
   exact le_sq_of_sq_le hs ht (card_far hP hc hx hxy) cs
 
-/-- **Higman's inequality.** A generalized quadrangle of order `(s, t)` with `s, t > 1` has
-`t ≤ s²` and `s ≤ t²`. -/
+/-- *Higman's inequality.* A generalized quadrangle of order $`(s, t)` with $`s, t > 1` has
+$`t \le s^2` and $`s \le t^2`. -/
 theorem higman (hP : G.IsGeneralizedPolygon 4) (hc : G.HasOrder c s t) (hs : 1 < s)
     (ht : 1 < t) : t ≤ s ^ 2 ∧ s ≤ t ^ 2 := by
   -- The second inequality is the first one for the dual quadrangle, with the colours exchanged.

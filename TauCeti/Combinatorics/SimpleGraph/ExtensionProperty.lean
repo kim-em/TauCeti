@@ -7,33 +7,36 @@ module
 
 public import Mathlib.Combinatorics.Colex
 public import Mathlib.Combinatorics.SimpleGraph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extension property and the Rado graph
 
-A simple graph has the *extension property* when, for any two disjoint finite sets of vertices
-`s` and `t`, some vertex outside `t` is adjacent to every vertex of `s` and to no vertex of `t`.
+A simple graph has the _extension property_ when, for any two disjoint finite sets of vertices $`s`
+and $`t`, some vertex outside $`t` is adjacent to every vertex of $`s` and to no vertex of $`t`.
 Graphs with this property are the models of the theory of the random graph.
 
-The Rado graph `TauCeti.radoGraph` on `ℕ`, in which `i < j` are adjacent when bit `i` of `j` is
-set, has the extension property.
+The Rado graph {forward}`TauCeti.radoGraph` on $`\mathbb{N}`, in which $`i < j` are adjacent when
+bit $`i` of $`j` is set, has the extension property.
 
 ## Main definitions
 
-* `SimpleGraph.HasExtensionProperty`: the extension property.
-* `TauCeti.radoGraph`: the Rado graph on `ℕ`.
+* {forward}`SimpleGraph.HasExtensionProperty`: the extension property.
+* {forward}`TauCeti.radoGraph`: the Rado graph on $`\mathbb{N}`.
 
 ## Main results
 
-* `SimpleGraph.HasExtensionProperty.infinite_setOf_witness`: the witness set for each disjoint
-  finite request is infinite.
-* `SimpleGraph.HasExtensionProperty.infinite`: in particular, the vertex type is infinite.
-* `TauCeti.hasExtensionProperty_radoGraph`: the Rado graph has the extension property.
+* {forward}`SimpleGraph.HasExtensionProperty.infinite_setOf_witness`: the witness set for each
+  disjoint finite request is infinite.
+* {forward}`SimpleGraph.HasExtensionProperty.infinite`: in particular, the vertex type is infinite.
+* {forward}`TauCeti.hasExtensionProperty_radoGraph`: the Rado graph has the extension property.
 
 ## References
 
-* Richard Rado, *Universal graphs and universal functions*, Acta Arith. 9 (1964), 331–340.
-* Peter J. Cameron, *The random graph*, in *The Mathematics of Paul Erdős II*, Springer, 1997.
+* Richard Rado, _Universal graphs and universal functions_, Acta Arith. 9 (1964), 331–340.
+* Peter J. Cameron, _The random graph_, in _The Mathematics of Paul Erdős II_, Springer, 1997.
 -/
 
 public section
@@ -47,8 +50,8 @@ namespace SimpleGraph
 variable {G : SimpleGraph V}
 
 /-- A simple graph has the extension property when for any two disjoint finite sets of vertices
-`s` and `t` there is a vertex outside `t` adjacent to every vertex of `s` and to no vertex of
-`t`. Such a vertex also lies outside `s`, since the graph has no loops. -/
+$`s` and $`t` there is a vertex outside $`t` adjacent to every vertex of $`s` and to no vertex of
+$`t`. Such a vertex also lies outside $`s`, since the graph has no loops. -/
 def HasExtensionProperty (G : SimpleGraph V) : Prop :=
   ∀ s t : Finset V, Disjoint s t →
     ∃ z, z ∉ t ∧ (∀ u ∈ s, G.Adj z u) ∧ ∀ w ∈ t, ¬ G.Adj z w
@@ -59,8 +62,9 @@ theorem hasExtensionProperty_def : G.HasExtensionProperty ↔ ∀ s t : Finset V
 
 namespace HasExtensionProperty
 
-/-- In a graph with the extension property, disjoint finite sets `s` and `t` admit infinitely many
-vertices outside `t` adjacent to every vertex in `s` and nonadjacent to every vertex in `t`. -/
+/-- In a graph with the extension property, disjoint finite sets {lean}`s` and {lean}`t` admit
+infinitely many vertices outside {lean}`t` adjacent to every vertex in {lean}`s` and nonadjacent to
+every vertex in {lean}`t`. -/
 theorem infinite_setOf_witness (hG : G.HasExtensionProperty) {s t : Finset V}
     (hst : Disjoint s t) :
     {z | z ∉ t ∧ (∀ u ∈ s, G.Adj z u) ∧ ∀ w ∈ t, ¬ G.Adj z w}.Infinite := by
@@ -95,11 +99,12 @@ namespace TauCeti
 
 open SimpleGraph
 
-/-- The Rado graph on `ℕ`: two numbers `i < j` are adjacent when bit `i` of `j` is set. -/
+/-- The Rado graph on $`\mathbb{N}`: two numbers $`i < j` are adjacent when bit $`i` of $`j` is set.
+-/
 def radoGraph : SimpleGraph ℕ := fromRel fun i j => j.testBit i
 
-/-- Distinct numbers `i` and `j` are adjacent in the Rado graph when bit `i` of `j` is set or bit
-`j` of `i` is set. -/
+/-- Distinct numbers {lean}`i` and {lean}`j` are adjacent in the Rado graph when bit {lean}`i` of
+{lean}`j` is set or bit {lean}`j` of {lean}`i` is set. -/
 @[simp]
 theorem radoGraph_adj {i j : ℕ} : radoGraph.Adj i j ↔ i ≠ j ∧ (j.testBit i ∨ i.testBit j) :=
   fromRel_adj _ _ _

@@ -8,29 +8,35 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.LineGraph
 public import TauCeti.Combinatorics.SimpleGraph.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Johnson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangular graph is the line graph of the complete graph
 
-The triangular graph `J(|α|, 2)` is isomorphic to the line graph of the complete graph on `α`. An
-edge `s(a, b)` of `⊤` corresponds to the `2`-subset `{a, b}` of `α`. Two distinct edges share an
-endpoint exactly when the corresponding `2`-subsets meet, which is adjacency in `J(|α|, 2)`.
+The triangular graph $`J(|\alpha|, 2)` is isomorphic to the line graph of the complete graph on
+$`\alpha`. An edge $`s(a, b)` of $`\top` corresponds to the $`2`-subset $`\{a, b\}` of $`\alpha`.
+Two distinct edges share an endpoint exactly when the corresponding $`2`-subsets meet, which is
+adjacency in $`J(|\alpha|, 2)`.
 
 ## Main definitions
 
-* `TauCeti.lineGraphTopIsoJohnsonGraph α`: the line graph of the complete graph on `α` is
-  isomorphic to `J(|α|, 2)`, via `SimpleGraph.topEdgeSetEquivFinsetCardTwo`.
+* {forward}`TauCeti.lineGraphTopIsoJohnsonGraph`: the line graph of the complete graph on
+  $`\alpha` is isomorphic to $`J(|\alpha|, 2)`, via
+  {name}`SimpleGraph.topEdgeSetEquivFinsetCardTwo`.
 
 ## Main results
 
-* `TauCeti.coe_lineGraphTopIsoJohnsonGraph_apply`, `TauCeti.lineGraphTopIsoJohnsonGraph_apply_mk`:
-  the isomorphism sends the edge `s(a, b)` to the `2`-subset `{a, b}`.
-* `TauCeti.nonempty_iso_johnsonGraph_two_lineGraph`: `J(|α|, 2)` is isomorphic to the line graph
-  of the complete graph on `α`.
+* {forward}`TauCeti.coe_lineGraphTopIsoJohnsonGraph_apply`,
+  {forward}`TauCeti.lineGraphTopIsoJohnsonGraph_apply_mk`: the isomorphism sends the edge $`s(a, b)`
+  to the $`2`-subset $`\{a, b\}`.
+* {forward}`TauCeti.nonempty_iso_johnsonGraph_two_lineGraph`: $`J(|\alpha|, 2)` is isomorphic to the
+  line graph of the complete graph on $`\alpha`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Section 1.4.5, p. 10, and Section 12.4.2, p. 179.
 -/
 
@@ -44,8 +50,8 @@ variable {α : Type*} [DecidableEq α]
 
 variable (α)
 
-/-- The line graph of the complete graph on `α` is isomorphic to the triangular graph
-`J(|α|, 2)`, sending the edge `s(a, b)` to the `2`-subset `{a, b}`. -/
+/-- The line graph of the complete graph on {lean}`α` is isomorphic to the triangular graph
+$`J(|\alpha|, 2)`, sending the edge $`s(a, b)` to the $`2`-subset $`\{a, b\}`. -/
 noncomputable def lineGraphTopIsoJohnsonGraph :
     (⊤ : _root_.SimpleGraph α).lineGraph ≃g johnsonGraph α 2 where
   toEquiv := _root_.SimpleGraph.topEdgeSetEquivFinsetCardTwo α
@@ -74,8 +80,8 @@ theorem lineGraphTopIsoJohnsonGraph_symm_apply_pair {x y : α} (hxy : x ≠ y) :
     (lineGraphTopIsoJohnsonGraph α).symm ⟨{x, y}, card_pair hxy⟩ = ⟨s(x, y), hxy⟩ :=
   _root_.SimpleGraph.topEdgeSetEquivFinsetCardTwo_symm_apply_pair hxy
 
-/-- `J(|α|, 2)` is isomorphic to the line graph of the complete graph on `α`; for `α = Fin n`
-this is `J(n, 2) ≅ L(Kₙ)`. -/
+/-- $`J(|\alpha|, 2)` is isomorphic to the line graph of the complete graph on {lean}`α`; for
+{forward_lean}`α = Fin n` this is $`J(n, 2) \cong L(K_n)`. -/
 theorem nonempty_iso_johnsonGraph_two_lineGraph :
     Nonempty (johnsonGraph α 2 ≃g (⊤ : _root_.SimpleGraph α).lineGraph) :=
   ⟨(lineGraphTopIsoJohnsonGraph α).symm⟩

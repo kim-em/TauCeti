@@ -13,96 +13,122 @@ public import TauCeti.Combinatorics.SimpleGraph.VertexCover
 
 import TauCeti.Combinatorics.SimpleGraph.Maps
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal matchings, maximum matchings, the matching number, and vertex-cover duality
 
-This file develops the basic extremal theory of matchings on a simple graph `G`, parallel to
-Mathlib's `SimpleGraph.vertexCoverNum`:
+This file develops the basic extremal theory of matchings on a simple graph $`G`, parallel to
+Mathlib's {name}`SimpleGraph.vertexCoverNum`:
 
 * A subgraph is a maximal matching if and only if it is a matching whose vertex set covers every
-  edge of `G` (`SimpleGraph.Subgraph.maximal_isMatching_iff`).
-* Every matching `M` has twice as many vertices as edges in both `ℕ∞` and `ℕ`
-  (`SimpleGraph.Subgraph.IsMatching.encard_verts`, `SimpleGraph.Subgraph.IsMatching.ncard_verts`),
-  and at most as many edges as the vertices in any vertex cover `C`
-  (`SimpleGraph.Subgraph.IsMatching.encard_edgeSet_le_encard_of_isVertexCover`).
-* In a bipartite graph with sides `L` and `R`, the matched vertices in `L` are in bijection with
-  the edges of `M` (`SimpleGraph.Subgraph.IsMatching.encard_verts_inter_left`,
-  `SimpleGraph.Subgraph.IsMatching.ncard_verts_inter_left`), characterizing when `M` saturates a
-  finite side `L` (`SimpleGraph.Subgraph.IsMatching.verts_superset_iff_encard_edgeSet_eq`,
-  `SimpleGraph.Subgraph.IsMatching.verts_superset_iff_ncard_edgeSet_eq`).
+  edge of $`G` ({forward}`SimpleGraph.Subgraph.maximal_isMatching_iff`).
+* Every matching $`M` has twice as many vertices as edges in both {lean}`ℕ∞` and $`\mathbb{N}`
+  ({forward}`SimpleGraph.Subgraph.IsMatching.encard_verts`,
+  {forward}`SimpleGraph.Subgraph.IsMatching.ncard_verts`), and at most as many edges as the vertices
+  in any vertex cover $`C`
+  ({forward}`SimpleGraph.Subgraph.IsMatching.encard_edgeSet_le_encard_of_isVertexCover`).
+* In a bipartite graph with sides $`L` and $`R`, the matched vertices in $`L` are in bijection with
+  the edges of $`M` ({forward}`SimpleGraph.Subgraph.IsMatching.encard_verts_inter_left`,
+  {forward}`SimpleGraph.Subgraph.IsMatching.ncard_verts_inter_left`), characterizing when $`M`
+  saturates a finite side $`L`
+  ({forward}`SimpleGraph.Subgraph.IsMatching.verts_superset_iff_encard_edgeSet_eq`,
+  {forward}`SimpleGraph.Subgraph.IsMatching.verts_superset_iff_ncard_edgeSet_eq`).
 * A graph on an odd number of vertices has no perfect matching
-  (`SimpleGraph.ncard_isPerfectMatching_eq_zero_of_odd`).
+  ({forward}`SimpleGraph.ncard_isPerfectMatching_eq_zero_of_odd`).
 * Matchings pull back along an embedding when the neighbours of its image stay in its range
-  (`SimpleGraph.Subgraph.IsMatching.comap`). Hence the matchings of a disjoint sum `G ⊕g H` are the
-  pairs of matchings of `G` and `H` (`SimpleGraph.isMatching_subgraphSumEquiv_symm_iff`), and the
-  matchings of an induced graph `G.induce s` are the matchings of `G` with vertices in `s`
-  (`SimpleGraph.isMatching_subgraphInduceEquiv_iff`). These are packaged as the equivalences
-  `SimpleGraph.matchingSumEquiv` and `SimpleGraph.matchingInduceEquiv` between types of matchings.
-* For `G₁ ≤ G₂`, the matchings of `G₁` are matchings of `G₂`
-  (`SimpleGraph.isMatching_subgraphEquivOfLE_iff`). The matchings of `G.deleteIncidenceSet a` are
-  the matchings of `G` missing `a`
-  (`SimpleGraph.Subgraph.IsMatching.notMem_verts_deleteIncidenceSet`,
-  `SimpleGraph.Subgraph.IsMatching.exists_isMatching_deleteIncidenceSet`,
-  `SimpleGraph.Subgraph.IsMatching.exists_isMatching_of_deleteIncidenceSet`).
-* The matching number `SimpleGraph.matchingNum G : ℕ∞` is the supremum of `M.edgeSet.encard` over
-  all matchings `M : G.Subgraph`. Every simple graph with finite matching number admits a matching
-  attaining `G.matchingNum` (`SimpleGraph.matchingNum_exists`) and a maximal matching
-  (`SimpleGraph.exists_maximal_isMatching`), and every simple graph satisfies
-  `G.matchingNum ≤ G.vertexCoverNum` and `G.vertexCoverNum ≤ 2 * G.matchingNum`.
-* A subgraph `M` is a *maximum matching* (`SimpleGraph.Subgraph.IsMaximumMatching M`) if it is a
-  matching whose edge set has `encard` at least that of every matching of `G`. A matching is maximum
-  if and only if its edge-set `encard` equals `G.matchingNum`, every perfect matching is maximum,
-  and every graph with finite matching number admits a maximum matching.
-* **Optimality certificates**: whenever `M.edgeSet.encard = c.encard` in `ℕ∞` for a matching `M`
-  and a vertex cover `c`, `M` is a maximum matching
-  (`SimpleGraph.Subgraph.IsMatching.isMaximumMatching_of_encard_edgeSet_eq`) and `c` is a minimum
-  vertex cover (`SimpleGraph.IsVertexCover.isMinimumVertexCover_of_encard_eq`), with `Set.ncard`
-  forms for finite covers (`c.Finite`).
+  ({forward}`SimpleGraph.Subgraph.IsMatching.comap`). Hence the matchings of a disjoint sum
+  $`G \oplus g H` are the pairs of matchings of $`G` and $`H`
+  ({forward}`SimpleGraph.isMatching_subgraphSumEquiv_symm_iff`), and the matchings of an induced
+  graph {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).induce s` are the matchings of $`G`
+  with vertices in $`s` ({forward}`SimpleGraph.isMatching_subgraphInduceEquiv_iff`). These are
+  packaged as the equivalences {forward}`SimpleGraph.matchingSumEquiv` and
+  {forward}`SimpleGraph.matchingInduceEquiv` between types of matchings.
+* For $`G_1 \le G_2`, the matchings of $`G_1` are matchings of $`G_2`
+  ({forward}`SimpleGraph.isMatching_subgraphEquivOfLE_iff`). The matchings of
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).deleteIncidenceSet a` are the matchings of
+  $`G` missing $`a` ({forward}`SimpleGraph.Subgraph.IsMatching.notMem_verts_deleteIncidenceSet`,
+  {forward}`SimpleGraph.Subgraph.IsMatching.exists_isMatching_deleteIncidenceSet`,
+  {forward}`SimpleGraph.Subgraph.IsMatching.exists_isMatching_of_deleteIncidenceSet`).
+* The matching number
+  {forward_lean (ns := SimpleGraph)}`(SimpleGraph.matchingNum (G : SimpleGraph V) : ℕ∞)` is the
+  supremum of
+  {forward_lean (ns := SimpleGraph)}`(M : SimpleGraph.Subgraph (G : SimpleGraph V)).edgeSet.encard`
+  over all matchings
+  {forward_lean (ns := SimpleGraph)}`(M : SimpleGraph.Subgraph (G : SimpleGraph V))`. Every simple
+  graph with finite matching number admits a matching attaining
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum`
+  ({forward}`SimpleGraph.matchingNum_exists`) and a maximal matching
+  ({forward}`SimpleGraph.exists_maximal_isMatching`), and every simple graph satisfies
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum ≤ G.vertexCoverNum` and
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).vertexCoverNum ≤ 2 * G.matchingNum`.
+* A subgraph $`M` is a _maximum matching_ ({forward_lean}`SimpleGraph.Subgraph.IsMaximumMatching M`)
+  if it is a matching whose edge set has {name}`Set.encard` at least that of every matching of $`G`.
+  A matching is maximum if and only if its edge-set {name}`Set.encard` equals
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum`, every perfect matching is
+  maximum, and every graph with finite matching number admits a maximum matching.
+* *Optimality certificates*: whenever
+  {forward_lean (ns := SimpleGraph)}`(M : SimpleGraph.Subgraph (G : SimpleGraph V)).edgeSet.encard = (c : Set V).encard`
+  in {lean}`ℕ∞` for a matching $`M` and a vertex cover $`c`, $`M` is a maximum matching
+  ({forward}`SimpleGraph.Subgraph.IsMatching.isMaximumMatching_of_encard_edgeSet_eq`) and $`c` is a
+  minimum vertex cover ({forward}`SimpleGraph.IsVertexCover.isMinimumVertexCover_of_encard_eq`),
+  with {name}`Set.ncard` forms for finite covers
+  ({forward_lean (ns := SimpleGraph)}`(c : Set V).Finite`).
 
 ## Main definitions
 
-* `SimpleGraph.matchingNum`: the supremum of `M.edgeSet.encard` over matchings `M` of `G`.
-* `SimpleGraph.Subgraph.IsMaximumMatching M`: `M` is a matching maximizing `M.edgeSet.encard`.
+* {forward}`SimpleGraph.matchingNum`: the supremum of
+  {forward_lean (ns := SimpleGraph)}`(M : SimpleGraph.Subgraph (G : SimpleGraph V)).edgeSet.encard`
+  over matchings $`M` of $`G`.
+* {forward_lean}`SimpleGraph.Subgraph.IsMaximumMatching M`: $`M` is a matching maximizing
+  {forward_lean (ns := SimpleGraph)}`(M : SimpleGraph.Subgraph (G : SimpleGraph V)).edgeSet.encard`.
 
 ## Main results
 
-* `SimpleGraph.Subgraph.maximal_isMatching_iff`: a matching is maximal precisely when its vertex
-  set is a vertex cover of `G`.
-* `SimpleGraph.Subgraph.IsMatching.induce`: a subset of matched vertices closed under matching
-  edges inherits a matching.
-* `SimpleGraph.Subgraph.IsMatching.encard_edgeSet_le_encard_of_isVertexCover`: weak duality between
-  matchings and vertex covers.
-* `SimpleGraph.Subgraph.IsMatching.encard_verts_inter_left`,
-  `SimpleGraph.Subgraph.IsMatching.verts_superset_iff_encard_edgeSet_eq`: matched-side edge
+* {forward}`SimpleGraph.Subgraph.maximal_isMatching_iff`: a matching is maximal precisely when its
+  vertex set is a vertex cover of $`G`.
+* {forward}`SimpleGraph.Subgraph.IsMatching.induce`: a subset of matched vertices closed under
+  matching edges inherits a matching.
+* {forward}`SimpleGraph.Subgraph.IsMatching.encard_edgeSet_le_encard_of_isVertexCover`: weak duality
+  between matchings and vertex covers.
+* {forward}`SimpleGraph.Subgraph.IsMatching.encard_verts_inter_left`,
+  {forward}`SimpleGraph.Subgraph.IsMatching.verts_superset_iff_encard_edgeSet_eq`: matched-side edge
   counting and saturation in bipartite graphs.
-* `SimpleGraph.matchingNum_exists` and `SimpleGraph.exists_maximal_isMatching`: existence of
-  attaining and maximal matchings when `G.matchingNum ≠ ⊤`.
-* `SimpleGraph.matchingNum_le_vertexCoverNum` and
-  `SimpleGraph.vertexCoverNum_le_two_mul_matchingNum`: general two-sided bounds between the
+* {forward}`SimpleGraph.matchingNum_exists` and {forward}`SimpleGraph.exists_maximal_isMatching`:
+  existence of attaining and maximal matchings when
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum ≠ ⊤`.
+* {forward}`SimpleGraph.matchingNum_le_vertexCoverNum` and
+  {forward}`SimpleGraph.vertexCoverNum_le_two_mul_matchingNum`: general two-sided bounds between the
   matching number and the vertex cover number.
-* `SimpleGraph.Subgraph.isMaximumMatching_iff_encard_edgeSet_eq`: a matching is maximum if and only
-  if its edge-set `encard` equals `G.matchingNum`.
-* `SimpleGraph.exists_isMaximumMatching`: every simple graph with finite matching number admits a
-  maximum matching.
-* `SimpleGraph.Subgraph.IsMaximumMatching.maximal`: every finite maximum matching is maximal.
-* `SimpleGraph.Subgraph.IsMaximumMatching.comap`: pull back a maximum matching along an
+* {forward}`SimpleGraph.Subgraph.isMaximumMatching_iff_encard_edgeSet_eq`: a matching is maximum if
+  and only if its edge-set {name}`Set.encard` equals
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum`.
+* {forward}`SimpleGraph.exists_isMaximumMatching`: every simple graph with finite matching number
+  admits a maximum matching.
+* {forward}`SimpleGraph.Subgraph.IsMaximumMatching.maximal`: every finite maximum matching is
+  maximal.
+* {forward}`SimpleGraph.Subgraph.IsMaximumMatching.comap`: pull back a maximum matching along an
   embedding whose range is closed under matching edges and excludes finitely many matched
-  vertices. Use `SimpleGraph.Embedding.induce` to restrict to an induced graph.
-* `SimpleGraph.Subgraph.IsPerfectMatching.isMaximumMatching`: every perfect matching is maximum.
-* `SimpleGraph.Iso.isMaximumMatching_map`: graph isomorphisms preserve maximum matchings.
-* `SimpleGraph.Subgraph.isMaximumMatching_iff_ncard_edgeSet_le`: when `G.matchingNum ≠ ⊤`,
-  being maximum is equivalently characterized by `Set.ncard`.
-* `SimpleGraph.Subgraph.IsMatching.isMaximumMatching_of_encard_edgeSet_eq`,
-  `SimpleGraph.IsVertexCover.isMinimumVertexCover_of_encard_eq`: matching-cover optimality
-  certificates in `ℕ∞` (and `Set.ncard` forms for finite covers), together with extremal witness
-  and dual-witness characterizations whenever `G.matchingNum = G.vertexCoverNum`.
+  vertices. Use {name}`SimpleGraph.Embedding.induce` to restrict to an induced graph.
+* {forward}`SimpleGraph.Subgraph.IsPerfectMatching.isMaximumMatching`: every perfect matching is
+  maximum.
+* {forward}`SimpleGraph.Iso.isMaximumMatching_map`: graph isomorphisms preserve maximum matchings.
+* {forward}`SimpleGraph.Subgraph.isMaximumMatching_iff_ncard_edgeSet_le`: when
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum ≠ ⊤`, being maximum is
+  equivalently characterized by {name}`Set.ncard`.
+* {forward}`SimpleGraph.Subgraph.IsMatching.isMaximumMatching_of_encard_edgeSet_eq`,
+  {forward}`SimpleGraph.IsVertexCover.isMinimumVertexCover_of_encard_eq`: matching-cover optimality
+  certificates in {lean}`ℕ∞` (and {name}`Set.ncard` forms for finite covers), together with extremal
+  witness and dual-witness characterizations whenever
+  {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).matchingNum = G.vertexCoverNum`.
 
 ## References
 
 * [Mathlib PR #33032](https://github.com/leanprover-community/mathlib4/pull/33032) for the design
-  precedent of `SimpleGraph.Subgraph.IsMaximumMatching` and the matching-cover optimality
-  certificates (while `SimpleGraph.matchingNum` and its basic API precede that interface).
+  precedent of {forward}`SimpleGraph.Subgraph.IsMaximumMatching` and the matching-cover optimality
+  certificates (while {forward}`SimpleGraph.matchingNum` and its basic API precede that interface).
 -/
 
 public section
@@ -113,8 +139,9 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G G' : SimpleGraph V} {H : SimpleGraph W}
 
-/-- A graph that alternates with respect to another graph has at most two neighbours at each
-vertex: a third neighbour `c` of `v` equals one of two distinct neighbours `a` and `b`. -/
+/-- A graph that alternates with respect to another graph has at most two neighbours at each vertex:
+a third neighbour {lean}`c` of {lean}`v` equals one of two distinct neighbours {lean}`a` and
+{lean}`b`. -/
 theorem IsAlternating.eq_or_eq_of_adj {K : SimpleGraph V} {v a b c : V}
     (h : K.IsAlternating G') (hab : a ≠ b) (ha : K.Adj v a) (hb : K.Adj v b) (hc : K.Adj v c) :
     c = a ∨ c = b := by
@@ -124,8 +151,8 @@ theorem IsAlternating.eq_or_eq_of_adj {K : SimpleGraph V} {v a b c : V}
   have := h (Ne.symm hne.2) hb hc
   tauto
 
-/-- If a subgraph `N` alternates with respect to a subgraph `M`, then of two distinct edges of `N`
-at a vertex, exactly one lies in `M`. -/
+/-- If a subgraph {lean}`N` alternates with respect to a subgraph {lean}`M`, then of two distinct
+edges of {lean}`N` at a vertex, exactly one lies in {lean}`M`. -/
 theorem IsAlternating.subgraph_adj_iff_not_adj {M N : G.Subgraph} {v a b : V}
     (h : N.spanningCoe.IsAlternating M.spanningCoe) (hab : a ≠ b) (ha : N.Adj v a)
     (hb : N.Adj v b) : M.Adj v a ↔ ¬M.Adj v b := by
@@ -159,8 +186,8 @@ theorem IsMatching.sup_subgraphOfAdj {M : G.Subgraph} {u v : V} (hM : M.IsMatchi
     subgraphOfAdj_verts, Set.disjoint_left]
   exact fun _ hx hy ↦ havoid hx hy
 
-/-- A subgraph `M` is a maximal matching if and only if it is a matching and its vertex set is a
-vertex cover of `G`. -/
+/-- A subgraph {lean}`M` is a maximal matching if and only if it is a matching and its vertex set is
+a vertex cover of {lean}`G`. -/
 theorem maximal_isMatching_iff :
     Maximal IsMatching M ↔ M.IsMatching ∧ G.IsVertexCover M.verts := by
   refine ⟨fun ⟨hM, hmax⟩ ↦ ⟨hM, fun u v huv ↦ ?_⟩, fun ⟨hM, hcov⟩ ↦ ⟨hM, fun M' hM' hle ↦ ?_⟩⟩
@@ -180,8 +207,10 @@ theorem maximal_isMatching_iff :
     obtain ⟨y, hxy, -⟩ := hM' hx
     exact (hadj hxy).fst_mem
 
-/-- Build a bijection `M.edgeSet × Bool ≃ M.verts` by reading the two ordered endpoints `Sym2.out`
-of each matching edge. Kept `private` because its values depend on `Sym2.out`'s choice. -/
+/-- Build a bijection {lean}`M.edgeSet × Bool ≃ M.verts` by reading the two ordered endpoints
+{name}`Quot.out` of each matching edge. Kept private because its values depend on the choice
+made by {name}`Quot.out`.
+-/
 private noncomputable def vertsEquivEdgeSetProdBool (hM : M.IsMatching) :
     M.edgeSet × Bool ≃ M.verts := by
   have hout (e : M.edgeSet) : M.Adj e.val.out.1 e.val.out.2 := by
@@ -236,8 +265,9 @@ theorem IsMatching.ncard_verts (hM : M.IsMatching) :
   have hb : Nat.card Bool = 2 := by simp
   rw [hb, mul_comm]
 
-/-- The preimage of a matching of `H` along an embedding `f : G ↪g H` is a matching of `G`,
-provided every `M`-neighbour of a vertex `f v` lies in the range of `f`. -/
+/-- The preimage of a matching of {lean}`H` along an embedding $`f : G \hookrightarrow g H` is a
+matching of {lean}`G`, provided every {lean}`M`-neighbour of a vertex {lean}`f v` lies in the range
+of {lean}`f`. -/
 protected theorem IsMatching.comap (f : G ↪g H) {M : H.Subgraph} (hM : M.IsMatching)
     (hf : ∀ v w, M.Adj (f v) w → w ∈ Set.range f) : (M.comap f.toHom).IsMatching := by
   intro v hv
@@ -246,9 +276,11 @@ protected theorem IsMatching.comap (f : G ↪g H) {M : H.Subgraph} (hM : M.IsMat
   exact ⟨u, ⟨f.map_adj_iff.1 (M.adj_sub hw), hw⟩, fun u' hu' ↦ f.injective (hu _ hu'.2)⟩
 
 /-- Inducing a matching on a subset of its vertices closed under matching edges gives a matching.
-This generalizes Mathlib's `SimpleGraph.Subgraph.IsMatching.induce_connectedComponent`
-(revision `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`) by using closure under the matching
-adjacency in place of membership in an ambient connected component. -/
+This generalizes Mathlib's {name}`SimpleGraph.Subgraph.IsMatching.induce_connectedComponent`
+(revision
+[9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52](https://github.com/leanprover-community/mathlib4/commit/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52))
+by using closure under the matching adjacency in place of membership in an ambient connected
+component. -/
 theorem IsMatching.induce (hM : M.IsMatching) {s : Set V} (hs : s ⊆ M.verts)
     (hclosed : ∀ ⦃u v⦄, u ∈ s → M.Adj u v → v ∈ s) : (M.induce s).IsMatching := by
   let f := Embedding.induce (G := G) s
@@ -258,23 +290,23 @@ theorem IsMatching.induce (hM : M.IsMatching) {s : Set V} (hs : s ⊆ M.verts)
   simpa only [f, map_comap_eq_induce, Embedding.range_induce, Set.inter_eq_right.mpr hs] using
     hrestricted.map f.toHom f.injective
 
-/-- A set of vertices of a matching `M` that contains the `M`-partner of each of its vertices has
-even `Set.ncard`: it is the vertex set of the matching `M.induce T`. When `T` is infinite its
-`Set.ncard` is zero. -/
+/-- A set of vertices of a matching {lean}`M` that contains the {lean}`M`-partner of each of its
+vertices has even {name}`Set.ncard`: it is the vertex set of the matching {lean}`M.induce T`. When
+{lean}`T` is infinite its {name}`Set.ncard` is zero. -/
 theorem IsMatching.even_ncard_of_forall_adj_mem (hM : M.IsMatching) {T : Set V}
     (hT : T ⊆ M.verts) (hcl : ∀ ⦃a b⦄, a ∈ T → M.Adj a b → b ∈ T) : Even T.ncard := by
   have h := (hM.induce hT hcl).ncard_verts
   rw [induce_verts] at h
   exact ⟨_, h.trans (two_mul _)⟩
 
-/-- Twice `Set.encard` of the edge set of a matching is at most `ENat.card V`. -/
+/-- Twice {name}`Set.encard` of the edge set of a matching is at most {lean}`ENat.card V`. -/
 theorem IsMatching.two_mul_encard_edgeSet_le_card (hM : M.IsMatching) :
     2 * M.edgeSet.encard ≤ ENat.card V := by
   rw [← hM.encard_verts]
   exact M.verts.encard_le_card
 
-/-- On a finite vertex type, twice the `ncard` of the edge set of a matching is at most
-`Nat.card V`. -/
+/-- On a finite vertex type, twice the {name}`ncard` of the edge set of a matching is at most
+{lean}`Nat.card V`. -/
 theorem IsMatching.two_mul_ncard_edgeSet_le_card [Finite V] (hM : M.IsMatching) :
     2 * M.edgeSet.ncard ≤ Nat.card V := by
   rw [← hM.ncard_verts]
@@ -290,18 +322,18 @@ theorem IsMatching.finite_edgeSet_iff (hM : M.IsMatching) : M.edgeSet.Finite ↔
   rw [← hsup, ← Subgraph.edgeSet_spanningCoe M]
   exact M.spanningCoe.finite_edgeSet_iff_finite_support
 
-/-- Twice `Set.encard` of the edge set of a perfect matching equals `ENat.card V`. -/
+/-- Twice {name}`Set.encard` of the edge set of a perfect matching equals {lean}`ENat.card V`. -/
 theorem IsPerfectMatching.two_mul_encard_edgeSet (hM : M.IsPerfectMatching) :
     2 * M.edgeSet.encard = ENat.card V := by
   rw [← hM.1.encard_verts, hM.2.verts_eq_univ, Set.encard_univ]
 
-/-- Twice the `ncard` of the edge set of a perfect matching equals `Nat.card V`. -/
+/-- Twice the {name}`ncard` of the edge set of a perfect matching equals {lean}`Nat.card V`. -/
 theorem IsPerfectMatching.two_mul_ncard_edgeSet (hM : M.IsPerfectMatching) :
     2 * M.edgeSet.ncard = Nat.card V := by
   have h := congrArg ENat.toNat hM.two_mul_encard_edgeSet
   simpa [Set.ncard_def, ENat.toNat_mul] using h
 
-/-- **Weak duality.** Every matching has at most as many edges as the vertices in any vertex cover,
+/-- *Weak duality.* Every matching has at most as many edges as the vertices in any vertex cover,
 without finiteness assumptions. -/
 theorem IsMatching.encard_edgeSet_le_encard_of_isVertexCover {C : Set V}
     (hM : M.IsMatching) (hC : G.IsVertexCover C) :
@@ -343,7 +375,8 @@ theorem IsMatching.finite_edgeSet_of_isVertexCover {C : Set V}
     M.edgeSet.Finite :=
   hCfin.finite_of_encard_le (hM.encard_edgeSet_le_encard_of_isVertexCover hC)
 
-/-- **Weak duality in `ℕ`.** Every matching has at most as many edges as any finite vertex cover. -/
+/-- *Weak duality in $`\mathbb{N}`.* Every matching has at most as many edges as any finite vertex
+cover. -/
 theorem IsMatching.ncard_edgeSet_le_ncard_of_isVertexCover {C : Set V}
     (hM : M.IsMatching) (hC : G.IsVertexCover C) (hCfin : C.Finite) :
     M.edgeSet.ncard ≤ C.ncard := by
@@ -351,8 +384,8 @@ theorem IsMatching.ncard_edgeSet_le_ncard_of_isVertexCover {C : Set V}
   rwa [← (hM.finite_edgeSet_of_isVertexCover hC hCfin).cast_ncard_eq, ← hCfin.cast_ncard_eq,
     Nat.cast_le] at hle
 
-/-- Every matching covering `S` maps `S` injectively into the neighbourhood of `S` in `G`, so
-`S.encard ≤ (⋃ x ∈ S, G.neighborSet x).encard`. -/
+/-- Every matching covering {lean}`S` maps {lean}`S` injectively into the neighbourhood of {lean}`S`
+in {lean}`G`, so {lean}`S.encard ≤ (⋃ x ∈ S, G.neighborSet x).encard`. -/
 theorem IsMatching.encard_le_encard_biUnion_neighborSet {S : Set V}
     (hM : M.IsMatching) (hS : S ⊆ M.verts) :
     S.encard ≤ (⋃ x ∈ S, G.neighborSet x).encard := by
@@ -363,8 +396,8 @@ theorem IsMatching.encard_le_encard_biUnion_neighborSet {S : Set V}
         ?_
   exact hM.eq_of_adj_left (hf x₁).symm (Subtype.mk.inj heq ▸ (hf x₂).symm)
 
-/-- Every matching covering `S` maps `S` injectively into any finite neighbourhood of `S` in `G`, so
-`S.ncard ≤ (⋃ x ∈ S, G.neighborSet x).ncard`. -/
+/-- Every matching covering {lean}`S` maps {lean}`S` injectively into any finite neighbourhood of
+{lean}`S` in {lean}`G`, so {lean}`S.ncard ≤ (⋃ x ∈ S, G.neighborSet x).ncard`. -/
 theorem IsMatching.ncard_le_ncard_biUnion_neighborSet {S : Set V}
     (hM : M.IsMatching) (hS : S ⊆ M.verts) (hN : (⋃ x ∈ S, G.neighborSet x).Finite) :
     S.ncard ≤ (⋃ x ∈ S, G.neighborSet x).ncard := by
@@ -372,8 +405,8 @@ theorem IsMatching.ncard_le_ncard_biUnion_neighborSet {S : Set V}
   have hSfin : S.Finite := encard_lt_top_iff.1 (hle.trans_lt hN.encard_lt_top)
   rwa [← hSfin.cast_ncard_eq, ← hN.cast_ncard_eq, Nat.cast_le] at hle
 
-/-- In a bipartite graph with sides `L` and `R`, sending each matched vertex in `L` to its incident
-matching edge is a bijection `(M.verts ∩ L : Set V) ≃ M.edgeSet`. -/
+/-- In a bipartite graph with sides {lean}`L` and {lean}`R`, sending each matched vertex in
+{lean}`L` to its incident matching edge is a bijection {lean}`(M.verts ∩ L : Set V) ≃ M.edgeSet`. -/
 private noncomputable def vertsInterLeftEquivEdgeSet {L R : Set V}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) :
     ↑(M.verts ∩ L) ≃ M.edgeSet := by
@@ -400,22 +433,22 @@ private noncomputable def vertsInterLeftEquivEdgeSet {L R : Set V}
     · exact ⟨⟨e.val.out.2, hout.snd_mem, h₂⟩,
         (hM.toEdge_eq_toEdge_of_adj hout).symm.trans hfst⟩
 
-/-- In a bipartite graph with sides `L` and `R`, the number of matched vertices in `L` equals the
-number of edges of the matching in `ℕ∞`. -/
+/-- In a bipartite graph with sides {lean}`L` and {lean}`R`, the number of matched vertices in
+{lean}`L` equals the number of edges of the matching in {lean}`ℕ∞`. -/
 theorem IsMatching.encard_verts_inter_left {L R : Set V}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) :
     (M.verts ∩ L).encard = M.edgeSet.encard :=
   ENat.card_congr (vertsInterLeftEquivEdgeSet hM hLR)
 
-/-- In a bipartite graph with sides `L` and `R`, the number of matched vertices in `L` equals the
-number of edges of the matching in `ℕ`. -/
+/-- In a bipartite graph with sides {lean}`L` and {lean}`R`, the number of matched vertices in
+{lean}`L` equals the number of edges of the matching in $`\mathbb{N}`. -/
 theorem IsMatching.ncard_verts_inter_left {L R : Set V}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) :
     (M.verts ∩ L).ncard = M.edgeSet.ncard := by
   simpa only [Nat.card_coe_set_eq] using Nat.card_congr (vertsInterLeftEquivEdgeSet hM hLR)
 
-/-- When the left side `L` is finite, a matching saturates `L` if and only if its edge set has
-extended cardinality `L.encard`. -/
+/-- When the left side {lean}`L` is finite, a matching saturates {lean}`L` if and only if its edge
+set has extended cardinality {lean}`L.encard`. -/
 theorem IsMatching.verts_superset_iff_encard_edgeSet_eq {L R : Set V}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) (hL : L.Finite) :
     L ⊆ M.verts ↔ M.edgeSet.encard = L.encard := by
@@ -424,8 +457,8 @@ theorem IsMatching.verts_superset_iff_encard_edgeSet_eq {L R : Set V}
     (hL.subset inter_subset_right).eq_of_subset_of_encard_le inter_subset_right h.ge ▸
       inter_subset_left⟩
 
-/-- When the left side `L` is finite, a matching saturates `L` if and only if its edge set has
-natural cardinality `L.ncard`. -/
+/-- When the left side {lean}`L` is finite, a matching saturates {lean}`L` if and only if its edge
+set has natural cardinality {lean}`L.ncard`. -/
 theorem IsMatching.verts_superset_iff_ncard_edgeSet_eq {L R : Set V}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) (hL : L.Finite) :
     L ⊆ M.verts ↔ M.edgeSet.ncard = L.ncard := by
@@ -511,8 +544,8 @@ theorem ncard_isPerfectMatching_eq_zero_of_odd (G : SimpleGraph V)
   obtain ⟨m, hm⟩ := hn
   omega
 
-/-- The subgraph of `G ⊕g H` assembled from subgraphs `A` of `G` and `B` of `H` is a matching if
-and only if `A` and `B` are. -/
+/-- The subgraph of $`G \oplus g H` assembled from subgraphs {lean}`A` of {lean}`G` and {lean}`B` of
+{lean}`H` is a matching if and only if {lean}`A` and {lean}`B` are. -/
 theorem isMatching_subgraphSumEquiv_symm_iff {A : G.Subgraph} {B : H.Subgraph} :
     ((G.subgraphSumEquiv H).symm (A, B)).IsMatching ↔ A.IsMatching ∧ B.IsMatching := by
   constructor
@@ -537,8 +570,8 @@ theorem isMatching_subgraphSumEquiv_symm_iff {A : G.Subgraph} {B : H.Subgraph} :
     rintro _ ⟨a, -, rfl⟩ ⟨b, -, h⟩
     exact Sum.inr_ne_inl h
 
-/-- A subgraph of the induced graph `G.induce s` is a matching if and only if its image in `G`
-is. -/
+/-- A subgraph of the induced graph {lean}`G.induce s` is a matching if and only if its image in
+{lean}`G` is. -/
 theorem isMatching_subgraphInduceEquiv_iff {s : Set V} {M : (G.induce s).Subgraph} :
     (G.subgraphInduceEquiv s M).val.IsMatching ↔ M.IsMatching := by
   refine ⟨fun hM ↦ ?_, fun hM ↦ ?_⟩
@@ -548,8 +581,8 @@ theorem isMatching_subgraphInduceEquiv_iff {s : Set V} {M : (G.induce s).Subgrap
   · rw [subgraphInduceEquiv_apply_coe]
     exact hM.map _ (Embedding.induce (G := G) s).injective
 
-/-- For `G₁ ≤ G₂`, a subgraph of `G₁` is a matching if and only if the corresponding subgraph of
-`G₂` is. -/
+/-- For $`G_1 \le G_2`, a subgraph of {lean}`G₁` is a matching if and only if the corresponding
+subgraph of {lean}`G₂` is. -/
 theorem isMatching_subgraphEquivOfLE_iff {G₁ G₂ : SimpleGraph V} (h : G₁ ≤ G₂)
     {M : G₁.Subgraph} : (subgraphEquivOfLE h M).val.IsMatching ↔ M.IsMatching := by
   refine ⟨fun hM v hv ↦ ?_, fun hM ↦ hM.map_ofLE h⟩
@@ -558,23 +591,23 @@ theorem isMatching_subgraphEquivOfLE_iff {G₁ G₂ : SimpleGraph V} (h : G₁ �
     id_eq, exists_eq_right_right, exists_eq_right] at hvw hw
   exact ⟨w, hvw, fun u hu ↦ hw u (by simpa using hu)⟩
 
-/-- For `G₁ ≤ G₂`, a matching of `G₁` is a matching of `G₂` with the same vertices and as many
-edges. -/
+/-- For $`G_1 \le G_2`, a matching of {lean}`G₁` is a matching of {lean}`G₂` with the same vertices
+and as many edges. -/
 theorem Subgraph.IsMatching.exists_isMatching_of_le {G₁ G₂ : SimpleGraph V} (h : G₁ ≤ G₂)
     {N : G₁.Subgraph} (hN : N.IsMatching) :
     ∃ N' : G₂.Subgraph, N'.IsMatching ∧ N'.verts = N.verts ∧
       N'.edgeSet.encard = N.edgeSet.encard := by
   refine ⟨_, (isMatching_subgraphEquivOfLE_iff h).mpr hN, ?_, ?_⟩ <;> simp
 
-/-- The vertex `a`, isolated in `G.deleteIncidenceSet a`, is missed by every matching of that
-graph. -/
+/-- The vertex {lean}`a`, isolated in {lean}`G.deleteIncidenceSet a`, is missed by every matching of
+that graph. -/
 theorem Subgraph.IsMatching.notMem_verts_deleteIncidenceSet {a : V}
     {N : (G.deleteIncidenceSet a).Subgraph} (hN : N.IsMatching) : a ∉ N.verts := fun ha ↦ by
   obtain ⟨w, hw, -⟩ := hN ha
   exact (deleteIncidenceSet_adj.mp (N.adj_sub hw)).2.1 rfl
 
-/-- A matching of `G.deleteIncidenceSet a` is a matching of `G` that misses `a`, with the same
-vertices and as many edges. -/
+/-- A matching of {lean}`G.deleteIncidenceSet a` is a matching of {lean}`G` that misses {lean}`a`,
+with the same vertices and as many edges. -/
 theorem Subgraph.IsMatching.exists_isMatching_of_deleteIncidenceSet {a : V}
     {N : (G.deleteIncidenceSet a).Subgraph} (hN : N.IsMatching) :
     ∃ N' : G.Subgraph, N'.IsMatching ∧ a ∉ N'.verts ∧ N'.verts = N.verts ∧
@@ -582,8 +615,8 @@ theorem Subgraph.IsMatching.exists_isMatching_of_deleteIncidenceSet {a : V}
   obtain ⟨N', hN', hN'v, hN'e⟩ := hN.exists_isMatching_of_le (G.deleteIncidenceSet_le a)
   exact ⟨N', hN', hN'v ▸ hN.notMem_verts_deleteIncidenceSet, hN'v, hN'e⟩
 
-/-- A matching of `G` missing `a` is a matching of `G.deleteIncidenceSet a` with the same vertices
-and as many edges. -/
+/-- A matching of {lean}`G` missing {lean}`a` is a matching of {lean}`G.deleteIncidenceSet a` with
+the same vertices and as many edges. -/
 theorem Subgraph.IsMatching.exists_isMatching_deleteIncidenceSet {a : V} {N : G.Subgraph}
     (hN : N.IsMatching) (ha : a ∉ N.verts) :
     ∃ N' : (G.deleteIncidenceSet a).Subgraph, N'.IsMatching ∧ N'.verts = N.verts ∧
@@ -597,8 +630,8 @@ theorem Subgraph.IsMatching.exists_isMatching_deleteIncidenceSet {a : V} {N : G.
     ⟨_, congrArg Subtype.val (Equiv.apply_symm_apply _ ⟨N, hsub⟩)⟩
   exact ⟨N', (isMatching_subgraphEquivOfLE_iff _).mp hN, by simp, by simp⟩
 
-/-- The matchings of the disjoint sum `G ⊕g H` are the pairs of matchings of `G` and `H`, through
-`SimpleGraph.subgraphSumEquiv`. -/
+/-- The matchings of the disjoint sum $`G \oplus g H` are the pairs of matchings of {lean}`G` and
+{lean}`H`, through {name}`SimpleGraph.subgraphSumEquiv`. -/
 @[expose, simps apply_fst_coe apply_snd_coe symm_apply_coe]
 def matchingSumEquiv (G : SimpleGraph V) (H : SimpleGraph W) :
     {M : (G ⊕g H).Subgraph // M.IsMatching} ≃
@@ -613,8 +646,8 @@ def matchingSumEquiv (G : SimpleGraph V) (H : SimpleGraph W) :
   left_inv M := Subtype.ext ((G.subgraphSumEquiv H).symm_apply_apply M.val)
   right_inv A := by ext1 <;> simp only [Equiv.apply_symm_apply]
 
-/-- The matchings of the induced graph `G.induce s` are the matchings of `G` whose vertices lie in
-`s`, through `SimpleGraph.subgraphInduceEquiv`. -/
+/-- The matchings of the induced graph {lean}`G.induce s` are the matchings of {lean}`G` whose
+vertices lie in {lean}`s`, through {name}`SimpleGraph.subgraphInduceEquiv`. -/
 @[expose, simps]
 def matchingInduceEquiv (G : SimpleGraph V) (s : Set V) :
     {M : (G.induce s).Subgraph // M.IsMatching} ≃
@@ -658,7 +691,7 @@ theorem matchingContainingEdgeEquiv_symm_apply_coe_coe {u v : V} (huv : G.Adj u 
     (M : {M : {M : G.Subgraph // M.IsMatching} // M.val.Adj u v}) :
     ((matchingContainingEdgeEquiv huv).symm M).val.val = M.val.val.deleteVerts {u, v} := (rfl)
 
-/-- Every neighbour of a vertex outside a vertex cover `C` belongs to `C`. -/
+/-- Every neighbour of a vertex outside a vertex cover {lean}`C` belongs to {lean}`C`. -/
 theorem IsVertexCover.biUnion_neighborSet_sdiff_subset {C : Set V}
     (hC : G.IsVertexCover C) (L : Set V) :
     (⋃ x ∈ L \ C, G.neighborSet x) ⊆ C := by
@@ -668,33 +701,35 @@ theorem IsVertexCover.biUnion_neighborSet_sdiff_subset {C : Set V}
 
 section matchingNum
 
-/-- The matching number of `G` is the supremum of the number of edges in a matching of `G`. -/
+/-- The matching number of {lean}`G` is the supremum of the number of edges in a matching of
+{lean}`G`. -/
 noncomputable def matchingNum (G : SimpleGraph V) : ℕ∞ :=
   ⨆ (M : G.Subgraph) (_ : M.IsMatching), M.edgeSet.encard
 
-/-- Unfolding lemma for `SimpleGraph.matchingNum`. -/
+/-- Unfolding lemma for {name}`SimpleGraph.matchingNum`. -/
 theorem matchingNum_def (G : SimpleGraph V) :
     G.matchingNum = ⨆ (M : G.Subgraph) (_ : M.IsMatching), M.edgeSet.encard :=
   (rfl)
 
-/-- `G.matchingNum` is at most `n` if and only if every matching of `G` has at most `n` edges. -/
+/-- {lean}`G.matchingNum` is at most {lean}`n` if and only if every matching of {lean}`G` has at
+most {lean}`n` edges. -/
 theorem matchingNum_le_iff {n : ℕ∞} :
     G.matchingNum ≤ n ↔ ∀ M : G.Subgraph, M.IsMatching → M.edgeSet.encard ≤ n := by
   simp [matchingNum_def]
 
-/-- `n ≤ G.matchingNum` if and only if `n` bounds every upper bound on the edge counts of matchings
-of `G`. -/
+/-- {lean}`n ≤ G.matchingNum` if and only if {lean}`n` bounds every upper bound on the edge counts
+of matchings of {lean}`G`. -/
 theorem le_matchingNum_iff {n : ℕ∞} :
     n ≤ G.matchingNum ↔
       ∀ m : ℕ∞, (∀ M : G.Subgraph, M.IsMatching → M.edgeSet.encard ≤ m) → n ≤ m := by
   simp [matchingNum_def, le_iSup_iff]
 
-/-- Every matching of `G` has extended edge cardinality at most `G.matchingNum`. -/
+/-- Every matching of {lean}`G` has extended edge cardinality at most {lean}`G.matchingNum`. -/
 theorem Subgraph.IsMatching.encard_edgeSet_le_matchingNum {M : G.Subgraph} (hM : M.IsMatching) :
     M.edgeSet.encard ≤ G.matchingNum :=
   matchingNum_le_iff.mp le_rfl M hM
 
-/-- Every matching of `G` has natural edge cardinality at most `G.matchingNum`. -/
+/-- Every matching of {lean}`G` has natural edge cardinality at most {lean}`G.matchingNum`. -/
 theorem Subgraph.IsMatching.ncard_edgeSet_le_matchingNum {M : G.Subgraph} (hM : M.IsMatching) :
     (M.edgeSet.ncard : ℕ∞) ≤ G.matchingNum := by
   obtain hfin | hinf := M.edgeSet.finite_or_infinite
@@ -708,7 +743,8 @@ theorem matchingNum_le_vertexCoverNum (G : SimpleGraph V) :
   obtain ⟨C, hCnum, hC⟩ := G.vertexCoverNum_exists
   exact matchingNum_le_iff.2 fun M hM ↦ hCnum ▸ hM.encard_edgeSet_le_encard_of_isVertexCover hC
 
-/-- Every simple graph with finite matching number has a matching attaining `G.matchingNum`. -/
+/-- Every simple graph with finite matching number has a matching attaining {lean}`G.matchingNum`.
+-/
 theorem matchingNum_exists (hfin : G.matchingNum ≠ ⊤) :
     ∃ M : G.Subgraph, M.IsMatching ∧ M.edgeSet.encard = G.matchingNum := by
   have : Nonempty {M : G.Subgraph // M.IsMatching} := ⟨⟨⊥, Subgraph.isMatching_bot⟩⟩
@@ -743,7 +779,8 @@ theorem vertexCoverNum_le_two_mul_matchingNum (G : SimpleGraph V) :
     exact hcov.vertexCoverNum_le.trans <|
       hM.encard_verts.trans_le (mul_le_mul_right hM.encard_edgeSet_le_matchingNum 2)
 
-/-- A matching whose edge count equals the size of some vertex cover attains `G.matchingNum`. -/
+/-- A matching whose edge count equals the size of some vertex cover attains {lean}`G.matchingNum`.
+-/
 theorem Subgraph.IsMatching.encard_edgeSet_eq_matchingNum_of_isVertexCover
     {M : G.Subgraph} {C : Set V} (hM : M.IsMatching) (hC : G.IsVertexCover C)
     (heq : M.edgeSet.encard = C.encard) :
@@ -751,7 +788,8 @@ theorem Subgraph.IsMatching.encard_edgeSet_eq_matchingNum_of_isVertexCover
   le_antisymm hM.encard_edgeSet_le_matchingNum <|
     G.matchingNum_le_vertexCoverNum.trans (hC.vertexCoverNum_le.trans_eq heq.symm)
 
-/-- A vertex cover whose size equals the edge count of some matching attains `G.vertexCoverNum`. -/
+/-- A vertex cover whose size equals the edge count of some matching attains
+{lean}`G.vertexCoverNum`. -/
 theorem IsVertexCover.encard_eq_vertexCoverNum_of_isMatching
     {C : Set V} {M : G.Subgraph} (hC : G.IsVertexCover C) (hM : M.IsMatching)
     (heq : M.edgeSet.encard = C.encard) :
@@ -769,7 +807,7 @@ theorem matchingNum_bot : (⊥ : SimpleGraph V).matchingNum = 0 :=
 theorem matchingNum_of_subsingleton [Subsingleton V] : G.matchingNum = 0 :=
   nonpos_iff_eq_zero.1 <| G.matchingNum_le_vertexCoverNum.trans_eq vertexCoverNum_of_subsingleton
 
-/-- `G.matchingNum` vanishes if and only if `G` has no edges. -/
+/-- {lean}`G.matchingNum` vanishes if and only if {lean}`G` has no edges. -/
 @[simp]
 theorem matchingNum_eq_zero : G.matchingNum = 0 ↔ G = ⊥ := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ matchingNum_bot⟩
@@ -793,12 +831,13 @@ theorem matchingNum_eq_top_iff_vertexCoverNum_eq_top :
   have h2ne : 2 * G.matchingNum ≠ ⊤ := by simp [two_mul, hne]
   exact h2ne (top_unique (h ▸ G.vertexCoverNum_le_two_mul_matchingNum))
 
-/-- Twice the matching number of `G` is at most the cardinality of the vertex type. -/
+/-- Twice the matching number of {lean}`G` is at most the cardinality of the vertex type. -/
 theorem two_mul_matchingNum_le_card : 2 * G.matchingNum ≤ ENat.card V := by
   simp only [matchingNum_def, ENat.mul_iSup, iSup_le_iff]
   exact fun _ hM ↦ hM.two_mul_encard_edgeSet_le_card
 
-/-- The matching number `G.matchingNum` (defined via `Set.encard`) is at most `ENat.card V`. -/
+/-- The matching number {lean}`G.matchingNum` (defined via {name}`Set.encard`) is at most
+{lean}`ENat.card V`. -/
 theorem matchingNum_le_card : G.matchingNum ≤ ENat.card V :=
   (le_mul_of_one_le_left zero_le one_le_two).trans two_mul_matchingNum_le_card
 
@@ -807,7 +846,7 @@ theorem matchingNum_le_card : G.matchingNum ≤ ENat.card V :=
 theorem matchingNum_ne_top_of_finite [Finite V] : G.matchingNum ≠ ⊤ :=
   ne_top_of_le_ne_top vertexCoverNum_ne_top_of_finite G.matchingNum_le_vertexCoverNum
 
-/-- The matching number of `G` is at most the number of edges of `G`. -/
+/-- The matching number of {lean}`G` is at most the number of edges of {lean}`G`. -/
 theorem matchingNum_le_encard_edgeSet : G.matchingNum ≤ G.edgeSet.encard :=
   matchingNum_le_iff.2 fun M _ ↦ encard_le_encard M.edgeSet_subset
 
@@ -821,7 +860,7 @@ theorem Subgraph.IsMatching.finite_edgeSet_of_matchingNum_ne_top {M : G.Subgraph
     (hM : M.IsMatching) (h : G.matchingNum ≠ ⊤) : M.edgeSet.Finite :=
   Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top h hM.encard_edgeSet_le_matchingNum)
 
-/-- Subgraph containment is monotone for `SimpleGraph.matchingNum`. -/
+/-- Subgraph containment is monotone for {name}`SimpleGraph.matchingNum`. -/
 theorem IsContained.matchingNum_le_matchingNum (h : G ⊑ H) :
     G.matchingNum ≤ H.matchingNum := by
   obtain ⟨f⟩ := h
@@ -829,7 +868,7 @@ theorem IsContained.matchingNum_le_matchingNum (h : G ⊑ H) :
   exact (Subgraph.encard_edgeSet_map f.toHom M f.injective.injOn).symm.trans_le
     (hM.map f.toHom f.injective).encard_edgeSet_le_matchingNum
 
-/-- Edge-order monotonicity for `SimpleGraph.matchingNum`. -/
+/-- Edge-order monotonicity for {name}`SimpleGraph.matchingNum`. -/
 @[gcongr]
 theorem matchingNum_mono (h : G ≤ G') : G.matchingNum ≤ G'.matchingNum :=
   (IsContained.of_le h).matchingNum_le_matchingNum
@@ -854,9 +893,9 @@ namespace Subgraph
 
 variable {M M' : G.Subgraph}
 
-/-- A subgraph `M` of `G` is a *maximum matching* if it is a matching whose edge set has
-extended cardinality `Set.encard` in `ℕ∞` at least that of every matching of `G` (every infinite
-edge set counts as `⊤`). -/
+/-- A subgraph {lean}`M` of {lean}`G` is a _maximum matching_ if it is a matching whose edge set has
+extended cardinality {name}`Set.encard` in {lean}`ℕ∞` at least that of every matching of {lean}`G`
+(every infinite edge set counts as {lean}`(⊤ : ℕ∞)`). -/
 def IsMaximumMatching (M : G.Subgraph) : Prop :=
   M.IsMatching ∧ IsMaxOn (fun M : G.Subgraph ↦ M.edgeSet.encard) {M | M.IsMatching} M
 
@@ -870,12 +909,12 @@ theorem isMaximumMatching_def :
 theorem IsMaximumMatching.isMatching (hM : M.IsMaximumMatching) : M.IsMatching :=
   hM.1
 
-/-- Every matching has edge-set `Set.encard` at most that of a maximum matching. -/
+/-- Every matching has edge-set {name}`Set.encard` at most that of a maximum matching. -/
 theorem IsMaximumMatching.le_encard_edgeSet (hM : M.IsMaximumMatching) (hM' : M'.IsMatching) :
     M'.edgeSet.encard ≤ M.edgeSet.encard :=
   (isMaximumMatching_def.mp hM).2 hM'
 
-/-- The restriction `Subgraph.comap` of a maximum matching along a graph embedding is maximum
+/-- The restriction {name}`Subgraph.comap` of a maximum matching along a graph embedding is maximum
 if no matching edge crosses the range and only finitely many matched vertices lie outside it. -/
 protected theorem IsMaximumMatching.comap (f : G ↪g H) {M : H.Subgraph}
     (hM : M.IsMaximumMatching) (hclosed : ∀ v w, M.Adj (f v) w → w ∈ range f)
@@ -906,7 +945,8 @@ protected theorem IsMaximumMatching.comap (f : G ↪g H) {M : H.Subgraph}
   apply (hP.encard_verts_le_iff hL).1
   simpa only [comap_verts, Embedding.coe_toHom] using hverts
 
-/-- A matching is maximum if and only if its edge-set `Set.encard` equals the matching number. -/
+/-- A matching is maximum if and only if its edge-set {name}`Set.encard` equals the matching number.
+-/
 theorem isMaximumMatching_iff_encard_edgeSet_eq :
     M.IsMaximumMatching ↔ M.IsMatching ∧ M.edgeSet.encard = G.matchingNum := by
   refine ⟨fun ⟨hM, hmax⟩ ↦ ⟨hM, ?_⟩, fun ⟨hM, h⟩ ↦
@@ -914,7 +954,7 @@ theorem isMaximumMatching_iff_encard_edgeSet_eq :
   rw [matchingNum_def]
   exact (IsMaxOn.iSup_eq hM hmax).symm.trans iSup_subtype
 
-/-- Every maximum matching has edge-set `Set.encard` equal to the matching number. -/
+/-- Every maximum matching has edge-set {name}`Set.encard` equal to the matching number. -/
 @[grind →]
 theorem IsMaximumMatching.encard_edgeSet_eq (hM : M.IsMaximumMatching) :
     M.edgeSet.encard = G.matchingNum :=
@@ -926,8 +966,8 @@ theorem IsMaximumMatching.maximal (hM : M.IsMaximumMatching) (hfin : M.edgeSet.F
   hM.isMatching.maximal_of_encard_edgeSet_eq_matchingNum
     (hM.encard_edgeSet_eq ▸ hfin.encard_lt_top.ne) hM.encard_edgeSet_eq
 
-/-- The edge-set `Set.encard` of a maximum matching is the greatest `Set.encard` among all
-matchings. -/
+/-- The edge-set {name}`Set.encard` of a maximum matching is the greatest {name}`Set.encard` among
+all matchings. -/
 theorem IsMaximumMatching.isGreatest_encard_edgeSet (hM : M.IsMaximumMatching) :
     IsGreatest {n : ℕ∞ | ∃ M' : G.Subgraph, M'.IsMatching ∧ M'.edgeSet.encard = n}
       M.edgeSet.encard :=
@@ -959,24 +999,25 @@ theorem isMaximumMatching_of_subsingleton_iff [Subsingleton V] :
   subst hG
   exact isMaximumMatching_of_bot_iff
 
-/-- A finite maximum matching has edge-set `ncard` at least that of every matching. -/
+/-- A finite maximum matching has edge-set {name}`ncard` at least that of every matching. -/
 theorem IsMaximumMatching.le_ncard_edgeSet (hM : M.IsMaximumMatching) (hM' : M'.IsMatching)
     (hfin : M.edgeSet.Finite) : M'.edgeSet.ncard ≤ M.edgeSet.ncard := by
   have hle := hM.le_encard_edgeSet hM'
   exact (Set.encard_le_encard_iff_ncard_le_ncard (hfin.finite_of_encard_le hle) hfin).1 hle
 
-/-- Every maximum matching has edge-set `ncard` equal to `G.matchingNum.toNat`. -/
+/-- Every maximum matching has edge-set {name}`ncard` equal to {lean}`G.matchingNum.toNat`. -/
 theorem IsMaximumMatching.ncard_edgeSet_eq_toNat (hM : M.IsMaximumMatching) :
     M.edgeSet.ncard = G.matchingNum.toNat := by
   rw [Set.ncard_def, hM.encard_edgeSet_eq]
 
-/-- A finite matching is maximum if and only if its edge-set `ncard` equals the matching number. -/
+/-- A finite matching is maximum if and only if its edge-set {name}`ncard` equals the matching
+number. -/
 theorem isMaximumMatching_iff_ncard_edgeSet_eq (hfin : M.edgeSet.Finite) :
     M.IsMaximumMatching ↔ M.IsMatching ∧ (M.edgeSet.ncard : ℕ∞) = G.matchingNum := by
   rw [isMaximumMatching_iff_encard_edgeSet_eq, hfin.cast_ncard_eq]
 
 /-- Whenever the matching number is finite, a matching is maximum if and only if it maximizes
-`M.edgeSet.ncard` among all matchings. -/
+{lean}`M.edgeSet.ncard` among all matchings. -/
 theorem isMaximumMatching_iff_ncard_edgeSet_le (h : G.matchingNum ≠ ⊤) :
     M.IsMaximumMatching ↔
       M.IsMatching ∧ ∀ ⦃M' : G.Subgraph⦄, M'.IsMatching → M'.edgeSet.ncard ≤ M.edgeSet.ncard := by
@@ -988,7 +1029,7 @@ theorem isMaximumMatching_iff_ncard_edgeSet_le (h : G.matchingNum ≠ ⊤) :
       (hM'.finite_edgeSet_of_matchingNum_ne_top h)
       (hM.finite_edgeSet_of_matchingNum_ne_top h)).2 (hmax hM')⟩
 
-/-- The edge-set `ncard` of a finite maximum matching is the greatest `ncard` among all
+/-- The edge-set {name}`ncard` of a finite maximum matching is the greatest {name}`ncard` among all
 matchings. -/
 theorem IsMaximumMatching.isGreatest_ncard_edgeSet (hM : M.IsMaximumMatching)
     (hfin : M.edgeSet.Finite) :
@@ -996,14 +1037,14 @@ theorem IsMaximumMatching.isGreatest_ncard_edgeSet (hM : M.IsMaximumMatching)
       M.edgeSet.ncard :=
   ⟨⟨M, hM.1, rfl⟩, fun _ ⟨_, hM', hM'n⟩ ↦ hM'n ▸ hM.le_ncard_edgeSet hM' hfin⟩
 
-/-- Any two maximum matchings have vertex sets of the same `Set.ncard`. -/
+/-- Any two maximum matchings have vertex sets of the same {name}`Set.ncard`. -/
 theorem IsMaximumMatching.ncard_verts_eq (hM : M.IsMaximumMatching)
     (hM' : M'.IsMaximumMatching) : M.verts.ncard = M'.verts.ncard := by
   rw [hM.isMatching.ncard_verts, hM'.isMatching.ncard_verts, hM.ncard_edgeSet_eq_toNat,
     hM'.ncard_edgeSet_eq_toNat]
 
-/-- A matching whose vertex set has `Set.ncard` at least that of a finite maximum matching is a
-maximum matching. -/
+/-- A matching whose vertex set has {name}`Set.ncard` at least that of a finite maximum matching is
+a maximum matching. -/
 theorem IsMatching.isMaximumMatching_of_ncard_verts_le (hM' : M'.IsMatching)
     (hM : M.IsMaximumMatching) (hfin : M.edgeSet.Finite) (h : M.verts.ncard ≤ M'.verts.ncard) :
     M'.IsMaximumMatching := by
@@ -1014,8 +1055,8 @@ theorem IsMatching.isMaximumMatching_of_ncard_verts_le (hM' : M'.IsMatching)
   rw [← hM.encard_edgeSet_eq, ← hfin.cast_ncard_eq, Nat.cast_inj]
   omega
 
-/-- On a finite vertex type, a matching `M'` has one edge fewer than the matching number exactly
-when it has two vertices fewer than a maximum matching `M`. -/
+/-- On a finite vertex type, a matching {lean}`M'` has one edge fewer than the matching number
+exactly when it has two vertices fewer than a maximum matching {lean}`M`. -/
 theorem IsMatching.encard_edgeSet_add_one_eq_matchingNum_iff [Finite V] (hM' : M'.IsMatching)
     (hM : M.IsMaximumMatching) :
     M'.edgeSet.encard + 1 = G.matchingNum ↔ M'.verts.ncard + 2 = M.verts.ncard := by
@@ -1047,43 +1088,44 @@ section Certificates
 
 variable {M : G.Subgraph} {c : Set V}
 
-/-- A matching whose edge-set `Set.encard` equals the `Set.encard` of some vertex cover (in
-`ℕ∞`) is a maximum matching. -/
+/-- A matching whose edge-set {name}`Set.encard` equals the {name}`Set.encard` of some vertex cover
+(in {lean}`ℕ∞`) is a maximum matching. -/
 theorem Subgraph.IsMatching.isMaximumMatching_of_encard_edgeSet_eq (hM : M.IsMatching)
     (hc : G.IsVertexCover c) (h : M.edgeSet.encard = c.encard) : M.IsMaximumMatching :=
   Subgraph.isMaximumMatching_iff_encard_edgeSet_eq.mpr
     ⟨hM, hM.encard_edgeSet_eq_matchingNum_of_isVertexCover hc h⟩
 
-/-- A vertex cover whose `Set.encard` equals the edge-set `Set.encard` of some matching (in `ℕ∞`)
-is a minimum vertex cover. -/
+/-- A vertex cover whose {name}`Set.encard` equals the edge-set {name}`Set.encard` of some matching
+(in {lean}`ℕ∞`) is a minimum vertex cover. -/
 theorem IsVertexCover.isMinimumVertexCover_of_encard_eq (hc : G.IsVertexCover c) (hM : M.IsMatching)
     (h : M.edgeSet.encard = c.encard) : G.IsMinimumVertexCover c :=
   isMinimumVertexCover_iff_encard_eq.mpr
     ⟨hc, hc.encard_eq_vertexCoverNum_of_isMatching hM h⟩
 
-/-- For a finite vertex cover `c`, equality of `encard` with a matching `M` is equivalent to
-equality of `ncard`, since weak duality forces `M.edgeSet` to be finite. -/
+/-- For a finite vertex cover {lean}`c`, equality of {name}`encard` with a matching {lean}`M` is
+equivalent to equality of {name}`ncard`, since weak duality forces {lean}`M.edgeSet` to be finite.
+-/
 theorem Subgraph.IsMatching.encard_edgeSet_eq_iff_ncard_edgeSet_eq (hM : M.IsMatching)
     (hc : G.IsVertexCover c) (hfin : c.Finite) :
     M.edgeSet.encard = c.encard ↔ M.edgeSet.ncard = c.ncard :=
   Set.encard_eq_encard_iff_ncard_eq_ncard (hM.finite_edgeSet_of_isVertexCover hc hfin) hfin
 
-/-- A matching whose edge-set `ncard` equals the `ncard` of a finite vertex cover is a maximum
-matching. -/
+/-- A matching whose edge-set {name}`ncard` equals the {name}`ncard` of a finite vertex cover is a
+maximum matching. -/
 theorem Subgraph.IsMatching.isMaximumMatching_of_ncard_edgeSet_eq (hM : M.IsMatching)
     (hc : G.IsVertexCover c) (hfin : c.Finite) (h : M.edgeSet.ncard = c.ncard) :
     M.IsMaximumMatching :=
   hM.isMaximumMatching_of_encard_edgeSet_eq hc
     ((hM.encard_edgeSet_eq_iff_ncard_edgeSet_eq hc hfin).2 h)
 
-/-- A finite vertex cover whose `ncard` equals the edge-set `ncard` of a matching is a minimum
-vertex cover. -/
+/-- A finite vertex cover whose {name}`ncard` equals the edge-set {name}`ncard` of a matching is a
+minimum vertex cover. -/
 theorem IsVertexCover.isMinimumVertexCover_of_ncard_eq (hc : G.IsVertexCover c) (hM : M.IsMatching)
     (hfin : c.Finite) (h : M.edgeSet.ncard = c.ncard) : G.IsMinimumVertexCover c :=
   hc.isMinimumVertexCover_of_encard_eq hM
     ((hM.encard_edgeSet_eq_iff_ncard_edgeSet_eq hc hfin).2 h)
 
-/-- Whenever `G.matchingNum = G.vertexCoverNum`, every maximum matching has the same edge-set
+/-- Whenever {lean}`G.matchingNum = G.vertexCoverNum`, every maximum matching has the same edge-set
 extended cardinality as every minimum vertex cover has vertices. -/
 theorem Subgraph.IsMaximumMatching.encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq
     (hM : M.IsMaximumMatching) (hc : G.IsMinimumVertexCover c)
@@ -1091,8 +1133,8 @@ theorem Subgraph.IsMaximumMatching.encard_edgeSet_eq_of_isMinimumVertexCover_of_
     M.edgeSet.encard = c.encard := by
   rw [hM.encard_edgeSet_eq, hc.encard_eq, h]
 
-/-- Whenever `G.matchingNum = G.vertexCoverNum` and `G.matchingNum ≠ ⊤`, `G` admits a maximum
-matching and a minimum vertex cover of equal extended cardinality. -/
+/-- Whenever {lean}`G.matchingNum = G.vertexCoverNum` and {lean}`G.matchingNum ≠ ⊤`, {lean}`G`
+admits a maximum matching and a minimum vertex cover of equal extended cardinality. -/
 theorem exists_isMaximumMatching_isMinimumVertexCover_encard_eq_of_matchingNum_eq
     (h : G.matchingNum = G.vertexCoverNum) (hfin : G.matchingNum ≠ ⊤) :
     ∃ (M : G.Subgraph) (c : Set V), M.IsMaximumMatching ∧ G.IsMinimumVertexCover c ∧
@@ -1102,8 +1144,8 @@ theorem exists_isMaximumMatching_isMinimumVertexCover_encard_eq_of_matchingNum_e
   exact ⟨M, c, hM, hc,
     hM.encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq hc h⟩
 
-/-- Whenever `G.matchingNum = G.vertexCoverNum`, a matching is maximum if and only if some vertex
-cover has the same extended cardinality. -/
+/-- Whenever {lean}`G.matchingNum = G.vertexCoverNum`, a matching is maximum if and only if some
+vertex cover has the same extended cardinality. -/
 theorem Subgraph.isMaximumMatching_iff_exists_isVertexCover_encard_eq_of_matchingNum_eq
     (h : G.matchingNum = G.vertexCoverNum) :
     M.IsMaximumMatching ↔
@@ -1114,8 +1156,8 @@ theorem Subgraph.isMaximumMatching_iff_exists_isVertexCover_encard_eq_of_matchin
   exact ⟨c, hc.isVertexCover,
     hM.encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq hc h⟩
 
-/-- Whenever `G.matchingNum = G.vertexCoverNum` and `G.matchingNum ≠ ⊤`, a vertex cover is minimum
-if and only if some matching has the same extended cardinality. -/
+/-- Whenever {lean}`G.matchingNum = G.vertexCoverNum` and {lean}`G.matchingNum ≠ ⊤`, a vertex cover
+is minimum if and only if some matching has the same extended cardinality. -/
 theorem isMinimumVertexCover_iff_exists_isMatching_encard_eq_of_matchingNum_eq
     (h : G.matchingNum = G.vertexCoverNum) (hfin : G.matchingNum ≠ ⊤) :
     G.IsMinimumVertexCover c ↔
@@ -1126,8 +1168,8 @@ theorem isMinimumVertexCover_iff_exists_isMatching_encard_eq_of_matchingNum_eq
   exact ⟨M, hM.isMatching,
     hM.encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq hc h⟩
 
-/-- Whenever `G.matchingNum = G.vertexCoverNum` and `G.matchingNum ≠ ⊤`, a matching is maximum
-if and only if some finite vertex cover has the same `ncard`. -/
+/-- Whenever {lean}`G.matchingNum = G.vertexCoverNum` and {lean}`G.matchingNum ≠ ⊤`, a matching is
+maximum if and only if some finite vertex cover has the same {name}`ncard`. -/
 theorem Subgraph.isMaximumMatching_iff_exists_isVertexCover_ncard_eq_of_matchingNum_eq
     (h : G.matchingNum = G.vertexCoverNum) (hfin : G.matchingNum ≠ ⊤) :
     M.IsMaximumMatching ↔
@@ -1140,8 +1182,8 @@ theorem Subgraph.isMaximumMatching_iff_exists_isVertexCover_ncard_eq_of_matching
     exact ⟨hc, hcf, (Set.encard_eq_encard_iff_ncard_eq_ncard hMfin hcf).1 heq⟩
   · exact ⟨hc, (Set.encard_eq_encard_iff_ncard_eq_ncard hMfin hcf).2 heq⟩
 
-/-- Whenever `G.matchingNum = G.vertexCoverNum`, a finite vertex cover is minimum if and only if
-some matching has the same `ncard`. -/
+/-- Whenever {lean}`G.matchingNum = G.vertexCoverNum`, a finite vertex cover is minimum if and only
+if some matching has the same {name}`ncard`. -/
 theorem isMinimumVertexCover_iff_exists_isMatching_ncard_eq_of_matchingNum_eq
     (h : G.matchingNum = G.vertexCoverNum) (hfin : c.Finite) :
     G.IsMinimumVertexCover c ↔

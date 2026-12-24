@@ -12,58 +12,65 @@ import Mathlib.Data.Fin.Tuple.Embedding
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.NumberTheory.MulChar.Basic
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paley graphs
 
-The Paley graph `TauCeti.paleyGraph F` of a field `F` has the elements of `F` as vertices, two
-distinct elements `x`, `y` being adjacent when `x - y` or `y - x` is a square (Mathlib's
-`SimpleGraph.fromRel` of the relation "`x - y` is a square"). When `-1` is a square, which for a
-finite field with `q` elements means `q ≢ 3 (mod 4)`, the two conditions agree, and `x ~ y` exactly
-when `x - y` is a nonzero square. For a finite field with `-1` not a square, one of `x - y`,
-`y - x` is always a square, and the Paley graph is complete.
+The Paley graph {forward_lean}`TauCeti.paleyGraph F` of a field $`F` has the elements of $`F` as
+vertices, two distinct elements $`x`, $`y` being adjacent when $`x - y` or $`y - x` is a square
+(Mathlib's {name}`SimpleGraph.fromRel` of the relation "$`x - y` is a square"). When $`-1` is a
+square, which for a finite field with $`q` elements means $`q \not\equiv 3 \pmod{4}`, the two
+conditions agree, and $`x \sim y` exactly when $`x - y` is a nonzero square. For a finite field with
+$`-1` not a square, one of $`x - y`, $`y - x` is always a square, and the Paley graph is complete.
 
 Translations and multiplications by nonzero squares are automorphisms of the Paley graph of every
-field. For a finite field with `q ≡ 1 (mod 4)` elements, the quadratic character `η` turns the
-combinatorics of the graph into character sums: `x ~ y` exactly when `η(x - y) = 1`, every vertex
-has `(q - 1)/2` neighbours since `∑ η = 0`, and two distinct vertices `x`, `y` have
-`(q - 3 - 2 η(x - y))/4` common neighbours, since the autocorrelation `∑_z η(z - x) η(z - y)` of
-`η` is `-1`. So the Paley graph is strongly regular with parameters
-`(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`. Multiplication by a non-square maps it onto its complement,
-and its automorphisms act transitively on ordered pairs of adjacent vertices.
+field. For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements, the quadratic
+character $`\eta` turns the combinatorics of the graph into character sums: $`x \sim y` exactly when
+$`\eta(x - y) = 1`, every vertex has $`(q - 1)/2` neighbours since $`\sum \eta = 0`, and two
+distinct vertices $`x`, $`y` have $`(q - 3 - 2 \eta(x - y))/4` common neighbours, since the
+autocorrelation $`\sum_z \eta(z - x) \eta(z - y)` of $`\eta` is $`-1`. So the Paley graph is
+strongly regular with parameters $`(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`. Multiplication by a
+non-square maps it onto its complement, and its automorphisms act transitively on ordered pairs of
+adjacent vertices.
 
-Statements about finite fields take `[Finite F]`, with `q = Nat.card F`, and read `F` as a
-`Fintype` through `Fintype.ofFinite`, which is how `SimpleGraph.IsSRGWith` and the quadratic
-character are evaluated.
+Statements about finite fields take {forward_lean}`[Finite F]`, with {forward_lean}`q = Nat.card F`,
+and read $`F` as a {name}`Fintype` through {name}`Fintype.ofFinite`, which is how
+{name}`SimpleGraph.IsSRGWith` and the quadratic character are evaluated.
 
 ## Main definitions
 
-* `TauCeti.paleyGraph`: the Paley graph of a field.
-* `TauCeti.paleyGraphAddRight`, `TauCeti.paleyGraphMulLeft`: translation by an element and
-  multiplication by a nonzero square, as automorphisms of the Paley graph.
+* {forward}`TauCeti.paleyGraph`: the Paley graph of a field.
+* {forward}`TauCeti.paleyGraphAddRight`, {forward}`TauCeti.paleyGraphMulLeft`: translation by an
+  element and multiplication by a nonzero square, as automorphisms of the Paley graph.
 
 ## Main results
 
-* `TauCeti.paleyGraph_adj_iff_of_isSquare_neg_one`: when `-1` is a square, `x ~ y` exactly when
-  `x ≠ y` and `x - y` is a square.
-* `TauCeti.paleyGraph_eq_top`: for a finite field in which `-1` is not a square, the Paley graph
-  is complete; `TauCeti.paleyGraph_ne_top`: in odd characteristic with `-1` a square, it is not.
-* `TauCeti.paleyGraph_adj_iff_quadraticChar_eq_one`: in a finite field in which `-1` is a square,
-  for instance when `q ≡ 1 (mod 4)`, `x ~ y` exactly when `η(x - y) = 1`.
-* `TauCeti.paleyGraph_isSRGWith`: for `q ≡ 1 (mod 4)`, the Paley graph is strongly regular with
-  parameters `(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`.
-* `TauCeti.exists_iso_compl_mul`: for `q ≡ 1 (mod 4)` and a non-square `c`, multiplication by `c`
-  is an isomorphism from the Paley graph onto its complement.
-* `TauCeti.exists_iso_apply_eq_apply_eq`: for every finite field, any ordered pair of adjacent
-  vertices is mapped onto any other by an automorphism of the Paley graph.
+* {forward}`TauCeti.paleyGraph_adj_iff_of_isSquare_neg_one`: when $`-1` is a square, $`x \sim y`
+  exactly when $`x \ne y` and $`x - y` is a square.
+* {forward}`TauCeti.paleyGraph_eq_top`: for a finite field in which $`-1` is not a square, the Paley
+  graph is complete; {forward}`TauCeti.paleyGraph_ne_top`: in odd characteristic with $`-1` a
+  square, it is not.
+* {forward}`TauCeti.paleyGraph_adj_iff_quadraticChar_eq_one`: in a finite field in which $`-1` is a
+  square, for instance when $`q \equiv 1 (\operatorname{mod}(4))`, $`x \sim y` exactly when
+  $`\eta(x - y) = 1`.
+* {forward}`TauCeti.paleyGraph_isSRGWith`: for $`q \equiv 1 (\operatorname{mod}(4))`, the Paley
+  graph is strongly regular with parameters $`(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`.
+* {forward}`TauCeti.exists_iso_compl_mul`: for $`q \equiv 1 (\operatorname{mod}(4))` and a
+  non-square $`c`, multiplication by $`c` is an isomorphism from the Paley graph onto its
+  complement.
+* {forward}`TauCeti.exists_iso_apply_eq_apply_eq`: for every finite field, any ordered pair of
+  adjacent vertices is mapped onto any other by an automorphism of the Paley graph.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §9.1,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §9.1,
   Examples (v) and (viii) and Proposition 9.1.1, pp. 113–114.
-* A. Bonato, *The search for n-e.c. graphs*, Contributions to Discrete Mathematics 4 (2009), §3
+* A. Bonato, _The search for n-e.c. graphs_, Contributions to Discrete Mathematics 4 (2009), §3
   and Theorem 3, p. 6.
-* C. Godsil, *Association Schemes*, lecture notes, 2010, §10.2, pp. 100–102.
+* C. Godsil, _Association Schemes_, lecture notes, 2010, §10.2, pp. 100–102.
 -/
 
 public section
@@ -72,9 +79,10 @@ open Finset SimpleGraph
 
 namespace TauCeti
 
-/-- The **Paley graph** of a field `F`: two distinct elements `x`, `y` are adjacent when `x - y`
-or `y - x` is a square. When `-1` is a square in `F`, for instance in a finite field with
-`q ≡ 1 (mod 4)` elements, this says that `x - y` is a nonzero square. -/
+/-- The *Paley graph* of a field {lean}`F`: two distinct elements $`x`, $`y` are adjacent when
+$`x - y` or $`y - x` is a square. When $`-1` is a square in {lean}`F`, for instance in a finite
+field with $`q \equiv 1 (\operatorname{mod}(4))` elements, this says that $`x - y` is a nonzero
+square. -/
 def paleyGraph (F : Type*) [Field F] : SimpleGraph F :=
   SimpleGraph.fromRel fun x y ↦ IsSquare (x - y)
 
@@ -96,7 +104,7 @@ theorem paleyGraph_adj :
     (paleyGraph F).Adj x y ↔ x ≠ y ∧ (IsSquare (x - y) ∨ IsSquare (y - x)) :=
   Iff.rfl
 
-/-- When `-1` is a square, two elements are adjacent in the Paley graph exactly when they are
+/-- When $`-1` is a square, two elements are adjacent in the Paley graph exactly when they are
 distinct and their difference is a square. -/
 theorem paleyGraph_adj_iff_of_isSquare_neg_one (h : IsSquare (-1 : F)) :
     (paleyGraph F).Adj x y ↔ x ≠ y ∧ IsSquare (x - y) := by
@@ -113,7 +121,7 @@ theorem paleyGraph_adj_mul_left {s : F} (hs : IsSquare s) (hs₀ : s ≠ 0) :
   simp only [paleyGraph_adj, ← mul_sub, key, ne_eq, mul_right_inj' hs₀]
 
 variable (F) in
-/-- Translation by `b` as an automorphism of the Paley graph. -/
+/-- Translation by {lean}`b` as an automorphism of the Paley graph. -/
 def paleyGraphAddRight (b : F) : paleyGraph F ≃g paleyGraph F where
   toEquiv := Equiv.addRight b
   map_rel_iff' := by simp
@@ -123,7 +131,7 @@ theorem paleyGraphAddRight_apply (b x : F) : paleyGraphAddRight F b x = x + b :=
   (rfl)
 
 variable (F) in
-/-- Multiplication by a nonzero square `s` as an automorphism of the Paley graph. -/
+/-- Multiplication by a nonzero square {lean}`s` as an automorphism of the Paley graph. -/
 def paleyGraphMulLeft (s : F) (hs : IsSquare s) (hs₀ : s ≠ 0) : paleyGraph F ≃g paleyGraph F where
   toEquiv := Equiv.mulLeft₀ s hs₀
   map_rel_iff' := paleyGraph_adj_mul_left hs hs₀
@@ -139,8 +147,8 @@ section FiniteField
 
 variable {F : Type*} [Field F] [Finite F]
 
-/-- In a finite field in which `-1` is not a square, the Paley graph is complete: for `x ≠ y`, one
-of `x - y` and `y - x = -(x - y)` is a square. -/
+/-- In a finite field in which $`-1` is not a square, the Paley graph is complete: for $`x \ne y`,
+one of $`x - y` and $`y - x = -(x - y)` is a square. -/
 theorem paleyGraph_eq_top (h : ¬IsSquare (-1 : F)) : paleyGraph F = ⊤ := by
   classical
   have := Fintype.ofFinite F
@@ -156,8 +164,8 @@ theorem paleyGraph_eq_top (h : ¬IsSquare (-1 : F)) : paleyGraph F = ⊤ := by
   · refine .inr ((quadraticChar_one_iff_isSquare (sub_ne_zero.mpr hxy.symm)).mp ?_)
     rw [hneg, h1, neg_neg]
 
-/-- In a finite field of odd characteristic in which `-1` is a square, the Paley graph is not
-complete: a non-square is not adjacent to `0`. -/
+/-- In a finite field of odd characteristic in which $`-1` is a square, the Paley graph is not
+complete: a non-square is not adjacent to $`0`. -/
 theorem paleyGraph_ne_top (h : IsSquare (-1 : F)) (hF : ringChar F ≠ 2) : paleyGraph F ≠ ⊤ := by
   have := Fintype.ofFinite F
   obtain ⟨c, hc⟩ := FiniteField.exists_nonsquare hF
@@ -165,8 +173,8 @@ theorem paleyGraph_ne_top (h : IsSquare (-1 : F)) (hF : ringChar F ≠ 2) : pale
   rw [paleyGraph_adj_iff_of_isSquare_neg_one h]
   simp [hc]
 
-/-- **Arc-transitivity.** For every finite field, if `u ~ v` and `u' ~ v'` in the Paley graph,
-some automorphism of the Paley graph maps `u` to `u'` and `v` to `v'`. -/
+/-- *Arc-transitivity.* For every finite field, if $`u \sim v` and $`u' \sim v'` in the Paley graph,
+some automorphism of the Paley graph maps {lean}`u` to {lean}`u'` and {lean}`v` to {lean}`v'`. -/
 theorem exists_iso_apply_eq_apply_eq {u v u' v' : F} (h : (paleyGraph F).Adj u v)
     (h' : (paleyGraph F).Adj u' v') :
     ∃ e : paleyGraph F ≃g paleyGraph F, e u = u' ∧ e v = v' := by
@@ -195,9 +203,9 @@ variable [DecidableEq F]
 
 attribute [local instance] Fintype.ofFinite
 
-/-- In a finite field in which `-1` is a square, for instance one with `q ≡ 1 (mod 4)` elements,
-two elements are adjacent in the Paley graph exactly when the quadratic character of their
-difference is `1`; this forces them to be distinct. -/
+/-- In a finite field in which $`-1` is a square, for instance one with
+$`q \equiv 1 (\operatorname{mod}(4))` elements, two elements are adjacent in the Paley graph exactly
+when the quadratic character of their difference is $`1`; this forces them to be distinct. -/
 theorem paleyGraph_adj_iff_quadraticChar_eq_one (h : IsSquare (-1 : F)) {x y : F} :
     (paleyGraph F).Adj x y ↔ quadraticChar F (x - y) = 1 := by
   rw [paleyGraph_adj_iff_of_isSquare_neg_one h]
@@ -209,8 +217,9 @@ theorem paleyGraph_adj_iff_quadraticChar_eq_one (h : IsSquare (-1 : F)) {x y : F
     exact ⟨sub_ne_zero.mp hxy, (quadraticChar_one_iff_isSquare hxy).mp hx⟩
 
 omit [DecidableEq F] in
-/-- **Self-complementarity.** For `q ≡ 1 (mod 4)` and a non-square `c`, multiplication by `c` is
-an isomorphism from the Paley graph onto its complement, since `η(c (x - y)) = -η(x - y)`. -/
+/-- *Self-complementarity.* For $`q \equiv 1 (\operatorname{mod}(4))` and a non-square {lean}`c`,
+multiplication by {lean}`c` is an isomorphism from the Paley graph onto its complement, since
+$`\eta(c (x - y)) = -\eta(x - y)`. -/
 theorem exists_iso_compl_mul (hF : Nat.card F % 4 = 1) {c : F} (hc : ¬IsSquare c) :
     ∃ e : paleyGraph F ≃g (paleyGraph F)ᶜ, ∀ x, e x = c * x := by
   classical
@@ -227,8 +236,8 @@ theorem exists_iso_compl_mul (hF : Nat.card F % 4 = 1) {c : F} (hc : ¬IsSquare 
   · simp
   · rcases quadraticChar_dichotomy (sub_ne_zero.mpr hxy) with h | h <;> simp [h, hxy]
 
-/-- In odd characteristic with `-1` a square, twice the number of neighbours of `x` in the Paley
-graph is `q - 1`, counted in `ℤ` through the quadratic character. -/
+/-- In odd characteristic with $`-1` a square, twice the number of neighbours of {lean}`x` in the
+Paley graph is $`q - 1`, counted in $`\mathbb{Z}` through the quadratic character. -/
 private theorem two_mul_card_neighbors (hsq : IsSquare (-1 : F)) (hF2 : ringChar F ≠ 2) (x : F) :
     2 * (#{z | (paleyGraph F).Adj x z} : ℤ) = Nat.card F - 1 := by
   -- Twice the indicator of `x ~ z` is `1 + η(z - x) - [z = x]`.
@@ -242,9 +251,9 @@ private theorem two_mul_card_neighbors (hsq : IsSquare (-1 : F)) (hF2 : ringChar
     ite_true]
   simp
 
-/-- In odd characteristic with `-1` a square, for distinct `x`, `y` and any `z`, four times the
-indicator of `z` being a common neighbour of `x` and `y` in the Paley graph is the expansion of
-`(1 + η(z - x) - [z = x]) (1 + η(z - y) - [z = y])`. -/
+/-- In odd characteristic with $`-1` a square, for distinct {lean}`x`, {lean}`y` and any {lean}`z`,
+four times the indicator of {lean}`z` being a common neighbour of {lean}`x` and {lean}`y` in the
+Paley graph is the expansion of $`(1 + \eta(z - x) - [z = x]) (1 + \eta(z - y) - [z = y])`. -/
 private theorem four_mul_ite_adj_and_adj (hsq : IsSquare (-1 : F)) {x y : F} (hxy : x ≠ y)
     (z : F) :
     4 * (if (paleyGraph F).Adj x z ∧ (paleyGraph F).Adj y z then 1 else 0 : ℤ) =
@@ -263,8 +272,9 @@ private theorem four_mul_ite_adj_and_adj (hsq : IsSquare (-1 : F)) {x y : F} (hx
     rcases quadraticChar_dichotomy (sub_ne_zero.mpr hzy) with h2 | h2 <;>
     simp [h1, h2, hzx, hzy]
 
-/-- In odd characteristic with `-1` a square, for distinct `x`, `y`, four times the number of
-common neighbours of `x` and `y` in the Paley graph is `q - 3 - 2 η(x - y)`. -/
+/-- In odd characteristic with $`-1` a square, for distinct {lean}`x`, {lean}`y`, four times the
+number of common neighbours of {lean}`x` and {lean}`y` in the Paley graph is
+$`q - 3 - 2 \eta(x - y)`. -/
 private theorem four_mul_card_commonNeighbors (hsq : IsSquare (-1 : F)) (hF2 : ringChar F ≠ 2)
     {x y : F} (hxy : x ≠ y) :
     4 * (Fintype.card ((paleyGraph F).commonNeighbors x y) : ℤ) =
@@ -280,8 +290,9 @@ private theorem four_mul_card_commonNeighbors (hsq : IsSquare (-1 : F)) (hF2 : r
     mem_univ, ite_true, sum_const, card_univ, nsmul_eq_mul, mul_one, Nat.card_eq_fintype_card]
   ring
 
-/-- **The Paley graph is strongly regular.** For a finite field with `q ≡ 1 (mod 4)` elements,
-the Paley graph is strongly regular with parameters `(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`. -/
+/-- *The Paley graph is strongly regular.* For a finite field with
+$`q \equiv 1 (\operatorname{mod}(4))` elements, the Paley graph is strongly regular with parameters
+$`(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`. -/
 theorem paleyGraph_isSRGWith (hF : Nat.card F % 4 = 1) :
     (paleyGraph F).IsSRGWith (Nat.card F) ((Nat.card F - 1) / 2)
       ((Nat.card F - 5) / 4) ((Nat.card F - 1) / 4) := by

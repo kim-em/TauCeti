@@ -6,31 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Tree.Plane.Lukasiewicz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete Vervaat transform
 
-For a word `w` of natural numbers, `List.vervaatIndex w` is the first time in `[1, w.length]` at
-which the Łukasiewicz path of `w` attains its minimum on that interval. The exceptional value for
-the empty word is `1`. `List.vervaatIndex_eq_iff` characterizes the index by strict inequalities
-before it and weak inequalities after it.
+For a word $`w` of natural numbers, {forward_lean}`List.vervaatIndex w` is the first time in
+$`[1, \operatorname{length}(w)]` at which the Łukasiewicz path of $`w` attains its minimum on that
+interval. The exceptional value for the empty word is $`1`. {forward}`List.vervaatIndex_eq_iff`
+characterizes the index by strict inequalities before it and weak inequalities after it.
 
-If `w.sum + 1 = w.length`, then `List.isForestCode_one_rotate_vervaatIndex` says that rotation by
-the Vervaat index codes a tree, and `List.isForestCode_one_rotate_iff` identifies this as the only
-such rotation with index below `w.length`. The endpoint index `w.length` normalizes to zero;
-`List.isForestCode_one_iff_vervaatIndex_eq_length` characterizes this case without a rotation.
+If {forward_lean}`(w : List ℕ).sum + 1 = w.length`, then
+{forward}`List.isForestCode_one_rotate_vervaatIndex` says that rotation by the Vervaat index codes a
+tree, and {forward}`List.isForestCode_one_rotate_iff` identifies this as the only such rotation with
+index below {forward_lean}`(w : List ℕ).length`. The endpoint index
+{forward_lean}`(w : List ℕ).length` normalizes to zero;
+{forward}`List.isForestCode_one_iff_vervaatIndex_eq_length` characterizes this case without a
+rotation.
 
 Rotating a plane tree's degree word by a marked index gives a bijection between marked trees of a
 fixed size and words with the corresponding length and sum. The theorem
-`PlaneTree.injective_rotate_degrees` gives the exact injectivity-and-range statement, while
-`PlaneTree.markedTreeEquivRotatedDegrees` packages the bijection and exposes both inverse formulas.
+{forward (full := TauCeti.PlaneTree.injective_rotate_degrees)}`PlaneTree.injective_rotate_degrees`
+gives the exact injectivity-and-range statement, while
+{forward (full := TauCeti.PlaneTree.markedTreeEquivRotatedDegrees)}`PlaneTree.markedTreeEquivRotatedDegrees`
+packages the bijection and exposes both inverse formulas.
 
 ## References
 
-* J. Pitman, *Combinatorial stochastic processes*, Lecture Notes in Math. 1875, Springer (2006),
+* J. Pitman, _Combinatorial stochastic processes_, Lecture Notes in Math. 1875, Springer (2006),
   Exercise 6.1.1, p. 125.
-* I. Kortchemski, *random-trees-lean* v1.0.1, module `BGW.Tree.CycleLemma`. Here the first
-  minimum is taken over positive path times `[1, n]` in place of `[0, n)`.
+* I. Kortchemski, _random-trees-lean_ v1.0.1, module BGW.Tree.CycleLemma. Here the first
+  minimum is taken over positive path times $`[1, n]` in place of $`[0, n)`.
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, arXiv:1112.0510v1 (2011), proof of Theorem 14.5, pp. 63–64.
 -/
@@ -39,12 +47,12 @@ public section
 
 namespace List
 
-/-- The first time in `[1, w.length]` at which the Łukasiewicz path of `w` attains its minimum on
-that interval. By convention, this is `1` when `w` is empty. -/
+/-- The first time in {lean}`[1, w.length]` at which the Łukasiewicz path of {lean}`w` attains its
+minimum on that interval. By convention, this is $`1` when {lean}`w` is empty. -/
 def vervaatIndex (w : List ℕ) : ℕ :=
   ((List.range w.length).argmin fun i ↦ w.lukasiewiczPath (i + 1)).getD 0 + 1
 
-/-- Unfolding `List.vervaatIndex`. -/
+/-- Unfolding {name}`List.vervaatIndex`. -/
 theorem vervaatIndex_def (w : List ℕ) :
     w.vervaatIndex =
       ((List.range w.length).argmin fun i ↦ w.lukasiewiczPath (i + 1)).getD 0 + 1 := by
@@ -59,9 +67,9 @@ theorem vervaatIndex_def (w : List ℕ) :
 @[simp] theorem one_le_vervaatIndex (w : List ℕ) : 1 ≤ w.vervaatIndex := by
   simp [vervaatIndex]
 
-/-- For a nonempty word, a time `m` is the Vervaat index exactly when it lies in
-`[1, w.length]` and the path at `m` is strictly below its value at each earlier positive
-time and no larger than its value at each later time up to `w.length`. -/
+/-- For a nonempty word, a time {lean}`m` is the Vervaat index exactly when it lies in
+{lean}`[1, w.length]` and the path at {lean}`m` is strictly below its value at each earlier positive
+time and no larger than its value at each later time up to {lean}`w.length`. -/
 theorem vervaatIndex_eq_iff {w : List ℕ} (hw : w ≠ []) {m : ℕ} :
     w.vervaatIndex = m ↔
       1 ≤ m ∧ m ≤ w.length ∧
@@ -114,7 +122,7 @@ theorem vervaatIndex_le_length {w : List ℕ} (hw : w ≠ []) : w.vervaatIndex �
   ((vervaatIndex_eq_iff hw).1 rfl).2.1
 
 /-- Under the sum condition, rotating a word by its Vervaat index codes a tree. At the endpoint
-index `w.length`, this rotation is the word itself. -/
+index {lean}`w.length`, this rotation is the word itself. -/
 theorem isForestCode_one_rotate_vervaatIndex {w : List ℕ} (hsum : w.sum + 1 = w.length) :
     (w.rotate w.vervaatIndex).IsForestCode 1 := by
   have hw : w ≠ [] := by rintro rfl; simp at hsum
@@ -135,8 +143,8 @@ theorem isForestCode_one_rotate_vervaatIndex {w : List ℕ} (hsum : w.sum + 1 = 
     rw [length_rotate, (rotate_perm w w.vervaatIndex).sum_eq] at h
     omega
 
-/-- **The discrete Vervaat transform.** Under the sum condition, exactly one rotation with index
-below `w.length` codes a tree: the rotation by the Vervaat index, normalized modulo the length. -/
+/-- *The discrete Vervaat transform.* Under the sum condition, exactly one rotation with index below
+{lean}`w.length` codes a tree: the rotation by the Vervaat index, normalized modulo the length. -/
 theorem isForestCode_one_rotate_iff {w : List ℕ} (hsum : w.sum + 1 = w.length)
     {i : ℕ} (hi : i < w.length) :
     (w.rotate i).IsForestCode 1 ↔ i = w.vervaatIndex % w.length := by
@@ -152,7 +160,7 @@ theorem isForestCode_one_rotate_iff {w : List ℕ} (hsum : w.sum + 1 = w.length)
   · rintro rfl
     exact hcode
 
-/-- Under the sum condition `w.sum + 1 = w.length`, the endpoint form of the discrete Vervaat
+/-- Under the sum condition {lean}`w.sum + 1 = w.length`, the endpoint form of the discrete Vervaat
 transform says that a word already codes a tree exactly when its first minimum over positive times
 occurs at the endpoint. -/
 theorem isForestCode_one_iff_vervaatIndex_eq_length {w : List ℕ}
@@ -250,7 +258,7 @@ private theorem inverse_data_of_rotate_eq {n : ℕ} {t : PlaneTree Unit}
 
 /-- Rotation of depth-first degree words is injective on plane trees of a fixed size with a
 marked index, and its range is exactly the words of that length whose letters sum to one less
-than their length. At size zero the domain and codomain are both empty, by `Fin 0` and the
+than their length. At size zero the domain and codomain are both empty, by {lean}`Fin 0` and the
 length/sum condition respectively. -/
 theorem injective_rotate_degrees (n : ℕ) :
     Function.Injective (fun p : {t : PlaneTree Unit // t.size = n} × Fin n ↦
@@ -292,16 +300,16 @@ theorem injective_rotate_degrees (n : ℕ) :
       obtain ⟨hvi_one, hvi⟩ := vervaatIndex_bounds hw hlen
       rw [(complement_shift hvi_one hvi).1, ← hlen, List.rotate_length]
 
-/-- The canonical equivalence between plane trees of size `n` with a marked index and degree
-words of length `n` satisfying `w.sum + 1 = n`. The forward map rotates the tree's degree word by
-the mark. -/
+/-- The canonical equivalence between plane trees of size {lean}`n` with a marked index and degree
+words of length {lean}`n` satisfying $`\operatorname{sum}(w) + 1 = n`. The forward map rotates the
+tree's degree word by the mark. -/
 noncomputable def markedTreeEquivRotatedDegrees (n : ℕ) :
     {t : PlaneTree Unit // t.size = n} × Fin n ≃
       {w : List ℕ // w.length = n ∧ w.sum + 1 = n} :=
   (Equiv.ofInjective _ (injective_rotate_degrees n).1).trans
     (Set.equivOfEq (injective_rotate_degrees n).2)
 
-/-- The forward map of `markedTreeEquivRotatedDegrees` is rotation by the mark. -/
+/-- The forward map of {name}`markedTreeEquivRotatedDegrees` is rotation by the mark. -/
 @[simp] theorem markedTreeEquivRotatedDegrees_apply (n : ℕ)
     (p : {t : PlaneTree Unit // t.size = n} × Fin n) :
     (markedTreeEquivRotatedDegrees n p : List ℕ) = p.1.val.degrees.rotate p.2 := by
@@ -327,7 +335,8 @@ length, hence the identity. -/
   (markedTreeEquivRotatedDegrees_symm_data w).2
 
 /-- The mark recovered by the inverse marked-tree equivalence is the complementary cyclic shift
-`(n - w.vervaatIndex) % n`. The recovered mark is zero when the Vervaat index equals `n`. -/
+{lean}`(n - w.val.vervaatIndex) % n`. The recovered mark is zero when the Vervaat index equals
+{lean}`n`. -/
 @[simp] theorem markedTreeEquivRotatedDegrees_symm_apply_mark {n : ℕ}
     (w : {w : List ℕ // w.length = n ∧ w.sum + 1 = n}) :
     ((((markedTreeEquivRotatedDegrees n).symm w).2 : Fin n) : ℕ) =

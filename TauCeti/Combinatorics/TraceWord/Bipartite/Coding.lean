@@ -10,44 +10,49 @@ public import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Algebra.Order.GroupWithZero.Pow
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Combinatorics.TraceWord.Coding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Füredi–Komlós enumeration of bipartite words
 
-The moment method for the largest eigenvalue of a sample covariance matrix `X Xᴴ / n`, with `X`
-of size `p × n`, counts the closed bipartite words `u 0, v 0, u 1, v 1, …, v (k - 1), u 0`
-(`TauCeti.bipartiteEdge`) of growing half-length `k` that read each of their positions at least
-twice. Such a word visits at most `k + 1` row and column indices, and the words attaining this
-bound are the double traversals of trees. Weighted by `n⁻ᵏ`, these leading words with `p` rows and
-`n` columns contribute `p` times the `k`-th moment of the Marchenko–Pastur law of ratio `p / n`,
-up to a factor that tends to `1` for fixed `k` as `p` and `n` tend to infinity. That moment is at
-most `(1 + √(p / n)) ^ (2 * k)`, the `k`-th power of the upper edge. For growing `k` the other
-words must be counted as well, so the enumeration below bounds the total weight of all words,
-uniformly in `k`.
+The moment method for the largest eigenvalue of a sample covariance matrix $`X X^{\mathsf{H}} / n`,
+with $`X` of size $`p \times n`, counts the closed bipartite words
+$`u 0, v 0, u 1, v 1, \ldots, v (k - 1), u 0` ({name}`TauCeti.bipartiteEdge`) of growing half-length
+$`k` that read each of their positions at least twice. Such a word visits at most $`k + 1` row and
+column indices, and the words attaining this bound are the double traversals of trees. Weighted by
+$`n^{-k}`, these leading words with $`p` rows and $`n` columns contribute $`p` times the $`k`-th
+moment of the Marchenko–Pastur law of ratio $`p / n`, up to a factor that tends to $`1` for fixed
+$`k` as $`p` and $`n` tend to infinity. That moment is at most $`(1 + \sqrt{p / n})^{2 \cdot k}`,
+the $`k`-th power of the upper edge. For growing $`k` the other words must be counted as well, so
+the enumeration below bounds the total weight of all words, uniformly in $`k`.
 
-This file proves a weighted form of this enumeration with this sharp base. A word visiting `t` row
-and column indices is weighted by `√(p * n) ^ (-t)` and damped by the factor
-`γ ^ (2 * (2 * k + 2 - 2 * t))`, for `0 ≤ γ ≤ 1`. The total weight is at most
-`√(p / n) * ((√(n / p) + 1 + 2 * k * γ) * (√(p / n) + 1 + 2 * k * γ)) ^ k`. At `γ = 0` the
-base `(√(n / p) + 1) * (√(p / n) + 1)` is `(1 + √(p / n)) ^ 2 / √(p / n)`.
+This file proves a weighted form of this enumeration with this sharp base. A word visiting $`t` row
+and column indices is weighted by $`\sqrt{p \cdot n}^{-t}` and damped by the factor
+$`\gamma^{2 \cdot (2 \cdot k + 2 - 2 \cdot t)}`, for $`0 \le \gamma \le 1`. The total weight is at
+most
+$`\sqrt{p / n} \cdot ((\sqrt{n / p} + 1 + 2 \cdot k \cdot \gamma) \cdot (\sqrt{p / n} + 1 + 2 \cdot k \cdot \gamma))^k`.
+At $`\gamma = 0` the base $`(\sqrt{n / p} + 1) \cdot (\sqrt{p / n} + 1)` is
+$`(1 + \sqrt{p / n})^2 / \sqrt{p / n}`.
 
 The bound is the weighted Füredi–Komlós enumeration
-`TauCeti.sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge`, applied to the cyclic words
-`TauCeti.bipartiteWord` on `α ⊕ β`, which visit rows at even times and columns at odd times.
-Each new index has the common weight `√(p * n)⁻¹`. So the discoveries of a column, from a row,
-have total weight `n / √(p * n) = √(n / p)`, and the discoveries of a row have total weight
-`√(p / n)`.
+{name}`TauCeti.sum_piFinset_pow_div_pow_card_image_le_of_no_singleton_edge`, applied to the cyclic
+words {name}`TauCeti.bipartiteWord` on $`\alpha \oplus \beta`, which visit rows at even times and
+columns at odd times. Each new index has the common weight $`\sqrt{p \cdot n}^{-1}`. So the
+discoveries of a column, from a row, have total weight $`n / \sqrt{p \cdot n} = \sqrt{n / p}`, and
+the discoveries of a row have total weight $`\sqrt{p / n}`.
 
 ## Main results
 
-* `TauCeti.sum_pow_div_sqrt_mul_pow_le_of_no_singleton_edge`: the weighted enumeration of
+* {forward}`TauCeti.sum_pow_div_sqrt_mul_pow_le_of_no_singleton_edge`: the weighted enumeration of
   bipartite words.
-* `TauCeti.pow_card_bipartiteEdge_mul_pow_le_of_no_singleton_edge`: the bound on the product of
-  entry moment bounds for a single word.
+* {forward}`TauCeti.pow_card_bipartiteEdge_mul_pow_le_of_no_singleton_edge`: the bound on the
+  product of entry moment bounds for a single word.
 
 ## References
 
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
 * Y. Q. Yin, Z. D. Bai, P. R. Krishnaiah, *On the limit of the largest eigenvalue of the large
   dimensional sample covariance matrix*, Probab. Theory Related Fields 78 (1988), 509–521.
@@ -63,12 +68,14 @@ namespace TauCeti
 
 variable {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
 
-/-- **Füredi–Komlós enumeration of bipartite words.** Let `α` and `β` be finite types of
-cardinalities `p` and `n`, let `k ≠ 0` and `0 ≤ γ ≤ 1`. Over the bipartite words `u : Fin k → α`,
-`v : Fin k → β` reading each of their positions at least twice, the sum of
-`γ ^ (2 * (2 * k + 2 - 2 * t)) / √(p * n) ^ t`, where `t = #(image u) + #(image v)` is the
-number of row and column indices visited, is at most
-`√(p / n) * ((√(n / p) + 1 + 2 * k * γ) * (√(p / n) + 1 + 2 * k * γ)) ^ k`. -/
+/-- *Füredi–Komlós enumeration of bipartite words.* Let {lean}`α` and {lean}`β` be finite types of
+cardinalities $`p` and $`n`, let $`k \ne 0` and $`0 \le \gamma \le 1`. Over the bipartite words $`u`
+of type {lean}`Fin k → α`, $`v` of type {lean}`Fin k → β` reading each of their positions at least
+twice, the sum of $`\gamma^{2 \cdot (2 \cdot k + 2 - 2 \cdot t)} / \sqrt{p \cdot n}^t`, where
+$`t = \#\operatorname{image}(u) + \#\operatorname{image}(v)` is the number of row and column indices
+visited, is at most
+$`\sqrt{p / n} \cdot ((\sqrt{n / p} + 1 + 2 \cdot k \cdot \gamma) \cdot (\sqrt{p / n} + 1 + 2 \cdot k \cdot \gamma))^k`.
+-/
 theorem sum_pow_div_sqrt_mul_pow_le_of_no_singleton_edge {k : ℕ} (hk : k ≠ 0) {γ : ℝ}
     (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1) :
     ∑ u : Fin k → α, ∑ v : Fin k → β with
@@ -125,10 +132,11 @@ theorem sum_pow_div_sqrt_mul_pow_le_of_no_singleton_edge {k : ℕ} (hk : k ≠ 0
       push_cast
       ring
 
-/-- For a nonempty bipartite trace word of length `2 * k` reading every entry position at least
+/-- For a nonempty bipartite trace word of length $`2 \cdot k` reading every entry position at least
 twice, the product of entry moment bounds is at most its Füredi–Komlós weight times
-`(c * d) ^ k * d`, where `d = √(p * n)` for `p` row and `n` column labels.
-Here `c` bounds the second moments and `b ^ 2 ≤ c * d * γ ^ 4` controls the entry bound. -/
+$`(c \cdot d)^k \cdot d`, where $`d = \sqrt{p \cdot n}` for $`p` row and $`n` column labels. Here
+{lean}`c` bounds the second moments and $`b^2 \le c \cdot d \cdot \gamma^4` controls the entry
+bound. -/
 theorem pow_card_bipartiteEdge_mul_pow_le_of_no_singleton_edge {k : ℕ} (hk : k ≠ 0)
     {u : Fin k → α} {v : Fin k → β}
     (h : ∀ a, ∃ b ≠ a, bipartiteEdge u v b = bipartiteEdge u v a)

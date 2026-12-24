@@ -8,32 +8,37 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.CharacteristicFunction
 public import TauCeti.MeasureTheory.Integral.InvNondegenerateZero
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrability of `1 / P_w` for liquid weights
+# Integrability of $`1 / P_w` for liquid weights
 
-For liquid type weights `w`, the characteristic function
-`P_w(θ, φ) = w₃ + w₂ e^{iθ} + w₁ e^{−iφ}` vanishes at two points modulo `2π`, and at each of them
-its real derivative is injective (`TauCeti.IsLiquidWeights.exists_hasFDerivAt_injective`). Near a
-zero, `|P_w|` is therefore bounded below by a multiple of the distance to the zero, and `1 / |x|`
-is integrable near `0` in the plane. This file proves:
+For liquid type weights $`w`, the characteristic function
+$`P_w(\theta, \varphi) = w_3 + w_2 e^{i\theta} + w_1 e^{-i\varphi}` vanishes at two points modulo
+$`2\pi`, and at each of them its real derivative is injective
+({name}`TauCeti.IsLiquidWeights.exists_hasFDerivAt_injective`). Near a zero, $`|P_w|` is therefore
+bounded below by a multiple of the distance to the zero, and $`1 / |x|` is integrable near $`0` in
+the plane. This file proves:
 
-* `TauCeti.IsLiquidWeights.locallyIntegrable_inv_lozengeCharFun`: `1 / P_w` is locally integrable
-  on `ℝ²`, by `TauCeti.locallyIntegrable_inv_of_hasFDerivAt`;
-* `TauCeti.IsLiquidWeights.integrableOn_inv_lozengeCharFun`: `1 / P_w` is integrable on the
-  torus `(0, 2π]²`;
-* `TauCeti.IsLiquidWeights.integrableOn_lozengeKernel_integrand`: so is the integrand
-  `e^{i(d₁θ + d₂φ)} / P_w(θ, φ)` of the kernel `G_w(d)`, which is therefore a genuine Lebesgue
-  integral; for any weights, the integrand is integrable on the torus whenever `1 / P_w` is
-  (`TauCeti.integrableOn_lozengeKernel_integrand_of_integrableOn`);
-* `TauCeti.lozengeKernel_eq_integral_integral`, `TauCeti.lozengeKernel_eq_integral_integral_swap`:
-  by Fubini, `G_w(d)` is then an iterated integral in either order.
+* {forward}`TauCeti.IsLiquidWeights.locallyIntegrable_inv_lozengeCharFun`: $`1 / P_w` is locally
+  integrable on $`\mathbb{R}^2`, by {name}`TauCeti.locallyIntegrable_inv_of_hasFDerivAt`;
+* {forward}`TauCeti.IsLiquidWeights.integrableOn_inv_lozengeCharFun`: $`1 / P_w` is integrable on
+  the torus $`(0, 2\pi]^2`;
+* {forward}`TauCeti.IsLiquidWeights.integrableOn_lozengeKernel_integrand`: so is the integrand
+  $`e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi)` of the kernel $`G_w(d)`, which is
+  therefore a genuine Lebesgue integral; for any weights, the integrand is integrable on the torus
+  whenever $`1 / P_w` is ({forward}`TauCeti.integrableOn_lozengeKernel_integrand_of_integrableOn`);
+* {forward}`TauCeti.lozengeKernel_eq_integral_integral`,
+  {forward}`TauCeti.lozengeKernel_eq_integral_integral_swap`: by Fubini, $`G_w(d)` is then an
+  iterated integral in either order.
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009),
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009),
   Section 6.1.
-* R. Kenyon, A. Okounkov, S. Sheffield, *Dimers and amoebae*, Ann. of Math. 163 (2006),
+* R. Kenyon, A. Okounkov, S. Sheffield, _Dimers and amoebae_, Ann. of Math. 163 (2006),
   Theorem 4.3.
 -/
 
@@ -47,14 +52,14 @@ namespace TauCeti
 
 variable {w₁ w₂ w₃ : ℝ}
 
-/-- **`1 / P_w` is locally integrable** on `ℝ²` for liquid weights. -/
+/-- *$`1 / P_w` is locally integrable* on $`\mathbb{R}^2` for liquid weights. -/
 theorem IsLiquidWeights.locallyIntegrable_inv_lozengeCharFun (hw : IsLiquidWeights w₁ w₂ w₃) :
     LocallyIntegrable fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹ :=
   haveI : (volume : Measure (ℝ × ℝ)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
   locallyIntegrable_inv_of_hasFDerivAt (by simp) (continuous_lozengeCharFun w₁ w₂ w₃)
     fun _ hx => hw.exists_hasFDerivAt_injective hx
 
-/-- **`1 / P_w` is integrable on the torus** `(0, 2π]²` for liquid weights. -/
+/-- *$`1 / P_w` is integrable on the torus* $`(0, 2\pi]^2` for liquid weights. -/
 theorem IsLiquidWeights.integrableOn_inv_lozengeCharFun (hw : IsLiquidWeights w₁ w₂ w₃) :
     IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * Real.pi) ×ˢ Ioc 0 (2 * Real.pi)) := by
@@ -63,8 +68,9 @@ theorem IsLiquidWeights.integrableOn_inv_lozengeCharFun (hw : IsLiquidWeights w�
       (isCompact_Icc (a := 0) (b := 2 * Real.pi)))).mono_set ?_
   exact prod_mono Ioc_subset_Icc_self Ioc_subset_Icc_self
 
-/-- **The kernel integrand is integrable** whenever `1 / P_w` is: for `d ∈ ℤ²`, the integrand
-`e^{i(d₁θ + d₂φ)} / P_w(θ, φ)` of `G_w(d)` is then integrable on the torus `(0, 2π]²`. -/
+/-- *The kernel integrand is integrable* whenever $`1 / P_w` is: for $`d \in \mathbb{Z}^2`, the
+integrand $`e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi)` of $`G_w(d)` is then integrable on
+the torus $`(0, 2\pi]^2`. -/
 theorem integrableOn_lozengeKernel_integrand_of_integrableOn
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
       (Ioc 0 (2 * Real.pi) ×ˢ Ioc 0 (2 * Real.pi)))
@@ -77,8 +83,9 @@ theorem integrableOn_lozengeKernel_integrand_of_integrableOn
   exact Filter.Eventually.of_forall fun p => by
     rw [norm_exp_ofReal_mul_I]
 
-/-- **The kernel integrand is integrable.** For liquid weights and `d ∈ ℤ²`, the integrand
-`e^{i(d₁θ + d₂φ)} / P_w(θ, φ)` of `G_w(d)` is integrable on the torus `(0, 2π]²`. -/
+/-- *The kernel integrand is integrable.* For liquid weights and $`d \in \mathbb{Z}^2`, the
+integrand $`e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi)` of $`G_w(d)` is integrable on the
+torus $`(0, 2\pi]^2`. -/
 theorem IsLiquidWeights.integrableOn_lozengeKernel_integrand (hw : IsLiquidWeights w₁ w₂ w₃)
     (d : ℤ × ℤ) :
     IntegrableOn (fun p : ℝ × ℝ =>
@@ -86,7 +93,7 @@ theorem IsLiquidWeights.integrableOn_lozengeKernel_integrand (hw : IsLiquidWeigh
       (Ioc 0 (2 * Real.pi) ×ˢ Ioc 0 (2 * Real.pi)) :=
   integrableOn_lozengeKernel_integrand_of_integrableOn hw.integrableOn_inv_lozengeCharFun d
 
-/-- **`G_w(d)` as an iterated integral, `φ` inside**, whenever `1 / P_w` is integrable on the
+/-- *$`G_w(d)` as an iterated integral, $`\varphi` inside*, whenever $`1 / P_w` is integrable on the
 torus. -/
 theorem lozengeKernel_eq_integral_integral
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)
@@ -98,7 +105,7 @@ theorem lozengeKernel_eq_integral_integral
   rw [Measure.volume_eq_prod] at hi
   rw [lozengeKernel_def, Measure.volume_eq_prod, setIntegral_prod _ hi]
 
-/-- **`G_w(d)` as an iterated integral, `θ` inside**, whenever `1 / P_w` is integrable on the
+/-- *$`G_w(d)` as an iterated integral, $`\theta` inside*, whenever $`1 / P_w` is integrable on the
 torus. -/
 theorem lozengeKernel_eq_integral_integral_swap
     (hP : IntegrableOn (fun p : ℝ × ℝ => (lozengeCharFun w₁ w₂ w₃ p.1 p.2)⁻¹)

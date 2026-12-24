@@ -8,24 +8,26 @@ module
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Polynomial.Cokernel
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Shift
 
+set_option doc.verso true
+
 /-!
 # Parity shift of polynomial matrix factorizations
 
-For `i ≤ n`, the parity shift of the factorization with maps `X ^ i` and `X ^ (n - i)`
-is isomorphic to the factorization indexed by `n - i`. The comparison has components `1`
-and `-1`; it removes the signs introduced by parity shift, in every characteristic.
-Consequently the shift by one of this object in `HMF(R[X], X ^ n)` is represented by the
-complementary factorization, and its reduced cokernel is the cyclic module `A/(x ^ (n - i))`,
-where `A = R[X]/(X ^ n)`.
+For $`i \le n`, the parity shift of the factorization with maps $`X^i` and $`X^{n - i}` is
+isomorphic to the factorization indexed by $`n - i`. The comparison has components $`1` and $`-1`;
+it removes the signs introduced by parity shift, in every characteristic. Consequently the shift by
+one of this object in $`\operatorname{HMF}(R[X], X^n)` is represented by the complementary
+factorization, and its reduced cokernel is the cyclic module $`A/(x^{n - i})`, where
+$`A = R[X]/(X^n)`.
 
 These calculations identify the objects in the parity-shift/syzygy comparison: the alternating
-free resolution of `A/(x ^ i)` has the complementary cyclic module as its first syzygy.
+free resolution of $`A/(x^i)` has the complementary cyclic module as its first syzygy.
 They require only a commutative coefficient ring, not a field or a regularity hypothesis.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -51,7 +53,7 @@ private def powerXOfLEReindexIso (hi : i ≤ n) :
       (by dsimp +instances only [powerXOfLE, rankOne, ofCurvedDuplex]
           simp [Nat.sub_sub_self hi]))
 
-/-- Parity shift exchanges the exponents `i` and `n - i` of the polynomial factorization. -/
+/-- Parity shift exchanges the exponents {lean}`i` and $`n - i` of the polynomial factorization. -/
 def parityShiftPowerXOfLEIso (hi : i ≤ n) :
     parityShift.obj (powerXOfLE R hi) ≅ powerXOfLE R (Nat.sub_le n i) :=
   parityShiftRankOneIso (X ^ i : R[X]) (X ^ (n - i))
@@ -89,7 +91,7 @@ theorem parityShiftPowerXOfLEIso_inv_f₁ (hi : i ≤ n) :
     CurvedDuplex.isoMk, CurvedDuplex.homMk]
 
 /-- In the triangulated homotopy category, the shift by one of the polynomial factorization
-indexed by `i` is the factorization indexed by `n - i`. -/
+indexed by {lean}`i` is the factorization indexed by $`n - i`. -/
 def shiftPowerXOfLEIso (hi : i ≤ n) :
     ((nullHomotopic (S := R[X]) (w := X ^ n)).quotientFunctor.obj
       (powerXOfLE R hi))⟦(1 : ℤ)⟧ ≅
@@ -126,8 +128,8 @@ theorem shiftPowerXOfLEIso_inv (hi : i ≤ n) :
   -- Term-level associativity lets elaboration align the shifted indexed carriers.
   exact (Category.assoc _ _ _).symm
 
-/-- Reduction modulo `X ^ n` of the shifted factorization has cyclic right-module cokernel
-`A/(x ^ (n - i))`, viewed as a left module through the commutativity isomorphism. -/
+/-- Reduction modulo $`X^n` of the shifted factorization has cyclic right-module cokernel
+$`A/(x^{n - i})`, viewed as a left module through the commutativity isomorphism. -/
 def parityShiftPowerXOfLECokernelIso (hi : i ≤ n) :
     ((baseChangeFunctor (AdjoinRoot.mk (X ^ n : R[X])) ⋙ cokernelFunctor).obj
       (parityShift.obj (powerXOfLE R hi))).obj ≅
@@ -142,7 +144,7 @@ def parityShiftPowerXOfLECokernelIso (hi : i ≤ n) :
 
 /-- On an odd-component representative, the shifted cyclic-cokernel comparison sends the
 scalar-extension counit image to its negative class. The minus sign comes from the odd
-component of `parityShiftPowerXOfLEIso`. -/
+component of {name}`parityShiftPowerXOfLEIso`. -/
 theorem cokernelπ_comp_parityShiftPowerXOfLECokernelIso_hom_apply (hi : i ≤ n)
     (a : ((baseChangeFunctor (AdjoinRoot.mk (X ^ n : R[X]))).obj
       (parityShift.obj (powerXOfLE R hi))).obj.X₁.obj) :

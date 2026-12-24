@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Computability.Partrec.Code
 public import TauCeti.Computability.SingleOracle.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform domain compilers for ordinary program codes
 
 This file specializes the uniform oracle-program domain compilers from
-`TauCeti.Computability.SingleOracle.Domain` to ordinary Mathlib program codes `Nat.Partrec.Code`
-at the constant-zero oracle via `toSingleOracleCode` and `toPartrecCode`, without duplicating the
-search or semantic proofs.
+{module}`TauCeti.Computability.SingleOracle.Domain` to ordinary Mathlib program codes
+{name}`Nat.Partrec.Code` at the constant-zero oracle via
+{forward_lean (ns := Nat.Partrec.Code)}`toSingleOracleCode` and
+{name}`TauCeti.Oracle.Single.Code.toPartrecCode`, without duplicating the search or semantic proofs.
 
-Direct domain combinators (`interList`, `restrictId`) live alongside the basic code equations in
-`TauCeti.Computability.Partrec.Code`.
+Direct domain combinators ({forward_lean (ns := Nat.Partrec.Code)}`interList`,
+{forward_lean (ns := Nat.Partrec.Code)}`restrictId`) live alongside the basic code equations in
+{module}`TauCeti.Computability.Partrec.Code`.
 
 ## Main definitions
 
-* `Nat.Partrec.Code.unionList`, `Nat.Partrec.Code.union`: uniform finite-union compilers.
-* `Nat.Partrec.Code.rangeDom`: uniform range-to-domain compiler.
-* `Nat.Partrec.Code.imageDom`: uniform partial-image compiler.
-* `Nat.Partrec.Code.projDom`: uniform projection compiler.
+* {forward}`Nat.Partrec.Code.unionList`, {forward}`Nat.Partrec.Code.union`: uniform finite-union
+  compilers.
+* {forward}`Nat.Partrec.Code.rangeDom`: uniform range-to-domain compiler.
+* {forward}`Nat.Partrec.Code.imageDom`: uniform partial-image compiler.
+* {forward}`Nat.Partrec.Code.projDom`: uniform projection compiler.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters II.1–2 and
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters II.1–2 and
   III.1.
 -/
 
@@ -41,8 +47,8 @@ compiler at the constant-zero oracle. -/
 noncomputable def unionList (cs : List Code) : Code :=
   (TauCeti.Oracle.Single.Code.unionList (cs.map toSingleOracleCode)).toPartrecCode
 
-/-- Specialization equation identifying `unionList` with the constant-zero-oracle `unionList`
-compiler. -/
+/-- Specialization equation identifying {name}`unionList` with the constant-zero-oracle
+{name}`unionList` compiler. -/
 theorem unionList_def (cs : List Code) :
     unionList cs =
       (TauCeti.Oracle.Single.Code.unionList (cs.map toSingleOracleCode)).toPartrecCode :=
@@ -55,7 +61,7 @@ theorem primrec_unionList : _root_.Primrec unionList :=
       _root_.Primrec.list_map _root_.Primrec.id
         (_root_.Primrec₂.mk (primrec_toSingleOracleCode.comp _root_.Primrec.snd))
 
-/-- The domain of `unionList cs` is the union of the domains of its entries. -/
+/-- The domain of {lean}`unionList cs` is the union of the domains of its entries. -/
 @[simp]
 theorem dom_eval_unionList (cs : List Code) :
     (unionList cs).eval.Dom = ⋃ c ∈ cs, c.eval.Dom := by
@@ -67,7 +73,8 @@ at the constant-zero oracle. -/
 noncomputable def union (cf cg : Code) : Code :=
   (TauCeti.Oracle.Single.Code.union cf.toSingleOracleCode cg.toSingleOracleCode).toPartrecCode
 
-/-- Specialization equation identifying `union` with the constant-zero-oracle `union` compiler. -/
+/-- Specialization equation identifying {name}`union` with the constant-zero-oracle {name}`union`
+compiler. -/
 theorem union_def (cf cg : Code) :
     union cf cg =
       (TauCeti.Oracle.Single.Code.union
@@ -81,7 +88,7 @@ theorem primrec₂_union : Primrec₂ union :=
       (primrec_toSingleOracleCode.comp _root_.Primrec.fst)
       (primrec_toSingleOracleCode.comp _root_.Primrec.snd)
 
-/-- The domain of `union cf cg` is the union of the domains of `cf` and `cg`. -/
+/-- The domain of {lean}`union cf cg` is the union of the domains of {lean}`cf` and {lean}`cg`. -/
 @[simp]
 theorem dom_eval_union (cf cg : Code) :
     (union cf cg).eval.Dom = cf.eval.Dom ∪ cg.eval.Dom := by
@@ -92,8 +99,8 @@ compiler at the constant-zero oracle. -/
 noncomputable def rangeDom (f : Code) : Code :=
   (TauCeti.Oracle.Single.Code.rangeDom f.toSingleOracleCode).toPartrecCode
 
-/-- Specialization equation identifying `rangeDom` with the constant-zero-oracle `rangeDom`
-compiler. -/
+/-- Specialization equation identifying {name}`rangeDom` with the constant-zero-oracle
+{name}`rangeDom` compiler. -/
 theorem rangeDom_def (f : Code) :
     rangeDom f = (TauCeti.Oracle.Single.Code.rangeDom f.toSingleOracleCode).toPartrecCode :=
   (rfl)
@@ -103,7 +110,7 @@ theorem primrec_rangeDom : _root_.Primrec rangeDom :=
   TauCeti.Oracle.Single.Code.primrec_toPartrecCode.comp <|
     TauCeti.Oracle.Single.Code.primrec_rangeDom.comp primrec_toSingleOracleCode
 
-/-- The domain of `rangeDom f` is the range of `f`. -/
+/-- The domain of {lean}`rangeDom f` is the range of {lean}`f`. -/
 @[simp]
 theorem dom_eval_rangeDom (f : Code) :
     (rangeDom f).eval.Dom = f.eval.ran := by
@@ -114,8 +121,8 @@ compiler at the constant-zero oracle. -/
 noncomputable def imageDom (f c : Code) : Code :=
   (TauCeti.Oracle.Single.Code.imageDom f.toSingleOracleCode c.toSingleOracleCode).toPartrecCode
 
-/-- Specialization equation identifying `imageDom` with the constant-zero-oracle `imageDom`
-compiler. -/
+/-- Specialization equation identifying {name}`imageDom` with the constant-zero-oracle
+{name}`imageDom` compiler. -/
 theorem imageDom_def (f c : Code) :
     imageDom f c =
       (TauCeti.Oracle.Single.Code.imageDom
@@ -129,7 +136,8 @@ theorem primrec₂_imageDom : Primrec₂ imageDom :=
       (primrec_toSingleOracleCode.comp _root_.Primrec.fst)
       (primrec_toSingleOracleCode.comp _root_.Primrec.snd)
 
-/-- The domain of `imageDom f c` is the partial image of `c.eval.Dom` under `f`. -/
+/-- The domain of {lean}`imageDom f c` is the partial image of {lean}`c.eval.Dom` under {lean}`f`.
+-/
 @[simp]
 theorem dom_eval_imageDom (f c : Code) :
     (imageDom f c).eval.Dom = f.eval.image c.eval.Dom := by
@@ -140,8 +148,8 @@ compiler at the constant-zero oracle. -/
 noncomputable def projDom (c : Code) : Code :=
   (TauCeti.Oracle.Single.Code.projDom c.toSingleOracleCode).toPartrecCode
 
-/-- Specialization equation identifying `projDom` with the constant-zero-oracle `projDom`
-compiler. -/
+/-- Specialization equation identifying {name}`projDom` with the constant-zero-oracle
+{name}`projDom` compiler. -/
 theorem projDom_def (c : Code) :
     projDom c = (TauCeti.Oracle.Single.Code.projDom c.toSingleOracleCode).toPartrecCode :=
   (rfl)
@@ -151,8 +159,8 @@ theorem primrec_projDom : _root_.Primrec projDom :=
   TauCeti.Oracle.Single.Code.primrec_toPartrecCode.comp <|
     TauCeti.Oracle.Single.Code.primrec_projDom.comp primrec_toSingleOracleCode
 
-/-- The domain of `projDom c` is the first-coordinate projection of `c.eval.Dom` under Mathlib's
-`Nat.pair`. -/
+/-- The domain of {lean}`projDom c` is the first-coordinate projection of {lean}`c.eval.Dom` under
+Mathlib's {name}`Nat.pair`. -/
 @[simp]
 theorem dom_eval_projDom (c : Code) :
     (projDom c).eval.Dom = {x | ∃ y, Nat.pair x y ∈ c.eval.Dom} := by

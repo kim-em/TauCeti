@@ -13,45 +13,49 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.Algebra.Ring.TwistedPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier diagonalisation of the twisted Kasteleyn matrices
 
-For type weights `(w₁, w₂, w₃)` (the Lean `w 0`, `w 1`, `w 2`) the twisted Kasteleyn matrix
-`K_{ab}` of the `n₁ × n₂` torus commutes with the twisted translations, and the twisted characters
-`χ_{z₁,z₂}(v) = z₁^{v₁} z₂^{v₂}` with `z₁^{n₁} = (−1)^a`, `z₂^{n₂} = (−1)^b` are its eigenvectors,
-with eigenvalue `w₃ + w₂ z₁ + w₁ z₂⁻¹`: the row of `W(v)` picks up `w₃ χ(v)`, `±w₁ χ(v − e₂)` and
-`±w₂ χ(v + e₁)`, and the signs at the seams are exactly what the twists `z₁^{n₁} = (−1)^a`,
-`z₂^{n₂} = (−1)^b` require.
+For type weights $`(w_1, w_2, w_3)` (the Lean $`w(0)`, $`w(1)`, $`w(2)`) the twisted Kasteleyn
+matrix $`K_{ab}` of the $`n_1 \times n_2` torus commutes with the twisted translations, and the
+twisted characters $`\chi_{z_1,z_2}(v) = z_1^{v_1} z_2^{v_2}` with $`z_1^{n_1} = (-1)^a`,
+$`z_2^{n_2} = (-1)^b` are its eigenvectors, with eigenvalue $`w_3 + w_2 z_1 + w_1 z_2^{-1}`: the row
+of $`W(v)` picks up $`w_3 \chi(v)`, $`\pm w_1 \chi(v - e_2)` and $`\pm w_2 \chi(v + e_1)`, and the
+signs at the seams are exactly what the twists $`z_1^{n_1} = (-1)^a`, $`z_2^{n_2} = (-1)^b` require.
 
-The `n` complex numbers `z` with `z^n = (−1)^c` are the twisted roots
-`twistedRoot n c j = e^{πic/n} ζ^j`, `j ∈ [0, n)`, for the primitive root `ζ = e^{2πi/n}`
-(`TauCeti.range_twistedRoot`). The matrix whose columns are the
-`n₁ n₂` characters is the Kronecker product of two transposed Vandermonde matrices on distinct
-nodes, hence invertible, so `det K_{ab}` is the product of the eigenvalues.
+The $`n` complex numbers $`z` with $`z^n = (-1)^c` are the twisted roots
+$`\operatorname{twistedRoot}(n, c, j) = e^{\pi i c/n} \zeta^j` ({forward}`TauCeti.twistedRoot`),
+$`j \in [0, n)`, for the primitive root $`\zeta = e^{2\pi i/n}` ({name}`TauCeti.range_twistedRoot`).
+The matrix whose columns are the $`n_1 n_2` characters is the Kronecker product of two transposed
+Vandermonde matrices on distinct nodes, hence invertible, so $`\det K_{ab}` is the product of the
+eigenvalues.
 
 ## Main definitions
 
-* `TauCeti.twistedTorusCharacter z₁ z₂`: the twisted character `v ↦ z₁^{v₁} z₂^{v₂}` on
-  `Fin n₁ × Fin n₂`.
+* {forward_lean}`TauCeti.twistedTorusCharacter z₁ z₂`: the twisted character
+  $`v \mapsto z_1^{v_1} z_2^{v_2}` on {forward_lean}`Fin n₁ × Fin n₂`.
 
 ## Main statements
 
-* `TauCeti.twistedKasteleyn_mulVec_twistedTorusCharacter`: for `z₁^{n₁} = (−1)^a` and
-  `z₂^{n₂} = (−1)^b`, `K_{ab} χ_{z₁,z₂} = (w₃ + w₂ z₁ + w₁ z₂⁻¹) χ_{z₁,z₂}`.
-* `TauCeti.det_twistedKasteleyn_typeWeight`:
-  `det K_{ab} = ∏_{j₁, j₂} (w₃ + w₂ z₁(j₁) + w₁ z₂(j₂)⁻¹)` over the twisted roots.
-* `TauCeti.sum_twistedTorusCharacter_mul_inv`: the twisted torus characters are orthogonal,
-  `∑_{z₁, z₂} χ(u) χ(v)⁻¹ = n₁ n₂ [u = v]`.
-* `TauCeti.inv_twistedKasteleyn_typeWeight_apply`: when no eigenvalue vanishes,
-  `K_{ab}⁻¹(B(v'), W(v)) = (n₁ n₂)⁻¹ ∑_{z₁, z₂} χ(v') χ(v)⁻¹ / (w₃ + w₂ z₁ + w₁ z₂⁻¹)`, where
-  `χ(v') χ(v)⁻¹ = z₁^{v'₁ − v₁} z₂^{v'₂ − v₂}`.
+* {forward}`TauCeti.twistedKasteleyn_mulVec_twistedTorusCharacter`: for $`z_1^{n_1} = (-1)^a` and
+  $`z_2^{n_2} = (-1)^b`, $`K_{ab} \chi_{z_1,z_2} = (w_3 + w_2 z_1 + w_1 z_2^{-1}) \chi_{z_1,z_2}`.
+* {forward}`TauCeti.det_twistedKasteleyn_typeWeight`:
+  $`\det K_{ab} = \prod_{j_1, j_2} (w_3 + w_2 z_1(j_1) + w_1 z_2(j_2)^{-1})` over the twisted roots.
+* {forward}`TauCeti.sum_twistedTorusCharacter_mul_inv`: the twisted torus characters are orthogonal,
+  $`\sum_{z_1, z_2} \chi(u) \chi(v)^{-1} = n_1 n_2 [u = v]`.
+* {forward}`TauCeti.inv_twistedKasteleyn_typeWeight_apply`: when no eigenvalue vanishes,
+  $`K_{ab}^{-1}(B(v'), W(v)) = (n_1 n_2)^{-1} \sum_{z_1, z_2} \chi(v') \chi(v)^{-1} / (w_3 + w_2 z_1 + w_1 z_2^{-1})`,
+  where $`\chi(v') \chi(v)^{-1} = z_1^{v'_1 - v_1} z_2^{v'_2 - v_2}`.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Claims 4.1 and 4.2.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Section 4.3.
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Section 4.3.
 -/
 
 public section
@@ -62,7 +66,8 @@ namespace TauCeti
 
 variable {n₁ n₂ : ℕ}
 
-/-- The twisted character `v ↦ z₁^{v₁} z₂^{v₂}` on the fundamental domain `Fin n₁ × Fin n₂`. -/
+/-- The twisted character $`v \mapsto z_1^{v_1} z_2^{v_2}` on the fundamental domain
+{lean}`Fin n₁ × Fin n₂`. -/
 def twistedTorusCharacter (z₁ z₂ : ℂ) (u : Fin n₁ × Fin n₂) : ℂ :=
   z₁ ^ (u.1 : ℕ) * z₂ ^ (u.2 : ℕ)
 
@@ -70,9 +75,9 @@ theorem twistedTorusCharacter_def (z₁ z₂ : ℂ) (u : Fin n₁ × Fin n₂) :
     twistedTorusCharacter z₁ z₂ u = z₁ ^ (u.1 : ℕ) * z₂ ^ (u.2 : ℕ) :=
   (rfl)
 
-/-- **The twisted torus characters are orthogonal.** For `u, v ∈ Fin n₁ × Fin n₂`, the sum over
-the twisted roots `z₁^{n₁} = (−1)^a`, `z₂^{n₂} = (−1)^b` of `χ_{z₁,z₂}(u) χ_{z₁,z₂}(v)⁻¹` is
-`n₁ n₂` if `u = v` and `0` otherwise. -/
+/-- *The twisted torus characters are orthogonal.* For {lean}`u` and {lean}`v` in
+{lean}`Fin n₁ × Fin n₂`, the sum over the twisted roots $`z_1^{n_1} = (-1)^a`, $`z_2^{n_2} = (-1)^b`
+of $`\chi_{z_1,z_2}(u) \chi_{z_1,z_2}(v)^{-1}` is $`n_1 n_2` if $`u = v` and $`0` otherwise. -/
 theorem sum_twistedTorusCharacter_mul_inv (a b : Fin 2) (u v : Fin n₁ × Fin n₂) :
     ∑ j : Fin n₁ × Fin n₂,
         twistedTorusCharacter (twistedRoot n₁ a j.1) (twistedRoot n₂ b j.2) u *
@@ -86,9 +91,9 @@ theorem sum_twistedTorusCharacter_mul_inv (a b : Fin 2) (u v : Fin n₁ × Fin n
 
 variable [NeZero n₁] [NeZero n₂]
 
-/-- **The twisted characters are eigenvectors of `K_{ab}`.** For type weights `w₁, w₂, w₃` (the
-Lean `w 0`, `w 1`, `w 2`) and `z₁^{n₁} = (−1)^a`, `z₂^{n₂} = (−1)^b`,
-`K_{ab} χ_{z₁,z₂} = (w₃ + w₂ z₁ + w₁ z₂⁻¹) χ_{z₁,z₂}`. -/
+/-- *The twisted characters are eigenvectors of $`K_{ab}`.* For type weights $`w_1, w_2, w_3` (the
+Lean {lean}`w 0`, {lean}`w 1`, {lean}`w 2`) and $`z_1^{n_1} = (-1)^a`, $`z_2^{n_2} = (-1)^b`,
+$`K_{ab} \chi_{z_1,z_2} = (w_3 + w_2 z_1 + w_1 z_2^{-1}) \chi_{z_1,z_2}`. -/
 theorem twistedKasteleyn_mulVec_twistedTorusCharacter (w : Fin 3 → ℝ) {a b : Fin 2} {z₁ z₂ : ℂ}
     (hz₁ : z₁ ^ n₁ = (-1) ^ (a : ℕ)) (hz₂ : z₂ ^ n₂ = (-1) ^ (b : ℕ)) :
     ((twistedKasteleyn n₁ n₂ (fun e => w e.k) a b).map ((↑) : ℝ → ℂ)).mulVec
@@ -105,16 +110,16 @@ theorem twistedKasteleyn_mulVec_twistedTorusCharacter (w : Fin 3 → ℝ) {a b :
     linear_combination (w 0 : ℂ) * z₁ ^ (u.1 : ℕ) * h₂ + (w 1 : ℂ) * z₂ ^ (u.2 : ℕ) * h₁
 
 omit [NeZero n₁] [NeZero n₂] in
-/-- The matrix whose columns are the twisted characters `χ_{z₁(j₁), z₂(j₂)}`. -/
+/-- The matrix whose columns are the twisted characters $`\chi_{z_1(j_1), z_2(j_2)}`. -/
 private theorem kronecker_vandermonde_apply (a b : Fin 2) (u j : Fin n₁ × Fin n₂) :
     ((Matrix.vandermonde (twistedRoot n₁ a)).transpose ⊗ₖ
         (Matrix.vandermonde (twistedRoot n₂ b)).transpose) u j =
       twistedTorusCharacter (twistedRoot n₁ a j.1) (twistedRoot n₂ b j.2) u := by
   simp [Matrix.vandermonde_apply, twistedTorusCharacter_def]
 
-/-- **`det K_{ab}` is the product of the eigenvalues** `w₃ + w₂ z₁ + w₁ z₂⁻¹` over the twisted
-roots `z₁^{n₁} = (−1)^a`, `z₂^{n₂} = (−1)^b`, for type weights `w₁, w₂, w₃` (the Lean `w 0`,
-`w 1`, `w 2`). -/
+/-- *$`\det K_{ab}` is the product of the eigenvalues* $`w_3 + w_2 z_1 + w_1 z_2^{-1}` over the
+twisted roots $`z_1^{n_1} = (-1)^a`, $`z_2^{n_2} = (-1)^b`, for type weights $`w_1, w_2, w_3` (the
+Lean {lean}`w 0`, {lean}`w 1`, {lean}`w 2`). -/
 theorem det_twistedKasteleyn_typeWeight (w : Fin 3 → ℝ) (a b : Fin 2) :
     ((twistedKasteleyn n₁ n₂ (fun e => w e.k) a b).det : ℂ) =
       ∏ j : Fin n₁ × Fin n₂,
@@ -143,11 +148,11 @@ theorem det_twistedKasteleyn_typeWeight (w : Fin 3 → ℝ) (a b : Fin 2) :
   have hcoe : ⇑ofRealHom = ((↑) : ℝ → ℂ) := funext ofRealHom_eq_coe
   rw [← hK, ← ofRealHom_eq_coe, RingHom.map_det, RingHom.mapMatrix_apply, hcoe]
 
-/-- **The inverse of `K_{ab}` in the Fourier basis.** For type weights `w₁, w₂, w₃` (the Lean
-`w 0`, `w 1`, `w 2`) such that no eigenvalue `w₃ + w₂ z₁ + w₁ z₂⁻¹` vanishes on the twisted roots
-`z₁^{n₁} = (−1)^a`, `z₂^{n₂} = (−1)^b`,
-`K_{ab}⁻¹(B(v'), W(v)) = (n₁ n₂)⁻¹ ∑_{z₁, z₂} χ_{z₁,z₂}(v') χ_{z₁,z₂}(v)⁻¹ /
-(w₃ + w₂ z₁ + w₁ z₂⁻¹)`, with `χ_{z₁,z₂}(v') χ_{z₁,z₂}(v)⁻¹ = z₁^{v'₁ − v₁} z₂^{v'₂ − v₂}`. -/
+/-- *The inverse of $`K_{ab}` in the Fourier basis.* For type weights $`w_1, w_2, w_3` (the Lean
+{lean}`w 0`, {lean}`w 1`, {lean}`w 2`) such that no eigenvalue $`w_3 + w_2 z_1 + w_1 z_2^{-1}`
+vanishes on the twisted roots $`z_1^{n_1} = (-1)^a`, $`z_2^{n_2} = (-1)^b`,
+$`K_{ab}^{-1}(B(v'), W(v)) = (n_1 n_2)^{-1} \sum_{z_1, z_2} \chi_{z_1,z_2}(v') \chi_{z_1,z_2}(v)^{-1} / (w_3 + w_2 z_1 + w_1 z_2^{-1})`,
+with $`\chi_{z_1,z_2}(v') \chi_{z_1,z_2}(v)^{-1} = z_1^{v'_1 - v_1} z_2^{v'_2 - v_2}`. -/
 theorem inv_twistedKasteleyn_typeWeight_apply (w : Fin 3 → ℝ) (a b : Fin 2)
     (hev : ∀ j : Fin n₁ × Fin n₂,
       (w 2 : ℂ) + w 1 * twistedRoot n₁ a j.1 + w 0 * (twistedRoot n₂ b j.2)⁻¹ ≠ 0)

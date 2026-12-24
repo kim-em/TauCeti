@@ -8,16 +8,20 @@ module
 public import Mathlib.ModelTheory.Graph
 public import Mathlib.MeasureTheory.Constructions.SimpleGraph
 import TauCeti.ModelTheory.Syntax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint measurability of graph-formula realization
 
-On a countable vertex type `V` with measurable singletons, for instance `ℕ` or `Fin n`, whether a
-graph `G` realizes a finitary first-order formula of the language of graphs at an assignment of its
-free and bound variables is a measurable condition on the graph and both assignments together. The
-graph varies in Mathlib's adjacency σ-algebra on `SimpleGraph V`, and the assignments in the
-product σ-algebras on `α → V` and `Fin n → V`. The type `α` of free variables is arbitrary: a
-formula reads only finitely many coordinates, and the proof never enumerates the assignments.
+On a countable vertex type $`V` with measurable singletons, for instance $`\mathbb{N}` or
+{forward_lean}`Fin n`, whether a graph $`G` realizes a finitary first-order formula of the language
+of graphs at an assignment of its free and bound variables is a measurable condition on the graph
+and both assignments together. The graph varies in Mathlib's adjacency σ-algebra on
+{forward_lean}`SimpleGraph V`, and the assignments in the product σ-algebras on $`\alpha \to V` and
+{forward_lean}`Fin n → V`. The type $`\alpha` of free variables is arbitrary: a formula reads only
+finitely many coordinates, and the proof never enumerates the assignments.
 
 The proof is an induction on the formula. Equality of two variables is measurable because the
 diagonal of a countable type with measurable singletons is measurable. Adjacency of two variables
@@ -26,7 +30,7 @@ A universal quantifier is a countable intersection over the vertices.
 
 ## Main results
 
-* `SimpleGraph.measurableSet_realize_jointly`: on a countable vertex type with measurable
+* {forward}`SimpleGraph.measurableSet_realize_jointly`: on a countable vertex type with measurable
   singletons, realization of a graph formula is measurable on the product of the graph space with
   the assignment spaces.
 -/
@@ -39,7 +43,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [MeasurableSpace V] [MeasurableSingletonClass V] [Countable V]
 
-/-- **Joint measurability of realization.** On a countable vertex type with measurable singletons,
+/-- *Joint measurability of realization.* On a countable vertex type with measurable singletons,
 the graphs and assignments of free and bound variables at which a graph formula is realized form a
 measurable set in the product of the graph space with the assignment spaces. -/
 theorem measurableSet_realize_jointly {α : Type*} {n : ℕ}

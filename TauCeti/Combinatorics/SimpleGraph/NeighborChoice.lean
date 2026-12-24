@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Choosing a neighbour at every vertex without mutual choices
 
-A function `f : V → V` with `G.Adj u (f u)` and `f (f u) ≠ u` for every vertex `u` chooses a
-neighbour at every vertex so that no two vertices choose each other. Orienting each edge
-`{u, f u}` away from `u` is then consistent, and every vertex is the tail of an edge: such a
-choice is the same as an orientation of `G` in which no vertex is a sink.
+A function $`f : V \to V` with $`f(u)` adjacent to $`u` in $`G` and $`f(f(u)) \ne u` for every
+vertex $`u` chooses a neighbour at every vertex so that no two vertices choose each other. Orienting
+each edge $`\{u, f(u)\}` away from $`u` is then consistent, and every vertex is the tail of an edge:
+such a choice is the same as an orientation of $`G` in which no vertex is a sink.
 
 A preconnected graph with a cycle admits such a choice: go once around the cycle, and send every
 other vertex to a neighbour strictly closer to the cycle. In a finite tree there is no such choice,
@@ -21,13 +24,13 @@ since the choice would give the tree as many edges as vertices.
 
 ## Main results
 
-* `SimpleGraph.exists_forall_adj_and_apply_apply_ne_of_forall_reachable`: if the vertices of a set
-  `S` already choose neighbours in `S` without mutual choices, and every vertex can reach `S`, then
-  the choice extends to all vertices.
-* `SimpleGraph.Walk.IsCycle.exists_forall_adj_and_apply_apply_ne`: the vertices of a cycle choose
-  their successors along it without mutual choices.
-* `SimpleGraph.Preconnected.exists_forall_adj_and_apply_apply_ne_of_not_isAcyclic`: **a
-  preconnected graph which is not acyclic has a choice of neighbours without mutual choices.**
+* {forward}`SimpleGraph.exists_forall_adj_and_apply_apply_ne_of_forall_reachable`: if the vertices
+  of a set $`S` already choose neighbours in $`S` without mutual choices, and every vertex can reach
+  $`S`, then the choice extends to all vertices.
+* {forward}`SimpleGraph.Walk.IsCycle.exists_forall_adj_and_apply_apply_ne`: the vertices of a cycle
+  choose their successors along it without mutual choices.
+* {forward}`SimpleGraph.Preconnected.exists_forall_adj_and_apply_apply_ne_of_not_isAcyclic`: *a
+  preconnected graph which is not acyclic has a choice of neighbours without mutual choices.*
 -/
 
 public section
@@ -36,10 +39,11 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- **Extending a choice of neighbours without mutual choices.** Suppose that `g` chooses, at every
-vertex of a set `S`, a neighbour in `S`, and that no two vertices of `S` choose each other. If every
-vertex can reach `S`, then some `f` chooses a neighbour at every vertex, still without mutual
-choices: it agrees with `g` on `S` and moves every other vertex strictly closer to `S`. -/
+/-- *Extending a choice of neighbours without mutual choices.* Suppose that {lean}`g` chooses, at
+every vertex of a set {lean}`S`, a neighbour in {lean}`S`, and that no two vertices of {lean}`S`
+choose each other. If every vertex can reach {lean}`S`, then some $`f` chooses a neighbour at every
+vertex, still without mutual choices: it agrees with {lean}`g` on {lean}`S` and moves every other
+vertex strictly closer to {lean}`S`. -/
 theorem exists_forall_adj_and_apply_apply_ne_of_forall_reachable (G : SimpleGraph V) {S : Set V}
     (g : V → V) (hg : ∀ s ∈ S, G.Adj s (g s) ∧ g s ∈ S ∧ g (g s) ≠ s)
     (hS : ∀ u, ∃ s ∈ S, G.Reachable u s) :
@@ -77,7 +81,8 @@ theorem exists_forall_adj_and_apply_apply_ne_of_forall_reachable (G : SimpleGrap
 
 namespace Walk
 
-/-- Every vertex of a cycle is `p.getVert i` for some index `i` before the end of the cycle. -/
+/-- Every vertex of a cycle is the vertex {name}`SimpleGraph.Walk.getVert` of {lean}`p` at index
+$`i` for some index $`i` before the end of the cycle. -/
 theorem IsCycle.exists_getVert_eq {u s : V} {p : G.Walk u u} (hp : p.IsCycle)
     (hs : s ∈ p.support) : ∃ i < p.length, p.getVert i = s := by
   obtain ⟨n, rfl, hn⟩ := mem_support_iff_exists_getVert.1 hs
@@ -85,9 +90,10 @@ theorem IsCycle.exists_getVert_eq {u s : V} {p : G.Walk u u} (hp : p.IsCycle)
   · exact ⟨n, hn, rfl⟩
   · exact ⟨0, by have := hp.three_le_length; omega, by rw [getVert_zero, getVert_length]⟩
 
-/-- **Going once around a cycle chooses neighbours without mutual choices.** The vertices of a
-cycle `p` have a choice `g` of neighbours on `p` such that no two of them choose each other: `g`
-sends `p.getVert i` to `p.getVert (i + 1)`. -/
+/-- *Going once around a cycle chooses neighbours without mutual choices.* The vertices of a cycle
+{lean}`p` have a choice $`g` of neighbours on {lean}`p` such that no two of them choose each other:
+$`g` sends the vertex {name}`SimpleGraph.Walk.getVert` of {lean}`p` at index $`i` to the vertex
+{name}`SimpleGraph.Walk.getVert` of {lean}`p` at index $`i + 1`. -/
 theorem IsCycle.exists_forall_adj_and_apply_apply_ne {u : V} {p : G.Walk u u} (hp : p.IsCycle) :
     ∃ g : V → V, ∀ s ∈ p.support, G.Adj s (g s) ∧ g s ∈ p.support ∧ g (g s) ≠ s := by
   have hl := hp.three_le_length
@@ -112,9 +118,9 @@ theorem IsCycle.exists_forall_adj_and_apply_apply_ne {u : V} {p : G.Walk u u} (h
 
 end Walk
 
-/-- **A preconnected graph which is not acyclic has a choice of neighbours without mutual
-choices**: some `f` sends every vertex `u` to a neighbour `f u` with `f (f u) ≠ u`. Equivalently,
-`G` has an orientation without sinks. -/
+/-- *A preconnected graph which is not acyclic has a choice of neighbours without mutual choices*:
+some $`f` sends every vertex $`u` to a neighbour $`f(u)` with $`f(f(u)) \ne u`. Equivalently,
+{lean}`G` has an orientation without sinks. -/
 theorem Preconnected.exists_forall_adj_and_apply_apply_ne_of_not_isAcyclic (hG : G.Preconnected)
     (hc : ¬G.IsAcyclic) : ∃ f : V → V, ∀ u, G.Adj u (f u) ∧ f (f u) ≠ u := by
   obtain ⟨w, p, hp⟩ := not_isAcyclic_iff_exists_isCycle.1 hc

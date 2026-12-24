@@ -10,27 +10,30 @@ public import TauCeti.Combinatorics.SimpleGraph.Matching.GallaiEdmonds.Basic
 
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.Combinatorics.SimpleGraph.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The factor-critical components of the Gallai–Edmonds set `D`
+# The factor-critical components of the Gallai–Edmonds set $`D`
 
-For a finite graph, every component of the graph induced on `D(G)` is factor-critical
-(`SimpleGraph.ConnectedComponent.isFactorCriticalOn_image_val_supp_gallaiEdmondsD`). Apply
-`SimpleGraph.IsFactorCriticalOn.exists_isMatching` to a chosen vertex of the component to obtain
-a matching covering exactly its other vertices. More generally, every set `S ⊆ D(G)` that induces
-a connected subgraph and is joined by no edge to the rest of `D(G)` is factor-critical
-(`SimpleGraph.isFactorCriticalOn_of_subset_gallaiEdmondsD`).
+For a finite graph, every component of the graph induced on $`D(G)` is factor-critical
+({forward}`SimpleGraph.ConnectedComponent.isFactorCriticalOn_image_val_supp_gallaiEdmondsD`). Apply
+{name}`SimpleGraph.IsFactorCriticalOn.exists_isMatching` to a chosen vertex of the component to
+obtain a matching covering exactly its other vertices. More generally, every set $`S \subseteq D(G)`
+that induces a connected subgraph and is joined by no edge to the rest of $`D(G)` is factor-critical
+({forward}`SimpleGraph.isFactorCriticalOn_of_subset_gallaiEdmondsD`).
 
 ## References
 
-* T. Gallai, *Maximale Systeme unabhängiger Kanten*, Magyar Tud. Akad. Mat. Kutató Int. Közl. 9
+* T. Gallai, _Maximale Systeme unabhängiger Kanten_, Magyar Tud. Akad. Mat. Kutató Int. Közl. 9
   (1964), 401–413.
-* J. Edmonds, *Paths, trees, and flowers*, Canad. J. Math. 17 (1965), 449–467.
-* M. X. Goemans, *Advanced Combinatorial Optimization*, MIT course 18.438, Lecture 3 (2009),
+* J. Edmonds, _Paths, trees, and flowers_, Canad. J. Math. 17 (1965), 449–467.
+* M. X. Goemans, _Advanced Combinatorial Optimization_, MIT course 18.438, Lecture 3 (2009),
   Theorem 2, p. 3-2, for the statement.
-* `SimpleGraph.exists_isMatching_verts_eq_gallaiEdmondsC` in commit
-  `01231f4f1f135a6edacaa569c1a67cd1eaf67ee7` supplied the induction on the size of `A(G)`,
-  shared through `SimpleGraph.gallaiEdmondsA_induction_on`.
+* {name (scope := "TauCeti.Combinatorics.SimpleGraph.Matching.GallaiEdmonds.PerfectMatching")}`SimpleGraph.exists_isMatching_verts_eq_gallaiEdmondsC`
+  in commit 01231f4f1f135a6edacaa569c1a67cd1eaf67ee7 supplied the induction on the size of $`A(G)`,
+  shared through {name}`SimpleGraph.gallaiEdmondsA_induction_on`.
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {S : Set V}
 
-/-- In a finite graph, a set `S ⊆ D(G)` inducing a connected subgraph is factor-critical if no
-edge joins it to the rest of `D(G)`. -/
+/-- In a finite graph, a set $`S \subseteq D(G)` inducing a connected subgraph is factor-critical if
+no edge joins it to the rest of $`D(G)`. -/
 theorem isFactorCriticalOn_of_subset_gallaiEdmondsD [Finite V]
     (hS : S ⊆ G.gallaiEdmondsD) (hconn : (G.induce S).Connected)
     (hclosed : ∀ ⦃u v⦄, u ∈ S → v ∈ G.gallaiEdmondsD → G.Adj u v → v ∈ S) :
@@ -84,7 +87,7 @@ theorem isFactorCriticalOn_of_subset_gallaiEdmondsD [Finite V]
     rw [← isFactorCriticalOn_univ_induce_iff, hind] at hcrit
     exact isFactorCriticalOn_univ_induce_iff.mp hcrit
 
-/-- In a finite graph, every component of the graph induced on the Gallai–Edmonds set `D(G)` is
+/-- In a finite graph, every component of the graph induced on the Gallai–Edmonds set $`D(G)` is
 factor-critical on its support viewed as a set of vertices of the original graph. -/
 theorem ConnectedComponent.isFactorCriticalOn_image_val_supp_gallaiEdmondsD [Finite V]
     (c : (G.induce G.gallaiEdmondsD).ConnectedComponent) :

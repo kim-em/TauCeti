@@ -14,29 +14,34 @@ import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.Combinatorics.Enumerative.Catalan.Basic
 import TauCeti.Combinatorics.Tree.Plane.Enumeration
 import TauCeti.Combinatorics.Tree.Plane.Vervaat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product weights of plane trees
 
-The product weight of a plane tree multiplies a weight indexed by the number of children over
-all vertices. The partition function sums these weights over the unlabelled trees of a fixed
-size. The marked-tree form of the discrete Vervaat transform identifies the partition function
-multiplied by the tree size with a sum over degree words. Tilting the weights by `a * b ^ k`
-multiplies `Z_n` by `a ^ n * b ^ (n - 1)`. Every tree has weight one for the constant weight
-sequence one, whose partition function at positive size `n` is `catalan (n - 1)`. Mirroring
-a tree permutes its degrees and so preserves every product weight.
+The product weight of a plane tree multiplies a weight indexed by the number of children over all
+vertices. The partition function sums these weights over the unlabelled trees of a fixed size. The
+marked-tree form of the discrete Vervaat transform identifies the partition function multiplied by
+the tree size with a sum over degree words. Tilting the weights by $`a \cdot b^k` multiplies $`Z_n`
+by $`a^n \cdot b^{n - 1}`. Every tree has weight one for the constant weight sequence one, whose
+partition function at positive size $`n` is {forward_lean}`catalan (n - 1)`. Mirroring a tree
+permutes its degrees and so preserves every product weight.
 
 ## References
 
 * S. Janson, *Simply generated trees, conditioned Galton–Watson trees, random allocations and
   condensation*, arXiv:1112.0510v1 (2011), equations (2.3)–(2.5), p. 6, (4.1)–(4.3), p. 9,
   and the proof of Theorem 14.5, pp. 63–64.
-* I. Kortchemski, *random-trees-lean* v1.0.1, module `BGW.Tree.Weight`, theorems
-  `BGW.PlaneTree.weight_node` and `BGW.PlaneTree.weight_mirror`: an earlier Lean formalization, in
-  a W-type encoding of plane trees, of product weights, their node recursion and their invariance
-  under mirroring (proved there by induction on the tree, here from the permutation of the
-  degrees); and module `BGW.Tree.Tilting`, theorem
-  `BGW.PlaneTree.weight_tilt`, whose statement and proof `weight_tilt` follows.
+* I. Kortchemski, _random-trees-lean_ v1.0.1, module BGW.Tree.Weight, theorems
+  BGW.PlaneTree.weight_node and BGW.PlaneTree.weight_mirror: an earlier Lean formalization, in a
+  W-type encoding of plane trees, of product weights, their node recursion and their invariance
+  under mirroring (proved there by induction on the tree, here from the permutation of the degrees);
+  and module BGW.Tree.Tilting, theorem [BGW.PlaneTree.weight\_tilt][Tilting-37], whose statement and
+  proof {forward (full := TauCeti.PlaneTree.weight_tilt)}`weight_tilt` follows.
+
+[Tilting-37]: https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/Tree/Tilting.lean#L37
 -/
 
 public section
@@ -45,8 +50,8 @@ open scoped ENNReal
 
 namespace TauCeti.PlaneTree
 
-/-- The product weight `∏ v, w (degree v)` of a plane tree, written as the product of the mapped
-depth-first degree word. The labels do not affect the weight. -/
+/-- The product weight $`\prod_v w(\operatorname{degree}(v))` of a plane tree, written as the
+product of the mapped depth-first degree word. The labels do not affect the weight. -/
 noncomputable def weight {α : Type*} (w : ℕ → ℝ≥0∞) (t : PlaneTree α) : ℝ≥0∞ :=
   (t.degrees.map w).prod
 
@@ -82,11 +87,12 @@ weights. -/
   rw [weight_def, weight_def]
   exact ((degrees_mirror_perm t).map w).prod_eq
 
-/-- The partition function `Z_n(w) = ∑_{|t| = n} w(t)` on plane trees with `n` vertices. -/
+/-- The partition function $`Z_n(w) = \sum_{|t| = n} w(t)` on plane trees with {lean}`n` vertices.
+-/
 noncomputable def partitionFunction (w : ℕ → ℝ≥0∞) (n : ℕ) : ℝ≥0∞ :=
   ∑' t : {t : PlaneTree Unit // t.size = n}, t.val.weight w
 
-/-- The partition function is the sum of product weights over unlabelled trees of size `n`. -/
+/-- The partition function is the sum of product weights over unlabelled trees of size {lean}`n`. -/
 theorem partitionFunction_def (w : ℕ → ℝ≥0∞) (n : ℕ) :
     partitionFunction w n = ∑' t : {t : PlaneTree Unit // t.size = n}, t.val.weight w := (rfl)
 
@@ -96,8 +102,9 @@ theorem partitionFunction_def (w : ℕ → ℝ≥0∞) (n : ℕ) :
     ⟨fun t => Nat.ne_of_gt t.val.size_pos t.property⟩
   simp [partitionFunction_def]
 
-/-- Tilting the weights by `a * b ^ k` multiplies the weight of a tree with `n` vertices by
-`a ^ n * b ^ (n - 1)`: one factor `a` for each vertex and one factor `b` for each edge. -/
+/-- Tilting the weights by $`a \cdot b^k` multiplies the weight of a tree with $`n` vertices by
+$`a^n \cdot b^{n - 1}`: one factor {lean}`a` for each vertex and one factor {lean}`b` for each edge.
+-/
 theorem weight_tilt {α : Type*} (w : ℕ → ℝ≥0∞) (a b : ℝ≥0∞) (t : PlaneTree α) :
     t.weight (fun k ↦ a * b ^ k * w k) = a ^ t.size * b ^ (t.size - 1) * t.weight w := by
   have hpow (ds : List ℕ) : (ds.map fun k ↦ b ^ k).prod = b ^ ds.sum := by
@@ -106,9 +113,9 @@ theorem weight_tilt {α : Type*} (w : ℕ → ℝ≥0∞) (a b : ℝ≥0∞) (t 
   rw [weight_def, weight_def, List.prod_map_mul, List.prod_map_mul]
   simp [hpow, hs]
 
-/-- Tilting the weights by `a * b ^ k` multiplies the partition function at size `n` by
-`a ^ n * b ^ (n - 1)` (Janson, (4.1)–(4.3), p. 9). No hypothesis on `a`, `b` or `n` is needed: at
-`n = 0` both sides vanish. -/
+/-- Tilting the weights by $`a \cdot b^k` multiplies the partition function at size {lean}`n` by
+$`a^n \cdot b^{n - 1}` (Janson, (4.1)–(4.3), p. 9). No hypothesis on {lean}`a`, {lean}`b` or
+{lean}`n` is needed: at $`n = 0` both sides vanish. -/
 theorem partitionFunction_tilt (w : ℕ → ℝ≥0∞) (a b : ℝ≥0∞) (n : ℕ) :
     partitionFunction (fun k ↦ a * b ^ k * w k) n =
       a ^ n * b ^ (n - 1) * partitionFunction w n := by
@@ -122,9 +129,9 @@ theorem partitionFunction_tilt (w : ℕ → ℝ≥0∞) (a b : ℝ≥0∞) (n : 
       rw [weight_tilt, t.property]
     _ = _ := ENNReal.tsum_mul_left
 
-/-- For the constant weight one and positive `n`, the partition function is the number of plane
-trees of size `n`, namely `catalan (n - 1)`. The hypothesis excludes `n = 0`, where the left side
-vanishes but `catalan (0 - 1) = 1`. -/
+/-- For the constant weight one and positive {lean}`n`, the partition function is the number of
+plane trees of size {lean}`n`, namely {lean}`catalan (n - 1)`. The hypothesis excludes $`n = 0`,
+where the left side vanishes but {lean}`catalan (0 - 1) = 1`. -/
 theorem partitionFunction_one {n : ℕ} (hn : 1 ≤ n) :
     partitionFunction (fun _ ↦ 1) n = catalan (n - 1) := by
   let _ : Finite {t : PlaneTree Unit // t.size = n} := Nat.finite_of_card_ne_zero (by
@@ -172,10 +179,10 @@ private theorem tsum_list_prod_eq_tsum_fin_prod (w : ℕ → ℝ≥0∞) (n : �
     Function.comp_apply] using
     (Equiv.tsum_eq degreeWordEquiv (fun x => (x.val.map w).prod))
 
-/-- `(n : ℝ≥0∞) * partitionFunction w n` equals
-`∑' x : {x : Fin n → ℕ // (∑ i, x i) + 1 = n}, ∏ i, w (x.val i)`.
-When `n = 0`, the admissible degree-word subtype is empty. The conclusion applies to arbitrary
-`ℝ≥0∞` weights, without finiteness or cancellation hypotheses. -/
+/-- {lean}`(n : ℝ≥0∞) * partitionFunction w n` equals
+{lean}`∑' x : {x : Fin n → ℕ // (∑ i, x i) + 1 = n}, ∏ i, w (x.val i)`.
+When $`n = 0`, the admissible degree-word subtype is empty. The conclusion applies to arbitrary
+$`\mathbb{R}\ge0\infty` weights, without finiteness or cancellation hypotheses. -/
 theorem mul_partitionFunction_eq_tsum_prod (w : ℕ → ℝ≥0∞) (n : ℕ) :
     (n : ℝ≥0∞) * partitionFunction w n =
       ∑' x : {x : Fin n → ℕ // (∑ i, x i) + 1 = n}, ∏ i, w (x.val i) := by

@@ -9,40 +9,48 @@ public import Mathlib.Combinatorics.Colex
 public import TauCeti.Computability.Enumeration.Stage
 public import TauCeti.Computability.RecursiveIn
 import TauCeti.Computability.Primrec.Bitwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform stage comparison for finite-stage enumerations
 
-To compare two finite-stage enumerations `A` and `B`, `TauCeti.Enumeration.stageCompare A B s`
-searches for the least stage `t` with `A s ⊆ B t`. Its actual domain is `{s | ∃ t, A s ⊆ B t}`,
-when `B` is directed under inclusion its totality characterizes `stageLimit A ⊆ stageLimit B`,
-and for `ℕ`-valued enumerations it is uniformly recursive in any oracle `G` in which the binary
+To compare two finite-stage enumerations $`A` and $`B`,
+{forward_lean (ns := TauCeti.Enumeration)}`stageCompare A B s` searches for the least
+stage $`t` with $`A s \subseteq B t`. Its actual domain is
+$`\{s \mid \exists t,\ A(s) \subseteq B(t)\}`, when $`B` is directed under inclusion its totality
+characterizes {forward_lean (ns := TauCeti.Enumeration)}`stageLimit A ⊆ stageLimit B`, and for
+$`\mathbb{N}`-valued enumerations it is uniformly recursive in any oracle $`G` in which the binary
 finite-set codes of both enumerations are uniformly computable, without totality or directedness
 premises.
 
 ## Main definitions
 
-* `TauCeti.Enumeration.stageCompare`: partial least-stage comparison map searching for the first
-  stage `t` with `A s ⊆ B t`.
+* {forward}`TauCeti.Enumeration.stageCompare`: partial least-stage comparison map searching for the
+  first stage $`t` with $`A s \subseteq B t`.
 
 ## Main results
 
-* `TauCeti.Enumeration.stageCompare_def`: unfolding equation of `stageCompare` as `Nat.rfind`.
-* `TauCeti.Enumeration.mem_stageCompare`, `TauCeti.Enumeration.stageCompare_dom`: membership and
-  domain characterizations.
-* `TauCeti.Enumeration.stageLimit_subset_iff_forall_stageCompare_dom`,
-  `TauCeti.Enumeration.stageLimit_eq_iff_forall_stageCompare_dom`: totality of `stageCompare`
-  characterizes limiting-set inclusion and equality for directed enumerations.
-* `TauCeti.Enumeration.recursiveIn_stageCompare`, `TauCeti.Enumeration.partrec_stageCompare`,
-  `TauCeti.Enumeration.computableIn_stageCompare_get`,
-  `TauCeti.Enumeration.computable_stageCompare_get`,
-  `TauCeti.Enumeration.exists_computableIn_stage_comparison`,
-  `TauCeti.Enumeration.exists_computable_stage_comparison`: uniform effectivity and total
+* {forward}`TauCeti.Enumeration.stageCompare_def`: unfolding equation of
+  {forward (full := TauCeti.Enumeration.stageCompare)}`stageCompare` as {name}`Nat.rfind`.
+* {forward}`TauCeti.Enumeration.mem_stageCompare`, {forward}`TauCeti.Enumeration.stageCompare_dom`:
+  membership and domain characterizations.
+* {forward}`TauCeti.Enumeration.stageLimit_subset_iff_forall_stageCompare_dom`,
+  {forward}`TauCeti.Enumeration.stageLimit_eq_iff_forall_stageCompare_dom`: totality of
+  {forward (full := TauCeti.Enumeration.stageCompare)}`stageCompare` characterizes limiting-set
+  inclusion and equality for directed enumerations.
+* {forward}`TauCeti.Enumeration.recursiveIn_stageCompare`,
+  {forward}`TauCeti.Enumeration.partrec_stageCompare`,
+  {forward}`TauCeti.Enumeration.computableIn_stageCompare_get`,
+  {forward}`TauCeti.Enumeration.computable_stageCompare_get`,
+  {forward}`TauCeti.Enumeration.exists_computableIn_stage_comparison`,
+  {forward}`TauCeti.Enumeration.exists_computable_stage_comparison`: uniform effectivity and total
   stage-transfer maps.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters II.1–2.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters II.1–2.
 -/
 
 public section
@@ -53,44 +61,47 @@ section Structural
 
 variable {ε : Type*} [DecidableEq ε]
 
-/-- Partial stage comparison: the least stage `t` at which `B t` contains every element of `A s`.
-Defined whenever such a stage exists, without requiring totality or directedness in the
+/-- Partial stage comparison: the least stage $`t` at which $`B(t)` contains every element of
+{lean}`A s`. Defined whenever such a stage exists, without requiring totality or directedness in the
 definition. -/
 def stageCompare (A B : ℕ → Finset ε) (s : ℕ) : Part ℕ :=
   Nat.rfind (PFun.lift fun t => decide (A s ⊆ B t))
 
-/-- Unfolding equation for `stageCompare` as least-stage search. -/
+/-- Unfolding equation for {name}`stageCompare` as least-stage search. -/
 theorem stageCompare_def (A B : ℕ → Finset ε) (s : ℕ) :
     stageCompare A B s = Nat.rfind (PFun.lift fun t => decide (A s ⊆ B t)) := by
   rw [stageCompare]
 
-/-- `stageCompare A B s` returns the least stage `t` with `A s ⊆ B t`. -/
+/-- {lean}`stageCompare A B s` returns the least stage {lean}`t` with {lean}`A s ⊆ B t`. -/
 @[simp]
 theorem mem_stageCompare {A B : ℕ → Finset ε} {s t : ℕ} :
     t ∈ stageCompare A B s ↔ A s ⊆ B t ∧ ∀ t' < t, ¬ A s ⊆ B t' := by
   rw [stageCompare_def, Nat.mem_rfind]
   simp
 
-/-- Any value returned by `stageCompare A B s` is a stage at which `B` contains `A s`. -/
+/-- Any value returned by {lean}`stageCompare A B s` is a stage at which {lean}`B` contains
+{lean}`A s`. -/
 theorem subset_of_mem_stageCompare {A B : ℕ → Finset ε} {s t : ℕ} (h : t ∈ stageCompare A B s) :
     A s ⊆ B t :=
   (mem_stageCompare.1 h).1
 
-/-- `stageCompare A B s` is defined exactly when some stage of `B` contains `A s`. -/
+/-- {lean}`stageCompare A B s` is defined exactly when some stage of {lean}`B` contains {lean}`A s`.
+-/
 @[simp]
 theorem stageCompare_dom {A B : ℕ → Finset ε} {s : ℕ} :
     (stageCompare A B s).Dom ↔ ∃ t, A s ⊆ B t := by
   rw [stageCompare_def, Nat.rfind_dom]
   simp
 
-/-- If `B` is directed under inclusion and `stageLimit A ⊆ stageLimit B`, then `stageCompare A B`
-is total. -/
+/-- If {lean}`B` is directed under inclusion and {lean}`stageLimit A ⊆ stageLimit B`, then
+{lean}`stageCompare A B` is total. -/
 theorem stageCompare_dom_of_stageLimit_subset {A B : ℕ → Finset ε} (hB : Directed (· ⊆ ·) B)
     (hsub : stageLimit A ⊆ stageLimit B) (s : ℕ) : (stageCompare A B s).Dom :=
   stageCompare_dom.2 <|
     exists_subset_stage_of_subset_stageLimit hB ((subset_stageLimit A s).trans hsub)
 
-/-- For directed `B`, inclusion of limiting sets is equivalent to totality of `stageCompare A B`. -/
+/-- For directed {lean}`B`, inclusion of limiting sets is equivalent to totality of
+{lean}`stageCompare A B`. -/
 theorem stageLimit_subset_iff_forall_stageCompare_dom {A B : ℕ → Finset ε}
     (hB : Directed (· ⊆ ·) B) :
     stageLimit A ⊆ stageLimit B ↔ ∀ s, (stageCompare A B s).Dom := by
@@ -100,7 +111,7 @@ theorem stageLimit_subset_iff_forall_stageCompare_dom {A B : ℕ → Finset ε}
   exact mem_stageLimit.2 ⟨t, ht hs⟩
 
 /-- For directed enumerations, equality of limiting sets is equivalent to totality of both
-directions of `stageCompare`. -/
+directions of {name}`stageCompare`. -/
 theorem stageLimit_eq_iff_forall_stageCompare_dom {A B : ℕ → Finset ε}
     (hA : Directed (· ⊆ ·) A) (hB : Directed (· ⊆ ·) B) :
     stageLimit A = stageLimit B ↔
@@ -110,7 +121,8 @@ theorem stageLimit_eq_iff_forall_stageCompare_dom {A B : ℕ → Finset ε}
 
 end Structural
 
-/-- Stage comparison is recursive in `G`, uniformly in all parameters of the two enumerations. -/
+/-- Stage comparison is recursive in {lean}`G`, uniformly in all parameters of the two enumerations.
+-/
 theorem recursiveIn_stageCompare {α : Type*} [Primcodable α] {G : Set (ℕ →. ℕ)}
     {A B : α → ℕ → Finset ℕ}
     (hA : ComputableIn G fun p : α × ℕ => Finset.equivBitIndices.symm (A p.1 p.2))
@@ -136,7 +148,7 @@ theorem partrec_stageCompare {α : Type*} [Primcodable α] {A B : α → ℕ →
     Partrec fun p : α × ℕ => stageCompare (A p.1) (B p.1) p.2 :=
   recursiveIn_empty_iff.1 (recursiveIn_stageCompare hA.computableIn hB.computableIn)
 
-/-- Totality corollary: whenever `stageCompare` is total across a uniformly oracle-computable
+/-- Totality corollary: whenever {name}`stageCompare` is total across a uniformly oracle-computable
 family of pairs of enumerations, the resulting stage-transfer map is total and oracle-computable. -/
 theorem computableIn_stageCompare_get {α : Type*} [Primcodable α] {G : Set (ℕ →. ℕ)}
     {A B : α → ℕ → Finset ℕ}
@@ -146,8 +158,8 @@ theorem computableIn_stageCompare_get {α : Type*} [Primcodable α] {G : Set (�
     ComputableIn G fun p : α × ℕ => (stageCompare (A p.1) (B p.1) p.2).get (hdom p.1 p.2) :=
   (recursiveIn_stageCompare hA hB).of_eq_tot fun p => Part.get_mem (hdom p.1 p.2)
 
-/-- Totality corollary: whenever `stageCompare` is total across a uniformly computable family of
-pairs of enumerations, the resulting stage-transfer map is total and computable. -/
+/-- Totality corollary: whenever {name}`stageCompare` is total across a uniformly computable family
+of pairs of enumerations, the resulting stage-transfer map is total and computable. -/
 theorem computable_stageCompare_get {α : Type*} [Primcodable α] {A B : α → ℕ → Finset ℕ}
     (hA : Computable fun p : α × ℕ => Finset.equivBitIndices.symm (A p.1 p.2))
     (hB : Computable fun p : α × ℕ => Finset.equivBitIndices.symm (B p.1 p.2))
@@ -158,7 +170,7 @@ theorem computable_stageCompare_get {α : Type*} [Primcodable α] {A B : α → 
 
 /-- Uniformly oracle-computable families of directed enumerations with equal limiting sets admit
 jointly oracle-computable stage-comparison maps witnessing both inclusions
-`A a s ⊆ B a (f (a, s))` and `B a s ⊆ A a (g (a, s))`. -/
+$`A a s \subseteq B a (f (a, s))` and $`B a s \subseteq A a (g (a, s))`. -/
 theorem exists_computableIn_stage_comparison {α : Type*} [Primcodable α] {G : Set (ℕ →. ℕ)}
     {A B : α → ℕ → Finset ℕ}
     (hA_dir : ∀ a, Directed (· ⊆ ·) (A a)) (hB_dir : ∀ a, Directed (· ⊆ ·) (B a))
@@ -177,8 +189,8 @@ theorem exists_computableIn_stage_comparison {α : Type*} [Primcodable α] {G : 
     fun a s => subset_of_mem_stageCompare (Part.get_mem (hdomBA a s))⟩
 
 /-- Uniformly computable families of directed enumerations with equal limiting sets admit jointly
-computable stage-comparison maps witnessing both inclusions `A a s ⊆ B a (f (a, s))` and
-`B a s ⊆ A a (g (a, s))`. -/
+computable stage-comparison maps witnessing both inclusions $`A a s \subseteq B a (f (a, s))` and
+$`B a s \subseteq A a (g (a, s))`. -/
 theorem exists_computable_stage_comparison {α : Type*} [Primcodable α] {A B : α → ℕ → Finset ℕ}
     (hA_dir : ∀ a, Directed (· ⊆ ·) (A a)) (hB_dir : ∀ a, Directed (· ⊆ ·) (B a))
     (hA : Computable fun p : α × ℕ => Finset.equivBitIndices.symm (A p.1 p.2))

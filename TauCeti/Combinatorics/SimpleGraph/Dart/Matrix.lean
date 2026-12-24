@@ -22,12 +22,12 @@ set_option doc.verso true
 For a simple graph $`G` on a finite vertex type, this file introduces three $`0`–$`1` matrices
 indexed by the darts (ordered pairs of adjacent vertices) of $`G`:
 
-* the start matrix `S = G.dartFstMatrix R : Matrix V G.Dart R`, with $`S(v, a) = 1` iff $`a` starts
-  at $`v`;
-* the end matrix `T = G.dartSndMatrix R : Matrix V G.Dart R`, with $`T(v, a) = 1` iff $`a` ends at
-  $`v`;
-* the reversal matrix `J = G.dartSymmMatrix R : Matrix G.Dart G.Dart R`, with $`J(a, b) = 1` iff
-  $`b` is the reversal of $`a`.
+* the start matrix $`S` ({forward}`SimpleGraph.dartFstMatrix`, indexed by $`V` and the darts, with
+  entries in $`R`), with $`S(v, a) = 1` iff $`a` starts at $`v`;
+* the end matrix $`T` ({forward}`SimpleGraph.dartSndMatrix`, indexed by $`V` and the darts, with
+  entries in $`R`), with $`T(v, a) = 1` iff $`a` ends at $`v`;
+* the reversal matrix $`J` ({forward}`SimpleGraph.dartSymmMatrix`, indexed by the darts on both
+  sides, with entries in $`R`), with $`J(a, b) = 1` iff $`b` is the reversal of $`a`.
 
 They factor the adjacency matrix $`A` and the degree matrix $`D` of $`G`: $`S T^T = T S^T = A`,
 $`S S^T = T T^T = D`, $`S J = T`, $`T J = S`, $`J T^T = S^T` and $`J^2 = 1`, while

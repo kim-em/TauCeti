@@ -11,6 +11,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.CategoryTheory.Linear.FullSubcategory
 import TauCeti.Algebra.Category.ModuleCat.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cokernels of matrix factorizations
@@ -18,32 +21,33 @@ import TauCeti.Algebra.Category.ModuleCat.Colimits
 Taking the cokernel of the even-to-odd differential gives an additive functor to finitely
 generated modules over the coefficient ring. The projection and its universal property retain
 the ordinary categorical cokernel API; on elements, the projection is surjective with kernel the
-image of `d₀`. The functor uses Mathlib's
-`CategoryTheory.Limits.coker` on the arrows supplied by the differential.
+image of $`d_0`. The functor uses Mathlib's
+{name}`CategoryTheory.Limits.coker` on the arrows supplied by the differential.
 
 Composing scalar extension with this functor gives cokernels over a target ring with arbitrary
 image potential. In particular, reduction modulo the potential gives the finite module used in
 hypersurface comparisons; no vanishing condition is required for the cokernel construction.
 
-For a factorization of the zero potential, `d₀ ≫ d₁ = 0`, so `d₁` descends to a map
-`coker d₀ ⟶ X₀` (`TauCeti.MatrixFactorization.cokernelDesc`). On cokernels, the boundary of an
-odd map `(h₀, h₁)` is this descent followed by `h₀` and the projection
-(`TauCeti.MatrixFactorization.cokernelFunctor_map_hom_eq`). The cokernel also carries a
+For a factorization of the zero potential, $`d_0 \gg d_1 = 0`, so $`d_1` descends to a map
+$`\operatorname{coker}(d_0) \longrightarrow X_0`
+({forward}`TauCeti.MatrixFactorization.cokernelDesc`). On cokernels, the boundary of an odd map
+$`(h_0, h_1)` is this descent followed by $`h_0` and the projection
+({forward}`TauCeti.MatrixFactorization.cokernelFunctor_map_hom_eq`). The cokernel also carries a
 componentwise short exact sequence of such factorizations whose third term is exact at its even
 component to a short exact sequence of modules
-(`TauCeti.MatrixFactorization.shortExact_map_cokernelFunctor_comp_forget₂`).
+({forward}`TauCeti.MatrixFactorization.shortExact_map_cokernelFunctor_comp_forget₂`).
 
 This construction requires only commutative rings; it does not assert that its values are maximal
 Cohen–Macaulay, which requires additional hypotheses. After reduction modulo the potential, the
 cokernel descends to a functor from the homotopy category to a stable module category; that
-descent is in `TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Stable`.
+descent is in {module -checked}`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Stable`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Section 3.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Section 3.
 -/
 
 public section
@@ -126,7 +130,7 @@ theorem cokernelπ_surjective (X : MatrixFactorization S w) :
   (ModuleCat.epi_iff_surjective _).1 inferInstance
 
 /-- On elements, the even differential and the cokernel projection form an exact pair: the
-kernel of the projection is the image of `d₀`. -/
+kernel of the projection is the image of $`d_0`. -/
 theorem exact_d₀_cokernelπ (X : MatrixFactorization S w) :
     Function.Exact X.obj.d₀.hom.hom (cokernelπ X).hom :=
   (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
@@ -160,29 +164,31 @@ instance cokernelFunctor_additive :
 The potential is only assumed to be propositionally zero, so that these results apply to the
 base change of a factorization along a ring map killing its potential. -/
 
-/-- For a factorization of a zero potential, `d₀ ≫ d₁ = 0`. -/
+/-- For a factorization of a zero potential, $`d_0 \gg d_1 = 0`. -/
 private theorem d₀_hom_comp_d₁_hom (hw : w = 0) (X : MatrixFactorization S w) :
     X.obj.d₀.hom ≫ X.obj.d₁.hom = 0 := by
   subst hw
   rw [← ObjectProperty.FullSubcategory.comp_hom, X.obj.d₀_comp_d₁, zero_smul,
     ObjectProperty.zero_hom]
 
-/-- For a factorization of a zero potential, the odd-to-even differential `d₁` kills the image
-of `d₀`, so it descends to a map `coker d₀ ⟶ X₀`. -/
+/-- For a factorization of a zero potential, the odd-to-even differential $`d_1` kills the image
+of $`d_0`, so it descends to a map $`\operatorname{coker}(d_0) \longrightarrow X_0`. -/
 def cokernelDesc (hw : w = 0) (X : MatrixFactorization S w) :
     cokernelFunctor.obj X ⟶ X.obj.X₀ :=
   ObjectProperty.homMk
     ((isColimitCokernelπ X).desc (CokernelCofork.ofπ X.obj.d₁.hom (d₀_hom_comp_d₁_hom hw X)))
 
-/-- The descent of `d₁` restricts to `d₁` along the cokernel projection. -/
+/-- The descent of $`d_1` restricts to $`d_1` along the cokernel projection. -/
 @[reassoc (attr := simp)]
 theorem cokernelπ_cokernelDesc_hom (hw : w = 0) (X : MatrixFactorization S w) :
     cokernelπ X ≫ (cokernelDesc hw X).hom = X.obj.d₁.hom :=
   Cofork.IsColimit.π_desc (isColimitCokernelπ X)
 
-/-- For a zero potential, the cokernel of the boundary `d h + h d` of an odd map `(h₀, h₁)` is
-the descent `coker d₀ ⟶ X₀` of `d₁`, followed by `h₀ : X₀ ⟶ Y₁` and the projection
-`Y₁ ⟶ coker d₀`. The summand `h₁ ≫ d₀` of the odd component is killed by the projection. -/
+/-- For a zero potential, the cokernel of the boundary $`d h + h d` of an odd map $`(h_0, h_1)` is
+the descent $`\operatorname{coker}(d_0) \longrightarrow X_0` of $`d_1`, followed by
+$`h_0 : X_0 \longrightarrow Y_1` and the projection
+$`Y_1 \longrightarrow \operatorname{coker}(d_0)`. The summand $`h_1 \gg d_0` of the odd component is
+killed by the projection. -/
 theorem cokernelFunctor_map_hom_eq (hw : w = 0) {X Y : MatrixFactorization S w}
     (g : X ⟶ Y) (h₀ : X.obj.X₀ ⟶ Y.obj.X₁) (h₁ : X.obj.X₁ ⟶ Y.obj.X₀)
     (hg : CurvedDuplex.nullHomotopicMap h₀ h₁ = g.hom) :
@@ -192,9 +198,10 @@ theorem cokernelFunctor_map_hom_eq (hw : w = 0) {X Y : MatrixFactorization S w}
   simp
 
 /-- For factorizations of the zero potential, cokernels of even-to-odd differentials carry a short
-complex `X₁ ⟶ X₂ ⟶ X₃` that is short exact in both components to a short exact sequence of
-modules, provided `X₃` is exact at its even component (`ker d₀ = im d₁`). The right exactness
-is that of cokernels; the injectivity on the left uses the exactness of `X₃`. -/
+complex $`X_1 \longrightarrow X_2 \longrightarrow X_3` that is short exact in both components to a
+short exact sequence of modules, provided $`X_3` is exact at its even component
+($`\ker d_0 = im d_1`). The right exactness is that of cokernels; the injectivity on the left uses
+the exactness of $`X_3`. -/
 theorem shortExact_map_cokernelFunctor_comp_forget₂ (hw : w = 0)
     {T : ShortComplex (MatrixFactorization S w)}
     (hf₁ : Function.Injective T.f.hom.f₁.hom.hom)

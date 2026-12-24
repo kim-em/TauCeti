@@ -10,6 +10,9 @@ import TauCeti.Computability.Approximation.CEOracle
 import TauCeti.Computability.RE
 import TauCeti.Computability.RecursiveIn
 import TauCeti.Computability.TuringDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total functions of c.e. degree
@@ -20,30 +23,33 @@ modulus computable from the function itself (Soare, III.3.4).
 If such an approximation and modulus exist, the function is Turing equivalent to the
 approximation's instability set: whether a coordinate changes after a given stage. The limit is
 computable from this set by stable-stage search, while a modulus bounds the finite search deciding
-instability. Conversely, a function Turing equivalent to a c.e. set `U` has, by the Modulus Lemma,
-a computable approximation with a `U`-computable modulus, and that modulus is computable from the
-function because `U` is.
+instability. Conversely, a function Turing equivalent to a c.e. set $`U` has, by the Modulus Lemma,
+a computable approximation with a $`U`-computable modulus, and that modulus is computable from the
+function because $`U` is.
 
 The criterion is also stated for set oracles: for characteristic functions, and, through graph
 coding, for the set of codes of a function's graph.
 
 ## Main results
 
-* `TauCeti.Approximation.IsModulus.instabilitySet_turingReducible`: any oracle computing a modulus
-  decides the instability set of a computable approximation.
-* `TauCeti.Approximation.IsModulus.turingEquivalent_instabilitySet`: a modulus computable from the
-  limit identifies the limit's degree with the c.e. instability set.
-* `TauCeti.Approximation.IsModulus.exists_rePred_turingEquivalent`: the limit has a c.e. degree.
-* `TauCeti.Approximation.exists_isModulus_of_turingEquivalent`: a function of c.e. degree has a
-  computable approximation with a modulus computable from the function.
-* `TauCeti.Approximation.exists_rePred_turingEquivalent_iff_exists_isModulus`: Soare's criterion
-  III.3.4, with its specializations
-  `TauCeti.Approximation.exists_rePred_turingEquivalent_oracle_iff_exists_isModulus` to sets and
-  `TauCeti.Approximation.exists_rePred_turingEquivalent_graph_iff_exists_isModulus` to graph sets.
+* {forward}`TauCeti.Approximation.IsModulus.instabilitySet_turingReducible`: any oracle computing a
+  modulus decides the instability set of a computable approximation.
+* {forward}`TauCeti.Approximation.IsModulus.turingEquivalent_instabilitySet`: a modulus computable
+  from the limit identifies the limit's degree with the c.e. instability set.
+* {forward}`TauCeti.Approximation.IsModulus.exists_rePred_turingEquivalent`: the limit has a c.e.
+  degree.
+* {forward}`TauCeti.Approximation.exists_isModulus_of_turingEquivalent`: a function of c.e. degree
+  has a computable approximation with a modulus computable from the function.
+* {forward}`TauCeti.Approximation.exists_rePred_turingEquivalent_iff_exists_isModulus`: Soare's
+  criterion III.3.4, with its specializations
+  {forward}`TauCeti.Approximation.exists_rePred_turingEquivalent_oracle_iff_exists_isModulus` to
+  sets and
+  {forward}`TauCeti.Approximation.exists_rePred_turingEquivalent_graph_iff_exists_isModulus` to
+  graph sets.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.3.4.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.3.4.
 -/
 
 public section
@@ -111,7 +117,7 @@ theorem exists_isModulus_of_turingEquivalent {U : Set ℕ} (hU : REPred (· ∈ 
   -- `ComputableIn {O} m` is by definition reducibility of `m` to `O`, so reductions compose.
   exact ⟨f, m, hf, TuringReducible.trans hm hgU.2, hmod⟩
 
-/-- **Soare's criterion for c.e. degree.** A total function is Turing equivalent to a c.e. set
+/-- *Soare's criterion for c.e. degree.* A total function is Turing equivalent to a c.e. set
 exactly when it has a computable approximation with a modulus computable from the function. -/
 theorem exists_rePred_turingEquivalent_iff_exists_isModulus :
     (∃ U : Set ℕ, REPred (· ∈ U) ∧ TuringEquivalent (fun x => Part.some (g x)) U.oracle) ↔
@@ -120,7 +126,7 @@ theorem exists_rePred_turingEquivalent_iff_exists_isModulus :
   ⟨fun ⟨_, hU, hgU⟩ => exists_isModulus_of_turingEquivalent hU hgU,
     fun ⟨_, _, hf, hm, hmod⟩ => hmod.exists_rePred_turingEquivalent hf hm⟩
 
-/-- **Soare's criterion for sets.** A set is Turing equivalent to a c.e. set exactly when its
+/-- *Soare's criterion for sets.* A set is Turing equivalent to a c.e. set exactly when its
 characteristic function has a computable approximation with a modulus computable from the set. -/
 theorem exists_rePred_turingEquivalent_oracle_iff_exists_isModulus {A : Set ℕ} :
     (∃ U : Set ℕ, REPred (· ∈ U) ∧ TuringEquivalent A.oracle U.oracle) ↔
@@ -129,7 +135,7 @@ theorem exists_rePred_turingEquivalent_oracle_iff_exists_isModulus {A : Set ℕ}
   rw [show A.oracle = fun x => Part.some (A.indicator 1 x) from funext A.oracle_apply]
   exact exists_rePred_turingEquivalent_iff_exists_isModulus
 
-/-- **Soare's criterion through graph coding.** The set coding the graph of a total function is
+/-- *Soare's criterion through graph coding.* The set coding the graph of a total function is
 Turing equivalent to a c.e. set exactly when the function has a computable approximation with a
 modulus computable from that graph set. -/
 theorem exists_rePred_turingEquivalent_graph_iff_exists_isModulus :

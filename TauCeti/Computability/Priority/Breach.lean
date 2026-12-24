@@ -7,52 +7,58 @@ module
 
 public import TauCeti.Computability.Priority.Injury.Basic
 public import Mathlib.Data.Nat.PSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Use-prefix breaches and boundary injuries
 
-A successful oracle computation with use `u` reads only the oracle below `u`, while a restraint
-`some b` protects the numbers up to `b` inclusive. A restraint equal to the use thus protects one
-more number than the computation reads. This file separates the two conditions.
+A successful oracle computation with use $`u` reads only the oracle below $`u`, while a restraint
+{forward_lean}`some b` protects the numbers up to $`b` inclusive. A restraint equal to the use thus
+protects one more number than the computation reads. This file separates the two conditions.
 
-The **use-prefix restraint** `usePrefixRestraint r` protects exactly the numbers strictly below the
-active restraint of `r`: it is `some c` where `r` is `some (c + 1)`, and inactive where `r` is
-inactive or `some 0`. The **use-prefix breaches** of requirement `e` are the injuries for this
-restraint, so the use-prefix breach batch, events, number set and stages are
+The *use-prefix restraint* {forward_lean (ns := TauCeti.Priority)}`usePrefixRestraint r` protects
+exactly the numbers strictly below the active restraint of $`r`: it is {forward_lean}`some c` where
+$`r` is {forward_lean}`some (c + 1)`, and inactive where $`r` is inactive or {lean}`some 0`. The
+*use-prefix breaches* of requirement $`e` are the injuries for this restraint, so the use-prefix
+breach batch, events, number set and stages are
 
-* `injuriesAt A (usePrefixRestraint r) e s`, the fresh entries strictly below the active
-  restraint (`mem_injuriesAt_usePrefixRestraint`),
-* `injuryEvents A (usePrefixRestraint r) e`,
-* `injurySet A (usePrefixRestraint r) e`,
-* `injuryStages A (usePrefixRestraint r) e`,
+* {forward_lean (ns := TauCeti.Priority)}`injuriesAt A (usePrefixRestraint r) e s`, the fresh
+  entries strictly below the active restraint
+  ({forward (full := TauCeti.Priority.mem_injuriesAt_usePrefixRestraint)}`mem_injuriesAt_usePrefixRestraint`),
+* {forward_lean (ns := TauCeti.Priority)}`injuryEvents A (usePrefixRestraint r) e`,
+* {forward_lean (ns := TauCeti.Priority)}`injurySet A (usePrefixRestraint r) e`,
+* {forward_lean (ns := TauCeti.Priority)}`injuryStages A (usePrefixRestraint r) e`,
 
 and every result about injury objects, such as their projections and the finiteness criteria under
-monotone stages, applies to them verbatim. The **boundary injuries** `boundaryInjuriesAt A r e s`
-are the fresh entries equal to the active restraint. An injury batch is the disjoint union of its
-use-prefix breaches and its boundary injuries.
+monotone stages, applies to them verbatim. The *boundary injuries*
+{forward_lean (ns := TauCeti.Priority)}`boundaryInjuriesAt A r e s` are the fresh entries equal to
+the active restraint. An injury batch is the disjoint union of its use-prefix breaches and its
+boundary injuries.
 
 Finitely many injuring numbers give finitely many use-prefix breaching numbers. The converse fails:
-with stages `[0, s)` and restraint `some s` at stage `s`, every number is a boundary injury while
-nothing breaches the use prefix. Control of the restraint itself does give finite injury
-(`TauCeti.Priority.finite_injurySet_of_eventually_bounded`).
+with stages $`[0, s)` and restraint {forward_lean}`some s` at stage $`s`, every number is a boundary
+injury while nothing breaches the use prefix. Control of the restraint itself does give finite
+injury ({name}`TauCeti.Priority.finite_injurySet_of_eventually_bounded`).
 
 ## Main definitions
 
-* `TauCeti.Priority.usePrefixRestraint`: the restraint protecting the numbers strictly below the
-  active restraint.
-* `TauCeti.Priority.boundaryInjuriesAt`: the fresh entries equal to the active restraint.
+* {forward}`TauCeti.Priority.usePrefixRestraint`: the restraint protecting the numbers strictly
+  below the active restraint.
+* {forward}`TauCeti.Priority.boundaryInjuriesAt`: the fresh entries equal to the active restraint.
 
 ## Main results
 
-* `TauCeti.Priority.injuriesAt_usePrefixRestraint_union_boundaryInjuriesAt`,
-  `TauCeti.Priority.disjoint_injuriesAt_usePrefixRestraint_boundaryInjuriesAt`: an injury batch is
-  the disjoint union of its use-prefix breaches and its boundary injuries.
-* `TauCeti.Priority.finite_injurySet_usePrefixRestraint_of_finite_injurySet`: finitely many
+* {forward}`TauCeti.Priority.injuriesAt_usePrefixRestraint_union_boundaryInjuriesAt`,
+  {forward}`TauCeti.Priority.disjoint_injuriesAt_usePrefixRestraint_boundaryInjuriesAt`: an injury
+  batch is the disjoint union of its use-prefix breaches and its boundary injuries.
+* {forward}`TauCeti.Priority.finite_injurySet_usePrefixRestraint_of_finite_injurySet`: finitely many
   injuring numbers give finitely many use-prefix breaching numbers.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters III.1 and VII.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters III.1 and VII.
 -/
 
 public section
@@ -65,20 +71,23 @@ namespace Priority
 
 /-! ### The use-prefix restraint -/
 
-/-- The restraint protecting exactly the numbers strictly below the active restraint of `r`:
-`some c` where `r e s = some (c + 1)`, and inactive where `r e s` is `none` or `some 0`. -/
+/-- The restraint protecting exactly the numbers strictly below the active restraint of {lean}`r`:
+{forward_lean}`some c` where $`r(e, s) = \operatorname{some}(c + 1)`, and inactive where
+{lean}`r e s` is {name}`none` or {lean}`some 0`. -/
 def usePrefixRestraint (r : ℕ → ℕ → Option ℕ) (e s : ℕ) : Option ℕ :=
   (r e s).bind Nat.ppred
 
 variable {A : ℕ → Finset ℕ} {r : ℕ → ℕ → Option ℕ} {e s : ℕ}
 
-/-- The use-prefix restraint is `some c` exactly where the restraint is `some (c + 1)`. -/
+/-- The use-prefix restraint is {lean}`some c` exactly where the restraint is {lean}`some (c + 1)`.
+-/
 @[simp]
 theorem usePrefixRestraint_eq_some_iff {c : ℕ} :
     usePrefixRestraint r e s = some c ↔ r e s = some (c + 1) := by
   rcases h : r e s with - | b <;> simp [usePrefixRestraint, h, eq_comm]
 
-/-- The use-prefix restraint is inactive exactly where the restraint is inactive or `some 0`. -/
+/-- The use-prefix restraint is inactive exactly where the restraint is inactive or {lean}`some 0`.
+-/
 @[simp]
 theorem usePrefixRestraint_eq_none_iff :
     usePrefixRestraint r e s = none ↔ r e s = none ∨ r e s = some 0 := by
@@ -98,8 +107,8 @@ theorem mem_injuriesAt_usePrefixRestraint {x : ℕ} :
     obtain ⟨c, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (Nat.ne_zero_of_lt hxb)
     exact ⟨c, hb, Nat.le_of_lt_succ hxb⟩
 
-/-- If nothing breaches the use prefix of `e` in the transition to stage `s + 1`, no number strictly
-below the active restraint enters in that transition. -/
+/-- If nothing breaches the use prefix of {lean}`e` in the transition to stage $`s + 1`, no number
+strictly below the active restraint enters in that transition. -/
 theorem notMem_fresh_of_injuriesAt_usePrefixRestraint_eq_empty {b x : ℕ}
     (h : injuriesAt A (usePrefixRestraint r) e s = ∅) (hb : r e s = some b) (hx : x < b) :
     x ∉ fresh A s := fun hx' =>
@@ -126,7 +135,7 @@ theorem injuryStages_usePrefixRestraint_subset :
     injuryStages A (usePrefixRestraint r) e ⊆ injuryStages A r e :=
   injuryStages_mono fun _ => injuriesAt_usePrefixRestraint_subset
 
-/-- **Finite injury bounds the use-prefix breaches**: finitely many injuring numbers give finitely
+/-- *Finite injury bounds the use-prefix breaches*: finitely many injuring numbers give finitely
 many use-prefix breaching numbers. The converse fails without control of the restraint. -/
 theorem finite_injurySet_usePrefixRestraint_of_finite_injurySet (h : (injurySet A r e).Finite) :
     (injurySet A (usePrefixRestraint r) e).Finite :=
@@ -135,8 +144,9 @@ theorem finite_injurySet_usePrefixRestraint_of_finite_injurySet (h : (injurySet 
 /-! ### Boundary injuries -/
 
 variable (A r e s) in
-/-- The boundary injuries of requirement `e` in the transition to stage `s + 1`: the fresh entries
-equal to the active restraint. Such an entry injures `e` but lies outside the use prefix. -/
+/-- The boundary injuries of requirement {lean}`e` in the transition to stage $`s + 1`: the fresh
+entries equal to the active restraint. Such an entry injures {lean}`e` but lies outside the use
+prefix. -/
 def boundaryInjuriesAt : Finset ℕ :=
   (fresh A s).filter fun x => r e s = some x
 
@@ -153,7 +163,7 @@ theorem boundaryInjuriesAt_subset_injuriesAt :
   rw [mem_boundaryInjuriesAt] at hx
   exact mem_injuriesAt.2 ⟨hx.1, hx.2.1, x, hx.2.2, le_rfl⟩
 
-/-- **An injury batch splits** into its use-prefix breaches and its boundary injuries. -/
+/-- *An injury batch splits* into its use-prefix breaches and its boundary injuries. -/
 theorem injuriesAt_usePrefixRestraint_union_boundaryInjuriesAt :
     injuriesAt A (usePrefixRestraint r) e s ∪ boundaryInjuriesAt A r e s =
       injuriesAt A r e s := by

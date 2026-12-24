@@ -11,40 +11,43 @@ import TauCeti.Computability.AutomaticSequence.LocalPeriod
 import TauCeti.Data.Nat.Digits
 import TauCeti.Data.Nat.Periodic.RadixWindows
 import TauCeti.NumberTheory.ExponentialEquation.ClosePowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cobham's theorem
 
-Two bases `k, l ≥ 2` are multiplicatively independent if `k ^ m ≠ l ^ n` for all `m, n ≥ 1`.
-Cobham's theorem says that a sequence which is both `k`-automatic and `l`-automatic for
-multiplicatively independent `k` and `l` is eventually periodic. Conversely, an eventually
+Two bases $`k, l \ge 2` are multiplicatively independent if $`k^m \ne l^n` for all $`m, n \ge 1`.
+Cobham's theorem says that a sequence which is both $`k`-automatic and $`l`-automatic for
+multiplicatively independent $`k` and $`l` is eventually periodic. Conversely, an eventually
 periodic sequence is automatic in every base, so for independent bases the sequences automatic
 in both are exactly the eventually periodic ones. Without independence this fails: the
-sequence that is `1` at the powers of `2` and `0` elsewhere is `2`-automatic and `4`-automatic,
+sequence that is $`1` at the powers of $`2` and $`0` elsewhere is $`2`-automatic and $`4`-automatic,
 but not eventually periodic.
 
-The proof follows Krebs. A `k`-automatic sequence `a` admits a colouring of `ℕ` by finitely many
-colours such that equally coloured `x` and `y` give equal blocks
-`a (x k ^ n + z) = a (y k ^ n + z)` for every `n ≥ 1` and every `z ≤ 2 k ^ n`: colour `x` by the
-state an automaton reading redundant digits up to `2k`, most significant digit first, reaches on
-the canonical word of `x`. Comparing the colourings in both bases at close powers `A = k ^ m` and
-`B = l ^ n` gives a positive period on each window `[xB + B/3, xB + 5B/3]`, and these local periods
+The proof follows Krebs. A $`k`-automatic sequence $`a` admits a colouring of $`\mathbb{N}` by
+finitely many colours such that equally coloured $`x` and $`y` give equal blocks
+$`a(x k^n + z) = a(y k^n + z)` for every $`n \ge 1` and every $`z \le 2 k^n`: colour $`x` by
+the state an automaton reading redundant digits up to $`2k`, most significant digit first, reaches
+on the canonical word of $`x`. Comparing the colourings in both bases at close powers $`A = k^m` and
+$`B = l^n` gives a positive period on each window $`[xB + B/3, xB + 5B/3]`, and these local periods
 glue into a single period of a tail.
 
 ## Main results
 
-* `TauCeti.IsAutomatic.exists_fin_apply_mul_pow_add_eq_of_eq`: finitely many prefix colours
-  control all the blocks of length `2 k ^ n + 1` at the scales `k ^ n`.
-* `TauCeti.IsAutomatic.exists_periodic_tail`: **Cobham's theorem**, a sequence automatic in two
-  multiplicatively independent bases is eventually periodic.
-* `TauCeti.isAutomatic_and_isAutomatic_iff`: for multiplicatively independent bases, automaticity
-  in both bases is equivalent to eventual periodicity.
+* {forward}`TauCeti.IsAutomatic.exists_fin_apply_mul_pow_add_eq_of_eq`: finitely many prefix colours
+  control all the blocks of length $`2 k^n + 1` at the scales $`k^n`.
+* {forward}`TauCeti.IsAutomatic.exists_periodic_tail`: *Cobham's theorem*, a sequence automatic in
+  two multiplicatively independent bases is eventually periodic.
+* {forward}`TauCeti.isAutomatic_and_isAutomatic_iff`: for multiplicatively independent bases,
+  automaticity in both bases is equivalent to eventual periodicity.
 
 ## References
 
-* Alan Cobham, *On the base-dependence of sets of numbers recognizable by finite automata*,
+* Alan Cobham, _On the base-dependence of sets of numbers recognizable by finite automata_,
   Math. Systems Theory 3 (1969), 186–192.
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem*, 2018, arXiv:1801.06704,
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_, 2018, arXiv:1801.06704,
   Theorem 1 and its proof in §3, equation (1).
 -/
 
@@ -56,10 +59,10 @@ namespace TauCeti
 
 variable {k l : ℕ} [NeZero k] [NeZero l] {Δ : Type u} {a : ℕ → Δ}
 
-/-- **Finite prefix colours control wide radix blocks.** For `2 ≤ k`, a `k`-automatic sequence `a`
-admits a colouring `C : ℕ → Fin q` such that `C x = C y` implies
-`a (x * k ^ n + z) = a (y * k ^ n + z)` for every `n ≥ 1` and every `z ≤ 2 * k ^ n`. The same
-colouring serves all the lengths `n` and all the offsets `z`. -/
+/-- *Finite prefix colours control wide radix blocks.* For $`2 \le k`, a {lean}`k`-automatic
+sequence {lean}`a` admits a colouring $`C : \mathbb{N} \to \operatorname{Fin}(q)` such that
+$`C(x) = C(y)` implies $`a(x \cdot k^n + z) = a(y \cdot k^n + z)` for every $`n \ge 1` and every
+$`z \le 2 \cdot k^n`. The same colouring serves all the lengths $`n` and all the offsets $`z`. -/
 theorem IsAutomatic.exists_fin_apply_mul_pow_add_eq_of_eq (hk : 2 ≤ k) (ha : IsAutomatic k a) :
     ∃ (q : ℕ) (C : ℕ → Fin q), ∀ x y, C x = C y → ∀ n, 0 < n → ∀ z ≤ 2 * k ^ n,
       a (x * k ^ n + z) = a (y * k ^ n + z) := by
@@ -82,9 +85,9 @@ theorem IsAutomatic.exists_fin_apply_mul_pow_add_eq_of_eq (hk : 2 ≤ k) (ha : I
   have hstate : M.eval (w x) = M.eval (w y) := (Fintype.equivFin σ).injective hxy
   rw [← hval x, ← hval y, ← hM, ← hM, DFAO.eval_append, DFAO.eval_append, hstate]
 
-/-- **Cobham's theorem.** Let `k, l ≥ 2` be multiplicatively independent, that is,
-`k ^ m ≠ l ^ n` for all `m, n ≥ 1`. A sequence that is both `k`-automatic and `l`-automatic is
-eventually periodic: there are `N` and `p > 0` with `a (t + p) = a t` for every `t ≥ N`. -/
+/-- *Cobham's theorem.* Let $`k, l \ge 2` be multiplicatively independent, that is, $`k^m \ne l^n`
+for all $`m, n \ge 1`. A sequence that is both {lean}`k`-automatic and {lean}`l`-automatic is
+eventually periodic: there are $`N` and $`p > 0` with $`a(t + p) = a(t)` for every $`t \ge N`. -/
 theorem IsAutomatic.exists_periodic_tail (hk : 2 ≤ k) (hl : 2 ≤ l)
     (hind : ∀ m n, 0 < m → 0 < n → k ^ m ≠ l ^ n) (hak : IsAutomatic k a)
     (hal : IsAutomatic l a) :
@@ -105,8 +108,9 @@ theorem IsAutomatic.exists_periodic_tail (hk : 2 ≤ k) (hl : 2 ≤ l)
         (hCl x u hux.symm n hn) (hCl x v hvx.symm n hn) (hCk u v huv' m hm)⟩
   exact ⟨(N + 1) * l ^ n, p, hp, hper⟩
 
-/-- **Cobham's theorem**, as an equivalence. For multiplicatively independent bases `k, l ≥ 2`,
-a sequence is both `k`-automatic and `l`-automatic exactly when it is eventually periodic. -/
+/-- *Cobham's theorem*, as an equivalence. For multiplicatively independent bases $`k, l \ge 2`, a
+sequence is both {lean}`k`-automatic and {lean}`l`-automatic exactly when it is eventually periodic.
+-/
 theorem isAutomatic_and_isAutomatic_iff (hk : 2 ≤ k) (hl : 2 ≤ l)
     (hind : ∀ m n, 0 < m → 0 < n → k ^ m ≠ l ^ n) :
     IsAutomatic k a ∧ IsAutomatic l a ↔ ∃ N p, 0 < p ∧ ∀ t, N ≤ t → a (t + p) = a t :=

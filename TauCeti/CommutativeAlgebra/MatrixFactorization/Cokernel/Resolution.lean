@@ -11,71 +11,74 @@ public import TauCeti.Algebra.Category.ModuleCat.Projective.Dimension
 public import Mathlib.Algebra.Module.FinitePresentation
 public import TauCeti.Algebra.Category.ModuleCat.RestrictScalars
 import TauCeti.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix factorizations from projective resolutions of length one
 
-Let `w` be an element of a commutative ring `S` and put `R = S/(w)`. Eisenbud's construction
-turns a projective resolution of length one over `S`
+Let $`w` be an element of a commutative ring $`S` and put $`R = S/(w)`. Eisenbud's construction
+turns a projective resolution of length one over $`S`
 
-`0 → P --f--> Q --g--> M → 0`
+$`0 \to P --f-\to Q --g-\to M \to 0`
 
-of an `R`-module `M` into a matrix factorization of `w`. Since `w` kills `M`, multiplication by
-`w` on `Q` lands in the image of the injective map `f`, so it factors uniquely as `f ∘ d₁`; then
-`(P --f--> Q --d₁--> P)` is a matrix factorization of `w`
-(`TauCeti.MatrixFactorization.ofInjective`, in
-`TauCeti.CommutativeAlgebra.MatrixFactorization.Basic`), and the cokernel of its reduction
-modulo `w` is `M` (`TauCeti.MatrixFactorization.quotientCokernelIsoOfExact`).
+of an $`R`-module $`M` into a matrix factorization of $`w`. Since $`w` kills $`M`, multiplication by
+$`w` on $`Q` lands in the image of the injective map $`f`, so it factors uniquely as $`f \circ d_1`;
+then $`(P --f-\to Q --d_1-\to P)` is a matrix factorization of $`w`
+({name}`TauCeti.MatrixFactorization.ofInjective`, in
+{module}`TauCeti.CommutativeAlgebra.MatrixFactorization.Basic`), and the cokernel of its reduction
+modulo $`w` is $`M` ({forward}`TauCeti.MatrixFactorization.quotientCokernelIsoOfExact`).
 
-Conversely, the cokernel of the reduction modulo `w` of any finite-projective matrix factorization
-`X` is the quotient of the odd component `X₁` by the image of `d₀`
-(`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`, in
-`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.BaseChange`), and `d₀` is injective
-when `w` is a non-zero-divisor. So for a non-zero-divisor `w`, the `R`-modules arising as such
-cokernels are exactly those with a resolution of length one by finitely generated projective
-`S`-modules (`TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff`). Among the
-`R`-modules finitely presented over `S`, these are exactly those of projective dimension at most
-one over `S`
-(`TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE`);
-over a Noetherian ring `S`, this covers every finitely generated `R`-module. In particular every
-such module is Gorenstein-projective over `R`
-(`TauCeti.MatrixFactorization.isGorensteinProjective_of_exact`).
+Conversely, the cokernel of the reduction modulo $`w` of any finite-projective matrix factorization
+$`X` is the quotient of the odd component $`X_1` by the image of $`d_0`
+({name}`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`, in
+{module}`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.BaseChange`), and $`d_0` is
+injective when $`w` is a non-zero-divisor. So for a non-zero-divisor $`w`, the $`R`-modules arising
+as such cokernels are exactly those with a resolution of length one by finitely generated projective
+$`S`-modules ({forward}`TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff`). Among the
+$`R`-modules finitely presented over $`S`, these are exactly those of projective dimension at most
+one over $`S`
+({forward}`TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE`);
+over a Noetherian ring $`S`, this covers every finitely generated $`R`-module. In particular every
+such module is Gorenstein-projective over $`R`
+({forward}`TauCeti.MatrixFactorization.isGorensteinProjective_of_exact`).
 
-No regularity hypothesis is used. When `S` has finite global dimension, every
-Gorenstein-projective `R`-module is a high syzygy and hence has projective dimension at most one
-over `S`; the resulting essential surjectivity of the cokernel functor onto the stable category
-of Gorenstein-projective `R`-modules is in
-`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Equivalence`.
+No regularity hypothesis is used. When $`S` has finite global dimension, every
+Gorenstein-projective $`R`-module is a high syzygy and hence has projective dimension at most one
+over $`S`; the resulting essential surjectivity of the cokernel functor onto the stable category
+of Gorenstein-projective $`R`-modules is in
+{module -checked}`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Equivalence`.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.quotientCokernelIsoOfExact`: the cokernel of the reduction of the
-  matrix factorization of a resolution `0 → P → Q → M → 0` is `M`.
+* {forward}`TauCeti.MatrixFactorization.quotientCokernelIsoOfExact`: the cokernel of the reduction
+  of the matrix factorization of a resolution $`0 \to P \to Q \to M \to 0` is $`M`.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff`: for a non-zero-divisor `w`, an
-  `S/(w)`-module is the cokernel of the reduction of a matrix factorization exactly when it has a
-  resolution of length one by finitely generated projective `S`-modules.
-* `TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essImage_iff`: the same
+* {forward}`TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff`: for a non-zero-divisor
+  $`w`, an $`S/(w)`-module is the cokernel of the reduction of a matrix factorization exactly when
+  it has a resolution of length one by finitely generated projective $`S`-modules.
+* {forward}`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_essImage_iff`: the same
   description of the essential image of the cokernel functor to Gorenstein-projective modules.
-* `TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE`: an
-  `S/(w)`-module finitely presented over `S` is such a cokernel exactly when its projective
-  dimension over `S` is at most one; over a Noetherian ring this applies to every finitely
-  generated `S/(w)`-module
-  (`exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE_of_isNoetherianRing`).
-* `TauCeti.MatrixFactorization.isGorensteinProjective_of_exact` and
-  `TauCeti.MatrixFactorization.isGorensteinProjective_of_hasProjectiveDimensionLE`: such modules
-  are Gorenstein-projective over `S/(w)`.
-* `TauCeti.MatrixFactorization.isGorensteinProjective_restrictScalars_quotientMap`: in
-  particular, for a finite projective `S`-algebra `T` and a non-zero-divisor `g` of `T` dividing
-  the image of `w`, the quotient `T/(g)` is Gorenstein-projective over `S/(w)`.
+* {forward}`TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE`:
+  an $`S/(w)`-module finitely presented over $`S` is such a cokernel exactly when its projective
+  dimension over $`S` is at most one; over a Noetherian ring this applies to every finitely
+  generated $`S/(w)`-module
+  ({forward (full := TauCeti.MatrixFactorization.exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE_of_isNoetherianRing)}`exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE_of_isNoetherianRing`).
+* {forward}`TauCeti.MatrixFactorization.isGorensteinProjective_of_exact` and
+  {forward}`TauCeti.MatrixFactorization.isGorensteinProjective_of_hasProjectiveDimensionLE`: such
+  modules are Gorenstein-projective over $`S/(w)`.
+* {forward}`TauCeti.MatrixFactorization.isGorensteinProjective_restrictScalars_quotientMap`: in
+  particular, for a finite projective $`S`-algebra $`T` and a non-zero-divisor $`g` of $`T` dividing
+  the image of $`w`, the quotient $`T/(g)` is Gorenstein-projective over $`S/(w)`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5: the matrix factorization
-  attached to an `S`-free resolution of length one of a module over `S/(w)`.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5: the matrix factorization
+  attached to an $`S`-free resolution of length one of a module over $`S/(w)`.
 -/
 
 public section
@@ -100,8 +103,8 @@ variable {P Q : FGModuleCat.{u} S} {M : ModuleCat.{u} (S ⧸ Ideal.span {w})}
   {f : P ⟶ Q} {g : Q.obj ⟶ (ModuleCat.restrictScalars (Ideal.Quotient.mk (Ideal.span {w}))).obj M}
   [Module.Projective S P] [Module.Projective S Q]
 
-/-- The map from the cokernel of the reduction of `ofInjective f` to `M` induced by `g`: the
-adjoint `S/(w) ⊗ Q → M` of `g` kills the reduction of `f`. -/
+/-- The map from the cokernel of the reduction of {lean}`ofInjective f` to {lean}`M` induced by
+{lean}`g`: the adjoint $`S/(w) \otimes Q \to M` of {lean}`g` kills the reduction of {lean}`f`. -/
 private def quotientCokernelDesc (hf : Function.Injective f.hom.hom)
     (hfg : Function.Exact f.hom.hom g.hom) :
     (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -134,7 +137,7 @@ private theorem cokernelπ_quotientCokernelDesc (hf : Function.Injective f.hom.h
         _ _).symm g :=
   Cofork.IsColimit.π_desc (isColimitCokernelπ _)
 
-/-- Composed with `y ↦ [1 ⊗ y]`, the map induced by `g` is `g`. -/
+/-- Composed with $`y \mapsto [1 \otimes y]`, the map induced by {lean}`g` is {lean}`g`. -/
 private theorem quotientCokernelπ_comp_quotientCokernelDesc (hf : Function.Injective f.hom.hom)
     (hfg : Function.Exact f.hom.hom g.hom) :
     quotientCokernelπ
@@ -151,10 +154,10 @@ private theorem quotientCokernelπ_comp_quotientCokernelDesc (hf : Function.Inje
   -- `ConcreteCategory.hom` on `ModuleCat` is `ModuleCat.Hom.hom` by definition of the instance.
   rfl
 
-/-- **The cokernel of Eisenbud's matrix factorization.** If `0 → P --f--> Q --g--> M → 0` is a
-resolution of an `S/(w)`-module `M` by finitely generated projective `S`-modules, then the
-cokernel of the reduction modulo `w` of the matrix factorization `ofInjective f` is `M`. The
-isomorphism sends the class of `1 ⊗ y` to `g y`. -/
+/-- *The cokernel of Eisenbud's matrix factorization.* If $`0 \to P --f-\to Q --g-\to M \to 0` is a
+resolution of an $`S/(w)`-module {lean}`M` by finitely generated projective {lean}`S`-modules, then
+the cokernel of the reduction modulo {lean}`w` of the matrix factorization {lean}`ofInjective f` is
+{lean}`M`. The isomorphism sends the class of $`1 \otimes y` to $`g(y)`. -/
 def quotientCokernelIsoOfExact (hf : Function.Injective f.hom.hom)
     (hfg : Function.Exact f.hom.hom g.hom) (hg : Function.Surjective g) :
     (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -177,7 +180,8 @@ def quotientCokernelIsoOfExact (hf : Function.Injective f.hom.hom)
       obtain ⟨y, rfl⟩ := hg m
       exact ⟨_, ConcreteCategory.congr_hom h y⟩⟩).toModuleIso
 
-/-- The isomorphism `quotientCokernelIsoOfExact` sends the class of `1 ⊗ y` to `g y`. -/
+/-- The isomorphism {name}`quotientCokernelIsoOfExact` sends the class of $`1 \otimes y` to
+{lean}`g y`. -/
 theorem quotientCokernelIsoOfExact_hom_quotientCokernelπ (hf : Function.Injective f.hom.hom)
     (hfg : Function.Exact f.hom.hom g.hom) (hg : Function.Surjective g) (y : Q) :
     (quotientCokernelIsoOfExact hf hfg hg).hom.hom
@@ -186,9 +190,9 @@ theorem quotientCokernelIsoOfExact_hom_quotientCokernelπ (hf : Function.Injecti
           (Ideal.Quotient.mk_singleton_self w)))) y) = g y :=
   ConcreteCategory.congr_hom (quotientCokernelπ_comp_quotientCokernelDesc hf hfg) y
 
-/-- **Eisenbud's modules are Gorenstein-projective.** For a non-zero-divisor `w`, an
-`S/(w)`-module with a resolution `0 → P → Q → M → 0` of length one by finitely generated
-projective `S`-modules is Gorenstein-projective over `S/(w)`. -/
+/-- *Eisenbud's modules are Gorenstein-projective.* For a non-zero-divisor {lean}`w`, an
+$`S/(w)`-module with a resolution $`0 \to P \to Q \to M \to 0` of length one by finitely generated
+projective {lean}`S`-modules is Gorenstein-projective over $`S/(w)`. -/
 theorem isGorensteinProjective_of_exact (hw : w ∈ nonZeroDivisors S)
     (hf : Function.Injective f.hom.hom) (hfg : Function.Exact f.hom.hom g.hom)
     (hg : Function.Surjective g) : IsGorensteinProjective (S ⧸ Ideal.span {w}) M :=
@@ -197,11 +201,12 @@ theorem isGorensteinProjective_of_exact (hw : w ∈ nonZeroDivisors S)
 
 end Resolution
 
-/-- **Quotients of finite projective algebras by divisors of `w`.** Let `T` be an `S`-algebra
-that is finitely generated and projective as an `S`-module, `w` a non-zero-divisor of `S`, and
-`g` a non-zero-divisor of `T` whose principal ideal contains the image of `w`. Then `T/(g)`, an
-`S/(w)`-module through the induced map of quotients, is Gorenstein-projective over `S/(w)`: it is
-the cokernel of the injective endomorphism of `T` multiplying by `g`. -/
+/-- *Quotients of finite projective algebras by divisors of {lean}`w`.* Let {lean}`T` be an
+{lean}`S`-algebra that is finitely generated and projective as an {lean}`S`-module, {lean}`w` a
+non-zero-divisor of {lean}`S`, and {lean}`g` a non-zero-divisor of {lean}`T` whose principal ideal
+contains the image of {lean}`w`. Then $`T/(g)`, an $`S/(w)`-module through the induced map of
+quotients, is Gorenstein-projective over $`S/(w)`: it is the cokernel of the injective endomorphism
+of {lean}`T` multiplying by {lean}`g`. -/
 theorem isGorensteinProjective_restrictScalars_quotientMap {T : Type u} [CommRing T]
     [Algebra S T] [Module.Finite S T] [Module.Projective S T] (hw : w ∈ nonZeroDivisors S)
     {g : T} (hg : g ∈ nonZeroDivisors T)
@@ -229,10 +234,10 @@ theorem isGorensteinProjective_restrictScalars_quotientMap {T : Type u} [CommRin
 
 /-! ### Cokernels of reductions are the modules with resolutions of length one -/
 
-/-- **Cokernels of matrix factorizations.** For a non-zero-divisor `w`, an `S/(w)`-module `M` is
-isomorphic to the cokernel of the reduction modulo `w` of a finite-projective matrix factorization
-of `w` exactly when it has a resolution `0 → P → Q → M → 0` of length one by finitely generated
-projective `S`-modules. -/
+/-- *Cokernels of matrix factorizations.* For a non-zero-divisor {lean}`w`, an $`S/(w)`-module
+{lean}`M` is isomorphic to the cokernel of the reduction modulo {lean}`w` of a finite-projective
+matrix factorization of {lean}`w` exactly when it has a resolution $`0 \to P \to Q \to M \to 0` of
+length one by finitely generated projective {lean}`S`-modules. -/
 theorem exists_quotientCokernel_iso_iff (hw : w ∈ nonZeroDivisors S)
     (M : ModuleCat.{u} (S ⧸ Ideal.span {w})) :
     (∃ X : MatrixFactorization S w, Nonempty
@@ -255,10 +260,10 @@ theorem exists_quotientCokernel_iso_iff (hw : w ∈ nonZeroDivisors S)
   · rintro ⟨P, Q, _, _, f, g, hf, hfg, hg⟩
     exact ⟨_, ⟨quotientCokernelIsoOfExact hf hfg hg⟩⟩
 
-/-- **The essential image of the Gorenstein-projective cokernel functor.** For a non-zero-divisor
-`w`, a Gorenstein-projective `S/(w)`-module is isomorphic to the cokernel of the reduction of a
-finite-projective matrix factorization exactly when it has a resolution of length one by finitely
-generated projective `S`-modules. -/
+/-- *The essential image of the Gorenstein-projective cokernel functor.* For a non-zero-divisor
+{lean}`w`, a Gorenstein-projective $`S/(w)`-module is isomorphic to the cokernel of the reduction of
+a finite-projective matrix factorization exactly when it has a resolution of length one by finitely
+generated projective {lean}`S`-modules. -/
 theorem quotientGorensteinProjectiveCokernel_essImage_iff (hw : w ∈ nonZeroDivisors S)
     (M : GorensteinProjectiveModuleCat.{u} (S ⧸ Ideal.span {w})) :
     (quotientGorensteinProjectiveCokernel hw).essImage M ↔
@@ -276,10 +281,10 @@ theorem quotientGorensteinProjectiveCokernel_essImage_iff (hw : w ∈ nonZeroDiv
     exact ⟨X, ⟨ObjectProperty.isoMk _
       (eqToIso (quotientGorensteinProjectiveCokernel_obj_obj hw X) ≪≫ e)⟩⟩
 
-/-- **Cokernels of matrix factorizations by projective dimension.** For a non-zero-divisor `w`,
-an `S/(w)`-module that is finitely presented over `S` is isomorphic to the cokernel of the
-reduction modulo `w` of a finite-projective matrix factorization of `w` exactly when its
-projective dimension over `S` is at most one. -/
+/-- *Cokernels of matrix factorizations by projective dimension.* For a non-zero-divisor {lean}`w`,
+an $`S/(w)`-module that is finitely presented over {lean}`S` is isomorphic to the cokernel of the
+reduction modulo {lean}`w` of a finite-projective matrix factorization of {lean}`w` exactly when its
+projective dimension over {lean}`S` is at most one. -/
 theorem exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE (hw : w ∈ nonZeroDivisors S)
     (M : ModuleCat.{u} (S ⧸ Ideal.span {w}))
     [Module.FinitePresentation S
@@ -316,10 +321,10 @@ theorem exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE (hw : w ∈ non
       ModuleCat.ofHom (Y := M') π,
       Subtype.val_injective, LinearMap.exact_subtype_ker_map π, hπ⟩
 
-/-- **Cokernels of matrix factorizations over a Noetherian ring.** For a non-zero-divisor `w` of a
-Noetherian ring `S`, a finitely generated `S/(w)`-module is isomorphic to the cokernel of the
-reduction modulo `w` of a finite-projective matrix factorization of `w` exactly when its
-projective dimension over `S` is at most one. -/
+/-- *Cokernels of matrix factorizations over a Noetherian ring.* For a non-zero-divisor {lean}`w` of
+a Noetherian ring {lean}`S`, a finitely generated $`S/(w)`-module is isomorphic to the cokernel of
+the reduction modulo {lean}`w` of a finite-projective matrix factorization of {lean}`w` exactly when
+its projective dimension over {lean}`S` is at most one. -/
 theorem exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE_of_isNoetherianRing
     [IsNoetherianRing S] (hw : w ∈ nonZeroDivisors S) (M : ModuleCat.{u} (S ⧸ Ideal.span {w}))
     [Module.Finite (S ⧸ Ideal.span {w}) M] :
@@ -335,8 +340,8 @@ theorem exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE_of_isNoetherian
     ((ModuleCat.restrictScalars (Ideal.Quotient.mk (Ideal.span {w}))).obj M)
   exists_quotientCokernel_iso_iff_hasProjectiveDimensionLE hw M
 
-/-- For a non-zero-divisor `w`, an `S/(w)`-module that is finitely presented over `S` and has
-projective dimension at most one over `S` is Gorenstein-projective over `S/(w)`. -/
+/-- For a non-zero-divisor {lean}`w`, an $`S/(w)`-module that is finitely presented over {lean}`S`
+and has projective dimension at most one over {lean}`S` is Gorenstein-projective over $`S/(w)`. -/
 theorem isGorensteinProjective_of_hasProjectiveDimensionLE (hw : w ∈ nonZeroDivisors S)
     (M : ModuleCat.{u} (S ⧸ Ideal.span {w}))
     [Module.FinitePresentation S

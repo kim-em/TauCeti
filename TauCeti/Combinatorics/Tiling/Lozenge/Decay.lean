@@ -9,18 +9,23 @@ public import TauCeti.Combinatorics.Tiling.Lozenge.CharacteristicFunction
 public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.Topology.Defs.Filter
 import TauCeti.Analysis.Fourier.RiemannLebesgue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of the lozenge kernel
 
-For type weights `w = (w₁, w₂, w₃)`, the kernel
-`G_w(d) = (4π²)⁻¹ ∫∫_{[0,2π]²} e^{i(d₁θ + d₂φ)} / P_w(θ, φ) dθ dφ` (`TauCeti.lozengeKernel`)
-tends to `0` as `d → ∞` in `ℤ²`, that is, along the cofinite filter
-(`TauCeti.tendsto_lozengeKernel_cofinite`). This is the Riemann--Lebesgue lemma
-(`TauCeti.tendsto_integral_exp_sum_int_mul_I_smul_cofinite`) at `ι = Fin 2`, applied to the
-function `1_{[0,2π]²} / P_w` on `ℝ²`, which is integrable for liquid weights
-(`TauCeti.IsLiquidWeights.integrableOn_inv_lozengeCharFun`). No hypothesis on `w` is needed: when
-`1 / P_w` is not integrable on the torus, every `G_w(d)` is `0`.
+For type weights $`w = (w_1, w_2, w_3)`, the kernel
+$`G_w(d) = (4\pi^2)^{-1} \iint_{[0,2\pi]^2} e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi) \, d\theta \, d\varphi`
+({name}`TauCeti.lozengeKernel`) tends to $`0` as $`d \to \infty` in $`\mathbb{Z}^2`, that is, along
+the cofinite filter ({forward}`TauCeti.tendsto_lozengeKernel_cofinite`). This is the
+Riemann--Lebesgue lemma ({name}`TauCeti.tendsto_integral_exp_sum_int_mul_I_smul_cofinite`) at
+{forward_lean}`ι = Fin 2`, applied to the function $`1_{[0,2\pi]^2} / P_w` on $`\mathbb{R}^2`, which
+is integrable for liquid weights
+({name (scope := "TauCeti.Combinatorics.Tiling.Lozenge.Integrable")}`TauCeti.IsLiquidWeights.integrableOn_inv_lozengeCharFun`).
+No hypothesis on $`w` is needed: when $`1 / P_w` is not integrable on the torus, every $`G_w(d)` is
+$`0`.
 -/
 
 public section
@@ -32,7 +37,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **Decay of the lozenge kernel.** `G_w(d) → 0` as `d → ∞` in `ℤ²`. -/
+/-- *Decay of the lozenge kernel.* $`G_w(d) \to 0` as $`d \to \infty` in $`\mathbb{Z}^2`. -/
 theorem tendsto_lozengeKernel_cofinite (w₁ w₂ w₃ : ℝ) :
     Tendsto (lozengeKernel w₁ w₂ w₃) cofinite (𝓝 0) := by
   set T := Ioc 0 (2 * Real.pi) ×ˢ Ioc 0 (2 * Real.pi)

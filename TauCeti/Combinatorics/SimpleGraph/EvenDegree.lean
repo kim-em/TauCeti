@@ -8,6 +8,9 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Trails
 import TauCeti.Combinatorics.SimpleGraph.Acyclic
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs with even degrees and cycle partitions
@@ -19,29 +22,29 @@ a graph with even degrees. A finite graph with an edge and even degrees is not a
 finite forest with an edge has a vertex of degree one, so it contains a cycle. For a trail that
 is not closed, the parity changes exactly at its two ends; this is what the proof of Euler's
 theorem on Eulerian trails uses. The same step also shows that if an odd number of the edges lie
-in a set `R`, then some cycle uses an odd number of edges in `R`, since the count of edges in `R`
+in a set $`R`, then some cycle uses an odd number of edges in $`R`, since the count of edges in $`R`
 is additive over the splitting.
 
 ## Main statements
 
-* `SimpleGraph.Walk.IsTrail.even_degree_fromEdgeSet_iff`: in the graph formed by the edges of a
-  trail, the vertices of odd degree are the two ends of the trail, if it is not closed.
-* `SimpleGraph.Walk.IsTrail.even_degree_deleteEdges_iff`: deleting the edges of a trail changes
-  the parity of the degree exactly at its two ends, if it is not closed.
-* `SimpleGraph.Walk.ncard_edgeSet_deleteEdges_lt`: deleting the edges of a walk with at least one
-  edge strictly decreases the number of edges of a graph with finitely many edges.
-* `SimpleGraph.forall_even_degree_iff_exists_cycle_partition`: **Veblen's theorem**. Every degree
-  of a finite simple graph is even if and only if there is a set of pairwise disjoint sets of
+* {forward}`SimpleGraph.Walk.IsTrail.even_degree_fromEdgeSet_iff`: in the graph formed by the edges
+  of a trail, the vertices of odd degree are the two ends of the trail, if it is not closed.
+* {forward}`SimpleGraph.Walk.IsTrail.even_degree_deleteEdges_iff`: deleting the edges of a trail
+  changes the parity of the degree exactly at its two ends, if it is not closed.
+* {forward}`SimpleGraph.Walk.ncard_edgeSet_deleteEdges_lt`: deleting the edges of a walk with at
+  least one edge strictly decreases the number of edges of a graph with finitely many edges.
+* {forward}`SimpleGraph.forall_even_degree_iff_exists_cycle_partition`: *Veblen's theorem*. Every
+  degree of a finite simple graph is even if and only if there is a set of pairwise disjoint sets of
   edges, each the edge set of a cycle, whose union is the edge set.
-* `SimpleGraph.exists_isCycle_odd_countP_edges_of_forall_even_degree`: a graph with finitely many
-  edges, even degrees and an odd number of edges in a set `R` has a cycle using an odd number of
-  edges in `R`.
-* `SimpleGraph.exists_isCycle_mem_edges_of_forall_even_degree`: if every degree of a graph with
-  finitely many edges is even, every edge lies on a cycle.
+* {forward}`SimpleGraph.exists_isCycle_odd_countP_edges_of_forall_even_degree`: a graph with
+  finitely many edges, even degrees and an odd number of edges in a set $`R` has a cycle using an
+  odd number of edges in $`R`.
+* {forward}`SimpleGraph.exists_isCycle_mem_edges_of_forall_even_degree`: if every degree of a graph
+  with finitely many edges is even, every edge lies on a cycle.
 
 ## References
 
-* Reinhard Diestel, *Graph Theory*, sixth edition, Springer, 2025, Proposition 1.9.1, (ii) and
+* Reinhard Diestel, _Graph Theory_, sixth edition, Springer, 2025, Proposition 1.9.1, (ii) and
   (iii), p. 24.
 -/
 
@@ -51,8 +54,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- In the graph formed by the edges of a trail from `u` to `v`, a vertex has even degree exactly
-when it is not an end of the trail, or the trail is closed. -/
+/-- In the graph formed by the edges of a trail from {lean}`u` to {lean}`v`, a vertex has even
+degree exactly when it is not an end of the trail, or the trail is closed. -/
 theorem Walk.IsTrail.even_degree_fromEdgeSet_iff {u v : V} {p : G.Walk u v} (hp : p.IsTrail)
     (w : V) [Fintype ((fromEdgeSet p.edgeSet).neighborSet w)] :
     Even ((fromEdgeSet p.edgeSet).degree w) ↔ (u ≠ v → w ≠ u ∧ w ≠ v) := by
@@ -64,8 +67,8 @@ theorem Walk.IsTrail.even_degree_fromEdgeSet_iff {u v : V} {p : G.Walk u v} (hp 
     rw [Walk.edgeSet_transfer, edgeSet_fromEdgeSet_of_subset p.edgeSet_subset_edgeSet]
   exact hEul.even_degree_iff
 
-/-- Deleting the edges of a trail from `u` to `v` changes the parity of the degree exactly at the
-ends of the trail, when they differ. -/
+/-- Deleting the edges of a trail from {lean}`u` to {lean}`v` changes the parity of the degree
+exactly at the ends of the trail, when they differ. -/
 theorem Walk.IsTrail.even_degree_deleteEdges_iff {u v : V} {p : G.Walk u v} (hp : p.IsTrail)
     (w : V) [Fintype (G.neighborSet w)] [Fintype ((G.deleteEdges p.edgeSet).neighborSet w)] :
     Even ((G.deleteEdges p.edgeSet).degree w) ↔ (Even (G.degree w) ↔ (u ≠ v → w ≠ u ∧ w ≠ v)) := by
@@ -85,8 +88,8 @@ theorem Walk.ncard_edgeSet_deleteEdges_lt [Finite G.edgeSet] {u v : V} (c : G.Wa
   exact Set.ncard_lt_ncard (c.edgeSet_subset_edgeSet.sdiff_ssubset_of_nonempty
     (Set.ne_empty_iff_nonempty.mp (Walk.edgeSet_eq_empty.not.mpr hc)))
 
-/-- A cycle partition of `G.deleteEdges c.edgeSet` together with the edge set of the cycle `c`
-is a cycle partition of `G`. -/
+/-- A cycle partition of {lean}`G.deleteEdges c.edgeSet` together with the edge set of the cycle
+{lean}`c` is a cycle partition of {lean}`G`. -/
 private theorem exists_cycle_partition_of_deleteEdges {u : V} {c : G.Walk u u}
     (hc : c.IsCycle) {C : Set (Set (Sym2 V))}
     (hC : ∀ D ∈ C, ∃ (v : V) (d : (G.deleteEdges c.edgeSet).Walk v v), d.IsCycle ∧ d.edgeSet = D)
@@ -106,8 +109,8 @@ private theorem exists_cycle_partition_of_deleteEdges {u : V} {c : G.Walk u u}
   · rw [Set.sUnion_insert, hU, edgeSet_deleteEdges,
       Set.union_sdiff_cancel c.edgeSet_subset_edgeSet]
 
-/-- Removing the edge set of a cycle `c` from a cycle partition of `G` that contains it gives a
-cycle partition of `G.deleteEdges c.edgeSet`. -/
+/-- Removing the edge set of a cycle {lean}`c` from a cycle partition of {lean}`G` that contains it
+gives a cycle partition of {lean}`G.deleteEdges c.edgeSet`. -/
 private theorem exists_cycle_partition_deleteEdges {C : Set (Set (Sym2 V))}
     (hC : ∀ D ∈ C, ∃ (v : V) (d : G.Walk v v), d.IsCycle ∧ d.edgeSet = D)
     (hdisj : C.PairwiseDisjoint id) (hU : ⋃₀ C = G.edgeSet) {u : V} {c : G.Walk u u}
@@ -127,7 +130,7 @@ private theorem exists_cycle_partition_deleteEdges {C : Set (Set (Sym2 V))}
       (by rwa [Set.union_singleton, Set.insert_eq_of_mem hcC])
     simpa using h.symm
 
-/-- **Veblen's theorem.** Every degree of a finite simple graph is even if and only if its edge set
+/-- *Veblen's theorem.* Every degree of a finite simple graph is even if and only if its edge set
 is the union of a set of pairwise disjoint edge sets of cycles. -/
 theorem forall_even_degree_iff_exists_cycle_partition [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] :
@@ -161,9 +164,9 @@ theorem forall_even_degree_iff_exists_cycle_partition [Fintype V] (G : SimpleGra
     obtain ⟨u, c, hc, rfl⟩ := hC D hD
     exact (hstep hc).mpr (exists_cycle_partition_deleteEdges hC hdisj hU hD)
 
-/-- **A graph with even degrees and an odd number of edges in `R` has a cycle with an odd number
-of edges in `R`.** Here the graph has finitely many edges, and edges of a walk are counted with
-multiplicity (a cycle uses each edge once). -/
+/-- *A graph with even degrees and an odd number of edges in {lean}`R` has a cycle with an odd
+number of edges in {lean}`R`.* Here the graph has finitely many edges, and edges of a walk are
+counted with multiplicity (a cycle uses each edge once). -/
 theorem exists_isCycle_odd_countP_edges_of_forall_even_degree {R : Set (Sym2 V)}
     [DecidablePred (· ∈ R)] [Finite G.edgeSet] [G.LocallyFinite] (h : ∀ v, Even (G.degree v))
     (hR : Odd (G.edgeSet ∩ R).ncard) :

@@ -10,43 +10,48 @@ public import TauCeti.Combinatorics.SimpleGraph.Kneser
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 import TauCeti.Combinatorics.SimpleGraph.Kneser.Dolnikov
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colouring Kneser graphs
 
-For `2k ≤ n + 1`, where `n = |α|`, the Kneser graph `KG(α, k)` can be properly coloured with
-`n + 2 - 2k` colours. For `k = 0` this is trivial: `KG(α, 0)` has a single vertex and no edges.
-For `k ≥ 1`, number the points of `α` as `0, …, n - 1` and colour a `k`-subset `S` by the least
-number of a point of `S`, capped at `n + 1 - 2k`. Two `k`-subsets with the same colour below the
-cap share the point with that number. Two with the cap as colour lie among the last `2k - 1`
-points, which hold no two disjoint `k`-subsets.
+For $`2k \le n + 1`, where $`n = |\alpha|`, the Kneser graph $`\operatorname{KG}(\alpha, k)` can be
+properly coloured with $`n + 2 - 2k` colours. For $`k = 0` this is trivial:
+$`\operatorname{KG}(\alpha, 0)` has a single vertex and no edges. For $`k \ge 1`, number the points
+of $`\alpha` as $`0, \ldots, n - 1` and colour a $`k`-subset $`S` by the least number of a point of
+$`S`, capped at $`n + 1 - 2k`. Two $`k`-subsets with the same colour below the cap share the point
+with that number. Two with the cap as colour lie among the last $`2k - 1` points, which hold no two
+disjoint $`k`-subsets.
 
-For `k ≥ 1` no colouring with fewer colours exists, and so `KG(α, k)` has chromatic number
-`n + 2 - 2k`: this is Kneser's conjecture, proved by Lovász. The lower bound follows from
-Dol'nikov's theorem `TauCeti.dolnikov`. If `KG(α, k)` is `r`-colourable, then there are a set `Y`
-of at most `r` points and a 2-colouring of the other points under which no `k`-subset avoiding
-`Y` is monochromatic; each of the two colour classes outside `Y` then has fewer than `k` points,
-so `n - r ≤ 2k - 2`.
+For $`k \ge 1` no colouring with fewer colours exists, and so $`\operatorname{KG}(\alpha, k)` has
+chromatic number $`n + 2 - 2k`: this is Kneser's conjecture, proved by Lovász. The lower bound
+follows from Dol'nikov's theorem {name}`TauCeti.dolnikov`. If $`\operatorname{KG}(\alpha, k)` is
+$`r`-colourable, then there are a set $`Y` of at most $`r` points and a 2-colouring of the other
+points under which no $`k`-subset avoiding $`Y` is monochromatic; each of the two colour classes
+outside $`Y` then has fewer than $`k` points, so $`n - r \le 2k - 2`.
 
-For the Petersen graph `KG(5, 2)` the bound is `3 = 5 + 2 - 4`. A closed walk of length `5`
-shows that two colours do not suffice, so `TauCeti.chromaticNumber_petersenGraph` computes its
-chromatic number as `3`.
+For the Petersen graph $`\operatorname{KG}(5, 2)` the bound is $`3 = 5 + 2 - 4`. A closed walk of
+length $`5` shows that two colours do not suffice, so
+{forward}`TauCeti.chromaticNumber_petersenGraph` computes its chromatic number as $`3`.
 
 ## Main results
 
-* `TauCeti.colorable_kneserGraph`: for `2k ≤ |α| + 1`, `KG(α, k)` is
-  `(|α| + 2 - 2k)`-colourable.
-* `TauCeti.card_add_two_le_of_colorable_kneserGraph`: for `k ≥ 1`, an `r`-colourable `KG(α, k)`
-  has `|α| + 2 ≤ r + 2k`.
-* `TauCeti.chromaticNumber_kneserGraph`: Kneser's conjecture (Lovász's theorem), for `k ≥ 1` and
-  `2k ≤ |α| + 1` the chromatic number of `KG(α, k)` is `|α| + 2 - 2k`.
-* `TauCeti.chromaticNumber_petersenGraph`: the Petersen graph has chromatic number `3`.
+* {forward}`TauCeti.colorable_kneserGraph`: for $`2k \le |\alpha| + 1`,
+  $`\operatorname{KG}(\alpha, k)` is $`(|\alpha| + 2 - 2k)`-colourable.
+* {forward}`TauCeti.card_add_two_le_of_colorable_kneserGraph`: for $`k \ge 1`, an $`r`-colourable
+  $`\operatorname{KG}(\alpha, k)` has $`|\alpha| + 2 \le r + 2k`.
+* {forward}`TauCeti.chromaticNumber_kneserGraph`: Kneser's conjecture (Lovász's theorem), for
+  $`k \ge 1` and $`2k \le |\alpha| + 1` the chromatic number of $`\operatorname{KG}(\alpha, k)` is
+  $`|\alpha| + 2 - 2k`.
+* {forward}`TauCeti.chromaticNumber_petersenGraph`: the Petersen graph has chromatic number $`3`.
 
 ## References
 
-* L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25
+* L. Lovász, _Kneser's conjecture, chromatic number, and homotopy_, J. Combin. Theory Ser. A 25
   (1978), 319-324.
-* G. M. Ziegler, *Generalized Kneser coloring theorems with combinatorial proofs*, Invent. Math.
+* G. M. Ziegler, _Generalized Kneser coloring theorems with combinatorial proofs_, Invent. Math.
   147 (2002), 671-691; arXiv:math/0103146, Lemmas 3.1 and 3.2 (pp. 4-5): the colouring by least
   elements, and the lower bound through the colourability defect.
 -/
@@ -59,7 +64,8 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α] {k : ℕ}
 
-/-- For `2k ≤ |α| + 1`, the Kneser graph `KG(α, k)` is `(|α| + 2 - 2k)`-colourable. -/
+/-- For $`2k \le |\alpha| + 1`, the Kneser graph $`\operatorname{KG}(\alpha, k)` is
+$`(|\alpha| + 2 - 2k)`-colourable. -/
 theorem colorable_kneserGraph (hk : 2 * k ≤ Fintype.card α + 1) :
     (kneserGraph α k).Colorable (Fintype.card α + 2 - 2 * k) := by
   rcases k.eq_zero_or_pos with rfl | hk0
@@ -109,9 +115,9 @@ theorem colorable_kneserGraph (hk : 2 * k ≤ Fintype.card α + 1) :
       card_union_of_disjoint hST', S.property, T.property, Nat.card_Ico] at hcard
     omega
 
-/-- For `k ≥ 1`, if the Kneser graph `KG(α, k)` is `r`-colourable then `|α| + 2 ≤ r + 2k`, so no
-colouring of `KG(α, k)` uses fewer than `|α| + 2 - 2k` colours. This is the lower bound in
-Lovász's theorem. -/
+/-- For $`k \ge 1`, if the Kneser graph $`\operatorname{KG}(\alpha, k)` is {lean}`r`-colourable then
+$`|\alpha| + 2 \le r + 2k`, so no colouring of $`\operatorname{KG}(\alpha, k)` uses fewer than
+$`|\alpha| + 2 - 2k` colours. This is the lower bound in Lovász's theorem. -/
 theorem card_add_two_le_of_colorable_kneserGraph (hk : 0 < k) {r : ℕ}
     (hr : (kneserGraph α k).Colorable r) : Fintype.card α + 2 ≤ r + 2 * k := by
   classical
@@ -131,8 +137,8 @@ theorem card_add_two_le_of_colorable_kneserGraph (hk : 0 < k) {r : ℕ}
   have := hlt false
   omega
 
-/-- **Kneser's conjecture** (Lovász's theorem). For `k ≥ 1` and `2k ≤ |α| + 1`, the Kneser graph
-`KG(α, k)` has chromatic number `|α| + 2 - 2k`. -/
+/-- *Kneser's conjecture* (Lovász's theorem). For $`k \ge 1` and $`2k \le |\alpha| + 1`, the Kneser
+graph $`\operatorname{KG}(\alpha, k)` has chromatic number $`|\alpha| + 2 - 2k`. -/
 theorem chromaticNumber_kneserGraph (hk : 0 < k) (h : 2 * k ≤ Fintype.card α + 1) :
     (kneserGraph α k).chromaticNumber = (Fintype.card α + 2 - 2 * k : ℕ) := by
   have he : Fintype.card α + 2 - 2 * k = (Fintype.card α + 1 - 2 * k) + 1 := by omega
@@ -141,7 +147,7 @@ theorem chromaticNumber_kneserGraph (hk : 0 < k) (h : 2 * k ≤ Fintype.card α 
   have := card_add_two_le_of_colorable_kneserGraph hk hr
   omega
 
-/-- The Petersen graph `KG(5, 2)` has chromatic number `3`. -/
+/-- The Petersen graph $`\operatorname{KG}(5, 2)` has chromatic number $`3`. -/
 theorem chromaticNumber_petersenGraph : petersenGraph.chromaticNumber = 3 := by
   have h3 : petersenGraph.chromaticNumber ≤ 3 := by
     simpa using (colorable_kneserGraph (α := Fin 5) (k := 2) (by simp)).chromaticNumber_le

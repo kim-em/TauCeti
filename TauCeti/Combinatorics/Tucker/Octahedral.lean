@@ -16,39 +16,44 @@ import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Finset.Piecewise
 import Mathlib.Order.Preorder.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The octahedral Tucker lemma
 
-A signed set on `Fin n` is a sign vector `X : Fin n → SignType`. Signed sets are ordered by
-specialization: `TauCeti.SignSpecializes A B` when `B` agrees with `A` wherever `A` is nonzero,
-that is when the positive and negative parts of `A` are contained in those of `B`. This file
-proves the octahedral form of Tucker's lemma: if every nonzero sign vector of length `n ≥ 1`
-carries an integer label of absolute value below `n`, antipodally (`lab (-X) = -lab X`), then
-some `A ≠ 0` and some `B` with `SignSpecializes A B` carry opposite labels. It is the
-combinatorial input of Ziegler's proof of Dol'nikov's theorem and of Matoušek's proof of
-Kneser's conjecture on the chromatic number of Kneser graphs.
+A signed set on {forward_lean}`Fin n` is a sign vector {forward_lean}`(X : Fin n → SignType)`.
+Signed sets are ordered by specialization: {forward_lean}`TauCeti.SignSpecializes A B` when $`B`
+agrees with $`A` wherever $`A` is nonzero, that is when the positive and negative parts of $`A` are
+contained in those of $`B`. This file proves the octahedral form of Tucker's lemma: if every nonzero
+sign vector of length $`n \ge 1` carries an integer label of absolute value below $`n`, antipodally
+($`\operatorname{lab}(-X) = -\operatorname{lab}(X)`), then some $`A \ne 0` and some $`B` with
+{forward_lean (ns := TauCeti.InHemi)}`SignSpecializes A B` carry opposite labels. It is the
+combinatorial input of Ziegler's proof of Dol'nikov's theorem and of Matoušek's proof of Kneser's
+conjecture on the chromatic number of Kneser graphs.
 
-The proof applies `TauCeti.flag_tucker` to the barycentric subdivision of the boundary of the
+The proof applies {name}`TauCeti.flag_tucker` to the barycentric subdivision of the boundary of the
 cross-polytope: its vertices are the nonzero sign vectors, its simplices the chains for
-specialization, and the antipodal map is negation. For `d < n` the `d`-th hemisphere of the
-flag consists of the chains of nonzero sign vectors `X` with `X j = 0` for `j > d` and
-`X d ≥ 0`. The hypotheses of the flag lemma are checked by counting: a chain of nonzero sign
-vectors supported in `k` coordinates has at most `k` elements, and a chain of `k` elements in
-the `k`-th hemisphere extends to a chain of `k + 1` elements there in exactly two ways, or in
-one way when it or its antipode lies in the `(k - 1)`-th hemisphere.
+specialization, and the antipodal map is negation. For $`d < n` the $`d`-th hemisphere of the flag
+consists of the chains of nonzero sign vectors $`X` with
+{forward_lean}`(X : Fin n → SignType) j = 0` for $`j > d` and $`X d \ge 0`. The hypotheses of the
+flag lemma are checked by counting: a chain of nonzero sign vectors supported in $`k` coordinates
+has at most $`k` elements, and a chain of $`k` elements in the $`k`-th hemisphere extends to a chain
+of $`k + 1` elements there in exactly two ways, or in one way when it or its antipode lies in the
+$`(k - 1)`-th hemisphere.
 
 ## Main results
 
-* `TauCeti.octahedral_tucker`: the octahedral Tucker lemma.
+* {forward}`TauCeti.octahedral_tucker`: the octahedral Tucker lemma.
 
 ## References
 
-* G. M. Ziegler, *Generalized Kneser coloring theorems with combinatorial proofs*, Invent. Math.
+* G. M. Ziegler, _Generalized Kneser coloring theorems with combinatorial proofs_, Invent. Math.
   147 (2002), 671–691, arXiv:math/0103146: Lemma 4.1 (p. 5).
-* J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004),
+* J. Matoušek, _A combinatorial proof of Kneser's conjecture_, Combinatorica 24 (2004),
   163–170: §2.
-* T. Prescott and F. E. Su, *A constructive proof of Ky Fan's generalization of Tucker's lemma*,
+* T. Prescott and F. E. Su, _A constructive proof of Ky Fan's generalization of Tucker's lemma_,
   J. Combin. Theory Ser. A 111 (2005), 257–265, arXiv:math/0310444: the flag of hemispheres
   (p. 2) and Theorem 2 (p. 6).
 -/
@@ -64,7 +69,8 @@ variable {n : ℕ}
 private lemma neg_ne_zero_of_ne_zero {X : Fin n → SignType} (hX : X ≠ 0) : -X ≠ 0 := fun h =>
   hX <| funext fun i => SignType.neg_eq_zero_iff.1 (congrFun h i)
 
-/-- The sign vectors of the `d`-th hemisphere: nonzero, zero beyond `d`, nonnegative at `d`. -/
+/-- The sign vectors of the {lean}`d`-th hemisphere: nonzero, zero beyond {lean}`d`, nonnegative at
+{lean}`d`. -/
 private def InHemi (d : ℕ) (X : Fin n → SignType) : Prop :=
   X ≠ 0 ∧ (∀ j : Fin n, d < j → X j = 0) ∧ ∀ j : Fin n, (j : ℕ) = d → 0 ≤ X j
 
@@ -72,7 +78,7 @@ private instance (d : ℕ) : DecidablePred (InHemi (n := n) d) := fun X =>
   inferInstanceAs
     (Decidable (X ≠ 0 ∧ (∀ j : Fin n, d < j → X j = 0) ∧ ∀ j : Fin n, (j : ℕ) = d → 0 ≤ X j))
 
-/-- A nonzero specialization of a member of the `d`-th hemisphere lies in it. -/
+/-- A nonzero specialization of a member of the {lean}`d`-th hemisphere lies in it. -/
 private lemma InHemi.of_signSpecializes {d : ℕ} {X Z : Fin n → SignType} (hX : InHemi d X)
     (hZ : Z ≠ 0) (h : SignSpecializes Z X) : InHemi d Z := by
   refine ⟨hZ, fun j hj => by_contra fun hZj => ?_, fun j hj => ?_⟩
@@ -88,8 +94,8 @@ private lemma InHemi.succ {d : ℕ} {X : Fin n → SignType} (hX : InHemi d X) :
     ⟨neg_ne_zero_of_ne_zero hX.1, fun j hj => ?_, fun j hj => ?_⟩⟩ <;>
     simp [h0 j (by omega)]
 
-/-- A nonzero sign vector vanishing beyond `d` lies in the `d`-th hemisphere, or its negation
-does. -/
+/-- A nonzero sign vector vanishing beyond {lean}`d` lies in the {lean}`d`-th hemisphere, or its
+negation does. -/
 private lemma inHemi_or_inHemi_neg {d : ℕ} (hd : d < n) {X : Fin n → SignType} (hX : X ≠ 0)
     (h : ∀ j : Fin n, d < j → X j = 0) : InHemi d X ∨ InHemi d (-X) := by
   by_cases hXd : 0 ≤ X ⟨d, hd⟩
@@ -100,18 +106,18 @@ private lemma inHemi_or_inHemi_neg {d : ℕ} (hd : d < n) {X : Fin n → SignTyp
     have key : ∀ x : SignType, ¬0 ≤ x → 0 ≤ -x := by decide
     exact key _ hXd
 
-/-- Membership in `Iic ⟨k, hk⟩`, read on the values of `Fin n`. -/
+/-- Membership in {lean}`Iic (⟨k, hk⟩ : Fin n)`, read on the values of {lean}`Fin n`. -/
 private lemma mem_Iic_mk {k : ℕ} {hk : k < n} {j : Fin n} :
     j ∈ Iic (⟨k, hk⟩ : Fin n) ↔ (j : ℕ) ≤ k := by
   rw [mem_Iic, Fin.le_def]
 
-/-- The members of the `d`-th hemisphere are supported in the coordinates `j ≤ d`. -/
+/-- The members of the {lean}`d`-th hemisphere are supported in the coordinates $`j \le d`. -/
 private lemma InHemi.signSupport_subset {d : ℕ} (hd : d < n) {X : Fin n → SignType}
     (hX : InHemi d X) : signSupport X ⊆ Iic ⟨d, hd⟩ := fun j hj =>
   mem_Iic_mk.2 (not_lt.1 fun h => mem_signSupport.1 hj (hX.2.1 j h))
 
 open Classical in
-/-- The `d`-th hemisphere of the flag: the chains of sign vectors in `InHemi d`. -/
+/-- The {lean}`d`-th hemisphere of the flag: the chains of sign vectors in {lean}`InHemi d`. -/
 private noncomputable def hemi (n d : ℕ) : Finset (Finset (Fin n → SignType)) :=
   {s ∈ univ.powerset | IsChain SignSpecializes (s : Set (Fin n → SignType)) ∧ ∀ X ∈ s, InHemi d X}
 
@@ -137,7 +143,8 @@ private lemma mem_hemi_succ {d : ℕ} {s : Finset (Fin n → SignType)} (hs : s 
   simp only [mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
   exact fun X hX => (hs.2 X hX).succ.2
 
-/-- No `d`-simplex of the `d`-th hemisphere has its antipode in the `d`-th hemisphere. -/
+/-- No {lean}`d`-simplex of the {lean}`d`-th hemisphere has its antipode in the {lean}`d`-th
+hemisphere. -/
 private lemma image_neg_notMem_hemi {d : ℕ} (hd : d < n) {s : Finset (Fin n → SignType)}
     (hs : s ∈ hemi n d) (hcard : #s = d + 1) : s.image (-·) ∉ hemi n d := fun hs' => by
   rw [mem_hemi] at hs hs'
@@ -155,7 +162,7 @@ private lemma image_neg_notMem_hemi {d : ℕ} (hd : d < n) {s : Finset (Fin n �
   simp only [Fin.card_Iio] at this
   omega
 
-/-- The `0`-th hemisphere has exactly one vertex, the first unit vector. -/
+/-- The $`0`-th hemisphere has exactly one vertex, the first unit vector. -/
 private lemma card_hemi_zero (hn : 0 < n) : #{s ∈ hemi n 0 | #s = 1} = 1 := by
   set e : Fin n → SignType := Pi.single ⟨0, hn⟩ 1
   have he : InHemi 0 e := by
@@ -191,8 +198,8 @@ private lemma isChain_insert {s : Finset (Fin n → SignType)}
   rw [coe_insert]
   exact hs.insert fun X hX _ => (hZ X hX).symm
 
-/-- The chains of the `e`-th hemisphere with one element more than a member `ρ` and containing it
-correspond to the sign vectors that can be added to `ρ`. -/
+/-- The chains of the {lean}`e`-th hemisphere with one element more than a member {lean}`ρ` and
+containing it correspond to the sign vectors that can be added to {lean}`ρ`. -/
 private lemma card_hemi_supset {e : ℕ} {ρ : Finset (Fin n → SignType)} (hρ : ρ ∈ hemi n e) :
     #{τ ∈ hemi n e | #τ = #ρ + 1 ∧ ρ ⊆ τ} =
       #{Z | Z ∉ ρ ∧ InHemi e Z ∧ ∀ X ∈ ρ, SignSpecializes X Z ∨ SignSpecializes Z X} := by
@@ -215,9 +222,9 @@ private lemma card_hemi_supset {e : ℕ} {ρ : Finset (Fin n → SignType)} (hρ
     rcases mem_insert.1 hX with rfl | hX
     exacts [hZ, hρ.2 X hX]
 
-/-- If the largest element `Y` of a chain `ρ` of `d + 1` elements of the `(d + 1)`-th hemisphere
-is supported in all the coordinates `j ≤ d + 1`, then exactly two sign vectors can be added to
-`ρ`: restrictions of `Y` to sets of coordinates. -/
+/-- If the largest element {lean}`Y` of a chain {lean}`ρ` of $`d + 1` elements of the $`(d + 1)`-th
+hemisphere is supported in all the coordinates $`j \le d + 1`, then exactly two sign vectors can be
+added to {lean}`ρ`: restrictions of {lean}`Y` to sets of coordinates. -/
 private lemma card_extensions_of_signSupport_eq {d : ℕ} (hd : d + 1 < n)
     {ρ : Finset (Fin n → SignType)} (hρ : ρ ∈ hemi n (d + 1)) (hcard : #ρ = d + 1)
     {Y : Fin n → SignType} (hY : Y ∈ ρ) (htop : ∀ X ∈ ρ, SignSpecializes X Y)
@@ -270,10 +277,10 @@ private lemma card_extensions_of_signSupport_eq {d : ℕ} (hd : d + 1 < n)
     -- the decidability instances of the two filters differ, hence `convert`
     convert card_filter_comparable_eq_two_of_isChain hchain hU h𝒮 hU𝒮 hsub
 
-/-- If the largest element `Y` of a chain `ρ` of nonzero sign vectors is supported in at most
-`#ρ` coordinates, then `Y` specializes every nonzero sign vector outside `ρ` comparable with all
-of `ρ`: otherwise adding it to `ρ` would give a chain of `#ρ + 1` nonzero sign vectors supported
-in `signSupport Y`. -/
+/-- If the largest element {lean}`Y` of a chain {lean}`ρ` of nonzero sign vectors is supported in at
+most {lean}`#ρ` coordinates, then {lean}`Y` specializes every nonzero sign vector outside {lean}`ρ`
+comparable with all of {lean}`ρ`: otherwise adding it to {lean}`ρ` would give a chain of
+{lean}`#ρ + 1` nonzero sign vectors supported in {lean}`signSupport Y`. -/
 private lemma signSpecializes_of_card_signSupport_le {ρ : Finset (Fin n → SignType)}
     (hρ : IsChain SignSpecializes (ρ : Set (Fin n → SignType))) (hρ0 : ∀ X ∈ ρ, X ≠ 0)
     {Y : Fin n → SignType} (hY : Y ∈ ρ) (htop : ∀ X ∈ ρ, SignSpecializes X Y)
@@ -286,9 +293,10 @@ private lemma signSpecializes_of_card_signSupport_le {ρ : Finset (Fin n → Sig
         exacts [⟨hZ, h.signSupport_subset⟩, ⟨hρ0 X hX, (htop X hX).signSupport_subset⟩])
     (by rw [card_insert_of_notMem hZρ]; omega)
 
-/-- If the largest element `Y` of a chain `ρ` of `d + 1` elements of the `(d + 1)`-th hemisphere
-misses exactly the coordinate `i` among the coordinates `j ≤ d + 1`, then the sign vectors that
-can be added to `ρ` are the extensions of `Y` by a nonzero sign at `i`, positive if `i = d + 1`. -/
+/-- If the largest element {lean}`Y` of a chain {lean}`ρ` of $`d + 1` elements of the $`(d + 1)`-th
+hemisphere misses exactly the coordinate {lean}`i` among the coordinates $`j \le d + 1`, then the
+sign vectors that can be added to {lean}`ρ` are the extensions of {lean}`Y` by a nonzero sign at
+{lean}`i`, positive if $`i = d + 1`. -/
 private lemma card_extensions_of_signSupport_eq_erase {d : ℕ} (hd : d + 1 < n)
     {ρ : Finset (Fin n → SignType)} (hρ : ρ ∈ hemi n (d + 1)) (hcard : #ρ = d + 1)
     {Y : Fin n → SignType} (hY : Y ∈ ρ) (htop : ∀ X ∈ ρ, SignSpecializes X Y) {i : Fin n}
@@ -344,7 +352,8 @@ private lemma card_extensions_of_signSupport_eq_erase {d : ℕ} (hd : d + 1 < n)
   · simp only [h, false_imp_iff, and_true]
     decide
 
-/-- If a chain or its antipode lies in the `d`-th hemisphere, its members vanish at `d + 1`. -/
+/-- If a chain or its antipode lies in the {lean}`d`-th hemisphere, its members vanish at $`d + 1`.
+-/
 private lemma apply_eq_zero_of_mem_hemi_or_image_neg {d : ℕ} (hd : d + 1 < n)
     {ρ : Finset (Fin n → SignType)} (h : ρ ∈ hemi n d ∨ ρ.image (-·) ∈ hemi n d)
     {Y : Fin n → SignType} (hY : Y ∈ ρ) : Y ⟨d + 1, hd⟩ = 0 := by
@@ -352,8 +361,8 @@ private lemma apply_eq_zero_of_mem_hemi_or_image_neg {d : ℕ} (hd : d + 1 < n)
   · exact (mem_hemi.1 h).2 Y hY |>.2.1 _ (by simp)
   · simpa using ((mem_hemi.1 h).2 (-Y) (mem_image_of_mem _ hY)).2.1 ⟨d + 1, hd⟩ (by simp)
 
-/-- In the situation of `card_extensions_of_signSupport_eq_erase`, `ρ` lies in the `d`-th
-hemisphere or its antipode does exactly when `i = d + 1`. -/
+/-- In the situation of {name}`card_extensions_of_signSupport_eq_erase`, {lean}`ρ` lies in the
+{lean}`d`-th hemisphere or its antipode does exactly when $`i = d + 1`. -/
 private lemma mem_hemi_or_image_neg_mem_hemi_iff {d : ℕ} (hd : d + 1 < n)
     {ρ : Finset (Fin n → SignType)} (hρ : ρ ∈ hemi n (d + 1)) {Y : Fin n → SignType}
     (hY : Y ∈ ρ) (htop : ∀ X ∈ ρ, SignSpecializes X Y) {i : Fin n}
@@ -380,8 +389,8 @@ private lemma mem_hemi_or_image_neg_mem_hemi_iff {d : ℕ} (hd : d + 1 < n)
       exact fun X hX =>
         hYd.of_signSpecializes (neg_ne_zero_of_ne_zero (hρ.2 X hX).1) (htop X hX).neg
 
-/-- The incidence count of the flag: a chain of `d + 1` elements of the `(d + 1)`-th hemisphere
-lies in one chain of `d + 2` elements there when it or its antipode lies in the `d`-th
+/-- The incidence count of the flag: a chain of $`d + 1` elements of the $`(d + 1)`-th hemisphere
+lies in one chain of $`d + 2` elements there when it or its antipode lies in the {lean}`d`-th
 hemisphere, and in two otherwise. -/
 private lemma card_hemi_supset_eq {d : ℕ} (hd : d + 1 < n) {ρ : Finset (Fin n → SignType)}
     (hρ : ρ ∈ hemi n (d + 1)) (hcard : #ρ = d + 1) :
@@ -417,11 +426,11 @@ private lemma card_hemi_supset_eq {d : ℕ} (hd : d + 1 < n) {ρ : Finset (Fin n
     rw [card_extensions_of_signSupport_eq_erase hd hρ hcard hY htop hiU hYi]
     simp only [mem_hemi_or_image_neg_mem_hemi_iff hd hρ hY htop hYi]
 
-/-- **The octahedral Tucker lemma.** Let `n ≥ 1` and let `lab` label every nonzero sign vector
-`X : Fin n → SignType` by an integer of absolute value below `n`, antipodally:
-`lab (-X) = -lab X`. Then there are sign vectors `A ≠ 0` and `B`, with `A` a specialization of
-`B` (`B` agrees with `A` wherever `A` is nonzero), whose labels are opposite. When all labels are
-nonzero, `A ≠ B`. -/
+/-- *The octahedral Tucker lemma.* Let $`n \ge 1` and let {lean}`lab` label every nonzero sign
+vector {forward_lean}`(X : Fin n → SignType)` by an integer of absolute value below {lean}`n`,
+antipodally: $`\operatorname{lab}(-X) = -\operatorname{lab}(X)`. Then there are sign vectors
+$`A \ne 0` and $`B`, with $`A` a specialization of $`B` ($`B` agrees with $`A` wherever $`A` is
+nonzero), whose labels are opposite. When all labels are nonzero, $`A \ne B`. -/
 theorem octahedral_tucker {n : ℕ} (hn : 0 < n) (lab : (Fin n → SignType) → ℤ)
     (hlab : ∀ X, X ≠ 0 → |lab X| < n) (hanti : ∀ X, X ≠ 0 → lab (-X) = -lab X) :
     ∃ A B : Fin n → SignType, A ≠ 0 ∧ SignSpecializes A B ∧ lab A = -lab B := by

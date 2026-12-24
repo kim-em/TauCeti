@@ -11,52 +11,57 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.Dynamics.PeriodicPts.MinimalPeriodCard
 import TauCeti.Dynamics.SymbolicDynamics.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclically reduced and primitive vertex sequences
 
-A cyclically reduced sequence of length `m` in a simple graph `G` is a map `a : Fin m → V` whose
-consecutive entries are adjacent and with `a (i + 2) ≠ a i`, indices taken modulo `m`; it is
-primitive when no nontrivial rotation fixes it. These are the vertex sequences of the closed
-non-backtracking walks without tail, and the primitive ones, up to rotation, are the prime cycles
-of `G`.
+A cyclically reduced sequence of length $`m` in a simple graph $`G` is a map
+$`a : \operatorname{Fin}(m) \to V` whose consecutive entries are adjacent and with
+$`a (i + 2) \ne a i`, indices taken modulo $`m`; it is primitive when no nontrivial rotation fixes
+it. These are the vertex sequences of the closed non-backtracking walks without tail, and the
+primitive ones, up to rotation, are the prime cycles of $`G`.
 
 ## Main definitions
 
-* `SimpleGraph.IsCyclicallyReduced G m a`: `a` is a cyclically reduced sequence of length `m`.
-* `SimpleGraph.cyclicallyReducedCount G m`: the number of cyclically reduced sequences of length
-  `m`.
-* `SimpleGraph.primitiveCount G m`: the number `P_m` of those fixed by no rotation by `d` with
-  `0 < d < m`.
+* {forward_lean}`SimpleGraph.IsCyclicallyReduced G m a`: $`a` is a cyclically reduced sequence of
+  length $`m`.
+* {forward_lean}`SimpleGraph.cyclicallyReducedCount G m`: the number of cyclically reduced sequences
+  of length $`m`.
+* {forward_lean}`SimpleGraph.primitiveCount G m`: the number $`P_m` of those fixed by no rotation by
+  $`d` with $`0 < d < m`.
 
 ## Main results
 
-* `SimpleGraph.cyclicallyReducedCount_eq`: for `m ≥ 1`, reading off the vertices is a bijection
-  from the closed non-backtracking walks of length `m` to the cyclically reduced sequences, so
-  `cyclicallyReducedCount G m = closedNonBacktrackingCount G m`. For `m = 0` there is one empty
-  sequence (`SimpleGraph.cyclicallyReducedCount_zero`), while the walk count is the number of
-  vertices.
-* `SimpleGraph.cyclicallyReducedCount_eq_sum_primitiveCount`: on a finite vertex type and for
-  `m ≥ 1`, the number of cyclically reduced sequences of length `m` is `∑_{d ∣ m} P_d`, and
-  `m ∣ P_m`. Every sequence is the repetition of a primitive one whose length is its least period,
-  and the rotations act freely on the primitive sequences.
+* {forward}`SimpleGraph.cyclicallyReducedCount_eq`: for $`m \ge 1`, reading off the vertices is a
+  bijection from the closed non-backtracking walks of length $`m` to the cyclically reduced
+  sequences, so
+  {forward_lean (ns := SimpleGraph)}`cyclicallyReducedCount G m = closedNonBacktrackingCount G m`.
+  For $`m = 0` there is one empty sequence ({forward}`SimpleGraph.cyclicallyReducedCount_zero`),
+  while the walk count is the number of vertices.
+* {forward}`SimpleGraph.cyclicallyReducedCount_eq_sum_primitiveCount`: on a finite vertex type and
+  for $`m \ge 1`, the number of cyclically reduced sequences of length $`m` is
+  $`\sum_{d \mid m} P_d`, and $`m \mid P_m`. Every sequence is the repetition of a primitive one
+  whose length is its least period, and the rotations act freely on the primitive sequences.
 
 ## Implementation notes
 
-A sequence `a : Fin m → V` is identified with the `m`-periodic map `i ↦ a (i mod m)` on `ℕ`, so
-that rotations become the one-sided shift `SymbolicDynamics.FullShift.shift 1`,
-`f ↦ (i ↦ f (1 + i))`, and the least period of a sequence is the minimal period
-(`Function.minimalPeriod`) of the shift at that map
-(`SymbolicDynamics.FullShift.wordEquivPeriodicPt`).
+A sequence $`a : \operatorname{Fin}(m) \to V` is identified with the $`m`-periodic map
+$`i \mapsto a(i \bmod m)` on $`\mathbb{N}`, so that rotations become the one-sided shift
+{lean}`SymbolicDynamics.FullShift.shift 1`, $`f \mapsto (i \mapsto f (1 + i))`, and the least period
+of a sequence is the minimal period ({name}`Function.minimalPeriod`) of the shift at that map
+({name}`SymbolicDynamics.FullShift.wordEquivPeriodicPt`).
 
-The definitions follow B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>),
-file `ASGT/ExpanderGraphs/Ihara.lean`.
+The definitions follow B. Braams, lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`),
+file ASGT/ExpanderGraphs/Ihara.lean.
 
 ## References
 
-* A. Lubotzky, *Discrete Groups, Expanding Graphs and Invariant Measures*, Progress in
+* A. Lubotzky, _Discrete Groups, Expanding Graphs and Invariant Measures_, Progress in
   Mathematics 125, Birkhäuser, 1994, §4.4, p. 58.
-* A. Terras, *Zeta Functions of Graphs: A Stroll through the Garden*, Cambridge Studies in
+* A. Terras, _Zeta Functions of Graphs: A Stroll through the Garden_, Cambridge Studies in
   Advanced Mathematics 128, Cambridge University Press, 2011, Chapter 2.
 -/
 
@@ -68,28 +73,28 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- A sequence `a : Fin m → V` is **cyclically reduced** when consecutive vertices are adjacent
-and `a (i + 2) ≠ a i`, indices taken modulo `m`. For `m = 0` the empty sequence is cyclically
-reduced, and for `m = 1, 2` no sequence is. -/
+/-- A sequence {lean}`a : Fin m → V` is *cyclically reduced* when consecutive vertices are adjacent
+and $`a (i + 2) \ne a i`, indices taken modulo {lean}`m`. For $`m = 0` the empty sequence is
+cyclically reduced, and for $`m = 1, 2` no sequence is. -/
 def IsCyclicallyReduced (m : ℕ) (a : Fin m → V) : Prop :=
   ∀ i, G.Adj (a i) (a (finRotate m i)) ∧ a i ≠ a (finRotate m (finRotate m i))
 
-/-- The number of cyclically reduced sequences of length `m`, and `0` when there are infinitely
-many. -/
+/-- The number of cyclically reduced sequences of length {lean}`m`, and $`0` when there are
+infinitely many. -/
 noncomputable def cyclicallyReducedCount (m : ℕ) : ℕ :=
   Nat.card {a : Fin m → V // G.IsCyclicallyReduced m a}
 
-/-- The number `P_m` of cyclically reduced sequences of length `m` fixed by no rotation by `d`
-with `0 < d < m`, and `0` when there are infinitely many. For `m ≥ 1` it is `m` times the number
-of prime cycles of length `m`; `P_0 = 1` counts the empty sequence. -/
+/-- The number $`P_m` of cyclically reduced sequences of length {lean}`m` fixed by no rotation by
+$`d` with $`0 < d < m`, and $`0` when there are infinitely many. For $`m \ge 1` it is {lean}`m`
+times the number of prime cycles of length {lean}`m`; $`P_0 = 1` counts the empty sequence. -/
 noncomputable def primitiveCount (m : ℕ) : ℕ :=
   Nat.card {a : Fin m → V // G.IsCyclicallyReduced m a ∧
     ∀ d, 0 < d → d < m → a ∘ (finRotate m)^[d] ≠ a}
 
 variable {G}
 
-/-- A sequence is cyclically reduced when consecutive vertices are adjacent and `a (i + 2) ≠ a i`,
-indices taken modulo `m`. -/
+/-- A sequence is cyclically reduced when consecutive vertices are adjacent and
+$`a (i + 2) \ne a i`, indices taken modulo {lean}`m`. -/
 theorem isCyclicallyReduced_iff {m : ℕ} {a : Fin m → V} :
     G.IsCyclicallyReduced m a ↔
       ∀ i, G.Adj (a i) (a (finRotate m i)) ∧ a i ≠ a (finRotate m (finRotate m i)) :=
@@ -97,25 +102,26 @@ theorem isCyclicallyReduced_iff {m : ℕ} {a : Fin m → V} :
 
 variable (G)
 
-/-- `cyclicallyReducedCount G m` counts the cyclically reduced sequences of length `m`. -/
+/-- {lean}`cyclicallyReducedCount G m` counts the cyclically reduced sequences of length {lean}`m`.
+-/
 theorem cyclicallyReducedCount_def (m : ℕ) :
     G.cyclicallyReducedCount m = Nat.card {a : Fin m → V // G.IsCyclicallyReduced m a} :=
   (rfl)
 
-/-- `primitiveCount G m` counts the cyclically reduced sequences of length `m` fixed by no
-rotation by `d` with `0 < d < m`. -/
+/-- {lean}`primitiveCount G m` counts the cyclically reduced sequences of length {lean}`m` fixed by
+no rotation by $`d` with $`0 < d < m`. -/
 theorem primitiveCount_def (m : ℕ) :
     G.primitiveCount m = Nat.card {a : Fin m → V // G.IsCyclicallyReduced m a ∧
       ∀ d, 0 < d → d < m → a ∘ (finRotate m)^[d] ≠ a} :=
   (rfl)
 
-/-- There is one sequence of length `0`, and it is cyclically reduced. -/
+/-- There is one sequence of length $`0`, and it is cyclically reduced. -/
 @[simp]
 theorem cyclicallyReducedCount_zero : G.cyclicallyReducedCount 0 = 1 :=
   Nat.card_eq_one_iff_unique.2
     ⟨⟨fun _ _ ↦ Subtype.ext (Subsingleton.elim _ _)⟩, ⟨⟨Fin.elim0, fun i ↦ i.elim0⟩⟩⟩
 
-/-- The sequence of length `0` is primitive. -/
+/-- The sequence of length $`0` is primitive. -/
 @[simp]
 theorem primitiveCount_zero : G.primitiveCount 0 = 1 :=
   Nat.card_eq_one_iff_unique.2
@@ -126,7 +132,7 @@ variable {G}
 
 /-! ### Closed non-backtracking walks -/
 
-/-- The vertex sequence of a closed walk of length `k + 1` is cyclically reduced exactly when the
+/-- The vertex sequence of a closed walk of length $`k + 1` is cyclically reduced exactly when the
 walk is a non-backtracking cycle. -/
 private theorem isCyclicallyReduced_getVert_iff {u : V} {k : ℕ} {p : G.Walk u u}
     (hp : p.length = k + 1) :
@@ -160,10 +166,10 @@ private theorem isCyclicallyReduced_getVert_iff {u : V} {k : ℕ} {p : G.Walk u 
     · rw [coe_finRotate_of_ne_last hi]
       exact h i (by have := Fin.val_lt_last hi; omega)
 
-/-- **Cyclically reduced sequences are closed non-backtracking walks.** For `m ≥ 1`, reading off
-the vertices of a closed non-backtracking walk of length `m` without tail is a bijection onto the
-cyclically reduced sequences of length `m`, so their number is `N_m`. For `m = 0` the statement
-fails in general: there is one empty sequence, while `N₀ = Nat.card V`. -/
+/-- *Cyclically reduced sequences are closed non-backtracking walks.* For $`m \ge 1`, reading off
+the vertices of a closed non-backtracking walk of length {lean}`m` without tail is a bijection onto
+the cyclically reduced sequences of length {lean}`m`, so their number is $`N_m`. For $`m = 0` the
+statement fails in general: there is one empty sequence, while {forward_lean}`N₀ = Nat.card V`. -/
 theorem cyclicallyReducedCount_eq {m : ℕ} (hm : 0 < m) :
     G.cyclicallyReducedCount m = G.closedNonBacktrackingCount m := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hm.ne'
@@ -184,7 +190,7 @@ theorem cyclicallyReducedCount_eq {m : ℕ} (hm : 0 < m) :
 
 /-! ### Primitive sequences -/
 
-/-- The local conditions of a cyclically reduced sequence, for a map on `ℕ`. -/
+/-- The local conditions of a cyclically reduced sequence, for a map on $`\mathbb{N}`. -/
 private def IsLocallyReduced (G : SimpleGraph V) (f : ℕ → V) : Prop :=
   ∀ i, G.Adj (f i) (f (i + 1)) ∧ f i ≠ f (i + 2)
 
@@ -229,12 +235,12 @@ private def cyclicallyReducedEquiv (m : ℕ) [NeZero m] :
   left_inv a := Subtype.ext ((wordEquivPeriodicPt m).symm_apply_apply a.val)
   right_inv f := Subtype.ext (Subtype.ext (by simp only [Equiv.apply_symm_apply]))
 
-/-- `N_m` counts periodic points of the restricted shift. -/
+/-- $`N_m` counts periodic points of the restricted shift. -/
 private theorem cyclicallyReducedCount_eq_natCard {m : ℕ} [NeZero m] :
     G.cyclicallyReducedCount m = Nat.card (ptsOfPeriod (reducedTail (G := G)) m) :=
   Nat.card_congr (cyclicallyReducedEquiv m)
 
-/-- Primitive sequences have minimal period `m` under the restricted shift. -/
+/-- Primitive sequences have minimal period {lean}`m` under the restricted shift. -/
 private def primitiveEquiv (m : ℕ) [NeZero m] :
     {a : Fin m → V // G.IsCyclicallyReduced m a ∧
       ∀ d, 0 < d → d < m → a ∘ (finRotate m)^[d] ≠ a} ≃
@@ -252,16 +258,16 @@ private def primitiveEquiv (m : ℕ) [NeZero m] :
   left_inv a := Subtype.ext ((wordEquivPeriodicPt m).symm_apply_apply a.val)
   right_inv f := Subtype.ext (Subtype.ext (by simp only [Equiv.apply_symm_apply]))
 
-/-- `P_m` counts points of minimal period `m` under the restricted shift. -/
+/-- $`P_m` counts points of minimal period {lean}`m` under the restricted shift. -/
 private theorem primitiveCount_eq_natCard {m : ℕ} [NeZero m] :
     G.primitiveCount m =
       Nat.card {f : {f : ℕ → V // IsLocallyReduced G f} | minimalPeriod reducedTail f = m} :=
   Nat.card_congr (primitiveEquiv m)
 
-/-- **Primitive sequences.** On a finite vertex type, for `m ≥ 1`, the number of cyclically
-reduced sequences of length `m` is `∑_{d ∣ m} P_d`, since every one is the repetition of a
-unique primitive sequence whose length `d` is its least period; and `m ∣ P_m`, since the rotations
-act freely on the primitive sequences. -/
+/-- *Primitive sequences.* On a finite vertex type, for $`m \ge 1`, the number of cyclically reduced
+sequences of length {lean}`m` is $`\sum_{d \mid m} P_d`, since every one is the repetition of a
+unique primitive sequence whose length $`d` is its least period; and $`m \mid P_m`, since the
+rotations act freely on the primitive sequences. -/
 theorem cyclicallyReducedCount_eq_sum_primitiveCount [Finite V] {m : ℕ} (hm : 0 < m) :
     G.cyclicallyReducedCount m = ∑ d ∈ m.divisors, G.primitiveCount d ∧
       m ∣ G.primitiveCount m := by

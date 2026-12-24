@@ -8,30 +8,36 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Johnson.Basic
 
 import TauCeti.Combinatorics.SimpleGraph.Walk.Chord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The facet graph of a family of finite sets
 
-For a family `C : Finset (Finset α)`, the facet graph `C.facetGraph` has the members of `C` as
-vertices, two members `X` and `Y` adjacent when each has exactly one element outside the other.
-When all members have `d` elements (the facets of a pure simplicial complex of dimension `d - 1`),
-two facets are adjacent exactly when they share `d - 1` elements (a ridge), so the facet graph is
-the induced subgraph of the Johnson graph `J(|α|, d)` on `C`. It is also called the dual graph or
-the adjacency graph of the complex.
+For a family $`C` of type {forward_lean}`Finset (Finset α)`, the facet graph
+{forward}`Finset.facetGraph` of $`C` has the members of $`C` as vertices, two members $`X` and $`Y`
+adjacent when each has exactly one element outside the other. When all members have $`d` elements
+(the facets of a pure simplicial complex of dimension $`d - 1`), two facets are adjacent exactly
+when they share $`d - 1` elements (a ridge), so the facet graph is the induced subgraph of the
+Johnson graph $`J(|\alpha|, d)` on $`C`. It is also called the dual graph or the adjacency graph of
+the complex.
 
 ## Main definitions
 
-* `Finset.facetGraph C`: the facet graph of `C`.
-* `Finset.facetGraphEmbedding`: for a family of `k`-element sets, the inclusion of the facet graph
-  into the Johnson graph `TauCeti.johnsonGraph α k`, which preserves and reflects adjacency.
+* {forward}`Finset.facetGraph` $`C`: the facet graph of $`C`.
+* {forward}`Finset.facetGraphEmbedding`: for a family of $`k`-element sets, the inclusion of the
+  facet graph into the Johnson graph $`J(|\alpha|, k)`, which preserves and reflects
+  adjacency.
 
 ## Main statements
 
-* `Finset.facetGraph_adj_iff_of_card_eq`: two members with `d` elements are adjacent exactly when
-  they are distinct and share `d - 1` elements.
-* `Finset.sub_one_mul_facetGraph_dist_add_le_choose`: if all members of `C` are `d`-element
-  subsets of `V`, any two members `X`, `Y` satisfy `(d - 1) * dist X Y + d ≤ C(|V|, d - 1)`. No
-  connectivity is assumed: `SimpleGraph.dist` is `0` for members in different components.
+* {forward}`Finset.facetGraph_adj_iff_of_card_eq`: two members with $`d` elements are adjacent
+  exactly when they are distinct and share $`d - 1` elements.
+* {forward}`Finset.sub_one_mul_facetGraph_dist_add_le_choose`: if all members of $`C` are
+  $`d`-element subsets of $`V`, any two members $`X`, $`Y` satisfy
+  $`(d - 1) \cdot \operatorname{dist}(X, Y) + d \le C(|V|, d - 1)`. No connectivity is assumed:
+  {name}`SimpleGraph.dist` is $`0` for members in different components.
 
 ## References
 
@@ -48,27 +54,27 @@ namespace Finset
 
 variable {α : Type*} [DecidableEq α]
 
-/-- The facet graph of a family `C` of finite sets: two members are adjacent when each has
-exactly one element outside the other. For members of the same size `d`, this says that they
-share `d - 1` elements. -/
+/-- The facet graph of a family {lean}`C` of finite sets: two members are adjacent when each has
+exactly one element outside the other. For members of the same size $`d`, this says that they
+share $`d - 1` elements. -/
 def facetGraph (C : Finset (Finset α)) : SimpleGraph C where
   Adj X Y := #((X : Finset α) \ Y) = 1 ∧ #((Y : Finset α) \ X) = 1
   symm := ⟨fun _ _ h ↦ ⟨h.2, h.1⟩⟩
   loopless := ⟨fun X h ↦ by simp at h⟩
 
-/-- Two members of `C` are adjacent in the facet graph when each has exactly one element outside
-the other. -/
+/-- Two members of {lean}`C` are adjacent in the facet graph when each has exactly one element
+outside the other. -/
 @[simp, grind =]
 theorem facetGraph_adj {C : Finset (Finset α)} {X Y : C} :
     C.facetGraph.Adj X Y ↔ #((X : Finset α) \ Y) = 1 ∧ #((Y : Finset α) \ X) = 1 :=
   Iff.rfl
 
-/-- Adjacency in the facet graph is decidable when equality on `α` is. -/
+/-- Adjacency in the facet graph is decidable when equality on {lean}`α` is. -/
 instance (C : Finset (Finset α)) : DecidableRel C.facetGraph.Adj :=
   fun _ _ ↦ decidable_of_iff' _ facetGraph_adj
 
-/-- Two members of `C` with `d` elements are adjacent in the facet graph exactly when they are
-distinct and share `d - 1` elements. -/
+/-- Two members of {lean}`C` with {lean}`d` elements are adjacent in the facet graph exactly when
+they are distinct and share $`d - 1` elements. -/
 theorem facetGraph_adj_iff_of_card_eq {C : Finset (Finset α)} {d : ℕ} {X Y : C}
     (hX : #(X : Finset α) = d) (hY : #(Y : Finset α) = d) :
     C.facetGraph.Adj X Y ↔ X ≠ Y ∧ #((X : Finset α) ∩ Y) + 1 = d := by
@@ -77,8 +83,8 @@ theorem facetGraph_adj_iff_of_card_eq {C : Finset (Finset α)} {d : ℕ} {X Y : 
   rw [hXY, inter_self, hY] at h
   omega
 
-/-- For a family of `k`-element sets, the facet graph is the induced subgraph of the Johnson
-graph `J(|α|, k)` on the members: the inclusion preserves and reflects adjacency. -/
+/-- For a family of {lean}`k`-element sets, the facet graph is the induced subgraph of the Johnson
+graph $`J(|\alpha|, k)` on the members: the inclusion preserves and reflects adjacency. -/
 def facetGraphEmbedding {C : Finset (Finset α)} {k : ℕ} (hC : ∀ X ∈ C, #X = k) :
     C.facetGraph ↪g TauCeti.johnsonGraph α k where
   toEmbedding := Subtype.impEmbedding _ _ hC
@@ -86,15 +92,17 @@ def facetGraphEmbedding {C : Finset (Finset α)} {k : ℕ} (hC : ∀ X ∈ C, #X
     simp only [TauCeti.johnsonGraph_adj, ne_eq, Subtype.ext_iff, Subtype.impEmbedding_apply_coe,
       facetGraph_adj_iff_of_card_eq (hC X X.property) (hC Y Y.property)]
 
-/-- The image of a member `X` under `facetGraphEmbedding` has `X` as its underlying set. -/
+/-- The image of a member {lean}`X` under {name}`facetGraphEmbedding` has {lean}`X` as its
+underlying set. -/
 @[simp]
 theorem facetGraphEmbedding_apply {C : Finset (Finset α)} {k : ℕ} (hC : ∀ X ∈ C, #X = k)
     (X : C) : (facetGraphEmbedding hC X : Finset α) = X :=
   (rfl)
 
-/-- Along a shortest walk of length `ℓ` in the facet graph of a family of `d`-element sets, the
-facets have at least `(d - 1) * ℓ + d` distinct `(d - 1)`-element subsets, since consecutive
-facets share one of them and facets two or more steps apart share none. -/
+/-- Along a shortest walk of length $`\mathcal{l}` in the facet graph of a family of
+{lean}`d`-element sets, the facets have at least $`(d - 1) \cdot \mathcal{l} + d` distinct
+$`(d - 1)`-element subsets, since consecutive facets share one of them and facets two or more steps
+apart share none. -/
 private theorem sub_one_mul_length_add_le_card_biUnion {C : Finset (Finset α)} {d : ℕ}
     (hcard : ∀ X ∈ C, #X = d) {u v : C} (p : C.facetGraph.Walk u v)
     (hp : p.length = C.facetGraph.dist u v) :
@@ -149,10 +157,11 @@ private theorem sub_one_mul_length_add_le_card_biUnion {C : Finset (Finset α)} 
     rw [hP] at hcu
     omega
 
-/-- **The corridor bound.** If every member of `C` is a `d`-element subset of `V`, any two members
-`X` and `Y` satisfy `(d - 1) * dist X Y + d ≤ C(|V|, d - 1)` in the facet graph. No connectivity
-is assumed: for members in different components the distance is `0`, and the bound reads
-`d ≤ C(|V|, d - 1)`. -/
+/-- *The corridor bound.* If every member of {lean}`C` is a {lean}`d`-element subset of {lean}`V`,
+any two members {lean}`X` and {lean}`Y` satisfy
+$`(d - 1) \cdot \operatorname{dist}(X, Y) + d \le C(|V|, d - 1)` in the facet graph. No connectivity
+is assumed: for members in different components the distance is $`0`, and the bound reads
+$`d \le C(|V|, d - 1)`. -/
 theorem sub_one_mul_facetGraph_dist_add_le_choose {V : Finset α} {d : ℕ} {C : Finset (Finset α)}
     (hcard : ∀ X ∈ C, #X = d) (hV : ∀ X ∈ C, X ⊆ V) (X Y : C) :
     (d - 1) * C.facetGraph.dist X Y + d ≤ (#V).choose (d - 1) := by

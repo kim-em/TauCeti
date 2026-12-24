@@ -14,41 +14,46 @@ import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Instances.AddCircle.Real
 import Mathlib.Topology.Instances.ZMultiples
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological simple connectivity of a region implies combinatorial simple connectivity
 
-If the union `F(R) ⊆ ℝ²` of the closed triangles of the faces of a region `R` is simply connected
-in the sense of Mathlib's `IsSimplyConnected`, then `R` is simply connected in the combinatorial
-sense of `TauCeti.IsSimplyConnectedRegion`: it is nonempty and connected, and every integer edge
-cochain closed on `R` is exact on `R`. So Aggarwal's convention for domains, whose union of faces
-is required to be simply connected, gives regions to which the height-function and Kasteleyn
-theory of the combinatorial notion applies.
+If the union $`F(R) \subseteq \mathbb{R}^2` of the closed triangles of the faces of a region $`R` is
+simply connected in the sense of Mathlib's {name}`IsSimplyConnected`, then $`R` is simply connected
+in the combinatorial sense of {name}`TauCeti.IsSimplyConnectedRegion`: it is nonempty and connected,
+and every integer edge cochain closed on $`R` is exact on $`R`. So Aggarwal's convention for
+domains, whose union of faces is required to be simply connected, gives regions to which the
+height-function and Kasteleyn theory of the combinatorial notion applies.
 
 ## The argument
 
-Let `c` be a cochain closed on `R`. On the closed triangle of a face `f` with base vertex `(a, b)`
-the affine function `c(f.edge 0) (x − a) + c(f.edge 1) (y − b)` takes integer values at the vertices
-and, by closedness, increases by `c(e)` along every edge `e` of `f`. Modulo `ℤ` these affine
-functions glue to a continuous map `F(R) → ℝ/ℤ`, written down globally by interpolating `c` on the
-three edges leaving the lattice point `(⌊x⌋, ⌊y⌋)` (the private `cochainInterp`). This map lifts
-through the covering map `ℝ → ℝ/ℤ`, since `F(R)` is simply connected and locally path-connected
-(`IsCoveringMap.existsUnique_continuousMap_lifts`). On each triangle the lift differs from the
-affine function by a continuous integer-valued function, hence by a constant
-(`IsCoveringMap.constOn_of_comp`), so its values at the lattice vertices are integers forming a
-primitive of `c`. Connectedness of `R` follows from path-connectedness of `F(R)`
-(`TauCeti.isPathConnected_regionUnion_iff`).
+Let $`c` be a cochain closed on $`R`. On the closed triangle of a face $`f` with base vertex
+$`(a, b)` the affine function
+$`c(\operatorname{edge}_0(f))\,(x - a) + c(\operatorname{edge}_1(f))\,(y - b)` takes integer values
+at the vertices and, by closedness, increases by $`c(e)` along every edge $`e` of $`f`. Modulo
+$`\mathbb{Z}` these affine functions glue to a continuous map $`F(R) \to \mathbb{R}/\mathbb{Z}`,
+written down globally by interpolating $`c` on the three edges leaving the lattice point
+$`(\lfloor x\rfloor, \lfloor y\rfloor)` (the private {forward}`TauCeti.cochainInterp`). This map
+lifts through the covering map $`\mathbb{R} \to \mathbb{R}/\mathbb{Z}`, since $`F(R)` is simply
+connected and locally path-connected ({name}`IsCoveringMap.existsUnique_continuousMap_lifts`). On
+each triangle the lift differs from the affine function by a continuous integer-valued function,
+hence by a constant ({name}`IsCoveringMap.constOn_of_comp`), so its values at the lattice vertices
+are integers forming a primitive of $`c`. Connectedness of $`R` follows from path-connectedness of
+$`F(R)` ({name}`TauCeti.isPathConnected_regionUnion_iff`).
 
 ## Main statements
 
-* `TauCeti.IsSimplyConnectedRegion.of_isSimplyConnected_regionUnion`: a region whose union of
-  faces is simply connected is simply connected.
+* {forward}`TauCeti.IsSimplyConnectedRegion.of_isSimplyConnected_regionUnion`: a region whose union
+  of faces is simply connected is simply connected.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), Proposition 1.33 (the
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press (2002), Proposition 1.33 (the
   lifting criterion).
 -/
 
@@ -60,10 +65,12 @@ namespace TauCeti
 
 variable {c : TriEdge → ℤ} {R : Set TriFace}
 
-/-- The interpolation of a cochain `c` on the three edges leaving `v = (⌊x⌋, ⌊y⌋)`: with
-`s = x − ⌊x⌋` and `t = y − ⌊y⌋`, it is `c(v,1) (s − t) + c(v,3) t` on the half-open white triangle
-`t ≤ s` and `c(v,3) s + c(v,2) (t − s)` on the black one. It is discontinuous in general; modulo
-`ℤ` it is continuous on the union of the faces of every region on which `c` is closed. -/
+/-- The interpolation of a cochain {lean}`c` on the three edges leaving
+$`v = (\lfloor x\rfloor, \lfloor y\rfloor)`: with $`s = x - \lfloor x\rfloor` and
+$`t = y - \lfloor y\rfloor`, it is $`c(v,1) (s - t) + c(v,3) t` on the half-open white triangle
+$`t \le s` and $`c(v,3) s + c(v,2) (t - s)` on the black one. It is discontinuous in general; modulo
+$`\mathbb{Z}` it is continuous on the union of the faces of every region on which {lean}`c` is
+closed. -/
 private noncomputable def cochainInterp (c : TriEdge → ℤ) (p : ℝ × ℝ) : ℝ :=
   if p.2 - ⌊p.2⌋ ≤ p.1 - ⌊p.1⌋ then
     c ⟨(⌊p.1⌋, ⌊p.2⌋), 0⟩ * ((p.1 - ⌊p.1⌋) - (p.2 - ⌊p.2⌋)) +
@@ -72,12 +79,13 @@ private noncomputable def cochainInterp (c : TriEdge → ℤ) (p : ℝ × ℝ) :
     c ⟨(⌊p.1⌋, ⌊p.2⌋), 2⟩ * (p.1 - ⌊p.1⌋) +
       c ⟨(⌊p.1⌋, ⌊p.2⌋), 1⟩ * ((p.2 - ⌊p.2⌋) - (p.1 - ⌊p.1⌋))
 
-/-- The affine function on the triangle of a face `f` with base vertex `(a, b)`, vanishing at
-`(a, b)`, with slopes `c(f.edge 0)` along `e₁` and `c(f.edge 1)` along `e₂`. -/
+/-- The affine function on the triangle of a face {lean}`f` with base vertex $`(a, b)`, vanishing at
+$`(a, b)`, with slopes {lean}`c (f.edge 0)` along $`e_1` and {lean}`c (f.edge 1)` along $`e_2`. -/
 private def faceAffine (c : TriEdge → ℤ) (f : TriFace) (p : ℝ × ℝ) : ℝ :=
   c (f.edge 0) * (p.1 - f.v.1) + c (f.edge 1) * (p.2 - f.v.2)
 
-/-- `cochainInterp` computed from the integer parts `m = ⌊x⌋` and `n = ⌊y⌋`. -/
+/-- {name}`cochainInterp` computed from the integer parts $`m = \lfloor x\rfloor` and
+$`n = \lfloor y\rfloor`. -/
 private theorem cochainInterp_of_floor {x y : ℝ} {m n : ℤ} (hm : ⌊x⌋ = m) (hn : ⌊y⌋ = n) :
     cochainInterp c (x, y) =
       if y - n ≤ x - m then c ⟨(m, n), 0⟩ * ((x - m) - (y - n)) + c ⟨(m, n), 2⟩ * (y - n)
@@ -96,8 +104,8 @@ private theorem continuous_faceAffine (c : TriEdge → ℤ) (f : TriFace) :
   unfold faceAffine
   fun_prop
 
-/-- Along every edge of a face on which `c` is closed, `faceAffine` increases by the value of `c`
-on that edge. -/
+/-- Along every edge of a face on which {lean}`c` is closed, {name}`faceAffine` increases by the
+value of {lean}`c` on that edge. -/
 private theorem faceAffine_target_sub_v {f : TriFace}
     (hc : c (f.edge 0) + c (f.edge 1) = c (f.edge 2)) {e : TriEdge} (he : e ∈ f.edges) :
     faceAffine c f (latticeToReal e.target) - faceAffine c f (latticeToReal e.v) = c e := by
@@ -112,8 +120,8 @@ private theorem faceAffine_target_sub_v {f : TriFace}
     simp [faceAffine] at hc' ⊢ <;>
     linear_combination hc'
 
-/-- On the triangle of a white face on which `c` is closed, `cochainInterp c` differs from
-`faceAffine c f` by an integer. -/
+/-- On the triangle of a white face on which {lean}`c` is closed, {lean}`cochainInterp c` differs
+from {name}`faceAffine` applied to {lean}`c` and the face $`f` by an integer. -/
 private theorem exists_cochainInterp_eq_white {a b : ℤ}
     (hc : c ⟨(a, b), 0⟩ + c ⟨(a + 1, b), 1⟩ = c ⟨(a, b), 2⟩) {x y : ℝ}
     (hp : (x, y) ∈ (⟨(a, b), true⟩ : TriFace).triangle) :
@@ -148,8 +156,8 @@ private theorem exists_cochainInterp_eq_white {a b : ℤ}
     rw [cochainInterp_of_floor (m := a + 1) (n := b + 1) (by simp) (by simp)]
     exact ⟨-(c ⟨(a, b), 0⟩ + c ⟨(a + 1, b), 1⟩), by push_cast; simp⟩
 
-/-- On the triangle of a black face on which `c` is closed, `cochainInterp c` differs from
-`faceAffine c f` by an integer. -/
+/-- On the triangle of a black face on which {lean}`c` is closed, {lean}`cochainInterp c` differs
+from {name}`faceAffine` applied to {lean}`c` and the face $`f` by an integer. -/
 private theorem exists_cochainInterp_eq_black {a b : ℤ}
     (hc : c ⟨(a, b + 1), 0⟩ + c ⟨(a, b), 1⟩ = c ⟨(a, b), 2⟩) {x y : ℝ}
     (hp : (x, y) ∈ (⟨(a, b), false⟩ : TriFace).triangle) :
@@ -184,8 +192,8 @@ private theorem exists_cochainInterp_eq_black {a b : ℤ}
     rw [cochainInterp_of_floor (m := a + 1) (n := b + 1) (by simp) (by simp)]
     exact ⟨-(c ⟨(a, b + 1), 0⟩ + c ⟨(a, b), 1⟩), by push_cast; simp⟩
 
-/-- On the triangle of a face on which `c` is closed, `cochainInterp c` differs from the affine
-function `faceAffine c f` by an integer. -/
+/-- On the triangle of a face on which {lean}`c` is closed, {lean}`cochainInterp c` differs from the
+affine function {lean}`faceAffine c f` by an integer. -/
 private theorem exists_cochainInterp_eq {f : TriFace}
     (hc : c (f.edge 0) + c (f.edge 1) = c (f.edge 2)) {p : ℝ × ℝ} (hp : p ∈ f.triangle) :
     ∃ k : ℤ, cochainInterp c p = faceAffine c f p + k := by
@@ -197,8 +205,8 @@ private theorem exists_cochainInterp_eq {f : TriFace}
   · simp only [TriFace.edge_mk_true, Fin.isValue] at hc
     exact exists_cochainInterp_eq_white (by simpa using hc) hp
 
-/-- Modulo `ℤ`, `cochainInterp c` agrees on the triangle of a face on which `c` is closed with the
-affine function `faceAffine c f`. -/
+/-- Modulo $`\mathbb{Z}`, {lean}`cochainInterp c` agrees on the triangle of a face on which
+{lean}`c` is closed with the affine function {lean}`faceAffine c f`. -/
 private theorem coe_cochainInterp_eq {f : TriFace}
     (hc : c (f.edge 0) + c (f.edge 1) = c (f.edge 2)) {p : ℝ × ℝ} (hp : p ∈ f.triangle) :
     (cochainInterp c p : UnitAddCircle) = faceAffine c f p := by
@@ -206,8 +214,8 @@ private theorem coe_cochainInterp_eq {f : TriFace}
   rw [hk, AddCircle.coe_add, (AddCircle.coe_eq_zero_iff (1 : ℝ) (x := k)).2 ⟨k, by simp⟩,
     add_zero]
 
-/-- Modulo `ℤ`, the interpolation of a cochain closed on `R` is continuous on the union of the
-faces of `R`: on each triangle it agrees with an affine function. -/
+/-- Modulo $`\mathbb{Z}`, the interpolation of a cochain closed on {lean}`R` is continuous on the
+union of the faces of {lean}`R`: on each triangle it agrees with an affine function. -/
 private theorem continuousOn_cochainInterp (hc : IsClosedCochainOn R c) :
     ContinuousOn (fun p => (cochainInterp c p : UnitAddCircle)) (regionUnion R) := by
   rw [regionUnion_def, biUnion_eq_iUnion]
@@ -219,9 +227,9 @@ private theorem continuousOn_cochainInterp (hc : IsClosedCochainOn R c) :
   exact hA.continuousOn.congr fun p hp =>
     coe_cochainInterp_eq (isClosedCochainOn_def.1 hc f.val f.property) hp
 
-/-- **Lifting.** If the union of the faces of `R` is simply connected and `c` is closed on `R`,
-the interpolation of `c` modulo `ℤ` lifts, on the union of the faces, to a real function
-continuous there. -/
+/-- *Lifting.* If the union of the faces of {lean}`R` is simply connected and {lean}`c` is closed on
+{lean}`R`, the interpolation of {lean}`c` modulo $`\mathbb{Z}` lifts, on the union of the faces, to
+a real function continuous there. -/
 private theorem exists_lift_cochainInterp (hR : IsSimplyConnected (regionUnion R))
     (hc : IsClosedCochainOn R c) :
     ∃ ψ : ℝ × ℝ → ℝ, ContinuousOn ψ (regionUnion R) ∧
@@ -240,9 +248,10 @@ private theorem exists_lift_cochainInterp (hR : IsSimplyConnected (regionUnion R
     simp [p.property]
   · simpa [hp, φ] using congrFun hΨ ⟨p, hp⟩
 
-/-- **Topological simple connectivity implies combinatorial simple connectivity.** If the union
-`F(R) ⊆ ℝ²` of the closed triangles of the faces of `R` is simply connected, then `R` is nonempty
-and connected, and every integer edge cochain closed on `R` is exact on `R`. -/
+/-- *Topological simple connectivity implies combinatorial simple connectivity.* If the union
+$`F(R) \subseteq \mathbb{R}^2` of the closed triangles of the faces of {lean}`R` is simply
+connected, then {lean}`R` is nonempty and connected, and every integer edge cochain closed on
+{lean}`R` is exact on {lean}`R`. -/
 theorem IsSimplyConnectedRegion.of_isSimplyConnected_regionUnion
     (hR : IsSimplyConnected (regionUnion R)) : IsSimplyConnectedRegion R := by
   obtain ⟨hne, hconn⟩ := isPathConnected_regionUnion_iff.1 hR.isPathConnected

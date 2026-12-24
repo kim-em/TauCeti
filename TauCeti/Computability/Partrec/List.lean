@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Computability.Partrec
 
+set_option doc.verso true
+
 /-!
 # Computable list operations
 
 Mathlib proves that folding, mapping and flat-mapping over lists are primitive recursive
-(`Primrec.list_foldl`, `Primrec.list_map`, `Primrec.list_flatMap`), but for computable functions
-it provides only a few fixed list operations. This file proves the computable counterparts: a left
-fold with a computable step is computable, and so are mapping a computable function over a
-computably given list and concatenating the images of a computable list-valued function. The
-statements have the same shape as the primitive recursive ones, uniformly in a parameter.
+({name}`Primrec.list_foldl`, {name}`Primrec.list_map`, {name}`Primrec.list_flatMap`), but for
+computable functions it provides only a few fixed list operations. This file proves the computable
+counterparts: a left fold with a computable step is computable, and so are mapping a computable
+function over a computably given list and concatenating the images of a computable list-valued
+function. The statements have the same shape as the primitive recursive ones, uniformly in a
+parameter.
 -/
 
 public section

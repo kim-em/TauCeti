@@ -19,72 +19,77 @@ import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Cycle
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.Spectrum.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral determination and spectral recognition
 
-A finite graph `G` is determined by its adjacency spectrum when every graph with the same
-adjacency spectrum is isomorphic to `G`; likewise for the Laplacian and the signless Laplacian
-spectrum. Graphs on `Fin n` represent all graphs of order `n`, so the definitions quantify over
-graphs on `Fin (Fintype.card V)`. Each predicate is invariant under isomorphism.
+A finite graph $`G` is determined by its adjacency spectrum when every graph with the same adjacency
+spectrum is isomorphic to $`G`; likewise for the Laplacian and the signless Laplacian spectrum.
+Graphs on {forward_lean}`Fin n` represent all graphs of order $`n`, so the definitions quantify over
+graphs on $`\operatorname{Fin}(|V|)`. Each predicate is invariant under isomorphism.
 
-A property of graphs is recognized by a spectrum when every graph with the same spectrum as a
-graph with the property has it. The adjacency spectrum recognizes the number of edges, since
-`∑ θᵢ² = 2m`, and each of the three spectra recognizes `k`-regularity: the adjacency spectrum
-through `n θ₁ = 2m` for regular graphs, the Laplacian and signless Laplacian spectra through
-`∑ dᵥ = 2m` and `∑ dᵥ² = ∑ νᵢ² - 2m`, since equal degrees are the equality case of
-`(∑ dᵥ)² ≤ n ∑ dᵥ²`. The adjacency spectrum also recognizes bipartiteness, through the symmetry
-of the spectrum about `0`, and, among regular graphs, the number of connected components, which
-is the multiplicity of the degree as an eigenvalue.
+A property of graphs is recognized by a spectrum when every graph with the same spectrum as a graph
+with the property has it. The adjacency spectrum recognizes the number of edges, since
+$`\sum \theta_i^2 = 2m`, and each of the three spectra recognizes $`k`-regularity: the adjacency
+spectrum through $`n \theta_1 = 2m` for regular graphs, the Laplacian and signless Laplacian spectra
+through $`\sum d_v = 2m` and $`\sum d_v^2 = \sum \nu_i^2 - 2m`, since equal degrees are the equality
+case of $`(\sum d_v)^2 \le n \sum d_v^2`. The adjacency spectrum also recognizes bipartiteness,
+through the symmetry of the spectrum about $`0`, and, among regular graphs, the number of connected
+components, which is the multiplicity of the degree as an eigenvalue.
 
-These recognize the complete graphs `Kₙ`, the regular complete bipartite graphs `K_{m,m}` and the
-cycles `Cₙ` from their adjacency spectra. A graph cospectral with `Kₙ` has `n(n - 1)/2` edges,
-so it is complete. One cospectral with `K_{m,m}` is `m`-regular and bipartite on `2m` vertices,
-so it is `K_{m,m}`. One cospectral with `Cₙ` is `2`-regular and connected, so it is a cycle
-through all `n` vertices.
+These recognize the complete graphs $`K_n`, the regular complete bipartite graphs $`K_{m,m}` and the
+cycles $`C_n` from their adjacency spectra. A graph cospectral with $`K_n` has $`n(n - 1)/2` edges,
+so it is complete. One cospectral with $`K_{m,m}` is $`m`-regular and bipartite on $`2m` vertices,
+so it is $`K_{m,m}`. One cospectral with $`C_n` is $`2`-regular and connected, so it is a cycle
+through all $`n` vertices.
 
 ## Main definitions
 
-* `SimpleGraph.IsDeterminedByAdjSpectrum`, `SimpleGraph.IsDeterminedByLapSpectrum`,
-  `SimpleGraph.IsDeterminedBySignlessLapSpectrum`: `G` is determined by the spectrum of its
-  adjacency matrix, Laplacian or signless Laplacian.
+* {forward}`SimpleGraph.IsDeterminedByAdjSpectrum`,
+  {forward}`SimpleGraph.IsDeterminedByLapSpectrum`,
+  {forward}`SimpleGraph.IsDeterminedBySignlessLapSpectrum`: $`G` is determined by the spectrum of
+  its adjacency matrix, Laplacian or signless Laplacian.
 
 ## Main results
 
-* `SimpleGraph.IsDeterminedByAdjSpectrum.nonempty_iso` and its Laplacian and signless Laplacian
-  analogues: apply spectral determination to a graph on any finite vertex type.
-* `SimpleGraph.Iso.isDeterminedByAdjSpectrum_iff` and its Laplacian and signless Laplacian
+* {forward}`SimpleGraph.IsDeterminedByAdjSpectrum.nonempty_iso` and its Laplacian and signless
+  Laplacian analogues: apply spectral determination to a graph on any finite vertex type.
+* {forward}`SimpleGraph.Iso.isDeterminedByAdjSpectrum_iff` and its Laplacian and signless Laplacian
   analogues: the predicates are invariant under isomorphism.
-* `SimpleGraph.card_edgeFinset_eq_of_adjSpectrum_eq` and its Laplacian and signless Laplacian
-  analogues: each spectrum determines the number of edges.
-* `SimpleGraph.IsRegularOfDegree.of_sum_degree_sq_eq`: a graph with as many vertices and edges
-  as a `k`-regular graph and the same sum of squared degrees is `k`-regular.
-* `SimpleGraph.IsRegularOfDegree.of_spectrum_eq`: each of the three spectra recognizes
-  `k`-regularity.
-* `SimpleGraph.IsRegularOfDegree.adjSpectrum_compl_eq_of_adjSpectrum_eq`: graphs with the same
-  adjacency spectrum as a regular graph have complements with the same adjacency spectrum.
-* `SimpleGraph.IsRegularOfDegree.isDeterminedBySpectrum_iff`: for a regular graph the three
+* {forward}`SimpleGraph.card_edgeFinset_eq_of_adjSpectrum_eq` and its Laplacian and signless
+  Laplacian analogues: each spectrum determines the number of edges.
+* {forward}`SimpleGraph.IsRegularOfDegree.of_sum_degree_sq_eq`: a graph with as many vertices and
+  edges as a $`k`-regular graph and the same sum of squared degrees is $`k`-regular.
+* {forward}`SimpleGraph.IsRegularOfDegree.of_spectrum_eq`: each of the three spectra recognizes
+  $`k`-regularity.
+* {forward}`SimpleGraph.IsRegularOfDegree.adjSpectrum_compl_eq_of_adjSpectrum_eq`: graphs with the
+  same adjacency spectrum as a regular graph have complements with the same adjacency spectrum.
+* {forward}`SimpleGraph.IsRegularOfDegree.isDeterminedBySpectrum_iff`: for a regular graph the three
   spectral determinations agree, and agree for the complement
-  (`SimpleGraph.IsRegularOfDegree.isDeterminedByLapSpectrum_iff`,
-  `SimpleGraph.IsRegularOfDegree.isDeterminedBySignlessLapSpectrum_iff`,
-  `SimpleGraph.IsRegularOfDegree.isDeterminedByAdjSpectrum_compl_iff`).
-* `SimpleGraph.IsBipartite.of_adjSpectrum_eq`: the adjacency spectrum recognizes bipartiteness.
-* `SimpleGraph.IsRegularOfDegree.card_connectedComponent_eq_of_adjSpectrum_eq`,
-  `SimpleGraph.IsRegularOfDegree.connected_of_adjSpectrum_eq`: for regular graphs the adjacency
-  spectrum recognizes the number of connected components, hence connectedness.
-* `SimpleGraph.isDeterminedByAdjSpectrum_top`,
-  `SimpleGraph.isDeterminedByAdjSpectrum_completeBipartiteGraph`,
-  `SimpleGraph.isDeterminedByAdjSpectrum_cycleGraph`: `Kₙ`, `K_{m,m}` and `Cₙ` are determined by
-  their adjacency spectra.
+  ({forward}`SimpleGraph.IsRegularOfDegree.isDeterminedByLapSpectrum_iff`,
+  {forward}`SimpleGraph.IsRegularOfDegree.isDeterminedBySignlessLapSpectrum_iff`,
+  {forward}`SimpleGraph.IsRegularOfDegree.isDeterminedByAdjSpectrum_compl_iff`).
+* {forward}`SimpleGraph.IsBipartite.of_adjSpectrum_eq`: the adjacency spectrum recognizes
+  bipartiteness.
+* {forward}`SimpleGraph.IsRegularOfDegree.card_connectedComponent_eq_of_adjSpectrum_eq`,
+  {forward}`SimpleGraph.IsRegularOfDegree.connected_of_adjSpectrum_eq`: for regular graphs the
+  adjacency spectrum recognizes the number of connected components, hence connectedness.
+* {forward}`SimpleGraph.isDeterminedByAdjSpectrum_top`,
+  {forward}`SimpleGraph.isDeterminedByAdjSpectrum_completeBipartiteGraph`,
+  {forward}`SimpleGraph.isDeterminedByAdjSpectrum_cycleGraph`: $`K_n`, $`K_{m,m}` and $`C_n` are
+  determined by their adjacency spectra.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 14.4.1, p. 206, Corollary 14.4.2, p. 207, Lemma 14.4.3, p. 207, and
   Proposition 14.4.4, p. 208.
 
 The definitions, and the recognition of the number of edges and of regularity, are adapted from
-`ASGT/LineSystemsAndSwitching/SpectralDetermination.lean` of the project `lean-ASGT`
+the file ASGT/LineSystemsAndSwitching/SpectralDetermination.lean of the project lean-ASGT
 (https://github.com/bjbraams/lean-ASGT).
 -/
 
@@ -100,38 +105,39 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 
 /-! ### Graphs determined by their spectrum -/
 
-/-- `G` is **determined by its adjacency spectrum**: every graph on `Fin n`, `n = |V|`, with the
-same adjacency spectrum is isomorphic to `G`. Graphs on `Fin n` represent all finite graphs of
-order `n`. -/
+/-- {lean}`G` is *determined by its adjacency spectrum*: every graph on {forward_lean}`Fin n`,
+$`n = |V|`, with the same adjacency spectrum is isomorphic to {lean}`G`. Graphs on
+{forward_lean}`Fin n` represent all finite graphs of order $`n`. -/
 def IsDeterminedByAdjSpectrum : Prop :=
   ∀ (H : SimpleGraph (Fin (Fintype.card V))) [DecidableRel H.Adj],
     H.adjSpectrum = G.adjSpectrum → Nonempty (H ≃g G)
 
-/-- `G` is **determined by its Laplacian spectrum**: every graph on `Fin n`, `n = |V|`, with the
-same Laplacian spectrum is isomorphic to `G`. -/
+/-- {lean}`G` is *determined by its Laplacian spectrum*: every graph on {forward_lean}`Fin n`,
+$`n = |V|`, with the same Laplacian spectrum is isomorphic to {lean}`G`. -/
 def IsDeterminedByLapSpectrum : Prop :=
   ∀ (H : SimpleGraph (Fin (Fintype.card V))) [DecidableRel H.Adj],
     H.lapSpectrum = G.lapSpectrum → Nonempty (H ≃g G)
 
-/-- `G` is **determined by its signless Laplacian spectrum**: every graph on `Fin n`, `n = |V|`,
-with the same signless Laplacian spectrum is isomorphic to `G`. -/
+/-- {lean}`G` is *determined by its signless Laplacian spectrum*: every graph on
+{forward_lean}`Fin n`, $`n = |V|`, with the same signless Laplacian spectrum is isomorphic to
+{lean}`G`. -/
 def IsDeterminedBySignlessLapSpectrum : Prop :=
   ∀ (H : SimpleGraph (Fin (Fintype.card V))) [DecidableRel H.Adj],
     H.signlessLapSpectrum = G.signlessLapSpectrum → Nonempty (H ≃g G)
 
-/-- Unfolds `IsDeterminedByAdjSpectrum`. -/
+/-- Unfolds {name}`IsDeterminedByAdjSpectrum`. -/
 theorem isDeterminedByAdjSpectrum_iff :
     G.IsDeterminedByAdjSpectrum ↔ ∀ (H : SimpleGraph (Fin (Fintype.card V))) [DecidableRel H.Adj],
       H.adjSpectrum = G.adjSpectrum → Nonempty (H ≃g G) :=
   Iff.rfl
 
-/-- Unfolds `IsDeterminedByLapSpectrum`. -/
+/-- Unfolds {name}`IsDeterminedByLapSpectrum`. -/
 theorem isDeterminedByLapSpectrum_iff :
     G.IsDeterminedByLapSpectrum ↔ ∀ (H : SimpleGraph (Fin (Fintype.card V))) [DecidableRel H.Adj],
       H.lapSpectrum = G.lapSpectrum → Nonempty (H ≃g G) :=
   Iff.rfl
 
-/-- Unfolds `IsDeterminedBySignlessLapSpectrum`. -/
+/-- Unfolds {name}`IsDeterminedBySignlessLapSpectrum`. -/
 theorem isDeterminedBySignlessLapSpectrum_iff :
     G.IsDeterminedBySignlessLapSpectrum ↔
       ∀ (H : SimpleGraph (Fin (Fintype.card V))) [DecidableRel H.Adj],
@@ -217,21 +223,21 @@ theorem Iso.isDeterminedBySignlessLapSpectrum_iff (e : G ≃g H) :
 
 /-! ### Spectral recognition -/
 
-/-- **The adjacency spectrum determines the number of edges**, since `∑ θᵢ² = 2m`. -/
+/-- *The adjacency spectrum determines the number of edges*, since $`\sum \theta_i^2 = 2m`. -/
 theorem card_edgeFinset_eq_of_adjSpectrum_eq (h : G.adjSpectrum = H.adjSpectrum) :
     #G.edgeFinset = #H.edgeFinset := by
   have hG := G.sum_map_sq_adjSpectrum
   rw [h, H.sum_map_sq_adjSpectrum] at hG
   exact_mod_cast (mul_left_cancel₀ two_ne_zero hG).symm
 
-/-- The Laplacian spectrum determines the number of edges, since `∑ νᵢ = 2m`. -/
+/-- The Laplacian spectrum determines the number of edges, since $`\sum \nu_i = 2m`. -/
 theorem card_edgeFinset_eq_of_lapSpectrum_eq (h : G.lapSpectrum = H.lapSpectrum) :
     #G.edgeFinset = #H.edgeFinset := by
   have he := congrArg Multiset.sum h
   rw [sum_lapSpectrum, sum_lapSpectrum] at he
   exact_mod_cast mul_left_cancel₀ two_ne_zero he
 
-/-- The signless Laplacian spectrum determines the number of edges, since `∑ qᵢ = 2m`. -/
+/-- The signless Laplacian spectrum determines the number of edges, since $`\sum q_i = 2m`. -/
 theorem card_edgeFinset_eq_of_signlessLapSpectrum_eq
     (h : G.signlessLapSpectrum = H.signlessLapSpectrum) :
     #G.edgeFinset = #H.edgeFinset := by
@@ -240,8 +246,10 @@ theorem card_edgeFinset_eq_of_signlessLapSpectrum_eq
   exact_mod_cast mul_left_cancel₀ two_ne_zero he
 
 omit [DecidableEq V] [DecidableEq W] in
-/-- A graph with as many vertices and edges as a `k`-regular graph, and the same sum of squared
-degrees, is `k`-regular: equal degrees are the equality case of `(∑ dᵥ)² ≤ n ∑ dᵥ²`. -/
+/-- A graph with as many vertices and edges as a {lean}`k`-regular graph, and the same sum of
+squared degrees, is {lean}`k`-regular: equal degrees are the equality case of
+$`(\sum d_v)^2 \le n \sum d_v^2`.
+-/
 theorem IsRegularOfDegree.of_sum_degree_sq_eq {k : ℕ} (hG : G.IsRegularOfDegree k)
     (hc : Fintype.card V = Fintype.card W) (hE : #G.edgeFinset = #H.edgeFinset)
     (hsq : ∑ v, (G.degree v : ℝ) ^ 2 = ∑ w, (H.degree w : ℝ) ^ 2) : H.IsRegularOfDegree k := by
@@ -263,8 +271,8 @@ theorem IsRegularOfDegree.of_sum_degree_sq_eq {k : ℕ} (hG : G.IsRegularOfDegre
   intro w
   exact_mod_cast sub_eq_zero.1 ((Finset.sum_sq_eq_zero_iff _ _).1 h0 w (mem_univ w))
 
-/-- **The adjacency spectrum recognizes `k`-regularity**: a graph with the same adjacency spectrum
-as a `k`-regular graph is `k`-regular. -/
+/-- *The adjacency spectrum recognizes {lean}`k`-regularity*: a graph with the same adjacency
+spectrum as a {lean}`k`-regular graph is {lean}`k`-regular. -/
 theorem IsRegularOfDegree.of_adjSpectrum_eq {k : ℕ} (hG : G.IsRegularOfDegree k)
     (h : G.adjSpectrum = H.adjSpectrum) : H.IsRegularOfDegree k := by
   have hc : Fintype.card V = Fintype.card W := by
@@ -281,8 +289,9 @@ theorem IsRegularOfDegree.of_adjSpectrum_eq {k : ℕ} (hG : G.IsRegularOfDegree 
     have hdk : (d : ℝ) = k := hd.largestEigenvalue_eq.symm.trans hθ
     exact Nat.cast_injective hdk ▸ hd
 
-/-- **The Laplacian spectrum recognizes `k`-regularity**: it gives the number of vertices, the
-number of edges (`∑ νᵢ = 2m`) and the sum of squared degrees (`∑ νᵢ² = ∑ᵥ dᵥ² + 2m`). -/
+/-- *The Laplacian spectrum recognizes {lean}`k`-regularity*: it gives the number of vertices, the
+number of edges ($`\sum \nu_i = 2m`) and the sum of squared degrees
+($`\sum \nu_i^2 = \sum_v d_v^2 + 2m`). -/
 theorem IsRegularOfDegree.of_lapSpectrum_eq {k : ℕ} (hG : G.IsRegularOfDegree k)
     (h : G.lapSpectrum = H.lapSpectrum) : H.IsRegularOfDegree k := by
   have hE := card_edgeFinset_eq_of_lapSpectrum_eq h
@@ -290,9 +299,9 @@ theorem IsRegularOfDegree.of_lapSpectrum_eq {k : ℕ} (hG : G.IsRegularOfDegree 
   simp only [sum_map_sq_lapSpectrum, hE] at hsq
   exact hG.of_sum_degree_sq_eq (by simpa using congrArg Multiset.card h) hE (add_right_cancel hsq)
 
-/-- **The signless Laplacian spectrum recognizes `k`-regularity**: it gives the number of
-vertices, the number of edges (`∑ qᵢ = 2m`) and the sum of squared degrees
-(`∑ qᵢ² = ∑ᵥ dᵥ² + 2m`). -/
+/-- *The signless Laplacian spectrum recognizes {lean}`k`-regularity*: it gives the number of
+vertices, the number of edges ($`\sum q_i = 2m`) and the sum of squared degrees
+($`\sum q_i^2 = \sum_v d_v^2 + 2m`). -/
 theorem IsRegularOfDegree.of_signlessLapSpectrum_eq {k : ℕ} (hG : G.IsRegularOfDegree k)
     (h : G.signlessLapSpectrum = H.signlessLapSpectrum) : H.IsRegularOfDegree k := by
   have hE := card_edgeFinset_eq_of_signlessLapSpectrum_eq h
@@ -300,15 +309,15 @@ theorem IsRegularOfDegree.of_signlessLapSpectrum_eq {k : ℕ} (hG : G.IsRegularO
   simp only [sum_map_sq_signlessLapSpectrum, hE] at hsq
   exact hG.of_sum_degree_sq_eq (by simpa using congrArg Multiset.card h) hE (add_right_cancel hsq)
 
-/-- **Each of the three spectra recognizes `k`-regularity**: a graph with the same adjacency,
-Laplacian or signless Laplacian spectrum as a `k`-regular graph is `k`-regular. -/
+/-- *Each of the three spectra recognizes {lean}`k`-regularity*: a graph with the same adjacency,
+Laplacian or signless Laplacian spectrum as a {lean}`k`-regular graph is {lean}`k`-regular. -/
 theorem IsRegularOfDegree.of_spectrum_eq {k : ℕ} (hG : G.IsRegularOfDegree k) :
     (G.adjSpectrum = H.adjSpectrum → H.IsRegularOfDegree k) ∧
       (G.lapSpectrum = H.lapSpectrum → H.IsRegularOfDegree k) ∧
       (G.signlessLapSpectrum = H.signlessLapSpectrum → H.IsRegularOfDegree k) :=
   ⟨hG.of_adjSpectrum_eq, hG.of_lapSpectrum_eq, hG.of_signlessLapSpectrum_eq⟩
 
-/-- **The adjacency spectrum recognizes bipartiteness**: a graph with the same adjacency spectrum
+/-- *The adjacency spectrum recognizes bipartiteness*: a graph with the same adjacency spectrum
 as a bipartite graph is bipartite. -/
 theorem IsBipartite.of_adjSpectrum_eq (hG : G.IsBipartite) (h : G.adjSpectrum = H.adjSpectrum) :
     H.IsBipartite := by
@@ -319,9 +328,9 @@ theorem IsBipartite.of_adjSpectrum_eq (hG : G.IsBipartite) (h : G.adjSpectrum = 
 
 /-! ### Regular graphs -/
 
-/-- If a `k`-regular graph and another finite graph have the same adjacency spectrum, so do their
-complements: the second graph is `k`-regular as well, and the spectrum of the complement of a
-regular graph is determined by its degree and its spectrum. -/
+/-- If a {lean}`k`-regular graph and another finite graph have the same adjacency spectrum, so do
+their complements: the second graph is {lean}`k`-regular as well, and the spectrum of the complement
+of a regular graph is determined by its degree and its spectrum. -/
 theorem IsRegularOfDegree.adjSpectrum_compl_eq_of_adjSpectrum_eq {k : ℕ}
     (hG : G.IsRegularOfDegree k) (h : G.adjSpectrum = H.adjSpectrum) :
     Gᶜ.adjSpectrum = Hᶜ.adjSpectrum := by
@@ -336,7 +345,7 @@ theorem IsRegularOfDegree.adjSpectrum_compl_eq_of_adjSpectrum_eq {k : ℕ}
     rw [hG.adjSpectrum_compl, (hG.of_adjSpectrum_eq h).adjSpectrum_compl, h, hc]
 
 /-- A regular graph is determined by its Laplacian spectrum exactly when it is determined by its
-adjacency spectrum, since `L = kI - A`. -/
+adjacency spectrum, since $`L = kI - A`. -/
 theorem IsRegularOfDegree.isDeterminedByLapSpectrum_iff {k : ℕ} (hG : G.IsRegularOfDegree k) :
     G.IsDeterminedByLapSpectrum ↔ G.IsDeterminedByAdjSpectrum := by
   refine ⟨fun h K _ hK ↦ h K ?_, fun h K _ hK ↦ h K ?_⟩
@@ -347,7 +356,7 @@ theorem IsRegularOfDegree.isDeterminedByLapSpectrum_iff {k : ℕ} (hG : G.IsRegu
     exact Multiset.map_injective sub_right_injective hK
 
 /-- A regular graph is determined by its signless Laplacian spectrum exactly when it is
-determined by its adjacency spectrum, since `Q = kI + A`. -/
+determined by its adjacency spectrum, since $`Q = kI + A`. -/
 theorem IsRegularOfDegree.isDeterminedBySignlessLapSpectrum_iff {k : ℕ}
     (hG : G.IsRegularOfDegree k) :
     G.IsDeterminedBySignlessLapSpectrum ↔ G.IsDeterminedByAdjSpectrum := by
@@ -370,8 +379,8 @@ theorem IsRegularOfDegree.isDeterminedByAdjSpectrum_compl_iff {k : ℕ}
       h Kᶜ (hGG.symm.trans (hG.compl.adjSpectrum_compl_eq_of_adjSpectrum_eq hK.symm)).symm
     simpa only [compl_compl] using (⟨e.compl⟩ : Nonempty (Kᶜᶜ ≃g Gᶜ))
 
-/-- **For regular graphs the three spectral determinations agree, and agree for the
-complement** (Brouwer–Haemers, Corollary 14.4.2). A regular graph is determined by its Laplacian
+/-- *For regular graphs the three spectral determinations agree, and agree for the
+complement* (Brouwer–Haemers, Corollary 14.4.2). A regular graph is determined by its Laplacian
 spectrum, or by its signless Laplacian spectrum, exactly when it is determined by its adjacency
 spectrum, and its complement is determined by its adjacency spectrum exactly when it is. -/
 theorem IsRegularOfDegree.isDeterminedBySpectrum_iff {k : ℕ} (hG : G.IsRegularOfDegree k) :
@@ -381,8 +390,8 @@ theorem IsRegularOfDegree.isDeterminedBySpectrum_iff {k : ℕ} (hG : G.IsRegular
   ⟨hG.isDeterminedByLapSpectrum_iff, hG.isDeterminedBySignlessLapSpectrum_iff,
     hG.isDeterminedByAdjSpectrum_compl_iff⟩
 
-/-- **For regular graphs the adjacency spectrum recognizes the number of connected
-components**: a graph with the same adjacency spectrum as a regular graph has as many connected
+/-- *For regular graphs the adjacency spectrum recognizes the number of connected
+components*: a graph with the same adjacency spectrum as a regular graph has as many connected
 components. -/
 theorem IsRegularOfDegree.card_connectedComponent_eq_of_adjSpectrum_eq {k : ℕ}
     (hG : G.IsRegularOfDegree k) (h : G.adjSpectrum = H.adjSpectrum) :
@@ -400,7 +409,7 @@ theorem IsRegularOfDegree.connected_of_adjSpectrum_eq {k : ℕ} (hG : G.IsRegula
 
 /-! ### Graphs determined by their adjacency spectrum -/
 
-/-- **The complete graph `Kₙ` is determined by its adjacency spectrum.** -/
+/-- *The complete graph $`K_n` is determined by its adjacency spectrum.* -/
 theorem isDeterminedByAdjSpectrum_top : (⊤ : SimpleGraph V).IsDeterminedByAdjSpectrum := by
   intro K _ h
   have hK : K = ⊤ := by
@@ -409,8 +418,8 @@ theorem isDeterminedByAdjSpectrum_top : (⊤ : SimpleGraph V).IsDeterminedByAdjS
   subst hK
   exact ⟨Iso.completeGraph (Fintype.equivFin V).symm⟩
 
-/-- **The regular complete bipartite graph `K_{m,m}` is determined by its adjacency
-spectrum.** -/
+/-- *The regular complete bipartite graph $`K_{m,m}` is determined by its adjacency
+spectrum.* -/
 theorem isDeterminedByAdjSpectrum_completeBipartiteGraph {α β : Type*} [Fintype α] [Fintype β]
     [DecidableEq α] [DecidableEq β]
     (hαβ : Fintype.card α = Fintype.card β) :
@@ -421,8 +430,8 @@ theorem isDeterminedByAdjSpectrum_completeBipartiteGraph {α β : Type*} [Fintyp
     ((IsBipartite.completeBipartiteGraph α β).of_adjSpectrum_eq h.symm)
     (by simp [two_mul, hαβ]) rfl hαβ.symm
 
-/-- **The cycle `Cₙ` is determined by its adjacency spectrum.** For `n ≤ 2`, `cycleGraph n` is the
-complete graph on `n` vertices. -/
+/-- *The cycle $`C_n` is determined by its adjacency spectrum.* For $`n \le 2`, {lean}`cycleGraph n`
+is the complete graph on {lean}`n` vertices. -/
 theorem isDeterminedByAdjSpectrum_cycleGraph (n : ℕ) :
     (cycleGraph n).IsDeterminedByAdjSpectrum := by
   obtain hn | hn := lt_or_ge n 3

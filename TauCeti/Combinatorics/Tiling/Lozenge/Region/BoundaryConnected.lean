@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Hole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary of a finite simply connected region is preconnected
 
-For a finite simply connected region `R` of the triangular lattice, the boundary graph
-`boundaryGraph R` (the boundary vertices `∂R`, joined along the boundary edges) is preconnected
-(`TauCeti.IsSimplyConnectedRegion.preconnected_boundaryGraph`): any two boundary vertices are
-joined by a path of boundary edges.
+For a finite simply connected region $`R` of the triangular lattice, the boundary graph
+{forward_lean (ns := TauCeti.IsSimplyConnectedRegion)}`boundaryGraph R` (the boundary vertices
+$`\partial R`, joined along the boundary edges) is preconnected
+({forward}`TauCeti.IsSimplyConnectedRegion.preconnected_boundaryGraph`): any two boundary vertices
+are joined by a path of boundary edges.
 
 The route goes through functions on the vertices
-(`TauCeti.IsSimplyConnectedRegion.eq_of_forall_boundaryEdges`): if `h` takes equal values at the
-two endpoints of every boundary edge of `R`, then `h` is constant on `∂R`. Indeed, the cochain equal
-to the coboundary of `h` on the edges of `R` and to `0` elsewhere is closed on the whole plane:
-on a face outside `R`, each edge is either not an edge of `R` or a boundary edge of `R`, and the
-cochain vanishes there. The plane is simply connected, so the cochain has a primitive `G` on the
-plane. `G` is constant on each face outside `R`, hence, the faces outside `R` being connected
-through shared edges (`TauCeti.IsSimplyConnectedRegion.connected_induce_compl`), constant on all
-their vertices, which include `∂R`. On `R`, which is connected, `G` and `h` are primitives of the
-same cochain, so they differ by a constant on the vertices of `R`, and `h` is constant on `∂R`.
-Applied to the indicator of a component of the boundary graph, this gives preconnectedness.
+({forward}`TauCeti.IsSimplyConnectedRegion.eq_of_forall_boundaryEdges`): if $`h` takes equal values
+at the two endpoints of every boundary edge of $`R`, then $`h` is constant on $`\partial R`. Indeed,
+the cochain equal to the coboundary of $`h` on the edges of $`R` and to $`0` elsewhere is closed on
+the whole plane: on a face outside $`R`, each edge is either not an edge of $`R` or a boundary edge
+of $`R`, and the cochain vanishes there. The plane is simply connected, so the cochain has a
+primitive $`G` on the plane. $`G` is constant on each face outside $`R`, hence, the faces outside
+$`R` being connected through shared edges
+({name}`TauCeti.IsSimplyConnectedRegion.connected_induce_compl`), constant on all their vertices,
+which include $`\partial R`. On $`R`, which is connected, $`G` and $`h` are primitives of the same
+cochain, so they differ by a constant on the vertices of $`R`, and $`h` is constant on
+$`\partial R`. Applied to the indicator of a component of the boundary graph, this gives
+preconnectedness.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 1.
 -/
 
@@ -41,8 +47,9 @@ namespace TauCeti
 
 variable {R : Set TriFace}
 
-/-- On a face outside `R`, the cochain equal to the coboundary of `h` on the edges of `R` and to
-`0` elsewhere vanishes, when `h` takes equal values at the endpoints of each boundary edge. -/
+/-- On a face outside {lean}`R`, the cochain equal to the coboundary of {lean}`h` on the edges of
+{lean}`R` and to $`0` elsewhere vanishes, when {lean}`h` takes equal values at the endpoints of each
+boundary edge. -/
 private theorem boundaryCochain_eq_zero {h : ℤ × ℤ → ℤ}
     (hh : ∀ e ∈ boundaryEdges R, h e.target = h e.v) {f : TriFace} (hf : f ∉ R) {e : TriEdge}
     (he : e ∈ f.edges) :
@@ -51,9 +58,10 @@ private theorem boundaryCochain_eq_zero {h : ℤ × ℤ → ℤ}
   · rw [hh e (mem_boundaryEdges.2 ⟨heR, f, hf, he⟩), sub_self]
   · rfl
 
-/-- **Functions constant along the boundary are constant on the boundary.** Let `R` be a finite
-simply connected region and `h : ℤ × ℤ → ℤ` take equal values at the two endpoints of every
-boundary edge of `R`. Then `h` is constant on the boundary vertices `∂R`. -/
+/-- *Functions constant along the boundary are constant on the boundary.* Let {lean}`R` be a finite
+simply connected region and $`h : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}` take equal values at
+the two endpoints of every boundary edge of {lean}`R`. Then {lean}`h` is constant on the boundary
+vertices $`\partial R`. -/
 theorem IsSimplyConnectedRegion.eq_of_forall_boundaryEdges (hR : IsSimplyConnectedRegion R)
     (hfin : R.Finite) {h : ℤ × ℤ → ℤ} (hh : ∀ e ∈ boundaryEdges R, h e.target = h e.v)
     {u u' : ℤ × ℤ} (hu : u ∈ boundaryVertices R) (hu' : u' ∈ boundaryVertices R) :
@@ -105,7 +113,7 @@ theorem IsSimplyConnectedRegion.eq_of_forall_boundaryEdges (hR : IsSimplyConnect
     hhR (boundaryVertices_subset_regionVertices hu) (boundaryVertices_subset_regionVertices hu')
   omega
 
-/-- **The boundary graph of a finite simply connected region is preconnected**: any two boundary
+/-- *The boundary graph of a finite simply connected region is preconnected*: any two boundary
 vertices are joined by a path of boundary edges. -/
 theorem IsSimplyConnectedRegion.preconnected_boundaryGraph (hR : IsSimplyConnectedRegion R)
     (hfin : R.Finite) : (boundaryGraph R).Preconnected := by

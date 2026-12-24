@@ -9,43 +9,47 @@ public import TauCeti.Combinatorics.SimpleGraph.RootRepresentation
 public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.CoordinateRoots
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Rank.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs with a root representation are bounded
 
-A graph with a root representation in `ℚ^N` (`SimpleGraph.RootRepresentation`) has at most
-`N (N + 1) / 2` vertices, and each of its vertices has degree at most `N (N - 1) / 2`. For the
-root system `E₈` (`TauCeti.rootsE8`) these are the bounds `36` and `28` of Cameron, Goethals,
-Seidel and Shult on the graphs represented in `E₈`, among which are the *exceptional graphs*: the
-connected graphs with least eigenvalue at least `-2` that are not generalized line graphs.
+A graph with a root representation in $`\mathbb{Q}^N` ({name}`SimpleGraph.RootRepresentation`) has
+at most $`N(N + 1) / 2` vertices, and each of its vertices has degree at most $`N(N - 1) / 2`. For
+the root system $`E_8` ({name}`TauCeti.rootsE8`) these are the bounds $`36` and $`28` of Cameron,
+Goethals, Seidel and Shult on the graphs represented in $`E_8`, among which are the _exceptional
+graphs_: the connected graphs with least eigenvalue at least $`-2` that are not generalized line
+graphs.
 
-The bounds are absolute bounds in the sense of Delsarte, Goethals and Seidel. If `M` is the Gram
-matrix of a family of vectors in `ℚ^N`, of rank at most `N`, then its entrywise square `M ⊙ M`,
-whose entries are the squared dot products, has rank at most `N (N + 1) / 2`
-(`Matrix.two_mul_rank_hadamard_self_le`), so if it is invertible the family has at most
-`N (N + 1) / 2` members (`Matrix.card_le_choose_of_isUnit_hadamard_self`). For the vectors of a
-root representation, `M = A + 2I` and `M ⊙ M = A + 4I = M + 2I`, which is positive definite and so
-invertible. For the degree, the neighbours `y` of a vertex `x` give the vectors `r y - r x / 2`,
-which lie in the hyperplane orthogonal to `r x`. Their Gram matrix is `M - J / 2` on the
-neighbourhood, of rank at most `N - 1`, and its entrywise square is `J / 4 + 2I`, again positive
-definite.
+The bounds are absolute bounds in the sense of Delsarte, Goethals and Seidel. If $`M` is the Gram
+matrix of a family of vectors in $`\mathbb{Q}^N`, of rank at most $`N`, then its entrywise square
+$`M \odot M`, whose entries are the squared dot products, has rank at most $`N(N + 1) / 2`
+({name}`Matrix.two_mul_rank_hadamard_self_le`), so if it is invertible the family has at most
+$`N(N + 1) / 2` members ({name}`Matrix.card_le_choose_of_isUnit_hadamard_self`). For the vectors of
+a root representation, $`M = A + 2I` and $`M \odot M = A + 4I = M + 2I`, which is positive definite
+and so invertible. For the degree, the neighbours $`y` of a vertex $`x` give the vectors
+$`r(y) - r(x) / 2`, which lie in the hyperplane orthogonal to $`r(x)`. Their Gram matrix is
+$`M - J / 2` on the neighbourhood, of rank at most $`N - 1`, and its entrywise square is
+$`J / 4 + 2I`, again positive definite.
 
 ## Main results
 
-* `SimpleGraph.RootRepresentation.card_le_choose`: a graph with a root representation in `ℚ^N` has
-  at most `(N + 1).choose 2` vertices.
-* `SimpleGraph.RootRepresentation.degree_le_choose`: its vertices have degree at most
-  `N.choose 2`.
-* `SimpleGraph.RootRepresentation.card_le_and_degree_le`: a graph represented in `E₈` has at most
-  `36` vertices and maximum degree at most `28`.
+* {forward}`SimpleGraph.RootRepresentation.card_le_choose`: a graph with a root representation in
+  $`\mathbb{Q}^N` has at most {forward_lean}`(N + 1).choose 2` vertices.
+* {forward}`SimpleGraph.RootRepresentation.degree_le_choose`: its vertices have degree at most
+  $`\binom{N}{2}`.
+* {forward}`SimpleGraph.RootRepresentation.card_le_and_degree_le`: a graph represented in $`E_8` has
+  at most $`36` vertices and maximum degree at most $`28`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Theorem 8.4.1(iii), p. 112.
 * P. J. Cameron, J.-M. Goethals, J. J. Seidel and E. E. Shult, *Line graphs, root systems, and
   elliptic geometry*, J. Algebra 43 (1976), 305–327.
-* P. Delsarte, J.-M. Goethals and J. J. Seidel, *Spherical codes and designs*, Geom. Dedicata 6
+* P. Delsarte, J.-M. Goethals and J. J. Seidel, _Spherical codes and designs_, Geom. Dedicata 6
   (1977), 363–388.
 -/
 
@@ -58,8 +62,8 @@ namespace SimpleGraph.RootRepresentation
 variable {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {N : ℕ}
   {Φ : Set (Fin N → ℚ)}
 
-/-- **The vertex bound.** A graph with a root representation in `ℚ^N` has at most
-`N (N + 1) / 2` vertices. -/
+/-- *The vertex bound.* A graph with a root representation in $`\mathbb{Q}^N` has at most
+$`N(N + 1) / 2` vertices. -/
 theorem card_le_choose [Fintype V] (r : G.RootRepresentation Φ) :
     Fintype.card V ≤ (N + 1).choose 2 := by
   -- The Gram matrix `M = A * Aᴴ` of the vectors is `A + 2I`.
@@ -78,8 +82,8 @@ theorem card_le_choose [Fintype V] (r : G.RootRepresentation Φ) :
   exact card_le_choose_of_isUnit_hadamard_self hdef.isUnit <|
     (rank_mul_le_left _ _).trans ((rank_le_card_width A).trans_eq (Fintype.card_fin N))
 
-/-- **The degree bound.** In a graph with a root representation in `ℚ^N`, every vertex has degree
-at most `N (N - 1) / 2`. -/
+/-- *The degree bound.* In a graph with a root representation in $`\mathbb{Q}^N`, every vertex has
+degree at most $`N(N - 1) / 2`. -/
 theorem degree_le_choose (r : G.RootRepresentation Φ) (x : V) [Fintype (G.neighborSet x)] :
     G.degree x ≤ N.choose 2 := by
   -- The neighbours `y` of `x` give the vectors `r y - r x / 2`, orthogonal to `r x`.
@@ -124,8 +128,8 @@ theorem degree_le_choose (r : G.RootRepresentation Φ) (x : V) [Fintype (G.neigh
   have h := card_le_choose_of_isUnit_hadamard_self hdef.isUnit (Nat.le_sub_one_of_lt hC)
   rwa [Nat.sub_add_cancel (by omega), card_neighborSet_eq_degree] at h
 
-/-- **The exceptional graphs are bounded.** A graph with a root representation in `E₈` has at
-most `36` vertices and maximum degree at most `28`. -/
+/-- *The exceptional graphs are bounded.* A graph with a root representation in $`E_8` has at
+most $`36` vertices and maximum degree at most $`28`. -/
 theorem card_le_and_degree_le [Fintype V] (r : G.RootRepresentation TauCeti.rootsE8) :
     Fintype.card V ≤ 36 ∧ ∀ x, G.degree x ≤ 28 :=
   ⟨r.card_le_choose, fun x ↦ r.degree_le_choose x⟩

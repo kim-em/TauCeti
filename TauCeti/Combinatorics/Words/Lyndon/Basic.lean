@@ -10,6 +10,8 @@ public import Mathlib.Data.List.Rotate
 import Mathlib.Data.Fintype.Lattice
 import Mathlib.Data.List.TakeDrop
 
+set_option doc.verso true
+
 /-!
 # Lyndon words
 
@@ -17,12 +19,12 @@ A Lyndon word is a nonempty list strictly smaller in lexicographic order than ea
 of its nonempty proper suffixes. We characterize these words by comparisons of
 the two parts of every nontrivial splitting, and by strict minimality among rotations.
 In particular, a Lyndon word has no nonempty proper border, and over an alphabet with a top
-letter `⊤`, every Lyndon word other than `[⊤]` begins below `⊤`. These characterizations
+letter $`\top`, every Lyndon word other than $`[\top]` begins below $`\top`. These characterizations
 are the basic order properties used in factorization and enumeration of words.
 
 ## References
 
-* Darij Grinberg and Victor Reiner, *Hopf Algebras in Combinatorics*,
+* Darij Grinberg and Victor Reiner, _Hopf Algebras in Combinatorics_,
   arXiv:1409.8356v7, Definition 6.1.13 and Theorem 6.1.20.
 -/
 
@@ -203,7 +205,7 @@ section OrderTop
 
 variable [OrderTop α]
 
-/-- A Lyndon word other than `[⊤]` begins with a letter smaller than `⊤`. -/
+/-- A Lyndon word other than $`[\top]` begins with a letter smaller than $`\top`. -/
 theorem IsLyndon.getElem_zero_lt_top {w : List α} (hw : w.IsLyndon) (hne : w ≠ [⊤]) :
     w[0]'(length_pos_iff.mpr hw.ne_nil) < ⊤ := by
   obtain _ | ⟨a, t⟩ := w

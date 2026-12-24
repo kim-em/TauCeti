@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import TauCeti.Combinatorics.SimpleGraph.Walk.Labels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Component bounds after vertex deletion
 
-Using Mathlib's `SimpleGraph.Walk.IsHamiltonian` and `SimpleGraph.IsHamiltonian`,
+Using Mathlib's {name}`SimpleGraph.Walk.IsHamiltonian` and {name}`SimpleGraph.IsHamiltonian`,
 we bound the component count of the induced complement of a vertex set in
-`SimpleGraph.Walk.IsHamiltonian.card_connectedComponent_induce_compl_le_add_one` and
-`SimpleGraph.IsHamiltonian.card_connectedComponent_induce_compl_le`.
+{forward}`SimpleGraph.Walk.IsHamiltonian.card_connectedComponent_induce_compl_le_add_one` and
+{forward}`SimpleGraph.IsHamiltonian.card_connectedComponent_induce_compl_le`.
 
-If deleting a vertex `v` leaves a Hamiltonian graph, deleting any set containing `v` leaves at most
-as many components as deleted vertices, and strictly fewer when the set has at least two vertices,
-in `SimpleGraph.card_connectedComponent_induce_compl_le_of_isHamiltonian_induce_ne` and
-`SimpleGraph.card_connectedComponent_induce_compl_lt_of_isHamiltonian_induce_ne`.
+If deleting a vertex $`v` leaves a Hamiltonian graph, deleting any set containing $`v` leaves at
+most as many components as deleted vertices, and strictly fewer when the set has at least two
+vertices, in
+{forward}`SimpleGraph.card_connectedComponent_induce_compl_le_of_isHamiltonian_induce_ne` and
+{forward}`SimpleGraph.card_connectedComponent_induce_compl_lt_of_isHamiltonian_induce_ne`.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Theorem 4.2 and Exercise 4.2.3.
 -/
 
@@ -66,15 +70,15 @@ theorem Walk.IsHamiltonian.card_connectedComponent_induce_compl_le {p : G.Walk a
     by_cases h : a ∈ S <;> simp [f, h]
   simpa only [hcount, ha] using p.card_toFinset_filterMap_support_le f hf
 
-/-- Deleting `S` from a graph with a Hamiltonian path leaves at most `S.card + 1` components
-(Bondy–Murty, Exercise 4.2.3). -/
+/-- Deleting {lean}`S` from a graph with a Hamiltonian path leaves at most {lean}`S.card + 1`
+components (Bondy–Murty, Exercise 4.2.3). -/
 theorem Walk.IsHamiltonian.card_connectedComponent_induce_compl_le_add_one {p : G.Walk a b}
     (hp : p.IsHamiltonian) (S : Finset V) :
     Nat.card (G.induce ((S : Set V)ᶜ)).ConnectedComponent ≤ S.card + 1 := by
   have h := hp.card_connectedComponent_induce_compl_le S
   exact h.trans (Nat.add_le_add_left (by split <;> omega) _)
 
-/-- Deleting a nonempty vertex set `S` from a Hamiltonian graph leaves at most `S.card`
+/-- Deleting a nonempty vertex set {lean}`S` from a Hamiltonian graph leaves at most {lean}`S.card`
 components (Bondy–Murty, Theorem 4.2). -/
 theorem IsHamiltonian.card_connectedComponent_induce_compl_le [Fintype V]
     (hG : G.IsHamiltonian) {S : Finset V} (hS : S.Nonempty) :
@@ -89,8 +93,8 @@ theorem IsHamiltonian.card_connectedComponent_induce_compl_le [Fintype V]
     simpa only [ite_eq_left hv, Nat.add_zero] using
       hp.isHamiltonian_dropLast.card_connectedComponent_induce_compl_le S
 
-/-- If deleting `v` leaves a Hamiltonian graph, deleting a set of at least two vertices
-containing `v` leaves strictly fewer components than deleted vertices. -/
+/-- If deleting {lean}`v` leaves a Hamiltonian graph, deleting a set of at least two vertices
+containing {lean}`v` leaves strictly fewer components than deleted vertices. -/
 theorem card_connectedComponent_induce_compl_lt_of_isHamiltonian_induce_ne [Fintype V] {v : V}
     (hG : (G.induce {w | w ≠ v}).IsHamiltonian) {S : Finset V}
     (hv : v ∈ S) (hS : 1 < S.card) :
@@ -112,7 +116,7 @@ theorem card_connectedComponent_induce_compl_lt_of_isHamiltonian_induce_ne [Fint
   have := hG.card_connectedComponent_induce_compl_le hT
   omega
 
-/-- If deleting `v` leaves a Hamiltonian graph, deleting any set containing `v` leaves
+/-- If deleting {lean}`v` leaves a Hamiltonian graph, deleting any set containing {lean}`v` leaves
 at most as many components as deleted vertices. -/
 theorem card_connectedComponent_induce_compl_le_of_isHamiltonian_induce_ne [Fintype V] {v : V}
     (hG : (G.induce {w | w ≠ v}).IsHamiltonian) {S : Finset V} (hv : v ∈ S) :

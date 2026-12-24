@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.FiniteChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frozen lozenge tilings
 
-A frozen tiling (`TauCeti.IsFrozenTiling`) is a plane tiling equal to every plane tiling differing
-from it on finitely many edges. A finite change preserves the absence of edges of a direction
-(`TauCeti.IsTiling.eq_false_of_finite_of_forall_eq_false`), so the tilings by a single type of
-lozenge are frozen (`TauCeti.isFrozenTiling_decide_k_eq`). A plane tiling containing every edge of
-a direction `k` is the tiling by lozenges of that single type
-(`TauCeti.IsTiling.eq_decide_k_eq_of_forall`).
+A frozen tiling ({forward}`TauCeti.IsFrozenTiling`) is a plane tiling equal to every plane tiling
+differing from it on finitely many edges. A finite change preserves the absence of edges of a
+direction ({name}`TauCeti.IsTiling.eq_false_of_finite_of_forall_eq_false`), so the tilings by a
+single type of lozenge are frozen ({forward}`TauCeti.isFrozenTiling_decide_k_eq`). A plane tiling
+containing every edge of a direction $`k` is the tiling by lozenges of that single type
+({forward}`TauCeti.IsTiling.eq_decide_k_eq_of_forall`).
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Exercise 13.
-* S. Sheffield, *Random surfaces*, Astérisque 304 (2005), Theorem 9.5.1.
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Exercise 13.
+* S. Sheffield, _Random surfaces_, Astérisque 304 (2005), Theorem 9.5.1.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Set
 
 namespace TauCeti
 
-/-- A configuration is a **frozen tiling** when it is a plane tiling and every plane tiling
+/-- A configuration is a *frozen tiling* when it is a plane tiling and every plane tiling
 differing from it on finitely many edges is equal to it. -/
 structure IsFrozenTiling (ω : TriEdge → Bool) : Prop where
   /-- A frozen tiling is a plane tiling. -/
@@ -44,7 +47,7 @@ theorem isFrozenTiling_iff {ω : TriEdge → Bool} :
         ω' = ω :=
   ⟨fun h => ⟨h.isTiling, h.eq_of_finite⟩, fun h => ⟨h.1, h.2⟩⟩
 
-/-- **The tilings by a single type of lozenge are frozen**: the edges of a single direction `k`.
+/-- *The tilings by a single type of lozenge are frozen*: the edges of a single direction {lean}`k`.
 -/
 theorem isFrozenTiling_decide_k_eq (k : Fin 3) : IsFrozenTiling fun e => decide (e.k = k) := by
   have ht : IsTiling univ {e : TriEdge | decide (e.k = k) = true} := by
@@ -79,9 +82,9 @@ theorem decide_k_eq_injective :
   intro k j h
   simpa using congrFun h ⟨0, k⟩
 
-/-- A plane tiling containing every edge of direction `k` is the tiling by lozenges of the single
-type with edges of direction `k`: every other edge shares its white face with an edge of direction
-`k`. -/
+/-- A plane tiling containing every edge of direction {lean}`k` is the tiling by lozenges of the
+single type with edges of direction {lean}`k`: every other edge shares its white face with an edge
+of direction {lean}`k`. -/
 theorem IsTiling.eq_decide_k_eq_of_forall {ω : TriEdge → Bool}
     (hω : IsTiling univ {e | ω e = true}) {k : Fin 3} (hk : ∀ v, ω ⟨v, k⟩ = true) :
     ω = fun e => decide (e.k = k) := by

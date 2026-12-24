@@ -8,26 +8,29 @@ module
 public import TauCeti.Combinatorics.Young.Partitions
 public import TauCeti.Combinatorics.Enumerative.Partition.Dominance
 public import TauCeti.Data.List.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The composition obtained by merging a row Garnir belt
 
-At a cell `(i + 1, j)` of a Young diagram, merge the suffix of row `i` beginning at
-column `j` with the prefix of row `i + 1` ending there. The resulting consecutive blocks
-have lengths `j`, `rowLen i + 1`, and `rowLen (i + 1) - (j + 1)`, together with all
-unchanged rows. Zero-length pieces are omitted.
+At a cell $`(i + 1, j)` of a Young diagram, merge the suffix of row $`i` beginning at column $`j`
+with the prefix of row $`i + 1` ending there. The resulting consecutive blocks have lengths $`j`,
+{forward_lean (ns := YoungDiagram)}`rowLen i + 1`, and $`\operatorname{rowLen}(i + 1) - (j + 1)`,
+together with all unchanged rows. Zero-length pieces are omitted.
 
 This file constructs that composition, locates its block boundaries
-(`YoungDiagram.exists_sizeUpTo_rowGarnirComposition_eq`), and proves that its sorted partition
-is strictly larger than the original shape in lexicographic order. This is the shape increase in the
-initial Garnir straightening argument for Murphy elements. It does not assert dominance:
-for shape `(3,3)` and column `1` the sorted new shape is `(4,1,1)`, which does not dominate
-`(3,3)`. The refinement from lexicographic straightening to dominance requires a separate
+({forward}`YoungDiagram.exists_sizeUpTo_rowGarnirComposition_eq`), and proves that its sorted
+partition is strictly larger than the original shape in lexicographic order. This is the shape
+increase in the initial Garnir straightening argument for Murphy elements. It does not assert
+dominance: for shape $`(3,3)` and column $`1` the sorted new shape is $`(4,1,1)`, which does not
+dominate $`(3,3)`. The refinement from lexicographic straightening to dominance requires a separate
 argument.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), proof of Lemma 3.12.
 -/
 
@@ -39,7 +42,7 @@ open TauCeti
 open scoped List
 
 /-- The row lengths after merging the row Garnir belt, with zero-length pieces omitted.
-Rows before `i` and after `i + 1` are retained in their original order. -/
+Rows before {lean}`i` and after $`i + 1` are retained in their original order. -/
 def rowGarnirBlocks (μ : YoungDiagram) (i j : ℕ) : List ℕ :=
   (μ.rowLens.take i ++ [j, μ.rowLen i + 1, μ.rowLen (i + 1) - (j + 1)] ++
     μ.rowLens.drop (i + 2)).filter (· != 0)
@@ -90,8 +93,9 @@ theorem rowGarnirComposition_blocks (μ : YoungDiagram) (i j : ℕ) (hc : (i + 1
     (μ.rowGarnirComposition i j hc).blocks = μ.rowGarnirBlocks i j :=
   (rfl)
 
-/-- The boundaries of the row Garnir composition: the start of every row other than row `i + 1`,
-and the two ends of the merged belt, are partial sums `sizeUpTo` of its blocks. -/
+/-- The boundaries of the row Garnir composition: the start of every row other than row $`i + 1`,
+and the two ends of the merged belt, are partial sums
+{name (full := Composition.sizeUpTo)}`sizeUpTo` of its blocks. -/
 theorem exists_sizeUpTo_rowGarnirComposition_eq {μ : YoungDiagram} {i j : ℕ}
     (hc : (i + 1, j) ∈ μ) :
     (∀ m ≤ i, ∃ m', (μ.rowGarnirComposition i j hc).sizeUpTo m' = (μ.rowLens.take m).sum) ∧

@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Quasirandom.Codegree
 
+set_option doc.verso true
+
 /-!
 # Convergence of densities implies discrepancy
 
-If the edge and 4-cycle densities of a family of finite graphs converge to `p` and `p⁴`,
+If the edge and 4-cycle densities of a family of finite graphs converge to $`p` and $`p^4`,
 respectively, then the graphs eventually satisfy DISC with every positive tolerance. The
 vertex types may vary with the index, and no regularity assumption is needed.
 
@@ -20,7 +22,7 @@ almost-sure quasirandomness.
 
 ## References
 
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Theorem 3.1.1, pp. 96–97.
 -/
 
@@ -31,9 +33,9 @@ open scoped Topology unitInterval
 
 namespace TauCeti
 
-/-- Convergence of the edge and 4-cycle homomorphism densities to `p` and `p⁴` implies eventual
-DISC with every positive tolerance, for a family of graphs on possibly varying finite vertex
-types. -/
+/-- Convergence of the edge and 4-cycle homomorphism densities to {lean}`p` and $`p^4` implies
+eventual DISC with every positive tolerance, for a family of graphs on possibly varying finite
+vertex types. -/
 theorem eventually_isDisc_of_tendsto_homDensityFin
     {ι : Type*} {l : Filter ι} {V : ι → Type*} [∀ i, Fintype (V i)]
     (Gs : (i : ι) → SimpleGraph (V i))

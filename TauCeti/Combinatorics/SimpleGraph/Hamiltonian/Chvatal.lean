@@ -7,25 +7,26 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Closure
 
+set_option doc.verso true
+
 /-!
 # Chvátal's and Pósa's degree conditions
 
-Chvátal's condition guarantees a Hamilton cycle in graphs on at least three vertices.
-It is expressed by counting low and high values, so no sorting of the vertices is needed.
-The condition is preserved when degrees increase and does not depend on the labelling of the
-vertices. A degree-closed graph on at least three vertices satisfying it must be complete;
-applying this to the Bondy–Chvátal closure proves Chvátal's theorem. Pósa's low-degree bounds
-imply Chvátal's condition, with a separate bound at the index `i` satisfying `2 * i + 1 = n` when
-the order `n` is odd.
+Chvátal's condition guarantees a Hamilton cycle in graphs on at least three vertices. It is
+expressed by counting low and high values, so no sorting of the vertices is needed. The condition is
+preserved when degrees increase and does not depend on the labelling of the vertices. A
+degree-closed graph on at least three vertices satisfying it must be complete; applying this to the
+Bondy–Chvátal closure proves Chvátal's theorem. Pósa's low-degree bounds imply Chvátal's condition,
+with a separate bound at the index $`i` satisfying $`2 \cdot i + 1 = n` when the order $`n` is odd.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Theorem 4.5, pp. 57–58.
-* R. Diestel, *Graph Theory*, sixth edition, Theorem 10.2.1 and Chapter 10, Exercise 9.
-* V. Chvátal, *On Hamilton's ideals*, Journal of Combinatorial Theory, Series B 12 (1972),
+* R. Diestel, _Graph Theory_, sixth edition, Theorem 10.2.1 and Chapter 10, Exercise 9.
+* V. Chvátal, _On Hamilton's ideals_, Journal of Combinatorial Theory, Series B 12 (1972),
   163–168.
-* L. Pósa, *A theorem concerning Hamilton lines*, Magyar Tud. Akad. Mat. Kutató Int. Közl.
+* L. Pósa, _A theorem concerning Hamilton lines_, Magyar Tud. Akad. Mat. Kutató Int. Közl.
   7 (1962), 225–226.
 -/
 
@@ -35,9 +36,9 @@ namespace TauCeti
 
 variable {V : Type*} [Fintype V]
 
-/-- Chvátal's condition on a degree function on `n` vertices: whenever at least `i` values
-are at most `i`, at least `i + 1` values are at least `n - i`, for `1 ≤ i` and `2 * i < n`.
-For a nondecreasing listing this is `dᵢ ≤ i → n ≤ dₙ₋ᵢ + i`. -/
+/-- Chvátal's condition on a degree function on $`n` vertices: whenever at least $`i` values are at
+most $`i`, at least $`i + 1` values are at least $`n - i`, for $`1 \le i` and $`2 \cdot i < n`. For
+a nondecreasing listing this is $`d_i \le i \to n \le d_{n-i} + i`. -/
 def ChvatalCondition (d : V → ℕ) : Prop :=
   ∀ i, 1 ≤ i → 2 * i < Fintype.card V →
     i ≤ (Finset.univ.filter fun v => d v ≤ i).card →
@@ -50,7 +51,7 @@ theorem chvatalCondition_iff {d : V → ℕ} : ChvatalCondition d ↔
         i + 1 ≤ (Finset.univ.filter fun v => Fintype.card V ≤ d v + i).card := Iff.rfl
 
 /-- Failure of Chvátal's condition is witnessed by a positive index below half the order,
-with at least `i` low values and at most `i` high values. -/
+with at least $`i` low values and at most $`i` high values. -/
 theorem not_chvatalCondition_iff {d : V → ℕ} : ¬ ChvatalCondition d ↔
     ∃ i, 1 ≤ i ∧ 2 * i < Fintype.card V ∧
       i ≤ (Finset.univ.filter fun v => d v ≤ i).card ∧
@@ -80,8 +81,9 @@ theorem chvatalCondition_comp_equiv {W : Type*} [Fintype W] (e : V ≃ W) {d : W
     Finset.card_equiv e (by simp)
   simp only [chvatalCondition_iff, Function.comp_apply, Fintype.card_congr e, h₁, h₂]
 
-/-- Pósa's low-value bounds imply Chvátal's condition on `n` values: for `1 ≤ i`, fewer than
-`i` values may be at most `i` when `2 * i + 1 < n`, and at most `i` when `2 * i + 1 = n`. -/
+/-- Pósa's low-value bounds imply Chvátal's condition on $`n` values: for $`1 \le i`, fewer than
+{lean}`i` values may be at most {lean}`i` when $`2 \cdot i + 1 < n`, and at most {lean}`i` when
+$`2 \cdot i + 1 = n`. -/
 theorem chvatalCondition_of_posa {d : V → ℕ}
     (hsmall : ∀ i, 1 ≤ i → 2 * i + 1 < Fintype.card V →
       (Finset.univ.filter fun v => d v ≤ i).card < i)
@@ -184,7 +186,7 @@ theorem IsDegreeClosed.eq_top_of_chvatalCondition (hclosed : IsDegreeClosed G)
     dsimp only at hhi
     omega
 
-/-- **Chvátal's theorem.** A graph on at least three vertices whose degrees satisfy
+/-- *Chvátal's theorem.* A graph on at least three vertices whose degrees satisfy
 Chvátal's condition has a Hamilton cycle. -/
 theorem isHamiltonian_of_chvatalCondition {G : SimpleGraph V} [DecidableRel G.Adj]
     [DecidableEq V] (hn : 3 ≤ Fintype.card V) (hcond : ChvatalCondition (fun v => G.degree v)) :
@@ -194,12 +196,12 @@ theorem isHamiltonian_of_chvatalCondition {G : SimpleGraph V} [DecidableRel G.Ad
   apply (isDegreeClosed_degreeClosure G).eq_top_of_chvatalCondition hn
   exact hcond.mono fun _ => degree_le_of_le (le_degreeClosure G)
 
-/-- **Pósa's theorem.** A graph on `n ≥ 3` vertices is Hamiltonian if fewer than `i` vertices
-have degree at most `i` whenever `1 ≤ i` and `2 * i + 1 < n`, and at most `i` have degree at
-most `i` when `n = 2 * i + 1`. This is a counting formulation of Pósa's criterion from
-*A theorem concerning Hamilton lines* (1962). The English theorem there bounds the number
-of vertices of degree exactly `(n - 1) / 2` at odd order; the hypothesis here bounds the
-number of vertices of degree at most that value. -/
+/-- *Pósa's theorem.* A graph on $`n \ge 3` vertices is Hamiltonian if fewer than $`i` vertices have
+degree at most $`i` whenever $`1 \le i` and $`2 \cdot i + 1 < n`, and at most $`i` have degree at
+most $`i` when $`n = 2 \cdot i + 1`. This is a counting formulation of Pósa's criterion from _A
+theorem concerning Hamilton lines_ (1962). The English theorem there bounds the number of vertices
+of degree exactly $`(n - 1) / 2` at odd order; the hypothesis here bounds the number of vertices of
+degree at most that value. -/
 theorem isHamiltonian_of_posa {G : SimpleGraph V} [DecidableRel G.Adj] [DecidableEq V]
     (hn : 3 ≤ Fintype.card V)
     (hsmall : ∀ i, 1 ≤ i → 2 * i + 1 < Fintype.card V →

@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Kneser
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 
+set_option doc.verso true
+
 /-!
 # Non-Hamiltonicity of the Petersen graph
 
@@ -16,7 +18,7 @@ vertex deletions, this gives a 1-tough non-Hamiltonian graph.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   p. 54, remark after Theorem 4.2.
 -/
 

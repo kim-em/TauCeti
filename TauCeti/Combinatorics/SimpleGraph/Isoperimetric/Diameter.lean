@@ -8,29 +8,34 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion bounds the diameter
 
-A graph on `n` vertices with maximum degree `D` and isoperimetric constant at least `ε > 0`
-has diameter at most `2 log n / log (1 + ε / D)`. The balls around a vertex grow by the factor
-`1 + ε / D` as long as they contain at most half of the vertices, so a ball of radius at most
-`log n / log (1 + ε / D)` contains more than half of them, and two such balls meet.
+A graph on $`n` vertices with maximum degree $`D` and isoperimetric constant at least
+$`\varepsilon > 0` has diameter at most $`2 \log n / \log (1 + \varepsilon / D)`. The balls around a
+vertex grow by the factor $`1 + \varepsilon / D` as long as they contain at most half of the
+vertices, so a ball of radius at most $`\log n / \log (1 + \varepsilon / D)` contains more than half
+of them, and two such balls meet.
 
 ## Main results
 
-* `SimpleGraph.mul_card_ball_le_card_ball_succ`: if a ball `B` around a vertex has
-  `2 |B| ≤ n`, the ball of the next radius has at least `(1 + ε / D) |B|` vertices, for every
-  `ε ≤ h(G)`.
-* `SimpleGraph.pow_le_card_ball`: hence, while all smaller balls hold at most half of the
-  vertices, the ball of radius `r` has at least `(1 + ε / D)^r` vertices, for `0 ≤ ε ≤ h(G)`.
-* `SimpleGraph.diam_le_of_le_isoperimetricConstant`: the diameter bound.
+* {forward}`SimpleGraph.mul_card_ball_le_card_ball_succ`: if a ball $`B` around a vertex has
+  $`2 |B| \le n`, the ball of the next radius has at least $`(1 + \varepsilon / D) |B|` vertices,
+  for every $`\varepsilon \le h(G)`.
+* {forward}`SimpleGraph.pow_le_card_ball`: hence, while all smaller balls hold at most half of the
+  vertices, the ball of radius $`r` has at least $`(1 + \varepsilon / D)^r` vertices, for
+  $`0 \le \varepsilon \le h(G)`.
+* {forward}`SimpleGraph.diam_le_of_le_isoperimetricConstant`: the diameter bound.
 
 ## References
 
-* M. Krebs and A. Shaheen, *Expander Families and Cayley Graphs: A Beginner's Guide*, Oxford
+* M. Krebs and A. Shaheen, _Expander Families and Cayley Graphs: A Beginner's Guide_, Oxford
   University Press (2011), Lemma 4.5 and Proposition 4.6, p. 97, which state the bound for
-  `D`-regular graphs with `ε = h(G)`.
+  $`D`-regular graphs with $`\varepsilon = h(G)`.
 -/
 
 public section
@@ -41,10 +46,10 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The balls of `G` grow by the factor `1 + ε / D` while they hold at most half of the
-vertices: if the ball `B` of radius `r` around `v` has `2 |B| ≤ n`, then the ball of radius
-`r + 1` has at least `(1 + ε / D) |B|` vertices, for every `ε ≤ h(G)`, where `D` is the maximum
-degree. -/
+/-- The balls of {lean}`G` grow by the factor $`1 + \varepsilon / D` while they hold at most half of
+the vertices: if the ball $`B` of radius {lean}`r` around {lean}`v` has $`2 |B| \le n`, then the
+ball of radius $`r + 1` has at least $`(1 + \varepsilon / D) |B|` vertices, for every
+$`\varepsilon \le h(G)`, where $`D` is the maximum degree. -/
 theorem mul_card_ball_le_card_ball_succ {ε : ℝ} (hh : ε ≤ G.isoperimetricConstant) (v : V) (r : ℕ)
     (hr : 2 * #{w | G.dist v w ≤ r} ≤ Fintype.card V) :
     (1 + ε / G.maxDegree) * #{w | G.dist v w ≤ r} ≤ #{w | G.dist v w ≤ r + 1} := by
@@ -74,8 +79,8 @@ theorem mul_card_ball_le_card_ball_succ {ε : ℝ} (hh : ε ≤ G.isoperimetricC
     linarith
   linarith
 
-/-- While all smaller balls hold at most half of the vertices, the ball of radius `r` around `v`
-has at least `(1 + ε / D)^r` vertices, for `0 ≤ ε ≤ h(G)`. -/
+/-- While all smaller balls hold at most half of the vertices, the ball of radius {lean}`r` around
+{lean}`v` has at least $`(1 + \varepsilon / D)^r` vertices, for $`0 \le \varepsilon \le h(G)`. -/
 theorem pow_le_card_ball {ε : ℝ} (hε : 0 ≤ ε) (hh : ε ≤ G.isoperimetricConstant) (v : V) :
     ∀ r : ℕ, (∀ s < r, 2 * #{w | G.dist v w ≤ s} ≤ Fintype.card V) →
       (1 + ε / G.maxDegree) ^ r ≤ #{w | G.dist v w ≤ r}
@@ -88,9 +93,9 @@ theorem pow_le_card_ball {ε : ℝ} (hε : 0 ≤ ε) (hh : ε ≤ G.isoperimetri
     exact (mul_le_mul_of_nonneg_left ih (by positivity)).trans
       (G.mul_card_ball_le_card_ball_succ hh v r (hr r (by omega)))
 
-/-- **Expansion bounds the diameter.** A graph on `n` vertices with maximum degree `D` and
-`0 < ε ≤ h(G)` has diameter at most `2 log n / log (1 + ε / D)`. The hypotheses make the graph
-connected, with `n ≥ 2` and `D ≥ 1`, since `h(G) = 0` otherwise. -/
+/-- *Expansion bounds the diameter.* A graph on $`n` vertices with maximum degree $`D` and
+$`0 < \varepsilon \le h(G)` has diameter at most $`2 \log n / \log (1 + \varepsilon / D)`. The
+hypotheses make the graph connected, with $`n \ge 2` and $`D \ge 1`, since $`h(G) = 0` otherwise. -/
 theorem diam_le_of_le_isoperimetricConstant {ε : ℝ} (hε : 0 < ε)
     (hh : ε ≤ isoperimetricConstant G) :
     (G.diam : ℝ) ≤ 2 * Real.log (Fintype.card V) / Real.log (1 + ε / G.maxDegree) := by

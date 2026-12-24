@@ -9,84 +9,97 @@ public import TauCeti.Combinatorics.Young.Diagram
 public import TauCeti.Combinatorics.Young.Kostka
 import TauCeti.Combinatorics.Young.Sublevel
 public import TauCeti.Data.List.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew semistandard Young tableaux
 
-For Young diagrams `λ ≤ ν`, a **semistandard tableau of skew shape `ν / λ`** fills the cells of `ν`
-that do not lie in `λ` with natural numbers, weakly increasing along each row and strictly
-increasing down each column. Skew tableaux index the monomials of skew Schur polynomials, and the
-Littlewood–Richardson coefficients, which expand a product of Schur polynomials in Schur
-polynomials, count the skew tableaux of prescribed content whose reading word is a lattice word.
+For Young diagrams $`\lambda \le \nu`, a *semistandard tableau of skew shape $`\nu / \lambda`* fills
+the cells of $`\nu` that do not lie in $`\lambda` with natural numbers, weakly increasing along each
+row and strictly increasing down each column. Skew tableaux index the monomials of skew Schur
+polynomials, and the Littlewood–Richardson coefficients, which expand a product of Schur polynomials
+in Schur polynomials, count the skew tableaux of prescribed content whose reading word is a lattice
+word.
 
-As for Mathlib's `SemistandardYoungTableau`, a tableau is a function `ℕ → ℕ → ℕ`, required to vanish
-off the skew cells, so that it is determined by its entries on those cells
-(`TauCeti.SkewSemistandardYoungTableau.ext`). Containment `λ ≤ ν` is part of the data: there are no
-skew tableaux of shape `ν / λ` unless `λ ≤ ν`. The straight shapes `ν / ⊥` are exactly Mathlib's
-semistandard tableaux of shape `ν` (`TauCeti.SkewSemistandardYoungTableau.botEquiv`).
-Bounding the entries gives the finite type `TauCeti.BoundedSkewSSYT`, with alphabet enlargement
-and a straight-shape equivalence to `TauCeti.BoundedSSYT`.
+As for Mathlib's {name}`SemistandardYoungTableau`, a tableau is a function
+$`\mathbb{N} \to \mathbb{N} \to \mathbb{N}`, required to vanish off the skew cells, so that it is
+determined by its entries on those cells ({forward}`TauCeti.SkewSemistandardYoungTableau.ext`).
+Containment $`\lambda \le \nu` is part of the data: there are no skew tableaux of shape
+$`\nu / \lambda` unless $`\lambda \le \nu`. The straight shapes $`\nu / \bot` are exactly Mathlib's
+semistandard tableaux of shape $`\nu` ({forward}`TauCeti.SkewSemistandardYoungTableau.botEquiv`).
+Bounding the entries gives the finite type {forward}`TauCeti.BoundedSkewSSYT`, with alphabet
+enlargement and a straight-shape equivalence to {name}`TauCeti.BoundedSSYT`.
 
-The **reading word** of a skew tableau lists its entries row by row from the top, each row from
-right to left. It contains each letter as often as the tableau does
-(`TauCeti.SkewSemistandardYoungTableau.count_readingWord`), and it is the word on which the ballot
-condition defining a Littlewood–Richardson tableau is imposed.
+The *reading word* of a skew tableau lists its entries row by row from the top, each row from right
+to left. It contains each letter as often as the tableau does
+({forward}`TauCeti.SkewSemistandardYoungTableau.count_readingWord`), and it is the word on which the
+ballot condition defining a Littlewood–Richardson tableau is imposed.
 
 A row of a skew tableau is weakly increasing, so it is the sorted list of its entries: it is
-determined by the number `T.rowCount i k` of entries `k` in each row `i`
-(`TauCeti.SkewSemistandardYoungTableau.eq_of_rowCount_eq`). Conversely, prescribed row counts
-satisfying a column condition on their partial sums are the row counts of a skew tableau
-(`TauCeti.SkewSemistandardYoungTableau.ofRowCount`).
+determined by the number {forward_lean (ns := TauCeti.SkewSemistandardYoungTableau)}`rowCount T i k`
+of entries $`k` in each row $`i`
+({forward}`TauCeti.SkewSemistandardYoungTableau.eq_of_rowCount_eq`). Conversely, prescribed row
+counts satisfying a column condition on their partial sums are the row counts of a skew tableau
+({forward}`TauCeti.SkewSemistandardYoungTableau.ofRowCount`).
 
-A skew tableau in the letters `{0, …, d + e - 1}` **splits at the letter `d`**: the cells of the
-inner diagram together with the skew cells carrying a letter below `d` form an intermediate diagram
-`ν` (`TauCeti.SkewSemistandardYoungTableau.splitShape`), and the tableau is a tableau of shape
-`ν / inner` in `d` letters glued to a tableau of shape `outer / ν` in `e` letters
-(`TauCeti.BoundedSkewSSYT.splitEquiv`). A sum over tableaux therefore splits into a sum over the
-intermediate diagrams (`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`); this is what splits a skew Schur
-polynomial over two alphabets.
+A skew tableau in the letters $`\{0, \ldots, d + e - 1\}` *splits at the letter $`d`*: the cells of
+the inner diagram together with the skew cells carrying a letter below $`d` form an intermediate
+diagram $`\nu` ({forward}`TauCeti.SkewSemistandardYoungTableau.splitShape`), and the tableau is a
+tableau of shape $`\nu / \mathrm{inner}` in $`d` letters glued to a tableau of shape
+$`\mathrm{outer} / \nu` in $`e` letters ({forward}`TauCeti.BoundedSkewSSYT.splitEquiv`). A sum over
+tableaux therefore splits into a sum over the intermediate diagrams
+({forward}`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`); this is what splits a skew Schur polynomial
+over two alphabets.
 
 ## Main definitions
 
-* `TauCeti.SkewSemistandardYoungTableau λ ν`: the semistandard tableaux of skew shape `ν / λ`.
-* `TauCeti.SkewSemistandardYoungTableau.content`: how often each natural number occurs as an entry.
-* `TauCeti.SkewSemistandardYoungTableau.rowReadingWord`: the entries of one row, right to left.
-* `TauCeti.SkewSemistandardYoungTableau.readingWord`: the rows read from top to bottom, each from
-  right to left.
-* `TauCeti.SkewSemistandardYoungTableau.rowCount`: the number of entries `k` in row `i`.
-* `TauCeti.SkewSemistandardYoungTableau.ofRowCount`: the skew tableau with prescribed row counts.
-* `TauCeti.SkewSemistandardYoungTableau.botEquiv`: the skew tableaux of shape `ν / ⊥` are the
-  semistandard tableaux of shape `ν`.
-* `TauCeti.IsSemistandardFilling`: a filling of a finite set of cells weakly increasing along
-  each row and strictly increasing down each column.
-* `TauCeti.BoundedSkewSSYT.equivFilling`: the bounded skew tableaux of shape `ν / λ` are the
-  semistandard fillings of the skew cells.
-* `TauCeti.SkewSemistandardYoungTableau.splitShape`: the cells in the inner diagram or carrying a
-  letter below `d`.
-* `TauCeti.BoundedSkewSSYT.lowerPart`, `TauCeti.BoundedSkewSSYT.upperPart`,
-  `TauCeti.BoundedSkewSSYT.glue`: the two parts of a tableau split at `d`, and the gluing of two
-  tableaux along `d`.
+* {forward}`TauCeti.SkewSemistandardYoungTableau` applied to $`\lambda` and $`\nu`: the semistandard
+  tableaux of skew shape $`\nu / \lambda`.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.content`: how often each natural number occurs as
+  an entry.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.rowReadingWord`: the entries of one row, right to
+  left.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.readingWord`: the rows read from top to bottom,
+  each from right to left.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.rowCount`: the number of entries $`k` in row $`i`.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.ofRowCount`: the skew tableau with prescribed row
+  counts.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.botEquiv`: the skew tableaux of shape $`\nu / \bot`
+  are the semistandard tableaux of shape $`\nu`.
+* {forward}`TauCeti.IsSemistandardFilling`: a filling of a finite set of cells weakly increasing
+  along each row and strictly increasing down each column.
+* {forward}`TauCeti.BoundedSkewSSYT.equivFilling`: the bounded skew tableaux of shape
+  $`\nu / \lambda` are the semistandard fillings of the skew cells.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.splitShape`: the cells in the inner diagram or
+  carrying a letter below $`d`.
+* {forward}`TauCeti.BoundedSkewSSYT.lowerPart`, {forward}`TauCeti.BoundedSkewSSYT.upperPart`,
+  {forward}`TauCeti.BoundedSkewSSYT.glue`: the two parts of a tableau split at $`d`, and the gluing
+  of two tableaux along $`d`.
 
 ## Main results
 
-* `TauCeti.SkewSemistandardYoungTableau.sum_content`: the content of a tableau of shape `ν / λ`
-  adds up to the number `|ν| - |λ|` of skew cells.
-* `TauCeti.SkewSemistandardYoungTableau.count_readingWord`: the reading word has the content of the
-  tableau.
-* `TauCeti.SkewSemistandardYoungTableau.eq_of_rowCount_eq`: a skew tableau is determined by its
-  row counts.
-* `TauCeti.SkewSemistandardYoungTableau.rowLen_add_sum_range_rowCount_succ_le`: column strictness
-  as an inequality between partial sums of row counts.
-* `TauCeti.SkewSemistandardYoungTableau.content_botEquiv`: the identification of straight skew
-  tableaux with semistandard tableaux preserves the content.
-* `TauCeti.BoundedSkewSSYT.splitEquiv`: the tableaux in `d + e` letters with a given split shape
-  `ν` are the pairs of tableaux of shapes `ν / inner` in `d` letters and `outer / ν` in `e` letters.
-* `TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`: the resulting decomposition of a sum over tableaux.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.sum_content`: the content of a tableau of shape
+  $`\nu / \lambda` adds up to the number $`|\nu| - |\lambda|` of skew cells.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.count_readingWord`: the reading word has the
+  content of the tableau.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.eq_of_rowCount_eq`: a skew tableau is determined by
+  its row counts.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.rowLen_add_sum_range_rowCount_succ_le`: column
+  strictness as an inequality between partial sums of row counts.
+* {forward}`TauCeti.SkewSemistandardYoungTableau.content_botEquiv`: the identification of straight
+  skew tableaux with semistandard tableaux preserves the content.
+* {forward}`TauCeti.BoundedSkewSSYT.splitEquiv`: the tableaux in $`d + e` letters with a given split
+  shape $`\nu` are the pairs of tableaux of shapes $`\nu / \mathrm{inner}` in $`d` letters and
+  $`\mathrm{outer} / \nu` in $`e` letters.
+* {forward}`TauCeti.BoundedSkewSSYT.sum_eq_sum_Icc`: the resulting decomposition of a sum over
+  tableaux.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Sections 5.1 and 5.2.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Sections 5.1 and 5.2.
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   Section 7.10.
 -/
 
@@ -94,12 +107,15 @@ public section
 
 namespace TauCeti
 
-/-- A **semistandard Young tableau of skew shape `outer / inner`**: a filling of the cells of
-`outer` outside `inner` by natural numbers, weakly increasing along each row and strictly increasing
-down each column. It is stored as a function `ℕ → ℕ → ℕ` vanishing off those cells, and it carries
-the containment `inner ≤ outer`, so there are no tableaux of shape `outer / inner` otherwise. -/
+/-- A *semistandard Young tableau of skew shape $`\mathrm{outer} / \mathrm{inner}`*: a filling of
+the cells of {lean}`outer` outside {lean}`inner` by natural numbers, weakly increasing along each
+row and strictly increasing down each column. It is stored as a function
+$`\mathbb{N} \to \mathbb{N} \to \mathbb{N}` vanishing off those cells, and it carries the
+containment {lean}`inner ≤ outer`, so there are no tableaux of shape
+$`\mathrm{outer} / \mathrm{inner}` otherwise. -/
 structure SkewSemistandardYoungTableau (inner outer : YoungDiagram) where
-  /-- `entry i j` is the entry in row `i` and column `j`. -/
+  /-- {forward_lean (ns := TauCeti.SkewSemistandardYoungTableau)}`entry i j` is the entry in row
+  $`i` and column $`j`. -/
   entry : ℕ → ℕ → ℕ
   /-- The inner diagram is contained in the outer one. -/
   le : inner ≤ outer
@@ -109,9 +125,11 @@ structure SkewSemistandardYoungTableau (inner outer : YoungDiagram) where
   /-- The entries in each column of the skew shape are strictly increasing, from top to bottom. -/
   col_strict' : ∀ {i₁ i₂ j : ℕ}, i₁ < i₂ → (i₁, j) ∉ inner → (i₂, j) ∈ outer →
     entry i₁ j < entry i₂ j
-  /-- `entry` vanishes on the cells of the inner diagram. -/
+  /-- {name (full := TauCeti.SkewSemistandardYoungTableau.entry)}`entry` vanishes on the cells of
+  the inner diagram. -/
   zeros_inner' : ∀ {i j : ℕ}, (i, j) ∈ inner → entry i j = 0
-  /-- `entry` vanishes off the outer diagram. -/
+  /-- {name (full := TauCeti.SkewSemistandardYoungTableau.entry)}`entry` vanishes off the outer
+  diagram. -/
   zeros' : ∀ {i j : ℕ}, (i, j) ∉ outer → entry i j = 0
 
 namespace SkewSemistandardYoungTableau
@@ -125,7 +143,7 @@ instance instFunLike : FunLike (SkewSemistandardYoungTableau inner outer) ℕ (�
     cases T'
     congr
 
-/-- The `entry` field of a skew tableau is its coercion to a function. -/
+/-- The {name}`entry` field of a skew tableau is its coercion to a function. -/
 @[simp]
 theorem entry_eq_coe (T : SkewSemistandardYoungTableau inner outer) : T.entry = ⇑T :=
   rfl
@@ -157,7 +175,7 @@ theorem col_strict (T : SkewSemistandardYoungTableau inner outer) {i₁ i₂ j :
   T.col_strict' hi h₁ h₂
 
 /-- The entries of a skew tableau increase weakly in the product order on cells, up to a cell of
-the outer diagram. Cells of the inner diagram carry `0` and need no separate hypothesis. -/
+the outer diagram. Cells of the inner diagram carry $`0` and need no separate hypothesis. -/
 theorem entry_le_of_le (T : SkewSemistandardYoungTableau inner outer) {i₁ i₂ j₁ j₂ : ℕ}
     (hi : i₁ ≤ i₂) (hj : j₁ ≤ j₂) (hc : (i₂, j₂) ∈ outer) : T i₁ j₁ ≤ T i₂ j₂ := by
   by_cases h₁ : (i₁, j₁) ∈ inner
@@ -187,8 +205,8 @@ theorem zeros_of_notMem_sdiff (T : SkewSemistandardYoungTableau inner outer) {i 
 
 /-! ### Content -/
 
-/-- The content, or weight, of a skew tableau: `content T k` is the number of skew cells whose
-entry is `k`. -/
+/-- The content, or weight, of a skew tableau: {forward_lean}`content T k` is the number of skew
+cells whose entry is $`k`. -/
 noncomputable def content (T : SkewSemistandardYoungTableau inner outer) : ℕ →₀ ℕ :=
   ((outer.cells \ inner.cells).val.map fun c => T c.1 c.2).toFinsupp
 
@@ -204,15 +222,16 @@ theorem content_apply_pos (T : SkewSemistandardYoungTableau inner outer) {i j : 
   rw [content_apply]
   exact Finset.card_pos.mpr ⟨(i, j), Finset.mem_filter.mpr ⟨h, rfl⟩⟩
 
-/-- **The content of a skew tableau adds up to the number of skew cells**, `|outer| - |inner|`. -/
+/-- *The content of a skew tableau adds up to the number of skew cells*,
+$`|\mathrm{outer}| - |\mathrm{inner}|`. -/
 theorem sum_content (T : SkewSemistandardYoungTableau inner outer) :
     (T.content.sum fun _ m => m) = outer.card - inner.card := by
   refine (Finsupp.card_toMultiset T.content).symm.trans ?_
   rw [content, Multiset.toFinsupp_toMultiset, Multiset.card_map, ← Finset.card_def,
     YoungDiagram.card_cells_sdiff T.le]
 
-/-- When the content of a skew tableau is bounded by the row lengths of `ν`, every entry is a row
-of `ν`: the letter of a skew cell has positive content. -/
+/-- When the content of a skew tableau is bounded by the row lengths of {lean}`ν`, every entry is a
+row of {lean}`ν`: the letter of a skew cell has positive content. -/
 theorem apply_lt_colLen_zero_of_content_le (T : SkewSemistandardYoungTableau inner outer)
     {ν : YoungDiagram} (h : ∀ k, T.content k ≤ ν.rowLen k) {i j : ℕ}
     (hi : inner.rowLen i ≤ j) (ho : j < outer.rowLen i) : T i j < ν.colLen 0 := by
@@ -227,11 +246,11 @@ theorem apply_lt_colLen_zero_of_content_le (T : SkewSemistandardYoungTableau inn
 
 /-! ### The reading word -/
 
-/-- The entries of row `i` of a skew tableau, read from right to left. -/
+/-- The entries of row {lean}`i` of a skew tableau, read from right to left. -/
 def rowReadingWord (T : SkewSemistandardYoungTableau inner outer) (i : ℕ) : List ℕ :=
   ((List.range' (inner.rowLen i) (outer.rowLen i - inner.rowLen i)).map (T i)).reverse
 
-/-- Unfolds `TauCeti.SkewSemistandardYoungTableau.rowReadingWord`. -/
+/-- Unfolds {name}`TauCeti.SkewSemistandardYoungTableau.rowReadingWord`. -/
 theorem rowReadingWord_def (T : SkewSemistandardYoungTableau inner outer) (i : ℕ) :
     T.rowReadingWord i =
       ((List.range' (inner.rowLen i) (outer.rowLen i - inner.rowLen i)).map (T i)).reverse :=
@@ -245,7 +264,7 @@ theorem mem_rowReadingWord (T : SkewSemistandardYoungTableau inner outer) {i k :
   exact exists_congr fun j => by omega
 
 /-- A nonempty row of the skew shape is read starting from its last entry, the entry in column
-`outer.rowLen i - 1`. -/
+{lean}`outer.rowLen i - 1`. -/
 theorem rowReadingWord_eq_cons (T : SkewSemistandardYoungTableau inner outer) {i : ℕ}
     (h : inner.rowLen i < outer.rowLen i) :
     ∃ t, T.rowReadingWord i = T i (outer.rowLen i - 1) :: t := by
@@ -258,18 +277,18 @@ theorem rowReadingWord_eq_cons (T : SkewSemistandardYoungTableau inner outer) {i
     List.nil_append, List.cons.injEq, and_true]
   rw [hlast]
 
-/-- The **reading word** of a skew tableau: its rows read from top to bottom, each from right to
+/-- The *reading word* of a skew tableau: its rows read from top to bottom, each from right to
 left. -/
 def readingWord (T : SkewSemistandardYoungTableau inner outer) : List ℕ :=
   (List.range (outer.colLen 0)).flatMap T.rowReadingWord
 
-/-- Unfolds `TauCeti.SkewSemistandardYoungTableau.readingWord`. -/
+/-- Unfolds {name}`TauCeti.SkewSemistandardYoungTableau.readingWord`. -/
 theorem readingWord_def (T : SkewSemistandardYoungTableau inner outer) :
     T.readingWord = (List.range (outer.colLen 0)).flatMap T.rowReadingWord :=
   (rfl)
 
-/-- The rows above row `i`, followed by the first letter read in row `i`, form a prefix of the
-reading word. -/
+/-- The rows above row {lean}`i`, followed by the first letter read in row {lean}`i`, form a prefix
+of the reading word. -/
 theorem flatMap_range_append_prefix_readingWord (T : SkewSemistandardYoungTableau inner outer)
     {i : ℕ} (h : inner.rowLen i < outer.rowLen i) :
     (List.range i).flatMap T.rowReadingWord ++ [T i (outer.rowLen i - 1)] <+: T.readingWord := by
@@ -287,7 +306,7 @@ open Finset
 
 /-! ### Row counts -/
 
-/-- The number of entries `k` in row `i` of a skew tableau. -/
+/-- The number of entries {lean}`k` in row {lean}`i` of a skew tableau. -/
 def rowCount (T : SkewSemistandardYoungTableau inner outer) (i k : ℕ) : ℕ :=
   #{j ∈ Ico (inner.rowLen i) (outer.rowLen i) | T i j = k}
 
@@ -300,7 +319,8 @@ theorem rowCount_eq_zero_of_colLen_le (T : SkewSemistandardYoungTableau inner ou
     (hi : outer.colLen 0 ≤ i) (k : ℕ) : T.rowCount i k = 0 := by
   simp [rowCount, YoungDiagram.rowLen_eq_zero_iff.mpr hi]
 
-/-- Summing the row counts over the letters below `x` counts the entries smaller than `x`. -/
+/-- Summing the row counts over the letters below {lean}`x` counts the entries smaller than
+{lean}`x`. -/
 theorem sum_range_rowCount (T : SkewSemistandardYoungTableau inner outer) (i x : ℕ) :
     ∑ k ∈ range x, T.rowCount i k =
       #{j ∈ Ico (inner.rowLen i) (outer.rowLen i) | T i j < x} := by
@@ -311,8 +331,9 @@ theorem sum_range_rowCount (T : SkewSemistandardYoungTableau inner outer) (i x :
   exact congrArg card <| filter_congr fun j _ =>
     ⟨fun h => ⟨h ▸ mem_range.mp hk, h⟩, fun h => h.2⟩
 
-/-- **A row of a skew tableau is determined by its counts**: the entry in column `j` is smaller
-than `x` exactly when `j` lies among the first `∑_{k < x} rowCount i k` cells of the row. -/
+/-- *A row of a skew tableau is determined by its counts*: the entry in column {lean}`j` is smaller
+than {lean}`x` exactly when {lean}`j` lies among the first
+$`\sum_{k < x} \operatorname{rowCount}(i, k)` cells of the row. -/
 theorem apply_lt_iff (T : SkewSemistandardYoungTableau inner outer) {i j x : ℕ}
     (hi : inner.rowLen i ≤ j) (ho : j < outer.rowLen i) :
     T i j < x ↔ j - inner.rowLen i < ∑ k ∈ range x, T.rowCount i k := by
@@ -342,21 +363,21 @@ theorem apply_lt_iff (T : SkewSemistandardYoungTableau inner outer) {i j x : ℕ
     rw [Nat.card_Ico] at this
     omega
 
-/-- The counts of the letters below `x` in a row add up to at most the length of the row. -/
+/-- The counts of the letters below {lean}`x` in a row add up to at most the length of the row. -/
 theorem sum_range_rowCount_le (T : SkewSemistandardYoungTableau inner outer) (i x : ℕ) :
     ∑ k ∈ range x, T.rowCount i k ≤ outer.rowLen i - inner.rowLen i := by
   rw [sum_range_rowCount, ← Nat.card_Ico]
   exact card_filter_le _ _
 
-/-- When every entry of a row is smaller than `x`, the counts of the letters below `x` add up to
-the length of the row. -/
+/-- When every entry of a row is smaller than {lean}`x`, the counts of the letters below {lean}`x`
+add up to the length of the row. -/
 theorem sum_range_rowCount_of_forall_lt (T : SkewSemistandardYoungTableau inner outer) {i x : ℕ}
     (h : ∀ j, inner.rowLen i ≤ j → j < outer.rowLen i → T i j < x) :
     ∑ k ∈ range x, T.rowCount i k = outer.rowLen i - inner.rowLen i := by
   rw [sum_range_rowCount, filter_true_of_mem fun j hj => h j (mem_Ico.mp hj).1 (mem_Ico.mp hj).2,
     Nat.card_Ico]
 
-/-- **The column sums of the row counts are the content.** -/
+/-- *The column sums of the row counts are the content.* -/
 theorem sum_range_rowCount_eq_content (T : SkewSemistandardYoungTableau inner outer) (k : ℕ)
     {N : ℕ} (hN : outer.colLen 0 ≤ N) : ∑ i ∈ range N, T.rowCount i k = T.content k := by
   have hsdiff : (outer.cells \ inner.cells).filter (fun c => T c.1 c.2 = k) =
@@ -369,7 +390,7 @@ theorem sum_range_rowCount_eq_content (T : SkewSemistandardYoungTableau inner ou
   simp only [mem_filter, mem_range, mem_Ico, YoungDiagram.mem_iff_lt_rowLen, not_lt]
   tauto
 
-/-- **A skew tableau is determined by its row counts.** -/
+/-- *A skew tableau is determined by its row counts.* -/
 theorem eq_of_rowCount_eq {T T' : SkewSemistandardYoungTableau inner outer}
     (h : ∀ i k, T.rowCount i k = T'.rowCount i k) : T = T' := by
   ext i j
@@ -382,9 +403,9 @@ theorem eq_of_rowCount_eq {T T' : SkewSemistandardYoungTableau inner outer}
       (Nat.lt_succ_iff.mp ((key _).mp (Nat.lt_add_one _)))
   · rw [T.zeros_of_notMem_sdiff hc, T'.zeros_of_notMem_sdiff hc]
 
-/-- **Column strictness in terms of row counts**: the cells of row `i + 1` holding a letter at
-most `x`, shifted by the inner diagram, end no later than the cells of row `i` holding a letter
-smaller than `x`. -/
+/-- *Column strictness in terms of row counts*: the cells of row $`i + 1` holding a letter at most
+{lean}`x`, shifted by the inner diagram, end no later than the cells of row {lean}`i` holding a
+letter smaller than {lean}`x`. -/
 theorem rowLen_add_sum_range_rowCount_succ_le (T : SkewSemistandardYoungTableau inner outer)
     (i x : ℕ) :
     inner.rowLen (i + 1) + ∑ k ∈ range (x + 1), T.rowCount (i + 1) k ≤
@@ -407,15 +428,16 @@ theorem rowLen_add_sum_range_rowCount_succ_le (T : SkewSemistandardYoungTableau 
     have := (T.apply_lt_iff (x := x) hi (by omega : j < outer.rowLen i)).mp (by omega)
     omega
 
-/-- The row reading word of row `i` contains the letter `k` as often as the row does. -/
+/-- The row reading word of row {lean}`i` contains the letter {lean}`k` as often as the row does. -/
 @[simp]
 theorem count_rowReadingWord (T : SkewSemistandardYoungTableau inner outer) (i k : ℕ) :
     (T.rowReadingWord i).count k = T.rowCount i k := by
   rw [rowReadingWord_def, List.count_reverse, List.count_map_range', rowCount,
     Nat.add_sub_cancel' (YoungDiagram.rowLen_le_of_le T.le i)]
 
-/-- Row `x` of the reading word starts with the letters of the row that are at least `m`: these
-are read before the `∑_{l < m} rowCount x l` letters below `m`. -/
+/-- Row {lean}`x` of the reading word starts with the letters of the row that are at least
+{lean}`m`: these are read before the $`\sum_{l < m} \operatorname{rowCount}(x, l)` letters below
+{lean}`m`. -/
 theorem count_take_rowReadingWord (T : SkewSemistandardYoungTableau inner outer) (x m a : ℕ) :
     ((T.rowReadingWord x).take
         (outer.rowLen x - inner.rowLen x - ∑ l ∈ range m, T.rowCount x l)).count a =
@@ -449,8 +471,8 @@ theorem count_take_rowReadingWord (T : SkewSemistandardYoungTableau inner outer)
     have := (hlt (j := j) (by omega) (by omega)).not.mpr (by omega)
     omega
 
-/-- The rows above row `x` of the reading word contain the letter `k` as often as the rows above
-row `x` of the tableau do. -/
+/-- The rows above row {lean}`x` of the reading word contain the letter {lean}`k` as often as the
+rows above row {lean}`x` of the tableau do. -/
 theorem count_flatMap_range_rowReadingWord (T : SkewSemistandardYoungTableau inner outer)
     (x k : ℕ) :
     ((List.range x).flatMap T.rowReadingWord).count k = ∑ r ∈ range x, T.rowCount r k := by
@@ -458,7 +480,7 @@ theorem count_flatMap_range_rowReadingWord (T : SkewSemistandardYoungTableau inn
     Multiset.sum_coe]
   simp [Function.comp_def]
 
-/-- Reading any number `n` of rows past the last row of the outer diagram gives the reading
+/-- Reading any number {lean}`n` of rows past the last row of the outer diagram gives the reading
 word. -/
 theorem flatMap_range_rowReadingWord (T : SkewSemistandardYoungTableau inner outer)
     {n : ℕ} (hn : outer.colLen 0 ≤ n) :
@@ -470,7 +492,8 @@ theorem flatMap_range_rowReadingWord (T : SkewSemistandardYoungTableau inner out
     simp [rowReadingWord_def, YoungDiagram.rowLen_eq_zero_iff.mpr (Nat.le_add_right _ r)]
   rw [readingWord_def, List.range_add, List.flatMap_append, hnil, List.append_nil]
 
-/-- The rows above row `x`, followed by a prefix of row `x`, form a prefix of the reading word. -/
+/-- The rows above row {lean}`x`, followed by a prefix of row {lean}`x`, form a prefix of the
+reading word. -/
 theorem flatMap_range_append_prefix_readingWord_of_prefix
     (T : SkewSemistandardYoungTableau inner outer) {x : ℕ} {q : List ℕ}
     (hq : q <+: T.rowReadingWord x) :
@@ -478,7 +501,7 @@ theorem flatMap_range_append_prefix_readingWord_of_prefix
   rw [← T.flatMap_range_rowReadingWord (Nat.le_add_left _ (x + 1))]
   simpa [List.range_add, List.range_succ] using hq.trans (List.prefix_append _ _)
 
-/-- **The reading word has the content of the tableau**: it contains each letter `k` as often as
+/-- *The reading word has the content of the tableau*: it contains each letter {lean}`k` as often as
 the tableau does. -/
 @[simp]
 theorem count_readingWord (T : SkewSemistandardYoungTableau inner outer) (k : ℕ) :
@@ -493,9 +516,9 @@ open Finset
 
 /-! ### The skew tableau with prescribed row counts -/
 
-/-- The entries of the skew tableau with prescribed row counts `m i k`, the letters lying below
-`K`: the entry in column `j` of row `i` is the largest `x ≤ K` such that the letters below `x`
-fill at most the first `j - inner.rowLen i` cells of the row. -/
+/-- The entries of the skew tableau with prescribed row counts $`m(i, k)`, the letters lying below
+{lean}`K`: the entry in column {lean}`j` of row {lean}`i` is the largest $`x \le K` such that the
+letters below $`x` fill at most the first {lean}`j - inner.rowLen i` cells of the row. -/
 private def fillEntry (inner outer : YoungDiagram) (K : ℕ) (m : ℕ → ℕ → ℕ) (i j : ℕ) : ℕ :=
   if (i, j) ∈ outer ∧ (i, j) ∉ inner then
     Nat.findGreatest (fun x => ∑ l ∈ range x, m i l ≤ j - inner.rowLen i) K
@@ -520,10 +543,11 @@ private theorem le_fillEntry_iff
     rw [hsum] at this
     omega
 
-/-- **The skew tableau with prescribed row counts.** Given counts `m i k` of the letters `k < K`
-in the rows `i` of the skew shape `outer / inner`, filling each row with these letters in
-increasing order gives a semistandard tableau when, row by row, the cells of row `i + 1` holding a
-letter at most `x` end no later than the cells of row `i` holding a letter smaller than `x`. -/
+/-- *The skew tableau with prescribed row counts.* Given counts $`m(i, k)` of the letters $`k < K`
+in the rows $`i` of the skew shape $`\mathrm{outer} / \mathrm{inner}`, filling each row with these
+letters in increasing order gives a semistandard tableau when, row by row, the cells of row $`i + 1`
+holding a letter at most $`x` end no later than the cells of row $`i` holding a letter smaller than
+$`x`. -/
 def ofRowCount (hle : inner ≤ outer) (K : ℕ) (m : ℕ → ℕ → ℕ)
     (hsum : ∀ i, ∑ l ∈ range K, m i l = outer.rowLen i - inner.rowLen i)
     (hcol : ∀ i x, inner.rowLen (i + 1) + ∑ l ∈ range (x + 1), m (i + 1) l ≤
@@ -563,15 +587,15 @@ private theorem ofRowCount_apply (hle : inner ≤ outer) (hsum hcol) (i j : ℕ)
     ofRowCount hle K m hsum hcol i j = fillEntry inner outer K m i j :=
   (rfl)
 
-/-- **The entries of the skew tableau with prescribed row counts**: the entry in column `j` of
-row `i` is at least `x` exactly when the letters below `x` fill at most the first
-`j - inner.rowLen i` cells of the row. -/
+/-- *The entries of the skew tableau with prescribed row counts*: the entry in column {lean}`j` of
+row {lean}`i` is at least {lean}`x` exactly when the letters below {lean}`x` fill at most the first
+{lean}`j - inner.rowLen i` cells of the row. -/
 theorem le_ofRowCount_iff (hle : inner ≤ outer) (hsum hcol) {i j x : ℕ}
     (hi : inner.rowLen i ≤ j) (ho : j < outer.rowLen i) :
     x ≤ ofRowCount hle K m hsum hcol i j ↔ ∑ l ∈ range x, m i l ≤ j - inner.rowLen i :=
   le_fillEntry_iff hsum hi ho
 
-/-- **The filled tableau has the prescribed row counts.** -/
+/-- *The filled tableau has the prescribed row counts.* -/
 @[simp]
 theorem rowCount_ofRowCount (hle : inner ≤ outer) (hsum hcol) (hzero : ∀ i l, K ≤ l → m i l = 0)
     (i k : ℕ) : (ofRowCount hle K m hsum hcol).rowCount i k = m i k := by
@@ -607,9 +631,9 @@ end OfRowCount
 
 /-! ### Straight shapes -/
 
-/-- **The skew tableaux of straight shape `μ / ⊥` are the semistandard tableaux of shape `μ`.**
-Both are fillings of the cells of `μ` stored as functions `ℕ → ℕ → ℕ`, and the equivalence keeps
-the entries. -/
+/-- *The skew tableaux of straight shape $`\mu / \bot` are the semistandard tableaux of shape
+{lean}`μ`.* Both are fillings of the cells of {lean}`μ` stored as functions
+$`\mathbb{N} \to \mathbb{N} \to \mathbb{N}`, and the equivalence keeps the entries. -/
 def botEquiv (μ : YoungDiagram) :
     SkewSemistandardYoungTableau ⊥ μ ≃ SemistandardYoungTableau μ where
   toFun T :=
@@ -627,13 +651,13 @@ def botEquiv (μ : YoungDiagram) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `TauCeti.SkewSemistandardYoungTableau.botEquiv` keeps the entries. -/
+/-- {name}`TauCeti.SkewSemistandardYoungTableau.botEquiv` keeps the entries. -/
 @[simp]
 theorem botEquiv_apply {μ : YoungDiagram} (T : SkewSemistandardYoungTableau ⊥ μ) (i j : ℕ) :
     botEquiv μ T i j = T i j :=
   (rfl)
 
-/-- The inverse of `TauCeti.SkewSemistandardYoungTableau.botEquiv` keeps the entries. -/
+/-- The inverse of {name}`TauCeti.SkewSemistandardYoungTableau.botEquiv` keeps the entries. -/
 @[simp]
 theorem botEquiv_symm_apply {μ : YoungDiagram} (T : SemistandardYoungTableau μ) (i j : ℕ) :
     (botEquiv μ).symm T i j = T i j :=
@@ -659,20 +683,21 @@ open Finset TauCeti TauCeti.SkewSemistandardYoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The skew tableau of straight shape attached to a tableau `T` holds the letter `i` in its row
-`r` as often as `T` does. -/
+/-- The skew tableau of straight shape attached to a tableau {lean}`T` holds the letter {lean}`i` in
+its row {lean}`r` as often as {lean}`T` does. -/
 theorem rowCount_symm_botEquiv (T : SemistandardYoungTableau μ) (r i : ℕ) :
     ((botEquiv μ).symm T).rowCount r i = #{c ∈ range (μ.rowLen r) | T r c = i} := by
   rw [rowCount_def, YoungDiagram.rowLen_bot, ← range_eq_Ico]
   simp only [botEquiv_symm_apply]
 
-/-- The letters `i` of row `r` in the columns from `j` on are among all its letters `i`. -/
+/-- The letters {lean}`i` of row {lean}`r` in the columns from {lean}`j` on are among all its
+letters {lean}`i`. -/
 theorem card_filter_le_rowCount_symm_botEquiv (T : SemistandardYoungTableau μ) (r j i : ℕ) :
     #{c ∈ range (μ.rowLen r) | j ≤ c ∧ T r c = i} ≤ ((botEquiv μ).symm T).rowCount r i := by
   rw [rowCount_symm_botEquiv]
   exact card_le_card fun c hc => mem_filter.mpr ⟨(mem_filter.mp hc).1, (mem_filter.mp hc).2.2⟩
 
-/-- The entries of a tableau with `λ + c(T) = ν` are letters of rows of `ν`. -/
+/-- The entries of a tableau with $`\lambda + c(T) = \nu` are letters of rows of {lean}`ν`. -/
 theorem apply_lt_colLen_zero_of_rowLen_add_content_eq
     {lam ν : YoungDiagram} {T : SemistandardYoungTableau μ}
     (h : ∀ i, lam.rowLen i + SemistandardYoungTableau.content T i = ν.rowLen i) {i c : ℕ}
@@ -687,8 +712,9 @@ end SemistandardYoungTableau
 
 namespace TauCeti
 
-/-- Semistandard tableaux of skew shape `outer / inner` with entries in `Fin n`.
-Only entries on the skew cells are bounded; entries elsewhere are zero by definition. -/
+/-- Semistandard tableaux of skew shape $`\mathrm{outer} / \mathrm{inner}` with entries in
+{lean}`Fin n`. Only entries on the skew cells are bounded; entries elsewhere are zero by definition.
+-/
 abbrev BoundedSkewSSYT (n : ℕ) (inner outer : YoungDiagram) : Type :=
   {T : SkewSemistandardYoungTableau inner outer //
     ∀ i j, (i, j) ∈ outer.cells \ inner.cells → T i j < n}
@@ -827,9 +853,9 @@ instance (C : Finset (ι × κ)) : DecidablePred (IsSemistandardFilling (n := n)
   decidable_of_iff' _ isSemistandardFilling_iff
 
 omit [LinearOrder ι] [LinearOrder κ] in
-/-- Semistandardness of a filling of cells moved by `(i, j) ↦ (φ i, ψ j)`, with `φ` and `ψ`
-injective, read on the original cells. Here `e` matches each cell with its image, and the letters
-are transformed by `g`. -/
+/-- Semistandardness of a filling of cells moved by $`(i, j) \mapsto (\varphi i, \psi j)`, with
+{lean}`φ` and {lean}`ψ` injective, read on the original cells. Here {lean}`e` matches each cell with
+its image, and the letters are transformed by {lean}`g`. -/
 theorem isSemistandardFilling_comp_symm_iff {C : Finset (ι × κ)} {C' : Finset (ι' × κ')}
     {φ : ι → ι'} {ψ : κ → κ'} (hφ : Function.Injective φ) (hψ : Function.Injective ψ)
     (e : C ≃ C') (he : ∀ c, (e c : ι' × κ') = (φ c.val.1, ψ c.val.2)) (g : Fin n → Fin n)
@@ -917,8 +943,8 @@ private theorem coe_ofFilling (hle : inner ≤ outer)
     (ofFilling hle f hf).val = ofFillingTableau hle f hf :=
   (rfl)
 
-/-- Bounded skew tableaux of shape `outer / inner` are the semistandard fillings of the skew
-cells. -/
+/-- Bounded skew tableaux of shape $`\mathrm{outer} / \mathrm{inner}` are the semistandard fillings
+of the skew cells. -/
 def equivFilling (hle : inner ≤ outer) :
     BoundedSkewSSYT n inner outer ≃
       {f : (outer.cells \ inner.cells : Finset (ℕ × ℕ)) → Fin n // IsSemistandardFilling _ f} where
@@ -929,14 +955,14 @@ def equivFilling (hle : inner ≤ outer) :
   right_inv f := Subtype.ext <| funext fun c => Fin.ext <| by
     rw [coe_toFilling, coe_ofFilling, ofFillingTableau_apply, fillingEntry_of_mem _ c.property]
 
-/-- The filling attached to a bounded skew tableau by `equivFilling` is `toFilling`. -/
+/-- The filling attached to a bounded skew tableau by {name}`equivFilling` is {name}`toFilling`. -/
 @[simp]
 theorem coe_equivFilling_apply (hle : inner ≤ outer) (T : BoundedSkewSSYT n inner outer) :
     (equivFilling hle T : (outer.cells \ inner.cells : Finset (ℕ × ℕ)) → Fin n) = toFilling T :=
   (rfl)
 
 /-- On a skew cell, the bounded skew tableau attached to a semistandard filling by
-`(equivFilling hle).symm` has the letter of the filling as its entry. -/
+{lean}`(equivFilling hle).symm` has the letter of the filling as its entry. -/
 @[simp]
 theorem equivFilling_symm_apply_val (hle : inner ≤ outer)
     (f : {f : (outer.cells \ inner.cells : Finset (ℕ × ℕ)) → Fin n // IsSemistandardFilling _ f})
@@ -950,32 +976,38 @@ end Filling
 
 /-! ### Splitting the alphabet
 
-A skew tableau of shape `outer / inner` in the letters `{0, …, d + e - 1}` splits at the letter
-`d`. The cells of `inner` together with the skew cells carrying a letter below `d` form a diagram
-`ν` between `inner` and `outer`; the entries below `d` form a tableau of shape `ν / inner` in the
-first `d` letters, and the remaining entries, lowered by `d`, form a tableau of shape `outer / ν`
-in `e` letters. Conversely two such tableaux glue to a tableau of shape `outer / inner`, and the
-two constructions are inverse to each other.
+A skew tableau of shape $`\mathrm{outer} / \mathrm{inner}` in the letters
+$`\{0, \ldots, d + e - 1\}` splits at the letter $`d`. The cells of $`\mathrm{inner}` together with
+the skew cells carrying a letter below $`d` form a diagram $`\nu` between $`\mathrm{inner}` and
+$`\mathrm{outer}`; the entries below $`d` form a tableau of shape $`\nu / \mathrm{inner}` in the
+first $`d` letters, and the remaining entries, lowered by $`d`, form a tableau of shape
+$`\mathrm{outer} / \nu` in $`e` letters. Conversely two such tableaux glue to a tableau of shape
+$`\mathrm{outer} / \mathrm{inner}`, and the two constructions are inverse to each other.
 
 The construction follows the branching bijection of
-`TauCeti/Combinatorics/Young/Interlacing.lean`, which removes the largest letter of a tableau:
-`TauCeti.BoundedSSYT.restrictShape`, `TauCeti.BoundedSSYT.restrict`,
-`TauCeti.BoundedSSYT.fiberEquiv` and `TauCeti.BoundedSSYT.sum_eq_sum_interlacingShapes`. -/
+{module -checked}`TauCeti.Combinatorics.Young.Interlacing`, which removes the largest letter of a
+tableau:
+{name (scope := "TauCeti.Combinatorics.Young.Interlacing")}`TauCeti.BoundedSSYT.restrictShape`,
+{name (scope := "TauCeti.Combinatorics.Young.Interlacing")}`TauCeti.BoundedSSYT.restrict`,
+{name (scope := "TauCeti.Combinatorics.Young.Interlacing")}`TauCeti.BoundedSSYT.fiberEquiv` and
+{name (scope := "TauCeti.Combinatorics.Young.Interlacing")}`TauCeti.BoundedSSYT.sum_eq_sum_interlacingShapes`.
+-/
 
 namespace SkewSemistandardYoungTableau
 
 variable {inner outer : YoungDiagram}
 
-/-- **The split shape at the letter `d`**: the cells of `outer` lying in `inner` or carrying an
-entry smaller than `d`, that is `inner` joined with the strict sublevel diagram of the entries at
-`d`. The entries increase weakly to the right and downwards
-(`TauCeti.SkewSemistandardYoungTableau.entry_le_of_le`), so the sublevel diagram is defined. -/
+/-- *The split shape at the letter {lean}`d`*: the cells of {lean}`outer` lying in {lean}`inner` or
+carrying an entry smaller than {lean}`d`, that is {lean}`inner` joined with the strict sublevel
+diagram of the entries at {lean}`d`. The entries increase weakly to the right and downwards
+({name}`TauCeti.SkewSemistandardYoungTableau.entry_le_of_le`), so the sublevel diagram is defined.
+-/
 def splitShape (T : SkewSemistandardYoungTableau inner outer) (d : ℕ) : YoungDiagram :=
   inner ⊔ outer.strictSublevel (fun c => T c.val.1 c.val.2)
     (fun _ c h => T.entry_le_of_le h.1 h.2 c.property) d
 
-/-- A cell lies in the split shape at `d` exactly when it is a cell of `outer` lying in `inner` or
-carrying an entry smaller than `d`. -/
+/-- A cell lies in the split shape at {lean}`d` exactly when it is a cell of {lean}`outer` lying in
+{lean}`inner` or carrying an entry smaller than {lean}`d`. -/
 @[simp]
 theorem mem_splitShape {T : SkewSemistandardYoungTableau inner outer} {d i j : ℕ} :
     (i, j) ∈ T.splitShape d ↔ (i, j) ∈ outer ∧ ((i, j) ∈ inner ∨ T i j < d) := by
@@ -1002,7 +1034,7 @@ namespace BoundedSkewSSYT
 
 variable {d e : ℕ} {inner ν outer : YoungDiagram}
 
-/-- Reading the defining property of `TauCeti.SkewSemistandardYoungTableau.splitShape` off an
+/-- Reading the defining property of {name}`TauCeti.SkewSemistandardYoungTableau.splitShape` off an
 equation naming it. -/
 private theorem mem_iff_of_splitShape_eq {T : BoundedSkewSSYT (d + e) inner outer}
     (hν : T.val.splitShape d = ν) {i j : ℕ} :
@@ -1015,13 +1047,14 @@ private theorem notMem_inner_of_notMem {T : BoundedSkewSSYT (d + e) inner outer}
     (hν : T.val.splitShape d = ν) {i j : ℕ} (h : (i, j) ∉ ν) : (i, j) ∉ inner :=
   fun h' => h ((mem_iff_of_splitShape_eq hν).mpr ⟨T.val.le h', Or.inl h'⟩)
 
-/-- A cell of the outer diagram outside the split shape at `d` carries an entry at least `d`. -/
+/-- A cell of the outer diagram outside the split shape at {lean}`d` carries an entry at least
+{lean}`d`. -/
 private theorem le_of_notMem_of_mem_outer {T : BoundedSkewSSYT (d + e) inner outer}
     (hν : T.val.splitShape d = ν) {i j : ℕ} (hout : (i, j) ∈ outer) (h : (i, j) ∉ ν) :
     d ≤ T.val i j :=
   Nat.le_of_not_lt fun hlt => h ((mem_iff_of_splitShape_eq hν).mpr ⟨hout, Or.inr hlt⟩)
 
-/-- The filling underlying `TauCeti.BoundedSkewSSYT.lowerPart`. -/
+/-- The filling underlying {forward}`TauCeti.BoundedSkewSSYT.lowerPart`. -/
 private def lowerTableau (T : BoundedSkewSSYT (d + e) inner outer) (ν : YoungDiagram)
     (hν : T.val.splitShape d = ν) : SkewSemistandardYoungTableau inner ν where
   entry i j := if (i, j) ∈ ν then T.val i j else 0
@@ -1043,10 +1076,10 @@ private theorem lowerTableau_apply (T : BoundedSkewSSYT (d + e) inner outer) (ν
     lowerTableau T ν hν i j = if (i, j) ∈ ν then T.val i j else 0 :=
   (rfl)
 
-/-- **The lower part of a tableau split at `d`**: the entries smaller than `d`, as a tableau of
-shape `ν / inner` in `d` letters, where `ν` is the split shape. The shape is passed as a parameter,
-together with the equation identifying it, so that the result lives in a type that does not depend
-on `T`. -/
+/-- *The lower part of a tableau split at {lean}`d`*: the entries smaller than {lean}`d`, as a
+tableau of shape $`\nu / \mathrm{inner}` in {lean}`d` letters, where {lean}`ν` is the split shape.
+The shape is passed as a parameter, together with the equation identifying it, so that the result
+lives in a type that does not depend on {lean}`T`. -/
 def lowerPart (T : BoundedSkewSSYT (d + e) inner outer) (ν : YoungDiagram)
     (hν : T.val.splitShape d = ν) : BoundedSkewSSYT d inner ν :=
   ⟨lowerTableau T ν hν, fun i j hc => by
@@ -1061,7 +1094,7 @@ theorem lowerPart_apply (T : BoundedSkewSSYT (d + e) inner outer) (ν : YoungDia
     (lowerPart T ν hν).val i j = if (i, j) ∈ ν then T.val i j else 0 :=
   lowerTableau_apply T ν hν i j
 
-/-- The filling underlying `TauCeti.BoundedSkewSSYT.upperPart`. -/
+/-- The filling underlying {forward}`TauCeti.BoundedSkewSSYT.upperPart`. -/
 private def upperTableau (T : BoundedSkewSSYT (d + e) inner outer) (ν : YoungDiagram)
     (hν : T.val.splitShape d = ν) : SkewSemistandardYoungTableau ν outer where
   entry i j := if (i, j) ∈ ν then 0 else T.val i j - d
@@ -1083,10 +1116,10 @@ private theorem upperTableau_apply (T : BoundedSkewSSYT (d + e) inner outer) (ν
     upperTableau T ν hν i j = if (i, j) ∈ ν then 0 else T.val i j - d :=
   (rfl)
 
-/-- **The upper part of a tableau split at `d`**: the entries at least `d`, lowered by `d`, as a
-tableau of shape `outer / ν` in `e` letters, where `ν` is the split shape. The shape is passed as a
-parameter, together with the equation identifying it, so that the result lives in a type that does
-not depend on `T`. -/
+/-- *The upper part of a tableau split at {lean}`d`*: the entries at least {lean}`d`, lowered by
+{lean}`d`, as a tableau of shape $`\mathrm{outer} / \nu` in {lean}`e` letters, where {lean}`ν` is
+the split shape. The shape is passed as a parameter, together with the equation identifying it, so
+that the result lives in a type that does not depend on {lean}`T`. -/
 def upperPart (T : BoundedSkewSSYT (d + e) inner outer) (ν : YoungDiagram)
     (hν : T.val.splitShape d = ν) : BoundedSkewSSYT e ν outer :=
   ⟨upperTableau T ν hν, fun i j hc => by
@@ -1103,7 +1136,7 @@ theorem upperPart_apply (T : BoundedSkewSSYT (d + e) inner outer) (ν : YoungDia
     (upperPart T ν hν).val i j = if (i, j) ∈ ν then 0 else T.val i j - d :=
   upperTableau_apply T ν hν i j
 
-/-- The filling underlying `TauCeti.BoundedSkewSSYT.glue`. -/
+/-- The filling underlying {forward}`TauCeti.BoundedSkewSSYT.glue`. -/
 private def glueTableau (U : BoundedSkewSSYT d inner ν) (V : BoundedSkewSSYT e ν outer) :
     SkewSemistandardYoungTableau inner outer where
   entry i j := if (i, j) ∈ ν then U.val i j else if (i, j) ∈ outer then V.val i j + d else 0
@@ -1144,9 +1177,9 @@ private theorem glueTableau_apply (U : BoundedSkewSSYT d inner ν) (V : BoundedS
       if (i, j) ∈ ν then U.val i j else if (i, j) ∈ outer then V.val i j + d else 0 :=
   (rfl)
 
-/-- **Gluing along the letter `d`**: a tableau of shape `ν / inner` in `d` letters and a tableau of
-shape `outer / ν` in `e` letters, the latter raised by `d`, form a tableau of shape
-`outer / inner` in `d + e` letters. -/
+/-- *Gluing along the letter {lean}`d`*: a tableau of shape $`\nu / \mathrm{inner}` in {lean}`d`
+letters and a tableau of shape $`\mathrm{outer} / \nu` in {lean}`e` letters, the latter raised by
+{lean}`d`, form a tableau of shape $`\mathrm{outer} / \mathrm{inner}` in $`d + e` letters. -/
 def glue (U : BoundedSkewSSYT d inner ν) (V : BoundedSkewSSYT e ν outer) :
     BoundedSkewSSYT (d + e) inner outer :=
   ⟨glueTableau U V, fun i j hc => by
@@ -1167,7 +1200,7 @@ theorem glue_apply (U : BoundedSkewSSYT d inner ν) (V : BoundedSkewSSYT e ν ou
       if (i, j) ∈ ν then U.val i j else if (i, j) ∈ outer then V.val i j + d else 0 :=
   glueTableau_apply U V i j
 
-/-- Gluing along the letter `d` recovers `ν` as the split shape at `d`. -/
+/-- Gluing along the letter {lean}`d` recovers {lean}`ν` as the split shape at {lean}`d`. -/
 @[simp]
 theorem splitShape_glue (U : BoundedSkewSSYT d inner ν) (V : BoundedSkewSSYT e ν outer) :
     (glue U V).val.splitShape d = ν := by
@@ -1203,7 +1236,7 @@ theorem upperPart_glue (U : BoundedSkewSSYT d inner ν) (V : BoundedSkewSSYT e �
   simp only [upperPart_apply, glue_apply, ite_eq_right hc.2, ite_eq_left hc.1,
     Nat.add_sub_cancel]
 
-/-- Gluing the two parts of a tableau split at `d` gives back the tableau. -/
+/-- Gluing the two parts of a tableau split at {lean}`d` gives back the tableau. -/
 @[simp]
 theorem glue_lowerPart_upperPart (T : BoundedSkewSSYT (d + e) inner outer)
     (hν : T.val.splitShape d = ν) : glue (lowerPart T ν hν) (upperPart T ν hν) = T := by
@@ -1216,9 +1249,10 @@ theorem glue_lowerPart_upperPart (T : BoundedSkewSSYT (d + e) inner outer)
     have hd := le_of_notMem_of_mem_outer hν hc.1 hν'
     omega
 
-/-- **Splitting the alphabet, fibrewise.** The tableaux of shape `outer / inner` in `d + e`
-letters with split shape `ν` at `d` correspond to pairs of a tableau of shape `ν / inner` in `d`
-letters and a tableau of shape `outer / ν` in `e` letters. -/
+/-- *Splitting the alphabet, fibrewise.* The tableaux of shape $`\mathrm{outer} / \mathrm{inner}` in
+$`d + e` letters with split shape {lean}`ν` at {lean}`d` correspond to pairs of a tableau of shape
+$`\nu / \mathrm{inner}` in {lean}`d` letters and a tableau of shape $`\mathrm{outer} / \nu` in
+{lean}`e` letters. -/
 def splitEquiv (ν : YoungDiagram) :
     {T : BoundedSkewSSYT (d + e) inner outer // T.val.splitShape d = ν} ≃
       BoundedSkewSSYT d inner ν × BoundedSkewSSYT e ν outer where
@@ -1241,10 +1275,10 @@ theorem splitEquiv_symm_apply (ν : YoungDiagram)
     (splitEquiv ν).symm p = ⟨glue p.1 p.2, splitShape_glue p.1 p.2⟩ :=
   (rfl)
 
-/-- **Splitting the alphabet in a sum over tableaux**: summing over the tableaux of shape
-`outer / inner` in `d + e` letters is summing, over the diagrams `ν` between `inner` and `outer`,
-over the pairs of a tableau of shape `ν / inner` in `d` letters and a tableau of shape `outer / ν`
-in `e` letters. -/
+/-- *Splitting the alphabet in a sum over tableaux*: summing over the tableaux of shape
+$`\mathrm{outer} / \mathrm{inner}` in $`d + e` letters is summing, over the diagrams $`\nu` between
+{lean}`inner` and {lean}`outer`, over the pairs of a tableau of shape $`\nu / \mathrm{inner}` in
+{lean}`d` letters and a tableau of shape $`\mathrm{outer} / \nu` in {lean}`e` letters. -/
 theorem sum_eq_sum_Icc {M : Type*} [AddCommMonoid M] (d e : ℕ) (inner outer : YoungDiagram)
     (f : ∀ ν : YoungDiagram, BoundedSkewSSYT d inner ν → BoundedSkewSSYT e ν outer → M) :
     ∑ T : BoundedSkewSSYT (d + e) inner outer,
@@ -1262,7 +1296,7 @@ theorem sum_eq_sum_Icc {M : Type*} [AddCommMonoid M] (d e : ℕ) (inner outer : 
   obtain ⟨T, rfl⟩ := T
   rw [splitEquiv_apply]
 
-/-- Splitting at `d` keeps the multiplicity of every letter below `d`. -/
+/-- Splitting at {lean}`d` keeps the multiplicity of every letter below {lean}`d`. -/
 @[simp]
 theorem content_lowerPart (T : BoundedSkewSSYT (d + e) inner outer)
     (hν : T.val.splitShape d = ν) {k : ℕ} (hk : k < d) :
@@ -1281,7 +1315,8 @@ theorem content_lowerPart (T : BoundedSkewSSYT (d + e) inner outer)
     have hν' : (i, j) ∈ ν := h.mpr ⟨hout, Or.inr hk⟩
     exact ⟨⟨hν', hin⟩, by rw [ite_eq_left hν']⟩
 
-/-- Splitting at `d` lowers every letter of the upper part by `d`, keeping its multiplicity. -/
+/-- Splitting at {lean}`d` lowers every letter of the upper part by {lean}`d`, keeping its
+multiplicity. -/
 @[simp]
 theorem content_upperPart (T : BoundedSkewSSYT (d + e) inner outer)
     (hν : T.val.splitShape d = ν) (k : ℕ) :

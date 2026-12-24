@@ -7,42 +7,48 @@ module
 
 public import Mathlib.Computability.DFA
 import Mathlib.Data.ZMod.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deterministic finite automata with output
 
-A deterministic automaton with output (DFAO) with input alphabet `α`, states `σ` and output
-alphabet `Δ` consists of a transition function `step : σ → α → σ`, an initial state `start` and
-an output function `output : σ → Δ`. Where Mathlib's `DFA` only accepts or rejects a word, a
-DFAO attaches an arbitrary output to the state it reaches. These automata are the machines that
-compute automatic sequences, the objects of the theorems of Christol and Cobham.
+A deterministic automaton with output (DFAO) with input alphabet $`\alpha`, states $`\sigma` and
+output alphabet $`\Delta` consists of a transition function
+$`\operatorname{step} : \sigma \to \alpha \to \sigma`, an initial state
+{forward (full := TauCeti.DFAO.start)}`start` and an output function
+$`\operatorname{output} : \sigma \to \Delta`. Where Mathlib's {name}`DFA` only accepts or rejects a
+word, a DFAO attaches an arbitrary output to the state it reaches. These automata are the machines
+that compute automatic sequences, the objects of the theorems of Christol and Cobham.
 
-As for Mathlib's `DFA`, words are read from the head of the list, and the structure does not
+As for Mathlib's {name}`DFA`, words are read from the head of the list, and the structure does not
 require finitely many states; finiteness is imposed where it is used.
 
 ## Main definitions and results
 
-* `TauCeti.DFAO`: a deterministic automaton with output.
-* `TauCeti.DFAO.evalFrom`, `TauCeti.DFAO.eval`: the state reached on a word, from a given state
-  or from the initial state; `TauCeti.DFAO.evalFrom_eq_foldl` unfolds the former.
-* `TauCeti.DFAO.evalFrom_append`: running on `x ++ y` runs on `x` and then on `y`.
-* `TauCeti.DFAO.toDFA`: the Mathlib `DFA` accepting the words whose output lies in a set `S`;
-  `TauCeti.DFAO.mem_accepts_toDFA` describes its language.
-* `TauCeti.DFAO.mapOutput`, `TauCeti.DFAO.prod`: post-composition of the output, and the
-  product automaton running two automata in parallel.
-* `TauCeti.DFAO.reindex`: relabelling the states along an equivalence, as Mathlib's
-  `DFA.reindex`.
-* `TauCeti.DFAO.comap`: changing the input alphabet along a map.
-* `TauCeti.DFAO.reverse`: a finite-state reversal construction, with arbitrary input and output
-  alphabets; `TauCeti.DFAO.output_eval_reverse` specifies its output on every word.
+* {forward}`TauCeti.DFAO`: a deterministic automaton with output.
+* {forward}`TauCeti.DFAO.evalFrom`, {forward}`TauCeti.DFAO.eval`: the state reached on a word, from
+  a given state or from the initial state; {forward}`TauCeti.DFAO.evalFrom_eq_foldl` unfolds the
+  former.
+* {forward}`TauCeti.DFAO.evalFrom_append`: running on $`x ++ y` runs on $`x` and then on $`y`.
+* {forward}`TauCeti.DFAO.toDFA`: the Mathlib {name}`DFA` accepting the words whose output lies in a
+  set $`S`; {forward}`TauCeti.DFAO.mem_accepts_toDFA` describes its language.
+* {forward}`TauCeti.DFAO.mapOutput`, {forward}`TauCeti.DFAO.prod`: post-composition of the output,
+  and the product automaton running two automata in parallel.
+* {forward}`TauCeti.DFAO.reindex`: relabelling the states along an equivalence, as Mathlib's
+  {name}`DFA.reindex`.
+* {forward}`TauCeti.DFAO.comap`: changing the input alphabet along a map.
+* {forward}`TauCeti.DFAO.reverse`: a finite-state reversal construction, with arbitrary input and
+  output alphabets; {forward}`TauCeti.DFAO.output_eval_reverse` specifies its output on every word.
 
 ## References
 
-* Andrew Bridy, *Automatic sequences and curves over finite fields*, Algebra & Number Theory
+* Andrew Bridy, _Automatic sequences and curves over finite fields_, Algebra & Number Theory
   11 (2017), Section 2.1.
 * G. Christol, T. Kamae, M. Mendès France, G. Rauzy, *Suites algébriques, automates et
   substitutions*, Bull. Soc. Math. France 108 (1980), Section 4.
-* Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem*, 2018,
+* Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_, 2018,
   arXiv:1801.06704, Definition 2 and Lemma 5.
 -/
 
@@ -52,8 +58,8 @@ universe u v w x y z
 
 namespace TauCeti
 
-/-- A **deterministic automaton with output** (DFAO) with input alphabet `α`, states `σ` and
-output alphabet `Δ`: a transition function, an initial state and an output function. No
+/-- A *deterministic automaton with output* (DFAO) with input alphabet {lean}`α`, states {lean}`σ`
+and output alphabet {lean}`Δ`: a transition function, an initial state and an output function. No
 finiteness is assumed. -/
 @[ext]
 structure DFAO (α : Type u) (σ : Type v) (Δ : Type w) where
@@ -68,16 +74,17 @@ namespace DFAO
 
 variable {α : Type u} {σ : Type v} {Δ : Type w} (M : DFAO α σ Δ)
 
-/-- `M.evalFrom s x` is the state reached by running `M` on the word `x` from the state `s`,
-reading `x` from its head. -/
+/-- {lean}`M.evalFrom s x` is the state reached by running {lean}`M` on the word {lean}`x` from the
+state {lean}`s`, reading {lean}`x` from its head. -/
 def evalFrom (s : σ) (x : List α) : σ :=
   x.foldl M.step s
 
-/-- `M.eval x` is the state reached by running `M` on the word `x` from its initial state. -/
+/-- {lean}`M.eval x` is the state reached by running {lean}`M` on the word {lean}`x` from its
+initial state. -/
 def eval (x : List α) : σ :=
   M.evalFrom M.start x
 
-/-- Running `M` from `s` on `x` folds its transition function along `x`. -/
+/-- Running {lean}`M` from {lean}`s` on {lean}`x` folds its transition function along {lean}`x`. -/
 theorem evalFrom_eq_foldl (s : σ) (x : List α) : M.evalFrom s x = x.foldl M.step s :=
   (rfl)
 
@@ -126,9 +133,9 @@ theorem eval_append_singleton (x : List α) (a : α) :
 
 /-! ### The acceptor of a set of outputs -/
 
-/-- The Mathlib `DFA` with the transitions of `M` whose accepting states are those with output in
-`S`. It accepts exactly the words on which `M` outputs an element of `S`
-(`TauCeti.DFAO.mem_accepts_toDFA`). -/
+/-- The Mathlib {name}`DFA` with the transitions of {lean}`M` whose accepting states are those with
+output in {lean}`S`. It accepts exactly the words on which {lean}`M` outputs an element of {lean}`S`
+({forward}`TauCeti.DFAO.mem_accepts_toDFA`). -/
 def toDFA (S : Set Δ) : DFA α σ where
   step := M.step
   start := M.start
@@ -155,7 +162,8 @@ theorem evalFrom_toDFA (S : Set Δ) (s : σ) (x : List α) :
 theorem eval_toDFA (S : Set Δ) (x : List α) : (M.toDFA S).eval x = M.eval x :=
   (rfl)
 
-/-- A word is accepted by `M.toDFA S` exactly when `M` outputs an element of `S` on it. -/
+/-- A word is accepted by {lean}`M.toDFA S` exactly when {lean}`M` outputs an element of {lean}`S`
+on it. -/
 @[simp]
 theorem mem_accepts_toDFA {S : Set Δ} {x : List α} :
     x ∈ (M.toDFA S).accepts ↔ M.output (M.eval x) ∈ S := by
@@ -163,7 +171,8 @@ theorem mem_accepts_toDFA {S : Set Δ} {x : List α} :
 
 /-! ### Changing the output and running two automata in parallel -/
 
-/-- Change the output alphabet of `M` along `f`: the same transitions, with output `f ∘ output`. -/
+/-- Change the output alphabet of {lean}`M` along {lean}`f`: the same transitions, with output
+{forward_lean}`f ∘ output`. -/
 def mapOutput {Δ' : Type x} (f : Δ → Δ') : DFAO α σ Δ' where
   step := M.step
   start := M.start
@@ -188,7 +197,8 @@ theorem evalFrom_mapOutput {Δ' : Type x} (f : Δ → Δ') (s : σ) (x : List α
   (rfl)
 
 /-- Changing the output does not change the state reached; with
-`TauCeti.DFAO.mapOutput_output`, the output on a word is `f` applied to the original output. -/
+{name}`TauCeti.DFAO.mapOutput_output`, the output on a word is {lean}`f` applied to the original
+output. -/
 @[simp]
 theorem eval_mapOutput {Δ' : Type x} (f : Δ → Δ') (x : List α) :
     (M.mapOutput f).eval x = M.eval x :=
@@ -203,8 +213,8 @@ theorem mapOutput_mapOutput {Δ' : Type x} {Δ'' : Type z} (f : Δ → Δ') (g :
     (M.mapOutput f).mapOutput g = M.mapOutput (g ∘ f) :=
   (rfl)
 
-/-- The product automaton, running `M` and `N` in parallel on the same input and outputting the
-pair of their outputs. -/
+/-- The product automaton, running {lean}`M` and {lean}`N` in parallel on the same input and
+outputting the pair of their outputs. -/
 def prod {τ : Type x} {Δ' : Type y} (N : DFAO α τ Δ') : DFAO α (σ × τ) (Δ × Δ') where
   step q a := (M.step q.1 a, N.step q.2 a)
   start := (M.start, N.start)
@@ -240,7 +250,8 @@ theorem eval_prod {τ : Type x} {Δ' : Type y} (N : DFAO α τ Δ') (x : List α
 
 /-! ### Changing the input alphabet -/
 
-/-- Change the input alphabet along `f`, applying `f` to each letter before taking a step. -/
+/-- Change the input alphabet along {lean}`f`, applying {lean}`f` to each letter before taking a
+step. -/
 def comap {α' : Type x} (f : α' → α) : DFAO α' σ Δ where
   step s a := M.step s (f a)
   start := M.start
@@ -291,7 +302,7 @@ theorem toDFA_comap {α' : Type x} (f : α' → α) (S : Set Δ) :
 
 /-! ### Reversing the reading order -/
 
-/-- An automaton computing the output of `M` on the reversed word. Its states are functions
+/-- An automaton computing the output of {lean}`M` on the reversed word. Its states are functions
 from the original states to the image of the output map. Thus finite original states suffice
 for finite reversed states, even when the input or output alphabet is infinite. -/
 def reverse : DFAO α (σ → Set.range M.output) Δ where
@@ -312,7 +323,7 @@ theorem reverse_start_coe (q : σ) : (M.reverse.start q : Δ) = M.output q :=
 theorem reverse_output (f : σ → Set.range M.output) : M.reverse.output f = f M.start :=
   (rfl)
 
-/-- Running the reversed automaton from `f` precomposes `f` with the original run on the
+/-- Running the reversed automaton from {lean}`f` precomposes {lean}`f` with the original run on the
 reversed word. This describes every state, not only the output at the initial state. -/
 theorem evalFrom_reverse (f : σ → Set.range M.output) (w : List α) (q : σ) :
     (M.reverse.evalFrom f w) q = f (M.evalFrom q w.reverse) := by
@@ -375,7 +386,7 @@ theorem evalFrom_reindex {σ' : Type x} (g : σ ≃ σ') (s : σ') (x : List α)
   | cons a x ih => simp [ih]
 
 /-- The relabelled automaton reaches the relabelled state, so it has the same output on every
-word (`TauCeti.DFAO.output_eval_reindex`). -/
+word ({forward}`TauCeti.DFAO.output_eval_reindex`). -/
 @[simp]
 theorem eval_reindex {σ' : Type x} (g : σ ≃ σ') (x : List α) :
     (reindex g M).eval x = g (M.eval x) := by
@@ -402,7 +413,7 @@ example {α σ Δ : Type*} (M : DFAO α σ Δ) :
     M.reverse.output (M.reverse.eval []) = M.output M.start := by
   simp
 
-/-- The parity automaton on `Fin 2`, adding the letters in `ZMod 2`. -/
+/-- The parity automaton on {lean}`Fin 2`, adding the letters in {lean}`ZMod 2`. -/
 private def parityDFAO : DFAO (Fin 2) (ZMod 2) (ZMod 2) := ⟨fun s a => s + (a : ℕ), 0, id⟩
 
 /-- The parity automaton outputs the parity of the number of ones of a word. -/

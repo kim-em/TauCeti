@@ -11,55 +11,61 @@ public import Mathlib.RingTheory.Idempotents
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral idempotents of a strongly regular graph
 
-Let `G` be a strongly regular graph with parameters `(n, k, ℓ, μ)`, adjacency matrix `A` and
-restricted eigenvalues `r = srgEigenvalueR k ℓ μ` and `s = srgEigenvalueS k ℓ μ`, and let `J` be
-the all-ones matrix. The matrices
+Let $`G` be a strongly regular graph with parameters $`(n, k, \mathcal{l}, \mu)`, adjacency matrix
+$`A` and restricted eigenvalues $`r = \operatorname{srgEigenvalueR}(k, \mathcal{l}, \mu)` and
+$`s = \operatorname{srgEigenvalueS}(k, \mathcal{l}, \mu)`, and let $`J` be the all-ones matrix. The
+matrices
 
-  `E_r = (A - s I - (k - s) J / n) / (r - s)`, `E_s = (r I - A + (k - r) J / n) / (r - s)`
+  $`E_r = (A - s I - (k - s) J / n) / (r - s)`, $`E_s = (r I - A + (k - r) J / n) / (r - s)`
 
-lie in the Bose–Mesner algebra spanned by `I`, `A` and `J`. When `G` is neither complete nor
-edgeless, `r ≠ s`, and expanding with `A² = (ℓ - μ) A + (k - μ) I + μ J`, `A J = J A = k J`,
-`J² = n J`, `r + s = ℓ - μ`, `r s = μ - k` and `k (k - ℓ - 1) = (n - k - 1) μ` shows that
-`J / n`, `E_r` and `E_s` are a complete family of orthogonal idempotents, all nonzero, with
-`A = k J / n + r E_r + s E_s`. They are the primitive idempotents of the association scheme of `G`
-(`SimpleGraph.IsSRGWith.isAssocScheme_srgClass`).
+lie in the Bose–Mesner algebra spanned by $`I`, $`A` and $`J`. When $`G` is neither complete nor
+edgeless, $`r \ne s`, and expanding with $`A^2 = (\mathcal{l} - \mu) A + (k - \mu) I + \mu J`,
+$`A J = J A = k J`, $`J^2 = n J`, $`r + s = \mathcal{l} - \mu`, $`r s = \mu - k` and
+$`k (k - \mathcal{l} - 1) = (n - k - 1) \mu` shows that $`J / n`, $`E_r` and $`E_s` are a complete
+family of orthogonal idempotents, all nonzero, with $`A = k J / n + r E_r + s E_s`. They are the
+primitive idempotents of the association scheme of $`G`
+({name}`SimpleGraph.IsSRGWith.isAssocScheme_srgClass`).
 
-The relations `A E_r = r E_r` and `A E_s = s E_s` hold for every strongly regular graph, so the
-columns of `E_r` and `E_s` lie in the eigenspaces of `r` and `s`. They are also orthogonal to the
-all-ones vector when `G` is neither complete nor edgeless, since `J E_r = J E_s = 0`. Hence the
-range of `E_r` is smaller than the whole eigenspace of `r` when `r = k`, as happens for a disjoint
-union of at least two complete graphs of the same order at least `2`.
+The relations $`A E_r = r E_r` and $`A E_s = s E_s` hold for every strongly regular graph, so the
+columns of $`E_r` and $`E_s` lie in the eigenspaces of $`r` and $`s`. They are also orthogonal to
+the all-ones vector when $`G` is neither complete nor edgeless, since $`J E_r = J E_s = 0`. Hence
+the range of $`E_r` is smaller than the whole eigenspace of $`r` when $`r = k`, as happens for a
+disjoint union of at least two complete graphs of the same order at least $`2`.
 
 ## Main definitions
 
-* `SimpleGraph.idempotentR`, `SimpleGraph.idempotentS`: the matrices `E_r` and `E_s`.
+* {forward}`SimpleGraph.idempotentR`, {forward}`SimpleGraph.idempotentS`: the matrices $`E_r` and
+  $`E_s`.
 
 ## Main results
 
-* `SimpleGraph.idempotentR_mem_bmAlgebra_srgClass`,
-  `SimpleGraph.idempotentS_mem_bmAlgebra_srgClass`,
-  `SimpleGraph.smul_of_one_mem_bmAlgebra_srgClass`: `E_r`, `E_s` and `J / n` lie in the
-  Bose–Mesner algebra of the classes of `G`.
-* `SimpleGraph.IsSRGWith.completeOrthogonalIdempotents`: for a strongly regular graph that is
-  neither complete nor edgeless, `![J / n, E_r, E_s]` is a complete family of orthogonal
+* {forward}`SimpleGraph.idempotentR_mem_bmAlgebra_srgClass`,
+  {forward}`SimpleGraph.idempotentS_mem_bmAlgebra_srgClass`,
+  {forward}`SimpleGraph.smul_of_one_mem_bmAlgebra_srgClass`: $`E_r`, $`E_s` and $`J / n` lie in the
+  Bose–Mesner algebra of the classes of $`G`.
+* {forward}`SimpleGraph.IsSRGWith.completeOrthogonalIdempotents`: for a strongly regular graph that
+  is neither complete nor edgeless, $`(J / n, E_r, E_s)` is a complete family of orthogonal
   idempotents.
-* `SimpleGraph.IsSRGWith.idempotentR_ne_zero`, `SimpleGraph.IsSRGWith.idempotentS_ne_zero`:
-  `E_r` and `E_s` are nonzero.
-* `SimpleGraph.IsSRGWith.adjMatrix_mul_idempotentR`,
-  `SimpleGraph.IsSRGWith.idempotentR_mul_adjMatrix`,
-  `SimpleGraph.IsSRGWith.adjMatrix_mul_idempotentS`,
-  `SimpleGraph.IsSRGWith.idempotentS_mul_adjMatrix`: the eigenvalue relations
-  `A E_r = E_r A = r E_r` and `A E_s = E_s A = s E_s`.
-* `SimpleGraph.IsSRGWith.adjMatrix_eq_smul_add_smul_idempotentR_add_smul_idempotentS`:
-  `A = k J / n + r E_r + s E_s` for a strongly regular graph that is not complete.
+* {forward}`SimpleGraph.IsSRGWith.idempotentR_ne_zero`,
+  {forward}`SimpleGraph.IsSRGWith.idempotentS_ne_zero`: $`E_r` and $`E_s` are nonzero.
+* {forward}`SimpleGraph.IsSRGWith.adjMatrix_mul_idempotentR`,
+  {forward}`SimpleGraph.IsSRGWith.idempotentR_mul_adjMatrix`,
+  {forward}`SimpleGraph.IsSRGWith.adjMatrix_mul_idempotentS`,
+  {forward}`SimpleGraph.IsSRGWith.idempotentS_mul_adjMatrix`: the eigenvalue relations
+  $`A E_r = E_r A = r E_r` and $`A E_s = E_s A = s E_s`.
+* {forward}`SimpleGraph.IsSRGWith.adjMatrix_eq_smul_add_smul_idempotentR_add_smul_idempotentS`:
+  $`A = k J / n + r E_r + s E_s` for a strongly regular graph that is not complete.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §11.2,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §11.2,
   p. 167.
 -/
 
@@ -75,25 +81,25 @@ section Defs
 
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The spectral idempotent `E_r = (A - s I - (k - s) J / n) / (r - s)` of a strongly regular
-graph with parameters `(n, k, ℓ, μ)`, where `r` and `s` are `srgEigenvalueR k ℓ μ` and
-`srgEigenvalueS k ℓ μ`: the idempotent with coefficient `r` in the decomposition
-`A = k J / n + r E_r + s E_s` of a graph that is neither complete nor edgeless. -/
+/-- The spectral idempotent $`E_r = (A - s I - (k - s) J / n) / (r - s)` of a strongly regular graph
+with parameters $`(n, k, \mathcal{l}, \mu)`, where $`r` and $`s` are {lean}`srgEigenvalueR k ℓ μ`
+and {lean}`srgEigenvalueS k ℓ μ`: the idempotent with coefficient $`r` in the decomposition
+$`A = k J / n + r E_r + s E_s` of a graph that is neither complete nor edgeless. -/
 noncomputable def idempotentR (k ℓ μ : ℕ) : Matrix V V ℝ :=
   (srgEigenvalueR k ℓ μ - srgEigenvalueS k ℓ μ)⁻¹ •
     (G.adjMatrix ℝ - srgEigenvalueS k ℓ μ • (1 : Matrix V V ℝ) -
       ((k : ℝ) - srgEigenvalueS k ℓ μ) • ((Fintype.card V : ℝ)⁻¹ • Matrix.of fun _ _ ↦ (1 : ℝ)))
 
-/-- The spectral idempotent `E_s = (r I - A + (k - r) J / n) / (r - s)` of a strongly regular
-graph with parameters `(n, k, ℓ, μ)`, where `r` and `s` are `srgEigenvalueR k ℓ μ` and
-`srgEigenvalueS k ℓ μ`: the idempotent with coefficient `s` in the decomposition
-`A = k J / n + r E_r + s E_s` of a graph that is neither complete nor edgeless. -/
+/-- The spectral idempotent $`E_s = (r I - A + (k - r) J / n) / (r - s)` of a strongly regular graph
+with parameters $`(n, k, \mathcal{l}, \mu)`, where $`r` and $`s` are {lean}`srgEigenvalueR k ℓ μ`
+and {lean}`srgEigenvalueS k ℓ μ`: the idempotent with coefficient $`s` in the decomposition
+$`A = k J / n + r E_r + s E_s` of a graph that is neither complete nor edgeless. -/
 noncomputable def idempotentS (k ℓ μ : ℕ) : Matrix V V ℝ :=
   (srgEigenvalueR k ℓ μ - srgEigenvalueS k ℓ μ)⁻¹ •
     (srgEigenvalueR k ℓ μ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ +
       ((k : ℝ) - srgEigenvalueR k ℓ μ) • ((Fintype.card V : ℝ)⁻¹ • Matrix.of fun _ _ ↦ (1 : ℝ)))
 
-/-- The defining formula of `SimpleGraph.idempotentR`. -/
+/-- The defining formula of {name}`SimpleGraph.idempotentR`. -/
 theorem idempotentR_def (k ℓ μ : ℕ) :
     G.idempotentR k ℓ μ = (srgEigenvalueR k ℓ μ - srgEigenvalueS k ℓ μ)⁻¹ •
       (G.adjMatrix ℝ - srgEigenvalueS k ℓ μ • (1 : Matrix V V ℝ) -
@@ -101,7 +107,7 @@ theorem idempotentR_def (k ℓ μ : ℕ) :
           ((Fintype.card V : ℝ)⁻¹ • Matrix.of fun _ _ ↦ (1 : ℝ))) :=
   (rfl)
 
-/-- The defining formula of `SimpleGraph.idempotentS`. -/
+/-- The defining formula of {name}`SimpleGraph.idempotentS`. -/
 theorem idempotentS_def (k ℓ μ : ℕ) :
     G.idempotentS k ℓ μ = (srgEigenvalueR k ℓ μ - srgEigenvalueS k ℓ μ)⁻¹ •
       (srgEigenvalueR k ℓ μ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ +
@@ -113,27 +119,27 @@ end Defs
 
 variable {G : SimpleGraph V} [DecidableRel G.Adj] {n k ℓ μ : ℕ}
 
-/-- The scaled all-ones matrix `J / n` lies in the Bose–Mesner algebra of the classes of a
+/-- The scaled all-ones matrix $`J / n` lies in the Bose–Mesner algebra of the classes of a
 graph. -/
 theorem smul_of_one_mem_bmAlgebra_srgClass :
     (Fintype.card V : ℝ)⁻¹ • (of fun _ _ ↦ (1 : ℝ) : Matrix V V ℝ) ∈ bmAlgebra G.srgClass :=
   Submodule.smul_mem _ _ of_one_mem_bmAlgebra_srgClass
 
-/-- `E_r` lies in the Bose–Mesner algebra of the classes of a graph. -/
+/-- $`E_r` lies in the Bose–Mesner algebra of the classes of a graph. -/
 theorem idempotentR_mem_bmAlgebra_srgClass (k ℓ μ : ℕ) :
     G.idempotentR k ℓ μ ∈ bmAlgebra G.srgClass :=
   Submodule.smul_mem _ _ (sub_mem (sub_mem adjMatrix_mem_bmAlgebra_srgClass
     (Submodule.smul_mem _ _ one_mem_bmAlgebra_srgClass))
       (Submodule.smul_mem _ _ smul_of_one_mem_bmAlgebra_srgClass))
 
-/-- `E_s` lies in the Bose–Mesner algebra of the classes of a graph. -/
+/-- $`E_s` lies in the Bose–Mesner algebra of the classes of a graph. -/
 theorem idempotentS_mem_bmAlgebra_srgClass (k ℓ μ : ℕ) :
     G.idempotentS k ℓ μ ∈ bmAlgebra G.srgClass :=
   Submodule.smul_mem _ _ (add_mem (sub_mem (Submodule.smul_mem _ _ one_mem_bmAlgebra_srgClass)
     adjMatrix_mem_bmAlgebra_srgClass)
       (Submodule.smul_mem _ _ smul_of_one_mem_bmAlgebra_srgClass))
 
-/-- The products of the adjacency matrix `A` and the scaled all-ones matrix `J / n` of a strongly
+/-- The products of the adjacency matrix $`A` and the scaled all-ones matrix $`J / n` of a strongly
 regular graph with at least one vertex. -/
 private theorem IsSRGWith.adjMatrix_products (h : G.IsSRGWith n k ℓ μ) (hn : 0 < n) :
     let A := G.adjMatrix ℝ
@@ -149,8 +155,8 @@ private theorem IsSRGWith.adjMatrix_products (h : G.IsSRGWith n k ℓ μ) (hn : 
   · rw [← sq, (isSRGWith_iff_adjMatrix_sq_eq (R := ℝ)).1 h |>.2]
     simp only [J, A, smul_smul, hcard, mul_assoc, mul_inv_cancel₀ hn', mul_one]
 
-/-- The products of `J / n` and of the numerators `A - s I - (k - s) J / n` and
-`r I - A + (k - r) J / n` of `E_r` and `E_s`, for a strongly regular graph with at least one
+/-- The products of $`J / n` and of the numerators $`A - s I - (k - s) J / n` and
+$`r I - A + (k - r) J / n` of $`E_r` and $`E_s`, for a strongly regular graph with at least one
 vertex. -/
 private theorem IsSRGWith.idempotent_products (h : G.IsSRGWith n k ℓ μ) (hn : 0 < n)
     (hΔ : 0 ≤ srgDiscriminant k ℓ μ) :
@@ -179,8 +185,8 @@ private theorem IsSRGWith.idempotent_products (h : G.IsSRGWith n k ℓ μ) (hn :
     (h₂ - (k : ℝ) * h₁ + hp) • J
 
 /-- The products, on both sides, of the adjacency matrix with the numerators
-`A - s I - (k - s) J / n` and `r I - A + (k - r) J / n` of `E_r` and `E_s`, for a strongly regular
-graph with at least one vertex. -/
+$`A - s I - (k - s) J / n` and $`r I - A + (k - r) J / n` of $`E_r` and $`E_s`, for a strongly
+regular graph with at least one vertex. -/
 private theorem IsSRGWith.adjMatrix_mul_numerators (h : G.IsSRGWith n k ℓ μ) (hn : 0 < n)
     (hΔ : 0 ≤ srgDiscriminant k ℓ μ) :
     let A := G.adjMatrix ℝ
@@ -206,7 +212,7 @@ private theorem IsSRGWith.adjMatrix_mul_numerators (h : G.IsSRGWith n k ℓ μ) 
   all_goals linear_combination (norm := module) h₁ • A - h₂ • (1 : Matrix V V ℝ) -
     ((k : ℝ) * h₁ - h₂ - hp) • J
 
-/-- The products, on both sides, of the adjacency matrix with `E_r` and `E_s`. -/
+/-- The products, on both sides, of the adjacency matrix with $`E_r` and $`E_s`. -/
 private theorem IsSRGWith.adjMatrix_mul_idempotents (h : G.IsSRGWith n k ℓ μ) :
     let A := G.adjMatrix ℝ
     let r := srgEigenvalueR k ℓ μ
@@ -231,28 +237,28 @@ private theorem IsSRGWith.adjMatrix_mul_idempotents (h : G.IsSRGWith n k ℓ μ)
     simp only [A, r, s, mul_smul_comm, smul_mul_assoc, hR, hR', hS, hS',
       smul_comm (srgEigenvalueR k ℓ μ), smul_comm (srgEigenvalueS k ℓ μ), and_self]
 
-/-- `A E_r = r E_r` for every strongly regular graph. -/
+/-- $`A E_r = r E_r` for every strongly regular graph. -/
 theorem IsSRGWith.adjMatrix_mul_idempotentR (h : G.IsSRGWith n k ℓ μ) :
     G.adjMatrix ℝ * G.idempotentR k ℓ μ = srgEigenvalueR k ℓ μ • G.idempotentR k ℓ μ :=
   h.adjMatrix_mul_idempotents.1
 
-/-- `E_r A = r E_r` for every strongly regular graph. -/
+/-- $`E_r A = r E_r` for every strongly regular graph. -/
 theorem IsSRGWith.idempotentR_mul_adjMatrix (h : G.IsSRGWith n k ℓ μ) :
     G.idempotentR k ℓ μ * G.adjMatrix ℝ = srgEigenvalueR k ℓ μ • G.idempotentR k ℓ μ :=
   h.adjMatrix_mul_idempotents.2.1
 
-/-- `A E_s = s E_s` for every strongly regular graph. -/
+/-- $`A E_s = s E_s` for every strongly regular graph. -/
 theorem IsSRGWith.adjMatrix_mul_idempotentS (h : G.IsSRGWith n k ℓ μ) :
     G.adjMatrix ℝ * G.idempotentS k ℓ μ = srgEigenvalueS k ℓ μ • G.idempotentS k ℓ μ :=
   h.adjMatrix_mul_idempotents.2.2.1
 
-/-- `E_s A = s E_s` for every strongly regular graph. -/
+/-- $`E_s A = s E_s` for every strongly regular graph. -/
 theorem IsSRGWith.idempotentS_mul_adjMatrix (h : G.IsSRGWith n k ℓ μ) :
     G.idempotentS k ℓ μ * G.adjMatrix ℝ = srgEigenvalueS k ℓ μ • G.idempotentS k ℓ μ :=
   h.adjMatrix_mul_idempotents.2.2.2
 
-/-- **The spectral idempotents.** For a strongly regular graph that is neither complete nor
-edgeless, `J / n`, `E_r` and `E_s` are a complete family of orthogonal idempotents. -/
+/-- *The spectral idempotents.* For a strongly regular graph that is neither complete nor
+edgeless, $`J / n`, $`E_r` and $`E_s` are a complete family of orthogonal idempotents. -/
 theorem IsSRGWith.completeOrthogonalIdempotents (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤)
     (hbot : G ≠ ⊥) :
     CompleteOrthogonalIdempotents
@@ -275,8 +281,8 @@ theorem IsSRGWith.completeOrthogonalIdempotents (h : G.IsSRGWith n k ℓ μ) (ht
       simpa [Fin.sum_univ_three, add_assoc] using this
     simp [hsum, smul_smul, hd]
 
-/-- For a strongly regular graph that is neither complete nor edgeless, `E_r ≠ 0`: otherwise `A`
-would be a combination of `I` and `J`. -/
+/-- For a strongly regular graph that is neither complete nor edgeless, $`E_r \ne 0`: otherwise $`A`
+would be a combination of $`I` and $`J`. -/
 theorem IsSRGWith.idempotentR_ne_zero (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤)
     (hbot : G ≠ ⊥) : G.idempotentR k ℓ μ ≠ 0 := by
   intro hE
@@ -286,8 +292,8 @@ theorem IsSRGWith.idempotentR_ne_zero (h : G.IsSRGWith n k ℓ μ) (htop : G ≠
     (((k : ℝ) - srgEigenvalueS k ℓ μ) * (Fintype.card V : ℝ)⁻¹) ?_
   linear_combination (norm := module) hE
 
-/-- For a strongly regular graph that is neither complete nor edgeless, `E_s ≠ 0`: otherwise `A`
-would be a combination of `I` and `J`. -/
+/-- For a strongly regular graph that is neither complete nor edgeless, $`E_s \ne 0`: otherwise $`A`
+would be a combination of $`I` and $`J`. -/
 theorem IsSRGWith.idempotentS_ne_zero (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤)
     (hbot : G ≠ ⊥) : G.idempotentS k ℓ μ ≠ 0 := by
   intro hE
@@ -297,8 +303,8 @@ theorem IsSRGWith.idempotentS_ne_zero (h : G.IsSRGWith n k ℓ μ) (htop : G ≠
     (((k : ℝ) - srgEigenvalueR k ℓ μ) * (Fintype.card V : ℝ)⁻¹) ?_
   linear_combination (norm := module) -hE
 
-/-- **The spectral decomposition of a strongly regular graph.** For a strongly regular graph that
-is not complete, `A = k J / n + r E_r + s E_s`. -/
+/-- *The spectral decomposition of a strongly regular graph.* For a strongly regular graph that
+is not complete, $`A = k J / n + r E_r + s E_s`. -/
 theorem IsSRGWith.adjMatrix_eq_smul_add_smul_idempotentR_add_smul_idempotentS
     (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤) :
     G.adjMatrix ℝ = (k : ℝ) • ((Fintype.card V : ℝ)⁻¹ • Matrix.of fun _ _ ↦ (1 : ℝ)) +

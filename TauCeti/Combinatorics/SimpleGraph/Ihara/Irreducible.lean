@@ -9,43 +9,46 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.Combinatorics.SimpleGraph.Hashimoto
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of the Hashimoto matrix
 
-The Hashimoto matrix `B` of a finite simple graph is irreducible (its quiver of positive entries
+The Hashimoto matrix $`B` of a finite simple graph is irreducible (its quiver of positive entries
 is strongly connected) exactly when every dart can be followed, by a walk that never steps
 straight back, to every dart. For a graph with at least one vertex and no isolated vertex this
-happens if and only if the graph is connected, every vertex has degree at least `2`, and the
-graph has more edges than vertices. For a connected graph of minimum degree `2` the last
+happens if and only if the graph is connected, every vertex has degree at least $`2`, and the
+graph has more edges than vertices. For a connected graph of minimum degree $`2` the last
 condition says that the graph is not a cycle: on a cycle a dart is never followed by its reversal.
 
 ## Main results
 
-* `SimpleGraph.isIrreducible_hashimotoMatrix_iff_transGen`: `B` is irreducible exactly when any
-  dart can be followed to any dart by a non-backtracking walk of positive length.
-* `SimpleGraph.isIrreducible_hashimotoMatrix`: for a connected graph of minimum degree `2` with
-  more edges than vertices, `B` is irreducible.
-* `SimpleGraph.not_isIrreducible_hashimotoMatrix_of_isRegularOfDegree_two`: for a nonempty
-  `2`-regular graph, such as a cycle, `B` is not irreducible.
-* `SimpleGraph.isIrreducible_hashimotoMatrix_iff`: for a graph with at least one vertex and no
-  isolated vertex, `B` is irreducible if and only if the graph is connected, has minimum degree
-  `2` and has more edges than vertices.
+* {forward}`SimpleGraph.isIrreducible_hashimotoMatrix_iff_transGen`: $`B` is irreducible exactly
+  when any dart can be followed to any dart by a non-backtracking walk of positive length.
+* {forward}`SimpleGraph.isIrreducible_hashimotoMatrix`: for a connected graph of minimum degree $`2`
+  with more edges than vertices, $`B` is irreducible.
+* {forward}`SimpleGraph.not_isIrreducible_hashimotoMatrix_of_isRegularOfDegree_two`: for a nonempty
+  $`2`-regular graph, such as a cycle, $`B` is not irreducible.
+* {forward}`SimpleGraph.isIrreducible_hashimotoMatrix_iff`: for a graph with at least one vertex and
+  no isolated vertex, $`B` is irreducible if and only if the graph is connected, has minimum degree
+  $`2` and has more edges than vertices.
 
 ## Implementation notes
 
-Sufficiency is a counting argument. In a connected graph of minimum degree `2` in which some dart
-`a` cannot be followed to its reversal, the darts reachable from `a` contain no dart together
+Sufficiency is a counting argument. In a connected graph of minimum degree $`2` in which some dart
+$`a` cannot be followed to its reversal, the darts reachable from $`a` contain no dart together
 with its reversal and are closed under non-backtracking steps. Each of them is then the unique
 reachable dart into its end, so following one non-backtracking step permutes them; hence each
-end has degree exactly `2`, and the ends are closed under adjacency, so every vertex has
-degree `2` and the graph has as many edges as vertices.
+end has degree exactly $`2`, and the ends are closed under adjacency, so every vertex has
+degree $`2` and the graph has as many edges as vertices.
 
 ## References
 
-* A. Terras, *Zeta Functions of Graphs: A Stroll through the Garden*, Cambridge Studies in Advanced
+* A. Terras, _Zeta Functions of Graphs: A Stroll through the Garden_, Cambridge Studies in Advanced
   Mathematics 128, Cambridge University Press, 2011, Theorem 11.10(3): sufficiency, for graphs
-  whose fundamental group has rank at least `2`, proved there by building non-backtracking walks
+  whose fundamental group has rank at least $`2`, proved there by building non-backtracking walks
   from a spanning tree. The counting argument above and the converse are not taken from there.
 -/
 
@@ -85,7 +88,7 @@ theorem transGen_nonBacktrackingDartAdj_of_preconnected (hc : G.Preconnected)
     | cons hxz _ ih => exact fun a b ha hb => (step a ⟨(_, _), hxz⟩ ha).trans (ih _ b rfl hb)
   exact walk (hc a.snd b.fst).some a b rfl rfl
 
-/-- In a `2`-regular graph, such as a cycle, no dart can be followed to its reversal by a
+/-- In a $`2`-regular graph, such as a cycle, no dart can be followed to its reversal by a
 non-backtracking walk. -/
 theorem not_transGen_nonBacktrackingDartAdj_symm_of_isRegularOfDegree_two [G.LocallyFinite]
     (hG : G.IsRegularOfDegree 2) (a : G.Dart) :
@@ -137,7 +140,7 @@ section
 
 variable [DecidableEq V] {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] [Nontrivial R]
 
-/-- The Hashimoto matrix of a nonempty `2`-regular graph, such as a cycle, is not irreducible. -/
+/-- The Hashimoto matrix of a nonempty $`2`-regular graph, such as a cycle, is not irreducible. -/
 theorem not_isIrreducible_hashimotoMatrix_of_isRegularOfDegree_two [G.LocallyFinite] [Nonempty V]
     (hG : G.IsRegularOfDegree 2) : ¬ (G.hashimotoMatrix R).IsIrreducible := by
   rw [isIrreducible_hashimotoMatrix_iff_transGen]
@@ -147,7 +150,7 @@ theorem not_isIrreducible_hashimotoMatrix_of_isRegularOfDegree_two [G.LocallyFin
     ⟨(v, w), hvw⟩ (h _ _)
 
 /-- If the Hashimoto matrix is irreducible, every vertex of positive degree has degree at
-least `2`. -/
+least $`2`. -/
 theorem two_le_degree_of_isIrreducible_hashimotoMatrix {v : V} [Fintype (G.neighborSet v)]
     (hB : (G.hashimotoMatrix R).IsIrreducible) (hv : 0 < G.degree v) : 2 ≤ G.degree v := by
   obtain ⟨w, hvw⟩ := G.degree_pos_iff_exists_adj v |>.mp hv
@@ -173,9 +176,9 @@ end
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- In a preconnected graph of minimum degree `2`, if a nonempty set `W` of darts is closed under
-non-backtracking steps and contains no dart together with its reversal, then every vertex has
-degree `2`. -/
+/-- In a preconnected graph of minimum degree $`2`, if a nonempty set {lean}`W` of darts is closed
+under non-backtracking steps and contains no dart together with its reversal, then every vertex has
+degree $`2`. -/
 private theorem degree_eq_two_of_closed (hc : G.Preconnected) (h2 : ∀ v, 2 ≤ G.degree v)
     {W : Set G.Dart} (hW : ∀ b c, b ∈ W → G.NonBacktrackingDartAdj b c → c ∈ W)
     (hWs : ∀ b ∈ W, b.symm ∉ W) {a : G.Dart} (ha : a ∈ W) (v : V) : G.degree v = 2 := by
@@ -222,7 +225,7 @@ private theorem degree_eq_two_of_closed (hc : G.Preconnected) (h2 : ∀ v, 2 ≤
   · simp [hzb]
   · simp [← huniq ⟨b, hb⟩ (nonBacktrackingDartAdj_mk hz hzb)]
 
-/-- In a preconnected graph of minimum degree `2` with more edges than vertices, every dart can be
+/-- In a preconnected graph of minimum degree $`2` with more edges than vertices, every dart can be
 followed to its reversal by a non-backtracking walk. -/
 theorem transGen_nonBacktrackingDartAdj_symm (hc : G.Preconnected) (h2 : ∀ v, 2 ≤ G.degree v)
     (he : Fintype.card V < #G.edgeFinset) (a : G.Dart) :
@@ -241,15 +244,15 @@ theorem transGen_nonBacktrackingDartAdj_symm (hc : G.Preconnected) (h2 : ∀ v, 
 
 variable [DecidableEq V] {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] [Nontrivial R]
 
-/-- **Sufficiency of the irreducibility criterion.** The Hashimoto matrix of a preconnected
-graph of minimum degree `2` with more edges than vertices is irreducible. -/
+/-- *Sufficiency of the irreducibility criterion.* The Hashimoto matrix of a preconnected
+graph of minimum degree $`2` with more edges than vertices is irreducible. -/
 theorem isIrreducible_hashimotoMatrix (hc : G.Preconnected) (h2 : ∀ v, 2 ≤ G.degree v)
     (he : Fintype.card V < #G.edgeFinset) : (G.hashimotoMatrix R).IsIrreducible :=
   isIrreducible_hashimotoMatrix_iff_transGen.mpr <|
     transGen_nonBacktrackingDartAdj_of_preconnected hc
       (transGen_nonBacktrackingDartAdj_symm hc h2 he)
 
-/-- If the Hashimoto matrix of a nonempty graph of minimum degree `2` is irreducible, the graph
+/-- If the Hashimoto matrix of a nonempty graph of minimum degree $`2` is irreducible, the graph
 has more edges than vertices. -/
 theorem card_lt_card_edgeFinset_of_isIrreducible_hashimotoMatrix [Nonempty V]
     (hB : (G.hashimotoMatrix R).IsIrreducible) (h2 : ∀ v, 2 ≤ G.degree v) :
@@ -262,10 +265,10 @@ theorem card_lt_card_edgeFinset_of_isIrreducible_hashimotoMatrix [Nonempty V]
     lia
   exact ((sum_eq_sum_iff_of_le fun v _ => h2 v).mp hsum v (mem_univ v)).symm
 
-/-- **The irreducibility criterion for the Hashimoto matrix.** For a graph with at least one
+/-- *The irreducibility criterion for the Hashimoto matrix.* For a graph with at least one
 vertex and no isolated vertex, the Hashimoto matrix is irreducible if and only if the graph is
-connected, every vertex has degree at least `2`, and there are more edges than vertices. For a
-connected graph of minimum degree `2` the last condition says that the graph is not a cycle. -/
+connected, every vertex has degree at least $`2`, and there are more edges than vertices. For a
+connected graph of minimum degree $`2` the last condition says that the graph is not a cycle. -/
 theorem isIrreducible_hashimotoMatrix_iff [Nonempty V] (h : ∀ v, 0 < G.degree v) :
     (G.hashimotoMatrix R).IsIrreducible ↔
       G.Connected ∧ (∀ v, 2 ≤ G.degree v) ∧ Fintype.card V < #G.edgeFinset := by

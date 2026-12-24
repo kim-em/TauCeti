@@ -9,30 +9,33 @@ public import TauCeti.Algebra.Homology.Curved.Duplex
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import TauCeti.CategoryTheory.Linear.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-projective matrix factorizations
 
-A matrix factorization of `w : S` is a curved duplex of `S`-modules with finitely generated
-projective components. We use `FGModuleCat S` for finite generation and take the full
+A matrix factorization of $`w : S` is a curved duplex of $`S`-modules with finitely generated
+projective components. We use {name}`FGModuleCat` of $`S` for finite generation and take the full
 subcategory on the objects whose components are projective. Thus its morphisms are exactly
 the closed even maps of curved duplexes, and its forgetful functor is fully faithful.
 
 The parity shift preserves matrix factorizations. The elementary factorization
-`P --𝟙--> P --w--> P` supplies contractible objects whenever `P` is finitely generated
+$`P --𝟙-\to P --w-\to P` supplies contractible objects whenever $`P` is finitely generated
 projective. These constructions are used in the homotopy and triangulated categories of
-matrix factorizations. An injective map `f : P → Q` of finitely generated projective modules
-whose cokernel is killed by `w` is the even differential of Eisenbud's factorization
-`P --f--> Q --d₁--> P`, where `f ∘ d₁ = w`
-(`TauCeti.MatrixFactorization.ofInjective`).
+matrix factorizations. An injective map $`f : P \to Q` of finitely generated projective modules
+whose cokernel is killed by $`w` is the even differential of Eisenbud's factorization
+$`P --f-\to Q --d_1-\to P`, where $`f \circ d_1 = w`
+({forward}`TauCeti.MatrixFactorization.ofInjective`).
 
 The matrix-factorization equations follow D. Eisenbud, *Homological algebra on a complete
-intersection, with an application to group representations*, Trans. Amer. Math. Soc. **260**
+intersection, with an application to group representations*, Trans. Amer. Math. Soc. *260*
 (1980), Section 5, where the components are finite free. The finite-projective formulation
 follows D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg
-models*, Proc. Steklov Inst. Math. **246** (2004), Sections 1.2 and 3. The ambient
+models*, Proc. Steklov Inst. Math. *246* (2004), Sections 1.2 and 3. The ambient
 curved-duplex convention follows
-`TauCeti.Algebra.Homology.Curved.Duplex`.
+{module}`TauCeti.Algebra.Homology.Curved.Duplex`.
 -/
 
 public section
@@ -46,13 +49,13 @@ open CategoryTheory Limits
 variable (S : Type u) [CommRing S] (w : S)
 
 /-- Curved duplexes whose even and odd components are projective modules. Finite generation is
-already part of the objects of `FGModuleCat S`. -/
+already part of the objects of {lean}`FGModuleCat S`. -/
 @[expose, implicit_reducible] def MatrixFactorization.isProjective :
     ObjectProperty (CurvedDuplex (FGModuleCat.{u} S) w) :=
   fun X ↦ Module.Projective S X.X₀ ∧ Module.Projective S X.X₁
 
-/-- The category of finite-projective matrix factorizations of the potential `w` over `S`.
-Its arrows are pairs of module maps commuting with both differentials. -/
+/-- The category of finite-projective matrix factorizations of the potential {lean}`w` over
+{lean}`S`. Its arrows are pairs of module maps commuting with both differentials. -/
 abbrev MatrixFactorization := (MatrixFactorization.isProjective S w).FullSubcategory
 
 namespace MatrixFactorization
@@ -65,18 +68,18 @@ instance (X : MatrixFactorization S w) : Module.Projective S X.obj.X₀ := X.pro
 /-- The odd component of a matrix factorization is projective. -/
 instance (X : MatrixFactorization S w) : Module.Projective S X.obj.X₁ := X.property.2
 
-/-- On elements of the even component, `d₁ ∘ d₀` is multiplication by the potential. -/
+/-- On elements of the even component, $`d_1 \circ d_0` is multiplication by the potential. -/
 theorem d₀_comp_d₁_apply (X : MatrixFactorization S w) (x : X.obj.X₀) :
     X.obj.d₁.hom.hom (X.obj.d₀.hom.hom x) = w • x :=
   congrArg (fun k ↦ k.hom.hom x) X.obj.d₀_comp_d₁
 
-/-- On elements of the odd component, `d₀ ∘ d₁` is multiplication by the potential. -/
+/-- On elements of the odd component, $`d_0 \circ d_1` is multiplication by the potential. -/
 theorem d₁_comp_d₀_apply (X : MatrixFactorization S w) (y : X.obj.X₁) :
     X.obj.d₀.hom.hom (X.obj.d₁.hom.hom y) = w • y :=
   congrArg (fun k ↦ k.hom.hom y) X.obj.d₁_comp_d₀
 
-/-- For a non-zero-divisor potential, the even-to-odd differential is injective: `d₁ ∘ d₀` is
-multiplication by `w`, which is injective on the projective, hence flat, even component. -/
+/-- For a non-zero-divisor potential, the even-to-odd differential is injective: $`d_1 \circ d_0` is
+multiplication by {lean}`w`, which is injective on the projective, hence flat, even component. -/
 theorem d₀_injective (hw : w ∈ nonZeroDivisors S) (X : MatrixFactorization S w) :
     Function.Injective X.obj.d₀.hom.hom := fun x x' h ↦
   Module.Flat.isSMulRegular_of_nonZeroDivisors (M := X.obj.X₀) hw <| by
@@ -214,8 +217,8 @@ def diskHomEquiv (P : FGModuleCat.{u} S) [Module.Projective S P]
   change ((CurvedDuplex.diskHomEquiv P X.obj).symm g).f₁ = g ≫ X.obj.d₀
   exact CurvedDuplex.diskHomEquiv_symm_apply_f₁ P X.obj g
 
-/-- The rank-one matrix factorization `S --a--> S --b--> S` of `w = a b`.
-Its components are finite free, with no regularity assumption on `S` or `w`. -/
+/-- The rank-one matrix factorization $`S --a-\to S --b-\to S` of {lean}`w = a * b`.
+Its components are finite free, with no regularity assumption on {lean}`S` or {lean}`w`. -/
 @[expose] def rankOne (a b : S) (h : a * b = w) : MatrixFactorization S w :=
   let P : FGModuleCat.{u} S := FGModuleCat.of S S
   ofCurvedDuplex
@@ -239,8 +242,8 @@ Its components are finite free, with no regularity assumption on `S` or `w`. -/
 @[simp] theorem rankOne_X₁ (a b : S) (h : a * b = w) :
     (rankOne a b h).obj.X₁ = FGModuleCat.of S S := rfl
 
-/-- The parity shift of `S --a--> S --b--> S` is isomorphic to
-`S --b--> S --a--> S`. The comparison is the identity in even parity and minus the
+/-- The parity shift of $`S --a-\to S --b-\to S` is isomorphic to
+$`S --b-\to S --a-\to S`. The comparison is the identity in even parity and minus the
 identity in odd parity, removing the two minus signs in the shifted differential. -/
 noncomputable def parityShiftRankOneIso (a b : S) (h : a * b = w) :
     parityShift.obj (rankOne a b h) ≅ rankOne b a (by rw [mul_comm, h]) :=
@@ -268,7 +271,7 @@ theorem parityShiftRankOneIso_inv_f₀ (a b : S) (h : a * b = w) :
 theorem parityShiftRankOneIso_inv_f₁ (a b : S) (h : a * b = w) :
     (parityShiftRankOneIso a b h).inv.hom.f₁ = -𝟙 (FGModuleCat.of S S) := (rfl)
 
-/-! ### The matrix factorization of an injective map -/
+/-! ## The matrix factorization of an injective map -/
 
 section OfInjective
 
@@ -276,11 +279,11 @@ variable {P Q : FGModuleCat.{u} S} [Module.Projective S P] [Module.Projective S 
   (f : P ⟶ Q) (hf : Function.Injective f.hom.hom)
   (hw : ∀ y : Q, w • y ∈ LinearMap.range f.hom.hom)
 
-/-- **Eisenbud's matrix factorization.** An injective map `f : P → Q` of finitely generated
-projective modules whose cokernel is killed by `w` is the even-to-odd differential of a unique
-matrix factorization `P --f--> Q --d₁--> P` of `w`: multiplication by `w` on `Q` lands in the
-image of `f`, and `d₁` is its quotient by `f`
-(`TauCeti.MatrixFactorization.ofInjective_obj_d₁_eq_iff`). -/
+/-- *Eisenbud's matrix factorization.* An injective map $`f : P \to Q` of finitely generated
+projective modules whose cokernel is killed by {lean}`w` is the even-to-odd differential of a unique
+matrix factorization $`P --f-\to Q --d_1-\to P` of {lean}`w`: multiplication by {lean}`w` on
+{lean}`Q` lands in the image of {lean}`f`, and $`d_1` is its quotient by {lean}`f`
+({forward}`TauCeti.MatrixFactorization.ofInjective_obj_d₁_eq_iff`). -/
 @[expose] noncomputable def ofInjective : MatrixFactorization S w :=
   let d₁ : Q ⟶ P := ObjectProperty.homMk <| ModuleCat.ofHom <|
     LinearMap.codRestrictOfInjective (w • LinearMap.id) f.hom.hom hf hw
@@ -306,7 +309,7 @@ image of `f`, and `d₁` is its quotient by `f`
 
 @[simp] theorem ofInjective_obj_d₀ : (ofInjective f hf hw).obj.d₀ = f := rfl
 
-/-- The odd-to-even differential of `ofInjective` is characterized by `f ∘ d₁ = w`. -/
+/-- The odd-to-even differential of {name}`ofInjective` is characterized by $`f \circ d_1 = w`. -/
 theorem ofInjective_obj_d₁_eq_iff (d : Q ⟶ P) :
     (ofInjective f hf hw).obj.d₁ = d ↔ d ≫ f = w • 𝟙 Q := by
   refine ⟨fun h ↦ h ▸ (ofInjective f hf hw).obj.d₁_comp_d₀, fun h ↦ ?_⟩

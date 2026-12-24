@@ -15,70 +15,79 @@ import Mathlib.Tactic.Ring.RingNF
 import TauCeti.Combinatorics.SimpleGraph.Diam
 import TauCeti.Combinatorics.SimpleGraph.Girth
 import TauCeti.Combinatorics.SimpleGraph.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore bounds for the diameter and for the girth, and Moore graphs
 
-Let `G` be a graph whose vertices all have at most `k` neighbours, and fix a vertex `x`. The ball
-of radius `1` around `x` is `{x}`. At most `k` vertices lie at distance `1` from `x`, and at most
-`k (k - 1) ^ i` vertices lie at distance `i + 1`: each vertex at distance `i + 1 ≥ 1` has a
-neighbour at distance `i`, so at most `k - 1` of its neighbours lie at distance `i + 2`. Thus the
-vertices that a walk of length at most `d` joins to `x` number at most the Moore number
-`1 + k ∑_(i < d) (k - 1) ^ i`. The graph need not be finite or connected. If the eccentricity of
-`x` is at most `d`, or if the graph is connected of diameter `d`, these are all the vertices.
+Let $`G` be a graph whose vertices all have at most $`k` neighbours, and fix a vertex $`x`. The ball
+of radius $`1` around $`x` is $`\{x\}`. At most $`k` vertices lie at distance $`1` from $`x`, and at
+most $`k (k - 1)^i` vertices lie at distance $`i + 1`: each vertex at distance $`i + 1 \ge 1` has a
+neighbour at distance $`i`, so at most $`k - 1` of its neighbours lie at distance $`i + 2`. Thus the
+vertices that a walk of length at most $`d` joins to $`x` number at most the Moore number
+$`1 + k \sum_{i < d} (k - 1)^i`. The graph need not be finite or connected. If the eccentricity of
+$`x` is at most $`d`, or if the graph is connected of diameter $`d`, these are all the vertices.
 
-The edges from the vertices at distance `i` from `x` to the vertices at distance `i + 1` can be
-counted from both ends. If no cycle has length at most `2t`, then for `1 ≤ i < t` each vertex at
-distance `i` from `x` has one neighbour at distance `i - 1` and none at distance `i`, and each
-vertex at distance `i + 1` has one neighbour at distance `i`. So if all degrees are at least `d`,
-then at least `d (d - 1) ^ i` vertices lie at distance `i + 1` for `i < t`, and the graph has at
-least `mooreBound d t` vertices.
+The edges from the vertices at distance $`i` from $`x` to the vertices at distance $`i + 1` can be
+counted from both ends. If no cycle has length at most $`2t`, then for $`1 \le i < t` each vertex at
+distance $`i` from $`x` has one neighbour at distance $`i - 1` and none at distance $`i`, and each
+vertex at distance $`i + 1` has one neighbour at distance $`i`. So if all degrees are at least $`d`,
+then at least $`d (d - 1)^i` vertices lie at distance $`i + 1` for $`i < t`, and the graph has at
+least {forward_lean (ns := TauCeti)}`mooreBound d t` vertices.
 
-Conversely, let `G` have diameter `D ≥ 1`, degrees at most `k` and `mooreBound k D` vertices.
-Then the count above is exact at each distance from each vertex `x`. So each vertex at distance
-`1 ≤ i ≤ D` from `x` has one neighbour at distance `i - 1`, and no edge joins two vertices at the
-same distance `i < D`. A cycle of length at most `2D` through `x` contradicts this at a vertex of
-the cycle at maximal distance from `x`.
+Conversely, let $`G` have diameter $`D \ge 1`, degrees at most $`k` and
+{forward_lean (ns := TauCeti)}`mooreBound k D` vertices. Then the count above is exact at each
+distance from each vertex $`x`. So each vertex at distance $`1 \le i \le D` from $`x` has one
+neighbour at distance $`i - 1`, and no edge joins two vertices at the same distance $`i < D`. A
+cycle of length at most $`2D` through $`x` contradicts this at a vertex of the cycle at maximal
+distance from $`x`.
 
 ## Main definitions
 
-* `TauCeti.mooreBound k d`: the Moore number `1 + k ∑_(i < d) (k - 1) ^ i`, with natural-number
-  subtraction in `k - 1`. For `k = 0` the factor `k` gives `mooreBound 0 d = 1`. The lemmas
-  `TauCeti.mooreBound_succ`, `TauCeti.mooreBound_two`, `TauCeti.mooreBound_one_left` and
-  `TauCeti.mooreBound_two_left` compute it.
+* {forward_lean}`TauCeti.mooreBound k d`: the Moore number $`1 + k \sum_{i < d} (k - 1)^i`, with
+  natural-number subtraction in $`k - 1`. For $`k = 0` the factor $`k` gives
+  {forward_lean (ns := TauCeti)}`mooreBound 0 d = 1`. The lemmas {forward}`TauCeti.mooreBound_succ`,
+  {forward}`TauCeti.mooreBound_two`, {forward}`TauCeti.mooreBound_one_left` and
+  {forward}`TauCeti.mooreBound_two_left` compute it.
 
 ## Main results
 
-* `SimpleGraph.encard_setOf_dist_eq_add_one_le`: if all vertices have at most `k` neighbours,
-  then at most `k (k - 1) ^ i` vertices lie at distance `i + 1` from `x`.
-* `SimpleGraph.encard_ball_le_mooreBound`: if all vertices have at most `k` neighbours, then the
-  ball `G.ball x (d + 1)` of the vertices `v` with `G.edist v x ≤ d` has at most
-  `mooreBound k d` elements.
-* `SimpleGraph.card_le_mooreBound_of_eccent_le`: if all degrees are at most `k` and the
-  eccentricity of some vertex is at most `d`, then there are at most `mooreBound k d` vertices.
-* `SimpleGraph.Connected.card_le_mooreBound`: a connected finite graph whose degrees are at most
-  `k` has at most `mooreBound k G.diam` vertices.
-* `SimpleGraph.mooreBound_le_card`: a finite graph on a nonempty vertex type whose degrees are at
-  least `d` and which has no cycle of length at most `2t` has at least `mooreBound d t` vertices.
-* `SimpleGraph.card_eq_mooreBound_iff`: a finite graph of diameter `D ≥ 1` whose degrees are at
-  most `k` has exactly `mooreBound k D` vertices if and only if it is `k`-regular and has no
-  cycle of length at most `2D`. These graphs are the Moore graphs.
-* `SimpleGraph.connected_of_card_eq_mooreBound`: a finite graph with `mooreBound k G.diam` vertices
-  is connected, including when its diameter is zero.
-* `SimpleGraph.card_adj_dist_add_one_eq_of_card_eq_mooreBound`,
-  `SimpleGraph.card_adj_dist_eq_add_one_of_card_eq_mooreBound`: the numbers of neighbours one step
-  closer to, or farther from, a fixed vertex in a graph attaining the Moore bound, at every
+* {forward}`SimpleGraph.encard_setOf_dist_eq_add_one_le`: if all vertices have at most $`k`
+  neighbours, then at most $`k (k - 1)^i` vertices lie at distance $`i + 1` from $`x`.
+* {forward}`SimpleGraph.encard_ball_le_mooreBound`: if all vertices have at most $`k` neighbours,
+  then the ball $`\operatorname{ball}_G(x, d + 1)` of the vertices $`v` with
+  $`\operatorname{edist}_G(v, x) \le d` has at most {forward_lean (ns := TauCeti)}`mooreBound k d`
+  elements.
+* {forward}`SimpleGraph.card_le_mooreBound_of_eccent_le`: if all degrees are at most $`k` and the
+  eccentricity of some vertex is at most $`d`, then there are at most
+  {forward_lean (ns := TauCeti)}`mooreBound k d` vertices.
+* {forward}`SimpleGraph.Connected.card_le_mooreBound`: a connected finite graph whose degrees are at
+  most $`k` has at most $`\operatorname{mooreBound}(k, \operatorname{diam}(G))` vertices.
+* {forward}`SimpleGraph.mooreBound_le_card`: a finite graph on a nonempty vertex type whose degrees
+  are at least $`d` and which has no cycle of length at most $`2t` has at least
+  {forward_lean (ns := TauCeti)}`mooreBound d t` vertices.
+* {forward}`SimpleGraph.card_eq_mooreBound_iff`: a finite graph of diameter $`D \ge 1` whose degrees
+  are at most $`k` has exactly {forward_lean (ns := TauCeti)}`mooreBound k D` vertices if and only
+  if it is $`k`-regular and has no cycle of length at most $`2D`. These graphs are the Moore graphs.
+* {forward}`SimpleGraph.connected_of_card_eq_mooreBound`: a finite graph with
+  $`\operatorname{mooreBound}(k, \operatorname{diam}(G))` vertices is connected, including when its
+  diameter is zero.
+* {forward}`SimpleGraph.card_adj_dist_add_one_eq_of_card_eq_mooreBound`,
+  {forward}`SimpleGraph.card_adj_dist_eq_add_one_of_card_eq_mooreBound`: the numbers of neighbours
+  one step closer to, or farther from, a fixed vertex in a graph attaining the Moore bound, at every
   distance.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, monograph version of 1 February 2011
-  (`win.tue.nl/~aeb/2WF02/spectra.pdf`), published by Springer, Universitext, 2012: §12.7,
-  pp. 177–178 of that file. The text states the bound for `k`-regular graphs; the same count
-  gives it for graphs whose degrees are at most `k`. Moore graphs are defined there by equality
-  in the bound.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
-  2022: §10.19, p. 268, where Moore graphs are defined by diameter `d` and girth `2d + 1`.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, monograph version of 1 February 2011
+  ([win.tue.nl/~aeb/2WF02/spectra.pdf](https://win.tue.nl/~aeb/2WF02/spectra.pdf)), published by
+  Springer, Universitext, 2012: §12.7, pp. 177–178 of that file. The text states the bound for
+  $`k`-regular graphs; the same count gives it for graphs whose degrees are at most $`k`. Moore
+  graphs are defined there by equality in the bound.
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
+  2022: §10.19, p. 268, where Moore graphs are defined by diameter $`d` and girth $`2d + 1`.
 -/
 
 public section
@@ -87,34 +96,35 @@ open Finset
 
 namespace TauCeti
 
-/-- The Moore number `1 + k ∑_(i < d) (k - 1) ^ i`, with natural-number subtraction in `k - 1`.
-For `k = 0` the factor `k` gives `mooreBound 0 d = 1`. For `d ≥ 1` it is
-`1 + k + k (k - 1) + ⋯ + k (k - 1) ^ (d - 1)`, and `mooreBound k 0 = 1`. It bounds the number of
-vertices of a connected graph of diameter `d` whose degrees are at most `k`. -/
+/-- The Moore number $`1 + k \sum_{i < d} (k - 1)^i`, with natural-number subtraction in $`k - 1`.
+For $`k = 0` the factor {lean}`k` gives {lean}`mooreBound 0 d = 1`. For $`d \ge 1` it is
+$`1 + k + k (k - 1) + \cdots + k (k - 1)^{d - 1}`, and {lean}`mooreBound k 0 = 1`. It bounds the
+number of vertices of a connected graph of diameter {lean}`d` whose degrees are at most {lean}`k`.
+-/
 def mooreBound (k d : ℕ) : ℕ :=
   1 + k * ∑ i ∈ range d, (k - 1) ^ i
 
 variable {k d : ℕ}
 
-/-- The defining formula of `mooreBound`. -/
+/-- The defining formula of {name}`mooreBound`. -/
 theorem mooreBound_def : mooreBound k d = 1 + k * ∑ i ∈ range d, (k - 1) ^ i := (rfl)
 
-/-- The Moore number for diameter `0` is `1`. -/
+/-- The Moore number for diameter $`0` is $`1`. -/
 @[simp]
 theorem mooreBound_zero : mooreBound k 0 = 1 := by
   simp [mooreBound_def]
 
-/-- The Moore number for `d + 1` adds `k (k - 1) ^ d`, the bound on the number of vertices at
-distance `d + 1`, to the Moore number for `d`. -/
+/-- The Moore number for $`d + 1` adds $`k (k - 1)^d`, the bound on the number of vertices at
+distance $`d + 1`, to the Moore number for {lean}`d`. -/
 theorem mooreBound_succ : mooreBound k (d + 1) = mooreBound k d + k * (k - 1) ^ d := by
   simp only [mooreBound_def, sum_range_succ, mul_add, add_assoc]
 
-/-- The Moore number for diameter `1` is `k + 1`, the number of vertices of `K_(k + 1)`. -/
+/-- The Moore number for diameter $`1` is $`k + 1`, the number of vertices of $`K_{k + 1}`. -/
 @[simp]
 theorem mooreBound_one : mooreBound k 1 = k + 1 := by
   simp [mooreBound_succ, add_comm]
 
-/-- The Moore number for diameter `2` is `k ^ 2 + 1`. -/
+/-- The Moore number for diameter $`2` is $`k^2 + 1`. -/
 @[simp]
 theorem mooreBound_two : mooreBound k 2 = k ^ 2 + 1 := by
   rw [mooreBound_succ, mooreBound_one]
@@ -123,18 +133,19 @@ theorem mooreBound_two : mooreBound k 2 = k ^ 2 + 1 := by
   · simp only [Nat.add_sub_cancel, pow_one]
     ring
 
-/-- For `k = 0` the Moore number is `1` for every diameter. -/
+/-- For $`k = 0` the Moore number is $`1` for every diameter. -/
 @[simp]
 theorem mooreBound_zero_left : mooreBound 0 d = 1 := by
   simp [mooreBound_def]
 
-/-- For `k = 1` and a positive diameter the Moore number is `2`, the number of vertices of `K₂`. -/
+/-- For $`k = 1` and a positive diameter the Moore number is $`2`, the number of vertices of $`K_2`.
+-/
 @[simp]
 theorem mooreBound_one_left : mooreBound 1 (d + 1) = 2 := by
   simp [mooreBound_def, sum_range_succ']
 
-/-- For `k = 2` the Moore number is `2 d + 1`. For `d ≥ 1` this is the number of vertices of the
-cycle of length `2 d + 1`, and for `d = 0` it is the number of vertices of the graph with one
+/-- For $`k = 2` the Moore number is $`2d + 1`. For $`d \ge 1` this is the number of vertices of the
+cycle of length $`2d + 1`, and for $`d = 0` it is the number of vertices of the graph with one
 vertex. -/
 @[simp]
 theorem mooreBound_two_left : mooreBound 2 d = 2 * d + 1 := by
@@ -148,8 +159,9 @@ open TauCeti
 
 variable {V : Type*} {G : SimpleGraph V} {k : ℕ}
 
-/-- A vertex at distance `i + 1` from `x` has at most `k - 1` neighbours at distance `i + 2` from
-`x` if it has at most `k` neighbours: one of its neighbours lies at distance `i`. -/
+/-- A vertex at distance $`i + 1` from {lean}`x` has at most $`k - 1` neighbours at distance
+$`i + 2` from {lean}`x` if it has at most {lean}`k` neighbours: one of its neighbours lies at
+distance {lean}`i`. -/
 theorem encard_setOf_adj_dist_eq_add_two_le {x v : V} {i : ℕ} (hv : G.dist x v = i + 1)
     (hdeg : (G.neighborSet v).encard ≤ k) :
     {w ∈ G.neighborSet v | G.dist x w = i + 2}.encard ≤ (k - 1 : ℕ) := by
@@ -163,8 +175,8 @@ theorem encard_setOf_adj_dist_eq_add_two_le {x v : V} {i : ℕ} (hv : G.dist x v
         rw [ENat.natCast_sub, Nat.cast_one]
         exact tsub_le_tsub_right hdeg 1
 
-/-- If all vertices have at most `k` neighbours, then at most `k (k - 1) ^ i` vertices lie at
-distance `i + 1` from a vertex `x`. -/
+/-- If all vertices have at most {lean}`k` neighbours, then at most $`k (k - 1)^i` vertices lie at
+distance $`i + 1` from a vertex {lean}`x`. -/
 theorem encard_setOf_dist_eq_add_one_le (hdeg : ∀ v, (G.neighborSet v).encard ≤ k) (x : V)
     (i : ℕ) : {v | G.dist x v = i + 1}.encard ≤ (k * (k - 1) ^ i : ℕ) := by
   induction i with
@@ -193,8 +205,9 @@ theorem encard_setOf_dist_eq_add_one_le (hdeg : ∀ v, (G.neighborSet v).encard 
           exact_mod_cast ih
       _ = (k * (k - 1) ^ (i + 1) : ℕ) := by rw [pow_succ, ← mul_assoc]; norm_cast
 
-/-- If all vertices have at most `k` neighbours, then the ball `G.ball x (d + 1)` of the vertices
-`v` with `G.edist v x ≤ d` has at most `mooreBound k d` elements. -/
+/-- If all vertices have at most {lean}`k` neighbours, then the ball {lean}`G.ball x (d + 1)` of the
+vertices $`v` with $`\operatorname{edist}_G(v, x) \le d` has at most {lean}`mooreBound k d`
+elements. -/
 theorem encard_ball_le_mooreBound (hdeg : ∀ v, (G.neighborSet v).encard ≤ k) (x : V) (d : ℕ) :
     (G.ball x (d + 1)).encard ≤ mooreBound k d := by
   induction d with
@@ -213,8 +226,8 @@ theorem encard_ball_le_mooreBound (hdeg : ∀ v, (G.neighborSet v).encard ≤ k)
           add_le_add ih (encard_setOf_dist_eq_add_one_le hdeg x d)
       _ = mooreBound k (d + 1) := by rw [mooreBound_succ, Nat.cast_add]
 
-/-- If all degrees are at most `k` and some vertex has eccentricity at most `d`, then the graph
-has at most `mooreBound k d` vertices. -/
+/-- If all degrees are at most {lean}`k` and some vertex has eccentricity at most {lean}`d`, then
+the graph has at most {lean}`mooreBound k d` vertices. -/
 theorem card_le_mooreBound_of_eccent_le [Fintype V] [DecidableRel G.Adj]
     (hdeg : ∀ v, G.degree v ≤ k) {x : V} {d : ℕ} (hx : G.eccent x ≤ d) :
     Fintype.card V ≤ mooreBound k d := by
@@ -225,8 +238,8 @@ theorem card_le_mooreBound_of_eccent_le [Fintype V] [DecidableRel G.Adj]
   rw [hball, Set.encard_univ, ENat.card_eq_coe_fintype_card] at this
   exact_mod_cast this
 
-/-- The Moore bound for the diameter: a connected finite graph whose degrees are at most `k` has
-at most `mooreBound k D` vertices, where `D` is its diameter. -/
+/-- The Moore bound for the diameter: a connected finite graph whose degrees are at most {lean}`k`
+has at most {forward_lean}`mooreBound k D` vertices, where $`D` is its diameter. -/
 theorem Connected.card_le_mooreBound [Fintype V] [DecidableRel G.Adj] (hconn : G.Connected)
     (hdeg : ∀ v, G.degree v ≤ k) : Fintype.card V ≤ mooreBound k G.diam := by
   have : Nonempty V := hconn.nonempty
@@ -234,8 +247,8 @@ theorem Connected.card_le_mooreBound [Fintype V] [DecidableRel G.Adj] (hconn : G
   rw [natCast_diam_eq_ediam_iff.mpr (connected_iff_ediam_ne_top.mp hconn)]
   exact eccent_le_ediam
 
-/-- A finite graph with `mooreBound k G.diam` vertices is connected: a disconnected graph has
-diameter `0`, and `mooreBound k 0 = 1`. -/
+/-- A finite graph with {lean}`mooreBound k G.diam` vertices is connected: a disconnected graph has
+diameter $`0`, and {lean}`mooreBound k 0 = 1`. -/
 theorem connected_of_card_eq_mooreBound [Fintype V]
     (hcard : Fintype.card V = mooreBound k G.diam) :
     G.Connected := by
@@ -248,10 +261,11 @@ theorem connected_of_card_eq_mooreBound [Fintype V]
 
 /-! ### The Moore bound for the girth and the graphs attaining the Moore bound -/
 
-/-- Let `c` be a cycle through `x`. Suppose that each vertex at distance `1 ≤ j ≤ D` from `x` has
-only one neighbour at distance `j - 1`, and that no edge joins two vertices at the same distance
-`j < D` from `x` in the component of `x`. Then `c` has length more than `2D`: a vertex of `c` at
-maximal distance from `x` contradicts one of the two conditions. -/
+/-- Let {lean}`c` be a cycle through {lean}`x`. Suppose that each vertex at distance
+$`1 \le j \le D` from {lean}`x` has only one neighbour at distance $`j - 1`, and that no edge joins
+two vertices at the same distance $`j < D` from {lean}`x` in the component of {lean}`x`. Then
+{lean}`c` has length more than $`2D`: a vertex of {lean}`c` at maximal distance from {lean}`x`
+contradicts one of the two conditions. -/
 private theorem Walk.IsCycle.two_mul_lt_length {x : V} {c : G.Walk x x} (hc : c.IsCycle) {D : ℕ}
     (hpar : ∀ u u' w, G.Adj u w → G.Adj u' w → G.dist x u + 1 = G.dist x w →
       G.dist x u' + 1 = G.dist x w → G.dist x w ≤ D → u = u')
@@ -293,9 +307,9 @@ section Girth
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- Let `1 ≤ i` and suppose that no cycle has length at most `2i + 2`. If all degrees are at
-least `d`, then there are at least `d - 1` times as many vertices at distance `i + 1` from `x` as
-at distance `i`. -/
+/-- Let $`1 \le i` and suppose that no cycle has length at most $`2i + 2`. If all degrees are at
+least {lean}`d`, then there are at least $`d - 1` times as many vertices at distance $`i + 1` from
+{lean}`x` as at distance {lean}`i`. -/
 theorem card_dist_eq_mul_le_card_dist_eq_add_one {x : V} {d i : ℕ} (hi : 1 ≤ i)
     (hdeg : ∀ v, d ≤ G.degree v) (hg : ((2 * i + 3 : ℕ) : ℕ∞) ≤ G.egirth) :
     #({v | G.dist x v = i} : Finset V) * (d - 1) ≤ #({w | G.dist x w = i + 1} : Finset V) := by
@@ -329,8 +343,8 @@ theorem card_dist_eq_mul_le_card_dist_eq_add_one {x : V} {d i : ℕ} (hi : 1 ≤
       exact ⟨hz.2.symm, by omega⟩).trans (hpar w (mem_filter.mp hw).2.le))
   rwa [mul_one] at key
 
-/-- If all degrees are at least `d` and no cycle has length at most `2t`, then for `i < t` at
-least `d (d - 1) ^ i` vertices lie at distance `i + 1` from `x`. -/
+/-- If all degrees are at least {lean}`d` and no cycle has length at most $`2t`, then for $`i < t`
+at least $`d (d - 1)^i` vertices lie at distance $`i + 1` from {lean}`x`. -/
 theorem mul_pow_le_card_dist_eq_add_one {d t : ℕ} (hdeg : ∀ v, d ≤ G.degree v)
     (hg : ((2 * t + 1 : ℕ) : ℕ∞) ≤ G.egirth) (x : V) :
     ∀ i < t, d * (d - 1) ^ i ≤ #({v | G.dist x v = i + 1} : Finset V)
@@ -343,10 +357,9 @@ theorem mul_pow_le_card_dist_eq_add_one {d t : ℕ} (hdeg : ∀ v, d ≤ G.degre
         card_dist_eq_mul_le_card_dist_eq_add_one (by omega) hdeg
           (le_trans (by norm_cast; omega) hg)
 
-/-- **The Moore bound for the girth.** A finite graph on a nonempty vertex type whose degrees are
-at least `d` and which has no cycle of length at most `2t` has at least
-`mooreBound d t = 1 + d + d (d - 1) + ⋯ + d (d - 1) ^ (t - 1)` vertices. The graph need not be
-connected. -/
+/-- *The Moore bound for the girth.* A finite graph on a nonempty vertex type whose degrees are at
+least {lean}`d` and which has no cycle of length at most $`2t` has at least {lean}`mooreBound d t`
+$`= 1 + d + d(d - 1) + \cdots + d(d - 1)^{t - 1}` vertices. The graph need not be connected. -/
 theorem mooreBound_le_card [Nonempty V] {d t : ℕ} (hdeg : ∀ v, d ≤ G.degree v)
     (hgirth : ((2 * t + 1 : ℕ) : ℕ∞) ≤ G.egirth) : mooreBound d t ≤ Fintype.card V := by
   obtain ⟨x⟩ := ‹Nonempty V›
@@ -361,9 +374,9 @@ theorem mooreBound_le_card [Nonempty V] {d t : ℕ} (hdeg : ∀ v, d ≤ G.degre
     _ = #({v | G.dist x v ∈ range (t + 1)} : Finset V) := sum_card_fiberwise_eq_card_filter _ _ _
     _ ≤ Fintype.card V := card_le_univ _
 
-/-- Let `G` be a graph whose degrees are at most `k` and which has `mooreBound k G.diam`
-vertices. Then for each `i < G.diam` exactly `k (k - 1) ^ i` vertices lie
-at distance `i + 1` from each vertex `x`. -/
+/-- Let {lean}`G` be a graph whose degrees are at most {lean}`k` and which has
+{lean}`mooreBound k G.diam` vertices. Then for each {lean}`i < G.diam` exactly $`k (k - 1)^i`
+vertices lie at distance $`i + 1` from each vertex {lean}`x`. -/
 theorem card_dist_eq_add_one_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     (hcard : Fintype.card V = mooreBound k G.diam) (x : V) {i : ℕ}
     (hi : i < G.diam) : #({v | G.dist x v = i + 1} : Finset V) = k * (k - 1) ^ i := by
@@ -386,10 +399,10 @@ theorem card_dist_eq_add_one_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤
     mul_sum, add_comm, add_left_inj] at hsum
   exact (sum_eq_sum_iff_of_le hle).mp hsum.symm i (mem_range.mpr hi)
 
-/-- Let `G` be a graph whose degrees are at most `k` and which has `mooreBound k G.diam`
-vertices. For `i < G.diam`, each vertex at distance `i + 1` from `x` has
-exactly one neighbour at distance `i`, and for `1 ≤ i < G.diam`, each vertex at distance `i` has
-exactly `k - 1` neighbours at distance `i + 1`. -/
+/-- Let {lean}`G` be a graph whose degrees are at most {lean}`k` and which has
+{lean}`mooreBound k G.diam` vertices. For {lean}`i < G.diam`, each vertex at distance $`i + 1` from
+{lean}`x` has exactly one neighbour at distance {lean}`i`, and for {lean}`1 ≤ i ∧ i < G.diam`, each
+vertex at distance {lean}`i` has exactly $`k - 1` neighbours at distance $`i + 1`. -/
 theorem card_adj_eq_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     (hcard : Fintype.card V = mooreBound k G.diam) (x : V) {i : ℕ}
     (hi : i < G.diam) :
@@ -412,8 +425,9 @@ theorem card_adj_eq_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     · rw [hL', hL, pow_succ]
       exact le_of_eq (by ring)
 
-/-- Let `G` be a graph whose degrees are at most `k` and which has `mooreBound k G.diam`
-vertices. Then no edge joins two vertices at the same distance `i < G.diam` from `x`. -/
+/-- Let {lean}`G` be a graph whose degrees are at most {lean}`k` and which has
+{lean}`mooreBound k G.diam` vertices. Then no edge joins two vertices at the same distance
+$`i < \operatorname{diam}(G)` from {lean}`x`. -/
 theorem dist_ne_of_adj_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     (hcard : Fintype.card V = mooreBound k G.diam) {x v w : V} (hvw : G.Adj v w)
     (hv : G.dist x v < G.diam) : G.dist x v ≠ G.dist x w := by
@@ -431,10 +445,11 @@ theorem dist_ne_of_adj_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     have := hdeg v
     omega
 
-/-- **The graphs attaining the Moore bound.** A finite graph of diameter `D ≥ 1` whose degrees are
-at most `k` has exactly `mooreBound k D` vertices if and only if it is `k`-regular and has no
-cycle of length at most `2D`. Such a graph is a Moore graph. The diameter condition makes the
-graph connected, since Mathlib gives a disconnected graph the diameter `0`. -/
+/-- *The graphs attaining the Moore bound.* A finite graph of diameter $`D \ge 1` whose degrees are
+at most {lean}`k` has exactly {forward_lean}`mooreBound k D` vertices if and only if it is
+{lean}`k`-regular and has no cycle of length at most $`2D`. Such a graph is a Moore graph. The
+diameter condition makes the graph connected, since Mathlib gives a disconnected graph the diameter
+$`0`. -/
 theorem card_eq_mooreBound_iff (hdeg : ∀ v, G.degree v ≤ k) (hD : 1 ≤ G.diam) :
     Fintype.card V = mooreBound k G.diam ↔
       G.IsRegularOfDegree k ∧ ((2 * G.diam + 1 : ℕ) : ℕ∞) ≤ G.egirth := by
@@ -452,9 +467,9 @@ theorem card_eq_mooreBound_iff (hdeg : ∀ v, G.degree v ≤ k) (hD : 1 ≤ G.di
     exact le_antisymm (hconn.card_le_mooreBound hdeg)
       (mooreBound_le_card (fun v ↦ (hreg v).ge) hg)
 
-/-- Let `G` be a graph whose degrees are at most `k` and which has `mooreBound k G.diam`
-vertices. Then a vertex `y ≠ x` has exactly one neighbour one step closer to `x`, and `x` has
-none. -/
+/-- Let {lean}`G` be a graph whose degrees are at most {lean}`k` and which has
+{lean}`mooreBound k G.diam` vertices. Then a vertex $`y \ne x` has exactly one neighbour one step
+closer to {lean}`x`, and {lean}`x` has none. -/
 theorem card_adj_dist_add_one_eq_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     (hcard : Fintype.card V = mooreBound k G.diam) (x y : V) :
     #{z | G.Adj y z ∧ G.dist x z + 1 = G.dist x y} = if G.dist x y = 0 then 0 else 1 := by
@@ -466,9 +481,10 @@ theorem card_adj_dist_add_one_eq_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v
     exact (card_adj_eq_of_card_eq_mooreBound hdeg hcard x (i := G.dist x y - 1) (by omega)).2 y
       (by omega)
 
-/-- Let `G` be a graph whose degrees are at most `k` and which has `mooreBound k G.diam`
-vertices. Then the number of neighbours of `y` one step farther from `x` than `y` is `0` if `y` is
-at distance `G.diam` from `x`, and otherwise `k` if `y = x` and `k - 1` if `y ≠ x`. -/
+/-- Let {lean}`G` be a graph whose degrees are at most {lean}`k` and which has
+{lean}`mooreBound k G.diam` vertices. Then the number of neighbours of {lean}`y` one step farther
+from {lean}`x` than {lean}`y` is $`0` if {lean}`y` is at distance {lean}`G.diam` from {lean}`x`, and
+otherwise {lean}`k` if $`y = x` and $`k - 1` if $`y \ne x`. -/
 theorem card_adj_dist_eq_add_one_of_card_eq_mooreBound (hdeg : ∀ v, G.degree v ≤ k)
     (hcard : Fintype.card V = mooreBound k G.diam) (x y : V) :
     #{z | G.Adj y z ∧ G.dist x z = G.dist x y + 1} =

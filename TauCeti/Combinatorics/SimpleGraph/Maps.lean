@@ -10,73 +10,83 @@ public import Mathlib.Algebra.Order.Group.End
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 import Mathlib.Algebra.Group.Action.Basic
 import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling simple graphs back and pushing them forward
 
-Pulling a simple graph back along a map `f : V → W` forgets everything outside the window
-`Set.range f`, and pushing the result forward again recovers the intersection of the graph with
-the complete graph supported on that window (`SimpleGraph.map_comap_eq_inf`). Since pushing
-forward along an embedding is injective, for an embedding prescribing a pullback is therefore the
-same as prescribing that intersection — a condition on an induced subgraph turned into a condition
-on edges.
+Pulling a simple graph back along a map $`f : V \to W` forgets everything outside the window
+{forward_lean}`Set.range f`, and pushing the result forward again recovers the intersection of the
+graph with the complete graph supported on that window ({name}`SimpleGraph.map_comap_eq_inf`). Since
+pushing forward along an embedding is injective, for an embedding prescribing a pullback is
+therefore the same as prescribing that intersection — a condition on an induced subgraph turned into
+a condition on edges.
 
-The window of a graph on `ℕ` spanned by the first `n` labels is the pullback along `Fin.val`; it
-is how a graph on an infinite label set is read as a finite sample. A graph is also recorded by
-its Boolean adjacency array. The automorphism group `G ≃g G` acts on the edges of `G` by
-`SimpleGraph.Iso.mapEdgeSet` and on its darts by `SimpleGraph.Hom.mapDart`. When `G` has finitely
-many edges, an injective endomorphism of `G` reflects adjacency, so a bijective one is an
-automorphism (`SimpleGraph.Hom.isoOfBijective`).
+The window of a graph on $`\mathbb{N}` spanned by the first $`n` labels is the pullback along
+{name}`Fin.val`; it is how a graph on an infinite label set is read as a finite sample. A graph is
+also recorded by its Boolean adjacency array. The automorphism group $`G \simeq g G` acts on the
+edges of $`G` by {name}`SimpleGraph.Iso.mapEdgeSet` and on its darts by
+{name}`SimpleGraph.Hom.mapDart`. When $`G` has finitely many edges, an injective endomorphism of
+$`G` reflects adjacency, so a bijective one is an automorphism
+({forward}`SimpleGraph.Hom.isoOfBijective`).
 
 ## Main definitions
 
-* `SimpleGraph.restrictFin` — the initial `n`-label window of a graph on `ℕ`;
-* `SimpleGraph.adjArray` — the Boolean adjacency array of a graph;
-* `SimpleGraph.Hom.isoOfBijective` — a bijective endomorphism of a graph with finitely many edges,
-  as an automorphism;
-* `SimpleGraph.Iso.compl` — a graph isomorphism as an isomorphism of the complements;
-* `SimpleGraph.Iso.instMulActionEdgeSet` — the action of `G ≃g G` on `G.edgeSet`, with
-  `SimpleGraph.Iso.smul_eq_mapEdgeSet` evaluating it;
-* `SimpleGraph.Iso.instMulActionDart` — the action of `G ≃g G` on `G.Dart`, with
-  `SimpleGraph.Iso.smul_dart_eq_mapDart` evaluating it.
+* {forward}`SimpleGraph.restrictFin` — the initial $`n`-label window of a graph on $`\mathbb{N}`;
+* {forward}`SimpleGraph.adjArray` — the Boolean adjacency array of a graph;
+* {forward}`SimpleGraph.Hom.isoOfBijective` — a bijective endomorphism of a graph with finitely many
+  edges, as an automorphism;
+* {forward}`SimpleGraph.Iso.compl` — a graph isomorphism as an isomorphism of the complements;
+* {forward}`SimpleGraph.Iso.instMulActionEdgeSet` — the action of $`G \simeq g G` on
+  {name}`SimpleGraph.edgeSet` of $`G`, with {forward}`SimpleGraph.Iso.smul_eq_mapEdgeSet` evaluating
+  it;
+* {forward}`SimpleGraph.Iso.instMulActionDart` — the action of $`G \simeq g G` on
+  {name}`SimpleGraph.Dart` of $`G`, with {forward}`SimpleGraph.Iso.smul_dart_eq_mapDart` evaluating
+  it.
 
 ## Main results
 
-* `SimpleGraph.comap_eq_iff_inf_map_top` — prescribing a pullback along an embedding is
+* {forward}`SimpleGraph.comap_eq_iff_inf_map_top` — prescribing a pullback along an embedding is
   prescribing the intersection with the window;
-* `SimpleGraph.commonNeighbors_comap`: the common neighbours in a pullback are the preimage of
-  the common neighbours in the graph;
-* `SimpleGraph.map_sup` — pushing forward along any map commutes with joins;
-* `SimpleGraph.induce_compl` — inducing on a set of vertices commutes with complements;
-* `SimpleGraph.induce_eq_bot_of_subsingleton` — the subgraph induced on a set with at most one
-  vertex is the empty graph.
-* `SimpleGraph.comap_compl`: pulling back along an injective map commutes with complements;
-* `SimpleGraph.compl_comap_compl_adj`: adjacency in `(Gᶜ.comap f)ᶜ`, the graph that replaces
-  each vertex of `G` by a clique on its fibre;
-* `SimpleGraph.restrictFin_adj` — two labels are joined in a window exactly when they are joined
-  in the graph;
-* `SimpleGraph.comap_restrictFin_castLE` — a window of a longer window is the shorter window;
-* `SimpleGraph.adjArray_injective` — a graph is determined by its adjacency array;
-* `SimpleGraph.Hom.mapDart_symm` — a graph homomorphism commutes with reversing a dart;
-* `SimpleGraph.Hom.mapDart_id`, `SimpleGraph.Hom.mapDart_comp` — mapping darts is functorial;
-* `SimpleGraph.Hom.map_adj_iff_of_injective` — an injective endomorphism of a graph with finitely
-  many edges reflects adjacency;
-* `SimpleGraph.Embedding.isoInduceRange_apply` — evaluating `isoInduceRange` at a vertex gives the
-  corresponding range subtype vertex;
-* `SimpleGraph.Embedding.isoInduceImage` — the graph induced on a subset is isomorphic to the
-  graph induced on its image under an embedding;
-* `SimpleGraph.Iso.card_filter_dart_fst_apply` — automorphisms preserve the number of darts at a
-  vertex with an automorphism-invariant property;
-* `SimpleGraph.Iso.nonempty_iso_of_iso_induce_compl_singleton` — two graphs are isomorphic once
-  their vertex-deleted subgraphs at a common vertex `v` are isomorphic by an isomorphism matching
-  the neighbours of `v`;
-* `SimpleGraph.nonempty_iso_of_forall_iso` — a graph is isomorphic to `G` once every relabelled
-  copy of it on another vertex type is;
-* `SimpleGraph.nonempty_iso_of_edgeSet_eq_singleton`,
-  `SimpleGraph.nonempty_iso_of_ncard_edgeSet_eq_one` — any two graphs on the same vertex type
-  with exactly one edge each are isomorphic;
-* `SimpleGraph.nonempty_iso_of_edgeSet_eq_pair` — any two graphs on the same vertex type whose
-  edges are two distinct edges at a common vertex are isomorphic.
+* {forward}`SimpleGraph.commonNeighbors_comap`: the common neighbours in a pullback are the preimage
+  of the common neighbours in the graph;
+* {forward}`SimpleGraph.map_sup` — pushing forward along any map commutes with joins;
+* {forward}`SimpleGraph.induce_compl` — inducing on a set of vertices commutes with complements;
+* {forward}`SimpleGraph.induce_eq_bot_of_subsingleton` — the subgraph induced on a set with at most
+  one vertex is the empty graph.
+* {forward}`SimpleGraph.comap_compl`: pulling back along an injective map commutes with complements;
+* {forward}`SimpleGraph.compl_comap_compl_adj`: adjacency in
+  $`(\operatorname{comap}_f(G^\complement))^\complement`, the graph that replaces each vertex of
+  $`G` by a clique on its fibre;
+* {forward}`SimpleGraph.restrictFin_adj` — two labels are joined in a window exactly when they are
+  joined in the graph;
+* {forward}`SimpleGraph.comap_restrictFin_castLE` — a window of a longer window is the shorter
+  window;
+* {forward}`SimpleGraph.adjArray_injective` — a graph is determined by its adjacency array;
+* {forward}`SimpleGraph.Hom.mapDart_symm` — a graph homomorphism commutes with reversing a dart;
+* {forward}`SimpleGraph.Hom.mapDart_id`, {forward}`SimpleGraph.Hom.mapDart_comp` — mapping darts is
+  functorial;
+* {forward}`SimpleGraph.Hom.map_adj_iff_of_injective` — an injective endomorphism of a graph with
+  finitely many edges reflects adjacency;
+* {forward}`SimpleGraph.Embedding.isoInduceRange_apply` — evaluating
+  {forward_lean (ns := SimpleGraph.Embedding)}`isoInduceRange` at a vertex gives the corresponding
+  range subtype vertex;
+* {forward}`SimpleGraph.Embedding.isoInduceImage` — the graph induced on a subset is isomorphic to
+  the graph induced on its image under an embedding;
+* {forward}`SimpleGraph.Iso.card_filter_dart_fst_apply` — automorphisms preserve the number of darts
+  at a vertex with an automorphism-invariant property;
+* {forward}`SimpleGraph.Iso.nonempty_iso_of_iso_induce_compl_singleton` — two graphs are isomorphic
+  once their vertex-deleted subgraphs at a common vertex $`v` are isomorphic by an isomorphism
+  matching the neighbours of $`v`;
+* {forward}`SimpleGraph.nonempty_iso_of_forall_iso` — a graph is isomorphic to $`G` once every
+  relabelled copy of it on another vertex type is;
+* {forward}`SimpleGraph.nonempty_iso_of_edgeSet_eq_singleton`,
+  {forward}`SimpleGraph.nonempty_iso_of_ncard_edgeSet_eq_one` — any two graphs on the same vertex
+  type with exactly one edge each are isomorphic;
+* {forward}`SimpleGraph.nonempty_iso_of_edgeSet_eq_pair` — any two graphs on the same vertex type
+  whose edges are two distinct edges at a common vertex are isomorphic.
 -/
 
 public section
@@ -91,14 +101,14 @@ theorem comap_eq_iff_inf_map_top (f : V ↪ W) (G : SimpleGraph W) (H : SimpleGr
     G.comap ⇑f = H ↔ G ⊓ (⊤ : SimpleGraph V).map ⇑f = H.map ⇑f := by
   rw [← (map_injective f).eq_iff, G.map_comap_eq_inf f]
 
-/-- The common neighbours of `v` and `w` in `G.comap f` are the preimage under `f` of the common
-neighbours of `f v` and `f w` in `G`. -/
+/-- The common neighbours of {lean}`v` and {lean}`w` in {lean}`G.comap f` are the preimage under
+{lean}`f` of the common neighbours of {lean}`f v` and {lean}`f w` in {lean}`G`. -/
 theorem commonNeighbors_comap (G : SimpleGraph W) (f : V → W) (v w : V) :
     (G.comap f).commonNeighbors v w = f ⁻¹' G.commonNeighbors (f v) (f w) :=
   rfl
 
-/-- Pushing a graph forward along any map commutes with joins: an edge of the image of `G ⊔ H`
-is the image of an edge of `G` or of an edge of `H`. -/
+/-- Pushing a graph forward along any map commutes with joins: an edge of the image of $`G \sqcup H`
+is the image of an edge of {lean}`G` or of an edge of {lean}`H`. -/
 @[simp]
 theorem map_sup (f : V → W) (G H : SimpleGraph V) : (G ⊔ H).map f = G.map f ⊔ H.map f := by
   ext
@@ -122,16 +132,16 @@ theorem induce_eq_bot_of_subsingleton (G : SimpleGraph V) {s : Set V} (hs : s.Su
   have := hs.coe_sort
   Subsingleton.elim _ _
 
-/-- Two vertices of `(Gᶜ.comap f)ᶜ` are adjacent exactly when they are distinct and their images
-are equal or adjacent in `G`: this graph replaces each vertex of `G` by a clique on its fibre.
-This lemma has a higher priority than `SimpleGraph.compl_adj`, so that `simp` reaches this
-form. -/
+/-- Two vertices of {lean}`(Gᶜ.comap f)ᶜ` are adjacent exactly when they are distinct and their
+images are equal or adjacent in {lean}`G`: this graph replaces each vertex of {lean}`G` by a clique
+on its fibre. This lemma has a higher priority than {name}`SimpleGraph.compl_adj`, so that
+{tactic}`simp` reaches this form. -/
 @[simp high]
 theorem compl_comap_compl_adj (G : SimpleGraph W) {f : V → W} {a b : V} :
     (Gᶜ.comap f)ᶜ.Adj a b ↔ a ≠ b ∧ (f a = f b ∨ G.Adj (f a) (f b)) := by
   simp only [compl_adj, comap_adj, not_and_not_right, imp_iff_not_or, not_not]
 
-/-- The window of a graph on `ℕ` spanned by the first `n` labels. -/
+/-- The window of a graph on $`\mathbb{N}` spanned by the first {lean}`n` labels. -/
 def restrictFin (G : SimpleGraph ℕ) (n : ℕ) : SimpleGraph (Fin n) :=
   SimpleGraph.comap (fun i => (i : ℕ)) G
 
@@ -165,20 +175,20 @@ theorem comap_val (G : SimpleGraph ℕ) (n : ℕ) :
     SimpleGraph.comap (fun i : Fin n => (i : ℕ)) G = G.restrictFin n := by
   ext; simp
 
-/-- A window of a longer window is the shorter window: pulling the length-`n` window back along
-the inclusion of `Fin m` in `Fin n` is the length-`m` window. -/
+/-- A window of a longer window is the shorter window: pulling the length-{lean}`n` window back
+along the inclusion of {lean}`Fin m` in {lean}`Fin n` is the length-{lean}`m` window. -/
 @[simp]
 theorem comap_restrictFin_castLE {m n : ℕ} (G : SimpleGraph ℕ) (h : m ≤ n) :
     SimpleGraph.comap (Fin.castLE h) (G.restrictFin n) = G.restrictFin m := by
   ext; simp
 
 open Classical in
-/-- The adjacency array of a graph: `true` exactly on edges. -/
+/-- The adjacency array of a graph: {name}`true` exactly on edges. -/
 noncomputable def adjArray (G : SimpleGraph V) : V × V → Bool :=
   fun p => decide (G.Adj p.1 p.2)
 
 open Classical in
-/-- The adjacency array is `true` exactly on edges. -/
+/-- The adjacency array is {name}`true` exactly on edges. -/
 @[simp]
 theorem adjArray_apply (G : SimpleGraph V) (i j : V) :
     G.adjArray (i, j) = decide (G.Adj i j) :=
@@ -231,13 +241,13 @@ noncomputable def isoOfBijective {G : SimpleGraph V} [Finite G.edgeSet] (f : G �
     (hf : Function.Bijective f) : G ≃g G :=
   .ofBijective f hf fun _ _ => f.map_adj_iff_of_injective hf.injective
 
-/-- The automorphism `f.isoOfBijective hf` acts on vertices as `f`. -/
+/-- The automorphism {lean}`f.isoOfBijective hf` acts on vertices as {lean}`f`. -/
 @[simp, grind =]
 theorem coe_isoOfBijective {G : SimpleGraph V} [Finite G.edgeSet] (f : G →g G)
     (hf : Function.Bijective f) : ⇑(f.isoOfBijective hf) = f :=
   (rfl)
 
-/-- The automorphism `f.isoOfBijective hf` maps a vertex `x` to `f x`. -/
+/-- The automorphism {lean}`f.isoOfBijective hf` maps a vertex {lean}`x` to {lean}`f x`. -/
 @[grind =]
 theorem isoOfBijective_apply {G : SimpleGraph V} [Finite G.edgeSet] (f : G →g G)
     (hf : Function.Bijective f) (x : V) : f.isoOfBijective hf x = f x :=
@@ -247,8 +257,8 @@ end Hom
 
 namespace Embedding
 
-/-- Evaluating `SimpleGraph.Embedding.isoInduceRange` at a vertex `v` gives the range subtype
-vertex `⟨f v, ⟨v, rfl⟩⟩`. -/
+/-- Evaluating {name}`SimpleGraph.Embedding.isoInduceRange` at a vertex {lean}`v` gives the range
+subtype vertex {lean}`(⟨f v, ⟨v, rfl⟩⟩ : Set.range f)`. -/
 @[simp]
 theorem isoInduceRange_apply {G : SimpleGraph V} {H : SimpleGraph W} (f : G ↪g H) (v : V) :
     f.isoInduceRange v = ⟨f v, ⟨v, rfl⟩⟩ :=
@@ -266,7 +276,7 @@ theorem range_induce {G : SimpleGraph V} {s : Set V} :
   rw [coe_induce, Subtype.range_coe]
 
 /-- A graph embedding identifies the graph induced on a set with the graph induced on its image.
-The target vertex type is the subtype of the set image `f '' s`. -/
+The target vertex type is the subtype of the set image $`f '' s`. -/
 noncomputable def isoInduceImage {G : SimpleGraph V} {H : SimpleGraph W} (f : G ↪g H)
     (s : Set V) : G.induce s ≃g H.induce (f '' s) where
   toEquiv := Equiv.Set.image f s f.injective
@@ -338,11 +348,11 @@ theorem compl_symm {G : SimpleGraph V} {G' : SimpleGraph W} (ψ : G ≃g G') :
 
 variable {G : SimpleGraph V}
 
-/-- An automorphism of `G` moves its edges by `SimpleGraph.Iso.mapEdgeSet`. -/
+/-- An automorphism of {lean}`G` moves its edges by {name}`SimpleGraph.Iso.mapEdgeSet`. -/
 instance instSMulEdgeSet : SMul (G ≃g G) G.edgeSet :=
   ⟨fun φ e => φ.mapEdgeSet e⟩
 
-/-- An automorphism acts on an edge by `SimpleGraph.Iso.mapEdgeSet`. -/
+/-- An automorphism acts on an edge by {name}`SimpleGraph.Iso.mapEdgeSet`. -/
 @[simp]
 theorem smul_eq_mapEdgeSet (φ : G ≃g G) (e : G.edgeSet) : φ • e = φ.mapEdgeSet e :=
   (rfl)
@@ -352,7 +362,7 @@ theorem coe_smul_edgeSet (φ : G ≃g G) (e : G.edgeSet) :
     ((φ • e : G.edgeSet) : Sym2 V) = Sym2.map φ e :=
   (rfl)
 
-/-- The automorphism group of `G` acts on its edges by `SimpleGraph.Iso.mapEdgeSet`. -/
+/-- The automorphism group of {lean}`G` acts on its edges by {name}`SimpleGraph.Iso.mapEdgeSet`. -/
 instance instMulActionEdgeSet : MulAction (G ≃g G) G.edgeSet where
   one_smul e := Subtype.ext <| by simp only [coe_smul_edgeSet, RelIso.coe_one, Sym2.map_id, id]
   mul_smul φ ψ e := Subtype.ext <| by simp only [coe_smul_edgeSet, RelIso.coe_mul, Sym2.map_map]
@@ -361,18 +371,18 @@ instance instMulActionEdgeSet : MulAction (G ≃g G) G.edgeSet where
 theorem exists_smul_eq_mapEdgeSet (φ : G ≃g G) : ∃ ψ : G ≃g G, ∀ e, φ • e = ψ.mapEdgeSet e :=
   ⟨φ, fun _ => rfl⟩
 
-/-- A homomorphism `τ : Γ →* (G ≃g G)` makes `Γ` act on the edges of `G` through graph
-automorphisms, by `MulAction.compHom`. -/
+/-- A homomorphism {lean}`τ : Γ →* (G ≃g G)` makes {lean}`Γ` act on the edges of {lean}`G` through
+graph automorphisms, by {name}`MulAction.compHom`. -/
 theorem exists_compHom_smul_eq_mapEdgeSet {Γ : Type*} [Monoid Γ] (τ : Γ →* (G ≃g G)) :
     letI := MulAction.compHom G.edgeSet τ
     ∀ g : Γ, ∃ φ : G ≃g G, ∀ e, g • e = φ.mapEdgeSet e :=
   fun g => ⟨τ g, fun _ => rfl⟩
 
-/-- An automorphism of `G` moves its darts by `SimpleGraph.Hom.mapDart`. -/
+/-- An automorphism of {lean}`G` moves its darts by {name}`SimpleGraph.Hom.mapDart`. -/
 instance instSMulDart : SMul (G ≃g G) G.Dart :=
   ⟨fun φ d => φ.toHom.mapDart d⟩
 
-/-- An automorphism acts on a dart by `SimpleGraph.Hom.mapDart`. -/
+/-- An automorphism acts on a dart by {name}`SimpleGraph.Hom.mapDart`. -/
 theorem smul_dart_eq_mapDart (φ : G ≃g G) (d : G.Dart) : φ • d = φ.toHom.mapDart d :=
   (rfl)
 
@@ -396,7 +406,7 @@ theorem symm_smul_dart (φ : G ≃g G) (d : G.Dart) : (φ • d).symm = φ • d
 theorem edge_smul_dart (φ : G ≃g G) (d : G.Dart) : (φ • d).edge = Sym2.map φ d.edge :=
   (rfl)
 
-/-- The automorphism group of `G` acts on its darts by `SimpleGraph.Hom.mapDart`. -/
+/-- The automorphism group of {lean}`G` acts on its darts by {name}`SimpleGraph.Hom.mapDart`. -/
 instance instMulActionDart : MulAction (G ≃g G) G.Dart where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
@@ -411,9 +421,10 @@ theorem card_filter_dart_fst_apply [Fintype V] [DecidableRel G.Adj] [DecidableEq
   refine (card_equiv (MulAction.toPerm φ) fun d => ?_).symm
   simp [hP]
 
-/-- If an isomorphism `ψ` between the vertex-deleted subgraphs of `G` and `H` at the same vertex
-`v` matches the neighbours of `v`, that is each vertex `x ≠ v` is adjacent to `v` in `G` exactly
-when `ψ x` is adjacent to `v` in `H`, then `G` and `H` are isomorphic. -/
+/-- If an isomorphism {lean}`ψ` between the vertex-deleted subgraphs of {lean}`G` and {lean}`H` at
+the same vertex {lean}`v` matches the neighbours of {lean}`v`, that is each vertex $`x \ne v` is
+adjacent to {lean}`v` in {lean}`G` exactly when $`\psi x` is adjacent to {lean}`v` in {lean}`H`,
+then {lean}`G` and {lean}`H` are isomorphic. -/
 theorem nonempty_iso_of_iso_induce_compl_singleton {G H : SimpleGraph V} {v : V}
     (ψ : G.induce ({v}ᶜ : Set V) ≃g H.induce ({v}ᶜ : Set V))
     (h : ∀ x : ({v}ᶜ : Set V), G.Adj v x ↔ H.Adj v (ψ x)) : Nonempty (G ≃g H) := by
@@ -439,8 +450,9 @@ end Iso
 
 /-! ### Isomorphisms through a relabelled copy -/
 
-/-- To show that a graph `H` on `W` is isomorphic to `G`, it suffices, given a bijection
-`f : X ≃ W`, to show that every graph on `X` isomorphic to `H` is isomorphic to `G`. -/
+/-- To show that a graph {lean}`H` on {lean}`W` is isomorphic to {lean}`G`, it suffices, given a
+bijection $`f : X \simeq W`, to show that every graph on {lean}`X` isomorphic to {lean}`H` is
+isomorphic to {lean}`G`. -/
 theorem nonempty_iso_of_forall_iso {X U : Type*} (f : X ≃ W) {G : SimpleGraph U}
     {H : SimpleGraph W} (h : ∀ K : SimpleGraph X, (K ≃g H) → Nonempty (K ≃g G)) :
     Nonempty (H ≃g G) :=
@@ -452,8 +464,8 @@ section FewEdges
 
 variable {G H : SimpleGraph V}
 
-/-- A graph whose only edge is `s(a, b)` is isomorphic to a graph on the same vertex type whose
-only edge is `s(c, d)`: some permutation of the vertices carries `a, b` to `c, d`. -/
+/-- A graph whose only edge is $`s(a, b)` is isomorphic to a graph on the same vertex type whose
+only edge is $`s(c, d)`: some permutation of the vertices carries $`a, b` to $`c, d`. -/
 theorem nonempty_iso_of_edgeSet_eq_singleton {a b c d : V} (hab : a ≠ b) (hcd : c ≠ d)
     (hG : G.edgeSet = {s(a, b)}) (hH : H.edgeSet = {s(c, d)}) : Nonempty (G ≃g H) := by
   -- The symmetric group acts `2`-transitively, so some `σ` carries `a, b` to `c, d`.
@@ -475,9 +487,10 @@ theorem nonempty_iso_of_ncard_edgeSet_eq_one (hG : G.edgeSet.ncard = 1)
   have hcd : H.Adj c d := by rw [← mem_edgeSet, he']; exact Set.mem_singleton _
   exact nonempty_iso_of_edgeSet_eq_singleton hab.ne hcd.ne he he'
 
-/-- A graph whose only edges are `s(a, b)` and `s(a, c)`, two distinct edges at the vertex `a`, is
-isomorphic to a graph on the same vertex type whose only edges are `s(a', b')` and `s(a', c')`,
-two distinct edges at `a'`: some permutation of the vertices carries `a, b, c` to `a', b', c'`. -/
+/-- A graph whose only edges are $`s(a, b)` and $`s(a, c)`, two distinct edges at the vertex
+{lean}`a`, is isomorphic to a graph on the same vertex type whose only edges are $`s(a', b')` and
+$`s(a', c')`, two distinct edges at {lean}`a'`: some permutation of the vertices carries $`a, b, c`
+to $`a', b', c'`. -/
 theorem nonempty_iso_of_edgeSet_eq_pair {a b c a' b' c' : V} (hbc : b ≠ c) (hbc' : b' ≠ c')
     (hG : G.edgeSet = {s(a, b), s(a, c)}) (hH : H.edgeSet = {s(a', b'), s(a', c')}) :
     Nonempty (G ≃g H) := by

@@ -13,19 +13,23 @@ import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Coloring.IndepNum
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect graphs
 
 The chromatic number of a graph is at least its clique number
-(`SimpleGraph.cliqueNum_le_chromaticNumber`). A graph is *perfect* (`SimpleGraph.IsPerfect`) when
-equality holds for every subgraph induced on a finite set of vertices. On a finite vertex type these
-are all the induced subgraphs, and this is the usual definition; since only finite induced subgraphs
-are involved, the definition makes sense for every graph. The closure results (induced containment,
-induced subgraphs, isomorphism) and the complete, edgeless, bipartite and cycle graph results need
-no finiteness assumption, while the characterisation through all induced subgraphs, the whole-graph
-equality of chromatic number and clique number, and the colouring with as many colours as the clique
-number need a finite vertex type.
+({name}`SimpleGraph.cliqueNum_le_chromaticNumber`). A graph is _perfect_
+({forward}`SimpleGraph.IsPerfect`) when equality holds for every subgraph induced on a finite set of
+vertices. On a finite vertex type these are all the induced subgraphs, and this is the usual
+definition; since only finite induced subgraphs are involved, the definition makes sense for every
+graph. The closure results (induced containment, induced subgraphs, isomorphism) and the complete,
+edgeless, bipartite and cycle graph results need no finiteness assumption, while the
+characterisation through all induced subgraphs, the whole-graph equality of chromatic number and
+clique number, and the colouring with as many colours as the clique number need a finite vertex
+type.
 
 Perfection passes to graphs induced-contained in a perfect graph, in particular to induced
 subgraphs and to isomorphic graphs. A finite perfect graph can be coloured with as many colours
@@ -35,30 +39,31 @@ perfect exactly when it is even or has at most three vertices.
 
 ## Main definitions
 
-* `SimpleGraph.IsPerfect G`: every subgraph of `G` induced on a finite set of vertices has
-  chromatic number equal to its clique number.
+* {forward_lean}`SimpleGraph.IsPerfect G`: every subgraph of $`G` induced on a finite set of
+  vertices has chromatic number equal to its clique number.
 
 ## Main results
 
-* `SimpleGraph.isPerfect_iff_forall_colorable`: `G` is perfect exactly when every subgraph induced
-  on a finite set of vertices can be coloured with as many colours as its clique number.
-* `SimpleGraph.isPerfect_iff_of_finite`: on a finite vertex type, `G` is perfect exactly when
-  every induced subgraph has chromatic number equal to its clique number.
-* `SimpleGraph.IsPerfect.chromaticNumber_eq_cliqueNum`: a finite perfect graph has chromatic
-  number equal to its clique number.
-* `SimpleGraph.IsPerfect.natCard_le_indepNum_mul_cliqueNum`: a perfect graph satisfies
-  `Nat.card V ≤ α(G) · ω(G)`.
-* `SimpleGraph.IsPerfect.of_isIndContained`, `SimpleGraph.IsPerfect.induce`,
-  `SimpleGraph.Iso.isPerfect_iff`: perfection passes to induced subgraphs and is invariant under
-  isomorphism.
-* `SimpleGraph.isPerfect_top`, `SimpleGraph.IsBipartite.isPerfect`: complete graphs and bipartite
-  graphs are perfect.
-* `SimpleGraph.isPerfect_cycleGraph_iff`: `cycleGraph n` is perfect exactly when `n` is even or
-  `n ≤ 3`.
+* {forward}`SimpleGraph.isPerfect_iff_forall_colorable`: $`G` is perfect exactly when every subgraph
+  induced on a finite set of vertices can be coloured with as many colours as its clique number.
+* {forward}`SimpleGraph.isPerfect_iff_of_finite`: on a finite vertex type, $`G` is perfect exactly
+  when every induced subgraph has chromatic number equal to its clique number.
+* {forward}`SimpleGraph.IsPerfect.chromaticNumber_eq_cliqueNum`: a finite perfect graph has
+  chromatic number equal to its clique number.
+* {forward}`SimpleGraph.IsPerfect.natCard_le_indepNum_mul_cliqueNum`: a perfect graph satisfies
+  $`\operatorname{card}(V) \le \alpha(G) \cdot \omega(G)`.
+* {forward}`SimpleGraph.IsPerfect.of_isIndContained`, {forward}`SimpleGraph.IsPerfect.induce`,
+  {forward}`SimpleGraph.Iso.isPerfect_iff`: perfection passes to induced subgraphs and is invariant
+  under isomorphism.
+* {forward}`SimpleGraph.isPerfect_top`, {forward}`SimpleGraph.IsBipartite.isPerfect`: complete
+  graphs and bipartite graphs are perfect.
+* {forward}`SimpleGraph.isPerfect_cycleGraph_iff`:
+  {forward_lean (ns := SimpleGraph.IsBipartite)}`cycleGraph n` is perfect exactly when $`n` is even
+  or $`n \le 3`.
 
 ## References
 
-* R. Diestel, *Graph Theory*, Graduate Texts in Mathematics 173, Springer, Section 5.5.
+* R. Diestel, _Graph Theory_, Graduate Texts in Mathematics 173, Springer, Section 5.5.
 -/
 
 public section
@@ -67,7 +72,7 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
-/-- A graph is *perfect* when every subgraph induced on a finite set of vertices has chromatic
+/-- A graph is _perfect_ when every subgraph induced on a finite set of vertices has chromatic
 number equal to its clique number. -/
 def IsPerfect (G : SimpleGraph V) : Prop :=
   ∀ s : Finset V, (G.induce (s : Set V)).chromaticNumber = (G.induce (s : Set V)).cliqueNum
@@ -115,8 +120,8 @@ theorem IsPerfect.chromaticNumber_eq_cliqueNum [Finite V] (hG : G.IsPerfect) :
 theorem IsPerfect.colorable_cliqueNum [Finite V] (hG : G.IsPerfect) : G.Colorable G.cliqueNum :=
   chromaticNumber_le_iff_colorable.1 hG.chromaticNumber_eq_cliqueNum.le
 
-/-- A perfect graph satisfies `Nat.card V ≤ α(G) · ω(G)` (trivially when `V` is infinite, since
-then `Nat.card V = 0`). -/
+/-- A perfect graph satisfies $`\operatorname{card}(V) \le \alpha(G) \cdot \omega(G)` (trivially
+when {lean}`V` is infinite, since then {lean}`Nat.card V = 0`). -/
 theorem IsPerfect.natCard_le_indepNum_mul_cliqueNum (hG : G.IsPerfect) :
     Nat.card V ≤ G.indepNum * G.cliqueNum := by
   cases finite_or_infinite V
@@ -138,7 +143,8 @@ theorem IsPerfect.of_isIndContained (hG : G.IsPerfect) (h : H ⊴ G) : H.IsPerfe
 theorem IsPerfect.induce (hG : G.IsPerfect) (s : Set V) : (G.induce s).IsPerfect :=
   hG.of_isIndContained (Embedding.induce s).isIndContained
 
-/-- If the subgraph of `G` induced on `t` is perfect, so is the subgraph induced on any `s ⊆ t`. -/
+/-- If the subgraph of {lean}`G` induced on {lean}`t` is perfect, so is the subgraph induced on any
+$`s \subseteq t`. -/
 theorem IsPerfect.induce_of_subset {s t : Set V} (ht : (G.induce t).IsPerfect) (hsub : s ⊆ t) :
     (G.induce s).IsPerfect :=
   ht.of_isIndContained (G.induceHomOfLE hsub).isIndContained

@@ -10,52 +10,56 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.BaseChange.Homotopy
 public import TauCeti.CategoryTheory.Exact.Stable.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.Projective
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable cokernel functor of matrix factorizations
 
-Let `X = (X₀ --d₀--> X₁ --d₁--> X₀)` be a finite-projective matrix factorization of the zero
-potential. Then `d₀ ≫ d₁ = 0`, so `d₁` descends to a map `coker d₀ ⟶ X₀`
-(`TauCeti.MatrixFactorization.cokernelDesc`, in
-`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Basic`). If a closed even map
-`g = d h + h d` is the boundary of an odd map `(h₀, h₁)`, then on cokernels `g` acts as
-`coker d₀ ⟶ X₀ ⟶ Y₁ ⟶ coker d₀`, the descent of `d₁`, then `h₀`, then the projection: the
-summand `h₁ ≫ d₀` is killed by the projection. Since `X₀` is a finitely generated projective
-module, the cokernel of a null-homotopic map factors through a projective module.
+Let $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` be a finite-projective matrix factorization of the zero
+potential. Then $`d_0 \gg d_1 = 0`, so $`d_1` descends to a map
+$`\operatorname{coker}(d_0) \longrightarrow X_0` ({name}`TauCeti.MatrixFactorization.cokernelDesc`,
+in {module}`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Basic`). If a closed even map
+$`g = d h + h d` is the boundary of an odd map $`(h_0, h_1)`, then on cokernels $`g` acts as
+$`\operatorname{coker}(d_0) \longrightarrow X_0 \longrightarrow Y_1 \longrightarrow \operatorname{coker}(d_0)`,
+the descent of $`d_1`, then $`h_0`, then the projection: the summand $`h_1 \gg d_0` is killed by the
+projection. Since $`X_0` is a finitely generated projective module, the cokernel of a null-homotopic
+map factors through a projective module.
 
-For an arbitrary potential `w : S` and a ring map `f : S →+* T` with `f w = 0`, extension of
-scalars carries factorizations of `w` to factorizations of the zero potential `f w`. Composing
-with the cokernel and the quotient functor to the stable category of finitely generated
-`T`-modules (maps factoring through projective modules are killed) therefore descends to the
-homotopy category: this is `TauCeti.MatrixFactorization.HomotopyCategory.stableCokernel`.
-The hypersurface case `T = S/(w)` is
-`TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernel`, the cokernel functor from
-`HMF(S,w)` to the stable category of finitely generated `S/(w)`-modules considered by Eisenbud.
-Its values are the cokernels of the reductions modulo `w`.
+For an arbitrary potential $`w : S` and a ring map a ring homomorphism $`f` from $`S` to $`T` with
+$`f(w) = 0`, extension of scalars carries factorizations of $`w` to factorizations of the zero
+potential $`f(w)`. Composing with the cokernel and the quotient functor to the stable category of
+finitely generated $`T`-modules (maps factoring through projective modules are killed) therefore
+descends to the homotopy category: this is
+{forward}`TauCeti.MatrixFactorization.HomotopyCategory.stableCokernel`. The hypersurface case
+$`T = S/(w)` is {forward}`TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernel`, the
+cokernel functor from $`\operatorname{HMF}(S,w)` to the stable category of finitely generated
+$`S/(w)`-modules considered by Eisenbud. Its values are the cokernels of the reductions modulo $`w`.
 
 No regularity hypothesis is used. Under Eisenbud's hypotheses (a regular local ring and a
-nonzero nonunit non-zero-divisor `w`) its values are maximal Cohen–Macaulay modules and it is an
+nonzero nonunit non-zero-divisor $`w`) its values are maximal Cohen–Macaulay modules and it is an
 equivalence onto their stable category; neither statement is made here. The stable category of
 finitely generated modules is formed with the canonical exact structure of the abelian category
-`FGModuleCat T`, which requires `T` to be Noetherian.
+{name}`FGModuleCat` of $`T`, which requires $`T` to be Noetherian.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.HomotopyCategory.stableCokernel`: the cokernel of the base change
-  along `f`, as a functor from the matrix-factorization homotopy category to the stable category
-  of finitely generated `T`-modules.
-* `TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernel`: its specialization to
-  the hypersurface quotient `S/(w)`.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.stableCokernel`: the cokernel of the base
+  change along $`f`, as a functor from the matrix-factorization homotopy category to the stable
+  category of finitely generated $`T`-modules.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.quotientStableCokernel`: its specialization
+  to the hypersurface quotient $`S/(w)`.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.cokernelFunctor_map_mem_projectiveStableIdeal`: for the zero
+* {forward}`TauCeti.MatrixFactorization.cokernelFunctor_map_mem_projectiveStableIdeal`: for the zero
   potential, the cokernel of a null-homotopic map factors through a projective module.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Sections 5–6.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Sections 5–6.
 -/
 
 public section
@@ -110,10 +114,10 @@ theorem nullHomotopic_le_kerIdeal_cokernelFunctor_comp_projectiveStableFunctor
 
 namespace HomotopyCategory
 
-/-- The **stable cokernel functor** along a ring map `f : S →+* T` killing the potential: a
-finite-projective matrix factorization `X` of `w` goes to the cokernel of `T ⊗ d₀`, viewed in the
-stable category of finitely generated `T`-modules. Null-homotopic maps are killed, so this is a
-functor on the homotopy category `HMF(S,w)`. -/
+/-- The *stable cokernel functor* along a ring map {lean}`f : S →+* T` killing the potential: a
+finite-projective matrix factorization $`X` of {lean}`w` goes to the cokernel of $`T \otimes d_0`,
+viewed in the stable category of finitely generated {lean}`T`-modules. Null-homotopic maps are
+killed, so this is a functor on the homotopy category $`\operatorname{HMF}(S,w)`. -/
 def stableCokernel (f : S →+* T) (hw : f w = 0) [IsNoetherianRing T] :
     HomotopyCategory (S := S) (w := w) ⥤
       (ExactStructure.abelian (FGModuleCat.{u} T)).ProjectiveStableCategory :=
@@ -161,9 +165,10 @@ theorem stableCokernel_map_quotientFunctor_map (f : S →+* T) (hw : f w = 0)
         eqToHom (stableCokernel_obj_quotientFunctor_obj f hw Y).symm :=
   Functor.congr_hom (quotientFunctor_comp_stableCokernel f hw) g
 
-/-- The stable cokernel functor of the hypersurface `S/(w)`: a finite-projective matrix
-factorization of `w` goes to the cokernel of its even-to-odd differential reduced modulo `w`, in
-the stable category of finitely generated modules over the hypersurface ring `S/(w)`. -/
+/-- The stable cokernel functor of the hypersurface $`S/(w)`: a finite-projective matrix
+factorization of {lean}`w` goes to the cokernel of its even-to-odd differential reduced modulo
+{lean}`w`, in the stable category of finitely generated modules over the hypersurface ring $`S/(w)`.
+-/
 def quotientStableCokernel [IsNoetherianRing S] :
     HomotopyCategory (S := S) (w := w) ⥤
       (ExactStructure.abelian (FGModuleCat.{u} (S ⧸ Ideal.span {w}))).ProjectiveStableCategory :=
@@ -174,8 +179,8 @@ instance [IsNoetherianRing S] : (quotientStableCokernel (S := S) (w := w)).Addit
   unfold quotientStableCokernel
   infer_instance
 
-/-- The hypersurface stable cokernel functor is induced by reduction modulo `w` followed by the
-cokernel. -/
+/-- The hypersurface stable cokernel functor is induced by reduction modulo {lean}`w` followed by
+the cokernel. -/
 theorem quotientFunctor_comp_quotientStableCokernel [IsNoetherianRing S] :
     (nullHomotopic (S := S) (w := w)).quotientFunctor ⋙ quotientStableCokernel =
       baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w})) ⋙ cokernelFunctor ⋙

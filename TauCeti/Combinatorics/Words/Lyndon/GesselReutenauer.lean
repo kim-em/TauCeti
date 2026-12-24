@@ -12,41 +12,45 @@ import TauCeti.Combinatorics.Words.CyclicFactor
 import TauCeti.Combinatorics.Words.Lyndon.SortReading
 import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.Order.Monotone.FiberCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gessel–Reutenauer bijection
 
-`TauCeti.exists_equiv_lyndonMultiset` proves the existence of an equivalence between
-words of length `n` and multisets of Lyndon words of total length `n`. It preserves letter
+{forward}`TauCeti.exists_equiv_lyndonMultiset` proves the existence of an equivalence between
+words of length $`n` and multisets of Lyndon words of total length $`n`. It preserves letter
 counts and matches the cycle lengths of the standardization, including fixed points,
 with the lengths of the factors.
 
-The proof constructs a witness by following `Tuple.sort`, the inverse of `Tuple.standardize`,
-starting just after the least index of each cycle. Stability makes each full cycle reading
-a Lyndon word (`Tuple.isLyndon_sortReading_of_isCycleMin`). The readings of any fixed length
-are in lexicographic order by starting rank (`Tuple.monotone_sortReading`). At a positive
-common multiple of the cycle lengths, their last letters recover the original word in order.
+The proof constructs a witness by following {name}`Tuple.sort`, the inverse of
+{name}`Tuple.standardize`, starting just after the least index of each cycle. Stability makes each
+full cycle reading a Lyndon word ({name}`Tuple.isLyndon_sortReading_of_isCycleMin`). The readings of
+any fixed length are in lexicographic order by starting rank ({name}`Tuple.monotone_sortReading`).
+At a positive common multiple of the cycle lengths, their last letters recover the original word in
+order.
 
 Concatenating the Lyndon words in nonincreasing order is injective by Chen–Fox–Lyndon
-uniqueness (`TauCeti.LyndonMultiset.concatenate_injective`). The composite therefore permutes
+uniqueness ({name}`TauCeti.LyndonMultiset.concatenate_injective`). The composite therefore permutes
 each finite class of rearrangements, giving surjectivity even for an infinite alphabet.
 
-For words of length `n` over a linearly ordered alphabet,
-`TauCeti.card_partition_standardize_eq_card_isCFLFactorization_map_length` compares the
-`Nat.card` values of two sets of words. Over a finite alphabet, each multiset occurs
+For words of length $`n` over a linearly ordered alphabet,
+{forward}`TauCeti.card_partition_standardize_eq_card_isCFLFactorization_map_length` compares the
+{name}`Nat.card` values of two sets of words. Over a finite alphabet, each multiset occurs
 equally often as the cycle lengths of the standardization and as the Chen–Fox–Lyndon
 factor lengths. The two multisets can differ on a single word.
-For example, `01` standardizes to the identity and has the single factor `01` in its
-Chen–Fox–Lyndon factorization. The word `10` standardizes to the transposition and factors
-as `1` followed by `0`.
+For example, $`01` standardizes to the identity and has the single factor $`01` in its
+Chen–Fox–Lyndon factorization. The word $`10` standardizes to the transposition and factors
+as $`1` followed by $`0`.
 
 ## References
 
 * I. M. Gessel and C. Reutenauer, *Counting permutations with given cycle structure and
   descent set*, J. Combin. Theory Ser. A 64 (1993), 189–215, the original source.
-* J. Fulman, *The combinatorics of biased riffle shuffles*, §3, arXiv:math/9712240v1, which
+* J. Fulman, _The combinatorics of biased riffle shuffles_, §3, arXiv:math/9712240v1, which
   describes the bijection in the form used here.
-* D. Grinberg and V. Reiner, *Hopf Algebras in Combinatorics*, Theorem 6.1.27,
+* D. Grinberg and V. Reiner, _Hopf Algebras in Combinatorics_, Theorem 6.1.27,
   arXiv:1409.8356v7, for the Chen–Fox–Lyndon factorization theorem.
 -/
 
@@ -174,9 +178,9 @@ private theorem encode_bijective : Bijective (encode (α := α) (n := n)) := by
 
 end Tuple
 
-/-- **The Gessel–Reutenauer bijection.** There exists an equivalence between words of
-length `n` and multisets of Lyndon words of total length `n` preserving letter counts and
-matching factor lengths with the cycle lengths of the standardization, including fixed points. -/
+/-- *The Gessel–Reutenauer bijection.* There exists an equivalence between words of length {lean}`n`
+and multisets of Lyndon words of total length {lean}`n` preserving letter counts and matching factor
+lengths with the cycle lengths of the standardization, including fixed points. -/
 public theorem TauCeti.exists_equiv_lyndonMultiset (α : Type*) [LinearOrder α] (n : ℕ) :
     ∃ e : (Fin n → α) ≃ LyndonMultiset α n,
       ∀ i, (e i).val.map Sigma.fst = (Tuple.standardize i).partition.parts ∧
@@ -185,10 +189,11 @@ public theorem TauCeti.exists_equiv_lyndonMultiset (α : Type*) [LinearOrder α]
   rw [Equiv.coe_ofBijective, Tuple.val_encode]
   exact ⟨Tuple.map_fst_necklaces i, Tuple.card_filter_eq_sum_necklaces i⟩
 
-/-- Among words of length `n` over a linearly ordered alphabet `α`, those whose standardization
-has cycle lengths `μ` and those whose Chen–Fox–Lyndon factorization has factor lengths `μ`
-have the same `Nat.card`. Each fixed point contributes a part of size one, and repeated
-lengths retain their multiplicities. An infinite set of words has `Nat.card` zero. -/
+/-- Among words of length {lean}`n` over a linearly ordered alphabet {lean}`α`, those whose
+standardization has cycle lengths {lean}`μ` and those whose Chen–Fox–Lyndon factorization has factor
+lengths {lean}`μ` have the same {name}`Nat.card`. Each fixed point contributes a part of size one,
+and repeated lengths retain their multiplicities. An infinite set of words has {name}`Nat.card`
+zero. -/
 public theorem TauCeti.card_partition_standardize_eq_card_isCFLFactorization_map_length
     (α : Type*) [LinearOrder α] (n : ℕ) (μ : Multiset ℕ) :
     Nat.card {i : Fin n → α // (Tuple.standardize i).partition.parts = μ} =

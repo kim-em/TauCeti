@@ -7,42 +7,50 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Shift
 public import TauCeti.CategoryTheory.Exact.Stable.Triangulated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of matrix factorizations is triangulated
 
-Let `S` be a commutative ring and `w : S`. Finite-projective matrix factorizations of `w` with
-the componentwise split exact structure form a Frobenius exact category, and its stable category
-is identified with `HMF(S,w)`, here `MatrixFactorization.HomotopyCategory`, by
-`MatrixFactorization.stableToHomotopy`, compatibly with the shifts by `ℤ` (stable suspension on
-one side, the parity shift on the other). This file transports Happel's triangulation of the
-stable category along this equivalence, which makes `HMF(S,w)` a triangulated category whose
-shift by `1` is the parity shift. No regularity hypothesis on `S` or `w` is needed.
+Let $`S` be a commutative ring and $`w : S`. Finite-projective matrix factorizations of $`w` with
+the componentwise split exact structure form a Frobenius exact category, and its stable category is
+identified with $`\operatorname{HMF}(S,w)`, here
+{name (full := TauCeti.MatrixFactorization.HomotopyCategory)}`MatrixFactorization.HomotopyCategory`,
+by
+{name (full := TauCeti.MatrixFactorization.stableToHomotopy)}`MatrixFactorization.stableToHomotopy`,
+compatibly with the shifts by $`\mathbb{Z}` (stable suspension on one side, the parity shift on the
+other). This file transports Happel's triangulation of the stable category along this equivalence,
+which makes $`\operatorname{HMF}(S,w)` a triangulated category whose shift by $`1` is the parity
+shift. No regularity hypothesis on $`S` or $`w` is needed.
 
-The distinguished triangles are described concretely. Let `X₁ ⟶ X₂ ⟶ X₃` be a short complex of
-matrix factorizations which splits in both components. Since the disk sum `diskSum X₁` is
-contractible, the inflation `X₁ ⟶ diskSum X₁` extends along `X₁ ⟶ X₂` to a map
-`a : X₂ ⟶ diskSum X₁`, which induces `δ : X₃ ⟶ X₁[1]` on cokernels. Then
+The distinguished triangles are described concretely. Let
+$`X_1 \longrightarrow X_2 \longrightarrow X_3` be a short complex of matrix factorizations which
+splits in both components. Since the disk sum $`\operatorname{diskSum}(X_1)` is contractible, the
+inflation $`X_1 \longrightarrow \operatorname{diskSum}(X_1)` extends along
+$`X_1 \longrightarrow X_2` to a map $`a : X_2 \longrightarrow \operatorname{diskSum}(X_1)`, which
+induces $`\delta : X_3 \longrightarrow X_1[1]` on cokernels. Then
 
-`X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁[1]`
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]`
 
-with third map the homotopy class of `δ` is distinguished, and every distinguished triangle is
+with third map the homotopy class of $`\delta` is distinguished, and every distinguished triangle is
 isomorphic to one of these.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.HomotopyCategory.instPretriangulated`: the pretriangulated
-  structure on `HMF(S,w)`.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.instPretriangulated`: the pretriangulated
+  structure on $`\operatorname{HMF}(S,w)`.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.HomotopyCategory.instIsTriangulated`: `HMF(S,w)` is
-  triangulated.
-* `TauCeti.MatrixFactorization.stableToHomotopy_isTriangulated`: the comparison from the
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.instIsTriangulated`:
+  $`\operatorname{HMF}(S,w)` is triangulated.
+* {forward}`TauCeti.MatrixFactorization.stableToHomotopy_isTriangulated`: the comparison from the
   componentwise split stable category is a triangle functor.
-* `TauCeti.MatrixFactorization.HomotopyCategory.mk_distinguished_of_conflation`: componentwise
-  split short complexes give distinguished triangles.
-* `TauCeti.MatrixFactorization.HomotopyCategory.mem_distTriang_iff`: every distinguished
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.mk_distinguished_of_conflation`:
+  componentwise split short complexes give distinguished triangles.
+* {forward}`TauCeti.MatrixFactorization.HomotopyCategory.mem_distTriang_iff`: every distinguished
   triangle is isomorphic to the triangle of a componentwise split short complex.
 
 ## References
@@ -50,12 +58,13 @@ isomorphic to one of these.
 * Dieter Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, Theorem 2.6: the stable category of a Frobenius category is
   triangulated.
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Section 3, for the triangulated category of
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Section 3, for the triangulated category of
   finite-projective matrix factorizations.
 
 The argument follows the curved-duplex version in
-`TauCeti.Algebra.Homology.Curved.Triangulated`, restricted to finite-projective components.
+{module -checked}`TauCeti.Algebra.Homology.Curved.Triangulated`, restricted to finite-projective
+components.
 -/
 
 public section
@@ -83,7 +92,7 @@ end HomotopyCategory
 
 variable (S w) in
 /-- The comparison from the componentwise split stable category of matrix factorizations to
-`HMF(S,w)` is a triangle functor. -/
+$`\operatorname{HMF}(S,w)` is a triangle functor. -/
 theorem stableToHomotopy_isTriangulated :
     letI := (splitExact_isFrobenius S w).stableHasShift
     letI := (splitExact_isFrobenius S w).stableShiftFunctor_additive
@@ -96,7 +105,7 @@ theorem stableToHomotopy_isTriangulated :
 namespace HomotopyCategory
 
 variable (S w) in
-/-- **The homotopy category of matrix factorizations is triangulated**, with the shift by `1`
+/-- *The homotopy category of matrix factorizations is triangulated*, with the shift by $`1`
 given by the parity shift. -/
 instance instIsTriangulated : IsTriangulated (HomotopyCategory (S := S) (w := w)) :=
   (splitExact_isFrobenius S w).isTriangulated_ofCommShiftEquivalence
@@ -154,11 +163,13 @@ private noncomputable def mapStableConflationTriangleIso (hT : (splitExact S w).
     congr 2
     erw [eqToHom_trans_assoc]
 
-/-- **Componentwise split conflations give distinguished triangles.** Let `X₁ ⟶ X₂ ⟶ X₃` be a
-short complex of matrix factorizations which splits in both components, let
-`a : X₂ ⟶ diskSum X₁` extend the inclusion of `X₁` into its disk sum, and let `δ : X₃ ⟶ X₁[1]` be
-the map induced by `a` on cokernels. Then the triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` of homotopy
-classes, with third map the class of `δ`, is distinguished. -/
+/-- *Componentwise split conflations give distinguished triangles.* Let
+$`X_1 \longrightarrow X_2 \longrightarrow X_3` be a short complex of matrix factorizations which
+splits in both components, let $`a : X_2 \longrightarrow \operatorname{diskSum}(X_1)` extend the
+inclusion of $`X_1` into its disk sum, and let $`\delta : X_3 \longrightarrow X_1[1]` be the map
+induced by {lean}`a` on cokernels. Then the triangle
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]` of homotopy classes, with
+third map the class of {lean}`δ`, is distinguished. -/
 theorem mk_distinguished_of_conflation (hT : (splitExact S w).Conflation T)
     (a : T.X₂ ⟶ diskSum T.X₁) (δ : T.X₃ ⟶ parityShift.obj T.X₁)
     (ha : T.f ≫ a = toDiskSum T.X₁) (hδ : T.g ≫ δ = a ≫ diskSumToParityShift T.X₁) :
@@ -178,9 +189,10 @@ theorem mk_distinguished_of_conflation (hT : (splitExact S w).Conflation T)
 
 variable (S w) in
 /-- The distinguished triangles of the homotopy category of matrix factorizations are exactly the
-triangles isomorphic to the triangle of homotopy classes `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧` of a
-componentwise split short complex, with third map induced by an extension `X₂ ⟶ diskSum X₁` of
-the inclusion of `X₁` into its disk sum. -/
+triangles isomorphic to the triangle of homotopy classes
+$`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow X_1[1]` of a componentwise split short
+complex, with third map induced by an extension $`X_2 \longrightarrow \operatorname{diskSum}(X_1)`
+of the inclusion of $`X_1` into its disk sum. -/
 theorem mem_distTriang_iff (D : Triangle (HomotopyCategory (S := S) (w := w))) :
     D ∈ distTriang (HomotopyCategory (S := S) (w := w)) ↔
       ∃ (T : ShortComplex (MatrixFactorization S w)) (_ : (splitExact S w).Conflation T)

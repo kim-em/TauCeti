@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.Matching.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Edge covers and Gallai's identity `ν + ρ = n`
+# Edge covers and Gallai's identity $`\nu + \rho = n`
 
-An *edge cover* of a simple graph `G` is a set of edges of `G` such that every vertex lies on one
-of them. This file defines edge covers and the edge cover number `ρ(G)`, and proves Gallai's
-identity relating it to the matching number `ν(G) = G.matchingNum`: if every vertex of `G` has a
-neighbour, then `ν(G) + ρ(G) = n`, where `n = ENat.card V`. Kőnig's edge cover theorem `α = ρ`
-for finite bipartite graphs without isolated vertices, which combines this identity with Kőnig's
-theorem `ν = τ`, is `SimpleGraph.IsBipartite.indepNum_eq_edgeCoverNum` in
-`TauCeti.Combinatorics.SimpleGraph.Matching.Konig`.
+An _edge cover_ of a simple graph $`G` is a set of edges of $`G` such that every vertex lies on one
+of them. This file defines edge covers and the edge cover number $`\rho(G)`, and proves Gallai's
+identity relating it to the matching number $`\nu(G)`, that is {name}`SimpleGraph.matchingNum` of
+$`G`: if every vertex of $`G` has a neighbour, then $`\nu(G) + \rho(G) = n`, where
+{forward_lean}`n = ENat.card V`. Kőnig's edge cover theorem $`\alpha = \rho` for finite bipartite
+graphs without isolated vertices, which combines this identity with Kőnig's theorem $`\nu = \tau`,
+is
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.Matching.Konig")}`SimpleGraph.IsBipartite.indepNum_eq_edgeCoverNum`
+in {module -checked}`TauCeti.Combinatorics.SimpleGraph.Matching.Konig`.
 
-Like `SimpleGraph.vertexCoverNum` and `SimpleGraph.matchingNum`, the edge cover number is valued
-in `ℕ∞`. It is the infimum of the sizes of the edge covers, so it is `⊤` when `G` has an isolated
-vertex (there is no edge cover) and when `V` is infinite (every edge cover is infinite).
+Like {name}`SimpleGraph.vertexCoverNum` and {name}`SimpleGraph.matchingNum`, the edge cover number
+is valued in {lean}`ℕ∞`. It is the infimum of the sizes of the edge covers, so it is
+{lean}`(⊤ : ℕ∞)` when $`G` has an isolated vertex (there is no edge cover) and when $`V` is infinite
+(every edge cover is infinite).
 
 The two inequalities of Gallai's identity come from two constructions, neither of which needs
-`V` to be finite.
+$`V` to be finite.
 
-* A matching `M` extends to an edge cover by adding, at each vertex it leaves unmatched, one edge of
-  `G` at that vertex; this cover has at most `|M| + |V \ V(M)|` edges, and for a maximum matching
-  that number is `n − ν(G)`.
-* Every set `F` of edges of `G` contains a matching `M` with `|V(F)| ≤ |M| + |F|`, where `V(F)` is
-  the set of vertices lying on an edge of `F`. The bound is trivial when `F` is infinite. When `F`
-  is finite, add its edges one at a time: an edge with both ends new to `V(F)` extends the
-  matching, and any other edge adds at most one vertex to `V(F)`. For an edge cover `V(F)` is all
-  of `V`.
+* A matching $`M` extends to an edge cover by adding, at each vertex it leaves unmatched, one edge
+  of $`G` at that vertex; this cover has at most $`|M| + |V \setminus V(M)|` edges, and for a
+  maximum matching that number is $`n - \nu(G)`.
+* Every set $`F` of edges of $`G` contains a matching $`M` with $`|V(F)| \le |M| + |F|`, where
+  $`V(F)` is the set of vertices lying on an edge of $`F`. The bound is trivial when $`F` is
+  infinite. When $`F` is finite, add its edges one at a time: an edge with both ends new to $`V(F)`
+  extends the matching, and any other edge adds at most one vertex to $`V(F)`. For an edge cover
+  $`V(F)` is all of $`V`.
 
 ## Main definitions
 
-* `SimpleGraph.IsEdgeCover G F`: the set `F : Set (Sym2 V)` consists of edges of `G` and meets
-  every vertex.
-* `SimpleGraph.edgeCoverNum G`: the edge cover number, the infimum in `ℕ∞` of `F.encard` over edge
-  covers `F` of `G`.
+* {forward_lean}`SimpleGraph.IsEdgeCover G F`: the set {forward_lean}`(F : Set (Sym2 V))` consists
+  of edges of $`G` and meets every vertex.
+* {forward_lean}`SimpleGraph.edgeCoverNum G`: the edge cover number, the infimum in {lean}`ℕ∞` of
+  the cardinality $`|F|` over edge covers $`F` of $`G`.
 
 ## Main results
 
-* `SimpleGraph.exists_isMatching_subset_encard_le`: a set of edges contains a matching that is
-  large compared to the number of vertices it meets.
-* `SimpleGraph.edgeCoverNum_eq_top_iff`: the edge cover number is `⊤` exactly when `G` has an
-  isolated vertex or `V` is infinite.
-* `SimpleGraph.matchingNum_add_edgeCoverNum`: **Gallai's identity** `ν(G) + ρ(G) = n` for a graph
-  in which every vertex has a neighbour.
+* {forward}`SimpleGraph.exists_isMatching_subset_encard_le`: a set of edges contains a matching that
+  is large compared to the number of vertices it meets.
+* {forward}`SimpleGraph.edgeCoverNum_eq_top_iff`: the edge cover number is {lean}`(⊤ : ℕ∞)` exactly
+  when $`G` has an isolated vertex or $`V` is infinite.
+* {forward}`SimpleGraph.matchingNum_add_edgeCoverNum`: *Gallai's identity* $`\nu(G) + \rho(G) = n`
+  for a graph in which every vertex has a neighbour.
 
 ## References
 
-* T. Gallai, *Über extreme Punkt- und Kantenmengen*, Ann. Univ. Sci. Budapest. Eötvös Sect. Math.
+* T. Gallai, _Über extreme Punkt- und Kantenmengen_, Ann. Univ. Sci. Budapest. Eötvös Sect. Math.
   2 (1959), 133–138.
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, CWI/UvA, version of
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, CWI/UvA, version of
   March 23, 2017: §3.1, (2) and Theorem 3.1, pp. 39–40 (Gallai's identities).
 -/
 
@@ -68,12 +74,12 @@ variable {V : Type*} {G G' : SimpleGraph V}
 
 /-! ### Edge covers -/
 
-/-- A set `F` of unordered pairs is an *edge cover* of `G` if every element of `F` is an edge of
-`G` and every vertex of `G` lies on some element of `F`. -/
+/-- A set {lean}`F` of unordered pairs is an _edge cover_ of {lean}`G` if every element of {lean}`F`
+is an edge of {lean}`G` and every vertex of {lean}`G` lies on some element of {lean}`F`. -/
 def IsEdgeCover (G : SimpleGraph V) (F : Set (Sym2 V)) : Prop :=
   F ⊆ G.edgeSet ∧ ∀ v, ∃ e ∈ F, v ∈ e
 
-/-- Unfolding lemma for `SimpleGraph.IsEdgeCover`. -/
+/-- Unfolding lemma for {name}`SimpleGraph.IsEdgeCover`. -/
 theorem isEdgeCover_def {F : Set (Sym2 V)} :
     G.IsEdgeCover F ↔ F ⊆ G.edgeSet ∧ ∀ v, ∃ e ∈ F, v ∈ e :=
   Iff.rfl
@@ -87,12 +93,12 @@ theorem IsEdgeCover.exists_mem {F : Set (Sym2 V)} (hF : G.IsEdgeCover F) (v : V)
     ∃ e ∈ F, v ∈ e :=
   hF.2 v
 
-/-- An edge cover of `G` is an edge cover of every graph containing `G`. -/
+/-- An edge cover of {lean}`G` is an edge cover of every graph containing {lean}`G`. -/
 theorem IsEdgeCover.mono {F : Set (Sym2 V)} (hF : G.IsEdgeCover F) (h : G ≤ G') :
     G'.IsEdgeCover F :=
   ⟨hF.1.trans (edgeSet_mono h), hF.2⟩
 
-/-- The edge set of `G` is an edge cover exactly when every vertex has a neighbour. -/
+/-- The edge set of {lean}`G` is an edge cover exactly when every vertex has a neighbour. -/
 theorem isEdgeCover_edgeSet_iff : G.IsEdgeCover G.edgeSet ↔ ∀ v, ∃ w, G.Adj v w := by
   refine ⟨fun h v ↦ ?_, fun h ↦ ⟨subset_rfl, fun v ↦ ?_⟩⟩
   · obtain ⟨e, he, hv⟩ := h.2 v
@@ -111,8 +117,8 @@ theorem exists_isEdgeCover_iff : (∃ F, G.IsEdgeCover F) ↔ ∀ v, ∃ w, G.Ad
 
 /-! ### Matchings inside a set of edges -/
 
-/-- Every set `F` of edges of `G` contains a matching `M` such that the set of vertices lying on an
-edge of `F` has at most `|M| + |F|` elements. -/
+/-- Every set {lean}`F` of edges of {lean}`G` contains a matching $`M` such that the set of vertices
+lying on an edge of {lean}`F` has at most $`|M| + |F|` elements. -/
 theorem exists_isMatching_subset_encard_le {F : Set (Sym2 V)} (hFG : F ⊆ G.edgeSet) :
     ∃ M : G.Subgraph, M.IsMatching ∧ M.edgeSet ⊆ F ∧
       {v | ∃ e ∈ F, v ∈ e}.encard ≤ M.edgeSet.encard + F.encard := by
@@ -165,8 +171,8 @@ theorem exists_isMatching_subset_encard_le {F : Set (Sym2 V)} (hFG : F ⊆ G.edg
         _ ≤ M.edgeSet.encard + t.encard + 1 := by gcongr
         _ = M.edgeSet.encard + (t.encard + 1) := add_assoc _ _ _
 
-/-- Every edge cover `F` of `G` contains a matching `M` such that the number of vertices is at most
-`|M| + |F|`. -/
+/-- Every edge cover {lean}`F` of {lean}`G` contains a matching $`M` such that the number of
+vertices is at most $`|M| + |F|`. -/
 theorem IsEdgeCover.exists_isMatching_subset_card_le {F : Set (Sym2 V)} (hF : G.IsEdgeCover F) :
     ∃ M : G.Subgraph, M.IsMatching ∧ M.edgeSet ⊆ F ∧
       ENat.card V ≤ M.edgeSet.encard + F.encard := by
@@ -174,13 +180,14 @@ theorem IsEdgeCover.exists_isMatching_subset_card_le {F : Set (Sym2 V)} (hF : G.
   rw [eq_univ_of_forall (s := {v | ∃ e ∈ F, v ∈ e}) hF.2, encard_univ] at hcard
   exact ⟨M, hM, hMF, hcard⟩
 
-/-- For every edge cover `F` of `G`, the number of vertices is at most `ν(G) + |F|`. -/
+/-- For every edge cover {lean}`F` of {lean}`G`, the number of vertices is at most $`\nu(G) + |F|`.
+-/
 theorem IsEdgeCover.card_le_matchingNum_add_encard {F : Set (Sym2 V)} (hF : G.IsEdgeCover F) :
     ENat.card V ≤ G.matchingNum + F.encard := by
   obtain ⟨M, hM, -, hcard⟩ := hF.exists_isMatching_subset_card_le
   exact hcard.trans (by gcongr; exact hM.encard_edgeSet_le_matchingNum)
 
-/-- An edge cover of `G` has at least half as many elements as there are vertices. -/
+/-- An edge cover of {lean}`G` has at least half as many elements as there are vertices. -/
 theorem IsEdgeCover.card_le_two_mul_encard {F : Set (Sym2 V)} (hF : G.IsEdgeCover F) :
     ENat.card V ≤ 2 * F.encard := by
   obtain ⟨M, -, hMF, hcard⟩ := hF.exists_isMatching_subset_card_le
@@ -188,17 +195,19 @@ theorem IsEdgeCover.card_le_two_mul_encard {F : Set (Sym2 V)} (hF : G.IsEdgeCove
 
 /-! ### The edge cover number -/
 
-/-- The *edge cover number* `ρ(G)` of `G` is the infimum in `ℕ∞` of the sizes of the edge covers of
-`G`. It is `⊤` when `G` has no edge cover, that is, when some vertex has no neighbour. -/
+/-- The _edge cover number_ $`\rho(G)` of {lean}`G` is the infimum in {lean}`ℕ∞` of the sizes of the
+edge covers of {lean}`G`. It is {lean}`(⊤ : ℕ∞)` when {lean}`G` has no edge cover, that is, when
+some vertex has no neighbour. -/
 noncomputable def edgeCoverNum (G : SimpleGraph V) : ℕ∞ :=
   ⨅ (F : Set (Sym2 V)) (_ : G.IsEdgeCover F), F.encard
 
-/-- Unfolding lemma for `SimpleGraph.edgeCoverNum`. -/
+/-- Unfolding lemma for {name}`SimpleGraph.edgeCoverNum`. -/
 theorem edgeCoverNum_def (G : SimpleGraph V) :
     G.edgeCoverNum = ⨅ (F : Set (Sym2 V)) (_ : G.IsEdgeCover F), F.encard :=
   (rfl)
 
-/-- `n ≤ G.edgeCoverNum` if and only if every edge cover of `G` has at least `n` elements. -/
+/-- {lean}`n ≤ G.edgeCoverNum` if and only if every edge cover of {lean}`G` has at least {lean}`n`
+elements. -/
 theorem le_edgeCoverNum_iff {n : ℕ∞} :
     n ≤ G.edgeCoverNum ↔ ∀ F, G.IsEdgeCover F → n ≤ F.encard := by
   simp [edgeCoverNum_def]
@@ -208,7 +217,7 @@ theorem IsEdgeCover.edgeCoverNum_le {F : Set (Sym2 V)} (hF : G.IsEdgeCover F) :
     G.edgeCoverNum ≤ F.encard :=
   iInf₂_le F hF
 
-/-- If every vertex of `G` has a neighbour, some edge cover attains `G.edgeCoverNum`. -/
+/-- If every vertex of {lean}`G` has a neighbour, some edge cover attains {lean}`G.edgeCoverNum`. -/
 theorem edgeCoverNum_exists (h : ∀ v, ∃ w, G.Adj v w) :
     ∃ F, G.IsEdgeCover F ∧ F.encard = G.edgeCoverNum := by
   have : Nonempty {F : Set (Sym2 V) // G.IsEdgeCover F} := ⟨⟨_, isEdgeCover_edgeSet_iff.2 h⟩⟩
@@ -216,7 +225,7 @@ theorem edgeCoverNum_exists (h : ∀ v, ∃ w, G.Adj v w) :
     F.val.encard)
   exact ⟨F.val, F.property, hF.trans iInf_subtype⟩
 
-/-- A graph with a vertex that has no neighbour has edge cover number `⊤`. -/
+/-- A graph with a vertex that has no neighbour has edge cover number {lean}`(⊤ : ℕ∞)`. -/
 theorem edgeCoverNum_eq_top_of_forall_not_adj {v : V} (hv : ∀ w, ¬G.Adj v w) :
     G.edgeCoverNum = ⊤ :=
   top_le_iff.1 <| le_edgeCoverNum_iff.2 fun _ hF ↦
@@ -231,7 +240,7 @@ theorem card_le_two_mul_edgeCoverNum (G : SimpleGraph V) :
   · rw [edgeCoverNum_def, iInf₂_eq_top.2 fun F hF ↦ (h ⟨F, hF⟩).elim]
     exact le_top.trans_eq (ENat.mul_top two_ne_zero).symm
 
-/-- A graph on an infinite vertex type has edge cover number `⊤`. -/
+/-- A graph on an infinite vertex type has edge cover number {lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem edgeCoverNum_eq_top_of_infinite [Infinite V] (G : SimpleGraph V) :
     G.edgeCoverNum = ⊤ := by
@@ -241,8 +250,8 @@ theorem edgeCoverNum_eq_top_of_infinite [Infinite V] (G : SimpleGraph V) :
   lift G.edgeCoverNum to ℕ using hne with n
   exact ENat.natCast_ne_top (2 * n) (by exact_mod_cast h)
 
-/-- The edge cover number of `G` is `⊤` exactly when some vertex of `G` has no neighbour or the
-vertex type is infinite. -/
+/-- The edge cover number of {lean}`G` is {lean}`(⊤ : ℕ∞)` exactly when some vertex of {lean}`G` has
+no neighbour or the vertex type is infinite. -/
 theorem edgeCoverNum_eq_top_iff :
     G.edgeCoverNum = ⊤ ↔ (∃ v, ∀ w, ¬G.Adj v w) ∨ Infinite V := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -255,13 +264,13 @@ theorem edgeCoverNum_eq_top_iff :
     · exact edgeCoverNum_eq_top_of_forall_not_adj hv
     · exact G.edgeCoverNum_eq_top_of_infinite
 
-/-- The graph on the empty vertex type has edge cover number `0`. -/
+/-- The graph on the empty vertex type has edge cover number $`0`. -/
 @[simp]
 theorem edgeCoverNum_of_isEmpty [IsEmpty V] : G.edgeCoverNum = 0 :=
   nonpos_iff_eq_zero.1 <| (IsEdgeCover.edgeCoverNum_le (F := ∅)
     ⟨empty_subset _, fun v ↦ isEmptyElim v⟩).trans_eq encard_empty
 
-/-- The edge cover number of `G` is `0` exactly when the vertex type is empty. -/
+/-- The edge cover number of {lean}`G` is $`0` exactly when the vertex type is empty. -/
 @[simp]
 theorem edgeCoverNum_eq_zero : G.edgeCoverNum = 0 ↔ IsEmpty V := by
   refine ⟨fun h ↦ ?_, fun _ ↦ edgeCoverNum_of_isEmpty⟩
@@ -276,8 +285,8 @@ theorem edgeCoverNum_anti (h : G ≤ G') : G'.edgeCoverNum ≤ G.edgeCoverNum :=
 
 /-! ### Gallai's identity -/
 
-/-- If every vertex of `G` has a neighbour, a matching `M` extends to an edge cover with at most
-`|M| + |V \ V(M)|` edges, so `ρ(G) ≤ |M| + |V \ V(M)|`. -/
+/-- If every vertex of {lean}`G` has a neighbour, a matching {lean}`M` extends to an edge cover with
+at most $`|M| + |V \setminus V(M)|` edges, so $`\rho(G) \le |M| + |V \setminus V(M)|`. -/
 theorem Subgraph.IsMatching.edgeCoverNum_le_encard_edgeSet_add_encard_compl {M : G.Subgraph}
     (hM : M.IsMatching) (h : ∀ v, ∃ w, G.Adj v w) :
     G.edgeCoverNum ≤ M.edgeSet.encard + M.vertsᶜ.encard := by
@@ -293,9 +302,9 @@ theorem Subgraph.IsMatching.edgeCoverNum_le_encard_edgeSet_add_encard_compl {M :
   exact hcover.edgeCoverNum_le.trans <|
     (encard_union_le _ _).trans (by gcongr; exact encard_image_le _ _)
 
-/-- **Gallai's identity.** If every vertex of `G` has a neighbour, then the matching number and
-the edge cover number of `G` add up to the number of vertices: `ν(G) + ρ(G) = n`. On an infinite
-vertex type both sides are `⊤`. -/
+/-- *Gallai's identity.* If every vertex of {lean}`G` has a neighbour, then the matching number and
+the edge cover number of {lean}`G` add up to the number of vertices: $`\nu(G) + \rho(G) = n`. On an
+infinite vertex type both sides are {lean}`(⊤ : ℕ∞)`. -/
 theorem matchingNum_add_edgeCoverNum (h : ∀ v, ∃ w, G.Adj v w) :
     G.matchingNum + G.edgeCoverNum = ENat.card V := by
   refine le_antisymm ?_ ?_

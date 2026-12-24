@@ -10,23 +10,28 @@ public import TauCeti.Combinatorics.Young.Schensted.Shape
 public import TauCeti.Combinatorics.Young.StandardTableau.LatticeWord
 public import TauCeti.Combinatorics.Young.StandardTableau.Rows
 public import TauCeti.GroupTheory.Perm.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Robinson--Schensted correspondence for permutations
 
-The Robinson--Schensted correspondence sends a permutation of `Fin n`, written in one-line
-notation, to its insertion and recording tableaux. Both tableaux are standard, have the same
-shape, and every pair of standard tableaux of the same shape arises uniquely in this way.
+The Robinson--Schensted correspondence sends a permutation of {forward_lean}`Fin n`, written in
+one-line notation, to its insertion and recording tableaux. Both tableaux are standard, have the
+same shape, and every pair of standard tableaux of the same shape arises uniquely in this way.
 
-This file packages the word-level correspondence `TauCeti.robinsonSchenstedEquiv` as the
+This file packages the word-level correspondence {name}`TauCeti.robinsonSchenstedEquiv` as the
 classical equivalence between permutations and pairs of standard Young tableaux. The insertion
-tableau is decoded from its rows using `StandardYoungTableau.rowsEquiv`; the recording tableau is
-decoded from the recording lattice word using `StandardYoungTableau.latticeWordEquiv`.
+tableau is decoded from its rows using
+{name (full := TauCeti.StandardYoungTableau.rowsEquiv)}`StandardYoungTableau.rowsEquiv`; the
+recording tableau is decoded from the recording lattice word using
+{name (full := TauCeti.StandardYoungTableau.latticeWordEquiv)}`StandardYoungTableau.latticeWordEquiv`.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Section 4.1.
-* B. E. Sagan, *The Symmetric Group*, second edition, Springer GTM 203 (2001), Section 3.1.
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Section 4.1.
+* B. E. Sagan, _The Symmetric Group_, second edition, Springer GTM 203 (2001), Section 3.1.
 -/
 
 public section
@@ -193,9 +198,9 @@ private theorem rskMap_surjective {n : ℕ} : Function.Surjective (rskMap (n := 
   rw [rskData_rskMap, hword, hwRS]
   simp [rskData, rows, map_val_castRows]
 
-/-- The **Robinson--Schensted correspondence for permutations**: permutations of `Fin n`
+/-- The *Robinson--Schensted correspondence for permutations*: permutations of {lean}`Fin n`
 correspond to pairs of standard Young tableaux of the same shape, where the shape ranges over
-the partitions of `n`. -/
+the partitions of {lean}`n`. -/
 noncomputable def rsk (n : ℕ) :
     Equiv.Perm (Fin n) ≃ Σ μ : n.Partition,
       StandardYoungTableau (YoungDiagram.ofPartition μ) ×
@@ -209,8 +214,8 @@ namespace Equiv.Perm
 open List TauCeti
 
 /-- The entries in the rows of the insertion tableau are the entries produced by word-level
-Robinson--Schensted insertion. The `Fin` labels are compared through their natural-number values
-because the tableau labels are indexed by the cardinality of its inferred shape. -/
+Robinson--Schensted insertion. The {name}`Fin` labels are compared through their natural-number
+values because the tableau labels are indexed by the cardinality of its inferred shape. -/
 @[simp]
 theorem map_val_toRows_rsk_apply {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     ((TauCeti.rsk n σ).2.1.toRows.map (map Fin.val)) =
@@ -224,7 +229,8 @@ theorem rowWord_rsk_apply {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (TauCeti.rsk n σ).2.2.rowWord = (robinsonSchensted (List.ofFn σ)).2 := by
   exact congrArg Prod.snd (TauCeti.rskData_rskMap σ)
 
-/-- The shape of the tableaux in `rsk n σ` is the row-length shape of the insertion tableau. -/
+/-- The shape of the tableaux in {lean}`rsk n σ` is the row-length shape of the insertion tableau.
+-/
 theorem rowLens_ofPartition_rsk_apply {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (YoungDiagram.ofPartition (TauCeti.rsk n σ).1).rowLens =
       (robinsonSchensted (List.ofFn σ)).1.map length := by

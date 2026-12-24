@@ -8,49 +8,54 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 import TauCeti.Combinatorics.SimpleGraph.Dart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walk-regular graphs
 
-A locally finite graph is *walk-regular* when, for every `h`, the number of closed walks of
-length `h` at a vertex does not depend on the vertex. For a finite graph with adjacency matrix
-`A` this says that every power `A ^ h` has constant diagonal.
+A locally finite graph is _walk-regular_ when, for every $`h`, the number of closed walks of
+length $`h` at a vertex does not depend on the vertex. For a finite graph with adjacency matrix
+$`A` this says that every power $`A^h` has constant diagonal.
 
-The closed walks of length `2` at `x` go to a neighbour of `x` and back, so a walk-regular graph
-is regular. The closed walks of length `3` at `x` are the two orientations of the triangles
-through `x`, that is, of the edges joining two neighbours of `x`; so in a finite walk-regular
+The closed walks of length $`2` at $`x` go to a neighbour of $`x` and back, so a walk-regular graph
+is regular. The closed walks of length $`3` at $`x` are the two orientations of the triangles
+through $`x`, that is, of the edges joining two neighbours of $`x`; so in a finite walk-regular
 graph every vertex lies in the same number of triangles.
 
 ## Main definitions
 
-* `SimpleGraph.IsWalkRegular G`: the number of closed walks of each length at a vertex of `G` does
-  not depend on the vertex.
+* {forward}`SimpleGraph.IsWalkRegular` $`G`: the number of closed walks of each length at a vertex
+  of $`G` does not depend on the vertex.
 
 ## Main results
 
-* `SimpleGraph.isWalkRegular_iff_adjMatrix_pow`: a finite graph is walk-regular if and only if
-  every power of its adjacency matrix, over a semiring of characteristic zero, has constant
+* {forward}`SimpleGraph.isWalkRegular_iff_adjMatrix_pow`: a finite graph is walk-regular if and only
+  if every power of its adjacency matrix, over a semiring of characteristic zero, has constant
   diagonal.
-* `SimpleGraph.card_finsetWalkLength_two_self`: a vertex `x` has `G.degree x` closed walks of
-  length `2`.
-* `SimpleGraph.IsWalkRegular.exists_isRegularOfDegree`: a walk-regular graph is regular.
-* `SimpleGraph.card_finsetWalkLength_three_self`: the number of closed walks of length `3` at `x`
-  is twice the number of edges joining two neighbours of `x`.
-* `SimpleGraph.IsWalkRegular.card_filter_edgeFinset_adj_eq`: in a finite walk-regular graph the
-  number of edges joining two neighbours of a vertex, which is the number of triangles through
+* {forward}`SimpleGraph.card_finsetWalkLength_two_self`: a vertex $`x` has
+  {name}`SimpleGraph.degree` of $`x` in $`G` closed walks of length $`2`.
+* {forward}`SimpleGraph.IsWalkRegular.exists_isRegularOfDegree`: a walk-regular graph is regular.
+* {forward}`SimpleGraph.card_finsetWalkLength_three_self`: the number of closed walks of length $`3`
+  at $`x` is twice the number of edges joining two neighbours of $`x`.
+* {forward}`SimpleGraph.IsWalkRegular.card_filter_edgeFinset_adj_eq`: in a finite walk-regular graph
+  the number of edges joining two neighbours of a vertex, which is the number of triangles through
   the vertex, does not depend on the vertex.
 
 ## References
 
-* D. Cvetković, P. Rowlinson, S. Simić, *Eigenspaces of Graphs*, Encyclopedia of Mathematics and
+* D. Cvetković, P. Rowlinson, S. Simić, _Eigenspaces of Graphs_, Encyclopedia of Mathematics and
   its Applications 66, Cambridge University Press, 1997: §4.1, p. 79.
-* C. D. Godsil, *Algebraic Combinatorics*, Chapman and Hall, 1993: Chapter 5, §3, p. 81.
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012: §15.1, p. 222.
+* C. D. Godsil, _Algebraic Combinatorics_, Chapman and Hall, 1993: Chapter 5, §3, p. 81.
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012: §15.1, p. 222.
 
-The definition and the regularity statement are adapted from B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>), file
-`ASGT/GraphSymmetryAndCayleyGraphs/Automorphisms.lean` (`IsWalkRegular`,
-`isWalkRegular_iff_adjMatrix_pow`, `IsWalkRegular.exists_isRegularOfDegree`).
+The definition and the regularity statement are adapted from B. Braams, lean-ASGT
+({url}`https://github.com/bjbraams/lean-ASGT`), file
+[ASGT/GraphSymmetryAndCayleyGraphs/Automorphisms.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSymmetryAndCayleyGraphs/Automorphisms.lean)
+({forward (full := SimpleGraph.IsWalkRegular)}`IsWalkRegular`,
+{forward (full := SimpleGraph.isWalkRegular_iff_adjMatrix_pow)}`isWalkRegular_iff_adjMatrix_pow`,
+{forward (full := SimpleGraph.IsWalkRegular.exists_isRegularOfDegree)}`IsWalkRegular.exists_isRegularOfDegree`).
 -/
 
 public section
@@ -65,8 +70,8 @@ section LocallyFinite
 
 variable [G.LocallyFinite]
 
-/-- A locally finite graph is *walk-regular* when, for each length `h`, the number of closed walks
-of length `h` at a vertex does not depend on the vertex. -/
+/-- A locally finite graph is _walk-regular_ when, for each length $`h`, the number of closed walks
+of length $`h` at a vertex does not depend on the vertex. -/
 def IsWalkRegular : Prop :=
   ∀ (h : ℕ) (x y : V), #(G.finsetWalkLength h x x) = #(G.finsetWalkLength h y y)
 
@@ -77,8 +82,8 @@ theorem isWalkRegular_iff :
       ∀ (h : ℕ) (x y : V), #(G.finsetWalkLength h x x) = #(G.finsetWalkLength h y y) :=
   (Iff.rfl)
 
-/-- A vertex `x` has `G.degree x` closed walks of length `2`: such a walk goes to a neighbour of
-`x` and back. -/
+/-- A vertex {lean}`x` has {lean}`G.degree x` closed walks of length $`2`: such a walk goes to a
+neighbour of {lean}`x` and back. -/
 theorem card_finsetWalkLength_two_self (x : V) : #(G.finsetWalkLength 2 x x) = G.degree x := by
   rw [← card_set_walk_length_eq, ← card_neighborSet_eq_degree]
   -- The set `{p | p.length = 2}`, as a type, is the subtype `{p // p.length = 2}`.
@@ -86,8 +91,8 @@ theorem card_finsetWalkLength_two_self (x : V) : #(G.finsetWalkLength 2 x x) = G
     (Equiv.subtypeEquivRight fun v ↦ by rw [commonNeighbors_eq, Set.inter_self]))
 
 variable {G} in
-/-- **Walk-regular graphs are regular**: the degree of a vertex is its number of closed walks of
-length `2`. On the empty vertex type every degree `k` works. -/
+/-- *Walk-regular graphs are regular*: the degree of a vertex is its number of closed walks of
+length $`2`. On the empty vertex type every degree $`k` works. -/
 theorem IsWalkRegular.exists_isRegularOfDegree (h : G.IsWalkRegular) :
     ∃ k, G.IsRegularOfDegree k := by
   rcases isEmpty_or_nonempty V with hV | ⟨⟨x⟩⟩
@@ -108,8 +113,8 @@ theorem isWalkRegular_iff_adjMatrix_pow {R : Type*} [Semiring R] [CharZero R] :
   simp only [isWalkRegular_iff, adjMatrix_pow_apply_eq_card_walk, card_set_walk_length_eq,
     Nat.cast_inj]
 
-/-- The number of closed walks of length `3` at `x` is twice the number of edges joining two
-neighbours of `x`: a closed walk `x, y, z, x` is an orientation of the edge `s(y, z)`. -/
+/-- The number of closed walks of length $`3` at {lean}`x` is twice the number of edges joining two
+neighbours of {lean}`x`: a closed walk $`x, y, z, x` is an orientation of the edge $`s(y, z)`. -/
 theorem card_finsetWalkLength_three_self (x : V) :
     #(G.finsetWalkLength 3 x x) = 2 * #{e ∈ G.edgeFinset | ∀ v ∈ e, G.Adj x v} := by
   have hpow : (G.adjMatrix ℕ ^ 3) x x = ∑ y, ∑ z,

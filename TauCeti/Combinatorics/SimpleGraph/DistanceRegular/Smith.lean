@@ -8,60 +8,66 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.AssociationScheme
 public import TauCeti.Combinatorics.SimpleGraph.DistanceGraph
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smith's theorem on imprimitive distance-regular graphs
 
-The *distance-`i` graph* `G.distanceGraph i` of a graph `G` joins two distinct vertices when they
-are at distance `i` in `G`. A graph is *antipodal* when two distinct vertices at distance `diam`
-from a common vertex are at distance `diam` from each other; equivalently, being equal or at
-distance `diam` is an equivalence relation.
+The _distance-$`i` graph_ {forward_lean (ns := SimpleGraph)}`(G : SimpleGraph V).distanceGraph i` of
+a graph $`G` joins two distinct vertices when they are at distance $`i` in $`G`. A graph is
+_antipodal_ when two distinct vertices at distance $`\operatorname{diam}` from a common vertex are
+at distance $`\operatorname{diam}` from each other; equivalently, being equal or at distance
+$`\operatorname{diam}` is an equivalence relation.
 
-A bipartite graph with an edge has a disconnected distance-`2` graph, since vertices at distance
-`2` have the same colour; an antipodal graph of diameter at least `2` has a disconnected
-distance-`diam` graph, since its walks stay in an antipodal class. **Smith's theorem** is the
-converse for distance-regular graphs of degree at least `3`: if some distance-`i` graph with
-`0 < i ≤ diam` is disconnected, the graph is bipartite or antipodal. The degree bound is needed:
-the cycle `C_9` has diameter `4` and the disconnected distance-`3` graph `3 K_3`, but is neither
-bipartite nor antipodal.
+A bipartite graph with an edge has a disconnected distance-$`2` graph, since vertices at distance
+$`2` have the same colour; an antipodal graph of diameter at least $`2` has a disconnected
+distance-$`\operatorname{diam}` graph, since its walks stay in an antipodal class. *Smith's theorem*
+is the converse for distance-regular graphs of degree at least $`3`: if some distance-$`i` graph
+with $`0 < i \le \operatorname{diam}` is disconnected, the graph is bipartite or antipodal. The
+degree bound is needed: the cycle $`C_9` has diameter $`4` and the disconnected distance-$`3` graph
+$`3 K_3`, but is neither bipartite nor antipodal.
 
 The distance graphs, antipodality and the two easy directions are in
-`TauCeti.Combinatorics.SimpleGraph.DistanceGraph`.
+{module}`TauCeti.Combinatorics.SimpleGraph.DistanceGraph`.
 
 ## Main results
 
-* `SimpleGraph.IsDistanceRegular.reachable_distanceGraph_congr`: in a distance-regular graph,
-  reachability in the distance-`i` graph depends only on the distance.
-* `SimpleGraph.IsDistanceRegular.exists_not_connected_distanceGraph_iff`: **Smith's theorem**.
+* {forward}`SimpleGraph.IsDistanceRegular.reachable_distanceGraph_congr`: in a distance-regular
+  graph, reachability in the distance-$`i` graph depends only on the distance.
+* {forward}`SimpleGraph.IsDistanceRegular.exists_not_connected_distanceGraph_iff`: *Smith's
+  theorem*.
 
 ## Implementation notes
 
-The proof is an intersection-number argument along the lines of [BCN, Theorem 4.2.1] and
-[BVM, Theorem 1.2.2]. In a distance-regular graph, whether two vertices
-are joined by a walk in the distance-`i` graph depends only on their distance
-(`SimpleGraph.IsDistanceRegular.reachable_distanceGraph_congr`); so the components of a
-disconnected distance-`i` graph are the classes of an equivalence relation `R` that is a union of
-distance classes, none of which contains an edge. If `R` contains no pair at distance `2`, two
-distinct `R`-related vertices have no common neighbour; for a distance `0 < h < diam` occurring in
-`R` this gives `a_h = 0`, `b_(h-1) ≤ 1` and `c_(h+1) ≤ 1`, so `k = a_h + b_h + c_h ≤ 2`. Hence
-only the diameter occurs, and the graph is antipodal. If `R` contains the pairs at distance `2`,
-it contains exactly the pairs at even distance; when `diam ≥ 3` this forbids triangles, and the
-parity of the distance from a fixed vertex is a proper `2`-colouring. When `diam = 2` the graph is
-again antipodal.
+The proof is an intersection-number argument along the lines of \[BCN, Theorem 4.2.1\] and \[BVM,
+Theorem 1.2.2\]. In a distance-regular graph, whether two vertices are joined by a walk in the
+distance-$`i` graph depends only on their distance
+({forward}`SimpleGraph.IsDistanceRegular.reachable_distanceGraph_congr`); so the components of a
+disconnected distance-$`i` graph are the classes of an equivalence relation $`R` that is a union of
+distance classes, none of which contains an edge. If $`R` contains no pair at distance $`2`, two
+distinct $`R`-related vertices have no common neighbour; for a distance
+$`0 < h < \operatorname{diam}` occurring in $`R` this gives $`a_h = 0`, $`b_{h-1} \le 1` and
+$`c_{h+1} \le 1`, so $`k = a_h + b_h + c_h \le 2`. Hence only the diameter occurs, and the graph is
+antipodal. If $`R` contains the pairs at distance $`2`, it contains exactly the pairs at even
+distance; when $`\operatorname{diam} \ge 3` this forbids triangles, and the parity of the distance
+from a fixed vertex is a proper $`2`-colouring. When $`\operatorname{diam} = 2` the graph is again
+antipodal.
 
 ## References
 
-* A. E. Brouwer, A. M. Cohen, A. Neumaier, *Distance-Regular Graphs*, Ergebnisse der Mathematik
+* A. E. Brouwer, A. M. Cohen, A. Neumaier, _Distance-Regular Graphs_, Ergebnisse der Mathematik
   und ihrer Grenzgebiete (3) 18, Springer, 1989, Theorem 4.2.1.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §12.3,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §12.3,
   p. 178.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, Theorem 1.2.2, p. 20.
-* D. H. Smith, *Primitive and imprimitive graphs*, Quart. J. Math. Oxford (2) 22 (1971),
+* D. H. Smith, _Primitive and imprimitive graphs_, Quart. J. Math. Oxford (2) 22 (1971),
   551–557.
 
 Distance-regular graphs were formalized before in PaperLib
-(`Combinatorics/DistanceRegular/Defs.lean`, google-deepmind/formal-papers).
+(the file Combinatorics/DistanceRegular/Defs.lean, google-deepmind/formal-papers).
 -/
 
 public section
@@ -72,8 +78,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- If the distance-`i` graph joins no two vertices at distance `1` or `2`, two vertices joined in
-it with a common neighbour are equal. -/
+/-- If the distance-{lean}`i` graph joins no two vertices at distance $`1` or $`2`, two vertices
+joined in it with a common neighbour are equal. -/
 private theorem eq_of_reachable_of_adj_of_adj {i : ℕ}
     (h1 : ∀ x y, G.Adj x y → ¬(G.distanceGraph i).Reachable x y)
     (h2 : ∀ x y, G.dist x y = 2 → ¬(G.distanceGraph i).Reachable x y) {u v w : V}
@@ -85,7 +91,7 @@ private theorem eq_of_reachable_of_adj_of_adj {i : ℕ}
   have hle := hu.dist_le_two hv.symm
   exact h2 u v (by omega) huv
 
-/-- If the distance-`i` graph joins all pairs at distance `2`, it joins all pairs at even
+/-- If the distance-{lean}`i` graph joins all pairs at distance $`2`, it joins all pairs at even
 distance. -/
 private theorem Connected.reachable_of_dist_eq_two_mul (hG : G.Connected) {i : ℕ}
     (hP2 : ∀ x y, G.dist x y = 2 → (G.distanceGraph i).Reachable x y) (m : ℕ) {x y : V}
@@ -101,8 +107,8 @@ private theorem Connected.reachable_of_dist_eq_two_mul (hG : G.Connected) {i : �
     have htri := hG.dist_triangle (u := x) (v := u') (w := y)
     exact (hP2 x u' (by omega)).trans (ih hu'y)
 
-/-- If the distance-`i` graph joins all pairs at distance `2` but no adjacent vertices, it joins
-no pair at odd distance. -/
+/-- If the distance-{lean}`i` graph joins all pairs at distance $`2` but no adjacent vertices, it
+joins no pair at odd distance. -/
 private theorem Connected.not_reachable_of_dist_eq_two_mul_add_one (hG : G.Connected) {i : ℕ}
     (h1 : ∀ x y, G.Adj x y → ¬(G.distanceGraph i).Reachable x y)
     (hP2 : ∀ x y, G.dist x y = 2 → (G.distanceGraph i).Reachable x y) (m : ℕ) {x y : V}
@@ -115,8 +121,8 @@ namespace IsDistanceRegular
 variable [Fintype V] [DecidableRel G.Adj] (hG : G.IsDistanceRegular)
 include hG
 
-/-- One direction of `SimpleGraph.IsDistanceRegular.reachable_distanceGraph_congr`, by induction
-on the walk. -/
+/-- One direction of {forward}`SimpleGraph.IsDistanceRegular.reachable_distanceGraph_congr`, by
+induction on the walk. -/
 private theorem reachable_distanceGraph_of_dist_eq_dist {i : ℕ} {x y x' y' : V}
     (hr : (G.distanceGraph i).Reachable x y) (h : G.dist x y = G.dist x' y') :
     (G.distanceGraph i).Reachable x' y' := by
@@ -134,16 +140,16 @@ private theorem reachable_distanceGraph_of_dist_eq_dist {i : ℕ} {x y x' y' : V
       exact ha.1 (((hG.connected.preconnected u v).dist_eq_zero_iff).1 (by omega))
     exact (Adj.reachable (distanceGraph_adj.2 ⟨hne, hz⟩)).trans (ih hzy.symm)
 
-/-- In a distance-regular graph, whether `y` can be reached from `x` in the distance-`i` graph
-depends only on the distance of `x` and `y`. -/
+/-- In a distance-regular graph, whether {lean}`y` can be reached from {lean}`x` in the
+distance-{lean}`i` graph depends only on the distance of {lean}`x` and {lean}`y`. -/
 theorem reachable_distanceGraph_congr (i : ℕ) {x y x' y' : V} (h : G.dist x y = G.dist x' y') :
     (G.distanceGraph i).Reachable x y ↔ (G.distanceGraph i).Reachable x' y' :=
   ⟨fun hr ↦ hG.reachable_distanceGraph_of_dist_eq_dist hr h,
     fun hr ↦ hG.reachable_distanceGraph_of_dist_eq_dist hr h.symm⟩
 
-/-- If the distance-`i` graph joins no two vertices at distance `1` or `2` but joins all pairs at
-some distance `0 < h < diam`, then `a_h = 0`, `b_(h-1) ≤ 1` and `c_(h+1) ≤ 1`, so the degree
-`a_h + b_h + c_h` is at most `2`. -/
+/-- If the distance-{lean}`i` graph joins no two vertices at distance $`1` or $`2` but joins all
+pairs at some distance $`0 < h < \operatorname{diam}`, then $`a_h = 0`, $`b_{h-1} \le 1` and
+$`c_{h+1} \le 1`, so the degree $`a_h + b_h + c_h` is at most $`2`. -/
 private theorem intersectionB_zero_le_two {i h : ℕ}
     (h1 : ∀ x y, G.Adj x y → ¬(G.distanceGraph i).Reachable x y)
     (h2 : ∀ x y, G.dist x y = 2 → ¬(G.distanceGraph i).Reachable x y) (hh : 0 < h)
@@ -171,9 +177,9 @@ private theorem intersectionB_zero_le_two {i h : ℕ}
   have hsum := hG.intersectionA_add_intersectionB_add_intersectionC hhd.le
   omega
 
-/-- If the distance-`i` graph joins all pairs at distance `2` but no adjacent vertices, and the
-diameter is at least `3`, then `a_1 = 0`: the neighbours of the middle vertex `m` of a geodesic
-`x, p, m, t` are all joined to `t`, so no two of them are adjacent. -/
+/-- If the distance-{lean}`i` graph joins all pairs at distance $`2` but no adjacent vertices, and
+the diameter is at least $`3`, then $`a_1 = 0`: the neighbours of the middle vertex $`m` of a
+geodesic $`x, p, m, t` are all joined to $`t`, so no two of them are adjacent. -/
 private theorem intersectionA_one_eq_zero {i : ℕ}
     (h1 : ∀ x y, G.Adj x y → ¬(G.distanceGraph i).Reachable x y)
     (hP2 : ∀ x y, G.dist x y = 2 → (G.distanceGraph i).Reachable x y) (hd : 3 ≤ G.diam) :
@@ -198,8 +204,9 @@ private theorem intersectionA_one_eq_zero {i : ℕ}
   rw [← ha, card_eq_zero, filter_eq_empty_iff]
   exact fun z _ ⟨htz, hmz⟩ ↦ h1 t z htz ((hm t hmt').trans (hm z (dist_eq_one_iff_adj.1 hmz)).symm)
 
-/-- If the distance-`i` graph joins all pairs at distance `2` but no adjacent vertices, and the
-diameter is at least `3`, then adjacent vertices are at different distances from every vertex. -/
+/-- If the distance-{lean}`i` graph joins all pairs at distance $`2` but no adjacent vertices, and
+the diameter is at least $`3`, then adjacent vertices are at different distances from every vertex.
+-/
 private theorem dist_ne_dist_of_adj {i : ℕ}
     (h1 : ∀ x y, G.Adj x y → ¬(G.distanceGraph i).Reachable x y)
     (hP2 : ∀ x y, G.dist x y = 2 → (G.distanceGraph i).Reachable x y) (hd : 3 ≤ G.diam)
@@ -225,8 +232,9 @@ private theorem dist_ne_dist_of_adj {i : ℕ}
   exact hG.connected.not_reachable_of_dist_eq_two_mul_add_one h1 hP2 m (heq ▸ hm)
     (hux.trans (hP2 u z (by omega)))
 
-/-- If the distance-`i` graph joins all pairs at distance `2` but no adjacent vertices, and the
-diameter is at least `3`, the parity of the distance from a fixed vertex is a `2`-colouring. -/
+/-- If the distance-{lean}`i` graph joins all pairs at distance $`2` but no adjacent vertices, and
+the diameter is at least $`3`, the parity of the distance from a fixed vertex is a $`2`-colouring.
+-/
 private theorem colorable_two {i : ℕ}
     (h1 : ∀ x y, G.Adj x y → ¬(G.distanceGraph i).Reachable x y)
     (hP2 : ∀ x y, G.dist x y = 2 → (G.distanceGraph i).Reachable x y) (hd : 3 ≤ G.diam) :
@@ -282,9 +290,9 @@ private theorem colorable_two_or_isAntipodal {i : ℕ} (hk : 3 ≤ G.intersectio
     omega
   · exact Or.inl (hG.colorable_two h1 hP2 hd)
 
-/-- **Smith's theorem.** A distance-regular graph of diameter at least `2` and degree at least
-`3` has a disconnected distance-`i` graph for some `0 < i ≤ diam` exactly when it is bipartite or
-antipodal. -/
+/-- *Smith's theorem.* A distance-regular graph of diameter at least $`2` and degree at least $`3`
+has a disconnected distance-$`i` graph for some $`0 < i \le \operatorname{diam}` exactly when it is
+bipartite or antipodal. -/
 theorem exists_not_connected_distanceGraph_iff (hd : 2 ≤ G.diam) (hk : 3 ≤ G.intersectionB 0) :
     (∃ i, 0 < i ∧ i ≤ G.diam ∧ ¬(G.distanceGraph i).Connected) ↔
       G.Colorable 2 ∨ G.IsAntipodal := by

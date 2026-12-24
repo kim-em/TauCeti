@@ -11,68 +11,83 @@ public import TauCeti.Data.Set.PowersetCard
 
 import TauCeti.Combinatorics.SimpleGraph.Degree
 import TauCeti.Data.Finset.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kneser graphs
 
-For a family `𝓕` of finite subsets of `α`, the Kneser graph `TauCeti.kneserGraphOf 𝓕` has the
-members of `𝓕` as vertices, two of them adjacent when they are distinct and disjoint. The Kneser
-graph `TauCeti.kneserGraph α k`, written `KG(α, k)`, is the case of the `k`-element subsets
-of `α`; the theorem `TauCeti.kneserGraph_eq_kneserGraphOf` turns results stated for
-`kneserGraphOf` into results for `kneserGraph`. The clause "distinct" matters only for the empty
-set, which is disjoint from itself: with it, `∅` is adjacent to every other member of the family
-and the graph has no loop.
+For a family $`\mathcal{F}` of finite subsets of $`\alpha`, the Kneser graph
+{forward_lean}`TauCeti.kneserGraphOf 𝓕` has the members of $`\mathcal{F}` as vertices, two of them
+adjacent when they are distinct and disjoint. The Kneser graph
+{forward_lean}`TauCeti.kneserGraph α k`, written $`\operatorname{KG}(\alpha, k)`, is the case of the
+$`k`-element subsets of $`\alpha`; the theorem {forward}`TauCeti.kneserGraph_eq_kneserGraphOf` turns
+results stated for {forward (full := TauCeti.kneserGraphOf)}`kneserGraphOf` into results for
+{forward (full := TauCeti.kneserGraph)}`kneserGraph`. The clause "distinct" matters only for the
+empty set, which is disjoint from itself: with it, $`\emptyset` is adjacent to every other member of
+the family and the graph has no loop.
 
-Kneser graphs are the subject of Lovász's theorem on their chromatic number and of Dol'nikov's
-bound by the colourability defect. This file sets up the graphs and their basic facts. A bijection
-of ground types induces an isomorphism of Kneser graphs; through it the permutations of `α` act on
-`KG(α, k)`, transitively on its vertices and on its darts, so Kneser graphs (the Petersen graph
-among them) are vertex- and arc-transitive.
+Kneser graphs are the subject of Lovász's theorem on their chromatic number and of Dol'nikov's bound
+by the colourability defect. This file sets up the graphs and their basic facts. A bijection of
+ground types induces an isomorphism of Kneser graphs; through it the permutations of $`\alpha` act
+on $`\operatorname{KG}(\alpha, k)`, transitively on its vertices and on its darts, so Kneser graphs
+(the Petersen graph among them) are vertex- and arc-transitive.
 
 ## Main definitions
 
-* `TauCeti.kneserGraphOf 𝓕`: the Kneser graph of a family `𝓕 : Set (Finset α)`.
-* `TauCeti.kneserGraph α k`: the Kneser graph of the `k`-element subsets of `α`.
-* `TauCeti.petersenGraph`: the Petersen graph `KG(5, 2)`.
-* `TauCeti.kneserGraphOneIso α`: `KG(α, 1)` is isomorphic to the complete graph on `α`.
-* `Function.Embedding.kneserGraphOfEmbedding`: an injection `f : α ↪ β` that sends each member
-  of `𝓕` into `𝓖` induces an embedding of `kneserGraphOf 𝓕` into `kneserGraphOf 𝓖`.
-* `Function.Embedding.kneserGraphEmbedding`: an injection `f : α ↪ β` induces an embedding of
-  `KG(α, k)` into `KG(β, k)`.
-* `Equiv.kneserGraphIso`: a bijection `e : α ≃ β` induces an isomorphism of `KG(α, k)` with
-  `KG(β, k)`; it sends the identity and composites of bijections to the identity and composites
-  of isomorphisms (`Equiv.kneserGraphIso_refl`, `Equiv.kneserGraphIso_trans`), and products of
-  permutations to products of automorphisms (`Equiv.kneserGraphIso_one`,
-  `Equiv.kneserGraphIso_mul`).
+* {forward_lean}`TauCeti.kneserGraphOf 𝓕`: the Kneser graph of a family
+  {forward_lean}`(𝓕 : Set (Finset α))`.
+* {forward_lean}`TauCeti.kneserGraph α k`: the Kneser graph of the $`k`-element subsets of
+  $`\alpha`.
+* {forward}`TauCeti.petersenGraph`: the Petersen graph $`\operatorname{KG}(5, 2)`.
+* {forward_lean}`TauCeti.kneserGraphOneIso α`: $`\operatorname{KG}(\alpha, 1)` is isomorphic to the
+  complete graph on $`\alpha`.
+* {forward}`Function.Embedding.kneserGraphOfEmbedding`: an injection
+  $`f : \alpha \hookrightarrow \beta` that sends each member of $`\mathcal{F}` into $`\mathcal{G}`
+  induces an embedding of {forward_lean (ns := TauCeti)}`kneserGraphOf 𝓕` into
+  {forward_lean (ns := TauCeti)}`kneserGraphOf 𝓖`.
+* {forward}`Function.Embedding.kneserGraphEmbedding`: an injection
+  $`f : \alpha \hookrightarrow \beta` induces an embedding of $`\operatorname{KG}(\alpha, k)` into
+  $`\operatorname{KG}(\beta, k)`.
+* {forward}`Equiv.kneserGraphIso`: a bijection $`e : \alpha \simeq \beta` induces an isomorphism of
+  $`\operatorname{KG}(\alpha, k)` with $`\operatorname{KG}(\beta, k)`; it sends the identity and
+  composites of bijections to the identity and composites of isomorphisms
+  ({forward}`Equiv.kneserGraphIso_refl`, {forward}`Equiv.kneserGraphIso_trans`), and products of
+  permutations to products of automorphisms ({forward}`Equiv.kneserGraphIso_one`,
+  {forward}`Equiv.kneserGraphIso_mul`).
 
 ## Main results
 
-* `TauCeti.kneserGraph_eq_bot_iff`: for finite `α`, `KG(α, k)` has no edge exactly when `k = 0`
-  or `|α| < 2k`.
-* `TauCeti.kneserGraph_degree`, `TauCeti.isRegularOfDegree_kneserGraph`: for finite `α` and
-  `k ≥ 1`, every vertex of `KG(α, k)` has degree `binom(|α| - k, k)`.
-* `TauCeti.petersenGraph_card`: the Petersen graph has `10` vertices, is `3`-regular and has `15`
-  edges.
-* `TauCeti.isVertexTransitive_kneserGraph`, `TauCeti.isArcTransitive_kneserGraph`: for every
-  ground type `α` and every `k`, `KG(α, k)` is vertex- and arc-transitive, already under the
-  permutations of `α` (`Equiv.Perm.exists_finsetCardCongr_apply_eq`,
-  `TauCeti.exists_kneserGraphIso_apply_eq_and_apply_eq`).
+* {forward}`TauCeti.kneserGraph_eq_bot_iff`: for finite $`\alpha`, $`\operatorname{KG}(\alpha, k)`
+  has no edge exactly when $`k = 0` or $`|\alpha| < 2k`.
+* {forward}`TauCeti.kneserGraph_degree`, {forward}`TauCeti.isRegularOfDegree_kneserGraph`: for
+  finite $`\alpha` and $`k \ge 1`, every vertex of $`\operatorname{KG}(\alpha, k)` has degree
+  $`\binom{|\alpha| - k}{k}`.
+* {forward}`TauCeti.petersenGraph_card`: the Petersen graph has $`10` vertices, is $`3`-regular and
+  has $`15` edges.
+* {forward}`TauCeti.isVertexTransitive_kneserGraph`, {forward}`TauCeti.isArcTransitive_kneserGraph`:
+  for every ground type $`\alpha` and every $`k`, $`\operatorname{KG}(\alpha, k)` is vertex- and
+  arc-transitive, already under the permutations of $`\alpha`
+  ({name}`Equiv.Perm.exists_finsetCardCongr_apply_eq`,
+  {forward}`TauCeti.exists_kneserGraphIso_apply_eq_and_apply_eq`).
 
 ## References
 
-* L. Lovász, *Kneser's conjecture, chromatic number, and homotopy*, J. Combin. Theory Ser. A 25
+* L. Lovász, _Kneser's conjecture, chromatic number, and homotopy_, J. Combin. Theory Ser. A 25
   (1978), 319-324.
-* J. Matoušek, *Using the Borsuk-Ulam theorem*, Springer, 2003, Section 3.3.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* J. Matoušek, _Using the Borsuk-Ulam theorem_, Springer, 2003, Section 3.3.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Section 1.4.5, p. 10 (the Petersen graph).
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, §3.1 (vertex-transitive graphs) and §4.1 (arc-transitive graphs).
 
 The count of the edges of the Petersen graph by the handshake lemma follows B. Braams,
-`lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>), file `ASGT/GraphSpectra/Families.lean`
-(`petersenGraph_card`), adapted with AI assistance. The lemmas `Equiv.kneserGraphIso_one` and
-`Equiv.kneserGraphIso_mul` are adapted from the same repository, file
-`ASGT/GraphSymmetryAndCayleyGraphs/Automorphisms.lean`.
+[lean-ASGT](https://github.com/bjbraams/lean-ASGT) ({url}`https://github.com/bjbraams/lean-ASGT`),
+file ASGT/GraphSpectra/Families.lean
+({forward (full := TauCeti.petersenGraph_card)}`petersenGraph_card`), adapted with AI assistance.
+The lemmas {forward}`Equiv.kneserGraphIso_one` and {forward}`Equiv.kneserGraphIso_mul` are adapted
+from the same repository, file ASGT/GraphSymmetryAndCayleyGraphs/Automorphisms.lean.
 -/
 
 public section
@@ -83,13 +98,13 @@ namespace TauCeti
 
 variable {α : Type*}
 
-/-- The Kneser graph of a family `𝓕` of finite sets: its vertices are the members of `𝓕`, two of
-them adjacent when they are distinct and disjoint. -/
+/-- The Kneser graph of a family {lean}`𝓕` of finite sets: its vertices are the members of
+{lean}`𝓕`, two of them adjacent when they are distinct and disjoint. -/
 def kneserGraphOf (𝓕 : Set (Finset α)) : SimpleGraph 𝓕 :=
   fromRel fun A B => Disjoint (A : Finset α) B
 
-/-- The Kneser graph `KG(α, k)`: the `k`-element subsets of `α`, two adjacent when they are
-distinct and disjoint. -/
+/-- The Kneser graph $`\operatorname{KG}(\alpha, k)`: the {lean}`k`-element subsets of {lean}`α`,
+two adjacent when they are distinct and disjoint. -/
 def kneserGraph (α : Type*) (k : ℕ) : SimpleGraph {s : Finset α | s.card = k} :=
   kneserGraphOf {s : Finset α | s.card = k}
 
@@ -97,21 +112,22 @@ section Of
 
 variable {𝓕 : Set (Finset α)}
 
-/-- Two members of `𝓕` are adjacent in `kneserGraphOf 𝓕` when they are distinct and disjoint. -/
+/-- Two members of {lean}`𝓕` are adjacent in {lean}`kneserGraphOf 𝓕` when they are distinct and
+disjoint. -/
 @[simp, grind =]
 theorem kneserGraphOf_adj {A B : 𝓕} :
     (kneserGraphOf 𝓕).Adj A B ↔ A ≠ B ∧ Disjoint (A : Finset α) B := by
   rw [kneserGraphOf, fromRel_adj]
   exact and_congr_right' (or_iff_left_of_imp fun h => h.symm)
 
-/-- A nonempty member of `𝓕` is adjacent to exactly the members disjoint from it. -/
+/-- A nonempty member of {lean}`𝓕` is adjacent to exactly the members disjoint from it. -/
 theorem kneserGraphOf_adj_iff_disjoint {A B : 𝓕} (hA : (A : Finset α).Nonempty) :
     (kneserGraphOf 𝓕).Adj A B ↔ Disjoint (A : Finset α) B := by
   rw [kneserGraphOf_adj, and_iff_right_of_imp]
   rintro h rfl
   exact hA.ne_empty ((disjoint_self_iff_empty _).1 h)
 
-/-- Adjacency in `kneserGraphOf 𝓕` is decidable when equality on `α` is. -/
+/-- Adjacency in {lean}`kneserGraphOf 𝓕` is decidable when equality on {lean}`α` is. -/
 instance [DecidableEq α] (𝓕 : Set (Finset α)) : DecidableRel (kneserGraphOf 𝓕).Adj :=
   fun _ _ => decidable_of_iff' _ kneserGraphOf_adj
 
@@ -121,39 +137,47 @@ section KneserGraph
 
 variable {k : ℕ}
 
-/-- `KG(α, k)` is `kneserGraphOf` of the family of the `k`-element subsets of `α`. -/
+/-- $`\operatorname{KG}(\alpha, k)` is {name}`kneserGraphOf` of the family of the {lean}`k`-element
+subsets of {lean}`α`.
+-/
 theorem kneserGraph_eq_kneserGraphOf (α : Type*) (k : ℕ) :
     kneserGraph α k = kneserGraphOf {s : Finset α | s.card = k} :=
   (rfl)
 
-/-- Two `k`-subsets are adjacent in `KG(α, k)` when they are distinct and disjoint. -/
+/-- Two {lean}`k`-subsets are adjacent in $`\operatorname{KG}(\alpha, k)` when they are distinct and
+disjoint. -/
 @[simp, grind =]
 theorem kneserGraph_adj {A B : {s : Finset α | s.card = k}} :
     (kneserGraph α k).Adj A B ↔ A ≠ B ∧ Disjoint (A : Finset α) B := by
   rw [kneserGraph_eq_kneserGraphOf, kneserGraphOf_adj]
 
-/-- For `k ≥ 1`, two `k`-subsets are adjacent in `KG(α, k)` exactly when they are disjoint. -/
+/-- For $`k \ge 1`, two {lean}`k`-subsets are adjacent in $`\operatorname{KG}(\alpha, k)` exactly
+when they are disjoint.
+-/
 theorem kneserGraph_adj_iff_disjoint (hk : 0 < k) {A B : {s : Finset α | s.card = k}} :
     (kneserGraph α k).Adj A B ↔ Disjoint (A : Finset α) B := by
   rw [kneserGraph_eq_kneserGraphOf]
   exact kneserGraphOf_adj_iff_disjoint (card_pos.1 (A.property.symm ▸ hk))
 
-/-- Adjacency in `KG(α, k)` is decidable when equality on `α` is. -/
+/-- Adjacency in $`\operatorname{KG}(\alpha, k)` is decidable when equality on {lean}`α` is. -/
 instance [DecidableEq α] (k : ℕ) : DecidableRel (kneserGraph α k).Adj :=
   fun A B => decidable_of_iff ((kneserGraphOf {s : Finset α | s.card = k}).Adj A B)
     (by rw [kneserGraph_eq_kneserGraphOf])
 
-/-- The vertex type `{s : Finset α | s.card = 0}` of `KG(α, 0)` has the single member `∅`. -/
+/-- The vertex type {lean}`{s : Finset α | s.card = 0}` of $`\operatorname{KG}(\alpha, 0)` has the
+single member $`\emptyset`. -/
 instance instUniqueCardEqZero : Unique {s : Finset α | s.card = 0} where
   default := ⟨∅, card_empty⟩
   uniq s := Subtype.ext (card_eq_zero.mp s.property)
 
-/-- `KG(α, 0)` has no edge: its one vertex is `∅`, and the clause `A ≠ B` removes the loop. -/
+/-- $`\operatorname{KG}(\alpha, 0)` has no edge: its one vertex is $`\emptyset`, and the clause
+$`A \ne B` removes the loop. -/
 @[simp]
 theorem kneserGraph_zero (α : Type*) : kneserGraph α 0 = ⊥ :=
   (SimpleGraph.subsingleton_iff.2 inferInstance).elim _ _
 
-/-- For finite `α`, `KG(α, k)` has no edge exactly when `k = 0` or `|α| < 2k`. -/
+/-- For finite {lean}`α`, $`\operatorname{KG}(\alpha, k)` has no edge exactly when $`k = 0` or
+$`|\alpha| < 2k`. -/
 theorem kneserGraph_eq_bot_iff [Fintype α] :
     kneserGraph α k = ⊥ ↔ k = 0 ∨ Fintype.card α < 2 * k := by
   classical
@@ -176,13 +200,13 @@ theorem kneserGraph_eq_bot_iff [Fintype α] :
         (inter_nonempty_of_card_lt_card_add_card (subset_univ _) (subset_univ _) ?_) hAB
       rwa [card_univ, A.property, B.property, ← two_mul]
 
-/-- For finite `α` with `|α| < 2k`, `KG(α, k)` has no edge: two disjoint `k`-subsets need `2k`
-points. -/
+/-- For finite {lean}`α` with $`|\alpha| < 2k`, $`\operatorname{KG}(\alpha, k)` has no edge: two
+disjoint {lean}`k`-subsets need $`2k` points. -/
 theorem kneserGraph_eq_bot [Fintype α] (h : Fintype.card α < 2 * k) : kneserGraph α k = ⊥ :=
   kneserGraph_eq_bot_iff.2 (Or.inr h)
 
-/-- For finite `α` and `k ≥ 1`, every vertex of `KG(α, k)` has degree `binom(|α| - k, k)`: its
-neighbours are the `k`-subsets of its complement. -/
+/-- For finite {lean}`α` and $`k \ge 1`, every vertex of $`\operatorname{KG}(\alpha, k)` has degree
+$`\binom{|\alpha| - k}{k}`: its neighbours are the {lean}`k`-subsets of its complement. -/
 theorem kneserGraph_degree [Fintype α] (hk : 0 < k) (A : {s : Finset α | s.card = k})
     [Fintype ((kneserGraph α k).neighborSet A)] :
     (kneserGraph α k).degree A = (Fintype.card α - k).choose k := by
@@ -197,13 +221,15 @@ theorem kneserGraph_degree [Fintype α] (hk : 0 < k) (A : {s : Finset α | s.car
     rw [mem_coe, mem_neighborFinset, kneserGraph_adj_iff_disjoint hk]
     exact subset_compl_iff_disjoint_left.1 hsA
 
-/-- For finite `α` and `k ≥ 1`, `KG(α, k)` is regular of degree `binom(|α| - k, k)`. -/
+/-- For finite {lean}`α` and $`k \ge 1`, $`\operatorname{KG}(\alpha, k)` is regular of degree
+$`\binom{|\alpha| - k}{k}`. -/
 theorem isRegularOfDegree_kneserGraph [Fintype α] (hk : 0 < k)
     [(kneserGraph α k).LocallyFinite] :
     (kneserGraph α k).IsRegularOfDegree ((Fintype.card α - k).choose k) :=
   fun A => kneserGraph_degree hk A
 
-/-- `KG(α, 1)` is isomorphic to the complete graph on `α`, by `{a} ↦ a`. -/
+/-- $`\operatorname{KG}(\alpha, 1)` is isomorphic to the complete graph on {lean}`α`, by
+$`\{a\} \mapsto a`. -/
 noncomputable def kneserGraphOneIso (α : Type*) : kneserGraph α 1 ≃g completeGraph α :=
   RelIso.symm
     -- `Set.powersetCard α 1` is by definition the vertex type `{s : Finset α | s.card = 1}`,
@@ -214,21 +240,21 @@ noncomputable def kneserGraphOneIso (α : Type*) : kneserGraph α 1 ≃g complet
         exact ⟨fun h hab => h.1 (congrArg _ hab), fun h =>
           ⟨fun h' => h (Set.powersetCard.ofSingleton.injective h'), disjoint_singleton.2 h⟩⟩ }
 
-/-- The inverse of `kneserGraphOneIso α` sends `a` to `{a}`. -/
+/-- The inverse of {lean}`kneserGraphOneIso α` sends {lean}`a` to {lean}`({a} : Finset α)`. -/
 @[simp]
 theorem val_kneserGraphOneIso_symm_apply (a : α) :
     ((kneserGraphOneIso α).symm a : Finset α) = {a} :=
   (rfl)
 
-/-- The isomorphism `kneserGraphOneIso α` sends `{a}` to `a`. -/
+/-- The isomorphism {lean}`kneserGraphOneIso α` sends {lean}`({a} : Finset α)` to {lean}`a`. -/
 @[simp]
 theorem kneserGraphOneIso_apply_singleton (a : α) :
     kneserGraphOneIso α ⟨{a}, card_singleton a⟩ = a :=
   ((kneserGraphOneIso α).eq_symm_apply).1
     (Subtype.ext (val_kneserGraphOneIso_symm_apply a).symm)
 
-/-- The isomorphism `kneserGraphOneIso α` sends a vertex `A` to the element `a` with
-`A = {a}`. -/
+/-- The isomorphism {lean}`kneserGraphOneIso α` sends a vertex {lean}`A` to the element $`a` with
+$`A = \{a\}`. -/
 @[simp]
 theorem singleton_kneserGraphOneIso_apply (A : {s : Finset α | s.card = 1}) :
     ({kneserGraphOneIso α A} : Finset α) = A := by
@@ -237,12 +263,12 @@ theorem singleton_kneserGraphOneIso_apply (A : {s : Finset α | s.card = 1}) :
 
 end KneserGraph
 
-/-- The Petersen graph `KG(5, 2)`: the `2`-element subsets of `Fin 5`, two of them adjacent when
-they are disjoint. -/
+/-- The Petersen graph $`\operatorname{KG}(5, 2)`: the $`2`-element subsets of {lean}`Fin 5`, two of
+them adjacent when they are disjoint. -/
 abbrev petersenGraph : SimpleGraph {s : Finset (Fin 5) | s.card = 2} :=
   kneserGraph (Fin 5) 2
 
-/-- The Petersen graph has `10` vertices, is `3`-regular and has `15` edges. -/
+/-- The Petersen graph has $`10` vertices, is $`3`-regular and has $`15` edges. -/
 theorem petersenGraph_card :
     Fintype.card {s : Finset (Fin 5) | s.card = 2} = 10 ∧ petersenGraph.IsRegularOfDegree 3 ∧
       petersenGraph.edgeFinset.card = 15 := by
@@ -262,8 +288,9 @@ open TauCeti
 
 variable {α β : Type*}
 
-/-- An injection `f : α ↪ β` that maps every member of `𝓕` into `𝓖` induces an embedding of
-`kneserGraphOf 𝓕` into `kneserGraphOf 𝓖`, given by `A ↦ A.map f`. -/
+/-- An injection $`f : \alpha \hookrightarrow \beta` that maps every member of {lean}`𝓕` into
+{lean}`𝓖` induces an embedding of {lean}`kneserGraphOf 𝓕` into {lean}`kneserGraphOf 𝓖`, given by
+{lean}`fun A : Finset α => A.map f`. -/
 def kneserGraphOfEmbedding (f : α ↪ β) {𝓕 : Set (Finset α)} {𝓖 : Set (Finset β)}
     (h : ∀ A ∈ 𝓕, A.map f ∈ 𝓖) : kneserGraphOf 𝓕 ↪g kneserGraphOf 𝓖 where
   toEmbedding := (mapEmbedding f).toEmbedding.subtypeMap fun A hA => h A hA
@@ -272,22 +299,25 @@ def kneserGraphOfEmbedding (f : α ↪ β) {𝓕 : Set (Finset α)} {𝓖 : Set 
     -- The vertex `subtypeMap _ _ A` has the value `mapEmbedding f A = A.map f` by definition.
     exact and_congr_right' (disjoint_map f)
 
-/-- The embedding `f.kneserGraphOfEmbedding h` sends `A` to `A.map f`. -/
+/-- The embedding {lean}`f.kneserGraphOfEmbedding h` sends {lean}`A` to
+{lean}`(A : Finset α).map f`. -/
 @[simp]
 theorem val_kneserGraphOfEmbedding_apply (f : α ↪ β) {𝓕 : Set (Finset α)}
     {𝓖 : Set (Finset β)} (h : ∀ A ∈ 𝓕, A.map f ∈ 𝓖) (A : 𝓕) :
     (f.kneserGraphOfEmbedding h A : Finset β) = (A : Finset α).map f :=
   (rfl)
 
-/-- An injection `f : α ↪ β` induces an embedding of `KG(α, k)` into `KG(β, k)`, given by
-`A ↦ A.map f`. -/
+/-- An injection $`f : \alpha \hookrightarrow \beta` induces an embedding of
+$`\operatorname{KG}(\alpha, k)` into $`\operatorname{KG}(\beta, k)`, given by
+{lean}`fun A : Finset α => A.map f`. -/
 def kneserGraphEmbedding (f : α ↪ β) (k : ℕ) : kneserGraph α k ↪g kneserGraph β k where
   toEmbedding := (f.kneserGraphOfEmbedding fun _ hA => (card_map f).trans hA).toEmbedding
   map_rel_iff' {A B} := by
     rw [kneserGraph_eq_kneserGraphOf, kneserGraph_eq_kneserGraphOf]
     exact (f.kneserGraphOfEmbedding fun _ hA => (card_map f).trans hA).map_rel_iff
 
-/-- The embedding `f.kneserGraphEmbedding k` sends `A` to `A.map f`. -/
+/-- The embedding {lean}`f.kneserGraphEmbedding k` sends {lean}`A` to {lean}`(A : Finset α).map f`.
+-/
 @[simp]
 theorem val_kneserGraphEmbedding_apply (f : α ↪ β) (k : ℕ) (A : {s : Finset α | s.card = k}) :
     (f.kneserGraphEmbedding k A : Finset β) = (A : Finset α).map f :=
@@ -301,27 +331,27 @@ open TauCeti
 
 variable {α β γ : Type*}
 
-/-- A bijection `e : α ≃ β` induces an isomorphism of `KG(α, k)` with `KG(β, k)`, given by
-`A ↦ A.map e`. -/
+/-- A bijection $`e : \alpha \simeq \beta` induces an isomorphism of $`\operatorname{KG}(\alpha, k)`
+with $`\operatorname{KG}(\beta, k)`, given by {lean}`fun A : Finset α => A.map e.toEmbedding`. -/
 def kneserGraphIso (e : α ≃ β) (k : ℕ) : kneserGraph α k ≃g kneserGraph β k where
   toEquiv := e.finsetCardCongr k
   map_rel_iff' {A B} := by simp [Subtype.ext_iff, disjoint_map]
 
-/-- On vertices, `e.kneserGraphIso k` is the bijection `e.finsetCardCongr k`, sending `A` to
-`A.map e`. -/
+/-- On vertices, {lean}`e.kneserGraphIso k` is the bijection {lean}`e.finsetCardCongr k`, sending
+{lean}`A` to {lean}`(A : Finset α).map e.toEmbedding`. -/
 @[simp]
 theorem kneserGraphIso_apply (e : α ≃ β) (k : ℕ) (A : {s : Finset α | s.card = k}) :
     e.kneserGraphIso k A = e.finsetCardCongr k A :=
   (rfl)
 
-/-- As a map of vertices, `e.kneserGraphIso k` is the embedding induced by `e`. -/
+/-- As a map of vertices, {lean}`e.kneserGraphIso k` is the embedding induced by {lean}`e`. -/
 @[simp]
 theorem toEmbedding_kneserGraphIso (e : α ≃ β) (k : ℕ) :
     (e.kneserGraphIso k).toEmbedding = e.toEmbedding.kneserGraphEmbedding k := by
   ext A : 2
   simp
 
-/-- The identity of `α` induces the identity of `KG(α, k)`. -/
+/-- The identity of {lean}`α` induces the identity of $`\operatorname{KG}(\alpha, k)`. -/
 @[simp]
 theorem kneserGraphIso_refl (k : ℕ) : (Equiv.refl α).kneserGraphIso k = Iso.refl := by
   ext A : 1
@@ -335,19 +365,22 @@ theorem kneserGraphIso_trans (e : α ≃ β) (f : β ≃ γ) (k : ℕ) :
   ext A : 1
   simp
 
-/-- The inverse of the isomorphism induced by `e` is induced by `e.symm`. -/
+/-- The inverse of the isomorphism induced by {lean}`e` is induced by {lean}`e.symm`. -/
 @[simp]
 theorem kneserGraphIso_symm (e : α ≃ β) (k : ℕ) :
     (e.kneserGraphIso k).symm = e.symm.kneserGraphIso k := by
   ext A : 1
   simp [RelIso.symm_apply_eq, Subtype.ext_iff, Finset.map_map]
 
-/-- The identity permutation of `α` induces the identity automorphism of `KG(α, k)`. -/
+/-- The identity permutation of {lean}`α` induces the identity automorphism of
+$`\operatorname{KG}(\alpha, k)`. -/
 @[simp]
 theorem kneserGraphIso_one (k : ℕ) : (1 : Perm α).kneserGraphIso k = 1 :=
   kneserGraphIso_refl k
 
-/-- A product of permutations of `α` induces the product of the automorphisms of `KG(α, k)`. -/
+/-- A product of permutations of {lean}`α` induces the product of the automorphisms of
+$`\operatorname{KG}(\alpha, k)`.
+-/
 @[simp]
 theorem kneserGraphIso_mul (σ τ : Perm α) (k : ℕ) :
     (σ * τ).kneserGraphIso k = σ.kneserGraphIso k * τ.kneserGraphIso k :=
@@ -359,8 +392,8 @@ namespace TauCeti
 
 variable {α : Type*} {k : ℕ}
 
-/-- Any pair of disjoint `k`-subsets of `α` is carried to any other such pair by the automorphism
-of `KG(α, k)` induced by a permutation of `α`. -/
+/-- Any pair of disjoint {lean}`k`-subsets of {lean}`α` is carried to any other such pair by the
+automorphism of $`\operatorname{KG}(\alpha, k)` induced by a permutation of {lean}`α`. -/
 theorem exists_kneserGraphIso_apply_eq_and_apply_eq {A B A' B' : {s : Finset α | s.card = k}}
     (hAB : Disjoint (A : Finset α) B) (hAB' : Disjoint (A' : Finset α) B') :
     ∃ σ : Equiv.Perm α, σ.kneserGraphIso k A = A' ∧ σ.kneserGraphIso k B = B' := by
@@ -372,16 +405,16 @@ theorem exists_kneserGraphIso_apply_eq_and_apply_eq {A B A' B' : {s : Finset α 
   exact ⟨σ, Subtype.ext (by simpa using hA), Subtype.ext (by simpa using hB)⟩
 
 variable (α k) in
-/-- **Kneser graphs are vertex-transitive.** For every ground type `α` and every `k`, the
-automorphism group of `KG(α, k)` acts transitively on its vertices. -/
+/-- *Kneser graphs are vertex-transitive.* For every ground type {lean}`α` and every {lean}`k`, the
+automorphism group of $`\operatorname{KG}(\alpha, k)` acts transitively on its vertices. -/
 theorem isVertexTransitive_kneserGraph : (kneserGraph α k).IsVertexTransitive :=
   isVertexTransitive_iff.2 fun A B =>
     let ⟨σ, hσ⟩ := Equiv.Perm.exists_finsetCardCongr_apply_eq A B
     ⟨σ.kneserGraphIso k, hσ⟩
 
 variable (α k) in
-/-- **Kneser graphs are arc-transitive.** For every ground type `α` and every `k`, the
-automorphism group of `KG(α, k)` acts transitively on its darts. -/
+/-- *Kneser graphs are arc-transitive.* For every ground type {lean}`α` and every {lean}`k`, the
+automorphism group of $`\operatorname{KG}(\alpha, k)` acts transitively on its darts. -/
 theorem isArcTransitive_kneserGraph : (kneserGraph α k).IsArcTransitive :=
   isArcTransitive_iff.2 fun _ _ _ _ h h' =>
     let ⟨σ, hσ⟩ :=

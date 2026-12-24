@@ -8,33 +8,37 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Matching.TutteBerge
 
 import TauCeti.Combinatorics.SimpleGraph.Isoperimetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Petersen's theorem
 
-A finite simple graph in which every vertex has degree `3` and no edge is a bridge has a perfect
+A finite simple graph in which every vertex has degree $`3` and no edge is a bridge has a perfect
 matching. The graph need not be connected.
 
-The proof checks Tutte's condition (Mathlib's `SimpleGraph.tutte`): for every set `U` of vertices,
-the number `o(G − U)` of odd components of `G − U` is at most `|U|`. Let `K` be the vertex set of
-an odd component of `G − U`. An edge that leaves `K` ends in `U`. Counting edge ends at the
-vertices of `K` gives `3|K| = (ordered adjacent pairs inside K) + |∂K|`, where the first number is
-even, so the edge boundary `∂K` has odd size. It does not have size `1`, since a single edge that
-leaves `K` is a bridge. So `|∂K| ≥ 3`. The boundaries of distinct components are disjoint and lie
-in the boundary of the complement of `U`, which has at most `3|U|` pairs. Hence
-`3·o(G − U) ≤ 3|U|`.
+The proof checks Tutte's condition (Mathlib's {name}`SimpleGraph.tutte`): for every set $`U` of
+vertices, the number $`o(G - U)` of odd components of $`G - U` is at most $`|U|`. Let $`K` be the
+vertex set of an odd component of $`G - U`. An edge that leaves $`K` ends in $`U`. Counting edge
+ends at the vertices of $`K` gives
+$`3|K| = (\text{ordered adjacent pairs inside } K) + |\partial K|`, where the first number is even,
+so the edge boundary $`\partial K` has odd size. It does not have size $`1`, since a single edge
+that leaves $`K` is a bridge. So $`|\partial K| \ge 3`. The boundaries of distinct components are
+disjoint and lie in the boundary of the complement of $`U`, which has at most $`3|U|` pairs. Hence
+$`3\cdot o(G - U) \le 3|U|`.
 
 ## Main statements
 
-* `SimpleGraph.numOddComponents_le_ncard_of_isRegularOfDegree_three`: in a finite `3`-regular
-  graph without bridges, `o(G − U) ≤ |U|` for every set `U` of vertices.
-* `SimpleGraph.exists_isPerfectMatching_of_isRegularOfDegree_three`: **Petersen's theorem**.
+* {forward}`SimpleGraph.numOddComponents_le_ncard_of_isRegularOfDegree_three`: in a finite
+  $`3`-regular graph without bridges, $`o(G - U) \le |U|` for every set $`U` of vertices.
+* {forward}`SimpleGraph.exists_isPerfectMatching_of_isRegularOfDegree_three`: *Petersen's theorem*.
 
 ## References
 
 * Petersen (1891).
-* R. Diestel, *Graph Theory*, sixth edition, 2025, Corollary 2.2.2 and its proof, p. 45.
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, version of March 23,
+* R. Diestel, _Graph Theory_, sixth edition, 2025, Corollary 2.2.2 and its proof, p. 45.
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, version of March 23,
   2017, Exercise 5.2, p. 80.
 -/
 
@@ -46,8 +50,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Finite V] {G : SimpleGraph V} [G.LocallyFinite]
 
-/-- In a finite `3`-regular graph without bridges, deleting a set `U` of vertices leaves at most
-`|U|` connected components of odd size. -/
+/-- In a finite $`3`-regular graph without bridges, deleting a set {lean}`U` of vertices leaves at
+most $`|U|` connected components of odd size. -/
 theorem numOddComponents_le_ncard_of_isRegularOfDegree_three (h3 : G.IsRegularOfDegree 3)
     (hb : ∀ e ∈ G.edgeSet, ¬G.IsBridge e) (U : Set V) : G.numOddComponents U ≤ U.ncard := by
   classical
@@ -70,7 +74,7 @@ theorem numOddComponents_le_ncard_of_isRegularOfDegree_three (h3 : G.IsRegularOf
   have h3U : G.maxDegree * #U.toFinset ≤ 3 * #U.toFinset := Nat.mul_le_mul_right _ hΔ
   omega
 
-/-- **Petersen's theorem**: a finite `3`-regular graph in which no edge is a bridge has a perfect
+/-- *Petersen's theorem*: a finite $`3`-regular graph in which no edge is a bridge has a perfect
 matching. The graph need not be connected. -/
 theorem exists_isPerfectMatching_of_isRegularOfDegree_three (h3 : G.IsRegularOfDegree 3)
     (hb : ∀ e ∈ G.edgeSet, ¬G.IsBridge e) : ∃ M : G.Subgraph, M.IsPerfectMatching :=

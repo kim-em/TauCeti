@@ -8,53 +8,59 @@ module
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Basic
 public import Mathlib.Combinatorics.Tiling.Tile
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lozenge tilings of regions
 
 A lozenge is the union of the two faces containing an edge, its inner edge; its type is the
-direction of the inner edge. A tiling of a region `R` is a set `M` of edges, each with both of its
-faces in `R`, such that every face of `R` contains exactly one edge of `M`: the lozenges of the
-edges of `M` partition `R`. A free tiling only asks the edges of `M` to be edges of `R`; its
-lozenges may stick out of `R` by one face. A plane tiling is a tiling of `Set.univ`.
+direction of the inner edge. A tiling of a region $`R` is a set $`M` of edges, each with both of its
+faces in $`R`, such that every face of $`R` contains exactly one edge of $`M`: the lozenges of the
+edges of $`M` partition $`R`. A free tiling only asks the edges of $`M` to be edges of $`R`; its
+lozenges may stick out of $`R` by one face. A plane tiling is a tiling of {name}`Set.univ`.
 
 ## Main definitions
 
-* `TauCeti.IsTiling`: `M` is a tiling of the region `R`.
-* `TauCeti.IsFreeTiling`: `M` is a free tiling of `R`.
-* `TauCeti.lozengeProtoset`: the three lozenges at the origin, as a Mathlib protoset under the
-  translations `Multiplicative (ℤ × ℤ)`.
-* `TauCeti.TriEdge.toPlacedTile`, `TauCeti.TriEdge.equivPlacedTile`: the bijection from edges onto
-  the placed tiles of `lozengeProtoset`.
+* {forward}`TauCeti.IsTiling`: $`M` is a tiling of the region $`R`.
+* {forward}`TauCeti.IsFreeTiling`: $`M` is a free tiling of $`R`.
+* {forward}`TauCeti.lozengeProtoset`: the three lozenges at the origin, as a Mathlib protoset under
+  the translations {lean}`Multiplicative (ℤ × ℤ)`.
+* {forward}`TauCeti.TriEdge.toPlacedTile`, {forward}`TauCeti.TriEdge.equivPlacedTile`: the bijection
+  from edges onto the placed tiles of {forward (full := TauCeti.lozengeProtoset)}`lozengeProtoset`.
 
 ## Main statements
 
-* `TauCeti.isTiling_iff_lozenges`: `M` is a tiling of `R` exactly when the lozenges of its edges
-  lie in `R`, are pairwise disjoint and cover `R`.
-* `TauCeti.IsTiling.card_eq_two_mul_ncard`, `TauCeti.IsTiling.card_filter_isWhite_eq_ncard`,
-  `TauCeti.IsTiling.card_filter_isWhite_eq_card_filter_isWhite_eq_false`: a finite tileable region
-  has `|R| = 2 |M|` and as many white as black faces.
-* `TauCeti.IsFreeTiling.inter_regionEdges`, `TauCeti.IsTiling.isFreeTiling_inter_regionEdges`: the
-  restriction of a free tiling of `S ⊇ R`, in particular of a plane tiling, to the edges of `R` is
-  a free tiling of `R`.
-* `TauCeti.IsTiling.sdiff_union`: replacing a tiling of a subregion by another tiling of it.
-* `TauCeti.IsFreeTiling.isTiling_iff`: a free tiling is a tiling exactly when it contains no
-  boundary edge.
-* `TauCeti.isTiling_vadd_iff`, `TauCeti.isTiling_rot_iff`, `TauCeti.isFreeTiling_vadd_iff`,
-  `TauCeti.isFreeTiling_rot_iff`: translations and `ρ` map tilings and free tilings to those of the
-  image region.
-* `TauCeti.isTiling_univ_image_iff`: permutations of the edges carrying faces to faces map plane
-  tilings to plane tilings.
-* `TauCeti.IsTiling.image_rot`: `ρ` maps plane tilings to plane tilings.
-* `TauCeti.isTiling_edgesOfDir`: the edges of a single direction form a plane tiling.
-* `TauCeti.isTiling_iff_placedTile`: tilings are the families of placed tiles of
-  `lozengeProtoset` lying in `R`, pairwise disjoint and covering `R`.
+* {forward}`TauCeti.isTiling_iff_lozenges`: $`M` is a tiling of $`R` exactly when the lozenges of
+  its edges lie in $`R`, are pairwise disjoint and cover $`R`.
+* {forward}`TauCeti.IsTiling.card_eq_two_mul_ncard`,
+  {forward}`TauCeti.IsTiling.card_filter_isWhite_eq_ncard`,
+  {forward}`TauCeti.IsTiling.card_filter_isWhite_eq_card_filter_isWhite_eq_false`: a finite tileable
+  region has $`|R| = 2 |M|` and as many white as black faces.
+* {forward}`TauCeti.IsFreeTiling.inter_regionEdges`,
+  {forward}`TauCeti.IsTiling.isFreeTiling_inter_regionEdges`: the restriction of a free tiling of
+  $`S \supseteq R`, in particular of a plane tiling, to the edges of $`R` is a free tiling of $`R`.
+* {forward}`TauCeti.IsTiling.sdiff_union`: replacing a tiling of a subregion by another tiling of
+  it.
+* {forward}`TauCeti.IsFreeTiling.isTiling_iff`: a free tiling is a tiling exactly when it contains
+  no boundary edge.
+* {forward}`TauCeti.isTiling_vadd_iff`, {forward}`TauCeti.isTiling_rot_iff`,
+  {forward}`TauCeti.isFreeTiling_vadd_iff`, {forward}`TauCeti.isFreeTiling_rot_iff`: translations
+  and $`\rho` map tilings and free tilings to those of the image region.
+* {forward}`TauCeti.isTiling_univ_image_iff`: permutations of the edges carrying faces to faces map
+  plane tilings to plane tilings.
+* {forward}`TauCeti.IsTiling.image_rot`: $`\rho` maps plane tilings to plane tilings.
+* {forward}`TauCeti.isTiling_edgesOfDir`: the edges of a single direction form a plane tiling.
+* {forward}`TauCeti.isTiling_iff_placedTile`: tilings are the families of placed tiles of
+  {forward (full := TauCeti.lozengeProtoset)}`lozengeProtoset` lying in $`R`, pairwise disjoint and
+  covering $`R`.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 1.
 -/
 
@@ -64,13 +70,14 @@ open Pointwise
 
 namespace TauCeti
 
-/-- `IsTiling R M`: every edge of `M` has both of its faces in the region `R`, and every face of
-`R` contains exactly one edge of `M`. A plane tiling is a tiling of `Set.univ`. -/
+/-- {lean}`IsTiling R M`: every edge of {lean}`M` has both of its faces in the region {lean}`R`, and
+every face of {lean}`R` contains exactly one edge of {lean}`M`. A plane tiling is a tiling of
+{name}`Set.univ`. -/
 def IsTiling (R : Set TriFace) (M : Set TriEdge) : Prop :=
   (∀ e ∈ M, ∀ f : TriFace, e ∈ f.edges → f ∈ R) ∧ ∀ f ∈ R, ∃! e, e ∈ M ∧ e ∈ f.edges
 
-/-- `IsFreeTiling R M`: every edge of `M` is an edge of a face of `R`, and every face of `R`
-contains exactly one edge of `M`. -/
+/-- {lean}`IsFreeTiling R M`: every edge of {lean}`M` is an edge of a face of {lean}`R`, and every
+face of {lean}`R` contains exactly one edge of {lean}`M`. -/
 def IsFreeTiling (R : Set TriFace) (M : Set TriEdge) : Prop :=
   M ⊆ regionEdges R ∧ ∀ f ∈ R, ∃! e, e ∈ M ∧ e ∈ f.edges
 
@@ -91,15 +98,15 @@ theorem isTiling_univ_iff :
     IsTiling Set.univ M ↔ ∀ f : TriFace, ∃! e, e ∈ M ∧ e ∈ f.edges := by
   simp [IsTiling]
 
-/-- A plane tiling, read as a configuration `ω : TriEdge → Bool`, has exactly one edge of each
+/-- A plane tiling, read as a configuration {lean}`ω : TriEdge → Bool`, has exactly one edge of each
 face. -/
 theorem isTiling_univ_setOf_iff {ω : TriEdge → Bool} :
     IsTiling Set.univ {e | ω e = true} ↔ ∀ f : TriFace, ∃! k : Fin 3, ω (f.edge k) = true := by
   rw [isTiling_univ_iff]
   exact forall_congr' fun f => TriFace.existsUnique_mem_edges_iff f {e | ω e = true}
 
-/-- The configurations that meet a face `f` in other than exactly one edge lie in the cylinder on
-the three edges of `f` of a pattern `p` with other than exactly one edge. -/
+/-- The configurations that meet a face $`f` in other than exactly one edge lie in the cylinder on
+the three edges of $`f` of a pattern $`p` with other than exactly one edge. -/
 theorem setOf_not_isTiling_subset :
     {ω : TriEdge → Bool | ¬ IsTiling Set.univ {e | ω e = true}} ⊆
       ⋃ (f : TriFace) (p : Fin 3 → Bool) (_ : ¬ ∃! k, p k = true),
@@ -118,8 +125,8 @@ theorem setOf_not_isTiling_subset :
     Set.eq_empty_iff_forall_notMem]
   exact ⟨fun h e he => h e he _ e.mem_whiteFace_edges, fun h e he => (h e he).elim⟩
 
-/-- Every face has exactly one edge of each direction, so the edges of direction `k` form a plane
-tiling, by lozenges of the single type `k`. -/
+/-- Every face has exactly one edge of each direction, so the edges of direction {lean}`k` form a
+plane tiling, by lozenges of the single type {lean}`k`. -/
 theorem isTiling_edgesOfDir (k : Fin 3) : IsTiling Set.univ (edgesOfDir k) := by
   rw [isTiling_univ_iff]
   intro f
@@ -160,8 +167,9 @@ section Replace
 
 variable {A B : Set TriEdge}
 
-/-- If `M` contains at most one edge of each face of `S` and contains a tiling `A` of `S`, then it
-contains no edge of a tiling `B` of `S` disjoint from `A`. -/
+/-- If {lean}`M` contains at most one edge of each face of {lean}`S` and contains a tiling {lean}`A`
+of {lean}`S`, then it contains no edge of a tiling {lean}`B` of {lean}`S` disjoint from {lean}`A`.
+-/
 theorem disjoint_of_isTiling_of_subset {S : Set TriFace} (hA : IsTiling S A) (hB : IsTiling S B)
     (hAB : Disjoint A B) (hM : ∀ f ∈ S, ∀ e ∈ M, ∀ e' ∈ M, e ∈ f.edges → e' ∈ f.edges → e = e')
     (hAM : A ⊆ M) : Disjoint M B := by
@@ -172,8 +180,8 @@ theorem disjoint_of_isTiling_of_subset {S : Set TriFace} (hA : IsTiling S A) (hB
   have := hM _ hf a (hAM ha) b hbM haf b.mem_whiteFace_edges
   exact Set.disjoint_left.1 hAB ha (this ▸ hb)
 
-/-- Replacing a tiling `A` of a subregion `S` by another tiling `B` of `S`, inside a tiling `M` of
-`R` containing `A`, gives a tiling of `R`. -/
+/-- Replacing a tiling {lean}`A` of a subregion {lean}`S` by another tiling {lean}`B` of {lean}`S`,
+inside a tiling {lean}`M` of {lean}`R` containing {lean}`A`, gives a tiling of {lean}`R`. -/
 theorem IsTiling.sdiff_union {S : Set TriFace} (hM : IsTiling R M) (hA : IsTiling S A)
     (hB : IsTiling S B) (hAM : A ⊆ M) : IsTiling R (M \ A ∪ B) := by
   have hSR : S ⊆ R := fun f hf => by
@@ -223,8 +231,8 @@ theorem finite {R : Finset TriFace} (h : IsFreeTiling (R : Set TriFace) M) : M.F
 
 end IsFreeTiling
 
-/-- **Tilings partition the region.** `M` is a tiling of `R` exactly when the lozenges of the
-edges of `M` lie in `R`, are pairwise disjoint and cover `R`. -/
+/-- *Tilings partition the region.* {lean}`M` is a tiling of {lean}`R` exactly when the lozenges of
+the edges of {lean}`M` lie in {lean}`R`, are pairwise disjoint and cover {lean}`R`. -/
 theorem isTiling_iff_lozenges :
     IsTiling R M ↔ (∀ e ∈ M, (e.faces : Set TriFace) ⊆ R) ∧
       M.PairwiseDisjoint (fun e => (e.faces : Set TriFace)) ∧
@@ -253,7 +261,7 @@ theorem finite (h : IsTiling (R : Set TriFace) M) : M.Finite :=
   h.isFreeTiling.finite
 
 /-- In a finite tileable region, each tiling has one lozenge per white face and one per black
-face: the faces of colour `c` are in bijection with the edges of the tiling. -/
+face: the faces of colour {lean}`c` are in bijection with the edges of the tiling. -/
 theorem card_filter_isWhite_eq_ncard (h : IsTiling (R : Set TriFace) M) (c : Bool) :
     (R.filter fun f => f.isWhite = c).card = M.ncard := by
   classical
@@ -293,8 +301,8 @@ end IsTiling
 
 /-! ### Free tilings -/
 
-/-- The restriction of a free tiling of `S` to the edges of a subregion `R` is a free tiling of
-`R`. -/
+/-- The restriction of a free tiling of {lean}`S` to the edges of a subregion {lean}`R` is a free
+tiling of {lean}`R`. -/
 theorem IsFreeTiling.inter_regionEdges {S : Set TriFace} (h : IsFreeTiling S M) (hRS : R ⊆ S) :
     IsFreeTiling R (M ∩ regionEdges R) := by
   refine ⟨Set.inter_subset_right, fun f hf => ?_⟩
@@ -323,8 +331,9 @@ theorem IsFreeTiling.isTiling_iff (h : IsFreeTiling R M) :
 edges compatible with incidence. The translation lemmas instantiate these with
 `AddAction.toPerm w`, whose image of a set is `w +ᵥ ·` of it by definition. -/
 
-/-- Both tiling conditions, `M ⊆ E R` and the unique edge of `M` in each face of `R`, transported
-along `φ` and `ψ`, for an edge set `E R` of the region compatible with them. -/
+/-- Both tiling conditions, {lean}`M ⊆ E R` and the unique edge of {lean}`M` in each face of
+{lean}`R`, transported along {lean}`φ` and {lean}`ψ`, for an edge set {lean}`E R` of the region
+compatible with them. -/
 private theorem image_iff (φ : Equiv.Perm TriFace) (ψ : Equiv.Perm TriEdge)
     (hψ : ∀ e f, ψ e ∈ (φ f).edges ↔ e ∈ f.edges) (E : Set TriFace → Set TriEdge)
     (hE : E (φ '' R) = ψ '' E R) :
@@ -335,47 +344,47 @@ private theorem image_iff (φ : Equiv.Perm TriFace) (ψ : Equiv.Perm TriEdge)
     (ψ.existsUnique_congr fun {e} => ?_).symm
   rw [ψ.injective.mem_set_image, hψ]
 
-/-- Translations map tilings of `R` to tilings of the translated region. -/
+/-- Translations map tilings of {lean}`R` to tilings of the translated region. -/
 @[simp] theorem isTiling_vadd_iff (w : ℤ × ℤ) : IsTiling (w +ᵥ R) (w +ᵥ M) ↔ IsTiling R M := by
   rw [isTiling_iff_subset_interiorEdges, isTiling_iff_subset_interiorEdges]
   exact image_iff (AddAction.toPerm w) (AddAction.toPerm w)
     (fun _ _ => TriEdge.vadd_mem_edges_vadd) interiorEdges (interiorEdges_vadd w R)
 
-/-- The rotation `ρ` maps tilings of `R` to tilings of the rotated region. -/
+/-- The rotation $`\rho` maps tilings of {lean}`R` to tilings of the rotated region. -/
 @[simp] theorem isTiling_rot_iff :
     IsTiling (TriFace.rot '' R) (TriEdge.rot '' M) ↔ IsTiling R M := by
   rw [isTiling_iff_subset_interiorEdges, isTiling_iff_subset_interiorEdges]
   exact image_iff _ _ (fun _ _ => TriEdge.rot_mem_edges_rot) interiorEdges (interiorEdges_rot R)
 
-/-- A permutation `π` of the edges carrying faces to faces, along a permutation `σ` of the faces,
-carries plane tilings to plane tilings. -/
+/-- A permutation {lean}`π` of the edges carrying faces to faces, along a permutation {lean}`σ` of
+the faces, carries plane tilings to plane tilings. -/
 theorem isTiling_univ_image_iff {π : Equiv.Perm TriEdge} {σ : Equiv.Perm TriFace}
     (hπσ : ∀ e f, π e ∈ (σ f).edges ↔ e ∈ f.edges) :
     IsTiling Set.univ (π '' M) ↔ IsTiling Set.univ M := by
   simpa [isTiling_univ_iff] using image_iff (R := Set.univ) (M := M) σ π hπσ (fun _ => Set.univ)
     (Set.image_univ_of_surjective π.surjective).symm
 
-/-- `ρ` maps plane tilings to plane tilings. -/
+/-- $`\rho` maps plane tilings to plane tilings. -/
 theorem IsTiling.image_rot (h : IsTiling Set.univ M) : IsTiling Set.univ (TriEdge.rot '' M) := by
   have := (isTiling_rot_iff (R := Set.univ) (M := M)).2 h
   rwa [Set.image_univ_of_surjective TriFace.rot.surjective] at this
 
-/-- Translations map free tilings of `R` to free tilings of the translated region. -/
+/-- Translations map free tilings of {lean}`R` to free tilings of the translated region. -/
 @[simp] theorem isFreeTiling_vadd_iff (w : ℤ × ℤ) :
     IsFreeTiling (w +ᵥ R) (w +ᵥ M) ↔ IsFreeTiling R M :=
   image_iff (AddAction.toPerm w) (AddAction.toPerm w)
     (fun _ _ => TriEdge.vadd_mem_edges_vadd) regionEdges (regionEdges_vadd w R)
 
-/-- The rotation `ρ` maps free tilings of `R` to free tilings of the rotated region. -/
+/-- The rotation $`\rho` maps free tilings of {lean}`R` to free tilings of the rotated region. -/
 @[simp] theorem isFreeTiling_rot_iff :
     IsFreeTiling (TriFace.rot '' R) (TriEdge.rot '' M) ↔ IsFreeTiling R M :=
   image_iff _ _ (fun _ _ => TriEdge.rot_mem_edges_rot) regionEdges (regionEdges_rot R)
 
 /-! ### Lozenges as placed tiles -/
 
-/-- The protoset of the three lozenges at the origin, `{W(0), B(-e₂)}`, `{W(-e₁), B(0)}` and
-`{W(0), B(0)}` (the lozenges of the edges `(0,1)`, `(0,2)`, `(0,3)`), each with trivial
-symmetries, under the translations `Multiplicative (ℤ × ℤ)` acting on faces. -/
+/-- The protoset of the three lozenges at the origin, $`\{W(0), B(-e_2)\}`, $`\{W(-e_1), B(0)\}` and
+$`\{W(0), B(0)\}` (the lozenges of the edges $`(0,1)`, $`(0,2)`, $`(0,3)`), each with trivial
+symmetries, under the translations {lean}`Multiplicative (ℤ × ℤ)` acting on faces. -/
 def lozengeProtoset : DiscreteTiling.Protoset (Multiplicative (ℤ × ℤ)) TriFace (Fin 3) :=
   ⟨fun k => ⟨((⟨0, k⟩ : TriEdge).faces : Set TriFace), ⊥⟩⟩
 
@@ -384,7 +393,8 @@ def lozengeProtoset : DiscreteTiling.Protoset (Multiplicative (ℤ × ℤ)) TriF
 
 namespace TriEdge
 
-/-- An edge `(v, k)` as the placed tile of index `k` at `v` of `lozengeProtoset`. -/
+/-- An edge $`(v, k)` as the placed tile of index {name}`k` at {name}`v` of {name}`lozengeProtoset`.
+-/
 def toPlacedTile (e : TriEdge) : DiscreteTiling.PlacedTile lozengeProtoset :=
   ⟨e.k, (Multiplicative.ofAdd e.v : Multiplicative (ℤ × ℤ))⟩
 
@@ -414,8 +424,8 @@ theorem toPlacedTile_bijective : Function.Bijective toPlacedTile := by
   · induction pt using DiscreteTiling.PlacedTile.induction_on with
     | h k g => exact ⟨⟨Multiplicative.toAdd g, k⟩, by simp [toPlacedTile_def]⟩
 
-/-- **Lozenges are placed tiles.** The bijection from edges onto the placed tiles of
-`lozengeProtoset`, sending `(v, k)` to the placed tile of index `k` at `v`. -/
+/-- *Lozenges are placed tiles.* The bijection from edges onto the placed tiles of
+{name}`lozengeProtoset`, sending $`(v, k)` to the placed tile of index {name}`k` at {name}`v`. -/
 noncomputable def equivPlacedTile : TriEdge ≃ DiscreteTiling.PlacedTile lozengeProtoset :=
   Equiv.ofBijective _ toPlacedTile_bijective
 
@@ -423,8 +433,8 @@ noncomputable def equivPlacedTile : TriEdge ≃ DiscreteTiling.PlacedTile lozeng
 
 end TriEdge
 
-/-- A set `M` of edges is a tiling of `R` exactly when the placed tiles of its edges lie in `R`,
-are pairwise disjoint and cover `R`. -/
+/-- A set {lean}`M` of edges is a tiling of {lean}`R` exactly when the placed tiles of its edges lie
+in {lean}`R`, are pairwise disjoint and cover {lean}`R`. -/
 theorem isTiling_iff_placedTile :
     IsTiling R M ↔ (∀ e ∈ M, (e.toPlacedTile : Set TriFace) ⊆ R) ∧
       M.PairwiseDisjoint (fun e => (e.toPlacedTile : Set TriFace)) ∧

@@ -6,65 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Young.Schensted.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Robinson--Schensted correspondence for words
 
-Inserting the letters of a word `w = w₁ w₂ ⋯ wₙ` one after another into the empty tableau by
-Schensted row insertion gives its **insertion tableau** `P(w) = (⋯((∅ ← w₁) ← w₂) ⋯) ← wₙ`.
-Recording, for each `k`, the row `rₖ` in which the insertion of `wₖ` adds its new cell gives its
-**recording word** `r₁ r₂ ⋯ rₙ`. The recording word is the row-by-row record of the usual
-recording tableau `Q(w)`, the standard tableau with the entry `k` in the cell added at step `k`:
-a standard tableau is determined by the row of each of its entries, and the words arising this
-way from standard tableaux of shape `λ` are exactly the lattice words in which each letter `i`
-occurs `λᵢ` times.
+Inserting the letters of a word $`w = w_1 w_2 \cdots w_n` one after another into the empty tableau
+by Schensted row insertion gives its *insertion tableau*
+$`P(w) = (\cdots((\emptyset \leftarrow w_1) \leftarrow w_2) \cdots) \leftarrow w_n`. Recording, for
+each $`k`, the row $`r_k` in which the insertion of $`w_k` adds its new cell gives its *recording
+word* $`r_1 r_2 \cdots r_n`. The recording word is the row-by-row record of the usual recording
+tableau $`Q(w)`, the standard tableau with the entry $`k` in the cell added at step $`k`: a standard
+tableau is determined by the row of each of its entries, and the words arising this way from
+standard tableaux of shape $`\lambda` are exactly the lattice words in which each letter $`i` occurs
+$`\lambda_i` times.
 
-The **Robinson--Schensted correspondence** `TauCeti.robinsonSchenstedEquiv` says that
-`w ↦ (P(w), r(w))` is a bijection from words onto the pairs of a semistandard tableau `P` and a
-lattice word `r` such that row `i` of `P` has as many cells as `r` has letters `i`. Injectivity and
-surjectivity both follow, one letter at a time, from the fact that a single row insertion is a
-bijection onto tableaux with a chosen corner (`TauCeti.rowInsertEquiv`). For a word without
-repeated letters, such as a permutation in one-line notation, the insertion tableau has distinct
-entries (`TauCeti.flatten_robinsonSchensted_fst_perm`); this is the case underlying the classical
-bijection between permutations and pairs of standard tableaux of the same shape.
+The *Robinson--Schensted correspondence* {forward}`TauCeti.robinsonSchenstedEquiv` says that
+$`w \mapsto (P(w), r(w))` is a bijection from words onto the pairs of a semistandard tableau $`P`
+and a lattice word $`r` such that row $`i` of $`P` has as many cells as $`r` has letters $`i`.
+Injectivity and surjectivity both follow, one letter at a time, from the fact that a single row
+insertion is a bijection onto tableaux with a chosen corner ({name}`TauCeti.rowInsertEquiv`). For a
+word without repeated letters, such as a permutation in one-line notation, the insertion tableau has
+distinct entries ({forward}`TauCeti.flatten_robinsonSchensted_fst_perm`); this is the case
+underlying the classical bijection between permutations and pairs of standard tableaux of the same
+shape.
 
 ## Main definitions
 
-* `List.IsLatticeWord`: a lattice word, in which every prefix contains each letter `i` at least as
-  often as `i + 1`; a weakly increasing word is one as soon as the word itself satisfies these
-  inequalities (`List.isLatticeWord_of_pairwise_le`).
-* `TauCeti.robinsonSchensted`: the insertion tableau and the recording word of a word.
-* `TauCeti.robinsonSchenstedEquiv`: the Robinson--Schensted correspondence, as a bijection.
+* {forward}`List.IsLatticeWord`: a lattice word, in which every prefix contains each letter $`i` at
+  least as often as $`i + 1`; a weakly increasing word is one as soon as the word itself satisfies
+  these inequalities ({forward}`List.isLatticeWord_of_pairwise_le`).
+* {forward}`TauCeti.robinsonSchensted`: the insertion tableau and the recording word of a word.
+* {forward}`TauCeti.robinsonSchenstedEquiv`: the Robinson--Schensted correspondence, as a bijection.
 
 ## Main statements
 
-* `TauCeti.flatten_robinsonSchensted_fst_perm`: the insertion tableau has the letters of the word.
-* `TauCeti.length_getD_robinsonSchensted_fst`: the shape of the insertion tableau is the content of
-  the recording word.
-* `TauCeti.isLatticeWord_robinsonSchensted_snd`: the recording word is a lattice word.
-* `TauCeti.robinsonSchensted_injective` and `TauCeti.exists_robinsonSchensted_eq_iff`: the
-  correspondence is injective, and its image is described by the three properties above.
-* `TauCeti.robinsonSchensted_map`: the correspondence commutes with a monotone relabelling of the
-  letters, as long as the letters of each fibre occur in weakly increasing order in the word.
+* {forward}`TauCeti.flatten_robinsonSchensted_fst_perm`: the insertion tableau has the letters of
+  the word.
+* {forward}`TauCeti.length_getD_robinsonSchensted_fst`: the shape of the insertion tableau is the
+  content of the recording word.
+* {forward}`TauCeti.isLatticeWord_robinsonSchensted_snd`: the recording word is a lattice word.
+* {forward}`TauCeti.robinsonSchensted_injective` and
+  {forward}`TauCeti.exists_robinsonSchensted_eq_iff`: the correspondence is injective, and its image
+  is described by the three properties above.
+* {forward}`TauCeti.robinsonSchensted_map`: the correspondence commutes with a monotone relabelling
+  of the letters, as long as the letters of each fibre occur in weakly increasing order in the word.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Section 4.1.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed., Springer GTM 203 (2001), Sections 3.1 and 3.3.
-* C. Schensted, *Longest increasing and decreasing subsequences*, Canad. J. Math. 13 (1961).
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Section 4.1.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed., Springer GTM 203 (2001), Sections 3.1 and 3.3.
+* C. Schensted, _Longest increasing and decreasing subsequences_, Canad. J. Math. 13 (1961).
 -/
 
 public section
 
 namespace List
 
-/-- A **lattice word** (also called a Yamanouchi word or a ballot sequence) is a word in the
-letters `0, 1, 2, …` every prefix of which contains the letter `i` at least as often as the
-letter `i + 1`. -/
+/-- A *lattice word* (also called a Yamanouchi word or a ballot sequence) is a word in the
+letters $`0, 1, 2, \ldots` every prefix of which contains the letter $`i` at least as often as the
+letter $`i + 1`. -/
 def IsLatticeWord (r : List ℕ) : Prop :=
   ∀ p, p <+: r → ∀ i, p.count (i + 1) ≤ p.count i
 
-/-- Unfolds `List.IsLatticeWord`. -/
+/-- Unfolds {name}`List.IsLatticeWord`. -/
 theorem isLatticeWord_iff {r : List ℕ} :
     r.IsLatticeWord ↔ ∀ p, p <+: r → ∀ i, p.count (i + 1) ≤ p.count i :=
   Iff.rfl
@@ -80,14 +87,14 @@ theorem IsLatticeWord.of_prefix {r s : List ℕ} (h : r.IsLatticeWord) (hs : s <
     s.IsLatticeWord :=
   fun p hp => h p (hp.trans hs)
 
-/-- A lattice word contains each letter `i` at least as often as the letter `i + 1`. -/
+/-- A lattice word contains each letter {lean}`i` at least as often as the letter $`i + 1`. -/
 theorem IsLatticeWord.count_succ_le {r : List ℕ} (h : r.IsLatticeWord) (i : ℕ) :
     r.count (i + 1) ≤ r.count i :=
   h r (prefix_refl r) i
 
-/-- A weakly increasing word is a lattice word as soon as it contains each letter `i` at least as
-often as the letter `i + 1`: a prefix that already contains an `i + 1` contains every `i` of the
-word. -/
+/-- A weakly increasing word is a lattice word as soon as it contains each letter {lean}`i` at least
+as often as the letter $`i + 1`: a prefix that already contains an $`i + 1` contains every {lean}`i`
+of the word. -/
 theorem isLatticeWord_of_pairwise_le {r : List ℕ} (hr : r.Pairwise (· ≤ ·))
     (hc : ∀ i, r.count (i + 1) ≤ r.count i) : r.IsLatticeWord := by
   rintro p ⟨s, rfl⟩ i
@@ -101,8 +108,8 @@ theorem isLatticeWord_of_pairwise_le {r : List ℕ} (hr : r.Pairwise (· ≤ ·)
   · rw [count_eq_zero_of_not_mem hp]
     exact Nat.zero_le _
 
-/-- A word ending in the letter `k` is a lattice word exactly when the rest of it is a lattice
-word which, if `k = i + 1`, contains `k` strictly fewer times than `i`. -/
+/-- A word ending in the letter {lean}`k` is a lattice word exactly when the rest of it is a lattice
+word which, if $`k = i + 1`, contains {lean}`k` strictly fewer times than $`i`. -/
 theorem isLatticeWord_append_singleton {r : List ℕ} {k : ℕ} :
     (r ++ [k]).IsLatticeWord ↔
       r.IsLatticeWord ∧ ∀ i, k = i + 1 → r.count (i + 1) < r.count i := by
@@ -130,9 +137,10 @@ open List
 
 variable {α : Type*} [LinearOrder α]
 
-/-- The **Robinson--Schensted correspondence** of a word `w₁ w₂ ⋯ wₙ`: the rows of its insertion
-tableau `(⋯((∅ ← w₁) ← w₂) ⋯) ← wₙ`, together with its recording word, whose `k`-th letter is the
-row in which the insertion of `wₖ` adds its new cell. -/
+/-- The *Robinson--Schensted correspondence* of a word $`w_1 w_2 \cdots w_n`: the rows of its
+insertion tableau $`(\cdots((\emptyset \leftarrow w_1) \leftarrow w_2) \cdots) \leftarrow w_n`,
+together with its recording word, whose $`k`-th letter is the row in which the insertion of $`w_k`
+adds its new cell. -/
 def robinsonSchensted (w : List α) : List (List α) × List ℕ :=
   w.foldl (fun p x => (rowInsert x p.1, p.2 ++ [rowInsertIndex x p.1])) ([], [])
 
@@ -140,8 +148,8 @@ def robinsonSchensted (w : List α) : List (List α) × List ℕ :=
 @[simp]
 theorem robinsonSchensted_nil : robinsonSchensted ([] : List α) = ([], []) := (rfl)
 
-/-- Appending a letter `x` to a word inserts `x` into its insertion tableau, and appends to its
-recording word the row of the new cell. -/
+/-- Appending a letter {lean}`x` to a word inserts {lean}`x` into its insertion tableau, and appends
+to its recording word the row of the new cell. -/
 @[simp]
 theorem robinsonSchensted_append_singleton (w : List α) (x : α) :
     robinsonSchensted (w ++ [x]) =
@@ -156,7 +164,7 @@ theorem isTableauRows_robinsonSchensted_fst (w : List α) :
   | nil => simp
   | append_singleton w x ih => simpa using ih.rowInsert x
 
-/-- **The insertion tableau has the letters of the word.** -/
+/-- *The insertion tableau has the letters of the word.* -/
 theorem flatten_robinsonSchensted_fst_perm (w : List α) :
     (robinsonSchensted w).1.flatten.Perm w := by
   induction w using reverseRecOn with
@@ -182,8 +190,8 @@ theorem robinsonSchensted_snd_prefix_append (u v : List α) :
     rw [← append_assoc, robinsonSchensted_append_singleton]
     exact ih.trans (prefix_append _ _)
 
-/-- The `i`-th letter of the recording word is the row of the new cell when the `i`-th letter
-is inserted into the insertion tableau of the preceding letters. -/
+/-- The {lean}`i`-th letter of the recording word is the row of the new cell when the {lean}`i`-th
+letter is inserted into the insertion tableau of the preceding letters. -/
 theorem getElem_robinsonSchensted_snd (w : List α) (i : ℕ)
     (hi : i < (robinsonSchensted w).2.length) :
     (robinsonSchensted w).2[i] =
@@ -195,8 +203,8 @@ theorem getElem_robinsonSchensted_snd (w : List α) (i : ℕ)
   rw [← hpre.getElem (by simp [hiw.le])]
   simp [hiw.le]
 
-/-- **The shape of the insertion tableau is the content of the recording word**: row `i` of the
-insertion tableau has as many cells as the recording word has letters `i`. -/
+/-- *The shape of the insertion tableau is the content of the recording word*: row {lean}`i` of the
+insertion tableau has as many cells as the recording word has letters {lean}`i`. -/
 theorem length_getD_robinsonSchensted_fst (w : List α) (i : ℕ) :
     ((robinsonSchensted w).1.getD i []).length = (robinsonSchensted w).2.count i := by
   induction w using reverseRecOn with
@@ -206,7 +214,7 @@ theorem length_getD_robinsonSchensted_fst (w : List α) (i : ℕ) :
       count_singleton, beq_iff_eq]
     split_ifs <;> omega
 
-/-- **The recording word is a lattice word.** -/
+/-- *The recording word is a lattice word.* -/
 theorem isLatticeWord_robinsonSchensted_snd (w : List α) :
     (robinsonSchensted w).2.IsLatticeWord := by
   induction w using reverseRecOn with
@@ -221,9 +229,9 @@ section Map
 
 variable {β : Type*} {f : α → β}
 
-/-- If the letters of each fibre of a monotone map `f` occur in weakly increasing order in a word,
-then within each fibre of `f` the entries of the lower rows of its insertion tableau are at most
-those of the higher rows. -/
+/-- If the letters of each fibre of a monotone map {lean}`f` occur in weakly increasing order in a
+word, then within each fibre of {lean}`f` the entries of the lower rows of its insertion tableau are
+at most those of the higher rows. -/
 theorem pairwise_robinsonSchensted_fst [PartialOrder β] (hf : Monotone f) {w : List α}
     (hw : w.Pairwise fun a b => f a = f b → a ≤ b) :
     (robinsonSchensted w).1.Pairwise fun upper lower =>
@@ -237,11 +245,11 @@ theorem pairwise_robinsonSchensted_fst [PartialOrder β] (hf : Monotone f) {w : 
       fun row hrow a ha => hw.2.2 a ((flatten_robinsonSchensted_fst_perm w).subset
         (mem_flatten_of_mem hrow ha)) x (mem_singleton_self x)
 
-/-- **The Robinson--Schensted correspondence commutes with a monotone relabelling** `f` of the
-letters, as long as the letters of each fibre of `f` occur in weakly increasing order in the word:
-the insertion tableau of `f(w)` is `f` applied to the insertion tableau of `w`, and the recording
-words agree. With `w` the standardization of a word, this reduces words with repeated letters to
-words of distinct letters. -/
+/-- *The Robinson--Schensted correspondence commutes with a monotone relabelling* {lean}`f` of the
+letters, as long as the letters of each fibre of {lean}`f` occur in weakly increasing order in the
+word: the insertion tableau of $`f(w)` is {lean}`f` applied to the insertion tableau of {lean}`w`,
+and the recording words agree. With {lean}`w` the standardization of a word, this reduces words with
+repeated letters to words of distinct letters. -/
 theorem robinsonSchensted_map [LinearOrder β] (hf : Monotone f) {w : List α}
     (hw : w.Pairwise fun a b => f a = f b → a ≤ b) :
     robinsonSchensted (w.map f) =
@@ -258,7 +266,7 @@ theorem robinsonSchensted_map [LinearOrder β] (hf : Monotone f) {w : List α}
 
 end Map
 
-/-- **The Robinson--Schensted correspondence is injective**: a word is determined by its
+/-- *The Robinson--Schensted correspondence is injective*: a word is determined by its
 insertion tableau and its recording word. -/
 theorem robinsonSchensted_injective : Function.Injective (robinsonSchensted (α := α)) := by
   intro w v h
@@ -280,10 +288,10 @@ theorem robinsonSchensted_injective : Function.Injective (robinsonSchensted (α 
     simp only [Prod.mk.injEq, Subtype.mk.injEq] at this
     rw [ih (Prod.ext this.1 hrec), this.2]
 
-/-- **The image of the Robinson--Schensted correspondence**: a pair of a list of rows and a word
+/-- *The image of the Robinson--Schensted correspondence*: a pair of a list of rows and a word
 of row indices consists of the insertion tableau and the recording word of some word exactly when
-the rows form a tableau, the word is a lattice word, and row `i` has as many cells as the word has
-letters `i`. -/
+the rows form a tableau, the word is a lattice word, and row $`i` has as many cells as the word has
+letters $`i`. -/
 theorem exists_robinsonSchensted_eq_iff {p : List (List α) × List ℕ} :
     (∃ w, robinsonSchensted w = p) ↔
       p.1.IsTableauRows ∧ p.2.IsLatticeWord ∧ ∀ i, (p.1.getD i []).length = p.2.count i := by
@@ -317,10 +325,10 @@ theorem exists_robinsonSchensted_eq_iff {p : List (List α) × List ℕ} :
     obtain ⟨w, hw⟩ := ih _ (hP.reverseRowInsert hcorner) hr' hshape'
     exact ⟨w ++ [x], by simp [hw, hins, hidx]⟩
 
-/-- **The Robinson--Schensted correspondence**: inserting the letters of a word into the empty
+/-- *The Robinson--Schensted correspondence*: inserting the letters of a word into the empty
 tableau and recording the rows of the new cells is a bijection from words onto the pairs of a
-tableau and a lattice word such that row `i` of the tableau has as many cells as the lattice word
-has letters `i`. -/
+tableau and a lattice word such that row $`i` of the tableau has as many cells as the lattice word
+has letters $`i`. -/
 noncomputable def robinsonSchenstedEquiv :
     List α ≃ {p : List (List α) × List ℕ //
       p.1.IsTableauRows ∧ p.2.IsLatticeWord ∧ ∀ i, (p.1.getD i []).length = p.2.count i} :=
@@ -328,7 +336,7 @@ noncomputable def robinsonSchenstedEquiv :
     ⟨fun _ _ h => robinsonSchensted_injective (congrArg Subtype.val h),
       fun p => (exists_robinsonSchensted_eq_iff.mpr p.property).imp fun _ hw => Subtype.ext hw⟩
 
-/-- `robinsonSchenstedEquiv` sends a word to its insertion tableau and recording word. -/
+/-- {name}`robinsonSchenstedEquiv` sends a word to its insertion tableau and recording word. -/
 @[simp]
 theorem robinsonSchenstedEquiv_apply_coe (w : List α) :
     (robinsonSchenstedEquiv w : List (List α) × List ℕ) = robinsonSchensted w := (rfl)

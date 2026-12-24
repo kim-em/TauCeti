@@ -11,43 +11,46 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
 import Mathlib.Data.List.ChainOfFn
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks recorded as vertex sequences
 
-A walk in a simple graph `G` with `m` steps starting at `v₀` can be recorded by its sequence of
-`m + 1` vertices `s : Fin (m + 1) → V`: the sequence starts at `v₀` and consecutive vertices are
-adjacent. This encoding is convenient when walks index the basis of a vector space, as in the path
-models of the Temperley–Lieb algebras, since the walks with a fixed number of steps then form a
-decidable subset of a finite function type.
+A walk in a simple graph $`G` with $`m` steps starting at $`v_0` can be recorded by its sequence of
+$`m + 1` vertices $`s : \operatorname{Fin}(m + 1) \to V`: the sequence starts at $`v_0` and
+consecutive vertices are adjacent. This encoding is convenient when walks index the basis of a
+vector space, as in the path models of the Temperley–Lieb algebras, since the walks with a fixed
+number of steps then form a decidable subset of a finite function type.
 
 ## Main definitions
 
-* `SimpleGraph.IsWalkFrom`: a vertex sequence is a walk in `G` from `v₀`.
+* {forward}`SimpleGraph.IsWalkFrom`: a vertex sequence is a walk in $`G` from $`v_0`.
 
 ## Main results
 
-* `SimpleGraph.isWalkFrom_snoc`: a walk extended by one vertex is a walk exactly when the new
-  vertex is adjacent to the old endpoint.
-* `SimpleGraph.IsWalkFrom.take`: any prefix of a walk from `v₀` is a walk from `v₀`.
-* `SimpleGraph.IsWalkFrom.exists_walk`: a vertex sequence that is a walk from `v₀` is the vertex
-  sequence of a walk `G.Walk` of the same length.
-* `SimpleGraph.IsWalkFrom.update`: moving an interior vertex of a walk whose neighbouring positions
-  carry the same vertex to another neighbour of that vertex gives a walk.
-* `SimpleGraph.IsWalkFrom.le_add_nsmul_of_adj_le_add`: if each step increases a function with
-  values in an ordered additive commutative monoid by at most `d`, then `i` steps increase it by at
-  most `i • d`.
-* `SimpleGraph.Walk.ofFnCyclic`, `SimpleGraph.Walk.getVert_ofFnCyclic`,
-  `SimpleGraph.Walk.length_ofFnCyclic`: a sequence `a : Fin (k + 1) → V` whose consecutive
-  entries are adjacent, cyclically, is the vertex sequence of the closed walk
-  `a 0, a 1, …, a k, a 0` of length `k + 1`.
-* `SimpleGraph.Walk.getVert_finRotate`, `SimpleGraph.Walk.sigma_eq_of_getVert_eq`: along a closed
-  walk of length `k + 1`, the vertex after position `i` is the one at the rotated position, and
-  such a walk is determined by its first `k + 1` vertices.
-* `SimpleGraph.card_isWalkFrom_eq_adjMatrix_pow_apply`: the walks from `v₀` to `v` with `n` steps
-  are counted by the entry of the `n`-th power of the adjacency matrix.
-* `SimpleGraph.card_closedWalk_eq_trace_adjMatrix_pow`: the closed walks of length `n + 1` are
-  counted by the trace of the `(n + 1)`-st power of the adjacency matrix.
+* {forward}`SimpleGraph.isWalkFrom_snoc`: a walk extended by one vertex is a walk exactly when the
+  new vertex is adjacent to the old endpoint.
+* {forward}`SimpleGraph.IsWalkFrom.take`: any prefix of a walk from $`v_0` is a walk from $`v_0`.
+* {forward}`SimpleGraph.IsWalkFrom.exists_walk`: a vertex sequence that is a walk from $`v_0` is the
+  vertex sequence of a walk ({name}`SimpleGraph.Walk`) of the same length.
+* {forward}`SimpleGraph.IsWalkFrom.update`: moving an interior vertex of a walk whose neighbouring
+  positions carry the same vertex to another neighbour of that vertex gives a walk.
+* {forward}`SimpleGraph.IsWalkFrom.le_add_nsmul_of_adj_le_add`: if each step increases a function
+  with values in an ordered additive commutative monoid by at most $`d`, then $`i` steps increase it
+  by at most $`i \cdot d`.
+* {forward}`SimpleGraph.Walk.ofFnCyclic`, {forward}`SimpleGraph.Walk.getVert_ofFnCyclic`,
+  {forward}`SimpleGraph.Walk.length_ofFnCyclic`: a sequence $`a : \operatorname{Fin}(k + 1) \to V`
+  whose consecutive entries are adjacent, cyclically, is the vertex sequence of the closed walk
+  $`a 0, a 1, \ldots, a k, a 0` of length $`k + 1`.
+* {forward}`SimpleGraph.Walk.getVert_finRotate`, {forward}`SimpleGraph.Walk.sigma_eq_of_getVert_eq`:
+  along a closed walk of length $`k + 1`, the vertex after position $`i` is the one at the rotated
+  position, and such a walk is determined by its first $`k + 1` vertices.
+* {forward}`SimpleGraph.card_isWalkFrom_eq_adjMatrix_pow_apply`: the walks from $`v_0` to $`v` with
+  $`n` steps are counted by the entry of the $`n`-th power of the adjacency matrix.
+* {forward}`SimpleGraph.card_closedWalk_eq_trace_adjMatrix_pow`: the closed walks of length $`n + 1`
+  are counted by the trace of the $`(n + 1)`-st power of the adjacency matrix.
 -/
 
 public section
@@ -58,8 +61,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) (v₀ : V)
 
-/-- `s` is a walk in `G` with `m` steps starting at `v₀`, recorded by its sequence of `m + 1`
-vertices. -/
+/-- {lean}`s` is a walk in {lean}`G` with {lean}`m` steps starting at {lean}`v₀`, recorded by its
+sequence of $`m + 1` vertices. -/
 def IsWalkFrom {m : ℕ} (s : Fin (m + 1) → V) : Prop :=
   s 0 = v₀ ∧ ∀ i : Fin m, G.Adj (s i.castSucc) (s i.succ)
 
@@ -69,8 +72,8 @@ instance [DecidableEq V] [DecidableRel G.Adj] {m : ℕ} (s : Fin (m + 1) → V) 
 
 variable {G v₀}
 
-/-- A vertex sequence is a walk from `v₀` exactly when it starts at `v₀` and consecutive vertices
-are adjacent. -/
+/-- A vertex sequence is a walk from {lean}`v₀` exactly when it starts at {lean}`v₀` and consecutive
+vertices are adjacent. -/
 theorem isWalkFrom_iff {m : ℕ} (s : Fin (m + 1) → V) :
     IsWalkFrom G v₀ s ↔ s 0 = v₀ ∧ ∀ i : Fin m, G.Adj (s i.castSucc) (s i.succ) :=
   (Iff.rfl)
@@ -80,7 +83,7 @@ theorem isWalkFrom_iff {m : ℕ} (s : Fin (m + 1) → V) :
 theorem isWalkFrom_zero (s : Fin 1 → V) : IsWalkFrom G v₀ s ↔ s 0 = v₀ := by
   simp [isWalkFrom_iff]
 
-/-- A walk from `v₀` starts at `v₀`. -/
+/-- A walk from {lean}`v₀` starts at {lean}`v₀`. -/
 theorem IsWalkFrom.apply_zero {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFrom G v₀ s) :
     s 0 = v₀ :=
   ((isWalkFrom_iff s).1 hs).1
@@ -102,7 +105,7 @@ theorem isWalkFrom_iff_init {m : ℕ} (s : Fin (m + 2) → V) :
   conv_lhs => rw [← Fin.snoc_init_self s]
   exact isWalkFrom_snoc _ _
 
-/-- Dropping the last step of a walk from `v₀` leaves a walk from `v₀`. -/
+/-- Dropping the last step of a walk from {lean}`v₀` leaves a walk from {lean}`v₀`. -/
 theorem IsWalkFrom.init {m : ℕ} {s : Fin (m + 2) → V} (hs : IsWalkFrom G v₀ s) :
     IsWalkFrom G v₀ (Fin.init s) :=
   ((isWalkFrom_iff_init s).1 hs).1
@@ -114,14 +117,15 @@ theorem IsWalkFrom.adj {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFrom G v₀
   rwa [show (⟨a, _⟩ : Fin m).castSucc = a from Fin.ext rfl,
     show (⟨a, _⟩ : Fin m).succ = b from Fin.ext (by simp [hab])] at h
 
-/-- The prefix of length `k ≤ m` of an `m`-step walk from `v₀` is a `k`-step walk from `v₀`. -/
+/-- The prefix of length $`k \le m` of an {lean}`m`-step walk from {lean}`v₀` is a {lean}`k`-step
+walk from {lean}`v₀`. -/
 theorem IsWalkFrom.take {m k : ℕ} (hk : k ≤ m) {s : Fin (m + 1) → V} (hs : IsWalkFrom G v₀ s) :
     IsWalkFrom G v₀ (Fin.take (k + 1) (Nat.add_le_add_right hk 1) s) := by
   refine ⟨by simpa [Fin.take_apply] using hs.1, fun i ↦ ?_⟩
   simp only [Fin.take_apply]
   exact hs.adj rfl
 
-/-- Moving the vertex at an interior position `b` of a walk, whose two neighbouring positions
+/-- Moving the vertex at an interior position {lean}`b` of a walk, whose two neighbouring positions
 carry the same vertex, to another neighbour of that vertex gives a walk. -/
 theorem IsWalkFrom.update {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFrom G v₀ s)
     {a b c : Fin (m + 1)} (hab : a.val + 1 = b.val) (hbc : b.val + 1 = c.val) (hac : s a = s c)
@@ -140,8 +144,9 @@ theorem IsWalkFrom.update {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFrom G v
   · rw [update_of_ne h₁, update_of_ne h₂]
     exact hs.2 i
 
-/-- If every step in `G` increases a function `f` with values in an ordered additive commutative
-monoid by at most `d`, then after `i` steps a walk from `v₀` reaches at most `f v₀ + i • d`. -/
+/-- If every step in {lean}`G` increases a function {lean}`f` with values in an ordered additive
+commutative monoid by at most {lean}`d`, then after {lean}`i` steps a walk from {lean}`v₀` reaches
+at most $`f v_0 + i \cdot d`. -/
 theorem IsWalkFrom.le_add_nsmul_of_adj_le_add {A : Type*} [AddCommMonoid A] [Preorder A]
     [IsOrderedAddMonoid A] {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFrom G v₀ s) (f : V → A)
     (d : A) (hf : ∀ ⦃u v⦄, G.Adj u v → f v ≤ f u + d) (i : Fin (m + 1)) :
@@ -153,8 +158,8 @@ theorem IsWalkFrom.le_add_nsmul_of_adj_le_add {A : Type*} [AddCommMonoid A] [Pre
       _ ≤ f v₀ + j.castSucc.val • d + d := by gcongr
       _ = f v₀ + j.succ.val • d := by rw [Fin.val_castSucc, Fin.val_succ, succ_nsmul, add_assoc]
 
-/-- A vertex sequence that is a walk from `v₀` with `m` steps is the vertex sequence of a walk
-`G.Walk v₀ (s (Fin.last m))` of length `m`. -/
+/-- A vertex sequence that is a walk from {lean}`v₀` with {lean}`m` steps is the vertex sequence of
+a walk {lean}`G.Walk v₀ (s (Fin.last m))` of length {lean}`m`. -/
 theorem IsWalkFrom.exists_walk {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFrom G v₀ s) :
     ∃ p : G.Walk v₀ (s (Fin.last m)), p.length = m ∧ ∀ i : Fin (m + 1), p.getVert i = s i := by
   -- the walk through the list of the vertices of `s`
@@ -167,7 +172,7 @@ theorem IsWalkFrom.exists_walk {m : ℕ} {s : Fin (m + 1) → V} (hs : IsWalkFro
 
 namespace Walk
 
-/-- Along a closed walk of length `k + 1`, the vertex after position `i` is the vertex at the
+/-- Along a closed walk of length $`k + 1`, the vertex after position {lean}`i` is the vertex at the
 rotated position. -/
 theorem getVert_finRotate {u : V} {k : ℕ} {p : G.Walk u u} (hp : p.length = k + 1)
     (i : Fin (k + 1)) : p.getVert (finRotate (k + 1) i) = p.getVert (i + 1) := by
@@ -176,8 +181,8 @@ theorem getVert_finRotate {u : V} {k : ℕ} {p : G.Walk u u} (hp : p.length = k 
   · rw [h, Fin.val_last, ← hp, Walk.getVert_length, Walk.getVert_zero]
   · rfl
 
-/-- The closed walk through the vertices `a 0, a 1, …, a k, a 0` of a sequence whose consecutive
-entries are adjacent, cyclically. -/
+/-- The closed walk through the vertices $`a 0, a 1, \ldots, a k, a 0` of a sequence whose
+consecutive entries are adjacent, cyclically. -/
 def ofFnCyclic {k : ℕ} (a : Fin (k + 1) → V)
     (ha : ∀ i, G.Adj (a i) (a (finRotate (k + 1) i))) : G.Walk (a 0) (a 0) :=
   (Walk.ofSupport (List.ofFn fun j : Fin (k + 2) ↦ a ⟨j % (k + 1), Nat.mod_lt _ k.succ_pos⟩)
@@ -190,7 +195,7 @@ def ofFnCyclic {k : ℕ} (a : Fin (k + 1) → V)
     (by rw [List.head_ofFn]; exact congrArg a (Fin.ext (by simp)))
     (by rw [List.getLast_ofFn]; exact congrArg a (Fin.ext (by simp)))
 
-/-- The vertex at position `i ≤ k` of `Walk.ofFnCyclic a` is `a i`. -/
+/-- The vertex at position $`i \le k` of {lean}`Walk.ofFnCyclic a` is {lean}`a i`. -/
 @[simp]
 theorem getVert_ofFnCyclic {k : ℕ} (a : Fin (k + 1) → V)
     (ha : ∀ i, G.Adj (a i) (a (finRotate (k + 1) i))) (i : Fin (k + 1)) :
@@ -199,15 +204,15 @@ theorem getVert_ofFnCyclic {k : ℕ} (a : Fin (k + 1) → V)
     (by rw [Walk.length_ofSupport, List.length_ofFn]; omega)]
   simp only [Walk.support_ofSupport, List.getElem_ofFn, Nat.mod_eq_of_lt i.isLt]
 
-/-- The walk `Walk.ofFnCyclic a` has length `k + 1`. -/
+/-- The walk {lean}`Walk.ofFnCyclic a` has length $`k + 1`. -/
 @[simp]
 theorem length_ofFnCyclic {k : ℕ} (a : Fin (k + 1) → V)
     (ha : ∀ i, G.Adj (a i) (a (finRotate (k + 1) i))) : (ofFnCyclic a ha).length = k + 1 := by
   rw [ofFnCyclic, Walk.length_copy, Walk.length_ofSupport, List.length_ofFn]
   omega
 
-/-- A closed walk of length `k + 1` is determined, together with its base vertex, by its first
-`k + 1` vertices. -/
+/-- A closed walk of length $`k + 1` is determined, together with its base vertex, by its first
+$`k + 1` vertices. -/
 theorem sigma_eq_of_getVert_eq {k : ℕ} {u u' : V} {p : G.Walk u u} {q : G.Walk u' u'}
     (hp : p.length = k + 1) (hq : q.length = k + 1)
     (h : ∀ i : Fin (k + 1), p.getVert i = q.getVert i) :
@@ -221,9 +226,9 @@ theorem sigma_eq_of_getVert_eq {k : ℕ} {u u' : V} {p : G.Walk u u} {q : G.Walk
 
 end Walk
 
-/-- **Counting walks by powers of the adjacency matrix.** The number of walks in `G` from `v₀`
-with `n` steps that end at `v` is the entry at `v₀` and `v` of the `n`-th power of the adjacency
-matrix. -/
+/-- *Counting walks by powers of the adjacency matrix.* The number of walks in {lean}`G` from
+{lean}`v₀` with {lean}`n` steps that end at {lean}`v` is the entry at {lean}`v₀` and {lean}`v` of
+the {lean}`n`-th power of the adjacency matrix. -/
 theorem card_isWalkFrom_eq_adjMatrix_pow_apply [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
     (n : ℕ) (v : V) :
     Fintype.card {s : Fin (n + 1) → V // IsWalkFrom G v₀ s ∧ s (Fin.last n) = v} =
@@ -244,8 +249,8 @@ theorem card_isWalkFrom_eq_adjMatrix_pow_apply [Fintype V] [DecidableEq V] [Deci
     by_cases hq : G.IsWalkFrom v₀ q <;> simp [hq, adjMatrix_apply]
 
 variable (G) in
-/-- **Counting closed walks by the trace.** The number of closed walks `s 0, s 1, …, s n, s 0` of
-length `n + 1` in `G` is the trace of the `(n + 1)`-st power of the adjacency matrix. -/
+/-- *Counting closed walks by the trace.* The number of closed walks $`s 0, s 1, \ldots, s n, s 0`
+of length $`n + 1` in {lean}`G` is the trace of the $`(n + 1)`-st power of the adjacency matrix. -/
 theorem card_closedWalk_eq_trace_adjMatrix_pow [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
     (n : ℕ) :
     Fintype.card {s : Fin (n + 1) → V //

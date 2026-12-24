@@ -9,74 +9,86 @@ public import TauCeti.Combinatorics.WeightedGraph.SpectralGap
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.Algebra.Order.BigOperators.Sum.Filter
 import TauCeti.Combinatorics.WeightedGraph.Laplacian.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conductance and the Cheeger inequality for weighted graphs
 
-For a weighted graph `W` (a symmetric matrix with nonnegative entries) and a set `S` of vertices,
-the conductance `TauCeti.WeightedGraph.conductance W S` is `cut(S) / min (vol S) (vol Sᶜ)`, and
-the Cheeger constant `TauCeti.WeightedGraph.cheegerConstant W` is the least conductance of a
-nonempty proper set of vertices. Since `cut(S) ≤ vol S` and `cut(S) ≤ vol Sᶜ`, the conductance and
-the Cheeger constant of a weighted graph lie in `[0, 1]`.
+For a weighted graph $`W` (a symmetric matrix with nonnegative entries) and a set $`S` of vertices,
+the conductance {name}`TauCeti.WeightedGraph.conductance` of $`W` and $`S` is
+$`\operatorname{cut}(S) / \min(\operatorname{vol} S, \operatorname{vol} S^c)`, and the Cheeger
+constant {name}`TauCeti.WeightedGraph.cheegerConstant` of $`W` is the least conductance of a
+nonempty proper set of vertices. Since $`\operatorname{cut}(S) \le \operatorname{vol} S` and
+$`\operatorname{cut}(S) \le \operatorname{vol} S^c`, the conductance and the Cheeger constant of a
+weighted graph lie in $`[0, 1]`.
 
-The Cheeger inequality compares the Cheeger constant `h` with the spectral gap
-`λ₁ = TauCeti.WeightedGraph.fiedlerValue W`: `λ₁ ≤ 2 h`, `h² / 2 ≤ λ₁` and
-`1 - √(1 - h²) ≤ λ₁`. The upper bound follows from the spectral relaxation of the normalized
-cut, since the normalized cut is at most twice the conductance. For the lower bounds, an
-admissible function `g` of the Rayleigh principle is shifted by a weighted median `c`, so that
-both `{g > c}` and `{g < c}` have at most half of the total volume; one of the two parts
-`u = (g - c)⁺`, `u = (g - c)⁻` has a Rayleigh quotient `ρ` at most that of `g`. The discrete
-co-area inequality `2 h ∑ᵢ dᵢ aᵢ ≤ ∑ᵢⱼ Wᵢⱼ |aᵢ - aⱼ|` (for `a` positive on at most half of the
-total volume), applied to `a = u²`, and the
-Cauchy–Schwarz inequality with `∑ᵢⱼ Wᵢⱼ (uᵢ + uⱼ)² = 4 ∑ᵢ dᵢ uᵢ² - ∑ᵢⱼ Wᵢⱼ (uᵢ - uⱼ)²` give
-`h² ≤ ρ (2 - ρ)`, which contains both lower bounds.
+The Cheeger inequality compares the Cheeger constant $`h` with the spectral gap $`\lambda_1` =
+{forward_lean (ns := TauCeti.WeightedGraph)}`fiedlerValue W`: $`\lambda_1 \le 2 h`,
+$`h^2 / 2 \le \lambda_1` and $`1 - \sqrt{1 - h^2} \le \lambda_1`. The upper bound follows from the
+spectral relaxation of the normalized cut, since the normalized cut is at most twice the
+conductance. For the lower bounds, an admissible function $`g` of the Rayleigh principle is shifted
+by a weighted median $`c`, so that both $`\{g > c\}` and $`\{g < c\}` have at most half of the total
+volume; one of the two parts $`u = (g - c)^+`, $`u = (g - c)^-` has a Rayleigh quotient $`\rho` at
+most that of $`g`. The discrete co-area inequality
+$`2 h \sum_i d_i a_i \le \sum_{i,j} W_{ij} |a_i - a_j|` (for $`a` positive on at most half of the
+total volume), applied to $`a = u^2`, and the Cauchy–Schwarz inequality with
+$`\sum_{i,j} W_{ij} (u_i + u_j)^2 = 4 \sum_i d_i u_i^2 - \sum_{i,j} W_{ij} (u_i - u_j)^2` give
+$`h^2 \le \rho (2 - \rho)`, which contains both lower bounds.
 
 No assumption on the degrees or on the number of vertices is needed: with at most one vertex
-both `h` and `λ₁` are `0`, and a vertex of degree `0` gives `h = 0`.
+both $`h` and $`\lambda_1` are $`0`, and a vertex of degree $`0` gives $`h = 0`.
 
 The first two bounds have a counterpart for finite Markov chains with an invariant probability
-measure, `ProbabilityTheory.Kernel.Invariant.spectralGap_le_two_mul_bottleneckRatio` and
-`ProbabilityTheory.Kernel.Invariant.bottleneckRatio_sq_div_two_le_spectralGap`, in terms of the
-bottleneck ratio. The statements here are for weight matrices, without a random walk, and so
-also cover vertices of degree `0`.
+measure,
+{name (scope := "TauCeti.Probability.MarkovChain.Cheeger")}`ProbabilityTheory.Kernel.Invariant.spectralGap_le_two_mul_bottleneckRatio`
+and
+{name (scope := "TauCeti.Probability.MarkovChain.Cheeger")}`ProbabilityTheory.Kernel.Invariant.bottleneckRatio_sq_div_two_le_spectralGap`,
+in terms of the bottleneck ratio. The statements here are for weight matrices, without a random
+walk, and so also cover vertices of degree $`0`.
 
 ## Main definitions
 
-* `TauCeti.WeightedGraph.conductance W S`: the conductance of a set of vertices.
-* `TauCeti.WeightedGraph.cheegerConstant W`: the Cheeger constant; it is `0` when there is no
-  nonempty proper set of vertices.
+* {name}`TauCeti.WeightedGraph.conductance` of $`W` and $`S`: the conductance of a set of vertices.
+* {name}`TauCeti.WeightedGraph.cheegerConstant` of $`W`: the Cheeger constant; it is $`0` when there
+  is no nonempty proper set of vertices.
 
 ## Main results
 
-* `TauCeti.WeightedGraph.conductance_nonneg`, `TauCeti.WeightedGraph.conductance_le_one`,
-  `TauCeti.WeightedGraph.cheegerConstant_nonneg`, `TauCeti.WeightedGraph.cheegerConstant_le_one`:
-  the conductance and the Cheeger constant lie in `[0, 1]`.
-* `TauCeti.WeightedGraph.cheegerConstant_le_conductance`,
-  `TauCeti.WeightedGraph.le_cheegerConstant` and
-  `TauCeti.WeightedGraph.exists_conductance_eq_cheegerConstant`: the Cheeger constant is the
-  least conductance of a nonempty proper set, and it is attained when there are at least two
+* {forward}`TauCeti.WeightedGraph.conductance_nonneg`,
+  {forward}`TauCeti.WeightedGraph.conductance_le_one`,
+  {forward}`TauCeti.WeightedGraph.cheegerConstant_nonneg`,
+  {forward}`TauCeti.WeightedGraph.cheegerConstant_le_one`: the conductance and the Cheeger constant
+  lie in $`[0, 1]`.
+* {forward}`TauCeti.WeightedGraph.cheegerConstant_le_conductance`,
+  {forward}`TauCeti.WeightedGraph.le_cheegerConstant` and
+  {forward}`TauCeti.WeightedGraph.exists_conductance_eq_cheegerConstant`: the Cheeger constant is
+  the least conductance of a nonempty proper set, and it is attained when there are at least two
   vertices.
-* `TauCeti.WeightedGraph.cheegerConstant_mul_min_graphVolume_le_cutWeight`: the isoperimetric
-  form `h min (vol S) (vol Sᶜ) ≤ cut(S)`.
-* `TauCeti.WeightedGraph.two_mul_cheegerConstant_mul_sum_le_sum_sum_mul_abs_sub`: the discrete
-  co-area inequality for a function whose positivity set has at most half the total volume.
-* `TauCeti.WeightedGraph.normalizedCut_le_two_mul_conductance`: the normalized cut is at most
-  twice the conductance.
-* `TauCeti.WeightedGraph.fiedlerValue_le_two_mul_cheegerConstant`,
-  `TauCeti.WeightedGraph.cheegerConstant_sq_div_two_le_fiedlerValue` and
-  `TauCeti.WeightedGraph.one_sub_sqrt_one_sub_cheegerConstant_sq_le_fiedlerValue`: the three
-  bounds of the Cheeger inequality, collected in `TauCeti.WeightedGraph.cheeger_inequality`.
+* {forward}`TauCeti.WeightedGraph.cheegerConstant_mul_min_graphVolume_le_cutWeight`: the
+  isoperimetric form
+  $`h \min(\operatorname{vol} S, \operatorname{vol} S^c) \le \operatorname{cut}(S)`.
+* {forward}`TauCeti.WeightedGraph.two_mul_cheegerConstant_mul_sum_le_sum_sum_mul_abs_sub`: the
+  discrete co-area inequality for a function whose positivity set has at most half the total volume.
+* {forward}`TauCeti.WeightedGraph.normalizedCut_le_two_mul_conductance`: the normalized cut is at
+  most twice the conductance.
+* {forward}`TauCeti.WeightedGraph.fiedlerValue_le_two_mul_cheegerConstant`,
+  {forward}`TauCeti.WeightedGraph.cheegerConstant_sq_div_two_le_fiedlerValue` and
+  {forward}`TauCeti.WeightedGraph.one_sub_sqrt_one_sub_cheegerConstant_sq_le_fiedlerValue`: the
+  three bounds of the Cheeger inequality, collected in
+  {forward}`TauCeti.WeightedGraph.cheeger_inequality`.
 
-The proof of the lower bounds is adapted from B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>), file
-`ASGT/StandIns/KernelsAndSpectralMethods/Cheeger.lean`, with AI assistance (Claude).
+The proof of the lower bounds is adapted from B. Braams, lean-ASGT
+({url}`https://github.com/bjbraams/lean-ASGT`), file
+ASGT/StandIns/KernelsAndSpectralMethods/Cheeger.lean, with AI assistance (Claude).
 
 ## References
 
-* F. R. K. Chung, *Spectral Graph Theory*, CBMS Regional Conference Series in Mathematics 92,
+* F. R. K. Chung, _Spectral Graph Theory_, CBMS Regional Conference Series in Mathematics 92,
   American Mathematical Society, 1997, (2.1)–(2.2), Lemma 2.1 and Theorems 2.2–2.3
   (pp. 24–27).
-* A. Grigor'yan, *Introduction to Analysis on Graphs*, University Lecture Series 71, American
+* A. Grigor'yan, _Introduction to Analysis on Graphs_, University Lecture Series 71, American
   Mathematical Society, 2018, Definition 3.1, Lemma 3.2, Theorem 3.3 and Lemma 3.4 (pp. 53–54).
 -/
 
@@ -90,8 +102,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-! ### Conductance -/
 
-/-- The conductance `cut(S) / min (vol S) (vol Sᶜ)` of a set of vertices. For nonnegative weights,
-it is `0` when `S` or its complement has volume `0`. -/
+/-- The conductance $`\operatorname{cut}(S) / \min(\operatorname{vol} S, \operatorname{vol} S^c)` of
+a set of vertices. For nonnegative weights, it is $`0` when {lean}`S` or its complement has volume
+$`0`. -/
 noncomputable def conductance (W : Matrix V V ℝ) (S : Finset V) : ℝ :=
   cutWeight W S / min (graphVolume W S) (graphVolume W Sᶜ)
 
@@ -99,11 +112,11 @@ noncomputable def conductance (W : Matrix V V ℝ) (S : Finset V) : ℝ :=
 theorem conductance_def (W : Matrix V V ℝ) (S : Finset V) :
     conductance W S = cutWeight W S / min (graphVolume W S) (graphVolume W Sᶜ) := (rfl)
 
-/-- The conductance of the empty set is `0`. -/
+/-- The conductance of the empty set is $`0`. -/
 @[simp] theorem conductance_empty (W : Matrix V V ℝ) : conductance W ∅ = 0 := by
   simp [conductance_def]
 
-/-- The conductance of the set of all vertices is `0`. -/
+/-- The conductance of the set of all vertices is $`0`. -/
 @[simp] theorem conductance_univ (W : Matrix V V ℝ) : conductance W univ = 0 := by
   simp [conductance_def]
 
@@ -118,13 +131,13 @@ theorem conductance_nonneg {W : Matrix V V ℝ} (hW : ∀ i j, 0 ≤ W i j) (S :
   div_nonneg (cutWeight_nonneg hW S)
     (le_min (graphVolume_nonneg hW S) (graphVolume_nonneg hW Sᶜ))
 
-/-- A set whose volume or complement volume, whichever is smaller, is `0` has conductance `0`. -/
+/-- A set whose volume or complement volume, whichever is smaller, is $`0` has conductance $`0`. -/
 theorem conductance_eq_zero_of_min_graphVolume_eq_zero (W : Matrix V V ℝ) {S : Finset V}
     (h : min (graphVolume W S) (graphVolume W Sᶜ) = 0) : conductance W S = 0 := by
   rw [conductance_def, h, div_zero]
 
-/-- For nonnegative weights, a set of volume `0`, or whose complement has volume `0`, has
-conductance `0`. -/
+/-- For nonnegative weights, a set of volume $`0`, or whose complement has volume $`0`, has
+conductance $`0`. -/
 theorem conductance_eq_zero_of_graphVolume_eq_zero {W : Matrix V V ℝ} (hW : ∀ i j, 0 ≤ W i j)
     {S : Finset V} (hS : graphVolume W S = 0 ∨ graphVolume W Sᶜ = 0) : conductance W S = 0 := by
   apply conductance_eq_zero_of_min_graphVolume_eq_zero
@@ -132,7 +145,7 @@ theorem conductance_eq_zero_of_graphVolume_eq_zero {W : Matrix V V ℝ} (hW : �
   · rw [h]; exact min_eq_left (graphVolume_nonneg hW Sᶜ)
   · rw [h]; exact min_eq_right (graphVolume_nonneg hW S)
 
-/-- In a weighted graph the conductance of every set of vertices is at most `1`. -/
+/-- In a weighted graph the conductance of every set of vertices is at most $`1`. -/
 theorem conductance_le_one {W : Matrix V V ℝ} (hW : IsWeightedGraph W) (S : Finset V) :
     conductance W S ≤ 1 :=
   div_le_one_of_le₀ (cutWeight_le_min_graphVolume hW S)
@@ -154,7 +167,7 @@ theorem normalizedCut_le_two_mul_conductance {W : Matrix V V ℝ} (hW : IsWeight
 /-! ### The Cheeger constant -/
 
 /-- The Cheeger constant of a weight matrix: the least conductance of a nonempty proper set of
-vertices. With at most one vertex there is no such set and the value is `0`. -/
+vertices. With at most one vertex there is no such set and the value is $`0`. -/
 noncomputable def cheegerConstant (W : Matrix V V ℝ) : ℝ :=
   ⨅ S : {S : Finset V // S.Nonempty ∧ S ≠ univ}, conductance W S.val
 
@@ -163,7 +176,7 @@ theorem cheegerConstant_def (W : Matrix V V ℝ) :
     cheegerConstant W = ⨅ S : {S : Finset V // S.Nonempty ∧ S ≠ univ}, conductance W S.val :=
   (rfl)
 
-/-- With at most one vertex the Cheeger constant is `0`. -/
+/-- With at most one vertex the Cheeger constant is $`0`. -/
 @[simp] theorem cheegerConstant_of_subsingleton [Subsingleton V] (W : Matrix V V ℝ) :
     cheegerConstant W = 0 := by
   have : IsEmpty {S : Finset V // S.Nonempty ∧ S ≠ univ} :=
@@ -201,7 +214,7 @@ theorem le_cheegerConstant [Nontrivial V] {W : Matrix V V ℝ} {c : ℝ}
   obtain ⟨S, hS, hSu, hc⟩ := exists_conductance_eq_cheegerConstant W
   exact hc ▸ h S hS hSu
 
-/-- For nonnegative weights the Cheeger constant is at most `1`. -/
+/-- For nonnegative weights the Cheeger constant is at most $`1`. -/
 theorem cheegerConstant_le_one {W : Matrix V V ℝ} (hW : ∀ i j, 0 ≤ W i j) :
     cheegerConstant W ≤ 1 := by
   cases subsingleton_or_nontrivial V
@@ -217,7 +230,7 @@ theorem cheegerConstant_le_one {W : Matrix V V ℝ} (hW : ∀ i j, 0 ≤ W i j) 
     exact (cheegerConstant_le_conductance W hSc ((compl_ne_univ_iff_nonempty S).2 hS)).trans
       (key Sᶜ (by rwa [compl_compl]))
 
-/-- For nonnegative weights, a vertex of degree `0` makes the Cheeger constant `0`. -/
+/-- For nonnegative weights, a vertex of degree $`0` makes the Cheeger constant $`0`. -/
 theorem cheegerConstant_eq_zero_of_degree_eq_zero {W : Matrix V V ℝ} (hW : ∀ i j, 0 ≤ W i j)
     {i : V} (hi : degree W i = 0) : cheegerConstant W = 0 := by
   cases subsingleton_or_nontrivial V
@@ -228,8 +241,9 @@ theorem cheegerConstant_eq_zero_of_degree_eq_zero {W : Matrix V V ℝ} (hW : ∀
     exact le_antisymm ((cheegerConstant_le_conductance W (singleton_nonempty i) hSu).trans_eq
       (conductance_eq_zero_of_graphVolume_eq_zero hW (.inl h0))) (cheegerConstant_nonneg hW)
 
-/-- **The isoperimetric form of the Cheeger constant.** For nonnegative weights, every set `S` of
-vertices has `h min (vol S) (vol Sᶜ) ≤ cut(S)`, where `h` is the Cheeger constant. -/
+/-- *The isoperimetric form of the Cheeger constant.* For nonnegative weights, every set {lean}`S`
+of vertices has $`h \min(\operatorname{vol} S, \operatorname{vol} S^c) \le \operatorname{cut}(S)`,
+where $`h` is the Cheeger constant. -/
 theorem cheegerConstant_mul_min_graphVolume_le_cutWeight {W : Matrix V V ℝ}
     (hW : ∀ i j, 0 ≤ W i j) (S : Finset V) :
     cheegerConstant W * min (graphVolume W S) (graphVolume W Sᶜ) ≤ cutWeight W S := by
@@ -247,7 +261,7 @@ theorem cheegerConstant_mul_min_graphVolume_le_cutWeight {W : Matrix V V ℝ}
 
 /-! ### The upper bound -/
 
-/-- **The Cheeger inequality, upper bound.** The spectral gap of a weighted graph is at most
+/-- *The Cheeger inequality, upper bound.* The spectral gap of a weighted graph is at most
 twice its Cheeger constant. -/
 theorem fiedlerValue_le_two_mul_cheegerConstant {W : Matrix V V ℝ} (hW : IsWeightedGraph W) :
     fiedlerValue W ≤ 2 * cheegerConstant W := by
@@ -262,9 +276,9 @@ theorem fiedlerValue_le_two_mul_cheegerConstant {W : Matrix V V ℝ} (hW : IsWei
 
 /-! ### The co-area inequality -/
 
-/-- Peeling a level `m` off the positive values of a function `a`, all at least `m`: the
-weighted total variation of `a` is that of the peeled function plus `m` times the cut weights
-of the positivity set of `a` and of its complement. -/
+/-- Peeling a level {lean}`m` off the positive values of a function {lean}`a`, all at least
+{lean}`m`: the weighted total variation of {lean}`a` is that of the peeled function plus {lean}`m`
+times the cut weights of the positivity set of {lean}`a` and of its complement. -/
 private theorem sum_sum_mul_abs_sub_eq_add (W : Matrix V V ℝ) (a : V → ℝ) {m : ℝ}
     (hma : ∀ i, 0 < a i → m ≤ a i) :
     ∑ i, ∑ j, W i j * |a i - a j| =
@@ -292,8 +306,9 @@ private theorem sum_sum_mul_abs_sub_eq_add (W : Matrix V V ℝ) (a : V → ℝ) 
   · simp [hmem, hi, hj]
 
 omit [DecidableEq V] in
-/-- Peeling a level `m` off the positive values of a function `a`: the degree-weighted sum of
-`a` is that of the peeled function plus `m` times the volume of the positivity set of `a`. -/
+/-- Peeling a level {lean}`m` off the positive values of a function {lean}`a`: the degree-weighted
+sum of {lean}`a` is that of the peeled function plus {lean}`m` times the volume of the positivity
+set of {lean}`a`. -/
 private theorem sum_degree_mul_eq_add (W : Matrix V V ℝ) (a : V → ℝ) (m : ℝ) :
     ∑ i, degree W i * a i =
       ∑ i, degree W i * (if 0 < a i then a i - m else a i) +
@@ -306,10 +321,10 @@ private theorem sum_degree_mul_eq_add (W : Matrix V V ℝ) (a : V → ℝ) (m : 
   · rw [ite_eq_right hi, ite_eq_right hi]
     ring
 
-/-- **The discrete co-area inequality.** For nonnegative weights with Cheeger constant `h`, a
-function `a` whose positivity set has at most half of the total volume satisfies
-`2 h ∑ᵢ dᵢ aᵢ ≤ ∑ᵢⱼ Wᵢⱼ |aᵢ - aⱼ|` (Grigor'yan, *Introduction to Analysis on Graphs*,
-Lemma 3.4, p. 54). -/
+/-- *The discrete co-area inequality.* For nonnegative weights with Cheeger constant $`h`, a
+function {lean}`a` whose positivity set has at most half of the total volume satisfies
+$`2 h \sum_i d_i a_i \le \sum_{i,j} W_{ij} |a_i - a_j|` (Grigor'yan, _Introduction to Analysis on
+Graphs_, Lemma 3.4, p. 54). -/
 theorem two_mul_cheegerConstant_mul_sum_le_sum_sum_mul_abs_sub {W : Matrix V V ℝ}
     (hW : ∀ i j, 0 ≤ W i j)
     (a : V → ℝ) (ha : 2 * graphVolume W {i | 0 < a i} ≤ ∑ i, degree W i) :
@@ -355,8 +370,8 @@ theorem two_mul_cheegerConstant_mul_sum_le_sum_sum_mul_abs_sub {W : Matrix V V �
 /-! ### The lower bounds -/
 
 /-- The sharp estimate behind the Cheeger inequality. In a weighted graph with Cheeger constant
-`h`, a function `u` whose support has at most half of the total volume, with `D = ∑ᵢ dᵢ uᵢ²`
-and `E = uᵀ L u`, satisfies `h² D² ≤ E (2 D - E)`. -/
+$`h`, a function {lean}`u` whose support has at most half of the total volume, with
+$`D = \sum_i d_i u_i^2` and $`E = u^T L u`, satisfies $`h^2 D^2 \le E (2 D - E)`. -/
 private theorem cheegerConstant_sq_mul_sq_le {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (u : V → ℝ) (hu : 2 * graphVolume W {i | 0 < u i ^ 2} ≤ ∑ i, degree W i) :
     cheegerConstant W ^ 2 * (∑ i, degree W i * u i ^ 2) ^ 2 ≤
@@ -382,8 +397,9 @@ private theorem cheegerConstant_sq_mul_sq_le {W : Matrix V V ℝ} (hW : IsWeight
     (mul_nonneg (cheegerConstant_nonneg hW.nonneg) hD)) hco 2
   linarith [hsq.trans hCS]
 
-/-- The estimate `h² ≤ ρ (2 - ρ)` for the Rayleigh quotient `ρ` of a function `u` whose support
-has at most half of the total volume of a weighted graph with Cheeger constant `h`. -/
+/-- The estimate $`h^2 \le \rho (2 - \rho)` for the Rayleigh quotient $`\rho` of a function
+{lean}`u` whose support has at most half of the total volume of a weighted graph with Cheeger
+constant $`h`. -/
 private theorem cheegerConstant_sq_le_rayleigh {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (u : V → ℝ) (hu : 2 * graphVolume W {i | 0 < u i ^ 2} ≤ ∑ i, degree W i)
     (hD : 0 < ∑ i, degree W i * u i ^ 2) :
@@ -394,10 +410,10 @@ private theorem cheegerConstant_sq_le_rayleigh {W : Matrix V V ℝ} (hW : IsWeig
   refine h.trans_eq ?_
   field_simp
 
-/-- In a weighted graph with Cheeger constant `h`, an admissible function `g` of the Rayleigh
-principle has `ρ ∑ᵢ dᵢ gᵢ² ≤ gᵀ L g` for some `ρ` with `h² ≤ ρ (2 - ρ)`: when `∑ᵢ dᵢ gᵢ² > 0`,
-the Rayleigh quotient of one of the two parts of `g` about a weighted median, and `ρ = 1`
-otherwise. -/
+/-- In a weighted graph with Cheeger constant $`h`, an admissible function {lean}`g` of the Rayleigh
+principle has $`\rho \sum_i d_i g_i^2 \le g^T L g` for some $`\rho` with $`h^2 \le \rho (2 - \rho)`:
+when $`\sum_i d_i g_i^2 > 0`, the Rayleigh quotient of one of the two parts of {lean}`g` about a
+weighted median, and $`\rho = 1` otherwise. -/
 private theorem exists_mul_le_and_cheegerConstant_sq_le {W : Matrix V V ℝ}
     (hW : IsWeightedGraph W) {g : V → ℝ} (hgd : ∑ i, degree W i * g i = 0) :
     ∃ ρ : ℝ, ρ * ∑ i, degree W i * g i ^ 2 ≤ g ⬝ᵥ (laplacian W *ᵥ g) ∧
@@ -485,20 +501,21 @@ private theorem cheegerConstant_lower_bounds {W : Matrix V V ℝ} (hW : IsWeight
   exact ⟨le_fiedlerValue hg₀ hgd₀ fun g hg hgd ↦ (key g hg hgd).1,
     le_fiedlerValue hg₀ hgd₀ fun g hg hgd ↦ (key g hg hgd).2⟩
 
-/-- **The Cheeger inequality, lower bound.** The Cheeger constant `h` and the spectral gap `λ₁`
-of a weighted graph satisfy `h² / 2 ≤ λ₁`. -/
+/-- *The Cheeger inequality, lower bound.* The Cheeger constant $`h` and the spectral gap
+$`\lambda_1` of a weighted graph satisfy $`h^2 / 2 \le \lambda_1`. -/
 theorem cheegerConstant_sq_div_two_le_fiedlerValue {W : Matrix V V ℝ} (hW : IsWeightedGraph W) :
     cheegerConstant W ^ 2 / 2 ≤ fiedlerValue W :=
   (cheegerConstant_lower_bounds hW).1
 
-/-- **The Cheeger inequality, sharper lower bound.** The Cheeger constant `h` and the spectral
-gap `λ₁` of a weighted graph satisfy `1 - √(1 - h²) ≤ λ₁`. -/
+/-- *The Cheeger inequality, sharper lower bound.* The Cheeger constant $`h` and the spectral
+gap $`\lambda_1` of a weighted graph satisfy $`1 - \sqrt{1 - h^2} \le \lambda_1`. -/
 theorem one_sub_sqrt_one_sub_cheegerConstant_sq_le_fiedlerValue {W : Matrix V V ℝ}
     (hW : IsWeightedGraph W) : 1 - √(1 - cheegerConstant W ^ 2) ≤ fiedlerValue W :=
   (cheegerConstant_lower_bounds hW).2
 
-/-- **The Cheeger inequality.** The spectral gap `λ₁` and the Cheeger constant `h` of a weighted
-graph satisfy `λ₁ ≤ 2 h`, `h² / 2 ≤ λ₁` and `1 - √(1 - h²) ≤ λ₁`. -/
+/-- *The Cheeger inequality.* The spectral gap $`\lambda_1` and the Cheeger constant $`h` of a
+weighted graph satisfy $`\lambda_1 \le 2 h`, $`h^2 / 2 \le \lambda_1` and
+$`1 - \sqrt{1 - h^2} \le \lambda_1`. -/
 theorem cheeger_inequality {W : Matrix V V ℝ} (hW : IsWeightedGraph W) :
     fiedlerValue W ≤ 2 * cheegerConstant W ∧
     cheegerConstant W ^ 2 / 2 ≤ fiedlerValue W ∧

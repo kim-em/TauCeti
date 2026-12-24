@@ -7,36 +7,40 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.LatticeGraph.Dual
 import TauCeti.Combinatorics.SimpleGraph.Walk.Crossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed walks surrounding the origin are long
 
-A closed walk `c` of the lattice `ℤ²` surrounds the origin, `SimpleGraph.Walk.Surrounds c`, when
-it uses an odd number of the ray edges `TauCeti.rayEdges`, the vertical edges from `(k, -1)` to
-`(k, 0)` with `k ≥ 0`. Such a walk must go around the origin, and is therefore long: if it passes
-through a point of the column `k`, its length is at least `2k + 4`.
+A closed walk $`c` of the lattice $`\mathbb{Z}^2` surrounds the origin,
+{forward_lean}`SimpleGraph.Walk.Surrounds c`, when it uses an odd number of the ray edges
+{name}`TauCeti.rayEdges`, the vertical edges from $`(k, -1)` to $`(k, 0)` with $`k \ge 0`. Such a
+walk must go around the origin, and is therefore long: if it passes through a point of the column
+$`k`, its length is at least $`2k + 4`.
 
-Every vertical edge from `(j, -1)` to `(j, 0)`, for any `j ∈ ℤ`, switches the walk between the
-half-planes `y ≥ 0` and `y < 0`, so a closed walk uses an even number of them. A walk that
-surrounds the origin uses an odd number of those with `j ≥ 0`, hence also one with `j < 0`: it
-visits the column `-1` or a column further left, and it uses at least two vertical edges. Going
-from the column `k` to a column at most `-1` and back takes at least `2 (k + 1)` horizontal steps,
-so the walk has at least `2 (k + 1) + 2` edges.
+Every vertical edge from $`(j, -1)` to $`(j, 0)`, for any $`j \in \mathbb{Z}`, switches the walk
+between the half-planes $`y \ge 0` and $`y < 0`, so a closed walk uses an even number of them. A
+walk that surrounds the origin uses an odd number of those with $`j \ge 0`, hence also one with
+$`j < 0`: it visits the column $`-1` or a column further left, and it uses at least two vertical
+edges. Going from the column $`k` to a column at most $`-1` and back takes at least $`2(k + 1)`
+horizontal steps, so the walk has at least $`2(k + 1) + 2` edges.
 
-This bound is the geometric (length) estimate in Peierls's argument on `ℤ²`, complementing the
-count of contours: a cycle of the dual lattice that surrounds the origin and crosses the positive
-horizontal half-line using the ray edge of index `k` (at distance `k + 1/2` from the origin) has
-at least `2k + 4` edges.
+This bound is the geometric (length) estimate in Peierls's argument on $`\mathbb{Z}^2`,
+complementing the count of contours: a cycle of the dual lattice that surrounds the origin and
+crosses the positive horizontal half-line using the ray edge of index $`k` (at distance $`k + 1/2`
+from the origin) has at least $`2k + 4` edges.
 
 ## Main results
 
-* `SimpleGraph.Walk.Surrounds.two_mul_add_four_le_length`: a closed walk of `ℤ²` that surrounds
-  the origin and passes through a point `w` has length at least `2 w₀ + 4`, where `w₀ = w 0` is
-  the column of `w`.
+* {forward}`SimpleGraph.Walk.Surrounds.two_mul_add_four_le_length`: a closed walk of $`\mathbb{Z}^2`
+  that surrounds the origin and passes through a point $`w` has length at least $`2 w_0 + 4`, where
+  $`w_0 = w 0` is the column of $`w`.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, proof of
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, proof of
   Theorem 3.12, p. 44.
 -/
 
@@ -48,7 +52,7 @@ namespace SimpleGraph.Walk
 
 variable {u w : Fin 2 → ℤ} {c : (latticeGraph 2).Walk u u}
 
-/-- A ray edge switches a walk between the half-planes `y ≥ 0` and `y < 0`. -/
+/-- A ray edge switches a walk between the half-planes $`y \ge 0` and $`y < 0`. -/
 private theorem decide_ne_of_mem_rayEdges {d : (latticeGraph 2).Dart} (hd : d.edge ∈ rayEdges) :
     decide (0 ≤ d.fst 1) ≠ decide (0 ≤ d.snd 1) := by
   obtain ⟨⟨a, b⟩, h⟩ := d
@@ -56,8 +60,8 @@ private theorem decide_ne_of_mem_rayEdges {d : (latticeGraph 2).Dart} (hd : d.ed
   simp only [ne_eq, decide_eq_decide]
   omega
 
-/-- A lattice edge that switches a walk between the half-planes `y ≥ 0` and `y < 0` is a ray edge
-exactly when it lies in a column `k ≥ 0`. -/
+/-- A lattice edge that switches a walk between the half-planes $`y \ge 0` and $`y < 0` is a ray
+edge exactly when it lies in a column $`k \ge 0`. -/
 private theorem mem_rayEdges_iff_of_decide_ne {d : (latticeGraph 2).Dart}
     (hd : decide (0 ≤ d.fst 1) ≠ decide (0 ≤ d.snd 1)) : d.edge ∈ rayEdges ↔ 0 ≤ d.fst 0 := by
   obtain ⟨⟨a, b⟩, h⟩ := d
@@ -69,8 +73,8 @@ private theorem mem_rayEdges_iff_of_decide_ne {d : (latticeGraph 2).Dart}
   simp only [Dart.edge_mk, mk_mem_rayEdges_iff]
   omega
 
-/-- A closed walk of `ℤ²` that surrounds the origin visits a point of a column `j < 0`, and uses at
-least two edges between the half-planes `y ≥ 0` and `y < 0`. -/
+/-- A closed walk of $`\mathbb{Z}^2` that surrounds the origin visits a point of a column $`j < 0`,
+and uses at least two edges between the half-planes $`y \ge 0` and $`y < 0`. -/
 private theorem Surrounds.exists_mem_support_and_two_le_countP (hc : c.Surrounds) :
     (∃ v ∈ c.support, v 0 < 0) ∧
       2 ≤ c.darts.countP fun d => decide (0 ≤ d.fst 1) ≠ decide (0 ≤ d.snd 1) := by
@@ -90,10 +94,10 @@ private theorem Surrounds.exists_mem_support_and_two_le_countP (hc : c.Surrounds
   simpa using (mem_rayEdges_iff_of_decide_ne hx').2
     (hneg _ (dart_fst_mem_support_of_mem_darts _ hd))
 
-/-- **Closed walks around the origin are long.** A closed walk of `ℤ²` that surrounds the origin and
-passes through a point `w` has length at least `2 w₀ + 4`, where `w₀ = w 0` is the column of `w`:
-it goes from the column of `w` to a column `j < 0` and back, and crosses the horizontal line
-`y = -1/2` at least twice. -/
+/-- *Closed walks around the origin are long.* A closed walk of $`\mathbb{Z}^2` that surrounds the
+origin and passes through a point {lean}`w` has length at least $`2 w_0 + 4`, where $`w_0 = w 0` is
+the column of {lean}`w`: it goes from the column of {lean}`w` to a column $`j < 0` and back, and
+crosses the horizontal line $`y = -1/2` at least twice. -/
 theorem Surrounds.two_mul_add_four_le_length (hc : c.Surrounds) (hw : w ∈ c.support) :
     2 * w 0 + 4 ≤ c.length := by
   obtain ⟨⟨v, hv, hv0⟩, hcross⟩ := hc.exists_mem_support_and_two_le_countP

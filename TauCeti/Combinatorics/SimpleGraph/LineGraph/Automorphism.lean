@@ -10,41 +10,45 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Algebra.Order.Group.End
 import Mathlib.Tactic.FinCases
 import TauCeti.Combinatorics.SimpleGraph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of line graphs
 
-Every automorphism `φ` of a graph `G` induces an automorphism of its line graph `L(G)`, sending
-the edge `e` to `Sym2.map φ e`. Bundled, this is the group homomorphism
-`SimpleGraph.lineGraphAutHom G : (G ≃g G) →* (G.lineGraph ≃g G.lineGraph)`. Whitney's automorphism
-theorem says that for a finite connected graph other than `K₂`, `K₄`, the diamond and the paw this
-homomorphism is an isomorphism.
+Every automorphism $`\varphi` of a graph $`G` induces an automorphism of its line graph $`L(G)`,
+sending the edge $`e` to {forward_lean}`Sym2.map φ e`. Bundled, this is the group homomorphism
+{forward_lean (ns := SimpleGraph)}`(SimpleGraph.lineGraphAutHom G : (G ≃g G) →* (G.lineGraph ≃g G.lineGraph))`.
+Whitney's automorphism theorem says that for a finite connected graph other than $`K_2`, $`K_4`, the
+diamond and the paw this homomorphism is an isomorphism.
 
-This file proves the injective half: for a preconnected graph not isomorphic to `K₂`, an
-automorphism fixing every edge fixes every vertex (`SimpleGraph.injective_lineGraphAutHom`). A
-vertex with two distinct neighbours `u`, `w` is the only common point of the edges to `u` and to
-`w`, so it is fixed; a vertex of degree one is the other endpoint of an edge whose far endpoint has
-a second neighbour, unless the graph is `K₂`. For `K₂` the map is not injective: the swap of the two
-vertices fixes the only edge.
+This file proves the injective half: for a preconnected graph not isomorphic to $`K_2`, an
+automorphism fixing every edge fixes every vertex
+({forward}`SimpleGraph.injective_lineGraphAutHom`). A vertex with two distinct neighbours $`u`, $`w`
+is the only common point of the edges to $`u` and to $`w`, so it is fixed; a vertex of degree one is
+the other endpoint of an edge whose far endpoint has a second neighbour, unless the graph is $`K_2`.
+For $`K_2` the map is not injective: the swap of the two vertices fixes the only edge.
 
 ## Main definitions
 
-* `SimpleGraph.lineGraphAutHom G`: the homomorphism `Aut G → Aut L(G)` given by
-  `SimpleGraph.Iso.lineGraph`.
+* {forward_lean}`SimpleGraph.lineGraphAutHom G`: the homomorphism
+  $`\operatorname{Aut} G \to \operatorname{Aut} L(G)` given by {name}`SimpleGraph.Iso.lineGraph`.
 
 ## Main results
 
-* `SimpleGraph.lineGraphAutHom_apply`: the image of `φ` is `SimpleGraph.Iso.lineGraph φ`, which
-  sends the edge `e` to `Sym2.map φ e` (`SimpleGraph.Iso.coe_lineGraph_apply`).
-* `SimpleGraph.lineGraphAutHom_eq_one_iff`: the kernel consists of the automorphisms fixing every
-  edge.
-* `SimpleGraph.injective_lineGraphAutHom`: for a preconnected graph not isomorphic to `K₂` the
-  homomorphism is injective.
-* `SimpleGraph.not_injective_lineGraphAutHom_top_fin_two`: for `K₂` it is not.
+* {forward}`SimpleGraph.lineGraphAutHom_apply`: the image of $`\varphi` is
+  {forward_lean}`SimpleGraph.Iso.lineGraph φ`, which sends the edge $`e` to
+  {forward_lean}`Sym2.map φ e` ({name}`SimpleGraph.Iso.coe_lineGraph_apply`).
+* {forward}`SimpleGraph.lineGraphAutHom_eq_one_iff`: the kernel consists of the automorphisms fixing
+  every edge.
+* {forward}`SimpleGraph.injective_lineGraphAutHom`: for a preconnected graph not isomorphic to
+  $`K_2` the homomorphism is injective.
+* {forward}`SimpleGraph.not_injective_lineGraphAutHom_top_fin_two`: for $`K_2` it is not.
 
 ## References
 
-* U. Knauer and K. Knauer, *Algebraic Graph Theory*, 2nd ed., De Gruyter Studies in Mathematics
+* U. Knauer and K. Knauer, _Algebraic Graph Theory_, 2nd ed., De Gruyter Studies in Mathematics
   41, De Gruyter, 2019, Section 7.1, Corollary 7.1.5 and Theorem 7.1.6, p. 138.
 -/
 
@@ -54,8 +58,9 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- The homomorphism from the automorphism group of `G` to that of its line graph, sending an
-automorphism `φ` to the automorphism `e ↦ Sym2.map φ e` of `L(G)`. -/
+/-- The homomorphism from the automorphism group of {lean}`G` to that of its line graph, sending an
+automorphism $`\varphi` to the automorphism {lean}`fun (φ : G ≃g G) (e : Sym2 V) => Sym2.map φ e` of
+$`L(G)`. -/
 def lineGraphAutHom : (G ≃g G) →* (G.lineGraph ≃g G.lineGraph) where
   toFun φ := φ.lineGraph
   map_one' := by
@@ -67,7 +72,8 @@ def lineGraphAutHom : (G ≃g G) →* (G.lineGraph ≃g G.lineGraph) where
 
 variable {G}
 
-/-- The image of `φ` under `SimpleGraph.lineGraphAutHom` is `SimpleGraph.Iso.lineGraph φ`. -/
+/-- The image of {lean}`φ` under {name}`SimpleGraph.lineGraphAutHom` is
+{lean}`SimpleGraph.Iso.lineGraph φ`. -/
 @[simp]
 theorem lineGraphAutHom_apply (φ : G ≃g G) : G.lineGraphAutHom φ = φ.lineGraph := (rfl)
 
@@ -90,7 +96,7 @@ private theorem apply_eq_self_of_lineGraphAutHom_eq_one {φ : G ≃g G}
   simp only [Sym2.map_mk, Sym2.eq_iff] at hu' hw'
   grind
 
-/-- For a preconnected graph not isomorphic to `K₂`, an automorphism is determined by the
+/-- For a preconnected graph not isomorphic to $`K_2`, an automorphism is determined by the
 automorphism it induces on the line graph. -/
 theorem injective_lineGraphAutHom (hG : G.Preconnected)
     (h2 : IsEmpty (G ≃g (⊤ : SimpleGraph (Fin 2)))) :
@@ -113,8 +119,8 @@ theorem injective_lineGraphAutHom (hG : G.Preconnected)
   push Not at hu
   exact h2.elim (hG.nonempty_iso_top_fin_two_of_adj hxu hx hu).some
 
-/-- The hypothesis excluding `K₂` in `SimpleGraph.injective_lineGraphAutHom` cannot be dropped:
-the swap of the two vertices of `K₂` fixes its only edge. -/
+/-- The hypothesis excluding $`K_2` in {name}`SimpleGraph.injective_lineGraphAutHom` cannot be
+dropped: the swap of the two vertices of $`K_2` fixes its only edge. -/
 theorem not_injective_lineGraphAutHom_top_fin_two :
     ¬ Function.Injective (⊤ : SimpleGraph (Fin 2)).lineGraphAutHom := by
   intro h

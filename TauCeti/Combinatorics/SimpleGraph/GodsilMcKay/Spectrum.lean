@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.GodsilMcKay.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Godsil-McKay switching preserves the adjacency spectrum
 
-A Godsil-McKay switch `P.switch` of a finite simple graph `G` has the same adjacency spectrum as
-`G`, and its complement has the same adjacency spectrum as the complement of `G`. The adjacency
-spectrum is the root multiset of the real characteristic polynomial, and switching preserves
-the characteristic polynomials of both adjacency matrices.
+A Godsil-McKay switch $`\operatorname{switch}(P)` of a finite simple graph $`G` has the same
+adjacency spectrum as $`G`, and its complement has the same adjacency spectrum as the complement of
+$`G`. The adjacency spectrum is the root multiset of the real characteristic polynomial, and
+switching preserves the characteristic polynomials of both adjacency matrices.
 
 ## Main statements
 
-* `SimpleGraph.GodsilMcKayPartition.adjSpectrum_switch`: `P.switch` and `G` have the same
-  adjacency spectrum.
-* `SimpleGraph.GodsilMcKayPartition.adjSpectrum_compl_switch`: the complements of `P.switch`
-  and `G` have the same adjacency spectrum.
+* {forward}`SimpleGraph.GodsilMcKayPartition.adjSpectrum_switch`:
+  {name}`SimpleGraph.GodsilMcKayPartition.switch` of $`P` and $`G` have the same adjacency spectrum.
+* {forward}`SimpleGraph.GodsilMcKayPartition.adjSpectrum_compl_switch`: the complements of
+  $`\operatorname{switch}(P)` and $`G` have the same adjacency spectrum.
 
 ## References
 
-* C. D. Godsil, B. D. McKay, Constructing cospectral graphs, *Aequationes Math.* 25 (1982),
+* C. D. Godsil, B. D. McKay, Constructing cospectral graphs, _Aequationes Math._ 25 (1982),
   257-268.
-* A. E. Brouwer, W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §1.8.3,
+* A. E. Brouwer, W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §1.8.3,
   p. 16.
 -/
 
@@ -38,11 +41,11 @@ namespace SimpleGraph.GodsilMcKayPartition
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {ι : Type*} [DecidableEq ι] (P : G.GodsilMcKayPartition ι)
 
-/-- **Godsil-McKay switching preserves the adjacency spectrum.** -/
+/-- *Godsil-McKay switching preserves the adjacency spectrum.* -/
 theorem adjSpectrum_switch : P.switch.adjSpectrum = G.adjSpectrum := by
   rw [adjSpectrum_eq_roots_charpoly, adjSpectrum_eq_roots_charpoly, P.charpoly_adjMatrix_switch]
 
-/-- **Godsil-McKay switching preserves the adjacency spectrum of the complement.** -/
+/-- *Godsil-McKay switching preserves the adjacency spectrum of the complement.* -/
 theorem adjSpectrum_compl_switch : P.switchᶜ.adjSpectrum = Gᶜ.adjSpectrum := by
   rw [adjSpectrum_eq_roots_charpoly, adjSpectrum_eq_roots_charpoly,
     P.charpoly_adjMatrix_compl_switch]

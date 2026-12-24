@@ -13,34 +13,40 @@ import TauCeti.Analysis.Convex.PathConnected
 import TauCeti.Topology.Connected.Basic
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The union of the faces of a region
 
-The union `regionUnion R` of the faces of a region is the union of the closed triangles
-`TriFace.triangle f ⊆ ℝ²` of its faces, the convex hulls of their three vertices under
-`ℤ² ⊆ ℝ²`.
+The union {forward_lean (ns := TauCeti.IsConnectedRegion)}`regionUnion R` of the faces of a region
+is the union of the closed triangles {name (full := TauCeti.TriFace.triangle)}`TriFace.triangle`
+$`\subseteq \mathbb{R}^2` of its faces, the convex hulls of their three vertices under
+$`\mathbb{Z}^2 \subseteq \mathbb{R}^2`.
 
-Every triangle is the slab `m ≤ x ≤ m + 1`, `n ≤ y ≤ n + 1`, `k ≤ x − y ≤ k + 1`, where
-`(m, n)` is the base vertex of the face and `k`, its `TauCeti.TriFace.diagIndex`, is `m − n` for
-a white face and `m − n − 1` for a black one (`TauCeti.TriFace.mem_triangle_iff`); as the
-integer data of two faces whose triangles meet differ by at most one in each of `m`, `n`, `k`,
-two such faces share a vertex (`TauCeti.TriFace.exists_mem_vertices_of_triangle_inter_nonempty`).
-The triangles are compact and form a locally finite family (`TauCeti.TriFace.isCompact_triangle`,
-`TauCeti.TriFace.locallyFinite_triangle`), so the union of the faces of every region, finite or
-infinite, is closed (`TauCeti.isClosed_regionUnion`) and locally path-connected.
+Every triangle is the slab $`m \le x \le m + 1`, $`n \le y \le n + 1`, $`k \le x - y \le k + 1`,
+where $`(m, n)` is the base vertex of the face and $`k`, its {name}`TauCeti.TriFace.diagIndex`, is
+$`m - n` for a white face and $`m - n - 1` for a black one
+({forward}`TauCeti.TriFace.mem_triangle_iff`); as the integer data of two faces whose triangles meet
+differ by at most one in each of $`m`, $`n`, $`k`, two such faces share a vertex
+({forward}`TauCeti.TriFace.exists_mem_vertices_of_triangle_inter_nonempty`). The triangles are
+compact and form a locally finite family ({forward}`TauCeti.TriFace.isCompact_triangle`,
+{forward}`TauCeti.TriFace.locallyFinite_triangle`), so the union of the faces of every region,
+finite or infinite, is closed ({forward}`TauCeti.isClosed_regionUnion`) and locally path-connected.
 
-**Connectedness.** If the union of the faces of `R` is preconnected, then `R` is connected through
-its edges (`TauCeti.IsConnectedRegion.of_isPreconnected_regionUnion`): as the triangles are
-closed and locally finite, any two faces of `R` are joined by a chain of faces of `R` in which
-consecutive triangles meet (`IsPreconnected.transGen_of_iUnion_of_isClosed`), and consecutive
+*Connectedness.* If the union of the faces of $`R` is preconnected, then $`R` is connected through
+its edges ({forward}`TauCeti.IsConnectedRegion.of_isPreconnected_regionUnion`): as the triangles are
+closed and locally finite, any two faces of $`R` are joined by a chain of faces of $`R` in which
+consecutive triangles meet ({name}`IsPreconnected.transGen_of_iUnion_of_isClosed`), and consecutive
 faces of such a chain share a vertex
-(`TauCeti.TriFace.exists_mem_vertices_of_triangle_inter_nonempty`). This is the first step of
-the passage from topological to combinatorial simple connectivity. Conversely, a walk in the
-region graph starting at a vertex of `regionVertices R` gives a path in the geometric union
-by joining adjacent vertices within a face.
-For a nonempty region, path connectedness of the union is therefore equivalent to graph
-connectedness (`TauCeti.isPathConnected_regionUnion_iff`).
+({forward}`TauCeti.TriFace.exists_mem_vertices_of_triangle_inter_nonempty`). This is the first step
+of the passage from topological to combinatorial simple connectivity. Conversely, a walk in the
+region graph starting at a vertex of
+{forward_lean (ns := TauCeti.IsConnectedRegion)}`regionVertices R` gives a path in the geometric
+union by joining adjacent vertices within a face. For a nonempty region, path connectedness of the
+union is therefore equivalent to graph connectedness
+({forward}`TauCeti.isPathConnected_regionUnion_iff`).
 -/
 
 public section
@@ -51,9 +57,9 @@ namespace TauCeti
 
 namespace TriFace
 
-/-- **The triangle of a face is its slab.** A point lies in the triangle of a face with base vertex
-`(m, n)` and `diagIndex` `k` if and only if `m ≤ x ≤ m + 1`, `n ≤ y ≤ n + 1` and
-`k ≤ x − y ≤ k + 1`. -/
+/-- *The triangle of a face is its slab.* A point lies in the triangle of a face with base vertex
+$`(m, n)` and {name}`diagIndex` $`k` if and only if $`m \le x \le m + 1`, $`n \le y \le n + 1` and
+$`k \le x - y \le k + 1`. -/
 theorem mem_triangle_iff {f : TriFace} {p : ℝ × ℝ} :
     p ∈ f.triangle ↔ (f.v.1 : ℝ) ≤ p.1 ∧ p.1 ≤ f.v.1 + 1 ∧ (f.v.2 : ℝ) ≤ p.2 ∧
       p.2 ≤ f.v.2 + 1 ∧ (f.diagIndex : ℝ) ≤ p.1 - p.2 ∧ p.1 - p.2 ≤ f.diagIndex + 1 := by
@@ -94,7 +100,7 @@ theorem mem_triangle_iff {f : TriFace} {p : ℝ × ℝ} :
     exact (convex_triangle f).sum_mem (fun i _ => hw.1 i) hw.2
       fun i _ => latticeToReal_mem_triangle (hz i)
 
-/-- **Meeting triangles share a vertex.** If the triangles of two faces meet, the faces have a
+/-- *Meeting triangles share a vertex.* If the triangles of two faces meet, the faces have a
 common vertex. -/
 theorem exists_mem_vertices_of_triangle_inter_nonempty {f g : TriFace}
     (h : (f.triangle ∩ g.triangle).Nonempty) : ∃ u, u ∈ f.vertices ∧ u ∈ g.vertices := by
@@ -175,8 +181,8 @@ instance instLocallyPathConnectedSpaceRegionUnion (R : Set TriFace) :
     Subtype.val_injective).locallyPathConnectedSpace_iUnion_of_convex
       (fun f ↦ (TriFace.isCompact_triangle f.val).isClosed) (fun f ↦ TriFace.convex_triangle f.val)
 
-/-- **A region whose union of faces is preconnected is connected.** If `F(R) ⊆ ℝ²` is
-preconnected, then any two vertices of `R` are joined by a path of edges of `R`. -/
+/-- *A region whose union of faces is preconnected is connected.* If $`F(R) \subseteq \mathbb{R}^2`
+is preconnected, then any two vertices of {lean}`R` are joined by a path of edges of {lean}`R`. -/
 theorem IsConnectedRegion.of_isPreconnected_regionUnion {R : Set TriFace}
     (hR : IsPreconnected (regionUnion R)) : IsConnectedRegion R := by
   rw [isConnectedRegion_def]
@@ -206,7 +212,7 @@ theorem IsConnectedRegion.of_isPreconnected_regionUnion {R : Set TriFace}
     | tail _ h ih => exact step ih h
   exact key u (hg ▸ huf)
 
-/-- A walk in the region graph starting at a vertex of `regionVertices R` gives a path between
+/-- A walk in the region graph starting at a vertex of {lean}`regionVertices R` gives a path between
 the corresponding lattice points in the geometric union of faces. -/
 theorem joinedIn_regionUnion_of_reachable {R : Set TriFace} {u v : ℤ × ℤ}
     (hu : u ∈ regionVertices R) (h : (regionGraph R).Reachable u v) :

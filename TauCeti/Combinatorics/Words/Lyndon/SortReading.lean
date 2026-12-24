@@ -10,6 +10,8 @@ public import TauCeti.Data.Fin.Tuple.Sort
 public import TauCeti.GroupTheory.Perm.ComputedCycleType
 import TauCeti.GroupTheory.Perm.Cycle.PeriodicOrbit
 
+set_option doc.verso true
+
 /-!
 # Lyndon words from stable sorting
 
@@ -21,7 +23,7 @@ of the Gessel–Reutenauer bijection.
 
 * I. M. Gessel and C. Reutenauer, *Counting permutations with given cycle structure and
   descent set*, J. Combin. Theory Ser. A 64 (1993), 189–215.
-* J. Fulman, *The combinatorics of biased riffle shuffles*, §3, arXiv:math/9712240v1.
+* J. Fulman, _The combinatorics of biased riffle shuffles_, §3, arXiv:math/9712240v1.
 -/
 
 open Equiv Function

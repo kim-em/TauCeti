@@ -10,59 +10,70 @@ public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regions of the triangular lattice
 
-A region of the triangular lattice is a set `R` of faces, finite or infinite. This file defines
-the vertices, edges, interior and boundary edges, boundary vertices and graphs of a region, the
-union of its faces in `ℝ²`, and the region `facesOf V` spanned by a set `V` of vertices: the faces
-with all three vertices in `V`, which is Aggarwal's induced-subgraph convention.
+A region of the triangular lattice is a set $`R` of faces, finite or infinite. This file defines the
+vertices, edges, interior and boundary edges, boundary vertices and graphs of a region, the union of
+its faces in $`\mathbb{R}^2`, and the region {forward_lean (ns := TauCeti.TriFace)}`facesOf V`
+spanned by a set $`V` of vertices: the faces with all three vertices in $`V`, which is Aggarwal's
+induced-subgraph convention.
 
 ## Main definitions
 
-* `TauCeti.regionVertices`, `TauCeti.regionEdges`: the vertices `V(R)` and edges `E(R)` of the
-  faces of a region.
-* `TauCeti.interiorEdges`, `TauCeti.boundaryEdges`: the edges with both faces in `R`, and the edges
-  of `R` lying in a face outside `R`.
-* `TauCeti.boundaryVertices`: the endpoints `∂R` of the boundary edges.
-* `TauCeti.regionGraph`: the graph on `ℤ × ℤ` whose edges are the edges of `R`.
-* `TauCeti.boundaryGraph`: the graph on the boundary vertices `∂R` whose edges are the boundary
-  edges of `R`.
-* `TauCeti.IsConnectedRegion`: any two vertices of `R` are joined in `regionGraph R`.
-* `TauCeti.latticeToReal`, `TauCeti.TriFace.triangle`: the point of `ℝ²` of a vertex, and the
-  closed triangle of a face, the convex hull of its vertices.
-* `TauCeti.regionUnion`: the union `F(R) ⊆ ℝ²` of the closed triangles of the faces of `R`.
-* `TauCeti.facesOf`: the faces with all three vertices in a set `V`.
+* {forward}`TauCeti.regionVertices`, {forward}`TauCeti.regionEdges`: the vertices $`V(R)` and edges
+  $`E(R)` of the faces of a region.
+* {forward}`TauCeti.interiorEdges`, {forward}`TauCeti.boundaryEdges`: the edges with both faces in
+  $`R`, and the edges of $`R` lying in a face outside $`R`.
+* {forward}`TauCeti.boundaryVertices`: the endpoints $`\partial R` of the boundary edges.
+* {forward}`TauCeti.regionGraph`: the graph on $`\mathbb{Z} \times \mathbb{Z}` whose edges are the
+  edges of $`R`.
+* {forward}`TauCeti.boundaryGraph`: the graph on the boundary vertices $`\partial R` whose edges are
+  the boundary edges of $`R`.
+* {forward}`TauCeti.IsConnectedRegion`: any two vertices of $`R` are joined in
+  {forward_lean (ns := TauCeti.TriFace)}`regionGraph R`.
+* {forward}`TauCeti.latticeToReal`, {forward}`TauCeti.TriFace.triangle`: the point of
+  $`\mathbb{R}^2` of a vertex, and the closed triangle of a face, the convex hull of its vertices.
+* {forward}`TauCeti.regionUnion`: the union $`F(R) \subseteq \mathbb{R}^2` of the closed triangles
+  of the faces of $`R`.
+* {forward}`TauCeti.facesOf`: the faces with all three vertices in a set $`V`.
 
 ## Main statements
 
-* `TauCeti.regionVertices_eq`: the vertices of `R` are the endpoints of its edges.
-* `TauCeti.regionGraph_adj`, `TauCeti.boundaryGraph_adj`: the edges of the two graphs.
-* `TauCeti.adj_of_mem_regionEdges`: the endpoints of an edge of `R` are adjacent in
-  `regionGraph R`.
-* `TauCeti.isConnectedRegion_singleton`: a single face is a connected region, and
-  `TauCeti.isConnectedRegion_iff_reachable` restates connectedness through the edges of `R`.
-* `TauCeti.IsConnectedRegion.insert_of_mem_regionVertices`: adding a face that shares a vertex
-  with a connected region keeps it connected.
-* `TauCeti.isConnectedRegion_univ`: the plane is connected.
-* `TauCeti.three_mul_card_eq_two_mul_ncard_interiorEdges_add_ncard_boundaryEdges`: for a finite
-  region, `3 |R| = 2 |E°(R)| + |E∂(R)|`.
-* `TauCeti.notMem_boundaryVertices_iff`: a vertex of `R` is not a boundary vertex exactly when
-  all six faces at it lie in `R`.
-* `Set.Finite.boundaryVertices_nonempty`: a finite region with a vertex has a boundary vertex.
-* `TauCeti.regionEdges_vadd`, `TauCeti.regionEdges_rot` and their analogues: translations and the
-  rotation `ρ` act compatibly with the constructions; on `F(R) ⊆ ℝ²`, `ρ` acts by the linear map
-  `(x, y) ↦ (-y, x - y)` (`TauCeti.regionUnion_rot`).
-* `TauCeti.boundaryVertices_facesOf`: when every vertex of `V` lies in a face of `facesOf V`,
-  Aggarwal's boundary of `V` (its vertices adjacent to a vertex outside `V`) is
-  `∂(facesOf V)`.
+* {forward}`TauCeti.regionVertices_eq`: the vertices of $`R` are the endpoints of its edges.
+* {forward}`TauCeti.regionGraph_adj`, {forward}`TauCeti.boundaryGraph_adj`: the edges of the two
+  graphs.
+* {forward}`TauCeti.adj_of_mem_regionEdges`: the endpoints of an edge of $`R` are adjacent in
+  {forward_lean (ns := TauCeti.TriFace)}`regionGraph R`.
+* {forward}`TauCeti.isConnectedRegion_singleton`: a single face is a connected region, and
+  {forward}`TauCeti.isConnectedRegion_iff_reachable` restates connectedness through the edges of
+  $`R`.
+* {forward}`TauCeti.IsConnectedRegion.insert_of_mem_regionVertices`: adding a face that shares a
+  vertex with a connected region keeps it connected.
+* {forward}`TauCeti.isConnectedRegion_univ`: the plane is connected.
+* {forward}`TauCeti.three_mul_card_eq_two_mul_ncard_interiorEdges_add_ncard_boundaryEdges`: for a
+  finite region, $`3 |R| = 2 |E^\circ(R)| + |E^\partial(R)|`.
+* {forward}`TauCeti.notMem_boundaryVertices_iff`: a vertex of $`R` is not a boundary vertex exactly
+  when all six faces at it lie in $`R`.
+* {forward}`Set.Finite.boundaryVertices_nonempty`: a finite region with a vertex has a boundary
+  vertex.
+* {forward}`TauCeti.regionEdges_vadd`, {forward}`TauCeti.regionEdges_rot` and their analogues:
+  translations and the rotation $`\rho` act compatibly with the constructions; on
+  $`F(R) \subseteq \mathbb{R}^2`, $`\rho` acts by the linear map $`(x, y) \mapsto (-y, x - y)`
+  ({forward}`TauCeti.regionUnion_rot`).
+* {forward}`TauCeti.boundaryVertices_facesOf`: when every vertex of $`V` lies in a face of
+  {forward_lean (ns := TauCeti.TriFace)}`facesOf V`, Aggarwal's boundary of $`V` (its vertices
+  adjacent to a vertex outside $`V`) is $`\partial(\operatorname{facesOf}(V))`.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 1.
 -/
 
@@ -74,34 +85,34 @@ namespace TauCeti
 
 /-! ### The constructions -/
 
-/-- The vertices `V(R)` of a region: the vertices of its faces. -/
+/-- The vertices $`V(R)` of a region: the vertices of its faces. -/
 def regionVertices (R : Set TriFace) : Set (ℤ × ℤ) :=
   {u | ∃ f ∈ R, u ∈ f.vertices}
 
-/-- The edges `E(R)` of a region: the edges of its faces. -/
+/-- The edges $`E(R)` of a region: the edges of its faces. -/
 def regionEdges (R : Set TriFace) : Set TriEdge :=
   {e | ∃ f ∈ R, e ∈ f.edges}
 
-/-- The interior edges `E°(R)` of a region: the edges both of whose faces lie in `R`. -/
+/-- The interior edges $`E^\circ(R)` of a region: the edges both of whose faces lie in {lean}`R`. -/
 def interiorEdges (R : Set TriFace) : Set TriEdge :=
   {e | ∀ f : TriFace, e ∈ f.edges → f ∈ R}
 
-/-- The boundary edges `E∂(R)` of a region: its edges that are not interior, that is, lying in a
-face outside `R`, so that exactly one of their two faces is in `R`. -/
+/-- The boundary edges $`E\partial(R)` of a region: its edges that are not interior, that is, lying
+in a face outside {lean}`R`, so that exactly one of their two faces is in {lean}`R`. -/
 def boundaryEdges (R : Set TriFace) : Set TriEdge :=
   regionEdges R \ interiorEdges R
 
-/-- The boundary vertices `∂R` of a region: the endpoints of its boundary edges. -/
+/-- The boundary vertices $`\partial R` of a region: the endpoints of its boundary edges. -/
 def boundaryVertices (R : Set TriFace) : Set (ℤ × ℤ) :=
   {u | ∃ e ∈ boundaryEdges R, u ∈ e.endpoints}
 
-/-- The edge graph of a region: the simple graph on `ℤ × ℤ` whose edges are the segments of the
-edges of `R`. Vertices outside `V(R)` are isolated. -/
+/-- The edge graph of a region: the simple graph on $`\mathbb{Z} \times \mathbb{Z}` whose edges are
+the segments of the edges of {lean}`R`. Vertices outside $`V(R)` are isolated. -/
 def regionGraph (R : Set TriFace) : SimpleGraph (ℤ × ℤ) :=
   SimpleGraph.fromEdgeSet (TriEdge.endpoints '' regionEdges R)
 
-/-- The boundary graph of a region: the simple graph on the boundary vertices `∂R` whose edges are
-the segments of the boundary edges of `R`. -/
+/-- The boundary graph of a region: the simple graph on the boundary vertices $`\partial R` whose
+edges are the segments of the boundary edges of {lean}`R`. -/
 def boundaryGraph (R : Set TriFace) : SimpleGraph (boundaryVertices R) :=
   (SimpleGraph.fromEdgeSet (TriEdge.endpoints '' boundaryEdges R)).induce (boundaryVertices R)
 
@@ -109,7 +120,7 @@ def boundaryGraph (R : Set TriFace) : SimpleGraph (boundaryVertices R) :=
 def IsConnectedRegion (R : Set TriFace) : Prop :=
   ∀ u ∈ regionVertices R, ∀ u' ∈ regionVertices R, (regionGraph R).Reachable u u'
 
-/-- The point of `ℝ²` of a vertex of the lattice `ℤ²`. -/
+/-- The point of $`\mathbb{R}^2` of a vertex of the lattice $`\mathbb{Z}^2`. -/
 def latticeToReal (u : ℤ × ℤ) : ℝ × ℝ :=
   ((u.1 : ℝ), (u.2 : ℝ))
 
@@ -123,14 +134,15 @@ def latticeToReal (u : ℤ × ℤ) : ℝ × ℝ :=
     latticeToReal (u + v) = latticeToReal u + latticeToReal v := by
   ext <;> simp
 
-/-- `latticeToReal` intertwines `latticeRot` with the linear map `(x, y) ↦ (-y, x - y)`. -/
+/-- {name}`latticeToReal` intertwines {name}`latticeRot` with the linear map
+$`(x, y) \mapsto (-y, x - y)`. -/
 theorem latticeToReal_latticeRot (u : ℤ × ℤ) :
     latticeToReal (latticeRot u) = (-(u.2 : ℝ), (u.1 : ℝ) - u.2) := by
   simp
 
 namespace TriFace
 
-/-- The closed triangle of a face: the convex hull of its three vertices in `ℝ²`. -/
+/-- The closed triangle of a face: the convex hull of its three vertices in $`\mathbb{R}^2`. -/
 def triangle (f : TriFace) : Set (ℝ × ℝ) :=
   convexHull ℝ (latticeToReal '' f.vertices)
 
@@ -138,7 +150,7 @@ theorem triangle_def (f : TriFace) :
     f.triangle = convexHull ℝ (latticeToReal '' f.vertices) :=
   (rfl)
 
-/-- The vertices of a face, as points of `ℝ²`, lie in its triangle. -/
+/-- The vertices of a face, as points of $`\mathbb{R}^2`, lie in its triangle. -/
 theorem latticeToReal_mem_triangle {f : TriFace} {u : ℤ × ℤ} (hu : u ∈ f.vertices) :
     latticeToReal u ∈ f.triangle :=
   subset_convexHull ℝ _ (Set.mem_image_of_mem _ hu)
@@ -149,12 +161,12 @@ theorem convex_triangle (f : TriFace) : Convex ℝ f.triangle :=
 
 end TriFace
 
-/-- The union `F(R) ⊆ ℝ²` of the closed triangles of the faces of a region. -/
+/-- The union $`F(R) \subseteq \mathbb{R}^2` of the closed triangles of the faces of a region. -/
 def regionUnion (R : Set TriFace) : Set (ℝ × ℝ) :=
   ⋃ f ∈ R, f.triangle
 
-/-- The region `Faces(V)` spanned by a set `V` of vertices: the faces with all three vertices in
-`V`. -/
+/-- The region $`\operatorname{Faces}(V)` spanned by a set {lean}`V` of vertices: the faces with all
+three vertices in {lean}`V`. -/
 def facesOf (V : Set (ℤ × ℤ)) : Set TriFace :=
   {f | ∀ u ∈ f.vertices, u ∈ V}
 
@@ -196,13 +208,13 @@ theorem mem_interiorEdges_iff : e ∈ interiorEdges R ↔ e.whiteFace ∈ R ∧ 
   simp only [mem_interiorEdges, TriFace.mem_edges_iff]
   exact ⟨fun h => ⟨h _ (Or.inl rfl), h _ (Or.inr rfl)⟩, by rintro ⟨h, h'⟩ f (rfl | rfl) <;> simpa⟩
 
-/-- An edge lying in two distinct faces of `R` is an interior edge of `R`. -/
+/-- An edge lying in two distinct faces of {lean}`R` is an interior edge of {lean}`R`. -/
 theorem mem_interiorEdges_of_mem_edges {g : TriFace} (hfg : f ≠ g) (hf : e ∈ f.edges)
     (hg : e ∈ g.edges) (hfR : f ∈ R) (hgR : g ∈ R) : e ∈ interiorEdges R :=
   mem_interiorEdges.2 fun _ hk =>
     (TriFace.eq_or_eq_of_mem_edges hfg hf hg hk).elim (· ▸ hfR) (· ▸ hgR)
 
-/-- A boundary edge has exactly one of its two faces in `R`. -/
+/-- A boundary edge has exactly one of its two faces in {lean}`R`. -/
 theorem mem_boundaryEdges_iff : e ∈ boundaryEdges R ↔ (e.whiteFace ∈ R ↔ e.blackFace ∉ R) := by
   simp only [mem_boundaryEdges, mem_regionEdges_iff, TriFace.mem_edges_iff]
   constructor
@@ -231,7 +243,8 @@ theorem disjoint_interiorEdges_boundaryEdges : Disjoint (interiorEdges R) (bound
 theorem edges_subset_regionEdges (hf : f ∈ R) : (f.edges : Set TriEdge) ⊆ regionEdges R :=
   fun _ he => ⟨f, hf, he⟩
 
-/-- The edges at `u` are edges of `R` when the six faces round `u` lie in `R`. -/
+/-- The edges at {lean}`u` are edges of {lean}`R` when the six faces round {lean}`u` lie in
+{lean}`R`. -/
 theorem mem_regionEdges_of_vertexFaces_subset (hR : (vertexFaces u : Set TriFace) ⊆ R)
     (he : u ∈ e.endpoints) : e ∈ regionEdges R :=
   edges_subset_regionEdges (hR (mem_vertexFaces.2
@@ -244,13 +257,13 @@ theorem regionEdges_mono (h : R ⊆ S) : regionEdges R ⊆ regionEdges S :=
   ext
   simp [mem_regionEdges]
 
-/-- The edges of `insert f R` are those of `f` and of `R`. -/
+/-- The edges of {lean}`insert f R` are those of {lean}`f` and of {lean}`R`. -/
 @[simp] theorem regionEdges_insert (f : TriFace) (R : Set TriFace) :
     regionEdges (insert f R) = ↑f.edges ∪ regionEdges R := by
   ext
   simp [mem_regionEdges]
 
-/-- The edges of a single face `f` are those of `f`. -/
+/-- The edges of a single face {lean}`f` are those of {lean}`f`. -/
 @[simp] theorem regionEdges_singleton (f : TriFace) : regionEdges {f} = ↑f.edges := by
   ext
   simp [mem_regionEdges]
@@ -288,7 +301,7 @@ theorem regionVertices_eq (R : Set TriFace) :
   · rintro ⟨e, ⟨f, hf, he⟩, hu⟩
     exact ⟨f, hf, TriFace.mem_vertices_of_mem_endpoints he hu⟩
 
-/-- The endpoints of the edges of `R` are vertices of `R`. -/
+/-- The endpoints of the edges of {lean}`R` are vertices of {lean}`R`. -/
 theorem mem_regionVertices_of_mem_endpoints (he : e ∈ regionEdges R) (hu : u ∈ e.endpoints) :
     u ∈ regionVertices R :=
   regionVertices_eq R ▸ ⟨e, he, hu⟩
@@ -297,13 +310,13 @@ theorem mem_regionVertices_of_mem_endpoints (he : e ∈ regionEdges R) (hu : u �
   ext
   simp [mem_regionVertices]
 
-/-- The vertices of `insert f R` are those of `f` and of `R`. -/
+/-- The vertices of {lean}`insert f R` are those of {lean}`f` and of {lean}`R`. -/
 @[simp] theorem regionVertices_insert (f : TriFace) (R : Set TriFace) :
     regionVertices (insert f R) = ↑f.vertices ∪ regionVertices R := by
   ext u
   simp [mem_regionVertices]
 
-/-- The vertices of a single face `f` are those of `f`. -/
+/-- The vertices of a single face {lean}`f` are those of {lean}`f`. -/
 @[simp] theorem regionVertices_singleton (f : TriFace) : regionVertices {f} = ↑f.vertices := by
   ext
   simp [mem_regionVertices]
@@ -318,7 +331,7 @@ theorem boundaryVertices_subset_regionVertices : boundaryVertices R ⊆ regionVe
   exact fun _ ⟨e, he, hu⟩ => ⟨e, he.1, hu⟩
 
 /-- The graph whose edges are the endpoint pairs of a set of lattice edges: no endpoint pair is a
-loop, so `SimpleGraph.fromEdgeSet` keeps all of them. -/
+loop, so {name}`SimpleGraph.fromEdgeSet` keeps all of them. -/
 private theorem fromEdgeSet_endpoints_adj (E : Set TriEdge) :
     (SimpleGraph.fromEdgeSet (TriEdge.endpoints '' E)).Adj u u' ↔
       ∃ e ∈ E, e.endpoints = s(u, u') := by
@@ -326,11 +339,12 @@ private theorem fromEdgeSet_endpoints_adj (E : Set TriEdge) :
   rintro ⟨e, -, he⟩ rfl
   exact e.not_isDiag_endpoints (he ▸ Sym2.mk_isDiag_iff.2 rfl)
 
-/-- The edges of `regionGraph R` are the endpoint pairs of the edges of `R`. -/
+/-- The edges of {lean}`regionGraph R` are the endpoint pairs of the edges of {lean}`R`. -/
 theorem regionGraph_adj : (regionGraph R).Adj u u' ↔ ∃ e ∈ regionEdges R, e.endpoints = s(u, u') :=
   fromEdgeSet_endpoints_adj _
 
-/-- The edges of `boundaryGraph R` are the endpoint pairs of the boundary edges of `R`. -/
+/-- The edges of {lean}`boundaryGraph R` are the endpoint pairs of the boundary edges of {lean}`R`.
+-/
 theorem boundaryGraph_adj {u u' : boundaryVertices R} :
     (boundaryGraph R).Adj u u' ↔ ∃ e ∈ boundaryEdges R, e.endpoints = s(u.val, u'.val) := by
   rw [boundaryGraph, SimpleGraph.induce_adj, fromEdgeSet_endpoints_adj]
@@ -339,11 +353,12 @@ theorem regionGraph_mono (h : R ⊆ S) : regionGraph R ≤ regionGraph S := fun 
   obtain ⟨e, he, h'⟩ := regionGraph_adj.1 huu
   exact regionGraph_adj.2 ⟨e, regionEdges_mono h he, h'⟩
 
-/-- In `regionGraph R`, the endpoints of an edge of `R` are adjacent. -/
+/-- In {lean}`regionGraph R`, the endpoints of an edge of {lean}`R` are adjacent. -/
 theorem adj_of_mem_regionEdges (he : e ∈ regionEdges R) : (regionGraph R).Adj e.v e.target :=
   regionGraph_adj.2 ⟨e, he, TriEdge.endpoints_def e⟩
 
-/-- In `regionGraph R`, the endpoints of an edge of `R` are reachable from each other. -/
+/-- In {lean}`regionGraph R`, the endpoints of an edge of {lean}`R` are reachable from each other.
+-/
 theorem reachable_of_mem_regionEdges (he : e ∈ regionEdges R) :
     (regionGraph R).Reachable e.v e.target :=
   (adj_of_mem_regionEdges he).reachable
@@ -369,8 +384,8 @@ theorem target_mem_boundaryVertices (he : e ∈ boundaryEdges R) :
     e.target ∈ boundaryVertices R :=
   ⟨e, he, by simp⟩
 
-/-- The edges of `boundaryGraph R`, as pairs of points of `ℤ × ℤ`, are the endpoint pairs of the
-boundary edges of `R`. -/
+/-- The edges of {lean}`boundaryGraph R`, as pairs of points of $`\mathbb{Z} \times \mathbb{Z}`, are
+the endpoint pairs of the boundary edges of {lean}`R`. -/
 theorem boundaryGraph_edgeSet (R : Set TriFace) :
     Sym2.map Subtype.val '' (boundaryGraph R).edgeSet = TriEdge.endpoints '' boundaryEdges R := by
   ext z
@@ -384,7 +399,7 @@ theorem boundaryGraph_edgeSet (R : Set TriFace) :
     exact ⟨s(⟨e.v, v_mem_boundaryVertices he⟩, ⟨e.target, target_mem_boundaryVertices he⟩),
       boundaryGraph_adj.2 ⟨e, he, TriEdge.endpoints_def e⟩, (TriEdge.endpoints_def e).symm⟩
 
-/-- The boundary graph is a subgraph of the edge graph induced on `∂R`. -/
+/-- The boundary graph is a subgraph of the edge graph induced on $`\partial R`. -/
 theorem boundaryGraph_le_induce_regionGraph (R : Set TriFace) :
     boundaryGraph R ≤ (regionGraph R).induce (boundaryVertices R) := fun _ _ h => by
   obtain ⟨e, he, h⟩ := boundaryGraph_adj.1 h
@@ -398,14 +413,14 @@ private theorem exists_adj_iff (E : Set TriEdge) :
   · rintro ⟨e, he, hu⟩
     exact ⟨Sym2.Mem.other hu, e, he, (Sym2.other_spec hu).symm⟩
 
-/-- The non-isolated vertices of `regionGraph R` are the vertices of `R`. -/
+/-- The non-isolated vertices of {lean}`regionGraph R` are the vertices of {lean}`R`. -/
 theorem regionGraph_support (R : Set TriFace) : (regionGraph R).support = regionVertices R := by
   ext u
   rw [SimpleGraph.mem_support, regionVertices_eq]
   simp only [regionGraph_adj]
   exact exists_adj_iff _
 
-/-- `boundaryGraph R` has no isolated vertex. -/
+/-- {lean}`boundaryGraph R` has no isolated vertex. -/
 theorem boundaryGraph_support (R : Set TriFace) : (boundaryGraph R).support = Set.univ := by
   refine Set.eq_univ_of_forall fun ⟨u, e, he, hu⟩ => ?_
   exact ⟨⟨_, e, he, Sym2.other_mem hu⟩, boundaryGraph_adj.2 ⟨e, he, (Sym2.other_spec hu).symm⟩⟩
@@ -479,7 +494,7 @@ theorem isConnectedRegion_univ : IsConnectedRegion Set.univ := by
 theorem regionUnion_mono (h : R ⊆ S) : regionUnion R ⊆ regionUnion S :=
   Set.biUnion_subset_biUnion_left h
 
-/-- The vertices of `R`, as points of `ℝ²`, lie in `F(R)`. -/
+/-- The vertices of {lean}`R`, as points of $`\mathbb{R}^2`, lie in $`F(R)`. -/
 theorem latticeToReal_mem_regionUnion (hu : u ∈ regionVertices R) :
     latticeToReal u ∈ regionUnion R := by
   obtain ⟨f, hf, hu⟩ := hu
@@ -487,8 +502,8 @@ theorem latticeToReal_mem_regionUnion (hu : u ∈ regionVertices R) :
 
 /-! ### Counting edges of a finite region -/
 
-/-- **Edge count of a finite region.** Each face has three edges, an interior edge lies in two
-faces of `R` and a boundary edge in one: `3 |R| = 2 |E°(R)| + |E∂(R)|`. -/
+/-- *Edge count of a finite region.* Each face has three edges, an interior edge lies in two
+faces of {lean}`R` and a boundary edge in one: $`3 |R| = 2 |E^\circ(R)| + |E^\partial(R)|`. -/
 theorem three_mul_card_eq_two_mul_ncard_interiorEdges_add_ncard_boundaryEdges
     (R : Finset TriFace) :
     3 * R.card =
@@ -535,7 +550,8 @@ theorem three_mul_card_eq_two_mul_ncard_interiorEdges_add_ncard_boundaryEdges
 
 /-! ### Boundary vertices and the six faces at a vertex -/
 
-/-- A vertex of `R` is not a boundary vertex exactly when all six faces at it lie in `R`. -/
+/-- A vertex of {lean}`R` is not a boundary vertex exactly when all six faces at it lie in
+{lean}`R`. -/
 theorem notMem_boundaryVertices_iff (hu : u ∈ regionVertices R) :
     u ∉ boundaryVertices R ↔ ↑(vertexFaces u) ⊆ R := by
   constructor
@@ -575,8 +591,8 @@ theorem notMem_boundaryVertices_iff (hu : u ∈ regionVertices R) :
     obtain ⟨-, g, hg, he⟩ := mem_boundaryEdges.1 hb
     exact hg (h (mem_vertexFaces.2 (TriFace.mem_vertices_of_mem_endpoints he hu)))
 
-/-- A finite region with a vertex has a boundary vertex: a vertex of `R` with the largest first
-coordinate is one. -/
+/-- A finite region with a vertex has a boundary vertex: a vertex of {lean}`R` with the largest
+first coordinate is one. -/
 theorem _root_.Set.Finite.boundaryVertices_nonempty (hR : R.Finite) (hu : u ∈ regionVertices R) :
     (boundaryVertices R).Nonempty := by
   obtain ⟨w, hw, hmax⟩ := hR.regionVertices.toFinset.exists_max_image Prod.fst
@@ -593,13 +609,13 @@ theorem _root_.Set.Finite.boundaryVertices_nonempty (hR : R.Finite) (hu : u ∈ 
 theorem facesOf_mono {V W : Set (ℤ × ℤ)} (h : V ⊆ W) : facesOf V ⊆ facesOf W :=
   fun _ hf u hu => h (hf u hu)
 
-/-- The vertices of `facesOf V` lie in `V`. -/
+/-- The vertices of {lean}`facesOf V` lie in {lean}`V`. -/
 theorem regionVertices_facesOf_subset (V : Set (ℤ × ℤ)) : regionVertices (facesOf V) ⊆ V :=
   fun _ ⟨_, hf, hu⟩ => hf _ hu
 
-/-- **Aggarwal's boundary.** When every vertex of `V` lies in a face of `facesOf V`, the boundary
-vertices of `facesOf V` are the vertices of `V` joined by an edge of the lattice to a vertex
-outside `V`. -/
+/-- *Aggarwal's boundary.* When every vertex of {lean}`V` lies in a face of {lean}`facesOf V`, the
+boundary vertices of {lean}`facesOf V` are the vertices of {lean}`V` joined by an edge of the
+lattice to a vertex outside {lean}`V`. -/
 theorem boundaryVertices_facesOf {V : Set (ℤ × ℤ)} (hV : V ⊆ regionVertices (facesOf V)) :
     boundaryVertices (facesOf V) =
       {u ∈ V | ∃ e : TriEdge, ∃ u' ∉ V, e.endpoints = s(u, u')} := by
@@ -797,7 +813,8 @@ theorem boundaryGraph_adj_vadd {R : Set TriFace} {p p' : boundaryVertices R}
 @[simp] theorem facesOf_vadd (V : Set (ℤ × ℤ)) : facesOf (w +ᵥ V) = w +ᵥ facesOf V :=
   facesOf_image (AddAction.toPerm w) (AddAction.toPerm w) (vadd_mem_vertices_vadd w) V
 
-/-- Translating a region by `w` translates `F(R)` by `w ∈ ℤ² ⊆ ℝ²`. -/
+/-- Translating a region by {lean}`w` translates $`F(R)` by
+$`w \in \mathbb{Z}^2 \subseteq \mathbb{R}^2`. -/
 @[simp] theorem regionUnion_vadd (R : Set TriFace) :
     regionUnion (w +ᵥ R) = latticeToReal w +ᵥ regionUnion R := by
   refine (regionUnion_image (AddAction.toPerm w) (AddAction.toPerm w) (vadd_mem_vertices_vadd w)
@@ -806,7 +823,8 @@ theorem boundaryGraph_adj_vadd {R : Set TriFace} {p p' : boundaryVertices R}
   rw [← Set.image_vadd]
   exact congrArg (· '' _) (funext fun p => by simp)
 
-/-- Translating a face by `w` translates its triangle by `w ∈ ℤ² ⊆ ℝ²`. -/
+/-- Translating a face by {lean}`w` translates its triangle by
+$`w \in \mathbb{Z}^2 \subseteq \mathbb{R}^2`. -/
 @[simp] theorem TriFace.triangle_vadd (f : TriFace) :
     (w +ᵥ f).triangle = latticeToReal w +ᵥ f.triangle := by
   simpa [regionUnion_def] using regionUnion_vadd w {f}
@@ -864,15 +882,16 @@ theorem boundaryGraph_adj_rot {R : Set TriFace} {p p' : boundaryVertices R}
 theorem facesOf_rot (V : Set (ℤ × ℤ)) : facesOf (latticeRot '' V) = TriFace.rot '' facesOf V :=
   facesOf_image (χ := latticeRot.toEquiv) _ latticeRot_mem_vertices_rot V
 
-/-- The rotation `ρ` acts on `F(R) ⊆ ℝ²` by the linear map `(x, y) ↦ (-y, x - y)` extending
-`latticeRot`. -/
+/-- The rotation $`\rho` acts on $`F(R) \subseteq \mathbb{R}^2` by the linear map
+$`(x, y) \mapsto (-y, x - y)` extending {name}`latticeRot`. -/
 @[simp] theorem regionUnion_rot (R : Set TriFace) :
     regionUnion (TriFace.rot '' R) = (fun p : ℝ × ℝ => (-p.2, p.1 - p.2)) '' regionUnion R :=
   (regionUnion_image (χ := latticeRot.toEquiv) _ latticeRot_mem_vertices_rot
     ((-LinearMap.snd ℝ ℝ ℝ).prod (LinearMap.fst ℝ ℝ ℝ - LinearMap.snd ℝ ℝ ℝ)).toAffineMap
     (fun u => by simp)).trans (congrArg (· '' _) (funext fun p => by simp))
 
-/-- The rotation `ρ` acts on the triangle of a face by the linear map `(x, y) ↦ (-y, x - y)`. -/
+/-- The rotation $`\rho` acts on the triangle of a face by the linear map
+$`(x, y) \mapsto (-y, x - y)`. -/
 @[simp] theorem TriFace.triangle_rot (f : TriFace) :
     (TriFace.rot f).triangle = (fun p : ℝ × ℝ => (-p.2, p.1 - p.2)) '' f.triangle := by
   simpa [regionUnion_def] using regionUnion_rot {f}

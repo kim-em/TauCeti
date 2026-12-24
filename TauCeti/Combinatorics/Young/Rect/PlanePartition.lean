@@ -6,42 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Young.Rect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plane partitions in a box and rectangular semistandard tableaux
 
-A plane partition in the `a × b × c` box is a function `π : Fin a × Fin b → Fin (c + 1)` that is
+A plane partition in the $`a \times b \times c` box is a function
+$`\pi : \operatorname{Fin}(a) \times \operatorname{Fin}(b) \to \operatorname{Fin}(c + 1)` that is
 weakly decreasing in each argument, that is, antitone for the componentwise order: a stack of unit
-cubes in the box, `π (i, j)` cubes high over the square `(i, j)`. Its size `|π| = ∑ π (i, j)` is the
-number of cubes.
+cubes in the box, $`\pi (i, j)` cubes high over the square $`(i, j)`. Its size
+$`|\pi| = \sum \pi(i, j)` is the number of cubes.
 
-Turning `π` by a half turn and adding `i` to every entry of row `i` makes its rows weakly increasing
-and its columns strictly increasing. This identifies the plane partitions in the `a × b × c` box
-with the semistandard tableaux of the rectangular shape `YoungDiagram.rect a b` written in the
-alphabet `{0, …, a + c - 1}`, the entry at `(i, j)` being `π (a - 1 - i, b - 1 - j) + i`. The
-entries of the tableau of `π` add up to `|π| + ∑_((i, j) ∈ rect a b) i`, which makes the
-principal specialization of the Schur polynomial of the rectangle equal to
-`q ^ (∑_((i, j) ∈ rect a b) i)` times the generating function of the plane partitions by size.
+Turning $`\pi` by a half turn and adding $`i` to every entry of row $`i` makes its rows weakly
+increasing and its columns strictly increasing. This identifies the plane partitions in the
+$`a \times b \times c` box with the semistandard tableaux of the rectangular shape
+{forward_lean}`YoungDiagram.rect a b` written in the alphabet $`\{0, \ldots, a + c - 1\}`, the entry
+at $`(i, j)` being $`\pi (a - 1 - i, b - 1 - j) + i`. The entries of the tableau of $`\pi` add up to
+$`|\pi| + \sum_{(i, j) \in \operatorname{rect}(a, b)} i`, which makes the principal specialization
+of the Schur polynomial of the rectangle equal to
+$`q^{\sum_{(i, j) \in \operatorname{rect}(a, b)} i}` times the generating function of the plane
+partitions by size.
 
 ## Main definitions
 
-* `TauCeti.PlanePartition a b c`: the plane partitions in the `a × b × c` box.
-* `TauCeti.BoundedSSYT.planePartitionEquiv a b c`: the equivalence with
-  `TauCeti.BoundedSSYT (a + c) (YoungDiagram.rect a b)`.
+* {forward_lean}`TauCeti.PlanePartition a b c`: the plane partitions in the $`a \times b \times c`
+  box.
+* {forward_lean}`TauCeti.BoundedSSYT.planePartitionEquiv a b c`: the equivalence with
+  {forward_lean}`TauCeti.BoundedSSYT (a + c) (YoungDiagram.rect a b)`.
 
 ## Main results
 
-* `TauCeti.BoundedSSYT.planePartitionEquiv_apply_entry` and
-  `TauCeti.BoundedSSYT.val_planePartitionEquiv_symm_apply`: the entries of the tableau of a plane
-  partition, and the values of the plane partition of a tableau.
-* `TauCeti.BoundedSSYT.sum_planePartitionEquiv_entry`: the entries of the tableau of `π` add up to
-  `|π| + ∑_((i, j) ∈ rect a b) i`.
+* {forward}`TauCeti.BoundedSSYT.planePartitionEquiv_apply_entry` and
+  {forward}`TauCeti.BoundedSSYT.val_planePartitionEquiv_symm_apply`: the entries of the tableau of a
+  plane partition, and the values of the plane partition of a tableau.
+* {forward}`TauCeti.BoundedSSYT.sum_planePartitionEquiv_entry`: the entries of the tableau of $`\pi`
+  add up to $`|\pi| + \sum_{(i, j) \in \operatorname{rect}(a, b)} i`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, Examples.
-* R. P. Stanley, *Enumerative Combinatorics*, Vol. 2, Sections 7.20 and 7.21.
+* R. P. Stanley, _Enumerative Combinatorics_, Vol. 2, Sections 7.20 and 7.21.
 -/
 
 public section
@@ -50,9 +57,10 @@ open Finset
 
 namespace TauCeti
 
-/-- A **plane partition in the `a × b × c` box**: a function `Fin a × Fin b → Fin (c + 1)` that is
-weakly decreasing in each argument, that is, antitone for the componentwise order on
-`Fin a × Fin b`. Its size is the sum `∑ p, (π.val p : ℕ)` of its values. -/
+/-- A *plane partition in the $`a \times b \times c` box*: a function
+{lean}`Fin a × Fin b → Fin (c + 1)` that is weakly decreasing in each argument, that is, antitone
+for the componentwise order on {lean}`Fin a × Fin b`. Its size is the sum $`\sum_p \pi(p)` of
+its values. -/
 abbrev PlanePartition (a b c : ℕ) : Type :=
   {π : Fin a × Fin b → Fin (c + 1) // Antitone π}
 
@@ -60,7 +68,8 @@ variable {a b c : ℕ}
 
 namespace PlanePartition
 
-/-- The tableau of a plane partition: the entry at `(i, j)` is `π (a - 1 - i, b - 1 - j) + i`. -/
+/-- The tableau of a plane partition: the entry at $`(i, j)` is $`\pi (a - 1 - i, b - 1 - j) + i`.
+-/
 private def toSSYT (π : PlanePartition a b c) :
     SemistandardYoungTableau (YoungDiagram.rect a b) where
   entry i j := if h : i < a ∧ j < b then (π.val (Fin.rev ⟨i, h.1⟩, Fin.rev ⟨j, h.2⟩) : ℕ) + i else 0
@@ -83,7 +92,7 @@ private theorem toSSYT_apply (π : PlanePartition a b c) (i j : ℕ) :
       if h : i < a ∧ j < b then (π.val (Fin.rev ⟨i, h.1⟩, Fin.rev ⟨j, h.2⟩) : ℕ) + i else 0 :=
   (rfl)
 
-/-- The tableau of a plane partition, written in the alphabet `{0, …, a + c - 1}`. -/
+/-- The tableau of a plane partition, written in the alphabet $`\{0, \ldots, a + c - 1\}`. -/
 private def toBoundedSSYT (π : PlanePartition a b c) :
     BoundedSSYT (a + c) (YoungDiagram.rect a b) :=
   ⟨toSSYT π, fun i j hcell => by
@@ -97,8 +106,8 @@ private theorem toBoundedSSYT_entry (π : PlanePartition a b c) (i j : ℕ) :
       if h : i < a ∧ j < b then (π.val (Fin.rev ⟨i, h.1⟩, Fin.rev ⟨j, h.2⟩) : ℕ) + i else 0 :=
   (rfl)
 
-/-- The value at `(i, j)` of the plane partition of a tableau `T`: the entry of `T` at
-`(a - 1 - i, b - 1 - j)` minus its row index `a - 1 - i`. -/
+/-- The value at $`(i, j)` of the plane partition of a tableau {lean}`T`: the entry of {lean}`T` at
+$`(a - 1 - i, b - 1 - j)` minus its row index $`a - 1 - i`. -/
 private def ofBoundedSSYT (T : BoundedSSYT (a + c) (YoungDiagram.rect a b)) :
     PlanePartition a b c :=
   ⟨fun p => ⟨T.val p.1.rev p.2.rev - p.1.rev, by
@@ -129,10 +138,10 @@ end PlanePartition
 namespace BoundedSSYT
 
 open PlanePartition in
-/-- **Plane partitions in a box are rectangular semistandard tableaux.** The plane partitions in
-the `a × b × c` box correspond to the semistandard tableaux of shape `YoungDiagram.rect a b` in the
-alphabet `{0, …, a + c - 1}`: the tableau of `π` has entry `π (a - 1 - i, b - 1 - j) + i` at the
-cell `(i, j)`. -/
+/-- *Plane partitions in a box are rectangular semistandard tableaux.* The plane partitions in the
+$`a \times b \times c` box correspond to the semistandard tableaux of shape
+{lean}`YoungDiagram.rect a b` in the alphabet $`\{0, \ldots, a + c - 1\}`: the tableau of $`\pi` has
+entry $`\pi (a - 1 - i, b - 1 - j) + i` at the cell $`(i, j)`. -/
 def planePartitionEquiv (a b c : ℕ) :
     PlanePartition a b c ≃ BoundedSSYT (a + c) (YoungDiagram.rect a b) where
   toFun := toBoundedSSYT
@@ -151,24 +160,24 @@ def planePartitionEquiv (a b c : ℕ) :
       omega
     · exact (dite_eq_right h).trans (T.val.zeros (YoungDiagram.mem_rect.not.2 h)).symm
 
-/-- The entry of the tableau of a plane partition `π` at a cell `(i, j)` of the rectangle is
-`π (a - 1 - i, b - 1 - j) + i`. -/
+/-- The entry of the tableau of a plane partition {lean}`π` at a cell $`(i, j)` of the rectangle is
+$`\pi (a - 1 - i, b - 1 - j) + i`. -/
 @[simp]
 theorem planePartitionEquiv_apply_entry (π : PlanePartition a b c) (i : Fin a) (j : Fin b) :
     (planePartitionEquiv a b c π).val i j = (π.val (i.rev, j.rev) : ℕ) + i :=
   (PlanePartition.toBoundedSSYT_entry π i j).trans (dite_eq_left ⟨i.isLt, j.isLt⟩)
 
-/-- The value at `(i, j)` of the plane partition of a rectangular tableau `T` is the entry of `T`
-at `(a - 1 - i, b - 1 - j)` minus `a - 1 - i`. -/
+/-- The value at $`(i, j)` of the plane partition of a rectangular tableau {lean}`T` is the entry of
+{lean}`T` at $`(a - 1 - i, b - 1 - j)` minus $`a - 1 - i`. -/
 @[simp]
 theorem val_planePartitionEquiv_symm_apply (T : BoundedSSYT (a + c) (YoungDiagram.rect a b))
     (p : Fin a × Fin b) :
     (((planePartitionEquiv a b c).symm T).val p : ℕ) = T.val p.1.rev p.2.rev - p.1.rev :=
   (rfl)
 
-/-- **The entries of the tableau of a plane partition** `π` in the `a × b × c` box add up to
-`|π| + ∑_((i, j) ∈ rect a b) i`: the cell `(i, j)` carries `π (a - 1 - i, b - 1 - j) + i`, and the
-half turn permutes the cells. -/
+/-- *The entries of the tableau of a plane partition* {lean}`π` in the $`a \times b \times c` box
+add up to $`|\pi| + \sum_{(i, j) \in \operatorname{rect}(a, b)} i`: the cell $`(i, j)` carries
+$`\pi (a - 1 - i, b - 1 - j) + i`, and the half turn permutes the cells. -/
 theorem sum_planePartitionEquiv_entry (π : PlanePartition a b c) :
     ∑ x ∈ (YoungDiagram.rect a b).cells, (planePartitionEquiv a b c π).val x.1 x.2 =
       ∑ p, (π.val p : ℕ) + ∑ x ∈ (YoungDiagram.rect a b).cells, x.1 := by

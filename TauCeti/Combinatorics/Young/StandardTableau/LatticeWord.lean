@@ -10,13 +10,15 @@ import TauCeti.Combinatorics.Young.StandardTableau.Order
 public import TauCeti.Combinatorics.Young.StandardTableau.Corner.Basic
 import TauCeti.Combinatorics.Young.StandardTableau.Reading
 
+set_option doc.verso true
+
 /-!
 # Standard tableaux and lattice recording words
 
-The row word of a standard Young tableau records the row containing each label, in increasing
-order of labels. It is a lattice word: every prefix contains at least as many entries in row `i`
-as in row `i + 1`. Conversely, a lattice word with `μ.rowLen i` occurrences of each letter `i`
-determines a unique standard tableau of shape `μ`.
+The row word of a standard Young tableau records the row containing each label, in increasing order
+of labels. It is a lattice word: every prefix contains at least as many entries in row $`i` as in
+row $`i + 1`. Conversely, a lattice word with $`\operatorname{rowLen}_\mu(i)` occurrences of each
+letter $`i` determines a unique standard tableau of shape $`\mu`.
 
 This identifies the recording words of Robinson–Schensted insertion with standard recording
 tableaux. The bijection uses the existing corner restriction and extension of standard tableaux:
@@ -24,8 +26,8 @@ the final letter specifies the corner occupied by the largest label.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Section 4.1.
-* B. E. Sagan, *The Symmetric Group*, second edition, Springer GTM 203 (2001), Section 3.1.
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Section 4.1.
+* B. E. Sagan, _The Symmetric Group_, second edition, Springer GTM 203 (2001), Section 3.1.
 -/
 
 public section
@@ -36,7 +38,7 @@ open List YoungTableau
 
 variable {μ : YoungDiagram} {c : ℕ × ℕ}
 
-/-- The rows containing the labels `0, …, μ.card - 1`, in that order. -/
+/-- The rows containing the labels $`0, \ldots,` {lean}`μ.card - 1`, in that order. -/
 def rowWord (T : StandardYoungTableau μ) : List ℕ :=
   List.ofFn (rowIndex T.toTableau)
 
@@ -143,7 +145,7 @@ theorem exists_rowWord_eq_iff (r : List ℕ) :
       obtain ⟨T, hT⟩ := ih hr' hshape'
       exact ⟨extend hc T, by rw [rowWord_extend, hT]⟩
 
-/-- Standard tableaux of shape `μ` correspond to lattice words containing each row index
+/-- Standard tableaux of shape {lean}`μ` correspond to lattice words containing each row index
 exactly as many times as that row has cells. -/
 noncomputable def latticeWordEquiv (μ : YoungDiagram) :
     StandardYoungTableau μ ≃ {r : List ℕ // r.IsLatticeWord ∧ ∀ i, r.count i = μ.rowLen i} :=

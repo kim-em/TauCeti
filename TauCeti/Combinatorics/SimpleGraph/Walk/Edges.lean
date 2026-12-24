@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leaving a walk along an unused edge
 
-If a walk `q` starts at a vertex of a walk `p` and uses an edge that `p` does not use, then `q`
-leaves the edges of `p` somewhere: some vertex of `p` has an edge of the graph at it that is not
-an edge of `p` (`SimpleGraph.Walk.exists_adj_notMem_edges`). This is the step that finds an unused
-edge at a vertex of a trail when a trail is lengthened edge by edge, as in the proof of Euler's
-theorem.
+If a walk $`q` starts at a vertex of a walk $`p` and uses an edge that $`p` does not use, then $`q`
+leaves the edges of $`p` somewhere: some vertex of $`p` has an edge of the graph at it that is not
+an edge of $`p` ({forward}`SimpleGraph.Walk.exists_adj_notMem_edges`). This is the step that finds
+an unused edge at a vertex of a trail when a trail is lengthened edge by edge, as in the proof of
+Euler's theorem.
 -/
 
 public section
@@ -23,8 +26,9 @@ namespace SimpleGraph.Walk
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- A walk that starts at a vertex of `p` and uses an edge outside `p` leaves the edges of `p`:
-some vertex of `p` has an edge of `G` at it that is not an edge of `p`. -/
+/-- A walk that starts at a vertex of {lean}`p` and uses an edge outside {lean}`p` leaves the edges
+of {lean}`p`: some vertex of {lean}`p` has an edge of {lean}`G` at it that is not an edge of
+{lean}`p`. -/
 theorem exists_adj_notMem_edges {u v : V} (p : G.Walk u v) {a b : V}
     (q : G.Walk a b) (ha : a ∈ p.support) (hq : ∃ e ∈ q.edges, e ∉ p.edges) :
     ∃ x ∈ p.support, ∃ y, G.Adj x y ∧ s(x, y) ∉ p.edges := by

@@ -11,34 +11,41 @@ public import TauCeti.Computability.AlgebraicCircuit.Valiant
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.LinearAlgebra.Matrix.Permanent.Ryser
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The permanent family is in VNP
 
-The `n`-th member of the permanent family `TauCeti.permFamily R` is the permanent of the generic
-`n × n` matrix, whose entry in row `i` and column `j` is the variable `finProdFinEquiv (i, j)`,
-of value `n * i + j`, among `n * n` variables. Over every commutative ring this family is in
-Valiant's class `VNP R` (`TauCeti.permFamily_mem_VNP`).
+The $`n`-th member of the permanent family {forward}`TauCeti.permFamily` over $`R` is the permanent
+of the generic $`n \times n` matrix, whose entry in row $`i` and column $`j` is the variable
+{forward_lean}`finProdFinEquiv (i, j)`, of value $`n \cdot i + j`, among $`n \cdot n` variables.
+Over every commutative ring this family is in Valiant's class {name}`TauCeti.VNP` over $`R`
+({forward}`TauCeti.permFamily_mem_VNP`).
 
-The witness in `VP R` comes from Ryser's formula `Matrix.permanent_eq_sum_powerset`. Add `n`
-variables `e_j` to the variables `x_ij` of the generic matrix and take
-`g = ∏_j (2 e_j - 1) · ∏_i ∑_j e_j x_ij`. Setting the `e_j` with `j ∈ S` to `1` and the others to
-`0` turns `g` into `(-1) ^ (n - |S|) ∏_i ∑_{j ∈ S} x_ij`, so the subset sum of `g` over the `e_j`
-is the right side of Ryser's formula, the permanent. The polynomial `g` has `n² + n` variables,
-total degree at most `3 n`, and a circuit with at most `4 (n + 1) ^ 2` gates (counted with
-`Finset.computes_sum` and `Finset.computes_prod`), so the bound `4 (X + 1) ^ 2`
-witnesses it in `VP R`.
+The witness in {name}`TauCeti.VP` over $`R` comes from Ryser's formula
+{name}`Matrix.permanent_eq_sum_powerset`. Add $`n` variables $`e_j` to the variables $`x_{ij}` of
+the generic matrix and take $`g = \prod_j (2 e_j - 1) \cdot \prod_i \sum_j e_j x_{ij}`. Setting the
+$`e_j` with $`j \in S` to $`1` and the others to $`0` turns $`g` into
+$`(-1)^{n - |S|} \prod_i \sum_{j \in S} x_{ij}`, so the subset sum of $`g` over the $`e_j` is the
+right side of Ryser's formula, the permanent. The polynomial $`g` has $`n^2 + n` variables, total
+degree at most $`3 n`, and a circuit with at most $`4 (n + 1)^2` gates (counted with
+{name}`Finset.computes_sum` and {name}`Finset.computes_prod`), so the bound $`4 (X + 1)^2` witnesses
+it in {name}`TauCeti.VP` over $`R`.
 
 ## Main declarations
 
-* `TauCeti.permFamily`: the permanents of the generic square matrices, as a family of polynomials.
-* `TauCeti.permFamily_mem_VNP`: over a commutative ring, the permanent family is in `VNP R`.
+* {forward}`TauCeti.permFamily`: the permanents of the generic square matrices, as a family of
+  polynomials.
+* {forward}`TauCeti.permFamily_mem_VNP`: over a commutative ring, the permanent family is in
+  {name}`TauCeti.VNP` over $`R`.
 
 ## References
 
-* P. Bürgisser, *Completeness classes in algebraic complexity theory*, arXiv:2406.06217v1
+* P. Bürgisser, _Completeness classes in algebraic complexity theory_, arXiv:2406.06217v1
   (2024), p. 12, deduces the membership from Valiant's criterion over a field.
-* R. Saptharishi, *A survey of lower bounds in arithmetic circuit complexity*, version 9.0.3,
+* R. Saptharishi, _A survey of lower bounds in arithmetic circuit complexity_, version 9.0.3,
   Cor. 3.4, p. 28.
 -/
 
@@ -52,9 +59,10 @@ namespace TauCeti
 
 universe v
 
-/-- The family of the permanents of the generic square matrices: the `n`-th member is the
-permanent of the generic `n × n` matrix, with its entry in row `i` and column `j` renamed to the
-variable `finProdFinEquiv (i, j)`, of value `n * i + j`, among `n * n` variables. -/
+/-- The family of the permanents of the generic square matrices: the $`n`-th member is the permanent
+of the generic $`n \times n` matrix, with its entry in row $`i` and column $`j` renamed to the
+variable {forward_lean}`finProdFinEquiv (i, j)`, of value $`n \cdot i + j`, among $`n \cdot n`
+variables. -/
 @[expose]
 def permFamily (R : Type v) [CommSemiring R] : PolyFamily R where
   nvars n := n * n
@@ -80,14 +88,14 @@ section CommRing
 
 variable {R : Type v} [CommRing R]
 
-/-- Ryser's witness `∏_j (2 e_j - 1) · ∏_i ∑_j e_j x_ij` in the variables `x_ij`, the first
-`n * n`, and `e_j`, the last `n`. -/
+/-- Ryser's witness $`\prod_j (2 e_j - 1) \cdot \prod_i \sum_j e_j x_{ij}` in the variables
+$`x_{ij}`, the first $`n \cdot n`, and $`e_j`, the last {lean}`n`. -/
 private def ryserWitness (n : ℕ) : MvPolynomial (Fin (n * n + n)) R :=
   (∏ j : Fin n, (C 2 * X (Fin.natAdd (n * n) j) + C (-1))) *
     ∏ i : Fin n, ∑ j : Fin n,
       X (Fin.natAdd (n * n) j) * X (Fin.castAdd n (finProdFinEquiv (i, j)))
 
-/-- The subset sum of Ryser's witness over the variables `e_j` is the permanent of the generic
+/-- The subset sum of Ryser's witness over the variables $`e_j` is the permanent of the generic
 matrix. -/
 private theorem subsetSum_ryserWitness (n : ℕ) :
     subsetSum (ryserWitness (R := R) n) =
@@ -109,7 +117,7 @@ private theorem subsetSum_ryserWitness (n : ℕ) :
   congr 1
   simp [Finset.prod_ite, Finset.filter_not, Finset.card_univ_sdiff]
 
-/-- Ryser's witness is computed with `4 * (n + 1) ^ 2` gates. -/
+/-- Ryser's witness is computed with $`4 \cdot (n + 1)^2` gates. -/
 private theorem computes_ryserWitness (n : ℕ) :
     Computes (ryserWitness (R := R) n) (4 * (n + 1) ^ 2) := by
   have hsign := (Finset.univ : Finset (Fin n)).computes_prod (t := fun _ ↦ 5)
@@ -123,7 +131,7 @@ private theorem computes_ryserWitness (n : ℕ) :
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
   nlinarith
 
-/-- Ryser's witness has total degree at most `3 * n`. -/
+/-- Ryser's witness has total degree at most $`3 \cdot n`. -/
 private theorem totalDegree_ryserWitness_le (n : ℕ) :
     (ryserWitness (R := R) n).totalDegree ≤ 3 * n := by
   have hsign : (∏ j : Fin n, (C 2 * X (Fin.natAdd (n * n) j) + C (-1) :
@@ -143,8 +151,8 @@ private theorem totalDegree_ryserWitness_le (n : ℕ) :
     exact (totalDegree_mul _ _).trans (add_le_add (totalDegree_X_le _) (totalDegree_X_le _))
   exact (totalDegree_mul _ _).trans ((add_le_add hsign hrows).trans_eq (by ring))
 
-/-- **The permanent is in VNP**: over every commutative ring, the family of the permanents of
-the generic `n × n` matrices is in Valiant's class `VNP R`. -/
+/-- *The permanent is in VNP*: over every commutative ring, the family of the permanents of
+the generic $`n \times n` matrices is in Valiant's class {lean}`VNP R`. -/
 theorem permFamily_mem_VNP : permFamily R ∈ VNP R := by
   let w : PolyFamily R := ⟨fun n ↦ n * n + n, ryserWitness⟩
   refine mem_VNP_iff.mpr ⟨w, mem_VP_iff.mpr ⟨4 * (Polynomial.X + 1) ^ 2, fun n ↦ ?_⟩,

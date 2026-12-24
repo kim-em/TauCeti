@@ -10,6 +10,8 @@ import TauCeti.Data.List.Commutation
 import TauCeti.Data.List.Rotate
 import Mathlib.Data.Fintype.Lattice
 
+set_option doc.verso true
+
 /-!
 # Primitive necklaces and Lyndon words
 
@@ -23,7 +25,7 @@ a second notion of primitivity. In particular, the empty word is not primitive.
 
 ## References
 
-* Darij Grinberg and Victor Reiner, *Hopf Algebras in Combinatorics*,
+* Darij Grinberg and Victor Reiner, _Hopf Algebras in Combinatorics_,
   arXiv:1409.8356v7, Theorem 6.1.20 and Exercise 6.1.34(c), (e).
 -/
 

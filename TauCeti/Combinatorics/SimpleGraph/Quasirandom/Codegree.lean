@@ -11,36 +11,41 @@ import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Algebra.BigOperators.Finset.WeightedCauchySchwarz
 import TauCeti.Combinatorics.SimpleGraph.Codegree
 import TauCeti.Combinatorics.SimpleGraph.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 4-cycle, codegrees and discrepancy
 
-For a finite graph `G` on `n` vertices and a density `p ∈ [0, 1]`, this file proves two of the
+For a finite graph $`G` on $`n` vertices and a density $`p \in [0, 1]`, this file proves two of the
 implications between the quasirandom properties of Chung, Graham and Wilson, with explicit
 tolerances, at every density and with no regularity assumption. Both use the standing edge-density
-hypothesis `p - δ ≤ t(K₂, G)`, where `t(K₂, G) = homDensityFin ⊤ G = 2|E| / n²`.
+hypothesis $`p - \delta \le t(K_2, G)`, where $`t(K_2, G)` =
+{name}`TauCeti.DenseGraphLimits.homDensityFin` of $`\top` and $`G`, that is $`2|E| / n^2`.
 
 ## Main results
 
-* `SimpleGraph.isCodeg_of_cycleGraph_four` (C4 implies CODEG): if `p - δ ≤ t(K₂, G)` and the
-  `4`-cycle homomorphism density satisfies `t(C₄, G) ≤ p⁴ + δ`, then `G` satisfies CODEG with
-  tolerance `√(5δ)`.
-* `SimpleGraph.isDisc_of_isCodeg` (CODEG implies DISC): if `p - δ ≤ t(K₂, G)` and `G` satisfies
-  CODEG with tolerance `δ`, then `G` satisfies DISC with tolerance `√(δ + 2√(3δ))`.
+* {forward}`SimpleGraph.isCodeg_of_cycleGraph_four` (C4 implies CODEG): if
+  $`p - \delta \le t(K_2, G)` and the $`4`-cycle homomorphism density satisfies
+  $`t(C_4, G) \le p^4 + \delta`, then $`G` satisfies CODEG with tolerance $`\sqrt{5\delta}`.
+* {forward}`SimpleGraph.isDisc_of_isCodeg` (CODEG implies DISC): if $`p - \delta \le t(K_2, G)` and
+  $`G` satisfies CODEG with tolerance $`\delta`, then $`G` satisfies DISC with tolerance
+  $`\sqrt{\delta + 2\sqrt{3\delta}}`.
 
-The proofs follow Zhao: the codegree sums `∑ codeg(u, v) = ∑ (deg x)²` and
-`∑ codeg(u, v)² = hom(C₄, G)` turn the hypotheses into a bound on the sum of the squared codegree
-deviations, then Cauchy–Schwarz bounds the sum of the absolute deviations; for DISC the same
-argument is applied to the degrees and to the numbers of neighbours in a vertex set `Y`. On the
-empty vertex type both conclusions hold for every tolerance, since both sides vanish; on a
-nonempty vertex type the hypotheses of either implication force `δ ≥ 0`, so the junk value `0` of
-`Real.sqrt` at a negative number never enters.
+The proofs follow Zhao: the codegree sums $`\sum \operatorname{codeg}(u, v) = \sum (\deg x)^2` and
+$`\sum \operatorname{codeg}(u, v)^2 = \operatorname{hom}(C_4, G)` turn the hypotheses into a bound
+on the sum of the squared codegree deviations, then Cauchy–Schwarz bounds the sum of the absolute
+deviations; for DISC the same argument is applied to the degrees and to the numbers of neighbours in
+a vertex set $`Y`. On the empty vertex type both conclusions hold for every tolerance, since both
+sides vanish; on a nonempty vertex type the hypotheses of either implication force $`\delta \ge 0`,
+so the junk value $`0` of {name}`Real.sqrt` at a negative number never enters.
 
 ## References
 
-* F. R. K. Chung, R. L. Graham and R. M. Wilson, *Quasi-random graphs*, Combinatorica **9**
+* F. R. K. Chung, R. L. Graham and R. M. Wilson, _Quasi-random graphs_, Combinatorica *9*
   (1989), 345–362.
-* Y. Zhao, *Graph Theory and Additive Combinatorics: Exploring Structure and Randomness*,
+* Y. Zhao, _Graph Theory and Additive Combinatorics: Exploring Structure and Randomness_,
   Cambridge University Press, 2023, Theorem 3.1.1 and its proof, pp. 96–97.
 -/
 
@@ -60,8 +65,9 @@ private theorem sum_sum_card_inter_neighborFinset_real :
       ∑ x, (G.degree x : ℝ) ^ 2 := by
   exact_mod_cast G.sum_sum_card_inter_neighborFinset
 
-/-- The arithmetic core of C4 implies CODEG: for `p ∈ [0, 1]`, `p - δ ≤ t` and `δ ≥ 0`,
-`2 p⁴ + δ - 2 p² t² ≤ 5 δ`, while for `δ < 0` the left side is negative. -/
+/-- The arithmetic core of C4 implies CODEG: for $`p \in [0, 1]`, $`p - \delta \le t` and
+$`\delta \ge 0`, $`2 p^4 + \delta - 2 p^2 t^2 \le 5 \delta`, while for $`\delta < 0` the left side
+is negative. -/
 private theorem codeg_bound_aux {p t δ : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 1) (h₂ : p - δ ≤ t) :
     (0 ≤ δ → 2 * p ^ 4 + δ - 2 * p ^ 2 * t ^ 2 ≤ 5 * δ) ∧
       (δ < 0 → 2 * p ^ 4 + δ - 2 * p ^ 2 * t ^ 2 < 0) := by
@@ -77,8 +83,8 @@ private theorem codeg_bound_aux {p t δ : ℝ} (hp₀ : 0 ≤ p) (hp₁ : p ≤ 
     nlinarith [mul_le_mul_of_nonneg_left ht2 hp2, mul_nonneg hp2 (sq_nonneg δ),
       mul_nonneg hp2 (mul_nonneg hp₀ (neg_nonneg.2 hδ.le))]
 
-/-- The sum of the squared codegree deviations `∑ (codeg(u, v) - p² n)²` in terms of the
-`4`-cycle density, the squared degrees and `p`. -/
+/-- The sum of the squared codegree deviations $`\sum (\operatorname{codeg}(u, v) - p^2 n)^2` in
+terms of the $`4`-cycle density, the squared degrees and {lean}`p`. -/
 private theorem sum_sum_sq_codeg_sub_eq :
     ∑ u, ∑ v, ((#(G.neighborFinset u ∩ G.neighborFinset v) : ℝ) - (p : ℝ) ^ 2 * Fintype.card V)
       ^ 2 = homDensityFin (cycleGraph 4) G * (Fintype.card V : ℝ) ^ 4 -
@@ -97,7 +103,7 @@ private theorem sum_sum_sq_codeg_sub_eq :
   ring
 
 /-- Under the hypotheses of C4 implies CODEG, the sum of the squared codegree deviations is at
-most `5 δ n⁴`. -/
+most $`5 \delta n^4`. -/
 private theorem sum_sum_sq_codeg_sub_le
     (h₂ : (p : ℝ) - δ ≤ homDensityFin (⊤ : SimpleGraph (Fin 2)) G)
     (h₄ : homDensityFin (cycleGraph 4) G ≤ (p : ℝ) ^ 4 + δ) :
@@ -124,10 +130,11 @@ private theorem sum_sum_sq_codeg_sub_le
   · exact absurd (hQ.trans_lt (mul_neg_of_pos_of_neg (pow_pos hn 4) (hneg hδ)))
       (sum_nonneg fun _ _ ↦ sum_nonneg fun _ _ ↦ sq_nonneg _).not_gt
 
-/-- **C4 implies CODEG.** If the edge density satisfies `p - δ ≤ t(K₂, G)` and the `4`-cycle
-homomorphism density satisfies `t(C₄, G) ≤ p⁴ + δ`, then `G` satisfies CODEG with tolerance
-`√(5δ)`: `∑ u, ∑ v, |codeg(u, v) - p² n| ≤ √(5δ) n³`. For `δ < 0` the hypotheses force the vertex
-type to be empty. -/
+/-- *C4 implies CODEG.* If the edge density satisfies $`p - \delta \le t(K_2, G)` and the $`4`-cycle
+homomorphism density satisfies $`t(C_4, G) \le p^4 + \delta`, then {lean}`G` satisfies CODEG with
+tolerance $`\sqrt{5\delta}`:
+$`\sum_u \sum_v |\operatorname{codeg}(u, v) - p^2 n| \le \sqrt{5\delta} n^3`. For $`\delta < 0` the
+hypotheses force the vertex type to be empty. -/
 theorem isCodeg_of_cycleGraph_four (G : SimpleGraph V) [DecidableRel G.Adj] {p : I} {δ : ℝ}
     (h₂ : (p : ℝ) - δ ≤ homDensityFin (⊤ : SimpleGraph (Fin 2)) G)
     (h₄ : homDensityFin (cycleGraph 4) G ≤ (p : ℝ) ^ 4 + δ) :
@@ -147,8 +154,8 @@ theorem isCodeg_of_cycleGraph_four (G : SimpleGraph V) [DecidableRel G.Adj] {p :
   rw [isCodeg_iff]
   linarith
 
-/-- Under CODEG with tolerance `δ`, the codegrees over the ordered pairs of a vertex set `s` sum to
-at most `|s|² p² n + δ n³`. -/
+/-- Under CODEG with tolerance {lean}`δ`, the codegrees over the ordered pairs of a vertex set
+{lean}`s` sum to at most $`|s|^2 p^2 n + \delta n^3`. -/
 private theorem IsCodeg.sum_sum_le (h : G.IsCodeg p δ) (s : Finset V) :
     ∑ u ∈ s, ∑ v ∈ s, (#(G.neighborFinset u ∩ G.neighborFinset v) : ℝ) ≤
       #s ^ 2 * ((p : ℝ) ^ 2 * Fintype.card V) + δ * (Fintype.card V : ℝ) ^ 3 := by
@@ -168,8 +175,9 @@ private theorem IsCodeg.sum_sum_le (h : G.IsCodeg p δ) (s : Finset V) :
         gcongr
         exact (isCodeg_iff).1 h
 
-/-- Under CODEG with tolerance `δ` and the edge-density hypothesis `p - δ ≤ t(K₂, G)`, the degrees
-deviate from `p n` by at most `√(3δ) n²` in total. -/
+/-- Under CODEG with tolerance {lean}`δ` and the edge-density hypothesis
+$`p - \delta \le t(K_2, G)`, the degrees deviate from $`p n` by at most $`\sqrt{3\delta} n^2` in
+total. -/
 private theorem IsCodeg.sum_abs_degree_sub_le
     (h₂ : (p : ℝ) - δ ≤ homDensityFin (⊤ : SimpleGraph (Fin 2)) G) (h : G.IsCodeg p δ) :
     ∑ u, |(G.degree u : ℝ) - p * Fintype.card V| ≤ √(3 * δ) * (Fintype.card V : ℝ) ^ 2 := by
@@ -198,8 +206,9 @@ private theorem IsCodeg.sum_abs_degree_sub_le
   rw [card_univ, Real.sqrt_mul' _ (by positivity), Real.sqrt_sq hn.le] at this
   linarith
 
-/-- Under CODEG with tolerance `δ` and the edge-density hypothesis, the numbers of neighbours in a
-vertex set `Y` deviate from `p |Y|` with sum of squares at most `(δ + 2√(3δ)) n³`. -/
+/-- Under CODEG with tolerance {lean}`δ` and the edge-density hypothesis, the numbers of neighbours
+in a vertex set {lean}`Y` deviate from $`p |Y|` with sum of squares at most
+$`(\delta + 2\sqrt{3\delta}) n^3`. -/
 private theorem IsCodeg.sum_sq_card_filter_adj_sub_le
     (h₂ : (p : ℝ) - δ ≤ homDensityFin (⊤ : SimpleGraph (Fin 2)) G) (h : G.IsCodeg p δ)
     (Y : Finset V) :
@@ -235,9 +244,11 @@ private theorem IsCodeg.sum_sq_card_filter_adj_sub_le
     ← sum_mul, ← mul_sum]
   nlinarith [mul_le_mul_of_nonneg_left hsum hpY0, mul_le_mul_of_nonneg_right hpY hr]
 
-/-- **CODEG implies DISC.** If the edge density satisfies `p - δ ≤ t(K₂, G)` and `G` satisfies
-CODEG with tolerance `δ`, then `G` satisfies DISC with tolerance `√(δ + 2√(3δ))`: for all finsets
-`X`, `Y`, `|e(X, Y) - p |X| |Y|| ≤ √(δ + 2√(3δ)) n²`. -/
+/-- *CODEG implies DISC.* If the edge density satisfies $`p - \delta \le t(K_2, G)` and {lean}`G`
+satisfies CODEG with tolerance {lean}`δ`, then {lean}`G` satisfies DISC with tolerance
+$`\sqrt{\delta + 2\sqrt{3\delta}}`: for all finsets {lean}`X`, {lean}`Y`,
+$`|e(X, Y) - p |X| |Y|| \le \sqrt{\delta + 2\sqrt{3\delta}} n^2`.
+-/
 theorem isDisc_of_isCodeg (G : SimpleGraph V) [DecidableRel G.Adj] {p : I} {δ : ℝ}
     (h₂ : (p : ℝ) - δ ≤ homDensityFin (⊤ : SimpleGraph (Fin 2)) G) (h : G.IsCodeg p δ) :
     G.IsDisc p (√(δ + 2 * √(3 * δ))) := by

@@ -9,6 +9,9 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Basic.Finite.Sum
 public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced planar rooted trees
@@ -19,21 +22,22 @@ leaves carry the inclusion, internal vertices carry operations of arity at least
 internal edges carry the homotopy, and the root carries the projection. The unary differential
 belongs to the contraction, not to a vertex of the tree.
 
-`ReducedPlanarTree.Arity n` is finite. The proof uses the strict decrease in the number of
-leaves when passing to a child, and the bound on the valence of the root. Thus fixed-arity
-sums over these trees need neither a convergence hypothesis nor a bound on vertex valences
-chosen separately. The number of internal vertices is at most the number of leaves minus one.
+{forward_lean (ns := TauCeti.ReducedPlanarTree)}`ReducedPlanarTree.Arity n` is finite. The proof
+uses the strict decrease in the number of leaves when passing to a child, and the bound on the
+valence of the root. Thus fixed-arity sums over these trees need neither a convergence hypothesis
+nor a bound on vertex valences chosen separately. The number of internal vertices is at most the
+number of leaves minus one.
 
-The tree shapes follow the transfer convention of Loday--Vallette, *Algebraic Operads*,
-Chapter 10, and Merkulov, *Strongly homotopy algebras of a Kähler manifold*.
+The tree shapes follow the transfer convention of Loday--Vallette, _Algebraic Operads_,
+Chapter 10, and Merkulov, _Strongly homotopy algebras of a Kähler manifold_.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A planar rooted tree with no unary vertices. The `n + 2` children of a vertex are
-ordered by `Fin (n + 2)`, so distinct planar bracketings remain distinct trees. -/
+/-- A planar rooted tree with no unary vertices. The $`n + 2` children of a vertex are
+ordered by {forward_lean}`Fin (n + 2)`, so distinct planar bracketings remain distinct trees. -/
 inductive ReducedPlanarTree : Type
   | leaf : ReducedPlanarTree
   | node (n : ℕ) (children : Fin (n + 2) → ReducedPlanarTree) : ReducedPlanarTree
@@ -108,7 +112,7 @@ theorem numLeaves_eq_one_iff (t : ReducedPlanarTree) : t.numLeaves = 1 ↔ t = l
     simp only [reduceCtorEq, iff_false]
     omega
 
-/-- The corolla with `n + 2` inputs, consisting of a single internal vertex. -/
+/-- The corolla with $`n + 2` inputs, consisting of a single internal vertex. -/
 def corolla (n : ℕ) : ReducedPlanarTree := node n (fun _ ↦ leaf)
 
 /-- A corolla has a single root whose children are all leaves. -/
@@ -177,7 +181,7 @@ instance finite_numLeaves_le (n : ℕ) : Finite {t : ReducedPlanarTree // t.numL
     have := ih
     exact Finite.of_injective (rootCode n) (rootCode_injective n)
 
-/-- The finite type of planar transfer-tree shapes with exactly `n` ordered input leaves. -/
+/-- The finite type of planar transfer-tree shapes with exactly {lean}`n` ordered input leaves. -/
 abbrev Arity (n : ℕ) := {t : ReducedPlanarTree // t.numLeaves = n}
 
 instance (n : ℕ) : Finite (Arity n) :=

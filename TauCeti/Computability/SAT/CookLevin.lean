@@ -9,6 +9,8 @@ public import TauCeti.Computability.ComplexityClasses
 public import TauCeti.Computability.SAT.Certificate
 public import TauCeti.Computability.SAT.TableauReduction
 
+set_option doc.verso true
+
 /-!
 # The Cook–Levin theorem
 
@@ -16,7 +18,7 @@ The verifier tableau gives a polynomial-time reduction from every binary languag
 CNF satisfiability. Together with the SAT certificate verifier, this proves NP-completeness.
 
 The reduction follows the bounded verifier tableau in Arora and Barak,
-*Computational Complexity: A Modern Approach* (2007 web draft), Theorem 2.10(1) and Lemma 2.12.
+_Computational Complexity: A Modern Approach_ (2007 web draft), Theorem 2.10(1) and Lemma 2.12.
 Here the tableau records Mathlib TM2 stacks and their finite local transitions. The SAT verifier
 reads binary variable names directly and lists the true variables in its certificate.
 -/

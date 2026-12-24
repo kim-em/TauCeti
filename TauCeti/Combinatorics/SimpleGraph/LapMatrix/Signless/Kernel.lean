@@ -11,33 +11,38 @@ public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Signless.Basic
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Components
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nullity of the signless Laplacian
 
-The kernel of the signless Laplacian `Q = D + A` of a finite graph consists of the functions
+The kernel of the signless Laplacian $`Q = D + A` of a finite graph consists of the functions
 whose values add to zero along every edge. Such a function vanishes on every connected component
 that is not bipartite, and on a bipartite component it is determined by its value at one vertex.
-Hence the nullity of `Q` is the number of bipartite connected components, isolated vertices
+Hence the nullity of $`Q` is the number of bipartite connected components, isolated vertices
 included.
 
 ## Main results
 
-* `SimpleGraph.finrank_ker_signlessLapMatrix`: over a linearly and strictly ordered commutative
-  ring, the kernel of the signless Laplacian has `finrank` equal to the number of bipartite
-  connected components.
+* {forward}`SimpleGraph.finrank_ker_signlessLapMatrix`: over a linearly and strictly ordered
+  commutative ring, the kernel of the signless Laplacian has {name}`Module.finrank` equal to the
+  number of bipartite connected components.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Proposition 1.3.9, p. 7.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   London Mathematical Society Student Texts 75, Cambridge University Press, 2010, Theorem 7.8.1
   and Corollary 7.8.2, p. 217.
 
-The proof is adapted from `ASGT/GraphSpectra/SpectralTheory.lean`
-(`finrank_ker_signlessLapMatrix`) in B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>).
+The proof is adapted from
+[ASGT/GraphSpectra/SpectralTheory.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/GraphSpectra/SpectralTheory.lean)
+({forward (full := SimpleGraph.finrank_ker_signlessLapMatrix)}`finrank_ker_signlessLapMatrix`) in B.
+Braams, [lean-ASGT](https://github.com/bjbraams/lean-ASGT)
+({url}`https://github.com/bjbraams/lean-ASGT`).
 -/
 
 public section
@@ -48,8 +53,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **The nullity of the signless Laplacian.** Over a linearly and strictly ordered commutative
-ring `R`, the rank of the kernel of the signless Laplacian `Q` of a finite graph is the number of
+/-- *The nullity of the signless Laplacian.* Over a linearly and strictly ordered commutative ring
+{lean}`R`, the rank of the kernel of the signless Laplacian $`Q` of a finite graph is the number of
 connected components that are bipartite, isolated vertices included. -/
 theorem finrank_ker_signlessLapMatrix (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] :

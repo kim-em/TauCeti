@@ -17,65 +17,74 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 import TauCeti.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sorted Laplacian eigenvalues of a finite simple graph
 
-For a finite simple graph `G` on `n` vertices, `SimpleGraph.lapEigenvalues G : Fin n → ℝ` lists
-the eigenvalues of the Laplacian `G.lapMatrix ℝ`, with multiplicity, in nonincreasing order:
-index `0` carries the largest eigenvalue `ν₁` and index `n - 1` the smallest `νₙ`. They are
-Mathlib's `Matrix.IsHermitian.eigenvalues₀` of the Laplacian. Their sum is twice the number of
-edges (`SimpleGraph.sum_lapEigenvalues`), by `SimpleGraph.trace_lapMatrix_eq_twice_card_edges` and
-`Matrix.IsHermitian.sum_eigenvalues₀_eq_re_trace` and
-`SimpleGraph.sum_degrees_eq_twice_card_edges`. Eigenvalue counts below a threshold agree
-with the spectrum-multiset count
-(`SimpleGraph.card_filter_lapEigenvalues_lt_eq_card_filter_lapSpectrum`),
-and the at-or-above and below counts partition the vertex count
-(`SimpleGraph.card_filter_lapEigenvalues_ge_add_lt`).
+For a finite simple graph $`G` on $`n` vertices, {forward}`SimpleGraph.lapEigenvalues` applied to
+$`G`, a function $`\operatorname{Fin}(n) \to \mathbb{R}`, lists the eigenvalues of the Laplacian
+$`\operatorname{lapMatrix}(G, \mathbb{R})`, with multiplicity, in nonincreasing order:
+index $`0` carries the largest eigenvalue $`\nu_1` and index $`n - 1` the smallest $`\nu_n`.
+They are Mathlib's {name}`Matrix.IsHermitian.eigenvalues₀` of the Laplacian.
+Their sum is twice the number of edges ({forward}`SimpleGraph.sum_lapEigenvalues`), by
+{name}`SimpleGraph.trace_lapMatrix_eq_twice_card_edges` and
+{name}`Matrix.IsHermitian.sum_eigenvalues₀_eq_re_trace` and
+{name}`SimpleGraph.sum_degrees_eq_twice_card_edges`. Eigenvalue counts below a threshold agree with
+the spectrum-multiset count
+({forward}`SimpleGraph.card_filter_lapEigenvalues_lt_eq_card_filter_lapSpectrum`), and the
+at-or-above and below counts partition the vertex count
+({forward}`SimpleGraph.card_filter_lapEigenvalues_ge_add_lt`).
 
-The Laplacian is positive semidefinite, so all its eigenvalues are nonnegative. Its kernel has
-one dimension for every connected component, so its rank is `n` minus the number `c` of
-components (`SimpleGraph.rank_lapMatrix_add_card_connectedComponent`), and at most the number of
-edges (`SimpleGraph.rank_lapMatrix_le_card_edgeFinset`). The positive eigenvalues
-of a positive-semidefinite matrix are the first `rank` entries of the sorted list, so the
-eigenvalue at index `i` vanishes exactly when `n ≤ i + c`
-(`SimpleGraph.lapEigenvalues_eq_zero_iff`), and the eigenvalue `0` occurs exactly `c` times
-(`SimpleGraph.card_lapEigenvalues_eq_zero`). In particular the smallest eigenvalue is `0`.
+The Laplacian is positive semidefinite, so all its eigenvalues are nonnegative. Its kernel has one
+dimension for every connected component, so its rank is $`n` minus the number $`c` of components
+({forward}`SimpleGraph.rank_lapMatrix_add_card_connectedComponent`), and at most the number of edges
+({forward}`SimpleGraph.rank_lapMatrix_le_card_edgeFinset`). The positive eigenvalues of a
+positive-semidefinite matrix are the first $`\operatorname{rank}` entries of the sorted list, so the
+eigenvalue at index $`i` vanishes exactly when $`n \le i + c`
+({forward}`SimpleGraph.lapEigenvalues_eq_zero_iff`), and the eigenvalue $`0` occurs exactly $`c`
+times ({forward}`SimpleGraph.card_lapEigenvalues_eq_zero`). In particular the smallest eigenvalue is
+$`0`.
 
-The largest eigenvalue `SimpleGraph.largestLapEigenvalue` is the entry at index `0` on a nonempty
-vertex type, and the prefix sum of length one (`SimpleGraph.prefixSum_one_lapEigenvalues`); it
-bounds the quadratic form, `xᵀLx ≤ ν₁ · xᵀx` (`SimpleGraph.dotProduct_mulVec_lapMatrix_le`). The
-algebraic connectivity `SimpleGraph.algebraicConnectivity` is the second smallest eigenvalue
-`νₙ₋₁`, at index `n - 2`, and `0` by convention when `n ≤ 1`; for `n ≥ 2` it is positive exactly
-when the graph is connected (`SimpleGraph.algebraicConnectivity_pos_iff_connected`). If `c` is a
-Laplacian eigenvalue and exactly `j` eigenvalues lie below it, then `c` is the eigenvalue at index
-`n - 1 - j` (`SimpleGraph.lapEigenvalues_eq_of_mem_lapSpectrum_of_card_filter_lt`); at
-`j = 1` this gives `a(G) = c`
-(`SimpleGraph.algebraicConnectivity_eq_of_mem_lapSpectrum_of_card_filter_lt_eq_one`).
+The largest eigenvalue {forward}`SimpleGraph.largestLapEigenvalue` is the entry at index $`0` on a
+nonempty vertex type, and the prefix sum of length one
+({forward}`SimpleGraph.prefixSum_one_lapEigenvalues`); it bounds the quadratic form,
+$`x^T L x \le \nu_1 \cdot x^T x` ({forward}`SimpleGraph.dotProduct_mulVec_lapMatrix_le`). The
+algebraic connectivity {forward}`SimpleGraph.algebraicConnectivity` is the second smallest
+eigenvalue $`\nu_{n-1}`, at index $`n - 2`, and $`0` by convention when $`n \le 1`; for $`n \ge 2`
+it is positive exactly when the graph is connected
+({forward}`SimpleGraph.algebraicConnectivity_pos_iff_connected`). If $`c` is a Laplacian eigenvalue
+and exactly $`j` eigenvalues lie below it, then $`c` is the eigenvalue at index $`n - 1 - j`
+({forward}`SimpleGraph.lapEigenvalues_eq_of_mem_lapSpectrum_of_card_filter_lt`); at $`j = 1` this
+gives $`a(G) = c`
+({forward}`SimpleGraph.algebraicConnectivity_eq_of_mem_lapSpectrum_of_card_filter_lt_eq_one`).
 
-By `SimpleGraph.abs_lapMatrix_apply`, the absolute row sums of the Laplacian are the
+By {name}`SimpleGraph.abs_lapMatrix_apply`, the absolute row sums of the Laplacian are the
 row sums of the signless Laplacian. This gives
-`SimpleGraph.lapEigenvalues_le_two_mul_maxDegree` via `spectrum.norm_le_norm_of_mem`.
+{forward}`SimpleGraph.lapEigenvalues_le_two_mul_maxDegree` via {name}`spectrum.norm_le_norm_of_mem`.
 
 ## Laplacian spectrum
 
-`SimpleGraph.lapSpectrum` is the multiset of roots of the real Laplacian characteristic polynomial.
-`SimpleGraph.card_lapSpectrum` counts its entries, `SimpleGraph.mem_lapSpectrum_iff` identifies its
-support with the real matrix spectrum, and `SimpleGraph.sum_lapSpectrum` gives its sum.
-`SimpleGraph.lapSpectrum_eq_map_lapEigenvalues` relates the multiset to the sorted list, and
-`SimpleGraph.lapEigenvalues_eq_of_lapSpectrum_eq` reads the sorted list off the multiset when the
-multiset is given as the values of a nonincreasing function.
+{forward}`SimpleGraph.lapSpectrum` is the multiset of roots of the real Laplacian characteristic
+polynomial. {forward}`SimpleGraph.card_lapSpectrum` counts its entries,
+{forward}`SimpleGraph.mem_lapSpectrum_iff` identifies its support with the real matrix spectrum, and
+{forward}`SimpleGraph.sum_lapSpectrum` gives its sum.
+{forward}`SimpleGraph.lapSpectrum_eq_map_lapEigenvalues` relates the multiset to the sorted list,
+and {forward}`SimpleGraph.lapEigenvalues_eq_of_lapSpectrum_eq` reads the sorted list off the
+multiset when the multiset is given as the values of a nonincreasing function.
 
-The second-moment identity `SimpleGraph.sum_map_sq_lapSpectrum` is adapted from
-`ASGT/LineSystemsAndSwitching/SpectralDetermination.lean` of the project `lean-ASGT`
+The second-moment identity {forward}`SimpleGraph.sum_map_sq_lapSpectrum` is adapted from
+the file ASGT/LineSystemsAndSwitching/SpectralDetermination.lean of the project lean-ASGT
 (https://github.com/bjbraams/lean-ASGT).
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
-  Proposition 1.3.7 (the multiplicity of the Laplacian eigenvalue `0` is the number of
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
+  Proposition 1.3.7 (the multiplicity of the Laplacian eigenvalue $`0` is the number of
   connected components).
-* M. Fiedler, *Algebraic connectivity of graphs*, Czechoslovak Math. J. 23 (1973).
+* M. Fiedler, _Algebraic connectivity of graphs_, Czechoslovak Math. J. 23 (1973).
 -/
 
 public section
@@ -105,7 +114,7 @@ theorem rank_lapMatrix_le_card_edgeFinset : (G.lapMatrix ℝ).rank ≤ #G.edgeFi
 
 /-! ### The Laplacian spectrum -/
 
-/-- The eigenvalues of the real Laplacian of `G`, counted with multiplicity. -/
+/-- The eigenvalues of the real Laplacian of {lean}`G`, counted with multiplicity. -/
 noncomputable def lapSpectrum : Multiset ℝ :=
   (G.lapMatrix ℝ).charpoly.roots
 
@@ -125,8 +134,8 @@ noncomputable def lapSpectrum : Multiset ℝ :=
   rw [G.lapSpectrum_eq_roots_charpoly, Polynomial.mem_roots (charpoly_monic _).ne_zero,
     mem_spectrum_iff_isRoot_charpoly]
 
-/-- The Laplacian eigenvalues sum to twice the number of edges of `G`.
-See Brouwer and Haemers, *Spectra of Graphs*, §1.3. -/
+/-- The Laplacian eigenvalues sum to twice the number of edges of {lean}`G`.
+See Brouwer and Haemers, _Spectra of Graphs_, §1.3. -/
 @[simp] theorem sum_lapSpectrum : G.lapSpectrum.sum = 2 * (G.edgeFinset.card : ℝ) := by
   rw [G.lapSpectrum_eq_roots_charpoly,
     ← trace_eq_sum_roots_charpoly_of_splits (G.isHermitian_lapMatrix ℝ).splits_charpoly,
@@ -134,16 +143,16 @@ See Brouwer and Haemers, *Spectra of Graphs*, §1.3. -/
 
 /-! ### The sorted eigenvalues -/
 
-/-- The Laplacian eigenvalues of `G`, with multiplicity, in nonincreasing order: index `0`
-carries the largest one and index `n - 1` the smallest. -/
+/-- The Laplacian eigenvalues of {lean}`G`, with multiplicity, in nonincreasing order: index $`0`
+carries the largest one and index $`n - 1` the smallest. -/
 noncomputable def lapEigenvalues : Fin (Fintype.card V) → ℝ :=
   (G.isHermitian_lapMatrix ℝ).eigenvalues₀
 
 theorem lapEigenvalues_def :
     G.lapEigenvalues = (G.isHermitian_lapMatrix ℝ).eigenvalues₀ := (rfl)
 
-/-- Each eigenvalue of `G.lapMatrix ℝ` is at most twice the maximum vertex degree.
-See Brouwer–Haemers, *Spectra of Graphs*, Proposition 3.9.1. -/
+/-- Each eigenvalue of {lean}`G.lapMatrix ℝ` is at most twice the maximum vertex degree.
+See Brouwer–Haemers, _Spectra of Graphs_, Proposition 3.9.1. -/
 theorem lapEigenvalues_le_two_mul_maxDegree (i : Fin (Fintype.card V)) :
     G.lapEigenvalues i ≤ 2 * (G.maxDegree : ℝ) := by
   have hspec : G.lapEigenvalues i ∈ spectrum ℝ (G.lapMatrix ℝ) :=
@@ -160,7 +169,7 @@ theorem lapSpectrum_eq_map_lapEigenvalues :
   simpa only [RCLike.ofReal_real_eq_id, Function.id_comp] using
     (G.isHermitian_lapMatrix ℝ).roots_charpoly_eq_eigenvalues₀
 
-/-- The sum of the squares of the Laplacian eigenvalues is `∑ᵥ dᵥ² + 2m`, where `m` is the
+/-- The sum of the squares of the Laplacian eigenvalues is $`\sum_v d_v^2 + 2m`, where $`m` is the
 number of edges. -/
 @[simp]
 theorem sum_map_sq_lapSpectrum :
@@ -171,8 +180,8 @@ theorem sum_map_sq_lapSpectrum :
   exact ((G.isHermitian_lapMatrix ℝ).sum_eigenvalues₀_pow_eq_re_trace_pow 2).trans
     RCLike.re_to_real
 
-/-- The sum of `G.lapEigenvalues`, counted with multiplicity, is twice the number of edges of `G`.
-See Brouwer and Haemers, *Spectra of Graphs*, §1.3. -/
+/-- The sum of {lean}`G.lapEigenvalues`, counted with multiplicity, is twice the number of edges of
+{lean}`G`. See Brouwer and Haemers, _Spectra of Graphs_, §1.3. -/
 theorem sum_lapEigenvalues : ∑ i, G.lapEigenvalues i = 2 * (G.edgeFinset.card : ℝ) := by
   rw [G.lapEigenvalues_def, (G.isHermitian_lapMatrix ℝ).sum_eigenvalues₀_eq_re_trace]
   rw [RCLike.re_to_real, G.trace_lapMatrix_eq_twice_card_edges (R := ℝ)]
@@ -181,7 +190,7 @@ theorem sum_lapEigenvalues : ∑ i, G.lapEigenvalues i = 2 * (G.edgeFinset.card 
 theorem lapEigenvalues_antitone : Antitone G.lapEigenvalues :=
   (G.isHermitian_lapMatrix ℝ).eigenvalues₀_antitone
 
-/-- Counting eigenvalues below a threshold as a `Finset.filter` agrees with
+/-- Counting eigenvalues below a threshold as a {name}`Finset.filter` agrees with
 counting them in the Laplacian spectrum multiset. -/
 theorem card_filter_lapEigenvalues_lt_eq_card_filter_lapSpectrum (c : ℝ) :
     #{i | G.lapEigenvalues i < c} = (G.lapSpectrum.filter (· < c)).card := by
@@ -190,7 +199,7 @@ theorem card_filter_lapEigenvalues_lt_eq_card_filter_lapSpectrum (c : ℝ) :
   simp only [Function.comp_def]
 
 /-- The eigenvalues at least a threshold and those below it partition the sorted list:
-`#{i | c ≤ νᵢ} + #{i | νᵢ < c} = n`. -/
+$`\#\{i \mid c \le \nu_i\} + \#\{i \mid \nu_i < c\} = n`. -/
 theorem card_filter_lapEigenvalues_ge_add_lt (c : ℝ) :
     #{i | c ≤ G.lapEigenvalues i} + #{i | G.lapEigenvalues i < c} = Fintype.card V := by
   have h := Finset.card_filter_add_card_filter_not
@@ -207,21 +216,21 @@ theorem card_filter_lapEigenvalues_ge_add_lt (c : ℝ) :
 theorem lapEigenvalues_nonneg (i : Fin (Fintype.card V)) : 0 ≤ G.lapEigenvalues i :=
   (posSemidef_lapMatrix ℝ G).eigenvalues₀_nonneg i
 
-/-- The Laplacian eigenvalue at index `i` is positive exactly when `i + c < n`, where `c` is the
-number of connected components. -/
+/-- The Laplacian eigenvalue at index {lean}`i` is positive exactly when $`i + c < n`, where $`c` is
+the number of connected components. -/
 theorem lapEigenvalues_pos_iff (i : Fin (Fintype.card V)) :
     0 < G.lapEigenvalues i ↔ (i : ℕ) + Fintype.card G.ConnectedComponent < Fintype.card V := by
   have hrank := G.rank_lapMatrix_add_card_connectedComponent
   exact ((posSemidef_lapMatrix ℝ G).eigenvalues₀_pos_iff i).trans (by omega)
 
-/-- The Laplacian eigenvalue at index `i` vanishes exactly when `n ≤ i + c`, where `c` is the
-number of connected components: the zero eigenvalues are the last `c` entries. -/
+/-- The Laplacian eigenvalue at index {lean}`i` vanishes exactly when $`n \le i + c`, where $`c` is
+the number of connected components: the zero eigenvalues are the last $`c` entries. -/
 theorem lapEigenvalues_eq_zero_iff (i : Fin (Fintype.card V)) :
     G.lapEigenvalues i = 0 ↔ Fintype.card V ≤ i + Fintype.card G.ConnectedComponent := by
   have hrank := G.rank_lapMatrix_add_card_connectedComponent
   exact ((posSemidef_lapMatrix ℝ G).eigenvalues₀_eq_zero_iff i).trans (by omega)
 
-/-- The eigenvalue `0` of the Laplacian occurs exactly as often as there are connected
+/-- The eigenvalue $`0` of the Laplacian occurs exactly as often as there are connected
 components (Brouwer–Haemers, Proposition 1.3.7). -/
 theorem card_lapEigenvalues_eq_zero :
     #{i | G.lapEigenvalues i = 0} = Fintype.card G.ConnectedComponent := by
@@ -230,7 +239,7 @@ theorem card_lapEigenvalues_eq_zero :
   have := G.rank_lapMatrix_add_card_connectedComponent
   omega
 
-/-- The smallest Laplacian eigenvalue, at index `n - 1`, is `0`. -/
+/-- The smallest Laplacian eigenvalue, at index $`n - 1`, is $`0`. -/
 theorem lapEigenvalues_eq_zero_of_add_one_eq {i : Fin (Fintype.card V)}
     (hi : (i : ℕ) + 1 = Fintype.card V) : G.lapEigenvalues i = 0 := by
   have : Nonempty V := Fintype.card_pos_iff.mp (Fin.pos i)
@@ -238,8 +247,8 @@ theorem lapEigenvalues_eq_zero_of_add_one_eq {i : Fin (Fintype.card V)}
   exact (G.lapEigenvalues_eq_zero_iff i).mpr (by omega)
 
 /-- The sorted Laplacian eigenvalues are determined by the Laplacian spectrum: if the spectrum is
-the multiset of values `f 0, …, f (n - 1)` of a nonincreasing `f : ℕ → ℝ`, then the eigenvalue at
-index `j` is `f j`. -/
+the multiset of values $`f 0, \ldots, f (n - 1)` of a nonincreasing
+$`f : \mathbb{N} \to \mathbb{R}`, then the eigenvalue at index {lean}`j` is {lean}`f j`. -/
 theorem lapEigenvalues_eq_of_lapSpectrum_eq {f : ℕ → ℝ} (hf : Antitone f)
     (h : G.lapSpectrum = (Multiset.range (Fintype.card V)).map f) (j : Fin (Fintype.card V)) :
     G.lapEigenvalues j = f j := by
@@ -253,7 +262,8 @@ theorem lapEigenvalues_eq_of_lapSpectrum_eq {f : ℕ → ℝ} (hf : Antitone f)
 
 /-! ### The largest eigenvalue -/
 
-/-- The largest Laplacian eigenvalue `ν₁` of a graph on a nonempty vertex type, at index `0`. -/
+/-- The largest Laplacian eigenvalue $`\nu_1` of a graph on a nonempty vertex type, at index $`0`.
+-/
 noncomputable def largestLapEigenvalue [Nonempty V] : ℝ :=
   G.lapEigenvalues ⟨0, Fintype.card_pos⟩
 
@@ -274,8 +284,8 @@ theorem prefixSum_one_lapEigenvalues [Nonempty V] :
   rw [← zero_add 1, TauCeti.prefixSum_succ Fintype.card_pos, TauCeti.prefixSum_zero, zero_add,
     largestLapEigenvalue_def]
 
-/-- **The variational upper bound for the largest Laplacian eigenvalue.** For every real vector
-`x`, the quadratic form `xᵀLx` is at most `ν₁ · xᵀx`. -/
+/-- *The variational upper bound for the largest Laplacian eigenvalue.* For every real vector
+{lean}`x`, the quadratic form $`x^T L x` is at most $`\nu_1 \cdot x^Tx`. -/
 theorem dotProduct_mulVec_lapMatrix_le [Nonempty V] (x : V → ℝ) :
     x ⬝ᵥ (G.lapMatrix ℝ *ᵥ x) ≤ G.largestLapEigenvalue * (x ⬝ᵥ x) := by
   simpa [largestLapEigenvalue_def, lapEigenvalues_def] using
@@ -283,8 +293,8 @@ theorem dotProduct_mulVec_lapMatrix_le [Nonempty V] (x : V → ℝ) :
 
 /-! ### The algebraic connectivity -/
 
-/-- The algebraic connectivity `a(G)`: the second smallest Laplacian eigenvalue `νₙ₋₁`, at
-index `n - 2`, when `G` has at least two vertices, and `0` otherwise. -/
+/-- The algebraic connectivity $`a(G)`: the second smallest Laplacian eigenvalue $`\nu_{n-1}`, at
+index $`n - 2`, when {lean}`G` has at least two vertices, and $`0` otherwise. -/
 noncomputable def algebraicConnectivity : ℝ :=
   if h : 2 ≤ Fintype.card V then G.lapEigenvalues ⟨Fintype.card V - 2, by omega⟩ else 0
 
@@ -296,7 +306,7 @@ theorem algebraicConnectivity_of_lt_two (h : Fintype.card V < 2) :
     G.algebraicConnectivity = 0 :=
   dite_eq_right (by omega)
 
-/-- A Laplacian eigenvalue keeps the below-count under the vertex count: the index at `c`
+/-- A Laplacian eigenvalue keeps the below-count under the vertex count: the index at {lean}`c`
 itself is not counted. -/
 theorem card_filter_lapEigenvalues_lt_lt_card_of_mem_lapSpectrum {c : ℝ}
     (hc : c ∈ G.lapSpectrum) : #{i | G.lapEigenvalues i < c} < Fintype.card V := by
@@ -307,9 +317,9 @@ theorem card_filter_lapEigenvalues_lt_lt_card_of_mem_lapSpectrum {c : ℝ}
   have hsum := G.card_filter_lapEigenvalues_ge_add_lt c
   omega
 
-/-- **The eigenvalue at a prescribed position from a below-count.** If `c` is a Laplacian
-eigenvalue of `G` and exactly `j` sorted eigenvalues lie strictly below `c`, then `c` is
-the eigenvalue at index `n - 1 - j`, the `(j+1)`-th smallest. -/
+/-- *The eigenvalue at a prescribed position from a below-count.* If {lean}`c` is a Laplacian
+eigenvalue of {lean}`G` and exactly {lean}`j` sorted eigenvalues lie strictly below {lean}`c`, then
+{lean}`c` is the eigenvalue at index $`n - 1 - j`, the $`(j+1)`-th smallest. -/
 theorem lapEigenvalues_eq_of_mem_lapSpectrum_of_card_filter_lt
     {c : ℝ} {j : ℕ} (hc : c ∈ G.lapSpectrum)
     (hcount : #{i | G.lapEigenvalues i < c} = j) (hj : j < Fintype.card V) :
@@ -350,10 +360,10 @@ theorem lapEigenvalues_eq_of_mem_lapSpectrum_of_card_filter_lt
       exact hge (by exact_mod_cast hc')
     omega
 
-/-- **The algebraic connectivity from a one-below spectral count.** If `c` is a Laplacian
-eigenvalue of `G` and exactly one sorted eigenvalue lies strictly below `c`, then the
-algebraic connectivity `a(G)` equals `c`: the `j = 1` case of
-`lapEigenvalues_eq_of_mem_lapSpectrum_of_card_filter_lt`. -/
+/-- *The algebraic connectivity from a one-below spectral count.* If {lean}`c` is a Laplacian
+eigenvalue of {lean}`G` and exactly one sorted eigenvalue lies strictly below {lean}`c`, then the
+algebraic connectivity $`a(G)` equals {lean}`c`: the $`j = 1` case of
+{name}`lapEigenvalues_eq_of_mem_lapSpectrum_of_card_filter_lt`. -/
 theorem algebraicConnectivity_eq_of_mem_lapSpectrum_of_card_filter_lt_eq_one
     {c : ℝ} (hc : c ∈ G.lapSpectrum)
     (hcount : #{i | G.lapEigenvalues i < c} = 1) :

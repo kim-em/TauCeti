@@ -9,32 +9,36 @@ public import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.DistanceTransitive
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles: the distance-regular graphs of degree two
 
-The cycle graph `C_n = SimpleGraph.cycleGraph n` on `Fin n` is distance-regular for `n ≥ 1`, and
-every connected `2`-regular graph on a finite vertex type is isomorphic to a cycle graph. The
-distance between `u` and `v` in `C_n` is `min (|u - v|) (n - |u - v|)`; the rotations and
-reflections of `Fin n` act transitively on the ordered pairs at each distance, so `C_n` is
-distance-transitive.
+The cycle graph $`C_n` = {forward_lean}`SimpleGraph.cycleGraph n` on {forward_lean}`Fin n` is
+distance-regular for $`n \ge 1`, and every connected $`2`-regular graph on a finite vertex type is
+isomorphic to a cycle graph. The distance between $`u` and $`v` in $`C_n` is
+$`\min(|u - v|, n - |u - v|)`; the rotations and reflections of {forward_lean}`Fin n` act
+transitively on the ordered pairs at each distance, so $`C_n` is distance-transitive.
 
-For a connected `2`-regular graph `G` on a finite vertex type, Mathlib's
-`SimpleGraph.IsCycles.exists_cycle_toSubgraph_verts_eq_connectedComponentSupp` gives a cycle of
-some length `L ≥ 3`, hence a copy of `C_L` in `G`. Both graphs are `2`-regular, so the two
-neighbours of a vertex of the copy are all of its neighbours in `G`; the image of the copy is
-closed under adjacency, hence all of `V` by connectedness, and the copy is an isomorphism.
+For a connected $`2`-regular graph $`G` on a finite vertex type, Mathlib's
+{name}`SimpleGraph.IsCycles.exists_cycle_toSubgraph_verts_eq_connectedComponentSupp` gives a cycle
+of some length $`L \ge 3`, hence a copy of $`C_L` in $`G`. Both graphs are $`2`-regular, so the two
+neighbours of a vertex of the copy are all of its neighbours in $`G`; the image of the copy is
+closed under adjacency, hence all of $`V` by connectedness, and the copy is an isomorphism.
 
 ## Main results
 
-* `SimpleGraph.cycleGraph_isDistanceTransitive`: `C_n` is distance-transitive for `n ≥ 1`.
-* `SimpleGraph.cycleGraph_isDistanceRegular`: `C_n` is distance-regular for `n ≥ 1`.
-* `SimpleGraph.exists_iso_cycleGraph`: a connected `2`-regular graph on a finite vertex type is
-  isomorphic to a cycle graph.
+* {forward}`SimpleGraph.cycleGraph_isDistanceTransitive`: $`C_n` is distance-transitive for
+  $`n \ge 1`.
+* {forward}`SimpleGraph.cycleGraph_isDistanceRegular`: $`C_n` is distance-regular for $`n \ge 1`.
+* {forward}`SimpleGraph.exists_iso_cycleGraph`: a connected $`2`-regular graph on a finite vertex
+  type is isomorphic to a cycle graph.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §12.3,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §12.3,
   p. 178.
 -/
 
@@ -46,7 +50,8 @@ namespace SimpleGraph
 
 variable {n : ℕ}
 
-/-- Pairs at equal distance in `C_n` differ by the same element of `Fin n` or by opposite ones. -/
+/-- Pairs at equal distance in $`C_n` differ by the same element of {lean}`Fin n` or by opposite
+ones. -/
 private theorem sub_eq_or_sub_eq_neg_of_dist_eq {x y x' y' : Fin n}
     (h : (cycleGraph n).dist x y = (cycleGraph n).dist x' y') :
     y' - x' = y - x ∨ y' - x' = -(y - x) := by
@@ -67,8 +72,8 @@ private theorem sub_eq_or_sub_eq_neg_of_dist_eq {x y x' y' : Fin n}
   · refine Or.inr (eq_neg_of_add_eq_zero_left (Fin.ext ?_))
     rw [Fin.val_add, key, Nat.mod_self, Fin.val_zero]
 
-/-- **Cycles are distance-transitive.** For `n ≥ 1`, the rotations and reflections of `Fin n`
-carry every ordered pair of vertices of `C_n` to every ordered pair at the same distance. -/
+/-- *Cycles are distance-transitive.* For $`n \ge 1`, the rotations and reflections of {lean}`Fin n`
+carry every ordered pair of vertices of $`C_n` to every ordered pair at the same distance. -/
 theorem cycleGraph_isDistanceTransitive [NeZero n] : (cycleGraph n).IsDistanceTransitive := by
   refine isDistanceTransitive_def.2 ⟨connected_cycleGraph, fun x y x' y' h ↦ ?_⟩
   rcases sub_eq_or_sub_eq_neg_of_dist_eq h with hb | hb
@@ -83,12 +88,12 @@ theorem cycleGraph_isDistanceTransitive [NeZero n] : (cycleGraph n).IsDistanceTr
     · rw [eq_add_of_sub_eq hb]
       abel
 
-/-- **Cycles are distance-regular.** The cycle graph `C_n` is distance-regular for `n ≥ 1`. -/
+/-- *Cycles are distance-regular.* The cycle graph $`C_n` is distance-regular for $`n \ge 1`. -/
 theorem cycleGraph_isDistanceRegular (hn : 0 < n) : (cycleGraph n).IsDistanceRegular :=
   have : NeZero n := ⟨hn.ne'⟩
   cycleGraph_isDistanceTransitive.isDistanceRegular
 
-/-- **Connected `2`-regular graphs are cycles.** A connected `2`-regular graph on a finite vertex
+/-- *Connected $`2`-regular graphs are cycles.* A connected $`2`-regular graph on a finite vertex
 type is isomorphic to a cycle graph. -/
 theorem exists_iso_cycleGraph {V : Type*} [Finite V] {G : SimpleGraph V} [G.LocallyFinite]
     (hG : G.Connected) (h2 : G.IsRegularOfDegree 2) :

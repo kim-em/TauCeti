@@ -8,26 +8,30 @@ module
 public import TauCeti.Computability.Jump.Basic
 import TauCeti.Computability.Join
 import TauCeti.Computability.RE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A noncomputable subset of a computable set
 
 Subset inclusion does not imply Turing reducibility: a subset of a computable set can be
-noncomputable. The concrete example is the set `{2 * x | x ∈ K}` of doubles of the halting set
-`K = (∅ : Set ℕ).jump`, which is a subset of the computable set of even numbers.
+noncomputable. The concrete example is the set {forward_lean}`{2 * x | x ∈ (K : Set ℕ)}` of doubles
+of the halting set {forward_lean}`K = (∅ : Set ℕ).jump`, which is a subset of the computable set of
+even numbers.
 
 ## Main statements
 
-* `TauCeti.Examples.exists_subset_computablePred_not_computablePred`: there are sets `A ⊆ B` of
-  naturals with `B` computable and `A` not computable.
+* {forward}`TauCeti.Examples.exists_subset_computablePred_not_computablePred`: there are sets
+  $`A \subseteq B` of naturals with $`B` computable and $`A` not computable.
 -/
 
 public section
 
 namespace TauCeti.Examples
 
-/-- **Subset inclusion does not imply Turing reducibility:** there are sets `A ⊆ B` of naturals
-such that `B` is computable and `A` is not computable. -/
+/-- *Subset inclusion does not imply Turing reducibility:* there are sets $`A \subseteq B` of
+naturals such that $`B` is computable and $`A` is not computable. -/
 theorem exists_subset_computablePred_not_computablePred :
     ∃ A B : Set ℕ, A ⊆ B ∧ ComputablePred (· ∈ B) ∧ ¬ComputablePred (· ∈ A) :=
   ⟨(2 * ·) '' (∅ : Set ℕ).jump, {n : ℕ | Even n},

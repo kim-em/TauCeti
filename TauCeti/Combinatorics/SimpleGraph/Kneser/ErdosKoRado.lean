@@ -8,35 +8,41 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import TauCeti.Combinatorics.SimpleGraph.Kneser
 import Mathlib.Combinatorics.SetFamily.KruskalKatona
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Erdős–Ko–Rado theorem for Kneser graphs
 
-A set of vertices of the Kneser graph `KG(α, k)` is independent when no two of its members are
-disjoint, so the cocliques of `KG(α, k)` with `k ≥ 1` are the intersecting families of
-`k`-subsets of `α`. The star `TauCeti.kneserStar k a` of a point `a`, the `k`-subsets
-containing `a`, is such a family, of size `binom(|α| - 1, k - 1)` when `k ≥ 1`. The
-Erdős–Ko–Rado theorem says that no coclique is larger when `2k ≤ |α|`: this is
-`TauCeti.indepNum_kneserGraph`, obtained by transporting Mathlib's `Finset.erdos_ko_rado` along
-an enumeration `α ≃ Fin |α|`.
+A set of vertices of the Kneser graph $`\operatorname{KG}(\alpha, k)` is independent when no two of
+its members are disjoint, so the cocliques of $`\operatorname{KG}(\alpha, k)` with $`k \ge 1` are
+the intersecting families of $`k`-subsets of $`\alpha`. The star {forward}`TauCeti.kneserStar` $`k`
+$`a` of a point $`a`, the $`k`-subsets containing $`a`, is such a family, of size
+$`\binom{|\alpha| - 1}{k - 1}` when $`k \ge 1`. The Erdős–Ko–Rado theorem says that no coclique is
+larger when $`2k \le |\alpha|`: this is {forward}`TauCeti.indepNum_kneserGraph`, obtained by
+transporting Mathlib's {name}`Finset.erdos_ko_rado` along an enumeration
+$`\alpha \simeq \operatorname{Fin}(|\alpha|)`.
 
 ## Main results
 
-* `TauCeti.isIndepSet_kneserStar`, `TauCeti.card_kneserStar`: stars are cocliques of size
-  `binom(|α| - 1, k - 1)` for `k ≥ 1`.
-* `TauCeti.indepNum_kneserGraph`: for `2k ≤ |α|`, the independence number of `KG(α, k)` is
-  `binom(|α| - 1, k - 1)`.
-* `TauCeti.kneserStar_injective`: for `1 ≤ k < |α|`, distinct points have distinct stars.
-* `TauCeti.exists_subset_kneserStar_two`: a coclique of `KG(α, 2)` with at least four members
-  lies in a star.
+* {forward}`TauCeti.isIndepSet_kneserStar`, {forward}`TauCeti.card_kneserStar`: stars are cocliques
+  of size $`\binom{|\alpha| - 1}{k - 1}` for $`k \ge 1`.
+* {forward}`TauCeti.indepNum_kneserGraph`: for $`2k \le |\alpha|`, the independence number of
+  $`\operatorname{KG}(\alpha, k)` is $`\binom{|\alpha| - 1}{k - 1}`.
+* {forward}`TauCeti.kneserStar_injective`: for $`1 \le k < |\alpha|`, distinct points have distinct
+  stars.
+* {forward}`TauCeti.exists_subset_kneserStar_two`: a coclique of $`\operatorname{KG}(\alpha, 2)`
+  with at least four members lies in a star.
 
-The proofs are adapted from `ASGT/CocliquesColouringsAndTheta/Kneser.lean` in the lean-ASGT
-project (https://github.com/bjbraams/lean-ASGT).
+The proofs are adapted from
+[ASGT/CocliquesColouringsAndTheta/Kneser.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/CocliquesColouringsAndTheta/Kneser.lean)
+in the lean-ASGT project (https://github.com/bjbraams/lean-ASGT).
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
-  2001, Theorem 7.8.1, p. 146, and the remark on `v = 2r`, p. 147.
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
+  2001, Theorem 7.8.1, p. 146, and the remark on $`v = 2r`, p. 147.
 -/
 
 public section
@@ -51,7 +57,8 @@ section Star
 
 variable [DecidableEq α]
 
-/-- The **star** of a point `a`: the vertices of `KG(α, k)` containing `a`. -/
+/-- The *star* of a point {lean}`a`: the vertices of $`\operatorname{KG}(\alpha, k)` containing
+{lean}`a`. -/
 def kneserStar (k : ℕ) (a : α) : Finset {s : Finset α | s.card = k} :=
   {s | a ∈ (s : Finset α)}
 
@@ -67,8 +74,8 @@ theorem isIndepSet_kneserStar (a : α) :
   rw [mem_coe, mem_kneserStar] at hs ht
   exact disjoint_left.mp (kneserGraph_adj.mp hadj).2 hs ht
 
-/-- For `k ≥ 1`, the star of a point has `binom(|α| - 1, k - 1)` members: removing the point is
-a bijection onto the `(k - 1)`-subsets of the rest of `α`. -/
+/-- For $`k \ge 1`, the star of a point has $`\binom{|\alpha| - 1}{k - 1}` members: removing the
+point is a bijection onto the $`(k - 1)`-subsets of the rest of {lean}`α`. -/
 theorem card_kneserStar (hk : 1 ≤ k) (a : α) :
     #(kneserStar k a) = (Fintype.card α - 1).choose (k - 1) := by
   have hj (t : Finset α) (ht : t ∈ powersetCard (k - 1) (univ.erase a)) :
@@ -89,8 +96,9 @@ theorem card_kneserStar (hk : 1 ≤ k) (a : α) :
     exact Subtype.ext (insert_erase hs)
   · exact erase_insert fun h ↦ by simpa using (mem_powersetCard.mp ht).1 h
 
-/-- For `1 ≤ k < |α|`, distinct points have distinct stars in `KG(α, k)`: some `k`-subset
-contains one of the points and not the other. -/
+/-- For $`1 \le k < |\alpha|`, distinct points have distinct stars in
+$`\operatorname{KG}(\alpha, k)`: some {lean}`k`-subset contains one of the points and not the other.
+-/
 theorem kneserStar_injective (hk : 1 ≤ k) (hkα : k < Fintype.card α) :
     Function.Injective (kneserStar (α := α) k) := by
   intro a b hab
@@ -103,9 +111,9 @@ theorem kneserStar_injective (hk : 1 ≤ k) (hkα : k < Fintype.card α) :
   rw [hab, mem_kneserStar] at hs
   exact notMem_erase b univ (hub hs)
 
-/-- A coclique of `KG(α, 2)` with at least four members lies in a star: four or more pairwise
-intersecting `2`-subsets have a common point. Three need not, as the triangle `{ab, bc, ca}`
-shows. -/
+/-- A coclique of $`\operatorname{KG}(\alpha, 2)` with at least four members lies in a star: four or
+more pairwise intersecting $`2`-subsets have a common point. Three need not, as the triangle
+$`\{ab, bc, ca\}` shows. -/
 theorem exists_subset_kneserStar_two {S : Finset {s : Finset α | s.card = 2}}
     (hS : (kneserGraph α 2).IsIndepSet (S : Set {s : Finset α | s.card = 2}))
     (hcard : 4 ≤ #S) : ∃ a : α, S ⊆ kneserStar 2 a := by
@@ -162,9 +170,10 @@ theorem exists_subset_kneserStar_two {S : Finset {s : Finset α | s.card = 2}}
 
 end Star
 
-/-- A coclique of `KG(α, k)` has at most `binom(|α| - 1, k - 1)` members when `2k ≤ |α|`. For
-`k ≥ 1` this is Mathlib's Erdős–Ko–Rado theorem for intersecting families of `k`-subsets of
-`Fin |α|`; for `k = 0` the graph has the single vertex `∅`. -/
+/-- A coclique of $`\operatorname{KG}(\alpha, k)` has at most $`\binom{|\alpha| - 1}{k - 1}` members
+when $`2k \le |\alpha|`. For $`k \ge 1` this is Mathlib's Erdős–Ko–Rado theorem for intersecting
+families of {lean}`k`-subsets of $`\operatorname{Fin}(|\alpha|)`; for $`k = 0` the graph has the
+single vertex $`\emptyset`. -/
 theorem card_le_of_isIndepSet_kneserGraph (hv : 2 * k ≤ Fintype.card α)
     {S : Finset {s : Finset α | s.card = k}} (hS : (kneserGraph α k).IsIndepSet (S : Set _)) :
     #S ≤ (Fintype.card α - 1).choose (k - 1) := by
@@ -187,9 +196,9 @@ theorem card_le_of_isIndepSet_kneserGraph (hv : 2 * k ≤ Fintype.card α)
     exact (card_map e.toEmbedding).trans s.property
   simpa only [card_map] using erdos_ko_rado hInt hSize (by omega : k ≤ Fintype.card α / 2)
 
-/-- **Erdős–Ko–Rado** in Kneser form: for `2k ≤ |α|`, the independence number of `KG(α, k)` is
-`binom(|α| - 1, k - 1)`. For `k ≥ 1` a star attains it; for `k = 0` the graph has the single
-vertex `∅`. -/
+/-- *Erdős–Ko–Rado* in Kneser form: for $`2k \le |\alpha|`, the independence number of
+$`\operatorname{KG}(\alpha, k)` is $`\binom{|\alpha| - 1}{k - 1}`. For $`k \ge 1` a star attains it;
+for $`k = 0` the graph has the single vertex $`\emptyset`. -/
 theorem indepNum_kneserGraph (hv : 2 * k ≤ Fintype.card α) :
     (kneserGraph α k).indepNum = (Fintype.card α - 1).choose (k - 1) := by
   obtain ⟨S, hS⟩ := (kneserGraph α k).exists_isNIndepSet_indepNum

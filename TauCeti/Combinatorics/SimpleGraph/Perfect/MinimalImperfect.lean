@@ -12,64 +12,71 @@ import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Combinatorics.SimpleGraph.Coloring.Constructions
 import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 import TauCeti.Combinatorics.SimpleGraph.Perfect.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal and minimum imperfect graphs
 
-A graph is *minimal imperfect* (`SimpleGraph.IsMinimalImperfect`) when it is not perfect but all of
-its proper induced subgraphs are. A graph is *minimum imperfect*
-(`SimpleGraph.IsMinimumImperfect`) when it is a finite Berge graph that is not perfect, and every
-Berge graph with fewer vertices is perfect. The first notion compares a graph with its own induced
-subgraphs, the second with all graphs on fewer vertices: a smallest counterexample to the strong
-perfect graph theorem is minimum imperfect, and the arguments that exclude decompositions from it
-may compare it with graphs that are not induced subgraphs of it.
+A graph is _minimal imperfect_ ({forward}`SimpleGraph.IsMinimalImperfect`) when it is not perfect
+but all of its proper induced subgraphs are. A graph is _minimum imperfect_
+({forward}`SimpleGraph.IsMinimumImperfect`) when it is a finite Berge graph that is not perfect, and
+every Berge graph with fewer vertices is perfect. The first notion compares a graph with its own
+induced subgraphs, the second with all graphs on fewer vertices: a smallest counterexample to the
+strong perfect graph theorem is minimum imperfect, and the arguments that exclude decompositions
+from it may compare it with graphs that are not induced subgraphs of it.
 
-A minimal imperfect graph `G` is finite, and its chromatic number is one more than its clique
-number `ω(G)`: deleting any nonempty set of vertices leaves a graph colourable with `ω(G)` colours,
-while `G` itself is not. Two consequences are used throughout the theory of minimal imperfect
-graphs. Every vertex has at least `ω(G)` neighbours, since otherwise a colour of an `ω(G)`-colouring
-of the rest of the graph would be free for it; applied to the complement, which is minimal imperfect
-by Lovász's perfect graph theorem, this gives `ω(G) + α(G) < |V|`, so that `G` has at least five
-vertices. And for every nonempty independent set `S`, some clique of `G` with `ω(G)` vertices is
-disjoint from `S`, since otherwise `S` could take a colour of its own.
+A minimal imperfect graph $`G` is finite, and its chromatic number is one more than its clique
+number $`\omega(G)`: deleting any nonempty set of vertices leaves a graph colourable with
+$`\omega(G)` colours, while $`G` itself is not. Two consequences are used throughout the theory of
+minimal imperfect graphs. Every vertex has at least $`\omega(G)` neighbours, since otherwise a
+colour of an $`\omega(G)`-colouring of the rest of the graph would be free for it; applied to the
+complement, which is minimal imperfect by Lovász's perfect graph theorem, this gives
+$`\omega(G) + \alpha(G) < |V|`, so that $`G` has at least five vertices. And for every nonempty
+independent set $`S`, some clique of $`G` with $`\omega(G)` vertices is disjoint from $`S`, since
+otherwise $`S` could take a colour of its own.
 
 A minimum imperfect graph is minimal imperfect, its complement is minimum imperfect, and one exists,
-on some `Fin n`, as soon as some Berge graph is not perfect. Odd cycles on at least five vertices
-are minimal imperfect, and are not Berge, so not minimum imperfect.
+on some {forward_lean}`Fin n`, as soon as some Berge graph is not perfect. Odd cycles on at least
+five vertices are minimal imperfect, and are not Berge, so not minimum imperfect.
 
 ## Main definitions
 
-* `SimpleGraph.IsMinimalImperfect G`: `G` is not perfect and its proper induced subgraphs are.
-* `SimpleGraph.IsMinimumImperfect G`: `G` is a finite Berge graph that is not perfect, and every
-  Berge graph on fewer vertices is perfect.
+* {forward_lean}`SimpleGraph.IsMinimalImperfect G`: $`G` is not perfect and its proper induced
+  subgraphs are.
+* {forward_lean}`SimpleGraph.IsMinimumImperfect G`: $`G` is a finite Berge graph that is not
+  perfect, and every Berge graph on fewer vertices is perfect.
 
 ## Main results
 
-* `SimpleGraph.IsMinimalImperfect.chromaticNumber_eq_cliqueNum_add_one`: `χ(G) = ω(G) + 1`.
-* `SimpleGraph.IsMinimalImperfect.exists_isNClique_cliqueNum_disjoint`: some maximum clique avoids
-  a given nonempty independent set.
-* `SimpleGraph.IsMinimalImperfect.cliqueNum_le_degree`,
-  `SimpleGraph.IsMinimalImperfect.five_le_natCard`: every vertex has at least `ω(G)` neighbours,
-  and `G` has at least five vertices.
-* `SimpleGraph.IsMinimalImperfect.indepNum_mul_cliqueNum_lt_natCard`: Gasparian's bound
-  `α(G) · ω(G) < |V|`.
-* `SimpleGraph.isMinimalImperfect_compl_iff`, `SimpleGraph.isMinimumImperfect_compl_iff`: both
-  notions are invariant under complementation.
-* `SimpleGraph.IsMinimumImperfect.isMinimalImperfect`: a minimum imperfect graph is minimal
+* {forward}`SimpleGraph.IsMinimalImperfect.chromaticNumber_eq_cliqueNum_add_one`:
+  $`\chi(G) = \omega(G) + 1`.
+* {forward}`SimpleGraph.IsMinimalImperfect.exists_isNClique_cliqueNum_disjoint`: some maximum clique
+  avoids a given nonempty independent set.
+* {forward}`SimpleGraph.IsMinimalImperfect.cliqueNum_le_degree`,
+  {forward}`SimpleGraph.IsMinimalImperfect.five_le_natCard`: every vertex has at least $`\omega(G)`
+  neighbours, and $`G` has at least five vertices.
+* {forward}`SimpleGraph.IsMinimalImperfect.indepNum_mul_cliqueNum_lt_natCard`: Gasparian's bound
+  $`\alpha(G) \cdot \omega(G) < |V|`.
+* {forward}`SimpleGraph.isMinimalImperfect_compl_iff`,
+  {forward}`SimpleGraph.isMinimumImperfect_compl_iff`: both notions are invariant under
+  complementation.
+* {forward}`SimpleGraph.IsMinimumImperfect.isMinimalImperfect`: a minimum imperfect graph is minimal
   imperfect.
-* `SimpleGraph.IsBerge.exists_isMinimumImperfect`: if a Berge graph is not perfect, then some graph
-  on some `Fin n` is minimum imperfect.
-* `SimpleGraph.isMinimalImperfect_cycleGraph_of_odd`: odd cycles on at least five vertices are
-  minimal imperfect.
+* {forward}`SimpleGraph.IsBerge.exists_isMinimumImperfect`: if a Berge graph is not perfect, then
+  some graph on some {forward_lean}`Fin n` is minimum imperfect.
+* {forward}`SimpleGraph.isMinimalImperfect_cycleGraph_of_odd`: odd cycles on at least five vertices
+  are minimal imperfect.
 
 ## References
 
-* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, *The strong perfect graph theorem*,
+* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, _The strong perfect graph theorem_,
   Annals of Mathematics 164 (2006), 51–229, p. 52, for minimum imperfect graphs.
-* N. Trotignon, *Perfect graphs: a survey*, arXiv:1301.5149, 2013, for minimal imperfect
+* N. Trotignon, _Perfect graphs: a survey_, arXiv:1301.5149, 2013, for minimal imperfect
   graphs.
-* G. S. Gasparian, *Minimal imperfect graphs: a simple approach*, Combinatorica **16** (1996),
-  209–212, for `SimpleGraph.IsMinimalImperfect.indepNum_mul_cliqueNum_lt_natCard`.
+* G. S. Gasparian, _Minimal imperfect graphs: a simple approach_, Combinatorica *16* (1996),
+  209–212, for {forward}`SimpleGraph.IsMinimalImperfect.indepNum_mul_cliqueNum_lt_natCard`.
 -/
 
 public section
@@ -80,7 +87,7 @@ variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
 /-! ### Minimal imperfect graphs -/
 
-/-- A graph is *minimal imperfect* when it is not perfect but every proper induced subgraph of it
+/-- A graph is _minimal imperfect_ when it is not perfect but every proper induced subgraph of it
 is perfect. -/
 structure IsMinimalImperfect (G : SimpleGraph V) : Prop where
   /-- A minimal imperfect graph is not perfect. -/
@@ -154,7 +161,7 @@ theorem chromaticNumber_eq_cliqueNum_add_one : G.chromaticNumber = G.cliqueNum +
   have hv : G.IsIndepSet {v} := Set.pairwise_singleton v _
   exact hv.colorable_succ (hG.colorable_induce_compl (Set.singleton_nonempty v))
 
-/-- In a minimal imperfect graph, deleting a nonempty independent set `S` does not lower the
+/-- In a minimal imperfect graph, deleting a nonempty independent set {lean}`S` does not lower the
 clique number. -/
 theorem cliqueNum_induce_compl_eq {S : Set V} (hS : G.IsIndepSet S) (hne : S.Nonempty) :
     (G.induce Sᶜ).cliqueNum = G.cliqueNum := by
@@ -164,8 +171,8 @@ theorem cliqueNum_induce_compl_eq {S : Set V} (hS : G.IsIndepSet S) (hne : S.Non
   have hc := (hG.isPerfect_induce (Set.compl_ne_univ.2 hne)).colorable_cliqueNum
   exact hG.not_colorable_cliqueNum ((hS.colorable_succ hc).mono hlt)
 
-/-- In a minimal imperfect graph, every nonempty independent set `S` is disjoint from some clique
-with as many vertices as the clique number. -/
+/-- In a minimal imperfect graph, every nonempty independent set {lean}`S` is disjoint from some
+clique with as many vertices as the clique number. -/
 theorem exists_isNClique_cliqueNum_disjoint {S : Set V} (hS : G.IsIndepSet S)
     (hne : S.Nonempty) : ∃ K : Finset V, G.IsNClique G.cliqueNum K ∧ Disjoint (K : Set V) S := by
   obtain ⟨K, hK⟩ := (G.induce Sᶜ).exists_isNClique_cliqueNum
@@ -173,8 +180,8 @@ theorem exists_isNClique_cliqueNum_disjoint {S : Set V} (hS : G.IsIndepSet S)
   exact ⟨_, hK, Set.subset_compl_iff_disjoint_right.1 (Finset.map_subtype_subset K)⟩
 
 /-- Every vertex of a minimal imperfect graph has at least as many neighbours as the clique number
-of the graph: otherwise some colour of an `ω(G)`-colouring of the other vertices would be free for
-it. -/
+of the graph: otherwise some colour of an $`\omega(G)`-colouring of the other vertices would be free
+for it. -/
 theorem cliqueNum_le_degree (v : V) [Fintype (G.neighborSet v)] : G.cliqueNum ≤ G.degree v := by
   by_contra! hlt
   exact hG.not_colorable_cliqueNum ((hG.colorable_induce_compl
@@ -205,9 +212,9 @@ theorem Iso.isMinimalImperfect_iff (e : G ≃g H) :
     G.IsMinimalImperfect ↔ H.IsMinimalImperfect :=
   ⟨fun h ↦ h.of_iso e, fun h ↦ h.of_iso e.symm⟩
 
-/-- In a minimal imperfect graph `G`, the clique number and the independence number add up to
-less than the number of vertices: every vertex has at least `ω(G)` neighbours, and, since the
-complement is minimal imperfect too, at least `α(G)` non-neighbours. -/
+/-- In a minimal imperfect graph {lean}`G`, the clique number and the independence number add up to
+less than the number of vertices: every vertex has at least $`\omega(G)` neighbours, and, since the
+complement is minimal imperfect too, at least $`\alpha(G)` non-neighbours. -/
 theorem IsMinimalImperfect.cliqueNum_add_indepNum_lt_natCard (hG : G.IsMinimalImperfect) :
     G.cliqueNum + G.indepNum < Nat.card V := by
   classical
@@ -232,9 +239,9 @@ theorem IsMinimalImperfect.five_le_natCard (hG : G.IsMinimalImperfect) : 5 ≤ N
 /-! ### Gasparian's bound -/
 
 open Classical Finset in
-/-- The independent sets of Gasparian's argument, indexed by `Option (A₀ × Fin ω(G))`: the set
-`A₀` itself, and for `v ∈ A₀` and a colour `k` the colour class `k` of the colouring `c v` of
-`G - v`. -/
+/-- The independent sets of Gasparian's argument, indexed by
+$`\operatorname{Option}(A_0 \times \operatorname{Fin}(\omega(G)))`: the set {lean}`A₀` itself, and
+for $`v \in A_0` and a colour $`k` the colour class $`k` of the colouring $`c(v)` of $`G - v`. -/
 private noncomputable def gasparianIndep [Fintype V] (A₀ : Finset V)
     (c : ∀ v : V, (G.induce {v}ᶜ).Coloring (Fin G.cliqueNum)) :
     Option (A₀ × Fin G.cliqueNum) → Finset V
@@ -242,9 +249,11 @@ private noncomputable def gasparianIndep [Fintype V] (A₀ : Finset V)
   | some (v, k) => {x | ∃ hx : x ≠ v, ⟨x, hx⟩ ∈ (c v).colorClass k}
 
 open Finset in
-/-- In a minimal imperfect graph `G`, given an independent set `A₀` and colourings `c v` of `G - v`
-with `ω(G)` colours, there are sets `K i` with `gasparianIndep A₀ c i` and `K i` disjoint for every
-`i`, while `gasparianIndep A₀ c i` and `K j` meet in exactly one vertex whenever `i ≠ j`. -/
+/-- In a minimal imperfect graph {lean}`G`, given an independent set {lean}`A₀` and colourings
+$`c(v)` of $`G - v` with $`\omega(G)` colours, there are sets $`K(i)` with
+{lean}`gasparianIndep A₀ c` applied to $`i` and $`K(i)` disjoint for every $`i`, while
+{lean}`gasparianIndep A₀ c` applied to $`i` and $`K(j)` meet in exactly one vertex whenever
+$`i \ne j`. -/
 private theorem exists_card_gasparianIndep_inter_eq_one [Fintype V] [DecidableEq V]
     (hG : G.IsMinimalImperfect) {A₀ : Finset V} (hA₀ : G.IsIndepSet A₀)
     (c : ∀ v : V, (G.induce {v}ᶜ).Coloring (Fin G.cliqueNum)) :
@@ -292,7 +301,8 @@ private theorem exists_card_gasparianIndep_inter_eq_one [Fintype V] [DecidableEq
     exact hA₀ w.property v.property hne ((hK _).isClique
       (key (k₀ := k') (hK _) h h).2 (hmem v k) hne)
 
-/-- **Gasparian's bound**: a minimal imperfect graph satisfies `α(G) · ω(G) < Nat.card V`. -/
+/-- *Gasparian's bound*: a minimal imperfect graph satisfies $`\alpha(G) \cdot \omega(G) <`
+{lean}`Nat.card V`. -/
 theorem IsMinimalImperfect.indepNum_mul_cliqueNum_lt_natCard (hG : G.IsMinimalImperfect) :
     G.indepNum * G.cliqueNum < Nat.card V := by
   classical
@@ -334,10 +344,10 @@ theorem isMinimalImperfect_cycleGraph_of_odd {n : ℕ} (hn : 5 ≤ n) (ho : Odd 
 
 /-! ### Minimum imperfect graphs -/
 
-/-- A graph is *minimum imperfect* when it is a finite Berge graph that is not perfect, and every
+/-- A graph is _minimum imperfect_ when it is a finite Berge graph that is not perfect, and every
 Berge graph on fewer vertices is perfect. Graphs on fewer vertices are tested on the vertex types
-`Fin n`; `SimpleGraph.IsMinimumImperfect.isPerfect_of_natCard_lt` gives the same conclusion on any
-finite vertex type. -/
+{forward_lean}`Fin n`; {forward}`SimpleGraph.IsMinimumImperfect.isPerfect_of_natCard_lt` gives the
+same conclusion on any finite vertex type. -/
 structure IsMinimumImperfect (G : SimpleGraph V) : Prop where
   /-- A minimum imperfect graph has a finite vertex type. -/
   finite : Finite V
@@ -345,8 +355,8 @@ structure IsMinimumImperfect (G : SimpleGraph V) : Prop where
   isBerge : G.IsBerge
   /-- A minimum imperfect graph is not perfect. -/
   not_isPerfect : ¬G.IsPerfect
-  /-- Every Berge graph on `Fin n`, for `n` less than the number of vertices of a minimum
-  imperfect graph, is perfect. -/
+  /-- Every Berge graph on {lean}`Fin n`, for {lean}`n` less than the number of vertices of a
+  minimum imperfect graph, is perfect. -/
   isPerfect_of_lt ⦃n : ℕ⦄ : n < Nat.card V → ∀ H : SimpleGraph (Fin n), H.IsBerge → H.IsPerfect
 
 namespace IsMinimumImperfect
@@ -395,8 +405,8 @@ theorem Iso.isMinimumImperfect_iff (e : G ≃g H) :
     G.IsMinimumImperfect ↔ H.IsMinimumImperfect :=
   ⟨fun h ↦ h.of_iso e, fun h ↦ h.of_iso e.symm⟩
 
-/-- If some Berge graph is not perfect, then some graph on some `Fin n` is minimum imperfect: take
-`n` least such that some Berge graph on `Fin n` is not perfect. -/
+/-- If some Berge graph is not perfect, then some graph on some {forward_lean}`Fin n` is minimum
+imperfect: take $`n` least such that some Berge graph on {forward_lean}`Fin n` is not perfect. -/
 theorem IsBerge.exists_isMinimumImperfect (hB : G.IsBerge) (hP : ¬G.IsPerfect) :
     ∃ (n : ℕ) (H : SimpleGraph (Fin n)), H.IsMinimumImperfect := by
   classical

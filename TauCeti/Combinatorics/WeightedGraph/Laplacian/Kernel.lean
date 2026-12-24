@@ -10,45 +10,52 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.Combinatorics.WeightedGraph.Laplacian.Basic
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic form and the kernels of the weighted Laplacians
 
-For a weighted graph `W` (a symmetric matrix with nonnegative entries), the combinatorial
-Laplacian `L = D - W` has the quadratic form `fᵀ L f = ½ ∑ᵢ ∑ⱼ Wᵢⱼ (fᵢ - fⱼ)²`, so `L` and the
-normalized Laplacian `𝓛 = D^{-1/2} L D^{-1/2}` are positive semidefinite. Consequently `L f = 0`
-exactly when `f` is constant along every path of the graph of positive weights, and the
-dimension of the kernel of `L` is the number of connected components of that graph. Off the
-vertices of degree `0`, whose rows and columns of `L` vanish, the diagonal matrices `D^{-1/2}` and
-`D⁻¹` are invertible; so `𝓛 g = 0` exactly when `g / √d` is constant on components, and the
-kernels of `𝓛` and of the random-walk Laplacian `L_rw = D⁻¹ L` have the same dimension.
+For a weighted graph $`W` (a symmetric matrix with nonnegative entries), the combinatorial Laplacian
+$`L = D - W` has the quadratic form
+$`f^{\top} L f = \frac{1}{2} \sum_i \sum_j W_{ij} (f_i - f_j)^2`, so $`L` and the normalized
+Laplacian $`\mathcal{L} = D^{-1/2} L D^{-1/2}` are positive semidefinite. Consequently $`L f = 0`
+exactly when $`f` is constant along every path of the graph of positive weights, and the dimension
+of the kernel of $`L` is the number of connected components of that graph. Off the vertices of
+degree $`0`, whose rows and columns of $`L` vanish, the diagonal matrices $`D^{-1/2}` and $`D^{-1}`
+are invertible; so $`\mathcal{L} g = 0` exactly when $`g / \sqrt{d}` is constant on components, and
+the kernels of $`\mathcal{L}` and of the random-walk Laplacian $`L_{\mathrm{rw}} = D^{-1} L` have
+the same dimension.
 
 ## Main results
 
-* `TauCeti.WeightedGraph.rank_normalizedLaplacian_add_card_connectedComponent`: the rank of
-  `𝓛` and the number of connected components sum to the number of vertices.
-* `TauCeti.WeightedGraph.eigenvalues₀_normalizedLaplacian_eq_zero`: the smallest sorted
-  eigenvalue of `𝓛` vanishes.
+* {forward}`TauCeti.WeightedGraph.rank_normalizedLaplacian_add_card_connectedComponent`: the rank of
+  $`\mathcal{L}` and the number of connected components sum to the number of vertices.
+* {forward}`TauCeti.WeightedGraph.eigenvalues₀_normalizedLaplacian_eq_zero`: the smallest sorted
+  eigenvalue of $`\mathcal{L}` vanishes.
 
-* `TauCeti.WeightedGraph.laplacian_quadForm`: the quadratic form of `L`, and the positive
-  semidefiniteness of `L` and of `𝓛`; `TauCeti.WeightedGraph.posSemidef_normalizedLaplacian`
-  restates the latter.
-* `TauCeti.WeightedGraph.laplacian_mulVec_eq_zero_iff_forall_reachable` and
-  `TauCeti.WeightedGraph.finrank_ker_laplacian`: the kernel of `L` consists of the functions
-  constant on connected components, and its dimension is the number of components.
-* `TauCeti.WeightedGraph.finrank_ker_normalizedLaplacian`: the kernel of `𝓛` is described by
-  `g / √d`, and the kernels of `𝓛` and `L_rw` both have the number of components as dimension.
+* {forward}`TauCeti.WeightedGraph.laplacian_quadForm`: the quadratic form of $`L`, and the positive
+  semidefiniteness of $`L` and of $`\mathcal{L}`;
+  {forward}`TauCeti.WeightedGraph.posSemidef_normalizedLaplacian` restates the latter.
+* {forward}`TauCeti.WeightedGraph.laplacian_mulVec_eq_zero_iff_forall_reachable` and
+  {forward}`TauCeti.WeightedGraph.finrank_ker_laplacian`: the kernel of $`L` consists of the
+  functions constant on connected components, and its dimension is the number of components.
+* {forward}`TauCeti.WeightedGraph.finrank_ker_normalizedLaplacian`: the kernel of $`\mathcal{L}` is
+  described by $`g / \sqrt{d}`, and the kernels of $`\mathcal{L}` and $`L_{\mathrm{rw}}` both have
+  the number of components as dimension.
 
 The proofs are adapted from the weighted-graph stand-in
-`ASGT/StandIns/KernelsAndSpectralMethods.lean` of lean-ASGT
-(<https://github.com/bjbraams/lean-ASGT>), with AI assistance (Claude); the dimension count
-reduces to Mathlib's `SimpleGraph.card_connectedComponent_eq_finrank_ker_mulVecLin_lapMatrix`.
+[ASGT/StandIns/KernelsAndSpectralMethods.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/StandIns/KernelsAndSpectralMethods.lean)
+of lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`), with AI assistance (Claude); the
+dimension count reduces to Mathlib's
+{name}`SimpleGraph.card_connectedComponent_eq_finrank_ker_mulVecLin_lapMatrix`.
 
 ## References
 
-* F. R. K. Chung, *Spectral Graph Theory*, CBMS Regional Conference Series in Mathematics 92,
+* F. R. K. Chung, _Spectral Graph Theory_, CBMS Regional Conference Series in Mathematics 92,
   American Mathematical Society, 1997, Lemma 1.7.
-* M. Fiedler, *Matrices and Graphs in Geometry*, Encyclopedia of Mathematics and its
+* M. Fiedler, _Matrices and Graphs in Geometry_, Encyclopedia of Mathematics and its
   Applications 139, Cambridge University Press, 2011, §6.1.
 -/
 
@@ -66,9 +73,10 @@ theorem posSemidef_normalizedLaplacian (hW : IsWeightedGraph W) :
   simpa [normalizedLaplacian_def] using (posSemidef_laplacian hW).conjTranspose_mul_mul_same
     (diagonal fun i ↦ (√(degree W i))⁻¹)
 
-/-- **The quadratic form of the Laplacian.** For a weighted graph,
-`fᵀ L f = ½ ∑ᵢ ∑ⱼ Wᵢⱼ (fᵢ - fⱼ)²`, and both the Laplacian `L` and the normalized Laplacian
-`𝓛 = D^{-1/2} L D^{-1/2}`, a congruence of `L` by a diagonal matrix, are positive semidefinite. -/
+/-- *The quadratic form of the Laplacian.* For a weighted graph,
+$`f^{\top} L f = \frac{1}{2} \sum_i \sum_j W_{ij} (f_i - f_j)^2`, and both the Laplacian $`L` and
+the normalized Laplacian $`\mathcal{L} = D^{-1/2} L D^{-1/2}`, a congruence of $`L` by a diagonal
+matrix, are positive semidefinite. -/
 theorem laplacian_quadForm (hW : IsWeightedGraph W) (f : V → ℝ) :
     f ⬝ᵥ (laplacian W *ᵥ f) = (1 / 2 : ℝ) * ∑ i, ∑ j, W i j * (f i - f j) ^ 2 ∧
       (laplacian W).PosSemidef ∧ (normalizedLaplacian W).PosSemidef := by
@@ -103,8 +111,8 @@ theorem laplacian_mulVec_eq_zero_iff_forall_reachable (hW : IsWeightedGraph W) (
       · exact Or.inr rfl
       · exact Or.inl (hij.antisymm (hW.nonneg i j))
 
-/-- **The kernel of the Laplacian.** For a weighted graph, `L f = 0` exactly when `f` is constant
-along every path of the graph of positive weights, and the dimension of the kernel of `L` is the
+/-- *The kernel of the Laplacian.* For a weighted graph, $`L f = 0` exactly when $`f` is constant
+along every path of the graph of positive weights, and the dimension of the kernel of $`L` is the
 number of connected components of that graph. -/
 theorem finrank_ker_laplacian [Fintype (positiveGraph W).ConnectedComponent]
     (hW : IsWeightedGraph W) :
@@ -136,11 +144,12 @@ theorem ker_mulVecLin_diagonal_mul_laplacian (hW : ∀ i j, 0 ≤ W i j) {s : V 
   · simp [mulVec, dotProduct, laplacian_apply_of_degree_eq_zero_left (hW i) hi]
   · simpa [mulVec_diagonal, hs i hi] using congrFun h i
 
-/-- **The kernels of the normalized Laplacians.** For a weighted graph, `𝓛 g = 0` exactly when
-`g / √d` is constant along every path of the graph of positive weights, and the kernels of the
-normalized Laplacian `𝓛` and of the random-walk Laplacian `L_rw` both have the number of
-connected components of that graph as dimension. Vertices of degree `0` are allowed: they are
-isolated, and the conventions `(√0)⁻¹ = 0` and `0⁻¹ = 0` give zero rows (and columns). -/
+/-- *The kernels of the normalized Laplacians.* For a weighted graph, $`\mathcal{L} g = 0` exactly
+when $`g / \sqrt{d}` is constant along every path of the graph of positive weights, and the kernels
+of the normalized Laplacian $`\mathcal{L}` and of the random-walk Laplacian $`L_{\mathrm{rw}}` both
+have the number of connected components of that graph as dimension. Vertices of degree $`0` are
+allowed: they are isolated, and the conventions $`(\sqrt{0})^{-1} = 0` and $`0^{-1} = 0` give zero
+rows (and columns). -/
 theorem finrank_ker_normalizedLaplacian [Fintype (positiveGraph W).ConnectedComponent]
     (hW : IsWeightedGraph W) :
     (∀ g : V → ℝ, normalizedLaplacian W *ᵥ g = 0 ↔
@@ -196,8 +205,8 @@ theorem rank_normalizedLaplacian_add_card_connectedComponent {W : Matrix V V ℝ
   have h := LinearMap.finrank_range_add_finrank_ker (normalizedLaplacian W).mulVecLin
   rwa [Module.finrank_fintype_fun_eq_card, hk, finrank_range_mulVecLin] at h
 
-/-- The sorted eigenvalues of the normalized Laplacian vanish from the index `n - 1` on: the
-smallest eigenvalue is `0`. -/
+/-- The sorted eigenvalues of the normalized Laplacian vanish from the index $`n - 1` on: the
+smallest eigenvalue is $`0`. -/
 theorem eigenvalues₀_normalizedLaplacian_eq_zero {W : Matrix V V ℝ}
     (hW : IsWeightedGraph W) (i : Fin (Fintype.card V)) (hi : Fintype.card V - 2 < i) :
     (posSemidef_normalizedLaplacian hW).isHermitian.eigenvalues₀ i = 0 := by

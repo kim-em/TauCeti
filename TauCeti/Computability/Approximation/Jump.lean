@@ -9,13 +9,15 @@ public import TauCeti.Computability.Approximation.Limit
 public import TauCeti.Computability.SingleOracle.Relative
 import TauCeti.Computability.SingleOracle.Limit
 
+set_option doc.verso true
+
 /-!
 # Approximating computations in the jump
 
-The jump of `Z` has a uniformly `Z`-computable approximation: at stage `s` ask whether the
+The jump of $`Z` has a uniformly $`Z`-computable approximation: at stage $`s` ask whether the
 bounded diagonal computation succeeds. Its bits converge to the jump's characteristic
 function. Running a bounded computation against these approximate bits and returning zero
-on failure gives a total approximation to any total function computable in `Z'`.
+on failure gives a total approximation to any total function computable in $`Z'`.
 
 Together with the computation of a limit in the jump, this proves both directions of the
 relativized Limit Lemma, for total functions between primitive-codable types and for
@@ -23,7 +25,7 @@ characteristic functions. No stabilization modulus is supplied or assumed comput
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Limit Lemma III.3.3.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Limit Lemma III.3.3.
 -/
 
 public section
@@ -32,8 +34,8 @@ open Filter Encodable TauCeti.Oracle.Single TauCeti.Approximation
 
 namespace Set
 
-/-- The bounded diagonal-halting approximation to `Z'`: one for a successful run at fuel `s`,
-zero otherwise. It is computable in `Z`, not necessarily computable without `Z`. -/
+/-- The bounded diagonal-halting approximation to $`Z'`: one for a successful run at fuel {lean}`s`,
+zero otherwise. It is computable in {lean}`Z`, not necessarily computable without {lean}`Z`. -/
 noncomputable def jumpApproximation (Z : Set ℕ) (s e : ℕ) : ℕ :=
   ((Code.evaln (Code.setAnswers Z) s (Denumerable.ofNat Code e) e).map fun _ => 1).getD 0
 
@@ -59,7 +61,7 @@ theorem jumpApproximation_eq_zero_iff (Z : Set ℕ) (s e : ℕ) :
   simp only [jumpApproximation]
   cases Code.evaln (Code.setAnswers Z) s (Denumerable.ofNat Code e) e <;> simp
 
-/-- The jump guesses are computable in `Z`, uniformly in the stage and argument. -/
+/-- The jump guesses are computable in {lean}`Z`, uniformly in the stage and argument. -/
 theorem computableIn₂_jumpApproximation (Z : Set ℕ) :
     ComputableIn₂ {Z.oracle} Z.jumpApproximation := by
   have hσ : ComputableIn₂ {Z.oracle} (fun (_ : ℕ) z => Z.indicator 1 z) :=
@@ -128,9 +130,9 @@ private theorem exists_computableIn_converges_of_computableIn_jump_nat {Z : Set 
       (t := fun s => s) (by simp) hσ tendsto_id hx
     exact he.mono fun s hs => by simp [f, hs, hd]
 
-/-- **Limit Lemma, approximating a computation in the jump.** Every total function between
-primitive-codable types that is computable in `Z'` is the pointwise eventually constant limit of a
-sequence of total functions computable uniformly in `Z`. -/
+/-- *Limit Lemma, approximating a computation in the jump.* Every total function between
+primitive-codable types that is computable in $`Z'` is the pointwise eventually constant limit of a
+sequence of total functions computable uniformly in {lean}`Z`. -/
 theorem exists_computableIn_converges_of_computableIn_jump {α β : Type*}
     [Primcodable α] [Primcodable β] {Z : Set ℕ} {g : α → β}
     (hg : ComputableIn {Z.jump.oracle} g) :
@@ -156,8 +158,8 @@ theorem exists_computableIn_converges_of_computableIn_jump {α β : Type*}
     exact (converges_iff_eventually.1 hconv' (encode x)).mono fun s hs => by
       simp [hs, decα, decβ, encodek]
 
-/-- **The relativized Limit Lemma.** A total function between primitive-codable types is
-computable in `Z'` exactly when it has a uniformly `Z`-computable pointwise eventually constant
+/-- *The relativized Limit Lemma.* A total function between primitive-codable types is computable in
+$`Z'` exactly when it has a uniformly {lean}`Z`-computable pointwise eventually constant
 approximation. -/
 theorem computableIn_jump_iff_exists_converges {α β : Type*} [Primcodable α] [Primcodable β]
     {Z : Set ℕ} {g : α → β} :
@@ -166,15 +168,15 @@ theorem computableIn_jump_iff_exists_converges {α β : Type*} [Primcodable α] 
   ⟨exists_computableIn_converges_of_computableIn_jump,
     fun ⟨_, hf, h⟩ => h.computableIn_jump hf⟩
 
-/-- **The relativized Limit Lemma for sets.** Reduction to `Z'` is equivalent to having a
-uniformly `Z`-computable approximation to the characteristic function. -/
+/-- *The relativized Limit Lemma for sets.* Reduction to $`Z'` is equivalent to having a
+uniformly {lean}`Z`-computable approximation to the characteristic function. -/
 theorem turingReducible_jump_iff_exists_converges {Z A : Set ℕ} :
     TuringReducible A.oracle Z.jump.oracle ↔
       ∃ f : ℕ → ℕ → ℕ, ComputableIn₂ {Z.oracle} f ∧ Converges f (A.indicator 1) := by
   rw [A.turingReducible_iff_computableIn_indicator, computableIn_jump_iff_exists_converges]
 
-/-- **The Limit Lemma, unrelativized.** A total function between primitive-codable types is
-computable in the halting set `∅'` exactly when it is the pointwise limit of a uniformly
+/-- *The Limit Lemma, unrelativized.* A total function between primitive-codable types is computable
+in the halting set {lean}`(∅ : Set ℕ).jump` exactly when it is the pointwise limit of a uniformly
 computable sequence. -/
 theorem computableIn_jump_empty_iff_exists_converges {α β : Type*}
     [Primcodable α] [Primcodable β] {g : α → β} :
@@ -182,9 +184,9 @@ theorem computableIn_jump_empty_iff_exists_converges {α β : Type*}
       ∃ f : ℕ → α → β, Computable₂ f ∧ Converges f g := by
   simp [computableIn_jump_iff_exists_converges]
 
-/-- **The Limit Lemma for sets, unrelativized.** A set is Turing reducible to the halting set
-`∅'` exactly when its characteristic function is the pointwise limit of a uniformly computable
-sequence. -/
+/-- *The Limit Lemma for sets, unrelativized.* A set is Turing reducible to the halting set
+{lean}`(∅ : Set ℕ).jump` exactly when its characteristic function is the pointwise limit of a
+uniformly computable sequence. -/
 theorem turingReducible_jump_empty_iff_exists_converges {A : Set ℕ} :
     TuringReducible A.oracle (∅ : Set ℕ).jump.oracle ↔
       ∃ f : ℕ → ℕ → ℕ, Computable₂ f ∧ Converges f (A.indicator 1) := by

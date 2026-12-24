@@ -9,22 +9,26 @@ public import Mathlib.Combinatorics.SimpleGraph.IncMatrix
 public import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Algebra.Order.Ring.Cast
 import TauCeti.Combinatorics.SimpleGraph.IncMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matchings and the incidence matrix
 
-Let `G` be a simple graph on a finite vertex type. An edge vector `x : G.edgeSet → R` has, at a
-vertex `v`, the sum `∑ e, G.incMatrix R v e * x e` of its values on the edges at `v`. The indicator
-vector of a matching has sum `1` at the vertices it covers and `0` elsewhere. Conversely, an
-integral nonnegative edge vector with sum at most `1` at every vertex is the indicator vector of a
-matching.
+Let $`G` be a simple graph on a finite vertex type. An edge vector $`x`, a function from
+{name}`SimpleGraph.edgeSet` of $`G` to $`R` has, at a vertex $`v`, the sum
+$`\sum_{e} \operatorname{incMatrix}(G, R, v, e) \cdot x(e)`, where {name}`SimpleGraph.incMatrix` is
+the incidence matrix, of its values on the edges at $`v`. The indicator vector of a matching has sum
+$`1` at the vertices it covers and $`0` elsewhere. Conversely, an integral nonnegative edge vector
+with sum at most $`1` at every vertex is the indicator vector of a matching.
 
 ## Main results
 
-* `SimpleGraph.Subgraph.IsMatching.sum_incMatrix_mul_indicator`: the sum at a vertex `v` of the
-  indicator vector of a matching `M` is `1` when `M` covers `v` and `0` otherwise.
-* `SimpleGraph.exists_isMatching_eq_indicator_of_sum_incMatrix_mul_le_one`: an integral
-  nonnegative edge vector with sum at most `1` at every vertex is the indicator vector of a
+* {forward}`SimpleGraph.Subgraph.IsMatching.sum_incMatrix_mul_indicator`: the sum at a vertex $`v`
+  of the indicator vector of a matching $`M` is $`1` when $`M` covers $`v` and $`0` otherwise.
+* {forward}`SimpleGraph.exists_isMatching_eq_indicator_of_sum_incMatrix_mul_le_one`: an integral
+  nonnegative edge vector with sum at most $`1` at every vertex is the indicator vector of a
   matching.
 -/
 
@@ -36,7 +40,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- The indicator vector of a matching has sum `1` at each vertex the matching covers and sum `0`
+/-- The indicator vector of a matching has sum $`1` at each vertex the matching covers and sum $`0`
 at every other vertex. -/
 theorem Subgraph.IsMatching.sum_incMatrix_mul_indicator {R : Type*} [NonAssocSemiring R]
     {M : G.Subgraph} (hM : M.IsMatching) (v : V) :
@@ -67,7 +71,7 @@ section LinearOrderedRing
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A nonnegative edge vector with sum at most `1` at every vertex is at most `1` on each edge. -/
+/-- A nonnegative edge vector with sum at most $`1` at every vertex is at most $`1` on each edge. -/
 theorem le_one_of_sum_incMatrix_mul_le_one {x : G.edgeSet → R} (hx₀ : 0 ≤ x)
     (hx : ∀ v, ∑ e : G.edgeSet, G.incMatrix R v e * x e ≤ 1) (e : G.edgeSet) : x e ≤ 1 := by
   obtain ⟨v, hv⟩ : ∃ v, v ∈ (e : Sym2 V) := ⟨_, Sym2.out_fst_mem _⟩
@@ -78,9 +82,9 @@ theorem le_one_of_sum_incMatrix_mul_le_one {x : G.edgeSet → R} (hx₀ : 0 ≤ 
         Finset.single_le_sum (f := fun e : G.edgeSet ↦ G.incMatrix R v e * x e)
           (fun e _ ↦ mul_nonneg (G.incMatrix_apply_nonneg v e) (hx₀ e)) (Finset.mem_univ e)
 
-/-- An integral nonnegative edge vector with sum at most `1` at every vertex is the indicator
+/-- An integral nonnegative edge vector with sum at most $`1` at every vertex is the indicator
 vector of a matching. This is a converse of
-`SimpleGraph.Subgraph.IsMatching.sum_incMatrix_mul_indicator`. -/
+{name}`SimpleGraph.Subgraph.IsMatching.sum_incMatrix_mul_indicator`. -/
 theorem exists_isMatching_eq_indicator_of_sum_incMatrix_mul_le_one {x : G.edgeSet → R}
     (hx₀ : 0 ≤ x) (hx : ∀ v, ∑ e : G.edgeSet, G.incMatrix R v e * x e ≤ 1)
     (hint : ∀ e, ∃ k : ℤ, x e = k) :

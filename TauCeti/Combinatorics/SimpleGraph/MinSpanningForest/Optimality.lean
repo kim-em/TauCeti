@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimality criteria for minimum spanning forests
@@ -24,21 +27,23 @@ and supply the optimality test used by greedy constructions.
 
 ## Main results
 
-* `SimpleGraph.IsSpanningForest.cycle_condition_iff_cut_condition`: the two conditions agree.
-* `SimpleGraph.IsSpanningForest.isMinSpanningForest_of_cycle`,
-  `SimpleGraph.IsSpanningForest.isMinSpanningForest_of_cut`: either condition makes a spanning
-  forest minimum.
-* `SimpleGraph.IsMinSpanningForest.le_of_mem_path`,
-  `SimpleGraph.IsMinSpanningForest.le_of_not_reachable`: a minimum spanning forest satisfies both
-  conditions, when addition reflects weight comparisons.
-* `SimpleGraph.isMinSpanningForest_iff_cycle`, `SimpleGraph.isMinSpanningForest_iff_cut`: the
-  optimality criteria, for weights in a linearly ordered cancellative commutative monoid.
+* {forward}`SimpleGraph.IsSpanningForest.cycle_condition_iff_cut_condition`: the two conditions
+  agree.
+* {forward}`SimpleGraph.IsSpanningForest.isMinSpanningForest_of_cycle`,
+  {forward}`SimpleGraph.IsSpanningForest.isMinSpanningForest_of_cut`: either condition makes a
+  spanning forest minimum.
+* {forward}`SimpleGraph.IsMinSpanningForest.le_of_mem_path`,
+  {forward}`SimpleGraph.IsMinSpanningForest.le_of_not_reachable`: a minimum spanning forest
+  satisfies both conditions, when addition reflects weight comparisons.
+* {forward}`SimpleGraph.isMinSpanningForest_iff_cycle`,
+  {forward}`SimpleGraph.isMinSpanningForest_iff_cut`: the optimality criteria, for weights in a
+  linearly ordered cancellative commutative monoid.
 
 ## References
 
-* Bernhard Korte and Jens Vygen, *Combinatorial Optimization*, sixth edition, Springer, 2018,
+* Bernhard Korte and Jens Vygen, _Combinatorial Optimization_, sixth edition, Springer, 2018,
   Theorem 6.3, for the optimality criteria on connected graphs with real weights.
-* Alexander Schrijver, *A Course in Combinatorial Optimization*, lecture notes, 2017,
+* Alexander Schrijver, _A Course in Combinatorial Optimization_, lecture notes, 2017,
   Chapter 1, for the cycle and cut optimality criteria.
 -/
 
@@ -142,8 +147,8 @@ theorem IsMinSpanningForest.le_of_mem_path (hF : IsMinSpanningForest w F G)
     (hF.totalWeight_le hswap)
 
 /-- If the forest has finitely many edges and weight comparisons are reflected by addition, every
-forest edge `f` weighs at most as much as each ambient edge whose ends are separated by deleting
-`f`. -/
+forest edge {lean}`f` weighs at most as much as each ambient edge whose ends are separated by
+deleting {lean}`f`. -/
 theorem IsMinSpanningForest.le_of_not_reachable (hF : IsMinSpanningForest w F G)
     {f : Sym2 V} (hf : f ∈ F.edgeSet) {u v : V} (huv : G.Adj u v)
     (hsep : ¬(F.deleteEdges {f}).Reachable u v) : w f ≤ w s(u, v) :=
@@ -156,7 +161,7 @@ section Cancellation
 
 variable [Finite V] [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
 
-/-- **The cycle optimality criterion.** A spanning forest is minimum if and only if every edge
+/-- *The cycle optimality criterion.* A spanning forest is minimum if and only if every edge
 of each forest path weighs at most as much as the ambient edge joining its ends. -/
 theorem isMinSpanningForest_iff_cycle (hF : F.IsSpanningForest G) :
     IsMinSpanningForest w F G ↔
@@ -164,7 +169,7 @@ theorem isMinSpanningForest_iff_cycle (hF : F.IsSpanningForest G) :
         ∀ f ∈ p.edges, w f ≤ w s(u, v) :=
   ⟨fun h _ _ huv _ hp _ hf ↦ h.le_of_mem_path huv hp hf, hF.isMinSpanningForest_of_cycle⟩
 
-/-- **The cut optimality criterion.** A spanning forest is minimum if and only if every forest
+/-- *The cut optimality criterion.* A spanning forest is minimum if and only if every forest
 edge weighs at most as much as any ambient edge whose ends are separated by its deletion. -/
 theorem isMinSpanningForest_iff_cut (hF : F.IsSpanningForest G) :
     IsMinSpanningForest w F G ↔

@@ -17,67 +17,84 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.DeriveCountable
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangular lattice: edges, faces and symmetries
 
-The triangular lattice `𝕋` has vertex set `ℤ × ℤ` and positive directions `e₁ = (1,0)`,
-`e₂ = (0,1)`, `e₃ = (1,1)`. Every edge is the segment from a vertex `v` to `v + e_k` for exactly
-one pair `(v, k)`, and every face is either the white triangle `W(v) = {v, v + e₁, v + e₃}` or
-the black triangle `B(v) = {v, v + e₂, v + e₃}`. This is the lattice of Aggarwal's universality
-paper, drawn on `ℤ²` rather than with angles `π/3`; lozenge tilings of regions of `𝕋` are the
-perfect matchings of the dual hexagonal graph, whose vertices are the faces of `𝕋`.
+The triangular lattice $`\mathbb{T}` has vertex set $`\mathbb{Z} \times \mathbb{Z}` and positive
+directions $`e_1 = (1,0)`, $`e_2 = (0,1)`, $`e_3 = (1,1)`. Every edge is the segment from a vertex
+$`v` to $`v + e_k` for exactly one pair $`(v, k)`, and every face is either the white triangle
+$`W(v) = \{v, v + e_1, v + e_3\}` or the black triangle $`B(v) = \{v, v + e_2, v + e_3\}`. This is
+the lattice of Aggarwal's universality paper, drawn on $`\mathbb{Z}^2` rather than with angles
+$`\pi/3`; lozenge tilings of regions of $`\mathbb{T}` are the perfect matchings of the dual
+hexagonal graph, whose vertices are the faces of $`\mathbb{T}`.
 
 This file fixes the carriers and their incidence, and the symmetries of the coloured lattice:
-the translations by `ℤ²` and the rotation `ρ(x, y) = (-y, x - y)` of order three.
+the translations by $`\mathbb{Z}^2` and the rotation $`\rho(x, y) = (-y, x - y)` of order three.
 
 ## Main definitions
 
-* `TauCeti.latticeDir`: the directions `e₁, e₂, e₃`, indexed by `Fin 3`.
-* `TauCeti.TriEdge`: an edge `(v, k)`, the segment from `v` to `TriEdge.target = v + e_k`.
-* `TauCeti.TriFace`: a face `W(v)` or `B(v)`, with its vertices `TriFace.vertices`, its edges
-  `TriFace.edges` and its edge of direction `k`, `TriFace.edge`.
-* `TauCeti.TriEdge.whiteFace`, `TauCeti.TriEdge.blackFace`, `TauCeti.TriEdge.faces`: the two faces
-  containing an edge.
-* `TauCeti.TriFace.across`: the face across the edge of direction `k` of a face.
-* `TauCeti.acrossOffset`: the offsets `δ_k` with `B(p + δ_k)` the face across the edge of
-  direction `k` of `W(p)`.
-* `TauCeti.vertexFaces`: the six faces containing a vertex.
-* `TauCeti.TriEdge.endpoints`: the unordered pair of endpoints of an edge, which determines it
-  (`TauCeti.TriEdge.endpoints_injective`).
-* The additive actions of `ℤ × ℤ` by translation on edges, faces and configurations
-  `TriEdge → Bool` (the last one Mathlib's `arrowAddAction`).
-* `TauCeti.latticeRot`, `TauCeti.TriEdge.rot`, `TauCeti.TriFace.rot`: the rotation `ρ` on vertices,
-  edges and faces.
-* `TauCeti.edgesOfDir k`: the set of all edges of direction `k`; `ρ` maps it onto
-  `edgesOfDir (k + 1)` (`TauCeti.image_rot_edgesOfDir`).
-* `TauCeti.TriFace.diagIndex`: the diagonal index `k` of a face, with `k ≤ x − y ≤ k + 1` on its
-  vertices (`TauCeti.TriFace.mem_vertices_iff`).
+* {forward}`TauCeti.latticeDir`: the directions $`e_1, e_2, e_3`, indexed by {lean}`Fin 3`.
+* {forward}`TauCeti.TriEdge`: an edge $`(v, k)`, the segment from $`v` to
+  {forward}`TauCeti.TriEdge.target` $`= v + e_k`.
+* {forward}`TauCeti.TriFace`: a face $`W(v)` or $`B(v)`, with its vertices
+  {forward (full := TauCeti.TriFace.vertices)}`TriFace.vertices`, its edges
+  {forward (full := TauCeti.TriFace.edges)}`TriFace.edges` and its edge of direction
+  {forward (full := TauCeti.TriEdge.k)}`k`, {forward (full := TauCeti.TriFace.edge)}`TriFace.edge`.
+* {forward}`TauCeti.TriEdge.whiteFace`, {forward}`TauCeti.TriEdge.blackFace`,
+  {forward}`TauCeti.TriEdge.faces`: the two faces containing an edge.
+* {forward}`TauCeti.TriFace.across`: the face across the edge of direction
+  {forward (full := TauCeti.TriEdge.k)}`k` of a face.
+* {forward}`TauCeti.acrossOffset`: the offsets $`\delta_k` with $`B(p + \delta_k)` the face across
+  the edge of direction {forward (full := TauCeti.TriEdge.k)}`k` of $`W(p)`.
+* {forward}`TauCeti.vertexFaces`: the six faces containing a vertex.
+* {forward}`TauCeti.TriEdge.endpoints`: the unordered pair of endpoints of an edge, which determines
+  it ({forward}`TauCeti.TriEdge.endpoints_injective`).
+* The additive actions of $`\mathbb{Z} \times \mathbb{Z}` by translation on edges, faces and
+  configurations {forward_lean (ns := TauCeti.instCountableTriFace)}`TriEdge → Bool` (the last one
+  Mathlib's {name}`arrowAddAction`).
+* {forward}`TauCeti.latticeRot`, {forward}`TauCeti.TriEdge.rot`, {forward}`TauCeti.TriFace.rot`: the
+  rotation $`\rho` on vertices, edges and faces.
+* {forward_lean}`TauCeti.edgesOfDir k`: the set of all edges of direction
+  {forward (full := TauCeti.TriEdge.k)}`k`; $`\rho` maps it onto
+  {forward_lean (ns := TauCeti.instCountableTriFace)}`edgesOfDir (k + 1)`
+  ({forward}`TauCeti.image_rot_edgesOfDir`).
+* {forward}`TauCeti.TriFace.diagIndex`: the diagonal index {forward (full := TauCeti.TriEdge.k)}`k`
+  of a face, with $`k \le x - y \le k + 1` on its vertices
+  ({forward}`TauCeti.TriFace.mem_vertices_iff`).
 
 ## Main statements
 
-* `TauCeti.TriFace.mem_edges_iff`: an edge lies exactly in its white and its black face.
-* `TauCeti.TriFace.mem_edges_iff_edge_eq`, `TauCeti.TriFace.card_edges`: a face has one edge of
-  each direction.
-* `TauCeti.TriFace.eq_of_mem_edges_of_mem_edges`, `TauCeti.TriFace.isWhite_ne_of_mem_edges`: two
-  distinct faces share at most one edge, and faces sharing an edge have opposite colours.
-* `TauCeti.TriFace.edge_mem_edges_iff`, `TauCeti.TriFace.across_across`: the faces containing the
-  edge `f.edge k` are `f` and `f.across k`, and crossing the same edge twice returns to `f`.
-* `TauCeti.mem_vertexFaces`, `TauCeti.card_vertexFaces`: exactly six faces contain a vertex.
-* `TauCeti.TriEdge.vadd_eq_self_iff`, `TauCeti.TriFace.vadd_eq_self_iff`: translations act freely.
-* `TauCeti.setOf_vadd_eq_true`: the edge set of a translated configuration is the translated edge
-  set.
-* `TauCeti.addOrderOf_latticeRot`, `TauCeti.TriEdge.orderOf_rot`, `TauCeti.TriFace.orderOf_rot`: `ρ`
-  has order three on vertices, edges and faces; `TauCeti.TriFace.edges_rot` and
-  `TauCeti.TriFace.vertices_rot` say it preserves incidence, and `TauCeti.TriEdge.rot_vadd` and
-  `TauCeti.TriFace.rot_vadd` that it commutes with translations up to `ρ` on the translation
-  vector.
+* {forward}`TauCeti.TriFace.mem_edges_iff`: an edge lies exactly in its white and its black face.
+* {forward}`TauCeti.TriFace.mem_edges_iff_edge_eq`, {forward}`TauCeti.TriFace.card_edges`: a face
+  has one edge of each direction.
+* {forward}`TauCeti.TriFace.eq_of_mem_edges_of_mem_edges`,
+  {forward}`TauCeti.TriFace.isWhite_ne_of_mem_edges`: two distinct faces share at most one edge, and
+  faces sharing an edge have opposite colours.
+* {forward}`TauCeti.TriFace.edge_mem_edges_iff`, {forward}`TauCeti.TriFace.across_across`: the faces
+  containing the edge {forward_lean (ns := TauCeti)}`TriFace.edge f k` are $`f` and
+  {forward_lean (ns := TauCeti)}`TriFace.across f k`, and crossing the same edge twice returns to
+  $`f`.
+* {forward}`TauCeti.mem_vertexFaces`, {forward}`TauCeti.card_vertexFaces`: exactly six faces contain
+  a vertex.
+* {forward}`TauCeti.TriEdge.vadd_eq_self_iff`, {forward}`TauCeti.TriFace.vadd_eq_self_iff`:
+  translations act freely.
+* {forward}`TauCeti.setOf_vadd_eq_true`: the edge set of a translated configuration is the
+  translated edge set.
+* {forward}`TauCeti.addOrderOf_latticeRot`, {forward}`TauCeti.TriEdge.orderOf_rot`,
+  {forward}`TauCeti.TriFace.orderOf_rot`: $`\rho` has order three on vertices, edges and faces;
+  {forward}`TauCeti.TriFace.edges_rot` and {forward}`TauCeti.TriFace.vertices_rot` say it preserves
+  incidence, and {forward}`TauCeti.TriEdge.rot_vadd` and {forward}`TauCeti.TriFace.rot_vadd` that it
+  commutes with translations up to $`\rho` on the translation vector.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 1.
 -/
 
@@ -87,8 +104,9 @@ open Pointwise
 
 namespace TauCeti
 
-/-- The positive directions `e₁ = (1,0)`, `e₂ = (0,1)`, `e₃ = (1,1)` of the triangular lattice on
-`ℤ × ℤ`. The direction `k ∈ {1, 2, 3}` is stored as the index `k - 1 : Fin 3`. -/
+/-- The positive directions $`e_1 = (1,0)`, $`e_2 = (0,1)`, $`e_3 = (1,1)` of the triangular lattice
+on $`\mathbb{Z} \times \mathbb{Z}`. The direction $`k \in \{1, 2, 3\}` is stored as the index
+$`k - 1`, an element of {lean}`Fin 3`. -/
 def latticeDir : Fin 3 → ℤ × ℤ := ![(1, 0), (0, 1), (1, 1)]
 
 @[simp] theorem latticeDir_zero : latticeDir 0 = (1, 0) := (rfl)
@@ -97,39 +115,40 @@ def latticeDir : Fin 3 → ℤ × ℤ := ![(1, 0), (0, 1), (1, 1)]
 
 @[simp] theorem latticeDir_two : latticeDir 2 = (1, 1) := (rfl)
 
-/-- A step along `e₂` and then along `e₁` is a step along `e₃`. -/
+/-- A step along $`e_2` and then along $`e_1` is a step along $`e_3`. -/
 @[simp] theorem add_latticeDir_one_add_latticeDir_zero (v : ℤ × ℤ) :
     v + (0, 1) + (1, 0) = v + (1, 1) := by
   ext <;> simp [add_assoc]
 
-/-- A step along `e₁` and then along `e₂` is a step along `e₃`. -/
+/-- A step along $`e_1` and then along $`e_2` is a step along $`e_3`. -/
 @[simp] theorem add_latticeDir_zero_add_latticeDir_one (v : ℤ × ℤ) :
     v + (1, 0) + (0, 1) = v + (1, 1) := by
   ext <;> simp [add_assoc]
 
-/-- An edge of the triangular lattice: the segment from `v` to `v + latticeDir k`. Every edge of
-the lattice has exactly one such name. -/
+/-- An edge of the triangular lattice: the segment from $`v` to {forward_lean}`v + latticeDir k`.
+Every edge of the lattice has exactly one such name. -/
 @[ext]
 structure TriEdge where
   /-- The initial vertex. -/
   v : ℤ × ℤ
-  /-- The direction, `0, 1, 2` for `e₁, e₂, e₃`. -/
+  /-- The direction, $`0, 1, 2` for $`e_1, e_2, e_3`. -/
   k : Fin 3
   deriving DecidableEq, Countable
 
-/-- A face of the triangular lattice: the white face `W(v) = {v, v + e₁, v + e₃}` when `isWhite`,
-the black face `B(v) = {v, v + e₂, v + e₃}` otherwise. -/
+/-- A face of the triangular lattice: the white face $`W(v) = \{v, v + e_1, v + e_3\}` when
+{forward (full := TauCeti.TriFace.isWhite)}`isWhite`, the black face
+$`B(v) = \{v, v + e_2, v + e_3\}` otherwise. -/
 @[ext]
 structure TriFace where
   /-- The lower-left vertex. -/
   v : ℤ × ℤ
-  /-- The colour: `true` for a white face, `false` for a black one. -/
+  /-- The colour: {name}`true` for a white face, {name}`false` for a black one. -/
   isWhite : Bool
   deriving DecidableEq, Countable
 
 namespace TriEdge
 
-/-- The final vertex `v + e_k` of an edge. -/
+/-- The final vertex $`v + e_k` of an edge. -/
 def target (e : TriEdge) : ℤ × ℤ := e.v + latticeDir e.k
 
 @[simp] theorem target_mk (v : ℤ × ℤ) (k : Fin 3) : (⟨v, k⟩ : TriEdge).target = v + latticeDir k :=
@@ -139,12 +158,12 @@ theorem v_ne_target (e : TriEdge) : e.v ≠ e.target := by
   obtain ⟨⟨x, y⟩, k⟩ := e
   fin_cases k <;> simp [Prod.ext_iff]
 
-/-- The white face containing an edge: `W(v)` for `(v, 1)` and `(v, 3)`, and `W(v - e₁)` for
-`(v, 2)`. -/
+/-- The white face containing an edge: $`W(v)` for $`(v, 1)` and $`(v, 3)`, and $`W(v - e_1)` for
+$`(v, 2)`. -/
 def whiteFace (e : TriEdge) : TriFace := ⟨if e.k = 1 then e.v - (1, 0) else e.v, true⟩
 
-/-- The black face containing an edge: `B(v - e₂)` for `(v, 1)`, and `B(v)` for `(v, 2)` and
-`(v, 3)`. -/
+/-- The black face containing an edge: $`B(v - e_2)` for $`(v, 1)`, and $`B(v)` for $`(v, 2)` and
+$`(v, 3)`. -/
 def blackFace (e : TriEdge) : TriFace := ⟨if e.k = 0 then e.v - (0, 1) else e.v, false⟩
 
 /-- The two faces containing an edge, its white face and its black face. -/
@@ -172,18 +191,18 @@ end TriEdge
 
 namespace TriFace
 
-/-- The three vertices of a face: `v, v + e₁, v + e₃` for `W(v)` and `v, v + e₂, v + e₃` for
-`B(v)`. -/
+/-- The three vertices of a face: $`v, v + e_1, v + e_3` for $`W(v)` and $`v, v + e_2, v + e_3` for
+$`B(v)`. -/
 def vertices (f : TriFace) : Finset (ℤ × ℤ) :=
   if f.isWhite then {f.v, f.v + (1, 0), f.v + (1, 1)} else {f.v, f.v + (0, 1), f.v + (1, 1)}
 
-/-- The three edges of a face: `(v,1)`, `(v+e₁,2)`, `(v,3)` for `W(v)` and `(v,2)`, `(v+e₂,1)`,
-`(v,3)` for `B(v)`. -/
+/-- The three edges of a face: $`(v,1)`, $`(v+e_1,2)`, $`(v,3)` for $`W(v)` and $`(v,2)`,
+$`(v+e_2,1)`, $`(v,3)` for $`B(v)`. -/
 def edges (f : TriFace) : Finset TriEdge :=
   if f.isWhite then {⟨f.v, 0⟩, ⟨f.v + (1, 0), 1⟩, ⟨f.v, 2⟩}
   else {⟨f.v, 1⟩, ⟨f.v + (0, 1), 0⟩, ⟨f.v, 2⟩}
 
-/-- The edge of direction `k` of a face. -/
+/-- The edge of direction {lean}`k` of a face. -/
 def edge (f : TriFace) (k : Fin 3) : TriEdge :=
   ⟨if f.isWhite then (if k = 1 then f.v + (1, 0) else f.v)
     else (if k = 0 then f.v + (0, 1) else f.v), k⟩
@@ -208,7 +227,7 @@ def edge (f : TriFace) (k : Fin 3) : TriEdge :=
 
 @[simp] theorem edge_k (f : TriFace) (k : Fin 3) : (f.edge k).k = k := (rfl)
 
-/-- **Incidence of edges and faces.** An edge lies in exactly two faces, its white face and its
+/-- *Incidence of edges and faces.* An edge lies in exactly two faces, its white face and its
 black face. -/
 theorem mem_edges_iff {f : TriFace} {e : TriEdge} :
     e ∈ f.edges ↔ f = e.whiteFace ∨ f = e.blackFace := by
@@ -217,7 +236,8 @@ theorem mem_edges_iff {f : TriFace} {e : TriEdge} :
   fin_cases k <;> cases c <;>
     simp [TriEdge.whiteFace, TriEdge.blackFace, TriEdge.ext_iff, TriFace.ext_iff] <;> omega
 
-/-- A face has exactly one edge of each direction: its edges are the `f.edge k`. -/
+/-- A face has exactly one edge of each direction: its edges are the
+{forward_lean (ns := TauCeti)}`TriFace.edge f k`. -/
 theorem mem_edges_iff_edge_eq {f : TriFace} {e : TriEdge} : e ∈ f.edges ↔ f.edge e.k = e := by
   obtain ⟨⟨a, b⟩, c⟩ := f
   obtain ⟨⟨x, y⟩, k⟩ := e
@@ -295,7 +315,7 @@ theorem v_mem_vertices_of_mem_edges {f : TriFace} {e : TriEdge} (he : e ∈ f.ed
   obtain ⟨⟨x, y⟩, k⟩ := e
   cases c <;> fin_cases k <;> simp [TriEdge.ext_iff] at he ⊢ <;> omega
 
-/-- The final vertex `e.target` of an edge of a face is a vertex of the face. -/
+/-- The final vertex {lean}`e.target` of an edge of a face is a vertex of the face. -/
 theorem target_mem_vertices_of_mem_edges {f : TriFace} {e : TriEdge} (he : e ∈ f.edges) :
     e.target ∈ f.vertices := by
   obtain ⟨⟨a, b⟩, c⟩ := f
@@ -348,7 +368,7 @@ theorem faces_injective : Function.Injective faces := by
 
 end TriEdge
 
-/-- A window containing every edge of every face meeting `F` contains `F`. -/
+/-- A window containing every edge of every face meeting {lean}`F` contains {lean}`F`. -/
 theorem subset_of_forall_mem_edges_imp_mem {F E : Finset TriEdge}
     (hE : ∀ e ∈ F, ∀ (f : TriFace) (e' : TriEdge), e ∈ f.edges → e' ∈ f.edges → e' ∈ E) :
     F ⊆ E := fun f hf =>
@@ -366,20 +386,20 @@ theorem TriFace.exists_ne_mem_edges {e : TriEdge} {f : TriFace} (he : e ∈ f.ed
 
 namespace TriFace
 
-/-- The face across the edge of direction `k` of `f`. -/
+/-- The face across the edge of direction {lean}`k` of {lean}`f`. -/
 def across (f : TriFace) (k : Fin 3) : TriFace :=
   if f.isWhite then (f.edge k).blackFace else (f.edge k).whiteFace
 
 theorem across_def (f : TriFace) (k : Fin 3) :
     f.across k = if f.isWhite then (f.edge k).blackFace else (f.edge k).whiteFace := (rfl)
 
-/-- The faces across the edges of `W(v)` are `B(v − e₂)`, `B(v + e₁)` and `B(v)`. -/
+/-- The faces across the edges of $`W(v)` are $`B(v - e_2)`, $`B(v + e_1)` and $`B(v)`. -/
 @[simp] theorem across_mk_true (v : ℤ × ℤ) (k : Fin 3) :
     (⟨v, true⟩ : TriFace).across k =
       ⟨if k = 0 then v - (0, 1) else if k = 1 then v + (1, 0) else v, false⟩ := by
   fin_cases k <;> rfl
 
-/-- The faces across the edges of `B(v)` are `W(v + e₂)`, `W(v − e₁)` and `W(v)`. -/
+/-- The faces across the edges of $`B(v)` are $`W(v + e_2)`, $`W(v - e_1)` and $`W(v)`. -/
 @[simp] theorem across_mk_false (v : ℤ × ℤ) (k : Fin 3) :
     (⟨v, false⟩ : TriFace).across k =
       ⟨if k = 0 then v + (0, 1) else if k = 1 then v - (1, 0) else v, true⟩ := by
@@ -404,13 +424,13 @@ theorem across_ne (f : TriFace) (k : Fin 3) : f.across k ≠ f := fun h => by
   have := congrArg isWhite h
   cases hf : f.isWhite <;> simp [hf] at this
 
-/-- A face other than `f` containing the edge `f.edge k` is the face across it. -/
+/-- A face other than {lean}`f` containing the edge {lean}`f.edge k` is the face across it. -/
 theorem eq_across_of_mem_edges {f g : TriFace} {k : Fin 3} (hg : f.edge k ∈ g.edges)
     (hne : g ≠ f) : g = f.across k :=
   (eq_or_eq_of_mem_edges (across_ne f k).symm (f.edge_mem_edges k) (f.edge_mem_edges_across k)
     hg).resolve_left hne
 
-/-- The two faces containing the edge `f.edge k` are `f` and the face across it. -/
+/-- The two faces containing the edge {lean}`f.edge k` are {lean}`f` and the face across it. -/
 theorem edge_mem_edges_iff {f g : TriFace} {k : Fin 3} :
     f.edge k ∈ g.edges ↔ g = f ∨ g = f.across k := by
   refine ⟨fun hg => or_iff_not_imp_left.2 (eq_across_of_mem_edges hg), ?_⟩
@@ -422,8 +442,8 @@ theorem edge_mem_edges_iff {f g : TriFace} {k : Fin 3} :
 
 end TriFace
 
-/-- The offsets `δ = (−e₂, e₁, 0)`: the black face across `W(p)` along direction `k` is
-`B(p + δ_k)`. -/
+/-- The offsets $`\delta = (-e_2, e_1, 0)`: the black face across $`W(p)` along direction
+{name (full := TauCeti.TriEdge.k)}`k` is $`B(p + \delta_k)`. -/
 def acrossOffset : Fin 3 → ℤ × ℤ :=
   ![(0, -1), (1, 0), (0, 0)]
 
@@ -433,15 +453,15 @@ def acrossOffset : Fin 3 → ℤ × ℤ :=
 
 @[simp] theorem acrossOffset_two : acrossOffset 2 = (0, 0) := (rfl)
 
-/-- The face across the edge of direction `k` of `W(p)` is `B(p + δ_k)`. -/
+/-- The face across the edge of direction {lean}`k` of $`W(p)` is $`B(p + \delta_k)`. -/
 theorem TriFace.across_mk_true_eq_add_acrossOffset (p : ℤ × ℤ) (k : Fin 3) :
     (⟨p, true⟩ : TriFace).across k = ⟨p + acrossOffset k, false⟩ := by
   fin_cases k <;> simp [sub_eq_add_neg]
 
 /-! ### The six faces at a vertex -/
 
-/-- The six faces containing the vertex `v`: `W(v)`, `W(v - e₁)`, `W(v - e₃)`, `B(v)`,
-`B(v - e₂)` and `B(v - e₃)`. -/
+/-- The six faces containing the vertex {lean}`v`: $`W(v)`, $`W(v - e_1)`, $`W(v - e_3)`, $`B(v)`,
+$`B(v - e_2)` and $`B(v - e_3)`. -/
 def vertexFaces (v : ℤ × ℤ) : Finset TriFace :=
   {⟨v, true⟩, ⟨v - (1, 0), true⟩, ⟨v - (1, 1), true⟩,
     ⟨v, false⟩, ⟨v - (0, 1), false⟩, ⟨v - (1, 1), false⟩}
@@ -450,7 +470,7 @@ theorem vertexFaces_def (v : ℤ × ℤ) :
     vertexFaces v = {⟨v, true⟩, ⟨v - (1, 0), true⟩, ⟨v - (1, 1), true⟩,
       ⟨v, false⟩, ⟨v - (0, 1), false⟩, ⟨v - (1, 1), false⟩} := (rfl)
 
-/-- The faces in `vertexFaces v` are exactly those having `v` as a vertex. -/
+/-- The faces in {lean}`vertexFaces v` are exactly those having {lean}`v` as a vertex. -/
 @[simp] theorem mem_vertexFaces {v : ℤ × ℤ} {f : TriFace} :
     f ∈ vertexFaces v ↔ v ∈ f.vertices := by
   obtain ⟨⟨a, b⟩, c⟩ := f
@@ -461,7 +481,7 @@ theorem vertexFaces_def (v : ℤ × ℤ) :
 
 namespace TriEdge
 
-/-- `ℤ²` acts on edges by translation, `w +ᵥ (v, k) = (w + v, k)`. -/
+/-- $`\mathbb{Z}^2` acts on edges by translation, $`w +_{\mathrm{v}} (v, k) = (w + v, k)`. -/
 instance : AddAction (ℤ × ℤ) TriEdge where
   vadd w e := ⟨w + e.v, e.k⟩
   zero_vadd e := TriEdge.ext (zero_add e.v) rfl
@@ -485,7 +505,9 @@ end TriEdge
 
 namespace TriFace
 
-/-- `ℤ²` acts on faces by translation, `w +ᵥ W(v) = W(w + v)` and `w +ᵥ B(v) = B(w + v)`. -/
+/-- $`\mathbb{Z}^2` acts on faces by translation, $`w +_{\mathrm{v}} W(v) = W(w + v)` and
+$`w +_{\mathrm{v}} B(v) = B(w + v)`.
+-/
 instance : AddAction (ℤ × ℤ) TriFace where
   vadd w f := ⟨w + f.v, f.isWhite⟩
   zero_vadd f := TriFace.ext (zero_add f.v) rfl
@@ -550,9 +572,10 @@ end TriEdge
   rw [← add_zero v, vertexFaces_add, Finset.card_vadd_finset]
   decide
 
-/-- `ℤ²` acts on configurations `ω : TriEdge → Bool` by `(w +ᵥ ω) e = ω (-w +ᵥ e)`
-(Mathlib's `arrowAddAction`), so that the edge set of `w +ᵥ ω` is the translate by `w` of the
-edge set of `ω` (`setOf_vadd_eq_true`). -/
+/-- $`\mathbb{Z}^2` acts on configurations $`\omega` of type {lean}`TriEdge → Bool` by
+$`(w +_{\mathrm{v}} \omega)(e) = \omega(-w +_{\mathrm{v}} e)` (Mathlib's {name}`arrowAddAction`), so
+that the edge set of $`w +_{\mathrm{v}} \omega` is the translate by $`w` of the edge set of
+$`\omega` ({forward}`setOf_vadd_eq_true`). -/
 instance : AddAction (ℤ × ℤ) (TriEdge → Bool) := arrowAddAction
 
 @[simp] theorem vadd_config_apply (w : ℤ × ℤ) (ω : TriEdge → Bool) (e : TriEdge) :
@@ -567,8 +590,8 @@ theorem setOf_vadd_eq_true (w : ℤ × ℤ) (ω : TriEdge → Bool) :
 
 /-! ### The rotation of order three -/
 
-/-- The rotation `ρ(x, y) = (-y, x - y)` of `ℤ²`. It maps `e₁ ↦ e₂ ↦ -e₃` and `e₃ ↦ -e₁`, and
-has order three. -/
+/-- The rotation $`\rho(x, y) = (-y, x - y)` of $`\mathbb{Z}^2`. It maps
+$`e_1 \mapsto e_2 \mapsto -e_3` and $`e_3 \mapsto -e_1`, and has order three. -/
 def latticeRot : ℤ × ℤ ≃+ ℤ × ℤ where
   toFun p := (-p.2, p.1 - p.2)
   invFun p := (p.2 - p.1, -p.1)
@@ -591,7 +614,7 @@ theorem latticeRot_latticeRot_latticeRot (p : ℤ × ℤ) :
     latticeRot (latticeRot (latticeRot p)) = p :=
   Prod.ext (by simp) (by simp; ring)
 
-/-- `ρ` has order three in the additive group `AddAut (ℤ × ℤ)` (whose addition is
+/-- $`\rho` has order three in the additive group {lean}`AddAut (ℤ × ℤ)` (whose addition is
 composition). -/
 theorem addOrderOf_latticeRot : addOrderOf (latticeRot : AddAut (ℤ × ℤ)) = 3 := by
   refine addOrderOf_eq_prime (AddEquiv.ext fun p => ?_) fun h => ?_
@@ -601,10 +624,11 @@ theorem addOrderOf_latticeRot : addOrderOf (latticeRot : AddAut (ℤ × ℤ)) = 
 
 namespace TriEdge
 
-/-- The rotation `ρ` on edges. It maps the segment from `v` to `v + e_k` onto the segment between
-`ρ v` and `ρ (v + e_k)`, of direction `k + 1`; since `ρ e₁ = e₂` is positive while `ρ e₂ = -e₃`
-and `ρ e₃ = -e₁` are negative, the initial vertex of the image is `ρ v` for `k = 1` and
-`ρ (v + e_k)` otherwise (`TriEdge.rot_v`, `TriEdge.target_rot`). -/
+/-- The rotation $`\rho` on edges. It maps the segment from {name}`v` to $`v + e_k` onto the segment
+between $`\rho v` and $`\rho (v + e_k)`, of direction $`k + 1`; since $`\rho e_1 = e_2` is positive
+while $`\rho e_2 = -e_3` and $`\rho e_3 = -e_1` are negative, the initial vertex of the image is
+$`\rho v` for $`k = 1` and $`\rho (v + e_k)` otherwise ({forward}`TriEdge.rot_v`,
+{forward}`TriEdge.target_rot`). -/
 def rot : Equiv.Perm TriEdge where
   toFun e := ⟨if e.k = 0 then latticeRot e.v else latticeRot e.target, e.k + 1⟩
   invFun e := ⟨latticeRot.symm (if e.k = 1 then e.v else e.v + latticeDir e.k), e.k + 2⟩
@@ -630,15 +654,15 @@ theorem rot_symm_apply (e : TriEdge) :
     rot.symm e = ⟨latticeRot.symm (if e.k = 1 then e.v else e.v + latticeDir e.k), e.k + 2⟩ :=
   (rfl)
 
-/-- `ρ` sends the edges of direction `k` to direction `k + 1`. -/
+/-- $`\rho` sends the edges of direction {name}`k` to direction $`k + 1`. -/
 @[simp] theorem rot_k (e : TriEdge) : (rot e).k = e.k + 1 := (rfl)
 
-/-- The initial vertex of `ρ e` is `ρ v` for `k = 1` and `ρ (v + e_k)` otherwise. -/
+/-- The initial vertex of $`\rho e` is $`\rho v` for $`k = 1` and $`\rho (v + e_k)` otherwise. -/
 @[simp] theorem rot_v (e : TriEdge) :
     (rot e).v = if e.k = 0 then latticeRot e.v else latticeRot e.target := (rfl)
 
-/-- The final vertex of `ρ e` is `ρ (v + e_k)` for `k = 1` and `ρ v` otherwise, so `ρ e` is the
-segment between `ρ v` and `ρ (v + e_k)`. -/
+/-- The final vertex of $`\rho e` is $`\rho (v + e_k)` for $`k = 1` and $`\rho v` otherwise, so
+$`\rho e` is the segment between $`\rho v` and $`\rho (v + e_k)`. -/
 @[simp] theorem target_rot (e : TriEdge) :
     (rot e).target = if e.k = 0 then latticeRot e.target else latticeRot e.v := by
   obtain ⟨⟨x, y⟩, k⟩ := e
@@ -647,25 +671,25 @@ segment between `ρ v` and `ρ (v + e_k)`. -/
 theorem rot_pow_three : rot ^ 3 = 1 := by
   ext ⟨⟨x, y⟩, k⟩ <;> fin_cases k <;> simp +decide [pow_succ, rot_apply] <;> omega
 
-/-- `ρ` has order three on edges. -/
+/-- $`\rho` has order three on edges. -/
 theorem orderOf_rot : orderOf rot = 3 := by
   refine orderOf_eq_prime rot_pow_three fun h => ?_
   simpa [rot_apply] using congrArg (fun φ : Equiv.Perm TriEdge => (φ ⟨0, 0⟩).k) h
 
-/-- `ρ` commutes with translations up to `ρ` on the translation vector. -/
+/-- $`\rho` commutes with translations up to $`\rho` on the translation vector. -/
 @[simp] theorem rot_vadd (w : ℤ × ℤ) (e : TriEdge) : rot (w +ᵥ e) = latticeRot w +ᵥ rot e := by
   ext <;> simp [rot_apply] <;> split_ifs <;> simp <;> abel
 
 end TriEdge
 
-/-- The set of all edges of direction `k`. -/
+/-- The set of all edges of direction {lean}`k`. -/
 def edgesOfDir (k : Fin 3) : Set TriEdge :=
   {e | e.k = k}
 
 @[simp] theorem mem_edgesOfDir {k : Fin 3} {e : TriEdge} : e ∈ edgesOfDir k ↔ e.k = k :=
   Iff.rfl
 
-/-- `ρ` maps the edges of direction `k` onto the edges of direction `k + 1`. -/
+/-- $`\rho` maps the edges of direction {lean}`k` onto the edges of direction $`k + 1`. -/
 @[simp] theorem image_rot_edgesOfDir (k : Fin 3) :
     TriEdge.rot '' edgesOfDir k = edgesOfDir (k + 1) := by
   ext e
@@ -674,7 +698,8 @@ def edgesOfDir (k : Fin 3) : Set TriEdge :=
 
 namespace TriFace
 
-/-- The rotation `ρ` on faces: `ρ W(v) = W(ρ v - e₁)` and `ρ B(v) = B(ρ v - e₃)`. -/
+/-- The rotation $`\rho` on faces: $`\rho W(v) = W(\rho v - e_1)` and
+$`\rho B(v) = B(\rho v - e_3)`. -/
 def rot : Equiv.Perm TriFace where
   toFun f := ⟨latticeRot f.v - if f.isWhite then (1, 0) else (1, 1), f.isWhite⟩
   invFun f := ⟨latticeRot.symm (f.v + if f.isWhite then (1, 0) else (1, 1)), f.isWhite⟩
@@ -702,37 +727,37 @@ theorem rot_symm_apply (f : TriFace) :
 @[simp] theorem rot_v (f : TriFace) :
     (rot f).v = latticeRot f.v - if f.isWhite then (1, 0) else (1, 1) := (rfl)
 
-/-- `ρ` preserves colours. -/
+/-- $`\rho` preserves colours. -/
 @[simp] theorem rot_isWhite (f : TriFace) : (rot f).isWhite = f.isWhite := (rfl)
 
 theorem rot_pow_three : rot ^ 3 = 1 := by
   ext ⟨⟨x, y⟩, c⟩ <;> cases c <;> simp [pow_succ, rot_apply] <;> omega
 
-/-- `ρ` has order three on faces. -/
+/-- $`\rho` has order three on faces. -/
 theorem orderOf_rot : orderOf rot = 3 := by
   refine orderOf_eq_prime rot_pow_three fun h => ?_
   simpa [rot_apply] using congrArg (fun φ : Equiv.Perm TriFace => (φ ⟨0, true⟩).v) h
 
-/-- `ρ` commutes with translations up to `ρ` on the translation vector. -/
+/-- $`\rho` commutes with translations up to $`\rho` on the translation vector. -/
 @[simp] theorem rot_vadd (w : ℤ × ℤ) (f : TriFace) : rot (w +ᵥ f) = latticeRot w +ᵥ rot f := by
   ext <;> simp [rot_apply] <;> split_ifs <;> simp <;> abel
 
-/-- `ρ` maps the vertices of a face onto the vertices of its image. -/
+/-- $`\rho` maps the vertices of a face onto the vertices of its image. -/
 @[simp] theorem vertices_rot (f : TriFace) :
     (rot f).vertices = f.vertices.map latticeRot.toEquiv.toEmbedding := by
   obtain ⟨⟨x, y⟩, c⟩ := f
   ext ⟨p, q⟩
   cases c <;> simp [rot_apply] <;> omega
 
-/-- `ρ` maps the edges of a face onto the edges of its image. -/
+/-- $`\rho` maps the edges of a face onto the edges of its image. -/
 @[simp] theorem edges_rot (f : TriFace) :
     (rot f).edges = f.edges.map (TriEdge.rot).toEmbedding := by
   obtain ⟨⟨x, y⟩, c⟩ := f
   ext ⟨⟨p, q⟩, j⟩
   cases c <;> fin_cases j <;> simp [rot_apply, TriEdge.rot_apply, TriEdge.ext_iff] <;> omega
 
-/-- The edge of direction `k` of the image of a face under `ρ` is the image of the edge of
-direction `k - 1` of the face. -/
+/-- The edge of direction {lean}`k` of the image of a face under $`\rho` is the image of the edge of
+direction $`k - 1` of the face. -/
 @[simp] theorem edge_rot (f : TriFace) (k : Fin 3) :
     (rot f).edge k = TriEdge.rot (f.edge (k - 1)) := by
   have h : TriEdge.rot (f.edge (k - 1)) ∈ (rot f).edges := by
@@ -763,7 +788,7 @@ theorem vadd_mem_edges_vadd {w : ℤ × ℤ} {e : TriEdge} {f : TriFace} :
 
 end TriEdge
 
-/-- `ρ` maps the six faces at a vertex onto the six faces at its image. -/
+/-- $`\rho` maps the six faces at a vertex onto the six faces at its image. -/
 theorem vertexFaces_rot (v : ℤ × ℤ) :
     vertexFaces (latticeRot v) = (vertexFaces v).map TriFace.rot.toEmbedding := by
   ext f
@@ -776,7 +801,7 @@ theorem vertexFaces_rot (v : ℤ × ℤ) :
 
 namespace TriEdge
 
-/-- The unordered pair `s(v, v + e_k)` of endpoints of an edge. -/
+/-- The unordered pair $`s(v, v + e_k)` of endpoints of an edge. -/
 def endpoints (e : TriEdge) : Sym2 (ℤ × ℤ) := s(e.v, e.target)
 
 theorem endpoints_def (e : TriEdge) : e.endpoints = s(e.v, e.target) := (rfl)
@@ -832,7 +857,8 @@ theorem mem_vertices_iff_of_ne {f : TriFace} {i j : Fin 3} (hij : i ≠ j) {u : 
   obtain ⟨⟨x, y⟩, _ | _⟩ := f <;> fin_cases i <;> fin_cases j <;>
     simp_all [Prod.ext_iff] <;> omega
 
-/-- The diagonal index `k` of a face: `x − y` lies between `k` and `k + 1` on its vertices. -/
+/-- The diagonal index {name (full := TauCeti.TriEdge.k)}`k` of a face: $`x - y` lies between
+{name (full := TauCeti.TriEdge.k)}`k` and $`k + 1` on its vertices. -/
 def diagIndex (f : TriFace) : ℤ :=
   if f.isWhite then f.v.1 - f.v.2 else f.v.1 - f.v.2 - 1
 
@@ -843,8 +869,9 @@ def diagIndex (f : TriFace) : ℤ :=
     (⟨v, false⟩ : TriFace).diagIndex = v.1 - v.2 - 1 :=
   (rfl)
 
-/-- The vertices of a face with base vertex `(m, n)` and diagonal index `k` are the lattice
-points `(x, y)` with `m ≤ x ≤ m + 1`, `n ≤ y ≤ n + 1` and `k ≤ x − y ≤ k + 1`. -/
+/-- The vertices of a face with base vertex $`(m, n)` and diagonal index
+{name (full := TauCeti.TriEdge.k)}`k` are the lattice points $`(x, y)` with $`m \le x \le m + 1`,
+$`n \le y \le n + 1` and $`k \le x - y \le k + 1`. -/
 theorem mem_vertices_iff (f : TriFace) (u : ℤ × ℤ) :
     u ∈ f.vertices ↔ (f.v.1 ≤ u.1 ∧ u.1 ≤ f.v.1 + 1) ∧ (f.v.2 ≤ u.2 ∧ u.2 ≤ f.v.2 + 1) ∧
       (f.diagIndex ≤ u.1 - u.2 ∧ u.1 - u.2 ≤ f.diagIndex + 1) := by

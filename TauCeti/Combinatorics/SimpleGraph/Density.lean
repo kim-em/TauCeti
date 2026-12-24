@@ -45,9 +45,10 @@ from $`p |s| |t|` is controlled by the deviations of the counts of related point
 
 For graphs, {forward}`SimpleGraph.edgeDensityIcc` applied to $`G`, $`s` and $`t` bundles the
 real-valued edge density as an element of {lean}`Set.Icc (0 : ℝ) 1`, and
-`SimpleGraph.patternDensity G e s t` is the edge density of $`(s, t)` if $`e` holds and the nonedge
-density $`1 - d(s, t)` otherwise: the density factor of a pair in the predicted count of an induced
-pattern. It lies in $`[0, 1]` and changes by exactly as much as the edge density.
+{forward}`SimpleGraph.patternDensity` applied to $`G`, $`e`, $`s` and $`t` is the edge density of
+$`(s, t)` if $`e` holds and the nonedge density $`1 - d(s, t)` otherwise: the density factor of a
+pair in the predicted count of an induced pattern. It lies in $`[0, 1]`
+and changes by exactly as much as the edge density.
 -/
 
 public section

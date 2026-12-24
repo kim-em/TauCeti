@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Basic
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Greedy.Basic
 
+set_option doc.verso true
+
 /-!
 # Optimality of greedy edge colourings
 
@@ -29,7 +31,7 @@ variable {V R : Type*} [Finite V] [AddCommMonoid R] [LinearOrder R]
   [IsOrderedAddMonoid R] {w : Sym2 V → R} {G : SimpleGraph V}
   {B D : Set (Sym2 V)}
 
-/-- **The greedy theorem.** Every greedy edge colouring of a finite graph extends to a
+/-- *The greedy theorem.* Every greedy edge colouring of a finite graph extends to a
 minimum spanning forest containing every blue edge and no red edge. -/
 theorem exists_isMinSpanningForest (h : GreedyColoring w G B D) :
     ∃ F, IsMinSpanningForest w F G ∧ B ⊆ F.edgeSet ∧ Disjoint F.edgeSet D := by

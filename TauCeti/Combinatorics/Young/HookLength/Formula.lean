@@ -12,89 +12,98 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Combinatorics.Young.StandardTableau.Reading
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius determinant formula and the hook-length formula
 
-Let `μ` be a Young diagram with `n = μ.card` cells and let `f^μ = TauCeti.standardCount μ` be its
-number of standard Young tableaux. This file proves the **multiplicative hook-length formula**
+Let $`\mu` be a Young diagram with $`n = \operatorname{card}(\mu)` cells and let $`f^{\mu}` =
+{forward}`TauCeti.standardCount` $`\mu` be its number of standard Young tableaux. This file proves
+the *multiplicative hook-length formula*
 
-`f^μ * ∏ c ∈ μ.cells, hookLength μ c = n !`
+$`f^{\mu} \cdot \prod_{c \in \mu} \operatorname{hookLength}(\mu, c) = n!`
 
-(`TauCeti.standardCount_mul_prod_hookLength`). It carries no division obligation. The familiar
-quotient form `f^μ = n ! / ∏ hooks` is
-derived from it at the end of the file, over `ℕ` in
-`TauCeti.standardCount_eq_factorial_div_prod_hookLength` and over a semifield of characteristic
-zero in `TauCeti.cast_standardCount_eq_factorial_div_prod_hookLength`; the `ℕ`-division is exact
-because the product of the hook lengths divides `n !`
-(`YoungDiagram.prod_hookLength_dvd_factorial`), with `f^μ` as cofactor.
+({forward}`TauCeti.standardCount_mul_prod_hookLength`). It carries no division obligation. The
+familiar quotient form $`f^{\mu} = n! / \prod \text{hooks}` is derived from it at the end of the
+file, over $`\mathbb{N}` in {forward}`TauCeti.standardCount_eq_factorial_div_prod_hookLength` and
+over a semifield of characteristic zero in
+{forward}`TauCeti.cast_standardCount_eq_factorial_div_prod_hookLength`; the $`\mathbb{N}`-division
+is exact because the product of the hook lengths divides $`n!`
+({forward}`YoungDiagram.prod_hookLength_dvd_factorial`), with $`f^{\mu}` as cofactor.
 
 ## The route
 
-Fix a bound `r` on the number of rows and write `βᵢ = μ.rowLen i + (r - 1 - i)` for the
-beta-numbers `YoungDiagram.betaNumber μ r i`, which strictly decrease across
-`i < j < r`. The hook lengths are already related to them by
-`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`:
+Fix a bound $`r` on the number of rows and write
+$`\beta_i = \operatorname{rowLen}(\mu, i) + (r - 1 - i)` for the beta-numbers
+{forward_lean}`YoungDiagram.betaNumber μ r i`, which strictly decrease across $`i < j < r`. The hook
+lengths are already related to them by
+{name}`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`:
 
-`(∏ c ∈ μ.cells, hookLength μ c) * ∏_{i < j < r} (βᵢ - βⱼ) = ∏_{i < r} βᵢ !`.
+$`\left(\prod_{c \in \mu} \operatorname{hookLength}(\mu, c)\right) \cdot \prod_{i < j < r} (\beta_i - \beta_j) = \prod_{i < r} \beta_i!`.
 
-What remains, and is the substance of this file, is the **Frobenius determinant formula**
+What remains, and is the substance of this file, is the *Frobenius determinant formula*
 
-`f^μ * ∏_{i < r} βᵢ ! = n ! * ∏_{i < j < r} (βᵢ - βⱼ)`
+$`f^{\mu} \cdot \prod_{i < r} \beta_i! = n! \cdot \prod_{i < j < r} (\beta_i - \beta_j)`
 
-(`TauCeti.standardCount_mul_prod_factorial_betaNumber`). Dividing one by the other cancels the
-Vandermonde-style product, which is positive, and leaves the hook-length formula.
+({forward}`TauCeti.standardCount_mul_prod_factorial_betaNumber`). Dividing one by the other cancels
+the Vandermonde-style product, which is positive, and leaves the hook-length formula.
 
-The Frobenius formula is proved by induction on `n` along the corner recursion
-`TauCeti.standardCount_eq_sum_corners`, `f^μ = ∑_{c a corner} f^{μ ∖ c}`. Erasing a corner lowers
-the beta-number of its row by one and leaves the others alone
-(`YoungDiagram.IsCorner.betaNumber_erase`), and `βᵢ ! = βᵢ * (βᵢ - 1) !` converts the induction
-hypothesis for `μ ∖ c` into a statement about `μ`. Summing it over the corners reduces the
-induction step to an identity between Vandermonde-style products,
+The Frobenius formula is proved by induction on $`n` along the corner recursion
+{name}`TauCeti.standardCount_eq_sum_corners`,
+$`f^{\mu} = \sum_{c \text{ a corner}} f^{\mu \setminus c}`. Erasing a corner lowers the beta-number
+of its row by one and leaves the others alone ({name}`YoungDiagram.IsCorner.betaNumber_erase`), and
+$`\beta_i! = \beta_i \cdot (\beta_i - 1)!` converts the induction hypothesis for $`\mu \setminus c`
+into a statement about $`\mu`. Summing it over the corners reduces the induction step to an identity
+between Vandermonde-style products,
 
-`∑_{i < r} βᵢ * ∏_{k < l < r} (β^{(i)}_k - β^{(i)}_l)`
-` = (∑_{i < r} βᵢ - ∑_{i < r} i) * ∏_{k < l < r} (β_k - β_l)`
+$`\sum_{i < r} \beta_i \cdot \prod_{k < l < r} (\beta^{(i)}_k - \beta^{(i)}_l)`
+$`= (\sum_{i < r} \beta_i - \sum_{i < r} i) \cdot \prod_{k < l < r} (\beta_k - \beta_l)`
 
-where `β^{(i)}` lowers `βᵢ` by one, which is `TauCeti.sum_mul_prod_sub_update_sub_one`. Two
-bookkeeping facts fit the two sides together. First, the rows of the corners inject into
-`{0, …, r - 1}`,
-because a corner is the last cell of its row; and a row `i < r` carrying no corner contributes
-nothing to the left-hand sum, since either `βᵢ = 0` or `βᵢ₊₁ = βᵢ - 1` with `i + 1 < r`, which
-puts a zero factor in its product. Second, `∑_{i < r} βᵢ - ∑_{i < r} i = n`, because the row
-lengths sum to `n` and the shifts `r - 1 - i` are a reflection of `0, 1, …, r - 1`.
+where $`\beta^{(i)}` lowers $`\beta_i` by one, which is
+{name}`TauCeti.sum_mul_prod_sub_update_sub_one`. Two bookkeeping facts fit the two sides together.
+First, the rows of the corners inject into $`\{0, \ldots, r - 1\}`, because a corner is the last
+cell of its row; and a row $`i < r` carrying no corner contributes nothing to the left-hand sum,
+since either $`\beta_i = 0` or $`\beta_{i+1} = \beta_i - 1` with $`i + 1 < r`, which puts a zero
+factor in its product. Second, $`\sum_{i < r} \beta_i - \sum_{i < r} i = n`, because the row lengths
+sum to $`n` and the shifts $`r - 1 - i` are a reflection of $`0, 1, \ldots, r - 1`.
 
 ## The contents of the erased corners
 
-Weighting each erased corner by its content `j - i` gives a second identity of the same kind,
+Weighting each erased corner by its content $`j - i` gives a second identity of the same kind,
 
-`n · ∑_{c a corner} content(c) · f^{μ ∖ c} = 2 · (∑_{c ∈ μ} content(c)) · f^μ`
+$`n \cdot \sum_{c \text{ a corner}} \operatorname{content}(c) \cdot f^{\mu \setminus c} = 2 \cdot \left(\sum_{c \in \mu} \operatorname{content}(c)\right) \cdot f^{\mu}`
 
-(`TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`).  A corner in the row `i` has content
-`βᵢ - r`, so with the factorials cleared by the Frobenius determinant formula the left side becomes
-`∑ᵢ (βᵢ - r) βᵢ` times the product with `βᵢ` lowered, which the first and second lowering
-identities (`TauCeti.sum_mul_prod_sub_update_sub_one`, `TauCeti.sum_sq_mul_prod_sub_update_sub_one`)
-evaluate; the content sum of `μ`, computed row by row, is the matching polynomial in the
-beta-numbers.  This is the combinatorial input of Frobenius's formula for the character values of
-the symmetric group at a transposition.
+({forward}`TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`). A corner in the row $`i` has
+content $`\beta_i - r`, so with the factorials cleared by the Frobenius determinant formula the left
+side becomes $`\sum_i (\beta_i - r) \beta_i` times the product with $`\beta_i` lowered, which the
+first and second lowering identities ({name}`TauCeti.sum_mul_prod_sub_update_sub_one`,
+{name}`TauCeti.sum_sq_mul_prod_sub_update_sub_one`) evaluate; the content sum of $`\mu`, computed
+row by row, is the matching polynomial in the beta-numbers. This is the combinatorial input of
+Frobenius's formula for the character values of the symmetric group at a transposition.
 
 ## Main results
 
-* `TauCeti.standardCount_mul_prod_factorial_betaNumber`: **the Frobenius determinant formula.**
-* `TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`: **the contents of the erased
-  corners.**
-* `TauCeti.standardCount_mul_prod_hookLength`: **the multiplicative hook-length formula.**
-* `YoungDiagram.prod_hookLength_dvd_factorial`: the product of the hook lengths divides `n !`.
-* `TauCeti.standardCount_eq_factorial_div_prod_hookLength` and
-  `TauCeti.cast_standardCount_eq_factorial_div_prod_hookLength`: **the hook-length formula in
-  quotient form**, over `ℕ` and over a semifield of characteristic zero.
-* `TauCeti.cast_factorial_div_standardCount_eq_prod_hookLength`: the same formula solved for the
-  hook product instead.
+* {forward}`TauCeti.standardCount_mul_prod_factorial_betaNumber`: *the Frobenius determinant
+  formula.*
+* {forward}`TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`: *the contents of the erased
+  corners.*
+* {forward}`TauCeti.standardCount_mul_prod_hookLength`: *the multiplicative hook-length formula.*
+* {forward}`YoungDiagram.prod_hookLength_dvd_factorial`: the product of the hook lengths divides
+  $`n!`.
+* {forward}`TauCeti.standardCount_eq_factorial_div_prod_hookLength` and
+  {forward}`TauCeti.cast_standardCount_eq_factorial_div_prod_hookLength`: *the hook-length formula
+  in quotient form*, over $`\mathbb{N}` and over a semifield of characteristic zero.
+* {forward}`TauCeti.cast_factorial_div_standardCount_eq_prod_hookLength`: the same formula solved
+  for the hook product instead.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I, Section
-  1, Example 1, and Section 7, Example 6, for the beta-number route to the hook-length formula.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 3.10.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 1, Example 1, and Section 7, Example 6, for the beta-number route to the hook-length
+  formula.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 3.10.
 -/
 
 public section
@@ -107,7 +116,7 @@ variable {μ : YoungDiagram} {r i : ℕ}
 
 /-- A row inside the bound that carries no corner and whose beta-number is nonzero is followed,
 still inside the bound, by a row whose beta-number is one smaller: either the row is empty and
-only the shift `r - 1 - i` contributes, or the row below it has the same length. -/
+only the shift $`r - 1 - i` contributes, or the row below it has the same length. -/
 private theorem betaNumber_succ_add_one_of_forall_ne (hr : μ.colLen 0 ≤ r) (hi : i < r)
     (hβ : μ.betaNumber r i ≠ 0) (hno : ∀ c ∈ corners μ, c.1 ≠ i) :
     i + 1 < r ∧ μ.betaNumber r (i + 1) + 1 = μ.betaNumber r i := by
@@ -173,8 +182,9 @@ private theorem sum_corners_eq_sum_range {μ : YoungDiagram} {r : ℕ} (hr : μ.
     exact mem_range.mpr (((mem_corners.mp hc).fst_lt_colLen_zero).trans_le hr)
   · exact hF i hi fun c hc h => hni (Finset.mem_image.mpr ⟨c, hc, h⟩)
 
-/-- The beta-numbers overshoot the number of cells by exactly `0 + 1 + ⋯ + (r - 1)`: the shifts
-`r - 1 - i` of `YoungDiagram.sum_betaNumber` are a reflection of `0, 1, …, r - 1`. -/
+/-- The beta-numbers overshoot the number of cells by exactly $`0 + 1 + \cdots + (r - 1)`: the
+shifts $`r - 1 - i` of {name}`YoungDiagram.sum_betaNumber` are a reflection of
+$`0, 1, \ldots, r - 1`. -/
 private theorem sum_betaNumber_sub_sum_range (μ : YoungDiagram) {r : ℕ} (hr : μ.colLen 0 ≤ r) :
     (∑ i ∈ range r, (μ.betaNumber r i : ℤ)) - ∑ i ∈ range r, (i : ℤ) = (μ.card : ℤ) := by
   have hsum : ∑ i ∈ range r, μ.betaNumber r i = μ.card + ∑ i ∈ range r, i := by
@@ -186,8 +196,8 @@ private theorem sum_betaNumber_sub_sum_range (μ : YoungDiagram) {r : ℕ} (hr :
   push_cast
   ring
 
-/-- The induction hypothesis of `standardCount_mul_prod_factorial_betaNumber_aux` at a corner `c`
-of `μ`, rescaled by the beta-number of the row of `c`. -/
+/-- The induction hypothesis of {forward}`TauCeti.standardCount_mul_prod_factorial_betaNumber_aux`
+at a corner {lean}`c` of {lean}`μ`, rescaled by the beta-number of the row of {lean}`c`. -/
 private theorem standardCount_erase_mul_prod_factorial_betaNumber {n : ℕ}
     (ih : ∀ (μ : YoungDiagram) (r : ℕ), μ.card = n → μ.colLen 0 ≤ r →
       (standardCount μ : ℤ) * ∏ i ∈ range r, ((μ.betaNumber r i)! : ℤ)
@@ -275,15 +285,17 @@ private theorem standardCount_mul_prod_factorial_betaNumber_aux (n : ℕ) :
     push_cast
     ring
 
-/-- **The Frobenius determinant formula** for the number `f^μ` of standard Young tableaux of shape
-`μ`: for any bound `r` on the number of rows, `f^μ` times the product of the factorials of the
-beta-numbers is `μ.card !` times the product of their differences over the ordered pairs of rows.
+/-- *The Frobenius determinant formula* for the number $`f^{\mu}` of standard Young tableaux of
+shape {lean}`μ`: for any bound {lean}`r` on the number of rows, $`f^{\mu}` times the product of the
+factorials of the beta-numbers is {lean}`μ.card !` times the product of their differences over the
+ordered pairs of rows.
 
 The differences are differences of natural numbers, and are truncated at no ordered pair: the
-beta-numbers strictly decrease across `k < l < r`.
+beta-numbers strictly decrease across $`k < l < r`.
 
-This is the multiplicative form of `f^μ = n ! * ∏_{k < l} (β_k - β_l) / ∏_k β_k !`, and carries no
-division obligation. -/
+This is the multiplicative form of
+$`f^{\mu} = n! \cdot \prod_{k < l} (\beta_k - \beta_l) / \prod_k \beta_k!`, and carries no division
+obligation. -/
 theorem standardCount_mul_prod_factorial_betaNumber (μ : YoungDiagram) {r : ℕ}
     (hr : μ.colLen 0 ≤ r) :
     standardCount μ * ∏ i ∈ range r, (μ.betaNumber r i) !
@@ -295,9 +307,10 @@ theorem standardCount_mul_prod_factorial_betaNumber (μ : YoungDiagram) {r : ℕ
 
 /-! ### The contents of the erased corners -/
 
-/-- Twice the content sum of a Young diagram, read off its beta-numbers `βᵢ` relative to a bound
-`r` on its number of rows: the row `i` contributes `(βᵢ - r) (βᵢ - r + 1) - i (i + 1)`, and these
-add up to `∑ βᵢ² - (2r - 1) ∑ βᵢ + r² (r - 1) - ∑ i² - ∑ i`. -/
+/-- Twice the content sum of a Young diagram, read off its beta-numbers $`\beta_i` relative to a
+bound {lean}`r` on its number of rows: the row $`i` contributes
+$`(\beta_i - r) (\beta_i - r + 1) - i (i + 1)`, and these add up to
+$`\sum \beta_i^2 - (2r - 1) \sum \beta_i + r^2 (r - 1) - \sum i^2 - \sum i`. -/
 private theorem two_mul_sum_cellContent_eq_sum_betaNumber (μ : YoungDiagram) {r : ℕ}
     (hr : μ.colLen 0 ≤ r) :
     2 * ∑ c ∈ μ.cells, cellContent c
@@ -321,9 +334,9 @@ private theorem two_mul_sum_cellContent_eq_sum_betaNumber (μ : YoungDiagram) {r
     Finset.card_range, nsmul_eq_mul]
   ring
 
-/-- The corner sum of `TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`, with the
-factorials of the beta-numbers `βᵢ` cleared, as a combination of the two lowering sums of the
-Frobenius determinant formula: a corner in the row `i` has content `βᵢ - r`. -/
+/-- The corner sum of {forward}`TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`, with the
+factorials of the beta-numbers $`\beta_i` cleared, as a combination of the two lowering sums of the
+Frobenius determinant formula: a corner in the row $`i` has content $`\beta_i - r`. -/
 private theorem sum_cellContent_mul_standardCount_erase_mul_prod_factorial_betaNumber
     {μ : YoungDiagram} {r n : ℕ} (hr : μ.colLen 0 ≤ r) (hn : μ.card = n + 1) :
     (∑ c ∈ corners μ, cellContent c * (standardCount (μ.erase c) : ℤ))
@@ -365,15 +378,16 @@ private theorem sum_cellContent_mul_standardCount_erase_mul_prod_factorial_betaN
     Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by ring
 
-/-- **The contents of the erased corners.**  Let `μ` have `n` cells and `f^μ` standard Young
-tableaux.  Weighting the number of standard tableaux of `μ` with a corner `c` erased by the content
-of `c`, and summing over the corners, gives `2 / n` times the content sum of `μ` times `f^μ`:
+/-- *The contents of the erased corners.* Let {lean}`μ` have $`n` cells and $`f^{\mu}` standard
+Young tableaux. Weighting the number of standard tableaux of {lean}`μ` with a corner $`c` erased by
+the content of $`c`, and summing over the corners, gives $`2 / n` times the content sum of {lean}`μ`
+times $`f^{\mu}`:
 
-`n · ∑_{c a corner} content(c) · f^{μ ∖ c} = 2 · (∑_{c ∈ μ} content(c)) · f^μ`.
+$`n \cdot \sum_{c \text{ a corner}} \operatorname{content}(c) \cdot f^{\mu \setminus c} = 2 \cdot \left(\sum_{c \in \mu} \operatorname{content}(c)\right) \cdot f^{\mu}`.
 
-Equivalently, the label `n` of a uniformly random standard tableau of shape `μ` sits in a cell of
-average content `2 / n` times the content sum of `μ`.  This is the identity behind Frobenius's
-formula for the value of a character of the symmetric group at a transposition. -/
+Equivalently, the label $`n` of a uniformly random standard tableau of shape {lean}`μ` sits in a
+cell of average content $`2 / n` times the content sum of {lean}`μ`. This is the identity behind
+Frobenius's formula for the value of a character of the symmetric group at a transposition. -/
 theorem card_mul_sum_cellContent_mul_standardCount_erase (μ : YoungDiagram) :
     (μ.card : ℤ) * ∑ c ∈ corners μ, cellContent c * standardCount (μ.erase c)
       = 2 * (∑ c ∈ μ.cells, cellContent c) * standardCount μ := by
@@ -400,11 +414,12 @@ theorem card_mul_sum_cellContent_mul_standardCount_erase (μ : YoungDiagram) :
 
 /-! ### The hook-length formula -/
 
-/-- **The multiplicative hook-length formula.** The number of standard Young tableaux of shape `μ`,
-times the product of the hook lengths of the cells of `μ`, is the factorial of the number of cells.
+/-- *The multiplicative hook-length formula.* The number of standard Young tableaux of shape
+{lean}`μ`, times the product of the hook lengths of the cells of {lean}`μ`, is the factorial of the
+number of cells.
 
-The quotient form `f^μ = μ.card ! / ∏ hooks` is derived from it below, in
-`TauCeti.standardCount_eq_factorial_div_prod_hookLength`. -/
+The quotient form $`f^{\mu} = \operatorname{card}(\mu)! / \prod \text{hooks}` is derived from it
+below, in {forward}`TauCeti.standardCount_eq_factorial_div_prod_hookLength`. -/
 theorem standardCount_mul_prod_hookLength (μ : YoungDiagram) :
     standardCount μ * ∏ c ∈ μ.cells, YoungDiagram.hookLength μ c = μ.card ! := by
   obtain ⟨r, hr⟩ : ∃ r, μ.colLen 0 ≤ r := ⟨μ.colLen 0, le_rfl⟩
@@ -420,18 +435,19 @@ theorem standardCount_mul_prod_hookLength (μ : YoungDiagram) :
 
 /-! ### The quotient form -/
 
-/-- **The hook-length formula in quotient form**: the number of standard Young tableaux of shape
-`μ` is `μ.card !` divided by the product of the hook lengths.
+/-- *The hook-length formula in quotient form*: the number of standard Young tableaux of shape
+{lean}`μ` is {lean}`μ.card !` divided by the product of the hook lengths.
 
-The division is exact: the product of the hook lengths divides `μ.card !`, by
-`YoungDiagram.prod_hookLength_dvd_factorial`. -/
+The division is exact: the product of the hook lengths divides {lean}`μ.card !`, by
+{forward}`YoungDiagram.prod_hookLength_dvd_factorial`. -/
 theorem standardCount_eq_factorial_div_prod_hookLength (μ : YoungDiagram) :
     standardCount μ = μ.card ! / ∏ c ∈ μ.cells, YoungDiagram.hookLength μ c :=
   (Nat.div_eq_of_eq_mul_left μ.prod_hookLength_pos
     (standardCount_mul_prod_hookLength μ).symm).symm
 
-/-- **The hook-length formula over a semifield of characteristic zero**, in the familiar quotient
-form `f^μ = n ! / ∏ hooks`.  The denominator is nonzero because every hook length is positive. -/
+/-- *The hook-length formula over a semifield of characteristic zero*, in the familiar quotient form
+$`f^{\mu} = n! / \prod \text{hooks}`. The denominator is nonzero because every hook length is
+positive. -/
 theorem cast_standardCount_eq_factorial_div_prod_hookLength {K : Type*} [Semifield K] [CharZero K]
     (μ : YoungDiagram) :
     (standardCount μ : K) = (μ.card ! : K) / ∏ c ∈ μ.cells, (YoungDiagram.hookLength μ c : K) := by
@@ -440,11 +456,12 @@ theorem cast_standardCount_eq_factorial_div_prod_hookLength {K : Type*} [Semifie
     exact_mod_cast μ.prod_hookLength_pos.ne'
   rw [eq_div_iff hp, ← Nat.cast_prod, ← Nat.cast_mul, standardCount_mul_prod_hookLength]
 
-/-- **The hook-length formula solved for the hook product**: dividing `n !` by the number `f^μ` of
-standard Young tableaux of shape `μ` returns the product of the hook lengths.  This is the
-companion of `TauCeti.cast_standardCount_eq_factorial_div_prod_hookLength`, dividing the
-multiplicative formula through by the other factor; the divisor `f^μ` is nonzero because every
-shape has a standard Young tableau. -/
+/-- *The hook-length formula solved for the hook product*: dividing {forward_lean}`n !` by the
+number $`f^{\mu}` of standard Young tableaux of shape {lean}`μ` returns the product of the hook
+lengths. This is the companion of
+{name}`TauCeti.cast_standardCount_eq_factorial_div_prod_hookLength`, dividing the multiplicative
+formula through by the other factor; the divisor $`f^{\mu}` is nonzero because every shape has a
+standard Young tableau. -/
 theorem cast_factorial_div_standardCount_eq_prod_hookLength {K : Type*} [Semifield K] [CharZero K]
     (μ : YoungDiagram) :
     (μ.card ! : K) / (standardCount μ : K)
@@ -459,10 +476,10 @@ namespace YoungDiagram
 
 open Finset Nat
 
-/-- **The product of the hook lengths divides `n !`**, the cofactor being the number `f^μ` of
-standard Young tableaux of the shape.  This is the divisibility that makes the quotient form
-`TauCeti.standardCount_eq_factorial_div_prod_hookLength` of the hook-length formula an exact
-identity rather than a truncated one. -/
+/-- *The product of the hook lengths divides {forward_lean}`n !`*, the cofactor being the number
+$`f^{\mu}` of standard Young tableaux of the shape. This is the divisibility that makes the quotient
+form {name}`TauCeti.standardCount_eq_factorial_div_prod_hookLength` of the hook-length formula an
+exact identity rather than a truncated one. -/
 theorem prod_hookLength_dvd_factorial (μ : YoungDiagram) :
     (∏ c ∈ μ.cells, hookLength μ c) ∣ μ.card ! :=
   ⟨TauCeti.standardCount μ, by rw [← TauCeti.standardCount_mul_prod_hookLength μ, mul_comm]⟩

@@ -8,47 +8,52 @@ module
 public import Mathlib.Computability.PartrecCode
 public import Mathlib.Computability.RE
 import TauCeti.Computability.Enumeration.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computably inseparable sets
 
-Two disjoint sets `A` and `B` are **computably inseparable** when no computable set separates
-them, that is, every computable set containing `A` meets `B`. Neither set of such a pair is
+Two disjoint sets $`A` and $`B` are *computably inseparable* when no computable set separates
+them, that is, every computable set containing $`A` meets $`B`. Neither set of such a pair is
 computable, since a computable one would separate itself from the other.
 
-The standard example is given by the diagonal function `e ↦ φ_e(e)`, where `φ_e` is the partial
-computable function of the code `Denumerable.ofNat Code e`. For distinct values `b ≠ b'`, the
-fibers `{e | φ_e(e) = b}` and `{e | φ_e(e) = b'}` are disjoint c.e. sets, and they are computably
-inseparable: if a computable set `C` contained the first and missed the second, the computable
-function with value `b'` on `C` and `b` off `C` would have an index `e`, and `e` could lie neither
-in `C` nor outside it. The fibers are c.e. uniformly in the value, with a computable map from
-values to codes for them.
+The standard example is given by the diagonal function $`e \mapsto \varphi_e(e)`, where $`\varphi_e`
+is the partial computable function of the code {name}`Denumerable.ofNat`
+{name (full := Nat.Partrec.Code)}`Code` $`e`. For distinct values $`b \ne b'`, the fibers
+$`\{e \mid \varphi_e(e) = b\}` and $`\{e \mid \varphi_e(e) = b'\}` are disjoint c.e. sets, and they
+are computably inseparable: if a computable set $`C` contained the first and missed the second, the
+computable function with value $`b'` on $`C` and $`b` off $`C` would have an index $`e`, and $`e`
+could lie neither in $`C` nor outside it. The fibers are c.e. uniformly in the value, with a
+computable map from values to codes for them.
 
 ## Main definitions
 
-* `Set.ComputablyInseparable`: two disjoint sets with no computable set separating them.
-* `TauCeti.diagonalFiber`: the set of indices `e` with `φ_e(e) = b`.
-* `TauCeti.diagonalFiberCode`: a computable map sending each value `b` to a code whose domain is
-  the diagonal fiber over `b`.
+* {forward}`Set.ComputablyInseparable`: two disjoint sets with no computable set separating them.
+* {forward}`TauCeti.diagonalFiber`: the set of indices $`e` with $`\varphi_e(e) = b`.
+* {forward}`TauCeti.diagonalFiberCode`: a computable map sending each value $`b` to a code whose
+  domain is the diagonal fiber over $`b`.
 
 ## Main results
 
-* `Set.ComputablyInseparable.symm`: computable inseparability is symmetric.
-* `Set.ComputablyInseparable.mono`: disjoint supersets of computably inseparable sets are
+* {forward}`Set.ComputablyInseparable.symm`: computable inseparability is symmetric.
+* {forward}`Set.ComputablyInseparable.mono`: disjoint supersets of computably inseparable sets are
   computably inseparable.
-* `Set.ComputablyInseparable.not_computablePred_left`,
-  `Set.ComputablyInseparable.not_computablePred_right`: neither set of a computably inseparable pair
-  is computable.
-* `TauCeti.computable_diagonalFiberCode`, `TauCeti.dom_eval_diagonalFiberCode_iff`: the diagonal
-  fibers are c.e. uniformly in the value, with a computable map from values to codes for them.
-* `TauCeti.computablyInseparable_diagonalFiber`: diagonal fibers over distinct values are
+* {forward}`Set.ComputablyInseparable.not_computablePred_left`,
+  {forward}`Set.ComputablyInseparable.not_computablePred_right`: neither set of a computably
+  inseparable pair is computable.
+* {forward}`TauCeti.computable_diagonalFiberCode`,
+  {forward}`TauCeti.dom_eval_diagonalFiberCode_iff`: the diagonal fibers are c.e. uniformly in the
+  value, with a computable map from values to codes for them.
+* {forward}`TauCeti.computablyInseparable_diagonalFiber`: diagonal fibers over distinct values are
   computably inseparable.
-* `TauCeti.exists_computablyInseparable_rePred`: there is a pair of computably inseparable c.e.
-  sets.
+* {forward}`TauCeti.exists_computablyInseparable_rePred`: there is a pair of computably inseparable
+  c.e. sets.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter I.3, exercises
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter I.3, exercises
   on computably inseparable sets.
 -/
 
@@ -60,16 +65,16 @@ namespace Set
 
 variable {α : Type*} [Primcodable α] {A A' B B' : Set α}
 
-/-- Two sets `A` and `B` are **computably inseparable** when they are disjoint and no computable
-set separates them: every computable set containing `A` meets `B`. -/
+/-- Two sets {lean}`A` and {lean}`B` are *computably inseparable* when they are disjoint and no
+computable set separates them: every computable set containing {lean}`A` meets {lean}`B`. -/
 structure ComputablyInseparable (A B : Set α) : Prop where
   /-- Computably inseparable sets are disjoint. -/
   disjoint : Disjoint A B
   /-- Every computable set containing the first set meets the second. -/
   inter_nonempty : ∀ C : Set α, ComputablePred (· ∈ C) → A ⊆ C → (C ∩ B).Nonempty
 
-/-- **Computable inseparability is symmetric.** A computable set containing `B` and missing `A`
-would have a computable complement containing `A` and missing `B`. -/
+/-- *Computable inseparability is symmetric.* A computable set containing {lean}`B` and missing
+{lean}`A` would have a computable complement containing {lean}`A` and missing {lean}`B`. -/
 theorem ComputablyInseparable.symm (h : A.ComputablyInseparable B) :
     B.ComputablyInseparable A := by
   refine ⟨h.disjoint.symm, fun C hC hBC => ?_⟩
@@ -90,14 +95,14 @@ theorem ComputablyInseparable.mono (h : A.ComputablyInseparable B) (hA : A ⊆ A
   obtain ⟨x, hxC, hxB⟩ := h.inter_nonempty C hC (hA.trans hAC)
   exact ⟨x, hxC, hB hxB⟩
 
-/-- **The first set of a computably inseparable pair is not computable**: otherwise it would
+/-- *The first set of a computably inseparable pair is not computable*: otherwise it would
 separate itself from the second. -/
 theorem ComputablyInseparable.not_computablePred_left (h : A.ComputablyInseparable B) :
     ¬ComputablePred (· ∈ A) := fun hA => by
   obtain ⟨x, hxA, hxB⟩ := h.inter_nonempty A hA subset_rfl
   exact Set.disjoint_left.1 h.disjoint hxA hxB
 
-/-- **The second set of a computably inseparable pair is not computable.** -/
+/-- *The second set of a computably inseparable pair is not computable.* -/
 theorem ComputablyInseparable.not_computablePred_right (h : A.ComputablyInseparable B) :
     ¬ComputablePred (· ∈ B) :=
   h.symm.not_computablePred_left
@@ -106,8 +111,9 @@ end Set
 
 namespace TauCeti
 
-/-- The fiber over `b` of the diagonal function `e ↦ φ_e(e)`: the set of indices `e` such that
-the code `Denumerable.ofNat Code e` halts on the input `e` with output `b`. -/
+/-- The fiber over {lean}`b` of the diagonal function $`e \mapsto \varphi_e(e)`: the set of indices
+$`e` such that the code {forward_lean}`Denumerable.ofNat Code e` halts on the input $`e` with output
+{lean}`b`. -/
 def diagonalFiber (b : ℕ) : Set ℕ :=
   {e | b ∈ (Denumerable.ofNat Code e).eval e}
 
@@ -122,8 +128,8 @@ theorem disjoint_diagonalFiber {b b' : ℕ} (h : b ≠ b') :
     Disjoint (diagonalFiber b) (diagonalFiber b') :=
   Set.disjoint_left.2 fun _ hb hb' => h (Part.mem_unique hb hb')
 
-/-- A computable map `g` sends each value `b` to a code whose domain is the diagonal fiber over
-`b`. -/
+/-- A computable map $`g` sends each value $`b` to a code whose domain is the diagonal fiber over
+$`b`. -/
 private theorem exists_computable_dom_eval_iff_mem_diagonalFiber :
     ∃ g : ℕ → Code, Computable g ∧ ∀ b e, ((g b).eval e).Dom ↔ e ∈ diagonalFiber b := by
   -- on the input `⟨b, e⟩`, run `φ_e(e)` and halt with output `0` exactly when it returns `b`
@@ -147,18 +153,18 @@ private theorem exists_computable_dom_eval_iff_mem_diagonalFiber :
     cases hyb : y == b <;> simp_all
   · exact fun hb => ⟨0, b, hb, by simp⟩
 
-/-- A **c.e. index of the diagonal fiber** over `b`: a code whose domain is the set of indices `e`
-with `φ_e(e) = b`. It depends computably on `b`. -/
+/-- A *c.e. index of the diagonal fiber* over $`b`: a code whose domain is the set of indices $`e`
+with $`\varphi_e(e) = b`. It depends computably on $`b`. -/
 noncomputable def diagonalFiberCode : ℕ → Code :=
   exists_computable_dom_eval_iff_mem_diagonalFiber.choose
 
-/-- **The diagonal fibers are uniformly c.e.**: the code of the diagonal fiber over `b` is
-computable in `b`. -/
+/-- *The diagonal fibers are uniformly c.e.*: the code of the diagonal fiber over $`b` is
+computable in $`b`. -/
 theorem computable_diagonalFiberCode : Computable diagonalFiberCode :=
   exists_computable_dom_eval_iff_mem_diagonalFiber.choose_spec.1
 
-/-- The code `diagonalFiberCode b` halts on the input `e` exactly when `e` lies in the diagonal
-fiber over `b`. -/
+/-- The code {lean}`diagonalFiberCode b` halts on the input {lean}`e` exactly when {lean}`e` lies in
+the diagonal fiber over {lean}`b`. -/
 theorem dom_eval_diagonalFiberCode_iff {b e : ℕ} :
     ((diagonalFiberCode b).eval e).Dom ↔ e ∈ diagonalFiber b :=
   exists_computable_dom_eval_iff_mem_diagonalFiber.choose_spec.2 b e
@@ -167,10 +173,11 @@ theorem dom_eval_diagonalFiberCode_iff {b e : ℕ} :
 theorem rePred_mem_diagonalFiber (b : ℕ) : REPred (· ∈ diagonalFiber b) :=
   (diagonalFiberCode b).rePred_dom_eval.of_eq fun _ => dom_eval_diagonalFiberCode_iff
 
-/-- **Diagonal fibers over distinct values are computably inseparable.** If a computable set `C`
-contained the fiber over `b` and missed the fiber over `b'`, the computable function with value
-`b'` on `C` and `b` off `C` would be `φ_e` for some index `e`; then `e ∈ C` would put `e` in the
-fiber over `b'`, and `e ∉ C` would put `e` in the fiber over `b`. -/
+/-- *Diagonal fibers over distinct values are computably inseparable.* If a computable set $`C`
+contained the fiber over {lean}`b` and missed the fiber over {lean}`b'`, the computable function
+with value {lean}`b'` on $`C` and {lean}`b` off $`C` would be $`\varphi_e` for some index $`e`; then
+$`e \in C` would put $`e` in the fiber over {lean}`b'`, and $`e \notin C` would put $`e` in the
+fiber over {lean}`b`. -/
 theorem computablyInseparable_diagonalFiber {b b' : ℕ} (h : b ≠ b') :
     (diagonalFiber b).ComputablyInseparable (diagonalFiber b') := by
   refine ⟨disjoint_diagonalFiber h, fun C hC hbC => ?_⟩
@@ -186,8 +193,8 @@ theorem computablyInseparable_diagonalFiber {b b' : ℕ} (h : b ≠ b') :
     simp [he, hmem]
   · exact absurd (hbC (by simp [he, hmem])) hmem
 
-/-- **There is a pair of computably inseparable c.e. sets**, for instance the diagonal fibers over
-`0` and `1`. -/
+/-- *There is a pair of computably inseparable c.e. sets*, for instance the diagonal fibers over
+$`0` and $`1`. -/
 theorem exists_computablyInseparable_rePred :
     ∃ A B : Set ℕ, REPred (· ∈ A) ∧ REPred (· ∈ B) ∧ A.ComputablyInseparable B :=
   ⟨_, _, rePred_mem_diagonalFiber 0, rePred_mem_diagonalFiber 1,

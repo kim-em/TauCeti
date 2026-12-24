@@ -9,6 +9,8 @@ public import Mathlib.Computability.Language
 public import TauCeti.Computability.BitString.Pairing
 public import TauCeti.Computability.PolyTime
 
+set_option doc.verso true
+
 /-!
 # Polynomial-time languages and reductions
 
@@ -21,7 +23,7 @@ public section
 
 namespace TauCeti.Computability
 
-/-- A language has a polynomial-time decider with acceptance output `[true]`. -/
+/-- A language has a polynomial-time decider with acceptance output {lean}`[true]`. -/
 def InP (L : Language Bool) : Prop :=
   ∃ f, IsPolyTime f ∧ ∀ x, x ∈ L ↔ f x = [true]
 
@@ -39,7 +41,7 @@ theorem inNP_iff {L : Language Bool} :
     InNP L ↔ ∃ R : Language Bool, InP R ∧ ∃ p : Polynomial ℕ, ∀ x,
       x ∈ L ↔ ∃ w : List Bool, w.length ≤ p.eval x.length ∧ BitString.pair x w ∈ R := (Iff.rfl)
 
-/-- A polynomial-time many-one reduction maps membership in `L` to membership in `M`. -/
+/-- A polynomial-time many-one reduction maps membership in {lean}`L` to membership in {lean}`M`. -/
 def PolyTimeReducible (L M : Language Bool) : Prop :=
   ∃ f, IsPolyTime f ∧ ∀ x, x ∈ L ↔ f x ∈ M
 

@@ -7,38 +7,46 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Basic
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of the reduction modulo the potential
 
-Let `X = (X₀ --d₀--> X₁ --d₁--> X₀)` be a finite-projective matrix factorization of `w : S`.
-The cokernel of its reduction modulo `w` is a module over `S/(w)`; viewed as an `S`-module, it
-receives the surjection `y ↦ [1 ⊗ y]` from the odd component `X₁`. Its kernel is the image of
-`d₀`: if `1 ⊗ y` lies in the image of the reduced `d₀`, then `y` differs from an element of the
-image of `d₀` by `w y' = d₀ (d₁ y')`. So the cokernel of the reduction modulo `w` is the cokernel
-of `d₀` over `S`.
+Let $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` be a finite-projective matrix factorization of
+$`w : S`. The cokernel of its reduction modulo $`w` is a module over $`S/(w)`; viewed as an
+$`S`-module, it receives the surjection $`y \mapsto [1 \otimes y]` from the odd component $`X_1`.
+Its kernel is the image of $`d_0`: if $`1 \otimes y` lies in the image of the reduced $`d_0`, then
+$`y` differs from an element of the image of $`d_0` by $`w y' = d_0(d_1(y'))`. So the cokernel of
+the reduction modulo $`w` is the cokernel of $`d_0` over $`S`.
 
 ## Main definitions
 
-* `TauCeti.MatrixFactorization.quotientCokernelπ`: the surjection `y ↦ [1 ⊗ y]` from the odd
-  component onto the cokernel of the reduction modulo `w`.
-* `TauCeti.MatrixFactorization.quotientCokernelLift`: an `S`-linear map on the odd component
-  killing the image of `d₀` descends to the cokernel of the reduction modulo `w`; conversely
-  `TauCeti.MatrixFactorization.compQuotientCokernelπ` composes a map on the cokernel with
-  `quotientCokernelπ`.
+* {forward}`TauCeti.MatrixFactorization.quotientCokernelπ`: the surjection
+  $`y \mapsto [1 \otimes y]` from the odd component onto the cokernel of the reduction modulo $`w`.
+* {forward}`TauCeti.MatrixFactorization.quotientCokernelLift`: an $`S`-linear map on the odd
+  component killing the image of $`d_0` descends to the cokernel of the reduction modulo $`w`;
+  conversely {forward}`TauCeti.MatrixFactorization.compQuotientCokernelπ` composes a map on the
+  cokernel with
+  {forward (full := TauCeti.MatrixFactorization.quotientCokernelπ)}`quotientCokernelπ`.
 
 ## Main results
 
-* `TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`: the kernel of `quotientCokernelπ` is
-  the image of `d₀`.
-* `TauCeti.MatrixFactorization.quotientCokernel_hom_ext`: a map out of the cokernel of the
-  reduction is determined by its composite with `quotientCokernelπ`, so `quotientCokernelLift` and
-  `compQuotientCokernelπ` are mutually inverse.
+* {forward}`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`: the kernel of
+  {forward (full := TauCeti.MatrixFactorization.quotientCokernelπ)}`quotientCokernelπ` is the image
+  of $`d_0`.
+* {forward}`TauCeti.MatrixFactorization.quotientCokernel_hom_ext`: a map out of the cokernel of the
+  reduction is determined by its composite with
+  {forward (full := TauCeti.MatrixFactorization.quotientCokernelπ)}`quotientCokernelπ`, so
+  {forward (full := TauCeti.MatrixFactorization.quotientCokernelLift)}`quotientCokernelLift` and
+  {forward (full := TauCeti.MatrixFactorization.compQuotientCokernelπ)}`compQuotientCokernelπ` are
+  mutually inverse.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
 -/
 
 public section
@@ -54,9 +62,9 @@ open scoped TensorProduct ChangeOfRings
 
 variable {S : Type u} [CommRing S] {w : S}
 
-/-- The `S`-linear surjection `y ↦ [1 ⊗ y]` from the odd component onto the cokernel of the
-reduction modulo `w`, viewed as an `S`-module. Its kernel is the image of `d₀`
-(`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`). -/
+/-- The {lean}`S`-linear surjection $`y \mapsto [1 \otimes y]` from the odd component onto the
+cokernel of the reduction modulo {lean}`w`, viewed as an {lean}`S`-module. Its kernel is the image
+of $`d_0` ({forward}`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`). -/
 def quotientCokernelπ (X : MatrixFactorization S w) :
     X.obj.X₁.obj ⟶ (ModuleCat.restrictScalars (Ideal.Quotient.mk (Ideal.span {w}))).obj
       (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj X)).obj :=
@@ -65,14 +73,14 @@ def quotientCokernelπ (X : MatrixFactorization S w) :
     (ModuleCat.restrictScalars (Ideal.Quotient.mk (Ideal.span {w}))).map
       (cokernelπ ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj X))
 
-/-- On elements, `quotientCokernelπ` sends `y` to the class of `1 ⊗ y`. -/
+/-- On elements, {name}`quotientCokernelπ` sends {lean}`y` to the class of $`1 \otimes y`. -/
 theorem quotientCokernelπ_apply (X : MatrixFactorization S w) (y : X.obj.X₁) :
     quotientCokernelπ X y =
       cokernelπ ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj X)
         ((1 : S ⧸ Ideal.span {w}) ⊗ₜ[S, Ideal.Quotient.mk (Ideal.span {w})] y) :=
   (rfl)
 
-/-- Every element of the cokernel of the reduction is the class of `1 ⊗ y` for some `y`. -/
+/-- Every element of the cokernel of the reduction is the class of $`1 \otimes y` for some $`y`. -/
 theorem quotientCokernelπ_surjective (X : MatrixFactorization S w) :
     Function.Surjective (quotientCokernelπ X) := by
   intro m
@@ -81,8 +89,8 @@ theorem quotientCokernelπ_surjective (X : MatrixFactorization S w) :
   obtain ⟨y, rfl⟩ := TensorProduct.exists_one_tmul_eq (Ideal.span {w}) z
   exact ⟨y, quotientCokernelπ_apply X y⟩
 
-/-- The even differential and `y ↦ [1 ⊗ y]` form an exact pair: the cokernel of the reduction
-modulo `w` is the cokernel of `d₀` over `S`. -/
+/-- The even differential and $`y \mapsto [1 \otimes y]` form an exact pair: the cokernel of the
+reduction modulo {lean}`w` is the cokernel of $`d_0` over {lean}`S`. -/
 theorem exact_d₀_quotientCokernelπ (X : MatrixFactorization S w) :
     Function.Exact X.obj.d₀.hom.hom (quotientCokernelπ X).hom := by
   intro y
@@ -107,8 +115,8 @@ section Lift
 variable {N : Type*} [AddCommGroup N] [Module (S ⧸ Ideal.span {w}) N] [Module S N]
   [IsScalarTower S (S ⧸ Ideal.span {w}) N]
 
-/-- An `S/(w)`-linear map out of the cokernel of the reduction modulo `w`, composed with
-`y ↦ [1 ⊗ y]`, as an `S`-linear map on the odd component. -/
+/-- An $`S/(w)`-linear map out of the cokernel of the reduction modulo {lean}`w`, composed with
+$`y \mapsto [1 \otimes y]`, as an {lean}`S`-linear map on the odd component. -/
 def compQuotientCokernelπ (X : MatrixFactorization S w)
     (φ : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
       X)).obj →ₗ[S ⧸ Ideal.span {w}] N) :
@@ -120,7 +128,7 @@ def compQuotientCokernelπ (X : MatrixFactorization S w)
     (congrArg φ (ModuleCat.restrictScalars.smul_def _ s _)).trans <|
       (φ.map_smul _ _).trans (algebraMap_smul (S ⧸ Ideal.span {w}) s _)
 
-/-- On elements, `compQuotientCokernelπ X φ` sends `y` to `φ [1 ⊗ y]`. -/
+/-- On elements, {lean}`compQuotientCokernelπ X φ` sends {lean}`y` to $`\varphi [1 \otimes y]`. -/
 @[simp]
 theorem compQuotientCokernelπ_apply (X : MatrixFactorization S w)
     (φ : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -128,10 +136,10 @@ theorem compQuotientCokernelπ_apply (X : MatrixFactorization S w)
     compQuotientCokernelπ X φ y = φ (quotientCokernelπ X y) :=
   (rfl)
 
-/-- **The universal property of the cokernel of the reduction.** An `S`-linear map from the odd
-component to an `S/(w)`-module that kills the image of `d₀` descends along `y ↦ [1 ⊗ y]` to an
-`S/(w)`-linear map on the cokernel of the reduction modulo `w`
-(`TauCeti.MatrixFactorization.quotientCokernelLift_apply`). -/
+/-- *The universal property of the cokernel of the reduction.* An {lean}`S`-linear map from the odd
+component to an $`S/(w)`-module that kills the image of $`d_0` descends along
+$`y \mapsto [1 \otimes y]` to an $`S/(w)`-linear map on the cokernel of the reduction modulo
+{lean}`w` ({forward}`TauCeti.MatrixFactorization.quotientCokernelLift_apply`). -/
 def quotientCokernelLift (X : MatrixFactorization S w) (g : X.obj.X₁ →ₗ[S] N)
     (hg : ∀ x, g (X.obj.d₀.hom.hom x) = 0) :
     (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -151,7 +159,7 @@ def quotientCokernelLift (X : MatrixFactorization S w) (g : X.obj.X₁ →ₗ[S]
       exact (congrArg F (ModuleCat.restrictScalars.smul_def' _ s m).symm).trans
         ((F.map_smul s m).trans (algebraMap_smul (S ⧸ Ideal.span {w}) s (F m)).symm) }
 
-/-- The descended map sends the class `[1 ⊗ y]` to `g y`. -/
+/-- The descended map sends the class $`[1 \otimes y]` to {lean}`g y`. -/
 @[simp]
 theorem quotientCokernelLift_apply (X : MatrixFactorization S w) (g : X.obj.X₁ →ₗ[S] N)
     (hg : ∀ x, g (X.obj.d₀.hom.hom x) = 0) (y : X.obj.X₁) :
@@ -160,8 +168,8 @@ theorem quotientCokernelLift_apply (X : MatrixFactorization S w) (g : X.obj.X₁
     ((exact_d₀_quotientCokernelπ X).linearEquivOfSurjective_symm_apply
       (quotientCokernelπ_surjective X) y)).trans (Submodule.liftQ_apply _ _ _)
 
-/-- **Uniqueness in the universal property.** Two `S/(w)`-linear maps out of the cokernel of the
-reduction agree once they agree after composing with `y ↦ [1 ⊗ y]`. -/
+/-- *Uniqueness in the universal property.* Two $`S/(w)`-linear maps out of the cokernel of the
+reduction agree once they agree after composing with $`y \mapsto [1 \otimes y]`. -/
 @[ext]
 theorem quotientCokernel_hom_ext (X : MatrixFactorization S w)
     {φ ψ : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -171,15 +179,15 @@ theorem quotientCokernel_hom_ext (X : MatrixFactorization S w)
     obtain ⟨y, rfl⟩ := quotientCokernelπ_surjective X m
     exact LinearMap.congr_fun h y
 
-/-- Composing the descended map with `y ↦ [1 ⊗ y]` recovers the original map. -/
+/-- Composing the descended map with $`y \mapsto [1 \otimes y]` recovers the original map. -/
 @[simp]
 theorem compQuotientCokernelπ_quotientCokernelLift (X : MatrixFactorization S w)
     (g : X.obj.X₁ →ₗ[S] N) (hg : ∀ x, g (X.obj.d₀.hom.hom x) = 0) :
     compQuotientCokernelπ X (quotientCokernelLift X g hg) = g :=
   LinearMap.ext (quotientCokernelLift_apply X g hg)
 
-/-- Descending the composite of a map out of the cokernel with `y ↦ [1 ⊗ y]` recovers the
-map. -/
+/-- Descending the composite of a map out of the cokernel with $`y \mapsto [1 \otimes y]` recovers
+the map. -/
 @[simp]
 theorem quotientCokernelLift_compQuotientCokernelπ (X : MatrixFactorization S w)
     (φ : (cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj
@@ -190,7 +198,7 @@ theorem quotientCokernelLift_compQuotientCokernelπ (X : MatrixFactorization S w
 
 end Lift
 
-/-- `y ↦ [1 ⊗ y]` is natural with respect to morphisms of matrix factorizations. -/
+/-- $`y \mapsto [1 \otimes y]` is natural with respect to morphisms of matrix factorizations. -/
 @[simp]
 theorem quotientCokernelπ_naturality_apply {X Y : MatrixFactorization S w} (g : X ⟶ Y)
     (y : X.obj.X₁) :

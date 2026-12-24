@@ -8,41 +8,46 @@ module
 public import Mathlib.Computability.RecursiveIn
 import Mathlib.Order.Part
 import TauCeti.Computability.Partrec.Search
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties of oracle-relative computability
 
-Mathlib's `Nat.RecursiveIn O` is the inductive closure of the basic functions and the oracles in
-`O` under pairing, composition, primitive recursion and unbounded search starting at zero. This file
-derives further closure properties from those constructors:
+Mathlib's {forward_lean}`Nat.RecursiveIn O` is the inductive closure of the basic functions and the
+oracles in $`O` under pairing, composition, primitive recursion and unbounded search starting at
+zero. This file derives further closure properties from those constructors:
 
-* `Nat.RecursiveIn.comp_primrec`, `Nat.RecursiveIn.map_primrec`: composition with a primitive
-  recursive function on either side;
-* `Nat.RecursiveIn.rfind'`: unbounded search starting at a given value, the oracle-relative form of
-  `Nat.Partrec.rfind'`;
-* `Nat.RecursiveIn.cond`: a conditional with a guard computable in `O`, which evaluates only the
-  selected branch;
-* `Nat.RecursiveIn.exists_recursiveIn_ge`: **oracle extension**: if every oracle in `O` is extended
-  pointwise by an oracle in `O'`, in the order of `Part`, every function recursive in `O` is
-  extended pointwise by a function recursive in `O'`.
+* {forward}`Nat.RecursiveIn.comp_primrec`, {forward}`Nat.RecursiveIn.map_primrec`: composition with
+  a primitive recursive function on either side;
+* {forward}`Nat.RecursiveIn.rfind'`: unbounded search starting at a given value, the oracle-relative
+  form of `Nat.Partrec.rfind'`;
+* {forward}`Nat.RecursiveIn.cond`: a conditional with a guard computable in $`O`, which evaluates
+  only the selected branch;
+* {forward}`Nat.RecursiveIn.exists_recursiveIn_ge`: *oracle extension*: if every oracle in $`O` is
+  extended pointwise by an oracle in $`O'`, in the order of {name}`Part`, every function recursive
+  in $`O` is extended pointwise by a function recursive in $`O'`.
 
-The search `rfind'` is the closure property needed to evaluate the search instruction of a code,
-whose search starts at the second component of its input rather than at zero. The conditional is
-needed to combine two reductions according to a decidable property of the input, as in the Turing
-join of two oracles.
+The search {forward (full := Nat.RecursiveIn.rfind')}`rfind'` is the closure property needed to
+evaluate the search instruction of a code, whose search starts at the second component of its input
+rather than at zero. The conditional is needed to combine two reductions according to a decidable
+property of the input, as in the Turing join of two oracles.
 
-Mathlib's `ComputableIn₂` expresses computability of binary total functions in terms of
-encodings; `ComputableIn₂.iff_nat` restates it for functions on `ℕ` as a `Nat.RecursiveIn`
-statement on codes `Nat.pair a b` of pairs. Total oracle-computable functions are closed under
-composition, pairing, primitive recursion, forming finite initial segments of a sequence, and
-total unbounded search (`ComputableIn.find`), derived from partial Boolean search
-(`RecursiveIn.rfind`); unbounded option search over a binary oracle-computable sequence
-(`RecursiveIn.rfindOpt`) is recursive in the same oracle, and partial oracle-recursive functions are
-closed under precomposition with total oracle-computable functions (`RecursiveIn.comp`). Empty and
-constant oracle sets reduce `RecursiveIn` and `ComputableIn` to `Partrec` and `Computable`.
-These closure proofs adapt Mathlib's `Computable.comp`, `Computable.pair`, `Computable.nat_rec`,
-`Partrec.comp`, `Partrec.rfind`, and `Partrec.rfindOpt` in `Mathlib.Computability.Partrec`, and
-`Computable.find` in `Mathlib.Computability.RE`, to `Nat.RecursiveIn`.
+Mathlib's {name}`ComputableIn₂` expresses computability of binary total functions in terms of
+encodings; {forward}`ComputableIn₂.iff_nat` restates it for functions on $`\mathbb{N}` as a
+{name}`Nat.RecursiveIn` statement on codes {forward_lean}`Nat.pair a b` of pairs. Total
+oracle-computable functions are closed under composition, pairing, primitive recursion, forming
+finite initial segments of a sequence, and total unbounded search ({forward}`ComputableIn.find`),
+derived from partial Boolean search ({forward}`RecursiveIn.rfind`); unbounded option search over a
+binary oracle-computable sequence ({forward}`RecursiveIn.rfindOpt`) is recursive in the same oracle,
+and partial oracle-recursive functions are closed under precomposition with total oracle-computable
+functions ({forward}`RecursiveIn.comp`). Empty and constant oracle sets reduce {name}`RecursiveIn`
+and {name}`ComputableIn` to {name}`Partrec` and {name}`Computable`. These closure proofs adapt
+Mathlib's {name}`Computable.comp`, {name}`Computable.pair`, {name}`Computable.nat_rec`,
+{name}`Partrec.comp`, {name}`Partrec.rfind`, and {name}`Partrec.rfindOpt` in
+{module}`Mathlib.Computability.Partrec`, and `Computable.find` in
+{module -checked}`Mathlib.Computability.RE`, to {name}`Nat.RecursiveIn`.
 -/
 
 public section
@@ -51,19 +56,20 @@ namespace Nat.RecursiveIn
 
 variable {O : Set (ℕ →. ℕ)} {f : ℕ →. ℕ}
 
-/-- Precomposition with a primitive recursive function preserves recursiveness in `O`. -/
+/-- Precomposition with a primitive recursive function preserves recursiveness in {lean}`O`. -/
 theorem comp_primrec {g : ℕ → ℕ} (hf : Nat.RecursiveIn O f) (hg : Nat.Primrec g) :
     Nat.RecursiveIn O fun n => f (g n) :=
   (hf.comp hg.recursiveIn).of_eq fun _ => Part.bind_some _ _
 
-/-- Postcomposition with a primitive recursive function preserves recursiveness in `O`. -/
+/-- Postcomposition with a primitive recursive function preserves recursiveness in {lean}`O`. -/
 theorem map_primrec {g : ℕ → ℕ} (hf : Nat.RecursiveIn O f) (hg : Nat.Primrec g) :
     Nat.RecursiveIn O fun n => (f n).map g :=
   (hg.recursiveIn.comp hf).of_eq fun n => by simp [Part.bind_some_eq_map]
 
-/-- **Search from a given start.** If `f` is recursive in `O`, so is the function sending
-`Nat.pair a m` to the least `n ≥ m` with `f (Nat.pair a n) = 0`, provided `f (Nat.pair a k)` is
-defined for every `k` from `m` to `n`. This is the oracle-relative form of `Nat.Partrec.rfind'`. -/
+/-- *Search from a given start.* If {lean}`f` is recursive in {lean}`O`, so is the function sending
+{forward_lean}`Nat.pair a m` to the least $`n \ge m` with `f (Nat.pair a n) = 0`, provided
+`f (Nat.pair a k)` is defined for every $`k` from $`m` to $`n`. This is the oracle-relative form of
+`Nat.Partrec.rfind'`. -/
 theorem rfind' (hf : Nat.RecursiveIn O f) :
     Nat.RecursiveIn O
       (Nat.unpaired fun a m =>
@@ -83,9 +89,9 @@ theorem rfind' (hf : Nat.RecursiveIn O f) :
   refine hs.of_eq fun x => ?_
   simp [Seq.seq, Part.map_map, Function.comp_def]
 
-/-- A conditional whose fallback value is part of the input: `Nat.pair n v` is sent to `f n` when
-`c n` holds and to `v` otherwise. Primitive recursion on the code of `c n`, with base case `v`, only
-evaluates its step function `f` in the first case. -/
+/-- A conditional whose fallback value is part of the input: {forward_lean}`Nat.pair n v` is sent to
+`f n` when `c n` holds and to $`v` otherwise. Primitive recursion on the code of `c n`, with base
+case $`v`, only evaluates its step function {lean}`f` in the first case. -/
 private theorem cond_unpair {c : ℕ → Bool}
     (hc : Nat.RecursiveIn O fun n => Part.some (cond (c n) 1 0)) (hf : Nat.RecursiveIn O f) :
     Nat.RecursiveIn O fun p => bif c p.unpair.1 then f p.unpair.1 else Part.some p.unpair.2 := by
@@ -100,10 +106,10 @@ private theorem cond_unpair {c : ℕ → Bool}
     fun p => ?_
   cases c p.unpair.1 <;> simp
 
-/-- **Conditionals.** If the guard `c` is computable in `O` and `f` and `g` are recursive in `O`,
-then so is the function which agrees with `f` where `c` holds and with `g` elsewhere. Only the
-selected branch is evaluated, so the conditional is defined at `n` exactly when the selected branch
-is. -/
+/-- *Conditionals.* If the guard {lean}`c` is computable in {lean}`O` and {lean}`f` and {lean}`g`
+are recursive in {lean}`O`, then so is the function which agrees with {lean}`f` where {lean}`c`
+holds and with {lean}`g` elsewhere. Only the selected branch is evaluated, so the conditional is
+defined at $`n` exactly when the selected branch is. -/
 protected theorem cond {c : ℕ → Bool} (hc : ComputableIn O c) (hf : Nat.RecursiveIn O f)
     {g : ℕ →. ℕ} (hg : Nat.RecursiveIn O g) :
     Nat.RecursiveIn O fun n => bif c n then f n else g n := by
@@ -122,9 +128,10 @@ protected theorem cond {c : ℕ → Bool} (hc : ComputableIn O c) (hf : Nat.Recu
   refine ((cond_unpair hc₁ hf).comp hs).of_eq fun n => ?_
   cases h : c n <;> simp [h, Seq.seq]
 
-/-- **Oracle extension.** If every oracle in `O` is extended pointwise by an oracle in `O'`, every
-function recursive in `O` is extended pointwise by a function recursive in `O'`: the same program,
-run against the oracles of `O'`, agrees with its run against `O` wherever the latter converges. -/
+/-- *Oracle extension.* If every oracle in {lean}`O` is extended pointwise by an oracle in
+{lean}`O'`, every function recursive in {lean}`O` is extended pointwise by a function recursive in
+{lean}`O'`: the same program, run against the oracles of {lean}`O'`, agrees with its run against
+{lean}`O` wherever the latter converges. -/
 theorem exists_recursiveIn_ge {O O' : Set (ℕ →. ℕ)} (hO : ∀ f ∈ O, ∃ h ∈ O', ∀ n, f n ≤ h n)
     {g : ℕ →. ℕ} (hg : Nat.RecursiveIn O g) : ∃ g', Nat.RecursiveIn O' g' ∧ ∀ n, g n ≤ g' n := by
   induction hg with
@@ -169,8 +176,8 @@ namespace ComputableIn₂
 
 variable {O : Set (ℕ →. ℕ)}
 
-/-- A binary total function on `ℕ` is computable in `O` exactly when it is recursive in `O` as a
-function of the code `Nat.pair a b` of its arguments. -/
+/-- A binary total function on $`\mathbb{N}` is computable in {lean}`O` exactly when it is recursive
+in {lean}`O` as a function of the code {forward_lean}`Nat.pair a b` of its arguments. -/
 theorem iff_nat {f : ℕ → ℕ → ℕ} :
     ComputableIn₂ O f ↔ Nat.RecursiveIn O fun n => Part.some (f n.unpair.1 n.unpair.2) := by
   -- `ComputableIn₂` is recursiveness of the function on encodings, which `simp` unpairs
@@ -192,9 +199,9 @@ theorem comp {f : β → γ} {g : α → β} (hf : ComputableIn O f) (hg : Compu
   exact (Nat.RecursiveIn.comp hf hg).of_eq fun n => by
     cases decode (α := α) n <;> simp [Encodable.encodek]
 
-/-- An oracle-computable function whose range is the encoding of `S` can be decoded to an
-oracle-computable function with range `S`. Decoding preserves injectivity, and `a` supplies a
-default for numbers outside the encoding. -/
+/-- An oracle-computable function whose range is the encoding of {lean}`S` can be decoded to an
+oracle-computable function with range {lean}`S`. Decoding preserves injectivity, and {lean}`a`
+supplies a default for numbers outside the encoding. -/
 theorem exists_decoded_range {f : α → ℕ} {S : Set β} (hf : ComputableIn O f) (a : β)
     (hr : Set.range f = encode '' S) :
     ∃ g : α → β, ComputableIn O g ∧ Set.range g = S ∧
@@ -247,7 +254,7 @@ namespace RecursiveIn
 open Encodable
 
 /-- Precomposition of an oracle-recursive partial function with an oracle-computable total
-function. This is the oracle-relative form of `Partrec.comp`. -/
+function. This is the oracle-relative form of {name}`Partrec.comp`. -/
 theorem comp {α β σ : Type*} [Primcodable α] [Primcodable β] [Primcodable σ]
     {O : Set (ℕ →. ℕ)} {f : β →. σ} {g : α → β} (hf : RecursiveIn O f) (hg : ComputableIn O g) :
     RecursiveIn O fun a => f (g a) :=
@@ -274,8 +281,8 @@ theorem rfind {α : Type*} [Primcodable α] {O : Set (ℕ →. ℕ)} {p : α →
     · simp [hm]
     · cases b <;> simp [hm]
 
-/-- A partial function out of `ℕ` is recursive in `O` iff its encoded composition is
-`Nat.RecursiveIn` in `O`. -/
+/-- A partial function out of $`\mathbb{N}` is recursive in {lean}`O` iff its encoded composition is
+{name}`Nat.RecursiveIn` in {lean}`O`. -/
 theorem iff_nat_map_encode {β : Type*} [Primcodable β] {O : Set (ℕ →. ℕ)} {f : ℕ →. β} :
     RecursiveIn O f ↔ Nat.RecursiveIn O fun n => (f n).map encode := by
   simp [RecursiveIn]
@@ -284,8 +291,8 @@ end RecursiveIn
 
 namespace ComputableIn
 
-/-- Binding an optional value to an optional function computable in `O` preserves computability
-in `O`. The function may also depend on the input. -/
+/-- Binding an optional value to an optional function computable in {lean}`O` preserves
+computability in {lean}`O`. The function may also depend on the input. -/
 theorem option_bind {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcodable γ]
     {O : Set (ℕ →. ℕ)} {f : α → Option β} {g : α → β → Option γ}
     (hf : ComputableIn O f) (hg : ComputableIn₂ O g) :
@@ -306,8 +313,8 @@ theorem option_bind {α β γ : Type*} [Primcodable α] [Primcodable β] [Primco
     simp only [Part.some_inj]
     cases f a <;> rfl
 
-/-- Mapping an optional value by a function computable in `O` preserves computability in `O`.
-The map may also depend on the input. -/
+/-- Mapping an optional value by a function computable in {lean}`O` preserves computability in
+{lean}`O`. The map may also depend on the input. -/
 theorem option_map {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcodable γ]
     {O : Set (ℕ →. ℕ)} {f : α → Option β} {g : α → β → γ}
     (hf : ComputableIn O f) (hg : ComputableIn₂ O g) :
@@ -315,8 +322,8 @@ theorem option_map {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcod
   simp only [Option.map_eq_bind, Function.comp_def]
   exact hf.option_bind (Primrec.option_some.computableIn.comp hg)
 
-/-- Total unbounded search: if `P` is decidable and computable in `O` and holds at some number for
-every parameter, then the least witness `Nat.find` is computable in `O`. -/
+/-- Total unbounded search: if {lean}`P` is decidable and computable in {lean}`O` and holds at some
+number for every parameter, then the least witness {name}`Nat.find` is computable in {lean}`O`. -/
 theorem find {α : Type*} [Primcodable α] {O : Set (ℕ →. ℕ)} {P : α → ℕ → Prop} [DecidableRel P]
     (hp : ComputableIn₂ O fun a n => decide (P a n)) (hex : ∀ a, ∃ n, P a n) :
     ComputableIn O (fun a => Nat.find (hex a)) := by
@@ -401,9 +408,9 @@ theorem list_range_map {f : α → ℕ → β} (hf : ComputableIn₂ O f) :
   | zero => rfl
   | succ n ih => simp [List.range_succ, ih]
 
-/-- Lifting a primitive-recursive computation on `Option ℕ` prefix lists to any `O`-computable
-family `σ`, when at bound `k` the computation depends only on the prefix `(List.range k).map (σ a)`
-via list lookup. -/
+/-- Lifting a primitive-recursive computation on {lean}`Option ℕ` prefix lists to any
+{lean}`O`-computable family {lean}`σ`, when at bound $`k` the computation depends only on the prefix
+`(List.range k).map (σ a)` via list lookup. -/
 theorem computableIn_of_primrec_range_map_option {β γ : Type*} [Primcodable β] [Primcodable γ]
     {σ : α → ℕ → Option ℕ} (hσ : ComputableIn₂ O σ)
     {F : (ℕ → Option ℕ) → ℕ → β → γ}
@@ -425,9 +432,9 @@ open Encodable
 
 variable {α σ : Type*} [Primcodable α] [Primcodable σ] {O : Set (ℕ →. ℕ)}
 
-/-- **Unbounded option search.** If `f : α → ℕ → Option σ` is binary computable in `O`, then
-`fun a => Nat.rfindOpt (f a)` is recursive in `O`. This is the oracle-relative form of
-`Partrec.rfindOpt`. -/
+/-- *Unbounded option search.* If {lean}`f : α → ℕ → Option σ` is binary computable in {lean}`O`,
+then {lean}`fun a => Nat.rfindOpt (f a)` is recursive in {lean}`O`. This is the oracle-relative form
+of {name}`Partrec.rfindOpt`. -/
 theorem rfindOpt {f : α → ℕ → Option σ} (hf : ComputableIn₂ O f) :
     RecursiveIn O fun a => Nat.rfindOpt (f a) := by
   have htest : ComputableIn₂ O fun a k => cond (f a k).isSome 0 1 :=

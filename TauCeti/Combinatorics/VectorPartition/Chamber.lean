@@ -10,50 +10,54 @@ public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Basic
 public import TauCeti.LinearAlgebra.Matrix.ColumnBasis
 import TauCeti.Topology.Algebra.Module.AddSMul
 import Mathlib.Topology.Baire.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basis cones and chambers of vector partition functions
 
-Let `A` be an integer matrix with rows indexed by `κ` and columns by `ι`, and let `e` be a column
-basis of `A` (`Matrix.ColumnBasis`, in `TauCeti.LinearAlgebra.Matrix.ColumnBasis`). The basic
-solution of `A *ᵥ x = b` for `e` is nonnegative exactly when `b` lies in the basis cone of `e`
-(`Matrix.ColumnBasis.basicSolution_mem_partitionPolyhedron_iff`). If `A` has linearly independent
-rows, Carathéodory's theorem shows that the basis cones cover the cone spanned by all columns
-(`Matrix.exists_mem_basisCone_iff`).
+Let $`A` be an integer matrix with rows indexed by $`\kappa` and columns by $`\iota`, and let $`e`
+be a column basis of $`A` ({name}`Matrix.ColumnBasis`, in
+{module}`TauCeti.LinearAlgebra.Matrix.ColumnBasis`). The basic solution of $`A x = b` for $`e` is
+nonnegative exactly when $`b` lies in the basis cone of $`e`
+({forward}`Matrix.ColumnBasis.basicSolution_mem_partitionPolyhedron_iff`). If $`A` has linearly
+independent rows, Carathéodory's theorem shows that the basis cones cover the cone spanned by all
+columns ({forward}`Matrix.exists_mem_basisCone_iff`).
 
-The *chamber arrangement* of `A` (`Matrix.chamberArrangement`) is the finite family of all basis
-coordinates `b ↦ ((A_e)⁻¹ *ᵥ b) k`. A *chamber* (`Matrix.Chamber`) is the closure of a
-full-dimensional cell of this arrangement lying in some basis cone. Chambers are recorded by their
-sign patterns and are convex polyhedra with nonempty interior. They are the common refinement of the
-basis cones: a chamber either lies in a basis cone or its interior misses it
-(`Matrix.Chamber.subset_basisCone_or_disjoint_interior`). If `A` has linearly independent rows,
-the chambers cover the cone spanned by the columns (`Matrix.iUnion_chamber`): a vector of this cone
-is a limit of vectors of a basis cone avoiding every wall of the arrangement.
+The _chamber arrangement_ of $`A` ({forward}`Matrix.chamberArrangement`) is the finite family of all
+basis coordinates $`b \mapsto ((A_e)^{-1} b)_k`. A _chamber_ ({forward}`Matrix.Chamber`) is the
+closure of a full-dimensional cell of this arrangement lying in some basis cone. Chambers are
+recorded by their sign patterns and are convex polyhedra with nonempty interior. They are the common
+refinement of the basis cones: a chamber either lies in a basis cone or its interior misses it
+({forward}`Matrix.Chamber.subset_basisCone_or_disjoint_interior`). If $`A` has linearly independent
+rows, the chambers cover the cone spanned by the columns ({forward}`Matrix.iUnion_chamber`): a
+vector of this cone is a limit of vectors of a basis cone avoiding every wall of the arrangement.
 
 On the interior of a chamber, the column bases whose basic solution is nonnegative are therefore
 the same for every right-hand side. This is the chamber decomposition on which, for unimodular
-`A`, the vector partition function is a polynomial on each chamber (De Loera–Sturmfels,
+$`A`, the vector partition function is a polynomial on each chamber (De Loera–Sturmfels,
 Theorem 1.1).
 
 ## Main definitions
 
-* `Matrix.chamberArrangement A`: the arrangement of all basis coordinates.
-* `Matrix.Chamber A`: the chambers of `A`, as sets of vectors.
+* {forward}`Matrix.chamberArrangement` of $`A`: the arrangement of all basis coordinates.
+* {forward}`Matrix.Chamber` of $`A`: the chambers of $`A`, as sets of vectors.
 
 ## Main results
 
-* `Matrix.ColumnBasis.basicSolution_mem_partitionPolyhedron_iff`: the basic solution is feasible
-  exactly on the basis cone.
-* `Matrix.exists_mem_basisCone_iff`: the basis cones cover the column cone.
-* `Matrix.Chamber.isConvexPolyhedron`, `Matrix.Chamber.nonempty_interior`: chambers are
-  full-dimensional convex polyhedra.
-* `Matrix.Chamber.subset_basisCone_or_disjoint_interior`: chambers refine the basis cones.
-* `Matrix.iUnion_chamber`: the chambers cover the column cone.
+* {forward}`Matrix.ColumnBasis.basicSolution_mem_partitionPolyhedron_iff`: the basic solution is
+  feasible exactly on the basis cone.
+* {forward}`Matrix.exists_mem_basisCone_iff`: the basis cones cover the column cone.
+* {forward}`Matrix.Chamber.isConvexPolyhedron`, {forward}`Matrix.Chamber.nonempty_interior`:
+  chambers are full-dimensional convex polyhedra.
+* {forward}`Matrix.Chamber.subset_basisCone_or_disjoint_interior`: chambers refine the basis cones.
+* {forward}`Matrix.iUnion_chamber`: the chambers cover the column cone.
 
 ## References
 
-* B. Sturmfels, *On vector partition functions*, J. Combin. Theory Ser. A **72** (1995), 302–309.
-* J. A. De Loera and B. Sturmfels, *Algebraic unimodular counting*, Math. Program. **96** (2003),
+* B. Sturmfels, _On vector partition functions_, J. Combin. Theory Ser. A *72* (1995), 302–309.
+* J. A. De Loera and B. Sturmfels, _Algebraic unimodular counting_, Math. Program. *96* (2003),
   183–203, §§1 and 3.
 -/
 
@@ -69,8 +73,8 @@ namespace ColumnBasis
 
 variable {A : Matrix κ ι ℤ} [Fintype ι]
 
-/-- The basic solution of `e` for `b` lies in the partition polyhedron of `b` exactly when `b` lies
-in the basis cone of `e`. -/
+/-- The basic solution of {lean}`e` for {lean}`b` lies in the partition polyhedron of {lean}`b`
+exactly when {lean}`b` lies in the basis cone of {lean}`e`. -/
 theorem basicSolution_mem_partitionPolyhedron_iff (e : A.ColumnBasis) {b : κ → ℝ} :
     e.basicSolution b ∈ A.partitionPolyhedron b ↔ b ∈ e.basisCone := by
   rw [mem_partitionPolyhedron, e.mem_basisCone_iff, and_iff_left (e.mulVec_basicSolution b)]
@@ -87,9 +91,9 @@ theorem nonempty_partitionPolyhedron_of_mem_basisCone (e : A.ColumnBasis) {b : �
 
 end ColumnBasis
 
-/-- **Basic solutions.** If `A` has linearly independent rows, the cone spanned by its columns is
-the union of the basis cones of its column bases: whenever `A *ᵥ x = b` has a nonnegative solution,
-some basic solution is nonnegative. -/
+/-- *Basic solutions.* If {lean}`A` has linearly independent rows, the cone spanned by its columns
+is the union of the basis cones of its column bases: whenever $`A x = b` has a nonnegative
+solution, some basic solution is nonnegative. -/
 theorem exists_mem_basisCone_iff [Fintype ι] {A : Matrix κ ι ℤ} (hA : LinearIndependent ℤ A.row)
     {b : κ → ℝ} : (∃ e : A.ColumnBasis, b ∈ e.basisCone) ↔ (A.partitionPolyhedron b).Nonempty := by
   refine ⟨fun ⟨e, he⟩ => e.nonempty_partitionPolyhedron_of_mem_basisCone he, ?_⟩
@@ -101,10 +105,10 @@ theorem exists_mem_basisCone_iff [Fintype ι] {A : Matrix κ ι ℤ} (hA : Linea
 
 /-! ### Chambers -/
 
-/-- The *chamber arrangement* of `A`: the family of all basis coordinates `b ↦ (A_e)⁻¹ *ᵥ b`,
-indexed by a column basis `e` and a row index `k`, as continuous affine functions of `b`. The
-signs of these functions cut `κ → ℝ` into cells, whose full-dimensional members inside the column
-cone are the chambers of `A`. -/
+/-- The _chamber arrangement_ of {lean}`A`: the family of all basis coordinates
+$`b \mapsto (A_e)^{-1} b`, indexed by a column basis $`e` and a row index $`k`, as continuous affine
+functions of $`b`. The signs of these functions cut $`\kappa \to \mathbb{R}` into cells, whose
+full-dimensional members inside the column cone are the chambers of {lean}`A`. -/
 noncomputable def chamberArrangement (A : Matrix κ ι ℤ) (p : A.ColumnBasis × κ) :
     (κ → ℝ) →ᴬ[ℝ] ℝ :=
   (LinearMap.toContinuousLinearMap (p.1.basis.coord p.2)).toContinuousAffineMap
@@ -113,11 +117,12 @@ noncomputable def chamberArrangement (A : Matrix κ ι ℤ) (p : A.ColumnBasis �
     A.chamberArrangement p b = p.1.basisCoordinates b p.2 := by
   simp [chamberArrangement]
 
-/-- A *chamber* of the integer matrix `A`: a full-dimensional cell of the chamber arrangement
-inside the cone spanned by the columns of `A`. It is recorded by its sign pattern `sign`, which
-prescribes no zero sign, is realized by some vector, and is positive on all coordinates of some
-column basis. As a set (`Matrix.Chamber.coe_def`) the chamber is closed: it consists of the
-vectors whose basis coordinates have the weak signs prescribed by `sign`. -/
+/-- A _chamber_ of the integer matrix {lean}`A`: a full-dimensional cell of the chamber arrangement
+inside the cone spanned by the columns of {lean}`A`. It is recorded by its sign pattern
+{forward (full := Matrix.Chamber.sign)}`sign`, which prescribes no zero sign, is realized by some
+vector, and is positive on all coordinates of some column basis. As a set
+({forward}`Matrix.Chamber.coe_def`) the chamber is closed: it consists of the vectors whose basis
+coordinates have the weak signs prescribed by {forward (full := Matrix.Chamber.sign)}`sign`. -/
 @[ext]
 structure Chamber (A : Matrix κ ι ℤ) where
   /-- The sign of each basis coordinate on the interior of the chamber. -/
@@ -130,7 +135,7 @@ namespace Chamber
 
 variable {A : Matrix κ ι ℤ}
 
-/-- A chamber prescribes the sign `-1` or `1` to every basis coordinate. -/
+/-- A chamber prescribes the sign $`-1` or $`1` to every basis coordinate. -/
 theorem sign_eq_neg_one_or_eq_one (D : A.Chamber) (p : A.ColumnBasis × κ) :
     D.sign p = -1 ∨ D.sign p = 1 := by
   cases hs : D.sign p with
@@ -171,7 +176,7 @@ theorem coe_def [Finite ι] (D : A.Chamber) :
     (D : Set (κ → ℝ)) = weakSignCell A.chamberArrangement D.sign := (rfl)
 
 /-- A vector lies in a chamber exactly when each of its basis coordinates is nonnegative where the
-chamber prescribes the sign `1` and nonpositive where it prescribes `-1`. -/
+chamber prescribes the sign $`1` and nonpositive where it prescribes $`-1`. -/
 theorem mem_iff [Finite ι] (D : A.Chamber) {b : κ → ℝ} :
     b ∈ D ↔ ∀ e k, (D.sign (e, k) = 1 → 0 ≤ e.basisCoordinates b k) ∧
       (D.sign (e, k) = -1 → e.basisCoordinates b k ≤ 0) := by
@@ -208,15 +213,15 @@ theorem exists_subset_basisCone [Finite ι] (D : A.Chamber) :
     ∃ e : A.ColumnBasis, (D : Set (κ → ℝ)) ⊆ e.basisCone :=
   D.exists_forall_sign_eq_one.imp fun _ he => D.subset_basisCone he
 
-/-- Every chamber lies in the cone spanned by the columns of `A`. -/
+/-- Every chamber lies in the cone spanned by the columns of {lean}`A`. -/
 theorem nonempty_partitionPolyhedron [Fintype ι] (D : A.Chamber) {b : κ → ℝ} (hb : b ∈ D) :
     (A.partitionPolyhedron b).Nonempty := by
   obtain ⟨e, he⟩ := D.exists_subset_basisCone
   exact e.nonempty_partitionPolyhedron_of_mem_basisCone (he hb)
 
-/-- **The chambers refine the basis cones.** A chamber either lies in the basis cone of a column
-basis `e`, or its interior is disjoint from that cone, which it then meets only along the wall
-where some coordinate of `e` vanishes. -/
+/-- *The chambers refine the basis cones.* A chamber either lies in the basis cone of a column
+basis {lean}`e`, or its interior is disjoint from that cone, which it then meets only along the wall
+where some coordinate of {lean}`e` vanishes. -/
 theorem subset_basisCone_or_disjoint_interior [Finite ι] (D : A.Chamber) (e : A.ColumnBasis) :
     (D : Set (κ → ℝ)) ⊆ e.basisCone ∨ Disjoint (interior (D : Set (κ → ℝ))) e.basisCone := by
   by_cases he : ∀ k, D.sign (e, k) = 1
@@ -253,8 +258,9 @@ private theorem dense_setOf_basisCoordinates_ne_zero {A : Matrix κ ι ℤ} (e :
       (Set.mem_Ioi.1 ht).ne']
   · exact subset_closure hb
 
-/-- **The chambers cover the column cone.** If `A` has linearly independent rows, every vector of
-the cone spanned by the columns of `A` lies in some chamber, and the chambers lie in that cone. -/
+/-- *The chambers cover the column cone.* If {lean}`A` has linearly independent rows, every vector
+of the cone spanned by the columns of {lean}`A` lies in some chamber, and the chambers lie in that
+cone. -/
 theorem iUnion_chamber [Fintype ι] {A : Matrix κ ι ℤ} (hA : LinearIndependent ℤ A.row) :
     ⋃ D : A.Chamber, (D : Set (κ → ℝ)) = {b | (A.partitionPolyhedron b).Nonempty} := by
   refine Set.Subset.antisymm

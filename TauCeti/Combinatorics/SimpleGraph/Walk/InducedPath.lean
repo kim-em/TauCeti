@@ -7,48 +7,54 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Paths
 public import TauCeti.Combinatorics.SimpleGraph.Walk.Chord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced paths and holes
 
-An *induced path* (`SimpleGraph.Walk.IsInducedPath`) is a path whose vertices are adjacent in the
-graph only when they are consecutive on the path, that is, a chordless path. A *hole*
-(`SimpleGraph.Walk.IsHole`) is a chordless cycle of length at least four. The statements use the
-interior `SimpleGraph.Walk.interior` of a walk, the set of its vertices other than its two ends.
+An _induced path_ ({forward}`SimpleGraph.Walk.IsInducedPath`) is a path whose vertices are adjacent
+in the graph only when they are consecutive on the path, that is, a chordless path. A _hole_
+({forward}`SimpleGraph.Walk.IsHole`) is a chordless cycle of length at least four. The statements
+use the interior {name}`SimpleGraph.Walk.interior` of a walk, the set of its vertices other than its
+two ends.
 
-The main result is the closing-up lemma: two internally disjoint induced paths between the same
-two distinct nonadjacent vertices, with no edge between the two interiors, form a hole.
-Its special case with a path of length two says that a vertex outside an induced path of length at
-least two, adjacent to both ends and to no interior vertex, closes the path up into a hole. These
-are the tools by which parity arguments in perfect graph theory produce odd holes. Existence of
-induced paths is `SimpleGraph.Reachable.exists_isPath_isChordless`, and, inside a set of vertices,
-`SimpleGraph.Walk.exists_isPath_isChordless_of_forall_mem_support`.
+The main result is the closing-up lemma: two internally disjoint induced paths between the same two
+distinct nonadjacent vertices, with no edge between the two interiors, form a hole. Its special case
+with a path of length two says that a vertex outside an induced path of length at least two,
+adjacent to both ends and to no interior vertex, closes the path up into a hole. These are the tools
+by which parity arguments in perfect graph theory produce odd holes. Existence of induced paths is
+{name}`SimpleGraph.Reachable.exists_isPath_isChordless`, and, inside a set of vertices,
+{name}`SimpleGraph.Walk.exists_isPath_isChordless_of_forall_mem_support`.
 
 ## Main definitions
 
-* `SimpleGraph.Walk.IsInducedPath p`: `p` is a chordless path.
-* `SimpleGraph.Walk.IsHole c`: `c` is a chordless cycle of length at least four.
+* {forward_lean}`SimpleGraph.Walk.IsInducedPath p`: $`p` is a chordless path.
+* {forward_lean}`SimpleGraph.Walk.IsHole c`: $`c` is a chordless cycle of length at least four.
 
 ## Main results
 
-* `SimpleGraph.Walk.IsInducedPath.of_isSubwalk`, `SimpleGraph.Walk.IsInducedPath.reverse`,
-  `SimpleGraph.Walk.isInducedPath_map_iff`, `SimpleGraph.Walk.isInducedPath_induce_iff`: segments
-  and reverses of induced paths are induced paths, and induced paths are preserved and reflected
-  by graph embeddings, in particular by passing to and from induced subgraphs.
-* `SimpleGraph.Walk.IsInducedPath.concat`: extending an induced path by an edge to a new vertex
-  with no other neighbour on the path gives an induced path.
-* `SimpleGraph.Walk.IsInducedPath.isHole_append_reverse`: the closing-up lemma.
-* `SimpleGraph.Walk.IsInducedPath.isHole_concat_concat`: a vertex adjacent to both ends of an
-  induced path of length at least two and to no interior vertex closes it up into a hole.
-* `SimpleGraph.Walk.IsHole.reverse`, `SimpleGraph.Walk.isHole_map_iff`,
-  `SimpleGraph.Walk.isHole_induce_iff`: holes are preserved by reversal and are preserved and
-  reflected by graph embeddings and by passing to and from induced subgraphs.
-* `SimpleGraph.Walk.IsHole.cycleGraph_isIndContained`: a hole of length `n` is an induced copy of
-  `cycleGraph n`.
+* {forward}`SimpleGraph.Walk.IsInducedPath.of_isSubwalk`,
+  {forward}`SimpleGraph.Walk.IsInducedPath.reverse`,
+  {forward}`SimpleGraph.Walk.isInducedPath_map_iff`,
+  {forward}`SimpleGraph.Walk.isInducedPath_induce_iff`: segments and reverses of induced paths are
+  induced paths, and induced paths are preserved and reflected by graph embeddings, in particular by
+  passing to and from induced subgraphs.
+* {forward}`SimpleGraph.Walk.IsInducedPath.concat`: extending an induced path by an edge to a new
+  vertex with no other neighbour on the path gives an induced path.
+* {forward}`SimpleGraph.Walk.IsInducedPath.isHole_append_reverse`: the closing-up lemma.
+* {forward}`SimpleGraph.Walk.IsInducedPath.isHole_concat_concat`: a vertex adjacent to both ends of
+  an induced path of length at least two and to no interior vertex closes it up into a hole.
+* {forward}`SimpleGraph.Walk.IsHole.reverse`, {forward}`SimpleGraph.Walk.isHole_map_iff`,
+  {forward}`SimpleGraph.Walk.isHole_induce_iff`: holes are preserved by reversal and are preserved
+  and reflected by graph embeddings and by passing to and from induced subgraphs.
+* {forward}`SimpleGraph.Walk.IsHole.cycleGraph_isIndContained`: a hole of length $`n` is an induced
+  copy of {forward_lean (ns := SimpleGraph.Walk.IsHole)}`cycleGraph n`.
 
 ## References
 
-* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, *The strong perfect graph theorem*,
+* M. Chudnovsky, N. Robertson, P. Seymour and R. Thomas, _The strong perfect graph theorem_,
   Annals of Mathematics 164 (2006), 51–229.
 -/
 
@@ -62,7 +68,7 @@ namespace Walk
 
 /-! ### Induced paths -/
 
-/-- A walk is an *induced path* if it is a path and it is chordless: two of its vertices are
+/-- A walk is an _induced path_ if it is a path and it is chordless: two of its vertices are
 adjacent only when they are consecutive on it. -/
 structure IsInducedPath (p : G.Walk u v) : Prop where
   /-- An induced path is a path. -/
@@ -126,8 +132,8 @@ theorem isInducedPath_map_iff (f : G ↪g H) {p : G.Walk u v} :
   ⟨fun h ↦ ⟨(isPath_map_iff_of_injective f.injective).1 h.isPath,
     isChordless_map_iff.1 h.isChordless⟩, IsInducedPath.map f⟩
 
-/-- A walk with all its vertices in `s` is an induced path exactly when its lift to the induced
-subgraph `G[s]` is one. -/
+/-- A walk with all its vertices in {lean}`s` is an induced path exactly when its lift to the
+induced subgraph $`G[s]` is one. -/
 @[simp]
 theorem isInducedPath_induce_iff {s : Set V} {p : G.Walk u v} (hs : ∀ y ∈ p.support, y ∈ s) :
     (p.induce s hs).IsInducedPath ↔ p.IsInducedPath := by
@@ -139,8 +145,9 @@ theorem IsInducedPath.adj_iff_length_eq_one {p : G.Walk u v} (hp : p.IsInducedPa
   ⟨fun h ↦ hp.isPath.length_eq_one_of_mem_edges
     (hp.isChordless.mem_edges p.start_mem_support p.end_mem_support h), adj_of_length_eq_one⟩
 
-/-- **Extension of induced paths.** Appending to an induced path from `u` to `v` an edge from `v`
-to a new vertex `w` with no other neighbour on the path gives an induced path. -/
+/-- *Extension of induced paths.* Appending to an induced path from {lean}`u` to {lean}`v` an edge
+from {lean}`v` to a new vertex {lean}`w` with no other neighbour on the path gives an induced path.
+-/
 theorem IsInducedPath.concat {p : G.Walk u v} (hp : p.IsInducedPath) (h : G.Adj v w)
     (hw : w ∉ p.support) (hn : ∀ y ∈ p.support, y ≠ v → ¬G.Adj y w) :
     (p.concat h).IsInducedPath := by
@@ -157,8 +164,8 @@ theorem IsInducedPath.concat {p : G.Walk u v} (hp : p.IsInducedPath) (h : G.Adj 
 
 /-! ### Holes -/
 
-/-- A closed walk is a *hole* if it is a chordless cycle of length at least four. A hole of the
-complement `Gᶜ` is an *antihole* of `G`. -/
+/-- A closed walk is a _hole_ if it is a chordless cycle of length at least four. A hole of the
+complement $`G^c` is an _antihole_ of {lean}`G`. -/
 structure IsHole (c : G.Walk u u) : Prop where
   /-- A hole is a cycle. -/
   isCycle : c.IsCycle
@@ -193,22 +200,22 @@ theorem isHole_map_iff (f : G ↪g H) {c : G.Walk u u} : (c.map f.toHom).IsHole 
   ⟨fun h ↦ ⟨(isCycle_map_iff_of_injective f.injective).1 h.isCycle,
     isChordless_map_iff.1 h.isChordless, by simpa using h.four_le_length⟩, IsHole.map f⟩
 
-/-- A closed walk with all its vertices in `s` is a hole exactly when its lift to the induced
-subgraph `G[s]` is one. -/
+/-- A closed walk with all its vertices in {lean}`s` is a hole exactly when its lift to the induced
+subgraph $`G[s]` is one. -/
 @[simp]
 theorem isHole_induce_iff {s : Set V} {c : G.Walk u u} (hs : ∀ y ∈ c.support, y ∈ s) :
     (c.induce s hs).IsHole ↔ c.IsHole := by
   simpa using (isHole_map_iff (Embedding.induce s) (c := c.induce s hs)).symm
 
-/-- A hole of length `n` spans an induced copy of `cycleGraph n`. -/
+/-- A hole of length $`n` spans an induced copy of {forward_lean}`cycleGraph n`. -/
 theorem IsHole.cycleGraph_isIndContained {c : G.Walk u u} (hc : c.IsHole) :
     cycleGraph c.length ⊴ G :=
   hc.isChordless.cycleGraph_isIndContained hc.isCycle
 
-/-- **Closing up two induced paths.** Let `p` and `q` be internally disjoint induced paths between
-two distinct nonadjacent vertices `u` and `v`, with no edge between the interior of `p` and the
-interior of `q`. Then `p` followed by the reverse of `q` is a hole, of length
-`p.length + q.length`. -/
+/-- *Closing up two induced paths.* Let {lean}`p` and {lean}`q` be internally disjoint induced paths
+between two distinct nonadjacent vertices {lean}`u` and {lean}`v`, with no edge between the interior
+of {lean}`p` and the interior of {lean}`q`. Then {lean}`p` followed by the reverse of {lean}`q` is a
+hole, of length {lean}`p.length + q.length`. -/
 theorem IsInducedPath.isHole_append_reverse {p q : G.Walk u v} (hp : p.IsInducedPath)
     (hq : q.IsInducedPath) (huv : u ≠ v) (hadj : ¬G.Adj u v)
     (hd : p.InternallyDisjoint q) (hpq : ∀ y ∈ p.interior, ∀ z ∈ q.interior, ¬G.Adj y z) :
@@ -233,9 +240,9 @@ theorem IsInducedPath.isHole_append_reverse {p q : G.Walk u v} (hp : p.IsInduced
     · obtain rfl | rfl | h := mem_support_iff_eq_or_mem_interior.1 hy
       exacts [.inl (by simp), .inl (by simp), .inr (by simpa using h)]
 
-/-- **Closing up through a vertex.** A vertex `x` outside an induced path `p` of length at least
-two, adjacent to both ends of `p` and to no interior vertex of `p`, closes `p` up into a hole of
-length `p.length + 2`. -/
+/-- *Closing up through a vertex.* A vertex {lean}`x` outside an induced path {lean}`p` of length at
+least two, adjacent to both ends of {lean}`p` and to no interior vertex of {lean}`p`, closes
+{lean}`p` up into a hole of length {lean}`p.length + 2`. -/
 theorem IsInducedPath.isHole_concat_concat {p : G.Walk u v} (hp : p.IsInducedPath)
     (hl : 2 ≤ p.length) (hx : x ∉ p.support) (hux : G.Adj u x) (hvx : G.Adj v x)
     (hn : ∀ y ∈ p.interior, ¬G.Adj y x) : ((p.concat hvx).concat hux.symm).IsHole := by

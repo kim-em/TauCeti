@@ -17,70 +17,81 @@ import Mathlib.Algebra.Polynomial.Degree.Lemmas
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Combinatorics.SimpleGraph.Subgraph
 import TauCeti.Combinatorics.SimpleGraph.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matching polynomial of a finite simple graph
 
-For a simple graph `G`, the number `G.matchingCount k` counts the matchings of `G` with exactly
-`k` edges, a matching being a subgraph `M` with `M.IsMatching`. Since a matching is determined by
-its edge set (`SimpleGraph.Subgraph.IsMatching.injOn_edgeSet`), this is the number of sets of `k`
-pairwise disjoint edges of `G`.
+For a simple graph $`G`, the number {forward_lean (ns := SimpleGraph)}`matchingCount G k` counts the
+matchings of $`G` with exactly $`k` edges, a matching being a subgraph $`M` with
+{name}`SimpleGraph.Subgraph.IsMatching` for $`M`. Since a matching is determined by its edge set
+({name}`SimpleGraph.Subgraph.IsMatching.injOn_edgeSet`), this is the number of sets of $`k` pairwise
+disjoint edges of $`G`.
 
-On a finite vertex type with `n` vertices the *matching polynomial* is
-`μ(G, x) = Σ_(0 ≤ k ≤ n/2) (-1)^k m_k x^(n - 2k)`, an element of `ℤ[X]`. With this sign
-convention a single edge has `μ = x² - 1`, which has real roots; the matching polynomial is a
-relative of the characteristic polynomial of the adjacency matrix, and for forests the two agree.
+On a finite vertex type with $`n` vertices the _matching polynomial_ is
+$`\mu(G, x) = \Sigma_{0 \le k \le n/2} (-1)^k m_k x^{n - 2k}`, an element of $`\mathbb{Z}[X]`. With
+this sign convention a single edge has $`\mu = x^2 - 1`, which has real roots; the matching
+polynomial is a relative of the characteristic polynomial of the adjacency matrix, and for forests
+the two agree.
 
 ## Main definitions
 
-* `SimpleGraph.matchingCount G k`: the number `m_k` of matchings of `G` with `k` edges.
-* `SimpleGraph.matchingPolynomial G`: the matching polynomial of `G`, meaningful for `[Finite V]`.
+* {forward_lean}`SimpleGraph.matchingCount G k`: the number $`m_k` of matchings of $`G` with $`k`
+  edges.
+* {forward_lean}`SimpleGraph.matchingPolynomial G`: the matching polynomial of $`G`, meaningful for
+  {forward_lean}`[Finite V]`.
 
 ## Main results
 
-* `SimpleGraph.matchingCount_zero`, `SimpleGraph.matchingCount_one`: `m_0 = 1` and `m_1` is the
-  number of edges.
-* `SimpleGraph.matchingCount_eq_zero_of_card_lt_two_mul`: there is no matching with more than
-  `n / 2` edges.
-* `SimpleGraph.matchingCount_card_div_two`: for `n` even, `m_(n/2)` counts the perfect matchings.
-* `SimpleGraph.coeff_matchingPolynomial_card_sub_two_mul`: the coefficient of `x^(n - 2k)` is
-  `(-1)^k m_k`, and `SimpleGraph.coeff_matchingPolynomial_eq_zero_of_odd`: only powers `x^j` with
-  `j ≡ n (mod 2)` occur.
-* `SimpleGraph.monic_matchingPolynomial`, `SimpleGraph.natDegree_matchingPolynomial`: `μ(G)` is
-  monic of degree `n`.
-* `SimpleGraph.natTrailingDegree_matchingPolynomial`: the least power in `μ(G)` is `t^(n - 2ν)`,
-  where `ν` is the matching number, stated as `natTrailingDegree μ(G) + 2ν = n` in `ℕ∞`.
-* `SimpleGraph.coeff_matchingPolynomial_card_sub_one`,
-  `SimpleGraph.coeff_matchingPolynomial_card_sub_two`: on a nonempty vertex type the coefficient
-  of `x^(n - 1)` is `0` and that of `x^(n - 2)` is minus the number of edges.
-* `SimpleGraph.coeff_zero_matchingPolynomial`: the constant coefficient is `(-1)^(n/2)` times the
-  number of perfect matchings.
-* `SimpleGraph.matchingPolynomial_eq_finsum`: `μ(G)` is the sum of `(-1)^|M| x^(n - 2|M|)` over
-  the matchings `M` of `G`.
-* `SimpleGraph.matchingPolynomial_induce`: `μ(G.induce s)` is the sum of
-  `(-1)^|M| x^(|s| - 2|M|)` over the matchings `M` of `G` whose vertices lie in `s`.
-* `SimpleGraph.matchingPolynomial_sum`: `μ` is multiplicative on disjoint unions,
-  `μ(G ⊕g H) = μ(G) μ(H)` (Godsil, Theorem 2.1 (a)).
-* `SimpleGraph.derivative_matchingPolynomial`: the derivative of `μ(G)` is `Σ_v μ(G - v)`, where
-  `G - v` is `G.induce {v}ᶜ` (Godsil, Theorem 2.1 (d)). Both follow by regrouping the sum over
-  matchings: a matching of `G ⊕g H` is a pair of matchings, and a matching of `G` with `k` edges
-  misses exactly `n - 2k` vertices.
+* {forward}`SimpleGraph.matchingCount_zero`, {forward}`SimpleGraph.matchingCount_one`: $`m_0 = 1`
+  and $`m_1` is the number of edges.
+* {forward}`SimpleGraph.matchingCount_eq_zero_of_card_lt_two_mul`: there is no matching with more
+  than $`n / 2` edges.
+* {forward}`SimpleGraph.matchingCount_card_div_two`: for $`n` even, $`m_{n/2}` counts the perfect
+  matchings.
+* {forward}`SimpleGraph.coeff_matchingPolynomial_card_sub_two_mul`: the coefficient of $`x^{n - 2k}`
+  is $`(-1)^k m_k`, and {forward}`SimpleGraph.coeff_matchingPolynomial_eq_zero_of_odd`: only powers
+  $`x^j` with $`j \equiv n(\operatorname{mod}(2))` occur.
+* {forward}`SimpleGraph.monic_matchingPolynomial`,
+  {forward}`SimpleGraph.natDegree_matchingPolynomial`: $`\mu(G)` is monic of degree $`n`.
+* {forward}`SimpleGraph.natTrailingDegree_matchingPolynomial`: the least power in $`\mu(G)` is
+  $`t^{n - 2\nu}`, where $`\nu` is the matching number, stated as
+  $`\operatorname{natTrailingDegree}(\mu(G)) + 2\nu = n` in {lean}`ℕ∞`.
+* {forward}`SimpleGraph.coeff_matchingPolynomial_card_sub_one`,
+  {forward}`SimpleGraph.coeff_matchingPolynomial_card_sub_two`: on a nonempty vertex type the
+  coefficient of $`x^{n - 1}` is $`0` and that of $`x^{n - 2}` is minus the number of edges.
+* {forward}`SimpleGraph.coeff_zero_matchingPolynomial`: the constant coefficient is $`(-1)^{n/2}`
+  times the number of perfect matchings.
+* {forward}`SimpleGraph.matchingPolynomial_eq_finsum`: $`\mu(G)` is the sum of
+  $`(-1)^{|M|} x^{n - 2|M|}` over the matchings $`M` of $`G`.
+* {forward}`SimpleGraph.matchingPolynomial_induce`: $`\mu(\operatorname{induce}(s, G))` is the sum
+  of $`(-1)^{|M|} x^{|s| - 2|M|}` over the matchings $`M` of $`G` whose vertices lie in $`s`.
+* {forward}`SimpleGraph.matchingPolynomial_sum`: $`\mu` is multiplicative on disjoint unions,
+  $`\mu(G \oplus g H) = \mu(G) \mu(H)` (Godsil, Theorem 2.1 (a)).
+* {forward}`SimpleGraph.derivative_matchingPolynomial`: the derivative of $`\mu(G)` is
+  $`\Sigma_v \mu(G - v)`, where $`G - v` is the subgraph {name}`SimpleGraph.induce` of $`G` on
+  $`\{v\}^\complement` (Godsil, Theorem 2.1 (d)). Both follow by regrouping the sum over matchings:
+  a matching of $`G \oplus g H` is a pair of matchings, and a matching of $`G` with $`k` edges
+  misses exactly $`n - 2k` vertices.
 
-* `SimpleGraph.matchingPolynomial_eq_X_mul_sub_sum`: the vertex-deletion recurrence
-  `μ(G) = x μ(G - u) - Σ_(w ~ u) μ(G - u - w)` (Godsil, Theorem 2.1 (c)).
-* `SimpleGraph.matchingPolynomial_eq_deleteEdges_sub`: the edge-deletion recurrence
-  `μ(G) = μ(G - uv) - μ(G - u - v)` (Godsil, Theorem 2.1 (b)), obtained by comparing the
-  vertex recurrences at `u` before and after deleting `uv`.
+* {forward}`SimpleGraph.matchingPolynomial_eq_X_mul_sub_sum`: the vertex-deletion recurrence
+  $`\mu(G) = x \mu(G - u) - \Sigma_{w \sim u} \mu(G - u - w)` (Godsil, Theorem 2.1 (c)).
+* {forward}`SimpleGraph.matchingPolynomial_eq_deleteEdges_sub`: the edge-deletion recurrence
+  $`\mu(G) = \mu(G - uv) - \mu(G - u - v)` (Godsil, Theorem 2.1 (b)), obtained by comparing the
+  vertex recurrences at $`u` before and after deleting $`uv`.
 
 ## References
 
-* C. D. Godsil, *Algebraic matching theory*, Electron. J. Combin. 2 (1995), #R8, §§1–2.
+* C. D. Godsil, _Algebraic matching theory_, Electron. J. Combin. 2 (1995), #R8, §§1–2.
 * A. W. Marcus, D. A. Spielman, N. Srivastava, *Interlacing families I: bipartite Ramanujan
   graphs of all degrees*, Ann. of Math. 182 (2015), §3.
 
-The trailing degree is adapted from lean-ASGT, <https://github.com/bjbraams/lean-ASGT>,
-file `ASGT/GraphPolynomials/Matching.lean` (`natTrailingDegree_matchingPolynomial`), where
-the matching number is a natural number defined through finsets of edges.
+The trailing degree is adapted from lean-ASGT, {url}`https://github.com/bjbraams/lean-ASGT`, file
+[ASGT/GraphPolynomials/Matching.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphPolynomials/Matching.lean)
+({forward (full := SimpleGraph.natTrailingDegree_matchingPolynomial)}`natTrailingDegree_matchingPolynomial`),
+where the matching number is a natural number defined through finsets of edges.
 -/
 
 public section
@@ -91,16 +102,19 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- The number `m_k` of matchings of `G` with exactly `k` edges. A matching is a subgraph `M` of
-`G` with `M.IsMatching`, so its vertex set is exactly the set of matched vertices. -/
+/-- The number $`m_k` of matchings of {lean}`G` with exactly {lean}`k` edges. A matching is a
+subgraph $`M` of {lean}`G` with {name}`SimpleGraph.Subgraph.IsMatching` for $`M`, so its vertex set
+is exactly the set of matched vertices. -/
 noncomputable def matchingCount (G : SimpleGraph V) (k : ℕ) : ℕ :=
   {M : G.Subgraph | M.IsMatching ∧ M.edgeSet.ncard = k}.ncard
 
-/-- The matching polynomial `μ(G, x) = Σ_(0 ≤ k ≤ n/2) (-1)^k m_k x^(n - 2k)` of a simple graph
-on a finite vertex type with `n` vertices, where `m_k = G.matchingCount k`. It is monic of degree
-`n` (`SimpleGraph.monic_matchingPolynomial`, `SimpleGraph.natDegree_matchingPolynomial`). The
-definition makes sense on any vertex type, but is meaningful only for `[Finite V]`: on an infinite
-type `Nat.card V = 0` and it is a junk constant. -/
+/-- The matching polynomial $`\mu(G, x) = \Sigma_{0 \le k \le n/2} (-1)^k m_k x^{n - 2k}` of a
+simple graph on a finite vertex type with $`n` vertices, where
+$`m_k = \operatorname{matchingCount}(G, k)`. It is monic of degree $`n`
+({forward}`SimpleGraph.monic_matchingPolynomial`,
+{forward}`SimpleGraph.natDegree_matchingPolynomial`). The definition makes sense on any vertex type,
+but is meaningful only for {lean}`[Finite V]`: on an infinite type {lean}`Nat.card V = 0` and it is
+a junk constant. -/
 noncomputable def matchingPolynomial (G : SimpleGraph V) : ℤ[X] :=
   ∑ k ∈ Finset.range (Nat.card V / 2 + 1),
     C ((-1) ^ k * (G.matchingCount k : ℤ)) * X ^ (Nat.card V - 2 * k)
@@ -126,14 +140,14 @@ theorem matchingCount_zero [Finite V] (G : SimpleGraph V) : G.matchingCount 0 = 
   rintro M ⟨hM, hk⟩
   rw [Subgraph.eq_bot_iff_verts_eq_empty, ← Set.ncard_eq_zero, hM.ncard_verts, hk]
 
-/-- A matching with `k` edges covers `2 k` vertices, so there is none when `n < 2 k`. -/
+/-- A matching with {lean}`k` edges covers $`2k` vertices, so there is none when $`n < 2k`. -/
 theorem matchingCount_eq_zero_of_card_lt_two_mul [Finite V] (G : SimpleGraph V)
     (hk : Nat.card V < 2 * k) : G.matchingCount k = 0 := by
   rw [matchingCount_def, Set.ncard_eq_zero, Set.eq_empty_iff_forall_notMem]
   rintro M ⟨hM, rfl⟩
   exact (Subgraph.IsMatching.two_mul_ncard_edgeSet_le_card hM).not_gt hk
 
-/-- The matchings with one edge are the single edges of `G`. -/
+/-- The matchings with one edge are the single edges of {lean}`G`. -/
 theorem matchingCount_one (G : SimpleGraph V) :
     G.matchingCount 1 = G.edgeSet.ncard := by
   have hinj : Set.InjOn Subgraph.edgeSet {M : G.Subgraph | M.IsMatching ∧ M.edgeSet.ncard = 1} :=
@@ -152,7 +166,7 @@ theorem matchingCount_one (G : SimpleGraph V) :
       rw [mem_edgeSet] at he
       exact ⟨G.subgraphOfAdj he, ⟨Subgraph.IsMatching.subgraphOfAdj he, by simp⟩, by simp⟩
 
-/-- On a vertex type with an even number `n` of vertices, the matchings with `n / 2` edges are the
+/-- On a vertex type with an even number $`n` of vertices, the matchings with $`n / 2` edges are the
 perfect matchings. -/
 theorem matchingCount_card_div_two [Finite V] (G : SimpleGraph V) (hn : Even (Nat.card V)) :
     G.matchingCount (Nat.card V / 2) = {M : G.Subgraph | M.IsPerfectMatching}.ncard := by
@@ -195,7 +209,7 @@ private theorem coeff_matchingPolynomial_eq_sum (G : SimpleGraph V) (j : ℕ) :
   simp only [matchingPolynomial_def, finsetSum_coeff, coeff_C_mul, coeff_X_pow, mul_ite,
     mul_one, mul_zero]
 
-/-- The coefficient of `x^(n - 2k)` in the matching polynomial is `(-1)^k m_k`. -/
+/-- The coefficient of $`x^{n - 2k}` in the matching polynomial is $`(-1)^k m_k`. -/
 theorem coeff_matchingPolynomial_card_sub_two_mul (G : SimpleGraph V)
     (hk : 2 * k ≤ Nat.card V) :
     G.matchingPolynomial.coeff (Nat.card V - 2 * k) = (-1) ^ k * (G.matchingCount k : ℤ) := by
@@ -208,7 +222,8 @@ theorem coeff_matchingPolynomial_card_sub_two_mul (G : SimpleGraph V)
     rw [Finset.mem_range] at hk'
     omega
 
-/-- Only the powers `x^j` with `j ≡ n (mod 2)` occur in the matching polynomial. -/
+/-- Only the powers $`x^j` with $`j \equiv n(\operatorname{mod}(2))` occur in the matching
+polynomial. -/
 theorem coeff_matchingPolynomial_eq_zero_of_odd (G : SimpleGraph V) {j : ℕ}
     (hj : Odd (Nat.card V + j)) : G.matchingPolynomial.coeff j = 0 := by
   rw [coeff_matchingPolynomial_eq_sum]
@@ -225,7 +240,7 @@ theorem natDegree_matchingPolynomial_le (G : SimpleGraph V) :
   rw [coeff_matchingPolynomial_eq_sum]
   exact Finset.sum_eq_zero fun k _ ↦ ite_eq_right (by omega)
 
-/-- The leading coefficient `m_0` of the matching polynomial. -/
+/-- The leading coefficient $`m_0` of the matching polynomial. -/
 @[simp]
 theorem coeff_matchingPolynomial_card [Finite V] (G : SimpleGraph V) :
     G.matchingPolynomial.coeff (Nat.card V) = 1 := by
@@ -256,9 +271,9 @@ theorem matchingCount_toNat_matchingNum_ne_zero {G : SimpleGraph V} [Finite V] :
   rw [matchingCount_def]
   exact Set.ncard_ne_zero_of_mem (a := M) ⟨hM, by rw [Set.ncard_def, he]⟩
 
-/-- **The lowest term of the matching polynomial.** The least power of `t` occurring in the
-matching polynomial of a graph on `n` vertices is `t^(n - 2ν)`, where `ν` is the matching number;
-stated in `ℕ∞` without subtraction. -/
+/-- *The lowest term of the matching polynomial.* The least power of $`t` occurring in the matching
+polynomial of a graph on $`n` vertices is $`t^{n - 2\nu}`, where $`\nu` is the matching number;
+stated in {lean}`ℕ∞` without subtraction. -/
 theorem natTrailingDegree_matchingPolynomial [Finite V] (G : SimpleGraph V) :
     (G.matchingPolynomial.natTrailingDegree : ℕ∞) + 2 * G.matchingNum = Nat.card V := by
   set ν := G.matchingNum.toNat
@@ -286,13 +301,13 @@ theorem natTrailingDegree_matchingPolynomial [Finite V] (G : SimpleGraph V) :
       matchingCount_eq_zero_of_matchingNum_lt hνk, Nat.cast_zero, mul_zero]
   · exact G.coeff_matchingPolynomial_eq_zero_of_odd hodd
 
-/-- On a nonempty vertex type the coefficient of `x^(n - 1)` vanishes. -/
+/-- On a nonempty vertex type the coefficient of $`x^{n - 1}` vanishes. -/
 theorem coeff_matchingPolynomial_card_sub_one [Finite V] [Nonempty V] (G : SimpleGraph V) :
     G.matchingPolynomial.coeff (Nat.card V - 1) = 0 := by
   have := Nat.card_pos (α := V)
   exact G.coeff_matchingPolynomial_eq_zero_of_odd ⟨Nat.card V - 1, by omega⟩
 
-/-- On a nonempty vertex type the coefficient of `x^(n - 2)` is minus the number of edges. -/
+/-- On a nonempty vertex type the coefficient of $`x^{n - 2}` is minus the number of edges. -/
 theorem coeff_matchingPolynomial_card_sub_two [Finite V] [Nonempty V] (G : SimpleGraph V) :
     G.matchingPolynomial.coeff (Nat.card V - 2) = -(G.edgeSet.ncard : ℤ) := by
   rw [← matchingCount_one]
@@ -302,8 +317,8 @@ theorem coeff_matchingPolynomial_card_sub_two [Finite V] [Nonempty V] (G : Simpl
     exact G.coeff_matchingPolynomial_eq_zero_of_odd ⟨0, by omega⟩
   · simpa using G.coeff_matchingPolynomial_card_sub_two_mul (k := 1) hn
 
-/-- The constant coefficient of the matching polynomial is `(-1)^(n/2)` times the number of
-perfect matchings; both sides vanish when `n` is odd. -/
+/-- The constant coefficient of the matching polynomial is $`(-1)^{n/2}` times the number of
+perfect matchings; both sides vanish when $`n` is odd. -/
 theorem coeff_zero_matchingPolynomial [Finite V] (G : SimpleGraph V) :
     G.matchingPolynomial.coeff 0 =
       (-1) ^ (Nat.card V / 2) * ({M : G.Subgraph | M.IsPerfectMatching}.ncard : ℤ) := by
@@ -318,8 +333,8 @@ theorem coeff_zero_matchingPolynomial [Finite V] (G : SimpleGraph V) :
 
 /-! ### The matching polynomial as a sum over matchings -/
 
-/-- The matching polynomial is the sum of `(-1)^|M| x^(n - 2|M|)` over all matchings `M` of `G`,
-where `|M|` is the number of edges of `M`. -/
+/-- The matching polynomial is the sum of $`(-1)^{|M|} x^{n - 2|M|}` over all matchings $`M` of
+{lean}`G`, where $`|M|` is the number of edges of $`M`. -/
 theorem matchingPolynomial_eq_finsum [Finite V] (G : SimpleGraph V) :
     G.matchingPolynomial = ∑ᶠ M : {M : G.Subgraph // M.IsMatching},
       C ((-1) ^ M.val.edgeSet.ncard) * X ^ (Nat.card V - 2 * M.val.edgeSet.ncard) := by
@@ -350,7 +365,7 @@ section sum
 variable {W : Type*}
 
 /-- The matching polynomial is multiplicative on disjoint unions:
-`μ(G ⊕g H) = μ(G) μ(H)`. -/
+$`\mu(G \oplus g H) = \mu(G) \mu(H)`. -/
 theorem matchingPolynomial_sum [Finite V] [Finite W] (G : SimpleGraph V) (H : SimpleGraph W) :
     (G ⊕g H).matchingPolynomial = G.matchingPolynomial * H.matchingPolynomial := by
   classical
@@ -376,8 +391,8 @@ end sum
 
 /-! ### Induced subgraphs and the derivative -/
 
-/-- The matching polynomial of the induced graph `G.induce s` as a sum over the matchings `M` of `G`
-whose vertices lie in `s`. -/
+/-- The matching polynomial of the induced graph {lean}`G.induce s` as a sum over the matchings $`M`
+of {lean}`G` whose vertices lie in {lean}`s`. -/
 theorem matchingPolynomial_induce [Finite V] (G : SimpleGraph V) (s : Set V) :
     (G.induce s).matchingPolynomial =
       ∑ᶠ (M : {M : G.Subgraph // M.IsMatching}) (_ : M.val.verts ⊆ s),
@@ -389,7 +404,7 @@ theorem matchingPolynomial_induce [Finite V] (G : SimpleGraph V) (s : Set V) :
     rw [matchingInduceEquiv_apply_coe_coe, ncard_edgeSet_subgraphInduceEquiv]
 
 /-- The derivative of the matching polynomial is the sum of the matching polynomials of the graphs
-`G - v` obtained by deleting one vertex: `μ(G)' = Σ_v μ(G - v)`. -/
+$`G - v` obtained by deleting one vertex: $`\mu(G)' = \Sigma_v \mu(G - v)`. -/
 theorem derivative_matchingPolynomial [Fintype V] (G : SimpleGraph V) :
     derivative G.matchingPolynomial = ∑ v, (G.induce ({v}ᶜ : Set V)).matchingPolynomial := by
   classical
@@ -465,8 +480,8 @@ private theorem sum_matchingPolynomial_summand_of_notMem [Finite V] (G : SimpleG
     ring
   · simp [hu]
 
-/-- The vertex-deletion recurrence: matchings either miss `u` or contain its unique incident
-matching edge `uw`. The latter contribute the negative matching polynomial with both endpoints
+/-- The vertex-deletion recurrence: matchings either miss {lean}`u` or contain its unique incident
+matching edge $`uw`. The latter contribute the negative matching polynomial with both endpoints
 deleted. -/
 theorem matchingPolynomial_eq_X_mul_sub_sum [Finite V] (G : SimpleGraph V) (u : V)
     [Fintype (G.neighborSet u)] :
@@ -528,13 +543,13 @@ theorem matchingPolynomial_eq_deleteEdges_sub [Finite V] (G : SimpleGraph V)
 
 /-! ### Small graphs -/
 
-/-- The matching polynomial of the empty vertex type is `1`. -/
+/-- The matching polynomial of the empty vertex type is $`1`. -/
 @[simp]
 theorem matchingPolynomial_of_isEmpty [IsEmpty V] (G : SimpleGraph V) :
     G.matchingPolynomial = 1 :=
   eq_one_of_monic_natDegree_zero G.monic_matchingPolynomial (by simp)
 
-/-- The graph without edges on `n` vertices has matching polynomial `x^n`. -/
+/-- The graph without edges on $`n` vertices has matching polynomial $`x^n`. -/
 @[simp]
 theorem matchingPolynomial_bot [Finite V] :
     (⊥ : SimpleGraph V).matchingPolynomial = X ^ Nat.card V := by

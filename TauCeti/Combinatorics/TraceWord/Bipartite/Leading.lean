@@ -12,19 +12,21 @@ import TauCeti.Combinatorics.TreeWalk.Leading
 import TauCeti.GroupTheory.Perm.Cycle.Colouring
 import TauCeti.GroupTheory.Perm.OrbitCount.FinRotate
 
+set_option doc.verso true
+
 /-!
 # Leading bipartite trace words
 
-A word of half-length `k` is leading if no edge occurs just once and the word visits
-`k + 1` vertices. The empty word visits no vertices, so it is not leading. Each edge of a
+A word of half-length $`k` is leading if no edge occurs just once and the word visits
+$`k + 1` vertices. The empty word visits no vertices, so it is not leading. Each edge of a
 leading word occurs once in each direction. Matching the two occurrences gives a permutation
-of the `k` positions. Its cycles form a noncrossing column partition, and the cycles of the
+of the $`k` positions. Its cycles form a noncrossing column partition, and the cycles of the
 rotation composed with its inverse give the row classes.
 
 At positive half-length, every noncrossing column partition and pair of injective row and
-column labellings of these classes determines a unique leading word. With `c` column blocks,
-its contribution to the count is the product of the numbers of ways to assign `c` distinct
-column labels and `k + 1 - c` distinct row labels.
+column labellings of these classes determines a unique leading word. With $`c` column blocks,
+its contribution to the count is the product of the numbers of ways to assign $`c` distinct
+column labels and $`k + 1 - c` distinct row labels.
 
 ## References
 
@@ -41,7 +43,7 @@ namespace TauCeti
 variable {α β : Type*} {k : ℕ} [DecidableEq α] [DecidableEq β]
 
 /-- A leading bipartite trace word has no singleton edge and visits the maximal number
-`k + 1` of row and column vertices. -/
+$`k + 1` of row and column vertices. -/
 def IsLeadingBipartiteWord (u : Fin k → α) (v : Fin k → β) : Prop :=
   (∀ a, ∃ b ≠ a, bipartiteEdge u v b = bipartiteEdge u v a) ∧
     #(univ.image u) + #(univ.image v) = k + 1
@@ -199,7 +201,7 @@ private def labelBipartiteWord (hk : k ≠ 0)
   ⟨((invariantColouringEquiv _ q.2.1).val, (invariantColouringEquiv _ q.2.2).val),
     isLeadingBipartiteWord_cycleColouring hk q.1 q.2.1 q.2.2⟩
 
-/-- At half-length `k > 0`, a leading bipartite trace word is specified by a noncrossing column
+/-- At half-length $`k > 0`, a leading bipartite trace word is specified by a noncrossing column
 partition and two injective labellings. Column labels are attached to the cycles of its
 permutation, and row labels to the cycles of the rotation composed with the inverse permutation. -/
 noncomputable def leadingBipartiteWordEquiv (hk : k ≠ 0) :
@@ -279,9 +281,9 @@ theorem bipartiteEdge_inl_formPerm_leadingBipartiteWordEquiv_symm (hk : k ≠ 0)
   exact bipartiteEdge_cycleColouring σ q.2.1 q.2.2 i
 
 open Classical in
-/-- At half-length `k > 0`, the leading-word count sums over noncrossing column partitions.
-A partition with `c` blocks contributes the number of ways to assign `c` distinct column labels
-and `k + 1 - c` distinct row labels. -/
+/-- At half-length $`k > 0`, the leading-word count sums over noncrossing column partitions.
+A partition with $`c` blocks contributes the number of ways to assign $`c` distinct column labels
+and $`k + 1 - c` distinct row labels. -/
 theorem card_leadingBipartiteWord [Finite α] [Finite β] (hk : k ≠ 0) :
     Nat.card {w : (Fin k → α) × (Fin k → β) // IsLeadingBipartiteWord w.1 w.2} =
       ∑ π : NoncrossingPartition (univ : Finset (Fin k)),

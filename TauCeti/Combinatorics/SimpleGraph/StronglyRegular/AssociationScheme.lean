@@ -11,60 +11,64 @@ public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Basic
 import Mathlib.Algebra.Algebra.Operations
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly regular graphs are the association schemes with two classes
 
-The diagonal, the edges and the nonedges of a finite simple graph `G` are recorded by the class
-function `SimpleGraph.srgClass G : V → V → Fin (2 + 1)`: class `0` is the diagonal, class `1` the
-adjacency relation and class `2` the nonadjacency of distinct vertices. Its adjacency matrices are
-the identity `I`, the adjacency matrix `A` of `G` and the adjacency matrix `J - I - A` of the
-complement, so its Bose–Mesner algebra is the real span of `I`, `A` and the all-ones matrix `J`.
+The diagonal, the edges and the nonedges of a finite simple graph $`G` are recorded by the class
+function {forward}`SimpleGraph.srgClass` of $`G`, of type $`V \to V \to \operatorname{Fin}(2 + 1)`:
+class $`0` is the diagonal, class $`1` the adjacency relation and class $`2` the nonadjacency of
+distinct vertices. Its adjacency matrices are the identity $`I`, the adjacency matrix $`A` of $`G`
+and the adjacency matrix $`J - I - A` of the complement, so its Bose–Mesner algebra is the real span
+of $`I`, $`A` and the all-ones matrix $`J`.
 
 This file proves that, for a graph that is neither complete nor edgeless, these classes form a
-symmetric association scheme with two classes exactly when `G` is strongly regular, and that the
-intersection numbers `p^c_11` of this scheme are the parameters `k`, `ℓ` and `μ`. It identifies
-strongly regular graphs with the schemes of two classes, so that the theory of the Bose–Mesner
-algebra of a scheme applies to them.
+symmetric association scheme with two classes exactly when $`G` is strongly regular, and that the
+intersection numbers $`p^c_{11}` of this scheme are the parameters $`k`, $`\mathcal{l}` and $`\mu`.
+It identifies strongly regular graphs with the schemes of two classes, so that the theory of the
+Bose–Mesner algebra of a scheme applies to them.
 
-Mathlib's `SimpleGraph.IsSRGWith` admits the complete and the edgeless graph, whose classes miss
-class `2`, respectively class `1`; the hypotheses `G ≠ ⊤` and `G ≠ ⊥` exclude them. Disconnected
-strongly regular graphs, with `μ = 0`, are admitted.
+Mathlib's {name}`SimpleGraph.IsSRGWith` admits the complete and the edgeless graph, whose classes
+miss class $`2`, respectively class $`1`; the hypotheses $`G \ne \top` and $`G \ne \bot` exclude
+them. Disconnected strongly regular graphs, with $`\mu = 0`, are admitted.
 
 ## Main definitions
 
-* `SimpleGraph.srgClass`: the class function of the diagonal, the edges and the nonedges.
+* {forward}`SimpleGraph.srgClass`: the class function of the diagonal, the edges and the nonedges.
 
 ## Main results
 
-* `SimpleGraph.adjMat_srgClass_zero`, `SimpleGraph.adjMat_srgClass_one`,
-  `SimpleGraph.adjMat_srgClass_two`: the adjacency matrices of the classes are `I`, `A` and the
-  adjacency matrix of the complement.
-* `SimpleGraph.bmAlgebra_srgClass`: the Bose–Mesner algebra of the classes is the span of `I`,
-  `A` and `J`.
-* `SimpleGraph.IsSRGWith.mul_mem_bmAlgebra_srgClass`: for a strongly regular graph it is closed
-  under multiplication.
-* `SimpleGraph.IsSRGWith.isAssocScheme_srgClass`: the classes of a strongly regular graph that is
-  neither complete nor edgeless form a scheme with two classes.
-* `SimpleGraph.exists_isSRGWith_of_isAssocScheme_srgClass`: a graph whose classes form a scheme
-  is strongly regular.
-* `SimpleGraph.isAssocScheme_srgClass_iff`: for a graph that is neither complete nor edgeless,
-  the classes form a scheme exactly when the graph is strongly regular.
-* `SimpleGraph.IsSRGWith.intersectionNumber_srgClass_one_one`: the intersection numbers
-  `p^c_11` are `k`, `ℓ` and `μ`.
+* {forward}`SimpleGraph.adjMat_srgClass_zero`, {forward}`SimpleGraph.adjMat_srgClass_one`,
+  {forward}`SimpleGraph.adjMat_srgClass_two`: the adjacency matrices of the classes are $`I`, $`A`
+  and the adjacency matrix of the complement.
+* {forward}`SimpleGraph.bmAlgebra_srgClass`: the Bose–Mesner algebra of the classes is the span of
+  $`I`, $`A` and $`J`.
+* {forward}`SimpleGraph.IsSRGWith.mul_mem_bmAlgebra_srgClass`: for a strongly regular graph it is
+  closed under multiplication.
+* {forward}`SimpleGraph.IsSRGWith.isAssocScheme_srgClass`: the classes of a strongly regular graph
+  that is neither complete nor edgeless form a scheme with two classes.
+* {forward}`SimpleGraph.exists_isSRGWith_of_isAssocScheme_srgClass`: a graph whose classes form a
+  scheme is strongly regular.
+* {forward}`SimpleGraph.isAssocScheme_srgClass_iff`: for a graph that is neither complete nor
+  edgeless, the classes form a scheme exactly when the graph is strongly regular.
+* {forward}`SimpleGraph.IsSRGWith.intersectionNumber_srgClass_one_one`: the intersection numbers
+  $`p^c_{11}` are $`k`, $`\mathcal{l}` and $`\mu`.
 
 ## Implementation notes
 
-For a strongly regular graph the span of `I`, `A` and `J` is closed under multiplication, by the
-strongly regular equation `A² = (ℓ - μ) A + (k - μ) I + μ J` together with `A J = J A = k J` and
-`J² = n J`. The entries of the products of the adjacency matrices of the classes are then
-constant on the classes, which is the counting axiom of a scheme. Conversely, in a scheme `A²` is
-a combination of the adjacency matrices of the classes, hence of `A`, `I` and `J`, which is the
-strongly regular equation with real coefficients.
+For a strongly regular graph the span of $`I`, $`A` and $`J` is closed under multiplication, by the
+strongly regular equation $`A^2 = (\mathcal{l} - \mu) A + (k - \mu) I + \mu J` together with
+$`A J = J A = k J` and $`J^2 = n J`. The entries of the products of the adjacency matrices of the
+classes are then constant on the classes, which is the counting axiom of a scheme. Conversely, in a
+scheme $`A^2` is a combination of the adjacency matrices of the classes, hence of $`A`, $`I` and
+$`J`, which is the strongly regular equation with real coefficients.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §9.1,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §9.1,
   p. 115, and §11.1, p. 166.
 -/
 
@@ -80,14 +84,14 @@ section Defs
 
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The class function of a graph: class `0` is the diagonal, class `1` the adjacency relation and
-class `2` the nonadjacency of distinct vertices. For a strongly regular graph that is neither
+/-- The class function of a graph: class $`0` is the diagonal, class $`1` the adjacency relation and
+class $`2` the nonadjacency of distinct vertices. For a strongly regular graph that is neither
 complete nor edgeless it is a symmetric association scheme with two classes
-(`SimpleGraph.IsSRGWith.isAssocScheme_srgClass`). -/
+({forward}`SimpleGraph.IsSRGWith.isAssocScheme_srgClass`). -/
 def srgClass (x y : V) : Fin (2 + 1) :=
   if x = y then 0 else if G.Adj x y then 1 else 2
 
-/-- Unfolds `SimpleGraph.srgClass`. -/
+/-- Unfolds {name}`SimpleGraph.srgClass`. -/
 theorem srgClass_def (x y : V) :
     G.srgClass x y = if x = y then 0 else if G.Adj x y then 1 else 2 :=
   (rfl)
@@ -98,34 +102,34 @@ variable {G : SimpleGraph V} [DecidableRel G.Adj] {x y : V}
 
 /-! ### The three classes -/
 
-/-- A pair is in class `0` exactly when it is on the diagonal. -/
+/-- A pair is in class $`0` exactly when it is on the diagonal. -/
 @[simp]
 theorem srgClass_eq_zero_iff : G.srgClass x y = 0 ↔ x = y := by
   rw [srgClass_def]
   split_ifs <;> simp_all
 
-/-- A pair is in class `1` exactly when it is an edge. -/
+/-- A pair is in class $`1` exactly when it is an edge. -/
 @[simp]
 theorem srgClass_eq_one_iff : G.srgClass x y = 1 ↔ G.Adj x y := by
   rw [srgClass_def]
   split_ifs with h h' <;> simp_all
 
-/-- A pair is in class `2` exactly when it is a pair of distinct nonadjacent vertices. -/
+/-- A pair is in class $`2` exactly when it is a pair of distinct nonadjacent vertices. -/
 @[simp]
 theorem srgClass_eq_two_iff : G.srgClass x y = 2 ↔ x ≠ y ∧ ¬G.Adj x y := by
   rw [srgClass_def]
   split_ifs with h h' <;> simp_all
 
-/-- Every vertex is in class `0` with itself. -/
+/-- Every vertex is in class $`0` with itself. -/
 @[simp]
 theorem srgClass_self (x : V) : G.srgClass x x = 0 :=
   srgClass_eq_zero_iff.2 rfl
 
-/-- An edge is in class `1`. -/
+/-- An edge is in class $`1`. -/
 theorem srgClass_of_adj (h : G.Adj x y) : G.srgClass x y = 1 :=
   srgClass_eq_one_iff.2 h
 
-/-- A pair of distinct nonadjacent vertices is in class `2`. -/
+/-- A pair of distinct nonadjacent vertices is in class $`2`. -/
 theorem srgClass_of_ne_of_not_adj (hne : x ≠ y) (h : ¬G.Adj x y) : G.srgClass x y = 2 :=
   srgClass_eq_two_iff.2 ⟨hne, h⟩
 
@@ -133,19 +137,19 @@ theorem srgClass_of_ne_of_not_adj (hne : x ≠ y) (h : ¬G.Adj x y) : G.srgClass
 theorem srgClass_comm (x y : V) : G.srgClass x y = G.srgClass y x := by
   simp only [srgClass_def, eq_comm (a := x), G.adj_comm x y]
 
-/-- The adjacency matrix of class `0` is the identity. -/
+/-- The adjacency matrix of class $`0` is the identity. -/
 @[simp]
 theorem adjMat_srgClass_zero : adjMat G.srgClass 0 = 1 := by
   ext x y
   simp [Matrix.one_apply]
 
-/-- The adjacency matrix of class `1` is the adjacency matrix of the graph. -/
+/-- The adjacency matrix of class $`1` is the adjacency matrix of the graph. -/
 @[simp]
 theorem adjMat_srgClass_one : adjMat G.srgClass 1 = G.adjMatrix ℝ := by
   ext x y
   simp [adjMatrix_apply]
 
-/-- The adjacency matrix of class `2` is the adjacency matrix of the complement. -/
+/-- The adjacency matrix of class $`2` is the adjacency matrix of the complement. -/
 @[simp]
 theorem adjMat_srgClass_two : adjMat G.srgClass 2 = Gᶜ.adjMatrix ℝ := by
   ext x y
@@ -193,8 +197,8 @@ theorem bmAlgebra_srgClass :
 
 variable [Fintype V] {n k ℓ μ : ℕ}
 
-/-- For a strongly regular graph, the Bose–Mesner algebra of its classes, the span of `I`, `A`
-and `J` (`SimpleGraph.bmAlgebra_srgClass`), is closed under multiplication. -/
+/-- For a strongly regular graph, the Bose–Mesner algebra of its classes, the span of $`I`, $`A`
+and $`J` ({name}`SimpleGraph.bmAlgebra_srgClass`), is closed under multiplication. -/
 theorem IsSRGWith.mul_mem_bmAlgebra_srgClass (h : G.IsSRGWith n k ℓ μ) {M N : Matrix V V ℝ}
     (hM : M ∈ bmAlgebra G.srgClass) (hN : N ∈ bmAlgebra G.srgClass) :
     M * N ∈ bmAlgebra G.srgClass := by
@@ -227,7 +231,7 @@ theorem IsSRGWith.mul_mem_bmAlgebra_srgClass (h : G.IsSRGWith n k ℓ μ) {M N :
 
 /-! ### Strongly regular graphs and schemes with two classes -/
 
-/-- **The scheme of a strongly regular graph.** The diagonal, the edges and the nonedges of a
+/-- *The scheme of a strongly regular graph.* The diagonal, the edges and the nonedges of a
 strongly regular graph that is neither complete nor edgeless form a symmetric association scheme
 with two classes. -/
 theorem IsSRGWith.isAssocScheme_srgClass (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤)
@@ -249,7 +253,7 @@ theorem IsSRGWith.isAssocScheme_srgClass (h : G.IsSRGWith n k ℓ μ) (htop : G 
     rw [adjMat_mul_adjMat_apply_eq_card, adjMat_mul_adjMat_apply_eq_card] at this
     exact_mod_cast this
 
-/-- **A scheme with two classes gives a strongly regular graph.** A graph whose diagonal, edges and
+/-- *A scheme with two classes gives a strongly regular graph.* A graph whose diagonal, edges and
 nonedges form a symmetric association scheme is strongly regular. -/
 theorem exists_isSRGWith_of_isAssocScheme_srgClass (h : IsAssocScheme G.srgClass) :
     ∃ k ℓ μ : ℕ, G.IsSRGWith (Fintype.card V) k ℓ μ := by
@@ -263,7 +267,7 @@ theorem exists_isSRGWith_of_isAssocScheme_srgClass (h : IsAssocScheme G.srgClass
     adjMatrix_compl_eq_of_one_sub_one_sub_adjMatrix, Pi.one_def]
   module
 
-/-- **Strongly regular graphs are the schemes with two classes.** For a graph that is neither
+/-- *Strongly regular graphs are the schemes with two classes.* For a graph that is neither
 complete nor edgeless, the diagonal, the edges and the nonedges form a symmetric association scheme
 with two classes exactly when the graph is strongly regular. -/
 theorem isAssocScheme_srgClass_iff (htop : G ≠ ⊤) (hbot : G ≠ ⊥) :
@@ -271,8 +275,9 @@ theorem isAssocScheme_srgClass_iff (htop : G ≠ ⊤) (hbot : G ≠ ⊥) :
   ⟨exists_isSRGWith_of_isAssocScheme_srgClass,
     fun ⟨_, _, _, h⟩ ↦ h.isAssocScheme_srgClass htop hbot⟩
 
-/-- The intersection numbers `p^c_11` of the scheme of a strongly regular graph that is neither
-complete nor edgeless are `k` on the diagonal, `ℓ` on the edges and `μ` on the nonedges. -/
+/-- The intersection numbers $`p^c_{11}` of the scheme of a strongly regular graph that is neither
+complete nor edgeless are {lean}`k` on the diagonal, {lean}`ℓ` on the edges and {lean}`μ` on the
+nonedges. -/
 theorem IsSRGWith.intersectionNumber_srgClass_one_one (h : G.IsSRGWith n k ℓ μ) (htop : G ≠ ⊤)
     (hbot : G ≠ ⊥) : intersectionNumber G.srgClass 1 1 = ![(k : ℝ), ℓ, μ] := by
   have hS := h.isAssocScheme_srgClass htop hbot

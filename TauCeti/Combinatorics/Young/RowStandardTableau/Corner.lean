@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.Young.Corner
 public import TauCeti.Combinatorics.Young.RowStandardTableau.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 
+set_option doc.verso true
+
 /-!
 # Corner extension of row-standard tableaux
 
@@ -24,7 +26,7 @@ of integral Hecke Young permutation modules, whose generator matrices depend onl
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -59,7 +61,7 @@ private theorem extendTableau_apply_ne (hc : μ.IsCorner c)
     Equiv.optionCongr_apply, Option.map_some, he, finSuccEquivLast_symm_some,
     finCongr_apply, Fin.val_cast, Fin.val_castSucc, toTableau_apply]
 
-/-- Restore the corner `c` with the largest label, preserving every old entry. -/
+/-- Restore the corner {lean}`c` with the largest label, preserving every old entry. -/
 noncomputable def extend (hc : μ.IsCorner c) (t : RowStandardTableau (μ.erase c)) :
     RowStandardTableau μ where
   toTableau := extendTableau hc t

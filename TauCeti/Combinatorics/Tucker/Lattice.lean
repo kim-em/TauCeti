@@ -19,49 +19,53 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Group.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tucker's lemma on the lattice cross-polytope
 
-This file proves `TauCeti.lattice_tucker`: if every integer point `x` of the `ℓ¹`-ball
-`∑ i, |x i| ≤ m` in `ℤⁿ` carries a nonzero integer label of absolute value at most `n`, and the
-labelling is antipodal on the boundary sphere `∑ i, |x i| = m`, then two points of the ball which
-differ by at most one in every coordinate carry opposite labels. This is the discrete form of
-Tucker's lemma from which the Borsuk–Ulam theorem follows by a compactness argument, since the
-ball of radius `m`, scaled by `1 / m`, has mesh `1 / m` in every coordinate.
+This file proves {forward}`TauCeti.lattice_tucker`: if every integer point $`x` of the
+$`\mathcal{l}^1`-ball $`\sum_i |x_i| \le m` in $`\mathbb{Z}^n` carries a nonzero integer label of
+absolute value at most $`n`, and the labelling is antipodal on the boundary sphere
+$`\sum_i |x_i| = m`, then two points of the ball which differ by at most one in every coordinate
+carry opposite labels. This is the discrete form of Tucker's lemma from which the Borsuk–Ulam
+theorem follows by a compactness argument, since the ball of radius $`m`, scaled by $`1 / m`, has
+mesh $`1 / m` in every coordinate.
 
-The proof applies `TauCeti.flag_tucker` to an explicit centrally symmetric triangulation. The
-ball of radius `m` in `ℤⁿ` is identified with the upper half `x n ≥ 0` of the lattice sphere
-`∑ i, |x i| = m` in `ℤⁿ⁺¹`. A point `x` of this sphere is recorded by the partial sums
-`z j = |x 0| + ⋯ + |x (j - 1)|` of the absolute values of its coordinates; on each closed orthant
-this is a bijection onto an order simplex, and the simplices of the triangulation are the sets of
-points in a common closed orthant whose vectors `z` are pairwise comparable and differ by at most
-one in every coordinate: the Freudenthal (Kuhn) triangulation of the order simplex, copied into
-every orthant. For `d ≤ n` the `d`-th hemisphere of the flag consists of the simplices whose
-points vanish beyond the coordinate `d` and are nonnegative at it.
+The proof applies {name}`TauCeti.flag_tucker` to an explicit centrally symmetric triangulation. The
+ball of radius $`m` in $`\mathbb{Z}^n` is identified with the upper half $`x n \ge 0` of the lattice
+sphere $`\sum_i |x_i| = m` in $`\mathbb{Z}^{n+1}`. A point $`x` of this sphere is recorded by the
+partial sums $`z j = |x 0| + \cdots + |x (j - 1)|` of the absolute values of its coordinates; on
+each closed orthant this is a bijection onto an order simplex, and the simplices of the
+triangulation are the sets of points in a common closed orthant whose vectors $`z` are pairwise
+comparable and differ by at most one in every coordinate: the Freudenthal (Kuhn) triangulation of
+the order simplex, copied into every orthant. For $`d \le n` the $`d`-th hemisphere of the flag
+consists of the simplices whose points vanish beyond the coordinate $`d` and are nonnegative at it.
 
 The hypotheses of the flag lemma are checked by counting chains of integer vectors. A set of
-pairwise near vectors whose distinct comparable members always differ in a coordinate of a set
-`J'` has at most `#J' + 1` members; this bounds the simplices which stay in a lower-dimensional
-part of the sphere. A chain of `#J` vectors varying in the coordinates of `J` extends to a chain
-of `#J + 1` vectors in exactly two ways, with the two new vectors adding up to the sum of two
-members of the chain. Counting the points over these two vectors gives the incidence count: a
-`d`-simplex of the `(d + 1)`-th hemisphere lies in one `(d + 1)`-simplex there when it lies on the
-boundary of the hemisphere, and in two otherwise.
+pairwise near vectors whose distinct comparable members always differ in a coordinate of a set $`J'`
+has at most $`\#J' + 1` members; this bounds the simplices which stay in a lower-dimensional part of
+the sphere. A chain of $`\#J` vectors varying in the coordinates of $`J` extends to a chain of
+$`\#J + 1` vectors in exactly two ways, with the two new vectors adding up to the sum of two members
+of the chain. Counting the points over these two vectors gives the incidence count: a $`d`-simplex
+of the $`(d + 1)`-th hemisphere lies in one $`(d + 1)`-simplex there when it lies on the boundary of
+the hemisphere, and in two otherwise.
 
 ## Main results
 
-* `TauCeti.lattice_tucker`: Tucker's lemma on the lattice cross-polytope.
+* {forward}`TauCeti.lattice_tucker`: Tucker's lemma on the lattice cross-polytope.
 
 ## References
 
-* J. Matoušek, *A combinatorial proof of Kneser's conjecture*, Combinatorica 24 (2004),
+* J. Matoušek, _A combinatorial proof of Kneser's conjecture_, Combinatorica 24 (2004),
   163–170: Lemma 2.1 (Tucker's lemma for special triangulations of the cross-polytope).
-* T. Prescott and F. E. Su, *A constructive proof of Ky Fan's generalization of Tucker's lemma*,
+* T. Prescott and F. E. Su, _A constructive proof of Ky Fan's generalization of Tucker's lemma_,
   J. Combin. Theory Ser. A 111 (2005), 257–265, arXiv:math/0310444: the flag of hemispheres
   (p. 2) and Theorem 2 (p. 6).
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
-  580–582, and H. W. Kuhn, *Some combinatorial lemmas in topology*, IBM J. Res. Develop. 4
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
+  580–582, and H. W. Kuhn, _Some combinatorial lemmas in topology_, IBM J. Res. Develop. 4
   (1960), 518–524: the triangulation used on each orthant.
 -/
 
@@ -75,10 +79,10 @@ namespace LatticeTucker
 
 /-! ### Chains of integer vectors with steps of at most one -/
 
-/-- `b` lies above `a` by at most one in every coordinate. -/
+/-- {lean}`b` lies above {lean}`a` by at most one in every coordinate. -/
 private def StepLE (a b : ℕ → ℤ) : Prop := ∀ j, a j ≤ b j ∧ b j ≤ a j + 1
 
-/-- `a` and `b` are comparable, and differ by at most one in every coordinate. -/
+/-- {lean}`a` and {lean}`b` are comparable, and differ by at most one in every coordinate. -/
 private def Near (a b : ℕ → ℤ) : Prop := StepLE a b ∨ StepLE b a
 
 private lemma StepLE.refl (a : ℕ → ℤ) : StepLE a a := fun _ => ⟨le_rfl, by omega⟩
@@ -93,7 +97,8 @@ private lemma StepLE.sum_le {a b : ℕ → ℤ} (h : StepLE a b) (J : Finset ℕ
   calc ∑ j ∈ J, b j ≤ ∑ j ∈ J, (a j + 1) := sum_le_sum fun j _ => (h j).2
     _ = ∑ j ∈ J, a j + #J := by rw [sum_add_distrib]; simp
 
-/-- Two vectors that agree off `J`, one above the other, with equal sums over `J`, are equal. -/
+/-- Two vectors that agree off {lean}`J`, one above the other, with equal sums over {lean}`J`, are
+equal. -/
 private lemma StepLE.eq_of_sum_eq {a b : ℕ → ℤ} {J : Finset ℕ} (h : StepLE a b)
     (hJ : ∀ j ∉ J, a j = b j) (hs : ∑ j ∈ J, a j = ∑ j ∈ J, b j) : a = b := by
   funext j
@@ -111,14 +116,14 @@ private lemma Near.eq_of_sum_eq {a b : ℕ → ℤ} {J : Finset ℕ} (h : Near a
   · exact h.eq_of_sum_eq hJ hs
   · exact (h.eq_of_sum_eq (fun j hj => (hJ j hj).symm) hs.symm).symm
 
-/-- On a set of pairwise near vectors, the sum over `J` orders the elements. -/
+/-- On a set of pairwise near vectors, the sum over {lean}`J` orders the elements. -/
 private lemma StepLE.of_near_of_sum_le {a b : ℕ → ℤ} {J : Finset ℕ} (h : Near a b)
     (hJ : ∀ j ∉ J, a j = b j) (hs : ∑ j ∈ J, a j ≤ ∑ j ∈ J, b j) : StepLE a b := by
   rcases hs.lt_or_eq with hs | hs
   · exact .of_near_of_sum_lt h hs
   · exact h.eq_of_sum_eq hJ hs ▸ StepLE.refl a
 
-/-- A step of total size `#J` over `J` raises every coordinate of `J`. -/
+/-- A step of total size {lean}`#J` over {lean}`J` raises every coordinate of {lean}`J`. -/
 private lemma StepLE.eq_add_of_sum_eq {a b : ℕ → ℤ} {J : Finset ℕ} (h : StepLE a b)
     (hJ : ∀ j ∉ J, a j = b j) (hs : ∑ j ∈ J, b j = ∑ j ∈ J, a j + #J) :
     b = fun j => a j + if j ∈ J then 1 else 0 := by
@@ -130,7 +135,7 @@ private lemma StepLE.eq_add_of_sum_eq {a b : ℕ → ℤ} {J : Finset ℕ} (h : 
   · simp only [hj, ↓reduceIte, add_zero]
     exact (hJ j hj).symm
 
-/-- A step of total size one over `J` raises a single coordinate of `J`. -/
+/-- A step of total size one over {lean}`J` raises a single coordinate of {lean}`J`. -/
 private lemma StepLE.exists_eq_add_single {a b : ℕ → ℤ} {J : Finset ℕ} (h : StepLE a b)
     (hJ : ∀ j ∉ J, a j = b j) (hs : ∑ j ∈ J, b j = ∑ j ∈ J, a j + 1) :
     ∃ j ∈ J, ∀ i, b i = a i + if i = j then 1 else 0 := by
@@ -159,7 +164,7 @@ private lemma StepLE.exists_eq_add_single {a b : ℕ → ℤ} {J : Finset ℕ} (
       omega
     · exact (hJ i hi).symm
 
-/-- The sum over `J` of a step counts the coordinates of `J` that it raises. -/
+/-- The sum over {lean}`J` of a step counts the coordinates of {lean}`J` that it raises. -/
 private lemma StepLE.sum_sub_eq_card {a b : ℕ → ℤ} (h : StepLE a b) (J : Finset ℕ) :
     ∑ j ∈ J, b j - ∑ j ∈ J, a j = #{j ∈ J | b j = a j + 1} := by
   rw [← sum_sub_distrib, natCast_card_filter]
@@ -167,8 +172,9 @@ private lemma StepLE.sum_sub_eq_card {a b : ℕ → ℤ} (h : StepLE a b) (J : F
   have := h j
   split_ifs <;> omega
 
-/-- **A counting bound for chains.** A finite set of pairwise near vectors, any two distinct
-comparable members of which differ in a coordinate of `J'`, has at most `#J' + 1` elements. -/
+/-- *A counting bound for chains.* A finite set of pairwise near vectors, any two distinct
+comparable members of which differ in a coordinate of {lean}`J'`, has at most {lean}`#J' + 1`
+elements. -/
 private lemma card_le_of_near {S : Finset (ℕ → ℤ)} {J' : Finset ℕ}
     (hS : ∀ a ∈ S, ∀ b ∈ S, Near a b)
     (hsep : ∀ a ∈ S, ∀ b ∈ S, a ≠ b → StepLE a b → ∃ j ∈ J', a j ≠ b j) :
@@ -198,8 +204,8 @@ private lemma card_le_of_near {S : Finset (ℕ → ℤ)} {J' : Finset ℕ}
   rw [Int.card_Icc] at this
   omega
 
-/-- `w` extends the set `C` of pairwise near vectors by one point: it agrees with the members of
-`C` off `J`, is not a member, and is near every member. -/
+/-- {lean}`w` extends the set {lean}`C` of pairwise near vectors by one point: it agrees with the
+members of {lean}`C` off {lean}`J`, is not a member, and is near every member. -/
 private def IsExtension (J : Finset ℕ) (C : Finset (ℕ → ℤ)) (w : ℕ → ℤ) : Prop :=
   (∀ c ∈ C, ∀ j ∉ J, w j = c j) ∧ w ∉ C ∧ ∀ c ∈ C, Near w c
 
@@ -229,7 +235,7 @@ private lemma sum_add_single (a : ℕ → ℤ) {J : Finset ℕ} {i : ℕ} (hi : 
   rw [sum_add_distrib, sum_ite_eq' J i]
   simp [hi]
 
-/-- The extensions of a chain whose sums over `J` fill an interval: the vectors one step above
+/-- The extensions of a chain whose sums over {lean}`J` fill an interval: the vectors one step above
 its top and one step below its bottom. -/
 private lemma isExtension_iff_of_sum_eq_card_sub_one {J : Finset ℕ} {C : Finset (ℕ → ℤ)}
     {lo hi : ℕ → ℤ} (hJ : J.Nonempty) (hagree : ∀ a ∈ C, ∀ b ∈ C, ∀ j ∉ J, a j = b j)
@@ -280,7 +286,7 @@ private lemma isExtension_iff_of_sum_eq_card_sub_one {J : Finset ℕ} {C : Finse
         · simp only [hj, ↓reduceIte]; omega
         · simp only [hj, ↓reduceIte, sub_zero, hagree hi hhimem c hc j hj]; omega
 
-/-- The two extensions of a chain whose sums over `J` fill an interval, and their sum. -/
+/-- The two extensions of a chain whose sums over {lean}`J` fill an interval, and their sum. -/
 private lemma exists_isExtension_iff_of_sum_eq_card_sub_one {J : Finset ℕ}
     {C : Finset (ℕ → ℤ)} {lo hi : ℕ → ℤ} (hJ : J.Nonempty)
     (hagree : ∀ a ∈ C, ∀ b ∈ C, ∀ j ∉ J, a j = b j) (hlomem : lo ∈ C) (hhimem : hi ∈ C)
@@ -299,7 +305,7 @@ private lemma exists_isExtension_iff_of_sum_eq_card_sub_one {J : Finset ℕ}
     simp only [Pi.add_apply]
     ring
 
-/-- A step of total size two over `J` raises two coordinates of `J`. -/
+/-- A step of total size two over {lean}`J` raises two coordinates of {lean}`J`. -/
 private lemma StepLE.exists_eq_add_two {a b : ℕ → ℤ} {J : Finset ℕ} (h : StepLE a b)
     (hJ : ∀ j ∉ J, a j = b j) (hs : ∑ j ∈ J, b j = ∑ j ∈ J, a j + 2) :
     ∃ j₁ ∈ J, ∃ j₂ ∈ J, j₁ ≠ j₂ ∧
@@ -328,8 +334,9 @@ private lemma StepLE.exists_eq_add_two {a b : ℕ → ℤ} {J : Finset ℕ} (h :
       omega
     · exact (hJ i hiJ).symm
 
-/-- In a chain whose sums over `J` miss the value `v`, raising the member `a` of sum `v - 1` at a
-coordinate where the member `b` of sum `v + 1` exceeds it gives an extension. -/
+/-- In a chain whose sums over {lean}`J` miss the value {lean}`v`, raising the member {lean}`a` of
+sum $`v - 1` at a coordinate where the member {lean}`b` of sum $`v + 1` exceeds it gives an
+extension. -/
 private lemma isExtension_add_single {J : Finset ℕ} {C : Finset (ℕ → ℤ)} {lo hi a b : ℕ → ℤ}
     {v : ℤ} (hagree : ∀ a ∈ C, ∀ b ∈ C, ∀ j ∉ J, a j = b j)
     (hnear : ∀ a ∈ C, ∀ b ∈ C, Near a b) (hlo : ∀ c ∈ C, StepLE lo c)
@@ -367,8 +374,8 @@ private lemma isExtension_add_single {J : Finset ℕ} {C : Finset (ℕ → ℤ)}
       have := (hlo a ha i).1
       omega
 
-/-- The extensions of a chain whose sums over `J` miss one value `v` strictly inside their range:
-the two vectors between the members with sums `v - 1` and `v + 1`. -/
+/-- The extensions of a chain whose sums over {lean}`J` miss one value {lean}`v` strictly inside
+their range: the two vectors between the members with sums $`v - 1` and $`v + 1`. -/
 private lemma exists_isExtension_iff_of_sum_eq_card {J : Finset ℕ} {C : Finset (ℕ → ℤ)}
     {lo hi a b : ℕ → ℤ} {v : ℤ} (hagree : ∀ a ∈ C, ∀ b ∈ C, ∀ j ∉ J, a j = b j)
     (hnear : ∀ a ∈ C, ∀ b ∈ C, Near a b)
@@ -414,9 +421,9 @@ private lemma exists_isExtension_iff_of_sum_eq_card {J : Finset ℕ} {C : Finset
     simp only [Pi.add_apply, hbi i]
     ring
 
-/-- **Extensions of a chain.** Let `C` be a set of `#J` pairwise near vectors which agree off a
-nonempty finite set `J`. Exactly two vectors extend `C` by one point, and their sum is the sum
-of two members of `C`. -/
+/-- *Extensions of a chain.* Let {lean}`C` be a set of {lean}`#J` pairwise near vectors which agree
+off a nonempty finite set {lean}`J`. Exactly two vectors extend {lean}`C` by one point, and their
+sum is the sum of two members of {lean}`C`. -/
 private lemma exists_isExtension_iff {J : Finset ℕ} {C : Finset (ℕ → ℤ)} (hJ : J.Nonempty)
     (hC : #C = #J) (hagree : ∀ a ∈ C, ∀ b ∈ C, ∀ j ∉ J, a j = b j)
     (hnear : ∀ a ∈ C, ∀ b ∈ C, Near a b) :
@@ -473,12 +480,12 @@ private lemma exists_isExtension_iff {J : Finset ℕ} {C : Finset (ℕ → ℤ)}
 
 variable {n : ℕ}
 
-/-- The partial sums of the absolute values of the coordinates: `absPrefix x j` is the sum of
-`|x i|` over `i < j`. -/
+/-- The partial sums of the absolute values of the coordinates: {lean}`absPrefix x j` is the sum of
+$`|x_i|` over $`i < j`. -/
 private def absPrefix (x : Fin (n + 1) → ℤ) (j : ℕ) : ℤ :=
   ∑ i : Fin (n + 1), if (i : ℕ) < j then |x i| else 0
 
-/-- The increments of `w`, the inverse of taking partial sums. -/
+/-- The increments of {lean}`w`, the inverse of taking partial sums. -/
 private def incr (w : ℕ → ℤ) (i : ℕ) : ℤ := w (i + 1) - w i
 
 private lemma absPrefix_zero (x : Fin (n + 1) → ℤ) : absPrefix x 0 = 0 := by
@@ -497,7 +504,7 @@ private lemma incr_absPrefix (x : Fin (n + 1) → ℤ) (i : Fin (n + 1)) :
     split_ifs <;> first | rfl | omega
   · simp
 
-/-- Past the support of `x`, the partial sums are the full sum. -/
+/-- Past the support of {lean}`x`, the partial sums are the full sum. -/
 private lemma absPrefix_of_le {x : Fin (n + 1) → ℤ} {k j : ℕ}
     (hx : ∀ i : Fin (n + 1), k ≤ i → x i = 0) (hj : k ≤ j) : absPrefix x j = ∑ i, |x i| := by
   refine sum_congr rfl fun i _ => ?_
@@ -514,8 +521,8 @@ private lemma Near.incr_le {a b : ℕ → ℤ} (h : Near a b) (i : ℕ) :
   simp only [incr]
   rcases h with h | h <;> have := h i <;> have := h (i + 1) <;> omega
 
-/-- A vector with partial sums of the right shape is the vector of partial sums of `x` exactly
-when its increments are the absolute values of the coordinates of `x`. -/
+/-- A vector with partial sums of the right shape is the vector of partial sums of {lean}`x` exactly
+when its increments are the absolute values of the coordinates of {lean}`x`. -/
 private lemma absPrefix_eq_iff {x : Fin (n + 1) → ℤ} {w : ℕ → ℤ} (h0 : w 0 = 0)
     (hlast : ∀ j, n + 1 ≤ j → w j = w (n + 1)) :
     absPrefix x = w ↔ ∀ i : Fin (n + 1), |x i| = incr w i := by
@@ -584,9 +591,9 @@ private lemma Adj.abs_sub_le {x y : Fin (n + 1) → ℤ} (h : Adj x y) (i : Fin 
 
 /-! ### The hemispheres of the flag -/
 
-/-- The points of the `k`-th hemisphere of the lattice sphere of radius `m` in `ℤⁿ⁺¹`: the sum
-of the absolute values is `m`, the coordinates beyond `k` vanish and the coordinate `k` is
-nonnegative. -/
+/-- The points of the {lean}`k`-th hemisphere of the lattice sphere of radius {lean}`m` in
+$`\mathbb{Z}^{n+1}`: the sum of the absolute values is {lean}`m`, the coordinates beyond {lean}`k`
+vanish and the coordinate {lean}`k` is nonnegative. -/
 private def InHemi (m k : ℕ) (x : Fin (n + 1) → ℤ) : Prop :=
   ∑ i, |x i| = m ∧ (∀ i : Fin (n + 1), k < i → x i = 0) ∧ ∀ i : Fin (n + 1), (i : ℕ) = k → 0 ≤ x i
 
@@ -594,8 +601,8 @@ private lemma InHemi.absPrefix_of_lt {m k : ℕ} {x : Fin (n + 1) → ℤ} (hx :
     {j : ℕ} (hj : k < j) : absPrefix x j = m := by
   rw [absPrefix_of_le (k := k + 1) (fun i hi => hx.2.1 i (by omega)) hj, hx.1]
 
-/-- The partial sums of two points of the `k`-th hemisphere agree off the coordinates
-`1, …, k`. -/
+/-- The partial sums of two points of the {lean}`k`-th hemisphere agree off the coordinates
+$`1, \ldots, k`. -/
 private lemma InHemi.absPrefix_eq {m k : ℕ} {x y : Fin (n + 1) → ℤ} (hx : InHemi m k x)
     (hy : InHemi m k y) {j : ℕ} (hj : j ∉ Icc 1 k) : absPrefix x j = absPrefix y j := by
   rw [mem_Icc, not_and_or, not_le, not_le] at hj
@@ -615,8 +622,8 @@ private lemma InHemi.succ {m k : ℕ} {x : Fin (n + 1) → ℤ} (hx : InHemi m k
     ⟨by simpa using hx.1, fun i hi => by simp [h0 i (by omega)],
       fun i hi => by simp [h0 i (by omega)]⟩⟩
 
-/-- The box of integer points with coordinates in `[-m, m]`, which contains the lattice sphere
-of radius `m`. -/
+/-- The box of integer points with coordinates in $`[-m, m]`, which contains the lattice sphere
+of radius {lean}`m`. -/
 private def box (n m : ℕ) : Finset (Fin (n + 1) → ℤ) :=
   Fintype.piFinset fun _ => Icc (-(m : ℤ)) m
 
@@ -624,7 +631,8 @@ private lemma InHemi.mem_box {m k : ℕ} {x : Fin (n + 1) → ℤ} (hx : InHemi 
     x ∈ box n m :=
   Fintype.mem_piFinset.2 fun i => mem_Icc.2 (abs_le.1 (hx.abs_apply_le i))
 
-/-- The `k`-th hemisphere of the flag: the sets of pairwise adjacent points of `InHemi m k`. -/
+/-- The {lean}`k`-th hemisphere of the flag: the sets of pairwise adjacent points of
+{lean}`InHemi m k`. -/
 private noncomputable def hemi (n m k : ℕ) : Finset (Finset (Fin (n + 1) → ℤ)) :=
   haveI := Classical.decPred fun s : Finset (Fin (n + 1) → ℤ) =>
     (∀ x ∈ s, InHemi m k x) ∧ ∀ x ∈ s, ∀ y ∈ s, Adj x y
@@ -652,7 +660,7 @@ private lemma mem_hemi_succ {m k : ℕ} {s : Finset (Fin (n + 1) → ℤ)} (hs :
     rintro _ x hx rfl _ y hy rfl
     exact (hs.2 x hx y hy).neg
 
-/-- The `0`-th hemisphere has a single point, `m • e₀`. -/
+/-- The $`0`-th hemisphere has a single point, $`m \cdot e_0`. -/
 private lemma card_hemi_zero {m : ℕ} : #{s ∈ hemi n m 0 | #s = 1} = 1 := by
   set p : Fin (n + 1) → ℤ := Pi.single 0 (m : ℤ)
   have hp : ∀ x, InHemi m 0 x ↔ x = p := by
@@ -683,8 +691,9 @@ private lemma card_hemi_zero {m : ℕ} : #{s ∈ hemi n m 0 | #s = 1} = 1 := by
     obtain ⟨x, rfl⟩ := card_eq_one.1 hs.2
     rw [(hp x).1 (hs.1.1 x (mem_singleton_self x))]
 
-/-- No `d`-simplex of the `d`-th hemisphere has its antipode in the `d`-th hemisphere: it would
-lie in the coordinates below `d`, where a chain has at most `d` points. -/
+/-- No {lean}`d`-simplex of the {lean}`d`-th hemisphere has its antipode in the {lean}`d`-th
+hemisphere: it would lie in the coordinates below {lean}`d`, where a chain has at most {lean}`d`
+points. -/
 private lemma image_neg_notMem_hemi {m d : ℕ} (hm : 0 < m) {s : Finset (Fin (n + 1) → ℤ)}
     (hs : s ∈ hemi n m d) (hcard : #s = d + 1) : s.image (-·) ∉ hemi n m d := by
   classical
@@ -727,8 +736,9 @@ private lemma image_neg_notMem_hemi {m d : ℕ} (hm : 0 < m) {s : Finset (Fin (n
 
 /-! ### The incidence count -/
 
-/-- The simplices of the `k`-th hemisphere with one more point than `ρ` and containing it are
-the sets `insert p ρ`, for the points `p` of the hemisphere outside `ρ` adjacent to all of `ρ`. -/
+/-- The simplices of the {lean}`k`-th hemisphere with one more point than {lean}`ρ` and containing
+it are the sets $`\operatorname{insert}(p, \rho)`, for the points $`p` of the hemisphere outside
+{lean}`ρ` adjacent to all of {lean}`ρ`. -/
 private lemma card_supset_eq {m k : ℕ} {ρ : Finset (Fin (n + 1) → ℤ)} (hρ : ρ ∈ hemi n m k)
     {P : Finset (Fin (n + 1) → ℤ)}
     (hP : ∀ p, p ∈ P ↔ InHemi m k p ∧ p ∉ ρ ∧ ∀ q ∈ ρ, Adj p q) :
@@ -761,8 +771,9 @@ private lemma card_supset_eq {m k : ℕ} {ρ : Finset (Fin (n + 1) → ℤ)} (h�
   have : p ∈ insert p' ρ := h' ▸ mem_insert_self p ρ
   exact (mem_insert.1 this).resolve_right hpρ
 
-/-- The possible values at the coordinate `i` of a point with `|x i| = h` which lies in a common
-closed orthant with every point of `ρ` and is nonnegative at the coordinate `k`. -/
+/-- The possible values at the coordinate {lean}`i` of a point with $`|x_i| = h` which lies in a
+common closed orthant with every point of {lean}`ρ` and is nonnegative at the coordinate {lean}`k`.
+-/
 private def choices (ρ : Finset (Fin (n + 1) → ℤ)) (k : ℕ) (h : ℤ) (i : Fin (n + 1)) :
     Finset ℤ :=
   ({h, -h} : Finset ℤ).filter fun t => |t| = h ∧ (∀ q ∈ ρ, 0 ≤ t * q i) ∧ ((i : ℕ) = k → 0 ≤ t)
@@ -778,7 +789,7 @@ private lemma card_choices_of_neg (ρ : Finset (Fin (n + 1) → ℤ)) (k : ℕ) 
   have := abs_nonneg t
   omega
 
-/-- If some point of `ρ` is nonzero at `i`, the sign at `i` is forced. -/
+/-- If some point of {lean}`ρ` is nonzero at {lean}`i`, the sign at {lean}`i` is forced. -/
 private lemma card_choices_of_pos {m k : ℕ} {ρ : Finset (Fin (n + 1) → ℤ)} (hρ : ρ ∈ hemi n m k)
     {h : ℤ} (hh : 0 < h) {i : Fin (n + 1)} {q : Fin (n + 1) → ℤ} (hq : q ∈ ρ) (hqi : q i ≠ 0) :
     #(choices ρ k h i) = 1 := by
@@ -808,8 +819,8 @@ private lemma card_choices_of_pos {m k : ℕ} {ρ : Finset (Fin (n + 1) → ℤ)
       · rw [mem_singleton.1 ht] at this
         nlinarith
 
-/-- If every point of `ρ` vanishes at `i`, both signs are allowed, except at the coordinate
-`k`. -/
+/-- If every point of {lean}`ρ` vanishes at {lean}`i`, both signs are allowed, except at the
+coordinate {lean}`k`. -/
 private lemma card_choices_one {ρ : Finset (Fin (n + 1) → ℤ)} {k : ℕ} {i : Fin (n + 1)}
     (hZ : ∀ q ∈ ρ, q i = 0) : #(choices ρ k 1 i) = if (i : ℕ) = k then 1 else 2 := by
   have hρ : ∀ t : ℤ, ∀ q ∈ ρ, 0 ≤ t * q i := fun t q hq => by rw [hZ q hq, mul_zero]
@@ -852,7 +863,8 @@ private lemma IsExtension.apply_of_lt (hw : IsExtension (Icc 1 k) (ρ.image absP
   rw [hw.1 _ (mem_image_of_mem _ hq) j (by simp; omega),
     ((mem_hemi.1 hρ).1 q hq).absPrefix_of_lt hj]
 
-/-- An extension has a negative increment at `i` only where every point of `ρ` vanishes. -/
+/-- An extension has a negative increment at {lean}`i` only where every point of {lean}`ρ` vanishes.
+-/
 private lemma IsExtension.eq_zero_of_incr_neg
     (hw : IsExtension (Icc 1 k) (ρ.image absPrefix) w) {i : Fin (n + 1)} (hi : incr w i < 0)
     {q : Fin (n + 1) → ℤ} (hq : q ∈ ρ) : q i = 0 := by
@@ -860,9 +872,9 @@ private lemma IsExtension.eq_zero_of_incr_neg
   rw [incr_absPrefix] at this
   exact abs_nonpos_iff.1 (by omega)
 
-/-- If every point of `ρ` vanishes at a coordinate `i ≤ k`, an extension does not have
-increment zero at `i`: the `k + 1` vectors would then all have increment zero at `i`, which
-leaves room for only `k` of them. -/
+/-- If every point of {lean}`ρ` vanishes at a coordinate $`i \le k`, an extension does not have
+increment zero at {lean}`i`: the $`k + 1` vectors would then all have increment zero at {lean}`i`,
+which leaves room for only {lean}`k` of them. -/
 private lemma IsExtension.incr_ne_zero (hw : IsExtension (Icc 1 k) (ρ.image absPrefix) w)
     (hρ : ρ ∈ hemi n m k) (hcard : #ρ = k) (hk : 0 < k) {i : ℕ} (hik : i ≤ k)
     (hZ : ∀ q ∈ ρ, incr (absPrefix q) i = 0) : incr w i ≠ 0 := by
@@ -916,8 +928,8 @@ private lemma IsExtension.incr_ne_zero (hw : IsExtension (Icc 1 k) (ρ.image abs
       have := hstep i
       omega
 
-/-- At a coordinate `i ≤ k` where every point of `ρ` vanishes, an extension has increment
-`1` or `-1`. -/
+/-- At a coordinate $`i \le k` where every point of {lean}`ρ` vanishes, an extension has increment
+$`1` or $`-1`. -/
 private lemma IsExtension.incr_eq_one_or (hw : IsExtension (Icc 1 k) (ρ.image absPrefix) w)
     (hρ : ρ ∈ hemi n m k) (hcard : #ρ = k) (hk : 0 < k) (hne : ρ.Nonempty)
     {i : Fin (n + 1)} (hik : (i : ℕ) ≤ k) (hZ : ∀ q ∈ ρ, q i = 0) :
@@ -930,8 +942,8 @@ private lemma IsExtension.incr_eq_one_or (hw : IsExtension (Icc 1 k) (ρ.image a
   rw [hZ' q hq] at this
   omega
 
-/-- The partial sums of a point of the `k`-th hemisphere outside `ρ` and adjacent to all of `ρ`
-extend the partial sums of `ρ`. -/
+/-- The partial sums of a point of the {lean}`k`-th hemisphere outside {lean}`ρ` and adjacent to all
+of {lean}`ρ` extend the partial sums of {lean}`ρ`. -/
 private lemma isExtension_absPrefix (hρ : ρ ∈ hemi n m k) {p : Fin (n + 1) → ℤ}
     (hpk : InHemi m k p) (hpρ : p ∉ ρ) (hadj : ∀ q ∈ ρ, Adj p q) :
     IsExtension (Icc 1 k) (ρ.image absPrefix) (absPrefix p) := by
@@ -944,8 +956,8 @@ private lemma isExtension_absPrefix (hρ : ρ ∈ hemi n m k) {p : Fin (n + 1) �
   · obtain ⟨q, hq, rfl⟩ := mem_image.1 hc
     exact (hadj q hq).2
 
-/-- At a coordinate beyond `k`, or at which some point of `ρ` is nonzero, an extension leaves a
-single choice. -/
+/-- At a coordinate beyond {lean}`k`, or at which some point of {lean}`ρ` is nonzero, an extension
+leaves a single choice. -/
 private lemma IsExtension.card_choices_eq_one
     (hw : IsExtension (Icc 1 k) (ρ.image absPrefix) w) (hρ : ρ ∈ hemi n m k)
     (hne : ρ.Nonempty) (i : Fin (n + 1))
@@ -962,9 +974,9 @@ private lemma IsExtension.card_choices_eq_one
   · rw [incr, hw.apply_of_lt hρ hne (by omega), hw.apply_of_lt hρ hne (by omega), sub_self,
       card_choices_zero]
 
-/-- At a coordinate `i₀ ≤ k` where all of `ρ` vanishes, an extension `w₁` and a vector `w₂`
-with `w₁ + w₂` the sum of two members of the chain leave together one choice if `i₀ = k`, and
-two otherwise: their increments at `i₀` are `1` and `-1`. -/
+/-- At a coordinate $`i_0 \le k` where all of {lean}`ρ` vanishes, an extension {lean}`w₁` and a
+vector {lean}`w₂` with $`w_1 + w_2` the sum of two members of the chain leave together one choice if
+$`i_0 = k`, and two otherwise: their increments at {lean}`i₀` are $`1` and $`-1`. -/
 private lemma card_choices_add_card_choices {w₁ w₂ c₁ c₂ : ℕ → ℤ}
     (hext₁ : IsExtension (Icc 1 k) (ρ.image absPrefix) w₁) (hρ : ρ ∈ hemi n m k)
     (hcard : #ρ = k) (hk : 0 < k) (hne : ρ.Nonempty) {i₀ : Fin (n + 1)} (hi₀ : (i₀ : ℕ) ≤ k)
@@ -990,8 +1002,8 @@ private lemma card_choices_add_card_choices {w₁ w₂ c₁ c₂ : ℕ → ℤ}
 
 end Extension
 
-/-- Two vectors which agree off the coordinates `r` and `r'`, chosen from `i < i'` as below,
-and have equal increments at `i` and at `i'`, are equal. -/
+/-- Two vectors which agree off the coordinates {lean}`r` and {lean}`r'`, chosen from $`i < i'` as
+below, and have equal increments at {lean}`i` and at {lean}`i'`, are equal. -/
 private lemma eq_of_incr_eq {a b : ℕ → ℤ} {i i' r r' : ℕ} (hlt : i < i')
     (hcase : (i = 0 ∧ i' = 1 ∧ r = 1 ∧ r' = 2) ∨ (i = 0 ∧ 2 ≤ i' ∧ r = 1 ∧ r' = i') ∨
       (1 ≤ i ∧ r = i ∧ r' = i'))
@@ -1017,8 +1029,8 @@ private lemma eq_of_incr_eq {a b : ℕ → ℤ} {i i' r r' : ℕ} (hlt : i < i')
   · push Not at hj
     exact hoff j hj.1 hj.2
 
-/-- Two coordinates of `ρ`'s hemisphere at which all of `ρ` vanishes coincide, when `ρ` has
-`k` points: two such coordinates would leave room for only `k - 1` points. -/
+/-- Two coordinates of {lean}`ρ`'s hemisphere at which all of {lean}`ρ` vanishes coincide, when
+{lean}`ρ` has {lean}`k` points: two such coordinates would leave room for only $`k - 1` points. -/
 private lemma eq_of_incr_eq_zero {m k : ℕ} (hm : 0 < m) {ρ : Finset (Fin (n + 1) → ℤ)}
     (hρ : ρ ∈ hemi n m k) (hcard : #ρ = k) {i i' : ℕ} (hi : i ≤ k) (hi' : i' ≤ k)
     (hZ : ∀ q ∈ ρ, incr (absPrefix q) i = 0) (hZ' : ∀ q ∈ ρ, incr (absPrefix q) i' = 0) :
@@ -1062,8 +1074,8 @@ private lemma eq_of_incr_eq_zero {m k : ℕ} (hm : 0 < m) {ρ : Finset (Fin (n +
     · exact h j (mem_erase.2 ⟨hj', mem_erase.2 ⟨hj, hjJ⟩⟩)
     · exact (hρ'.1 x hx).absPrefix_eq (hρ'.1 y hy) hjJ
 
-/-- A simplex `ρ` of the `(d + 1)`-th hemisphere lies in the `d`-th hemisphere or in its
-antipode exactly when all its points vanish at the coordinate `d + 1`. -/
+/-- A simplex {lean}`ρ` of the $`(d + 1)`-th hemisphere lies in the {lean}`d`-th hemisphere or in
+its antipode exactly when all its points vanish at the coordinate $`d + 1`. -/
 private lemma mem_hemi_or_image_neg_mem_hemi_iff {m d : ℕ} (hd : d < n)
     {ρ : Finset (Fin (n + 1) → ℤ)} (hρ : ρ ∈ hemi n m (d + 1)) :
     (ρ ∈ hemi n m d ∨ ρ.image (-·) ∈ hemi n m d) ↔ ∀ q ∈ ρ, incr (absPrefix q) (d + 1) = 0 := by
@@ -1105,8 +1117,8 @@ private lemma mem_hemi_or_image_neg_mem_hemi_iff {m d : ℕ} (hd : d < n)
         rintro _ x hx rfl _ y hy rfl
         exact (hρ.2 x hx y hy).neg
 
-/-- The points of the `k`-th hemisphere outside `ρ`, adjacent to all of `ρ`, with a given
-extension `w` as their partial sums: they are chosen coordinatewise. -/
+/-- The points of the {lean}`k`-th hemisphere outside {lean}`ρ`, adjacent to all of {lean}`ρ`, with
+a given extension {lean}`w` as their partial sums: they are chosen coordinatewise. -/
 private lemma card_fiber_eq_prod [DecidableEq (ℕ → ℤ)] {m k : ℕ} (hkn : k ≤ n)
     {ρ : Finset (Fin (n + 1) → ℤ)} (hρ : ρ ∈ hemi n m k) (hne : ρ.Nonempty) {w : ℕ → ℤ}
     (hw : IsExtension (Icc 1 k) (ρ.image absPrefix) w) {F : Finset (Fin (n + 1) → ℤ)}
@@ -1141,9 +1153,9 @@ private lemma card_fiber_eq_prod [DecidableEq (ℕ → ℤ)] {m k : ℕ} (hkn : 
     rw [hpw]
     exact hw.2.2 _ (mem_image_of_mem _ hq)
 
-/-- **The incidence count of the flag.** A `d`-simplex `ρ` of the `(d + 1)`-th hemisphere lies in
-one `(d + 1)`-simplex of the `(d + 1)`-th hemisphere when `ρ` or its antipode lies in the `d`-th
-hemisphere, and in two otherwise. -/
+/-- *The incidence count of the flag.* A {lean}`d`-simplex {lean}`ρ` of the $`(d + 1)`-th hemisphere
+lies in one $`(d + 1)`-simplex of the $`(d + 1)`-th hemisphere when {lean}`ρ` or its antipode lies
+in the {lean}`d`-th hemisphere, and in two otherwise. -/
 private lemma card_hemi_supset_eq {m d : ℕ} (hm : 0 < m) (hd : d < n)
     {ρ : Finset (Fin (n + 1) → ℤ)} (hρ : ρ ∈ hemi n m (d + 1)) (hcard : #ρ = d + 1) :
     #{τ ∈ hemi n m (d + 1) | #τ = d + 2 ∧ ρ ⊆ τ} =
@@ -1198,13 +1210,14 @@ end LatticeTucker
 /-! ### Tucker's lemma on the lattice cross-polytope -/
 
 open LatticeTucker in
-/-- **Tucker's lemma on the lattice cross-polytope.** Let `lab` label every integer point `x`
-of the `ℓ¹`-ball `∑ i, |x i| ≤ m` in `ℤⁿ` by a nonzero integer of absolute value at most `n`,
-antipodally on the boundary sphere: `lab (-x) = -lab x` when `∑ i, |x i| = m`. Then two points
-of the ball which differ by at most one in every coordinate carry opposite labels.
+/-- *Tucker's lemma on the lattice cross-polytope.* Let {lean}`lab` label every integer point $`x`
+of the $`\mathcal{l}^1`-ball $`\sum_i |x_i| \le m` in $`\mathbb{Z}^n` by a nonzero integer of
+absolute value at most {lean}`n`, antipodally on the boundary sphere:
+$`\operatorname{lab}(-x) = -\operatorname{lab}(x)` when $`\sum_i |x_i| = m`. Then two points of the
+ball which differ by at most one in every coordinate carry opposite labels.
 
-For `n = 0` or `m = 0` no such labelling exists: for `m = 0` the origin lies on the boundary
-sphere, so its label would be `0`. -/
+For $`n = 0` or $`m = 0` no such labelling exists: for $`m = 0` the origin lies on the boundary
+sphere, so its label would be $`0`. -/
 theorem lattice_tucker {n : ℕ} (m : ℕ) (lab : (Fin n → ℤ) → ℤ)
     (hlab : ∀ x : Fin n → ℤ, ∑ i, |x i| ≤ m → lab x ≠ 0 ∧ |lab x| ≤ n)
     (hodd : ∀ x : Fin n → ℤ, ∑ i, |x i| = m → lab (-x) = -lab x) :

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Set.Finite.Lemmas
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Greedy.Basic
 
+set_option doc.verso true
+
 /-!
 # Progress of greedy edge colourings
 
@@ -16,7 +18,7 @@ step on an uncoloured edge. Consequently, every greedy colouring extends to a co
 without changing any earlier colour choice. Combined with the optimality theorem, completion
 gives a minimum spanning forest.
 
-The rules are Tarjan's blue and red rules from *Data Structures and Network Algorithms*
+The rules are Tarjan's blue and red rules from _Data Structures and Network Algorithms_
 (1983), Chapter 6, §6.2. Progress needs only a linear order on weights: a least-weight
 uncoloured edge can be coloured red if its ends are already joined by blue edges, and blue
 otherwise, using the blue component of one end as the cut.

@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded extension properties of simple graphs
 
-`SimpleGraph.HasExtensionPropertyUpTo` restricts the requests in the full
-`SimpleGraph.HasExtensionProperty` to a given total size.
-`SimpleGraph.HasExtensionPropertyUpTo.mono` lowers the bound, and
-`SimpleGraph.hasExtensionProperty_iff` characterizes full extension by all finite bounds. At the
-bound `0` only the empty request remains, so the property says that the graph has a vertex
-(`SimpleGraph.hasExtensionPropertyUpTo_zero_iff`).
+{forward}`SimpleGraph.HasExtensionPropertyUpTo` restricts the requests in the full
+{name}`SimpleGraph.HasExtensionProperty` to a given total size.
+{forward}`SimpleGraph.HasExtensionPropertyUpTo.mono` lowers the bound, and
+{forward}`SimpleGraph.hasExtensionProperty_iff` characterizes full extension by all finite bounds.
+At the bound $`0` only the empty request remains, so the property says that the graph has a vertex
+({forward}`SimpleGraph.hasExtensionPropertyUpTo_zero_iff`).
 
-Over a family of at most `d` vertices, a graph with the extension property up to `d` has a vertex
+Over a family of at most $`d` vertices, a graph with the extension property up to $`d` has a vertex
 outside the family realising any adjacency pattern compatible with the repetitions in the family
-(`SimpleGraph.HasExtensionPropertyUpTo.exists_adj_iff`); with full extension the family may be any
-finite family (`SimpleGraph.HasExtensionProperty.exists_adj_iff`).
+({forward}`SimpleGraph.HasExtensionPropertyUpTo.exists_adj_iff`); with full extension the family may
+be any finite family ({forward}`SimpleGraph.HasExtensionProperty.exists_adj_iff`).
 -/
 
 public section
@@ -29,15 +32,15 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- A graph has the extension property up to `d` if each pair of disjoint finite vertex sets
-`s` and `t` with total size at most `d` has a witness outside `t` adjacent to every vertex
-of `s` and to no vertex of `t`. The absence of loops also forces the witness outside `s`. -/
+/-- A graph has the extension property up to {lean}`d` if each pair of disjoint finite vertex sets
+$`s` and $`t` with total size at most {lean}`d` has a witness outside $`t` adjacent to every vertex
+of $`s` and to no vertex of $`t`. The absence of loops also forces the witness outside $`s`. -/
 def HasExtensionPropertyUpTo (G : SimpleGraph V) (d : ℕ) : Prop :=
   ∀ s t : Finset V, Disjoint s t → s.card + t.card ≤ d →
     ∃ z, z ∉ t ∧ (∀ u ∈ s, G.Adj z u) ∧ ∀ w ∈ t, ¬ G.Adj z w
 
 /-- Bounded extension is the existence of a witness for every disjoint request of size
-at most `d`. -/
+at most {lean}`d`. -/
 theorem hasExtensionPropertyUpTo_def (G : SimpleGraph V) (d : ℕ) :
     G.HasExtensionPropertyUpTo d ↔
       ∀ s t : Finset V, Disjoint s t → s.card + t.card ≤ d →
@@ -51,12 +54,12 @@ theorem hasExtensionPropertyUpTo_antitone (G : SimpleGraph V) :
   intro h s t hst hcard
   exact h s t hst (hcard.trans hd)
 
-/-- Bounded extension at `d'` gives bounded extension at every smaller bound `d`. -/
+/-- Bounded extension at {lean}`d'` gives bounded extension at every smaller bound {lean}`d`. -/
 theorem HasExtensionPropertyUpTo.mono {G : SimpleGraph V} {d d' : ℕ}
     (h : G.HasExtensionPropertyUpTo d') (hd : d ≤ d') : G.HasExtensionPropertyUpTo d :=
   hasExtensionPropertyUpTo_antitone G hd h
 
-/-- The extension property up to `0` only asks for a witness of the empty request, so it holds
+/-- The extension property up to $`0` only asks for a witness of the empty request, so it holds
 exactly when the graph has a vertex. -/
 @[simp]
 theorem hasExtensionPropertyUpTo_zero_iff (G : SimpleGraph V) :
@@ -77,7 +80,7 @@ theorem HasExtensionProperty.hasExtensionPropertyUpTo {G : SimpleGraph V}
   exact h s t hst
 
 /-- A graph has the full extension property if and only if it has the bounded extension
-property at every bound `d`. -/
+property at every bound $`d`. -/
 theorem hasExtensionProperty_iff (G : SimpleGraph V) :
     G.HasExtensionProperty ↔ ∀ d, G.HasExtensionPropertyUpTo d := by
   refine ⟨fun h d ↦ h.hasExtensionPropertyUpTo d, ?_⟩
@@ -85,9 +88,9 @@ theorem hasExtensionProperty_iff (G : SimpleGraph V) :
   intro h s t hst
   exact h (s.card + t.card) s t hst le_rfl
 
-/-- Over a finite family of at most `d` vertices, a graph with the extension property up to `d`
-has a vertex outside the family whose adjacencies to the members follow any prescribed pattern
-compatible with the repetitions in the family. -/
+/-- Over a finite family of at most {lean}`d` vertices, a graph with the extension property up to
+{lean}`d` has a vertex outside the family whose adjacencies to the members follow any prescribed
+pattern compatible with the repetitions in the family. -/
 theorem HasExtensionPropertyUpTo.exists_adj_iff {G : SimpleGraph V} {d : ℕ}
     (hG : G.HasExtensionPropertyUpTo d) {ι : Type*} [Finite ι] (a : ι → V) (p : ι → Prop)
     (hp : ∀ i j, a i = a j → (p i ↔ p j)) (hι : Nat.card ι ≤ d) :

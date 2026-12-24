@@ -11,63 +11,69 @@ public import TauCeti.Combinatorics.WeightedGraph.Cut
 public import TauCeti.Combinatorics.WeightedGraph.Laplacian.Kernel
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral gap of a weighted graph and the normalized cut
 
-For a weighted graph `W` (a symmetric matrix with nonnegative entries) with degrees `dᵢ`, the
-spectral gap `TauCeti.WeightedGraph.fiedlerValue W` is the infimum of the Rayleigh quotient
-`gᵀ L g / ∑ᵢ dᵢ gᵢ²` of the Laplacian `L = D - W` over the nonzero `g` with `∑ᵢ dᵢ gᵢ = 0`. When
-every degree is positive, the substitution `u = D^{1/2} g` turns this quotient into the Rayleigh
-quotient `uᵀ 𝓛 u / uᵀu` of the normalized Laplacian `𝓛 = D^{-1/2} L D^{-1/2}`, and the constraint
-into `u ⊥ √d`, where `√d` lies in the kernel of `𝓛`. So the spectral gap is the second smallest
-eigenvalue of `𝓛`.
+For a weighted graph $`W` (a symmetric matrix with nonnegative entries) with degrees $`d_i`, the
+spectral gap {forward}`TauCeti.WeightedGraph.fiedlerValue` of $`W` is the infimum of the Rayleigh
+quotient $`g^T L g / \sum_i d_i g_i^2` of the Laplacian $`L = D - W` over the nonzero $`g` with
+$`\sum_i d_i g_i = 0`. When every degree is positive, the substitution $`u = D^{1/2} g` turns this
+quotient into the Rayleigh quotient $`u^T \mathcal{L} u / u^Tu` of the normalized Laplacian
+$`\mathcal{L} = D^{-1/2} L D^{-1/2}`, and the constraint into $`u \bot \sqrt{d}`, where $`\sqrt{d}`
+lies in the kernel of $`\mathcal{L}`. So the spectral gap is the second smallest eigenvalue of
+$`\mathcal{L}`.
 
-For a set `S` of vertices, `TauCeti.WeightedGraph.graphVolume W S = ∑_{i ∈ S} dᵢ` is its volume,
-`TauCeti.WeightedGraph.cutWeight W S = ∑_{i ∈ S} ∑_{j ∉ S} Wᵢⱼ` the weight of the edges leaving it,
-and `TauCeti.WeightedGraph.normalizedCut W S = cut(S) (1 / vol S + 1 / vol Sᶜ)` its normalized cut
-(all defined in `TauCeti.Combinatorics.WeightedGraph.Cut`). The two-valued function `1 / vol S`
-on `S` and `-1 / vol Sᶜ` off `S` is admissible, with Rayleigh quotient the normalized cut, so the
-spectral gap is at most every normalized cut: this is the spectral relaxation of the normalized
-cut problem.
+For a set $`S` of vertices, $`\operatorname{graphVolume}(W, S) = \sum_{i \in S} d_i` is its volume,
+$`\operatorname{cutWeight}(W, S) = \sum_{i \in S} \sum_{j \notin S} W_{ij}` the weight of the edges
+leaving it, and
+$`\operatorname{normalizedCut}(W, S) = \operatorname{cut}(S) (1 / \operatorname{vol} S + 1 / \operatorname{vol} S^c)`
+its normalized cut (all defined in {module}`TauCeti.Combinatorics.WeightedGraph.Cut`). The
+two-valued function $`1 / \operatorname{vol} S` on $`S` and $`-1 / \operatorname{vol} S^c` off $`S`
+is admissible, with Rayleigh quotient the normalized cut, so the spectral gap is at most every
+normalized cut: this is the spectral relaxation of the normalized cut problem.
 
 ## Main definitions
 
-* `TauCeti.WeightedGraph.fiedlerValue W`: the spectral gap of `W`.
+* {forward}`TauCeti.WeightedGraph.fiedlerValue` of $`W`: the spectral gap of $`W`.
 
 ## Main results
 
-* `TauCeti.WeightedGraph.fiedlerValue_eq_eigenvalues₀`: with positive degrees and at least two
-  vertices, the spectral gap is the second smallest eigenvalue of `𝓛`.
-* `TauCeti.WeightedGraph.fiedlerValue_le_normalizedCut`: the spectral gap of a weighted graph is
-  at most the normalized cut of every nonempty proper set of vertices.
-* `TauCeti.WeightedGraph.hasEigenvalue_fiedlerValue`,
-  `TauCeti.WeightedGraph.eq_zero_of_hasEigenvalue_of_lt_fiedlerValue`,
-  `TauCeti.WeightedGraph.fiedlerValue_pos_iff` and `TauCeti.WeightedGraph.fiedlerValue_le_card_div`:
-  with positive degrees on `n` vertices, every eigenvalue of `𝓛` below the spectral gap is `0`
-  and the spectral gap is at most `n / (n - 1)`; for `n ≥ 2` it is moreover an eigenvalue of
-  `𝓛`, positive exactly when the graph of positive weights is connected.
-* `TauCeti.WeightedGraph.fiedlerValue_spec`: these five statements together.
-* `TauCeti.WeightedGraph.fiedlerValue_le_one`: two distinct vertices joined by no edge bound the
-  spectral gap by `1`.
+* {forward}`TauCeti.WeightedGraph.fiedlerValue_eq_eigenvalues₀`: with positive degrees and at least
+  two vertices, the spectral gap is the second smallest eigenvalue of $`\mathcal{L}`.
+* {forward}`TauCeti.WeightedGraph.fiedlerValue_le_normalizedCut`: the spectral gap of a weighted
+  graph is at most the normalized cut of every nonempty proper set of vertices.
+* {forward}`TauCeti.WeightedGraph.hasEigenvalue_fiedlerValue`,
+  {forward}`TauCeti.WeightedGraph.eq_zero_of_hasEigenvalue_of_lt_fiedlerValue`,
+  {forward}`TauCeti.WeightedGraph.fiedlerValue_pos_iff` and
+  {forward}`TauCeti.WeightedGraph.fiedlerValue_le_card_div`: with positive degrees on $`n` vertices,
+  every eigenvalue of $`\mathcal{L}` below the spectral gap is $`0` and the spectral gap is at most
+  $`n / (n - 1)`; for $`n \ge 2` it is moreover an eigenvalue of $`\mathcal{L}`, positive exactly
+  when the graph of positive weights is connected.
+* {forward}`TauCeti.WeightedGraph.fiedlerValue_spec`: these five statements together.
+* {forward}`TauCeti.WeightedGraph.fiedlerValue_le_one`: two distinct vertices joined by no edge
+  bound the spectral gap by $`1`.
 
 Connectivity enters through
-`TauCeti.WeightedGraph.rank_normalizedLaplacian_add_card_connectedComponent`: the rank of `𝓛` and
-the number of connected components add up to `n`. The bound `n / (n - 1)`
-comes from the trace, `tr 𝓛 = ∑ᵢ (1 - Wᵢᵢ / dᵢ) ≤ n`
-(`TauCeti.WeightedGraph.trace_normalizedLaplacian_le`), since the `n - 1` eigenvalues other than
-the smallest, `0`, are at least the spectral gap.
+{name}`TauCeti.WeightedGraph.rank_normalizedLaplacian_add_card_connectedComponent`: the rank of
+$`\mathcal{L}` and the number of connected components add up to $`n`. The bound $`n / (n - 1)` comes
+from the trace, $`\operatorname{tr} \mathcal{L} = \sum_i (1 - W_{ii} / d_i) \le n`
+({name}`TauCeti.WeightedGraph.trace_normalizedLaplacian_le`), since the $`n - 1` eigenvalues other
+than the smallest, $`0`, are at least the spectral gap.
 
-The definitions and the statement of `TauCeti.WeightedGraph.fiedlerValue_spec` follow
-B. Braams, `lean-ASGT` (<https://github.com/bjbraams/lean-ASGT>), file
-`ASGT/StandIns/KernelsAndSpectralMethods.lean`; the proofs are rewritten for the Tau Ceti API,
-with AI assistance (Claude).
+The definitions and the statement of {forward}`TauCeti.WeightedGraph.fiedlerValue_spec` follow B.
+Braams, lean-ASGT ({url}`https://github.com/bjbraams/lean-ASGT`), file
+[ASGT/StandIns/KernelsAndSpectralMethods.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/StandIns/KernelsAndSpectralMethods.lean);
+the proofs are rewritten for the Tau Ceti API, with AI assistance (Claude).
 
 ## References
 
-* F. R. K. Chung, *Spectral Graph Theory*, CBMS Regional Conference Series in Mathematics 92,
+* F. R. K. Chung, _Spectral Graph Theory_, CBMS Regional Conference Series in Mathematics 92,
   American Mathematical Society, 1997, (1.2), Lemma 1.7 and Lemma 2.1.
-* U. von Luxburg, *A tutorial on spectral clustering*, Statistics and Computing 17 (2007),
+* U. von Luxburg, _A tutorial on spectral clustering_, Statistics and Computing 17 (2007),
   395–416, §5.
 -/
 
@@ -82,8 +88,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 /-! ### The spectral gap -/
 
 /-- The spectral gap of a weighted graph: the infimum of the Rayleigh quotient
-`gᵀ L g / ∑ᵢ dᵢ gᵢ²` over the nonzero `g` with `∑ᵢ dᵢ gᵢ = 0`. For a weighted graph the quotient
-is nonnegative, so the infimum is bounded below; an empty index set gives the value `0`. -/
+$`g^T L g / \sum_i d_i g_i^2` over the nonzero $`g` with $`\sum_i d_i g_i = 0`. For a weighted graph
+the quotient is nonnegative, so the infimum is bounded below; an empty index set gives the value
+$`0`. -/
 noncomputable def fiedlerValue (W : Matrix V V ℝ) : ℝ :=
   ⨅ g : {g : V → ℝ // g ≠ 0 ∧ ∑ i, degree W i * g i = 0},
     (g.val ⬝ᵥ (laplacian W *ᵥ g.val)) / ∑ i, degree W i * g.val i ^ 2
@@ -93,7 +100,7 @@ theorem fiedlerValue_def (W : Matrix V V ℝ) :
     fiedlerValue W = ⨅ g : {g : V → ℝ // g ≠ 0 ∧ ∑ i, degree W i * g i = 0},
       (g.val ⬝ᵥ (laplacian W *ᵥ g.val)) / ∑ i, degree W i * g.val i ^ 2 := (rfl)
 
-/-- The spectral gap of the zero matrix is `0`. -/
+/-- The spectral gap of the zero matrix is $`0`. -/
 @[simp] theorem fiedlerValue_zero : fiedlerValue (0 : Matrix V V ℝ) = 0 := by
   simp [fiedlerValue_def]
 
@@ -129,8 +136,9 @@ theorem le_fiedlerValue {W : Matrix V V ℝ} {c : ℝ} {g : V → ℝ} (hg : g �
   rw [fiedlerValue_def]
   exact le_ciInf fun g ↦ h g.val g.property.1 g.property.2
 
-/-- The spectral relaxation of the normalized cut for a set `S` such that `S` and its complement
-have positive volume. The test function is `1 / vol S` on `S` and `-1 / vol Sᶜ` off `S`. -/
+/-- The spectral relaxation of the normalized cut for a set {lean}`S` such that {lean}`S` and its
+complement have positive volume. The test function is $`1 / \operatorname{vol} S` on {lean}`S` and
+$`-1 / \operatorname{vol} S^c` off {lean}`S`. -/
 private theorem fiedlerValue_le_normalizedCut_of_pos {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     {S : Finset V}
     (hS : 0 < graphVolume W S) (hSc : 0 < graphVolume W Sᶜ) :
@@ -173,8 +181,8 @@ private theorem fiedlerValue_le_normalizedCut_of_pos {W : Matrix V V ℝ} (hW : 
   refine (fiedlerValue_le hW hg hsum).trans_eq ?_
   rw [hnum, hsq, normalizedCut_def, pow_two, mul_assoc, mul_div_cancel_left₀ _ hab.ne', mul_comm]
 
-/-- A nonempty set of volume `0` cuts no edge, and its indicator shows that the spectral gap is
-at most `0`. -/
+/-- A nonempty set of volume $`0` cuts no edge, and its indicator shows that the spectral gap is
+at most $`0`. -/
 private theorem fiedlerValue_le_zero_of_graphVolume_eq_zero {W : Matrix V V ℝ}
     (hW : IsWeightedGraph W) {S : Finset V} (hS : S.Nonempty) (h0 : graphVolume W S = 0) :
     cutWeight W S = 0 ∧ fiedlerValue W ≤ 0 := by
@@ -189,17 +197,17 @@ private theorem fiedlerValue_le_zero_of_graphVolume_eq_zero {W : Matrix V V ℝ}
   refine (fiedlerValue_le hW hg hgd).trans_eq ?_
   rw [← cutWeight_eq_dotProduct_laplacian_mulVec, hcut, zero_div]
 
-/-- A vertex of degree `0` makes the spectral gap at most `0`. -/
+/-- A vertex of degree $`0` makes the spectral gap at most $`0`. -/
 theorem fiedlerValue_nonpos_of_degree_eq_zero {W : Matrix V V ℝ} (hW : IsWeightedGraph W) {v : V}
     (h : degree W v = 0) : fiedlerValue W ≤ 0 :=
   (fiedlerValue_le_zero_of_graphVolume_eq_zero hW (singleton_nonempty v)
     (by rw [graphVolume_def, sum_singleton, h])).2
 
-/-- **The spectral relaxation of the normalized cut.** The spectral gap of a weighted graph is
-at most the normalized cut of every nonempty proper set of vertices. When `S` and its
-complement have positive volume, the test function is `1 / vol S` on `S` and `-1 / vol Sᶜ` off
-`S`; when one of them has volume `0`, the cut is empty and its indicator is a test function of
-Rayleigh quotient `0`. -/
+/-- *The spectral relaxation of the normalized cut.* The spectral gap of a weighted graph is at most
+the normalized cut of every nonempty proper set of vertices. When {lean}`S` and its complement have
+positive volume, the test function is $`1 / \operatorname{vol} S` on {lean}`S` and
+$`-1 / \operatorname{vol} S^c` off {lean}`S`; when one of them has volume $`0`, the cut is empty and
+its indicator is a test function of Rayleigh quotient $`0`. -/
 theorem fiedlerValue_le_normalizedCut {W : Matrix V V ℝ} (hW : IsWeightedGraph W) {S : Finset V}
     (hS : S.Nonempty) (hSu : S ≠ univ) : fiedlerValue W ≤ normalizedCut W S := by
   have hSc : Sᶜ.Nonempty := (compl_ne_univ_iff_nonempty Sᶜ).1 (by rwa [compl_compl])
@@ -211,8 +219,8 @@ theorem fiedlerValue_le_normalizedCut {W : Matrix V V ℝ} (hW : IsWeightedGraph
     rwa [← normalizedCut_compl hW.symm, normalizedCut_def, hcut, zero_mul]
   exact fiedlerValue_le_normalizedCut_of_pos hW hpos hpos'
 
-/-- With positive degrees, the substitution `u = D^{1/2} g` carries the Laplacian quadratic form
-to that of the normalized Laplacian: `uᵀ 𝓛 u = gᵀ L g`. -/
+/-- With positive degrees, the substitution $`u = D^{1/2} g` carries the Laplacian quadratic form
+to that of the normalized Laplacian: $`u^T \mathcal{L} u = g^T L g`. -/
 theorem dotProduct_normalizedLaplacian_mulVec_sqrt_mul {W : Matrix V V ℝ}
     (hdeg : ∀ i, 0 < degree W i) (g : V → ℝ) :
     (fun i ↦ √(degree W i) * g i) ⬝ᵥ
@@ -222,9 +230,9 @@ theorem dotProduct_normalizedLaplacian_mulVec_sqrt_mul {W : Matrix V V ℝ}
   rw [normalizedLaplacian_def, ← mulVec_mulVec, ← mulVec_mulVec, hD, dotProduct_mulVec,
     ← mulVec_transpose, diagonal_transpose, hD]
 
-/-- **The spectral gap is the second smallest eigenvalue of the normalized Laplacian.** For a
+/-- *The spectral gap is the second smallest eigenvalue of the normalized Laplacian.* For a
 weighted graph with positive degrees on at least two vertices, the spectral gap is the
-eigenvalue `λ_{n-2}` of `𝓛` in the decreasing enumeration, the second smallest. -/
+eigenvalue $`\lambda_{n-2}` of $`\mathcal{L}` in the decreasing enumeration, the second smallest. -/
 theorem fiedlerValue_eq_eigenvalues₀ {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (hdeg : ∀ i, 0 < degree W i) (hV : 2 ≤ Fintype.card V) :
     fiedlerValue W = (posSemidef_normalizedLaplacian hW).isHermitian.eigenvalues₀
@@ -280,7 +288,7 @@ theorem hasEigenvalue_fiedlerValue {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (posSemidef_normalizedLaplacian hW).isHermitian.hasEigenvalue_toLin'_iff]
   exact ⟨_, rfl⟩
 
-/-- On at most one vertex the Laplacian vanishes, so the spectral gap is `0`. -/
+/-- On at most one vertex the Laplacian vanishes, so the spectral gap is $`0`. -/
 theorem fiedlerValue_eq_zero_of_card_lt_two {W : Matrix V V ℝ}
     (hV : Fintype.card V < 2) : fiedlerValue W = 0 := by
   have : Subsingleton V := Fintype.card_le_one_iff_subsingleton.1 (by omega)
@@ -291,7 +299,7 @@ theorem fiedlerValue_eq_zero_of_card_lt_two {W : Matrix V V ℝ}
   simp [fiedlerValue_def, hL]
 
 /-- With positive degrees, every eigenvalue of the normalized Laplacian below the spectral gap
-is `0`. -/
+is $`0`. -/
 theorem eq_zero_of_hasEigenvalue_of_lt_fiedlerValue {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (hdeg : ∀ i, 0 < degree W i) {μ : ℝ}
     (hμ : Module.End.HasEigenvalue (Matrix.toLin' (normalizedLaplacian W)) μ)
@@ -320,9 +328,9 @@ theorem fiedlerValue_pos_iff {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     ← SimpleGraph.card_connectedComponent_eq_one_iff, Nat.card_eq_fintype_card, Fin.val_mk]
   constructor <;> intro h <;> omega
 
-/-- With positive degrees on `n` vertices, the spectral gap is at most `n / (n - 1)`: for
-`n ≥ 2` the `n - 1` eigenvalues of `𝓛` other than the smallest are at least the spectral gap,
-and their sum is the trace, at most `n`; for `n ≤ 1` both sides are `0`. -/
+/-- With positive degrees on $`n` vertices, the spectral gap is at most $`n / (n - 1)`: for
+$`n \ge 2` the $`n - 1` eigenvalues of $`\mathcal{L}` other than the smallest are at least the
+spectral gap, and their sum is the trace, at most $`n`; for $`n \le 1` both sides are $`0`. -/
 theorem fiedlerValue_le_card_div {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (hdeg : ∀ i, 0 < degree W i) :
     fiedlerValue W ≤ (Fintype.card V : ℝ) / (Fintype.card V - 1) := by
@@ -351,9 +359,9 @@ theorem fiedlerValue_le_card_div {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
   rw [fiedlerValue_eq_eigenvalues₀ hW hdeg hV, le_div_iff₀ hn, mul_comm]
   exact hgap.trans (trace_normalizedLaplacian_le hW)
 
-/-- **A missing edge bounds the spectral gap by `1`.** If two distinct vertices `s`, `t` of a
-weighted graph have `W s t = 0`, then the spectral gap is at most `1`
-(Chung, Lemma 1.7(iii)). -/
+/-- *A missing edge bounds the spectral gap by $`1`.* If two distinct vertices {lean}`s`, {lean}`t`
+of a weighted graph have {lean}`W s t = 0`, then the spectral gap is at most $`1` (Chung, Lemma
+1.7(iii)). -/
 theorem fiedlerValue_le_one {W : Matrix V V ℝ} (hW : IsWeightedGraph W) {s t : V} (hst : s ≠ t)
     (h : W s t = 0) : fiedlerValue W ≤ 1 := by
   rcases (degree_nonneg (hW.nonneg s)).eq_or_lt with hs | hs
@@ -390,11 +398,11 @@ theorem fiedlerValue_le_one {W : Matrix V V ℝ} (hW : IsWeightedGraph W) {s t :
   have h2 : b ^ 2 * degree W t = b := by linear_combination b * hb
   linarith [mul_nonneg (sq_nonneg a) (hW.nonneg s s), mul_nonneg (sq_nonneg b) (hW.nonneg t t)]
 
-/-- **The spectral gap of a weighted graph.** For a weighted graph with positive degrees on
-`n ≥ 2` vertices, the spectral gap is an eigenvalue of the normalized Laplacian `𝓛`, and every
-smaller eigenvalue is `0`; it is positive exactly when the graph of positive weights is
-connected; it is at most `n / (n - 1)`; and it is at most the normalized cut of every nonempty
-proper set of vertices. -/
+/-- *The spectral gap of a weighted graph.* For a weighted graph with positive degrees on $`n \ge 2`
+vertices, the spectral gap is an eigenvalue of the normalized Laplacian $`\mathcal{L}`, and every
+smaller eigenvalue is $`0`; it is positive exactly when the graph of positive weights is connected;
+it is at most $`n / (n - 1)`; and it is at most the normalized cut of every nonempty proper set of
+vertices. -/
 theorem fiedlerValue_spec {W : Matrix V V ℝ} (hW : IsWeightedGraph W)
     (hdeg : ∀ i, 0 < degree W i) (hV : 2 ≤ Fintype.card V) :
     Module.End.HasEigenvalue (Matrix.toLin' (normalizedLaplacian W)) (fiedlerValue W) ∧

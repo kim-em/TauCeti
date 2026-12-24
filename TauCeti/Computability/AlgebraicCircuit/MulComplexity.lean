@@ -10,63 +10,69 @@ public import TauCeti.Computability.AlgebraicCircuit.Basic
 import TauCeti.Algebra.MvPolynomial.Degrees
 import TauCeti.Data.Fintype.Fin
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonscalar multiplications and bilinear forms
 
 In Ostrowski's measure of the cost of a computation, additions, constants and multiplications by
-constants are free and only the *nonscalar* multiplications count: those whose two arguments are
+constants are free and only the _nonscalar_ multiplications count: those whose two arguments are
 both nonconstant polynomials. A multiplication gate of a circuit is nonscalar when both of its
-argument values have positive total degree (`TauCeti.Circuit.IsNonscalarMul`), and the
+argument values have positive total degree ({forward}`TauCeti.Circuit.IsNonscalarMul`), and the
 multiplicative complexity of a family of polynomials is the least number of nonscalar
 multiplications of a circuit, without divisions, having every member of the family among its
-values (`TauCeti.mulComplexity`).
+values ({forward}`TauCeti.mulComplexity`).
 
-The bilinear forms of an array `T : Fin a → Fin b → Fin c → R` are the polynomials
-`∑ i, ∑ j, T i j l x_i y_j`, one for each `l`, in the variables `x_i = X (inl i)` and
-`y_j = X (inr j)` (`TauCeti.bilinearForms`). A circuit computing them with `L` nonscalar
-multiplications yields a decomposition of `T` as a sum of `2 L` products
-`T i j l = ∑ m, A₀ i m * A₁ j m * A₂ l m`. The degree-two component of every value of the
-circuit is a linear combination of the products of the degree-one components of the arguments of
+The bilinear forms of an array {forward_lean (ns := TauCeti)}`(T : Fin a → Fin b → Fin c → R)` are
+the polynomials $`\sum_i \sum_j T(i, j, l)\, x_i y_j`, one for each $`l`, in the variables
+$`x_i = X(\operatorname{inl}(i))` and $`y_j = X(\operatorname{inr}(j))`
+({forward}`TauCeti.bilinearForms`). A circuit computing them with $`L` nonscalar multiplications
+yields a decomposition of $`T` as a sum of $`2 L` products
+$`T(i, j, l) = \sum_m A_0(i, m)\, A_1(j, m)\, A_2(l, m)`. The degree-two component of every value of
+the circuit is a linear combination of the products of the degree-one components of the arguments of
 its nonscalar multiplications: a multiplication by a constant only rescales the degree-two
-component, and for a product `g h` that component is `g₀ h₂ + g₁ h₁ + g₂ h₀`. The coefficient of
-`x_i y_j` in a product `(u(x) + u'(y)) (v(x) + v'(y))` of linear forms is
-`u_i v'_j + v_i u'_j`, two products of a linear form in `x` and one in `y`. Nothing is divided,
+component, and for a product $`g h` that component is $`g_0 h_2 + g_1 h_1 + g_2 h_0`. The
+coefficient of $`x_i y_j` in a product $`(u(x) + u'(y))(v(x) + v'(y))` of linear forms is
+$`u_i v'_j + v_i u'_j`, two products of a linear form in $`x` and one in $`y`. Nothing is divided,
 so this holds over every commutative semiring; no elimination of divisions is needed, as the
 circuits have none.
 
-Conversely, a decomposition of `T` with `r` terms gives a circuit with at most `r` nonscalar
-multiplications: it computes the linear forms `u_m = ∑ i, A₀ i m x_i` and `v_m = ∑ j, A₁ j m y_j`
-by additions and multiplications by constants, the `r` products `u_m v_m`, and then the bilinear
-forms `∑ m, A₂ l m u_m v_m`, again for free. Such circuits are built gate by gate with
-`TauCeti.Circuit.snoc`, which keeps the gates, so that the count of nonscalar multiplications can
-be followed.
+Conversely, a decomposition of $`T` with $`r` terms gives a circuit with at most $`r` nonscalar
+multiplications: it computes the linear forms $`u_m = \sum_i A_0(i, m)\, x_i` and
+$`v_m = \sum_j A_1(j, m)\, y_j` by additions and multiplications by constants, the $`r` products
+$`u_m v_m`, and then the bilinear forms $`\sum_m A_2(l, m)\, u_m v_m`, again for free. Such circuits
+are built gate by gate with {name}`TauCeti.Circuit.snoc`, which keeps the gates, so that the count
+of nonscalar multiplications can be followed.
 
 ## Main declarations
 
-* `TauCeti.Circuit.IsNonscalarMul`, `TauCeti.Circuit.nonscalarCount`: nonscalar multiplication
-  gates and their number.
-* `TauCeti.mulComplexity`: the least number of nonscalar multiplications of a circuit computing
-  a family; `TauCeti.exists_nonscalarCount_eq_mulComplexity` says that it is attained for a
-  finite family.
-* `TauCeti.bilinearForms`: the bilinear forms of a three-dimensional array, with their
-  coefficients `TauCeti.coeff_bilinearForms`.
-* `TauCeti.Circuit.exists_homogeneousComponent_two_val_mem_span`: the degree-two components of
-  the values lie in the span of `nonscalarCount` products of degree-one components.
-* `TauCeti.Circuit.exists_eq_sum_of_val_eq_bilinearForms`,
-  `TauCeti.exists_eq_sum_two_mul_mulComplexity`: an array whose bilinear forms are computed with
-  `L` nonscalar multiplications is a sum of `2 L` products.
-* `TauCeti.Circuit.nonscalarCount_snoc`: appending a gate adds a nonscalar multiplication exactly
-  when the new gate is one.
-* `TauCeti.Circuit.exists_extend_of_mem_span`, `TauCeti.Circuit.exists_extend_mul`: linear
-  combinations of computed values are free, and each product of two computed values costs at
-  most one nonscalar multiplication.
-* `TauCeti.mulComplexity_bilinearForms_le`: conversely, an array that is a sum of `r` products has
-  bilinear forms computed with at most `r` nonscalar multiplications.
+* {forward}`TauCeti.Circuit.IsNonscalarMul`, {forward}`TauCeti.Circuit.nonscalarCount`: nonscalar
+  multiplication gates and their number.
+* {forward}`TauCeti.mulComplexity`: the least number of nonscalar multiplications of a circuit
+  computing a family; {forward}`TauCeti.exists_nonscalarCount_eq_mulComplexity` says that it is
+  attained for a finite family.
+* {forward}`TauCeti.bilinearForms`: the bilinear forms of a three-dimensional array, with their
+  coefficients {forward}`TauCeti.coeff_bilinearForms`.
+* {forward}`TauCeti.Circuit.exists_homogeneousComponent_two_val_mem_span`: the degree-two components
+  of the values lie in the span of
+  {forward (full := TauCeti.Circuit.nonscalarCount)}`nonscalarCount` products of degree-one
+  components.
+* {forward}`TauCeti.Circuit.exists_eq_sum_of_val_eq_bilinearForms`,
+  {forward}`TauCeti.exists_eq_sum_two_mul_mulComplexity`: an array whose bilinear forms are computed
+  with $`L` nonscalar multiplications is a sum of $`2 L` products.
+* {forward}`TauCeti.Circuit.nonscalarCount_snoc`: appending a gate adds a nonscalar multiplication
+  exactly when the new gate is one.
+* {forward}`TauCeti.Circuit.exists_extend_of_mem_span`,
+  {forward}`TauCeti.Circuit.exists_extend_mul`: linear combinations of computed values are free, and
+  each product of two computed values costs at most one nonscalar multiplication.
+* {forward}`TauCeti.mulComplexity_bilinearForms_le`: conversely, an array that is a sum of $`r`
+  products has bilinear forms computed with at most $`r` nonscalar multiplications.
 
 ## References
 
-* M. Bläser, *Fast matrix multiplication*, Theory of Computing Library, Graduate Surveys 5
+* M. Bläser, _Fast matrix multiplication_, Theory of Computing Library, Graduate Surveys 5
   (2013), Example 2.7, p. 6 (Ostrowski's measure), and Theorem 4.7, p. 17 (the bound by twice
   the multiplicative complexity, in the model with divisions).
 -/
@@ -87,9 +93,9 @@ namespace Circuit
 
 variable {s : ℕ}
 
-/-- The position `k` of the circuit `c` is a *nonscalar multiplication*: its gate multiplies the
-values at two earlier positions, and both of these values have positive total degree, that is,
-neither is a constant polynomial. -/
+/-- The position {lean}`k` of the circuit {lean}`c` is a _nonscalar multiplication_: its gate
+multiplies the values at two earlier positions, and both of these values have positive total degree,
+that is, neither is a constant polynomial. -/
 def IsNonscalarMul (c : Circuit V R s) (k : Fin s) : Prop :=
   ∃ i j : Fin k, c k = Gate.mul i j ∧
     0 < (c.val (Fin.castLT i (i.isLt.trans k.isLt))).totalDegree ∧
@@ -198,8 +204,9 @@ theorem nonscalarCount_snoc_of_not_isNonscalarMul {c : Circuit V R s} {g : Gate 
   classical
   simp [nonscalarCount_snoc, h]
 
-/-- Appending a gate that is not a nonscalar multiplication: the values of `c` and the value of
-the gate are among the values of a circuit with as many nonscalar multiplications as `c`. -/
+/-- Appending a gate that is not a nonscalar multiplication: the values of {lean}`c` and the value
+of the gate are among the values of a circuit with as many nonscalar multiplications as {lean}`c`.
+-/
 private theorem exists_snoc_of_not_isNonscalarMul (c : Circuit V R s) (g : Gate V R s)
     {p : MvPolynomial V R} (hp : g.eval c.val = p) (h : ¬ (c.snoc g).IsNonscalarMul (Fin.last s)) :
     ∃ t, ∃ c' : Circuit V R t, Set.range c.val ⊆ Set.range c'.val ∧
@@ -207,9 +214,9 @@ private theorem exists_snoc_of_not_isNonscalarMul (c : Circuit V R s) (g : Gate 
   ⟨s + 1, c.snoc g, c.range_val_subset_range_val_snoc g, ⟨Fin.last s, (c.val_snoc_last g).trans hp⟩,
     nonscalarCount_snoc_of_not_isNonscalarMul h⟩
 
-/-- One polynomial in the span of the values of `c`, the variables and `1` is computed, together
-with the values of any circuit `d` extending the values of `c`, without new nonscalar
-multiplications. -/
+/-- One polynomial in the span of the values of {lean}`c`, the variables and $`1` is computed,
+together with the values of any circuit {lean}`d` extending the values of {lean}`c`, without new
+nonscalar multiplications. -/
 private theorem exists_extend_of_mem_span_aux (c : Circuit V R s) {p : MvPolynomial V R}
     (hp : p ∈ Submodule.span R (Set.range c.val ∪ Set.range X ∪ {1})) {t : ℕ}
     (d : Circuit V R t) (hd : Set.range c.val ⊆ Set.range d.val) :
@@ -246,9 +253,9 @@ private theorem exists_extend_of_mem_span_aux (c : Circuit V R s) {p : MvPolynom
     exact ⟨t₃, d₃, h₁.trans ((d₁.range_val_subset_range_val_snoc _).trans h₃), hp₃,
       n₃.trans ((nonscalarCount_snoc_of_not_isNonscalarMul (by simp)).trans n₁)⟩
 
-/-- **Linear combinations are free.** A finite family of polynomials in the span of the values
-of `c`, the variables and `1` is computed, together with the values of `c`, by a circuit with as
-many nonscalar multiplications as `c`. -/
+/-- *Linear combinations are free.* A finite family of polynomials in the span of the values of
+{lean}`c`, the variables and $`1` is computed, together with the values of {lean}`c`, by a circuit
+with as many nonscalar multiplications as {lean}`c`. -/
 theorem exists_extend_of_mem_span {ι : Type*} [Finite ι] (c : Circuit V R s)
     {f : ι → MvPolynomial V R}
     (hf : ∀ i, f i ∈ Submodule.span R (Set.range c.val ∪ Set.range X ∪ {1})) :
@@ -271,9 +278,9 @@ theorem exists_extend_of_mem_span {ι : Type*} [Finite ι] (c : Circuit V R s)
     · exact hi
     · exact h' (hS i' hi')
 
-/-- **Each product costs at most one.** For finite families `u`, `v` of values of `c`, the products
-`u m * v m` are computed, together with the values of `c`, by a circuit with at most
-`c.nonscalarCount + Nat.card κ` nonscalar multiplications. -/
+/-- *Each product costs at most one.* For finite families {lean}`u`, {lean}`v` of values of
+{lean}`c`, the products $`u(m) \cdot v(m)` are computed, together with the values of {lean}`c`, by a
+circuit with at most {lean}`c.nonscalarCount + Nat.card κ` nonscalar multiplications. -/
 theorem exists_extend_mul {κ : Type*} [Finite κ] (c : Circuit V R s)
     {u v : κ → MvPolynomial V R} (hu : ∀ m, ∃ k, c.val k = u m) (hv : ∀ m, ∃ k, c.val k = v m) :
     ∃ t, ∃ c' : Circuit V R t, Set.range c.val ⊆ Set.range c'.val ∧
@@ -300,7 +307,7 @@ theorem exists_extend_mul {κ : Type*} [Finite κ] (c : Circuit V R s)
     · exact c'.range_val_subset_range_val_snoc (.mul i j) (hS m' hm')
 
 /-- The product of the degree-one components of the two argument values of a multiplication
-gate, and `0` at a gate of another kind. -/
+gate, and $`0` at a gate of another kind. -/
 private def linProd (c : Circuit V R s) (k : Fin s) : MvPolynomial V R :=
   match c k with
   | .mul i j => homogeneousComponent 1 (c.val (Fin.castLT i (i.isLt.trans k.isLt))) *
@@ -343,9 +350,10 @@ private theorem homogeneousComponent_two_val_mem_span (c : Circuit V R s) (k : F
         (P.smul_mem _ (ih' i))
       simp only [linProd, hk, g, h]
 
-/-- **The quadratic parts of the values.** There are polynomials `u m` and `v m` for each
-nonscalar multiplication `m` of `c` such that the degree-two component of every value of `c` is a
-linear combination of the products of the degree-one components of `u m` and `v m`. -/
+/-- *The quadratic parts of the values.* There are polynomials $`u(m)` and $`v(m)` for each
+nonscalar multiplication $`m` of {lean}`c` such that the degree-two component of every value of
+{lean}`c` is a linear combination of the products of the degree-one components of $`u(m)` and
+$`v(m)`. -/
 theorem exists_homogeneousComponent_two_val_mem_span (c : Circuit V R s) :
     ∃ u v : {k // c.IsNonscalarMul k} → MvPolynomial V R, ∀ k,
       homogeneousComponent 2 (c.val k) ∈ Submodule.span R
@@ -361,11 +369,12 @@ theorem exists_homogeneousComponent_two_val_mem_span (c : Circuit V R s) :
 
 end Circuit
 
-/-- The *multiplicative complexity* of a family `f` of polynomials: the least number of nonscalar
-multiplications of a circuit having every `f i` among its values. This is Ostrowski's measure,
-in which additions, constants and multiplications by constants are free, for circuits without
-divisions. It is attained for a finite family (`exists_nonscalarCount_eq_mulComplexity`); a
-family with infinitely many distinct members has no such circuit, and the junk value `0`. -/
+/-- The _multiplicative complexity_ of a family {lean}`f` of polynomials: the least number of
+nonscalar multiplications of a circuit having every $`f(i)` among its values. This is Ostrowski's
+measure, in which additions, constants and multiplications by constants are free, for circuits
+without divisions. It is attained for a finite family
+({forward}`exists_nonscalarCount_eq_mulComplexity`); a family with infinitely many distinct members
+has no such circuit, and the junk value $`0`. -/
 def mulComplexity {ι : Type*} (f : ι → MvPolynomial V R) : ℕ :=
   sInf {L | ∃ s, ∃ c : Circuit V R s, (∀ i, ∃ k, c.val k = f i) ∧ c.nonscalarCount = L}
 
@@ -387,8 +396,8 @@ theorem exists_nonscalarCount_eq_mulComplexity [Finite ι] (f : ι → MvPolynom
   exact Nat.sInf_mem (s := {L | ∃ s, ∃ c : Circuit V R s, (∀ i, ∃ k, c.val k = f i) ∧
     c.nonscalarCount = L}) ⟨_, s, c, hc, rfl⟩
 
-/-- A finite family has multiplicative complexity at most `L` exactly when some circuit with at
-most `L` nonscalar multiplications has all of its members among its values. -/
+/-- A finite family has multiplicative complexity at most {lean}`L` exactly when some circuit with
+at most {lean}`L` nonscalar multiplications has all of its members among its values. -/
 theorem mulComplexity_le_iff [Finite ι] {L : ℕ} :
     mulComplexity f ≤ L ↔
       ∃ s, ∃ c : Circuit V R s, (∀ i, ∃ k, c.val k = f i) ∧ c.nonscalarCount ≤ L := by
@@ -402,18 +411,20 @@ section bilinearForms
 
 variable {a b c : ℕ}
 
-/-- The bilinear forms of an array `T : Fin a → Fin b → Fin c → R`: for each `l`, the polynomial
-`∑ i, ∑ j, T i j l x_i y_j` in the variables `x_i = X (inl i)` and `y_j = X (inr j)`. -/
+/-- The bilinear forms of an array {lean}`T : Fin a → Fin b → Fin c → R`: for each {lean}`l`, the
+polynomial $`\sum_i \sum_j T(i, j, l)\, x_i y_j` in the variables $`x_i = X(\operatorname{inl}(i))`
+and $`y_j = X(\operatorname{inr}(j))`. -/
 def bilinearForms (T : Fin a → Fin b → Fin c → R) (l : Fin c) :
     MvPolynomial (Fin a ⊕ Fin b) R :=
   ∑ i, ∑ j, C (T i j l) * X (.inl i) * X (.inr j)
 
-/-- The `l`-th bilinear form of `T` as a sum of monomials `T i j l x_i y_j`. -/
+/-- The {lean}`l`-th bilinear form of {lean}`T` as a sum of monomials $`T i j l x_i y_j`. -/
 theorem bilinearForms_apply (T : Fin a → Fin b → Fin c → R) (l : Fin c) :
     bilinearForms T l = ∑ i, ∑ j, C (T i j l) * X (.inl i) * X (.inr j) :=
   (rfl)
 
-/-- The coefficient of `x_i y_j` in the `l`-th bilinear form of `T` is `T i j l`. -/
+/-- The coefficient of $`x_i y_j` in the {lean}`l`-th bilinear form of {lean}`T` is {lean}`T i j l`.
+-/
 @[simp]
 theorem coeff_bilinearForms (T : Fin a → Fin b → Fin c → R) (l : Fin c) (i : Fin a)
     (j : Fin b) :
@@ -430,10 +441,10 @@ theorem isHomogeneous_bilinearForms (T : Fin a → Fin b → Fin c → R) (l : F
   IsHomogeneous.sum _ _ _ fun _ _ ↦ IsHomogeneous.sum _ _ _ fun _ _ ↦
     ((isHomogeneous_C_mul_X _ _).mul (isHomogeneous_X _ _))
 
-/-- **Bilinear forms from nonscalar multiplications.** If a circuit has every bilinear form of
-`T` among its values, then `T` is a sum of `2 L` products of a vector indexed by `Fin a`, one
-indexed by `Fin b` and one indexed by `Fin c`, where `L` is the number of nonscalar
-multiplications of the circuit. -/
+/-- *Bilinear forms from nonscalar multiplications.* If a circuit has every bilinear form of
+{lean}`T` among its values, then {lean}`T` is a sum of $`2 L` products of a vector indexed by
+{lean}`Fin a`, one indexed by {lean}`Fin b` and one indexed by {lean}`Fin c`, where $`L` is the
+number of nonscalar multiplications of the circuit. -/
 theorem Circuit.exists_eq_sum_of_val_eq_bilinearForms {T : Fin a → Fin b → Fin c → R} {s : ℕ}
     (γ : Circuit (Fin a ⊕ Fin b) R s) (hγ : ∀ l, ∃ k, γ.val k = bilinearForms T l) :
     ∃ (A₀ : Matrix (Fin a) (Fin (2 * γ.nonscalarCount)) R)
@@ -470,9 +481,9 @@ theorem Circuit.exists_eq_sum_of_val_eq_bilinearForms {T : Fin a → Fin b → F
   simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, x, y]
   ring
 
-/-- The bilinear forms of `T = ∑ m, A₀ i m * A₁ j m * A₂ l m` are the combinations, with the
-coefficients `A₂ l m`, of the products of the linear forms `∑ i, A₀ i m x_i` and
-`∑ j, A₁ j m y_j`. -/
+/-- The bilinear forms of $`T = \sum_m A_0(i, m)\, A_1(j, m)\, A_2(l, m)` are the combinations, with
+the coefficients $`A_2 l m`, of the products of the linear forms $`\sum_i A_0(i, m)\, x_i` and
+$`\sum_j A_1(j, m)\, y_j`. -/
 theorem bilinearForms_eq_sum_smul_mul {T : Fin a → Fin b → Fin c → R} {r : ℕ}
     {A₀ : Matrix (Fin a) (Fin r) R} {A₁ : Matrix (Fin b) (Fin r) R} {A₂ : Matrix (Fin c) (Fin r) R}
     (h : ∀ i j l, T i j l = ∑ m, A₀ i m * A₁ j m * A₂ l m) (l : Fin c) :
@@ -487,10 +498,11 @@ theorem bilinearForms_eq_sum_smul_mul {T : Fin a → Fin b → Fin c → R} {r :
     fun j _ ↦ ?_
   ring
 
-/-- **Multiplicative complexity and decompositions.** If `T` is a sum of `r` products
-`T i j l = ∑ m, A₀ i m * A₁ j m * A₂ l m`, then its bilinear forms are computed with at most `r`
-nonscalar multiplications: the products of the linear forms `∑ i, A₀ i m x_i` and
-`∑ j, A₁ j m y_j`, combined linearly with the coefficients `A₂ l m`. -/
+/-- *Multiplicative complexity and decompositions.* If {lean}`T` is a sum of {lean}`r` products
+$`T(i, j, l) = \sum_m A_0(i, m)\, A_1(j, m)\, A_2(l, m)`, then its bilinear forms are computed with
+at most {lean}`r` nonscalar multiplications: the products of the linear forms
+$`\sum_i A_0(i, m)\, x_i` and $`\sum_j A_1(j, m)\, y_j`, combined linearly with the coefficients
+$`A_2 l m`. -/
 theorem mulComplexity_bilinearForms_le {T : Fin a → Fin b → Fin c → R} {r : ℕ}
     {A₀ : Matrix (Fin a) (Fin r) R} {A₁ : Matrix (Fin b) (Fin r) R} {A₂ : Matrix (Fin c) (Fin r) R}
     (h : ∀ i j l, T i j l = ∑ m, A₀ i m * A₁ j m * A₂ l m) :
@@ -521,9 +533,9 @@ theorem mulComplexity_bilinearForms_le {T : Fin a → Fin b → Fin c → R} {r 
   rw [Nat.card_fin] at n₂
   omega
 
-/-- **Rank and multiplicative complexity.** An array `T` is a sum of `2 L` products of a vector
-indexed by `Fin a`, one indexed by `Fin b` and one indexed by `Fin c`, where `L` is the
-multiplicative complexity of its bilinear forms. -/
+/-- *Rank and multiplicative complexity.* An array {lean}`T` is a sum of $`2 L` products of a vector
+indexed by {lean}`Fin a`, one indexed by {lean}`Fin b` and one indexed by {lean}`Fin c`, where $`L`
+is the multiplicative complexity of its bilinear forms. -/
 theorem exists_eq_sum_two_mul_mulComplexity (T : Fin a → Fin b → Fin c → R) :
     ∃ (A₀ : Matrix (Fin a) (Fin (2 * mulComplexity (bilinearForms T))) R)
       (A₁ : Matrix (Fin b) (Fin (2 * mulComplexity (bilinearForms T))) R)

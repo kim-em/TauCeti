@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Reconstruction.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexDeletion
 
+set_option doc.verso true
+
 /-!
 # Hypomorphic graphs have the same connectedness
 

@@ -11,39 +11,48 @@ public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.NodalDomain
 import TauCeti.Combinatorics.SimpleGraph.PathGraph.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplacian spectrum of the path
 
-The Laplacian of the path `Pₙ = pathGraph n` has the `n` simple eigenvalues `2 - 2 cos (π j / n)`,
-`j = 0, …, n - 1` (Brouwer–Haemers, *Spectra of Graphs*, §1.4.4, p. 9).
+The Laplacian of the path $`P_n = \operatorname{pathGraph}(n)` has the $`n` simple eigenvalues
+$`2 - 2 \cos (\pi j / n)`, $`j = 0, \ldots, n - 1` (Brouwer–Haemers, _Spectra of Graphs_, §1.4.4, p.
+9).
 
-For `j < n` the vector `x ↦ cos (π j (2x + 1) / (2n))` is an eigenvector of
-`(pathGraph n).lapMatrix ℝ` with eigenvalue `2 - 2 cos (π j / n)`. At an interior vertex this is
-the product formula `cos (a - b) + cos (a + b) = 2 cos a cos b`. At the two ends the same
-identity applies to the vector extended by reflection, since its values at `-1` and `0` agree, and
-so do its values at `n - 1` and `n`. These `n` eigenvalues are distinct, because `cos` is injective
-on `[0, π]`. A multiset without repetitions whose elements are all roots of the characteristic
-polynomial, and which has as many elements as the vertex count, is the whole Laplacian spectrum.
+For $`j < n` the vector $`x \mapsto \cos (\pi j (2x + 1) / (2n))` is an eigenvector of
+{forward_lean (ns := SimpleGraph)}`(pathGraph n).lapMatrix ℝ` with eigenvalue
+$`2 - 2 \cos (\pi j / n)`. At an interior vertex this is the product formula
+$`\cos (a - b) + \cos (a + b) = 2 \cos a \cos b`. At the two ends the same identity applies to the
+vector extended by reflection, since its values at $`-1` and $`0` agree, and so do its values at
+$`n - 1` and $`n`. These $`n` eigenvalues are distinct, because $`\cos` is injective on $`[0, \pi]`.
+A multiset without repetitions whose elements are all roots of the characteristic polynomial, and
+which has as many elements as the vertex count, is the whole Laplacian spectrum.
 
 ## Main results
 
-- `TauCeti.pathCosVec` : the `j`-th cosine vector of `pathGraph n`.
-- `SimpleGraph.lapMatrix_pathGraph_mulVec_pathCosVec` : the cosine vectors are eigenvectors.
-- `SimpleGraph.lapSpectrum_pathGraph` : `L(Pₙ)` has spectrum `{2 - 2 cos (π j / n) | j < n}`.
-- `SimpleGraph.algebraicConnectivity_pathGraph` : `a(Pₙ) = 2 - 2 cos (π / n)` for `n ≥ 2`.
-- `SimpleGraph.card_filter_lapEigenvalues_pathGraph_lt` : exactly `j` Laplacian eigenvalues of
-  `Pₙ` lie below `2 - 2 cos (π j / n)`, for `j < n`.
-- `SimpleGraph.ncard_isWeakNodalDomain_pathCosVec_one` : for `n ≥ 2`, the Fiedler vector
-  `pathCosVec n 1` has exactly two weak nodal domains, attaining the Davies–Leydold–Stadler weak
-  nodal domain bound `#{i | νᵢ < a(Pₙ)} + 1 = 2`.
+- {forward}`TauCeti.pathCosVec` : the $`j`-th cosine vector of
+  {forward_lean (ns := SimpleGraph)}`pathGraph n`.
+- {forward}`SimpleGraph.lapMatrix_pathGraph_mulVec_pathCosVec` : the cosine vectors are
+  eigenvectors.
+- {forward}`SimpleGraph.lapSpectrum_pathGraph` : $`L(P_n)` has spectrum
+  $`\{2 - 2 \cos (\pi j / n) \mid j < n\}`.
+- {forward}`SimpleGraph.algebraicConnectivity_pathGraph` : $`a(P_n) = 2 - 2 \cos (\pi / n)` for
+  $`n \ge 2`.
+- {forward}`SimpleGraph.card_filter_lapEigenvalues_pathGraph_lt` : exactly $`j` Laplacian
+  eigenvalues of $`P_n` lie below $`2 - 2 \cos (\pi j / n)`, for $`j < n`.
+- {forward}`SimpleGraph.ncard_isWeakNodalDomain_pathCosVec_one` : for $`n \ge 2`, the Fiedler vector
+  {forward_lean (ns := TauCeti)}`pathCosVec n 1` has exactly two weak nodal domains, attaining the
+  Davies–Leydold–Stadler weak nodal domain bound $`\#\{i \mid \nu_i < a(P_n)\} + 1 = 2`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.4.4.
-* E. B. Davies, J. Leydold and P. F. Stadler, *Discrete nodal domain theorems*, Linear Algebra
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.4.4.
+* E. B. Davies, J. Leydold and P. F. Stadler, _Discrete nodal domain theorems_, Linear Algebra
   Appl. 336 (2001), 51–60, Definition 1, Theorem 2 (the weak part) and §4.
-* M. Fiedler, *Algebraic connectivity of graphs*, Czechoslovak Math. J. 23 (1973), 298–305.
+* M. Fiedler, _Algebraic connectivity of graphs_, Czechoslovak Math. J. 23 (1973), 298–305.
 * M. Fiedler, *A property of eigenvectors of nonnegative symmetric matrices and its application to
   graph theory*, Czechoslovak Math. J. 25 (1975), 619–633.
 -/
@@ -54,18 +63,19 @@ open Finset Matrix Real
 
 namespace TauCeti
 
-/-- The `j`-th cosine vector of the path on `n` vertices, `x ↦ cos (π j (2x + 1) / (2n))`. -/
+/-- The {lean}`j`-th cosine vector of the path on {lean}`n` vertices,
+$`x \mapsto \cos (\pi j (2x + 1) / (2n))`. -/
 noncomputable def pathCosVec (n j : ℕ) (x : Fin n) : ℝ :=
   cos (π * j / (2 * n) * (2 * x + 1))
 
-/-- Evaluation of `pathCosVec n j` at vertex `x`. -/
+/-- Evaluation of {lean}`pathCosVec n j` at vertex {lean}`x`. -/
 @[simp]
 theorem pathCosVec_apply (n j : ℕ) (x : Fin n) :
     pathCosVec n j x = cos (π * j / (2 * n) * (2 * x + 1)) := by
   rfl
 
-/-- For `j < n`, the cosine vector `pathCosVec n j` is nonzero: its value at vertex `0` is
-`cos (π j / (2n)) > 0`. -/
+/-- For $`j < n`, the cosine vector {lean}`pathCosVec n j` is nonzero: its value at vertex $`0` is
+$`\cos (\pi j / (2n)) > 0`. -/
 theorem pathCosVec_ne_zero {n j : ℕ} (hj : j < n) : pathCosVec n j ≠ 0 := by
   intro h
   have h0 := congrFun h ⟨0, Nat.zero_lt_of_lt hj⟩
@@ -108,9 +118,9 @@ private lemma cos_reflect_right {n : ℕ} (hn : (n : ℝ) ≠ 0) (j : ℕ) :
   simp only [e1, e2, cos_add, cos_sub, sin_nat_mul_pi]
   ring
 
-/-- **The cosine vectors are eigenvectors of the Laplacian of the path**: for every `j`, the
-vector `pathCosVec n j` satisfies `L(Pₙ) v = (2 - 2 cos (π j / n)) v`; it is nonzero for `j < n`
-(`TauCeti.pathCosVec_ne_zero`). -/
+/-- *The cosine vectors are eigenvectors of the Laplacian of the path*: for every {lean}`j`, the
+vector {lean}`pathCosVec n j` satisfies $`L(P_n) v = (2 - 2 \cos (\pi j / n)) v`; it is nonzero for
+$`j < n` ({name}`TauCeti.pathCosVec_ne_zero`). -/
 theorem lapMatrix_pathGraph_mulVec_pathCosVec (n j : ℕ) :
     (pathGraph n).lapMatrix ℝ *ᵥ pathCosVec n j =
       (2 - 2 * cos (π * j / n)) • pathCosVec n j := by
@@ -152,8 +162,8 @@ theorem lapMatrix_pathGraph_mulVec_pathCosVec (n j : ℕ) :
     rw [hx0]
     linarith
 
-/-- The path Laplacian values `2 - 2 cos (π j / n)` are strictly increasing in `j < n`, since
-`cos` is strictly antitone on `[0, π]`. -/
+/-- The path Laplacian values $`2 - 2 \cos (\pi j / n)` are strictly increasing in $`j < n`, since
+{name}`cos` is strictly antitone on $`[0, \pi]`. -/
 private lemma strictMonoOn_lapPathValue {n : ℕ} :
     StrictMonoOn (fun j : ℕ => 2 - 2 * cos (π * j / n)) (Set.Iio n) := by
   intro a ha b hb hab
@@ -171,8 +181,8 @@ private lemma strictMonoOn_lapPathValue {n : ℕ} :
   have hcos := Real.strictAntiOn_cos (hI a ha) (hI b hb) hangle
   linarith
 
-/-- **The Laplacian spectrum of the path** (Brouwer–Haemers, §1.4.4): `L(Pₙ)` has the `n`
-simple eigenvalues `2 - 2 cos (π j / n)` for `j = 0, …, n - 1`. -/
+/-- *The Laplacian spectrum of the path* (Brouwer–Haemers, §1.4.4): $`L(P_n)` has the {lean}`n`
+simple eigenvalues $`2 - 2 \cos (\pi j / n)` for $`j = 0, \ldots, n - 1`. -/
 theorem lapSpectrum_pathGraph (n : ℕ) :
     (pathGraph n).lapSpectrum =
       (Multiset.range n).map fun j : ℕ ↦ 2 - 2 * cos (π * j / n) := by
@@ -216,8 +226,8 @@ private lemma pathCosVec_one_angle_lt_pi {n : ℕ} (x : Fin n) :
   push_cast at h
   linarith [h]
 
-/-- Comparing the Fiedler angle `π (2x+1) / (2n)` with `π / 2` is comparing
-`2x + 1` with `n`: the one comparison behind the four sign lemmas below. -/
+/-- Comparing the Fiedler angle $`\pi (2x+1) / (2n)` with $`\pi / 2` is comparing
+$`2x + 1` with {lean}`n`: the one comparison behind the four sign lemmas below. -/
 private lemma pathCosVec_one_angle_le_pi_div_two_iff {n : ℕ} (x : Fin n) :
     π * (2 * (x : ℕ) + 1) / (2 * n) ≤ π / 2 ↔ 2 * (x : ℕ) + 1 ≤ n := by
   have hn : (0 : ℝ) < n := by exact_mod_cast Nat.zero_lt_of_lt x.isLt
@@ -327,11 +337,12 @@ private lemma isWeakNodalDomain_pathCosVec_one_nonpos {n : ℕ} (hn : 0 < n) :
     · -- At `n = 1` the segment is the whole vertex set.
       omega
 
-/-- **The weak nodal domains of the Fiedler vector of the path**: for `n ≥ 1`, the weak nodal
-domains of `pathCosVec n 1` are exactly the initial segment `{x | 2x + 1 ≤ n}`, where the
-vector is nonnegative, and the final segment `{x | n ≤ 2x + 1}`, where it is nonpositive. At
-odd `n` the middle vertex, where the vector vanishes, lies in both; at `n = 1` the two segments
-coincide with the whole vertex set, the unique weak nodal domain. -/
+/-- *The weak nodal domains of the Fiedler vector of the path*: for $`n \ge 1`, the weak nodal
+domains of {lean}`pathCosVec n 1` are exactly the initial segment
+{lean}`{x : Fin n | 2 * (x : ℕ) + 1 ≤ n}`, where the vector is nonnegative, and the final segment
+{lean}`{x : Fin n | n ≤ 2 * (x : ℕ) + 1}`, where it is nonpositive. At odd {lean}`n` the middle
+vertex, where the vector vanishes, lies in both; at $`n = 1` the two segments coincide with the
+whole vertex set, the unique weak nodal domain. -/
 theorem isWeakNodalDomain_pathCosVec_one {n : ℕ} (hn : 0 < n) (D : Set (Fin n)) :
     IsWeakNodalDomain (pathGraph n) (pathCosVec n 1) D ↔
       D = {x : Fin n | 2 * (x : ℕ) + 1 ≤ n} ∨ D = {x : Fin n | n ≤ 2 * (x : ℕ) + 1} := by
@@ -370,8 +381,8 @@ theorem isWeakNodalDomain_pathCosVec_one {n : ℕ} (hn : 0 < n) (D : Set (Fin n)
     · exact isWeakNodalDomain_pathCosVec_one_nonneg hn
     · exact isWeakNodalDomain_pathCosVec_one_nonpos hn
 
-/-- **The Fiedler vector of the path has exactly two weak nodal domains**: the path example of
-Davies, Leydold and Stadler (§4) at `k = 2`, where the eigenvector of the second smallest
+/-- *The Fiedler vector of the path has exactly two weak nodal domains*: the path example of
+Davies, Leydold and Stadler (§4) at $`k = 2`, where the eigenvector of the second smallest
 eigenvalue attains the weak nodal domain bound. -/
 theorem ncard_isWeakNodalDomain_pathCosVec_one {n : ℕ} (hn : 2 ≤ n) :
     {D | IsWeakNodalDomain (pathGraph n) (pathCosVec n 1) D}.ncard = 2 := by
@@ -390,8 +401,8 @@ theorem ncard_isWeakNodalDomain_pathCosVec_one {n : ℕ} (hn : 2 ≤ n) :
   simp only [Set.mem_ofPred_eq] at h0
   omega
 
-/-- The indices whose path Laplacian value lies strictly below the value at index `j` are
-exactly `0, …, j - 1`. -/
+/-- The indices whose path Laplacian value lies strictly below the value at index {lean}`j` are
+exactly $`0, \ldots, j - 1`. -/
 private lemma filter_range_lapPathValue_lt {n j : ℕ} (hj : j < n) :
     (Multiset.range n).filter
         ((· < 2 - 2 * cos (π * j / n)) ∘ fun k : ℕ ↦ 2 - 2 * cos (π * k / n)) =
@@ -410,8 +421,8 @@ private lemma filter_range_lapPathValue_lt {n j : ℕ} (hj : j < n) :
     exact ⟨hk.trans hj,
       (strictMonoOn_lapPathValue.lt_iff_lt (Set.mem_Iio.2 (hk.trans hj)) (Set.mem_Iio.2 hj)).2 hk⟩
 
-/-- Exactly `j` Laplacian eigenvalues of `Pₙ` lie strictly below `2 - 2 cos (π j / n)`,
-the `(j+1)`-th smallest eigenvalue `ν_{n-j}`, for every `j < n`. -/
+/-- Exactly {lean}`j` Laplacian eigenvalues of $`P_n` lie strictly below $`2 - 2 \cos (\pi j / n)`,
+the $`(j+1)`-th smallest eigenvalue $`\nu_{n-j}`, for every $`j < n`. -/
 theorem card_filter_lapEigenvalues_pathGraph_lt {n j : ℕ} (hj : j < n) :
     #{i | (pathGraph n).lapEigenvalues i < 2 - 2 * cos (π * j / n)} = j := by
   calc #{i | (pathGraph n).lapEigenvalues i < 2 - 2 * cos (π * j / n)}
@@ -424,8 +435,8 @@ theorem card_filter_lapEigenvalues_pathGraph_lt {n j : ℕ} (hj : j < n) :
         rw [Multiset.filter_map, filter_range_lapPathValue_lt hj, Multiset.card_map,
           Multiset.card_range]
 
-/-- **The sorted Laplacian eigenvalues of the path**: at index `n - 1 - j` sits
-`2 - 2 cos (π j / n)`, the `(j+1)`-th smallest eigenvalue. -/
+/-- *The sorted Laplacian eigenvalues of the path*: at index $`n - 1 - j` sits
+$`2 - 2 \cos (\pi j / n)`, the $`(j+1)`-th smallest eigenvalue. -/
 theorem lapEigenvalues_pathGraph {n j : ℕ} (hj : j < n) :
     (pathGraph n).lapEigenvalues ⟨n - 1 - j, by rw [Fintype.card_fin]; omega⟩ =
       2 - 2 * cos (π * j / n) := by
@@ -436,9 +447,9 @@ theorem lapEigenvalues_pathGraph {n j : ℕ} (hj : j < n) :
     (card_filter_lapEigenvalues_pathGraph_lt hj) (by rwa [Fintype.card_fin])
   simpa [Fintype.card_fin] using h
 
-/-- **The algebraic connectivity of the path** (Fiedler): for `n ≥ 2`,
-`a(Pₙ) = 2 - 2 cos (π / n)`, the second smallest Laplacian eigenvalue. The case `n = 3` gives
-`a(P₃) = 1`. -/
+/-- *The algebraic connectivity of the path* (Fiedler): for $`n \ge 2`,
+$`a(P_n) = 2 - 2 \cos (\pi / n)`, the second smallest Laplacian eigenvalue. The case $`n = 3` gives
+$`a(P_3) = 1`. -/
 theorem algebraicConnectivity_pathGraph {n : ℕ} (hn : 2 ≤ n) :
     (pathGraph n).algebraicConnectivity = 2 - 2 * cos (π / n) := by
   refine (pathGraph n).algebraicConnectivity_eq_of_mem_lapSpectrum_of_card_filter_lt_eq_one
@@ -447,16 +458,16 @@ theorem algebraicConnectivity_pathGraph {n : ℕ} (hn : 2 ≤ n) :
     exact Multiset.mem_map.2 ⟨1, Multiset.mem_range.2 (by omega), by simp⟩
   · simpa using card_filter_lapEigenvalues_pathGraph_lt (j := 1) (by omega)
 
-/-- Exactly one Laplacian eigenvalue of `Pₙ` lies strictly below its algebraic connectivity,
-so the two weak nodal domains of `pathCosVec n 1` attain the Davies–Leydold–Stadler bound
-`#{i | νᵢ < a(Pₙ)} + 1 = 2` (Theorem 2, the weak part). -/
+/-- Exactly one Laplacian eigenvalue of $`P_n` lies strictly below its algebraic connectivity,
+so the two weak nodal domains of {lean}`pathCosVec n 1` attain the Davies–Leydold–Stadler bound
+$`\#\{i \mid \nu_i < a(P_n)\} + 1 = 2` (Theorem 2, the weak part). -/
 theorem card_filter_lapEigenvalues_lt_algebraicConnectivity_pathGraph {n : ℕ} (hn : 2 ≤ n) :
     #{i | (pathGraph n).lapEigenvalues i < (pathGraph n).algebraicConnectivity} = 1 := by
   rw [algebraicConnectivity_pathGraph hn]
   simpa using card_filter_lapEigenvalues_pathGraph_lt (j := 1) (by omega)
 
-/-- **The Fiedler vector of the path**: `pathCosVec n 1` satisfies `L(Pₙ) ψ = a(Pₙ) ψ`;
-for `n ≥ 2` it is nonzero, hence an eigenvector (the Fiedler vector). -/
+/-- *The Fiedler vector of the path*: {lean}`pathCosVec n 1` satisfies $`L(P_n) \psi = a(P_n) \psi`;
+for $`n \ge 2` it is nonzero, hence an eigenvector (the Fiedler vector). -/
 theorem lapMatrix_pathGraph_mulVec_pathCosVec_one {n : ℕ} :
     (pathGraph n).lapMatrix ℝ *ᵥ pathCosVec n 1 =
       (pathGraph n).algebraicConnectivity • pathCosVec n 1 := by

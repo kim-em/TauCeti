@@ -11,41 +11,46 @@ public import TauCeti.Combinatorics.SimpleGraph.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Interval.Finset.Fin
 import TauCeti.Combinatorics.SetFamily.Shatter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order property, half-graphs and neighbourhood traces
 
-A graph `G` has the `k`-order property when there are vertices `a 0, ..., a (k - 1)` and
-`b 0, ..., b (k - 1)`, not necessarily distinct, with `a i ~ b j` and `¬ a j ~ b i` whenever
-`i < j`. The half-graph of size `k` has this pattern on `2 k` distinct vertices. For a graph
-without the `k`-order property, the neighbourhood traces `SimpleGraph.neighborTraces G A` on a
-finite set `A` form a family of VC dimension less than `k`. The Sauer-Shelah lemma then bounds the
-number of traces by a polynomial in `#A`.
+A graph $`G` has the $`k`-order property when there are vertices $`a(0), \ldots, a(k - 1)` and
+$`b(0), \ldots, b(k - 1)`, not necessarily distinct, with $`a(i) \sim b(j)` and
+$`\neg\, a(j) \sim b(i)` whenever $`i < j`. The half-graph of size $`k` has this pattern on $`2 k`
+distinct vertices. For a graph without the $`k`-order property, the neighbourhood traces
+{forward_lean}`SimpleGraph.neighborTraces G A` on a finite set $`A` form a family of VC dimension
+less than $`k`. The Sauer-Shelah lemma then bounds the number of traces by a polynomial in $`\#A`.
 
 ## Main definitions
 
-* `SimpleGraph.HasOrderProperty G k`: `G` has the `k`-order property.
-* `TauCeti.halfGraph k`: the half-graph on `Fin k ⊕ Fin k`, where `inl i ~ inr j` exactly
-  when `i < j`.
+* {forward_lean}`SimpleGraph.HasOrderProperty G k`: $`G` has the $`k`-order property.
+* {forward_lean}`TauCeti.halfGraph k`: the half-graph on {forward_lean}`Fin k ⊕ Fin k`, where
+  $`\operatorname{inl}(i) \sim \operatorname{inr}(j)` exactly when $`i < j`.
 
 ## Main statements
 
-* `SimpleGraph.hasOrderProperty_one`, `SimpleGraph.hasOrderProperty_two`: a graph has the
-  `1`-order property exactly when it has a vertex, and the `2`-order property exactly when it has
-  an edge.
-* `SimpleGraph.HasOrderProperty.anti`: the `l`-order property implies the `k`-order property for
-  `k ≤ l`.
-* `SimpleGraph.HasOrderProperty.map`, `SimpleGraph.HasOrderProperty.of_induce`: the order property
-  passes from a graph to a graph that it embeds into, so from an induced subgraph to the graph.
-* `TauCeti.hasOrderProperty_halfGraph`: the half-graph of size `k` has the `k`-order property.
-* `SimpleGraph.HasOrderProperty.of_shatters`: a set `s` shattered by the neighbourhood traces gives
-  the `#s`-order property.
-* `SimpleGraph.card_neighborTraces_le`: without the `k`-order property, a finite set `A` has at
-  most `∑ i < k, (#A).choose i` neighbourhood traces.
+* {forward}`SimpleGraph.hasOrderProperty_one`, {forward}`SimpleGraph.hasOrderProperty_two`: a graph
+  has the $`1`-order property exactly when it has a vertex, and the $`2`-order property exactly when
+  it has an edge.
+* {forward}`SimpleGraph.HasOrderProperty.anti`: the $`l`-order property implies the $`k`-order
+  property for $`k \le l`.
+* {forward}`SimpleGraph.HasOrderProperty.map`, {forward}`SimpleGraph.HasOrderProperty.of_induce`:
+  the order property passes from a graph to a graph that it embeds into, so from an induced subgraph
+  to the graph.
+* {forward}`TauCeti.hasOrderProperty_halfGraph`: the half-graph of size $`k` has the $`k`-order
+  property.
+* {forward}`SimpleGraph.HasOrderProperty.of_shatters`: a set $`s` shattered by the neighbourhood
+  traces gives the $`\#s`-order property.
+* {forward}`SimpleGraph.card_neighborTraces_le`: without the $`k`-order property, a finite set $`A`
+  has at most $`\sum_{i < k} \binom{\#A}{i}` neighbourhood traces.
 
 ## References
 
-* M. Malliaris and S. Shelah, *Regularity lemmas for stable graphs*, Trans. Amer. Math. Soc. 366
+* M. Malliaris and S. Shelah, _Regularity lemmas for stable graphs_, Trans. Amer. Math. Soc. 366
   (2014), no. 3, 1551-1585: Definition 2.3 (the order property) and Claim 2.6 (the trace bound).
 -/
 
@@ -57,30 +62,31 @@ namespace SimpleGraph
 
 variable {V W : Type*} (G : SimpleGraph V) {G' : SimpleGraph W} {k l : ℕ}
 
-/-- A graph has the `k`-order property when there are `a b : Fin k → V` with `a i ~ b j` and
-`¬ a j ~ b i` whenever `i < j`. The vertices need not be distinct. -/
+/-- A graph has the {lean}`k`-order property when there are $`a, b` of type {lean}`Fin k → V` with
+$`a(i) \sim b(j)` and $`\neg\, a(j) \sim b(i)` whenever $`i < j`. The vertices need not be distinct.
+-/
 def HasOrderProperty (k : ℕ) : Prop :=
   ∃ a b : Fin k → V, ∀ i j, i < j → G.Adj (a i) (b j) ∧ ¬ G.Adj (a j) (b i)
 
-/-- The defining property of `SimpleGraph.HasOrderProperty`. -/
+/-- The defining property of {name}`SimpleGraph.HasOrderProperty`. -/
 theorem hasOrderProperty_iff : G.HasOrderProperty k ↔
     ∃ a b : Fin k → V, ∀ i j, i < j → G.Adj (a i) (b j) ∧ ¬ G.Adj (a j) (b i) :=
   Iff.rfl
 
-/-- Every graph has the `0`-order property, with the empty families of vertices. -/
+/-- Every graph has the $`0`-order property, with the empty families of vertices. -/
 @[simp]
 theorem hasOrderProperty_zero : G.HasOrderProperty 0 :=
   ⟨Fin.elim0, Fin.elim0, fun i ↦ i.elim0⟩
 
-/-- A graph has the `1`-order property exactly when it has a vertex: the condition on `i < j` is
-vacuous for `Fin 1`. -/
+/-- A graph has the $`1`-order property exactly when it has a vertex: the condition on $`i < j` is
+vacuous for {lean}`Fin 1`. -/
 @[simp]
 theorem hasOrderProperty_one : G.HasOrderProperty 1 ↔ Nonempty V :=
   ⟨fun ⟨a, _, _⟩ ↦ ⟨a 0⟩, fun ⟨v⟩ ↦
     ⟨fun _ ↦ v, fun _ ↦ v, fun i j hij ↦ (hij.ne (Subsingleton.elim i j)).elim⟩⟩
 
-/-- A graph has the `2`-order property exactly when it has an edge `u ~ v`: take `a 0 = u`,
-`b 1 = v` and `a 1 = b 0 = u`. -/
+/-- A graph has the $`2`-order property exactly when it has an edge $`u \sim v`: take $`a(0) = u`,
+$`b(1) = v` and $`a(1) = b(0) = u`. -/
 @[simp]
 theorem hasOrderProperty_two : G.HasOrderProperty 2 ↔ G ≠ ⊥ := by
   refine ⟨?_, fun hG ↦ ?_⟩
@@ -92,14 +98,15 @@ theorem hasOrderProperty_two : G.HasOrderProperty 2 ↔ G ≠ ⊥ := by
 
 variable {G}
 
-/-- The order property is antitone in `k`. -/
+/-- The order property is antitone in {lean}`k`. -/
 theorem HasOrderProperty.anti (h : G.HasOrderProperty l) (hkl : k ≤ l) : G.HasOrderProperty k := by
   -- Restrict the witnesses along `Fin.castLE`, which is strictly monotone.
   obtain ⟨a, b, hab⟩ := h
   exact ⟨fun i ↦ a (Fin.castLE hkl i), fun j ↦ b (Fin.castLE hkl j),
     fun i j hij ↦ hab _ _ ((Fin.castLE_lt_castLE_iff hkl).2 hij)⟩
 
-/-- If the pullback of `G'` along any map `f` has the `k`-order property, then so has `G'`. -/
+/-- If the pullback of {lean}`G'` along any map {lean}`f` has the {lean}`k`-order property, then so
+has {lean}`G'`. -/
 theorem HasOrderProperty.of_comap {f : V → W} (h : (G'.comap f).HasOrderProperty k) :
     G'.HasOrderProperty k := by
   obtain ⟨a, b, hab⟩ := h
@@ -111,14 +118,14 @@ theorem HasOrderProperty.map (f : G ↪g G') (h : G.HasOrderProperty k) :
     G'.HasOrderProperty k :=
   .of_comap (f := f) (by rwa [f.comap_eq])
 
-/-- If an induced subgraph has the `k`-order property, then so has the graph. -/
+/-- If an induced subgraph has the {lean}`k`-order property, then so has the graph. -/
 theorem HasOrderProperty.of_induce {s : Set V} (h : (G.induce s).HasOrderProperty k) :
     G.HasOrderProperty k :=
   h.map (Embedding.induce (G := G) s)
 
 /-! ### Neighbourhood traces -/
 
-/-- A set `s` shattered by the neighbourhood traces on a finite set gives the `#s`-order
+/-- A set {lean}`s` shattered by the neighbourhood traces on a finite set gives the {lean}`#s`-order
 property. -/
 theorem HasOrderProperty.of_shatters [DecidableEq V] {A s : Finset V}
     (hs : (G.neighborTraces A).Shatters s) :
@@ -142,8 +149,8 @@ theorem HasOrderProperty.of_shatters [DecidableEq V] {A s : Finset V}
   exact ⟨a, b, fun i j hij ↦ ⟨((hb j i).2 hij).symm,
     fun h ↦ lt_asymm hij ((hb i j).1 h.symm)⟩⟩
 
-/-- Without the `k`-order property, the neighbourhood traces on a finite set have VC dimension
-less than `k`. -/
+/-- Without the {lean}`k`-order property, the neighbourhood traces on a finite set have VC dimension
+less than {lean}`k`. -/
 theorem vcDim_neighborTraces_lt [DecidableEq V] (h : ¬ G.HasOrderProperty k) (A : Finset V) :
     (G.neighborTraces A).vcDim < k := by
   obtain _ | k := k
@@ -152,10 +159,10 @@ theorem vcDim_neighborTraces_lt [DecidableEq V] (h : ¬ G.HasOrderProperty k) (A
     by_contra! hks
     exact h ((HasOrderProperty.of_shatters hs).anti hks)
 
-/-- A sharpening of **Malliaris-Shelah, Claim 2.6.** Without the `k`-order property, a finite set
-`A` has at most `∑ i < k, (#A).choose i` neighbourhood traces. The published sum also includes
-the term at `i = k`. The vertices that realize the traces range over the whole vertex type, which
-need not be finite. -/
+/-- A sharpening of *Malliaris-Shelah, Claim 2.6.* Without the {lean}`k`-order property, a finite
+set {lean}`A` has at most {lean}`∑ i < k, (#A).choose i` neighbourhood traces. The published sum
+also includes the term at $`i = k`. The vertices that realize the traces range over the whole vertex
+type, which need not be finite. -/
 theorem card_neighborTraces_le (h : ¬ G.HasOrderProperty k) (A : Finset V) :
     #(G.neighborTraces A) ≤ ∑ i ∈ range k, (#A).choose i := by
   classical
@@ -174,38 +181,43 @@ open SimpleGraph
 
 variable {k : ℕ}
 
-/-- The half-graph of size `k` on `Fin k ⊕ Fin k`: `inl i ~ inr j` exactly when `i < j`, and no
-two vertices on the same side are adjacent. -/
+/-- The half-graph of size {lean}`k` on {lean}`Fin k ⊕ Fin k`:
+$`\operatorname{inl}(i) \sim \operatorname{inr}(j)` exactly when $`i < j`, and no two vertices on
+the same side are adjacent. -/
 def halfGraph (k : ℕ) : SimpleGraph (Fin k ⊕ Fin k) :=
   fromRel fun x y ↦ ∃ i j, x = .inl i ∧ y = .inr j ∧ i < j
 
-/-- Adjacency in the half-graph is decided by the order of `Fin k`. -/
+/-- Adjacency in the half-graph is decided by the order of {lean}`Fin k`. -/
 instance (k : ℕ) : DecidableRel (halfGraph k).Adj :=
   inferInstanceAs <| DecidableRel
     (fromRel fun x y : Fin k ⊕ Fin k ↦ ∃ i j, x = .inl i ∧ y = .inr j ∧ i < j).Adj
 
-/-- Across the two sides of the half-graph, `inl i ~ inr j` exactly when `i < j`. -/
+/-- Across the two sides of the half-graph, $`\operatorname{inl}(i) \sim \operatorname{inr}(j)`
+exactly when $`i < j`. -/
 @[simp, grind =]
 theorem halfGraph_adj_inl_inr {i j : Fin k} : (halfGraph k).Adj (.inl i) (.inr j) ↔ i < j := by
   simp [halfGraph, fromRel_adj]
 
-/-- Across the two sides of the half-graph, `inr j ~ inl i` exactly when `i < j`. -/
+/-- Across the two sides of the half-graph, $`\operatorname{inr}(j) \sim \operatorname{inl}(i)`
+exactly when $`i < j`. -/
 @[simp, grind =]
 theorem halfGraph_adj_inr_inl {i j : Fin k} : (halfGraph k).Adj (.inr j) (.inl i) ↔ i < j := by
   simp [halfGraph, fromRel_adj]
 
-/-- No two vertices `inl i` and `inl j` of the half-graph are adjacent. -/
+/-- No two vertices {lean}`(Sum.inl i : Fin k ⊕ Fin k)` and {lean}`(Sum.inl j : Fin k ⊕ Fin k)` of
+the half-graph are adjacent. -/
 @[simp, grind .]
 theorem not_halfGraph_adj_inl_inl {i j : Fin k} : ¬ (halfGraph k).Adj (.inl i) (.inl j) := by
   simp [halfGraph, fromRel_adj]
 
-/-- No two vertices `inr i` and `inr j` of the half-graph are adjacent. -/
+/-- No two vertices {lean}`(Sum.inr i : Fin k ⊕ Fin k)` and {lean}`(Sum.inr j : Fin k ⊕ Fin k)` of
+the half-graph are adjacent. -/
 @[simp, grind .]
 theorem not_halfGraph_adj_inr_inr {i j : Fin k} : ¬ (halfGraph k).Adj (.inr i) (.inr j) := by
   simp [halfGraph, fromRel_adj]
 
-/-- The half-graph of size `k` has the `k`-order property, with `a i = inl i` and
-`b j = inr j`. -/
+/-- The half-graph of size {lean}`k` has the {lean}`k`-order property, with
+$`a(i) = \operatorname{inl}(i)` and $`b(j) = \operatorname{inr}(j)`. -/
 theorem hasOrderProperty_halfGraph (k : ℕ) : (halfGraph k).HasOrderProperty k :=
   ⟨Sum.inl, Sum.inr, fun _ _ hij ↦
     ⟨halfGraph_adj_inl_inr.2 hij, fun h ↦ lt_asymm hij (halfGraph_adj_inl_inr.1 h)⟩⟩

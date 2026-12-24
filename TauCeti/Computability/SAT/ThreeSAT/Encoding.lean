@@ -10,6 +10,8 @@ public import TauCeti.Computability.SAT.ThreeSAT.Variable
 public import TauCeti.Computability.TuringMachine.CountedTransducer.Computable
 public import TauCeti.Logic.Propositional.ThreeCNF
 
+set_option doc.verso true
+
 /-!
 # Streaming clause splitting on encoded formulas
 

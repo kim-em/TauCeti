@@ -8,22 +8,26 @@ module
 public import TauCeti.Computability.Hierarchy.One
 public import TauCeti.Computability.Hierarchy.Closure
 public import TauCeti.Computability.SingleOracle.Recursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The totality index set
 
-`totality Z` consists of the indices of oracle programs defined on every natural input relative
-to `Z`. It is Π⁰₂-complete relative to `Z` under ordinary computable one-one and many-one
-reductions, even when `Z` is noncomputable. The reduction specializes a single program for a
-Σ⁰₁ matrix relative to `Z`; it does not use an oracle to transform indices.
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`totality Z` consists of the indices of
+oracle programs defined on every natural input relative to $`Z`. It is Π⁰₂-complete relative to $`Z`
+under ordinary computable one-one and many-one reductions, even when $`Z` is noncomputable. The
+reduction specializes a single program for a Σ⁰₁ matrix relative to $`Z`; it does not use an oracle
+to transform indices.
 
-A diagonal argument proves that totality is not Σ⁰₂ relative to `Z`. Consequently it is
+A diagonal argument proves that totality is not Σ⁰₂ relative to $`Z`. Consequently it is
 neither c.e. nor co-c.e. for any oracle, and neither it nor its complement many-one reduces to
 relative halting.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.3
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.3
   (arithmetical index sets and completeness).
 -/
 
@@ -33,7 +37,7 @@ open Encodable Denumerable TauCeti.Oracle.Single
 
 namespace TauCeti.ArithmeticalHierarchy
 
-/-- The indices of programs total relative to `Z`, in the single-oracle numbering. -/
+/-- The indices of programs total relative to {lean}`Z`, in the single-oracle numbering. -/
 def totality (Z : Set ℕ) : Set ℕ :=
   {e | ∀ x, (Code.eval Z.oracle (ofNat Code e) x).Dom}
 
@@ -55,7 +59,7 @@ theorem isPi_two_totality : IsPi Z 2 (· ∈ totality Z) := by
       rw [hZ, Code.eval_universal]
   exact isPi_succ_iff.2 ⟨_, hdom, fun _ => mem_totality⟩
 
-/-- Every Π⁰₂ predicate relative to `Z` one-one reduces to relative totality. The translating
+/-- Every Π⁰₂ predicate relative to {lean}`Z` one-one reduces to relative totality. The translating
 function is ordinary computable, even for a noncomputable oracle. -/
 theorem IsPi.oneOneReducible_totality (hp : IsPi Z 2 p) :
     OneOneReducible p (· ∈ totality Z) := by
@@ -68,20 +72,20 @@ theorem IsPi.oneOneReducible_totality (hp : IsPi Z 2 p) :
   simpa only [mem_totality, ofNat_encode, Code.eval_curry, encode_prod_val, encode_nat] using
     (heq x).trans (forall_congr' fun y => hc (x, y))
 
-/-- Every Π⁰₂ predicate relative to `Z` many-one reduces to relative totality by an ordinary
+/-- Every Π⁰₂ predicate relative to {lean}`Z` many-one reduces to relative totality by an ordinary
 computable function. -/
 theorem IsPi.manyOneReducible_totality (hp : IsPi Z 2 p) :
     ManyOneReducible p (· ∈ totality Z) :=
   hp.oneOneReducible_totality.to_many_one
 
-/-- A predicate is Π⁰₂ relative to `Z` exactly when it many-one reduces to relative totality
+/-- A predicate is Π⁰₂ relative to {lean}`Z` exactly when it many-one reduces to relative totality
 by an ordinary computable function. -/
 theorem isPi_two_iff_manyOneReducible_totality :
     IsPi Z 2 p ↔ ManyOneReducible p (· ∈ totality Z) := by
   refine ⟨IsPi.manyOneReducible_totality, fun ⟨f, hf, heq⟩ => ?_⟩
   exact (isPi_two_totality.preimage hf.computableIn).of_eq fun x => (heq x).symm
 
-/-- A predicate is Π⁰₂ relative to `Z` exactly when it one-one reduces to relative totality
+/-- A predicate is Π⁰₂ relative to {lean}`Z` exactly when it one-one reduces to relative totality
 by an ordinary computable function. -/
 theorem isPi_two_iff_oneOneReducible_totality :
     IsPi Z 2 p ↔ OneOneReducible p (· ∈ totality Z) :=

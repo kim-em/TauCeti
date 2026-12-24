@@ -9,45 +9,48 @@ public import Mathlib.Combinatorics.SimpleGraph.Trails
 import TauCeti.Combinatorics.SimpleGraph.EvenDegree
 import TauCeti.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.Walk.Edges
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler's theorem
 
 A simple graph with finitely many edges on a nonempty vertex type has a closed walk traversing every
 edge exactly once if and only if every degree is even and any two vertices that are not isolated are
-joined by a walk. For two distinct vertices `u` and `v`, a walk from `u` to `v` traverses every edge
-exactly once if and only if `u` and `v` are the vertices of odd degree and, again, any two vertices
-that are not isolated are joined by a walk. Mathlib proves the necessity of the degree conditions
-(`SimpleGraph.Walk.IsEulerian.even_degree_iff`); this file proves sufficiency.
+joined by a walk. For two distinct vertices $`u` and $`v`, a walk from $`u` to $`v` traverses every
+edge exactly once if and only if $`u` and $`v` are the vertices of odd degree and, again, any two
+vertices that are not isolated are joined by a walk. Mathlib proves the necessity of the degree
+conditions ({name}`SimpleGraph.Walk.IsEulerian.even_degree_iff`); this file proves sufficiency.
 
 Isolated vertices are allowed: they impose no condition, and the walk need not visit them. The
 connectivity condition is stated for the vertices that are not isolated, so it is weaker than
 connectedness of the graph.
 
-The proof lengthens a trail as long as it misses an edge. Fix a trail from `u` to `v` such that,
+The proof lengthens a trail as long as it misses an edge. Fix a trail from $`u` to $`v` such that,
 in the graph of the edges it does not use, every degree is even. If an edge is unused, the
-connectivity condition gives an unused edge at a vertex `x` of the trail, and by Veblen's theorem
-this edge lies on a cycle of unused edges. Splicing the cycle into the trail at `x` gives a longer
+connectivity condition gives an unused edge at a vertex $`x` of the trail, and by Veblen's theorem
+this edge lies on a cycle of unused edges. Splicing the cycle into the trail at $`x` gives a longer
 trail with the same ends and the same property. For a closed walk the trail starts as the empty
-walk at a vertex that is not isolated; for a walk from `u` to `v` it starts as a path from `u` to
-`v`, whose deletion makes the degrees of `u` and `v` even.
+walk at a vertex that is not isolated; for a walk from $`u` to $`v` it starts as a path from $`u` to
+$`v`, whose deletion makes the degrees of $`u` and $`v` even.
 
 ## Main statements
 
-* `SimpleGraph.isEulerian_iff_forall_even_degree_and_reachable`: **Euler's theorem**. On a
+* {forward}`SimpleGraph.isEulerian_iff_forall_even_degree_and_reachable`: *Euler's theorem*. On a
   nonempty vertex type, a simple graph with finitely many edges is Eulerian if and only if every
   degree is even and any two vertices that are not isolated are joined by a walk.
-* `SimpleGraph.Connected.isEulerian_iff_forall_even_degree`: a connected simple graph with finitely
-  many edges is Eulerian if and only if every degree is even.
-* `SimpleGraph.Walk.IsEulerian.reachable_of_not_isIsolated`: if a walk traverses every edge
+* {forward}`SimpleGraph.Connected.isEulerian_iff_forall_even_degree`: a connected simple graph with
+  finitely many edges is Eulerian if and only if every degree is even.
+* {forward}`SimpleGraph.Walk.IsEulerian.reachable_of_not_isIsolated`: if a walk traverses every edge
   exactly once, any two vertices that are not isolated are joined by a walk.
-* `SimpleGraph.exists_isEulerian_trail_iff`: for distinct `u` and `v`, some walk from `u` to `v`
-  traverses every edge exactly once if and only if the vertices of odd degree are exactly `u` and
-  `v` and any two vertices that are not isolated are joined by a walk.
+* {forward}`SimpleGraph.exists_isEulerian_trail_iff`: for distinct $`u` and $`v`, some walk from
+  $`u` to $`v` traverses every edge exactly once if and only if the vertices of odd degree are
+  exactly $`u` and $`v` and any two vertices that are not isolated are joined by a walk.
 
 ## References
 
-* Reinhard Diestel, *Graph Theory*, sixth edition, Springer, 2025, Theorem 1.8.1, p. 22.
+* Reinhard Diestel, _Graph Theory_, sixth edition, Springer, 2025, Theorem 1.8.1, p. 22.
 -/
 
 public section
@@ -66,9 +69,10 @@ theorem Walk.IsEulerian.reachable_of_not_isIsolated [DecidableEq V] {u v : V}
 
 variable [Finite G.edgeSet] [G.LocallyFinite]
 
-/-- A trail from `u` to `v` that misses an edge can be lengthened, keeping its ends, provided the
-vertices of odd degree are exactly `u` and `v` when they differ, and none when they agree, any two
-vertices that are not isolated are joined by a walk, and `u` is not isolated. -/
+/-- A trail from {lean}`u` to {lean}`v` that misses an edge can be lengthened, keeping its ends,
+provided the vertices of odd degree are exactly {lean}`u` and {lean}`v` when they differ, and none
+when they agree, any two vertices that are not isolated are joined by a walk, and {lean}`u` is not
+isolated. -/
 private theorem Walk.IsTrail.exists_isTrail_length_lt [DecidableEq V] {u v : V}
     (hdeg : ∀ w, Even (G.degree w) ↔ (u ≠ v → w ≠ u ∧ w ≠ v))
     (hconn : ∀ x y, ¬G.IsIsolated x → ¬G.IsIsolated y → G.Reachable x y)
@@ -112,9 +116,10 @@ private theorem Walk.IsTrail.exists_isTrail_length_lt [DecidableEq V] {u v : V}
     simp only [Walk.length_append, c', Walk.length_mapLe] at hlen ⊢
     omega
 
-/-- A trail from `u` to `v` extends to an Eulerian walk from `u` to `v`, provided the vertices of
-odd degree are exactly `u` and `v` when they differ, and none when they agree, any two vertices
-that are not isolated are joined by a walk, and `u` is not isolated. -/
+/-- A trail from {lean}`u` to {lean}`v` extends to an Eulerian walk from {lean}`u` to {lean}`v`,
+provided the vertices of odd degree are exactly {lean}`u` and {lean}`v` when they differ, and none
+when they agree, any two vertices that are not isolated are joined by a walk, and {lean}`u` is not
+isolated. -/
 private theorem Walk.IsTrail.exists_isEulerian [DecidableEq V] {u v : V}
     (hdeg : ∀ w, Even (G.degree w) ↔ (u ≠ v → w ≠ u ∧ w ≠ v))
     (hconn : ∀ x y, ¬G.IsIsolated x → ¬G.IsIsolated y → G.Reachable x y)
@@ -129,7 +134,7 @@ private theorem Walk.IsTrail.exists_isEulerian [DecidableEq V] {u v : V}
   have := hp'.length_le_ncard_edgeSet
   exact ih _ (by omega) hp' rfl
 
-/-- **Euler's theorem.** On a nonempty vertex type, a simple graph with finitely many edges has a
+/-- *Euler's theorem.* On a nonempty vertex type, a simple graph with finitely many edges has a
 closed walk traversing every edge exactly once if and only if every degree is even and any two
 vertices that are not isolated are joined by a walk. -/
 theorem isEulerian_iff_forall_even_degree_and_reachable [Nonempty V] :
@@ -148,7 +153,7 @@ theorem isEulerian_iff_forall_even_degree_and_reachable [Nonempty V] :
   obtain ⟨p, hp⟩ := (Walk.IsTrail.nil (u := u)).exists_isEulerian (by simpa using hdeg) hconn hu
   exact IsEulerian.mk' ⟨u, p, hp⟩
 
-/-- **Euler's theorem** for connected graphs. A connected simple graph with finitely many edges has
+/-- *Euler's theorem* for connected graphs. A connected simple graph with finitely many edges has
 a closed walk traversing every edge exactly once if and only if every degree is even. -/
 theorem Connected.isEulerian_iff_forall_even_degree (hG : G.Connected) :
     G.IsEulerian ↔ ∀ v, Even (G.degree v) := by
@@ -156,10 +161,10 @@ theorem Connected.isEulerian_iff_forall_even_degree (hG : G.Connected) :
   rw [isEulerian_iff_forall_even_degree_and_reachable]
   exact and_iff_left fun x y _ _ ↦ hG x y
 
-/-- **Euler's theorem** for trails. For distinct vertices `u` and `v` of a simple graph with
-finitely many edges, some walk from `u` to `v` traverses every edge exactly once if and only if
-the vertices of odd degree are exactly `u` and `v` and any two vertices that are not isolated are
-joined by a walk. -/
+/-- *Euler's theorem* for trails. For distinct vertices {lean}`u` and {lean}`v` of a simple graph
+with finitely many edges, some walk from {lean}`u` to {lean}`v` traverses every edge exactly once if
+and only if the vertices of odd degree are exactly {lean}`u` and {lean}`v` and any two vertices that
+are not isolated are joined by a walk. -/
 theorem exists_isEulerian_trail_iff [DecidableEq V] {u v : V} (huv : u ≠ v) :
     (∃ p : G.Walk u v, p.IsEulerian) ↔ (∀ w, Odd (G.degree w) ↔ w = u ∨ w = v) ∧
       ∀ x y, ¬G.IsIsolated x → ¬G.IsIsolated y → G.Reachable x y := by

@@ -7,18 +7,22 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Transitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance-transitive graphs
 
-We define `SimpleGraph.IsDistanceTransitive` and show that it implies
-`SimpleGraph.IsDistanceRegular` from `TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic`.
-Pairs of vertices at distance `0` and `1` are the vertices and the darts, so a distance-transitive
-graph is also vertex- and arc-transitive.
+We define {forward}`SimpleGraph.IsDistanceTransitive` and show that it implies
+{name}`SimpleGraph.IsDistanceRegular` from
+{module}`TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic`. Pairs of vertices at distance
+$`0` and $`1` are the vertices and the darts, so a distance-transitive graph is also vertex- and
+arc-transitive.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Springer, 2001, §4.5.
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Springer, 2001, §4.5.
 -/
 
 public section
@@ -29,12 +33,13 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- A graph `G` is distance-transitive if it is connected and any ordered pair of vertices
+/-- A graph {lean}`G` is distance-transitive if it is connected and any ordered pair of vertices
 can be carried by a graph automorphism to any ordered pair at the same distance. -/
 structure IsDistanceTransitive (G : SimpleGraph V) : Prop where
-  /-- The graph `G` is connected. -/
+  /-- The graph {lean}`G` is connected. -/
   connected : G.Connected
-  /-- Equal distances allow an automorphism `φ` that maps `x` to `x'` and `y` to `y'`. -/
+  /-- Equal distances allow an automorphism $`\varphi` that maps {lean}`x` to {lean}`x'` and
+  {lean}`y` to {lean}`y'`. -/
   exists_iso_of_dist_eq {x y x' y' : V} (h : G.dist x y = G.dist x' y') :
     ∃ φ : G ≃g G, φ x = x' ∧ φ y = y'
 
@@ -49,7 +54,7 @@ theorem isDistanceTransitive_def {G : SimpleGraph V} :
   · rintro ⟨hconn, htrans⟩
     exact ⟨hconn, fun hdist ↦ htrans hdist⟩
 
-/-- A finite distance-transitive graph `G` is distance-regular: automorphisms preserve the
+/-- A finite distance-transitive graph {lean}`G` is distance-regular: automorphisms preserve the
 counts of neighbours lying one step closer to or farther from the first vertex. -/
 theorem IsDistanceTransitive.isDistanceRegular {G : SimpleGraph V} [Fintype V] [DecidableRel G.Adj]
     (hG : G.IsDistanceTransitive) : G.IsDistanceRegular := by
@@ -62,7 +67,7 @@ theorem IsDistanceTransitive.isDistanceRegular {G : SimpleGraph V} [Fintype V] [
   rw [← hxy]
   exact ⟨card_eq (fun d ↦ d + 1 = G.dist x y), card_eq (fun d ↦ d = G.dist x y + 1)⟩
 
-/-- A distance-transitive graph is vertex-transitive: every vertex is at distance `0` from
+/-- A distance-transitive graph is vertex-transitive: every vertex is at distance $`0` from
 itself. -/
 theorem IsDistanceTransitive.isVertexTransitive {G : SimpleGraph V} (hG : G.IsDistanceTransitive) :
     G.IsVertexTransitive :=
@@ -70,7 +75,7 @@ theorem IsDistanceTransitive.isVertexTransitive {G : SimpleGraph V} (hG : G.IsDi
     (hG.exists_iso_of_dist_eq (x := x) (y := x) (x' := y) (y' := y) (by simp)).imp
       fun _ hφ => hφ.1
 
-/-- A distance-transitive graph is arc-transitive: adjacent vertices are at distance `1`. -/
+/-- A distance-transitive graph is arc-transitive: adjacent vertices are at distance $`1`. -/
 theorem IsDistanceTransitive.isArcTransitive {G : SimpleGraph V} (hG : G.IsDistanceTransitive) :
     G.IsArcTransitive :=
   isArcTransitive_iff.2 fun _ _ _ _ h h' =>

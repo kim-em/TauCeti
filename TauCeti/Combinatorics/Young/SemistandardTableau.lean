@@ -9,35 +9,39 @@ public import Mathlib.Combinatorics.Young.SemistandardTableau
 public import TauCeti.Combinatorics.Young.Diagram
 
 import Mathlib.Basic.Finite.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order properties of semistandard Young tableaux
 
-Mathlib's `SemistandardYoungTableau` records that entries increase weakly along each row and
+Mathlib's {name}`SemistandardYoungTableau` records that entries increase weakly along each row and
 strictly down each column, each within a single row or column. This file derives the order facts
 that combine these conditions across several rows and columns: an entry is bounded by any entry
-weakly below and to the right of it, and, since the entries start at `0` and increase strictly down
-each column, the entry in row `i` is at least `i`. It also introduces the tableaux written in a
-finite alphabet `{0, …, n - 1}`, which are finitely many.
+weakly below and to the right of it, and, since the entries start at $`0` and increase strictly down
+each column, the entry in row $`i` is at least $`i`. It also introduces the tableaux written in a
+finite alphabet $`\{0, \ldots, n - 1\}`, which are finitely many.
 
 The material is kept in its own module, upstream of the content and Kostka-number theory, so that
 these basic order facts about tableaux do not oblige a consumer to import that theory.
 
 ## Main declarations
 
-* `SemistandardYoungTableau.entry_le_of_le`: entries increase weakly to the right and downwards.
-* `SemistandardYoungTableau.le_entry`: the entry in row `i` is at least `i`.
-* `SemistandardYoungTableau.entry_add_sub_le_entry`: down a column the entries increase by at
-  least the number of rows.
-* `TauCeti.BoundedSSYT`: the semistandard Young tableaux of a given shape whose entries lie below
-  a given bound, that is, those written in a finite alphabet.
-* `TauCeti.finite_boundedSSYT`: the tableaux of a fixed shape written in a finite alphabet are
-  finite.
-* `TauCeti.BoundedSSYT.isEmpty_of_lt_colLen` and
-  `TauCeti.BoundedSSYT.isEmpty_pi_of_not_forall_colLen_le`: a shape taller than its alphabet (or a
-  family with one such shape) admits no tableau.
-* `TauCeti.BoundedSSYT.highestWeight`: the canonical highest-weight tableau of shape `μ` in `n`
-  letters.
+* {forward}`SemistandardYoungTableau.entry_le_of_le`: entries increase weakly to the right and
+  downwards.
+* {forward}`SemistandardYoungTableau.le_entry`: the entry in row $`i` is at least $`i`.
+* {forward}`SemistandardYoungTableau.entry_add_sub_le_entry`: down a column the entries increase by
+  at least the number of rows.
+* {forward}`TauCeti.BoundedSSYT`: the semistandard Young tableaux of a given shape whose entries lie
+  below a given bound, that is, those written in a finite alphabet.
+* {forward}`TauCeti.finite_boundedSSYT`: the tableaux of a fixed shape written in a finite alphabet
+  are finite.
+* {forward}`TauCeti.BoundedSSYT.isEmpty_of_lt_colLen` and
+  {forward}`TauCeti.BoundedSSYT.isEmpty_pi_of_not_forall_colLen_le`: a shape taller than its
+  alphabet (or a family with one such shape) admits no tableau.
+* {forward}`TauCeti.BoundedSSYT.highestWeight`: the canonical highest-weight tableau of shape $`\mu`
+  in $`n` letters.
 -/
 
 public section
@@ -57,7 +61,7 @@ theorem col_strict_of_lt_rowLen (T : SemistandardYoungTableau μ) {r r' c : ℕ}
   T.col_strict h (YoungDiagram.mem_iff_lt_rowLen.mpr hc)
 
 /-- The entries of a semistandard Young tableau increase strictly down a column, so the entry in
-row `i` is at least `i`. -/
+row {lean}`i` is at least {lean}`i`. -/
 theorem le_entry (T : SemistandardYoungTableau μ) {i j : ℕ} (h : (i, j) ∈ μ) : i ≤ T i j := by
   induction i with
   | zero => exact Nat.zero_le _
@@ -66,7 +70,7 @@ theorem le_entry (T : SemistandardYoungTableau μ) {i j : ℕ} (h : (i, j) ∈ �
       (ih (μ.up_left_mem m.le_succ le_rfl h)).trans_lt (T.col_strict m.lt_succ_self h)
 
 /-- The entries of a semistandard Young tableau increase strictly down a column, so from the row
-`i` to the row `i' ≥ i` they increase by at least `i' - i`. -/
+{lean}`i` to the row $`i' \ge i` they increase by at least $`i' - i`. -/
 theorem entry_add_sub_le_entry (T : SemistandardYoungTableau μ) {i i' j : ℕ} (hi : i ≤ i')
     (h : (i', j) ∈ μ) : T i j + (i' - i) ≤ T i' j := by
   induction i', hi using Nat.le_induction with
@@ -77,8 +81,8 @@ theorem entry_add_sub_le_entry (T : SemistandardYoungTableau μ) {i i' j : ℕ} 
     omega
 
 open Finset in
-/-- If some cell in a column at least `j` holds the letter `a`, there is a lowest row `k`
-holding such a cell, and no row below `k` holds one. -/
+/-- If some cell in a column at least {lean}`j` holds the letter {lean}`a`, there is a lowest row
+$`k` holding such a cell, and no row below $`k` holds one. -/
 theorem exists_lowestRow_of_exists {T : SemistandardYoungTableau μ} {j a : ℕ}
     (hex : ∃ k c, c < μ.rowLen k ∧ j ≤ c ∧ T k c = a) :
     ∃ k c, c < μ.rowLen k ∧ j ≤ c ∧ T k c = a ∧
@@ -105,10 +109,11 @@ end SemistandardYoungTableau
 
 namespace TauCeti
 
-/-- The semistandard Young tableaux of shape `μ` written in the alphabet `{0, …, n - 1}`, that
-is, those all of whose entries are smaller than `n`.  Mathlib's `SemistandardYoungTableau μ`
-allows arbitrary natural-number entries and is infinite for a nonempty `μ`, so bounding the
-alphabet is what makes the tableaux of a fixed shape finitely many. -/
+/-- The semistandard Young tableaux of shape {lean}`μ` written in the alphabet
+$`\{0, \ldots, n - 1\}`, that is, those all of whose entries are smaller than {lean}`n`. Mathlib's
+{lean}`SemistandardYoungTableau μ` allows arbitrary natural-number entries and is infinite for a
+nonempty {lean}`μ`, so bounding the alphabet is what makes the tableaux of a fixed shape finitely
+many. -/
 abbrev BoundedSSYT (n : ℕ) (μ : YoungDiagram) : Type :=
   {T : _root_.SemistandardYoungTableau μ // ∀ i c : ℕ, (i, c) ∈ μ → T i c < n}
 
@@ -116,19 +121,19 @@ namespace BoundedSSYT
 
 variable {n : ℕ} {μ : YoungDiagram}
 
-/-- The entries of a tableau written in the alphabet `{0, …, n - 1}` all use letters of that
+/-- The entries of a tableau written in the alphabet $`\{0, \ldots, n - 1\}` all use letters of that
 alphabet. -/
 theorem entry_lt (T : BoundedSSYT n μ) {i c : ℕ} (h : (i, c) ∈ μ) : T.val i c < n :=
   T.property i c h
 
-/-- **A shape taller than its alphabet admits no tableau**: entries increase strictly down a
-column, so a column of more than `n` cells cannot be filled from an `n`-letter alphabet. -/
+/-- *A shape taller than its alphabet admits no tableau*: entries increase strictly down a column,
+so a column of more than {lean}`n` cells cannot be filled from an {lean}`n`-letter alphabet. -/
 theorem isEmpty_of_lt_colLen (h : n < μ.colLen 0) : IsEmpty (BoundedSSYT n μ) := by
   refine ⟨fun T => absurd (entry_lt T (YoungDiagram.mem_iff_lt_colLen.mpr h)) (not_lt.mpr ?_)⟩
   exact SemistandardYoungTableau.le_entry T.val (YoungDiagram.mem_iff_lt_colLen.mpr h)
 
-/-- If `(μ τ).colLen 0 > N τ` for some index `τ`, then the product tableau type
-`∀ τ, BoundedSSYT (N τ) (μ τ)` is empty. -/
+/-- If $`\operatorname{colLen}(\mu(\tau), 0) > N(\tau)` for some index $`\tau`, then the product
+tableau type {lean}`∀ τ, BoundedSSYT (N τ) (μ τ)` is empty. -/
 theorem isEmpty_pi_of_not_forall_colLen_le {Φ : Type*} {N : Φ → ℕ} {μ : Φ → YoungDiagram}
     (h : ¬ ∀ τ, (μ τ).colLen 0 ≤ N τ) :
     IsEmpty (∀ τ, BoundedSSYT (N τ) (μ τ)) := by
@@ -143,16 +148,16 @@ instance (n : ℕ) : Unique (BoundedSSYT n (⊥ : YoungDiagram)) where
     rw [T.val.zeros (by simp), _root_.SemistandardYoungTableau.highestWeight_apply,
       ite_eq_right (by simp)]
 
-/-- The canonical highest-weight tableau of shape `μ` in the alphabet `{0, …, n - 1}`, placing
-letter `i` in every cell `(i, j) ∈ μ`. -/
+/-- The canonical highest-weight tableau of shape {lean}`μ` in the alphabet $`\{0, \ldots, n - 1\}`,
+placing letter $`i` in every cell $`(i, j) \in \mu`. -/
 def highestWeight (μ : YoungDiagram) (hn : μ.colLen 0 ≤ n) : BoundedSSYT n μ :=
   ⟨_root_.SemistandardYoungTableau.highestWeight μ, fun i j h ↦ by
     simpa [_root_.SemistandardYoungTableau.highestWeight_apply, h] using
       (YoungDiagram.mem_iff_lt_colLen.mp h).trans_le
         ((μ.colLen_anti 0 j (Nat.zero_le _)).trans hn)⟩
 
-/-- The underlying tableau of `BoundedSSYT.highestWeight` is
-`SemistandardYoungTableau.highestWeight`. -/
+/-- The underlying tableau of {name}`BoundedSSYT.highestWeight` is
+{name}`SemistandardYoungTableau.highestWeight`. -/
 @[simp]
 theorem val_highestWeight (μ : YoungDiagram) (hn : μ.colLen 0 ≤ n) :
     (highestWeight (n := n) μ hn).val = _root_.SemistandardYoungTableau.highestWeight μ :=
@@ -160,11 +165,12 @@ theorem val_highestWeight (μ : YoungDiagram) (hn : μ.colLen 0 ≤ n) :
 
 end BoundedSSYT
 
-/-- **Bounded semistandard tableaux of a fixed shape are finitely many**: such a tableau is
-determined by its restriction to the finitely many cells of `μ`, where it takes one of `n` values.
-Mathlib's `SemistandardYoungTableau μ` allows unbounded entries and is infinite for a nonempty
-`μ`, so the bound is what makes the count finite.  No relation between `n` and the number of rows
-of `μ` is needed: for a shape taller than `n` the type is empty, columns being strict. -/
+/-- *Bounded semistandard tableaux of a fixed shape are finitely many*: such a tableau is determined
+by its restriction to the finitely many cells of {lean}`μ`, where it takes one of {lean}`n` values.
+Mathlib's {lean}`SemistandardYoungTableau μ` allows unbounded entries and is infinite for a nonempty
+{lean}`μ`, so the bound is what makes the count finite. No relation between {lean}`n` and the number
+of rows of {lean}`μ` is needed: for a shape taller than {lean}`n` the type is empty, columns being
+strict. -/
 instance finite_boundedSSYT (n : ℕ) (μ : YoungDiagram) : Finite (BoundedSSYT n μ) := by
   refine Finite.of_injective (β := μ.cells → Fin n)
     (fun T x => ⟨T.val x.val.1 x.val.2, T.property _ _ ((YoungDiagram.mem_cells _).mp x.property)⟩)

@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Combinatorics.Young.BetaNumbers
 public import TauCeti.Combinatorics.Young.HookLength.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beta-numbers and the hook-length product
 
-Fix a Young diagram `μ` and a bound `r` on its number of rows, and write `βᵢ` for the beta-number
-`YoungDiagram.betaNumber μ r i = μ.rowLen i + (r - 1 - i)` of row `i`, defined in
-`TauCeti/Combinatorics/Young/BetaNumbers.lean`. For the exact row count `r = μ.colLen 0`, and only
-for it, the beta-numbers of the nonempty rows are the hook lengths of the first column: for
-`i < μ.colLen 0` the number `βᵢ` is the hook length of the cell `(i, 0)` at the head of row `i`
-(`YoungDiagram.betaNumber_eq_hookLength`). A larger bound `r` does not merely append entries to
-that list; it raises every beta-number of a nonempty row by the excess `r - μ.colLen 0`, and
-contributes the beta-numbers `r - 1 - i` of the empty rows `i`.
+Fix a Young diagram $`\mu` and a bound $`r` on its number of rows, and write $`\beta_i` for the
+beta-number {forward_lean}`YoungDiagram.betaNumber μ r i = μ.rowLen i + (r - 1 - i)` of row $`i`,
+defined in {module}`TauCeti.Combinatorics.Young.BetaNumbers`. For the exact row count
+$`r = \operatorname{colLen}(\mu, 0)`, and only for it, the beta-numbers of the nonempty rows are the
+hook lengths of the first column: for $`i < \operatorname{colLen}(\mu, 0)` the number $`\beta_i` is
+the hook length of the cell $`(i, 0)` at the head of row $`i`
+({forward}`YoungDiagram.betaNumber_eq_hookLength`). A larger bound $`r` does not merely append
+entries to that list; it raises every beta-number of a nonempty row by the excess
+$`r - \operatorname{colLen}(\mu, 0)`, and contributes the beta-numbers $`r - 1 - i` of the empty
+rows $`i`.
 
 The theorem of this file is the identity
 
-`(∏_{c ∈ μ} hookLength μ c) * ∏_{i < j < r} (βᵢ - βⱼ) = ∏_{i < r} βᵢ !`,
+$`\left(\prod_{c \in \mu} \operatorname{hookLength}(\mu, c)\right) \cdot \prod_{i < j < r} (\beta_i - \beta_j) = \prod_{i < r} \beta_i !`,
 
-`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`. It is the combinatorial
-half of the Frame-Robinson-Thrall route to the hook-length formula: the other half is the Frobenius
-determinant formula `f^μ · ∏_{i < r} βᵢ ! = μ.card ! · ∏_{i < j < r} (βᵢ - βⱼ)` for the number of
-standard Young tableaux, and multiplying the two gives the multiplicative hook-length formula
-`f^μ · ∏_{c ∈ μ} hookLength μ c = μ.card !`.
+{forward}`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`. It is the
+combinatorial half of the Frame-Robinson-Thrall route to the hook-length formula: the other half is
+the Frobenius determinant formula
+$`f^\mu \cdot \prod_{i < r} \beta_i ! = \operatorname{card}(\mu) ! \cdot \prod_{i < j < r} (\beta_i - \beta_j)`
+for the number of standard Young tableaux, and multiplying the two gives the multiplicative
+hook-length formula
+$`f^\mu \cdot \prod_{c \in \mu} \operatorname{hookLength}(\mu, c) = \operatorname{card}(\mu) !`.
 
 The file also records the one interaction between beta-numbers and corners, which the induction
 proving the Frobenius formula runs on: erasing a corner lowers the beta-number of its row by one
@@ -36,52 +43,56 @@ and leaves the other beta-numbers alone.
 
 ## The row-by-row mechanism
 
-Everything reduces to one statement about a single row `i`, proved in
-`YoungDiagram.image_betaNumber_sub_hookLength_union_image_betaNumber`: inside `{0, …, βᵢ - 1}` the
-numbers `βᵢ - hookLength μ (i, c)`, for the cells `(i, c)` of row `i`, are exactly the numbers that
-are **not** a later beta-number `βⱼ`, `i < j < r`. Equivalently the hook lengths of row `i` are
-`{1, …, βᵢ}` with the differences `βᵢ - βⱼ` removed, which is the classical description of a row of
-hook lengths.
+Everything reduces to one statement about a single row $`i`, proved in
+{forward}`YoungDiagram.image_betaNumber_sub_hookLength_union_image_betaNumber`: inside
+$`\{0, \dots, \beta_i - 1\}` the numbers
+{forward_lean (ns := YoungDiagram.IsCorner)}`βᵢ - hookLength μ (i, c)`, for the cells $`(i, c)` of
+row $`i`, are exactly the numbers that are *not* a later beta-number $`\beta_j`, $`i < j < r`.
+Equivalently the hook lengths of row $`i` are $`\{1, \dots, \beta_i\}` with the differences
+$`\beta_i - \beta_j` removed, which is the classical description of a row of hook lengths.
 
-Two computations drive it. The first, `YoungDiagram.hookLength_add_eq_betaNumber`, is that
+Two computations drive it. The first, {forward}`YoungDiagram.hookLength_add_eq_betaNumber`, is that
 
-`hookLength μ (i, c) + (c + r - μ.colLen c) = βᵢ`,
+{forward_lean (ns := YoungDiagram.IsCorner)}`hookLength μ (i, c) + (c + r - μ.colLen c) = βᵢ`,
 
-so the complement `βᵢ - hookLength μ (i, c)` of a hook length in row `i` is `c + r - μ.colLen c`, a
-quantity that does not depend on the row at all. The second is that this quantity is never a
-beta-number `βⱼ` of an index `j` *within the bound*
-(`YoungDiagram.betaNumber_sub_hookLength_ne_betaNumber`, for `j < r`; beyond the bound `βⱼ` is the
-unshifted `μ.rowLen j` and the two can agree): the equation `c + r - μ.colLen c = βⱼ` says
-`c + j + 1 = μ.colLen c + μ.rowLen j`, which is too large by one when `(j, c) ∈ μ` and too small
-when `(j, c) ∉ μ`. Disjointness plus a count of both sides then forces the union to exhaust
-`{0, …, βᵢ - 1}`, with no separate surjectivity argument.
+so the complement {forward_lean (ns := YoungDiagram.IsCorner)}`βᵢ - hookLength μ (i, c)` of a hook
+length in row $`i` is $`c + r - \operatorname{colLen}(\mu, c)`, a quantity that does not depend on
+the row at all. The second is that this quantity is never a beta-number $`\beta_j` of an index $`j`
+_within the bound_ ({forward}`YoungDiagram.betaNumber_sub_hookLength_ne_betaNumber`, for $`j < r`;
+beyond the bound $`\beta_j` is the unshifted {forward_lean}`(μ : YoungDiagram).rowLen j` and the
+two can agree): the equation $`c + r - \operatorname{colLen}(\mu, c) = \beta_j` says
+{forward_lean}`c + j + 1 = (μ : YoungDiagram).colLen c + μ.rowLen j`, which is too large by one
+when $`(j, c) \in \mu` and too small when $`(j, c) \notin \mu`.
+Disjointness plus a count of both sides then forces the union to exhaust
+$`\{0, \dots, \beta_i - 1\}`, with no separate surjectivity argument.
 
 ## Main results
 
-* `YoungDiagram.hookLength_add_eq_betaNumber`: the complement of a hook length of row `i` inside
-  `βᵢ` is `c + r - μ.colLen c`.
-* `YoungDiagram.betaNumber_sub_hookLength_ne_betaNumber`: that complement is not a beta-number `βⱼ`
-  of an index `j < r`.
-* `YoungDiagram.betaNumber_eq_hookLength`: for `r = μ.colLen 0` the beta-numbers of the nonempty
-  rows `i < μ.colLen 0` are the hook lengths of the first column.
-* `YoungDiagram.image_betaNumber_sub_hookLength_union_image_betaNumber`: the row description of the
-  hook lengths.
-* `YoungDiagram.prod_apply_hookLength_row_mul_prod_apply_betaNumber_sub`,
-  `YoungDiagram.prod_hookLength_row_mul_prod_betaNumber_sub_eq_factorial`: the identity for one
-  row, for the values of any function and for the numbers themselves.
-* `YoungDiagram.prod_apply_hookLength_mul_prod_apply_betaNumber_sub`,
-  `YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`: the hook-length
+* {forward}`YoungDiagram.hookLength_add_eq_betaNumber`: the complement of a hook length of row $`i`
+  inside $`\beta_i` is {forward_lean}`c + r - (μ : YoungDiagram).colLen c`.
+* {forward}`YoungDiagram.betaNumber_sub_hookLength_ne_betaNumber`: that complement is not a
+  beta-number $`\beta_j` of an index $`j < r`.
+* {forward}`YoungDiagram.betaNumber_eq_hookLength`: for
+  {forward_lean}`r = (μ : YoungDiagram).colLen 0` the beta-numbers of the nonempty rows
+  {forward_lean}`i < (μ : YoungDiagram).colLen 0` are the hook lengths of the first column.
+* {forward}`YoungDiagram.image_betaNumber_sub_hookLength_union_image_betaNumber`: the row
+  description of the hook lengths.
+* {forward}`YoungDiagram.prod_apply_hookLength_row_mul_prod_apply_betaNumber_sub`,
+  {forward}`YoungDiagram.prod_hookLength_row_mul_prod_betaNumber_sub_eq_factorial`: the identity for
+  one row, for the values of any function and for the numbers themselves.
+* {forward}`YoungDiagram.prod_apply_hookLength_mul_prod_apply_betaNumber_sub`,
+  {forward}`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`: the hook-length
   product identity, in the same two forms.
-* `YoungDiagram.IsCorner.betaNumber_erase`: erasing a corner lowers exactly one beta-number, by
-  one.
+* {forward}`YoungDiagram.IsCorner.betaNumber_erase`: erasing a corner lowers exactly one
+  beta-number, by one.
 
 ## References
 
-* J. S. Frame, G. de B. Robinson, R. M. Thrall, *The hook graphs of the symmetric group*, Canad. J.
+* J. S. Frame, G. de B. Robinson, R. M. Thrall, _The hook graphs of the symmetric group_, Canad. J.
   Math. 6 (1954) 316-324, where the identity below is the step from the Frobenius determinant
   formula to the hook-length formula.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I, Section
-  1, Example 1, for the description of a row of hook lengths by beta-numbers.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 1, Example 1, for the description of a row of hook lengths by beta-numbers.
 -/
 
 public section
@@ -92,30 +103,31 @@ open Finset Nat
 
 variable {μ : YoungDiagram} {r i j c : ℕ}
 
-/-! ### The complement of a hook length in its beta-number -/
+/-! # The complement of a hook length in its beta-number -/
 
-/-- Every column of a Young diagram is at most as long as its first column, so the bound `r` on
-the number of rows bounds every column length. -/
+/-- Every column of a Young diagram is at most as long as its first column, so the bound {lean}`r`
+on the number of rows bounds every column length. -/
 private theorem colLen_le_of_colLen_zero_le (hr : μ.colLen 0 ≤ r) (c : ℕ) : μ.colLen c ≤ r :=
   (μ.colLen_anti 0 c (Nat.zero_le c)).trans hr
 
-/-- **The complement of a hook length inside its beta-number.** For a cell `(i, c)` of `μ` whose
-column is no longer than `r`, the hook length of `(i, c)` and the quantity `c + r - μ.colLen c` add
-up to the beta-number of row `i`. The second summand depends only on the column `c`, which is what
-makes the beta-number description of a row of hook lengths uniform in the row. -/
+/-- *The complement of a hook length inside its beta-number.* For a cell $`(i, c)` of {lean}`μ`
+whose column is no longer than {lean}`r`, the hook length of $`(i, c)` and the quantity
+{lean}`c + r - μ.colLen c` add up to the beta-number of row {lean}`i`. The second summand depends
+only on the column {lean}`c`, which is what makes the beta-number description of a row of hook
+lengths uniform in the row. -/
 theorem hookLength_add_eq_betaNumber (hr : μ.colLen c ≤ r) (hc : c < μ.rowLen i) :
     μ.hookLength (i, c) + (c + r - μ.colLen c) = μ.betaNumber r i := by
   have hcol : i < μ.colLen c := mem_iff_lt_colLen.mp (mem_iff_lt_rowLen.mpr hc)
   simp only [hookLength_def, armLength_def, legLength_def, betaNumber_def]
   omega
 
-/-- A hook length of row `i` is at most the beta-number of row `i`. -/
+/-- A hook length of row {lean}`i` is at most the beta-number of row {lean}`i`. -/
 theorem hookLength_le_betaNumber (hr : μ.colLen c ≤ r) (hc : c < μ.rowLen i) :
     μ.hookLength (i, c) ≤ μ.betaNumber r i :=
   Nat.le.intro (hookLength_add_eq_betaNumber hr hc)
 
-/-- The complement of a hook length of row `i` inside its beta-number, in the closed form supplied
-by `YoungDiagram.hookLength_add_eq_betaNumber`. -/
+/-- The complement of a hook length of row {lean}`i` inside its beta-number, in the closed form
+supplied by {name}`YoungDiagram.hookLength_add_eq_betaNumber`. -/
 @[simp]
 theorem betaNumber_sub_hookLength (hi : i < r) (hc : c < μ.rowLen i) :
     μ.betaNumber r i - μ.hookLength (i, c) = c + r - μ.colLen c := by
@@ -123,12 +135,12 @@ theorem betaNumber_sub_hookLength (hi : i < r) (hc : c < μ.rowLen i) :
   simp only [hookLength_def, armLength_def, legLength_def, betaNumber_def]
   omega
 
-/-- **The complements of the hook lengths of a row avoid the beta-numbers inside the bound.** For
-a row index `i < r`, by `YoungDiagram.betaNumber_sub_hookLength` the claim is that
-`c + r - μ.colLen c` is never a beta-number `βⱼ` with `j < r`, that is, that
-`c + j + 1 = μ.colLen c + μ.rowLen j` is impossible: the right-hand side is at least `c + j + 2`
-when the cell `(j, c)` lies in `μ` and at most `c + j` when it does not. The statement itself
-needs no bound on `i`. -/
+/-- *The complements of the hook lengths of a row avoid the beta-numbers inside the bound.* For a
+row index $`i < r`, by {name}`YoungDiagram.betaNumber_sub_hookLength` the claim is that
+{lean}`c + r - μ.colLen c` is never a beta-number $`\beta_j` with $`j < r`, that is, that
+{lean}`c + j + 1 = μ.colLen c + μ.rowLen j` is impossible: the right-hand side is at least
+$`c + j + 2` when the cell $`(j, c)` lies in {lean}`μ` and at most $`c + j` when it does not. The
+statement itself needs no bound on {lean}`i`. -/
 theorem betaNumber_sub_hookLength_ne_betaNumber (hc : c < μ.rowLen i) (hj : j < r) :
     μ.betaNumber r i - μ.hookLength (i, c) ≠ μ.betaNumber r j := by
   have hcol : i < μ.colLen c := mem_iff_lt_colLen.mp (mem_iff_lt_rowLen.mpr hc)
@@ -141,11 +153,12 @@ theorem betaNumber_sub_hookLength_ne_betaNumber (hc : c < μ.rowLen i) (hj : j <
     have h2 : μ.rowLen j ≤ c := Nat.not_lt.mp fun h => hm (mem_iff_lt_rowLen.mpr h)
     omega
 
-/-! ### Beta-numbers as hook lengths -/
+/-! # Beta-numbers as hook lengths -/
 
 /-- Relative to the exact number of rows, the beta-numbers of the nonempty rows of a Young diagram
-are the hook lengths of its first column: the `c = 0`, `r = μ.colLen 0` case of
-`YoungDiagram.hookLength_add_eq_betaNumber`, where the complement `c + r - μ.colLen c` vanishes. -/
+are the hook lengths of its first column: the $`c = 0`, $`r = \operatorname{colLen}(\mu, 0)` case of
+{name}`YoungDiagram.hookLength_add_eq_betaNumber`, where the complement
+$`c + r - \operatorname{colLen}(\mu, c)` vanishes. -/
 @[simp]
 theorem betaNumber_eq_hookLength (hi : i < μ.colLen 0) :
     μ.betaNumber (μ.colLen 0) i = μ.hookLength (i, 0) := by
@@ -153,11 +166,11 @@ theorem betaNumber_eq_hookLength (hi : i < μ.colLen 0) :
   have := hookLength_add_eq_betaNumber (μ := μ) (c := 0) (r := μ.colLen 0) le_rfl hrow
   omega
 
-/-! ### A row of hook lengths -/
+/-! # A row of hook lengths -/
 
 /-- The complements of the hook lengths of a row increase strictly, because the hook lengths of a
-row strictly decrease (`YoungDiagram.hookLength_lt_hookLength_of_col_lt`) and are bounded by the
-beta-number of that row. -/
+row strictly decrease ({name}`YoungDiagram.hookLength_lt_hookLength_of_col_lt`) and are bounded by
+the beta-number of that row. -/
 private theorem strictMonoOn_betaNumber_sub_hookLength (hr : μ.colLen 0 ≤ r) :
     StrictMonoOn (fun c => μ.betaNumber r i - μ.hookLength (i, c)) ↑(range (μ.rowLen i)) := by
   intro a ha b hb hab
@@ -168,16 +181,17 @@ private theorem strictMonoOn_betaNumber_sub_hookLength (hr : μ.colLen 0 ≤ r) 
   simp only
   omega
 
-/-- The beta-numbers of the rows strictly below `i` and inside the bound are distinct; the special
-case of `YoungDiagram.injOn_betaNumber` used to count and to reindex products over them. -/
+/-- The beta-numbers of the rows strictly below {lean}`i` and inside the bound are distinct; the
+special case of {name}`YoungDiagram.injOn_betaNumber` used to count and to reindex products over
+them. -/
 private theorem injOn_betaNumber_Ico (μ : YoungDiagram) (r i : ℕ) :
     Set.InjOn (μ.betaNumber r) ↑(Ico (i + 1) r) :=
   (μ.injOn_betaNumber r).mono fun j hj => by
     simp only [coe_Ico, Set.mem_Ico] at hj
     exact Set.mem_Iio.mpr hj.2
 
-/-- The complements of the hook lengths of row `i` and the later beta-numbers are disjoint, by
-`YoungDiagram.betaNumber_sub_hookLength_ne_betaNumber`. -/
+/-- The complements of the hook lengths of row {lean}`i` and the later beta-numbers are disjoint, by
+{name}`YoungDiagram.betaNumber_sub_hookLength_ne_betaNumber`. -/
 private theorem disjoint_image_betaNumber_sub_hookLength :
     Disjoint ((range (μ.rowLen i)).image fun c => μ.betaNumber r i - μ.hookLength (i, c))
       ((Ico (i + 1) r).image (μ.betaNumber r)) := by
@@ -185,12 +199,13 @@ private theorem disjoint_image_betaNumber_sub_hookLength :
   rintro m ⟨c, hc, rfl⟩ ⟨j, ⟨-, hj⟩, hmj⟩
   exact betaNumber_sub_hookLength_ne_betaNumber hc hj hmj.symm
 
-/-- **The hook lengths of a single row, through beta-numbers.** The complements
-`βᵢ - hookLength μ (i, c)` of the hook lengths of row `i`, together with the later beta-numbers
-`βⱼ` for `i < j < r`, partition `{0, …, βᵢ - 1}`.
+/-- *The hook lengths of a single row, through beta-numbers.* The complements
+{forward_lean}`βᵢ - hookLength μ (i, c)` of the hook lengths of row {lean}`i`, together with the
+later beta-numbers $`\beta_j` for $`i < j < r`, partition $`\{0, \dots, \beta_i - 1\}`.
 
-Both families lie in `{0, …, βᵢ - 1}` and are disjoint, and they have `μ.rowLen i` and `r - 1 - i`
-members respectively, which is exactly `βᵢ` in total; so the inclusion is an equality. -/
+Both families lie in $`\{0, \dots, \beta_i - 1\}` and are disjoint, and they have {lean}`μ.rowLen i`
+and $`r - 1 - i` members respectively, which is exactly $`\beta_i` in total; so the inclusion is an
+equality. -/
 theorem image_betaNumber_sub_hookLength_union_image_betaNumber (hr : μ.colLen 0 ≤ r) :
     ((range (μ.rowLen i)).image fun c => μ.betaNumber r i - μ.hookLength (i, c)) ∪
         ((Ico (i + 1) r).image (μ.betaNumber r)) = range (μ.betaNumber r i) := by
@@ -211,9 +226,10 @@ theorem image_betaNumber_sub_hookLength_union_image_betaNumber (hr : μ.colLen 0
       card_range, card_range, Nat.card_Ico, betaNumber_def]
     omega
 
-/-- **The hook lengths of a single row, through beta-numbers, under any function.** Applying
-`f : ℕ → M` to the hook lengths of row `i` and to the differences `βᵢ - βⱼ` between its
-beta-number and the later ones, the product of all these values is `f 1 * f 2 * ⋯ * f βᵢ`. -/
+/-- *The hook lengths of a single row, through beta-numbers, under any function.* Applying
+$`f : \mathbb{N} \to M` to the hook lengths of row {lean}`i` and to the differences
+$`\beta_i - \beta_j` between its beta-number and the later ones, the product of all these values is
+$`f(1) \cdot f(2) \cdot \cdots \cdot f(\beta_i)`. -/
 theorem prod_apply_hookLength_row_mul_prod_apply_betaNumber_sub {M : Type*} [CommMonoid M]
     (f : ℕ → M) (hr : μ.colLen 0 ≤ r) :
     ((∏ c ∈ range (μ.rowLen i), f (μ.hookLength (i, c))) *
@@ -233,8 +249,9 @@ theorem prod_apply_hookLength_row_mul_prod_apply_betaNumber_sub {M : Type*} [Com
   have := hookLength_add_eq_betaNumber (colLen_le_of_colLen_zero_le hr c) hc'
   omega
 
-/-- **The hook-length product identity for a single row.** The hook lengths of row `i`, multiplied
-by the differences `βᵢ - βⱼ` between its beta-number and the later ones, give `βᵢ !`. -/
+/-- *The hook-length product identity for a single row.* The hook lengths of row {lean}`i`,
+multiplied by the differences $`\beta_i - \beta_j` between its beta-number and the later ones, give
+{forward_lean}`βᵢ !`. -/
 theorem prod_hookLength_row_mul_prod_betaNumber_sub_eq_factorial (hr : μ.colLen 0 ≤ r) :
     ((∏ c ∈ range (μ.rowLen i), μ.hookLength (i, c)) *
         ∏ j ∈ Ico (i + 1) r, (μ.betaNumber r i - μ.betaNumber r j))
@@ -242,14 +259,14 @@ theorem prod_hookLength_row_mul_prod_betaNumber_sub_eq_factorial (hr : μ.colLen
   rw [← prod_range_add_one_eq_factorial]
   exact prod_apply_hookLength_row_mul_prod_apply_betaNumber_sub id hr
 
-/-! ### The hook-length product -/
+/-! # The hook-length product -/
 
-/-- **The hook-length product identity under any function.** For a Young diagram `μ` with at most
-`r` rows and any `f : ℕ → M`, the product of the values of `f` at all the hook lengths of `μ` and
-at all the differences `βᵢ - βⱼ`, `i < j < r`, of its beta-numbers is
-`∏_{i < r} (f 1 * f 2 * ⋯ * f βᵢ)`. For `f = id` this is
-`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`; for `f` the `q`-integers
-it is its `q`-analogue. -/
+/-- *The hook-length product identity under any function.* For a Young diagram {lean}`μ` with at
+most {lean}`r` rows and any $`f : \mathbb{N} \to M`, the product of the values of {lean}`f` at all
+the hook lengths of {lean}`μ` and at all the differences $`\beta_i - \beta_j`, $`i < j < r`, of its
+beta-numbers is $`\prod_{i < r} (f(1) \cdot f(2) \cdots f(\beta_i))`. For $`f = \operatorname{id}`
+this is {forward}`YoungDiagram.prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial`; for
+{lean}`f` the $`q`-integers it is its $`q`-analogue. -/
 theorem prod_apply_hookLength_mul_prod_apply_betaNumber_sub {M : Type*} [CommMonoid M]
     (μ : YoungDiagram) (f : ℕ → M) (hr : μ.colLen 0 ≤ r) :
     ((∏ c ∈ μ.cells, f (μ.hookLength c)) *
@@ -258,13 +275,13 @@ theorem prod_apply_hookLength_mul_prod_apply_betaNumber_sub {M : Type*} [CommMon
   rw [prod_cells_eq_prod_range μ hr, ← prod_mul_distrib]
   exact prod_congr rfl fun i _ => prod_apply_hookLength_row_mul_prod_apply_betaNumber_sub f hr
 
-/-- **The hook-length product identity.** For a Young diagram `μ` with at most `r` rows, the
-product of all its hook lengths, multiplied by the Vandermonde-style product of the differences of
-its beta-numbers, is the product of the factorials of its beta-numbers.
+/-- *The hook-length product identity.* For a Young diagram {lean}`μ` with at most {lean}`r` rows,
+the product of all its hook lengths, multiplied by the Vandermonde-style product of the differences
+of its beta-numbers, is the product of the factorials of its beta-numbers.
 
 Combined with the Frobenius determinant formula
-`f^μ · ∏_{i < r} βᵢ ! = μ.card ! · ∏_{i < j < r} (βᵢ - βⱼ)` for the number of standard Young
-tableaux, this gives the multiplicative hook-length formula. -/
+$`f^\mu \cdot \prod_{i < r} \beta_i ! = \operatorname{card}(\mu) ! \cdot \prod_{i < j < r} (\beta_i - \beta_j)`
+for the number of standard Young tableaux, this gives the multiplicative hook-length formula. -/
 theorem prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial (μ : YoungDiagram)
     (hr : μ.colLen 0 ≤ r) :
     ((∏ c ∈ μ.cells, μ.hookLength c) *
@@ -273,7 +290,7 @@ theorem prod_hookLength_mul_prod_betaNumber_sub_eq_prod_factorial (μ : YoungDia
   simp_rw [← prod_range_add_one_eq_factorial]
   exact μ.prod_apply_hookLength_mul_prod_apply_betaNumber_sub id hr
 
-/-! ### Erasing a corner -/
+/-! # Erasing a corner -/
 
 /-- Erasing a corner lowers the beta-number of its row by one and leaves the other beta-numbers
 unchanged. -/

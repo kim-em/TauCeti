@@ -18,99 +18,115 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Multiplicity
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Basic
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjacency, Laplacian and signless Laplacian spectra of a graph
 
-For a finite simple graph `G` on `n` vertices, `SimpleGraph.adjEigenvalues`,
-`SimpleGraph.lapEigenvalues` and `SimpleGraph.signlessLapEigenvalues` list the eigenvalues of the
-adjacency matrix `A`, the Laplacian `L` and the signless Laplacian `Q = D + A` with multiplicity,
-in nonincreasing order. The adjacency spectrum `adjSpectrum` is the multiset of the adjacency
-eigenvalues; the Laplacian and signless Laplacian spectra `lapSpectrum` and `signlessLapSpectrum`,
-defined in `TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues` and
-`TauCeti.Combinatorics.SimpleGraph.LapMatrix.Signless.Basic`, are likewise the multisets of their
-eigenvalues (`SimpleGraph.lapSpectrum_eq_map_lapEigenvalues`,
-`SimpleGraph.signlessLapSpectrum_eq_map_signlessLapEigenvalues`).
+For a finite simple graph $`G` on $`n` vertices, {name}`SimpleGraph.adjEigenvalues`,
+{name}`SimpleGraph.lapEigenvalues` and {name}`SimpleGraph.signlessLapEigenvalues` list the
+eigenvalues of the adjacency matrix $`A`, the Laplacian $`L` and the signless Laplacian $`Q = D + A`
+with multiplicity, in nonincreasing order. The adjacency spectrum
+{forward (full := SimpleGraph.adjSpectrum)}`adjSpectrum` is the multiset of the adjacency
+eigenvalues; the Laplacian and signless Laplacian spectra
+{name (full := SimpleGraph.lapSpectrum)}`lapSpectrum` and
+{name (full := SimpleGraph.signlessLapSpectrum)}`signlessLapSpectrum`, defined in
+{module}`TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues` and
+{module}`TauCeti.Combinatorics.SimpleGraph.LapMatrix.Signless.Basic`, are likewise the multisets of
+their eigenvalues ({name}`SimpleGraph.lapSpectrum_eq_map_lapEigenvalues`,
+{name}`SimpleGraph.signlessLapSpectrum_eq_map_signlessLapEigenvalues`).
 
-Membership in the adjacency spectrum is membership in the real spectrum of `A`, and it is the
-multiset of roots of the real characteristic polynomial. The characteristic polynomial of `A`
-is the product of `X - θ` over the adjacency spectrum, and the adjacency spectrum is the root
-multiset of the integer characteristic polynomial mapped to `ℝ`. The multiplicity of `θ` in the
-adjacency spectrum is the dimension of the eigenspace of `A` at `θ`. Consequently the
-characteristic polynomial vanishes at the largest eigenvalue `θ₁` and is nonnegative, indeed
-positive, beyond it; by interlacing, `θ₁` bounds the adjacency spectrum of every induced subgraph,
-including one on an empty vertex type. For a `k`-regular graph,
-`L = k I - A` reverses the order of the eigenvalues and `Q = k I + A` keeps it:
-`ν_{i+1} = k - θ_{n-i}` and `q_{i+1} = k + θ_{i+1}`.
+Membership in the adjacency spectrum is membership in the real spectrum of $`A`, and it is the
+multiset of roots of the real characteristic polynomial. The characteristic polynomial of $`A` is
+the product of $`X - \theta` over the adjacency spectrum, and the adjacency spectrum is the root
+multiset of the integer characteristic polynomial mapped to $`\mathbb{R}`. The multiplicity of
+$`\theta` in the adjacency spectrum is the dimension of the eigenspace of $`A` at $`\theta`.
+Consequently the characteristic polynomial vanishes at the largest eigenvalue $`\theta_1` and is
+nonnegative, indeed positive, beyond it; by interlacing, $`\theta_1` bounds the adjacency spectrum
+of every induced subgraph, including one on an empty vertex type. For a $`k`-regular graph,
+$`L = k I - A` reverses the order of the eigenvalues and $`Q = k I + A` keeps it:
+$`\nu_{i+1} = k - \theta_{n-i}` and $`q_{i+1} = k + \theta_{i+1}`.
 
-If `A = ∑ i, θ i • E i` over `ℝ` or `ℂ` for a complete orthogonal family of idempotent matrices
-`E` and reals `θ i`, the adjacency spectrum is `∑ i, replicate (rank (E i)) (θ i)`; for distinct
-`θ i` the multiplicity of `θ i` is `rank (E i)`. This turns a spectral decomposition built from
-explicit eigenvectors, possibly complex ones such as the characters of a cyclic group, into the
-adjacency spectrum with multiplicities.
+If $`A = \sum_i \theta(i) \cdot E(i)` over $`\mathbb{R}` or $`\mathbb{C}` for a complete orthogonal
+family of idempotent matrices $`E` and reals $`\theta i`, the adjacency spectrum is
+$`\sum_i \operatorname{replicate}(\operatorname{rank}(E(i)), \theta(i))`; for distinct $`\theta i`
+the multiplicity of $`\theta i` is $`\operatorname{rank}(E(i))`. This turns a spectral decomposition
+built from explicit eigenvectors, possibly complex ones such as the characters of a cyclic group,
+into the adjacency spectrum with multiplicities.
 
 ## Main definitions
 
-* `SimpleGraph.adjSpectrum`: the adjacency spectrum, as a multiset of reals.
+* {forward}`SimpleGraph.adjSpectrum`: the adjacency spectrum, as a multiset of reals.
 
-* `SimpleGraph.restrictedEigenvalues G`: the eigenvalues of the adjacency matrix with an
-  eigenvector whose entries sum to zero.
+* {forward}`SimpleGraph.restrictedEigenvalues` of $`G`: the eigenvalues of the adjacency matrix with
+  an eigenvector whose entries sum to zero.
 
 ## Main results
 
-* `SimpleGraph.restrictedEigenvalues_subset_spectrum`: every restricted eigenvalue is an
+* {forward}`SimpleGraph.restrictedEigenvalues_subset_spectrum`: every restricted eigenvalue is an
   eigenvalue of the adjacency matrix.
-* `SimpleGraph.IsRegularOfDegree.spectrum_adjMatrix_eq_insert`: the adjacency spectrum of a
+* {forward}`SimpleGraph.IsRegularOfDegree.spectrum_adjMatrix_eq_insert`: the adjacency spectrum of a
   regular graph consists of the degree and the restricted eigenvalues.
-* `SimpleGraph.Connected.natCast_notMem_restrictedEigenvalues`: the degree of a connected regular
-  graph is not a restricted eigenvalue.
-* `SimpleGraph.mem_adjSpectrum_iff`: membership is membership in the real spectrum.
-* `SimpleGraph.adjSpectrum_bot`, `SimpleGraph.lapSpectrum_bot`,
-  `SimpleGraph.signlessLapSpectrum_bot`: the empty graph has all three spectra `0ⁿ`.
-* `SimpleGraph.charpoly_adjMatrix_eq_prod`: `χ_A = ∏_{θ ∈ adjSpectrum} (X - θ)`.
-* `SimpleGraph.adjSpectrum_eq_roots`: the adjacency spectrum is the root multiset of the integer
-  characteristic polynomial.
-* `SimpleGraph.count_adjSpectrum`: the multiplicity of `θ` is the dimension of its eigenspace.
-* `SimpleGraph.count_adjSpectrum_eq_card_sub_rank`: the multiplicity of `θ` is the nullity of
-  `θ I - A`.
-* `SimpleGraph.IsRegularOfDegree.lapEigenvalues_eq`: for a `k`-regular graph,
-  `ν_{i+1} = k - θ_{n-i}` and `q_{i+1} = k + θ_{i+1}`; as multisets
-  (`SimpleGraph.IsRegularOfDegree.lapSpectrum_eq_map_adjSpectrum`,
-  `SimpleGraph.IsRegularOfDegree.signlessLapSpectrum_eq_map_adjSpectrum`), the Laplacian and
-  signless Laplacian spectra are the values `k - θ` and `k + θ` over the adjacency spectrum.
-* `SimpleGraph.sum_map_sq_adjSpectrum`: `∑ θᵢ² = 2m`.
-* `SimpleGraph.eval_charpoly_adjMatrix_largestEigenvalue`: `χ_A(θ₁) = 0`.
-* `SimpleGraph.eval_charpoly_adjMatrix_nonneg`, `SimpleGraph.eval_charpoly_adjMatrix_pos`:
-  `χ_A(x) ≥ 0` for `x ≥ θ₁`, and `χ_A(x) > 0` for `x > θ₁`.
-* `SimpleGraph.Embedding.le_largestEigenvalue_of_mem_adjSpectrum`: every adjacency eigenvalue of
-  an induced subgraph is at most `θ₁` of the ambient graph.
-* `SimpleGraph.sum_map_pow_three_adjSpectrum`: `∑ θᵢ³ = 6t`, where `t` is the number of
-  triangles.
-* `SimpleGraph.adjSpectrum_eq_sum_replicate_rank`: if `A = ∑ i, θ i • E i` for complete
-  orthogonal idempotents `E`, the adjacency spectrum is `∑ i, replicate (rank (E i)) (θ i)`.
-* `SimpleGraph.count_adjSpectrum_eq_rank`: for distinct `θ i`, the multiplicity of `θ i` is
-  `rank (E i)`.
-* `SimpleGraph.IsRegularOfDegree.algebraicConnectivity_eq`: for a `k`-regular graph on a
-  nonempty vertex type, the algebraic connectivity is `k - θ₂`.
-* `SimpleGraph.largestEigenvalue_eq_of_adjSpectrum_eq`: `θ₁` is determined by the adjacency
+* {forward}`SimpleGraph.Connected.natCast_notMem_restrictedEigenvalues`: the degree of a connected
+  regular graph is not a restricted eigenvalue.
+* {forward}`SimpleGraph.mem_adjSpectrum_iff`: membership is membership in the real spectrum.
+* {forward}`SimpleGraph.adjSpectrum_bot`, {forward}`SimpleGraph.lapSpectrum_bot`,
+  {forward}`SimpleGraph.signlessLapSpectrum_bot`: the empty graph has all three spectra $`0^n`.
+* {forward}`SimpleGraph.charpoly_adjMatrix_eq_prod`:
+  $`\chi_A = \prod_{\theta \in \operatorname{adjSpectrum}} (X - \theta)`.
+* {forward}`SimpleGraph.adjSpectrum_eq_roots`: the adjacency spectrum is the root multiset of the
+  integer characteristic polynomial.
+* {forward}`SimpleGraph.count_adjSpectrum`: the multiplicity of $`\theta` is the dimension of its
+  eigenspace.
+* {forward}`SimpleGraph.count_adjSpectrum_eq_card_sub_rank`: the multiplicity of $`\theta` is the
+  nullity of $`\theta I - A`.
+* {forward}`SimpleGraph.IsRegularOfDegree.lapEigenvalues_eq`: for a $`k`-regular graph,
+  $`\nu_{i+1} = k - \theta_{n-i}` and $`q_{i+1} = k + \theta_{i+1}`; as multisets
+  ({forward}`SimpleGraph.IsRegularOfDegree.lapSpectrum_eq_map_adjSpectrum`,
+  {forward}`SimpleGraph.IsRegularOfDegree.signlessLapSpectrum_eq_map_adjSpectrum`), the Laplacian
+  and signless Laplacian spectra are the values $`k - \theta` and $`k + \theta` over the adjacency
   spectrum.
-* `SimpleGraph.Iso.adjSpectrum_eq`: isomorphic graphs have the same adjacency spectrum.
+* {forward}`SimpleGraph.sum_map_sq_adjSpectrum`: $`\sum \theta_i^2 = 2m`.
+* {forward}`SimpleGraph.eval_charpoly_adjMatrix_largestEigenvalue`: $`\chi_A(\theta_1) = 0`.
+* {forward}`SimpleGraph.eval_charpoly_adjMatrix_nonneg`,
+  {forward}`SimpleGraph.eval_charpoly_adjMatrix_pos`: $`\chi_A(x) \ge 0` for $`x \ge \theta_1`, and
+  $`\chi_A(x) > 0` for $`x > \theta_1`.
+* {forward}`SimpleGraph.Embedding.le_largestEigenvalue_of_mem_adjSpectrum`: every adjacency
+  eigenvalue of an induced subgraph is at most $`\theta_1` of the ambient graph.
+* {forward}`SimpleGraph.sum_map_pow_three_adjSpectrum`: $`\sum \theta_i^3 = 6t`, where $`t` is the
+  number of triangles.
+* {forward}`SimpleGraph.adjSpectrum_eq_sum_replicate_rank`: if $`A = \sum_i \theta(i) \cdot E(i)`
+  for complete orthogonal idempotents $`E`, the adjacency spectrum is
+  $`\sum_i \operatorname{replicate}(\operatorname{rank}(E(i)), \theta(i))`.
+* {forward}`SimpleGraph.count_adjSpectrum_eq_rank`: for distinct $`\theta i`, the multiplicity of
+  $`\theta i` is $`\operatorname{rank}(E(i))`.
+* {forward}`SimpleGraph.IsRegularOfDegree.algebraicConnectivity_eq`: for a $`k`-regular graph on a
+  nonempty vertex type, the algebraic connectivity is $`k - \theta_2`.
+* {forward}`SimpleGraph.largestEigenvalue_eq_of_adjSpectrum_eq`: $`\theta_1` is determined by the
+  adjacency spectrum.
+* {forward}`SimpleGraph.Iso.adjSpectrum_eq`: isomorphic graphs have the same adjacency spectrum.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012), §1.3,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012), §1.3,
   p. 4, and §1.3.1, p. 4.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993), Additional
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993), Additional
   result 2j, p. 13.
 
-The definitions and proofs are adapted from `ASGT/GraphSpectra/Basic.lean` and
-`ASGT/GraphSpectra/SpectralTheory.lean` of the project `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT), where the Laplacian eigenvalues are listed in increasing
-order. The multiset forms of the regular-graph Laplacian and signless Laplacian spectra,
-`SimpleGraph.IsRegularOfDegree.lapSpectrum_eq_map_adjSpectrum` and
-`SimpleGraph.IsRegularOfDegree.signlessLapSpectrum_eq_map_adjSpectrum`, are adapted from
-`IsRegularOfDegree.lapSpectrum` and `IsRegularOfDegree.signlessLapSpectrum` in
-`ASGT/LineSystemsAndSwitching/SpectralDetermination.lean` of the same project.
+The definitions and proofs are adapted from
+[ASGT/GraphSpectra/Basic.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/Basic.lean)
+and
+[ASGT/GraphSpectra/SpectralTheory.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/SpectralTheory.lean)
+of the project lean-ASGT (https://github.com/bjbraams/lean-ASGT), where the Laplacian eigenvalues
+are listed in increasing order. The multiset forms of the regular-graph Laplacian and signless
+Laplacian spectra, {forward}`SimpleGraph.IsRegularOfDegree.lapSpectrum_eq_map_adjSpectrum` and
+{forward}`SimpleGraph.IsRegularOfDegree.signlessLapSpectrum_eq_map_adjSpectrum`, are adapted from
+the source's lemma IsRegularOfDegree.lapSpectrum and the source's lemma
+IsRegularOfDegree.signlessLapSpectrum in
+[ASGT/LineSystemsAndSwitching/SpectralDetermination.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/LineSystemsAndSwitching/SpectralDetermination.lean)
+of the same project.
 -/
 
 public section
@@ -126,7 +142,7 @@ variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {k : �
 /-! ### Restricted eigenvalues -/
 
 variable (G) in
-/-- The **restricted eigenvalues** of a graph: the eigenvalues of the adjacency matrix with an
+/-- The *restricted eigenvalues* of a graph: the eigenvalues of the adjacency matrix with an
 eigenvector whose entries sum to zero. For a regular graph they are the eigenvalues of the
 adjacency matrix on the orthogonal complement of the all-ones vector. -/
 def restrictedEigenvalues : Set ℝ :=
@@ -139,7 +155,7 @@ theorem mem_restrictedEigenvalues_iff :
       ∃ u : V → ℝ, u ≠ 0 ∧ ∑ x, u x = 0 ∧ G.adjMatrix ℝ *ᵥ u = θ • u :=
   Iff.rfl
 
-/-- **The degree of a connected regular graph is not a restricted eigenvalue.** -/
+/-- *The degree of a connected regular graph is not a restricted eigenvalue.* -/
 theorem Connected.natCast_notMem_restrictedEigenvalues (hc : G.Connected)
     (hk : G.IsRegularOfDegree k) : (k : ℝ) ∉ G.restrictedEigenvalues := by
   rintro ⟨u, hu, hsum, hA⟩
@@ -184,7 +200,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableR
 /-- The adjacency spectrum: the multiset of the eigenvalues of the real adjacency matrix. -/
 noncomputable def adjSpectrum : Multiset ℝ := Multiset.map G.adjEigenvalues univ.val
 
-/-- The defining formula of `SimpleGraph.adjSpectrum`. -/
+/-- The defining formula of {name}`SimpleGraph.adjSpectrum`. -/
 theorem adjSpectrum_def : G.adjSpectrum = Multiset.map G.adjEigenvalues univ.val := (rfl)
 
 /-- The adjacency spectrum has one element for each vertex. -/
@@ -195,12 +211,12 @@ theorem card_adjSpectrum : Multiset.card G.adjSpectrum = Fintype.card V := by
 /-! ### Spectra as roots of characteristic polynomials -/
 
 /-- The adjacency spectrum is the multiset of roots of the real characteristic polynomial of
-`A`. -/
+$`A`. -/
 theorem adjSpectrum_eq_roots_charpoly : G.adjSpectrum = (G.adjMatrix ℝ).charpoly.roots := by
   simp [(G.isHermitian_adjMatrix ℝ).roots_charpoly_eq_eigenvalues₀, adjSpectrum_def,
     adjEigenvalues_def]
 
-/-- Adding `t` times the identity to the adjacency matrix shifts its spectrum by `t`. -/
+/-- Adding {lean}`t` times the identity to the adjacency matrix shifts its spectrum by {lean}`t`. -/
 theorem roots_charpoly_adjMatrix_add_smul_one (t : ℝ) :
     (G.adjMatrix ℝ + t • 1).charpoly.roots = G.adjSpectrum.map (· + t) := by
   have hA := G.isHermitian_adjMatrix ℝ
@@ -210,34 +226,34 @@ theorem roots_charpoly_adjMatrix_add_smul_one (t : ℝ) :
     adjEigenvalues_def, Multiset.map_map]
   exact Multiset.map_congr rfl fun i _ ↦ by simp [Pi.add_apply]
 
-/-- Membership in the adjacency spectrum is membership in the real spectrum of `A`. -/
+/-- Membership in the adjacency spectrum is membership in the real spectrum of $`A`. -/
 theorem mem_adjSpectrum_iff {θ : ℝ} : θ ∈ G.adjSpectrum ↔ θ ∈ spectrum ℝ (G.adjMatrix ℝ) := by
   rw [adjSpectrum_eq_roots_charpoly, mem_roots (charpoly_monic _).ne_zero,
     mem_spectrum_iff_isRoot_charpoly]
 
-/-- The empty graph on `n` vertices has adjacency spectrum `0` with multiplicity `n`. -/
+/-- The empty graph on $`n` vertices has adjacency spectrum $`0` with multiplicity $`n`. -/
 @[simp]
 theorem adjSpectrum_bot :
     (⊥ : SimpleGraph V).adjSpectrum = Multiset.replicate (Fintype.card V) 0 := by
   rw [adjSpectrum_eq_roots_charpoly, adjMatrix_bot, charpoly_zero, roots_X_pow,
     Multiset.nsmul_singleton]
 
-/-- The empty graph on `n` vertices has Laplacian spectrum `0` with multiplicity `n`. -/
+/-- The empty graph on $`n` vertices has Laplacian spectrum $`0` with multiplicity $`n`. -/
 @[simp]
 theorem lapSpectrum_bot :
     (⊥ : SimpleGraph V).lapSpectrum = Multiset.replicate (Fintype.card V) 0 := by
   rw [lapSpectrum_eq_roots_charpoly, lapMatrix_bot, charpoly_zero, roots_X_pow,
     Multiset.nsmul_singleton]
 
-/-- The empty graph on `n` vertices has signless Laplacian spectrum `0` with multiplicity `n`. -/
+/-- The empty graph on $`n` vertices has signless Laplacian spectrum $`0` with multiplicity $`n`. -/
 @[simp]
 theorem signlessLapSpectrum_bot :
     (⊥ : SimpleGraph V).signlessLapSpectrum = Multiset.replicate (Fintype.card V) 0 := by
   rw [signlessLapSpectrum_eq_roots_charpoly, signlessLapMatrix_bot, charpoly_zero, roots_X_pow,
     Multiset.nsmul_singleton]
 
-/-- **The characteristic polynomial factors over the spectrum**: `χ_A = ∏_{θ} (X - θ)`, over
-the adjacency spectrum with multiplicity. -/
+/-- *The characteristic polynomial factors over the spectrum*:
+$`\chi_A = \prod_{\theta} (X - \theta)`, over the adjacency spectrum with multiplicity. -/
 theorem charpoly_adjMatrix_eq_prod :
     (G.adjMatrix ℝ).charpoly = (G.adjSpectrum.map fun θ ↦ X - C θ).prod := by
   rw [adjSpectrum_eq_roots_charpoly]
@@ -245,13 +261,13 @@ theorem charpoly_adjMatrix_eq_prod :
   rw [← adjSpectrum_eq_roots_charpoly, card_adjSpectrum, charpoly_natDegree_eq_dim]
 
 /-- The adjacency spectrum is the multiset of roots of the integer characteristic polynomial of
-`A`, mapped to `ℝ`. -/
+$`A`, mapped to $`\mathbb{R}`. -/
 theorem adjSpectrum_eq_roots :
     G.adjSpectrum = ((G.adjMatrix ℤ).charpoly.map (Int.castRingHom ℝ)).roots := by
   rw [← charpoly_map, adjMatrix_map, adjSpectrum_eq_roots_charpoly]
 
-/-- The multiplicity of `θ` in the adjacency spectrum is the dimension of the eigenspace of `A`
-at `θ`. -/
+/-- The multiplicity of {lean}`θ` in the adjacency spectrum is the dimension of the eigenspace of
+$`A` at {lean}`θ`. -/
 theorem count_adjSpectrum (θ : ℝ) :
     G.adjSpectrum.count θ = finrank ℝ (End.eigenspace (toLin' (G.adjMatrix ℝ)) θ) := by
   have h := (G.isHermitian_adjMatrix ℝ).card_filter_eigenvalues₀_eq θ
@@ -260,7 +276,7 @@ theorem count_adjSpectrum (θ : ℝ) :
     toLin'_apply', ← h]
   simp_rw [eq_comm (a := θ)]
 
-/-- The multiplicity of `θ` in the adjacency spectrum is the nullity of `θ I - A`. -/
+/-- The multiplicity of {lean}`θ` in the adjacency spectrum is the nullity of $`\theta I - A`. -/
 theorem count_adjSpectrum_eq_card_sub_rank (θ : ℝ) :
     G.adjSpectrum.count θ = Fintype.card V - (θ • (1 : Matrix V V ℝ) - G.adjMatrix ℝ).rank := by
   have h : End.eigenspace (toLin' (G.adjMatrix ℝ)) θ =
@@ -271,8 +287,8 @@ theorem count_adjSpectrum_eq_card_sub_rank (θ : ℝ) :
 
 /-! ### Regular graphs -/
 
-/-- For a `k`-regular graph, `ν_{i+1} = k - θ_{n-i}`, at the reversed index, and
-`q_{i+1} = k + θ_{i+1}`, at the same index. -/
+/-- For a {lean}`k`-regular graph, $`\nu_{i+1} = k - \theta_{n-i}`, at the reversed index, and
+$`q_{i+1} = k + \theta_{i+1}`, at the same index. -/
 theorem IsRegularOfDegree.lapEigenvalues_eq {k : ℕ} (hG : G.IsRegularOfDegree k)
     (i : Fin (Fintype.card V)) :
     G.lapEigenvalues i = k - G.adjEigenvalues i.rev ∧
@@ -294,8 +310,8 @@ theorem IsRegularOfDegree.lapEigenvalues_eq {k : ℕ} (hG : G.IsRegularOfDegree 
       hA.eigenvalues₀_add_smul_one _ hQ', Pi.add_apply, add_comm, adjEigenvalues_def]
 
 variable {G} in
-/-- For a `k`-regular graph the Laplacian spectrum consists of the values `k - θ` for `θ` in the
-adjacency spectrum. -/
+/-- For a {lean}`k`-regular graph the Laplacian spectrum consists of the values $`k - \theta` for
+$`\theta` in the adjacency spectrum. -/
 theorem IsRegularOfDegree.lapSpectrum_eq_map_adjSpectrum {k : ℕ} (hG : G.IsRegularOfDegree k) :
     G.lapSpectrum = G.adjSpectrum.map fun θ ↦ (k : ℝ) - θ := by
   have h : G.lapEigenvalues = (fun θ ↦ (k : ℝ) - θ) ∘ G.adjEigenvalues ∘ Fin.revPerm :=
@@ -305,8 +321,8 @@ theorem IsRegularOfDegree.lapSpectrum_eq_map_adjSpectrum {k : ℕ} (hG : G.IsReg
     Multiset.map_univ_val_equiv, adjSpectrum_def]
 
 variable {G} in
-/-- For a `k`-regular graph the signless Laplacian spectrum consists of the values `k + θ` for `θ`
-in the adjacency spectrum. -/
+/-- For a {lean}`k`-regular graph the signless Laplacian spectrum consists of the values
+$`k + \theta` for $`\theta` in the adjacency spectrum. -/
 theorem IsRegularOfDegree.signlessLapSpectrum_eq_map_adjSpectrum {k : ℕ}
     (hG : G.IsRegularOfDegree k) :
     G.signlessLapSpectrum = G.adjSpectrum.map fun θ ↦ (k : ℝ) + θ := by
@@ -352,7 +368,8 @@ theorem eval_charpoly_adjMatrix_largestEigenvalue [Nonempty V] :
   rw [adjSpectrum_eq_roots_charpoly] at h
   exact isRoot_of_mem_roots h
 
-/-- The characteristic polynomial of the adjacency matrix is nonnegative on `[θ₁(G), ∞)`. -/
+/-- The characteristic polynomial of the adjacency matrix is nonnegative on
+$`[\theta_1(G), \infty)`. -/
 theorem eval_charpoly_adjMatrix_nonneg [Nonempty V] {x : ℝ} (hx : G.largestEigenvalue ≤ x) :
     0 ≤ (G.adjMatrix ℝ).charpoly.eval x := by
   rw [charpoly_adjMatrix_eq_prod, eval_multiset_prod, Multiset.map_map]
@@ -360,7 +377,8 @@ theorem eval_charpoly_adjMatrix_nonneg [Nonempty V] {x : ℝ} (hx : G.largestEig
   obtain ⟨θ, hθ, rfl⟩ := Multiset.mem_map.1 hy
   simpa using (G.le_largestEigenvalue_of_mem_adjSpectrum hθ).trans hx
 
-/-- The characteristic polynomial of the adjacency matrix is positive on `(θ₁(G), ∞)`. -/
+/-- The characteristic polynomial of the adjacency matrix is positive on $`(\theta_1(G), \infty)`.
+-/
 theorem eval_charpoly_adjMatrix_pos [Nonempty V] {x : ℝ} (hx : G.largestEigenvalue < x) :
     0 < (G.adjMatrix ℝ).charpoly.eval x := by
   rw [charpoly_adjMatrix_eq_prod, eval_multiset_prod, Multiset.map_map]
@@ -371,8 +389,8 @@ theorem eval_charpoly_adjMatrix_pos [Nonempty V] {x : ℝ} (hx : G.largestEigenv
 /-! ### The algebraic connectivity of a regular graph -/
 
 variable {G} in
-/-- For a `k`-regular graph on a nonempty vertex type, the algebraic connectivity is `k - θ₂`.
-(On one vertex, `k = 0` and both sides are `0`.) -/
+/-- For a {lean}`k`-regular graph on a nonempty vertex type, the algebraic connectivity is
+$`k - \theta_2`. (On one vertex, $`k = 0` and both sides are $`0`.) -/
 theorem IsRegularOfDegree.algebraicConnectivity_eq [Nonempty V] {k : ℕ}
     (hG : G.IsRegularOfDegree k) : G.algebraicConnectivity = k - G.secondAdjEigenvalue := by
   rcases lt_or_ge (Fintype.card V) 2 with hV | hV
@@ -394,9 +412,10 @@ section Idempotents
 
 variable {G} {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] {E : ι → Matrix V V 𝕜} {θ : ι → ℝ}
 
-/-- **The adjacency spectrum of an idempotent decomposition.** If the adjacency matrix over `𝕜`
-is `∑ i, θ i • E i` for a complete orthogonal family of idempotent matrices `E` and reals `θ i`,
-the adjacency spectrum is `∑ i, replicate (rank (E i)) (θ i)`. -/
+/-- *The adjacency spectrum of an idempotent decomposition.* If the adjacency matrix over {lean}`𝕜`
+is {lean}`∑ i, θ i • E i` for a complete orthogonal family of idempotent matrices {lean}`E` and
+reals $`\theta i`, the adjacency spectrum is
+$`\sum_i \operatorname{replicate}(\operatorname{rank}(E(i)), \theta(i))`. -/
 theorem adjSpectrum_eq_sum_replicate_rank (hE : CompleteOrthogonalIdempotents E)
     (hA : G.adjMatrix 𝕜 = ∑ i, (θ i : 𝕜) • E i) :
     G.adjSpectrum = ∑ i, Multiset.replicate (E i).rank (θ i) := by
@@ -408,9 +427,9 @@ theorem adjSpectrum_eq_sum_replicate_rank (hE : CompleteOrthogonalIdempotents E)
     (G.isHermitian_adjMatrix ℝ).eigenvalues₀_map_algebraMap hS, adjSpectrum_def,
     adjEigenvalues_def]
 
-/-- If the adjacency matrix over `𝕜` is `∑ i, θ i • E i` for a complete orthogonal family of
-idempotent matrices `E` and distinct reals `θ i`, the multiplicity of `θ i` in the adjacency
-spectrum is `rank (E i)`. -/
+/-- If the adjacency matrix over {lean}`𝕜` is {lean}`∑ i, θ i • E i` for a complete orthogonal
+family of idempotent matrices {lean}`E` and distinct reals {lean}`θ i`, the multiplicity of
+{lean}`θ i` in the adjacency spectrum is {lean}`rank (E i)`. -/
 theorem count_adjSpectrum_eq_rank (hE : CompleteOrthogonalIdempotents E)
     (hA : G.adjMatrix 𝕜 = ∑ i, (θ i : 𝕜) • E i) (hθ : Function.Injective θ) (i : ι) :
     G.adjSpectrum.count (θ i) = (E i).rank := by
@@ -424,8 +443,8 @@ variable {W : Type*} [Fintype W] [DecidableEq W] {G} {H : SimpleGraph W} [Decida
 
 /-! ### Induced subgraphs -/
 
-/-- Every adjacency eigenvalue of an induced subgraph is at most the largest adjacency eigenvalue
-of the ambient graph. Unlike `SimpleGraph.Embedding.largestEigenvalue_le`, the induced subgraph
+/-- Every adjacency eigenvalue of an induced subgraph is at most the largest adjacency eigenvalue of
+the ambient graph. Unlike {name}`SimpleGraph.Embedding.largestEigenvalue_le`, the induced subgraph
 may have an empty vertex type. -/
 theorem Embedding.le_largestEigenvalue_of_mem_adjSpectrum [Nonempty V] (f : H ↪g G) {θ : ℝ}
     (hθ : θ ∈ H.adjSpectrum) : θ ≤ G.largestEigenvalue := by

@@ -15,9 +15,10 @@ set_option doc.verso true
 /-!
 # Distance graphs and antipodal graphs
 
-The _distance-$`i` graph_ `G.distanceGraph i` of a graph $`G` joins two distinct vertices when they
-are at distance $`i` in $`G`. A graph is _antipodal_ when two distinct vertices at distance
-$`\operatorname{diam}` from a common vertex are at distance $`\operatorname{diam}` from each other.
+The _distance-$`i` graph_ $`\operatorname{distanceGraph}(G, i)` of a graph $`G` joins two distinct
+vertices when they are at distance $`i` in $`G`. A graph is _antipodal_ when two distinct vertices
+at distance $`\operatorname{diam}` from a common vertex are at distance $`\operatorname{diam}` from
+each other.
 
 ## Main definitions
 
@@ -34,7 +35,7 @@ $`\operatorname{diam}` from a common vertex are at distance $`\operatorname{diam
 ## Implementation notes
 
 Antipodal distance-regular graphs were formalized before in PaperLib
-(`Combinatorics/DistanceRegular/TaylorGraph.lean`, google-deepmind/formal-papers).
+(the file Combinatorics/DistanceRegular/TaylorGraph.lean, google-deepmind/formal-papers).
 -/
 
 public section

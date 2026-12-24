@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Notation.Indicator
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Finset.Sum
 import TauCeti.Computability.Primrec.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive recursive operations on binary finite-set codes
@@ -17,18 +20,18 @@ import TauCeti.Computability.Primrec.List
 Primitive recursion certificates for membership, cardinality, the characteristic function,
 bounded filtering, and least-element search on binary finite-set codes. This file also
 certifies codes for list entries, ranges, images, finite products, and tagged sums.
-The certificates use Mathlib's `Finset.equivBitIndices` and the code operations in
-`TauCeti.Data.Nat.Bit.Indices`.
+The certificates use Mathlib's {name}`Finset.equivBitIndices` and the code operations in
+{module}`TauCeti.Data.Nat.Bit.Indices`.
 
 The certificates are uniform in their numerical inputs and, for bounded filtering, in the
 primitive recursive predicate, so they can be used in computable finite-stage constructions.
 For finite sets over any primitive-codable type, membership is a primitive recursive predicate
-(`Set.Finite.primrecPred`).
+({forward}`Set.Finite.primrecPred`).
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter II.2.
-* Mathlib's `Finset.equivBitIndices` supplies the binary finite-set equivalence.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter II.2.
+* Mathlib's {name}`Finset.equivBitIndices` supplies the binary finite-set equivalence.
 -/
 
 public section
@@ -85,13 +88,13 @@ theorem equivBitIndices_symm_toFinset :
     by_cases hx : x ∈ l.toFinset <;>
       simp [hx, Finset.equivBitIndices_symm_apply, Finset.sum_insert, add_comm]
 
-/-- The code `2 ^ n - 1` of `Finset.range n` is primitive recursive in `n`. -/
+/-- The code $`2^n - 1` of {forward_lean}`Finset.range n` is primitive recursive in $`n`. -/
 theorem equivBitIndices_symm_range :
     Primrec fun n => Finset.equivBitIndices.symm (Finset.range n) :=
   (equivBitIndices_symm_toFinset.comp list_range).of_eq fun n => by rw [List.toFinset_range]
 
-/-- Binary codes of filtered initial intervals `(Finset.range (b a)).filter (p a)` are primitive
-recursive, uniformly in the bound and predicate. -/
+/-- Binary codes of filtered initial intervals $`\{x \in \operatorname{range}(b(a)) \mid p(a, x)\}`
+are primitive recursive, uniformly in the bound and predicate. -/
 theorem equivBitIndices_symm_filter_range {α : Type*} [Primcodable α]
     {b : α → ℕ} {p : α → ℕ → Bool} (hb : Primrec b) (hp : Primrec₂ p) :
     Primrec fun a => Finset.equivBitIndices.symm ((Finset.range (b a)).filter fun x => p a x) := by

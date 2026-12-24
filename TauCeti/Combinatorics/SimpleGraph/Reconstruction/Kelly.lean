@@ -10,37 +10,42 @@ public import Mathlib.Combinatorics.SimpleGraph.Copy
 public import TauCeti.Combinatorics.SimpleGraph.Reconstruction.Basic
 import TauCeti.Combinatorics.SimpleGraph.Counting
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kelly's lemma
 
-Let `G` be a graph on a finite vertex type `V` with `n` vertices and `F` a graph on `W`. A copy of
-`F` in `G` has `|W|` vertices, so it survives in exactly `n - |W|` of the vertex-deleted subgraphs
-`G.induce {v}ᶜ`. Summing over the vertices, the copies of `F` in the vertex-deleted subgraphs of `G`
-number `n - |W|` times the copies of `F` in `G`, for labelled copies (injective homomorphisms,
-`SimpleGraph.labelledCopyCount`) and unlabelled ones (subgraphs isomorphic to `F`,
-`SimpleGraph.copyCount`) alike. The identity needs no hypothesis: when `|W| ≥ n` both sides vanish.
+Let $`G` be a graph on a finite vertex type $`V` with $`n` vertices and $`F` a graph on $`W`. A copy
+of $`F` in $`G` has $`|W|` vertices, so it survives in exactly $`n - |W|` of the vertex-deleted
+subgraphs {name}`SimpleGraph.induce` $`G` $`\{v\}ᶜ`. Summing over the vertices, the copies of $`F`
+in the vertex-deleted subgraphs of $`G` number $`n - |W|` times the copies of $`F` in $`G`, for
+labelled copies (injective homomorphisms, {name}`SimpleGraph.labelledCopyCount`) and unlabelled ones
+(subgraphs isomorphic to $`F`, {name}`SimpleGraph.copyCount`) alike. The identity needs no
+hypothesis: when $`|W| \ge n` both sides vanish.
 
 Hypomorphic graphs have isomorphic vertex-deleted subgraphs, hence equal sums over them (the
-left-hand sides), so when `F` has fewer vertices than `G` they contain equally many copies of
-`F`. This is *Kelly's lemma*. The bound on `|W|` is needed: `K₂` and the edgeless graph on two
-vertices are hypomorphic (`SimpleGraph.isHypomorphic_top_bot_fin_two`), and only the first
-contains a copy of `K₂`.
+left-hand sides), so when $`F` has fewer vertices than $`G` they contain equally many copies of
+$`F`. This is _Kelly's lemma_. The bound on $`|W|` is needed: $`K_2` and the edgeless graph on two
+vertices are hypomorphic ({name}`SimpleGraph.isHypomorphic_top_bot_fin_two`), and only the first
+contains a copy of $`K_2`.
 
 ## Main results
 
-* `SimpleGraph.sum_labelledCopyCount_induce_compl_singleton` and
-  `SimpleGraph.sum_copyCount_induce_compl_singleton`: the sum over `v` of the copies of `F` in
-  `G.induce {v}ᶜ` is `(n - |W|)` times the copies of `F` in `G`.
-* `SimpleGraph.IsHypomorphic.labelledCopyCount_eq` and `SimpleGraph.IsHypomorphic.copyCount_eq`:
-  **Kelly's lemma**, hypomorphic graphs contain equally many copies of every graph with fewer
-  vertices.
+* {forward}`SimpleGraph.sum_labelledCopyCount_induce_compl_singleton` and
+  {forward}`SimpleGraph.sum_copyCount_induce_compl_singleton`: the sum over $`v` of the copies of
+  $`F` in {name}`SimpleGraph.induce` $`G` $`\{v\}ᶜ` is $`(n - |W|)` times the copies of $`F` in
+  $`G`.
+* {forward}`SimpleGraph.IsHypomorphic.labelledCopyCount_eq` and
+  {forward}`SimpleGraph.IsHypomorphic.copyCount_eq`: *Kelly's lemma*, hypomorphic graphs contain
+  equally many copies of every graph with fewer vertices.
 
 ## References
 
-* P. J. Kelly, *A congruence theorem for trees*, Pacific J. Math. 7 (1957) 961–968, the counting
+* P. J. Kelly, _A congruence theorem for trees_, Pacific J. Math. 7 (1957) 961–968, the counting
   argument before Lemma 1, and Lemma 1.
-* J. A. Bondy, U. S. R. Murty, *Graph Theory*, Graduate Texts in Mathematics 244, Springer, 2008,
+* J. A. Bondy, U. S. R. Murty, _Graph Theory_, Graduate Texts in Mathematics 244, Springer, 2008,
   Lemma 2.20.
 -/
 
@@ -54,9 +59,10 @@ variable {V W : Type*} [Fintype V]
 
 variable [DecidableEq V]
 
-/-- Summed over the vertices `v`, the labelled copies of `F` in the vertex-deleted subgraphs
-`G.induce {v}ᶜ` number `card V - card W` times the labelled copies of `F` in `G`: a copy of `F` in
-`G` avoids exactly `card V - card W` vertices. -/
+/-- Summed over the vertices $`v`, the labelled copies of {lean}`F` in the vertex-deleted subgraphs
+{name}`SimpleGraph.induce` $`G` $`\{v\}ᶜ` number $`\operatorname{card} V - \operatorname{card} W`
+times the labelled copies of {lean}`F` in {lean}`G`: a copy of {lean}`F` in {lean}`G` avoids exactly
+$`\operatorname{card} V - \operatorname{card} W` vertices. -/
 theorem sum_labelledCopyCount_induce_compl_singleton [Fintype W] (G : SimpleGraph V)
     (F : SimpleGraph W) :
     ∑ v, (G.induce {v}ᶜ).labelledCopyCount F =
@@ -68,9 +74,10 @@ theorem sum_labelledCopyCount_induce_compl_singleton [Fintype W] (G : SimpleGrap
   congr 1
   rw [labelledCopyCount, Fintype.card_eq_nat_card]
 
-/-- Summed over the vertices `v`, the unlabelled copies of `F` in the vertex-deleted subgraphs
-`G.induce {v}ᶜ` number `card V - Nat.card W` times the unlabelled copies of `F` in `G`: a subgraph
-of `G` isomorphic to `F` avoids exactly `card V - Nat.card W` vertices. -/
+/-- Summed over the vertices $`v`, the unlabelled copies of {lean}`F` in the vertex-deleted
+subgraphs {name}`SimpleGraph.induce` $`G` $`\{v\}ᶜ` number {forward_lean}`card V - Nat.card W` times
+the unlabelled copies of {lean}`F` in {lean}`G`: a subgraph of {lean}`G` isomorphic to {lean}`F`
+avoids exactly {forward_lean}`card V - Nat.card W` vertices. -/
 theorem sum_copyCount_induce_compl_singleton (G : SimpleGraph V) (F : SimpleGraph W) :
     ∑ v, (G.induce {v}ᶜ).copyCount F = (Fintype.card V - Nat.card W) * G.copyCount F := by
   classical
@@ -81,7 +88,7 @@ theorem sum_copyCount_induce_compl_singleton (G : SimpleGraph V) (F : SimpleGrap
   rw [copyCount, Fintype.card_eq_nat_card]
 
 omit [DecidableEq V] in
-/-- **Kelly's lemma**, labelled form: hypomorphic graphs contain equally many labelled copies of
+/-- *Kelly's lemma*, labelled form: hypomorphic graphs contain equally many labelled copies of
 every graph with fewer vertices. -/
 theorem IsHypomorphic.labelledCopyCount_eq [Fintype W] {G H : SimpleGraph V}
     (h : G.IsHypomorphic H) (F : SimpleGraph W) (hW : Fintype.card W < Fintype.card V) :
@@ -93,7 +100,7 @@ theorem IsHypomorphic.labelledCopyCount_eq [Fintype W] {G H : SimpleGraph V}
   exact Fintype.sum_congr _ _ fun v => (isHypomorphic_iff.1 h v).some.labelledCopyCount_eq F
 
 omit [DecidableEq V] in
-/-- **Kelly's lemma**, unlabelled form: hypomorphic graphs contain equally many subgraphs isomorphic
+/-- *Kelly's lemma*, unlabelled form: hypomorphic graphs contain equally many subgraphs isomorphic
 to any graph with fewer vertices. -/
 theorem IsHypomorphic.copyCount_eq {G H : SimpleGraph V} (h : G.IsHypomorphic H)
     (F : SimpleGraph W) (hW : Nat.card W < Fintype.card V) :

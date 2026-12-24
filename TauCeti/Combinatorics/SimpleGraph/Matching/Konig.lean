@@ -12,6 +12,9 @@ import TauCeti.Combinatorics.Graph.Bipartition
 import TauCeti.Combinatorics.Graph.Matching.OfSimpleGraph
 import TauCeti.Combinatorics.Graph.Matching.VertexCover
 import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kőnig's theorem, the Kőnig–Ore deficiency formula, and Hall's theorem
@@ -19,59 +22,68 @@ import TauCeti.Combinatorics.SimpleGraph.Bipartite.Basic
 This file proves Kőnig's min-max theorem, Kőnig's edge cover theorem, and the Kőnig–Ore deficiency
 theorem for finite bipartite simple graphs, together with the resulting Hall marriage equivalences:
 
-* **Kőnig's theorem** (`SimpleGraph.IsBipartite.matchingNum_eq_vertexCoverNum`): in every finite
-  bipartite simple graph `G`, `G.matchingNum = G.vertexCoverNum`. Combining
-  `h.matchingNum_eq_vertexCoverNum` with the general duality lemmas in
-  `TauCeti.Combinatorics.SimpleGraph.Matching.Basic` yields extremal witnesses
-  (`SimpleGraph.exists_isMaximumMatching_isMinimumVertexCover_encard_eq_of_matchingNum_eq` and
-  `SimpleGraph.IsBipartite.exists_isMaximumMatching_isMinimumVertexCover_ncard_eq`), universal
-  equal-size duality (`encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq`), and
-  dual-witness characterizations in `ℕ∞` and `ℕ`.
-* **Kőnig's edge cover theorem** (`SimpleGraph.IsBipartite.indepNum_eq_edgeCoverNum`): in a finite
-  bipartite simple graph in which every vertex has a neighbour, `α(G) = ρ(G)`. It follows from
-  Kőnig's theorem `ν = τ`, Gallai's identity `α + τ = n`
-  (`SimpleGraph.indepNum_add_vertexCoverNum_eq_enatCard`) and Gallai's identity `ν + ρ = n`
-  (`SimpleGraph.matchingNum_add_edgeCoverNum`).
-* **The Kőnig–Ore deficiency formula**: for any `G.IsBipartiteWith L R`, every matching `M` and
-  every `S ⊆ L` satisfy `M.edgeSet.encard + S.encard ≤ L.encard + (⋃ x ∈ S, G.neighborSet x).encard`
-  (`SimpleGraph.Subgraph.IsMatching.encard_edgeSet_add_encard_le`, with finite `ℕ` form
-  `SimpleGraph.Subgraph.IsMatching.ncard_edgeSet_add_ncard_le`). On a finite vertex type, some
-  matching `M` and `S ⊆ L` attain equality in both `ℕ∞` and `ℕ`
-  (`SimpleGraph.IsBipartiteWith.exists_isMatching_encard_add_encard_eq`,
-  `SimpleGraph.IsBipartiteWith.exists_isMatching_ncard_add_ncard_eq`), yielding the numerical
-  deficiency formula `SimpleGraph.IsBipartiteWith.matchingNum_eq_encard_sub_iSup`.
-* **Hall's marriage theorem**: Mathlib's `SimpleGraph.exists_isMatching_of_forall_ncard_le` already
-  gives the sufficient Hall condition for locally finite bipartite graphs. This file supplies the
-  converse and two-way side-saturating equivalences in `ℕ` and `ℕ∞` under `[G.LocallyFinite]`
-  (`SimpleGraph.IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_ncard_le`, reusing
-  `SimpleGraph.exists_isMatching_of_forall_ncard_le`, and
-  `SimpleGraph.IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_encard_le`), together
-  with the finite equal-side perfect-matching equivalence
-  (`SimpleGraph.IsBipartiteWith.exists_isPerfectMatching_iff_ncard_eq_and_forall_ncard_le`).
+* *Kőnig's theorem* ({forward}`SimpleGraph.IsBipartite.matchingNum_eq_vertexCoverNum`): in every
+  finite bipartite simple graph $`G`, {name}`SimpleGraph.matchingNum` of $`G` equals
+  {name}`SimpleGraph.vertexCoverNum` of $`G`. Combining
+  {forward}`SimpleGraph.IsBipartite.matchingNum_eq_vertexCoverNum` applied to a bipartiteness proof
+  $`h` with the general duality lemmas in {module}`TauCeti.Combinatorics.SimpleGraph.Matching.Basic`
+  yields extremal witnesses
+  ({name}`SimpleGraph.exists_isMaximumMatching_isMinimumVertexCover_encard_eq_of_matchingNum_eq` and
+  {forward}`SimpleGraph.IsBipartite.exists_isMaximumMatching_isMinimumVertexCover_ncard_eq`),
+  universal equal-size duality
+  ({name (full := SimpleGraph.Subgraph.IsMaximumMatching.encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq)}`encard_edgeSet_eq_of_isMinimumVertexCover_of_matchingNum_eq`),
+  and dual-witness characterizations in {lean}`ℕ∞` and $`\mathbb{N}`.
+* *Kőnig's edge cover theorem* ({forward}`SimpleGraph.IsBipartite.indepNum_eq_edgeCoverNum`): in a
+  finite bipartite simple graph in which every vertex has a neighbour, $`\alpha(G) = \rho(G)`. It
+  follows from Kőnig's theorem $`\nu = \tau`, Gallai's identity $`\alpha + \tau = n`
+  ({name}`SimpleGraph.indepNum_add_vertexCoverNum_eq_enatCard`) and Gallai's identity
+  $`\nu + \rho = n` ({name}`SimpleGraph.matchingNum_add_edgeCoverNum`).
+* *The Kőnig–Ore deficiency formula*: for any bipartition {name}`SimpleGraph.IsBipartiteWith` of
+  $`G` with sides $`L` and $`R`, every matching $`M` and every $`S \subseteq L` satisfy
+  $`\operatorname{encard}(E(M)) + \operatorname{encard}(S) \le \operatorname{encard}(L) + \operatorname{encard}\left(\bigcup_{x \in S} N_G(x)\right)`
+  ({forward}`SimpleGraph.Subgraph.IsMatching.encard_edgeSet_add_encard_le`, with finite
+  $`\mathbb{N}` form {forward}`SimpleGraph.Subgraph.IsMatching.ncard_edgeSet_add_ncard_le`). On a
+  finite vertex type, some matching $`M` and $`S \subseteq L` attain equality in both {lean}`ℕ∞` and
+  $`\mathbb{N}` ({forward}`SimpleGraph.IsBipartiteWith.exists_isMatching_encard_add_encard_eq`,
+  {forward}`SimpleGraph.IsBipartiteWith.exists_isMatching_ncard_add_ncard_eq`), yielding the
+  numerical deficiency formula
+  {forward}`SimpleGraph.IsBipartiteWith.matchingNum_eq_encard_sub_iSup`.
+* *Hall's marriage theorem*: Mathlib's {name}`SimpleGraph.exists_isMatching_of_forall_ncard_le`
+  already gives the sufficient Hall condition for locally finite bipartite graphs. This file
+  supplies the converse and two-way side-saturating equivalences in $`\mathbb{N}` and {lean}`ℕ∞`
+  under a {name}`SimpleGraph.LocallyFinite` instance on $`G`
+  ({forward}`SimpleGraph.IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_ncard_le`,
+  reusing {name}`SimpleGraph.exists_isMatching_of_forall_ncard_le`, and
+  {forward}`SimpleGraph.IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_encard_le`),
+  together with the finite equal-side perfect-matching equivalence
+  ({forward}`SimpleGraph.IsBipartiteWith.exists_isPerfectMatching_iff_ncard_eq_and_forall_ncard_le`).
 
 ## Implementation notes
 
 On a finite vertex type, Kőnig's theorem is transported from the ordinary multigraph theorem
-`Graph.IsBipartition.exists_isMatching_card_eq_vertexCoverNum` on `Graph.ofSimpleGraph G` via
-`SimpleGraph.IsBipartite.exists_isBipartition_ofSimpleGraph` (which extends any bipartition
-`G.IsBipartiteWith s t` to `G.IsBipartiteWith s sᶜ`) and `SimpleGraph.matchingSubgraph`. The
-extremal Kőnig interface (`SimpleGraph.Subgraph.IsMaximumMatching`,
-`SimpleGraph.IsMinimumVertexCover`, and the extremal duality characterizations) follows the formal
-design precedent of
-[Mathlib PR #33032](https://github.com/leanprover-community/mathlib4/pull/33032), while the proof
-here uses that multigraph transport rather than an alternating-path proof.
+{name}`Graph.IsBipartition.exists_isMatching_card_eq_vertexCoverNum` on
+{forward_lean}`Graph.ofSimpleGraph G` via
+{name}`SimpleGraph.IsBipartite.exists_isBipartition_ofSimpleGraph` (which extends any bipartition
+{name}`SimpleGraph.IsBipartiteWith` of $`G` with sides $`s` and $`t`
+to one with sides $`s` and $`s^\complement`)
+and {name}`SimpleGraph.matchingSubgraph`. The extremal Kőnig interface
+({name}`SimpleGraph.Subgraph.IsMaximumMatching`, {name}`SimpleGraph.IsMinimumVertexCover`, and the
+extremal duality characterizations) follows the formal design precedent of [Mathlib PR
+#33032](https://github.com/leanprover-community/mathlib4/pull/33032), while the proof here uses that
+multigraph transport rather than an alternating-path proof.
 
-From a matching `M` and vertex cover `C` with `M.edgeSet.encard = C.encard`, setting `S = L \ C`
-places all neighbours of `S` inside `C \ L`, yielding Kőnig–Ore directly without subtraction in
-`ℕ∞`.
+From a matching $`M` and vertex cover $`C` with
+$`\operatorname{encard}(E(M)) = \operatorname{encard}(C)`, setting $`S = L \setminus C` places all
+neighbours of $`S` inside $`C \setminus L`, yielding Kőnig–Ore directly without subtraction in
+{lean}`ℕ∞`.
 
 ## References
 
-* D. Kőnig, *Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére*, Mat. Természett.
+* D. Kőnig, _Gráfok és alkalmazásuk a determinánsok és a halmazok elméletére_, Mat. Természett.
   Ért. 34 (1916), 104--119.
-* P. Hall, *On representatives of subsets*, J. London Math. Soc. 10 (1935), 26--30.
-* Ø. Ore, *Graphs and matching theorems*, Duke Math. J. 22 (1955), 625--639.
-* A. Schrijver, *A Course in Combinatorial Optimization*, lecture notes, CWI/UvA, version of
+* P. Hall, _On representatives of subsets_, J. London Math. Soc. 10 (1935), 26--30.
+* Ø. Ore, _Graphs and matching theorems_, Duke Math. J. 22 (1955), 625--639.
+* A. Schrijver, _A Course in Combinatorial Optimization_, lecture notes, CWI/UvA, version of
   March 23, 2017: Corollary 3.3a, p. 42 (Kőnig's edge cover theorem).
 * [Mathlib PR #33032](https://github.com/leanprover-community/mathlib4/pull/33032) for the design
   precedent of the extremal Kőnig interface.
@@ -88,7 +100,7 @@ variable {V : Type*} {G : SimpleGraph V}
 /-! ### Kőnig's theorem -/
 
 open scoped Graph in
-/-- **Kőnig's theorem.** In any finite bipartite simple graph, the matching number equals the
+/-- *Kőnig's theorem.* In any finite bipartite simple graph, the matching number equals the
 vertex cover number. -/
 theorem IsBipartite.matchingNum_eq_vertexCoverNum [Finite V] (h : G.IsBipartite) :
     G.matchingNum = G.vertexCoverNum := by
@@ -107,8 +119,8 @@ theorem IsBipartite.matchingNum_eq_vertexCoverNum [Finite V] (h : G.IsBipartite)
           Set.encard_coe_eq_coe_finsetCard]
     _ ≤ G.matchingNum := hM.encard_edgeSet_le_matchingNum
 
-/-- **Kőnig's theorem with extremal witnesses in `ℕ`.** Every finite bipartite simple graph admits
-a maximum matching and a minimum vertex cover of equal `ncard`. -/
+/-- *Kőnig's theorem with extremal witnesses in $`\mathbb{N}`.* Every finite bipartite simple graph
+admits a maximum matching and a minimum vertex cover of equal {name}`ncard`. -/
 theorem IsBipartite.exists_isMaximumMatching_isMinimumVertexCover_ncard_eq [Finite V]
     (h : G.IsBipartite) :
     ∃ (M : G.Subgraph) (c : Set V), M.IsMaximumMatching ∧ G.IsMinimumVertexCover c ∧
@@ -120,8 +132,8 @@ theorem IsBipartite.exists_isMaximumMatching_isMinimumVertexCover_ncard_eq [Fini
     (hM.isMatching.encard_edgeSet_eq_iff_ncard_edgeSet_eq hc.isVertexCover
       (Set.toFinite c)).1 heq⟩
 
-/-- **Kőnig's edge cover theorem.** In a finite bipartite graph in which every vertex has a
-neighbour, the independence number equals the edge cover number: `α(G) = ρ(G)`. -/
+/-- *Kőnig's edge cover theorem.* In a finite bipartite graph in which every vertex has a
+neighbour, the independence number equals the edge cover number: $`\alpha(G) = \rho(G)`. -/
 theorem IsBipartite.indepNum_eq_edgeCoverNum [Finite V] (hG : G.IsBipartite)
     (h : ∀ v, ∃ w, G.Adj v w) : (G.indepNum : ℕ∞) = G.edgeCoverNum := by
   have hsum : (G.indepNum : ℕ∞) + G.vertexCoverNum = G.edgeCoverNum + G.vertexCoverNum := by
@@ -135,9 +147,9 @@ section KonigOre
 
 variable {L R S : Set V}
 
-/-- **The Kőnig–Ore inequality in `ℕ∞`.** In a bipartite graph with sides `L` and `R`, every
-matching `M` and every `S ⊆ L` satisfy
-`M.edgeSet.encard + S.encard ≤ L.encard + (⋃ x ∈ S, G.neighborSet x).encard`. -/
+/-- *The Kőnig–Ore inequality in {lean}`ℕ∞`.* In a bipartite graph with sides {lean}`L` and
+{lean}`R`, every matching {lean}`M` and every $`S \subseteq L` satisfy
+{lean}`M.edgeSet.encard + S.encard ≤ L.encard + (⋃ x ∈ S, G.neighborSet x).encard`. -/
 theorem Subgraph.IsMatching.encard_edgeSet_add_encard_le {M : G.Subgraph}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) (hS : S ⊆ L) :
     M.edgeSet.encard + S.encard ≤ L.encard + (⋃ x ∈ S, G.neighborSet x).encard := by
@@ -151,9 +163,9 @@ theorem Subgraph.IsMatching.encard_edgeSet_add_encard_le {M : G.Subgraph}
     _ = L.encard + (⋃ x ∈ S, G.neighborSet x).encard := by
         rw [← encard_union_eq disjoint_sdiff_left, sdiff_union_of_subset hS]
 
-/-- **The Kőnig–Ore inequality in `ℕ`.** When `L` and the neighbourhood of `S ⊆ L` are finite,
-every matching `M` satisfies
-`M.edgeSet.ncard + S.ncard ≤ L.ncard + (⋃ x ∈ S, G.neighborSet x).ncard`. -/
+/-- *The Kőnig–Ore inequality in $`\mathbb{N}`.* When {lean}`L` and the neighbourhood of
+$`S \subseteq L` are finite, every matching {lean}`M` satisfies
+{lean}`M.edgeSet.ncard + S.ncard ≤ L.ncard + (⋃ x ∈ S, G.neighborSet x).ncard`. -/
 theorem Subgraph.IsMatching.ncard_edgeSet_add_ncard_le {M : G.Subgraph}
     (hM : M.IsMatching) (hLR : G.IsBipartiteWith L R) (hS : S ⊆ L)
     (hL : L.Finite) (hN : (⋃ x ∈ S, G.neighborSet x).Finite) :
@@ -164,9 +176,10 @@ theorem Subgraph.IsMatching.ncard_edgeSet_add_ncard_le {M : G.Subgraph}
   rw [← hMfin.cast_ncard_eq, ← hSfin.cast_ncard_eq, ← hL.cast_ncard_eq, ← hN.cast_ncard_eq] at hle
   exact_mod_cast hle
 
-/-- **The Kőnig–Ore formula in `ℕ∞`.** In a finite bipartite graph with sides `L` and `R`, there
-exist a matching `M` and `S ⊆ L` with
-`M.edgeSet.encard + S.encard = L.encard + (⋃ x ∈ S, G.neighborSet x).encard`. -/
+/-- *The Kőnig–Ore formula in {lean}`ℕ∞`.* In a finite bipartite graph with sides {lean}`L` and
+{lean}`R`, there exist a matching $`M` and $`S \subseteq L` with
+$`\operatorname{encard}(E(M)) + \operatorname{encard}(S) = \operatorname{encard}(L) + \operatorname{encard}\left(\bigcup_{x \in S} N_G(x)\right)`.
+-/
 theorem IsBipartiteWith.exists_isMatching_encard_add_encard_eq [Finite V]
     (hLR : G.IsBipartiteWith L R) :
     ∃ (M : G.Subgraph) (S : Set V), M.IsMatching ∧ S ⊆ L ∧
@@ -191,9 +204,10 @@ theorem IsBipartiteWith.exists_isMatching_encard_add_encard_eq [Finite V]
     _ = ((L ∩ C).encard + (⋃ x ∈ L \ C, G.neighborSet x).encard) + (L \ C).encard := by ac_rfl
     _ ≤ M.edgeSet.encard + (L \ C).encard := add_le_add_left hCle _
 
-/-- **The Kőnig–Ore formula in `ℕ`.** In a finite bipartite graph with sides `L` and `R`, there
-exist a matching `M` and `S ⊆ L` with
-`M.edgeSet.ncard + S.ncard = L.ncard + (⋃ x ∈ S, G.neighborSet x).ncard`. -/
+/-- *The Kőnig–Ore formula in $`\mathbb{N}`.* In a finite bipartite graph with sides {lean}`L` and
+{lean}`R`, there exist a matching $`M` and $`S \subseteq L` with
+$`\operatorname{ncard}(E(M)) + \operatorname{ncard}(S) = \operatorname{ncard}(L) + \operatorname{ncard}\left(\bigcup_{x \in S} N_G(x)\right)`.
+-/
 theorem IsBipartiteWith.exists_isMatching_ncard_add_ncard_eq [Finite V]
     (hLR : G.IsBipartiteWith L R) :
     ∃ (M : G.Subgraph) (S : Set V), M.IsMatching ∧ S ⊆ L ∧
@@ -204,9 +218,10 @@ theorem IsBipartiteWith.exists_isMatching_ncard_add_ncard_eq [Finite V]
     ← (Set.toFinite L).cast_ncard_eq, ← (Set.toFinite _).cast_ncard_eq,
     ← Nat.cast_add, ← Nat.cast_add, Nat.cast_inj] at heq
 
-/-- **Numerical Kőnig–Ore deficiency formula in `ℕ∞`.** On a finite bipartite graph with sides `L`
-and `R`, the matching number of `G` is `L.encard` minus the largest deficiency
-`S.encard - N(S).encard` over subsets `S ⊆ L`. -/
+/-- *Numerical Kőnig–Ore deficiency formula in {lean}`ℕ∞`.* On a finite bipartite graph with sides
+{lean}`L` and {lean}`R`, the matching number of {lean}`G` is {lean}`L.encard` minus the largest
+deficiency $`\operatorname{encard}(S) - \operatorname{encard}(N(S))` over subsets $`S \subseteq L`.
+-/
 theorem IsBipartiteWith.matchingNum_eq_encard_sub_iSup [Finite V] (hLR : G.IsBipartiteWith L R) :
     G.matchingNum =
       L.encard - ⨆ (S : Set V) (_ : S ⊆ L), (S.encard - (⋃ x ∈ S, G.neighborSet x).encard) := by
@@ -243,9 +258,11 @@ theorem IsBipartiteWith.matchingNum_eq_encard_sub_iSup [Finite V] (hLR : G.IsBip
     exact (tsub_le_tsub_left hf₁ L.encard).trans
       ((tsub_le_iff_right.2 hLle).trans hM.encard_edgeSet_le_matchingNum)
 
-/-- **Hall's marriage theorem in `ℕ`.** A locally finite bipartite graph with sides `L` and `R` has
-a matching saturating `L` if and only if `S.ncard ≤ (⋃ x ∈ S, G.neighborSet x).ncard` for every
-`S ⊆ L`. The reverse implication is `SimpleGraph.exists_isMatching_of_forall_ncard_le`. -/
+/-- *Hall's marriage theorem in $`\mathbb{N}`.* A locally finite bipartite graph with sides
+{lean}`L` and {lean}`R` has a matching saturating {lean}`L` if and only if
+$`\operatorname{ncard}(S) \le \operatorname{ncard}\left(\bigcup_{x \in S} N_G(x)\right)` for every
+$`S \subseteq L`. The reverse implication is
+{name}`SimpleGraph.exists_isMatching_of_forall_ncard_le`. -/
 theorem IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_ncard_le [G.LocallyFinite]
     (hLR : G.IsBipartiteWith L R) :
     (∃ M : G.Subgraph, L ⊆ M.verts ∧ M.IsMatching) ↔
@@ -256,9 +273,10 @@ theorem IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_ncard_le [G.
       (hSfin.biUnion fun x _ ↦ (G.neighborSet x).toFinite)
   · simp [hSinf.ncard]
 
-/-- **Hall's marriage theorem in `ℕ∞`.** A locally finite bipartite graph with sides `L` and `R` has
-a matching saturating `L` if and only if `S.encard ≤ (⋃ x ∈ S, G.neighborSet x).encard` for every
-`S ⊆ L`. -/
+/-- *Hall's marriage theorem in {lean}`ℕ∞`.* A locally finite bipartite graph with sides {lean}`L`
+and {lean}`R` has a matching saturating {lean}`L` if and only if
+$`\operatorname{encard}(S) \le \operatorname{encard}\left(\bigcup_{x \in S} N_G(x)\right)` for every
+$`S \subseteq L`. -/
 theorem IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_encard_le [G.LocallyFinite]
     (hLR : G.IsBipartiteWith L R) :
     (∃ M : G.Subgraph, L ⊆ M.verts ∧ M.IsMatching) ↔
@@ -272,9 +290,10 @@ theorem IsBipartiteWith.exists_isMatching_verts_superset_iff_forall_encard_le [G
     rwa [← hSfin.cast_ncard_eq, ← hNfin.cast_ncard_eq, Nat.cast_le] at h
   · simp [hSinf.ncard]
 
-/-- **Hall's marriage theorem for perfect matchings.** On a finite graph with covering bipartition
-`L ∪ R = Set.univ`, `G` has a perfect matching if and only if `L.ncard = R.ncard` and every
-`S ⊆ L` satisfies `S.ncard ≤ (⋃ x ∈ S, G.neighborSet x).ncard`. -/
+/-- *Hall's marriage theorem for perfect matchings.* On a finite graph with covering bipartition
+{lean}`L ∪ R = Set.univ`, {lean}`G` has a perfect matching if and only if {lean}`L.ncard = R.ncard`
+and every $`S \subseteq L` satisfies
+$`\operatorname{ncard}(S) \le \operatorname{ncard}\left(\bigcup_{x \in S} N_G(x)\right)`. -/
 theorem IsBipartiteWith.exists_isPerfectMatching_iff_ncard_eq_and_forall_ncard_le [Finite V]
     (hLR : G.IsBipartiteWith L R) (hcov : L ∪ R = Set.univ) :
     (∃ M : G.Subgraph, M.IsPerfectMatching) ↔

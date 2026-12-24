@@ -7,40 +7,46 @@ module
 
 public import Mathlib.Order.Preorder.Finite
 public import TauCeti.Combinatorics.Young.StandardTableau.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reading order, the superstandard tableaux, and the shapes with a unique standard tableau
 
-Numbering the cells of a Young diagram `μ` in *reading order* -- left to right along the first
-row, then left to right along the second, and so on -- labels the cell `(i, j)` by
-`YoungDiagram.readingIndex μ (i, j) = μ.rowLen 0 + ⋯ + μ.rowLen (i - 1) + j`.  Reading
+Numbering the cells of a Young diagram $`\mu` in _reading order_ -- left to right along the first
+row, then left to right along the second, and so on -- labels the cell $`(i, j)` by
+{forward_lean}`YoungDiagram.readingIndex μ (i, j) = μ.rowLen 0 + ⋯ + μ.rowLen (i - 1) + j`. Reading
 order increases along rows and down columns, so this labelling is a standard Young tableau, the
-**row-superstandard tableau** `TauCeti.StandardYoungTableau.rowSuperstandard μ`; in particular
-`TauCeti.standardCount μ`, the number `f^μ` of standard Young tableaux, is never zero.
+*row-superstandard tableau* {forward_lean}`TauCeti.StandardYoungTableau.rowSuperstandard μ`; in
+particular {forward_lean}`TauCeti.standardCount μ`, the number $`f^{\mu}` of standard Young
+tableaux, is never zero.
 
 Numbering the cells column by column instead gives a second standard Young tableau
-`TauCeti.StandardYoungTableau.colSuperstandard μ`, the transpose of the row-superstandard tableau
-of the transposed diagram.  The two disagree as soon as `μ` has a cell outside its first row *and*
-a cell outside its first column, while a diagram with at most one row, or with at most one column
--- the empty diagram included -- has only one standard Young tableau at all.  So `f^μ = 1` holds
-exactly for the diagrams with at most one row and those with at most one column.
+{forward_lean}`TauCeti.StandardYoungTableau.colSuperstandard μ`, the transpose of the
+row-superstandard tableau of the transposed diagram. The two disagree as soon as $`\mu` has a cell
+outside its first row _and_ a cell outside its first column, while a diagram with at most one row,
+or with at most one column -- the empty diagram included -- has only one standard Young tableau at
+all. So $`f^{\mu} = 1` holds exactly for the diagrams with at most one row and those with at most
+one column.
 
 ## Main definitions
 
-* `YoungDiagram.readingIndex`: the position of a cell in reading order.
-* `TauCeti.StandardYoungTableau.rowSuperstandard`: the tableau numbering the cells row by row.
-* `TauCeti.StandardYoungTableau.colSuperstandard`: the tableau numbering the cells column by
-  column.
+* {forward}`YoungDiagram.readingIndex`: the position of a cell in reading order.
+* {forward}`TauCeti.StandardYoungTableau.rowSuperstandard`: the tableau numbering the cells row by
+  row.
+* {forward}`TauCeti.StandardYoungTableau.colSuperstandard`: the tableau numbering the cells column
+  by column.
 
 ## Main results
 
-* `TauCeti.standardCount_pos`: every Young diagram has a standard Young tableau.
-* `TauCeti.standardCount_eq_one_iff`: a Young diagram has exactly one standard Young tableau
-  precisely when it has at most one row or at most one column, the empty diagram included.
+* {forward}`TauCeti.standardCount_pos`: every Young diagram has a standard Young tableau.
+* {forward}`TauCeti.standardCount_eq_one_iff`: a Young diagram has exactly one standard Young
+  tableau precisely when it has at most one row or at most one column, the empty diagram included.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 1.1.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 1.1.
 -/
 
 public section
@@ -51,32 +57,32 @@ namespace YoungDiagram
 
 variable {μ : YoungDiagram}
 
-/-- The position of the coordinate pair `c` in reading order: the number of cells of `μ` lying in
-rows above `c.1`, plus the column index `c.2`.  This is defined for an arbitrary pair, but it
-numbers `μ` in reading order only on the cells of `μ`. -/
+/-- The position of the coordinate pair {lean}`c` in reading order: the number of cells of {lean}`μ`
+lying in rows above {lean}`c.1`, plus the column index {lean}`c.2`. This is defined for an arbitrary
+pair, but it numbers {lean}`μ` in reading order only on the cells of {lean}`μ`. -/
 def readingIndex (μ : YoungDiagram) (c : ℕ × ℕ) : ℕ :=
   (∑ i ∈ Finset.range c.1, μ.rowLen i) + c.2
 
-/-- The reading index of a coordinate pair is the sum of the lengths of the rows of `μ` above it,
-plus its column index. -/
+/-- The reading index of a coordinate pair is the sum of the lengths of the rows of {lean}`μ` above
+it, plus its column index. -/
 theorem readingIndex_def (μ : YoungDiagram) (c : ℕ × ℕ) :
     readingIndex μ c = (∑ i ∈ Finset.range c.1, μ.rowLen i) + c.2 := by
   rw [readingIndex]
 
-/-- In row `0` the reading index is the column index; for a cell of the first row of `μ` this says
-that it is numbered by its column index. -/
+/-- In row $`0` the reading index is the column index; for a cell of the first row of {lean}`μ` this
+says that it is numbered by its column index. -/
 @[simp]
 theorem readingIndex_zero (μ : YoungDiagram) (j : ℕ) : readingIndex μ (0, j) = j := by
   simp [readingIndex]
 
-/-- The reading index of `(1, 0)` is the length of the first row of `μ`; when `μ` has a second row,
-`(1, 0)` is its first cell. -/
+/-- The reading index of $`(1, 0)` is the length of the first row of {lean}`μ`; when {lean}`μ` has a
+second row, $`(1, 0)` is its first cell. -/
 @[simp]
 theorem readingIndex_one_zero (μ : YoungDiagram) : readingIndex μ (1, 0) = μ.rowLen 0 := by
   simp [readingIndex]
 
-/-- The first `k` row lengths count the cells in the first `k` rows, so the reading index of a
-cell of `μ` is smaller than the number of cells of `μ`. -/
+/-- The first $`k` row lengths count the cells in the first $`k` rows, so the reading index of a
+cell of {lean}`μ` is smaller than the number of cells of {lean}`μ`. -/
 theorem readingIndex_lt_card {c : ℕ × ℕ} (hc : c ∈ μ) : readingIndex μ c < μ.card := by
   have hsucc : ∑ i ∈ Finset.range (c.1 + 1), μ.rowLen i ≤ μ.card := by
     rw [sum_range_rowLen_eq_card_filter_fst]
@@ -106,7 +112,7 @@ theorem readingIndex_lt_readingIndex_of_snd_lt {c d : ℕ × ℕ} (hrow : c.1 = 
   rw [readingIndex, readingIndex, hrow]
   omega
 
-/-- Distinct cells of `μ` have distinct reading indices. -/
+/-- Distinct cells of {lean}`μ` have distinct reading indices. -/
 theorem eq_of_readingIndex_eq {c d : ℕ × ℕ} (hc : c ∈ μ) (hd : d ∈ μ)
     (h : readingIndex μ c = readingIndex μ d) : c = d := by
   rcases lt_trichotomy c.1 d.1 with hfst | hfst | hfst
@@ -125,10 +131,13 @@ namespace StandardYoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The **row-superstandard tableau** of `μ`: the standard Young tableau numbering the cells of
-`μ` in reading order, left to right along the first row, then left to right along the second, and
-so on.  Its Young symmetrizer is the one used by `Nat.Partition.youngSymmetrizer` and
-`TauCeti.weylModuleOfShape`. -/
+/-- The *row-superstandard tableau* of {lean}`μ`: the standard Young tableau numbering the cells of
+{lean}`μ` in reading order, left to right along the first row, then left to right along the second,
+and so on. Its Young symmetrizer is the one used by
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Symmetrizer")}`Nat.Partition.youngSymmetrizer`
+and
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Basic")}`TauCeti.weylModuleOfShape`.
+-/
 noncomputable def rowSuperstandard (μ : YoungDiagram) : StandardYoungTableau μ where
   toTableau :=
     Equiv.ofBijective
@@ -167,9 +176,9 @@ theorem monotone_rowIndex_rowSuperstandard :
   simp only [rowSuperstandard_apply_val] at hval
   omega
 
-/-- The **column-superstandard tableau** of `μ`: the standard Young tableau numbering the cells of
-`μ` top to bottom down the first column, then top to bottom down the second, and so on.  It is the
-transpose of the row-superstandard tableau of the transposed diagram. -/
+/-- The *column-superstandard tableau* of {lean}`μ`: the standard Young tableau numbering the cells
+of {lean}`μ` top to bottom down the first column, then top to bottom down the second, and so on. It
+is the transpose of the row-superstandard tableau of the transposed diagram. -/
 noncomputable def colSuperstandard (μ : YoungDiagram) : StandardYoungTableau μ :=
   (transposeEquiv μ).symm (rowSuperstandard μ.transpose)
 
@@ -180,8 +189,8 @@ theorem colSuperstandard_apply_val (μ : YoungDiagram) (c : ↥μ.cells) :
     (colSuperstandard μ c).val = YoungDiagram.readingIndex μ.transpose c.val.swap := by
   rw [colSuperstandard, transposeEquiv_symm_apply_val, rowSuperstandard_apply_val]
 
-/-- Transposing the column-superstandard tableau of `μ` gives the row-superstandard tableau of the
-transposed diagram: this is the defining property of `colSuperstandard`. -/
+/-- Transposing the column-superstandard tableau of {lean}`μ` gives the row-superstandard tableau of
+the transposed diagram: this is the defining property of {name}`colSuperstandard`. -/
 @[simp]
 theorem transpose_colSuperstandard (μ : YoungDiagram) :
     (colSuperstandard μ).transpose = rowSuperstandard μ.transpose := by
@@ -242,9 +251,9 @@ theorem subsingleton_of_rowLen_le_one (h : μ.rowLen 0 ≤ 1) :
     Subsingleton (StandardYoungTableau μ) :=
   (transposeEquiv μ).subsingleton_congr.mpr (subsingleton_of_colLen_le_one (by simpa using h))
 
-/-- If `μ` has a cell outside its first row and a cell outside its first column, then the
+/-- If {lean}`μ` has a cell outside its first row and a cell outside its first column, then the
 row-superstandard and the column-superstandard tableaux differ: reading by rows labels the cell
-`(0, 1)` by `1`, while reading by columns labels it by the length of the first column. -/
+$`(0, 1)` by $`1`, while reading by columns labels it by the length of the first column. -/
 theorem rowSuperstandard_ne_colSuperstandard (hrow : 1 < μ.rowLen 0) (hcol : 1 < μ.colLen 0) :
     rowSuperstandard μ ≠ colSuperstandard μ := by
   have hmem : ((0, 1) : ℕ × ℕ) ∈ μ := _root_.YoungDiagram.mem_iff_lt_rowLen.mpr hrow
@@ -289,7 +298,7 @@ end StandardYoungTableau
 
 /-! ### Counting standard Young tableaux of extreme shapes -/
 
-/-- **Every Young diagram has a standard Young tableau**, namely the row-superstandard one. -/
+/-- *Every Young diagram has a standard Young tableau*, namely the row-superstandard one. -/
 theorem standardCount_pos (μ : YoungDiagram) : 0 < standardCount μ := by
   rw [standardCount_def]
   exact Fintype.card_pos
@@ -322,7 +331,7 @@ theorem one_lt_standardCount {μ : YoungDiagram} (hrow : 1 < μ.rowLen 0) (hcol 
     ⟨StandardYoungTableau.rowSuperstandard μ, StandardYoungTableau.colSuperstandard μ,
       StandardYoungTableau.rowSuperstandard_ne_colSuperstandard hrow hcol⟩
 
-/-- **The shapes with a unique standard Young tableau** are exactly the diagrams with at most one
+/-- *The shapes with a unique standard Young tableau* are exactly the diagrams with at most one
 row and those with at most one column; the empty diagram, which satisfies both hypotheses, is one
 of them. -/
 @[simp]

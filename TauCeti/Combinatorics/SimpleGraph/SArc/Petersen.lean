@@ -8,36 +8,41 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Kneser
 public import TauCeti.Combinatorics.SimpleGraph.SArc
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Petersen graph is `3`-arc-transitive
+# The Petersen graph is $`3`-arc-transitive
 
-The Petersen graph `KG(5, 2)` has as vertices the `2`-subsets of `Fin 5`, two of them adjacent
-when they are disjoint. Its automorphism group contains the automorphisms `σ.kneserGraphIso 2`
-induced by the permutations `σ` of `Fin 5`, and already these act transitively on its `3`-arcs.
+The Petersen graph $`KG(5, 2)` has as vertices the $`2`-subsets of {lean}`Fin 5`, two of them
+adjacent when they are disjoint. Its automorphism group contains the automorphisms
+{name}`Equiv.kneserGraphIso` (of σ, with $`k = 2`) induced by the permutations $`\sigma` of
+{lean}`Fin 5`, and already these act transitively on its $`3`-arcs.
 
-A `3`-arc `A, B, C, D` is determined by an ordering of the five points: `A ∪ B` misses one point
-`x`, `C` is disjoint from `B` and different from `A`, so `C = {a, x}` for a point `a ∈ A`, and
-`D` is disjoint from `C` and different from `B`, so `D = {a', b}` for the other point `a'` of `A`
-and a point `b ∈ B`. Every `3`-arc is therefore the image of the `3`-arc
-`{0, 1}, {2, 3}, {1, 4}, {0, 3}` under a permutation of `Fin 5`.
+A $`3`-arc $`A, B, C, D` is determined by an ordering of the five points: $`A \cup B` misses one
+point $`x`, $`C` is disjoint from $`B` and different from $`A`, so $`C = \{a, x\}` for a point
+$`a \in A`, and $`D` is disjoint from $`C` and different from $`B`, so $`D = \{a', b\}` for the
+other point $`a'` of $`A` and a point $`b \in B`. Every $`3`-arc is therefore the image of the
+$`3`-arc $`\{0, 1\}, \{2, 3\}, \{1, 4\}, \{0, 3\}` under a permutation of {lean}`Fin 5`.
 
 ## Main results
 
-* `TauCeti.isSArcTransitive_petersenGraph_three`: the Petersen graph is `3`-arc-transitive.
+* {forward}`TauCeti.isSArcTransitive_petersenGraph_three`: the Petersen graph is
+  $`3`-arc-transitive.
 
 ## Implementation notes
 
-Arc-transitivity of Kneser graphs (`TauCeti.exists_kneserGraphIso_apply_eq_and_apply_eq`) first
-moves `A, B` to `{0, 1}, {2, 3}`. The four remaining choices of `C, D` are then matched by the
-four permutations of `Fin 5` preserving `{0, 1}` and `{2, 3}`, a check over the `100` pairs of
-vertices done by `decide`.
+Arc-transitivity of Kneser graphs ({name}`TauCeti.exists_kneserGraphIso_apply_eq_and_apply_eq`)
+first moves $`A, B` to $`\{0, 1\}, \{2, 3\}`. The four remaining choices of $`C, D` are then matched
+by the four permutations of {lean}`Fin 5` preserving {lean}`({0, 1} : Finset (Fin 5))` and
+{lean}`({2, 3} : Finset (Fin 5))`, a check over the $`100` pairs of vertices done by {name}`decide`.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Chapter 4, Exercise 5, p. 75.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press, 1993, p. 133.
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press, 1993, p. 133.
 -/
 
 public section
@@ -46,7 +51,8 @@ open SimpleGraph
 
 namespace TauCeti
 
-/-- The four permutations of `Fin 5` used below preserve `{0, 1}` and `{2, 3}`. -/
+/-- The four permutations of {lean}`Fin 5` used below preserve {lean}`({0, 1} : Finset (Fin 5))` and
+{lean}`({2, 3} : Finset (Fin 5))`. -/
 private theorem map_eq_of_mem {σ : Equiv.Perm (Fin 5)}
     (hσ : σ ∈ [1, Equiv.swap 0 1, Equiv.swap 2 3, Equiv.swap 0 1 * Equiv.swap 2 3]) :
     ({0, 1} : Finset (Fin 5)).map σ.toEmbedding = {0, 1} ∧
@@ -54,9 +60,11 @@ private theorem map_eq_of_mem {σ : Equiv.Perm (Fin 5)}
   revert σ
   decide
 
-/-- Once its first two vertices are `{0, 1}` and `{2, 3}`, a `3`-arc `{0, 1}, {2, 3}, C, D` of
-the Petersen graph is the image of the `3`-arc `{0, 1}, {2, 3}, {1, 4}, {0, 3}` under one of the
-four permutations of `Fin 5` preserving `{0, 1}` and `{2, 3}`. -/
+/-- Once its first two vertices are {lean}`({0, 1} : Finset (Fin 5))` and
+{lean}`({2, 3} : Finset (Fin 5))`, a $`3`-arc $`\{0, 1\}, \{2, 3\}, C, D` of the Petersen graph is
+the image of the $`3`-arc $`\{0, 1\}, \{2, 3\}, \{1, 4\}, \{0, 3\}` under one of the four
+permutations of {lean}`Fin 5` preserving {lean}`({0, 1} : Finset (Fin 5))` and
+{lean}`({2, 3} : Finset (Fin 5))`. -/
 -- Stated with `Finset.map` rather than `Equiv.kneserGraphIso`, whose body is not exposed to
 -- this module, so that `decide` can evaluate it.
 private theorem exists_map_eq_of_adj
@@ -69,8 +77,10 @@ private theorem exists_map_eq_of_adj
   revert C D
   decide
 
-/-- Every `3`-arc of the Petersen graph is the image of the `3`-arc
-`{0, 1}, {2, 3}, {1, 4}, {0, 3}` under the automorphism induced by a permutation of `Fin 5`. -/
+/-- Every $`3`-arc of the Petersen graph is the image of the $`3`-arc
+$`\{0, 1\}, \{2, 3\}, \{1, 4\}, \{0, 3\}` under the automorphism induced by a permutation of
+{lean}`Fin 5`.
+-/
 private theorem exists_kneserGraphIso_comp_eq {a : Fin 4 → {s : Finset (Fin 5) | s.card = 2}}
     (ha : petersenGraph.IsSArc 3 a) :
     ∃ σ : Equiv.Perm (Fin 5), ⇑(σ.kneserGraphIso 2) ∘
@@ -95,8 +105,8 @@ private theorem exists_kneserGraphIso_comp_eq {a : Fin 4 → {s : Finset (Fin 5)
   exacts [hτ0.trans (congrArg Subtype.val hb0).symm, hτ1.trans (congrArg Subtype.val hb1).symm,
     hτ2, hτ3]
 
-/-- **The Petersen graph is `3`-arc-transitive** (Godsil–Royle, Chapter 4, Exercise 5; Biggs,
-p. 133): its automorphism group acts transitively on its `3`-arcs. -/
+/-- *The Petersen graph is $`3`-arc-transitive* (Godsil–Royle, Chapter 4, Exercise 5; Biggs,
+p. 133): its automorphism group acts transitively on its $`3`-arcs. -/
 theorem isSArcTransitive_petersenGraph_three : IsSArcTransitive petersenGraph 3 := by
   refine isSArcTransitive_iff.2 fun a b ha hb => ?_
   obtain ⟨σ, rfl⟩ := exists_kneserGraphIso_comp_eq ha

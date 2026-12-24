@@ -6,47 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.ModEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of regular tree walk counts
 
-`TauCeti.treeWalkCount` counts walks in the rooted regular tree by length and final height.
-The recurrence uses only the numbers of choices toward and away from the root, without
-constructing a `SimpleGraph`. The count vanishes above the length and at heights of the wrong
-parity, since each step changes the height by one. Parity is expressed using `Nat.ModEq`.
+{forward}`TauCeti.treeWalkCount` counts walks in the rooted regular tree by length and final height.
+The recurrence uses only the numbers of choices toward and away from the root, without constructing
+a {name (scope := "Mathlib.Combinatorics.SimpleGraph.Basic")}`SimpleGraph`. The count vanishes above
+the length and at heights of the wrong parity, since each step changes the height by one. Parity is
+expressed using {name}`Nat.ModEq`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `treeWalkCount d ℓ h` counts the length-`ℓ` walks from the root ending at distance `h` in
-a `d`-regular tree, summed over all vertices at that distance. A step away from the root has
-`d` choices at the root and `d - 1` choices elsewhere; a step toward the root has one choice at
-positive height. At `h = 0` these are the closed-walk numbers of McKay, _The expected eigenvalue
-distribution of a large regular graph_, Lemma 2.1. -/
+/-- {forward_lean}`treeWalkCount d ℓ h` counts the length-$`\mathcal{l}` walks from the root ending
+at distance $`h` in a {lean}`d`-regular tree, summed over all vertices at that distance. A step away
+from the root has {lean}`d` choices at the root and $`d - 1` choices elsewhere; a step toward the
+root has one choice at positive height. At $`h = 0` these are the closed-walk numbers of McKay, _The
+expected eigenvalue distribution of a large regular graph_, Lemma 2.1. -/
 def treeWalkCount (d : ℕ) : ℕ → ℕ → ℕ
   | 0, h => if h = 0 then 1 else 0
   | ℓ + 1, 0 => treeWalkCount d ℓ 1
   | ℓ + 1, h + 1 =>
     (if h = 0 then d else d - 1) * treeWalkCount d ℓ h + treeWalkCount d ℓ (h + 2)
 
-/-- The empty walk stays at the root, so its final height is `0`. -/
+/-- The empty walk stays at the root, so its final height is $`0`. -/
 @[simp] theorem treeWalkCount_zero_left (d h : ℕ) :
     treeWalkCount d 0 h = if h = 0 then 1 else 0 := (rfl)
 
-/-- A nonempty walk ending at the root must take its last step from height `1`. -/
+/-- A nonempty walk ending at the root must take its last step from height $`1`. -/
 @[simp] theorem treeWalkCount_succ_zero (d ℓ : ℕ) :
     treeWalkCount d (ℓ + 1) 0 = treeWalkCount d ℓ 1 := (rfl)
 
-/-- A final step to height `h + 1` is either a step from height `h`, with the appropriate
-number of choices away from the root, or the unique step toward the root from height `h + 2`. -/
+/-- A final step to height $`h + 1` is either a step from height {lean}`h`, with the appropriate
+number of choices away from the root, or the unique step toward the root from height $`h + 2`. -/
 @[simp] theorem treeWalkCount_succ_succ (d ℓ h : ℕ) :
     treeWalkCount d (ℓ + 1) (h + 1) =
       (if h = 0 then d else d - 1) * treeWalkCount d ℓ h +
         treeWalkCount d ℓ (h + 2) := (rfl)
 
-/-- No walk of length `ℓ` reaches height `h` when `ℓ < h`. -/
+/-- No walk of length {lean}`ℓ` reaches height {lean}`h` when $`\mathcal{l} < h`. -/
 theorem treeWalkCount_eq_zero_of_height_gt (d : ℕ) {ℓ h : ℕ} (hlt : ℓ < h) :
     treeWalkCount d ℓ h = 0 := by
   induction ℓ generalizing h with
@@ -60,7 +64,8 @@ theorem treeWalkCount_eq_zero_of_height_gt (d : ℕ) {ℓ h : ℕ} (hlt : ℓ < 
       have hhi : ℓ < h + 2 := by omega
       simp only [treeWalkCount_succ_succ, ih hlo, ih hhi, mul_zero, zero_add]
 
-/-- No walk of length `ℓ` reaches height `h` when `ℓ` and `h` have different parity. -/
+/-- No walk of length {lean}`ℓ` reaches height {lean}`h` when {lean}`ℓ` and {lean}`h` have different
+parity. -/
 theorem treeWalkCount_eq_zero_of_not_modEq (d : ℕ) {ℓ h : ℕ} (hpar : ¬ ℓ ≡ h [MOD 2]) :
     treeWalkCount d ℓ h = 0 := by
   induction ℓ generalizing h with

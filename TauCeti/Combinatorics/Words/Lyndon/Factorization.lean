@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.Words.Lyndon.Basic
 
+set_option doc.verso true
+
 /-!
 # Products and standard factorizations of Lyndon words
 
@@ -18,7 +20,7 @@ This standard factorization permits recursive constructions on Lyndon words.
 
 ## References
 
-* Darij Grinberg and Victor Reiner, *Hopf Algebras in Combinatorics*,
+* Darij Grinberg and Victor Reiner, _Hopf Algebras in Combinatorics_,
   arXiv:1409.8356v7, Proposition 6.1.16(a) and Theorem 6.1.30.
 -/
 

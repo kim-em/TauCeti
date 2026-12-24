@@ -8,39 +8,44 @@ module
 public import Mathlib.Combinatorics.Young.YoungDiagram
 public import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.Combinatorics.Young.Diagram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle of a Young diagram in a box
 
-Let `μ` be a Young diagram that fits in the box with `m` rows and `n` columns.  The `m` numbers
-`μ_{m-1-k} + k` for `k < m` and the `n` numbers `m + j - μ'ⱼ` for `j < n` are complementary in
-`{0, …, m + n - 1}` (Macdonald (I.1.7)); the first family is the list of beta-numbers
-`YoungDiagram.betaNumber μ m` read upwards.  Listing the first family and then the second is a
-permutation of `{0, …, m + n - 1}`, the **box shuffle** of `μ`.  Each family increases, and an
-index `k < m` and an index `m + j` are out of order exactly when the cell `(m - 1 - k, j)` lies in
-`μ`.  So the inversions of the box shuffle are in bijection with the cells of `μ`, and its sign is
-`(-1)^{|μ|}`.
+Let $`\mu` be a Young diagram that fits in the box with $`m` rows and $`n` columns. The $`m` numbers
+$`\mu_{m-1-k} + k` for $`k < m` and the $`n` numbers $`m + j - \mu'_j` for $`j < n` are
+complementary in $`\{0, \ldots, m + n - 1\}` (Macdonald (I.1.7)); the first family is the list of
+beta-numbers
+{name (scope := "TauCeti.Combinatorics.Young.BetaNumbers")}`YoungDiagram.betaNumber` of $`\mu`
+with respect to $`m` rows, read upwards. Listing the first family and then the second is a
+permutation of $`\{0, \ldots, m + n - 1\}`, the *box shuffle* of $`\mu`. Each family increases,
+and an index $`k < m` and an index $`m + j` are out of order exactly when the cell
+$`(m - 1 - k, j)` lies in $`\mu`. So the inversions of the box shuffle are in bijection with the
+cells of $`\mu`, and its sign is $`(-1)^{|\mu|}`.
 
 This is the combinatorial input to the dual Jacobi--Trudi identity
-`TauCeti.diagramSchurPoly_eq_det_esymmInt`.
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.DualJacobiTrudi")}`TauCeti.diagramSchurPoly_eq_det_esymmInt`.
 
 ## Main definitions
 
-* `YoungDiagram.boxShuffle`: the box shuffle of `μ` with respect to `m` rows, as a function
-  `ℕ → ℕ`.
-* `YoungDiagram.boxShufflePerm`: the box shuffle of `μ` in the `m × n` box, as a permutation of
-  `Fin (m + n)`.
+* {forward}`YoungDiagram.boxShuffle`: the box shuffle of $`\mu` with respect to $`m` rows, as a
+  function $`\mathbb{N} \to \mathbb{N}`.
+* {forward}`YoungDiagram.boxShufflePerm`: the box shuffle of $`\mu` in the $`m \times n` box, as a
+  permutation of {forward_lean}`Fin (m + n)`.
 
 ## Main results
 
-* `YoungDiagram.boxShuffle_lt_boxShuffle_iff`: the inversions of the box shuffle are the cells of
-  `μ`.
-* `YoungDiagram.card_inversions_boxShufflePerm`: the box shuffle has `|μ|` inversions.
-* `YoungDiagram.sign_boxShufflePerm`: the sign of the box shuffle is `(-1)^{|μ|}`.
+* {forward}`YoungDiagram.boxShuffle_lt_boxShuffle_iff`: the inversions of the box shuffle are the
+  cells of $`\mu`.
+* {forward}`YoungDiagram.card_inversions_boxShufflePerm`: the box shuffle has $`|\mu|` inversions.
+* {forward}`YoungDiagram.sign_boxShufflePerm`: the sign of the box shuffle is $`(-1)^{|\mu|}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   (1.7).
 -/
 
@@ -54,8 +59,8 @@ section BoxShuffle
 
 variable (μ : YoungDiagram) (m : ℕ)
 
-/-- The box shuffle attached to a diagram `μ` with at most `m` rows: an index `k < m` goes to
-`μ_{m-1-k} + k`, and an index `m + j` goes to `m + j - μ'ⱼ`. -/
+/-- The box shuffle attached to a diagram {lean}`μ` with at most {lean}`m` rows: an index $`k < m`
+goes to $`\mu_{m-1-k} + k`, and an index $`m + j` goes to $`m + j - \mu'_j`. -/
 def boxShuffle (k : ℕ) : ℕ :=
   if k < m then μ.rowLen (m - (k + 1)) + k else k - μ.colLen (k - m)
 
@@ -63,7 +68,7 @@ theorem boxShuffle_def (k : ℕ) :
     μ.boxShuffle m k = if k < m then μ.rowLen (m - (k + 1)) + k else k - μ.colLen (k - m) :=
   (rfl)
 
-/-- An index `k < m` and an index `k' ≥ m` whose cell `(m - 1 - k, k' - m)` lies in the diagram
+/-- An index $`k < m` and an index $`k' \ge m` whose cell $`(m - 1 - k, k' - m)` lies in the diagram
 are an inversion of the box shuffle. -/
 private theorem boxShuffle_lt_boxShuffle_of_mem {k k' : ℕ} (hk : k < m) (hk' : m ≤ k')
     (hmem : (m - (k + 1), k' - m) ∈ μ) : μ.boxShuffle m k' < μ.boxShuffle m k := by
@@ -72,7 +77,7 @@ private theorem boxShuffle_lt_boxShuffle_of_mem {k k' : ℕ} (hk : k < m) (hk' :
   simp only [boxShuffle, hk, show ¬k' < m by omega, ↓reduceIte]
   omega
 
-/-- Every other pair of indices `k < k'` is ordered by the box shuffle: within the first `m`
+/-- Every other pair of indices $`k < k'` is ordered by the box shuffle: within the first {lean}`m`
 indices and within the rest the box shuffle increases, and across them it increases unless the
 corresponding cell lies in the diagram. -/
 private theorem boxShuffle_lt_boxShuffle_of_not {k k' : ℕ} (hm : μ.colLen 0 ≤ m) (hkk' : k < k')
@@ -95,7 +100,7 @@ private theorem boxShuffle_lt_boxShuffle_of_not {k k' : ℕ} (hm : μ.colLen 0 �
     simp only [boxShuffle, hk, hk', ↓reduceIte]
     omega
 
-/-- **The inversions of the box shuffle are the cells of the diagram** (Macdonald (I.1.7)). -/
+/-- *The inversions of the box shuffle are the cells of the diagram* (Macdonald (I.1.7)). -/
 theorem boxShuffle_lt_boxShuffle_iff {k k' : ℕ} (hm : μ.colLen 0 ≤ m) (hkk' : k < k') :
     μ.boxShuffle m k' < μ.boxShuffle m k ↔ k < m ∧ m ≤ k' ∧ (m - (k + 1), k' - m) ∈ μ :=
   ⟨fun hlt ↦ by_contra fun h ↦ (boxShuffle_lt_boxShuffle_of_not μ m hm hkk' h).not_gt hlt,
@@ -115,8 +120,8 @@ private theorem boxShuffle_lt {n k : ℕ} (hn : μ.rowLen 0 ≤ n) (hk : k < m +
 
 variable {μ m} {n : ℕ}
 
-/-- The box shuffle of a diagram in the box with `m` rows and `n` columns, as a permutation of
-`Fin (m + n)`. -/
+/-- The box shuffle of a diagram in the box with {lean}`m` rows and {lean}`n` columns, as a
+permutation of {lean}`Fin (m + n)`. -/
 noncomputable def boxShufflePerm (hm : μ.colLen 0 ≤ m) (hn : μ.rowLen 0 ≤ n) :
     Equiv.Perm (Fin (m + n)) :=
   Equiv.ofBijective (fun k ↦ ⟨μ.boxShuffle m k, boxShuffle_lt μ m hn k.isLt⟩) <|
@@ -163,7 +168,7 @@ theorem card_inversions_boxShufflePerm (hm : μ.colLen 0 ≤ m) (hn : μ.rowLen 
     · simp only [Prod.mk.injEq]
       omega
 
-/-- The sign of the box shuffle is `(-1)` to the number of cells of the diagram. -/
+/-- The sign of the box shuffle is $`(-1)` to the number of cells of the diagram. -/
 @[simp]
 theorem sign_boxShufflePerm (hm : μ.colLen 0 ≤ m) (hn : μ.rowLen 0 ≤ n) :
     Equiv.Perm.sign (boxShufflePerm hm hn) = (-1) ^ μ.card := by

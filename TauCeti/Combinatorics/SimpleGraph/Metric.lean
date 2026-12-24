@@ -11,76 +11,82 @@ public import Mathlib.Data.Nat.Dist
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbours and distances along shortest walks
 
 The penultimate vertex of a shortest walk is one step closer to its start, so a vertex at positive
-distance from `x` has a neighbour one step closer to `x`. On a finite vertex type, the neighbours
-of `y` split by their distance from `x` into those one step closer, at the same distance and one
+distance from $`x` has a neighbour one step closer to $`x`. On a finite vertex type, the neighbours
+of $`y` split by their distance from $`x` into those one step closer, at the same distance and one
 step further away.
 
 Removing a leaf preserves distances between the remaining vertices, and distances from the leaf
 are one more than distances from its neighbour. These facts support leaf-removal arguments.
 
 If every vertex has finitely many neighbours, then every ball of finite radius is finite: a vertex
-of the ball of radius `n + 1` is the centre or a neighbour of a vertex of the ball of radius `n`.
+of the ball of radius $`n + 1` is the centre or a neighbour of a vertex of the ball of radius $`n`.
 The same holds in every subgraph of such a graph.
 
-If the connected component of `x` is infinite and the ball of radius `n` around `x` is finite, then
-a shortest path from `x` to a vertex outside this ball has length at least `n`, and its first `n`
-steps form a path of length `n`.
+If the connected component of $`x` is infinite and the ball of radius $`n` around $`x` is finite,
+then a shortest path from $`x` to a vertex outside this ball has length at least $`n`, and its first
+$`n` steps form a path of length $`n`.
 
 ## Main results
 
-* `SimpleGraph.Walk.dist_getVert_eq`: distances along a shortest walk equal the distances
+* {forward}`SimpleGraph.Walk.dist_getVert_eq`: distances along a shortest walk equal the distances
   between the vertex indices.
-* `SimpleGraph.exists_adj_dist_add_one_eq`, `SimpleGraph.exists_adj_dist_eq`: a vertex at
-  positive distance from another has a neighbour one step closer to it.
-* `SimpleGraph.Adj.dist_le_two`: two vertices joined by a walk of two edges are at distance at
-  most `2`.
-* `SimpleGraph.card_adj_dist_add_card_add_card_eq_degree`: the degree of `y` is the number of its
-  neighbours `z` with `dist x z + 1 = dist x y` (one step closer to `x`), `dist x z = dist x y`
-  and `dist x z = dist x y + 1` (one step further away).
-* `SimpleGraph.Preconnected.card_dist_eq_zero_eq_one`: in a preconnected graph `x` is the only
-  vertex at distance `0` from `x`.
-* `SimpleGraph.card_dist_eq_one_eq_degree`, `SimpleGraph.card_adj_dist_eq_one_eq_degree`: the
-  neighbours of `y` are the vertices at distance `1`, so there are `degree y` of them.
-* `SimpleGraph.card_adj_dist_add_one_eq_card_sub_one`: if `y` is reachable from `x`, the
-  neighbours of `y` one step closer to `x` are those at distance `dist x y - 1` from `x`.
-* `SimpleGraph.card_adj_dist_eq_one_eq_card_commonNeighbors`: the neighbours of `y` at distance
-  `1` from `x` are the common neighbours of `x` and `y`.
-* `SimpleGraph.card_adj_dist_eq_zero_eq_ite`: if `y` is reachable from `x`, it has one neighbour
-  at distance `0` from `x` when `x` and `y` are adjacent, and none otherwise.
-* `SimpleGraph.sum_card_adj_dist_eq_add_one_eq_sum`: the edges between the vertices at distance
-  `i` and at distance `i + 1` from `x`, counted from both ends.
-* `SimpleGraph.one_le_card_adj_dist_add_one_eq`: a vertex at positive distance from `x` has at
-  least one neighbour one step closer to `x`.
-* `SimpleGraph.card_adj_eq_of_mul_card_le`: if each vertex at distance `i` from `x` has at most
-  `m` neighbours one step further, and the vertices at distance `i + 1` are at least `m` times as
-  many, then these counts are exact and each vertex at distance `i + 1` has one neighbour at
-  distance `i`.
-* `SimpleGraph.Reachable.dist_eq_dist_add_one_of_forall_adj_eq`: distances from a leaf are one
-  more than distances from its neighbour.
-* `SimpleGraph.Preconnected.dist_induce_compl_singleton_of_degree_eq_one`: deleting a leaf
+* {forward}`SimpleGraph.exists_adj_dist_add_one_eq`, {forward}`SimpleGraph.exists_adj_dist_eq`: a
+  vertex at positive distance from another has a neighbour one step closer to it.
+* {forward}`SimpleGraph.Adj.dist_le_two`: two vertices joined by a walk of two edges are at distance
+  at most $`2`.
+* {forward}`SimpleGraph.card_adj_dist_add_card_add_card_eq_degree`: the degree of $`y` is the number
+  of its neighbours $`z` with {forward_lean (ns := SimpleGraph.Walk)}`dist x z + 1 = dist x y` (one
+  step closer to $`x`), {forward_lean (ns := SimpleGraph.Walk)}`dist x z = dist x y` and
+  {forward_lean (ns := SimpleGraph.Walk)}`dist x z = dist x y + 1` (one step further away).
+* {forward}`SimpleGraph.Preconnected.card_dist_eq_zero_eq_one`: in a preconnected graph $`x` is the
+  only vertex at distance $`0` from $`x`.
+* {forward}`SimpleGraph.card_dist_eq_one_eq_degree`,
+  {forward}`SimpleGraph.card_adj_dist_eq_one_eq_degree`: the neighbours of $`y` are the vertices at
+  distance $`1`, so there are {forward_lean (ns := SimpleGraph.Walk)}`degree y` of them.
+* {forward}`SimpleGraph.card_adj_dist_add_one_eq_card_sub_one`: if $`y` is reachable from $`x`, the
+  neighbours of $`y` one step closer to $`x` are those at distance
+  {forward_lean (ns := SimpleGraph.Walk)}`dist x y - 1` from $`x`.
+* {forward}`SimpleGraph.card_adj_dist_eq_one_eq_card_commonNeighbors`: the neighbours of $`y` at
+  distance $`1` from $`x` are the common neighbours of $`x` and $`y`.
+* {forward}`SimpleGraph.card_adj_dist_eq_zero_eq_ite`: if $`y` is reachable from $`x`, it has one
+  neighbour at distance $`0` from $`x` when $`x` and $`y` are adjacent, and none otherwise.
+* {forward}`SimpleGraph.sum_card_adj_dist_eq_add_one_eq_sum`: the edges between the vertices at
+  distance $`i` and at distance $`i + 1` from $`x`, counted from both ends.
+* {forward}`SimpleGraph.one_le_card_adj_dist_add_one_eq`: a vertex at positive distance from $`x`
+  has at least one neighbour one step closer to $`x`.
+* {forward}`SimpleGraph.card_adj_eq_of_mul_card_le`: if each vertex at distance $`i` from $`x` has
+  at most $`m` neighbours one step further, and the vertices at distance $`i + 1` are at least $`m`
+  times as many, then these counts are exact and each vertex at distance $`i + 1` has one neighbour
+  at distance $`i`.
+* {forward}`SimpleGraph.Reachable.dist_eq_dist_add_one_of_forall_adj_eq`: distances from a leaf are
+  one more than distances from its neighbour.
+* {forward}`SimpleGraph.Preconnected.dist_induce_compl_singleton_of_degree_eq_one`: deleting a leaf
   preserves distances between the remaining vertices.
-* `SimpleGraph.finite_ball`: if every vertex has finitely many neighbours, then every ball of
-  finite radius is finite.
-* `SimpleGraph.finite_ball_of_le`: in a subgraph of a graph whose vertices have finitely many
-  neighbours, every ball of finite radius is finite.
-* `SimpleGraph.exists_isPath_length_eq_of_infinite_supp`: if the connected component of `x` is
-  infinite and the ball of radius `n` around `x` is finite, then some path of length `n` starts
-  at `x`.
-* `SimpleGraph.disjoint_ball_of_add_le_edist_add_one`: open balls whose radii sum to at most one
-  more than the extended distance between their centres are disjoint.
-* `SimpleGraph.not_adj_of_add_le_edist_of_mem_ball`: no edge joins open balls whose radii sum
-  to at most the extended distance between their centres.
+* {forward}`SimpleGraph.finite_ball`: if every vertex has finitely many neighbours, then every ball
+  of finite radius is finite.
+* {forward}`SimpleGraph.finite_ball_of_le`: in a subgraph of a graph whose vertices have finitely
+  many neighbours, every ball of finite radius is finite.
+* {forward}`SimpleGraph.exists_isPath_length_eq_of_infinite_supp`: if the connected component of
+  $`x` is infinite and the ball of radius $`n` around $`x` is finite, then some path of length $`n`
+  starts at $`x`.
+* {forward}`SimpleGraph.disjoint_ball_of_add_le_edist_add_one`: open balls whose radii sum to at
+  most one more than the extended distance between their centres are disjoint.
+* {forward}`SimpleGraph.not_adj_of_add_le_edist_of_mem_ball`: no edge joins open balls whose radii
+  sum to at most the extended distance between their centres.
 
 The leaf-distance lemmas are adapted from the file
-`ASGT/SpanningTreesAndResistance/TreeDistance.lean`, and the distance-`0` and distance-`1`
-counts from the file `ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean`, of
-the project lean-ASGT
-(https://github.com/bjbraams/lean-ASGT).
+[ASGT/SpanningTreesAndResistance/TreeDistance.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/SpanningTreesAndResistance/TreeDistance.lean),
+and the distance-$`0` and distance-$`1` counts from the file
+[ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean](https://github.com/bjbraams/lean-ASGT/blob/HEAD/ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean),
+of the project lean-ASGT (https://github.com/bjbraams/lean-ASGT).
 -/
 
 public section
@@ -101,7 +107,7 @@ theorem Walk.dist_getVert_eq {u v : V} {p : G.Walk u v}
   simpa only [Walk.take_length, Walk.drop_length, inf_eq_left.mpr (Nat.sub_le_sub_right hj i),
     Walk.drop_getVert, Nat.add_sub_of_le hij, Nat.dist_eq_sub_of_le hij] using hshort.symm
 
-/-- A vertex at positive distance from `x` has a neighbour one step closer to `x`. -/
+/-- A vertex at positive distance from {lean}`x` has a neighbour one step closer to {lean}`x`. -/
 theorem exists_adj_dist_add_one_eq {x v : V} (h : G.dist x v ≠ 0) :
     ∃ u, G.Adj u v ∧ G.dist x u + 1 = G.dist x v := by
   obtain ⟨p, hp⟩ := (Reachable.of_dist_ne_zero h).exists_walk_length_eq_dist
@@ -114,7 +120,8 @@ theorem exists_adj_dist_add_one_eq {x v : V} (h : G.dist x v ≠ 0) :
   rw [dist_eq_one_iff_adj.mpr hadj] at h2
   omega
 
-/-- For `x`, `y` at distance `i + 1`, `x` has a neighbour `u` at distance `i` from `y`. -/
+/-- For {lean}`x`, {lean}`y` at distance $`i + 1`, {lean}`x` has a neighbour $`u` at distance
+{lean}`i` from {lean}`y`. -/
 theorem exists_adj_dist_eq {x y : V} {i : ℕ} (h : G.dist x y = i + 1) :
     ∃ u, G.Adj x u ∧ G.dist u y = i := by
   obtain ⟨u, hu, hyu⟩ := exists_adj_dist_add_one_eq (G := G) (x := y) (v := x)
@@ -123,12 +130,12 @@ theorem exists_adj_dist_eq {x y : V} {i : ℕ} (h : G.dist x y = i + 1) :
   have h2 := dist_comm (G := G) (u := y) (v := u)
   exact ⟨u, hu.symm, by omega⟩
 
-/-- Two vertices joined by a walk of two edges are at distance at most `2`. -/
+/-- Two vertices joined by a walk of two edges are at distance at most $`2`. -/
 theorem Adj.dist_le_two {a b c : V} (hab : G.Adj a b) (hbc : G.Adj b c) : G.dist a c ≤ 2 :=
   G.dist_le (.cons hab (.cons hbc .nil))
 
-/-- If `y` is the only neighbour of `x`, then every vertex `b ≠ x` reachable from `x` is one step
-farther from `x` than from `y`. -/
+/-- If {lean}`y` is the only neighbour of {lean}`x`, then every vertex $`b \ne x` reachable from
+{lean}`x` is one step farther from {lean}`x` than from {lean}`y`. -/
 theorem Reachable.dist_eq_dist_add_one_of_forall_adj_eq {V : Type*} {G : SimpleGraph V}
     {x y b : V} (h : G.Reachable x b) (hx : ∀ z, G.Adj x z → z = y) (hb : b ≠ x) :
     G.dist x b = G.dist y b + 1 := by
@@ -178,14 +185,14 @@ theorem finite_ball (hfin : ∀ v, (G.neighborSet v).Finite) (x : V) (n : ℕ) :
       have hlt : q.length < n := by simpa using hv'
       exact (edist_le q).trans_lt (by exact_mod_cast hlt)
 
-/-- If every vertex of `H` has finitely many neighbours, then in every subgraph `G ≤ H` every
-ball of finite radius is finite. -/
+/-- If every vertex of {lean}`H` has finitely many neighbours, then in every subgraph $`G \le H`
+every ball of finite radius is finite. -/
 theorem finite_ball_of_le {H : SimpleGraph V} (hfin : ∀ v, (H.neighborSet v).Finite)
     (hle : G ≤ H) (x : V) (n : ℕ) : (G.ball x n).Finite :=
   finite_ball (fun v => (hfin v).subset (neighborSet_mono hle v)) x n
 
-/-- If the connected component of `x` is infinite and the ball of radius `n` around `x` is
-finite, then some path of length `n` starts at `x`. -/
+/-- If the connected component of {lean}`x` is infinite and the ball of radius {lean}`n` around
+{lean}`x` is finite, then some path of length {lean}`n` starts at {lean}`x`. -/
 theorem exists_isPath_length_eq_of_infinite_supp {x : V} {n : ℕ}
     (hball : (G.ball x n).Finite) (h : (G.connectedComponentMk x).supp.Infinite) :
     ∃ q : Σ y, G.Walk x y, q.2.IsPath ∧ q.2.length = n := by
@@ -237,8 +244,8 @@ open Finset
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- The neighbours of `y` split by their distance from `x` into those one step closer, those at
-the same distance and those one step further away. -/
+/-- The neighbours of {lean}`y` split by their distance from {lean}`x` into those one step closer,
+those at the same distance and those one step further away. -/
 theorem card_adj_dist_add_card_add_card_eq_degree (x y : V) :
     #{z | G.Adj y z ∧ G.dist x z + 1 = G.dist x y} + #{z | G.Adj y z ∧ G.dist x z = G.dist x y} +
       #{z | G.Adj y z ∧ G.dist x z = G.dist x y + 1} = G.degree y := by
@@ -255,24 +262,26 @@ theorem card_adj_dist_add_card_add_card_eq_degree (x y : V) :
     omega
 
 omit [DecidableRel G.Adj] in
-/-- In a preconnected graph `x` is the only vertex at distance `0` from `x`. -/
+/-- In a preconnected graph {lean}`x` is the only vertex at distance $`0` from {lean}`x`. -/
 theorem Preconnected.card_dist_eq_zero_eq_one (hG : G.Preconnected) (x : V) :
     #{y | G.dist x y = 0} = 1 :=
   card_eq_one.2 ⟨x, by ext y; simp [(hG x y).dist_eq_zero_iff, eq_comm (a := y)]⟩
 
-/-- There are `degree y` vertices at distance `1` from `y`: they are the neighbours of `y`. -/
+/-- There are {forward_lean}`degree y` vertices at distance $`1` from {lean}`y`: they are the
+neighbours of {lean}`y`. -/
 theorem card_dist_eq_one_eq_degree (y : V) : #{z | G.dist y z = 1} = G.degree y := by
   rw [← card_neighborFinset_eq_degree, neighborFinset_eq_filter]
   exact congrArg card (filter_congr fun z _ ↦ dist_eq_one_iff_adj)
 
-/-- The neighbours of `y` are exactly the vertices at distance `1` from `y`. -/
+/-- The neighbours of {lean}`y` are exactly the vertices at distance $`1` from {lean}`y`. -/
 theorem card_adj_dist_eq_one_eq_degree (y : V) :
     #{z | G.Adj y z ∧ G.dist y z = 1} = G.degree y := by
   rw [← card_dist_eq_one_eq_degree]
   exact congrArg card (filter_congr fun z _ ↦ and_iff_right_of_imp dist_eq_one_iff_adj.1)
 
-/-- If `y` is reachable from `x`, the neighbours of `y` one step closer to `x` are those at
-distance `dist x y - 1` from `x`; for `x = y` both sets are empty. -/
+/-- If {lean}`y` is reachable from {lean}`x`, the neighbours of {lean}`y` one step closer to
+{lean}`x` are those at distance {forward_lean}`dist x y - 1` from {lean}`x`; for $`x = y` both sets
+are empty. -/
 theorem card_adj_dist_add_one_eq_card_sub_one {x y : V} (hxy : G.Reachable x y) :
     #{z | G.Adj y z ∧ G.dist x z + 1 = G.dist x y} =
       #{z | G.Adj y z ∧ G.dist x z = G.dist x y - 1} := by
@@ -283,15 +292,17 @@ theorem card_adj_dist_add_one_eq_card_sub_one {x y : V} (hxy : G.Reachable x y) 
     exact absurd (hd ▸ h) hyz.ne
   · omega
 
-/-- The neighbours of `y` at distance `1` from `x` are the common neighbours of `x` and `y`. -/
+/-- The neighbours of {lean}`y` at distance $`1` from {lean}`x` are the common neighbours of
+{lean}`x` and {lean}`y`. -/
 theorem card_adj_dist_eq_one_eq_card_commonNeighbors (x y : V) :
     #{z | G.Adj y z ∧ G.dist x z = 1} = Fintype.card (G.commonNeighbors x y) := by
   rw [← Fintype.card_subtype]
   refine Fintype.card_congr (Equiv.subtypeEquiv (Equiv.refl V) fun z ↦ ?_)
   simp only [Equiv.refl_apply, mem_commonNeighbors, dist_eq_one_iff_adj, and_comm]
 
-/-- If `y` is reachable from `x`, its only possible neighbour at distance `0` from `x` is `x`
-itself: there is one such neighbour when `x` and `y` are adjacent, and none otherwise. -/
+/-- If {lean}`y` is reachable from {lean}`x`, its only possible neighbour at distance $`0` from
+{lean}`x` is {lean}`x` itself: there is one such neighbour when {lean}`x` and {lean}`y` are
+adjacent, and none otherwise. -/
 theorem card_adj_dist_eq_zero_eq_ite {x y : V} (hxy : G.Reachable x y) :
     #{z | G.Adj y z ∧ G.dist x z = 0} = if G.Adj x y then 1 else 0 := by
   split_ifs with ha
@@ -306,10 +317,10 @@ theorem card_adj_dist_eq_zero_eq_ite {x y : V} (hxy : G.Reachable x y) :
   · refine card_eq_zero.2 (filter_eq_empty_iff.2 fun z _ hz ↦ ha ?_)
     exact ((hxy.trans hz.1.reachable).dist_eq_zero_iff.1 hz.2) ▸ hz.1.symm
 
-/-- The edges from the vertices at distance `i` from `x` to the vertices at distance `i + 1`,
-counted at both ends: the number of neighbours one step further from `x`, summed over the
-vertices at distance `i`, equals the number of neighbours one step closer to `x`, summed over the
-vertices at distance `i + 1`. -/
+/-- The edges from the vertices at distance {lean}`i` from {lean}`x` to the vertices at distance
+$`i + 1`, counted at both ends: the number of neighbours one step further from {lean}`x`, summed
+over the vertices at distance {lean}`i`, equals the number of neighbours one step closer to
+{lean}`x`, summed over the vertices at distance $`i + 1`. -/
 theorem sum_card_adj_dist_eq_add_one_eq_sum (x : V) (i : ℕ) :
     ∑ v ∈ ({v | G.dist x v = i} : Finset V), #{z | G.Adj v z ∧ G.dist x z = G.dist x v + 1} =
       ∑ w ∈ ({w | G.dist x w = i + 1} : Finset V),
@@ -330,16 +341,18 @@ theorem sum_card_adj_dist_eq_add_one_eq_sum (x : V) (i : ℕ) :
     · rintro ⟨h, h'⟩; exact ⟨by omega, h.symm⟩
     · rintro ⟨h, h'⟩; exact ⟨h'.symm, by omega⟩
 
-/-- A vertex `w` that is not at distance `0` from `x` has a neighbour one step closer to `x`. -/
+/-- A vertex {lean}`w` that is not at distance $`0` from {lean}`x` has a neighbour one step closer
+to {lean}`x`. -/
 theorem one_le_card_adj_dist_add_one_eq {x w : V} (hw : G.dist x w ≠ 0) :
     1 ≤ #{z | G.Adj w z ∧ G.dist x z + 1 = G.dist x w} := by
   obtain ⟨u, hu, hdu⟩ := exists_adj_dist_add_one_eq hw
   exact one_le_card.mpr ⟨u, by simp [hu.symm, hdu]⟩
 
-/-- Suppose that each vertex at distance `i` from `x` has at most `m` neighbours at distance
-`i + 1`, and that there are at least `m` times as many vertices at distance `i + 1` as at
-distance `i`. Then each vertex at distance `i` has exactly `m` neighbours at distance `i + 1`,
-and each vertex at distance `i + 1` has exactly one neighbour at distance `i`. -/
+/-- Suppose that each vertex at distance {lean}`i` from {lean}`x` has at most {lean}`m` neighbours
+at distance $`i + 1`, and that there are at least {lean}`m` times as many vertices at distance
+$`i + 1` as at distance {lean}`i`. Then each vertex at distance {lean}`i` has exactly {lean}`m`
+neighbours at distance $`i + 1`, and each vertex at distance $`i + 1` has exactly one neighbour at
+distance {lean}`i`. -/
 theorem card_adj_eq_of_mul_card_le {x : V} {i m : ℕ}
     (hle : ∀ v, G.dist x v = i → #{z | G.Adj v z ∧ G.dist x z = G.dist x v + 1} ≤ m)
     (hcard : m * #({v | G.dist x v = i} : Finset V) ≤ #({w | G.dist x w = i + 1} : Finset V)) :
@@ -363,12 +376,12 @@ theorem card_adj_eq_of_mul_card_le {x : V} {i m : ℕ}
 
 end Count
 
-/-- Two vertices at distance `2` have a common neighbour. -/
+/-- Two vertices at distance $`2` have a common neighbour. -/
 theorem exists_adj_of_dist_eq_two {p q : V} (h : G.dist p q = 2) : ∃ L, G.Adj p L ∧ G.Adj q L := by
   obtain ⟨L, hpL, hLq⟩ := exists_adj_dist_eq (i := 1) h
   exact ⟨L, hpL, (dist_eq_one_iff_adj.1 hLq).symm⟩
 
-/-- Two distinct non-adjacent vertices with a common neighbour are at distance `2`. -/
+/-- Two distinct non-adjacent vertices with a common neighbour are at distance $`2`. -/
 theorem dist_eq_two_of_adj_of_not_adj {p q L : V} (hpq : p ≠ q) (h : ¬G.Adj p q)
     (hpL : G.Adj p L) (hqL : G.Adj q L) : G.dist p q = 2 := by
   have he : G.edist p q = 2 := edist_eq_two_iff.2 ⟨hpq, h, ⟨L, hpL, hqL⟩⟩

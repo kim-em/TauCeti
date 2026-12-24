@@ -13,43 +13,47 @@ public import TauCeti.Algebra.Group.ProperPower
 public import TauCeti.Data.List.Commutation
 
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive words and the primitive root
 
-A word is *primitive* (`List.IsPrimitive`) if it is not a power `uⁿ = (replicate n u).flatten`
-of a word `u` with `n ≥ 2`; the empty word `[] = []²` is not primitive. Equivalently, the word
-is not a proper power in the free monoid (`List.isPrimitive_iff_not_isProperPower`); the list form
-is the one used by the lemmas on powers of words. Every nonempty word `w`
-is a power of exactly one primitive word, its *primitive root* `List.primitiveRoot w`
-(`List.primitiveRoot_eq_iff`). Uniqueness is the statement that `tᵐ = sⁿ` with `t`, `s`
-primitive and `m ≠ 0` forces `t = s` (`List.IsPrimitive.eq_of_flatten_replicate_eq`); it comes
-from the fact that two words with a common power commute, and commuting words are powers of a
-common word.
+A word is _primitive_ ({forward}`List.IsPrimitive`) if it is not a power $`u^n`, that is
+{forward_lean}`(List.replicate n u).flatten`, of a word $`u` with $`n \ge 2`; the empty word
+$`[] = []^2` is not primitive. Equivalently, the word is not a proper power in the free monoid
+({forward}`List.isPrimitive_iff_not_isProperPower`); the list form is the one used by the lemmas on
+powers of words. Every nonempty word $`w` is a power of exactly one primitive word, its _primitive
+root_ {forward_lean}`List.primitiveRoot w` ({forward}`List.primitiveRoot_eq_iff`). Uniqueness is the
+statement that $`t^m = s^n` with $`t`, $`s` primitive and $`m \ne 0` forces $`t = s`
+({forward}`List.IsPrimitive.eq_of_flatten_replicate_eq`); it comes from the fact that two words with
+a common power commute, and commuting words are powers of a common word.
 
-Rotating a word rotates its primitive root (`List.primitiveRoot_rotate`), and a cyclic conjugate
-of a primitive word is primitive (`List.IsRotated.isPrimitive_iff`).
+Rotating a word rotates its primitive root ({forward}`List.primitiveRoot_rotate`), and a cyclic
+conjugate of a primitive word is primitive ({forward}`List.IsRotated.isPrimitive_iff`).
 
-Sending a word to its primitive root, and a primitive word `t` to its power `t^(n / |t|)`, is a
-bijection between the words of length `n ≠ 0` and the primitive words whose length divides `n`
-(`List.lengthEqEquivSigmaIsPrimitive`). Counting both sides gives
-`∑_{d ∣ n} P(d) = kⁿ` (`List.sum_divisors_card_isPrimitive`), where `P(d)` is the number of
-primitive words of length `d` on an alphabet of `k` letters. This is the first half of the count
-of Lyndon words: the primitive words of length `d` are the `d` distinct rotations of the Lyndon
-words of length `d`, so that `P(d) = d · L(d)` turns it into `∑_{d ∣ n} d · L(d) = kⁿ`.
+Sending a word to its primitive root, and a primitive word $`t` to its power $`t^{n / |t|}`, is a
+bijection between the words of length $`n \ne 0` and the primitive words whose length divides $`n`
+({forward}`List.lengthEqEquivSigmaIsPrimitive`). Counting both sides gives
+$`\sum_{d \mid n} P(d) = k^n` ({forward}`List.sum_divisors_card_isPrimitive`), where $`P(d)` is the
+number of primitive words of length $`d` on an alphabet of $`k` letters. This is the first half of
+the count of Lyndon words: the primitive words of length $`d` are the $`d` distinct rotations of the
+Lyndon words of length $`d`, so that $`P(d) = d \cdot L(d)` turns it into
+$`\sum_{d \mid n} d \cdot L(d) = k^n`.
 
-The lemmas `List.rotate_eq_self_iff_length_dvd` and `List.rotate_eq_rotate_iff_modEq` about the
-rotations of a primitive word take the hypothesis in the unfolded form of
-`List.isPrimitive_iff`.
+The lemmas {name}`List.rotate_eq_self_iff_length_dvd` and {name}`List.rotate_eq_rotate_iff_modEq`
+about the rotations of a primitive word take the hypothesis in the unfolded form of
+{forward}`List.isPrimitive_iff`.
 
 ## References
 
-* R. C. Lyndon, M. P. Schützenberger, *The equation `a^M = b^N c^P` in a free group*, Michigan
+* R. C. Lyndon, M. P. Schützenberger, _The equation $`a^M = b^N c^P` in a free group_, Michigan
   Math. J. 9 (1962), 289–298, §2, Corollary 4.2 (every nonempty word is a power of a unique
   primitive word).
-* M. Lothaire, *Combinatorics on Words*, Encyclopedia of Mathematics and its Applications 17,
+* M. Lothaire, _Combinatorics on Words_, Encyclopedia of Mathematics and its Applications 17,
   Addison-Wesley, 1983, Chapter 1 (primitive words and the primitive root).
-* D. Grinberg, V. Reiner, *Hopf Algebras in Combinatorics*, arXiv:1409.8356v7, §6.1,
+* D. Grinberg, V. Reiner, _Hopf Algebras in Combinatorics_, arXiv:1409.8356v7, §6.1,
   Exercise 6.1.34 (words as rotations of powers of Lyndon words).
 -/
 
@@ -59,20 +63,21 @@ namespace List
 
 variable {α : Type*}
 
-/-- A word `w` is *primitive* if it is not a power `uⁿ = (replicate n u).flatten` of a word `u`
-with `n ≥ 2`. The empty word is not primitive, since `[] = []²`. -/
+/-- A word {lean}`w` is _primitive_ if it is not a power $`u^n`, that is
+{forward_lean}`(List.replicate n u).flatten`, of a word $`u` with $`n \ge 2`. The empty word is not
+primitive, since $`[] = []^2`. -/
 def IsPrimitive (w : List α) : Prop :=
   ¬∃ u n, 2 ≤ n ∧ w = (replicate n u).flatten
 
 /-- The defining property of a primitive word, in the form taken as hypothesis by
-`List.rotate_eq_self_iff_length_dvd` and `List.rotate_eq_rotate_iff_modEq`. -/
+{name}`List.rotate_eq_self_iff_length_dvd` and {name}`List.rotate_eq_rotate_iff_modEq`. -/
 theorem isPrimitive_iff {w : List α} :
     w.IsPrimitive ↔ ¬∃ u n, 2 ≤ n ∧ w = (replicate n u).flatten :=
   Iff.rfl
 
 /-- A word is primitive exactly when, as an element of the free monoid, it is not a proper power.
-Words are lists here, and powers are written `(replicate n u).flatten`, as in the rest of the
-combinatorics of words. -/
+Words are lists here, and powers are written {forward_lean}`(replicate n u).flatten`, as in the rest
+of the combinatorics of words. -/
 theorem isPrimitive_iff_not_isProperPower {w : List α} :
     w.IsPrimitive ↔ ¬TauCeti.IsProperPower (FreeMonoid.ofList w) := by
   rw [isPrimitive_iff, TauCeti.isProperPower_iff]
@@ -98,7 +103,7 @@ theorem isPrimitive_singleton (a : α) : [a].IsPrimitive := by
   simp only [length_singleton, length_flatten, map_replicate, sum_replicate, smul_eq_mul] at this
   exact absurd (mul_eq_one.1 this.symm).1 (by lia)
 
-/-- A power `uᵐ` is primitive exactly when `m = 1` and `u` is primitive. -/
+/-- A power $`u^m` is primitive exactly when $`m = 1` and {lean}`u` is primitive. -/
 @[simp]
 theorem isPrimitive_flatten_replicate_iff {u : List α} {m : ℕ} :
     ((replicate m u).flatten).IsPrimitive ↔ m = 1 ∧ u.IsPrimitive := by
@@ -118,8 +123,8 @@ theorem IsRotated.isPrimitive_iff {l l' : List α} (h : l ~r l') :
 theorem isPrimitive_rotate_iff {l : List α} {k : ℕ} : (l.rotate k).IsPrimitive ↔ l.IsPrimitive :=
   (IsRotated.forall l k).isPrimitive_iff
 
-/-- **Uniqueness of the primitive root.** If `t` and `s` are primitive and `tᵐ = sⁿ` with
-`m ≠ 0`, then `t = s`. -/
+/-- *Uniqueness of the primitive root.* If {lean}`t` and {lean}`s` are primitive and $`t^m = s^n`
+with $`m \ne 0`, then $`t = s`. -/
 theorem IsPrimitive.eq_of_flatten_replicate_eq {t s : List α} {m n : ℕ} (ht : t.IsPrimitive)
     (hs : s.IsPrimitive) (hm : m ≠ 0)
     (h : (replicate m t).flatten = (replicate n s).flatten) : t = s := by
@@ -128,8 +133,9 @@ theorem IsPrimitive.eq_of_flatten_replicate_eq {t s : List α} {m n : ℕ} (ht :
   rw [isPrimitive_flatten_replicate_iff.1 ht |>.1, isPrimitive_flatten_replicate_iff.1 hs |>.1]
 
 open Classical in
-/-- The *primitive root* of a word `w`: for `w ≠ []`, the unique primitive word of which `w` is a
-power (`List.primitiveRoot_eq_iff`). The primitive root of the empty word is `[]`. -/
+/-- The _primitive root_ of a word {lean}`w`: for $`w \ne []`, the unique primitive word of which
+{lean}`w` is a power ({forward}`List.primitiveRoot_eq_iff`). The primitive root of the empty word is
+{lean}`[]`. -/
 noncomputable def primitiveRoot (w : List α) : List α :=
   if hw : w = [] then [] else (exists_eq_flatten_replicate_forall_ne_flatten_replicate hw).choose
 
@@ -152,8 +158,8 @@ theorem isPrimitive_primitiveRoot {w : List α} (hw : w ≠ []) : w.primitiveRoo
   rintro ⟨u, l, hl, hu⟩
   exact h u l hl hu
 
-/-- **The primitive root of a nonempty word `w`** is the unique primitive word `t` of which `w`
-is a power. -/
+/-- *The primitive root of a nonempty word {lean}`w`* is the unique primitive word {lean}`t` of
+which {lean}`w` is a power. -/
 theorem primitiveRoot_eq_iff {w t : List α} (hw : w ≠ []) :
     w.primitiveRoot = t ↔ t.IsPrimitive ∧ ∃ k, w = (replicate k t).flatten := by
   refine ⟨fun h ↦ h ▸ ⟨isPrimitive_primitiveRoot hw, exists_eq_flatten_replicate_primitiveRoot w⟩,
@@ -162,7 +168,7 @@ theorem primitiveRoot_eq_iff {w t : List α} (hw : w ≠ []) :
   have hm0 : m ≠ 0 := by rintro rfl; exact hw (by simpa using hm)
   exact (isPrimitive_primitiveRoot hw).eq_of_flatten_replicate_eq ht hm0 (hm.symm.trans hk)
 
-/-- The primitive root of a nonzero power of a primitive word `t` is `t`. -/
+/-- The primitive root of a nonzero power of a primitive word {lean}`t` is {lean}`t`. -/
 theorem IsPrimitive.primitiveRoot_flatten_replicate {t : List α} (ht : t.IsPrimitive) {k : ℕ}
     (hk : k ≠ 0) : ((replicate k t).flatten).primitiveRoot = t := by
   refine (primitiveRoot_eq_iff ?_).2 ⟨ht, k, rfl⟩
@@ -235,10 +241,10 @@ theorem primitiveRoot_rotate (w : List α) (k : ℕ) :
   conv_lhs => rw [hm]
   exact rotate_flatten_replicate _ _ _
 
-/-- **Words of length `n` are powers of primitive words.** For `n ≠ 0`, sending a word of length
-`n` to its primitive root `t`, and a primitive word `t` whose length divides `n` to its power
-`t^(n / |t|)`, are mutually inverse: the words of length `n` correspond to the pairs of a divisor
-`d` of `n` and a primitive word of length `d`. -/
+/-- *Words of length {lean}`n` are powers of primitive words.* For $`n \ne 0`, sending a word of
+length {lean}`n` to its primitive root $`t`, and a primitive word $`t` whose length divides
+{lean}`n` to its power $`t^{n / |t|}`, are mutually inverse: the words of length {lean}`n`
+correspond to the pairs of a divisor $`d` of {lean}`n` and a primitive word of length $`d`. -/
 noncomputable def lengthEqEquivSigmaIsPrimitive {n : ℕ} (hn : n ≠ 0) :
     {w : List α // w.length = n} ≃
       Σ d : n.divisors, {t : List α // t.length = d ∧ t.IsPrimitive} where
@@ -275,9 +281,10 @@ theorem coe_lengthEqEquivSigmaIsPrimitive_symm_apply {n : ℕ} (hn : n ≠ 0)
       (replicate (n / t.fst) t.snd.val).flatten :=
   (rfl)
 
-/-- **Counting primitive words.** For `n ≠ 0`, the numbers of primitive words of length `d` over
-a finite alphabet `α`, summed over the divisors `d` of `n`, give the number `|α|ⁿ` of all words of
-length `n`. Words of length `d` are written as `List.ofFn f` for `f : Fin d → α`. -/
+/-- *Counting primitive words.* For $`n \ne 0`, the numbers of primitive words of length $`d` over a
+finite alphabet {lean}`α`, summed over the divisors $`d` of {lean}`n`, give the number $`|\alpha|^n`
+of all words of length {lean}`n`. Words of length $`d` are written as {forward_lean}`List.ofFn f`
+for {forward_lean}`(f : Fin d → α)`. -/
 theorem sum_divisors_card_isPrimitive [Finite α] {n : ℕ} (hn : n ≠ 0) :
     ∑ d ∈ n.divisors, Nat.card {f : Fin d → α // (ofFn f).IsPrimitive} = Nat.card α ^ n := by
   -- `List.Vector α d` is by definition the subtype of the lists of length `d`

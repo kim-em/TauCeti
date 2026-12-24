@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Combinatorics.Young.StandardTableau.Corner.Basic
 public import TauCeti.LinearAlgebra.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on standard Young tableaux, decomposed over the corners
 
-Every standard Young tableau of a nonempty shape `μ` carries its largest label at exactly one
-corner `c` of `μ`, and deleting it leaves a standard Young tableau of shape `erase μ c`
-(`TauCeti.StandardYoungTableau.sigmaCornerEquiv`). Transported to the coefficient modules, this
-splits the functions on the standard tableaux of shape `μ` into a family of functions on the
-standard tableaux of the shapes `erase μ c`, one for each corner `c`
-(`TauCeti.StandardYoungTableau.cornerFunEquiv`). The summand at `c` is the extension by zero
-along `TauCeti.StandardYoungTableau.extend`
-(`TauCeti.StandardYoungTableau.cornerFunEquiv_single`).
+Every standard Young tableau of a nonempty shape $`\mu` carries its largest label at exactly one
+corner $`c` of $`\mu`, and deleting it leaves a standard Young tableau of shape
+$`\operatorname{erase}(\mu, c)` ({name}`TauCeti.StandardYoungTableau.sigmaCornerEquiv`). Transported
+to the coefficient modules, this splits the functions on the standard tableaux of shape $`\mu` into
+a family of functions on the standard tableaux of the shapes $`\operatorname{erase}(\mu, c)`, one
+for each corner $`c` ({forward}`TauCeti.StandardYoungTableau.cornerFunEquiv`). The summand at $`c`
+is the extension by zero along {name}`TauCeti.StandardYoungTableau.extend`
+({forward}`TauCeti.StandardYoungTableau.cornerFunEquiv_single`).
 
 This is the splitting of tableau-indexed bases used by branching rules, kept apart from
-`TauCeti.Combinatorics.Young.StandardTableau.Corner.Basic` so that the combinatorics there does
-not import linear algebra.
+{module}`TauCeti.Combinatorics.Young.StandardTableau.Corner.Basic` so that the combinatorics there
+does not import linear algebra.
 
 ## Main definitions
 
-* `TauCeti.StandardYoungTableau.cornerFunEquiv`: the decomposition of the functions on the
+* {forward}`TauCeti.StandardYoungTableau.cornerFunEquiv`: the decomposition of the functions on the
   standard tableaux of a nonempty shape over the corners carrying the largest label.
 
 ## Main results
 
-* `TauCeti.StandardYoungTableau.cornerFunEquiv_eq_sum`: the decomposition is the sum over the
-  corners of the extensions by zero.
+* {forward}`TauCeti.StandardYoungTableau.cornerFunEquiv_eq_sum`: the decomposition is the sum over
+  the corners of the extensions by zero.
 -/
 
 public section
@@ -43,26 +46,27 @@ open Function.ExtendByZero
 
 variable {μ : YoungDiagram} {c : ℕ × ℕ} {R : Type*} [Semiring R]
 
-/-- **The corner decomposition** of the functions on the standard tableaux of a nonempty shape
-`μ`: a family of functions on the standard tableaux of the shapes `erase μ c`, one for each corner
-`c` of `μ`, is assembled into the function whose value at a tableau carrying its largest label at
-`c` is the value of the `c`-th function at the tableau left after deleting `c`
-(`TauCeti.StandardYoungTableau.cornerFunEquiv_apply_extend`). -/
+/-- *The corner decomposition* of the functions on the standard tableaux of a nonempty shape
+{lean}`μ`: a family of functions on the standard tableaux of the shapes
+$`\operatorname{erase}(\mu, c)`, one for each corner $`c` of {lean}`μ`, is assembled into the
+function whose value at a tableau carrying its largest label at $`c` is the value of the $`c`-th
+function at the tableau left after deleting $`c`
+({forward}`TauCeti.StandardYoungTableau.cornerFunEquiv_apply_extend`). -/
 noncomputable def cornerFunEquiv (hμ0 : 0 < μ.card) :
     (Π c : {c : ℕ × ℕ // c ∈ μ.corners}, StandardYoungTableau (μ.erase c.val) → R) ≃ₗ[R]
       (StandardYoungTableau μ → R) :=
   (LinearEquiv.piCurry R fun _ _ => R).symm.trans
     (LinearEquiv.funCongrLeft R R (sigmaCornerEquiv hμ0)).symm
 
-/-- The component at the corner `c` of the inverse of the corner decomposition reads a function
-off at the tableaux obtained by restoring `c` with the largest label. -/
+/-- The component at the corner {lean}`c` of the inverse of the corner decomposition reads a
+function off at the tableaux obtained by restoring {lean}`c` with the largest label. -/
 @[simp]
 theorem cornerFunEquiv_symm_apply (hμ0 : 0 < μ.card) (f : StandardYoungTableau μ → R)
     (c : {c : ℕ × ℕ // c ∈ μ.corners}) (V : StandardYoungTableau (μ.erase c.val)) :
     (cornerFunEquiv hμ0).symm f c V = f (extend (YoungDiagram.mem_corners.mp c.property) V) := by
   simp [cornerFunEquiv, Sigma.curry]
 
-/-- The value of the corner decomposition at the tableau obtained by restoring the corner `c`
+/-- The value of the corner decomposition at the tableau obtained by restoring the corner {lean}`c`
 with the largest label. -/
 @[simp]
 theorem cornerFunEquiv_apply_extend (hμ0 : 0 < μ.card)
@@ -72,8 +76,8 @@ theorem cornerFunEquiv_apply_extend (hμ0 : 0 < μ.card)
   rw [← cornerFunEquiv_symm_apply hμ0 (cornerFunEquiv hμ0 φ)
     ⟨c, YoungDiagram.mem_corners.mpr hc⟩ V, LinearEquiv.symm_apply_apply]
 
-/-- The corner decomposition sends a function supported on the corner `c` to its extension by
-zero from the tableaux carrying their largest label at `c`. -/
+/-- The corner decomposition sends a function supported on the corner {lean}`c` to its extension by
+zero from the tableaux carrying their largest label at {lean}`c`. -/
 theorem cornerFunEquiv_single (hμ0 : 0 < μ.card) (hc : YoungDiagram.IsCorner μ c)
     (ψ : StandardYoungTableau (μ.erase c) → R) :
     cornerFunEquiv hμ0 (Pi.single ⟨c, YoungDiagram.mem_corners.mpr hc⟩ ψ) =

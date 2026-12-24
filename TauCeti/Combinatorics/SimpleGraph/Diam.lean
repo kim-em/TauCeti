@@ -23,15 +23,17 @@ realise all the smaller distances from its start. This complements
 $`\operatorname{diam}` ({name}`SimpleGraph.exists_dist_eq_diam`). The file also records that a graph
 of nonzero diameter is connected.
 
-Spacing vertices evenly along such a shortest walk gives, for $`r \cdot m \le \operatorname{diam}(G)`, a family of
-$`m + 1` vertices whose pairwise distances are $`r` times the distances between their indices.
+Spacing vertices evenly along such a shortest walk gives, for
+$`r \cdot m \le \operatorname{diam}(G)`, a family of $`m + 1` vertices whose pairwise distances are
+$`r` times the distances between their indices.
 
 ## Main results
 
-* {forward}`SimpleGraph.exists_dist_eq_of_le_diam`: for $`i \le \operatorname{diam}(G)` there are vertices at distance
-  $`i`.
-* {forward}`SimpleGraph.exists_dist_eq_mul_of_mul_le_diam`: for $`r \cdot m \le \operatorname{diam}(G)` there are $`m + 1`
-  vertices $`c(i)` with $`\operatorname{dist}_G(c(i), c(j)) = r \cdot |i - j|`.
+* {forward}`SimpleGraph.exists_dist_eq_of_le_diam`: for $`i \le \operatorname{diam}(G)` there are
+  vertices at distance $`i`.
+* {forward}`SimpleGraph.exists_dist_eq_mul_of_mul_le_diam`: for
+  $`r \cdot m \le \operatorname{diam}(G)` there are $`m + 1` vertices $`c(i)` with
+  $`\operatorname{dist}_G(c(i), c(j)) = r \cdot |i - j|`.
 * {forward}`SimpleGraph.dist_eq_two_of_diam_eq_two`: in a graph of diameter $`2`, distinct
   nonadjacent vertices are at distance $`2`.
 * {forward}`SimpleGraph.connected_of_diam_ne_zero`: a graph of nonzero diameter is connected.
@@ -44,8 +46,8 @@ namespace SimpleGraph
 variable {V : Type*} {G : SimpleGraph V}
 
 /-- If {lean}`r * m ≤ G.diam` in a graph on a nonempty type, there is an indexed family of $`m + 1`
-vertices $`c(i)` with $`\operatorname{dist}_G(c(i), c(j)) = r \cdot |i - j|` for all $`i` and $`j`. The formula holds
-also when $`r = 0` or $`m = 0`. -/
+vertices $`c(i)` with $`\operatorname{dist}_G(c(i), c(j)) = r \cdot |i - j|` for all $`i` and $`j`.
+The formula holds also when $`r = 0` or $`m = 0`. -/
 theorem exists_dist_eq_mul_of_mul_le_diam [Nonempty V] {r m : ℕ} (h : r * m ≤ G.diam) :
     ∃ c : Fin (m + 1) → V, ∀ i j, G.dist (c i) (c j) = r * Nat.dist i.val j.val := by
   obtain ⟨a, b, p, hp, hshort⟩ : ∃ (a b : V) (p : G.Walk a b),

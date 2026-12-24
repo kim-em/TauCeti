@@ -9,41 +9,47 @@ public import TauCeti.Computability.AutomaticSequence
 import Mathlib.Data.Nat.Digits.Lemmas
 import Mathlib.Basic.Finite.Prod
 import TauCeti.Data.Nat.Digits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `k`-kernel of a sequence and Eilenberg's theorem
+# The $`k`-kernel of a sequence and Eilenberg's theorem
 
-The `k`-kernel of a sequence `a : ℕ → Δ` is the set of its subsequences `n ↦ a (k ^ e * n + r)`
-with `r < k ^ e`. Eilenberg's theorem characterises the `k`-automatic sequences, for `2 ≤ k`, as
-those with a finite `k`-kernel. This is the form in which automaticity is established in the
-proof of Christol's theorem, where the kernel of the coefficient sequence of an algebraic power
-series is the orbit of the series under the Cartier operators, and in the comparison of
-automaticity in the bases `k` and `k ^ m`.
+The $`k`-kernel of a sequence $`a : \mathbb{N} \to \Delta` is the set of its subsequences
+$`n \mapsto a(k^e n + r)` with $`r < k^e`. Eilenberg's theorem characterises the $`k`-automatic
+sequences, for $`2 \le k`, as those with a finite $`k`-kernel. This is the form in which
+automaticity is established in the proof of Christol's theorem, where the kernel of the coefficient
+sequence of an algebraic power series is the orbit of the series under the Cartier operators, and in
+the comparison of automaticity in the bases $`k` and $`k^m`.
 
-The kernel is closed under the transitions `b ↦ (n ↦ b (k * n + d))` with `d < k`, so it is the
-state set of an automaton with output `b ↦ b 0`, the kernel automaton `TauCeti.kernelDFAO`.
-Reading the digits of `n` least significant digit first from the state `a`, it outputs `a n`;
-it does so on every base-`k` representation of `n`, including those padded with trailing zeros.
+The kernel is closed under the transitions $`b \mapsto (n \mapsto b(k n + d))` with $`d < k`, so it
+is the state set of an automaton with output $`b \mapsto b 0`, the kernel automaton
+{forward}`TauCeti.kernelDFAO`. Reading the digits of $`n` least significant digit first from the
+state $`a`, it outputs $`a(n)`; it does so on every base-$`k` representation of $`n`, including
+those padded with trailing zeros.
 
 ## Main definitions and results
 
-* `TauCeti.kernel k a`: the `k`-kernel of `a`.
-* `TauCeti.self_mem_kernel`, `TauCeti.kernel_subset`: a sequence lies in its kernel, and the
-  kernel of a kernel element is contained in the kernel.
-* `TauCeti.kernel_subset_of_mem_of_forall`: the kernel of `a` is contained in every set that
-  contains `a` and is closed under the transitions `b ↦ (n ↦ b (k * n + d))` with `d < k`.
-* `TauCeti.kernelDFAO k a`: the kernel automaton, and
-  `TauCeti.output_eval_kernelDFAO`: on any word of digits it outputs `a` at the value of the word.
-* `TauCeti.isAutomatic_iff_finite_kernel`: **Eilenberg's theorem**, for `2 ≤ k` a sequence is
-  `k`-automatic if and only if its `k`-kernel is finite.
+* {forward_lean}`TauCeti.kernel k a`: the $`k`-kernel of $`a`.
+* {forward}`TauCeti.self_mem_kernel`, {forward}`TauCeti.kernel_subset`: a sequence lies in its
+  kernel, and the kernel of a kernel element is contained in the kernel.
+* {forward}`TauCeti.kernel_subset_of_mem_of_forall`: the kernel of $`a` is contained in every set
+  that contains $`a` and is closed under the transitions $`b \mapsto (n \mapsto b(k n + d))` with
+  $`d < k`.
+* {forward_lean}`TauCeti.kernelDFAO k a`: the kernel automaton, and
+  {forward}`TauCeti.output_eval_kernelDFAO`: on any word of digits it outputs $`a` at the value of
+  the word.
+* {forward}`TauCeti.isAutomatic_iff_finite_kernel`: *Eilenberg's theorem*, for $`2 \le k` a sequence
+  is $`k`-automatic if and only if its $`k`-kernel is finite.
 
 ## References
 
-* Jakub Byszewski, Jakub Konieczny, *Automatic sequences and generalised polynomials*,
+* Jakub Byszewski, Jakub Konieczny, _Automatic sequences and generalised polynomials_,
   Canad. J. Math. 72 (2020), Section 1, Definition 1.4.
-* Andrew Bridy, *Automatic sequences and curves over finite fields*, Algebra & Number Theory
+* Andrew Bridy, _Automatic sequences and curves over finite fields_, Algebra & Number Theory
   11 (2017), Section 2.1, Theorem 2.2.
-* Eric Rowland, Manon Stipulanti, Reem Yassawi, *An elementary proof of Bridy's theorem*,
+* Eric Rowland, Manon Stipulanti, Reem Yassawi, _An elementary proof of Bridy's theorem_,
   Section 3.
 -/
 
@@ -55,25 +61,27 @@ namespace TauCeti
 
 variable {k : ℕ} {Δ : Type u} {a b : ℕ → Δ}
 
-/-- The **`k`-kernel** of a sequence `a`: the set of its subsequences `n ↦ a (k ^ e * n + r)` with
-`e : ℕ` and `r < k ^ e`. -/
+/-- The *{lean}`k`-kernel* of a sequence {lean}`a`: the set of its subsequences
+$`n \mapsto a(k^e n + r)` with $`e : \mathbb{N}` and $`r < k^e`. -/
 def kernel (k : ℕ) (a : ℕ → Δ) : Set (ℕ → Δ) :=
   {b | ∃ e r : ℕ, r < k ^ e ∧ b = fun n ↦ a (k ^ e * n + r)}
 
-/-- Membership in the `k`-kernel, unfolded. -/
+/-- Membership in the {lean}`k`-kernel, unfolded. -/
 theorem mem_kernel : b ∈ kernel k a ↔ ∃ e r : ℕ, r < k ^ e ∧ b = fun n ↦ a (k ^ e * n + r) :=
   Iff.rfl
 
-/-- A sequence belongs to its own kernel, with `e = 0` and `r = 0`. -/
+/-- A sequence belongs to its own kernel, with $`e = 0` and $`r = 0`. -/
 @[simp]
 theorem self_mem_kernel (k : ℕ) (a : ℕ → Δ) : a ∈ kernel k a :=
   ⟨0, 0, by simp, by simp⟩
 
-/-- The subsequence `n ↦ a (k * n + d)` with `d < k` belongs to the `k`-kernel of `a`. -/
+/-- The subsequence {lean}`fun n ↦ a (k * n + d)` with $`d < k` belongs to the {lean}`k`-kernel of
+{lean}`a`.
+-/
 theorem apply_mul_add_mem_kernel {d : ℕ} (hd : d < k) : (fun n ↦ a (k * n + d)) ∈ kernel k a :=
   ⟨1, d, by simpa using hd, by simp⟩
 
-/-- The kernel of an element of the kernel of `a` is contained in the kernel of `a`. -/
+/-- The kernel of an element of the kernel of {lean}`a` is contained in the kernel of {lean}`a`. -/
 theorem kernel_subset (hb : b ∈ kernel k a) : kernel k b ⊆ kernel k a := by
   rintro c ⟨f, s, hs, rfl⟩
   obtain ⟨e, r, hr, rfl⟩ := hb
@@ -82,8 +90,8 @@ theorem kernel_subset (hb : b ∈ kernel k a) : kernel k b ⊆ kernel k a := by
     _ ≤ k ^ e * k ^ f := Nat.mul_le_mul_left _ hs
     _ = k ^ (e + f) := (pow_add k e f).symm
 
-/-- The `k`-kernel of `a` is contained in every set of sequences that contains `a` and is closed
-under the transitions `b ↦ (n ↦ b (k * n + d))` with `d < k`. -/
+/-- The {lean}`k`-kernel of {lean}`a` is contained in every set of sequences that contains {lean}`a`
+and is closed under the transitions $`b \mapsto (n \mapsto b(k n + d))` with $`d < k`. -/
 theorem kernel_subset_of_mem_of_forall {S : Set (ℕ → Δ)} (ha : a ∈ S)
     (hS : ∀ b ∈ S, ∀ d < k, (fun n ↦ b (k * n + d)) ∈ S) : kernel k a ⊆ S := by
   rintro _ ⟨e, r, hr, rfl⟩
@@ -112,9 +120,9 @@ theorem kernel_const (k : ℕ) (x : Δ) : kernel k (fun _ : ℕ ↦ x) = {fun _ 
 
 /-! ### The kernel automaton -/
 
-/-- The **kernel automaton** of `a`: its states are the elements of the `k`-kernel of `a`, its
-initial state is `a`, its output is the value at `0`, and on the digit `d` it moves from `b` to
-`n ↦ b (k * n + d)`. -/
+/-- The *kernel automaton* of {lean}`a`: its states are the elements of the {lean}`k`-kernel of
+{lean}`a`, its initial state is {lean}`a`, its output is the value at $`0`, and on the digit $`d` it
+moves from $`b` to $`n \mapsto b(k n + d)`. -/
 def kernelDFAO (k : ℕ) (a : ℕ → Δ) : DFAO (Fin k) (kernel k a) Δ where
   step b d := ⟨fun n ↦ b.val (k * n + d), kernel_subset b.property
       (apply_mul_add_mem_kernel d.isLt)⟩
@@ -134,8 +142,10 @@ theorem coe_kernelDFAO_start : ((kernelDFAO k a).start : ℕ → Δ) = a :=
 theorem kernelDFAO_output (b : kernel k a) : (kernelDFAO k a).output b = b.val 0 :=
   (rfl)
 
-/-- From the state `b`, after reading the word `w` the kernel automaton is in the state
-`n ↦ b (k ^ |w| * n + v)`, where `v` is the value of `w` read least significant digit first. -/
+/-- From the state {lean}`b`, after reading the word {lean}`w` the kernel automaton is in the state
+$`n \mapsto b(k^{|w|} n + v)`, where $`v` is the value of {lean}`w` read least significant digit
+first.
+-/
 @[simp]
 theorem coe_kernelDFAO_evalFrom (b : kernel k a) (w : List (Fin k)) :
     ((kernelDFAO k a).evalFrom b w : ℕ → Δ) =
@@ -148,17 +158,19 @@ theorem coe_kernelDFAO_evalFrom (b : kernel k a) (w : List (Fin k)) :
     simp only [coe_kernelDFAO_step, List.length_cons, List.map_cons, Nat.ofDigits_cons]
     exact congrArg b.val (by ring)
 
-/-- After reading the word `w` the kernel automaton of `a` is in the state
-`n ↦ a (k ^ |w| * n + v)`, where `v` is the value of `w` read least significant digit first. -/
+/-- After reading the word {lean}`w` the kernel automaton of {lean}`a` is in the state
+$`n \mapsto a(k^{|w|} n + v)`, where $`v` is the value of {lean}`w` read least significant digit
+first.
+-/
 @[simp]
 theorem coe_kernelDFAO_eval (w : List (Fin k)) :
     ((kernelDFAO k a).eval w : ℕ → Δ) =
       fun n ↦ a (k ^ w.length * n + Nat.ofDigits k (w.map Fin.val)) := by
   simp [DFAO.eval_eq_evalFrom]
 
-/-- The kernel automaton of `a` outputs `a` at the value of any word of base-`k` digits, read
-least significant digit first. Trailing zeros are allowed: the output only depends on the value
-of the word. -/
+/-- The kernel automaton of {lean}`a` outputs {lean}`a` at the value of any word of base-{lean}`k`
+digits, read least significant digit first. Trailing zeros are allowed: the output only depends on
+the value of the word. -/
 theorem output_eval_kernelDFAO (w : List (Fin k)) :
     (kernelDFAO k a).output ((kernelDFAO k a).eval w) = a (Nat.ofDigits k (w.map Fin.val)) := by
   simp
@@ -167,7 +179,7 @@ theorem output_eval_kernelDFAO (w : List (Fin k)) :
 
 variable [NeZero k]
 
-/-- A `k`-automatic sequence has a finite `k`-kernel. -/
+/-- A {lean}`k`-automatic sequence has a finite {lean}`k`-kernel. -/
 theorem IsAutomatic.finite_kernel (ha : IsAutomatic k a) : (kernel k a).Finite := by
   obtain rfl | hk : k = 1 ∨ 2 ≤ k := by
     have := NeZero.ne k
@@ -197,16 +209,16 @@ theorem IsAutomatic.finite_kernel (ha : IsAutomatic k a) : (kernel k a).Finite :
       Nat.add_sub_cancel' ((Nat.digits_length_le_iff hk r).2 hr), add_comm]
   simp only [F, hn, ite_false, hM, hdigits, List.map_append, DFAO.eval_append]
 
-/-- For `2 ≤ k`, a sequence with a finite `k`-kernel is `k`-automatic: the kernel automaton
-computes it. -/
+/-- For $`2 \le k`, a sequence with a finite {lean}`k`-kernel is {lean}`k`-automatic: the kernel
+automaton computes it. -/
 theorem isAutomatic_of_finite_kernel (hk : 2 ≤ k) (h : (kernel k a).Finite) :
     IsAutomatic k a := by
   have := h.to_subtype
   convert (kernelDFAO k a).isAutomatic with n
   rw [output_eval_kernelDFAO, Nat.map_val_map_ofNat_digits hk, Nat.ofDigits_digits]
 
-/-- **Eilenberg's theorem**: for `2 ≤ k`, a sequence is `k`-automatic if and only if its
-`k`-kernel is finite. -/
+/-- *Eilenberg's theorem*: for $`2 \le k`, a sequence is {lean}`k`-automatic if and only if its
+{lean}`k`-kernel is finite. -/
 theorem isAutomatic_iff_finite_kernel (hk : 2 ≤ k) : IsAutomatic k a ↔ (kernel k a).Finite :=
   ⟨IsAutomatic.finite_kernel, isAutomatic_of_finite_kernel hk⟩
 

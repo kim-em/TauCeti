@@ -9,14 +9,19 @@ public import TauCeti.Combinatorics.Young.StandardTableau.Basic
 public import TauCeti.Combinatorics.Young.Schensted.Basic
 import Mathlib.Data.List.FinRange
 import Mathlib.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard tableaux as lists of rows
 
-`StandardYoungTableau.toRows` lists the entries of a standard tableau from left to right in each
-row, with the rows ordered from top to bottom. These rows satisfy `List.IsTableauRows`, have the
-prescribed shape, and contain every label exactly once. Conversely, these three properties
-characterize the lists arising from standard tableaux, giving `StandardYoungTableau.rowsEquiv`.
+{forward (full := TauCeti.StandardYoungTableau.toRows)}`StandardYoungTableau.toRows` lists the
+entries of a standard tableau from left to right in each row, with the rows ordered from top to
+bottom. These rows satisfy {name}`List.IsTableauRows`, have the prescribed shape, and contain every
+label exactly once. Conversely, these three properties characterize the lists arising from standard
+tableaux, giving
+{forward (full := TauCeti.StandardYoungTableau.rowsEquiv)}`StandardYoungTableau.rowsEquiv`.
 
 This connects bijective cell labelings with the list representation used by Schensted insertion.
 In particular, an insertion tableau containing each label once can be read as a standard tableau
@@ -24,8 +29,8 @@ without changing its entries or its shape. Empty shapes are included.
 
 ## References
 
-* W. Fulton, *Young Tableaux*, Cambridge University Press (1997), Sections 1.1 and 4.1.
-* B. E. Sagan, *The Symmetric Group*, second edition, Springer GTM 203 (2001), Section 3.1.
+* W. Fulton, _Young Tableaux_, Cambridge University Press (1997), Sections 1.1 and 4.1.
+* B. E. Sagan, _The Symmetric Group_, second edition, Springer GTM 203 (2001), Section 3.1.
 -/
 
 public section
@@ -153,24 +158,26 @@ section ofRows
 
 variable {rows : List (List (Fin μ.card))}
 
-/-- A list of rows of shape `μ` has a row for the row of every cell of `μ`. -/
+/-- A list of rows of shape {lean}`μ` has a row for the row of every cell of {lean}`μ`. -/
 private theorem lt_length_of_mem (hshape : rows.map length = μ.rowLens) {i j : ℕ}
     (h : (i, j) ∈ μ) : i < rows.length := by
   simpa [← length_map (f := length), hshape] using μ.lt_colLen_zero_of_mem h
 
-/-- In a list of rows of shape `μ`, each row has the length of the corresponding row of `μ`. -/
+/-- In a list of rows of shape {lean}`μ`, each row has the length of the corresponding row of
+{lean}`μ`. -/
 private theorem length_getElem_of_map_length (hshape : rows.map length = μ.rowLens) {i : ℕ}
     (hi : i < rows.length) : rows[i].length = μ.rowLen i := by
   rw [← YoungDiagram.getD_rowLens, ← hshape, getD_eq_getElem _ _ (by simpa using hi),
     getElem_map]
 
-/-- In a list of rows of shape `μ`, the row of a cell of `μ` is long enough to hold it. -/
+/-- In a list of rows of shape {lean}`μ`, the row of a cell of {lean}`μ` is long enough to hold it.
+-/
 private theorem lt_length_getElem_of_mem (hshape : rows.map length = μ.rowLens) {i j : ℕ}
     (h : (i, j) ∈ μ) : j < (rows[i]'(lt_length_of_mem hshape h)).length := by
   rw [length_getElem_of_map_length hshape]
   exact YoungDiagram.mem_iff_lt_rowLen.mp h
 
-/-- The cell labeling read off a list of rows of shape `μ`. -/
+/-- The cell labeling read off a list of rows of shape {lean}`μ`. -/
 private def ofRowsFun (hshape : rows.map length = μ.rowLens) (c : ↥μ.cells) : Fin μ.card :=
   (rows[c.val.1]'(lt_length_of_mem hshape c.property))[c.val.2]'(lt_length_getElem_of_mem hshape
       c.property)
@@ -198,7 +205,7 @@ private theorem ofRowsFun_row_strict (htab : rows.IsTableauRows)
     (a := ⟨j, hjk.trans (lt_length_getElem_of_mem hshape hcell)⟩)
     (b := ⟨k, lt_length_getElem_of_mem hshape hcell⟩) hjk
 
-/-- Transitivity of `IsRowAbove` compares any two rows, not just adjacent rows. -/
+/-- Transitivity of {name}`IsRowAbove` compares any two rows, not just adjacent rows. -/
 private theorem ofRowsFun_col_strict (htab : rows.IsTableauRows)
     (hshape : rows.map length = μ.rowLens) {i k j : ℕ} (hik : i < k) (hcell : (k, j) ∈ μ) :
     ofRowsFun hshape ⟨(i, j), μ.up_left_mem hik.le le_rfl hcell⟩ <
@@ -208,7 +215,7 @@ private theorem ofRowsFun_col_strict (htab : rows.IsTableauRows)
   have habove := (pairwise_iff_getElem.mp htab.isChain.pairwise) i k (hik.trans hk) hk hik
   exact habove.getElem_lt j (hj.trans_le habove.length_le) hj
 
-/-- The standard tableau whose rows are a semistandard list of rows of shape `μ` containing
+/-- The standard tableau whose rows are a semistandard list of rows of shape {lean}`μ` containing
 every label exactly once. -/
 private noncomputable def ofRows (htab : rows.IsTableauRows)
     (hshape : rows.map length = μ.rowLens) (hcontent : rows.flatten.Perm (finRange μ.card)) :
@@ -244,7 +251,7 @@ theorem exists_toRows_eq_iff {rows : List (List (Fin μ.card))} :
   · rintro ⟨htab, hshape, hcontent⟩
     exact ⟨ofRows htab hshape hcontent, toRows_ofRows htab hshape hcontent⟩
 
-/-- Standard tableaux of shape `μ` correspond to semistandard lists of rows of that shape
+/-- Standard tableaux of shape {lean}`μ` correspond to semistandard lists of rows of that shape
 containing every label exactly once. -/
 noncomputable def rowsEquiv (μ : YoungDiagram) :
     StandardYoungTableau μ ≃ {rows : List (List (Fin μ.card)) //

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Ihara.Zeta
 
+set_option doc.verso true
+
 /-!
 # Forest criteria for Ihara zeta and the Hashimoto matrix
 
@@ -34,7 +36,8 @@ section Hashimoto
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 
-/-- The reversed Hashimoto characteristic polynomial over `ℚ` is one precisely for a forest. -/
+/-- The reversed Hashimoto characteristic polynomial over $`\mathbb{Q}` is one precisely for a
+forest. -/
 theorem charpolyRev_hashimotoMatrix_eq_one_iff_isAcyclic :
     (G.hashimotoMatrix ℚ).charpolyRev = 1 ↔ G.IsAcyclic := by
   rw [← iharaZeta_eq_one_iff_isAcyclic]

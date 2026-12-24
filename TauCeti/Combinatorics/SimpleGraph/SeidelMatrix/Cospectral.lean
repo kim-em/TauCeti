@@ -10,6 +10,8 @@ public import TauCeti.Combinatorics.SimpleGraph.Spectrum
 import TauCeti.LinearAlgebra.Matrix.Charpoly.RankOne
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Smul
 
+set_option doc.verso true
+
 /-!
 # Seidel-cospectral regular graphs
 
@@ -19,12 +21,12 @@ Seidel characteristic polynomials first determines their common order.
 
 For a regular graph, subtracting the all-ones matrix from the Seidel matrix changes just
 one factor of its characteristic polynomial. The rank-one perturbation identity recovers
-the characteristic polynomial of `-I - 2A`, and hence that of the adjacency matrix `A`
-whenever multiplication by `2` is injective in the coefficient ring.
+the characteristic polynomial of $`-I - 2A`, and hence that of the adjacency matrix $`A`
+whenever multiplication by $`2` is injective in the coefficient ring.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer, 2012, §1.8.2, p. 15.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer, 2012, §1.8.2, p. 15.
 -/
 
 public section
@@ -58,7 +60,7 @@ theorem IsRegularOfDegree.charpoly_seidelMatrix_sub_of_one {k : ℕ}
   simpa only [hJ, ← sub_eq_add_neg, hd, hc] using hcp
 
 /-- Regular graphs of the same degree with equal Seidel characteristic polynomials have
-equal adjacency characteristic polynomials over any commutative ring in which `2` is regular,
+equal adjacency characteristic polynomials over any commutative ring in which $`2` is regular,
 even on different vertex types. -/
 theorem charpoly_adjMatrix_eq_of_charpoly_seidelMatrix_eq
     {R : Type*} [CommRing R] (h2 : IsRegular (2 : R)) {k : ℕ}

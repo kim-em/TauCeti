@@ -14,48 +14,53 @@ import Mathlib.Topology.Order.Compact
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lovász theta function
 
-For a finite simple graph `G` on a vertex type `V`, the *Lovász theta function* `ϑ(G)` is the
-largest value of the sum `∑ i, ∑ j, B i j` of the entries of a real positive-semidefinite matrix
-`B` of trace `1` that vanishes on the edges of `G`. This is the semidefinite form of `ϑ`; it is
-the real number squeezed between the independence number of `G` and the least number of cliques
-covering the vertices of `G` (the sandwich theorem), and it is the starting point for the
-orthonormal-representation and eigenvalue descriptions of `ϑ`.
+For a finite simple graph $`G` on a vertex type $`V`, the _Lovász theta function_ $`\vartheta(G)` is
+the largest value of the sum $`\sum_i \sum_j B_{ij}` of the entries of a real positive-semidefinite
+matrix $`B` of trace $`1` that vanishes on the edges of $`G`. This is the semidefinite form of
+$`\vartheta`; it is the real number squeezed between the independence number of $`G` and the least
+number of cliques covering the vertices of $`G` (the sandwich theorem), and it is the starting point
+for the orthonormal-representation and eigenvalue descriptions of $`\vartheta`.
 
-We define `SimpleGraph.lovaszTheta` as the supremum of the admissible entry sums and prove that on
-a nonempty vertex type the supremum is attained: the admissible matrices form a nonempty compact
-set, since a positive-semidefinite matrix of trace `1` has all entries in `[-1, 1]`. On the empty
-vertex type no matrix has trace `1` and `ϑ = 0`.
+We define {forward}`SimpleGraph.lovaszTheta` as the supremum of the admissible entry sums and prove
+that on a nonempty vertex type the supremum is attained: the admissible matrices form a nonempty
+compact set, since a positive-semidefinite matrix of trace $`1` has all entries in $`[-1, 1]`. On
+the empty vertex type no matrix has trace $`1` and $`\vartheta = 0`.
 
-We use the convention in which nonadjacent vertices are unconstrained, so that the edgeless graph
-on `n` vertices has `ϑ = n` and the complete graph has `ϑ = 1`; with this convention, adding edges
-can only decrease `ϑ`.
+We use the convention in which nonadjacent vertices are unconstrained, so that the edgeless graph on
+$`n` vertices has $`\vartheta = n` and the complete graph has $`\vartheta = 1`; with this
+convention, adding edges can only decrease $`\vartheta`.
 
 ## Main definitions
 
-* `SimpleGraph.lovaszTheta G`: the Lovász theta function of a finite simple graph.
+* {forward}`SimpleGraph.lovaszTheta` applied to $`G`: the Lovász theta function of a finite simple
+  graph.
 
 ## Main results
 
-* `SimpleGraph.isGreatest_lovaszTheta`: on a nonempty vertex type, `ϑ(G)` is the greatest
-  admissible entry sum.
-* `SimpleGraph.sum_le_lovaszTheta`: every admissible entry sum is at most `ϑ(G)`.
-* `SimpleGraph.sum_sum_le_lovaszTheta_mul_trace`: the homogeneous form, in which the trace of a
-  positive-semidefinite matrix vanishing on the edges is not normalized to `1`.
-* `SimpleGraph.lovaszTheta_antitone`: `ϑ` is antitone in the graph.
-* `SimpleGraph.Iso.lovaszTheta_eq`: `ϑ` is invariant under graph isomorphism.
-* `SimpleGraph.lovaszTheta_bot`, `SimpleGraph.lovaszTheta_top`: the edgeless graph on `n`
-  vertices has `ϑ = n`, and the complete graph on a nonempty vertex type has `ϑ = 1`.
-* `SimpleGraph.one_le_lovaszTheta`, `SimpleGraph.lovaszTheta_le_card`: `1 ≤ ϑ(G) ≤ n` on a
-  nonempty vertex type.
+* {forward}`SimpleGraph.isGreatest_lovaszTheta`: on a nonempty vertex type, $`\vartheta(G)` is the
+  greatest admissible entry sum.
+* {forward}`SimpleGraph.sum_le_lovaszTheta`: every admissible entry sum is at most $`\vartheta(G)`.
+* {forward}`SimpleGraph.sum_sum_le_lovaszTheta_mul_trace`: the homogeneous form, in which the trace
+  of a positive-semidefinite matrix vanishing on the edges is not normalized to $`1`.
+* {forward}`SimpleGraph.lovaszTheta_antitone`: $`\vartheta` is antitone in the graph.
+* {forward}`SimpleGraph.Iso.lovaszTheta_eq`: $`\vartheta` is invariant under graph isomorphism.
+* {forward}`SimpleGraph.lovaszTheta_bot`, {forward}`SimpleGraph.lovaszTheta_top`: the edgeless graph
+  on $`n` vertices has $`\vartheta = n`, and the complete graph on a nonempty vertex type has
+  $`\vartheta = 1`.
+* {forward}`SimpleGraph.one_le_lovaszTheta`, {forward}`SimpleGraph.lovaszTheta_le_card`:
+  $`1 \le \vartheta(G) \le n` on a nonempty vertex type.
 
 ## References
 
-* L. Lovász, *On the Shannon capacity of a graph*, IEEE Trans. Inform. Theory 25 (1979).
-* D. E. Knuth, *The sandwich theorem*, Electron. J. Combin. 1 (1994), #A1, §7, definition (7.1)
+* L. Lovász, _On the Shannon capacity of a graph_, IEEE Trans. Inform. Theory 25 (1979).
+* D. E. Knuth, _The sandwich theorem_, Electron. J. Combin. 1 (1994), #A1, §7, definition (7.1)
   and the matrix form stated after it, p. 10.
 -/
 
@@ -67,15 +72,15 @@ namespace SimpleGraph
 
 variable {V W : Type*} [Fintype V] [Fintype W]
 
-/-- The **Lovász theta function** `ϑ(G)` of a finite simple graph `G`, in its semidefinite form:
-the supremum of the entry sum `∑ i, ∑ j, B i j` over real positive-semidefinite matrices `B` of
-trace `1` with `B i j = 0` whenever `i` and `j` are adjacent. On the empty vertex type no such
-matrix exists and the value is `0`. -/
+/-- The *Lovász theta function* $`\vartheta(G)` of a finite simple graph {lean}`G`, in its
+semidefinite form: the supremum of the entry sum $`\sum_i \sum_j B_{ij}` over real
+positive-semidefinite matrices $`B` of trace $`1` with $`B_{ij} = 0` whenever $`i` and $`j` are
+adjacent. On the empty vertex type no such matrix exists and the value is $`0`. -/
 noncomputable def lovaszTheta (G : SimpleGraph V) : ℝ :=
   sSup {s : ℝ | ∃ B : Matrix V V ℝ, B.PosSemidef ∧ B.trace = 1 ∧
     (∀ i j, G.Adj i j → B i j = 0) ∧ ∑ i, ∑ j, B i j = s}
 
-/-- The matrices admissible in the definition of `lovaszTheta G`. -/
+/-- The matrices admissible in the definition of {lean}`lovaszTheta G`. -/
 private def admissible (G : SimpleGraph V) : Set (Matrix V V ℝ) :=
   {B | B.PosSemidef ∧ B.trace = 1 ∧ ∀ i j, G.Adj i j → B i j = 0}
 
@@ -116,9 +121,9 @@ private theorem admissible_nonempty [Nonempty V] (G : SimpleGraph V) :
     simp
   · simp [hj]
 
-/-- **The Lovász theta function is attained.** On a nonempty vertex type, `lovaszTheta G` is the
-greatest entry sum `∑ i, ∑ j, B i j` of a real positive-semidefinite matrix `B` of trace `1` with
-`B i j = 0` whenever `i` and `j` are adjacent. -/
+/-- *The Lovász theta function is attained.* On a nonempty vertex type, {lean}`lovaszTheta G` is the
+greatest entry sum $`\sum_i \sum_j B_{ij}` of a real positive-semidefinite matrix $`B` of trace $`1`
+with $`B_{ij} = 0` whenever $`i` and $`j` are adjacent. -/
 theorem isGreatest_lovaszTheta [Nonempty V] (G : SimpleGraph V) :
     IsGreatest {s : ℝ | ∃ B : Matrix V V ℝ, B.PosSemidef ∧ B.trace = 1 ∧
       (∀ i j, G.Adj i j → B i j = 0) ∧ ∑ i, ∑ j, B i j = s} G.lovaszTheta := by
@@ -128,8 +133,8 @@ theorem isGreatest_lovaszTheta [Nonempty V] (G : SimpleGraph V) :
       continuous_id.matrix_elem i j
   exact ((isCompact_admissible G).image hf).isGreatest_sSup ((admissible_nonempty G).image _)
 
-/-- Every real positive-semidefinite matrix of trace `1` that vanishes on the edges of `G` has
-entry sum at most `lovaszTheta G`. -/
+/-- Every real positive-semidefinite matrix of trace $`1` that vanishes on the edges of {lean}`G`
+has entry sum at most {lean}`lovaszTheta G`. -/
 theorem sum_le_lovaszTheta {G : SimpleGraph V} {B : Matrix V V ℝ} (hB : B.PosSemidef)
     (htr : B.trace = 1) (hG : ∀ i j, G.Adj i j → B i j = 0) :
     ∑ i, ∑ j, B i j ≤ G.lovaszTheta := by
@@ -139,8 +144,9 @@ theorem sum_le_lovaszTheta {G : SimpleGraph V} {B : Matrix V V ℝ} (hB : B.PosS
     simp [trace] at htr
   exact (isGreatest_lovaszTheta G).2 ⟨B, hB, htr, hG, rfl⟩
 
-/-- **The homogeneous form of the Lovász theta function.** Every positive semidefinite real
-matrix `B` that vanishes on the edges of `G` satisfies `∑ i, ∑ j, B i j ≤ ϑ(G) * trace B`. -/
+/-- *The homogeneous form of the Lovász theta function.* Every positive semidefinite real matrix
+{lean}`B` that vanishes on the edges of {lean}`G` satisfies
+$`\sum_i \sum_j B_{ij} \le \vartheta(G) \cdot \operatorname{trace}(B)`. -/
 theorem sum_sum_le_lovaszTheta_mul_trace {G : SimpleGraph V} {B : Matrix V V ℝ}
     (hB : B.PosSemidef) (hBG : ∀ i j, G.Adj i j → B i j = 0) :
     ∑ i, ∑ j, B i j ≤ G.lovaszTheta * B.trace := by
@@ -154,7 +160,7 @@ theorem sum_sum_le_lovaszTheta_mul_trace {G : SimpleGraph V} {B : Matrix V V ℝ
     simp only [Matrix.smul_apply, smul_eq_mul, ← Finset.mul_sum] at h
     rwa [inv_mul_le_iff₀ htr, mul_comm] at h
 
-/-- On the empty vertex type no matrix has trace `1`, so `lovaszTheta G = 0`. -/
+/-- On the empty vertex type no matrix has trace $`1`, so {lean}`lovaszTheta G = 0`. -/
 @[simp]
 theorem lovaszTheta_of_isEmpty [IsEmpty V] (G : SimpleGraph V) : G.lovaszTheta = 0 := by
   have : {s : ℝ | ∃ B : Matrix V V ℝ, B.PosSemidef ∧ B.trace = 1 ∧
@@ -162,16 +168,17 @@ theorem lovaszTheta_of_isEmpty [IsEmpty V] (G : SimpleGraph V) : G.lovaszTheta =
     Set.eq_empty_of_forall_notMem fun _ ⟨_, _, htr, _⟩ ↦ by simp [trace] at htr
   rw [lovaszTheta, this, Real.sSup_empty]
 
-/-- `lovaszTheta G` is at most the number of vertices: the entry sum of a positive-semidefinite
-matrix is at most its size times its trace. -/
+/-- {lean}`lovaszTheta G` is at most the number of vertices: the entry sum of a
+positive-semidefinite matrix is at most its size times its trace. -/
 theorem lovaszTheta_le_card (G : SimpleGraph V) : G.lovaszTheta ≤ Fintype.card V := by
   rcases isEmpty_or_nonempty V with hV | hV
   · simp
   obtain ⟨B, hB, htr, -, hsum⟩ := (isGreatest_lovaszTheta G).1
   simpa [← hsum, htr] using hB.sum_sum_le_card_mul_trace
 
-/-- If `e : V ≃ W` sends edges of `G'` back to edges of `G`, then `ϑ(G) ≤ ϑ(G')`: relabelling an
-admissible matrix for `G` along `e` gives an admissible matrix for `G'` with the same entry sum. -/
+/-- If $`e : V \simeq W` sends edges of {lean}`G'` back to edges of {lean}`G`, then
+$`\vartheta(G) \le \vartheta(G')`: relabelling an admissible matrix for {lean}`G` along {lean}`e`
+gives an admissible matrix for {lean}`G'` with the same entry sum. -/
 private theorem lovaszTheta_le_of_equiv (e : V ≃ W) {G : SimpleGraph V} {G' : SimpleGraph W}
     (h : ∀ i j, G'.Adj (e i) (e j) → G.Adj i j) : G.lovaszTheta ≤ G'.lovaszTheta := by
   rcases isEmpty_or_nonempty V with hV | hV
@@ -186,8 +193,8 @@ private theorem lovaszTheta_le_of_equiv (e : V ≃ W) {G : SimpleGraph V} {G' : 
     exact Fintype.sum_equiv e.symm _ _ fun i ↦ Fintype.sum_equiv e.symm _ _ fun j ↦ rfl
   rwa [hsum', hsum] at hle
 
-/-- **Monotonicity.** Adding edges can only decrease the Lovász theta function: if every edge of
-`G` is an edge of `G'`, then `ϑ(G') ≤ ϑ(G)`. -/
+/-- *Monotonicity.* Adding edges can only decrease the Lovász theta function: if every edge of
+$`G` is an edge of $`G'`, then $`\vartheta(G') \le \vartheta(G)`. -/
 theorem lovaszTheta_antitone : Antitone (lovaszTheta : SimpleGraph V → ℝ) := fun _ _ h ↦
   lovaszTheta_le_of_equiv (Equiv.refl V) fun _ _ hij ↦ h hij
 
@@ -197,7 +204,8 @@ theorem Iso.lovaszTheta_eq {G : SimpleGraph V} {G' : SimpleGraph W} (e : G ≃g 
   le_antisymm (lovaszTheta_le_of_equiv e.toEquiv fun _ _ ↦ e.map_adj_iff.1)
     (lovaszTheta_le_of_equiv e.symm.toEquiv fun _ _ ↦ e.symm.map_adj_iff.1)
 
-/-- The edgeless graph on `n` vertices has `ϑ = n`, attained by the constant matrix `J / n`. -/
+/-- The edgeless graph on $`n` vertices has $`\vartheta = n`, attained by the constant matrix
+$`J / n`. -/
 @[simp]
 theorem lovaszTheta_bot : (⊥ : SimpleGraph V).lovaszTheta = Fintype.card V := by
   rcases isEmpty_or_nonempty V with hV | hV
@@ -209,8 +217,8 @@ theorem lovaszTheta_bot : (⊥ : SimpleGraph V).lovaszTheta = Fintype.card V := 
     (by simp [trace, hn]) (by simp)
   simpa [hn] using h
 
-/-- The complete graph on a nonempty vertex type has `ϑ = 1`: an admissible matrix is diagonal,
-so its entry sum is its trace. -/
+/-- The complete graph on a nonempty vertex type has $`\vartheta = 1`: an admissible matrix is
+diagonal, so its entry sum is its trace. -/
 @[simp]
 theorem lovaszTheta_top [Nonempty V] : (⊤ : SimpleGraph V).lovaszTheta = 1 := by
   obtain ⟨B, -, htr, hG, hsum⟩ := (isGreatest_lovaszTheta (⊤ : SimpleGraph V)).1
@@ -218,7 +226,7 @@ theorem lovaszTheta_top [Nonempty V] : (⊤ : SimpleGraph V).lovaszTheta = 1 := 
   exact Finset.sum_congr rfl fun i _ ↦
     Fintype.sum_eq_single i fun j hj ↦ hG i j ((top_adj _ _).2 (Ne.symm hj))
 
-/-- On a nonempty vertex type, `1 ≤ lovaszTheta G`. -/
+/-- On a nonempty vertex type, {lean}`1 ≤ lovaszTheta G`. -/
 theorem one_le_lovaszTheta [Nonempty V] (G : SimpleGraph V) : 1 ≤ G.lovaszTheta :=
   lovaszTheta_top.ge.trans (lovaszTheta_antitone le_top)
 

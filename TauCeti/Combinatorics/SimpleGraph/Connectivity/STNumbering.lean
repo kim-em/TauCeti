@@ -67,7 +67,8 @@ between its two attachment vertices.
   {forward}`SimpleGraph.STNumbering.nonempty_path_from_source`,
   {forward}`SimpleGraph.STNumbering.nonempty_path_to_sink`,
   {forward}`SimpleGraph.STNumbering.isSource_iff`, {forward}`SimpleGraph.STNumbering.isSink_iff`:
-  $`s` is a source and $`t` is a sink of `OrientedQuiver G n.toOrientation`; when $`G` is
+  $`s` is a source and $`t` is a sink of {name}`TauCeti.DoubledQuiver.OrientedQuiver` of $`G`
+  with the orientation {forward}`SimpleGraph.STNumbering.toOrientation` of $`n`; when $`G` is
   preconnected, every vertex is reachable from $`s` and can reach $`t`, $`s` is the unique source,
   and $`t` is the unique sink (together with the graph-level neighbour characterizations
   {forward (full := SimpleGraph.STNumbering.forall_not_adj_and_numbering_lt_iff)}`forall_not_adj_and_numbering_lt_iff`

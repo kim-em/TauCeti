@@ -8,13 +8,16 @@ module
 public import TauCeti.Combinatorics.Tree.HomeomorphicEmbedding
 public import Mathlib.Order.WellQuasiOrder
 import Mathlib.Order.WellFoundedSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kruskal's tree theorem
 
-`TauCeti.PlaneTree.wellQuasiOrdered_embeds_iff` characterizes the well-quasi-orders on labels
-by homeomorphic embedding of finite labelled plane trees. In particular, over a finite alphabet
-with labels compared by equality, every infinite sequence of trees contains an earlier tree
+{forward}`TauCeti.PlaneTree.wellQuasiOrdered_embeds_iff` characterizes the well-quasi-orders on
+labels by homeomorphic embedding of finite labelled plane trees. In particular, over a finite
+alphabet with labels compared by equality, every infinite sequence of trees contains an earlier tree
 that embeds into a later one.
 
 The Nash-Williams proof uses Mathlib's minimal bad sequences and Higman's lemma. The children
@@ -25,7 +28,7 @@ compares two lists of children along a subsequence with increasing root labels.
 
 * J. Gallier, *What's so special about Kruskal's theorem and the ordinal Γ₀? A survey of some
   results in proof theory*, Ann. Pure Appl. Logic 53 (1991), Theorem 4.5.
-* C. St. J. A. Nash-Williams, *On well-quasi-ordering finite trees*, Proc. Cambridge Philos.
+* C. St. J. A. Nash-Williams, _On well-quasi-ordering finite trees_, Proc. Cambridge Philos.
   Soc. 59 (1963), 833–835.
 -/
 

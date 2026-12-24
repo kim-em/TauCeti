@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Computability.Language
 public import TauCeti.Computability.SAT.Encoding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # SAT and its bounded-width languages
 
 A word belongs to SAT when it encodes a list of clauses with a common satisfying assignment.
-`kSatLang k` also requires at most `k` distinct literals per clause. These languages increase
-with `k` and are contained in SAT. At width zero the sole member is the code of the empty formula.
+{forward_lean (ns := TauCeti.Propositional)}`kSatLang k` also requires at most $`k` distinct
+literals per clause. These languages increase with $`k` and are contained in SAT. At width zero the
+sole member is the code of the empty formula.
 -/
 
 public section
@@ -43,7 +47,7 @@ theorem notMem_satLang_of_notMem_range {bits : List Bool} (h : bits ∉ Set.rang
   obtain ⟨F, hF, _⟩ := mem_satLang_iff.mp hs
   exact h ⟨F, hF⟩
 
-/-- The language of satisfiable CNF codes with at most `k` distinct literals per clause. -/
+/-- The language of satisfiable CNF codes with at most {lean}`k` distinct literals per clause. -/
 def kSatLang (k : ℕ) : Language Bool :=
   {bits | ∃ F, encodeCNF F = bits ∧ (∀ C ∈ cnfOfLists F, C.card ≤ k) ∧
     Satisfiable (cnfOfLists F : Set (Clause ℕ))}

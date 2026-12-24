@@ -10,50 +10,54 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import TauCeti.Combinatorics.Tree.Cutset
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Topology.Algebra.InfiniteSum.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Max-flow min-cut to infinity on a locally finite plane tree
 
-A *flow* on a locally finite plane tree `T` is a function `θ ≥ 0` on words such that at every
-non-root vertex `x` the value `θ x`, the flow through the edge from `x` to its parent, is the sum
-of the values at the children of `x`. Its *strength* is the total flow out of the root. Flows are
-the dual objects to cutsets: the branching number of `T` can be read off either from cutset sums
-or from flows bounded by `t⁻¹ ^ |x|`, and a flow is the input of the second-moment estimate for
-percolation on `T`.
+A _flow_ on a locally finite plane tree $`T` is a function $`\theta \ge 0` on words such that at
+every non-root vertex $`x` the value $`\theta x`, the flow through the edge from $`x` to its parent,
+is the sum of the values at the children of $`x`. Its _strength_ is the total flow out of the root.
+Flows are the dual objects to cutsets: the branching number of $`T` can be read off either from
+cutset sums or from flows bounded by $`(t^{-1})^{|x|}`, and a flow is the input of the second-moment
+estimate for percolation on $`T`.
 
-The main result is the max-flow min-cut theorem to infinity on `T`: for capacities `c ≥ 0` on the
-non-root vertices, the strengths of the flows bounded by `c` have a largest element, equal to the
-infimum over cutsets `C` of `∑_{x ∈ C} c x`.
+The main result is the max-flow min-cut theorem to infinity on $`T`: for capacities $`c \ge 0` on
+the non-root vertices, the strengths of the flows bounded by $`c` have a largest element, equal to
+the infimum over cutsets $`C` of $`\sum_{x \in C} c x`.
 
 ## Main definitions
 
-* `TauCeti.LocallyFiniteTree.IsFlow T θ`: `θ` is a flow on `T`.
-* `TauCeti.LocallyFiniteTree.strength T θ`: its strength.
+* {forward_lean}`TauCeti.LocallyFiniteTree.IsFlow T θ`: $`\theta` is a flow on $`T`.
+* {forward_lean}`TauCeti.LocallyFiniteTree.strength T θ`: its strength.
 
 ## Main statements
 
-* `TauCeti.LocallyFiniteTree.IsFlow.tsum_setOf_isVertex_length_eq_strength`: a flow sends its
-  whole strength through every generation `n ≥ 1`.
-* `TauCeti.LocallyFiniteTree.IsFlow.strength_le_tsum`: weak duality, the strength of a flow
-  bounded by `c` is at most the capacity of every cutset.
-* `TauCeti.LocallyFiniteTree.IsFlow.not_isFinite`: a tree with a flow of positive strength is
-  infinite.
-* `TauCeti.LocallyFiniteTree.isGreatest_strength`: max-flow min-cut to infinity.
+* {forward}`TauCeti.LocallyFiniteTree.IsFlow.tsum_setOf_isVertex_length_eq_strength`: a flow sends
+  its whole strength through every generation $`n \ge 1`.
+* {forward}`TauCeti.LocallyFiniteTree.IsFlow.strength_le_tsum`: weak duality, the strength of a flow
+  bounded by $`c` is at most the capacity of every cutset.
+* {forward}`TauCeti.LocallyFiniteTree.IsFlow.not_isFinite`: a tree with a flow of positive strength
+  is infinite.
+* {forward}`TauCeti.LocallyFiniteTree.isGreatest_strength`: max-flow min-cut to infinity.
 
 ## Implementation notes
 
 Weak duality is proved by induction over the depth at which a cutset cuts off a generation
-(`TauCeti.LocallyFiniteTree.IsCutset.exists_level`), splitting the tree at the children of the
-root. For attainment, let `K_0 x = c x` and `K_{m+1} x = min (c x) (∑ K_m (children of x))`, the
-capacity of cutting either at `x` or recursively below its children: some set of vertices below `x`
-separating it from the vertices `m` generations below has capacity at most `K_m x`. The `K_m`
-decrease in `m`; their limit `K` satisfies the same recursion, and splitting the inflow of every
-vertex among its children in proportion to `K` gives a flow below `c` of strength `∑_j K [j]`,
-which is at least the infimum over cutsets.
+({name}`TauCeti.LocallyFiniteTree.IsCutset.exists_level`), splitting the tree at the children of the
+root. For attainment, let $`K_0 x = c x` and
+$`K_{m+1}(x) = \min\left(c(x), \sum K_m(\text{children of } x)\right)`, the capacity of cutting
+either at $`x` or recursively below its children: some set of vertices below $`x` separating it from
+the vertices $`m` generations below has capacity at most $`K_m x`. The $`K_m` decrease in $`m`;
+their limit $`K` satisfies the same recursion, and splitting the inflow of every vertex among its
+children in proportion to $`K` gives a flow below $`c` of strength $`\sum_j K [j]`, which is at
+least the infimum over cutsets.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press, 2016,
   Theorem 3.1 and Exercise 3.3.
 -/
 
@@ -68,9 +72,10 @@ namespace LocallyFiniteTree
 
 variable (T : LocallyFiniteTree)
 
-/-- A flow on `T`: a function `θ ≥ 0` on words that, at every non-root vertex `x`, equals its sum
-over the children of `x`, so that it vanishes at non-root leaves. The value `θ x` is the flow
-through the edge from `x` to its parent; values at words that are not vertices play no role. -/
+/-- A flow on {lean}`T`: a function $`\theta \ge 0` on words that, at every non-root vertex $`x`,
+equals its sum over the children of $`x`, so that it vanishes at non-root leaves. The value
+$`\theta x` is the flow through the edge from $`x` to its parent; values at words that are not
+vertices play no role. -/
 def IsFlow (θ : List ℕ → ℝ≥0) : Prop :=
   ∀ x, T.IsVertex x → x ≠ [] → θ x = ∑ j ∈ Finset.Icc 1 (T.val x), θ (x ++ [j])
 
@@ -80,12 +85,12 @@ def strength (θ : List ℕ → ℝ≥0) : ℝ≥0 :=
 
 variable {T} {θ c : List ℕ → ℝ≥0}
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.IsFlow`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.IsFlow`. -/
 theorem isFlow_iff :
     T.IsFlow θ ↔ ∀ x, T.IsVertex x → x ≠ [] → θ x = ∑ j ∈ Finset.Icc 1 (T.val x), θ (x ++ [j]) := by
   rw [IsFlow]
 
-/-- Unfolding `TauCeti.LocallyFiniteTree.strength`. -/
+/-- Unfolding {name}`TauCeti.LocallyFiniteTree.strength`. -/
 theorem strength_eq : T.strength θ = ∑ j ∈ Finset.Icc 1 T.rootDegree, θ [j] := by
   rw [strength]
 
@@ -94,7 +99,7 @@ theorem IsFlow.apply_eq_sum (hθ : T.IsFlow θ) {x : List ℕ} (hx : T.IsVertex 
     θ x = ∑ j ∈ Finset.Icc 1 (T.val x), θ (x ++ [j]) :=
   isFlow_iff.1 hθ x hx hx0
 
-/-- A flow restricts to a flow on the subtree at a child `[j]` of the root. -/
+/-- A flow restricts to a flow on the subtree at a child $`[j]` of the root. -/
 theorem IsFlow.child (hθ : T.IsFlow θ) (j : ℕ) : (T.child j).IsFlow fun u ↦ θ (j :: u) := by
   refine isFlow_iff.2 fun u hu hu0 ↦ ?_
   obtain ⟨k, u, rfl⟩ := List.exists_cons_of_ne_nil hu0
@@ -109,7 +114,8 @@ theorem IsFlow.child (hθ : T.IsFlow θ) (j : ℕ) : (T.child j).IsFlow fun u �
   rw [hθ.apply_eq_sum hju (List.cons_ne_nil _ _), val_child_apply]
   simp
 
-/-- The restriction of a flow to the subtree at a child `[j]` of the root has strength `θ [j]`. -/
+/-- The restriction of a flow to the subtree at a child $`[j]` of the root has strength
+$`\theta [j]`. -/
 theorem IsFlow.strength_child (hθ : T.IsFlow θ) {j : ℕ} (hj : T.IsVertex [j]) :
     (T.child j).strength (fun u ↦ θ (j :: u)) = θ [j] := by
   rw [strength_eq, rootDegree_child, hθ.apply_eq_sum hj (List.cons_ne_nil _ _)]
@@ -117,8 +123,8 @@ theorem IsFlow.strength_child (hθ : T.IsFlow θ) {j : ℕ} (hj : T.IsVertex [j]
 
 /-! ### Generations -/
 
-/-- **Flows conserve their strength through every generation.** For `n ≥ 1`, the total flow
-through the vertices of depth `n` is the strength. -/
+/-- *Flows conserve their strength through every generation.* For $`n \ge 1`, the total flow
+through the vertices of depth {lean}`n` is the strength. -/
 theorem IsFlow.tsum_setOf_isVertex_length_eq_strength (hθ : T.IsFlow θ) {n : ℕ} (hn : n ≠ 0) :
     ∑' x : {x | T.IsVertex x ∧ x.length = n}, (θ x : ℝ≥0∞) = T.strength θ := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hn
@@ -138,9 +144,9 @@ theorem IsFlow.tsum_setOf_isVertex_length_eq_strength (hθ : T.IsFlow θ) {n : �
 
 /-! ### Weak duality -/
 
-/-- Weak duality, with the cutset replaced by the property that every vertex of depth `N` has a
-non-root prefix of length at most `N` in `C`; the induction on `N` splits the tree at the
-children of the root. -/
+/-- Weak duality, with the cutset replaced by the property that every vertex of depth {lean}`N` has
+a non-root prefix of length at most {lean}`N` in {lean}`C`; the induction on {lean}`N` splits the
+tree at the children of the root. -/
 private theorem strength_le_tsum_of_level (N : ℕ) :
     ∀ (T : LocallyFiniteTree) (θ c : List ℕ → ℝ≥0) (C : Set (List ℕ)), T.IsFlow θ →
       (∀ x, T.IsVertex x → x ≠ [] → θ x ≤ c x) →
@@ -178,7 +184,7 @@ private theorem strength_le_tsum_of_level (N : ℕ) :
       · exact absurd hk hjC
       · exact ⟨k, hk0, by omega, by simpa using hk⟩
 
-/-- **Weak duality.** The strength of a flow bounded by the capacities `c` at the non-root
+/-- *Weak duality.* The strength of a flow bounded by the capacities {lean}`c` at the non-root
 vertices is at most the total capacity of every cutset. -/
 theorem IsFlow.strength_le_tsum (hθ : T.IsFlow θ) (hc : ∀ x, T.IsVertex x → x ≠ [] → θ x ≤ c x)
     {C : Set (List ℕ)} (hC : T.IsCutset C) :
@@ -197,10 +203,11 @@ theorem IsFlow.not_isFinite (hθ : T.IsFlow θ) (hpos : 0 < T.strength θ) : ¬T
 /-! ### Attainment -/
 
 variable (T) in
-/-- `minCutAt T c m x` is `c x` for `m = 0`, and otherwise the smaller of `c x` and the total of
-`minCutAt T c (m - 1)` over the children of `x`: the capacity of cutting at `x`, or of cutting
-recursively below each child. Some set of vertices below `x` meeting every path from `x` down `m`
-generations has capacity at most `minCutAt T c m x` (`exists_separating`). -/
+/-- $`\operatorname{minCutAt}(T, c, m, x)` is $`c(x)` for $`m = 0`, and otherwise the smaller of
+$`c(x)` and the total of $`\operatorname{minCutAt}(T, c, m - 1)` over the children of $`x`: the
+capacity of cutting at $`x`, or of cutting recursively below each child. Some set of vertices below
+$`x` meeting every path from $`x` down $`m` generations has capacity at most
+$`\operatorname{minCutAt}(T, c, m, x)` ({forward}`TauCeti.LocallyFiniteTree.exists_separating`). -/
 private def minCutAt (c : List ℕ → ℝ≥0) : ℕ → List ℕ → ℝ≥0
   | 0, x => c x
   | m + 1, x => min (c x) (∑ j ∈ Finset.Icc 1 (T.val x), minCutAt c m (x ++ [j]))
@@ -225,7 +232,7 @@ private theorem antitone_minCutAt (x : List ℕ) : Antitone fun m ↦ T.minCutAt
   antitone_nat_of_succ_le fun m ↦ minCutAt_succ_le m x
 
 variable (T) in
-/-- The limit of `minCutAt T c m x` as `m → ∞`. -/
+/-- The limit of $`\operatorname{minCutAt}(T, c, m, x)` as $`m \to \infty`. -/
 private noncomputable def minCut (c : List ℕ → ℝ≥0) (x : List ℕ) : ℝ≥0 :=
   ⨅ m, T.minCutAt c m x
 
@@ -233,15 +240,15 @@ private theorem tendsto_minCutAt (x : List ℕ) :
     Tendsto (fun m ↦ T.minCutAt c m x) atTop (nhds (T.minCut c x)) :=
   tendsto_atTop_ciInf (antitone_minCutAt x) (OrderBot.bddBelow _)
 
-/-- The limit `minCut` satisfies the recursion of `minCutAt`. -/
+/-- The limit {name}`minCut` satisfies the recursion of {name}`minCutAt`. -/
 private theorem minCut_eq (x : List ℕ) :
     T.minCut c x = min (c x) (∑ j ∈ Finset.Icc 1 (T.val x), T.minCut c (x ++ [j])) := by
   refine tendsto_nhds_unique ((tendsto_minCutAt x).comp (tendsto_add_atTop_nat 1)) ?_
   simp only [Function.comp_def, minCutAt_succ]
   exact tendsto_const_nhds.min (tendsto_finsetSum _ fun j _ ↦ tendsto_minCutAt _)
 
-/-- A set of vertices below a vertex `x` that meets every path from `x` down `m` generations and
-has capacity at most `minCutAt T c m x`. -/
+/-- A set of vertices below a vertex {lean}`x` that meets every path from {lean}`x` down {lean}`m`
+generations and has capacity at most {lean}`minCutAt T c m x`. -/
 private theorem exists_separating (c : List ℕ → ℝ≥0) (m : ℕ) :
     ∀ x, T.IsVertex x → ∃ S : Set (List ℕ), (∀ s ∈ S, T.IsVertex s ∧ x <+: s) ∧
       (∀ y, T.IsVertex y → x <+: y → y.length = x.length + m → ∃ s ∈ S, s <+: y) ∧
@@ -279,7 +286,8 @@ private theorem exists_separating (c : List ℕ → ℝ≥0) (m : ℕ) :
         exact (tsum_biUnion_le (fun s ↦ (c s : ℝ≥0∞)) _ S).trans
           (Finset.sum_le_sum fun j hj ↦ (hS j hj).2.2)
 
-/-- The infimum of the cutset capacities is at most `∑_j minCutAt T c m [j]` for every `m`. -/
+/-- The infimum of the cutset capacities is at most $`\sum_j \operatorname{minCutAt}(T, c, m, [j])`
+for every {lean}`m`. -/
 private theorem iInf_le_sum_minCutAt (c : List ℕ → ℝ≥0) (m : ℕ) :
     ⨅ (C : Set (List ℕ)) (_ : T.IsCutset C), ∑' x : C, (c x : ℝ≥0∞) ≤
       ∑ j ∈ Finset.Icc 1 T.rootDegree, (T.minCutAt c m [j] : ℝ≥0∞) := by
@@ -307,13 +315,13 @@ private theorem iInf_le_sum_minCutAt (c : List ℕ → ℝ≥0) (m : ℕ) :
     rwa [← hr.take_apply hlen, ← List.prefix_iff_eq_take.1 hsr]
 
 variable (T) in
-/-- The total of `K` over the children of `x`. -/
+/-- The total of {lean}`K` over the children of {lean}`x`. -/
 private def childSum (K : List ℕ → ℝ≥0) (x : List ℕ) : ℝ≥0 :=
   ∑ j ∈ Finset.Icc 1 (T.val x), K (x ++ [j])
 
 variable (T) in
-/-- The function obtained from `K` by sending `childSum T K []` out of the root and splitting the
-inflow of every vertex `x` among its children in proportion to `K`. -/
+/-- The function obtained from {lean}`K` by sending {lean}`childSum T K []` out of the root and
+splitting the inflow of every vertex {lean}`x` among its children in proportion to {lean}`K`. -/
 private noncomputable def splitFlow (K : List ℕ → ℝ≥0) (x : List ℕ) : ℝ≥0 :=
   T.childSum K [] * ∏ k ∈ Finset.range x.length, (K (x.take (k + 1)) / T.childSum K (x.take k))
 
@@ -330,8 +338,8 @@ private theorem splitFlow_append (K : List ℕ → ℝ≥0) (x : List ℕ) (j : 
   rw [Finset.mem_range] at hk
   rw [List.take_append_of_le_length (by omega), List.take_append_of_le_length (by omega)]
 
-/-- Splitting proportionally: a function `K` dominated at every non-root vertex by its sum over
-the children dominates a flow of strength `∑_j K [j]`, namely `splitFlow T K`. -/
+/-- Splitting proportionally: a function {lean}`K` dominated at every non-root vertex by its sum
+over the children dominates a flow of strength $`\sum_j K [j]`, namely {lean}`splitFlow T K`. -/
 private theorem exists_isFlow_le (K : List ℕ → ℝ≥0)
     (hK : ∀ x, T.IsVertex x → x ≠ [] → K x ≤ ∑ j ∈ Finset.Icc 1 (T.val x), K (x ++ [j])) :
     ∃ θ, T.IsFlow θ ∧ (∀ x, T.IsVertex x → x ≠ [] → θ x ≤ K x) ∧
@@ -376,9 +384,9 @@ private theorem exists_isFlow_le (K : List ℕ → ℝ≥0)
     · rw [div_self hS, mul_one]
 
 variable (T) in
-/-- **Max-flow min-cut to infinity.** For capacities `c ≥ 0` on the non-root vertices of `T`, the
-strengths of the flows bounded by `c` have a largest element, and it is the infimum over cutsets
-`C` of the total capacity `∑_{x ∈ C} c x`. -/
+/-- *Max-flow min-cut to infinity.* For capacities $`c \ge 0` on the non-root vertices of {lean}`T`,
+the strengths of the flows bounded by {lean}`c` have a largest element, and it is the infimum over
+cutsets $`C` of the total capacity $`\sum_{x \in C} c x`. -/
 theorem isGreatest_strength (c : List ℕ → ℝ≥0) :
     IsGreatest ((fun θ ↦ (T.strength θ : ℝ≥0∞)) ''
         {θ | T.IsFlow θ ∧ ∀ x, T.IsVertex x → x ≠ [] → θ x ≤ c x})

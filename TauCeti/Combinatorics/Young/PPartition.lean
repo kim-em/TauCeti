@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.PPartition
 public import TauCeti.Combinatorics.Young.StandardTableau.Skew
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew tableaux as P-partitions
 
-The cells of a skew shape `outer / inner`, the subtype `↥(outer.cells \ inner.cells)` of `ℕ × ℕ`,
-form a finite poset under the componentwise order: `(i, j) ≤ (i', j')` when the second cell lies
-weakly below and weakly to the right of the first. Label these cells by any `γ` that increases
-from left to right along each row and decreases from top to bottom down each column. Then the
-`(P, γ)`-partitions of this poset in the sense of `TauCeti.IsPPartition` are exactly the fillings
-of the skew cells that are weakly increasing along rows and strictly increasing down columns,
-that is, the semistandard skew tableaux:
+The cells of a skew shape $`\mathrm{outer} / \mathrm{inner}`, the subtype
+$`\operatorname{cells}(\mathrm{outer}) \setminus \operatorname{cells}(\mathrm{inner})` of
+$`\mathbb{N} \times \mathbb{N}`, form a finite poset under the componentwise order:
+$`(i, j) \le (i', j')` when the second cell lies weakly below and weakly to the right of the first.
+Label these cells by any $`\gamma` that increases from left to right along each row and decreases
+from top to bottom down each column. Then the $`(P, \gamma)`-partitions of this poset in the sense
+of {name}`TauCeti.IsPPartition` are exactly the fillings of the skew cells that are weakly
+increasing along rows and strictly increasing down columns, that is, the semistandard skew tableaux:
 
 * the entries of a semistandard skew tableau form a P-partition
-  (`TauCeti.SkewSemistandardYoungTableau.isPPartition`);
+  ({forward}`TauCeti.SkewSemistandardYoungTableau.isPPartition`);
 * a filling of the skew cells by letters is semistandard exactly when it is a P-partition
-  (`TauCeti.isSemistandardFilling_iff_isPPartition`);
-* so, composing with `TauCeti.BoundedSkewSSYT.equivFilling`, the semistandard skew tableaux with
-  entries below `n` correspond to the P-partitions with values in `Fin n`
-  (`TauCeti.BoundedSkewSSYT.pPartitionEquiv`).
+  ({forward}`TauCeti.isSemistandardFilling_iff_isPPartition`);
+* so, composing with {name}`TauCeti.BoundedSkewSSYT.equivFilling`, the semistandard skew tableaux
+  with entries below $`n` correspond to the P-partitions with values in {forward_lean}`Fin n`
+  ({forward}`TauCeti.BoundedSkewSSYT.pPartitionEquiv`).
 
-The linear extensions of the same poset are the standard skew tableaux: a standard skew tableau
-is strictly monotone for the componentwise order (`TauCeti.SkewStandardYoungTableau.strictMono`),
+The linear extensions of the same poset are the standard skew tableaux: a standard skew tableau is
+strictly monotone for the componentwise order ({name}`TauCeti.SkewStandardYoungTableau.strictMono`),
 and inverting its labelling identifies the standard skew tableaux with the linear extensions
-(`TauCeti.SkewStandardYoungTableau.linearExtensionEquiv`).
+({forward}`TauCeti.SkewStandardYoungTableau.linearExtensionEquiv`).
 
 With the fundamental theorem of P-partitions, these identifications give Gessel's expansion of a
 skew Schur polynomial over the standard tableaux of its shape, in
-`TauCeti.RingTheory.MvPolynomial.Quasisymmetric.SkewSchur`.
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Quasisymmetric.SkewSchur`.
 
 ## Main definitions
 
-* `TauCeti.BoundedSkewSSYT.pPartitionEquiv`: bounded semistandard skew tableaux are P-partitions.
-* `TauCeti.SkewStandardYoungTableau.linearExtensionEquiv`: standard skew tableaux are linear
-  extensions.
+* {forward}`TauCeti.BoundedSkewSSYT.pPartitionEquiv`: bounded semistandard skew tableaux are
+  P-partitions.
+* {forward}`TauCeti.SkewStandardYoungTableau.linearExtensionEquiv`: standard skew tableaux are
+  linear extensions.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984).
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19, the proof of Theorem 7.19.7.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, §5.2.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19, the proof of Theorem 7.19.7.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, §5.2.
 -/
 
 public section
@@ -61,7 +66,7 @@ variable {inner outer : YoungDiagram}
 variable {L σ : Type*}
 
 /-- A function on the skew cells that weakly increases along each row and strictly increases down
-each column is a P-partition, for every labelling `γ` of the cells that increases along each
+each column is a P-partition, for every labelling {lean}`γ` of the cells that increases along each
 row. -/
 private theorem isPPartition_of_rows_cols [Preorder L] [Preorder σ]
     {γ : ↥(outer.cells \ inner.cells) → L}
@@ -79,8 +84,8 @@ private theorem isPPartition_of_rows_cols [Preorder L] [Preorder σ]
       (hab.le.1.lt_of_ne fun h => ?_)
     exact (hγ.trans (hrow a b h ((Prod.lt_iff.mp hab).resolve_left fun h' => h'.1.ne h).2)).false
 
-/-- **The entries of a semistandard skew tableau form a P-partition** of the skew cells, ordered
-componentwise, for every labelling `γ` of the cells that increases along each row. -/
+/-- *The entries of a semistandard skew tableau form a P-partition* of the skew cells, ordered
+componentwise, for every labelling {lean}`γ` of the cells that increases along each row. -/
 theorem SkewSemistandardYoungTableau.isPPartition [Preorder L]
     {γ : ↥(outer.cells \ inner.cells) → L}
     (hrow : ∀ a b : ↥(outer.cells \ inner.cells), a.val.1 = b.val.1 → a.val.2 < b.val.2 →
@@ -95,10 +100,10 @@ theorem SkewSemistandardYoungTableau.isPPartition [Preorder L]
       subst h
       exact T.col_strict hi (Finset.mem_sdiff.mp hc).2 (Finset.mem_sdiff.mp hd).1
 
-/-- **Semistandard fillings are P-partitions**: for a labelling `γ` of the skew cells of
-`outer / inner` that increases along each row and decreases down each column, a filling of the
-skew cells by letters is semistandard exactly when it is a `(P, γ)`-partition of the skew cells,
-ordered componentwise. -/
+/-- *Semistandard fillings are P-partitions*: for a labelling {lean}`γ` of the skew cells of
+$`\mathrm{outer} / \mathrm{inner}` that increases along each row and decreases down each column, a
+filling of the skew cells by letters is semistandard exactly when it is a $`(P, \gamma)`-partition
+of the skew cells, ordered componentwise. -/
 theorem isSemistandardFilling_iff_isPPartition {n : ℕ} [Preorder L]
     {γ : ↥(outer.cells \ inner.cells) → L}
     (hrow : ∀ a b : ↥(outer.cells \ inner.cells), a.val.1 = b.val.1 → a.val.2 < b.val.2 →
@@ -117,11 +122,12 @@ namespace BoundedSkewSSYT
 
 variable {n : ℕ}
 
-/-- **Bounded semistandard skew tableaux are P-partitions**: for a labelling `γ` of the skew cells
-of `outer / inner` that increases along each row and decreases down each column, the
-semistandard skew tableaux with entries below `n` correspond to the `(P, γ)`-partitions of the
-skew cells, ordered componentwise, with values in `Fin n`. A tableau goes to its filling of the
-skew cells, as in `TauCeti.BoundedSkewSSYT.equivFilling`. -/
+/-- *Bounded semistandard skew tableaux are P-partitions*: for a labelling {lean}`γ` of the skew
+cells of $`\mathrm{outer} / \mathrm{inner}` that increases along each row and decreases down each
+column, the semistandard skew tableaux with entries below {lean}`n` correspond to the
+$`(P, \gamma)`-partitions of the skew cells, ordered componentwise, with values in {lean}`Fin n`. A
+tableau goes to its filling of the skew cells, as in {name}`TauCeti.BoundedSkewSSYT.equivFilling`.
+-/
 def pPartitionEquiv (hle : inner ≤ outer) [Preorder L] {γ : ↥(outer.cells \ inner.cells) → L}
     (hrow : ∀ a b : ↥(outer.cells \ inner.cells), a.val.1 = b.val.1 → a.val.2 < b.val.2 →
       γ a < γ b)
@@ -146,7 +152,7 @@ theorem coe_pPartitionEquiv_apply (hle : inner ≤ outer) [Preorder L]
     coe_equivFilling_apply]
 
 /-- The bounded skew tableau of a P-partition is the tableau of the same filling under
-`TauCeti.BoundedSkewSSYT.equivFilling`. -/
+{name}`TauCeti.BoundedSkewSSYT.equivFilling`. -/
 @[simp]
 theorem pPartitionEquiv_symm_apply (hle : inner ≤ outer) [Preorder L]
     {γ : ↥(outer.cells \ inner.cells) → L}
@@ -164,10 +170,11 @@ end BoundedSkewSSYT
 
 namespace SkewStandardYoungTableau
 
-/-- **Standard skew tableaux are linear extensions**: for `inner ≤ outer`, inverting the labelling
-identifies the standard tableaux of shape `outer / inner` with the linear extensions of the skew
-cells ordered componentwise, that is, with the bijections `w : Fin (|outer| - |inner|) ≃ cells`
-whose inverse `w.symm` is strictly monotone. -/
+/-- *Standard skew tableaux are linear extensions*: for {lean}`inner ≤ outer`, inverting the
+labelling identifies the standard tableaux of shape $`\mathrm{outer} / \mathrm{inner}` with the
+linear extensions of the skew cells ordered componentwise, that is, with the bijections
+$`w : \operatorname{Fin}(|\mathrm{outer}| - |\mathrm{inner}|) \simeq \mathrm{cells}` whose inverse
+{name}`Equiv.symm` of $`w` is strictly monotone. -/
 def linearExtensionEquiv (hle : inner ≤ outer) :
     SkewStandardYoungTableau inner outer ≃
       {w : Fin (outer.card - inner.card) ≃ ↥(outer.cells \ inner.cells) // StrictMono w.symm} where
@@ -190,7 +197,8 @@ theorem coe_linearExtensionEquiv_apply (hle : inner ≤ outer)
       T.labeling.symm := by
   rfl
 
-/-- The standard skew tableau of a linear extension `w` labels the cells by `w.symm`. -/
+/-- The standard skew tableau of a linear extension {lean}`w` labels the cells by {name}`Equiv.symm`
+of $`w`. -/
 @[simp]
 theorem labeling_linearExtensionEquiv_symm_apply (hle : inner ≤ outer)
     (w : {w : Fin (outer.card - inner.card) ≃ ↥(outer.cells \ inner.cells) // StrictMono w.symm}) :

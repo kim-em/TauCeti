@@ -10,30 +10,33 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Algebra.Group.Nat.Even
 public import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Ring.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the darts along which a function of the vertices changes
 
-Along a walk `p` in a simple graph, these lemmas count the darts `d` of `p` along which a function
-`f` of the vertices changes, that is, with `f d.fst ≠ f d.snd`.
+Along a walk $`p` in a simple graph, these lemmas count the darts $`d` of $`p` along which a
+function $`f` of the vertices changes, that is, with $`f(d_{\mathrm{fst}}) \ne f(d_{\mathrm{snd}})`.
 
 * For a two-valued function, every such dart switches the value, so their number is even exactly
-  when `f` takes the same value at both ends of the walk. For the indicator of a set of vertices,
+  when $`f` takes the same value at both ends of the walk. For the indicator of a set of vertices,
   this says that a walk crosses the boundary of the set an even number of times exactly when its
   ends lie on the same side.
-* For a function with values in an ordered ring, such as `ℤ` or `ℝ`, that changes by at most `1`
-  along each edge, their number is at
-  least the total change `|f u - f v|` between the ends. On a closed walk through `v` and `w` it is
-  at least `2 |f v - f w|`, since the walk goes from `v` to `w` and back.
+* For a function with values in an ordered ring, such as $`\mathbb{Z}` or $`\mathbb{R}`, that
+  changes by at most $`1` along each edge, their number is at least the total change
+  $`|f(u) - f(v)|` between the ends. On a closed walk through $`v` and $`w` it is at least
+  $`2 |f(v) - f(w)|`, since the walk goes from $`v` to $`w` and back.
 
 ## Main results
 
-* `SimpleGraph.Walk.even_countP_darts_ne_iff`: for `f : V → Bool`, the number of darts along
-  which `f` changes is even iff `f u = f v`;
-* `SimpleGraph.Walk.abs_sub_le_countP_darts_ne`: `|f u - f v|` is at most the number of darts
-  along which `f` changes;
-* `SimpleGraph.Walk.two_mul_abs_sub_le_countP_darts_ne`: on a closed walk through `v` and `w`,
-  `2 |f v - f w|` is at most that number.
+* {forward}`SimpleGraph.Walk.even_countP_darts_ne_iff`: for a function $`f` from $`V` to
+  {name}`Bool`, the number of darts along which $`f` changes is even iff $`f(u) = f(v)`;
+* {forward}`SimpleGraph.Walk.abs_sub_le_countP_darts_ne`: $`|f(u) - f(v)|` is at most the number of
+  darts along which $`f` changes;
+* {forward}`SimpleGraph.Walk.two_mul_abs_sub_le_countP_darts_ne`: on a closed walk through $`v` and
+  $`w`, $`2 |f(v) - f(w)|` is at most that number.
 -/
 
 public section
@@ -53,8 +56,8 @@ theorem even_countP_darts_ne_iff (f : V → Bool) (p : G.Walk u v) :
     cases ha : f a <;> cases hb : f b <;> cases hc : f c <;>
       simp_all [Nat.even_add_one]
 
-/-- If a function with values in an ordered ring changes by at most `1` along each edge, then
-along a walk from `u` to `v` it changes along at least `|f u - f v|` darts. -/
+/-- If a function with values in an ordered ring changes by at most $`1` along each edge, then
+along a walk from {lean}`u` to {lean}`v` it changes along at least {lean}`|f u - f v|` darts. -/
 theorem abs_sub_le_countP_darts_ne (f : V → R) (hf : ∀ ⦃a b⦄, G.Adj a b → |f a - f b| ≤ 1)
     (p : G.Walk u v) : |f u - f v| ≤ p.darts.countP fun d => f d.fst ≠ f d.snd := by
   induction p with
@@ -68,8 +71,8 @@ theorem abs_sub_le_countP_darts_ne (f : V → R) (hf : ∀ ⦃a b⦄, G.Adj a b 
         Nat.cast_one]
       exact htri.trans ((add_le_add (hf h) ih).trans_eq (add_comm _ _))
 
-/-- If a function with values in an ordered ring changes by at most `1` along each edge, then
-along a closed walk through `v` and `w` it changes along at least `2 |f v - f w|` darts. -/
+/-- If a function with values in an ordered ring changes by at most $`1` along each edge, then along
+a closed walk through {lean}`v` and {lean}`w` it changes along at least $`2 |f(v) - f(w)|` darts. -/
 theorem two_mul_abs_sub_le_countP_darts_ne (f : V → R)
     (hf : ∀ ⦃a b⦄, G.Adj a b → |f a - f b| ≤ 1) {c : G.Walk u u} (hv : v ∈ c.support)
     (hw : w ∈ c.support) :

@@ -10,49 +10,56 @@ public import Mathlib.Order.Filter.Extr
 
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum vertex covers and Gallai’s identity
 
-A *minimum vertex cover* of a simple graph `G` is a vertex cover whose extended cardinality
-`Set.encard` in `ℕ∞` is at most that of every vertex cover of `G`. Formulating cardinality
-optimality through `Set.encard` avoids the degeneracy of `Set.ncard` on infinite sets and aligns
-directly with Mathlib's `ℕ∞`-valued `SimpleGraph.vertexCoverNum`: a vertex cover is minimum if and
-only if its `Set.encard` equals `G.vertexCoverNum`, and every simple graph admits a minimum vertex
-cover without any finiteness hypothesis. Note that in `ℕ∞` all infinite covers count as `⊤`
-(infinite cardinalities are not distinguished, so when `G.vertexCoverNum = ⊤`, every infinite
-vertex cover is minimum). A finite vertex cover is minimum if and only if its `Set.ncard` is at
-most that of every finite vertex cover (and, on a finite vertex type, at most that of every vertex
-cover). This file also relates vertex covers to independent sets via Gallai’s identity.
+A _minimum vertex cover_ of a simple graph $`G` is a vertex cover whose extended cardinality
+{name}`Set.encard` in {lean}`ℕ∞` is at most that of every vertex cover of $`G`. Formulating
+cardinality optimality through {name}`Set.encard` avoids the degeneracy of {name}`Set.ncard` on
+infinite sets and aligns directly with Mathlib's {lean}`ℕ∞`-valued
+{name}`SimpleGraph.vertexCoverNum`: a vertex cover is minimum if and only if its {name}`Set.encard`
+equals {name}`SimpleGraph.vertexCoverNum` of $`G`, and every simple graph admits a minimum vertex
+cover without any finiteness hypothesis. Note that in {lean}`ℕ∞` all infinite covers count as
+{lean}`(⊤ : ℕ∞)` (infinite cardinalities are not distinguished, so when
+{lean}`∀ {V : Type} (G : SimpleGraph V), G.vertexCoverNum = ⊤`, every infinite vertex cover is
+minimum). A finite vertex cover is minimum if and only if its {name}`Set.ncard` is at most that of
+every finite vertex cover (and, on a finite vertex type, at most that of every vertex cover). This
+file also relates vertex covers to independent sets via Gallai’s identity.
 
 ## Main definitions
 
-* `SimpleGraph.IsMinimumVertexCover G c`: `c` is a vertex cover of `G` minimizing `c.encard`.
+* {forward_lean}`SimpleGraph.IsMinimumVertexCover G c`: $`c` is a vertex cover of $`G` minimizing
+  {name}`Set.encard` of $`c`.
 
 ## Main results
 
-* `SimpleGraph.isMinimumVertexCover_iff_encard_eq`: a vertex cover is minimum if and only if its
-  `encard` equals `G.vertexCoverNum`.
-* `SimpleGraph.exists_isMinimumVertexCover`: every simple graph has a minimum vertex cover.
-* `SimpleGraph.IsMinimumVertexCover.minimal`: every finite minimum vertex cover is minimal.
-* `SimpleGraph.Iso.isMinimumVertexCover_preimage_iff` and
-  `SimpleGraph.Iso.isMinimumVertexCover_image_iff`: graph isomorphisms preserve minimum vertex
-  covers.
-* `SimpleGraph.isMinimumVertexCover_iff_ncard_le`: a finite vertex cover is minimum if and only
-  if its `Set.ncard` is at most that of every finite vertex cover (and at most that of every vertex
-  cover on a finite vertex type via `SimpleGraph.isMinimumVertexCover_iff_ncard_le_of_finite`).
-* `SimpleGraph.exists_isNIndepSet_iff_exists_isVertexCover` relates independent sets of size
-  `n` to vertex covers leaving `n` vertices uncovered.
-* `SimpleGraph.isMinimumVertexCover_coe_iff_isMaximumIndepSet_compl`: on a finite vertex type, a
-  finset is a minimum vertex cover exactly when its complement is a maximum independent set.
-* `SimpleGraph.indepNum_add_vertexCoverNum_eq_enatCard`: for finite `V`,
-  `(G.indepNum : ℕ∞) + G.vertexCoverNum = ENat.card V`.
+* {forward}`SimpleGraph.isMinimumVertexCover_iff_encard_eq`: a vertex cover is minimum if and only
+  if its {name}`Set.encard` equals {name}`SimpleGraph.vertexCoverNum` of $`G`.
+* {forward}`SimpleGraph.exists_isMinimumVertexCover`: every simple graph has a minimum vertex cover.
+* {forward}`SimpleGraph.IsMinimumVertexCover.minimal`: every finite minimum vertex cover is minimal.
+* {forward}`SimpleGraph.Iso.isMinimumVertexCover_preimage_iff` and
+  {forward}`SimpleGraph.Iso.isMinimumVertexCover_image_iff`: graph isomorphisms preserve minimum
+  vertex covers.
+* {forward}`SimpleGraph.isMinimumVertexCover_iff_ncard_le`: a finite vertex cover is minimum if and
+  only if its {name}`Set.ncard` is at most that of every finite vertex cover (and at most that of
+  every vertex cover on a finite vertex type via
+  {forward}`SimpleGraph.isMinimumVertexCover_iff_ncard_le_of_finite`).
+* {forward}`SimpleGraph.exists_isNIndepSet_iff_exists_isVertexCover` relates independent sets of
+  size $`n` to vertex covers leaving $`n` vertices uncovered.
+* {forward}`SimpleGraph.isMinimumVertexCover_coe_iff_isMaximumIndepSet_compl`: on a finite vertex
+  type, a finset is a minimum vertex cover exactly when its complement is a maximum independent set.
+* {forward}`SimpleGraph.indepNum_add_vertexCoverNum_eq_enatCard`: for finite $`V`,
+  {lean}`∀ {V : Type} [Finite V] (G : SimpleGraph V), (G.indepNum : ℕ∞) + G.vertexCoverNum = ENat.card V`.
 
 ## References
 
 * [Mathlib PR #33032](https://github.com/leanprover-community/mathlib4/pull/33032) for the design
-  precedent of `SimpleGraph.IsMinimumVertexCover` and its characteristic API.
-* A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, §3.1, (1) and
+  precedent of {forward}`SimpleGraph.IsMinimumVertexCover` and its characteristic API.
+* A. Schrijver, _Combinatorial Optimization: Polyhedra and Efficiency_, §3.1, (1) and
   Theorem 3.1, p. 39 (Gallai’s identities).
 -/
 
@@ -62,9 +69,9 @@ namespace SimpleGraph
 
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {c c' : Set V}
 
-/-- A vertex set `c` is a *minimum vertex cover* of `G` if it is a vertex cover whose extended
-cardinality `Set.encard` in `ℕ∞` is at most that of every vertex cover of `G` (with every infinite
-cover counting as `⊤`). -/
+/-- A vertex set {lean}`c` is a _minimum vertex cover_ of {lean}`G` if it is a vertex cover whose
+extended cardinality {name}`Set.encard` in {lean}`ℕ∞` is at most that of every vertex cover of
+{lean}`G` (with every infinite cover counting as {lean}`(⊤ : ℕ∞)`). -/
 def IsMinimumVertexCover (G : SimpleGraph V) (c : Set V) : Prop :=
   G.IsVertexCover c ∧ IsMinOn Set.encard {s | G.IsVertexCover s} c
 
@@ -78,7 +85,7 @@ theorem isMinimumVertexCover_def :
 theorem IsMinimumVertexCover.isVertexCover (hc : G.IsMinimumVertexCover c) : G.IsVertexCover c :=
   hc.1
 
-/-- A minimum vertex cover has `Set.encard` at most that of any vertex cover. -/
+/-- A minimum vertex cover has {name}`Set.encard` at most that of any vertex cover. -/
 theorem IsMinimumVertexCover.encard_le (hc : G.IsMinimumVertexCover c) (hc' : G.IsVertexCover c') :
     c.encard ≤ c'.encard :=
   (isMinimumVertexCover_def.mp hc).2 hc'
@@ -88,7 +95,8 @@ theorem IsMinimumVertexCover.minimal (hc : G.IsMinimumVertexCover c) (hfin : c.F
     Minimal G.IsVertexCover c :=
   ⟨hc.1, fun _ hc' hsub ↦ (hfin.eq_of_subset_of_encard_le' hsub (hc.encard_le hc')).ge⟩
 
-/-- A vertex cover is minimum if and only if its `Set.encard` equals the vertex cover number. -/
+/-- A vertex cover is minimum if and only if its {name}`Set.encard` equals the vertex cover number.
+-/
 theorem isMinimumVertexCover_iff_encard_eq :
     G.IsMinimumVertexCover c ↔ G.IsVertexCover c ∧ c.encard = G.vertexCoverNum := by
   refine ⟨fun ⟨hc, hmin⟩ ↦ ⟨hc, ?_⟩, fun ⟨hc, h⟩ ↦
@@ -96,14 +104,14 @@ theorem isMinimumVertexCover_iff_encard_eq :
   unfold vertexCoverNum
   exact (IsMinOn.iInf_eq hc hmin).symm.trans iInf_subtype
 
-/-- Every minimum vertex cover has `Set.encard` equal to the vertex cover number. -/
+/-- Every minimum vertex cover has {name}`Set.encard` equal to the vertex cover number. -/
 @[grind →]
 theorem IsMinimumVertexCover.encard_eq (hc : G.IsMinimumVertexCover c) :
     c.encard = G.vertexCoverNum :=
   (isMinimumVertexCover_iff_encard_eq.mp hc).2
 
-/-- The `Set.encard` of a minimum vertex cover is the least `Set.encard` among all vertex
-covers. -/
+/-- The {name}`Set.encard` of a minimum vertex cover is the least {name}`Set.encard` among all
+vertex covers. -/
 theorem IsMinimumVertexCover.isLeast_encard (hc : G.IsMinimumVertexCover c) :
     IsLeast {n : ℕ∞ | ∃ s : Set V, G.IsVertexCover s ∧ s.encard = n} c.encard :=
   ⟨⟨c, hc.isVertexCover, rfl⟩, fun _ ⟨_, hs, hsn⟩ ↦ hsn ▸ hc.encard_le hs⟩
@@ -152,24 +160,25 @@ theorem IsMinimumVertexCover.finite_of_vertexCoverNum_ne_top (hc : G.IsMinimumVe
     (h : G.vertexCoverNum ≠ ⊤) : c.Finite :=
   Set.encard_ne_top_iff.mp (hc.encard_eq.trans_ne h)
 
-/-- A minimum vertex cover has `ncard` at most that of any finite vertex cover. -/
+/-- A minimum vertex cover has {name}`Set.ncard` at most that of any finite vertex cover. -/
 theorem IsMinimumVertexCover.ncard_le (hc : G.IsMinimumVertexCover c) (hc' : G.IsVertexCover c')
     (hfin : c'.Finite) : c.ncard ≤ c'.ncard := by
   have hle := hc.encard_le hc'
   exact (Set.encard_le_encard_iff_ncard_le_ncard (hfin.finite_of_encard_le hle) hfin).1 hle
 
-/-- Every minimum vertex cover has `ncard` equal to `G.vertexCoverNum.toNat`. -/
+/-- Every minimum vertex cover has {name}`Set.ncard` equal to {lean}`G.vertexCoverNum.toNat`. -/
 theorem IsMinimumVertexCover.ncard_eq_toNat (hc : G.IsMinimumVertexCover c) :
     c.ncard = G.vertexCoverNum.toNat := by
   rw [Set.ncard_def, hc.encard_eq]
 
-/-- A finite vertex cover is minimum if and only if its `ncard` equals the vertex cover number. -/
+/-- A finite vertex cover is minimum if and only if its {name}`Set.ncard` equals the vertex cover
+number. -/
 theorem isMinimumVertexCover_iff_ncard_eq (hfin : c.Finite) :
     G.IsMinimumVertexCover c ↔ G.IsVertexCover c ∧ (c.ncard : ℕ∞) = G.vertexCoverNum := by
   rw [isMinimumVertexCover_iff_encard_eq, hfin.cast_ncard_eq]
 
-/-- A finite vertex cover is minimum if and only if its `ncard` is at most that of every finite
-vertex cover. -/
+/-- A finite vertex cover is minimum if and only if its {name}`Set.ncard` is at most that of every
+finite vertex cover. -/
 theorem isMinimumVertexCover_iff_ncard_le (hfin : c.Finite) :
     G.IsMinimumVertexCover c ↔
       G.IsVertexCover c ∧ ∀ ⦃c' : Set V⦄, G.IsVertexCover c' → c'.Finite → c.ncard ≤ c'.ncard := by
@@ -179,16 +188,16 @@ theorem isMinimumVertexCover_iff_ncard_le (hfin : c.Finite) :
   · exact (Set.encard_le_encard_iff_ncard_le_ncard hfin hfin').2 (h hc' hfin')
   · simp [hinf'.encard_eq]
 
-/-- On a finite vertex type, a vertex cover is minimum if and only if it minimizes `ncard` among
-all vertex covers. -/
+/-- On a finite vertex type, a vertex cover is minimum if and only if it minimizes {name}`Set.ncard`
+among all vertex covers. -/
 theorem isMinimumVertexCover_iff_ncard_le_of_finite [Finite V] :
     G.IsMinimumVertexCover c ↔
       G.IsVertexCover c ∧ ∀ ⦃c' : Set V⦄, G.IsVertexCover c' → c.ncard ≤ c'.ncard := by
   rw [isMinimumVertexCover_iff_ncard_le c.toFinite]
   exact and_congr_right fun _ ↦ ⟨fun h c' hc' ↦ h hc' c'.toFinite, fun h c' hc' _ ↦ h hc'⟩
 
-/-- A finite graph has an independent set of size `n` exactly when it has a vertex cover
-leaving `n` vertices uncovered. -/
+/-- A finite graph has an independent set of size {lean}`n` exactly when it has a vertex cover
+leaving {lean}`n` vertices uncovered. -/
 theorem exists_isNIndepSet_iff_exists_isVertexCover [Fintype V] (G : SimpleGraph V) (n : ℕ) :
     (∃ s, G.IsNIndepSet n s) ↔
       ∃ c : Finset V, G.IsVertexCover (c : Set V) ∧ c.card + n = Fintype.card V := by
@@ -221,21 +230,22 @@ theorem isMinimumVertexCover_coe_iff_isMaximumIndepSet_compl [Fintype V] [Decida
     rw [Set.ncard_coe_finset, Set.ncard_coe_finset]
     omega
 
-/-- The `ncard` of a finite minimum vertex cover is the least `ncard` among all finite vertex
-covers. -/
+/-- The {name}`Set.ncard` of a finite minimum vertex cover is the least {name}`Set.ncard` among all
+finite vertex covers. -/
 theorem IsMinimumVertexCover.isLeast_ncard (hc : G.IsMinimumVertexCover c) (hfin : c.Finite) :
     IsLeast {n : ℕ | ∃ s : Set V, G.IsVertexCover s ∧ s.Finite ∧ s.ncard = n} c.ncard :=
   ⟨⟨c, hc.1, hfin, rfl⟩, fun _ ⟨_, hs, hsfin, hsn⟩ ↦ hsn ▸ hc.ncard_le hs hsfin⟩
 
-/-- On a finite vertex type, the `ncard` of a minimum vertex cover is the least `ncard` among all
-vertex covers. -/
+/-- On a finite vertex type, the {name}`Set.ncard` of a minimum vertex cover is the least
+{name}`Set.ncard` among all vertex covers. -/
 theorem IsMinimumVertexCover.isLeast_ncard_of_finite [Finite V] (hc : G.IsMinimumVertexCover c) :
     IsLeast {n : ℕ | ∃ s : Set V, G.IsVertexCover s ∧ s.ncard = n} c.ncard :=
   let ⟨_, hmin⟩ := hc.isLeast_ncard c.toFinite
   ⟨⟨c, hc.1, rfl⟩, fun _ ⟨s, hs, hsn⟩ ↦ hmin ⟨s, hs, s.toFinite, hsn⟩⟩
 
-/-- **Gallai's identity**: for a finite vertex type, the independence number plus the vertex cover
-number equals the number of vertices in `ℕ∞`. See Schrijver, §3.1, (1) and Theorem 3.1, p. 39. -/
+/-- *Gallai's identity*: for a finite vertex type, the independence number plus the vertex cover
+number equals the number of vertices in {lean}`ℕ∞`. See Schrijver, §3.1, (1) and Theorem 3.1, p. 39.
+-/
 theorem indepNum_add_vertexCoverNum_eq_enatCard [Finite V] (G : SimpleGraph V) :
     (G.indepNum : ℕ∞) + G.vertexCoverNum = ENat.card V := by
   obtain ⟨s, hs⟩ := G.exists_isNIndepSet_indepNum

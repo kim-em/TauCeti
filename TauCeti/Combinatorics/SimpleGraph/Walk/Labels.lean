@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walks with labelled vertices
 
-`SimpleGraph.Walk.card_toFinset_filterMap_support_le` bounds the number of labels along a walk
-when adjacent labelled vertices have equal labels. The bound is used to count components after
+{forward}`SimpleGraph.Walk.card_toFinset_filterMap_support_le` bounds the number of labels along a
+walk when adjacent labelled vertices have equal labels. The bound is used to count components after
 vertex deletion.
 -/
 
@@ -21,8 +24,8 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {a b : V}
 
-/-- Along a walk labelled by `f`, if adjacent labelled vertices have equal labels, the distinct
-labels number at most the unlabelled visits plus one if the first vertex is labelled. -/
+/-- Along a walk labelled by {lean}`f`, if adjacent labelled vertices have equal labels, the
+distinct labels number at most the unlabelled visits plus one if the first vertex is labelled. -/
 theorem Walk.card_toFinset_filterMap_support_le {C : Type*} [DecidableEq C]
     (p : G.Walk a b) (f : V → Option C)
     (hf : ∀ ⦃u v c d⦄, G.Adj u v → f u = some c → f v = some d → c = d) :

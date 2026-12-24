@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Region.Height.Basic
 public import TauCeti.Combinatorics.Tiling.Lozenge.Flip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of height functions and flips of heights
 
-The pointwise minimum and maximum of two height functions on a region `R` are height functions on
-`R`: along an edge of `R` both functions rise by `0` or `1`, hence so do their minimum and maximum.
+The pointwise minimum and maximum of two height functions on a region $`R` are height functions on
+$`R`: along an edge of $`R` both functions rise by $`0` or $`1`, hence so do their minimum and
+maximum.
 
-A flip at a vertex `v` changes the height function at `v` alone, by one. If the six faces round
-`v` lie in `R`, the free tiling of a height function `H` on `R` contains the three edges
-`(v,3)`, `(v−e₁,1)`, `(v−e₂,2)` (`highFlipEdges v`) exactly when
-`H(v + e_k) = H(v) = H(v − e_k) + 1` for `k = 1, 2, 3`, and then lowering `H(v)` by one gives a
-height function on `R` whose free tiling is obtained by exchanging those edges for `(v,1)`, `(v,2)`,
-`(v−e₃,3)` (`lowFlipEdges v`). The reverse exchange raises `H(v)` by one. On a connected region
-containing the six faces round `v`, the height functions of two tilings related by a flip at `v`,
-normalised at a common vertex of `R` other than `v`, therefore differ on the vertices of `R` only at
-`v`, by one.
+A flip at a vertex $`v` changes the height function at $`v` alone, by one. If the six faces round
+$`v` lie in $`R`, the free tiling of a height function $`H` on $`R` contains the three edges
+$`(v,3)`, $`(v-e_1,1)`, $`(v-e_2,2)`
+({forward_lean (ns := TauCeti.IsHeightFunctionOn)}`highFlipEdges v`) exactly when
+$`H(v + e_k) = H(v) = H(v - e_k) + 1` for $`k = 1, 2, 3`, and then lowering $`H(v)` by one gives a
+height function on $`R` whose free tiling is obtained by exchanging those edges for $`(v,1)`,
+$`(v,2)`, $`(v-e_3,3)` ({forward_lean (ns := TauCeti.IsHeightFunctionOn)}`lowFlipEdges v`). The
+reverse exchange raises $`H(v)` by one. On a connected region containing the six faces round $`v`,
+the height functions of two tilings related by a flip at $`v`, normalised at a common vertex of $`R`
+other than $`v`, therefore differ on the vertices of $`R` only at $`v`, by one.
 
 ## Main statements
 
-* `TauCeti.IsHeightFunctionOn.inf`, `TauCeti.IsHeightFunctionOn.sup`: height functions on `R` are
-  closed under pointwise minimum and maximum.
-* `TauCeti.IsHeightFunctionOn.highFlipEdges_subset_tilingOfHeightOn_iff`,
-  `TauCeti.IsHeightFunctionOn.lowFlipEdges_subset_tilingOfHeightOn_iff`: the values of `H` round a
-  vertex at which its free tiling can be flipped.
-* `TauCeti.IsHeightFunctionOn.update_sub_one`, `TauCeti.IsHeightFunctionOn.update_add_one`: a flip
-  at `v` lowers, respectively raises, the height function at `v` by one and leaves it unchanged
-  elsewhere.
-* `TauCeti.IsFlipAt.exists_isHeightFunctionOn_update`: for a flip `M → M'` at `v` of the free
-  tiling `M` of a height function `H` on `R`, changing `H(v)` by `±1` gives a height function on
-  `R` with free tiling `M'`.
-* `TauCeti.IsFlipAt.exists_eqOn_update_of_isConnectedRegion`: on a connected region `R` containing
-  the six faces round `v`, height functions of `M` and `M'` that agree at a vertex of `R` other than
-  `v` differ on the vertices of `R` only at `v`, by one.
+* {forward}`TauCeti.IsHeightFunctionOn.inf`, {forward}`TauCeti.IsHeightFunctionOn.sup`: height
+  functions on $`R` are closed under pointwise minimum and maximum.
+* {forward}`TauCeti.IsHeightFunctionOn.highFlipEdges_subset_tilingOfHeightOn_iff`,
+  {forward}`TauCeti.IsHeightFunctionOn.lowFlipEdges_subset_tilingOfHeightOn_iff`: the values of $`H`
+  round a vertex at which its free tiling can be flipped.
+* {forward}`TauCeti.IsHeightFunctionOn.update_sub_one`,
+  {forward}`TauCeti.IsHeightFunctionOn.update_add_one`: a flip at $`v` lowers, respectively raises,
+  the height function at $`v` by one and leaves it unchanged elsewhere.
+* {forward}`TauCeti.IsFlipAt.exists_isHeightFunctionOn_update`: for a flip $`M \to M'` at $`v` of
+  the free tiling $`M` of a height function $`H` on $`R`, changing $`H(v)` by $`\pm1` gives a height
+  function on $`R` with free tiling $`M'`.
+* {forward}`TauCeti.IsFlipAt.exists_eqOn_update_of_isConnectedRegion`: on a connected region $`R`
+  containing the six faces round $`v`, height functions of $`M` and $`M'` that agree at a vertex of
+  $`R` other than $`v` differ on the vertices of $`R` only at $`v`, by one.
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 2 (flips, Theorem 2.1, and footnote 1 for the pointwise extremum of heights, stated
-  there for `x + y − 3H`, whose maximum is the minimum here).
+  there for $`x + y - 3H`, whose maximum is the minimum here).
 -/
 
 public section
@@ -58,8 +63,8 @@ variable {R : Set TriFace} {M M' : Set TriEdge} {H H' : ℤ × ℤ → ℤ} {v :
 
 namespace IsHeightFunctionOn
 
-/-- **Minimum of heights.** The pointwise minimum of two height functions on `R` is a height
-function on `R`. -/
+/-- *Minimum of heights.* The pointwise minimum of two height functions on {lean}`R` is a height
+function on {lean}`R`. -/
 theorem inf (hH : IsHeightFunctionOn R H) (hH' : IsHeightFunctionOn R H') :
     IsHeightFunctionOn R (H ⊓ H') := isHeightFunctionOn_def.2 fun e he => by
   have h₁ := isHeightFunctionOn_def.1 hH e he
@@ -67,8 +72,8 @@ theorem inf (hH : IsHeightFunctionOn R H) (hH' : IsHeightFunctionOn R H') :
   simp only [Pi.inf_apply]
   omega
 
-/-- **Maximum of heights.** The pointwise maximum of two height functions on `R` is a height
-function on `R`. -/
+/-- *Maximum of heights.* The pointwise maximum of two height functions on {lean}`R` is a height
+function on {lean}`R`. -/
 theorem sup (hH : IsHeightFunctionOn R H) (hH' : IsHeightFunctionOn R H') :
     IsHeightFunctionOn R (H ⊔ H') := isHeightFunctionOn_def.2 fun e he => by
   have h₁ := isHeightFunctionOn_def.1 hH e he
@@ -80,10 +85,11 @@ end IsHeightFunctionOn
 
 namespace IsHeightFunctionOn
 
-/-- Changing a height function `H` on `R` at `v` alone: if `A` and `B` consist of edges at `v`, and
-along each edge at `v` the new function has increment `0` or `1` and lies in its free tiling exactly
-when the edge lies in `tilingOfHeightOn R H \ A ∪ B`, then the new function is a height function on
-`R` with free tiling `tilingOfHeightOn R H \ A ∪ B`. -/
+/-- Changing a height function {lean}`H` on {lean}`R` at {lean}`v` alone: if {lean}`A` and {lean}`B`
+consist of edges at {lean}`v`, and along each edge at {lean}`v` the new function has increment $`0`
+or $`1` and lies in its free tiling exactly when the edge lies in
+{lean}`tilingOfHeightOn R H \ A ∪ B`, then the new function is a height function on {lean}`R` with
+free tiling {lean}`tilingOfHeightOn R H \ A ∪ B`. -/
 private theorem update_of_mem_endpoints (hH : IsHeightFunctionOn R H) {c : ℤ}
     {A B : Set TriEdge} (hA : ∀ e ∈ A, v ∈ e.endpoints) (hB : ∀ e ∈ B, v ∈ e.endpoints)
     (hv : ∀ e : TriEdge, v ∈ e.endpoints →
@@ -109,11 +115,11 @@ private theorem update_of_mem_endpoints (hH : IsHeightFunctionOn R H) {c : ℤ}
     simp only [mem_tilingOfHeightOn, h, Set.mem_union, Set.mem_sdiff, hA', hB',
       not_false_eq_true, and_true, or_false]
 
-/-- The edges at `v` after changing `H(v)` to `c`, when `H` takes the value `a + 1` at the three
-points `v + e_k` and `a` at the three points `v − e_k`, and `c` is `a` or `a + 1`: along each edge
-at `v` the new function rises by `0` or `1`, and the edge lies in its free tiling exactly when it
-lies in `regionEdges R` and in `highFlipEdges v` (if `c = a + 1`), respectively `lowFlipEdges v`
-(if `c = a`). -/
+/-- The edges at {lean}`v` after changing $`H(v)` to {lean}`c`, when {lean}`H` takes the value
+$`a + 1` at the three points $`v + e_k` and {lean}`a` at the three points $`v - e_k`, and {lean}`c`
+is {lean}`a` or $`a + 1`: along each edge at {lean}`v` the new function rises by $`0` or $`1`, and
+the edge lies in its free tiling exactly when it lies in {lean}`regionEdges R` and in
+{lean}`highFlipEdges v` (if $`c = a + 1`), respectively {lean}`lowFlipEdges v` (if $`c = a`). -/
 private theorem update_mem_endpoints {a c : ℤ}
     (hp : H (v + (1, 0)) = a + 1 ∧ H (v + (0, 1)) = a + 1 ∧ H (v + (1, 1)) = a + 1)
     (hm : H (v - (1, 0)) = a ∧ H (v - (0, 1)) = a ∧ H (v - (1, 1)) = a) (hc : c = a ∨ c = a + 1)
@@ -141,14 +147,14 @@ private theorem update_mem_endpoints {a c : ℤ}
 variable (hH : IsHeightFunctionOn R H) (hR : (vertexFaces v : Set TriFace) ⊆ R)
 include hH hR
 
-/-- Increments of `H` along the edges of the faces round `v`. -/
+/-- Increments of {lean}`H` along the edges of the faces round {lean}`v`. -/
 private theorem incr (e : TriEdge) (f : TriFace) (hf : f ∈ vertexFaces v) (he : e ∈ f.edges) :
     H e.target - H e.v = 0 ∨ H e.target - H e.v = 1 :=
   isHeightFunctionOn_def.1 hH e (edges_subset_regionEdges (hR hf) he)
 
-/-- **The values round a high flip vertex.** If the six faces round `v` lie in `R`, the free tiling
-of a height function `H` on `R` contains `highFlipEdges v` exactly when
-`H(v + e_k) = H(v) = H(v − e_k) + 1` for `k = 1, 2, 3`. -/
+/-- *The values round a high flip vertex.* If the six faces round {lean}`v` lie in {lean}`R`, the
+free tiling of a height function {lean}`H` on {lean}`R` contains {lean}`highFlipEdges v` exactly
+when $`H(v + e_k) = H(v) = H(v - e_k) + 1` for $`k = 1, 2, 3`. -/
 theorem highFlipEdges_subset_tilingOfHeightOn_iff :
     highFlipEdges v ⊆ tilingOfHeightOn R H ↔
       H (v + (1, 0)) = H v ∧ H (v + (0, 1)) = H v ∧ H (v + (1, 1)) = H v ∧
@@ -179,9 +185,9 @@ theorem highFlipEdges_subset_tilingOfHeightOn_iff :
     rcases mem_highFlipEdges.1 he with rfl | rfl | rfl <;>
       simp_all [latticeDir_zero, latticeDir_one, latticeDir_two, neutralIncrement_def]
 
-/-- **The values round a low flip vertex.** If the six faces round `v` lie in `R`, the free tiling
-of a height function `H` on `R` contains `lowFlipEdges v` exactly when `H(v + e_k) = H(v) + 1` and
-`H(v − e_k) = H(v)` for `k = 1, 2, 3`. -/
+/-- *The values round a low flip vertex.* If the six faces round {lean}`v` lie in {lean}`R`, the
+free tiling of a height function {lean}`H` on {lean}`R` contains {lean}`lowFlipEdges v` exactly when
+$`H(v + e_k) = H(v) + 1` and $`H(v - e_k) = H(v)` for $`k = 1, 2, 3`. -/
 theorem lowFlipEdges_subset_tilingOfHeightOn_iff :
     lowFlipEdges v ⊆ tilingOfHeightOn R H ↔
       H (v + (1, 0)) = H v + 1 ∧ H (v + (0, 1)) = H v + 1 ∧ H (v + (1, 1)) = H v + 1 ∧
@@ -212,10 +218,10 @@ theorem lowFlipEdges_subset_tilingOfHeightOn_iff :
     rcases mem_lowFlipEdges.1 he with rfl | rfl | rfl <;>
       simp_all [latticeDir_zero, latticeDir_one, latticeDir_two, neutralIncrement_def]
 
-/-- **A flip lowers the height by one.** If the six faces round `v` lie in `R` and the free tiling
-of a height function `H` on `R` contains `highFlipEdges v`, then lowering `H(v)` by one gives a
-height function on `R` whose free tiling is obtained by exchanging `highFlipEdges v` for
-`lowFlipEdges v`. -/
+/-- *A flip lowers the height by one.* If the six faces round {lean}`v` lie in {lean}`R` and the
+free tiling of a height function {lean}`H` on {lean}`R` contains {lean}`highFlipEdges v`, then
+lowering $`H(v)` by one gives a height function on {lean}`R` whose free tiling is obtained by
+exchanging {lean}`highFlipEdges v` for {lean}`lowFlipEdges v`. -/
 theorem update_sub_one (hM : highFlipEdges v ⊆ tilingOfHeightOn R H) :
     IsHeightFunctionOn R (Function.update H v (H v - 1)) ∧
       tilingOfHeightOn R (Function.update H v (H v - 1)) =
@@ -234,10 +240,10 @@ theorem update_sub_one (hM : highFlipEdges v ⊆ tilingOfHeightOn R H) :
   have := mem_regionEdges_of_vertexFaces_subset hR he
   tauto
 
-/-- **A flip raises the height by one.** If the six faces round `v` lie in `R` and the free tiling
-of a height function `H` on `R` contains `lowFlipEdges v`, then raising `H(v)` by one gives a
-height function on `R` whose free tiling is obtained by exchanging `lowFlipEdges v` for
-`highFlipEdges v`. -/
+/-- *A flip raises the height by one.* If the six faces round {lean}`v` lie in {lean}`R` and the
+free tiling of a height function {lean}`H` on {lean}`R` contains {lean}`lowFlipEdges v`, then
+raising $`H(v)` by one gives a height function on {lean}`R` whose free tiling is obtained by
+exchanging {lean}`lowFlipEdges v` for {lean}`highFlipEdges v`. -/
 theorem update_add_one (hM : lowFlipEdges v ⊆ tilingOfHeightOn R H) :
     IsHeightFunctionOn R (Function.update H v (H v + 1)) ∧
       tilingOfHeightOn R (Function.update H v (H v + 1)) =
@@ -262,11 +268,11 @@ namespace IsFlipAt
 variable (h : IsFlipAt v M M') (hR : (vertexFaces v : Set TriFace) ⊆ R)
 include h hR
 
-/-- **Heights of a flip.** If `M'` is obtained by a flip at `v` from the free tiling `M` of a
-height function `H` on `R`, and the six faces round `v` lie in `R`, then changing `H(v)` by some
-`ε = ±1` gives a height function on `R` with free tiling `M'`. The sign is determined by which
-flip edges `M` contains; see `IsHeightFunctionOn.update_sub_one` and
-`IsHeightFunctionOn.update_add_one`. -/
+/-- *Heights of a flip.* If {lean}`M'` is obtained by a flip at {lean}`v` from the free tiling
+{lean}`M` of a height function {lean}`H` on {lean}`R`, and the six faces round {lean}`v` lie in
+{lean}`R`, then changing $`H(v)` by some $`\varepsilon = \pm1` gives a height function on {lean}`R`
+with free tiling {lean}`M'`. The sign is determined by which flip edges {lean}`M` contains; see
+{name}`IsHeightFunctionOn.update_sub_one` and {name}`IsHeightFunctionOn.update_add_one`. -/
 theorem exists_isHeightFunctionOn_update (hH : IsHeightFunctionOn R H)
     (hM : tilingOfHeightOn R H = M) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ IsHeightFunctionOn R (Function.update H v (H v + ε)) ∧
@@ -277,10 +283,11 @@ theorem exists_isHeightFunctionOn_update (hH : IsHeightFunctionOn R H)
     simpa only [← sub_eq_add_neg] using hH.update_sub_one hR hs
   · exact ⟨1, Or.inl rfl, hH.update_add_one hR hs⟩
 
-/-- **Heights of a flip on a connected region.** If `M'` is obtained from `M` by a flip at `v`,
-the six faces round `v` lie in the connected region `R`, and `H`, `H'` are height functions on `R`
-with free tilings `M`, `M'` agreeing at a vertex `u₀ ≠ v` of `R`, then on the vertices of `R`,
-`H'` differs from `H` only at `v`, by one. -/
+/-- *Heights of a flip on a connected region.* If {lean}`M'` is obtained from {lean}`M` by a flip at
+{lean}`v`, the six faces round {lean}`v` lie in the connected region {lean}`R`, and {lean}`H`,
+{lean}`H'` are height functions on {lean}`R` with free tilings {lean}`M`, {lean}`M'` agreeing at a
+vertex $`u_0 \ne v` of {lean}`R`, then on the vertices of {lean}`R`, {lean}`H'` differs from
+{lean}`H` only at {lean}`v`, by one. -/
 theorem exists_eqOn_update_of_isConnectedRegion (hRc : IsConnectedRegion R)
     (hH : IsHeightFunctionOn R H) (hM : tilingOfHeightOn R H = M)
     (hH' : IsHeightFunctionOn R H') (hM' : tilingOfHeightOn R H' = M') {u₀ : ℤ × ℤ}

@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Young.Diagram
 import Mathlib.Data.Nat.Find
 import TauCeti.Combinatorics.Young.Rect.Basic
 
+set_option doc.verso true
+
 /-!
 # Durfee-square dissection of a Young diagram
 
@@ -19,21 +21,22 @@ The equivalence computes both the area and the difference of the first row and c
 
 ## Main results
 
-* `YoungDiagram.durfeeSize_eq_card_filter_fst_eq_snd`,
-  `YoungDiagram.durfeeSize_eq_card_lt_rowLen`: the Durfee size is the number of diagonal cells,
-  and the number of rows `i` of length greater than `i`.
-* `YoungDiagram.durfeeSize_sq_le_card`: the Durfee square fits in the diagram.
-* `YoungDiagram.durfeeDissection`: the square and the two bounded diagrams.
-* `YoungDiagram.card_cells_eq_durfeeDissection` and
-  `YoungDiagram.rowLen_zero_sub_colLen_zero_eq_durfeeDissection`: transport of the area and rank
-  along the equivalence.
-* `YoungDiagram.card_durfeeDissection_symm`: the area of the diagram glued from a square and two
+* {forward}`YoungDiagram.durfeeSize_eq_card_filter_fst_eq_snd`,
+  {forward}`YoungDiagram.durfeeSize_eq_card_lt_rowLen`: the Durfee size is the number of
+  diagonal cells, and the number of rows $`i` of length greater than $`i`.
+* {forward}`YoungDiagram.durfeeSize_sq_le_card`: the Durfee square fits in the diagram.
+* {forward}`YoungDiagram.durfeeDissection`: the square and the two bounded diagrams.
+* {forward}`YoungDiagram.card_cells_eq_durfeeDissection` and
+  {forward}`YoungDiagram.rowLen_zero_sub_colLen_zero_eq_durfeeDissection`: transport of the
+  area and rank along the equivalence.
+* {forward}`YoungDiagram.card_durfeeDissection_symm`: the area of the diagram glued from a
+  square and two residual diagrams.
+* {forward}`YoungDiagram.transpose_durfeeDissection_symm` and
+  {forward}`YoungDiagram.durfeeDissection_transpose`: transposing a diagram swaps its two
   residual diagrams.
-* `YoungDiagram.transpose_durfeeDissection_symm` and `YoungDiagram.durfeeDissection_transpose`:
-  transposing a diagram swaps its two residual diagrams.
-* `YoungDiagram.durfeeDissection_right_eq_below` and
-  `YoungDiagram.card_eq_durfeeSize_sq_add_two_mul`: for a symmetric diagram, the transposed right
-  part is the lower part `ν`, and the area is `d² + 2|ν|`.
+* {forward}`YoungDiagram.durfeeDissection_right_eq_below` and
+  {forward}`YoungDiagram.card_eq_durfeeSize_sq_add_two_mul`: for a symmetric diagram, the
+  transposed right part is the lower part $`\nu`, and the area is $`d^2 + 2|\nu|`.
 
 The dissection used here is the one in [Garvan, *New combinatorial interpretations of
 Ramanujan's partition congruences mod 5, 7 and 11*][Garvan1988], §7, pp. 66–67.
@@ -84,7 +87,7 @@ theorem durfeeSize_transpose (μ : YoungDiagram) : μ.transpose.durfeeSize = μ.
   eq_of_forall_lt_iff fun i ↦ by
     rw [← mk_mem_iff_lt_durfeeSize, ← mk_mem_iff_lt_durfeeSize, mem_transpose, Prod.swap_prod_mk]
 
-/-- The Durfee size of `μ` is the number of its diagonal cells. -/
+/-- The Durfee size of {lean}`μ` is the number of its diagonal cells. -/
 theorem durfeeSize_eq_card_filter_fst_eq_snd (μ : YoungDiagram) :
     μ.durfeeSize = #{c ∈ μ.cells | c.1 = c.2} := by
   have h : {c ∈ μ.cells | c.1 = c.2} = (range μ.durfeeSize).image fun i => (i, i) := by
@@ -97,8 +100,8 @@ theorem durfeeSize_eq_card_filter_fst_eq_snd (μ : YoungDiagram) :
       exact ⟨(mk_mem_iff_lt_durfeeSize μ k).2 hk, rfl⟩
   rw [h, card_image_of_injective _ fun _ _ h => (Prod.mk.inj h).1, card_range]
 
-/-- The Durfee size of `μ` is the number of rows `i < colLen 0` (counted from `0`) of length
-greater than `i`. -/
+/-- The Durfee size of {lean}`μ` is the number of rows $`i < \operatorname{colLen}(0)` (counted from
+$`0`) of length greater than $`i`. -/
 theorem durfeeSize_eq_card_lt_rowLen (μ : YoungDiagram) :
     μ.durfeeSize = #{i ∈ range (μ.colLen 0) | i < μ.rowLen i} := by
   have h : {i ∈ range (μ.colLen 0) | i < μ.rowLen i} = range μ.durfeeSize := by
@@ -108,7 +111,7 @@ theorem durfeeSize_eq_card_lt_rowLen (μ : YoungDiagram) :
     exact ⟨And.right, fun hi => ⟨mk_mem_of_lt_durfeeSize hi (Nat.zero_lt_of_lt hi), hi⟩⟩
   rw [h, card_range]
 
-/-- The Durfee square fits in the diagram: `durfeeSize μ ^ 2 ≤ |μ|`. -/
+/-- The Durfee square fits in the diagram: {lean}`durfeeSize μ ^ 2 ≤ μ.card`. -/
 theorem durfeeSize_sq_le_card (μ : YoungDiagram) : μ.durfeeSize ^ 2 ≤ μ.card := by
   have h : range μ.durfeeSize ×ˢ range μ.durfeeSize ⊆ μ.cells := fun c hc => by
     rw [mem_product, mem_range, mem_range] at hc
@@ -395,8 +398,8 @@ theorem durfeeDissection_right_eq_below {μ : YoungDiagram} (hμ : μ.transpose 
   have h := congrArg (fun p : DurfeeDiagramData ↦ p.2.1.val) (durfeeDissection_transpose μ)
   rwa [hμ] at h
 
-/-- A symmetric diagram has `d² + 2|ν|` cells, where `d` is the side of its Durfee square and `ν`
-the part below the square. -/
+/-- A symmetric diagram has $`d^2 + 2|\nu|` cells, where $`d` is the side of its Durfee square and
+$`\nu` the part below the square. -/
 theorem card_eq_durfeeSize_sq_add_two_mul {μ : YoungDiagram} (hμ : μ.transpose = μ) :
     μ.card = μ.durfeeSize ^ 2 + 2 * (durfeeDissection μ).2.2.val.card := by
   rw [YoungDiagram.card, card_cells_eq_durfeeDissection, durfeeDissection_right_eq_below hμ,

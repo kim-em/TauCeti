@@ -9,42 +9,49 @@ public import TauCeti.Combinatorics.PlanarMatching.DyckWord
 public import TauCeti.Combinatorics.TreeWalk.Basic
 public import TauCeti.Combinatorics.TreeWalk.Leading
 import Mathlib.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Step pairings of closed tree walks
 
-In a closed tree walk `w` of length `2 * k`, every unordered edge is traversed by exactly two steps,
-once as an up step and once in the opposite direction as a down step, and no two equal-edge step
-pairs interleave. Grouping the `2 * k` steps `Fin (2 * k)` by their unordered edge
-`s(w a, w (a + 1))` therefore defines a noncrossing pair partition of `Fin (2 * k)` and,
-equivalently, a planar matching of `2 * k` boundary points.
+In a closed tree walk $`w` of length $`2 \cdot k`, every unordered edge is traversed by exactly two
+steps, once as an up step and once in the opposite direction as a down step, and no two equal-edge
+step pairs interleave. Grouping the $`2 \cdot k` steps {forward_lean}`Fin (2 * k)` by their
+unordered edge $`s(w(a), w(a + 1))` therefore defines a noncrossing pair partition of
+{forward_lean}`Fin (2 * k)` and, equivalently, a planar matching of $`2 \cdot k` boundary points.
 
-An arc of this planar matching opens at step `a` (`a < σ a`) precisely when step `a` is an up step
-of `w`, so the Dyck word of the planar matching coincides with the Dyck word of `w` under
-`closedTreeWalkEquiv`. Composing with the Dyck-word characterization of planar matchings yields
-explicit equivalences between `ClosedTreeWalk k`, `PlanarMatching (2 * k)`, and noncrossing
-pairings of `Fin (2 * k)`.
+An arc of this planar matching opens at step $`a` ($`a < \sigma a`) precisely when step $`a` is an
+up step of $`w`, so the Dyck word of the planar matching coincides with the Dyck word of $`w` under
+{forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`closedTreeWalkEquiv`. Composing with the
+Dyck-word characterization of planar matchings yields explicit equivalences between
+{forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`ClosedTreeWalk k`,
+{forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`PlanarMatching (2 * k)`, and noncrossing
+pairings of {forward_lean}`Fin (2 * k)`.
 
 ## Main definitions
 
-* `TauCeti.TreeWalk.ClosedTreeWalk.toNoncrossingPairing`: the noncrossing pair partition of
-  `Fin (2 * k)` into the two-element unordered-edge fibers of a closed tree walk.
-* `TauCeti.TreeWalk.ClosedTreeWalk.toPlanarMatching`: the planar matching sending each step of a
-  closed tree walk to the unique other step traversing the same unordered edge.
-* `TauCeti.TreeWalk.ClosedTreeWalk.planarMatchingEquiv`: equivalence between `ClosedTreeWalk k` and
-  `PlanarMatching (2 * k)`.
-* `TauCeti.TreeWalk.ClosedTreeWalk.noncrossingPairingEquiv`: equivalence between `ClosedTreeWalk k`
-  and `{P : NoncrossingPartition (Finset.univ : Finset (Fin (2 * k))) // P.val.IsPairing}`.
+* {forward}`TauCeti.TreeWalk.ClosedTreeWalk.toNoncrossingPairing`: the noncrossing pair partition of
+  {forward_lean}`Fin (2 * k)` into the two-element unordered-edge fibers of a closed tree walk.
+* {forward}`TauCeti.TreeWalk.ClosedTreeWalk.toPlanarMatching`: the planar matching sending each step
+  of a closed tree walk to the unique other step traversing the same unordered edge.
+* {forward}`TauCeti.TreeWalk.ClosedTreeWalk.planarMatchingEquiv`: equivalence between
+  {forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`ClosedTreeWalk k` and
+  {forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`PlanarMatching (2 * k)`.
+* {forward}`TauCeti.TreeWalk.ClosedTreeWalk.noncrossingPairingEquiv`: equivalence between
+  {forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`ClosedTreeWalk k` and
+  {forward_lean (ns := TauCeti.TreeWalk.ClosedTreeWalk)}`{P : NoncrossingPartition (Finset.univ : Finset (Fin (2 * k))) // P.val.IsPairing}`.
 
 ## Main results
 
-* `TauCeti.TreeWalk.sum_leading_cyclic_word_eq_descFactorial_smul_sum`: each noncrossing
-  pairing is the step pairing of `(Fintype.card α).descFactorial (m + 1)` leading cyclic words,
-  so sums over leading words reduce to sums over noncrossing pairings.
+* {forward}`TauCeti.TreeWalk.sum_leading_cyclic_word_eq_descFactorial_smul_sum`: each noncrossing
+  pairing is the step pairing of $`\operatorname{descFactorial}(\operatorname{card}(\alpha), m + 1)`
+  leading cyclic words, so sums over leading words reduce to sums over noncrossing pairings.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, Lemma 2.1.6.
 -/
 
@@ -56,8 +63,8 @@ namespace TauCeti.TreeWalk.ClosedTreeWalk
 
 variable {k : ℕ}
 
-/-- Partition the `2 * k` steps of a closed tree walk into the two-element fibers of the unordered
-edge map `a ↦ s(w a, w (a + 1))`. -/
+/-- Partition the $`2 \cdot k` steps of a closed tree walk into the two-element fibers of the
+unordered edge map $`a \mapsto s(w a, w (a + 1))`. -/
 def toNoncrossingPairing (w : ClosedTreeWalk k) :
     {P : NoncrossingPartition (univ : Finset (Fin (2 * k))) // P.val.IsPairing} :=
   let r : Setoid (Fin (2 * k)) := Setoid.ker fun a : Fin (2 * k) ↦ s(w.val a, w.val ((a : ℕ) + 1))
@@ -79,8 +86,8 @@ def toNoncrossingPairing (w : ClosedTreeWalk k) :
     simp [P, r, Finpartition.mem_part_ofSetoid_iff_rel, eq_comm]
   ⟨⟨P, hnc⟩, hpair⟩
 
-/-- Two steps belong to the same block of `w.toNoncrossingPairing` precisely when they traverse the
-same unordered edge. -/
+/-- Two steps belong to the same block of {lean}`w.toNoncrossingPairing` precisely when they
+traverse the same unordered edge. -/
 @[simp]
 theorem mem_part_toNoncrossingPairing (w : ClosedTreeWalk k) (a b : Fin (2 * k)) :
     b ∈ w.toNoncrossingPairing.val.val.part a ↔
@@ -88,46 +95,47 @@ theorem mem_part_toNoncrossingPairing (w : ClosedTreeWalk k) (a b : Fin (2 * k))
   simp only [toNoncrossingPairing, Finpartition.mem_part_ofSetoid_iff_rel]
   exact eq_comm
 
-/-- Each block of `w.toNoncrossingPairing` is the unordered-edge fiber of its representative. -/
+/-- Each block of {lean}`w.toNoncrossingPairing` is the unordered-edge fiber of its representative.
+-/
 theorem part_toNoncrossingPairing (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
     w.toNoncrossingPairing.val.val.part a =
       {b : Fin (2 * k) | s(w.val b, w.val ((b : ℕ) + 1)) = s(w.val a, w.val ((a : ℕ) + 1))} := by
   ext b
   simp
 
-/-- The planar matching of `Fin (2 * k)` sending each step of a closed tree walk to the unique
+/-- The planar matching of {lean}`Fin (2 * k)` sending each step of a closed tree walk to the unique
 other step traversing the same unordered edge. -/
 def toPlanarMatching (w : ClosedTreeWalk k) : PlanarMatching (2 * k) :=
   PerfectMatching.noncrossingPairingEquiv.symm w.toNoncrossingPairing
 
-/-- `w.toPlanarMatching` is the planar matching corresponding to `w.toNoncrossingPairing` under
-`PerfectMatching.noncrossingPairingEquiv`. -/
+/-- {lean}`w.toPlanarMatching` is the planar matching corresponding to
+{lean}`w.toNoncrossingPairing` under {name}`PerfectMatching.noncrossingPairingEquiv`. -/
 theorem toPlanarMatching_def (w : ClosedTreeWalk k) :
     w.toPlanarMatching = PerfectMatching.noncrossingPairingEquiv.symm w.toNoncrossingPairing :=
   (rfl)
 
-/-- Applying `PerfectMatching.noncrossingPairingEquiv` to `w.toPlanarMatching` recovers
-`w.toNoncrossingPairing`. -/
+/-- Applying {name}`PerfectMatching.noncrossingPairingEquiv` to {lean}`w.toPlanarMatching` recovers
+{lean}`w.toNoncrossingPairing`. -/
 @[simp]
 theorem perfectMatching_noncrossingPairingEquiv_toPlanarMatching (w : ClosedTreeWalk k) :
     PerfectMatching.noncrossingPairingEquiv w.toPlanarMatching = w.toNoncrossingPairing :=
   PerfectMatching.noncrossingPairingEquiv.apply_symm_apply w.toNoncrossingPairing
 
-/-- The partner of step `a` in `w.toPlanarMatching` is characterized as the unique step `b ≠ a`
-traversing the same unordered edge. -/
+/-- The partner of step {lean}`a` in {lean}`w.toPlanarMatching` is characterized as the unique step
+$`b \ne a` traversing the same unordered edge. -/
 theorem toPlanarMatching_apply_eq_iff (w : ClosedTreeWalk k) (a b : Fin (2 * k)) :
     w.toPlanarMatching.val.val a = b ↔
       b ≠ a ∧ s(w.val b, w.val ((b : ℕ) + 1)) = s(w.val a, w.val ((a : ℕ) + 1)) := by
   rw [toPlanarMatching_def, PerfectMatching.noncrossingPairingEquiv_symm_apply_val,
     Finpartition.IsPairing.toPerfectMatching_apply_eq_iff, mem_part_toNoncrossingPairing, and_comm]
 
-/-- Every step and its partner in `w.toPlanarMatching` traverse the same unordered edge. -/
+/-- Every step and its partner in {lean}`w.toPlanarMatching` traverse the same unordered edge. -/
 theorem sym2_toPlanarMatching_apply (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
     s(w.val (w.toPlanarMatching.val.val a), w.val ((w.toPlanarMatching.val.val a : ℕ) + 1)) =
       s(w.val a, w.val ((a : ℕ) + 1)) :=
   ((w.toPlanarMatching_apply_eq_iff a _).mp rfl).2
 
-/-- The partner step in `w.toPlanarMatching` starts at the endpoint of step `a`. -/
+/-- The partner step in {lean}`w.toPlanarMatching` starts at the endpoint of step {lean}`a`. -/
 @[simp]
 theorem val_toPlanarMatching_apply (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
     w.val (w.toPlanarMatching.val.val a) = w.val ((a : ℕ) + 1) := by
@@ -135,7 +143,7 @@ theorem val_toPlanarMatching_apply (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
   exact (w.property.1.eq_and_eq_of_ne_of_sym2_eq (w.toPlanarMatching.val.val a).isLt a.isLt
     (Fin.val_ne_of_ne hne) heq).1
 
-/-- The partner step in `w.toPlanarMatching` ends at the starting vertex of step `a`. -/
+/-- The partner step in {lean}`w.toPlanarMatching` ends at the starting vertex of step {lean}`a`. -/
 @[simp]
 theorem val_toPlanarMatching_apply_add_one (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
     w.val ((w.toPlanarMatching.val.val a : ℕ) + 1) = w.val a := by
@@ -143,7 +151,8 @@ theorem val_toPlanarMatching_apply_add_one (w : ClosedTreeWalk k) (a : Fin (2 * 
   exact (w.property.1.eq_and_eq_of_ne_of_sym2_eq (w.toPlanarMatching.val.val a).isLt a.isLt
     (Fin.val_ne_of_ne hne) heq).2
 
-/-- An arc of `w.toPlanarMatching` opens at step `a` precisely when step `a` is an up step of `w`.
+/-- An arc of {lean}`w.toPlanarMatching` opens at step {lean}`a` precisely when step {lean}`a` is an
+up step of {lean}`w`.
 -/
 theorem lt_toPlanarMatching_apply_iff (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
     a < w.toPlanarMatching.val.val a ↔ w.val ((a : ℕ) + 1) = (a : ℕ) + 1 := by
@@ -161,8 +170,8 @@ theorem lt_toPlanarMatching_apply_iff (w : ClosedTreeWalk k) (a : Fin (2 * k)) :
       omega
     · exact hgt
 
-/-- The Dyck word of `w.toPlanarMatching` agrees with the Dyck word of `w` under
-`closedTreeWalkEquiv`. -/
+/-- The Dyck word of {lean}`w.toPlanarMatching` agrees with the Dyck word of {lean}`w` under
+{name}`closedTreeWalkEquiv`. -/
 @[simp]
 theorem toDyckWord_toPlanarMatching (w : ClosedTreeWalk k) :
     w.toPlanarMatching.toDyckWord = (closedTreeWalkEquiv k w).val := by
@@ -178,7 +187,8 @@ theorem toDyckWord_toPlanarMatching (w : ClosedTreeWalk k) :
         h ((w.lt_toPlanarMatching_apply_iff a).mpr (upSteps_eq_true_iff.mp ht).2)
     simpa [hup] using (not_lt.mp h).lt_of_ne (w.toPlanarMatching.val.apply_ne a)
 
-/-- Under `PlanarMatching.dyckWordEquiv`, `w.toPlanarMatching` maps to `closedTreeWalkEquiv k w`.
+/-- Under {name}`PlanarMatching.dyckWordEquiv`, {lean}`w.toPlanarMatching` maps to
+{lean}`closedTreeWalkEquiv k w`.
 -/
 @[simp]
 theorem dyckWordEquiv_toPlanarMatching (w : ClosedTreeWalk k) :
@@ -186,8 +196,9 @@ theorem dyckWordEquiv_toPlanarMatching (w : ClosedTreeWalk k) :
   ext1
   simp
 
-/-- Closed tree walks of length `2 * k` are in bijection with planar matchings of `2 * k` points:
-forward by matching equal-edge steps, backward by taking the tree walk of the matching's Dyck word.
+/-- Closed tree walks of length $`2 \cdot k` are in bijection with planar matchings of $`2 \cdot k`
+points: forward by matching equal-edge steps, backward by taking the tree walk of the matching's
+Dyck word.
 -/
 def planarMatchingEquiv (k : ℕ) : ClosedTreeWalk k ≃ PlanarMatching (2 * k) where
   toFun := toPlanarMatching
@@ -201,26 +212,26 @@ def planarMatchingEquiv (k : ℕ) : ClosedTreeWalk k ≃ PlanarMatching (2 * k) 
   right_inv x := PlanarMatching.toDyckWord_injective <| by
     rw [toDyckWord_toPlanarMatching, Equiv.apply_symm_apply]
 
-/-- The forward map of `planarMatchingEquiv` is `toPlanarMatching`. -/
+/-- The forward map of {name}`planarMatchingEquiv` is {name}`toPlanarMatching`. -/
 @[simp]
 theorem planarMatchingEquiv_apply (k : ℕ) (w : ClosedTreeWalk k) :
     planarMatchingEquiv k w = w.toPlanarMatching :=
   (rfl)
 
-/-- The inverse of `planarMatchingEquiv` reconstructs the closed tree walk from the Dyck word of
-the planar matching. -/
+/-- The inverse of {name}`planarMatchingEquiv` reconstructs the closed tree walk from the Dyck word
+of the planar matching. -/
 theorem planarMatchingEquiv_symm_apply (k : ℕ) (x : PlanarMatching (2 * k)) :
     (planarMatchingEquiv k).symm x =
       (closedTreeWalkEquiv k).symm ⟨x.toDyckWord, x.semilength_toDyckWord⟩ :=
   (rfl)
 
-/-- The planar matching of the closed tree walk reconstructed from `x` is `x`. -/
+/-- The planar matching of the closed tree walk reconstructed from {lean}`x` is {lean}`x`. -/
 @[simp]
 theorem toPlanarMatching_planarMatchingEquiv_symm_apply (k : ℕ) (x : PlanarMatching (2 * k)) :
     ((planarMatchingEquiv k).symm x).toPlanarMatching = x :=
   (planarMatchingEquiv k).apply_symm_apply x
 
-/-- Reconstructing a closed tree walk from `w.toPlanarMatching` recovers `w`. -/
+/-- Reconstructing a closed tree walk from {lean}`w.toPlanarMatching` recovers {lean}`w`. -/
 @[simp]
 theorem planarMatchingEquiv_symm_toPlanarMatching (w : ClosedTreeWalk k) :
     (planarMatchingEquiv k).symm w.toPlanarMatching = w :=
@@ -236,49 +247,49 @@ theorem toPlanarMatching_inj {w₁ w₂ : ClosedTreeWalk k} :
     w₁.toPlanarMatching = w₂.toPlanarMatching ↔ w₁ = w₂ :=
   toPlanarMatching_injective.eq_iff
 
-/-- `planarMatchingEquiv k` factors through Dyck words as the composition of
-`closedTreeWalkEquiv k` with `(PlanarMatching.dyckWordEquiv k).symm`. -/
+/-- {lean}`planarMatchingEquiv k` factors through Dyck words as the composition of
+{lean}`closedTreeWalkEquiv k` with {lean}`(PlanarMatching.dyckWordEquiv k).symm`. -/
 theorem planarMatchingEquiv_eq_trans (k : ℕ) :
     planarMatchingEquiv k =
       (closedTreeWalkEquiv k).trans (PlanarMatching.dyckWordEquiv k).symm :=
   Equiv.ext fun _ ↦ (PlanarMatching.dyckWordEquiv k).injective (by simp)
 
-/-- Closed tree walks of length `2 * k` are in bijection with noncrossing pair partitions of
-`Fin (2 * k)`, sending each walk to its partition into two-element unordered-edge fibers. -/
+/-- Closed tree walks of length $`2 \cdot k` are in bijection with noncrossing pair partitions of
+{lean}`Fin (2 * k)`, sending each walk to its partition into two-element unordered-edge fibers. -/
 def noncrossingPairingEquiv (k : ℕ) :
     ClosedTreeWalk k ≃
       {P : NoncrossingPartition (univ : Finset (Fin (2 * k))) // P.val.IsPairing} :=
   (planarMatchingEquiv k).trans PerfectMatching.noncrossingPairingEquiv
 
-/-- `noncrossingPairingEquiv k` is the composition of `planarMatchingEquiv k` with
-`PerfectMatching.noncrossingPairingEquiv`. -/
+/-- {lean}`noncrossingPairingEquiv k` is the composition of {lean}`planarMatchingEquiv k` with
+{name}`PerfectMatching.noncrossingPairingEquiv`. -/
 theorem noncrossingPairingEquiv_def (k : ℕ) :
     noncrossingPairingEquiv k =
       (planarMatchingEquiv k).trans PerfectMatching.noncrossingPairingEquiv :=
   (rfl)
 
-/-- The forward map of `noncrossingPairingEquiv` is `toNoncrossingPairing`. -/
+/-- The forward map of {name}`noncrossingPairingEquiv` is {name}`toNoncrossingPairing`. -/
 @[simp]
 theorem noncrossingPairingEquiv_apply (k : ℕ) (w : ClosedTreeWalk k) :
     noncrossingPairingEquiv k w = w.toNoncrossingPairing := by
   simp [noncrossingPairingEquiv_def]
 
-/-- The inverse of `noncrossingPairingEquiv` maps a noncrossing pairing to the closed tree walk of
-its planar matching. -/
+/-- The inverse of {name}`noncrossingPairingEquiv` maps a noncrossing pairing to the closed tree
+walk of its planar matching. -/
 theorem noncrossingPairingEquiv_symm_apply (k : ℕ)
     (P : {P : NoncrossingPartition (univ : Finset (Fin (2 * k))) // P.val.IsPairing}) :
     (noncrossingPairingEquiv k).symm P =
       (planarMatchingEquiv k).symm (PerfectMatching.noncrossingPairingEquiv.symm P) :=
   (rfl)
 
-/-- The noncrossing pairing of the closed tree walk reconstructed from `P` is `P`. -/
+/-- The noncrossing pairing of the closed tree walk reconstructed from {lean}`P` is {lean}`P`. -/
 @[simp]
 theorem toNoncrossingPairing_noncrossingPairingEquiv_symm_apply (k : ℕ)
     (P : {P : NoncrossingPartition (univ : Finset (Fin (2 * k))) // P.val.IsPairing}) :
     ((noncrossingPairingEquiv k).symm P).toNoncrossingPairing = P := by
   rw [← noncrossingPairingEquiv_apply, Equiv.apply_symm_apply]
 
-/-- Reconstructing a closed tree walk from `w.toNoncrossingPairing` recovers `w`. -/
+/-- Reconstructing a closed tree walk from {lean}`w.toNoncrossingPairing` recovers {lean}`w`. -/
 @[simp]
 theorem noncrossingPairingEquiv_symm_toNoncrossingPairing (w : ClosedTreeWalk k) :
     (noncrossingPairingEquiv k).symm w.toNoncrossingPairing = w := by
@@ -300,7 +311,7 @@ namespace TauCeti.TreeWalk
 
 variable {α : Type*} [DecidableEq α] {m : ℕ}
 
-/-- The unordered-edge fibers of a closed path of length `2 * m` are the blocks of the step
+/-- The unordered-edge fibers of a closed path of length $`2 \cdot m` are the blocks of the step
 pairing of its canonical tree walk. -/
 private theorem mem_part_toNoncrossingPairing_canonicalWalk (v : Fin (2 * m + 1) → α)
     (hv : IsTreeWalk m (canonicalWalk v)) (a b : Fin (2 * m)) :
@@ -310,12 +321,12 @@ private theorem mem_part_toNoncrossingPairing_canonicalWalk (v : Fin (2 * m + 1)
     ← Fin.val_castSucc b, ← Fin.val_castSucc a]
   simp only [Sym2.eq_iff, canonicalTreeWalk_val, canonicalWalk_eq_iff]
 
-/-- **Sums over leading cyclic words by step pairings.** In a leading cyclic word `w` of length
-`2 * m` (`m ≠ 0`) on a finite vertex type `α`, the steps traversing each unordered edge form the
-blocks of a noncrossing pairing of `Fin (2 * m)`, and each noncrossing pairing arises from
-`(card α).descFactorial (m + 1)` leading cyclic words. Hence a sum over the leading cyclic words of
-a quantity that depends only on this pairing is that many times the sum over the noncrossing
-pairings. -/
+/-- *Sums over leading cyclic words by step pairings.* In a leading cyclic word $`w` of length
+$`2 \cdot m` ($`m \ne 0`) on a finite vertex type {lean}`α`, the steps traversing each unordered
+edge form the blocks of a noncrossing pairing of {lean}`Fin (2 * m)`, and each noncrossing pairing
+arises from {forward_lean}`(card α).descFactorial (m + 1)` leading cyclic words. Hence a sum over
+the leading cyclic words of a quantity that depends only on this pairing is that many times the sum
+over the noncrossing pairings. -/
 theorem sum_leading_cyclic_word_eq_descFactorial_smul_sum [Fintype α] [NeZero m]
     {M : Type*} [AddCommMonoid M] (F : (Fin (2 * m) → α) → M)
     (g : {P : NoncrossingPartition (univ : Finset (Fin (2 * m))) // P.val.IsPairing} → M)

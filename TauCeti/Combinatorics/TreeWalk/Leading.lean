@@ -10,45 +10,54 @@ public import TauCeti.Combinatorics.TreeWalk.Canonical
 public import TauCeti.Combinatorics.TreeWalk.Relabeling
 public import TauCeti.Combinatorics.TraceWord.Counting
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading trace words as canonical tree walks
 
-A cyclic word of length `2 * m` with no singleton unordered edge and `m + 1` vertices is a
-leading word in the Wigner moment expansion. Extending it to a path by `cyclicPath` and labeling
-each vertex by its first visit turns it into a closed tree walk, and conversely every closed walk
-whose canonicalization is a tree walk has this vertex and edge structure.
+A cyclic word of length $`2 \cdot m` with no singleton unordered edge and $`m + 1` vertices is a
+leading word in the Wigner moment expansion. Extending it to a path by
+{forward (full := TauCeti.TreeWalk.cyclicPath)}`cyclicPath` and labeling each vertex by its first
+visit turns it into a closed tree walk, and conversely every closed walk whose canonicalization is a
+tree walk has this vertex and edge structure.
 
-Combining the `catalan m` count of `ClosedTreeWalk m` with `card_canonicalWalk_eq` counts the
-leading paths and, for `m ≠ 0`, the leading cyclic words on a finite vertex set `α` as
-`catalan m * (Fintype.card α).descFactorial (m + 1)`. Moreover, every unordered edge of a leading
-cyclic word is traversed once in each direction, so its `2 * m` directed steps are distinct.
+Combining the {forward_lean}`catalan m` count of
+{forward_lean (ns := TauCeti.TreeWalk)}`ClosedTreeWalk m` with
+{name (full := TauCeti.TreeWalk.card_canonicalWalk_eq)}`card_canonicalWalk_eq` counts the leading
+paths and, for $`m \ne 0`, the leading cyclic words on a finite vertex set $`\alpha` as
+$`\operatorname{catalan}(m) \cdot \operatorname{descFactorial}(\operatorname{card}(\alpha), m + 1)`.
+Moreover, every unordered edge of a leading cyclic word is traversed once in each direction, so its
+$`2 \cdot m` directed steps are distinct.
 
 ## Main definitions
 
-* `TauCeti.TreeWalk.cyclicPath`: view a cyclic word as a closed path by repeating its initial
-  vertex at the endpoint.
-* `TauCeti.TreeWalk.leadingCyclicWordEquiv`: equivalence between leading cyclic words of positive
-  length `2 * m` and closed paths of length `2 * m` whose canonicalization is a tree walk.
+* {forward}`TauCeti.TreeWalk.cyclicPath`: view a cyclic word as a closed path by repeating its
+  initial vertex at the endpoint.
+* {forward}`TauCeti.TreeWalk.leadingCyclicWordEquiv`: equivalence between leading cyclic words of
+  positive length $`2 \cdot m` and closed paths of length $`2 \cdot m` whose canonicalization is a
+  tree walk.
 
 ## Main results
 
-* `TauCeti.TreeWalk.canonicalWalk_closedTreeWalk`: every closed tree walk is fixed by
-  `canonicalWalk`.
-* `TauCeti.TreeWalk.isTreeWalk_canonicalWalk_iff` and
-  `TauCeti.TreeWalk.isTreeWalk_canonicalWalk_cyclic_iff`: necessary and sufficient characterizations
-  of paths and cyclic words that canonicalize to tree walks.
-* `TauCeti.TreeWalk.card_leading_cyclic_word` and
-  `TauCeti.TreeWalk.card_filter_leading_cyclic_word`: leading cyclic words of positive length
-  `2 * m` have cardinality `catalan m * (Fintype.card α).descFactorial (m + 1)`.
-* `TauCeti.TreeWalk.eq_and_eq_of_no_singleton_edge_of_card_image_eq_of_ne_of_sym2_eq` and
-  `TauCeti.TreeWalk.prodMk_finRotate_injective_of_no_singleton_edge_of_card_image_eq`:
-  opposite-direction edge pairing and injectivity of the `2 * m` directed steps of a leading cyclic
-  word.
+* {forward}`TauCeti.TreeWalk.canonicalWalk_closedTreeWalk`: every closed tree walk is fixed by
+  {name (full := TauCeti.TreeWalk.canonicalWalk)}`canonicalWalk`.
+* {forward}`TauCeti.TreeWalk.isTreeWalk_canonicalWalk_iff` and
+  {forward}`TauCeti.TreeWalk.isTreeWalk_canonicalWalk_cyclic_iff`: necessary and sufficient
+  characterizations of paths and cyclic words that canonicalize to tree walks.
+* {forward}`TauCeti.TreeWalk.card_leading_cyclic_word` and
+  {forward}`TauCeti.TreeWalk.card_filter_leading_cyclic_word`: leading cyclic words of positive
+  length $`2 \cdot m` have cardinality
+  $`\operatorname{catalan}(m) \cdot \operatorname{descFactorial}(\operatorname{card}(\alpha), m + 1)`.
+* {forward}`TauCeti.TreeWalk.eq_and_eq_of_no_singleton_edge_of_card_image_eq_of_ne_of_sym2_eq` and
+  {forward}`TauCeti.TreeWalk.prodMk_finRotate_injective_of_no_singleton_edge_of_card_image_eq`:
+  opposite-direction edge pairing and injectivity of the $`2 \cdot m` directed steps of a leading
+  cyclic word.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, Lemma 2.1.6.
 -/
 
@@ -108,7 +117,7 @@ theorem comp_cyclicPath {β : Type*} {k : ℕ} [NeZero k] (f : α → β) (w : F
   · rintro rfl
     rfl
 
-/-- Extending the prefix of a closed path by `cyclicPath` recovers the original path. -/
+/-- Extending the prefix of a closed path by {name}`cyclicPath` recovers the original path. -/
 theorem cyclicPath_castSucc_eq {k : ℕ} [NeZero k] {v : Fin (k + 1) → α}
     (hclosed : v (Fin.last k) = v 0) :
     cyclicPath (fun t : Fin k ↦ v t.castSucc) = v := by
@@ -161,14 +170,15 @@ theorem canonicalWalk_closedTreeWalk (c : ClosedTreeWalk m) :
     exact heq.trans (le_antisymm hr_le hj_le)
   · rw [canonicalWalk_eq_zero p (by omega), c.property.2 i (by omega)]
 
-/-- The restriction of `c : ClosedTreeWalk m` to `Fin (2 * m + 1)` visits `m + 1` vertices. -/
+/-- The restriction of {lean}`c : ClosedTreeWalk m` to {lean}`Fin (2 * m + 1)` visits $`m + 1`
+vertices. -/
 @[simp]
 theorem card_image_closedTreeWalk (c : ClosedTreeWalk m) :
     #(univ.image fun i : Fin (2 * m + 1) ↦ c.val i) = m + 1 := by
   rw [← card_fixed_canonicalWalk, canonicalWalk_closedTreeWalk]
   exact c.property.1.card_vertices
 
-/-- A closed path with `m + 1` vertices and each unordered edge traversed twice becomes a tree
+/-- A closed path with $`m + 1` vertices and each unordered edge traversed twice becomes a tree
 walk after first-visit relabeling. No order on the original vertex type is needed. -/
 theorem isTreeWalk_canonicalWalk (w : Fin (2 * m + 1) → α)
     (hclosed : w (Fin.last (2 * m)) = w 0)
@@ -184,8 +194,8 @@ theorem isTreeWalk_canonicalWalk (w : Fin (2 * m + 1) → α)
   card_vertices := (card_fixed_canonicalWalk w).trans hv
   card_edge i hi := (card_filter_range_sym2_canonicalWalk_eq w ⟨i, hi⟩).trans (he ⟨i, hi⟩)
 
-/-- A finite path canonicalizes to a tree walk of semilength `m` if and only if it is closed,
-visits `m + 1` vertices, and traverses every unordered edge twice. -/
+/-- A finite path canonicalizes to a tree walk of semilength {lean}`m` if and only if it is closed,
+visits $`m + 1` vertices, and traverses every unordered edge twice. -/
 theorem isTreeWalk_canonicalWalk_iff (w : Fin (2 * m + 1) → α) :
     IsTreeWalk m (canonicalWalk w) ↔
       w (Fin.last (2 * m)) = w 0 ∧
@@ -209,8 +219,8 @@ theorem isTreeWalk_canonicalWalk_cyclic [NeZero m] (w : Fin (2 * m) → α)
   isTreeWalk_canonicalWalk (cyclicPath w) (by simp) (by simpa using hv)
     (card_edge_fiber_cyclicPath w h hv)
 
-/-- A cyclic word of positive length `2 * m` canonicalizes to a tree walk if and only if it has no
-singleton unordered edge and visits `m + 1` vertices. -/
+/-- A cyclic word of positive length $`2 \cdot m` canonicalizes to a tree walk if and only if it has
+no singleton unordered edge and visits $`m + 1` vertices. -/
 theorem isTreeWalk_canonicalWalk_cyclic_iff [NeZero m] (w : Fin (2 * m) → α) :
     IsTreeWalk m (canonicalWalk (cyclicPath w)) ↔
       (∀ i, ∃ j ≠ i, s(w j, w (finRotate (2 * m) j)) = s(w i, w (finRotate (2 * m) i))) ∧
@@ -253,8 +263,9 @@ theorem card_fiber_canonicalTreeWalk [Finite α] (c : ClosedTreeWalk m) :
       right_inv := fun _ ↦ Subtype.ext rfl }
   rw [Nat.card_congr e, card_canonicalWalk_eq, card_image_closedTreeWalk]
 
-/-- On a finite vertex set `α`, there are `catalan m * (Nat.card α).descFactorial (m + 1)` paths of
-length `2 * m` whose first-visit canonicalization is a tree walk. -/
+/-- On a finite vertex set {lean}`α`, there are
+{lean}`catalan m * (Nat.card α).descFactorial (m + 1)` paths of length $`2 \cdot m` whose
+first-visit canonicalization is a tree walk. -/
 theorem card_isTreeWalk_canonicalWalk [Finite α] (m : ℕ) :
     Nat.card {v : Fin (2 * m + 1) → α // IsTreeWalk m (canonicalWalk v)} =
       catalan m * (Nat.card α).descFactorial (m + 1) := by
@@ -262,8 +273,8 @@ theorem card_isTreeWalk_canonicalWalk [Finite α] (m : ℕ) :
     Nat.card_sigma]
   simp [card_fiber_canonicalTreeWalk, ← Nat.card_eq_fintype_card, card_closedTreeWalk]
 
-/-- Leading cyclic words of positive length `2 * m` are in bijection with closed paths of length
-`2 * m` whose canonicalization is a tree walk. -/
+/-- Leading cyclic words of positive length $`2 \cdot m` are in bijection with closed paths of
+length $`2 \cdot m` whose canonicalization is a tree walk. -/
 def leadingCyclicWordEquiv [NeZero m] :
     {w : Fin (2 * m) → α //
       (∀ t, ∃ s ≠ t, s(w s, w (finRotate (2 * m) s)) = s(w t, w (finRotate (2 * m) t))) ∧
@@ -279,7 +290,8 @@ def leadingCyclicWordEquiv [NeZero m] :
   right_inv v := Subtype.ext <|
     cyclicPath_castSucc_eq ((isTreeWalk_canonicalWalk_iff v.val).mp v.property).1
 
-/-- The forward map of `leadingCyclicWordEquiv` extends the cyclic word by `cyclicPath`. -/
+/-- The forward map of {name}`leadingCyclicWordEquiv` extends the cyclic word by {name}`cyclicPath`.
+-/
 @[simp]
 theorem leadingCyclicWordEquiv_apply_coe [NeZero m]
     (w : {w : Fin (2 * m) → α //
@@ -288,16 +300,16 @@ theorem leadingCyclicWordEquiv_apply_coe [NeZero m]
     (leadingCyclicWordEquiv w).val = cyclicPath w.val :=
   (rfl)
 
-/-- The inverse of `leadingCyclicWordEquiv` drops the terminal vertex of the closed path. -/
+/-- The inverse of {name}`leadingCyclicWordEquiv` drops the terminal vertex of the closed path. -/
 @[simp]
 theorem leadingCyclicWordEquiv_symm_apply_coe [NeZero m]
     (v : {v : Fin (2 * m + 1) → α // IsTreeWalk m (canonicalWalk v)}) :
     (leadingCyclicWordEquiv.symm v).val = fun t : Fin (2 * m) ↦ v.val t.castSucc :=
   (rfl)
 
-/-- On a finite vertex set `α` and for `m ≠ 0`, there are
-`catalan m * (Nat.card α).descFactorial (m + 1)` singleton-free cyclic words of length `2 * m`
-visiting `m + 1` vertices. -/
+/-- On a finite vertex set {lean}`α` and for $`m \ne 0`, there are
+{lean}`catalan m * (Nat.card α).descFactorial (m + 1)` singleton-free cyclic words of length
+$`2 \cdot m` visiting $`m + 1` vertices. -/
 theorem card_leading_cyclic_word [Finite α] [NeZero m] :
     Nat.card {w : Fin (2 * m) → α //
       (∀ t, ∃ s ≠ t, s(w s, w (finRotate (2 * m) s)) = s(w t, w (finRotate (2 * m) t))) ∧
@@ -305,9 +317,9 @@ theorem card_leading_cyclic_word [Finite α] [NeZero m] :
       catalan m * (Nat.card α).descFactorial (m + 1) := by
   rw [Nat.card_congr leadingCyclicWordEquiv, card_isTreeWalk_canonicalWalk]
 
-/-- In `Finset` filter form, for `m ≠ 0` there are
-`catalan m * (Fintype.card α).descFactorial (m + 1)` singleton-free cyclic words of length `2 * m`
-visiting `m + 1` vertices. -/
+/-- In {name}`Finset` filter form, for $`m \ne 0` there are
+{lean}`catalan m * (Fintype.card α).descFactorial (m + 1)` singleton-free cyclic words of length
+$`2 \cdot m` visiting $`m + 1` vertices. -/
 theorem card_filter_leading_cyclic_word [Fintype α] (hm : m ≠ 0) :
     #{w : Fin (2 * m) → α |
       (∀ t, ∃ s ≠ t, s(w s, w (finRotate (2 * m) s)) = s(w t, w (finRotate (2 * m) t))) ∧
@@ -334,8 +346,8 @@ theorem eq_and_eq_of_no_singleton_edge_of_card_image_eq_of_ne_of_sym2_eq {w : Fi
   exact ⟨by simpa using (canonicalWalk_eq_iff (cyclicPath w) s.castSucc t.succ).mp h1,
     by simpa using (canonicalWalk_eq_iff (cyclicPath w) s.succ t.castSucc).mp h2⟩
 
-/-- All `2 * m` directed steps `(w t, w (finRotate (2 * m) t))` of a leading cyclic word are
-distinct. -/
+/-- All $`2 \cdot m` directed steps $`(w(t), w(\operatorname{finRotate}(2 \cdot m, t)))` of a
+leading cyclic word are distinct. -/
 theorem prodMk_finRotate_injective_of_no_singleton_edge_of_card_image_eq {w : Fin (2 * m) → α}
     (h : ∀ t, ∃ s ≠ t, s(w s, w (finRotate (2 * m) s)) = s(w t, w (finRotate (2 * m) t)))
     (hv : #(univ.image w) = m + 1) :

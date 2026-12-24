@@ -9,19 +9,23 @@ public import TauCeti.Computability.Enumeration.Stage
 public import TauCeti.Computability.Approximation.Modulus
 public import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Order.Filter.IndicatorFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of finite-stage enumerations
 
-Under monotone stages, the finite stages `A s` of an enumeration approximate its limit in the sense
-of limit approximations: any function restricted to the stages converges pointwise to the same
+Under monotone stages, the finite stages $`A(s)` of an enumeration approximate its limit in the
+sense of limit approximations: any function restricted to the stages converges pointwise to the same
 function restricted to the limit. In particular the set-oracle answers of the stages converge to
-those of the limit set (`TauCeti.Oracle.Single.Code.converges_setAnswers_stageLimit`).
+those of the limit set
+({name (scope := "TauCeti.Computability.SingleOracle.Limit")}`TauCeti.Oracle.Single.Code.converges_setAnswers_stageLimit`).
 
 ## Main results
 
-* `TauCeti.Enumeration.converges_indicator_stageLimit`: under monotone stages, the indicator
-  functions of the stages converge to that of the limit.
+* {forward}`TauCeti.Enumeration.converges_indicator_stageLimit`: under monotone stages, the
+  indicator functions of the stages converge to that of the limit.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace TauCeti
 namespace Enumeration
 
 /-- Under monotone stages, the indicator functions of the stages converge to the indicator function
-of the limit. This is Mathlib's `Monotone.indicator_eventuallyEq_iUnion` for the stages. -/
+of the limit. This is Mathlib's {name}`Monotone.indicator_eventuallyEq_iUnion` for the stages. -/
 theorem converges_indicator_stageLimit {M : Type*} [Zero M] {A : ℕ → Finset ℕ} (hA : Monotone A)
     (f : ℕ → M) : Converges (fun s => (A s : Set ℕ).indicator f) ((stageLimit A).indicator f) :=
   converges_iff_eventually.2 fun z => by

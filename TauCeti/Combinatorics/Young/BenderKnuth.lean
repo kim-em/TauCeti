@@ -7,55 +7,62 @@ module
 
 public import TauCeti.Combinatorics.Young.Diagram
 public import TauCeti.Combinatorics.Young.Kostka
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bender-Knuth involutions
 
-Fix a semistandard Young tableau `T` and a letter `v`.  The **Bender-Knuth involution** at `v`
-rewrites the `v`s and `(v + 1)`s of `T` so as to exchange how often the two letters occur, leaving
-every other letter untouched.  It is the combinatorial mechanism behind the symmetry of the Schur
-polynomials, and this file builds it.
+Fix a semistandard Young tableau $`T` and a letter $`v`. The *Bender-Knuth involution* at $`v`
+rewrites the $`v`s and $`(v + 1)`s of $`T` so as to exchange how often the two letters occur,
+leaving every other letter untouched. It is the combinatorial mechanism behind the symmetry of the
+Schur polynomials, and this file builds it.
 
-The construction here is *not* the usual row-by-row description ("the `v`s and `(v + 1)`s that are
-not vertically paired form, in each row, a block of `a` copies of `v` followed by `b` copies of
-`v + 1`; replace it by `b` copies of `v` and `a` copies of `v + 1`").  It is organized instead
-around a single counting function, `SemistandardYoungTableau.rowCountLt T i x`, the number of
-entries smaller than `x` in row `i`.  Rows increase weakly, so the entries of row `i` smaller than
-`x` occupy exactly the columns below `rowCountLt T i x`, and this one function records the whole
-row.  Writing `a i = rowCountLt T i v`, `n i = rowCountLt T i (v + 1)` and
-`b i = rowCountLt T i (v + 2)`, the letters `v` and `v + 1` of row `i` occupy the columns of
-`Finset.Ico (a i) (b i)`, split at `n i`.
+The construction here is _not_ the usual row-by-row description ("the $`v`s and $`(v + 1)`s that are
+not vertically paired form, in each row, a block of $`a` copies of $`v` followed by $`b` copies of
+$`v + 1`; replace it by $`b` copies of $`v` and $`a` copies of $`v + 1`"). It is organized instead
+around a single counting function, {forward_lean}`SemistandardYoungTableau.rowCountLt T i x`, the
+number of entries smaller than $`x` in row $`i`. Rows increase weakly, so the entries of row $`i`
+smaller than $`x` occupy exactly the columns below
+{forward_lean (ns := SemistandardYoungTableau.IsCut)}`rowCountLt T i x`, and this one function
+records the whole row. Writing $`a(i) = \operatorname{rowCountLt}(T, i, v)`,
+$`n(i) = \operatorname{rowCountLt}(T, i, v + 1)` and
+$`b(i) = \operatorname{rowCountLt}(T, i, v + 2)`, the letters $`v` and $`v + 1` of row $`i` occupy
+the columns of $`[a(i), b(i))`, split at $`n(i)`.
 
 A filling with the same entries outside those blocks is then the same thing as a choice of a new
-splitting point `cut i` in each row, and `SemistandardYoungTableau.recut` builds it.  Two
-inequalities per row beyond `a i ≤ cut i ≤ b i` are enough to make the result semistandard again —
-this is `SemistandardYoungTableau.IsCut`, a sufficient condition — and together they place `cut i`
-in the interval `[max (a i) (b (i + 1)), min (b i) (a (i - 1))]`, which contains `n i`.  The
-Bender-Knuth involution recuts each row at the reflection of `n i` in that interval, and being a
-reflection is what makes it an involution: the interval is unchanged by a recut, because its
-endpoints depend only on `a` and `b`, which a recut does not move.
+splitting point $`\operatorname{cut}(i)` in each row, and {forward}`SemistandardYoungTableau.recut`
+builds it. Two inequalities per row beyond $`a(i) \le \operatorname{cut}(i) \le b(i)` are enough to
+make the result semistandard again — this is {forward}`SemistandardYoungTableau.IsCut`, a sufficient
+condition — and together they place $`\operatorname{cut}(i)` in the interval
+$`[\max(a(i), b(i + 1)), \min(b(i), a(i - 1))]`, which contains $`n(i)`. The Bender-Knuth involution
+recuts each row at the reflection of $`n(i)` in that interval, and being a reflection is what makes
+it an involution: the interval is unchanged by a recut, because its endpoints depend only on $`a`
+and $`b`, which a recut does not move.
 
 ## Main definitions
 
-* `SemistandardYoungTableau.rowCountLt`: the number of entries smaller than a given letter in a
-  given row.
-* `SemistandardYoungTableau.IsCut`: the condition on a family of splitting points that makes the
-  recut filling semistandard.
-* `SemistandardYoungTableau.recut`: the tableau obtained by splitting the `v`/`(v + 1)` block of
-  each row at a prescribed column.
-* `SemistandardYoungTableau.benderKnuth`: the Bender-Knuth involution at a letter `v`.
+* {forward}`SemistandardYoungTableau.rowCountLt`: the number of entries smaller than a given letter
+  in a given row.
+* {forward}`SemistandardYoungTableau.IsCut`: the condition on a family of splitting points that
+  makes the recut filling semistandard.
+* {forward}`SemistandardYoungTableau.recut`: the tableau obtained by splitting the $`v`/$`(v + 1)`
+  block of each row at a prescribed column.
+* {forward}`SemistandardYoungTableau.benderKnuth`: the Bender-Knuth involution at a letter $`v`.
 
 ## Main results
 
-* `SemistandardYoungTableau.benderKnuth_benderKnuth`: the Bender-Knuth involution is an involution.
-* `SemistandardYoungTableau.content_benderKnuth`: it exchanges the multiplicities of `v` and
-  `v + 1` and fixes every other one.
+* {forward}`SemistandardYoungTableau.benderKnuth_benderKnuth`: the Bender-Knuth involution is an
+  involution.
+* {forward}`SemistandardYoungTableau.content_benderKnuth`: it exchanges the multiplicities of $`v`
+  and $`v + 1` and fixes every other one.
 
 ## References
 
-* E. A. Bender and D. E. Knuth, *Enumeration of plane partitions*, J. Combinatorial Theory **13**
+* E. A. Bender and D. E. Knuth, _Enumeration of plane partitions_, J. Combinatorial Theory *13*
   (1972), 40--54, where the involution originates.
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
 -/
 
 public section
@@ -66,15 +73,15 @@ variable {μ : YoungDiagram} {T : SemistandardYoungTableau μ} {v x : ℕ} {cut 
 
 /-! ### Counting the entries of a row -/
 
-/-- The number of entries smaller than `x` in row `i` of a tableau.  As rows increase weakly, these
-entries occupy exactly the columns below this number — the content of
-`SemistandardYoungTableau.lt_rowCountLt_iff` — so a single such counting function records the whole
-row. -/
+/-- The number of entries smaller than {lean}`x` in row {lean}`i` of a tableau. As rows increase
+weakly, these entries occupy exactly the columns below this number — the content of
+{forward}`SemistandardYoungTableau.lt_rowCountLt_iff` — so a single such counting function records
+the whole row. -/
 def rowCountLt (T : SemistandardYoungTableau μ) (i x : ℕ) : ℕ :=
   ((Finset.range (μ.rowLen i)).filter fun j => T i j < x).card
 
-/-- The entries of a row smaller than `x` occupy an initial segment of columns, of length
-`SemistandardYoungTableau.rowCountLt`. -/
+/-- The entries of a row smaller than {lean}`x` occupy an initial segment of columns, of length
+{name}`SemistandardYoungTableau.rowCountLt`. -/
 theorem filter_lt_eq_range (T : SemistandardYoungTableau μ) (i x : ℕ) :
     ((Finset.range (μ.rowLen i)).filter fun j => T i j < x) = Finset.range (rowCountLt T i x) := by
   have hdown : ∀ j' j : ℕ, j' ≤ j →
@@ -93,14 +100,14 @@ theorem filter_lt_eq_range (T : SemistandardYoungTableau μ) (i x : ℕ) :
     exact hdown k j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)) hj
   exact Finset.eq_of_subset_of_card_le hsub (le_of_eq (Finset.card_range _))
 
-/-- The columns of a row carrying an entry smaller than `x` are exactly those below
-`SemistandardYoungTableau.rowCountLt`. -/
+/-- The columns of a row carrying an entry smaller than {lean}`x` are exactly those below
+{name}`SemistandardYoungTableau.rowCountLt`. -/
 theorem lt_rowCountLt_iff (T : SemistandardYoungTableau μ) {i j x : ℕ} (hj : j < μ.rowLen i) :
     j < rowCountLt T i x ↔ T i j < x := by
   have h := Finset.ext_iff.mp (filter_lt_eq_range T i x) j
   simpa only [Finset.mem_filter, Finset.mem_range, hj, true_and] using h.symm
 
-/-- A row has at most as many entries smaller than `x` as it has cells. -/
+/-- A row has at most as many entries smaller than {lean}`x` as it has cells. -/
 theorem rowCountLt_le_rowLen (T : SemistandardYoungTableau μ) (i x : ℕ) :
     rowCountLt T i x ≤ μ.rowLen i := by
   simpa only [rowCountLt, Finset.card_range] using
@@ -113,9 +120,9 @@ theorem rowCountLt_mono (T : SemistandardYoungTableau μ) (i : ℕ) {x y : ℕ} 
   rw [Finset.mem_filter] at hj ⊢
   exact ⟨hj.1, lt_of_lt_of_le hj.2 hxy⟩
 
-/-- **The column inequality**, in the form everything below rests on: entries increase strictly
-down a column, so row `i + 1` has no more entries smaller than `x + 1` than row `i` has entries
-smaller than `x`. -/
+/-- *The column inequality*, in the form everything below rests on: entries increase strictly down a
+column, so row $`i + 1` has no more entries smaller than $`x + 1` than row {lean}`i` has entries
+smaller than {lean}`x`. -/
 theorem rowCountLt_succ_le (T : SemistandardYoungTableau μ) (i x : ℕ) :
     rowCountLt T (i + 1) (x + 1) ≤ rowCountLt T i x := by
   refine Finset.card_le_card fun j hj => ?_
@@ -124,8 +131,9 @@ theorem rowCountLt_succ_le (T : SemistandardYoungTableau μ) (i x : ℕ) :
   exact ⟨lt_of_lt_of_le hj.1 (μ.rowLen_anti i (i + 1) (Nat.le_succ i)),
     lt_of_lt_of_le (T.col_strict (Nat.lt_succ_self i) hcell) (Nat.lt_succ_iff.mp hj.2)⟩
 
-/-- A letter at least `i` in a row above row `k` lies in a column at least the number of letters
-at most `i` in row `k`: by column strictness, the letter below it is larger than `i`. -/
+/-- A letter at least {lean}`i` in a row above row {lean}`k` lies in a column at least the number of
+letters at most {lean}`i` in row {lean}`k`: by column strictness, the letter below it is larger than
+{lean}`i`. -/
 theorem rowCountLt_le_of_lt (T : SemistandardYoungTableau μ) {r k c i : ℕ} (hr : r < k)
     (hi : i ≤ T r c) : rowCountLt T k (i + 1) ≤ c := by
   refine not_lt.mp fun hlt => ?_
@@ -141,12 +149,12 @@ theorem rowCountLt_eq_zero_of_colLen_le (T : SemistandardYoungTableau μ) {i : �
 
 /-! ### The block of a letter and its successor -/
 
-/-- The cells of `T` carrying the letter `v` or the letter `v + 1`: the ones a Bender-Knuth
-involution at `v` may move. -/
+/-- The cells of {lean}`T` carrying the letter {lean}`v` or the letter $`v + 1`: the ones a
+Bender-Knuth involution at {lean}`v` may move. -/
 def InBlock (T : SemistandardYoungTableau μ) (v i j : ℕ) : Prop :=
   (i, j) ∈ μ ∧ v ≤ T i j ∧ T i j ≤ v + 1
 
-/-- A cell is in the block of `v` when it carries `v` or `v + 1`. -/
+/-- A cell is in the block of {lean}`v` when it carries {lean}`v` or $`v + 1`. -/
 theorem inBlock_def (T : SemistandardYoungTableau μ) (v i j : ℕ) :
     T.InBlock v i j ↔ (i, j) ∈ μ ∧ v ≤ T i j ∧ T i j ≤ v + 1 :=
   Iff.rfl
@@ -154,8 +162,8 @@ theorem inBlock_def (T : SemistandardYoungTableau μ) (v i j : ℕ) :
 instance (T : SemistandardYoungTableau μ) (v i j : ℕ) : Decidable (T.InBlock v i j) :=
   inferInstanceAs (Decidable ((i, j) ∈ μ ∧ v ≤ T i j ∧ T i j ≤ v + 1))
 
-/-- The block of a row is the interval of columns from `rowCountLt T i v` to
-`rowCountLt T i (v + 2)`. -/
+/-- The block of a row is the interval of columns from {lean}`rowCountLt T i v` to
+{lean}`rowCountLt T i (v + 2)`. -/
 theorem inBlock_iff (T : SemistandardYoungTableau μ) {i j : ℕ} (v : ℕ) :
     T.InBlock v i j ↔ (rowCountLt T i v ≤ j ∧ j < rowCountLt T i (v + 2)) := by
   by_cases hj : ((i, j) : ℕ × ℕ) ∈ μ
@@ -173,30 +181,30 @@ theorem not_inBlock_of_notMem {T : SemistandardYoungTableau μ} {v i j : ℕ}
 
 /-! ### Recutting a block -/
 
-/-- **The recut condition**: a family of splitting points, one per row, produces a semistandard
-filling — `SemistandardYoungTableau.recut` — as soon as each `cut i` lies inside the block of row
-`i` and no vertically adjacent pair of a `v` above a `v + 1` is broken.  The last two clauses say
-the latter: such a pair sits in the columns of
-`Finset.Ico (rowCountLt T i v) (rowCountLt T (i + 1) (v + 2))`, so its `v` keeps its letter when
-`cut i` is at least the right endpoint, and its `v + 1` keeps its letter when `cut (i + 1)` is at
-most the left one.
+/-- *The recut condition*: a family of splitting points, one per row, produces a semistandard
+filling — {forward}`SemistandardYoungTableau.recut` — as soon as each $`\operatorname{cut}(i)` lies
+inside the block of row $`i` and no vertically adjacent pair of a {lean}`v` above a $`v + 1` is
+broken. The last two clauses say the latter: such a pair sits in the columns of
+{forward_lean}`Finset.Ico (rowCountLt T i v) (rowCountLt T (i + 1) (v + 2))`, so its {lean}`v` keeps
+its letter when $`\operatorname{cut}(i)` is at least the right endpoint, and its $`v + 1` keeps its
+letter when $`\operatorname{cut}(i + 1)` is at most the left one.
 
 This is a sufficient condition, not a necessary one: a row whose block is empty carries no letter
-that a recut can move, so the recut filling ignores `cut i` there while the condition still pins it
-down.  Every family of splitting points used here — the tableau's own, and the reflected ones of
-`SemistandardYoungTableau.benderKnuth` — satisfies it. -/
+that a recut can move, so the recut filling ignores $`\operatorname{cut}(i)` there while the
+condition still pins it down. Every family of splitting points used here — the tableau's own, and
+the reflected ones of {forward}`SemistandardYoungTableau.benderKnuth` — satisfies it. -/
 structure IsCut (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ) : Prop where
   /-- The splitting point of a row is at least the start of its block. -/
   le_cut (i : ℕ) : rowCountLt T i v ≤ cut i
   /-- The splitting point of a row is at most the end of its block. -/
   cut_le (i : ℕ) : cut i ≤ rowCountLt T i (v + 2)
-  /-- The `v` of a vertically adjacent pair keeps its letter. -/
+  /-- The {lean}`v` of a vertically adjacent pair keeps its letter. -/
   succ_le_cut (i : ℕ) : rowCountLt T (i + 1) (v + 2) ≤ cut i
-  /-- The `v + 1` of a vertically adjacent pair keeps its letter. -/
+  /-- The $`v + 1` of a vertically adjacent pair keeps its letter. -/
   cut_succ_le (i : ℕ) : cut (i + 1) ≤ rowCountLt T i v
 
-/-- The filling obtained from `T` by splitting the `v`/`(v + 1)` block of each row at a prescribed
-column. -/
+/-- The filling obtained from {lean}`T` by splitting the {lean}`v`/$`(v + 1)` block of each row at a
+prescribed column. -/
 private def recutEntry (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ) (i j : ℕ) : ℕ :=
   if T.InBlock v i j then (if j < cut i then v else v + 1) else T i j
 
@@ -205,7 +213,8 @@ private theorem recutEntry_of_not_inBlock (T : SemistandardYoungTableau μ) (v :
     {i j : ℕ} (h : ¬ T.InBlock v i j) : recutEntry T v cut i j = T i j :=
   ite_eq_right h
 
-/-- Inside the block, a recut entry is `v` before the splitting point and `v + 1` after it. -/
+/-- Inside the block, a recut entry is {lean}`v` before the splitting point and $`v + 1` after it.
+-/
 private theorem recutEntry_of_inBlock (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ)
     {i j : ℕ} (h : T.InBlock v i j) :
     recutEntry T v cut i j = if j < cut i then v else v + 1 :=
@@ -223,7 +232,7 @@ private theorem recutEntry_eq_or (T : SemistandardYoungTableau μ) (v : ℕ) (cu
   · exact Or.inl (recutEntry_of_not_inBlock T v cut h)
 
 /-- A recut entry lies in the block exactly when the old one did: a recut moves letters within
-`{v, v + 1}` and moves nothing else. -/
+{lean}`({v, v + 1} : Set ℕ)` and moves nothing else. -/
 private theorem inBlock_recutEntry_iff (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ)
     (i j : ℕ) :
     ((i, j) ∈ μ ∧ v ≤ recutEntry T v cut i j ∧ recutEntry T v cut i j ≤ v + 1)
@@ -278,7 +287,7 @@ private theorem recutEntry_col_strict (hcut : IsCut T v cut) {i₁ i₂ j : ℕ}
   exact recutEntry_col_strict_aux hcut i₁ j d hcell
 
 /-- Recutting keeps rows weakly increasing.  No recut condition is needed: within a row the
-letters `v` come before the letters `v + 1` wherever the block is split. -/
+letters {lean}`v` come before the letters $`v + 1` wherever the block is split. -/
 private theorem recutEntry_row_weak (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ)
     {i j₁ j₂ : ℕ} (hj : j₁ < j₂)
     (hcell : ((i, j₂) : ℕ × ℕ) ∈ μ) :
@@ -299,8 +308,8 @@ private theorem recutEntry_row_weak (T : SemistandardYoungTableau μ) (v : ℕ) 
   · rw [recutEntry_of_not_inBlock T v cut h₁, recutEntry_of_not_inBlock T v cut h₂]
     exact hle
 
-/-- **The recut tableau**: the semistandard tableau agreeing with `T` outside the `v`/`(v + 1)`
-blocks, whose blocks are split at the prescribed columns. -/
+/-- *The recut tableau*: the semistandard tableau agreeing with {lean}`T` outside the
+{lean}`v`/$`(v + 1)` blocks, whose blocks are split at the prescribed columns. -/
 def recut (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ) (hcut : IsCut T v cut) :
     SemistandardYoungTableau μ where
   entry := recutEntry T v cut
@@ -309,15 +318,15 @@ def recut (T : SemistandardYoungTableau μ) (v : ℕ) (cut : ℕ → ℕ) (hcut 
   zeros' := fun hij => by
     rw [recutEntry_of_not_inBlock T v cut (not_inBlock_of_notMem hij), T.zeros hij]
 
-/-- The entries of a recut tableau: inside the block of a row, `v` before the splitting point and
-`v + 1` after it; everywhere else, the old entry. -/
+/-- The entries of a recut tableau: inside the block of a row, {lean}`v` before the splitting point
+and $`v + 1` after it; everywhere else, the old entry. -/
 @[simp]
 theorem recut_apply (hcut : IsCut T v cut) (i j : ℕ) :
     recut T v cut hcut i j =
       if T.InBlock v i j then (if j < cut i then v else v + 1) else T i j := (rfl)
 
-/-- Inside the block, the entry of a recut tableau is `v` before the splitting point and `v + 1`
-after it. -/
+/-- Inside the block, the entry of a recut tableau is {lean}`v` before the splitting point and
+$`v + 1` after it. -/
 theorem recut_apply_of_inBlock (hcut : IsCut T v cut) {i j : ℕ} (h : T.InBlock v i j) :
     recut T v cut hcut i j = if j < cut i then v else v + 1 :=
   (recut_apply hcut i j).trans (ite_eq_left h)
@@ -356,8 +365,8 @@ theorem rowCountLt_recut_of_ge (hcut : IsCut T v cut) (i : ℕ) (hx : v + 2 ≤ 
     split <;> omega
   · rw [recut_apply_of_not_inBlock hcut h]
 
-/-- **A recut is exactly a change of splitting point**: in the recut tableau, the block of row `i`
-is split at `cut i`. -/
+/-- *A recut is exactly a change of splitting point*: in the recut tableau, the block of row
+{lean}`i` is split at {lean}`cut i`. -/
 theorem rowCountLt_recut_succ (hcut : IsCut T v cut) (i : ℕ) :
     rowCountLt (recut T v cut hcut) i (v + 1) = cut i := by
   have hcl : cut i ≤ μ.rowLen i := le_trans (hcut.cut_le i) (T.rowCountLt_le_rowLen i (v + 2))
@@ -392,7 +401,7 @@ theorem rowCountLt_recut_succ (hcut : IsCut T v cut) (i : ℕ) :
         omega
   rw [rowCountLt, hfilter, Finset.card_range]
 
-/-- Recutting at the splitting points of `T` itself changes nothing. -/
+/-- Recutting at the splitting points of {lean}`T` itself changes nothing. -/
 theorem isCut_rowCountLt (T : SemistandardYoungTableau μ) (v : ℕ) :
     IsCut T v fun i => rowCountLt T i (v + 1) where
   le_cut i := T.rowCountLt_mono i (Nat.le_succ v)
@@ -415,8 +424,8 @@ theorem recut_rowCountLt (T : SemistandardYoungTableau μ) (v : ℕ) :
     · omega
   · exact recut_apply_of_not_inBlock (isCut_rowCountLt T v) h
 
-/-- A recut condition for `T` is a recut condition for any recut of `T`: the constraints depend
-only on the row counts below and above the block, which a recut leaves alone. -/
+/-- A recut condition for {lean}`T` is a recut condition for any recut of {lean}`T`: the constraints
+depend only on the row counts below and above the block, which a recut leaves alone. -/
 theorem IsCut.recut {cut' : ℕ → ℕ} (hcut : IsCut T v cut) (hcut' : IsCut T v cut') :
     IsCut (recut T v cut hcut) v cut' where
   le_cut i := by rw [rowCountLt_recut_of_le hcut i le_rfl]; exact hcut'.le_cut i
@@ -437,8 +446,8 @@ theorem recut_recut {cut' : ℕ → ℕ} (hcut : IsCut T v cut) (hcut' : IsCut T
 
 /-! ### The content of a recut tableau -/
 
-/-- Inside a row, the cells of a recut tableau carrying the letter `v` are those from the start of
-the block to the splitting point. -/
+/-- Inside a row, the cells of a recut tableau carrying the letter {lean}`v` are those from the
+start of the block to the splitting point. -/
 theorem filter_recut_eq (hcut : IsCut T v cut) (i : ℕ) :
     ((Finset.range (μ.rowLen i)).filter fun j => recut T v cut hcut i j = v)
       = Finset.Ico (rowCountLt T i v) (cut i) := by
@@ -462,7 +471,7 @@ theorem filter_recut_eq (hcut : IsCut T v cut) (i : ℕ) :
       (T.inBlock_iff v).mpr ⟨hlow, lt_of_lt_of_le hhigh (hcut.cut_le i)⟩
     exact ⟨hj, by rw [recut_apply_of_inBlock hcut h, ite_eq_left hhigh]⟩
 
-/-- Inside a row, the cells of a recut tableau carrying the letter `v + 1` are those from the
+/-- Inside a row, the cells of a recut tableau carrying the letter $`v + 1` are those from the
 splitting point to the end of the block. -/
 theorem filter_recut_eq_succ (hcut : IsCut T v cut) (i : ℕ) :
     ((Finset.range (μ.rowLen i)).filter fun j => recut T v cut hcut i j = v + 1)
@@ -488,7 +497,7 @@ theorem filter_recut_eq_succ (hcut : IsCut T v cut) (i : ℕ) :
       (T.inBlock_iff v).mpr ⟨le_trans (hcut.le_cut i) hlow, hhigh⟩
     exact ⟨hj, by rw [recut_apply_of_inBlock hcut h, ite_eq_right (Nat.not_lt.mpr hlow)]⟩
 
-/-- A recut moves no letter other than `v` and `v + 1`. -/
+/-- A recut moves no letter other than {lean}`v` and $`v + 1`. -/
 theorem content_recut_of_ne (hcut : IsCut T v cut) (hx : x ≠ v) (hx' : x ≠ v + 1) :
     content (recut T v cut hcut) x = content T x := by
   rw [content_apply, content_apply]
@@ -502,37 +511,37 @@ theorem content_recut_of_ne (hcut : IsCut T v cut) (hx : x ≠ v) (hx' : x ≠ v
     exact iff_of_false hne' hne
   · rw [recut_apply_of_not_inBlock hcut h]
 
-/-- How often the letter `v` occurs in a recut tableau, counted row by row. -/
+/-- How often the letter {lean}`v` occurs in a recut tableau, counted row by row. -/
 theorem content_recut (hcut : IsCut T v cut) :
     content (recut T v cut hcut) v
       = ∑ i ∈ Finset.range (μ.colLen 0), (cut i - rowCountLt T i v) := by
   rw [content_apply, YoungDiagram.card_filter_cells μ _ le_rfl]
   exact Finset.sum_congr rfl fun i _ => by rw [filter_recut_eq hcut i, Nat.card_Ico]
 
-/-- How often the letter `v + 1` occurs in a recut tableau, counted row by row. -/
+/-- How often the letter $`v + 1` occurs in a recut tableau, counted row by row. -/
 theorem content_recut_succ (hcut : IsCut T v cut) :
     content (recut T v cut hcut) (v + 1)
       = ∑ i ∈ Finset.range (μ.colLen 0), (rowCountLt T i (v + 2) - cut i) := by
   rw [content_apply, YoungDiagram.card_filter_cells μ _ le_rfl]
   exact Finset.sum_congr rfl fun i _ => by rw [filter_recut_eq_succ hcut i, Nat.card_Ico]
 
-/-- How often the letter `v` occurs in a tableau, counted row by row: it is the recut count at the
-tableau's own splitting points. -/
+/-- How often the letter {lean}`v` occurs in a tableau, counted row by row: it is the recut count at
+the tableau's own splitting points. -/
 theorem content_eq_sum (T : SemistandardYoungTableau μ) (v : ℕ) :
     content T v
       = ∑ i ∈ Finset.range (μ.colLen 0), (rowCountLt T i (v + 1) - rowCountLt T i v) := by
   have h := content_recut (isCut_rowCountLt T v)
   rwa [recut_rowCountLt] at h
 
-/-- How often the letter `v + 1` occurs in a tableau, counted row by row. -/
+/-- How often the letter $`v + 1` occurs in a tableau, counted row by row. -/
 theorem content_succ_eq_sum (T : SemistandardYoungTableau μ) (v : ℕ) :
     content T (v + 1)
       = ∑ i ∈ Finset.range (μ.colLen 0), (rowCountLt T i (v + 2) - rowCountLt T i (v + 1)) := by
   have h := content_recut_succ (isCut_rowCountLt T v)
   rwa [recut_rowCountLt] at h
 
-/-- A recut preserves how many cells carry one of the two letters `v` and `v + 1`; it only moves
-the boundary between them. -/
+/-- A recut preserves how many cells carry one of the two letters {lean}`v` and $`v + 1`; it only
+moves the boundary between them. -/
 theorem content_recut_add (hcut : IsCut T v cut) :
     content (recut T v cut hcut) v + content (recut T v cut hcut) (v + 1)
       = content T v + content T (v + 1) := by
@@ -547,29 +556,29 @@ theorem content_recut_add (hcut : IsCut T v cut) :
 
 /-! ### The Bender-Knuth involution -/
 
-/-- The start of the block of the row above, the first row being treated as if the row above it
-had an empty block: it is the constraint `SemistandardYoungTableau.IsCut.cut_succ_le` places on a
+/-- The start of the block of the row above, the first row being treated as if the row above it had
+an empty block: it is the constraint {name}`SemistandardYoungTableau.IsCut.cut_succ_le` places on a
 splitting point from above. -/
 private def prevBlockStart (T : SemistandardYoungTableau μ) (v : ℕ) : ℕ → ℕ
   | 0 => rowCountLt T 0 (v + 2)
   | i + 1 => rowCountLt T i v
 
-/-- The lower end of the interval of splitting points admissible in row `i`. -/
+/-- The lower end of the interval of splitting points admissible in row {lean}`i`. -/
 private def cutLower (T : SemistandardYoungTableau μ) (v i : ℕ) : ℕ :=
   max (rowCountLt T i v) (rowCountLt T (i + 1) (v + 2))
 
-/-- The upper end of the interval of splitting points admissible in row `i`. -/
+/-- The upper end of the interval of splitting points admissible in row {lean}`i`. -/
 private def cutUpper (T : SemistandardYoungTableau μ) (v i : ℕ) : ℕ :=
   min (rowCountLt T i (v + 2)) (prevBlockStart T v i)
 
-/-- The splitting point of `T` itself is at least the lower end of the admissible interval: `T` is
-its own recut. -/
+/-- The splitting point of {lean}`T` itself is at least the lower end of the admissible interval:
+{lean}`T` is its own recut. -/
 private theorem cutLower_le (T : SemistandardYoungTableau μ) (v i : ℕ) :
     cutLower T v i ≤ rowCountLt T i (v + 1) :=
   max_le (T.rowCountLt_mono i (Nat.le_succ v)) (T.rowCountLt_succ_le i (v + 1))
 
-/-- The splitting point of `T` itself is at most the upper end of the admissible interval: `T` is
-its own recut. -/
+/-- The splitting point of {lean}`T` itself is at most the upper end of the admissible interval:
+{lean}`T` is its own recut. -/
 private theorem le_cutUpper (T : SemistandardYoungTableau μ) (v i : ℕ) :
     rowCountLt T i (v + 1) ≤ cutUpper T v i := by
   refine le_min (T.rowCountLt_mono i (Nat.le_succ (v + 1))) ?_
@@ -577,8 +586,8 @@ private theorem le_cutUpper (T : SemistandardYoungTableau μ) (v i : ℕ) :
   | zero => exact T.rowCountLt_mono 0 (Nat.le_succ (v + 1))
   | succ k => exact T.rowCountLt_succ_le k v
 
-/-- **The Bender-Knuth splitting point**: the reflection, in the interval of admissible splitting
-points of row `i`, of the splitting point of `T` itself. -/
+/-- *The Bender-Knuth splitting point*: the reflection, in the interval of admissible splitting
+points of row {lean}`i`, of the splitting point of {lean}`T` itself. -/
 private def bkCut (T : SemistandardYoungTableau μ) (v i : ℕ) : ℕ :=
   cutLower T v i + cutUpper T v i - rowCountLt T i (v + 1)
 
@@ -604,12 +613,13 @@ private theorem isCut_bkCut (T : SemistandardYoungTableau μ) (v : ℕ) :
     have hpair : cutUpper T v (i + 1) ≤ rowCountLt T i v := min_le_right _ _
     unfold bkCut; omega
 
-/-- **The Bender-Knuth involution at the letter `v`**: the recut of `T` at the reflected splitting
-points. -/
+/-- *The Bender-Knuth involution at the letter {lean}`v`*: the recut of {lean}`T` at the reflected
+splitting points. -/
 def benderKnuth (T : SemistandardYoungTableau μ) (v : ℕ) : SemistandardYoungTableau μ :=
   recut T v (bkCut T v) (isCut_bkCut T v)
 
-/-- Inside the block, the involution writes `v` before its splitting point and `v + 1` after it. -/
+/-- Inside the block, the involution writes {lean}`v` before its splitting point and $`v + 1` after
+it. -/
 private theorem benderKnuth_apply_of_inBlock (T : SemistandardYoungTableau μ) (v : ℕ) {i j : ℕ}
     (h : T.InBlock v i j) : benderKnuth T v i j = if j < bkCut T v i then v else v + 1 :=
   recut_apply_of_inBlock (isCut_bkCut T v) h
@@ -662,7 +672,7 @@ private theorem bkCut_benderKnuth (T : SemistandardYoungTableau μ) (v i : ℕ) 
   unfold bkCut
   omega
 
-/-- **The Bender-Knuth involution is an involution.** -/
+/-- *The Bender-Knuth involution is an involution.* -/
 @[simp]
 theorem benderKnuth_benderKnuth (T : SemistandardYoungTableau μ) (v : ℕ) :
     benderKnuth (benderKnuth T v) v = T := by
@@ -705,8 +715,8 @@ private theorem sum_prevBlockStart (T : SemistandardYoungTableau μ) (v : ℕ) :
       T.rowCountLt_eq_zero_of_colLen_le (le_of_eq hM) (v + 2)
     simp [prevBlockStart, hzero]
 
-/-- **The Bender-Knuth involution exchanges the two letters it is named for**: after it, the letter
-`v` occurs as often as `v + 1` did. -/
+/-- *The Bender-Knuth involution exchanges the two letters it is named for*: after it, the letter
+{lean}`v` occurs as often as $`v + 1` did. -/
 theorem content_benderKnuth_self (T : SemistandardYoungTableau μ) (v : ℕ) :
     content (benderKnuth T v) v = content T (v + 1) := by
   rw [benderKnuth, content_recut, content_succ_eq_sum]
@@ -719,8 +729,8 @@ theorem content_benderKnuth_self (T : SemistandardYoungTableau μ) (v : ℕ) :
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_prevBlockStart] at hkey
   omega
 
-/-- **The Bender-Knuth involution exchanges the two letters it is named for**: after it, the letter
-`v + 1` occurs as often as `v` did. -/
+/-- *The Bender-Knuth involution exchanges the two letters it is named for*: after it, the letter
+$`v + 1` occurs as often as {lean}`v` did. -/
 theorem content_benderKnuth_succ (T : SemistandardYoungTableau μ) (v : ℕ) :
     content (benderKnuth T v) (v + 1) = content T v := by
   have hadd := content_recut_add (isCut_bkCut T v)
@@ -732,8 +742,8 @@ theorem content_benderKnuth_of_ne (T : SemistandardYoungTableau μ) (v : ℕ) (h
     (hx' : x ≠ v + 1) : content (benderKnuth T v) x = content T x :=
   content_recut_of_ne (isCut_bkCut T v) hx hx'
 
-/-- **The Bender-Knuth involution exchanges the multiplicities of `v` and `v + 1`** and fixes every
-other one. -/
+/-- *The Bender-Knuth involution exchanges the multiplicities of {lean}`v` and $`v + 1`* and fixes
+every other one. -/
 @[simp]
 theorem content_benderKnuth (T : SemistandardYoungTableau μ) (v x : ℕ) :
     content (benderKnuth T v) x = content T (Equiv.swap v (v + 1) x) := by

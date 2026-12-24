@@ -7,61 +7,72 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.GorensteinProjective
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel functor on matrix factorizations is fully faithful
 
-Let `w` be a non-zero-divisor of a commutative ring `S` and put `R = S/(w)`. Reducing a
-finite-projective matrix factorization `X = (X₀ --d₀--> X₁ --d₁--> X₀)` modulo `w` and taking the
-cokernel of `d₀'` gives a finitely generated Gorenstein-projective `R`-module `M_X`
-(`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel`). This file shows that the
-induced functor `HMF(S,w) ⥤ stable(Gproj-R)` is fully faithful.
+Let $`w` be a non-zero-divisor of a commutative ring $`S` and put $`R = S/(w)`. Reducing a
+finite-projective matrix factorization $`X = (X_0 --d_0-\to X_1 --d_1-\to X_0)` modulo $`w` and
+taking the cokernel of $`d_0'` gives a finitely generated Gorenstein-projective $`R`-module $`M_X`
+({name}`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel`). This file shows that the
+induced functor $`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}R)`
+is fully faithful.
 
-Everything rests on the composite `p_X : X₁ → X₁' → M_X`, `y ↦ [1 ⊗ y]`, an `S`-linear surjection
-whose kernel is the image of `d₀` (`TauCeti.MatrixFactorization.quotientCokernelπ` and
-`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`). The non-zero-divisor hypothesis makes
-`d₀` injective on the projective module `X₀` (`TauCeti.MatrixFactorization.d₀_injective`).
+Everything rests on the composite $`p_X : X_1 \to X_1' \to M_X`, $`y \mapsto [1 \otimes y]`, an
+$`S`-linear surjection whose kernel is the image of $`d_0`
+({name}`TauCeti.MatrixFactorization.quotientCokernelπ` and
+{name}`TauCeti.MatrixFactorization.exact_d₀_quotientCokernelπ`). The non-zero-divisor hypothesis
+makes $`d_0` injective on the projective module $`X_0`
+({name}`TauCeti.MatrixFactorization.d₀_injective`).
 
-* **Fullness.** An `R`-linear map `φ : M_X → M_Y` lifts along `p_Y` to an `S`-linear
-  `f₁ : X₁ → Y₁`, since `X₁` is projective. Then `f₁ ∘ d₀` lands in the image of `d₀`, so it
-  lifts to `f₀ : X₀ → Y₀` with `d₀ f₀ = f₁ d₀`, and the second square commutes because `d₀` is
-  injective. The pair `(f₀, f₁)` is a morphism of factorizations inducing `φ`; already before
-  passing to stable categories, the cokernel functor is full
-  (`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_full`).
-* **Faithfulness.** Suppose the cokernel of `g : X ⟶ Y` factors through a projective
-  `R`-module. Lifting through the projection `Y₁' → M_Y` and then through the reduction
-  `Y₁ → Y₁'` gives `h : X₁ → Y₁` such that `g₁ - h` lands in the image of `d₀` and `h ∘ d₀` lands
-  in `w Y₁`. Write `g₁ - h = d₀ k` and `h d₀ = w t`. Since `w` is a non-zero-divisor on `Y₁`,
-  `h = t d₁`, so `g₁ = t d₁ + d₀ k`, and injectivity of `d₀` gives `g₀ = k d₀ + d₁ t`. Thus `g`
-  is the null-homotopic map of the odd map `(t, k)`
-  (`quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff`).
+* *Fullness.* An $`R`-linear map $`\varphi : M_X \to M_Y` lifts along $`p_Y` to an $`S`-linear
+  $`f_1 : X_1 \to Y_1`, since $`X_1` is projective. Then $`f_1 \circ d_0` lands in the image of
+  $`d_0`, so it lifts to $`f_0 : X_0 \to Y_0` with $`d_0 f_0 = f_1 d_0`, and the second square
+  commutes because $`d_0` is injective. The pair $`(f_0, f_1)` is a morphism of factorizations
+  inducing $`\varphi`; already before passing to stable categories, the cokernel functor is full
+  ({forward}`TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_full`).
+* *Faithfulness.* Suppose the cokernel of $`g : X \longrightarrow Y` factors through a projective
+  $`R`-module. Lifting through the projection $`Y_1' \to M_Y` and then through the reduction
+  $`Y_1 \to Y_1'` gives $`h : X_1 \to Y_1` such that $`g_1 - h` lands in the image of $`d_0` and
+  $`h \circ d_0` lands in $`w Y_1`. Write $`g_1 - h = d_0 k` and $`h d_0 = w t`. Since $`w` is a
+  non-zero-divisor on $`Y_1`, $`h = t d_1`, so $`g_1 = t d_1 + d_0 k`, and injectivity of $`d_0`
+  gives $`g_0 = k d_0 + d_1 t`. Thus $`g` is the null-homotopic map of the odd map $`(t, k)`
+  ({forward (full := TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff)}`quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff`).
 
 No noetherian, local, or regularity hypothesis is used. Essential surjectivity needs more: when
-`S` has finite global dimension, as Eisenbud's regular local rings do, it holds and the functor is
+$`S` has finite global dimension, as Eisenbud's regular local rings do, it holds and the functor is
 an equivalence
-(`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Equivalence`).
+({module -checked}`TauCeti.CommutativeAlgebra.MatrixFactorization.Cokernel.Equivalence`).
 
 ## Main results
 
-In the namespace `TauCeti.MatrixFactorization`:
+In the namespace {name}`TauCeti.MatrixFactorization`:
 
-* `quotientGorensteinProjectiveCokernel_full`: every `R`-linear map between cokernels is induced
-  by a morphism of matrix factorizations.
-* `quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff`: the cokernel of a
-  morphism factors through a projective module exactly when the morphism is null-homotopic.
-* `HomotopyCategory.quotientGorensteinProjectiveStableCokernel_full` and
-  `HomotopyCategory.quotientGorensteinProjectiveStableCokernel_faithful`: the cokernel functor
-  `HMF(S,w) ⥤ stable(Gproj-S/(w))` is full and faithful.
-* `HomotopyCategory.fullyFaithfulQuotientGorensteinProjectiveStableCokernel`: the same functor as
-  a `Functor.FullyFaithful` structure.
+* {forward (full := TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_full)}`quotientGorensteinProjectiveCokernel_full`:
+  every $`R`-linear map between cokernels is induced by a morphism of matrix factorizations.
+* {forward (full := TauCeti.MatrixFactorization.quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff)}`quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff`:
+  the cokernel of a morphism factors through a projective module exactly when the morphism is
+  null-homotopic.
+* {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel_full)}`HomotopyCategory.quotientGorensteinProjectiveStableCokernel_full`
+  and
+  {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.quotientGorensteinProjectiveStableCokernel_faithful)}`HomotopyCategory.quotientGorensteinProjectiveStableCokernel_faithful`:
+  the cokernel functor
+  $`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))` is full
+  and faithful.
+* {forward (full := TauCeti.MatrixFactorization.HomotopyCategory.fullyFaithfulQuotientGorensteinProjectiveStableCokernel)}`HomotopyCategory.fullyFaithfulQuotientGorensteinProjectiveStableCokernel`:
+  the same functor as a {name (full := CategoryTheory.Functor.FullyFaithful)}`Functor.FullyFaithful`
+  structure.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 6: the cokernel functor from
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 6: the cokernel functor from
   matrix factorizations to stable maximal Cohen–Macaulay modules.
-* R.-O. Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Mathematical Surveys
-  and Monographs **262** (2021), Section 4.
+* R.-O. Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Mathematical Surveys
+  and Monographs *262* (2021), Section 4.
 -/
 
 public section
@@ -79,8 +90,8 @@ variable {S : Type u} [CommRing S] {w : S}
 
 /-! ### Fullness -/
 
-/-- For a non-zero-divisor `w`, every map between the cokernels of the reductions of two matrix
-factorizations is induced by a morphism of matrix factorizations. -/
+/-- For a non-zero-divisor {lean}`w`, every map between the cokernels of the reductions of two
+matrix factorizations is induced by a morphism of matrix factorizations. -/
 theorem exists_cokernelFunctor_map_baseChangeFunctor_map_eq (hw : w ∈ nonZeroDivisors S)
     {X Y : MatrixFactorization S w}
     (φ : cokernelFunctor.obj ((baseChangeFunctor (Ideal.Quotient.mk (Ideal.span {w}))).obj X) ⟶
@@ -123,9 +134,9 @@ theorem exists_cokernelFunctor_map_baseChangeFunctor_map_eq (hw : w ∈ nonZeroD
   obtain ⟨y, rfl⟩ := quotientCokernelπ_surjective X m
   exact (quotientCokernelπ_naturality_apply _ y).trans (hf₁ y)
 
-/-- **The cokernel functor is full.** For a non-zero-divisor `w`, every map between the
-Gorenstein-projective `S/(w)`-modules attached to two finite-projective matrix factorizations of
-`w` is the cokernel of a morphism of matrix factorizations. -/
+/-- *The cokernel functor is full.* For a non-zero-divisor {lean}`w`, every map between the
+Gorenstein-projective $`S/(w)`-modules attached to two finite-projective matrix factorizations of
+{lean}`w` is the cokernel of a morphism of matrix factorizations. -/
 theorem quotientGorensteinProjectiveCokernel_full (hw : w ∈ nonZeroDivisors S) :
     (quotientGorensteinProjectiveCokernel hw).Full := by
   have : (quotientGorensteinProjectiveCokernel hw ⋙
@@ -140,8 +151,8 @@ theorem quotientGorensteinProjectiveCokernel_full (hw : w ∈ nonZeroDivisors S)
 /-! ### Faithfulness -/
 
 /-- A morphism of matrix factorizations whose reduced cokernel map factors through a projective
-module agrees, modulo `d₀` and modulo `w`, with a homotopy-like map `h : X₁ → Y₁`: `g₁ - h` lands
-in the image of `d₀`, and `h ∘ d₀` lands in `w • Y₁`. -/
+module agrees, modulo $`d_0` and modulo {lean}`w`, with a homotopy-like map $`h : X_1 \to Y_1`:
+$`g_1 - h` lands in the image of $`d_0`, and $`h \circ d_0` lands in $`w \cdot Y_1`. -/
 private theorem exists_sub_mem_range_d₀_and_comp_d₀_mem_range_smul
     {X Y : MatrixFactorization S w} (g : X ⟶ Y) {Q : ModuleCat.{u} (S ⧸ Ideal.span {w})}
     [Projective Q]
@@ -192,8 +203,8 @@ private theorem exists_sub_mem_range_d₀_and_comp_d₀_mem_range_smul
     exact ⟨y', hy'⟩
   exact ⟨h, ha, hb⟩
 
-/-- For a non-zero-divisor `w`, if the cokernel of the reduction of `g` factors through a
-projective `S/(w)`-module, then `g` is null-homotopic. -/
+/-- For a non-zero-divisor {lean}`w`, if the cokernel of the reduction of {lean}`g` factors through
+a projective $`S/(w)`-module, then {lean}`g` is null-homotopic. -/
 theorem mem_nullHomotopic_of_cokernelFunctor_map_baseChangeFunctor_map_eq_comp
     (hw : w ∈ nonZeroDivisors S)
     {X Y : MatrixFactorization S w} (g : X ⟶ Y) {Q : ModuleCat.{u} (S ⧸ Ideal.span {w})}
@@ -236,8 +247,8 @@ theorem mem_nullHomotopic_of_cokernelFunctor_map_baseChangeFunctor_map_eq_comp
       LinearMap.add_apply, LinearMap.comp_apply, ObjectProperty.homMk_hom, ModuleCat.hom_ofHom]
     rw [hk', ← hc, add_sub_cancel]
 
-/-- For a non-zero-divisor `w`, the Gorenstein-projective cokernel of a morphism of
-finite-projective matrix factorizations factors through a projective `S/(w)`-module exactly when
+/-- For a non-zero-divisor {lean}`w`, the Gorenstein-projective cokernel of a morphism of
+finite-projective matrix factorizations factors through a projective $`S/(w)`-module exactly when
 the morphism is null-homotopic. -/
 theorem quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff
     (hw : w ∈ nonZeroDivisors S) {X Y : MatrixFactorization S w} (g : X ⟶ Y) :
@@ -261,8 +272,9 @@ theorem quotientGorensteinProjectiveCokernel_map_mem_projectiveStableIdeal_iff
 
 namespace HomotopyCategory
 
-/-- **The stable cokernel functor is full.** For a non-zero-divisor `w`, every stable map between
-the cokernels of two finite-projective matrix factorizations comes from `HMF(S,w)`. -/
+/-- *The stable cokernel functor is full.* For a non-zero-divisor {lean}`w`, every stable map
+between the cokernels of two finite-projective matrix factorizations comes from
+$`\operatorname{HMF}(S,w)`. -/
 theorem quotientGorensteinProjectiveStableCokernel_full (hw : w ∈ nonZeroDivisors S) :
     (quotientGorensteinProjectiveStableCokernel hw).Full := by
   have := quotientGorensteinProjectiveCokernel_full hw
@@ -277,8 +289,8 @@ theorem quotientGorensteinProjectiveStableCokernel_full (hw : w ∈ nonZeroDivis
       Functor.map_preimage ((nullHomotopic (S := S) (w := w)).quotientFunctor ⋙
         quotientGorensteinProjectiveStableCokernel hw) φ⟩
 
-/-- **The stable cokernel functor is faithful.** For a non-zero-divisor `w`, two morphisms of
-`HMF(S,w)` with the same stable cokernel are equal. -/
+/-- *The stable cokernel functor is faithful.* For a non-zero-divisor {lean}`w`, two morphisms of
+$`\operatorname{HMF}(S,w)` with the same stable cokernel are equal. -/
 theorem quotientGorensteinProjectiveStableCokernel_faithful (hw : w ∈ nonZeroDivisors S) :
     (quotientGorensteinProjectiveStableCokernel hw).Faithful := by
   refine Functor.faithful_of_comp_essSurj _ (nullHomotopic (S := S) (w := w)).quotientFunctor
@@ -297,9 +309,11 @@ theorem quotientGorensteinProjectiveStableCokernel_faithful (hw : w ∈ nonZeroD
     exact hfg
   exact key _ (quotientFunctor_comp_quotientGorensteinProjectiveStableCokernel hw).symm
 
-/-- **The stable cokernel functor is fully faithful.** For a non-zero-divisor `w` of a commutative
-ring `S`, the functor `HMF(S,w) ⥤ stable(Gproj-S/(w))` sending a finite-projective matrix
-factorization to the cokernel of its reduction modulo `w` is fully faithful. -/
+/-- *The stable cokernel functor is fully faithful.* For a non-zero-divisor {lean}`w` of a
+commutative ring {lean}`S`, the functor
+$`\operatorname{HMF}(S,w) \to \operatorname{stable}(\operatorname{Gproj}\text{-}S/(w))` sending a
+finite-projective matrix factorization to the cokernel of its reduction modulo {lean}`w` is fully
+faithful. -/
 def fullyFaithfulQuotientGorensteinProjectiveStableCokernel (hw : w ∈ nonZeroDivisors S) :
     (quotientGorensteinProjectiveStableCokernel hw).FullyFaithful :=
   haveI := quotientGorensteinProjectiveStableCokernel_full hw

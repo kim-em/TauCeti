@@ -12,16 +12,19 @@ public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import TauCeti.Combinatorics.SimpleGraph.Maps
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex-, edge- and arc-transitive graphs
 
-The automorphism group `G ≃g G` of a simple graph acts on its vertices (through
-`RelIso.applyMulAction`), on its edges and on its darts, the ordered pairs of adjacent vertices.
-A graph is *vertex-*, *edge-* or *arc-transitive* when the respective action is transitive. These
-three notions organize the group-theoretic side of algebraic graph theory: Cayley graphs are
-vertex-transitive, and the transitivity of the automorphism group on longer non-backtracking walks
-refines arc-transitivity.
+The automorphism group $`G \simeq g G` of a simple graph acts on its vertices (through
+{name}`RelIso.applyMulAction`), on its edges and on its darts, the ordered pairs of adjacent
+vertices. A graph is _vertex-_, _edge-_ or _arc-transitive_ when the respective action is
+transitive. These three notions organize the group-theoretic side of algebraic graph theory: Cayley
+graphs are vertex-transitive, and the transitivity of the automorphism group on longer
+non-backtracking walks refines arc-transitivity.
 
 An arc-transitive graph is edge-transitive, and vertex-transitive as soon as it has no isolated
 vertex. Conversely, an edge-transitive graph without isolated vertices that is not
@@ -31,30 +34,32 @@ two orbits exchanged by reversal, and each vertex is the tail of equally many da
 
 ## Main definitions
 
-* `SimpleGraph.IsVertexTransitive`: `G ≃g G` acts transitively on the vertices.
-* `SimpleGraph.IsEdgeTransitive`: `G ≃g G` acts transitively on the edges.
-* `SimpleGraph.IsArcTransitive`: `G ≃g G` acts transitively on the darts.
+* {forward}`SimpleGraph.IsVertexTransitive`: $`G \simeq g G` acts transitively on the vertices.
+* {forward}`SimpleGraph.IsEdgeTransitive`: $`G \simeq g G` acts transitively on the edges.
+* {forward}`SimpleGraph.IsArcTransitive`: $`G \simeq g G` acts transitively on the darts.
 
 ## Main results
 
-* `SimpleGraph.isVertexTransitive_iff`, `SimpleGraph.isEdgeTransitive_iff`,
-  `SimpleGraph.isArcTransitive_iff`: the three notions in terms of automorphisms.
-* `SimpleGraph.Iso.isVertexTransitive_iff`, `SimpleGraph.Iso.isEdgeTransitive_iff`,
-  `SimpleGraph.Iso.isArcTransitive_iff`: invariance under graph isomorphism.
-* `SimpleGraph.IsArcTransitive.isEdgeTransitive` and
-  `SimpleGraph.IsArcTransitive.isVertexTransitive`: arc-transitivity implies edge-transitivity,
-  and vertex-transitivity in the absence of isolated vertices.
-* `SimpleGraph.IsEdgeTransitive.exists_orbit_bipartition`: an edge-transitive graph without
-  isolated vertices that is not vertex-transitive has a proper `2`-colouring whose colour classes
+* {forward}`SimpleGraph.isVertexTransitive_iff`, {forward}`SimpleGraph.isEdgeTransitive_iff`,
+  {forward}`SimpleGraph.isArcTransitive_iff`: the three notions in terms of automorphisms.
+* {forward}`SimpleGraph.Iso.isVertexTransitive_iff`,
+  {forward}`SimpleGraph.Iso.isEdgeTransitive_iff`, {forward}`SimpleGraph.Iso.isArcTransitive_iff`:
+  invariance under graph isomorphism.
+* {forward}`SimpleGraph.IsArcTransitive.isEdgeTransitive` and
+  {forward}`SimpleGraph.IsArcTransitive.isVertexTransitive`: arc-transitivity implies
+  edge-transitivity, and vertex-transitivity in the absence of isolated vertices.
+* {forward}`SimpleGraph.IsEdgeTransitive.exists_orbit_bipartition`: an edge-transitive graph without
+  isolated vertices that is not vertex-transitive has a proper $`2`-colouring whose colour classes
   are the automorphism orbits.
-* `SimpleGraph.even_degree_of_not_isArcTransitive`: a finite vertex- and edge-transitive graph
-  that is not arc-transitive has even degrees.
-* `SimpleGraph.isArcTransitive_top`: complete graphs are arc-transitive.
-* `SimpleGraph.Iso.finite_left`: a graph on a finite vertex type has a finite automorphism group.
+* {forward}`SimpleGraph.even_degree_of_not_isArcTransitive`: a finite vertex- and edge-transitive
+  graph that is not arc-transitive has even degrees.
+* {forward}`SimpleGraph.isArcTransitive_top`: complete graphs are arc-transitive.
+* {forward}`SimpleGraph.Iso.finite_left`: a graph on a finite vertex type has a finite automorphism
+  group.
 
 ## References
 
-* C. Godsil, G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil, G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, §3.2, Lemmas 3.2.1 and 3.2.2.
 -/
 
@@ -81,23 +86,23 @@ def IsArcTransitive : Prop :=
 variable {G}
 
 /-- A graph on a finite vertex type has finitely many isomorphisms to any graph; in particular its
-automorphism group `G ≃g G` is finite. -/
+automorphism group $`G \simeq g G` is finite. -/
 instance Iso.finite_left [Finite V] : Finite (G ≃g G') :=
   .of_injective _ RelIso.toEquiv_injective
 
-/-- Unfolding `SimpleGraph.IsVertexTransitive`: the automorphism group acts transitively on
+/-- Unfolding {name}`SimpleGraph.IsVertexTransitive`: the automorphism group acts transitively on
 its vertices. -/
 theorem isVertexTransitive_iff_isPretransitive :
     G.IsVertexTransitive ↔ MulAction.IsPretransitive (G ≃g G) V :=
   (Iff.rfl)
 
-/-- Unfolding `SimpleGraph.IsEdgeTransitive`: the automorphism group acts transitively on
+/-- Unfolding {name}`SimpleGraph.IsEdgeTransitive`: the automorphism group acts transitively on
 its edges. -/
 theorem isEdgeTransitive_iff_isPretransitive :
     G.IsEdgeTransitive ↔ MulAction.IsPretransitive (G ≃g G) G.edgeSet :=
   (Iff.rfl)
 
-/-- Unfolding `SimpleGraph.IsArcTransitive`: the automorphism group acts transitively on
+/-- Unfolding {name}`SimpleGraph.IsArcTransitive`: the automorphism group acts transitively on
 its darts. -/
 theorem isArcTransitive_iff_isPretransitive :
     G.IsArcTransitive ↔ MulAction.IsPretransitive (G ≃g G) G.Dart :=
@@ -200,8 +205,8 @@ theorem IsArcTransitive.isVertexTransitive (h : G.IsArcTransitive) (hG : ∀ x, 
   obtain ⟨φ, hφ, -⟩ := isArcTransitive_iff.1 h hy hy'
   exact ⟨φ, hφ⟩
 
-/-- **Godsil–Royle, Lemma 3.2.1.** An edge-transitive graph without isolated vertices that is not
-vertex-transitive has a proper `2`-colouring whose colour classes are exactly the orbits of its
+/-- *Godsil–Royle, Lemma 3.2.1.* An edge-transitive graph without isolated vertices that is not
+vertex-transitive has a proper $`2`-colouring whose colour classes are exactly the orbits of its
 automorphism group. -/
 theorem IsEdgeTransitive.exists_orbit_bipartition (h : G.IsEdgeTransitive)
     (hG : ∀ x, ∃ y, G.Adj x y) (hvt : ¬ G.IsVertexTransitive) :
@@ -263,7 +268,7 @@ private theorem card_filter_dart_eq_card_mul [DecidableEq V] (hvt : G.IsVertexTr
   rw [filter_filter, ← Iso.card_filter_dart_fst_apply P hP φ x]
   exact congrArg card (filter_congr fun _ _ => and_comm)
 
-/-- **Godsil–Royle, Lemma 3.2.2.** In a finite vertex- and edge-transitive graph that is not
+/-- *Godsil–Royle, Lemma 3.2.2.* In a finite vertex- and edge-transitive graph that is not
 arc-transitive, every vertex has even degree. -/
 theorem even_degree_of_not_isArcTransitive (hvt : G.IsVertexTransitive)
     (het : G.IsEdgeTransitive) (hat : ¬ G.IsArcTransitive) (x : V) : Even (G.degree x) := by

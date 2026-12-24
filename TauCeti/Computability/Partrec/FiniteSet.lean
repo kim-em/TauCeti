@@ -9,20 +9,24 @@ public import Mathlib.Combinatorics.Colex
 public import Mathlib.Computability.RE
 public import TauCeti.Computability.RecursiveIn
 import TauCeti.Computability.Primrec.FiniteSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computability of binary-coded finite-set membership
 
-For a family `A : ι → Finset ℕ` indexed by a primitive-codable type `ι` whose binary finite-set
-codes `∑ x ∈ A i, 2 ^ x` are computable (or oracle-computable), membership `x ∈ A i` is uniformly
-computable (or oracle-computable) in `(i, x)`.
+For a family {forward_lean (ns := TauCeti)}`(A : ι → Finset ℕ)` indexed by a primitive-codable type
+$`\iota` whose binary finite-set codes $`\sum_{x \in A(i)} 2^x` are computable (or
+oracle-computable), membership $`x \in A i` is uniformly computable (or oracle-computable) in
+$`(i, x)`.
 
 ## Main results
 
-* `TauCeti.computableIn_mem_of_computableIn_equivBitIndices`: membership in finite sets with
-  oracle-computable binary codes is oracle-computable.
-* `TauCeti.computablePred_mem_of_computable_equivBitIndices`: ordinary computable specialization
-  at the empty oracle.
+* {forward}`TauCeti.computableIn_mem_of_computableIn_equivBitIndices`: membership in finite sets
+  with oracle-computable binary codes is oracle-computable.
+* {forward}`TauCeti.computablePred_mem_of_computable_equivBitIndices`: ordinary computable
+  specialization at the empty oracle.
 -/
 
 public section

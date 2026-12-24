@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Algebra.Order.GroupWithZero.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of a function along a walk
 
-If a function `f` on the vertices of a simple graph changes by at most a factor `c ≥ 0` across
-each edge, `f a ≤ c * f b` whenever `a` and `b` are adjacent, then along a walk from `u` to `v`
-it changes by at most `c` to the power of the length of the walk:
-`f u ≤ c ^ p.length * f v` (`SimpleGraph.Walk.apply_le_pow_length_mul`).
+If a function $`f` on the vertices of a simple graph changes by at most a factor $`c \ge 0` across
+each edge, $`f(a) \le c \cdot f(b)` whenever $`a` and $`b` are adjacent, then along a walk from $`u`
+to $`v` it changes by at most $`c` to the power of the length of the walk:
+{lean}`∀ {V R : Type} [MonoidWithZero R] [Preorder R] {G : SimpleGraph V} {u v : V} (p : G.Walk u v) (f : V → R) (c : R), f u ≤ c ^ p.length * f v`
+({forward}`SimpleGraph.Walk.apply_le_pow_length_mul`).
 
 Combined with a bound on the length of a path, this turns a comparison between neighbours into a
 comparison between any two vertices of a connected component. For instance, it compares the
@@ -28,8 +32,8 @@ namespace SimpleGraph.Walk
 
 variable {V R : Type*} {G : SimpleGraph V} [MonoidWithZero R] [Preorder R] [PosMulMono R]
 
-/-- If `f a ≤ c * f b` for all adjacent vertices `a` and `b`, with `0 ≤ c`, then
-`f u ≤ c ^ p.length * f v` along every walk `p` from `u` to `v`. -/
+/-- If $`f(a) \le c \cdot f(b)` for all adjacent vertices $`a` and $`b`, with $`0 \le c`, then
+{lean}`f u ≤ c ^ p.length * f v` along every walk {lean}`p` from {lean}`u` to {lean}`v`. -/
 theorem apply_le_pow_length_mul {f : V → R} {c : R} (hc : 0 ≤ c)
     (hf : ∀ ⦃a b⦄, G.Adj a b → f a ≤ c * f b) {u v : V} (p : G.Walk u v) :
     f u ≤ c ^ p.length * f v := by

@@ -7,16 +7,21 @@ module
 
 public import Mathlib.Algebra.Order.BigOperators.Group.List
 public import Mathlib.Algebra.Order.Group.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled plane trees
 
-`TauCeti.PlaneTree` is the type of finite rooted trees with labelled nodes and ordered children.
-Its `label` and `children` determine the tree. The recursor `TauCeti.PlaneTree.rec'` supports
-definitions and proofs from results on the children, `TauCeti.PlaneTree.size` counts nodes, and
-`TauCeti.PlaneTree.labels` lists the labels of all nodes. `TauCeti.PlaneTree.leaf` is the tree
-with one node, and a `TauCeti.PlaneForest` is an ordered list of plane trees, whose
-`TauCeti.PlaneForest.size` is the total number of nodes.
+{forward}`TauCeti.PlaneTree` is the type of finite rooted trees with labelled nodes and ordered
+children. Its {forward (full := TauCeti.PlaneTree.label)}`label` and
+{forward (full := TauCeti.PlaneTree.children)}`children` determine the tree. The recursor
+{forward}`TauCeti.PlaneTree.rec'` supports definitions and proofs from results on the children,
+{forward}`TauCeti.PlaneTree.size` counts nodes, and {forward}`TauCeti.PlaneTree.labels` lists the
+labels of all nodes. {forward}`TauCeti.PlaneTree.leaf` is the tree with one node, and a
+{forward}`TauCeti.PlaneForest` is an ordered list of plane trees, whose
+{forward}`TauCeti.PlaneForest.size` is the total number of nodes.
 
 These trees are the objects of the plane-tree form of Kruskal’s theorem, where a well-quasi-order
 on labels induces a well-quasi-order on trees under homeomorphic embedding. The recursor and
@@ -27,8 +32,9 @@ public section
 
 namespace TauCeti
 
-/-- A finite rooted plane tree labelled by `α`. The children of a `node` are ordered by their
-positions in its list; a leaf has an empty list of children. -/
+/-- A finite rooted plane tree labelled by {lean}`α`. The children of a
+{forward (full := TauCeti.PlaneTree.node)}`node` are ordered by their positions in its list; a leaf
+has an empty list of children. -/
 inductive PlaneTree (α : Type*) where
   | node (label : α) (children : List (PlaneTree α))
 
@@ -44,11 +50,11 @@ def label : PlaneTree α → α
 def children : PlaneTree α → List (PlaneTree α)
   | node _ ts => ts
 
-/-- The root label of a tree built with `node` is its given label. -/
+/-- The root label of a tree built with {name}`node` is its given label. -/
 @[simp] theorem label_node (a : α) (ts : List (PlaneTree α)) : (node a ts).label = a := by
   rw [label]
 
-/-- The children of a tree built with `node` are its given child list. -/
+/-- The children of a tree built with {name}`node` are its given child list. -/
 @[simp] theorem children_node (a : α) (ts : List (PlaneTree α)) : (node a ts).children = ts := by
   rw [children]
 
@@ -62,7 +68,7 @@ def children : PlaneTree α → List (PlaneTree α)
     (hc : s.children = t.children) : s = t := by
   rw [← node_label_children s, ← node_label_children t, hl, hc]
 
-/-- The plane tree with one node, labelled `a`. -/
+/-- The plane tree with one node, labelled {lean}`a`. -/
 def leaf (a : α) : PlaneTree α := node a []
 
 theorem leaf_def (a : α) : leaf a = node a [] := (rfl)
@@ -73,11 +79,11 @@ theorem leaf_def (a : α) : leaf a = node a [] := (rfl)
 @[simp] theorem children_leaf (a : α) : (leaf a).children = [] := by
   simp [leaf]
 
-/-- The number of nodes of a `PlaneTree`, counting its root. -/
+/-- The number of nodes of a {name}`PlaneTree`, counting its root. -/
 def size : PlaneTree α → ℕ
   | node _ ts => 1 + (ts.map fun t ↦ size t).sum
 
-/-- The size of a `node` is one plus the sum of the sizes of its children. -/
+/-- The size of a {name}`node` is one plus the sum of the sizes of its children. -/
 @[simp] theorem size_node (a : α) (ts : List (PlaneTree α)) :
     (node a ts).size = 1 + (ts.map size).sum := by
   rw [size]
@@ -104,13 +110,13 @@ each child's subtree in turn. -/
 def labels : PlaneTree α → List α
   | node a ts => a :: ts.flatMap fun t ↦ labels t
 
-/-- The labels of a `node` are its label followed by the labels of its children in order. -/
+/-- The labels of a {name}`node` are its label followed by the labels of its children in order. -/
 @[simp] theorem labels_node (a : α) (ts : List (PlaneTree α)) :
     (node a ts).labels = a :: ts.flatMap labels := by
   rw [labels]
 
-/-- To construct `motive` at a node, use its label, its ordered child list, and a result
-of type `motive t` for each child `t`. The motive may be a type or a proposition. -/
+/-- To construct {lean}`motive` at a node, use its label, its ordered child list, and a result
+of type {lean}`motive t` for each child {lean}`t`. The motive may be a type or a proposition. -/
 @[elab_as_elim, induction_eliminator]
 protected def rec' {motive : PlaneTree α → Sort*}
     (step : ∀ a ts, (∀ t ∈ ts, motive t) → motive (.node a ts)) : ∀ t, motive t
@@ -118,7 +124,8 @@ protected def rec' {motive : PlaneTree α → Sort*}
 termination_by t => t.size
 decreasing_by exact size_lt_size_of_mem (by assumption)
 
-/-- On a `node`, `PlaneTree.rec'` applies the step to the recursive results on its children. -/
+/-- On a {name}`node`, {name}`PlaneTree.rec'` applies the step to the recursive results on its
+children. -/
 @[simp] theorem rec'_node {motive : PlaneTree α → Sort*}
     (step : ∀ a ts, (∀ t ∈ ts, motive t) → motive (.node a ts)) (a : α) (ts : List (PlaneTree α)) :
     PlaneTree.rec' step (.node a ts) = step a ts (fun t _ ↦ PlaneTree.rec' step t) := by
@@ -132,7 +139,7 @@ decreasing_by exact size_lt_size_of_mem (by assumption)
 
 end PlaneTree
 
-/-- A plane forest labelled by `α`: an ordered list of plane trees. -/
+/-- A plane forest labelled by {lean}`α`: an ordered list of plane trees. -/
 abbrev PlaneForest (α : Type*) := List (PlaneTree α)
 
 namespace PlaneForest

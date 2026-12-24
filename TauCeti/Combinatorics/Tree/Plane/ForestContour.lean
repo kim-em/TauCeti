@@ -12,6 +12,9 @@ public import Mathlib.Data.Nat.Find
 import Mathlib.Data.List.GetD
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The padded contour of a plane forest
@@ -22,11 +25,13 @@ two ticks per vertex, with two ground-level steps from the last visit of one roo
 first visit of the next. This choice puts the height and contour processes on comparable
 time scales even when the number of trees varies.
 
-`forestContourSeq_eq_paddedForestContour` identifies the resulting sequence on any finite
-forest prefix with the list of tree contours, each followed by one extra zero. Labels and
-the continuation of the offspring sequence are arbitrary. The estimates
-`abs_forestContour_sub_forestHeight_le` and `abs_sub_half_le_of_firstVisit` control the
-vertical and temporal errors when comparing the interpolated contour with the heights.
+{forward (full := TauCeti.forestContourSeq_eq_paddedForestContour)}`forestContourSeq_eq_paddedForestContour`
+identifies the resulting sequence on any finite forest prefix with the list of tree contours, each
+followed by one extra zero. Labels and the continuation of the offspring sequence are arbitrary. The
+estimates
+{forward (full := TauCeti.abs_forestContour_sub_forestHeight_le)}`abs_forestContour_sub_forestHeight_le`
+and {forward (full := TauCeti.abs_sub_half_le_of_firstVisit)}`abs_sub_half_le_of_firstVisit` control
+the vertical and temporal errors when comparing the interpolated contour with the heights.
 
 ## References
 
@@ -70,7 +75,7 @@ private theorem forestHeight_eq_card_ancestorsBefore (x : ℕ → ℕ) (k : ℕ)
     forestHeight x k = (ancestorsBefore x k k).card := by
   rw [forestHeight_def, ancestorsBefore]
 
-/-- The time of the first visit to vertex `k` on the padded contour clock. -/
+/-- The time of the first visit to vertex {lean}`k` on the padded contour clock. -/
 def firstVisit (x : ℕ → ℕ) (k : ℕ) : ℕ := 2 * k - forestHeight x k
 
 theorem firstVisit_def (x : ℕ → ℕ) (k : ℕ) :
@@ -98,7 +103,7 @@ theorem strictMono_firstVisit (x : ℕ → ℕ) : StrictMono (firstVisit x) := b
   have := forestHeight_succ_le x k
   omega
 
-/-- At tick `u`, descend from the last vertex first visited by that tick, stopping at zero. -/
+/-- At tick {lean}`u`, descend from the last vertex first visited by that tick, stopping at zero. -/
 def forestContourSeq (x : ℕ → ℕ) (u : ℕ) : ℕ :=
   let k := Nat.findGreatest (fun j ↦ firstVisit x j ≤ u) u
   forestHeight x k - (u - firstVisit x k)

@@ -10,25 +10,29 @@ public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.RestrictedEigenv
 
 import Mathlib.Data.Fin.Tuple.Sort
 import TauCeti.Combinatorics.SimpleGraph.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalue multiplicities of strongly regular graphs
 
-A noncomplete strongly regular graph with positive common-neighbour parameter `μ` has the
-three distinct adjacency eigenvalues `k > r > s`. The degree `k` has multiplicity one, and the
-dimension and trace identities give explicit formulas for the multiplicities of `r` and `s`.
-Their integrality restricts the possible strongly regular parameters: for instance, every
-strongly regular graph with `ℓ = μ = 1` is complete. The second spectral moment gives the Frame
+A noncomplete strongly regular graph with positive common-neighbour parameter $`\mu` has the three
+distinct adjacency eigenvalues $`k > r > s`. The degree $`k` has multiplicity one, and the dimension
+and trace identities give explicit formulas for the multiplicities of $`r` and $`s`. Their
+integrality restricts the possible strongly regular parameters: for instance, every strongly regular
+graph with $`\mathcal{l} = \mu = 1` is complete. The second spectral moment gives the Frame
 quotient. Since the sorted adjacency spectrum is nonincreasing, the multiplicities determine it
-entry by entry (`SimpleGraph.IsSRGWith.adjEigenvalues_eq`).
+entry by entry ({forward}`SimpleGraph.IsSRGWith.adjEigenvalues_eq`).
 
 The dimension and trace identities are
-`IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_add_adjEigenMultiplicity_srgEigenvalueS` and
-`IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_mul_add_adjEigenMultiplicity_srgEigenvalueS_mul`.
+{forward (full := SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_add_adjEigenMultiplicity_srgEigenvalueS)}`IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_add_adjEigenMultiplicity_srgEigenvalueS`
+and
+{forward (full := SimpleGraph.IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_mul_add_adjEigenMultiplicity_srgEigenvalueS_mul)}`IsSRGWith.adjEigenMultiplicity_srgEigenvalueR_mul_add_adjEigenMultiplicity_srgEigenvalueS_mul`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Theorem 9.1.3 and §9.1.8.
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Theorem 9.1.3 and §9.1.8.
 -/
 
 public section
@@ -46,7 +50,7 @@ local notation "f" => (G.adjEigenMultiplicity r : ℝ)
 local notation "g" => (G.adjEigenMultiplicity s : ℝ)
 
 include h hμ htop in
-/-- The degree of a noncomplete strongly regular graph with `0 < μ` is a simple eigenvalue. -/
+/-- The degree of a noncomplete strongly regular graph with $`0 < \mu` is a simple eigenvalue. -/
 theorem adjEigenMultiplicity_degree : G.adjEigenMultiplicity k = 1 := by
   have ⟨u, v, huv, _⟩ := ne_top_iff_exists_not_adj.mp htop
   let : Nontrivial V := ⟨u, v, huv⟩
@@ -95,7 +99,7 @@ theorem adjEigenMultiplicity_srgEigenvalueR_mul_add_adjEigenMultiplicity_srgEige
   linarith only [htrace]
 
 include h hμ htop in
-/-- For a noncomplete strongly regular graph with `0 < μ`, the degree has multiplicity one.
+/-- For a noncomplete strongly regular graph with $`0 < \mu`, the degree has multiplicity one.
 The multiplicities of the two restricted eigenvalues satisfy the indicated formulas after
 multiplication by twice the square root of the discriminant. -/
 theorem adjEigenMultiplicity_spec :
@@ -118,17 +122,19 @@ theorem adjEigenMultiplicity_spec :
     linear_combination -2 * htrace
 
 include h hμ htop in
-/-- The difference of the restricted multiplicities, times the square root of the discriminant,
-is `-(2k + (n - 1)(ℓ - μ))`. When the two multiplicities differ this expresses `√Δ` as a rational
-number, which is the source of the integrality of the restricted eigenvalues. -/
+/-- The difference of the restricted multiplicities, times the square root of the discriminant, is
+$`-(2k + (n - 1)(\mathcal{l} - \mu))`. When the two multiplicities differ this expresses
+$`\sqrt{\Delta}` as a rational number, which is the source of the integrality of the restricted
+eigenvalues. -/
 theorem adjEigenMultiplicity_srgEigenvalueR_sub_adjEigenMultiplicity_srgEigenvalueS_mul_sqrt :
     (f - g) * √(srgDiscriminant k ℓ μ) = -(2 * k + ((n : ℝ) - 1) * ((ℓ : ℝ) - μ)) := by
   obtain ⟨-, hf, hg⟩ := h.adjEigenMultiplicity_spec hμ htop
   linear_combination (hf - hg) / 2
 
 include h hμ htop in
-/-- The Frame quotient of a noncomplete strongly regular graph with `0 < μ`. The product of
-the restricted multiplicities times the squared eigenvalue gap is `n k (n - 1 - k)`. -/
+/-- The Frame quotient of a noncomplete strongly regular graph with $`0 < \mu`. The product of the
+restricted multiplicities times the squared eigenvalue gap is
+{lean}`(n : ℝ) * k * ((n : ℝ) - 1 - k)`. -/
 theorem frame_quotient :
     f * g * (r - s) ^ 2 = (n : ℝ) * k * ((n : ℝ) - 1 - k) := by
   classical
@@ -151,7 +157,7 @@ theorem frame_quotient :
     _ = _ := by ring
 
 /-- A strongly regular graph in which any two distinct vertices, adjacent or not, have exactly
-one common neighbour (`ℓ = μ = 1`) is complete. -/
+one common neighbour ($`\mathcal{l} = \mu = 1`) is complete. -/
 theorem eq_top_of_one_one (h : G.IsSRGWith n k 1 1) : G = ⊤ := by
   -- Otherwise the restricted eigenvalues are `±√(k - 1)`, and the multiplicity formulas for
   -- their multiplicities `a` and `b` give `(a - b)² (k - 1) = k²`.
@@ -188,10 +194,11 @@ theorem eq_top_of_one_one (h : G.IsSRGWith n k 1 1) : G = ⊤ := by
   exact hadj (hv hvw)
 
 include h hμ htop in
-/-- **The sorted spectrum of a strongly regular graph.** For a noncomplete strongly regular graph
-with `0 < μ`, the sorted adjacency eigenvalues are the degree `k` at index `0`, then
-`r = srgEigenvalueR k ℓ μ` at the indices `1, …, f`, where `f` is the multiplicity of `r`, and
-`s = srgEigenvalueS k ℓ μ` at the remaining indices. -/
+/-- *The sorted spectrum of a strongly regular graph.* For a noncomplete strongly regular graph with
+$`0 < \mu`, the sorted adjacency eigenvalues are the degree {lean}`k` at index $`0`, then
+$`r = \operatorname{srgEigenvalueR}(k, \mathcal{l}, \mu)` at the indices $`1, \ldots, f`, where $`f`
+is the multiplicity of $`r`, and $`s = \operatorname{srgEigenvalueS}(k, \mathcal{l}, \mu)` at the
+remaining indices. -/
 theorem adjEigenvalues_eq [DecidableEq V] (i : Fin (Fintype.card V)) :
     G.adjEigenvalues i =
       if (i : ℕ) = 0 then (k : ℝ) else if (i : ℕ) ≤ G.adjEigenMultiplicity r then r else s := by

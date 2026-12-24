@@ -7,14 +7,17 @@ module
 
 public import TauCeti.CommutativeAlgebra.MatrixFactorization.Basic
 public import Mathlib.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial matrix factorizations
 
-The rank-one factorization of `X ^ (i + j)` has differentials `X ^ i` and `X ^ j`.
-Its two components are finite free modules over the polynomial ring. For `i ≤ n`, the variant
-`powerXOfLE` is the rank-one factorization of the potential `X ^ n` with differentials `X ^ i`
-and `X ^ (n - i)`.
+The rank-one factorization of $`X^{i + j}` has differentials $`X^i` and $`X^j`. Its two components
+are finite free modules over the polynomial ring. For $`i \le n`, the variant
+{forward (full := TauCeti.MatrixFactorization.powerXOfLE)}`powerXOfLE` is the rank-one factorization
+of the potential $`X^n` with differentials $`X^i` and $`X^{n - i}`.
 -/
 
 public section
@@ -25,9 +28,8 @@ namespace TauCeti.MatrixFactorization
 
 open CategoryTheory
 
-/-- The polynomial factorization `S[X] --X^i--> S[X] --X^j--> S[X]`
-of `X^(i+j)`, obtained from `rankOne`. See `powerXOfLE` for the factorization indexed
-by `X^n`. -/
+/-- The polynomial factorization $`S[X] --X^i-\to S[X] --X^j-\to S[X]` of $`X^{i+j}`, obtained from
+{name}`rankOne`. See {forward}`powerXOfLE` for the factorization indexed by $`X^n`. -/
 @[expose] noncomputable def powerX (S : Type u) [CommRing S] (i j : ℕ) :
     MatrixFactorization (Polynomial S) (Polynomial.X ^ (i + j)) :=
   rankOne (Polynomial.X ^ i) (Polynomial.X ^ j) (by rw [← pow_add])
@@ -51,8 +53,8 @@ by `X^n`. -/
     (powerX S i j).obj.X₁ = FGModuleCat.of (Polynomial S) (Polynomial S) :=
   rankOne_X₁ ..
 
-/-- The polynomial factorization `S[X] --X^i--> S[X] --X^(n-i)--> S[X]` of `X^n`,
-for `i ≤ n`, obtained from `rankOne`. -/
+/-- The polynomial factorization $`S[X] --X^i-\to S[X] --X^{n-i}-\to S[X]` of $`X^n`,
+for $`i \le n`, obtained from {name}`rankOne`. -/
 @[expose] noncomputable def powerXOfLE (S : Type u) [CommRing S] {i n : ℕ} (h : i ≤ n) :
     MatrixFactorization (Polynomial S) (Polynomial.X ^ n) :=
   rankOne (Polynomial.X ^ i) (Polynomial.X ^ (n - i)) (by rw [← pow_add, Nat.add_sub_cancel' h])

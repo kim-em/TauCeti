@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.WeightedDigraph.MatrixTree
 public import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Markov chain tree theorem
@@ -22,16 +25,16 @@ law of a finite irreducible real Markov chain without any aperiodicity assumptio
 
 ## Main results
 
-* `Matrix.IsIrreducible.arborescenceSum_pos`: each arborescence sum is positive.
-* `TauCeti.eq_arborescenceSum_div_of_vecMul_eq`: uniqueness without a sign condition, i.e.
-  every invariant vector with entries summing to `1` is the normalized vector of arborescence
+* {forward}`Matrix.IsIrreducible.arborescenceSum_pos`: each arborescence sum is positive.
+* {forward}`TauCeti.eq_arborescenceSum_div_of_vecMul_eq`: uniqueness without a sign condition, i.e.
+  every invariant vector with entries summing to $`1` is the normalized vector of arborescence
   sums.
-* `TauCeti.stationary_iff_eq_arborescenceSum_div`: the Markov chain tree formula for the
+* {forward}`TauCeti.stationary_iff_eq_arborescenceSum_div`: the Markov chain tree formula for the
   unique stationary probability vector.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press,
   2016, §4.1 (rooted tree weights), §4.4 and Exercise 4.12 (the Markov chain tree theorem).
 -/
 
@@ -59,8 +62,8 @@ variable {V K : Type*} [Fintype V] [DecidableEq V]
   [Field K] [LinearOrder K] [IsStrictOrderedRing K] {P : Matrix V V K}
 
 /-- Uniqueness in the Markov chain tree theorem, without a sign condition: for an irreducible
-stochastic matrix `P`, a vector `π` whose entries sum to `1` and with `π P = π` is the vector of
-arborescence sums of `P` divided by their total. -/
+stochastic matrix {lean}`P`, a vector {lean}`π` whose entries sum to $`1` and with $`\pi P = \pi` is
+the vector of arborescence sums of {lean}`P` divided by their total. -/
 theorem eq_arborescenceSum_div_of_vecMul_eq (hP : P ∈ rowStochastic K V)
     (hirr : P.IsIrreducible) {π : V → K} (hsum : ∑ v, π v = 1) (hπ : π ᵥ* P = π) (v : V) :
     π v = arborescenceSum P v / ∑ u, arborescenceSum P u := by
@@ -74,7 +77,7 @@ theorem eq_arborescenceSum_div_of_vecMul_eq (hP : P ∈ rowStochastic K V)
   rw [hc, Pi.smul_apply, smul_eq_mul, eq_div_iff (right_ne_zero_of_mul_eq_one hc')]
   linear_combination arborescenceSum P v * hc'
 
-/-- **The Markov chain tree theorem.** A vector is a stationary probability vector for an
+/-- *The Markov chain tree theorem.* A vector is a stationary probability vector for an
 irreducible stochastic matrix exactly when its entries are the arborescence sums divided by
 their total. -/
 theorem stationary_iff_eq_arborescenceSum_div [Nonempty V] (hP : P ∈ rowStochastic K V)

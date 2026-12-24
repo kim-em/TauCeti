@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.SAT.Language
 public import TauCeti.Computability.SAT.Verifier
 
+set_option doc.verso true
+
 /-!
 # SAT certificates
 

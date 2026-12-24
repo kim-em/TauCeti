@@ -9,45 +9,50 @@ public import TauCeti.Combinatorics.Tiling.Lozenge.Cochain
 public import TauCeti.Combinatorics.Tiling.Lozenge.HexGraph
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holes obstruct simple connectivity
 
-If `Q` is a nonempty finite set of faces outside a region `R` such that every face sharing an
-edge with a face of `Q` lies in `Q ∪ R`, then `R` is not simply connected. The witness is the
-cochain dual to a path of faces from a face `q₀ ∈ Q` to infinity, the ray of faces to the right of
-`q₀`: it sums to zero round every face other than `q₀` and to `±1` round `q₀`. If it had a
-primitive on `R`, subtracting the coboundary of that primitive would give a cochain vanishing on the
-edges of `R` with the same sums round faces; the signed sum of these over the faces of `Q`
-telescopes to a sum over the boundary edges of `Q`, all of which are edges of `R`, so it vanishes,
-while it is `±1`.
+If $`Q` is a nonempty finite set of faces outside a region $`R` such that every face sharing an edge
+with a face of $`Q` lies in $`Q \cup R`, then $`R` is not simply connected. The witness is the
+cochain dual to a path of faces from a face $`q_0 \in Q` to infinity, the ray of faces to the right
+of $`q_0`: it sums to zero round every face other than $`q_0` and to $`\pm1` round $`q_0`. If it had
+a primitive on $`R`, subtracting the coboundary of that primitive would give a cochain vanishing on
+the edges of $`R` with the same sums round faces; the signed sum of these over the faces of $`Q`
+telescopes to a sum over the boundary edges of $`Q`, all of which are edges of $`R`, so it vanishes,
+while it is $`\pm1`.
 
 Consequently the complement of a simply connected region is connected through shared edges when
-the region is finite: every component of the faces outside `R` is infinite, since a finite one
-would be a hole, and for finite `R` the faces far from `R` all lie in one component, the only
-infinite one (`TauCeti.hexGraph_existsUnique_infinite_supp_of_finite`).
+the region is finite: every component of the faces outside $`R` is infinite, since a finite one
+would be a hole, and for finite $`R` the faces far from $`R` all lie in one component, the only
+infinite one ({name}`TauCeti.hexGraph_existsUnique_infinite_supp_of_finite`).
 
 ## Main definitions
 
-* `TauCeti.rayCochain q`: the cochain dual to the ray of faces to the right of the face `q`.
+* {forward_lean}`TauCeti.rayCochain q`: the cochain dual to the ray of faces to the right of the
+  face $`q`.
 
 ## Main statements
 
-* `TauCeti.sum_faceSign_mul_faceSum_eq_zero`: the signed sum of the face sums of a cochain over a
-  finite set `Q` of faces vanishes when the cochain vanishes on the edges with exactly one face in
-  `Q`.
-* `TauCeti.faceSum_rayCochain_of_ne`, `TauCeti.faceSign_mul_faceSum_rayCochain_self`: the ray
-  cochain of `q` sums to zero round every face other than `q`, and its circulation round `q` is
-  `1`.
-* `TauCeti.not_isSimplyConnectedRegion_of_hole`: a region with a hole is not simply connected.
-* `TauCeti.IsSimplyConnectedRegion.infinite_supp`: every component of the graph of faces outside a
-  simply connected region is infinite.
-* `TauCeti.IsSimplyConnectedRegion.connected_induce_compl`: for finite simply connected `R`, the
-  faces outside `R` are connected through shared edges.
+* {forward}`TauCeti.sum_faceSign_mul_faceSum_eq_zero`: the signed sum of the face sums of a cochain
+  over a finite set $`Q` of faces vanishes when the cochain vanishes on the edges with exactly one
+  face in $`Q`.
+* {forward}`TauCeti.faceSum_rayCochain_of_ne`,
+  {forward}`TauCeti.faceSign_mul_faceSum_rayCochain_self`: the ray cochain of $`q` sums to zero
+  round every face other than $`q`, and its circulation round $`q` is $`1`.
+* {forward}`TauCeti.not_isSimplyConnectedRegion_of_hole`: a region with a hole is not simply
+  connected.
+* {forward}`TauCeti.IsSimplyConnectedRegion.infinite_supp`: every component of the graph of faces
+  outside a simply connected region is infinite.
+* {forward}`TauCeti.IsSimplyConnectedRegion.connected_induce_compl`: for finite simply connected
+  $`R`, the faces outside $`R` are connected through shared edges.
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009).
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009).
 -/
 
 public section
@@ -58,9 +63,10 @@ variable {R : Set TriFace} {f : TriFace}
 
 /-! ### Discrete Stokes -/
 
-/-- **Discrete Stokes formula.** If a cochain `d` vanishes on every edge of a face of a finite set
-`Q` whose face across it is not in `Q`, then the signed sum of the face sums of `d` over `Q`
-vanishes: each edge with both faces in `Q` is counted once in each direction. -/
+/-- *Discrete Stokes formula.* If a cochain {lean}`d` vanishes on every edge of a face of a finite
+set {lean}`Q` whose face across it is not in {lean}`Q`, then the signed sum of the face sums of
+{lean}`d` over {lean}`Q` vanishes: each edge with both faces in {lean}`Q` is counted once in each
+direction. -/
 theorem sum_faceSign_mul_faceSum_eq_zero (Q : Finset TriFace) (d : TriEdge → ℤ)
     (hd : ∀ q ∈ Q, ∀ k, q.across k ∉ Q → d (q.edge k) = 0) :
     ∑ q ∈ Q, faceSign q * faceSum d q = 0 := by
@@ -104,10 +110,10 @@ theorem sum_faceSign_mul_faceSum_eq_zero (Q : Finset TriFace) (d : TriEdge → �
 
 /-! ### The ray cochain -/
 
-/-- The cochain dual to the ray of faces to the right of the face `q = W(v)` or `B(v)`: `1` on the
-edges `((i, v₂), 2)` and `((i, v₂), 3)` with `i > v₁`, which the faces `B(v + e₁), W(v + e₁),
-B(v + 2e₁), …` cross, and, for a black face `q = B(v)`, also `1` on its edge `(v, 3)`, across which
-the ray leaves `B(v)`. -/
+/-- The cochain dual to the ray of faces to the right of the face $`q = W(v)` or $`B(v)`: $`1` on
+the edges $`((i, v_2), 2)` and $`((i, v_2), 3)` with $`i > v_1`, which the faces
+$`B(v + e_1), W(v + e_1), B(v + 2e_1), \ldots` cross, and, for a black face $`q = B(v)`, also $`1`
+on its edge $`(v, 3)`, across which the ray leaves $`B(v)`. -/
 def rayCochain (q : TriFace) (e : TriEdge) : ℤ :=
   (if e.k ≠ 0 ∧ e.v.2 = q.v.2 ∧ q.v.1 < e.v.1 then 1 else 0) +
     if q.isWhite = false ∧ e = ⟨q.v, 2⟩ then 1 else 0
@@ -116,13 +122,13 @@ theorem rayCochain_def (q : TriFace) (e : TriEdge) :
     rayCochain q e = (if e.k ≠ 0 ∧ e.v.2 = q.v.2 ∧ q.v.1 < e.v.1 then 1 else 0) +
       if q.isWhite = false ∧ e = ⟨q.v, 2⟩ then 1 else 0 := (rfl)
 
-/-- The ray cochain of `q` sums to zero round every face other than `q`. -/
+/-- The ray cochain of {lean}`q` sums to zero round every face other than {lean}`q`. -/
 theorem faceSum_rayCochain_of_ne {q : TriFace} (hf : f ≠ q) : faceSum (rayCochain q) f = 0 := by
   obtain ⟨⟨a, b⟩, cq⟩ := q
   obtain ⟨⟨x, y⟩, cf⟩ := f
   cases cf <;> cases cq <;> simp [faceSum_def, rayCochain_def, TriFace.ext_iff] at hf ⊢ <;> grind
 
-/-- The circulation of the ray cochain of `q` round `q` is `1`. -/
+/-- The circulation of the ray cochain of {lean}`q` round {lean}`q` is $`1`. -/
 theorem faceSign_mul_faceSum_rayCochain_self (q : TriFace) :
     faceSign q * faceSum (rayCochain q) q = 1 := by
   obtain ⟨⟨a, b⟩, cq⟩ := q
@@ -130,9 +136,9 @@ theorem faceSign_mul_faceSum_rayCochain_self (q : TriFace) :
 
 /-! ### Holes -/
 
-/-- **Holes obstruct simple connectivity.** If `Q` is a nonempty finite set of faces outside `R`
-such that every face sharing an edge with a face of `Q` lies in `Q ∪ R`, then `R` is not simply
-connected. -/
+/-- *Holes obstruct simple connectivity.* If {lean}`Q` is a nonempty finite set of faces outside
+{lean}`R` such that every face sharing an edge with a face of {lean}`Q` lies in $`Q \cup R`, then
+{lean}`R` is not simply connected. -/
 theorem not_isSimplyConnectedRegion_of_hole {Q : Finset TriFace} (hQ : Q.Nonempty)
     (hQR : ∀ q ∈ Q, q ∉ R)
     (hnbr : ∀ q ∈ Q, ∀ g : TriFace, ∀ e ∈ q.edges, e ∈ g.edges → g ∈ Q ∨ g ∈ R) :
@@ -159,8 +165,8 @@ theorem not_isSimplyConnectedRegion_of_hole {Q : Finset TriFace} (hQ : Q.Nonempt
 
 /-! ### The complement of a simply connected region -/
 
-/-- **Components outside a simply connected region are infinite.** Every connected component of
-the graph of faces outside a simply connected region `R`, adjacent when they share an edge, is
+/-- *Components outside a simply connected region are infinite.* Every connected component of
+the graph of faces outside a simply connected region {lean}`R`, adjacent when they share an edge, is
 infinite: a finite one would be a hole. -/
 theorem IsSimplyConnectedRegion.infinite_supp (hR : IsSimplyConnectedRegion R)
     (c : hexGraph.ComponentCompl R) : c.supp.Infinite := by
@@ -175,8 +181,8 @@ theorem IsSimplyConnectedRegion.infinite_supp (hR : IsSimplyConnectedRegion R)
   exact Or.inl (hfin.mem_toFinset.2 (SimpleGraph.ComponentCompl.mem_of_adj q g
     (hfin.mem_toFinset.1 hq) hgR (hexGraph_adj.2 ⟨hgq, e, hq', hg'⟩)))
 
-/-- **The complement of a finite simply connected region is connected.** For finite simply
-connected `R`, the faces outside `R` are connected through shared edges. -/
+/-- *The complement of a finite simply connected region is connected.* For finite simply
+connected {lean}`R`, the faces outside {lean}`R` are connected through shared edges. -/
 theorem IsSimplyConnectedRegion.connected_induce_compl (hR : IsSimplyConnectedRegion R)
     (hfin : R.Finite) : (hexGraph.induce Rᶜ).Connected := by
   obtain ⟨c, -, huniq⟩ := hexGraph_existsUnique_infinite_supp_of_finite hfin

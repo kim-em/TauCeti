@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.SAT.Language
 public import TauCeti.Computability.SAT.ThreeSAT.Encoding
 
+set_option doc.verso true
+
 /-!
 # The reduction from SAT to 3-SAT by splitting clauses
 
@@ -21,8 +23,8 @@ namespace TauCeti.Propositional
 
 open ThreeCNF
 
-/-- For any starting auxiliary index and any `k ≥ 3`, the split code belongs to `kSatLang k`
-exactly when the input formula is satisfiable. -/
+/-- For any starting auxiliary index and any $`k \ge 3`, the split code belongs to
+{lean}`kSatLang k` exactly when the input formula is satisfiable. -/
 -- Simplify before `splitFormula_cons` expands a nonempty input and after `splitBits_encodeCNF`
 -- reveals a split code, taking precedence over the general `encodeCNF_mem_kSatLang_iff`.
 @[simp↓, simp high]
@@ -37,7 +39,7 @@ theorem encodeCNF_splitFormula_mem_kSatLang_iff {k : ℕ} (hk : 3 ≤ k)
   obtain ⟨D, hD, rfl⟩ := mem_cnfOfLists_iff.mp hC
   exact D.toFinset_card_le.trans ((length_le_three_of_mem_splitFormula _ _ i F D hD).trans hk)
 
-/-- The same splitting function reduces SAT to each bounded-width language with `3 ≤ k`.
+/-- The same splitting function reduces SAT to each bounded-width language with $`3 \le k`.
 On malformed inputs the output is empty, which belongs to none of these languages. -/
 @[simp]
 theorem splitBits_mem_kSatLang_iff {k : ℕ} (hk : 3 ≤ k) (bits : List Bool) :

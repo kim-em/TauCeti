@@ -12,45 +12,50 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Tactic.Linarith
 import TauCeti.Computability.AlgebraicCircuit.PermIndicator
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian cycle family is in VNP
 
-The `n`-th member of the Hamiltonian cycle family `TauCeti.hcFamily R` is the Hamiltonian cycle
-sum `Matrix.hamCycleSum` of the generic `n × n` matrix, whose entry in row `i` and column `j` is
-the variable `finProdFinEquiv (i, j)`, of value `n * i + j`, among `n * n` variables. It is `0`
-for `n ≤ 1`, and for `n ≥ 3` its monomials are the directed Hamiltonian cycles of the complete
-digraph on `n` vertices. Over every commutative ring this family is in Valiant's class `VNP R`
-(`TauCeti.hcFamily_mem_VNP`).
+The $`n`-th member of the Hamiltonian cycle family {forward}`TauCeti.hcFamily` over $`R` is the
+Hamiltonian cycle sum {name}`Matrix.hamCycleSum` of the generic $`n \times n` matrix, whose entry in
+row $`i` and column $`j` is the variable {forward_lean}`finProdFinEquiv (i, j)`, of value
+$`n \cdot i + j`, among $`n \cdot n` variables. It is $`0` for $`n \le 1`, and for $`n \ge 3` its
+monomials are the directed Hamiltonian cycles of the complete digraph on $`n` vertices. Over every
+commutative ring this family is in Valiant's class $`\operatorname{VNP}(R)`
+({forward}`TauCeti.hcFamily_mem_VNP`).
 
-The witness in `VP R` encodes a Hamiltonian cycle on `Fin n`, `n ≥ 2`, by a permutation matrix.
-Add `n * n` variables `e_{a t}`, read "vertex `a` sits at position `t`", to the variables `x_{a b}`
-of the generic matrix. The polynomial
-`PM = ∏_a ∑_t e_{a t} ∏_{u ≠ t} (1 - e_{a u}) · ∏_t ∑_a e_{a t} ∏_{b ≠ a} (1 - e_{b t})` is, at
-a `0`/`1` matrix, `1` if it is a permutation matrix and `0` otherwise
-(`Matrix.permIndicator`, `Matrix.sum_permIndicator_mul`). At the
-permutation matrix of `τ`, the polynomial `e_{0 0} · ∏_t ∑_{a, b} e_{a t} e_{b, t + 1} x_{a b}` is
-`∏_t x_{τ t, τ (t + 1)}` if `τ 0 = 0` and `0` otherwise, positions read modulo `n`. So the subset
-sum of their product over the `e_{a t}` is the sum of `∏_t x_{τ t, τ (t + 1)}` over the
-permutations `τ` fixing `0`, which is the Hamiltonian cycle sum by
-`Matrix.hamCycleSum_eq_sum_finRotate`. For `n ≤ 1` the witness is `0`. The witness has
-`2 n²` variables, total degree at most `2 n (n + 1) + 3 n + 1`, and a circuit with at most
-`32 (n + 1) ^ 3` gates (counted with `TauCeti.computes_permIndicator`, `Finset.computes_sum` and
-`Finset.computes_prod`), so the bound `32 (X + 1) ^ 3` witnesses it in `VP R`.
+The witness in $`\operatorname{VP}(R)` encodes a Hamiltonian cycle on {forward_lean}`Fin n`,
+$`n \ge 2`, by a permutation matrix. Add $`n \cdot n` variables $`e_{a t}`, read "vertex $`a` sits
+at position $`t`", to the variables $`x_{a b}` of the generic matrix. The polynomial
+$`\operatorname{PM} = \prod_a \sum_t e_{a t} \prod_{u \ne t} (1 - e_{a u}) \cdot \prod_t \sum_a e_{a t} \prod_{b \ne a} (1 - e_{b t})`
+is, at a $`0`/$`1` matrix, $`1` if it is a permutation matrix and $`0` otherwise
+({name}`Matrix.permIndicator`, {name}`Matrix.sum_permIndicator_mul`). At the permutation matrix of
+$`\tau`, the polynomial $`e_{0 0} \cdot \prod_t \sum_{a, b} e_{a t} e_{b, t + 1} x_{a b}` is
+$`\prod_t x_{\tau t, \tau (t + 1)}` if $`\tau 0 = 0` and $`0` otherwise, positions read modulo $`n`.
+So the subset sum of their product over the $`e_{a t}` is the sum of
+$`\prod_t x_{\tau t, \tau (t + 1)}` over the permutations $`\tau` fixing $`0`, which is the
+Hamiltonian cycle sum by {name}`Matrix.hamCycleSum_eq_sum_finRotate`. For $`n \le 1` the witness is
+$`0`. The witness has $`2 n^2` variables, total degree at most $`2 n (n + 1) + 3 n + 1`, and a
+circuit with at most $`32 (n + 1)^3` gates (counted with {name}`TauCeti.computes_permIndicator`,
+{name}`Finset.computes_sum` and {name}`Finset.computes_prod`), so the bound $`32 (X + 1)^3`
+witnesses it in $`\operatorname{VP}(R)`.
 
 ## Main declarations
 
-* `TauCeti.hcFamily`: the Hamiltonian cycle sums of the generic square matrices, as a family of
-  polynomials.
-* `TauCeti.hcFamily_mem_VNP`: over a commutative ring, the Hamiltonian cycle family is in
-  `VNP R`.
+* {forward}`TauCeti.hcFamily`: the Hamiltonian cycle sums of the generic square matrices, as a
+  family of polynomials.
+* {forward}`TauCeti.hcFamily_mem_VNP`: over a commutative ring, the Hamiltonian cycle family is in
+  $`\operatorname{VNP}(R)`.
 
 ## References
 
-* P. Bürgisser, *Completeness classes in algebraic complexity theory*, arXiv:2406.06217v1
+* P. Bürgisser, _Completeness classes in algebraic complexity theory_, arXiv:2406.06217v1
   (2024), §2.8, pp. 15–16, for the Hamilton cycle polynomials.
-* R. Saptharishi, *A survey of lower bounds in arithmetic circuit complexity*, version 9.0.3,
-  Def. 3.2, p. 27, for `VNP`.
+* R. Saptharishi, _A survey of lower bounds in arithmetic circuit complexity_, version 9.0.3,
+  Def. 3.2, p. 27, for {forward_lean (ns := TauCeti)}`VNP`.
 -/
 
 public section
@@ -63,10 +68,10 @@ namespace TauCeti
 
 universe v
 
-/-- The family of the Hamiltonian cycle sums of the generic square matrices: the `n`-th member is
-`Matrix.hamCycleSum` of the generic `n × n` matrix, with its entry in row `i` and column `j`
-renamed to the variable `finProdFinEquiv (i, j)`, of value `n * i + j`, among `n * n`
-variables. -/
+/-- The family of the Hamiltonian cycle sums of the generic square matrices: the $`n`-th member is
+{name}`Matrix.hamCycleSum` of the generic $`n \times n` matrix, with its entry in row $`i` and
+column $`j` renamed to the variable {forward_lean}`finProdFinEquiv (i, j)`, of value
+$`n \cdot i + j`, among $`n \cdot n` variables. -/
 @[expose]
 def hcFamily (R : Type v) [CommSemiring R] : PolyFamily R where
   nvars n := n * n
@@ -92,8 +97,9 @@ section Witness
 
 variable {A : Type*} [CommRing A] {k : ℕ}
 
-/-- The Hamiltonian cycle witness `PM(E) · (E 0 0 · ∏_t ∑_{a, b} E a t · E b (t + 1) · x a b)`
-on `k + 2` vertices, positions read modulo `k + 2`. -/
+/-- The Hamiltonian cycle witness
+$`\operatorname{PM}(E) \cdot (E(0, 0) \cdot \prod_t \sum_{a, b} E(a, t) \cdot E(b, t + 1) \cdot x(a, b))`
+on $`k + 2` vertices, positions read modulo $`k + 2`. -/
 private def hcTerm (E x : Fin (k + 2) → Fin (k + 2) → A) : A :=
   (Matrix.of E).permIndicator *
     (E 0 0 * ∏ t, ∑ a, ∑ b, E a t * E b (finRotate (k + 2) t) * x a b)
@@ -106,7 +112,8 @@ private theorem map_hcTerm {B F : Type*} [CommRing B] [FunLike F A B] [RingHomCl
   rw [hcTerm, hcTerm, map_mul, RingHom.map_permIndicator, hmap]
   simp [map_prod, map_sum]
 
-/-- Summed over the `0`/`1` matrices `E`, the witness is the Hamiltonian cycle sum of `x`. -/
+/-- Summed over the $`0`/$`1` matrices $`E`, the witness is the Hamiltonian cycle sum of {lean}`x`.
+-/
 private theorem sum_hcTerm (x : Fin (k + 2) → Fin (k + 2) → A) :
     ∑ T : Finset (Fin (k + 2) × Fin (k + 2)),
         hcTerm (fun a t ↦ if (a, t) ∈ T then (1 : A) else 0) x =
@@ -121,7 +128,9 @@ private theorem sum_hcTerm (x : Fin (k + 2) → Fin (k + 2) → A) :
 
 variable {R : Type v} [CommRing R]
 
-/-- The witness with input gates `E a t` and `x a b` is computed with `32 * (k + 3) ^ 3` gates. -/
+/-- The witness with input gates $`E(a, t)` and $`x(a, b)` is computed with $`32 \cdot (k + 3)^3`
+gates.
+-/
 private theorem computes_hcTerm {V : Type*} {E x : Fin (k + 2) → Fin (k + 2) → MvPolynomial V R}
     (hE : ∀ a t, Computes (E a t) 1) (hx : ∀ a b, Computes (x a b) 1) :
     Computes (hcTerm E x) (32 * (k + 3) ^ 3) := by
@@ -141,7 +150,7 @@ private theorem computes_hcTerm {V : Type*} {E x : Fin (k + 2) → Fin (k + 2) �
   refine (hPM.mul hcyc).mono ?_
   nlinarith [sq_nonneg k, pow_pos (Nat.succ_pos k) 3]
 
-/-- The witness has total degree at most `2 m (m + 1) + 3 m + 1` for `m = k + 2` vertices when its
+/-- The witness has total degree at most $`2 m (m + 1) + 3 m + 1` for $`m = k + 2` vertices when its
 inputs have degree at most one. -/
 private theorem totalDegree_hcTerm_le {V : Type*}
     {E x : Fin (k + 2) → Fin (k + 2) → MvPolynomial V R}
@@ -165,14 +174,15 @@ section CommRing
 
 variable {R : Type v} [CommRing R]
 
-/-- The `VP` witness of the Hamiltonian cycle family: `0` for `n ≤ 1`, and `hcTerm` of the
-variables `e_{a t}`, the last `n * n`, and `x_{a b}`, the first `n * n`, for `n ≥ 2`. -/
+/-- The {name}`VP` witness of the Hamiltonian cycle family: $`0` for $`n \le 1`, and {name}`hcTerm`
+of the variables $`e_{a t}`, the last $`n \cdot n`, and $`x_{a b}`, the first $`n \cdot n`, for
+$`n \ge 2`. -/
 private def hcWitness : (n : ℕ) → MvPolynomial (Fin (n * n + n * n)) R
   | 0 | 1 => 0
   | k + 2 => hcTerm (fun a t ↦ X (Fin.natAdd ((k + 2) * (k + 2)) (finProdFinEquiv (a, t))))
       fun a b ↦ X (Fin.castAdd ((k + 2) * (k + 2)) (finProdFinEquiv (a, b)))
 
-/-- The subset sum of the witness over the variables `e_{a t}` is the Hamiltonian cycle sum of
+/-- The subset sum of the witness over the variables $`e_{a t}` is the Hamiltonian cycle sum of
 the generic matrix. -/
 private theorem subsetSum_hcWitness (n : ℕ) :
     subsetSum (hcWitness (R := R) n) =
@@ -194,8 +204,8 @@ private theorem subsetSum_hcWitness (n : ℕ) :
     ext i j
     simp
 
-/-- The witness has `2 n²` variables, total degree at most `32 (n + 1) ^ 3`, and a circuit with
-`32 (n + 1) ^ 3` gates. -/
+/-- The witness has $`2 n^2` variables, total degree at most $`32 (n + 1)^3`, and a circuit with
+$`32 (n + 1)^3` gates. -/
 private theorem hcWitness_bounds (n : ℕ) :
     n * n + n * n ≤ 32 * (n + 1) ^ 3 ∧ (hcWitness (R := R) n).totalDegree ≤ 32 * (n + 1) ^ 3 ∧
       Computes (hcWitness (R := R) n) (32 * (n + 1) ^ 3) := by
@@ -209,8 +219,8 @@ private theorem hcWitness_bounds (n : ℕ) :
       fun _ _ ↦ totalDegree_X_le _).trans (by nlinarith [sq_nonneg k]), ?_⟩
     exact computes_hcTerm (fun _ _ ↦ computes_X _) fun _ _ ↦ computes_X _
 
-/-- **The Hamiltonian cycle polynomial is in VNP**: over every commutative ring, the family of
-the Hamiltonian cycle sums of the generic `n × n` matrices is in Valiant's class `VNP R`. -/
+/-- *The Hamiltonian cycle polynomial is in VNP*: over every commutative ring, the family of the
+Hamiltonian cycle sums of the generic $`n \times n` matrices is in Valiant's class {lean}`VNP R`. -/
 theorem hcFamily_mem_VNP : hcFamily R ∈ VNP R := by
   let w : PolyFamily R := ⟨fun n ↦ n * n + n * n, hcWitness⟩
   refine mem_VNP_iff.mpr ⟨w, mem_VP_iff.mpr ⟨32 * (Polynomial.X + 1) ^ 3, fun n ↦ ?_⟩,

@@ -8,61 +8,69 @@ module
 public import TauCeti.Algebra.BigOperators.Finset.Range
 public import TauCeti.Combinatorics.Young.BenderKnuth
 public import TauCeti.Combinatorics.Young.SkewTableau.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yamanouchi tableaux and Stembridge's involution
 
-Fix a Young diagram `λ` and a semistandard Young tableau `T` of shape `μ`. Write `T_{≥j}` for the
-part of `T` in the columns `j, j + 1, …` and `c(T_{≥j})` for its content. Following Stembridge,
-`T` is **`λ`-Yamanouchi** if `λ + c(T_{≥j})` is a partition for every `j`: reading the columns of
-`T` from right to left and adding their letters one column at a time to the rows of `λ` never
-makes a row longer than the one above it. For `λ = ∅` and `j = 0` this says that the content of
-`T` is a partition.
+Fix a Young diagram $`\lambda` and a semistandard Young tableau $`T` of shape $`\mu`. Write
+$`T_{\ge j}` for the part of $`T` in the columns $`j, j + 1, \ldots` and $`c(T_{\ge j})` for its
+content. Following Stembridge, $`T` is *$`\lambda`-Yamanouchi* if $`\lambda + c(T_{\ge j})` is a
+partition for every $`j`: reading the columns of $`T` from right to left and adding their letters
+one column at a time to the rows of $`\lambda` never makes a row longer than the one above it. For
+$`\lambda = \emptyset` and $`j = 0` this says that the content of $`T` is a partition.
 
-The `λ`-Yamanouchi tableaux of shape `μ` are what the Littlewood–Richardson rule sums over in
-Stembridge's form `s_λ s_μ = ∑_T s_{λ + c(T)}`. The rule comes out of an alternant computation in
-which the tableaux that are not `λ`-Yamanouchi have to cancel in pairs. This file builds the
-pairing, **Stembridge's involution** `SemistandardYoungTableau.stembridgeInvolution`. For a tableau
-`T` that is not `λ`-Yamanouchi, let `j` be the rightmost column for which `λ + c(T_{≥j})` is not a
-partition, and `k` the first row where it fails, so that
-`λ_k + c_k(T_{≥j}) < λ_{k+1} + c_{k+1}(T_{≥j})`. Since `λ + c(T_{≥j+1})` is a partition and a
-column holds each letter at most once, column `j` contains `k + 1` but not `k`, and
-`λ_k + c_k(T_{≥j}) + 1 = λ_{k+1} + c_{k+1}(T_{≥j})`. The involution applies the Bender–Knuth
-involution at `k` to the columns of `T` left of `j` and leaves the rest of `T` alone. Because
-column `j` contains no `k`, the result is again semistandard; its columns from `j` on are those of
-`T`, so it has the same `j` and `k`, and applying the construction twice gives back `T`.
+The $`\lambda`-Yamanouchi tableaux of shape $`\mu` are what the Littlewood–Richardson rule sums over
+in Stembridge's form $`s_\lambda s_\mu = \sum_T s_{\lambda + c(T)}`. The rule comes out of an
+alternant computation in which the tableaux that are not $`\lambda`-Yamanouchi have to cancel in
+pairs. This file builds the pairing, *Stembridge's involution*
+{forward}`SemistandardYoungTableau.stembridgeInvolution`. For a tableau $`T` that is not
+$`\lambda`-Yamanouchi, let $`j` be the rightmost column for which $`\lambda + c(T_{\ge j})` is not a
+partition, and $`k` the first row where it fails, so that
+$`\lambda_k + c_k(T_{\ge j}) < \lambda_{k+1} + c_{k+1}(T_{\ge j})`. Since
+$`\lambda + c(T_{\ge j+1})` is a partition and a column holds each letter at most once, column $`j`
+contains $`k + 1` but not $`k`, and
+$`\lambda_k + c_k(T_{\ge j}) + 1 = \lambda_{k+1} + c_{k+1}(T_{\ge j})`. The involution applies the
+Bender–Knuth involution at $`k` to the columns of $`T` left of $`j` and leaves the rest of $`T`
+alone. Because column $`j` contains no $`k`, the result is again semistandard; its columns from $`j`
+on are those of $`T`, so it has the same $`j` and $`k`, and applying the construction twice gives
+back $`T`.
 
 The effect on the content is what the cancellation needs
-(`SemistandardYoungTableau.exists_intCast_rowLen_add_content_stembridgeInvolution`): writing
-`e_x = λ_x + c_x(T) - x`, the involution replaces `e` by `e ∘ (k k+1)`. In the alternant
-computation the exponent vector `λ + c(T) + δ` is thereby transposed at `k` and `k + 1`, so the
-two alternants differ by a sign.
+({forward}`SemistandardYoungTableau.exists_intCast_rowLen_add_content_stembridgeInvolution`):
+writing $`e_x = \lambda_x + c_x(T) - x`, the involution replaces $`e` by $`e \circ (k k+1)`. In the
+alternant computation the exponent vector $`\lambda + c(T) + \delta` is thereby transposed at $`k`
+and $`k + 1`, so the two alternants differ by a sign.
 
 ## Main definitions
 
-* `SemistandardYoungTableau.contentFromCol T j k`: the number of entries `k` of `T` in the columns
-  `j, j + 1, …`.
-* `SemistandardYoungTableau.IsYamanouchi λ T`: `λ + c(T_{≥j})` is a partition for every `j`.
-* `SemistandardYoungTableau.stembridgeInvolution λ T`: Stembridge's involution, the identity on
-  the `λ`-Yamanouchi tableaux.
+* {forward_lean}`SemistandardYoungTableau.contentFromCol T j k`: the number of entries $`k` of $`T`
+  in the columns $`j, j + 1, \ldots`.
+* {forward}`SemistandardYoungTableau.IsYamanouchi` $`\lambda` $`T`: $`\lambda + c(T_{\ge j})` is a
+  partition for every $`j`.
+* {forward}`SemistandardYoungTableau.stembridgeInvolution` $`\lambda` $`T`: Stembridge's
+  involution, the identity on the $`\lambda`-Yamanouchi tableaux.
 
 ## Main results
 
-* `SemistandardYoungTableau.IsYamanouchi.antitone`: for a `λ`-Yamanouchi tableau, `λ + c(T)` is
-  weakly decreasing.
-* `SemistandardYoungTableau.stembridgeInvolution_stembridgeInvolution`: it is an involution.
-* `SemistandardYoungTableau.isYamanouchi_stembridgeInvolution_iff`: it preserves being
-  `λ`-Yamanouchi.
-* `SemistandardYoungTableau.exists_intCast_rowLen_add_content_stembridgeInvolution`: off the
-  `λ`-Yamanouchi tableaux it transposes the shifted content `λ_x + c_x(T) - x` at two adjacent
-  letters `k` and `k + 1`, the letter `k + 1` occurring in `T`, and writes no new letter other
-  than `k` and `k + 1`.
+* {forward}`SemistandardYoungTableau.IsYamanouchi.antitone`: for a $`\lambda`-Yamanouchi tableau,
+  $`\lambda + c(T)` is weakly decreasing.
+* {forward}`SemistandardYoungTableau.stembridgeInvolution_stembridgeInvolution`: it is an
+  involution.
+* {forward}`SemistandardYoungTableau.isYamanouchi_stembridgeInvolution_iff`: it preserves being
+  $`\lambda`-Yamanouchi.
+* {forward}`SemistandardYoungTableau.exists_intCast_rowLen_add_content_stembridgeInvolution`: off
+  the $`\lambda`-Yamanouchi tableaux it transposes the shifted content $`\lambda_x + c_x(T) - x` at
+  two adjacent letters $`k` and $`k + 1`, the letter $`k + 1` occurring in $`T`, and writes no new
+  letter other than $`k` and $`k + 1`.
 
 ## References
 
-* J. R. Stembridge, *A concise proof of the Littlewood–Richardson rule*, Electron. J. Combin.
-  **9** (2002), Note 5.
-* E. A. Bender and D. E. Knuth, *Enumeration of plane partitions*, J. Combinatorial Theory **13**
+* J. R. Stembridge, _A concise proof of the Littlewood–Richardson rule_, Electron. J. Combin.
+  *9* (2002), Note 5.
+* E. A. Bender and D. E. Knuth, _Enumeration of plane partitions_, J. Combinatorial Theory *13*
   (1972), 40--54.
 -/
 
@@ -76,8 +84,8 @@ variable {μ lam : YoungDiagram} {T : SemistandardYoungTableau μ}
 
 /-! ### The content of a range of columns -/
 
-/-- The content of the part `T_{≥j}` of `T` in the columns `j, j + 1, …`: the number of cells of
-the shape in a column at least `j` whose entry is `k`. -/
+/-- The content of the part $`T_{\ge j}` of {lean}`T` in the columns $`j, j + 1, \ldots`: the number
+of cells of the shape in a column at least {lean}`j` whose entry is {lean}`k`. -/
 def contentFromCol (T : SemistandardYoungTableau μ) (j k : ℕ) : ℕ :=
   #{c ∈ μ.cells | j ≤ c.2 ∧ T c.1 c.2 = k}
 
@@ -85,8 +93,8 @@ theorem contentFromCol_def (T : SemistandardYoungTableau μ) (j k : ℕ) :
     T.contentFromCol j k = #{c ∈ μ.cells | j ≤ c.2 ∧ T c.1 c.2 = k} :=
   (rfl)
 
-/-- The content of `T_{≥j}` as a sum over the rows, for any number `N` of rows covering the
-shape. -/
+/-- The content of $`T_{\ge j}` as a sum over the rows, for any number {lean}`N` of rows covering
+the shape. -/
 theorem contentFromCol_eq_sum (T : SemistandardYoungTableau μ) (j k : ℕ) {N : ℕ}
     (hN : μ.colLen 0 ≤ N) :
     T.contentFromCol j k = ∑ r ∈ range N, #{c ∈ range (μ.rowLen r) | j ≤ c ∧ T r c = k} := by
@@ -107,8 +115,8 @@ theorem contentFromCol_eq_zero_of_rowLen_le (T : SemistandardYoungTableau μ) {j
   omega
 
 open TauCeti.SkewSemistandardYoungTableau in
-/-- The cells holding `a` in a column at least `j` lie in the rows up to `k`, so their number
-is at most the total row count of the letter `a` in those rows. -/
+/-- The cells holding {lean}`a` in a column at least {lean}`j` lie in the rows up to {lean}`k`, so
+their number is at most the total row count of the letter {lean}`a` in those rows. -/
 theorem contentFromCol_le_sum_rowCount (T : SemistandardYoungTableau μ) {j a k : ℕ}
     (hzero : ∀ r, k < r → #{c ∈ range (μ.rowLen r) | j ≤ c ∧ T r c = a} = 0) :
     T.contentFromCol j a ≤ ∑ r ∈ range (k + 1), ((botEquiv μ).symm T).rowCount r a := by
@@ -120,7 +128,7 @@ theorem contentFromCol_le_sum_rowCount (T : SemistandardYoungTableau μ) {j a k 
   · exact T.card_filter_le_rowCount_symm_botEquiv r j _
   · exact (hzero r (by omega)).le
 
-/-- The number of entries `k` of `T` in column `j`. -/
+/-- The number of entries {lean}`k` of {lean}`T` in column {lean}`j`. -/
 private def colCount (T : SemistandardYoungTableau μ) (j k : ℕ) : ℕ :=
   #{c ∈ μ.cells | c.2 = j ∧ T c.1 c.2 = k}
 
@@ -143,7 +151,7 @@ private theorem colCount_le_one (T : SemistandardYoungTableau μ) (j k : ℕ) :
     rw [← hcol] at this hbk
     omega
 
-/-- Peeling off the leftmost of the columns `j, j + 1, …`. -/
+/-- Peeling off the leftmost of the columns $`j, j + 1, \ldots`. -/
 private theorem contentFromCol_eq_colCount_add (T : SemistandardYoungTableau μ) (j k : ℕ) :
     T.contentFromCol j k = colCount T j k + T.contentFromCol (j + 1) k := by
   rw [contentFromCol, colCount, contentFromCol, ← card_union_of_disjoint]
@@ -156,9 +164,9 @@ private theorem contentFromCol_eq_colCount_add (T : SemistandardYoungTableau μ)
 
 /-! ### Yamanouchi tableaux -/
 
-/-- **A `λ`-Yamanouchi tableau**, in Stembridge's sense: for every column `j`, adding the content
-of the columns `j, j + 1, …` of `T` to the row lengths of `λ` gives a weakly decreasing sequence,
-the row lengths of a Young diagram. -/
+/-- *A $`\lambda`-Yamanouchi tableau*, in Stembridge's sense: for every column $`j`, adding the
+content of the columns $`j, j + 1, \ldots` of {lean}`T` to the row lengths of $`\lambda` gives a
+weakly decreasing sequence, the row lengths of a Young diagram. -/
 def IsYamanouchi (lam : YoungDiagram) (T : SemistandardYoungTableau μ) : Prop :=
   ∀ j k, lam.rowLen (k + 1) + T.contentFromCol j (k + 1) ≤ lam.rowLen k + T.contentFromCol j k
 
@@ -168,20 +176,21 @@ theorem isYamanouchi_iff :
         lam.rowLen k + T.contentFromCol j k :=
   Iff.rfl
 
-/-- For a `λ`-Yamanouchi tableau, `λ + c(T)` is weakly decreasing from each row to the next. -/
+/-- For a $`\lambda`-Yamanouchi tableau, $`\lambda + c(T)` is weakly decreasing from each row to the
+next. -/
 theorem IsYamanouchi.rowLen_add_content_succ_le (h : T.IsYamanouchi lam) (k : ℕ) :
     lam.rowLen (k + 1) + T.content (k + 1) ≤ lam.rowLen k + T.content k := by
   simpa using h 0 k
 
-/-- **For a `λ`-Yamanouchi tableau, `λ + c(T)` is the sequence of row lengths of a Young
-diagram**: it is weakly decreasing. -/
+/-- *For a $`\lambda`-Yamanouchi tableau, $`\lambda + c(T)` is the sequence of row lengths of a
+Young diagram*: it is weakly decreasing. -/
 theorem IsYamanouchi.antitone (h : T.IsYamanouchi lam) :
     Antitone fun k => lam.rowLen k + T.content k :=
   antitone_nat_of_succ_le h.rowLen_add_content_succ_le
 
 /-! ### The column and the row where a tableau fails to be Yamanouchi -/
 
-/-- Column `j` witnesses the failure of `λ + c(T_{≥j})` to be weakly decreasing. -/
+/-- Column {lean}`j` witnesses the failure of $`\lambda + c(T_{\ge j})` to be weakly decreasing. -/
 private def IsBadCol (lam : YoungDiagram) (T : SemistandardYoungTableau μ) (j : ℕ) : Prop :=
   ∃ k, lam.rowLen k + T.contentFromCol j k < lam.rowLen (k + 1) + T.contentFromCol j (k + 1)
 
@@ -198,12 +207,12 @@ private theorem lt_rowLen_of_isBadCol {j : ℕ} (h : IsBadCol lam T j) : j < μ.
   omega
 
 open scoped Classical in
-/-- The rightmost column witnessing the failure of `T` to be `λ`-Yamanouchi. -/
+/-- The rightmost column witnessing the failure of {lean}`T` to be $`\lambda`-Yamanouchi. -/
 private noncomputable def badCol (lam : YoungDiagram) (T : SemistandardYoungTableau μ) : ℕ :=
   Nat.findGreatest (IsBadCol lam T) (μ.rowLen 0)
 
 open scoped Classical in
-/-- The first row in which a sequence `λ + f` fails to be weakly decreasing, if any. -/
+/-- The first row in which a sequence $`\lambda + f` fails to be weakly decreasing, if any. -/
 private noncomputable def firstBadRow (lam : YoungDiagram) (f : ℕ → ℕ) : ℕ :=
   if h : ∃ k, lam.rowLen k + f k < lam.rowLen (k + 1) + f (k + 1) then Nat.find h else 0
 
@@ -215,7 +224,7 @@ private theorem firstBadRow_spec {f : ℕ → ℕ}
   rw [firstBadRow, dite_eq_left h]
   exact Nat.find_spec h
 
-/-- The row in which the rightmost bad column of `T` fails. -/
+/-- The row in which the rightmost bad column of {lean}`T` fails. -/
 private noncomputable def badRow (lam : YoungDiagram) (T : SemistandardYoungTableau μ) : ℕ :=
   firstBadRow lam (T.contentFromCol (badCol lam T))
 
@@ -234,8 +243,9 @@ private theorem not_isBadCol_of_badCol_lt {j : ℕ} (hj : badCol lam T < j) :
   intro hbad
   exact Nat.findGreatest_is_greatest hj (lt_rowLen_of_isBadCol hbad).le hbad
 
-/-- **The local picture at the bad column**: column `badCol` contains `badRow + 1` but not
-`badRow`, and `λ + c(T_{≥ badCol})` exceeds by exactly one at `badRow + 1`. -/
+/-- *The local picture at the bad column*: column {name}`badCol` contains {lean}`badRow + 1` but not
+{name}`badRow`, and $`\lambda + c(T_{\ge \operatorname{badCol}})` exceeds by exactly one at
+{lean}`badRow + 1`. -/
 private theorem badCol_spec (h : ¬ T.IsYamanouchi lam) :
     lam.rowLen (badRow lam T) + T.contentFromCol (badCol lam T) (badRow lam T) + 1 =
         lam.rowLen (badRow lam T + 1) + T.contentFromCol (badCol lam T) (badRow lam T + 1) ∧
@@ -254,7 +264,7 @@ private theorem badCol_spec (h : ¬ T.IsYamanouchi lam) :
   have h₄ := colCount_le_one T (badCol lam T) (badRow lam T + 1)
   omega
 
-/-- Column `badCol` contains no entry `badRow`. -/
+/-- Column {name}`badCol` contains no entry {name}`badRow`. -/
 private theorem ne_badRow_of_mem (h : ¬ T.IsYamanouchi lam) {r : ℕ}
     (hr : (r, badCol lam T) ∈ μ) : T r (badCol lam T) ≠ badRow lam T := by
   intro hT
@@ -262,7 +272,7 @@ private theorem ne_badRow_of_mem (h : ¬ T.IsYamanouchi lam) {r : ℕ}
   rw [colCount, card_eq_zero, filter_eq_empty_iff] at h0
   exact h0 ((YoungDiagram.mem_cells _).mpr hr) ⟨rfl, hT⟩
 
-/-- The letter `badRow + 1` occurs in column `badCol`. -/
+/-- The letter {lean}`badRow + 1` occurs in column {name}`badCol`. -/
 private theorem exists_eq_badRow_succ (h : ¬ T.IsYamanouchi lam) :
     ∃ r, (r, badCol lam T) ∈ μ ∧ T r (badCol lam T) = badRow lam T + 1 := by
   have h1 := (badCol_spec h).2.1
@@ -276,8 +286,8 @@ private theorem exists_eq_badRow_succ (h : ¬ T.IsYamanouchi lam) :
 
 /-! ### The Bender–Knuth involution on the columns left of a given one -/
 
-/-- Raise the entries in the columns `j, j + 1, …` by `s`, so that for `s` large they leave the
-range of a Bender–Knuth involution. -/
+/-- Raise the entries in the columns $`j, j + 1, \ldots` by {lean}`s`, so that for {lean}`s` large
+they leave the range of a Bender–Knuth involution. -/
 private def shiftFrom (T : SemistandardYoungTableau μ) (j s : ℕ) : SemistandardYoungTableau μ where
   entry r c := T r c + if j ≤ c ∧ (r, c) ∈ μ then s else 0
   row_weak' {r c₁ c₂} hc hmem := by
@@ -297,7 +307,7 @@ private theorem shiftFrom_apply (T : SemistandardYoungTableau μ) (j s r c : ℕ
     shiftFrom T j s r c = T r c + if j ≤ c ∧ (r, c) ∈ μ then s else 0 :=
   (rfl)
 
-/-- A cell of a raised column is outside the Bender–Knuth block at `k`. -/
+/-- A cell of a raised column is outside the Bender–Knuth block at {lean}`k`. -/
 private theorem not_inBlock_shiftFrom {j k r c : ℕ} (hc : j ≤ c) :
     ¬ (shiftFrom T j (k + 2)).InBlock k r c := by
   intro h
@@ -305,7 +315,8 @@ private theorem not_inBlock_shiftFrom {j k r c : ℕ} (hc : j ≤ c) :
   rw [shiftFrom_apply, ite_eq_left ⟨hc, hmem⟩] at hle
   omega
 
-/-- The Bender–Knuth involution at `k`, applied to the columns of `T` left of `j`. -/
+/-- The Bender–Knuth involution at {lean}`k`, applied to the columns of {lean}`T` left of {lean}`j`.
+-/
 private def leftBK (T : SemistandardYoungTableau μ) (j k : ℕ)
     (hT : ∀ r, (r, j) ∈ μ → T r j ≠ k) : SemistandardYoungTableau μ where
   entry r c := if c < j then (shiftFrom T j (k + 2)).benderKnuth k r c else T r c
@@ -354,7 +365,7 @@ variable {j k : ℕ} {hT : ∀ r, (r, j) ∈ μ → T r j ≠ k}
 private theorem leftBK_apply_of_le {r c : ℕ} (hc : j ≤ c) : leftBK T j k hT r c = T r c := by
   rw [leftBK_apply, ite_eq_right (not_lt.mpr hc)]
 
-/-- Inside the columns left of `j`, a cell carries a letter of the block exactly when it did
+/-- Inside the columns left of {lean}`j`, a cell carries a letter of the block exactly when it did
 before, and the other cells are untouched. -/
 private theorem leftBK_apply_of_lt {r c : ℕ} (hc : c < j) :
     (k ≤ leftBK T j k hT r c ∧ leftBK T j k hT r c ≤ k + 1 ↔ k ≤ T r c ∧ T r c ≤ k + 1) ∧
@@ -372,7 +383,7 @@ private theorem leftBK_apply_of_lt {r c : ℕ} (hc : c < j) :
   · rw [SemistandardYoungTableau.zeros _ hmem, T.zeros hmem]
     exact ⟨Iff.rfl, fun _ => rfl⟩
 
-/-- The involution writes no letter other than the ones already there and `k`, `k + 1`. -/
+/-- The involution writes no letter other than the ones already there and {lean}`k`, $`k + 1`. -/
 private theorem leftBK_apply_eq_or (r c : ℕ) :
     leftBK T j k hT r c = T r c ∨ leftBK T j k hT r c = k ∨ leftBK T j k hT r c = k + 1 := by
   by_cases hc : c < j
@@ -383,12 +394,12 @@ private theorem leftBK_apply_eq_or (r c : ℕ) :
     · exact Or.inl (h.2 hb)
   · exact Or.inl (leftBK_apply_of_le (not_lt.mp hc))
 
-/-- The construction does not change the columns from `j` on, so it can be applied again. -/
+/-- The construction does not change the columns from {lean}`j` on, so it can be applied again. -/
 private theorem leftBK_ne (r : ℕ) (hr : (r, j) ∈ μ) : leftBK T j k hT r j ≠ k := by
   rw [leftBK_apply_of_le le_rfl]
   exact hT r hr
 
-/-- Raising the columns from `j` on commutes with the construction. -/
+/-- Raising the columns from {lean}`j` on commutes with the construction. -/
 private theorem shiftFrom_leftBK :
     shiftFrom (leftBK T j k hT) j (k + 2) = (shiftFrom T j (k + 2)).benderKnuth k := by
   ext r c
@@ -399,7 +410,7 @@ private theorem shiftFrom_leftBK :
       benderKnuth_apply_of_not_inBlock _ k (not_inBlock_shiftFrom (not_lt.mp hc)),
       shiftFrom_apply]
 
-/-- **The construction is an involution.** -/
+/-- *The construction is an involution.* -/
 private theorem leftBK_leftBK : leftBK (leftBK T j k hT) j k leftBK_ne = T := by
   ext r c
   rw [leftBK_apply]
@@ -408,7 +419,7 @@ private theorem leftBK_leftBK : leftBK (leftBK T j k hT) j k leftBK_ne = T := by
       ite_eq_right fun h => absurd h.1 (not_le.mpr hc), add_zero]
   · rw [ite_eq_right hc, leftBK_apply_of_le (not_lt.mp hc)]
 
-/-- The columns from `j` on keep their content. -/
+/-- The columns from {lean}`j` on keep their content. -/
 private theorem contentFromCol_leftBK {j' : ℕ} (hj : j ≤ j') (x : ℕ) :
     (leftBK T j k hT).contentFromCol j' x = T.contentFromCol j' x := by
   simp only [contentFromCol]
@@ -420,7 +431,7 @@ private theorem contentFromCol_leftBK {j' : ℕ} (hj : j ≤ j') (x : ℕ) :
   · rintro ⟨hc, hx⟩
     exact ⟨hc, (leftBK_apply_of_le (hj.trans hc)).trans hx⟩
 
-/-- The content of the columns left of `j`. -/
+/-- The content of the columns left of {lean}`j`. -/
 private def contentBeforeCol (T : SemistandardYoungTableau μ) (j x : ℕ) : ℕ :=
   #{c ∈ μ.cells | c.2 < j ∧ T c.1 c.2 = x}
 
@@ -434,7 +445,8 @@ private theorem content_eq_contentBeforeCol_add (T : SemistandardYoungTableau μ
   · refine disjoint_filter.mpr fun c _ h h' => ?_
     omega
 
-/-- **The construction exchanges the content of the columns left of `j` at `k` and `k + 1`.** -/
+/-- *The construction exchanges the content of the columns left of {lean}`j` at {lean}`k` and
+$`k + 1`.* -/
 private theorem contentBeforeCol_leftBK (x : ℕ) :
     contentBeforeCol (leftBK T j k hT) j x = contentBeforeCol T j (Equiv.swap k (k + 1) x) := by
   set S := shiftFrom T j (k + 2)
@@ -488,9 +500,9 @@ private theorem contentBeforeCol_leftBK (x : ℕ) :
 /-! ### Stembridge's involution -/
 
 open scoped Classical in
-/-- **Stembridge's involution.** On a tableau that is not `λ`-Yamanouchi, apply the
-Bender–Knuth involution at the first failing row `k` of the rightmost failing column `j` to the
-columns left of `j`; on a `λ`-Yamanouchi tableau, do nothing. -/
+/-- *Stembridge's involution.* On a tableau that is not $`\lambda`-Yamanouchi, apply the
+Bender–Knuth involution at the first failing row $`k` of the rightmost failing column $`j` to the
+columns left of $`j`; on a $`\lambda`-Yamanouchi tableau, do nothing. -/
 noncomputable def stembridgeInvolution (lam : YoungDiagram) (T : SemistandardYoungTableau μ) :
     SemistandardYoungTableau μ :=
   if h : T.IsYamanouchi lam then T
@@ -522,7 +534,7 @@ private theorem badCol_leftBK (h : ¬ T.IsYamanouchi lam) {hT} :
   rw [badRow_def (T := leftBK T (badCol lam T) (badRow lam T) hT), hj]
   exact congrArg (firstBadRow lam) (funext fun x => contentFromCol_leftBK le_rfl x)
 
-/-- **Stembridge's involution preserves being `λ`-Yamanouchi.** -/
+/-- *Stembridge's involution preserves being $`\lambda`-Yamanouchi.* -/
 @[simp]
 theorem isYamanouchi_stembridgeInvolution_iff :
     (T.stembridgeInvolution lam).IsYamanouchi lam ↔ T.IsYamanouchi lam := by
@@ -534,7 +546,7 @@ theorem isYamanouchi_stembridgeInvolution_iff :
     refine ⟨badCol lam T, ?_⟩
     simpa only [IsBadCol, contentFromCol_leftBK le_rfl] using isBadCol_badCol h
 
-/-- **Stembridge's involution is an involution.** -/
+/-- *Stembridge's involution is an involution.* -/
 @[simp]
 theorem stembridgeInvolution_stembridgeInvolution :
     (T.stembridgeInvolution lam).stembridgeInvolution lam = T := by
@@ -552,10 +564,10 @@ theorem stembridgeInvolution_involutive (lam μ : YoungDiagram) :
     Function.Involutive fun T : SemistandardYoungTableau μ => T.stembridgeInvolution lam :=
   fun _ => stembridgeInvolution_stembridgeInvolution
 
-/-- **Stembridge's involution transposes the shifted content at two adjacent letters.** Off the
-`λ`-Yamanouchi tableaux there is a letter `k` such that `k + 1` occurs in `T`, the involution
-writes no letter other than those of `T` and `k`, `k + 1`, and the shifted content
-`e_x = λ_x + c_x(T) - x` of the image is `e ∘ (k k+1)`. -/
+/-- *Stembridge's involution transposes the shifted content at two adjacent letters.* Off the
+$`\lambda`-Yamanouchi tableaux there is a letter $`k` such that $`k + 1` occurs in {lean}`T`, the
+involution writes no letter other than those of {lean}`T` and $`k`, $`k + 1`, and the shifted
+content $`e_x = \lambda_x + c_x(T) - x` of the image is $`e \circ (k k+1)`. -/
 theorem exists_intCast_rowLen_add_content_stembridgeInvolution (h : ¬ T.IsYamanouchi lam) :
     ∃ k, (∃ r c, (r, c) ∈ μ ∧ T r c = k + 1) ∧
       (∀ r c, T.stembridgeInvolution lam r c = T r c ∨ T.stembridgeInvolution lam r c = k ∨

@@ -13,6 +13,9 @@ import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Set.Card
 import Mathlib.Tactic.DeriveFintype
 import TauCeti.Combinatorics.SimpleGraph.Clique.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frucht's theorem
@@ -21,34 +24,36 @@ Every finite group is the automorphism group of a finite cubic graph in the same
 
 ## Construction
 
-Given a group `Γ` and a family `s : Fin m → Γ`, we build a 3-regular graph on `(20 + 10m)|Γ|`
-vertices. Each group element `g : Γ` owns a chain of `L = 6 + 3m` triangles
-`T₀(g), …, T_{L-1}(g)` with vertices `a, b, c` linked by `b_i(g) ~ a_{i+1}(g)`, an anchor edge
-`a₀(g) ~ c₂(g)`, two auxiliary vertices `z₁(g)` (adjacent to `c₀(g), c₃(g), b_{L-1}(g)`)
-and `z₂(g)` (adjacent to `c₁(g), c₄(g), c_{L-1}(g)`), and `m` connector vertices `w_k(g)`
-(adjacent to `c_{5+3k}(g)`, `c_{6+3k}(g)`, and `c_{7+3k}(g * s k)`).
+Given a group $`\Gamma` and a family $`s : \operatorname{Fin}(m) \to \Gamma`, we build a 3-regular
+graph on $`(20 + 10m)|\Gamma|` vertices. Each group element $`g : \Gamma` owns a chain of
+$`L = 6 + 3m` triangles $`T_0(g), \ldots, T_{L-1}(g)` with vertices $`a, b, c` linked by
+$`b_i(g) \sim a_{i+1}(g)`, an anchor edge $`a_0(g) \sim c_2(g)`, two auxiliary vertices $`z_1(g)`
+(adjacent to $`c_0(g), c_3(g), b_{L-1}(g)`) and $`z_2(g)` (adjacent to
+$`c_1(g), c_4(g), c_{L-1}(g)`), and $`m` connector vertices $`w_k(g)` (adjacent to $`c_{5+3k}(g)`,
+$`c_{6+3k}(g)`, and $`c_{7+3k}(g \cdot s(k))`).
 
-Every vertex has degree `3`, and the only triangles are the blocks `T_i(g)`. Because `T₂(g)` is
-the unique triangle whose external neighbours all lie in triangles, and its neighbour `T₃(g)` is
-adjacent to neither `T₀(g)` nor `T₁(g)`, any automorphism maps each block `g` rigidly to `f g`
-along the chain, sending `z₁(g)`, `z₂(g)`, `w_k(g)` to `z₁(f g)`, `z₂(f g)`, `w_k(f g)` and
-forcing `f (g * s k) = f g * s k`. When `s` is surjective, `f g = f 1 * g`, so the automorphism
-group is isomorphic to `Γ` via left multiplication.
+Every vertex has degree $`3`, and the only triangles are the blocks $`T_i(g)`. Because $`T_2(g)` is
+the unique triangle whose external neighbours all lie in triangles, and its neighbour $`T_3(g)` is
+adjacent to neither $`T_0(g)` nor $`T_1(g)`, any automorphism maps each block $`g` rigidly to
+$`f(g)` along the chain, sending $`z_1(g)`, $`z_2(g)`, $`w_k(g)` to $`z_1(f g)`, $`z_2(f g)`,
+$`w_k(f g)` and forcing $`f(g \cdot s(k)) = f(g) \cdot s(k)`. When $`s` is surjective,
+$`f(g) = f(1) \cdot g`, so the automorphism group is isomorphic to $`\Gamma` via left
+multiplication.
 
 ## Main results
 
-* `TauCeti.exists_cubic_aut_mulEquiv`: every finite group is the automorphism group of a
+* {forward}`TauCeti.exists_cubic_aut_mulEquiv`: every finite group is the automorphism group of a
   finite cubic graph in the same universe.
-* `TauCeti.exists_aut_mulEquiv`: every finite group is the automorphism group of a finite
+* {forward}`TauCeti.exists_aut_mulEquiv`: every finite group is the automorphism group of a finite
   simple graph in the same universe.
 
 ## References
 
-* R. Frucht, *Graphs of degree three with a given abstract group*, Canad. J. Math. 1 (1949),
+* R. Frucht, _Graphs of degree three with a given abstract group_, Canad. J. Math. 1 (1949),
   365–378.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993), p. 117.
-* P. J. Cameron, *Automorphisms of graphs*, in L. W. Beineke, R. J. Wilson (eds.),
-  *Topics in Algebraic Graph Theory*, Cambridge University Press (2004), Theorem 5.1, p. 142.
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993), p. 117.
+* P. J. Cameron, _Automorphisms of graphs_, in L. W. Beineke, R. J. Wilson (eds.),
+  _Topics in Algebraic Graph Theory_, Cambridge University Press (2004), Theorem 5.1, p. 142.
 -/
 
 universe u
@@ -59,18 +64,18 @@ open SimpleGraph
 
 namespace Frucht
 
-/-- Position of a vertex inside a triangle block `T_i(g)`. -/
+/-- Position of a vertex inside a triangle block $`T_i(g)`. -/
 inductive TriPos : Type
   | a | b | c
   deriving DecidableEq, Fintype
 
-/-- Cyclic successor on `TriPos`. -/
+/-- Cyclic successor on {name}`TriPos`. -/
 def TriPos.next : TriPos → TriPos
   | .a => .b
   | .b => .c
   | .c => .a
 
-/-- Cyclic predecessor on `TriPos`. -/
+/-- Cyclic predecessor on {name}`TriPos`. -/
 def TriPos.prev : TriPos → TriPos
   | .a => .c
   | .b => .a
@@ -97,7 +102,7 @@ lemma TriPos.eq_of_ne_of_ne {p q r x : TriPos} (hpq : p ≠ q) (hpr : p ≠ r) (
     (hxp : x ≠ p) (hxq : x ≠ q) : x = r := by
   cases p <;> cases q <;> cases r <;> cases x <;> simp_all
 
-/-- Vertices of the cubic Frucht graph for a group `Γ` and `m` indexed elements. -/
+/-- Vertices of the cubic Frucht graph for a group {lean}`Γ` and {lean}`m` indexed elements. -/
 inductive Vert (Γ : Type u) (m : ℕ) : Type u
   | tri (i : Fin (6 + 3 * m)) (p : TriPos) (g : Γ)
   | z1 (g : Γ)
@@ -105,7 +110,7 @@ inductive Vert (Γ : Type u) (m : ℕ) : Type u
   | w (k : Fin m) (g : Γ)
   deriving DecidableEq, Fintype
 
-/-- Whether a vertex lies in one of the triangle blocks `T_i(g)`. -/
+/-- Whether a vertex lies in one of the triangle blocks $`T_i(g)`. -/
 def Vert.isTri {Γ : Type u} {m : ℕ} : Vert Γ m → Prop
   | .tri _ _ _ => True
   | _ => False
@@ -132,7 +137,7 @@ def Vert.grp {Γ : Type u} {m : ℕ} : Vert Γ m → Γ
 section Graph
 variable {Γ : Type u} [Group Γ] {m : ℕ} (s : Fin m → Γ)
 
-/-- The unique external neighbour of a triangle vertex `tri i p g`. -/
+/-- The unique external neighbour of a triangle vertex $`\operatorname{tri}(i, p, g)`. -/
 def extNbr (i : Fin (6 + 3 * m)) (p : TriPos) (g : Γ) : Vert Γ m :=
   match p with
   | .a =>
@@ -253,7 +258,7 @@ def fruchtAdj (u v : Vert Γ m) : Prop :=
   (∃ i p g, u = .tri i p g ∧ v = extNbr s i p g) ∨
   (∃ i p g, v = .tri i p g ∧ u = extNbr s i p g)
 
-/-- The cubic Frucht graph associated to `s : Fin m → Γ`. -/
+/-- The cubic Frucht graph associated to {lean}`s : Fin m → Γ`. -/
 def fruchtGraph : SimpleGraph (Vert Γ m) where
   Adj := fruchtAdj s
   symm := ⟨fun _ _ h => by
@@ -489,7 +494,7 @@ lemma fruchtGraph_isRegularOfDegree [Fintype Γ] [DecidableRel (fruchtGraph s).A
     (fruchtGraph s).IsRegularOfDegree 3 :=
   fun v => (ncard_neighborSet (fruchtGraph s) v).symm.trans (fruchtGraph_ncard_neighborSet s v)
 
-/-- Left multiplication by `h : Γ` on `Vert Γ m`. -/
+/-- Left multiplication by $`h : \Gamma` on {lean}`Vert Γ m`. -/
 def mulLeft (h : Γ) : Vert Γ m → Vert Γ m
   | .tri i p g => .tri i p (h * g)
   | .z1 g => .z1 (h * g)
@@ -537,7 +542,7 @@ lemma mulLeft_extNbr (h : Γ) (i : Fin (6 + 3 * m)) (p : TriPos) (g : Γ) :
     | r + 5, _ =>
       dsimp only [extNbr]; split_ifs <;> simp [mul_assoc]
 
-/-- Left multiplication by `h : Γ` as an automorphism of `fruchtGraph s`. -/
+/-- Left multiplication by $`h : \Gamma` as an automorphism of {lean}`fruchtGraph s`. -/
 def mulLeftIso (h : Γ) : fruchtGraph s ≃g fruchtGraph s where
   toFun := mulLeft h
   invFun := mulLeft h⁻¹
@@ -566,7 +571,7 @@ def mulLeftIso (h : Γ) : fruchtGraph s ≃g fruchtGraph s where
 @[simp] lemma mulLeftIso_apply (h : Γ) (v : Vert Γ m) :
     mulLeftIso s h v = mulLeft h v := rfl
 
-/-- The left regular action `Γ →* (fruchtGraph s ≃g fruchtGraph s)`. -/
+/-- The left regular action {lean}`Γ →* (fruchtGraph s ≃g fruchtGraph s)`. -/
 def mulLeftHom : Γ →* (fruchtGraph s ≃g fruchtGraph s) where
   toFun := mulLeftIso s
   map_one' := by ext v; cases v <;> simp
@@ -802,7 +807,7 @@ lemma map_tri_third {i : Fin (6 + 3 * m)} {p₁ p₂ p₃ : TriPos} {g h : Γ}
   rw [← hφ2] at h3
   exact h23 (by simpa using (φ.injective h3).symm)
 
-/-- The permutation of `Γ` induced by `φ` on the anchor triangle `T₂(g)`. -/
+/-- The permutation of {lean}`Γ` induced by {lean}`φ` on the anchor triangle $`T_2(g)`. -/
 def grpMap (g : Γ) : Γ := (φ (.tri ⟨2, by omega⟩ .b g)).grp
 
 lemma map_tri_two_idx (p : TriPos) (g : Γ) :
@@ -825,9 +830,11 @@ lemma map_tri_two_idx (p : TriPos) (g : Γ) :
   have hj2 : j = ⟨2, by omega⟩ := Fin.ext ((all_extNbr_isTri_iff s j h).1 hall)
   subst hj2; rw [hgrp]; exact ⟨q, hφ⟩
 
-/-- No automorphism `φ` sends `T₃(g).a` to a vertex `tri i₁ p₁ (grpMap φ g)` such that a
-different position `p₁'` of `T_{i₁}(grpMap φ g)` has an external step to some
-`T_{i₀}(grpMap φ g)`, which in turn has an external step into `T₂(grpMap φ g)`. -/
+/-- No automorphism {lean}`φ` sends the vertex $`a` of $`T_3(g)` to a vertex
+$`\operatorname{tri}(i_1, p_1, \operatorname{grpMap}(\varphi, g))` such that a different position
+{lean}`p₁'` of $`T_{i_1}(\operatorname{grpMap}(\varphi, g))` has an external step to some
+$`T_{i_0}(\operatorname{grpMap}(\varphi, g))`, which in turn has an external step into
+$`T_2(\operatorname{grpMap}(\varphi, g))`. -/
 lemma false_of_map_tri_three_a_eq_of_extNbr_eq {g : Γ}
     {i₁ i₀ : Fin (6 + 3 * m)} {p₁ p₁' p₀ p₀' q₂ : TriPos}
     (hp₁ : p₁' ≠ p₁)
@@ -1085,7 +1092,7 @@ namespace TauCeti
 
 open SimpleGraph
 
-/-- **Frucht's theorem (cubic version).** Every finite group is the automorphism group of a finite
+/-- *Frucht's theorem (cubic version).* Every finite group is the automorphism group of a finite
 cubic graph in the same universe. -/
 theorem exists_cubic_aut_mulEquiv (Γ' : Type u) [Group Γ'] [Finite Γ'] :
     ∃ (V : Type u) (_ : Fintype V) (X : SimpleGraph V) (_ : DecidableRel X.Adj),
@@ -1098,7 +1105,7 @@ theorem exists_cubic_aut_mulEquiv (Γ' : Type u) [Group Γ'] [Finite Γ'] :
     ⟨(MulEquiv.ofBijective (Frucht.mulLeftHom e)
       (Frucht.mulLeftHom_bijective e e.surjective)).symm⟩⟩
 
-/-- **Frucht's theorem.** Every finite group is the automorphism group of a finite simple graph in
+/-- *Frucht's theorem.* Every finite group is the automorphism group of a finite simple graph in
 the same universe. -/
 theorem exists_aut_mulEquiv (Γ' : Type u) [Group Γ'] [Finite Γ'] :
     ∃ (V : Type u) (_ : Fintype V) (X : SimpleGraph V),

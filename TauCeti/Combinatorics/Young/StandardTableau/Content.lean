@@ -11,51 +11,56 @@ import TauCeti.Combinatorics.Young.StandardTableau.Order
 import TauCeti.Combinatorics.Young.StandardTableau.Separation
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contents of labels in standard Young tableaux
 
-The content of a label `k` in a tableau `t` is `YoungTableau.labelContent t k`, the column minus the
-row of the cell carrying `k`. This file records the facts about the contents of the labels of a
-standard Young tableau that govern Young's seminormal form, chiefly of the nearby labels `k`,
-`k + 1` and `k + 2`: in that form
-the simple transposition of `k` and `k + 1` acts through the *axial distance*
-`labelContent T (k + 1) - labelContent T k`:
+The content of a label $`k` in a tableau $`t` is
+{forward_lean (ns := TauCeti.YoungTableau)}`YoungTableau.labelContent t k`, the column minus the row
+of the cell carrying $`k`. This file records the facts about the contents of the labels of a
+standard Young tableau that govern Young's seminormal form, chiefly of the nearby labels $`k`,
+$`k + 1` and $`k + 2`: in that form the simple transposition of $`k` and $`k + 1` acts through the
+_axial distance_ $`\operatorname{labelContent}(T, k + 1) - \operatorname{labelContent}(T, k)`:
 
-* the axial distance is the difference of the contents of the cells carrying `k + 1` and `k`
-  (`TauCeti.YoungTableau.axialDistance_eq_of_apply_eq`);
+* the axial distance is the difference of the contents of the cells carrying $`k + 1` and $`k`
+  ({forward}`TauCeti.YoungTableau.axialDistance_eq_of_apply_eq`);
 * contents of labels differ by less than the number of cells
-  (`TauCeti.YoungTableau.abs_labelContent_sub_lt_card`), and transposing negates axial distances
-  (`TauCeti.YoungTableau.axialDistance_transpose`);
-* the label `0` of a standard tableau has content `0`
-  (`TauCeti.StandardYoungTableau.labelContent_zero`);
+  ({forward}`TauCeti.YoungTableau.abs_labelContent_sub_lt_card`), and transposing negates axial
+  distances ({forward}`TauCeti.YoungTableau.axialDistance_transpose`);
+* the label $`0` of a standard tableau has content $`0`
+  ({forward}`TauCeti.StandardYoungTableau.labelContent_zero`);
 * two labels differing by at most two lie on different diagonals, so their contents differ
-  (`TauCeti.StandardYoungTableau.labelContent_ne_of_lt_of_le_add_two`);
-* the axial distance `YoungTableau.axialDistance` of the labels `k` and `k + 1` of a standard
-  tableau is nonzero (`TauCeti.StandardYoungTableau.axialDistance_ne_zero`); it is `1` exactly
-  when the two labels lie in one row, and `-1` exactly when they lie in one column
-  (`TauCeti.StandardYoungTableau.axialDistance_eq_one_iff`,
-  `TauCeti.StandardYoungTableau.axialDistance_eq_neg_one_iff`);
-* exchanging the labels `k` and `k + 1` of a standard tableau gives a standard tableau as soon as
-  the axial distance is not `1` or `-1`, that is, as soon as the two labels do not lie next to each
-  other in one row or one column (`TauCeti.StandardYoungTableau.swap`); this changes the tableau
-  (`TauCeti.StandardYoungTableau.swap_ne_self`) and negates the axial distance
-  (`TauCeti.YoungTableau.axialDistance_relabel_swap`); otherwise the exchange is not standard
-  (`TauCeti.StandardYoungTableau.exists_toTableau_eq_relabel_swap_iff`);
-* restoring a deleted corner with the largest label (`TauCeti.StandardYoungTableau.extend`) keeps
-  the contents and axial distances of the other labels
-  (`TauCeti.StandardYoungTableau.labelContent_extend`,
-  `TauCeti.StandardYoungTableau.axialDistance_extend`) and commutes with exchanging labels
-  (`TauCeti.StandardYoungTableau.extend_swap`), so exchanging two labels other than the largest
-  does not change whether a tableau is obtained by restoring a given corner
-  (`TauCeti.StandardYoungTableau.swap_mem_range_extend_iff`);
+  ({forward}`TauCeti.StandardYoungTableau.labelContent_ne_of_lt_of_le_add_two`);
+* the axial distance
+  {forward (full := TauCeti.YoungTableau.axialDistance)}`YoungTableau.axialDistance` of the labels
+  $`k` and $`k + 1` of a standard tableau is nonzero
+  ({forward}`TauCeti.StandardYoungTableau.axialDistance_ne_zero`); it is $`1` exactly when the two
+  labels lie in one row, and $`-1` exactly when they lie in one column
+  ({forward}`TauCeti.StandardYoungTableau.axialDistance_eq_one_iff`,
+  {forward}`TauCeti.StandardYoungTableau.axialDistance_eq_neg_one_iff`);
+* exchanging the labels $`k` and $`k + 1` of a standard tableau gives a standard tableau as soon as
+  the axial distance is not $`1` or $`-1`, that is, as soon as the two labels do not lie next to
+  each other in one row or one column ({forward}`TauCeti.StandardYoungTableau.swap`); this changes
+  the tableau ({forward}`TauCeti.StandardYoungTableau.swap_ne_self`) and negates the axial distance
+  ({forward}`TauCeti.YoungTableau.axialDistance_relabel_swap`); otherwise the exchange is not
+  standard ({forward}`TauCeti.StandardYoungTableau.exists_toTableau_eq_relabel_swap_iff`);
+* restoring a deleted corner with the largest label ({name}`TauCeti.StandardYoungTableau.extend`)
+  keeps the contents and axial distances of the other labels
+  ({forward}`TauCeti.StandardYoungTableau.labelContent_extend`,
+  {forward}`TauCeti.StandardYoungTableau.axialDistance_extend`) and commutes with exchanging labels
+  ({forward}`TauCeti.StandardYoungTableau.extend_swap`), so exchanging two labels other than the
+  largest does not change whether a tableau is obtained by restoring a given corner
+  ({forward}`TauCeti.StandardYoungTableau.swap_mem_range_extend_iff`);
 * a standard tableau is determined by the contents of all its labels
-  (`TauCeti.StandardYoungTableau.labelContent_injective`), so the Jucys–Murphy eigenvalues of
-  Young's seminormal basis vectors tell the tableaux apart.
+  ({forward}`TauCeti.StandardYoungTableau.labelContent_injective`), so the Jucys–Murphy eigenvalues
+  of Young's seminormal basis vectors tell the tableaux apart.
 
 ## References
 
-* A. Ram, *Seminormal representations of Weyl groups and Iwahori-Hecke algebras*, Proc. London
+* A. Ram, _Seminormal representations of Weyl groups and Iwahori-Hecke algebras_, Proc. London
   Math. Soc. 75 (1997), 99–133.
 -/
 
@@ -67,8 +72,9 @@ namespace YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The *axial distance* `labelContent t (k + 1) - labelContent t k` of the labels `k` and
-`k + 1` of a tableau `t`. -/
+/-- The _axial distance_
+$`\operatorname{labelContent}(t, k + 1) - \operatorname{labelContent}(t, k)` of the labels {lean}`k`
+and $`k + 1` of a tableau {lean}`t`. -/
 def axialDistance (t : YoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card) : ℤ :=
   labelContent t ⟨k + 1, hk⟩ - labelContent t ⟨k, by omega⟩
 
@@ -76,8 +82,8 @@ theorem axialDistance_def (t : YoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card)
     axialDistance t k hk = labelContent t ⟨k + 1, hk⟩ - labelContent t ⟨k, by omega⟩ := by
   rw [axialDistance]
 
-/-- The axial distance of the labels `k` and `k + 1` is the content of the cell carrying `k + 1`
-minus the content of the cell carrying `k`. -/
+/-- The axial distance of the labels {lean}`k` and $`k + 1` is the content of the cell carrying
+$`k + 1` minus the content of the cell carrying {lean}`k`. -/
 theorem axialDistance_eq_of_apply_eq (t : YoungTableau μ) {k : ℕ} {hk : k + 1 < μ.card}
     {c d : ↥μ.cells} (hc : t c = ⟨k, by omega⟩) (hd : t d = ⟨k + 1, hk⟩) :
     axialDistance t k hk = YoungDiagram.cellContent d - YoungDiagram.cellContent c := by
@@ -103,7 +109,7 @@ theorem axialDistance_transpose (t : YoungTableau μ) (k : ℕ) (hk : k + 1 < μ
   simp only [axialDistance_def, labelContent_transpose, Fin.cast_mk]
   ring
 
-/-- Exchanging the labels `k` and `k + 1` negates their axial distance. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` negates their axial distance. -/
 @[simp]
 theorem axialDistance_relabel_swap (t : YoungTableau μ) (k : ℕ) (hk : k + 1 < μ.card) :
     axialDistance (relabel (Equiv.swap ⟨k, by omega⟩ ⟨k + 1, hk⟩) t) k hk =
@@ -125,8 +131,8 @@ theorem labelContent_cast {μ ν : YoungDiagram} (h : μ = ν)
 
 variable {μ : YoungDiagram} (T : StandardYoungTableau μ)
 
-/-- The label `0` of a standard Young tableau has content `0`: it is carried by the cell
-`(0, 0)`. -/
+/-- The label $`0` of a standard Young tableau has content $`0`: it is carried by the cell
+$`(0, 0)`. -/
 @[simp]
 theorem labelContent_mk_zero (h : 0 < μ.card) :
     YoungTableau.labelContent T.toTableau ⟨0, h⟩ = 0 := by
@@ -138,7 +144,7 @@ theorem labelContent_mk_zero (h : 0 < μ.card) :
   rw [hcT, Fin.lt_def] at hlt
   exact Nat.not_lt_zero _ hlt
 
-/-- The label `0` of a standard Young tableau has content `0`. -/
+/-- The label $`0` of a standard Young tableau has content $`0`. -/
 @[simp]
 theorem labelContent_zero [NeZero μ.card] : YoungTableau.labelContent T.toTableau 0 = 0 :=
   T.labelContent_mk_zero (Nat.pos_of_neZero _)
@@ -191,8 +197,8 @@ private theorem eq_add_one_of_col {i₁ i₂ j : ℕ} (hi : i₁ < i₂) (hcell 
     i₂ = i₁ + 1 :=
   T.transpose.eq_add_one_of_row hi (YoungDiagram.mem_transpose.mpr hcell) (by simpa using hcons)
 
-/-- The cells carrying consecutive labels `k` and `k + 1` of a standard tableau are adjacent in a
-row, adjacent in a column, or strictly below-left or strictly above-right of each other. -/
+/-- The cells carrying consecutive labels {lean}`k` and $`k + 1` of a standard tableau are adjacent
+in a row, adjacent in a column, or strictly below-left or strictly above-right of each other. -/
 private theorem cells_of_consecutive {k : ℕ} (hk : k + 1 < μ.card) {i₁ j₁ i₂ j₂ : ℕ}
     (hc : (i₁, j₁) ∈ μ) (hd : (i₂, j₂) ∈ μ) (h₁ : T ⟨(i₁, j₁), hc⟩ = ⟨k, by omega⟩)
     (h₂ : T ⟨(i₂, j₂), hd⟩ = ⟨k + 1, hk⟩) :
@@ -224,8 +230,8 @@ private theorem cells_of_consecutive {k : ℕ} (hk : k + 1 < μ.card) {i₁ j₁
     · exact Or.inr (Or.inr (Or.inr ⟨hi, hj⟩))
     · exact absurd ⟨hi.le, hj⟩ hnot
 
-/-- The axial distance of the labels `k` and `k + 1` of a standard tableau is `1` exactly when
-they lie in one row. -/
+/-- The axial distance of the labels {lean}`k` and $`k + 1` of a standard tableau is $`1` exactly
+when they lie in one row. -/
 theorem axialDistance_eq_one_iff (k : ℕ) (hk : k + 1 < μ.card) :
     YoungTableau.axialDistance T.toTableau k hk = 1 ↔
       YoungTableau.rowIndex T.toTableau ⟨k + 1, hk⟩ =
@@ -237,8 +243,8 @@ theorem axialDistance_eq_one_iff (k : ℕ) (hk : k + 1 < μ.card) :
   simp only [YoungDiagram.cellContent_mk]
   rcases T.cells_of_consecutive hk hc hd h₁ h₂ with h | h | h | h <;> omega
 
-/-- The axial distance of the labels `k` and `k + 1` of a standard tableau is `-1` exactly when
-they lie in one column. -/
+/-- The axial distance of the labels {lean}`k` and $`k + 1` of a standard tableau is $`-1` exactly
+when they lie in one column. -/
 theorem axialDistance_eq_neg_one_iff (k : ℕ) (hk : k + 1 < μ.card) :
     YoungTableau.axialDistance T.toTableau k hk = -1 ↔
       YoungTableau.colIndex T.toTableau ⟨k + 1, hk⟩ =
@@ -250,10 +256,10 @@ theorem axialDistance_eq_neg_one_iff (k : ℕ) (hk : k + 1 < μ.card) :
   simp only [YoungDiagram.cellContent_mk]
   rcases T.cells_of_consecutive hk hc hd h₁ h₂ with h | h | h | h <;> omega
 
-/-- Exchanging the labels `k` and `k + 1` of a standard Young tableau whose axial distance
-`content (k + 1) - content k` is neither `1` nor `-1`. These two labels then lie neither next to
-each other in a row (axial distance `1`) nor next to each other in a column (axial distance
-`-1`), and the result is again standard. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` of a standard Young tableau whose axial distance
+$`\operatorname{content}(k + 1) - \operatorname{content}(k)` is neither $`1` nor $`-1`. These two
+labels then lie neither next to each other in a row (axial distance $`1`) nor next to each other in
+a column (axial distance $`-1`), and the result is again standard. -/
 def swap (k : ℕ) (hk : k + 1 < μ.card) (h : |YoungTableau.axialDistance T.toTableau k hk| ≠ 1) :
     StandardYoungTableau μ where
   toTableau := YoungTableau.relabel (Equiv.swap ⟨k, by omega⟩ ⟨k + 1, hk⟩) T.toTableau
@@ -274,36 +280,37 @@ def swap (k : ℕ) (hk : k + 1 < μ.card) (h : |YoungTableau.axialDistance T.toT
     rw [YoungTableau.axialDistance_eq_of_apply_eq T.toTableau ha hb]
     simp
 
-/-- The underlying tableau of `T.swap k hk h` is `T` relabeled by the transposition of `k` and
-`k + 1`. -/
+/-- The underlying tableau of {lean}`T.swap k hk h` is {lean}`T` relabeled by the transposition of
+{lean}`k` and $`k + 1`. -/
 @[simp]
 theorem toTableau_swap (k : ℕ) (hk : k + 1 < μ.card) (h) :
     (T.swap k hk h).toTableau =
       YoungTableau.relabel (Equiv.swap ⟨k, by omega⟩ ⟨k + 1, hk⟩) T.toTableau :=
   (rfl)
 
-/-- The label of a cell in `T.swap k hk h` is its label in `T` with `k` and `k + 1`
-exchanged. -/
+/-- The label of a cell in {lean}`T.swap k hk h` is its label in {lean}`T` with {lean}`k` and
+$`k + 1` exchanged. -/
 @[simp]
 theorem swap_apply (k : ℕ) (hk : k + 1 < μ.card) (h) (c : ↥μ.cells) :
     T.swap k hk h c = Equiv.swap ⟨k, by omega⟩ ⟨k + 1, hk⟩ (T c) := by
   rw [← toTableau_apply, toTableau_swap, YoungTableau.relabel_apply, toTableau_apply]
 
-/-- Exchanging the labels `k` and `k + 1` of a standard tableau negates their axial distance. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` of a standard tableau negates their axial distance.
+-/
 theorem axialDistance_swap (k : ℕ) (hk : k + 1 < μ.card) (h) :
     YoungTableau.axialDistance (T.swap k hk h).toTableau k hk =
       -YoungTableau.axialDistance T.toTableau k hk := by
   rw [toTableau_swap, YoungTableau.axialDistance_relabel_swap]
 
-/-- The axial distance of the labels `k` and `k + 1` of a standard tableau is nonzero. -/
+/-- The axial distance of the labels {lean}`k` and $`k + 1` of a standard tableau is nonzero. -/
 theorem axialDistance_ne_zero (k : ℕ) (hk : k + 1 < μ.card) :
     YoungTableau.axialDistance T.toTableau k hk ≠ 0 := by
   rw [YoungTableau.axialDistance_def, sub_ne_zero]
   exact (T.labelContent_ne_of_lt_of_le_add_two (Fin.mk_lt_mk.mpr (Nat.lt_add_one k))
     (by simp only; omega)).symm
 
-/-- Exchanging the labels `k` and `k + 1` of a standard tableau gives a standard tableau exactly
-when their axial distance is not `1` or `-1`. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` of a standard tableau gives a standard tableau
+exactly when their axial distance is not $`1` or $`-1`. -/
 theorem exists_toTableau_eq_relabel_swap_iff (k : ℕ) (hk : k + 1 < μ.card) :
     (∃ U : StandardYoungTableau μ,
         U.toTableau = YoungTableau.relabel (Equiv.swap ⟨k, by omega⟩ ⟨k + 1, hk⟩) T.toTableau) ↔
@@ -322,7 +329,7 @@ theorem exists_toTableau_eq_relabel_swap_iff (k : ℕ) (hk : k + 1 < μ.card) :
     Equiv.swap_apply_right, Fin.mk_lt_mk] at hlt
   omega
 
-/-- Exchanging the labels `k` and `k + 1` changes the tableau. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` changes the tableau. -/
 theorem swap_ne_self (k : ℕ) (hk : k + 1 < μ.card) (h) : T.swap k hk h ≠ T := by
   intro hT
   have := congrArg (fun U : StandardYoungTableau μ => U.toTableau (T.toTableau.symm ⟨k, by omega⟩))
@@ -331,13 +338,13 @@ theorem swap_ne_self (k : ℕ) (hk : k + 1 < μ.card) (h) : T.swap k hk h ≠ T 
     Equiv.swap_apply_left, Fin.mk.injEq] at this
   omega
 
-/-- Exchanging the labels `k` and `k + 1` twice returns the original tableau. -/
+/-- Exchanging the labels {lean}`k` and $`k + 1` twice returns the original tableau. -/
 @[simp]
 theorem swap_swap (k : ℕ) (hk : k + 1 < μ.card) (h h') : (T.swap k hk h).swap k hk h' = T :=
   toTableau_injective (by simp)
 
-/-- Transposing commutes with exchanging the labels `k` and `k + 1`; transposition negates the
-axial distance, so the exchange is allowed on both sides. -/
+/-- Transposing commutes with exchanging the labels {lean}`k` and $`k + 1`; transposition negates
+the axial distance, so the exchange is allowed on both sides. -/
 theorem transpose_swap (k : ℕ) (hk : k + 1 < μ.card) (h) (hk' : k + 1 < μ.transpose.card) (h') :
     (T.swap k hk h).transpose = T.transpose.swap k hk' h' := by
   refine toTableau_injective ?_
@@ -403,7 +410,7 @@ theorem extend_swap (hc : YoungDiagram.IsCorner μ c)
       ← Fin.val_injective.swap_apply]
 
 /-- Exchanging two labels of a tableau that are not its largest one does not change whether that
-tableau is obtained by restoring the corner `c`. -/
+tableau is obtained by restoring the corner {lean}`c`. -/
 theorem swap_mem_range_extend_iff (hc : YoungDiagram.IsCorner μ c) (T : StandardYoungTableau μ)
     (k : ℕ) (hk : k + 1 < (YoungDiagram.erase μ c).card)
     (h : |YoungTableau.axialDistance T.toTableau k (by have := hc.card_erase; omega)| ≠ 1) :
@@ -428,8 +435,8 @@ end StandardYoungTableau
 
 namespace StandardYoungTableau
 
-/-- **A standard Young tableau is determined by the contents of its labels**, as it is by their
-rows (`TauCeti.StandardYoungTableau.rowIndex_injective`). -/
+/-- *A standard Young tableau is determined by the contents of its labels*, as it is by their
+rows ({name}`TauCeti.StandardYoungTableau.rowIndex_injective`). -/
 theorem labelContent_injective (μ : YoungDiagram) :
     Function.Injective fun T : StandardYoungTableau μ => YoungTableau.labelContent T.toTableau := by
   have h (p : μ.card.Partition) :

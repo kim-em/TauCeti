@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic
 public import TauCeti.Combinatorics.SimpleGraph.MooreBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moore graphs are distance-regular
 
-A finite graph `G` whose degrees are at most `k` has at most `TauCeti.mooreBound k G.diam`
-vertices when it is connected (`SimpleGraph.Connected.card_le_mooreBound`). This file shows that a
-graph attaining the bound is distance-regular, and computes its intersection numbers: for vertices
-`x`, `y` at distance `i`, the vertex `y` has exactly one neighbour at distance `i - 1` from `x` when
-`i ≥ 1`. When the diameter is positive, `y` has `k` (for `i = 0`), `k - 1` (for
-`1 ≤ i < G.diam`) or `0` (for `i = G.diam`) neighbours at distance `i + 1` from `x`, giving
-the intersection array `{k, k - 1, …, k - 1; 1, 1, …, 1}`. For diameter `0`, the graph has one
-vertex and no neighbours, so `b_0 = 0` and the intersection array is empty.
+A finite graph $`G` whose degrees are at most $`k` has at most
+$`\operatorname{mooreBound}(k, \operatorname{diam}(G))` vertices when it is connected
+({name}`SimpleGraph.Connected.card_le_mooreBound`). This file shows that a graph attaining the bound
+is distance-regular, and computes its intersection numbers: for vertices $`x`, $`y` at distance
+$`i`, the vertex $`y` has exactly one neighbour at distance $`i - 1` from $`x` when $`i \ge 1`. When
+the diameter is positive, $`y` has $`k` (for $`i = 0`), $`k - 1` (for
+$`1 \le i < \operatorname{diam}(G)`) or $`0` (for $`i = \operatorname{diam}(G)`) neighbours at
+distance $`i + 1` from $`x`, giving the intersection array
+$`\{k, k - 1, \ldots, k - 1; 1, 1, \ldots, 1\}`. For diameter $`0`, the graph has one vertex and no
+neighbours, so $`b_0 = 0` and the intersection array is empty.
 
-Connectedness is not assumed: a graph with `mooreBound k G.diam` vertices is connected, because
-Mathlib gives a disconnected graph the diameter `0` and `mooreBound k 0 = 1`.
+Connectedness is not assumed: a graph with $`\operatorname{mooreBound}(k, \operatorname{diam}(G))`
+vertices is connected, because Mathlib gives a disconnected graph the diameter $`0` and
+$`\operatorname{mooreBound}(k, 0) = 1`.
 
 ## Main results
 
-* `SimpleGraph.isDistanceRegular_of_card_eq_mooreBound`: such a graph is distance-regular, with
-  `b_0 = k` when the diameter is at least `1`, `b_i = k - 1` for `1 ≤ i < G.diam` and `c_i = 1` for
-  `1 ≤ i ≤ G.diam`.
+* {forward}`SimpleGraph.isDistanceRegular_of_card_eq_mooreBound`: such a graph is distance-regular,
+  with $`b_0 = k` when the diameter is at least $`1`, $`b_i = k - 1` for
+  $`1 \le i < \operatorname{diam}(G)` and $`c_i = 1` for $`1 \le i \le \operatorname{diam}(G)`.
 
 ## References
 
-* N. Biggs, *Algebraic Graph Theory*, 2nd edition, Cambridge University Press, 1993,
+* N. Biggs, _Algebraic Graph Theory_, 2nd edition, Cambridge University Press, 1993,
   Proposition 23.1 (1), p. 180.
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, Theorem 5.8.2, p. 91.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §12.9,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §12.9,
   p. 182.
 -/
 
@@ -49,10 +55,10 @@ variable {V : Type*} [Fintype V] {G : SimpleGraph V} {k : ℕ}
 
 variable [DecidableRel G.Adj]
 
-/-- **Moore graphs are distance-regular.** A finite graph whose degrees are at most `k` and which
-has `mooreBound k G.diam` vertices is distance-regular, with `b_0 = k` when the diameter is at
-least `1`, `b_i = k - 1` for `1 ≤ i < G.diam` and `c_i = 1` for `1 ≤ i ≤ G.diam`. For diameter `0`
-the graph has one vertex and `b_0 = 0`. -/
+/-- *Moore graphs are distance-regular.* A finite graph whose degrees are at most {lean}`k` and
+which has {lean}`mooreBound k G.diam` vertices is distance-regular, with $`b_0 = k` when the
+diameter is at least $`1`, $`b_i = k - 1` for $`1 \le i < \operatorname{diam}(G)` and $`c_i = 1` for
+$`1 \le i \le \operatorname{diam}(G)`. For diameter $`0` the graph has one vertex and $`b_0 = 0`. -/
 theorem isDistanceRegular_of_card_eq_mooreBound (hk : ∀ v, G.degree v ≤ k)
     (h : Fintype.card V = mooreBound k G.diam) :
     IsDistanceRegular G ∧ (1 ≤ G.diam → G.intersectionB 0 = k) ∧

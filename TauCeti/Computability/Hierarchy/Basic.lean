@@ -7,49 +7,55 @@ module
 
 public import TauCeti.Computability.RecursiveIn
 public import TauCeti.Computability.TuringDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantifier-defined arithmetical pointclasses
 
-`IsSigma Z n p` means that `p` belongs to the arithmetical pointclass Σ⁰ₙ relative to `Z`.
-At level zero, a total Boolean procedure relative to `Z` decides the predicate. Each successor
-adds an existential number quantifier in front of the complement of a predicate at the preceding
-level. `IsPi` is the complementary class, and `IsDelta` is the intersection of the two classes.
-These definitions do not use the Turing jump.
+{forward (full := TauCeti.ArithmeticalHierarchy.IsSigma)}`IsSigma` applied to $`Z`, $`n` and $`p`
+means that $`p` belongs to the arithmetical pointclass Σ⁰ₙ relative to $`Z`. At level zero, a total
+Boolean procedure relative to $`Z` decides the predicate. Each successor adds an existential number
+quantifier in front of the complement of a predicate at the preceding level.
+{forward (full := TauCeti.ArithmeticalHierarchy.IsPi)}`IsPi` is the complementary class, and
+{forward (full := TauCeti.ArithmeticalHierarchy.IsDelta)}`IsDelta` is the intersection of the two
+classes. These definitions do not use the Turing jump.
 
 Parameters may range over any primitive-codable type. Adding a number variable replaces the
-parameter type `α` by `α × ℕ`; successive quantifiers therefore extend it to `(α × ℕ) × ℕ`,
-and so on. Mathlib's product encoding uses `Nat.pair`. This convention also makes
-computable changes of parameters and downward closure under many-one and one-one reductions
-available at every level.
+parameter type $`\alpha` by $`\alpha \times \mathbb{N}`; successive quantifiers therefore extend it
+to $`(\alpha \times \mathbb{N}) \times \mathbb{N}`, and so on. Mathlib's product encoding uses
+{name}`Nat.pair`. This convention also makes computable changes of parameters and downward closure
+under many-one and one-one reductions available at every level.
 
-All three pointclass families are monotone in the oracle under Turing reducibility, invariant
-under Turing equivalence, and lift unrelativized membership from the empty oracle. At levels zero
-and one, **relativized Post complementation** (`isDelta_one_iff_isSigma_zero`) identifies
-`Δ⁰₁(Z)` with `Σ⁰₀(Z)`, characterizing sets Turing reducible to `Z` (and `ComputablePred` at the
-empty oracle) without mentioning the Turing jump.
+All three pointclass families are monotone in the oracle under Turing reducibility, invariant under
+Turing equivalence, and lift unrelativized membership from the empty oracle. At levels zero and one,
+*relativized Post complementation*
+({forward (full := TauCeti.ArithmeticalHierarchy.isDelta_one_iff_isSigma_zero)}`isDelta_one_iff_isSigma_zero`)
+identifies $`\Delta^0_1(Z)` with $`\Sigma^0_0(Z)`, characterizing sets Turing reducible to $`Z` (and
+{name}`ComputablePred` at the empty oracle) without mentioning the Turing jump.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.1.
 -/
 
 public section
 
 namespace TauCeti.ArithmeticalHierarchy
 
-/-- Membership in Σ⁰ₙ relative to `Z`, defined by number quantifiers over total
+/-- Membership in Σ⁰ₙ relative to {lean}`Z`, defined by number quantifiers over total
 oracle-computable Boolean matrices. -/
 def IsSigma (Z : Set ℕ) : (n : ℕ) → {α : Type u} → [Primcodable α] → (α → Prop) → Prop
   | 0, α, _, p => ∃ b : α → Bool, ComputableIn {Z.oracle} b ∧ ∀ x, b x = true ↔ p x
   | n + 1, α, _, p => ∃ q : α × ℕ → Prop,
       IsSigma Z n (fun a => ¬q a) ∧ ∀ x, p x ↔ ∃ y, q (x, y)
 
-/-- Membership in Π⁰ₙ relative to `Z`: the complement is in Σ⁰ₙ. -/
+/-- Membership in Π⁰ₙ relative to {lean}`Z`: the complement is in Σ⁰ₙ. -/
 def IsPi (Z : Set ℕ) (n : ℕ) {α : Type*} [Primcodable α] (p : α → Prop) : Prop :=
   IsSigma Z n (fun x => ¬p x)
 
-/-- Membership in Δ⁰ₙ relative to `Z`: both Σ⁰ₙ and Π⁰ₙ membership. -/
+/-- Membership in Δ⁰ₙ relative to {lean}`Z`: both Σ⁰ₙ and Π⁰ₙ membership. -/
 def IsDelta (Z : Set ℕ) (n : ℕ) {α : Type*} [Primcodable α] (p : α → Prop) : Prop :=
   IsSigma Z n p ∧ IsPi Z n p
 
@@ -242,8 +248,8 @@ theorem IsDelta.of_empty (h : IsDelta ∅ n p) : IsDelta Z n p :=
 
 /-! ### Level zero and relativized Post complementation -/
 
-/-- Membership in a set of natural numbers is `Σ⁰₀(Z)` exactly when the set is Turing reducible
-to `Z`. -/
+/-- Membership in a set of natural numbers is $`\Sigma^0_0(Z)` exactly when the set is Turing
+reducible to {lean}`Z`. -/
 theorem isSigma_zero_mem_iff_turingReducible {C : Set ℕ} :
     IsSigma Z 0 (· ∈ C) ↔ TuringReducible C.oracle Z.oracle := by
   rw [C.turingReducible_iff_computableIn_indicator, isSigma_zero_iff]
@@ -262,7 +268,7 @@ theorem isSigma_zero_mem_iff_turingReducible {C : Set ℕ} :
       (Primrec.beq.comp Primrec.id (Primrec.const 1)).computableIn.comp hχ, fun x => ?_⟩
     by_cases hx : x ∈ C <;> simp [hx]
 
-/-- At the empty oracle, `Σ⁰₀` agrees with Mathlib's `ComputablePred`. -/
+/-- At the empty oracle, $`\Sigma^0_0` agrees with Mathlib's {name}`ComputablePred`. -/
 theorem isSigma_zero_empty_iff_computablePred : IsSigma ∅ 0 p ↔ ComputablePred p := by
   rw [isSigma_zero_iff]
   constructor
@@ -290,8 +296,8 @@ theorem IsSigma.one_of_zero (h : IsSigma Z 0 p) : IsSigma Z 1 p := by
   exact isSigma_one_iff.2 ⟨fun a => b a.1, hb.comp ComputableIn.fst, fun x => by
     simpa using (heq x).symm⟩
 
-/-- **Relativized Post complementation.** A predicate is `Δ⁰₁` relative to `Z` if and only if it
-is `Σ⁰₀` relative to `Z`. -/
+/-- *Relativized Post complementation.* A predicate is $`\Delta^0_1` relative to {lean}`Z` if and
+only if it is $`\Sigma^0_0` relative to {lean}`Z`. -/
 theorem isDelta_one_iff_isSigma_zero : IsDelta Z 1 p ↔ IsSigma Z 0 p := by
   refine ⟨fun h => ?_, fun h => ⟨h.one_of_zero, (isPi_zero_iff.2 h).one_of_zero⟩⟩
   obtain ⟨hp, hnp⟩ := isDelta_iff.1 h
@@ -319,13 +325,13 @@ theorem isDelta_one_iff_isSigma_zero : IsDelta Z 1 p ↔ IsSigma Z 0 p := by
     · exact h₁
     · exact False.elim (((heq₂ x).2 ⟨Nat.find (hex x), h₂⟩) hx)
 
-/-- Membership in a set of natural numbers is `Δ⁰₁(Z)` exactly when the set is Turing reducible
-to `Z`. -/
+/-- Membership in a set of natural numbers is $`\Delta^0_1(Z)` exactly when the set is Turing
+reducible to {lean}`Z`. -/
 theorem isDelta_one_mem_iff_turingReducible {C : Set ℕ} :
     IsDelta Z 1 (· ∈ C) ↔ TuringReducible C.oracle Z.oracle :=
   isDelta_one_iff_isSigma_zero.trans isSigma_zero_mem_iff_turingReducible
 
-/-- At the empty oracle, `Δ⁰₁` agrees with Mathlib's `ComputablePred`. -/
+/-- At the empty oracle, $`\Delta^0_1` agrees with Mathlib's {name}`ComputablePred`. -/
 theorem isDelta_one_empty_iff_computablePred : IsDelta ∅ 1 p ↔ ComputablePred p :=
   isDelta_one_iff_isSigma_zero.trans isSigma_zero_empty_iff_computablePred
 

@@ -10,19 +10,23 @@ public import TauCeti.Combinatorics.SimpleGraph.Ihara.Regular
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.NumberTheory.WeilNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann hypothesis for the Ihara zeta function
 
-For `q ≥ 2`, setting `u = q ^ (-s)` takes the critical strip `0 < Re s < 1` to the annulus
-`q⁻¹ < ‖u‖ < 1`. Poles of `det (1 - u B)⁻¹` there correspond to inverse roots of
-`X² - λ_v X + q` for adjacency eigenvalues `λ_v`. **Ihara's theorem**
-`SimpleGraph.isRamanujan_iff_satisfiesRiemannHypothesis` says that for `q ≠ 1`, a
-`(q + 1)`-regular graph is Ramanujan iff every such pole in the strip has `Re s = 1 / 2`.
+For $`q \ge 2`, setting $`u = q^{-s}` takes the critical strip $`0 < \operatorname{Re} s < 1` to the
+annulus $`q^{-1} < \|u\| < 1`. Poles of $`\det (1 - u B)^{-1}` there correspond to inverse roots of
+$`X^2 - \lambda_v X + q` for adjacency eigenvalues $`\lambda_v`. *Ihara's theorem*
+{forward}`SimpleGraph.isRamanujan_iff_satisfiesRiemannHypothesis` says that for $`q \ne 1`, a
+$`(q + 1)`-regular graph is Ramanujan iff every such pole in the strip has
+$`\operatorname{Re} s = 1 / 2`.
 
 ## References
 
-* A. Terras, *A Stroll Through the Garden of Graph Zeta Functions*, draft of 29 December 2009:
+* A. Terras, _A Stroll Through the Garden of Graph Zeta Functions_, draft of 29 December 2009:
   Definition 16 and Theorem 3 (§7, pp. 27–28).
 -/
 
@@ -34,18 +38,20 @@ namespace SimpleGraph
 
 variable {V : Type*} [DecidableEq V]
 
-/-- **The Riemann hypothesis for the Ihara zeta function** at the parameter `q`: every complex `s`
-in the critical strip `0 < Re s < 1` with `det (1 - q ^ (-s) B) = 0` has `Re s = 1 / 2`. -/
+/-- *The Riemann hypothesis for the Ihara zeta function* at the parameter {lean}`q`: every complex
+$`s` in the critical strip $`0 < \operatorname{Re} s < 1` with $`\det (1 - q^{-s} B) = 0` has
+$`\operatorname{Re} s = 1 / 2`. -/
 def SatisfiesRiemannHypothesis (G : SimpleGraph V) [Fintype G.Dart] (q : ℕ) : Prop :=
   ∀ s : ℂ, 0 < s.re → s.re < 1 → (1 - (q : ℂ) ^ (-s) • G.hashimotoMatrix ℂ).det = 0 → s.re = 1 / 2
 
-/-- Unfolding lemma for `SimpleGraph.SatisfiesRiemannHypothesis`. -/
+/-- Unfolding lemma for {name}`SimpleGraph.SatisfiesRiemannHypothesis`. -/
 theorem satisfiesRiemannHypothesis_def (G : SimpleGraph V) [Fintype G.Dart] (q : ℕ) :
     G.SatisfiesRiemannHypothesis q ↔ ∀ s : ℂ, 0 < s.re → s.re < 1 →
       (1 - (q : ℂ) ^ (-s) • G.hashimotoMatrix ℂ).det = 0 → s.re = 1 / 2 := (Iff.rfl)
 
-/-- **Annulus form of the Riemann hypothesis.** For `2 ≤ q`, `G.SatisfiesRiemannHypothesis q`
-holds iff every zero `u` of `det (1 - u B)` with `q⁻¹ < ‖u‖ < 1` has `‖u‖ = (√q)⁻¹`. -/
+/-- *Annulus form of the Riemann hypothesis.* For $`2 \le q`, {lean}`G.SatisfiesRiemannHypothesis q`
+holds iff every zero $`u` of $`\det(1 - u(B))` with $`q^{-1} < \|u\| < 1` has
+$`\|u\| = (\sqrt{q})^{-1}`. -/
 theorem satisfiesRiemannHypothesis_iff_forall_norm_eq_inv_sqrt {G : SimpleGraph V}
     [Fintype G.Dart] {q : ℕ} (hq : 2 ≤ q) :
     G.SatisfiesRiemannHypothesis q ↔ ∀ u : ℂ, (q : ℝ)⁻¹ < ‖u‖ → ‖u‖ < 1 →
@@ -72,8 +78,9 @@ theorem satisfiesRiemannHypothesis_iff_forall_norm_eq_inv_sqrt {G : SimpleGraph 
 
 variable [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- **Annulus characterization of Ramanujan regular graphs.** A `(q + 1)`-regular graph is
-Ramanujan iff every zero `u` of `det (1 - u B)` with `q⁻¹ < ‖u‖ < 1` has `‖u‖ = (√q)⁻¹`. -/
+/-- *Annulus characterization of Ramanujan regular graphs.* A $`(q + 1)`-regular graph is Ramanujan
+iff every zero $`u` of $`\det(1 - u(B))` with $`q^{-1} < \|u\| < 1` has $`\|u\| = (\sqrt{q})^{-1}`.
+-/
 theorem isRamanujan_iff_forall_norm_eq_inv_sqrt {q : ℕ} (hG : G.IsRegularOfDegree (q + 1)) :
     G.IsRamanujan q ↔ ∀ u : ℂ, (q : ℝ)⁻¹ < ‖u‖ → ‖u‖ < 1 →
       (1 - u • G.hashimotoMatrix ℂ).det = 0 → ‖u‖ = (√q)⁻¹ := by
@@ -123,8 +130,8 @@ theorem isRamanujan_iff_forall_norm_eq_inv_sqrt {q : ℕ} (hG : G.IsRegularOfDeg
     exact (hrev (inv_ne_zero (by exact_mod_cast abs_pos.1 (zero_lt_one.trans h1)))).2
       (by rw [inv_inv]; exact_mod_cast hz)
 
-/-- **Ihara's theorem (Ramanujan property iff Riemann hypothesis).** For `q ≠ 1`, a
-`(q + 1)`-regular finite simple graph is Ramanujan iff its Ihara zeta function satisfies the
+/-- *Ihara's theorem (Ramanujan property iff Riemann hypothesis).* For $`q \ne 1`, a
+$`(q + 1)`-regular finite simple graph is Ramanujan iff its Ihara zeta function satisfies the
 Riemann hypothesis. No connectivity assumption is needed. -/
 theorem isRamanujan_iff_satisfiesRiemannHypothesis {q : ℕ} (hq : q ≠ 1)
     (hG : G.IsRegularOfDegree (q + 1)) : G.IsRamanujan q ↔ G.SatisfiesRiemannHypothesis q := by

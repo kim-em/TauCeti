@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Computability.BinaryNumeral
 
+set_option doc.verso true
+
 /-!
 # Variable names for splitting long clauses
 
@@ -24,7 +26,7 @@ open _root_.Computability
 /-- Tag an original variable with a low one bit. -/
 def originalNumber (v : ℕ) : ℕ := decodeNat (true :: encodeNat v)
 
-/-- Tag the auxiliary variable for split `k` with a low zero bit and `k + 1` one bits. -/
+/-- Tag the auxiliary variable for split {lean}`k` with a low zero bit and $`k + 1` one bits. -/
 def auxNumber (k : ℕ) : ℕ := decodeNat (false :: List.replicate (k + 1) true)
 
 @[simp]

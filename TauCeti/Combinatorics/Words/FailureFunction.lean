@@ -8,20 +8,24 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.List.Basic
 public import Mathlib.Logic.Function.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The failure function of a word
 
-`List.borderLength` takes the finite supremum of the lengths of proper prefixes that
-are suffixes. The failure function of `w` is `fun k ↦ (w.take k).borderLength`.
-For nonempty `w`, `List.take_suffix_iff_exists_iterate` identifies the proper border
-lengths with the values reached after one or more failure links from `w.length`.
-`List.borderLength_append_singleton` expresses the longest border after appending a letter
-as a finite supremum over borders whose next letter matches. Together, these results
-underlie the computation of the Knuth–Morris–Pratt failure table.
+{forward}`List.borderLength` takes the finite supremum of the lengths of proper prefixes that are
+suffixes. The failure function of $`w` is
+{forward_lean (ns := List)}`fun k ↦ (List.take k (w : List α)).borderLength`. For nonempty $`w`,
+{forward}`List.take_suffix_iff_exists_iterate` identifies the proper border lengths with the values
+reached after one or more failure links from {name}`List.length` of $`w`.
+{forward}`List.borderLength_append_singleton` expresses the longest border after appending a letter
+as a finite supremum over borders whose next letter matches. Together, these results underlie the
+computation of the Knuth–Morris–Pratt failure table.
 
 The border extension argument is the elementary cancellation of a common last letter;
-see Knuth, Morris and Pratt, *Fast Pattern Matching in Strings*, SIAM Journal on Computing
+see Knuth, Morris and Pratt, _Fast Pattern Matching in Strings_, SIAM Journal on Computing
 6 (1977), §2, pp. 327–328, for failure links and the failure-table construction.
 -/
 
@@ -32,8 +36,8 @@ namespace List
 variable {α : Type*}
 
 open scoped Classical in
-/-- The length of the longest proper prefix of `w` that is a suffix of `w`,
-or zero when `w` is empty. -/
+/-- The length of the longest proper prefix of {lean}`w` that is a suffix of {lean}`w`,
+or zero when {lean}`w` is empty. -/
 noncomputable def borderLength (w : List α) : ℕ :=
   ((Finset.range w.length).filter fun i ↦ w.take i <:+ w).sup id
 
@@ -54,13 +58,14 @@ theorem borderLength_def (w : List α) :
   classical
   simp [borderLength_def, Finset.filter_singleton]
 
-/-- On a nonempty word `w`, the longest border is shorter than `w`. -/
+/-- On a nonempty word {lean}`w`, the longest border is shorter than {lean}`w`. -/
 theorem borderLength_lt_length (w : List α) (hw : 0 < w.length) : w.borderLength < w.length := by
   classical
   rw [borderLength_def, Finset.sup_lt_iff hw]
   exact fun _ hi ↦ Finset.mem_range.mp (Finset.mem_filter.mp hi).1
 
-/-- The prefix of length `w.borderLength` is a suffix of `w`, even when `w` is empty. -/
+/-- The prefix of length {lean}`w.borderLength` is a suffix of {lean}`w`, even when {lean}`w` is
+empty. -/
 theorem take_borderLength_suffix (w : List α) : w.take w.borderLength <:+ w := by
   classical
   by_cases hw : 0 < w.length
@@ -72,7 +77,7 @@ theorem take_borderLength_suffix (w : List α) : w.take w.borderLength <:+ w := 
   · have hn : w = [] := length_eq_zero_iff.mp (Nat.eq_zero_of_not_pos hw)
     simp [hn]
 
-/-- Every proper prefix of `w` that is a suffix has length at most `w.borderLength`. -/
+/-- Every proper prefix of {lean}`w` that is a suffix has length at most {lean}`w.borderLength`. -/
 theorem le_borderLength {w : List α} {i : ℕ} (hi : i < w.length) (hs : w.take i <:+ w) :
     i ≤ w.borderLength := by
   classical
@@ -80,7 +85,7 @@ theorem le_borderLength {w : List α} {i : ℕ} (hi : i < w.length) (hs : w.take
   apply Finset.le_sup (f := id)
   exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hi, hs⟩
 
-/-- A proper border of `w` has length at most that of its longest border
+/-- A proper border of {lean}`w` has length at most that of its longest border
 and is a suffix of that border. -/
 theorem take_suffix_take_borderLength {w : List α} {i : ℕ} (hi : i < w.length)
     (hs : w.take i <:+ w) : i ≤ w.borderLength ∧ w.take i <:+ w.take w.borderLength := by
@@ -125,8 +130,8 @@ theorem borderLength_append_singleton (w : List α) (a : α) :
     rw [take_append_of_le_length (by omega)]
     exact (hext i hilen).mpr ⟨hs, ha⟩
 
-/-- For `j ≤ w.length`, the suffixes of `w.take j` that are also prefixes are obtained
-by iterating the failure function on prefix lengths, starting at `j` and allowing zero
+/-- For {lean}`j ≤ w.length`, the suffixes of {lean}`w.take j` that are also prefixes are obtained
+by iterating the failure function on prefix lengths, starting at {lean}`j` and allowing zero
 iterations. -/
 theorem take_suffix_take_iff_exists_iterate (w : List α) {i j : ℕ} (hj : j ≤ w.length) :
     i ≤ j ∧ w.take i <:+ w.take j ↔
@@ -162,10 +167,10 @@ theorem take_suffix_take_iff_exists_iterate (w : List α) {i j : ℕ} (hj : j �
       obtain ⟨hib, his⟩ := hrec.mpr ⟨c, (Function.iterate_succ_apply _ _ _).symm.trans hc⟩
       exact ⟨hib.trans hb.le, his.trans hbs⟩
 
-/-- The proper borders of a nonempty word `w` are exactly the prefixes whose lengths
-are positive iterates of the failure function starting at `w.length`.
+/-- The proper borders of a nonempty word {lean}`w` are exactly the prefixes whose lengths
+are positive iterates of the failure function starting at {lean}`w.length`.
 For the use of failure links in computing the failure table, see Knuth, Morris and Pratt,
-*Fast Pattern Matching in Strings*, §2, pp. 327–328. -/
+_Fast Pattern Matching in Strings_, §2, pp. 327–328. -/
 theorem take_suffix_iff_exists_iterate (w : List α) (hw : 0 < w.length) (i : ℕ) :
     i < w.length ∧ w.take i <:+ w ↔
       ∃ c : ℕ, 0 < c ∧ (fun k ↦ (w.take k).borderLength)^[c] w.length = i := by

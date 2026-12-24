@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.MinSpanningForest.Optimality
 public import TauCeti.Order.WellFounded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kruskal's forest
 
-`SimpleGraph.kruskalForest G lt` models Kruskal's edge selection: it keeps an edge `uv` of `G`
-exactly when `u` and `v` are not joined by edges of `G` before `uv` under the relation `lt` on
-`Sym2 V`. It is defined for arbitrary relations, for which the result need not be acyclic.
+{forward}`SimpleGraph.kruskalForest` applied to $`G` and $`lt` models Kruskal's edge selection: it
+keeps an edge $`uv` of $`G` exactly when $`u` and $`v` are not joined by edges of $`G` before $`uv`
+under the relation $`lt` on {forward_lean}`Sym2 V`. It is defined for arbitrary relations, for which
+the result need not be acyclic.
 
-For a strict total order `lt` the graph is acyclic, since the last edge of a cycle has its ends
-joined by the earlier ones. For a well-order, for instance a strict total order on a finite type,
-it is a spanning forest of `G`, and it is the only spanning forest whose forest paths between the
-ends of a non-forest edge `uv` consist of edges before `uv`. When the order refines the weights,
-that is, lighter edges of `G` come first, this path condition yields the cycle optimality
-criterion, so Kruskal's forest is a minimum spanning forest. The cut property with ties broken by
-`lt` needs neither an order nor finiteness: an edge of `G` leaving a set `S` of vertices that comes
-before every other edge leaving `S` is selected.
+For a strict total order $`lt` the graph is acyclic, since the last edge of a cycle has its ends
+joined by the earlier ones. For a well-order, for instance a strict total order on a finite type, it
+is a spanning forest of $`G`, and it is the only spanning forest whose forest paths between the ends
+of a non-forest edge $`uv` consist of edges before $`uv`. When the order refines the weights, that
+is, lighter edges of $`G` come first, this path condition yields the cycle optimality criterion, so
+Kruskal's forest is a minimum spanning forest. The cut property with ties broken by $`lt` needs
+neither an order nor finiteness: an edge of $`G` leaving a set $`S` of vertices that comes before
+every other edge leaving $`S` is selected.
 
 ## Main results
 
-* `SimpleGraph.kruskalForest_adj_of_cut`: the cut property with ties broken by `lt`.
-* `SimpleGraph.reachable_kruskalForest_deleteEdges_iff`: for a transitive well-founded `lt`, the
-  edges of Kruskal's forest before any `e` join the same vertices as the edges of `G` before `e`.
-* `SimpleGraph.isAcyclic_kruskalForest`: for a strict total order, Kruskal's forest is acyclic.
-* `SimpleGraph.isSpanningForest_kruskalForest`: for a well-order, it is a spanning forest.
-* `SimpleGraph.IsSpanningForest.eq_kruskalForest_iff`: it is the only spanning forest whose forest
-  paths precede the non-forest edges joining their ends.
-* `SimpleGraph.isMinSpanningForest_kruskalForest`: **Kruskal's theorem.** On a finite vertex type,
-  for a strict total order in which lighter edges of `G` come first, Kruskal's forest is a
+* {forward}`SimpleGraph.kruskalForest_adj_of_cut`: the cut property with ties broken by $`lt`.
+* {forward}`SimpleGraph.reachable_kruskalForest_deleteEdges_iff`: for a transitive well-founded
+  $`lt`, the edges of Kruskal's forest before any $`e` join the same vertices as the edges of $`G`
+  before $`e`.
+* {forward}`SimpleGraph.isAcyclic_kruskalForest`: for a strict total order, Kruskal's forest is
+  acyclic.
+* {forward}`SimpleGraph.isSpanningForest_kruskalForest`: for a well-order, it is a spanning forest.
+* {forward}`SimpleGraph.IsSpanningForest.eq_kruskalForest_iff`: it is the only spanning forest whose
+  forest paths precede the non-forest edges joining their ends.
+* {forward}`SimpleGraph.isMinSpanningForest_kruskalForest`: *Kruskal's theorem.* On a finite vertex
+  type, for a strict total order in which lighter edges of $`G` come first, Kruskal's forest is a
   minimum spanning forest.
 
 ## References
 
 * Joseph B. Kruskal, *On the shortest spanning subtree of a graph and the traveling salesman
   problem*, Proc. Amer. Math. Soc. 7 (1956), 48–50.
-* Alexander Schrijver, *A Course in Combinatorial Optimization*, lecture notes, 2017,
+* Alexander Schrijver, _A Course in Combinatorial Optimization_, lecture notes, 2017,
   Corollary 1.12a, for connected graphs with real weights.
 -/
 public section
@@ -50,9 +56,9 @@ namespace SimpleGraph
 
 variable {V : Type*}
 
-/-- The graph `G.kruskalForest lt` retains an edge of `G` exactly when its endpoints are
-not joined in the graph obtained by deleting edges not strictly before it under `lt`.
-No order assumptions are imposed on `lt`; the result need not be a forest. -/
+/-- The graph {lean}`G.kruskalForest lt` retains an edge of {lean}`G` exactly when its endpoints are
+not joined in the graph obtained by deleting edges not strictly before it under {lean}`lt`.
+No order assumptions are imposed on {lean}`lt`; the result need not be a forest. -/
 def kruskalForest (G : SimpleGraph V) (lt : Sym2 V → Sym2 V → Prop) : SimpleGraph V where
   Adj u v := G.Adj u v ∧ ¬(G.deleteEdges {e | ¬lt e s(u, v)}).Reachable u v
   symm := ⟨by
@@ -62,29 +68,29 @@ def kruskalForest (G : SimpleGraph V) (lt : Sym2 V → Sym2 V → Prop) : Simple
     exact hreach.symm⟩
   loopless := ⟨fun _ h ↦ h.1.ne rfl⟩
 
-/-- Adjacency in `G.kruskalForest lt` means adjacency in `G` and no connecting walk
-using only edges earlier under `lt`. -/
+/-- Adjacency in {lean}`G.kruskalForest lt` means adjacency in {lean}`G` and no connecting walk
+using only edges earlier under {lean}`lt`. -/
 @[simp] theorem kruskalForest_adj {G : SimpleGraph V} {lt : Sym2 V → Sym2 V → Prop}
     {u v : V} :
     (G.kruskalForest lt).Adj u v ↔
       G.Adj u v ∧ ¬(G.deleteEdges {e | ¬lt e s(u, v)}).Reachable u v :=
   Iff.rfl
 
-/-- Every edge selected by `G.kruskalForest lt` is an edge of `G`. -/
+/-- Every edge selected by {lean}`G.kruskalForest lt` is an edge of {lean}`G`. -/
 theorem kruskalForest_le (G : SimpleGraph V) (lt : Sym2 V → Sym2 V → Prop) :
     G.kruskalForest lt ≤ G :=
   fun _ _ h ↦ (kruskalForest_adj.mp h).1
 
-/-- The ends of an edge `uv` of `G` rejected by `G.kruskalForest lt` are joined by edges of `G`
-before `uv`. -/
+/-- The ends of an edge $`uv` of {lean}`G` rejected by {lean}`G.kruskalForest lt` are joined by
+edges of {lean}`G` before $`uv`. -/
 theorem reachable_deleteEdges_of_not_kruskalForest_adj {G : SimpleGraph V}
     {lt : Sym2 V → Sym2 V → Prop} {u v : V} (h : G.Adj u v)
     (hK : ¬(G.kruskalForest lt).Adj u v) :
     (G.deleteEdges {e | ¬lt e s(u, v)}).Reachable u v :=
   not_not.mp fun hr ↦ hK (kruskalForest_adj.mpr ⟨h, hr⟩)
 
-/-- An edge `uv` leaving `S` belongs to `G.kruskalForest lt` if no edge of `G`
-leaving `S` precedes it. This allows ties and requires no order assumptions on `lt`. -/
+/-- An edge $`uv` leaving {lean}`S` belongs to {lean}`G.kruskalForest lt` if no edge of {lean}`G`
+leaving {lean}`S` precedes it. This allows ties and requires no order assumptions on {lean}`lt`. -/
 theorem kruskalForest_adj_of_forall_not_lt {G : SimpleGraph V} {lt : Sym2 V → Sym2 V → Prop}
     {S : Set V} {u v : V} (huv : G.Adj u v) (hu : u ∈ S) (hv : v ∉ S)
     (hmin : ∀ ⦃x y⦄, G.Adj x y → x ∈ S → y ∉ S → ¬lt s(x, y) s(u, v)) :
@@ -96,8 +102,8 @@ theorem kruskalForest_adj_of_forall_not_lt {G : SimpleGraph V} {lt : Sym2 V → 
     simpa only [deleteEdges_adj, Set.mem_ofPred_eq, not_not] using hxy
   exact hmin hedge.1 hx hy hedge.2
 
-/-- For an asymmetric relation `lt`, an edge `uv` leaving `S` belongs to `G.kruskalForest lt`
-if it precedes every other edge of `G` leaving `S`. -/
+/-- For an asymmetric relation {lean}`lt`, an edge $`uv` leaving {lean}`S` belongs to
+{lean}`G.kruskalForest lt` if it precedes every other edge of {lean}`G` leaving {lean}`S`. -/
 theorem kruskalForest_adj_of_cut {G : SimpleGraph V} {lt : Sym2 V → Sym2 V → Prop}
     [Std.Asymm lt] {S : Set V} {u v : V} (huv : G.Adj u v) (hu : u ∈ S) (hv : v ∉ S)
     (hfirst : ∀ ⦃x y⦄, G.Adj x y → x ∈ S → y ∉ S → s(x, y) ≠ s(u, v) →
@@ -115,8 +121,9 @@ section Order
 
 variable {G : SimpleGraph V} {lt : Sym2 V → Sym2 V → Prop} {u v : V}
 
-/-- For a transitive well-founded relation `lt` and any `e`, the edges of `G.kruskalForest lt`
-before `e` join the same vertices as the edges of `G` before `e`. -/
+/-- For a transitive well-founded relation {lean}`lt` and any {lean}`e`, the edges of
+{lean}`G.kruskalForest lt` before {lean}`e` join the same vertices as the edges of {lean}`G` before
+{lean}`e`. -/
 theorem reachable_kruskalForest_deleteEdges_iff [IsTrans (Sym2 V) lt] [WellFounded lt]
     (e : Sym2 V) :
     ((G.kruskalForest lt).deleteEdges {e' | ¬lt e' e}).Reachable u v ↔
@@ -134,8 +141,8 @@ theorem reachable_kruskalForest_deleteEdges_iff [IsTrans (Sym2 V) lt] [WellFound
         (deleteEdges_anti ?_)
       exact fun _ he' h ↦ he' (_root_.trans h hlt)
 
-/-- For a strict total order `lt`, the graph `G.kruskalForest lt` is acyclic. No finiteness is
-assumed. -/
+/-- For a strict total order {lean}`lt`, the graph {lean}`G.kruskalForest lt` is acyclic. No
+finiteness is assumed. -/
 theorem isAcyclic_kruskalForest [IsStrictTotalOrder (Sym2 V) lt] :
     (G.kruskalForest lt).IsAcyclic := by
   intro a c hc
@@ -162,8 +169,8 @@ theorem isAcyclic_kruskalForest [IsStrictTotalOrder (Sym2 V) lt] :
     · exact absurd heq hne
     · exact absurd hgt (hmax ⟨_, hmem⟩ trivial)
 
-/-- For a transitive well-founded relation `lt`, two vertices are joined in
-`G.kruskalForest lt` exactly when they are joined in `G`. -/
+/-- For a transitive well-founded relation {lean}`lt`, two vertices are joined in
+{lean}`G.kruskalForest lt` exactly when they are joined in {lean}`G`. -/
 @[simp]
 theorem reachable_kruskalForest_iff [IsTrans (Sym2 V) lt] [WellFounded lt] :
     (G.kruskalForest lt).Reachable u v ↔ G.Reachable u v := by
@@ -174,15 +181,16 @@ theorem reachable_kruskalForest_iff [IsTrans (Sym2 V) lt] [WellFounded lt] :
   · exact ((reachable_kruskalForest_deleteEdges_iff _).mpr
       (reachable_deleteEdges_of_not_kruskalForest_adj hab hK)).mono (deleteEdges_le _)
 
-/-- **Kruskal's forest is a spanning forest.** For a well-order `lt` on `Sym2 V`, for instance a
-strict total order on a finite type, `G.kruskalForest lt` is a spanning forest of `G`. -/
+/-- *Kruskal's forest is a spanning forest.* For a well-order {lean}`lt` on {lean}`Sym2 V`, for
+instance a strict total order on a finite type, {lean}`G.kruskalForest lt` is a spanning forest of
+{lean}`G`. -/
 theorem isSpanningForest_kruskalForest [IsWellOrder (Sym2 V) lt] :
     (G.kruskalForest lt).IsSpanningForest G :=
   ⟨kruskalForest_le G lt, isAcyclic_kruskalForest,
     funext₂ fun _ _ ↦ propext reachable_kruskalForest_iff⟩
 
-/-- For a well-order `lt`, every edge of the path of `G.kruskalForest lt` between the ends of an
-edge `uv` of `G` outside the forest precedes `uv`. -/
+/-- For a well-order {lean}`lt`, every edge of the path of {lean}`G.kruskalForest lt` between the
+ends of an edge $`uv` of {lean}`G` outside the forest precedes $`uv`. -/
 theorem lt_of_mem_edges_kruskalForest [IsWellOrder (Sym2 V) lt] (huv : G.Adj u v)
     (hK : ¬(G.kruskalForest lt).Adj u v) {p : (G.kruskalForest lt).Walk u v} (hp : p.IsPath)
     {f : Sym2 V} (hf : f ∈ p.edges) : lt f s(u, v) := by
@@ -192,9 +200,9 @@ theorem lt_of_mem_edges_kruskalForest [IsWellOrder (Sym2 V) lt] (huv : G.Adj u v
     (reachable_deleteEdges_of_not_kruskalForest_adj huv hK)).mono (deleteEdges_anti ?_)
   simpa using hlt
 
-/-- **Uniqueness of Kruskal's forest.** For a well-order `lt`, `G.kruskalForest lt` is the only
-spanning forest `F` of `G` in which every edge of the forest path between the ends of an edge
-`uv` of `G` outside `F` precedes `uv`. -/
+/-- *Uniqueness of Kruskal's forest.* For a well-order {lean}`lt`, {lean}`G.kruskalForest lt` is the
+only spanning forest {lean}`F` of {lean}`G` in which every edge of the forest path between the ends
+of an edge $`uv` of {lean}`G` outside {lean}`F` precedes $`uv`. -/
 theorem IsSpanningForest.eq_kruskalForest_iff [IsWellOrder (Sym2 V) lt] {F : SimpleGraph V}
     (hF : F.IsSpanningForest G) :
     F = G.kruskalForest lt ↔
@@ -225,9 +233,9 @@ section Weight
 variable [Finite V] {R : Type*} [AddCommMonoid R] [LinearOrder R] [IsOrderedAddMonoid R]
   {w : Sym2 V → R} {G : SimpleGraph V} {lt : Sym2 V → Sym2 V → Prop}
 
-/-- **Kruskal's theorem.** On a finite vertex type, if `lt` is a strict total order on `Sym2 V`
-in which every edge of `G` precedes the edges of `G` of greater weight, then
-`G.kruskalForest lt` is a minimum spanning forest of `G`. -/
+/-- *Kruskal's theorem.* On a finite vertex type, if {lean}`lt` is a strict total order on
+{lean}`Sym2 V` in which every edge of {lean}`G` precedes the edges of {lean}`G` of greater weight,
+then {lean}`G.kruskalForest lt` is a minimum spanning forest of {lean}`G`. -/
 theorem isMinSpanningForest_kruskalForest [IsStrictTotalOrder (Sym2 V) lt]
     (hw : ∀ ⦃e e'⦄, e ∈ G.edgeSet → e' ∈ G.edgeSet → w e < w e' → lt e e') :
     IsMinSpanningForest w (G.kruskalForest lt) G := by

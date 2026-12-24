@@ -9,78 +9,94 @@ public import TauCeti.Combinatorics.Young.BetaNumbers
 public import TauCeti.Combinatorics.Young.Kostka
 import TauCeti.Combinatorics.Young.OfRowLens
 import TauCeti.Combinatorics.Young.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interlacing shapes and the branching of bounded tableaux
 
-A Young diagram `ν` **interlaces** `μ` when their row lengths alternate,
-`μ₀ ≥ ν₀ ≥ μ₁ ≥ ν₁ ≥ ⋯`; equivalently `ν ⊆ μ` and the skew shape `μ / ν` is a *horizontal
-strip*, having at most one cell in each column.  This file defines that relation,
-`YoungDiagram.InterlacedBy`, packages the shapes interlacing a fixed `μ` and having at most
-`n` rows as a `Finset`, `YoungDiagram.interlacingShapes`, and proves the combinatorial
-heart of the `GLₙ₊₁ ↓ GLₙ` branching rule.
+A Young diagram $`\nu` *interlaces* $`\mu` when their row lengths alternate,
+$`\mu_0 \ge \nu_0 \ge \mu_1 \ge \nu_1 \ge \cdots`; equivalently $`\nu \subseteq \mu` and the skew
+shape $`\mu / \nu` is a *horizontal strip*, having at most one cell in each column. This file
+defines that relation, {forward}`YoungDiagram.InterlacedBy`, packages the shapes interlacing a fixed
+$`\mu` and having at most $`n` rows as a {name}`Finset`, {forward}`YoungDiagram.interlacingShapes`,
+and proves the combinatorial heart of the $`\mathrm{GL}_{n+1} \downarrow \mathrm{GL}_n` branching
+rule.
 
-That heart is a bijection.  A semistandard tableau of shape `μ` written in the `n + 1` letters
-`{0, …, n}` is the same thing as a choice of a shape `ν` interlacing `μ` together with a
-semistandard tableau of shape `ν` written in the `n` letters `{0, …, n - 1}`: the cells carrying
-the top letter `n` are exactly the cells of `μ / ν`.  Interlacing is precisely the condition making
-this work.  One direction is easy — rows increase weakly, so in each row the cells with a small
-entry form a prefix, and columns increase strictly, so `μᵢ₊₁ ≤ νᵢ`.  The converse is where
-interlacing does its work: filling every cell of `μ / ν` with the single letter `n` keeps the
-columns strict exactly because `μ / ν` has no two cells in a column, which is `μᵢ₊₁ ≤ νᵢ`.
+That heart is a bijection. A semistandard tableau of shape $`\mu` written in the $`n + 1` letters
+$`\{0, \ldots, n\}` is the same thing as a choice of a shape $`\nu` interlacing $`\mu` together with
+a semistandard tableau of shape $`\nu` written in the $`n` letters $`\{0, \ldots, n - 1\}`: the
+cells carrying the top letter $`n` are exactly the cells of $`\mu / \nu`. Interlacing is precisely
+the condition making this work. One direction is easy — rows increase weakly, so in each row the
+cells with a small entry form a prefix, and columns increase strictly, so $`\mu_{i+1} \le \nu_i`.
+The converse is where interlacing does its work: filling every cell of $`\mu / \nu` with the single
+letter $`n` keeps the columns strict exactly because $`\mu / \nu` has no two cells in a column,
+which is $`\mu_{i+1} \le \nu_i`.
 
-Interlacing also has a reading on beta-numbers, `TauCeti.forall_betaNumber_le_iff_interlacedBy`:
-shifting the row lengths by the staircase turns the alternating inequalities into the statement that
-the comparisons `ν_j + (N - 1 - j) ≤ μ_i + (N - 1 - i)` hold exactly for `i ≤ j`.  That is the form
-in which horizontal strips appear in the Pieri rule.
+Interlacing also has a reading on beta-numbers,
+{forward}`TauCeti.forall_betaNumber_le_iff_interlacedBy`: shifting the row lengths by the staircase
+turns the alternating inequalities into the statement that the comparisons
+$`\nu_j + (N - 1 - j) \le \mu_i + (N - 1 - i)` hold exactly for $`i \le j`. That is the form in
+which horizontal strips appear in the Pieri rule.
 
-The bijection is stated fibrewise, as `TauCeti.BoundedSSYT.fiberEquiv`: the tableaux of shape `μ`
-whose sub-shape of small entries is a *given* `ν` are the tableaux of shape `ν`.  Phrasing it this
-way keeps every type non-dependent, so the resulting sum decomposition
-`TauCeti.BoundedSSYT.sum_eq_sum_interlacingShapes` needs no transport along an equality of shapes.
+The bijection is stated fibrewise, as {forward}`TauCeti.BoundedSSYT.fiberEquiv`: the tableaux of
+shape $`\mu` whose sub-shape of small entries is a _given_ $`\nu` are the tableaux of shape $`\nu`.
+Phrasing it this way keeps every type non-dependent, so the resulting sum decomposition
+{forward}`TauCeti.BoundedSSYT.sum_eq_sum_interlacingShapes` needs no transport along an equality of
+shapes.
 
 ## Main definitions
 
-* `YoungDiagram.InterlacedBy`: `InterlacedBy μ ν` says that `ν` interlaces `μ`, that is
-  `μ.rowLen (i + 1) ≤ ν.rowLen i` and `ν.rowLen i ≤ μ.rowLen i` for every `i`.  The shape being
-  interlaced is written first, unlike `TauCeti.Interlaces` for finite sequences.
-* `YoungDiagram.interlacingShapes`: the shapes interlacing `μ` with at most `n` rows.
-* `TauCeti.BoundedSSYT.restrictShape`: the cells of `μ` whose entry is smaller than `n`.
-* `TauCeti.BoundedSSYT.restrict` and `TauCeti.BoundedSSYT.extend`: erasing the cells carrying the
-  top letter, and putting them back.
+* {forward}`YoungDiagram.InterlacedBy`:
+  {forward_lean (ns := YoungDiagram.InterlacedBy)}`InterlacedBy μ ν` says that $`\nu` interlaces
+  $`\mu`, that is
+  {forward_lean (ns := YoungDiagram)}`(μ : _root_.YoungDiagram).rowLen (i + 1) ≤ (ν : _root_.YoungDiagram).rowLen i`
+  and
+  {forward_lean (ns := YoungDiagram)}`(ν : _root_.YoungDiagram).rowLen i ≤ (μ : _root_.YoungDiagram).rowLen i`
+  for every $`i`. The shape being interlaced is written first, unlike
+  {name (scope := "TauCeti.Order.Fin.Interlacing")}`TauCeti.Interlaces` for finite sequences.
+* {forward}`YoungDiagram.interlacingShapes`: the shapes interlacing $`\mu` with at most $`n` rows.
+* {forward}`TauCeti.BoundedSSYT.restrictShape`: the cells of $`\mu` whose entry is smaller than
+  $`n`.
+* {forward}`TauCeti.BoundedSSYT.restrict` and {forward}`TauCeti.BoundedSSYT.extend`: erasing the
+  cells carrying the top letter, and putting them back.
 
 ## Main results
 
-* `YoungDiagram.sum_interlacingShapes_eq_sum_piFinset`: the shapes with at most `n` rows
-  interlacing a shape with at most `n + 1` rows are parametrized by their row lengths, the `j`-th
-  drawn freely from `[μ_{j+1}, μ_j]`.
-* `TauCeti.forall_betaNumber_le_iff_interlacedBy`: interlacing read on beta-numbers, the
+* {forward}`YoungDiagram.sum_interlacingShapes_eq_sum_piFinset`: the shapes with at most $`n` rows
+  interlacing a shape with at most $`n + 1` rows are parametrized by their row lengths, the $`j`-th
+  drawn freely from $`[\mu_{j+1}, \mu_j]`.
+* {forward}`TauCeti.forall_betaNumber_le_iff_interlacedBy`: interlacing read on beta-numbers, the
   comparisons of the beta-numbers of the two shapes cutting out the initial segments.
-* `TauCeti.BoundedSSYT.restrictShape_mem_interlacingShapes`: the sub-shape of small entries
-  interlaces `μ` and has at most `n` rows.
-* `TauCeti.BoundedSSYT.content_restrict`: erasing the top letter leaves unchanged how often each
-  of the remaining letters occurs.
-* `TauCeti.BoundedSSYT.fiberEquiv`: the tableaux of shape `μ` in `n + 1` letters with a given
-  sub-shape `ν` of small entries are the tableaux of shape `ν` in `n` letters.
-* `TauCeti.BoundedSSYT.sigmaEquiv`: the total form, the tableaux of shape `μ` in `n + 1` letters
-  are the pairs of an interlacing shape `ν` with at most `n` rows and a tableau of shape `ν` in
-  `n` letters.
-* `YoungDiagram.existsUnique_interlacedBy_forall_even_colLen`: every shape contains exactly one
-  shape with all columns of even length below a horizontal strip.
-* `YoungDiagram.natCard_interlacedBy_card_eq_add`: the ways to add a horizontal strip of `k` cells
-  to a shape are as many as the ways to remove from it a horizontal strip of at most `k` cells, and
-  `Nat.Partition.card_filter_interlacedBy_ofPartition_eq_sum`, the same count for partitions.
-* `YoungDiagram.rowLenDiff_injective`: a shape interlacing `μ` is determined by the differences
-  `μ.rowLen s - ν.rowLen s` of the row lengths.
-* `TauCeti.BoundedSSYT.sum_eq_sum_interlacingShapes`: the resulting decomposition of a sum over
-  the tableaux of shape `μ`, indexed by the interlacing shapes, and
-  `TauCeti.BoundedSSYT.card_eq_sum_interlacingShapes`: its counting form, the branching rule for
-  the number of tableaux.
+* {forward}`TauCeti.BoundedSSYT.restrictShape_mem_interlacingShapes`: the sub-shape of small entries
+  interlaces $`\mu` and has at most $`n` rows.
+* {forward}`TauCeti.BoundedSSYT.content_restrict`: erasing the top letter leaves unchanged how often
+  each of the remaining letters occurs.
+* {forward}`TauCeti.BoundedSSYT.fiberEquiv`: the tableaux of shape $`\mu` in $`n + 1` letters with a
+  given sub-shape $`\nu` of small entries are the tableaux of shape $`\nu` in $`n` letters.
+* {forward}`TauCeti.BoundedSSYT.sigmaEquiv`: the total form, the tableaux of shape $`\mu` in
+  $`n + 1` letters are the pairs of an interlacing shape $`\nu` with at most $`n` rows and a tableau
+  of shape $`\nu` in $`n` letters.
+* {forward}`YoungDiagram.existsUnique_interlacedBy_forall_even_colLen`: every shape contains exactly
+  one shape with all columns of even length below a horizontal strip.
+* {forward}`YoungDiagram.natCard_interlacedBy_card_eq_add`: the ways to add a horizontal strip of
+  $`k` cells to a shape are as many as the ways to remove from it a horizontal strip of at most $`k`
+  cells, and {forward}`Nat.Partition.card_filter_interlacedBy_ofPartition_eq_sum`, the same count
+  for partitions.
+* {forward}`YoungDiagram.rowLenDiff_injective`: a shape interlacing $`\mu` is determined by the
+  differences
+  {forward_lean (ns := YoungDiagram)}`(μ : _root_.YoungDiagram).rowLen s - (ν : _root_.YoungDiagram).rowLen s`
+  of the row lengths.
+* {forward}`TauCeti.BoundedSSYT.sum_eq_sum_interlacingShapes`: the resulting decomposition of a sum
+  over the tableaux of shape $`\mu`, indexed by the interlacing shapes, and
+  {forward}`TauCeti.BoundedSSYT.card_eq_sum_interlacingShapes`: its counting form, the branching
+  rule for the number of tableaux.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 2.2.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 2.2.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, Example 5(a)–(b), where the unique shape with even columns below a horizontal strip
   turns, by the Pieri rule, one identity of Littlewood into another.
 -/
@@ -91,17 +107,19 @@ namespace YoungDiagram
 
 variable {μ ν : _root_.YoungDiagram}
 
-/-- `YoungDiagram.InterlacedBy μ ν` says that the Young diagram `ν` **interlaces** `μ`: the
-two sequences of row lengths alternate, `μ₀ ≥ ν₀ ≥ μ₁ ≥ ν₁ ≥ ⋯`.  Equivalently `ν ⊆ μ` and the
-skew shape `μ / ν` is a horizontal strip: no column of `μ` contains two of its cells.
+/-- {lean}`YoungDiagram.InterlacedBy μ ν` says that the Young diagram {lean}`ν` *interlaces*
+{lean}`μ`: the two sequences of row lengths alternate,
+$`\mu_0 \ge \nu_0 \ge \mu_1 \ge \nu_1 \ge \cdots`. Equivalently $`\nu \subseteq \mu` and the skew
+shape $`\mu / \nu` is a horizontal strip: no column of {lean}`μ` contains two of its cells.
 
-The shape being interlaced is written first; the finite sequences of `TauCeti.Interlaces` are
-written the other way round. -/
+The shape being interlaced is written first; the finite sequences of
+{name (scope := "TauCeti.Order.Fin.Interlacing")}`TauCeti.Interlaces` are written the other way
+round. -/
 def InterlacedBy (μ ν : _root_.YoungDiagram) : Prop :=
   ∀ i, μ.rowLen (i + 1) ≤ ν.rowLen i ∧ ν.rowLen i ≤ μ.rowLen i
 
 /-- Interlacing unfolded: the pair of inequalities at each row.  This is the introduction and
-elimination rule for `YoungDiagram.InterlacedBy`, whose body is not exposed. -/
+elimination rule for {name}`YoungDiagram.InterlacedBy`, whose body is not exposed. -/
 @[simp]
 theorem interlacedBy_iff :
     InterlacedBy μ ν ↔ ∀ i, μ.rowLen (i + 1) ≤ ν.rowLen i ∧ ν.rowLen i ≤ μ.rowLen i :=
@@ -120,17 +138,18 @@ theorem InterlacedBy.rowLen_le (h : InterlacedBy μ ν) (i : ℕ) : ν.rowLen i 
 theorem InterlacedBy.le (h : InterlacedBy μ ν) : ν ≤ μ :=
   le_of_forall_rowLen_le h.rowLen_le
 
-/-- **A horizontal strip has at most one cell in a column**: if `ν` interlaces `μ`, then a cell of
-`μ` strictly below row `i` already lies in `ν` at row `i`.  This is the form of interlacing that
-keeps a column strict when the whole of `μ / ν` is filled with one letter. -/
+/-- *A horizontal strip has at most one cell in a column*: if {lean}`ν` interlaces {lean}`μ`, then a
+cell of {lean}`μ` strictly below row $`i` already lies in {lean}`ν` at row $`i`. This is the form of
+interlacing that keeps a column strict when the whole of $`\mu / \nu` is filled with one letter. -/
 theorem InterlacedBy.mem_of_lt (h : InterlacedBy μ ν) {i₁ i₂ j : ℕ} (hi : i₁ < i₂)
     (hc : ((i₂, j) : ℕ × ℕ) ∈ μ) : ((i₁, j) : ℕ × ℕ) ∈ ν :=
   _root_.YoungDiagram.mem_iff_lt_rowLen.mpr
     ((_root_.YoungDiagram.mem_iff_lt_rowLen.mp hc).trans_le
       ((μ.rowLen_anti (i₁ + 1) i₂ hi).trans (h.rowLen_succ_le i₁)))
 
-/-- **A horizontal strip is no longer than the first row of the larger shape**: if `ν` interlaces
-`μ`, then `μ / ν` has at most `μ₀` cells, since it has at most one cell in each column. -/
+/-- *A horizontal strip is no longer than the first row of the larger shape*: if {lean}`ν`
+interlaces {lean}`μ`, then $`\mu / \nu` has at most $`\mu_0` cells, since it has at most one cell in
+each column. -/
 theorem InterlacedBy.card_le_card_add_rowLen_zero (h : InterlacedBy μ ν) :
     μ.card ≤ ν.card + μ.rowLen 0 := by
   obtain ⟨L, hL⟩ : ∃ L, μ.colLen 0 ≤ L + 1 := ⟨μ.colLen 0, Nat.le_succ _⟩
@@ -149,11 +168,12 @@ theorem InterlacedBy.colLen_le_colLen_add_one (h : InterlacedBy μ ν) (j : ℕ)
   have := h.mem_of_lt (Nat.lt_succ_self _) (_root_.YoungDiagram.mem_iff_lt_colLen.mpr hlt)
   exact lt_irrefl _ (_root_.YoungDiagram.mem_iff_lt_colLen.mp this)
 
-/-- **Every Young diagram contains exactly one diagram with all columns of even length below a
-horizontal strip**: for every `μ` there is exactly one `ν`, with all columns of even length, such
-that `ν` interlaces `μ`, that is, `ν ≤ μ` and `μ / ν` is a horizontal strip. Its rows `2i` and
-`2i + 1` both have length `μ_(2i+1)`: the interlacing `μ_(2i+1) ≤ ν_(2i)` and
-`ν_(2i+1) ≤ μ_(2i+1)` together with `ν_(2i) = ν_(2i+1)` force this value. -/
+/-- *Every Young diagram contains exactly one diagram with all columns of even length below a
+horizontal strip*: for every {lean}`μ` there is exactly one $`\nu`, with all columns of even length,
+such that $`\nu` interlaces {lean}`μ`, that is, $`\nu \le \mu` and $`\mu / \nu` is a horizontal
+strip. Its rows $`2i` and $`2i + 1` both have length $`\mu_{2i+1}`: the interlacing
+$`\mu_{2i+1} \le \nu_{2i}` and $`\nu_{2i+1} \le \mu_{2i+1}` together with $`\nu_{2i} = \nu_{2i+1}`
+force this value. -/
 theorem existsUnique_interlacedBy_forall_even_colLen (μ : _root_.YoungDiagram) :
     ∃! ν, InterlacedBy μ ν ∧ ∀ j, Even (ν.colLen j) := by
   have hdiv₀ : ∀ k, 2 * k / 2 = k := fun k => by omega
@@ -185,8 +205,8 @@ theorem existsUnique_interlacedBy_forall_even_colLen (μ : _root_.YoungDiagram) 
     · rw [hdiv₁]
       exact (hpin k).2
 
-/-- Reflecting the rows of `μ` below the first in the intervals `[ν_(i+1), ν_i]` that confine them
-gives the rows of a shape interlacing `ν`. -/
+/-- Reflecting the rows of {lean}`μ` below the first in the intervals $`[\nu_{i+1}, \nu_i]` that
+confine them gives the rows of a shape interlacing {lean}`ν`. -/
 private theorem InterlacedBy.exists_reflect (h : InterlacedBy μ ν) :
     ∃ ρ, InterlacedBy ν ρ ∧
       ∀ i, μ.rowLen (i + 1) + ρ.rowLen i = ν.rowLen i + ν.rowLen (i + 1) := by
@@ -204,8 +224,8 @@ private theorem InterlacedBy.exists_reflect (h : InterlacedBy μ ν) :
     rw [hρ]
     omega
 
-/-- Reflecting the rows of a shape interlacing `ν` in the intervals `[ν_(i+1), ν_i]` gives the rows
-below the first of a shape that `ν` interlaces, whose first row is free. -/
+/-- Reflecting the rows of a shape interlacing {lean}`ν` in the intervals $`[\nu_{i+1}, \nu_i]`
+gives the rows below the first of a shape that {lean}`ν` interlaces, whose first row is free. -/
 private theorem InterlacedBy.exists_reflect_symm {ρ : _root_.YoungDiagram} (h : InterlacedBy ν ρ)
     (a : ℕ) :
     ∃ μ, InterlacedBy μ ν ∧ μ.rowLen 0 = ν.rowLen 0 + a ∧
@@ -245,14 +265,14 @@ private theorem InterlacedBy.exists_reflect_symm {ρ : _root_.YoungDiagram} (h :
       have h₂ := h.rowLen_le i
       omega
 
-/-- **Adding a horizontal strip against removing one**: the ways to add a horizontal strip of `k`
-cells to a Young diagram `ν` are as many as the ways to remove from `ν` a horizontal strip of at
-most `k` cells.
+/-- *Adding a horizontal strip against removing one*: the ways to add a horizontal strip of
+{lean}`k` cells to a Young diagram {lean}`ν` are as many as the ways to remove from {lean}`ν` a
+horizontal strip of at most {lean}`k` cells.
 
-The bijection reflects the rows of `μ` below the first in the intervals `[ν_(i+1), ν_i]` that
-confine them: `ν / ρ` has `μ_(i+1) - ν_(i+1)` cells in row `i`, so it has as many cells as `μ / ν`
-has below the first row, and the first row of `μ / ν`, whose length is unconstrained, accounts for
-the rest of the `k` cells. -/
+The bijection reflects the rows of $`\mu` below the first in the intervals $`[\nu_{i+1}, \nu_i]`
+that confine them: $`\nu / \rho` has $`\mu_{i+1} - \nu_{i+1}` cells in row $`i`, so it has as many
+cells as $`\mu / \nu` has below the first row, and the first row of $`\mu / \nu`, whose length is
+unconstrained, accounts for the rest of the {lean}`k` cells. -/
 theorem natCard_interlacedBy_card_eq_add (ν : _root_.YoungDiagram) (k : ℕ) :
     Nat.card {μ : _root_.YoungDiagram // InterlacedBy μ ν ∧ μ.card = ν.card + k} =
       Nat.card {ρ : _root_.YoungDiagram // InterlacedBy ν ρ ∧ ν.card ≤ ρ.card + k} := by
@@ -289,9 +309,9 @@ theorem natCard_interlacedBy_card_eq_add (ν : _root_.YoungDiagram) (k : ℕ) :
     refine ⟨⟨μ, hμ, hμk⟩, Subtype.ext (rowLen_injective (funext fun i => ?_))⟩
     exact Nat.add_left_cancel ((hadd ⟨μ, hμ, hμk⟩ i).trans (h₁ i).symm)
 
-/-- **The shapes interlacing `μ` with at most `n` rows.**  These index the summands of the
-`GLₙ₊₁ ↓ GLₙ` branching rule; the row bound is genuine, since a shape may interlace `μ` and still
-be too tall to be written in `n` letters. -/
+/-- *The shapes interlacing {lean}`μ` with at most {lean}`n` rows.* These index the summands of the
+$`\mathrm{GL}_{n+1} \downarrow \mathrm{GL}_n` branching rule; the row bound is genuine, since a
+shape may interlace {lean}`μ` and still be too tall to be written in {lean}`n` letters. -/
 noncomputable def interlacingShapes (n : ℕ) (μ : _root_.YoungDiagram) :
     Finset _root_.YoungDiagram :=
   Set.Finite.toFinset (s := {ν : _root_.YoungDiagram | InterlacedBy μ ν ∧ ν.colLen 0 ≤ n})
@@ -302,11 +322,11 @@ theorem mem_interlacingShapes {n : ℕ} :
     ν ∈ interlacingShapes n μ ↔ InterlacedBy μ ν ∧ ν.colLen 0 ≤ n :=
   Set.Finite.mem_toFinset _
 
-/-- **The shapes interlacing `μ` are parametrized by their row lengths.**  For a shape `μ` with at
-most `n + 1` rows, a shape `ν` with at most `n` rows interlaces `μ` exactly when its `j`-th row
-length lies in `[μ_{j+1}, μ_j]` for each `j < n`, and it is determined by those row lengths.  So a
-sum over the interlacing shapes is a sum over the families `r : Fin n → ℕ` drawn from those
-intervals. -/
+/-- *The shapes interlacing {lean}`μ` are parametrized by their row lengths.* For a shape {lean}`μ`
+with at most $`n + 1` rows, a shape $`\nu` with at most {lean}`n` rows interlaces {lean}`μ` exactly
+when its $`j`-th row length lies in $`[\mu_{j+1}, \mu_j]` for each $`j < n`, and it is determined by
+those row lengths. So a sum over the interlacing shapes is a sum over the families
+{forward_lean}`(r : Fin n → ℕ)` drawn from those intervals. -/
 theorem sum_interlacingShapes_eq_sum_piFinset {M : Type*} [AddCommMonoid M] {n : ℕ}
     (hμ : μ.colLen 0 ≤ n + 1) (f : (Fin n → ℕ) → M) :
     ∑ ν ∈ interlacingShapes n μ, f (fun j => ν.rowLen j) =
@@ -341,9 +361,10 @@ theorem sum_interlacingShapes_eq_sum_piFinset {M : Type*} [AddCommMonoid M] {n :
 
 open Finset in
 open scoped Classical in
-/-- **Adding a horizontal strip against removing one, for partitions**: for a partition `ν` of `m`,
-the partitions `μ` of `m + k` with `μ / ν` a horizontal strip are as many as the partitions `ρ` with
-`ν / ρ` a horizontal strip of at most `k` cells, counted by the size `q.1` of the strip. -/
+/-- *Adding a horizontal strip against removing one, for partitions*: for a partition {lean}`ν` of
+{lean}`m`, the partitions $`\mu` of $`m + k` with $`\mu / \nu` a horizontal strip are as many as the
+partitions $`\rho` with $`\nu / \rho` a horizontal strip of at most {lean}`k` cells, counted by the
+size {forward_lean}`(q : ℕ × ℕ).1` of the strip. -/
 theorem _root_.Nat.Partition.card_filter_interlacedBy_ofPartition_eq_sum {m : ℕ}
     (ν : m.Partition) (k : ℕ) :
     #{μ : (m + k).Partition | InterlacedBy (ofPartition μ) (ofPartition ν)} =
@@ -375,8 +396,9 @@ theorem _root_.Nat.Partition.card_filter_interlacedBy_ofPartition_eq_sum {m : �
       · exact congrArg card (filter_congr fun ρ _ => and_iff_left (by omega))
       · exact card_eq_zero.mpr (filter_eq_empty_iff.mpr fun ρ _ hρ => h (by omega))
 
-/-- The differences `μ.rowLen s - ν.rowLen s` of the row lengths of two Young diagrams, for the
-`n` rows `s < n`. -/
+/-- The differences
+{forward_lean (ns := YoungDiagram)}`(μ : _root_.YoungDiagram).rowLen s - (ν : _root_.YoungDiagram).rowLen s`
+of the row lengths of two Young diagrams, for the {lean}`n` rows $`s < n`. -/
 noncomputable def rowLenDiff {n : ℕ} (μ ν : _root_.YoungDiagram) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun s => μ.rowLen s - ν.rowLen s
 
@@ -385,8 +407,8 @@ theorem rowLenDiff_apply {n : ℕ} (μ ν : _root_.YoungDiagram) (s : Fin n) :
     rowLenDiff μ ν s = μ.rowLen s - ν.rowLen s := by
   simp [rowLenDiff]
 
-/-- A shape interlacing `μ` is determined by the differences of the row lengths, when `μ` has at
-most `n` rows. -/
+/-- A shape interlacing {lean}`μ` is determined by the differences of the row lengths, when
+{lean}`μ` has at most {lean}`n` rows. -/
 theorem rowLenDiff_injective {N n : ℕ} (hμ : μ.colLen 0 ≤ n) :
     Function.Injective fun ν : interlacingShapes N μ => (rowLenDiff μ ν.val : Fin n →₀ ℕ) := by
   intro ν₁ ν₂ h_eq
@@ -407,9 +429,10 @@ end YoungDiagram
 
 namespace TauCeti
 
-/-- **Interlacing, read on beta-numbers.**  For diagrams `μ` and `ν` with at most `N` rows, the
-beta-number of `ν` at `j` is at most the beta-number of `μ` at `i` exactly for `i ≤ j` precisely
-when the row lengths interlace, `μ₀ ≥ ν₀ ≥ μ₁ ≥ ⋯`, that is, when `μ / ν` is a horizontal strip. -/
+/-- *Interlacing, read on beta-numbers.* For diagrams {lean}`μ` and {lean}`ν` with at most {lean}`N`
+rows, the beta-number of {lean}`ν` at $`j` is at most the beta-number of {lean}`μ` at $`i` exactly
+for $`i \le j` precisely when the row lengths interlace, $`\mu_0 \ge \nu_0 \ge \mu_1 \ge \cdots`,
+that is, when $`\mu / \nu` is a horizontal strip. -/
 theorem forall_betaNumber_le_iff_interlacedBy {N : ℕ} {μ ν : YoungDiagram}
     (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N) :
     (∀ i j : Fin N, ν.betaNumber N j ≤ μ.betaNumber N i ↔ i ≤ j) ↔
@@ -449,8 +472,9 @@ namespace BoundedSSYT
 
 variable {n : ℕ} {μ ν : _root_.YoungDiagram}
 
-/-- **The sub-shape of small entries**: the cells of `μ` whose entry is smaller than the top letter
-`n`.  It is a Young diagram because the entries increase weakly to the right and downwards. -/
+/-- *The sub-shape of small entries*: the cells of {lean}`μ` whose entry is smaller than the top
+letter {lean}`n`. It is a Young diagram because the entries increase weakly to the right and
+downwards. -/
 def restrictShape (T : BoundedSSYT (n + 1) μ) : _root_.YoungDiagram :=
   μ.strictSublevel (fun c => T.val c.val.1 c.val.2)
     (fun _ d h => SemistandardYoungTableau.entry_le_of_le T.val h.1 h.2 d.property) n
@@ -461,8 +485,8 @@ theorem mem_restrictShape {T : BoundedSSYT (n + 1) μ} {i j : ℕ} :
   (YoungDiagram.mem_strictSublevel (hf := _)).trans
     ⟨fun ⟨hc, hlt⟩ => ⟨hc, hlt⟩, fun ⟨hc, hlt⟩ => ⟨hc, hlt⟩⟩
 
-/-- Reading the defining property of `TauCeti.BoundedSSYT.restrictShape` off an equation naming
-it. -/
+/-- Reading the defining property of {name}`TauCeti.BoundedSSYT.restrictShape` off an equation
+naming it. -/
 theorem mem_iff_of_restrictShape_eq {T : BoundedSSYT (n + 1) μ} (hν : restrictShape T = ν)
     {i j : ℕ} : ((i, j) : ℕ × ℕ) ∈ ν ↔ ((i, j) : ℕ × ℕ) ∈ μ ∧ T.val i j < n := by
   subst hν; exact mem_restrictShape
@@ -472,9 +496,10 @@ theorem restrictShape_le (T : BoundedSSYT (n + 1) μ) : restrictShape T ≤ μ :
   rintro ⟨i, j⟩ hc
   exact (mem_restrictShape.mp hc).1
 
-/-- **The sub-shape of small entries interlace the shape.**  Every cell of `μ` in row `i + 1`
-carries an entry at most `n`, so column strictness makes the entry of the cell directly above it
-smaller than `n`, and that cell is therefore small: this is the inequality `μᵢ₊₁ ≤ νᵢ`. -/
+/-- *The sub-shape of small entries interlace the shape.* Every cell of {lean}`μ` in row $`i + 1`
+carries an entry at most {lean}`n`, so column strictness makes the entry of the cell directly above
+it smaller than {lean}`n`, and that cell is therefore small: this is the inequality
+$`\mu_{i+1} \le \nu_i`. -/
 theorem interlacedBy_restrictShape (T : BoundedSSYT (n + 1) μ) :
     YoungDiagram.InterlacedBy μ (restrictShape T) :=
   fun i => ⟨YoungDiagram.le_rowLen_iff_forall_mem.mpr fun j hj => by
@@ -484,8 +509,8 @@ theorem interlacedBy_restrictShape (T : BoundedSSYT (n + 1) μ) :
       exact mem_restrictShape.mpr ⟨μ.up_left_mem (Nat.le_succ i) le_rfl hc, by omega⟩,
     YoungDiagram.rowLen_le_of_le (restrictShape_le T) i⟩
 
-/-- **The sub-shape of small entries is written in `n` letters**, so it has at most `n` rows: the
-entry in row `i` is at least `i`. -/
+/-- *The sub-shape of small entries is written in {lean}`n` letters*, so it has at most {lean}`n`
+rows: the entry in row $`i` is at least $`i`. -/
 theorem colLen_zero_restrictShape_le (T : BoundedSSYT (n + 1) μ) :
     (restrictShape T).colLen 0 ≤ n := by
   by_contra h
@@ -500,10 +525,10 @@ theorem restrictShape_mem_interlacingShapes (T : BoundedSSYT (n + 1) μ) :
   YoungDiagram.mem_interlacingShapes.mpr
     ⟨interlacedBy_restrictShape T, colLen_zero_restrictShape_le T⟩
 
-/-- **Erasing the top letter, as a filling**: keep the entries on the sub-shape `ν` of small
-entries and drop the rest.  The shape is passed as a parameter, together with the equation
-identifying it, so that the result lives in a type that does not depend on `T`.  Only the bounded
-form `TauCeti.BoundedSSYT.restrict` is part of the interface. -/
+/-- *Erasing the top letter, as a filling*: keep the entries on the sub-shape {lean}`ν` of small
+entries and drop the rest. The shape is passed as a parameter, together with the equation
+identifying it, so that the result lives in a type that does not depend on {lean}`T`. Only the
+bounded form {forward}`TauCeti.BoundedSSYT.restrict` is part of the interface. -/
 private def restrictTableau (T : BoundedSSYT (n + 1) μ) (ν : _root_.YoungDiagram)
     (hν : restrictShape T = ν) : _root_.SemistandardYoungTableau ν where
   entry := fun i j => if ((i, j) : ℕ × ℕ) ∈ ν then T.val i j else 0
@@ -517,16 +542,16 @@ private def restrictTableau (T : BoundedSSYT (n + 1) μ) (ν : _root_.YoungDiagr
     exact T.val.col_strict hi ((mem_iff_of_restrictShape_eq hν).mp hc).1
   zeros' := fun {_ _} hc => ite_eq_right hc
 
-/-- The entries of the filling underlying `TauCeti.BoundedSSYT.restrict`. -/
+/-- The entries of the filling underlying {forward}`TauCeti.BoundedSSYT.restrict`. -/
 private theorem restrictTableau_apply (T : BoundedSSYT (n + 1) μ) (ν : _root_.YoungDiagram)
     (hν : restrictShape T = ν) (i j : ℕ) :
     restrictTableau T ν hν i j = if ((i, j) : ℕ × ℕ) ∈ ν then T.val i j else 0 :=
   (rfl)
 
-/-- **Erasing the top letter**: a tableau of shape `μ` in the letters `{0, …, n}` restricts to a
-tableau of shape `ν` in the letters `{0, …, n - 1}`, where `ν` is its sub-shape of small entries.
-The shape is passed as a parameter, together with the equation identifying it, so that the result
-lives in a type that does not depend on `T`. -/
+/-- *Erasing the top letter*: a tableau of shape {lean}`μ` in the letters $`\{0, \ldots, n\}`
+restricts to a tableau of shape {lean}`ν` in the letters $`\{0, \ldots, n - 1\}`, where {lean}`ν` is
+its sub-shape of small entries. The shape is passed as a parameter, together with the equation
+identifying it, so that the result lives in a type that does not depend on {lean}`T`. -/
 def restrict (T : BoundedSSYT (n + 1) μ) (ν : _root_.YoungDiagram) (hν : restrictShape T = ν) :
     BoundedSSYT n ν :=
   ⟨restrictTableau T ν hν, fun i j hc => by
@@ -540,9 +565,10 @@ theorem restrict_apply (T : BoundedSSYT (n + 1) μ) (ν : _root_.YoungDiagram)
     (restrict T ν hν).val i j = if ((i, j) : ℕ × ℕ) ∈ ν then T.val i j else 0 :=
   restrictTableau_apply T ν hν i j
 
-/-- **Erasing the top letter changes no other multiplicity**: the cells of `μ` carrying a letter
-smaller than the top letter `n` are exactly the cells of the sub-shape `ν`, and there the two
-tableaux agree, so each such letter occupies as many cells of `ν` as it does of `μ`. -/
+/-- *Erasing the top letter changes no other multiplicity*: the cells of {lean}`μ` carrying a letter
+smaller than the top letter {lean}`n` are exactly the cells of the sub-shape {lean}`ν`, and there
+the two tableaux agree, so each such letter occupies as many cells of {lean}`ν` as it does of
+{lean}`μ`. -/
 @[simp]
 theorem content_restrict (T : BoundedSSYT (n + 1) μ) (hν : restrictShape T = ν) {i : ℕ}
     (hi : i < n) :
@@ -557,10 +583,10 @@ theorem content_restrict (T : BoundedSSYT (n + 1) μ) (hν : restrictShape T = �
     grind [mem_iff_of_restrictShape_eq]
   rw [hcells]
 
-/-- **Restoring the top letter, as a filling**: keep the entries of `T` on `ν` and write the letter
-`n` on every cell of `μ / ν`.  Columns stay strict because `ν` interlaces `μ`, so no column of
-`μ / ν` holds two cells.  Only the bounded form `TauCeti.BoundedSSYT.extend` is part of the
-interface. -/
+/-- *Restoring the top letter, as a filling*: keep the entries of {lean}`T` on {lean}`ν` and write
+the letter {lean}`n` on every cell of $`\mu / \nu`. Columns stay strict because {lean}`ν` interlaces
+{lean}`μ`, so no column of $`\mu / \nu` holds two cells. Only the bounded form
+{forward}`TauCeti.BoundedSSYT.extend` is part of the interface. -/
 private def extendTableau (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedSSYT n ν) :
     _root_.SemistandardYoungTableau μ where
   entry := fun i j =>
@@ -586,15 +612,16 @@ private def extendTableau (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedSSYT
   zeros' := fun {_ _} hc => by
     rw [ite_eq_right fun hν => hc (h.le hν), ite_eq_right hc]
 
-/-- The entries of the filling underlying `TauCeti.BoundedSSYT.extend`. -/
+/-- The entries of the filling underlying {forward}`TauCeti.BoundedSSYT.extend`. -/
 private theorem extendTableau_apply (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedSSYT n ν)
     (i j : ℕ) :
     extendTableau h T i j =
       if ((i, j) : ℕ × ℕ) ∈ ν then T.val i j else if ((i, j) : ℕ × ℕ) ∈ μ then n else 0 :=
   (rfl)
 
-/-- **Restoring the top letter**: filling every cell of `μ / ν` with the letter `n` turns a tableau
-of shape `ν` in `n` letters into a tableau of shape `μ` in `n + 1` letters. -/
+/-- *Restoring the top letter*: filling every cell of $`\mu / \nu` with the letter {lean}`n` turns a
+tableau of shape {lean}`ν` in {lean}`n` letters into a tableau of shape {lean}`μ` in $`n + 1`
+letters. -/
 def extend (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedSSYT n ν) : BoundedSSYT (n + 1) μ :=
   ⟨extendTableau h T, fun i j hc => by
     rw [extendTableau_apply]
@@ -611,8 +638,8 @@ theorem extend_apply (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedSSYT n ν
       if ((i, j) : ℕ × ℕ) ∈ ν then T.val i j else if ((i, j) : ℕ × ℕ) ∈ μ then n else 0 :=
   extendTableau_apply h T i j
 
-/-- Restoring the top letter on the cells of `μ / ν` gives back `ν` as the sub-shape of small
-entries. -/
+/-- Restoring the top letter on the cells of $`\mu / \nu` gives back {lean}`ν` as the sub-shape of
+small entries. -/
 @[simp]
 theorem restrictShape_extend (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedSSYT n ν) :
     restrictShape (extend h T) = ν := by
@@ -621,9 +648,10 @@ theorem restrictShape_extend (h : YoungDiagram.InterlacedBy μ ν) (T : BoundedS
   simp only [_root_.YoungDiagram.mem_cells, mem_restrictShape, extend_apply]
   grind [IsMemLE.le_iff_mem_imp_mem.mp h.le, entry_lt]
 
-/-- **The branching bijection, fibrewise.**  The tableaux of shape `μ` in the letters `{0, …, n}`
-whose sub-shape of small entries is a given `ν` are exactly the tableaux of shape `ν` in the
-letters `{0, …, n - 1}`: erasing and restoring the top letter are mutually inverse. -/
+/-- *The branching bijection, fibrewise.* The tableaux of shape {lean}`μ` in the letters
+$`\{0, \ldots, n\}` whose sub-shape of small entries is a given {lean}`ν` are exactly the tableaux
+of shape {lean}`ν` in the letters $`\{0, \ldots, n - 1\}`: erasing and restoring the top letter are
+mutually inverse. -/
 def fiberEquiv (h : YoungDiagram.InterlacedBy μ ν) :
     {T : BoundedSSYT (n + 1) μ // restrictShape T = ν} ≃ BoundedSSYT n ν where
   toFun T := restrict T.val ν T.property
@@ -666,9 +694,10 @@ theorem fiberEquiv_symm_apply (h : YoungDiagram.InterlacedBy μ ν) (T : Bounded
     (fiberEquiv h).symm T = ⟨extend h T, restrictShape_extend h T⟩ :=
   (rfl)
 
-/-- **The branching bijection.**  A tableau of shape `μ` in the letters `{0, …, n}` is a shape `ν`
-interlacing `μ` with at most `n` rows together with a tableau of shape `ν` in the letters
-`{0, …, n - 1}`, the top letter filling `μ / ν`: the total space of `fiberEquiv`. -/
+/-- *The branching bijection.* A tableau of shape {lean}`μ` in the letters $`\{0, \ldots, n\}` is a
+shape $`\nu` interlacing {lean}`μ` with at most {lean}`n` rows together with a tableau of shape
+$`\nu` in the letters $`\{0, \ldots, n - 1\}`, the top letter filling $`\mu / \nu`: the total space
+of {name}`fiberEquiv`. -/
 def sigmaEquiv (n : ℕ) (μ : _root_.YoungDiagram) :
     (Σ ν : YoungDiagram.interlacingShapes n μ, BoundedSSYT n ν) ≃ BoundedSSYT (n + 1) μ :=
   (Equiv.sigmaCongrRight fun ν : YoungDiagram.interlacingShapes n μ =>
@@ -693,9 +722,10 @@ theorem sigmaEquiv_symm_apply (n : ℕ) (μ : _root_.YoungDiagram) (T : BoundedS
       ⟨⟨restrictShape T, restrictShape_mem_interlacingShapes T⟩, restrict T _ rfl⟩ :=
   (rfl)
 
-/-- **The branching decomposition of a sum over tableaux**: summing over the tableaux of shape `μ`
-in the letters `{0, …, n}` is summing, over the shapes `ν` interlacing `μ` with at most `n` rows,
-over the tableaux of shape `ν` in the letters `{0, …, n - 1}`. -/
+/-- *The branching decomposition of a sum over tableaux*: summing over the tableaux of shape
+{lean}`μ` in the letters $`\{0, \ldots, n\}` is summing, over the shapes $`\nu` interlacing
+{lean}`μ` with at most {lean}`n` rows, over the tableaux of shape $`\nu` in the letters
+$`\{0, \ldots, n - 1\}`. -/
 theorem sum_eq_sum_interlacingShapes {M : Type*} [AddCommMonoid M] (n : ℕ)
     (μ : _root_.YoungDiagram) (f : ∀ ν : _root_.YoungDiagram, BoundedSSYT n ν → M) :
     ∑ T : BoundedSSYT (n + 1) μ, f (restrictShape T) (restrict T (restrictShape T) rfl)
@@ -713,11 +743,12 @@ theorem sum_eq_sum_interlacingShapes {M : Type*} [AddCommMonoid M] (n : ℕ)
   subst hT
   rfl
 
-/-- **The branching rule for the number of tableaux**: the tableaux of shape `μ` in `n + 1` letters
-are counted by the tableaux of the shapes interlacing `μ`, written in `n` letters.  The statement
-is purely combinatorial; when `μ` has at most `n + 1` rows it is, over `ℂ`, the counting shadow of
-the multiplicity-free `GLₙ₊₁ ↓ GLₙ` branching of the irreducible of highest weight `μ`, whose
-dimension is the number of such tableaux. -/
+/-- *The branching rule for the number of tableaux*: the tableaux of shape {lean}`μ` in $`n + 1`
+letters are counted by the tableaux of the shapes interlacing {lean}`μ`, written in {lean}`n`
+letters. The statement is purely combinatorial; when {lean}`μ` has at most $`n + 1` rows it is, over
+$`\mathbb{C}`, the counting shadow of the multiplicity-free
+$`\mathrm{GL}_{n+1} \downarrow \mathrm{GL}_n` branching of the irreducible of highest weight
+{lean}`μ`, whose dimension is the number of such tableaux. -/
 theorem card_eq_sum_interlacingShapes (n : ℕ) (μ : _root_.YoungDiagram) :
     Fintype.card (BoundedSSYT (n + 1) μ)
       = ∑ ν ∈ YoungDiagram.interlacingShapes n μ, Fintype.card (BoundedSSYT n ν) := by

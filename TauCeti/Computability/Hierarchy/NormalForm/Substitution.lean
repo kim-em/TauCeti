@@ -7,35 +7,44 @@ module
 
 public import TauCeti.Computability.Hierarchy.NormalForm.Basic
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective substitution into arithmetical normal-form codes
 
 This file implements substitution for the free variables of a displayed normal-form code
-(`NormalFormCode`) as a primitive recursive map on codes, uniform in the oracle:
-`nf.preimage k g` has `k` free variables and holds of `xs` exactly when `nf` holds of the list
-computed from `xs` by the single-oracle program `g`. Its quantifier prefix is that of `nf`, and its
-matrix runs `g` on the free variables and then `nf.matrix` on the bound variables followed by the
-output of `g`, so the bound variables are untouched.
+({forward_lean (ns := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid)}`NormalFormCode`) as a
+primitive recursive map on codes, uniform in the oracle:
+{name}`TauCeti.ArithmeticalHierarchy.NormalFormCode.preimage` applied to $`nf`, $`k` and $`g` has
+$`k` free variables and holds of $`xs` exactly when $`nf` holds of the list computed from $`xs` by
+the single-oracle program $`g`. Its quantifier prefix is that of $`nf`, and its matrix runs $`g` on
+the free variables and then {name}`TauCeti.ArithmeticalHierarchy.NormalFormCode.matrix` of $`nf` on
+the bound variables followed by the output of $`g`, so the bound variables are untouched.
 
 This is the effective form of the closure of every arithmetical pointclass under preimages by
-`Z`-computable maps (`QuantifierPrefix.IsClass.preimage`): adding dummy variables, permuting,
-duplicating or identifying variables, and substituting `Z`-computable terms are all instances. The
-program `g` is arbitrary code; its totality on lists of length `k`, with outputs of length
-`nf.arity`, is a semantic hypothesis of the validity statement, as validity itself is.
+$`Z`-computable maps
+({name (full := TauCeti.ArithmeticalHierarchy.QuantifierPrefix.IsClass.preimage)}`QuantifierPrefix.IsClass.preimage`):
+adding dummy variables, permuting, duplicating or identifying variables, and substituting
+$`Z`-computable terms are all instances. The program $`g` is arbitrary code; its totality on lists
+of length $`k`, with outputs of length {name}`TauCeti.ArithmeticalHierarchy.NormalFormCode.arity` of
+$`nf`, is a semantic hypothesis of the validity statement, as validity itself is.
 
 ## Main results
 
-* `NormalFormCode.primrec_preimage`: substitution is primitive recursive in the code, the new
-  arity and the substituted program.
-* `NormalFormCode.evalList_preimage`, `NormalFormCode.holds_preimage`: the semantic equations,
-  which need no validity hypothesis.
-* `NormalFormCode.IsValid.preimage`: validity is preserved when `g` sends every list of length `k`
-  to a list of length `nf.arity`.
+* {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.primrec_preimage)}`NormalFormCode.primrec_preimage`:
+  substitution is primitive recursive in the code, the new arity and the substituted program.
+* {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.evalList_preimage)}`NormalFormCode.evalList_preimage`,
+  {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.holds_preimage)}`NormalFormCode.holds_preimage`:
+  the semantic equations, which need no validity hypothesis.
+* {forward (full := TauCeti.ArithmeticalHierarchy.NormalFormCode.IsValid.preimage)}`NormalFormCode.IsValid.preimage`:
+  validity is preserved when $`g` sends every list of length $`k` to a list of length
+  {name}`TauCeti.ArithmeticalHierarchy.NormalFormCode.arity` of $`nf`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.1.
 -/
 
 public section
@@ -96,9 +105,10 @@ private theorem eval_substCode (O : ℕ →. ℕ) (d : ℕ) (g : Code) (l : List
 
 /-! ### Substitution -/
 
-/-- Effective substitution into a normal-form code: `nf.preimage k g` has `k` free variables, and
-its matrix runs the single-oracle program `g` on the free variables and then `nf.matrix` on the
-bound variables followed by the output of `g`. The quantifier prefix is unchanged. -/
+/-- Effective substitution into a normal-form code: {lean}`nf.preimage k g` has {lean}`k` free
+variables, and its matrix runs the single-oracle program {lean}`g` on the free variables and then
+{lean}`nf.matrix` on the bound variables followed by the output of {lean}`g`. The quantifier prefix
+is unchanged. -/
 noncomputable def preimage (nf : NormalFormCode) (k : ℕ) (g : Code) : NormalFormCode :=
   ⟨nf.quantifiers, k, Code.comp nf.matrix (substCode nf.quantifiers.depth g)⟩
 
@@ -107,7 +117,7 @@ noncomputable def preimage (nf : NormalFormCode) (k : ℕ) (g : Code) : NormalFo
 theorem quantifiers_preimage (nf : NormalFormCode) (k : ℕ) (g : Code) :
     (nf.preimage k g).quantifiers = nf.quantifiers := (rfl)
 
-/-- Substitution sets the number of free variables to `k`. -/
+/-- Substitution sets the number of free variables to {lean}`k`. -/
 @[simp]
 theorem arity_preimage (nf : NormalFormCode) (k : ℕ) (g : Code) :
     (nf.preimage k g).arity = k := (rfl)
@@ -115,9 +125,9 @@ theorem arity_preimage (nf : NormalFormCode) (k : ℕ) (g : Code) :
 private theorem matrix_preimage (nf : NormalFormCode) (k : ℕ) (g : Code) :
     (nf.preimage k g).matrix = Code.comp nf.matrix (substCode nf.quantifiers.depth g) := (rfl)
 
-/-- Substitution builds its matrix program from `nf.matrix` precomposed with a program that runs
-`g` on the free variables and splices its output after the bound variables, so that its value
-depends on the oracle only through `g`. -/
+/-- Substitution builds its matrix program from {lean}`nf.matrix` precomposed with a program that
+runs {lean}`g` on the free variables and splices its output after the bound variables, so that its
+value depends on the oracle only through {lean}`g`. -/
 theorem exists_matrix_preimage (nf : NormalFormCode) (k : ℕ) (g : Code) :
     ∃ c : Code, (nf.preimage k g).matrix = Code.comp nf.matrix c ∧
       ∀ (O : ℕ →. ℕ) (l ys : List ℕ),
@@ -146,8 +156,8 @@ private theorem eval_matrix_preimage {O : ℕ →. ℕ} {nf : NormalFormCode} {k
       Code.eval O nf.matrix (encode (l.take nf.quantifiers.depth ++ ys)) := by
   rw [matrix_preimage, Code.eval_comp, eval_substCode O _ g l hg, PFun.some_bind]
 
-/-- The matrix of `nf.preimage k g` on a list whose free variables `g` maps to `ys` is the matrix
-of `nf` on the bound variables followed by `ys`. -/
+/-- The matrix of {lean}`nf.preimage k g` on a list whose free variables {lean}`g` maps to
+{lean}`ys` is the matrix of {lean}`nf` on the bound variables followed by {lean}`ys`. -/
 theorem matrixHolds_preimage {Z : Set ℕ} {nf : NormalFormCode} {k : ℕ} {g : Code}
     {l ys : List ℕ}
     (hg : encode ys ∈ Code.eval Z.oracle g (encode (l.drop nf.quantifiers.depth))) :
@@ -155,9 +165,9 @@ theorem matrixHolds_preimage {Z : Set ℕ} {nf : NormalFormCode} {k : ℕ} {g : 
       nf.MatrixHolds Z (l.take nf.quantifiers.depth ++ ys) := by
   rw [matrixHolds_iff, matrixHolds_iff, eval_matrix_preimage hg]
 
-/-- Semantic equation for substitution: if `g` maps the free variables `xs` to `ys`, then
-`nf.preimage k g` holds of `xs` exactly when `nf` holds of `ys`. This holds for every code and
-every oracle. -/
+/-- Semantic equation for substitution: if {lean}`g` maps the free variables {lean}`xs` to
+{lean}`ys`, then {lean}`nf.preimage k g` holds of {lean}`xs` exactly when {lean}`nf` holds of
+{lean}`ys`. This holds for every code and every oracle. -/
 theorem evalList_preimage {Z : Set ℕ} {nf : NormalFormCode} {k : ℕ} {g : Code}
     {xs ys : List ℕ} (hg : encode ys ∈ Code.eval Z.oracle g (encode xs)) :
     (nf.preimage k g).EvalList Z xs ↔ nf.EvalList Z ys := by
@@ -165,8 +175,8 @@ theorem evalList_preimage {Z : Set ℕ} {nf : NormalFormCode} {k : ℕ} {g : Cod
   refine QuantifierPrefix.eval_congr_append fun bs hbs => ?_
   rw [matrixHolds_preimage (by rwa [List.drop_left' hbs]), List.take_left' hbs]
 
-/-- Substitution preserves validity when `g` sends every list of `k` free variables to a list of
-`nf.arity` free variables. -/
+/-- Substitution preserves validity when {lean}`g` sends every list of {lean}`k` free variables to a
+list of {lean}`nf.arity` free variables. -/
 theorem IsValid.preimage {Z : Set ℕ} {nf : NormalFormCode} (h : nf.IsValid Z) {k : ℕ}
     {g : Code}
     (hg : ∀ xs : List ℕ, xs.length = k →
@@ -178,8 +188,9 @@ theorem IsValid.preimage {Z : Set ℕ} {nf : NormalFormCode} (h : nf.IsValid Z) 
   obtain ⟨b, hb⟩ := isValid_iff.1 h (l.take nf.quantifiers.depth ++ ys) (by simp [hl, hys])
   exact ⟨b, by rwa [eval_matrix_preimage hgys]⟩
 
-/-- Semantic equation for substitution on tuples: if `g` computes `f` on tuples, encoded as lists,
-then `nf.preimage k g` holds of `x` exactly when `nf` holds of `f x`. -/
+/-- Semantic equation for substitution on tuples: if {lean}`g` computes {lean}`f` on tuples, encoded
+as lists, then {lean}`nf.preimage k g` holds of {lean}`x` exactly when {lean}`nf` holds of
+{lean}`f x`. -/
 theorem holds_preimage {Z : Set ℕ} {nf : NormalFormCode} {k : ℕ} {g : Code}
     {f : (Fin k → ℕ) → Fin nf.arity → ℕ}
     (hg : ∀ x, encode (List.ofFn (f x)) ∈ Code.eval Z.oracle g (encode (List.ofFn x)))

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic results about Hamiltonian walks
@@ -15,13 +18,13 @@ cycle, and show that being Hamiltonian is invariant under graph isomorphism.
 
 ## Main results
 
-* `SimpleGraph.Walk.IsHamiltonian.exists_isHamiltonian_walk_induce_ne`: deleting the final
+* {forward}`SimpleGraph.Walk.IsHamiltonian.exists_isHamiltonian_walk_induce_ne`: deleting the final
   vertex of a nontrivial Hamiltonian path gives a Hamiltonian path on the remaining vertices.
-* `SimpleGraph.Walk.IsHamiltonianCycle.exists_isHamiltonian_walk_induce_ne`: deleting the base
-  vertex of a Hamiltonian cycle gives a Hamiltonian path on the remaining vertices.
-* `SimpleGraph.Embedding.exists_isHamiltonian_walk_of_range_eq_compl`: a graph embedded onto all
-  but one vertex of a nontrivial Hamiltonian graph has a Hamiltonian path.
-* `SimpleGraph.Iso.isHamiltonian_iff`: isomorphic graphs are Hamiltonian together.
+* {forward}`SimpleGraph.Walk.IsHamiltonianCycle.exists_isHamiltonian_walk_induce_ne`: deleting the
+  base vertex of a Hamiltonian cycle gives a Hamiltonian path on the remaining vertices.
+* {forward}`SimpleGraph.Embedding.exists_isHamiltonian_walk_of_range_eq_compl`: a graph embedded
+  onto all but one vertex of a nontrivial Hamiltonian graph has a Hamiltonian path.
+* {forward}`SimpleGraph.Iso.isHamiltonian_iff`: isomorphic graphs are Hamiltonian together.
 -/
 
 public section
@@ -33,7 +36,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {u v : V}
 namespace Walk
 
 omit [Fintype V] in
-/-- Deleting the final vertex `v` of a Hamiltonian path with at least one edge leaves a
+/-- Deleting the final vertex {lean}`v` of a Hamiltonian path with at least one edge leaves a
 Hamiltonian path in the induced graph on the other vertices, with the same starting vertex. -/
 theorem IsHamiltonian.exists_isHamiltonian_walk_induce_ne
     {p : G.Walk u v} (hp : p.IsHamiltonian) (hn : ¬p.Nil) :
@@ -58,7 +61,7 @@ theorem IsHamiltonian.exists_isHamiltonian_walk_induce_ne
     hw.resolve_right (hwne ∘ List.mem_singleton.mp)
 
 omit [Fintype V] in
-/-- Removing the base vertex `v` of a Hamiltonian cycle gives a Hamiltonian path in the
+/-- Removing the base vertex {lean}`v` of a Hamiltonian cycle gives a Hamiltonian path in the
 induced graph on the remaining vertices. -/
 theorem IsHamiltonianCycle.exists_isHamiltonian_walk_induce_ne
     {p : G.Walk v v} (hp : p.IsHamiltonianCycle) :

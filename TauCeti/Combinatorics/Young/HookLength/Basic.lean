@@ -8,50 +8,61 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Data.Nat.Factorial.BigOperators
 public import TauCeti.Combinatorics.Young.Corner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hooks and hook lengths of a Young diagram
 
-The *hook* of a cell `c` of a Young diagram `μ` consists of `c` itself, the cells of `μ` strictly to
-the right of `c` in its row (its *arm*), and the cells of `μ` strictly below `c` in its column (its
-*leg*).  Its cardinality is the *hook length* `hookLength μ c`, the quantity appearing in the
-hook-length formula `f^μ · ∏_{c ∈ μ} hookLength μ c = μ.card !`.
+The _hook_ of a cell $`c` of a Young diagram $`\mu` consists of $`c` itself, the cells of $`\mu`
+strictly to the right of $`c` in its row (its _arm_), and the cells of $`\mu` strictly below $`c` in
+its column (its _leg_). Its cardinality is the _hook length_
+{forward_lean (ns := YoungDiagram)}`hookLength μ c`, the quantity appearing in the hook-length
+formula
+$`f^{\mu} \cdot \prod_{c \in \mu} \operatorname{hookLength}(\mu, c) = \operatorname{card}(\mu)!`.
 
-This file defines `YoungDiagram.arm`, `YoungDiagram.leg` and `YoungDiagram.hook` as finite sets of
-cells, together with the numerical `armLength`, `legLength` and `hookLength`, and proves that the
-cardinalities agree.  The basic theory is then developed: transposition exchanges arms and legs,
-hook lengths strictly decrease along a row and down a column, a cell has hook length `1` exactly
-when it is a corner of the diagram, and the product of the hook lengths of a diagram with a single
-row (or a single column) is `μ.card !`.
+This file defines {forward}`YoungDiagram.arm`, {forward}`YoungDiagram.leg` and
+{forward}`YoungDiagram.hook` as finite sets of cells, together with the numerical
+{forward (full := YoungDiagram.armLength)}`armLength`,
+{forward (full := YoungDiagram.legLength)}`legLength` and
+{forward (full := YoungDiagram.hookLength)}`hookLength`, and proves that the cardinalities agree.
+The basic theory is then developed: transposition exchanges arms and legs, hook lengths strictly
+decrease along a row and down a column, a cell has hook length $`1` exactly when it is a corner of
+the diagram, and the product of the hook lengths of a diagram with a single row (or a single column)
+is $`\operatorname{card}(\mu)!`.
 
-The arm, the leg and the hook of a cell `c` are cut out of `μ`, so all three are empty apart from
-`c` itself when `c ∉ μ`; in that case `hookLength μ c = 1`.  The lemmas below that would be false
-for such a junk value carry the hypothesis `c ∈ μ` explicitly.
+The arm, the leg and the hook of a cell $`c` are cut out of $`\mu`, so all three are empty apart
+from $`c` itself when $`c \notin \mu`; in that case
+{forward_lean (ns := YoungDiagram)}`hookLength μ c = 1`. The lemmas below that would be false for
+such a junk value carry the hypothesis $`c \in \mu` explicitly.
 
 ## Main definitions
 
-* `YoungDiagram.hook`: the hook of a cell, as a `Finset (ℕ × ℕ)`.
-* `YoungDiagram.hookLength`: the hook length of a cell, `armLength + legLength + 1`.
+* {forward}`YoungDiagram.hook`: the hook of a cell, as a {lean}`Finset (ℕ × ℕ)`.
+* {forward}`YoungDiagram.hookLength`: the hook length of a cell,
+  {forward_lean (ns := YoungDiagram)}`armLength + legLength + 1`.
 
 ## Main results
 
-* `YoungDiagram.card_hook`: the hook of a cell has `hookLength` many elements.
-* `YoungDiagram.hookLength_transpose`: transposition preserves hook lengths.
-* `YoungDiagram.hookLength_eq_one_iff`: a cell has hook length `1` exactly when neither the
-  cell to its right nor the cell below it lies in the diagram; for a cell of the diagram this says
-  that it is a corner, which is `YoungDiagram.isCorner_iff_hookLength_eq_one`.
-* `YoungDiagram.abs_cellContent_sub_lt_card`: two cells of a diagram have contents differing by
-  less than the number of cells, a consequence of the hook of the cell `(0, 0)`.
-* `YoungDiagram.prod_hookLength_eq_factorial_of_colLen_le_one`: the hook lengths of a
-  one-row diagram multiply to `μ.card !`.
-* `YoungDiagram.prod_factorial_rowLen_le_prod_hookLength`: for every diagram, the factorials of
-  the row lengths multiply to at most the product of the hook lengths.
+* {forward}`YoungDiagram.card_hook`: the hook of a cell has
+  {forward (full := YoungDiagram.hookLength)}`hookLength` many elements.
+* {forward}`YoungDiagram.hookLength_transpose`: transposition preserves hook lengths.
+* {forward}`YoungDiagram.hookLength_eq_one_iff`: a cell has hook length $`1` exactly when neither
+  the cell to its right nor the cell below it lies in the diagram; for a cell of the diagram this
+  says that it is a corner, which is {forward}`YoungDiagram.isCorner_iff_hookLength_eq_one`.
+* {forward}`YoungDiagram.abs_cellContent_sub_lt_card`: two cells of a diagram have contents
+  differing by less than the number of cells, a consequence of the hook of the cell $`(0, 0)`.
+* {forward}`YoungDiagram.prod_hookLength_eq_factorial_of_colLen_le_one`: the hook lengths of a
+  one-row diagram multiply to $`\operatorname{card}(\mu)!`.
+* {forward}`YoungDiagram.prod_factorial_rowLen_le_prod_hookLength`: for every diagram, the
+  factorials of the row lengths multiply to at most the product of the hook lengths.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I, Section
-  1, Example 1, where the arm, leg and hook lengths of a cell are introduced.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 3.10, for the hook-length formula.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 1, Example 1, where the arm, leg and hook lengths of a cell are introduced.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 3.10, for the hook-length formula.
 -/
 
 public section
@@ -62,18 +73,18 @@ variable (μ : YoungDiagram) (c : ℕ × ℕ)
 
 /-! ### Arms, legs and hooks -/
 
-/-- The arm of the cell `c` in the Young diagram `μ`: the cells of `μ` lying strictly to the right
-of `c` in the same row. -/
+/-- The arm of the cell {lean}`c` in the Young diagram {lean}`μ`: the cells of {lean}`μ` lying
+strictly to the right of {lean}`c` in the same row. -/
 def arm : Finset (ℕ × ℕ) :=
   (Finset.Ico (c.2 + 1) (μ.rowLen c.1)).map ⟨fun j => (c.1, j), fun _ _ h => by simpa using h⟩
 
-/-- The leg of the cell `c` in the Young diagram `μ`: the cells of `μ` lying strictly below `c` in
-the same column. -/
+/-- The leg of the cell {lean}`c` in the Young diagram {lean}`μ`: the cells of {lean}`μ` lying
+strictly below {lean}`c` in the same column. -/
 def leg : Finset (ℕ × ℕ) :=
   (Finset.Ico (c.1 + 1) (μ.colLen c.2)).map ⟨fun i => (i, c.2), fun _ _ h => by simpa using h⟩
 
-/-- The hook of the cell `c` in the Young diagram `μ`: the cell itself together with its arm and its
-leg. -/
+/-- The hook of the cell {lean}`c` in the Young diagram {lean}`μ`: the cell itself together with its
+arm and its leg. -/
 def hook : Finset (ℕ × ℕ) :=
   insert c (arm μ c ∪ leg μ c)
 
@@ -130,15 +141,16 @@ theorem disjoint_arm_leg : Disjoint (arm μ c) (leg μ c) := by
 
 variable (μ c)
 
-/-- The arm length of the cell `c` in the Young diagram `μ`: the number of cells of `μ` strictly to
-the right of `c` in the same row. -/
+/-- The arm length of the cell {lean}`c` in the Young diagram {lean}`μ`: the number of cells of
+{lean}`μ` strictly to the right of {lean}`c` in the same row. -/
 def armLength : ℕ := μ.rowLen c.1 - c.2 - 1
 
-/-- The leg length of the cell `c` in the Young diagram `μ`: the number of cells of `μ` strictly
-below `c` in the same column. -/
+/-- The leg length of the cell {lean}`c` in the Young diagram {lean}`μ`: the number of cells of
+{lean}`μ` strictly below {lean}`c` in the same column. -/
 def legLength : ℕ := μ.colLen c.2 - c.1 - 1
 
-/-- The hook length of the cell `c` in the Young diagram `μ`: the number of cells in its hook. -/
+/-- The hook length of the cell {lean}`c` in the Young diagram {lean}`μ`: the number of cells in its
+hook. -/
 def hookLength : ℕ := armLength μ c + legLength μ c + 1
 
 /-- The arm length of a cell counts the columns of its row beyond it. -/
@@ -150,20 +162,20 @@ theorem legLength_def : legLength μ c = μ.colLen c.2 - c.1 - 1 := (rfl)
 /-- The hook length of a cell is its arm length plus its leg length plus one, the cell itself. -/
 theorem hookLength_def : hookLength μ c = armLength μ c + legLength μ c + 1 := (rfl)
 
-/-- The arm of a cell has `armLength` many elements. -/
+/-- The arm of a cell has {name}`armLength` many elements. -/
 @[simp]
 theorem card_arm : (arm μ c).card = armLength μ c := by
   simp only [arm, Finset.card_map, Nat.card_Ico, armLength]
   omega
 
-/-- The leg of a cell has `legLength` many elements. -/
+/-- The leg of a cell has {name}`legLength` many elements. -/
 @[simp]
 theorem card_leg : (leg μ c).card = legLength μ c := by
   simp only [leg, Finset.card_map, Nat.card_Ico, legLength]
   omega
 
-/-- The hook of a cell has `hookLength` many elements: the numerical definition of `hookLength`
-really does count the cells of the hook. -/
+/-- The hook of a cell has {name}`hookLength` many elements: the numerical definition of
+{name}`hookLength` really does count the cells of the hook. -/
 @[simp]
 theorem card_hook : (hook μ c).card = hookLength μ c := by
   have hc : c ∉ arm μ c ∪ leg μ c := Finset.notMem_union.mpr ⟨notMem_arm_self, notMem_leg_self⟩
@@ -186,7 +198,7 @@ theorem hookLength_le_card (h : c ∈ μ) : hookLength μ c ≤ μ.card := by
 
 variable (μ) in
 /-- The first row and the first column of a diagram together have at most one more cell than the
-diagram: they overlap in the cell `(0, 0)`, whose hook they form. -/
+diagram: they overlap in the cell $`(0, 0)`, whose hook they form. -/
 theorem rowLen_zero_add_colLen_zero_le : μ.rowLen 0 + μ.colLen 0 ≤ μ.card + 1 := by
   by_cases h : (0, 0) ∈ μ
   · have hrow : 0 < μ.rowLen 0 := mem_iff_lt_rowLen.mp h
@@ -201,7 +213,7 @@ theorem rowLen_zero_add_colLen_zero_le : μ.rowLen 0 + μ.colLen 0 ≤ μ.card +
     omega
 
 /-- Two cells of a Young diagram have contents differing by less than the number of cells: the
-difference is at most the hook length of the cell `(0, 0)` minus one. -/
+difference is at most the hook length of the cell $`(0, 0)` minus one. -/
 theorem abs_cellContent_sub_lt_card (hc : c ∈ μ) {d : ℕ × ℕ} (hd : d ∈ μ) :
     |cellContent c - cellContent d| < μ.card := by
   have hc₁ : c.2 < μ.rowLen 0 :=
@@ -220,8 +232,8 @@ theorem abs_cellContent_sub_lt_card (hc : c ∈ μ) {d : ℕ × ℕ} (hd : d ∈
 
 variable (μ c)
 
-/-- Transposition exchanges arms with legs: the arm of `c` in `μ.transpose` is the reflection of
-the leg of `c.swap` in `μ`. -/
+/-- Transposition exchanges arms with legs: the arm of {lean}`c` in {lean}`μ.transpose` is the
+reflection of the leg of {lean}`c.swap` in {lean}`μ`. -/
 @[simp]
 theorem arm_transpose :
     arm μ.transpose c = (leg μ c.swap).map (Equiv.prodComm ℕ ℕ).toEmbedding := by
@@ -229,8 +241,8 @@ theorem arm_transpose :
   rw [Finset.mem_map_equiv]
   simp [_root_.YoungDiagram.mem_transpose]
 
-/-- Transposition exchanges legs with arms: the leg of `c` in `μ.transpose` is the reflection of
-the arm of `c.swap` in `μ`. -/
+/-- Transposition exchanges legs with arms: the leg of {lean}`c` in {lean}`μ.transpose` is the
+reflection of the arm of {lean}`c.swap` in {lean}`μ`. -/
 @[simp]
 theorem leg_transpose :
     leg μ.transpose c = (arm μ c.swap).map (Equiv.prodComm ℕ ℕ).toEmbedding := by
@@ -238,8 +250,8 @@ theorem leg_transpose :
   rw [Finset.mem_map_equiv]
   simp [_root_.YoungDiagram.mem_transpose]
 
-/-- Transposition reflects hooks: the hook of `c` in `μ.transpose` is the reflection of the hook of
-`c.swap` in `μ`. -/
+/-- Transposition reflects hooks: the hook of {lean}`c` in {lean}`μ.transpose` is the reflection of
+the hook of {lean}`c.swap` in {lean}`μ`. -/
 @[simp]
 theorem hook_transpose :
     hook μ.transpose c = (hook μ c.swap).map (Equiv.prodComm ℕ ℕ).toEmbedding := by
@@ -258,8 +270,8 @@ theorem armLength_transpose : armLength μ.transpose c = legLength μ c.swap := 
 theorem legLength_transpose : legLength μ.transpose c = armLength μ c.swap := by
   simp [armLength, legLength]
 
-/-- Transposition preserves hook lengths: the hook length of `c` in `μ.transpose` is that of
-`c.swap` in `μ`. -/
+/-- Transposition preserves hook lengths: the hook length of {lean}`c` in {lean}`μ.transpose` is
+that of {lean}`c.swap` in {lean}`μ`. -/
 @[simp]
 theorem hookLength_transpose : hookLength μ.transpose c = hookLength μ c.swap := by
   simp only [hookLength, armLength_transpose, legLength_transpose]
@@ -285,15 +297,15 @@ theorem legLength_eq_zero_iff : legLength μ c = 0 ↔ (c.1 + 1, c.2) ∉ μ := 
   rw [_root_.YoungDiagram.mem_iff_lt_colLen, legLength_def]
   omega
 
-/-- A cell has hook length `1` exactly when the cell to its right and the cell below it are both
-absent from the diagram; for a cell of `μ` this says that it is a corner. -/
+/-- A cell has hook length $`1` exactly when the cell to its right and the cell below it are both
+absent from the diagram; for a cell of {lean}`μ` this says that it is a corner. -/
 @[simp]
 theorem hookLength_eq_one_iff :
     hookLength μ c = 1 ↔ (c.1, c.2 + 1) ∉ μ ∧ (c.1 + 1, c.2) ∉ μ := by
   rw [← armLength_eq_zero_iff, ← legLength_eq_zero_iff, hookLength_def]
   omega
 
-/-- The corners of `μ` are its cells of hook length `1`. -/
+/-- The corners of {lean}`μ` are its cells of hook length $`1`. -/
 theorem isCorner_iff_hookLength_eq_one : IsCorner μ c ↔ c ∈ μ ∧ hookLength μ c = 1 := by
   rw [isCorner_def, hookLength_eq_one_iff]
 
@@ -317,13 +329,15 @@ theorem hookLength_lt_hookLength_of_row_lt (μ : YoungDiagram) {i₁ i₂ j : �
 
 /-! ### Diagrams with a single row or a single column
 
-A Young diagram `μ` has at most one row exactly when `μ.colLen 0 ≤ 1`.  Its hook lengths are then
-`μ.card, μ.card - 1, …, 1`, so they multiply to `μ.card !`; the one-column case follows by
-transposition.  These are the two instances of the multiplicative hook-length formula
-`standardCount μ * ∏ c ∈ μ.cells, hookLength μ c = μ.card !` in which the number of standard Young
-tableaux is `1`; that count is not computed here.  The shapes themselves are described in
-`TauCeti/Combinatorics/Young/Diagram.lean`, by `YoungDiagram.cells_eq_of_colLen_le_one` and
-`YoungDiagram.card_eq_rowLen_of_colLen_le_one`. -/
+A Young diagram $`\mu` has at most one row exactly when {lean}`μ.colLen 0 ≤ 1`. Its hook lengths are
+then $`\operatorname{card}(\mu), \operatorname{card}(\mu) - 1, \ldots, 1`, so they multiply to
+$`\operatorname{card}(\mu)!`; the one-column case follows by transposition. These are the two
+instances of the multiplicative hook-length formula
+$`\operatorname{standardCount}(\mu) \cdot \prod_{c \in \operatorname{cells}(\mu)} \operatorname{hookLength}(\mu, c) = \operatorname{card}(\mu)!`
+in which the number of standard Young tableaux is $`1`; that count is not computed here. The shapes
+themselves are described in {module}`TauCeti.Combinatorics.Young.Diagram`, by
+{name}`YoungDiagram.cells_eq_of_colLen_le_one` and
+{name}`YoungDiagram.card_eq_rowLen_of_colLen_le_one`. -/
 
 theorem hookLength_eq_rowLen_sub_of_colLen_le_one {μ : YoungDiagram} (h : μ.colLen 0 ≤ 1) {j : ℕ}
     (hj : j < μ.rowLen 0) :
@@ -335,7 +349,7 @@ theorem hookLength_eq_rowLen_sub_of_colLen_le_one {μ : YoungDiagram} (h : μ.co
   omega
 
 /-- The hook-length formula for a Young diagram with at most one row: the hook lengths multiply to
-`μ.card !`. -/
+$`\operatorname{card}(\mu)!`. -/
 theorem prod_hookLength_eq_factorial_of_colLen_le_one {μ : YoungDiagram} (h : μ.colLen 0 ≤ 1) :
     ∏ c ∈ μ.cells, hookLength μ c = Nat.factorial μ.card := by
   set m := μ.rowLen 0 with hm
@@ -352,7 +366,7 @@ theorem prod_hookLength_eq_factorial_of_colLen_le_one {μ : YoungDiagram} (h : �
   exact Finset.prod_range_add_one_eq_factorial m
 
 /-- The hook-length formula for a Young diagram with at most one column: the hook lengths multiply
-to `μ.card !`. -/
+to $`\operatorname{card}(\mu)!`. -/
 theorem prod_hookLength_eq_factorial_of_rowLen_le_one {μ : YoungDiagram} (h : μ.rowLen 0 ≤ 1) :
     ∏ c ∈ μ.cells, hookLength μ c = Nat.factorial μ.card := by
   rw [← prod_hookLength_transpose μ,
@@ -360,30 +374,31 @@ theorem prod_hookLength_eq_factorial_of_rowLen_le_one {μ : YoungDiagram} (h : �
 
 /-! ### Row factorials against the hook product
 
-The hook of the cell `(i, j)` contains the `μ.rowLen i - j` cells of row `i` from column `j` on,
-so the hook lengths of row `i` are at least `μ.rowLen i, μ.rowLen i - 1, …, 1` and multiply to at
-least `(μ.rowLen i)!`. Multiplying over the rows bounds the product of the factorials of the row
-lengths by the product of all the hook lengths; for a diagram with a single row this is the
-equality `prod_hookLength_eq_factorial_of_colLen_le_one`. -/
+The hook of the cell $`(i, j)` contains the $`\operatorname{rowLen}(\mu, i) - j` cells of row $`i`
+from column $`j` on, so the hook lengths of row $`i` are at least
+$`\operatorname{rowLen}(\mu, i), \operatorname{rowLen}(\mu, i) - 1, \ldots, 1` and multiply to at
+least $`\operatorname{rowLen}(\mu, i)!`. Multiplying over the rows bounds the product of the
+factorials of the row lengths by the product of all the hook lengths; for a diagram with a single
+row this is the equality {forward}`prod_hookLength_eq_factorial_of_colLen_le_one`. -/
 
 variable (μ)
 
-/-- The hook length of the cell `(i, j)` is at least `μ.rowLen i - j`, the number of cells of row
-`i` from column `j` on. For a cell outside the diagram the left side is `0`, so the bound holds
-for every `(i, j)`. -/
+/-- The hook length of the cell $`(i, j)` is at least {lean}`μ.rowLen i - j`, the number of cells of
+row {lean}`i` from column {lean}`j` on. For a cell outside the diagram the left side is $`0`, so the
+bound holds for every $`(i, j)`. -/
 theorem rowLen_sub_le_hookLength (i j : ℕ) : μ.rowLen i - j ≤ hookLength μ (i, j) := by
   simp only [hookLength_def, armLength_def]
   omega
 
-/-- The hook lengths of row `i` multiply to at least `(μ.rowLen i)!`. -/
+/-- The hook lengths of row {lean}`i` multiply to at least $`\operatorname{rowLen}(\mu, i)!`. -/
 theorem factorial_rowLen_le_prod_hookLength (i : ℕ) :
     (μ.rowLen i).factorial ≤ ∏ j ∈ Finset.range (μ.rowLen i), hookLength μ (i, j) := by
   rw [← Nat.descFactorial_self, Nat.descFactorial_eq_prod_range]
   exact Finset.prod_le_prod fun j _ => μ.rowLen_sub_le_hookLength i j
 
-/-- The factorials of the row lengths of `μ` multiply to at most the product of all the hook
-lengths of `μ`. The rows are those with index `i < N`, for any `N`; the rows from `μ.colLen 0` on
-are empty, so `N = μ.colLen 0` gives the product over all rows. -/
+/-- The factorials of the row lengths of {lean}`μ` multiply to at most the product of all the hook
+lengths of {lean}`μ`. The rows are those with index $`i < N`, for any {lean}`N`; the rows from
+{lean}`μ.colLen 0` on are empty, so {lean}`N = μ.colLen 0` gives the product over all rows. -/
 theorem prod_factorial_rowLen_le_prod_hookLength (N : ℕ) :
     ∏ i ∈ Finset.range N, (μ.rowLen i).factorial ≤ ∏ c ∈ μ.cells, hookLength μ c := by
   calc ∏ i ∈ Finset.range N, (μ.rowLen i).factorial

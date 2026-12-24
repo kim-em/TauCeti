@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Young.Kostka
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deleting full columns of a semistandard tableau
 
-Let `μ` and `ν` be Young diagrams with at most `N` rows such that `ν.rowLen i = μ.rowLen i + d`
-for every `i < N`: `ν` is `μ` with `d` columns of the full height `N` prepended. In a semistandard
-tableau of shape `ν` with entries smaller than `N`, these columns are forced to hold
-`0, 1, …, N - 1` from top to bottom, since the entries increase strictly down a column. Deleting
-them is therefore a bijection `TauCeti.BoundedSSYT.fullColumnsEquiv` onto the semistandard
-tableaux of shape `μ` with entries smaller than `N`; its inverse writes `0, 1, …, N - 1` into the
-`d` new columns. The cells of `ν` are matched with those of `μ` and the `d` full columns by
-`YoungDiagram.add_mem_iff_of_rowLen_eq_add` and `YoungDiagram.mem_of_rowLen_eq_add`.
+Let $`\mu` and $`\nu` be Young diagrams with at most $`N` rows such that
+{lean}`∀ (μ ν : YoungDiagram) (d i : ℕ), ν.rowLen i = μ.rowLen i + d` for every $`i < N`: $`\nu` is
+$`\mu` with $`d` columns of the full height $`N` prepended. In a semistandard tableau of shape
+$`\nu` with entries smaller than $`N`, these columns are forced to hold $`0, 1, \ldots, N - 1` from
+top to bottom, since the entries increase strictly down a column. Deleting them is therefore a
+bijection {forward}`TauCeti.BoundedSSYT.fullColumnsEquiv` onto the semistandard tableaux of shape
+$`\mu` with entries smaller than $`N`; its inverse writes $`0, 1, \ldots, N - 1` into the $`d` new
+columns. The cells of $`\nu` are matched with those of $`\mu` and the $`d` full columns by
+{name}`YoungDiagram.add_mem_iff_of_rowLen_eq_add` and {name}`YoungDiagram.mem_of_rowLen_eq_add`.
 
 ## Main results
 
-* `TauCeti.BoundedSSYT.val_eq_of_mem_of_lt`: the entries of a full column are forced.
-* `TauCeti.BoundedSSYT.fullColumnsEquiv`: deleting the `d` full columns.
+* {forward}`TauCeti.BoundedSSYT.val_eq_of_mem_of_lt`: the entries of a full column are forced.
+* {forward}`TauCeti.BoundedSSYT.fullColumnsEquiv`: deleting the $`d` full columns.
 -/
 
 public section
@@ -35,9 +39,9 @@ open YoungDiagram
 
 variable {N d : ℕ} {μ ν : YoungDiagram}
 
-/-- **The entries of a full column are forced.** In a semistandard tableau with entries smaller
-than `N` whose column `j` has the full height `N`, the entry in the row `i < N` of that column is
-`i`. -/
+/-- *The entries of a full column are forced.* In a semistandard tableau with entries smaller than
+{lean}`N` whose column {lean}`j` has the full height {lean}`N`, the entry in the row $`i < N` of
+that column is {lean}`i`. -/
 theorem val_eq_of_mem_of_lt (T : BoundedSSYT N ν) {i j : ℕ} (hc : (N - 1, j) ∈ ν) (hi : i < N) :
     T.val i j = i := by
   have h₁ := T.val.le_entry (ν.up_left_mem (by omega : i ≤ N - 1) le_rfl hc)
@@ -45,7 +49,7 @@ theorem val_eq_of_mem_of_lt (T : BoundedSSYT N ν) {i j : ℕ} (hc : (N - 1, j) 
   have h₃ := T.entry_lt hc
   omega
 
-/-- The tableau of shape `μ` obtained by deleting the first `d` columns. -/
+/-- The tableau of shape {lean}`μ` obtained by deleting the first {lean}`d` columns. -/
 private def dropTableau (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (T : BoundedSSYT N ν) :
     SemistandardYoungTableau μ where
@@ -59,14 +63,15 @@ private theorem dropTableau_apply (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 �
     dropTableau hμ hν h T i j = T.val i (j + d) :=
   (rfl)
 
-/-- The cell `(i, j)` of `ν` outside the first `d` columns comes from the cell `(i, j - d)` of
-`μ`. -/
+/-- The cell $`(i, j)` of {lean}`ν` outside the first {lean}`d` columns comes from the cell
+$`(i, j - d)` of {lean}`μ`. -/
 private theorem sub_mem_iff (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) {i j : ℕ} (hj : ¬j < d) :
     (i, j - d) ∈ μ ↔ (i, j) ∈ ν := by
   rw [← add_mem_iff_of_rowLen_eq_add hμ hν h, Nat.sub_add_cancel (not_lt.mp hj)]
 
-/-- The tableau of shape `ν` obtained by writing `0, 1, …, N - 1` into `d` new first columns. -/
+/-- The tableau of shape {lean}`ν` obtained by writing $`0, 1, \ldots, N - 1` into {lean}`d` new
+first columns. -/
 private def addTableau (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (U : BoundedSSYT N μ) :
     SemistandardYoungTableau ν where
@@ -96,10 +101,10 @@ private theorem addTableau_apply (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 �
     addTableau hμ hν h U i j = if j < d then (if i < N then i else 0) else U.val i (j - d) :=
   (rfl)
 
-/-- **Deleting full columns.** If `ν` is `μ` with `d` columns of the full height `N` prepended
-(both with at most `N` rows), deleting these columns is a bijection from the semistandard tableaux
-of shape `ν` with entries smaller than `N` to those of shape `μ`. The inverse writes
-`0, 1, …, N - 1` into each of the `d` full columns. -/
+/-- *Deleting full columns.* If {lean}`ν` is {lean}`μ` with {lean}`d` columns of the full height
+{lean}`N` prepended (both with at most {lean}`N` rows), deleting these columns is a bijection from
+the semistandard tableaux of shape {lean}`ν` with entries smaller than {lean}`N` to those of shape
+{lean}`μ`. The inverse writes $`0, 1, \ldots, N - 1` into each of the {lean}`d` full columns. -/
 def fullColumnsEquiv (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) : BoundedSSYT N ν ≃ BoundedSSYT N μ where
   toFun T := ⟨dropTableau hμ hν h T, fun i j hc => by
@@ -126,14 +131,14 @@ def fullColumnsEquiv (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     have hj : ¬ j + d < d := by omega
     simp only [dropTableau_apply, addTableau_apply, hj, ↓reduceIte, Nat.add_sub_cancel]
 
-/-- Deleting the full columns reads the tableau from the column `d` on. -/
+/-- Deleting the full columns reads the tableau from the column {lean}`d` on. -/
 @[simp]
 theorem fullColumnsEquiv_apply_val (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (T : BoundedSSYT N ν) (i j : ℕ) :
     (fullColumnsEquiv hμ hν h T).val i j = T.val i (j + d) :=
   (rfl)
 
-/-- Prepending the full columns writes `0, 1, …, N - 1` into each of them. -/
+/-- Prepending the full columns writes $`0, 1, \ldots, N - 1` into each of them. -/
 @[simp]
 theorem fullColumnsEquiv_symm_apply_val (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) (U : BoundedSSYT N μ) (i j : ℕ) :
@@ -141,8 +146,8 @@ theorem fullColumnsEquiv_symm_apply_val (hμ : μ.colLen 0 ≤ N) (hν : ν.colL
       if j < d then (if i < N then i else 0) else U.val i (j - d) :=
   (rfl)
 
-/-- Deleting `d` full columns of height `N` carries the highest-weight tableau of `ν` to that of
-`μ`. -/
+/-- Deleting {lean}`d` full columns of height {lean}`N` carries the highest-weight tableau of
+{lean}`ν` to that of {lean}`μ`. -/
 @[simp]
 theorem fullColumnsEquiv_highestWeight (hμ : μ.colLen 0 ≤ N) (hν : ν.colLen 0 ≤ N)
     (h : ∀ i < N, ν.rowLen i = μ.rowLen i + d) :

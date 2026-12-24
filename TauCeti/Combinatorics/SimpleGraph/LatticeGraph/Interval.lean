@@ -9,19 +9,22 @@ public import TauCeti.Combinatorics.SimpleGraph.LatticeGraph
 public import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Data.Fintype.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Boundary pairs of an interval of `ℤ`
+# Boundary pairs of an interval of $`\mathbb{Z}`
 
-An interval `[a, b]` of the one-dimensional lattice `ℤ`, written as the box
-`Fintype.piFinset fun _ : Fin 1 ↦ Finset.Icc a b` in `ℤ^1 = Fin 1 → ℤ`, has at most two
-nearest-neighbour pairs with exactly one point in it, whatever its length: the pairs
-`(a - 1, a)` and `(b, b + 1)`.
+An interval $`[a, b]` of the one-dimensional lattice $`\mathbb{Z}`, written as the box
+{forward_lean}`Fintype.piFinset fun _ : Fin 1 ↦ Finset.Icc a b` in $`\mathbb{Z}^1` =
+{lean}`Fin 1 → ℤ`, has at most two nearest-neighbour pairs with exactly one point in it, whatever
+its length: the pairs $`(a - 1, a)` and $`(b, b + 1)`.
 
 ## Main results
 
-* `TauCeti.latticeGraph_one_sum_card_neighborFinset_sdiff_le_two`: an interval of `ℤ` has at most
-  two boundary pairs.
+* {forward}`TauCeti.latticeGraph_one_sum_card_neighborFinset_sdiff_le_two`: an interval of
+  $`\mathbb{Z}` has at most two boundary pairs.
 -/
 
 public section
@@ -30,8 +33,9 @@ open Finset
 
 namespace TauCeti
 
-/-- An interval `[a, b]` of `ℤ` has at most two boundary pairs: summed over the points `i` of the
-interval, the neighbours of `i` in the lattice outside the interval number at most two. -/
+/-- An interval $`[a, b]` of $`\mathbb{Z}` has at most two boundary pairs: summed over the points
+$`i` of the interval, the neighbours of $`i` in the lattice outside the interval number at most two.
+-/
 theorem latticeGraph_one_sum_card_neighborFinset_sdiff_le_two (a b : ℤ) :
     ∑ i ∈ Fintype.piFinset fun _ : Fin 1 ↦ Icc a b,
       #((latticeGraph 1).neighborFinset i \ Fintype.piFinset fun _ : Fin 1 ↦ Icc a b) ≤ 2 := by

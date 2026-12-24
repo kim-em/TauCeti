@@ -9,38 +9,43 @@ public import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram
 public import TauCeti.Combinatorics.Enumerative.Partition.Basic
 public import TauCeti.Combinatorics.Young.Diagram
 import TauCeti.Algebra.Order.BigOperators.Antitone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions and Young diagrams
 
-Mathlib relates partitions of `n` and Young diagrams with `n` cells by
-`YoungDiagram.ofPartition`, which builds the Young diagram whose rows are the decreasingly sorted
-parts of a partition, and `YoungDiagram.toPartition`, which reads the row lengths of a sized
-diagram back as a partition; these are inverse to each other (`YoungDiagram.equivPartition`).
+Mathlib relates partitions of $`n` and Young diagrams with $`n` cells by
+{name}`YoungDiagram.ofPartition`, which builds the Young diagram whose rows are the decreasingly
+sorted parts of a partition, and {name}`YoungDiagram.toPartition`, which reads the row lengths of a
+sized diagram back as a partition; these are inverse to each other
+({name}`YoungDiagram.equivPartition`).
 
-This file adds the individual row and column lengths of `YoungDiagram.ofPartition` (column `j` has
-one cell for each part larger than `j`, the first row is the largest part, the nonempty rows
-listed in order are the parts, so sums and products over the rows are sums and products over the
-parts (`YoungDiagram.prod_rowLen_ofPartition`) and the rows of a partition of `n` have `n` cells in
-all (`YoungDiagram.sum_fin_rowLen_ofPartition`), the first `k` rows hold the `k` largest parts,
-and any `k` rows numbered by parts hold at most as much as the first `k`), row- and column-length
-bounds for the special shapes `Nat.Partition.ones`,
-`Nat.Partition.indiscrete` and `Nat.Partition.singletonSecondRow`, the parts of
-`YoungDiagram.toPartition`, the injectivity of `YoungDiagram.ofPartition`, the resulting rewriting
-of a sum over Young diagrams as a sum over the partitions of each size
-(`YoungDiagram.sum_antidiagonal_sum_filter_ofPartition_mem`) and count of the partitions whose
-diagram is the unique witness of a property
-(`YoungDiagram.sum_antidiagonal_card_filter_eq_one`), and the **shape
-partition** `TauCeti.shapePartition` of a Young diagram, a partition of `μ.card` itself rather
-than of a number equal to it, whose parts for the diagram of a partition `p` are those of `p`
-(`TauCeti.shapePartition_ofPartition_parts`).
+This file adds the individual row and column lengths of {name}`YoungDiagram.ofPartition` (column
+$`j` has one cell for each part larger than $`j`, the first row is the largest part, the nonempty
+rows listed in order are the parts, so sums and products over the rows are sums and products over
+the parts ({forward}`YoungDiagram.prod_rowLen_ofPartition`) and the rows of a partition of $`n` have
+$`n` cells in all ({forward}`YoungDiagram.sum_fin_rowLen_ofPartition`), the first $`k` rows hold the
+$`k` largest parts, and any $`k` rows numbered by parts hold at most as much as the first $`k`),
+row- and column-length bounds for the special shapes
+{name (full := TauCeti.Nat.Partition.ones)}`Nat.Partition.ones`, {name}`Nat.Partition.indiscrete`
+and {name (full := TauCeti.Nat.Partition.singletonSecondRow)}`Nat.Partition.singletonSecondRow`, the
+parts of {name}`YoungDiagram.toPartition`, the injectivity of {name}`YoungDiagram.ofPartition`, the
+resulting rewriting of a sum over Young diagrams as a sum over the partitions of each size
+({forward}`YoungDiagram.sum_antidiagonal_sum_filter_ofPartition_mem`) and count of the partitions
+whose diagram is the unique witness of a property
+({forward}`YoungDiagram.sum_antidiagonal_card_filter_eq_one`), and the *shape partition*
+{forward}`TauCeti.shapePartition` of a Young diagram, a partition of $`\operatorname{card}(\mu)`
+itself rather than of a number equal to it, whose parts for the diagram of a partition $`p` are
+those of $`p` ({forward}`TauCeti.shapePartition_ofPartition_parts`).
 
 ## References
 
 * [Mathlib PR #39722](https://github.com/leanprover-community/mathlib4/pull/39722)
-  (Kevin Gomez), which added `Mathlib/Combinatorics/Enumerative/Partition/YoungDiagram.lean`:
-  the `YoungDiagram.ofPartition`/`YoungDiagram.toPartition` correspondence,
-  `YoungDiagram.equivPartition` and `Nat.Partition.conjugate` that this file builds on.
+  (Kevin Gomez), which added {module}`Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram`:
+  the {name}`YoungDiagram.ofPartition`/{name}`YoungDiagram.toPartition` correspondence,
+  {name}`YoungDiagram.equivPartition` and {name}`Nat.Partition.conjugate` that this file builds on.
 -/
 
 public section
@@ -60,21 +65,22 @@ theorem rowLen_ofPartition {n : ℕ} (ν : n.Partition) (i : ℕ) :
     (ofPartition ν).rowLen i = (ν.parts.sort (· ≥ ·)).getD i 0 := by
   rw [← getD_rowLens, rowLens_ofPartition_eq_sort_parts]
 
-/-- **The Young diagram of a partition has one row per part**: its rows are the parts, so the
-length of its first column counts them.  This is not a `simp` lemma: `simp` reaches the same
-normal form through `YoungDiagram.colLen_ofPartition` and `Nat.Partition.filter_pos_parts`. -/
+/-- *The Young diagram of a partition has one row per part*: its rows are the parts, so the length
+of its first column counts them. This is not a {tactic}`simp` lemma: {tactic}`simp` reaches the same
+normal form through {forward}`YoungDiagram.colLen_ofPartition` and
+{name}`Nat.Partition.filter_pos_parts`. -/
 theorem colLen_zero_ofPartition {n : ℕ} (ν : n.Partition) :
     (ofPartition ν).colLen 0 = ν.parts.card := by
   rw [← length_rowLens, rowLens_ofPartition_eq_sort_parts, Multiset.length_sort]
 
-/-- **The nonempty rows of the Young diagram of a partition are its parts**: row `i` is nonempty
-exactly when the partition has more than `i` parts. -/
+/-- *The nonempty rows of the Young diagram of a partition are its parts*: row {lean}`i` is nonempty
+exactly when the partition has more than {lean}`i` parts. -/
 theorem rowLen_ofPartition_pos_iff {n : ℕ} {ν : n.Partition} {i : ℕ} :
     0 < (ofPartition ν).rowLen i ↔ i < ν.parts.card := by
   rw [rowLen_pos_iff, colLen_zero_ofPartition]
 
-/-- **The partial sums of the sorted parts of a partition are row sums**: the `k` largest parts of
-`ν` add up to the total length of the first `k` rows of its Young diagram. -/
+/-- *The partial sums of the sorted parts of a partition are row sums*: the {lean}`k` largest parts
+of {lean}`ν` add up to the total length of the first {lean}`k` rows of its Young diagram. -/
 theorem sum_range_rowLen_ofPartition {n : ℕ} (ν : n.Partition) (k : ℕ) :
     ∑ i ∈ Finset.range k, (ofPartition ν).rowLen i = ((ν.parts.sort (· ≥ ·)).take k).sum := by
   rw [← rowLens_ofPartition_eq_sort_parts, sum_take_rowLens_eq_card_filter_fst,
@@ -90,9 +96,9 @@ theorem map_univ_rowLen_ofPartition {n : ℕ} (ν : n.Partition) :
     Function.comp_def]
 
 open Finset in
-/-- **Partial row sums over the parts**: the first `k` rows of the Young diagram of `ν` have the
-same total length as the rows among them that are numbered by the parts of `ν`, since the rows
-beyond the parts are empty. -/
+/-- *Partial row sums over the parts*: the first {lean}`k` rows of the Young diagram of {lean}`ν`
+have the same total length as the rows among them that are numbered by the parts of {lean}`ν`, since
+the rows beyond the parts are empty. -/
 theorem sum_range_rowLen_ofPartition_eq_sum_fin_filter {n : ℕ} (ν : n.Partition) (k : ℕ) :
     ∑ i ∈ range k, (ofPartition ν).rowLen i =
       ∑ i ∈ univ.filter fun i : Fin ν.parts.card => (i : ℕ) < k, (ofPartition ν).rowLen i := by
@@ -105,9 +111,9 @@ theorem sum_range_rowLen_ofPartition_eq_sum_fin_filter {n : ℕ} (ν : n.Partiti
     · exact mem_filter.mpr ⟨mem_univ _, mem_range.mp hi⟩
 
 open Finset in
-/-- **Any `k` rows hold at most the `k` largest parts**: the rows of the Young diagram of `ν`
-numbered by a set of at most `k` parts have total length at most that of the first `k` rows, the
-row lengths being decreasing. -/
+/-- *Any {lean}`k` rows hold at most the {lean}`k` largest parts*: the rows of the Young diagram of
+{lean}`ν` numbered by a set of at most {lean}`k` parts have total length at most that of the first
+{lean}`k` rows, the row lengths being decreasing. -/
 theorem sum_rowLen_ofPartition_le_sum_range {n : ℕ} (ν : n.Partition)
     {T : Finset (Fin ν.parts.card)} {k : ℕ} (hT : #T ≤ k) :
     ∑ j ∈ T, (ofPartition ν).rowLen j ≤ ∑ j ∈ range k, (ofPartition ν).rowLen j := by
@@ -126,15 +132,15 @@ theorem prod_rowLen_ofPartition {M : Type*} [CommMonoid M] {n : ℕ} (ν : n.Par
   conv_rhs => rw [← map_univ_rowLen_ofPartition ν, Multiset.map_map]
   rw [Finset.prod_eq_multiset_prod, Function.comp_def]
 
-/-- **The rows of the Young diagram of a partition of `n` have `n` cells in all**, summed over one
-row for each part. -/
+/-- *The rows of the Young diagram of a partition of {lean}`n` have {lean}`n` cells in all*, summed
+over one row for each part. -/
 theorem sum_fin_rowLen_ofPartition {n : ℕ} (ν : n.Partition) :
     ∑ i : Fin ν.parts.card, (ofPartition ν).rowLen i = n := by
   rw [Fin.sum_univ_eq_sum_range (fun i => (ofPartition ν).rowLen i),
     ← card_eq_sum_range_rowLen _ (colLen_zero_ofPartition ν).le, card_ofPartition]
 
-/-- **The columns of the Young diagram of a partition**: column `j` has one cell for each part
-larger than `j`. -/
+/-- *The columns of the Young diagram of a partition*: column {lean}`j` has one cell for each part
+larger than {lean}`j`. -/
 @[simp]
 theorem colLen_ofPartition {n : ℕ} (ν : n.Partition) (j : ℕ) :
     (ofPartition ν).colLen j = (ν.parts.filter (j < ·)).card := by
@@ -148,7 +154,7 @@ theorem colLen_ofPartition {n : ℕ} (ν : n.Partition) (j : ℕ) :
   rw [← Multiset.sort_eq ν.parts (· ≥ ·), ← rowLens_ofPartition_eq_sort_parts,
     card_filter_coe_rowLens, hrange, Finset.card_range]
 
-/-- **The first row of the Young diagram of a partition is its largest part**, with value `0` for
+/-- *The first row of the Young diagram of a partition is its largest part*, with value $`0` for
 the empty partition. -/
 theorem rowLen_zero_ofPartition {n : ℕ} (ν : n.Partition) :
     (ofPartition ν).rowLen 0 = ν.parts.sup := by
@@ -158,8 +164,8 @@ theorem rowLen_zero_ofPartition {n : ℕ} (ν : n.Partition) :
     ← not_le, Multiset.sup_le]
   simp
 
-/-- A partition has all parts at most `d` exactly when its Young diagram's first row has
-length at most `d`. -/
+/-- A partition has all parts at most {lean}`d` exactly when its Young diagram's first row has
+length at most {lean}`d`. -/
 theorem _root_.Nat.Partition.mem_restricted_le_iff_rowLen_zero_ofPartition_le {n d : ℕ}
     (ν : n.Partition) :
     ν ∈ Nat.Partition.restricted n (· ≤ d) ↔ (ofPartition ν).rowLen 0 ≤ d := by
@@ -171,9 +177,9 @@ theorem ofPartition_injective {n : ℕ} : Function.Injective (ofPartition (n := 
   fun _ _ h => equivPartition.symm.injective (Subtype.ext h)
 
 open Finset in
-/-- **Summing over Young diagrams by size.** A sum over a finite set `T` of Young diagrams with at
-most `n` cells is the sum, over the decompositions `n = r + m`, of the sums over the partitions of
-`m` whose Young diagram lies in `T`. -/
+/-- *Summing over Young diagrams by size.* A sum over a finite set {lean}`T` of Young diagrams with
+at most {lean}`n` cells is the sum, over the decompositions $`n = r + m`, of the sums over the
+partitions of $`m` whose Young diagram lies in {lean}`T`. -/
 theorem sum_antidiagonal_sum_filter_ofPartition_mem {M : Type*} [AddCommMonoid M] {n : ℕ}
     {T : Finset YoungDiagram} [DecidablePred (· ∈ T)] (hT : ∀ ν ∈ T, ν.card ≤ n)
     (F : YoungDiagram → M) :
@@ -195,9 +201,10 @@ theorem sum_antidiagonal_sum_filter_ofPartition_mem {M : Type*} [AddCommMonoid M
       by simpa using ⟨Nat.sub_add_cancel (hT ν hν), hν⟩, ofPartition_toPartition rfl⟩
 
 open Finset in
-/-- **Counting the partitions whose diagram is the unique witness of a property.** If exactly one
-Young diagram has the property `Q`, and it has at most `n` cells, then exactly one partition `ν` of
-a summand `m` of `n = r + m` has a Young diagram with the property `Q`. -/
+/-- *Counting the partitions whose diagram is the unique witness of a property.* If exactly one
+Young diagram has the property {lean}`Q`, and it has at most {lean}`n` cells, then exactly one
+partition $`\nu` of a summand $`m` of $`n = r + m` has a Young diagram with the property {lean}`Q`.
+-/
 theorem sum_antidiagonal_card_filter_eq_one {n : ℕ} (Q : YoungDiagram → Prop) [DecidablePred Q]
     (hQ : ∃! ν, Q ν) (hcard : ∀ ν, Q ν → ν.card ≤ n) :
     ∑ p ∈ antidiagonal n, #{ν : p.2.Partition | Q (ofPartition ν)} = 1 := by
@@ -209,7 +216,7 @@ theorem sum_antidiagonal_card_filter_eq_one {n : ℕ} (Q : YoungDiagram → Prop
     sum_antidiagonal_sum_filter_ofPartition_mem (T := {ν₀})
       (fun ν hν => hcard ν ((hmem ν).mp hν)) fun _ => 1
 
-/-- **The rows of the Young diagram of the partition `(1ⁿ)`**: each of the first `n` rows is a
+/-- *The rows of the Young diagram of the partition $`(1^n)`*: each of the first {lean}`n` rows is a
 single cell, and the other rows are empty. -/
 theorem rowLen_ofPartition_ones (n i : ℕ) :
     (ofPartition (TauCeti.Nat.Partition.ones n)).rowLen i = if i < n then 1 else 0 := by
@@ -221,15 +228,15 @@ theorem rowLen_ofPartition_ones (n i : ℕ) :
   · exact List.getD_replicate (x := 1) hi
   · exact List.getD_eq_default _ _ (by simpa using hi)
 
-/-- **The Young diagram of the partition `(1ⁿ)` is a single column**: every part is `1`, so every
+/-- *The Young diagram of the partition $`(1^n)` is a single column*: every part is $`1`, so every
 row has at most one cell. -/
 theorem rowLen_ofPartition_ones_le_one (n i : ℕ) :
     (ofPartition (TauCeti.Nat.Partition.ones n)).rowLen i ≤ 1 := by
   rw [rowLen_ofPartition_ones]
   split_ifs <;> omega
 
-/-- **The Young diagram of the partition `(n)` has at most one row**: for `n > 0` its only part is
-`n`, so there is nothing below the first row, and for `n = 0` the diagram is empty. -/
+/-- *The Young diagram of the partition $`(n)` has at most one row*: for $`n > 0` its only part is
+{lean}`n`, so there is nothing below the first row, and for $`n = 0` the diagram is empty. -/
 theorem colLen_ofPartition_indiscrete_le_one (n : ℕ) :
     (ofPartition (Nat.Partition.indiscrete n)).colLen 0 ≤ 1 := by
   rw [colLen_zero_ofPartition]
@@ -238,13 +245,13 @@ theorem colLen_ofPartition_indiscrete_le_one (n : ℕ) :
   · rw [Nat.Partition.indiscrete_parts hn.ne']
     simp
 
-/-- The second row of the Young diagram of the partition `(n+1, 1)` is a single cell. -/
+/-- The second row of the Young diagram of the partition $`(n+1, 1)` is a single cell. -/
 theorem rowLen_ofPartition_singletonSecondRow_one (n : ℕ) :
     (ofPartition (TauCeti.Nat.Partition.singletonSecondRow n)).rowLen 1 = 1 := by
   rw [rowLen_ofPartition, TauCeti.Nat.Partition.sort_parts_singletonSecondRow]
   rfl
 
-/-- The Young diagram of the partition `(n+1, 1)` has no third row. -/
+/-- The Young diagram of the partition $`(n+1, 1)` has no third row. -/
 theorem rowLen_ofPartition_singletonSecondRow_two (n : ℕ) :
     (ofPartition (TauCeti.Nat.Partition.singletonSecondRow n)).rowLen 2 = 0 := by
   rw [rowLen_ofPartition, TauCeti.Nat.Partition.sort_parts_singletonSecondRow]
@@ -254,8 +261,8 @@ end YoungDiagram
 
 namespace TauCeti
 
-/-- The **shape partition** of a Young diagram: the partition of `μ.card` whose parts are the row
-lengths. -/
+/-- The *shape partition* of a Young diagram: the partition of {lean}`μ.card` whose parts are the
+row lengths. -/
 def shapePartition (μ : YoungDiagram) : μ.card.Partition :=
   μ.toPartition rfl
 
@@ -278,15 +285,15 @@ theorem shapePartition_parts (μ : YoungDiagram) :
   rfl
 
 /-- Sorting the parts of the shape partition into decreasing order returns the row lengths, which
-are already decreasing.  This is not a `simp` lemma: `simp` reaches the same normal form through
-`TauCeti.shapePartition_parts` and `YoungDiagram.sort_coe_rowLens`. -/
+are already decreasing. This is not a {tactic}`simp` lemma: {tactic}`simp` reaches the same normal
+form through {name}`TauCeti.shapePartition_parts` and {name}`YoungDiagram.sort_coe_rowLens`. -/
 theorem shapePartition_parts_sort (μ : YoungDiagram) :
     (shapePartition μ).parts.sort (· ≥ ·) = μ.rowLens := by
   rw [shapePartition_parts, YoungDiagram.sort_coe_rowLens]
 
-/-- The shape partition of the Young diagram of a partition `p` has the parts of `p`. It is a
-partition of `(YoungDiagram.ofPartition p).card` rather than of `n`, so only the parts can be
-compared. -/
+/-- The shape partition of the Young diagram of a partition {lean}`p` has the parts of {lean}`p`. It
+is a partition of {lean}`(YoungDiagram.ofPartition p).card` rather than of {lean}`n`, so only the
+parts can be compared. -/
 theorem shapePartition_ofPartition_parts {n : ℕ} (p : n.Partition) :
     (shapePartition (YoungDiagram.ofPartition p)).parts = p.parts := by
   rw [← toPartition_eq_shapePartition]

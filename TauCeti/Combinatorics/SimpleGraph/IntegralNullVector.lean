@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.AdditiveFunction
 public import Mathlib.Algebra.GCDMonoid.Finset
 
+set_option doc.verso true
+
 /-!
 # Primitive integral additive functions
 
@@ -20,7 +22,7 @@ The rational kernel theorem for the graph Cartan matrix gives proportionality. T
 gcd of the cross-multiplication identities then proves integrality of the multiplier, rather
 than merely asserting that two integral vectors on the same rational line are integral multiples.
 
-The positive-additive-function viewpoint follows Kac, *Infinite dimensional Lie algebras*,
+The positive-additive-function viewpoint follows Kac, _Infinite dimensional Lie algebras_,
 3rd edition, Chapter 4.
 -/
 
@@ -95,8 +97,8 @@ theorem Preconnected.sum_eq_two_mul_iff_exists_smul (hG : G.Preconnected) {δ : 
     ring
 
 /-- A nonzero natural-valued additive function determines a unique primitive integral null vector.
-It is positive by `Preconnected.pos_of_sum_eq_two_mul`; no vertex is assumed to have coefficient
-one. -/
+It is positive by {name}`Preconnected.pos_of_sum_eq_two_mul`; no vertex is assumed to have
+coefficient one. -/
 theorem Preconnected.existsUnique_sum_eq_two_mul_gcd_eq_one (hG : G.Preconnected)
     {a : V → ℕ} (ha : ∀ i, ∑ j ∈ G.neighborFinset i, a j = 2 * a i) (hne : a ≠ 0) :
     ∃! δ : V → ℕ,

@@ -8,32 +8,35 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric
 public import TauCeti.Combinatorics.SimpleGraph.Matching.TutteBerge
 import TauCeti.Combinatorics.SimpleGraph.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every edge lies in a perfect matching when all edge boundaries are large
 
-Let `G` be a finite graph of even order with maximum degree `Δ` in which every nonempty proper
-vertex set has at least `Δ` boundary edges. Then every edge `uv` of `G` lies in a perfect
-matching. Delete the edges at `u` other than `uv`, getting a graph `H` in which every perfect
-matching uses `uv`. If `H` had no perfect matching, Tutte's theorem would give a set `U` such that
-`H − U` has more than `|U|` odd components, hence at least `|U| + 2` by parity. Each of them has at
-least `Δ` boundary edges in `G`; such an edge either ends in `U`, and there are at most `Δ |U|` of
-those, or is one of the at most `Δ - 1` deleted edges, each counted at most twice. This is a
-special case of a theorem of Plesník.
+Let $`G` be a finite graph of even order with maximum degree $`\Delta` in which every nonempty
+proper vertex set has at least $`\Delta` boundary edges. Then every edge $`uv` of $`G` lies in a
+perfect matching. Delete the edges at $`u` other than $`uv`, getting a graph $`H` in which every
+perfect matching uses $`uv`. If $`H` had no perfect matching, Tutte's theorem would give a set $`U`
+such that $`H - U` has more than $`|U|` odd components, hence at least $`|U| + 2` by parity. Each of
+them has at least $`\Delta` boundary edges in $`G`; such an edge either ends in $`U`, and there are
+at most $`\Delta |U|` of those, or is one of the at most $`\Delta - 1` deleted edges, each counted
+at most twice. This is a special case of a theorem of Plesník.
 
 ## Main results
 
-* `SimpleGraph.exists_isPerfectMatching_deleteEdges_of_maxDegree_le_card_edgeBoundary`: in a
-  finite graph of even order in which every nonempty proper vertex set has at least `Δ(G)`
-  boundary pairs, deleting fewer than `Δ(G)` edges leaves a perfect matching.
-* `SimpleGraph.exists_isPerfectMatching_adj_of_maxDegree_le_card_edgeBoundary`: under the same
-  hypotheses, every edge lies in a perfect matching.
+* {forward}`SimpleGraph.exists_isPerfectMatching_deleteEdges_of_maxDegree_le_card_edgeBoundary`: in
+  a finite graph of even order in which every nonempty proper vertex set has at least $`\Delta(G)`
+  boundary pairs, deleting fewer than $`\Delta(G)` edges leaves a perfect matching.
+* {forward}`SimpleGraph.exists_isPerfectMatching_adj_of_maxDegree_le_card_edgeBoundary`: under the
+  same hypotheses, every edge lies in a perfect matching.
 
 ## References
 
-* J. Plesník, *Connectivity of regular graphs and the existence of 1-factors*, Mat. Časopis Sloven.
+* J. Plesník, _Connectivity of regular graphs and the existence of 1-factors_, Mat. Časopis Sloven.
   Akad. Vied 22 (1972), 310–318.
-* L. Lovász and M. D. Plummer, *Matching Theory*, North-Holland, 1986, Theorem 3.4.2.
+* L. Lovász and M. D. Plummer, _Matching Theory_, North-Holland, 1986, Theorem 3.4.2.
 -/
 
 public section
@@ -44,9 +47,10 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- Let `G` have even order, with every nonempty proper vertex set having at least `Δ(G)` boundary
-pairs. If the adjacent pairs of `G` that are not adjacent in `H` lie in a set `F` of fewer than
-`2 Δ(G)` pairs, then `H` satisfies Tutte's condition. -/
+/-- Let {lean}`G` have even order, with every nonempty proper vertex set having at least
+$`\Delta(G)` boundary pairs. If the adjacent pairs of {lean}`G` that are not adjacent in {lean}`H`
+lie in a set {lean}`F` of fewer than $`2 \Delta(G)` pairs, then {lean}`H` satisfies Tutte's
+condition. -/
 private lemma not_isTutteViolator_of_maxDegree_le_card_edgeBoundary
     (hb : ∀ S : Finset V, S.Nonempty → S ≠ univ → G.maxDegree ≤ #(G.edgeBoundary S))
     (heven : Even (Fintype.card V)) {H : SimpleGraph V} (F : Finset (V × V))
@@ -79,9 +83,9 @@ private lemma not_isTutteViolator_of_maxDegree_le_card_edgeBoundary
   rw [Nat.add_mul, Nat.mul_comm #U] at h1
   omega
 
-/-- **Plesník's theorem**, in the form used here: in a finite graph of even order in which every
-nonempty proper vertex set has at least `Δ(G)` boundary pairs, deleting fewer than `Δ(G)` edges
-leaves a perfect matching. -/
+/-- *Plesník's theorem*, in the form used here: in a finite graph of even order in which every
+nonempty proper vertex set has at least $`\Delta(G)` boundary pairs, deleting fewer than
+$`\Delta(G)` edges leaves a perfect matching. -/
 theorem exists_isPerfectMatching_deleteEdges_of_maxDegree_le_card_edgeBoundary
     (hb : ∀ S : Finset V, S.Nonempty → S ≠ univ → G.maxDegree ≤ #(G.edgeBoundary S))
     (heven : Even (Fintype.card V)) {F : Set (Sym2 V)} (hF : F.ncard < G.maxDegree) :
@@ -103,9 +107,9 @@ theorem exists_isPerfectMatching_deleteEdges_of_maxDegree_le_card_edgeBoundary
   exact (K.mem_interedges_iff).2
     ⟨mem_univ x, mem_univ y, hxy, hn.resolve_left (not_not.2 hxy), hxy.ne⟩
 
-/-- **Every edge lies in a perfect matching** (a special case of Plesník's theorem). In a finite
-graph of even order in which every nonempty proper vertex set has at least `Δ(G)` boundary pairs,
-every edge `uv` lies in a perfect matching. -/
+/-- *Every edge lies in a perfect matching* (a special case of Plesník's theorem). In a finite graph
+of even order in which every nonempty proper vertex set has at least $`\Delta(G)` boundary pairs,
+every edge $`uv` lies in a perfect matching. -/
 theorem exists_isPerfectMatching_adj_of_maxDegree_le_card_edgeBoundary
     (hb : ∀ S : Finset V, S.Nonempty → S ≠ univ → G.maxDegree ≤ #(G.edgeBoundary S))
     (heven : Even (Fintype.card V)) {u v : V} (huv : G.Adj u v) :

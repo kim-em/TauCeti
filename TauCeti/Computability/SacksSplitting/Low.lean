@@ -9,6 +9,9 @@ public import TauCeti.Computability.SacksSplitting.Basic
 public import TauCeti.Computability.Jump.Low
 import TauCeti.Computability.Approximation.Limit
 import TauCeti.Computability.SingleOracle.Probe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sacks splitting with low halves
@@ -18,7 +21,7 @@ codes and the target stages increase to a noncomputable limit. Thus every c.e. s
 union of two low c.e. sets, neither of which computes a prescribed noncomputable c.e. target.
 No infinitude assumption is needed on the set being split.
 
-The proof follows the agreement-length test of Soare [S, pp.125–126]. The probe for a diagonal
+The proof follows the agreement-length test of Soare \[S, pp.125–126\]. The probe for a diagonal
 computation returns the target's limiting bit at zero and diverges at positive inputs. Its
 agreement length eventually equals the characteristic function of the half's jump: finite
 injury excludes transient successes when the diagonal computation diverges. The Limit Lemma
@@ -29,13 +32,13 @@ it uniformly from a c.e. index is asserted.
 
 ## Main results
 
-* `TauCeti.SacksSplitting.low_splitHalf`: both constructed halves are low.
-* `TauCeti.SacksSplitting.exists_split_low_not_turingReducible`: Sacks's splitting theorem
+* {forward}`TauCeti.SacksSplitting.low_splitHalf`: both constructed halves are low.
+* {forward}`TauCeti.SacksSplitting.exists_split_low_not_turingReducible`: Sacks's splitting theorem
   with low halves.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.3.2,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.3.2,
   pp.124–126.
 -/
 
@@ -116,7 +119,7 @@ theorem low_splitHalf (b : Bool) : (splitHalf B C b).Low := by
 
 omit hB hCm hC hnc
 
-/-- **Sacks's splitting theorem with low halves** [S, VII.3.2]: every c.e. set `B` is the union
+/-- *Sacks's splitting theorem with low halves* [S, VII.3.2]: every c.e. set `B` is the union
 of two disjoint low c.e. sets, neither of which computes a prescribed noncomputable c.e. set `C`.
 The set `B` may be empty or finite. -/
 theorem exists_split_low_not_turingReducible {B C : Set ℕ} (hB : REPred (· ∈ B))

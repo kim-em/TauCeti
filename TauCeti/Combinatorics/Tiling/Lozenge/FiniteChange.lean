@@ -10,32 +10,36 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Interval
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Order.SuccPred.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite changes preserve lozenge counts
 
-Let `M`, `M'` be plane tilings differing on finitely many edges. The increments of the difference
-`D = H_M − H_{M'}` of their height functions vanish along every edge outside the symmetric
-difference, so `D` is constant along every row and column far from it, hence constant off a
-square: `D` minus that constant has finite support. Along each row, the number of edges of
-direction `e₁` in `M ∖ M'` minus the number in `M' ∖ M` is a telescoping sum of the increments of
-`D`, which vanishes between two points far away. So for each direction `k` the sets `M ∖ M'` and
-`M' ∖ M` contain equally many edges of direction `k`: for `e₁` by the telescoping sums, and for the
-other two directions by applying the rotation `ρ`, which permutes the directions.
+Let $`M`, $`M'` be plane tilings differing on finitely many edges. The increments of the difference
+$`D = H_M - H_{M'}` of their height functions vanish along every edge outside the symmetric
+difference, so $`D` is constant along every row and column far from it, hence constant off a square:
+$`D` minus that constant has finite support. Along each row, the number of edges of direction $`e_1`
+in $`M \setminus M'` minus the number in $`M' \setminus M` is a telescoping sum of the increments of
+$`D`, which vanishes between two points far away. So for each direction $`k` the sets
+$`M \setminus M'` and $`M' \setminus M` contain equally many edges of direction $`k`: for $`e_1` by
+the telescoping sums, and for the other two directions by applying the rotation $`\rho`, which
+permutes the directions.
 
 ## Main statements
 
-* `TauCeti.IsTiling.exists_finite_setOf_tilingHeight_sub_ne`: if two plane tilings differ on
-  finitely many edges, the difference of their height functions is constant off a finite set.
-* `TauCeti.IsTiling.ncard_sdiff_inter_eq`: if two plane tilings differ on finitely many edges,
-  then for each direction `k` the sets `M ∖ M'` and `M' ∖ M` contain equally many edges of
-  direction `k`.
-* `TauCeti.IsTiling.eq_false_of_finite_of_forall_eq_false`: so a plane tiling at finite distance
-  from a plane tiling with no edge of some direction has no edge of that direction either.
+* {forward}`TauCeti.IsTiling.exists_finite_setOf_tilingHeight_sub_ne`: if two plane tilings differ
+  on finitely many edges, the difference of their height functions is constant off a finite set.
+* {forward}`TauCeti.IsTiling.ncard_sdiff_inter_eq`: if two plane tilings differ on finitely many
+  edges, then for each direction $`k` the sets $`M \setminus M'` and $`M' \setminus M` contain
+  equally many edges of direction $`k`.
+* {forward}`TauCeti.IsTiling.eq_false_of_finite_of_forall_eq_false`: so a plane tiling at finite
+  distance from a plane tiling with no edge of some direction has no edge of that direction either.
 
 ## References
 
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009).
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009).
 -/
 
 public section
@@ -44,8 +48,8 @@ namespace TauCeti
 
 variable {M M' : Set TriEdge}
 
-/-- A set `X` of edges of direction `e₁` whose initial vertices lie in a finite set `s` has as
-many elements as there are `p ∈ s` with `(p, e₁) ∈ X`. -/
+/-- A set {lean}`X` of edges of direction $`e_1` whose initial vertices lie in a finite set
+{lean}`s` has as many elements as there are $`p \in s` with $`(p, e_1) \in X`. -/
 private theorem ncard_eq_sum_indicator_of_subset {X : Set TriEdge} {s : Finset (ℤ × ℤ)}
     (hX : X ⊆ edgesOfDir 0) (hXs : ∀ e ∈ X, e.v ∈ s) :
     (X.ncard : ℤ) = ∑ p ∈ s, X.indicator 1 ⟨p, 0⟩ := by
@@ -80,8 +84,8 @@ theorem tilingHeight_sub_target_eq {e : TriEdge} (he : e ∉ symmDiff M M') :
     by_cases hM : e ∈ M <;> by_cases hM' : e ∈ M' <;> simp_all [Set.mem_symmDiff]
   omega
 
-/-- Along an edge `e` of direction `e₁` the increment of `H_M − H_{M'}` is
-`[e ∈ M ∖ M'] − [e ∈ M' ∖ M]`. -/
+/-- Along an edge $`e` of direction $`e_1` the increment of $`H_M - H_{M'}` is
+$`[e \in M \setminus M'] - [e \in M' \setminus M]`. -/
 theorem tilingHeight_sub_add_one_zero_sub (p : ℤ × ℤ) :
     (tilingHeight M (p + (1, 0)) - tilingHeight M' (p + (1, 0))) -
         (tilingHeight M p - tilingHeight M' p) =
@@ -93,9 +97,9 @@ theorem tilingHeight_sub_add_one_zero_sub (p : ℤ × ℤ) :
   by_cases hM : (⟨p, 0⟩ : TriEdge) ∈ M <;> by_cases hM' : (⟨p, 0⟩ : TriEdge) ∈ M' <;>
     simp [hM, hM'] at h₁ h₂ ⊢ <;> omega
 
-/-- If two plane tilings differ on finitely many edges, there is `K` such that the difference of
+/-- If two plane tilings differ on finitely many edges, there is $`K` such that the difference of
 their height functions takes one value at every point with a coordinate of absolute value at least
-`K`. -/
+$`K`. -/
 theorem exists_tilingHeight_sub_eq (hS : (symmDiff M M').Finite) :
     ∃ K : ℕ, (∀ e ∈ symmDiff M M', |e.v.1| < K ∧ |e.v.2| < K) ∧ ∃ c : ℤ,
       ∀ p : ℤ × ℤ, ((K : ℤ) ≤ |p.1| ∨ (K : ℤ) ≤ |p.2|) →
@@ -135,8 +139,8 @@ theorem exists_tilingHeight_sub_eq (hS : (symmDiff M M').Finite) :
   · rw [hcol x hx y K, hrow K hK x K]
   · rw [hrow y hy x K, hcol K hK y K]
 
-/-- **Heights of finitely different tilings.** If two plane tilings differ on finitely many edges,
-the difference `H_M − H_{M'}` of their height functions is constant off a finite set. -/
+/-- *Heights of finitely different tilings.* If two plane tilings differ on finitely many edges,
+the difference $`H_M - H_{M'}` of their height functions is constant off a finite set. -/
 theorem exists_finite_setOf_tilingHeight_sub_ne (hS : (symmDiff M M').Finite) :
     ∃ c : ℤ, {p : ℤ × ℤ | tilingHeight M p - tilingHeight M' p ≠ c}.Finite := by
   obtain ⟨K, -, c, hc⟩ := exists_tilingHeight_sub_eq h h' hS
@@ -145,7 +149,7 @@ theorem exists_finite_setOf_tilingHeight_sub_ne (hS : (symmDiff M M').Finite) :
   rw [not_or, not_le, not_le, abs_lt, abs_lt] at this
   exact ⟨⟨this.1.1.le, this.2.1.le⟩, ⟨this.1.2.le, this.2.2.le⟩⟩
 
-/-- The case `k = 0` (direction `e₁`) of `ncard_sdiff_inter_eq`. -/
+/-- The case $`k = 0` (direction $`e_1`) of {forward}`ncard_sdiff_inter_eq`. -/
 private theorem ncard_sdiff_inter_edgesOfDir_zero_eq (hS : (symmDiff M M').Finite) :
     (M \ M' ∩ edgesOfDir 0).ncard = (M' \ M ∩ edgesOfDir 0).ncard := by
   -- Both counts are sums over a square `box` containing the symmetric difference; their
@@ -182,9 +186,9 @@ private theorem ncard_sdiff_inter_edgesOfDir_zero_eq (hS : (symmDiff M M').Finit
 
 end IsTiling
 
-/-- **Finite changes preserve lozenge counts.** If two plane tilings differ on finitely many
-edges, then for each direction `k` the sets `M ∖ M'` and `M' ∖ M` contain equally many edges of
-direction `k`. -/
+/-- *Finite changes preserve lozenge counts.* If two plane tilings differ on finitely many edges,
+then for each direction {lean}`k` the sets $`M \setminus M'` and $`M' \setminus M` contain equally
+many edges of direction {lean}`k`. -/
 theorem IsTiling.ncard_sdiff_inter_eq (h : IsTiling Set.univ M) (h' : IsTiling Set.univ M')
     (hS : (symmDiff M M').Finite) (k : Fin 3) :
     (M \ M' ∩ edgesOfDir k).ncard = (M' \ M ∩ edgesOfDir k).ncard := by
@@ -208,10 +212,10 @@ theorem IsTiling.ncard_sdiff_inter_eq (h : IsTiling Set.univ M) (h' : IsTiling S
     exact ncard_sdiff_inter_edgesOfDir_zero_eq h.image_rot h'.image_rot hS₁
 
 open Set in
-/-- **A finite change keeps a direction absent.** If a plane tiling has no edge of direction `j`,
-neither has a plane tiling differing from it on finitely many edges: by
-`TauCeti.IsTiling.ncard_sdiff_inter_eq` both have equally many edges of direction `j` in their
-difference. -/
+/-- *A finite change keeps a direction absent.* If a plane tiling has no edge of direction
+{lean}`j`, neither has a plane tiling differing from it on finitely many edges: by
+{name}`TauCeti.IsTiling.ncard_sdiff_inter_eq` both have equally many edges of direction {lean}`j` in
+their difference. -/
 theorem IsTiling.eq_false_of_finite_of_forall_eq_false {ω ω' : TriEdge → Bool}
     (hω : IsTiling Set.univ {e | ω e = true}) (hω' : IsTiling Set.univ {e | ω' e = true})
     (hfin : {e | ω e ≠ ω' e}.Finite) {j : Fin 3} (hj : ∀ v, ω ⟨v, j⟩ = false) (v : ℤ × ℤ) :

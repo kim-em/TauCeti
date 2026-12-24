@@ -12,6 +12,8 @@ public import TauCeti.Logic.Propositional.Clause
 import TauCeti.Data.List.GetElem
 import Mathlib.Data.List.Enum
 
+set_option doc.verso true
+
 /-!
 # Bounded computation tableaux for stack machines
 
@@ -92,7 +94,7 @@ private theorem rule_of_models {tm : FinTM2} [Finite (tm.Γ tm.k₁)] [Decidable
     List.mem_map_of_mem (List.mem_flatMap.mpr ⟨w, by simp, hr⟩)
   exact (exists_mem_ruleClause_iff τ r).mp ((models_cnfOfLists_iff.mp h) _ hm) hguard
 
-/-- An assignment represents a configuration at row `t` when it asserts its control atom and
+/-- An assignment represents a configuration at row {lean}`t` when it asserts its control atom and
 the atom for each observed stack cell, including blanks. -/
 structure Represents {tm : FinTM2} (τ : Atom tm → Bool) (t height : ℕ) (c : tm.Cfg)
     (hc : tm.UsesActiveLetters c) : Prop where
@@ -249,7 +251,7 @@ theorem models_stepClauses_of_step {tm : FinTM2} [Finite (tm.Γ tm.k₁)]
       exact List.getElem?_eq_none ((FinTM2.length_activeStack _ _ _ _).trans_le ((hlen k).trans hj))
 
 /-!
-### Initial and final configurations
+## Initial and final configurations
 -/
 
 attribute [local instance] FinTM2.Γk₀Fin
@@ -345,10 +347,10 @@ noncomputable def initialClauses (tm : FinTM2) (x : List (tm.Γ tm.k₀)) (bound
   (fixedStart tm x bound blanks).map (fun l => [l]) ++
     witnessChoices tm x.length bound ++ witnessBlanks tm x.length bound
 
-/-- The initial clauses require the starting control. Below height `x.length + bound + blanks`,
-each cell outside the witness interval must assert its initial value. Each witness position
-needs at least one asserted value. A blank forces a blank at the next position when both
-positions are in the witness interval. -/
+/-- The initial clauses require the starting control. Below height
+{lean}`x.length + bound + blanks`, each cell outside the witness interval must assert its initial
+value. Each witness position needs at least one asserted value. A blank forces a blank at the next
+position when both positions are in the witness interval. -/
 @[simp]
 theorem models_initialClauses_iff {tm : FinTM2} [DecidableEq (Atom tm)]
     {τ : Atom tm → Bool} (x : List (tm.Γ tm.k₀)) (bound blanks : ℕ) :

@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Computability.Primrec.List
 public import TauCeti.Data.Nat.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive-recursive column membership and witness search
 
-Membership in `e.pairColumn` and the bounded fresh-witness search `Nat.leastInPairColumn e b` are
-primitive recursive uniformly in `e` and `b`.
+Membership in {name}`Nat.pairColumn` of $`e` and the bounded fresh-witness search
+{forward_lean}`Nat.leastInPairColumn e b` are primitive recursive uniformly in $`e` and $`b`.
 -/
 
 public section
 
 namespace Primrec
 
-/-- Membership in `e.pairColumn` is primitive recursive uniformly in `e` and `n`. -/
+/-- Membership in {name}`Nat.pairColumn` of $`e` is primitive recursive uniformly in $`e` and $`n`.
+-/
 theorem mem_pairColumn : PrimrecRel fun (e : ℕ) n => n ∈ e.pairColumn :=
   (Primrec.eq.comp (snd.comp (unpair.comp snd)) fst).primrecRel.of_eq fun _ _ =>
     Nat.mem_pairColumn.symm
 
-/-- Selecting the least member of `e.pairColumn` at or above `b` is primitive recursive. -/
+/-- Selecting the least member of $`\operatorname{pairColumn}(e)` at or above $`b` is primitive
+recursive. -/
 theorem nat_leastInPairColumn : Primrec₂ Nat.leastInPairColumn := by
   have hpred : PrimrecRel fun (p : ℕ × ℕ) (x : ℕ) => p.2 ≤ x ∧ x.unpair.2 = p.1 :=
     (nat_le.comp (snd.comp fst) snd).and

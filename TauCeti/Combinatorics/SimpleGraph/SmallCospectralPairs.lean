@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small cospectral pairs: the six-vertex example
 
-Biggs, *Algebraic Graph Theory*, §2f, p. 12, gives `SimpleGraph.cospectralSixFst` and
-`SimpleGraph.cospectralSixSnd` as a pair of connected, cospectral, non-isomorphic graphs on six
-vertices. Using `Mathlib.Combinatorics.SimpleGraph.Finite`, we compute their degree multisets and
-use `SimpleGraph.Iso.map_degree_univ` to prove non-isomorphism. The equality of their
-characteristic polynomials is not proved here.
+Biggs, _Algebraic Graph Theory_, §2f, p. 12, gives {forward}`SimpleGraph.cospectralSixFst` and
+{forward}`SimpleGraph.cospectralSixSnd` as a pair of connected, cospectral, non-isomorphic graphs on
+six vertices. Using {module}`Mathlib.Combinatorics.SimpleGraph.Finite`, we compute their degree
+multisets and use {name}`SimpleGraph.Iso.map_degree_univ` to prove non-isomorphism. The equality of
+their characteristic polynomials is not proved here.
 -/
 
 public section
 
 namespace SimpleGraph
 
-/-- The first graph of Biggs's six-vertex cospectral pair: vertex `0` is joined to every other
-vertex, with two additional edges `1–2` and `3–4`. -/
+/-- The first graph of Biggs's six-vertex cospectral pair: vertex $`0` is joined to every other
+vertex, with two additional edges $`1\text{–}2` and $`3\text{–}4`. -/
 def cospectralSixFst : SimpleGraph (Fin 6) :=
   fromRel fun u v ↦ u = 0 ∨ (u = 1 ∧ v = 2) ∨ (u = 3 ∧ v = 4)
 
-/-- Adjacency in `cospectralSixFst` is induced by the star and the edges `1–2` and `3–4`. -/
+/-- Adjacency in {name}`cospectralSixFst` is induced by the star and the edges $`1\text{–}2` and
+$`3\text{–}4`. -/
 @[simp]
 theorem cospectralSixFst_adj_iff {u v : Fin 6} :
     cospectralSixFst.Adj u v ↔
@@ -36,17 +40,17 @@ theorem cospectralSixFst_adj_iff {u v : Fin 6} :
   simp only [cospectralSixFst, SimpleGraph.fromRel_adj, ne_eq]
   aesop
 
-/-- Adjacency in `cospectralSixFst` is decidable. -/
+/-- Adjacency in {name}`cospectralSixFst` is decidable. -/
 instance : DecidableRel cospectralSixFst.Adj := fun _ _ ↦
   decidable_of_iff' _ cospectralSixFst_adj_iff
 
-/-- The second graph of Biggs's six-vertex cospectral pair: the complete graph on `0, 1, 2, 3`
-without the edge `2–3`, with pendant edges `2–4` and `3–5`. -/
+/-- The second graph of Biggs's six-vertex cospectral pair: the complete graph on $`0, 1, 2, 3`
+without the edge $`2\text{–}3`, with pendant edges $`2\text{–}4` and $`3\text{–}5`. -/
 def cospectralSixSnd : SimpleGraph (Fin 6) :=
   fromRel fun u v ↦
     (u < v ∧ v < 4 ∧ ¬ (u = 2 ∧ v = 3)) ∨ (u = 2 ∧ v = 4) ∨ (u = 3 ∧ v = 5)
 
-/-- Adjacency in `cospectralSixSnd` is induced by the modified `K₄` and its two pendants. -/
+/-- Adjacency in {name}`cospectralSixSnd` is induced by the modified $`K_4` and its two pendants. -/
 @[simp]
 theorem cospectralSixSnd_adj_iff {u v : Fin 6} :
     cospectralSixSnd.Adj u v ↔
@@ -55,17 +59,19 @@ theorem cospectralSixSnd_adj_iff {u v : Fin 6} :
         (u = 2 ∧ v = 4) ∨ (v = 2 ∧ u = 4) ∨ (u = 3 ∧ v = 5) ∨ (v = 3 ∧ u = 5))) := by
   simp only [cospectralSixSnd, SimpleGraph.fromRel_adj, ne_eq]
   aesop
-/-- Adjacency in `cospectralSixSnd` is decidable. -/
+/-- Adjacency in {name}`cospectralSixSnd` is decidable. -/
 instance : DecidableRel cospectralSixSnd.Adj := fun _ _ ↦
   decidable_of_iff' _ cospectralSixSnd_adj_iff
 
-/-- The multiset of degrees of `cospectralSixFst` is `{5, 2, 2, 2, 2, 1}`. -/
+/-- The multiset of degrees of {name}`cospectralSixFst` is
+{lean}`({5, 2, 2, 2, 2, 1} : Multiset ℕ)`. -/
 theorem cospectralSixFst_degree_sequence :
     (Finset.univ.val : Multiset (Fin 6)).map (fun v ↦ cospectralSixFst.degree v) =
       ({5, 2, 2, 2, 2, 1} : Multiset ℕ) := by
   decide
 
-/-- The multiset of degrees of `cospectralSixSnd` is `{3, 3, 3, 3, 1, 1}`. -/
+/-- The multiset of degrees of {name}`cospectralSixSnd` is
+{lean}`({3, 3, 3, 3, 1, 1} : Multiset ℕ)`. -/
 theorem cospectralSixSnd_degree_sequence :
     (Finset.univ.val : Multiset (Fin 6)).map (fun v ↦ cospectralSixSnd.degree v) =
       ({3, 3, 3, 3, 1, 1} : Multiset ℕ) := by

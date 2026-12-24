@@ -12,67 +12,88 @@ import Mathlib.Order.Interval.Finset.Nat
 import TauCeti.Computability.SingleOracle.Padding
 import TauCeti.Computability.SingleOracle.Prefix
 import TauCeti.Computability.SingleOracle.Recursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-domain and infinite-domain index sets
 
-For an oracle `Z : Set ℕ`, `finiteDomain Z` (`FIN` relative to `Z`) is the set of program numbers
-`e` whose computation relative to `Z.oracle` halts on only finitely many inputs, and
-`infiniteDomain Z` (`INF` relative to `Z`) is its complement, the set of program numbers whose
-domain relative to `Z.oracle` is infinite.
+For an oracle {forward_lean}`(Z : Set ℕ)`,
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`finiteDomain Z` ($`\mathrm{FIN}` relative
+to $`Z`) is the set of program numbers $`e` whose computation relative to
+{forward_lean}`(Z : Set ℕ).oracle` halts on only finitely many inputs, and
+{forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`infiniteDomain Z` ($`\mathrm{INF}`
+relative to $`Z`) is its complement, the set of program numbers whose domain relative to
+{forward_lean}`(Z : Set ℕ).oracle` is infinite.
 
 We establish the exact arithmetical classifications and completeness properties of both index sets
 (Soare, Theorem IV.3.2):
-* `finiteDomain Z` is Σ⁰₂ relative to `Z` (`isSigma_two_finiteDomain`), because a subset of `ℕ` is
-  finite precisely when some strict upper bound excludes every halting input at or above it, and
-  bounded-versus-divergent matrix membership is Π⁰₁ relative to `Z` via the universal oracle
-  program.
-* `infiniteDomain Z` is Π⁰₂ relative to `Z` (`isPi_two_infiniteDomain`).
-* Every predicate in Σ⁰₂ relative to `Z` on any primitive-codable type reduces one-one (by an
-  ordinary primitive recursive injection, independently of the computability of `Z`) to
-  `finiteDomain Z` (`IsSigma.oneOneReducible_finiteDomain`), using `Code.prefixDom` and
-  `Code.curry` to turn existential Π⁰₁ witnesses into finite initial-segment domains.
-* Every predicate in Π⁰₂ relative to `Z` reduces one-one to `infiniteDomain Z`
-  (`IsPi.oneOneReducible_infiniteDomain`), characterizing Σ⁰₂ and Π⁰₂ relative to `Z` by both
-  many-one and one-one reducibility.
-* By Rogers' fixed-point theorem (`Code.fixed_point`), neither index set reduces many-one to the
-  other (`not_manyOneReducible_infiniteDomain_finiteDomain`). Consequently `finiteDomain Z` is not
-  Π⁰₂ relative to `Z`, `infiniteDomain Z` is not Σ⁰₂ relative to `Z`, neither is Δ⁰₂, Σ⁰₁, or
-  Π⁰₁, and neither reduces many-one to `Z.jump`.
-* At the empty oracle, `finiteDomain ∅` and `infiniteDomain ∅` are one-one equivalent to the
-  finite-domain and infinite-domain predicates on ordinary `Nat.Partrec.Code` programs.
+* {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`finiteDomain Z` is Σ⁰₂ relative to $`Z`
+  ({forward (full := TauCeti.ArithmeticalHierarchy.isSigma_two_finiteDomain)}`isSigma_two_finiteDomain`),
+  because a subset of $`\mathbb{N}` is finite precisely when some strict upper bound excludes every
+  halting input at or above it, and bounded-versus-divergent matrix membership is Π⁰₁ relative to
+  $`Z` via the universal oracle program.
+* {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`infiniteDomain Z` is Π⁰₂ relative to
+  $`Z`
+  ({forward (full := TauCeti.ArithmeticalHierarchy.isPi_two_infiniteDomain)}`isPi_two_infiniteDomain`).
+* Every predicate in Σ⁰₂ relative to $`Z` on any primitive-codable type reduces one-one (by an
+  ordinary primitive recursive injection, independently of the computability of $`Z`) to
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`finiteDomain Z`
+  ({forward (full := TauCeti.ArithmeticalHierarchy.IsSigma.oneOneReducible_finiteDomain)}`IsSigma.oneOneReducible_finiteDomain`),
+  using {name (full := TauCeti.Oracle.Single.Code.prefixDom)}`Code.prefixDom` and
+  {name (full := TauCeti.Oracle.Single.Code.curry)}`Code.curry` to turn existential Π⁰₁ witnesses
+  into finite initial-segment domains.
+* Every predicate in Π⁰₂ relative to $`Z` reduces one-one to
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`infiniteDomain Z`
+  ({forward (full := TauCeti.ArithmeticalHierarchy.IsPi.oneOneReducible_infiniteDomain)}`IsPi.oneOneReducible_infiniteDomain`),
+  characterizing Σ⁰₂ and Π⁰₂ relative to $`Z` by both many-one and one-one reducibility.
+* By Rogers' fixed-point theorem
+  ({name (full := TauCeti.Oracle.Single.Code.fixed_point)}`Code.fixed_point`), neither index set
+  reduces many-one to the other
+  ({forward (full := TauCeti.ArithmeticalHierarchy.not_manyOneReducible_infiniteDomain_finiteDomain)}`not_manyOneReducible_infiniteDomain_finiteDomain`).
+  Consequently {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`finiteDomain Z` is not Π⁰₂
+  relative to $`Z`, {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`infiniteDomain Z` is
+  not Σ⁰₂ relative to $`Z`, neither is Δ⁰₂, Σ⁰₁, or Π⁰₁, and neither reduces many-one to
+  {forward_lean}`(Z : Set ℕ).jump`.
+* At the empty oracle, {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`finiteDomain ∅` and
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`infiniteDomain ∅` are one-one equivalent
+  to the finite-domain and infinite-domain predicates on ordinary {name}`Nat.Partrec.Code` programs.
 
 ## Main definitions
 
-* `TauCeti.ArithmeticalHierarchy.finiteDomain`: the index set `FIN` of oracle programs with finite
-  domain relative to `Z`.
-* `TauCeti.ArithmeticalHierarchy.infiniteDomain`: the index set `INF` of oracle programs with
-  infinite domain relative to `Z`.
+* {forward}`TauCeti.ArithmeticalHierarchy.finiteDomain`: the index set $`\mathrm{FIN}` of oracle
+  programs with finite domain relative to $`Z`.
+* {forward}`TauCeti.ArithmeticalHierarchy.infiniteDomain`: the index set $`\mathrm{INF}` of oracle
+  programs with infinite domain relative to $`Z`.
 
 ## Main results
 
-* `TauCeti.ArithmeticalHierarchy.isSigma_two_finiteDomain`,
-  `TauCeti.ArithmeticalHierarchy.isPi_two_infiniteDomain`: upper classifications in Σ⁰₂ and Π⁰₂.
-* `TauCeti.ArithmeticalHierarchy.IsSigma.oneOneReducible_finiteDomain`,
-  `TauCeti.ArithmeticalHierarchy.isSigma_two_iff_manyOneReducible_finiteDomain`,
-  `TauCeti.ArithmeticalHierarchy.isSigma_two_iff_oneOneReducible_finiteDomain`: one-one and
-  many-one Σ⁰₂-completeness of `finiteDomain Z`.
-* `TauCeti.ArithmeticalHierarchy.IsPi.oneOneReducible_infiniteDomain`,
-  `TauCeti.ArithmeticalHierarchy.isPi_two_iff_manyOneReducible_infiniteDomain`,
-  `TauCeti.ArithmeticalHierarchy.isPi_two_iff_oneOneReducible_infiniteDomain`: one-one and
-  many-one Π⁰₂-completeness of `infiniteDomain Z`.
-* `TauCeti.ArithmeticalHierarchy.not_isPi_two_finiteDomain`,
-  `TauCeti.ArithmeticalHierarchy.not_isSigma_two_infiniteDomain`,
-  `TauCeti.ArithmeticalHierarchy.not_manyOneReducible_finiteDomain_jump`,
-  `TauCeti.ArithmeticalHierarchy.not_manyOneReducible_infiniteDomain_jump`: exactness and
-  strictness above `Z.jump`.
-* `TauCeti.ArithmeticalHierarchy.oneOneEquiv_finite_dom_eval_finiteDomain_empty`,
-  `TauCeti.ArithmeticalHierarchy.oneOneEquiv_infinite_dom_eval_infiniteDomain_empty`: one-one
-  equivalence with the ordinary `Nat.Partrec.Code` index sets at `Z = ∅`.
+* {forward}`TauCeti.ArithmeticalHierarchy.isSigma_two_finiteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.isPi_two_infiniteDomain`: upper classifications in Σ⁰₂ and
+  Π⁰₂.
+* {forward}`TauCeti.ArithmeticalHierarchy.IsSigma.oneOneReducible_finiteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.isSigma_two_iff_manyOneReducible_finiteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.isSigma_two_iff_oneOneReducible_finiteDomain`: one-one and
+  many-one Σ⁰₂-completeness of
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`finiteDomain Z`.
+* {forward}`TauCeti.ArithmeticalHierarchy.IsPi.oneOneReducible_infiniteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.isPi_two_iff_manyOneReducible_infiniteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.isPi_two_iff_oneOneReducible_infiniteDomain`: one-one and
+  many-one Π⁰₂-completeness of
+  {forward_lean (ns := TauCeti.ArithmeticalHierarchy.IsPi)}`infiniteDomain Z`.
+* {forward}`TauCeti.ArithmeticalHierarchy.not_isPi_two_finiteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.not_isSigma_two_infiniteDomain`,
+  {forward}`TauCeti.ArithmeticalHierarchy.not_manyOneReducible_finiteDomain_jump`,
+  {forward}`TauCeti.ArithmeticalHierarchy.not_manyOneReducible_infiniteDomain_jump`: exactness and
+  strictness above {forward_lean}`(Z : Set ℕ).jump`.
+* {forward}`TauCeti.ArithmeticalHierarchy.oneOneEquiv_finite_dom_eval_finiteDomain_empty`,
+  {forward}`TauCeti.ArithmeticalHierarchy.oneOneEquiv_infinite_dom_eval_infiniteDomain_empty`:
+  one-one equivalence with the ordinary {name}`Nat.Partrec.Code` index sets at $`Z = \emptyset`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter IV.3
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter IV.3
   (Theorem IV.3.2).
 -/
 
@@ -86,62 +107,62 @@ variable {Z : Set ℕ} {α : Type*} [Primcodable α] {p : α → Prop}
 
 /-! ### Index-set definitions, complements, extensionality, and witnesses -/
 
-/-- The **finite-domain index set** (`FIN` relative to `Z`): the numbers `e` of single-oracle
-programs whose domain relative to `Z.oracle` is finite. -/
+/-- The *finite-domain index set* ($`\mathrm{FIN}` relative to {lean}`Z`): the numbers $`e` of
+single-oracle programs whose domain relative to {lean}`Z.oracle` is finite. -/
 def finiteDomain (Z : Set ℕ) : Set ℕ :=
   {e | {x | (Code.eval Z.oracle (ofNat Code e) x).Dom}.Finite}
 
-/-- The **infinite-domain index set** (`INF` relative to `Z`): the numbers `e` of single-oracle
-programs whose domain relative to `Z.oracle` is infinite. -/
+/-- The *infinite-domain index set* ($`\mathrm{INF}` relative to {lean}`Z`): the numbers $`e` of
+single-oracle programs whose domain relative to {lean}`Z.oracle` is infinite. -/
 def infiniteDomain (Z : Set ℕ) : Set ℕ :=
   {e | {x | (Code.eval Z.oracle (ofNat Code e) x).Dom}.Infinite}
 
-/-- A number belongs to `finiteDomain Z` precisely when the numbered program halts on finitely many
-inputs relative to `Z`. -/
+/-- A number belongs to {lean}`finiteDomain Z` precisely when the numbered program halts on finitely
+many inputs relative to {lean}`Z`. -/
 @[simp]
 theorem mem_finiteDomain {e : ℕ} :
     e ∈ finiteDomain Z ↔ {x | (Code.eval Z.oracle (ofNat Code e) x).Dom}.Finite :=
   Iff.rfl
 
-/-- A number belongs to `infiniteDomain Z` precisely when the numbered program halts on infinitely
-many inputs relative to `Z`. -/
+/-- A number belongs to {lean}`infiniteDomain Z` precisely when the numbered program halts on
+infinitely many inputs relative to {lean}`Z`. -/
 @[simp]
 theorem mem_infiniteDomain {e : ℕ} :
     e ∈ infiniteDomain Z ↔ {x | (Code.eval Z.oracle (ofNat Code e) x).Dom}.Infinite :=
   Iff.rfl
 
-/-- Non-membership in `finiteDomain Z` is membership in `infiniteDomain Z`. -/
+/-- Non-membership in {lean}`finiteDomain Z` is membership in {lean}`infiniteDomain Z`. -/
 theorem notMem_finiteDomain {e : ℕ} : e ∉ finiteDomain Z ↔ e ∈ infiniteDomain Z :=
   Iff.rfl
 
-/-- Non-membership in `infiniteDomain Z` is membership in `finiteDomain Z`. -/
+/-- Non-membership in {lean}`infiniteDomain Z` is membership in {lean}`finiteDomain Z`. -/
 theorem notMem_infiniteDomain {e : ℕ} : e ∉ infiniteDomain Z ↔ e ∈ finiteDomain Z := by
   classical
   exact not_not
 
-/-- The complement of `finiteDomain Z` is `infiniteDomain Z`. -/
+/-- The complement of {lean}`finiteDomain Z` is {lean}`infiniteDomain Z`. -/
 @[simp]
 theorem compl_finiteDomain (Z : Set ℕ) : (finiteDomain Z)ᶜ = infiniteDomain Z :=
   Set.ext fun _ => notMem_finiteDomain
 
-/-- The complement of `infiniteDomain Z` is `finiteDomain Z`. -/
+/-- The complement of {lean}`infiniteDomain Z` is {lean}`finiteDomain Z`. -/
 @[simp]
 theorem compl_infiniteDomain (Z : Set ℕ) : (infiniteDomain Z)ᶜ = finiteDomain Z :=
   Set.ext fun _ => notMem_infiniteDomain
 
-/-- `finiteDomain Z` and `infiniteDomain Z` are disjoint. -/
+/-- {lean}`finiteDomain Z` and {lean}`infiniteDomain Z` are disjoint. -/
 theorem disjoint_finiteDomain_infiniteDomain (Z : Set ℕ) :
     Disjoint (finiteDomain Z) (infiniteDomain Z) :=
   Set.disjoint_left.2 fun _ hfin hinf => hinf hfin
 
-/-- A program number lies in `finiteDomain Z` if and only if its halting domain is bounded above
-in `ℕ`. -/
+/-- A program number lies in {lean}`finiteDomain Z` if and only if its halting domain is bounded
+above in $`\mathbb{N}`. -/
 theorem mem_finiteDomain_iff_bddAbove {e : ℕ} :
     e ∈ finiteDomain Z ↔ BddAbove {x | (Code.eval Z.oracle (ofNat Code e) x).Dom} :=
   Set.finite_iff_bddAbove
 
-/-- A program number lies in `finiteDomain Z` if and only if the program diverges on every input
-from some threshold onward. -/
+/-- A program number lies in {lean}`finiteDomain Z` if and only if the program diverges on every
+input from some threshold onward. -/
 theorem mem_finiteDomain_iff_exists_bound {e : ℕ} :
     e ∈ finiteDomain Z ↔
       ∃ b, ∀ x, b ≤ x → ¬(Code.eval Z.oracle (ofNat Code e) x).Dom := by
@@ -154,8 +175,8 @@ theorem mem_finiteDomain_iff_exists_bound {e : ℕ} :
     by_contra hlt
     exact hb x (by omega) hdom
 
-/-- A program number lies in `infiniteDomain Z` if and only if the program halts on arbitrarily
-large inputs. -/
+/-- A program number lies in {lean}`infiniteDomain Z` if and only if the program halts on
+arbitrarily large inputs. -/
 theorem mem_infiniteDomain_iff_forall_exists_ge {e : ℕ} :
     e ∈ infiniteDomain Z ↔
       ∀ b, ∃ x, b ≤ x ∧ (Code.eval Z.oracle (ofNat Code e) x).Dom := by
@@ -164,7 +185,7 @@ theorem mem_infiniteDomain_iff_forall_exists_ge {e : ℕ} :
   push Not
   rfl
 
-/-- Membership in `finiteDomain Z` depends only on the domain of the evaluated program. -/
+/-- Membership in {lean}`finiteDomain Z` depends only on the domain of the evaluated program. -/
 theorem mem_finiteDomain_congr {d e : ℕ}
     (h : ∀ x, (Code.eval Z.oracle (ofNat Code d) x).Dom ↔
       (Code.eval Z.oracle (ofNat Code e) x).Dom) :
@@ -174,30 +195,31 @@ theorem mem_finiteDomain_congr {d e : ℕ}
     Set.ext h
   simp [mem_finiteDomain, hset]
 
-/-- Membership in `infiniteDomain Z` depends only on the domain of the evaluated program. -/
+/-- Membership in {lean}`infiniteDomain Z` depends only on the domain of the evaluated program. -/
 theorem mem_infiniteDomain_congr {d e : ℕ}
     (h : ∀ x, (Code.eval Z.oracle (ofNat Code d) x).Dom ↔
       (Code.eval Z.oracle (ofNat Code e) x).Dom) :
     d ∈ infiniteDomain Z ↔ e ∈ infiniteDomain Z := by
   rw [← notMem_finiteDomain, ← notMem_finiteDomain, mem_finiteDomain_congr h]
 
-/-- Query-free codes retain their finite-domain property under any oracle `Z`. -/
+/-- Query-free codes retain their finite-domain property under any oracle {lean}`Z`. -/
 theorem encode_toSingleOracleCode_mem_finiteDomain_iff (Z : Set ℕ) (c : Nat.Partrec.Code) :
     encode c.toSingleOracleCode ∈ finiteDomain Z ↔ {x | (c.eval x).Dom}.Finite := by
   simp
 
-/-- Query-free codes retain their infinite-domain property under any oracle `Z`. -/
+/-- Query-free codes retain their infinite-domain property under any oracle {lean}`Z`. -/
 theorem encode_toSingleOracleCode_mem_infiniteDomain_iff (Z : Set ℕ) (c : Nat.Partrec.Code) :
     encode c.toSingleOracleCode ∈ infiniteDomain Z ↔ {x | (c.eval x).Dom}.Infinite := by
   simp
 
-/-- The basic `zero` program halts on every input, witnessing nonemptiness of `infiniteDomain Z`. -/
+/-- The basic {name (full := TauCeti.Oracle.Single.Code.zero)}`zero` program halts on every input,
+witnessing nonemptiness of {lean}`infiniteDomain Z`. -/
 theorem encode_zero_mem_infiniteDomain (Z : Set ℕ) :
     encode Code.zero ∈ infiniteDomain Z := by
   simpa [mem_infiniteDomain] using Set.infinite_univ
 
-/-- The everywhere-divergent search program `rfind' (comp succ zero)` has empty domain, witnessing
-nonemptiness of `finiteDomain Z`. -/
+/-- The everywhere-divergent search program {lean}`Code.rfind' (Code.comp Code.succ Code.zero)` has
+empty domain, witnessing nonemptiness of {lean}`finiteDomain Z`. -/
 theorem encode_rfind'_succ_zero_mem_finiteDomain (Z : Set ℕ) :
     encode (Code.rfind' (Code.comp Code.succ Code.zero)) ∈ finiteDomain Z := by
   have hs : Code.eval Z.oracle Code.succ = fun n => Part.some (n + 1) := funext Code.eval_succ
@@ -209,7 +231,7 @@ theorem encode_rfind'_succ_zero_mem_finiteDomain (Z : Set ℕ) :
   have hspec := Nat.rfind_spec hk
   simp [hs] at hspec
 
-/-- `finiteDomain Z` contains infinitely many distinct program indices. -/
+/-- {lean}`finiteDomain Z` contains infinitely many distinct program indices. -/
 theorem infinite_finiteDomain (Z : Set ℕ) : (finiteDomain Z).Infinite := by
   let c₀ := Code.rfind' (Code.comp Code.succ Code.zero)
   refine Set.infinite_of_injective_forall_mem
@@ -219,7 +241,7 @@ theorem infinite_finiteDomain (Z : Set ℕ) : (finiteDomain Z).Infinite := by
   · exact (mem_finiteDomain_congr fun x => by simp [c₀]).2
       (encode_rfind'_succ_zero_mem_finiteDomain Z)
 
-/-- `infiniteDomain Z` contains infinitely many distinct program indices. -/
+/-- {lean}`infiniteDomain Z` contains infinitely many distinct program indices. -/
 theorem infinite_infiniteDomain (Z : Set ℕ) : (infiniteDomain Z).Infinite := by
   refine Set.infinite_of_injective_forall_mem
       (f := fun n => encode (Code.pad Code.zero n)) ?_ fun n => ?_
@@ -229,8 +251,8 @@ theorem infinite_infiniteDomain (Z : Set ℕ) : (infiniteDomain Z).Infinite := b
 
 /-! ### Upper classifications in the arithmetical hierarchy -/
 
-/-- **Upper classification of `FIN`.** The finite-domain index set relative to `Z` is Σ⁰₂ relative
-to `Z`. -/
+/-- *Upper classification of $`\mathrm{FIN}`.* The finite-domain index set relative to {lean}`Z` is
+Σ⁰₂ relative to {lean}`Z`. -/
 theorem isSigma_two_finiteDomain : IsSigma Z 2 (· ∈ finiteDomain Z) := by
   have hlt : IsPi Z 1 (fun a : (ℕ × ℕ) × ℕ => a.2 < a.1.2) := by
     refine (isPi_zero_iff.2 (isSigma_zero_iff.2
@@ -253,16 +275,16 @@ theorem isSigma_two_finiteDomain : IsSigma Z 2 (· ∈ finiteDomain Z) := by
     · simp [hxb, not_le.2 hxb]
     · simp [not_lt.2 hbx, hbx]
 
-/-- **Upper classification of `INF`.** The infinite-domain index set relative to `Z` is Π⁰₂
-relative to `Z`. -/
+/-- *Upper classification of $`\mathrm{INF}`.* The infinite-domain index set relative to {lean}`Z`
+is Π⁰₂ relative to {lean}`Z`. -/
 theorem isPi_two_infiniteDomain : IsPi Z 2 (· ∈ infiniteDomain Z) :=
   (isPi_not_iff.2 isSigma_two_finiteDomain).of_eq fun _ => notMem_finiteDomain
 
 /-! ### One-one and many-one completeness -/
 
-/-- **One-one Σ⁰₂-completeness of `FIN`** (Soare, Theorem IV.3.2). Every predicate in Σ⁰₂ relative
-to `Z` on any primitive-codable type reduces one-one to `finiteDomain Z` by an ordinary computable
-injection. -/
+/-- *One-one Σ⁰₂-completeness of $`\mathrm{FIN}`* (Soare, Theorem IV.3.2). Every predicate in Σ⁰₂
+relative to {lean}`Z` on any primitive-codable type reduces one-one to {lean}`finiteDomain Z` by an
+ordinary computable injection. -/
 theorem IsSigma.oneOneReducible_finiteDomain (hp : IsSigma Z 2 p) :
     OneOneReducible p (· ∈ finiteDomain Z) := by
   classical
@@ -284,27 +306,29 @@ theorem IsSigma.oneOneReducible_finiteDomain (hp : IsSigma Z 2 p) :
     simp only [encode_prod_val, encode_nat] at hcy
     exact (not_iff_comm.1 hcy).symm
 
-/-- Every Σ⁰₂ predicate relative to `Z` reduces many-one to `finiteDomain Z`. -/
+/-- Every Σ⁰₂ predicate relative to {lean}`Z` reduces many-one to {lean}`finiteDomain Z`. -/
 theorem IsSigma.manyOneReducible_finiteDomain (hp : IsSigma Z 2 p) :
     ManyOneReducible p (· ∈ finiteDomain Z) :=
   hp.oneOneReducible_finiteDomain.to_many_one
 
-/-- Many-one reducibility to `finiteDomain Z` characterizes Σ⁰₂ membership relative to `Z`. -/
+/-- Many-one reducibility to {lean}`finiteDomain Z` characterizes Σ⁰₂ membership relative to
+{lean}`Z`. -/
 theorem isSigma_two_iff_manyOneReducible_finiteDomain :
     IsSigma Z 2 p ↔ ManyOneReducible p (· ∈ finiteDomain Z) := by
   refine ⟨IsSigma.manyOneReducible_finiteDomain, ?_⟩
   rintro ⟨f, hf, hpf⟩
   exact (isSigma_two_finiteDomain.preimage hf.computableIn).of_eq fun x => (hpf x).symm
 
-/-- One-one reducibility to `finiteDomain Z` characterizes Σ⁰₂ membership relative to `Z`. -/
+/-- One-one reducibility to {lean}`finiteDomain Z` characterizes Σ⁰₂ membership relative to
+{lean}`Z`. -/
 theorem isSigma_two_iff_oneOneReducible_finiteDomain :
     IsSigma Z 2 p ↔ OneOneReducible p (· ∈ finiteDomain Z) :=
   ⟨IsSigma.oneOneReducible_finiteDomain,
     fun h => isSigma_two_iff_manyOneReducible_finiteDomain.2 h.to_many_one⟩
 
-/-- **One-one Π⁰₂-completeness of `INF`** (Soare, Theorem IV.3.2). Every predicate in Π⁰₂ relative
-to `Z` on any primitive-codable type reduces one-one to `infiniteDomain Z` by an ordinary
-computable injection. -/
+/-- *One-one Π⁰₂-completeness of $`\mathrm{INF}`* (Soare, Theorem IV.3.2). Every predicate in Π⁰₂
+relative to {lean}`Z` on any primitive-codable type reduces one-one to {lean}`infiniteDomain Z` by
+an ordinary computable injection. -/
 theorem IsPi.oneOneReducible_infiniteDomain (hp : IsPi Z 2 p) :
     OneOneReducible p (· ∈ infiniteDomain Z) := by
   classical
@@ -313,19 +337,21 @@ theorem IsPi.oneOneReducible_infiniteDomain (hp : IsPi Z 2 p) :
   dsimp only at hiff ⊢
   rw [← notMem_finiteDomain, ← hiff x, not_not]
 
-/-- Every Π⁰₂ predicate relative to `Z` reduces many-one to `infiniteDomain Z`. -/
+/-- Every Π⁰₂ predicate relative to {lean}`Z` reduces many-one to {lean}`infiniteDomain Z`. -/
 theorem IsPi.manyOneReducible_infiniteDomain (hp : IsPi Z 2 p) :
     ManyOneReducible p (· ∈ infiniteDomain Z) :=
   hp.oneOneReducible_infiniteDomain.to_many_one
 
-/-- Many-one reducibility to `infiniteDomain Z` characterizes Π⁰₂ membership relative to `Z`. -/
+/-- Many-one reducibility to {lean}`infiniteDomain Z` characterizes Π⁰₂ membership relative to
+{lean}`Z`. -/
 theorem isPi_two_iff_manyOneReducible_infiniteDomain :
     IsPi Z 2 p ↔ ManyOneReducible p (· ∈ infiniteDomain Z) := by
   refine ⟨IsPi.manyOneReducible_infiniteDomain, ?_⟩
   rintro ⟨f, hf, hpf⟩
   exact (isPi_two_infiniteDomain.preimage hf.computableIn).of_eq fun x => (hpf x).symm
 
-/-- One-one reducibility to `infiniteDomain Z` characterizes Π⁰₂ membership relative to `Z`. -/
+/-- One-one reducibility to {lean}`infiniteDomain Z` characterizes Π⁰₂ membership relative to
+{lean}`Z`. -/
 theorem isPi_two_iff_oneOneReducible_infiniteDomain :
     IsPi Z 2 p ↔ OneOneReducible p (· ∈ infiniteDomain Z) :=
   ⟨IsPi.oneOneReducible_infiniteDomain,
@@ -333,8 +359,8 @@ theorem isPi_two_iff_oneOneReducible_infiniteDomain :
 
 /-! ### Exactness, non-self-duality, and strictness above the halting set -/
 
-/-- `infiniteDomain Z` does not reduce many-one to `finiteDomain Z`: a computable reduction would
-induce a program transformation contradicting Rogers' fixed-point theorem. -/
+/-- {lean}`infiniteDomain Z` does not reduce many-one to {lean}`finiteDomain Z`: a computable
+reduction would induce a program transformation contradicting Rogers' fixed-point theorem. -/
 theorem not_manyOneReducible_infiniteDomain_finiteDomain :
     ¬ManyOneReducible (· ∈ infiniteDomain Z) (· ∈ finiteDomain Z) := by
   rintro ⟨f, hf, hiff⟩
@@ -349,7 +375,7 @@ theorem not_manyOneReducible_infiniteDomain_finiteDomain :
     mem_finiteDomain_congr fun x => by rw [heval]
   exact not_iff_self ((notMem_finiteDomain.trans (hiff (encode c))).trans hsame)
 
-/-- `finiteDomain Z` does not reduce many-one to `infiniteDomain Z`. -/
+/-- {lean}`finiteDomain Z` does not reduce many-one to {lean}`infiniteDomain Z`. -/
 theorem not_manyOneReducible_finiteDomain_infiniteDomain :
     ¬ManyOneReducible (· ∈ finiteDomain Z) (· ∈ infiniteDomain Z) := by
   rintro ⟨f, hf, hiff⟩
@@ -358,85 +384,87 @@ theorem not_manyOneReducible_finiteDomain_infiniteDomain :
   dsimp only at hiff ⊢
   rw [← notMem_finiteDomain, hiff e, notMem_infiniteDomain]
 
-/-- **Exactness for `FIN`.** `finiteDomain Z` does not belong to Π⁰₂ relative to `Z`. -/
+/-- *Exactness for $`\mathrm{FIN}`.* {lean}`finiteDomain Z` does not belong to Π⁰₂ relative to
+{lean}`Z`. -/
 theorem not_isPi_two_finiteDomain : ¬IsPi Z 2 (· ∈ finiteDomain Z) := by
   intro h
   have hinf : IsSigma Z 2 (· ∈ infiniteDomain Z) :=
     (isSigma_not_iff.2 h).of_eq fun _ => notMem_finiteDomain
   exact not_manyOneReducible_infiniteDomain_finiteDomain hinf.manyOneReducible_finiteDomain
 
-/-- **Exactness for `INF`.** `infiniteDomain Z` does not belong to Σ⁰₂ relative to `Z`. -/
+/-- *Exactness for $`\mathrm{INF}`.* {lean}`infiniteDomain Z` does not belong to Σ⁰₂ relative to
+{lean}`Z`. -/
 theorem not_isSigma_two_infiniteDomain : ¬IsSigma Z 2 (· ∈ infiniteDomain Z) :=
   fun h => not_manyOneReducible_infiniteDomain_finiteDomain h.manyOneReducible_finiteDomain
 
-/-- `finiteDomain Z` does not belong to Δ⁰₂ relative to `Z`. -/
+/-- {lean}`finiteDomain Z` does not belong to Δ⁰₂ relative to {lean}`Z`. -/
 theorem not_isDelta_two_finiteDomain : ¬IsDelta Z 2 (· ∈ finiteDomain Z) :=
   fun h => not_isPi_two_finiteDomain (isDelta_iff.1 h).2
 
-/-- `infiniteDomain Z` does not belong to Δ⁰₂ relative to `Z`. -/
+/-- {lean}`infiniteDomain Z` does not belong to Δ⁰₂ relative to {lean}`Z`. -/
 theorem not_isDelta_two_infiniteDomain : ¬IsDelta Z 2 (· ∈ infiniteDomain Z) :=
   fun h => not_isSigma_two_infiniteDomain (isDelta_iff.1 h).1
 
-/-- `finiteDomain Z` does not belong to Σ⁰₁ relative to `Z`. -/
+/-- {lean}`finiteDomain Z` does not belong to Σ⁰₁ relative to {lean}`Z`. -/
 theorem not_isSigma_one_finiteDomain : ¬IsSigma Z 1 (· ∈ finiteDomain Z) :=
   fun h => not_isPi_two_finiteDomain h.pi_succ
 
-/-- `finiteDomain Z` does not belong to Π⁰₁ relative to `Z`. -/
+/-- {lean}`finiteDomain Z` does not belong to Π⁰₁ relative to {lean}`Z`. -/
 theorem not_isPi_one_finiteDomain : ¬IsPi Z 1 (· ∈ finiteDomain Z) :=
   fun h => not_isPi_two_finiteDomain h.succ
 
-/-- `infiniteDomain Z` does not belong to Σ⁰₁ relative to `Z`. -/
+/-- {lean}`infiniteDomain Z` does not belong to Σ⁰₁ relative to {lean}`Z`. -/
 theorem not_isSigma_one_infiniteDomain : ¬IsSigma Z 1 (· ∈ infiniteDomain Z) :=
   fun h => not_isSigma_two_infiniteDomain h.succ
 
-/-- `infiniteDomain Z` does not belong to Π⁰₁ relative to `Z`. -/
+/-- {lean}`infiniteDomain Z` does not belong to Π⁰₁ relative to {lean}`Z`. -/
 theorem not_isPi_one_infiniteDomain : ¬IsPi Z 1 (· ∈ infiniteDomain Z) :=
   fun h => not_isSigma_two_infiniteDomain h.sigma_succ
 
-/-- The relative jump `Z.jump` reduces one-one to `finiteDomain Z`. -/
+/-- The relative jump {lean}`Z.jump` reduces one-one to {lean}`finiteDomain Z`. -/
 theorem oneOneReducible_jump_finiteDomain (Z : Set ℕ) :
     OneOneReducible (· ∈ Z.jump) (· ∈ finiteDomain Z) :=
   isSigma_one_jump.succ.oneOneReducible_finiteDomain
 
-/-- The relative jump `Z.jump` reduces one-one to `infiniteDomain Z`. -/
+/-- The relative jump {lean}`Z.jump` reduces one-one to {lean}`infiniteDomain Z`. -/
 theorem oneOneReducible_jump_infiniteDomain (Z : Set ℕ) :
     OneOneReducible (· ∈ Z.jump) (· ∈ infiniteDomain Z) :=
   isSigma_one_jump.pi_succ.oneOneReducible_infiniteDomain
 
-/-- `finiteDomain Z` does not reduce many-one to the relative jump `Z.jump`. -/
+/-- {lean}`finiteDomain Z` does not reduce many-one to the relative jump {lean}`Z.jump`. -/
 theorem not_manyOneReducible_finiteDomain_jump :
     ¬ManyOneReducible (· ∈ finiteDomain Z) (· ∈ Z.jump) := by
   rintro ⟨f, hf, hiff⟩
   exact not_isSigma_one_finiteDomain
     ((isSigma_one_jump.preimage hf.computableIn).of_eq fun e => (hiff e).symm)
 
-/-- `infiniteDomain Z` does not reduce many-one to the relative jump `Z.jump`. -/
+/-- {lean}`infiniteDomain Z` does not reduce many-one to the relative jump {lean}`Z.jump`. -/
 theorem not_manyOneReducible_infiniteDomain_jump :
     ¬ManyOneReducible (· ∈ infiniteDomain Z) (· ∈ Z.jump) := by
   rintro ⟨f, hf, hiff⟩
   exact not_isSigma_one_infiniteDomain
     ((isSigma_one_jump.preimage hf.computableIn).of_eq fun e => (hiff e).symm)
 
-/-- At the empty oracle, `finiteDomain ∅` is not recursively enumerable. -/
+/-- At the empty oracle, {lean}`finiteDomain ∅` is not recursively enumerable. -/
 theorem not_rePred_mem_finiteDomain : ¬REPred (· ∈ finiteDomain ∅) :=
   fun h => not_isSigma_one_finiteDomain (isSigma_one_empty_iff_rePred.2 h)
 
-/-- At the empty oracle, `infiniteDomain ∅` is not recursively enumerable. -/
+/-- At the empty oracle, {lean}`infiniteDomain ∅` is not recursively enumerable. -/
 theorem not_rePred_mem_infiniteDomain : ¬REPred (· ∈ infiniteDomain ∅) :=
   fun h => not_isSigma_one_infiniteDomain (isSigma_one_empty_iff_rePred.2 h)
 
-/-- At the empty oracle, membership in `finiteDomain ∅` is not computable. -/
+/-- At the empty oracle, membership in {lean}`finiteDomain ∅` is not computable. -/
 theorem not_computablePred_mem_finiteDomain : ¬ComputablePred (· ∈ finiteDomain ∅) :=
   fun h => not_rePred_mem_finiteDomain h.to_re
 
-/-- At the empty oracle, membership in `infiniteDomain ∅` is not computable. -/
+/-- At the empty oracle, membership in {lean}`infiniteDomain ∅` is not computable. -/
 theorem not_computablePred_mem_infiniteDomain : ¬ComputablePred (· ∈ infiniteDomain ∅) :=
   fun h => not_rePred_mem_infiniteDomain h.to_re
 
 /-! ### Ordinary partial recursive codes at the empty oracle -/
 
 /-- Every unrelativized Σ⁰₂ predicate reduces one-one to the finite-domain predicate on ordinary
-`Nat.Partrec.Code` programs. -/
+{name}`Nat.Partrec.Code` programs. -/
 theorem IsSigma.oneOneReducible_finite_dom_eval (hp : IsSigma ∅ 2 p) :
     OneOneReducible p (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Finite) := by
   classical
@@ -461,8 +489,8 @@ theorem IsSigma.oneOneReducible_finite_dom_eval (hp : IsSigma ∅ 2 p) :
       simp [hdy, Part.assert]
     exact (not_iff_comm.1 hdom.symm).symm
 
-/-- The finite-domain predicate on ordinary `Nat.Partrec.Code` programs is one-one equivalent to
-`finiteDomain ∅`. -/
+/-- The finite-domain predicate on ordinary {name}`Nat.Partrec.Code` programs is one-one equivalent
+to {lean}`finiteDomain ∅`. -/
 theorem oneOneEquiv_finite_dom_eval_finiteDomain_empty :
     OneOneEquiv (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Finite)
       (· ∈ finiteDomain ∅) := by
@@ -473,7 +501,7 @@ theorem oneOneEquiv_finite_dom_eval_finiteDomain_empty :
     isSigma_two_finiteDomain.oneOneReducible_finite_dom_eval⟩
 
 /-- Unrelativized Σ⁰₂ predicates are characterized by many-one reducibility to the finite-domain
-predicate on ordinary `Nat.Partrec.Code` programs. -/
+predicate on ordinary {name}`Nat.Partrec.Code` programs. -/
 theorem isSigma_two_empty_iff_manyOneReducible_finite_dom_eval :
     IsSigma ∅ 2 p ↔
       ManyOneReducible p (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Finite) :=
@@ -482,7 +510,7 @@ theorem isSigma_two_empty_iff_manyOneReducible_finite_dom_eval :
       (h.trans oneOneEquiv_finite_dom_eval_finiteDomain_empty.1.to_many_one)⟩
 
 /-- Unrelativized Σ⁰₂ predicates are characterized by one-one reducibility to the finite-domain
-predicate on ordinary `Nat.Partrec.Code` programs. -/
+predicate on ordinary {name}`Nat.Partrec.Code` programs. -/
 theorem isSigma_two_empty_iff_oneOneReducible_finite_dom_eval :
     IsSigma ∅ 2 p ↔
       OneOneReducible p (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Finite) :=
@@ -490,7 +518,7 @@ theorem isSigma_two_empty_iff_oneOneReducible_finite_dom_eval :
     fun h => isSigma_two_empty_iff_manyOneReducible_finite_dom_eval.2 h.to_many_one⟩
 
 /-- Every unrelativized Π⁰₂ predicate reduces one-one to the infinite-domain predicate on ordinary
-`Nat.Partrec.Code` programs. -/
+{name}`Nat.Partrec.Code` programs. -/
 theorem IsPi.oneOneReducible_infinite_dom_eval (hp : IsPi ∅ 2 p) :
     OneOneReducible p (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Infinite) := by
   classical
@@ -499,8 +527,8 @@ theorem IsPi.oneOneReducible_infinite_dom_eval (hp : IsPi ∅ 2 p) :
   dsimp only at hiff ⊢
   rw [Set.Infinite, ← hiff x, not_not]
 
-/-- The infinite-domain predicate on ordinary `Nat.Partrec.Code` programs is one-one equivalent to
-`infiniteDomain ∅`. -/
+/-- The infinite-domain predicate on ordinary {name}`Nat.Partrec.Code` programs is one-one
+equivalent to {lean}`infiniteDomain ∅`. -/
 theorem oneOneEquiv_infinite_dom_eval_infiniteDomain_empty :
     OneOneEquiv (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Infinite)
       (· ∈ infiniteDomain ∅) := by
@@ -511,7 +539,7 @@ theorem oneOneEquiv_infinite_dom_eval_infiniteDomain_empty :
     isPi_two_infiniteDomain.oneOneReducible_infinite_dom_eval⟩
 
 /-- Unrelativized Π⁰₂ predicates are characterized by many-one reducibility to the infinite-domain
-predicate on ordinary `Nat.Partrec.Code` programs. -/
+predicate on ordinary {name}`Nat.Partrec.Code` programs. -/
 theorem isPi_two_empty_iff_manyOneReducible_infinite_dom_eval :
     IsPi ∅ 2 p ↔
       ManyOneReducible p (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Infinite) :=
@@ -520,14 +548,14 @@ theorem isPi_two_empty_iff_manyOneReducible_infinite_dom_eval :
       (h.trans oneOneEquiv_infinite_dom_eval_infiniteDomain_empty.1.to_many_one)⟩
 
 /-- Unrelativized Π⁰₂ predicates are characterized by one-one reducibility to the infinite-domain
-predicate on ordinary `Nat.Partrec.Code` programs. -/
+predicate on ordinary {name}`Nat.Partrec.Code` programs. -/
 theorem isPi_two_empty_iff_oneOneReducible_infinite_dom_eval :
     IsPi ∅ 2 p ↔
       OneOneReducible p (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Infinite) :=
   ⟨IsPi.oneOneReducible_infinite_dom_eval,
     fun h => isPi_two_empty_iff_manyOneReducible_infinite_dom_eval.2 h.to_many_one⟩
 
-/-- The finite-domain predicate on ordinary `Nat.Partrec.Code` programs is not recursively
+/-- The finite-domain predicate on ordinary {name}`Nat.Partrec.Code` programs is not recursively
 enumerable. -/
 theorem not_rePred_finite_dom_eval :
     ¬REPred (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Finite) := by
@@ -538,7 +566,7 @@ theorem not_rePred_finite_dom_eval :
   exact not_isSigma_one_finiteDomain
     ((hsigma.preimage hf.computableIn).of_eq fun e => (hiff e).symm)
 
-/-- The infinite-domain predicate on ordinary `Nat.Partrec.Code` programs is not recursively
+/-- The infinite-domain predicate on ordinary {name}`Nat.Partrec.Code` programs is not recursively
 enumerable. -/
 theorem not_rePred_infinite_dom_eval :
     ¬REPred (fun c : Nat.Partrec.Code => {x | (c.eval x).Dom}.Infinite) := by

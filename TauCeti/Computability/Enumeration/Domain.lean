@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Computability.RE
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # c.e. sets of naturals are domains of codes
 
-A predicate on `ℕ` is c.e. (Mathlib's `REPred`) exactly when it is the domain of the partial
-computable function `Nat.Partrec.Code.eval c` of some code `c`. This is the presentation
-`W_c = dom φ_c` of the c.e. sets by the standard numbering, through which requirements of the form
-"if `W_e` is infinite then ..." quantify over all c.e. sets.
+A predicate on $`\mathbb{N}` is c.e. (Mathlib's {name}`REPred`) exactly when it is the domain of the
+partial computable function {forward_lean}`Nat.Partrec.Code.eval c` of some code $`c`. This is the
+presentation $`W_c = \operatorname{dom}(\varphi_c)` of the c.e. sets by the standard numbering,
+through which requirements of the form "if $`W_e` is infinite then ..." quantify over all c.e. sets.
 
 ## Main results
 
-* `Nat.Partrec.Code.rePred_dom_eval`: the domain of a code is c.e.
-* `TauCeti.Enumeration.rePred_iff_exists_code`: a predicate on `ℕ` is c.e. exactly when it is the
-  domain of some code.
+* {forward}`Nat.Partrec.Code.rePred_dom_eval`: the domain of a code is c.e.
+* {forward}`TauCeti.Enumeration.rePred_iff_exists_code`: a predicate on $`\mathbb{N}` is c.e.
+  exactly when it is the domain of some code.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter II.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter II.1.
 -/
 
 public section
@@ -32,7 +35,7 @@ open Nat.Partrec
 
 namespace Nat.Partrec.Code
 
-/-- The domain `W_c` of a code `c` is c.e. -/
+/-- The domain $`W_c` of a code {lean}`c` is c.e. -/
 theorem rePred_dom_eval (c : Code) : REPred fun x => (c.eval x).Dom :=
   (eval_part.comp (Computable.const c) Computable.id).dom_re
 
@@ -42,8 +45,8 @@ namespace TauCeti
 
 namespace Enumeration
 
-/-- **c.e. sets are domains of codes.** A predicate on `ℕ` is c.e. exactly when it is the domain
-of the partial computable function of some code. -/
+/-- *c.e. sets are domains of codes.* A predicate on $`\mathbb{N}` is c.e. exactly when it is the
+domain of the partial computable function of some code. -/
 theorem rePred_iff_exists_code {p : ℕ → Prop} :
     REPred p ↔ ∃ c : Code, ∀ x, p x ↔ (c.eval x).Dom := by
   refine ⟨fun hp => ?_, fun ⟨c, hc⟩ => c.rePred_dom_eval.of_eq fun x => (hc x).symm⟩

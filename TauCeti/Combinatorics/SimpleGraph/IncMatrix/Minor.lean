@@ -8,46 +8,52 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.IncMatrix.Oriented
 public import TauCeti.Combinatorics.SimpleGraph.RootedForest
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square minors of the oriented incidence matrix and rooted forests
 
-Let `B` be the oriented incidence matrix of an orientation `O` of a finite simple graph `G` on
-`n` vertices, and let `R` be a set of vertices. Take the square submatrix of `B` on the `n - #R`
-rows off `R` and on the columns of `n - #R` chosen darts, and let `F` be the set of their edges.
-Over a nontrivial commutative ring its determinant is nonzero exactly when `F` is a spanning
-forest rooted at `R`, one in which every component contains exactly one vertex of `R`; since `B`
-is totally unimodular it is then `1` or `-1`. So the square of the minor is `1` on the forests
-rooted at `R` and `0` otherwise, over every commutative ring. This is what evaluates the
-Cauchy–Binet expansion of the principal minors of the weighted Laplacian `L_w = B diag(w) Bᵀ` in
-the matrix-tree theorems.
+Let $`B` be the oriented incidence matrix of an orientation $`O` of a finite simple graph $`G` on
+$`n` vertices, and let $`R` be a set of vertices. Take the square submatrix of $`B` on the
+{forward_lean}`n - Finset.card R` rows off $`R` and on the columns of
+{forward_lean}`n - Finset.card R` chosen darts, and let $`F` be the set of their edges. Over a
+nontrivial commutative ring its determinant is nonzero exactly when $`F` is a spanning forest rooted
+at $`R`, one in which every component contains exactly one vertex of $`R`; since $`B` is totally
+unimodular it is then $`1` or $`-1`. So the square of the minor is $`1` on the forests rooted at
+$`R` and $`0` otherwise, over every commutative ring. This is what evaluates the Cauchy–Binet
+expansion of the principal minors of the weighted Laplacian
+$`L_w = B \operatorname{diag}(w) B^{\top}` in the matrix-tree theorems.
 
-The rows are indexed by any type `ι` equivalent to the vertices off `R`, and the columns by any
-map from `ι` to the chosen darts, so that the statements apply to the enumerations produced by
-the Cauchy–Binet formula. A repeated dart gives a zero minor and fewer than `n - #R` edges.
+The rows are indexed by any type $`\iota` equivalent to the vertices off $`R`, and the columns by
+any map from $`\iota` to the chosen darts, so that the statements apply to the enumerations produced
+by the Cauchy–Binet formula. A repeated dart gives a zero minor and fewer than
+{forward_lean}`n - Finset.card R` edges.
 
 ## Main results
 
-* `SimpleGraph.det_submatrix_orientedIncMatrix_ne_zero_iff`: a square minor of `B` on the rows
-  off `R` is nonzero exactly when the edges of its columns form a forest rooted at `R`.
-* `SimpleGraph.det_submatrix_orientedIncMatrix_sq`: its square is `1` if the edges of its columns
-  form a forest rooted at `R`, and `0` otherwise.
+* {forward}`SimpleGraph.det_submatrix_orientedIncMatrix_ne_zero_iff`: a square minor of $`B` on the
+  rows off $`R` is nonzero exactly when the edges of its columns form a forest rooted at $`R`.
+* {forward}`SimpleGraph.det_submatrix_orientedIncMatrix_sq`: its square is $`1` if the edges of its
+  columns form a forest rooted at $`R`, and $`0` otherwise.
 
 ## Implementation notes
 
-Over an integral domain, the minor `M` is singular exactly when some nonzero `v` has
-`v ᵥ* M = 0`. Extending `v` by zero on `R` to a vertex function `f`, the entry of `v ᵥ* M` at a
-dart `d` is `f d.fst - f d.snd`. So `v ᵥ* M = 0` says that `f` is constant along the edges of
-`F`, hence on the components of the spanning subgraph `fromEdgeSet F`. If every vertex is joined
-in it to a vertex of `R`, where `f` vanishes, then `f = 0`; otherwise the indicator of a component
-missing `R` is a nonzero solution. The count of `n - #R` edges then makes a forest in which every
-vertex reaches `R` a rooted forest (`SimpleGraph.mem_rootedForests_iff_card`). Over an arbitrary
-commutative ring, the minor is the image of the corresponding integer minor, which is `0`, `1` or
-`-1` by total unimodularity.
+Over an integral domain, the minor $`M` is singular exactly when some nonzero $`v` has $`v M = 0`.
+Extending $`v` by zero on $`R` to a vertex function $`f`, the entry of $`v M` at a dart $`d` is
+$`f(a) - f(b)`, where $`d` runs from $`a` to $`b`. So $`v M = 0` says that $`f` is constant along
+the edges of $`F`, hence on the components of the spanning subgraph
+{forward_lean (ns := SimpleGraph)}`fromEdgeSet F`. If every vertex is joined in it to a vertex of
+$`R`, where $`f` vanishes, then $`f = 0`; otherwise the indicator of a component missing $`R` is a
+nonzero solution. The count of {forward_lean}`n - Finset.card R` edges then makes a forest in which
+every vertex reaches $`R` a rooted forest ({name}`SimpleGraph.mem_rootedForests_iff_card`). Over an
+arbitrary commutative ring, the minor is the image of the corresponding integer minor, which is
+$`0`, $`1` or $`-1` by total unimodularity.
 
 ## References
 
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer, 2014, the proof of Theorem 4.7.
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer, 2014, the proof of Theorem 4.7.
 -/
 
 public section
@@ -60,24 +66,27 @@ variable {V : Type*} [DecidableEq V] {G : SimpleGraph V} {O : TauCeti.DoubledQui
   {K : Type*} [CommRing K] {R : Finset V} {ι : Type*} [Fintype ι]
 
 omit [DecidableEq V] [Fintype ι] in
-/-- The extension by zero of `v` along the rows `e i` off `R` vanishes on `R`. -/
+/-- The extension by zero of {lean}`v` along the rows $`e(i)` off {lean}`R` vanishes on {lean}`R`.
+-/
 private theorem extend_apply_of_mem (e : ι ≃ {x // x ∉ R}) (v : ι → K) {x : V} (hx : x ∈ R) :
     Function.extend (fun i => (e i).val) v 0 x = 0 :=
   Function.extend_apply' _ _ _ fun ⟨i, hi⟩ => (e i).property (hi ▸ hx)
 
 omit [DecidableEq V] [Fintype ι] in
-/-- The extension by zero of `v` along the rows `e i` off `R` reads `v` at `e i`. -/
+/-- The extension by zero of {lean}`v` along the rows {lean}`e i` off {lean}`R` reads {lean}`v` at
+{lean}`e i`. -/
 private theorem extend_apply_val (e : ι ≃ {x // x ∉ R}) (v : ι → K) (i : ι) :
     Function.extend (fun i => (e i).val) v 0 (e i) = v i :=
   (Subtype.val_injective.comp e.injective).extend_apply v 0 i
 
 omit [DecidableEq V] [Fintype ι] in
-/-- Every vertex off `R` is a row `e i`. -/
+/-- Every vertex off {lean}`R` is a row $`e(i)`. -/
 private theorem exists_val_eq (e : ι ≃ {x // x ∉ R}) {x : V} (hx : x ∉ R) : ∃ i, (e i).val = x :=
   ⟨e.symm ⟨x, hx⟩, by simp⟩
 
-/-- The entry of `v ᵥ* M`, for the minor `M` of `B` on the rows `e i` off `R` and the columns
-`g j`, is the difference along the dart `g j` of the extension of `v` by zero on `R`. -/
+/-- The entry of $`v M`, for the minor $`M` of $`B` on the rows $`e(i)` off {lean}`R` and the
+columns {lean}`g j`, is the difference along the dart {lean}`g j` of the extension of {lean}`v` by
+zero on {lean}`R`. -/
 private theorem vecMul_submatrix_orientedIncMatrix_apply (e : ι ≃ {x // x ∉ R})
     (g : ι → O.carrier) (v : ι → K) (j : ι) :
     (v ᵥ* (G.orientedIncMatrix O K).submatrix (fun i => (e i).val) g) j =
@@ -97,9 +106,9 @@ private theorem vecMul_submatrix_orientedIncMatrix_apply (e : ι ≃ {x // x ∉
   simp only [vecMul, dotProduct, submatrix_apply, orientedIncMatrix_apply, mul_sub, mul_ite,
     mul_one, mul_zero, sum_sub_distrib, ← hsum, eq_comm]
 
-/-- If `v ᵥ* M = 0` for the minor `M` of `B` on the rows `e i` off `R` and the columns `g j`, the
-extension of `v` by zero on `R` is constant on the components of the spanning subgraph on the
-edges of the darts `g j`. -/
+/-- If $`v M = 0` for the minor $`M` of $`B` on the rows $`e(i)` off {lean}`R` and the columns
+$`g(j)`, the extension of {lean}`v` by zero on {lean}`R` is constant on the components of the
+spanning subgraph on the edges of the darts $`g(j)`. -/
 private theorem extend_eq_of_reachable (e : ι ≃ {x // x ∉ R}) (g : ι → O.carrier) {v : ι → K}
     (hM : v ᵥ* (G.orientedIncMatrix O K).submatrix (fun i => (e i).val) g = 0) {a b : V}
     (hab : (fromEdgeSet ((univ.image fun i => (g i).val.edge : Finset (Sym2 V)) :
@@ -122,9 +131,10 @@ private theorem extend_eq_of_reachable (e : ι ≃ {x // x ∉ R}) (g : ι → O
     · rw [← hj.1, ← hj.2, h]
 
 open Classical in
-/-- If a vertex `u` is joined to no vertex of `R` in the spanning subgraph on the edges of the
-darts `g j`, the indicator of the vertices joined to `u`, read off `R` through `e`, lies in the
-left kernel of the minor of `B` on the rows `e i` and the columns `g j`. -/
+/-- If a vertex {lean}`u` is joined to no vertex of {lean}`R` in the spanning subgraph on the edges
+of the darts $`g(j)`, the indicator of the vertices joined to {lean}`u`, read off {lean}`R` through
+{lean}`e`, lies in the left kernel of the minor of $`B` on the rows $`e(i)` and the columns $`g(j)`.
+-/
 private theorem vecMul_indicator_eq_zero (e : ι ≃ {x // x ∉ R}) (g : ι → O.carrier) {u : V}
     (hu : ∀ r ∈ R, ¬(fromEdgeSet ((univ.image fun i => (g i).val.edge : Finset (Sym2 V)) :
       Set (Sym2 V))).Reachable u r) :
@@ -153,15 +163,15 @@ private theorem vecMul_indicator_eq_zero (e : ι ≃ {x // x ∉ R}) (g : ι →
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- The edges of chosen darts are edges of `G`. -/
+/-- The edges of chosen darts are edges of {lean}`G`. -/
 private theorem image_subset_edgeFinset (g : ι → O.carrier) :
     (univ.image fun i => (g i).val.edge) ⊆ G.edgeFinset := fun _ h => by
   obtain ⟨j, -, rfl⟩ := mem_image.1 h
   exact mem_edgeFinset.2 (g j).val.edge_mem
 
 omit [DecidableRel G.Adj] in
-/-- With `ι` equivalent to the vertices off `R`, the chosen darts `g i` lie over `n - #R` edges,
-`n` the number of vertices, exactly when they are distinct. -/
+/-- With {lean}`ι` equivalent to the vertices off {lean}`R`, the chosen darts $`g(i)` lie over
+{forward_lean}`n - #R` edges, $`n` the number of vertices, exactly when they are distinct. -/
 private theorem card_image_add_card_eq_iff (e : ι ≃ {x // x ∉ R}) {g : ι → O.carrier} :
     #(univ.image fun i => (g i).val.edge) + #R = Fintype.card V ↔ g.Injective := by
   classical
@@ -173,8 +183,8 @@ private theorem card_image_add_card_eq_iff (e : ι ≃ {x // x ∉ R}) {g : ι �
 
 variable [DecidableEq ι]
 
-/-- Over an integral domain, the minor of `B` on the rows off `R` and the columns of chosen darts
-is nonzero exactly when the edges of these darts form a forest rooted at `R`. -/
+/-- Over an integral domain, the minor of $`B` on the rows off {lean}`R` and the columns of chosen
+darts is nonzero exactly when the edges of these darts form a forest rooted at {lean}`R`. -/
 private theorem det_submatrix_orientedIncMatrix_ne_zero_iff_of_isDomain [IsDomain K]
     (e : ι ≃ {x // x ∉ R}) (g : ι → O.carrier) :
     ((G.orientedIncMatrix O K).submatrix (fun i => (e i).val) g).det ≠ 0 ↔
@@ -204,8 +214,9 @@ private theorem det_submatrix_orientedIncMatrix_ne_zero_iff_of_isDomain [IsDomai
     rw [Pi.zero_apply, ← extend_apply_val e v i]
     exact (extend_eq_of_reachable e g hM hir).trans (extend_apply_of_mem e v hr)
 
-/-- The minors of the oriented incidence matrix over `K` are the images of those over `ℤ`, and the
-latter are `0`, `1` or `-1`, the nonzero ones exactly on the forests rooted at `R`. -/
+/-- The minors of the oriented incidence matrix over $`K` are the images of those over
+$`\mathbb{Z}`, and the latter are $`0`, $`1` or $`-1`, the nonzero ones exactly on the forests
+rooted at {lean}`R`. -/
 private theorem exists_det_submatrix_orientedIncMatrix_eq_cast (e : ι ≃ {x // x ∉ R})
     (g : ι → O.carrier) : ∃ s : SignType,
       (∀ K : Type*, [CommRing K] →
@@ -220,10 +231,10 @@ private theorem exists_det_submatrix_orientedIncMatrix_eq_cast (e : ι ≃ {x //
   · rw [← det_submatrix_orientedIncMatrix_ne_zero_iff_of_isDomain (K := ℤ) e g, ← hs]
     rcases s with - | - | - <;> simp
 
-/-- **Nonsingular minors of the incidence matrix are rooted forests.** Over a nontrivial
-commutative ring, the square minor of the oriented incidence matrix on the rows off `R`
-(enumerated by `e`) and the columns of the chosen darts `g i` is nonzero exactly when the edges of
-these darts form a spanning forest rooted at `R`. -/
+/-- *Nonsingular minors of the incidence matrix are rooted forests.* Over a nontrivial commutative
+ring, the square minor of the oriented incidence matrix on the rows off {lean}`R` (enumerated by
+{lean}`e`) and the columns of the chosen darts $`g(i)` is nonzero exactly when the edges of these
+darts form a spanning forest rooted at {lean}`R`. -/
 theorem det_submatrix_orientedIncMatrix_ne_zero_iff [Nontrivial K] (e : ι ≃ {x // x ∉ R})
     (g : ι → O.carrier) :
     ((G.orientedIncMatrix O K).submatrix (fun i => (e i).val) g).det ≠ 0 ↔
@@ -232,10 +243,10 @@ theorem det_submatrix_orientedIncMatrix_ne_zero_iff [Nontrivial K] (e : ι ≃ {
   rw [hs, ← hF]
   rcases s with - | - | - <;> simp
 
-/-- **Squared minors of the incidence matrix.** Over a commutative ring, the square of the minor of
-the oriented incidence matrix on the rows off `R` (enumerated by `e`) and the columns of the
-chosen darts `g i` is `1` if the edges of these darts form a spanning forest rooted at `R`, and
-`0` otherwise. -/
+/-- *Squared minors of the incidence matrix.* Over a commutative ring, the square of the minor of
+the oriented incidence matrix on the rows off {lean}`R` (enumerated by {lean}`e`) and the columns of
+the chosen darts $`g(i)` is $`1` if the edges of these darts form a spanning forest rooted at
+{lean}`R`, and $`0` otherwise. -/
 theorem det_submatrix_orientedIncMatrix_sq (e : ι ≃ {x // x ∉ R}) (g : ι → O.carrier) :
     ((G.orientedIncMatrix O K).submatrix (fun i => (e i).val) g).det ^ 2 =
       if univ.image (fun i => (g i).val.edge) ∈ G.rootedForests R then 1 else 0 := by

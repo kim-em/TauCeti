@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.Descent
 public import TauCeti.Combinatorics.Young.StandardTableau.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descents and major index of a standard Young tableau
 
-Let `T` be a standard Young tableau with `n` cells, labelled by `0, …, n - 1`. A *descent* of `T` is
-a label `i` such that the cell labelled `i + 1` lies in a row strictly below the row of the cell
-labelled `i`. The **major index** of `T` is the sum of `i + 1` over its descents `i`, and the
-**comajor index** is the sum of `n - 1 - i`. With labels counted from `1`, a descent `s` contributes
-`s` to the major index and `n - s` to the comajor index.
+Let $`T` be a standard Young tableau with $`n` cells, labelled by $`0, \ldots, n - 1`. A _descent_
+of $`T` is a label $`i` such that the cell labelled $`i + 1` lies in a row strictly below the row of
+the cell labelled $`i`. The *major index* of $`T` is the sum of $`i + 1` over its descents $`i`, and
+the *comajor index* is the sum of $`n - 1 - i`. With labels counted from $`1`, a descent $`s`
+contributes $`s` to the major index and $`n - s` to the comajor index.
 
 The descents are those of the word of row indices, for the reversed order of the rows, and the two
-indices are the ones of `TauCeti.maj` and `TauCeti.comaj` at this descent set.
+indices are the ones of {name}`TauCeti.maj` and {name}`TauCeti.comaj` at this descent set.
 
-For example, the standard tableaux of shape `(2, 1)` are the one with rows `0 1 / 2`, with the
-single descent `1`, major index `2` and comajor index `1`, and the one with rows `0 2 / 1`, with the
-single descent `0`, major index `1` and comajor index `2`.
+For example, the standard tableaux of shape $`(2, 1)` are the one with rows $`0\;1 / 2`, with the
+single descent $`1`, major index $`2` and comajor index $`1`, and the one with rows $`0\;2 / 1`,
+with the single descent $`0`, major index $`1` and comajor index $`2`.
 
 ## Main definitions
 
-* `TauCeti.StandardYoungTableau.descents`: the set of descents of a standard Young tableau.
-* `TauCeti.StandardYoungTableau.majorIndex`: the major index of a standard Young tableau.
-* `TauCeti.StandardYoungTableau.comajorIndex`: the comajor index of a standard Young tableau.
+* {forward}`TauCeti.StandardYoungTableau.descents`: the set of descents of a standard Young tableau.
+* {forward}`TauCeti.StandardYoungTableau.majorIndex`: the major index of a standard Young tableau.
+* {forward}`TauCeti.StandardYoungTableau.comajorIndex`: the comajor index of a standard Young
+  tableau.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.19.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.19.
 -/
 
 public section
@@ -45,13 +49,13 @@ open YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The **descents** of a standard Young tableau `T`, with labels counted from `0`: the labels `i`
-such that the label `i + 1` lies in a row strictly below the row of the label `i`. -/
+/-- The *descents* of a standard Young tableau {lean}`T`, with labels counted from $`0`: the labels
+$`i` such that the label $`i + 1` lies in a row strictly below the row of the label $`i`. -/
 def descents (T : StandardYoungTableau μ) : Finset ℕ :=
   descentSet (OrderDual.toDual ∘ rowIndex T.toTableau)
 
-/-- A label `i` is a descent of `T` exactly when `i + 1` is a label and lies in a row strictly below
-the row of `i`. -/
+/-- A label {lean}`i` is a descent of {lean}`T` exactly when $`i + 1` is a label and lies in a row
+strictly below the row of {lean}`i`. -/
 @[simp]
 theorem mem_descents {T : StandardYoungTableau μ} {i : ℕ} :
     i ∈ T.descents ↔
@@ -59,16 +63,16 @@ theorem mem_descents {T : StandardYoungTableau μ} {i : ℕ} :
         rowIndex T.toTableau ⟨i, by omega⟩ < rowIndex T.toTableau ⟨i + 1, h⟩ := by
   simp only [descents, mem_descentSet, Function.comp_apply, OrderDual.toDual_lt_toDual]
 
-/-- For consecutive labels `i` and `j = i + 1`, the label `i` is a descent of `T` exactly when `j`
-lies in a row strictly below the row of `i`. -/
+/-- For consecutive labels {lean}`i` and $`j = i + 1`, the label {lean}`i` is a descent of {lean}`T`
+exactly when {lean}`j` lies in a row strictly below the row of {lean}`i`. -/
 theorem mem_descents_iff_lt {T : StandardYoungTableau μ} {i j : Fin μ.card}
     (hij : (j : ℕ) = i + 1) :
     (i : ℕ) ∈ T.descents ↔ rowIndex T.toTableau i < rowIndex T.toTableau j := by
   rw [descents, mem_descentSet_iff_lt hij, Function.comp_apply, Function.comp_apply,
     OrderDual.toDual_lt_toDual]
 
-/-- A label `i` is a descent of `T` exactly when some cell labelled `i + 1` lies in a row strictly
-below the row of a cell labelled `i`. -/
+/-- A label {lean}`i` is a descent of {lean}`T` exactly when some cell labelled $`i + 1` lies in a
+row strictly below the row of a cell labelled {lean}`i`. -/
 theorem mem_descents_iff_exists_cells {T : StandardYoungTableau μ} {i : ℕ} :
     i ∈ T.descents ↔
       ∃ c d : ↥μ.cells, (T c : ℕ) = i ∧ (T d : ℕ) = i + 1 ∧ c.val.1 < d.val.1 := by
@@ -84,31 +88,32 @@ theorem mem_descents_iff_exists_cells {T : StandardYoungTableau μ} {i : ℕ} :
   · rintro ⟨c, d, rfl, hd, hlt⟩
     rwa [mem_descents_iff_lt hd, hrow, hrow]
 
-/-- The **major index** of a standard Young tableau `T`: the sum of `i + 1` over its descents `i`,
-counted from `0`. -/
+/-- The *major index* of a standard Young tableau {lean}`T`: the sum of $`i + 1` over its descents
+$`i`, counted from $`0`. -/
 def majorIndex (T : StandardYoungTableau μ) : ℕ :=
   maj T.descents
 
-/-- The major index of `T` is the major index of its descent set. -/
+/-- The major index of {lean}`T` is the major index of its descent set. -/
 theorem majorIndex_eq_maj (T : StandardYoungTableau μ) : T.majorIndex = maj T.descents := by
   rw [majorIndex]
 
-/-- The major index of `T` is the sum of `i + 1` over its descents `i`. -/
+/-- The major index of {lean}`T` is the sum of $`i + 1` over its descents $`i`. -/
 theorem majorIndex_eq_sum (T : StandardYoungTableau μ) :
     T.majorIndex = ∑ i ∈ T.descents, (i + 1) := by
   rw [majorIndex, maj_def]
 
-/-- The **comajor index** of a standard Young tableau `T` with `n` cells: the sum of `n - 1 - i`
-over its descents `i`, counted from `0`. -/
+/-- The *comajor index* of a standard Young tableau {lean}`T` with $`n` cells: the sum of
+$`n - 1 - i` over its descents $`i`, counted from $`0`. -/
 def comajorIndex (T : StandardYoungTableau μ) : ℕ :=
   comaj T.descents μ.card
 
-/-- The comajor index of `T` is the comajor index of its descent set. -/
+/-- The comajor index of {lean}`T` is the comajor index of its descent set. -/
 theorem comajorIndex_eq_comaj (T : StandardYoungTableau μ) :
     T.comajorIndex = comaj T.descents μ.card := by
   rw [comajorIndex]
 
-/-- The comajor index of `T` is the sum of `μ.card - 1 - i` over its descents `i`. -/
+/-- The comajor index of {lean}`T` is the sum of {lean}`fun i : ℕ => μ.card - 1 - i` over its
+descents $`i`. -/
 theorem comajorIndex_eq_sum (T : StandardYoungTableau μ) :
     T.comajorIndex = ∑ i ∈ T.descents, (μ.card - 1 - i) := by
   rw [comajorIndex, comaj_def]

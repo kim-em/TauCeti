@@ -7,58 +7,66 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Hashimoto
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Zeta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ihara zeta function of a finite simple graph
 
 The Ihara zeta function of a graph counts its closed non-backtracking walks the way the zeta
-function of a variety over a finite field counts its points. Writing `N_m` for the number of closed
-walks of length `m` that never step back along the dart they arrived on, including across the
+function of a variety over a finite field counts its points. Writing $`N_m` for the number of closed
+walks of length $`m` that never step back along the dart they arrived on, including across the
 closing step, each counted with its starting vertex
-(`SimpleGraph.closedNonBacktrackingCount`), it is the power series
+({name}`SimpleGraph.closedNonBacktrackingCount`), it is the power series
 
-`ζ(u) = exp (∑ₘ N_m uᵐ / m)`
+$`\zeta(u) = \exp\left(\sum_m N_m u^m / m\right)`
 
-with rational coefficients. The exponent has constant term `N₀ / 0 = 0`, so the exponential is
+with rational coefficients. The exponent has constant term $`N_0 / 0 = 0`, so the exponential is
 the composition of power series.
 
-The **determinant formula** `ζ(u) det (1 - u B) = 1`, for `B` the Hashimoto matrix of the graph,
-shows that `ζ` is the reciprocal of a polynomial with integer coefficients and constant term `1`.
-It follows from the trace formula `tr Bᵐ = N_m` for `m ≥ 1`
-(`SimpleGraph.trace_hashimotoMatrix_pow`) and the trace–determinant formula
-`exp (∑ₘ tr (Bᵐ) uᵐ / m) det (1 - u B) = 1` (`Matrix.subst_exp_mul_charpolyRev`). In particular
-the coefficients of `ζ` are integers, those of the inverse of `det (1 - u B)` over `ℤ`.
+The *determinant formula* $`\zeta(u) \det(1 - u B) = 1`, for $`B` the Hashimoto matrix of the graph,
+shows that $`\zeta` is the reciprocal of a polynomial with integer coefficients and constant term
+$`1`. It follows from the trace formula $`tr B^m = N_m` for $`m \ge 1`
+({name}`SimpleGraph.trace_hashimotoMatrix_pow`) and the trace–determinant formula
+$`\exp\left(\sum_m \operatorname{tr}(B^m) u^m / m\right) \det(1 - u B) = 1`
+({name}`Matrix.subst_exp_mul_charpolyRev`). In particular the coefficients of $`\zeta` are integers,
+those of the inverse of $`\det(1 - u(B))` over $`\mathbb{Z}`.
 
-The definition typechecks for every simple graph, but it is the Ihara zeta function only when
-every `N_m` is finite, for example for a finite graph: `N_m` is a `Nat.card`, which is `0` for an
+The definition typechecks for every simple graph, but it is the Ihara zeta function only when every
+$`N_m` is finite, for example for a finite graph: $`N_m` is a {name}`Nat.card`, which is $`0` for an
 infinite set of walks. The determinant formula holds for every finite simple graph, with no
 connectivity or degree hypothesis.
 
 ## Main definitions
 
-* `SimpleGraph.iharaZeta G`: the Ihara zeta function `exp (∑ₘ N_m uᵐ / m)` in `ℚ⟦X⟧`.
+* {forward_lean}`SimpleGraph.iharaZeta G`: the Ihara zeta function
+  $`\exp\left(\sum_m N_m u^m / m\right)` in $`\mathbb{Q}[[X]]`.
 
 ## Main results
 
-* `SimpleGraph.logOf_iharaZeta`: the logarithm of `ζ` is the walk-count series `∑ₘ N_m uᵐ / m`;
-  together with `SimpleGraph.constantCoeff_iharaZeta` this determines `ζ` (`PowerSeries.logOf_inj`).
-* `SimpleGraph.iharaZeta_eq_one_iff_closedNonBacktrackingCount_eq_zero`: the formal series is one
-  exactly when all positive-length counts vanish.
-* `SimpleGraph.iharaZeta_mul_charpolyRev`: **the determinant formula** `ζ(u) det (1 - u B) = 1`.
-* `SimpleGraph.iharaZeta_eq_inv_charpolyRev`: `ζ(u) = det (1 - u B)⁻¹`.
-* `SimpleGraph.iharaZeta_eq_map_invOfUnit`: `ζ` is the image in `ℚ⟦X⟧` of the inverse in `ℤ⟦X⟧`
-  of the integer polynomial `det (1 - u B)`, so its coefficients are integers.
+* {forward}`SimpleGraph.logOf_iharaZeta`: the logarithm of $`\zeta` is the walk-count series
+  $`\sum_m N_m u^m / m`; together with {forward}`SimpleGraph.constantCoeff_iharaZeta` this
+  determines $`\zeta` ({name}`PowerSeries.logOf_inj`).
+* {forward}`SimpleGraph.iharaZeta_eq_one_iff_closedNonBacktrackingCount_eq_zero`: the formal series
+  is one exactly when all positive-length counts vanish.
+* {forward}`SimpleGraph.iharaZeta_mul_charpolyRev`: *the determinant formula*
+  $`\zeta(u) \det(1 - u B) = 1`.
+* {forward}`SimpleGraph.iharaZeta_eq_inv_charpolyRev`: $`\zeta(u) = \det (1 - u B)^{-1}`.
+* {forward}`SimpleGraph.iharaZeta_eq_map_invOfUnit`: $`\zeta` is the image in $`\mathbb{Q}[[X]]` of
+  the inverse in $`\mathbb{Z}[[X]]` of the integer polynomial $`\det(1 - u(B))`, so its coefficients
+  are integers.
 
 ## References
 
-* Y. Ihara, *On discrete subgroups of the two by two projective linear group over p-adic fields*,
+* Y. Ihara, _On discrete subgroups of the two by two projective linear group over p-adic fields_,
   J. Math. Soc. Japan 18 (1966), 219–235.
-* K. Hashimoto, *Zeta functions of finite graphs and representations of p-adic groups*, in
+* K. Hashimoto, _Zeta functions of finite graphs and representations of p-adic groups_, in
   Automorphic Forms and Geometry of Arithmetic Varieties, Adv. Stud. Pure Math. 15 (1989), 211–280.
-* A. Terras, *Zeta Functions of Graphs: A Stroll through the Garden*, Cambridge Studies in Advanced
+* A. Terras, _Zeta Functions of Graphs: A Stroll through the Garden_, Cambridge Studies in Advanced
   Mathematics 128, Cambridge University Press, 2011: the zeta function as the exponential of the
-  walk-count series, and its determinant formula `ζ(u) = det (1 - u W₁)⁻¹` for the edge adjacency
-  matrix `W₁`.
+  walk-count series, and its determinant formula $`\zeta(u) = \det (1 - u W_1)^{-1}` for the edge
+  adjacency matrix $`W_1`.
 -/
 
 public section
@@ -69,10 +77,11 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- The *Ihara zeta function* `ζ(u) = exp (∑ₘ N_m uᵐ / m)` of a simple graph, a power series with
-rational coefficients. Here `N_m` is the number of closed non-backtracking walks of length `m`,
-each counted with its starting vertex (`SimpleGraph.closedNonBacktrackingCount`); the term of
-degree `0` of the exponent is `N₀ / 0 = 0`. -/
+/-- The _Ihara zeta function_ $`\zeta(u) = \exp\left(\sum_m N_m u^m / m\right)` of a simple graph, a
+power series with rational coefficients. Here $`N_m` is the number of closed non-backtracking walks
+of length $`m`, each counted with its starting vertex
+({name}`SimpleGraph.closedNonBacktrackingCount`); the term of degree $`0` of the exponent is
+$`N_0 / 0 = 0`. -/
 noncomputable def iharaZeta : ℚ⟦X⟧ :=
   (exp ℚ).subst (PowerSeries.mk fun m ↦ (G.closedNonBacktrackingCount m : ℚ) / m)
 
@@ -81,12 +90,12 @@ theorem iharaZeta_def :
       (exp ℚ).subst (PowerSeries.mk fun m ↦ (G.closedNonBacktrackingCount m : ℚ) / m) :=
   (rfl)
 
-/-- The Ihara zeta function has constant coefficient `1`. -/
+/-- The Ihara zeta function has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_iharaZeta : constantCoeff G.iharaZeta = 1 :=
   constantCoeff_subst_exp (by simp)
 
-/-- The logarithm of the Ihara zeta function is the walk-count series `∑ₘ N_m uᵐ / m`. -/
+/-- The logarithm of the Ihara zeta function is the walk-count series $`\sum_m N_m u^m / m`. -/
 @[simp]
 theorem logOf_iharaZeta :
     logOf G.iharaZeta = PowerSeries.mk fun m ↦ (G.closedNonBacktrackingCount m : ℚ) / m :=
@@ -108,8 +117,9 @@ theorem iharaZeta_eq_one_iff_closedNonBacktrackingCount_eq_zero :
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 
-/-- By the trace formula, the walk-count series `∑ₘ N_m uᵐ / m` is the series
-`∑ₘ tr (Bᵐ) uᵐ / m` of the Hashimoto matrix `B`; both vanish in degree `0`. -/
+/-- By the trace formula, the walk-count series $`\sum_m N_m u^m / m` is the series
+$`\sum_m \operatorname{tr}(B^m) u^m / m` of the Hashimoto matrix $`B`; both vanish in degree $`0`.
+-/
 private theorem mk_closedNonBacktrackingCount_div_eq :
     (PowerSeries.mk fun m ↦ (G.closedNonBacktrackingCount m : ℚ) / m) =
       PowerSeries.mk fun m ↦ (m : ℚ)⁻¹ • (G.hashimotoMatrix ℚ ^ m).trace := by
@@ -118,23 +128,23 @@ private theorem mk_closedNonBacktrackingCount_div_eq :
   · simp
   · rw [coeff_mk, coeff_mk, trace_hashimotoMatrix_pow hm, smul_eq_mul, div_eq_inv_mul]
 
-/-- **The determinant formula** for the Ihara zeta function: `ζ(u) det (1 - u B) = 1` in `ℚ⟦u⟧`,
-where `B` is the Hashimoto matrix of the graph. -/
+/-- *The determinant formula* for the Ihara zeta function: $`\zeta(u) \det(1 - u B) = 1` in
+$`\mathbb{Q}[[u]]`, where $`B` is the Hashimoto matrix of the graph. -/
 theorem iharaZeta_mul_charpolyRev :
     G.iharaZeta * ((G.hashimotoMatrix ℚ).charpolyRev : ℚ⟦X⟧) = 1 := by
   rw [iharaZeta_def, mk_closedNonBacktrackingCount_div_eq]
   exact subst_exp_mul_charpolyRev _
 
-/-- The Ihara zeta function is the reciprocal `ζ(u) = det (1 - u B)⁻¹` of the polynomial
-`det (1 - u B)`, where `B` is the Hashimoto matrix of the graph. -/
+/-- The Ihara zeta function is the reciprocal $`\zeta(u) = \det (1 - u B)^{-1}` of the polynomial
+$`\det(1 - u(B))`, where $`B` is the Hashimoto matrix of the graph. -/
 theorem iharaZeta_eq_inv_charpolyRev :
     G.iharaZeta = ((G.hashimotoMatrix ℚ).charpolyRev : ℚ⟦X⟧)⁻¹ :=
   (eq_inv_iff_mul_eq_one (by rw [constantCoeff_coe_charpolyRev]; exact one_ne_zero)).2
     G.iharaZeta_mul_charpolyRev
 
-/-- The Ihara zeta function has integer coefficients: it is the image in `ℚ⟦u⟧` of the inverse in
-`ℤ⟦u⟧` of `det (1 - u B)`, an integer polynomial with constant term `1`, where `B` is the
-Hashimoto matrix of the graph. -/
+/-- The Ihara zeta function has integer coefficients: it is the image in $`\mathbb{Q}[[u]]` of the
+inverse in $`\mathbb{Z}[[u]]` of $`\det(1 - u(B))`, an integer polynomial with constant term $`1`,
+where $`B` is the Hashimoto matrix of the graph. -/
 theorem iharaZeta_eq_map_invOfUnit :
     G.iharaZeta = map (Int.castRingHom ℚ)
       (invOfUnit ((G.hashimotoMatrix ℤ).charpolyRev : ℤ⟦X⟧) 1) := by

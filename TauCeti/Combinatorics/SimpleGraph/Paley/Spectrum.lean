@@ -9,36 +9,41 @@ public import TauCeti.Combinatorics.SimpleGraph.Paley.Basic
 public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Multiplicity
 import TauCeti.FieldTheory.Finite.Card
 import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of the Paley graph
 
-For a finite field `F` with `q ≡ 1 (mod 4)` elements, the Paley graph is strongly regular with
-parameters `(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)` (`TauCeti.paleyGraph_isSRGWith`). These are
-conference parameters: `ℓ - μ = -1` and `k - μ = (q - 1)/4`, so the discriminant of the
-strongly regular quadratic is `1 + (q - 1) = q`, and the two eigenvalues other than the degree
-are `(√q - 1)/2` and `-(√q + 1)/2`. The multiplicity formula for strongly regular graphs gives
-each of them multiplicity `(q - 1)/2`. Reading this off the sorted adjacency spectrum
-`SimpleGraph.adjEigenvalues`, which lists the eigenvalues in nonincreasing order with
+For a finite field $`F` with $`q \equiv 1 (\operatorname{mod}(4))` elements, the Paley graph is
+strongly regular with parameters $`(q, (q - 1)/2, (q - 5)/4, (q - 1)/4)`
+({name}`TauCeti.paleyGraph_isSRGWith`). These are conference parameters: $`\mathcal{l} - \mu = -1`
+and $`k - \mu = (q - 1)/4`, so the discriminant of the strongly regular quadratic is
+$`1 + (q - 1) = q`, and the two eigenvalues other than the degree are $`(\sqrt{q} - 1)/2` and
+$`-(\sqrt{q} + 1)/2`. The multiplicity formula for strongly regular graphs gives each of them
+multiplicity $`(q - 1)/2`. Reading this off the sorted adjacency spectrum
+{name}`SimpleGraph.adjEigenvalues`, which lists the eigenvalues in nonincreasing order with
 multiplicity, determines every entry.
 
-The smallest eigenvalue `-(√q + 1)/2` and the bound `(√q + 1)/2` on the absolute values of the
-eigenvalues after the first are the inputs of Hoffman's ratio bound and of the expander mixing
-lemma for Paley graphs.
+The smallest eigenvalue $`-(\sqrt{q} + 1)/2` and the bound $`(\sqrt{q} + 1)/2` on the absolute
+values of the eigenvalues after the first are the inputs of Hoffman's ratio bound and of the
+expander mixing lemma for Paley graphs.
 
 ## Main results
 
-* `TauCeti.adjEigenvalues_paleyGraph`: for `q ≡ 1 (mod 4)`, the sorted adjacency eigenvalues of
-  the Paley graph are `(q - 1)/2` at index `0`, `(√q - 1)/2` at the indices `1, …, (q - 1)/2`
-  and `-(√q + 1)/2` at the remaining `(q - 1)/2` indices.
-* `TauCeti.smallestEigenvalue_paleyGraph`: for `q ≡ 1 (mod 4)`, the smallest adjacency
-  eigenvalue of the Paley graph is `-(√q + 1)/2`.
-* `TauCeti.nontrivialSpectralRadius_paleyGraph`: for `q ≡ 1 (mod 4)`, the nontrivial spectral
-  radius of the Paley graph is `(√q + 1)/2`.
+* {forward}`TauCeti.adjEigenvalues_paleyGraph`: for $`q \equiv 1 (\operatorname{mod}(4))`, the
+  sorted adjacency eigenvalues of the Paley graph are $`(q - 1)/2` at index $`0`,
+  $`(\sqrt{q} - 1)/2` at the indices $`1, \ldots, (q - 1)/2` and $`-(\sqrt{q} + 1)/2` at the
+  remaining $`(q - 1)/2` indices.
+* {forward}`TauCeti.smallestEigenvalue_paleyGraph`: for $`q \equiv 1 (\operatorname{mod}(4))`, the
+  smallest adjacency eigenvalue of the Paley graph is $`-(\sqrt{q} + 1)/2`.
+* {forward}`TauCeti.nontrivialSpectralRadius_paleyGraph`: for $`q \equiv 1 (\operatorname{mod}(4))`,
+  the nontrivial spectral radius of the Paley graph is $`(\sqrt{q} + 1)/2`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Proposition 9.1.1, p. 114.
 -/
 
@@ -53,9 +58,10 @@ variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 -- Used in the proofs, after the given `Fintype` instance is replaced by this one.
 attribute [local instance] Fintype.ofFinite
 
-/-- **The spectrum of the Paley graph.** For a finite field with `q ≡ 1 (mod 4)` elements, the
-sorted adjacency eigenvalues of the Paley graph are `(q - 1)/2` at index `0`, `(√q - 1)/2` at
-the indices `1, …, (q - 1)/2` and `-(√q + 1)/2` at the remaining `(q - 1)/2` indices. -/
+/-- *The spectrum of the Paley graph.* For a finite field with $`q \equiv 1 (\operatorname{mod}(4))`
+elements, the sorted adjacency eigenvalues of the Paley graph are $`(q - 1)/2` at index $`0`,
+$`(\sqrt{q} - 1)/2` at the indices $`1, \ldots, (q - 1)/2` and $`-(\sqrt{q} + 1)/2` at the remaining
+$`(q - 1)/2` indices. -/
 theorem adjEigenvalues_paleyGraph (hF : Nat.card F % 4 = 1) (i : Fin (Fintype.card F)) :
     (paleyGraph F).adjEigenvalues i =
       if (i : ℕ) = 0 then ((Nat.card F : ℝ) - 1) / 2
@@ -106,8 +112,8 @@ theorem adjEigenvalues_paleyGraph (hF : Nat.card F % 4 = 1) (i : Fin (Fintype.ca
     ring
   rw [h.adjEigenvalues_eq (by omega) htop i, hf, hr, hs, hk]
 
-/-- For a finite field with `q ≡ 1 (mod 4)` elements, the smallest adjacency eigenvalue of the
-Paley graph is `-(√q + 1)/2`. -/
+/-- For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements, the smallest adjacency
+eigenvalue of the Paley graph is $`-(\sqrt{q} + 1)/2`. -/
 theorem smallestEigenvalue_paleyGraph (hF : Nat.card F % 4 = 1) :
     (paleyGraph F).smallestEigenvalue = -(√(Nat.card F) + 1) / 2 := by
   have hq1 : 1 < Nat.card F := Finite.one_lt_card
@@ -115,8 +121,9 @@ theorem smallestEigenvalue_paleyGraph (hF : Nat.card F % 4 = 1) :
   rw [smallestEigenvalue_def, adjEigenvalues_paleyGraph hF, Fin.val_mk, hcard,
     ite_eq_right (by omega), ite_eq_right (by omega)]
 
-/-- For a finite field with `q ≡ 1 (mod 4)` elements, the nontrivial spectral radius of the Paley
-graph, the largest absolute value of an adjacency eigenvalue after the first, is `(√q + 1)/2`. -/
+/-- For a finite field with $`q \equiv 1 (\operatorname{mod}(4))` elements, the nontrivial spectral
+radius of the Paley graph, the largest absolute value of an adjacency eigenvalue after the first, is
+$`(\sqrt{q} + 1)/2`. -/
 theorem nontrivialSpectralRadius_paleyGraph (hF : Nat.card F % 4 = 1) :
     (paleyGraph F).nontrivialSpectralRadius = (√(Nat.card F) + 1) / 2 := by
   have hs : 0 ≤ √(Nat.card F : ℝ) := Real.sqrt_nonneg _

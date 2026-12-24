@@ -12,18 +12,24 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import TauCeti.Data.Fin.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex and edge counts of trace words
 
 A trace word is a cyclic sequence of vertices. Its edges are unordered pairs of consecutive
 vertices, including loops. Words with no singleton nonloop edge are the ones left in the expected
-trace expansion of a Hermitian random matrix whose off-diagonal entries are independent and
-centred (even when diagonal entries are uncentred). Such a word of length `k` visits at most
-`k / 2 + 1` vertices (`card_image_le_div_two_add_one_of_no_singleton_nonloop_edge`). At length
-`2 * m`, attaining `m + 1` vertices forces every step to be a nonloop and every unordered edge to
-be traversed exactly twice (`ne_and_no_singleton_edge_of_no_singleton_nonloop_edge_of_card_image_eq`
-and `ne_and_card_edge_fiber_eq_two_of_no_singleton_nonloop_edge_of_card_image_eq`).
+trace expansion of a Hermitian random matrix whose off-diagonal entries are independent and centred
+(even when diagonal entries are uncentred). Such a word of length $`k` visits at most $`k / 2 + 1`
+vertices
+({forward (full := TauCeti.card_image_le_div_two_add_one_of_no_singleton_nonloop_edge)}`card_image_le_div_two_add_one_of_no_singleton_nonloop_edge`).
+At length $`2 \cdot m`, attaining $`m + 1` vertices forces every step to be a nonloop and every
+unordered edge to be traversed exactly twice
+({forward (full := TauCeti.ne_and_no_singleton_edge_of_no_singleton_nonloop_edge_of_card_image_eq)}`ne_and_no_singleton_edge_of_no_singleton_nonloop_edge_of_card_image_eq`
+and
+{forward (full := TauCeti.ne_and_card_edge_fiber_eq_two_of_no_singleton_nonloop_edge_of_card_image_eq)}`ne_and_card_edge_fiber_eq_two_of_no_singleton_nonloop_edge_of_card_image_eq`).
 
 The underlying counting estimate is valid for arbitrary paths: the number of visited vertices
 is at most one plus the number of distinct nonloop edges. It does not require a graph structure,
@@ -34,7 +40,7 @@ edge an even number of times.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, the counting argument for the moment method.
 -/
 
@@ -46,7 +52,7 @@ namespace TauCeti
 
 variable {α : Type*} [DecidableEq α]
 
-/-- A path with `n` steps visits at most one more vertex than its number of distinct nonloop
+/-- A path with {lean}`n` steps visits at most one more vertex than its number of distinct nonloop
 edges. The path may repeat vertices and may have loops. -/
 theorem card_image_range_le_card_nonloop_edges_add_one (w : ℕ → α) (n : ℕ) :
     #((range (n + 1)).image w) ≤
@@ -109,9 +115,10 @@ theorem card_image_le_card_cyclic_edges_add_one {k : ℕ} (w : Fin k → α) :
   (card_image_le_card_nonloop_cyclic_edges_add_one w).trans
     (Nat.add_le_add_right (card_le_card (image_subset_image (filter_subset _ _))) 1)
 
-/-- When an `n`-step path attains the tree bound (visiting one more vertex than its number of
-distinct nonloop edges), any nonloop unordered pair `e₀` induces a vertex labeling `c : α → ℕ`
-whose parity changes exclusively across steps with unordered edge `e₀`. -/
+/-- When an {lean}`n`-step path attains the tree bound (visiting one more vertex than its number of
+distinct nonloop edges), any nonloop unordered pair {lean}`e₀` induces a vertex labeling
+$`c : \alpha \to \mathbb{N}` whose parity changes exclusively across steps with unordered edge
+{lean}`e₀`. -/
 theorem exists_mod_two_color_of_card_image_eq (w : ℕ → α) (n : ℕ) (e₀ : Sym2 α)
     (he₀ : ¬ e₀.IsDiag)
     (hv : #((range (n + 1)).image w) =
@@ -167,8 +174,9 @@ theorem exists_mod_two_color_of_card_image_eq (w : ℕ → α) (n : ℕ) (e₀ :
       · simp only [Function.update_of_ne (hnot_pre le_rfl), Function.update_self]
         split_ifs <;> omega
 
-/-- If a vertex labeling `c` changes parity across steps of a cyclic word `w` exclusively on
-unordered edge `e₀`, then `w` traverses `e₀` an even number of times. -/
+/-- If a vertex labeling {lean}`c` changes parity across steps of a cyclic word {lean}`w`
+exclusively on unordered edge {lean}`e₀`, then {lean}`w` traverses {lean}`e₀` an even number of
+times. -/
 theorem card_filter_cyclic_edge_mod_two_eq_zero {k : ℕ} (w : Fin k → α) (c : α → ℕ)
     (e₀ : Sym2 α)
     (hc : ∀ i, (c (w i) + c (w (finRotate k i))) % 2 =
@@ -200,7 +208,7 @@ private theorem two_le_card_nonloop_cyclic_edge_fiber {k : ℕ} (w : Fin k → �
     ⟨j, hji, mem_filter.mpr ⟨mem_univ j, fun hloop =>
       (mem_filter.mp hi).2 (Sym2.mk_isDiag_iff.mp (hj ▸ Sym2.mk_isDiag_iff.mpr hloop))⟩, hj⟩
 
-/-- A cyclic word of length `k` with no singleton nonloop edge visits at most `k / 2 + 1`
+/-- A cyclic word of length {lean}`k` with no singleton nonloop edge visits at most $`k / 2 + 1`
 vertices, even when loop edges occur once. -/
 theorem card_image_le_div_two_add_one_of_no_singleton_nonloop_edge {k : ℕ} (w : Fin k → α)
     (h : ∀ i, w i ≠ w (finRotate k i) →
@@ -214,8 +222,8 @@ theorem card_image_le_div_two_add_one_of_no_singleton_nonloop_edge {k : ℕ} (w 
   have hvertices := card_image_le_card_nonloop_cyclic_edges_add_one w
   omega
 
-/-- Attaining `m + 1` visited vertices in a word of length `2 * m` with no singleton nonloop edge
-forces every step to be a nonloop, so no unordered edge of any kind is a singleton. -/
+/-- Attaining $`m + 1` visited vertices in a word of length $`2 \cdot m` with no singleton nonloop
+edge forces every step to be a nonloop, so no unordered edge of any kind is a singleton. -/
 theorem ne_and_no_singleton_edge_of_no_singleton_nonloop_edge_of_card_image_eq {m : ℕ}
     (w : Fin (2 * m) → α)
     (h : ∀ i, w i ≠ w (finRotate (2 * m) i) →
@@ -240,7 +248,7 @@ theorem ne_and_no_singleton_edge_of_no_singleton_nonloop_edge_of_card_image_eq {
     exact (mem_filter.mp hi).2
   exact ⟨hnoloop, fun i => h i (hnoloop i)⟩
 
-/-- In a word of length `2 * m` with no singleton nonloop edge and `m + 1` visited vertices,
+/-- In a word of length $`2 \cdot m` with no singleton nonloop edge and $`m + 1` visited vertices,
 there are no loops and every unordered edge is traversed exactly twice. These are necessary
 conditions for a word to contribute at leading order in the moment method. -/
 theorem ne_and_card_edge_fiber_eq_two_of_no_singleton_nonloop_edge_of_card_image_eq {m : ℕ}

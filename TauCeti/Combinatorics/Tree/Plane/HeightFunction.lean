@@ -10,61 +10,67 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.List.GetD
 import Mathlib.Data.List.TakeWhile
 import TauCeti.Data.List.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height function of plane trees and forests
 
 The height function of a plane tree lists the depths of its vertices in depth-first order; that
-of a plane forest lists those of its trees one after another, so that each root has depth `0`.
+of a plane forest lists those of its trees one after another, so that each root has depth $`0`.
 This file defines
 
-* `TauCeti.PlaneTree.heights` and `TauCeti.PlaneForest.heights`, these lists of depths;
-* `List.IsForestHeights`, the admissible height lists, and `List.toPlaneForestOfHeights`,
-  their decoder to unlabelled plane forests.
+* {forward}`TauCeti.PlaneTree.heights` and {forward}`TauCeti.PlaneForest.heights`, these lists of
+  depths;
+* {forward}`List.IsForestHeights`, the admissible height lists, and
+  {forward}`List.toPlaneForestOfHeights`, their decoder to unlabelled plane forests.
 
-They are the depths of the Ulam–Harris addresses `TauCeti.PlaneTree.vertices`
-(`TauCeti.PlaneTree.heights_eq_map_length_vertices`), so the height of a tree is the largest
-term of its height function (`TauCeti.PlaneTree.foldr_max_heights`) and the generation sizes
-count its terms (`TauCeti.PlaneTree.count_heights`).
+They are the depths of the Ulam–Harris addresses {name}`TauCeti.PlaneTree.vertices`
+({forward}`TauCeti.PlaneTree.heights_eq_map_length_vertices`), so the height of a tree is the
+largest term of its height function ({forward}`TauCeti.PlaneTree.foldr_max_heights`) and the
+generation sizes count its terms ({forward}`TauCeti.PlaneTree.count_heights`).
 
-The main results express the height function through the Łukasiewicz path `W` of the
-depth-first word of numbers of children (Le Gall, Proposition 1.2): for `n` below the number of
-vertices, `H_n` is the number of indices `j < n` with `W_j = min_{j ≤ l ≤ n} W_l`. This is
-`TauCeti.PlaneForest.heights_getD_eq` for forests and `TauCeti.PlaneTree.heights_getD_eq` for
-trees. Through it, the height function of a forest of independent Bienaymé–Galton–Watson trees is
-a functional of a random walk, the form in which its scaling limits are studied.
+The main results express the height function through the Łukasiewicz path $`W` of the depth-first
+word of numbers of children (Le Gall, Proposition 1.2): for $`n` below the number of vertices,
+$`H_n` is the number of indices $`j < n` with $`W_j = \min_{j \le l \le n} W_l`. This is
+{forward}`TauCeti.PlaneForest.heights_getD_eq` for forests and
+{forward}`TauCeti.PlaneTree.heights_getD_eq` for trees. Through it, the height function of a forest
+of independent Bienaymé–Galton–Watson trees is a functional of a random walk, the form in which its
+scaling limits are studied.
 
 Conversely, admissible height lists code unique unlabelled forests
-(`List.isForestHeights_iff_existsUnique`). The zeros separate the trees, and decoding splits
-at each zero. Le Gall states without proof that one tree is determined by its height function
-(p. 249), and that a sequence of trees is determined by its height process, the values between
-the k-th zero and the next forming the height function of the k-th tree (§1.3, p. 254). The
+({forward}`List.isForestHeights_iff_existsUnique`). The zeros separate the trees, and decoding
+splits at each zero. Le Gall states without proof that one tree is determined by its height function
+(p. 249), and that a sequence of trees is determined by its height process, the values between the
+k-th zero and the next forming the height function of the k-th tree (§1.3, p. 254). The
 admissibility criterion, the decoder and the proofs are supplied here. Concatenation is described by
-`List.IsForestHeights.append` and `List.isForestHeights_add_iff`, the counterparts of
-`List.IsForestCode.append` and `List.isForestCode_add_iff`.
+{forward}`List.IsForestHeights.append` and {forward}`List.isForestHeights_add_iff`, the counterparts
+of {name}`List.IsForestCode.append` and {name}`List.isForestCode_add_iff`.
 
 ## Implementation notes
 
-The forest formula is proved by induction on `n`, removing the first root. For a forest whose
-first tree is `node a ts`, the word is `ts.length` followed by the word of `ts ++ f`, and the
-height function at `n + 1` is that of `ts ++ f` at `n`, raised by one exactly when `n` falls in
-`ts`. On the path side, an index `j + 1` is counted for the word exactly when `j` is counted for
-`ts ++ f`, and the index `0` is counted exactly when the path of `ts ++ f` stays above
-`-ts.length` up to time `n`, that is, when `n` falls in `ts`.
+The forest formula is proved by induction on $`n`, removing the first root. For a forest whose first
+tree is $`\operatorname{node}(a, ts)`, the word is $`\operatorname{length}(ts)` followed by the word
+of $`ts \mathbin{++} f`, and the height function at $`n + 1` is that of $`ts \mathbin{++} f` at
+$`n`, raised by one exactly when $`n` falls in $`ts`. On the path side, an index $`j + 1` is counted
+for the word exactly when $`j` is counted for $`ts \mathbin{++} f`, and the index $`0` is counted
+exactly when the path of $`ts \mathbin{++} f` stays above $`-\operatorname{length}(ts)` up to time
+$`n`, that is, when $`n` falls in $`ts`.
 
-The decoder is well-founded recursion on list length. For `h :: t`, it lowers and decodes the
-nonzero prefix of `t` to obtain the first tree's children, and decodes the suffix from the next
+The decoder is well-founded recursion on list length. For $`h :: t`, it lowers and decodes the
+nonzero prefix of $`t` to obtain the first tree's children, and decodes the suffix from the next
 zero to obtain the other trees. Within the block of a root, the vertices at depth one start the
 subtrees of its children, each running until the next vertex at depth one; thus each vertex hangs
 from the last earlier vertex one level up. Both inverse identities are then inductions on list
-length or on trees and forests. The decoder interface follows `List.toPlaneForest` and
-`TauCeti.PlaneForest.toPlaneForest_degrees` in
-`TauCeti.Combinatorics.Tree.Plane.Lukasiewicz`; the
+length or on trees and forests. The decoder interface follows {name}`List.toPlaneForest` and
+{name}`TauCeti.PlaneForest.toPlaneForest_degrees` in
+{module}`TauCeti.Combinatorics.Tree.Plane.Lukasiewicz`; the
 inverse arguments here instead split at zeros.
 
 ## References
 
-* J.-F. Le Gall, *Random trees and applications*, Probab. Surveys 2 (2005), 245–311,
+* J.-F. Le Gall, _Random trees and applications_, Probab. Surveys 2 (2005), 245–311,
   arXiv:math/0511515, §1.1, the characterization of one tree by its height function on p. 249,
   Proposition 1.2 on p. 250, and §1.3, the characterization of a sequence of trees by its height
   process on p. 254.
@@ -80,11 +86,11 @@ variable {α : Type*}
 
 mutual
 /-- The height function of a plane tree: the depths of its vertices in depth-first order, the
-root at depth `0` followed by the depths in the subtrees of its children, each raised by one. -/
+root at depth $`0` followed by the depths in the subtrees of its children, each raised by one. -/
 def PlaneTree.heights : PlaneTree α → List ℕ
   | .node _ ts => 0 :: (PlaneForest.heights ts).map (· + 1)
 /-- The height function of a plane forest: the height functions of its trees, one after another,
-so that each root has depth `0`. -/
+so that each root has depth $`0`. -/
 def PlaneForest.heights : PlaneForest α → List ℕ
   | [] => []
   | t :: ts => t.heights ++ PlaneForest.heights ts
@@ -123,12 +129,12 @@ namespace PlaneTree
 @[simp] theorem heights_leaf (a : α) : (leaf a).heights = [0] := by
   simp [leaf_def]
 
-/-- The height function of a tree starts with the depth `0` of the root. -/
+/-- The height function of a tree starts with the depth $`0` of the root. -/
 @[simp] theorem head?_heights (t : PlaneTree α) : t.heights.head? = some 0 := by
   cases t
   simp
 
-/-- The depths of the addresses of a forest whose trees are numbered from `i` are the terms of
+/-- The depths of the addresses of a forest whose trees are numbered from {lean}`i` are the terms of
 its height function raised by one, provided the height function of each tree lists the depths of
 its addresses. -/
 private theorem map_length_verticesFrom {ts : PlaneForest α}
@@ -151,7 +157,8 @@ theorem heights_eq_map_length_vertices (t : PlaneTree α) :
 @[simp] theorem length_heights (t : PlaneTree α) : t.heights.length = t.size := by
   rw [heights_eq_map_length_vertices, List.length_map, length_vertices]
 
-/-- The number of terms `h` of the height function of a tree is its generation size at `h`. -/
+/-- The number of terms {lean}`h` of the height function of a tree is its generation size at
+{lean}`h`. -/
 theorem count_heights (t : PlaneTree α) (h : ℕ) : t.heights.count h = t.generationSize h := by
   rw [heights_eq_map_length_vertices, List.count_eq_countP, List.countP_map,
     generationSize_eq_countP]
@@ -176,8 +183,9 @@ namespace PlaneForest
   | nil => simp
   | cons t f ih => simp [ih]
 
-/-- Removing the first root: past the root of `node a ts`, the height function of
-`node a ts :: f` is that of `ts ++ f`, raised by one inside the subtrees of the children `ts`. -/
+/-- Removing the first root: past the root of {lean}`PlaneTree.node a ts`, the height function of
+{lean}`PlaneTree.node a ts :: f` is that of {lean}`ts ++ f`, raised by one inside the subtrees of
+the children {lean}`ts`. -/
 private theorem getD_heights_node_cons_succ (a : α) (ts f : PlaneForest α) (n : ℕ) :
     (heights (.node a ts :: f)).getD (n + 1) 0 =
       (heights (ts ++ f)).getD n 0 + if n < size ts then 1 else 0 := by
@@ -185,9 +193,9 @@ private theorem getD_heights_node_cons_succ (a : α) (ts f : PlaneForest α) (n 
     List.getD_cons_succ]
   split_ifs with h <;> simp [List.getD_eq_getElem?_getD, List.getElem?_append, h]
 
-/-- In the word of `ts ++ f`, the Łukasiewicz path stays above `-ts.length` up to time `n`
-exactly when `n` is less than the number of vertices of `ts`: the path first reaches
-`-ts.length` when the trees of `ts` end. -/
+/-- In the word of {lean}`ts ++ f`, the Łukasiewicz path stays above {lean}`-(ts.length : ℤ)` up to
+time {lean}`n` exactly when {lean}`n` is less than the number of vertices of {lean}`ts`: the path
+first reaches {lean}`-(ts.length : ℤ)` when the trees of {lean}`ts` end. -/
 private theorem forall_neg_lt_lukasiewiczPath_degrees_append_iff (ts f : PlaneForest α) (n : ℕ) :
     (∀ l ≤ n, -(ts.length : ℤ) < (degrees (ts ++ f)).lukasiewiczPath l) ↔ n < size ts := by
   have htake : (ts ++ f).take ts.length = ts := List.take_left' rfl
@@ -203,8 +211,8 @@ private theorem forall_neg_lt_lukasiewiczPath_degrees_append_iff (ts f : PlaneFo
 
 end PlaneForest
 
-/-- For the word `k :: w`, the index `j + 1` is at the minimum of the path over `[j + 1, n + 1]`
-exactly when `j` is at the minimum of the path of `w` over `[j, n]`. -/
+/-- For the word $`k :: w`, the index $`j + 1` is at the minimum of the path over $`[j + 1, n + 1]`
+exactly when {lean}`j` is at the minimum of the path of {lean}`w` over $`[j, n]`. -/
 private theorem forall_lukasiewiczPath_cons_succ_le_iff (k : ℕ) (w : List ℕ) (j n : ℕ) :
     (∀ l ∈ Finset.Icc (j + 1) (n + 1),
         (k :: w).lukasiewiczPath (j + 1) ≤ (k :: w).lukasiewiczPath l) ↔
@@ -221,8 +229,8 @@ private theorem forall_lukasiewiczPath_cons_succ_le_iff (k : ℕ) (w : List ℕ)
     simp only [List.lukasiewiczPath_cons_succ]
     omega
 
-/-- For the word `k :: w`, the index `0` is at the minimum of the path over `[0, n + 1]` exactly
-when the path of `w` stays above `-k` up to time `n`. -/
+/-- For the word $`k :: w`, the index $`0` is at the minimum of the path over $`[0, n + 1]` exactly
+when the path of {lean}`w` stays above $`-k` up to time {lean}`n`. -/
 private theorem forall_lukasiewiczPath_cons_zero_le_iff (k : ℕ) (w : List ℕ) (n : ℕ) :
     (∀ l ∈ Finset.Icc 0 (n + 1), (k :: w).lukasiewiczPath 0 ≤ (k :: w).lukasiewiczPath l) ↔
       ∀ l ≤ n, -(k : ℤ) < w.lukasiewiczPath l := by
@@ -239,9 +247,9 @@ private theorem forall_lukasiewiczPath_cons_zero_le_iff (k : ℕ) (w : List ℕ)
       simp only [List.lukasiewiczPath_cons_succ]
       omega
 
-/-- Counting the indices at the minimum of the path of `k :: w` up to time `n + 1`: the indices
-`j + 1` contribute the count for `w` up to time `n`, and the index `0` contributes one exactly
-when the path of `w` stays above `-k` up to time `n`. -/
+/-- Counting the indices at the minimum of the path of $`k :: w` up to time $`n + 1`: the indices
+$`j + 1` contribute the count for {lean}`w` up to time {lean}`n`, and the index $`0` contributes one
+exactly when the path of {lean}`w` stays above $`-k` up to time {lean}`n`. -/
 private theorem card_filter_lukasiewiczPath_cons_succ (k : ℕ) (w : List ℕ) (n : ℕ) :
     {j ∈ Finset.range (n + 1) | ∀ l ∈ Finset.Icc j (n + 1),
         (k :: w).lukasiewiczPath j ≤ (k :: w).lukasiewiczPath l}.card =
@@ -256,11 +264,11 @@ private theorem card_filter_lukasiewiczPath_cons_succ (k : ℕ) (w : List ℕ) (
 
 namespace PlaneForest
 
-/-- **The height function of a forest from its Łukasiewicz path** (Le Gall, Proposition 1.2):
-for `n` less than the number of vertices of `f`, the depth `H_n` of the `n`-th vertex in
-depth-first order is the number of `j < n` at which the path `W` of the word of `f` is at its
-minimum over `[j, n]`. An index `j` in an earlier tree is not counted, since the path at the start
-of the tree of the `n`-th vertex is strictly smaller than at `j`. -/
+/-- *The height function of a forest from its Łukasiewicz path* (Le Gall, Proposition 1.2): for
+{lean}`n` less than the number of vertices of {lean}`f`, the depth $`H_n` of the {lean}`n`-th vertex
+in depth-first order is the number of $`j < n` at which the path $`W` of the word of {lean}`f` is at
+its minimum over $`[j, n]`. An index $`j` in an earlier tree is not counted, since the path at the
+start of the tree of the {lean}`n`-th vertex is strictly smaller than at $`j`. -/
 theorem heights_getD_eq (f : PlaneForest α) {n : ℕ} (hn : n < f.size) :
     (heights f).getD n 0 = {j ∈ Finset.range n | ∀ l ∈ Finset.Icc j n,
       (degrees f).lukasiewiczPath j ≤ (degrees f).lukasiewiczPath l}.card := by
@@ -282,18 +290,18 @@ theorem heights_getD_eq (f : PlaneForest α) {n : ℕ} (hn : n < f.size) :
 
 end PlaneForest
 
-/-- **The height function of a tree from its Łukasiewicz path** (Le Gall, Proposition 1.2): for
-`n < t.size`, the depth `H_n` of the `n`-th vertex in depth-first order is the number of `j < n`
-at which the path `W` of the word of `t` is at its minimum over `[j, n]`. -/
+/-- *The height function of a tree from its Łukasiewicz path* (Le Gall, Proposition 1.2): for
+{lean}`n < t.size`, the depth $`H_n` of the {lean}`n`-th vertex in depth-first order is the number
+of $`j < n` at which the path $`W` of the word of {lean}`t` is at its minimum over $`[j, n]`. -/
 theorem PlaneTree.heights_getD_eq (t : PlaneTree α) {n : ℕ} (hn : n < t.size) :
     t.heights.getD n 0 = {j ∈ Finset.range n | ∀ l ∈ Finset.Icc j n,
       t.degrees.lukasiewiczPath j ≤ t.degrees.lukasiewiczPath l}.card := by
   simpa using PlaneForest.heights_getD_eq [t] (by simpa using hn)
 
-/-! ### Coding by the height function -/
+/-! # Coding by the height function -/
 
-/-- A list is an admissible height function for a forest of `r` trees when it has `r` zeros,
-starts at zero when nonempty, and rises by at most one at each step. -/
+/-- A list is an admissible height function for a forest of {lean}`r` trees when it has {lean}`r`
+zeros, starts at zero when nonempty, and rises by at most one at each step. -/
 def _root_.List.IsForestHeights (H : List ℕ) (r : ℕ) : Prop :=
   H.count 0 = r ∧ H.head?.getD 0 = 0 ∧
     ∀ i : ℕ, i + 1 < H.length → H.getD (i + 1) 0 ≤ H.getD i 0 + 1
@@ -310,7 +318,7 @@ theorem _root_.List.isForestHeights_iff {H : List ℕ} {r : ℕ} :
     ([] : List ℕ).IsForestHeights r ↔ r = 0 := by
   simp [List.isForestHeights_iff, eq_comm]
 
-/-- The step condition in `List.IsForestHeights` is a chain condition. -/
+/-- The step condition in {name}`List.IsForestHeights` is a chain condition. -/
 theorem _root_.List.isForestHeights_iff_isChain {H : List ℕ} {r : ℕ} :
     H.IsForestHeights r ↔ H.count 0 = r ∧ H.head?.getD 0 = 0 ∧
       H.IsChain (fun a b ↦ b ≤ a + 1) := by
@@ -368,12 +376,12 @@ theorem PlaneTree.isForestHeights_heights (t : PlaneTree α) : t.heights.IsFores
 
 namespace PlaneForest
 
-/-- The unlabelled plane forest decoded from a height list by splitting at its zeros. On `h :: t`,
-the first term `h` is taken as a root whatever its value (it is `0` on an admissible list), the
+/-- The unlabelled plane forest decoded from a height list by splitting at its zeros. On $`h :: t`,
+the first term $`h` is taken as a root whatever its value (it is $`0` on an admissible list), the
 heights before the next zero are lowered by one, then decoded, to give its children, and the
-remaining trees are decoded from the rest. It is a left inverse of `PlaneForest.heights`
-(`PlaneForest.toPlaneForestOfHeights_heights`), and a right inverse on admissible lists
-(`List.IsForestHeights.heights_toPlaneForestOfHeights`). -/
+remaining trees are decoded from the rest. It is a left inverse of {name}`PlaneForest.heights`
+({forward}`PlaneForest.toPlaneForestOfHeights_heights`), and a right inverse on admissible lists
+({forward}`List.IsForestHeights.heights_toPlaneForestOfHeights`). -/
 def _root_.List.toPlaneForestOfHeights : List ℕ → PlaneForest Unit
   | [] => []
   | _ :: t => .node () (List.toPlaneForestOfHeights ((t.takeWhile (· ≠ 0)).map (· - 1))) ::
@@ -493,22 +501,23 @@ theorem _root_.List.IsForestHeights.heights_toPlaneForestOfHeights {H : List ℕ
     simp only [decide_not] at huheights hvheights hsucc
     simp [huheights, hvheights, hsucc, List.takeWhile_append_dropWhile]
 
-/-- Decoding an admissible height list for `r` gives a forest of `r` trees. -/
+/-- Decoding an admissible height list for {lean}`r` gives a forest of {lean}`r` trees. -/
 theorem _root_.List.IsForestHeights.length_toPlaneForestOfHeights {H : List ℕ} {r : ℕ}
     (h : H.IsForestHeights r) : H.toPlaneForestOfHeights.length = r :=
   (PlaneForest.count_zero_heights _).symm.trans
     ((congrArg (List.count 0) h.heights_toPlaneForestOfHeights).trans
       (List.isForestHeights_iff.1 h).1)
 
-/-- An admissible height list for `r` followed by one for `s` is admissible for `r + s`. -/
+/-- An admissible height list for {lean}`r` followed by one for {lean}`s` is admissible for
+$`r + s`. -/
 theorem _root_.List.IsForestHeights.append {u v : List ℕ} {r s : ℕ}
     (hu : u.IsForestHeights r) (hv : v.IsForestHeights s) : (u ++ v).IsForestHeights (r + s) := by
   simpa [hu.length_toPlaneForestOfHeights, hv.length_toPlaneForestOfHeights,
     hu.heights_toPlaneForestOfHeights, hv.heights_toPlaneForestOfHeights] using
     PlaneForest.isForestHeights_heights (u.toPlaneForestOfHeights ++ v.toPlaneForestOfHeights)
 
-/-- A height list is admissible for `r + s` exactly when it is an admissible height list for `r`
-followed by an admissible height list for `s`. -/
+/-- A height list is admissible for $`r + s` exactly when it is an admissible height list for
+{lean}`r` followed by an admissible height list for {lean}`s`. -/
 theorem _root_.List.isForestHeights_add_iff {H : List ℕ} {r s : ℕ} :
     H.IsForestHeights (r + s) ↔ ∃ u v, H = u ++ v ∧ u.IsForestHeights r ∧ v.IsForestHeights s := by
   constructor
@@ -529,9 +538,9 @@ theorem _root_.List.isForestHeights_add_iff {H : List ℕ} {r s : ℕ} :
 theorem PlaneForest.heights_injective : Function.Injective (heights : PlaneForest Unit → List ℕ) :=
   Function.LeftInverse.injective toPlaneForestOfHeights_heights
 
-/-- **The coding of plane forests by the height function** (Le Gall, pp. 249 and 254). A list
-is admissible for `r` exactly when it is the height function of a unique unlabelled plane forest of
-`r` trees. -/
+/-- *The coding of plane forests by the height function* (Le Gall, pp. 249 and 254). A list is
+admissible for {lean}`r` exactly when it is the height function of a unique unlabelled plane forest
+of {lean}`r` trees. -/
 theorem _root_.List.isForestHeights_iff_existsUnique {H : List ℕ} {r : ℕ} :
     H.IsForestHeights r ↔
       ∃! f : PlaneForest Unit, f.length = r ∧ PlaneForest.heights f = H := by
@@ -562,7 +571,7 @@ theorem PlaneTree.range_heights :
     obtain ⟨t, rfl⟩ := List.length_eq_one_iff.1 hf
     exact ⟨t, (PlaneForest.heights_singleton t).symm⟩
 
-/-! ### Checks -/
+/-! # Checks -/
 
 section Checks
 

@@ -10,6 +10,8 @@ public import TauCeti.CommutativeAlgebra.MatrixFactorization.DiskFactorization
 public import TauCeti.Algebra.Homology.Curved.Frobenius
 public import TauCeti.CategoryTheory.Exact.FullSubcategory
 
+set_option doc.verso true
+
 /-!
 # Matrix factorizations form a Frobenius exact category
 
@@ -20,22 +22,24 @@ presentation; the disk sum on its parity shift supplies its projective presentat
 The kernels and cokernels stay finite projective because their components are direct summands
 of the disk components.
 
-A morphism factors through a relative projective exactly when it is null-homotopic.
-Thus the stable category is additively and scalar-linearly equivalent to `HMF(S,w)`, here
-`MatrixFactorization.HomotopyCategory`. This is an equivalence of additive categories; no
-compatibility with a prescribed shift or cone triangulation is asserted here.
+A morphism factors through a relative projective exactly when it is null-homotopic. Thus the stable
+category is additively and scalar-linearly equivalent to $`\operatorname{HMF}(S,w)`, here
+{name (full := TauCeti.MatrixFactorization.HomotopyCategory)}`MatrixFactorization.HomotopyCategory`.
+This is an equivalence of additive categories; no compatibility with a prescribed shift or cone
+triangulation is asserted here.
 
 ## References
 
 * I. Frenkel, M. Khovanov, O. Schiffmann, *Homological realization of Nakajima varieties and
-  Weyl group actions*, Compos. Math. **141** (2005), Sections 2–3.
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proc. Steklov Inst. Math. **246** (2004), Sections 1.2 and 3.
+  Weyl group actions*, Compos. Math. *141* (2005), Sections 2–3.
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proc. Steklov Inst. Math. *246* (2004), Sections 1.2 and 3.
 * D. Happel, *Triangulated Categories in the Representation Theory of Finite Dimensional
   Algebras*, Chapter I, Section 2, for the stable triangulation this Frobenius structure supports.
 
 The construction restricts the disk presentations of
-`TauCeti.Algebra.Homology.Curved.Frobenius` and uses `MorphismIdeal.lift` for the comparison.
+{module}`TauCeti.Algebra.Homology.Curved.Frobenius` and uses
+{name (full := TauCeti.MorphismIdeal.lift)}`MorphismIdeal.lift` for the comparison.
 -/
 
 public section
@@ -182,7 +186,7 @@ theorem projectiveStableFunctor_comp_stableToHomotopy :
   rw [stableToHomotopy, Quotient.lift_obj_functor_obj]
 
 /-- On morphisms the comparison takes the stable class to the homotopy class of the same map,
-up to the identification of objects `stableToHomotopy_obj`. -/
+up to the identification of objects {name}`stableToHomotopy_obj`. -/
 theorem stableToHomotopy_map {X Y : MatrixFactorization S w} (f : X ⟶ Y) :
     (stableToHomotopy S w).map ((splitExact S w).projectiveStableFunctor.map f) =
       eqToHom (stableToHomotopy_obj S w X) ≫
@@ -207,7 +211,7 @@ instance : (stableToHomotopy S w).IsEquivalence := by
   rw [MorphismIdeal.kerIdeal_quotientFunctor, splitExact_projectiveStableIdeal_eq]
 
 /-- The stable category of finite-projective matrix factorizations with componentwise split
-conflations is equivalent to their homotopy category `HMF(S,w)`. -/
+conflations is equivalent to their homotopy category $`\operatorname{HMF}(S,w)`. -/
 noncomputable def stableHomotopyEquivalence :
     (splitExact S w).ProjectiveStableCategory ≌ HomotopyCategory (S := S) (w := w) :=
   (stableToHomotopy S w).asEquivalence

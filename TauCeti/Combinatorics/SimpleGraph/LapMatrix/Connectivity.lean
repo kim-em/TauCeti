@@ -8,34 +8,38 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity
 public import TauCeti.Combinatorics.SimpleGraph.LapMatrix.Eigenvalues
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.AlgebraicConnectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic connectivity and the vertex connectivity
 
-Fiedler's bound `a(G) ≤ κ(G)` compares the algebraic connectivity `a(G)`, the second smallest
-Laplacian eigenvalue of a finite simple graph, with its vertex connectivity `κ(G)`, for every
-graph that is not complete. With Whitney's inequality `κ(G) ≤ κ'(G)`
-(`SimpleGraph.vertexConnectivity_le_edgeConnectivity`) and `κ'(G) ≤ δ(G)`
-(`SimpleGraph.edgeConnectivity_le_minDegree`), it places `a(G)` at the bottom of the chain
-`a(G) ≤ κ(G) ≤ κ'(G) ≤ δ(G)` of connectivity invariants.
+Fiedler's bound $`a(G) \le \kappa(G)` compares the algebraic connectivity $`a(G)`, the second
+smallest Laplacian eigenvalue of a finite simple graph, with its vertex connectivity $`\kappa(G)`,
+for every graph that is not complete. With Whitney's inequality $`\kappa(G) \le \kappa'(G)`
+({name}`SimpleGraph.vertexConnectivity_le_edgeConnectivity`) and $`\kappa'(G) \le \delta(G)`
+({name}`SimpleGraph.edgeConnectivity_le_minDegree`), it places $`a(G)` at the bottom of the chain
+$`a(G) \le \kappa(G) \le \kappa'(G) \le \delta(G)` of connectivity invariants.
 
-The proof finds a set `D` of at most `κ(G)` vertices whose deletion leaves a disconnected graph,
-and applies Fiedler's vertex-cut bound `SimpleGraph.algebraicConnectivity_le_card`. If the graph
-has at least `κ(G) + 2` vertices, it is not `(κ(G) + 1)`-vertex-connected, which provides such a
-set. Otherwise `κ(G) = n - 1`, and deleting all vertices but two nonadjacent ones, which exist as
-the graph is not complete, leaves two isolated vertices.
+The proof finds a set $`D` of at most $`\kappa(G)` vertices whose deletion leaves a disconnected
+graph, and applies Fiedler's vertex-cut bound {name}`SimpleGraph.algebraicConnectivity_le_card`. If
+the graph has at least $`\kappa(G) + 2` vertices, it is not $`(\kappa(G) + 1)`-vertex-connected,
+which provides such a set. Otherwise $`\kappa(G) = n - 1`, and deleting all vertices but two
+nonadjacent ones, which exist as the graph is not complete, leaves two isolated vertices.
 
-The complete graph `Kₙ` shows that the hypothesis is needed: for `n ≥ 2` its algebraic
-connectivity is `n`, while its vertex connectivity is `n - 1`.
+The complete graph $`K_n` shows that the hypothesis is needed: for $`n \ge 2` its algebraic
+connectivity is $`n`, while its vertex connectivity is $`n - 1`.
 
 ## Main results
 
-* `SimpleGraph.algebraicConnectivity_le_vertexConnectivity`: `a(G) ≤ κ(G)` for `G ≠ ⊤`.
+* {forward}`SimpleGraph.algebraicConnectivity_le_vertexConnectivity`: $`a(G) \le \kappa(G)` for
+  $`G \ne \top`.
 
 ## References
 
-* M. Fiedler, *Algebraic connectivity of graphs*, Czechoslovak Math. J. 23 (1973), 298–305.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* M. Fiedler, _Algebraic connectivity of graphs_, Czechoslovak Math. J. 23 (1973), 298–305.
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press, 2010, Corollary 7.4.6.
 -/
 
@@ -47,7 +51,7 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- **Fiedler's vertex-connectivity bound.** The algebraic connectivity of a graph that is not
+/-- *Fiedler's vertex-connectivity bound.* The algebraic connectivity of a graph that is not
 complete is at most its vertex connectivity. -/
 theorem algebraicConnectivity_le_vertexConnectivity (hG : G ≠ ⊤) :
     G.algebraicConnectivity ≤ G.vertexConnectivity.toNat := by

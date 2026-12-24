@@ -11,43 +11,51 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Combinatorics.SimpleGraph.LapMatrix.MatrixTree
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Derivative
 import TauCeti.LinearAlgebra.Matrix.Charpoly.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Temperley's formula and the eigenvalue form of the matrix-tree theorem
 
-Let `G` be a finite simple graph on `n` vertices with Laplacian `L` and `N` spanning trees. The
-coefficient of `X` in the characteristic polynomial of `L` is `(-1)^(n-1)` times the sum of the
-`n` principal minors of order `n - 1`, each equal to `N` by Kirchhoff's matrix-tree theorem; so
-it is `(-1)^(n-1) n N`, over every commutative ring.
+Let $`G` be a finite simple graph on $`n` vertices with Laplacian $`L` and $`N` spanning trees. The
+coefficient of $`X` in the characteristic polynomial of $`L` is $`(-1)^{n-1}` times the sum of the
+$`n` principal minors of order $`n - 1`, each equal to $`N` by Kirchhoff's matrix-tree theorem; so
+it is $`(-1)^{n-1} n N`, over every commutative ring.
 
 Two consequences follow.
 
-* **Temperley's formula.** For `n ≥ 1` and every scalar `c`, `det (L + c J) = c n² N`, where `J`
-  is the all-ones matrix; in particular `N = det (L + J / n²)` over `ℝ`. Since `L 𝟙 = 0`, adding
-  the rank-one matrix `c J = 𝟙 (c 𝟙)ᵀ` replaces the factor `X` of the characteristic polynomial of
-  `L` by `X - c n`, and the constant coefficient then gives the determinant.
-* **The eigenvalue form.** For `n ≥ 1`, with the Laplacian eigenvalues `ν₁ ≥ ⋯ ≥ νₙ` (at indices
-  `0, …, n - 1` of `SimpleGraph.lapEigenvalues`), `n N = ν₁ ⋯ ν_{n-1}`, the product of the
-  `n - 1` largest ones (the empty product `1` for `n = 1`): the smallest eigenvalue `νₙ` is `0`,
-  so the characteristic polynomial is `X ∏_{i=1}^{n-1} (X - νᵢ)`, whose coefficient of `X` is
-  `(-1)^(n-1) ν₁ ⋯ ν_{n-1}`.
+* *Temperley's formula.* For $`n \ge 1` and every scalar $`c`, $`\det (L + c J) = c n^2 N`, where
+  $`J` is the all-ones matrix; in particular $`N = \det (L + J / n^2)` over $`\mathbb{R}`. Since
+  $`L \mathbb{1} = 0`, adding the rank-one matrix $`c J = 𝟙 (c 𝟙)^T` replaces the factor $`X` of the
+  characteristic polynomial of $`L` by $`X - c n`, and the constant coefficient then gives the
+  determinant.
+* *The eigenvalue form.* For $`n \ge 1`, with the Laplacian eigenvalues
+  $`\nu_1 \ge \cdots \ge \nu_n` (at indices $`0, \ldots, n - 1` of
+  {name}`SimpleGraph.lapEigenvalues`), $`n N = \nu_1 \cdots \nu_{n-1}`, the product of the $`n - 1`
+  largest ones (the empty product $`1` for $`n = 1`): the smallest eigenvalue $`\nu_n` is $`0`, so
+  the characteristic polynomial is $`X \prod_{i=1}^{n-1} (X - \nu_i)`, whose coefficient of $`X` is
+  $`(-1)^{n-1} \nu_1 \cdots \nu_{n-1}`.
 
 ## Main results
 
-* `SimpleGraph.coeff_charpoly_lapMatrix_one`: the coefficient of `X` in `χ_L` is
-  `(-1)^(n-1) n N`.
-* `SimpleGraph.det_lapMatrix_add_smul`: `det (L + c J) = c n² N` on a nonempty vertex type.
-* `SimpleGraph.det_lapMatrix_add_smul_of_one`: Temperley's formula `N = det (L + J / n²)`.
-* `SimpleGraph.charpoly_lapMatrix_eq_X_mul_prod`: `χ_L = X ∏_{i=1}^{n-1} (X - νᵢ)`.
-* `SimpleGraph.card_mul_numSpanningTrees`: `n N = ν₁ ⋯ ν_{n-1}`.
+* {forward}`SimpleGraph.coeff_charpoly_lapMatrix_one`: the coefficient of $`X` in $`\chi_L` is
+  $`(-1)^{n-1} n N`.
+* {forward}`SimpleGraph.det_lapMatrix_add_smul`: $`\det (L + c J) = c n^2 N` on a nonempty vertex
+  type.
+* {forward}`SimpleGraph.det_lapMatrix_add_smul_of_one`: Temperley's formula
+  $`N = \det (L + J / n^2)`.
+* {forward}`SimpleGraph.charpoly_lapMatrix_eq_X_mul_prod`:
+  $`\chi_L = X \prod_{i=1}^{n-1} (X - \nu_i)`.
+* {forward}`SimpleGraph.card_mul_numSpanningTrees`: $`n N = \nu_1 \cdots \nu_{n-1}`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 1.3.4, pp. 5–6.
-* N. Biggs, *Algebraic Graph Theory*, 2nd ed., Cambridge University Press (1993),
+* N. Biggs, _Algebraic Graph Theory_, 2nd ed., Cambridge University Press (1993),
   Proposition 6.4, p. 39.
-* D. Cvetković, P. Rowlinson and S. Simić, *An Introduction to the Theory of Graph Spectra*,
+* D. Cvetković, P. Rowlinson and S. Simić, _An Introduction to the Theory of Graph Spectra_,
   LMS Student Texts 75, Cambridge University Press (2010), Corollary 7.2.3, pp. 190–191.
 -/
 
@@ -59,9 +67,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
-/-- The coefficient of `X` in the characteristic polynomial of the Laplacian is `(-1)^(n-1) n N`,
-for `n` vertices and `N` spanning trees, over every commutative ring: it is `(-1)^(n-1)` times
-the sum of the `n` principal minors of order `n - 1`, each of them `N`. -/
+/-- The coefficient of {name}`X` in the characteristic polynomial of the Laplacian is
+$`(-1)^{n-1} n N`, for $`n` vertices and $`N` spanning trees, over every commutative ring: it is
+$`(-1)^{n-1}` times the sum of the $`n` principal minors of order $`n - 1`, each of them $`N`. -/
 theorem coeff_charpoly_lapMatrix_one (K : Type*) [CommRing K] :
     (G.lapMatrix K).charpoly.coeff 1 =
       (-1) ^ (Fintype.card V - 1) * (Fintype.card V * G.numSpanningTrees) := by
@@ -83,9 +91,9 @@ theorem coeff_charpoly_lapMatrix_one (K : Type*) [CommRing K] :
   rw [h]
   ring
 
-/-- **Temperley's formula, general form.** On a nonempty vertex type with `n` elements, adding
-`c` times the all-ones matrix to the Laplacian gives a matrix of determinant `c n² N`, over every
-commutative ring, where `N` is the number of spanning trees. -/
+/-- *Temperley's formula, general form.* On a nonempty vertex type with $`n` elements, adding
+{lean}`c` times the all-ones matrix to the Laplacian gives a matrix of determinant $`c n^2 N`, over
+every commutative ring, where $`N` is the number of spanning trees. -/
 theorem det_lapMatrix_add_smul (K : Type*) [CommRing K] [Nonempty V] (c : K) :
     (G.lapMatrix K + c • of (fun _ _ : V ↦ (1 : K))).det =
       c * Fintype.card V ^ 2 * G.numSpanningTrees := by
@@ -114,18 +122,20 @@ theorem det_lapMatrix_add_smul (K : Type*) [CommRing K] [Nonempty V] (c : K) :
   push_cast
   linear_combination (c * ((m : K) + 1) ^ 2 * G.numSpanningTrees) * hsq
 
-/-- **Temperley's formula.** On a nonempty vertex type with `n` elements, the number of spanning
-trees is `det (L + J / n²)`, where `J` is the all-ones matrix (Brouwer–Haemers, Proposition
-1.3.4). -/
+/-- *Temperley's formula.* On a nonempty vertex type with $`n` elements, the number of spanning
+trees is $`\det (L + J / n^2)`, where
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` is the all-ones matrix
+(Brouwer–Haemers, Proposition 1.3.4). -/
 theorem det_lapMatrix_add_smul_of_one [Nonempty V] :
     (G.lapMatrix ℝ + (1 / (Fintype.card V : ℝ) ^ 2) • of (fun _ _ : V ↦ (1 : ℝ))).det =
       G.numSpanningTrees := by
   have hn : (Fintype.card V : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
   rw [det_lapMatrix_add_smul, one_div, inv_mul_cancel₀ (pow_ne_zero 2 hn), one_mul]
 
-/-- On a nonempty vertex type with `n` elements, the characteristic polynomial of the real
-Laplacian is `X ∏_{i=1}^{n-1} (X - νᵢ)`, where `ν₁ ≥ ⋯ ≥ νₙ` are the Laplacian eigenvalues
-(`νᵢ` at index `i - 1` of `SimpleGraph.lapEigenvalues`): the smallest one, `νₙ`, is `0`. -/
+/-- On a nonempty vertex type with $`n` elements, the characteristic polynomial of the real
+Laplacian is $`X \prod_{i=1}^{n-1} (X - \nu_i)`, where $`\nu_1 \ge \cdots \ge \nu_n` are the
+Laplacian eigenvalues ($`\nu_i` at index $`i - 1` of {name}`SimpleGraph.lapEigenvalues`): the
+smallest one, $`\nu_n`, is $`0`. -/
 theorem charpoly_lapMatrix_eq_X_mul_prod [Nonempty V] :
     (G.lapMatrix ℝ).charpoly = X * ∏ i : Fin (Fintype.card V - 1),
       (X - C (G.lapEigenvalues ⟨i.val, by have := i.isLt; omega⟩)) := by
@@ -150,9 +160,9 @@ theorem charpoly_lapMatrix_eq_X_mul_prod [Nonempty V] :
   rw [h1, h2, ← Nat.sub_add_cancel hn, prod_range_succ, Nat.add_sub_cancel, hν, map_zero,
     sub_zero, mul_comm]
 
-/-- **The eigenvalue form of the matrix-tree theorem.** On a nonempty vertex type with `n`
-elements, `n` times the number of spanning trees is the product `ν₁ ⋯ ν_{n-1}` of the `n - 1`
-largest Laplacian eigenvalues; for `n = 1` the product is empty (Cvetković–Rowlinson–Simić,
+/-- *The eigenvalue form of the matrix-tree theorem.* On a nonempty vertex type with $`n` elements,
+$`n` times the number of spanning trees is the product $`\nu_1 \cdots \nu_{n-1}` of the $`n - 1`
+largest Laplacian eigenvalues; for $`n = 1` the product is empty (Cvetković–Rowlinson–Simić,
 Corollary 7.2.3). -/
 theorem card_mul_numSpanningTrees [Nonempty V] :
     (Fintype.card V : ℝ) * G.numSpanningTrees =

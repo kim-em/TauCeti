@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Computability.Jump.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low sets
@@ -21,16 +24,16 @@ no assertion about whether arbitrary partial-function degrees have such represen
 
 ## Main results
 
-* `Set.low_iff_jump_turingReducible`: to establish lowness it suffices to reduce the jump
+* {forward}`Set.low_iff_jump_turingReducible`: to establish lowness it suffices to reduce the jump
   to the jump of the empty set; the reverse reduction always holds.
-* `Set.Low.of_turingReducible`: every set Turing reducible to a low set is low.
-* `Set.low_congr`: Turing equivalent sets are low together.
-* `Set.Low.not_jump_empty_turingReducible`: no low set computes the jump of the empty set.
-* `Set.Low.degree_lt_jump_empty`: the degree of a low set is strictly below that jump.
+* {forward}`Set.Low.of_turingReducible`: every set Turing reducible to a low set is low.
+* {forward}`Set.low_congr`: Turing equivalent sets are low together.
+* {forward}`Set.Low.not_jump_empty_turingReducible`: no low set computes the jump of the empty set.
+* {forward}`Set.Low.degree_lt_jump_empty`: the degree of a low set is strictly below that jump.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987,
   Chapters III.2 and VII.1.
 -/
 
@@ -40,7 +43,7 @@ namespace Set
 
 variable {A B : Set ℕ}
 
-/-- A set is **low** when its jump is Turing equivalent to the jump of the empty set. -/
+/-- A set is *low* when its jump is Turing equivalent to the jump of the empty set. -/
 def Low (A : Set ℕ) : Prop :=
   TuringEquivalent A.jump.oracle (∅ : Set ℕ).jump.oracle
 

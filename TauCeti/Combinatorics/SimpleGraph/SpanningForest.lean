@@ -6,54 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.EdgeSide
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning forests and the exchange property
 
-A spanning forest of a simple graph `G` is an acyclic subgraph `F ≤ G` on the same vertices with
-the same reachability relation as `G` (`SimpleGraph.IsSpanningForest`). Disconnected graphs are
-not excluded: a spanning forest is a spanning tree of every connected component, and the spanning
-forests of a connected graph are exactly its spanning trees. These are the objects of which
+A spanning forest of a simple graph $`G` is an acyclic subgraph $`F \le G` on the same vertices with
+the same reachability relation as $`G` ({forward}`SimpleGraph.IsSpanningForest`). Disconnected
+graphs are not excluded: a spanning forest is a spanning tree of every connected component, and the
+spanning forests of a connected graph are exactly its spanning trees. These are the objects of which
 minimum spanning forests are the lightest.
 
-For a spanning forest `F` of `G`, every edge `uv` of `G` has a unique path of `F` between its ends,
-the forest path. Removing an edge `f` of `F` and adding `uv` gives again a spanning forest exactly
-when `f` lies on that path; in the language of fundamental cycles and cuts, exactly when `f` lies
-on the fundamental cycle of `uv`. Two spanning forests can moreover exchange edges symmetrically:
-for an edge `e` of `F'` outside `F` there is an edge `f` of `F` outside `F'` such that both
-`F - f + e` and `F' - e + f` are spanning forests. No finiteness is assumed anywhere except in the
-edge count.
+For a spanning forest $`F` of $`G`, every edge $`uv` of $`G` has a unique path of $`F` between its
+ends, the forest path. Removing an edge $`f` of $`F` and adding $`uv` gives again a spanning forest
+exactly when $`f` lies on that path; in the language of fundamental cycles and cuts, exactly when
+$`f` lies on the fundamental cycle of $`uv`. Two spanning forests can moreover exchange edges
+symmetrically: for an edge $`e` of $`F'` outside $`F` there is an edge $`f` of $`F` outside $`F'`
+such that both $`F - f + e` and $`F' - e + f` are spanning forests. No finiteness is assumed
+anywhere except in the edge count.
 
 ## Main definitions
 
-* `SimpleGraph.IsSpanningForest F G`: `F ≤ G`, `F` is acyclic and `F.Reachable = G.Reachable`.
+* {forward_lean}`SimpleGraph.IsSpanningForest F G`: $`F \le G`, $`F` is acyclic and
+  {forward_lean}`(F : SimpleGraph V).Reachable = (G : SimpleGraph V).Reachable`.
 
 ## Main results
 
-* `SimpleGraph.isSpanningForest_iff_maximal`: the spanning forests of `G` are its maximal acyclic
-  subgraphs.
-* `SimpleGraph.Connected.isSpanningForest_iff_le_and_isTree`: the spanning forests of a connected
-  graph are its spanning trees.
-* `SimpleGraph.IsSpanningForest.ncard_edgeSet_add_card_connectedComponent`: on `n` vertices, a
-  spanning forest of a graph with `c` connected components has `n - c` edges.
-* `SimpleGraph.IsSpanningForest.existsUnique_path`: a spanning forest has exactly one path between
-  any two vertices joined in `G`.
-* `SimpleGraph.isSpanningForest_exchange_iff`: the exchange criterion. For an edge `uv` of `G` with
-  forest path `p` and an edge `f` of `F`, the graph `F - f + uv` is a spanning forest of `G` if and
-  only if `f` lies on `p`.
-* `SimpleGraph.IsSpanningForest.exists_exchange_of_walk`: an edge `uv` of the forest can be
-  exchanged for an edge of any walk of `G` from `u` to `v`.
-* `SimpleGraph.IsSpanningForest.exists_symm_exchange`: the symmetric exchange property.
-* `SimpleGraph.IsSpanningForest.exists_cut_exchange`,
-  `SimpleGraph.IsSpanningForest.exists_cycle_exchange`: an edge of `G` leaving a set `S` of
-  vertices can be exchanged for an edge of the forest leaving `S`, and an edge of the forest on a
-  cycle of `G` can be exchanged for an edge of that cycle outside the forest. These are the
+* {forward}`SimpleGraph.isSpanningForest_iff_maximal`: the spanning forests of $`G` are its maximal
+  acyclic subgraphs.
+* {forward}`SimpleGraph.Connected.isSpanningForest_iff_le_and_isTree`: the spanning forests of a
+  connected graph are its spanning trees.
+* {forward}`SimpleGraph.IsSpanningForest.ncard_edgeSet_add_card_connectedComponent`: on $`n`
+  vertices, a spanning forest of a graph with $`c` connected components has $`n - c` edges.
+* {forward}`SimpleGraph.IsSpanningForest.existsUnique_path`: a spanning forest has exactly one path
+  between any two vertices joined in $`G`.
+* {forward}`SimpleGraph.isSpanningForest_exchange_iff`: the exchange criterion. For an edge $`uv` of
+  $`G` with forest path $`p` and an edge $`f` of $`F`, the graph $`F - f + uv` is a spanning forest
+  of $`G` if and only if $`f` lies on $`p`.
+* {forward}`SimpleGraph.IsSpanningForest.exists_exchange_of_walk`: an edge $`uv` of the forest can
+  be exchanged for an edge of any walk of $`G` from $`u` to $`v`.
+* {forward}`SimpleGraph.IsSpanningForest.exists_symm_exchange`: the symmetric exchange property.
+* {forward}`SimpleGraph.IsSpanningForest.exists_cut_exchange`,
+  {forward}`SimpleGraph.IsSpanningForest.exists_cycle_exchange`: an edge of $`G` leaving a set $`S`
+  of vertices can be exchanged for an edge of the forest leaving $`S`, and an edge of the forest on
+  a cycle of $`G` can be exchanged for an edge of that cycle outside the forest. These are the
   exchanges behind the cut and cycle properties of minimum spanning forests.
 
 ## References
 
-* Reinhard Diestel, *Graph Theory*, sixth edition, Springer, 2025, §1.5 and §1.9.
-* Richard A. Brualdi, *Comments on bases in dependence structures*, Bull. Austral. Math. Soc. 1
+* Reinhard Diestel, _Graph Theory_, sixth edition, Springer, 2025, §1.5 and §1.9.
+* Richard A. Brualdi, _Comments on bases in dependence structures_, Bull. Austral. Math. Soc. 1
   (1969), 161–167, for the symmetric exchange property of bases.
 -/
 
@@ -63,25 +67,25 @@ namespace SimpleGraph
 
 variable {V : Type*} {F F' G H : SimpleGraph V} {u v : V}
 
-/-- `F` is a spanning forest of `G`: an acyclic subgraph of `G` on the same vertices with the same
-reachability relation as `G`, that is, a spanning tree of every connected component of `G`.
-When `G` is connected these are the spanning trees of `G`
-(`SimpleGraph.Connected.isSpanningForest_iff_le_and_isTree`). -/
+/-- {lean}`F` is a spanning forest of {lean}`G`: an acyclic subgraph of {lean}`G` on the same
+vertices with the same reachability relation as {lean}`G`, that is, a spanning tree of every
+connected component of {lean}`G`. When {lean}`G` is connected these are the spanning trees of
+{lean}`G` ({forward}`SimpleGraph.Connected.isSpanningForest_iff_le_and_isTree`). -/
 structure IsSpanningForest (F G : SimpleGraph V) : Prop where
   /-- A spanning forest is a subgraph. -/
   le : F ≤ G
   /-- A spanning forest has no cycle. -/
   isAcyclic : F.IsAcyclic
-  /-- A spanning forest joins exactly the vertices that `G` joins. -/
+  /-- A spanning forest joins exactly the vertices that {lean}`G` joins. -/
   reachable_eq : F.Reachable = G.Reachable
 
-/-- The spanning forests of `G` are its maximal acyclic subgraphs. -/
+/-- The spanning forests of {lean}`G` are its maximal acyclic subgraphs. -/
 theorem isSpanningForest_iff_maximal :
     F.IsSpanningForest G ↔ Maximal (fun K ↦ K ≤ G ∧ K.IsAcyclic) F :=
   ⟨fun hF ↦ (maximal_isAcyclic_iff_reachable_eq hF.le hF.isAcyclic).mpr hF.reachable_eq,
     fun h ↦ ⟨h.prop.1, h.prop.2, G.reachable_eq_of_maximal_isAcyclic F h⟩⟩
 
-/-- Every acyclic subgraph of `G` extends to a spanning forest of `G`. -/
+/-- Every acyclic subgraph of {lean}`G` extends to a spanning forest of {lean}`G`. -/
 theorem IsAcyclic.exists_isSpanningForest_ge (hH : H.IsAcyclic) (hHG : H ≤ G) :
     ∃ F : SimpleGraph V, H ≤ F ∧ F.IsSpanningForest G := by
   obtain ⟨F, hHF, hFG, hF, hreach⟩ := G.exists_isAcyclic_reachable_eq_le_of_le_of_isAcyclic hHG hH
@@ -116,7 +120,8 @@ theorem eq_of_le (hF : F.IsSpanningForest G) (hF' : F'.IsSpanningForest G)
     (h : F' ≤ F) : F' = F :=
   (isSpanningForest_iff_maximal.mp hF').eq_of_le ⟨hF.le, hF.isAcyclic⟩ h
 
-/-- Two vertices are joined in a spanning forest of `G` exactly when they are joined in `G`. -/
+/-- Two vertices are joined in a spanning forest of {lean}`G` exactly when they are joined in
+{lean}`G`. -/
 theorem reachable_iff (hF : F.IsSpanningForest G) : F.Reachable u v ↔ G.Reachable u v := by
   rw [hF.reachable_eq]
 
@@ -124,21 +129,21 @@ theorem reachable_iff (hF : F.IsSpanningForest G) : F.Reachable u v ↔ G.Reacha
 theorem isTree (hF : F.IsSpanningForest G) (hG : G.Connected) : F.IsTree :=
   ((hG.isSpanningForest_iff_le_and_isTree).mp hF).2
 
-/-- **The forest path.** A spanning forest of `G` has exactly one path between two vertices
-joined in `G`, in particular between the ends of every edge of `G`. -/
+/-- *The forest path.* A spanning forest of {lean}`G` has exactly one path between two vertices
+joined in {lean}`G`, in particular between the ends of every edge of {lean}`G`. -/
 theorem existsUnique_path (hF : F.IsSpanningForest G) (h : G.Reachable u v) :
     ∃! p : F.Walk u v, p.IsPath :=
   (hF.reachable_iff.mpr h).elim_path fun p ↦
     ⟨p.val, p.property, fun q hq ↦
       congrArg Subtype.val ((hF.isAcyclic.subsingleton_path u v).elim ⟨q, hq⟩ p)⟩
 
-/-- A spanning forest of `G` has as many connected components as `G`. -/
+/-- A spanning forest of {lean}`G` has as many connected components as {lean}`G`. -/
 theorem card_connectedComponent (hF : F.IsSpanningForest G) :
     Nat.card F.ConnectedComponent = Nat.card G.ConnectedComponent :=
   Nat.card_congr (F.connectedComponentEquivOfReachableEq hF.reachable_eq)
 
-/-- **Edge count of a spanning forest.** On `n` vertices, a spanning forest of a graph with `c`
-connected components has `n - c` edges. -/
+/-- *Edge count of a spanning forest.* On $`n` vertices, a spanning forest of a graph with $`c`
+connected components has $`n - c` edges. -/
 theorem ncard_edgeSet_add_card_connectedComponent [Finite V] (hF : F.IsSpanningForest G) :
     F.edgeSet.ncard + Nat.card G.ConnectedComponent = Nat.card V := by
   rw [← hF.card_connectedComponent]
@@ -146,16 +151,17 @@ theorem ncard_edgeSet_add_card_connectedComponent [Finite V] (hF : F.IsSpanningF
 
 end IsSpanningForest
 
-/-- The edge set after exchanging an edge `f` for the edge between distinct vertices
-`u` and `v`. -/
+/-- The edge set after exchanging an edge {lean}`f` for the edge between distinct vertices
+{lean}`u` and {lean}`v`. -/
 theorem edgeSet_deleteEdges_sup_edge {f : Sym2 V} (huv : u ≠ v) :
     (F.deleteEdges {f} ⊔ edge u v).edgeSet = F.edgeSet \ {f} ∪ {s(u, v)} := by
   rw [edgeSet_sup, edgeSet_deleteEdges, edgeSet_edge_of_ne huv]
 
-/-- **The exchange criterion.** Let `F` be a spanning forest of `G`, let `u`, `v` be adjacent in
-`G` and let `p` be the path of `F` from `u` to `v`. For an edge `f` of `F`, removing `f` from `F`
-and adding the edge `uv` gives a spanning forest of `G` exactly when `f` lies on `p`, that is, on
-the fundamental cycle of `uv`. -/
+/-- *The exchange criterion.* Let {lean}`F` be a spanning forest of {lean}`G`, let {lean}`u`,
+{lean}`v` be adjacent in {lean}`G` and let {lean}`p` be the path of {lean}`F` from {lean}`u` to
+{lean}`v`. For an edge {lean}`f` of {lean}`F`, removing {lean}`f` from {lean}`F` and adding the edge
+$`uv` gives a spanning forest of {lean}`G` exactly when {lean}`f` lies on {lean}`p`, that is, on the
+fundamental cycle of $`uv`. -/
 theorem isSpanningForest_exchange_iff (hF : F.IsSpanningForest G) (huv : G.Adj u v) {f : Sym2 V}
     (hf : f ∈ F.edgeSet) {p : F.Walk u v} (hp : p.IsPath) :
     (F.deleteEdges {f} ⊔ edge u v).IsSpanningForest G ↔ f ∈ p.edges := by
@@ -176,10 +182,10 @@ theorem isSpanningForest_exchange_iff (hF : F.IsSpanningForest G) (huv : G.Adj u
       (hF.isAcyclic.anti (F.deleteEdges_le _)).sup_edge_of_not_reachable hnr, ?_⟩
     rw [p.reachable.reachable_deleteEdges_sup_edge_eq hnr, hF.reachable_eq]
 
-/-- **Exchange along a walk.** Let `F` be a spanning forest of `G`, `uv` an edge of `F` and `q` a
-walk from `u` to `v` in a subgraph `H` of `G`. Then some edge `xy` of `q` has its ends separated in
-`F - uv`, and `uv` can be exchanged for it: the graph `F - uv + xy` is again a spanning forest
-of `G`. -/
+/-- *Exchange along a walk.* Let {lean}`F` be a spanning forest of {lean}`G`, $`uv` an edge of
+{lean}`F` and {lean}`q` a walk from {lean}`u` to {lean}`v` in a subgraph {lean}`H` of {lean}`G`.
+Then some edge $`xy` of {lean}`q` has its ends separated in $`F - uv`, and $`uv` can be exchanged
+for it: the graph $`F - uv + xy` is again a spanning forest of {lean}`G`. -/
 theorem IsSpanningForest.exists_exchange_of_walk (hF : F.IsSpanningForest G)
     (he : s(u, v) ∈ F.edgeSet) (q : H.Walk u v) (hH : H ≤ G) :
     ∃ x y, s(x, y) ∈ q.edges ∧ ¬(F.deleteEdges {s(u, v)}).Reachable x y ∧
@@ -198,9 +204,9 @@ theorem IsSpanningForest.exists_exchange_of_walk (hF : F.IsSpanningForest G)
     (isSpanningForest_exchange_iff hF hG he hp).mpr
       ((hp.mem_edges_iff_not_reachable_deleteEdges hF.isAcyclic).mpr hxy')⟩
 
-/-- **Symmetric exchange.** For spanning forests `F`, `F'` of `G` and an edge `e` of `F'` that is
-not in `F`, there is an edge `f` of `F` that is not in `F'` such that both `F - f + e` and
-`F' - e + f` are spanning forests of `G`. -/
+/-- *Symmetric exchange.* For spanning forests {lean}`F`, {lean}`F'` of {lean}`G` and an edge
+{lean}`e` of {lean}`F'` that is not in {lean}`F`, there is an edge $`f` of {lean}`F` that is not in
+{lean}`F'` such that both $`F - f + e` and $`F' - e + f` are spanning forests of {lean}`G`. -/
 theorem IsSpanningForest.exists_symm_exchange (hF : F.IsSpanningForest G)
     (hF' : F'.IsSpanningForest G) {e : Sym2 V} (he : e ∈ F'.edgeSet) (heF : e ∉ F.edgeSet) :
     ∃ f ∈ F.edgeSet, f ∉ F'.edgeSet ∧
@@ -222,9 +228,9 @@ theorem IsSpanningForest.exists_symm_exchange (hF : F.IsSpanningForest G)
       exact (isSpanningForest_exchange_iff hF (hF'.le huv) hf hp).mpr hfp
     · rwa [← edge]
 
-/-- **Exchange across a cut.** Let `F` be a spanning forest of `G` and `uv` an edge of `G` leaving
-a set `S` of vertices. Then some edge `xy` of `F` leaving `S` can be exchanged for `uv`: the graph
-`F - xy + uv` is again a spanning forest of `G`. -/
+/-- *Exchange across a cut.* Let {lean}`F` be a spanning forest of {lean}`G` and $`uv` an edge of
+{lean}`G` leaving a set {lean}`S` of vertices. Then some edge $`xy` of {lean}`F` leaving {lean}`S`
+can be exchanged for $`uv`: the graph $`F - xy + uv` is again a spanning forest of {lean}`G`. -/
 theorem IsSpanningForest.exists_cut_exchange (hF : F.IsSpanningForest G) (huv : G.Adj u v)
     {S : Set V} (hu : u ∈ S) (hv : v ∉ S) :
     ∃ x y, F.Adj x y ∧ x ∈ S ∧ y ∉ S ∧
@@ -234,9 +240,9 @@ theorem IsSpanningForest.exists_cut_exchange (hF : F.IsSpanningForest G) (huv : 
   exact ⟨x, y, hxy, hx, hy, (isSpanningForest_exchange_iff hF huv ((mem_edgeSet _).mpr hxy) hp).mpr
     (p.edge_mem_edges_of_mem_darts hd)⟩
 
-/-- **Exchange along a cycle.** Let `F` be a spanning forest of `G` and `e` an edge of `F` on a
-cycle `c` of `G`. Then `e` can be exchanged for some edge `xy` of `c` outside `F`: the graph
-`F - e + xy` is again a spanning forest of `G`. -/
+/-- *Exchange along a cycle.* Let {lean}`F` be a spanning forest of {lean}`G` and {lean}`e` an edge
+of {lean}`F` on a cycle {lean}`c` of {lean}`G`. Then {lean}`e` can be exchanged for some edge $`xy`
+of {lean}`c` outside {lean}`F`: the graph $`F - e + xy` is again a spanning forest of {lean}`G`. -/
 theorem IsSpanningForest.exists_cycle_exchange (hF : F.IsSpanningForest G) {a : V}
     {c : G.Walk a a} (hc : c.IsCycle) {e : Sym2 V} (hec : e ∈ c.edges) (heF : e ∈ F.edgeSet) :
     ∃ x y, s(x, y) ∈ c.edges ∧ ¬F.Adj x y ∧

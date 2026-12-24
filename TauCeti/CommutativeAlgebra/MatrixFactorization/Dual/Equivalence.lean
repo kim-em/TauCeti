@@ -14,29 +14,32 @@ import all TauCeti.CommutativeAlgebra.MatrixFactorization.Dual.Basic
 import all TauCeti.CommutativeAlgebra.MatrixFactorization.Dual.Homotopy
 import all TauCeti.Algebra.Homology.Curved.Dual
 
+set_option doc.verso true
+
 /-!
 # Duality is an equivalence of matrix-factorization categories
 
 The signed transpose duality gives an additive equivalence
-`(MatrixFactorization S w)ᵒᵖ ≌ MatrixFactorization S (-w)` over any commutative ring.
-Finite projectivity, rather than freeness or a regularity hypothesis on the ring, is what
-makes evaluation into the double dual invertible.
+$`\operatorname{MatrixFactorization}(S, w)^{\mathrm{op}} \simeq \operatorname{MatrixFactorization}(S, -w)`
+over any commutative ring. Finite projectivity, rather than freeness or a regularity hypothesis on
+the ring, is what makes evaluation into the double dual invertible.
 
-The inverse uses the same crossed transposes, with the potential rewritten from `-(-w)`
-to `w`. Both double-dual comparisons have negative evaluation on the even component and
+The inverse uses the same crossed transposes, with the potential rewritten from $`-(-w)`
+to $`w`. Both double-dual comparisons have negative evaluation on the even component and
 positive evaluation on the odd component. In particular, the equivalence uses the existing
 signed dual functor, not a different convention for the position of the minus sign.
 
-Duality also reflects null-homotopic maps. Consequently the already constructed additive
-functor on homotopy classes is an equivalence `HMF(S,w)ᵒᵖ ≌ HMF(S,-w)`. Its object and
-representative-map formulas remain those of `homotopyDualFunctor`.
+Duality also reflects null-homotopic maps. Consequently the already constructed additive functor on
+homotopy classes is an equivalence
+$`\operatorname{HMF}(S,w)^{\mathrm{op}} \simeq \operatorname{HMF}(S,-w)`. Its object and
+representative-map formulas remain those of {name}`TauCeti.MatrixFactorization.homotopyDualFunctor`.
 
 ## References
 
 * D. Eisenbud, *Homological algebra on a complete intersection, with an application to group
-  representations*, Trans. Amer. Math. Soc. **260** (1980), Section 5.
-* `TauCeti.CommutativeAlgebra.MatrixFactorization.Dual.Basic` supplies the signed transpose
-  construction; `FGModuleCat.dualEvalIso` supplies finite-projective biduality.
+  representations*, Trans. Amer. Math. Soc. *260* (1980), Section 5.
+* {module}`TauCeti.CommutativeAlgebra.MatrixFactorization.Dual.Basic` supplies the signed transpose
+  construction; {name}`FGModuleCat.dualEvalIso` supplies finite-projective biduality.
 -/
 
 public section
@@ -134,7 +137,7 @@ private noncomputable def dualCounitIso :
         FGModuleCat.dualEvalIso_hom_naturality])
 
 /-- Signed transpose duality is an additive equivalence from the opposite category of
-finite-projective factorizations of `w` to factorizations of `-w`. -/
+finite-projective factorizations of {lean}`w` to factorizations of $`-w`. -/
 noncomputable def dualEquivalence :
     (MatrixFactorization S w)ᵒᵖ ≌ MatrixFactorization S (-w) :=
   CategoryTheory.Equivalence.mk dualFunctor inverseDualFunctor dualUnitIso dualCounitIso
@@ -246,7 +249,7 @@ instance : (homotopyDualFunctor (S := S) (w := w)).IsEquivalence := by
   infer_instance
 
 /-- Signed transpose duality on homotopy classes is an additive equivalence between the
-opposite of `HMF(S,w)` and `HMF(S,-w)`. -/
+opposite of $`\operatorname{HMF}(S,w)` and $`\operatorname{HMF}(S,-w)`. -/
 noncomputable def homotopyDualEquivalence :
     (HomotopyCategory (S := S) (w := w))ᵒᵖ ≌ HomotopyCategory (S := S) (w := -w) :=
   (homotopyDualFunctor (S := S) (w := w)).asEquivalence

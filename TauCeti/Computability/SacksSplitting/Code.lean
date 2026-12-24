@@ -8,63 +8,73 @@ module
 public import TauCeti.Computability.SacksSplitting.Low
 public import TauCeti.Computability.Split
 public import Mathlib.Order.Comparable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform c.e. codes for Sacks splitting
 
-Running Sacks's stage machine on the canonical simulation stages `W_{c₀,s}` and `W_{c₁,s}`
-(`Nat.Partrec.Code.domStage`) gives finite approximations `halfStage c₀.domStage c₁.domStage b s`
-whose binary finite-set codes are primitive recursive uniformly in `(c₀, c₁, s, b)`. Unbounded
-search for entry into those stages compiles via `Nat.Partrec.Code.curry` to total primitive
-recursive operators `splitCode b c₀ c₁` on ordinary program codes and `splitIndex b i j` on
-numerical indices.
+Running Sacks's stage machine on the canonical simulation stages $`W_{c_0,s}` and $`W_{c_1,s}`
+({name}`Nat.Partrec.Code.domStage`) gives finite approximations
+`halfStage c₀.domStage c₁.domStage b s` whose binary finite-set codes are primitive recursive
+uniformly in $`(c_0, c_1, s, b)`. Unbounded search for entry into those stages compiles via
+{name}`Nat.Partrec.Code.curry` to total primitive recursive operators
+{forward_lean (ns := TauCeti.SacksSplitting)}`splitCode b c₀ c₁` on ordinary program codes and
+{forward_lean (ns := TauCeti.SacksSplitting)}`splitIndex b i j` on numerical indices.
 
 Unconditional properties are kept separate from those requiring a noncomputable target:
 
-* for **all** codes `c₀` and `c₁`, the domain of `splitCode b c₀ c₁` is
-  `splitHalf c₀.domStage c₁.domStage b`, the two domains are disjoint with union `W_{c₀}` and
-  parity join Turing equivalent to `W_{c₀}`, and `Nat.Partrec.Code.splitProgram` applied to
-  `(splitCode b c₀ c₁, splitCode (!b) c₀ c₁)` computes the `b`-half relative to `W_{c₀}`;
-* when `W_{c₁}` is **noncomputable**, both output domains are low and neither computes `W_{c₁}`,
-  and self-splitting `splitCode b c c` produces Turing incomparable halves;
-* fixing a code `k₀` for `(∅ : Set ℕ).jump`, the primitive recursive pair
-  `(fun c => splitCode false k₀ c, fun c => splitCode true k₀ c)` partitions `(∅ : Set ℕ).jump`
-  for all `c`, with both domains low and at least one Turing incomparable with `W_c` whenever `W_c`
-  is noncomputable and incomplete [S, VII.3.7 and p. 125], without asserting a computable selector
-  between the two halves.
+* for *all* codes $`c_0` and $`c_1`, the domain of
+  {forward_lean (ns := TauCeti.SacksSplitting)}`splitCode b c₀ c₁` is
+  `splitHalf c₀.domStage c₁.domStage b`, the two domains are disjoint with union $`W_{c_0}` and
+  parity join Turing equivalent to $`W_{c_0}`, and {name}`Nat.Partrec.Code.splitProgram` applied to
+  {forward_lean (ns := TauCeti.SacksSplitting)}`(splitCode b c₀ c₁, splitCode (!b) c₀ c₁)` computes
+  the $`b`-half relative to $`W_{c_0}`;
+* when $`W_{c_1}` is *noncomputable*, both output domains are low and neither computes $`W_{c_1}`,
+  and self-splitting {forward_lean (ns := TauCeti.SacksSplitting)}`splitCode b c c` produces Turing
+  incomparable halves;
+* fixing a code $`k_0` for {lean}`(∅ : Set ℕ).jump`, the primitive recursive pair
+  {forward_lean (ns := TauCeti.SacksSplitting)}`(fun c => splitCode false k₀ c, fun c => splitCode true k₀ c)`
+  partitions {lean}`(∅ : Set ℕ).jump` for all $`c`, with both domains low and at least one Turing
+  incomparable with $`W_c` whenever $`W_c` is noncomputable and incomplete \[S, VII.3.7 and p.
+  125\], without asserting a computable selector between the two halves.
 
-No computable operator extracting lowness-reduction indices uniformly from `c₁` is asserted.
+No computable operator extracting lowness-reduction indices uniformly from $`c_1` is asserted.
 
 ## Main definitions
 
-* `TauCeti.SacksSplitting.splitCode`: primitive recursive operator sending `(b, c₀, c₁)` to an
-  ordinary program code whose domain is `splitHalf c₀.domStage c₁.domStage b`.
-* `TauCeti.SacksSplitting.splitIndex`: numerical counterpart on `Denumerable.ofNat` code indices.
+* {forward}`TauCeti.SacksSplitting.splitCode`: primitive recursive operator sending $`(b, c_0, c_1)`
+  to an ordinary program code whose domain is `splitHalf c₀.domStage c₁.domStage b`.
+* {forward}`TauCeti.SacksSplitting.splitIndex`: numerical counterpart on {name}`Denumerable.ofNat`
+  code indices.
 
 ## Main results
 
-* `TauCeti.SacksSplitting.primrec_stage_domStage`,
-  `TauCeti.SacksSplitting.primrec_halfStage_domStage`,
-  `TauCeti.SacksSplitting.primrec_halfStage_domStage_ofNat`: uniform primitive recursiveness of the
-  canonical Sacks-splitting stage tables.
-* `TauCeti.SacksSplitting.primrec_splitCode`, `TauCeti.SacksSplitting.primrec₂_splitCode`:
-  `splitCode` is primitive recursive uniformly in the side and both input codes.
-* `TauCeti.SacksSplitting.setOf_dom_eval_splitCode`,
-  `TauCeti.SacksSplitting.disjoint_dom_eval_splitCode`,
-  `TauCeti.SacksSplitting.dom_eval_splitCode_false_union_true`,
-  `TauCeti.SacksSplitting.eval_splitProgram_splitCode`,
-  `TauCeti.SacksSplitting.turingEquivalent_dom_eval_join_splitCode`: unconditional domain,
-  disjointness, union, uniform split-reduction, and join-equivalence identities for all `c₀, c₁`.
-* `TauCeti.SacksSplitting.low_dom_eval_splitCode`,
-  `TauCeti.SacksSplitting.not_turingReducible_dom_eval_splitCode`,
-  `TauCeti.SacksSplitting.incompRel_dom_eval_splitCode_self`,
-  `TauCeti.SacksSplitting.exists_primrec_code_pair_incompRel_of_incomplete`: lowness, cone
+* {forward}`TauCeti.SacksSplitting.primrec_stage_domStage`,
+  {forward}`TauCeti.SacksSplitting.primrec_halfStage_domStage`,
+  {forward}`TauCeti.SacksSplitting.primrec_halfStage_domStage_ofNat`: uniform primitive
+  recursiveness of the canonical Sacks-splitting stage tables.
+* {forward}`TauCeti.SacksSplitting.primrec_splitCode`,
+  {forward}`TauCeti.SacksSplitting.primrec₂_splitCode`:
+  {forward (full := TauCeti.SacksSplitting.splitCode)}`splitCode` is primitive recursive uniformly
+  in the side and both input codes.
+* {forward}`TauCeti.SacksSplitting.setOf_dom_eval_splitCode`,
+  {forward}`TauCeti.SacksSplitting.disjoint_dom_eval_splitCode`,
+  {forward}`TauCeti.SacksSplitting.dom_eval_splitCode_false_union_true`,
+  {forward}`TauCeti.SacksSplitting.eval_splitProgram_splitCode`,
+  {forward}`TauCeti.SacksSplitting.turingEquivalent_dom_eval_join_splitCode`: unconditional domain,
+  disjointness, union, uniform split-reduction, and join-equivalence identities for all $`c_0, c_1`.
+* {forward}`TauCeti.SacksSplitting.low_dom_eval_splitCode`,
+  {forward}`TauCeti.SacksSplitting.not_turingReducible_dom_eval_splitCode`,
+  {forward}`TauCeti.SacksSplitting.incompRel_dom_eval_splitCode_self`,
+  {forward}`TauCeti.SacksSplitting.exists_primrec_code_pair_incompRel_of_incomplete`: lowness, cone
   avoidance, self-splitting incomparability, and the uniform primitive recursive pair for
   incomplete targets.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.3.2,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.3.2,
   Remark VII.3.3, and Corollaries VII.3.4 and VII.3.7, pp. 124–126.
 -/
 
@@ -80,8 +90,8 @@ section StageTable
 
 open Primrec
 
-/-- The binary codes of the stage pairs on canonical approximations `W_{c₀,s}` and `W_{c₁,s}` are
-primitive recursive uniformly in `(c₀, c₁)` and `s`. -/
+/-- The binary codes of the stage pairs on canonical approximations $`W_{c_0,s}` and $`W_{c_1,s}`
+are primitive recursive uniformly in $`(c_0, c_1)` and $`s`. -/
 theorem primrec_stage_domStage :
     Primrec fun p : (Nat.Partrec.Code × Nat.Partrec.Code) × ℕ =>
       (Finset.equivBitIndices.symm (stage p.1.1.domStage p.1.2.domStage p.2).1,
@@ -91,7 +101,7 @@ theorem primrec_stage_domStage :
     (Nat.Partrec.Code.primrec_domStage.comp ((snd.comp fst).pair snd)).to₂
 
 /-- The binary finite-set code of `halfStage c₀.domStage c₁.domStage b s` is primitive recursive
-uniformly in `((c₀, c₁), s, b)`. -/
+uniformly in $`((c_0, c_1), s, b)`. -/
 theorem primrec_halfStage_domStage :
     Primrec fun p : (Nat.Partrec.Code × Nat.Partrec.Code) × ℕ × Bool =>
       Finset.equivBitIndices.symm (halfStage p.1.1.domStage p.1.2.domStage p.2.2 p.2.1) :=
@@ -103,7 +113,7 @@ theorem primrec_halfStage_domStage :
     (fst.pair (snd.comp snd)) (fst.comp snd)
 
 /-- On numerical code indices, the binary finite-set code of Sacks's stage table is primitive
-recursive uniformly in `((i, j), s, b)`. -/
+recursive uniformly in $`((i, j), s, b)`. -/
 theorem primrec_halfStage_domStage_ofNat :
     Primrec fun p : (ℕ × ℕ) × ℕ × Bool =>
       Finset.equivBitIndices.symm
@@ -114,7 +124,7 @@ theorem primrec_halfStage_domStage_ofNat :
       ((Primrec.ofNat Nat.Partrec.Code).comp (snd.comp fst))).pair snd)
 
 /-- Membership in `halfStage c₀.domStage c₁.domStage b s` is primitive recursive uniformly in
-`((c₀, c₁), s, b)` and the candidate element `x`. -/
+$`((c_0, c_1), s, b)` and the candidate element $`x`. -/
 theorem primrecRel_mem_halfStage_domStage :
     PrimrecRel fun (p : (Nat.Partrec.Code × Nat.Partrec.Code) × ℕ × Bool) (x : ℕ) =>
       x ∈ halfStage p.1.1.domStage p.1.2.domStage p.2.2 p.2.1 :=
@@ -125,7 +135,8 @@ end StageTable
 
 /-! ### Uniform output-code transformations -/
 
-/-- Least-stage search for entry of `q.2` into `halfStage q.1.2.1.domStage q.1.2.2.domStage q.1.1`.
+/-- Least-stage search for entry of {lean}`q.2` into
+{lean}`halfStage q.1.2.1.domStage q.1.2.2.domStage q.1.1`.
 -/
 private noncomputable def splitCodeSearch
     (q : (Bool × Nat.Partrec.Code × Nat.Partrec.Code) × ℕ) : Part ℕ :=
@@ -141,7 +152,7 @@ private theorem partrec_splitCodeSearch : Partrec splitCodeSearch := by
       (Primrec.snd.comp Primrec.fst)
   exact Partrec.rfind hmem.to_comp.partrec₂
 
-/-- A fixed ordinary code implementing `splitCodeSearch` on encoded tuples. -/
+/-- A fixed ordinary code implementing {name}`splitCodeSearch` on encoded tuples. -/
 private noncomputable def splitCodeSearchCode : Nat.Partrec.Code :=
   (Nat.Partrec.Code.exists_code.1 partrec_splitCodeSearch).choose
 
@@ -151,24 +162,25 @@ private theorem eval_splitCodeSearchCode (n : ℕ) :
         fun q => (splitCodeSearch q).map encode :=
   congrFun (Nat.Partrec.Code.exists_code.1 partrec_splitCodeSearch).choose_spec n
 
-/-- **Uniform output code of Sacks splitting.** Given a side `b` and ordinary program codes `c₀`
-and `c₁`, `splitCode b c₀ c₁` searches for the least stage `s` at which its input enters
-`halfStage c₀.domStage c₁.domStage b s`. Its domain is `splitHalf c₀.domStage c₁.domStage b` for
-every pair `(c₀, c₁)`. -/
+/-- *Uniform output code of Sacks splitting.* Given a side {lean}`b` and ordinary program codes
+{lean}`c₀` and {lean}`c₁`, {lean}`splitCode b c₀ c₁` searches for the least stage $`s` at which its
+input enters `halfStage c₀.domStage c₁.domStage b s`. Its domain is
+{lean}`splitHalf c₀.domStage c₁.domStage b` for every pair $`(c_0, c_1)`. -/
 noncomputable def splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) : Nat.Partrec.Code :=
   Nat.Partrec.Code.curry splitCodeSearchCode (encode (b, c₀, c₁))
 
-/-- `splitCode` is primitive recursive uniformly in `(b, c₀, c₁)`. -/
+/-- {name}`splitCode` is primitive recursive uniformly in $`(b, c_0, c_1)`. -/
 theorem primrec_splitCode :
     Primrec fun p : Bool × Nat.Partrec.Code × Nat.Partrec.Code => splitCode p.1 p.2.1 p.2.2 :=
   Nat.Partrec.Code.primrec₂_curry.comp (Primrec.const splitCodeSearchCode) Primrec.encode
 
-/-- For each side `b`, `splitCode b` is a primitive recursive binary code operator. -/
+/-- For each side {lean}`b`, {lean}`splitCode b` is a primitive recursive binary code operator. -/
 theorem primrec₂_splitCode (b : Bool) : Primrec₂ (splitCode b) :=
   (primrec_splitCode.comp ((Primrec.const b).pair Primrec.id)).to₂
 
-/-- `splitCode b c₀ c₁` halts on `x` if and only if `x` belongs to the `b`-half of the canonical
-Sacks splitting of `c₀` against `c₁`. No hypothesis on `c₀` or `c₁` is needed. -/
+/-- {lean}`splitCode b c₀ c₁` halts on {lean}`x` if and only if {lean}`x` belongs to the
+{lean}`b`-half of the canonical Sacks splitting of {lean}`c₀` against {lean}`c₁`. No hypothesis on
+{lean}`c₀` or {lean}`c₁` is needed. -/
 theorem dom_eval_splitCode {b : Bool} {c₀ c₁ : Nat.Partrec.Code} {x : ℕ} :
     ((splitCode b c₀ c₁).eval x).Dom ↔ x ∈ splitHalf c₀.domStage c₁.domStage b := by
   have henc : Nat.pair (encode (b, c₀, c₁)) x = encode ((b, c₀, c₁), x) := by simp
@@ -176,7 +188,8 @@ theorem dom_eval_splitCode {b : Bool} {c₀ c₁ : Nat.Partrec.Code} {x : ℕ} :
   simpa [splitCodeSearch] using
     Nat.rfind_dom (p := fun s => Part.some (decide (x ∈ halfStage c₀.domStage c₁.domStage b s)))
 
-/-- The domain `W_{splitCode b c₀ c₁}` is `splitHalf c₀.domStage c₁.domStage b` for all `c₀, c₁`. -/
+/-- The domain $`W_{\operatorname{splitCode}(b, c_0, c_1)}` is
+{lean}`splitHalf c₀.domStage c₁.domStage b` for all $`c_0, c_1`. -/
 @[simp]
 theorem setOf_dom_eval_splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) :
     {x | ((splitCode b c₀ c₁).eval x).Dom} = splitHalf c₀.domStage c₁.domStage b :=
@@ -184,25 +197,25 @@ theorem setOf_dom_eval_splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) :
 
 /-! ### Unconditional partition and split-reduction properties -/
 
-/-- For **all** codes `c₀` and `c₁`, the domains of `splitCode false c₀ c₁` and
-`splitCode true c₀ c₁` are disjoint. -/
+/-- For *all* codes {lean}`c₀` and {lean}`c₁`, the domains of {lean}`splitCode false c₀ c₁` and
+{lean}`splitCode true c₀ c₁` are disjoint. -/
 theorem disjoint_dom_eval_splitCode (c₀ c₁ : Nat.Partrec.Code) :
     Disjoint {x | ((splitCode false c₀ c₁).eval x).Dom}
       {x | ((splitCode true c₀ c₁).eval x).Dom} := by
   rw [setOf_dom_eval_splitCode, setOf_dom_eval_splitCode]
   exact disjoint_splitHalf c₀.domStage c₁.domStage
 
-/-- For **all** codes `c₀` and `c₁`, the domains of `splitCode false c₀ c₁` and
-`splitCode true c₀ c₁` have union `W_{c₀}`. -/
+/-- For *all* codes {lean}`c₀` and {lean}`c₁`, the domains of {lean}`splitCode false c₀ c₁` and
+{lean}`splitCode true c₀ c₁` have union $`W_{c_0}`. -/
 theorem dom_eval_splitCode_false_union_true (c₀ c₁ : Nat.Partrec.Code) :
     {x | ((splitCode false c₀ c₁).eval x).Dom} ∪ {x | ((splitCode true c₀ c₁).eval x).Dom} =
       {x | (c₀.eval x).Dom} := by
   rw [setOf_dom_eval_splitCode, setOf_dom_eval_splitCode, splitHalf_false_union_splitHalf_true,
     Nat.Partrec.Code.stageLimit_domStage]
 
-/-- **Uniform split reduction.** For **all** codes `c₀` and `c₁` and either side `b`, the oracle
-program `Nat.Partrec.Code.splitProgram (splitCode b c₀ c₁) (splitCode (!b) c₀ c₁)` computes
-`splitHalf c₀.domStage c₁.domStage b` relative to `W_{c₀}`. -/
+/-- *Uniform split reduction.* For *all* codes {lean}`c₀` and {lean}`c₁` and either side {lean}`b`,
+the oracle program {lean}`Nat.Partrec.Code.splitProgram (splitCode b c₀ c₁) (splitCode (!b) c₀ c₁)`
+computes {lean}`splitHalf c₀.domStage c₁.domStage b` relative to $`W_{c_0}`. -/
 theorem eval_splitProgram_splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) :
     Oracle.Single.Code.eval {x | (c₀.eval x).Dom}.oracle
       (Nat.Partrec.Code.splitProgram (splitCode b c₀ c₁) (splitCode (!b) c₀ c₁)) =
@@ -213,8 +226,8 @@ theorem eval_splitProgram_splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) :
   · have h := Nat.Partrec.Code.eval_splitProgram (disjoint_dom_eval_splitCode c₀ c₁).symm
     rwa [Set.union_comm, dom_eval_splitCode_false_union_true, setOf_dom_eval_splitCode] at h
 
-/-- For **all** codes `c₀` and `c₁`, `W_{c₀}` is Turing equivalent to the parity join of the two
-output domains `W_{splitCode false c₀ c₁}` and `W_{splitCode true c₀ c₁}` [S, VII.3.3]. -/
+/-- For *all* codes {lean}`c₀` and {lean}`c₁`, $`W_{c_0}` is Turing equivalent to the parity join of
+the two output domains `W_{splitCode false c₀ c₁}` and `W_{splitCode true c₀ c₁}` \[S, VII.3.3\]. -/
 theorem turingEquivalent_dom_eval_join_splitCode (c₀ c₁ : Nat.Partrec.Code) :
     TuringEquivalent {x | (c₀.eval x).Dom}.oracle
       ({x | ((splitCode false c₀ c₁).eval x).Dom}.join
@@ -223,8 +236,8 @@ theorem turingEquivalent_dom_eval_join_splitCode (c₀ c₁ : Nat.Partrec.Code) 
   exact (disjoint_dom_eval_splitCode c₀ c₁).turingEquivalent_union_join
     (splitCode false c₀ c₁).rePred_dom_eval (splitCode true c₀ c₁).rePred_dom_eval
 
-/-- When `W_{c₀}` is not low, the parity join of `W_{splitCode false c₀ c₁}` and
-`W_{splitCode true c₀ c₁}` is not low, for any target code `c₁`. -/
+/-- When $`W_{c_0}` is not low, the parity join of `W_{splitCode false c₀ c₁}` and
+`W_{splitCode true c₀ c₁}` is not low, for any target code {lean}`c₁`. -/
 theorem not_low_join_dom_eval_splitCode {c₀ : Nat.Partrec.Code} (c₁ : Nat.Partrec.Code)
     (hnl : ¬{x | (c₀.eval x).Dom}.Low) :
     ¬({x | ((splitCode false c₀ c₁).eval x).Dom}.join
@@ -243,15 +256,16 @@ section NoncomputableTarget
 variable {c₁ : Nat.Partrec.Code} (hnc : ¬ComputablePred fun x => (c₁.eval x).Dom)
 include hnc
 
-/-- When `W_{c₁}` is noncomputable, both output domains `W_{splitCode b c₀ c₁}` are low. -/
+/-- When $`W_{c_1}` is noncomputable, both output domains
+$`W_{\operatorname{splitCode}(b, c_0, c_1)}` are low. -/
 theorem low_dom_eval_splitCode (b : Bool) (c₀ : Nat.Partrec.Code) :
     {x | ((splitCode b c₀ c₁).eval x).Dom}.Low := by
   rw [setOf_dom_eval_splitCode]
   exact low_splitHalf c₀.computable_domStage c₁.monotone_domStage c₁.computable_domStage
     (not_computablePred_mem_stageLimit_domStage hnc) b
 
-/-- When `W_{c₁}` is noncomputable, neither output domain `W_{splitCode b c₀ c₁}` computes
-`W_{c₁}`. -/
+/-- When $`W_{c_1}` is noncomputable, neither output domain
+$`W_{\operatorname{splitCode}(b, c_0, c_1)}` computes $`W_{c_1}`. -/
 theorem not_turingReducible_dom_eval_splitCode (b : Bool) (c₀ : Nat.Partrec.Code) :
     ¬TuringReducible {x | (c₁.eval x).Dom}.oracle
       {x | ((splitCode b c₀ c₁).eval x).Dom}.oracle := by
@@ -261,8 +275,8 @@ theorem not_turingReducible_dom_eval_splitCode (b : Bool) (c₀ : Nat.Partrec.Co
 
 end NoncomputableTarget
 
-/-- When `W_c` is noncomputable, the domains of `splitCode false c c` and `splitCode true c c` are
-Turing incomparable [S, VII.3.4]. -/
+/-- When $`W_c` is noncomputable, the domains of {lean}`splitCode false c c` and
+{lean}`splitCode true c c` are Turing incomparable \[S, VII.3.4\]. -/
 theorem incompRel_dom_eval_splitCode_self {c : Nat.Partrec.Code}
     (hnc : ¬ComputablePred fun x => (c.eval x).Dom) :
     IncompRel TuringReducible {x | ((splitCode false c c).eval x).Dom}.oracle
@@ -273,9 +287,9 @@ theorem incompRel_dom_eval_splitCode_self {c : Nat.Partrec.Code}
     fun h => not_turingReducible_dom_eval_splitCode hnc false c
       (hu ▸ Set.union_turingReducible (.refl _) h)⟩
 
-/-- Given a code `k₀` for `(∅ : Set ℕ).jump` and a code `c` whose domain `W_c` is noncomputable
-and incomplete, at least one side `b` of `splitCode b k₀ c` has a low domain Turing incomparable
-with `W_c` [S, VII.3.7]. -/
+/-- Given a code {lean}`k₀` for {lean}`(∅ : Set ℕ).jump` and a code {lean}`c` whose domain $`W_c` is
+noncomputable and incomplete, at least one side $`b` of {forward_lean}`splitCode b k₀ c` has a low
+domain Turing incomparable with $`W_c` \[S, VII.3.7\]. -/
 theorem exists_side_incompRel_splitCode_of_incomplete {k₀ c : Nat.Partrec.Code}
     (hk₀ : {x | (k₀.eval x).Dom} = (∅ : Set ℕ).jump)
     (hnc : ¬ComputablePred fun x => (c.eval x).Dom)
@@ -293,12 +307,12 @@ theorem exists_side_incompRel_splitCode_of_incomplete {k₀ c : Nat.Partrec.Code
   rw [hk₀] at heq
   exact hinc (heq.1.trans (Set.join_turingReducible (hred false) (hred true)))
 
-/-- **Uniform code-pair form of [S, VII.3.7 and p. 125].** There is a pair of primitive recursive
-code transformations `(f₀, f₁)` whose domains partition `(∅ : Set ℕ).jump` for **every** code `c`,
-such that whenever `W_c` is noncomputable and incomplete, both domains are low and **at least one**
-of them is Turing incomparable with `W_c`. Following Soare's remark on p. 125, the pair
-`(f₀ c, f₁ c)` is uniform in `c`, whereas no computable selector choosing a single successful half
-is claimed. -/
+/-- *Uniform code-pair form of \[S, VII.3.7 and p. 125\].* There is a pair of primitive recursive
+code transformations $`(f_0, f_1)` whose domains partition {lean}`(∅ : Set ℕ).jump` for *every* code
+$`c`, such that whenever $`W_c` is noncomputable and incomplete, both domains are low and *at least
+one* of them is Turing incomparable with $`W_c`. Following Soare's remark on p. 125, the pair
+$`(f_0 c, f_1 c)` is uniform in $`c`, whereas no computable selector choosing a single successful
+half is claimed. -/
 theorem exists_primrec_code_pair_incompRel_of_incomplete :
     ∃ f₀ f₁ : Nat.Partrec.Code → Nat.Partrec.Code, Primrec f₀ ∧ Primrec f₁ ∧
       (∀ c, Disjoint {x | ((f₀ c).eval x).Dom} {x | ((f₁ c).eval x).Dom} ∧
@@ -324,28 +338,29 @@ theorem exists_primrec_code_pair_incompRel_of_incomplete :
 
 /-! ### Numerical index operator -/
 
-/-- **Uniform numerical index of Sacks splitting:** the encoded program index of `splitCode` applied
-to the codes numbered `i` and `j`. -/
+/-- *Uniform numerical index of Sacks splitting:* the encoded program index of {name}`splitCode`
+applied to the codes numbered {lean}`i` and {lean}`j`. -/
 noncomputable def splitIndex (b : Bool) (i j : ℕ) : ℕ :=
   encode (splitCode b (ofNat Nat.Partrec.Code i) (ofNat Nat.Partrec.Code j))
 
-/-- Definitional expansion of `splitIndex`. -/
+/-- Definitional expansion of {name}`splitIndex`. -/
 theorem splitIndex_def (b : Bool) (i j : ℕ) :
     splitIndex b i j = encode (splitCode b (ofNat Nat.Partrec.Code i) (ofNat Nat.Partrec.Code j)) :=
   (rfl)
 
-/-- `splitIndex` is primitive recursive uniformly in `(b, i, j)`. -/
+/-- {name}`splitIndex` is primitive recursive uniformly in $`(b, i, j)`. -/
 theorem primrec_splitIndex : Primrec fun p : Bool × ℕ × ℕ => splitIndex p.1 p.2.1 p.2.2 :=
   Primrec.encode.comp <| primrec_splitCode.comp <|
     Primrec.fst.pair
       (((Primrec.ofNat Nat.Partrec.Code).comp (Primrec.fst.comp Primrec.snd)).pair
         ((Primrec.ofNat Nat.Partrec.Code).comp (Primrec.snd.comp Primrec.snd)))
 
-/-- For each side `b`, `splitIndex b` is a primitive recursive binary index transformation. -/
+/-- For each side {lean}`b`, {lean}`splitIndex b` is a primitive recursive binary index
+transformation. -/
 theorem primrec₂_splitIndex (b : Bool) : Primrec₂ (splitIndex b) :=
   (primrec_splitIndex.comp ((Primrec.const b).pair Primrec.id)).to₂
 
-/-- Decoding `splitIndex b i j` recovers `splitCode` on the decoded input programs. -/
+/-- Decoding {lean}`splitIndex b i j` recovers {name}`splitCode` on the decoded input programs. -/
 @[simp]
 theorem ofNat_splitIndex (b : Bool) (i j : ℕ) :
     ofNat Nat.Partrec.Code (splitIndex b i j) =

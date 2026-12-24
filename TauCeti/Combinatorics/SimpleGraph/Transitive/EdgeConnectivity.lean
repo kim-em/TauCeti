@@ -8,33 +8,38 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Isoperimetric
 public import TauCeti.Combinatorics.SimpleGraph.Transitive.Basic
 import TauCeti.Combinatorics.Graph.Connectivity.CutCapacity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge boundaries in vertex-transitive graphs
 
-In a finite preconnected vertex-transitive graph every nonempty proper vertex set `S` has at least
-`k` boundary edges, where `k` is the common degree of the vertices; so the edge connectivity of the
-graph is at least its degree.
+In a finite preconnected vertex-transitive graph every nonempty proper vertex set $`S` has at least
+$`k` boundary edges, where $`k` is the common degree of the vertices; so the edge connectivity of
+the graph is at least its degree.
 
-The proof uses *atoms*. Let `λ` be the least size of the edge boundary of a nonempty proper set
-and let `A` be a smallest nonempty proper set whose boundary has `λ` edges. Since the cut
-function is symmetric submodular, it is posimodular: `|∂(A \ B)| + |∂(B \ A)| ≤ |∂A| + |∂B|`
-(`TauCeti.IsSymmSubmodular.sdiff_add_sdiff_le`). Hence two distinct such sets of the same size
-are disjoint, and since automorphisms permute them, every automorphism moving a vertex of `A`
-to a vertex of `A` maps `A` onto itself. The graph is connected, so some vertex of `A` has a
-neighbour outside `A`, and by transitivity on `A` every vertex of `A` has one: `λ ≥ |A|`.
-Counting degrees inside `A` gives `k |A| ≤ |A| (|A| - 1) + λ`, and the two bounds force `λ ≥ k`.
+The proof uses _atoms_. Let $`\lambda` be the least size of the edge boundary of a nonempty proper
+set and let $`A` be a smallest nonempty proper set whose boundary has $`\lambda` edges. Since the
+cut function is symmetric submodular, it is posimodular:
+$`|\partial(A \setminus B)| + |\partial(B \setminus A)| \le |\partial A| + |\partial B|`
+({name}`TauCeti.IsSymmSubmodular.sdiff_add_sdiff_le`). Hence two distinct such sets of the same size
+are disjoint, and since automorphisms permute them, every automorphism moving a vertex of $`A` to a
+vertex of $`A` maps $`A` onto itself. The graph is connected, so some vertex of $`A` has a neighbour
+outside $`A`, and by transitivity on $`A` every vertex of $`A` has one: $`\lambda \ge |A|`. Counting
+degrees inside $`A` gives $`k |A| \le |A| (|A| - 1) + \lambda`, and the two bounds force
+$`\lambda \ge k`.
 
 ## Main results
 
-* `SimpleGraph.IsVertexTransitive.degree_le_card_edgeBoundary`: in a finite preconnected
-  vertex-transitive graph, every nonempty proper vertex set has at least `deg v` boundary pairs.
+* {forward}`SimpleGraph.IsVertexTransitive.degree_le_card_edgeBoundary`: in a finite preconnected
+  vertex-transitive graph, every nonempty proper vertex set has at least $`\deg v` boundary pairs.
 
 ## References
 
-* C. Godsil and G. Royle, *Algebraic Graph Theory*, Graduate Texts in Mathematics 207, Springer,
+* C. Godsil and G. Royle, _Algebraic Graph Theory_, Graduate Texts in Mathematics 207, Springer,
   2001, §3.3, Lemma 3.3.1 and Theorem 3.3.2 (after W. Mader, 1971).
-* W. Mader, *Minimale n-fach kantenzusammenhängende Graphen*, Math. Ann. 191 (1971), 21–28.
+* W. Mader, _Minimale n-fach kantenzusammenhängende Graphen_, Math. Ann. 191 (1971), 21–28.
 -/
 
 public section
@@ -45,9 +50,9 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- Two smallest nonempty proper sets with the least edge boundary that share a vertex are
-equal. Here `A` attains the least boundary size `#(G.edgeBoundary A)`, is of least size among the
-sets attaining it, and `B` is another such set. -/
+/-- Two smallest nonempty proper sets with the least edge boundary that share a vertex are equal.
+Here {lean}`A` attains the least boundary size {lean}`#(G.edgeBoundary A)`, is of least size among
+the sets attaining it, and {lean}`B` is another such set. -/
 private lemma eq_of_mem_of_isAtom {A B : Finset V}
     (hmin : ∀ T : Finset V, T.Nonempty → T ≠ univ → #(G.edgeBoundary A) ≤ #(G.edgeBoundary T))
     (hcard : ∀ T : Finset V, T.Nonempty → T ≠ univ →
@@ -72,9 +77,9 @@ private lemma eq_of_mem_of_isAtom {A B : Finset V}
   have h4 : #(A \ B) < #A := card_lt_card ⟨sdiff_subset, fun h ↦ by simpa [hxB] using h hxA⟩
   omega
 
-/-- **Mader's theorem** (Godsil–Royle, Theorem 3.3.2). In a finite preconnected vertex-transitive
-graph, every nonempty proper vertex set `S` has at least `deg v` boundary pairs, for any vertex
-`v`. -/
+/-- *Mader's theorem* (Godsil–Royle, Theorem 3.3.2). In a finite preconnected vertex-transitive
+graph, every nonempty proper vertex set {lean}`S` has at least $`\deg v` boundary pairs, for any
+vertex {lean}`v`. -/
 theorem IsVertexTransitive.degree_le_card_edgeBoundary (hvt : G.IsVertexTransitive)
     (hG : G.Preconnected) {S : Finset V} (hS : S.Nonempty) (hS' : S ≠ univ) (v : V) :
     G.degree v ≤ #(G.edgeBoundary S) := by

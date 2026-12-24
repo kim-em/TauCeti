@@ -11,69 +11,82 @@ public import TauCeti.Combinatorics.SimpleGraph.Charpoly.Sum
 import TauCeti.Combinatorics.SimpleGraph.Maps
 import TauCeti.Combinatorics.SimpleGraph.Sum
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectra of disjoint unions and of connected components
 
-The adjacency matrix `A`, the degree matrix `D`, the Laplacian `L = D - A` and the signless
-Laplacian `Q = D + A` of a disjoint union `G ⊕g H` are block diagonal, with the matrices of `G`
-and `H` as blocks. Over a commutative ring the characteristic polynomial of each of `A`, `L`, `Q`
-is therefore the product of those of the summands, and each of the three real spectra of
-`G ⊕g H` is the multiset sum of the spectra of `G` and `H`.
+The adjacency matrix $`A`, the degree matrix $`D`, the Laplacian $`L = D - A` and the signless
+Laplacian $`Q = D + A` of a disjoint union $`G \oplus g H` are block diagonal, with the matrices of
+$`G` and $`H` as blocks. Over a commutative ring the characteristic polynomial of each of $`A`,
+$`L`, $`Q` is therefore the product of those of the summands, and each of the three real spectra of
+$`G \oplus g H` is the multiset sum of the spectra of $`G` and $`H`.
 
-More generally, every finite graph is the disjoint union of the subgraphs induced on its
-connected components: the three matrices have no entries between different components, and their
-diagonal blocks are the matrices of the induced subgraphs `G.induce c.supp`. So the characteristic
-polynomials are products over the connected components, and the spectra are sums.
+More generally, every finite graph is the disjoint union of the subgraphs induced on its connected
+components: the three matrices have no entries between different components, and their diagonal
+blocks are the matrices of the induced subgraphs
+{lean}`fun {V : Type} (G : SimpleGraph V) (c : G.ConnectedComponent) => G.induce c.supp`. So the
+characteristic polynomials are products over the connected components, and the spectra are sums.
 
 Isomorphic graphs have the same characteristic polynomial over every commutative ring
-(`SimpleGraph.Iso.charpoly_adjMatrix_eq`); for the three spectra see
-`SimpleGraph.Iso.adjSpectrum_eq`, `SimpleGraph.Iso.lapSpectrum_eq` and
-`SimpleGraph.Iso.signlessLapSpectrum_eq`. The converse fails: the star `K_{1,4}` and the disjoint
-union of a `4`-cycle and a vertex have the adjacency spectrum `2, 0, 0, 0, -2`.
+({name}`SimpleGraph.Iso.charpoly_adjMatrix_eq`); for the three spectra see
+{name}`SimpleGraph.Iso.adjSpectrum_eq`, {name}`SimpleGraph.Iso.lapSpectrum_eq` and
+{name}`SimpleGraph.Iso.signlessLapSpectrum_eq`. The converse fails: the star $`K_{1,4}` and the
+disjoint union of a $`4`-cycle and a vertex have the adjacency spectrum $`2, 0, 0, 0, -2`.
 
 The matrix and characteristic-polynomial identities are provided by
-`TauCeti.Combinatorics.SimpleGraph.Charpoly.Sum`.
+{module}`TauCeti.Combinatorics.SimpleGraph.Charpoly.Sum`.
 
-The statements take an arbitrary decidability instance for the adjacency relation of `G ⊕g H`
-and arbitrary `Fintype` and decidability instances for the components, so that they apply to
+The statements take an arbitrary decidability instance for the adjacency relation of $`G \oplus g H`
+and arbitrary {name}`Fintype` and decidability instances for the components, so that they apply to
 whichever instances a use site has.
 
 ## Main results
 
-* `SimpleGraph.adjMatrix_sum`, `SimpleGraph.degMatrix_sum`, `SimpleGraph.lapMatrix_sum`,
-  `SimpleGraph.signlessLapMatrix_sum`: the matrices of `G ⊕g H` are block diagonal.
-* `SimpleGraph.charpoly_adjMatrix_sum`, `SimpleGraph.charpoly_lapMatrix_sum`,
-  `SimpleGraph.charpoly_signlessLapMatrix_sum`: the characteristic polynomials multiply.
-* `SimpleGraph.adjSpectrum_sum`, `SimpleGraph.lapSpectrum_sum`,
-  `SimpleGraph.signlessLapSpectrum_sum`: the spectra of `G ⊕g H` are the sums of the spectra.
-* `SimpleGraph.Iso.charpoly_adjMatrix_eq`: isomorphic graphs have the same characteristic
+* {name (scope := "TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic")}`SimpleGraph.adjMatrix_sum`,
+  {name (scope := "TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic")}`SimpleGraph.degMatrix_sum`,
+  {name (scope := "TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Basic")}`SimpleGraph.lapMatrix_sum`,
+  {name}`SimpleGraph.signlessLapMatrix_sum`: the matrices of $`G \oplus g H` are block diagonal.
+* {name}`SimpleGraph.charpoly_adjMatrix_sum`, {name}`SimpleGraph.charpoly_lapMatrix_sum`,
+  {name}`SimpleGraph.charpoly_signlessLapMatrix_sum`: the characteristic polynomials multiply.
+* {forward}`SimpleGraph.adjSpectrum_sum`, {forward}`SimpleGraph.lapSpectrum_sum`,
+  {forward}`SimpleGraph.signlessLapSpectrum_sum`: the spectra of $`G \oplus g H` are the sums of the
+  spectra.
+* {name}`SimpleGraph.Iso.charpoly_adjMatrix_eq`: isomorphic graphs have the same characteristic
   polynomial.
-* `SimpleGraph.charpoly_adjMatrix_eq_prod_connectedComponent`,
-  `SimpleGraph.charpoly_lapMatrix_eq_prod_connectedComponent`,
-  `SimpleGraph.charpoly_signlessLapMatrix_eq_prod_connectedComponent`: the characteristic
+* {name}`SimpleGraph.charpoly_adjMatrix_eq_prod_connectedComponent`,
+  {name}`SimpleGraph.charpoly_lapMatrix_eq_prod_connectedComponent`,
+  {name}`SimpleGraph.charpoly_signlessLapMatrix_eq_prod_connectedComponent`: the characteristic
   polynomials are the products over the connected components.
-* `SimpleGraph.adjSpectrum_eq_sum_connectedComponent`,
-  `SimpleGraph.lapSpectrum_eq_sum_connectedComponent`,
-  `SimpleGraph.signlessLapSpectrum_eq_sum_connectedComponent`: the spectra are the sums over the
-  connected components.
-* `SimpleGraph.adjSpectrum_eq_add_induce_compl`, `SimpleGraph.lapSpectrum_eq_add_induce_compl`,
-  `SimpleGraph.signlessLapSpectrum_eq_add_induce_compl`: if no edge joins `s` to `sᶜ`, the spectra
-  are the sums of those of the subgraphs induced on `s` and `sᶜ`.
-* `SimpleGraph.adjSpectrum_eq_cons_of_isIsolated`, `SimpleGraph.lapSpectrum_eq_cons_of_isIsolated`,
-  `SimpleGraph.signlessLapSpectrum_eq_cons_of_isIsolated`: deleting an isolated vertex removes one
-  eigenvalue `0`.
+* {forward}`SimpleGraph.adjSpectrum_eq_sum_connectedComponent`,
+  {forward}`SimpleGraph.lapSpectrum_eq_sum_connectedComponent`,
+  {forward}`SimpleGraph.signlessLapSpectrum_eq_sum_connectedComponent`: the spectra are the sums
+  over the connected components.
+* {forward}`SimpleGraph.adjSpectrum_eq_add_induce_compl`,
+  {forward}`SimpleGraph.lapSpectrum_eq_add_induce_compl`,
+  {forward}`SimpleGraph.signlessLapSpectrum_eq_add_induce_compl`: if no edge joins $`s` to $`s^c`,
+  the spectra are the sums of those of the subgraphs induced on $`s` and $`s^c`.
+* {forward}`SimpleGraph.adjSpectrum_eq_cons_of_isIsolated`,
+  {forward}`SimpleGraph.lapSpectrum_eq_cons_of_isIsolated`,
+  {forward}`SimpleGraph.signlessLapSpectrum_eq_cons_of_isIsolated`: deleting an isolated vertex
+  removes one eigenvalue $`0`.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Springer Universitext (2012),
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Springer Universitext (2012),
   Proposition 1.3.6, p. 7, and §1.3.7, p. 7.
 
-The statements and the proofs for disjoint unions are adapted from B. Braams, `lean-ASGT`
-(https://github.com/bjbraams/lean-ASGT), `ASGT/GraphSpectra/SpectralTheory.lean`
-(`adjSpectrum_sum`, `charpoly_adjMatrix_sum`, `Iso.charpoly_adjMatrix_eq`,
-`adjSpectrum_eq_sum_connectedComponent`); the proofs for components go through
-`Matrix.charpoly_eq_prod_toSquareBlock` in place of an auxiliary linear order on the components.
+The statements and the proofs for disjoint unions are adapted from B. Braams, lean-ASGT
+(https://github.com/bjbraams/lean-ASGT), [ASGT/GraphSpectra/SpectralTheory.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/GraphSpectra/SpectralTheory.lean)
+({forward (full := SimpleGraph.adjSpectrum_sum)}`adjSpectrum_sum`,
+{name (full := SimpleGraph.charpoly_adjMatrix_sum)}`charpoly_adjMatrix_sum`,
+{name (full := SimpleGraph.Iso.charpoly_adjMatrix_eq)}`Iso.charpoly_adjMatrix_eq`,
+{forward (full := SimpleGraph.adjSpectrum_eq_sum_connectedComponent)}`adjSpectrum_eq_sum_connectedComponent`);
+the proofs for components go through
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Block")}`Matrix.charpoly_eq_prod_toSquareBlock`
+in place of an auxiliary linear order on the components.
 -/
 
 public section
@@ -158,24 +171,24 @@ private theorem not_adj_of_notMem_compl_singleton {x : V}
 
 variable [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
 
-/-- If no edge joins a set `s` of vertices to its complement, the adjacency spectrum is the sum of
-the adjacency spectra of the subgraphs induced on `s` and on `sᶜ`. -/
+/-- If no edge joins a set {lean}`s` of vertices to its complement, the adjacency spectrum is the
+sum of the adjacency spectra of the subgraphs induced on {lean}`s` and on $`s^c`. -/
 theorem adjSpectrum_eq_add_induce_compl (s : Set V) [DecidablePred (· ∈ s)]
     [DecidableRel (G.induce s).Adj] [DecidableRel (G.induce sᶜ).Adj]
     (h : ∀ a ∈ s, ∀ b ∉ s, ¬G.Adj a b) :
     G.adjSpectrum = (G.induce s).adjSpectrum + (G.induce sᶜ).adjSpectrum := by
   rw [← (Iso.sumInduceCompl G s h).adjSpectrum_eq, adjSpectrum_sum]
 
-/-- If no edge joins a set `s` of vertices to its complement, the Laplacian spectrum is the sum of
-the Laplacian spectra of the subgraphs induced on `s` and on `sᶜ`. -/
+/-- If no edge joins a set {lean}`s` of vertices to its complement, the Laplacian spectrum is the
+sum of the Laplacian spectra of the subgraphs induced on {lean}`s` and on $`s^c`. -/
 theorem lapSpectrum_eq_add_induce_compl (s : Set V) [DecidablePred (· ∈ s)]
     [DecidableRel (G.induce s).Adj] [DecidableRel (G.induce sᶜ).Adj]
     (h : ∀ a ∈ s, ∀ b ∉ s, ¬G.Adj a b) :
     G.lapSpectrum = (G.induce s).lapSpectrum + (G.induce sᶜ).lapSpectrum := by
   rw [← (Iso.sumInduceCompl G s h).lapSpectrum_eq, lapSpectrum_sum]
 
-/-- If no edge joins a set `s` of vertices to its complement, the signless Laplacian spectrum is the
-sum of the signless Laplacian spectra of the subgraphs induced on `s` and on `sᶜ`. -/
+/-- If no edge joins a set {lean}`s` of vertices to its complement, the signless Laplacian spectrum
+is the sum of the signless Laplacian spectra of the subgraphs induced on {lean}`s` and on $`s^c`. -/
 theorem signlessLapSpectrum_eq_add_induce_compl (s : Set V) [DecidablePred (· ∈ s)]
     [DecidableRel (G.induce s).Adj] [DecidableRel (G.induce sᶜ).Adj]
     (h : ∀ a ∈ s, ∀ b ∉ s, ¬G.Adj a b) :
@@ -183,7 +196,7 @@ theorem signlessLapSpectrum_eq_add_induce_compl (s : Set V) [DecidablePred (· �
       (G.induce s).signlessLapSpectrum + (G.induce sᶜ).signlessLapSpectrum := by
   rw [← (Iso.sumInduceCompl G s h).signlessLapSpectrum_eq, signlessLapSpectrum_sum]
 
-/-- Deleting an isolated vertex removes one eigenvalue `0` from the adjacency spectrum. -/
+/-- Deleting an isolated vertex removes one eigenvalue $`0` from the adjacency spectrum. -/
 theorem adjSpectrum_eq_cons_of_isIsolated {x : V} (hx : G.IsIsolated x) :
     G.adjSpectrum = 0 ::ₘ (G.induce {x}ᶜ).adjSpectrum := by
   classical
@@ -196,7 +209,7 @@ theorem adjSpectrum_eq_cons_of_isIsolated {x : V} (hx : G.IsIsolated x) :
   · -- the vertex set `{x}ᶜᶜ = {x}` has one element
     simp only [compl_compl, Fintype.card_unique, Multiset.replicate_one]
 
-/-- Deleting an isolated vertex removes one eigenvalue `0` from the Laplacian spectrum. -/
+/-- Deleting an isolated vertex removes one eigenvalue $`0` from the Laplacian spectrum. -/
 theorem lapSpectrum_eq_cons_of_isIsolated {x : V} (hx : G.IsIsolated x) :
     G.lapSpectrum = 0 ::ₘ (G.induce {x}ᶜ).lapSpectrum := by
   classical
@@ -209,7 +222,7 @@ theorem lapSpectrum_eq_cons_of_isIsolated {x : V} (hx : G.IsIsolated x) :
   · -- the vertex set `{x}ᶜᶜ = {x}` has one element
     simp only [compl_compl, Fintype.card_unique, Multiset.replicate_one]
 
-/-- Deleting an isolated vertex removes one eigenvalue `0` from the signless Laplacian spectrum. -/
+/-- Deleting an isolated vertex removes one eigenvalue $`0` from the signless Laplacian spectrum. -/
 theorem signlessLapSpectrum_eq_cons_of_isIsolated {x : V} (hx : G.IsIsolated x) :
     G.signlessLapSpectrum = 0 ::ₘ (G.induce {x}ᶜ).signlessLapSpectrum := by
   classical

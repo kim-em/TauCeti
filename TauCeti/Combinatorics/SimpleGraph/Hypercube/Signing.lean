@@ -9,43 +9,51 @@ public import Mathlib.Combinatorics.SimpleGraph.AdjMatrix
 public import TauCeti.Analysis.Matrix.Eigenvalues.ScalarSquare
 public import TauCeti.Combinatorics.SimpleGraph.Hamming
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Huang's signing of the hypercube
 
-Huang's proof of the sensitivity conjecture rests on a signed adjacency matrix `B` of the
-hypercube `Q_d` with `B² = d I`. This file defines such a signing on the words `Fin d → Bool`:
-the entry for the edge from `x` that flips the coordinate `i` is `(-1) ^ #{j < i | x j}`, and all
-other entries are `0`. It proves that `B` has the hypercube as its pattern, is symmetric, has
-trace `0` and squares to `d I`, so that for `d ≥ 1` its eigenvalues are `√d` and `-√d`, each with
-multiplicity `2 ^ (d - 1)`.
+Huang's proof of the sensitivity conjecture rests on a signed adjacency matrix $`B` of the hypercube
+$`Q_d` with $`B^2 = d I`. This file defines such a signing on the words
+{forward_lean}`Fin d → Bool`: the entry for the edge from $`x` that flips the coordinate $`i` is
+$`(-1)^{\#\{j < i \mid x(j)\}}`, and all other entries are $`0`. It proves that $`B` has the
+hypercube as its pattern, is symmetric, has trace $`0` and squares to $`d I`, so that for $`d \ge 1`
+its eigenvalues are $`\sqrt{d}` and $`-\sqrt{d}`, each with multiplicity $`2^{d - 1}`.
 
 ## Main definitions
 
-* `SimpleGraph.hypercubeSigning d`: the signed adjacency matrix of `Q_d`.
+* {forward_lean}`SimpleGraph.hypercubeSigning d`: the signed adjacency matrix of $`Q_d`.
 
 ## Main results
 
-* `SimpleGraph.hypercubeSigning_apply_update`, `SimpleGraph.hypercubeSigning_apply_of_not_adj`:
-  the entries of the signing on edges and on non-edges.
-* `SimpleGraph.abs_hypercubeSigning`: `|B x y|` is the adjacency matrix of the hypercube.
-* `SimpleGraph.hypercubeSigning_transpose`, `SimpleGraph.hypercubeSigning_isHermitian`,
-  `SimpleGraph.trace_hypercubeSigning`: `B` is symmetric with trace `0`.
-* `SimpleGraph.hypercubeSigning_mul_self`: `B * B = d • 1`.
-* `SimpleGraph.map_eigenvalues₀_hypercubeSigning`, `SimpleGraph.hypercubeSigning_spectrum`: for
-  `d ≥ 1` the eigenvalues of `B` are `√d` and `-√d`, each of multiplicity `2 ^ (d - 1)`.
+* {forward}`SimpleGraph.hypercubeSigning_apply_update`,
+  {forward}`SimpleGraph.hypercubeSigning_apply_of_not_adj`: the entries of the signing on edges and
+  on non-edges.
+* {forward}`SimpleGraph.abs_hypercubeSigning`: $`|B(x, y)|` is the adjacency matrix of the
+  hypercube.
+* {forward}`SimpleGraph.hypercubeSigning_transpose`,
+  {forward}`SimpleGraph.hypercubeSigning_isHermitian`,
+  {forward}`SimpleGraph.trace_hypercubeSigning`: $`B` is symmetric with trace $`0`.
+* {forward}`SimpleGraph.hypercubeSigning_mul_self`: $`B \cdot B = d \cdot 1`.
+* {forward}`SimpleGraph.map_eigenvalues₀_hypercubeSigning`,
+  {forward}`SimpleGraph.hypercubeSigning_spectrum`: for $`d \ge 1` the eigenvalues of $`B` are
+  $`\sqrt{d}` and $`-\sqrt{d}`, each of multiplicity $`2^{d - 1}`.
 
 ## References
 
-* H. Huang, *Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture*, Annals
+* H. Huang, _Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture_, Annals
   of Mathematics 190 (2019), 949–955, Lemma 2.2. Huang defines a signing of the same pattern by
-  the block recursion `A_d = [[A_{d-1}, I], [I, -A_{d-1}]]`.
-* K. Naderi and K. Pankrashkin, *Introduction to Spectral Graph Theory*, Compact Textbooks in
+  the block recursion $`A_d = [[A_{d-1}, I], [I, -A_{d-1}]]`.
+* K. Naderi and K. Pankrashkin, _Introduction to Spectral Graph Theory_, Compact Textbooks in
   Mathematics, Birkhäuser, 2025, Exercise 2.4.6, pp. 80–81.
 
-The definition and its evaluation lemma are adapted from B. Braams, `lean-ASGT`
-(<https://github.com/bjbraams/lean-ASGT>), file `ASGT/GraphSpectra/Interlacing.lean`
-(`hypercubeSigning`, `hypercubeSigning_apply`); the proofs are new.
+The definition and its evaluation lemma are adapted from B. Braams, lean-ASGT
+({url}`https://github.com/bjbraams/lean-ASGT`), file ASGT/GraphSpectra/Interlacing.lean
+({forward (full := SimpleGraph.hypercubeSigning)}`hypercubeSigning`,
+{forward (full := SimpleGraph.hypercubeSigning_apply)}`hypercubeSigning_apply`); the proofs are new.
 -/
 
 public section
@@ -56,15 +64,15 @@ namespace SimpleGraph
 
 variable {d : ℕ}
 
-/-- **Huang's signing of the `d`-cube**: the entry for the edge from `x` that flips the
-coordinate `i` is `(-1) ^ #{j < i | x j}`, and the entries off the edges are `0`. -/
+/-- *Huang's signing of the {lean}`d`-cube*: the entry for the edge from $`x` that flips the
+coordinate $`i` is $`(-1)^{\#\{j < i \mid x(j)\}}`, and the entries off the edges are $`0`. -/
 def hypercubeSigning (d : ℕ) : Matrix (Fin d → Bool) (Fin d → Bool) ℝ :=
   Matrix.of fun x y ↦ ∑ i : Fin d,
     if y = Function.update x i (!x i) then
       (-1) ^ (Finset.univ.filter fun j : Fin d ↦ j < i ∧ x j = true).card
     else 0
 
-/-- The defining formula of `hypercubeSigning`: at most one summand is nonzero. -/
+/-- The defining formula of {name}`hypercubeSigning`: at most one summand is nonzero. -/
 theorem hypercubeSigning_apply (d : ℕ) (x y : Fin d → Bool) :
     hypercubeSigning d x y = ∑ i : Fin d,
       if y = Function.update x i (!x i) then
@@ -72,8 +80,8 @@ theorem hypercubeSigning_apply (d : ℕ) (x y : Fin d → Bool) :
       else 0 :=
   (rfl)
 
-/-- The sign `(-1) ^ #{j < i | x j}` that Huang's signing attaches to the flip of the coordinate
-`i` at the word `x`. -/
+/-- The sign {lean}`(-1) ^ #{j < i | x j}` that Huang's signing attaches to the flip of the
+coordinate {lean}`i` at the word {lean}`x`. -/
 private def flipSign (x : Fin d → Bool) (i : Fin d) : ℝ :=
   (-1) ^ (Finset.univ.filter fun j : Fin d ↦ j < i ∧ x j = true).card
 
@@ -88,7 +96,7 @@ private theorem flipSign_mul_self (x : Fin d → Bool) (i : Fin d) :
 private theorem abs_flipSign (x : Fin d → Bool) (i : Fin d) : |flipSign x i| = 1 := by
   rw [flipSign_def, abs_pow, abs_neg, abs_one, one_pow]
 
-/-- Changing a coordinate `k ≥ i` does not change the sign of the flip of `i`. -/
+/-- Changing a coordinate $`k \ge i` does not change the sign of the flip of {lean}`i`. -/
 private theorem flipSign_update_of_le (x : Fin d → Bool) {i k : Fin d} (h : i ≤ k) (b : Bool) :
     flipSign (update x k b) i = flipSign x i := by
   rw [flipSign_def, flipSign_def]
@@ -98,7 +106,7 @@ private theorem flipSign_update_of_le (x : Fin d → Bool) {i k : Fin d} (h : i 
   intro hj
   rw [update_of_ne (hj.trans_le h).ne]
 
-/-- Flipping a coordinate `i < k` reverses the sign of the flip of `k`. -/
+/-- Flipping a coordinate $`i < k` reverses the sign of the flip of {lean}`k`. -/
 private theorem flipSign_update_of_lt (x : Fin d → Bool) {i k : Fin d} (h : i < k) :
     flipSign (update x i (!x i)) k = -flipSign x k := by
   rw [flipSign_def, flipSign_def]
@@ -121,14 +129,14 @@ private theorem flipSign_update_of_lt (x : Fin d → Bool) {i k : Fin d} (h : i 
     have hmem : i ∈ univ.filter fun j : Fin d ↦ j < k ∧ x j = true := by simp [h, hx]
     rw [hset, ← card_erase_add_one hmem, pow_succ, mul_neg_one, neg_neg]
 
-/-- The two paths between words that differ in the coordinates `i < k` have opposite signs. -/
+/-- The two paths between words that differ in the coordinates $`i < k` have opposite signs. -/
 private theorem flipSign_mul_add_eq_zero (x : Fin d → Bool) {i k : Fin d} (h : i < k) :
     flipSign x i * flipSign (update x i (!x i)) k +
       flipSign x k * flipSign (update x k (!x k)) i = 0 := by
   rw [flipSign_update_of_lt x h, flipSign_update_of_le x h.le]
   ring
 
-/-- The entry of the signing for the edge from `x` that flips the coordinate `i`. -/
+/-- The entry of the signing for the edge from {lean}`x` that flips the coordinate {lean}`i`. -/
 @[simp]
 theorem hypercubeSigning_apply_update (x : Fin d → Bool) (i : Fin d) :
     hypercubeSigning d x (update x i (!x i)) =
@@ -141,8 +149,8 @@ theorem hypercubeSigning_apply_update (x : Fin d → Bool) (i : Fin d) :
   rw [hypercubeSigning_apply, Finset.sum_eq_single i (fun k _ hk ↦ ite_eq_right (hne k hk))
     (fun h ↦ absurd (mem_univ i) h), ite_eq_left rfl]
 
-/-- The entry of the signing for the edge into `x` that flips the coordinate `i` back: it equals
-the entry of the opposite edge. -/
+/-- The entry of the signing for the edge into {lean}`x` that flips the coordinate {lean}`i` back:
+it equals the entry of the opposite edge. -/
 @[simp]
 theorem hypercubeSigning_apply_update_left (x : Fin d → Bool) (i : Fin d) :
     hypercubeSigning d (update x i (!x i)) x =
@@ -160,12 +168,12 @@ theorem hypercubeSigning_apply_of_not_adj {x y : Fin d → Bool} (h : ¬(hypercu
   exact Finset.sum_eq_zero fun i _ ↦ ite_eq_right fun hy ↦
     h (hypercube_adj_iff_exists_update_not.2 ⟨i, hy⟩)
 
-/-- The diagonal of the signing is `0`. -/
+/-- The diagonal of the signing is $`0`. -/
 @[simp]
 theorem hypercubeSigning_apply_self (d : ℕ) (x : Fin d → Bool) : hypercubeSigning d x x = 0 :=
   hypercubeSigning_apply_of_not_adj (hypercube d).irrefl
 
-/-- The signing has the hypercube as its pattern: `|B x y|` is the adjacency matrix of the
+/-- The signing has the hypercube as its pattern: $`|B(x, y)|` is the adjacency matrix of the
 hypercube. -/
 theorem abs_hypercubeSigning (d : ℕ) (x y : Fin d → Bool) :
     |hypercubeSigning d x y| = (hypercube d).adjMatrix ℝ x y := by
@@ -191,7 +199,7 @@ theorem hypercubeSigning_isHermitian (d : ℕ) : (hypercubeSigning d).IsHermitia
   rw [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial,
     hypercubeSigning_transpose]
 
-/-- The signing has trace `0`. -/
+/-- The signing has trace $`0`. -/
 @[simp]
 theorem trace_hypercubeSigning (d : ℕ) : (hypercubeSigning d).trace = 0 := by
   rw [Matrix.trace]
@@ -208,8 +216,8 @@ theorem hypercubeSigning_mul_apply (M : Matrix (Fin d → Bool) (Fin d → Bool)
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_ite_eq' _ _ _ |>.trans (ite_eq_left (mem_univ _))
 
-/-- **Huang's signing squares to `d I`.** The two paths between words at distance `2` have
-opposite signs, and each word has `d` neighbours. -/
+/-- *Huang's signing squares to $`d I`.* The two paths between words at distance $`2` have
+opposite signs, and each word has {lean}`d` neighbours. -/
 theorem hypercubeSigning_mul_self (d : ℕ) :
     hypercubeSigning d * hypercubeSigning d = (d : ℝ) • (1 : Matrix _ _ ℝ) := by
   ext x z
@@ -248,8 +256,8 @@ theorem hypercubeSigning_mul_self (d : ℕ) :
   simp only [hdiag, Finset.sum_const, card_univ, Fintype.card_fin, Matrix.smul_apply,
     Matrix.one_apply, eq_comm (a := z), nsmul_eq_mul, smul_eq_mul]
 
-/-- For `d ≥ 1` the eigenvalues of Huang's signing are `√d` and `-√d`, each of multiplicity
-`2 ^ (d - 1)`. -/
+/-- For $`d \ge 1` the eigenvalues of Huang's signing are $`\sqrt{d}` and $`-\sqrt{d}`, each of
+multiplicity $`2^{d - 1}`. -/
 theorem map_eigenvalues₀_hypercubeSigning {d : ℕ} (hd : 1 ≤ d) :
     Multiset.map (hypercubeSigning_isHermitian d).eigenvalues₀ Finset.univ.val =
       Multiset.replicate (2 ^ (d - 1)) √d + Multiset.replicate (2 ^ (d - 1)) (-√d) := by
@@ -261,8 +269,8 @@ theorem map_eigenvalues₀_hypercubeSigning {d : ℕ} (hd : 1 ≤ d) :
   exact Matrix.IsHermitian.map_eigenvalues₀_eq_replicate_add_replicate_of_mul_self_eq_smul_one
     _ (Nat.cast_ne_zero.2 (by omega)) (hypercubeSigning_mul_self d) (trace_hypercubeSigning d)
 
-/-- **The spectrum of Huang's signing.** The signing is symmetric and, for `d ≥ 1`, has the
-eigenvalues `√d` and `-√d`, each of multiplicity `2 ^ (d - 1)`. -/
+/-- *The spectrum of Huang's signing.* The signing is symmetric and, for $`d \ge 1`, has the
+eigenvalues $`\sqrt{d}` and $`-\sqrt{d}`, each of multiplicity $`2^{d - 1}`. -/
 theorem hypercubeSigning_spectrum {d : ℕ} (hd : 1 ≤ d) :
     ∃ h : (hypercubeSigning d).IsHermitian,
       Multiset.map h.eigenvalues₀ Finset.univ.val =

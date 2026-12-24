@@ -8,21 +8,26 @@ module
 public import TauCeti.Combinatorics.TreeWalk.Canonical
 public import Mathlib.Data.Fintype.CardEmbedding
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the relabelings of a walk
 
-A walk with `r` distinct vertices has exactly `n.descFactorial r` realizations on an `n`-element
-vertex set with the same first-visit canonical labeling. In particular, the count is zero when
-there are too few available vertices. No closedness or tree assumption is needed.
+A walk with $`r` distinct vertices has exactly {name}`Nat.descFactorial` $`n` $`r` (that is,
+$`n(n-1)\cdots(n-r+1)`) realizations on an $`n`-element vertex set with the same first-visit
+canonical labeling. In particular, the count is zero when there are too few available vertices. No
+closedness or tree assumption is needed.
 
-`canonicalWalkRelabelingEquiv` identifies these realizations with embeddings of the visited
-vertices into the new vertex set. This supplies the multiplicity of a fixed walk shape when
-summing trace words in the moment method, independently of any probabilistic assumptions.
+{forward (full := TauCeti.TreeWalk.canonicalWalkRelabelingEquiv)}`canonicalWalkRelabelingEquiv`
+identifies these realizations with embeddings of the visited vertices into the new vertex set. This
+supplies the multiplicity of a fixed walk shape when summing trace words in the moment method,
+independently of any probabilistic assumptions.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, proof of Lemma 2.1.6.
 -/
 
@@ -98,9 +103,9 @@ noncomputable def canonicalWalkRelabelingEquiv (w : Fin (k + 1) → β) :
   have h := congrArg (fun u ↦ u.val i) ((canonicalWalkRelabelingEquiv w).apply_symm_apply v)
   simpa only [canonicalWalkRelabelingEquiv_apply] using h
 
-/-- A canonical walk shape with `r` distinct vertices has `n.descFactorial r` realizations on an
-`n`-element vertex set. This includes the zero count when `n < r` and the one-vertex, zero-step
-path. -/
+/-- A canonical walk shape with $`r` distinct vertices has {name}`Nat.descFactorial` $`n` $`r` (that
+is, $`n(n-1)\cdots(n-r+1)`) realizations on an $`n`-element vertex set. This includes the zero count
+when $`n < r` and the one-vertex, zero-step path. -/
 theorem card_canonicalWalk_eq [Finite α] (w : Fin (k + 1) → β) :
     Nat.card {v : Fin (k + 1) → α // canonicalWalk v = canonicalWalk w} =
       (Nat.card α).descFactorial #(univ.image w) := by

@@ -9,31 +9,37 @@ public import TauCeti.Combinatorics.SimpleGraph.AdjMatrix.Multiplicity
 public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Spectrum
 public import TauCeti.LinearAlgebra.Matrix.Rank.Hadamard
 import TauCeti.LinearAlgebra.Eigenspace.Quadratic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute bound for strongly regular graphs
 
-A strongly regular graph with parameters `(n, k, ℓ, μ)` that is not complete and has
-`0 < μ < k` satisfies `2 n ≤ f (f + 3)` and `2 n ≤ g (g + 3)`, where `f` and `g` are the
-multiplicities of its restricted eigenvalues `r` and `s` (Seidel's absolute bound).
+A strongly regular graph with parameters $`(n, k, \mathcal{l}, \mu)` that is not complete and has
+$`0 < \mu < k` satisfies $`2 n \le f (f + 3)` and $`2 n \le g (g + 3)`, where $`f` and $`g` are the
+multiplicities of its restricted eigenvalues $`r` and $`s` (Seidel's absolute bound).
 
-Let `A` be the real adjacency matrix and `J` the all-ones matrix. For `θ = r` and `θ' = s`, or
-`θ = s` and `θ' = r`, we have `(A - θ I)(A - θ' I) = μ J`, so the columns of
-`M = (A - k I)(A - θ' I) = μ J + (θ - k)(A - θ' I)` lie in the `θ`-eigenspace, of dimension `m`,
-and `rk M ≤ m`. The matrix `M` is symmetric with `M² = (θ - k)(θ - θ') M`, its diagonal entries
-are all equal and its off-diagonal entries take two values, one on edges and one on non-edges,
-both different from the diagonal value. The absolute bound for such two-distance matrices,
-`Matrix.two_mul_card_le_rank_mul_rank_add_three`, gives `2 n ≤ rk M (rk M + 3) ≤ m (m + 3)`.
+Let $`A` be the real adjacency matrix and $`J` the all-ones matrix. For $`\theta = r` and
+$`\theta' = s`, or $`\theta = s` and $`\theta' = r`, we have
+$`(A - \theta I)(A - \theta' I) = \mu J`, so the columns of
+$`M = (A - k I)(A - \theta' I) = \mu J + (\theta - k)(A - \theta' I)` lie in the
+$`\theta`-eigenspace, of dimension $`m`, and $`rk M \le m`. The matrix $`M` is symmetric with
+$`M^2 = (\theta - k)(\theta - \theta') M`, its diagonal entries are all equal and its off-diagonal
+entries take two values, one on edges and one on non-edges, both different from the diagonal value.
+The absolute bound for such two-distance matrices,
+{name}`Matrix.two_mul_card_le_rank_mul_rank_add_three`, gives
+$`2n \le \operatorname{rk} M (\operatorname{rk} M + 3) \le m(m + 3)`.
 
 ## Main results
 
-* `SimpleGraph.IsSRGWith.two_mul_card_le`: Seidel's absolute bound.
+* {forward}`SimpleGraph.IsSRGWith.two_mul_card_le`: Seidel's absolute bound.
 
 ## References
 
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012, §9.1.8,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012, §9.1.8,
   Theorem 10.6.7 and Corollary 10.6.8.
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, Proposition 1.3.14.
 -/
 
@@ -50,8 +56,8 @@ section Graph
 variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
   {k : ℕ}
 
-/-- Over a commutative ring, the matrix `M = (A - k I)(A - θ' I)` satisfies
-`M² = (θ - k)(θ - θ') M`. -/
+/-- Over a commutative ring, the matrix $`M = (A - k I)(A - \theta' I)` satisfies
+$`M^2 = (\theta - k)(\theta - \theta') M`. -/
 private lemma mul_self_eq_smul {R : Type*} [CommRing R] {θ θ' μ : R}
     (hreg : G.IsRegularOfDegree k)
     (hθ : (G.adjMatrix R - θ • 1) * (G.adjMatrix R - θ' • 1) = μ • Matrix.of (fun _ _ ↦ 1)) :
@@ -64,9 +70,9 @@ private lemma mul_self_eq_smul {R : Type*} [CommRing R] {θ θ' μ : R}
     rw [sub_mul, smul_mul_assoc, Matrix.one_mul, hAM, sub_smul]
   rw [hM, Matrix.mul_assoc, ← hM, h1, mul_smul_comm, h1, smul_smul, mul_comm]
 
-/-- The bound `2 n ≤ m (m + 3)` for the multiplicity `m` of an eigenvalue `θ` of a regular graph
-with `(A - θ I)(A - θ' I) = μ J`, under the nondegeneracy conditions of the matrix
-`(A - k I)(A - θ' I)`. -/
+/-- The bound $`2 n \le m (m + 3)` for the multiplicity $`m` of an eigenvalue {lean}`θ` of a regular
+graph with $`(A - \theta I)(A - \theta' I) = \mu J`, under the nondegeneracy conditions of the
+matrix $`(A - k I)(A - \theta' I)`. -/
 private lemma two_mul_card_le_of_mul_eq {θ θ' μ : ℝ} (hreg : G.IsRegularOfDegree k)
     (hθ : (G.adjMatrix ℝ - θ • 1) * (G.adjMatrix ℝ - θ' • 1) = μ • Matrix.of (fun _ _ ↦ 1))
     (hθk : θ ≠ k) (hθθ' : θ ≠ θ') (h0 : θ' ≠ 0) (h1 : θ' ≠ -1) (hμ : (θ - k) * θ' ≠ μ) :
@@ -115,9 +121,9 @@ end Graph
 
 variable {V : Type*} [Fintype V]
 
-/-- **Seidel's absolute bound.** For a strongly regular graph with parameters `(n, k, ℓ, μ)` that
-is not complete and has `0 < μ < k`, the multiplicities `f` of `r` and `g` of `s` satisfy
-`2 n ≤ f (f + 3)` and `2 n ≤ g (g + 3)`. -/
+/-- *Seidel's absolute bound.* For a strongly regular graph with parameters
+$`(n, k, \mathcal{l}, \mu)` that is not complete and has $`0 < \mu < k`, the multiplicities $`f` of
+$`r` and $`g` of $`s` satisfy $`2 n \le f (f + 3)` and $`2 n \le g (g + 3)`. -/
 theorem IsSRGWith.two_mul_card_le {G : SimpleGraph V} [DecidableRel G.Adj]
     {n k ℓ μ : ℕ} (h : G.IsSRGWith n k ℓ μ) (hμ : 0 < μ) (hμk : μ < k) (hG : G ≠ ⊤) :
     2 * n ≤ adjEigenMultiplicity G (srgEigenvalueR k ℓ μ) *

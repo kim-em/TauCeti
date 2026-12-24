@@ -9,50 +9,54 @@ public import Mathlib.Order.Closure
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Hamiltonian.DegreeSum
 import TauCeti.Combinatorics.SimpleGraph.Join
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bondy–Chvátal closure and the theorems of Ore and Dirac
 
-A graph `H` on `n` vertices is *degree-closed* when any two distinct nonadjacent vertices of `H`
-have degree sum less than `n`. The *Bondy–Chvátal closure* of a graph `G` is the least
-degree-closed graph that contains `G`. It is the graph reached from `G` by joining, one pair at a
-time, two distinct nonadjacent vertices whose degree sum in the current graph is at least `n`,
+A graph $`H` on $`n` vertices is _degree-closed_ when any two distinct nonadjacent vertices of $`H`
+have degree sum less than $`n`. The _Bondy–Chvátal closure_ of a graph $`G` is the least
+degree-closed graph that contains $`G`. It is the graph reached from $`G` by joining, one pair at a
+time, two distinct nonadjacent vertices whose degree sum in the current graph is at least $`n`,
 until no such pair is left; the result does not depend on the order of the additions. By the
-Bondy–Chvátal lemma `SimpleGraph.isHamiltonian_sup_edge_iff`, no addition changes whether the
+Bondy–Chvátal lemma {name}`SimpleGraph.isHamiltonian_sup_edge_iff`, no addition changes whether the
 graph is Hamiltonian, so a graph is Hamiltonian if and only if its closure is. The theorems of Ore
 and Dirac follow, because under their degree conditions the closure is the complete graph.
 Adjoining a universal vertex then gives the Hamiltonian path version of Ore’s theorem.
 
 ## Main definitions
 
-* `SimpleGraph.IsDegreeClosed`: any two distinct nonadjacent vertices have degree sum less than
-  the number of vertices.
-* `SimpleGraph.degreeClosure`: the Bondy–Chvátal closure, the closure operator
-  (`ClosureOperator.ofCompletePred`) whose closed graphs are the degree-closed graphs. The closure
-  of `G` is the infimum of the degree-closed graphs that contain `G`.
+* {forward}`SimpleGraph.IsDegreeClosed`: any two distinct nonadjacent vertices have degree sum less
+  than the number of vertices.
+* {forward}`SimpleGraph.degreeClosure`: the Bondy–Chvátal closure, the closure operator
+  ({name}`ClosureOperator.ofCompletePred`) whose closed graphs are the degree-closed graphs. The
+  closure of $`G` is the infimum of the degree-closed graphs that contain $`G`.
 
 ## Main results
 
-* `SimpleGraph.isLeast_degreeClosure`: the closure is the least degree-closed graph that
-  contains `G`; `SimpleGraph.degreeClosure_eq_sInf`: it is the infimum of these graphs.
-* `SimpleGraph.eq_degreeClosure_iff_reflTransGen`: a graph is the closure of `G` if and only if
-  it is degree-closed and is reached from `G` by a finite sequence of one-edge additions.
-* `SimpleGraph.isHamiltonian_degreeClosure_iff`: a graph is Hamiltonian if and only if its
+* {forward}`SimpleGraph.isLeast_degreeClosure`: the closure is the least degree-closed graph that
+  contains $`G`; {forward}`SimpleGraph.degreeClosure_eq_sInf`: it is the infimum of these graphs.
+* {forward}`SimpleGraph.eq_degreeClosure_iff_reflTransGen`: a graph is the closure of $`G` if and
+  only if it is degree-closed and is reached from $`G` by a finite sequence of one-edge additions.
+* {forward}`SimpleGraph.isHamiltonian_degreeClosure_iff`: a graph is Hamiltonian if and only if its
   closure is.
-* `SimpleGraph.isHamiltonian_of_degreeClosure_eq_top`: a graph on at least three vertices whose
-  closure is complete is Hamiltonian.
-* `SimpleGraph.isHamiltonian_of_ore`: Ore's theorem.
-* `SimpleGraph.exists_isHamiltonian_walk_of_ore`: Ore’s degree condition for a Hamiltonian path.
-* `SimpleGraph.isHamiltonian_of_dirac`: Dirac's theorem.
+* {forward}`SimpleGraph.isHamiltonian_of_degreeClosure_eq_top`: a graph on at least three vertices
+  whose closure is complete is Hamiltonian.
+* {forward}`SimpleGraph.isHamiltonian_of_ore`: Ore's theorem.
+* {forward}`SimpleGraph.exists_isHamiltonian_walk_of_ore`: Ore’s degree condition for a Hamiltonian
+  path.
+* {forward}`SimpleGraph.isHamiltonian_of_dirac`: Dirac's theorem.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Section 4.2, Lemma 4.4.2, Theorem 4.4 and Corollary 4.4, pp. 56-57.
-* J. A. Bondy and V. Chvátal, *A method in graph theory*, Discrete Math. 15 (1976).
-* O. Ore, *Note on Hamilton circuits*, Amer. Math. Monthly 67 (1960).
-* G. A. Dirac, *Some theorems on abstract graphs*, Proc. London Math. Soc. 2 (1952).
-* R. Diestel, *Graph Theory*, Corollary 10.2.2.
+* J. A. Bondy and V. Chvátal, _A method in graph theory_, Discrete Math. 15 (1976).
+* O. Ore, _Note on Hamilton circuits_, Amer. Math. Monthly 67 (1960).
+* G. A. Dirac, _Some theorems on abstract graphs_, Proc. London Math. Soc. 2 (1952).
+* R. Diestel, _Graph Theory_, Corollary 10.2.2.
 -/
 
 public section
@@ -62,12 +66,12 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V]
 
 open Classical in
-/-- A graph is *degree-closed* when any two distinct nonadjacent vertices have degree sum less
+/-- A graph is _degree-closed_ when any two distinct nonadjacent vertices have degree sum less
 than the number of vertices. -/
 def IsDegreeClosed (H : SimpleGraph V) : Prop :=
   ∀ u v, u ≠ v → ¬H.Adj u v → H.degree u + H.degree v < Fintype.card V
 
-/-- `SimpleGraph.IsDegreeClosed` with the degrees computed from any decidability instance. -/
+/-- {name}`SimpleGraph.IsDegreeClosed` with the degrees computed from any decidability instance. -/
 theorem isDegreeClosed_iff {H : SimpleGraph V} [DecidableRel H.Adj] :
     IsDegreeClosed H ↔
       ∀ u v, u ≠ v → ¬H.Adj u v → H.degree u + H.degree v < Fintype.card V := by
@@ -94,14 +98,14 @@ theorem isDegreeClosed_sInf {s : Set (SimpleGraph V)} (hs : ∀ H ∈ s, IsDegre
   have := hs H hHs u v huv hHuv
   omega
 
-/-- The *Bondy–Chvátal closure*, the closure operator whose closed graphs are the degree-closed
-graphs. The closure of `G` is the least degree-closed graph that contains `G`
-(`SimpleGraph.isLeast_degreeClosure`), that is, the infimum of all of them
-(`SimpleGraph.degreeClosure_eq_sInf`). -/
+/-- The _Bondy–Chvátal closure_, the closure operator whose closed graphs are the degree-closed
+graphs. The closure of $`G` is the least degree-closed graph that contains $`G`
+({forward}`SimpleGraph.isLeast_degreeClosure`), that is, the infimum of all of them
+({forward}`SimpleGraph.degreeClosure_eq_sInf`). -/
 def degreeClosure : ClosureOperator (SimpleGraph V) :=
   .ofCompletePred IsDegreeClosed fun _ ↦ isDegreeClosed_sInf
 
-/-- The graphs closed under `SimpleGraph.degreeClosure` are the degree-closed graphs. -/
+/-- The graphs closed under {name}`SimpleGraph.degreeClosure` are the degree-closed graphs. -/
 @[simp]
 theorem degreeClosure_isClosed {H : SimpleGraph V} :
     degreeClosure.IsClosed H ↔ IsDegreeClosed H := by
@@ -121,8 +125,8 @@ theorem degreeClosure_le {G H : SimpleGraph V} (hGH : G ≤ H) (hH : IsDegreeClo
     degreeClosure G ≤ H :=
   degreeClosure.closure_min hGH (degreeClosure_isClosed.2 hH)
 
-/-- The universal property of the closure: for a degree-closed `H`, the closure of `G` lies below
-`H` if and only if `G` does. -/
+/-- The universal property of the closure: for a degree-closed {lean}`H`, the closure of {lean}`G`
+lies below {lean}`H` if and only if {lean}`G` does. -/
 theorem IsDegreeClosed.degreeClosure_le_iff {G H : SimpleGraph V} (hH : IsDegreeClosed H) :
     degreeClosure G ≤ H ↔ G ≤ H :=
   (degreeClosure_isClosed.2 hH).closure_le_iff
@@ -137,18 +141,19 @@ theorem degreeClosure_mono {G G' : SimpleGraph V} (h : G ≤ G') :
 theorem degreeClosure_eq_self_iff {G : SimpleGraph V} : degreeClosure G = G ↔ IsDegreeClosed G :=
   degreeClosure.isClosed_iff.symm.trans degreeClosure_isClosed
 
-/-- The closure is the least degree-closed graph that contains `G`. -/
+/-- The closure is the least degree-closed graph that contains {lean}`G`. -/
 theorem isLeast_degreeClosure (G : SimpleGraph V) :
     IsLeast {H | G ≤ H ∧ IsDegreeClosed H} (degreeClosure G) :=
   ⟨⟨le_degreeClosure G, isDegreeClosed_degreeClosure G⟩, fun _ hH ↦ degreeClosure_le hH.1 hH.2⟩
 
-/-- The closure of `G` is the infimum of all degree-closed graphs that contain `G`. -/
+/-- The closure of {lean}`G` is the infimum of all degree-closed graphs that contain {lean}`G`. -/
 theorem degreeClosure_eq_sInf (G : SimpleGraph V) :
     degreeClosure G = sInf {H | G ≤ H ∧ IsDegreeClosed H} :=
   (isLeast_degreeClosure G).isGLB.sInf_eq.symm
 
 open Classical in
-/-- A degree-closed graph reached from `G` by one-edge additions is the closure of `G`. -/
+/-- A degree-closed graph reached from {lean}`G` by one-edge additions is the closure of {lean}`G`.
+-/
 private theorem eq_degreeClosure_of_reflTransGen {G K : SimpleGraph V}
     (hK : Relation.ReflTransGen (fun K K' : SimpleGraph V ↦ ∃ u v, u ≠ v ∧ ¬K.Adj u v ∧
       Fintype.card V ≤ K.degree u + K.degree v ∧ K' = K ⊔ edge u v) G K)
@@ -183,10 +188,10 @@ private theorem exists_isDegreeClosed_reflTransGen (K : SimpleGraph V) :
       exact ⟨H, hH, .head ⟨u, v, huv, hadj, hdeg, rfl⟩ hc⟩
 
 open Classical in
-/-- The closure does not depend on the order of the additions. A graph `H` is the closure of `G`
-if and only if it is degree-closed and is reached from `G` by adding edges one at a time, each
-between two distinct nonadjacent vertices whose degrees in the graph reached before it sum to at
-least the number of vertices. -/
+/-- The closure does not depend on the order of the additions. A graph {lean}`H` is the closure of
+{lean}`G` if and only if it is degree-closed and is reached from {lean}`G` by adding edges one at a
+time, each between two distinct nonadjacent vertices whose degrees in the graph reached before it
+sum to at least the number of vertices. -/
 theorem eq_degreeClosure_iff_reflTransGen (G H : SimpleGraph V) :
     H = degreeClosure G ↔ IsDegreeClosed H ∧ Relation.ReflTransGen
       (fun K K' : SimpleGraph V ↦ ∃ u v, u ≠ v ∧ ¬K.Adj u v ∧
@@ -220,7 +225,7 @@ theorem isHamiltonian_of_degreeClosure_eq_top {G : SimpleGraph V} (hn : 3 ≤ Fi
 
 variable {G : SimpleGraph V} [DecidableRel G.Adj]
 
-/-- **Ore's theorem.** A graph on at least three vertices in which any two distinct nonadjacent
+/-- *Ore's theorem.* A graph on at least three vertices in which any two distinct nonadjacent
 vertices have degree sum at least the number of vertices is Hamiltonian. -/
 theorem isHamiltonian_of_ore (hn : 3 ≤ Fintype.card V)
     (h : ∀ u v, u ≠ v → ¬G.Adj u v → Fintype.card V ≤ G.degree u + G.degree v) :
@@ -235,16 +240,16 @@ theorem isHamiltonian_of_ore (hn : 3 ≤ Fintype.card V)
   have := isDegreeClosed_degreeClosure G u v huv hK
   omega
 
-/-- **Dirac's theorem.** A graph on `n ≥ 3` vertices in which every vertex has degree at least
-`n / 2` is Hamiltonian; the bound is written `n ≤ 2 * deg v`. -/
+/-- *Dirac's theorem.* A graph on $`n \ge 3` vertices in which every vertex has degree at least
+$`n / 2` is Hamiltonian; the bound is written $`n \le 2 \cdot \deg v`. -/
 theorem isHamiltonian_of_dirac (hn : 3 ≤ Fintype.card V)
     (h : ∀ v, Fintype.card V ≤ 2 * G.degree v) : G.IsHamiltonian :=
   isHamiltonian_of_ore hn fun u v _ _ ↦ by have := h u; have := h v; omega
 
 end Hamiltonian
 
-/-- **Ore’s condition for a Hamiltonian path.** A nonempty graph on `n` vertices in which
-every distinct nonadjacent pair has degree sum at least `n - 1` has a Hamiltonian path. -/
+/-- *Ore’s condition for a Hamiltonian path.* A nonempty graph on $`n` vertices in which
+every distinct nonadjacent pair has degree sum at least $`n - 1` has a Hamiltonian path. -/
 theorem exists_isHamiltonian_walk_of_ore {G : SimpleGraph V} [Nonempty V]
     [DecidableEq V] [DecidableRel G.Adj]
     (h : ∀ u v, u ≠ v → ¬G.Adj u v → Fintype.card V ≤ G.degree u + G.degree v + 1) :

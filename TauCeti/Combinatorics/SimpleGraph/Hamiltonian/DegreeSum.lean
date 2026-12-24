@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Mathlib.Combinatorics.SimpleGraph.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian paths with a large degree sum at their ends
 
-In a graph on at least three vertices, a Hamiltonian path `u = x₀, x₁, …, xₗ = v` whose ends
-have degree sum at least the number `n` of vertices closes up to a Hamilton cycle, possibly after
-a rotation: there is an index `i` with `u` adjacent to `xᵢ₊₁` and `xᵢ` adjacent to `v`, and then
-`xᵢ₊₁ ⋯ xₗ xᵢ ⋯ x₀` is a Hamiltonian path whose ends `xᵢ₊₁` and `u` are adjacent. This gives the
-lemma of Bondy and Chvátal that adding an edge between two vertices of degree sum at least `n` does
-not change whether a graph is Hamiltonian, the step from which the Bondy–Chvátal closure and the
-theorems of Ore and Dirac follow.
+In a graph on at least three vertices, a Hamiltonian path $`u = x_0, x_1, \ldots, x_l = v` whose
+ends have degree sum at least the number $`n` of vertices closes up to a Hamilton cycle, possibly
+after a rotation: there is an index $`i` with $`u` adjacent to $`x_{i+1}` and $`x_i` adjacent to
+$`v`, and then $`x_{i+1} \cdots x_l x_i \cdots x_0` is a Hamiltonian path whose ends $`x_{i+1}` and
+$`u` are adjacent. This gives the lemma of Bondy and Chvátal that adding an edge between two
+vertices of degree sum at least $`n` does not change whether a graph is Hamiltonian, the step from
+which the Bondy–Chvátal closure and the theorems of Ore and Dirac follow.
 
 ## Main results
 
-* `SimpleGraph.Walk.IsHamiltonian.isHamiltonian_of_adj_getVert`: in a graph on at least three
-  vertices, a Hamiltonian path `x₀ ⋯ xₗ` with `x₀` adjacent to `xᵢ₊₁` and `xᵢ` adjacent to `xₗ`
-  gives a Hamilton cycle.
-* `SimpleGraph.Walk.IsHamiltonian.isHamiltonian_of_card_le_degree_add_degree`: in a graph on at
-  least three vertices, a Hamiltonian path whose ends have degree sum at least the number of
+* {forward}`SimpleGraph.Walk.IsHamiltonian.isHamiltonian_of_adj_getVert`: in a graph on at least
+  three vertices, a Hamiltonian path $`x_0 \cdots x_l` with $`x_0` adjacent to $`x_{i+1}` and $`x_i`
+  adjacent to $`x_l` gives a Hamilton cycle.
+* {forward}`SimpleGraph.Walk.IsHamiltonian.isHamiltonian_of_card_le_degree_add_degree`: in a graph
+  on at least three vertices, a Hamiltonian path whose ends have degree sum at least the number of
   vertices gives a Hamilton cycle.
-* `SimpleGraph.isHamiltonian_sup_edge_iff`: the Bondy–Chvátal lemma; if `n ≤ deg u + deg v`,
-  then `G ⊔ edge u v` is Hamiltonian if and only if `G` is.
+* {forward}`SimpleGraph.isHamiltonian_sup_edge_iff`: the Bondy–Chvátal lemma; if
+  $`n \le \deg u + \deg v`, then {forward_lean (ns := SimpleGraph.Walk.IsHamiltonian)}`G ⊔ edge u v`
+  is Hamiltonian if and only if $`G` is.
 
 ## References
 
-* J. A. Bondy and U. S. R. Murty, *Graph Theory with Applications*, North-Holland, 1976,
+* J. A. Bondy and U. S. R. Murty, _Graph Theory with Applications_, North-Holland, 1976,
   Lemma 4.4.1.
-* J. A. Bondy and V. Chvátal, *A method in graph theory*, Discrete Math. 15 (1976).
+* J. A. Bondy and V. Chvátal, _A method in graph theory_, Discrete Math. 15 (1976).
 -/
 
 public section
@@ -47,10 +51,10 @@ variable {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} {u v : V}
 
 namespace Walk
 
-/-- **Rotation of a Hamiltonian path.** If `p = x₀ ⋯ xₗ` is a Hamiltonian path in a graph on
-at least three vertices, `x₀` is adjacent to `xᵢ₊₁` and `xᵢ` is adjacent to `xₗ`, then the graph is
-Hamiltonian: `xᵢ₊₁ ⋯ xₗ xᵢ ⋯ x₀` is a Hamiltonian path whose ends are adjacent. The adjacency of
-`xᵢ` and `xₗ` forces `i < l`. -/
+/-- *Rotation of a Hamiltonian path.* If $`p = x_0 \cdots x_l` is a Hamiltonian path in a graph on
+at least three vertices, $`x_0` is adjacent to $`x_{i+1}` and $`x_i` is adjacent to $`x_l`, then the
+graph is Hamiltonian: $`x_{i+1} \cdots x_l x_i \cdots x_0` is a Hamiltonian path whose ends are
+adjacent. The adjacency of $`x_i` and $`x_l` forces $`i < l`. -/
 theorem IsHamiltonian.isHamiltonian_of_adj_getVert {p : G.Walk u v} (hp : p.IsHamiltonian)
     (hn : 3 ≤ Fintype.card V) {i : ℕ} (hu : G.Adj u (p.getVert (i + 1)))
     (hv : G.Adj (p.getVert i) v) : G.IsHamiltonian := by
@@ -72,7 +76,7 @@ theorem IsHamiltonian.isHamiltonian_of_adj_getVert {p : G.Walk u v} (hp : p.IsHa
   simp only [q, length_append, length_cons, length_reverse, drop_length, take_length]
   omega
 
-/-- **Ore's crossing argument.** A Hamiltonian path whose ends have degree sum at least the
+/-- *Ore's crossing argument.* A Hamiltonian path whose ends have degree sum at least the
 number of vertices, on at least three vertices, gives a Hamilton cycle. -/
 theorem IsHamiltonian.isHamiltonian_of_card_le_degree_add_degree [DecidableRel G.Adj]
     {p : G.Walk u v} (hp : p.IsHamiltonian) (hn : 3 ≤ Fintype.card V)
@@ -109,9 +113,9 @@ theorem IsHamiltonian.isHamiltonian_of_card_le_degree_add_degree [DecidableRel G
 
 end Walk
 
-/-- **The Bondy–Chvátal lemma.** If the degrees of `u` and `v` in `G` sum to at least the number
-of vertices, then `G ⊔ edge u v` is Hamiltonian if and only if `G` is. The lemma is of interest when
-`u ≠ v` are nonadjacent; otherwise `G ⊔ edge u v = G`. -/
+/-- *The Bondy–Chvátal lemma.* If the degrees of {lean}`u` and {lean}`v` in {lean}`G` sum to at
+least the number of vertices, then {lean}`G ⊔ edge u v` is Hamiltonian if and only if {lean}`G` is.
+The lemma is of interest when $`u \ne v` are nonadjacent; otherwise {lean}`G ⊔ edge u v = G`. -/
 theorem isHamiltonian_sup_edge_iff [DecidableRel G.Adj]
     (hdeg : Fintype.card V ≤ G.degree u + G.degree v) :
     (G ⊔ edge u v).IsHamiltonian ↔ G.IsHamiltonian := by

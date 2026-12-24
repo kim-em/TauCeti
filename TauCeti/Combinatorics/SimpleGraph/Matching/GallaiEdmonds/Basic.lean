@@ -8,69 +8,75 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 public import TauCeti.Combinatorics.SimpleGraph.Matching.Berge
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gallai–Edmonds sets and deleting a vertex of `A(G)`
+# The Gallai–Edmonds sets and deleting a vertex of $`A(G)`
 
-The Gallai–Edmonds structure theorem describes the maximum matchings of a finite graph `G` through
+The Gallai–Edmonds structure theorem describes the maximum matchings of a finite graph $`G` through
 a partition of its vertices into three sets:
 
-* `D(G)`, the vertices missed by some maximum matching;
-* `A(G)`, the vertices outside `D(G)` with a neighbour in `D(G)`;
-* `C(G)`, the remaining vertices.
+* $`D(G)`, the vertices missed by some maximum matching;
+* $`A(G)`, the vertices outside $`D(G)` with a neighbour in $`D(G)`;
+* $`C(G)`, the remaining vertices.
 
-Every maximum matching covers `A(G)` and `C(G)`, and no vertex of `C(G)` is adjacent to a vertex of
-`D(G)`. This file defines the three sets, proves these facts, and proves the *stability lemma*
-that the decomposition is built on: deleting a vertex `a ∈ A(G)` lowers the matching number by
-exactly one and leaves the three sets unchanged apart from removing `a` from `A(G)`. Deleting the
-vertices of `A(G)` one at a time thus separates `D(G)` from `C(G)` without changing them; this is
-the route to showing that the components of the subgraph on `D(G)` are factor-critical and that
-the subgraph on `C(G)` has a perfect matching.
+Every maximum matching covers $`A(G)` and $`C(G)`, and no vertex of $`C(G)` is adjacent to a vertex
+of $`D(G)`. This file defines the three sets, proves these facts, and proves the _stability lemma_
+that the decomposition is built on: deleting a vertex $`a \in A(G)` lowers the matching number by
+exactly one and leaves the three sets unchanged apart from removing $`a` from $`A(G)`. Deleting the
+vertices of $`A(G)` one at a time thus separates $`D(G)` from $`C(G)` without changing them; this is
+the route to showing that the components of the subgraph on $`D(G)` are factor-critical and that the
+subgraph on $`C(G)` has a perfect matching.
 
-The graph `G − a` is represented by Mathlib's `G.deleteIncidenceSet a`, which keeps the vertex `a`
-but deletes its edges. The isolated vertex `a` is missed by every matching, so it lies in the set
-`D` of `G.deleteIncidenceSet a`; apart from it, the sets are those of the graph with `a` deleted.
+The graph $`G - a` is represented by Mathlib's {name}`SimpleGraph.deleteIncidenceSet` applied to
+$`G` and $`a`, which keeps the vertex $`a` but deletes its edges. The isolated vertex $`a` is missed
+by every matching, so it lies in the set $`D` of {name}`SimpleGraph.deleteIncidenceSet` applied to
+$`G` and $`a`; apart from it, the sets are those of the graph with $`a` deleted.
 
 ## Main definitions
 
-* `SimpleGraph.gallaiEdmondsD G`, `SimpleGraph.gallaiEdmondsA G`, `SimpleGraph.gallaiEdmondsC G`:
-  the sets `D(G)`, `A(G)` and `C(G)`.
+* {forward_lean}`SimpleGraph.gallaiEdmondsD G`, {forward_lean}`SimpleGraph.gallaiEdmondsA G`,
+  {forward_lean}`SimpleGraph.gallaiEdmondsC G`: the sets $`D(G)`, $`A(G)` and $`C(G)`.
 
 ## Main results
 
-* `SimpleGraph.Subgraph.IsMaximumMatching.mem_verts_of_notMem_gallaiEdmondsD`: every maximum
-  matching covers each vertex outside `D(G)`.
-* `SimpleGraph.not_adj_of_mem_gallaiEdmondsC_of_mem_gallaiEdmondsD`: no vertex of `C(G)` is
-  adjacent to a vertex of `D(G)`.
-* `SimpleGraph.gallaiEdmondsD_eq_empty_iff`: on a finite vertex type, `D(G)` is empty if and only if
-  `G` has a perfect matching.
-* `SimpleGraph.matchingNum_deleteIncidenceSet_add_one`,
-  `SimpleGraph.gallaiEdmondsD_deleteIncidenceSet`, `SimpleGraph.gallaiEdmondsA_deleteIncidenceSet`
-  and `SimpleGraph.gallaiEdmondsC_deleteIncidenceSet`: **the stability lemma**. On a finite vertex
-  type, for `a ∈ A(G)`, `ν(G − a) + 1 = ν(G)`, and `G − a` has the sets `D(G) ∪ {a}`,
-  `A(G) \ {a}` and `C(G)`.
+* {forward}`SimpleGraph.Subgraph.IsMaximumMatching.mem_verts_of_notMem_gallaiEdmondsD`: every
+  maximum matching covers each vertex outside $`D(G)`.
+* {forward}`SimpleGraph.not_adj_of_mem_gallaiEdmondsC_of_mem_gallaiEdmondsD`: no vertex of $`C(G)`
+  is adjacent to a vertex of $`D(G)`.
+* {forward}`SimpleGraph.gallaiEdmondsD_eq_empty_iff`: on a finite vertex type, $`D(G)` is empty if
+  and only if $`G` has a perfect matching.
+* {forward}`SimpleGraph.matchingNum_deleteIncidenceSet_add_one`,
+  {forward}`SimpleGraph.gallaiEdmondsD_deleteIncidenceSet`,
+  {forward}`SimpleGraph.gallaiEdmondsA_deleteIncidenceSet` and
+  {forward}`SimpleGraph.gallaiEdmondsC_deleteIncidenceSet`: *the stability lemma*. On a finite
+  vertex type, for $`a \in A(G)`, $`\nu(G - a) + 1 = \nu(G)`, and $`G - a` has the sets
+  $`D(G) \cup \{a\}`, $`A(G) \setminus \{a\}` and $`C(G)`.
 
-* `SimpleGraph.gallaiEdmondsA_induction_on`: induction on finite graphs by isolating vertices of
-  `A(G)` until it is empty.
+* {forward}`SimpleGraph.gallaiEdmondsA_induction_on`: induction on finite graphs by isolating
+  vertices of $`A(G)` until it is empty.
 
 ## Implementation notes
 
-The inclusion `D(G − a) ⊆ D(G) ∪ {a}` is the heart of the stability lemma. Let `N` be a matching
-with `ν(G) − 1` edges that misses `a` and a vertex `u ≠ a`; we find a maximum matching of `G` that
-misses `u`. Choose a neighbour `d ∈ D(G)` of `a` and a maximum matching `M` missing `d`; we may
-assume that `M` covers `u`. Following the edges of the symmetric difference of `M` and `N` from `u`
-(`SimpleGraph.Subgraph.IsMatching.exists_isAugmentingPath_or_exists_isMatching`) either exchanges
-`u` in `M` for a vertex `M` misses, or gives an augmenting path for `N` from a vertex `z` to `u`
-whose exchange in `M` removes `z` and `u`. In the second case `z = a`, since otherwise exchanging
-the path in `N` would give a maximum matching missing `a`, and adding the edge `ad` to the
-exchanged `M` gives a maximum matching missing `u`.
+The inclusion $`D(G - a) \subseteq D(G) \cup \{a\}` is the heart of the stability lemma. Let $`N` be
+a matching with $`\nu(G) - 1` edges that misses $`a` and a vertex $`u \ne a`; we find a maximum
+matching of $`G` that misses $`u`. Choose a neighbour $`d \in D(G)` of $`a` and a maximum matching
+$`M` missing $`d`; we may assume that $`M` covers $`u`. Following the edges of the symmetric
+difference of $`M` and $`N` from $`u`
+({name}`SimpleGraph.Subgraph.IsMatching.exists_isAugmentingPath_or_exists_isMatching`) either
+exchanges $`u` in $`M` for a vertex $`M` misses, or gives an augmenting path for $`N` from a vertex
+$`z` to $`u` whose exchange in $`M` removes $`z` and $`u`. In the second case $`z = a`, since
+otherwise exchanging the path in $`N` would give a maximum matching missing $`a`, and adding the
+edge $`ad` to the exchanged $`M` gives a maximum matching missing $`u`.
 
 ## References
 
-* T. Gallai, *Maximale Systeme unabhängiger Kanten*, Magyar Tud. Akad. Mat. Kutató Int. Közl. 9
+* T. Gallai, _Maximale Systeme unabhängiger Kanten_, Magyar Tud. Akad. Mat. Kutató Int. Közl. 9
   (1964), 401–413.
-* J. Edmonds, *Paths, trees, and flowers*, Canad. J. Math. 17 (1965), 449–467.
-* M. X. Goemans, *Advanced Combinatorial Optimization*, MIT course 18.438, Lecture 3 (2009),
+* J. Edmonds, _Paths, trees, and flowers_, Canad. J. Math. 17 (1965), 449–467.
+* M. X. Goemans, _Advanced Combinatorial Optimization_, MIT course 18.438, Lecture 3 (2009),
   Theorem 2, p. 3-2.
 -/
 
@@ -82,20 +88,20 @@ namespace SimpleGraph
 
 variable {V : Type*} {G : SimpleGraph V} {a v w : V}
 
-/-! ### The sets `D(G)`, `A(G)` and `C(G)` -/
+/-! ### The sets $`D(G)`, $`A(G)` and $`C(G)` -/
 
-/-- The set `D(G)` of the Gallai–Edmonds decomposition: the vertices missed by some maximum
-matching of `G`. -/
+/-- The set $`D(G)` of the Gallai–Edmonds decomposition: the vertices missed by some maximum
+matching of {lean}`G`. -/
 def gallaiEdmondsD (G : SimpleGraph V) : Set V :=
   {v | ∃ M : G.Subgraph, M.IsMaximumMatching ∧ v ∉ M.verts}
 
-/-- The set `A(G)` of the Gallai–Edmonds decomposition: the vertices outside `D(G)` with a
-neighbour in `D(G)`. -/
+/-- The set $`A(G)` of the Gallai–Edmonds decomposition: the vertices outside $`D(G)` with a
+neighbour in $`D(G)`. -/
 def gallaiEdmondsA (G : SimpleGraph V) : Set V :=
   {v | v ∉ G.gallaiEdmondsD ∧ ∃ w ∈ G.gallaiEdmondsD, G.Adj v w}
 
-/-- The set `C(G)` of the Gallai–Edmonds decomposition: the vertices in neither `D(G)` nor
-`A(G)`. -/
+/-- The set $`C(G)` of the Gallai–Edmonds decomposition: the vertices in neither $`D(G)` nor
+$`A(G)`. -/
 def gallaiEdmondsC (G : SimpleGraph V) : Set V :=
   {v | v ∉ G.gallaiEdmondsD ∧ v ∉ G.gallaiEdmondsA}
 
@@ -103,7 +109,7 @@ theorem mem_gallaiEdmondsD_iff :
     v ∈ G.gallaiEdmondsD ↔ ∃ M : G.Subgraph, M.IsMaximumMatching ∧ v ∉ M.verts :=
   Iff.rfl
 
-/-- A vertex lies outside `D(G)` exactly when every maximum matching covers it. -/
+/-- A vertex lies outside $`D(G)` exactly when every maximum matching covers it. -/
 theorem notMem_gallaiEdmondsD_iff :
     v ∉ G.gallaiEdmondsD ↔ ∀ M : G.Subgraph, M.IsMaximumMatching → v ∈ M.verts := by
   simp [mem_gallaiEdmondsD_iff]
@@ -118,7 +124,7 @@ theorem mem_gallaiEdmondsC_iff :
     v ∈ G.gallaiEdmondsC ↔ v ∉ G.gallaiEdmondsD ∧ v ∉ G.gallaiEdmondsA :=
   Iff.rfl
 
-/-- Every maximum matching covers each vertex outside `D(G)`. -/
+/-- Every maximum matching covers each vertex outside $`D(G)`. -/
 theorem Subgraph.IsMaximumMatching.mem_verts_of_notMem_gallaiEdmondsD {M : G.Subgraph}
     (hM : M.IsMaximumMatching) (hv : v ∉ G.gallaiEdmondsD) : v ∈ M.verts :=
   notMem_gallaiEdmondsD_iff.mp hv M hM
@@ -132,27 +138,27 @@ theorem disjoint_gallaiEdmondsD_gallaiEdmondsC : Disjoint G.gallaiEdmondsD G.gal
 theorem disjoint_gallaiEdmondsA_gallaiEdmondsC : Disjoint G.gallaiEdmondsA G.gallaiEdmondsC :=
   Set.disjoint_left.mpr fun _ hA hC ↦ (mem_gallaiEdmondsC_iff.mp hC).2 hA
 
-/-- `C(G)` is the complement of `D(G) ∪ A(G)`. -/
+/-- $`C(G)` is the complement of $`D(G) \cup A(G)`. -/
 theorem gallaiEdmondsC_eq_compl : G.gallaiEdmondsC = (G.gallaiEdmondsD ∪ G.gallaiEdmondsA)ᶜ := by
   ext v
   simp only [mem_gallaiEdmondsC_iff, mem_compl_iff, mem_union, not_or]
 
-/-- The sets `D(G)`, `A(G)` and `C(G)` cover every vertex. -/
+/-- The sets $`D(G)`, $`A(G)` and $`C(G)` cover every vertex. -/
 theorem gallaiEdmondsD_union_gallaiEdmondsA_union_gallaiEdmondsC :
     G.gallaiEdmondsD ∪ G.gallaiEdmondsA ∪ G.gallaiEdmondsC = univ := by
   rw [gallaiEdmondsC_eq_compl, union_compl_self]
 
-/-- No vertex of `C(G)` is adjacent to a vertex of `D(G)`. -/
+/-- No vertex of $`C(G)` is adjacent to a vertex of $`D(G)`. -/
 theorem not_adj_of_mem_gallaiEdmondsC_of_mem_gallaiEdmondsD (hv : v ∈ G.gallaiEdmondsC)
     (hw : w ∈ G.gallaiEdmondsD) : ¬G.Adj v w :=
   fun hvw ↦ hv.2 ⟨hv.1, w, hw, hvw⟩
 
-/-- In the edgeless graph every vertex lies in `D`: its only maximum matching is empty. -/
+/-- In the edgeless graph every vertex lies in $`D`: its only maximum matching is empty. -/
 @[simp]
 theorem gallaiEdmondsD_bot : (⊥ : SimpleGraph V).gallaiEdmondsD = univ :=
   eq_univ_of_forall fun _ ↦ ⟨⊥, Subgraph.isMaximumMatching_of_bot_iff.mpr rfl, by simp⟩
 
-/-- On a finite vertex type, `D(G)` is empty if and only if `G` has a perfect matching. -/
+/-- On a finite vertex type, $`D(G)` is empty if and only if {lean}`G` has a perfect matching. -/
 theorem gallaiEdmondsD_eq_empty_iff [Finite V] :
     G.gallaiEdmondsD = ∅ ↔ ∃ M : G.Subgraph, M.IsPerfectMatching := by
   refine ⟨fun h ↦ ?_, fun ⟨M, hM⟩ ↦ eq_empty_of_forall_notMem fun v ⟨N, hN, hvN⟩ ↦ hvN ?_⟩
@@ -172,8 +178,9 @@ variable {M N : G.Subgraph}
 
 variable [Finite V]
 
-/-- For `a ∈ A(G)`, deleting the edge at `a` from a maximum matching `M` gives a matching of
-`G − a` that lies inside `M` and has one edge fewer than the matching number of `G`. -/
+/-- For $`a \in A(G)`, deleting the edge at {lean}`a` from a maximum matching {lean}`M` gives a
+matching of $`G - a` that lies inside {lean}`M` and has one edge fewer than the matching number of
+{lean}`G`. -/
 private lemma exists_isMatching_of_mem_gallaiEdmondsA (ha : a ∈ G.gallaiEdmondsA)
     (hM : M.IsMaximumMatching) :
     ∃ N : (G.deleteIncidenceSet a).Subgraph, N.IsMatching ∧ N.verts ⊆ M.verts ∧
@@ -187,9 +194,9 @@ private lemma exists_isMatching_of_mem_gallaiEdmondsA (ha : a ∈ G.gallaiEdmond
   rw [Subgraph.deleteVerts_verts]
   exact ncard_sdiff_pair_add_two hab.ne haM hab.snd_mem
 
-/-- Let `M` be a maximum matching that covers `a` and `u ≠ a` and misses a neighbour `d` of `a`. If
-some matching has the vertices of `M` other than `a` and `u`, then adding the edge `ad` to it gives
-a maximum matching missing `u`. -/
+/-- Let {lean}`M` be a maximum matching that covers {lean}`a` and $`u \ne a` and misses a neighbour
+{lean}`d` of {lean}`a`. If some matching has the vertices of {lean}`M` other than {lean}`a` and
+{lean}`u`, then adding the edge $`ad` to it gives a maximum matching missing {lean}`u`. -/
 private lemma mem_gallaiEdmondsD_of_isMatching_verts_eq {M' : G.Subgraph} (hM : M.IsMaximumMatching)
     {d u : V} (had : G.Adj a d) (hdM : d ∉ M.verts) (haM : a ∈ M.verts) (huM : u ∈ M.verts)
     (hau : a ≠ u) (hM' : M'.IsMatching) (hM'v : M'.verts = M.verts \ {a, u}) :
@@ -206,8 +213,8 @@ private lemma mem_gallaiEdmondsD_of_isMatching_verts_eq {M' : G.Subgraph} (hM : 
   rw [Subgraph.verts_sup, subgraphOfAdj_verts, ncard_union_eq hdisj, hM'v, ncard_pair had.ne,
     ncard_sdiff_pair_add_two hau haM huM]
 
-/-- For `a ∈ A(G)`, a matching with one edge fewer than the matching number that misses `a` misses
-no vertex other than `a` outside `D(G)`. -/
+/-- For $`a \in A(G)`, a matching with one edge fewer than the matching number that misses {lean}`a`
+misses no vertex other than {lean}`a` outside $`D(G)`. -/
 private lemma mem_gallaiEdmondsD_of_isMatching (ha : a ∈ G.gallaiEdmondsA) (hN : N.IsMatching)
     (haN : a ∉ N.verts) (hcard : N.edgeSet.encard + 1 = G.matchingNum) {u : V}
     (huN : u ∉ N.verts) (hua : u ≠ a) : u ∈ G.gallaiEdmondsD := by
@@ -238,8 +245,8 @@ private lemma mem_gallaiEdmondsD_of_isMatching (ha : a ∈ G.gallaiEdmondsA) (hN
     have := (ncard_pos (toFinite M.verts)).mpr ⟨u, huM⟩
     omega
 
-/-- **The stability lemma**, matching number: on a finite vertex type, deleting a vertex
-`a ∈ A(G)` lowers the matching number by exactly one. -/
+/-- *The stability lemma*, matching number: on a finite vertex type, deleting a vertex
+$`a \in A(G)` lowers the matching number by exactly one. -/
 theorem matchingNum_deleteIncidenceSet_add_one (ha : a ∈ G.gallaiEdmondsA) :
     (G.deleteIncidenceSet a).matchingNum + 1 = G.matchingNum := by
   obtain ⟨M, hM⟩ := G.exists_isMaximumMatching matchingNum_ne_top_of_finite
@@ -255,8 +262,9 @@ theorem matchingNum_deleteIncidenceSet_add_one (ha : a ∈ G.gallaiEdmondsA) :
     gcongr
     exact hK.encard_edgeSet_le_matchingNum
 
-/-- **The stability lemma**, the set `D`: on a finite vertex type, for `a ∈ A(G)`, the vertices
-missed by some maximum matching of `G − a` are those of `D(G)` and the isolated vertex `a`. -/
+/-- *The stability lemma*, the set $`D`: on a finite vertex type, for $`a \in A(G)`, the vertices
+missed by some maximum matching of $`G - a` are those of $`D(G)` and the isolated vertex {lean}`a`.
+-/
 theorem gallaiEdmondsD_deleteIncidenceSet (ha : a ∈ G.gallaiEdmondsA) :
     (G.deleteIncidenceSet a).gallaiEdmondsD = insert a G.gallaiEdmondsD := by
   have hν := matchingNum_deleteIncidenceSet_add_one ha
@@ -275,8 +283,8 @@ theorem gallaiEdmondsD_deleteIncidenceSet (ha : a ∈ G.gallaiEdmondsA) :
       exact ⟨K, Subgraph.isMaximumMatching_iff_encard_edgeSet_eq.mpr
         ⟨hK, WithTop.add_right_cancel ENat.one_ne_top (hKe.trans hν.symm)⟩, fun h ↦ hvM (hKM h)⟩
 
-/-- **The stability lemma**, the set `A`: on a finite vertex type, for `a ∈ A(G)`, the set `A` of
-`G − a` is `A(G) \ {a}`. -/
+/-- *The stability lemma*, the set $`A`: on a finite vertex type, for $`a \in A(G)`, the set $`A` of
+$`G - a` is $`A(G) \setminus \{a\}`. -/
 theorem gallaiEdmondsA_deleteIncidenceSet (ha : a ∈ G.gallaiEdmondsA) :
     (G.deleteIncidenceSet a).gallaiEdmondsA = G.gallaiEdmondsA \ {a} := by
   ext v
@@ -288,8 +296,8 @@ theorem gallaiEdmondsA_deleteIncidenceSet (ha : a ∈ G.gallaiEdmondsA) :
   · rintro ⟨⟨hvD, w, hw, hvw⟩, hva⟩
     exact ⟨⟨hva, hvD⟩, w, .inr hw, hvw, hva, fun h ↦ ha.1 (h ▸ hw)⟩
 
-/-- **The stability lemma**, the set `C`: on a finite vertex type, for `a ∈ A(G)`, the set `C` of
-`G − a` is `C(G)`. -/
+/-- *The stability lemma*, the set $`C`: on a finite vertex type, for $`a \in A(G)`, the set $`C` of
+$`G - a` is $`C(G)`. -/
 theorem gallaiEdmondsC_deleteIncidenceSet (ha : a ∈ G.gallaiEdmondsA) :
     (G.deleteIncidenceSet a).gallaiEdmondsC = G.gallaiEdmondsC := by
   ext v
@@ -302,8 +310,8 @@ theorem gallaiEdmondsC_deleteIncidenceSet (ha : a ∈ G.gallaiEdmondsA) :
   · rintro ⟨hvD, hvA⟩
     exact ⟨⟨fun h ↦ hvA (h ▸ ha), hvD⟩, fun h ↦ absurd h hvA⟩
 
-/-- To prove a property of finite graphs, it suffices to prove it when `A(G)` is empty and to
-recover it for `G` from the graph obtained by isolating any vertex in `A(G)`. -/
+/-- To prove a property of finite graphs, it suffices to prove it when $`A(G)` is empty and to
+recover it for {lean}`G` from the graph obtained by isolating any vertex in $`A(G)`. -/
 theorem gallaiEdmondsA_induction_on (G : SimpleGraph V) {P : SimpleGraph V → Prop}
     (hbase : ∀ H, H.gallaiEdmondsA = ∅ → P H)
     (hstep : ∀ H a, a ∈ H.gallaiEdmondsA → P (H.deleteIncidenceSet a) → P H) : P G := by

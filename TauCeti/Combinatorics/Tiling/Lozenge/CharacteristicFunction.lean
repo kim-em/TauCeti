@@ -13,43 +13,51 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import TauCeti.Analysis.SpecialFunctions.Complex.Exp.NegOfRealMulI
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TwoMulIntMulPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic function of lozenge type weights and its zeros
 
-For type weights `w = (w₁, w₂, w₃)` of the lozenge dimer model, the characteristic function is
-`P_w(θ, φ) = w₃ + w₂ e^{iθ} + w₁ e^{−iφ}` (`TauCeti.lozengeCharFun`), and `w` is liquid when the
-strict triangle inequalities hold (`TauCeti.IsLiquidWeights`); liquid weights are positive. For
-`d ∈ ℤ²` the normalized Fourier integral of `1 / P_w` is
-`G_w(d) = (4π²)⁻¹ ∫∫_{[0,2π]²} e^{i(d₁θ + d₂φ)} / P_w(θ, φ) dθ dφ` (`TauCeti.lozengeKernel`),
-the formula by which the references define the infinite inverse Kasteleyn kernel. It is a Bochner
-integral, so it is defined for all `w` and equals `0` when `1 / P_w` is not integrable on the
-torus. This file does not prove the identities making `G_w` an inverse of the Kasteleyn matrix,
-nor the integrability of `1 / P_w` for liquid weights, where `P_w` has zeros.
+For type weights $`w = (w_1, w_2, w_3)` of the lozenge dimer model, the characteristic function is
+$`P_w(\theta, \varphi) = w_3 + w_2 e^{i\theta} + w_1 e^{-i\varphi}`
+({forward}`TauCeti.lozengeCharFun`), and $`w` is liquid when the strict triangle inequalities hold
+({forward}`TauCeti.IsLiquidWeights`); liquid weights are positive. For $`d \in \mathbb{Z}^2` the
+normalized Fourier integral of $`1 / P_w` is
+$`G_w(d) = (4\pi^2)^{-1} \iint_{[0,2\pi]^2} e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi) \, d\theta \, d\varphi`
+({forward}`TauCeti.lozengeKernel`), the formula by which the references define the infinite inverse
+Kasteleyn kernel. It is a Bochner integral, so it is defined for all $`w` and equals $`0` when
+$`1 / P_w` is not integrable on the torus. This file does not prove the identities making $`G_w` an
+inverse of the Kasteleyn matrix, nor the integrability of $`1 / P_w` for liquid weights, where
+$`P_w` has zeros.
 
-The main result locates the zeros of `P_w` for liquid `w`
-(`TauCeti.lozengeCharFun_eq_zero_iff`): modulo `2π` in each variable they are exactly
-`(θ₀, φ₀)` and `(−θ₀, −φ₀)`, where
-`θ₀ = arccos ((w₁² − w₂² − w₃²) / (2 w₂ w₃))` and `φ₀ = arccos ((w₂² − w₁² − w₃²) / (2 w₁ w₃))`
-(`TauCeti.lozengeZeroAngleFst`, `TauCeti.lozengeZeroAngleSnd`) both lie in `(0, π)`, so
-`θ₀, φ₀ ∉ πℤ`. These are the exterior angles `π − θ₁` and `π − θ₂` of the triangle with sides
-`w₁, w₂, w₃`, `θ_k` being the angle opposite `w_k`: `P_w(θ, φ) = 0` says that the three vectors
-`w₃`, `w₂ e^{iθ}` and `w₁ e^{−iφ}` close up into this triangle. At every zero the partial
-derivatives `i w₂ e^{iθ}` and `−i w₁ e^{−iφ}` are linearly independent over `ℝ`
-(`TauCeti.linearIndependent_deriv_lozengeCharFun`), that is, the real Jacobian of `P_w` is
-invertible there: its determinant is `w₁ w₂ sin(θ + φ)`, and at a zero
-`w₁ sin(θ + φ) = −w₃ sin θ ≠ 0` (`TauCeti.mul_sin_add_eq_of_lozengeCharFun_eq_zero`).
-Equivalently, the real derivative of `(θ, φ) ↦ P_w(θ, φ)` (`TauCeti.hasFDerivAt_lozengeCharFun`),
-which sends `(a, b)` to `a (i w₂ e^{iθ}) + b (−i w₁ e^{−iφ})`, is injective at every zero
-(`TauCeti.IsLiquidWeights.exists_hasFDerivAt_injective`).
+The main result locates the zeros of $`P_w` for liquid $`w`
+({forward}`TauCeti.lozengeCharFun_eq_zero_iff`): modulo $`2\pi` in each variable they are exactly
+$`(\theta_0, \varphi_0)` and $`(-\theta_0, -\varphi_0)`, where
+$`\theta_0 = \operatorname{arccos}((w_1^2 - w_2^2 - w_3^2) / (2 w_2 w_3))` and
+$`\varphi_0 = \operatorname{arccos}((w_2^2 - w_1^2 - w_3^2) / (2 w_1 w_3))`
+({forward}`TauCeti.lozengeZeroAngleFst`, {forward}`TauCeti.lozengeZeroAngleSnd`) both lie in
+$`(0, \pi)`, so $`\theta_0, \varphi_0 \notin \pi\mathbb{Z}`. These are the exterior angles
+$`\pi - \theta_1` and $`\pi - \theta_2` of the triangle with sides $`w_1, w_2, w_3`, $`\theta_k`
+being the angle opposite $`w_k`: $`P_w(\theta, \varphi) = 0` says that the three vectors $`w_3`,
+$`w_2 e^{i\theta}` and $`w_1 e^{-i\varphi}` close up into this triangle. At every zero the partial
+derivatives $`i w_2 e^{i\theta}` and $`-i w_1 e^{-i\varphi}` are linearly independent over
+$`\mathbb{R}` ({forward}`TauCeti.linearIndependent_deriv_lozengeCharFun`), that is, the real
+Jacobian of $`P_w` is invertible there: its determinant is $`w_1 w_2 \sin(\theta + \varphi)`, and at
+a zero $`w_1 \sin(\theta + \varphi) = -w_3 \sin \theta \ne 0`
+({forward}`TauCeti.mul_sin_add_eq_of_lozengeCharFun_eq_zero`). Equivalently, the real derivative of
+$`(\theta, \varphi) \mapsto P_w(\theta, \varphi)` ({forward}`TauCeti.hasFDerivAt_lozengeCharFun`),
+which sends $`(a, b)` to $`a (i w_2 e^{i\theta}) + b (-i w_1 e^{-i\varphi})`, is injective at every
+zero ({forward}`TauCeti.IsLiquidWeights.exists_hasFDerivAt_injective`).
 
 ## References
 
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Theorem 4.11.
-* R. Kenyon, *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009),
+* R. Kenyon, _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009),
   Section 6.1.
-* R. Kenyon, A. Okounkov, S. Sheffield, *Dimers and amoebae*, Ann. of Math. 163 (2006),
+* R. Kenyon, A. Okounkov, S. Sheffield, _Dimers and amoebae_, Ann. of Math. 163 (2006),
   Theorem 4.3.
 -/
 
@@ -61,8 +69,8 @@ open Complex Set MeasureTheory
 
 namespace TauCeti
 
-/-- The characteristic function `P_w(θ, φ) = w₃ + w₂ e^{iθ} + w₁ e^{−iφ}` of the type weights
-`w = (w₁, w₂, w₃)`. -/
+/-- The characteristic function $`P_w(\theta, \varphi) = w_3 + w_2 e^{i\theta} + w_1 e^{-i\varphi}`
+of the type weights $`w = (w_1, w_2, w_3)`. -/
 def lozengeCharFun (w₁ w₂ w₃ θ φ : ℝ) : ℂ :=
   w₃ + w₂ * exp (θ * I) + w₁ * exp (-(φ * I))
 
@@ -71,7 +79,7 @@ theorem lozengeCharFun_def (w₁ w₂ w₃ θ φ : ℝ) :
     lozengeCharFun w₁ w₂ w₃ θ φ = w₃ + w₂ * exp (θ * I) + w₁ * exp (-(φ * I)) :=
   (rfl)
 
-/-- The characteristic function `P_w` is continuous on `ℝ²`. -/
+/-- The characteristic function $`P_w` is continuous on $`\mathbb{R}^2`. -/
 theorem continuous_lozengeCharFun (w₁ w₂ w₃ : ℝ) :
     Continuous fun p : ℝ × ℝ => lozengeCharFun w₁ w₂ w₃ p.1 p.2 := by
   simp only [lozengeCharFun_def]
@@ -86,14 +94,14 @@ theorem isLiquidWeights_iff {w₁ w₂ w₃ : ℝ} :
     IsLiquidWeights w₁ w₂ w₃ ↔ w₁ < w₂ + w₃ ∧ w₂ < w₁ + w₃ ∧ w₃ < w₁ + w₂ :=
   Iff.rfl
 
-/-- The normalized Fourier integral of `1 / P_w`,
-`G_w(d) = (4π²)⁻¹ ∫∫_{[0,2π]²} e^{i(d₁θ + d₂φ)} / P_w(θ, φ) dθ dφ`, the formula by which the
-references define the infinite inverse Kasteleyn kernel. As a Bochner integral it is total: it
-equals `0` when `1 / P_w` is not integrable on the torus, and it is a genuine integral when
-`1 / P_w` is integrable, for instance when `P_w` is bounded away from `0`, as for
-`w = (1, 1, 3)`. The identities making `G_w` an inverse of the Kasteleyn matrix, and the
-integrability of `1 / P_w` for liquid weights, where `P_w` has zeros, are not proved in this
-file. -/
+/-- The normalized Fourier integral of $`1 / P_w`,
+$`G_w(d) = (4\pi^2)^{-1} \iint_{[0,2\pi]^2} e^{i(d_1\theta + d_2\varphi)} / P_w(\theta, \varphi) \, d\theta \, d\varphi`,
+the formula by which the references define the infinite inverse Kasteleyn kernel. As a Bochner
+integral it is total: it equals $`0` when $`1 / P_w` is not integrable on the torus, and it is a
+genuine integral when $`1 / P_w` is integrable, for instance when $`P_w` is bounded away from $`0`,
+as for $`w = (1, 1, 3)`. The identities making $`G_w` an inverse of the Kasteleyn matrix, and the
+integrability of $`1 / P_w` for liquid weights, where $`P_w` has zeros, are not proved in this file.
+-/
 def lozengeKernel (w₁ w₂ w₃ : ℝ) (d : ℤ × ℤ) : ℂ :=
   ((4 * Real.pi ^ 2)⁻¹ : ℝ) • ∫ p in Ioc 0 (2 * Real.pi) ×ˢ Ioc 0 (2 * Real.pi),
     exp ((d.1 * p.1 + d.2 * p.2 : ℝ) * I) / lozengeCharFun w₁ w₂ w₃ p.1 p.2
@@ -105,46 +113,48 @@ theorem lozengeKernel_def (w₁ w₂ w₃ : ℝ) (d : ℤ × ℤ) :
         exp ((d.1 * p.1 + d.2 * p.2 : ℝ) * I) / lozengeCharFun w₁ w₂ w₃ p.1 p.2 :=
   (rfl)
 
-/-- The angle `θ₀ = arccos ((w₁² − w₂² − w₃²) / (2 w₂ w₃))`. For liquid weights it is the first
-coordinate of a zero of `P_w` (`lozengeCharFun_eq_zero_iff`); for other weights `arccos` clamps
-its argument and `θ₀` need not belong to any zero. -/
+/-- The angle $`\theta_0 = \operatorname{arccos}((w_1^2 - w_2^2 - w_3^2) / (2 w_2 w_3))`. For liquid
+weights it is the first coordinate of a zero of $`P_w` ({forward}`lozengeCharFun_eq_zero_iff`); for
+other weights {name}`Real.arccos` clamps its argument and $`\theta_0` need not belong to any zero.
+-/
 def lozengeZeroAngleFst (w₁ w₂ w₃ : ℝ) : ℝ :=
   Real.arccos ((w₁ ^ 2 - w₂ ^ 2 - w₃ ^ 2) / (2 * w₂ * w₃))
 
-/-- The value of `θ₀`. -/
+/-- The value of $`\theta_0`. -/
 theorem lozengeZeroAngleFst_def (w₁ w₂ w₃ : ℝ) :
     lozengeZeroAngleFst w₁ w₂ w₃ = Real.arccos ((w₁ ^ 2 - w₂ ^ 2 - w₃ ^ 2) / (2 * w₂ * w₃)) :=
   (rfl)
 
-/-- The angle `φ₀ = arccos ((w₂² − w₁² − w₃²) / (2 w₁ w₃))`. For liquid weights it is the
-second coordinate of a zero of `P_w` (`lozengeCharFun_eq_zero_iff`); for other weights `arccos`
-clamps its argument and `φ₀` need not belong to any zero. -/
+/-- The angle $`\varphi_0 = \operatorname{arccos}((w_2^2 - w_1^2 - w_3^2) / (2 w_1 w_3))`. For
+liquid weights it is the second coordinate of a zero of $`P_w`
+({forward}`lozengeCharFun_eq_zero_iff`); for other weights {name}`Real.arccos` clamps its argument
+and $`\varphi_0` need not belong to any zero. -/
 def lozengeZeroAngleSnd (w₁ w₂ w₃ : ℝ) : ℝ :=
   Real.arccos ((w₂ ^ 2 - w₁ ^ 2 - w₃ ^ 2) / (2 * w₁ * w₃))
 
-/-- The value of `φ₀`. -/
+/-- The value of $`\varphi_0`. -/
 theorem lozengeZeroAngleSnd_def (w₁ w₂ w₃ : ℝ) :
     lozengeZeroAngleSnd w₁ w₂ w₃ = Real.arccos ((w₂ ^ 2 - w₁ ^ 2 - w₃ ^ 2) / (2 * w₁ * w₃)) :=
   (rfl)
 
-/-- For all weights `θ₀ ∈ [0, π]`, the range of `arccos`. -/
+/-- For all weights $`\theta_0 \in [0, \pi]`, the range of {name}`Real.arccos`. -/
 theorem lozengeZeroAngleFst_mem_Icc (w₁ w₂ w₃ : ℝ) :
     lozengeZeroAngleFst w₁ w₂ w₃ ∈ Icc 0 Real.pi :=
   ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
 
-/-- For all weights `φ₀ ∈ [0, π]`, the range of `arccos`. -/
+/-- For all weights $`\varphi_0 \in [0, \pi]`, the range of {name}`Real.arccos`. -/
 theorem lozengeZeroAngleSnd_mem_Icc (w₁ w₂ w₃ : ℝ) :
     lozengeZeroAngleSnd w₁ w₂ w₃ ∈ Icc 0 Real.pi :=
   lozengeZeroAngleFst_mem_Icc w₂ w₁ w₃
 
-/-- The real part of `P_w(θ, φ)` is `w₃ + w₂ cos θ + w₁ cos φ`. -/
+/-- The real part of $`P_w(\theta, \varphi)` is $`w_3 + w_2 \cos \theta + w_1 \cos \varphi`. -/
 @[simp]
 theorem lozengeCharFun_re (w₁ w₂ w₃ θ φ : ℝ) :
     (lozengeCharFun w₁ w₂ w₃ θ φ).re = w₃ + w₂ * Real.cos θ + w₁ * Real.cos φ := by
   simp only [lozengeCharFun, add_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero,
     exp_ofReal_mul_I_re, exp_neg_ofReal_mul_I_re]
 
-/-- The imaginary part of `P_w(θ, φ)` is `w₂ sin θ − w₁ sin φ`. -/
+/-- The imaginary part of $`P_w(\theta, \varphi)` is $`w_2 \sin \theta - w_1 \sin \varphi`. -/
 @[simp]
 theorem lozengeCharFun_im (w₁ w₂ w₃ θ φ : ℝ) :
     (lozengeCharFun w₁ w₂ w₃ θ φ).im = w₂ * Real.sin θ - w₁ * Real.sin φ := by
@@ -152,7 +162,8 @@ theorem lozengeCharFun_im (w₁ w₂ w₃ θ φ : ℝ) :
     exp_ofReal_mul_I_im, exp_neg_ofReal_mul_I_im]
   ring
 
-/-- `P_w(θ, φ) = 0` if and only if `w₃ + w₂ cos θ + w₁ cos φ = 0` and `w₂ sin θ = w₁ sin φ`. -/
+/-- $`P_w(\theta, \varphi) = 0` if and only if $`w_3 + w_2 \cos \theta + w_1 \cos \varphi = 0` and
+$`w_2 \sin \theta = w_1 \sin \varphi`. -/
 theorem lozengeCharFun_eq_zero_iff_re_im {w₁ w₂ w₃ θ φ : ℝ} :
     lozengeCharFun w₁ w₂ w₃ θ φ = 0 ↔
       w₃ + w₂ * Real.cos θ + w₁ * Real.cos φ = 0 ∧ w₂ * Real.sin θ = w₁ * Real.sin φ := by
@@ -162,15 +173,15 @@ namespace IsLiquidWeights
 
 variable {w₁ w₂ w₃ : ℝ}
 
-/-- Liquid weights are positive: `w₁ > 0`. -/
+/-- Liquid weights are positive: $`w_1 > 0`. -/
 theorem pos_fst (h : IsLiquidWeights w₁ w₂ w₃) : 0 < w₁ := by
   obtain ⟨_, _, _⟩ := h; linarith
 
-/-- Liquid weights are positive: `w₂ > 0`. -/
+/-- Liquid weights are positive: $`w_2 > 0`. -/
 theorem pos_snd (h : IsLiquidWeights w₁ w₂ w₃) : 0 < w₂ := by
   obtain ⟨_, _, _⟩ := h; linarith
 
-/-- Liquid weights are positive: `w₃ > 0`. -/
+/-- Liquid weights are positive: $`w_3 > 0`. -/
 theorem pos_thd (h : IsLiquidWeights w₁ w₂ w₃) : 0 < w₃ := by
   obtain ⟨_, _, _⟩ := h; linarith
 
@@ -179,8 +190,8 @@ theorem swap (h : IsLiquidWeights w₁ w₂ w₃) : IsLiquidWeights w₂ w₁ w�
   obtain ⟨h₁, h₂, h₃⟩ := h
   exact ⟨h₂, h₁, by linarith⟩
 
-/-- For liquid weights the quotient `(w₁² − w₂² − w₃²) / (2 w₂ w₃)` lies in `(−1, 1)`, so it is
-the cosine of the zero angle `θ₀` (`cos_lozengeZeroAngleFst`). -/
+/-- For liquid weights the quotient $`(w_1^2 - w_2^2 - w_3^2) / (2 w_2 w_3)` lies in $`(-1, 1)`, so
+it is the cosine of the zero angle $`\theta_0` ({forward}`cos_lozengeZeroAngleFst`). -/
 theorem div_mem_Ioo (h : IsLiquidWeights w₁ w₂ w₃) :
     (w₁ ^ 2 - w₂ ^ 2 - w₃ ^ 2) / (2 * w₂ * w₃) ∈ Ioo (-1) 1 := by
   have h1 := h.pos_fst
@@ -192,27 +203,27 @@ theorem div_mem_Ioo (h : IsLiquidWeights w₁ w₂ w₃) :
   · rw [lt_div_iff₀ hd]; nlinarith
   · rw [div_lt_one hd]; nlinarith
 
-/-- For liquid weights `θ₀ ∈ (0, π)`. -/
+/-- For liquid weights $`\theta_0 \in (0, \pi)`. -/
 theorem lozengeZeroAngleFst_mem_Ioo (h : IsLiquidWeights w₁ w₂ w₃) :
     lozengeZeroAngleFst w₁ w₂ w₃ ∈ Ioo 0 Real.pi :=
   ⟨Real.arccos_pos.2 h.div_mem_Ioo.2, Real.arccos_lt_pi.2 h.div_mem_Ioo.1⟩
 
-/-- For liquid weights `φ₀ ∈ (0, π)`. -/
+/-- For liquid weights $`\varphi_0 \in (0, \pi)`. -/
 theorem lozengeZeroAngleSnd_mem_Ioo (h : IsLiquidWeights w₁ w₂ w₃) :
     lozengeZeroAngleSnd w₁ w₂ w₃ ∈ Ioo 0 Real.pi :=
   h.swap.lozengeZeroAngleFst_mem_Ioo
 
-/-- For liquid weights `cos θ₀ = (w₁² − w₂² − w₃²) / (2 w₂ w₃)`. -/
+/-- For liquid weights $`\cos \theta_0 = (w_1^2 - w_2^2 - w_3^2) / (2 w_2 w_3)`. -/
 theorem cos_lozengeZeroAngleFst (h : IsLiquidWeights w₁ w₂ w₃) :
     Real.cos (lozengeZeroAngleFst w₁ w₂ w₃) = (w₁ ^ 2 - w₂ ^ 2 - w₃ ^ 2) / (2 * w₂ * w₃) :=
   Real.cos_arccos h.div_mem_Ioo.1.le h.div_mem_Ioo.2.le
 
-/-- For liquid weights `cos φ₀ = (w₂² − w₁² − w₃²) / (2 w₁ w₃)`. -/
+/-- For liquid weights $`\cos \varphi_0 = (w_2^2 - w_1^2 - w_3^2) / (2 w_1 w_3)`. -/
 theorem cos_lozengeZeroAngleSnd (h : IsLiquidWeights w₁ w₂ w₃) :
     Real.cos (lozengeZeroAngleSnd w₁ w₂ w₃) = (w₂ ^ 2 - w₁ ^ 2 - w₃ ^ 2) / (2 * w₁ * w₃) :=
   h.swap.cos_lozengeZeroAngleFst
 
-/-- The two zero angles are related by `w₂ sin θ₀ = w₁ sin φ₀`. -/
+/-- The two zero angles are related by $`w_2 \sin \theta_0 = w_1 \sin \varphi_0`. -/
 theorem mul_sin_lozengeZeroAngleFst (h : IsLiquidWeights w₁ w₂ w₃) :
     w₂ * Real.sin (lozengeZeroAngleFst w₁ w₂ w₃) =
       w₁ * Real.sin (lozengeZeroAngleSnd w₁ w₂ w₃) := by
@@ -233,8 +244,9 @@ end IsLiquidWeights
 
 variable {w₁ w₂ w₃ θ φ : ℝ}
 
-/-- At a zero of `P_w` with `w₂, w₃ ≠ 0`, `cos θ = (w₁² − w₂² − w₃²) / (2 w₂ w₃)`: the side
-`w₁ e^{−iφ} = −(w₃ + w₂ e^{iθ})` has length `w₁`. -/
+/-- At a zero of $`P_w` with $`w_2, w_3 \ne 0`,
+$`\cos \theta = (w_1^2 - w_2^2 - w_3^2) / (2 w_2 w_3)`: the side
+$`w_1 e^{-i\varphi} = -(w_3 + w_2 e^{i\theta})` has length {lean}`w₁`. -/
 theorem cos_eq_of_lozengeCharFun_eq_zero (h₂ : w₂ ≠ 0) (h₃ : w₃ ≠ 0)
     (h : lozengeCharFun w₁ w₂ w₃ θ φ = 0) :
     Real.cos θ = (w₁ ^ 2 - w₂ ^ 2 - w₃ ^ 2) / (2 * w₂ * w₃) := by
@@ -244,14 +256,15 @@ theorem cos_eq_of_lozengeCharFun_eq_zero (h₂ : w₂ ≠ 0) (h₃ : w₃ ≠ 0)
     (w₁ * Real.cos φ - w₃ - w₂ * Real.cos θ) * hre +
     (w₁ * Real.sin φ + w₂ * Real.sin θ) * him - w₂ ^ 2 * Real.sin_sq_add_cos_sq θ
 
-/-- At a zero of `P_w`, `w₁ sin(θ + φ) = −w₃ sin θ`. -/
+/-- At a zero of $`P_w`, $`w_1 \sin(\theta + \varphi) = -w_3 \sin \theta`. -/
 theorem mul_sin_add_eq_of_lozengeCharFun_eq_zero (h : lozengeCharFun w₁ w₂ w₃ θ φ = 0) :
     w₁ * Real.sin (θ + φ) = -(w₃ * Real.sin θ) := by
   obtain ⟨hre, him⟩ := lozengeCharFun_eq_zero_iff_re_im.1 h
   rw [Real.sin_add]
   linear_combination Real.sin θ * hre - Real.cos θ * him
 
-/-- For liquid weights, `sin(θ + φ) ≠ 0` at every zero `(θ, φ)` of `P_w`. -/
+/-- For liquid weights, $`\sin(\theta + \varphi) \ne 0` at every zero $`(\theta, \varphi)` of
+$`P_w`. -/
 theorem IsLiquidWeights.sin_add_ne_zero (hw : IsLiquidWeights w₁ w₂ w₃)
     (h : lozengeCharFun w₁ w₂ w₃ θ φ = 0) : Real.sin (θ + φ) ≠ 0 := by
   intro hs
@@ -265,8 +278,9 @@ theorem IsLiquidWeights.sin_add_ne_zero (hw : IsLiquidWeights w₁ w₂ w₃)
   rw [hsin] at this
   nlinarith [hc.1, hc.2]
 
-/-- **The zeros of the characteristic function.** For liquid weights, `P_w(θ, φ) = 0` if and
-only if `(θ, φ)` is `(θ₀, φ₀)` or `(−θ₀, −φ₀)` modulo `2π` in each variable. -/
+/-- *The zeros of the characteristic function.* For liquid weights, $`P_w(\theta, \varphi) = 0` if
+and only if $`(\theta, \varphi)` is $`(\theta_0, \varphi_0)` or $`(-\theta_0, -\varphi_0)` modulo
+$`2\pi` in each variable. -/
 theorem lozengeCharFun_eq_zero_iff (hw : IsLiquidWeights w₁ w₂ w₃) :
     lozengeCharFun w₁ w₂ w₃ θ φ = 0 ↔ ∃ m n : ℤ,
       (θ = 2 * m * Real.pi + lozengeZeroAngleFst w₁ w₂ w₃ ∧
@@ -311,7 +325,7 @@ theorem lozengeCharFun_eq_zero_iff (hw : IsLiquidWeights w₁ w₂ w₃) :
     · field_simp; ring
     · linarith
 
-/-- The partial derivative of `P_w` in `θ` is `i w₂ e^{iθ}`. -/
+/-- The partial derivative of $`P_w` in {lean}`θ` is $`i w_2 e^{i\theta}`. -/
 theorem hasDerivAt_lozengeCharFun_fst (w₁ w₂ w₃ θ φ : ℝ) :
     HasDerivAt (fun θ => lozengeCharFun w₁ w₂ w₃ θ φ) (I * w₂ * exp (θ * I)) θ := by
   have h := ((((hasDerivAt_id θ).ofReal_comp).mul_const I).cexp.const_mul (w₂ : ℂ)).const_add
@@ -321,7 +335,7 @@ theorem hasDerivAt_lozengeCharFun_fst (w₁ w₂ w₃ θ φ : ℝ) :
   convert h using 1
   ring
 
-/-- The partial derivative of `P_w` in `φ` is `−i w₁ e^{−iφ}`. -/
+/-- The partial derivative of $`P_w` in {lean}`φ` is $`-i w_1 e^{-i\varphi}`. -/
 theorem hasDerivAt_lozengeCharFun_snd (w₁ w₂ w₃ θ φ : ℝ) :
     HasDerivAt (fun φ => lozengeCharFun w₁ w₂ w₃ θ φ) (-(I * w₁ * exp (-(φ * I)))) φ := by
   have h := ((((hasDerivAt_id φ).ofReal_comp).mul_const I).neg.cexp.const_mul
@@ -331,9 +345,9 @@ theorem hasDerivAt_lozengeCharFun_snd (w₁ w₂ w₃ θ φ : ℝ) :
   convert h using 1
   ring
 
-/-- **The real Jacobian at a zero is invertible.** For liquid weights, at every zero of `P_w`
-the two partial derivatives `i w₂ e^{iθ}` and `−i w₁ e^{−iφ}` are linearly independent over
-`ℝ`. -/
+/-- *The real Jacobian at a zero is invertible.* For liquid weights, at every zero of $`P_w` the two
+partial derivatives $`i w_2 e^{i\theta}` and $`-i w_1 e^{-i\varphi}` are linearly independent over
+$`\mathbb{R}`. -/
 theorem linearIndependent_deriv_lozengeCharFun (hw : IsLiquidWeights w₁ w₂ w₃)
     (h : lozengeCharFun w₁ w₂ w₃ θ φ = 0) :
     LinearIndependent ℝ ![I * w₂ * exp (θ * I), -(I * w₁ * exp (-(φ * I)))] := by
@@ -363,10 +377,10 @@ theorem linearIndependent_deriv_lozengeCharFun (hw : IsLiquidWeights w₁ w₂ w
       Real.cos θ * Real.sin φ)) = 0)).resolve_right hd
     linear_combination (-(w₂ * Real.cos θ)) * hre - (w₂ * Real.sin θ) * him
 
-/-- **The real derivative of `P_w`.** At `x = (θ, φ)`, the derivative of
-`(θ, φ) ↦ P_w(θ, φ)` sends `(a, b)` to `a (i w₂ e^{iθ}) + b (−i w₁ e^{−iφ})`, combining the
-partial derivatives `TauCeti.hasDerivAt_lozengeCharFun_fst` and
-`TauCeti.hasDerivAt_lozengeCharFun_snd`. -/
+/-- *The real derivative of $`P_w`.* At $`x = (\theta, \varphi)`, the derivative of
+$`(\theta, \varphi) \mapsto P_w(\theta, \varphi)` sends $`(a, b)` to
+$`a (i w_2 e^{i\theta}) + b (-i w_1 e^{-i\varphi})`, combining the partial derivatives
+{name}`TauCeti.hasDerivAt_lozengeCharFun_fst` and {name}`TauCeti.hasDerivAt_lozengeCharFun_snd`. -/
 theorem hasFDerivAt_lozengeCharFun (w₁ w₂ w₃ : ℝ) (x : ℝ × ℝ) :
     HasFDerivAt (fun p : ℝ × ℝ => lozengeCharFun w₁ w₂ w₃ p.1 p.2)
       ((ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (I * w₂ * exp (x.1 * I)) +
@@ -389,7 +403,7 @@ theorem hasFDerivAt_lozengeCharFun (w₁ w₂ w₃ : ℝ) (x : ℝ × ℝ) :
     simp [A, B, real_smul]
     ring
 
-/-- At a zero of `P_w`, for liquid weights, the real derivative of `P_w` is injective. -/
+/-- At a zero of $`P_w`, for liquid weights, the real derivative of $`P_w` is injective. -/
 theorem IsLiquidWeights.exists_hasFDerivAt_injective (hw : IsLiquidWeights w₁ w₂ w₃)
     {x : ℝ × ℝ} (hx : lozengeCharFun w₁ w₂ w₃ x.1 x.2 = 0) :
     ∃ L : ℝ × ℝ →L[ℝ] ℂ, HasFDerivAt (fun p : ℝ × ℝ => lozengeCharFun w₁ w₂ w₃ p.1 p.2) L x ∧

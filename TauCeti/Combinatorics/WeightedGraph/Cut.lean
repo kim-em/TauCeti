@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.WeightedGraph.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume, cut weight and normalized cut of a weighted graph
 
-For a weighted graph `W` with degrees `dᵢ` and a set `S` of vertices,
-`TauCeti.WeightedGraph.graphVolume W S = ∑_{i ∈ S} dᵢ` is its volume,
-`TauCeti.WeightedGraph.cutWeight W S = ∑_{i ∈ S} ∑_{j ∉ S} Wᵢⱼ` the weight of the edges leaving it,
-and `TauCeti.WeightedGraph.normalizedCut W S = cut(S) (1 / vol S + 1 / vol Sᶜ)` its normalized cut.
+For a weighted graph $`W` with degrees $`d_i` and a set $`S` of vertices,
+$`\operatorname{graphVolume}(W, S) = \sum_{i \in S} d_i` is its volume,
+$`\operatorname{cutWeight}(W, S) = \sum_{i \in S} \sum_{j \notin S} W_{ij}` the weight of the edges
+leaving it, and
+$`\operatorname{normalizedCut}(W, S) = \operatorname{cut}(S) \left(\frac{1}{\operatorname{vol} S} + \frac{1}{\operatorname{vol} S^c}\right)`
+its normalized cut.
 
 ## Main definitions
 
-* `TauCeti.WeightedGraph.graphVolume W S`, `TauCeti.WeightedGraph.cutWeight W S` and
-  `TauCeti.WeightedGraph.normalizedCut W S`: the volume, cut weight and normalized cut of `S`.
+* $`\operatorname{graphVolume}(W, S)`, $`\operatorname{cutWeight}(W, S)` and
+  $`\operatorname{normalizedCut}(W, S)`: the volume, cut weight and normalized cut of $`S`.
 
 ## Main results
 
-* `TauCeti.WeightedGraph.cutWeight_eq_dotProduct_laplacian_mulVec`: the cut weight of `S` is the
-  Laplacian quadratic form of the indicator of `S`.
-* `TauCeti.WeightedGraph.sum_sum_mul_abs_indicator_sub`: the weighted total variation of the
-  indicator of `S` is `cut(S) + cut(Sᶜ)`.
-* `TauCeti.WeightedGraph.cutWeight_le_graphVolume`: for nonnegative weights the cut weight of a
-  set is at most its volume.
-* `TauCeti.WeightedGraph.cutWeight_le_min_graphVolume`: `cut(S) ≤ min (vol S) (vol Sᶜ)`.
-* `TauCeti.WeightedGraph.cutWeight_add_diagonal`: loops do not contribute to cut weights.
+* {forward}`TauCeti.WeightedGraph.cutWeight_eq_dotProduct_laplacian_mulVec`: the cut weight of $`S`
+  is the Laplacian quadratic form of the indicator of $`S`.
+* {forward}`TauCeti.WeightedGraph.sum_sum_mul_abs_indicator_sub`: the weighted total variation of
+  the indicator of $`S` is $`\operatorname{cut}(S) + \operatorname{cut}(S^c)`.
+* {forward}`TauCeti.WeightedGraph.cutWeight_le_graphVolume`: for nonnegative weights the cut weight
+  of a set is at most its volume.
+* {forward}`TauCeti.WeightedGraph.cutWeight_le_min_graphVolume`:
+  $`\operatorname{cut}(S) \le \min(\operatorname{vol} S, \operatorname{vol} S^c)`.
+* {forward}`TauCeti.WeightedGraph.cutWeight_add_diagonal`: loops do not contribute to cut weights.
 
 ## References
 
-* F. R. K. Chung, *Spectral Graph Theory*, CBMS Regional Conference Series in Mathematics 92,
+* F. R. K. Chung, _Spectral Graph Theory_, CBMS Regional Conference Series in Mathematics 92,
   American Mathematical Society, 1997, (1.2).
-* U. von Luxburg, *A tutorial on spectral clustering*, Statistics and Computing 17 (2007),
+* U. von Luxburg, _A tutorial on spectral clustering_, Statistics and Computing 17 (2007),
   395–416, §5.
 -/
 
@@ -47,14 +53,14 @@ namespace TauCeti.WeightedGraph
 
 variable {V : Type*} [Fintype V]
 
-/-- The volume `vol S = ∑_{i ∈ S} dᵢ` of a set of vertices. -/
+/-- The volume $`\operatorname{vol} S = \sum_{i \in S} d_i` of a set of vertices. -/
 def graphVolume (W : Matrix V V ℝ) (S : Finset V) : ℝ := ∑ i ∈ S, degree W i
 
 /-- The defining formula of the volume. -/
 theorem graphVolume_def (W : Matrix V V ℝ) (S : Finset V) :
     graphVolume W S = ∑ i ∈ S, degree W i := (rfl)
 
-/-- The empty set has volume `0`. -/
+/-- The empty set has volume $`0`. -/
 @[simp] theorem graphVolume_empty (W : Matrix V V ℝ) : graphVolume W ∅ = 0 := by
   simp [graphVolume_def]
 
@@ -82,7 +88,9 @@ theorem graphVolume_nonneg {W : Matrix V V ℝ} (hW : ∀ i j, 0 ≤ W i j) (S :
     0 ≤ graphVolume W S :=
   sum_nonneg fun i _ ↦ degree_nonneg (hW i)
 
-/-- The weight `cut(S) = ∑_{i ∈ S} ∑_{j ∉ S} Wᵢⱼ` of the cut between `S` and its complement. -/
+/-- The weight $`\operatorname{cut}(S) = \sum_{i \in S} \sum_{j \notin S} W_{ij}` of the cut between
+{lean}`S` and its complement.
+-/
 def cutWeight (W : Matrix V V ℝ) (S : Finset V) : ℝ := ∑ i ∈ S, ∑ j ∈ Sᶜ, W i j
 
 /-- The defining formula of the cut weight. -/
@@ -103,7 +111,7 @@ theorem cutWeight_compl {W : Matrix V V ℝ} (hW : W.IsSymm) (S : Finset V) :
   rw [cutWeight_def, cutWeight_def, compl_compl]
   exact sum_comm.trans (sum_congr rfl fun i _ ↦ sum_congr rfl fun j _ ↦ hW.apply i j)
 
-/-- The cut weight of `S` is the Laplacian quadratic form of the indicator of `S`. -/
+/-- The cut weight of {lean}`S` is the Laplacian quadratic form of the indicator of {lean}`S`. -/
 theorem cutWeight_eq_dotProduct_laplacian_mulVec (W : Matrix V V ℝ) (S : Finset V) :
     cutWeight W S = (fun i ↦ if i ∈ S then (1 : ℝ) else 0) ⬝ᵥ
       (laplacian W *ᵥ fun i ↦ if i ∈ S then (1 : ℝ) else 0) := by
@@ -116,8 +124,8 @@ theorem cutWeight_eq_dotProduct_laplacian_mulVec (W : Matrix V V ℝ) (S : Finse
     · rw [zero_mul]
   simp only [cutWeight_def, dotProduct, h, sum_ite_mem, univ_inter]
 
-/-- The weighted sum of `|χᵢ - χⱼ|` over all ordered pairs, for the indicator `χ` of `S`, is the
-sum of the cut weights of `S` and of its complement. -/
+/-- The weighted sum of $`|\chi_i - \chi_j|` over all ordered pairs, for the indicator $`\chi` of
+{lean}`S`, is the sum of the cut weights of {lean}`S` and of its complement. -/
 theorem sum_sum_mul_abs_indicator_sub (W : Matrix V V ℝ) (S : Finset V) :
     ∑ i, ∑ j, W i j * |(if i ∈ S then (1 : ℝ) else 0) - if j ∈ S then 1 else 0| =
       cutWeight W S + cutWeight W Sᶜ := by
@@ -149,7 +157,7 @@ theorem cutWeight_le_min_graphVolume {W : Matrix V V ℝ} (hW : IsWeightedGraph 
   le_min (cutWeight_le_graphVolume hW.nonneg S)
     ((cutWeight_compl hW.symm S).symm.trans_le (cutWeight_le_graphVolume hW.nonneg Sᶜ))
 
-/-- Loops do not contribute to cut weights: adding `diagonal c` leaves every cut weight
+/-- Loops do not contribute to cut weights: adding {lean}`diagonal c` leaves every cut weight
 unchanged. -/
 @[simp] theorem cutWeight_add_diagonal (W : Matrix V V ℝ) (c : V → ℝ) (S : Finset V) :
     cutWeight (W + diagonal c) S = cutWeight W S := by
@@ -158,7 +166,9 @@ unchanged. -/
   have hij : i ≠ j := fun h ↦ mem_compl.1 hj (h ▸ hi)
   rw [Matrix.add_apply, diagonal_apply_ne _ hij, add_zero]
 
-/-- The normalized cut `cut(S) (1 / vol S + 1 / vol Sᶜ)` of a set of vertices. -/
+/-- The normalized cut
+$`\operatorname{cut}(S) \left(\frac{1}{\operatorname{vol} S} + \frac{1}{\operatorname{vol} S^c}\right)`
+of a set of vertices. -/
 noncomputable def normalizedCut (W : Matrix V V ℝ) (S : Finset V) : ℝ :=
   cutWeight W S * ((graphVolume W S)⁻¹ + (graphVolume W Sᶜ)⁻¹)
 
@@ -166,11 +176,11 @@ noncomputable def normalizedCut (W : Matrix V V ℝ) (S : Finset V) : ℝ :=
 theorem normalizedCut_def (W : Matrix V V ℝ) (S : Finset V) :
     normalizedCut W S = cutWeight W S * ((graphVolume W S)⁻¹ + (graphVolume W Sᶜ)⁻¹) := (rfl)
 
-/-- The normalized cut of the empty set is `0`. -/
+/-- The normalized cut of the empty set is $`0`. -/
 @[simp] theorem normalizedCut_empty (W : Matrix V V ℝ) : normalizedCut W ∅ = 0 := by
   simp [normalizedCut_def]
 
-/-- The normalized cut of the set of all vertices is `0`. -/
+/-- The normalized cut of the set of all vertices is $`0`. -/
 @[simp] theorem normalizedCut_univ (W : Matrix V V ℝ) : normalizedCut W univ = 0 := by
   simp [normalizedCut_def]
 

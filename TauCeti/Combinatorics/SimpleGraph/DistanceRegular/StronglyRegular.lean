@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.DistanceRegular.Basic
 public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly regular graphs are the distance-regular graphs of diameter two
 
-A finite graph is distance-regular of diameter `2` exactly when it is connected, not complete and
-strongly regular. A connected strongly regular graph `(n, k, ℓ, μ)` that is not complete then has
-intersection array `{b_0, b_1; c_1, c_2} = {k, k - ℓ - 1; 1, μ}`.
+A finite graph is distance-regular of diameter $`2` exactly when it is connected, not complete and
+strongly regular. A connected strongly regular graph $`(n, k, \mathcal{l}, \mu)` that is not
+complete then has intersection array $`\{b_0, b_1; c_1, c_2\} = \{k, k - \ell - 1; 1, \mu\}`.
 
 ## Main results
 
-* `SimpleGraph.IsSRGWith.diam_eq_two`: a connected strongly regular graph that is not complete has
-  diameter `2`.
-* `SimpleGraph.IsSRGWith.isDistanceRegular`: a connected strongly regular graph is
-  distance-regular (of diameter at most `1` when it is complete).
-* `SimpleGraph.isDistanceRegular_and_diam_eq_two_iff`: the distance-regular graphs of diameter
-  `2` are the connected strongly regular graphs that are not complete.
-* `SimpleGraph.IsSRGWith.intersectionArray`: such a graph has `b_0 = k`, `b_1 = k - ℓ - 1`,
-  `c_1 = 1` and `c_2 = μ`.
+* {forward}`SimpleGraph.IsSRGWith.diam_eq_two`: a connected strongly regular graph that is not
+  complete has diameter $`2`.
+* {forward}`SimpleGraph.IsSRGWith.isDistanceRegular`: a connected strongly regular graph is
+  distance-regular (of diameter at most $`1` when it is complete).
+* {forward}`SimpleGraph.isDistanceRegular_and_diam_eq_two_iff`: the distance-regular graphs of
+  diameter $`2` are the connected strongly regular graphs that are not complete.
+* {forward}`SimpleGraph.IsSRGWith.intersectionArray`: such a graph has $`b_0 = k`,
+  $`b_1 = k - \mathcal{l} - 1`, $`c_1 = 1` and $`c_2 = \mu`.
 
 The proofs are adapted from the file
-`ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean` of the project lean-ASGT
-(https://github.com/bjbraams/lean-ASGT).
+[ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean](https://github.com/bjbraams/lean-ASGT/blob/main/ASGT/AssociationSchemesAndDistanceRegularGraphs/DistanceRegular.lean)
+of the project lean-ASGT (https://github.com/bjbraams/lean-ASGT).
 
 ## References
 
-* A. E. Brouwer and H. Van Maldeghem, *Strongly Regular Graphs*, Cambridge University Press,
+* A. E. Brouwer and H. Van Maldeghem, _Strongly Regular Graphs_, Cambridge University Press,
   2022, §1.2, p. 18.
 -/
 
@@ -48,7 +51,7 @@ namespace IsSRGWith
 
 variable {n k ℓ μ : ℕ}
 
-/-- A connected strongly regular graph that is not complete has diameter `2`. -/
+/-- A connected strongly regular graph that is not complete has diameter $`2`. -/
 theorem diam_eq_two (h : G.IsSRGWith n k ℓ μ) (hc : G.Connected) (htop : G ≠ ⊤) :
     G.diam = 2 := by
   obtain ⟨x, y, hxy, -⟩ := ne_top_iff_exists_not_adj.1 htop
@@ -56,7 +59,7 @@ theorem diam_eq_two (h : G.IsSRGWith n k ℓ μ) (hc : G.Connected) (htop : G �
   simp [diam, h.ediam_eq_two htop ((h.connected_iff htop).1 hc).ne']
 
 /-- A connected strongly regular graph is distance-regular. A complete graph is included: it is
-distance-regular of diameter at most `1`. -/
+distance-regular of diameter at most $`1`. -/
 theorem isDistanceRegular (h : G.IsSRGWith n k ℓ μ) (hc : G.Connected) :
     G.IsDistanceRegular := by
   have : Nonempty V := hc.nonempty
@@ -104,8 +107,8 @@ theorem isDistanceRegular (h : G.IsSRGWith n k ℓ μ) (hc : G.Connected) :
 
 end IsSRGWith
 
-/-- **Strongly regular graphs are the distance-regular graphs of diameter two.** A finite graph is
-distance-regular of diameter `2` exactly when it is connected, not complete and strongly regular.
+/-- *Strongly regular graphs are the distance-regular graphs of diameter two.* A finite graph is
+distance-regular of diameter $`2` exactly when it is connected, not complete and strongly regular.
 -/
 theorem isDistanceRegular_and_diam_eq_two_iff :
     G.IsDistanceRegular ∧ G.diam = 2 ↔
@@ -126,9 +129,10 @@ theorem isDistanceRegular_and_diam_eq_two_iff :
     rwa [dist_eq_two_of_diam_eq_two hd hxy hna,
       card_adj_dist_eq_one_eq_card_commonNeighbors] at hcount
 
-/-- **The intersection array of a strongly regular graph.** A connected strongly regular graph
-`(n, k, ℓ, μ)` that is not complete has intersection array `{k, k - ℓ - 1; 1, μ}`: `b_0 = k`,
-`b_1 = k - ℓ - 1`, `c_1 = 1` and `c_2 = μ`. -/
+/-- *The intersection array of a strongly regular graph.* A connected strongly regular graph
+$`(n, k, \mathcal{l}, \mu)` that is not complete has intersection array
+$`\{k, k - \ell - 1; 1, \mu\}`: $`b_0 = k`, $`b_1 = k - \mathcal{l} - 1`, $`c_1 = 1` and
+$`c_2 = \mu`. -/
 theorem IsSRGWith.intersectionArray {n k ℓ μ : ℕ} (h : G.IsSRGWith n k ℓ μ) (hc : G.Connected)
     (htop : G ≠ ⊤) :
     G.intersectionB 0 = k ∧ G.intersectionB 1 = k - ℓ - 1 ∧ G.intersectionC 1 = 1 ∧

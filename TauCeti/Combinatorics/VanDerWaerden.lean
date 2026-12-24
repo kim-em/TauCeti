@@ -12,39 +12,49 @@ public import TauCeti.Combinatorics.HalesJewett
 import Mathlib.Algebra.Group.Nat.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Van der Waerden numbers
 
-A length `n` is a van der Waerden bound for progressions of length `k` in colours `κ`
-(`Combinatorics.IsVdWBound k κ n`) if every colouring `χ : ℕ → κ` has a monochromatic
-`k`-term arithmetic progression with positive common difference inside `{1, …, n}`; the van der
-Waerden number `Combinatorics.vdWNumber k κ` is the infimum of these lengths.
+A length $`n` is a van der Waerden bound for progressions of length $`k` in colours $`\kappa`
+({forward_lean}`Combinatorics.IsVdWBound k κ n`) if every colouring $`\chi : \mathbb{N} \to \kappa`
+has a monochromatic $`k`-term arithmetic progression with positive common difference inside
+$`\{1, \ldots, n\}`; the van der Waerden number {forward_lean}`Combinatorics.vdWNumber k κ` is the
+infimum of these lengths.
 
-A Hales–Jewett bound gives a van der Waerden bound: colour a word `v : Fin n → Fin (k + 1)` by
-`χ (1 + ∑ i, v i)`. Along a combinatorial line that varies exactly on a nonempty set `I` of
-coordinates, this sum moves in steps of `#I ≥ 1` (`Combinatorics.Line.sum_val_apply`, in
-`TauCeti.Combinatorics.HalesJewett`), so a monochromatic line gives a monochromatic progression in
-`{1, …, k n + 1}`. With the Hales–Jewett numbers of `TauCeti.Combinatorics.HalesJewett`, this is
-van der Waerden's theorem in finite form: for finitely many colours the van der Waerden bounds
-are exactly the lengths at least `vdWNumber k κ`.
+A Hales–Jewett bound gives a van der Waerden bound: colour a word $`v` of type
+{forward_lean}`Fin n → Fin (k + 1)` by $`\chi(1 + \sum_i v(i))`. Along a combinatorial line that
+varies exactly on a nonempty set $`I` of coordinates, this sum moves in steps of $`\#I \ge 1`
+({name}`Combinatorics.Line.sum_val_apply`, in {module}`TauCeti.Combinatorics.HalesJewett`), so a
+monochromatic line gives a monochromatic progression in $`\{1, \ldots, k n + 1\}`. With the
+Hales–Jewett numbers of {module}`TauCeti.Combinatorics.HalesJewett`, this is van der Waerden's
+theorem in finite form: for finitely many colours the van der Waerden bounds are exactly the lengths
+at least {forward_lean (ns := Combinatorics.IsVdWBound)}`vdWNumber k κ`.
 
 ## Main results
 
-* `Combinatorics.isVdWBound_of_isHJBound`: `IsHJBound (k + 1) κ n → IsVdWBound (k + 1) κ (k n + 1)`.
-* `Combinatorics.isVdWBound_iff_vdWNumber_le`: for finitely many colours, `IsVdWBound k κ n` holds
-  exactly when `vdWNumber k κ ≤ n`.
-* `Combinatorics.vdWNumber_succ_le`: `vdWNumber (k + 1) κ ≤ k · hjNumber (k + 1) κ + 1`.
-* `Combinatorics.vdWNumber_one`: `vdWNumber 1 κ = 1` for nonempty `κ`.
-* `Combinatorics.vdWNumber_two`: `vdWNumber 2 κ = Nat.card κ + 1` for finite nonempty `κ`
-  (pigeonhole).
+* {forward}`Combinatorics.isVdWBound_of_isHJBound`:
+  {forward_lean (ns := Combinatorics)}`IsHJBound (k + 1) κ n → IsVdWBound (k + 1) κ (k * n + 1)`.
+* {forward}`Combinatorics.isVdWBound_iff_vdWNumber_le`: for finitely many colours,
+  {forward_lean (ns := Combinatorics.IsVdWBound)}`IsVdWBound k κ n` holds exactly when
+  {forward_lean (ns := Combinatorics.IsVdWBound)}`vdWNumber k κ ≤ n`.
+* {forward}`Combinatorics.vdWNumber_succ_le`:
+  {forward_lean (ns := Combinatorics)}`vdWNumber (k + 1) κ ≤ k * hjNumber (k + 1) κ + 1`.
+* {forward}`Combinatorics.vdWNumber_one`:
+  {forward_lean (ns := Combinatorics.IsVdWBound)}`vdWNumber 1 κ = 1` for nonempty $`\kappa`.
+* {forward}`Combinatorics.vdWNumber_two`:
+  {forward_lean (ns := Combinatorics.IsVdWBound)}`vdWNumber 2 κ = Nat.card κ + 1` for finite
+  nonempty $`\kappa` (pigeonhole).
 
-The infinite form for commutative monoids is Mathlib's `Combinatorics.exists_mono_homothetic_copy`,
-whose proof uses the same colouring.
+The infinite form for commutative monoids is Mathlib's
+{name}`Combinatorics.exists_mono_homothetic_copy`, whose proof uses the same colouring.
 
 ## References
 
-* D. Chua, *Part III — Ramsey Theory*, notes of lectures by B. P. Narayanan, University of
+* D. Chua, _Part III — Ramsey Theory_, notes of lectures by B. P. Narayanan, University of
   Cambridge, Lent 2017, §2, p. 18.
 -/
 
@@ -54,9 +64,9 @@ open Finset
 
 namespace Combinatorics
 
-/-- A length `n` is a van der Waerden bound for progressions of length `k` in colours `κ` if every
-colouring of the positive integers has a monochromatic `k`-term arithmetic progression with
-positive common difference inside `{1, …, n}`. -/
+/-- A length {lean}`n` is a van der Waerden bound for progressions of length {lean}`k` in colours
+{lean}`κ` if every colouring of the positive integers has a monochromatic {lean}`k`-term arithmetic
+progression with positive common difference inside $`\{1, \ldots, n\}`. -/
 def IsVdWBound (k : ℕ) (κ : Type*) (n : ℕ) : Prop :=
   ∀ χ : ℕ → κ, ∃ a d : ℕ, 0 < d ∧ (∀ j < k, a + j * d ∈ Icc 1 n) ∧
     ∀ j < k, ∀ j' < k, χ (a + j * d) = χ (a + j' * d)
@@ -68,7 +78,7 @@ theorem isVdWBound_iff {k n : ℕ} {κ : Type*} :
   Iff.rfl
 
 /-- The van der Waerden number: the infimum of the van der Waerden bounds. It is the least bound
-when a bound exists (in particular, for finitely many colours), and `0` otherwise. -/
+when a bound exists (in particular, for finitely many colours), and $`0` otherwise. -/
 noncomputable def vdWNumber (k : ℕ) (κ : Type*) : ℕ := sInf {n | IsVdWBound k κ n}
 
 /-- The van der Waerden number is the infimum of the lengths satisfying the bound predicate. -/
@@ -87,10 +97,10 @@ theorem IsVdWBound.mono (h : IsVdWBound k κ n) (hnm : n ≤ m) : IsVdWBound k �
   obtain ⟨a, d, hd, hmem, hχ⟩ := isVdWBound_iff.1 h χ
   exact ⟨a, d, hd, fun j hj ↦ Icc_subset_Icc_right hnm (hmem j hj), hχ⟩
 
-/-- **A Hales–Jewett bound gives a van der Waerden bound.** If every colouring of the words
-`Fin n → Fin (k + 1)` in colours `κ` has a monochromatic combinatorial line, then every colouring
-of the positive integers in colours `κ` has a monochromatic `(k + 1)`-term arithmetic progression
-with positive common difference inside `{1, …, k n + 1}`. -/
+/-- *A Hales–Jewett bound gives a van der Waerden bound.* If every colouring of the words
+{lean}`Fin n → Fin (k + 1)` in colours {lean}`κ` has a monochromatic combinatorial line, then every
+colouring of the positive integers in colours {lean}`κ` has a monochromatic $`(k + 1)`-term
+arithmetic progression with positive common difference inside $`\{1, \ldots, k n + 1\}`. -/
 theorem isVdWBound_of_isHJBound (h : IsHJBound (k + 1) κ n) :
     IsVdWBound (k + 1) κ (k * n + 1) := by
   -- Colour a word `v` by `χ (1 + ∑ i, v i)`. Along a line this sum grows by the number of
@@ -117,8 +127,8 @@ theorem exists_isVdWBound (k : ℕ) (κ : Type*) [Finite κ] : ∃ n, IsVdWBound
     obtain ⟨n, hn⟩ := exists_isHJBound (k + 1) κ
     exact ⟨k * n + 1, isVdWBound_of_isHJBound hn⟩
 
-/-- **Van der Waerden's theorem** in finite form: with finitely many colours, the van der Waerden
-bounds are exactly the lengths at least `vdWNumber k κ`. -/
+/-- *Van der Waerden's theorem* in finite form: with finitely many colours, the van der Waerden
+bounds are exactly the lengths at least {lean}`vdWNumber k κ`. -/
 theorem isVdWBound_iff_vdWNumber_le [Finite κ] : IsVdWBound k κ n ↔ vdWNumber k κ ≤ n := by
   rw [vdWNumber_eq_sInf]
   have h : {m | IsVdWBound k κ m} = Set.Ici (sInf {m | IsVdWBound k κ m}) :=
@@ -126,7 +136,7 @@ theorem isVdWBound_iff_vdWNumber_le [Finite κ] : IsVdWBound k κ n ↔ vdWNumbe
       fun _ _ hnm hb ↦ hb.mono hnm
   simpa only [Set.mem_ofPred_eq, Set.mem_Ici] using Set.ext_iff.mp h n
 
-/-- Every colouring has a one-term progression inside `{1}`. -/
+/-- Every colouring has a one-term progression inside $`\{1\}`. -/
 theorem isVdWBound_one (κ : Type*) : IsVdWBound 1 κ 1 := by
   refine isVdWBound_iff.2 fun _ ↦ ⟨1, 1, one_pos, fun j hj ↦ ?_, fun j hj j' hj' ↦ ?_⟩
   · obtain rfl : j = 0 := by omega
@@ -135,7 +145,7 @@ theorem isVdWBound_one (κ : Type*) : IsVdWBound 1 κ 1 := by
     obtain rfl : j' = 0 := by omega
     rfl
 
-/-- For nonempty `κ`, the van der Waerden number for one-term progressions is `1`. -/
+/-- For nonempty {lean}`κ`, the van der Waerden number for one-term progressions is $`1`. -/
 @[simp]
 theorem vdWNumber_one [Nonempty κ] : vdWNumber 1 κ = 1 := by
   refine le_antisymm (isVdWBound_one κ).vdWNumber_le (Nat.one_le_iff_ne_zero.2 fun h ↦ ?_)
@@ -146,8 +156,8 @@ theorem vdWNumber_one [Nonempty κ] : vdWNumber 1 κ = 1 := by
   have := mem_Icc.1 (hmem 0 one_pos)
   omega
 
-/-- The van der Waerden number for progressions of length `k + 1` is at most
-`k · hjNumber (k + 1) κ + 1`. -/
+/-- The van der Waerden number for progressions of length $`k + 1` is at most
+$`k \cdot \operatorname{hjNumber}(k + 1, \kappa) + 1`. -/
 theorem vdWNumber_succ_le : vdWNumber (k + 1) κ ≤ k * hjNumber (k + 1) κ + 1 := by
   rcases finite_or_infinite κ with hκ | hκ
   · exact (isVdWBound_of_isHJBound ((isHJBound_iff_hjNumber_le (by omega)).2 le_rfl)).vdWNumber_le
@@ -163,8 +173,8 @@ theorem vdWNumber_succ_le : vdWNumber (k + 1) κ ≤ k * hjNumber (k + 1) κ + 1
     rw [vdWNumber_eq_sInf, hnone, Nat.sInf_empty]
     exact Nat.zero_le _
 
-/-- For finite nonempty `κ`, two-term progressions are the pigeonhole principle:
-`vdWNumber 2 κ = Nat.card κ + 1`. -/
+/-- For finite nonempty {lean}`κ`, two-term progressions are the pigeonhole principle:
+{lean}`vdWNumber 2 κ = Nat.card κ + 1`. -/
 theorem vdWNumber_two [Finite κ] [Nonempty κ] : vdWNumber 2 κ = Nat.card κ + 1 := by
   refine le_antisymm (isVdWBound_iff.2 fun χ ↦ ?_).vdWNumber_le
     (Nat.succ_le_of_lt (lt_of_not_ge ?_))

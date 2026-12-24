@@ -8,63 +8,72 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import TauCeti.Combinatorics.SimpleGraph.Acyclic
 import TauCeti.Combinatorics.SimpleGraph.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spanning trees and rooted forests as edge sets
 
 The matrix-tree theorems count spanning trees and rooted spanning forests of a finite simple graph
-`G` by minors of its Laplacian. This file sets up the finite sets they count. An edge set
-`F ⊆ G.edgeFinset` is read as the spanning subgraph `fromEdgeSet F`, on all vertices of `G`.
+$`G` by minors of its Laplacian. This file sets up the finite sets they count. An edge set
+$`F` contained in {name}`SimpleGraph.edgeFinset` of $`G` is read as the spanning subgraph
+{forward_lean (ns := SimpleGraph.Iso)}`fromEdgeSet F`, on all vertices of $`G`.
 
-* `G.spanningTrees` is the set of edge sets `F ⊆ G.edgeFinset` for which `fromEdgeSet F` is a
-  tree, and `G.numSpanningTrees` is their number.
-* For a set `R` of vertices, `G.rootedForests R` is the set of edge sets `F ⊆ G.edgeFinset` for
-  which `fromEdgeSet F` is acyclic and every vertex is joined in it to exactly one vertex of `R`:
-  every component of the forest contains exactly one root.
+* {forward}`SimpleGraph.spanningTrees` of $`G` is the set of edge sets $`F` contained in
+  {name}`SimpleGraph.edgeFinset` of $`G` for which
+  {forward_lean (ns := SimpleGraph.Iso)}`fromEdgeSet F` is a tree, and
+  {forward}`SimpleGraph.numSpanningTrees` of $`G` is their number.
+* For a set $`R` of vertices, {forward}`SimpleGraph.rootedForests` of $`G` and $`R` is the set of
+  edge sets $`F` contained in {name}`SimpleGraph.edgeFinset` of $`G` for which
+  {forward_lean (ns := SimpleGraph.Iso)}`fromEdgeSet F` is acyclic and every vertex is joined in it
+  to exactly one vertex of $`R`: every component of the forest contains exactly one root.
 
-The forests rooted at a single vertex are the spanning trees; on a nonempty vertex type no forest
-is rooted at the empty set, and the only forest rooted at the whole vertex set is the empty one. On
-`n` vertices a forest rooted at `R` has `n - #R` edges, and conversely a set of `n - #R` edges in
-which every vertex is joined to some vertex of `R` is a forest rooted at `R`. A graph has a
-spanning tree exactly when it is connected, every spanning tree of a graph on `n` vertices has
-`n - 1` edges, a tree is its own only spanning tree, and the number of spanning trees
-is invariant under isomorphism and monotone under adding edges. Deleting an edge `s(a, z)` is a
-bijection from the spanning trees through it onto the forests rooted at `{a, z}`, with inverse
-adding the edge; this is how spanning trees through an edge are counted and weighted.
+The forests rooted at a single vertex are the spanning trees; on a nonempty vertex type no forest is
+rooted at the empty set, and the only forest rooted at the whole vertex set is the empty one. On
+$`n` vertices a forest rooted at $`R` has $`n - \#R` edges, and conversely a set of $`n - \#R` edges
+in which every vertex is joined to some vertex of $`R` is a forest rooted at $`R`. A graph has a
+spanning tree exactly when it is connected, every spanning tree of a graph on $`n` vertices has
+$`n - 1` edges, a tree is its own only spanning tree, and the number of spanning trees is invariant
+under isomorphism and monotone under adding edges. Deleting an edge $`s(a, z)` is a bijection from
+the spanning trees through it onto the forests rooted at $`\{a, z\}`, with inverse adding the edge;
+this is how spanning trees through an edge are counted and weighted.
 
 ## Main definitions
 
-* `SimpleGraph.spanningTrees`: the spanning trees of `G`, as edge sets.
-* `SimpleGraph.numSpanningTrees`: the number of spanning trees of `G`.
-* `SimpleGraph.rootedForests`: the spanning forests of `G` rooted at a set of vertices.
+* {forward}`SimpleGraph.spanningTrees`: the spanning trees of $`G`, as edge sets.
+* {forward}`SimpleGraph.numSpanningTrees`: the number of spanning trees of $`G`.
+* {forward}`SimpleGraph.rootedForests`: the spanning forests of $`G` rooted at a set of vertices.
 
 ## Main results
 
-* `SimpleGraph.rootedForests_singleton`: the forests rooted at a single vertex are the spanning
-  trees.
-* `SimpleGraph.isAcyclic_and_existsUnique_reachable_iff`: a finite graph is a forest in which every
-  vertex is joined to exactly one vertex of `R` exactly when every vertex is joined to some vertex
-  of `R` and it has `n - #R` edges.
-* `SimpleGraph.card_add_card_of_mem_rootedForests`: a forest rooted at `R` on `n` vertices has
-  `n - #R` edges.
-* `SimpleGraph.mem_rootedForests_iff_card`: the forests rooted at `R` are the sets of `n - #R`
-  edges in which every vertex is joined to some vertex of `R`.
-* `SimpleGraph.numSpanningTrees_pos_iff`: a graph has a spanning tree if and only if it is
+* {forward}`SimpleGraph.rootedForests_singleton`: the forests rooted at a single vertex are the
+  spanning trees.
+* {forward}`SimpleGraph.isAcyclic_and_existsUnique_reachable_iff`: a finite graph is a forest in
+  which every vertex is joined to exactly one vertex of $`R` exactly when every vertex is joined to
+  some vertex of $`R` and it has $`n - \#R` edges.
+* {forward}`SimpleGraph.card_add_card_of_mem_rootedForests`: a forest rooted at $`R` on $`n`
+  vertices has $`n - \#R` edges.
+* {forward}`SimpleGraph.mem_rootedForests_iff_card`: the forests rooted at $`R` are the sets of
+  $`n - \#R` edges in which every vertex is joined to some vertex of $`R`.
+* {forward}`SimpleGraph.numSpanningTrees_pos_iff`: a graph has a spanning tree if and only if it is
   connected.
-* `SimpleGraph.card_add_one_of_mem_spanningTrees`: a spanning tree of a graph on `n` vertices has
-  `n - 1` edges.
-* `SimpleGraph.erase_mem_rootedForests_pair`, `SimpleGraph.insert_mem_spanningTrees`: deleting
-  an edge `s(a, z)` from a spanning tree gives a forest rooted at `{a, z}`, and adding it back gives
-  a spanning tree.
-* `SimpleGraph.sum_filter_spanningTrees_eq_mul_sum_rootedForests`: the weight of the spanning trees
-  through an edge `s(a, z)` is `w s(a, z)` times the weight of the forests rooted at `{a, z}`.
-* `SimpleGraph.IsTree.numSpanningTrees_eq_one`: a tree has exactly one spanning tree.
-* `SimpleGraph.Iso.numSpanningTrees_eq`, `SimpleGraph.numSpanningTrees_mono`: the number of
-  spanning trees is an isomorphism invariant, and it does not decrease when edges are added.
+* {forward}`SimpleGraph.card_add_one_of_mem_spanningTrees`: a spanning tree of a graph on $`n`
+  vertices has $`n - 1` edges.
+* {forward}`SimpleGraph.erase_mem_rootedForests_pair`,
+  {forward}`SimpleGraph.insert_mem_spanningTrees`: deleting an edge $`s(a, z)` from a spanning tree
+  gives a forest rooted at $`\{a, z\}`, and adding it back gives a spanning tree.
+* {forward}`SimpleGraph.sum_filter_spanningTrees_eq_mul_sum_rootedForests`: the weight of the
+  spanning trees through an edge $`s(a, z)` is $`w(s(a, z))` times the weight of the forests rooted
+  at $`\{a, z\}`.
+* {forward}`SimpleGraph.IsTree.numSpanningTrees_eq_one`: a tree has exactly one spanning tree.
+* {forward}`SimpleGraph.Iso.numSpanningTrees_eq`, {forward}`SimpleGraph.numSpanningTrees_mono`: the
+  number of spanning trees is an isomorphism invariant, and it does not decrease when edges are
+  added.
 
 ## References
 
-* R. B. Bapat, *Graphs and Matrices*, 2nd ed., Springer, 2014, Chapter 4.
+* R. B. Bapat, _Graphs and Matrices_, 2nd ed., Springer, 2014, Chapter 4.
 -/
 
 public section
@@ -76,50 +85,51 @@ namespace SimpleGraph
 variable {V : Type*} (G : SimpleGraph V) [Fintype G.edgeSet]
 
 open Classical in
-/-- The spanning trees of `G`, as edge sets: the sets `F` of edges of `G` for which the spanning
-subgraph `fromEdgeSet F` is a tree. -/
+/-- The spanning trees of {lean}`G`, as edge sets: the sets $`F` of edges of {lean}`G` for which the
+spanning subgraph {forward_lean}`fromEdgeSet F` is a tree. -/
 noncomputable def spanningTrees : Finset (Finset (Sym2 V)) :=
   {F ∈ G.edgeFinset.powerset | (fromEdgeSet (F : Set (Sym2 V))).IsTree}
 
-/-- The number of spanning trees of `G`. -/
+/-- The number of spanning trees of {lean}`G`. -/
 noncomputable def numSpanningTrees : ℕ :=
   #G.spanningTrees
 
 open Classical in
-/-- The spanning forests of `G` rooted at a set `R` of vertices, as edge sets: the sets `F` of
-edges of `G` for which the spanning subgraph `fromEdgeSet F` is acyclic and joins every vertex to
-exactly one vertex of `R`. -/
+/-- The spanning forests of {lean}`G` rooted at a set {lean}`R` of vertices, as edge sets: the sets
+$`F` of edges of {lean}`G` for which the spanning subgraph {forward_lean}`fromEdgeSet F` is acyclic
+and joins every vertex to exactly one vertex of {lean}`R`. -/
 noncomputable def rootedForests (R : Finset V) : Finset (Finset (Sym2 V)) :=
   {F ∈ G.edgeFinset.powerset | (fromEdgeSet (F : Set (Sym2 V))).IsAcyclic ∧
     ∀ v, ∃! r, r ∈ R ∧ (fromEdgeSet (F : Set (Sym2 V))).Reachable v r}
 
 variable {G}
 
-/-- An edge set is a spanning tree of `G` when it consists of edges of `G` and spans a tree. -/
+/-- An edge set is a spanning tree of {lean}`G` when it consists of edges of {lean}`G` and spans a
+tree. -/
 @[simp]
 theorem mem_spanningTrees {F : Finset (Sym2 V)} :
     F ∈ G.spanningTrees ↔ F ⊆ G.edgeFinset ∧ (fromEdgeSet (F : Set (Sym2 V))).IsTree := by
   simp [spanningTrees]
 
-/-- The number of spanning trees is the cardinality of `G.spanningTrees`. -/
+/-- The number of spanning trees is the cardinality of {lean}`G.spanningTrees`. -/
 theorem numSpanningTrees_def : G.numSpanningTrees = #G.spanningTrees :=
   (rfl)
 
-/-- An edge set is a forest rooted at `R` when it consists of edges of `G`, spans an acyclic
-graph, and joins every vertex to exactly one vertex of `R`. -/
+/-- An edge set is a forest rooted at {lean}`R` when it consists of edges of {lean}`G`, spans an
+acyclic graph, and joins every vertex to exactly one vertex of {lean}`R`. -/
 @[simp]
 theorem mem_rootedForests {R : Finset V} {F : Finset (Sym2 V)} :
     F ∈ G.rootedForests R ↔ F ⊆ G.edgeFinset ∧ (fromEdgeSet (F : Set (Sym2 V))).IsAcyclic ∧
       ∀ v, ∃! r, r ∈ R ∧ (fromEdgeSet (F : Set (Sym2 V))).Reachable v r := by
   simp [rootedForests]
 
-/-- The edge set of a spanning tree of `G` is one of the spanning trees of `G`. -/
+/-- The edge set of a spanning tree of {lean}`G` is one of the spanning trees of {lean}`G`. -/
 theorem IsTree.edgeFinset_mem_spanningTrees {T : SimpleGraph V} [Fintype T.edgeSet]
     (hT : T.IsTree) (hTG : T ≤ G) : T.edgeFinset ∈ G.spanningTrees := by
   rw [mem_spanningTrees, coe_edgeFinset, fromEdgeSet_edgeSet]
   exact ⟨edgeFinset_subset_edgeFinset.2 hTG, hT⟩
 
-/-- **Single roots.** The forests rooted at a single vertex are the spanning trees. -/
+/-- *Single roots.* The forests rooted at a single vertex are the spanning trees. -/
 @[simp]
 theorem rootedForests_singleton (q : V) : G.rootedForests {q} = G.spanningTrees := by
   ext F
@@ -168,9 +178,9 @@ theorem numSpanningTrees_pos_iff : 0 < G.numSpanningTrees ↔ G.Connected := by
       ((Set.toFinite G.edgeSet).subset (edgeSet_mono hTG)).fintype
     exact card_pos.2 ⟨_, hT.edgeFinset_mem_spanningTrees hTG⟩
 
-/-- **Forests with unique roots by counting.** A finite graph is acyclic and joins every vertex to
-exactly one vertex of `R` exactly when it joins every vertex to some vertex of `R` and has
-`n - #R` edges, `n` the number of vertices. -/
+/-- *Forests with unique roots by counting.* A finite graph is acyclic and joins every vertex to
+exactly one vertex of {lean}`R` exactly when it joins every vertex to some vertex of {lean}`R` and
+has {forward_lean}`n - #R` edges, $`n` the number of vertices. -/
 theorem isAcyclic_and_existsUnique_reachable_iff [Finite V] (H : SimpleGraph V) (R : Finset V) :
     (H.IsAcyclic ∧ ∀ v, ∃! r, r ∈ R ∧ H.Reachable v r) ↔
       (∀ v, ∃ r ∈ R, H.Reachable v r) ∧ H.edgeSet.ncard + #R = Nat.card V := by
@@ -203,8 +213,8 @@ theorem isAcyclic_and_existsUnique_reachable_iff [Finite V] (H : SimpleGraph V) 
     obtain ⟨r, hr, hvr⟩ := h v
     exact ⟨r, ⟨hr, hvr⟩, fun r' hr' => huniq hbij.1 v hr' ⟨hr, hvr⟩⟩
 
-/-- **The size of a rooted forest.** A forest of a graph on `n` vertices rooted at `R` has
-`n - #R` edges. -/
+/-- *The size of a rooted forest.* A forest of a graph on $`n` vertices rooted at {lean}`R` has
+{forward_lean}`n - #R` edges. -/
 theorem card_add_card_of_mem_rootedForests [Fintype V] {R : Finset V} {F : Finset (Sym2 V)}
     (hF : F ∈ G.rootedForests R) : #F + #R = Fintype.card V := by
   rw [mem_rootedForests] at hF
@@ -212,8 +222,9 @@ theorem card_add_card_of_mem_rootedForests [Fintype V] {R : Finset V} {F : Finse
   rwa [edgeSet_fromEdgeSet_of_subset fun e he => mem_edgeFinset.1 (hF.1 he), Set.ncard_coe_finset,
     Nat.card_eq_fintype_card] at h
 
-/-- **Rooted forests by counting.** An edge set of `G` is a forest rooted at `R` exactly when it
-has `n - #R` edges, `n` the number of vertices, and joins every vertex to some vertex of `R`. -/
+/-- *Rooted forests by counting.* An edge set of {lean}`G` is a forest rooted at {lean}`R` exactly
+when it has {forward_lean}`n - #R` edges, $`n` the number of vertices, and joins every vertex to
+some vertex of {lean}`R`. -/
 theorem mem_rootedForests_iff_card [Fintype V] {R : Finset V} {F : Finset (Sym2 V)} :
     F ∈ G.rootedForests R ↔ F ⊆ G.edgeFinset ∧ #F + #R = Fintype.card V ∧
       ∀ v, ∃ r ∈ R, (fromEdgeSet (F : Set (Sym2 V))).Reachable v r := by
@@ -222,7 +233,7 @@ theorem mem_rootedForests_iff_card [Fintype V] {R : Finset V} {F : Finset (Sym2 
   rw [isAcyclic_and_existsUnique_reachable_iff, edgeSet_fromEdgeSet_of_subset fun e he =>
     mem_edgeFinset.1 (hF he), Set.ncard_coe_finset, Nat.card_eq_fintype_card, and_comm]
 
-/-- A spanning tree of a graph on `n` vertices has `n - 1` edges. -/
+/-- A spanning tree of a graph on $`n` vertices has $`n - 1` edges. -/
 theorem card_add_one_of_mem_spanningTrees [Fintype V] {T : Finset (Sym2 V)}
     (hT : T ∈ G.spanningTrees) : #T + 1 = Fintype.card V := by
   rw [mem_spanningTrees] at hT
@@ -234,8 +245,9 @@ section EdgeDeletion
 
 variable [DecidableEq V] {a z : V}
 
-/-- A walk in the spanning subgraph of `insert s(a, z) F` can only leave the components of `a` and
-`z` in that of `F` along `s(a, z)`: if it ends in one of them, it starts in one of them. -/
+/-- A walk in the spanning subgraph of {lean}`insert s(a, z) F` can only leave the components of
+{lean}`a` and {lean}`z` in that of {lean}`F` along $`s(a, z)`: if it ends in one of them, it starts
+in one of them. -/
 private theorem reachable_or_reachable_of_walk {F : Finset (Sym2 V)} {u v : V}
     (p : (fromEdgeSet ((insert s(a, z) F : Finset (Sym2 V)) : Set (Sym2 V))).Walk v u)
     (hu : (fromEdgeSet (F : Set (Sym2 V))).Reachable u a ∨
@@ -252,8 +264,8 @@ private theorem reachable_or_reachable_of_walk {F : Finset (Sym2 V)} {u v : V}
     · have hxy : (fromEdgeSet (F : Set (Sym2 V))).Adj x y := (fromEdgeSet_adj _).2 ⟨he, hne⟩
       exact (ih hu).imp hxy.reachable.trans hxy.reachable.trans
 
-/-- An edge `s(a, z)` with `a ≠ z` does not lie in a forest rooted at `{a, z}`, since the forest
-joins `a` to only one of the two roots. -/
+/-- An edge $`s(a, z)` with $`a \ne z` does not lie in a forest rooted at $`\{a, z\}`, since the
+forest joins {lean}`a` to only one of the two roots. -/
 theorem notMem_of_mem_rootedForests_pair {F : Finset (Sym2 V)} (hF : F ∈ G.rootedForests {a, z})
     (h : a ≠ z) : s(a, z) ∉ F := fun he =>
   h ((mem_rootedForests.1 hF).2.2 a |>.unique ⟨by simp, .rfl⟩
@@ -261,8 +273,8 @@ theorem notMem_of_mem_rootedForests_pair {F : Finset (Sym2 V)} (hF : F ∈ G.roo
 
 variable [Finite V]
 
-/-- **Deleting an edge of a spanning tree.** Deleting an edge `s(a, z)` from a spanning tree leaves
-a forest rooted at `{a, z}`. -/
+/-- *Deleting an edge of a spanning tree.* Deleting an edge $`s(a, z)` from a spanning tree leaves
+a forest rooted at $`\{a, z\}`. -/
 theorem erase_mem_rootedForests_pair {T : Finset (Sym2 V)} (hT : T ∈ G.spanningTrees)
     (he : s(a, z) ∈ T) : T.erase s(a, z) ∈ G.rootedForests {a, z} := by
   have := Fintype.ofFinite V
@@ -280,8 +292,8 @@ theorem erase_mem_rootedForests_pair {T : Finset (Sym2 V)} (hT : T ∈ G.spannin
     rcases reachable_or_reachable_of_walk hvr.some (Or.inl .rfl) with h | h
     exacts [⟨a, by simp, h⟩, ⟨z, by simp, h⟩]
 
-/-- **Joining the two trees of a forest.** Adding an edge `s(a, z)` of `G` to a forest rooted at
-`{a, z}` gives a spanning tree. -/
+/-- *Joining the two trees of a forest.* Adding an edge $`s(a, z)` of {lean}`G` to a forest rooted
+at $`\{a, z\}` gives a spanning tree. -/
 theorem insert_mem_spanningTrees {F : Finset (Sym2 V)} (hF : F ∈ G.rootedForests {a, z})
     (h : G.Adj a z) : insert s(a, z) F ∈ G.spanningTrees := by
   have := Fintype.ofFinite V
@@ -302,10 +314,10 @@ theorem insert_mem_spanningTrees {F : Finset (Sym2 V)} (hF : F ∈ G.rootedFores
   · rw [mem_singleton.1 hr] at hvr
     exact (hvr.mono hle).trans hza.reachable
 
-/-- **Spanning trees through an edge.** For an edge `s(a, z)` of `G` and weights `w` in a
-commutative semiring, the total weight of the spanning trees containing `s(a, z)` is `w s(a, z)`
-times the total weight of the forests rooted at `{a, z}`: deleting `s(a, z)` is a bijection
-between the two. -/
+/-- *Spanning trees through an edge.* For an edge $`s(a, z)` of {lean}`G` and weights {lean}`w` in a
+commutative semiring, the total weight of the spanning trees containing $`s(a, z)` is
+{lean}`w s(a, z)` times the total weight of the forests rooted at $`\{a, z\}`: deleting $`s(a, z)`
+is a bijection between the two. -/
 theorem sum_filter_spanningTrees_eq_mul_sum_rootedForests {K : Type*} [CommSemiring K]
     (w : Sym2 V → K) (h : G.Adj a z) :
     ∑ T ∈ G.spanningTrees with s(a, z) ∈ T, ∏ e ∈ T, w e =
@@ -343,7 +355,7 @@ theorem spanningTrees_mono {H : SimpleGraph V} [Fintype H.edgeSet] (h : G ≤ H)
   rw [mem_spanningTrees] at hT ⊢
   exact ⟨hT.1.trans (edgeFinset_subset_edgeFinset.2 h), hT.2⟩
 
-/-- **Monotonicity.** Adding edges does not decrease the number of spanning trees. -/
+/-- *Monotonicity.* Adding edges does not decrease the number of spanning trees. -/
 theorem numSpanningTrees_mono {H : SimpleGraph V} [Fintype H.edgeSet] (h : G ≤ H) :
     G.numSpanningTrees ≤ H.numSpanningTrees :=
   card_le_card (spanningTrees_mono h)
@@ -352,7 +364,7 @@ section Iso
 
 variable {W : Type*} {H : SimpleGraph W} [Fintype H.edgeSet]
 
-/-- An isomorphism sends the spanning trees of `G` to spanning trees of `H`. -/
+/-- An isomorphism sends the spanning trees of {lean}`G` to spanning trees of {lean}`H`. -/
 theorem Iso.map_mem_spanningTrees (e : G ≃g H) {T : Finset (Sym2 V)}
     (hT : T ∈ G.spanningTrees) : T.map e.toEquiv.toEmbedding.sym2Map ∈ H.spanningTrees := by
   rw [mem_spanningTrees] at hT ⊢
@@ -374,7 +386,7 @@ private theorem Iso.numSpanningTrees_le (e : G ≃g H) :
   card_le_card_of_injOn _ (fun _ hT => e.map_mem_spanningTrees hT)
     (Finset.map_injective _).injOn
 
-/-- **Invariance.** Isomorphic graphs have the same number of spanning trees. -/
+/-- *Invariance.* Isomorphic graphs have the same number of spanning trees. -/
 theorem Iso.numSpanningTrees_eq (e : G ≃g H) : G.numSpanningTrees = H.numSpanningTrees :=
   (e.numSpanningTrees_le).antisymm e.symm.numSpanningTrees_le
 

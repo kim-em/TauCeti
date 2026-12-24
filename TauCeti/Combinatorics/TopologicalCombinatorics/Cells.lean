@@ -10,16 +10,21 @@ public import Mathlib.Data.Fintype.Perm
 public import TauCeti.Combinatorics.TopologicalCombinatorics.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cells of the Kuhn subdivision
 
-`kuhnCells` enumerates the staircase chains contained in the integer simplex grid;
-`mem_kuhnCells_iff_forall_mem` says a chain is a cell exactly when all its vertices are grid points.
-`kuhnCellVertices` gives their finite vertex sets, so faces can be represented by subsets
-of those sets. The vertex set determines the base point and the order of the steps.
-The facets on the last-coordinate hyperplane of a positive-scale subdivision are the cells
-of the lower-dimensional subdivision with a zero appended.
+{forward (full := TauCeti.TopologicalCombinatorics.kuhnCells)}`kuhnCells` enumerates the staircase
+chains contained in the integer simplex grid;
+{forward (full := TauCeti.TopologicalCombinatorics.mem_kuhnCells_iff_forall_mem)}`mem_kuhnCells_iff_forall_mem`
+says a chain is a cell exactly when all its vertices are grid points.
+{forward (full := TauCeti.TopologicalCombinatorics.kuhnCellVertices)}`kuhnCellVertices` gives their
+finite vertex sets, so faces can be represented by subsets of those sets. The vertex set determines
+the base point and the order of the steps. The facets on the last-coordinate hyperplane of a
+positive-scale subdivision are the cells of the lower-dimensional subdivision with a zero appended.
 -/
 
 -- Cell and boundary-facet formalization adapted from TauCetiProject/TauCeti#58337.
@@ -61,7 +66,7 @@ def kuhnCellVertices {n : ℕ} (c : (Fin (n + 1) → ℤ) × Equiv.Perm (Fin n))
     kuhnVertex c.1 c.2 t ∈ kuhnCellVertices c :=
   mem_kuhnCellVertices.2 ⟨t, rfl⟩
 
-/-- A staircase chain in dimension `n` has `n + 1` vertices. -/
+/-- A staircase chain in dimension {lean}`n` has $`n + 1` vertices. -/
 @[simp] theorem card_kuhnCellVertices {n : ℕ} (c : (Fin (n + 1) → ℤ) × Equiv.Perm (Fin n)) :
     (kuhnCellVertices c).card = n + 1 := by
   simp [kuhnCellVertices, card_image_of_injective _ (kuhnVertex_injective c.1 c.2)]
@@ -88,8 +93,8 @@ theorem mem_kuhnCells_iff_forall_mem {n N : ℕ} {c : (Fin (n + 1) → ℤ) × E
   simp only [mem_kuhnCells_iff_kuhnCellVertices_subset, subset_iff, mem_kuhnCellVertices,
     forall_exists_index, forall_apply_eq_imp_iff]
 
-/-- A pair is a cell precisely when its base has total `N`, its partial sums are weakly
-increasing in `[0, N)`, and ties are stepped through in decreasing coordinate order. -/
+/-- A pair is a cell precisely when its base has total {lean}`N`, its partial sums are weakly
+increasing in $`[0, N)`, and ties are stepped through in decreasing coordinate order. -/
 theorem mem_kuhnCells_iff_prefixSum {n N : ℕ} {v : Fin (n + 1) → ℤ}
     {σ : Equiv.Perm (Fin n)} :
     (v, σ) ∈ kuhnCells n N ↔ (∑ i, v i = (N : ℤ)) ∧

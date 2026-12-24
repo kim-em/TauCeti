@@ -6,53 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.Tiling.Lozenge.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights on regions
 
-A height function on a region `R` is a function `H : ℤ × ℤ → ℤ` whose increment along every edge
-of `R` lies in `{0, 1}`; only its values on the vertices of `R` matter. Its free tiling is the set
-of edges of `R` along which the increment is not the neutral one. For a simply connected region
-`R`, a vertex `v₀` of `R` and `m : ℤ`, this is a bijection from the height functions on `R` with
-`H(v₀) = m` (normalised to vanish off the vertices of `R`) onto the free tilings of `R`; its inverse
-sends a free tiling to the primitive of its height cochain. The tilings of `R` correspond to the
-height functions whose increment along every boundary edge is neutral. Restricting a plane tiling
-to `R` commutes with restricting its height function.
+A height function on a region $`R` is a function $`H : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}`
+whose increment along every edge of $`R` lies in $`\{0, 1\}`; only its values on the vertices of
+$`R` matter. Its free tiling is the set of edges of $`R` along which the increment is not the
+neutral one. For a simply connected region $`R`, a vertex $`v_0` of $`R` and $`m : \mathbb{Z}`, this
+is a bijection from the height functions on $`R` with $`H(v_0) = m` (normalised to vanish off the
+vertices of $`R`) onto the free tilings of $`R`; its inverse sends a free tiling to the primitive of
+its height cochain. The tilings of $`R` correspond to the height functions whose increment along
+every boundary edge is neutral. Restricting a plane tiling to $`R` commutes with restricting its
+height function.
 
 ## Main definitions
 
-* `TauCeti.IsHeightFunctionOn R H`: the increments of `H` along the edges of `R` lie in `{0, 1}`.
-* `TauCeti.tilingOfHeightOn R H`: the edges of `R` along which the increment of `H` is not neutral.
-* `TauCeti.IsBoundaryHeight R h`: the increment of `h` along every boundary edge of `R` is the
-  neutral one.
+* {forward_lean}`TauCeti.IsHeightFunctionOn R H`: the increments of $`H` along the edges of $`R` lie
+  in $`\{0, 1\}`.
+* {forward_lean}`TauCeti.tilingOfHeightOn R H`: the edges of $`R` along which the increment of $`H`
+  is not neutral.
+* {forward_lean}`TauCeti.IsBoundaryHeight R h`: the increment of $`h` along every boundary edge of
+  $`R` is the neutral one.
 
 ## Main statements
 
-* `TauCeti.IsHeightFunctionOn.isFreeTiling_tilingOfHeightOn`: the free tiling of a height function
-  on `R` is a free tiling of `R`; `TauCeti.IsHeightFunctionOn.isCochainPrimitiveOn` makes `H` a
-  primitive of its height cochain on `R`.
-* `TauCeti.IsCochainPrimitiveOn.isHeightFunctionOn`,
-  `TauCeti.IsFreeTiling.tilingOfHeightOn_eq_of_isCochainPrimitiveOn`: a primitive on `R` of the
-  height cochain of a free tiling `M` of `R` is a height function on `R` whose free tiling is `M`.
-* `TauCeti.IsSimplyConnectedRegion.exists_isHeightFunctionOn`: on a simply connected region every
-  free tiling has a height function taking any prescribed value at any vertex;
-  `TauCeti.IsConnectedRegion.eqOn_of_tilingOfHeightOn_eq`: on a connected region it is unique on
-  the vertices.
-* `TauCeti.IsSimplyConnectedRegion.tilingOfHeightOn_bijOn`: free tilings of a simply connected
-  region correspond bijectively to normalised height functions on it.
-* `TauCeti.IsHeightFunctionOn.isTiling_tilingOfHeightOn_iff`: the free tiling of a height function
-  is a tiling exactly when it is a boundary height, i.e. its increment along every boundary edge is
-  neutral.
-* `TauCeti.IsHeightFunctionOn.isTiling_tilingOfHeightOn_of_eqOn`: whether the free tiling of a
-  height function on `R` is a tiling of `R` depends only on its values on `∂R`.
-* `TauCeti.IsTiling.tilingOfHeightOn_tilingHeight`: the free tiling on `R` of the height function of
-  a plane tiling `M` is the restriction `M ∩ E(R)`.
+* {forward}`TauCeti.IsHeightFunctionOn.isFreeTiling_tilingOfHeightOn`: the free tiling of a height
+  function on $`R` is a free tiling of $`R`;
+  {forward}`TauCeti.IsHeightFunctionOn.isCochainPrimitiveOn` makes $`H` a primitive of its height
+  cochain on $`R`.
+* {forward}`TauCeti.IsCochainPrimitiveOn.isHeightFunctionOn`,
+  {forward}`TauCeti.IsFreeTiling.tilingOfHeightOn_eq_of_isCochainPrimitiveOn`: a primitive on $`R`
+  of the height cochain of a free tiling $`M` of $`R` is a height function on $`R` whose free tiling
+  is $`M`.
+* {forward}`TauCeti.IsSimplyConnectedRegion.exists_isHeightFunctionOn`: on a simply connected region
+  every free tiling has a height function taking any prescribed value at any vertex;
+  {forward}`TauCeti.IsConnectedRegion.eqOn_of_tilingOfHeightOn_eq`: on a connected region it is
+  unique on the vertices.
+* {forward}`TauCeti.IsSimplyConnectedRegion.tilingOfHeightOn_bijOn`: free tilings of a simply
+  connected region correspond bijectively to normalised height functions on it.
+* {forward}`TauCeti.IsHeightFunctionOn.isTiling_tilingOfHeightOn_iff`: the free tiling of a height
+  function is a tiling exactly when it is a boundary height, i.e. its increment along every boundary
+  edge is neutral.
+* {forward}`TauCeti.IsHeightFunctionOn.isTiling_tilingOfHeightOn_of_eqOn`: whether the free tiling
+  of a height function on $`R` is a tiling of $`R` depends only on its values on $`\partial R`.
+* {forward}`TauCeti.IsTiling.tilingOfHeightOn_tilingHeight`: the free tiling on $`R` of the height
+  function of a plane tiling $`M` is the restriction $`M \cap E(R)`.
 
 ## References
 
-* A. Aggarwal, *Universality for lozenge tiling local statistics*, Ann. of Math. 198 (2023),
+* A. Aggarwal, _Universality for lozenge tiling local statistics_, Ann. of Math. 198 (2023),
   Section 1.2.
-* V. Gorin, *Lectures on random lozenge tilings*, Cambridge Stud. Adv. Math. 193 (2021),
+* V. Gorin, _Lectures on random lozenge tilings_, Cambridge Stud. Adv. Math. 193 (2021),
   Lecture 1.
 -/
 
@@ -62,13 +70,13 @@ namespace TauCeti
 
 variable {R : Set TriFace} {M : Set TriEdge} {H H' : ℤ × ℤ → ℤ}
 
-/-- A height function on the region `R`: the increment of `H` along every edge of `R` is `0` or
-`1`. Only the values of `H` on the vertices of `R` matter. -/
+/-- A height function on the region {lean}`R`: the increment of {lean}`H` along every edge of
+{lean}`R` is $`0` or $`1`. Only the values of {lean}`H` on the vertices of {lean}`R` matter. -/
 def IsHeightFunctionOn (R : Set TriFace) (H : ℤ × ℤ → ℤ) : Prop :=
   ∀ e ∈ regionEdges R, H e.target - H e.v = 0 ∨ H e.target - H e.v = 1
 
-/-- The free tiling of a height function on `R`: the edges of `R` along which the increment of `H`
-is not the neutral one. -/
+/-- The free tiling of a height function on {lean}`R`: the edges of {lean}`R` along which the
+increment of {lean}`H` is not the neutral one. -/
 def tilingOfHeightOn (R : Set TriFace) (H : ℤ × ℤ → ℤ) : Set TriEdge :=
   tilingOfHeight H ∩ regionEdges R
 
@@ -97,20 +105,21 @@ theorem IsHeightFunctionOn.mono {S : Set TriFace} (hH : IsHeightFunctionOn S H) 
     IsHeightFunctionOn R H :=
   fun e he => hH e (regionEdges_mono hRS he)
 
-/-- Two functions agreeing on the vertices of `R` have the same increment along every edge of
-`R`. -/
+/-- Two functions agreeing on the vertices of {lean}`R` have the same increment along every edge of
+{lean}`R`. -/
 theorem _root_.Set.EqOn.target_sub_v_eq (hHH' : Set.EqOn H H' (regionVertices R)) {e : TriEdge}
     (he : e ∈ regionEdges R) : H e.target - H e.v = H' e.target - H' e.v := by
   rw [hHH' (mem_regionVertices_of_mem_endpoints he (TriEdge.mem_endpoints.2 (Or.inr rfl))),
     hHH' (mem_regionVertices_of_mem_endpoints he (TriEdge.mem_endpoints.2 (Or.inl rfl)))]
 
-/-- Two functions agreeing on the vertices of `R` are height functions on `R` together. -/
+/-- Two functions agreeing on the vertices of {lean}`R` are height functions on {lean}`R` together.
+-/
 theorem IsHeightFunctionOn.congr (hH : IsHeightFunctionOn R H)
     (hHH' : Set.EqOn H H' (regionVertices R)) : IsHeightFunctionOn R H' := fun e he => by
   rw [← hHH'.target_sub_v_eq he]
   exact hH e he
 
-/-- Two functions agreeing on the vertices of `R` have the same free tiling on `R`. -/
+/-- Two functions agreeing on the vertices of {lean}`R` have the same free tiling on {lean}`R`. -/
 theorem tilingOfHeightOn_congr (hHH' : Set.EqOn H H' (regionVertices R)) :
     tilingOfHeightOn R H = tilingOfHeightOn R H' := by
   ext e
@@ -122,7 +131,7 @@ namespace IsHeightFunctionOn
 variable (hH : IsHeightFunctionOn R H)
 include hH
 
-/-- **The free tiling of a height function on `R` is a free tiling of `R`.** -/
+/-- *The free tiling of a height function on {lean}`R` is a free tiling of {lean}`R`.* -/
 theorem isFreeTiling_tilingOfHeightOn : IsFreeTiling R (tilingOfHeightOn R H) := by
   refine isFreeTiling_def.2 ⟨Set.inter_subset_right, fun f hf => ?_⟩
   obtain ⟨e, ⟨he, hef⟩, hu⟩ := f.existsUnique_mem_tilingOfHeight_edges (H := H) fun k =>
@@ -130,7 +139,8 @@ theorem isFreeTiling_tilingOfHeightOn : IsFreeTiling R (tilingOfHeightOn R H) :=
   exact ⟨e, ⟨mem_tilingOfHeightOn.2 ⟨mem_tilingOfHeight.1 he, edges_subset_regionEdges hf hef⟩,
     hef⟩, fun e' he' => hu e' ⟨mem_tilingOfHeight.2 (mem_tilingOfHeightOn.1 he'.1).1, he'.2⟩⟩
 
-/-- A height function on `R` is a primitive on `R` of the height cochain of its free tiling. -/
+/-- A height function on {lean}`R` is a primitive on {lean}`R` of the height cochain of its free
+tiling. -/
 theorem isCochainPrimitiveOn :
     IsCochainPrimitiveOn R (heightCochain (tilingOfHeightOn R H)) H := by
   rw [isCochainPrimitiveOn_def]
@@ -143,15 +153,16 @@ theorem isCochainPrimitiveOn :
     · exact ((ne_one_sub_neutralIncrement_iff (hH e he)).1 hm).symm
     · exact absurd he hm
 
-/-- Along an edge of `R`, the height cochain of the free tiling of a height function on `R` is
-the increment of the height function. -/
+/-- Along an edge of {lean}`R`, the height cochain of the free tiling of a height function on
+{lean}`R` is the increment of the height function. -/
 theorem heightCochain_tilingOfHeightOn {e : TriEdge} (he : e ∈ regionEdges R) :
     heightCochain (tilingOfHeightOn R H) e = H e.target - H e.v :=
   isCochainPrimitiveOn_def.1 hH.isCochainPrimitiveOn e he
 
 end IsHeightFunctionOn
 
-/-- A primitive on `R` of the height cochain of any set of edges is a height function on `R`. -/
+/-- A primitive on {lean}`R` of the height cochain of any set of edges is a height function on
+{lean}`R`. -/
 theorem IsCochainPrimitiveOn.isHeightFunctionOn
     (hg : IsCochainPrimitiveOn R (heightCochain M) H) : IsHeightFunctionOn R H := fun e he => by
   rw [← isCochainPrimitiveOn_def.1 hg e he]
@@ -162,8 +173,8 @@ namespace IsFreeTiling
 variable (h : IsFreeTiling R M)
 include h
 
-/-- The free tiling of a primitive on `R` of the height cochain of a free tiling `M` of `R` is
-`M`. -/
+/-- The free tiling of a primitive on {lean}`R` of the height cochain of a free tiling {lean}`M` of
+{lean}`R` is {lean}`M`. -/
 theorem tilingOfHeightOn_eq_of_isCochainPrimitiveOn
     (hg : IsCochainPrimitiveOn R (heightCochain M) H) : tilingOfHeightOn R H = M := by
   ext e
@@ -175,9 +186,9 @@ theorem tilingOfHeightOn_eq_of_isCochainPrimitiveOn
 
 end IsFreeTiling
 
-/-- **Existence of heights on simply connected regions**: a free tiling `M` of a simply connected
-region `R` has a height function on `R` with free tiling `M` taking any prescribed value `m` at any
-point `v₀`. -/
+/-- *Existence of heights on simply connected regions*: a free tiling {lean}`M` of a simply
+connected region {lean}`R` has a height function on {lean}`R` with free tiling {lean}`M` taking any
+prescribed value {lean}`m` at any point {lean}`v₀`. -/
 theorem IsSimplyConnectedRegion.exists_isHeightFunctionOn (hR : IsSimplyConnectedRegion R)
     (h : IsFreeTiling R M) (v₀ : ℤ × ℤ) (m : ℤ) :
     ∃ H, IsHeightFunctionOn R H ∧ tilingOfHeightOn R H = M ∧ H v₀ = m := by
@@ -188,8 +199,8 @@ theorem IsSimplyConnectedRegion.exists_isHeightFunctionOn (hR : IsSimplyConnecte
     h.tilingOfHeightOn_eq_of_isCochainPrimitiveOn hg', ?_⟩
   simp
 
-/-- **Uniqueness of heights on connected regions**: two height functions on a connected region
-with the same free tiling and the same value at a vertex `v₀` agree on the vertices. -/
+/-- *Uniqueness of heights on connected regions*: two height functions on a connected region
+with the same free tiling and the same value at a vertex {lean}`v₀` agree on the vertices. -/
 theorem IsConnectedRegion.eqOn_of_tilingOfHeightOn_eq (hR : IsConnectedRegion R)
     (hH : IsHeightFunctionOn R H) (hH' : IsHeightFunctionOn R H')
     (hHH' : tilingOfHeightOn R H = tilingOfHeightOn R H') {v₀ : ℤ × ℤ}
@@ -199,9 +210,10 @@ theorem IsConnectedRegion.eqOn_of_tilingOfHeightOn_eq (hR : IsConnectedRegion R)
       (hHH' ▸ hH'.isCochainPrimitiveOn) hu hv₀
     omega
 
-/-- **Heights on simply connected regions.** For a simply connected region `R`, a vertex `v₀` of
-`R` and `m : ℤ`, `tilingOfHeightOn R` is a bijection from the height functions on `R` with
-`H(v₀) = m`, normalised to vanish off the vertices of `R`, onto the free tilings of `R`. -/
+/-- *Heights on simply connected regions.* For a simply connected region {lean}`R`, a vertex
+{lean}`v₀` of {lean}`R` and $`m : \mathbb{Z}`, {lean}`tilingOfHeightOn R` is a bijection from the
+height functions on {lean}`R` with $`H(v_0) = m`, normalised to vanish off the vertices of
+{lean}`R`, onto the free tilings of {lean}`R`. -/
 theorem IsSimplyConnectedRegion.tilingOfHeightOn_bijOn (hR : IsSimplyConnectedRegion R)
     {v₀ : ℤ × ℤ} (hv₀ : v₀ ∈ regionVertices R) (m : ℤ) :
     Set.BijOn (tilingOfHeightOn R)
@@ -222,8 +234,9 @@ theorem IsSimplyConnectedRegion.tilingOfHeightOn_bijOn (hR : IsSimplyConnectedRe
     refine ⟨H₀, ⟨hH.congr hEq, by simp [H₀, hv₀, hHm], fun u hu => by simp [H₀, hu]⟩, ?_⟩
     rw [← tilingOfHeightOn_congr hEq, hHM]
 
-/-- A boundary height of `R`: the increment of `h` along every boundary edge of `R` is the neutral
-increment. Only the values of `h` on the boundary vertices of `R` matter. -/
+/-- A boundary height of {lean}`R`: the increment of {lean}`h` along every boundary edge of
+{lean}`R` is the neutral increment. Only the values of {lean}`h` on the boundary vertices of
+{lean}`R` matter. -/
 def IsBoundaryHeight (R : Set TriFace) (h : ℤ × ℤ → ℤ) : Prop :=
   ∀ e ∈ boundaryEdges R, h e.target - h e.v = neutralIncrement e
 
@@ -235,16 +248,16 @@ theorem IsBoundaryHeight.sub_eq (hH : IsBoundaryHeight R H) {e : TriEdge}
     (he : e ∈ boundaryEdges R) : H e.target - H e.v = neutralIncrement e :=
   hH e he
 
-/-- Two functions agreeing on the boundary vertices of `R` are boundary heights together. -/
+/-- Two functions agreeing on the boundary vertices of {lean}`R` are boundary heights together. -/
 theorem IsBoundaryHeight.congr (hH : IsBoundaryHeight R H)
     (hHH' : Set.EqOn H H' (boundaryVertices R)) : IsBoundaryHeight R H' :=
   isBoundaryHeight_def.2 fun e he => by
     rw [← hHH' (target_mem_boundaryVertices he), ← hHH' (v_mem_boundaryVertices he)]
     exact hH.sub_eq he
 
-/-- **Tilings are the heights with neutral boundary increments**: the free tiling of a height
-function on `R` is a tiling of `R` exactly when `H` is a boundary height of `R`, i.e. the increment
-of `H` along every boundary edge of `R` is the neutral one. -/
+/-- *Tilings are the heights with neutral boundary increments*: the free tiling of a height function
+on {lean}`R` is a tiling of {lean}`R` exactly when {lean}`H` is a boundary height of {lean}`R`, i.e.
+the increment of {lean}`H` along every boundary edge of {lean}`R` is the neutral one. -/
 theorem IsHeightFunctionOn.isTiling_tilingOfHeightOn_iff (hH : IsHeightFunctionOn R H) :
     IsTiling R (tilingOfHeightOn R H) ↔ IsBoundaryHeight R H := by
   rw [isBoundaryHeight_def, hH.isFreeTiling_tilingOfHeightOn.isTiling_iff, Set.disjoint_right]
@@ -253,18 +266,18 @@ theorem IsHeightFunctionOn.isTiling_tilingOfHeightOn_iff (hH : IsHeightFunctionO
   rw [mem_tilingOfHeightOn, not_and_or, or_iff_left (not_not.2 heR)]
   exact ne_one_sub_neutralIncrement_iff (hH e heR)
 
-/-- **Tileability depends only on the boundary values**: if two height functions on `R` agree on
-the boundary vertices and the free tiling of the first is a tiling of `R`, so is the free tiling of
-the second. -/
+/-- *Tileability depends only on the boundary values*: if two height functions on {lean}`R` agree on
+the boundary vertices and the free tiling of the first is a tiling of {lean}`R`, so is the free
+tiling of the second. -/
 theorem IsHeightFunctionOn.isTiling_tilingOfHeightOn_of_eqOn (hH : IsHeightFunctionOn R H)
     (hH' : IsHeightFunctionOn R H') (hM : IsTiling R (tilingOfHeightOn R H))
     (hbd : Set.EqOn H H' (boundaryVertices R)) : IsTiling R (tilingOfHeightOn R H') :=
   hH'.isTiling_tilingOfHeightOn_iff.2 ((hH.isTiling_tilingOfHeightOn_iff.1 hM).congr hbd)
 
-/-- **Restriction commutes with heights**: the free tiling on a region `R` of the height function
-of a plane tiling `M` is the restriction `M ∩ E(R)`. That this height function is a height function
-on `R` follows from `IsTiling.isHeightFunction_tilingHeight` and
-`IsHeightFunction.isHeightFunctionOn`. -/
+/-- *Restriction commutes with heights*: the free tiling on a region {lean}`R` of the height
+function of a plane tiling {lean}`M` is the restriction $`M \cap E(R)`. That this height function is
+a height function on {lean}`R` follows from {name}`IsTiling.isHeightFunction_tilingHeight` and
+{name}`IsHeightFunction.isHeightFunctionOn`. -/
 theorem IsTiling.tilingOfHeightOn_tilingHeight (h : IsTiling Set.univ M) (R : Set TriFace) :
     tilingOfHeightOn R (tilingHeight M) = M ∩ regionEdges R := by
   rw [tilingOfHeightOn_def, h.tilingOfHeight_tilingHeight]

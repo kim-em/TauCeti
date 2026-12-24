@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Conference
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hoffman–Singleton theorem
 
-A strongly regular graph with parameters `(n, k, 0, 1)` that is not complete has `(n, k)` equal
-to `(5, 2)`, `(10, 3)`, `(50, 7)` or `(3250, 57)`. These are the parameters of the Moore graphs
-of diameter two: the pentagon, the Petersen graph, the Hoffman–Singleton graph
-(`TauCeti.cycleGraph_five_isSRGWith`, `TauCeti.petersenGraph_isSRGWith`,
-`TauCeti.hoffmanSingletonGraph_isSRGWith`), and a graph of degree `57` whose existence is
-unknown.
+A strongly regular graph with parameters $`(n, k, 0, 1)` that is not complete has $`(n, k)` equal to
+$`(5, 2)`, $`(10, 3)`, $`(50, 7)` or $`(3250, 57)`. These are the parameters of the Moore graphs of
+diameter two: the pentagon, the Petersen graph, the Hoffman–Singleton graph
+({name (scope := "TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Moore")}`TauCeti.cycleGraph_five_isSRGWith`,
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Moore")}`TauCeti.petersenGraph_isSRGWith`,
+{name (scope := "TauCeti.Combinatorics.SimpleGraph.StronglyRegular.Moore")}`TauCeti.hoffmanSingletonGraph_isSRGWith`),
+and a graph of degree $`57` whose existence is unknown.
 
-The proof applies the rationality conditions. The parameter relation gives `n = k² + 1`. A
-conference graph with `ℓ = 0` and `μ = 1` has `(n, k) = (5, 2)`. Otherwise the restricted
-eigenvalues `r > s` are integers with `r + s = -1` and `r s = 1 - k`, so `k = r² + r + 1` and the
-square root of the discriminant is `r - s = 2r + 1`. The multiplicity formula
-`(f - g)(2r + 1) = k (k - 2)` then makes `2r + 1` divide `k (k - 2)`, and since
-`16 k (k - 2) = (4k)(4k - 8) = ((2r + 1)² + 3)((2r + 1)² - 5)`, it divides `15`. So
-`r ∈ {0, 1, 2, 7}`, where `r = 0` is the complete graph `K₂`, and `r = 1, 2, 7` give
-`k = 3, 7, 57`.
+The proof applies the rationality conditions. The parameter relation gives $`n = k^2 + 1`. A
+conference graph with $`\mathcal{l} = 0` and $`\mu = 1` has $`(n, k) = (5, 2)`. Otherwise the
+restricted eigenvalues $`r > s` are integers with $`r + s = -1` and $`r s = 1 - k`, so
+$`k = r^2 + r + 1` and the square root of the discriminant is $`r - s = 2r + 1`. The multiplicity
+formula $`(f - g)(2r + 1) = k(k - 2)` then makes $`2r + 1` divide $`k(k - 2)`, and since
+$`16 k (k - 2) = (4k)(4k - 8) = ((2r + 1)^2 + 3)((2r + 1)^2 - 5)`, it divides $`15`. So
+$`r \in \{0, 1, 2, 7\}`, where $`r = 0` is the complete graph $`K_2`, and $`r = 1, 2, 7` give
+$`k = 3, 7, 57`.
 
 ## Main results
 
-* `SimpleGraph.IsSRGWith.hoffman_singleton`: the Hoffman–Singleton theorem.
+* {forward}`SimpleGraph.IsSRGWith.hoffman_singleton`: the Hoffman–Singleton theorem.
 
 ## References
 
 * A. J. Hoffman and R. R. Singleton, On Moore graphs with diameters 2 and 3, *IBM Journal of
   Research and Development* 4 (1960), 497–504.
-* A. E. Brouwer and W. H. Haemers, *Spectra of Graphs*, Universitext, Springer, 2012,
+* A. E. Brouwer and W. H. Haemers, _Spectra of Graphs_, Universitext, Springer, 2012,
   Theorem 9.1.5, p. 117 of the authors' version.
 -/
 
@@ -46,8 +50,9 @@ open TauCeti
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n k : ℕ}
 
-/-- If `r ≥ 0` and `2r + 1` divides `k (k - 2)` for `k = r² + r + 1`, then `r ∈ {0, 1, 2, 7}`:
-since `16 k (k - 2) = ((2r + 1)² + 3)((2r + 1)² - 5)`, the number `2r + 1` divides `15`. -/
+/-- If $`r \ge 0` and $`2r + 1` divides $`k(k - 2)` for $`k = r^2 + r + 1`, then
+$`r \in \{0, 1, 2, 7\}`: since $`16 k (k - 2) = ((2r + 1)^2 + 3)((2r + 1)^2 - 5)`, the number
+$`2r + 1` divides $`15`. -/
 private theorem eq_of_two_mul_add_one_dvd {r : ℤ} (hr : 0 ≤ r)
     (hdvd : 2 * r + 1 ∣ (r ^ 2 + r + 1) * (r ^ 2 + r + 1 - 2)) :
     r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 7 := by
@@ -57,10 +62,10 @@ private theorem eq_of_two_mul_add_one_dvd {r : ℤ} (hr : 0 ≤ r)
   have : r ≤ 7 := by linarith [Int.le_of_dvd (by norm_num) h15]
   interval_cases r <;> omega
 
-/-- In a noncomplete strongly regular graph with parameters `(n, k, 0, 1)` whose restricted
-eigenvalues are integers `r > s`, we have `r ≥ 0`, `k = r² + r + 1`, and `2r + 1` divides
-`k (k - 2)`. Indeed `r + s = -1` and `r s = 1 - k`, the square root of the discriminant is
-`r - s = 2r + 1`, and the multiplicity formula reads `(f - g)(2r + 1) = k (k - 2)`. -/
+/-- In a noncomplete strongly regular graph with parameters $`(n, k, 0, 1)` whose restricted
+eigenvalues are integers $`r > s`, we have $`r \ge 0`, $`k = r^2 + r + 1`, and $`2r + 1` divides
+$`k(k - 2)`. Indeed $`r + s = -1` and $`r s = 1 - k`, the square root of the discriminant is
+$`r - s = 2r + 1`, and the multiplicity formula reads $`(f - g)(2r + 1) = k(k - 2)`. -/
 private theorem two_mul_add_one_dvd (h : G.IsSRGWith n k 0 1) (htop : G ≠ ⊤) {r s : ℤ}
     (hr : (r : ℝ) = srgEigenvalueR k 0 1) (hs : (s : ℝ) = srgEigenvalueS k 0 1) :
     0 ≤ r ∧ (k : ℤ) = r ^ 2 + r + 1 ∧ 2 * r + 1 ∣ (k : ℤ) * (k - 2) := by
@@ -101,8 +106,8 @@ private theorem two_mul_add_one_dvd (h : G.IsSRGWith n k 0 1) (htop : G ≠ ⊤)
     (k : ℝ) * (k - 2) = (2 * r + 1) * ((G.adjEigenMultiplicity (srgEigenvalueR k 0 1) : ℝ) -
       G.adjEigenMultiplicity (srgEigenvalueS k 0 1)))
 
-/-- **The Hoffman–Singleton theorem.** A strongly regular graph with parameters `(n, k, 0, 1)`
-that is not complete has `(n, k)` equal to `(5, 2)`, `(10, 3)`, `(50, 7)` or `(3250, 57)`. -/
+/-- *The Hoffman–Singleton theorem.* A strongly regular graph with parameters $`(n, k, 0, 1)`
+that is not complete has $`(n, k)` equal to $`(5, 2)`, $`(10, 3)`, $`(50, 7)` or $`(3250, 57)`. -/
 theorem hoffman_singleton (h : G.IsSRGWith n k 0 1) (htop : G ≠ ⊤) :
     (n = 5 ∧ k = 2) ∨ (n = 10 ∧ k = 3) ∨ (n = 50 ∧ k = 7) ∨ (n = 3250 ∧ k = 57) := by
   have hkn := h.two_mul_sub_add_two_le_of_ne_top htop
